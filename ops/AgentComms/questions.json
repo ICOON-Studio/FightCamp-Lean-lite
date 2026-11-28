@@ -9588,7 +9588,7 @@
       "answer": "Retire it",
       "note": null,
       "answered_at": "2026-11-28T19:17:10Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": false
     },
     {
@@ -9627,6 +9627,25 @@
       "note": null,
       "answered_at": "2026-11-28T19:50:00Z",
       "seen_by_claude": true
+    },
+    {
+      "id": "Q-S294-355",
+      "asked": "2026-11-28T20:22:09.509511+00:00",
+      "session": "S294",
+      "text": "Grid fight: showing his whole next turn makes him easy to beat. How much should show?",
+      "options": [
+        "Step + punch or sit",
+        "Step + first punch",
+        "All, 1 in 4 fake",
+        "Keep showing all"
+      ],
+      "attach": [
+        "research/Q_GRIDSHOW_S579.md"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }

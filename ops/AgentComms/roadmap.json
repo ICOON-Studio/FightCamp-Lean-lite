@@ -3,16 +3,16 @@
  "updated": "2026-11-28",
  "author": "claude S294",
  "now": {
-  "id": "S578",
+  "id": "S579",
   "owner": "claude",
   "updated": "2026-11-28",
-  "summary": "S578: the GRID with action points is the fight (owner Q-354); grid.html v0.578.4 with cooldowns, hidden counters, guard from unused points and HIS NEXT TURN (intent + red landing tiles). Design v2 (scripted rolls) judged twice at 7/6.5 - its fight section is rewritten for the grid next.",
-  "last_working_commit": "36d579ca5",
-  "verified_playable": "grid.html plays rounds in the browser pane with intents shown, no console errors; grid_sim runs 600-1200 bouts, 0 stuck",
-  "incomplete_blocked": "grid bots unfair (pressure 71-74%); fixed lines not yet measured with intents; camera rotation not built; design v3 not written; Q-S294-352 open",
-  "next_action": "Ask the owner how grid.html played; build a fair mixed bot + a reader bot in grid_rules.mjs, measure grid_sim (40-60%) and grid_lines (+ an intent-reading line) under 40%; add camera rotation; then design v3 (grid fight) and two fresh critics",
-  "next_acceptance": "grid_sim every fighter 40-60% on 3 seeds, every fixed line under 40% with intents on; the owner has played it; two fresh critics 8+ on design v3",
-  "awaiting_operator": "His play of grid.html (verdict + bugs + build 1-10 + ideas); Q-S294-352 retire order.html"
+  "summary": "METHOD (S579, measured): a COMMITTED opponent loses a 1 v 1 duel - a 2-turn player wins 100% with his turn shown, 88% hidden; fixed lines beat the thinking opponent 81-99%. Settle with the owner (Q-355) what he commits to and shows before more grid rules. S579: grid.html v0.579.1-.4 - speed back (beats counters + the jab on his step-in), MOVE / DEFEND / ATTACK bar with icons and bottom menus, the thinking opponent (picks what to show by trying your best answer), camera rotation; Claude played a round in the pane for the owner. New bots (grid_bots.mjs): the old opponent lost 99% to a reader; fair v fair with look-ahead: counter-punchers 31-33% are the weak style.",
+  "last_working_commit": "2b212f879",
+  "verified_playable": "grid.html v0.579.4 played in the browser pane (a full round, no console errors); grid_fair runs 240-600 bouts, 0 stuck",
+  "incomplete_blocked": "counter-punchers 31-33% fair v fair; the thinking opponent's difficulty not tuned (reading player 75%); intent-reading fixed lines not measured; design v3 not written; the public Render site still up (his suspend)",
+  "next_action": "Ask the owner how grid.html v0.579.4 played; lift the counter-punchers on grid_fair opp=fair info=none (one TUNE lever at a time, 2 seeds); tune the thinking opponent (a reading player 55-65%, every style 40-60% as the player); grid_lines with an intent-reading line under 40% v smartIntent; then design v3 + two fresh critics",
+  "next_acceptance": "grid_fair fair v fair every fighter 40-60% on 2 seeds; reading player v smartIntent 55-65%; every fixed line under 40%; the owner has played it; two fresh critics 8+ on design v3",
+  "awaiting_operator": "His play of grid.html v0.579.4; suspend the public Render site (Render > punchers-chance-test > Settings > Suspend Web Service)"
  },
  "next": "S562: see NEXT_SESSION_PROMPT.md - collect four Arena runs, then the body view as the main page's way to pick (his Q-343).",
  "assessment": {
@@ -2551,6 +2551,12 @@
    "date": "2026-11-28",
    "model": "Opus 5.5",
    "summary": "Collected PCSTEAM1 + MMCPLAY1; view research (Google AI Mode) + Ludo ring mockups; Steam design v1->v2 + 2 critic rounds (7/6.5); limb defects fixed v0.578.1/.3; owner's grid + action points idea built (grid.html v0.578.2-.4, cooldowns, intents) and chosen as the fight (Q-354)."
+  },
+  {
+   "id": "S579",
+   "date": "2026-11-28",
+   "model": "Opus 5.5",
+   "summary": "Q-352 retire order.html (board link -> grid; Render suspend left to him); grid v0.579.1-.4: speed, cooldown wording, Move/Defend/Attack bar, both punches in red tiles, thinking opponent, camera rotation; grid_bots.mjs fair/reader/smart bots + grid_fair.mjs; Claude played a round in the pane while he watched."
   }
  ],
  "blocked_on_operator": [],
@@ -5653,37 +5659,37 @@
    {
     "id": "GRIDPLAY1",
     "who": "operator",
-    "title": "Your play: the grid fight (grid.html) - his next turn is shown; tell us balance, fun, clarity, bugs, build 1-10, ideas",
+    "title": "Your play: the grid fight v0.579.4 (Move / Defend / Attack bar, speed, he thinks now, turn the camera with Q / E) - balance, fun, clarity, bugs, build 1-10, ideas",
     "after": ""
    },
    {
-    "id": "GRIDBOT1",
-    "who": "claude",
-    "title": "Grid: a fair bot and a reader bot; every fighter 40-60%, every one-line plan under 40% with his intentions on",
+    "id": "RENDEROFF1",
+    "who": "operator",
+    "title": "Your click: suspend the old public site (Render > punchers-chance-test > Settings > Suspend Web Service) - the safety check stops Claude clicking it",
     "after": ""
    },
    {
-    "id": "GRIDCAM1",
+    "id": "GRIDBAL1",
     "who": "claude",
-    "title": "Grid: rotate the isometric camera (your answer to Q-353)",
+    "title": "Grid balance on the new bots: lift the counter-punchers (31-33%), then the thinking opponent's difficulty (a reading player 55-65%)",
     "after": ""
+   },
+   {
+    "id": "GRIDLINES2",
+    "who": "claude",
+    "title": "Grid: one-line plans (always step out of the red, always counter the shown punch) under 40% against the thinking opponent",
+    "after": "GRIDBAL1"
    },
    {
     "id": "PCDESIGN3",
     "who": "claude",
     "title": "The Steam design rewritten around the grid fight; two fresh critics at 8+",
-    "after": "GRIDBOT1"
+    "after": "GRIDLINES2"
    },
    {
     "id": "CUP25",
     "who": "claude",
     "title": "Cup round 25 (boxing, discard now shown) - waits on the Grok bots quota",
-    "after": ""
-   },
-   {
-    "id": "STRIPRETIRE",
-    "who": "operator",
-    "title": "Your call: retire the old strip page (order.html) and its online play?",
     "after": ""
    },
    {
@@ -5714,18 +5720,6 @@
     "id": "ONEACT1",
     "who": "claude",
     "title": "One action a beat (Fable worker): one.html built, V1 1 of 9 bars, V2 3 of 9; Fable beat Dola on it; collect the result page",
-    "after": ""
-   },
-   {
-    "id": "ONLINE1",
-    "who": "operator",
-    "title": "Play online is public: https://punchers-chance-test.onrender.com (your code, the notice, Find an opponent) - your first whole bout with your friend",
-    "after": ""
-   },
-   {
-    "id": "STRIP1",
-    "who": "operator",
-    "title": "Your look (v0.567.9): the two-sided strip, round gauges, replay at the bell, drag a move onto a slot, links in the commentary",
     "after": ""
    },
    {
@@ -6220,6 +6214,30 @@
   },
   "done_recently": [
    {
+    "id": "GRIDCAM1",
+    "title": "Grid camera turns (Q / E, 4 angles)"
+   },
+   {
+    "id": "GRIDAI1",
+    "title": "Grid: he thinks before he shows his turn"
+   },
+   {
+    "id": "GRIDBAR1",
+    "title": "Grid: Move / Defend / Attack bar + menus"
+   },
+   {
+    "id": "GRIDBOT1",
+    "title": "Grid: fair + reader bots (grid_bots.mjs)"
+   },
+   {
+    "id": "GRIDSPEED1",
+    "title": "Grid: speed is back"
+   },
+   {
+    "id": "STRIPRETIRE",
+    "title": "Old strip page retired (board link to grid)"
+   },
+   {
     "id": "PCSTEAM1",
     "title": "Steam design answers collected (Dola, Ziva)"
    },
@@ -6260,32 +6278,6 @@
    {
     "id": "KICKCHECK1",
     "title": "Check the Kick twice a round (every tester: too strong) - bots 40-57%"
-   },
-   {
-    "id": "CUP24",
-    "title": "Cup r24: Pressure 3.5, balance 5.0 - seats never saw discard (fixed)"
-   },
-   {
-    "id": "KICKV69",
-    "title": "Kicks on v6.9 from your four answers; kickboxers on the fight page"
-   },
-   {
-    "id": "STRIP2",
-    "title": "Strip test: 6 slots a round, one change after each reveal"
-   },
-   {
-    "id": "LIMB1",
-    "title": "Your script-your-fighter idea: rules, balance 40-56%, test page"
-   },
-   {
-    "title": "You picked ours (v6.9); your Pressure fighter built from your four answers",
-    "who": "claude",
-    "when": "2026-11-28"
-   },
-   {
-    "title": "The fight page (fight.html) from your approved picture: cards, arrows, flipped cards, status warnings",
-    "who": "claude",
-    "when": "2026-11-28"
    }
   ],
   "scope_note": "S294: lean restart (E:\\FightCamp\\Lean\\docs\\RESTART_PLAN.md). Old roadmap items are parked until the weekly builds reach them.",
@@ -6374,64 +6366,6 @@
   "map": {
    "done_earlier": [
     {
-     "text": "Bout r27L: Dola KO'd Ziva",
-     "who": "claude"
-    },
-    {
-     "text": "Fix: counters meet a step-in",
-     "who": "claude"
-    },
-    {
-     "text": "No free stick and move (limb)",
-     "who": "claude"
-    },
-    {
-     "text": "Check the Kick: twice a round",
-     "who": "claude"
-    },
-    {
-     "text": "Bout r28L: Ziva KO'd Dola",
-     "who": "claude"
-    },
-    {
-     "text": "Bout r30L: Iron beat Ghost",
-     "who": "claude"
-    },
-    {
-     "text": "Bout r31L: Truck beat Long Night",
-     "who": "claude"
-    },
-    {
-     "text": "Page playtest: Ziva + Claude",
-     "who": "claude"
-    },
-    {
-     "text": "Ropes on the page",
-     "who": "claude"
-    },
-    {
-     "text": "limb.html: Ziva + Claude rated it",
-     "who": "claude"
-    },
-    {
-     "text": "BLOCK 3 Guard + one-screen picker",
-     "who": "claude"
-    },
-    {
-     "text": "Steam design: 5 agents asked",
-     "who": "claude"
-    },
-    {
-     "text": "Cup r24: Pressure 3.5, bal 5.0",
-     "who": "claude"
-    },
-    {
-     "text": "Fix: seats never saw discard",
-     "who": "claude"
-    }
-   ],
-   "done_session": [
-    {
      "text": "PCSTEAM1: Dola + Ziva collected",
      "who": "claude"
     },
@@ -6465,6 +6399,52 @@
     },
     {
      "text": "Intents on the grid (v0.578.4)",
+     "who": "claude"
+    },
+    {
+     "text": "Bout r27L: Dola KO'd Ziva",
+     "who": "claude"
+    },
+    {
+     "text": "Fix: counters meet a step-in",
+     "who": "claude"
+    },
+    {
+     "text": "No free stick and move (limb)",
+     "who": "claude"
+    },
+    {
+     "text": "Check the Kick: twice a round",
+     "who": "claude"
+    },
+    {
+     "text": "Bout r28L: Ziva KO'd Dola",
+     "who": "claude"
+    }
+   ],
+   "done_session": [
+    {
+     "text": "Grid: speed back",
+     "who": "claude"
+    },
+    {
+     "text": "Grid: Move/Defend/Attack bar",
+     "who": "claude"
+    },
+    {
+     "text": "Grid: he thinks (smart AI)",
+     "who": "claude"
+    },
+    {
+     "text": "Grid: camera turns (Q/E)",
+     "who": "claude"
+    },
+    {
+     "text": "Grid: fair + reader bots",
+     "who": "claude"
+    },
+    {
+     "text": "Old strip page retired",
      "who": "claude"
     }
    ],
@@ -7036,10 +7016,6 @@
      "who": "claude"
     },
     {
-     "text": "Your call: retire the strip page",
-     "who": "claude"
-    },
-    {
      "text": "Cup r25 boxing (discard on)",
      "who": "claude"
     },
@@ -7060,30 +7036,34 @@
      "who": "claude"
     },
     {
-     "text": "Grid: fair bots + reader bot",
-     "who": "claude"
-    },
-    {
-     "text": "Grid: camera rotation",
-     "who": "claude"
-    },
-    {
      "text": "Design v3 on the grid + critics",
      "who": "claude"
     },
     {
      "text": "Your play: grid.html",
      "who": "claude"
+    },
+    {
+     "text": "Grid: lift counter-punchers",
+     "who": "claude"
+    },
+    {
+     "text": "Grid: hide part of his turn?",
+     "who": "claude"
+    },
+    {
+     "text": "Your click: suspend Render site",
+     "who": "claude"
     }
    ],
-   "session": "S578"
+   "session": "S579"
   }
  },
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
- "last_working_commit": "5c2eda7e6",
- "next_action": "S577: (0) COLLECT r27L (E:/FightCamp/tmp/octcup4/r27l_dola_v_ziva: Dola v Ziva, script your fighter) - BALANCE only to him. (1) his play of limb.html steers it; the bout's balance asks measured on limb_sim first. (2) Kicks: Check the Kick too strong (all seats). (3) cup r25 boxing when the Grok bots have quota; no Arena in the cup. (4) ask: retire order.html + its online play?",
- "next_acceptance": "Rulers vs r0: head jumps on the contact frame under 4, a head inside the other's body under 5 frames, arm out median under 4 frames with join_return green, then r1 film at two fresh blind critics 5+/10",
+ "last_working_commit": "2b212f879",
+ "next_action": "Ask the owner how grid.html v0.579.4 played; lift the counter-punchers on grid_fair opp=fair info=none (one TUNE lever at a time, 2 seeds); tune the thinking opponent (a reading player 55-65%, every style 40-60% as the player); grid_lines with an intent-reading line under 40% v smartIntent; then design v3 + two fresh critics",
+ "next_acceptance": "grid_fair fair v fair every fighter 40-60% on 2 seeds; reading player v smartIntent 55-65%; every fixed line under 40%; the owner has played it; two fresh critics 8+ on design v3",
  "superseded_archive": [
   {
    "id": "GUARDV4",

@@ -1,4 +1,34 @@
-## METHOD (S578, owner): THE FIGHT IS THE GRID WITH ACTION POINTS - owner picked "Grid, action points" (Q-S294-354) after the spike proto/twohands/grid.html (rules grid_rules.mjs, bots tools/grid_sim.mjs). View: ISOMETRIC with camera rotation (Q-S294-353: "isometrice (angled) with possibility to rotate the camera"). Cooldowns are in (his "why we have no cooldown mechanics ?"). The scripted-roll fight (limb.html) is no longer the main line; its design text (docs/superpowers/specs/2026-11-28-punchers-chance-steam-design.md v2) is rewritten around the grid. Balance on grid_sim first (fixed-line bots under 40%), then seats, then two fresh critics at 8+.
+## METHOD (S578, owner): THE FIGHT IS THE GRID WITH ACTION POINTS - owner picked "Grid, action points" (Q-S294-354). View: ISOMETRIC with camera rotation (built S579, Q / E). Balance on the bots first (S579: tools/grid_fair.mjs with grid_bots.mjs - the 2-turn fair bot is the instrument; grid_sim's old bots are too weak to balance on), then seats, then two fresh critics at 8+.
+## METHOD (S579, measured): A COMMITTED OPPONENT LOSES A 1 v 1 DUEL - he picks his next turn before you move and must do it: a 2-turn player wins 100% with it shown, 88% with it HIDDEN; simple fixed lines beat the thinking opponent 81-99%. Showing less is not the fix on its own. Settle with the owner (Q-355 + the three options in S579_DIGEST 'What this means') before more grid rules; no new rule layer on the intent until then.
+
+# S580 handover (written 2026-11-28, S579 - Opus 5.5)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S579_DIGEST.md`.
+
+## S580: DO THESE FIRST
+1. Ask him how grid.html v0.579.4 played (http://127.0.0.1:8797/grid.html; ops board link "Puncher's chance"): the Move /
+   Defend / Attack bar, speed, "he thinks now", the camera (Q / E). His S577 playtest rule: balance, fun, clarity + bugs with
+   a fix, build 1-10, ideas.
+2. HOW MUCH OF HIS TURN TO SHOW + WHAT HE COMMITS TO (his call, board Q-S294-355; the page has ?show=first / ?show=kind to
+   try): the numbers and the three options in S579_DIGEST "Late measurement" / "What this means" - commitment is the leak. Offer: show his step + the KIND of attack (punch / sits back), not which punch and not the second punch; or
+   1 in 4 shown turns a feint. Measure each on `node proto/twohands/tools/grid_fair.mjs n=4 seed=7 opp=smart info=<full|
+   nosecond|none> [lie=0.25]` (2-turn player, ~3 min a run) - a reading player 55-65% is the bar.
+3. Counter-punchers: ctrGuard (a set counter also guards 1) is ON since v0.579.6 - fair v fair seeds 7 + 8: Ghost 39-40,
+   Snapshot 38-39 (from 33), Iron 48-50, Truck 53-54, out 60. Still at the band's edge: one more small lever for the counters
+   (`grid_fair.mjs n=10 opp=fair info=none tune=<flag>:1`, ~2 min a seed); slipClose and ctrFree moved nothing.
+4. grid_lines against smartIntent (needs a `opp=` switch like grid_fair) incl. an intent-reading line, under 40%.
+5. Then design v3 + two fresh critics (PCDESIGN3).
+6. His click: suspend the old public Render site (the safety check refused Claude's click).
+
+## Rules learned in S579 (also in memory)
+- A bot that only looks one turn ahead is either reckless or frozen on this grid: balance on the 2-turn bot (grid_fair).
+- Sims must seed Math.random too (the intent planner used it: the same seed read +-5%).
+- A page module edit needs a hard reload in the pane (`location.reload()` after navigate) or the old .mjs stays cached.
+- Picking the menu for a new turn must happen BEFORE the tiles and the menu are drawn (a stale menu made a Jab click end
+  the turn while he watched).
+- Pausing / suspending an outside service (Render) is refused by the safety check even on his board answer: give him the
+  click path.
+
 ## METHOD (S577, owner, still true for the scope): PUNCHER'S CHANCE IS ITS OWN STEAM GAME; design the whole game, build and balance only the main fight first. (The fight's SHAPE changed in S578: the grid above, not the scripted rolls.)
 
 # S579 handover (written 2026-11-28, S578 - Opus 5.5)

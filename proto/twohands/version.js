@@ -4,6 +4,37 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.579.9', date: '2026-11-28', items: [
+    'Grid fight: hover Momentum in a panel to see how it works (steps toward him build it, steps away lose it, 2+ = +1 damage, a counter at 2+ hurts more and resets it).',
+    'Grid fight: the guard tag says what it means - Hands up: blocks 3 (hover: the next 3 damage of your punches is blocked until his next turn). After a Feint the log says how many he still blocks.',
+  ] },
+  { v: '0.579.8', date: '2026-11-28', items: [
+    'Grid fight: no colour on the floor for his punches any more (his panel says what he will throw; hover a tile in Move to see if it reaches). The ringed tile still shows where he steps.',
+    'Grid fight: the Feint card says what it does in plain words: kills his hidden counter, or takes 1 off his guard; either way +1 action point next turn.',
+  ] },
+  { v: '0.579.7', date: '2026-11-28', items: [
+    'Grid fight: the floor has one blue now - the faint darker tiles around him (how far from him) are gone. Red (now a real red, it read purple) = where his shown punch lands; red outline = where he steps. In Move, a step tile his punch reaches shows orange (green under red): you can go there, but you get hit.',
+  ] },
+  { v: '0.579.6', date: '2026-11-28', items: [
+    'Grid fight: a counter you set also guards 1 until your next turn (Slip and Cross, Pull Counter, Check Hook). The counter-punchers won only 33 in 100 against equal players; now 38-40.',
+  ] },
+  { v: '0.579.5', date: '2026-11-28', items: [
+    'Grid fight: try how much of his turn you see (board question Q-355): add ?show=first (his step and only his first punch) or ?show=kind (his step and whether he attacks or sits back; red = every tile any of his punches could reach) to the address. Without it you see all of it, as before.',
+  ] },
+  { v: '0.579.4', date: '2026-11-28', items: [
+    'Grid fight: TURN THE CAMERA in the isometric view - the two round-arrow buttons at the top or Q and E, four angles. The boxers keep facing each other; the red tiles and the green steps turn with the ring.',
+  ] },
+  { v: '0.579.3', date: '2026-11-28', items: [
+    'Grid fight: HE THINKS NOW. He still shows his next turn and does exactly that, but he picks what to show by trying your best answer to each choice first - no more showing the same punch four turns running. (The old opponent: add ?ai=plain to the address.)',
+  ] },
+  { v: '0.579.2', date: '2026-11-28', items: [
+    'Grid fight: MOVE, DEFEND and ATTACK buttons with icons under the ring (keys 1, 2, 3). Each says how many options you have now; its menu opens along the bottom (Attack: punches and the feint; Defend: counters, Guard, Breathe; Move: the green tiles light up). Each turn opens on Attack when a punch reaches him, else on Move.',
+    'Grid fight: the red tiles now show where BOTH of his shown punches land (the second punch was missing), and the ring fits the window with the buttons under it.',
+  ] },
+  { v: '0.579.1', date: '2026-11-28', items: [
+    'Grid fight: SPEED is back. 2 or more faster than him: his Slip and Cross is too late for your Jab and Cross, and when he steps closer into your jab range your jab meets him first (1 to the head, once a turn). Each panel says quicker, slower or even (hover for what it does).',
+    'Grid fight: rests is now called cooldown on the cards, and your panel says Cooling down: Cross (back next turn).',
+  ] },
   { v: '0.578.4', date: '2026-11-28', items: [
     'Grid fight: HIS NEXT TURN - at the end of his turn he shows what he will do next (his step and his punches, or that he sits back); red tiles show where his punches land and a ringed tile where he steps. He does exactly that, so you can step out, set the right counter, or guard.',
     'Grid fight: the same punch twice in one turn costs 1 more action point; unused action points guard 1 each; counters stay hidden; the out-fighter circles for free.',

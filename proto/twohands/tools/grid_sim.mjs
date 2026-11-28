@@ -1,8 +1,11 @@
 // GRID_SIM (S578 spike): every pool fighter v every other, both corners, grid bots (grid_rules.mjs botTurn).
 //   node proto/twohands/tools/grid_sim.mjs [n=40] [seed=7]
 import { newGame, botTurn, POOL } from '../grid_rules.mjs';
-const arg = Object.fromEntries(process.argv.slice(2).map((x) => x.split('='))), N = +(arg.n || 40);
-let seed = +(arg.seed || 7); const r = () => { seed ^= seed << 13; seed >>>= 0; seed ^= seed >> 17; seed ^= seed << 5; seed >>>= 0; return seed / 4294967296; };
+import { TUNE } from '../grid_rules.mjs';
+const arg = Object.fromEntries(process.argv.slice(2).map((x) => x.split('=')));
+for (const kv of (arg.tune || '').split(',').filter(Boolean)) { const [k, v] = kv.split(':'); TUNE[k] = +v; }   /* tune=speedCounter:0,speedStepJab:1 */
+const _a = arg, N = +(arg.n || 40);
+let seed = +(arg.seed || 7); const r = () => { seed ^= seed << 13; seed >>>= 0; seed ^= seed >> 17; seed ^= seed << 5; seed >>>= 0; return seed / 4294967296; }; Math.random = r;   /* S579: the intent planner draws from Math.random - seed it too, or the same seed reads +-5% */
 const ids = Object.keys(POOL), W = Object.fromEntries(ids.map((id) => [id, [0, 0]])), how = {}, M = {}; let bouts = 0, halves = 0, stuck = 0;
 for (const a of ids) for (const b of ids) { if (a === b) continue; for (let i = 0; i < N; i++) { const G = newGame(a, b); let h = 0;
   while (!G.over && h++ < 200) botTurn(G, r); if (!G.over) { stuck++; continue; } bouts++; halves += h; how[G.how] = (how[G.how] || 0) + 1;
