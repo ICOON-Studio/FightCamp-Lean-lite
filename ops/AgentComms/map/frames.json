@@ -583,6 +583,19 @@
      ]
     }
    ]
+  },
+  {
+   "title": "Puncher's Chance",
+   "frames": [
+    {
+     "id": "s578_view",
+     "title": "Ring view: isometric v top-down (S578)",
+     "kind": "gallery",
+     "globs": [
+      "ops/previews/s578_view/*-v*.png"
+     ]
+    }
+   ]
   }
  ]
 }

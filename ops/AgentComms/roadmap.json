@@ -6,13 +6,13 @@
   "id": "S578",
   "owner": "claude",
   "updated": "2026-11-28",
-  "summary": "S578: collect the five PCSTEAM1 answers, write the Puncher's Chance Steam design (whole game, fight first) with builder check + two critics at 8+, then the fight screen (fight.html look + script-your-fighter rules). Collect MMCPLAY1.",
-  "last_working_commit": "16a318cc2",
+  "summary": "S578: Puncher's Chance Steam design written (docs/superpowers/specs/2026-11-28-punchers-chance-steam-design.md, builder-checked); two fresh critics PCCRIT1 running (Opus code-checked tab c1, Fable tab c2); ring view mockups (Ludo) on the board as Q-S294-353.",
+  "last_working_commit": "4cc339afa",
   "verified_playable": "limb.html v0.577.8 plays to KO/decision headless (3 seeds); bots 45-54% on 3 seeds (s577/limb_guard3.txt); not yet played by a tester on v0.577.8",
-  "incomplete_blocked": "PCSTEAM1 answers (five seats) in flight; MMCPLAY1 worker running; Q-S294-352 (retire order.html) unanswered",
-  "next_action": "Collect PCSTEAM1 (ops/research/PCSTEAM1_<SEAT>.md + E:/FightCamp/tmp/pcsteam1/PCSTEAM1_ZIVA.md), then write the Puncher's Chance Steam design (brainstorming skill, whole game, fight section first) with a builder check",
-  "next_acceptance": "The design document is committed in docs/superpowers/specs/, passed the builder check, and the owner approves it; then writing-plans for the fight screen only",
-  "awaiting_operator": "Q-S294-352: retire order.html and its online play?"
+  "incomplete_blocked": "PCCRIT1 critics running; owner approval of the design; Q-S294-352 (retire order.html), Q-S294-353 (ring view)",
+  "next_action": "Collect PCCRIT1 (ops/research/PCCRIT1_A.md, PCCRIT1_B.md): below 8 depth/fun -> fold their 10/10 changes into the design and a fresh critic round; at 8+ -> hand the design to the owner for approval, then writing-plans for phase 1 (fight rules F1-F6 on limb_sim)",
+  "next_acceptance": "Two fresh critics at DEPTH 8+ and FUN 8+ on the fight; the owner approves the design",
+  "awaiting_operator": "Q-S294-352 retire order.html; Q-S294-353 ring view (isometric / top-down / both); design approval after the critics"
  },
  "next": "S562: see NEXT_SESSION_PROMPT.md - collect four Arena runs, then the body view as the main page's way to pick (his Q-343).",
  "assessment": {
@@ -5463,7 +5463,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-11-28 20:10 board_sync",
+  "updated": "2026-11-28 21:06 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5640,16 +5640,16 @@
   },
   "working_now": [
    {
-    "id": "PCSTEAM1",
-    "who": "dola, kalli, john, maria, ziva",
-    "title": "Puncher's Chance as a Steam game: five agents brainstorm the whole game (fight first)",
-    "after": ""
+    "title": "Our agents play Mixed Martial Cards in the background and report what of its structure would help Puncher's chance",
+    "who": "Opus 5.5 console worker (PC, tab c1)",
+    "started": "2026-11-28T19:45",
+    "run": "MMCPLAY1"
    },
    {
-    "id": "MMCPLAY1",
-    "who": "claude worker",
-    "title": "Our agents play Mixed Martial Cards and report (worker, tab c1)",
-    "after": ""
+    "title": "Puncher's Chance as a Steam game: brainstorm (whole game, fight first)",
+    "who": "seat_queue SQ343-346 + Ziva chat",
+    "started": "2026-11-28T20:45",
+    "run": "PCSTEAM1"
    }
   ],
   "next": [
@@ -6217,6 +6217,11 @@
   },
   "done_recently": [
    {
+    "title": "Script-your-fighter bout r31L: Ziva (Long Night, out) v Dola (Truck, press) on the S577 rules",
+    "who": "Ziva chat (7012) + Dola (cici)",
+    "when": "2026-11-28"
+   },
+   {
     "title": "Script-your-fighter bout r28L: Ziva (Silk) v Dola (Body Shop) on the fixed rules - balance, bugs with fixes, build rating, ideas",
     "who": "Ziva chat (7012) + Dola (cici), driver versus_by_message",
     "when": "2026-11-28"
@@ -6260,11 +6265,6 @@
    },
    {
     "title": "The fight page (fight.html) from your approved picture: cards, arrows, flipped cards, status warnings",
-    "who": "claude",
-    "when": "2026-11-28"
-   },
-   {
-    "title": "Cup r22 + r23 balance only: ours 6.25, LITE 4.5",
     "who": "claude",
     "when": "2026-11-28"
    }
@@ -6355,64 +6355,6 @@
   "map": {
    "done_earlier": [
     {
-     "text": "Cup r24: Pressure 3.5, bal 5.0",
-     "who": "claude"
-    },
-    {
-     "text": "Fix: seats never saw discard",
-     "who": "claude"
-    },
-    {
-     "text": "Kicks on v6.9: your 4 answers",
-     "who": "claude"
-    },
-    {
-     "text": "Kickboxers on the fight page",
-     "who": "claude"
-    },
-    {
-     "text": "Strip test: 6 slots a round",
-     "who": "claude"
-    },
-    {
-     "text": "Your idea: script your fighter",
-     "who": "claude"
-    },
-    {
-     "text": "Kick r26K: Dola beat Ziva",
-     "who": "claude"
-    },
-    {
-     "text": "Your notes on limb.html, all built",
-     "who": "claude"
-    },
-    {
-     "text": "You picked ours (v6.9)",
-     "who": "claude"
-    },
-    {
-     "text": "Pressure: your 4 answers built",
-     "who": "claude"
-    },
-    {
-     "text": "Fight page from your picture",
-     "who": "claude"
-    },
-    {
-     "text": "Cards: arrows for the step",
-     "who": "claude"
-    },
-    {
-     "text": "Status warnings, one table",
-     "who": "claude"
-    },
-    {
-     "text": "Cup r22+r23: ours 6.25",
-     "who": "claude"
-    }
-   ],
-   "done_session": [
-    {
      "text": "Bout r27L: Dola KO'd Ziva",
      "who": "claude"
     },
@@ -6458,6 +6400,32 @@
     },
     {
      "text": "Steam design: 5 agents asked",
+     "who": "claude"
+    },
+    {
+     "text": "Cup r24: Pressure 3.5, bal 5.0",
+     "who": "claude"
+    },
+    {
+     "text": "Fix: seats never saw discard",
+     "who": "claude"
+    }
+   ],
+   "done_session": [
+    {
+     "text": "PCSTEAM1: Dola + Ziva collected",
+     "who": "claude"
+    },
+    {
+     "text": "MMCPLAY1 collected (6/6/4)",
+     "who": "claude"
+    },
+    {
+     "text": "Ring view mockups (Ludo)",
+     "who": "claude"
+    },
+    {
+     "text": "Steam design written (draft)",
      "who": "claude"
     }
    ],
@@ -6516,6 +6484,14 @@
     },
     {
      "text": "First script-your-fighter bout",
+     "who": "claude"
+    },
+    {
+     "text": "Steam design: asking the owner",
+     "who": "claude"
+    },
+    {
+     "text": "PCCRIT1: 2 critics on the design",
      "who": "claude"
     }
    ],
@@ -7041,7 +7017,7 @@
      "who": "claude"
     }
    ],
-   "session": "S577"
+   "session": "S578"
   }
  },
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",

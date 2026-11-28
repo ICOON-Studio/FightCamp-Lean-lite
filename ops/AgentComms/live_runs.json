@@ -13,38 +13,16 @@
    "brief": "ops/research/TASK_BUILD1.md",
    "note": "S570 BLOCKED: critics 6/6 and 4/4 - round 4 must make a hurt part take cards (S571)"
   },
-  "MMCPLAY1": {
-   "id": "MMCPLAY1",
+  "PCCRIT2": {
+   "id": "PCCRIT2",
    "status": "running",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c1)",
-   "started": "2026-11-28T19:45",
-   "eta": "3-5 h",
-   "title": "Our agents play Mixed Martial Cards in the background and report what of its structure would help Puncher's chance",
-   "brief": "ops/research/TASK_MMCPLAY1.md",
-   "note": "S577 resume: ops/research/RESUME_S577_MMCPLAY1.md"
-  },
-  "CUP31L": {
-   "id": "CUP31L",
-   "status": "done",
-   "seat": "ziva+dola",
-   "agent": "Ziva chat (7012) + Dola (cici)",
-   "started": "2026-11-28T19:45",
-   "eta": "30 min",
-   "title": "Script-your-fighter bout r31L: Ziva (Long Night, out) v Dola (Truck, press) on the S577 rules",
-   "brief": "ops/research/TASK_CUPZIVA577C.md",
-   "note": "E:/FightCamp/tmp/octcup4/r31l_ziva_v_dola"
-  },
-  "PCSTEAM1": {
-   "id": "PCSTEAM1",
-   "status": "running",
-   "seat": "dola+kalli+john+maria+ziva",
-   "agent": "seat_queue SQ343-346 + Ziva chat",
-   "started": "2026-11-28T20:45",
+   "seat": "claude worker x2",
+   "agent": "Opus 5.5 (tab c3, code-checked) + Fable 5.2 (tab c4)",
+   "started": "2026-11-28T21:32",
    "eta": "30-60 min",
-   "title": "Puncher's Chance as a Steam game: brainstorm (whole game, fight first)",
-   "brief": "ops/research/TASK_PCSTEAM1.md",
-   "note": "answers: ops/research/PCSTEAM1_<SEAT>.md, E:/FightCamp/tmp/pcsteam1/PCSTEAM1_ZIVA.md"
+   "title": "Two fresh critics on the Puncher's Chance design v2",
+   "brief": "ops/research/TASK_PCCRIT2.md",
+   "note": "ops/research/PCCRIT2_A.md, PCCRIT2_B.md"
   }
  },
  "codex_budget": {

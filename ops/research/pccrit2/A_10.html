@@ -1,0 +1,187 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Puncher's Chance - fight screen 10/10 (PCCRIT2 critic A)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;background:#141210;color:#e9e2d6;font-family:"Segoe UI",system-ui,sans-serif;overflow:hidden}
+.top{height:56px;display:flex;align-items:center;gap:22px;padding:0 24px;background:#0d0c0b;border-bottom:1px solid #2a2622}
+.logo{font-weight:800;letter-spacing:2px;color:#f2b33d;font-size:20px}
+.muted{color:#9b9184;font-size:13px}
+.tiles{display:flex;gap:6px}
+.tile{width:40px;height:34px;border-radius:5px;background:#26221e;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;padding:3px}
+.tile i{border-radius:2px;display:block}
+.tile.now{outline:2px solid #f2b33d}
+.r{background:#d9483b}.b{background:#3f7fd9}.y{background:#e7b43a}.g{background:#45b06a}.e{background:#3a342e}
+.judges{font-size:15px}.judges b{color:#f2b33d;font-size:22px}
+.main{display:grid;grid-template-columns:330px 1fr 330px;gap:14px;padding:12px 18px 0;height:500px}
+.panel{background:#1d1a17;border:1px solid #2d2823;border-radius:10px;padding:14px 16px}
+.who{font-size:21px;font-weight:700}.you{color:#f2b33d}.him{color:#e0584b}
+.gauges{display:flex;justify-content:space-between;margin:10px 0 8px}
+.gauge{width:84px;text-align:center;font-size:11px;color:#9b9184;letter-spacing:1px}
+.ring{width:72px;height:72px;border-radius:50%;margin:0 auto 4px;display:grid;place-items:center;font-size:24px;font-weight:700;color:#fff}
+.row{display:flex;align-items:center;justify-content:space-between;font-size:13px;margin:7px 0}
+.pips{display:flex;gap:4px}.pips i{width:26px;height:9px;border-radius:3px;background:#3a342e;display:block}.pips i.on{background:#f2b33d}.pips i.rope{background:#c9b48f}
+.give{font-size:11px;color:#f2b33d;margin-left:6px}
+.h3{font-size:11px;letter-spacing:1.5px;color:#9b9184;margin:12px 0 6px;text-transform:uppercase;border-top:1px solid #2d2823;padding-top:10px}
+.seq{display:flex;gap:5px;align-items:center;font-size:12px}
+.chip{display:inline-block;width:18px;height:18px;border-radius:4px}
+.habit{display:flex;align-items:center;gap:8px;font-size:13px;margin:5px 0}
+.hbar{width:54px;height:7px;background:#3a342e;border-radius:4px;overflow:hidden}.hbar i{display:block;height:100%;background:#e0584b}
+.seen{font-size:11px;color:#9b9184;margin-left:auto}
+.lead{display:inline-block;border:1px solid #f2b33d;color:#f2b33d;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:700}
+.ringview{position:relative;border-radius:10px;overflow:hidden;border:1px solid #2d2823;background:#2a5fb0}
+.ringview img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ringview img.men{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);height:440px}
+.badge{position:absolute;left:12px;top:12px;background:rgba(10,12,20,.82);border:1px solid #3a4a6a;border-radius:7px;padding:6px 12px}
+.badge b{font-size:20px;letter-spacing:2px;color:#f2b33d}.badge span{display:block;font-size:12px;color:#cfd6e4}
+.plan{display:grid;grid-template-columns:30px 380px 120px 380px 1fr 560px;gap:12px;margin:12px 18px 0;height:200px;background:#1d1a17;border:1px solid #2d2823;border-radius:10px;padding:12px}
+.vert{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;letter-spacing:2px;color:#9b9184;text-align:center}
+.slot{background:#24201c;border:1px solid #3a342e;border-radius:9px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.slot.sel{border-color:#f2b33d;box-shadow:0 0 0 1px #f2b33d inset}
+.shead{display:flex;align-items:center;gap:10px}
+.num{font-size:26px;font-weight:800;color:#6d645a;width:20px}
+.arrow{width:46px;height:40px;border-radius:7px;display:grid;place-items:center;font-size:24px;font-weight:800;color:#141210}
+.lean{font-size:22px;width:24px;text-align:center}
+.cname{font-weight:700;font-size:17px}.cmeta{font-size:12px;color:#9b9184}
+.beats{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.bt{border-radius:5px;padding:4px 0;text-align:center;font-size:11px;font-weight:700;border:1px solid transparent}
+.bt small{display:block;font-weight:400;font-size:10px;color:#cfc6b8}
+.W{background:#1f3a26;border-color:#45b06a;color:#8fe0a8}.L{background:#3c1f1c;border-color:#d9483b;color:#f29a90}.D{background:#2c2925;border-color:#5a524a;color:#c9c0b2}.X{opacity:.35}
+.reach{display:flex;gap:10px;font-size:11px;color:#9b9184;align-items:center}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:3px;vertical-align:-1px}
+.link{display:flex;flex-direction:column;gap:6px;justify-content:center}
+.lk{border:1px solid #3a342e;border-radius:7px;padding:6px 4px;text-align:center;font-size:12px;color:#9b9184}
+.lk.on{border-color:#f2b33d;color:#f2b33d;font-weight:700}
+.last{background:#24201c;border:1px solid #3a342e;border-radius:9px;padding:12px 14px}
+.last .big{font-size:20px;font-weight:700;margin:4px 0}
+.rule{font-size:12px;color:#f2b33d}
+.his{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hslot{border-radius:9px;border:1px dashed #4a423a;background:repeating-linear-gradient(135deg,#221e1a 0 10px,#1d1a17 10px 20px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:12px}
+.hslot.tell{border:2px solid #b0603a}
+.pair{display:flex;gap:6px;margin-bottom:8px}.pair span{padding:4px 10px;border-radius:12px;font-size:12px;font-weight:700;color:#141210}
+.hint{font-size:11px;color:#cfc6b8;text-align:center}
+.moves{display:grid;grid-template-columns:270px 1fr 280px;gap:14px;margin:12px 18px 0;height:254px}
+.fl{background:#1d1a17;border:1px solid #2d2823;border-radius:10px;padding:10px 12px}
+.btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 10px}
+.btn{background:#24201c;border:1px solid #3a342e;border-radius:7px;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;gap:2px}
+.btn b{font-size:20px}.btn.on{border-color:#f2b33d;color:#f2b33d}
+.cards{display:flex;gap:8px;background:#1d1a17;border:1px solid #2d2823;border-radius:10px;padding:10px}
+.card{flex:1;background:#24201c;border:1px solid #3a342e;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.card .ty{font-size:10px;letter-spacing:1.5px;font-weight:800;padding:3px 8px;color:#141210}
+.card .nm{font-weight:700;font-size:14px;padding:6px 8px 0;min-height:38px}
+.nums{display:flex;justify-content:space-between;padding:0 8px;align-items:flex-end}
+.nums b{font-size:24px;display:block}.nums small{font-size:9px;color:#9b9184;letter-spacing:1px}
+.dmg{color:#e0584b}.spd{color:#e9e2d6;text-align:right}
+.cost{font-size:12px;padding:3px 8px;color:#cfc6b8}
+.rng{display:flex;gap:3px;padding:2px 8px 8px}.rng span{font-size:9px;border:1px solid #5a524a;border-radius:3px;padding:1px 5px;color:#5a524a}.rng span.ok{border-color:#e9e2d6;color:#e9e2d6}
+.card.sel{border-color:#f2b33d;box-shadow:0 0 12px rgba(242,179,61,.35)}
+.card.off{opacity:.38}
+.card .why{font-size:10px;color:#e0584b;padding:0 8px 6px}
+.rollbox{background:#1d1a17;border:1px solid #2d2823;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.stam{height:16px;border-radius:8px;background:#3a342e;position:relative;overflow:hidden}
+.stam i{position:absolute;top:0;bottom:0;display:block}
+.roll{height:70px;border-radius:10px;background:#f2b33d;color:#141210;font-weight:900;font-size:32px;letter-spacing:3px;display:grid;place-items:center}
+.keys{font-size:11px;color:#9b9184;text-align:center}
+</style></head><body>
+<div class="top">
+ <div class="logo">PUNCHER'S CHANCE</div><div class="muted">Round 2 of 3 · roll 2 of 3</div>
+ <div class="tiles">
+  <div class="tile"><i class="r"></i><i class="r"></i><i class="b"></i><i class="r"></i></div>
+  <div class="tile"><i class="b"></i><i class="r"></i><i class="r"></i><i class="r"></i></div>
+  <div class="tile"><i class="r"></i><i class="b"></i><i class="b"></i><i class="r"></i></div>
+  <div class="tile"><i class="r"></i><i class="r"></i><i class="r"></i><i class="b"></i></div>
+  <div class="tile now"><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i></div>
+  <div class="tile"><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i></div>
+ </div>
+ <div class="muted">your colours top, his below</div>
+ <div class="judges">Judges <b>10 - 9</b> <span class="muted">this round 6 - 4</span></div>
+ <div style="margin-left:auto" class="muted">v0.578.x · Sound on</div>
+</div>
+<div class="main">
+ <div class="panel">
+  <div class="who you">You</div><div class="muted">Ghost · counter-puncher</div>
+  <div class="gauges">
+   <div class="gauge"><div class="ring" style="background:conic-gradient(#d9483b 0 70%,#3a342e 0)"><span style="background:#1d1a17;width:58px;height:58px;border-radius:50%;display:grid;place-items:center">14</span></div>HEAD</div>
+   <div class="gauge"><div class="ring" style="background:conic-gradient(#e7b43a 0 80%,#3a342e 0)"><span style="background:#1d1a17;width:58px;height:58px;border-radius:50%;display:grid;place-items:center">12</span></div>BODY</div>
+   <div class="gauge"><div class="ring" style="background:conic-gradient(#45b06a 0 55%,#3a342e 0)"><span style="background:#1d1a17;width:58px;height:58px;border-radius:50%;display:grid;place-items:center">9</span></div>STAMINA</div>
+  </div>
+  <div class="row">Momentum <span><span class="pips"><i class="on"></i><i class="on"></i><i></i></span></span></div>
+  <div class="row" style="margin-top:-4px"><span></span><span class="give">2: +1 damage · a clean hit to your head drops it to 0</span></div>
+  <div class="row">Ropes <span class="pips"><i class="rope"></i><i class="rope"></i><i></i></span></div>
+  <div class="row"><span class="lead">THE LEAD</span><span class="muted">you see his first colour</span></div>
+  <div class="h3">What he has read in you</div>
+  <div class="seq">your last 3: <i class="chip b"></i><i class="chip b"></i><i class="chip r"></i> <span class="muted" style="margin-left:6px">→ he expects a Counter</span></div>
+  <div class="habit" style="margin-top:8px"><div class="hbar"><i style="width:66%"></i></div>you counter after you are hit<span class="seen">2 of 3</span></div>
+ </div>
+ <div class="ringview">
+  <img class="bg" src="../../../proto/twohands/img/ring_bg.webp">
+  <img class="men" src="../../../proto/twohands/img/guard.webp">
+  <div class="badge"><b>MID</b><span>ropes: you 2 · him 1</span></div>
+ </div>
+ <div class="panel">
+  <div class="who him">Him</div><div class="muted">Iron · pressure fighter</div>
+  <div class="gauges">
+   <div class="gauge"><div class="ring" style="background:conic-gradient(#d9483b 0 60%,#3a342e 0)"><span style="background:#1d1a17;width:58px;height:58px;border-radius:50%;display:grid;place-items:center">12</span></div>HEAD</div>
+   <div class="gauge"><div class="ring" style="background:conic-gradient(#e7b43a 0 75%,#3a342e 0)"><span style="background:#1d1a17;width:58px;height:58px;border-radius:50%;display:grid;place-items:center">13</span></div>BODY</div>
+   <div class="gauge"><div class="ring" style="background:conic-gradient(#45b06a 0 30%,#3a342e 0)"><span style="background:#1d1a17;width:58px;height:58px;border-radius:50%;display:grid;place-items:center">5</span></div>STAMINA</div>
+  </div>
+  <div class="row">Momentum <span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+  <div class="row" style="margin-top:-4px"><span></span><span class="give">3: +1 damage, +1 speed</span></div>
+  <div class="row">Ropes <span class="pips"><i class="rope"></i><i></i><i></i></span></div>
+  <div class="h3">His habits (seen in this bout)</div>
+  <div class="habit"><div class="hbar"><i style="width:75%"></i></div>steps in when he is tired<span class="seen">3 of 4</span></div>
+  <div class="habit"><div class="hbar"><i style="width:50%"></i></div>hooks after a blocked jab<span class="seen">1 of 2</span></div>
+  <div class="habit"><div class="hbar"><i style="width:0%"></i></div><span class="muted">a third habit, not seen yet</span></div>
+  <div class="h3">He can afford now (5)</div>
+  <div class="muted" style="font-size:12px;line-height:1.6">Jab · Cross · Lead Hook · Liver Hook · Shoulder Twitch · Guard · Breathe · <s>Overhand</s> <s>Pull Counter</s></div>
+ </div>
+</div>
+<div class="plan">
+ <div class="vert">YOUR PLAN</div>
+ <div class="slot">
+  <div class="shead"><div class="num">1</div><div class="arrow" style="background:#c9b48f">•</div><div class="lean">❘</div>
+   <div><div class="cname" style="color:#3f7fd9">Pull Counter Cross</div><div class="cmeta">5 · speed 9 · 4 stamina · +2 if he steps in</div></div></div>
+  <div class="beats"><div class="bt W">ATTACK<small>you land 7</small></div><div class="bt L">FEINT<small>you lose 2</small></div><div class="bt D">COUNTER<small>nothing</small></div><div class="bt D">GUARD<small>nothing</small></div></div>
+  <div class="reach"><span><i class="dot" style="background:#45b06a"></i>he stays</span><span><i class="dot" style="background:#45b06a"></i>he steps in</span><span><i class="dot" style="background:#5a524a"></i>he steps out</span></div>
+ </div>
+ <div class="link"><div class="lk">FOLLOW UP</div><div class="lk on">IF HIT: COVER</div><div class="lk">AS WRITTEN</div></div>
+ <div class="slot sel">
+  <div class="shead"><div class="num" style="color:#f2b33d">2</div><div class="arrow" style="background:#f2b33d">→</div><div class="lean">╱</div>
+   <div><div class="cname" style="color:#e0584b">Lead Hook</div><div class="cmeta">4 · speed 6 now 7 · 2 stamina</div></div></div>
+  <div class="beats"><div class="bt D">ATTACK<small>speed race 7 v 7</small></div><div class="bt W">FEINT<small>you land 4</small></div><div class="bt L">COUNTER<small>he lands 6</small></div><div class="bt D">GUARD<small>1 gets through</small></div></div>
+  <div class="reach"><span><i class="dot" style="background:#45b06a"></i>he stays</span><span><i class="dot" style="background:#45b06a"></i>he steps in</span><span><i class="dot" style="background:#e7b43a"></i>he steps out</span></div>
+ </div>
+ <div class="last"><div class="muted" style="font-size:11px;letter-spacing:1.5px">LAST EXCHANGE</div>
+  <div style="font-size:14px;margin-top:4px"><span style="color:#3f7fd9">Guard</span> v <span style="color:#e0584b">→ Cross</span></div>
+  <div class="big">1 gets through</div><div class="rule">Rule: Guard takes 3 off; his Cross was 4.</div>
+ </div>
+ <div class="his">
+  <div class="hslot tell"><div class="pair"><span style="background:#e0584b">ATTACK</span><span style="background:#45b06a">GUARD</span></div><div class="hint">1 · you hold the Lead: one of these two</div></div>
+  <div class="hslot"><div class="hint">2 · turns over in the ring</div></div>
+ </div>
+</div>
+<div class="moves">
+ <div class="fl">
+  <div class="muted" style="font-size:11px;letter-spacing:1.5px">FEET · ACTION 2</div>
+  <div class="btns"><div class="btn"><b>←</b>Step out</div><div class="btn"><b>•</b>Stay</div><div class="btn on"><b>→</b>Step in</div></div>
+  <div class="muted" style="font-size:11px;letter-spacing:1.5px">LEAN</div>
+  <div class="btns"><div class="btn"><b>╲</b>back<span class="muted" style="font-size:10px">straights -1</span></div><div class="btn"><b>❘</b>upright</div><div class="btn on"><b>╱</b>forward<span class="muted" style="font-size:10px">+1 mom · you take +1</span></div></div>
+ </div>
+ <div class="cards">
+  <div class="card"><div class="ty r">ATTACK</div><div class="nm">Jab</div><div class="nums"><div><b class="dmg">3</b><small>DAMAGE</small></div><div class="spd"><b>9</b><small>NOW</small></div></div><div class="cost">1 stamina</div><div class="rng"><span>L</span><span class="ok">M</span><span>C</span></div></div>
+  <div class="card"><div class="ty r">ATTACK</div><div class="nm">Cross</div><div class="nums"><div><b class="dmg">4</b><small>DAMAGE</small></div><div class="spd"><b>8</b><small>NOW</small></div></div><div class="cost">2 stamina</div><div class="rng"><span>L</span><span class="ok">M</span><span>C</span></div></div>
+  <div class="card sel"><div class="ty r">ATTACK</div><div class="nm">Lead Hook</div><div class="nums"><div><b class="dmg">4</b><small>DAMAGE</small></div><div class="spd"><b>7</b><small>NOW</small></div></div><div class="cost">2 stamina</div><div class="rng"><span>L</span><span class="ok">M</span><span class="ok">C</span></div></div>
+  <div class="card"><div class="ty r">ATTACK</div><div class="nm">Liver Hook</div><div class="nums"><div><b class="dmg">3</b><small>DAMAGE</small></div><div class="spd"><b>7</b><small>NOW</small></div></div><div class="cost">2 stamina</div><div class="rng"><span>L</span><span class="ok">M</span><span class="ok">C</span></div></div>
+  <div class="card"><div class="ty b">COUNTER</div><div class="nm">Pull Counter Cross</div><div class="nums"><div><b class="dmg">5</b><small>DAMAGE</small></div><div class="spd"><b>9</b><small>NOW</small></div></div><div class="cost">4 stamina</div><div class="rng"><span>L</span><span class="ok">M</span><span>C</span></div></div>
+  <div class="card"><div class="ty b">COUNTER</div><div class="nm">Slip &amp; Counter Jab</div><div class="nums"><div><b class="dmg">2</b><small>DAMAGE</small></div><div class="spd"><b>9</b><small>NOW</small></div></div><div class="cost">1 stamina</div><div class="rng"><span>L</span><span class="ok">M</span><span>C</span></div></div>
+  <div class="card"><div class="ty y">FEINT</div><div class="nm">Shoulder Twitch</div><div class="nums"><div><b class="dmg">0</b><small>DAMAGE</small></div><div class="spd"><b>8</b><small>NOW</small></div></div><div class="cost">1 stamina</div><div class="rng"><span class="ok">L</span><span class="ok">M</span><span>C</span></div></div>
+  <div class="card off"><div class="ty y">FEINT</div><div class="nm">Read Tendencies</div><div class="nums"><div><b class="dmg">0</b><small>DAMAGE</small></div><div class="spd"><b>9</b><small>NOW</small></div></div><div class="cost">1 stamina</div><div class="why">thrown last action: +1</div></div>
+  <div class="card"><div class="ty g">DEFEND</div><div class="nm">Guard</div><div class="nums"><div><b style="color:#8fe0a8">3</b><small>BLOCK</small></div><div class="spd"><b>-</b><small></small></div></div><div class="cost">0 · +1 back if it blocks</div><div class="rng"><span class="ok">L</span><span class="ok">M</span><span class="ok">C</span></div></div>
+  <div class="card"><div class="ty g">DEFEND</div><div class="nm">Breathe</div><div class="nums"><div><b style="color:#8fe0a8">+3</b><small>STAMINA</small></div><div class="spd"><b>-</b><small></small></div></div><div class="cost">if not hit</div><div class="rng"><span class="ok">L</span><span class="ok">M</span><span>C</span></div></div>
+ </div>
+ <div class="rollbox">
+  <div class="muted" style="font-size:12px">This roll: <b style="color:#e9e2d6">6</b> of your <b style="color:#e9e2d6">9</b> stamina</div>
+  <div class="stam"><i style="left:0;width:33%;background:#45b06a"></i><i style="left:33%;width:67%;background:#7a5a2a"></i></div>
+  <div class="roll">ROLL</div>
+  <div class="keys">1-0 cards · A S D feet · Q W E lean · F link · Enter rolls · R repeats your plan</div>
+ </div>
+</div>
+</body></html>

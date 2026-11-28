@@ -4,6 +4,10 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.578.1', date: '2026-11-28', items: [
+    'Script your fighter: a step that does not happen (your action could not be thrown) no longer costs you room to the ropes or momentum.',
+    'Script your fighter: the style bonuses now work for every fighter - an out-fighter is 1 faster at Long and his punch-then-step-out cards cost 1 less, a pressure fighter hits harder with hooks. They never fired before.',
+  ] },
   { v: '0.577.8', date: '2026-11-28', items: [
     'Script your fighter: no more LEGS / BODY / HANDS tabs - your feet and your lean sit side by side above the cards, so an action is three clicks and you see it whole while you pick the card.',
     'Script your fighter: the Guard is BLOCK 3 - it takes 3 off one punch and the rest gets through (a 5 lands 2, and the block costs you 1 stamina). The log shows the sum, e.g. gets through the guard (5 - block 3).'] },

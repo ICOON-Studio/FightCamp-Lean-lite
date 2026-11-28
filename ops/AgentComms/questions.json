@@ -9585,10 +9585,30 @@
       "attach": [
         "AgentComms/board_attach/Q-S577_retire_order_page.md"
       ],
-      "answer": null,
+      "answer": "Retire it",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-11-28T19:17:10Z",
+      "seen_by_claude": false,
+      "comment_only": false
+    },
+    {
+      "id": "Q-S294-353",
+      "asked": "2026-11-28T19:12:44.131857+00:00",
+      "session": "S294",
+      "text": "Puncher's Chance ring: which view for planning your steps? Punches zoom in either way.",
+      "options": [
+        "Isometric (angled)",
+        "Top-down (from above)",
+        "Try both in greybox"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-353_0_topdown_ring-v2.png"
+      ],
+      "answer": "isometrice (angled) with possibility to rotate the camera",
+      "note": null,
+      "answered_at": "2026-11-28T19:17:01Z",
+      "seen_by_claude": false,
+      "comment_only": true
     }
   ]
 }

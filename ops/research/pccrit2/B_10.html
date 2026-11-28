@@ -1,0 +1,112 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PCCRIT2 critic B - the fight screen at 10/10</title>
+<style>
+:root{--bg:#151211;--panel:#221c18;--line:#43332a;--fg:#f2e9dd;--muted:#b7a595;--gold:#e3ab45;--A:#d9453b;--C:#3d7fd9;--F:#e3ab45;--D:#4caf6a;--you:#5f92d8;--him:#d9534a}
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden}body{background:var(--bg);color:var(--fg);font:15px/1.25 "Segoe UI",system-ui,sans-serif;position:relative}
+.top{position:absolute;left:0;top:0;width:1920px;height:56px;background:#100d0b;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:22px;padding:0 20px}
+.top h1{margin:0;font-size:20px;letter-spacing:.06em;color:var(--gold)}.top .m{color:var(--muted);font-size:14px}.sp{flex:1}
+.tiles{display:flex;gap:6px}.rd{display:flex;gap:6px;padding:0 8px;border-left:1px solid var(--line)}.rd:first-child{border:0}
+.tile{width:44px;height:40px;border-radius:6px;border:2px solid #3a2f27;display:flex;flex-direction:column;overflow:hidden;background:#1b1613}
+.tile span{flex:1;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#120f0c;line-height:1}
+.tile .A{background:var(--A)}.tile .C{background:var(--C)}.tile .F{background:var(--F)}.tile .D{background:var(--D)}.tile .e{background:#26201b}
+.tile.y{border-color:var(--you);box-shadow:0 0 8px #5f92d8aa}.tile.h{border-color:var(--him);box-shadow:0 0 8px #d9534aaa}.tile.now{border-color:var(--gold)}
+.score{display:flex;gap:16px;align-items:center}.score .r{background:#3a2e1c;border:1px solid var(--gold);border-radius:8px;padding:4px 12px;color:var(--gold);font-weight:700}.score b{font-size:19px;color:var(--fg)}
+.panel{position:absolute;top:68px;width:300px;height:550px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+#you{left:20px}#him{left:1600px}
+.nm{font-size:22px;font-weight:700}.sty{font-size:14px;color:var(--muted);margin:2px 0 12px}
+.gs{display:flex;justify-content:space-between}.g{width:84px;text-align:center}.g .c{width:78px;height:78px;margin:auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;position:relative}
+.g .c::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--col) calc(var(--safe)*1%),#fff calc(var(--safe)*1%) calc(var(--p)*1%),#3a2f27 0);-webkit-mask:radial-gradient(circle,transparent 28px,#000 29px);mask:radial-gradient(circle,transparent 28px,#000 29px)}
+.g small{display:block;font-size:11px;color:var(--muted);letter-spacing:.08em;margin-top:4px}
+.row{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;color:var(--muted)}.row b{width:76px;font-weight:400}.row em{white-space:nowrap;font-style:normal;color:var(--gold);font-weight:700}
+.pip{display:flex;gap:4px}.pip i{width:30px;height:11px;border-radius:4px;background:#3a2f27}.pip i.on{background:var(--gold)}.pip i.rm{background:#b9a27f}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:14px;border:1.5px solid var(--line);margin:12px 6px 0 0}.chip.lead{border-color:var(--gold);color:var(--gold);background:#3a2e1c}
+.h3{font-size:12px;letter-spacing:.1em;color:var(--muted);font-weight:700;margin:16px 0 6px;border-top:1px solid var(--line);padding-top:10px}
+.hab{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0;padding:5px 8px;border-radius:8px;border:1px solid transparent}
+.hab.live{border-color:var(--gold);background:#3a2e1c}.hab .d{display:flex;gap:2px}.hab .d i{width:6px;height:12px;border-radius:2px;background:#3a2f27}.hab .d i.on{background:var(--gold)}
+.hab .lv{margin-left:auto;font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.06em}.hab.q{color:var(--muted);font-style:italic}
+.corner{border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px;color:var(--muted)}.corner b{display:block;color:var(--fg);font-size:14px}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.stage{position:absolute;left:332px;top:68px;width:1256px;height:466px;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#0f1013}
+.stage img{position:absolute;top:-17%;height:126%;left:50%;transform:translateX(-50%) scaleX(-1)}
+.rng{position:absolute;left:12px;top:10px;background:#0b1428d0;border:1px solid #2c4a7a;border-radius:6px;padding:4px 12px;font-weight:800;letter-spacing:.1em;color:#ffe08a;font-size:18px}.rng span{display:block;font-size:11px;letter-spacing:.04em;color:#9fb6da;font-weight:600}
+.ladder{position:absolute;left:332px;top:546px;width:1256px;height:72px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.ladder .t{position:absolute;left:14px;top:8px;font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:700}.ladder .t2{top:50px}
+.ladder .ax{position:absolute;left:150px;right:30px;top:36px;height:2px;background:#5a4a3c}
+.ladder .tk{position:absolute;top:30px;width:2px;height:14px;background:#5a4a3c}.ladder .tk b{position:absolute;top:-3px;left:6px;font-size:11px;color:#7d6c5c;font-weight:400}
+.mk{position:absolute;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap;transform:translateX(-50%)}
+.mk.y{top:6px;background:#1c3052;border:1.5px solid var(--you);color:#cfe0f7}.mk.y.s{background:var(--you);color:#0b1428}.mk.h{top:44px;background:#4a1a16;border:1.5px solid var(--him);color:#ffd0ca}
+.ladder .end{position:absolute;top:28px;font-size:11px;color:var(--muted)}
+.plan{position:absolute;left:20px;top:630px;width:1880px;height:150px;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;gap:12px;padding:12px 14px;align-items:stretch}
+.slot{width:300px;border:2px solid var(--you);border-radius:10px;padding:8px 12px;display:flex;gap:12px;align-items:center;background:#1b1613;position:relative}.slot.sel{border-color:var(--gold);background:#2a2116}
+.slot .no{font-size:30px;font-weight:800;color:var(--muted)}.slot .ft{width:50px;height:50px;border-radius:8px;background:var(--gold);color:#1a140e;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center}.slot .ft.out{background:#7fb3e8}.slot .ft.st{background:#3a2f27;color:var(--muted)}
+.lean{width:22px;height:52px;position:relative}.lean::before{content:"";position:absolute;left:5px;top:0;width:12px;height:12px;border-radius:50%;background:var(--fg)}.lean::after{content:"";position:absolute;left:8px;top:14px;width:6px;height:36px;border-radius:3px;background:var(--fg)}.lean.f{transform:rotate(16deg)}.lean.b{transform:rotate(-16deg)}
+.slot .cd b{display:block;font-size:19px}.slot .cd small{color:var(--muted);font-size:13px}
+.dots{display:flex;gap:5px;margin-top:6px}.dots u{width:13px;height:13px;border-radius:50%;background:#3a2f27;border:1.5px solid #5a4a3c}.dots u.g{background:var(--D);border-color:var(--D)}.dots u.r{background:transparent;border-color:var(--A)}
+.link{width:150px;display:flex;flex-direction:column;gap:5px;justify-content:center}.link div{border:1.5px solid var(--line);border-radius:8px;padding:5px 8px;font-size:13px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between}.link div.on{border-color:var(--gold);color:var(--gold);background:#3a2e1c}.link i{font-style:normal;font-weight:400}
+.lastx{flex:1;border:1px solid var(--gold);border-radius:10px;padding:8px 14px;background:#1d1610}.lastx h3{margin:0 0 3px;font-size:12px;letter-spacing:.1em;color:var(--gold)}.lastx .hl{font-size:22px;font-weight:800}.lastx .why{color:var(--gold);font-size:14px;margin-top:3px}.lastx .vs{font-size:15px;font-weight:700}
+.his{width:210px;border:2px solid var(--him);border-radius:10px;background:repeating-linear-gradient(45deg,#2c241e 0 10px,#251f1a 10px 20px);display:flex;align-items:center;justify-content:center;gap:12px;position:relative}.his .no{position:absolute;left:10px;top:6px;font-size:20px;font-weight:800;color:var(--muted)}
+.his .ft{width:50px;height:50px;border-radius:8px;background:var(--gold);color:#1a140e;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px #e3ab45aa}.his small{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:12px;color:var(--muted)}
+.moves{position:absolute;left:20px;top:792px;width:1880px;height:276px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;gap:18px}
+.col{display:flex;flex-direction:column;gap:6px}.gl{font-size:12px;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.opts{display:flex;gap:8px}.opt{width:92px;height:92px;border:1.5px solid var(--line);border-radius:10px;background:#1d1815;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;font-weight:700}.opt .lean{transform-origin:50% 50%;scale:.6;margin:-10px 0}.opt.on{border-color:var(--gold);background:#2a2116}.opt .a{font-size:26px;color:var(--gold);line-height:1}.opt small{font-weight:400;color:var(--muted);font-size:11px;text-align:center}.opt kbd{font:11px "Segoe UI";color:#7d6c5c}
+.cards{display:flex;gap:9px}.card{width:122px;height:206px;border-radius:12px;background:#221d18;border:2px solid var(--line);display:flex;flex-direction:column;position:relative}
+.card .band{height:12px;border-radius:10px 10px 0 0}.A .band{background:var(--A)}.C .band{background:var(--C)}.F .band{background:var(--F)}.D .band{background:var(--D)}
+.card .n{padding:9px 9px 0;font-weight:700;font-size:15px;line-height:1.15;height:52px}.card .big{padding:2px 10px 0;display:flex;justify-content:space-between;align-items:flex-end}.card .big b{font-size:52px;line-height:.9;color:#ff8a7f}.C .big b{color:#8fb8ef}.D .big b{color:#a9e6b9}.F .big b{color:#ffd88c}
+.card .big span{font-size:20px;font-weight:700;color:var(--D);display:flex;align-items:center;gap:4px}.card .big i{width:10px;height:16px;border-radius:3px;background:var(--D);display:inline-block}
+.card .dots{position:absolute;left:10px;bottom:12px}.card .dots u{width:16px;height:16px}
+.card.sel{border-color:var(--gold);box-shadow:0 0 0 3px #e3ab4555;transform:translateY(-6px)}.card.dead{opacity:.32}.card .hd{position:absolute;right:8px;bottom:10px;background:var(--gold);color:#120f0c;border-radius:10px;font-size:11px;font-weight:800;padding:2px 8px}
+.go{margin-left:auto;width:230px;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center}.go .roll{font-size:30px;font-weight:800;letter-spacing:.06em;color:#1a140e;background:var(--gold);border-radius:12px;padding:20px 0;box-shadow:0 0 20px #e3ab4577}
+.go .cost{font-size:15px}.go .cost b{color:var(--D);font-size:20px}.go small{color:var(--muted);font-size:12px;line-height:1.5}
+.key{display:flex;gap:14px;font-size:12px;color:var(--muted);align-items:center}.key .dots{margin:0}
+</style></head><body>
+<div class="top"><h1>PUNCHER'S CHANCE</h1><span class="m">Round 2 of 3</span>
+ <div class="tiles"><div class="rd"><div class="tile y"><span class="A">→</span><span class="D">·</span></div><div class="tile y"><span class="F">·</span><span class="C">←</span></div><div class="tile h"><span class="A">→</span><span class="A">→</span></div></div><div class="rd"><div class="tile h"><span class="D">←</span><span class="F">→</span></div><div class="tile y"><span class="C">·</span><span class="A">→</span></div><div class="tile now"><span class="e"></span><span class="e"></span></div></div><div class="rd"><div class="tile "><span class="e"></span><span class="e"></span></div><div class="tile "><span class="e"></span><span class="e"></span></div><div class="tile "><span class="e"></span><span class="e"></span></div></div></div>
+ <div class="score"><span class="r">This round: you <b>4</b> - he <b>6</b> · one roll left · 3 clean damage takes it</span><span class="m">Judges <b style="color:var(--fg);font-size:18px">10 - 9</b></span></div>
+ <span class="sp"></span><span class="m">v0.579.0</span><span class="m">Sound on</span></div>
+
+<section class="panel" id="you"><div class="nm" style="color:var(--you)">You</div><div class="sty">Metronome - out-fighter</div>
+ <div class="gs"><div class="g"><div class="c" style="--col:#d9534a;--safe:44;--p:70">14</div><small>HEAD</small></div><div class="g"><div class="c" style="--col:#e3ab45;--safe:45;--p:60">9</div><small>BODY</small></div><div class="g"><div class="c" style="--col:#74bd7c;--safe:40;--p:70">7 → 4</div><small>STAMINA</small></div></div>
+ <div class="note">White on a gauge = what his biggest punch he can afford would take (stamina: what this roll costs you).</div>
+ <div class="row"><b>Momentum</b><div class="pip"><i class="on"></i><i class="on"></i><i></i></div><em>+1 damage</em></div>
+ <div class="row"><b>Ropes</b><div class="pip"><i class="on rm"></i><i class="on rm"></i><i></i></div>2 steps</div>
+ <span class="chip lead">THE LEAD</span>
+ <div class="h3">YOUR CORNER THIS ROUND</div><div class="corner"><b>Jab and move</b>a straight from Long costs 1 less</div>
+</section>
+
+<section class="panel" id="him"><div class="nm" style="color:var(--him)">Him</div><div class="sty">Iron - pressure fighter</div>
+ <div class="gs"><div class="g"><div class="c" style="--col:#d9534a;--safe:25;--p:55">11</div><small>HEAD</small></div><div class="g"><div class="c" style="--col:#e3ab45;--safe:67;--p:67">10</div><small>BODY</small></div><div class="g"><div class="c" style="--col:#74bd7c;--safe:25;--p:25">3</div><small>STAMINA</small></div></div>
+ <div class="row"><b>Momentum</b><div class="pip"><i class="on"></i><i></i><i></i></div></div>
+ <div class="row"><b>Ropes</b><div class="pip"><i class="on rm"></i><i></i><i></i></div>1 step</div>
+ <div class="h3">HIS HABITS</div>
+ <div class="hab live"><span class="d"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>steps in when he is tired<span class="lv">LIVE NOW</span></div>
+ <div class="hab"><span class="d"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>hooks the body after a jab</div>
+ <div class="hab q"><span class="d"><i></i><i></i><i></i><i></i><i></i></span>one more - not seen yet</div>
+ <div class="note">Lit bars = how often he has followed it tonight. Seen once, it is written here.</div>
+ <div class="h3">HIS CORNER THIS ROUND</div><div class="corner"><b>Work the body</b>his body punches do +1</div>
+</section>
+<section class="stage"><img src="../../../proto/twohands/img/ring_bg.webp" alt=""><img src="../../../proto/twohands/img/guard.webp" alt=""><div class="rng">MID<span>you 2 steps from the ropes · he 1</span></div></section>
+
+<div class="ladder"><div class="t">YOUR 2 CARDS</div><div class="t t2">HE CAN THROW</div><div class="ax"></div>
+ <div class="tk" style="left:200px"><b>4</b></div><div class="tk" style="left:365px"><b>5</b></div><div class="tk" style="left:530px"><b>6</b></div><div class="tk" style="left:695px"><b>7</b></div><div class="tk" style="left:860px"><b>8</b></div><div class="tk" style="left:1025px"><b>9</b></div><div class="tk" style="left:1190px"><b>10</b></div>
+ <span class="end" style="left:150px">slow</span><span class="end" style="right:14px;top:6px">the faster card lands first →</span>
+ <div class="mk y s" style="left:530px">2 · Cross</div><div class="mk y" style="left:260px">1 · Guard (no speed)</div>
+ <div class="mk h" style="left:860px">Jab</div><div class="mk h" style="left:695px">Body Hook</div><div class="mk h" style="left:1025px">Shoulder Feint</div>
+</div>
+
+<div class="plan">
+ <div class="slot"><span class="no">1</span><span class="ft out">←</span><span class="lean b"></span><span class="cd"><b style="color:var(--D)">Guard</b><small>block 3</small><div class="dots"><u class="g"></u><u class="g"></u><u class="g"></u></div></span></div>
+ <div class="link"><div>Follow up<i>F</i></div><div class="on">Cover · 1 stamina<i>C</i></div><div>As written<i>V</i></div></div>
+ <div class="slot sel"><span class="no">2</span><span class="ft">→</span><span class="lean f"></span><span class="cd"><b style="color:var(--A)">Cross · hard</b><small>6 damage · 4 stamina</small><div class="dots"><u class="g"></u><u class="g"></u><u class="r"></u></div></span></div>
+ <div class="lastx"><h3>LAST EXCHANGE</h3><div class="vs"><span style="color:#a8c4f0">· Pull Counter Cross</span> v <span style="color:#f0b0aa">→ Jab</span></div><div class="hl">You land 5</div><div class="why">A counter beats the attack it reads. He stepped in: +1.</div></div>
+ <div class="his"><span class="no">1</span><span class="ft">→</span><small>you hold the Lead: his weight is going forward</small></div>
+ <div class="his"><span class="no">2</span><small>turns over in the ring</small></div>
+</div>
+
+<div class="moves">
+ <div class="col"><div class="gl">FEET - ACTION 2</div><div class="opts"><div class="opt"><span class="a">←</span>Step out<kbd>A</kbd></div><div class="opt"><span class="a">·</span>Stay<kbd>S</kbd></div><div class="opt on"><span class="a">→</span>Step in<kbd>D</kbd></div></div>
+  <div class="gl" style="margin-top:4px">LEAN</div><div class="opts"><div class="opt"><span class="lean b"></span><small>straights fall short</small><kbd>Q</kbd></div><div class="opt"><span class="lean"></span><small>upright</small><kbd>W</kbd></div><div class="opt on"><span class="lean f"></span><small>under hooks · momentum +1</small><kbd>E</kbd></div></div></div>
+ <div class="col"><div class="gl">HAND - click a card, click again to throw it hard &nbsp;·&nbsp; big number = damage or block &nbsp;·&nbsp; green = stamina</div>
+  <div class="cards"><div class="card A "><div class="band"></div><div class="n">Jab</div><div class="big"><b>2</b><span>1<i></i></span></div><div class="dots"><u class="g"></u><u class="g"></u><u class="r"></u></div></div><div class="card A sel hard"><div class="band"></div><div class="n">Cross</div><div class="big"><b>6</b><span>4<i></i></span></div><div class="dots"><u class="g"></u><u class="g"></u><u class="r"></u></div><div class="hd">HARD</div></div><div class="card A "><div class="band"></div><div class="n">Lead Hook</div><div class="big"><b>4</b><span>3<i></i></span></div><div class="dots"><u class="g"></u><u class="g"></u><u class="r"></u></div></div><div class="card A "><div class="band"></div><div class="n">Body Jab</div><div class="big"><b>2</b><span>2<i></i></span></div><div class="dots"><u class="g"></u><u class="g"></u><u class="r"></u></div></div><div class="card A dead"><div class="band"></div><div class="n">Uppercut</div><div class="big"><b>5</b><span>3<i></i></span></div><div class="dots"><u class="r"></u><u class="g"></u><u class="r"></u></div></div><div class="card C "><div class="band"></div><div class="n">Pull Counter Cross</div><div class="big"><b>5</b><span>2<i></i></span></div><div class="dots"><u class="r"></u><u class="g"></u><u class="r"></u></div></div><div class="card C "><div class="band"></div><div class="n">Check Hook</div><div class="big"><b>4</b><span>2<i></i></span></div><div class="dots"><u class="g"></u><u class="g"></u><u class="r"></u></div></div><div class="card F "><div class="band"></div><div class="n">Jab Feint</div><div class="big"><b>—</b><span>1<i></i></span></div><div class="dots"><u class="g"></u><u class="g"></u><u class="g"></u></div></div><div class="card D "><div class="band"></div><div class="n">Guard</div><div class="big"><b>3</b><span>0<i></i></span></div><div class="dots"><u class="g"></u><u class="g"></u><u class="g"></u></div></div><div class="card D "><div class="band"></div><div class="n">Breathe</div><div class="big"><b>+3</b><span>0<i></i></span></div><div class="dots"><u class="g"></u><u class="g"></u><u class="g"></u></div></div></div>
+  <div class="key"><span>The three dots: it lands if he</span><div class="dots"><u class="g"></u></div>stays<div class="dots"><u class="g"></u></div>steps in<div class="dots"><u class="r"></u></div>steps out &nbsp;·&nbsp; point at a card for speed, range and the full rule</div></div>
+ <div class="go"><div class="cost">This roll costs <b>3</b> of your 7 stamina</div><div class="roll">ROLL</div><small>1-0 cards · Enter rolls · R repeats your last plan<br>Z takes back · Space skips the replay</small></div>
+</div>
+</body></html>

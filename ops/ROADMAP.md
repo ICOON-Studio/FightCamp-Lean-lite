@@ -10,7 +10,7 @@ Updated 2026-11-28 by claude S294.
 
 **S578 — ?** *(claude)*
 
-S578: collect the five PCSTEAM1 answers, write the Puncher's Chance Steam design (whole game, fight first) with builder check + two critics at 8+, then the fight screen (fight.html look + script-your-fighter rules). Collect MMCPLAY1.
+S578: Puncher's Chance Steam design written (docs/superpowers/specs/2026-11-28-punchers-chance-steam-design.md, builder-checked); two fresh critics PCCRIT1 running (Opus code-checked tab c1, Fable tab c2); ring view mockups (Ludo) on the board as Q-S294-353.
 
 ## Next
 

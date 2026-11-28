@@ -1,0 +1,118 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PCCRIT1 A 10/10 - fight screen</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#2a2f3a 0%,#12141a 70%);font-family:"Segoe UI",Arial,sans-serif;color:#e9e6df}
+.top{height:118px;display:flex;justify-content:space-between;align-items:center;padding:0 40px}
+.corner{display:flex;gap:18px;align-items:center}
+.corner.r{flex-direction:row-reverse}
+.name{font-size:26px;font-weight:700;letter-spacing:.5px}
+.sub{font-size:15px;color:#a9a59b}
+.g{position:relative;width:78px;height:78px}
+.g span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+.g small{position:absolute;bottom:-18px;width:100%;text-align:center;font-size:12px;color:#a9a59b}
+.pips{display:flex;gap:6px;align-items:center}.pip{width:16px;height:16px;border-radius:50%;border:2px solid #f2a33a}.pip.on{background:#f2a33a}
+.momtip{font-size:13px;color:#f2a33a;margin-left:6px}
+.room{display:flex;gap:4px}.room i{width:10px;height:22px;border-radius:2px;background:#4a4f5c}.room i.on{background:#8fd17a}
+.mid{text-align:center}.mid .rd{font-size:30px;font-weight:800;letter-spacing:2px}.mid .ex{display:flex;gap:8px;justify-content:center;margin-top:8px}.mid .ex b{width:22px;height:8px;border-radius:4px;background:#4a4f5c}.mid .ex b.d{background:#e9e6df}.mid .ex b.n{background:#f2a33a}
+.ver{position:absolute;top:12px;right:40px;font-size:12px;color:#6f6c66}
+.ringwrap{position:relative;height:470px;display:flex;justify-content:center;align-items:center}
+.badge{position:absolute;left:330px;bottom:26px;background:#1b1e26cc;border:1px solid #3c4150;border-radius:10px;padding:10px 16px;font-size:16px}
+.badge b{color:#f2d17a}
+.plan{display:flex;justify-content:center;gap:40px;margin-top:4px;height:178px}
+.side{display:flex;gap:14px;align-items:flex-end}
+.slot{width:200px;height:170px;border-radius:12px;background:#232733;border:2px solid #3c4150;position:relative;padding:10px}
+.slot.mine{border-color:#4f8de0}
+.slot .num{position:absolute;top:-12px;left:12px;background:#4f8de0;color:#fff;border-radius:10px;padding:1px 9px;font-size:13px;font-weight:700}
+.slot .row{display:flex;justify-content:space-between;align-items:center}
+.arrow{font-size:34px;color:#8fd17a;line-height:1}
+.lean{width:34px;height:34px}
+.card{margin-top:8px;height:62px;border-radius:8px;background:linear-gradient(#c44a3d,#8f2d25);padding:6px 10px}
+.card.c{background:linear-gradient(#3d6fc4,#25488f)}
+.card .cn{font-size:17px;font-weight:700}.card .cs{font-size:13px;opacity:.9;margin-top:3px}
+.reach{display:flex;gap:10px;margin-top:9px;font-size:12px;color:#a9a59b;align-items:center}
+.reach i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:3px;vertical-align:-2px}
+.ok{background:#8fd17a}.no{background:#d0544a}
+.his{border-color:#d0544a}
+.back{height:116px;margin-top:10px;border-radius:8px;background:repeating-linear-gradient(45deg,#2c303c,#2c303c 10px,#262a35 10px,#262a35 20px);display:flex;align-items:center;justify-content:center}
+.tell{width:64px;height:64px;border-radius:50%;background:#c44a3d;box-shadow:0 0 22px #c44a3d}
+.habit{display:flex;flex-direction:column;gap:6px;align-items:center;margin-right:6px}
+.habit small{font-size:12px;color:#a9a59b}
+.habit i{width:30px;height:18px;border-radius:4px}
+.rule{width:860px;margin:10px auto 0;text-align:center;font-size:19px;background:#1b1e26;border-radius:10px;padding:8px;color:#f2d17a}
+.moves{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:center;gap:24px;align-items:flex-end}
+.pick{display:flex;flex-direction:column;gap:8px}
+.btns{display:flex;gap:6px}.btn{width:58px;height:40px;border-radius:8px;background:#2c303c;border:2px solid #3c4150;display:flex;align-items:center;justify-content:center;font-size:24px}
+.btn.sel{border-color:#4f8de0;background:#28406a}
+.hand{display:flex;gap:10px}
+.hc{width:122px;height:96px;border-radius:9px;padding:7px 9px;font-size:13px;position:relative}
+.hc b{display:block;font-size:15px;margin-bottom:4px}
+.A{background:linear-gradient(#c44a3d,#8f2d25)}.C{background:linear-gradient(#3d6fc4,#25488f)}.F{background:linear-gradient(#d9b23a,#9c7d1f);color:#1b1b1b}.D{background:linear-gradient(#3fa46a,#26704a)}
+.hc .dots{position:absolute;bottom:7px;left:9px;display:flex;gap:4px}.hc .dots i{width:9px;height:9px;border-radius:50%;background:#ffffff40}.hc .dots i.on{background:#fff}
+.hc.off{opacity:.35}
+.roll{width:190px;height:96px;border-radius:14px;background:linear-gradient(#f2a33a,#c27512);color:#1b1b1b;font-size:34px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.roll small{font-size:13px;font-weight:600}
+.tog{display:flex;flex-direction:column;gap:8px}.tg{width:120px;height:44px;border-radius:9px;border:2px solid #3c4150;background:#2c303c;display:flex;align-items:center;justify-content:center;font-size:15px}
+.tg.on{border-color:#f2a33a;color:#f2a33a}
+</style></head><body>
+<div class="ver">v0.579.0 · sound</div>
+<div class="top">
+ <div class="corner">
+  <div><div class="name" style="color:#7fb0f0">Ghost Hayes</div><div class="sub">Counter-Puncher · you</div></div>
+  <div class="g"><svg width="78" height="78"><circle cx="39" cy="39" r="32" stroke="#3c4150" stroke-width="9" fill="none"/><circle cx="39" cy="39" r="32" stroke="#d0544a" stroke-width="9" fill="none" stroke-dasharray="201" stroke-dashoffset="50" transform="rotate(-90 39 39)"/></svg><span>11</span><small>head</small></div>
+  <div class="g"><svg width="78" height="78"><circle cx="39" cy="39" r="32" stroke="#3c4150" stroke-width="9" fill="none"/><circle cx="39" cy="39" r="32" stroke="#e0b83f" stroke-width="9" fill="none" stroke-dasharray="201" stroke-dashoffset="80" transform="rotate(-90 39 39)"/></svg><span>9</span><small>stamina</small></div>
+  <div><div class="pips"><div class="pip on"></div><div class="pip on"></div><div class="pip"></div><span class="momtip">+1 dmg</span></div><div class="sub" style="margin-top:6px">room <span class="room"><i class="on"></i><i class="on"></i><i></i></span></div></div>
+ </div>
+ <div class="mid"><div class="rd">ROUND 2</div><div class="ex"><b class="d"></b><b class="d"></b><b class="n"></b><b class="n"></b><b></b><b></b></div></div>
+ <div class="corner r">
+  <div style="text-align:right"><div class="name" style="color:#f08a7f">Iron Mbeki</div><div class="sub">Pressure</div></div>
+  <div class="g"><svg width="78" height="78"><circle cx="39" cy="39" r="32" stroke="#3c4150" stroke-width="9" fill="none"/><circle cx="39" cy="39" r="32" stroke="#d0544a" stroke-width="9" fill="none" stroke-dasharray="201" stroke-dashoffset="30" transform="rotate(-90 39 39)"/></svg><span>15</span><small>head</small></div>
+  <div class="g"><svg width="78" height="78"><circle cx="39" cy="39" r="32" stroke="#3c4150" stroke-width="9" fill="none"/><circle cx="39" cy="39" r="32" stroke="#e0b83f" stroke-width="9" fill="none" stroke-dasharray="201" stroke-dashoffset="110" transform="rotate(-90 39 39)"/></svg><span>7</span><small>stamina</small></div>
+  <div style="text-align:right"><div class="pips" style="justify-content:flex-end"><span class="momtip">+1 dmg · +1 speed</span><div class="pip on"></div><div class="pip on"></div><div class="pip on"></div></div><div class="sub" style="margin-top:6px">room <span class="room"><i class="on"></i><i></i><i></i></span></div></div>
+ </div>
+</div>
+<div class="ringwrap">
+ <svg width="1260" height="460" viewBox="0 0 1260 460">
+  <defs><linearGradient id="cv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5f8a"/><stop offset="1" stop-color="#284566"/></linearGradient></defs>
+  <polygon points="230,40 1030,40 1220,430 40,430" fill="url(#cv)" stroke="#1a2a3d" stroke-width="6"/>
+  <polygon points="230,40 1030,40 1220,430 40,430" fill="none" stroke="#e6e1d6" stroke-width="4" opacity=".55"/>
+  <line x1="200" y1="100" x2="1060" y2="100" stroke="#e6e1d6" stroke-width="3" opacity=".35"/><line x1="140" y1="230" x2="1120" y2="230" stroke="#e6e1d6" stroke-width="3" opacity=".25"/>
+  <rect x="222" y="22" width="16" height="36" fill="#c44a3d"/><rect x="1022" y="22" width="16" height="36" fill="#3d6fc4"/><rect x="30" y="410" width="20" height="40" fill="#e6e1d6"/><rect x="1210" y="410" width="20" height="40" fill="#e6e1d6"/>
+  <ellipse cx="560" cy="330" rx="70" ry="16" fill="#00000055"/><ellipse cx="720" cy="190" rx="60" ry="14" fill="#00000055"/>
+  <g fill="#3a6fc4"><rect x="535" y="215" width="50" height="110" rx="20"/><circle cx="560" cy="195" r="26" fill="#c99a76"/><circle cx="598" cy="225" r="16" fill="#2b55a8"/><circle cx="582" cy="205" r="15" fill="#2b55a8"/></g>
+  <g fill="#b3372c"><rect x="697" y="90" width="46" height="100" rx="18"/><circle cx="720" cy="72" r="23" fill="#8a5d43"/><circle cx="700" cy="115" r="15" fill="#922a22"/><circle cx="716" cy="98" r="14" fill="#922a22"/></g>
+ </svg>
+ <div class="badge">range <b>MID</b></div>
+</div>
+<div class="plan">
+ <div class="side">
+  <div class="slot mine"><div class="num">1</div><div class="row"><span class="arrow">&#8592;</span><svg class="lean" viewBox="0 0 34 34"><circle cx="13" cy="7" r="5" fill="#e9e6df"/><line x1="17" y1="30" x2="13" y2="13" stroke="#e9e6df" stroke-width="5" stroke-linecap="round"/></svg></div>
+   <div class="card" style="background:linear-gradient(#d9b23a,#9c7d1f);color:#1b1b1b"><div class="cn">Shoulder Twitch</div><div class="cs">feint · speed 9 · cost 1</div></div>
+   <div class="reach"><span><i class="ok"></i>stay</span><span><i class="ok"></i>in</span><span><i class="no"></i>out</span></div></div>
+  <div class="slot mine"><div class="num">2</div><div class="row"><span class="arrow" style="color:#6f6c66">&#183;</span><svg class="lean" viewBox="0 0 34 34"><circle cx="17" cy="7" r="5" fill="#e9e6df"/><line x1="17" y1="30" x2="17" y2="13" stroke="#e9e6df" stroke-width="5" stroke-linecap="round"/></svg></div>
+   <div class="card c"><div class="cn">Pull Counter Cross</div><div class="cs">counter · speed 9 · cost 4</div></div>
+   <div class="reach"><span><i class="ok"></i>stay</span><span><i class="ok"></i>in</span><span><i class="no"></i>out</span></div></div>
+ </div>
+ <div class="side">
+  <div class="habit"><small>his last 3</small><i class="A"></i><i class="A"></i><i class="D"></i></div>
+  <div class="slot his"><div class="num" style="background:#d0544a">1</div><div class="back"><div class="tell"></div></div></div>
+  <div class="slot his"><div class="num" style="background:#d0544a">2</div><div class="back"></div></div>
+ </div>
+</div>
+<div class="rule">Last: his Lead Hook beat your Slip &amp; Counter Jab - a hook is not a straight punch, the slip missed.</div>
+<div class="moves">
+ <div class="pick"><div class="btns"><div class="btn">&#8592;</div><div class="btn sel">&#183;</div><div class="btn">&#8594;</div></div><div class="btns"><div class="btn">&#8598;</div><div class="btn sel">&#124;</div><div class="btn">&#8599;</div></div></div>
+ <div class="hand">
+  <div class="hc A"><b>Straight Cross</b>3 · speed 7 · 2<div class="dots"><i></i><i class="on"></i><i></i></div></div>
+  <div class="hc A"><b>Lead Left Hook</b>4 · speed 6 · 2<div class="dots"><i></i><i class="on"></i><i class="on"></i></div></div>
+  <div class="hc A"><b>Liver Hook</b>3 body · 6 · 2<div class="dots"><i></i><i class="on"></i><i class="on"></i></div></div>
+  <div class="hc C"><b>Slip &amp; Counter Jab</b>2 · speed 9 · 1<div class="dots"><i></i><i class="on"></i><i></i></div></div>
+  <div class="hc C"><b>Pull Counter Cross</b>5 · speed 9 · 4<div class="dots"><i></i><i class="on"></i><i></i></div></div>
+  <div class="hc C off"><b>Check Left Hook</b>3 · speed 8 · 2<div class="dots"><i></i><i class="on"></i><i></i></div></div>
+  <div class="hc F"><b>Shoulder Twitch</b>tell · speed 8 · 1<div class="dots"><i class="on"></i><i class="on"></i><i></i></div></div>
+  <div class="hc D"><b>Guard</b>block 3 · +1<div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+  <div class="hc D"><b>Breathe</b>+3 unhit<div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+ </div>
+ <div class="tog"><div class="tg">HARD</div><div class="tg">COMMIT</div></div>
+ <div class="roll">ROLL<small>2 actions sealed</small></div>
+</div>
+</body></html>
