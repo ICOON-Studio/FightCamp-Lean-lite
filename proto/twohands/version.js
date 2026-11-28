@@ -4,6 +4,30 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.577.6', date: '2026-11-28', items: [
+    'Script your fighter (Ziva’s page playtest): your last plan stays in the slots for the next roll; while ROCKED, action 1 offers only Counters and Defends; a dimmed card says why (needs a Step in, or does not reach); the log grows exchange by exchange with the reveal; the Guard says a Pressure fighter’s heavy gets 2 through.',
+    'Script your fighter: every punch card now shows, in gold, what it does for YOU right now - your real speed and damage with your style, the Lead, your momentum and him on the ropes. A draw now reads DRAW 28 - 28.'] },
+  { v: '0.577.5', date: '2026-11-28', items: [
+    'Script your fighter: a card that would not reach after your own step is no longer greyed out - it is dimmed with a dashed edge (it still lands if he steps the right way). The log drops the old "next exchange" tell line and empty "range: close -> close" lines.',
+    'Script your fighter: every action is now thrown - your legs always move, and your card lands only if it reaches where BOTH of you end up (a feint stepped in at Mid while he stepped out used to be refused).',
+    'Script your fighter: the Check Left Hook also meets a man stepping in to Close. Counter-punchers’ counters reach Mid only again, and their bonus on a man coming in is +2 (was +3). The Pressure fighter’s extra speed at Close is gone (testers rated Pressure 8).',
+    'Script your fighter: no more hand wording - no "fresh hand", no "sees his cards", a cut shows when the doctor stops it. A same-speed race now says who wins it on reach instead of "7.5 v 7".'] },
+  { v: '0.577.4', date: '2026-11-28', items: [
+    'Script your fighter: a ROPES row under Momentum shows each man’s room to the ropes (blue = room, red = his back is on the ropes); Step out is greyed when you are on the ropes.',
+    'Script your fighter: room to the ropes is real - every step back costs 1 (not when he steps back too), every step in wins 1 back; with your back on the ropes you cannot step out, and punches on you do +1.',
+    'Script your fighter: when your feint wins, you get a TELL for the next roll - before you plan, you see whether his first action is an Attack or Counter, or a Feint or Defend.',
+    'Script your fighter: a counter-puncher who steps in with a counter now still catches a man at Close.'] },
+  { v: '0.577.3', date: '2026-11-28', items: [
+    'Script your fighter: a Pressure fighter is 1 faster with every punch thrown inside (when the two of you end up at Close).',
+    'Script your fighter: a move that cannot be thrown now does nothing (it used to turn into Hold Ground, a card this mode does not have, and a feint could break it).',
+    'Script your fighter: punches and counters no longer move you by themselves - the Check Hook no longer pivots you out (it was using up your ring space at Long until you could not throw it at all). Your legs do the moving.',
+    'Script your fighter: a counter set at Long now also meets a man stepping in to Close range (a counter-puncher’s counters reach Close).'] },
+  { v: '0.577.2', date: '2026-11-28', items: [
+    'Kickboxers: a boxer can Check the Kick only twice a round now (it was always there and free to try - every tester said it was too strong).'] },
+  { v: '0.577.1', date: '2026-11-28', items: [
+    'Script your fighter: a punch or counter you throw standing still now meets a man stepping in - both men step first, so a Mid counter sealed at Long fires when he steps in to Mid.',
+    'Script your fighter: a card that cannot be thrown where you end up now says so in the log ("cannot be thrown: ... nothing happens") instead of doing nothing silently.',
+    'Script your fighter: the out-fighter no longer steps straight back out for free after a step-in punch. Step out with your legs on the next action.'] },
   { v: '0.576.5', date: '2026-11-28', items: [
     'Script your fighter: after ROLL the exchanges play one at a time. Both cards of exchange 1 turn over side by side (his next one stays face down), the result shows big (You land 2 / He lands 4 / Nothing lands) with each step in words, and the bars move. NEXT EXCHANGE plays the next one; then you plan your next 2.'] },
   { v: '0.576.4', date: '2026-11-28', items: [

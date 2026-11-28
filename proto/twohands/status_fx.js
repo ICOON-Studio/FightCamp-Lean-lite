@@ -8,7 +8,7 @@
 export const STATUS_FX = [
   { id: 'rocked', sev: 'red', title: 'ROCKED', says: () => 'next exchange: only a Counter or a Defend', line: /^ROCKED/ },
   { id: 'stag', sev: 'amber', title: 'STAGGERED', says: () => 'legs gone: -1 speed, no step in next exchange', line: /is STAGGERED/ },
-  { id: 'cut', sev: 'red', title: 'CUT OVER THE EYE', says: () => 'one card of the hand is shown each round', line: /is CUT over the eye/ },
+  { id: 'cut', sev: 'red', title: 'CUT OVER THE EYE', says: () => (globalThis.RS_NOHAND ? 'the doctor stops it at cut 6' : 'one card of the hand is shown each round'),   /* S577: script your fighter has no hand */ line: /is CUT over the eye/ },
   { id: 'cutw', sev: 'red', title: (m) => `CUT WIDER ${m[1]} / ${m[2]}`, says: (m) => (+m[2] - +m[1] <= 1 ? 'one more and the doctor stops it' : `the doctor stops it at ${m[2]}`), line: /cut opens wider \(cut (\d+) of (\d+)/ },
   { id: 'liver', sev: 'amber', title: 'LIVER SHOT', says: () => 'maximum stamina -2', line: /liver shot: maximum stamina/ },
   { id: 'body', sev: 'amber', title: 'BODY DAMAGE', says: () => 'maximum stamina -2', line: /body damage: maximum stamina/ },

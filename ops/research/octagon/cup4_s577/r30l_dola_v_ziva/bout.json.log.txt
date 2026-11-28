@@ -1,0 +1,17 @@
+Dola (Lin "Ghost" Hayes) v Ziva ("Iron" Ike Mbeki), seed 301
+ROLL (R1):
+  exchange 1: Dola stays, leans back, Shoulder Twitch Feint | Ziva stays, Read Tendencies -> feint battle: both draw 1, the Lead is neutral; Ziva reads him: sees 1 of his cards, draws 1
+  exchange 2: Dola stays, Check Left Hook | Ziva stays, Range Jab -> Dola Check Left Hook whiffs: no extra cost (only the card's own), the Lead goes; Ziva lands 2 to the head; Ziva takes the Lead
+ROLL (R1):
+  exchange 1: Dola stays, leans back, Shoulder Twitch Feint | Ziva steps in, Cut the Cage -> range: long -> mid; Ziva feint battle: both draw 1, the man walking forward takes the Lead
+  exchange 2: Dola steps in, Slip & Counter Jab | Ziva steps in, Lead Left Hook -> range: mid -> close; Dola Step In + Slip & Counter Jab whiffs: no extra cost (only the card's own), the Lead goes; Ziva lands 5 to the head; Dola is STAGGERED (5 to the head): -1 speed and no stepping in next exchange
+ROLL (R1):
+  exchange 1: Dola stays, Guard | Ziva stays, Lead Left Hook -> Dola Guard takes the Lead Left Hook (hard); Ziva lands 2 to the head (chip through the block); Dola the block costs 1 stamina; Dola blocked - the Lead is stripped; Dola recovers 1 stamina
+  exchange 2: Dola steps out, leans back, Liver Hook | Ziva stays, Lead Left Hook -> range: close -> mid; Dola is faster (7 v 5); Dola lands 4 to the body (beats him to it); Ziva takes the Step Out + Liver Hook: his maximum stamina -1; Dola takes the Lead; END OF ROUND 1: judges Dola 9, Ziva 10 (damage + clean counters 4 v 9); total Dola 9, Ziva 10; ROUND 2: back to Long, the Lead neutral, stamina +5 / +5
+ROLL (R2):
+  exchange 1: Dola stays, Shoulder Twitch Feint | Ziva steps in, leans in, Double Jab Feint -> range: long -> mid; Ziva feint battle: both draw 1, the man walking forward takes the Lead
+  exchange 2: Dola steps in, Pull Counter Cross | Ziva steps in, Lead Left Hook -> range: mid -> close; Dola economy of motion: the first whiff of the round gives 2 stamina back; Dola Step In + Pull Counter Cross whiffs: -2 stamina; Ziva lands 5 to the head; Dola is STAGGERED (5 to the head): -1 speed and no stepping in next exchange
+ROLL (R2):
+  exchange 1: Dola stays, Guard | Ziva stays, Lead Left Hook -> Dola Guard takes the Lead Left Hook; Ziva lands 2 to the head (chip through the block); Dola the block costs 1 stamina; Dola blocked - the Lead is stripped; Dola recovers 1 stamina
+  exchange 2: Dola steps out, leans back, Liver Hook | Ziva stays, Lead Left Hook -> range: close -> mid; Dola's Step Out + Liver Hook lands first but does not stop the Lead Left Hook: they trade; Dola lands 4 to the body (first); Ziva takes the Step Out + Liver Hook: his maximum stamina -1; Ziva lands 3 to the head (through the jab, 2 less); Ziva WINS by KO
+RESULT: Ziva wins by KO in round 2

@@ -105,3 +105,6 @@ VISUAL: beat_shot.mjs pictures of one.html, opened with the file tool (his camer
 order.html, ring_ui.js, strip_ui.js, body_ui.js, version.js (the main session adds the changelog line and the ops-board
 jump button when it collects you). No push to the public test repo. Never Ring Switches in a result: the game is
 Puncher's chance.
+
+## VISUAL GATE
+None for 3D: this brief changes no 3D body, glove or animation (cards, rules, numbers or a 2D page only). A page change is checked by a headless Edge screenshot that Claude opens before it reaches the owner (S577).

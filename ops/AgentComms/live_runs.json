@@ -12,6 +12,39 @@
    "title": "Your Breachway idea: the fighter's body as a ship - discipline cards on each body part are your deck, pools from 50 toward 100; design, a small probe, two critics at 8+",
    "brief": "ops/research/TASK_BUILD1.md",
    "note": "S570 BLOCKED: critics 6/6 and 4/4 - round 4 must make a hurt part take cards (S571)"
+  },
+  "MMCPLAY1": {
+   "id": "MMCPLAY1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c1)",
+   "started": "2026-11-28T19:45",
+   "eta": "3-5 h",
+   "title": "Our agents play Mixed Martial Cards in the background and report what of its structure would help Puncher's chance",
+   "brief": "ops/research/TASK_MMCPLAY1.md",
+   "note": "S577 resume: ops/research/RESUME_S577_MMCPLAY1.md"
+  },
+  "CUP28L": {
+   "id": "CUP28L",
+   "status": "done",
+   "seat": "ziva+dola",
+   "agent": "Ziva chat (7012) + Dola (cici), driver versus_by_message",
+   "started": "2026-11-28T19:28",
+   "eta": "30 min",
+   "title": "Script-your-fighter bout r28L: Ziva (Silk) v Dola (Body Shop) on the fixed rules - balance, bugs with fixes, build rating, ideas",
+   "brief": "ops/research/TASK_CUPZIVA577A.md",
+   "note": "E:/FightCamp/tmp/octcup4/r28l_ziva_v_dola - Ziva KO R2; collected ops/research/octagon/cup4_s577/"
+  },
+  "CUP31L": {
+   "id": "CUP31L",
+   "status": "running",
+   "seat": "ziva+dola",
+   "agent": "Ziva chat (7012) + Dola (cici)",
+   "started": "2026-11-28T19:45",
+   "eta": "30 min",
+   "title": "Script-your-fighter bout r31L: Ziva (Long Night, out) v Dola (Truck, press) on the S577 rules",
+   "brief": "ops/research/TASK_CUPZIVA577C.md",
+   "note": "E:/FightCamp/tmp/octcup4/r31l_ziva_v_dola"
   }
  },
  "codex_budget": {

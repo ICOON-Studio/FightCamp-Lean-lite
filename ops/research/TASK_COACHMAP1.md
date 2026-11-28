@@ -71,3 +71,6 @@ VISUAL: none
 ## Result
 `ops/research/DESIGN_COACHMAP1.md` committed on main by pathspec (`git commit -m "..." -- <path>`); do not push; do
 not ask questions: decide, and write what you decided at the top of the page under "Decided while writing".
+
+## VISUAL GATE
+None for 3D: this brief changes no 3D body, glove or animation (cards, rules, numbers or a 2D page only). A page change is checked by a headless Edge screenshot that Claude opens before it reaches the owner (S577).

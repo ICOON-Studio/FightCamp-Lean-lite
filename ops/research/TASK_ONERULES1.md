@@ -31,3 +31,6 @@ the interactions ARE the measure - each addition is measured alone first (done b
 - RED_TEST: grep "guards nothing before its feint" proto/twohands/kick.html -> 0 (should be 1)
 - REGRESSION: page_play_test.mjs on every page, kick_test.mjs, head_test.mjs, rules_test.mjs, anim_check.mjs
 - VISUAL: a full-size still of kick.html and head.html after the rebuild
+
+## VISUAL GATE
+None for 3D: this brief changes no 3D body, glove or animation (cards, rules, numbers or a 2D page only). A page change is checked by a headless Edge screenshot that Claude opens before it reaches the owner (S577).

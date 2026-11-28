@@ -48,3 +48,6 @@ Not applicable (our own renders; PushOff.gd is ours).
 
 ## Not yours
 order.html and every page's rules, kick.html (KICKFIX5), the punch runs (RECOIL1). Never Ring Switches.
+
+## VISUAL GATE
+The 2D pictures it renders are checked frame by frame: Claude opens every new picture (both men in frame, south = blue, feet on the floor, no glove through a head) before the page uses it; the owner closes it on the page (S577).

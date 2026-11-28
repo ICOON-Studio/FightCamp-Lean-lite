@@ -1,0 +1,18 @@
+Dola: a1=in,fwd,twitch a2=in,fwd,lhook3 hard=1 commit=1
+  WHY: Twitch Feint first to beat Ziva's likely long-range counters/defends, gain Lead + tell, step in; second exchange step in fully, commit with Lead Hook at Close (Pressure bonus +1 speed), hard for extra damage — punishes out-fighter staying at Long, cuts cage space, applies forward momentum early
+Dola: a1=in,fwd,twitch a2=in,fwd,lhook3 hard=1
+  WHY: Removed commit — momentum starts at 0 so commit invalid. First action: step in, lean forward, Twitch Feint to test Ziva, gain Lead + tell if he counters/defends. Second action: continue forward, close distance, throw Lead Hook with hard for +1 damage — Pressure fighter's strength is inside power, force Ziva back early
+Dola: a1=stay,fwd,liver3 a2=stay,fwd,upper3 hard=1 commit=1
+  WHY: Tell confirms Ziva can only play Feint/Defend — attacks beat both. First: Liver Hook cuts his max stamina, chips body health. Second: Rear Uppercut at Close with hard+commit (momentum=2 valid) for massive head damage to finish the round strong; no need to move — cage already closed.
+Dola: a1=stay,fwd,pull3 a2=in,fwd,liver3 hard=1
+  WHY: Ziva just used Slip & Counter Jab twice in a row — he favors counters when stepping out. Pull Counter Cross catches any Mid attack and takes back the Lead; if he counters/defends instead, I punish his predictable step-out pattern by closing in and landing a heavy Liver Hook to drain his stamina and body health, momentum 3 makes hard safely worth it
+Dola: a1=in,fwd,twitch a2=in,fwd,liver3 hard=1
+  WHY: Stamina is low so start with cost-free Twitch Feint to test Ziva, gain Lead + tell without spending stamina. Step in both times to pressure his WINDED body — Liver Hook hits his already damaged body, cuts his max stamina further, and hard=1 capitalizes on Pressure power while his Defends recover less stamina.
+Dola: a1=stay,fwd,pull3 a2=in,fwd,jab
+  WHY: Ziva has used Slip & Counter Jab twice consecutively to step-in punches — Pull Counter Cross punishes that exact habit at Mid, wins back the Lead on his miss; with only 2 stamina kept first cost manageable, second action low-cost Jab steps in safely, claims Lead if he overcommits, preserves remaining stamina
+Dola: a1=stay,fwd,lguard a2=in,fwd,overhand
+  WHY: Down to 2 stamina — Guard first is free, blocks his counters, recovers stamina, stops the damage bleed. Ziva's pinned at 0 cage space, can't step back; second action Overhand Right hits hard through any block, capitalizes on full momentum 3 for maximum damage to claw back this round before the bell.
+Dola: a1=stay,fwd,feel a2=stay,fwd,twitch
+  WHY: STAGGERED means no stepping in first exchange — Range Jab works safely at Long, costs only 1 stamina, keeps pressure without moving. Second exchange Twitch Feint: beats his counters/defends, takes Lead + tells me his colour for exchange 3, costs 0 stamina while I recover from Staggered status
+Dola: a1=stay,fwd,lhook3 a2=in,fwd,liver3 hard=1 commit=1
+  WHY: Tell confirms Feint/Defend — attacks beat both. First: Lead Left Hook with hard beats his guard/feint, lands heavy head damage, builds on momentum=2. Second: step in to Close, commit valid now momentum≥1, Liver Hook hard+commit hits his wounded body, cuts his stamina, finishes the push to the fence

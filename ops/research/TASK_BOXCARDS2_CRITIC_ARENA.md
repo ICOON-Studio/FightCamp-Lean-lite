@@ -55,3 +55,6 @@ OWNS: ops/research/BOXCARDS2_CRITIC_ARENA.md
 RED_TEST: none (a critic page)
 REGRESSION: `node --test proto/boxcards/boxcards2.test.mjs` stays 18 of 18; put `RESULT: proto/boxcards/boxcards2.test.mjs -> pass 18` in the PR body
 VISUAL: none
+
+## VISUAL GATE
+None for 3D: this brief changes no 3D body, glove or animation (cards, rules, numbers or a 2D page only). A page change is checked by a headless Edge screenshot that Claude opens before it reaches the owner (S577).

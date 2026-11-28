@@ -146,3 +146,6 @@ Where this addendum and the text above disagree, the addendum wins.
   the three measures of "Measure and print"; the feedback-loop prints and whether any STOP fired; the two bot bouts
   turn by turn; win rates before and after; what you left out and why. Then stop: the coordinator plays it and sends
   section 9 to the critics. Do not ask questions: decide, and write what you decided.
+
+## VISUAL GATE
+None for 3D: this brief changes no 3D body, glove or animation (cards, rules, numbers or a 2D page only). A page change is checked by a headless Edge screenshot that Claude opens before it reaches the owner (S577).

@@ -100,3 +100,6 @@ Not applicable (our own rules).
 ## Not yours
 order.html and every other page, ring_ui.js / body_ui.js / hand_ui.js / strip_ui.js / clock_ui.js, balance.mjs, kick.html.
 No public push. Never "Ring Switches"; the game is Puncher's chance.
+
+## VISUAL GATE
+None for 3D: this brief changes no 3D body, glove or animation (cards, rules, numbers or a 2D page only). A page change is checked by a headless Edge screenshot that Claude opens before it reaches the owner (S577).

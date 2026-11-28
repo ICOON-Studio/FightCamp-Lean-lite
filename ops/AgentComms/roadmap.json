@@ -5451,7 +5451,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-11-28 13:11 board_sync",
+  "updated": "2026-11-28 19:40 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5629,21 +5629,15 @@
   "working_now": [],
   "next": [
    {
-    "id": "LIMBPLAY1",
-    "who": "operator",
-    "title": "Your play: 'Script your fighter' (limb.html) - pick legs, body, hands for 2 actions, then roll",
+    "id": "LIMBNEXT1",
+    "who": "claude",
+    "title": "Script your fighter: the testers' open asks - feints take two of three rewards, Pull Counter Cross trim, a why line per exchange, momentum that matters",
     "after": ""
    },
    {
-    "id": "LIMBCUP1",
-    "who": "claude",
-    "title": "Script-your-fighter in the cup: Ziva and Dola play it, balance rated",
-    "after": "LIMBPLAY1"
-   },
-   {
-    "id": "KICKCHECK1",
-    "who": "claude",
-    "title": "Kicks: Check the Kick still too strong (all seats) - measure, then a kick bout",
+    "id": "LIMBPLAY1",
+    "who": "operator",
+    "title": "Your play: 'Script your fighter' (limb.html) - pick legs, body, hands for 2 actions, then roll",
     "after": ""
    },
    {
@@ -6198,6 +6192,22 @@
   },
   "done_recently": [
    {
+    "id": "PAGE577",
+    "title": "Script your fighter page rated by Ziva and Claude (balance 5-6, fun 6, depth 6-7, clarity 5); their bugs fixed"
+   },
+   {
+    "id": "CUP31L",
+    "title": "Bouts r28L-r31L on the new rules; every tester bug fixed or checked (v0.577.1-.6)"
+   },
+   {
+    "id": "LIMBFIX577",
+    "title": "Script your fighter: counters meet a man stepping in, no free stick and move, a card that cannot be thrown says so (bout r27L: Dola KO R1)"
+   },
+   {
+    "id": "KICKCHECK1",
+    "title": "Check the Kick twice a round (every tester: too strong) - bots 40-57%"
+   },
+   {
     "id": "CUP24",
     "title": "Cup r24: Pressure 3.5, balance 5.0 - seats never saw discard (fixed)"
    },
@@ -6356,64 +6366,6 @@
   "map": {
    "done_earlier": [
     {
-     "text": "You picked ours (v6.9)",
-     "who": "claude"
-    },
-    {
-     "text": "Pressure: your 4 answers built",
-     "who": "claude"
-    },
-    {
-     "text": "Fight page from your picture",
-     "who": "claude"
-    },
-    {
-     "text": "Cards: arrows for the step",
-     "who": "claude"
-    },
-    {
-     "text": "Status warnings, one table",
-     "who": "claude"
-    },
-    {
-     "text": "Cup r22+r23: ours 6.25",
-     "who": "claude"
-    },
-    {
-     "text": "v6.7: 3 rating fixes + way out",
-     "who": "claude"
-    },
-    {
-     "text": "Your v2.7 balanced: lite mode",
-     "who": "claude"
-    },
-    {
-     "text": "Cup r18: balance asks",
-     "who": "claude"
-    },
-    {
-     "text": "Balance #2: v6.7 7.75, lite 6.75",
-     "who": "claude"
-    },
-    {
-     "text": "Cup r19 + v6.9: counter at Long",
-     "who": "claude"
-    },
-    {
-     "text": "Balance #3: v6.9 8.0, lite 7.25",
-     "who": "claude"
-    },
-    {
-     "text": "Cup r20: v6.9 fun 8 depth 8",
-     "who": "claude"
-    },
-    {
-     "text": "Cup r21: lite 7.0/7.0",
-     "who": "claude"
-    }
-   ],
-   "done_session": [
-    {
      "text": "Cup r24: Pressure 3.5, bal 5.0",
      "who": "claude"
     },
@@ -6443,6 +6395,68 @@
     },
     {
      "text": "Your notes on limb.html, all built",
+     "who": "claude"
+    },
+    {
+     "text": "You picked ours (v6.9)",
+     "who": "claude"
+    },
+    {
+     "text": "Pressure: your 4 answers built",
+     "who": "claude"
+    },
+    {
+     "text": "Fight page from your picture",
+     "who": "claude"
+    },
+    {
+     "text": "Cards: arrows for the step",
+     "who": "claude"
+    },
+    {
+     "text": "Status warnings, one table",
+     "who": "claude"
+    },
+    {
+     "text": "Cup r22+r23: ours 6.25",
+     "who": "claude"
+    }
+   ],
+   "done_session": [
+    {
+     "text": "Bout r27L: Dola KO'd Ziva",
+     "who": "claude"
+    },
+    {
+     "text": "Fix: counters meet a step-in",
+     "who": "claude"
+    },
+    {
+     "text": "No free stick and move (limb)",
+     "who": "claude"
+    },
+    {
+     "text": "Check the Kick: twice a round",
+     "who": "claude"
+    },
+    {
+     "text": "Bout r28L: Ziva KO'd Dola",
+     "who": "claude"
+    },
+    {
+     "text": "Bout r30L: Iron beat Ghost",
+     "who": "claude"
+    },
+    {
+     "text": "Bout r31L: Truck beat Long Night",
+     "who": "claude"
+    },
+    {
+     "text": "Page playtest: Ziva + Claude",
+     "who": "claude"
+    },
+    {
+     "text": "Ropes on the page",
      "who": "claude"
     }
    ],
@@ -7014,11 +7028,11 @@
      "who": "claude"
     },
     {
-     "text": "Kicks: Check the Kick too strong",
+     "text": "Feints: two of three rewards",
      "who": "claude"
     }
    ],
-   "session": "S576"
+   "session": "S577"
   }
  },
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
