@@ -43,7 +43,7 @@ async function playRun(n, onHit) { const r = rowOf(n); if (!r) return; const c =
 function hold(rng) { const n = pick(`blue_both_high_high${suf(rng)}`, 'blue_both_high_high', 'blue_guard'); if (n) { window.range = rng; warm([n]).then(() => { $('pic').src = 'img/anim/' + rowOf(n).files[0]; }); } }
 
 /* which picture shows an exchange: a card -> a punch family, the log lines -> landed / blocked / missed */
-const BASE = { jab: 'jab', feel: 'jab', cross3: 'cross', lhook3: 'lead_hook', liver3: 'body_hook', overhand: 'overhand', upper3: 'rear_uppercut', slip3: 'jab', lchk: 'lead_hook', pull3: 'cross' };
+const BASE = { jab: 'jab', feel: 'jab', cross3: 'cross', lhook3: 'lead_hook', liver3: 'body_hook', overhand: 'overhand', upper3: 'rear_uppercut', slip3: 'jab', lchk: 'lead_hook', pull3: 'cross', lowk: 'low_kick', bodyk: 'low_kick', teep: 'low_kick' };   /* S576 kicks: the body kick and the push kick show the low kick until their own pictures exist */
 const SIDE = ['blue', 'red'];
 function outcome(k, lines) { const mine = lines.filter((l) => l.k === k).map((l) => l.t).join(' | '), his = lines.filter((l) => l.k === 1 - k).map((l) => l.t).join(' | ');
   if (/lands \d+ to the (head|body)/.test(mine) && !/chip through|guard leaks/.test(mine)) return 'landed';
@@ -62,7 +62,7 @@ function planRuns(res, r0, r1) { cards = [res.you, res.him]; const T = cards.map
 
 /* ---- the bout ---- */
 let G, sel = null, combo = [], keep, busy = false, prev = null, flip = null, moved = null, alerts = [[], []];
-const snap = () => { const T = table(G); return [T.you, T.him].map((P) => ({ head: P.head, body: P.body, bodyMax: P.bodyMax, st: P.st, cage: P.cage })); };
+const snap = () => { const T = table(G); return [T.you, T.him].map((P) => ({ head: P.head, body: P.body, bodyMax: P.bodyMax, st: P.st, stMax: P.stMax, stStart: P.stStart, cage: P.cage })); };
 const alertHtml = (k) => alerts[k].length ? `<div class="alerts">${alerts[k].map((a) => `<div class="alert ${a.sev}"><b>${esc(a.title)}</b><span>${esc(a.says)}</span></div>`).join('')}</div>` : '';
 /* S575 (owner: "show the opponent's move too after the cards flip"): both played cards, each in its man's panel (nothing near
    the fighters), with where that card takes the pair by the rules; after the exchange the range sign says whose card moved them */

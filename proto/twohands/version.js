@@ -4,6 +4,12 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.576.3', date: '2026-11-28', items: [
+    'WORN DOWN is no longer shown after one body shot. A body shot that costs maximum stamina now says just that: MAX STAMINA -1. WORN DOWN (red) shows once his maximum stamina is down by a quarter or more, with how much is left (e.g. 12 of 17).'] },
+  { v: '0.576.2', date: '2026-11-28', items: [
+    'New test page limb.html (your idea): plan 2 actions at a time - for each pick LEGS (step out, stay, step in), BODY (lean back, upright, lean in) and HANDS (a card) - then ROLL: his 2 actions show and both play with the v6.9 rules. Leaning in builds momentum (up to 3: punches +1 at 2, and you can COMMIT a combo). Hard: +1 damage, costs 1 more stamina, 1 slower. The one-card fight page is unchanged.'] },
+  { v: '0.576.1', date: '2026-11-28', items: [
+    'Kickboxers on the fight page (your four answers): pick Nok "Shin" Saetang or Dara "Scythe" Okoye. Low Kick (three that land leave him HOBBLED: -1 speed the rest of the round), Round Kick to the Body (drains stamina), Push Kick (back out to Long). A kick that lands opens one punch, no Lead needed. No kick works at Close. A boxer against a kickboxer always has Check the Kick: his shin takes it. The body kick and the push kick show the low kick picture until their own pictures are made.'] },
   { v: '0.575.12', date: '2026-11-28', items: [
     'The fight: a big warning in the hurt man’s panel when a status hits - ROCKED, STAGGERED, CUT OVER THE EYE, CUT WIDER (one more and the doctor stops it), WORN DOWN, DRAINED, WINDED, ON THE ROPES, SPENT. Red = big loss now, gold = a lasting cost, blue = position. It pulses and stays 7 seconds; the tag stays after.',
   ] },

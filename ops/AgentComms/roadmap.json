@@ -3,19 +3,10 @@
  "updated": "2026-11-28",
  "author": "claude S294",
  "now": {
-  "id": "S575",
-  "owner": "S575 (Opus 5.5)",
+  "id": "S576",
+  "owner": "S576 (Opus 5.5)",
   "updated": "2026-11-28",
-  "summary": "S575 (Opus 5.5): owner picked OURS, v6.9 (Q-S294-351: balance r22+r23 v6.9 6.25 v LITE 4.5; Pressure 3-4 from three seats). Pressure from his four answers, ON in v6.9: Walk Him Down (always there at Long, free, blocks head, steps to Mid, a feint gets nothing, cuts off the ring 1 room), Check Hook is the answer (walkCheck), body shots drain 2, +2 stamina between rounds; also roundKeep 2, holdTwice, ctrCtr, pressWalk, heavyGap, fakeFwd ON; tieStraight measured OFF (Truck 61-62%). Bots 43-56%. fight.html built from his approved mockup (hand under the ring, damage = speed size, ropes, Lead, tell, flipped cards in the panels, the move arrow, status warnings from status_fx.js, fighters play each exchange). Board page buttons: only the fight and What changed. v0.575.1 -> 0.575.12.",
-  "next_action": "S576: (0) COLLECT cup r24 John (Truck) v Kalli (Snapshot), v6.9 balance=1 (E:/FightCamp/tmp/octcup4/r24_john_v_kalli, ran in the background at S575 end); REPLAY Claude (Metronome) v Maria (Body Shop): stopped at the handover, folder r24_claude_v_maria_stopped - start fresh at r24_claude_v_maria seed=242. Bar: Pressure 5 (just right) from the seats with his rules; if still 3-4 the ready lever is tieStraight (OFF, Truck 61-62% on bots). (1) KICKBOXING on v6.9 (owner: 'Cup check, then kicks'): ask him how a kickboxer fights (like the Pressure questions), build kick cards + their effects into status_fx.js, bots, cup.",
-  "last_working_commit": "629f96580",
-  "verified_playable": "Builds/ exported in S556 (the S547 game plus S548's two changes: the 3D fight throws the body cross, the trial evening's pictures show the prospect's own body; pro_body_jab is on disk and unused by the game). Ring Switches (a browser toy): one beat played in the browser in S556 against the Jabber - both men threw a body jab, both landed, no console error; rules_test 34 pass; anim_check 124 runs PASS.",
-  "incomplete_blocked": "Cup r24: John v Kalli running in the background at handover; Claude v Maria stopped (replay). No Godot code changed: no export. fight.html checked by auto-play (18 exchanges to a stoppage, no console errors) and headless screenshots; the owner has played it and steered the HUD.",
-  "next_acceptance": "Each run judged against its bars; the feint correction on the page with the loop under 30% and the feint still in 3% of beats; his friend plays one whole online bout.",
-  "awaiting_operator": [
-   "Cup r24 result (balance with his Pressure rules)",
-   "Kickboxing questions (next session)"
-  ]
+  "summary": "S576 (Opus 5.5): cup r24 (v6.9, his Pressure rules) balance 5.0, Pressure 3.5 - root cause found: seats were never told about discard (fixed in form + help). KICKS on v6.9 from his four answers (kick then punch, body kick drain, bad inside, check the low kick): kicks_v69.mjs, kickLong ON, a missed Check the Kick costs 2; bots 43-58%; cup r25K/r26K (Claude, Ziva, Dola): Kickboxer 3/3/4/3/3/6 - Check the Kick still too strong (all seats). Kickboxers on fight.html (v0.576.1). STRIP test (6 slots, one change a reveal): strip_mode.mjs, bots 33-62%, Close 3% -> 28%. HIS NEW CORE IDEA, talked through (legs + one hand an action, 2 actions a roll, momentum to 3, preset feet, speed settles clashes, commit, hard switch): limb_mode.mjs + limb_sim.mjs, balanced 40-56% (steps resolve together; Pressure crutches removed in this mode; counter-puncher +3 on a man coming in; Truck 8/5 here); limb.html clickable test page (v0.576.2). Grok bots out of quota: cup r25 boxing paused. Asked: retire the old strip page (order.html) and its online play - unanswered."
  },
  "next": "S562: see NEXT_SESSION_PROMPT.md - collect four Arena runs, then the body view as the main page's way to pick (his Q-343).",
  "assessment": {
@@ -2536,6 +2527,12 @@
    "date": "2026-11-28",
    "model": "Opus 5.5",
    "summary": "S575 (Opus 5.5): owner picked OURS, v6.9 (Q-S294-351: balance r22+r23 v6.9 6.25 v LITE 4.5; Pressure 3-4 from three seats). Pressure from his four answers, ON in v6.9: Walk Him Down (always there at Long, free, blocks head, steps to Mid, a feint gets nothing, cuts off the ring 1 room), Check Hook is the answer (walkCheck), body shots drain 2, +2 stamina between rounds; also roundKeep 2, holdTwice, ctrCtr, pressWalk, heavyGap, fakeFwd ON; tieStraight measured OFF (Truck 61-62%). Bots 43-56%. fight.html built from his approved mockup (hand under the ring, damage = speed size, ropes, Lead, tell, flipped cards in the panels, the move arrow, status warnings from status_fx.js, fighters play each exchange). Board page buttons: only the fight and What changed. v0.575.1 -> 0.575.12."
+  },
+  {
+   "id": "S576",
+   "date": "2026-11-28",
+   "model": "Opus 5.5",
+   "summary": "S576 (Opus 5.5): cup r24 (v6.9, his Pressure rules) balance 5.0, Pressure 3.5 - root cause found: seats were never told about discard (fixed in form + help). KICKS on v6.9 from his four answers (kick then punch, body kick drain, bad inside, check the low kick): kicks_v69.mjs, kickLong ON, a missed Check the Kick costs 2; bots 43-58%; cup r25K/r26K (Claude, Ziva, Dola): Kickboxer 3/3/4/3/3/6 - Check the Kick still too strong (all seats). Kickboxers on fight.html (v0.576.1). STRIP test (6 slots, one change a reveal): strip_mode.mjs, bots 33-62%, Close 3% -> 28%. HIS NEW CORE IDEA, talked through (legs + one hand an action, 2 actions a roll, momentum to 3, preset feet, speed settles clashes, commit, hard switch): limb_mode.mjs + limb_sim.mjs, balanced 40-56% (steps resolve together; Pressure crutches removed in this mode; counter-puncher +3 on a man coming in; Truck 8/5 here); limb.html clickable test page (v0.576.2). Grok bots out of quota: cup r25 boxing paused. Asked: retire the old strip page (order.html) and its online play - unanswered."
   }
  ],
  "blocked_on_operator": [],
@@ -5632,16 +5629,34 @@
   "working_now": [],
   "next": [
    {
-    "id": "CUP24",
-    "who": "claude",
-    "title": "Cup round 24 on ours (v6.9) with your Pressure rules: is Pressure just right now? (John v Kalli ran; Claude v Maria to replay)",
+    "id": "LIMBPLAY1",
+    "who": "operator",
+    "title": "Your play: 'Script your fighter' (limb.html) - pick legs, body, hands for 2 actions, then roll",
     "after": ""
    },
    {
-    "id": "KICKV69",
+    "id": "LIMBCUP1",
     "who": "claude",
-    "title": "Kickboxing on ours (v6.9): your answers on how a kickboxer fights, then his cards and effects",
-    "after": "CUP24"
+    "title": "Script-your-fighter in the cup: Ziva and Dola play it, balance rated",
+    "after": "LIMBPLAY1"
+   },
+   {
+    "id": "KICKCHECK1",
+    "who": "claude",
+    "title": "Kicks: Check the Kick still too strong (all seats) - measure, then a kick bout",
+    "after": ""
+   },
+   {
+    "id": "CUP25",
+    "who": "claude",
+    "title": "Cup round 25 (boxing, discard now shown) - waits on the Grok bots quota",
+    "after": ""
+   },
+   {
+    "id": "STRIPRETIRE",
+    "who": "operator",
+    "title": "Your call: retire the old strip page (order.html) and its online play?",
+    "after": ""
    },
    {
     "id": "ONERULES1",
@@ -6183,6 +6198,22 @@
   },
   "done_recently": [
    {
+    "id": "CUP24",
+    "title": "Cup r24: Pressure 3.5, balance 5.0 - seats never saw discard (fixed)"
+   },
+   {
+    "id": "KICKV69",
+    "title": "Kicks on v6.9 from your four answers; kickboxers on the fight page"
+   },
+   {
+    "id": "STRIP2",
+    "title": "Strip test: 6 slots a round, one change after each reveal"
+   },
+   {
+    "id": "LIMB1",
+    "title": "Your script-your-fighter idea: rules, balance 40-56%, test page"
+   },
+   {
     "title": "You picked ours (v6.9); your Pressure fighter built from your four answers",
     "who": "claude",
     "when": "2026-11-28"
@@ -6325,6 +6356,30 @@
   "map": {
    "done_earlier": [
     {
+     "text": "You picked ours (v6.9)",
+     "who": "claude"
+    },
+    {
+     "text": "Pressure: your 4 answers built",
+     "who": "claude"
+    },
+    {
+     "text": "Fight page from your picture",
+     "who": "claude"
+    },
+    {
+     "text": "Cards: arrows for the step",
+     "who": "claude"
+    },
+    {
+     "text": "Status warnings, one table",
+     "who": "claude"
+    },
+    {
+     "text": "Cup r22+r23: ours 6.25",
+     "who": "claude"
+    },
+    {
      "text": "v6.7: 3 rating fixes + way out",
      "who": "claude"
     },
@@ -6355,55 +6410,35 @@
     {
      "text": "Cup r21: lite 7.0/7.0",
      "who": "claude"
-    },
-    {
-     "text": "C: drive cleared (your yes)",
-     "who": "claude"
-    },
-    {
-     "text": "Cup r13 v5.3: fun 7.5",
-     "who": "claude"
-    },
-    {
-     "text": "v6 = your v2.7 + your Tell",
-     "who": "claude"
-    },
-    {
-     "text": "v6.1: what 2.7 missed, fixed",
-     "who": "claude"
-    },
-    {
-     "text": "Cup r14-r16 on v6: best 7.5",
-     "who": "claude"
-    },
-    {
-     "text": "Statuses: stagger, cut, rock",
-     "who": "claude"
     }
    ],
    "done_session": [
     {
-     "text": "You picked ours (v6.9)",
+     "text": "Cup r24: Pressure 3.5, bal 5.0",
      "who": "claude"
     },
     {
-     "text": "Pressure: your 4 answers built",
+     "text": "Fix: seats never saw discard",
      "who": "claude"
     },
     {
-     "text": "Fight page from your picture",
+     "text": "Kicks on v6.9: your 4 answers",
      "who": "claude"
     },
     {
-     "text": "Cards: arrows for the step",
+     "text": "Kickboxers on the fight page",
      "who": "claude"
     },
     {
-     "text": "Status warnings, one table",
+     "text": "Strip test: 6 slots a round",
      "who": "claude"
     },
     {
-     "text": "Cup r22+r23: ours 6.25",
+     "text": "Your idea: script your fighter",
+     "who": "claude"
+    },
+    {
+     "text": "Kick r26K: Dola beat Ziva",
      "who": "claude"
     }
    ],
@@ -6458,10 +6493,6 @@
     },
     {
      "text": "BUILD1: body as a ship (worker)",
-     "who": "claude"
-    },
-    {
-     "text": "Cup r24: Pressure with your rules",
      "who": "claude"
     }
    ],
@@ -6963,17 +6994,29 @@
      "who": "claude"
     },
     {
-     "text": "Kickboxing on ours: your answers",
+     "text": "Your call: retire the strip page",
+     "who": "claude"
+    },
+    {
+     "text": "Cup r25 boxing (discard on)",
+     "who": "claude"
+    },
+    {
+     "text": "Your play: Script your fighter",
+     "who": "claude"
+    },
+    {
+     "text": "Kicks: Check the Kick too strong",
      "who": "claude"
     }
    ],
-   "session": "S575"
+   "session": "S576"
   }
  },
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
  "last_working_commit": "5c2eda7e6",
- "next_action": "S576: (0) COLLECT cup r24 John (Truck) v Kalli (Snapshot), v6.9 balance=1 (E:/FightCamp/tmp/octcup4/r24_john_v_kalli, ran in the background at S575 end); REPLAY Claude (Metronome) v Maria (Body Shop): stopped at the handover, folder r24_claude_v_maria_stopped - start fresh at r24_claude_v_maria seed=242. Bar: Pressure 5 (just right) from the seats with his rules; if still 3-4 the ready lever is tieStraight (OFF, Truck 61-62% on bots). (1) KICKBOXING on v6.9 (owner: 'Cup check, then kicks'): ask him how a kickboxer fights (like the Pressure questions), build kick cards + their effects into status_fx.js, bots, cup.",
+ "next_action": "S577: (1) his play of limb.html (http://127.0.0.1:8797/limb.html, ops board jump button 'Script your fighter') - his notes steer it; then Ziva + Dola play a limb bout (a cup tool mode is NOT built yet: versus_oct needs limb=1, actions as feet/lean/hand x2 + hard/commit). (2) Kicks: Check the Kick still the top ask (r25K/r26K all seats) - measure 'once a round' or 'costs 2 always' on the bots, then a kick bout. (3) Cup r25 boxing resumes when the Grok bots have quota (driver.json keeps state). (4) His answer: retire order.html + online play? Seats: Ziva (worker, paid to 2026-12-19), Dola (cici), Ludo; NO Arena in the cup (owner S576).",
  "next_acceptance": "Rulers vs r0: head jumps on the contact frame under 4, a head inside the other's body under 5 frames, arm out median under 4 frames with join_return green, then r1 film at two fresh blind critics 5+/10",
  "superseded_archive": [
   {

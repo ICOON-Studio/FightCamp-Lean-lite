@@ -3,6 +3,7 @@
 // engine and rules the cup bouts use (useV6 + pure / lite, exactly as versus_oct.mjs sets them).
 import { newBout, play, view, why, cost, legalCards, CARDS, PROFILES, TUNE, ROUNDS, EXCHANGES, RANGES } from './engine.mjs';
 import { useV6 } from './cards_v6.mjs';
+import { useKicks } from './kicks_v69.mjs';
 import { POOL, STYLES } from './fighters_v4.mjs';
 export { CARDS, PROFILES, TUNE, ROUNDS, EXCHANGES, RANGES, POOL, STYLES };
 
@@ -13,7 +14,7 @@ export const VERSIONS = {
 };
 export const TYPE = { A: 'Attack', C: 'Counter', F: 'Feint', D: 'Defend' };
 let rulesOn = null;
-export function setRules(v) { if (rulesOn) return rulesOn; useV6(VERSIONS[v] ? VERSIONS[v].opt : {}); rulesOn = VERSIONS[v] ? v : 'ours'; return rulesOn; }   // once per page load: the rules change the engine's tables
+export function setRules(v) { if (rulesOn) return rulesOn; useV6(VERSIONS[v] ? VERSIONS[v].opt : {}); rulesOn = VERSIONS[v] ? v : 'ours'; if (rulesOn === 'ours') useKicks();   /* S576 kicks on v6.9 (owner's four answers): two kickboxers join the pool; a boxer v boxer bout is unchanged */ return rulesOn; }   // once per page load: the rules change the engine's tables
 
 /* the cup's reader bot (pool_sim.mjs reader): answers what you played most in your last three cards, guards when tired,
    hits a rocked man; with his tell he plays against your colour */
@@ -24,7 +25,7 @@ function bot(G, hint) { const S = G.S, k = 1, r = G.r, pick = (a) => a[Math.floo
   const likely = Object.keys(cnt).sort((x, y) => cnt[y] - cnt[x])[0]; let want = likely === 'D' ? 'F' : ANSWER[likely] || 'A';
   if (S.f[0].rocked) want = 'A'; if (S.f[k].st <= 3) want = 'D'; if (hint) want = hint === 'AC' ? 'D' : r() < 0.5 ? 'A' : 'F';
   const opts = L.filter((id) => CARDS[id].type === want && id !== 'hold'), c = opts.length ? pick(opts) : pick(L);
-  const chain = S.init === k && CARDS[c] && CARDS[c].chain ? (() => { const h = [...S.f[k].hand]; h.splice(h.indexOf(c), 1); return h.filter((id) => CARDS[id].type === 'A').slice(0, 2); })() : [];
+  const kc = TUNE.kicks && CARDS[c] && CARDS[c].kick && !CARDS[c].push; const chain = kc ? (() => { const h = [...S.f[k].hand]; h.splice(h.indexOf(c), 1); return h.filter((id) => CARDS[id].type === 'A' && !CARDS[id].kick).slice(0, 1); })() : S.init === k && CARDS[c] && CARDS[c].chain ? (() => { const h = [...S.f[k].hand]; h.splice(h.indexOf(c), 1); return h.filter((id) => CARDS[id].type === 'A').slice(0, 2); })() : [];
   return { card: c, then: chain, react: S.f[k].hand.find((id) => ['C', 'D'].includes(CARDS[id].type)) || null, discard: S.f[k].hand.find((id) => id !== c && why(S, k, id)) || null }; }
 const colourOf = (id) => (!CARDS[id] ? '' : ['A', 'C'].includes(CARDS[id].type) ? 'AC' : 'FD');
 const tellOn = (G, x) => G.S.f[x].tellAt === G.S.n + 1;
@@ -45,7 +46,7 @@ export function table(G) { const S = G.S, F = S.f[0], O = S.f[1], txt = view(S, 
   const st = /STATUS - YOU: (.*?)\. HIM: (.*?)(?: - HIS CUT SHOWS YOU: \w+)?\.$/m.exec(txt);
   const ids = [...new Set([...F.hand, ...legalCards(S, 0).filter((id) => CARDS[id] && CARDS[id].virtual), ...(CARDS.stance && TUNE.stance ? ['stance'] : [])])];
   const hand = ids.filter((id) => CARDS[id]).map((id) => ({ ...CARDS[id], code: CARDS[id].id, id, count: F.hand.filter((x) => x === id).length, always: !!CARDS[id].virtual, now: now[id] ?? CARDS[id].spd, dmgNow: dmgNow(S, 0, CARDS[id]), cost: cost(S, 0, id), why: why(S, 0, id) || '' }));
-  const side = (X) => ({ name: PROFILES[X.prof].n, style: STYLES[POOL[X.prof] ? POOL[X.prof].style : 'out'] ? STYLES[POOL[X.prof].style].n : '', trait: PROFILES[X.prof].trait || '', head: X.head, headMax: X.headMax, body: X.body, bodyMax: X.bodyMax, st: X.st, stMax: X.stMax, cage: X.cage, rocked: !!X.rocked, cards: X.hand.length });
+  const side = (X) => ({ name: PROFILES[X.prof].n, style: STYLES[POOL[X.prof] ? POOL[X.prof].style : 'out'] ? STYLES[POOL[X.prof].style].n : '', trait: PROFILES[X.prof].trait || '', head: X.head, headMax: X.headMax, body: X.body, bodyMax: X.bodyMax, st: X.st, stMax: X.stMax, stStart: PROFILES[X.prof].st, cage: X.cage, rocked: !!X.rocked, cards: X.hand.length });
   return { round: S.round, ex: S.ex, rounds: ROUNDS, exchanges: EXCHANGES, range: S.range, lead: S.init < 0 ? 'none' : S.init === 0 ? 'you' : 'him',
     judges: [S.score[0], S.score[1]], thisRound: [S.roundDmg[0] + S.roundCtr[0], S.roundDmg[1] + S.roundCtr[1]], you: side(F), him: side(O),
     statusYou: st && st[1] !== 'none' ? st[1] : '', statusHim: st && st[2] !== 'none' ? st[2] : '',

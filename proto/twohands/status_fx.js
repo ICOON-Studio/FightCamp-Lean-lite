@@ -12,8 +12,14 @@ export const STATUS_FX = [
   { id: 'cutw', sev: 'red', title: (m) => `CUT WIDER ${m[1]} / ${m[2]}`, says: (m) => (+m[2] - +m[1] <= 1 ? 'one more and the doctor stops it' : `the doctor stops it at ${m[2]}`), line: /cut opens wider \(cut (\d+) of (\d+)/ },
   { id: 'liver', sev: 'amber', title: 'LIVER SHOT', says: () => 'maximum stamina -2', line: /liver shot: maximum stamina/ },
   { id: 'body', sev: 'amber', title: 'BODY DAMAGE', says: () => 'maximum stamina -2', line: /body damage: maximum stamina/ },
-  { id: 'worn', sev: 'amber', title: 'WORN DOWN', says: (m) => `maximum stamina -${m[1]}`, line: /his maximum stamina -(\d+)/ },
+  /* S576 (owner: 'worn down needs balancing or different wording, cant be worn down with the second punch'): one body shot says what it did; WORN DOWN is a state - his maximum stamina down by a quarter or more */
+  { id: 'worndown', sev: 'red', title: 'WORN DOWN', says: (m, P) => `maximum stamina ${P ? P.stMax + ' of ' + P.stStart : 'down a quarter'}`, state: (P, Q) => !!P.stStart && P.stMax <= P.stStart * 0.75 && !(Q.stMax <= Q.stStart * 0.75) },
+  { id: 'worn', sev: 'amber', title: (m) => `MAX STAMINA -${m[1]}`, says: () => 'the body shot takes his wind', line: /his maximum stamina -(\d+)/ },
   { id: 'drain', sev: 'amber', title: 'DRAINED', says: (m) => `-${m[1]} stamina from the body shot`, line: /drains him: -(\d+) stamina/ },
+  /* S576 KICKBOXER (owner: 'Kick then punch', 'Body kick drain', 'Bad inside', 'Check the low kick') - the body kick's drain is the row above */
+  { id: 'hobbled', sev: 'red', title: 'HOBBLED', says: () => 'legs gone: -1 speed the rest of the round', line: /is HOBBLED/ },
+  { id: 'checked', sev: 'amber', title: 'KICK CHECKED', says: (m) => `his own shin took it - legs ${m[1]} / 3`, line: /CHECKED: .*\(legs (\d+) of 3\)/ },
+  { id: 'legs', sev: 'amber', title: (m) => `LEGS ${m[1]} / 3`, says: () => 'at 3 he is hobbled', line: /low kick bites .*\(legs (\d+) of 3\)/ },
   { id: 'winded', sev: 'amber', title: 'WINDED', says: () => 'body at half: guards give 1 less back', state: (P, Q) => P.body <= P.bodyMax / 2 && !(Q.body <= Q.bodyMax / 2) },
   { id: 'ropes', sev: 'blue', title: 'ON THE ROPES', says: () => 'no stepping out; punches land +1', state: (P, Q) => P.cage <= 0 && Q.cage > 0 },
   { id: 'spent', sev: 'amber', title: 'SPENT', says: () => 'under 3 stamina', state: (P, Q) => P.st < 3 && Q.st >= 3 },
@@ -23,6 +29,6 @@ export const STATUS_FX = [
 export function warningsOf(lines, now, before) { const out = [[], []];
   for (const e of lines) { if (e.k !== 0 && e.k !== 1) continue;
     for (const fx of STATUS_FX) { if (!fx.line) continue; const m = fx.line.exec(e.t); if (m) out[e.k].push(make(fx, m)); } }
-  for (const k of [0, 1]) for (const fx of STATUS_FX) if (fx.state && before && fx.state(now[k], before[k])) out[k].push(make(fx, []));
+  for (const k of [0, 1]) for (const fx of STATUS_FX) if (fx.state && before && fx.state(now[k], before[k])) out[k].push(make(fx, [], now[k]));
   return out; }
-const make = (fx, m) => ({ id: fx.id, sev: fx.sev, title: typeof fx.title === 'function' ? fx.title(m) : fx.title, says: fx.says(m) });
+const make = (fx, m, P) => ({ id: fx.id, sev: fx.sev, title: typeof fx.title === 'function' ? fx.title(m) : fx.title, says: fx.says(m, P) });

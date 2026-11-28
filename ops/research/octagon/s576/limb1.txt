@@ -1,0 +1,13 @@
+S576 LIMB SCRIPT probe 1 (owner's idea, talked through: one action = legs + one hand; momentum builds to 3; preset feet;
+speed settles clashes; commit starts a combo; power switch hard/normal). proto/octagon/limb_sim.mjs, v6.9 rules, 8 boxers,
+bots read his last three cards (as pool_sim), n=40 a pair.
+1. first build, a step back resolved AFTER the punches: Truck 72-73, Body Shop 65-70, Iron 63-67 ... Ghost 36-38, Long Night 36-37
+   - knobs that did NOT move it: momentum damage (limbMom), counter bonus v momentum (limbCtr/limbCtrAt), the power switch
+     (limbNoHard), the old Pressure fixes (pressEngine/bodyDrain/chipPress/pocket), a price on stepping in while punching
+     (limbStepSpd/limbStepSt), random v reading bots.
+   - WHY: a step in happens before the punches, a step back after them - the Pressure man picks every range.
+2. limbOutPre (ON): both men's steps happen together, before the punches (in + out cancel), a punch lands only where its
+   card reaches after the steps: Truck 64-65, Body Shop 58-59, Iron 55-56, Long Night 46-48, Metronome 47, Silk 46-49,
+   Snapshot 41-44, Ghost 37-39. Finishes 23-24%. Actions not playable 4-6% (the strip: 11%).
+Still open: Truck (also 55-58 in the one-card fight) and the counter-punchers (Ghost under 40). Bots commit ~0.5 a bout and
+rarely build momentum: commit and momentum need players to judge.

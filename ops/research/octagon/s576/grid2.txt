@@ -1,0 +1,13 @@
+[kick=1 s7] truck 58% snapshot 54% iron 54% bodyshop 53% shin 52% ghost 48% silk 48% metronome 45% scythe 45% longnight 43%  hobbled 0.22, checked 0.97, drain 0.30, kickPunch 0.61, stepIn 0.14, lowLand 0.33
+[kick=1 s11] truck 56% iron 55% snapshot 54% bodyshop 54% shin 50% ghost 48% silk 48% scythe 46% metronome 45% longnight 44%  hobbled 0.22, checked 0.97, drain 0.30, kickPunch 0.61, stepIn 0.15, lowLand 0.32
+[kick=1 s13] snapshot 56% truck 55% iron 53% bodyshop 52% shin 51% ghost 49% silk 49% metronome 46% scythe 46% longnight 44%  hobbled 0.22, checked 0.97, drain 0.30, kickPunch 0.61, stepIn 0.14, lowLand 0.33
+[kick=1 k.checkLow=1 s7] shin 84% scythe 80% truck 47% snapshot 46% iron 44% bodyshop 44% silk 40% ghost 40% metronome 39% longnight 35%  hobbled 0.05, checked 0.46, drain 0.76, kickPunch 0.83, stepIn 0.27, lowLand 0.32
+[kick=1 k.checkLow=1 s11] shin 84% scythe 79% truck 46% snapshot 45% iron 45% bodyshop 45% silk 41% ghost 41% metronome 38% longnight 36%  hobbled 0.05, checked 0.45, drain 0.77, kickPunch 0.84, stepIn 0.27, lowLand 0.33
+[kick=1 k.checkLow=1 s13] shin 84% scythe 80% truck 46% snapshot 45% bodyshop 44% iron 43% silk 42% ghost 41% metronome 39% longnight 36%  hobbled 0.06, checked 0.45, drain 0.77, kickPunch 0.84, stepIn 0.27, lowLand 0.32
+[kick=1 k.checkWhiff=1 s7] truck 57% iron 55% snapshot 54% bodyshop 53% shin 51% ghost 48% silk 48% scythe 46% metronome 45% longnight 43%  hobbled 0.21, checked 0.94, drain 0.30, kickPunch 0.63, stepIn 0.15, lowLand 0.33
+[kick=1 k.checkWhiff=1 s11] truck 57% bodyshop 55% snapshot 54% iron 54% shin 51% ghost 48% silk 48% scythe 46% metronome 45% longnight 43%  hobbled 0.21, checked 0.96, drain 0.30, kickPunch 0.63, stepIn 0.15, lowLand 0.33
+[kick=1 k.checkWhiff=1 s13] snapshot 55% truck 55% iron 54% bodyshop 53% silk 49% shin 49% ghost 48% scythe 46% metronome 46% longnight 44%  hobbled 0.21, checked 0.96, drain 0.30, kickPunch 0.64, stepIn 0.15, lowLand 0.33
+[kick=1 k.checkLow=1 k.checkWhiff=1 s7] shin 85% scythe 80% truck 47% snapshot 46% iron 45% bodyshop 44% ghost 40% silk 40% metronome 38% longnight 35%  hobbled 0.05, checked 0.40, drain 0.73, kickPunch 0.88, stepIn 0.29, lowLand 0.34
+[kick=1 k.checkLow=1 k.checkWhiff=1 s11] shin 84% scythe 79% truck 47% snapshot 46% bodyshop 45% iron 45% silk 40% ghost 40% metronome 38% longnight 36%  hobbled 0.04, checked 0.40, drain 0.73, kickPunch 0.88, stepIn 0.28, lowLand 0.33
+[kick=1 k.checkLow=1 k.checkWhiff=1 s13] shin 85% scythe 80% snapshot 46% truck 45% bodyshop 44% iron 44% silk 42% ghost 39% metronome 39% longnight 36%  hobbled 0.05, checked 0.40, drain 0.73, kickPunch 0.89, stepIn 0.29, lowLand 0.33
+GRID_DONE

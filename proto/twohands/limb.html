@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puncher's chance - script your fighter (test)</title>
+<!-- S576 greybox of the owner's idea: pick a body part, then its cards; 2 actions a roll; both rolls play with the v6.9 rules
+     (proto/octagon/limb_mode.mjs). Settled with him: legs + one hand = one action, momentum builds to 3, preset feet spots,
+     speed settles a clash, COMMIT starts a combo, a POWER switch. A test page: fight.html (one card) is untouched. -->
+<style>
+:root{--bg:#151211;--panel:#221c18;--line:#43332a;--fg:#f2e9dd;--muted:#b7a595;--gold:#e3ab45;--red:#d9534a;--blue:#5f92d8;--green:#74bd7c;--A:#d9453b;--C:#3d7fd9;--F:#e3ab45;--D:#4caf6a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.3 "Segoe UI",system-ui,sans-serif}
+select,button{font:inherit;color:var(--fg);background:#26201b;border:1px solid var(--line);border-radius:6px;padding:4px 10px}button{cursor:pointer}button:hover:not(:disabled){border-color:var(--gold)}button:disabled{opacity:.35;cursor:default}
+.top{display:flex;align-items:center;gap:16px;padding:8px 20px;border-bottom:1px solid var(--line);background:#100d0b;flex-wrap:wrap}.top h1{margin:0;font-size:20px;letter-spacing:.06em;color:var(--gold)}.top .m{color:var(--muted);font-size:14px}.sp{flex:1}
+.main{display:grid;grid-template-columns:260px 1fr 260px;gap:14px;padding:12px 20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.nm{font-size:19px;font-weight:700}.nm.y{color:var(--blue)}.nm.h{color:var(--red)}.sty{font-size:13px;color:var(--muted);margin-bottom:8px}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:5px 0}.bar b{width:58px}.bar .t{flex:1;height:10px;background:#3a2f27;border-radius:5px;overflow:hidden}.bar .t i{display:block;height:100%;transition:width .4s}.bar span{width:44px;text-align:right;color:var(--fg)}
+.mom{display:flex;gap:5px;margin:8px 0}.mom i{width:28px;height:10px;border-radius:5px;background:#3a2f27}.mom i.on{background:var(--gold);box-shadow:0 0 6px #e3ab4599}
+.warn{margin-top:8px;border-radius:8px;padding:6px 8px;font-size:13px;animation:p 1s ease-in-out 3}.warn b{display:block;font-size:14px;letter-spacing:.05em}.warn.red{background:#4a1b18;border:1px solid var(--red)}.warn.amber{background:#3f2f12;border:1px solid var(--gold)}.warn.blue{background:#16263f;border:1px solid var(--blue)}@keyframes p{50%{opacity:.55}}
+.ring{display:grid;grid-template-columns:repeat(3,1fr);height:62px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.ring div{display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:.1em;color:var(--muted);background:#1b1613}.ring div.at{background:#3a2a14;color:var(--gold)}
+.strips{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin-top:12px;align-items:stretch}.vs{align-self:center;color:var(--muted);font-weight:800}
+.slot{border:1px dashed var(--line);border-radius:10px;padding:8px 10px;min-height:84px;cursor:pointer;margin-bottom:6px;display:flex;gap:10px;align-items:center}.slot.sel{border:1px solid var(--gold);background:#2a2116}.slot.his{cursor:default}.slot .no{font-size:26px;font-weight:800;color:var(--muted)}
+.slot .feet{font-size:30px;width:38px;text-align:center;color:var(--gold)}.slot .lean{font-size:12px;color:var(--muted);width:56px}.slot .hand{flex:1}.slot .hand b{display:block}.slot .hand small{color:var(--muted)}
+.log{margin-top:10px;font-size:13px;color:var(--muted);max-height:150px;overflow:auto;border-top:1px solid var(--line);padding-top:6px}.log div{margin:2px 0}.log .y{color:#a8c4f0}.log .h{color:#f0b0aa}
+.build{padding:0 20px 20px}.parts{display:flex;gap:10px;align-items:center;margin-bottom:10px}.parts button.on{border-color:var(--gold);background:#3a2a14}
+.opts{display:flex;gap:10px;flex-wrap:wrap}.opt{width:150px;border:1px solid var(--line);border-radius:10px;padding:8px;background:#1d1815;cursor:pointer}.opt:hover{border-color:var(--gold)}.opt.on{border-color:var(--gold);background:#2a2116}.opt.off{opacity:.35}.opt .k{font-size:11px;font-weight:800;letter-spacing:.08em}.opt .n{font-weight:700;margin:3px 0}.opt .s{font-size:13px;color:var(--muted)}.opt .big{font-size:30px;text-align:center;color:var(--gold)}
+.go{display:flex;gap:12px;align-items:center;margin-top:12px}.go .roll{font-size:18px;font-weight:800;padding:8px 26px;border-color:var(--gold);color:var(--gold)}.go label{display:flex;gap:6px;align-items:center}
+.over{font-size:22px;color:var(--gold);font-weight:800;text-align:center;margin-top:10px}
+</style></head><body>
+<div class="top"><h1>PUNCHER'S CHANCE</h1><span class="m" id="rd"></span><span class="m" id="jd"></span><span class="sp"></span>
+<label class="m">You <select id="me"></select></label><label class="m">Him <select id="him"></select></label><button id="new">New bout</button><span class="m" id="ver"></span></div>
+<div class="main">
+ <div class="panel" id="pY"></div>
+ <div class="panel"><div class="ring" id="ring"><div>LONG</div><div>MID</div><div>CLOSE</div></div>
+  <div class="strips"><div id="sY"></div><div class="vs">VS</div><div id="sH"></div></div><div id="over"></div><div class="log" id="log"></div></div>
+ <div class="panel" id="pH"></div>
+</div>
+<div class="build"><div class="parts"><span class="m" id="for"></span><button data-p="legs">LEGS</button><button data-p="body">BODY</button><button data-p="hands">HANDS</button></div>
+ <div class="opts" id="opts"></div>
+ <div class="go"><button class="roll" id="roll">ROLL</button><label title="Hard: +1 damage on every punch this roll, each costs 1 more stamina and is 1 slower"><input type="checkbox" id="hard"> Hard</label>
+ <label title="Commit (needs momentum): your 2 punches are one combo - the second is +1 speed and +1 damage if the first lands; if the first misses, the second is lost. No guard in a committed roll."><input type="checkbox" id="commit"> Commit</label></div></div>
+<script src="version.js"></script>
+<script type="module">
+import { newBout, CARDS, RANGES, PROFILES, TUNE } from './octagon/engine.mjs';
+import { useV6 } from './octagon/cards_v6.mjs';
+import { POOL, STYLES } from './octagon/fighters_v4.mjs';
+import { useLimb, newLimb, setPlan, roll, planBot, always, MOM_MAX } from './octagon/limb_mode.mjs';
+import { warningsOf } from './status_fx.js';
+useV6(); useLimb();
+const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search), ids = Object.keys(POOL);
+let seed = +(q.get('seed') || Date.now() % 1e6); const rnd = () => { seed ^= seed << 13; seed >>>= 0; seed ^= seed >> 17; seed ^= seed << 5; seed >>>= 0; return seed / 4294967296; };
+for (const [sel, d] of [[$('me'), q.get('me') || 'metronome'], [$('him'), q.get('him') || 'iron']]) sel.innerHTML = ids.map((v) => `<option value="${v}"${v === d ? ' selected' : ''}>${POOL[v].n} - ${STYLES[POOL[v].style].n}</option>`).join('');
+$('ver').textContent = window.RS_VERSION ? 'v' + window.RS_VERSION : '';
+const ARROW = { in: '→', out: '←', stay: '·' }, LEAN = { fwd: 'lean in', back: 'lean back', none: '' }, TYPE = { A: 'ATTACK', C: 'COUNTER', F: 'FEINT', D: 'DEFEND' };
+let G, acts, sel, part, last = [], warn = [[], []];
+function start() { const S = newBout(Math.floor(rnd() * 1e9), $('me').value, $('him').value, ['You', 'Him']); G = newLimb(S); fresh(); last = []; warn = [[], []]; draw(); }
+const fresh = () => { acts = [{ feet: 'stay', lean: 'none', hand: null }, { feet: 'stay', lean: 'none', hand: null }]; sel = 0; part = 'legs'; $('hard').checked = false; $('commit').checked = false; };
+const rangeAfter = (i) => { let r = RANGES.indexOf(G.S.range); for (let j = 0; j <= i; j++) { const a = acts[j], c = a.hand && CARDS[a.hand]; r += a.feet === 'in' ? 1 : a.feet === 'out' ? -1 : c && c.pre ? c.pre : 0; r = Math.max(0, Math.min(2, r)); } return RANGES[r]; };
+const reach = (id, i) => { const c = CARDS[id], a = acts[i], at = rangeAfter(i); return a.feet === 'stay' && (c.pre || c.post) ? c.legal.includes(i ? rangeAfter(i - 1) : G.S.range) : c.legal.includes(at) || (c.pre && a.feet === 'stay'); };
+function panel(k) { const F = G.S.f[k], P = PROFILES[F.prof], bar = (n, v, m, col) => `<div class="bar"><b>${n}</b><div class="t"><i style="width:${Math.max(0, 100 * v / m)}%;background:${col}"></i></div><span>${Math.max(0, v)}/${m}</span></div>`;
+  return `<div class="nm ${k ? 'h' : 'y'}">${k ? 'Him' : 'You'}</div><div class="sty">${P.n} - ${STYLES[P.style].n}</div>${bar('Head', F.head, F.headMax || P.head, '#d9534a')}${bar('Body', F.body, F.bodyMax, '#e3ab45')}${bar('Stamina', F.st, F.stMax, '#74bd7c')}
+  <div class="bar" title="Momentum: lean in to build it (up to ${MOM_MAX}). At 2+ your punches do +1, and you can COMMIT a combo - but his counter on you hurts more."><b>Momentum</b></div><div class="mom">${Array.from({ length: MOM_MAX }, (x, i) => `<i class="${i < G.mom[k] ? 'on' : ''}"></i>`).join('')}</div>
+  ${warn[k].map((w) => `<div class="warn ${w.sev}"><b>${w.title}</b>${w.says}</div>`).join('')}`; }
+function slotHtml(a, i, mine, played) { const c = a.hand && CARDS[a.hand]; return `<div class="slot${mine ? (i === sel ? ' sel' : '') : ' his'}" ${mine ? `data-i="${i}"` : ''} title="${c ? c.t.replace(/"/g, '') : 'no hand: the hands keep guard'}"><span class="no">${i + 1}</span><span class="feet">${ARROW[a.feet]}</span><span class="lean">${LEAN[a.lean]}</span><span class="hand">${c ? `<b style="color:var(--${c.type})">${c.n}</b><small>${TYPE[c.type]}</small>` : `<small>${played ? 'no hand' : 'pick a hand card'}</small>`}</span></div>`; }
+function draw() { const S = G.S; $('rd').textContent = S.over ? 'Bout over' : `Round ${S.round} of 3 · exchange ${S.ex} of 6`; $('jd').textContent = `Judges ${S.score[0]} - ${S.score[1]}`;
+  [...$('ring').children].forEach((d, i) => d.classList.toggle('at', RANGES[i] === S.range));
+  $('pY').innerHTML = panel(0); $('pH').innerHTML = panel(1);
+  $('sY').innerHTML = acts.map((a, i) => slotHtml(a, i, true)).join(''); $('sH').innerHTML = last.length ? last.map((a, i) => slotHtml(a, i, false, true)).join('') : '<div class="slot his"><small class="m">his 2 actions show when you roll</small></div>';
+  $('over').innerHTML = S.over ? `<div class="over">${S.over.winner < 0 ? 'DRAW' : S.over.winner === 0 ? 'YOU WIN' : 'HE WINS'} - ${S.over.how}</div>` : '';
+  $('for').textContent = `Action ${sel + 1}:`; [...document.querySelectorAll('.parts button')].forEach((b) => b.classList.toggle('on', b.dataset.p === part));
+  const a = acts[sel], o = $('opts');
+  if (part === 'legs') o.innerHTML = [['out', 'Step out', 'one range back'], ['stay', 'Stay', 'hold your ground'], ['in', 'Step in', 'one range closer']].map(([v, n, s]) => `<div class="opt${a.feet === v ? ' on' : ''}" data-feet="${v}" title="${s}"><div class="big">${ARROW[v]}</div><div class="n">${n}</div></div>`).join('');
+  else if (part === 'body') o.innerHTML = [['back', '←', 'Lean back', 'momentum -1; a feint this action +1 speed, a guard +1 stamina'], ['none', '·', 'Upright', 'momentum stays'], ['fwd', '→', 'Lean in', 'momentum +1 (up to 3)']].map(([v, ar, n, s]) => `<div class="opt${a.lean === v ? ' on' : ''}" data-lean="${v}" title="${s}"><div class="big">${ar}</div><div class="n">${n}</div></div>`).join('');
+  else { const used = acts.filter((x, j) => j !== sel).map((x) => x.hand), al = always(S, 0), pool = [...new Set([...S.f[0].hand, ...al])];
+    o.innerHTML = `<div class="opt${!a.hand ? ' on' : ''}" data-hand="" title="no punch: your hands keep guard"><div class="k" style="color:var(--muted)">NONE</div><div class="n">Hands up</div></div>` + pool.map((id) => { const c = CARDS[id], left = S.f[0].hand.filter((x) => x === id).length - used.filter((x) => x === id).length, ok = al.includes(id) || left > 0;
+      return `<div class="opt${a.hand === id ? ' on' : ''}${!ok || !reach(id, sel) ? ' off' : ''}" data-hand="${ok ? id : 'x'}" title="${c.t.replace(/"/g, '')}${reach(id, sel) ? '' : ' - out of reach after your step'}"><div class="k" style="color:var(--${c.type})">${TYPE[c.type]}${al.includes(id) ? ' · always' : ''}</div><div class="n">${c.n}</div><div class="s">${c.dmg ? c.dmg + ' dmg · ' : ''}speed ${c.spd} · ${c.st} stamina</div></div>`; }).join(''); }
+  $('commit').disabled = G.mom[0] < 1; if (G.mom[0] < 1) $('commit').checked = false; $('roll').disabled = !!S.over; }
+document.addEventListener('click', (e) => { const s = e.target.closest('.slot[data-i]'); if (s) { sel = +s.dataset.i; draw(); return; }
+  const p = e.target.closest('.parts button'); if (p) { part = p.dataset.p; draw(); return; }
+  const o = e.target.closest('.opt'); if (!o) return; const a = acts[sel];
+  if (o.dataset.feet) a.feet = o.dataset.feet; else if (o.dataset.lean) a.lean = o.dataset.lean; else if (o.dataset.hand !== undefined) { if (o.dataset.hand === 'x') return; a.hand = o.dataset.hand || null; if (sel === 0) { sel = 1; part = 'legs'; } }
+  draw(); });
+$('new').onclick = start; $('me').onchange = start; $('him').onchange = start;
+$('roll').onclick = () => { const S = G.S, err = setPlan(G, 0, acts.map((a) => ({ ...a })), $('hard').checked ? 'hard' : 'normal', $('commit').checked);
+  if (err) { $('log').innerHTML = `<div class="h">${err}</div>` + $('log').innerHTML; return; }
+  planBot(G, 1, rnd); last = G.plan[1].acts.map((a) => ({ ...a })); const snap = () => [0, 1].map((k) => ({ ...S.f[k], stStart: PROFILES[S.f[k].prof].st })), before = snap(), r0 = S.round;
+  const evs = roll(G), lines = evs.flat(); warn = warningsOf(lines, snap(), before);
+  $('log').innerHTML = evs.map((ev, i) => `<div><b>Action ${i + 1}</b></div>` + ev.filter((e) => !/^plays /.test(e.t) || e.k < 0).map((e) => `<div class="${e.k === 0 ? 'y' : e.k === 1 ? 'h' : ''}">${e.k === 0 ? 'You: ' : e.k === 1 ? 'Him: ' : ''}${e.t}</div>`).join('')).join('') + (S.round !== r0 ? '<div><b>New round</b></div>' : '') + '<hr style="border-color:#43332a">' + $('log').innerHTML;
+  fresh(); draw(); if (q.get('auto') && !S.over && +q.get('auto') > S.n) setTimeout(() => { acts = G.S.f[0] && (planBot(G, 0, rnd), G.plan[0].acts.map((a) => ({ ...a }))); G.plan[0] = null; $('roll').click(); }, 150); };
+start();
+if (q.get('auto')) { planBot(G, 0, rnd); acts = G.plan[0].acts.map((a) => ({ ...a })); G.plan[0] = null; draw(); $('roll').click(); }
+</script></body></html>

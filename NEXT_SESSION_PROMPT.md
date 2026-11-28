@@ -1,3 +1,25 @@
+## METHOD (S576, Puncher's chance core): the owner's SCRIPT-YOUR-FIGHTER idea is the line now - pick a body part, its cards, 2 actions a roll, both play with the v6.9 rules (proto/octagon/limb_mode.mjs, limb.html, a TEST page). Balance first on the bots (limb_sim.mjs, every fighter 40-60%), then seats; the one-card fight (fight.html) stays as it is until he chooses.
+
+# S577 handover (written 2026-11-28, S576 - Opus 5.5)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S576_DIGEST.md`.
+
+## S577: DO THESE FIRST
+1. His play of limb.html (http://127.0.0.1:8797/limb.html; restart the page server if needed: `python proto/cardgame/serve.py
+   8797 twohands` in a terminal tab). His notes steer it. Then a cup mode for it (versus_oct limb=1: two actions as
+   feet/lean/hand + hard/commit) and Ziva + Dola play a bout, BALANCE only.
+2. Kicks: Check the Kick still the top ask from every seat (r25K, r26K) - measure "once a round" / "always costs 2" on the
+   bots (pool_sim kick=1), then a kick bout. Ziva (worker, from its own chat at 127.0.0.1:7012; a finished chat that still
+   runs a sleep blocks the next - stop it), Dola (via=dola). NO ARENA in the cup (owner S576). Grok bots out of quota.
+3. Cup r25 boxing (discard now shown) resumes when the Grok bots have quota: re-run the same versus_by_message lines.
+4. Ask him again if unanswered: retire order.html (the old three-moment strip page) and its online play?
+
+## Rules learned in S576 (also in memory)
+- Free footwork: a step back must resolve with the step in, before the punches, or Pressure picks every range.
+- An always-there card outside the hand needs its own line in engine why() (the check fired 0 times until fixed).
+- Seats only use what the message form names (discard was ON and unused for five rounds).
+- "+1 stamina" on a card means it COSTS 1 more - say "costs".
+
 ## METHOD (S569, fight pictures; S570 update; S571: LAYERS1 brief ready, waits on his look): two men baked per picture + the page sliding the whole picture makes every clip that ends a few px off a jump. LAYERS (one man per picture, the page owns each spot) is APPROVED (S570: he bought Cascadeur Indie + the Animo pack) and phase 0 is DONE (holds + jab, 0 jumps, docs/LAYERS0_RESULT.md, ?layers=1). No new patch layer on the two-man pictures; the next fight-picture work is LAYERS phase 1.
 ## METHOD (S572, Octagon; S573 + S574 + S575 update; S575: the owner picked OURS, v6.9 - LITE/pure stay in code, off the board; cup verdicts with balance=1): S574 owner: 'focus on balance first then fun and depth' - every rule change: a TUNE switch OFF, pool_sim n=200 x seeds 7/11/13 (40-60%), ON only between cup rounds; then a BALANCE rating from all four seats before fun/depth. v6.9 (ours) and LITE (`lite=1`, his v2.7 + the fewest fixes) are both kept. the owner's own rules are the line. v5.4 (his v2.0 rulebook, `v5=1`) and v6.3 (his v2.7 Director's Cut + the cup's fixes, proto/octagon/cards_v6.mjs, `v6=1`; `pure=1` = v2.7 as written) are both kept; the cup now plays v6 (owner S573 sent v2.7 and asked to fix what it misses from the 7/8 version). No league / campaign / relic / boss work before the fights are balanced. Every rule change: a TUNE switch OFF, pool_sim n=40 (40-60%), ON only between cup rounds.
 
