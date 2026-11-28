@@ -46,9 +46,10 @@ their state files so they still replay exactly.
   turns. When the defender uses Disengage, the ATTACKER keeps the initiative and his stamina costs reset (bout 2, R2 E9:
   his Disengage gave me a fresh, cheap exchange), so it helps the man it is used against. Pursue takes the initiative even
   when no distance was made (bout 2, R2 E9): a 2-stamina "buy the initiative" card. Their AI never plays Pursue.
-- **Feint mode: the engine, and too strong against their AI.** It works both ways: if he answers it, he can't react next
-  turn; if he lets it go, you lose the initiative. Their AI bit 58% of feints (6 of my 7 in bout 1). Feint-then-full-power
-  is the winning loop, and my 3-line rule won with it every time.
+- **Feint mode: the engine, but not a free win.** It works both ways: if he answers it, he can't react next turn; if he
+  lets it go, you lose the initiative. Their AI bit 58% of feints (6 of my 7 in bout 1). But once the rest was fixed, my
+  feint-first rule won only 5 of 20 bouts against their AI (0 of 10 against Leg Decimator: all TKO, leg kicks), while
+  random play won 9 of 20. The feint loop looked dominant only while my harness starved both fighters of stamina.
 - **Clinch door: shut.** No starter deck has a Clinch card. With Clinch added to both decks, their AI never played it in 12
   bouts, so I never reached the grappling game.
 - **The exchange that gets dearer: the best rule in the game.** It caps combos without a hard limit and makes "end the
@@ -61,13 +62,15 @@ their state files so they still replay exactly.
    show up against the computer.
 3. (Withdrawn: "stamina barely comes back at rest" was our harness bug, see the top.)
 4. Pursue gives the initiative with no distance on the table (it may be meant; the card text says it prevents distance).
-5. Random play beat their AI: Combos played at random beat their hard AI 6 of 10 and the campaign boss 8 of 10 (harness
-   measurement, `random_v_ai.txt`).
+5. Their hard AI is barely better than random: with the rest fixed, Combos played at random won 9 of 20 against it
+   (4/10 against the hard generic AI, 5/10 against the campaign boss). That points to a lot of luck in the draw, a weak
+   AI, or both. (Before the fix I measured 14 of 20; that number was the harness bug.)
+6. One deck is much too strong: Combos won 9 of 10 non-mirror AI v AI bouts (Leg Decimator 1 of 9).
 
 ## Build: 6/10 as a game I would play again
 
 The one thing that would raise it most: an opponent that reads back. Against a human, the feint/predict layer would be a real
-mind game; against this AI it is a script. Their own PLAY screen says multiplayer is the recommended way to play.
+mind game; against this AI the result sits close to a coin flip (random play wins 45%). Their own PLAY screen says multiplayer is the recommended way to play.
 
 ## Three ideas for Puncher's chance from their structure
 

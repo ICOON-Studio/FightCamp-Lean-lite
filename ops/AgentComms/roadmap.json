@@ -3,10 +3,16 @@
  "updated": "2026-11-28",
  "author": "claude S294",
  "now": {
-  "id": "S576",
-  "owner": "S576 (Opus 5.5)",
+  "id": "S578",
+  "owner": "claude",
   "updated": "2026-11-28",
-  "summary": "S576 (Opus 5.5): cup r24 (v6.9, his Pressure rules) balance 5.0, Pressure 3.5 - root cause found: seats were never told about discard (fixed in form + help). KICKS on v6.9 from his four answers (kick then punch, body kick drain, bad inside, check the low kick): kicks_v69.mjs, kickLong ON, a missed Check the Kick costs 2; bots 43-58%; cup r25K/r26K (Claude, Ziva, Dola): Kickboxer 3/3/4/3/3/6 - Check the Kick still too strong (all seats). Kickboxers on fight.html (v0.576.1). STRIP test (6 slots, one change a reveal): strip_mode.mjs, bots 33-62%, Close 3% -> 28%. HIS NEW CORE IDEA, talked through (legs + one hand an action, 2 actions a roll, momentum to 3, preset feet, speed settles clashes, commit, hard switch): limb_mode.mjs + limb_sim.mjs, balanced 40-56% (steps resolve together; Pressure crutches removed in this mode; counter-puncher +3 on a man coming in; Truck 8/5 here); limb.html clickable test page (v0.576.2). Grok bots out of quota: cup r25 boxing paused. Asked: retire the old strip page (order.html) and its online play - unanswered. LATER: his limb.html notes all built (stats on cards, whole move list, Guard + Breathe, plain words, exchange-by-exchange reveal; v0.576.5); bots 44-55%. First script-your-fighter bout r27L Dola (Silk) v Ziva (Body Shop) running - S577 collects."
+  "summary": "S578: collect the five PCSTEAM1 answers, write the Puncher's Chance Steam design (whole game, fight first) with builder check + two critics at 8+, then the fight screen (fight.html look + script-your-fighter rules). Collect MMCPLAY1.",
+  "last_working_commit": "16a318cc2",
+  "verified_playable": "limb.html v0.577.8 plays to KO/decision headless (3 seeds); bots 45-54% on 3 seeds (s577/limb_guard3.txt); not yet played by a tester on v0.577.8",
+  "incomplete_blocked": "PCSTEAM1 answers (five seats) in flight; MMCPLAY1 worker running; Q-S294-352 (retire order.html) unanswered",
+  "next_action": "Collect PCSTEAM1 (ops/research/PCSTEAM1_<SEAT>.md + E:/FightCamp/tmp/pcsteam1/PCSTEAM1_ZIVA.md), then write the Puncher's Chance Steam design (brainstorming skill, whole game, fight section first) with a builder check",
+  "next_acceptance": "The design document is committed in docs/superpowers/specs/, passed the builder check, and the owner approves it; then writing-plans for the fight screen only",
+  "awaiting_operator": "Q-S294-352: retire order.html and its online play?"
  },
  "next": "S562: see NEXT_SESSION_PROMPT.md - collect four Arena runs, then the body view as the main page's way to pick (his Q-343).",
  "assessment": {
@@ -2533,6 +2539,12 @@
    "date": "2026-11-28",
    "model": "Opus 5.5",
    "summary": "S576 (Opus 5.5): cup r24 (v6.9, his Pressure rules) balance 5.0, Pressure 3.5 - root cause found: seats were never told about discard (fixed in form + help). KICKS on v6.9 from his four answers (kick then punch, body kick drain, bad inside, check the low kick): kicks_v69.mjs, kickLong ON, a missed Check the Kick costs 2; bots 43-58%; cup r25K/r26K (Claude, Ziva, Dola): Kickboxer 3/3/4/3/3/6 - Check the Kick still too strong (all seats). Kickboxers on fight.html (v0.576.1). STRIP test (6 slots, one change a reveal): strip_mode.mjs, bots 33-62%, Close 3% -> 28%. HIS NEW CORE IDEA, talked through (legs + one hand an action, 2 actions a roll, momentum to 3, preset feet, speed settles clashes, commit, hard switch): limb_mode.mjs + limb_sim.mjs, balanced 40-56% (steps resolve together; Pressure crutches removed in this mode; counter-puncher +3 on a man coming in; Truck 8/5 here); limb.html clickable test page (v0.576.2). Grok bots out of quota: cup r25 boxing paused. Asked: retire the old strip page (order.html) and its online play - unanswered. LATER: his limb.html notes all built (stats on cards, whole move list, Guard + Breathe, plain words, exchange-by-exchange reveal; v0.576.5); bots 44-55%. First script-your-fighter bout r27L Dola (Silk) v Ziva (Body Shop) running - S577 collects."
+  },
+  {
+   "id": "S577",
+   "date": "2026-11-28",
+   "model": "Opus 5.5",
+   "summary": "S577 (Opus 5.5): owner rules - testers report bugs with a fix, a build rating and ideas; page playtests rate balance, fun, depth, clarity. Script your fighter: bouts r27L-r31L (Dola, Ziva) + Claude v bot + both played limb.html itself (limb_page.mjs): page ratings Ziva 5/6/7/5, Claude 6/6/6/5, build 6. ~25 tester bugs fixed (v0.577.1-.8): cards land where both men end up (limbBoth), no free stick and move, ropes real (limbOutCage), tells to the next roll, NOW speed/damage on cards, a Rule line per exchange, ROCKED greys attacks, last plan kept, feet/lean/hands at once (his yes), Guard BLOCK 3 (his yes), feints without the ropes push, Pull Counter 4 stamina. Bots 45-54%. Check the Kick twice a round. OWNER: Puncher's Chance is its own Steam game - design the whole game, build only the main fight first on fight.html's look; PCSTEAM1 brainstorm sent to Dola, Kalli, John, Maria, Ziva. MMCPLAY1 worker running (tab c1). Board Q-S294-352 (retire order.html)."
   }
  ],
  "blocked_on_operator": [],
@@ -5451,7 +5463,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-11-28 19:40 board_sync",
+  "updated": "2026-11-28 20:10 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5626,8 +5638,27 @@
    "KICKFIX4": "Kicks round 4: the limp spiral is capped (5 of 9 bars); next a checked low kick hurts more and the low kick keeps the rear hand up; waits for your Arena sign-in",
    "TELLS2PAGE": "The tell onto the page as a pose of his body + the word in the ring corner - brief ready, waits for a tells version that holds its bars and your yes"
   },
-  "working_now": [],
+  "working_now": [
+   {
+    "id": "PCSTEAM1",
+    "who": "dola, kalli, john, maria, ziva",
+    "title": "Puncher's Chance as a Steam game: five agents brainstorm the whole game (fight first)",
+    "after": ""
+   },
+   {
+    "id": "MMCPLAY1",
+    "who": "claude worker",
+    "title": "Our agents play Mixed Martial Cards and report (worker, tab c1)",
+    "after": ""
+   }
+  ],
   "next": [
+   {
+    "id": "PCDESIGN1",
+    "who": "claude",
+    "title": "Write the Puncher's Chance design from the five answers; two critics at 8+; then the fight screen",
+    "after": "PCSTEAM1"
+   },
    {
     "id": "LIMBNEXT1",
     "who": "claude",
@@ -5662,12 +5693,6 @@
     "id": "BUILD1",
     "who": "claude",
     "title": "Your Breachway idea: the fighter's body as a ship - discipline cards on each body part are your fight deck, pools grow from 50 toward 100, moves that blend and flow (design, probe, critics at 8+)",
-    "after": ""
-   },
-   {
-    "id": "MMCPLAY1",
-    "who": "claude",
-    "title": "Our agents play Mixed Martial Cards in the background (its own rules and AI, no window, no saves) and report what of its structure we should take",
     "after": ""
    },
    {
@@ -6192,6 +6217,11 @@
   },
   "done_recently": [
    {
+    "title": "Script-your-fighter bout r28L: Ziva (Silk) v Dola (Body Shop) on the fixed rules - balance, bugs with fixes, build rating, ideas",
+    "who": "Ziva chat (7012) + Dola (cici), driver versus_by_message",
+    "when": "2026-11-28"
+   },
+   {
     "id": "PAGE577",
     "title": "Script your fighter page rated by Ziva and Claude (balance 5-6, fun 6, depth 6-7, clarity 5); their bugs fixed"
    },
@@ -6237,47 +6267,6 @@
     "title": "Cup r22 + r23 balance only: ours 6.25, LITE 4.5",
     "who": "claude",
     "when": "2026-11-28"
-   },
-   {
-    "title": "Your four card types (Attack / Counter / Feint / Defend) measured on Puncher's chance",
-    "who": "Opus 5.5 console worker (PC, tab c2)",
-    "when": "2026-11-28"
-   },
-   {
-    "title": "Octagon v5 = your v2.0 rulebook and cards: cup fun 7.25 -> 7.75, depth 7.0-7.25",
-    "who": "claude"
-   },
-   {
-    "title": "Your four card types measured: as written the safe card wins - Defend needs a cost",
-    "who": "claude"
-   },
-   {
-    "title": "The kicks measured on the rebuilt kick page (it now has the feint fix): the control + F6, the winner onto the page",
-    "who": "Opus 5.5 console worker (PC, tab c2)",
-    "when": "2026-11-27"
-   },
-   {
-    "title": "His rule ideas measured: the exchange that gets dearer first, then one Guard action, the power switch, bars that affect each other (health caps stamina), combined moves",
-    "who": "Fable 5.2 console worker (PC, tab c11)",
-    "when": "2026-11-27"
-   },
-   {
-    "title": "Kicks balance finished today: F4 (the teep covers the lead leg), up to three more fixes, then the winner on kick.html",
-    "who": "Fable 5.2 console worker (PC, tab c6)",
-    "when": "2026-11-27"
-   },
-   {
-    "title": "The check hook, round two: a high lead hand on the step in answers it",
-    "who": "Opus 5.5 console worker (PC, tab c7)",
-    "when": "2026-11-27"
-   },
-   {
-    "id": "TELLS5M",
-    "title": "Tells v5 measured: fails (5th round) - Q-345 keep or cut"
-   },
-   {
-    "id": "LOCALAI1",
-    "title": "Gemma (local model) plays on the match server, 1.5 s a beat; agents fight through the match server"
    }
   ],
   "scope_note": "S294: lean restart (E:\\FightCamp\\Lean\\docs\\RESTART_PLAN.md). Old roadmap items are parked until the weekly builds reach them.",
@@ -6457,6 +6446,18 @@
     },
     {
      "text": "Ropes on the page",
+     "who": "claude"
+    },
+    {
+     "text": "limb.html: Ziva + Claude rated it",
+     "who": "claude"
+    },
+    {
+     "text": "BLOCK 3 Guard + one-screen picker",
+     "who": "claude"
+    },
+    {
+     "text": "Steam design: 5 agents asked",
      "who": "claude"
     }
    ],
@@ -7029,6 +7030,14 @@
     },
     {
      "text": "Feints: two of three rewards",
+     "who": "claude"
+    },
+    {
+     "text": "Write the Steam design",
+     "who": "claude"
+    },
+    {
+     "text": "Fight screen: fight.html + script",
      "who": "claude"
     }
    ],

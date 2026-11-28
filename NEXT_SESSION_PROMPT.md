@@ -1,4 +1,41 @@
-## METHOD (S576, Puncher's chance core): the owner's SCRIPT-YOUR-FIGHTER idea is the line now - pick a body part, its cards, 2 actions a roll, both play with the v6.9 rules (proto/octagon/limb_mode.mjs, limb.html, a TEST page). Balance first on the bots (limb_sim.mjs, every fighter 40-60%), then seats; the one-card fight (fight.html) stays as it is until he chooses.
+## METHOD (S577, owner): PUNCHER'S CHANCE IS ITS OWN STEAM GAME - script your fighter (2 actions a roll: feet + lean + one card), with a run between fights that may borrow anything from FightCamp. Design the WHOLE game (so the fight balance knows what the run adds) but BUILD and BALANCE ONLY THE MAIN FIGHT first. The fight screen = fight.html's look (ring, gauges, big cards) + limb.html's rules and planning. Balance on limb_sim first, then seats; every playtest verdict: balance, fun, depth, clarity + bugs with a fix, build 1-10, ideas.
+
+# S578 handover (written 2026-11-28, S577 - Opus 5.5)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S577_DIGEST.md`.
+
+## S578: DO THESE FIRST
+0. SEATS (owner, end of S577): "bots are out of quota you can use ludo,dola,ziva,arena" - Kalli/John/Maria items cancelled.
+   COLLECT PCSTEAM1 from Dola (SQ343 -> ops/research/PCSTEAM1_DOLA.md) and Ziva (E:/FightCamp/tmp/pcsteam1/PCSTEAM1_ZIVA.md).
+   LAUNCH in the first hour: ARENA (Browser 2, a NEW chat; everything sent is public) - TASK_PCSTEAM1.md as a third design
+   answer and TASK_PCVIEW1.md (view research: it can search the web); DOLA has PCVIEW1 queued (SQ349, after SQ343).
+   LUDO (skill `ludo` / Ask Ludo, paid until ~11 Dec): once PCVIEW1 is in, two mockup pictures of the ring - isometric
+   tiled floor and zoomed top-down - with two fighters and the planned-step arrows, for him to compare.
+1. WRITE THE DESIGN (brainstorming skill, project size): docs/superpowers/specs/<date>-punchers-chance-steam-design.md - the
+   whole game (fight, camp, ladder, coach, injuries, online) from the five answers + the owner's picture (he OK'd: "its ok
+   for now to have the full scope"), the FIGHT section in detail first. Builder check (the skill's subagent) before it
+   reaches him; two fresh critics at 8+ depth and fun (one code-checked). Then writing-plans for the fight screen only.
+2. THE FIGHT SCREEN (after he approves the design): fight.html's HUD with "your 2 actions / his 2 actions", the move list
+   with feet + lean above it (limb.html v0.577.8 picker), ROLL, exchanges played one by one in the ring. One rules engine
+   (proto/octagon/limb_mode.mjs).
+3. COLLECT MMCPLAY1 (Opus console worker, terminal tab c1 of S577, RESUME_S577_MMCPLAY1.md): docs/MMCPLAY1_RESULT.md.
+4. Board Q-S294-352 (retire order.html) - unanswered.
+5. HIS IDEA (end of S577): "what if we make it look like traditional isometric turn based with graded floor ?" - an
+   isometric ring on a tile grid (ropes and corners as tiles, lateral moves = ring cutting / circling, the two planned steps
+   drawn as arrows like Into the Breach). Claude's answer: promising for depth + clarity, costs facing angles in the pictures
+   and a balance restart. Test it INSIDE the design: a greybox grid ring (e.g. 7x7, distance = range, edge = ropes) on the
+   bots v today's line, then one mockup picture for him. HIS ANSWER: "yes sideways too, like real ring movement, also we
+   will try a zoomed-in top down view but need research on which games have the best comments for this and see if we can
+   match them or do better" -> research brief ops/research/TASK_PCVIEW1.md moved to Dola (SQ349) + Arena (bots out of quota). Two views to mock: isometric and
+   zoomed top-down; pick by what players praise (readability, impact).
+
+## Rules learned in S577 (also in memory)
+- A seat bout reads the LIVE rule files: change rules only between bouts.
+- Bots and seats disagree on style balance (bots never hit and run; seats exploit one hole): seats decide, bots guard 40-60%.
+- Reproduce a seat's bug before fixing it (2 of 9 did not reproduce).
+- A fresh headless Edge profile signs itself in to his Microsoft account: limb_page.mjs disables sync and connects to the
+  game's tab only; never keep a signed-in profile in a test folder.
+- Python heredocs turn a JS '\n' into a real line break: node --check the page's module after every patch.
 
 # S577 handover (written 2026-11-28, S576 - Opus 5.5)
 

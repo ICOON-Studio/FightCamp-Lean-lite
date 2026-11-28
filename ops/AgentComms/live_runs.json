@@ -24,20 +24,9 @@
    "brief": "ops/research/TASK_MMCPLAY1.md",
    "note": "S577 resume: ops/research/RESUME_S577_MMCPLAY1.md"
   },
-  "CUP28L": {
-   "id": "CUP28L",
-   "status": "done",
-   "seat": "ziva+dola",
-   "agent": "Ziva chat (7012) + Dola (cici), driver versus_by_message",
-   "started": "2026-11-28T19:28",
-   "eta": "30 min",
-   "title": "Script-your-fighter bout r28L: Ziva (Silk) v Dola (Body Shop) on the fixed rules - balance, bugs with fixes, build rating, ideas",
-   "brief": "ops/research/TASK_CUPZIVA577A.md",
-   "note": "E:/FightCamp/tmp/octcup4/r28l_ziva_v_dola - Ziva KO R2; collected ops/research/octagon/cup4_s577/"
-  },
   "CUP31L": {
    "id": "CUP31L",
-   "status": "running",
+   "status": "done",
    "seat": "ziva+dola",
    "agent": "Ziva chat (7012) + Dola (cici)",
    "started": "2026-11-28T19:45",
@@ -45,6 +34,17 @@
    "title": "Script-your-fighter bout r31L: Ziva (Long Night, out) v Dola (Truck, press) on the S577 rules",
    "brief": "ops/research/TASK_CUPZIVA577C.md",
    "note": "E:/FightCamp/tmp/octcup4/r31l_ziva_v_dola"
+  },
+  "PCSTEAM1": {
+   "id": "PCSTEAM1",
+   "status": "running",
+   "seat": "dola+kalli+john+maria+ziva",
+   "agent": "seat_queue SQ343-346 + Ziva chat",
+   "started": "2026-11-28T20:45",
+   "eta": "30-60 min",
+   "title": "Puncher's Chance as a Steam game: brainstorm (whole game, fight first)",
+   "brief": "ops/research/TASK_PCSTEAM1.md",
+   "note": "answers: ops/research/PCSTEAM1_<SEAT>.md, E:/FightCamp/tmp/pcsteam1/PCSTEAM1_ZIVA.md"
   }
  },
  "codex_budget": {

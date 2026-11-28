@@ -55,3 +55,15 @@
 ## Other
 - MMCPLAY1 launched as an Opus console worker (terminal tab c1, resume note RESUME_S577_MMCPLAY1.md).
 - Research index regenerated; visual-gate blocks on 9 older briefs.
+
+## Later in S577
+- Owner yes x2: limb.html shows LEGS, BODY and HANDS at once (no tabs); Guard BLOCK 3 (takes 3 off one punch, the rest
+  gets through; bots 45-54%, s577/limb_guard3.txt). Feints win without the ropes push; Pull Counter Cross 4 stamina; a Rule
+  line names the deciding rule under each exchange. v0.577.7-.8, pushed.
+- Owner on versions ("which version you think is best the strip or the plain cards ?"): Claude recommended script your
+  fighter as the game, fight.html as the clarity yardstick. Then: "keep working on this version with other agents too ...
+  make it a real game for steam", "you can take anything you think can improve punchers chance from fightcamp", "its ok for
+  now to have the full scope", "use the current fight hud fight.html ? and build on that ?" (Claude: yes - fight.html's look
+  + limb.html's rules), "start the design with the agents ... but i only want to focus on the main fight first".
+- PCSTEAM1 brainstorm sent: Dola, Kalli, John, Maria (seat_queue SQ343-346) and Ziva (chat). S578 writes the design.
+- Still running at handover: PCSTEAM1 (five seats), MMCPLAY1 (Opus worker, terminal tab c1).

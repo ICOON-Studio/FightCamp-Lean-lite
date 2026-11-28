@@ -5011,7 +5011,8 @@
    "sent_ms": 1795725645634,
    "answered_at": "2026-11-26 23:10",
    "answer": "research/FEINTFIX1_BRIEF_KALLI.md",
-   "chars": 4210
+   "chars": 4210,
+   "seen_by_claude": true
   },
   {
    "id": "SQ342",
@@ -5025,7 +5026,85 @@
    "pid": 20120,
    "transcript": "AgentComms/seat_logs/SQ342_dola.txt",
    "answered_at": "2026-11-26 23:10",
-   "answer": "research/FEINTFIX1_BRIEF_DOLA.md"
+   "answer": "research/FEINTFIX1_BRIEF_DOLA.md",
+   "seen_by_claude": true
+  },
+  {
+   "id": "SQ343",
+   "seat": "dola",
+   "brief": "research/TASK_PCSTEAM1.md",
+   "stem": "PCSTEAM1_DOLA",
+   "status": "sent",
+   "queued_at": "2026-11-28 20:54",
+   "tries": 0,
+   "sent_at": "2026-11-28 20:54",
+   "pid": 53264,
+   "transcript": "AgentComms/seat_logs/SQ343_dola.txt"
+  },
+  {
+   "id": "SQ344",
+   "seat": "kalli",
+   "brief": "research/TASK_PCSTEAM1.md",
+   "stem": "PCSTEAM1_KALLI",
+   "status": "cancelled",
+   "queued_at": "2026-11-28 20:54",
+   "tries": 0,
+   "sent_at": "2026-11-28 20:55",
+   "sent_ms": 1795892099252,
+   "note": "S577 owner: 'bots are out of quota you can use ludo,dola,ziva,arena'"
+  },
+  {
+   "id": "SQ345",
+   "seat": "john",
+   "brief": "research/TASK_PCSTEAM1.md",
+   "stem": "PCSTEAM1_JOHN",
+   "status": "cancelled",
+   "queued_at": "2026-11-28 20:54",
+   "tries": 0,
+   "sent_at": "2026-11-28 20:55",
+   "sent_ms": 1795892102591,
+   "note": "S577 owner: 'bots are out of quota you can use ludo,dola,ziva,arena'"
+  },
+  {
+   "id": "SQ346",
+   "seat": "maria",
+   "brief": "research/TASK_PCSTEAM1.md",
+   "stem": "PCSTEAM1_MARIA",
+   "status": "cancelled",
+   "queued_at": "2026-11-28 20:54",
+   "tries": 0,
+   "sent_at": "2026-11-28 20:55",
+   "sent_ms": 1795892104824,
+   "note": "S577 owner: 'bots are out of quota you can use ludo,dola,ziva,arena'"
+  },
+  {
+   "id": "SQ347",
+   "seat": "john",
+   "brief": "research/TASK_PCVIEW1.md",
+   "stem": "PCVIEW1_JOHN",
+   "status": "cancelled",
+   "queued_at": "2026-11-28 21:05",
+   "tries": 0,
+   "note": "S577 owner: 'bots are out of quota you can use ludo,dola,ziva,arena'"
+  },
+  {
+   "id": "SQ348",
+   "seat": "maria",
+   "brief": "research/TASK_PCVIEW1.md",
+   "stem": "PCVIEW1_MARIA",
+   "status": "cancelled",
+   "queued_at": "2026-11-28 21:05",
+   "tries": 0,
+   "note": "S577 owner: 'bots are out of quota you can use ludo,dola,ziva,arena'"
+  },
+  {
+   "id": "SQ349",
+   "seat": "dola",
+   "brief": "research/TASK_PCVIEW1.md",
+   "stem": "PCVIEW1_DOLA",
+   "status": "queued",
+   "queued_at": "2026-11-28 21:05",
+   "tries": 0
   }
  ]
 }
