@@ -6,7 +6,7 @@
   "id": "S576",
   "owner": "S576 (Opus 5.5)",
   "updated": "2026-11-28",
-  "summary": "S576 (Opus 5.5): cup r24 (v6.9, his Pressure rules) balance 5.0, Pressure 3.5 - root cause found: seats were never told about discard (fixed in form + help). KICKS on v6.9 from his four answers (kick then punch, body kick drain, bad inside, check the low kick): kicks_v69.mjs, kickLong ON, a missed Check the Kick costs 2; bots 43-58%; cup r25K/r26K (Claude, Ziva, Dola): Kickboxer 3/3/4/3/3/6 - Check the Kick still too strong (all seats). Kickboxers on fight.html (v0.576.1). STRIP test (6 slots, one change a reveal): strip_mode.mjs, bots 33-62%, Close 3% -> 28%. HIS NEW CORE IDEA, talked through (legs + one hand an action, 2 actions a roll, momentum to 3, preset feet, speed settles clashes, commit, hard switch): limb_mode.mjs + limb_sim.mjs, balanced 40-56% (steps resolve together; Pressure crutches removed in this mode; counter-puncher +3 on a man coming in; Truck 8/5 here); limb.html clickable test page (v0.576.2). Grok bots out of quota: cup r25 boxing paused. Asked: retire the old strip page (order.html) and its online play - unanswered."
+  "summary": "S576 (Opus 5.5): cup r24 (v6.9, his Pressure rules) balance 5.0, Pressure 3.5 - root cause found: seats were never told about discard (fixed in form + help). KICKS on v6.9 from his four answers (kick then punch, body kick drain, bad inside, check the low kick): kicks_v69.mjs, kickLong ON, a missed Check the Kick costs 2; bots 43-58%; cup r25K/r26K (Claude, Ziva, Dola): Kickboxer 3/3/4/3/3/6 - Check the Kick still too strong (all seats). Kickboxers on fight.html (v0.576.1). STRIP test (6 slots, one change a reveal): strip_mode.mjs, bots 33-62%, Close 3% -> 28%. HIS NEW CORE IDEA, talked through (legs + one hand an action, 2 actions a roll, momentum to 3, preset feet, speed settles clashes, commit, hard switch): limb_mode.mjs + limb_sim.mjs, balanced 40-56% (steps resolve together; Pressure crutches removed in this mode; counter-puncher +3 on a man coming in; Truck 8/5 here); limb.html clickable test page (v0.576.2). Grok bots out of quota: cup r25 boxing paused. Asked: retire the old strip page (order.html) and its online play - unanswered. LATER: his limb.html notes all built (stats on cards, whole move list, Guard + Breathe, plain words, exchange-by-exchange reveal; v0.576.5); bots 44-55%. First script-your-fighter bout r27L Dola (Silk) v Ziva (Body Shop) running - S577 collects."
  },
  "next": "S562: see NEXT_SESSION_PROMPT.md - collect four Arena runs, then the body view as the main page's way to pick (his Q-343).",
  "assessment": {
@@ -2532,7 +2532,7 @@
    "id": "S576",
    "date": "2026-11-28",
    "model": "Opus 5.5",
-   "summary": "S576 (Opus 5.5): cup r24 (v6.9, his Pressure rules) balance 5.0, Pressure 3.5 - root cause found: seats were never told about discard (fixed in form + help). KICKS on v6.9 from his four answers (kick then punch, body kick drain, bad inside, check the low kick): kicks_v69.mjs, kickLong ON, a missed Check the Kick costs 2; bots 43-58%; cup r25K/r26K (Claude, Ziva, Dola): Kickboxer 3/3/4/3/3/6 - Check the Kick still too strong (all seats). Kickboxers on fight.html (v0.576.1). STRIP test (6 slots, one change a reveal): strip_mode.mjs, bots 33-62%, Close 3% -> 28%. HIS NEW CORE IDEA, talked through (legs + one hand an action, 2 actions a roll, momentum to 3, preset feet, speed settles clashes, commit, hard switch): limb_mode.mjs + limb_sim.mjs, balanced 40-56% (steps resolve together; Pressure crutches removed in this mode; counter-puncher +3 on a man coming in; Truck 8/5 here); limb.html clickable test page (v0.576.2). Grok bots out of quota: cup r25 boxing paused. Asked: retire the old strip page (order.html) and its online play - unanswered."
+   "summary": "S576 (Opus 5.5): cup r24 (v6.9, his Pressure rules) balance 5.0, Pressure 3.5 - root cause found: seats were never told about discard (fixed in form + help). KICKS on v6.9 from his four answers (kick then punch, body kick drain, bad inside, check the low kick): kicks_v69.mjs, kickLong ON, a missed Check the Kick costs 2; bots 43-58%; cup r25K/r26K (Claude, Ziva, Dola): Kickboxer 3/3/4/3/3/6 - Check the Kick still too strong (all seats). Kickboxers on fight.html (v0.576.1). STRIP test (6 slots, one change a reveal): strip_mode.mjs, bots 33-62%, Close 3% -> 28%. HIS NEW CORE IDEA, talked through (legs + one hand an action, 2 actions a roll, momentum to 3, preset feet, speed settles clashes, commit, hard switch): limb_mode.mjs + limb_sim.mjs, balanced 40-56% (steps resolve together; Pressure crutches removed in this mode; counter-puncher +3 on a man coming in; Truck 8/5 here); limb.html clickable test page (v0.576.2). Grok bots out of quota: cup r25 boxing paused. Asked: retire the old strip page (order.html) and its online play - unanswered. LATER: his limb.html notes all built (stats on cards, whole move list, Guard + Breathe, plain words, exchange-by-exchange reveal; v0.576.5); bots 44-55%. First script-your-fighter bout r27L Dola (Silk) v Ziva (Body Shop) running - S577 collects."
   }
  ],
  "blocked_on_operator": [],
@@ -6440,6 +6440,10 @@
     {
      "text": "Kick r26K: Dola beat Ziva",
      "who": "claude"
+    },
+    {
+     "text": "Your notes on limb.html, all built",
+     "who": "claude"
     }
    ],
    "now": [
@@ -6493,6 +6497,10 @@
     },
     {
      "text": "BUILD1: body as a ship (worker)",
+     "who": "claude"
+    },
+    {
+     "text": "First script-your-fighter bout",
      "who": "claude"
     }
    ],
@@ -7016,7 +7024,7 @@
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
  "last_working_commit": "5c2eda7e6",
- "next_action": "S577: (1) his play of limb.html (http://127.0.0.1:8797/limb.html, ops board jump button 'Script your fighter') - his notes steer it; then Ziva + Dola play a limb bout (a cup tool mode is NOT built yet: versus_oct needs limb=1, actions as feet/lean/hand x2 + hard/commit). (2) Kicks: Check the Kick still the top ask (r25K/r26K all seats) - measure 'once a round' or 'costs 2 always' on the bots, then a kick bout. (3) Cup r25 boxing resumes when the Grok bots have quota (driver.json keeps state). (4) His answer: retire order.html + online play? Seats: Ziva (worker, paid to 2026-12-19), Dola (cici), Ludo; NO Arena in the cup (owner S576).",
+ "next_action": "S577: (0) COLLECT r27L (E:/FightCamp/tmp/octcup4/r27l_dola_v_ziva: Dola v Ziva, script your fighter) - BALANCE only to him. (1) his play of limb.html steers it; the bout's balance asks measured on limb_sim first. (2) Kicks: Check the Kick too strong (all seats). (3) cup r25 boxing when the Grok bots have quota; no Arena in the cup. (4) ask: retire order.html + its online play?",
  "next_acceptance": "Rulers vs r0: head jumps on the contact frame under 4, a head inside the other's body under 5 frames, arm out median under 4 frames with join_return green, then r1 film at two fresh blind critics 5+/10",
  "superseded_archive": [
   {

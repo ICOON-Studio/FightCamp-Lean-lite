@@ -63,3 +63,14 @@ rules. Asked him: make the card fight the only page and retire the old strip pag
   resolve together; then his "remove what breaks it": the v6.9 Pressure crutches OFF in this mode, the counter-puncher's
   counter +3 on a man coming in and working at Close, Truck 8/5 in this mode -> every fighter 40-56% on 3 seeds.
   limb.html (v0.576.2): the clickable test page, ops board button "Script your fighter (test)".
+
+## End of S576 (owner's notes on limb.html, each built and pushed)
+- "worn down ... cant be worn down with the second punch": one body shot = MAX STAMINA -1; WORN DOWN = max stamina down a
+  quarter (status_fx state row), v0.576.3.
+- "i cant see his left hook what it does", "why i do not have that punch ?", "why i have 4 defence cards that do the
+  samething", "what is 1 chip ?": stats on every card; the whole move list in the hands (no draw); defence = Guard + Breathe;
+  plain words for a blocked heavy punch (cards_v6 too). Bots 44-55%, finishes ~49% (s576/limb3.txt). v0.576.4.
+- "i want to see what he plays and how each thing is resolved ... then play the next exchange": the roll plays one exchange
+  at a time with a result box and NEXT EXCHANGE. v0.576.5.
+- "have ziva and dola play a bout on it": versus_oct limb=1 + driver; bout r27L Dola (Silk) v Ziva (Body Shop) started
+  17:09, runs on its own - S577 collects it.
