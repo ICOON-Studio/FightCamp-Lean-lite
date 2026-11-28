@@ -25557,6 +25557,18 @@
    "brief": "ops/research/TASK_PCCRIT1.md",
    "note": "A: depth 7 / fun 6.5, risk 5; B: depth 6 / fun 7, risk 4 -> design v2 + v0.578.1 fixes",
    "landed": "2026-11-28"
+  },
+  {
+   "id": "PCCRIT2",
+   "status": "done",
+   "seat": "claude worker x2",
+   "agent": "Opus 5.5 (tab c3, code-checked) + Fable 5.2 (tab c4)",
+   "started": "2026-11-28T21:32",
+   "eta": "30-60 min",
+   "title": "Two fresh critics on the Puncher's Chance design v2",
+   "brief": "ops/research/TASK_PCCRIT2.md",
+   "note": "A: depth 7 / fun 6.5, risk 5 (id bug fixed v0.578.3; feint holes open); B: depth 7 / fun 6.5, risk 5.5 (Lead colour = answer key; show his feet instead)",
+   "landed": "2026-11-28"
   }
  ],
  "KNOWBUILD1": {

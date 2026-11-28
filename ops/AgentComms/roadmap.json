@@ -6,13 +6,13 @@
   "id": "S578",
   "owner": "claude",
   "updated": "2026-11-28",
-  "summary": "S578: Puncher's Chance Steam design written (docs/superpowers/specs/2026-11-28-punchers-chance-steam-design.md, builder-checked); two fresh critics PCCRIT1 running (Opus code-checked tab c1, Fable tab c2); ring view mockups (Ludo) on the board as Q-S294-353.",
-  "last_working_commit": "4cc339afa",
-  "verified_playable": "limb.html v0.577.8 plays to KO/decision headless (3 seeds); bots 45-54% on 3 seeds (s577/limb_guard3.txt); not yet played by a tester on v0.577.8",
-  "incomplete_blocked": "PCCRIT1 critics running; owner approval of the design; Q-S294-352 (retire order.html), Q-S294-353 (ring view)",
-  "next_action": "Collect PCCRIT1 (ops/research/PCCRIT1_A.md, PCCRIT1_B.md): below 8 depth/fun -> fold their 10/10 changes into the design and a fresh critic round; at 8+ -> hand the design to the owner for approval, then writing-plans for phase 1 (fight rules F1-F6 on limb_sim)",
-  "next_acceptance": "Two fresh critics at DEPTH 8+ and FUN 8+ on the fight; the owner approves the design",
-  "awaiting_operator": "Q-S294-352 retire order.html; Q-S294-353 ring view (isometric / top-down / both); design approval after the critics"
+  "summary": "S578: the GRID with action points is the fight (owner Q-354); grid.html v0.578.4 with cooldowns, hidden counters, guard from unused points and HIS NEXT TURN (intent + red landing tiles). Design v2 (scripted rolls) judged twice at 7/6.5 - its fight section is rewritten for the grid next.",
+  "last_working_commit": "36d579ca5",
+  "verified_playable": "grid.html plays rounds in the browser pane with intents shown, no console errors; grid_sim runs 600-1200 bouts, 0 stuck",
+  "incomplete_blocked": "grid bots unfair (pressure 71-74%); fixed lines not yet measured with intents; camera rotation not built; design v3 not written; Q-S294-352 open",
+  "next_action": "Ask the owner how grid.html played; build a fair mixed bot + a reader bot in grid_rules.mjs, measure grid_sim (40-60%) and grid_lines (+ an intent-reading line) under 40%; add camera rotation; then design v3 (grid fight) and two fresh critics",
+  "next_acceptance": "grid_sim every fighter 40-60% on 3 seeds, every fixed line under 40% with intents on; the owner has played it; two fresh critics 8+ on design v3",
+  "awaiting_operator": "His play of grid.html (verdict + bugs + build 1-10 + ideas); Q-S294-352 retire order.html"
  },
  "next": "S562: see NEXT_SESSION_PROMPT.md - collect four Arena runs, then the body view as the main page's way to pick (his Q-343).",
  "assessment": {
@@ -2545,6 +2545,12 @@
    "date": "2026-11-28",
    "model": "Opus 5.5",
    "summary": "S577 (Opus 5.5): owner rules - testers report bugs with a fix, a build rating and ideas; page playtests rate balance, fun, depth, clarity. Script your fighter: bouts r27L-r31L (Dola, Ziva) + Claude v bot + both played limb.html itself (limb_page.mjs): page ratings Ziva 5/6/7/5, Claude 6/6/6/5, build 6. ~25 tester bugs fixed (v0.577.1-.8): cards land where both men end up (limbBoth), no free stick and move, ropes real (limbOutCage), tells to the next roll, NOW speed/damage on cards, a Rule line per exchange, ROCKED greys attacks, last plan kept, feet/lean/hands at once (his yes), Guard BLOCK 3 (his yes), feints without the ropes push, Pull Counter 4 stamina. Bots 45-54%. Check the Kick twice a round. OWNER: Puncher's Chance is its own Steam game - design the whole game, build only the main fight first on fight.html's look; PCSTEAM1 brainstorm sent to Dola, Kalli, John, Maria, Ziva. MMCPLAY1 worker running (tab c1). Board Q-S294-352 (retire order.html)."
+  },
+  {
+   "id": "S578",
+   "date": "2026-11-28",
+   "model": "Opus 5.5",
+   "summary": "Collected PCSTEAM1 + MMCPLAY1; view research (Google AI Mode) + Ludo ring mockups; Steam design v1->v2 + 2 critic rounds (7/6.5); limb defects fixed v0.578.1/.3; owner's grid + action points idea built (grid.html v0.578.2-.4, cooldowns, intents) and chosen as the fight (Q-354)."
   }
  ],
  "blocked_on_operator": [],
@@ -5463,7 +5469,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-11-28 21:06 board_sync",
+  "updated": "2026-11-28",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5636,40 +5642,37 @@
    "STRIP1": "Your two notes built (v0.566.1): three numbered slots under the ring you can drag, a see-through preview of your boxer playing the chosen moves, the help box in plain words - your look",
    "TELLS4M": "Tells round 4: version 3 held 4 of 7 bars (obeying every tell wins too easily) - a fake may hide one real punch, and the bot that spots the lie is fixed; waits for your Arena sign-in",
    "KICKFIX4": "Kicks round 4: the limp spiral is capped (5 of 9 bars); next a checked low kick hurts more and the low kick keeps the rear hand up; waits for your Arena sign-in",
-   "TELLS2PAGE": "The tell onto the page as a pose of his body + the word in the ring corner - brief ready, waits for a tells version that holds its bars and your yes"
+   "TELLS2PAGE": "The tell onto the page as a pose of his body + the word in the ring corner - brief ready, waits for a tells version that holds its bars and your yes",
+   "GRIDPLAY1": "Your play: the grid fight (grid.html) - his next turn is shown; tell us balance, fun, clarity, bugs, build 1-10, ideas",
+   "GRIDBOT1": "Grid: a fair bot and a reader bot; every fighter 40-60%, every one-line plan under 40% with his intentions on",
+   "GRIDCAM1": "Grid: rotate the isometric camera (your answer to Q-353)",
+   "PCDESIGN3": "The Steam design rewritten around the grid fight; two fresh critics at 8+"
   },
-  "working_now": [
-   {
-    "title": "Our agents play Mixed Martial Cards in the background and report what of its structure would help Puncher's chance",
-    "who": "Opus 5.5 console worker (PC, tab c1)",
-    "started": "2026-11-28T19:45",
-    "run": "MMCPLAY1"
-   },
-   {
-    "title": "Puncher's Chance as a Steam game: brainstorm (whole game, fight first)",
-    "who": "seat_queue SQ343-346 + Ziva chat",
-    "started": "2026-11-28T20:45",
-    "run": "PCSTEAM1"
-   }
-  ],
+  "working_now": [],
   "next": [
    {
-    "id": "PCDESIGN1",
-    "who": "claude",
-    "title": "Write the Puncher's Chance design from the five answers; two critics at 8+; then the fight screen",
-    "after": "PCSTEAM1"
-   },
-   {
-    "id": "LIMBNEXT1",
-    "who": "claude",
-    "title": "Script your fighter: the testers' open asks - feints take two of three rewards, Pull Counter Cross trim, a why line per exchange, momentum that matters",
-    "after": ""
-   },
-   {
-    "id": "LIMBPLAY1",
+    "id": "GRIDPLAY1",
     "who": "operator",
-    "title": "Your play: 'Script your fighter' (limb.html) - pick legs, body, hands for 2 actions, then roll",
+    "title": "Your play: the grid fight (grid.html) - his next turn is shown; tell us balance, fun, clarity, bugs, build 1-10, ideas",
     "after": ""
+   },
+   {
+    "id": "GRIDBOT1",
+    "who": "claude",
+    "title": "Grid: a fair bot and a reader bot; every fighter 40-60%, every one-line plan under 40% with his intentions on",
+    "after": ""
+   },
+   {
+    "id": "GRIDCAM1",
+    "who": "claude",
+    "title": "Grid: rotate the isometric camera (your answer to Q-353)",
+    "after": ""
+   },
+   {
+    "id": "PCDESIGN3",
+    "who": "claude",
+    "title": "The Steam design rewritten around the grid fight; two fresh critics at 8+",
+    "after": "GRIDBOT1"
    },
    {
     "id": "CUP25",
@@ -6217,6 +6220,22 @@
   },
   "done_recently": [
    {
+    "id": "PCSTEAM1",
+    "title": "Steam design answers collected (Dola, Ziva)"
+   },
+   {
+    "id": "MMCPLAY1",
+    "title": "Our agents played Mixed Martial Cards: structure notes"
+   },
+   {
+    "id": "PCDESIGN1",
+    "title": "Steam design v1+v2 written, two critic rounds (7 / 6.5)"
+   },
+   {
+    "id": "GRID1",
+    "title": "Your grid idea built: action points, cooldowns, his next turn shown"
+   },
+   {
     "title": "Script-your-fighter bout r31L: Ziva (Long Night, out) v Dola (Truck, press) on the S577 rules",
     "who": "Ziva chat (7012) + Dola (cici)",
     "when": "2026-11-28"
@@ -6427,6 +6446,26 @@
     {
      "text": "Steam design written (draft)",
      "who": "claude"
+    },
+    {
+     "text": "Grid fight test (grid.html)",
+     "who": "claude"
+    },
+    {
+     "text": "Design v2 + 2 critic rounds",
+     "who": "claude"
+    },
+    {
+     "text": "Fixes v0.578.1 + v0.578.3",
+     "who": "claude"
+    },
+    {
+     "text": "Grid = the fight (Q-354)",
+     "who": "claude"
+    },
+    {
+     "text": "Intents on the grid (v0.578.4)",
+     "who": "claude"
     }
    ],
    "now": [
@@ -6492,6 +6531,10 @@
     },
     {
      "text": "PCCRIT1: 2 critics on the design",
+     "who": "claude"
+    },
+    {
+     "text": "Your call: grid or rolls (Q-354)",
      "who": "claude"
     }
    ],
@@ -7014,6 +7057,22 @@
     },
     {
      "text": "Fight screen: fight.html + script",
+     "who": "claude"
+    },
+    {
+     "text": "Grid: fair bots + reader bot",
+     "who": "claude"
+    },
+    {
+     "text": "Grid: camera rotation",
+     "who": "claude"
+    },
+    {
+     "text": "Design v3 on the grid + critics",
+     "who": "claude"
+    },
+    {
+     "text": "Your play: grid.html",
      "who": "claude"
     }
    ],

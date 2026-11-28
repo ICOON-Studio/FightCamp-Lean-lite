@@ -12,17 +12,6 @@
    "title": "Your Breachway idea: the fighter's body as a ship - discipline cards on each body part are your deck, pools from 50 toward 100; design, a small probe, two critics at 8+",
    "brief": "ops/research/TASK_BUILD1.md",
    "note": "S570 BLOCKED: critics 6/6 and 4/4 - round 4 must make a hurt part take cards (S571)"
-  },
-  "PCCRIT2": {
-   "id": "PCCRIT2",
-   "status": "running",
-   "seat": "claude worker x2",
-   "agent": "Opus 5.5 (tab c3, code-checked) + Fable 5.2 (tab c4)",
-   "started": "2026-11-28T21:32",
-   "eta": "30-60 min",
-   "title": "Two fresh critics on the Puncher's Chance design v2",
-   "brief": "ops/research/TASK_PCCRIT2.md",
-   "note": "ops/research/PCCRIT2_A.md, PCCRIT2_B.md"
   }
  },
  "codex_budget": {

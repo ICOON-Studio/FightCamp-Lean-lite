@@ -1,3 +1,35 @@
+## METHOD (S578, owner): THE FIGHT IS THE GRID WITH ACTION POINTS - owner picked "Grid, action points" (Q-S294-354) after the spike proto/twohands/grid.html (rules grid_rules.mjs, bots tools/grid_sim.mjs). View: ISOMETRIC with camera rotation (Q-S294-353: "isometrice (angled) with possibility to rotate the camera"). Cooldowns are in (his "why we have no cooldown mechanics ?"). The scripted-roll fight (limb.html) is no longer the main line; its design text (docs/superpowers/specs/2026-11-28-punchers-chance-steam-design.md v2) is rewritten around the grid. Balance on grid_sim first (fixed-line bots under 40%), then seats, then two fresh critics at 8+.
+## METHOD (S577, owner, still true for the scope): PUNCHER'S CHANCE IS ITS OWN STEAM GAME; design the whole game, build and balance only the main fight first. (The fight's SHAPE changed in S578: the grid above, not the scripted rolls.)
+
+# S579 handover (written 2026-11-28, S578 - Opus 5.5)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S578_DIGEST.md`.
+
+## S579: DO THESE FIRST
+1. THE GRID IS THE FIGHT (owner Q-354 "Grid, action points"; spike v0.578.4, http://127.0.0.1:8797/grid.html, ops board
+   button "Grid fight (test)"). Ask him first how it played (balance, fun, clarity + bugs with a fix, build 1-10, ideas -
+   his S577 playtest rule) - his notes steer it.
+2. THE INSTRUMENT FIRST (critics PCCRIT1/2): the bots in grid_rules.mjs botAction are weak - pressure beats them 71-74%.
+   Build a fair mixed bot + a READER bot (it reads YOUR habits and the hidden counters of yours it has seen), then
+   `node proto/twohands/tools/grid_sim.mjs n=40` every fighter 40-60% on 3 seeds and
+   `node proto/twohands/tools/grid_lines.mjs n=10` every fixed line under 40% WITH intents on (grid_lines' lines ignore
+   intents - add an intent-reading line: always step out of the red tiles / always counter the shown punch; if that line
+   wins, the intent shows too much: hide the second punch or let 1 in 4 intents be a feint, as our tells rule).
+3. CAMERA ROTATION (his Q-353 answer "isometrice (angled) with possibility to rotate the camera"): 4 angles (Q / E keys and
+   buttons), the boxers keep facing each other, the arrows and red tiles stay right.
+4. DESIGN v3: rewrite the fight section of docs/superpowers/specs/2026-11-28-punchers-chance-steam-design.md around the
+   grid (action points, cooldowns, guard from unused points, hidden counters, HIS NEXT TURN), keep the career sections,
+   then two fresh critics (one code-checked, TASK_PCCRIT2.md as the model) at 8+ - only after the bars of 2.
+5. Board: Q-S294-352 (retire order.html) unanswered.
+
+## Rules learned in S578 (also in memory)
+- Searches: Google AI Mode in the BUILT-IN pane (google.com/search?udm=50&q=...) or Dola; never Arena (daily limit).
+- Chrome only in a NEW window of Claude's own; tabs_context_mcp(createIfEmpty) put a tab in HIS window once.
+- A measuring tool that detects "nothing happened" must compare positions too: a free step changes only x/y (grid_lines
+  cut every pressure turn short until fixed).
+- Bot-only balance is only as good as the bots: two "fixes" this session (ring generalship, guard 2/AP) were bot artefacts.
+- version.js lines: no apostrophes inside single-quoted strings (node --check caught it again).
+
 ## METHOD (S577, owner): PUNCHER'S CHANCE IS ITS OWN STEAM GAME - script your fighter (2 actions a roll: feet + lean + one card), with a run between fights that may borrow anything from FightCamp. Design the WHOLE game (so the fight balance knows what the run adds) but BUILD and BALANCE ONLY THE MAIN FIGHT first. The fight screen = fight.html's look (ring, gauges, big cards) + limb.html's rules and planning. Balance on limb_sim first, then seats; every playtest verdict: balance, fun, depth, clarity + bugs with a fix, build 1-10, ideas.
 
 # S578 handover (written 2026-11-28, S577 - Opus 5.5)

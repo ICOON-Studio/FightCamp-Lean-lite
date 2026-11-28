@@ -72,7 +72,7 @@ function compose(G, k, a, slot, extra) { const S = G.S, m = G.mom[k], hm = G.mom
   if (c.type === 'C' && hm >= (TUNE.limbCtrAt ?? 2)) c.dmg = (c.dmg || 0) + (TUNE.limbCtr ?? 1);   // a counter on a man coming forward hurts more (the brake on momentum)
   if (a.lean === 'back' && c.type === 'F') c.spd += 1;   // backward momentum opens the feint
   if (a.lean === 'back' && c.type === 'D') c.rec = (c.rec || 0) + 1;
-  const id = `lb${k}${slot}`; CARDS[id] = { ...c, n: name + (hard && c.type === 'A' ? ' (hard)' : '') + (extra ? ' (combo)' : ''), virtual: 1, limb: 1 }; return id; }
+  const id = `lb${k}${slot}`; CARDS[id] = { ...c, n: name + (hard && c.type === 'A' ? ' (hard)' : '') + (extra ? ' (combo)' : ''), virtual: 1, limb: 1, base: a.hand || null }; return id; }
 export function legalAct(S, k, a) { if (!FEET.includes(a.feet) || !LEANS.includes(a.lean)) return 'feet stay|in|out, lean none|fwd|back';
   if (a.hand && !CARDS[a.hand]) return `no such card ${a.hand}`; if (a.hand && !S.f[k].hand.includes(a.hand) && !always(S, k).includes(a.hand)) return `${a.hand} is not in your hand`; return ''; }
 export function setPlan(G, k, acts, power = 'normal', commit = false) { if (acts.length !== ROLL) return `plan ${ROLL} actions`;

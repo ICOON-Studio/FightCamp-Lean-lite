@@ -4,6 +4,17 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.578.4', date: '2026-11-28', items: [
+    'Grid fight: HIS NEXT TURN - at the end of his turn he shows what he will do next (his step and his punches, or that he sits back); red tiles show where his punches land and a ringed tile where he steps. He does exactly that, so you can step out, set the right counter, or guard.',
+    'Grid fight: the same punch twice in one turn costs 1 more action point; unused action points guard 1 each; counters stay hidden; the out-fighter circles for free.',
+  ] },
+  { v: '0.578.3', date: '2026-11-28', items: [
+    'Script your fighter: the cheaper step out of the out-fighter really works now (in 0.578.1 it still did not fire on a Step Out).',
+    'Script your fighter: rules written for one card now find it inside an action - Pull Counter Cross does its 4 (a counter could land 9 before), and the repeat cost of the Range Jab and the push of Cut the Cage work again.',
+  ] },
+  { v: '0.578.2', date: '2026-11-28', items: [
+    'NEW TEST PAGE grid.html - your idea: the fight as a turn-based game on a 7x7 ring with action points. Steps forward, back and sideways; our punches, counters, feint and guard; unused action points become your guard; cards rest (cooldowns) after use; a top-down and an isometric view.',
+  ] },
   { v: '0.578.1', date: '2026-11-28', items: [
     'Script your fighter: a step that does not happen (your action could not be thrown) no longer costs you room to the ropes or momentum.',
     'Script your fighter: the style bonuses now work for every fighter - an out-fighter is 1 faster at Long and his punch-then-step-out cards cost 1 less, a pressure fighter hits harder with hooks. They never fired before.',

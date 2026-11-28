@@ -9607,8 +9607,26 @@
       "answer": "isometrice (angled) with possibility to rotate the camera",
       "note": null,
       "answered_at": "2026-11-28T19:17:01Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": true
+    },
+    {
+      "id": "Q-S294-354",
+      "asked": "2026-11-28T19:43:32.674024+00:00",
+      "session": "S294",
+      "text": "You played the grid test (grid.html)? Which fight do we build: grid with action points, or scripted rolls?",
+      "options": [
+        "Grid, action points",
+        "Scripted rolls (limb)",
+        "Mix: rolls on a grid"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-354_0_grid_iso_page.png"
+      ],
+      "answer": "Grid, action points (answered in chat, S578)",
+      "note": null,
+      "answered_at": "2026-11-28T19:50:00Z",
+      "seen_by_claude": true
     }
   ]
 }
