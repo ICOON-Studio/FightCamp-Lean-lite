@@ -1,0 +1,6 @@
+LIMB_SIM 3360 bouts: finishes 50%, range at a roll long 56% / mid 28% / close 16%, momentum avg 0.60, commits 0.6 a bout, combo follow-ups 0.4 a bout, hard punches 3.8 a bout, actions not playable 7%
+snapshot 54% iron 54% truck 53% bodyshop 49% silk 49% ghost 48% metronome 47% longnight 46% 
+LIMB_SIM 3360 bouts: finishes 49%, range at a roll long 56% / mid 28% / close 16%, momentum avg 0.59, commits 0.6 a bout, combo follow-ups 0.4 a bout, hard punches 3.8 a bout, actions not playable 6%
+iron 55% ghost 54% snapshot 53% truck 53% silk 48% bodyshop 47% metronome 46% longnight 44% 
+LIMB_SIM 3360 bouts: finishes 49%, range at a roll long 56% / mid 28% / close 16%, momentum avg 0.59, commits 0.6 a bout, combo follow-ups 0.4 a bout, hard punches 3.7 a bout, actions not playable 7%
+snapshot 55% iron 53% truck 53% bodyshop 51% ghost 51% metronome 46% silk 46% longnight 45% 

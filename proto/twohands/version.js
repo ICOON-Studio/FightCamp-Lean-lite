@@ -4,6 +4,13 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.576.5', date: '2026-11-28', items: [
+    'Script your fighter: after ROLL the exchanges play one at a time. Both cards of exchange 1 turn over side by side (his next one stays face down), the result shows big (You land 2 / He lands 4 / Nothing lands) with each step in words, and the bars move. NEXT EXCHANGE plays the next one; then you plan your next 2.'] },
+  { v: '0.576.4', date: '2026-11-28', items: [
+    'Script your fighter: your hands now offer the whole move list of your fighter (no random draw - stamina is the limit), so the Lead Hook and every other punch your style knows is always there.',
+    'Defence is two cards: Guard (hands up, blocks one punch) and Breathe (+3 stamina if he does not hit you). High Guard, Stance Guard, Hold Ground, Deep Breath, Elbows Down and Circle Out are gone from this page - your legs do the moving.',
+    'Every card shows what it does on the card: damage, speed, stamina and where it reaches - his cards too.',
+    'Plain words instead of "chip": a heavy punch (4+) that you block still gets 1 through, and the block costs you 1 stamina (also on the fight page).'] },
   { v: '0.576.3', date: '2026-11-28', items: [
     'WORN DOWN is no longer shown after one body shot. A body shot that costs maximum stamina now says just that: MAX STAMINA -1. WORN DOWN (red) shows once his maximum stamina is down by a quarter or more, with how much is left (e.g. 12 of 17).'] },
   { v: '0.576.2', date: '2026-11-28', items: [

@@ -23,6 +23,9 @@ select,button{font:inherit;color:var(--fg);background:#26201b;border:1px solid v
 .build{padding:0 20px 20px}.parts{display:flex;gap:10px;align-items:center;margin-bottom:10px}.parts button.on{border-color:var(--gold);background:#3a2a14}
 .opts{display:flex;gap:10px;flex-wrap:wrap}.opt{width:150px;border:1px solid var(--line);border-radius:10px;padding:8px;background:#1d1815;cursor:pointer}.opt:hover{border-color:var(--gold)}.opt.on{border-color:var(--gold);background:#2a2116}.opt.off{opacity:.35}.opt .k{font-size:11px;font-weight:800;letter-spacing:.08em}.opt .n{font-weight:700;margin:3px 0}.opt .s{font-size:13px;color:var(--muted)}.opt .big{font-size:30px;text-align:center;color:var(--gold)}
 .go{display:flex;gap:12px;align-items:center;margin-top:12px}.go .roll{font-size:18px;font-weight:800;padding:8px 26px;border-color:var(--gold);color:var(--gold)}.go label{display:flex;gap:6px;align-items:center}
+/* S576 the exchange reveal */
+.res{margin-top:10px;border:1px solid var(--gold);border-radius:10px;padding:10px 14px;background:#1d1610}.res h3{margin:0 0 4px;font-size:13px;letter-spacing:.1em;color:var(--gold)}.res .vsline{font-size:17px;font-weight:700}.res .vsline .y{color:#a8c4f0}.res .vsline .h{color:#f0b0aa}.res .hl{font-size:22px;font-weight:800;margin:4px 0 6px}.res div{font-size:14px}.res .y{color:#a8c4f0}.res .h{color:#f0b0aa}
+.slot.now{border:1px solid #fff;box-shadow:0 0 .6rem rgba(255,255,255,.45)}.slot.later{opacity:.4}body.reveal .parts,body.reveal .opts,body.reveal .go label{display:none}
 .over{font-size:22px;color:var(--gold);font-weight:800;text-align:center;margin-top:10px}
 </style></head><body>
 <div class="top"><h1>PUNCHER'S CHANCE</h1><span class="m" id="rd"></span><span class="m" id="jd"></span><span class="sp"></span>
@@ -30,7 +33,7 @@ select,button{font:inherit;color:var(--fg);background:#26201b;border:1px solid v
 <div class="main">
  <div class="panel" id="pY"></div>
  <div class="panel"><div class="ring" id="ring"><div>LONG</div><div>MID</div><div>CLOSE</div></div>
-  <div class="strips"><div id="sY"></div><div class="vs">VS</div><div id="sH"></div></div><div id="over"></div><div class="log" id="log"></div></div>
+  <div class="strips"><div id="sY"></div><div class="vs">VS</div><div id="sH"></div></div><div id="res"></div><div id="over"></div><div class="log" id="log"></div></div>
  <div class="panel" id="pH"></div>
 </div>
 <div class="build"><div class="parts"><span class="m" id="for"></span><button data-p="legs">LEGS</button><button data-p="body">BODY</button><button data-p="hands">HANDS</button></div>
@@ -49,42 +52,62 @@ const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.
 let seed = +(q.get('seed') || Date.now() % 1e6); const rnd = () => { seed ^= seed << 13; seed >>>= 0; seed ^= seed >> 17; seed ^= seed << 5; seed >>>= 0; return seed / 4294967296; };
 for (const [sel, d] of [[$('me'), q.get('me') || 'metronome'], [$('him'), q.get('him') || 'iron']]) sel.innerHTML = ids.map((v) => `<option value="${v}"${v === d ? ' selected' : ''}>${POOL[v].n} - ${STYLES[POOL[v].style].n}</option>`).join('');
 $('ver').textContent = window.RS_VERSION ? 'v' + window.RS_VERSION : '';
+const RNG = (c) => c.legal.map((r) => r[0].toUpperCase() + r.slice(1)).join(' / '), STAT = (c) => `${c.dmg ? c.dmg + ' dmg · ' : ''}speed ${c.spd} · ${c.st} stamina · ${RNG(c)}`;   /* S576 (owner: 'i cant see his left hook what it does'): what a card does, on the card */
 const ARROW = { in: '→', out: '←', stay: '·' }, LEAN = { fwd: 'lean in', back: 'lean back', none: '' }, TYPE = { A: 'ATTACK', C: 'COUNTER', F: 'FEINT', D: 'DEFEND' };
-let G, acts, sel, part, last = [], warn = [[], []];
-function start() { const S = newBout(Math.floor(rnd() * 1e9), $('me').value, $('him').value, ['You', 'Him']); G = newLimb(S); fresh(); last = []; warn = [[], []]; draw(); }
-const fresh = () => { acts = [{ feet: 'stay', lean: 'none', hand: null }, { feet: 'stay', lean: 'none', hand: null }]; sel = 0; part = 'legs'; $('hard').checked = false; $('commit').checked = false; };
+let G, acts, sel, part, last = [], mine = [], warn = [[], []], phase = 'plan', step = 0, evs = [], snaps = [];
+/* S576 (owner: 'i want to see what he plays and how each thing is resolved after the exchange reveal both players cards and then play the next exchange'):
+   a roll is shown one exchange at a time - both cards turn over, the result in words, NEXT plays the next exchange */
+const shot = () => ({ f: [0, 1].map((k) => ({ ...G.S.f[k], stStart: PROFILES[G.S.f[k].prof].st })), mom: [...G.mom], range: G.S.range, score: [...G.S.score], round: G.S.round, ex: G.S.ex, over: G.S.over });
+const V = () => (phase === 'reveal' ? snaps[step + 1] : shot());
+function start() { const S = newBout(Math.floor(rnd() * 1e9), $('me').value, $('him').value, ['You', 'Him']); G = newLimb(S); fresh(); last = []; mine = []; warn = [[], []]; phase = 'plan'; $('log').innerHTML = ''; draw(); }
+const fresh = () => { const h0 = TUNE.limbMoves ? 'lguard' : null; acts = [{ feet: 'stay', lean: 'none', hand: h0 }, { feet: 'stay', lean: 'none', hand: h0 }]; sel = 0; part = 'legs'; $('hard').checked = false; $('commit').checked = false; };
 const rangeAfter = (i) => { let r = RANGES.indexOf(G.S.range); for (let j = 0; j <= i; j++) { const a = acts[j], c = a.hand && CARDS[a.hand]; r += a.feet === 'in' ? 1 : a.feet === 'out' ? -1 : c && c.pre ? c.pre : 0; r = Math.max(0, Math.min(2, r)); } return RANGES[r]; };
 const reach = (id, i) => { const c = CARDS[id], a = acts[i], at = rangeAfter(i); return a.feet === 'stay' && (c.pre || c.post) ? c.legal.includes(i ? rangeAfter(i - 1) : G.S.range) : c.legal.includes(at) || (c.pre && a.feet === 'stay'); };
-function panel(k) { const F = G.S.f[k], P = PROFILES[F.prof], bar = (n, v, m, col) => `<div class="bar"><b>${n}</b><div class="t"><i style="width:${Math.max(0, 100 * v / m)}%;background:${col}"></i></div><span>${Math.max(0, v)}/${m}</span></div>`;
+function panel(k) { const v = V(), F = v.f[k], P = PROFILES[F.prof], bar = (n, x, m, col) => `<div class="bar"><b>${n}</b><div class="t"><i style="width:${Math.max(0, 100 * x / m)}%;background:${col}"></i></div><span>${Math.max(0, x)}/${m}</span></div>`;
   return `<div class="nm ${k ? 'h' : 'y'}">${k ? 'Him' : 'You'}</div><div class="sty">${P.n} - ${STYLES[P.style].n}</div>${bar('Head', F.head, F.headMax || P.head, '#d9534a')}${bar('Body', F.body, F.bodyMax, '#e3ab45')}${bar('Stamina', F.st, F.stMax, '#74bd7c')}
-  <div class="bar" title="Momentum: lean in to build it (up to ${MOM_MAX}). At 2+ your punches do +1, and you can COMMIT a combo - but his counter on you hurts more."><b>Momentum</b></div><div class="mom">${Array.from({ length: MOM_MAX }, (x, i) => `<i class="${i < G.mom[k] ? 'on' : ''}"></i>`).join('')}</div>
+  <div class="bar" title="Momentum: lean in to build it (up to ${MOM_MAX}). At 2+ your punches do +1, and you can COMMIT a combo - but his counter on you hurts more."><b>Momentum</b></div><div class="mom">${Array.from({ length: MOM_MAX }, (x, i) => `<i class="${i < v.mom[k] ? 'on' : ''}"></i>`).join('')}</div>
   ${warn[k].map((w) => `<div class="warn ${w.sev}"><b>${w.title}</b>${w.says}</div>`).join('')}`; }
-function slotHtml(a, i, mine, played) { const c = a.hand && CARDS[a.hand]; return `<div class="slot${mine ? (i === sel ? ' sel' : '') : ' his'}" ${mine ? `data-i="${i}"` : ''} title="${c ? c.t.replace(/"/g, '') : 'no hand: the hands keep guard'}"><span class="no">${i + 1}</span><span class="feet">${ARROW[a.feet]}</span><span class="lean">${LEAN[a.lean]}</span><span class="hand">${c ? `<b style="color:var(--${c.type})">${c.n}</b><small>${TYPE[c.type]}</small>` : `<small>${played ? 'no hand' : 'pick a hand card'}</small>`}</span></div>`; }
-function draw() { const S = G.S; $('rd').textContent = S.over ? 'Bout over' : `Round ${S.round} of 3 · exchange ${S.ex} of 6`; $('jd').textContent = `Judges ${S.score[0]} - ${S.score[1]}`;
-  [...$('ring').children].forEach((d, i) => d.classList.toggle('at', RANGES[i] === S.range));
+function slotHtml(a, i, isMine, played, cls = '') { const c = a.hand && CARDS[a.hand]; return `<div class="slot${isMine && phase === 'plan' ? (i === sel ? ' sel' : '') : ' his'}${cls}" ${isMine && phase === 'plan' ? `data-i="${i}"` : ''} title="${c ? c.t.replace(/"/g, '') : ''}"><span class="no">${i + 1}</span><span class="feet">${ARROW[a.feet]}</span><span class="lean">${LEAN[a.lean]}</span><span class="hand">${c ? `<b style="color:var(--${c.type})">${c.n}</b><small>${TYPE[c.type]} · ${STAT(c)}</small>` : `<small>${played ? 'no hand' : 'pick a hand card'}</small>`}</span></div>`; }
+const hidden = (i) => `<div class="slot his later"><span class="no">${i + 1}</span><span class="feet">?</span><span class="hand"><small>turns over next</small></span></div>`;
+const words = (t) => t.replace(/chip through the (block|guard)/, 'gets through the $1').replace(/\bYou is\b/g, 'You are').replace(/\bYou's\b/g, 'Your').replace(/\bHim's\b/g, 'His').replace(/\bHim is\b/g, 'He is').replace(/\bYou seals\b/g, 'you seal').replace(/\bHim seals\b/g, 'he seals').replace(/\bYou is shown\b/g, 'you are shown').replace(/\bHim is shown\b/g, 'he is shown');
+function result() { if (phase !== 'reveal') return ''; const a = snaps[step], b = snaps[step + 1], lost = (k) => (a.f[k].head - b.f[k].head) + (a.f[k].body - b.f[k].body);
+  const you = lost(1), him = lost(0), hl = you && him ? `Both land: you ${you}, he ${him}` : you ? `You land ${you}` : him ? `He lands ${him}` : 'Nothing lands';
+  const lines = evs[step].filter((e) => !/^plays |recovers 0 stamina/.test(e.t)).map((e) => `<div class="${e.k === 0 ? 'y' : e.k === 1 ? 'h' : ''}">${e.k === 0 ? 'You: ' : e.k === 1 ? 'Him: ' : ''}${words(e.t)}</div>`).join('');
+  const c = (x) => { const s = x === 0 ? mine[step] : last[step]; return s && s.hand ? CARDS[s.hand].n : 'no hand'; };
+  return `<div class="res"><h3>EXCHANGE ${step + 1} OF ${evs.length}</h3><div class="vsline"><span class="y">${ARROW[mine[step].feet]} ${c(0)}</span> v <span class="h">${ARROW[last[step].feet]} ${c(1)}</span></div><div class="hl">${hl}</div>${lines}</div>`; }
+function draw() { const S = G.S, v = V(); document.body.classList.toggle('reveal', phase === 'reveal');
+  $('rd').textContent = v.over ? 'Bout over' : `Round ${v.round} of 3 · exchange ${v.ex} of 6`; $('jd').textContent = `Judges ${v.score[0]} - ${v.score[1]}`;
+  [...$('ring').children].forEach((d, i) => d.classList.toggle('at', RANGES[i] === v.range));
   $('pY').innerHTML = panel(0); $('pH').innerHTML = panel(1);
-  $('sY').innerHTML = acts.map((a, i) => slotHtml(a, i, true)).join(''); $('sH').innerHTML = last.length ? last.map((a, i) => slotHtml(a, i, false, true)).join('') : '<div class="slot his"><small class="m">his 2 actions show when you roll</small></div>';
-  $('over').innerHTML = S.over ? `<div class="over">${S.over.winner < 0 ? 'DRAW' : S.over.winner === 0 ? 'YOU WIN' : 'HE WINS'} - ${S.over.how}</div>` : '';
+  if (phase === 'reveal') { $('sY').innerHTML = mine.map((a, i) => slotHtml(a, i, true, true, i === step ? ' now' : i > step ? ' later' : '')).join(''); $('sH').innerHTML = last.map((a, i) => (i > step ? hidden(i) : slotHtml(a, i, false, true, i === step ? ' now' : ''))).join(''); }
+  else { $('sY').innerHTML = acts.map((a, i) => slotHtml(a, i, true)).join(''); $('sH').innerHTML = last.length ? last.map((a, i) => slotHtml(a, i, false, true)).join('') : '<div class="slot his"><small class="m">his 2 actions turn over when you roll</small></div>'; }
+  $('res').innerHTML = result();
+  $('over').innerHTML = v.over ? `<div class="over">${v.over.winner < 0 ? 'DRAW' : v.over.winner === 0 ? 'YOU WIN' : 'HE WINS'} - ${v.over.how}</div>` : '';
+  $('roll').textContent = phase === 'reveal' ? (step + 1 < evs.length ? 'NEXT EXCHANGE ▶' : 'PLAN YOUR NEXT 2 ▶') : 'ROLL'; $('roll').disabled = phase === 'plan' && !!S.over;
+  if (phase === 'reveal') return;
   $('for').textContent = `Action ${sel + 1}:`; [...document.querySelectorAll('.parts button')].forEach((b) => b.classList.toggle('on', b.dataset.p === part));
   const a = acts[sel], o = $('opts');
-  if (part === 'legs') o.innerHTML = [['out', 'Step out', 'one range back'], ['stay', 'Stay', 'hold your ground'], ['in', 'Step in', 'one range closer']].map(([v, n, s]) => `<div class="opt${a.feet === v ? ' on' : ''}" data-feet="${v}" title="${s}"><div class="big">${ARROW[v]}</div><div class="n">${n}</div></div>`).join('');
-  else if (part === 'body') o.innerHTML = [['back', '←', 'Lean back', 'momentum -1; a feint this action +1 speed, a guard +1 stamina'], ['none', '·', 'Upright', 'momentum stays'], ['fwd', '→', 'Lean in', 'momentum +1 (up to 3)']].map(([v, ar, n, s]) => `<div class="opt${a.lean === v ? ' on' : ''}" data-lean="${v}" title="${s}"><div class="big">${ar}</div><div class="n">${n}</div></div>`).join('');
-  else { const used = acts.filter((x, j) => j !== sel).map((x) => x.hand), al = always(S, 0), pool = [...new Set([...S.f[0].hand, ...al])];
-    o.innerHTML = `<div class="opt${!a.hand ? ' on' : ''}" data-hand="" title="no punch: your hands keep guard"><div class="k" style="color:var(--muted)">NONE</div><div class="n">Hands up</div></div>` + pool.map((id) => { const c = CARDS[id], left = S.f[0].hand.filter((x) => x === id).length - used.filter((x) => x === id).length, ok = al.includes(id) || left > 0;
-      return `<div class="opt${a.hand === id ? ' on' : ''}${!ok || !reach(id, sel) ? ' off' : ''}" data-hand="${ok ? id : 'x'}" title="${c.t.replace(/"/g, '')}${reach(id, sel) ? '' : ' - out of reach after your step'}"><div class="k" style="color:var(--${c.type})">${TYPE[c.type]}${al.includes(id) ? ' · always' : ''}</div><div class="n">${c.n}</div><div class="s">${c.dmg ? c.dmg + ' dmg · ' : ''}speed ${c.spd} · ${c.st} stamina</div></div>`; }).join(''); }
-  $('commit').disabled = G.mom[0] < 1; if (G.mom[0] < 1) $('commit').checked = false; $('roll').disabled = !!S.over; }
-document.addEventListener('click', (e) => { const s = e.target.closest('.slot[data-i]'); if (s) { sel = +s.dataset.i; draw(); return; }
+  if (part === 'legs') o.innerHTML = [['out', 'Step out', 'one range back'], ['stay', 'Stay', 'hold your ground'], ['in', 'Step in', 'one range closer']].map(([x, n, s]) => `<div class="opt${a.feet === x ? ' on' : ''}" data-feet="${x}" title="${s}"><div class="big">${ARROW[x]}</div><div class="n">${n}</div></div>`).join('');
+  else if (part === 'body') o.innerHTML = [['back', '←', 'Lean back', 'momentum -1; a feint this action +1 speed, a guard +1 stamina'], ['none', '·', 'Upright', 'momentum stays'], ['fwd', '→', 'Lean in', 'momentum +1 (up to 3)']].map(([x, ar, n, s]) => `<div class="opt${a.lean === x ? ' on' : ''}" data-lean="${x}" title="${s}"><div class="big">${ar}</div><div class="n">${n}</div></div>`).join('');
+  else { const used = acts.filter((x, j) => j !== sel).map((x) => x.hand), al = always(S, 0), pool = TUNE.limbMoves ? al : [...new Set([...S.f[0].hand, ...al])];
+    o.innerHTML = (TUNE.limbMoves ? '' : `<div class="opt${!a.hand ? ' on' : ''}" data-hand=""><div class="k" style="color:var(--muted)">NONE</div><div class="n">Hands up</div></div>`) + pool.map((id) => { const c = CARDS[id], left = S.f[0].hand.filter((x) => x === id).length - used.filter((x) => x === id).length, ok = al.includes(id) || left > 0;
+      return `<div class="opt${a.hand === id ? ' on' : ''}${!ok || !reach(id, sel) ? ' off' : ''}" data-hand="${ok ? id : 'x'}" title="${c.t.replace(/"/g, '')}${reach(id, sel) ? '' : ' - out of reach after your step'}"><div class="k" style="color:var(--${c.type})">${TYPE[c.type]}${TUNE.limbMoves ? '' : al.includes(id) ? ' · always' : ''}</div><div class="n">${c.n}</div><div class="s">${STAT(c)}</div></div>`; }).join(''); }
+  $('commit').disabled = G.mom[0] < 1; if (G.mom[0] < 1) $('commit').checked = false; }
+document.addEventListener('click', (e) => { if (phase !== 'plan') return; const s = e.target.closest('.slot[data-i]'); if (s) { sel = +s.dataset.i; draw(); return; }
   const p = e.target.closest('.parts button'); if (p) { part = p.dataset.p; draw(); return; }
   const o = e.target.closest('.opt'); if (!o) return; const a = acts[sel];
   if (o.dataset.feet) a.feet = o.dataset.feet; else if (o.dataset.lean) a.lean = o.dataset.lean; else if (o.dataset.hand !== undefined) { if (o.dataset.hand === 'x') return; a.hand = o.dataset.hand || null; if (sel === 0) { sel = 1; part = 'legs'; } }
   draw(); });
 $('new').onclick = start; $('me').onchange = start; $('him').onchange = start;
-$('roll').onclick = () => { const S = G.S, err = setPlan(G, 0, acts.map((a) => ({ ...a })), $('hard').checked ? 'hard' : 'normal', $('commit').checked);
+function setWarn() { const a = snaps[step], b = snaps[step + 1]; warn = warningsOf(evs[step], b.f, a.f); }
+$('roll').onclick = () => {
+  if (phase === 'reveal') { if (step + 1 < evs.length) { step++; setWarn(); draw(); } else { phase = 'plan'; warn = [[], []]; fresh(); draw(); } autoNext(); return; }
+  const S = G.S, err = setPlan(G, 0, acts.map((a) => ({ ...a })), $('hard').checked ? 'hard' : 'normal', $('commit').checked);
   if (err) { $('log').innerHTML = `<div class="h">${err}</div>` + $('log').innerHTML; return; }
-  planBot(G, 1, rnd); last = G.plan[1].acts.map((a) => ({ ...a })); const snap = () => [0, 1].map((k) => ({ ...S.f[k], stStart: PROFILES[S.f[k].prof].st })), before = snap(), r0 = S.round;
-  const evs = roll(G), lines = evs.flat(); warn = warningsOf(lines, snap(), before);
-  $('log').innerHTML = evs.map((ev, i) => `<div><b>Action ${i + 1}</b></div>` + ev.filter((e) => !/^plays /.test(e.t) || e.k < 0).map((e) => `<div class="${e.k === 0 ? 'y' : e.k === 1 ? 'h' : ''}">${e.k === 0 ? 'You: ' : e.k === 1 ? 'Him: ' : ''}${e.t}</div>`).join('')).join('') + (S.round !== r0 ? '<div><b>New round</b></div>' : '') + '<hr style="border-color:#43332a">' + $('log').innerHTML;
-  fresh(); draw(); if (q.get('auto') && !S.over && +q.get('auto') > S.n) setTimeout(() => { acts = G.S.f[0] && (planBot(G, 0, rnd), G.plan[0].acts.map((a) => ({ ...a }))); G.plan[0] = null; $('roll').click(); }, 150); };
-start();
-if (q.get('auto')) { planBot(G, 0, rnd); acts = G.plan[0].acts.map((a) => ({ ...a })); G.plan[0] = null; draw(); $('roll').click(); }
+  planBot(G, 1, rnd); last = G.plan[1].acts.map((a) => ({ ...a })); mine = G.plan[0].acts.map((a) => ({ ...a })); snaps = [shot()];
+  evs = roll(G, () => snaps.push(shot())); phase = 'reveal'; step = 0; setWarn();
+  $('log').innerHTML = evs.map((ev, i) => `<div><b>Exchange ${i + 1}</b></div>` + ev.filter((e) => !/^plays /.test(e.t) || e.k < 0).map((e) => `<div class="${e.k === 0 ? 'y' : e.k === 1 ? 'h' : ''}">${e.k === 0 ? 'You: ' : e.k === 1 ? 'Him: ' : ''}${words(e.t)}</div>`).join('')).join('') + '<hr style="border-color:#43332a">' + $('log').innerHTML;
+  draw(); autoNext(); };
+function autoNext() { if (!q.get('auto') || G.S.over && phase === 'plan' || +q.get('auto') <= G.S.n && phase === 'plan') return; setTimeout(() => { if (phase === 'plan') { planBot(G, 0, rnd); acts = G.plan[0].acts.map((a) => ({ ...a })); G.plan[0] = null; } $('roll').click(); }, 200); }
+start(); autoNext();
 </script></body></html>

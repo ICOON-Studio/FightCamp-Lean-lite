@@ -10,13 +10,25 @@
 // moments play with the v6.9 rules (engine.mjs play): each action becomes ONE engine card composed from its parts.
 // CALL (ours, measured on the bots - limb_sim.mjs): the numbers of momentum, commit and power below.
 import { play, why, CARDS, RANGES, TUNE, PROFILES } from './engine.mjs';
-import { POOL, profileOf } from './fighters_v4.mjs';
+import { POOL, STYLES, profileOf } from './fighters_v4.mjs';
 
 export const ROLL = 2, MOM_MAX = 3;
 export const FEET = ['stay', 'in', 'out'], LEANS = ['none', 'fwd', 'back'];
 const styleOf = (S, k) => (PROFILES[S.f[k].prof] || {}).style;
 const ALWAYS = ['stance', 'hold', 'feel', 'walk', 'checkk'];
-export const always = (S, k) => ALWAYS.filter((id) => CARDS[id] && (id !== 'walk' || (TUNE.pressStep && styleOf(S, k) === 'press')) && (id !== 'checkk' || (TUNE.kicks && styleOf(S, 1 - k) === 'kick' && styleOf(S, k) !== 'kick')) && (id !== 'feel' || TUNE.longJab) && (id !== 'hold' || TUNE.holdCard));
+/* S576 MOVE LIST (owner: 'why i do not have that punch ?' and 'why i have 4 defence cards that do the samething'; his idea
+   says 'select the part of the body ... then options (cards) of what is available to do with that limb'): in this mode the
+   hands offer the fighter's WHOLE move list (his style's cards, no draw - stamina is the limit), and the defence is two cards:
+   GUARD (hands up, blocks one punch) and BREATHE (+3 stamina if not hit). Gone here: High Guard, Stance Guard, Hold Ground,
+   Deep Breath, Elbows Down (one guard), Circle Out and Walk Him Down (the legs move you). A card that stepped in by itself
+   (Step-In Jab, Overhand, Double Jab Feint, Cut the Cage) now lands where it used to land; step in with your legs. */
+export const LIMB_DEF = {
+  lguard:  { id: 'LIMB-G', n: 'Guard', type: 'D', spd: 6, st: 0, legal: ['long', 'mid', 'close'], covers: 'any', rec: 1, t: 'Hands up: blocks one punch, head or body (a heavy punch, 4+, still gets 1 through); +1 stamina back. A feint beats it. Costs 1 at Long.' },
+  lbreath: { id: 'LIMB-B', n: 'Breathe', type: 'D', spd: 6, st: 0, legal: ['long', 'mid', 'close'], covers: 'none', rec: 3, recUnhit: 1, t: 'Hands down, breathe: +3 stamina if he does not hit you. Blocks nothing. A feint beats it.' },
+};
+const DROP = ['guard', 'stance', 'hold', 'breath', 'elbows', 'circle3', 'walk', 'cover', 'tieup'];
+export const moveList = (S, k) => { const st = styleOf(S, k), deck = STYLES[st] ? Object.keys(STYLES[st].deck()) : []; return [...new Set([...deck.filter((id) => CARDS[id] && !DROP.includes(id)), 'feel', 'lguard', 'lbreath', ...(TUNE.kicks && styleOf(S, 1 - k) === 'kick' && st !== 'kick' && CARDS.checkk ? ['checkk'] : [])])]; };
+export const always = (S, k) => TUNE.limbMoves ? moveList(S, k) : ALWAYS.filter((id) => CARDS[id] && (id !== 'walk' || (TUNE.pressStep && styleOf(S, k) === 'press')) && (id !== 'checkk' || (TUNE.kicks && styleOf(S, 1 - k) === 'kick' && styleOf(S, k) !== 'kick')) && (id !== 'feel' || TUNE.longJab) && (id !== 'hold' || TUNE.holdCard));
 export function useLimb() { TUNE.limb = 1; TUNE.discard = 0;
   /* S576 balance (owner: 'see if we can add anything new to fix balance issues or consider removing things that break it'),
      s576/limb2.txt. REMOVED in this mode: v6.9's Pressure crutches - Walk Him Down and its rules, a beaten step-in still
@@ -25,7 +37,8 @@ export function useLimb() { TUNE.limb = 1; TUNE.discard = 0;
      on a man stepping in or leaning forward) and counters at Close too. CHANGED: Truck power 9 -> 8, speed 4 -> 5 (power
      9 + hard + momentum stacked on one punch: 60-67%). Bots: every fighter 42-56%. */
   Object.assign(TUNE, { pressStep: 0, pressWalk: 0, heavyGap: 0, pressEngine: 0, bodyDrain: 0, walkCut: 0, walkFeint: 0, walkCheck: 0, limbCtrIn: 3, limbCtrClose: 1 });
-  POOL.truck.a = { ...POOL.truck.a, power: 8, speed: 5 }; PROFILES.truck = profileOf('truck'); }
+  POOL.truck.a = { ...POOL.truck.a, power: 8, speed: 5 }; PROFILES.truck = profileOf('truck');
+  if (TUNE.limbMoves ?? 1) { TUNE.limbMoves = 1; Object.assign(CARDS, LIMB_DEF); for (const [id, c] of Object.entries(CARDS)) if (c && c.pre > 0 && ['A', 'F'].includes(c.type) && !c.limb) CARDS[id] = { ...c, ...(id === 'jab' ? { n: 'Jab' } : {}), pre: 0, legal: [...new Set(c.legal.map((r) => nextR(r, c.pre)))], t: c.t.replace(/^Long -> Mid\. /, 'Mid (step in with your legs to throw it from Long). ') }; } }
 export function newLimb(S) { return { S, mom: [0, 0], plan: [null, null], stats: { commits: 0, combos: 0, hard: 0, acts: 0, fizz: 0, momSum: 0 } }; }
 
 const nextR = (r, d) => RANGES[Math.max(0, Math.min(2, RANGES.indexOf(r) + d))];
@@ -52,24 +65,24 @@ export function setPlan(G, k, acts, power = 'normal', commit = false) { if (acts
   G.plan[k] = { acts, power, commit: !!commit }; return ''; }
 const landed = (S, k) => (S.log[S.log.length - 1] || { lines: [] }).lines.some((e) => e.k === k && /lands \d+ to the/.test(e.t));
 // play the roll: both moments. Returns the events of each moment.
-export function roll(G) { const S = G.S, out = [], go = [true, true];
+export function roll(G, onMoment) { const S = G.S, out = [], go = [true, true];
   for (let i = 0; i < ROLL && !S.over; i++) { const round0 = S.round;
     const ids = [0, 1].map((k) => { const a = G.plan[k].acts[i]; if (!go[k] && a.hand) a.hand = null;   // a committed combo whose first punch did not land: the rest fizzles
       const extra = i > 0 && G.plan[k].commit && go[k] && a.hand && CARDS[a.hand].type === 'A';
       const id = compose(G, k, a, i, extra); if (extra) G.stats.combos++; G.stats.acts++;
       if (why(S, k, id)) { G.stats.fizz++; return !why(S, k, 'hold') ? 'hold' : 'none'; }
-      if (a.hand && S.f[k].hand.includes(a.hand)) { S.f[k].hand.splice(S.f[k].hand.indexOf(a.hand), 1); S.f[k].disc.push(a.hand); }
+      if (!TUNE.limbMoves && a.hand && S.f[k].hand.includes(a.hand)) { S.f[k].hand.splice(S.f[k].hand.indexOf(a.hand), 1); S.f[k].disc.push(a.hand); }
       return id; });
     out.push(play(S, ids.map((card) => ({ card }))));
     for (const k of [0, 1]) { const a = G.plan[k].acts[i]; if (i === 0 && G.plan[k].commit && a.hand && CARDS[a.hand] && CARDS[a.hand].type === 'A' && !landed(S, k)) go[k] = false;
       G.mom[k] = Math.max(0, Math.min(MOM_MAX, G.mom[k] + (a.lean === 'fwd' ? 1 : a.lean === 'back' ? -1 : 0) + (a.feet === 'out' ? -1 : 0))); G.stats.momSum += G.mom[k]; }
-    if (S.round !== round0) G.mom = [0, 0]; }
+    if (S.round !== round0) G.mom = [0, 0]; if (onMoment) onMoment(i); }
   for (const k of [0, 1]) if (G.plan[k].commit) G.stats.commits++;
   G.plan = [null, null]; return out; }
 
 // ---- the bots (limb_sim.mjs) ----
 const HOME = { out: 'long', kick: 'long', counter: 'mid', press: 'close' }, MIX = { A: 0.45, D: 0.2, C: 0.2, F: 0.15 };
-export function planBot(G, k, r) { const S = G.S, F = S.f[k], home = HOME[styleOf(S, k)] || 'mid', left = [...F.hand], al = always(S, k), acts = []; let rg = S.range;
+export function planBot(G, k, r) { const S = G.S, F = S.f[k], home = HOME[styleOf(S, k)] || 'mid', left = TUNE.limbMoves ? [] : [...F.hand], al = always(S, k), acts = []; let rg = S.range;
   for (let i = 0; i < ROLL; i++) { const hi = RANGES.indexOf(home), ri = RANGES.indexOf(rg), feet = ri < hi && r() < 0.5 ? 'in' : ri > hi && r() < 0.5 ? 'out' : 'stay', at = feet === 'in' ? nextR(rg, 1) : rg;
     let want = 'A'; { let x = r(); for (const [ty, p] of Object.entries(MIX)) { x -= p; if (x <= 0) { want = ty; break; } } }
     if (!TUNE.limbRandom) { const his = S.log.slice(-3).map((e) => e.plays[1 - k]).filter((id) => CARDS[id]).map((id) => CARDS[id].type); if (his.length && r() < 0.65) { const cnt = {}; his.forEach((t) => (cnt[t] = (cnt[t] || 0) + 1)); const likely = Object.keys(cnt).sort((x, y) => cnt[y] - cnt[x])[0]; want = { A: 'C', F: 'A', C: 'F', D: 'F' }[likely] || want; } if (S.f[1 - k].rocked) want = 'A'; if (F.st <= 3) want = 'D'; }   /* the reader, as pool_sim's bots: answer what he played most in his last three */
