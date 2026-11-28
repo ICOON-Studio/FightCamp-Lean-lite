@@ -4,6 +4,12 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.577.8', date: '2026-11-28', items: [
+    'Script your fighter: no more LEGS / BODY / HANDS tabs - your feet and your lean sit side by side above the cards, so an action is three clicks and you see it whole while you pick the card.',
+    'Script your fighter: the Guard is BLOCK 3 - it takes 3 off one punch and the rest gets through (a 5 lands 2, and the block costs you 1 stamina). The log shows the sum, e.g. gets through the guard (5 - block 3).'] },
+  { v: '0.577.7', date: '2026-11-28', items: [
+    'Script your fighter: under each exchange’s result, one gold line names the rule that decided it (e.g. Rule: A feint beats a counter or a guard).',
+    'Script your fighter: a feint that wins takes the Lead and the tell, but no longer pushes him to the ropes (your legs do that now). The Pull Counter Cross costs 4 stamina (was 3) - both testers called it the strongest card.'] },
   { v: '0.577.6', date: '2026-11-28', items: [
     'Script your fighter (Ziva’s page playtest): your last plan stays in the slots for the next roll; while ROCKED, action 1 offers only Counters and Defends; a dimmed card says why (needs a Step in, or does not reach); the log grows exchange by exchange with the reveal; the Guard says a Pressure fighter’s heavy gets 2 through.',
     'Script your fighter: every punch card now shows, in gold, what it does for YOU right now - your real speed and damage with your style, the Lead, your momentum and him on the ropes. A draw now reads DRAW 28 - 28.'] },

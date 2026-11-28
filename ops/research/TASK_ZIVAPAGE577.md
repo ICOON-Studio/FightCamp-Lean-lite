@@ -21,7 +21,8 @@ Your folder: E:/FightCamp/tmp/limbpage_ziva
    It prints the screen in words and saves a screenshot (look_<n>.png). If you can view images, open a screenshot now and
    then (at least the first one, one after a roll, and the last one) - the owner judges the LOOK too.
 2. Click what a player clicks, by its words: `node proto/twohands/tools/limb_page.mjs click E:/FightCamp/tmp/limbpage_ziva "<words>"`
-   e.g. "step in", "body", "lean in", "hands", "jab", then the slot "2" to set action 2, then "roll", then "next exchange"
+   e.g. "slot 1", "step in", "lean in", "jab" (a card by its name), then "slot 2" and the same for
+   action 2, then "roll", then "next exchange"
    until it says "plan your next 2". Tooltips: `... hover <dir> "<words>"`. Every click prints the new screen.
 3. Play ONE whole bout (to a KO or the last bell). Then `node proto/twohands/tools/limb_page.mjs stop E:/FightCamp/tmp/limbpage_ziva`.
 4. Write E:/FightCamp/tmp/limbpage_ziva/PAGE_ZIVA.md, at most 650 words:
