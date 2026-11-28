@@ -60,8 +60,8 @@ button:hover{border-color:var(--gold)}button.on{border-color:var(--gold);color:v
 <script src="version.js"></script>
 <script type="module">
 import { newGame, act, why, botAction, CARDS, POOL, deck, dist, RANGE, stepCost, apOf, STYLE_N, PERK, N, intentTiles, intentText, intentSpot, speedText, HOOK } from './grid_rules.mjs';
-import { smartIntent } from './grid_bots.mjs';
-if (new URLSearchParams(location.search).get('ai') !== 'plain') HOOK.planIntent = smartIntent;   /* S579: the thinking opponent picks what to show by trying your best answer to each (?ai=plain = the old one) */
+import { smartIntent, fairCards } from './grid_bots.mjs';
+if (new URLSearchParams(location.search).get('ai') !== 'plain') { HOOK.planIntent = smartIntent; HOOK.freeTurn = fairCards; }   /* S579: he picks his punches on his own turn (owner: "go with step + attack") */   /* S579: the thinking opponent picks what to show by trying your best answer to each (?ai=plain = the old one) */
 const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search);
 const SHOW = new URLSearchParams(location.search).get('show') || 'all';   /* S579 Q-355 try-outs: all | first (his step + first punch) | kind (his step + attacks or sits back; red = every tile any punch of his could reach) */
 const shownIt = (it) => (!it ? it : SHOW === 'first' ? { ...it, act2: undefined } : it);
@@ -95,7 +95,7 @@ function panel(k) { const f = G.f[k], me = k === 0, pip = (n, m, cls) => `<div c
     + gauge('Head', f.head, f.headMax, 'var(--red)') + gauge('Body', f.body, f.bodyMax, '#e08a3c') + gauge('Stamina', f.st, f.stMax, 'var(--green)')
     + `<div class="lab"><span>Action points</span><span>${G.turn === k ? f.ap : '-'}</span></div>${pip(G.turn === k ? f.ap : 0, 4, 'f')}`
     + `<div class="lab" style="cursor:help" title="Each step toward him +1 (up to 3); each step away -1; a step around him at the same distance: no change. At 2 or more your punches do +1 damage. But if his counter catches you at 2+, his counter also does +1 and your momentum drops to 0. Back to 0 each round."><span>Momentum (2+ = +1 damage)</span><span>${f.mom}</span></div>${pip(f.mom, 3, 'f')}`
-    + (f.guard ? `<span class="tag" title="${me ? "Your" : "His"} hands are up: the next ${f.guard} damage of ${me ? "his" : "your"} punches is blocked (until his next turn). A Feint takes 1 off.">Hands up: blocks ${f.guard}</span>` : '') + (f.lead ? `<span class="tag">The Lead: +1 next turn</span>` : '')
+    + (f.guard ? `<span class="tag" title="${me ? "Your" : "His"} hands are up: the next ${f.guard} damage of ${me ? "his" : "your"} punches is blocked (until his next turn). A Feint takes 1 off.">Hands up: blocks ${f.guard}</span>` : '') + (f.lead ? `<span class="tag">The Lead: +1 next turn</span>` : '') + (f.locked ? `<span class="tag" title="Feet planted: +1 action point every turn for punches; a step frees him">Planted: +1 a turn</span>` : '')
     + (f.stance ? (me ? `<span class="tag">Set: ${CARDS[f.stance.card].n}</span>` : '') : '')
     + (!me && f.intent && G.turn === 0 ? `<div style="margin-top:10px;padding:8px;border:1px solid var(--red);border-radius:8px"><div style="font-size:11px;color:var(--dim);letter-spacing:1px">HIS NEXT TURN</div><div style="font-size:15px;color:#ffb4b2;margin-top:2px">${shownText(f.intent)}</div><div style="font-size:11px;color:var(--dim);margin-top:4px">The ringed tile: where he steps.</div></div>` : '')
     + (Object.keys(f.cool).length ? `<div class="perk">Cooling down: ${Object.entries(f.cool).map(([c, n]) => { const t = n - (G.turn === k ? 0 : 1) || 1; return `${CARDS[c].n} (back ${t === 1 ? 'next turn' : `in ${t} turns`})`; }).join(', ')}</div>` : '')
@@ -117,7 +117,12 @@ function draw() { fit(); pickMode(); const A = G.f[0], B = G.f[1], b = $('board'
   $('score').textContent = `Judges ${G.score[0]} - ${G.score[1]}`;
   const h = $('hand'); h.innerHTML = ''; const d = dist(A, B);
   const mh = document.createElement('div'); mh.id = 'menuh'; mh.textContent = G.turn === 0 && !busy ? mode.toUpperCase() : 'HIS TURN'; h.appendChild(mh);
-  if (mode === 'move' && G.turn === 0 && !busy) { const mv = document.createElement('div'); mv.className = 'mvcard'; mv.innerHTML = `<b>Click a green tile</b> to step one tile (1 action point; a bright tile is free). ${PERK[A.style]}<br>Hover a tile: does his shown punch reach it?`; h.appendChild(mv); }
+  if (mode === 'move' && G.turn === 0 && !busy) { const mv = document.createElement('div'); mv.className = 'mvcard'; mv.innerHTML = `<b>Click a green tile</b> to step one tile (1 action point; a bright tile is free). ${PERK[A.style]}<br>Hover a tile: does his shown punch reach it?`; h.appendChild(mv);
+    const pl = document.createElement('div'), lw = why(G, { kind: 'lock' }); pl.className = `card D${lw ? ' no' : ''}`; pl.innerHTML = `<div class="k">PLANT</div><div class="nm">Plant your feet</div><div class="nums">free<br><span style="color:var(--txt)">+1 action point every turn for punches; no stepping</span></div>`;
+    pl.onmouseenter = () => showTip('Sit down on your punches: from your next turn you get +1 action point every turn while your feet stay planted. A step frees you (and costs that extra point). If he steps out of reach of all your punches, you are free too. You cannot step out of his punches while planted - guard or counter instead.' + (lw ? `
+
+Now: ${lw}` : '')); pl.onmouseleave = () => showTip('');
+    pl.onclick = () => { if (!lw) { showTip(''); doAct({ kind: 'lock' }); } }; h.appendChild(pl); }
   for (const id of deck(A)) { if (G.turn === 0 && !busy && !GROUP[mode](CARDS[id])) continue; if ((G.turn !== 0 || busy) && !GROUP.attack(CARDS[id]) && !GROUP.defend(CARDS[id])) continue; const c = CARDS[id], w = G.turn === 0 && !busy ? why(G, { kind: 'card', card: id }) : 'his turn', el = document.createElement('div');
     el.className = `card ${c.type}${w ? ' no' : ''}`; const kind = { A: 'ATTACK', C: 'COUNTER', F: 'FEINT', D: c.n === 'Guard' ? 'END TURN' : 'RECOVER' }[c.type];
     el.innerHTML = `<div class="k">${kind}</div><div class="nm">${c.n}</div><div class="nums">${c.type === 'D' && id === 'guard' ? `guard ${A.ap}` : `${apOf(A, id)} AP - ${c.st} stamina`}${c.dmg ? `<br>${c.dmg} damage` : ''}${c.cd ? `<br>cooldown ${c.cd} turn${c.cd > 1 ? 's' : ''}` : ''}${c.short ? `<br><span style="color:var(--txt)">${c.short}</span>` : ''}</div>`

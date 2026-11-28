@@ -3,7 +3,8 @@
 //   node proto/twohands/tools/grid_fair.mjs [n=20] [seed=7] [opp=reader|plain] [tune=speedCounter:0]
 // Bars: every fighter 40-60% over both roles; "player side" = how often the free reader of intents wins (the difficulty).
 import { newGame, act, botAction, POOL, HOOK, TUNE, planIntent, intentSpot } from '../grid_rules.mjs';
-import { fairAction, readerIntent, smartIntent, BOTCFG } from '../grid_bots.mjs';
+import { fairAction, readerIntent, smartIntent, fairCards, BOTCFG } from '../grid_bots.mjs';
+if (process.argv.includes('cards=fair')) HOOK.freeTurn = fairCards;
 const arg = Object.fromEntries(process.argv.slice(2).map((x) => x.split('='))), NB = +(arg.n || 20);
 for (const kv of (arg.tune || '').split(',').filter(Boolean)) { const [k, v] = kv.split(':'); TUNE[k] = +v; }
 let seed = +(arg.seed || 7); const r = () => { seed ^= seed << 13; seed >>>= 0; seed ^= seed >> 17; seed ^= seed << 5; seed >>>= 0; return seed / 4294967296; }; Math.random = r;

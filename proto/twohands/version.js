@@ -4,6 +4,12 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.579.11', date: '2026-11-28', items: [
+    'Grid fight: YOUR CALL - he shows only his step and whether he attacks or sits back. Which punches, his guard and his counters he picks on his own turn, from where you are then. The distance still tells you a lot: from Long only his Jab reaches; at Mid it can be a straight or a hook.',
+  ] },
+  { v: '0.579.10', date: '2026-11-28', items: [
+    'Grid fight: YOUR IDEA - Plant your feet (in the Move menu, free). From your next turn you get +1 action point every turn for punches while you stay planted. A step frees you and costs that extra point; if he steps out of reach of all your punches you are free too. The panel shows Planted. Being balanced on the bots now.',
+  ] },
   { v: '0.579.9', date: '2026-11-28', items: [
     'Grid fight: hover Momentum in a panel to see how it works (steps toward him build it, steps away lose it, 2+ = +1 damage, a counter at 2+ hurts more and resets it).',
     'Grid fight: the guard tag says what it means - Hands up: blocks 3 (hover: the next 3 damage of your punches is blocked until his next turn). After a Feint the log says how many he still blocks.',

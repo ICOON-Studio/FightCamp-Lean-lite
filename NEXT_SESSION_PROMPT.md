@@ -20,6 +20,13 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then
 5. Then design v3 + two fresh critics (PCDESIGN3).
 6. His click: suspend the old public Render site (the safety check refused Claude's click).
 
+7. HIS IDEA, BUILT (v0.579.10): Plant your feet (+1 action point a turn for punches while planted). Fair v fair seed 7:
+   counter-punchers 49-50 (fixed), Truck 31 (was 54) - check seed 8, find why Truck (speed 4, cardio 5), one lever. Ask him
+   how planting plays.
+
+8. Q-355 IS ANSWERED (chat): "ok go with step + attack, build it" - built v0.579.11 (he plans his punches on his own turn).
+   A 2-turn reader still wins 90% (n=2): see S579_DIGEST last section for the next two options; close Q-355 on the board.
+
 ## Rules learned in S579 (also in memory)
 - A bot that only looks one turn ahead is either reckless or frozen on this grid: balance on the 2-turn bot (grid_fair).
 - Sims must seed Math.random too (the intent planner used it: the same seed read +-5%).

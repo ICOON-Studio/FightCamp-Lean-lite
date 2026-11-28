@@ -9642,10 +9642,11 @@
       "attach": [
         "research/Q_GRIDSHOW_S579.md"
       ],
-      "answer": null,
+      "answer": "how about his feints and attacks show up as attacks and opponent has to guess to judge and react on that ? what do you think , how is balanced affected",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-11-28T20:40:48Z",
+      "seen_by_claude": false,
+      "comment_only": true
     }
   ]
 }

@@ -74,3 +74,21 @@ The opponent cannot be both honest-and-committed AND a fair 1 v 1 match. Options
 his STEP and whether he attacks, and picks the punch on his turn (keeps a read, removes the lock); (b) both men plan their turn
 at once and it plays out together (back toward the scripted rolls); (c) keep the full commit but the opponent is stronger by
 numbers (an AI handicap, more action points) - a difficulty knob, not a fair duel. Measure each on grid_fair before he plays it.
+
+## Owner's idea at the end: PLANT YOUR FEET (v0.579.10, TUNE.lock ON)
+His words: "what if you can use more attacks until you move opponent or you decide to move . Maybe a locked in mode where you
+drop your movement options and can throw more attacks ?" Built: Move menu > Plant your feet (free); +1 action point every turn
+for punches while planted; a step frees you and costs the extra point; his step out of all your punches' reach frees you.
+Bots first ignored it (0 plants in 703 turns: the bonus is past the look-ahead) -> worth() counts a planted man +1.2.
+fair v fair seed 7, n=10: Silk 60, Metronome 60, Iron 51, Ghost 50, Snapshot 49, TRUCK 31 (was 54); KO 13% (was 24%).
+Counter-punchers fixed; Truck (speed 4, cardio 5) sinks - one seed only; S580 checks seed 8 and why Truck.
+Also this session at his asks: floor without punch colours (v0.579.8), Feint in plain words, guard tag "Hands up: blocks N",
+momentum explained on hover.
+
+## Q-355 ANSWERED in chat (owner: "ok go with step + attack, build it") - v0.579.11, TUNE.freePunch ON
+He shows his step and attack / sits back; on his own turn he plans his punches, guard and counters (HOOK.freeTurn =
+grid_bots fairCards: the fair bot's planning, no steps, keeping his word). 2-turn player reading only that (info=kind):
+simple in-turn chooser 99% -> fairCards 90% (n=2; Iron 63, Snapshot 33). The locked STEP still gives a perfect reader a lot.
+S580: measure n=4 on 2 seeds; if a reading player stays above 65%, try the step shown as a direction only (in / out / stay,
+not the tile) or let him change the step after your turn when you moved; then his play decides. His question answered:
+the distance narrows his punches (Long = only the Jab), Mid and Close stay a real guess.

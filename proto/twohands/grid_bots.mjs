@@ -19,7 +19,7 @@ const COUNTER_OF = { straight: 'slip', hook: 'pullc' };
 
 // ---------------------------------------------------------------- the fair bot (player model)
 // where can I end my steps (0, 1 or 2 steps) and what does it cost
-function paths(G, k) { const f = G.f[k], o = G.f[1 - k], out = [{ x: f.x, y: f.y, ap: 0, mom: f.mom, steps: [], closer: 0 }], sv = { x: f.x, y: f.y, free: f.free };
+function paths(G, k) { const f = G.f[k], o = G.f[1 - k], out = [{ x: f.x, y: f.y, ap: 0, mom: f.mom, steps: [], closer: 0 }], sv = { x: f.x, y: f.y, free: f.free }; if (f.noStep) return out;
   const ok = (p) => p.x >= 0 && p.y >= 0 && p.x < N && p.y < N && !(p.x === o.x && p.y === o.y);
   for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { if (!a && !b) continue; const p1 = { x: sv.x + a, y: sv.y + b }; if (!ok(p1)) continue;
     f.x = sv.x; f.y = sv.y; f.free = sv.free; const c1 = stepCost(G, k, p1.x, p1.y); if (c1 > f.ap) continue;
@@ -74,21 +74,22 @@ function score(G, k, P, cards, guess) { const f = G.f[k], o = G.f[1 - k], d = di
       if (myCtr && myCtr !== 'checkh') { const M = CARDS[myCtr], late = TUNE.speedCounter && A.kind === 'straight' && myCtr === 'slip' && o.a.speed - f.a.speed >= FAST;
         if (!late && M.answers === A.kind && (M.reach.includes(dd) || (TUNE.slipClose && myCtr === 'slip' && dd === 1))) { dealt += M.dmg + (f.a.power >= 8 ? 1 : 0); inc = 0; } myCtr = null; }
       const b = Math.min(g, inc); g -= b; taken += inc - b; } }
-  const stCost = f.st - st; return dealt - 1.1 * taken + 1.2 * lead - 0.12 * stCost - (st < 3 ? 1.5 : 0) - (onRopes(P) ? 0.3 : 0) + 0.05 * g; }
+  const stCost = f.st - st; const lockCost = f.locked && P.steps.length ? 1.5 : 0; return -lockCost + dealt - 1.1 * taken + 1.2 * lead - 0.12 * stCost - (st < 3 ? 1.5 : 0) - (onRopes(P) ? 0.3 : 0) + 0.05 * g; }
 
-const asActs = (b) => [...b.P.steps.map((p) => ({ kind: 'step', x: p.x, y: p.y })), ...b.cards.map((card) => ({ kind: 'card', card }))];
-const worth = (G, k) => { const f = G.f[k], o = G.f[1 - k]; return (o.headMax - o.head) + 0.8 * (o.bodyMax - o.body) - (f.headMax - f.head) - 0.8 * (f.bodyMax - f.body) + 0.15 * (f.st - o.st) + 4 * (G.score[k] - G.score[1 - k]) + (G.over ? (G.winner === k ? 60 : G.winner < 0 ? 0 : -60) : 0); };
+const asActs = (b) => [...b.P.steps.map((p) => ({ kind: 'step', x: p.x, y: p.y })), ...b.cards.map((card) => ({ kind: 'card', card })), ...(b.lock ? [{ kind: 'lock' }] : [])];
+const worth = (G, k) => { const f = G.f[k], o = G.f[1 - k]; return (o.headMax - o.head) + 0.8 * (o.bodyMax - o.body) - (f.headMax - f.head) - 0.8 * (f.bodyMax - f.body) + 0.15 * (f.st - o.st) + 4 * (G.score[k] - G.score[1 - k]) + 1.2 * ((f.locked ? 1 : 0) - (o.locked ? 1 : 0)) +   /* a planted man's next turn has +1 action point (past the look-ahead) */ (G.over ? (G.winner === k ? 60 : G.winner < 0 ? 0 : -60) : 0); };
 let inSim = 0;
 function playOut(G, k, acts, ctr) { const C = structuredClone(G), o = C.f[1 - k]; o.stance = ctr ? { card: ctr } : null;   /* never his real hidden counter: the guess */
   for (const a of acts) { if (C.over || C.turn !== k) break; if (!why(C, a)) act(C, a); } if (!C.over && C.turn === k) act(C, { kind: 'end' });
   inSim++; let n = 0; try { while (!C.over && C.turn === 1 - k && n++ < 14) act(C, BOTCFG.reply === 'bot' ? botAction(C) : fairAction(C)); } finally { inSim--; } return worth(C, k); }
 export function fairPlan(G, k) { const f = G.f[k], guess = guessCounter(G, k), all = [];
-  const lists = cardLists(f);
+  let lists = cardLists(f); if (f.must === 'attack') { const a = lists.filter((l) => l.some((c) => CARDS[c].type === 'A' && CARDS[c].reach.includes(dist(f, G.f[1 - k])))); if (a.length) lists = a; } else if (f.must === 'sit') lists = lists.filter((l) => !l.some((c) => CARDS[c].type === 'A'));
   for (const P of paths(G, k)) for (const cards of lists) { const s = score(G, k, P, cards, guess); if (s > -1e8) all.push({ P, cards, s }); }
   all.sort((x, y) => y.s - x.s); if (!all.length) return [];
+  if (TUNE.lock && !f.locked) { const out = []; for (const b of all) { out.push(b); if (!b.P.steps.length && b.cards.some((c) => CARDS[c].type === 'A')) out.push({ ...b, lock: 1, s: b.s - 0.01 }); } all.length = 0; all.push(...out); }   /* S579: planting is tried by the look-ahead right next to the same plan unplanted */
   if (BOTCFG.depth < 2 || inSim) return asActs(all[0]);
   let best = all[0], bv = -1e9; const seen = new Set();
-  for (const b of all) { const key = `${b.P.x},${b.P.y}|${b.cards.join(',')}`; if (seen.has(key)) continue; seen.add(key); if (seen.size > BOTCFG.top) break;
+  for (const b of all) { const key = `${b.P.x},${b.P.y}|${b.cards.join(',')}|${b.lock ? 'L' : ''}`; if (seen.has(key)) continue; seen.add(key); if (seen.size > BOTCFG.top) break;
     const acts = asActs(b), v = guess.p ? guess.p * playOut(G, k, acts, guess.card) + (1 - guess.p) * playOut(G, k, acts, null) : playOut(G, k, acts, null);
     if (v > bv) { bv = v; best = b; } }
   return asActs(best); }
@@ -140,3 +141,10 @@ export function smartIntent(G, k, r = Math.random) { const f = G.f[k], o = G.f[1
     finally { inSim--; }
     const v = worth(C, k) + r() * 0.4; if (v > bv) { bv = v; best = cand; } }
   return best ? { ...best } : planIntent(G, k, r); }
+
+// S579: the committed opponent's own turn after his shown step - the fair bot's planning, no steps, keeping his word
+// (attack: at least one punch if one reaches; sit: no punch). Used through HOOK.freeTurn.
+export function fairCards(G, must) { const k = G.turn, f = G.f[k], mark = `${G.round}.${G.half}`;
+  if (f.cardMark !== mark) { f.cardMark = mark; f.noStep = 1; f.must = must; try { f.cardQueue = fairPlan(G, k).filter((a) => a.kind === 'card'); } finally { f.noStep = 0; f.must = null; } }
+  while (f.cardQueue.length) { const a = f.cardQueue.shift(); if (!why(G, a)) return a; }
+  return { kind: 'end' }; }

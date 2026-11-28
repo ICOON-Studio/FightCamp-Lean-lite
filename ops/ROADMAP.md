@@ -10,7 +10,7 @@ Updated 2026-11-28 by claude S294.
 
 **S579 — ?** *(claude)*
 
-METHOD (S579, measured): a COMMITTED opponent loses a 1 v 1 duel - a 2-turn player wins 100% with his turn shown, 88% hidden; fixed lines beat the thinking opponent 81-99%. Settle with the owner (Q-355) what he commits to and shows before more grid rules. S579: grid.html v0.579.1-.4 - speed back (beats counters + the jab on his step-in), MOVE / DEFEND / ATTACK bar with icons and bottom menus, the thinking opponent (picks what to show by trying your best answer), camera rotation; Claude played a round in the pane for the owner. New bots (grid_bots.mjs): the old opponent lost 99% to a reader; fair v fair with look-ahead: counter-punchers 31-33% are the weak style.
+METHOD (S579, measured): a COMMITTED opponent loses a 1 v 1 duel - a 2-turn player wins 100% with his turn shown, 88% hidden; fixed lines beat the thinking opponent 81-99%. Settle with the owner (Q-355) what he commits to and shows before more grid rules. S579: grid.html v0.579.1-.4 - speed back (beats counters + the jab on his step-in), MOVE / DEFEND / ATTACK bar with icons and bottom menus, the thinking opponent (picks what to show by trying your best answer), camera rotation; Claude played a round in the pane for the owner. New bots (grid_bots.mjs): the old opponent lost 99% to a reader; fair v fair with look-ahead: counter-punchers 31-33% are the weak style. Late: his 'Plant your feet' idea built (v0.579.10) - counters 49-50, Truck 31 on one seed.
 
 ## Next
 

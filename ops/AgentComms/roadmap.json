@@ -6,8 +6,8 @@
   "id": "S579",
   "owner": "claude",
   "updated": "2026-11-28",
-  "summary": "METHOD (S579, measured): a COMMITTED opponent loses a 1 v 1 duel - a 2-turn player wins 100% with his turn shown, 88% hidden; fixed lines beat the thinking opponent 81-99%. Settle with the owner (Q-355) what he commits to and shows before more grid rules. S579: grid.html v0.579.1-.4 - speed back (beats counters + the jab on his step-in), MOVE / DEFEND / ATTACK bar with icons and bottom menus, the thinking opponent (picks what to show by trying your best answer), camera rotation; Claude played a round in the pane for the owner. New bots (grid_bots.mjs): the old opponent lost 99% to a reader; fair v fair with look-ahead: counter-punchers 31-33% are the weak style.",
-  "last_working_commit": "2b212f879",
+  "summary": "METHOD (S579, measured): a COMMITTED opponent loses a 1 v 1 duel - a 2-turn player wins 100% with his turn shown, 88% hidden; fixed lines beat the thinking opponent 81-99%. Settle with the owner (Q-355) what he commits to and shows before more grid rules. S579: grid.html v0.579.1-.4 - speed back (beats counters + the jab on his step-in), MOVE / DEFEND / ATTACK bar with icons and bottom menus, the thinking opponent (picks what to show by trying your best answer), camera rotation; Claude played a round in the pane for the owner. New bots (grid_bots.mjs): the old opponent lost 99% to a reader; fair v fair with look-ahead: counter-punchers 31-33% are the weak style. Late: his 'Plant your feet' idea built (v0.579.10) - counters 49-50, Truck 31 on one seed.",
+  "last_working_commit": "771846cc0",
   "verified_playable": "grid.html v0.579.4 played in the browser pane (a full round, no console errors); grid_fair runs 240-600 bouts, 0 stuck",
   "incomplete_blocked": "counter-punchers 31-33% fair v fair; the thinking opponent's difficulty not tuned (reading player 75%); intent-reading fixed lines not measured; design v3 not written; the public Render site still up (his suspend)",
   "next_action": "Ask the owner how grid.html v0.579.4 played; lift the counter-punchers on grid_fair opp=fair info=none (one TUNE lever at a time, 2 seeds); tune the thinking opponent (a reading player 55-65%, every style 40-60% as the player); grid_lines with an intent-reading line under 40% v smartIntent; then design v3 + two fresh critics",
@@ -5669,6 +5669,12 @@
     "after": ""
    },
    {
+    "id": "PLANT1",
+    "who": "claude",
+    "title": "Your Plant your feet idea: it lifted the counter-punchers to 50; Truck dropped to 31 - find why and fix (one seed so far)",
+    "after": ""
+   },
+   {
     "id": "GRIDBAL1",
     "who": "claude",
     "title": "Grid balance on the new bots: lift the counter-punchers (31-33%), then the thinking opponent's difficulty (a reading player 55-65%)",
@@ -6446,6 +6452,10 @@
     {
      "text": "Old strip page retired",
      "who": "claude"
+    },
+    {
+     "text": "Your idea: Plant your feet",
+     "who": "claude"
     }
    ],
    "now": [
@@ -7054,6 +7064,10 @@
     {
      "text": "Your click: suspend Render site",
      "who": "claude"
+    },
+    {
+     "text": "Plant: why Truck drops to 31",
+     "who": "claude"
     }
    ],
    "session": "S579"
@@ -7061,7 +7075,7 @@
  },
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
- "last_working_commit": "2b212f879",
+ "last_working_commit": "771846cc0",
  "next_action": "Ask the owner how grid.html v0.579.4 played; lift the counter-punchers on grid_fair opp=fair info=none (one TUNE lever at a time, 2 seeds); tune the thinking opponent (a reading player 55-65%, every style 40-60% as the player); grid_lines with an intent-reading line under 40% v smartIntent; then design v3 + two fresh critics",
  "next_acceptance": "grid_fair fair v fair every fighter 40-60% on 2 seeds; reading player v smartIntent 55-65%; every fixed line under 40%; the owner has played it; two fresh critics 8+ on design v3",
  "superseded_archive": [
