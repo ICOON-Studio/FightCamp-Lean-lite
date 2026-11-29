@@ -1,0 +1,24 @@
+GRID_SWEEP n=10 seed=31 jobs=3 set=- tune=- rock=-
+base                               worst 10  mean  6.2  blue 48  | metronome 60, silk 55, iron 54, snapshot 47, truck 43, ghost 42
+tune:judgeBusy:1                   worst  5  mean    4  blue 53  | iron 55, metronome 54, ghost 54, snapshot 48, truck 46, silk 45
+tune:judgeBusy:2                   worst  6  mean  3.7  blue 54  | ghost 56, iron 55, metronome 51, silk 47, truck 47, snapshot 46
+tune:feintRead:1                   worst  9  mean  4.5  blue 54  | ghost 55, silk 53, iron 53, snapshot 53, metronome 46, truck 41
+tune:lock:0                        worst  9  mean    6  blue 58  | iron 59, metronome 55, truck 55, silk 48, snapshot 44, ghost 41
+tune:levels:1                      worst 13  mean  5.8  blue 47  | metronome 63, silk 55, iron 48, truck 47, snapshot 46, ghost 42
+tune:botBreathe:1                  worst 33  mean   15  blue 49  | iron 83, truck 63, snapshot 45, metronome 43, silk 39, ghost 29
+tune:botCtr:3                      worst 15  mean  9.5  blue 51  | ghost 65, snapshot 59, truck 55, iron 47, metronome 40, silk 35
+tune:botCtr:3,tune:ctrHold:1       worst 17  mean  9.7  blue 51  | ghost 67, snapshot 62, truck 51, iron 47, metronome 41, silk 34
+tune:feintRead:1,tune:lock:0       worst 15  mean  9.7  blue 56  | iron 65, silk 58, metronome 57, truck 43, snapshot 42, ghost 37
+
+RANKED (worst fighter's distance from 50, then the mean) - 2127 s, 3000 bouts
+tune:judgeBusy:1                   worst  5  mean    4  blue 53  | iron 55, metronome 54, ghost 54, snapshot 48, truck 46, silk 45
+tune:judgeBusy:2                   worst  6  mean  3.7  blue 54  | ghost 56, iron 55, metronome 51, silk 47, truck 47, snapshot 46
+tune:feintRead:1                   worst  9  mean  4.5  blue 54  | ghost 55, silk 53, iron 53, snapshot 53, metronome 46, truck 41
+tune:lock:0                        worst  9  mean    6  blue 58  | iron 59, metronome 55, truck 55, silk 48, snapshot 44, ghost 41
+base                               worst 10  mean  6.2  blue 48  | metronome 60, silk 55, iron 54, snapshot 47, truck 43, ghost 42
+tune:levels:1                      worst 13  mean  5.8  blue 47  | metronome 63, silk 55, iron 48, truck 47, snapshot 46, ghost 42
+tune:botCtr:3                      worst 15  mean  9.5  blue 51  | ghost 65, snapshot 59, truck 55, iron 47, metronome 40, silk 35
+tune:feintRead:1,tune:lock:0       worst 15  mean  9.7  blue 56  | iron 65, silk 58, metronome 57, truck 43, snapshot 42, ghost 37
+tune:botCtr:3,tune:ctrHold:1       worst 17  mean  9.7  blue 51  | ghost 67, snapshot 62, truck 51, iron 47, metronome 41, silk 34
+tune:botBreathe:1                  worst 33  mean   15  blue 49  | iron 83, truck 63, snapshot 45, metronome 43, silk 39, ghost 29
+SWEEP_DONE

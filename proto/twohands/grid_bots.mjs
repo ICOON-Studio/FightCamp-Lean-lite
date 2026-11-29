@@ -36,6 +36,7 @@ function cardLists(f) { const dk = deck(f), atk = dk.filter((c) => CARDS[c].type
   const grow = (seq, ap) => { out.push(seq); if (seq.length >= 3) return; for (const c of atk) { const rep = seq.filter((x) => x === c).length; if (rep && CARDS[c].cd) continue; const cost = CARDS[c].ap + rep; if (cost <= ap) grow([...seq, c], ap - cost); } };
   grow([], f.ap); const lists = [];
   for (const s of out) for (const fe of dk.includes('feint') && !f.cool.feint ? [0, 1] : [0]) { lists.push([...(fe ? ['feint'] : []), ...s]); for (const c of ctr) lists.push([...(fe ? ['feint'] : []), ...s, c]); }
+  if (TUNE.botBreathe && dk.includes('breathe') && !f.cool.breathe && f.st <= f.stMax / 2 && f.ap >= 1) for (const l of [...lists]) lists.push(['breathe', ...l]);
   return lists; }
 
 // his hidden counter, guessed: he showed "sits back" last turn (I saw it) -> 60% he set one; which one by how the plain bot picks
@@ -51,26 +52,28 @@ function threat(o, d, P, noStep) { const ap = apTurn() + (o.lead ? 1 : 0), atk =
       if (!c) break; dmg += CARDS[c].dmg + (CARDS[c].ap >= 2 && pow(o) >= 8 ? 1 : 0) + (onRopes(P) ? 1 : 0); left -= CARDS[c].ap + (used[c] || 0); used[c] = (used[c] || 0) + 1; }
     best = Math.max(best, dmg); }
   return 0.8 * best; }
-function score(G, k, P, cards, guess) { const f = G.f[k], o = G.f[1 - k], d = dist(P, o); let lockLeft = TUNE.lockPunch && f.locked ? (P.steps.length ? 0 : f.lockAp || 0) : 0, ap = f.ap - P.ap - (TUNE.lockPunch && f.locked && P.steps.length ? f.lockAp || 0 : 0), st = f.st, dealt = 0, taken = 0, lead = 0, og = o.guard, p = guess.p, last = null, myCtr = null, away = 0, ang = f.angle ? 1 : 0; const used = {};
+function score(G, k, P, cards, guess) { const f = G.f[k], o = G.f[1 - k], d = dist(P, o); let lockLeft = TUNE.lockPunch && f.locked ? (P.steps.length ? 0 : f.lockAp || 0) : 0, ap = f.ap - P.ap - (TUNE.lockPunch && f.locked && P.steps.length ? f.lockAp || 0 : 0), st = f.st, dealt = 0, taken = 0, lead = 0, og = o.guard, p = guess.p, last = null, myCtr = null, away = 0, ang = f.angle ? 1 : 0, lz = null, nA = 0; const used = {};
   if (P.closer && TUNE.speedStepJab && d >= 2 && d <= 3 && spd(o) - spd(f) >= FAST) taken += 1;
   if (p && guess.kind === 'step' && P.d0 > 2 && d === 2) { taken += p * (3 + (pow(o) >= 8 ? 1 : 0)); ap -= p; p = 0; }
   for (const c of cards) { const C = CARDS[c], cost = (C.type === 'C' && f.style === 'counter' && !TUNE.ctrFull ? 1 : C.ap) + (C.type === 'A' ? used[c] || 0 : 0);
     if (cost > ap - (C.type === 'A' ? 0 : lockLeft) + 1e-9 || C.st > st) return -1e9; if (C.type === 'A') lockLeft = Math.max(0, lockLeft - cost); if ((C.type === 'A' || C.type === 'F') && !C.reach.includes(d)) return -1e9;
     ap -= cost; st -= (TUNE.ctrFree && C.type === 'C' && f.style === 'counter' ? 0 : C.st); used[c] = (used[c] || 0) + 1;
-    if (C.type === 'F') { const hit = p + (1 - p) * (og > 0 ? 1 : 0); lead = Math.max(lead, hit); if (og > 0) og -= 1 - p; p = 0; if (hit < 1) st -= 1 - hit; continue; }
+    if (c === 'breathe') { st = Math.min(f.stMax, st + 2); continue; }   /* GRIDIDEAS1 FABLE */
+    if (C.type === 'F') { const hit = p + (1 - p) * (og > 0 ? 1 : 0); lead = Math.max(lead, TUNE.feintRead ? p : hit); if (og > 0) og -= 1 - p; p = 0; if (hit < 1) st -= 1 - hit; continue; }
     if (C.type === 'C') { myCtr = c; continue; }
     if (C.move) away = 1;
     let dmg = C.dmg + ((c === 'jab' || c === 'jabmove') && d === 3 && f.a.reach < 8 ? -1 : 0) + Math.max(c === 'cross' && last === 'jab' ? 1 : 0, P.mom >= 2 ? 1 : 0, C.ap >= 2 && pow(f) >= 8 ? 1 : 0, (onRopes(o) && !(TUNE.body && (o.a.base || 0) >= 8)) ? 1 : 0); last = c;
-    dmg *= accAt(f, C, d);
+    dmg *= accAt(f, C, d); const lvl = TUNE.levels && lz && lz !== C.zone ? 1 : 0; lz = C.zone; nA++;
     if (ang) { ang = 0; dealt += dmg + (C.drain ? 0.5 : 0); continue; }   /* S581 Take the angle: past his guard and his counter (which stays set) */
-    let q = 0; if (p) { const beat = TUNE.speedCounter && C.kind === 'straight' && guess.kind === 'straight' && spd(f) - spd(o) >= FAST; if (!beat && guess.kind === C.kind && CARDS[guess.card].reach.includes(d)) { q = p; taken += p * (CARDS[guess.card].dmg + (pow(o) >= 8 ? 1 : 0)); } p = 0; }
-    const zf = !TUNE.guardZone ? 1 : f.sawGz ? (f.sawGz === C.zone ? 1 : 0) : C.zone === 'head' ? BOTCFG.gzHead : 1 - BOTCFG.gzHead, b = Math.min(Math.max(0, og - (C.round ? 1 : 0)), dmg) * zf; og -= b; dealt += (1 - q) * (dmg - b) + (C.drain ? 0.5 : 0); }
+    let q = 0; if (p) { const beat = TUNE.speedCounter && C.kind === 'straight' && guess.kind === 'straight' && spd(f) - spd(o) >= FAST; if (!beat && guess.kind === C.kind && CARDS[guess.card].reach.includes(d)) { q = p; taken += p * (CARDS[guess.card].dmg + (pow(o) >= 8 ? 1 : 0)); } if (!TUNE.ctrHold || q || beat) p = 0; }
+    const zf = !TUNE.guardZone ? 1 : f.sawGz ? (f.sawGz === C.zone ? 1 : 0) : C.zone === 'head' ? BOTCFG.gzHead : 1 - BOTCFG.gzHead, b = Math.min(Math.max(0, og - (C.round ? 1 : 0) - lvl), dmg) * zf; og -= b; dealt += (1 - q) * (dmg - b) + (C.drain ? 0.5 : 0); }
   // his shown next turn, against where I end and what I leave
   let g = Math.min(TUNE.guardCap || 99, Math.floor(Math.max(0, ap - lockLeft) / (TUNE.guardPer || 1))) + (TUNE.ctrGuard && myCtr ? (TUNE.ctrPerk === 1 && f.style === 'counter' ? 2 : 1) : 0); if (f.rocked) g = Math.floor(g / 2); let it = o.shownIntent || o.intent;
   if (it && BOTCFG.info === 'nosecond') it = { ...it, act2: undefined };
   if (BOTCFG.info === 'kind' && it) { if (CARDS[it.act]) { const sp = it.spot || intentSpot(G, 1 - k), inc = threat(o, dist(P, sp) + away, P, true), b = Math.min(g, inc) * (TUNE.guardZone ? BOTCFG.gzBlock : 1); g -= b; taken += inc - b; } it = null; }   /* kind: his step + attacks / sits back - the punch unknown: his best from where he will stand */
   if (BOTCFG.info === 'act' && it) { if (CARDS[it.act]) { const inc = threat(o, d + away, P), b = Math.min(g, inc) * (TUNE.guardZone ? BOTCFG.gzBlock : 1); g -= b; taken += inc - b; } it = null; }   /* act (freeStep): only attacks / sits back shown - his best after a step of his own */
-  if (BOTCFG.info === 'none') { const inc = threat(o, d + away, P), b = Math.min(g, inc) * (TUNE.guardZone ? BOTCFG.gzBlock : 1); g -= b; taken += inc - b; it = null; }
+  if (BOTCFG.info === 'none') { const inc = threat(o, d + away, P), b = Math.min(g, inc) * (TUNE.guardZone ? BOTCFG.gzBlock : 1); g -= b; taken += inc - b; it = null;
+    if (TUNE.botCtr && myCtr) { const M = CARDS[myCtr]; dealt += 0.1 * TUNE.botCtr * (M.dmg + (pow(f) >= 8 ? 1 : 0)) * ((myCtr === 'checkh' ? d === 3 : M.reach.includes(d)) ? 1 : 0.3); } }
   if (it) { const sp = it.spot || intentSpot(G, 1 - k), dd = dist(P, sp) + away, acts = [it.act, it.act2].filter((c) => CARDS[c]); let lostAp = 0;
     if (myCtr === 'checkh' && it.move === 'in' && d > 2 && dd === 2) { dealt += CARDS.checkh.dmg + (pow(f) >= 8 ? 1 : 0); lostAp = 1; myCtr = null; }
     for (let i = 0; i < acts.length; i++) { const A = CARDS[acts[i]]; if (!A.reach.includes(dd) || (lostAp && i === 1)) continue;
@@ -78,7 +81,7 @@ function score(G, k, P, cards, guess) { const f = G.f[k], o = G.f[1 - k], d = di
       if (myCtr && myCtr !== 'checkh') { const M = CARDS[myCtr], late = TUNE.speedCounter && A.kind === 'straight' && myCtr === 'slip' && spd(o) - spd(f) >= FAST;
         if (!late && M.answers === A.kind && (M.reach.includes(dd) || (TUNE.slipClose && myCtr === 'slip' && dd === 1))) { dealt += M.dmg + (pow(f) >= 8 ? 1 : 0); inc = 0; } myCtr = null; }
       const b = Math.min(g, inc); g -= b; taken += inc - b; } }
-  const stCost = f.st - st; const lockCost = f.locked && P.steps.length ? 1.5 : 0; return -lockCost + dealt - 1.1 * taken + 1.2 * lead - 0.12 * stCost - (st < 3 ? 1.5 : 0) - (onRopes(P) ? 0.3 : 0) + 0.05 * g; }
+  const stCost = f.st - st; const lockCost = f.locked && P.steps.length ? 1.5 : 0; return -lockCost + dealt - 1.1 * taken + 1.2 * lead - 0.12 * stCost - (st < 3 ? 1.5 : 0) - (onRopes(P) ? 0.3 : 0) + 0.05 * g + (TUNE.judgeBusy ? 0.15 * nA : 0); }
 
 const asActs = (b) => [...b.P.steps.map((p) => ({ kind: 'step', x: p.x, y: p.y })), ...(b.pre ? [{ kind: b.pre }] : []), ...b.cards.map((card) => ({ kind: 'card', card })), ...(b.lock ? [{ kind: 'lock' }] : [])];
 const worth = (G, k) => { const f = G.f[k], o = G.f[1 - k]; return (o.headMax - o.head) + 0.8 * (o.bodyMax - o.body) - (f.headMax - f.head) - 0.8 * (f.bodyMax - f.body) + 0.15 * (f.st - o.st) + 4 * (G.score[k] - G.score[1 - k]) + 1.2 * ((f.locked ? 1 : 0) - (o.locked ? 1 : 0)) +   /* a planted man's next turn has +1 action point (past the look-ahead) */ (G.over ? (G.winner === k ? 60 : G.winner < 0 ? 0 : -60) : 0); };
@@ -93,6 +96,10 @@ export function fairPlan(G, k) { const f = G.f[k], guess = guessCounter(G, k), a
     const C = structuredClone(G); for (const st of Pin.steps) if (!why(C, { kind: 'step', x: st.x, y: st.y })) act(C, { kind: 'step', x: st.x, y: st.y }); if (C.over || C.turn !== k || why(C, { kind: pre })) continue; act(C, { kind: pre }); if (pre === 'clinch' && !C.over) { all.push({ P: { x: C.f[k].x, y: C.f[k].y, ap: 0, mom: 0, steps: Pin.steps, closer: 0 }, cards: [], s: worth(C, k) - worth(G, k), pre, preAfterSteps: 1 }); continue; } if (C.over || C.turn !== k) continue;
     const g2 = guessCounter(C, k), P0 = { x: C.f[k].x, y: C.f[k].y, ap: 0, mom: C.f[k].mom, steps: [], closer: 0 }, pushed = C.f[1 - k].x !== G.f[1 - k].x || C.f[1 - k].y !== G.f[1 - k].y;
     for (const cards of cardLists(C.f[k])) { const s = score(C, k, P0, cards, g2); if (s > -1e8) all.push({ P: { ...P0, steps: Pin.steps }, cards, s: s + (pushed ? 0.2 : 0), pre, preAfterSteps: 1 }); } }
+  if (f.strat) { const o = G.f[1 - k], d0 = dist(f, o), nAt = (b) => b.cards.filter((c) => CARDS[c].type === 'A').length, okPre = (b) => !b.pre || b.pre === 'clinch'; let keep = all;
+    if (f.strat === 'turtle') keep = all.filter((b) => okPre(b) && nAt(b) <= 1 && dist(b.P, o) >= d0);
+    if (f.strat === 'runner' && G.roundDealt[k] > G.roundDealt[1 - k]) { const far = Math.max(...all.filter((b) => !b.pre).map((b) => dist(b.P, o))); keep = all.filter((b) => okPre(b) && nAt(b) === 0 && (b.pre || dist(b.P, o) >= Math.min(far, 4))); }
+    if (keep.length) { all.length = 0; all.push(...keep); } }
   all.sort((x, y) => y.s - x.s); if (!all.length) return [];
   if (TUNE.lock && !f.locked) { const out = []; for (const b of all) { out.push(b); if (!b.P.steps.length && b.cards.some((c) => CARDS[c].type === 'A')) out.push({ ...b, lock: 1, s: b.s - 0.01 }); } all.length = 0; all.push(...out); }   /* S579: planting is tried by the look-ahead right next to the same plan unplanted */
   if (BOTCFG.depth < 2 || inSim) return asActs(all[0]);

@@ -1,0 +1,13 @@
+GRID_STATS n=4 seed=31 tune=- strat=turtle bouts=120
+ends: stoppage 8% (by round {"2":1,"3":9}), draws 17%; round-1 winner wins the bout 72%; up 2-0 after two: 21% of bouts, the man behind still wins 0%
+round margins (damage): median 1, within 2: 68%, even: 32%
+turns 4260: no punch thrown 66%; tired at turn start 4%; points left as guard a turn 2.82
+why no punch: out of reach all turn 53%, in reach, chose not to 34%, stepped out of reach 9%, no stamina (2 or less) 3%
+  by style (share of ALL his turns): counter: in reach, chose not to 22% | counter: no stamina (2 or less) 0% | counter: out of reach all turn 32% | counter: stepped out of reach 8% | out: in reach, chose not to 23% | out: out of reach all turn 40% | out: stepped out of reach 5% | press: in reach, chose not to 23% | press: no stamina (2 or less) 6% | press: out of reach all turn 33% | press: stepped out of reach 5%
+by style: out punches/turn 0.38, punchless 68% | press punches/turn 0.39, punchless 67% | counter punches/turn 0.42, punchless 63%
+damage landed 3527 (head 92%, body 8%); guard ate 1089 = 24% of what was thrown on target
+counters: set 457, landed 27 (6%), wrong punch 15, too late 0; feints: broke a counter 26, dropped a guard 588, nothing 17; Box! 747; rocked 12; knockdowns 0
+distance when a turn ends: Close 15%, Mid 9%, Long 28%, out4 29%, out5+ 15%
+uses per bout: end 34.2, step 24.9, jab 7.8, feint 5.3, lock 4.6, lhook 3.0, cross 1.5, slip 1.5, checkh 1.4, clinch 1.2, liver 1.0, pullc 0.9, angle 0.7, upper 0.6, push 0.2, bjab 0.1, spin 0.1
+win %: metronome 73, snapshot 63, silk 59, iron 41, ghost 38, truck 28
+STRAT turtle: wins 35% of 120 v the fair bot | out 46%, press 18%, counter 41%

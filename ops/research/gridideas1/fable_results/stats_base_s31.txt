@@ -1,0 +1,10 @@
+GRID_STATS n=4 seed=31 tune=- strat=- bouts=120
+ends: stoppage 48% (by round {"2":12,"3":45}), draws 16%; round-1 winner wins the bout 60%; up 2-0 after two: 22% of bouts, the man behind still wins 12%
+round margins (damage): median 2, within 2: 52%, even: 22%
+turns 3848: no punch thrown 55%; tired at turn start 9%; points left as guard a turn 2.29
+by style: out punches/turn 0.57, punchless 56% | press punches/turn 0.55, punchless 60% | counter punches/turn 0.65, punchless 51%
+damage landed 6233 (head 86%, body 14%); guard ate 1056 = 14% of what was thrown on target
+counters: set 204, landed 26 (13%), wrong punch 6, too late 0; feints: broke a counter 26, dropped a guard 637, nothing 37; Box! 466; rocked 35; knockdowns 0
+distance when a turn ends: Close 40%, Mid 9%, Long 18%, out4 22%, out5+ 3%
+uses per bout: end 29.6, step 22.0, jab 6.7, lhook 6.0, feint 5.8, lock 5.7, liver 2.6, angle 2.0, clinch 2.0, cross 2.0, upper 1.3, push 1.2, slip 0.7, checkh 0.6, bjab 0.4, pullc 0.4, spin 0.3
+win %: metronome 63, silk 59, truck 50, iron 46, snapshot 46, ghost 36

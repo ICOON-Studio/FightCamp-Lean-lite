@@ -1,0 +1,6 @@
+GRID_SWEEP n=10 seed=32 jobs=3 set=- tune=- rock=-
+base                               worst  9  mean  5.7  blue 47  | metronome 59, snapshot 55, iron 53, truck 51, silk 42, ghost 42
+tune:judgeBusy:2                   worst  6  mean  4.8  blue 51  | metronome 56, iron 55, ghost 54, truck 48, silk 44, snapshot 44
+tune:feintRead:1                   worst 12  mean  4.3  blue 55  | iron 62, snapshot 52, truck 50, ghost 49, silk 46, metronome 43
+tune:levels:1                      worst 10  mean  4.3  blue 41  | metronome 60, iron 52, snapshot 52, silk 50, truck 48, ghost 40
+tune:botBreathe:1                  worst 35  mean 16.2  blue 47  | iron 85, truck 64, snapshot 47, metronome 41, silk 32, ghost 32

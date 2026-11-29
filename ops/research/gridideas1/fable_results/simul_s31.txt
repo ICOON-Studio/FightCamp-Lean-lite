@@ -1,0 +1,13 @@
+tune=
+SIMGRID1 n=4 seed=31 bouts=120 stoppages=53% 240s | iron 70, truck 70, silk 55, ghost 39, metronome 36, snapshot 30
+tune=judgeBusy:2
+SIMGRID1 n=4 seed=31 bouts=120 stoppages=51% 249s | truck 65, iron 63, ghost 60, metronome 55, silk 33, snapshot 25
+tune=feintRead:1
+SIMGRID1 n=4 seed=31 bouts=120 stoppages=42% 292s | iron 70, truck 68, silk 53, ghost 49, metronome 43, snapshot 19
+tune=lock:0
+SIMGRID1 n=4 seed=31 bouts=120 stoppages=85% 192s | iron 83, truck 75, silk 45, metronome 39, ghost 33, snapshot 26
+tune=levels:1
+SIMGRID1 n=4 seed=31 bouts=120 stoppages=44% 289s | iron 70, truck 66, ghost 55, snapshot 46, silk 34, metronome 29
+tune=feintRead:1,lock:0
+SIMGRID1 n=4 seed=31 bouts=120 stoppages=83% 179s | iron 86, truck 76, metronome 43, silk 39, ghost 31, snapshot 25
+SIMUL_DONE
