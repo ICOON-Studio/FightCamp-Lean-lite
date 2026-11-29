@@ -1,0 +1,52 @@
+greedy (Ray "Silk" Okafor) v gemma4:12b (Diego "The Metronome" Ruiz): gemma4:12b wins, KO 9-10 [34s]
+
+gemma4:12b (Diego "The Metronome" Ruiz) won by KO in round 2.
+What decided it: the finish - Slip & Cross lands 4 to the head in round 2; damage from counters that read him: 0 v 12; damage taken off by the guard: 0 v 7; damage to the head: 23 v 28.
+greedy (Ray "Silk" Okafor): landed 23 (head 23, body 0) from 13 punches; counters read 0, wasted 0; feints 0 (0 worked); guard took off 0.
+gemma4:12b (Diego "The Metronome" Ruiz): landed 28 (head 28, body 0) from 5 punches; counters read 3, wasted 0; feints 1 (0 worked); guard took off 7.
+greedy (Ray "Silk" Okafor)'s biggest: Lead Hook for 4 (round 1)
+gemma4:12b (Diego "The Metronome" Ruiz)'s biggest: Cross for 5 (round 1)
+
+REF  The coin: Diego "The Metronome" Ruiz opens round 1 (after that, the loser of a round opens the next)
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 1
+RED  Slip & Cross reads the Cross: it misses
+RED  Slip & Cross lands 4 to the head
+RED  guard takes 1 off the Jab
+BLUE Jab lands 1 to the head
+RED  Jab lands 2 to the head
+RED  Cross lands 5 to the head
+RED  hands up: blocks 1
+RED  guard takes 1 off the Lead Hook
+BLUE Lead Hook lands 3 to the head
+BLUE Jab lands 2 to the head
+RED  Feint: nothing there - wasted (-1 stamina)
+RED  hands up: blocks 1
+RED  guard takes 1 off the Jab
+BLUE Jab lands 2 to the head
+BLUE Jab lands 3 to the head
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 1
+RED  Slip & Cross reads the Cross: it misses
+RED  Slip & Cross lands 4 to the head
+RED  guard takes 1 off the Jab
+BLUE Jab lands 1 to the head
+RED  Jab lands 2 to the head
+RED  Cross lands 5 to the head
+RED  hands up: blocks 1
+RED  guard takes 1 off the Lead Hook
+BLUE Lead Hook lands 4 to the head
+BLUE Jab lands 3 to the head
+RED  Jab lands 2 to the head
+RED  hands up: blocks 2
+RED  guard takes 2 off the Cross
+BLUE Cross lands 2 to the head
+BLUE Jab lands 2 to the head
+REF  Round 1 to Diego "The Metronome" Ruiz (23-24 landed)
+REF  Round 2: back to the middle - Ray "Silk" Okafor opens
+BLUE hands up: blocks 3
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 1
+RED  Slip & Cross reads the Cross: it misses
+RED  Slip & Cross lands 4 to the head
+RED  Diego "The Metronome" Ruiz wins by KO!

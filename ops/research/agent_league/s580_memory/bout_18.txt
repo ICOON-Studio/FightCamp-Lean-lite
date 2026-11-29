@@ -1,0 +1,81 @@
+gemma4:12b#nomem (Ray "Silk" Okafor) v gemma4:12b (Sonny "Snapshot" Vale): gemma4:12b wins, KO 19-19 [124s]
+
+gemma4:12b (Sonny "Snapshot" Vale) won by KO in round 3.
+What decided it: the finish - Pull Counter lands 4 to the head in round 3; damage from counters that read him: 0 v 20; damage to the body: 0 v 11; damage to the head: 24 v 28.
+gemma4:12b#nomem (Ray "Silk" Okafor): landed 24 (head 24, body 0) from 13 punches; counters read 0, wasted 1; feints 2 (1 worked); guard took off 3.
+gemma4:12b (Sonny "Snapshot" Vale): landed 39 (head 28, body 11) from 5 punches; counters read 5, wasted 1; feints 1 (1 worked); guard took off 7.
+gemma4:12b#nomem (Ray "Silk" Okafor)'s biggest: Cross for 5 (round 1)
+gemma4:12b (Sonny "Snapshot" Vale)'s biggest: Slip & Cross for 4 (round 1)
+
+REF  The coin: Ray "Silk" Okafor opens round 1 (after that, the loser of a round opens the next)
+BLUE (hidden) sets Slip & Cross
+BLUE hands up: blocks 2
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 2
+RED  Slip & Cross reads the Jab: it misses
+RED  Slip & Cross lands 4 to the head
+BLUE hands up: blocks 1
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 3
+RED  Pull Counter does not answer a Jab - wasted
+RED  guard takes 2 off the Jab
+RED  guard takes 1 off the Cross
+BLUE Cross lands 4 to the head
+RED  Liver Hook lands 4 to the body
+BLUE Lead Hook lands 4 to the head
+BLUE hands up: blocks 1
+BLUE guard takes 1 off the Lead Hook
+RED  Lead Hook lands 4 to the head
+BLUE (hidden) sets Slip & Cross
+BLUE Feint: nothing there - wasted (-1 stamina)
+BLUE hands up: blocks 1
+BLUE Slip & Cross does not answer a Liver Hook - wasted
+BLUE guard takes 1 off the Liver Hook
+RED  Liver Hook lands 3 to the body
+BLUE Jab lands 3 to the head
+BLUE Cross lands 5 to the head
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 2
+REF  Round 1 to Ray "Silk" Okafor (16-15 landed)
+REF  Round 2: back to the middle - Sonny "Snapshot" Vale opens
+RED  hands up: blocks 3
+BLUE (hidden) sets Slip & Cross
+BLUE hands up: blocks 2
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 2
+RED  Slip & Cross reads the Jab: it misses
+RED  Slip & Cross lands 4 to the head
+BLUE hands up: blocks 1
+RED  Feint: his hands come down - he now blocks 0; +1 action point next turn
+RED  hands up: blocks 2
+RED  guard takes 2 off the Jab
+BLUE Cross lands 5 to the head
+RED  Liver Hook lands 4 to the body
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 1
+RED  Pull Counter reads the Lead Hook: it misses
+RED  Pull Counter lands 4 to the head
+BLUE hands up: blocks 1
+BLUE guard takes 1 off the Lead Hook
+RED  Lead Hook lands 4 to the head
+RED  hands up: blocks 1
+BLUE (hidden) sets Slip & Cross
+BLUE hands up: blocks 2
+RED  breathes: +2 stamina
+RED  hands up: blocks 1
+BLUE Feint: his hands come down - he now blocks 0; +1 action point next turn
+BLUE hands up: blocks 2
+REF  Round 2 to Sonny "Snapshot" Vale (5-16 landed)
+REF  Round 3: back to the middle - Ray "Silk" Okafor opens
+BLUE hands up: blocks 4
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 2
+RED  Slip & Cross reads the Jab: it misses
+RED  Slip & Cross lands 4 to the head
+RED  guard takes 2 off the Cross
+BLUE Cross lands 3 to the head
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 3
+RED  Pull Counter reads the Lead Hook: it misses
+RED  Pull Counter lands 4 to the head
+RED  Sonny "Snapshot" Vale wins by KO!

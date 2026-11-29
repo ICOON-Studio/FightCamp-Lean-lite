@@ -1,0 +1,67 @@
+fable ("Iron" Ike Mbeki) v gemma (Ray "Silk" Okafor)
+
+fable ("Iron" Ike Mbeki) won by KO in round 2.
+What decided it: the finish - Jab lands 3 to the head in round 2; damage to the head: 28 v 19; fable ("Iron" Ike Mbeki) feinted 4 times with effect.
+fable ("Iron" Ike Mbeki): landed 28 (head 28, body 0) from 8 punches; counters read 0, wasted 0; feints 4 (4 worked); guard took off 3.
+gemma (Ray "Silk" Okafor): landed 19 (head 19, body 0) from 4 punches; counters read 1, wasted 0; feints 1 (1 worked); guard took off 8.
+fable ("Iron" Ike Mbeki)'s biggest: Uppercut for 5 (round 1)
+gemma (Ray "Silk" Okafor)'s biggest: Slip & Cross for 4 (round 1)
+
+REF  The coin: "Iron" Ike Mbeki opens round 1 (after that, the loser of a round opens the next)
+BLUE hands up: blocks 3
+RED  (hidden) sets Slip & Cross
+RED  Feint: his hands come down - he now blocks 2; +1 action point next turn
+RED  hands up: blocks 1
+RED  quicker (hand & foot speed 8 v 5): beats him to it with a jab as he steps in
+RED  The quick jab lands 1 to the head
+RED  Slip & Cross reads the Jab: it misses
+RED  Slip & Cross lands 4 to the head
+RED  guard takes 1 off the Cross
+BLUE Cross lands 4 to the head
+RED  breathes: +2 stamina
+RED  (hidden) sets Check Hook
+RED  hands up: blocks 2
+BLUE Feint: it breaks his Check Hook - you take the Lead
+RED  guard takes 2 off the Uppercut
+BLUE Uppercut lands 4 to the head
+RED  Lead Hook lands 4 to the head
+RED  hands up: blocks 1
+RED  guard takes 1 off the Lead Hook
+BLUE Lead Hook lands 4 to the head
+BLUE breathes: +2 stamina
+BLUE hands up: blocks 1
+RED  (hidden) sets Check Hook
+RED  hands up: blocks 2
+BLUE Feint: it breaks his Check Hook - you take the Lead
+BLUE hands up: blocks 2
+BLUE guard takes 2 off the Lead Hook
+RED  Lead Hook lands 2 to the head
+RED  hands up: blocks 1
+RED  guard takes 1 off the Uppercut
+BLUE Uppercut lands 5 to the head
+BLUE hands up: blocks 2
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 1
+REF  Round 1 to "Iron" Ike Mbeki (17-11 landed)
+REF  Round 2: back to the middle - Ray "Silk" Okafor opens
+RED  hands up: blocks 3
+RED  quicker (hand & foot speed 8 v 5): beats him to it with a jab as he steps in
+RED  The quick jab lands 1 to the head
+BLUE Feint: his hands come down - he now blocks 2; +1 action point next turn
+BLUE hands up: blocks 1
+BLUE guard takes 1 off the Lead Hook
+RED  Lead Hook lands 3 to the head
+RED  hands up: blocks 1
+RED  guard takes 1 off the Uppercut
+BLUE Uppercut lands 5 to the head
+BLUE breathes: +2 stamina
+BLUE hands up: blocks 1
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 2
+BLUE Feint: it breaks his Slip & Cross - you take the Lead
+RED  guard takes 2 off the Lead Hook
+BLUE Lead Hook lands 3 to the head
+RED  Lead Hook lands 4 to the head
+BLUE breathes: +2 stamina
+BLUE Jab lands 3 to the head
+BLUE "Iron" Ike Mbeki wins by KO!

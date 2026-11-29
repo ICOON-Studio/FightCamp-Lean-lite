@@ -1,0 +1,98 @@
+gemma4:12b#nomem (Sonny "Snapshot" Vale) v greedy (Ray "Silk" Okafor): gemma4:12b#nomem wins, the judges 29-28 [74s]
+
+gemma4:12b#nomem (Sonny "Snapshot" Vale) won on the judges 29-28 (rounds 2-1).
+What decided it: damage from counters that read him: 24 v 0; damage taken off by the guard: 20 v 3; damage to the body: 9 v 0.
+gemma4:12b#nomem (Sonny "Snapshot" Vale): landed 33 (head 24, body 9) from 3 punches; counters read 6, wasted 2; feints 2 (0 worked); guard took off 20.
+greedy (Ray "Silk" Okafor): landed 28 (head 28, body 0) from 23 punches; counters read 0, wasted 0; feints 0 (0 worked); guard took off 3.
+gemma4:12b#nomem (Sonny "Snapshot" Vale)'s biggest: Slip & Cross for 4 (round 1)
+greedy (Ray "Silk" Okafor)'s biggest: Cross for 4 (round 3)
+
+REF  The coin: Ray "Silk" Okafor opens round 1 (after that, the loser of a round opens the next)
+RED  Jab lands 2 to the head
+RED  Jab lands 2 to the head
+BLUE (hidden) sets Slip & Cross
+BLUE hands up: blocks 2
+BLUE Slip & Cross reads the Cross: it misses
+BLUE Slip & Cross lands 4 to the head
+BLUE guard takes 2 off the Jab
+BLUE (hidden) sets Pull Counter
+BLUE hands up: blocks 3
+BLUE Pull Counter reads the Lead Hook: it misses
+BLUE Pull Counter lands 4 to the head
+BLUE Liver Hook lands 4 to the body
+BLUE hands up: blocks 1
+BLUE guard takes 1 off the Cross
+RED  Cross lands 3 to the head
+BLUE (hidden) sets Slip & Cross
+BLUE hands up: blocks 2
+BLUE Slip & Cross does not answer a Lead Hook - wasted
+BLUE guard takes 2 off the Lead Hook
+RED  Lead Hook lands 2 to the head
+BLUE Feint: nothing there - wasted (-1 stamina)
+BLUE hands up: blocks 1
+RED  hands up: blocks 3
+RED  guard takes 3 off the Liver Hook
+BLUE Liver Hook lands 1 to the body
+BLUE plants his feet: +1 action point a turn for punches until he steps
+BLUE hands up: blocks 1
+REF  Round 1 to Sonny "Snapshot" Vale (13-9 landed)
+REF  Round 2: back to the middle - Ray "Silk" Okafor opens
+BLUE guard takes 1 off the Jab
+RED  Jab lands 1 to the head
+RED  Jab lands 2 to the head
+BLUE (hidden) sets Slip & Cross
+BLUE hands up: blocks 2
+BLUE Slip & Cross reads the Cross: it misses
+BLUE Slip & Cross lands 4 to the head
+BLUE guard takes 2 off the Jab
+BLUE (hidden) sets Pull Counter
+BLUE hands up: blocks 3
+BLUE Pull Counter reads the Lead Hook: it misses
+BLUE Pull Counter lands 4 to the head
+BLUE Liver Hook lands 4 to the body
+BLUE hands up: blocks 1
+BLUE guard takes 1 off the Cross
+RED  Cross lands 3 to the head
+BLUE breathes: +2 stamina
+BLUE (turn ends: jab: he is at close: needs mid or long)
+BLUE hands up: blocks 1
+BLUE guard takes 1 off the Lead Hook
+RED  Lead Hook lands 3 to the head
+BLUE (hidden) sets Slip & Cross
+BLUE plants his feet: +1 action point a turn for punches until he steps
+BLUE hands up: blocks 2
+RED  hands up: blocks 3
+BLUE moves his feet: no longer planted
+BLUE (hidden) sets Pull Counter
+BLUE hands up: blocks 2
+REF  Round 2 to Sonny "Snapshot" Vale (12-9 landed)
+REF  Round 3: back to the middle - Ray "Silk" Okafor opens
+BLUE guard takes 2 off the Jab
+RED  Jab lands 2 to the head
+BLUE (hidden) sets Slip & Cross
+BLUE hands up: blocks 2
+BLUE Slip & Cross reads the Cross: it misses
+BLUE Slip & Cross lands 4 to the head
+BLUE guard takes 2 off the Jab
+BLUE breathes: +2 stamina
+BLUE (hidden) sets Check Hook
+BLUE hands up: blocks 3
+BLUE Check Hook does not answer a Lead Hook - wasted
+BLUE guard takes 3 off the Lead Hook
+RED  Lead Hook lands 1 to the head
+RED  Jab lands 2 to the head
+BLUE (hidden) sets Slip & Cross
+BLUE hands up: blocks 2
+BLUE Slip & Cross reads the Cross: it misses
+BLUE Slip & Cross lands 4 to the head
+BLUE (turn ends: jab: he is at close: needs mid or long)
+BLUE hands up: blocks 3
+BLUE guard takes 3 off the Lead Hook
+RED  Lead Hook lands 1 to the head
+BLUE breathes: +2 stamina
+BLUE Feint: nothing there - wasted (-1 stamina)
+RED  Cross lands 4 to the head
+BLUE (hidden) sets Pull Counter
+BLUE hands up: blocks 2
+REF  Round 3 to Ray "Silk" Okafor (8-10 landed)
+REF  Sonny "Snapshot" Vale wins on the judges 29-28

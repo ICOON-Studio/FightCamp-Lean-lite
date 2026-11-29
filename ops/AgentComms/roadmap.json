@@ -5,12 +5,12 @@
  "now": {
   "id": "S579",
   "owner": "claude",
-  "updated": "2026-11-28",
-  "summary": "METHOD (S579, measured): a COMMITTED opponent loses a 1 v 1 duel - a 2-turn player wins 100% with his turn shown, 88% hidden; fixed lines beat the thinking opponent 81-99%. Settle with the owner (Q-355) what he commits to and shows before more grid rules. S579: grid.html v0.579.1-.4 - speed back (beats counters + the jab on his step-in), MOVE / DEFEND / ATTACK bar with icons and bottom menus, the thinking opponent (picks what to show by trying your best answer), camera rotation; Claude played a round in the pane for the owner. New bots (grid_bots.mjs): the old opponent lost 99% to a reader; fair v fair with look-ahead: counter-punchers 31-33% are the weak style. Late: his 'Plant your feet' idea built (v0.579.10) - counters 49-50, Truck 31 on one seed.",
-  "last_working_commit": "771846cc0",
+  "updated": "2026-11-29",
+  "summary": "S580: the bots were the bug (one bout repeated, one-card opponent, wrong look-ahead) - fixed; his step hidden (Q-356); coin + loser opens; Condition (body work, tired) + icons; flexibility / base / skill; Push + Spin out; Hand & foot speed; grid_sweep (auto, paired dice, all cores) -> cardio Ghost 7 / Iron 4 / Truck 4: every fighter 44-54; scorecard 5/7; AI agents: protocol, league, memory, match server; first league Fable 1033, Opus 1032, Ziva 1000, Gemma 936.",
+  "last_working_commit": "23cc824a9",
   "verified_playable": "grid.html v0.579.4 played in the browser pane (a full round, no console errors); grid_fair runs 240-600 bouts, 0 stuck",
   "incomplete_blocked": "counter-punchers 31-33% fair v fair; the thinking opponent's difficulty not tuned (reading player 75%); intent-reading fixed lines not measured; design v3 not written; the public Render site still up (his suspend)",
-  "next_action": "Ask the owner how grid.html v0.579.4 played; lift the counter-punchers on grid_fair opp=fair info=none (one TUNE lever at a time, 2 seeds); tune the thinking opponent (a reading player 55-65%, every style 40-60% as the player); grid_lines with an intent-reading line under 40% v smartIntent; then design v3 + two fresh critics",
+  "next_action": "Ask the owner how v0.580.13 plays. Then: Rocked redone with chin deciding it; the clinch + Take the angle at Close (each through grid_sweep on 2 seeds); the league's balance notes (jab volume from Long v short reach; a caught thin chin has no way out); kickboxing as the second discipline deck; design v3 + two fresh critics.",
   "next_acceptance": "grid_fair fair v fair every fighter 40-60% on 2 seeds; reading player v smartIntent 55-65%; every fixed line under 40%; the owner has played it; two fresh critics 8+ on design v3",
   "awaiting_operator": "His play of grid.html v0.579.4; suspend the public Render site (Render > punchers-chance-test > Settings > Suspend Web Service)"
  },
@@ -2557,6 +2557,11 @@
    "date": "2026-11-28",
    "model": "Opus 5.5",
    "summary": "Q-352 retire order.html (board link -> grid; Render suspend left to him); grid v0.579.1-.4: speed, cooldown wording, Move/Defend/Attack bar, both punches in red tiles, thinking opponent, camera rotation; grid_bots.mjs fair/reader/smart bots + grid_fair.mjs; Claude played a round in the pane while he watched."
+  },
+  {
+   "id": "S580",
+   "date": "2026-11-28/29",
+   "summary": "S580: the bots were the bug (one bout repeated, one-card opponent, wrong look-ahead) - fixed; his step hidden (Q-356); coin + loser opens; Condition (body work, tired) + icons; flexibility / base / skill; Push + Spin out; Hand & foot speed; grid_sweep (auto, paired dice, all cores) -> cardio Ghost 7 / Iron 4 / Truck 4: every fighter 44-54; scorecard 5/7; AI agents: protocol, league, memory, match server; first league Fable 1033, Opus 1032, Ziva 1000, Gemma 936."
   }
  ],
  "blocked_on_operator": [],
@@ -5659,7 +5664,7 @@
    {
     "id": "GRIDPLAY1",
     "who": "operator",
-    "title": "Your play: the grid fight v0.579.4 (Move / Defend / Attack bar, speed, he thinks now, turn the camera with Q / E) - balance, fun, clarity, bugs, build 1-10, ideas",
+    "title": "Your play: the grid fight v0.580.13 (hidden step, Condition icons, Push / Spin out, the coin)",
     "after": ""
    },
    {
@@ -5669,22 +5674,28 @@
     "after": ""
    },
    {
-    "id": "PLANT1",
+    "id": "CLOSE2",
     "who": "claude",
-    "title": "Your Plant your feet idea: it lifted the counter-punchers to 50; Truck dropped to 31 - find why and fix (one seed so far)",
+    "title": "Close range: the clinch + Take the angle, each through the sweep",
     "after": ""
    },
    {
-    "id": "GRIDBAL1",
+    "id": "ROCK2",
     "who": "claude",
-    "title": "Grid balance on the new bots: lift the counter-punchers (31-33%), then the thinking opponent's difficulty (a reading player 55-65%)",
+    "title": "Rocked again, with chin deciding it (every try favoured the power punchers)",
     "after": ""
    },
    {
-    "id": "GRIDLINES2",
+    "id": "KICKDECK1",
     "who": "claude",
-    "title": "Grid: one-line plans (always step out of the red, always counter the shown punch) under 40% against the thinking opponent",
-    "after": "GRIDBAL1"
+    "title": "Your deck idea: kickboxing as the second discipline deck, boxer v kickboxer in the sweep",
+    "after": ""
+   },
+   {
+    "id": "LEAGUE2",
+    "who": "claude",
+    "title": "League 2: Fable, Opus, Ziva + a stronger local model, matchmaking by fewest meetings",
+    "after": ""
    },
    {
     "id": "PCDESIGN3",
@@ -6220,6 +6231,30 @@
   },
   "done_recently": [
    {
+    "id": "S580A",
+    "who": "claude",
+    "title": "S580: balance 44-54 on the fixed bots (sweep), hidden step, Condition, Push / Spin out",
+    "after": ""
+   },
+   {
+    "id": "S580B",
+    "who": "claude",
+    "title": "S580: AI agents play the grid - league, memory, match server; Fable 1st, Opus 2nd",
+    "after": ""
+   },
+   {
+    "id": "PLANT1",
+    "who": "claude",
+    "title": "Your Plant your feet idea: DONE S580 - planting point buys punches only",
+    "after": ""
+   },
+   {
+    "id": "GRIDBAL1",
+    "who": "claude",
+    "title": "Grid balance on the new bots: DONE S580 - every fighter 41-59 on the fixed bots",
+    "after": ""
+   },
+   {
     "id": "GRIDCAM1",
     "title": "Grid camera turns (Q / E, 4 angles)"
    },
@@ -6372,6 +6407,34 @@
   "map": {
    "done_earlier": [
     {
+     "text": "Grid: speed back",
+     "who": "claude"
+    },
+    {
+     "text": "Grid: Move/Defend/Attack bar",
+     "who": "claude"
+    },
+    {
+     "text": "Grid: he thinks (smart AI)",
+     "who": "claude"
+    },
+    {
+     "text": "Grid: camera turns (Q/E)",
+     "who": "claude"
+    },
+    {
+     "text": "Grid: fair + reader bots",
+     "who": "claude"
+    },
+    {
+     "text": "Old strip page retired",
+     "who": "claude"
+    },
+    {
+     "text": "Your idea: Plant your feet",
+     "who": "claude"
+    },
+    {
      "text": "PCSTEAM1: Dola + Ziva collected",
      "who": "claude"
     },
@@ -6398,63 +6461,39 @@
     {
      "text": "Fixes v0.578.1 + v0.578.3",
      "who": "claude"
-    },
-    {
-     "text": "Grid = the fight (Q-354)",
-     "who": "claude"
-    },
-    {
-     "text": "Intents on the grid (v0.578.4)",
-     "who": "claude"
-    },
-    {
-     "text": "Bout r27L: Dola KO'd Ziva",
-     "who": "claude"
-    },
-    {
-     "text": "Fix: counters meet a step-in",
-     "who": "claude"
-    },
-    {
-     "text": "No free stick and move (limb)",
-     "who": "claude"
-    },
-    {
-     "text": "Check the Kick: twice a round",
-     "who": "claude"
-    },
-    {
-     "text": "Bout r28L: Ziva KO'd Dola",
-     "who": "claude"
     }
    ],
    "done_session": [
     {
-     "text": "Grid: speed back",
+     "text": "Plant: point for punches only",
      "who": "claude"
     },
     {
-     "text": "Grid: Move/Defend/Attack bar",
+     "text": "Your feint idea: built, measured",
      "who": "claude"
     },
     {
-     "text": "Grid: he thinks (smart AI)",
+     "text": "C: freed 26 GB, PC memory back",
      "who": "claude"
     },
     {
-     "text": "Grid: camera turns (Q/E)",
+     "text": "Balance 44-54: auto sweep",
      "who": "claude"
     },
     {
-     "text": "Grid: fair + reader bots",
+     "text": "Hidden step (Q-356)",
      "who": "claude"
     },
     {
-     "text": "Old strip page retired",
+     "text": "Condition + icons",
      "who": "claude"
     },
     {
-     "text": "Your idea: Plant your feet",
+     "text": "Push + Spin out at Close",
+     "who": "claude"
+    },
+    {
+     "text": "AI league: Fable 1st, Opus 2nd",
      "who": "claude"
     }
    ],
@@ -7066,11 +7105,23 @@
      "who": "claude"
     },
     {
-     "text": "Plant: why Truck drops to 31",
+     "text": "Clinch + Take the angle",
      "who": "claude"
+    },
+    {
+     "text": "Rocked with chin",
+     "who": "claude"
+    },
+    {
+     "text": "Kickboxing deck",
+     "who": "claude"
+    },
+    {
+     "text": "Your play: grid v0.580.13",
+     "who": "operator"
     }
    ],
-   "session": "S579"
+   "session": "S580"
   }
  },
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",

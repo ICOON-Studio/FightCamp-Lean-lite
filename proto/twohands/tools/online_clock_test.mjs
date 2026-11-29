@@ -19,6 +19,7 @@ let botLog = ''; const bot = spawn('node', ['proto/twohands/site/match_llm_bot.m
 for (const t0 = Date.now(); !/waiting for an opponent/.test(botLog) && Date.now() - t0 < 90000;) await sleep(500);
 ok(/waiting for an opponent/.test(botLog), 'the local model never reached the queue: ' + botLog.slice(-200));
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', port = 9300 + Math.floor(Math.random() * 500), prof = fs.mkdtempSync(path.join(os.tmpdir(), 'onclock-'));
+process.on('exit', () => { try { fs.rmSync(prof, { recursive: true, force: true, maxRetries: 3 }); } catch {} });   /* S580: each run left a 0.4-0.8 GB Edge profile in Temp (26 GB on C:) */
 const edge = spawn(EDGE, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--mute-audio', `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, '--window-size=1920,1080', 'about:blank'], { stdio: 'ignore' }); kids.push(edge);
 let ws, seq = 0; const wait = {};
 async function connect() { for (let i = 0; i < 50; i++) { try { const l = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json(); const pg = l.find((t) => t.type === 'page'); if (pg) return pg.webSocketDebuggerUrl; } catch (e) {} await sleep(200); } throw new Error('no Edge'); }

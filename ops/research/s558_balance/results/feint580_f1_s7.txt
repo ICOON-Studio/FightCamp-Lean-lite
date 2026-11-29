@@ -1,0 +1,7 @@
+GRID_FAIR opp=smart info=kind lie=0 240 bouts, endings KO 94%, the judges 6%; the free player (reads intents) wins 94%
+  truck       55%  ok   (as the player 98%, press)
+  iron        54%  ok   (as the player 100%, press)
+  ghost       50%  ok   (as the player 90%, counter)
+  metronome   49%  ok   (as the player 98%, out)
+  silk        48%  ok   (as the player 95%, out)
+  snapshot    45%  ok   (as the player 85%, counter)

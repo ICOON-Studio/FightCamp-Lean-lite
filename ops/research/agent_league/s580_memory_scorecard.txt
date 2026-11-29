@@ -1,0 +1,8 @@
+1 OPTIONS  PASS  84% of 6107 turns had 2+ different plans (cards or the way he moves) within half a point of the best
+2 MEMORY   FAIL  gemma4:12b#nomem v greedy: greedy 17%, gemma4:12b#nomem 83%; gemma4:12b v gemma4:12b#nomem: gemma4:12b 67%, gemma4:12b#nomem 33%
+3 HIDDEN   n/a   add reader=1 (slow, ~10 min); last measured S580: 58-64% with his step hidden
+4 SKILL    FAIL  fair beats fair1 75%, fair1 beats greedy 50%, greedy beats random 100%
+5 CLEAR    FAIL  gemma4:12b 1.8 refused a bout, gemma4:12b#nomem 2.3 refused a bout
+6 WHY      PASS  18 of 18 bout files say what decided it
+7 VARIETY  PASS  iron 59, truck 53, metronome 49, silk 48, snapshot 48, ghost 43
+GRID_SCORECARD 3 pass, 3 fail, 1 not measured (n=6, seed 7)

@@ -1,0 +1,70 @@
+random (Ray "Silk" Okafor) v gemma4:12b (Diego "The Metronome" Ruiz): gemma4:12b wins, KO 18-20 [54s]
+
+REF  The coin: Diego "The Metronome" Ruiz opens round 1 (after that, the loser of a round opens the next)
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 1
+BLUE (hidden) sets Check Hook
+RED  Slip & Cross reads the Jab: it misses
+RED  Slip & Cross lands 4 to the head
+BLUE hands up: blocks 1
+BLUE Check Hook does not answer a Jab - wasted
+BLUE guard takes 1 off the Jab
+RED  Jab lands 1 to the head
+RED  Cross lands 5 to the head
+RED  hands up: blocks 1
+BLUE (hidden) sets Slip & Cross
+RED  guard takes 1 off the Jab
+BLUE Jab lands 1 to the head
+BLUE hands up: blocks 1
+BLUE Slip & Cross reads the Jab: it misses
+BLUE Slip & Cross lands 4 to the head
+RED  hands up: blocks 2
+BLUE hands up: blocks 3
+BLUE guard takes 3 off the Lead Hook
+RED  Lead Hook lands 2 to the head
+RED  hands up: blocks 1
+BLUE hands up: blocks 1
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 2
+BLUE (hidden) sets Slip & Cross
+BLUE hands up: blocks 1
+RED  Feint: it breaks his Slip & Cross - you take the Lead
+RED  hands up: blocks 1
+BLUE Feint: his hands come down - he now blocks 0; +1 action point next turn
+BLUE Body Jab lands 3 to the body
+REF  Round 1 to Diego "The Metronome" Ruiz (8-12 landed)
+REF  Round 2: back to the middle - Ray "Silk" Okafor opens
+BLUE hands up: blocks 3
+BLUE guard takes 2 off the Jab
+BLUE guard takes 1 off the Cross
+RED  Cross lands 4 to the head
+RED  hands up: blocks 1
+BLUE hands up: blocks 3
+BLUE guard takes 3 off the Lead Hook
+RED  Lead Hook lands 1 to the head
+BLUE Feint: nothing there - wasted (-1 stamina)
+BLUE hands up: blocks 1
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 2
+BLUE hands up: blocks 2
+BLUE guard takes 2 off the Jab
+RED  Jab lands 1 to the head
+RED  hands up: blocks 1
+BLUE hands up: blocks 3
+BLUE guard takes 3 off the Jab
+RED  Cross lands 5 to the head
+BLUE hands up: blocks 3
+BLUE guard takes 3 off the Lead Hook
+RED  Lead Hook lands 2 to the head
+REF  Round 2 to Diego "The Metronome" Ruiz (0-13 landed)
+REF  Round 3: back to the middle - Ray "Silk" Okafor opens
+BLUE hands up: blocks 2
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 1
+BLUE (hidden) sets Slip & Cross
+BLUE hands up: blocks 1
+BLUE Slip & Cross reads the Jab: it misses
+BLUE Slip & Cross lands 4 to the head
+BLUE guard takes 1 off the Cross
+RED  Cross lands 4 to the head
+RED  Diego "The Metronome" Ruiz wins by KO!

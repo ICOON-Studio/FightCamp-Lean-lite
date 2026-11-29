@@ -1,0 +1,91 @@
+opus ("Iron" Ike Mbeki) v gemma (Sonny "Snapshot" Vale)
+
+opus ("Iron" Ike Mbeki) won by KO in round 3.
+What decided it: the finish - Lead Hook lands 2 to the head in round 3; damage to the head: 30 v 7; gemma (Sonny "Snapshot" Vale) wasted 3 counters (wrong guess); opus ("Iron" Ike Mbeki) feinted 5 times with effect.
+opus ("Iron" Ike Mbeki): landed 30 (head 30, body 0) from 14 punches; counters read 0, wasted 0; feints 5 (5 worked); guard took off 0.
+gemma (Sonny "Snapshot" Vale): landed 10 (head 7, body 3) from 1 punches; counters read 1, wasted 3; feints 4 (2 worked); guard took off 19.
+opus ("Iron" Ike Mbeki)'s biggest: Uppercut for 5 (round 1)
+gemma (Sonny "Snapshot" Vale)'s biggest: Slip & Cross for 4 (round 1)
+
+REF  The coin: Sonny "Snapshot" Vale opens round 1 (after that, the loser of a round opens the next)
+RED  (hidden) sets Slip & Cross
+RED  Feint: nothing there - wasted (-1 stamina)
+RED  hands up: blocks 2
+RED  quicker (hand & foot speed 8 v 5): beats him to it with a jab as he steps in
+RED  The quick jab lands 1 to the head
+RED  Slip & Cross reads the Jab: it misses
+RED  Slip & Cross lands 4 to the head
+RED  guard takes 2 off the Cross
+BLUE Cross lands 3 to the head
+RED  Liver Hook lands 3 to the body
+RED  (hidden) sets Check Hook
+RED  hands up: blocks 1
+BLUE Feint: it breaks his Check Hook - you take the Lead
+RED  guard takes 1 off the Uppercut
+BLUE Uppercut lands 5 to the head
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 2
+RED  Pull Counter does not answer a Jab - wasted
+RED  guard takes 2 off the Jab
+BLUE Cross lands 5 to the head
+RED  breathes: +2 stamina
+RED  Feint: nothing there - wasted (-1 stamina)
+RED  hands up: blocks 1
+BLUE breathes: +2 stamina
+RED  guard takes 1 off the Lead Hook
+BLUE Lead Hook lands 3 to the head
+RED  (hidden) sets Check Hook
+RED  hands up: blocks 2
+BLUE Feint: it breaks his Check Hook - you take the Lead
+RED  quicker (hand & foot speed 7 v 4): beats him to it with a jab as he steps in
+RED  The quick jab lands 1 to the head
+RED  guard takes 2 off the Jab
+BLUE hands up: blocks 1
+RED  (turn ends: step 5 4: one tile at a time)
+RED  hands up: blocks 3
+BLUE breathes: +2 stamina
+BLUE hands up: blocks 3
+REF  Round 1 to "Iron" Ike Mbeki (16-9 landed)
+REF  Round 2: back to the middle - Sonny "Snapshot" Vale opens
+RED  (hidden) sets Slip & Cross
+RED  Feint: his hands come down - he now blocks 2; +1 action point next turn
+RED  hands up: blocks 2
+BLUE Feint: it breaks his Slip & Cross - you take the Lead
+RED  quicker (hand & foot speed 7 v 5): beats him to it with a jab as he steps in
+RED  The quick jab lands 1 to the head
+RED  guard takes 2 off the Cross
+BLUE Cross lands 3 to the head
+RED  breathes: +2 stamina
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 2
+RED  Pull Counter does not answer a Jab - wasted
+RED  guard takes 2 off the Jab
+BLUE (turn ends: cross: cooling down: back next turn)
+BLUE hands up: blocks 2
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 2
+BLUE Feint: it breaks his Slip & Cross - you take the Lead
+RED  guard takes 2 off the Uppercut
+BLUE Uppercut lands 3 to the head
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 2
+BLUE breathes: +2 stamina
+BLUE hands up: blocks 2
+RED  breathes: +2 stamina
+RED  Feint: his hands come down - he now blocks 1; +1 action point next turn
+RED  hands up: blocks 1
+RED  guard takes 1 off the Jab
+BLUE Jab lands 1 to the head
+BLUE Cross lands 5 to the head
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 3
+BLUE Feint: it breaks his Slip & Cross - you take the Lead
+RED  guard takes 2 off the Jab
+REF  Round 2 to "Iron" Ike Mbeki (12-1 landed)
+REF  Round 3: back to the middle - Sonny "Snapshot" Vale opens
+RED  (hidden) sets Check Hook
+RED  hands up: blocks 2
+RED  Check Hook does not answer a Lead Hook - wasted
+RED  guard takes 2 off the Lead Hook
+BLUE Lead Hook lands 2 to the head
+BLUE "Iron" Ike Mbeki wins by KO!

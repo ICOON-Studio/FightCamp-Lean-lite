@@ -11,6 +11,7 @@ const out = process.argv[2] || path.join(os.tmpdir(), 'clock_test'), page = proc
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 fs.mkdirSync(out, { recursive: true });
 const port = 9300 + Math.floor(Math.random() * 500), prof = fs.mkdtempSync(path.join(os.tmpdir(), 'clocktest-'));
+process.on('exit', () => { try { fs.rmSync(prof, { recursive: true, force: true, maxRetries: 3 }); } catch {} });   /* S580: each run left a 0.4-0.8 GB Edge profile in Temp (26 GB on C:) */
 const edge = spawn(EDGE, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--mute-audio', `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, '--window-size=1920,1080', 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let ws, seq = 0, pass = 0, fail = 0; const wait = {};

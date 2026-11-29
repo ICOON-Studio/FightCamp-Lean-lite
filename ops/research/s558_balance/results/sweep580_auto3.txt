@@ -1,0 +1,30 @@
+GRID_SWEEP n=20 seed=15 jobs=6 tune=- rock=-
+base                               worst  7  mean  3.2  blue 51  | truck 57, iron 52, metronome 51, silk 48, ghost 47, snapshot 46
+truck.power:8                      worst  5  mean  2.5  blue 50  | truck 55, iron 53, metronome 50, silk 48, ghost 48, snapshot 47
+truck.power:10                     worst  7  mean  3.2  blue 51  | truck 57, iron 52, metronome 51, silk 48, ghost 47, snapshot 46
+truck.speed:4                      worst  7  mean  3.2  blue 51  | truck 57, iron 52, metronome 51, silk 48, ghost 47, snapshot 46
+truck.speed:6                      worst  8  mean  3.2  blue 50  | truck 58, iron 52, silk 48, metronome 48, ghost 48, snapshot 47
+truck.reach:4                      worst  7  mean  3.2  blue 51  | truck 57, iron 52, metronome 51, silk 48, ghost 47, snapshot 46
+truck.reach:6                      worst  7  mean  3.2  blue 51  | truck 57, iron 52, metronome 51, silk 48, ghost 47, snapshot 46
+truck.chin:6                       worst  5  mean  3.2  blue 51  | iron 55, truck 54, metronome 51, silk 48, ghost 47, snapshot 46
+truck.chin:8                       worst  8  mean  3.2  blue 51  | truck 58, metronome 51, iron 51, silk 48, ghost 47, snapshot 46
+truck.body:7                       worst  7  mean  3.2  blue 51  | truck 57, iron 52, metronome 51, silk 48, ghost 47, snapshot 46
+truck.body:9                       worst  7  mean  3.2  blue 51  | truck 57, iron 52, metronome 51, silk 48, ghost 47, snapshot 46
+truck.cardio:4                     worst  3  mean  1.8  blue 50  | iron 53, truck 53, metronome 50, silk 49, ghost 48, snapshot 48
+truck.cardio:6                     worst 13  mean    4  blue 50  | truck 63, iron 50, metronome 49, silk 48, ghost 47, snapshot 45
+truck.flex:2                       worst  7  mean  3.2  blue 51  | truck 57, iron 52, metronome 51, silk 48, ghost 47, snapshot 46
+truck.flex:4                       worst  7  mean  3.2  blue 51  | truck 57, iron 52, metronome 51, silk 48, ghost 47, snapshot 46
+truck.base:8                       worst  6  mean  3.2  blue 51  | truck 56, iron 53, metronome 51, silk 48, ghost 47, snapshot 46
+truck.base:10                      worst  7  mean  3.2  blue 51  | truck 57, iron 52, metronome 51, silk 48, ghost 47, snapshot 46
+
+RANKED (worst fighter's distance from 50, then the mean) - 739 s, 10200 bouts
+truck.cardio:4                     worst  3  mean  1.8  blue 50  | iron 53, truck 53, metronome 50, silk 49, ghost 48, snapshot 48
+truck.power:8                      worst  5  mean  2.5  blue 50  | truck 55, iron 53, metronome 50, silk 48, ghost 48, snapshot 47
+truck.chin:6                       worst  5  mean  3.2  blue 51  | iron 55, truck 54, metronome 51, silk 48, ghost 47, snapshot 46
+truck.base:8                       worst  6  mean  3.2  blue 51  | truck 56, iron 53, metronome 51, silk 48, ghost 47, snapshot 46
+base                               worst  7  mean  3.2  blue 51  | truck 57, iron 52, metronome 51, silk 48, ghost 47, snapshot 46
+truck.power:10                     worst  7  mean  3.2  blue 51  | truck 57, iron 52, metronome 51, silk 48, ghost 47, snapshot 46
+truck.speed:4                      worst  7  mean  3.2  blue 51  | truck 57, iron 52, metronome 51, silk 48, ghost 47, snapshot 46
+truck.reach:4                      worst  7  mean  3.2  blue 51  | truck 57, iron 52, metronome 51, silk 48, ghost 47, snapshot 46
+truck.reach:6                      worst  7  mean  3.2  blue 51  | truck 57, iron 52, metronome 51, silk 48, ghost 47, snapshot 46
+truck.body:7                       worst  7  mean  3.2  blue 51  | truck 57, iron 52, metronome 51, silk 48, ghost 47, snapshot 46

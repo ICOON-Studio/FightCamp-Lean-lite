@@ -1,0 +1,48 @@
+{
+ "agents": {
+  "greedy": {
+   "w": 3,
+   "d": 0,
+   "l": 9,
+   "ko": 2,
+   "refused": 0,
+   "bouts": 12,
+   "elo": 946.7361447762447
+  },
+  "gemma4:12b": {
+   "w": 8,
+   "d": 0,
+   "l": 4,
+   "ko": 5,
+   "refused": 22,
+   "bouts": 12,
+   "elo": 1043.1793437774402
+  },
+  "gemma4:12b#nomem": {
+   "w": 7,
+   "d": 0,
+   "l": 5,
+   "ko": 5,
+   "refused": 28,
+   "bouts": 12,
+   "elo": 1010.0845114463149
+  }
+ },
+ "pairs": {
+  "gemma4:12b v greedy": {
+   "greedy": 2,
+   "gemma4:12b": 4,
+   "n": 6
+  },
+  "gemma4:12b#nomem v greedy": {
+   "greedy": 1,
+   "gemma4:12b#nomem": 5,
+   "n": 6
+  },
+  "gemma4:12b v gemma4:12b#nomem": {
+   "gemma4:12b": 4,
+   "gemma4:12b#nomem": 2,
+   "n": 6
+  }
+ }
+}

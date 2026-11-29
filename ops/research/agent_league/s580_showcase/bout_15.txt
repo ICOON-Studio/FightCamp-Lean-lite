@@ -1,0 +1,46 @@
+greedy (Ray "Silk" Okafor) v random (Sonny "Snapshot" Vale): greedy wins, KO 10-9 [0s]
+
+REF  The coin: Sonny "Snapshot" Vale opens round 1 (after that, the loser of a round opens the next)
+RED  Jab lands 1 to the head
+BLUE Cross lands 4 to the head
+BLUE Jab lands 2 to the head
+RED  hands up: blocks 3
+RED  guard takes 3 off the Lead Hook
+BLUE Lead Hook lands 1 to the head
+BLUE Jab lands 2 to the head
+RED  Feint: nothing there - wasted (-1 stamina)
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 1
+RED  Slip & Cross reads the Jab: it misses
+RED  Slip & Cross lands 4 to the head
+RED  guard takes 1 off the Jab
+BLUE Jab lands 1 to the head
+RED  Cross lands 4 to the head
+BLUE Cross lands 4 to the head
+BLUE Jab lands 2 to the head
+RED  Jab lands 2 to the head
+RED  hands up: blocks 2
+RED  guard takes 2 off the Lead Hook
+BLUE Lead Hook lands 2 to the head
+BLUE Jab lands 2 to the head
+RED  hands up: blocks 3
+RED  guard takes 3 off the Cross
+BLUE Cross lands 1 to the head
+BLUE Jab lands 2 to the head
+REF  Round 1 to Ray "Silk" Okafor (23-11 landed)
+REF  Round 2: back to the middle - Sonny "Snapshot" Vale opens
+BLUE Jab lands 2 to the head
+BLUE Jab lands 2 to the head
+RED  hands up: blocks 3
+RED  guard takes 2 off the Jab
+RED  guard takes 1 off the Jab
+BLUE Jab lands 1 to the head
+RED  (hidden) sets Pull Counter
+RED  Feint: nothing there - wasted (-1 stamina)
+RED  breathes: +2 stamina
+RED  hands up: blocks 1
+RED  Pull Counter does not answer a Jab - wasted
+RED  guard takes 1 off the Jab
+BLUE Jab lands 1 to the head
+BLUE Jab lands 2 to the head
+BLUE Ray "Silk" Okafor wins by KO!

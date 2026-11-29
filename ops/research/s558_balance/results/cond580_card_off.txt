@@ -1,0 +1,8 @@
+1 OPTIONS  PASS  85% of 4149 turns had 2+ different plans (cards or the way he moves) within half a point of the best
+2 MEMORY   n/a   needs AI seats: grid_league agents=<ai>,<ai>#nomem (not measured)
+3 HIDDEN   n/a   add reader=1 (slow, ~10 min); last measured S580: 58-64% with his step hidden
+4 SKILL    FAIL  fair beats fair1 69%, fair1 beats greedy 50%, greedy beats random 100%
+5 CLEAR    n/a   needs a league with AI seats (league=<dir>)
+6 WHY      n/a   needs league=<dir>
+7 VARIETY  PASS  truck 55, silk 54, metronome 51, ghost 49, snapshot 46, iron 45
+GRID_SCORECARD 2 pass, 1 fail, 4 not measured (n=4, seed 7)

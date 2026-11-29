@@ -1,0 +1,82 @@
+gemma4:12b (Diego "The Metronome" Ruiz) v greedy (Lin "Ghost" Hayes): gemma4:12b wins, KO 20-18 [65s]
+
+gemma4:12b (Diego "The Metronome" Ruiz) won by KO in round 3.
+What decided it: the finish - Slip & Cross lands 4 to the head in round 3; damage from counters that read him: 16 v 0; damage taken off by the guard: 17 v 3; damage to the head: 32 v 24.
+gemma4:12b (Diego "The Metronome" Ruiz): landed 42 (head 32, body 10) from 8 punches; counters read 4, wasted 1; feints 1 (0 worked); guard took off 17.
+greedy (Lin "Ghost" Hayes): landed 26 (head 24, body 2) from 20 punches; counters read 0, wasted 0; feints 0 (0 worked); guard took off 3.
+gemma4:12b (Diego "The Metronome" Ruiz)'s biggest: Lead Hook for 5 (round 1)
+greedy (Lin "Ghost" Hayes)'s biggest: Lead Hook for 4 (round 1)
+
+REF  The coin: Diego "The Metronome" Ruiz opens round 1 (after that, the loser of a round opens the next)
+BLUE (hidden) sets Slip & Cross
+BLUE hands up: blocks 1
+BLUE Slip & Cross reads the Cross: it misses
+BLUE Slip & Cross lands 4 to the head
+BLUE guard takes 1 off the Jab
+RED  Jab lands 1 to the head
+BLUE Lead Hook lands 5 to the head
+BLUE hands up: blocks 1
+BLUE guard takes 1 off the Lead Hook
+RED  Lead Hook lands 3 to the head
+BLUE Body Jab lands 3 to the body
+BLUE hands up: blocks 2
+BLUE guard takes 2 off the Cross
+RED  Cross lands 2 to the head
+RED  Jab lands 2 to the head
+BLUE Body Jab lands 3 to the body
+BLUE hands up: blocks 2
+BLUE guard takes 2 off the Lead Hook
+RED  Lead Hook lands 2 to the head
+RED  Jab lands 2 to the head
+BLUE (hidden) sets Slip & Cross
+BLUE hands up: blocks 1
+BLUE Slip & Cross does not answer a Liver Hook - wasted
+BLUE guard takes 1 off the Liver Hook
+RED  Liver Hook lands 2 to the body
+BLUE Lead Hook lands 5 to the head
+RED  Lead Hook lands 4 to the head
+REF  Round 1 to Diego "The Metronome" Ruiz (20-18 landed)
+REF  Round 2: back to the middle - Lin "Ghost" Hayes opens
+RED  hands up: blocks 3
+BLUE (hidden) sets Slip & Cross
+BLUE hands up: blocks 1
+BLUE Slip & Cross reads the Cross: it misses
+BLUE Slip & Cross lands 4 to the head
+BLUE guard takes 1 off the Jab
+RED  Jab lands 1 to the head
+BLUE (turn ends: bjab: he is at close: needs mid)
+BLUE hands up: blocks 3
+BLUE guard takes 3 off the Lead Hook
+RED  Lead Hook lands 1 to the head
+BLUE Body Jab lands 3 to the body
+BLUE hands up: blocks 2
+BLUE guard takes 2 off the Jab
+RED  hands up: blocks 2
+RED  guard takes 2 off the Body Jab
+BLUE Body Jab lands 1 to the body
+BLUE hands up: blocks 2
+BLUE guard takes 2 off the Jab
+RED  hands up: blocks 2
+BLUE (hidden) sets Slip & Cross
+BLUE hands up: blocks 1
+BLUE Slip & Cross reads the Jab: it misses
+BLUE Slip & Cross lands 4 to the head
+RED  hands up: blocks 1
+RED  guard takes 1 off the Lead Hook
+BLUE Lead Hook lands 4 to the head
+BLUE hands up: blocks 1
+REF  Round 2 to Diego "The Metronome" Ruiz (16-2 landed)
+REF  Round 3: back to the middle - Lin "Ghost" Hayes opens
+BLUE guard takes 1 off the Jab
+RED  Jab lands 1 to the head
+BLUE Jab lands 2 to the head
+BLUE hands up: blocks 1
+BLUE guard takes 1 off the Cross
+RED  Cross lands 3 to the head
+RED  Jab lands 2 to the head
+BLUE (hidden) sets Slip & Cross
+BLUE Feint: nothing there - wasted (-1 stamina)
+BLUE hands up: blocks 1
+BLUE Slip & Cross reads the Jab: it misses
+BLUE Slip & Cross lands 4 to the head
+BLUE Diego "The Metronome" Ruiz wins by KO!

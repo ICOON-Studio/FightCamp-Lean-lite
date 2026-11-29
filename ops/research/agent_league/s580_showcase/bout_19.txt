@@ -1,0 +1,47 @@
+greedy (Ray "Silk" Okafor) v gemma4:12b (Lin "Ghost" Hayes): gemma4:12b wins, KO 9-10 [32s]
+
+REF  The coin: Ray "Silk" Okafor opens round 1 (after that, the loser of a round opens the next)
+BLUE Jab lands 2 to the head
+BLUE Jab lands 2 to the head
+RED  (turn ends: step 3 4: one tile at a time)
+RED  hands up: blocks 3
+RED  guard takes 2 off the Jab
+RED  guard takes 1 off the Jab
+BLUE Jab lands 1 to the head
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 2
+RED  Slip & Cross reads the Cross: it misses
+RED  Slip & Cross lands 4 to the head
+RED  guard takes 2 off the Jab
+RED  Liver Hook lands 4 to the body
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 1
+RED  Pull Counter reads the Lead Hook: it misses
+RED  Pull Counter lands 4 to the head
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 3
+RED  Slip & Cross reads the Cross: it misses
+RED  Slip & Cross lands 4 to the head
+RED  guard takes 2 off the Jab
+RED  Liver Hook lands 4 to the body
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 1
+RED  Pull Counter reads the Lead Hook: it misses
+RED  Pull Counter lands 4 to the head
+RED  Lead Hook lands 5 to the head
+RED  hands up: blocks 1
+REF  Round 1 to Lin "Ghost" Hayes (5-29 landed)
+REF  Round 2: back to the middle - Ray "Silk" Okafor opens
+RED  guard takes 1 off the Jab
+BLUE Jab lands 1 to the head
+BLUE Jab lands 2 to the head
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 2
+RED  Slip & Cross reads the Cross: it misses
+RED  Slip & Cross lands 4 to the head
+RED  guard takes 2 off the Jab
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 3
+RED  Pull Counter reads the Lead Hook: it misses
+RED  Pull Counter lands 4 to the head
+RED  Lin "Ghost" Hayes wins by KO!

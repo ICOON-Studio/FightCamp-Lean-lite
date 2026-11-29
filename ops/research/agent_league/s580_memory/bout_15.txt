@@ -1,0 +1,89 @@
+gemma4:12b (Diego "The Metronome" Ruiz) v gemma4:12b#nomem (Lin "Ghost" Hayes): gemma4:12b#nomem wins, KO to the body 18-20 [137s]
+
+gemma4:12b#nomem (Lin "Ghost" Hayes) won by KO to the body in round 3.
+What decided it: the finish - Liver Hook lands 3 to the body in round 3; damage to the body: 0 v 22; damage from counters that read him: 0 v 12; gemma4:12b (Diego "The Metronome" Ruiz) wasted 2 counters (wrong guess).
+gemma4:12b (Diego "The Metronome" Ruiz): landed 16 (head 16, body 0) from 8 punches; counters read 0, wasted 2; feints 3 (1 worked); guard took off 10.
+gemma4:12b#nomem (Lin "Ghost" Hayes): landed 40 (head 18, body 22) from 9 punches; counters read 3, wasted 0; feints 1 (1 worked); guard took off 8.
+gemma4:12b (Diego "The Metronome" Ruiz)'s biggest: Lead Hook for 5 (round 2)
+gemma4:12b#nomem (Lin "Ghost" Hayes)'s biggest: Slip & Cross for 4 (round 2)
+
+REF  The coin: Lin "Ghost" Hayes opens round 1 (after that, the loser of a round opens the next)
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 2
+BLUE (hidden) sets Slip & Cross
+BLUE hands up: blocks 2
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 2
+BLUE (hidden) sets Check Hook
+BLUE hands up: blocks 1
+BLUE Check Hook does not answer a Liver Hook - wasted
+BLUE guard takes 1 off the Liver Hook
+RED  Liver Hook lands 3 to the body
+BLUE Feint: nothing there - wasted (-1 stamina)
+BLUE hands up: blocks 2
+BLUE guard takes 2 off the Lead Hook
+RED  Lead Hook lands 3 to the head
+BLUE (turn ends: step 6 6: one tile at a time)
+BLUE hands up: blocks 3
+RED  (turn ends: step 6 6: he is there)
+RED  hands up: blocks 3
+RED  guard takes 3 off the Lead Hook
+BLUE Lead Hook lands 2 to the head
+BLUE hands up: blocks 1
+BLUE guard takes 1 off the Liver Hook
+RED  Liver Hook lands 3 to the body
+BLUE (hidden) sets Check Hook
+BLUE hands up: blocks 2
+REF  Round 1 to Lin "Ghost" Hayes (2-9 landed)
+REF  Round 2: back to the middle - Diego "The Metronome" Ruiz opens
+BLUE hands up: blocks 3
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 2
+RED  Slip & Cross reads the Jab: it misses
+RED  Slip & Cross lands 4 to the head
+RED  guard takes 2 off the Cross
+BLUE Cross lands 3 to the head
+RED  Liver Hook lands 4 to the body
+RED  hands up: blocks 1
+BLUE Feint: his hands come down - he now blocks 0; +1 action point next turn
+BLUE hands up: blocks 1
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 2
+RED  Pull Counter reads the Lead Hook: it misses
+RED  Pull Counter lands 4 to the head
+BLUE hands up: blocks 2
+BLUE guard takes 2 off the Liver Hook
+RED  Liver Hook lands 2 to the body
+RED  hands up: blocks 1
+BLUE (hidden) sets Slip & Cross
+BLUE hands up: blocks 2
+BLUE Slip & Cross does not answer a Lead Hook - wasted
+BLUE guard takes 2 off the Lead Hook
+RED  Lead Hook lands 3 to the head
+BLUE Lead Hook lands 5 to the head
+BLUE hands up: blocks 1
+BLUE guard takes 1 off the Liver Hook
+RED  Liver Hook lands 3 to the body
+RED  hands up: blocks 1
+REF  Round 2 to Lin "Ghost" Hayes (8-20 landed)
+REF  Round 3: back to the middle - Diego "The Metronome" Ruiz opens
+BLUE (hidden) sets Slip & Cross
+BLUE hands up: blocks 2
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 2
+RED  Slip & Cross reads the Jab: it misses
+RED  Slip & Cross lands 4 to the head
+RED  guard takes 2 off the Cross
+BLUE Cross lands 3 to the head
+RED  Liver Hook lands 4 to the body
+RED  hands up: blocks 1
+RED  guard takes 1 off the Lead Hook
+BLUE Lead Hook lands 3 to the head
+BLUE hands up: blocks 1
+RED  breathes: +2 stamina
+RED  Feint: his hands come down - he now blocks 0; +1 action point next turn
+BLUE Feint: nothing there - wasted (-1 stamina)
+BLUE hands up: blocks 1
+BLUE guard takes 1 off the Liver Hook
+RED  Liver Hook lands 3 to the body
+RED  Lin "Ghost" Hayes wins by KO to the body!

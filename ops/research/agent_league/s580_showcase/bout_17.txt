@@ -1,0 +1,83 @@
+greedy (Diego "The Metronome" Ruiz) v gemma4:12b (Sonny "Snapshot" Vale): greedy wins, KO 19-19 [62s]
+
+REF  The coin: Diego "The Metronome" Ruiz opens round 1 (after that, the loser of a round opens the next)
+BLUE Jab lands 2 to the head
+BLUE Jab lands 2 to the head
+RED  (turn ends: step 3 4: one tile at a time)
+RED  hands up: blocks 3
+RED  guard takes 2 off the Jab
+RED  guard takes 1 off the Jab
+BLUE Jab lands 1 to the head
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 2
+RED  Slip & Cross reads the Cross: it misses
+RED  Slip & Cross lands 4 to the head
+RED  guard takes 2 off the Jab
+RED  Liver Hook lands 4 to the body
+RED  plants his feet: +1 action point a turn for punches until he steps
+RED  hands up: blocks 1
+RED  guard takes 1 off the Lead Hook
+BLUE Lead Hook lands 3 to the head
+RED  moves his feet: no longer planted
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 2
+RED  Pull Counter does not answer a Cross - wasted
+RED  guard takes 2 off the Cross
+BLUE Cross lands 2 to the head
+RED  Liver Hook lands 4 to the body
+BLUE Lead Hook lands 4 to the head
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 2
+REF  Round 1 to Diego "The Metronome" Ruiz (14-12 landed)
+REF  Round 2: back to the middle - Sonny "Snapshot" Vale opens
+RED  hands up: blocks 3
+RED  guard takes 2 off the Jab
+RED  guard takes 1 off the Jab
+BLUE Jab lands 1 to the head
+RED  (turn ends: step 3 4: one tile at a time)
+RED  hands up: blocks 3
+RED  guard takes 2 off the Jab
+RED  guard takes 1 off the Jab
+BLUE Jab lands 1 to the head
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 2
+RED  Slip & Cross reads the Cross: it misses
+RED  Slip & Cross lands 4 to the head
+RED  guard takes 2 off the Jab
+RED  Liver Hook lands 4 to the body
+RED  hands up: blocks 1
+RED  guard takes 1 off the Lead Hook
+BLUE Lead Hook lands 3 to the head
+RED  Feint: nothing there - wasted (-1 stamina)
+RED  hands up: blocks 1
+RED  guard takes 1 off the Cross
+BLUE Cross lands 3 to the head
+RED  breathes: +2 stamina
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 1
+RED  Pull Counter reads the Lead Hook: it misses
+RED  Pull Counter lands 4 to the head
+REF  Round 2 to Sonny "Snapshot" Vale (8-12 landed)
+REF  Round 3: back to the middle - Diego "The Metronome" Ruiz opens
+BLUE hands up: blocks 3
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 3
+RED  Slip & Cross reads the Cross: it misses
+RED  Slip & Cross lands 4 to the head
+RED  guard takes 2 off the Jab
+RED  Liver Hook lands 4 to the body
+RED  hands up: blocks 1
+RED  guard takes 1 off the Lead Hook
+BLUE Lead Hook lands 3 to the head
+RED  Feint: nothing there - wasted (-1 stamina)
+RED  hands up: blocks 1
+RED  guard takes 1 off the Cross
+BLUE Cross lands 3 to the head
+RED  breathes: +2 stamina
+RED  (hidden) sets Check Hook
+RED  hands up: blocks 1
+RED  Check Hook does not answer a Jab - wasted
+RED  guard takes 1 off the Jab
+BLUE Jab lands 1 to the head
+BLUE Jab lands 2 to the head
+BLUE Diego "The Metronome" Ruiz wins by KO!

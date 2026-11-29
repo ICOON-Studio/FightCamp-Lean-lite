@@ -4,6 +4,46 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.580.13', date: '2026-11-29', items: [
+    'Grid fight: Tomas "The Truck" Kowal cardio 5 -> 4 (third balance sweep). On fresh seeds every fighter now wins 44-54%.',
+  ] },
+  { v: '0.580.12', date: '2026-11-29', items: [
+    'Grid fight: "Iron" Ike Mbeki cardio 5 -> 4 (with Walk him back he won too often; he tires sooner now). Second balance sweep: on fresh seeds every fighter wins 42-55%.',
+  ] },
+  { v: '0.580.11', date: '2026-11-29', items: [
+    'Grid fight: YOUR CALL - two new moves at Close, in the Move menu. Walk him back (1 action point, 1 stamina): he goes one tile straight back and you follow; the ropes pin him, and a man with base 8+ holds his ground against a lower base. Spin out (2 action points, 1 stamina): swap places with him - only if your hand & foot speed or flexibility is above his, otherwise he reads it. A cornered man can now get out.',
+  ] },
+  { v: '0.580.10', date: '2026-11-29', items: [
+    'Grid fight: Lin "Ghost" Hayes has better cardio (6 -> 7: he gets 2 stamina back a turn, not 1) - he was the weakest. Found by the new balance sweep (every +-1 on every fighter, about 20,000 bouts); on 3 fresh seeds every fighter now wins 45-56%.',
+  ] },
+  { v: '0.580.9', date: '2026-11-29', items: [
+    'Grid fight: "Speed" is now called Hand & foot speed everywhere (panels, icons, the log), so it cannot be mistaken for anything a card does.',
+  ] },
+  { v: '0.580.8', date: '2026-11-29', items: [
+    'Grid fight: YOUR IDEA - CONDITION. Stats change during the bout: every 5 damage to his body takes 1 off his speed (and from 2 his stamina comes back slower) - body work pays late; under a third of his stamina he is tired: power -1, speed -1. Each shows as an icon in his panel (hover for how). Rocked waits for a better version (it favoured the power punchers).',
+    'Grid fight: Tomas "The Truck" Kowal speed 6 -> 5 (with Condition on he won too often). On the bots every fighter wins 43-56%.',
+  ] },
+  { v: '0.580.7', date: '2026-11-29', items: [
+    'Grid fight: YOUR IDEA - every fighter has flexibility, base and a skill per sport (boxing for now). Base 8+: on the ropes he gives away no extra damage. Flexibility 8+: his Slip & Cross works at Close too. Boxing skill 8+: a double jab costs no extra point. His panel lists what applies to him (hover for how). On the bots every fighter still wins 42-57%.',
+  ] },
+  { v: '0.580.6', date: '2026-11-29', items: [
+    'Grid fight: YOUR CALL (Q-356) - his step is hidden. His panel says only whether he will attack or sit back; where he steps you see on his turn. On the bots a player who reads him now wins about 6 in 10 (it was 8 in 10).',
+  ] },
+  { v: '0.580.5', date: '2026-11-29', items: [
+    'Grid fight: BUG FIX - since 0.579.11 he threw only ONE punch or card a turn (he planned a full turn and then stopped after the first card). He now plays his whole turn. He will feel much harder.',
+  ] },
+  { v: '0.580.4', date: '2026-11-29', items: [
+    'Grid fight: "Iron" Ike Mbeki tires sooner: cardio 6 -> 5 (he won too often). On the bots every fighter now wins 41-56%.',
+  ] },
+  { v: '0.580.3', date: '2026-11-28', items: [
+    'Grid fight: a coin decides who opens round 1 (sometimes he starts). After that, the man who LOST the round opens the next one. Before, the blue corner always opened rounds 1 and 3 and won 2 bouts in 3 on the bots.',
+  ] },
+  { v: '0.580.2', date: '2026-11-28', items: [
+    'Grid fight: YOUR IDEA (a different setup per fighter) - Tomas "The Truck" Kowal is quicker: speed 4 -> 6. Measured on the bots (with chance in their choices): every fighter now wins 45-60%.',
+  ] },
+  { v: '0.580.1', date: '2026-11-28', items: [
+    'Grid fight: Plant your feet now works as you described it - the extra action point buys punches only. Before, an unused planted point turned into +1 guard every turn, so a man who just waited planted blocked more (and the pressure fighter, who has to step, sank).',
+  ] },
   { v: '0.579.11', date: '2026-11-28', items: [
     'Grid fight: YOUR CALL - he shows only his step and whether he attacks or sits back. Which punches, his guard and his counters he picks on his own turn, from where you are then. The distance still tells you a lot: from Long only his Jab reaches; at Mid it can be a straight or a hook.',
   ] },

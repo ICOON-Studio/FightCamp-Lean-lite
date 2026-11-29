@@ -1,0 +1,50 @@
+greedy (Lin "Ghost" Hayes) v gemma4:12b#nomem (Diego "The Metronome" Ruiz): gemma4:12b#nomem wins, KO 9-10 [30s]
+
+gemma4:12b#nomem (Diego "The Metronome" Ruiz) won by KO in round 2.
+What decided it: the finish - Jab lands 2 to the head in round 2; damage from counters that read him: 0 v 12; damage to the head: 19 v 30; damage taken off by the guard: 0 v 11.
+greedy (Lin "Ghost" Hayes): landed 19 (head 19, body 0) from 13 punches; counters read 0, wasted 0; feints 0 (0 worked); guard took off 0.
+gemma4:12b#nomem (Diego "The Metronome" Ruiz): landed 30 (head 30, body 0) from 5 punches; counters read 3, wasted 0; feints 0 (0 worked); guard took off 11.
+greedy (Lin "Ghost" Hayes)'s biggest: Cross for 4 (round 1)
+gemma4:12b#nomem (Diego "The Metronome" Ruiz)'s biggest: Cross for 5 (round 1)
+
+REF  The coin: Diego "The Metronome" Ruiz opens round 1 (after that, the loser of a round opens the next)
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 1
+RED  Slip & Cross reads the Cross: it misses
+RED  Slip & Cross lands 4 to the head
+RED  guard takes 1 off the Jab
+BLUE Jab lands 1 to the head
+RED  (turn ends: cross: he is at close: needs mid)
+RED  hands up: blocks 3
+RED  guard takes 3 off the Lead Hook
+BLUE Lead Hook lands 1 to the head
+RED  Jab lands 3 to the head
+RED  Cross lands 5 to the head
+BLUE Cross lands 4 to the head
+BLUE Jab lands 2 to the head
+RED  Jab lands 3 to the head
+RED  hands up: blocks 2
+RED  guard takes 2 off the Lead Hook
+BLUE Lead Hook lands 3 to the head
+BLUE Jab lands 3 to the head
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 2
+RED  Slip & Cross reads the Cross: it misses
+RED  Slip & Cross lands 4 to the head
+RED  guard takes 2 off the Jab
+RED  Cross lands 5 to the head
+RED  hands up: blocks 2
+RED  guard takes 2 off the Jab
+BLUE Jab lands 1 to the head
+BLUE Jab lands 3 to the head
+REF  Round 1 to Diego "The Metronome" Ruiz (18-24 landed)
+REF  Round 2: back to the middle - Lin "Ghost" Hayes opens
+BLUE hands up: blocks 3
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 1
+RED  Slip & Cross reads the Cross: it misses
+RED  Slip & Cross lands 4 to the head
+RED  guard takes 1 off the Jab
+BLUE Jab lands 1 to the head
+RED  Jab lands 2 to the head
+RED  Diego "The Metronome" Ruiz wins by KO!

@@ -1,0 +1,301 @@
+{
+ "greedy": {
+  "gemma4:12b": {
+   "bouts": 6,
+   "w": 2,
+   "d": 0,
+   "l": 4,
+   "habits": {
+    "turns": 72,
+    "byRange": {
+     "long": {
+      "turns": 14,
+      "in": 14,
+      "out": 0,
+      "punch": 2
+     },
+     "mid": {
+      "turns": 43,
+      "in": 24,
+      "out": 3,
+      "punch": 29
+     },
+     "close": {
+      "turns": 15,
+      "in": 0,
+      "out": 1,
+      "punch": 7
+     }
+    },
+    "punches": {
+     "Jab": 5,
+     "Cross": 5,
+     "Lead Hook": 20,
+     "Body Jab": 10,
+     "Liver Hook": 4
+    },
+    "feints": 10,
+    "plants": 1,
+    "sitTurns": 34,
+    "counters": {
+     "Slip & Cross": 15,
+     "Pull Counter": 1,
+     "Check Hook": 2
+    }
+   },
+   "last": [
+    "greedy (Tomas \"The Truck\" Kowal) won on the judges 29-28 (rounds 2-1).\nWhat decided it: gemma4:12b (Diego \"The Metronome\" Ruiz) wasted 2 counters (wrong guess).\ngemma4:12b (Diego \"The Metronome\" Ruiz): landed 28 (head 28, body 0) from 9 punches; counters read 1, wasted 2; feints 4 (4 worked); guard took off 13.\ngreedy (Tomas \"The Truck\" Kowal): landed 31 (head 29, body 2) from 13 punches; counters read 0, wasted 0; feints 0 (0 worked); guard took off 12.\ngemma4:12b (Diego \"The Metronome\" Ruiz)'s biggest: Lead Hook for 4 (round 1)\ngreedy (Tomas \"The Truck\" Kowal)'s biggest: Uppercut for 6 (round 1)",
+    "greedy (Ray \"Silk\" Okafor) won by KO in round 3.\nWhat decided it: the finish - Lead Hook lands 1 to the head in round 3; damage to the head: 36 v 17.\ngreedy (Ray \"Silk\" Okafor): landed 36 (head 36, body 0) from 18 punches; counters read 0, wasted 0; feints 0 (0 worked); guard took off 0.\ngemma4:12b (\"Iron\" Ike Mbeki): landed 33 (head 17, body 16) from 7 punches; counters read 1, wasted 0; feints 4 (1 worked); guard took off 25.\ngreedy (Ray \"Silk\" Okafor)'s biggest: Lead Hook for 3 (round 1)\ngemma4:12b (\"Iron\" Ike Mbeki)'s biggest: Lead Hook for 5 (round 1)"
+   ],
+   "notes": []
+  },
+  "gemma4:12b#nomem": {
+   "bouts": 6,
+   "w": 1,
+   "d": 0,
+   "l": 5,
+   "habits": {
+    "turns": 70,
+    "byRange": {
+     "long": {
+      "turns": 20,
+      "in": 15,
+      "out": 0,
+      "punch": 6
+     },
+     "mid": {
+      "turns": 47,
+      "in": 26,
+      "out": 2,
+      "punch": 21
+     },
+     "close": {
+      "turns": 3,
+      "in": 0,
+      "out": 1,
+      "punch": 1
+     }
+    },
+    "punches": {
+     "Jab": 16,
+     "Cross": 8,
+     "Body Jab": 1,
+     "Liver Hook": 9,
+     "Lead Hook": 1
+    },
+    "feints": 8,
+    "plants": 2,
+    "sitTurns": 42,
+    "counters": {
+     "Slip & Cross": 21,
+     "Check Hook": 3,
+     "Pull Counter": 6
+    }
+   },
+   "last": [
+    "gemma4:12b#nomem (Lin \"Ghost\" Hayes) won by KO in round 3.\nWhat decided it: the finish - Slip & Cross lands 4 to the head in round 3; damage from counters that read him: 24 v 0; damage taken off by the guard: 14 v 0; damage to the body: 12 v 0.\ngemma4:12b#nomem (Lin \"Ghost\" Hayes): landed 42 (head 30, body 12) from 5 punches; counters read 6, wasted 2; feints 1 (0 worked); guard took off 14.\ngreedy (Diego \"The Metronome\" Ruiz): landed 26 (head 26, body 0) from 20 punches; counters read 0, wasted 0; feints 0 (0 worked); guard took off 0.\ngemma4:12b#nomem (Lin \"Ghost\" Hayes)'s biggest: Slip & Cross for 4 (round 1)\ngreedy (Diego \"The Metronome\" Ruiz)'s biggest: Lead Hook for 4 (round 1)",
+    "gemma4:12b#nomem (Ray \"Silk\" Okafor) won by KO in round 1.\nWhat decided it: the finish - Cross lands 5 to the head in round 1; damage to the head: 18 v 31; damage from counters that read him: 0 v 8; damage taken off by the guard: 0 v 6.\ngreedy (Diego \"The Metronome\" Ruiz): landed 18 (head 18, body 0) from 10 punches; counters read 0, wasted 0; feints 0 (0 worked); guard took off 0.\ngemma4:12b#nomem (Ray \"Silk\" Okafor): landed 31 (head 31, body 0) from 7 punches; counters read 2, wasted 0; feints 0 (0 worked); guard took off 6.\ngreedy (Diego \"The Metronome\" Ruiz)'s biggest: Lead Hook for 5 (round 1)\ngemma4:12b#nomem (Ray \"Silk\" Okafor)'s biggest: Cross for 5 (round 1)"
+   ],
+   "notes": []
+  }
+ },
+ "gemma4:12b": {
+  "greedy": {
+   "bouts": 6,
+   "w": 4,
+   "d": 0,
+   "l": 2,
+   "habits": {
+    "turns": 74,
+    "byRange": {
+     "mid": {
+      "turns": 28,
+      "in": 1,
+      "out": 0,
+      "punch": 28
+     },
+     "long": {
+      "turns": 8,
+      "in": 2,
+      "out": 0,
+      "punch": 8
+     },
+     "close": {
+      "turns": 38,
+      "in": 0,
+      "out": 19,
+      "punch": 28
+     }
+    },
+    "punches": {
+     "Cross": 21,
+     "Jab": 47,
+     "Lead Hook": 20,
+     "Liver Hook": 3,
+     "Uppercut": 4
+    },
+    "feints": 0,
+    "plants": 0,
+    "sitTurns": 10,
+    "counters": {}
+   },
+   "last": [
+    "greedy (Tomas \"The Truck\" Kowal) won on the judges 29-28 (rounds 2-1).\nWhat decided it: gemma4:12b (Diego \"The Metronome\" Ruiz) wasted 2 counters (wrong guess).\ngemma4:12b (Diego \"The Metronome\" Ruiz): landed 28 (head 28, body 0) from 9 punches; counters read 1, wasted 2; feints 4 (4 worked); guard took off 13.\ngreedy (Tomas \"The Truck\" Kowal): landed 31 (head 29, body 2) from 13 punches; counters read 0, wasted 0; feints 0 (0 worked); guard took off 12.\ngemma4:12b (Diego \"The Metronome\" Ruiz)'s biggest: Lead Hook for 4 (round 1)\ngreedy (Tomas \"The Truck\" Kowal)'s biggest: Uppercut for 6 (round 1)",
+    "greedy (Ray \"Silk\" Okafor) won by KO in round 3.\nWhat decided it: the finish - Lead Hook lands 1 to the head in round 3; damage to the head: 36 v 17.\ngreedy (Ray \"Silk\" Okafor): landed 36 (head 36, body 0) from 18 punches; counters read 0, wasted 0; feints 0 (0 worked); guard took off 0.\ngemma4:12b (\"Iron\" Ike Mbeki): landed 33 (head 17, body 16) from 7 punches; counters read 1, wasted 0; feints 4 (1 worked); guard took off 25.\ngreedy (Ray \"Silk\" Okafor)'s biggest: Lead Hook for 3 (round 1)\ngemma4:12b (\"Iron\" Ike Mbeki)'s biggest: Lead Hook for 5 (round 1)"
+   ],
+   "notes": [
+    "I will anticipate his counters to stop wasting my timing. I will land heavy body shots to break his high guard.",
+    "I will close the distance faster to smother his long jab. I will prioritize heavy body shots to break his guard.",
+    "I will target his ribs early to force his hands down. I will cut the distance faster to smother his long jab.",
+    "I will lead with heavy body shots to break his guard. I will cut the distance faster to force a clinch."
+   ]
+  },
+  "gemma4:12b#nomem": {
+   "bouts": 6,
+   "w": 4,
+   "d": 0,
+   "l": 2,
+   "habits": {
+    "turns": 96,
+    "byRange": {
+     "long": {
+      "turns": 12,
+      "in": 10,
+      "out": 0,
+      "punch": 6
+     },
+     "close": {
+      "turns": 64,
+      "in": 0,
+      "out": 5,
+      "punch": 38
+     },
+     "mid": {
+      "turns": 20,
+      "in": 14,
+      "out": 2,
+      "punch": 17
+     }
+    },
+    "punches": {
+     "Jab": 12,
+     "Liver Hook": 27,
+     "Uppercut": 10,
+     "Cross": 6,
+     "Lead Hook": 12
+    },
+    "feints": 16,
+    "plants": 1,
+    "sitTurns": 35,
+    "counters": {
+     "Pull Counter": 4,
+     "Slip & Cross": 3
+    }
+   },
+   "last": [
+    "gemma4:12b (Sonny \"Snapshot\" Vale) won by KO in round 3.\nWhat decided it: the finish - Pull Counter lands 4 to the head in round 3; damage from counters that read him: 0 v 20; damage to the body: 0 v 11; damage to the head: 24 v 28.\ngemma4:12b#nomem (Ray \"Silk\" Okafor): landed 24 (head 24, body 0) from 13 punches; counters read 0, wasted 1; feints 2 (1 worked); guard took off 3.\ngemma4:12b (Sonny \"Snapshot\" Vale): landed 39 (head 28, body 11) from 5 punches; counters read 5, wasted 1; feints 1 (1 worked); guard took off 7.\ngemma4:12b#nomem (Ray \"Silk\" Okafor)'s biggest: Cross for 5 (round 1)\ngemma4:12b (Sonny \"Snapshot\" Vale)'s biggest: Slip & Cross for 4 (round 1)",
+    "gemma4:12b (Tomas \"The Truck\" Kowal) won on the judges 29-28 (rounds 2-1).\nWhat decided it: damage from counters that read him: 16 v 0; damage to the head: 32 v 18; damage to the body: 22 v 13.\ngemma4:12b (Tomas \"The Truck\" Kowal): landed 54 (head 32, body 22) from 11 punches; counters read 3, wasted 0; feints 1 (0 worked); guard took off 6.\ngemma4:12b#nomem (\"Iron\" Ike Mbeki): landed 31 (head 18, body 13) from 12 punches; counters read 0, wasted 0; feints 3 (1 worked); guard took off 8.\ngemma4:12b (Tomas \"The Truck\" Kowal)'s biggest: Uppercut for 6 (round 1)\ngemma4:12b#nomem (\"Iron\" Ike Mbeki)'s biggest: Uppercut for 6 (round 1)"
+   ],
+   "notes": [
+    "Step out at close range to evade his heavy power. Sharpen counter timing to stop his high head shot volume.",
+    "I will step out at close range to negate his heavy power. I must sharpen my counter timing to stop his high head shot volume.",
+    "Step out at close range to negate his heavy power. Sharpen counter timing to stop his high head shot volume.",
+    "I will step out at close range to avoid his heavy power. I must time my counters better to stop his head shot volume."
+   ]
+  }
+ },
+ "gemma4:12b#nomem": {
+  "greedy": {
+   "bouts": 6,
+   "w": 5,
+   "d": 0,
+   "l": 1,
+   "habits": {
+    "turns": 69,
+    "byRange": {
+     "mid": {
+      "turns": 32,
+      "in": 0,
+      "out": 0,
+      "punch": 32
+     },
+     "close": {
+      "turns": 26,
+      "in": 0,
+      "out": 21,
+      "punch": 22
+     },
+     "long": {
+      "turns": 11,
+      "in": 0,
+      "out": 0,
+      "punch": 11
+     }
+    },
+    "punches": {
+     "Cross": 29,
+     "Jab": 51,
+     "Lead Hook": 22
+    },
+    "feints": 0,
+    "plants": 0,
+    "sitTurns": 4,
+    "counters": {}
+   },
+   "last": [
+    "gemma4:12b#nomem (Lin \"Ghost\" Hayes) won by KO in round 3.\nWhat decided it: the finish - Slip & Cross lands 4 to the head in round 3; damage from counters that read him: 24 v 0; damage taken off by the guard: 14 v 0; damage to the body: 12 v 0.\ngemma4:12b#nomem (Lin \"Ghost\" Hayes): landed 42 (head 30, body 12) from 5 punches; counters read 6, wasted 2; feints 1 (0 worked); guard took off 14.\ngreedy (Diego \"The Metronome\" Ruiz): landed 26 (head 26, body 0) from 20 punches; counters read 0, wasted 0; feints 0 (0 worked); guard took off 0.\ngemma4:12b#nomem (Lin \"Ghost\" Hayes)'s biggest: Slip & Cross for 4 (round 1)\ngreedy (Diego \"The Metronome\" Ruiz)'s biggest: Lead Hook for 4 (round 1)",
+    "gemma4:12b#nomem (Ray \"Silk\" Okafor) won by KO in round 1.\nWhat decided it: the finish - Cross lands 5 to the head in round 1; damage to the head: 18 v 31; damage from counters that read him: 0 v 8; damage taken off by the guard: 0 v 6.\ngreedy (Diego \"The Metronome\" Ruiz): landed 18 (head 18, body 0) from 10 punches; counters read 0, wasted 0; feints 0 (0 worked); guard took off 0.\ngemma4:12b#nomem (Ray \"Silk\" Okafor): landed 31 (head 31, body 0) from 7 punches; counters read 2, wasted 0; feints 0 (0 worked); guard took off 6.\ngreedy (Diego \"The Metronome\" Ruiz)'s biggest: Lead Hook for 5 (round 1)\ngemma4:12b#nomem (Ray \"Silk\" Okafor)'s biggest: Cross for 5 (round 1)"
+   ],
+   "notes": []
+  },
+  "gemma4:12b": {
+   "bouts": 6,
+   "w": 2,
+   "d": 0,
+   "l": 4,
+   "habits": {
+    "turns": 93,
+    "byRange": {
+     "mid": {
+      "turns": 16,
+      "in": 12,
+      "out": 1,
+      "punch": 12
+     },
+     "close": {
+      "turns": 66,
+      "in": 0,
+      "out": 9,
+      "punch": 37
+     },
+     "long": {
+      "turns": 11,
+      "in": 10,
+      "out": 0,
+      "punch": 1
+     }
+    },
+    "punches": {
+     "Liver Hook": 26,
+     "Uppercut": 6,
+     "Lead Hook": 15,
+     "Jab": 3,
+     "Cross": 2
+    },
+    "feints": 11,
+    "plants": 3,
+    "sitTurns": 43,
+    "counters": {
+     "Check Hook": 1,
+     "Slip & Cross": 6,
+     "Pull Counter": 9
+    }
+   },
+   "last": [
+    "gemma4:12b (Sonny \"Snapshot\" Vale) won by KO in round 3.\nWhat decided it: the finish - Pull Counter lands 4 to the head in round 3; damage from counters that read him: 0 v 20; damage to the body: 0 v 11; damage to the head: 24 v 28.\ngemma4:12b#nomem (Ray \"Silk\" Okafor): landed 24 (head 24, body 0) from 13 punches; counters read 0, wasted 1; feints 2 (1 worked); guard took off 3.\ngemma4:12b (Sonny \"Snapshot\" Vale): landed 39 (head 28, body 11) from 5 punches; counters read 5, wasted 1; feints 1 (1 worked); guard took off 7.\ngemma4:12b#nomem (Ray \"Silk\" Okafor)'s biggest: Cross for 5 (round 1)\ngemma4:12b (Sonny \"Snapshot\" Vale)'s biggest: Slip & Cross for 4 (round 1)",
+    "gemma4:12b (Tomas \"The Truck\" Kowal) won on the judges 29-28 (rounds 2-1).\nWhat decided it: damage from counters that read him: 16 v 0; damage to the head: 32 v 18; damage to the body: 22 v 13.\ngemma4:12b (Tomas \"The Truck\" Kowal): landed 54 (head 32, body 22) from 11 punches; counters read 3, wasted 0; feints 1 (0 worked); guard took off 6.\ngemma4:12b#nomem (\"Iron\" Ike Mbeki): landed 31 (head 18, body 13) from 12 punches; counters read 0, wasted 0; feints 3 (1 worked); guard took off 8.\ngemma4:12b (Tomas \"The Truck\" Kowal)'s biggest: Uppercut for 6 (round 1)\ngemma4:12b#nomem (\"Iron\" Ike Mbeki)'s biggest: Uppercut for 6 (round 1)"
+   ],
+   "notes": []
+  }
+ }
+}

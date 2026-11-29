@@ -1,0 +1,77 @@
+greedy (Diego "The Metronome" Ruiz) v gemma4:12b#nomem ("Iron" Ike Mbeki): greedy wins, KO 20-18 [52s]
+
+greedy (Diego "The Metronome" Ruiz) won by KO in round 3.
+What decided it: the finish - Cross lands 4 to the head in round 3; damage to the head: 39 v 22.
+greedy (Diego "The Metronome" Ruiz): landed 39 (head 39, body 0) from 14 punches; counters read 0, wasted 0; feints 0 (0 worked); guard took off 4.
+gemma4:12b#nomem ("Iron" Ike Mbeki): landed 34 (head 22, body 12) from 9 punches; counters read 1, wasted 1; feints 4 (0 worked); guard took off 8.
+greedy (Diego "The Metronome" Ruiz)'s biggest: Lead Hook for 4 (round 1)
+gemma4:12b#nomem ("Iron" Ike Mbeki)'s biggest: Lead Hook for 5 (round 1)
+
+REF  The coin: Diego "The Metronome" Ruiz opens round 1 (after that, the loser of a round opens the next)
+BLUE Jab lands 2 to the head
+BLUE Jab lands 2 to the head
+BLUE quicker (speed 7 v 5): beats him to it with a jab as he steps in
+BLUE The quick jab lands 1 to the head
+RED  Jab lands 2 to the head
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 1
+RED  Pull Counter does not answer a Cross - wasted
+RED  guard takes 1 off the Cross
+BLUE Cross lands 3 to the head
+BLUE Jab lands 2 to the head
+RED  Liver Hook lands 4 to the body
+RED  Feint: nothing there - wasted (-1 stamina)
+BLUE Lead Hook lands 4 to the head
+RED  Lead Hook lands 5 to the head
+RED  hands up: blocks 1
+RED  guard takes 1 off the Cross
+BLUE Cross lands 3 to the head
+RED  Liver Hook lands 4 to the body
+RED  (turn ends: cross: needs 2 action points)
+RED  hands up: blocks 1
+RED  guard takes 1 off the Lead Hook
+BLUE Lead Hook lands 3 to the head
+RED  breathes: +2 stamina
+RED  Feint: nothing there - wasted (-1 stamina)
+RED  hands up: blocks 1
+BLUE hands up: blocks 3
+RED  (turn ends: step 1 4: one tile at a time)
+RED  hands up: blocks 3
+REF  Round 1 to Diego "The Metronome" Ruiz (20-15 landed)
+REF  Round 2: back to the middle - "Iron" Ike Mbeki opens
+BLUE quicker (speed 7 v 5): beats him to it with a jab as he steps in
+BLUE The quick jab lands 1 to the head
+BLUE guard takes 2 off the Jab
+BLUE guard takes 1 off the Cross
+RED  Cross lands 4 to the head
+BLUE Cross lands 4 to the head
+BLUE Jab lands 2 to the head
+RED  Liver Hook lands 4 to the body
+RED  Feint: nothing there - wasted (-1 stamina)
+BLUE Lead Hook lands 4 to the head
+RED  (turn ends: jab: he is at close: needs mid or long)
+RED  hands up: blocks 3
+BLUE hands up: blocks 3
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 1
+RED  Pull Counter reads the Lead Hook: it misses
+RED  Pull Counter lands 5 to the head
+RED  breathes: +2 stamina
+RED  Feint: nothing there - wasted (-1 stamina)
+RED  hands up: blocks 2
+RED  guard takes 2 off the Cross
+BLUE Cross lands 2 to the head
+RED  (turn ends: liver: needs 3 stamina)
+RED  hands up: blocks 3
+RED  guard takes 3 off the Lead Hook
+BLUE Lead Hook lands 1 to the head
+BLUE hands up: blocks 1
+REF  Round 2 to Diego "The Metronome" Ruiz (14-13 landed)
+REF  Round 3: back to the middle - "Iron" Ike Mbeki opens
+BLUE quicker (speed 7 v 5): beats him to it with a jab as he steps in
+BLUE The quick jab lands 1 to the head
+BLUE guard takes 1 off the Jab
+RED  Jab lands 1 to the head
+RED  Cross lands 5 to the head
+BLUE Cross lands 4 to the head
+BLUE Diego "The Metronome" Ruiz wins by KO!

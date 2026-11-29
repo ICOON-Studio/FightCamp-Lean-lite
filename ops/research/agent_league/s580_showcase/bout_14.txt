@@ -1,0 +1,72 @@
+random ("Iron" Ike Mbeki) v greedy (Sonny "Snapshot" Vale): greedy wins, KO 18-20 [0s]
+
+REF  The coin: Sonny "Snapshot" Vale opens round 1 (after that, the loser of a round opens the next)
+RED  Jab lands 1 to the head
+RED  Jab lands 1 to the head
+RED  quicker (speed 8 v 5): beats him to it with a jab as he steps in
+RED  The quick jab lands 1 to the head
+BLUE breathes: +2 stamina
+RED  Cross lands 4 to the head
+RED  Jab lands 2 to the head
+BLUE Feint: nothing there - wasted (-1 stamina)
+BLUE hands up: blocks 2
+BLUE guard takes 2 off the Lead Hook
+RED  Lead Hook lands 2 to the head
+RED  Jab lands 2 to the head
+BLUE hands up: blocks 3
+BLUE guard takes 3 off the Cross
+RED  Cross lands 1 to the head
+RED  Jab lands 2 to the head
+BLUE hands up: blocks 3
+BLUE guard takes 3 off the Lead Hook
+RED  Lead Hook lands 1 to the head
+RED  Jab lands 2 to the head
+BLUE Cross lands 5 to the head
+BLUE hands up: blocks 1
+BLUE guard takes 1 off the Jab
+RED  Jab lands 1 to the head
+RED  Jab lands 2 to the head
+BLUE Liver Hook lands 4 to the body
+REF  Round 1 to Sonny "Snapshot" Vale (9-22 landed)
+REF  Round 2: back to the middle - "Iron" Ike Mbeki opens
+BLUE hands up: blocks 3
+BLUE guard takes 1 off the Jab
+BLUE guard takes 1 off the Jab
+BLUE hands up: blocks 2
+BLUE guard takes 2 off the Jab
+BLUE hands up: blocks 3
+BLUE guard takes 3 off the Cross
+RED  Cross lands 2 to the head
+RED  Jab lands 3 to the head
+BLUE Jab lands 2 to the head
+BLUE hands up: blocks 2
+BLUE guard takes 2 off the Jab
+RED  Jab lands 1 to the head
+RED  hands up: blocks 2
+BLUE (hidden) sets Pull Counter
+BLUE hands up: blocks 1
+BLUE Pull Counter does not answer a Jab - wasted
+BLUE guard takes 1 off the Jab
+RED  Jab lands 2 to the head
+RED  hands up: blocks 2
+BLUE hands up: blocks 3
+BLUE guard takes 3 off the Jab
+RED  hands up: blocks 2
+REF  Round 2 to Sonny "Snapshot" Vale (2-8 landed)
+REF  Round 3: back to the middle - "Iron" Ike Mbeki opens
+BLUE (hidden) sets Pull Counter
+RED  quicker (speed 8 v 5): beats him to it with a jab as he steps in
+RED  The quick jab lands 1 to the head
+BLUE hands up: blocks 1
+BLUE Pull Counter reads the Lead Hook: it misses
+BLUE Pull Counter lands 5 to the head
+BLUE hands up: blocks 2
+BLUE guard takes 1 off the Jab
+BLUE guard takes 1 off the Jab
+BLUE breathes: +2 stamina
+RED  Jab lands 1 to the head
+BLUE hands up: blocks 2
+BLUE guard takes 2 off the Jab
+RED  Jab lands 1 to the head
+RED  Jab lands 3 to the head
+RED  Sonny "Snapshot" Vale wins by KO!

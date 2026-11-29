@@ -1,0 +1,8 @@
+1 OPTIONS  PASS  85% of 6245 turns had 2+ different plans (cards or the way he moves) within half a point of the best
+2 MEMORY   PASS  gemma4:12b v gemma4:12b#nomem: gemma4:12b 67%, gemma4:12b#nomem 33%
+3 HIDDEN   PASS  a player reading his shown turn wins 64% of 60 bouts v the thinking opponent
+4 SKILL    FAIL  fair beats fair1 58%, fair1 beats greedy 67%, greedy beats random 100%
+5 CLEAR    FAIL  gemma4:12b 1.8 refused a bout, gemma4:12b#nomem 2.3 refused a bout
+6 WHY      PASS  18 of 18 bout files say what decided it
+7 VARIETY  PASS  truck 59, iron 56, snapshot 51, metronome 48, silk 43, ghost 43
+GRID_SCORECARD 5 pass, 2 fail, 0 not measured (n=6, seed 18)

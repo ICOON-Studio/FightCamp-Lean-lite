@@ -1,0 +1,57 @@
+greedy (Lin "Ghost" Hayes) v gemma4:12b (Ray "Silk" Okafor): gemma4:12b wins, KO 9-10 [52s]
+
+gemma4:12b (Ray "Silk" Okafor) won by KO in round 2.
+What decided it: the finish - Cross lands 4 to the head in round 2; damage to the head: 12 v 31; damage taken off by the guard: 1 v 14; damage from counters that read him: 0 v 12.
+greedy (Lin "Ghost" Hayes): landed 13 (head 12, body 1) from 14 punches; counters read 0, wasted 0; feints 0 (0 worked); guard took off 1.
+gemma4:12b (Ray "Silk" Okafor): landed 31 (head 31, body 0) from 4 punches; counters read 3, wasted 0; feints 0 (0 worked); guard took off 14.
+greedy (Lin "Ghost" Hayes)'s biggest: Lead Hook for 4 (round 1)
+gemma4:12b (Ray "Silk" Okafor)'s biggest: Lead Hook for 5 (round 1)
+
+REF  The coin: Ray "Silk" Okafor opens round 1 (after that, the loser of a round opens the next)
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 1
+RED  Slip & Cross reads the Cross: it misses
+RED  Slip & Cross lands 4 to the head
+RED  guard takes 1 off the Jab
+BLUE Jab lands 1 to the head
+RED  (turn ends: cross: he is at close: needs mid)
+RED  hands up: blocks 3
+RED  guard takes 3 off the Lead Hook
+BLUE Lead Hook lands 1 to the head
+RED  (turn ends: bjab: he is at close: needs mid)
+RED  hands up: blocks 2
+RED  guard takes 2 off the Liver Hook
+BLUE Liver Hook lands 1 to the body
+RED  Lead Hook lands 5 to the head
+BLUE Lead Hook lands 4 to the head
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 2
+RED  Slip & Cross reads the Cross: it misses
+RED  Slip & Cross lands 4 to the head
+RED  guard takes 2 off the Jab
+RED  Lead Hook lands 5 to the head
+RED  hands up: blocks 2
+RED  guard takes 2 off the Lead Hook
+BLUE Lead Hook lands 2 to the head
+BLUE Jab lands 2 to the head
+REF  Round 1 to Ray "Silk" Okafor (11-18 landed)
+REF  Round 2: back to the middle - Lin "Ghost" Hayes opens
+BLUE hands up: blocks 3
+RED  (turn ends: step 3 4: one tile at a time)
+RED  hands up: blocks 3
+RED  guard takes 1 off the Jab
+RED  guard takes 1 off the Jab
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 1
+RED  Slip & Cross reads the Cross: it misses
+RED  Slip & Cross lands 4 to the head
+RED  guard takes 1 off the Jab
+BLUE Jab lands 1 to the head
+RED  Lead Hook lands 5 to the head
+RED  hands up: blocks 1
+RED  guard takes 1 off the Jab
+BLUE Jab lands 1 to the head
+BLUE hands up: blocks 1
+BLUE guard takes 1 off the Cross
+RED  Cross lands 4 to the head
+RED  Ray "Silk" Okafor wins by KO!

@@ -1,3 +1,36 @@
+## METHOD (S580, measured): BALANCE ON THE FIXED BOTS WITH THE SWEEP. The old fair-v-fair bot played ONE bout per pairing (no chance), the thinking opponent played ONE card a turn (since v0.579.11), and its look-ahead pictured the player as the plain bot - all fixed; every S579 balance number is void. Balance = `node proto/twohands/tools/grid_sweep.mjs n=20 seed=<new> jobs=6 [auto=1] [cand=...]` (paired dice, all cores), then the top candidate on 2 fresh seeds. The scorecard (`tools/grid_scorecard.mjs`) checks the owner's 7 points.
+## METHOD (S578, owner): THE FIGHT IS THE GRID WITH ACTION POINTS. His step is HIDDEN since S580 (Q-356: "if you think we should hide it do it").
+
+# S581 handover (written 2026-11-29, S580 - Opus 5.5)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S580_DIGEST.md`.
+
+## S581: DO THESE FIRST
+1. Ask him how grid.html v0.580.13 plays (board button "The fight (grid)"): hidden step, the coin, Condition icons (legs, tired),
+   Walk him back / Spin out at Close, Hand & foot speed. His playtest rule: balance, fun, clarity + bugs with a fix, 1-10, ideas.
+   His "I can move forever without pressing end turn" (S580) was NOT reproduced (every fighter stops at 3-4 steps) - ask
+   which fighter / version if it comes back.
+2. Close range next (his questions S580): the CLINCH (the smothered man ties up, the referee breaks to Mid) and TAKE THE
+   ANGLE (a step around him at Close gives a free shot), each as a TUNE switch through grid_sweep on 2 seeds.
+3. ROCKED again with chin deciding it (every S580 version favoured Truck's power: no counters -> counters 34-42; dazed ->
+   Truck 63). The league agrees: "a thin-chinned fighter who gets caught is simply finished" (Opus).
+4. League balance notes (ops/research/agent_league/s580_grid_league/LEAGUE_REPORT.md): jab volume from Long v short reach;
+   the house bot feints before it attacks, so set counters rarely pay against it.
+5. His deck idea: kickboxing as the second discipline deck (DISCIPLINES in grid_rules.mjs), boxer v kickboxer in the sweep.
+6. League 2 when he asks: servers - page `python proto/cardgame/serve.py 8797 twohands`, league
+   `node proto/twohands/site/grid_match_server.mjs` (8798; data in site/data/grid, ignored); seats: Claude Code windows
+   (`claude --model ... "read ops/research/LEAGUE_GRID_BRIEF.md ..."`), `tools/grid_llm_client.mjs` for Ollama, Ziva's chat
+   (start her editor: `ops/Tools/godot_hidden.ps1 -e --path E:/FightCamp/wt/ZIVA_LEAN`, then 127.0.0.1:7012 in the pane,
+   send "Go." after she reads). Gemma 12B is too weak to be a useful opponent.
+7. His click: suspend the old Render site (still open).
+
+## Rules learned in S580 (also in memory)
+- A bot balance number is only as good as the bot's variety: check repeats differ (per-pair W/D/L, blue v red) before trusting it.
+- Threshold rules make many +-1 attribute changes no-ops (the sweep shows identical rows) - only thresholds move numbers.
+- `git add` of an ignored path aborts the whole add: never list a .log in agent_league.
+- Starting a background job with `&` gives no notification: use run_in_background or a waiter.
+- Close Gemma when done (`keep_alive 0`): it holds ~16 GB.
+
 ## METHOD (S578, owner): THE FIGHT IS THE GRID WITH ACTION POINTS - owner picked "Grid, action points" (Q-S294-354). View: ISOMETRIC with camera rotation (built S579, Q / E). Balance on the bots first (S579: tools/grid_fair.mjs with grid_bots.mjs - the 2-turn fair bot is the instrument; grid_sim's old bots are too weak to balance on), then seats, then two fresh critics at 8+.
 ## METHOD (S579, measured): A COMMITTED OPPONENT LOSES A 1 v 1 DUEL - he picks his next turn before you move and must do it: a 2-turn player wins 100% with it shown, 88% with it HIDDEN; simple fixed lines beat the thinking opponent 81-99%. Showing less is not the fix on its own. Settle with the owner (Q-355 + the three options in S579_DIGEST 'What this means') before more grid rules; no new rule layer on the intent until then.
 

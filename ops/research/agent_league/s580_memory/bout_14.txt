@@ -1,0 +1,93 @@
+gemma4:12b#nomem ("Iron" Ike Mbeki) v gemma4:12b (Tomas "The Truck" Kowal): gemma4:12b wins, the judges 28-29 [159s]
+
+gemma4:12b (Tomas "The Truck" Kowal) won on the judges 29-28 (rounds 2-1).
+What decided it: nothing stood out - it was close all the way.
+gemma4:12b#nomem ("Iron" Ike Mbeki): landed 39 (head 27, body 12) from 11 punches; counters read 0, wasted 0; feints 3 (3 worked); guard took off 7.
+gemma4:12b (Tomas "The Truck" Kowal): landed 42 (head 29, body 13) from 10 punches; counters read 0, wasted 0; feints 4 (1 worked); guard took off 10.
+gemma4:12b#nomem ("Iron" Ike Mbeki)'s biggest: Uppercut for 6 (round 1)
+gemma4:12b (Tomas "The Truck" Kowal)'s biggest: Uppercut for 6 (round 1)
+
+REF  The coin: Tomas "The Truck" Kowal opens round 1 (after that, the loser of a round opens the next)
+RED  Feint: nothing there - wasted (-1 stamina)
+RED  hands up: blocks 2
+RED  guard takes 2 off the Liver Hook
+BLUE Liver Hook lands 2 to the body
+BLUE hands up: blocks 1
+BLUE guard takes 1 off the Uppercut
+RED  Uppercut lands 5 to the head
+BLUE Lead Hook lands 5 to the head
+RED  Liver Hook lands 4 to the body
+BLUE Uppercut lands 6 to the head
+RED  Lead Hook lands 5 to the head
+BLUE Lead Hook lands 5 to the head
+BLUE (turn ends: pullc: needs 2 action points)
+RED  Liver Hook lands 4 to the body
+BLUE Liver Hook lands 4 to the body
+BLUE (turn ends: pullc: needs 2 action points)
+RED  Uppercut lands 6 to the head
+BLUE Lead Hook lands 5 to the head
+REF  Round 1 to "Iron" Ike Mbeki (27-24 landed)
+REF  Round 2: back to the middle - Tomas "The Truck" Kowal opens
+RED  Feint: nothing there - wasted (-1 stamina)
+RED  hands up: blocks 2
+RED  guard takes 2 off the Liver Hook
+BLUE Liver Hook lands 2 to the body
+BLUE hands up: blocks 1
+BLUE guard takes 1 off the Lead Hook
+RED  Lead Hook lands 4 to the head
+BLUE (hidden) sets Pull Counter
+BLUE hands up: blocks 1
+RED  breathes: +2 stamina
+RED  plants his feet: +1 action point a turn for punches until he steps
+RED  hands up: blocks 1
+BLUE Feint: his hands come down - he now blocks 0; +1 action point next turn
+BLUE hands up: blocks 1
+RED  moves his feet: no longer planted
+BLUE guard takes 1 off the Liver Hook
+RED  Liver Hook lands 3 to the body
+BLUE breathes: +2 stamina
+BLUE (hidden) sets Pull Counter
+BLUE hands up: blocks 1
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 1
+BLUE Feint: it breaks his Pull Counter - you take the Lead
+BLUE hands up: blocks 1
+RED  Feint: his hands come down - he now blocks 0; +1 action point next turn
+RED  hands up: blocks 1
+BLUE (turn ends: step 6 5: he is there)
+BLUE hands up: blocks 4
+REF  Round 2 to Tomas "The Truck" Kowal (2-7 landed)
+REF  Round 3: back to the middle - "Iron" Ike Mbeki opens
+RED  guard takes 1 off the Jab
+BLUE Jab lands 1 to the head
+BLUE hands up: blocks 2
+BLUE guard takes 2 off the Liver Hook
+RED  Liver Hook lands 2 to the body
+RED  Feint: nothing there - wasted (-1 stamina)
+RED  hands up: blocks 1
+RED  guard takes 1 off the Uppercut
+BLUE Uppercut lands 5 to the head
+RED  breathes: +2 stamina
+RED  hands up: blocks 1
+RED  guard takes 1 off the Liver Hook
+BLUE Liver Hook lands 3 to the body
+RED  Lead Hook lands 5 to the head
+RED  (turn ends: pullc: needs 2 action points)
+RED  hands up: blocks 1
+BLUE breathes: +2 stamina
+BLUE Feint: his hands come down - he now blocks 0; +1 action point next turn
+RED  (turn ends: jab: he is at close: needs mid or long)
+RED  hands up: blocks 3
+RED  guard takes 3 off the Liver Hook
+BLUE Liver Hook lands 1 to the body
+BLUE (turn ends: pullc: needs 2 action points)
+BLUE hands up: blocks 1
+RED  breathes: +2 stamina
+RED  (turn ends: liver: needs 2 action points)
+RED  hands up: blocks 1
+BLUE (turn ends: lhook: needs 3 stamina)
+BLUE hands up: blocks 2
+BLUE guard takes 2 off the Uppercut
+RED  Uppercut lands 4 to the head
+REF  Round 3 to Tomas "The Truck" Kowal (10-11 landed)
+REF  Tomas "The Truck" Kowal wins on the judges 29-28

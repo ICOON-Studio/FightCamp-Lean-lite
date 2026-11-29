@@ -1,0 +1,60 @@
+greedy ("Iron" Ike Mbeki) v random (Tomas "The Truck" Kowal): greedy wins, KO 20-18 [0s]
+
+REF  The coin: "Iron" Ike Mbeki opens round 1 (after that, the loser of a round opens the next)
+BLUE Jab lands 1 to the head
+BLUE Jab lands 1 to the head
+RED  Cross lands 5 to the head
+BLUE Cross lands 5 to the head
+BLUE Jab lands 2 to the head
+RED  Liver Hook lands 4 to the body
+BLUE Uppercut lands 6 to the head
+BLUE hands up: blocks 1
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 1
+RED  Pull Counter reads the Lead Hook: it misses
+RED  Pull Counter lands 6 to the head
+BLUE hands up: blocks 1
+RED  hands up: blocks 4
+RED  guard takes 4 off the Liver Hook
+BLUE hands up: blocks 1
+RED  hands up: blocks 3
+RED  guard takes 3 off the Uppercut
+BLUE Uppercut lands 3 to the head
+BLUE hands up: blocks 1
+RED  breathes: +2 stamina
+RED  Feint: his hands come down - he now blocks 0; +1 action point next turn
+REF  Round 1 to "Iron" Ike Mbeki (18-15 landed)
+REF  Round 2: back to the middle - Tomas "The Truck" Kowal opens
+RED  hands up: blocks 4
+RED  guard takes 1 off the Jab
+RED  guard takes 1 off the Jab
+RED  breathes: +2 stamina
+RED  hands up: blocks 1
+RED  guard takes 1 off the Cross
+BLUE Cross lands 4 to the head
+BLUE Jab lands 2 to the head
+RED  hands up: blocks 2
+RED  guard takes 2 off the Jab
+BLUE Jab lands 1 to the head
+BLUE hands up: blocks 2
+BLUE guard takes 2 off the Jab
+RED  hands up: blocks 1
+RED  guard takes 1 off the Jab
+BLUE Jab lands 2 to the head
+BLUE hands up: blocks 2
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 1
+RED  Pull Counter does not answer a Jab - wasted
+RED  guard takes 1 off the Jab
+BLUE Jab lands 2 to the head
+BLUE hands up: blocks 2
+RED  breathes: +2 stamina
+BLUE Jab lands 3 to the head
+BLUE hands up: blocks 2
+REF  Round 2 to "Iron" Ike Mbeki (14-0 landed)
+REF  Round 3: back to the middle - Tomas "The Truck" Kowal opens
+BLUE guard takes 1 off the Jab
+BLUE guard takes 1 off the Liver Hook
+RED  Liver Hook lands 3 to the body
+BLUE Cross lands 5 to the head
+BLUE "Iron" Ike Mbeki wins by KO!

@@ -1,0 +1,7 @@
+GRID_FAIR opp=fair info=none lie=0 600 bouts, endings KO 22%, the judges 78%; the free player (reads intents) wins 49%; blue wins 55%, the man who opens round 1 wins 62%; noise 0.4
+  iron        63%  OUT  (as the player 63%, press)
+  truck       50%  ok   (as the player 51%, press)
+  silk        49%  ok   (as the player 46%, out)
+  ghost       48%  ok   (as the player 48%, counter)
+  metronome   45%  ok   (as the player 43%, out)
+  snapshot    45%  ok   (as the player 44%, counter)

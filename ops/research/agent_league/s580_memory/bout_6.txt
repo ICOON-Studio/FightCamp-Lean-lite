@@ -1,0 +1,92 @@
+gemma4:12b (Diego "The Metronome" Ruiz) v greedy (Tomas "The Truck" Kowal): greedy wins, the judges 28-29 [86s]
+
+greedy (Tomas "The Truck" Kowal) won on the judges 29-28 (rounds 2-1).
+What decided it: gemma4:12b (Diego "The Metronome" Ruiz) wasted 2 counters (wrong guess).
+gemma4:12b (Diego "The Metronome" Ruiz): landed 28 (head 28, body 0) from 9 punches; counters read 1, wasted 2; feints 4 (4 worked); guard took off 13.
+greedy (Tomas "The Truck" Kowal): landed 31 (head 29, body 2) from 13 punches; counters read 0, wasted 0; feints 0 (0 worked); guard took off 12.
+gemma4:12b (Diego "The Metronome" Ruiz)'s biggest: Lead Hook for 4 (round 1)
+greedy (Tomas "The Truck" Kowal)'s biggest: Uppercut for 6 (round 1)
+
+REF  The coin: Tomas "The Truck" Kowal opens round 1 (after that, the loser of a round opens the next)
+RED  Jab lands 1 to the head
+RED  Jab lands 1 to the head
+BLUE Lead Hook lands 4 to the head
+RED  Uppercut lands 6 to the head
+RED  hands up: blocks 1
+BLUE Feint: his hands come down - he now blocks 0; +1 action point next turn
+BLUE hands up: blocks 2
+BLUE guard takes 2 off the Lead Hook
+RED  Lead Hook lands 3 to the head
+RED  hands up: blocks 1
+RED  guard takes 1 off the Lead Hook
+BLUE Lead Hook lands 3 to the head
+BLUE hands up: blocks 2
+BLUE guard takes 2 off the Liver Hook
+RED  Liver Hook lands 2 to the body
+RED  hands up: blocks 1
+BLUE (hidden) sets Check Hook
+BLUE hands up: blocks 2
+BLUE Check Hook does not answer a Uppercut - wasted
+BLUE guard takes 2 off the Uppercut
+RED  Uppercut lands 4 to the head
+RED  hands up: blocks 1
+RED  guard takes 1 off the Lead Hook
+BLUE Lead Hook lands 3 to the head
+BLUE hands up: blocks 1
+RED  hands up: blocks 3
+BLUE Feint: his hands come down - he now blocks 2; +1 action point next turn
+BLUE hands up: blocks 2
+REF  Round 1 to Tomas "The Truck" Kowal (10-17 landed)
+REF  Round 2: back to the middle - Diego "The Metronome" Ruiz opens
+BLUE hands up: blocks 4
+BLUE guard takes 1 off the Jab
+BLUE guard takes 1 off the Jab
+BLUE Lead Hook lands 4 to the head
+RED  Uppercut lands 6 to the head
+RED  hands up: blocks 1
+BLUE (hidden) sets Check Hook
+BLUE hands up: blocks 2
+BLUE Check Hook does not answer a Lead Hook - wasted
+BLUE guard takes 2 off the Lead Hook
+RED  Lead Hook lands 3 to the head
+RED  hands up: blocks 1
+RED  guard takes 1 off the Lead Hook
+BLUE Lead Hook lands 3 to the head
+BLUE hands up: blocks 1
+RED  hands up: blocks 3
+BLUE Feint: his hands come down - he now blocks 2; +1 action point next turn
+BLUE hands up: blocks 2
+RED  hands up: blocks 3
+RED  guard takes 3 off the Lead Hook
+BLUE Lead Hook lands 1 to the head
+BLUE hands up: blocks 2
+RED  hands up: blocks 3
+REF  Round 2 to Tomas "The Truck" Kowal (8-9 landed)
+REF  Round 3: back to the middle - Diego "The Metronome" Ruiz opens
+BLUE (hidden) sets Slip & Cross
+BLUE hands up: blocks 1
+BLUE Slip & Cross reads the Cross: it misses
+BLUE Slip & Cross lands 4 to the head
+BLUE guard takes 1 off the Jab
+RED  Jab lands 1 to the head
+BLUE Lead Hook lands 4 to the head
+BLUE hands up: blocks 2
+BLUE guard takes 2 off the Uppercut
+RED  Uppercut lands 4 to the head
+RED  hands up: blocks 1
+BLUE Feint: his hands come down - he now blocks 0; +1 action point next turn
+BLUE hands up: blocks 2
+RED  hands up: blocks 3
+RED  guard takes 3 off the Lead Hook
+BLUE Lead Hook lands 1 to the head
+BLUE hands up: blocks 2
+RED  hands up: blocks 3
+BLUE (hidden) sets Check Hook
+BLUE hands up: blocks 2
+RED  hands up: blocks 3
+RED  guard takes 3 off the Lead Hook
+BLUE Lead Hook lands 1 to the head
+BLUE hands up: blocks 1
+RED  hands up: blocks 3
+REF  Round 3 to Diego "The Metronome" Ruiz (10-5 landed)
+REF  Tomas "The Truck" Kowal wins on the judges 29-28

@@ -1,0 +1,95 @@
+gemma4:12b#nomem (Tomas "The Truck" Kowal) v gemma4:12b (Lin "Ghost" Hayes): gemma4:12b wins, the judges 28-29 [169s]
+
+gemma4:12b (Lin "Ghost" Hayes) won on the judges 29-28 (rounds 2-1).
+What decided it: damage from counters that read him: 5 v 13; damage taken off by the guard: 2 v 9.
+gemma4:12b#nomem (Tomas "The Truck" Kowal): landed 30 (head 19, body 11) from 11 punches; counters read 1, wasted 0; feints 5 (3 worked); guard took off 2.
+gemma4:12b (Lin "Ghost" Hayes): landed 32 (head 22, body 10) from 7 punches; counters read 3, wasted 2; feints 0 (0 worked); guard took off 9.
+gemma4:12b#nomem (Tomas "The Truck" Kowal)'s biggest: Uppercut for 5 (round 1)
+gemma4:12b (Lin "Ghost" Hayes)'s biggest: Pull Counter for 5 (round 1)
+
+REF  The coin: Lin "Ghost" Hayes opens round 1 (after that, the loser of a round opens the next)
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 2
+RED  Slip & Cross does not answer a Liver Hook - wasted
+RED  guard takes 2 off the Liver Hook
+BLUE Liver Hook lands 2 to the body
+BLUE hands up: blocks 1
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 2
+RED  Pull Counter reads the Lead Hook: it misses
+RED  Pull Counter lands 5 to the head
+BLUE hands up: blocks 1
+BLUE guard takes 1 off the Liver Hook
+RED  Liver Hook lands 2 to the body
+RED  hands up: blocks 1
+RED  guard takes 1 off the Uppercut
+BLUE Uppercut lands 5 to the head
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 2
+RED  Pull Counter reads the Lead Hook: it misses
+RED  Pull Counter lands 4 to the head
+RED  Liver Hook lands 3 to the body
+RED  hands up: blocks 1
+RED  guard takes 1 off the Liver Hook
+BLUE Liver Hook lands 3 to the body
+RED  Lead Hook lands 5 to the head
+BLUE Lead Hook lands 5 to the head
+REF  Round 1 to Lin "Ghost" Hayes (15-19 landed)
+REF  Round 2: back to the middle - Tomas "The Truck" Kowal opens
+BLUE hands up: blocks 3
+RED  (hidden) sets Slip & Cross
+RED  hands up: blocks 2
+RED  Slip & Cross does not answer a Liver Hook - wasted
+RED  guard takes 2 off the Liver Hook
+BLUE Liver Hook lands 2 to the body
+BLUE hands up: blocks 1
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 2
+RED  Pull Counter reads the Uppercut: it misses
+RED  Pull Counter lands 4 to the head
+RED  Liver Hook lands 3 to the body
+RED  hands up: blocks 1
+BLUE breathes: +2 stamina
+BLUE Feint: his hands come down - he now blocks 0; +1 action point next turn
+RED  Lead Hook lands 4 to the head
+BLUE Liver Hook lands 4 to the body
+BLUE hands up: blocks 1
+RED  breathes: +2 stamina
+RED  hands up: blocks 1
+BLUE Feint: his hands come down - he now blocks 0; +1 action point next turn
+BLUE hands up: blocks 1
+RED  (turn ends: step 5 4: one tile at a time)
+RED  hands up: blocks 3
+REF  Round 2 to Lin "Ghost" Hayes (6-11 landed)
+REF  Round 3: back to the middle - Tomas "The Truck" Kowal opens
+RED  guard takes 2 off the Jab
+RED  guard takes 1 off the Cross
+BLUE Cross lands 4 to the head
+BLUE hands up: blocks 1
+BLUE guard takes 1 off the Liver Hook
+RED  Liver Hook lands 2 to the body
+BLUE breathes: +2 stamina
+BLUE Feint: nothing there - wasted (-1 stamina)
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 2
+BLUE plants his feet: +1 action point a turn for punches until he steps
+BLUE (hidden) sets Pull Counter
+BLUE hands up: blocks 2
+BLUE Pull Counter reads the Liver Hook: it misses
+BLUE Pull Counter lands 5 to the head
+BLUE moves his feet: no longer planted
+BLUE breathes: +2 stamina
+BLUE Feint: nothing there - wasted (-1 stamina)
+BLUE hands up: blocks 1
+RED  (hidden) sets Pull Counter
+RED  hands up: blocks 2
+BLUE (hidden) sets Pull Counter
+BLUE hands up: blocks 2
+RED  breathes: +2 stamina
+RED  hands up: blocks 1
+BLUE Feint: his hands come down - he now blocks 0; +1 action point next turn
+BLUE hands up: blocks 1
+RED  (turn ends: step 2 5: he is there)
+RED  hands up: blocks 3
+REF  Round 3 to Tomas "The Truck" Kowal (9-2 landed)
+REF  Lin "Ghost" Hayes wins on the judges 29-28
