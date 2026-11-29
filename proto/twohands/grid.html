@@ -54,6 +54,8 @@ button:hover{border-color:var(--gold)}button.on{border-color:var(--gold);color:v
 #acts .ab.mv svg{color:#7ee2a0}#acts .ab.df svg{color:#6aa8ff}#acts .ab.at svg{color:#ff8a8d}
 #menuh{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--dim);writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;padding:0 2px}
 .mvcard{width:250px;background:var(--panel);border:1px solid #3f8a5a;border-radius:9px;padding:10px;font-size:12.5px;color:var(--dim)}.mvcard b{color:#7ee2a0}
+.pv { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 22px system-ui; color: #ffd166; text-shadow: 0 0 4px #000, 0 0 2px #000; pointer-events: none; z-index: 3; }
+#board > .t { position: relative; }
 </style></head><body>
 <div id="top"><h1>PUNCHER'S CHANCE</h1><span>grid test</span><span id="rnd"></span><span id="score"></span><span class="sp"></span>
 <label>You <select id="selA"></select></label><label>Him <select id="selB"></select></label><button id="newb">New bout</button>
@@ -63,6 +65,7 @@ button:hover{border-color:var(--gold)}button.on{border-color:var(--gold);color:v
 <div id="hand"></div><div id="tip"></div><div id="over"><div><div id="ovt"></div><br><button id="again">New bout</button></div></div>
 <script src="version.js"></script>
 <script type="module">
+import { tileText, punchFrom } from './grid_preview.mjs';
 import { useKick, newGame, act, why, botAction, CARDS, POOL, deck, dist, RANGE, stepCost, apOf, STYLE_N, PERK, N, intentTiles, intentText, intentSpot, speedText, bodyText, conditionTags, HOOK, TUNE } from './grid_rules.mjs';
 import { smartIntent, fairCards } from './grid_bots.mjs';
 if (new URLSearchParams(location.search).get('cond') === '1') TUNE.condition = 1;
@@ -121,7 +124,7 @@ function pickMode() { const mark = `${G.round}.${G.half}`; if (G.turn === 0 && !
 function draw() { fit(); pickMode(); const A = G.f[0], B = G.f[1], b = $('board'), IT = G.turn === 0 && B.intent ? shownTiles() : [], hot = (x, y) => IT.some((p) => p.x === x && p.y === y), SP = B.intent && !TUNE.freeStep ? intentSpot(G, 1) : null; b.className = (iso ? 'iso' : '') + (animView ? ' anim' : ''); b.style.setProperty('--rz', `${-45 + 90 * rot}deg`); b.style.setProperty('--rzi', `${45 - 90 * rot}deg`); b.innerHTML = '';
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const t = document.createElement('div'), d = dist({ x, y }, B); t.className = 't';   /* S579 owner: "what the tiles have different colour" - the faint range shading (close / mid from him) is gone: the floor shows only his punch (red) and his step (outline) */ /* S579 owner: "there is no need to colour the ground for the punches" - no red tiles; the step tooltip still says if his punch reaches */ if (SP && G.turn === 0 && SP.x === x && SP.y === y && (SP.x !== B.x || SP.y !== B.y)) { t.style.outline = '3px solid #e5484d'; t.style.outlineOffset = '-3px'; t.style.zIndex = 1; }   /* outline: the green step highlight (box-shadow) hid the ring */
     const st = { kind: 'step', x, y }; if (mode === 'move' && !busy && G.turn === 0 && !G.over && !why(G, st)) { t.classList.add('go'); const c = stepCost(G, 0, x, y); if (!c) t.classList.add('free');
-      t.onmouseenter = () => showTip(`Step here: ${c ? '1 action point' : 'free'} - he would be at ${RANGE(dist({ x, y }, B))}. ${hot(x, y) ? `His shown punch lands here: ${shownText(B.intent)}.` : 'His shown punch does not reach here.'}`); t.onmouseleave = () => showTip(''); t.onclick = () => { showTip(''); doAct(st); }; }
+      t.onmouseenter = () => showTip(`Step here: ${c ? '1 action point' : 'free'} - he would be at ${RANGE(dist({ x, y }, B))}. ${hot(x, y) ? `His shown punch lands here: ${shownText(B.intent)}.` : 'His shown punch does not reach here.'}\n\nYOUR PUNCHES FROM HERE (after the step):\n${tileText(G, 0, { x, y })}`); t.onmouseleave = () => showTip(''); t.onclick = () => { showTip(''); doAct(st); }; }
     b.appendChild(t); }
   for (const k of [0, 1]) { const f = G.f[k], o = G.f[1 - k], tok = document.createElement('div'); tok.className = 'tok'; tok.id = 'tok' + k;
     tok.style.left = 14 + f.x * (TS + 3) + 'px'; tok.style.top = 14 + f.y * (TS + 3) + 'px'; tok.style.width = tok.style.height = TS + 'px'; const ang = (Math.atan2(o.y - f.y, o.x - f.x) * 180) / Math.PI + 90, col = k ? '#e5484d' : '#3b82f6';
@@ -144,7 +147,7 @@ Now: ${lw}` : '')); pl.onmouseleave = () => showTip('');
     el.className = `card ${c.type}${w ? ' no' : ''}`; const kind = { A: 'ATTACK', C: 'COUNTER', F: 'FEINT', D: c.n === 'Guard' ? 'END TURN' : 'RECOVER' }[c.type];
     el.innerHTML = `<div class="k">${kind}</div><div class="nm">${c.n}</div><div class="nums">${c.type === 'D' && id === 'guard' ? `guard ${A.ap}` : `${apOf(A, id)} AP - ${c.st} stamina`}${c.dmg ? `<br>${c.dmg} damage` : ''}${c.cd ? `<br>cooldown ${c.cd} turn${c.cd > 1 ? 's' : ''}` : ''}${c.short ? `<br><span style="color:var(--txt)">${c.short}</span>` : ''}</div>`
       + (c.reach ? `<div class="rg">${[1, 2, 3].map((r) => `<span class="${c.reach.includes(r) ? 'y' : ''}">${['C', 'M', 'L'][r - 1]}</span>`).join('')}</div>` : '') + (A.cool[id] ? `<div class="cd">back in ${A.cool[id] - 1 || 1}</div>` : '');
-    el.onmouseenter = () => showTip(c.t + (w ? `\n\nNow: ${w}` : '')); el.onmouseleave = () => showTip(''); el.onclick = () => { if (!w) { showTip(''); doAct({ kind: 'card', card: id }); } }; h.appendChild(el); }
+    el.onmouseenter = () => { showTip(c.t + (w ? `\n\nNow: ${w}` : '') + (c.type === 'A' && G.turn === 0 ? '\n\nThe numbers on the ring: what this punch would get through from each tile you can stand on (step there first).' : '')); if (c.type === 'A' && G.turn === 0 && !busy) badges(id); }; el.onmouseleave = () => { showTip(''); badges(null); }; el.onclick = () => { if (!w) { showTip(''); doAct({ kind: 'card', card: id }); } }; h.appendChild(el); }
   const e = document.createElement('button'); e.id = 'endb'; e.textContent = `End turn${G.turn === 0 ? ` (guard ${A.ap})` : ''}`; e.disabled = busy || G.turn !== 0 || G.over; e.onclick = () => doAct({ kind: 'end' });
   e.onmouseenter = () => showTip('Every action point you did not use blocks 1 of his damage until your next turn.'); e.onmouseleave = () => showTip(''); h.appendChild(e);
   const hp = document.createElement('div'); hp.id = 'help'; hp.style.width = '230px'; hp.innerHTML = `He is at <b>${RANGE(d) === 'far' ? 'out of reach' : RANGE(d).toUpperCase()}</b> (${d} tiles).<br>Pick MOVE, DEFEND or ATTACK under the ring, then a card here. Leftover action points = guard.`; h.appendChild(hp);
@@ -153,6 +156,10 @@ function writeLog() { const L = $('log'); for (; seen < G.log.length; seen++) { 
     dv.className = e.k === 0 ? 'y' : e.k === 1 ? 'h' : 'n'; dv.textContent = (e.k === 0 ? 'You: ' : e.k === 1 ? 'Him: ' : '') + e.t; L.prepend(dv); } }
 function flash(lines) { for (const e of lines) { const m = /lands (\d+)/.exec(e.t); if (m) { const hitK = e.k === 0 ? 1 : 0, tok = $('tok' + hitK); if (tok) { tok.classList.remove('hit'); void tok.offsetWidth; tok.classList.add('hit'); }
       if (+m[1] >= 4) { const b = $('board'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); } } } }
+/* S581 owner: compare a punch by position (strategy-game style) - hover a punch card: each tile you can stand on shows what it gets through from there */
+function badges(card) { const b = $('board'); b.querySelectorAll('.pv').forEach((e) => e.remove()); if (!card) return; const A = G.f[0];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const here = x === A.x && y === A.y; if (!here && why(G, { kind: 'step', x, y })) continue; const r = punchFrom(G, 0, card, { x, y }); if (!r.ok) continue;
+    const t = b.children[y * N + x], e = document.createElement('div'); e.className = 'pv'; e.textContent = r.through; t.appendChild(e); } }
 function doAct(a) { if (busy || G.over) return; const lines = act(G, a); draw(); flash(lines); if (G.turn === 1 && !G.over) botRun(); }
 async function botRun() { busy = true; draw(); const wait = (ms) => new Promise((r) => setTimeout(r, ms)); let n = 0; await wait(500);
   while (G.turn === 1 && !G.over && n++ < 14) { const lines = act(G, botAction(G)); draw(); flash(lines); await wait(650); }

@@ -4,6 +4,9 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.581.3', date: '2026-11-29', items: [
+    'Grid fight: compare a punch by position (your ask). Hover a punch card: every tile you can stand on shows in yellow what that punch would get through from there. In the Move menu, hover a tile: every punch you could throw from it, with what changes (momentum, ropes, his guard, Long range, his quick jab as you step in).',
+  ] },
   { v: '0.581.2', date: '2026-11-29', items: [
     'Grid fight: no two cards do the same thing any more. Cross: your long power shot, now Mid AND Long (4, +1 after a Jab). Lead Hook: goes round his gloves - 3 to the head and 1 of his guard does not stop it (Close or Mid). Low Kick: chops his legs - 1 to the body and his first step next turn costs 1 more. Jab & Move is gone (it was a Jab plus a step).',
     'Grid fight: try 5 action points a turn with ?ap=5 (your call: More points). Not balanced yet - the counter-punchers and out-fighters win too often with 5; the sweep is finding the fix.',
