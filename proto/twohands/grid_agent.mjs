@@ -22,7 +22,7 @@ export function observe(G, k) { const f = G.f[k], o = G.f[1 - k], d = dist(f, o)
   const log = G.log.filter((l) => !l.secret || l.k === k).slice(-14).map((l) => `${l.k < 0 ? 'Ref' : l.k === k ? 'You' : 'Him'}: ${l.t}`);
   return { round: G.round, of_rounds: ROUNDS, turn_in_round: Math.floor(G.half / 2) + 1, of_turns: TURNS, your_turn: G.turn === k, over: G.over, judges: { you: G.score[k], him: G.score[1 - k] },
     landed_this_round: { you: G.roundDealt[k], him: G.roundDealt[1 - k] }, board: N, distance: d, range: RANGE(d), you: fighter(G, k, true), him: fighter(G, 1 - k, false),
-    cards: deck(f).map((id) => cardRow(G, k, id)), steps, can_plant: G.turn === k && !why(G, { kind: 'lock' }), can_push: G.turn === k && !why(G, { kind: 'push' }), can_spin: G.turn === k && !why(G, { kind: 'spin' }), log }; }
+    cards: deck(f).map((id) => cardRow(G, k, id)), steps, can_plant: G.turn === k && !why(G, { kind: 'lock' }), can_push: G.turn === k && !why(G, { kind: 'push' }), can_spin: G.turn === k && !why(G, { kind: 'spin' }), can_clinch: G.turn === k && !why(G, { kind: 'clinch' }), can_angle: G.turn === k && !why(G, { kind: 'angle' }), log }; }
 
 const mapOf = (G, k) => { const rows = []; for (let y = 0; y < N; y++) { let r = `${y} `; for (let x = 0; x < N; x++) r += G.f[k].x === x && G.f[k].y === y ? ' Y' : G.f[1 - k].x === x && G.f[1 - k].y === y ? ' H' : ' .'; rows.push(r); } return ['   ' + [...Array(N).keys()].join(' '), ...rows].join('\n'); };
 
@@ -46,7 +46,7 @@ export function describe(G, k, memory = '', rules = true) { const O = observe(G,
     `YOU: ${fl(Y, true)}`, `HIM: ${fl(H, false)}`, `Distance ${O.distance} (${O.range}). Map (Y = you, H = him):`, mapOf(G, k), '',
     `FROM WHERE YOU STAND (${O.range}): ${O.cards.filter((c) => c.type === 'punch' && c.usable).map((c) => c.id).join(', ') || 'no punch reaches'}. COOLING DOWN: ${Object.entries(Y.cooling).map(([c, n]) => `${CARDS[c] ? CARDS[c].n : c} back ${n <= 1 ? 'next turn' : `in ${n} turns`}`).join(', ') || 'nothing'}.`,
     'YOUR CARDS:', ...O.cards.map((c) => `  ${c.id}: ${c.name} - ${c.ap} pts, ${c.stamina} stamina${c.reach ? `, reach ${c.reach.join('/')}` : ''}${c.damage ? (c.zone ? `, ${c.damage} to the ${c.zone}` : `, lands ${c.damage} when it answers`) : ''}${c.cooldown ? `, cooldown ${c.cooldown}` : ''}. ${c.usable ? 'USABLE NOW' : `not now: ${c.why_not}`}. ${c.text}`),
-    `STEPS YOU CAN TAKE NOW (each tile: its range and what reaches from there): ${O.steps.map((s) => { const r = RANGE(s.distance_after), hits = O.cards.filter((c) => c.type === 'punch' && c.reach && c.reach.includes(r) && !(c.why_not || '').startsWith('cooling')).map((c) => c.id); return `(${s.x} ${s.y}) cost ${s.cost} -> ${r}${hits.length ? `: ${hits.join(', ')} reach` : ': no punch reaches'}`; }).join('; ') || 'none'}${O.can_plant ? '. You can also "plant".' : ''}${O.can_push ? ' "push" (1 point, 1 stamina: he goes one tile straight back, you follow; ropes pin him, base 8+ may hold).' : ''}${O.can_spin ? ' "spin" (2 points, 1 stamina: swap places with him if your hand & foot speed or flexibility is above his).' : ''}`,
+    `STEPS YOU CAN TAKE NOW (each tile: its range and what reaches from there): ${O.steps.map((s) => { const r = RANGE(s.distance_after), hits = O.cards.filter((c) => c.type === 'punch' && c.reach && c.reach.includes(r) && !(c.why_not || '').startsWith('cooling')).map((c) => c.id); return `(${s.x} ${s.y}) cost ${s.cost} -> ${r}${hits.length ? `: ${hits.join(', ')} reach` : ': no punch reaches'}`; }).join('; ') || 'none'}${O.can_plant ? '. You can also "plant".' : ''}${O.can_push ? ' "push" (1 point, 1 stamina: he goes one tile straight back, you follow; ropes pin him, base 8+ may hold).' : ''}${O.can_spin ? ' "spin" (2 points, 1 stamina: swap places with him if your hand & foot speed or flexibility is above his).' : ''}${O.can_clinch ? ' "clinch" (1 point, +1 stamina: you hold him, the referee breaks you to Mid, your turn ends).' : ''}${O.can_angle ? ' "angle" (1 point, 1 stamina: step around him; your next punch this turn goes past his guard and his counter).' : ''}`,
     'LAST EVENTS:', ...O.log.map((l) => `  ${l}`), '', HOWTO].join('\n'); }
 
 const ALIAS = Object.fromEntries(Object.entries(CARDS).flatMap(([id, C]) => [[id, id], [C.n.toLowerCase(), id], [C.n.toLowerCase().replace(/[^a-z]/g, ''), id]]));
@@ -58,6 +58,8 @@ export function parsePlan(txt) { const line = String(txt || '').split('\n').map(
     else if (/^plant/.test(part)) out.push({ kind: 'lock' });
     else if (/^push|^walk/.test(part)) out.push({ kind: 'push' });
     else if (/^spin/.test(part)) out.push({ kind: 'spin' });
+    else if (/^clinch|^tie/.test(part)) out.push({ kind: 'clinch' });
+    else if (/^angle|^take the angle/.test(part)) out.push({ kind: 'angle' });
     else { const id = ALIAS[part] || ALIAS[part.replace(/[^a-z]/g, '')]; out.push(id ? { kind: 'card', card: id } : { kind: 'bad', what: part }); } }
   return out; }
 

@@ -9645,8 +9645,26 @@
       "answer": "how about his feints and attacks show up as attacks and opponent has to guess to judge and react on that ? what do you think , how is balanced affected",
       "note": null,
       "answered_at": "2026-11-28T20:40:48Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": true
+    },
+    {
+      "id": "Q-S294-356",
+      "asked": "2026-11-28T21:38:28.628587+00:00",
+      "session": "S294",
+      "text": "Grid: feints-as-attacks barely helped (reader wins 92%). His shown step gives him away. Next try?",
+      "options": [
+        "Show step direction only",
+        "He can change step",
+        "Both plan at once"
+      ],
+      "attach": [
+        "research/S580_Q356_NOTE.md"
+      ],
+      "answer": "Hide his step (answered in chat S580: \"if you think we should hide it do it\")",
+      "note": "Built in S580 v0.580.x: his step is hidden. Closed by S581 from the chat answer.",
+      "answered_at": "2026-11-29T08:33:02.659954+00:00",
+      "seen_by_claude": true
     }
   ]
 }

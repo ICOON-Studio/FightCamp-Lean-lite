@@ -1,0 +1,17 @@
+GRID_SWEEP n=10 seed=11 jobs=6 tune=- rock=-
+base                               worst 39  mean 10.4  blue 53  | tide 69, metronome 56, ghost 56, truck 54, snapshot 54, iron 53, silk 48, shin 11
+metronome.power:3                  worst 39  mean 10.4  blue 53  | tide 69, metronome 56, ghost 56, truck 54, snapshot 54, iron 53, silk 48, shin 11
+metronome.power:5                  worst 39  mean 10.4  blue 53  | tide 69, metronome 56, ghost 56, truck 54, snapshot 54, iron 53, silk 48, shin 11
+metronome.speed:6                  worst 37  mean  9.9  blue 51  | tide 72, ghost 56, snapshot 54, iron 53, truck 53, metronome 52, silk 48, shin 13
+metronome.speed:8                  worst 40  mean 10.8  blue 52  | tide 70, ghost 57, metronome 55, truck 54, snapshot 54, iron 53, silk 47, shin 10
+metronome.reach:8                  worst 39  mean 10.4  blue 53  | tide 69, metronome 56, ghost 56, truck 54, snapshot 54, iron 53, silk 48, shin 11
+metronome.reach:10                 worst 39  mean 10.4  blue 53  | tide 69, metronome 56, ghost 56, truck 54, snapshot 54, iron 53, silk 48, shin 11
+metronome.chin:4                   worst 36  mean 10.9  blue 50  | tide 73, iron 56, ghost 56, truck 55, snapshot 54, silk 48, metronome 45, shin 14
+metronome.chin:6                   worst 42  mean 11.3  blue 52  | tide 69, metronome 60, ghost 57, snapshot 54, iron 53, truck 53, silk 48, shin 8
+metronome.body:4                   worst 39  mean 10.3  blue 53  | tide 69, ghost 56, metronome 55, truck 54, snapshot 54, iron 53, silk 48, shin 11
+metronome.body:6                   worst 39  mean 10.4  blue 53  | tide 68, metronome 57, ghost 56, truck 54, snapshot 54, iron 53, silk 48, shin 11
+metronome.cardio:6                 worst 35  mean 10.3  blue 53  | tide 72, ghost 56, truck 55, iron 54, snapshot 54, silk 49, metronome 45, shin 15
+metronome.cardio:8                 worst 39  mean 10.4  blue 53  | tide 69, metronome 56, ghost 56, truck 54, snapshot 54, iron 53, silk 48, shin 11
+metronome.flex:5                   worst 39  mean 10.4  blue 53  | tide 69, metronome 56, ghost 56, truck 54, snapshot 54, iron 53, silk 48, shin 11
+metronome.flex:7                   worst 39  mean 10.4  blue 52  | tide 69, metronome 56, ghost 56, truck 54, snapshot 54, iron 53, silk 48, shin 11
+metronome.base:5                   worst 39  mean 10.4  blue 53  | tide 69, metronome 56, ghost 56, truck 54, snapshot 54, iron 53, silk 48, shin 11

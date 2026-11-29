@@ -1,0 +1,5 @@
+GRID_SWEEP n=20 seed=12 jobs=6 tune=- rock=off
+base                               worst  5  mean  2.8  blue 52  | truck 54, metronome 53, iron 53, silk 49, snapshot 49, ghost 45
+
+RANKED (worst fighter's distance from 50, then the mean) - 57 s, 600 bouts
+base                               worst  5  mean  2.8  blue 52  | truck 54, metronome 53, iron 53, silk 49, snapshot 49, ghost 45

@@ -4,6 +4,11 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.581.1', date: '2026-11-29', items: [
+    'Grid fight: a new move at Close, in the Move menu - Take the angle (1 action point, 1 stamina): step around him and your next punch this turn goes past his guard and past any counter he has set. Needs hand and foot speed at least his, once a turn. Balance unchanged on two fresh seeds.',
+    'Grid fight: ROCKED is back, and his chin decides it: one head shot of 6 rocks a chin of 4, 7 a chin of 5, 8 a chin of 7 or 8. A rocked man has 1 action point fewer on his next turn and half his guard. Balance on two fresh seeds: every fighter 43-57%.',
+    'Grid fight: Tie him up (the clinch) is built but OFF while it is measured - try it with ?close2=1. Kickboxers: try ?kick=1 (two kickboxers with Low Kick, Teep, Body Kick, Head Kick and the Check; not balanced yet).',
+  ] },
   { v: '0.580.13', date: '2026-11-29', items: [
     'Grid fight: Tomas "The Truck" Kowal cardio 5 -> 4 (third balance sweep). On fresh seeds every fighter now wins 44-54%.',
   ] },
