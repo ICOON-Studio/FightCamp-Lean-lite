@@ -6,7 +6,7 @@
 //   playTurn(G, k, plan) -> plays the plan for k until his turn ends; an illegal step or card ends the turn there (said in
 //                     the log, so a sloppy agent loses tempo, not the bout). Returns { done, refused: [why, ...] }.
 // Both corners are free (no committed "next turn" shown): agent v agent is a fair duel on the same rules as the page.
-import { CARDS, N, ROUNDS, TURNS, RANGE, STYLE_N, PERK, dist, deck, why, act, stepCost, spd, pow, conditionTags } from './grid_rules.mjs';
+import { apTurn, CARDS, N, ROUNDS, TURNS, RANGE, STYLE_N, PERK, dist, deck, why, act, stepCost, spd, pow, conditionTags } from './grid_rules.mjs';
 
 const ZONE = { head: 'head', body: 'body' };
 const cardRow = (G, k, id) => { const f = G.f[k], C = CARDS[id], w = G.turn === k ? why(G, { kind: 'card', card: id }) : 'not your turn';
@@ -29,7 +29,7 @@ const mapOf = (G, k) => { const rows = []; for (let y = 0; y < N; y++) { let r =
 export const RULES = [
   'PUNCHER\'S CHANCE - the grid fight. Two boxers on a 7x7 ring, 3 rounds of 6 turns each; the turns alternate.',
   'Distance = the larger of the x and y gaps: 1 close, 2 mid, 3 long, 4+ far. A punch only lands if the distance is in its reach.',
-  'Each turn you have 3 action points. A step to a neighbour tile costs 1 (your style makes one step a turn free). Cards cost points and stamina.',
+  `Each turn you have ${apTurn()} action points.` + ' A step to a neighbour tile costs 1 (your style makes one step a turn free). Cards cost points and stamina.',
   'Action points you do not spend become your GUARD: each blocks 1 damage of his punches until your next turn (each block costs you 1 stamina).',
   'Counters are set face down: Slip & Cross answers a straight, Pull Counter a hook, Check Hook a man stepping in to mid. He cannot see yours; you cannot see his.',
   'A Feint kills a set counter or takes 1 off his guard, and gives you +1 action point next turn. The same punch twice in a turn costs +1 point.',

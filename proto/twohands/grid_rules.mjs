@@ -26,17 +26,16 @@ export const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y))
 // the cards: ap = action points, cd = COOLDOWN (owner S578: "why we have no cooldown mechanics ?" - after you use it the card
 // rests that many of your turns; 0 = use it again at once), st = stamina, reach = distances it lands at, kind straight/hook (what a counter answers)
 export const CARDS = {
-  jabmove: { n: 'Jab & Move', type: 'A', ap: 2, st: 1, cd: 0, dmg: 2, zone: 'head', reach: [2, 3], kind: 'straight', move: 1, t: 'Mid or Long. 2 to the head, then a free step away or around him: you jab and you are gone before he answers.' },
   jab:    { n: 'Jab', type: 'A', ap: 1, st: 1, cd: 0, dmg: 2, zone: 'head', reach: [2, 3], kind: 'straight', t: 'Mid or Long. 2 to the head (1 at Long unless your reach is 8+). A Cross right after it: +1.' },
   bjab:   { n: 'Body Jab', type: 'A', ap: 1, st: 1, cd: 0, dmg: 2, zone: 'body', reach: [2], kind: 'straight', t: 'Mid. 2 to the body.' },
-  cross:  { n: 'Cross', type: 'A', ap: 2, st: 3, cd: 1, dmg: 4, zone: 'head', reach: [2], kind: 'straight', t: 'Mid. 4 to the head; +1 right after a Jab.' },
-  lhook:  { n: 'Lead Hook', type: 'A', ap: 2, st: 3, cd: 1, dmg: 4, zone: 'head', reach: [1, 2], kind: 'hook', t: 'Close or Mid. 4 to the head.' },
+  cross:  { n: 'Cross', type: 'A', ap: 2, st: 3, cd: 1, dmg: 4, zone: 'head', reach: [2, 3], kind: 'straight', t: 'Mid or Long: your long power shot. 4 to the head; +1 right after a Jab.' },   /* S581 dedup: was Mid only, the Lead Hook twin */
+  lhook:  { n: 'Lead Hook', type: 'A', ap: 2, st: 3, cd: 1, dmg: 3, zone: 'head', reach: [1, 2], kind: 'hook', round: 1, t: 'Close or Mid: it goes round his gloves. 3 to the head, and 1 of his guard does not stop it.' },
   liver:  { n: 'Liver Hook', type: 'A', ap: 2, st: 3, cd: 1, dmg: 3, zone: 'body', reach: [1, 2], kind: 'hook', drain: 1, t: 'Close or Mid. 3 to the body; his most stamina -1.' },
   upper:  { n: 'Uppercut', type: 'A', ap: 2, st: 4, cd: 2, dmg: 5, zone: 'head', reach: [1], kind: 'hook', t: 'Close only. 5 to the head.' },
   slip:   { n: 'Slip & Cross', type: 'C', ap: 2, st: 2, cd: 1, dmg: 4, answers: 'straight', reach: [2, 3], t: 'Set it and wait: the first straight punch (Jab, Body Jab, Cross) he throws at you from Mid or Long misses and you land 4. Anything else: it is wasted. While it is set you also guard 1.' },
   pullc:  { n: 'Pull Counter', type: 'C', ap: 2, st: 2, cd: 1, dmg: 4, answers: 'hook', reach: [1, 2], t: 'Set it and wait: the first hook or uppercut he throws at you misses and you land 4. Anything else: it is wasted. While it is set you also guard 1.' },
   checkh: { n: 'Check Hook', type: 'C', ap: 2, st: 2, cd: 1, dmg: 3, answers: 'step', reach: [2], t: 'Set it and wait: if he steps in to Mid, your hook meets him for 3 and he loses 1 action point. A punch at you: it is wasted. While it is set you also guard 1.' },
-  lowkick:{ n: 'Low Kick', type: 'A', ap: 1, st: 1, cd: 0, dmg: 2, zone: 'body', reach: [2], kind: 'kick', legs: 1, t: 'Mid. 2 to the legs (counts as body): body work that takes his legs sooner.' },
+  lowkick:{ n: 'Low Kick', type: 'A', ap: 1, st: 1, cd: 0, dmg: 1, zone: 'body', reach: [2], kind: 'kick', heavy: 1, t: 'Mid: it chops his legs. 1 to the body, and his first step next turn costs 1 more action point.' },
   teep:   { n: 'Teep', type: 'A', ap: 1, st: 1, cd: 1, dmg: 1, zone: 'body', reach: [2, 3], kind: 'kick', stop: 1, t: 'Mid or Long. 1 to the body and it stops him: his momentum is gone.' },
   bkick:  { n: 'Body Kick', type: 'A', ap: 2, st: 2, cd: 1, dmg: 4, zone: 'body', reach: [2], kind: 'kick', t: 'Mid. 4 to the body.' },
   hkick:  { n: 'Head Kick', type: 'A', ap: 2, st: 3, cd: 2, dmg: 5, zone: 'head', reach: [2, 3], kind: 'kick', t: 'Mid or Long. 5 to the head.' },
@@ -53,7 +52,7 @@ export const DISCIPLINES = {
     out:     ['jab', 'bjab', 'cross', 'lhook', 'slip', 'checkh', 'feint', 'guard', 'breathe'],
     press:   ['jab', 'cross', 'lhook', 'liver', 'upper', 'pullc', 'feint', 'guard', 'breathe'],
     counter: ['jab', 'cross', 'lhook', 'liver', 'slip', 'pullc', 'checkh', 'feint', 'guard', 'breathe'] },
-    signature: { out: ['jabmove'] } },
+    signature: {} },   /* S581 dedup: Jab & Move removed (= a Jab + a step) */
   kickboxing: { n: 'Kickboxing', styles: {
     out:   ['jab', 'teep', 'lowkick', 'hkick', 'cross', 'slip', 'checkk', 'feint', 'guard', 'breathe'],   /* S581: + Slip & Cross (Shin 15% without a counter that answers a boxer) */
     press: ['jab', 'cross', 'lhook', 'lowkick', 'bkick', 'upper', 'checkk', 'feint', 'guard', 'breathe'] } },   /* signature cards join a style behind their switch (jabmove: TUNE.jabMove) */
@@ -91,12 +90,12 @@ export function newGame(blue, red) {
 const say = (G, k, t, secret) => { G.log.push({ k, t, round: G.round, ...(secret ? { secret: 1 } : {}) }); };   /* secret: only the man who did it sees the words (a set counter) */
 export const deck = (f) => styleDeck(f.disc, f.style);
 const onRopes = (f) => f.x === 0 || f.y === 0 || f.x === N - 1 || f.y === N - 1;
-function startTurn(G) { const f = G.f[G.turn]; for (const c of Object.keys(f.cool)) if (--f.cool[c] <= 0) delete f.cool[c]; f.ap = AP - (f.dazed ? 1 : 0) + (f.lead ? 1 : 0) + (f.locked ? 1 : 0) - (TUNE.firstLess && G.half % (TURNS * 2) === 0 ? 1 : 0); f.dazed = 0; f.lockAp = f.locked ? 1 : 0; f.lead = 0; f.sawGz = null; f.intentDone = f.intentDone || 0; f.free = 1; f.jabbed = 0; f.last = null; f.angle = 0; f.used = {}; f.stance = null; f.guard = 0;
+function startTurn(G) { const f = G.f[G.turn]; for (const c of Object.keys(f.cool)) if (--f.cool[c] <= 0) delete f.cool[c]; f.ap = apTurn() - (f.dazed ? 1 : 0) + (f.lead ? 1 : 0) + (f.locked ? 1 : 0) - (TUNE.firstLess && G.half % (TURNS * 2) === 0 ? 1 : 0); f.dazed = 0; f.lockAp = f.locked ? 1 : 0; f.lead = 0; f.sawGz = null; f.intentDone = f.intentDone || 0; f.free = 1; f.jabbed = 0; f.last = null; f.angle = 0; f.used = {}; f.stance = null; f.guard = 0;
   f.st = Math.min(f.stMax, f.st + Math.max(0, (f.a.cardio >= 7 ? 2 : 1) - (legs(f) >= 2 ? 1 : 0))); }
 
 // what the active fighter can do now: [{kind, ...}]; why(G, action) says why not ('' = legal)
 export function stepCost(G, k, x, y) { const f = G.f[k], o = G.f[1 - k], d0 = dist(f, o), d1 = dist({ x, y }, o);
-  if (!f.free) return 1; if (f.style === 'press' && d1 < d0) return 0; if (f.style === 'out' && d1 === d0) return 0; return 1; }   /* S578 (grid_lines: kiting won 69%): the out-fighter circles for free, backing straight up costs a point */
+  if (f.heavyLegs) return 2 - (f.free && ((f.style === 'press' && d1 < d0) || (f.style === 'out' && d1 === d0)) ? 1 : 0); if (!f.free) return 1; if (f.style === 'press' && d1 < d0) return 0; if (f.style === 'out' && d1 === d0) return 0; return 1; }   /* S578 (grid_lines: kiting won 69%): the out-fighter circles for free, backing straight up costs a point */
 export function why(G, a) { const k = G.turn, f = G.f[k], o = G.f[1 - k]; if (G.over) return 'the bout is over';
   if (a.kind === 'step') { if (Math.max(Math.abs(a.x - f.x), Math.abs(a.y - f.y)) !== 1) return 'one tile at a time'; if (a.x < 0 || a.y < 0 || a.x >= N || a.y >= N) return 'the ropes'; if (a.x === o.x && a.y === o.y) return 'he is there'; if (stepCost(G, k, a.x, a.y) > f.ap) return 'no action points'; return ''; }
   if (a.kind === 'end') return '';
@@ -124,6 +123,7 @@ export function bodyText(f) { if (!TUNE.body) return []; const out = [];
 // his own turn ends he cannot set a counter, and the guard he ends that turn with is halved.
 const rockAp = () => TUNE.rockMode === 'ap' || TUNE.rockMode === 'chin';
 export const rockAt = (f) => (TUNE.rockMode === 'chin' ? 3 + Math.ceil((f.a.chin || 5) / 2) + (TUNE.rockT || 0) : 5);   /* S581 ROCK2: the chin decides how big a shot rocks him */
+export const apTurn = () => TUNE.ap || AP;   /* S581 owner: 'More points' (one card a turn felt like the limit) - TUNE.ap overrides AP */
 export const legs = (f) => (TUNE.condition ? Math.min(3, Math.floor((f.bodyMax - f.body) / 5)) : 0);
 export const tired = (f) => !!TUNE.condition && f.st < f.stMax / 3;
 export const spd = (f) => Math.max(1, f.a.speed - legs(f) - (tired(f) ? 1 : 0));
@@ -169,7 +169,7 @@ export function act(G, a) { const e = why(G, a); if (e) return [{ k: G.turn, t: 
     const p = angleSpot(G, k); f.x = p.x; f.y = p.y; f.angle = 1; say(G, k, 'takes the angle: his next punch goes past the guard and any counter'); return G.log.slice(n0); }
   if (a.kind === 'lock') { f.locked = 1; say(G, k, 'plants his feet: +1 action point a turn for punches until he steps'); return G.log.slice(n0); }
   if (a.kind === 'step') { if (f.locked) { f.locked = 0; f.ap = Math.max(0, f.ap - (f.lockAp || 0)); f.lockAp = 0; say(G, k, 'moves his feet: no longer planted'); if (why(G, a)) return G.log.slice(n0); } const d0 = dist(f, o); const cost = stepCost(G, k, a.x, a.y); f.ap -= cost; if (cost === 0) f.free = 0;
-    f.x = a.x; f.y = a.y; f.angle = 0; const d1 = dist(f, o); if (d1 < d0) f.fwd++; f.mom = Math.max(0, Math.min(3, f.mom + (d1 < d0 ? 1 : d1 > d0 ? -1 : 0)));
+    f.heavyLegs = 0; f.x = a.x; f.y = a.y; f.angle = 0; const d1 = dist(f, o); if (d1 < d0) f.fwd++; f.mom = Math.max(0, Math.min(3, f.mom + (d1 < d0 ? 1 : d1 > d0 ? -1 : 0)));
     if (o.stance && o.stance.card === 'checkh' && d0 > 2 && d1 === 2) { o.ctrSeen++; const c = CARDS.checkh; say(G, 1 - k, `${c.n} meets him stepping in`); o.stance = null; o.lead = 1; f.ap = Math.max(0, f.ap - 1); f.mom = 0; hurt(G, k, 'head', c.dmg + (pow(o) >= 8 ? 1 : 0), c.n); }
     if (TUNE.speedStepJab && !G.over && d1 < d0 && d1 >= 2 && d1 <= 3 && !f.jabbed && spd(o) - spd(f) >= FAST) { f.jabbed = 1; say(G, 1 - k, `quicker (hand & foot speed ${spd(o)} v ${spd(f)}): beats him to it with a jab as he steps in`); hurt(G, k, 'head', 1, 'The quick jab'); }
     if (o.locked && !deck(o).some((c) => CARDS[c].type === 'A' && CARDS[c].reach.includes(d1))) { o.locked = 0; say(G, 1 - k, 'he is out of reach: your feet are free again'); }
@@ -185,11 +185,11 @@ export function act(G, a) { const e = why(G, a); if (e) return [{ k: G.turn, t: 
   if (st && CARDS[st.card].answers === c.kind && (CARDS[st.card].reach.includes(d) || ((TUNE.slipClose || (TUNE.body && (o.a.flex || 0) >= 8)) && st.card === 'slip' && d === 1))) { const cc = CARDS[st.card]; o.stance = null; o.ctrSeen++; say(G, 1 - k, `${cc.n} reads the ${c.n}: it misses`); o.lead = 1; const cd = cc.dmg + (f.mom >= 2 ? 1 : 0) + (pow(o) >= 8 ? 1 : 0); f.mom = 0; hurt(G, k, 'head', cd, cc.n); return G.log.slice(n0); }
   if (st) { o.ctrSeen++; say(G, 1 - k, `${CARDS[st.card].n} does not answer a ${c.n} - wasted`); o.stance = null; }
   if (TUNE.guardZone && o.guard > 0 && o.gz !== c.zone) say(G, k, `the ${c.n} goes ${c.zone === 'body' ? 'under' : 'over'} his guard`);
-  if (!ang && o.guard > 0 && !(TUNE.guardZone && o.gz !== c.zone)) { const b = Math.min(o.guard, dmg); o.guard -= b; dmg -= b; o.st = Math.max(0, o.st - 1); say(G, 1 - k, `guard takes ${b} off the ${c.n}`); if (!dmg) return G.log.slice(n0); }
-  hurt(G, 1 - k, c.zone, dmg, c.n); if (c.legs && !G.over) { o.body = Math.max(1, o.body - c.legs); } if (c.stop && !G.over) { o.mom = 0; say(G, k, 'the Teep stops him in his tracks'); } if (c.drain && !G.over) { o.stMax = Math.max(4, o.stMax - 1); o.st = Math.min(o.st, o.stMax); }
+  if (!ang && o.guard > (c.round ? 1 : 0) && !(TUNE.guardZone && o.gz !== c.zone)) { const b = Math.min(o.guard - (c.round ? 1 : 0), dmg); o.guard -= b; dmg -= b; o.st = Math.max(0, o.st - 1); say(G, 1 - k, `guard takes ${b} off the ${c.n}`); if (!dmg) return G.log.slice(n0); }
+  hurt(G, 1 - k, c.zone, dmg, c.n); if (c.heavy && !G.over) { o.heavyLegs = 1; say(G, k, 'his lead leg is heavy: his first step next turn costs 1 more'); } if (c.stop && !G.over) { o.mom = 0; say(G, k, 'the Teep stops him in his tracks'); } if (c.drain && !G.over) { o.stMax = Math.max(4, o.stMax - 1); o.st = Math.min(o.st, o.stMax); }
   return G.log.slice(n0); }
 
-function endTurn(G) { if (G.over) return; { const f = G.f[G.turn]; f.guard = Math.max(0, f.ap - (TUNE.lockPunch ? f.lockAp || 0 : 0)) + (TUNE.ctrGuard && f.stance ? 1 : 0); if (f.rocked) { f.guard = Math.floor(f.guard / 2); f.rocked = 0; }   /* S578: 1 per unused point (2 made every bout go the distance once intents came in) */ if (f.guard) say(G, G.turn, `hands up: blocks ${f.guard}`); f.intent = (HOOK.planIntent || planIntent)(G, G.turn); f.intent.spot = intentSpot(G, G.turn); f.intentStep = 0; f.intentDone = 0; }   /* the shown tile is where he goes: honest even if you move */ G.turn = 1 - G.turn; G.half++;
+function endTurn(G) { if (G.over) return; { const f = G.f[G.turn]; f.heavyLegs = 0; f.guard = Math.min(TUNE.guardCap || 99, Math.max(0, f.ap - (TUNE.lockPunch ? f.lockAp || 0 : 0))) + (TUNE.ctrGuard && f.stance ? 1 : 0);   /* S581 guardCap: with more points, unused ones block at most guardCap */ if (f.rocked) { f.guard = Math.floor(f.guard / 2); f.rocked = 0; }   /* S578: 1 per unused point (2 made every bout go the distance once intents came in) */ if (f.guard) say(G, G.turn, `hands up: blocks ${f.guard}`); f.intent = (HOOK.planIntent || planIntent)(G, G.turn); f.intent.spot = intentSpot(G, G.turn); f.intentStep = 0; f.intentDone = 0; }   /* the shown tile is where he goes: honest even if you move */ G.turn = 1 - G.turn; G.half++;
   if (G.half >= TURNS * 2) { const r = G.roundDealt, w = r[0] === r[1] ? -1 : r[0] > r[1] ? 0 : 1; G.roundLoser = w < 0 ? -1 : 1 - w;   /* (S578: a ring-generalship tiebreak was tried and dropped - it made feint spam win 53%) */ if (w >= 0) { G.score[w] += 10; G.score[1 - w] += 9; } else { G.score[0] += 10; G.score[1] += 10; }
     say(G, -1, `Round ${G.round} to ${w < 0 ? 'nobody (even)' : G.f[w].n} (${r[0]}-${r[1]} landed)`); G.roundDealt = [0, 0]; G.half = 0;
     if (G.round >= ROUNDS) { G.over = true; G.winner = G.score[0] === G.score[1] ? -1 : G.score[0] > G.score[1] ? 0 : 1; G.how = 'the judges'; say(G, -1, G.winner < 0 ? `A draw ${G.score[0]}-${G.score[1]}` : `${G.f[G.winner].n} wins on the judges ${Math.max(...G.score)}-${Math.min(...G.score)}`); return; }
@@ -211,7 +211,7 @@ function planIntent1(G, k, r) { const f = G.f[k], o = G.f[1 - k], d = dist(f, o)
   const mv = d > 2 || (f.style === 'press' && d > 1) ? 'in' : 'stay', dd = mv === 'in' ? d - 1 : d;
   return { move: mv, act: pick(dd, f.style === 'press' ? ['upper', 'lhook', 'liver', 'cross', 'jab'] : ['cross', 'lhook', 'liver', 'jab']) || (r() < 0.5 ? 'sit' : pick(dd, ['jab']) || 'sit') }; }
 export function withSecond(f, it, d) { if (!CARDS[it.act]) return it; const dd = it.move === 'in' ? d - 1 : it.move === 'out' ? d + 1 : d, stepAp = it.move === 'stay' ? 0 : 0;
-  const left = AP - stepAp - CARDS[it.act].ap, two = ['jab', 'cross', 'lhook', 'liver', 'bjab'].find((c) => (c !== it.act || c === 'jab') && deck(f).includes(c) && (f.cool[c] || 0) <= 1 && CARDS[c].ap + (c === it.act ? 1 : 0) <= left && CARDS[c].reach.includes(dd) && CARDS[c].st + CARDS[it.act].st <= f.st + 1);
+  const left = apTurn() - stepAp - CARDS[it.act].ap, two = ['jab', 'cross', 'lhook', 'liver', 'bjab'].find((c) => (c !== it.act || c === 'jab') && deck(f).includes(c) && (f.cool[c] || 0) <= 1 && CARDS[c].ap + (c === it.act ? 1 : 0) <= left && CARDS[c].reach.includes(dd) && CARDS[c].st + CARDS[it.act].st <= f.st + 1);
   return two ? { ...it, act2: two } : it; }
 export function intentSpot(G, k) { const f = G.f[k], o = G.f[1 - k], it = f.intent; if (!it || it.move === 'stay') return { x: f.x, y: f.y }; if (it.spot) return it.spot; return nearStep(f, o, it.move === 'in' ? -1 : 1); }
 export function intentTiles(G, k) { const f = G.f[k], it = f.intent; if (!it || !CARDS[it.act]) return []; const sp = intentSpot(G, k), out = [];

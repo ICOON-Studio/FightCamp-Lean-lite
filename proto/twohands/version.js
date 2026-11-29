@@ -4,6 +4,10 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.581.2', date: '2026-11-29', items: [
+    'Grid fight: no two cards do the same thing any more. Cross: your long power shot, now Mid AND Long (4, +1 after a Jab). Lead Hook: goes round his gloves - 3 to the head and 1 of his guard does not stop it (Close or Mid). Low Kick: chops his legs - 1 to the body and his first step next turn costs 1 more. Jab & Move is gone (it was a Jab plus a step).',
+    'Grid fight: try 5 action points a turn with ?ap=5 (your call: More points). Not balanced yet - the counter-punchers and out-fighters win too often with 5; the sweep is finding the fix.',
+  ] },
   { v: '0.581.1', date: '2026-11-29', items: [
     'Grid fight: a new move at Close, in the Move menu - Take the angle (1 action point, 1 stamina): step around him and your next punch this turn goes past his guard and past any counter he has set. Needs hand and foot speed at least his, once a turn. Balance unchanged on two fresh seeds.',
     'Grid fight: ROCKED is back, and his chin decides it: one head shot of 6 rocks a chin of 4, 7 a chin of 5, 8 a chin of 7 or 8. A rocked man has 1 action point fewer on his next turn and half his guard. Balance on two fresh seeds: every fighter 43-57%.',

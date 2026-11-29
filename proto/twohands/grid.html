@@ -78,7 +78,7 @@ const shownTiles = () => { const B = G.f[1], it = B.intent; if (!it || !CARDS[it
 let rot = 0, G, busy = false, seen = 0, mode = 'attack', modeTurn = '', iso = q.get('view') === 'iso', animView = false;
 const tip = $('tip'); document.addEventListener('mousemove', (e) => { tip.style.left = e.clientX + 14 + 'px'; tip.style.top = Math.min(innerHeight - 140, e.clientY + 14) + 'px'; });
 const showTip = (t) => { tip.textContent = t; tip.style.display = t ? 'block' : 'none'; };
-if (new URLSearchParams(location.search).get('kick') === '1') useKick(1);   /* S581 KICKDECK1 try-out: the two kickboxers join the list */
+if (new URLSearchParams(location.search).get('kick') === '1') useKick(1);   if (+new URLSearchParams(location.search).get('ap') > 0) TUNE.ap = +new URLSearchParams(location.search).get('ap');   /* S581 owner 'More points': try ?ap=5 before it is balanced */   /* S581 KICKDECK1 try-out: the two kickboxers join the list */
 for (const s of ['selA', 'selB']) for (const id of Object.keys(POOL)) $(s).add(new Option(`${POOL[id].n} (${STYLE_N[POOL[id].style]})`, id));
 $('selA').value = q.get('me') || 'silk'; $('selB').value = q.get('him') || 'iron';
 try { $('ver').textContent = 'v' + window.RS_CHANGES[0].v; } catch (e) {}

@@ -8,7 +8,7 @@
 //                        HABITS: how often you step out of his red tiles, counter his shown punch (straight or hook), or guard
 //                        it, and which punches you throw - then shows the punch you answer worst and sets the counter for the
 //                        punch you throw most. 1 turn in 4 it plays the plain plan, so it is not a fixed line itself.
-import { CARDS, N, TUNE, FAST, deck, dist, why, act, botAction, stepCost, apOf, intentSpot, planIntent, withSecond, spd, pow } from './grid_rules.mjs';
+import { apTurn, CARDS, N, TUNE, FAST, deck, dist, why, act, botAction, stepCost, apOf, intentSpot, planIntent, withSecond, spd, pow } from './grid_rules.mjs';
 
 // what the fair bot may read of his next turn: 'full' (step + both punches, as the page shows), 'nosecond' (the second punch
 // hidden), 'none' (nothing shown: it guards against his best punch after one step in). A liar opponent is the tool's job
@@ -45,7 +45,7 @@ function guessCounter(G, k) { const f = G.f[k], o = G.f[1 - k], prev = f.sawPrev
 
 // nothing shown: the most he can land on me next turn from distance d - his free first step toward me (pressure) or none,
 // 1 action point a step, then the best punch list his points still buy at the new distance
-function threat(o, d, P, noStep) { const ap = 3 + (o.lead ? 1 : 0), atk = deck(o).filter((c) => CARDS[c].type === 'A' && (o.cool[c] || 0) <= 1); let best = 0;
+function threat(o, d, P, noStep) { const ap = apTurn() + (o.lead ? 1 : 0), atk = deck(o).filter((c) => CARDS[c].type === 'A' && (o.cool[c] || 0) <= 1); let best = 0;
   for (let k = 0; k <= (noStep ? 0 : 3); k++) { const dd = d - k; if (dd < 1) break; const cost = Math.max(0, k - (o.style === 'press' ? 1 : 0)); if (cost > ap) break; let left = ap - cost, dmg = 0; const used = {};
     for (;;) { const c = atk.filter((x) => CARDS[x].reach.includes(dd) && !(used[x] && CARDS[x].cd) && CARDS[x].ap + (used[x] || 0) <= left).sort((x, y) => CARDS[y].dmg / (CARDS[y].ap + (used[y] || 0)) - CARDS[x].dmg / (CARDS[x].ap + (used[x] || 0)))[0];
       if (!c) break; dmg += CARDS[c].dmg + (CARDS[c].ap >= 2 && pow(o) >= 8 ? 1 : 0) + (onRopes(P) ? 1 : 0); left -= CARDS[c].ap + (used[c] || 0); used[c] = (used[c] || 0) + 1; }
@@ -63,9 +63,9 @@ function score(G, k, P, cards, guess) { const f = G.f[k], o = G.f[1 - k], d = di
     let dmg = C.dmg + ((c === 'jab' || c === 'jabmove') && d === 3 && f.a.reach < 8 ? -1 : 0) + Math.max(c === 'cross' && last === 'jab' ? 1 : 0, P.mom >= 2 ? 1 : 0, C.ap >= 2 && pow(f) >= 8 ? 1 : 0, (onRopes(o) && !(TUNE.body && (o.a.base || 0) >= 8)) ? 1 : 0); last = c;
     if (ang) { ang = 0; dealt += dmg + (C.drain ? 0.5 : 0); continue; }   /* S581 Take the angle: past his guard and his counter (which stays set) */
     let q = 0; if (p) { const beat = TUNE.speedCounter && C.kind === 'straight' && guess.kind === 'straight' && spd(f) - spd(o) >= FAST; if (!beat && guess.kind === C.kind && CARDS[guess.card].reach.includes(d)) { q = p; taken += p * (CARDS[guess.card].dmg + (pow(o) >= 8 ? 1 : 0)); } p = 0; }
-    const zf = !TUNE.guardZone ? 1 : f.sawGz ? (f.sawGz === C.zone ? 1 : 0) : C.zone === 'head' ? BOTCFG.gzHead : 1 - BOTCFG.gzHead, b = Math.min(og, dmg) * zf; og -= b; dealt += (1 - q) * (dmg - b) + (C.drain ? 0.5 : 0); }
+    const zf = !TUNE.guardZone ? 1 : f.sawGz ? (f.sawGz === C.zone ? 1 : 0) : C.zone === 'head' ? BOTCFG.gzHead : 1 - BOTCFG.gzHead, b = Math.min(Math.max(0, og - (C.round ? 1 : 0)), dmg) * zf; og -= b; dealt += (1 - q) * (dmg - b) + (C.drain ? 0.5 : 0); }
   // his shown next turn, against where I end and what I leave
-  let g = Math.max(0, ap - lockLeft) + (TUNE.ctrGuard && myCtr ? 1 : 0); if (f.rocked) g = Math.floor(g / 2); let it = o.shownIntent || o.intent;
+  let g = Math.min(TUNE.guardCap || 99, Math.max(0, ap - lockLeft)) + (TUNE.ctrGuard && myCtr ? 1 : 0); if (f.rocked) g = Math.floor(g / 2); let it = o.shownIntent || o.intent;
   if (it && BOTCFG.info === 'nosecond') it = { ...it, act2: undefined };
   if (BOTCFG.info === 'kind' && it) { if (CARDS[it.act]) { const sp = it.spot || intentSpot(G, 1 - k), inc = threat(o, dist(P, sp) + away, P, true), b = Math.min(g, inc) * (TUNE.guardZone ? BOTCFG.gzBlock : 1); g -= b; taken += inc - b; } it = null; }   /* kind: his step + attacks / sits back - the punch unknown: his best from where he will stand */
   if (BOTCFG.info === 'act' && it) { if (CARDS[it.act]) { const inc = threat(o, d + away, P), b = Math.min(g, inc) * (TUNE.guardZone ? BOTCFG.gzBlock : 1); g -= b; taken += inc - b; } it = null; }   /* act (freeStep): only attacks / sits back shown - his best after a step of his own */
