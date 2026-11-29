@@ -1,0 +1,15 @@
+GRID_SWEEP n=10 seed=31 jobs=4 set=- tune=- rock=-
+base                               worst 27  mean 17.2  blue 54  | iron 71, truck 65, snapshot 61, ghost 55, metronome 26, silk 23
+tune:judgeBusy:2                   worst 32  mean 17.8  blue 55  | iron 76, truck 64, snapshot 61, ghost 53, metronome 29, silk 18
+tune:judgeBusy:2,tune:breatheAp:2  worst 29  mean 15.8  blue 53  | iron 71, snapshot 64, truck 63, ghost 48, metronome 34, silk 21
+tune:judgeBusy:2,tune:breatheAp:2,tune:ctrPerk:1 worst 30  mean 17.2  blue 48  | iron 68, ghost 63, truck 61, snapshot 60, metronome 29, silk 20
+tune:judgeBusy:2,tune:breatheAp:2,tune:ctrFull:0 worst 29  mean 17.2  blue 57  | ghost 74, iron 66, truck 56, snapshot 56, metronome 28, silk 21
+tune:judgeBusy:2,tune:breatheAp:2,tune:ctrPerk:1,tune:feintRead:1 worst 26  mean 14.8  blue 57  | iron 70, ghost 66, snapshot 57, truck 52, metronome 32, silk 24
+
+RANKED (worst fighter's distance from 50, then the mean) - 917 s, 1800 bouts
+tune:judgeBusy:2,tune:breatheAp:2,tune:ctrPerk:1,tune:feintRead:1 worst 26  mean 14.8  blue 57  | iron 70, ghost 66, snapshot 57, truck 52, metronome 32, silk 24
+base                               worst 27  mean 17.2  blue 54  | iron 71, truck 65, snapshot 61, ghost 55, metronome 26, silk 23
+tune:judgeBusy:2,tune:breatheAp:2  worst 29  mean 15.8  blue 53  | iron 71, snapshot 64, truck 63, ghost 48, metronome 34, silk 21
+tune:judgeBusy:2,tune:breatheAp:2,tune:ctrFull:0 worst 29  mean 17.2  blue 57  | ghost 74, iron 66, truck 56, snapshot 56, metronome 28, silk 21
+tune:judgeBusy:2,tune:breatheAp:2,tune:ctrPerk:1 worst 30  mean 17.2  blue 48  | iron 68, ghost 63, truck 61, snapshot 60, metronome 29, silk 20
+tune:judgeBusy:2                   worst 32  mean 17.8  blue 55  | iron 76, truck 64, snapshot 61, ghost 53, metronome 29, silk 18

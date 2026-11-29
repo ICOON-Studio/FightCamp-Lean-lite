@@ -101,7 +101,7 @@ export function stepCost(G, k, x, y) { const f = G.f[k], o = G.f[1 - k], d0 = di
   if (f.noBack && d1 > d0) return 99;
   if (TUNE.tiredStep && tired(f)) { const c0 = stepCost0(G, k, x, y); return c0 + 1; }   /* S581 referee: told to box - no step away this turn */
   if (TUNE.backCost && d1 > d0) return TUNE.backCost + (f.heavyLegs ? 1 : 0);   /* S581 5-point lever: a step away from him costs backCost */
-  if (f.heavyLegs) return 2 - (f.free && ((f.style === 'press' && d1 < d0) || (f.style === 'out' && d1 === d0)) ? 1 : 0); if (!f.free) return 1; if (f.style === 'press' && d1 < d0) return 0; if (f.style === 'out' && d1 === d0) return 0; return 1; }   /* S578 (grid_lines: kiting won 69%): the out-fighter circles for free, backing straight up costs a point */
+  if (f.heavyLegs) return 2 - (f.free && ((f.style === 'press' && d1 < d0) || (f.style === 'out' && d1 === d0)) ? 1 : 0); if (!f.free) return 1; if (f.style === 'press' && d1 < d0) return 0; if (f.style === 'out' && (d1 === d0 || (TUNE.outBack && d1 > d0))) return 0;   /* S581 outBack: the out-fighter's free step may also be a step back (honest bot: out-fighters 18-34%) */ return 1; }   /* S578 (grid_lines: kiting won 69%): the out-fighter circles for free, backing straight up costs a point */
 export function why(G, a) { const k = G.turn, f = G.f[k], o = G.f[1 - k]; if (G.over) return 'the bout is over';
   if (a.kind === 'step') { if (Math.max(Math.abs(a.x - f.x), Math.abs(a.y - f.y)) !== 1) return 'one tile at a time'; if (a.x < 0 || a.y < 0 || a.x >= N || a.y >= N) return 'the ropes'; if (a.x === o.x && a.y === o.y) return 'he is there'; if (stepCost(G, k, a.x, a.y) > f.ap) return 'no action points'; return ''; }
   if (a.kind === 'end') return '';
