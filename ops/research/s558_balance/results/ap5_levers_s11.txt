@@ -1,0 +1,19 @@
+GRID_SWEEP n=10 seed=11 jobs=6 tune=ap:5 rock=-
+base                               worst 28  mean 16.8  blue 57  | silk 74, ghost 67, snapshot 60, metronome 50, truck 28, iron 22
+tune:crossMid:1                    worst 26  mean 11.5  blue 54  | ghost 71, snapshot 61, truck 53, iron 48, silk 44, metronome 24
+tune:backCost:2                    worst 24  mean 16.2  blue 50  | silk 69, ghost 65, snapshot 65, metronome 43, truck 33, iron 26
+tune:guardPer:2                    worst 40  mean 25.7  blue 50  | metronome 78, silk 77, ghost 73, truck 38, iron 26, snapshot 10
+tune:crossMid:1,tune:backCost:2    worst 29  mean 14.2  blue 53  | ghost 79, snapshot 64, silk 49, truck 39, iron 36, metronome 34
+tune:crossMid:1,tune:guardPer:2    worst 35  mean 28.2  blue 51  | metronome 81, silk 77, ghost 77, truck 32, iron 19, snapshot 15
+tune:backCost:2,tune:guardPer:2    worst 34  mean 22.8  blue 48  | ghost 80, silk 73, metronome 66, truck 40, iron 26, snapshot 16
+tune:crossMid:1,tune:backCost:2,tune:guardPer:2 worst 32  mean 22.7  blue 51  | ghost 77, metronome 75, silk 66, truck 43, iron 21, snapshot 18
+
+RANKED (worst fighter's distance from 50, then the mean) - 1180 s, 2400 bouts
+tune:backCost:2                    worst 24  mean 16.2  blue 50  | silk 69, ghost 65, snapshot 65, metronome 43, truck 33, iron 26
+tune:crossMid:1                    worst 26  mean 11.5  blue 54  | ghost 71, snapshot 61, truck 53, iron 48, silk 44, metronome 24
+base                               worst 28  mean 16.8  blue 57  | silk 74, ghost 67, snapshot 60, metronome 50, truck 28, iron 22
+tune:crossMid:1,tune:backCost:2    worst 29  mean 14.2  blue 53  | ghost 79, snapshot 64, silk 49, truck 39, iron 36, metronome 34
+tune:crossMid:1,tune:backCost:2,tune:guardPer:2 worst 32  mean 22.7  blue 51  | ghost 77, metronome 75, silk 66, truck 43, iron 21, snapshot 18
+tune:backCost:2,tune:guardPer:2    worst 34  mean 22.8  blue 48  | ghost 80, silk 73, metronome 66, truck 40, iron 26, snapshot 16
+tune:crossMid:1,tune:guardPer:2    worst 35  mean 28.2  blue 51  | metronome 81, silk 77, ghost 77, truck 32, iron 19, snapshot 15
+tune:guardPer:2                    worst 40  mean 25.7  blue 50  | metronome 78, silk 77, ghost 73, truck 38, iron 26, snapshot 10

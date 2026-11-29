@@ -54,7 +54,7 @@ function threat(o, d, P, noStep) { const ap = apTurn() + (o.lead ? 1 : 0), atk =
 function score(G, k, P, cards, guess) { const f = G.f[k], o = G.f[1 - k], d = dist(P, o); let lockLeft = TUNE.lockPunch && f.locked ? (P.steps.length ? 0 : f.lockAp || 0) : 0, ap = f.ap - P.ap - (TUNE.lockPunch && f.locked && P.steps.length ? f.lockAp || 0 : 0), st = f.st, dealt = 0, taken = 0, lead = 0, og = o.guard, p = guess.p, last = null, myCtr = null, away = 0, ang = f.angle ? 1 : 0; const used = {};
   if (P.closer && TUNE.speedStepJab && d >= 2 && d <= 3 && spd(o) - spd(f) >= FAST) taken += 1;
   if (p && guess.kind === 'step' && P.d0 > 2 && d === 2) { taken += p * (3 + (pow(o) >= 8 ? 1 : 0)); ap -= p; p = 0; }
-  for (const c of cards) { const C = CARDS[c], cost = (C.type === 'C' && f.style === 'counter' ? 1 : C.ap) + (C.type === 'A' ? used[c] || 0 : 0);
+  for (const c of cards) { const C = CARDS[c], cost = (C.type === 'C' && f.style === 'counter' && !TUNE.ctrFull ? 1 : C.ap) + (C.type === 'A' ? used[c] || 0 : 0);
     if (cost > ap - (C.type === 'A' ? 0 : lockLeft) + 1e-9 || C.st > st) return -1e9; if (C.type === 'A') lockLeft = Math.max(0, lockLeft - cost); if ((C.type === 'A' || C.type === 'F') && !C.reach.includes(d)) return -1e9;
     ap -= cost; st -= (TUNE.ctrFree && C.type === 'C' && f.style === 'counter' ? 0 : C.st); used[c] = (used[c] || 0) + 1;
     if (C.type === 'F') { const hit = p + (1 - p) * (og > 0 ? 1 : 0); lead = Math.max(lead, hit); if (og > 0) og -= 1 - p; p = 0; if (hit < 1) st -= 1 - hit; continue; }
@@ -65,7 +65,7 @@ function score(G, k, P, cards, guess) { const f = G.f[k], o = G.f[1 - k], d = di
     let q = 0; if (p) { const beat = TUNE.speedCounter && C.kind === 'straight' && guess.kind === 'straight' && spd(f) - spd(o) >= FAST; if (!beat && guess.kind === C.kind && CARDS[guess.card].reach.includes(d)) { q = p; taken += p * (CARDS[guess.card].dmg + (pow(o) >= 8 ? 1 : 0)); } p = 0; }
     const zf = !TUNE.guardZone ? 1 : f.sawGz ? (f.sawGz === C.zone ? 1 : 0) : C.zone === 'head' ? BOTCFG.gzHead : 1 - BOTCFG.gzHead, b = Math.min(Math.max(0, og - (C.round ? 1 : 0)), dmg) * zf; og -= b; dealt += (1 - q) * (dmg - b) + (C.drain ? 0.5 : 0); }
   // his shown next turn, against where I end and what I leave
-  let g = Math.min(TUNE.guardCap || 99, Math.max(0, ap - lockLeft)) + (TUNE.ctrGuard && myCtr ? 1 : 0); if (f.rocked) g = Math.floor(g / 2); let it = o.shownIntent || o.intent;
+  let g = Math.min(TUNE.guardCap || 99, Math.floor(Math.max(0, ap - lockLeft) / (TUNE.guardPer || 1))) + (TUNE.ctrGuard && myCtr ? 1 : 0); if (f.rocked) g = Math.floor(g / 2); let it = o.shownIntent || o.intent;
   if (it && BOTCFG.info === 'nosecond') it = { ...it, act2: undefined };
   if (BOTCFG.info === 'kind' && it) { if (CARDS[it.act]) { const sp = it.spot || intentSpot(G, 1 - k), inc = threat(o, dist(P, sp) + away, P, true), b = Math.min(g, inc) * (TUNE.guardZone ? BOTCFG.gzBlock : 1); g -= b; taken += inc - b; } it = null; }   /* kind: his step + attacks / sits back - the punch unknown: his best from where he will stand */
   if (BOTCFG.info === 'act' && it) { if (CARDS[it.act]) { const inc = threat(o, d + away, P), b = Math.min(g, inc) * (TUNE.guardZone ? BOTCFG.gzBlock : 1); g -= b; taken += inc - b; } it = null; }   /* act (freeStep): only attacks / sits back shown - his best after a step of his own */

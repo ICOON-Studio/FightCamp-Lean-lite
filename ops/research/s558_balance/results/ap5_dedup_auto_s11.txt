@@ -1,0 +1,4 @@
+GRID_SWEEP n=10 seed=11 jobs=6 tune=ap:5 rock=-
+base                               worst 28  mean 16.8  blue 57  | silk 74, ghost 67, snapshot 60, metronome 50, truck 28, iron 22
+silk.power:4                       worst 28  mean 16.8  blue 57  | silk 74, ghost 67, snapshot 60, metronome 50, truck 28, iron 22
+silk.power:6                       worst 28  mean 16.8  blue 57  | silk 74, ghost 67, snapshot 60, metronome 50, truck 28, iron 22

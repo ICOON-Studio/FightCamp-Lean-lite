@@ -28,7 +28,7 @@ export const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y))
 export const CARDS = {
   jab:    { n: 'Jab', type: 'A', ap: 1, st: 1, cd: 0, dmg: 2, zone: 'head', reach: [2, 3], kind: 'straight', t: 'Mid or Long. 2 to the head (1 at Long unless your reach is 8+). A Cross right after it: +1.' },
   bjab:   { n: 'Body Jab', type: 'A', ap: 1, st: 1, cd: 0, dmg: 2, zone: 'body', reach: [2], kind: 'straight', t: 'Mid. 2 to the body.' },
-  cross:  { n: 'Cross', type: 'A', ap: 2, st: 3, cd: 1, dmg: 4, zone: 'head', reach: [2, 3], kind: 'straight', t: 'Mid or Long: your long power shot. 4 to the head; +1 right after a Jab.' },   /* S581 dedup: was Mid only, the Lead Hook twin */
+  cross:  { n: 'Cross', type: 'A', ap: 2, st: 3, cd: 1, dmg: 4, zone: 'head', get reach() { return TUNE.crossMid ? [2] : [2, 3]; }, kind: 'straight', t: 'Mid or Long: your long power shot. 4 to the head; +1 right after a Jab.' },   /* S581 dedup: was Mid only, the Lead Hook twin */
   lhook:  { n: 'Lead Hook', type: 'A', ap: 2, st: 3, cd: 1, dmg: 3, zone: 'head', reach: [1, 2], kind: 'hook', round: 1, t: 'Close or Mid: it goes round his gloves. 3 to the head, and 1 of his guard does not stop it.' },
   liver:  { n: 'Liver Hook', type: 'A', ap: 2, st: 3, cd: 1, dmg: 3, zone: 'body', reach: [1, 2], kind: 'hook', drain: 1, t: 'Close or Mid. 3 to the body; his most stamina -1.' },
   upper:  { n: 'Uppercut', type: 'A', ap: 2, st: 4, cd: 2, dmg: 5, zone: 'head', reach: [1], kind: 'hook', t: 'Close only. 5 to the head.' },
@@ -95,6 +95,7 @@ function startTurn(G) { const f = G.f[G.turn]; for (const c of Object.keys(f.coo
 
 // what the active fighter can do now: [{kind, ...}]; why(G, action) says why not ('' = legal)
 export function stepCost(G, k, x, y) { const f = G.f[k], o = G.f[1 - k], d0 = dist(f, o), d1 = dist({ x, y }, o);
+  if (TUNE.backCost && d1 > d0) return TUNE.backCost + (f.heavyLegs ? 1 : 0);   /* S581 5-point lever: a step away from him costs backCost */
   if (f.heavyLegs) return 2 - (f.free && ((f.style === 'press' && d1 < d0) || (f.style === 'out' && d1 === d0)) ? 1 : 0); if (!f.free) return 1; if (f.style === 'press' && d1 < d0) return 0; if (f.style === 'out' && d1 === d0) return 0; return 1; }   /* S578 (grid_lines: kiting won 69%): the out-fighter circles for free, backing straight up costs a point */
 export function why(G, a) { const k = G.turn, f = G.f[k], o = G.f[1 - k]; if (G.over) return 'the bout is over';
   if (a.kind === 'step') { if (Math.max(Math.abs(a.x - f.x), Math.abs(a.y - f.y)) !== 1) return 'one tile at a time'; if (a.x < 0 || a.y < 0 || a.x >= N || a.y >= N) return 'the ropes'; if (a.x === o.x && a.y === o.y) return 'he is there'; if (stepCost(G, k, a.x, a.y) > f.ap) return 'no action points'; return ''; }
@@ -111,7 +112,7 @@ export function why(G, a) { const k = G.turn, f = G.f[k], o = G.f[1 - k]; if (G.
   if (c.type === 'C' && f.stance) return 'you already set a counter';
   if (c.type === 'C' && f.rocked && TUNE.rockMode === 'noCtr') return 'rocked: no counters until your turn ends';
   return ''; }
-export const apOf = (f, card) => (CARDS[card].type === 'C' && f.style === 'counter' ? 1 : CARDS[card].ap) + (CARDS[card].type === 'A' && f.used && f.used[card] && !(TUNE.body && card === 'jab' && skillOf(f, 'boxing') >= 8) ? f.used[card] : 0);
+export const apOf = (f, card) => (CARDS[card].type === 'C' && f.style === 'counter' && !TUNE.ctrFull ? 1 : CARDS[card].ap) + (CARDS[card].type === 'A' && f.used && f.used[card] && !(TUNE.body && card === 'jab' && skillOf(f, 'boxing') >= 8) ? f.used[card] : 0);
 // what his body and skill do in this bout, for his panel (short line + the hover)
 export function bodyText(f) { if (!TUNE.body) return []; const out = [];
   if ((f.a.base || 0) >= 8) out.push({ s: `Base ${f.a.base}: holds his ground`, t: 'Base 8+: pinned on the ropes he gives away no extra damage (normally a man on the ropes takes +1).' });
@@ -189,7 +190,7 @@ export function act(G, a) { const e = why(G, a); if (e) return [{ k: G.turn, t: 
   hurt(G, 1 - k, c.zone, dmg, c.n); if (c.heavy && !G.over) { o.heavyLegs = 1; say(G, k, 'his lead leg is heavy: his first step next turn costs 1 more'); } if (c.stop && !G.over) { o.mom = 0; say(G, k, 'the Teep stops him in his tracks'); } if (c.drain && !G.over) { o.stMax = Math.max(4, o.stMax - 1); o.st = Math.min(o.st, o.stMax); }
   return G.log.slice(n0); }
 
-function endTurn(G) { if (G.over) return; { const f = G.f[G.turn]; f.heavyLegs = 0; f.guard = Math.min(TUNE.guardCap || 99, Math.max(0, f.ap - (TUNE.lockPunch ? f.lockAp || 0 : 0))) + (TUNE.ctrGuard && f.stance ? 1 : 0);   /* S581 guardCap: with more points, unused ones block at most guardCap */ if (f.rocked) { f.guard = Math.floor(f.guard / 2); f.rocked = 0; }   /* S578: 1 per unused point (2 made every bout go the distance once intents came in) */ if (f.guard) say(G, G.turn, `hands up: blocks ${f.guard}`); f.intent = (HOOK.planIntent || planIntent)(G, G.turn); f.intent.spot = intentSpot(G, G.turn); f.intentStep = 0; f.intentDone = 0; }   /* the shown tile is where he goes: honest even if you move */ G.turn = 1 - G.turn; G.half++;
+function endTurn(G) { if (G.over) return; { const f = G.f[G.turn]; f.heavyLegs = 0; f.guard = Math.min(TUNE.guardCap || 99, Math.floor(Math.max(0, f.ap - (TUNE.lockPunch ? f.lockAp || 0 : 0)) / (TUNE.guardPer || 1))) + (TUNE.ctrGuard && f.stance ? 1 : 0);   /* S581 guardCap: with more points, unused ones block at most guardCap */ if (f.rocked) { f.guard = Math.floor(f.guard / 2); f.rocked = 0; }   /* S578: 1 per unused point (2 made every bout go the distance once intents came in) */ if (f.guard) say(G, G.turn, `hands up: blocks ${f.guard}`); f.intent = (HOOK.planIntent || planIntent)(G, G.turn); f.intent.spot = intentSpot(G, G.turn); f.intentStep = 0; f.intentDone = 0; }   /* the shown tile is where he goes: honest even if you move */ G.turn = 1 - G.turn; G.half++;
   if (G.half >= TURNS * 2) { const r = G.roundDealt, w = r[0] === r[1] ? -1 : r[0] > r[1] ? 0 : 1; G.roundLoser = w < 0 ? -1 : 1 - w;   /* (S578: a ring-generalship tiebreak was tried and dropped - it made feint spam win 53%) */ if (w >= 0) { G.score[w] += 10; G.score[1 - w] += 9; } else { G.score[0] += 10; G.score[1] += 10; }
     say(G, -1, `Round ${G.round} to ${w < 0 ? 'nobody (even)' : G.f[w].n} (${r[0]}-${r[1]} landed)`); G.roundDealt = [0, 0]; G.half = 0;
     if (G.round >= ROUNDS) { G.over = true; G.winner = G.score[0] === G.score[1] ? -1 : G.score[0] > G.score[1] ? 0 : 1; G.how = 'the judges'; say(G, -1, G.winner < 0 ? `A draw ${G.score[0]}-${G.score[1]}` : `${G.f[G.winner].n} wins on the judges ${Math.max(...G.score)}-${Math.min(...G.score)}`); return; }
