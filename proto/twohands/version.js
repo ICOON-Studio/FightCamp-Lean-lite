@@ -4,6 +4,11 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.581.7', date: '2026-11-29', items: [
+    'Grid fight: REBALANCED on an honest test bot (it now breathes and sets counters, as a player does - before, Iron won 83% for anyone who pressed Breathe). Every fighter now wins 42-56% on two fresh sets of dice.',
+    'Out-fighters: your free step each turn may now also be a step AWAY from him (footwork). The Cross reaches Long again. Iron power 8, base 7, chin 7; Truck power 8; Silk chin 5.',
+    'Bug fixed: when you are 2+ hand and foot speed quicker, his Slip & Cross really is too late now (it said so, then landed anyway).',
+  ] },
   { v: '0.581.6', date: '2026-11-29', items: [
     'Grid fight TRY-OUT - BOTH PLAN AT ONCE: open grid.html?sim=1. You plan your whole turn on a preview (his hidden counter and guard are not on it), press End turn, and your plan and his blind plan play out together: both men step first, then the faster punch lands first (Jab and Feint fastest, Uppercut slowest). Not balanced yet: on the bots the pressure fighters win too often (Iron 69%).',
   ] },

@@ -1,0 +1,3 @@
+GRID_SWEEP n=20 seed=34 jobs=4 set=iron.power:8,iron.base:7,truck.power:8,iron.chin:7 tune=outBack:1,crossMid:0 rock=-
+base                               worst  8  mean  3.5  blue 46  | truck 57, metronome 52, iron 51, snapshot 51, ghost 48, silk 42
+silk.chin:5                        worst  6  mean  4.2  blue 47  | silk 56, truck 55, metronome 52, snapshot 48, ghost 46, iron 44

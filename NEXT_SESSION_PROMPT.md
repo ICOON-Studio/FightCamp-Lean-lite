@@ -1,3 +1,24 @@
+## METHOD (S581, measured): BALANCE ON THE HONEST BOT. The fair bot never breathed and almost never set a counter (Fable, GRIDIDEAS1): every pre-S581 balance number flattered the rules (Iron 83% for a player who breathes). TUNE.botBreathe = 1 and TUNE.botCtr = 3 are ON in grid_rules.mjs: keep them on for every sweep. Sweeps beside the owner's game: jobs=4 at Idle priority.
+## METHOD (S580, measured): grid_sweep with paired dice, then the top candidate on 2 fresh seeds; `set=` puts attribute changes in the base.
+
+# S582 handover (written 2026-11-29, S581 - Opus 5.5)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S581_DIGEST.md`.
+
+## S582: DO THESE FIRST
+1. Ask him how v0.581.x plays: 5 points with HIS ramp (2-3-4-5), clinch for all, Take the angle, Rocked by chin, the referee, the
+   punch preview by position, `grid.html?sim=1` (both plan at once), the guide (8797/guide.html), watch.html (live league).
+2. Finish the honest-bot balance (S581 end state in S581_DIGEST "Balance on the honest bot"), then the agents' shared finding:
+   half the turns nobody punches, Mid is 9% of the fight, the Feint is a point pump - the judges' eye (judgeBusy 2) first, then
+   Opus change 1 (counters 1 + feint pays only on a counter) and change 2 (guard capped at his threat), measured on the honest bot.
+3. Both plan at once (SIMGRID1): pressure 69% (steps before punches) - the fix is a rule (steps and punches in one speed order).
+4. Build-up: BUILDUP1_BUILDER.md - drawn hand + Fatigue junk next, then the corner on it; a career page after.
+5. League 2: ChatGPT (`python proto/twohands/tools/gpt_league_relay.py play --bouts N` from the Bash tool; its Chrome on CDP 9333,
+   profile E:/FightCamp/tmp/gpt_profile2, the owner is signed in), Fable, Opus. Servers die with the session: page 8797
+   (`python proto/cardgame/serve.py 8797 twohands`), league 8798 (`node proto/twohands/site/grid_match_server.mjs`).
+6. Counter-puncher edge: with counters 2 for all the style has no edge (the guide says so); on the honest bot the counters are
+   at 47-57% anyway - give the style an edge only if the rebalance needs one (TUNE.ctrPerk 1 is ready).
+
 ## METHOD (S580, measured): BALANCE ON THE FIXED BOTS WITH THE SWEEP. The old fair-v-fair bot played ONE bout per pairing (no chance), the thinking opponent played ONE card a turn (since v0.579.11), and its look-ahead pictured the player as the plain bot - all fixed; every S579 balance number is void. Balance = `node proto/twohands/tools/grid_sweep.mjs n=20 seed=<new> jobs=6 [auto=1] [cand=...]` (paired dice, all cores), then the top candidate on 2 fresh seeds. The scorecard (`tools/grid_scorecard.mjs`) checks the owner's 7 points.
 ## METHOD (S578, owner): THE FIGHT IS THE GRID WITH ACTION POINTS. His step is HIDDEN since S580 (Q-356: "if you think we should hide it do it").
 
