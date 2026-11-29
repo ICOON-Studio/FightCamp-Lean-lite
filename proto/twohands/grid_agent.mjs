@@ -22,7 +22,7 @@ export function observe(G, k) { const f = G.f[k], o = G.f[1 - k], d = dist(f, o)
   const log = G.log.filter((l) => !l.secret || l.k === k).slice(-14).map((l) => `${l.k < 0 ? 'Ref' : l.k === k ? 'You' : 'Him'}: ${l.t}`);
   return { round: G.round, of_rounds: ROUNDS, turn_in_round: Math.floor(G.half / 2) + 1, of_turns: TURNS, your_turn: G.turn === k, over: G.over, judges: { you: G.score[k], him: G.score[1 - k] },
     landed_this_round: { you: G.roundDealt[k], him: G.roundDealt[1 - k] }, board: N, distance: d, range: RANGE(d), you: fighter(G, k, true), him: fighter(G, 1 - k, false),
-    cards: deck(f).map((id) => cardRow(G, k, id)), steps, can_plant: G.turn === k && !why(G, { kind: 'lock' }), can_push: G.turn === k && !why(G, { kind: 'push' }), can_spin: G.turn === k && !why(G, { kind: 'spin' }), can_clinch: G.turn === k && !why(G, { kind: 'clinch' }), can_angle: G.turn === k && !why(G, { kind: 'angle' }), log }; }
+    cards: deck(f).map((id) => cardRow(G, k, id)), steps, can_plant: G.turn === k && !why(G, { kind: 'lock' }), can_push: G.turn === k && !why(G, { kind: 'push' }), can_spin: G.turn === k && !why(G, { kind: 'spin' }), can_clinch: G.turn === k && !why(G, { kind: 'clinch' }), can_angle: G.turn === k && !why(G, { kind: 'angle' }), can_lean: G.turn === k && !why(G, { kind: 'lean' }), log }; }
 
 const mapOf = (G, k) => { const rows = []; for (let y = 0; y < N; y++) { let r = `${y} `; for (let x = 0; x < N; x++) r += G.f[k].x === x && G.f[k].y === y ? ' Y' : G.f[1 - k].x === x && G.f[1 - k].y === y ? ' H' : ' .'; rows.push(r); } return ['   ' + [...Array(N).keys()].join(' '), ...rows].join('\n'); };
 
@@ -59,6 +59,7 @@ export function parsePlan(txt) { const line = String(txt || '').split('\n').map(
     else if (/^push|^walk/.test(part)) out.push({ kind: 'push' });
     else if (/^spin/.test(part)) out.push({ kind: 'spin' });
     else if (/^clinch|^tie/.test(part)) out.push({ kind: 'clinch' });
+    else if (/^lean/.test(part)) out.push({ kind: 'lean' });
     else if (/^angle|^take the angle/.test(part)) out.push({ kind: 'angle' });
     else { const id = ALIAS[part] || ALIAS[part.replace(/[^a-z]/g, '')]; out.push(id ? { kind: 'card', card: id } : { kind: 'bad', what: part }); } }
   return out; }

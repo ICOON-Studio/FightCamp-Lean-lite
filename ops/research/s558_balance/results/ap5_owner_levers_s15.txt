@@ -1,0 +1,17 @@
+GRID_SWEEP n=10 seed=15 jobs=6 tune=ap:5,crossMid:1,ctrFull:1,refStay:1,ref:3 rock=-
+base                               worst 18  mean 12.8  blue 55  | ghost 68, snapshot 62, silk 59, truck 38, metronome 37, iron 37
+metronome.speed:8,snapshot.speed:7 worst 15  mean 11.5  blue 55  | ghost 64, silk 61, metronome 60, snapshot 43, truck 38, iron 35
+metronome.speed:8,snapshot.speed:7,tune:clinch:0 worst 23  mean  8.5  blue 55  | ghost 73, metronome 53, truck 47, silk 45, snapshot 43, iron 40
+metronome.speed:8,snapshot.speed:7,tune:apRamp:2 worst 10  mean  6.2  blue 46  | ghost 60, metronome 57, truck 52, silk 50, iron 42, snapshot 40
+metronome.speed:8,snapshot.speed:7,tune:tiredStep:1 worst 17  mean 11.8  blue 53  | ghost 67, metronome 61, silk 58, snapshot 47, truck 35, iron 33
+metronome.speed:8,snapshot.speed:7,tune:lean:1 worst 22  mean 15.2  blue 60  | ghost 69, silk 66, metronome 61, snapshot 41, truck 36, iron 28
+metronome.speed:8,snapshot.speed:7,tune:apRamp:2,tune:tiredStep:1,tune:lean:1 worst 22  mean   15  blue 45  | silk 66, metronome 65, ghost 65, snapshot 42, truck 36, iron 28
+
+RANKED (worst fighter's distance from 50, then the mean) - 1039 s, 2100 bouts
+metronome.speed:8,snapshot.speed:7,tune:apRamp:2 worst 10  mean  6.2  blue 46  | ghost 60, metronome 57, truck 52, silk 50, iron 42, snapshot 40
+metronome.speed:8,snapshot.speed:7 worst 15  mean 11.5  blue 55  | ghost 64, silk 61, metronome 60, snapshot 43, truck 38, iron 35
+metronome.speed:8,snapshot.speed:7,tune:tiredStep:1 worst 17  mean 11.8  blue 53  | ghost 67, metronome 61, silk 58, snapshot 47, truck 35, iron 33
+base                               worst 18  mean 12.8  blue 55  | ghost 68, snapshot 62, silk 59, truck 38, metronome 37, iron 37
+metronome.speed:8,snapshot.speed:7,tune:apRamp:2,tune:tiredStep:1,tune:lean:1 worst 22  mean   15  blue 45  | silk 66, metronome 65, ghost 65, snapshot 42, truck 36, iron 28
+metronome.speed:8,snapshot.speed:7,tune:lean:1 worst 22  mean 15.2  blue 60  | ghost 69, silk 66, metronome 61, snapshot 41, truck 36, iron 28
+metronome.speed:8,snapshot.speed:7,tune:clinch:0 worst 23  mean  8.5  blue 55  | ghost 73, metronome 53, truck 47, silk 45, snapshot 43, iron 40

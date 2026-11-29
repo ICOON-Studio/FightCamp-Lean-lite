@@ -1,0 +1,15 @@
+GRID_SWEEP n=10 seed=15 jobs=6 tune=ap:5,crossMid:1,ctrFull:1,refStay:1,ref:3,apRamp:2 rock=-
+base                               worst 14  mean  7.3  blue 46  | ghost 61, silk 59, truck 52, snapshot 51, iron 43, metronome 36
+metronome.speed:8,snapshot.speed:7 worst 10  mean  6.2  blue 46  | ghost 60, metronome 57, truck 52, silk 50, iron 42, snapshot 40
+metronome.speed:8,snapshot.speed:7,tune:acc:1 worst 14  mean    7  blue 54  | metronome 61, ghost 58, truck 53, iron 48, snapshot 46, silk 36
+metronome.speed:8,snapshot.speed:7,tune:acc:1,tune:crossMid:0 worst 22  mean 10.2  blue 50  | silk 62, metronome 61, ghost 58, truck 50, iron 42, snapshot 28
+metronome.speed:8,snapshot.speed:7,tune:acc:1,ghost.acc:6 worst 12  mean    6  blue 55  | ghost 58, metronome 56, truck 55, iron 48, snapshot 47, silk 38
+metronome.speed:8,snapshot.speed:7,tune:acc:1,ghost.cardio:6,snapshot.speed:8 worst 10  mean  6.3  blue 54  | truck 58, metronome 57, snapshot 55, iron 49, silk 43, ghost 40
+
+RANKED (worst fighter's distance from 50, then the mean) - 429 s, 1800 bouts
+metronome.speed:8,snapshot.speed:7 worst 10  mean  6.2  blue 46  | ghost 60, metronome 57, truck 52, silk 50, iron 42, snapshot 40
+metronome.speed:8,snapshot.speed:7,tune:acc:1,ghost.cardio:6,snapshot.speed:8 worst 10  mean  6.3  blue 54  | truck 58, metronome 57, snapshot 55, iron 49, silk 43, ghost 40
+metronome.speed:8,snapshot.speed:7,tune:acc:1,ghost.acc:6 worst 12  mean    6  blue 55  | ghost 58, metronome 56, truck 55, iron 48, snapshot 47, silk 38
+metronome.speed:8,snapshot.speed:7,tune:acc:1 worst 14  mean    7  blue 54  | metronome 61, ghost 58, truck 53, iron 48, snapshot 46, silk 36
+base                               worst 14  mean  7.3  blue 46  | ghost 61, silk 59, truck 52, snapshot 51, iron 43, metronome 36
+metronome.speed:8,snapshot.speed:7,tune:acc:1,tune:crossMid:0 worst 22  mean 10.2  blue 50  | silk 62, metronome 61, ghost 58, truck 50, iron 42, snapshot 28

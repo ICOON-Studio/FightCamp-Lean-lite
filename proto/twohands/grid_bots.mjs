@@ -8,7 +8,7 @@
 //                        HABITS: how often you step out of his red tiles, counter his shown punch (straight or hook), or guard
 //                        it, and which punches you throw - then shows the punch you answer worst and sets the counter for the
 //                        punch you throw most. 1 turn in 4 it plays the plain plan, so it is not a fixed line itself.
-import { apTurn, CARDS, N, TUNE, FAST, deck, dist, why, act, botAction, stepCost, apOf, intentSpot, planIntent, withSecond, spd, pow } from './grid_rules.mjs';
+import { accAt, apTurn, CARDS, N, TUNE, FAST, deck, dist, why, act, botAction, stepCost, apOf, intentSpot, planIntent, withSecond, spd, pow } from './grid_rules.mjs';
 
 // what the fair bot may read of his next turn: 'full' (step + both punches, as the page shows), 'nosecond' (the second punch
 // hidden), 'none' (nothing shown: it guards against his best punch after one step in). A liar opponent is the tool's job
@@ -61,6 +61,7 @@ function score(G, k, P, cards, guess) { const f = G.f[k], o = G.f[1 - k], d = di
     if (C.type === 'C') { myCtr = c; continue; }
     if (C.move) away = 1;
     let dmg = C.dmg + ((c === 'jab' || c === 'jabmove') && d === 3 && f.a.reach < 8 ? -1 : 0) + Math.max(c === 'cross' && last === 'jab' ? 1 : 0, P.mom >= 2 ? 1 : 0, C.ap >= 2 && pow(f) >= 8 ? 1 : 0, (onRopes(o) && !(TUNE.body && (o.a.base || 0) >= 8)) ? 1 : 0); last = c;
+    dmg *= accAt(f, C, d);
     if (ang) { ang = 0; dealt += dmg + (C.drain ? 0.5 : 0); continue; }   /* S581 Take the angle: past his guard and his counter (which stays set) */
     let q = 0; if (p) { const beat = TUNE.speedCounter && C.kind === 'straight' && guess.kind === 'straight' && spd(f) - spd(o) >= FAST; if (!beat && guess.kind === C.kind && CARDS[guess.card].reach.includes(d)) { q = p; taken += p * (CARDS[guess.card].dmg + (pow(o) >= 8 ? 1 : 0)); } p = 0; }
     const zf = !TUNE.guardZone ? 1 : f.sawGz ? (f.sawGz === C.zone ? 1 : 0) : C.zone === 'head' ? BOTCFG.gzHead : 1 - BOTCFG.gzHead, b = Math.min(Math.max(0, og - (C.round ? 1 : 0)), dmg) * zf; og -= b; dealt += (1 - q) * (dmg - b) + (C.drain ? 0.5 : 0); }
@@ -88,7 +89,7 @@ function playOut(G, k, acts, ctr) { const C = structuredClone(G), o = C.f[1 - k]
 export function fairPlan(G, k) { const f = G.f[k], guess = guessCounter(G, k), all = [];
   let lists = cardLists(f); if (f.must === 'attack') { const a = lists.filter((l) => l.some((c) => (CARDS[c].type === 'A' || (TUNE.feintShow && CARDS[c].type === 'F')) && CARDS[c].reach.includes(dist(f, G.f[1 - k])))); if (a.length) lists = a; } else if (f.must === 'sit') lists = lists.filter((l) => !l.some((c) => (CARDS[c].type === 'A' && !(TUNE.outJabSit && f.style === 'out' && c === 'jab')) || (TUNE.feintShow && CARDS[c].type === 'F')));   /* feintShow: a Feint keeps an "attacks" promise; "sits back" holds none */
   for (const P of paths(G, k)) for (const cards of lists) { const s = score(G, k, P, cards, guess); if (s > -1e8) all.push({ P, cards, s }); }
-  if ((TUNE.push || TUNE.spin || TUNE.clinch || TUNE.angle) && !f.noStep && !f.must) for (const Pin of paths(G, k).filter((P) => dist(P, G.f[1 - k]) === 1)) for (const pre of ['push', 'spin', 'clinch', 'angle']) {   /* S580 Close moves: step in (or stay), push / spin on a copy, then the best cards from where everyone stands */
+  if ((TUNE.push || TUNE.spin || TUNE.clinch || TUNE.angle || TUNE.lean) && !f.noStep && !f.must) for (const Pin of paths(G, k).filter((P) => dist(P, G.f[1 - k]) === 1)) for (const pre of ['push', 'spin', 'clinch', 'angle', 'lean']) {   /* S580 Close moves: step in (or stay), push / spin on a copy, then the best cards from where everyone stands */
     const C = structuredClone(G); for (const st of Pin.steps) if (!why(C, { kind: 'step', x: st.x, y: st.y })) act(C, { kind: 'step', x: st.x, y: st.y }); if (C.over || C.turn !== k || why(C, { kind: pre })) continue; act(C, { kind: pre }); if (pre === 'clinch' && !C.over) { all.push({ P: { x: C.f[k].x, y: C.f[k].y, ap: 0, mom: 0, steps: Pin.steps, closer: 0 }, cards: [], s: worth(C, k) - worth(G, k), pre, preAfterSteps: 1 }); continue; } if (C.over || C.turn !== k) continue;
     const g2 = guessCounter(C, k), P0 = { x: C.f[k].x, y: C.f[k].y, ap: 0, mom: C.f[k].mom, steps: [], closer: 0 }, pushed = C.f[1 - k].x !== G.f[1 - k].x || C.f[1 - k].y !== G.f[1 - k].y;
     for (const cards of cardLists(C.f[k])) { const s = score(C, k, P0, cards, g2); if (s > -1e8) all.push({ P: { ...P0, steps: Pin.steps }, cards, s: s + (pushed ? 0.2 : 0), pre, preAfterSteps: 1 }); } }
