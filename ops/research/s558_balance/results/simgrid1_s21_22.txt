@@ -1,0 +1,2 @@
+SIMGRID1 n=4 seed=21 bouts=120 stoppages=54% 136s | iron 69, truck 63, ghost 54, snapshot 43, metronome 40, silk 33
+SIMGRID1 n=4 seed=22 bouts=120 stoppages=58% 139s | iron 69, truck 60, metronome 58, ghost 45, snapshot 35, silk 34

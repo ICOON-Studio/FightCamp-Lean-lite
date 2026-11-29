@@ -49,7 +49,7 @@ class Chat:
         parts = t.split("ChatGPT said:")[1:]
         return [p.split("ChatGPT can make mistakes")[0].split("You said:")[0].strip() for p in parts]
     def say(self, text: str, timeout: int = 300) -> str:
-        n0 = len(self._answers())
+        a0 = self._answers(); prev = a0[-1] if a0 else None   # ChatGPT folds old messages in a long chat: compare the LAST answer, not the count
         box = self.page.locator(BOX).first
         box.click()
         self.page.keyboard.insert_text(text)
@@ -59,11 +59,14 @@ class Chat:
         while time.time() - t0 < timeout:   # wait for a new answer that has stopped growing for ~4 s
             time.sleep(2)
             a = self._answers()
-            if len(a) > n0 and a[-1]:
+            if a and a[-1] and a[-1] != prev:
                 same = same + 1 if a[-1] == last else 0
                 last = a[-1]
                 if same >= 2 and not self.page.locator(STOP).count():
                     return last
+        a = self._answers()
+        if a and "PLAN:" in a[-1]:   # it answered but the page never settled: take what is there
+            return a[-1]
         raise TimeoutError("no answer from ChatGPT")
 
 def plan_of(answer: str) -> str:

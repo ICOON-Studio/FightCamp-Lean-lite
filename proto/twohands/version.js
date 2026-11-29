@@ -4,6 +4,9 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.581.6', date: '2026-11-29', items: [
+    'Grid fight TRY-OUT - BOTH PLAN AT ONCE: open grid.html?sim=1. You plan your whole turn on a preview (his hidden counter and guard are not on it), press End turn, and your plan and his blind plan play out together: both men step first, then the faster punch lands first (Jab and Feint fastest, Uppercut slowest). Not balanced yet: on the bots the pressure fighters win too often (Iron 69%).',
+  ] },
   { v: '0.581.5', date: '2026-11-29', items: [
     'NEW PAGE - How it works (guide.html; a How it works link on the fight page and a board button): every rule, card, move, condition and term, read live from the rules running now, with a search box. Switched-off mechanics show greyed.',
     'NEW PAGE - Watch the league live (watch.html): league bouts as they are played. The board button glows red while a bout is on.',

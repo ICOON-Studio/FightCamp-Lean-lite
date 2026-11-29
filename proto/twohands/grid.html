@@ -66,6 +66,7 @@ button:hover{border-color:var(--gold)}button.on{border-color:var(--gold);color:v
 <script src="version.js"></script>
 <script type="module">
 import { tileText, punchFrom } from './grid_preview.mjs';
+import { simStart, exchange, botPlan } from './grid_simul.mjs';
 import { useKick, newGame, act, why, botAction, CARDS, POOL, deck, dist, RANGE, stepCost, apOf, STYLE_N, PERK, N, intentTiles, intentText, intentSpot, speedText, bodyText, conditionTags, HOOK, TUNE } from './grid_rules.mjs';
 import { smartIntent, fairCards } from './grid_bots.mjs';
 if (new URLSearchParams(location.search).get('cond') === '1') TUNE.condition = 1;
@@ -103,7 +104,16 @@ function actBar() { const bar = $('acts'), mine = G.turn === 0 && !busy && !G.ov
   bar.innerHTML = ''; for (const [m, cls, lbl] of [['move', 'mv', 'MOVE'], ['defend', 'df', 'DEFEND'], ['attack', 'at', 'ATTACK']]) { const n = usable(m), b = document.createElement('button');
     b.className = `ab ${cls}${mode === m ? ' sel' : ''}${n ? '' : ' none'}`; b.innerHTML = `${ICON[m]}<span>${lbl}</span><span class="n">${n ? `${n} ${m === 'move' ? 'tiles' : 'ready'}` : 'none now'}</span>`;
     b.onclick = () => { mode = m; draw(); }; bar.appendChild(b); } }
-function start() { G = newGame($('selA').value, $('selB').value); G.f[0].isFree = 1; seen = 0; $('log').innerHTML = ''; $('over').style.display = 'none'; draw(); if (G.turn === 1 && !G.over) botRun(); }   /* S580: with loserFirst the coin can give him round 1 */
+/* S581 SIMGRID1 (owner: "you can try that too"): ?sim=1 - BOTH PLAN AT ONCE. You play your turn on a PREVIEW (his
+   hidden counter and guard are not on it); End turn plays your plan and his blind plan together (steps first, then the
+   faster card). The real bout is SIMG.real; G is the preview while you plan. */
+const SIM = new URLSearchParams(location.search).get('sim') === '1'; let SIMG = null;
+function simPreview() { const P = structuredClone(SIMG.real); P.turn = 0; P.f[1].stance = null; P.f[1].guard = 0; P.f[1].intent = null; P.f[1].shownIntent = null; P.simPlan = []; return P; }
+function simResolve() { const R = SIMG.real, mine = G.simPlan || [], his = botPlan(R, 1), n0 = R.log.length; exchange(R, [mine, his]); SIMG.real = R;
+  G = R.over ? R : simPreview(); $('log').innerHTML = ''; seen = 0; draw(); flash(R.log.slice(n0)); }   /* the preview's own lines go; the log is redrawn from the real bout */
+function start() { G = newGame($('selA').value, $('selB').value); G.f[0].isFree = 1; seen = 0; $('log').innerHTML = ''; $('over').style.display = 'none';
+  if (SIM) { simStart(G); SIMG = { real: G }; G = simPreview(); draw(); return; }
+  draw(); if (G.turn === 1 && !G.over) botRun(); }   /* S580: with loserFirst the coin can give him round 1 */
 function gauge(lbl, v, max, col) { return `<div class="lab"><span>${lbl}</span><span>${v} / ${max}</span></div><div class="bar"><i style="width:${(100 * v) / max}%;background:${col}"></i></div>`; }
 function panel(k) { const f = G.f[k], me = k === 0, pip = (n, m, cls) => `<div class="pips">${Array.from({ length: m }, (_, i) => `<b class="${i < n ? cls : ''}"></b>`).join('')}</div>`;
   return `<h2 style="color:${me ? 'var(--blue)' : 'var(--red)'}">${me ? 'You' : 'Him'} - ${f.n}</h2><div class="st">${STYLE_N[f.style]}</div>`
@@ -160,7 +170,9 @@ function flash(lines) { for (const e of lines) { const m = /lands (\d+)/.exec(e.
 function badges(card) { const b = $('board'); b.querySelectorAll('.pv').forEach((e) => e.remove()); if (!card) return; const A = G.f[0];
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const here = x === A.x && y === A.y; if (!here && why(G, { kind: 'step', x, y })) continue; const r = punchFrom(G, 0, card, { x, y }); if (!r.ok) continue;
     const t = b.children[y * N + x], e = document.createElement('div'); e.className = 'pv'; e.textContent = r.through; t.appendChild(e); } }
-function doAct(a) { if (busy || G.over) return; const lines = act(G, a); draw(); flash(lines); if (G.turn === 1 && !G.over) botRun(); }
+function doAct(a) { if (busy || G.over) return;
+  if (SIM) { if (a.kind === 'end') return simResolve(); const h0 = G.half; act(G, a); G.simPlan.push(a); if (G.half !== h0 || G.turn !== 0) return simResolve(); draw(); return; }   /* the preview: nothing he hides is on it */
+  const lines = act(G, a); draw(); flash(lines); if (G.turn === 1 && !G.over) botRun(); }
 async function botRun() { busy = true; draw(); const wait = (ms) => new Promise((r) => setTimeout(r, ms)); let n = 0; await wait(500);
   while (G.turn === 1 && !G.over && n++ < 14) { const lines = act(G, botAction(G)); draw(); flash(lines); await wait(650); }
   busy = false; draw(); }
