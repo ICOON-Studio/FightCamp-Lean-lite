@@ -5034,12 +5034,15 @@
    "seat": "dola",
    "brief": "research/TASK_PCSTEAM1.md",
    "stem": "PCSTEAM1_DOLA",
-   "status": "sent",
+   "status": "answered",
    "queued_at": "2026-11-28 20:54",
    "tries": 0,
    "sent_at": "2026-11-28 20:54",
    "pid": 53264,
-   "transcript": "AgentComms/seat_logs/SQ343_dola.txt"
+   "transcript": "AgentComms/seat_logs/SQ343_dola.txt",
+   "answered_at": "2026-11-28 21:10",
+   "answer": "research/PCSTEAM1_DOLA_2.md",
+   "seen_by_claude": true
   },
   {
    "id": "SQ344",
@@ -5102,8 +5105,23 @@
    "seat": "dola",
    "brief": "research/TASK_PCVIEW1.md",
    "stem": "PCVIEW1_DOLA",
-   "status": "queued",
+   "status": "answered",
    "queued_at": "2026-11-28 21:05",
+   "tries": 0,
+   "sent_at": "2026-11-28 21:40",
+   "pid": 16652,
+   "transcript": "AgentComms/seat_logs/SQ349_dola.txt",
+   "answered_at": "2026-11-28 22:10",
+   "answer": "research/PCVIEW1_DOLA.md",
+   "seen_by_claude": true
+  },
+  {
+   "id": "SQ350",
+   "seat": "dola",
+   "brief": "research/TASK_GRIDIDEAS1.md",
+   "stem": "GRIDIDEAS1_DOLA",
+   "status": "queued",
+   "queued_at": "2026-11-29 16:49",
    "tries": 0
   }
  ]

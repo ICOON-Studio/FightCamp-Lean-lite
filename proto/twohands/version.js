@@ -4,6 +4,16 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.581.5', date: '2026-11-29', items: [
+    'NEW PAGE - How it works (guide.html; a How it works link on the fight page and a board button): every rule, card, move, condition and term, read live from the rules running now, with a search box. Switched-off mechanics show greyed.',
+    'NEW PAGE - Watch the league live (watch.html): league bouts as they are played. The board button glows red while a bout is on.',
+    'Fight: the counter-puncher panel now says honestly that his edge (cheaper counters) is gone since counters cost 2 points for everyone.',
+  ] },
+  { v: '0.581.4', date: '2026-11-29', items: [
+    'Grid fight: MORE POINTS (your call) with YOUR RAMP - each round both start with 2 action points, then 3, 4, and 5 from the fourth turn on. Balanced on two fresh sets of dice: every fighter wins 44-57%.',
+    'Grid fight: the clinch (Tie him up) is a move every boxer has at Close. The referee: after 3 turns in a row with no punch thrown he calls Box! - the man who backed off most cannot step away on his next turn.',
+    'Grid fight: to balance 5 points - Cross is Mid only again (still different from the Lead Hook: a straight 4, +1 after a Jab), a counter costs 2 points for everyone, Iron power 9, Ghost chin 4, Metronome hand and foot speed 8.',
+  ] },
   { v: '0.581.3', date: '2026-11-29', items: [
     'Grid fight: compare a punch by position (your ask). Hover a punch card: every tile you can stand on shows in yellow what that punch would get through from there. In the Move menu, hover a tile: every punch you could throw from it, with what changes (momentum, ropes, his guard, Long range, his quick jab as you step in).',
   ] },

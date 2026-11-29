@@ -1,0 +1,9 @@
+GRID_SWEEP n=20 seed=16 jobs=12 set=metronome.speed:8,snapshot.speed:7 tune=ap:5,crossMid:1,ctrFull:1,refStay:1,ref:3,apRamp:2 rock=-
+base                               worst 12  mean  6.8  blue 52  | metronome 62, ghost 59, silk 50, truck 49, iron 41, snapshot 40
+iron.base:7,ghost.chin:4           worst 13  mean  5.8  blue 51  | metronome 63, silk 53, truck 52, ghost 48, iron 46, snapshot 39
+iron.power:9,ghost.chin:4,snapshot.chin:6 worst 10  mean  3.3  blue 53  | metronome 60, silk 50, truck 50, ghost 50, iron 49, snapshot 41
+
+RANKED (worst fighter's distance from 50, then the mean) - 300 s, 1800 bouts
+iron.power:9,ghost.chin:4,snapshot.chin:6 worst 10  mean  3.3  blue 53  | metronome 60, silk 50, truck 50, ghost 50, iron 49, snapshot 41
+base                               worst 12  mean  6.8  blue 52  | metronome 62, ghost 59, silk 50, truck 49, iron 41, snapshot 40
+iron.base:7,ghost.chin:4           worst 13  mean  5.8  blue 51  | metronome 63, silk 53, truck 52, ghost 48, iron 46, snapshot 39

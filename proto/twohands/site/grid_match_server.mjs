@@ -52,11 +52,16 @@ function view(M, k) { const G = M.G, me = M.names[k], him = M.names[1 - k];
 setInterval(() => { for (const M of matches.values()) if (!M.G.over && Date.now() - M.last > LIMIT) { M.G.log.push({ k: M.G.turn, t: '(too slow: the turn ends)', round: M.G.round }); act(M.G, { kind: 'end' }); tick(M); } }, 10000);
 
 const body = (req) => new Promise((ok) => { let s = ''; req.on('data', (c) => { s += c; if (s.length > 1e5) req.destroy(); }); req.on('end', () => { try { ok(JSON.parse(s || '{}')); } catch { ok({}); } }); });
-const send = (res, code, v) => { res.writeHead(code, { 'Content-Type': typeof v === 'string' ? 'text/plain; charset=utf-8' : 'application/json' }); res.end(typeof v === 'string' ? v : JSON.stringify(v)); };
+const send = (res, code, v) => { res.writeHead(code, { 'Content-Type': typeof v === 'string' ? 'text/plain; charset=utf-8' : 'application/json', 'Access-Control-Allow-Origin': '*' }); res.end(typeof v === 'string' ? v : JSON.stringify(v)); };
 http.createServer(async (req, res) => { const u = new URL(req.url, 'http://x'), q = Object.fromEntries(u.searchParams), p = u.pathname;
+  if (req.method === 'OPTIONS') { res.writeHead(204, { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'content-type', 'Access-Control-Allow-Private-Network': 'true' }); return res.end(); }   /* S581: the ChatGPT seat plays from its own https tab (a relay script in the page) */
   try {
     if (p === '/api/help') return send(res, 200, `${RULES}\n\n${HOWTO}\n\nAPI: see the top of grid_match_server.mjs; from a console use tools/grid_play.mjs.`);
     if (p === '/api/lobby') return send(res, 200, { players: Object.keys(players), waiting: queue.map((x) => x.name), live: [...matches.values()].filter((M) => !M.G.over).map((M) => ({ id: M.id, names: M.names, round: M.G.round, turn: M.names[M.G.turn] })), table: Object.entries(TABLE).sort((a, b) => b[1].elo - a[1].elo).map(([n, r]) => ({ name: n, ...r, elo: Math.round(r.elo) })) });
+    if (p === '/api/watch') { const M = matches.get(String(q.match || '')) || [...matches.values()].filter((x) => !x.G.over).pop() || [...matches.values()].pop(); if (!M) return send(res, 200, { none: true });   /* S581 owner: 'make the matches played on the league to be watched live by me' - public state only (hidden counters and secret log lines stay hidden) */
+      const G = M.G; return send(res, 200, { match: M.id, names: M.names, round: G.round, half: G.half, turn: G.over ? null : M.names[G.turn], score: G.score, over: G.over, winner: G.over ? (G.winner < 0 ? 'draw' : M.names[G.winner]) : null, how: G.how || '',
+        f: G.f.map((f) => ({ id: f.id, n: f.n, style: f.style, x: f.x, y: f.y, head: f.head, headMax: f.headMax, body: f.body, bodyMax: f.bodyMax, st: f.st, stMax: f.stMax, ap: f.ap, guard: f.guard, mom: f.mom, locked: !!f.locked, rocked: !!f.rocked })),
+        log: G.log.filter((l) => !l.secret).map((l) => ({ k: l.k, t: l.t, round: l.round })) }); }
     if (req.method !== 'POST' && p !== '/api/wait') return send(res, 404, { error: 'unknown' });
     const b = req.method === 'POST' ? await body(req) : q;
     if (p === '/api/join') { const name = String(b.name || '').replace(/[^\w .:#-]/g, '').slice(0, 32); if (!name || name.startsWith('house:')) return send(res, 400, { error: 'a name, please' });

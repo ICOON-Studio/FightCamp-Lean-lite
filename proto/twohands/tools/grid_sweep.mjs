@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 if (!isMainThread) {   // ---- a worker: play its share of bouts for one candidate
   const { newGame, act, POOL, TUNE, useKick } = await import('../grid_rules.mjs'), { fairAction, BOTCFG } = await import('../grid_bots.mjs');
   const { cand, base, jobs, me } = workerData; BOTCFG.info = 'none'; BOTCFG.reply = 'fair';
-  if (base.kick) useKick(1); for (const [k, v] of Object.entries(base.tune)) TUNE[k] = v; if (base.rock) TUNE.rockMode = base.rock;
+  if (base.kick) useKick(1); for (const [k, v] of Object.entries(base.tune)) TUNE[k] = v; for (const c of base.set) POOL[c.id].a[c.attr] = c.v; if (base.rock) TUNE.rockMode = base.rock;
   for (const c of cand.changes) { if (c.tune) TUNE[c.tune] = c.v; else POOL[c.id].a[c.attr] = c.v; }
   const ids = Object.keys(POOL), W = Object.fromEntries(ids.map((i) => [i, [0, 0]])); let t = 0, blue = 0, n = 0;
   for (const a of ids) for (const b of ids) { if (a === b) continue; for (let i = 0; i < base.n; i++) { if (t++ % jobs !== me) continue;
@@ -24,19 +24,20 @@ if (!isMainThread) {   // ---- a worker: play its share of bouts for one candida
   parentPort.postMessage({ W, blue, n });
 } else {   // ---- the main thread: candidates, workers, the ranking
   const arg = Object.fromEntries(process.argv.slice(2).map((x) => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1)]; }));
-  const JOBS = Math.min(+(arg.jobs || 6), os.cpus().length), base = { n: +(arg.n || 10), seed: +(arg.seed || 7), rock: arg.rock, kick: +(arg.kick || 0), tune: {} };
+  const JOBS = Math.min(+(arg.jobs || 6), os.cpus().length), base = { n: +(arg.n || 10), seed: +(arg.seed || 7), rock: arg.rock, kick: +(arg.kick || 0), tune: {}, set: [] };   /* set=iron.speed:6,ghost.cardio:6 - attribute changes in the base of every candidate (auto sweeps from there) */
   for (const kv of (arg.tune || '').split(',').filter(Boolean)) { const [k, v] = kv.split(':'); base.tune[k] = +v; }
+  for (const kv of (arg.set || '').split(',').filter(Boolean)) { const [ia, v] = kv.split(':'); const [id, attr] = ia.split('.'); base.set.push({ id, attr, v: +v }); }
   const parse = (txt) => ({ name: txt, changes: txt === 'base' ? [] : txt.split(',').map((c) => { const p = c.split(':'); return p[0] === 'tune' ? { tune: p[1], v: +p[2] } : { id: p[0].split('.')[0], attr: p[0].split('.')[1], v: +p[1] }; }) });
   const run = (cand) => Promise.all([...Array(JOBS).keys()].map((me) => new Promise((ok, bad) => { const w = new Worker(fileURLToPath(import.meta.url), { workerData: { cand, base, jobs: JOBS, me } }); w.on('message', ok); w.on('error', bad); })))
     .then((parts) => { const W = {}; let blue = 0, n = 0; for (const p of parts) { blue += p.blue; n += p.n; for (const [id, [w, m]] of Object.entries(p.W)) { W[id] ||= [0, 0]; W[id][0] += w; W[id][1] += m; } }
       const pct = Object.fromEntries(Object.entries(W).map(([id, [w, m]]) => [id, Math.round((100 * w) / m)])), dev = Object.values(pct).map((p) => Math.abs(p - 50));
       return { cand: cand.name, pct, worst: Math.max(...dev), mean: +(dev.reduce((a, b) => a + b, 0) / dev.length).toFixed(1), blue: Math.round((100 * blue) / n), n }; });
   const t0 = Date.now(), res = [], show = (r) => console.log(`${r.cand.padEnd(34)} worst ${String(r.worst).padStart(2)}  mean ${String(r.mean).padStart(4)}  blue ${r.blue}  | ${Object.entries(r.pct).sort((a, b) => b[1] - a[1]).map(([id, p]) => `${id} ${p}`).join(', ')}`);
-  console.log(`GRID_SWEEP n=${base.n} seed=${base.seed} jobs=${JOBS} tune=${arg.tune || '-'} rock=${arg.rock || '-'}`);
+  console.log(`GRID_SWEEP n=${base.n} seed=${base.seed} jobs=${JOBS} set=${arg.set || '-'} tune=${arg.tune || '-'} rock=${arg.rock || '-'}`);
   const cands = (arg.cand || 'base').split(';').map((s) => s.trim()).filter(Boolean);
   if (!cands.includes('base')) cands.unshift('base');
   const r0 = await run(parse('base')); res.push(r0); show(r0);
-  if (arg.auto) { const { POOL, useKick } = await import('../grid_rules.mjs'); if (base.kick) useKick(1); for (const [id, p] of Object.entries(r0.pct)) { if (p >= 45 && p <= 55) continue;
+  if (arg.auto) { const { POOL, useKick } = await import('../grid_rules.mjs'); if (base.kick) useKick(1); for (const c of base.set) POOL[c.id].a[c.attr] = c.v; for (const [id, p] of Object.entries(r0.pct)) { if (p >= 45 && p <= 55) continue;
     for (const [attr, v] of Object.entries(POOL[id].a)) for (const d of [-1, 1]) if (v + d >= 1 && v + d <= 10) cands.push(`${id}.${attr}:${v + d}`); } }
   for (const c of cands.filter((c) => c !== 'base')) { const r = await run(parse(c)); res.push(r); show(r); }
   console.log(`\nRANKED (worst fighter's distance from 50, then the mean) - ${((Date.now() - t0) / 1000).toFixed(0)} s, ${res.reduce((a, r) => a + r.n, 0)} bouts`);

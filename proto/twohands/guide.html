@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puncher's Chance - How it works (the rules as they run now)</title>
+<!-- S581 owner: "make a glossary (or how they call that thing in the games that explains all mechanics, terms etc) for our
+     game as a guide to understand the active live rules". Games call it a codex / compendium. This page READS THE LIVE
+     RULES (grid_rules.mjs: TUNE switches, CARDS, POOL, PERK) every time it opens, so it never drifts from the game. -->
+<style>
+:root { --bg: #14161a; --pan: #1d2026; --txt: #e7e9ee; --dim: #9aa3b2; --gold: #ffd166; --blue: #3b82f6; --red: #e5484d; --off: #5b6270; }
+* { box-sizing: border-box; } body { margin: 0; background: var(--bg); color: var(--txt); font: 16px/1.5 system-ui, sans-serif; }
+header { position: sticky; top: 0; z-index: 2; background: #101216; border-bottom: 1px solid #2a2e36; padding: 12px 24px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+header b { font-size: 20px; letter-spacing: .04em; } #ver { color: var(--dim); }
+#q { margin-left: auto; width: 280px; padding: 7px 12px; border-radius: 8px; border: 1px solid #333a45; background: var(--pan); color: var(--txt); font-size: 15px; }
+nav { padding: 8px 24px; background: #101216; border-bottom: 1px solid #2a2e36; position: sticky; top: 56px; z-index: 1; }
+nav a { color: var(--dim); text-decoration: none; margin-right: 14px; font-size: 14px; } nav a:hover { color: var(--gold); }
+main { max-width: 1180px; margin: 0 auto; padding: 18px 24px 60px; }
+h2 { color: var(--gold); margin: 34px 0 10px; font-size: 22px; border-bottom: 1px solid #2a2e36; padding-bottom: 6px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+.e { background: var(--pan); border-radius: 10px; padding: 12px 14px; } .e h4 { margin: 0 0 4px; font-size: 16px; }
+.e .tag { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin-left: 6px; }
+.e p { margin: 4px 0 0; color: #cfd3db; font-size: 15px; } .e .num { color: var(--gold); font-variant-numeric: tabular-nums; }
+.e.off { opacity: .5; } .e.off h4::after { content: ' (off in this version)'; color: var(--off); font-size: 13px; font-weight: 400; }
+.chip { display: inline-block; font-size: 12px; border-radius: 4px; padding: 1px 6px; margin-right: 4px; background: #2a2e36; color: var(--dim); }
+.chip.y { background: #3a3320; color: var(--gold); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { padding: 6px 8px; border-bottom: 1px solid #2a2e36; text-align: left; } th { color: var(--dim); font-weight: 500; }
+.hide { display: none !important; }
+</style></head><body>
+<header><b>PUNCHER'S CHANCE</b><span>How it works</span><span id="ver"></span><input id="q" placeholder="Search a term: guard, rocked, clinch..."></header>
+<nav id="nav"></nav>
+<main id="main">Loading the live rules...</main>
+<script type="module">
+import { CARDS, TUNE, POOL, PERK, STYLE_N, DISCIPLINES, N, FAST, rockAt, apTurn } from './grid_rules.mjs';
+const AP_RAMP = TUNE.apRamp ? `${TUNE.apRamp}, then +1 each turn up to ${apTurn()} (every round starts again at ${TUNE.apRamp})` : `${apTurn()} every turn`;
+const ON = (k) => !!TUNE[k];
+const e = (title, text, opt = {}) => ({ title, text, ...opt });
+const S = [];   // sections: { id, title, items: [entry] }
+const sec = (id, title, items) => S.push({ id, title, items });
+
+sec('basics', 'The bout', [
+  e('The ring', `A ${N} x ${N} grid of tiles. You are blue, he is red. You move one tile at a time, in any of the 8 directions.`),
+  e('Distance and range', 'Distance = the larger of the across and the up-down gap in tiles. <span class="num">1 = Close</span>, <span class="num">2 = Mid</span>, <span class="num">3 = Long</span>, 4+ = out of reach. Every punch says which ranges it reaches (the C / M / L marks on its card).'),
+  e('Rounds and turns', '3 rounds of 6 turns each. Turns alternate: you play your whole turn, then he plays his.'),
+  e('Who opens', ON('loserFirst') ? 'A coin decides who opens round 1. After that, the man who lost a round opens the next one (an even round: the other man).' : 'Blue opens rounds 1 and 3, red opens round 2.'),
+  e('Winning', 'Knock his HEAD or his BODY bar down to 0 (a KO, or a KO to the body). If both are still standing after 3 rounds, the judges decide.'),
+  e('The judges', 'Each round goes to the man who LANDED more damage in it: 10-9. An even round is 10-10. The bout goes to the higher total; equal totals are a draw.'),
+]);
+sec('turn', 'Your turn: action points, guard, stamina', [
+  e('Action points', `What you can do in a turn. You get ${AP_RAMP}. Steps, punches, counters and moves cost points.`, { tag: 'core' }),
+  e('Guard (hands up)', `Points you do NOT spend become your guard until your next turn: each one blocks 1 damage of his punches${TUNE.guardCap ? ` (at most ${TUNE.guardCap})` : ''}. Each block costs you 1 stamina. So a turn is always a choice: spend points to hurt him, or keep them to cover up.`, { tag: 'core' }),
+  e('Stamina', 'Punches cost stamina (the number on the card). You get some back at the start of each of your turns (2 with cardio 7+, else 1; 1 less when your legs are going) and 4 more between rounds. Under a third of your stamina you are TIRED.'),
+  e('Cooldown', 'After you use a card it rests that many of your turns before you can use it again (the "cooldown" on the card).'),
+  e('The same punch again', 'Throwing the same punch twice in one turn costs 1 more point each time (Jab, Jab = 1 + 2).' + (ON('body') ? ' A boxer with boxing skill 8+ throws a double jab at no extra cost.' : '')),
+  e('One bonus at most', 'A punch gets at most ONE +1 damage bonus, even if several apply: the Jab-Cross chain, momentum 2+, power 8+ on a 2-point punch, or him on the ropes.'),
+]);
+sec('move', 'Moving', [
+  e('A step', 'Costs 1 point. Your style makes one step a turn FREE (see Styles).' + (ON('noBackRule') ? '' : '')),
+  e('Momentum', 'Every step closer to him +1 momentum (max 3), every step away -1. At 2+ your punches do +1. A counter that catches you resets it.'),
+  e('The ropes', 'A man on the edge tiles is on the ropes: punches at him do +1' + (ON('body') ? ', unless his base is 8+ (he holds his ground)' : '') + '.'),
+  e('Plant your feet', 'Stand your ground: from your next turn +1 action point every turn, for punches only, while your feet stay planted. A step frees you (and the extra point is lost). If he steps out of reach of all your punches you are freed.', { off: !ON('lock') }),
+  e('Walk him back (push)', 'At Close, 1 point + 1 stamina: drive him one tile straight back and follow (+1 momentum). The ropes stop him: he is pinned. A man with base 8+ holds his ground against a lower base.', { off: !ON('push') }),
+  e('Spin out', 'At Close, 2 points + 1 stamina: pivot round him and swap places, so now he has the ropes. Only works if your hand & foot speed or your flexibility is above his; otherwise he reads it and you stay put.', { off: !ON('spin') }),
+  e('Take the angle', 'At Close, 1 point + 1 stamina, once a turn: step around him. Your next punch this turn goes past his guard AND past any counter he has set (the counter stays). Needs hand & foot speed at least his, or he turns with you.', { off: !ON('angle') }),
+  e('Clinch (tie him up)', 'At Close' + (ON('clinchAny') ? '' : ', when he is on top of you') + ', 1 point: hold him. +1 stamina for you, his momentum is gone, the referee breaks you to Mid and your turn ends. Not again on your next turn.', { off: !ON('clinch') }),
+  e('Lean on him', 'At Close, 1 point + 1 stamina: he carries your weight (-2 stamina) and cannot step away on his next turn.', { off: !ON('lean') }),
+]);
+const kindN = { straight: 'straight', hook: 'hook', kick: 'kick' };
+const cardItems = Object.entries(CARDS).filter(([id]) => Object.values(DISCIPLINES.boxing.styles).some((l) => l.includes(id)) || (ON('kick') && Object.values(DISCIPLINES.kickboxing?.styles || {}).some((l) => l.includes(id))))
+  .map(([id, c]) => e(c.n, `${c.t}<br><span class="chip">${c.ap} pt</span><span class="chip">${c.st} stamina</span>${c.cd ? `<span class="chip">cooldown ${c.cd}</span>` : ''}${c.reach ? [1, 2, 3].map((r) => `<span class="chip ${c.reach.includes(r) ? 'y' : ''}">${'CML'[r - 1]}</span>`).join('') : ''}${c.kind ? `<span class="chip">${kindN[c.kind] || c.kind}</span>` : ''}`, { tag: { A: 'punch', C: 'counter', F: 'feint', D: 'defence' }[c.type] }));
+sec('cards', 'Cards (punches, counters, feint, defence)', cardItems);
+sec('counters', 'Counters and reading him', [
+  e('A counter', 'Set it face down and wait: he cannot see it. Slip & Cross answers a straight punch (Jab, Body Jab, Cross) at Mid or Long; Pull Counter answers a hook or uppercut; Check Hook meets a man stepping in to Mid. The wrong punch: your counter is wasted. While it is set you also guard 1.'),
+  e('Too quick for a counter', `A punch from a man ${FAST}+ hand & foot speed quicker beats a Slip & Cross: it is too late.`),
+  e('Feint', 'Fake a punch. If he has a counter set, he throws it at nothing: it is gone and you take the Lead. If not and his hands are up, his guard drops 1. Either way +1 action point next turn. If he has neither: wasted, 1 more stamina.'),
+  e('The Lead', 'Winning a read (your counter lands, or your feint works) gives +1 action point on your next turn.'),
+  e('His next turn', ON('freePunch') ? 'Against the house bot, the panel "His next turn" shows if he will ATTACK or SIT BACK (a guard, or a counter you cannot see)' + (ON('freeStep') ? '; where he steps you see on his turn.' : ', and his step.') : 'The panel shows his next turn.'),
+]);
+sec('condition', 'Condition: hurt, tired, rocked', [
+  e('Head and body', 'Two bars. Head = 20 + 2 x chin, body = 12 + 2 x body. Either at 0 ends the bout.'),
+  e('Rocked', TUNE.rockMode === 'off' ? 'Off in this version.' : `One head shot big enough for his CHIN rocks him: chin 4 needs ${rockAt({ a: { chin: 4 } })}, chin 5 needs ${rockAt({ a: { chin: 5 } })}, chin 7 needs ${rockAt({ a: { chin: 7 } })}, chin 8 needs ${rockAt({ a: { chin: 8 } })}. A rocked man has 1 action point fewer on his next turn and half his guard.`, { off: TUNE.rockMode === 'off' }),
+  e('Body work takes the legs', 'Every 5 body damage he has taken costs him 1 hand & foot speed (max 3). From 2, he also recovers 1 stamina less a turn.', { off: !ON('condition') }),
+  e('Tired', 'Under a third of his stamina: -1 hand & foot speed and -1 power.', { off: !ON('condition') }),
+  e('Hand & foot speed', `Quicker by ${FAST}+: his Slip & Cross is too late for your Jab and Cross, and when he steps in to your jab range your jab meets him first (1 to the head, once a turn).`),
+]);
+sec('ref', 'The referee', [
+  e('Box!', `After ${TUNE.ref} turns in a row with no punch thrown, the referee calls Box! The man who backed off most cannot step away on his next turn.` + (ON('refStay') ? ' Nobody is moved.' : ' Both are sent back to the middle at Mid.'), { off: !ON('ref') }),
+  e('Breaking a clinch', 'A clinch ends at once: the referee steps them apart to Mid.'),
+]);
+const AT = { power: 'Power 8+: +1 on 2-point punches (one bonus at most). Tired: -1.', speed: 'Hand & foot speed: beats counters and meets a man stepping in (see Condition). Legs and tiredness lower it.', reach: 'Reach 8+: the Jab does full damage at Long (else 1 less).', chin: 'Head bar 20 + 2 x chin; a bigger chin needs a bigger shot to rock him.', body: 'Body bar 12 + 2 x body.', cardio: 'Stamina 10 + cardio; cardio 7+ gets 2 back a turn, else 1.', flex: 'Flexibility 8+: Slip & Cross works at Close too; above his flexibility: Spin out works.', base: 'Base 8+: the ropes give no +1 against him, and he holds his ground when pushed by a lower base.', acc: 'Accuracy: only with the accuracy switch (a punch at the far end of its reach lands on a roll).' };
+sec('fighters', 'Fighters, styles and attributes', [
+  ...Object.entries(STYLE_N).map(([k, n]) => e(n, PERK[k], { tag: 'style' })),
+  ...Object.entries(AT).map(([k, t]) => e(k[0].toUpperCase() + k.slice(1), t, { tag: 'attribute', off: k === 'acc' && !ON('acc') })),
+]);
+const tbl = `<table><tr><th>Fighter</th><th>Style</th>${Object.keys(AT).filter((k) => k !== 'acc').map((k) => `<th>${k}</th>`).join('')}</tr>${Object.values(POOL).map((p) => `<tr><td>${p.n}</td><td>${STYLE_N[p.style]}</td>${Object.keys(AT).filter((k) => k !== 'acc').map((k) => `<td class="num">${p.a[k] ?? ''}</td>`).join('')}</tr>`).join('')}</table>`;
+
+// render
+const main = document.getElementById('main'), nav = document.getElementById('nav');
+nav.innerHTML = S.map((s) => `<a href="#${s.id}">${s.title.split(' (')[0]}</a>`).join('') + '<a href="#roster">The roster</a>';
+main.innerHTML = S.map((s) => `<h2 id="${s.id}">${s.title}</h2><div class="grid">${s.items.map((x) => `<div class="e${x.off ? ' off' : ''}" data-s="${(x.title + ' ' + x.text).toLowerCase().replace(/<[^>]+>/g, '')}"><h4>${x.title}${x.tag ? `<span class="tag">${x.tag}</span>` : ''}</h4><p>${x.text}</p></div>`).join('')}</div>`).join('')
+  + `<h2 id="roster">The roster (live numbers)</h2>${tbl}`;
+try { document.getElementById('ver').textContent = (window.RS_CHANGES || [])[0] ? 'rules v' + window.RS_CHANGES[0].v : ''; } catch {}
+document.getElementById('q').oninput = (ev) => { const q = ev.target.value.trim().toLowerCase(); main.querySelectorAll('.e').forEach((d) => d.classList.toggle('hide', !!q && !d.dataset.s.includes(q))); };
+</script>
+<script src="version.js"></script>
+</body></html>

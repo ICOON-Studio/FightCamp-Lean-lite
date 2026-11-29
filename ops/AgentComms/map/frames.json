@@ -594,6 +594,150 @@
      "globs": [
       "ops/previews/s578_view/*-v*.png"
      ]
+    },
+    {
+     "id": "pcplan",
+     "title": "Puncher's Chance: THE PLAN NOW (S581) - agents read this first",
+     "kind": "cards",
+     "columns": [
+      {
+       "title": "THE FIGHT (grid, v0.581.4)",
+       "cards": [
+        {
+         "text": "7x7 ring: Close 1 / Mid 2 / Long 3 tiles",
+         "who": "claude"
+        },
+        {
+         "text": "3 rounds x 6 turns, judges by damage landed",
+         "who": "claude"
+        },
+        {
+         "text": "Action points ramp 2-3-4-5 each round (owner)",
+         "who": "claude"
+        },
+        {
+         "text": "Step 1 point; one free step a turn per style",
+         "who": "claude"
+        },
+        {
+         "text": "Cards: points + stamina + cooldown; unused points = guard",
+         "who": "claude"
+        },
+        {
+         "text": "Hidden counters: Slip & Cross, Pull Counter, Check Hook",
+         "who": "claude"
+        },
+        {
+         "text": "Clinch for every boxer at Close; Take the angle; Walk him back; Spin out",
+         "who": "claude"
+        },
+        {
+         "text": "Rocked: chin decides; body work takes the legs",
+         "who": "claude"
+        },
+        {
+         "text": "Referee: Box! after 3 punchless turns (no reset)",
+         "who": "claude"
+        },
+        {
+         "text": "No two cards do the same thing (owner rule)",
+         "who": "claude"
+        }
+       ]
+      },
+      {
+       "title": "BALANCE",
+       "cards": [
+        {
+         "text": "Bots, every pairing, paired dice, fresh seeds",
+         "who": "claude"
+        },
+        {
+         "text": "v0.581.4: every fighter 44-57%",
+         "who": "claude"
+        },
+        {
+         "text": "Off (measured, hurt pressure): tired legs, Lean on him, accuracy, referee reset",
+         "who": "claude"
+        },
+        {
+         "text": "Kickboxers (?kick=1): not balanced, Shin 11-15%",
+         "who": "claude"
+        },
+        {
+         "text": "Known flaw: committing your turn first lets a reader win",
+         "who": "claude"
+        }
+       ]
+      },
+      {
+       "title": "BEING TRIED",
+       "cards": [
+        {
+         "text": "Both plan at once (SIMGRID1, ?sim=1): blind plans, steps first, faster card first",
+         "who": "claude"
+        },
+        {
+         "text": "Then a drawn hand + Fatigue junk cards",
+         "who": "claude"
+        },
+        {
+         "text": "Clinch / Ground as states on top of the grid (MMA later)",
+         "who": "claude"
+        },
+        {
+         "text": "Corner action between rounds: Drill / Cut Habit / Recover",
+         "who": "claude"
+        }
+       ]
+      },
+      {
+       "title": "BUILD-UP PLAN (design doc 6.1-6.4)",
+       "cards": [
+        {
+         "text": "A career: amateur to title, a loss is a setback",
+         "who": "claude"
+        },
+        {
+         "text": "OFFER - CAMP - WEIGH-IN - FIGHT - AFTER",
+         "who": "claude"
+        },
+        {
+         "text": "Camp: 2 picks of 3 (Sharpen / Scout / Heal)",
+         "who": "claude"
+        },
+        {
+         "text": "Injuries are cards; upgrades change what a card does, never +damage, max 2 per card",
+         "who": "claude"
+        },
+        {
+         "text": "12 move slots, 10 brought to a fight",
+         "who": "claude"
+        },
+        {
+         "text": "A better boxer = a better deck and corner",
+         "who": "claude"
+        }
+       ]
+      },
+      {
+       "title": "AGENTS ON IT",
+       "cards": [
+        {
+         "text": "FABLE + OPUS: ideas for design + balance, measured (TASK_GRIDIDEAS1)",
+         "who": "claude"
+        },
+        {
+         "text": "BUILDER: career + deck build-up greybox (TASK_BUILDUP1)",
+         "who": "claude"
+        },
+        {
+         "text": "Reports: ops/research/gridideas1/",
+         "who": "claude"
+        }
+       ]
+      }
+     ]
     }
    ]
   }

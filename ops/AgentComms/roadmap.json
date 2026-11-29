@@ -6407,64 +6407,6 @@
   "map": {
    "done_earlier": [
     {
-     "text": "Grid: speed back",
-     "who": "claude"
-    },
-    {
-     "text": "Grid: Move/Defend/Attack bar",
-     "who": "claude"
-    },
-    {
-     "text": "Grid: he thinks (smart AI)",
-     "who": "claude"
-    },
-    {
-     "text": "Grid: camera turns (Q/E)",
-     "who": "claude"
-    },
-    {
-     "text": "Grid: fair + reader bots",
-     "who": "claude"
-    },
-    {
-     "text": "Old strip page retired",
-     "who": "claude"
-    },
-    {
-     "text": "Your idea: Plant your feet",
-     "who": "claude"
-    },
-    {
-     "text": "PCSTEAM1: Dola + Ziva collected",
-     "who": "claude"
-    },
-    {
-     "text": "MMCPLAY1 collected (6/6/4)",
-     "who": "claude"
-    },
-    {
-     "text": "Ring view mockups (Ludo)",
-     "who": "claude"
-    },
-    {
-     "text": "Steam design written (draft)",
-     "who": "claude"
-    },
-    {
-     "text": "Grid fight test (grid.html)",
-     "who": "claude"
-    },
-    {
-     "text": "Design v2 + 2 critic rounds",
-     "who": "claude"
-    },
-    {
-     "text": "Fixes v0.578.1 + v0.578.3",
-     "who": "claude"
-    }
-   ],
-   "done_session": [
-    {
      "text": "Plant: point for punches only",
      "who": "claude"
     },
@@ -6495,633 +6437,754 @@
     {
      "text": "AI league: Fable 1st, Opus 2nd",
      "who": "claude"
+    },
+    {
+     "text": "Grid: speed back",
+     "who": "claude"
+    },
+    {
+     "text": "Grid: Move/Defend/Attack bar",
+     "who": "claude"
+    },
+    {
+     "text": "Grid: he thinks (smart AI)",
+     "who": "claude"
+    },
+    {
+     "text": "Grid: camera turns (Q/E)",
+     "who": "claude"
+    },
+    {
+     "text": "Grid: fair + reader bots",
+     "who": "claude"
+    },
+    {
+     "text": "Old strip page retired",
+     "who": "claude"
+    }
+   ],
+   "done_session": [
+    {
+     "text": "Take the angle at Close",
+     "who": "claude"
+    },
+    {
+     "text": "Rocked back: chin decides",
+     "who": "claude"
+    },
+    {
+     "text": "Clinch: every boxer at Close",
+     "who": "claude"
+    },
+    {
+     "text": "No twin cards (Cross, Hook, Kick)",
+     "who": "claude"
+    },
+    {
+     "text": "Punch preview by position",
+     "who": "claude"
+    },
+    {
+     "text": "5 points + your ramp: balanced",
+     "who": "claude"
     }
    ],
    "now": [
     {
-     "text": "Between-rounds voices: your ear",
-     "who": "operator"
-    },
-    {
-     "text": "Announcer PA mix: your ear",
-     "who": "operator"
-    },
-    {
-     "text": "Your play: the S535 build",
-     "who": "operator"
-    },
-    {
-     "text": "Your play: S544 second export",
-     "who": "operator"
-    },
-    {
-     "text": "Your play: balanced Puncher's chan",
-     "who": "operator"
-    },
-    {
-     "text": "LONG1 + LONG2 (Arena): Long range",
-     "who": "claude"
-    },
-    {
-     "text": "Never still: bounce (worker)",
+     "text": "Opus: fight ideas, measured",
      "who": "agent"
     },
     {
-     "text": "Your play: strip + preview",
-     "who": "claude"
-    },
-    {
-     "text": "PROGP4 (Arena): upgrade pairs",
-     "who": "claude"
-    },
-    {
-     "text": "Your friend's first online bout",
-     "who": "operator"
-    },
-    {
-     "text": "Your one-action version (Fable)",
-     "who": "claude"
-    },
-    {
-     "text": "KICKFIX5: kicks done today",
+     "text": "Fable: fight ideas, measured",
      "who": "agent"
     },
     {
-     "text": "BUILD1: body as a ship (worker)",
+     "text": "Builder: career + deck build-up",
+     "who": "agent"
+    },
+    {
+     "text": "Dola: fight design ideas (SQ350)",
+     "who": "agent"
+    },
+    {
+     "text": "Both plan at once (SIMGRID1)",
      "who": "claude"
     },
     {
-     "text": "First script-your-fighter bout",
+     "text": "ChatGPT joins the grid league",
      "who": "claude"
     },
     {
-     "text": "Steam design: asking the owner",
-     "who": "claude"
-    },
-    {
-     "text": "PCCRIT1: 2 critics on the design",
-     "who": "claude"
-    },
-    {
-     "text": "Your call: grid or rolls (Q-354)",
-     "who": "claude"
+     "text": "Your play: grid v0.581.4",
+     "who": "operator"
     }
    ],
    "next": [
     {
-     "text": "Small living world (after week)",
+     "text": "Both plan at once: on the page",
      "who": "claude"
     },
     {
-     "text": "HOSTSHOW1: host a club show",
+     "text": "Drawn hand + Fatigue cards",
      "who": "claude"
     },
     {
-     "text": "Corner: Kalli's options page",
+     "text": "Corner between rounds",
      "who": "claude"
     },
     {
-     "text": "Wrestling: its own sport",
+     "text": "Kickboxing deck: rebalance",
      "who": "claude"
     },
     {
-     "text": "Clip fixes: cross, hook, uppercut",
-     "who": "agent"
-    },
-    {
-     "text": "Show damage: 3D faces, portraits",
-     "who": "claude"
-    },
-    {
-     "text": "Training scene: keep/move list",
-     "who": "claude"
-    },
-    {
-     "text": "Block: a human block pose",
-     "who": "claude"
-    },
-    {
-     "text": "Progression probe 3 (Goose)",
-     "who": "agent"
-    },
-    {
-     "text": "Design loop to 6/6 (seats)",
-     "who": "claude"
-    },
-    {
-     "text": "Wire Loyalty + ClubDeal",
-     "who": "claude"
-    },
-    {
-     "text": "Traits never move: design it",
-     "who": "claude"
-    },
-    {
-     "text": "Season ladder 9/10, reputation",
-     "who": "claude"
-    },
-    {
-     "text": "One look: palette + all hovers",
-     "who": "claude"
-    },
-    {
-     "text": "Palette: whiteboard, HUD, roster",
-     "who": "claude"
-    },
-    {
-     "text": "Glove clipping: audit first",
-     "who": "claude"
-    },
-    {
-     "text": "Wire film night + result tab",
-     "who": "claude"
-    },
-    {
-     "text": "Live fight log (Grok Dev)",
-     "who": "agent"
-    },
-    {
-     "text": "Heads never overlap inside",
-     "who": "claude"
-    },
-    {
-     "text": "Film night: 5 chance patterns",
-     "who": "claude"
-    },
-    {
-     "text": "Copy old Miro cards + stickies",
-     "who": "claude"
-    },
-    {
-     "text": "One lean ease a frame",
-     "who": "claude"
-    },
-    {
-     "text": "Cross glove return under 9 m/s",
-     "who": "claude"
-    },
-    {
-     "text": "Foot 5 cm under canvas, 1 frame",
-     "who": "claude"
-    },
-    {
-     "text": "Guard damage: design (Q-264)",
-     "who": "claude"
-    },
-    {
-     "text": "Slips and rolls on screen",
-     "who": "claude"
-    },
-    {
-     "text": "Head jumps capped 8 cm a frame",
-     "who": "claude"
-    },
-    {
-     "text": "Free glove above the head",
-     "who": "claude"
-    },
-    {
-     "text": "Feints with both hands",
-     "who": "claude"
-    },
-    {
-     "text": "Film night: plan marks, result tab",
-     "who": "claude"
-    },
-    {
-     "text": "Guard damage map v2 + critics",
-     "who": "claude"
-    },
-    {
-     "text": "MORNINGSPROBE2: 20 seeds",
-     "who": "claude"
-    },
-    {
-     "text": "Critics: club week v11",
-     "who": "claude"
-    },
-    {
-     "text": "LADDERPROBE4: rival calls (Qwen)",
-     "who": "claude"
-    },
-    {
-     "text": "Guard damage v4 after John",
-     "who": "claude"
-    },
-    {
-     "text": "Your look: club week (s519)",
-     "who": "claude"
-    },
-    {
-     "text": "Probes: mornings + class nights",
-     "who": "agent"
-    },
-    {
-     "text": "Turning pro: probes + ladder lean",
-     "who": "claude"
-    },
-    {
-     "text": "Your look: turning pro offer",
-     "who": "claude"
-    },
-    {
-     "text": "Knowledge bands on screens",
-     "who": "claude"
-    },
-    {
-     "text": "Guard HUD hover (fight3d)",
-     "who": "claude"
-    },
-    {
-     "text": "HOLD1 hold probe (Qwen)",
-     "who": "agent"
-    },
-    {
-     "text": "Anim: film 7 + blind round (Fable)",
-     "who": "claude"
-    },
-    {
-     "text": "Critics: turning pro v4",
-     "who": "agent"
-    },
-    {
-     "text": "Gym survives 2 years? (Goose)",
-     "who": "claude"
-    },
-    {
-     "text": "Debut gap curve (Goose)",
-     "who": "claude"
-    },
-    {
-     "text": "Footwork sizing STEPTUNE3",
-     "who": "claude"
-    },
-    {
-     "text": "Mocap pack (end of Nov)",
-     "who": "claude"
-    },
-    {
-     "text": "Grok bots: cursor-agent login",
-     "who": "operator"
-    },
-    {
-     "text": "Know v4 + pro v6 -> critics",
-     "who": "agent"
-    },
-    {
-     "text": "Collect Arena loan test",
-     "who": "claude"
-    },
-    {
-     "text": "Steps 5d: deny by her style",
-     "who": "claude"
-    },
-    {
-     "text": "Damage scaled by class and sex",
-     "who": "claude"
-    },
-    {
-     "text": "Arena critic: tooltip standard",
-     "who": "claude"
-    },
-    {
-     "text": "Critics: pro v8, P4P v2, stops v2",
-     "who": "agent"
-    },
-    {
-     "text": "Guard v5 map: John's 10/10 (Arena)",
-     "who": "claude"
-    },
-    {
-     "text": "Guard v5: John's 10/10 (Arena)",
-     "who": "claude"
-    },
-    {
-     "text": "Damage classes: Arena critic",
-     "who": "claude"
-    },
-    {
-     "text": "Tape: stray grey bar left side",
-     "who": "claude"
-    },
-    {
-     "text": "Tape: stray grey bar",
-     "who": "claude"
-    },
-    {
-     "text": "Weight v3: read the opponent's cut",
-     "who": "claude"
-    },
-    {
-     "text": "Cartwheel test: your trial call",
-     "who": "claude"
-    },
-    {
-     "text": "Card scope 4: six martial arts",
-     "who": "claude"
-    },
-    {
-     "text": "Card scope 4: six arts",
-     "who": "claude"
-    },
-    {
-     "text": "Card r6: ladder, training, E33",
-     "who": "claude"
-    },
-    {
-     "text": "MOTIONRULERS1: 3 anim reds",
-     "who": "claude"
-    },
-    {
-     "text": "Your sign-off: card plan",
-     "who": "claude"
-    },
-    {
-     "text": "Coaches v4",
-     "who": "claude"
-    },
-    {
-     "text": "Knowledge v9 after Dola",
-     "who": "claude"
-    },
-    {
-     "text": "Export S540 build",
-     "who": "claude"
-    },
-    {
-     "text": "Body-cross take for 2D pictures",
-     "who": "claude"
-    },
-    {
-     "text": "Turning pro v17 (interview)",
-     "who": "claude"
-    },
-    {
-     "text": "Card r8 guide: your play",
-     "who": "claude"
-    },
-    {
-     "text": "Turning pro v18: both lists",
-     "who": "claude"
-    },
-    {
-     "text": "Launch TURNPRO18 worker",
-     "who": "claude"
-    },
-    {
-     "text": "Card r9: your 4 questions first",
-     "who": "claude"
-    },
-    {
-     "text": "Card game: real fight first",
-     "who": "claude"
-    },
-    {
-     "text": "3D fight: staged exchanges (E33)",
-     "who": "operator"
-    },
-    {
-     "text": "Card r9b: critics' changes",
-     "who": "claude"
-    },
-    {
-     "text": "Club page: gym, Staff, office",
-     "who": "claude"
-    },
-    {
-     "text": "Plan vs corner: your call",
-     "who": "claude"
-    },
-    {
-     "text": "Coaches: your call on the trial",
-     "who": "claude"
-    },
-    {
-     "text": "Coach map as cut (Q-329)",
-     "who": "claude"
-    },
-    {
-     "text": "Your play: card game r9",
-     "who": "claude"
-    },
-    {
-     "text": "Coaches: keep or cut page",
-     "who": "claude"
-    },
-    {
-     "text": "Ziva: play the body cross",
-     "who": "claude"
-    },
-    {
-     "text": "Opponent styles probe (Q-335)",
-     "who": "claude"
-    },
-    {
-     "text": "Coaches: keep or cut (Q-336)",
-     "who": "operator"
-    },
-    {
-     "text": "Guard bar: cut or rebuild",
-     "who": "claude"
-    },
-    {
-     "text": "Clinch picture when he ties up",
-     "who": "claude"
-    },
-    {
-     "text": "Probe: hurt, circle off, opponents",
-     "who": "claude"
-    },
-    {
-     "text": "Southpaw: Kalli's cover table",
-     "who": "claude"
-    },
-    {
-     "text": "Your play: body jab page",
-     "who": "operator"
-    },
-    {
-     "text": "Look-ahead learns ground rule",
-     "who": "claude"
-    },
-    {
-     "text": "After Ziva: his last 3 beats shown",
-     "who": "claude"
-    },
-    {
-     "text": "Clinch fix onto the page",
-     "who": "claude"
-    },
-    {
-     "text": "Switch stance: after southpaw",
-     "who": "claude"
-    },
-    {
-     "text": "Critical shots: liver, chin",
-     "who": "claude"
-    },
-    {
-     "text": "Pull counter: your call (Q-337)",
-     "who": "claude"
-    },
-    {
-     "text": "Boxer v kickboxer balance",
-     "who": "claude"
-    },
-    {
-     "text": "Kick art: find takes (Mixamo...)",
-     "who": "claude"
-    },
-    {
-     "text": "Re-render pictures, your angle",
-     "who": "claude"
-    },
-    {
-     "text": "Layers: one man per clip",
-     "who": "claude"
-    },
-    {
-     "text": "Never still: bounce between beats",
-     "who": "claude"
-    },
-    {
-     "text": "All in switch: measure",
-     "who": "claude"
-    },
-    {
-     "text": "Head move pictures",
-     "who": "claude"
-    },
-    {
-     "text": "Ghost step glide + bounce",
-     "who": "claude"
-    },
-    {
-     "text": "Never still: bounce (render)",
-     "who": "claude"
-    },
-    {
-     "text": "All in switch v2 onto the page",
-     "who": "claude"
-    },
-    {
-     "text": "Collect GLIDE2 + head masks",
-     "who": "claude"
-    },
-    {
-     "text": "Collect 6 Arena measures",
-     "who": "claude"
-    },
-    {
-     "text": "Never still: bounce (BOUNCE1)",
-     "who": "claude"
-    },
-    {
-     "text": "Knockdown picture inside the ring",
-     "who": "claude"
-    },
-    {
-     "text": "Overhand: its own picture",
-     "who": "claude"
-    },
-    {
-     "text": "Collect 10 Arena measures",
-     "who": "claude"
-    },
-    {
-     "text": "Your play: wait.html (late step)",
-     "who": "operator"
-    },
-    {
-     "text": "Cascadeur takes by instruction",
-     "who": "claude"
-    },
-    {
-     "text": "Guard stances you can read",
-     "who": "claude"
-    },
-    {
-     "text": "Feint fix: Kalli + Dola ideas",
-     "who": "agent"
-    },
-    {
-     "text": "Your play: hand of cards",
-     "who": "operator"
-    },
-    {
-     "text": "LONG3: jab meets him (Arena)",
-     "who": "agent"
-    },
-    {
-     "text": "MMCPLAY1: agents play MMC",
-     "who": "claude"
-    },
-    {
-     "text": "Your call: one man per picture",
-     "who": "operator"
-    },
-    {
-     "text": "RULES569: guard 1 action, power",
-     "who": "claude"
-    },
-    {
-     "text": "Cup r25 boxing (discard on)",
-     "who": "claude"
-    },
-    {
-     "text": "Your play: Script your fighter",
-     "who": "claude"
-    },
-    {
-     "text": "Feints: two of three rewards",
-     "who": "claude"
-    },
-    {
-     "text": "Write the Steam design",
-     "who": "claude"
-    },
-    {
-     "text": "Fight screen: fight.html + script",
-     "who": "claude"
-    },
-    {
-     "text": "Design v3 on the grid + critics",
-     "who": "claude"
-    },
-    {
-     "text": "Your play: grid.html",
+     "text": "League 2: ChatGPT, Fable, Opus",
      "who": "claude"
     },
     {
-     "text": "Grid: lift counter-punchers",
+     "text": "Steam design v3 on the grid",
      "who": "claude"
     },
     {
-     "text": "Grid: hide part of his turn?",
+     "text": "Two fresh critics at 8+",
      "who": "claude"
     },
     {
      "text": "Your click: suspend Render site",
-     "who": "claude"
+     "who": "operator"
     },
     {
-     "text": "Clinch + Take the angle",
-     "who": "claude"
-    },
-    {
-     "text": "Rocked with chin",
-     "who": "claude"
-    },
-    {
-     "text": "Kickboxing deck",
-     "who": "claude"
-    },
-    {
-     "text": "Your play: grid v0.580.13",
+     "text": "FightCamp: parked (fight first)",
      "who": "operator"
     }
    ],
-   "session": "S580"
+   "session": "S581",
+   "parked_s581": {
+    "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
+    "now": [
+     {
+      "text": "Between-rounds voices: your ear",
+      "who": "operator"
+     },
+     {
+      "text": "Announcer PA mix: your ear",
+      "who": "operator"
+     },
+     {
+      "text": "Your play: the S535 build",
+      "who": "operator"
+     },
+     {
+      "text": "Your play: S544 second export",
+      "who": "operator"
+     },
+     {
+      "text": "Your play: balanced Puncher's chan",
+      "who": "operator"
+     },
+     {
+      "text": "LONG1 + LONG2 (Arena): Long range",
+      "who": "claude"
+     },
+     {
+      "text": "Never still: bounce (worker)",
+      "who": "agent"
+     },
+     {
+      "text": "Your play: strip + preview",
+      "who": "claude"
+     },
+     {
+      "text": "PROGP4 (Arena): upgrade pairs",
+      "who": "claude"
+     },
+     {
+      "text": "Your friend's first online bout",
+      "who": "operator"
+     },
+     {
+      "text": "Your one-action version (Fable)",
+      "who": "claude"
+     },
+     {
+      "text": "KICKFIX5: kicks done today",
+      "who": "agent"
+     },
+     {
+      "text": "BUILD1: body as a ship (worker)",
+      "who": "claude"
+     },
+     {
+      "text": "First script-your-fighter bout",
+      "who": "claude"
+     },
+     {
+      "text": "Steam design: asking the owner",
+      "who": "claude"
+     },
+     {
+      "text": "PCCRIT1: 2 critics on the design",
+      "who": "claude"
+     },
+     {
+      "text": "Your call: grid or rolls (Q-354)",
+      "who": "claude"
+     }
+    ],
+    "next": [
+     {
+      "text": "Small living world (after week)",
+      "who": "claude"
+     },
+     {
+      "text": "HOSTSHOW1: host a club show",
+      "who": "claude"
+     },
+     {
+      "text": "Corner: Kalli's options page",
+      "who": "claude"
+     },
+     {
+      "text": "Wrestling: its own sport",
+      "who": "claude"
+     },
+     {
+      "text": "Clip fixes: cross, hook, uppercut",
+      "who": "agent"
+     },
+     {
+      "text": "Show damage: 3D faces, portraits",
+      "who": "claude"
+     },
+     {
+      "text": "Training scene: keep/move list",
+      "who": "claude"
+     },
+     {
+      "text": "Block: a human block pose",
+      "who": "claude"
+     },
+     {
+      "text": "Progression probe 3 (Goose)",
+      "who": "agent"
+     },
+     {
+      "text": "Design loop to 6/6 (seats)",
+      "who": "claude"
+     },
+     {
+      "text": "Wire Loyalty + ClubDeal",
+      "who": "claude"
+     },
+     {
+      "text": "Traits never move: design it",
+      "who": "claude"
+     },
+     {
+      "text": "Season ladder 9/10, reputation",
+      "who": "claude"
+     },
+     {
+      "text": "One look: palette + all hovers",
+      "who": "claude"
+     },
+     {
+      "text": "Palette: whiteboard, HUD, roster",
+      "who": "claude"
+     },
+     {
+      "text": "Glove clipping: audit first",
+      "who": "claude"
+     },
+     {
+      "text": "Wire film night + result tab",
+      "who": "claude"
+     },
+     {
+      "text": "Live fight log (Grok Dev)",
+      "who": "agent"
+     },
+     {
+      "text": "Heads never overlap inside",
+      "who": "claude"
+     },
+     {
+      "text": "Film night: 5 chance patterns",
+      "who": "claude"
+     },
+     {
+      "text": "Copy old Miro cards + stickies",
+      "who": "claude"
+     },
+     {
+      "text": "One lean ease a frame",
+      "who": "claude"
+     },
+     {
+      "text": "Cross glove return under 9 m/s",
+      "who": "claude"
+     },
+     {
+      "text": "Foot 5 cm under canvas, 1 frame",
+      "who": "claude"
+     },
+     {
+      "text": "Guard damage: design (Q-264)",
+      "who": "claude"
+     },
+     {
+      "text": "Slips and rolls on screen",
+      "who": "claude"
+     },
+     {
+      "text": "Head jumps capped 8 cm a frame",
+      "who": "claude"
+     },
+     {
+      "text": "Free glove above the head",
+      "who": "claude"
+     },
+     {
+      "text": "Feints with both hands",
+      "who": "claude"
+     },
+     {
+      "text": "Film night: plan marks, result tab",
+      "who": "claude"
+     },
+     {
+      "text": "Guard damage map v2 + critics",
+      "who": "claude"
+     },
+     {
+      "text": "MORNINGSPROBE2: 20 seeds",
+      "who": "claude"
+     },
+     {
+      "text": "Critics: club week v11",
+      "who": "claude"
+     },
+     {
+      "text": "LADDERPROBE4: rival calls (Qwen)",
+      "who": "claude"
+     },
+     {
+      "text": "Guard damage v4 after John",
+      "who": "claude"
+     },
+     {
+      "text": "Your look: club week (s519)",
+      "who": "claude"
+     },
+     {
+      "text": "Probes: mornings + class nights",
+      "who": "agent"
+     },
+     {
+      "text": "Turning pro: probes + ladder lean",
+      "who": "claude"
+     },
+     {
+      "text": "Your look: turning pro offer",
+      "who": "claude"
+     },
+     {
+      "text": "Knowledge bands on screens",
+      "who": "claude"
+     },
+     {
+      "text": "Guard HUD hover (fight3d)",
+      "who": "claude"
+     },
+     {
+      "text": "HOLD1 hold probe (Qwen)",
+      "who": "agent"
+     },
+     {
+      "text": "Anim: film 7 + blind round (Fable)",
+      "who": "claude"
+     },
+     {
+      "text": "Critics: turning pro v4",
+      "who": "agent"
+     },
+     {
+      "text": "Gym survives 2 years? (Goose)",
+      "who": "claude"
+     },
+     {
+      "text": "Debut gap curve (Goose)",
+      "who": "claude"
+     },
+     {
+      "text": "Footwork sizing STEPTUNE3",
+      "who": "claude"
+     },
+     {
+      "text": "Mocap pack (end of Nov)",
+      "who": "claude"
+     },
+     {
+      "text": "Grok bots: cursor-agent login",
+      "who": "operator"
+     },
+     {
+      "text": "Know v4 + pro v6 -> critics",
+      "who": "agent"
+     },
+     {
+      "text": "Collect Arena loan test",
+      "who": "claude"
+     },
+     {
+      "text": "Steps 5d: deny by her style",
+      "who": "claude"
+     },
+     {
+      "text": "Damage scaled by class and sex",
+      "who": "claude"
+     },
+     {
+      "text": "Arena critic: tooltip standard",
+      "who": "claude"
+     },
+     {
+      "text": "Critics: pro v8, P4P v2, stops v2",
+      "who": "agent"
+     },
+     {
+      "text": "Guard v5 map: John's 10/10 (Arena)",
+      "who": "claude"
+     },
+     {
+      "text": "Guard v5: John's 10/10 (Arena)",
+      "who": "claude"
+     },
+     {
+      "text": "Damage classes: Arena critic",
+      "who": "claude"
+     },
+     {
+      "text": "Tape: stray grey bar left side",
+      "who": "claude"
+     },
+     {
+      "text": "Tape: stray grey bar",
+      "who": "claude"
+     },
+     {
+      "text": "Weight v3: read the opponent's cut",
+      "who": "claude"
+     },
+     {
+      "text": "Cartwheel test: your trial call",
+      "who": "claude"
+     },
+     {
+      "text": "Card scope 4: six martial arts",
+      "who": "claude"
+     },
+     {
+      "text": "Card scope 4: six arts",
+      "who": "claude"
+     },
+     {
+      "text": "Card r6: ladder, training, E33",
+      "who": "claude"
+     },
+     {
+      "text": "MOTIONRULERS1: 3 anim reds",
+      "who": "claude"
+     },
+     {
+      "text": "Your sign-off: card plan",
+      "who": "claude"
+     },
+     {
+      "text": "Coaches v4",
+      "who": "claude"
+     },
+     {
+      "text": "Knowledge v9 after Dola",
+      "who": "claude"
+     },
+     {
+      "text": "Export S540 build",
+      "who": "claude"
+     },
+     {
+      "text": "Body-cross take for 2D pictures",
+      "who": "claude"
+     },
+     {
+      "text": "Turning pro v17 (interview)",
+      "who": "claude"
+     },
+     {
+      "text": "Card r8 guide: your play",
+      "who": "claude"
+     },
+     {
+      "text": "Turning pro v18: both lists",
+      "who": "claude"
+     },
+     {
+      "text": "Launch TURNPRO18 worker",
+      "who": "claude"
+     },
+     {
+      "text": "Card r9: your 4 questions first",
+      "who": "claude"
+     },
+     {
+      "text": "Card game: real fight first",
+      "who": "claude"
+     },
+     {
+      "text": "3D fight: staged exchanges (E33)",
+      "who": "operator"
+     },
+     {
+      "text": "Card r9b: critics' changes",
+      "who": "claude"
+     },
+     {
+      "text": "Club page: gym, Staff, office",
+      "who": "claude"
+     },
+     {
+      "text": "Plan vs corner: your call",
+      "who": "claude"
+     },
+     {
+      "text": "Coaches: your call on the trial",
+      "who": "claude"
+     },
+     {
+      "text": "Coach map as cut (Q-329)",
+      "who": "claude"
+     },
+     {
+      "text": "Your play: card game r9",
+      "who": "claude"
+     },
+     {
+      "text": "Coaches: keep or cut page",
+      "who": "claude"
+     },
+     {
+      "text": "Ziva: play the body cross",
+      "who": "claude"
+     },
+     {
+      "text": "Opponent styles probe (Q-335)",
+      "who": "claude"
+     },
+     {
+      "text": "Coaches: keep or cut (Q-336)",
+      "who": "operator"
+     },
+     {
+      "text": "Guard bar: cut or rebuild",
+      "who": "claude"
+     },
+     {
+      "text": "Clinch picture when he ties up",
+      "who": "claude"
+     },
+     {
+      "text": "Probe: hurt, circle off, opponents",
+      "who": "claude"
+     },
+     {
+      "text": "Southpaw: Kalli's cover table",
+      "who": "claude"
+     },
+     {
+      "text": "Your play: body jab page",
+      "who": "operator"
+     },
+     {
+      "text": "Look-ahead learns ground rule",
+      "who": "claude"
+     },
+     {
+      "text": "After Ziva: his last 3 beats shown",
+      "who": "claude"
+     },
+     {
+      "text": "Clinch fix onto the page",
+      "who": "claude"
+     },
+     {
+      "text": "Switch stance: after southpaw",
+      "who": "claude"
+     },
+     {
+      "text": "Critical shots: liver, chin",
+      "who": "claude"
+     },
+     {
+      "text": "Pull counter: your call (Q-337)",
+      "who": "claude"
+     },
+     {
+      "text": "Boxer v kickboxer balance",
+      "who": "claude"
+     },
+     {
+      "text": "Kick art: find takes (Mixamo...)",
+      "who": "claude"
+     },
+     {
+      "text": "Re-render pictures, your angle",
+      "who": "claude"
+     },
+     {
+      "text": "Layers: one man per clip",
+      "who": "claude"
+     },
+     {
+      "text": "Never still: bounce between beats",
+      "who": "claude"
+     },
+     {
+      "text": "All in switch: measure",
+      "who": "claude"
+     },
+     {
+      "text": "Head move pictures",
+      "who": "claude"
+     },
+     {
+      "text": "Ghost step glide + bounce",
+      "who": "claude"
+     },
+     {
+      "text": "Never still: bounce (render)",
+      "who": "claude"
+     },
+     {
+      "text": "All in switch v2 onto the page",
+      "who": "claude"
+     },
+     {
+      "text": "Collect GLIDE2 + head masks",
+      "who": "claude"
+     },
+     {
+      "text": "Collect 6 Arena measures",
+      "who": "claude"
+     },
+     {
+      "text": "Never still: bounce (BOUNCE1)",
+      "who": "claude"
+     },
+     {
+      "text": "Knockdown picture inside the ring",
+      "who": "claude"
+     },
+     {
+      "text": "Overhand: its own picture",
+      "who": "claude"
+     },
+     {
+      "text": "Collect 10 Arena measures",
+      "who": "claude"
+     },
+     {
+      "text": "Your play: wait.html (late step)",
+      "who": "operator"
+     },
+     {
+      "text": "Cascadeur takes by instruction",
+      "who": "claude"
+     },
+     {
+      "text": "Guard stances you can read",
+      "who": "claude"
+     },
+     {
+      "text": "Feint fix: Kalli + Dola ideas",
+      "who": "agent"
+     },
+     {
+      "text": "Your play: hand of cards",
+      "who": "operator"
+     },
+     {
+      "text": "LONG3: jab meets him (Arena)",
+      "who": "agent"
+     },
+     {
+      "text": "MMCPLAY1: agents play MMC",
+      "who": "claude"
+     },
+     {
+      "text": "Your call: one man per picture",
+      "who": "operator"
+     },
+     {
+      "text": "RULES569: guard 1 action, power",
+      "who": "claude"
+     },
+     {
+      "text": "Your play: Script your fighter",
+      "who": "claude"
+     },
+     {
+      "text": "Feints: two of three rewards",
+      "who": "claude"
+     },
+     {
+      "text": "Write the Steam design",
+      "who": "claude"
+     },
+     {
+      "text": "Fight screen: fight.html + script",
+      "who": "claude"
+     },
+     {
+      "text": "Design v3 on the grid + critics",
+      "who": "claude"
+     },
+     {
+      "text": "Your play: grid.html",
+      "who": "claude"
+     },
+     {
+      "text": "Grid: lift counter-punchers",
+      "who": "claude"
+     },
+     {
+      "text": "Grid: hide part of his turn?",
+      "who": "claude"
+     },
+     {
+      "text": "Your click: suspend Render site",
+      "who": "claude"
+     },
+     {
+      "text": "Kickboxing deck",
+      "who": "claude"
+     },
+     {
+      "text": "Your play: grid v0.580.13",
+      "who": "operator"
+     },
+     {
+      "text": "Kickboxing deck: rebalance",
+      "who": "claude"
+     },
+     {
+      "text": "League 2 with ChatGPT seat",
+      "who": "claude"
+     },
+     {
+      "text": "Your call: plan at once + hand",
+      "who": "claude"
+     }
+    ]
+   }
   }
  },
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",

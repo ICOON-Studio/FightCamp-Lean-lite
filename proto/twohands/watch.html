@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puncher's Chance - watch the league live</title>
+<!-- S581 owner: "can you make the matches played on the league to be watched live by me ?" - follows a bout on the grid
+     match server (127.0.0.1:8798 /api/watch, public state only), once a second. ?match=<id> pins one bout. -->
+<style>
+:root { --bg: #14161a; --pan: #1d2026; --txt: #e7e9ee; --dim: #8b93a1; --blue: #3b82f6; --red: #e5484d; --gold: #ffd166; }
+* { box-sizing: border-box; } body { margin: 0; background: var(--bg); color: var(--txt); font: 15px system-ui, sans-serif; }
+header { display: flex; gap: 16px; align-items: baseline; padding: 12px 20px; border-bottom: 1px solid #2a2e36; }
+header b { font-size: 20px; letter-spacing: .04em; } #status { color: var(--dim); } #live { margin-left: auto; }
+#live button { background: var(--pan); color: var(--txt); border: 1px solid #333a45; border-radius: 6px; padding: 5px 10px; margin-left: 6px; cursor: pointer; }
+#live button.on { border-color: var(--gold); color: var(--gold); }
+main { display: grid; grid-template-columns: 300px auto 1fr; gap: 20px; padding: 20px; align-items: start; }
+.card { background: var(--pan); border-radius: 10px; padding: 14px; margin-bottom: 14px; } .card h3 { margin: 0 0 4px; font-size: 16px; }
+.card .who { color: var(--dim); font-size: 13px; margin-bottom: 8px; } .b0 { border-left: 4px solid var(--blue); } .b1 { border-left: 4px solid var(--red); }
+.bar { height: 10px; background: #2a2e36; border-radius: 5px; margin: 3px 0 8px; overflow: hidden; } .bar i { display: block; height: 100%; transition: width .4s; }
+.lab { display: flex; justify-content: space-between; font-size: 12px; color: var(--dim); }
+.tags { font-size: 12px; color: var(--gold); min-height: 16px; }
+#ring { display: grid; grid-template-columns: repeat(7, 64px); grid-template-rows: repeat(7, 64px); gap: 3px; padding: 12px; background: #3a2f25; border: 6px solid #b8b8b8; border-radius: 6px; position: relative; }
+#ring .t { background: #2a3b55; border-radius: 3px; } .tok { position: absolute; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; transition: left .5s, top .5s; box-shadow: 0 0 0 3px #0008; }
+#score { text-align: center; margin-top: 10px; font-size: 18px; } #turn { text-align: center; color: var(--dim); }
+#log { background: var(--pan); border-radius: 10px; padding: 12px; height: 560px; overflow-y: auto; font-size: 14px; line-height: 1.45; }
+#log div.k0 { color: #9cc0ff; } #log div.k1 { color: #ffa3a6; } #log div.ref { color: var(--gold); margin-top: 6px; } #log div.new { animation: fl 1.2s; }
+@keyframes fl { from { background: #ffd16633; } to { background: transparent; } }
+#table { font-size: 13px; color: var(--dim); }
+</style></head><body>
+<header><b>PUNCHER'S CHANCE</b><span>the league, live</span><span id="status">connecting...</span><span id="live"></span></header>
+<main>
+  <div><div class="card b0" id="f0"></div><div class="card b1" id="f1"></div><div class="card" id="table"></div></div>
+  <div><div id="ring"></div><div id="score"></div><div id="turn"></div></div>
+  <div id="log"></div>
+</main>
+<script>
+const API = 'http://127.0.0.1:8798', $ = (id) => document.getElementById(id), qs = new URLSearchParams(location.search);
+let pin = qs.get('match') || '', seen = 0, lastMatch = '';
+const ring = $('ring'); for (let i = 0; i < 49; i++) { const t = document.createElement('div'); t.className = 't'; ring.appendChild(t); }
+const toks = [0, 1].map((k) => { const d = document.createElement('div'); d.className = 'tok'; d.style.background = k ? 'var(--red)' : 'var(--blue)'; ring.appendChild(d); return d; });
+const bar = (lab, v, m, col) => `<div class="lab"><span>${lab}</span><span>${Math.max(0, v)} / ${m}</span></div><div class="bar"><i style="width:${Math.max(0, 100 * v / m)}%;background:${col}"></i></div>`;
+function drawFighter(k, f, name, turn) { $('f' + k).innerHTML = `<h3>${name}${turn === name ? ' <span style="color:var(--gold)">- to act</span>' : ''}</h3><div class="who">${f.n} (${{ out: 'Out-fighter', press: 'Pressure', counter: 'Counter-puncher' }[f.style] || f.style})</div>`
+  + bar('Head', f.head, f.headMax, '#e5484d') + bar('Body', f.body, f.bodyMax, '#f59e0b') + bar('Stamina', f.st, f.stMax, '#22c55e')
+  + `<div class="tags">${[f.rocked && 'ROCKED', f.locked && 'planted', f.mom >= 2 && `momentum ${f.mom}`, f.guard && `guard ${f.guard}`].filter(Boolean).join(' - ')}</div>`; }
+async function tick() {
+  try {
+    const L = await fetch(API + '/api/lobby').then((r) => r.json());
+    $('live').innerHTML = 'live: ' + (L.live.length ? L.live.map((m) => `<button data-m="${m.id}" class="${m.id === (pin || lastMatch) ? 'on' : ''}">${m.names.join(' v ')} (R${m.round})</button>`).join('') : '<span style="color:var(--dim)">no bout running - waiting</span>');
+    $('live').querySelectorAll('button').forEach((b) => (b.onclick = () => { pin = b.dataset.m; seen = 0; $('log').innerHTML = ''; tick(); }));
+    $('table').innerHTML = '<h3 style="color:var(--txt)">Table (Elo)</h3>' + L.table.slice(0, 10).map((r) => `${r.name}: ${r.elo} (${r.w}-${r.d}-${r.l})`).join('<br>');
+    const W = await fetch(API + '/api/watch' + (pin ? `?match=${pin}` : '')).then((r) => r.json());
+    if (W.none) { $('status').textContent = 'no bouts yet'; return; }
+    if (W.match !== lastMatch) { lastMatch = W.match; seen = 0; $('log').innerHTML = ''; }
+    $('status').textContent = `bout ${W.match}: ${W.names[0]} (blue) v ${W.names[1]} (red)`;
+    W.f.forEach((f, k) => { drawFighter(k, f, W.names[k], W.turn); toks[k].style.left = 12 + f.x * 67 + 'px'; toks[k].style.top = 12 + f.y * 67 + 'px'; toks[k].textContent = W.names[k].slice(0, 3).toUpperCase(); });
+    $('score').textContent = W.over ? `${W.winner === 'draw' ? 'A DRAW' : W.winner + ' WINS'} - ${W.how}` : `Round ${W.round} of 3 - judges ${W.score[0]} : ${W.score[1]}`;
+    $('turn').textContent = W.over ? '' : `${W.turn} to act`;
+    const log = $('log'), stick = log.scrollTop + log.clientHeight >= log.scrollHeight - 30;
+    if (W.log.length < seen) { seen = 0; log.innerHTML = ''; }
+    for (const l of W.log.slice(seen)) { const d = document.createElement('div'); d.className = 'new ' + (l.k < 0 ? 'ref' : 'k' + l.k); d.textContent = `${l.k < 0 ? '' : W.names[l.k] + ': '}${l.t}`; log.appendChild(d); }
+    seen = W.log.length; if (stick) log.scrollTop = log.scrollHeight;
+  } catch (e) { $('status').textContent = 'the league server is not running (127.0.0.1:8798)'; }
+}
+tick(); setInterval(tick, 1000);
+</script></body></html>
