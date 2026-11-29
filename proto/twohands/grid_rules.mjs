@@ -119,7 +119,7 @@ export function why(G, a) { const k = G.turn, f = G.f[k], o = G.f[1 - k]; if (G.
   if (c.type === 'C' && f.stance) return 'you already set a counter';
   if (c.type === 'C' && f.rocked && TUNE.rockMode === 'noCtr') return 'rocked: no counters until your turn ends';
   return ''; }
-export const apOf = (f, card) => (CARDS[card].type === 'C' && f.style === 'counter' && !TUNE.ctrFull ? 1 : CARDS[card].ap) + (CARDS[card].type === 'A' && f.used && f.used[card] && !(TUNE.body && card === 'jab' && skillOf(f, 'boxing') >= 8) ? f.used[card] : 0);
+export const apOf = (f, card) => (CARDS[card].type === 'C' && (TUNE.ctrAp1 || (f.style === 'counter' && !TUNE.ctrFull)) ? 1 : CARDS[card].ap) + (CARDS[card].type === 'A' && f.used && f.used[card] && !(TUNE.body && card === 'jab' && skillOf(f, 'boxing') >= 8) ? f.used[card] : 0);
 // what his body and skill do in this bout, for his panel (short line + the hover)
 export function bodyText(f) { if (!TUNE.body) return []; const out = [];
   if ((f.a.base || 0) >= 8) out.push({ s: `Base ${f.a.base}: holds his ground`, t: 'Base 8+: pinned on the ropes he gives away no extra damage (normally a man on the ropes takes +1).' });

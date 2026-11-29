@@ -41,3 +41,15 @@ tiredStep, lean, acc, referee reset, guardCap 2/3 (Silk 86-89), guardPer 2, back
 - The chatgpt.com page cannot fetch a local server (CSP): relays run outside the page.
 - Terminal tabs run a Python without the user site-packages: start Playwright jobs from the Bash tool.
 - A sweep re-imports grid_rules.mjs per candidate: never edit it while one runs.
+
+## Balance on the honest bot (end of S581)
+- Honest bot ON (botBreathe 1, botCtr 3) + fixLate ON. Old v0.581.4 numbers on it: out-fighters 18-34, pressure 65-76.
+- v0.581.7: outBack (the out-fighter's free step may go back), Cross at Long again (crossMid 0), Iron power 8 base 7 chin 7,
+  Truck power 8, Silk chin 5: fresh seeds 33 / 34 every fighter 42-56 (worst 8 / 6); seeds 36 / 37 worst 11 / 4 (Metronome 61 on 36).
+- Liveliness (grid_stats, s35, 90 bouts): punchless turns 42%, stoppages 88% (5 points hit hard - next), Mid 7% of turn ends.
+- judgeBusy 2: punchless 38%, draws and even rounds 0, the man 2-0 down wins 25% (6) - but fresh seeds 36 / 37 worst 12 / 8
+  (base 11 / 4; Iron 38-45): OFF, next session with an Iron lever.
+- Opus change 1 (ctrAp1 + feintRead): counters x3 but 54% punchless, 24% out of reach: OFF.
+- ctrPerk (counter-puncher edge): not needed on the honest bot (counters 44-52).
+## Build-up (Builder, collected): proto/twohands/buildup/ + buildup_test PASS 52; run 2 with the ladder: 9.3-4.7, 22% win a
+   title, no 4+ losing runs; depth 6 / fun 5 by its own read; the drawn hand is its first fix.

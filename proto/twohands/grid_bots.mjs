@@ -55,7 +55,7 @@ function threat(o, d, P, noStep) { const ap = apTurn() + (o.lead ? 1 : 0), atk =
 function score(G, k, P, cards, guess) { const f = G.f[k], o = G.f[1 - k], d = dist(P, o); let lockLeft = TUNE.lockPunch && f.locked ? (P.steps.length ? 0 : f.lockAp || 0) : 0, ap = f.ap - P.ap - (TUNE.lockPunch && f.locked && P.steps.length ? f.lockAp || 0 : 0), st = f.st, dealt = 0, taken = 0, lead = 0, og = o.guard, p = guess.p, last = null, myCtr = null, away = 0, ang = f.angle ? 1 : 0, lz = null, nA = 0; const used = {};
   if (P.closer && TUNE.speedStepJab && d >= 2 && d <= 3 && spd(o) - spd(f) >= FAST) taken += 1;
   if (p && guess.kind === 'step' && P.d0 > 2 && d === 2) { taken += p * (3 + (pow(o) >= 8 ? 1 : 0)); ap -= p; p = 0; }
-  for (const c of cards) { const C = CARDS[c], cost = (C.type === 'C' && f.style === 'counter' && !TUNE.ctrFull ? 1 : C.ap) + (C.type === 'A' ? used[c] || 0 : 0);
+  for (const c of cards) { const C = CARDS[c], cost = (C.type === 'C' && (TUNE.ctrAp1 || (f.style === 'counter' && !TUNE.ctrFull)) ? 1 : C.ap) + (C.type === 'A' ? used[c] || 0 : 0);
     if (cost > ap - (C.type === 'A' ? 0 : lockLeft) + 1e-9 || C.st > st) return -1e9; if (C.type === 'A') lockLeft = Math.max(0, lockLeft - cost); if ((C.type === 'A' || C.type === 'F') && !C.reach.includes(d)) return -1e9;
     ap -= cost; st -= (TUNE.ctrFree && C.type === 'C' && f.style === 'counter' ? 0 : C.st); used[c] = (used[c] || 0) + 1;
     if (c === 'breathe') { st = Math.min(f.stMax, st + 2); continue; }   /* GRIDIDEAS1 FABLE */

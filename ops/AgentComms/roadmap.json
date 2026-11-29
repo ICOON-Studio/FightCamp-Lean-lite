@@ -10,9 +10,10 @@
   "last_working_commit": "23cc824a9",
   "verified_playable": "grid.html v0.579.4 played in the browser pane (a full round, no console errors); grid_fair runs 240-600 bouts, 0 stuck",
   "incomplete_blocked": "counter-punchers 31-33% fair v fair; the thinking opponent's difficulty not tuned (reading player 75%); intent-reading fixed lines not measured; design v3 not written; the public Render site still up (his suspend)",
-  "next_action": "Ask the owner how v0.580.13 plays. Then: Rocked redone with chin deciding it; the clinch + Take the angle at Close (each through grid_sweep on 2 seeds); the league's balance notes (jab volume from Long v short reach; a caught thin chin has no way out); kickboxing as the second discipline deck; design v3 + two fresh critics.",
+  "next_action": "Ask the owner how v0.581.7 plays (and ?sim=1, guide, watch). Then: stoppages 88% on the honest bot (5 points hit hard) + the judges' eye with an Iron lever; Mid range / punchless turns (Opus change 2: guard capped at his threat); both-plan mode's pressure edge (steps and punches in one speed order); the drawn hand + Fatigue cards (Builder's first fix); League 2 with ChatGPT, Fable, Opus.",
   "next_acceptance": "grid_fair fair v fair every fighter 40-60% on 2 seeds; reading player v smartIntent 55-65%; every fixed line under 40%; the owner has played it; two fresh critics 8+ on design v3",
-  "awaiting_operator": "His play of grid.html v0.579.4; suspend the public Render site (Render > punchers-chance-test > Settings > Suspend Web Service)"
+  "awaiting_operator": "His play of grid.html v0.579.4; suspend the public Render site (Render > punchers-chance-test > Settings > Suspend Web Service)",
+  "what": "S581: grid fight v0.581.7 - 5 points with the owner's ramp, clinch for all, Take the angle, Rocked by chin, referee Box!, no twin cards, punch preview, both-plan mode (?sim=1), guide.html, watch.html (live league, glowing board button), ChatGPT in the league (own Chrome); Fable found the balance bot never breathed or set counters - rebalanced on the HONEST bot: every fighter 42-56 on fresh seeds 33/34; agents' reports in ops/research/gridideas1/."
  },
  "next": "S562: see NEXT_SESSION_PROMPT.md - collect four Arena runs, then the body view as the main page's way to pick (his Q-343).",
  "assessment": {
@@ -2562,6 +2563,11 @@
    "id": "S580",
    "date": "2026-11-28/29",
    "summary": "S580: the bots were the bug (one bout repeated, one-card opponent, wrong look-ahead) - fixed; his step hidden (Q-356); coin + loser opens; Condition (body work, tired) + icons; flexibility / base / skill; Push + Spin out; Hand & foot speed; grid_sweep (auto, paired dice, all cores) -> cardio Ghost 7 / Iron 4 / Truck 4: every fighter 44-54; scorecard 5/7; AI agents: protocol, league, memory, match server; first league Fable 1033, Opus 1032, Ziva 1000, Gemma 936."
+  },
+  {
+   "id": "S581",
+   "date": "2026-11-29",
+   "what": "grid v0.581.1-.7: 5 points + ramp, clinch, angle, rocked by chin, referee, no twin cards, preview, sim mode, guide, live watch, ChatGPT league seat; honest-bot rebalance 42-56; agents GRIDIDEAS1 (Fable, Opus, Dola queued) + BUILDUP1 greybox"
   }
  ],
  "blocked_on_operator": [],
@@ -6487,32 +6493,36 @@
     {
      "text": "5 points + your ramp: balanced",
      "who": "claude"
+    },
+    {
+     "text": "Game guide: How it works",
+     "who": "claude"
+    },
+    {
+     "text": "Watch the league live",
+     "who": "claude"
+    },
+    {
+     "text": "Rebalanced on the honest bot",
+     "who": "claude"
+    },
+    {
+     "text": "Both plan at once: on the page",
+     "who": "claude"
+    },
+    {
+     "text": "Agents: ideas + build-up in",
+     "who": "claude"
+    },
+    {
+     "text": "ChatGPT plays the league",
+     "who": "claude"
     }
    ],
    "now": [
     {
-     "text": "Opus: fight ideas, measured",
-     "who": "agent"
-    },
-    {
-     "text": "Fable: fight ideas, measured",
-     "who": "agent"
-    },
-    {
-     "text": "Builder: career + deck build-up",
-     "who": "agent"
-    },
-    {
      "text": "Dola: fight design ideas (SQ350)",
      "who": "agent"
-    },
-    {
-     "text": "Both plan at once (SIMGRID1)",
-     "who": "claude"
-    },
-    {
-     "text": "ChatGPT joins the grid league",
-     "who": "claude"
     },
     {
      "text": "Your play: grid v0.581.4",
@@ -6520,10 +6530,6 @@
     }
    ],
    "next": [
-    {
-     "text": "Both plan at once: on the page",
-     "who": "claude"
-    },
     {
      "text": "Drawn hand + Fatigue cards",
      "who": "claude"
@@ -6555,6 +6561,18 @@
     {
      "text": "FightCamp: parked (fight first)",
      "who": "operator"
+    },
+    {
+     "text": "Stoppages 88%: 5 points hit hard",
+     "who": "claude"
+    },
+    {
+     "text": "Judges' eye + an Iron lever",
+     "who": "claude"
+    },
+    {
+     "text": "Both-plan: steps/punches one order",
+     "who": "claude"
     }
    ],
    "session": "S581",

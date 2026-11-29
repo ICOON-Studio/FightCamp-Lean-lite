@@ -8,7 +8,7 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then
 ## S582: DO THESE FIRST
 1. Ask him how v0.581.x plays: 5 points with HIS ramp (2-3-4-5), clinch for all, Take the angle, Rocked by chin, the referee, the
    punch preview by position, `grid.html?sim=1` (both plan at once), the guide (8797/guide.html), watch.html (live league).
-2. Finish the honest-bot balance (S581 end state in S581_DIGEST "Balance on the honest bot"), then the agents' shared finding:
+2. v0.581.7 IS BALANCED on the honest bot (42-56 on seeds 33/34). Next: stoppages 88% (5 points hit hard) and the agents' shared finding:
    half the turns nobody punches, Mid is 9% of the fight, the Feint is a point pump - the judges' eye (judgeBusy 2) first, then
    Opus change 1 (counters 1 + feint pays only on a counter) and change 2 (guard capped at his threat), measured on the honest bot.
 3. Both plan at once (SIMGRID1): pressure 69% (steps before punches) - the fix is a rule (steps and punches in one speed order).

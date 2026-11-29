@@ -601,7 +601,7 @@
      "kind": "cards",
      "columns": [
       {
-       "title": "THE FIGHT (grid, v0.581.4)",
+       "title": "THE FIGHT (grid, v0.581.6)",
        "cards": [
         {
          "text": "7x7 ring: Close 1 / Mid 2 / Long 3 tiles",
@@ -642,30 +642,63 @@
         {
          "text": "No two cards do the same thing (owner rule)",
          "who": "claude"
+        },
+        {
+         "text": "Guide: 8797/guide.html reads the live rules",
+         "who": "claude"
         }
        ]
       },
       {
-       "title": "BALANCE",
+       "title": "BALANCE (honest bot since S581)",
        "cards": [
         {
-         "text": "Bots, every pairing, paired dice, fresh seeds",
+         "text": "The bot now Breathes and values a set counter (Fable: before, Iron was an 83% fighter in a player's hands)",
          "who": "claude"
         },
         {
-         "text": "v0.581.4: every fighter 44-57%",
+         "text": "Bug fixed: a 'too late' Slip & Cross no longer lands",
          "who": "claude"
         },
         {
-         "text": "Off (measured, hurt pressure): tired legs, Lean on him, accuracy, referee reset",
+         "text": "v0.581.4 44-57% was on the old bot: re-balancing now",
          "who": "claude"
         },
         {
-         "text": "Kickboxers (?kick=1): not balanced, Shin 11-15%",
+         "text": "Levers on the table: the judges' eye, Breathe 2 points, counter-puncher edge, Feint pays only on a counter",
          "who": "claude"
         },
         {
-         "text": "Known flaw: committing your turn first lets a reader win",
+         "text": "Off (hurt pressure): tired legs, Lean on him, accuracy, referee reset",
+         "who": "claude"
+        }
+       ]
+      },
+      {
+       "title": "WHAT THE AGENTS FOUND",
+       "cards": [
+        {
+         "text": "Half the turns nobody punches: guard is the safe default",
+         "who": "claude"
+        },
+        {
+         "text": "Mid range is 9% of the fight; counters barely set",
+         "who": "claude"
+        },
+        {
+         "text": "The Feint is a point pump, not a read",
+         "who": "claude"
+        },
+        {
+         "text": "Judges' eye: draws 13% -> 1%, worst 5-6",
+         "who": "claude"
+        },
+        {
+         "text": "Build-up worth +15 win points, no runaway; needs the drawn hand",
+         "who": "claude"
+        },
+        {
+         "text": "ChatGPT 1-1 v the house bot",
          "who": "claude"
         }
        ]
@@ -674,7 +707,7 @@
        "title": "BEING TRIED",
        "cards": [
         {
-         "text": "Both plan at once (SIMGRID1, ?sim=1): blind plans, steps first, faster card first",
+         "text": "Both plan at once: grid.html?sim=1 (pressure too strong: Iron 69)",
          "who": "claude"
         },
         {
@@ -682,57 +715,36 @@
          "who": "claude"
         },
         {
-         "text": "Clinch / Ground as states on top of the grid (MMA later)",
+         "text": "Corner between rounds: Drill / Cut Habit / Recover",
          "who": "claude"
         },
         {
-         "text": "Corner action between rounds: Drill / Cut Habit / Recover",
+         "text": "Clinch / Ground as states (MMA later)",
          "who": "claude"
         }
        ]
       },
       {
-       "title": "BUILD-UP PLAN (design doc 6.1-6.4)",
+       "title": "BUILD-UP PLAN",
        "cards": [
         {
-         "text": "A career: amateur to title, a loss is a setback",
+         "text": "Career amateur to title; OFFER - CAMP - WEIGH-IN - FIGHT - AFTER",
          "who": "claude"
         },
         {
-         "text": "OFFER - CAMP - WEIGH-IN - FIGHT - AFTER",
+         "text": "Camp 2 of 3: Sharpen / Scout / Heal",
          "who": "claude"
         },
         {
-         "text": "Camp: 2 picks of 3 (Sharpen / Scout / Heal)",
+         "text": "Injuries are cards; upgrades change what a card does (max 2)",
          "who": "claude"
         },
         {
-         "text": "Injuries are cards; upgrades change what a card does, never +damage, max 2 per card",
+         "text": "12 move slots, 10 brought",
          "who": "claude"
         },
         {
-         "text": "12 move slots, 10 brought to a fight",
-         "who": "claude"
-        },
-        {
-         "text": "A better boxer = a better deck and corner",
-         "who": "claude"
-        }
-       ]
-      },
-      {
-       "title": "AGENTS ON IT",
-       "cards": [
-        {
-         "text": "FABLE + OPUS: ideas for design + balance, measured (TASK_GRIDIDEAS1)",
-         "who": "claude"
-        },
-        {
-         "text": "BUILDER: career + deck build-up greybox (TASK_BUILDUP1)",
-         "who": "claude"
-        },
-        {
-         "text": "Reports: ops/research/gridideas1/",
+         "text": "Greybox: proto/twohands/buildup/ (Builder)",
          "who": "claude"
         }
        ]
