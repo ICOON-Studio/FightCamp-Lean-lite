@@ -1,0 +1,6 @@
+CORE2_SIM n=30 seed=84 level=2 tune=walkin.cost:1 deck=- bouts=180 (41 s)
+win %: silk 30%, iron 58%, ghost 63%; stoppages 47%, draws 4%
+slots a line 2.76; stamina left at the end 16%; thrown 11850: blocked 19%, whiffed 25%, into a bare man 1138; breaks 163; reads dodged 823 / wrong 657 / feinted 67; counters landed 155 of 376; heavy stopped 223; body 24%
+shapes: entry 20%, bare punch 19%, hit and move 14%, counter 13%, punch + cover 11%, defence alone 9%, step alone 8%, step + guard 7%
+cards a bout: stepin 10.4, jab 10.3, cross 9.9, stepout 8.4, slip 6.5, high 5.7, bhook 4.9, hook 4.1, roll 3.3, low 2.5, bjab 1.9, walkin 1.8, over 1.4, circle 1.4, feint 1.3, upper 1.1
+(41 s)

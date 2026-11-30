@@ -4,6 +4,14 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.582.7', date: '2026-11-30', items: [
+    'Stacked pairs: COOLDOWNS ON - after you throw a heavy shot it rests: Right Hook 1 exchange, Uppercut and Overhand 2 (your panel lists what is resting). The jab and cross never rest (real boxers throw them all the time).',
+    'Rebalanced for it: more left hooks in the pressure and counter decks (the punch mix now near real boxing: jab 38%, cross 24%, left hooks 29%), Iron power 7, Ghost speed 8 / cardio 7 / chin 6, a counter lands +4. Silk 56-59%, Iron 51-54%, Ghost about 40% (still a little low).',
+  ] },
+  { v: '0.582.6', date: '2026-11-30', items: [
+    'NEW PAGE core2.html - STACKED PAIRS (your idea: add a defence to a punch). Build a line of up to 4 slots; stack a defence or a step on a punch - the order you click matters: defence then punch = a counter, punch then defence = punch and cover, step then punch = an entry (step-in jab), punch then step = hit and move. A bare punch leaves you open. One stamina pool for the whole bout; Step In / Step Back always there.',
+    'Left and right: every punch has a hand; Right Hand Up catches his left (jab, left hook), Left Hand Up his right (cross, right hook, overhand), Right Elbow In covers your liver. A body shot that lands makes his next head shot land harder (the head follows the body).',
+  ] },
   { v: '0.582.5', date: '2026-11-30', items: [
     'NEW PAGE core.html - the core exchange (greybox, your direction: attack and defence first). Both of you plan in secret with 3 stamina from 5 actions on a WHEEL; guards (High / Low) and reads (Slip / Roll) cost stamina and work from the start; a guard meter that breaks; ropes, Circle Out, Walk In; the plans play out beat by beat. Every style wins 43-56% against a thinking bot.',
   ] },

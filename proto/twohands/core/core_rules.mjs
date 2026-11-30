@@ -12,13 +12,14 @@ export const TUNE = { gmax: 6, regen: 3, regenIdle: 2, breakBack: 4, ctrDmg: 3, 
 
 // t: S strike, F feint, M move, D guard (whole exchange), R read (fires once). spd: 1 fast, 2 medium, 3 heavy (slow).
 export const CARDS = {
-  jab:     { n: 'Jab', t: 'S', cost: 1, spd: 1, reach: [1, 2], dmg: 3, line: 'straight', zone: 'head', chip: 1 },
-  bjab:    { n: 'Body Jab', t: 'S', cost: 1, spd: 1, reach: [1, 2], dmg: 2, line: 'straight', zone: 'body', chip: 1 },
-  cross:   { n: 'Cross', t: 'S', cost: 1, spd: 2, reach: [1, 2], dmg: 5, line: 'straight', zone: 'head', chip: 2 },
-  hook:    { n: 'Lead Hook', t: 'S', cost: 2, spd: 2, reach: [1], dmg: 7, line: 'hook', zone: 'head', chip: 3 },
-  bhook:   { n: 'Body Hook', t: 'S', cost: 1, spd: 2, reach: [1], dmg: 5, line: 'hook', zone: 'body', chip: 2 },
-  upper:   { n: 'Uppercut', t: 'S', cost: 2, spd: 3, reach: [1], dmg: 8, line: 'up', zone: 'head', chip: 6 },
-  over:    { n: 'Overhand', t: 'S', cost: 2, spd: 3, reach: [1, 2], dmg: 8, line: 'hook', zone: 'head', chip: 6 },
+  jab:     { n: 'Jab', t: 'S', cost: 1, spd: 1, reach: [1, 2], dmg: 3, line: 'straight', zone: 'head', chip: 1, hand: 'L' },
+  bjab:    { n: 'Body Jab', t: 'S', cost: 1, spd: 1, reach: [1, 2], dmg: 2, line: 'straight', zone: 'body', chip: 1, hand: 'L' },
+  cross:   { n: 'Cross', t: 'S', cost: 1, spd: 2, reach: [1, 2], dmg: 5, line: 'straight', zone: 'head', chip: 2, hand: 'R' },
+  hook:    { n: 'Left Hook', t: 'S', cost: 2, spd: 2, reach: [1], dmg: 7, line: 'hook', zone: 'head', chip: 3, hand: 'L' },
+  rhook:   { n: 'Right Hook', t: 'S', cost: 2, spd: 2, reach: [1], dmg: 7, line: 'hook', zone: 'head', chip: 3, hand: 'R' },
+  bhook:   { n: 'Left Body Hook', t: 'S', cost: 1, spd: 2, reach: [1], dmg: 5, line: 'hook', zone: 'body', chip: 2, hand: 'L' },   /* the liver shot */
+  upper:   { n: 'Uppercut', t: 'S', cost: 2, spd: 3, reach: [1], dmg: 8, line: 'up', zone: 'head', chip: 6, hand: 'R' },
+  over:    { n: 'Overhand', t: 'S', cost: 2, spd: 3, reach: [1, 2], dmg: 8, line: 'hook', zone: 'head', chip: 6, hand: 'R' },
   feint:   { n: 'Feint', t: 'F', cost: 0, spd: 1, reach: [1, 2, 3] },
   stepin:  { n: 'Step In', t: 'M', cost: 1, d: -1 },
   stepout: { n: 'Step Back', t: 'M', cost: 1, d: 1 },
@@ -27,6 +28,10 @@ export const CARDS = {
   walkin:  { n: 'Walk In', t: 'M', cost: 2, d: -1, guard: 'head' },   /* the pressure fighter's entry: one tile in behind a high guard (head shots hit the guard all exchange) */   /* the pressure fighter's step: two tiles toward him - he cannot simply back away */   /* off the ropes along them: both men turn, the distance stays */
   high:    { n: 'High Guard', t: 'D', cost: 1, zone: 'head' },
   low:     { n: 'Low Guard', t: 'D', cost: 1, zone: 'body' },
+  // S582 SIDES (owner: "add defense to your jab protect right side of head"): one side; covers = HIS hand it catches
+  rhand:   { n: 'Right Hand Up', t: 'D', cost: 1, zone: 'head', covers: ['head:L'] },   /* catches his left hand: jab, left hook */
+  lhand:   { n: 'Left Hand Up', t: 'D', cost: 1, zone: 'head', covers: ['head:R'] },    /* catches his right hand: cross, right hook, overhand, uppercut */
+  relbow:  { n: 'Right Elbow In', t: 'D', cost: 1, zone: 'body', covers: ['body:L'] }, /* covers your liver from his left to the body */
   slip:    { n: 'Slip', t: 'R', cost: 1, beats: 'straight' },
   roll:    { n: 'Roll', t: 'R', cost: 1, beats: 'hook' },
 };
