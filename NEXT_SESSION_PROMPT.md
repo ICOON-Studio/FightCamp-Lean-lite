@@ -1,3 +1,4 @@
+## METHOD (S582, owner): START WITH ATTACK AND DEFENCE, THEN THE FUN OF THE EXCHANGE - the free guard made defence no choice ("defence is the most important mechanic in the game"). Plan ops/research/CORE_SCOPE_S582.md (simultaneous exchange, 3 stamina, draw 5, guard meter + break, defence cards as reads; phases P1-P6). No new rule layer on the old grid's guard / feint / punchless turns: build the core (P1) in proto/twohands/core/.
 ## METHOD (S581, measured): BALANCE ON THE HONEST BOT. The fair bot never breathed and almost never set a counter (Fable, GRIDIDEAS1): every pre-S581 balance number flattered the rules (Iron 83% for a player who breathes). TUNE.botBreathe = 1 and TUNE.botCtr = 3 are ON in grid_rules.mjs: keep them on for every sweep. Sweeps beside the owner's game: jobs=4 at Idle priority.
 ## METHOD (S580, measured): grid_sweep with paired dice, then the top candidate on 2 fresh seeds; `set=` puts attribute changes in the base.
 

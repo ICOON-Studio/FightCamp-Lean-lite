@@ -28,7 +28,7 @@ table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { padd
 <nav id="nav"></nav>
 <main id="main">Loading the live rules...</main>
 <script type="module">
-import { CARDS, TUNE, POOL, PERK, STYLE_N, DISCIPLINES, N, FAST, rockAt, apTurn } from './grid_rules.mjs';
+import { CARDS, TUNE, POOL, PERK, STYLE_N, DISCIPLINES, N, FAST, rockAt, apTurn, deck } from './grid_rules.mjs';
 const AP_RAMP = TUNE.apRamp ? `${TUNE.apRamp}, then +1 each turn up to ${apTurn()} (every round starts again at ${TUNE.apRamp})` : `${apTurn()} every turn`;
 const ON = (k) => !!TUNE[k];
 const e = (title, text, opt = {}) => ({ title, text, ...opt });
@@ -74,7 +74,9 @@ sec('counters', 'Counters and reading him', [
   e('His next turn', ON('freePunch') ? 'Against the house bot, the panel "His next turn" shows if he will ATTACK or SIT BACK (a guard, or a counter you cannot see)' + (ON('freeStep') ? '; where he steps you see on his turn.' : ', and his step.') : 'The panel shows his next turn.'),
 ]);
 sec('condition', 'Condition: hurt, tired, rocked', [
-  e('Head and body', 'Two bars. Head = 20 + 2 x chin, body = 12 + 2 x body. Either at 0 ends the bout.'),
+  e('Head and body', `Two bars. Head = ${20 + (TUNE.hpPlus || 0)} + 2 x chin, body = ${12 + Math.round((TUNE.hpPlus || 0) / 2)} + 2 x body. ${TUNE.kd ? 'Either at 0 is a knockdown (below).' : 'Either at 0 ends the bout.'}`),
+  e('Knockdown', TUNE.kd ? `A bar at 0 puts him down. He beats the count ${TUNE.kd} time${TUNE.kd > 1 ? 's' : ''} and gets up with ${TUNE.kdUp}% of that bar, rocked; knockdown number ${TUNE.kd + 1} ends the bout. Each knockdown makes that round 10-8 (one more point off the man who went down).` : 'Off in this version.', { off: !TUNE.kd }),
+  e('The corner', TUNE.cornerHeal ? `Between rounds his corner gets ${TUNE.cornerHeal} head back (never above his max) and 4 stamina.` : 'Between rounds: 4 stamina back.'),
   e('Rocked', TUNE.rockMode === 'off' ? 'Off in this version.' : `One head shot big enough for his CHIN rocks him: chin 4 needs ${rockAt({ a: { chin: 4 } })}, chin 5 needs ${rockAt({ a: { chin: 5 } })}, chin 7 needs ${rockAt({ a: { chin: 7 } })}, chin 8 needs ${rockAt({ a: { chin: 8 } })}. A rocked man has 1 action point fewer on his next turn and half his guard.`, { off: TUNE.rockMode === 'off' }),
   e('Body work takes the legs', 'Every 5 body damage he has taken costs him 1 hand & foot speed (max 3). From 2, he also recovers 1 stamina less a turn.', { off: !ON('condition') }),
   e('Tired', 'Under a third of his stamina: -1 hand & foot speed and -1 power.', { off: !ON('condition') }),
@@ -89,7 +91,7 @@ sec('fighters', 'Fighters, styles and attributes', [
   ...Object.entries(STYLE_N).map(([k, n]) => e(n, PERK[k], { tag: 'style' })),
   ...Object.entries(AT).map(([k, t]) => e(k[0].toUpperCase() + k.slice(1), t, { tag: 'attribute', off: k === 'acc' && !ON('acc') })),
 ]);
-const tbl = `<table><tr><th>Fighter</th><th>Style</th>${Object.keys(AT).filter((k) => k !== 'acc').map((k) => `<th>${k}</th>`).join('')}</tr>${Object.values(POOL).map((p) => `<tr><td>${p.n}</td><td>${STYLE_N[p.style]}</td>${Object.keys(AT).filter((k) => k !== 'acc').map((k) => `<td class="num">${p.a[k] ?? ''}</td>`).join('')}</tr>`).join('')}</table>`;
+const tbl = `<table><tr><th>Fighter</th><th>Style</th>${Object.keys(AT).filter((k) => k !== 'acc').map((k) => `<th>${k}</th>`).join('')}<th>Cards</th></tr>${Object.values(POOL).map((p) => `<tr><td>${p.n}</td><td>${STYLE_N[p.style]}</td>${Object.keys(AT).filter((k) => k !== 'acc').map((k) => `<td class="num">${p.a[k] ?? ''}</td>`).join('')}<td>${deck({ disc: p.disc, style: p.style }).filter((id) => id !== 'guard' && CARDS[id]).map((id) => CARDS[id].n).join(', ')}</td></tr>`).join('')}</table>`;   /* S582 owner: 'where can i see the decks/stats etc for each fighter' */
 
 // render
 const main = document.getElementById('main'), nav = document.getElementById('nav');

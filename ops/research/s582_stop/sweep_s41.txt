@@ -1,0 +1,9 @@
+GRID_SWEEP n=20 seed=41 jobs=6 set=- tune=- rock=-
+base                               worst  7  mean  4.5  blue 49  stop 91%  | silk 57, metronome 56, snapshot 51, truck 46, ghost 46, iron 45
+tune:kd:1,tune:kdUp:15             worst 21  mean   11  blue 52  stop 69%  | silk 64, metronome 62, snapshot 57, ghost 49, truck 39, iron 29
+tune:kd:1,tune:kdUp:25             worst 15  mean    8  blue 52  stop 42%  | silk 61, metronome 61, ghost 51, snapshot 51, truck 41, iron 35
+tune:kd:2,tune:kdUp:15             worst 21  mean 12.7  blue 51  stop 39%  | silk 67, metronome 61, snapshot 57, ghost 53, truck 33, iron 29
+tune:cornerHeal:4                  worst 11  mean  5.3  blue 46  stop 69%  | ghost 57, silk 54, metronome 54, snapshot 52, truck 46, iron 39
+tune:cornerHeal:6                  worst 15  mean  7.3  blue 48  stop 46%  | ghost 61, snapshot 61, silk 50, metronome 49, truck 44, iron 35
+tune:kd:1,tune:kdUp:15,tune:cornerHeal:3 worst 15  mean  9.3  blue 51  stop 43%  | metronome 58, ghost 58, snapshot 57, silk 55, truck 37, iron 35
+tune:hpPlus:4                      worst  5  mean  2.8  blue 48  stop 82%  | silk 55, metronome 53, snapshot 51, ghost 49, truck 48, iron 45

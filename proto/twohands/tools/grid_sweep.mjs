@@ -15,13 +15,13 @@ if (!isMainThread) {   // ---- a worker: play its share of bouts for one candida
   const { cand, base, jobs, me } = workerData; BOTCFG.info = 'none'; BOTCFG.reply = 'fair';
   if (base.kick) useKick(1); for (const [k, v] of Object.entries(base.tune)) TUNE[k] = v; for (const c of base.set) POOL[c.id].a[c.attr] = c.v; if (base.rock) TUNE.rockMode = base.rock;
   for (const c of cand.changes) { if (c.tune) TUNE[c.tune] = c.v; else POOL[c.id].a[c.attr] = c.v; }
-  const ids = Object.keys(POOL), W = Object.fromEntries(ids.map((i) => [i, [0, 0]])); let t = 0, blue = 0, n = 0;
+  const ids = Object.keys(POOL), W = Object.fromEntries(ids.map((i) => [i, [0, 0]])); let t = 0, blue = 0, n = 0, ko = 0;
   for (const a of ids) for (const b of ids) { if (a === b) continue; for (let i = 0; i < base.n; i++) { if (t++ % jobs !== me) continue;
     let s = (base.seed * 2654435761 + ids.indexOf(a) * 97 + ids.indexOf(b) * 13 + i * 7919) >>> 0 || 1;   /* the same dice for this bout in every candidate */
     Math.random = () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
     const G = newGame(a, b); let h = 0; while (!G.over && h++ < 600) act(G, fairAction(G));
-    for (const [k, id] of [[0, a], [1, b]]) { W[id][0] += G.winner === k ? 1 : G.winner < 0 ? 0.5 : 0; W[id][1]++; } blue += G.winner === 0 ? 1 : G.winner < 0 ? 0.5 : 0; n++; } }
-  parentPort.postMessage({ W, blue, n });
+    for (const [k, id] of [[0, a], [1, b]]) { W[id][0] += G.winner === k ? 1 : G.winner < 0 ? 0.5 : 0; W[id][1]++; } blue += G.winner === 0 ? 1 : G.winner < 0 ? 0.5 : 0; n++; if (G.how !== 'the judges') ko++; } }
+  parentPort.postMessage({ W, blue, n, ko });
 } else {   // ---- the main thread: candidates, workers, the ranking
   const arg = Object.fromEntries(process.argv.slice(2).map((x) => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1)]; }));
   const JOBS = Math.min(+(arg.jobs || 6), os.cpus().length), base = { n: +(arg.n || 10), seed: +(arg.seed || 7), rock: arg.rock, kick: +(arg.kick || 0), tune: {}, set: [] };   /* set=iron.speed:6,ghost.cardio:6 - attribute changes in the base of every candidate (auto sweeps from there) */
@@ -29,10 +29,10 @@ if (!isMainThread) {   // ---- a worker: play its share of bouts for one candida
   for (const kv of (arg.set || '').split(',').filter(Boolean)) { const [ia, v] = kv.split(':'); const [id, attr] = ia.split('.'); base.set.push({ id, attr, v: +v }); }
   const parse = (txt) => ({ name: txt, changes: txt === 'base' ? [] : txt.split(',').map((c) => { const p = c.split(':'); return p[0] === 'tune' ? { tune: p[1], v: +p[2] } : { id: p[0].split('.')[0], attr: p[0].split('.')[1], v: +p[1] }; }) });
   const run = (cand) => Promise.all([...Array(JOBS).keys()].map((me) => new Promise((ok, bad) => { const w = new Worker(fileURLToPath(import.meta.url), { workerData: { cand, base, jobs: JOBS, me } }); w.on('message', ok); w.on('error', bad); })))
-    .then((parts) => { const W = {}; let blue = 0, n = 0; for (const p of parts) { blue += p.blue; n += p.n; for (const [id, [w, m]] of Object.entries(p.W)) { W[id] ||= [0, 0]; W[id][0] += w; W[id][1] += m; } }
+    .then((parts) => { const W = {}; let blue = 0, n = 0, ko = 0; for (const p of parts) { blue += p.blue; n += p.n; ko += p.ko; for (const [id, [w, m]] of Object.entries(p.W)) { W[id] ||= [0, 0]; W[id][0] += w; W[id][1] += m; } }
       const pct = Object.fromEntries(Object.entries(W).map(([id, [w, m]]) => [id, Math.round((100 * w) / m)])), dev = Object.values(pct).map((p) => Math.abs(p - 50));
-      return { cand: cand.name, pct, worst: Math.max(...dev), mean: +(dev.reduce((a, b) => a + b, 0) / dev.length).toFixed(1), blue: Math.round((100 * blue) / n), n }; });
-  const t0 = Date.now(), res = [], show = (r) => console.log(`${r.cand.padEnd(34)} worst ${String(r.worst).padStart(2)}  mean ${String(r.mean).padStart(4)}  blue ${r.blue}  | ${Object.entries(r.pct).sort((a, b) => b[1] - a[1]).map(([id, p]) => `${id} ${p}`).join(', ')}`);
+      return { cand: cand.name, pct, worst: Math.max(...dev), mean: +(dev.reduce((a, b) => a + b, 0) / dev.length).toFixed(1), blue: Math.round((100 * blue) / n), stop: Math.round((100 * ko) / n), n }; });
+  const t0 = Date.now(), res = [], show = (r) => console.log(`${r.cand.padEnd(34)} worst ${String(r.worst).padStart(2)}  mean ${String(r.mean).padStart(4)}  blue ${r.blue}  stop ${String(r.stop).padStart(2)}%  | ${Object.entries(r.pct).sort((a, b) => b[1] - a[1]).map(([id, p]) => `${id} ${p}`).join(', ')}`);
   console.log(`GRID_SWEEP n=${base.n} seed=${base.seed} jobs=${JOBS} set=${arg.set || '-'} tune=${arg.tune || '-'} rock=${arg.rock || '-'}`);
   const cands = (arg.cand || 'base').split(';').map((s) => s.trim()).filter(Boolean);
   if (!cands.includes('base')) cands.unshift('base');

@@ -1,0 +1,17 @@
+GRID_SWEEP n=20 seed=41 jobs=6 set=- tune=- rock=-
+base                               worst  7  mean  4.5  blue 49  stop 91%  | silk 57, metronome 56, snapshot 51, truck 46, ghost 46, iron 45
+tune:hpPlus:6                      worst  6  mean    4  blue 48  stop 76%  | ghost 55, silk 53, metronome 53, snapshot 51, iron 44, truck 44
+tune:hpPlus:8                      worst 10  mean  4.7  blue 47  stop 67%  | ghost 57, metronome 53, snapshot 53, silk 51, truck 46, iron 40
+tune:hpPlus:10                     worst 14  mean    6  blue 48  stop 55%  | ghost 58, snapshot 58, metronome 52, silk 51, truck 47, iron 36
+tune:hpPlus:4,tune:cornerHeal:2    worst 11  mean  5.3  blue 47  stop 68%  | ghost 58, metronome 53, snapshot 53, silk 52, truck 45, iron 39
+tune:hpPlus:6,tune:cornerHeal:2    worst 15  mean  6.2  blue 48  stop 55%  | snapshot 58, ghost 57, metronome 53, silk 51, truck 47, iron 35
+tune:hpPlus:4,tune:cornerHeal:4    worst 14  mean  7.2  blue 49  stop 45%  | ghost 62, snapshot 60, metronome 50, silk 49, truck 44, iron 36
+
+RANKED (worst fighter's distance from 50, then the mean) - 2032 s, 4200 bouts
+tune:hpPlus:6                      worst  6  mean    4  blue 48  stop 76%  | ghost 55, silk 53, metronome 53, snapshot 51, iron 44, truck 44
+base                               worst  7  mean  4.5  blue 49  stop 91%  | silk 57, metronome 56, snapshot 51, truck 46, ghost 46, iron 45
+tune:hpPlus:8                      worst 10  mean  4.7  blue 47  stop 67%  | ghost 57, metronome 53, snapshot 53, silk 51, truck 46, iron 40
+tune:hpPlus:4,tune:cornerHeal:2    worst 11  mean  5.3  blue 47  stop 68%  | ghost 58, metronome 53, snapshot 53, silk 52, truck 45, iron 39
+tune:hpPlus:10                     worst 14  mean    6  blue 48  stop 55%  | ghost 58, snapshot 58, metronome 52, silk 51, truck 47, iron 36
+tune:hpPlus:4,tune:cornerHeal:4    worst 14  mean  7.2  blue 49  stop 45%  | ghost 62, snapshot 60, metronome 50, silk 49, truck 44, iron 36
+tune:hpPlus:6,tune:cornerHeal:2    worst 15  mean  6.2  blue 48  stop 55%  | snapshot 58, ghost 57, metronome 53, silk 51, truck 47, iron 35

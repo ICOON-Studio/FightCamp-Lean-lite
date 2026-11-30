@@ -1,0 +1,6 @@
+CORE_SIM n=20 seed=61 tune=jab.dmg:3,judgeCount:0,silk.chin:5 bouts=120 (46 s)
+win %: silk 69%, iron 29%, ghost 53%; stoppages 16%, draws 3%
+thrown 6962: blocked 21%, whiffed 33%; guard breaks 60, crits 3; reads: dodged 328 / wrong 147 / spent by a feint 103 -> right 57%; counters 328; heavy stopped 78; body 30% of the damage
+defence played (share of defences): High Guard 46%, Low Guard 6%, Slip 26%, Roll 5%, Step Back 18%
+cards a bout: cross 10.3, jab 9.5, high 5.9, bhook 4.8, stepin 4.5, slip 3.3, stepout 2.4, feint 2.1, bjab 1.9, hook 1.4, over 1.2, low 0.8, circle 0.7, roll 0.6, upper 0.3
+(46 s)

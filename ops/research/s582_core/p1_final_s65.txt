@@ -1,0 +1,9 @@
+CORE_SIM n=12 seed=65 tune=- bouts=72 (24 s)
+win %: silk 45%, iron 56%, ghost 49%; stoppages 29%, draws 1%
+thrown 3821: blocked 28%, whiffed 31%; guard breaks 21, crits 0; reads: dodged 209 / wrong 95 / spent by a feint 65 -> right 57%; counters 209; heavy stopped 31; body 40% of the damage
+defence played (share of defences): High Guard 43%, Low Guard 7%, Slip 26%, Roll 5%, Step Back 19%
+cards a bout: cross 9.3, jab 8.6, high 5.5, bhook 4.9, slip 3.4, stepin 3.0, stepout 2.4, feint 2.1, bjab 1.9, walkin 1.8, hook 1.0, over 0.9, low 0.8, circle 0.7, roll 0.6, upper 0.2
+LINE turtle: wins 13% of 54 v the fair bot
+LINE rush: wins 2% of 54 v the fair bot
+LINE oneread: wins 2% of 54 v the fair bot
+(45 s)

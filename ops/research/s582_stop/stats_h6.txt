@@ -1,0 +1,12 @@
+GRID_STATS n=3 seed=40 tune=cornerHeal:6 strat=- bouts=90
+ends: stoppage 53% (by round {"2":19,"3":29}), draws 8%; round-1 winner wins the bout 72%; up 2-0 after two: 27% of bouts, the man behind still wins 17%
+round margins (damage): median 5, within 2: 31%, even: 11%
+turns 2845: no punch thrown 41%; tired at turn start 14%; points left as guard a turn 1.90
+why no punch: in reach, chose not to 68%, out of reach all turn 16%, no stamina (2 or less) 12%, stepped out of reach 3%
+  by style (share of ALL his turns): counter: in reach, chose not to 29% | counter: no stamina (2 or less) 4% | counter: out of reach all turn 7% | counter: stepped out of reach 1% | out: in reach, chose not to 30% | out: out of reach all turn 9% | out: stepped out of reach 2% | press: in reach, chose not to 25% | press: no stamina (2 or less) 11% | press: out of reach all turn 5% | press: stepped out of reach 2%
+by style: out punches/turn 0.85, punchless 41% | press punches/turn 0.79, punchless 43% | counter punches/turn 0.82, punchless 41%
+damage landed 6787 (head 91%, body 9%); guard ate 1138 = 14% of what was thrown on target
+counters: set 341, landed 103 (30%), wrong punch 19, too late 1; feints: broke a counter 84, dropped a guard 490, nothing 31; Box! 208; rocked 12; knockdowns 0
+distance when a turn ends: Close 47%, Mid 8%, Long 30%, out4 6%, out5+ 2%
+uses per bout: end 29.4, step 15.4, jab 8.5, lock 6.9, feint 6.7, cross 6.4, lhook 6.1, breathe 5.0, liver 2.7, angle 1.7, clinch 1.7, push 1.6, upper 1.5, pullc 1.5, slip 1.3, checkh 1.0, bjab 0.6, spin 0.5
+win %: silk 58, ghost 57, snapshot 55, metronome 53, truck 50, iron 27

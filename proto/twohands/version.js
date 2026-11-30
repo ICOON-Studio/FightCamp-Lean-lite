@@ -4,6 +4,22 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.582.5', date: '2026-11-30', items: [
+    'NEW PAGE core.html - the core exchange (greybox, your direction: attack and defence first). Both of you plan in secret with 3 stamina from 5 actions on a WHEEL; guards (High / Low) and reads (Slip / Roll) cost stamina and work from the start; a guard meter that breaks; ropes, Circle Out, Walk In; the plans play out beat by beat. Every style wins 43-56% against a thinking bot.',
+  ] },
+  { v: '0.582.4', date: '2026-11-30', items: [
+    'Grid fight: more health (head +8, body +4) and Iron cardio 5 - nine bouts in ten ended early; now about two in three, and every fighter still wins 42-55% on two fresh sets of dice.',
+  ] },
+  { v: '0.582.3', date: '2026-11-30', items: [
+    'Grid fight: the Guard card is gone - it was the same as End turn (it cost nothing; your unused points become guard either way, and points never carry over to your next turn). The End turn tooltip says so.',
+    'A Fighters link at the top: every fighter with his style, attributes and his cards (guide, The roster).',
+  ] },
+  { v: '0.582.2', date: '2026-11-30', items: [
+    'Grid fight: the Guard card and the End turn button say what guard does - "blocks 2 of his damage on his turn" (your unused points), not "guard 2".',
+  ] },
+  { v: '0.582.1', date: '2026-11-30', items: [
+    'Grid fight: a greyed-out card now says WHY in red on the card itself (out of range, cooling down, not enough points or stamina, rocked...) - before, only the tooltip said it.',
+  ] },
   { v: '0.581.7', date: '2026-11-29', items: [
     'Grid fight: REBALANCED on an honest test bot (it now breathes and sets counters, as a player does - before, Iron won 83% for anyone who pressed Breathe). Every fighter now wins 42-56% on two fresh sets of dice.',
     'Out-fighters: your free step each turn may now also be a step AWAY from him (footwork). The Cross reaches Long again. Iron power 8, base 7, chin 7; Truck power 8; Silk chin 5.',

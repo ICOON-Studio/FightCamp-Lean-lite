@@ -1,0 +1,9 @@
+GRID_SWEEP n=20 seed=43 jobs=6 set=- tune=- rock=-
+base                               worst 10  mean  5.7  blue 49  stop 89%  | metronome 57, silk 56, truck 54, iron 51, ghost 44, snapshot 40
+tune:hpPlus:6                      worst  9  mean  4.5  blue 47  stop 72%  | metronome 59, silk 52, snapshot 52, ghost 51, truck 45, iron 42
+tune:hpPlus:8,iron.cardio:5        worst  8  mean  4.8  blue 51  stop 67%  | snapshot 55, silk 54, ghost 54, metronome 52, truck 44, iron 42
+
+RANKED (worst fighter's distance from 50, then the mean) - 557 s, 1800 bouts
+tune:hpPlus:8,iron.cardio:5        worst  8  mean  4.8  blue 51  stop 67%  | snapshot 55, silk 54, ghost 54, metronome 52, truck 44, iron 42
+tune:hpPlus:6                      worst  9  mean  4.5  blue 47  stop 72%  | metronome 59, silk 52, snapshot 52, ghost 51, truck 45, iron 42
+base                               worst 10  mean  5.7  blue 49  stop 89%  | metronome 57, silk 56, truck 54, iron 51, ghost 44, snapshot 40

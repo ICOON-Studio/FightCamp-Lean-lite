@@ -10,7 +10,7 @@
   "last_working_commit": "23cc824a9",
   "verified_playable": "grid.html v0.579.4 played in the browser pane (a full round, no console errors); grid_fair runs 240-600 bouts, 0 stuck",
   "incomplete_blocked": "counter-punchers 31-33% fair v fair; the thinking opponent's difficulty not tuned (reading player 75%); intent-reading fixed lines not measured; design v3 not written; the public Render site still up (his suspend)",
-  "next_action": "Ask the owner how v0.581.7 plays (and ?sim=1, guide, watch). Then: stoppages 88% on the honest bot (5 points hit hard) + the judges' eye with an Iron lever; Mid range / punchless turns (Opus change 2: guard capped at his threat); both-plan mode's pressure edge (steps and punches in one speed order); the drawn hand + Fatigue cards (Builder's first fix); League 2 with ChatGPT, Fable, Opus.",
+  "next_action": "METHOD (S582, owner): start with attack and defence, then the fun of the exchange - plan ops/research/CORE_SCOPE_S582.md; build P1 (the core exchange) in proto/twohands/core/; no new layer on the old grid's guard / feint / punchless turns. Ask the owner how v0.581.7 plays (and ?sim=1, guide, watch). Then: stoppages 88% on the honest bot (5 points hit hard) + the judges' eye with an Iron lever; Mid range / punchless turns (Opus change 2: guard capped at his threat); both-plan mode's pressure edge (steps and punches in one speed order); the drawn hand + Fatigue cards (Builder's first fix); League 2 with ChatGPT, Fable, Opus.",
   "next_acceptance": "grid_fair fair v fair every fighter 40-60% on 2 seeds; reading player v smartIntent 55-65%; every fixed line under 40%; the owner has played it; two fresh critics 8+ on design v3",
   "awaiting_operator": "His play of grid.html v0.579.4; suspend the public Render site (Render > punchers-chance-test > Settings > Suspend Web Service)",
   "what": "S581: grid fight v0.581.7 - 5 points with the owner's ramp, clinch for all, Take the angle, Rocked by chin, referee Box!, no twin cards, punch preview, both-plan mode (?sim=1), guide.html, watch.html (live league, glowing board button), ChatGPT in the league (own Chrome); Fable found the balance bot never breathed or set counters - rebalanced on the HONEST bot: every fighter 42-56 on fresh seeds 33/34; agents' reports in ops/research/gridideas1/."
@@ -6413,64 +6413,6 @@
   "map": {
    "done_earlier": [
     {
-     "text": "Plant: point for punches only",
-     "who": "claude"
-    },
-    {
-     "text": "Your feint idea: built, measured",
-     "who": "claude"
-    },
-    {
-     "text": "C: freed 26 GB, PC memory back",
-     "who": "claude"
-    },
-    {
-     "text": "Balance 44-54: auto sweep",
-     "who": "claude"
-    },
-    {
-     "text": "Hidden step (Q-356)",
-     "who": "claude"
-    },
-    {
-     "text": "Condition + icons",
-     "who": "claude"
-    },
-    {
-     "text": "Push + Spin out at Close",
-     "who": "claude"
-    },
-    {
-     "text": "AI league: Fable 1st, Opus 2nd",
-     "who": "claude"
-    },
-    {
-     "text": "Grid: speed back",
-     "who": "claude"
-    },
-    {
-     "text": "Grid: Move/Defend/Attack bar",
-     "who": "claude"
-    },
-    {
-     "text": "Grid: he thinks (smart AI)",
-     "who": "claude"
-    },
-    {
-     "text": "Grid: camera turns (Q/E)",
-     "who": "claude"
-    },
-    {
-     "text": "Grid: fair + reader bots",
-     "who": "claude"
-    },
-    {
-     "text": "Old strip page retired",
-     "who": "claude"
-    }
-   ],
-   "done_session": [
-    {
      "text": "Take the angle at Close",
      "who": "claude"
     },
@@ -6517,6 +6459,28 @@
     {
      "text": "ChatGPT plays the league",
      "who": "claude"
+    },
+    {
+     "text": "Plant: point for punches only",
+     "who": "claude"
+    },
+    {
+     "text": "Your feint idea: built, measured",
+     "who": "claude"
+    }
+   ],
+   "done_session": [
+    {
+     "text": "Greyed card says why",
+     "who": "claude"
+    },
+    {
+     "text": "Guard card gone, Fighters roster",
+     "who": "claude"
+    },
+    {
+     "text": "Guard words: blocks N damage",
+     "who": "claude"
     }
    ],
    "now": [
@@ -6527,6 +6491,14 @@
     {
      "text": "Your play: grid v0.581.4",
      "who": "operator"
+    },
+    {
+     "text": "Stoppages: health sweep",
+     "who": "claude"
+    },
+    {
+     "text": "Core: attack + defence (P1)",
+     "who": "claude"
     }
    ],
    "next": [
@@ -6563,19 +6535,19 @@
      "who": "operator"
     },
     {
-     "text": "Stoppages 88%: 5 points hit hard",
-     "who": "claude"
-    },
-    {
      "text": "Judges' eye + an Iron lever",
      "who": "claude"
     },
     {
      "text": "Both-plan: steps/punches one order",
      "who": "claude"
+    },
+    {
+     "text": "Your combos: step-in jab",
+     "who": "claude"
     }
    ],
-   "session": "S581",
+   "session": "S582",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [
