@@ -1,17 +1,18 @@
 # S583 handover (written 2026-11-30, S582 - Opus 5.5)
 
-Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S582_DIGEST.md`.
-Restart the page server after any reboot: `python proto/cardgame/serve.py 8797 twohands` (terminal tab); vs Claude needs
-`node proto/twohands/site/core2_match.mjs` (8799).
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S582_DIGEST.md` (both parts).
+Servers die with the session / a reboot: page `python proto/cardgame/serve.py 8797 twohands` and, for vs Claude,
+`node proto/twohands/site/core2_match.mjs` (8799) - each in a terminal tab. Claude's side: `node proto/twohands/tools/core2_cli.mjs
+state | wait | newbout | shapes "AS|D" | plan "stepin+jab|high"` (build the plan from MY HAND - a card not in hand is refused).
 
 ## S583: DO THESE FIRST
-1. Ask him how core2.html plays (the game screen, the shape reveal, the ring animations, the free hand guards) and train.html.
-2. Shape reveal balance (ops/research/s582_core/shapes/): every style 42-58% and a BLIND corner (fills its shapes without
-   reading his) clearly below the reader but the reader not over ~60-65%. If reading is worth too much: more feints in the
-   decks, or show only Attack / Defence / Step (merge the two attack+ shapes).
-3. Connected mechanics (rock, legs, tired, 1-2; ops/research/s582_core/connect): with the free hands ON, tune to 42-58 and
-   turn them on - they make damage feed the next plan.
-4. Every page change: Playwright msedge 1920x1080, real clicks AND drags, read the shot (memory feedback_test_like_a_player_s582).
+1. Ask him how core2.html v0.582.20 plays (Ctrl+F5): the two steps (shapes, then cards), one beat of his shown, the diagonal
+   HANDS / FEET beats, the ring animations, Silk's reach; and train.html. His playtest rule: balance, fun, clarity + bugs, 1-10.
+2. Balance on TWO bots every time: the default and a stronger one (`core2_sim.mjs ... N=200`) - the weak bot hid Iron's edge.
+3. Connected mechanics (rock, legs, tired, 1-2; OFF in core2_rules TUNE) re-measured in shape mode with long arms ON, then ON
+   if 42-58 - they make damage feed the next plan.
+4. Every page change: Playwright msedge 1920x1080 playing the full sequence (both steps, click AND drag, several exchanges),
+   read the shot, before saying it works (memory feedback_test_like_a_player_s582).
 
 ## METHOD (S582, owner): START WITH ATTACK AND DEFENCE, THEN THE FUN OF THE EXCHANGE - the free guard made defence no choice ("defence is the most important mechanic in the game"). Plan ops/research/CORE_SCOPE_S582.md (simultaneous exchange, 3 stamina, draw 5, guard meter + break, defence cards as reads; phases P1-P6). No new rule layer on the old grid's guard / feint / punchless turns: build the core (P1) in proto/twohands/core/.
 ## METHOD (S581, measured): BALANCE ON THE HONEST BOT. The fair bot never breathed and almost never set a counter (Fable, GRIDIDEAS1): every pre-S581 balance number flattered the rules (Iron 83% for a player who breathes). TUNE.botBreathe = 1 and TUNE.botCtr = 3 are ON in grid_rules.mjs: keep them on for every sweep. Sweeps beside the owner's game: jobs=4 at Idle priority.

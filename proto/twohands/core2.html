@@ -101,7 +101,7 @@ const $ = (id) => document.getElementById(id), ids = Object.keys(POOL), STN = { 
 $('ver').textContent = 'v' + (window.RS_CHANGES || [{ v: '?' }])[0].v;
 for (const s of ['pa', 'pb']) $(s).innerHTML = ids.map((id) => `<option value="${id}">${POOL[id].n} (${STN[POOL[id].style]})</option>`).join(''); $('pb').value = 'iron';
 const stam = (c) => `Costs ${c.cost} stamina.`;
-function txt(id) { const c = CARDS[id], rg = c.reach ? c.reach.map((r) => RANGE_N[r]).join(' or ') : '';
+function txt(id) { const c = CARDS[id], rg = c.reach ? (TUNE.longArms && (G.f[0].a.reach || 0) >= 8 && c.line === 'straight' ? [...c.reach, Math.max(...c.reach) + 1] : c.reach).map((r) => RANGE_N[r]).join(' or ') + (TUNE.longArms && (G.f[0].a.reach || 0) >= 8 && c.line === 'straight' ? ' (your reach)' : '') : '';
   if (c.t === 'S') return `${c.n}: ${c.dmg} damage to the ${c.zone}, ${c.hand === 'L' ? 'left' : 'right'} hand. Reaches ${rg}. Speed: ${['', 'fast', 'medium', 'slow (a faster punch that lands first cancels it)'][c.spd]}.${c.line === 'up' ? ' Slip and Roll do not stop it.' : ''}${COOL[id] ? ` After use it is out for ${COOL[id]} exchange${COOL[id] > 1 ? 's' : ''}.` : ''} ${stam(c)}`;
   if (c.t === 'F') return `Feint: no damage. If he set a Slip or Roll, it is used up on the feint. ${stam(c)}`;
   if (c.t === 'M') return { stepin: `Step In: 1 tile closer. If he lands a punch in the same beat, it hits you +${TUNE.walkOnto}.`, stepout: 'Step Back: 1 tile away. Not possible on the ropes.', circle: 'Circle Out: on the ropes, moves you 1 tile off them; the distance stays.', walkin: `Walk In: 1 tile closer, with a High Guard for that beat. If he lands a punch in the same beat, it hits you +${TUNE.walkOnto}.`, cutoff: `Cut Off: 2 tiles closer. If he lands a punch in the same beat, it hits you +${TUNE.walkOnto}.` }[id] + ' ' + stam(c);
@@ -111,7 +111,7 @@ const STYLE_TXT = { out: 'Out-fighter: fights from range with jabs and crosses, 
   press: 'Pressure fighter: walks in behind a high guard and hurts you up close with hooks, uppercuts and the overhand. Slow and tires faster.',
   counter: 'Counter-puncher: waits for your punch - slips straights, rolls under hooks - and hits the opening. Has the most defence cards.' };
 const ATTR_TXT = { power: 'Power: heavy punches (uppercut, overhand) hit +1 at 8 or more.', speed: 'Speed: when two punches of the same speed land in the same beat, the faster fighter lands first.',
-  chin: 'Chin: more head health - he takes more head punches before he is knocked out.', body: 'Body: more body health - he takes more body punches before he folds.', cardio: 'Cardio: more stamina for the whole bout.' };
+  chin: 'Chin: more head health - he takes more head punches before he is knocked out.', body: 'Body: more body health - he takes more body punches before he folds.', cardio: 'Cardio: more stamina for the whole bout.', reach: 'Reach: at 8 or more his jab, cross and body jab land one tile further out (from Long).' };
 const BAR_TXT = { Head: 'Head health. At 0 he is knocked out.', Body: 'Body health. At 0 he is knocked out by body punches. Body punches also take stamina.',
   Stamina: 'Stamina: every card costs stamina from this one pool for the whole bout. Some comes back after each exchange (more if you threw nothing), and more between rounds.',
   Guard: 'Guard: every punch a guard blocks takes guard off. At 0 the guard BREAKS - the next clean punch is a critical hit (x1.5). It comes back between exchanges.' };

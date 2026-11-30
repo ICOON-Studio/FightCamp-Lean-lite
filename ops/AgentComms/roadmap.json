@@ -7,13 +7,13 @@
   "owner": "claude",
   "updated": "2026-11-30",
   "summary": "S580: the bots were the bug (one bout repeated, one-card opponent, wrong look-ahead) - fixed; his step hidden (Q-356); coin + loser opens; Condition (body work, tired) + icons; flexibility / base / skill; Push + Spin out; Hand & foot speed; grid_sweep (auto, paired dice, all cores) -> cardio Ghost 7 / Iron 4 / Truck 4: every fighter 44-54; scorecard 5/7; AI agents: protocol, league, memory, match server; first league Fable 1033, Opus 1032, Ziva 1000, Gemma 936.",
-  "last_working_commit": "23cc824a9",
-  "verified_playable": "grid.html v0.579.4 played in the browser pane (a full round, no console errors); grid_fair runs 240-600 bouts, 0 stuck",
+  "last_working_commit": "25c45d791",
+  "verified_playable": "core2.html v0.582.20: a full bout played in Edge 1920x1080 (13 exchanges, both steps, KO), 0 errors; vs Claude exchange end to end",
   "incomplete_blocked": "counter-punchers 31-33% fair v fair; the thinking opponent's difficulty not tuned (reading player 75%); intent-reading fixed lines not measured; design v3 not written; the public Render site still up (his suspend)",
-  "next_action": "METHOD (S582, owner): start with attack and defence, then the fun of the exchange - plan ops/research/CORE_SCOPE_S582.md; build P1 (the core exchange) in proto/twohands/core/; no new layer on the old grid's guard / feint / punchless turns. Ask the owner how core2.html (game screen, shape reveal, ring animations) and train.html play. Then: shape-reveal balance + the value of reading; the connected mechanics (rock, legs, tired, 1-2) tuned and ON.",
+  "next_action": "METHOD (S582, owner): start with attack and defence, then the fun of the exchange - plan ops/research/CORE_SCOPE_S582.md; build P1 (the core exchange) in proto/twohands/core/; no new layer on the old grid's guard / feint / punchless turns. Ask the owner how core2.html v0.582.20 (two steps, one beat shown, HANDS / FEET beats, reach) and train.html play. Then: balance on two bots (default + N=200); the connected mechanics (rock, legs, tired, 1-2) in shape mode and ON if 42-58.",
   "next_acceptance": "grid_fair fair v fair every fighter 40-60% on 2 seeds; reading player v smartIntent 55-65%; every fixed line under 40%; the owner has played it; two fresh critics 8+ on design v3",
   "awaiting_operator": "His play of core2.html and train.html; suspend the old Render site.",
-  "what": "S582: attack + defence first (his call) - core2.html stacked pairs as a game screen (free hand guards, stop punch, cooldowns, ring animations, tooltips, vs Claude, the shape reveal), train.html (his athlete idea), basics test PASS; grid health +8."
+  "what": "S582: attack + defence first (his call). core2.html v0.582.20: game screen, stacked pairs, the free hand guards, his shape reveal (one beat shown: reading +6 not +20), diagonal HANDS / FEET beats, ring animations, tooltips, vs Claude, Silk reach (shape mode 43 / 56 / 52); train.html (his athlete); basics test PASS; grid health +8."
  },
  "next": "S562: see NEXT_SESSION_PROMPT.md - collect four Arena runs, then the body view as the main page's way to pick (his Q-343).",
  "assessment": {
@@ -2572,7 +2572,7 @@
   {
    "id": "S582",
    "date": "2026-11-30",
-   "what": "S582: attack + defence first (his call) - core2.html stacked pairs as a game screen (free hand guards, stop punch, cooldowns, ring animations, tooltips, vs Claude, the shape reveal), train.html (his athlete idea), basics test PASS; grid health +8."
+   "what": "S582: attack + defence first (his call). core2.html v0.582.20: game screen, stacked pairs, the free hand guards, his shape reveal (one beat shown: reading +6 not +20), diagonal HANDS / FEET beats, ring animations, tooltips, vs Claude, Silk reach (shape mode 43 / 56 / 52); train.html (his athlete); basics test PASS; grid health +8."
   }
  ],
  "blocked_on_operator": [],
@@ -6538,6 +6538,18 @@
     {
      "text": "Basics test passed",
      "who": "claude"
+    },
+    {
+     "text": "Shape reveal: one beat shown",
+     "who": "claude"
+    },
+    {
+     "text": "Out-fighter: reach",
+     "who": "claude"
+    },
+    {
+     "text": "Hands/feet beat cards",
+     "who": "claude"
     }
    ],
    "now": [
@@ -6548,10 +6560,6 @@
     {
      "text": "Your play: grid v0.581.4",
      "who": "operator"
-    },
-    {
-     "text": "Shape reveal: balance",
-     "who": "claude"
     }
    ],
    "next": [
@@ -6617,6 +6625,10 @@
     },
     {
      "text": "Connected mechanics ON",
+     "who": "claude"
+    },
+    {
+     "text": "Two-bot balance check",
      "who": "claude"
     }
    ],

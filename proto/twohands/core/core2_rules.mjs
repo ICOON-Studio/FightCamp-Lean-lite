@@ -20,7 +20,8 @@ export const coversOf = (c) => c.covers || (c.zone === 'head' ? ['head:L', 'head
 // a thrown punch rests that many exchanges before it can be drawn again. Real shares (Thomson & Lamb 2016, amateur, THROWN):
 // jab 35%, lead hook 27%, cross 21%, rear hook 13%, uppercuts 7% (J27_FREQUENCIES_AND_THROW_DEFENCE.md).
 export const COOL = { rhook: 1, upper: 2, over: 2 };   /* heavy shots only: a resting cross gutted the out-fighter (Silk 29-38) and is thrown constantly in real boxing (21%) */
-export const TUNE = { jabStop: 0, shapeShow: 'one',   /* jabStop (S582, the out-fighter in shape mode): a jab that lands on a man stepping in that beat puts him back out a tile */
+export const TUNE = { longArms: 1,   /* ON (S582, the out-fighter): with long arms + Walk In 3 + Iron cardio 4, shape mode seeds 200-202 Silk 43 / Iron 56 / Ghost 52, lines 0-11% (Silk was 29) */
+  jabStop: 0, shapeShow: 'one',   /* jabStop (S582, the out-fighter in shape mode): a jab that lands on a man stepping in that beat puts him back out a tile */
   shapeCoarse: 0,   /* shapeShow: all | one (one beat, a tell) | count (what, not when) */
   feintStep: 1, handGuard: 2,   /* ON (S582 owner: 'combining actions make sense'): a guard on a punch = the free hand up; seeds 170-172 Silk 44 / Iron 55 / Ghost 50, lines 0-31% */
   rock: 0, legs: 0, tired: 0, onetwo: 0, bareDmg: 0, bareHand: 0,   /* bareDmg (S582, owner: 'why would anyone prefer not to combine ?'): a punch thrown ALONE is thrown with full weight, +N damage */
@@ -39,8 +40,8 @@ export const STYLES = {
 // moves available only (movement cards and basic attack and defence)"): the deck every untrained fighter starts with.
 export const BASIC = ['jab', 'jab', 'jab', 'cross', 'cross', 'bjab', 'bjab', 'bjab', 'high', 'high', 'low', 'low'];   /* S582 basics test: no body punch = a guard-fest (69% blocked, 23% draws, the low guard dead); with 3 body jabs: seeds 110/111/113 every body 45-56%, the random player 4%, lines 0% */
 export const POOL = {
-  silk: { n: 'Silk', style: 'out', a: { power: 5, speed: 8, chin: 5, body: 5, cardio: 7 } },
-  iron: { n: 'Iron', style: 'press', a: { power: 7, speed: 5, chin: 7, body: 7, cardio: 5 } },
+  silk: { n: 'Silk', style: 'out', a: { power: 5, speed: 8, chin: 5, body: 5, cardio: 7, reach: 9 } },
+  iron: { n: 'Iron', style: 'press', a: { power: 7, speed: 5, chin: 7, body: 7, cardio: 4 } },
   ghost: { n: 'Ghost', style: 'counter', a: { power: 5, speed: 8, chin: 6, body: 5, cardio: 7 } },
 };
 const shuffle = (a, r) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -61,6 +62,7 @@ export const GUARD_HAND = { high: 'both', low: 'both', rhand: 'R', lhand: 'L', r
 export const freeGuard = (punchId) => (CARDS[punchId].hand === 'R' ? 'lhand' : 'rhand');
 export function handsOk(s) { if (TUNE.handGuard !== 1 || s.length < 2) return true; const pu = s.find((id) => CARDS[id].t === 'S'), gd = s.find((id) => CARDS[id].t === 'D');
   if (!pu || !gd) return true; const g = GUARD_HAND[gd]; return g !== 'both' && g !== CARDS[pu].hand; }
+CARDS.walkin.cost = 3;   /* S582: Walk In 3 stamina in the stacked-pairs core (core.html v1 keeps 2 - it does not load this file) */
 export function shapeOf(slot) { const t = slot.map((id) => CARDS[id].t), atk = t.some((x) => x === 'S' || x === 'F'), mv = t.includes('M'), df = t.some((x) => x === 'D' || x === 'R');
   if (TUNE.shapeCoarse && atk) return 'A';   /* coarse: only Attack / Defence / Step are shown */
   return atk && mv ? 'AS' : atk && df ? 'AG' : atk ? 'A' : mv ? 'S' : 'D'; }
@@ -88,6 +90,8 @@ function readSlot(s) { if (!s) return null; if (TUNE.handGuard === 2 && s.length
   const ks = s.map(kind), pi = ks.indexOf('P'), di = ks.indexOf('D'), mi = ks.indexOf('M');
   return { punch: pi >= 0 ? s[pi] : null, def: di >= 0 ? s[di] : null, move: mi >= 0 ? s[mi] : null, counter: di === 0 && pi === 1, cover: pi === 0 && di === 1, moveFirst: mi === 0, bare: s.length === 1 && pi === 0 && CARDS[s[0]].t === 'S' ? CARDS[s[0]].hand : 0, alone: s.length === 1 }; }
 
+// REACH (S582, the out-fighter): a long-armed fighter's straight punches (jab, cross, body jab) land one tile further out
+export const reaches = (f, c, d) => c.reach.includes(d) || (!!TUNE.longArms && (f.a.reach || 0) >= 8 && c.line === 'straight' && d === Math.max(...c.reach) + 1);
 export const rockAt = (f) => 4 + Math.ceil(f.a.chin / 2);
 export const legsOf = (f) => (TUNE.legs ? Math.min(2, Math.floor((f.bodyMax - f.body) / 8)) : 0);
 export const isTired = (f) => !!TUNE.tired && f.st < f.stMax / 4;
@@ -120,7 +124,7 @@ export function exchange(G, plans) { if (G.over) return; const F = G.f, st = G.s
 function strike(G, h, hits) { const F = G.f, k = h.k, f = F[k], o = F[1 - k], c = h.c, st = G.stats;
   if (c.t === 'F') { if (G.d <= 3 && o.read) { say(G, `${f.n}: Feint - ${o.n}'s ${o.read === 'straight' ? 'Slip' : 'Roll'} goes on empty air`); o.read = null; st.feintSpent = (st.feintSpent || 0) + 1; } return; }
   f.threw = 1; st.thrown = (st.thrown || 0) + 1;
-  if (!c.reach.includes(G.d)) { say(G, `${f.n}: ${c.n} falls short (${RANGE_N[G.d]})`); if (c.spd === 3) f.gm = Math.max(0, f.gm - TUNE.heavyWhiff); st.whiff = (st.whiff || 0) + 1; return; }
+  if (!reaches(f, c, G.d)) { say(G, `${f.n}: ${c.n} falls short (${RANGE_N[G.d]})`); if (c.spd === 3) f.gm = Math.max(0, f.gm - TUNE.heavyWhiff); st.whiff = (st.whiff || 0) + 1; return; }
   let dmg = (isTired(f) ? -1 : 0) + c.dmg + (c.spd === 3 && f.a.power >= 8 ? 1 : 0) + (TUNE.bareDmg && f.bare ? TUNE.bareDmg : 0) + ((f.sharp || {})[h.id] || 0) + f.ctrPlus + f.catchPlus,   /* sharp: a punch trained to level 4 */
   plus = 0; if (f.catchPlus) f.catchPlus = 0;
   if (TUNE.onetwo && c.hand === 'R' && f.jabAt === G.beat - 1) { plus += TUNE.onetwo; st.onetwo = (st.onetwo || 0) + 1; say(G, `${f.n}: the 1-2 - the jab set it up`); }

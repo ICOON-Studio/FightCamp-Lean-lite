@@ -31,7 +31,7 @@ function moveTxt(id) { const c = CARDS[id];
   if (c.t === 'S') return `${c.dmg} damage to the ${c.zone}, ${c.hand === 'L' ? 'left' : 'right'} hand, reaches ${c.reach.map((r) => RANGE_N[r]).join(' or ')}. ${['', 'Fast.', 'Medium speed.', 'Slow.'][c.spd]} Costs ${c.cost} stamina.`;
   if (c.t === 'F') return 'No damage. A Slip or Roll he set is used up on it. Costs 0 stamina.';
   if (c.t === 'R') return `His first ${c.beats === 'straight' ? 'straight punch (jab, cross)' : 'hook'} in that beat misses you; before your punch it becomes a counter. Costs ${c.cost} stamina.`;
-  return { walkin: 'Step in behind a high guard. Costs 2 stamina.', circle: 'Off the ropes, back into the ring. Costs 1 stamina.', cutoff: 'Two tiles toward him. Costs 1 stamina.' }[id] || ''; }
+  return { walkin: `Step in behind a high guard. Costs ${CARDS.walkin.cost} stamina.`, circle: 'Off the ropes, back into the ring. Costs 1 stamina.', cutoff: 'Two tiles toward him. Costs 1 stamina.' }[id] || ''; }
 const LVTXT = ['not learned', 'learned: 1 card in your deck', '2 cards in your deck', '3 cards in your deck', 'sharpened: +1 damage'];
 let A = JSON.parse(localStorage[KEY] || 'null');
 const save = () => { localStorage[KEY] = JSON.stringify(A); draw(); };

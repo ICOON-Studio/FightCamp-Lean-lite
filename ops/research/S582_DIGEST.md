@@ -41,3 +41,14 @@
 - Heredocs eat \b (backspace bytes in a regex) and apostrophes: patch files via the Write tool.
 - Playwright's bundled chromium is not installed: `p.chromium.launch(channel='msedge')`.
 - Page server 8797 does not come back after a reboot: restart it in a terminal tab.
+
+## Late S582 (after the first handover draft)
+- Shape reveal measured: value of reading = reader v blind: only the beat count 60, ONE beat 66 (default), counts 73, coarse 77,
+  all shapes 80. One beat each way on the page, the vs server and the cli; the beat count hidden too (v0.582.18).
+- Beats drawn as one card split diagonally HANDS / FEET ("Planted"), order numbers (owner's idea, v0.582.17).
+- "nothing seems to work on the new version, play it yourself": step-1 clicks were overwritten by the step-2 handlers - fixed,
+  card click adds its shape, step banner, take-back from the hand or its X (v0.582.19). Played a full bout in Edge: 0 errors.
+- THE OUT-FIGHTER: the cause was bot strength, not the shapes - with a stronger bot (N=200) and no shapes Silk is 36; chin,
+  cardio, jab 4 and the jab stop did nothing; REACH (long arms: straights land one tile further, Silk reach 9) + Walk In 3 + Iron
+  cardio 4 -> shape mode seeds 200-202 Silk 43 / Iron 56 / Ghost 52, lines 0-11% (v0.582.20).
+- Lesson: balance must be checked on a STRONGER bot too (N=200); a weak bot hid the pressure fighter's strength.

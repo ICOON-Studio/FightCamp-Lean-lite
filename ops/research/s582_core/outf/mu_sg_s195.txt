@@ -1,0 +1,7 @@
+CORE2_SIM n=40 seed=195 level=2 tune=- deck=- bouts=80 (58 s)
+win %: silk 38%, ghost 62%; stoppages 5%, draws 9%
+slots a line 2.83; stamina left at the end 13%; thrown 5746: blocked 27%, whiffed 26%, into a bare man 361; breaks 49; reads dodged 572 / wrong 121 / feinted 27; counters landed 146 of 378; heavy stopped 0; walked onto 317; body 28%
+shapes: counter 20%, bare punch 16%, entry 14%, defence alone 14%, punch + cover 12%, hit and move 10%, step + guard 9%, step alone 4%
+punch mix: jab 38%, bjab 10%, cross 29%, hook 13%, rhook 0%, bhook 9%, upper 0%, over 0% | real (amateur thrown): jab 35, cross 21, lead hook 27, rear hook 13, uppercuts 7
+cards a bout: jab 13.8, cross 10.5, stepin 10.2, slip 8.5, high 7.9, stepout 7.1, hook 4.8, lhand 3.6, bjab 3.6, bhook 3.3, rhand 3.2, low 3.2, circle 1.8, feint 1.2, relbow 0.9, roll 0.3
+(58 s)
