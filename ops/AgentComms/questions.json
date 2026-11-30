@@ -9684,6 +9684,43 @@
       "answered_at": "2026-11-30T00:39:33.846645+00:00",
       "seen_by_claude": true,
       "status": "answered"
+    },
+    {
+      "id": "Q-S294-358",
+      "asked": "2026-11-30T06:08:47.817810+00:00",
+      "session": "S294",
+      "text": "Fight page: your man is drawn on the right, your bars are left. Mirror the picture?",
+      "options": [
+        "Mirror the picture",
+        "Leave it",
+        "Move my bars right"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-358_0_ring_today.png",
+        "AgentComms/board_attach/Q-S294-358_1_ring_flipped.png"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-359",
+      "asked": "2026-11-30T07:02:07.596650+00:00",
+      "session": "S294",
+      "text": "Approve the plan: fewer fight rules, all readable on the table (core3)?",
+      "options": [
+        "Yes, do the cut list",
+        "No, keep current rules",
+        "Talk first"
+      ],
+      "attach": [
+        "research/CORE_SCOPE_S584_NOTE.md"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }

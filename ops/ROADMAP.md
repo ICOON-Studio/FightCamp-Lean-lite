@@ -8,13 +8,13 @@ Updated 2026-11-30 by claude S294.
 
 ## Now
 
-**S583 — ?** *(claude)*
+**S584 — ?** *(claude)*
 
-S583: core2.html v0.583.3 - vs Claude no longer hangs (a house bot takes the corner, match server 8801), the page is one screen scaled to the window (no scroll), beats read FIRST left / THEN right and the order decides punch and guard (coverLate ON: default bot 44-58, stronger bot Iron 56-64); two rulebooks read -> eight ideas (knockdown probe: breaks balance as written, OFF); the idle guard lets a scheduled run stop.
+S584: core2.html v0.584.3 - the shape tiles are gone (beats are built by combining real cards, the shape is read from them; a Fight! that is off says why), every clip plays at the distance of its own beat, Roll / Slip / Circle Out have their own ring pictures (ROLLPIC1). Read-out per pairing: the OUT-FIGHTER is the weak style on the stronger bot (38%; Silk beats Iron 24-31%), not the pressure fighter. Two rules hold every style in the band on both bots over 8 seeds (the punching hand guards nothing against power punches; a jab stops a step in even on the guard) - NOT switched on: the owner asked how our rules rate against three tabletop rulebooks (ours 5.5; Boxing: the Game 8, Cage Match 7.5, MMA Combat Card Game 6.5) and the plan CORE_SCOPE_S584.md (fewer rules, all readable on the table) waits for his answer.
 
 ## Next
 
-S584: see NEXT_SESSION_PROMPT.md - his play of v0.583.3, the pressure fighter on the stronger bot (a rule, not a stat), the knockdown for every style, collect COREIDEAS1.
+S585: see NEXT_SESSION_PROMPT.md - his answers to Q-S294-359 (the plan) and Q-S294-358 (mirror the picture); if yes, the cut list then core3; collect OUTBOX1 (John) and COREIDEAS1 (Kalli, Dola).
 
 ## Where the game actually is
 
@@ -472,3 +472,4 @@ LATER IN S500 (main 20f803461, after his two notes on the fight): (a) his "can y
 |  |  | **S581**  |  |  | *none yet* |  |
 |  |  | **S582**  |  |  | *none yet* |  |
 |  |  | **S583**  |  |  | *none yet* |  |
+|  |  | **S584**  |  |  | *none yet* |  |

@@ -10,8 +10,8 @@ for s in 310 311; do [ -f $O/silk_d_s${s}_base.txt ] || cp ops/research/s583_cor
 for c in $1; do
   t=$c; [ "$c" = base ] && t=coverLate:1
   n=$(echo $c | tr ".:," "___")
-  for s in 320 321 322 323; do grep -q "win %" $O/silk_N200_s${s}_$n.txt 2>/dev/null || echo "N200 20 $s N=200 $t $n"; done
-  for s in 310 311 312 313; do grep -q "win %" $O/silk_d_s${s}_$n.txt 2>/dev/null || echo "d 30 $s lines=0 $t $n"; done
+  for s in ${SN:-320 321 322 323}; do grep -q "win %" $O/silk_N200_s${s}_$n.txt 2>/dev/null || echo "N200 20 $s N=200 $t $n"; done
+  for s in ${SD:-310 311 312 313}; do grep -q "win %" $O/silk_d_s${s}_$n.txt 2>/dev/null || echo "d 30 $s lines=0 $t $n"; done
 done >> $O/jobs_round.txt
 wc -l < $O/jobs_round.txt
 cat $O/jobs_round.txt | xargs -P ${2:-5} -L 1 sh -c 'node proto/twohands/core/core2_sim.mjs n=$1 seed=$2 reveal=1 show=one lines=0 $3 tune=$4 > ops/research/s584_core2/silk_$0_s$2_$5.txt 2>&1'

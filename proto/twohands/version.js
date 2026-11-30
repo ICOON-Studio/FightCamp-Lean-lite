@@ -4,6 +4,13 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.584.3', date: '2026-11-30', items: [
+    'New ring pictures: Roll, Slip and Circle Out now have their own (a Roll or Slip with no punch coming used to play a step in; Circle Out played a step back). The jab at Close and the jab slipped at Close have their own too. Still borrowed: a slipped body jab and a rolled body hook (both read as hits when drawn, so they keep the plain miss).',
+  ] },
+  { v: '0.584.2', date: '2026-11-30', items: [
+    'The shape tiles are gone (Attack, Attack + guard and the rest looked like cards and hid the card combination). STEP 1: build your beats with your cards - a second card on the same beat combines them, as before. Press Lock in: you see the kind of ONE of his beats. STEP 2: swap cards if you want (each beat keeps its kind), then Fight!',
+    'A Fight! button that is off now says why, in gold beside it: which beat is wrong and what it needs. The beat is marked too.',
+  ] },
   { v: '0.584.1', date: '2026-11-30', items: [
     'The ring picture now stands at the distance of each BEAT. Before, every picture of an exchange was drawn at the distance the exchange ENDED at (a jab thrown from Long could play its Close picture), and between exchanges the men always stood at Long. Now each punch plays at the distance of its own beat, a step ends where the step ends, and between exchanges the men stand where the fight left them.',
   ] },

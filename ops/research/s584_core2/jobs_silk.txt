@@ -1,0 +1,16 @@
+N200 20 320 N=200 handsBusy:1
+N200 20 321 N=200 handsBusy:1
+d 30 310 lines=0 handsBusy:1
+d 30 311 lines=0 handsBusy:1
+N200 20 320 N=200 jabStop:1
+N200 20 321 N=200 jabStop:1
+d 30 310 lines=0 jabStop:1
+d 30 311 lines=0 jabStop:1
+N200 20 320 N=200 jabStop:2
+N200 20 321 N=200 jabStop:2
+d 30 310 lines=0 jabStop:2
+d 30 311 lines=0 jabStop:2
+N200 20 320 N=200 pivot:1
+N200 20 321 N=200 pivot:1
+d 30 310 lines=0 pivot:1
+d 30 311 lines=0 pivot:1

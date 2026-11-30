@@ -1,0 +1,40 @@
+
+== silk v iron  (n=40, seed 320, N=200, tune -)  silk 31%  iron 69%  draws 1
+   how: iron the judges 21, iron KO 6, silk the judges 12; rounds won silk 43 / iron 70; wins by corner (first, second) silk 5,7 iron 12,15
+   silk   dmg a bout 72.3 (head 39.0, body 33.3); punches 42.5: landed 37%, blocked 62%, short 1%, dodged 0%, beaten to it 0%; dmg a landed punch 4.65
+          walked onto a punch 0.1, guard broken 1.9, read wrong 0.7, on the ropes 3.2; slots a line 3.03; stamina after an exchange 34%; range after an exchange: 0:0% 1:43% 2:37% 3:20% 4:1%
+          shapes AS 31%, AG 30%, A 25%, S 7%, D 6%
+          cards a bout jab 18.1, cross 16.1, stepout 12.2, bjab 8.4, high 7.0, circle 4.7, slip 4.6, low 4.0, feint 3.7, lhand 3.7, stepin 3.6, rhand 3.1
+          landed a bout Body Jab 7.6, Jab 4.2, Cross 3.8
+   iron   dmg a bout 80.4 (head 61.1, body 19.3); punches 25.9: landed 46%, blocked 19%, short 26%, dodged 3%, beaten to it 6%; dmg a landed punch 6.69
+          walked onto a punch 2.4, guard broken 0.9, read wrong 0.0, on the ropes 0.0; slots a line 2.47; stamina after an exchange 24%; range after an exchange: 0:0% 1:43% 2:37% 3:20% 4:1%
+          shapes D 25%, A 23%, AS 20%, AG 16%, S 16%
+          cards a bout high 14.4, stepin 12.6, bhook 5.0, hook 4.7, cross 4.2, over 3.5, low 3.3, jab 3.1, rhook 2.9, walkin 2.7, upper 2.5, lhand 2.5, relbow 2.0, rhand 1.8
+          landed a bout Left Body Hook 2.9, Cross 2.5, Left Hook 2.1, Jab 1.6, Overhand 1.2, Right Hook 1.1, Uppercut 0.6
+
+== silk v ghost  (n=40, seed 320, N=200, tune -)  silk 30%  ghost 70%  draws 0
+   how: silk the judges 12, ghost the judges 28; rounds won silk 42 / ghost 77; wins by corner (first, second) silk 7,5 ghost 15,13
+   silk   dmg a bout 60.2 (head 36.5, body 23.7); punches 39.8: landed 32%, blocked 44%, short 4%, dodged 20%, beaten to it 0%; dmg a landed punch 4.71
+          walked onto a punch 0.2, guard broken 0.7, read wrong 1.0, on the ropes 2.2; slots a line 3.04; stamina after an exchange 33%; range after an exchange: 0:0% 1:25% 2:43% 3:30% 4:2%
+          shapes AG 31%, AS 26%, A 24%, D 11%, S 9%
+          cards a bout jab 16.6, cross 15.2, stepout 10.7, bjab 8.1, high 7.6, slip 6.8, stepin 4.7, low 4.7, feint 4.1, rhand 4.1, circle 3.5, lhand 3.2
+          landed a bout Body Jab 5.6, Cross 4.1, Jab 3.1
+   ghost  dmg a bout 70.8 (head 45.5, body 25.3); punches 31.7: landed 36%, blocked 26%, short 32%, dodged 6%, beaten to it 0%; dmg a landed punch 6.13
+          walked onto a punch 2.8, guard broken 0.2, read wrong 0.1, on the ropes 0.0; slots a line 2.69; stamina after an exchange 31%; range after an exchange: 0:0% 1:25% 2:43% 3:30% 4:2%
+          shapes AG 31%, AS 22%, D 19%, S 15%, A 12%
+          cards a bout stepin 14.5, high 11.1, slip 10.8, jab 10.7, hook 8.2, bhook 6.5, cross 6.3, stepout 3.8, low 2.3, lhand 2.3, rhand 1.8, relbow 1.6, roll 0.6
+          landed a bout Left Body Hook 3.5, Jab 3.5, Cross 2.9, Left Hook 1.8
+
+== iron v ghost  (n=40, seed 320, N=200, tune -)  iron 51%  ghost 49%  draws 1
+   how: iron the judges 15, iron KO 5, ghost KO 2, ghost the judges 16, ghost KO to the body 1; rounds won iron 50 / ghost 60; wins by corner (first, second) iron 10,10 ghost 9,10
+   iron   dmg a bout 80.5 (head 59.9, body 20.7); punches 28.3: landed 42%, blocked 20%, short 27%, dodged 6%, beaten to it 5%; dmg a landed punch 6.83
+          walked onto a punch 1.1, guard broken 1.7, read wrong 1.4, on the ropes 0.0; slots a line 2.43; stamina after an exchange 24%; range after an exchange: 0:0% 1:43% 2:34% 3:23% 4:0%
+          shapes AS 23%, D 22%, A 22%, AG 21%, S 12%
+          cards a bout high 10.9, stepin 10.2, bhook 5.3, cross 5.2, hook 4.5, jab 4.1, over 3.8, stepout 3.3, roll 3.0, upper 2.8, rhook 2.6, rhand 2.6, low 2.5, lhand 1.9
+          landed a bout Left Body Hook 2.9, Cross 2.8, Jab 2.3, Left Hook 1.4, Overhand 1.3, Right Hook 0.8, Uppercut 0.3
+   ghost  dmg a bout 80.2 (head 49.7, body 30.5); punches 37.0: landed 35%, blocked 42%, short 21%, dodged 2%, beaten to it 0%; dmg a landed punch 6.14
+          walked onto a punch 0.6, guard broken 2.0, read wrong 1.6, on the ropes 1.5; slots a line 2.69; stamina after an exchange 27%; range after an exchange: 0:0% 1:43% 2:34% 3:23% 4:0%
+          shapes AG 29%, AS 26%, A 23%, D 12%, S 11%
+          cards a bout jab 12.9, hook 9.6, stepout 9.3, stepin 8.4, bhook 7.3, cross 7.3, high 6.9, roll 3.6, slip 3.6, lhand 3.3, rhand 2.0, relbow 1.9, low 1.7
+          landed a bout Left Body Hook 4.3, Jab 4.3, Cross 2.8, Left Hook 1.7
+(119 s)

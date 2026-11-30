@@ -1,3 +1,34 @@
+# S585 handover (written 2026-11-30, S584 - Fable 5.2)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S584_DIGEST.md` and
+`ops/research/CORE_SCOPE_S584.md` (the plan and its cut list).
+Servers die with the session / a reboot, each in a terminal tab: page `python proto/cardgame/serve.py 8797 twohands`; the
+match server `node proto/twohands/site/core2_match.mjs` (8801). THE 8801 COPY RUNNING AT THE END OF S584 IS S583's: it does
+not send the distance of each beat (the page falls back) and would not know a new rule - restart it (his OK, or after a
+reboot) before he plays `?vs=claude` on changed rules. Old test copies sit on 8799 and 8800: test on 8802 (`?srv=8802`).
+
+## S585: DO THESE FIRST
+1. HIS ANSWERS (`start` prints them): Q-S294-359 "Approve the plan: fewer fight rules, all readable on the table (core3)?"
+   and Q-S294-358 (mirror the ring picture: `core2.html?flip=1`; if "Mirror the picture", make the flip the default and
+   check every caption). Ask how v0.584.3 plays (Ctrl+F5): beats built by combining cards, no shape tiles, the gold line
+   when Fight! is off, the new pictures. His rule: balance, fun, clarity + bugs, 1-10.
+2. IF HE APPROVES THE PLAN: P0 - the cut list in CORE_SCOPE_S584.md is a DRAFT; show it to him in three lines (kept / cut /
+   changed) and get his OK, then P1: `proto/twohands/core/core3_rules.mjs` + bots (core2 stays untouched and playable).
+   Measure per PAIRING (`core2_why.mjs` is the pattern), both bots, four seeds each at least
+   (`sh ops/research/s584_core2/run_round.sh "<cand> ..."` is the pattern; `table.py` prints the table).
+   IF HE SAYS NO: the two measured rules are ready as switches - `handsBusy:1,busyVs:1` (47/54/49 and 55/46/49, finishes
+   27% / 17%) or `jabStop:2` (47/53/50 and 56/46/48, finishes 6% / 4%); their tooltips are already on the page; turn one
+   ON in core2_rules.mjs TUNE, add the Rules panel line, restart the match server.
+3. COLLECT: OUTBOX1 (John, SQ353 -> ops/research/OUTBOX1_JOHN.md): real boxing's answers to pressure - it feeds the
+   out-fighter's three style cards. COREIDEAS1 (Kalli SQ351 was silent, Dola SQ352 waits for her app).
+4. Pictures left: Circle Out hops 23 px when the next hold plays (ease the hold in, or accept); a slipped body jab and a
+   rolled body hook still play the plain miss (ROLLPIC1_RESULT.md says why); the layers cut was not run for the new runs.
+5. Every page change: `python proto/twohands/tools/core2_page_play.py <out> 1920 945` (and 1360 633) AND
+   `python proto/twohands/tools/core2_page_random.py <url> 30 <seed>`, read the shots, before saying it works.
+
+## METHOD (S584, owner's question + three rulebooks): THE FIGHT MUST READ FROM THE CARDS ON THE TABLE - ours rates 5.5 against Boxing: the Game 8, Cage Match 7.5, MMA Combat Card Game 6.5, because eight damage bonuses are ON and printed on no card and a rule was added every session. Plan ops/research/CORE_SCOPE_S584.md (cut list, then core3: 7 basics, momentum, a block that answers, 25-40% finishes; his card pairs, hands, distance and the one beat seen stay). NO NEW RULE GOES ON IN core2 until he answers Q-S294-359.
+## METHOD (S584, measured): READ PAIRINGS, FOUR SEEDS A BOT - 80 bouts a style reads +-11 points; the out-fighter (not the pressure fighter) is the weak style on the stronger bot (38%; Silk v Iron 24-31%). A style is in or out of the band only on 4+ seeds a bot, and a sweep's rules file is never edited while it runs.
+
 # S584 handover (written 2026-11-30, S583 - Fable 5.2)
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S583_DIGEST.md` (both parts).

@@ -1,0 +1,16 @@
+N200 20 324 N=200 handsBusy:1,busyVs:1 handsBusy_1_busyVs_1
+N200 20 325 N=200 handsBusy:1,busyVs:1 handsBusy_1_busyVs_1
+N200 20 326 N=200 handsBusy:1,busyVs:1 handsBusy_1_busyVs_1
+N200 20 327 N=200 handsBusy:1,busyVs:1 handsBusy_1_busyVs_1
+d 30 314 lines=0 handsBusy:1,busyVs:1 handsBusy_1_busyVs_1
+d 30 315 lines=0 handsBusy:1,busyVs:1 handsBusy_1_busyVs_1
+d 30 316 lines=0 handsBusy:1,busyVs:1 handsBusy_1_busyVs_1
+d 30 317 lines=0 handsBusy:1,busyVs:1 handsBusy_1_busyVs_1
+N200 20 324 N=200 jabStop:2 jabStop_2
+N200 20 325 N=200 jabStop:2 jabStop_2
+N200 20 326 N=200 jabStop:2 jabStop_2
+N200 20 327 N=200 jabStop:2 jabStop_2
+d 30 314 lines=0 jabStop:2 jabStop_2
+d 30 315 lines=0 jabStop:2 jabStop_2
+d 30 316 lines=0 jabStop:2 jabStop_2
+d 30 317 lines=0 jabStop:2 jabStop_2

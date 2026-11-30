@@ -45,37 +45,42 @@ with sync_playwright() as p:
     for ex in range(NEX):
         st = pg.evaluate('window.core2State()')
         if st['over']: break
-        # STEP 1: shapes - one by a shape tile, one by a hand card, a third removed again with its X
-        pg.click('.shp[data-sh="A"]'); pg.click('#hands .card >> nth=0'); pg.click('.shp[data-sh="D"]')
-        pg.hover('.shp[data-sh="AG"]'); pg.wait_for_timeout(150)
-        if ex == 0: shot('step1_three_shapes_tip')
-        pg.click('#myLane .slot >> nth=2 >> [data-rm]')
-        c = shot('step1_two_shapes', ex == 0)
-        if len(c['st']['myShapes']) != 2: bad.append(('step1', 'shapes not 2', c['st']['myShapes']))
+        # STEP 1 (S584: no shape tiles - the beats are built with real cards): beat 1 by CLICK (a punch, then a guard
+        # combined on it), beat 2 by DRAG, a third beat put in and removed again with its X
+        def cards(): return pg.eval_on_selector_all('#hands .card', "els => els.map((e, i) => ({ i, id: e.dataset.id, no: e.classList.contains('no'), ty: e.querySelector('.ty').textContent }))")
+        def pick(types): return next((x for x in cards() if x['ty'] in types and not x['no']), None)
+        a1 = pick(['PUNCH'])
+        if not a1: bad.append(('step1', 'no punch to play', [x['id'] for x in cards()])); break
+        pg.locator('#hands .card').nth(a1['i']).click(); pg.wait_for_timeout(120)
+        if ex == 0: shot('step1_card_held')
+        pg.locator('#myLane .slot').nth(0).click(); pg.wait_for_timeout(120)
+        pg.locator('#hands .card[data-id="high"]').first.click(); pg.wait_for_timeout(100); pg.locator('#myLane .slot').nth(0).click(); pg.wait_for_timeout(120)   # COMBINE: punch + guard
+        b2 = pick(['PUNCH', 'GUARD', 'READ'])
+        if b2: pg.locator('#hands .card').nth(b2['i']).drag_to(pg.locator('#myLane .slot').nth(1)); pg.wait_for_timeout(150)
+        st3 = pick(['MOVE'])
+        if st3 and b2:
+            pg.locator('#hands .card').nth(st3['i']).click(); pg.wait_for_timeout(80); pg.locator('#myLane .slot').nth(2).click(); pg.wait_for_timeout(120)
+            pg.hover('#myLane .slot >> nth=0 >> .beatcard'); pg.wait_for_timeout(150)
+            if ex == 0: shot('step1_three_beats_tip')
+            pg.click('#myLane .slot >> nth=2 >> [data-rm]'); pg.wait_for_timeout(120)
+        c = shot('step1_built', ex == 0); want_n = 2 if b2 else 1
+        if len(c['st']['line']) != want_n: bad.append(('step1', 'beats built', c['st']['line']))
+        if pg.is_disabled('#go'): bad.append(('step1', 'Lock in is disabled', c['st']['line'])); break
         pg.click('#go'); pg.wait_for_timeout(300)
-        c = shot('wait_shapes', ex == 0)
-        if 'vs=claude' in URL and len(pg.query_selector_all('#myLane .bigshape')) != 2: bad.append(('wait', 'my shapes not shown while waiting'))
+        c = shot('wait_lock', ex == 0)
+        if 'vs=claude' in URL and len(pg.query_selector_all('#myLane .beatcard')) != want_n: bad.append(('wait', 'my beats not shown while waiting'))
         pg.wait_for_function("window.core2State().phase === 'plan'", timeout=120000)
         c = shot('step2_open', ex == 0)
-        # STEP 2: fill each beat with a card that fits: beat 1 by CLICK card then beat, beat 2 by DRAG
+        if pg.is_disabled('#go'): bad.append(('step2', 'Fight! is off right after Lock in', c['st']['line'], c['st']['myShapes']))
+        # STEP 2: take a card back - the page must SAY why Fight! is off - then put it back
+        if b2:
+            pg.click('#myLane .slot >> nth=1 >> [data-take="0"]'); pg.wait_for_timeout(150)
+            hint = pg.inner_text('#hint')
+            if not pg.is_disabled('#go') or 'Fight! is off' not in hint: bad.append(('step2', 'no reason shown for a Fight! that is off', hint))
+            c = shot('step2_fight_off', ex == 0)
+            back = next((x for x in cards() if x['id'] == b2['id'] and not x['no']), None)
+            if back: pg.locator('#hands .card').nth(back['i']).click(); pg.wait_for_timeout(80); pg.locator('#myLane .slot').nth(1).click(); pg.wait_for_timeout(150)
         shapes = c['st']['myShapes']
-        for bi, sh in enumerate(shapes):
-            cards = pg.eval_on_selector_all('#hands .card', "els => els.map((e, i) => ({ i, id: e.dataset.id, no: e.classList.contains('no'), ty: e.querySelector('.ty').textContent }))")
-            want = ['PUNCH', 'FEINT'] if sh in ('A', 'AS', 'AG') else ['GUARD', 'READ'] if sh == 'D' else ['MOVE']
-            pick = next((x for x in cards if x['ty'] in want and not x['no']), None)
-            if not pick: bad.append(('step2', f'no card for {sh}', [x['id'] for x in cards])); continue
-            card = pg.locator('#hands .card').nth(pick['i']); slot = pg.locator('#myLane .slot').nth(bi)
-            if bi == 0:
-                card.click(); pg.wait_for_timeout(120)
-                if ex == 0: shot('step2_card_held')
-                slot.click()
-            else:
-                card.drag_to(slot)
-            pg.wait_for_timeout(150)
-            if sh == 'AS':   # the second card of the pair: a step
-                mv = pg.locator('#hands .card[data-id="stepin"]'); mv.click(); pg.wait_for_timeout(100); pg.locator('#myLane .slot').nth(bi).click(); pg.wait_for_timeout(100)
-            if sh == 'AG':
-                mv = pg.locator('#hands .card[data-id="high"]'); mv.click(); pg.wait_for_timeout(100); pg.locator('#myLane .slot').nth(bi).click(); pg.wait_for_timeout(100)
         c = shot('step2_filled', ex == 0)
         if pg.is_disabled('#go'): bad.append(('step2', 'Fight! still disabled', c['st']['line'], shapes)); break
         pg.click('#go'); pg.wait_for_timeout(300)

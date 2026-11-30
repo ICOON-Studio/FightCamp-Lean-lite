@@ -3,19 +3,19 @@
  "updated": "2026-11-30",
  "author": "claude S294",
  "now": {
-  "id": "S583",
+  "id": "S584",
   "owner": "claude",
   "updated": "2026-11-30",
-  "summary": "S583: core2.html v0.583.3 - vs Claude no longer hangs (a house bot takes the corner, match server 8801), the page is one screen scaled to the window (no scroll), beats read FIRST left / THEN right and the order decides punch and guard (coverLate ON: default bot 44-58, stronger bot Iron 56-64); two rulebooks read -> eight ideas (knockdown probe: breaks balance as written, OFF); the idle guard lets a scheduled run stop.",
-  "last_working_commit": "03b47a932",
-  "verified_playable": "core2.html v0.583.3: played in Edge with clicks and drags at 1360x633, 1536x730, 1920x911, 1920x945, 1920x1080 (nothing outside the window, clipped or overlapping, 0 errors), a full bout to the KO, the house bot corner and a stand-in at Claude's cli (tools/core2_page_play.py)",
-  "incomplete_blocked": "on the stronger bot (N=200) the pressure fighter is 56-64% and no stat lever fixes it; the knockdown as written gives Iron 74% (only he has heavy punches); connected mechanics (rock, legs, tired, 1-2) not re-measured; Roll and Circle Out have no ring picture of their own; the old match server copy still on 8799; the public Render site still up",
-  "next_action": "METHOD (S582, owner): start with attack and defence, then the fun of the exchange - plan ops/research/CORE_SCOPE_S582.md; no new layer on the old grid. METHOD (S583, measured): THE STRONGER BOT (N=200) IS THE BAR AND NO STAT LEVER MOVES THE PRESSURE FIGHTER THERE (cardio, speed, chin, Walk In cost: Iron 56-68) - the fix is a RULE, measured on both bots, before any new mechanic goes on. Ask the owner how core2.html v0.583.3 plays (no scroll, FIRST / THEN beats, punch-then-guard, the house bot corner). Then: Iron on the stronger bot; the knockdown redesigned so every style has one; collect COREIDEAS1 (Kalli SQ351, Dola SQ352).",
-  "next_acceptance": "every style 42-58% in shape mode on BOTH bots (default seeds 310-312, N=200 seeds 320-321) and every fixed line under 40%; the owner has played v0.583.3; any new mechanic passes the same two-bot bar before it goes ON",
-  "awaiting_operator": "His play of core2.html v0.583.3 (and train.html); suspend the old Render site.",
-  "what": "S583: core2.html v0.583.3 - vs Claude no longer hangs (a house bot takes the corner, match server 8801), the page is one screen scaled to the window (no scroll), beats read FIRST left / THEN right and the order decides punch and guard (coverLate ON: default bot 44-58, stronger bot Iron 56-64); two rulebooks read -> eight ideas (knockdown probe: breaks balance as written, OFF); the idle guard lets a scheduled run stop."
+  "summary": "S584: core2.html v0.584.3 - the shape tiles are gone (beats are built by combining real cards, the shape is read from them; a Fight! that is off says why), every clip plays at the distance of its own beat, Roll / Slip / Circle Out have their own ring pictures (ROLLPIC1). Read-out per pairing: the OUT-FIGHTER is the weak style on the stronger bot (38%; Silk beats Iron 24-31%), not the pressure fighter. Two rules hold every style in the band on both bots over 8 seeds (the punching hand guards nothing against power punches; a jab stops a step in even on the guard) - NOT switched on: the owner asked how our rules rate against three tabletop rulebooks (ours 5.5; Boxing: the Game 8, Cage Match 7.5, MMA Combat Card Game 6.5) and the plan CORE_SCOPE_S584.md (fewer rules, all readable on the table) waits for his answer.",
+  "last_working_commit": "5fcf92407",
+  "verified_playable": "core2.html v0.584.3: played in Edge at 1920x945, 1360x633 and 1920x1080 with clicks and drags (core2_page_play.py: nothing outside the window, clipped or overlapping), 40 + 30 random exchanges with steps, reads, pairs and card swaps in step 2 (core2_page_random.py: 0 errors, 3 bouts finished), against a test match server with the house bot.",
+  "incomplete_blocked": "The plan (Q-S294-359) and the mirrored ring picture (Q-S294-358) wait for the owner. The match server on 8801 is the S583 copy: in vs-Claude mode the page falls back to the old distances until it is restarted. Circle Out's picture hops 23 px when the next hold plays. A slipped body jab and a rolled body hook still play the plain miss. Kalli (SQ351) silent, Dola's app closed (SQ352), John has OUTBOX1 (SQ353).",
+  "next_action": "METHOD (S584, owner's question + three rulebooks): THE FIGHT MUST READ FROM THE CARDS ON THE TABLE - ours rates 5.5 against 8 / 7.5 / 6.5 because eight damage bonuses are ON and printed on no card and a rule was added every session. Plan ops/research/CORE_SCOPE_S584.md (cut list, then core3: 7 basics, momentum, a block that answers, 25-40% finishes; his card pairs, hands, distance and the one beat seen stay). NO NEW RULE GOES ON IN core2 until he answers Q-S294-359; if he approves: P0 the cut list for his OK, then the core3 greybox on both bots, read per PAIRING (core2_why.mjs), 4+ seeds. METHOD (S584, measured): 80 bouts a style reads +-11 points - a style is in or out of the band only on 4+ seeds a bot.",
+  "next_acceptance": "The owner has answered Q-S294-359. If yes: the cut list approved by him; core3 on both bots, every pairing 40-60 and every style 42-58 on 4+ seeds, 25-40% of bouts ending early, under 35% of punches blocked; the page shows what beats what and each beat's result in one line; two fresh critics at 8.",
+  "awaiting_operator": "Q-S294-359: approve the plan (fewer fight rules, all readable on the table). Q-S294-358: mirror the ring picture so his man stands on his side (try core2.html?flip=1). His play of core2.html v0.584.3. Suspend the old Render site.",
+  "what": "S584: core2.html v0.584.3 - the shape tiles are gone (beats are built by combining real cards, the shape is read from them; a Fight! that is off says why), every clip plays at the distance of its own beat, Roll / Slip / Circle Out have their own ring pictures (ROLLPIC1). Read-out per pairing: the OUT-FIGHTER is the weak style on the stronger bot (38%; Silk beats Iron 24-31%), not the pressure fighter. Two rules hold every style in the band on both bots over 8 seeds (the punching hand guards nothing against power punches; a jab stops a step in even on the guard) - NOT switched on: the owner asked how our rules rate against three tabletop rulebooks (ours 5.5; Boxing: the Game 8, Cage Match 7.5, MMA Combat Card Game 6.5) and the plan CORE_SCOPE_S584.md (fewer rules, all readable on the table) waits for his answer."
  },
- "next": "S584: see NEXT_SESSION_PROMPT.md - his play of v0.583.3, the pressure fighter on the stronger bot (a rule, not a stat), the knockdown for every style, collect COREIDEAS1.",
+ "next": "S585: see NEXT_SESSION_PROMPT.md - his answers to Q-S294-359 (the plan) and Q-S294-358 (mirror the picture); if yes, the cut list then core3; collect OUTBOX1 (John) and COREIDEAS1 (Kalli, Dola).",
  "assessment": {
   "source": "Codex deep audit + Cursor televised-MMA gap assessment, both 2026-09-12",
   "bars": [
@@ -2578,6 +2578,11 @@
    "id": "S583",
    "date": "2026-11-30",
    "what": "S583: core2.html v0.583.3 - vs Claude no longer hangs (a house bot takes the corner, match server 8801), the page is one screen scaled to the window (no scroll), beats read FIRST left / THEN right and the order decides punch and guard (coverLate ON: default bot 44-58, stronger bot Iron 56-64); two rulebooks read -> eight ideas (knockdown probe: breaks balance as written, OFF); the idle guard lets a scheduled run stop."
+  },
+  {
+   "id": "S584",
+   "date": "2026-11-30",
+   "what": "S584: core2.html v0.584.3 - the shape tiles are gone (beats are built by combining real cards, the shape is read from them; a Fight! that is off says why), every clip plays at the distance of its own beat, Roll / Slip / Circle Out have their own ring pictures (ROLLPIC1). Read-out per pairing: the OUT-FIGHTER is the weak style on the stronger bot (38%; Silk beats Iron 24-31%), not the pressure fighter. Two rules hold every style in the band on both bots over 8 seeds (the punching hand guards nothing against power punches; a jab stops a step in even on the guard) - NOT switched on: the owner asked how our rules rate against three tabletop rulebooks (ours 5.5; Boxing: the Game 8, Cage Match 7.5, MMA Combat Card Game 6.5) and the plan CORE_SCOPE_S584.md (fewer rules, all readable on the table) waits for his answer."
   }
  ],
  "blocked_on_operator": [],
@@ -5496,7 +5501,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-11-30",
+  "updated": "2026-11-30 S584",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5685,42 +5690,61 @@
    "CONNECT1": "Connected mechanics (rocked, legs, tired, the 1-2) re-measured in shape mode on both bots",
    "ROLLPIC1": "Ring pictures for Roll and Circle Out (today Roll plays the slip, Circle Out the step back) - renders when your game is closed"
   },
-  "working_now": [],
+  "working_now": [
+   {
+    "title": "Research: what a real out-boxer has against pressure, with numbers and fights",
+    "who": "John (Grok chat, seat queue SQ353)",
+    "started": "2026-11-30T07:55",
+    "run": "OUTBOX1"
+   }
+  ],
   "next": [
    {
-    "id": "COREPLAY3",
+    "id": "CORE3PLAN",
     "who": "operator",
-    "title": "Your play: the fight v0.583.3 - one screen, FIRST / THEN beats, punch then guard, the house bot in Claude's corner",
+    "title": "Your answer (Q-359): the plan for fewer fight rules, all readable on the table - ours 5.5 against 8 / 7.5 / 6.5",
     "after": ""
    },
    {
-    "id": "IRON2BOT",
-    "who": "claude",
-    "title": "The pressure fighter on the stronger bot (56-64%): a rule, not a stat - cardio, speed, chin and Walk In cost did nothing",
+    "id": "COREPLAY4",
+    "who": "operator",
+    "title": "Your play: the fight v0.584.3 - beats built from cards (no shape tiles), a Fight that is off says why, new ring pictures",
     "after": ""
    },
    {
-    "id": "KD2",
+    "id": "FLIP1",
+    "who": "operator",
+    "title": "Your answer (Q-358): mirror the ring picture so your man stands on your side (try core2.html?flip=1)",
+    "after": ""
+   },
+   {
+    "id": "CUTLIST1",
     "who": "claude",
-    "title": "The knockdown (a heavy punch landing on a punching man, 10-8): redesign so every style has one - as written Iron wins 74%",
-    "after": "IRON2BOT"
+    "title": "The cut list: 25 live rules - 14 kept, 4 folded into something visible, 6 cut, 1 changed (draft in the plan)",
+    "after": "CORE3PLAN"
+   },
+   {
+    "id": "CORE3",
+    "who": "claude",
+    "title": "Core3 greybox: 7 basics, momentum, a block that answers, the knockdown - both bots, per pairing, 4+ seeds",
+    "after": "CUTLIST1"
+   },
+   {
+    "id": "CORE3PAGE",
+    "who": "claude",
+    "title": "The page on core3: what beats what in view, each beat in one line; then two fresh critics at 8",
+    "after": "CORE3"
+   },
+   {
+    "id": "OUTBOX1",
+    "who": "john",
+    "title": "John: what a real out-boxer has against pressure (SQ353) - collect",
+    "after": ""
    },
    {
     "id": "COREIDEAS1",
     "who": "kalli",
     "title": "Kalli + Dola judge the eight rule ideas from the two rulebooks (SQ351, SQ352): collect, pick the next probe",
-    "after": ""
-   },
-   {
-    "id": "CONNECT1",
-    "who": "claude",
-    "title": "Connected mechanics (rocked, legs, tired, the 1-2) re-measured in shape mode on both bots",
-    "after": "IRON2BOT"
-   },
-   {
-    "id": "ROLLPIC1",
-    "who": "claude",
-    "title": "Ring pictures for Roll and Circle Out (today Roll plays the slip, Circle Out the step back) - renders when your game is closed",
     "after": ""
    },
    {
@@ -6287,6 +6311,30 @@
   },
   "done_recently": [
    {
+    "id": "S584A",
+    "who": "claude",
+    "title": "S584: no shape tiles - you build beats by combining cards; a Fight that is off says why",
+    "after": ""
+   },
+   {
+    "id": "S584B",
+    "who": "claude",
+    "title": "S584: every ring picture at the distance of its own beat; Roll, Slip, Circle Out pictures (worker)",
+    "after": ""
+   },
+   {
+    "id": "S584C",
+    "who": "claude",
+    "title": "S584: read-out per pairing - the out-fighter is the weak style on the stronger bot (38%); two rules fix it (8 seeds), kept OFF",
+    "after": ""
+   },
+   {
+    "id": "S584D",
+    "who": "claude",
+    "title": "S584: three tabletop rulebooks rated against ours (8 / 7.5 / 6.5 against 5.5) and the plan to simplify",
+    "after": ""
+   },
+   {
     "id": "S583A",
     "who": "claude",
     "title": "S583: the fight no longer hangs against Claude (house bot corner) and fits one screen with no scrolling",
@@ -6365,24 +6413,6 @@
    {
     "id": "MMCPLAY1",
     "title": "Our agents played Mixed Martial Cards: structure notes"
-   },
-   {
-    "id": "PCDESIGN1",
-    "title": "Steam design v1+v2 written, two critic rounds (7 / 6.5)"
-   },
-   {
-    "id": "GRID1",
-    "title": "Your grid idea built: action points, cooldowns, his next turn shown"
-   },
-   {
-    "title": "Script-your-fighter bout r31L: Ziva (Long Night, out) v Dola (Truck, press) on the S577 rules",
-    "who": "Ziva chat (7012) + Dola (cici)",
-    "when": "2026-11-28"
-   },
-   {
-    "title": "Script-your-fighter bout r28L: Ziva (Silk) v Dola (Body Shop) on the fixed rules - balance, bugs with fixes, build rating, ideas",
-    "who": "Ziva chat (7012) + Dola (cici), driver versus_by_message",
-    "when": "2026-11-28"
    }
   ],
   "scope_note": "S294: lean restart (E:\\FightCamp\\Lean\\docs\\RESTART_PLAN.md). Old roadmap items are parked until the weekly builds reach them.",
@@ -6430,7 +6460,7 @@
    "_codex_out": "Operator S227: 'codex out of the rotation when it finishes the current tasks' - OFFBAKE1B, GYMLOOK3B, ROOMS3B finish and are collected; then rooms (ROOMS3C office, ROOMS3D physio) and gym floor (GYMPLAY1) move to cloud Cursor, animation items are re-seated by Claude.",
    "_codex_replaced": "Operator S228: 'you take the tasks of codex from now on ? use more ludo for code and if possible ludo replace codex ?' -> LUDO writes the code (every round asks for complete paste-ready GDScript, part E); CLAUDE integrates on the PC (wires it in, tests, game-camera stills, Cascadeur, merges) - Ludo cannot run Godot/tests/Cascadeur. Cloud Cursor = UI builds, Arena = pure modules + tests. Codex: NO tasks."
   },
-  "session_started": "S418",
+  "session_started": "S584",
   "maps": [
    {
     "title": "The map: where we are, who works on what, every screen, the approved menus",
@@ -6471,6 +6501,30 @@
   "map": {
    "done_earlier": [
     {
+     "text": "vs Claude: house bot, no hang",
+     "who": "claude"
+    },
+    {
+     "text": "Fight fits one screen, no scroll",
+     "who": "claude"
+    },
+    {
+     "text": "Beat card: first left, then right",
+     "who": "claude"
+    },
+    {
+     "text": "Two rulebooks read: 8 rule ideas",
+     "who": "claude"
+    },
+    {
+     "text": "Punch-then-guard rule ON",
+     "who": "claude"
+    },
+    {
+     "text": "Scheduled review: no more repeats",
+     "who": "claude"
+    },
+    {
      "text": "Greyed card says why",
      "who": "claude"
     },
@@ -6501,55 +6555,31 @@
     {
      "text": "Left/right hands + side guards",
      "who": "claude"
-    },
-    {
-     "text": "Cooldowns balanced (heavy rest)",
-     "who": "claude"
-    },
-    {
-     "text": "Basics test: PASS",
-     "who": "claude"
-    },
-    {
-     "text": "Core2 game screen",
-     "who": "claude"
-    },
-    {
-     "text": "Training page",
-     "who": "claude"
-    },
-    {
-     "text": "Free hand guards",
-     "who": "claude"
-    },
-    {
-     "text": "Ring plays animations",
-     "who": "claude"
     }
    ],
    "done_session": [
     {
-     "text": "vs Claude: house bot, no hang",
+     "text": "No shape tiles: combine cards",
      "who": "claude"
     },
     {
-     "text": "Fight fits one screen, no scroll",
+     "text": "Grey Fight button says why",
      "who": "claude"
     },
     {
-     "text": "Beat card: first left, then right",
+     "text": "Pictures at each beat's distance",
      "who": "claude"
     },
     {
-     "text": "Two rulebooks read: 8 rule ideas",
+     "text": "Roll, Slip, Circle Out pictures",
      "who": "claude"
     },
     {
-     "text": "Punch-then-guard rule ON",
+     "text": "Out-fighter is the weak style",
      "who": "claude"
     },
     {
-     "text": "Scheduled review: no more repeats",
+     "text": "3 rulebooks rated against ours",
      "who": "claude"
     }
    ],
@@ -6561,6 +6591,10 @@
     {
      "text": "Kalli + Dola: judge 8 rule ideas",
      "who": "agent"
+    },
+    {
+     "text": "John: out-boxer v pressure",
+     "who": "claude"
     }
    ],
    "next": [
@@ -6643,9 +6677,25 @@
     {
      "text": "Your play: fight v0.583.3",
      "who": "operator"
+    },
+    {
+     "text": "Core3: fewer rules, on the table",
+     "who": "claude"
+    },
+    {
+     "text": "Your answer: the plan (Q-359)",
+     "who": "claude"
+    },
+    {
+     "text": "Your answer: mirror picture",
+     "who": "claude"
+    },
+    {
+     "text": "Your play: fight v0.584.3",
+     "who": "claude"
     }
    ],
-   "session": "S583",
+   "session": "S584",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [
@@ -7277,8 +7327,8 @@
  },
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
- "last_working_commit": "771846cc0",
- "next_action": "METHOD (S582, owner): start with attack and defence, then the fun of the exchange - plan ops/research/CORE_SCOPE_S582.md; no new layer on the old grid. METHOD (S583, measured): THE STRONGER BOT (N=200) IS THE BAR AND NO STAT LEVER MOVES THE PRESSURE FIGHTER THERE (cardio, speed, chin, Walk In cost: Iron 56-68) - the fix is a RULE, measured on both bots, before any new mechanic goes on. Ask the owner how core2.html v0.583.3 plays (no scroll, FIRST / THEN beats, punch-then-guard, the house bot corner). Then: Iron on the stronger bot; the knockdown redesigned so every style has one; collect COREIDEAS1 (Kalli SQ351, Dola SQ352).",
+ "last_working_commit": "5fcf92407",
+ "next_action": "METHOD (S584, owner's question + three rulebooks): THE FIGHT MUST READ FROM THE CARDS ON THE TABLE - ours rates 5.5 against 8 / 7.5 / 6.5 because eight damage bonuses are ON and printed on no card and a rule was added every session. Plan ops/research/CORE_SCOPE_S584.md (cut list, then core3: 7 basics, momentum, a block that answers, 25-40% finishes; his card pairs, hands, distance and the one beat seen stay). NO NEW RULE GOES ON IN core2 until he answers Q-S294-359; if he approves: P0 the cut list for his OK, then the core3 greybox on both bots, read per PAIRING (core2_why.mjs), 4+ seeds. METHOD (S584, measured): 80 bouts a style reads +-11 points - a style is in or out of the band only on 4+ seeds a bot.",
  "next_acceptance": "grid_fair fair v fair every fighter 40-60% on 2 seeds; reading player v smartIntent 55-65%; every fixed line under 40%; the owner has played it; two fresh critics 8+ on design v3",
  "superseded_archive": [
   {

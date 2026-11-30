@@ -25634,5 +25634,16 @@
   "brief": "ops/research/TASK_KDPIC1.md",
   "tab": "c3",
   "result": "S566: step 1 DONE (20 knockdown runs re-made: inside the ropes and the stage, 0 jumps); the overhand BLOCKED (none in our files, 12 Ludo candidates, none an overhand) -> TASK_CASC_MCP"
+ },
+ "ROLLPIC1": {
+  "id": "ROLLPIC1",
+  "status": "landed",
+  "seat": "claude",
+  "agent": "Opus 5.5 console worker (PC, tab c1 of S584)",
+  "started": "2026-11-30T07:47",
+  "eta": "2-3 h",
+  "title": "Ring pictures the fight page lacks: Roll, Slip, Circle Out and the punch outcomes that play a stand-in",
+  "brief": "ops/research/TASK_ROLLPIC1.md",
+  "note": "S584: 30 runs shipped (14a2df482), wired into core2.html v0.584.3; body jab slipped and body hook rolled not shipped (read as hits)"
  }
 }

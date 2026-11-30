@@ -12,6 +12,16 @@
    "title": "Your Breachway idea: the fighter's body as a ship - discipline cards on each body part are your deck, pools from 50 toward 100; design, a small probe, two critics at 8+",
    "brief": "ops/research/TASK_BUILD1.md",
    "note": "S570 BLOCKED: critics 6/6 and 4/4 - round 4 must make a hurt part take cards (S571)"
+  },
+  "OUTBOX1": {
+   "id": "OUTBOX1",
+   "status": "running",
+   "seat": "john",
+   "agent": "John (Grok chat, seat queue)",
+   "started": "2026-11-30T07:55",
+   "eta": "next 30-min drain",
+   "title": "Research: what a real out-boxer has against pressure, with numbers and fights",
+   "brief": "ops/research/TASK_OUTBOX1.md"
   }
  },
  "codex_budget": {
