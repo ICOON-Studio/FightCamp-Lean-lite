@@ -5120,9 +5120,35 @@
    "seat": "dola",
    "brief": "research/TASK_GRIDIDEAS1.md",
    "stem": "GRIDIDEAS1_DOLA",
-   "status": "queued",
+   "status": "failed",
    "queued_at": "2026-11-29 16:49",
-   "tries": 0
+   "tries": 6,
+   "sent_at": "2026-11-29 22:10",
+   "pid": 22116,
+   "transcript": "AgentComms/seat_logs/SQ350_dola.txt",
+   "last_error": "2026-11-29 22:40 cici send exited without a transcript (see SQ350_dola.log)"
+  },
+  {
+   "id": "SQ351",
+   "seat": "kalli",
+   "brief": "research/TASK_COREIDEAS1.md",
+   "stem": "COREIDEAS1_KALLI",
+   "status": "sent",
+   "queued_at": "2026-11-30 07:02",
+   "tries": 0,
+   "sent_at": "2026-11-30 07:10",
+   "sent_ms": 1796015421774
+  },
+  {
+   "id": "SQ352",
+   "seat": "dola",
+   "brief": "research/TASK_COREIDEAS1.md",
+   "stem": "COREIDEAS1_DOLA",
+   "status": "queued",
+   "queued_at": "2026-11-30 07:02",
+   "tries": 0,
+   "skips": 1,
+   "last_error": "2026-11-30 07:10 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)"
   }
  ]
 }

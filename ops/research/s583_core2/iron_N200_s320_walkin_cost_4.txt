@@ -1,0 +1,7 @@
+CORE2_SIM n=20 seed=320 level=2 tune=walkin.cost:4 deck=- bouts=120 (210 s)
+win %: silk 45%, iron 59%, ghost 46%; stoppages 10%, draws 2%
+slots a line 2.73; stamina left at the end 14%; thrown 8069: blocked 40%, whiffed 18%, into a bare man 624; breaks 290; reads dodged 482 / wrong 168 / feinted 43; counters landed 82 of 275; heavy stopped 109; walked onto 272; body 35%
+shapes: bare punch 21%, counter 15%, entry 15%, defence alone 15%, punch + cover 11%, hit and move 10%, step + guard 5%, guard + step 5%, step alone 3%
+punch mix: jab 32%, bjab 8%, cross 26%, hook 13%, rhook 3%, bhook 11%, upper 3%, over 4% | real (amateur thrown): jab 35, cross 21, lead hook 27, rear hook 13, uppercuts 7
+cards a bout: jab 10.9, high 9.9, stepin 9.5, cross 9.0, stepout 6.9, hook 4.6, slip 4.2, bhook 3.9, low 3.0, lhand 2.9, bjab 2.8, rhand 2.6, feint 1.4, circle 1.4, over 1.2, relbow 1.2, roll 1.1, rhook 0.9, upper 0.9, walkin 0.5
+(210 s)

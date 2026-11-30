@@ -25,7 +25,7 @@ function sampleShapes(hand, st, shapes, r, n) { const out = new Map(); for (let 
 function sample(hand, st, r, n) { const out = new Map([['', []]]); for (let i = 0; i < n * 3 && out.size < n; i++) { const p = randomPlan(hand, st, r); out.set(JSON.stringify(p), p); } return [...out.values()]; }
 function handFromDeck(f, r) { const pool = [...(f.list || STYLES[f.style].filter((id) => !(TUNE.hands && HANDS.includes(id))))], hand = []; for (let i = 0; i < HAND && pool.length; i++) hand.push(pool.splice(Math.floor(r() * pool.length), 1)[0]); return hand; }
 function cloneG(G, seed) { const f = G.f.map((x) => ({ ...x, deck: [...x.deck], disc: [...x.disc], hand: [...x.hand], held: {}, beatG: {} }));
-  return { ...G, r: rngOf(seed), f, x: [...G.x], score: [...G.score], roundDealt: [...G.roundDealt], log: { push() {} }, stats: {} }; }
+  return { ...G, r: rngOf(seed), f, x: [...G.x], score: [...G.score], kds: [...(G.kds || [0, 0])], roundDealt: [...G.roundDealt],   /* every array copied: a shared one lets the look-ahead change the real bout */ log: { push() {} }, stats: {} }; }
 const worth = (f) => f.head + f.body + 0.4 * f.gm + 0.5 * f.st;
 function value(G, C, k) { const me = G.f[k], o = G.f[1 - k]; return (worth(C.f[k]) - worth(me)) - (worth(C.f[1 - k]) - worth(o)) + (C.over ? (C.winner === k ? 100 : -100) : 0) + BOT.range * (Math.abs(G.d - PREF[me.style]) - Math.abs(C.d - PREF[me.style])); }
 function play(G, k, mine, his, hisHand, seed) { const C = cloneG(G, seed); C.f[1 - k].hand = [...hisHand]; exchange(C, k === 0 ? [mine, his] : [his, mine]); return C; }

@@ -1,0 +1,13 @@
+CORE2_SIM n=20 seed=320 level=2 tune=coverLate:0 deck=- bouts=120 (118 s)
+win %: silk 30%, iron 59%, ghost 61%; stoppages 9%, draws 2%
+slots a line 2.74; stamina left at the end 14%; thrown 8016: blocked 41%, whiffed 18%, into a bare man 629; breaks 288; reads dodged 470 / wrong 173 / feinted 57; counters landed 82 of 278; heavy stopped 106; walked onto 262; body 35%
+shapes: bare punch 20%, counter 16%, defence alone 15%, entry 15%, punch + cover 12%, hit and move 9%, step + guard 5%, guard + step 5%, step alone 3%
+punch mix: jab 32%, bjab 8%, cross 26%, hook 13%, rhook 3%, bhook 12%, upper 3%, over 4% | real (amateur thrown): jab 35, cross 21, lead hook 27, rear hook 13, uppercuts 7
+cards a bout: jab 10.9, high 9.9, stepin 9.0, cross 8.8, stepout 6.7, hook 4.4, slip 4.1, bhook 3.9, low 3.2, lhand 2.9, rhand 2.9, bjab 2.7, feint 1.4, roll 1.3, circle 1.3, relbow 1.3, over 1.3, upper 0.9, rhook 0.9, walkin 0.7
+LINE random: wins 0% of 90 v the fair bot
+LINE entry: wins 0% of 90 v the fair bot
+LINE turtle: wins 3% of 90 v the fair bot
+LINE rush: wins 0% of 90 v the fair bot
+LINE bare: wins 0% of 90 v the fair bot
+LINE counters: wins 0% of 90 v the fair bot
+(316 s)

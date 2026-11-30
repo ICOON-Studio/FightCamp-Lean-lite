@@ -1,3 +1,28 @@
+# S584 handover (written 2026-11-30, S583 - Fable 5.2)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S583_DIGEST.md` (both parts).
+Servers die with the session / a reboot, each in a terminal tab: page `python proto/cardgame/serve.py 8797 twohands`; the
+match server `node proto/twohands/site/core2_match.mjs` (**8801** since S583; an old copy may still sit on 8799 in another
+session's terminal - leave it). `core2.html?vs=claude` works with nobody on Claude's side: the HOUSE BOT takes the corner.
+To sit in the corner yourself: `node proto/twohands/tools/core2_cli.mjs state | shapes "AS|D" | plan "stepin+jab|high"`
+(any side-1 call marks Claude as there for 4 minutes; he then waits up to 75 s a step for you).
+
+## S584: DO THESE FIRST
+1. Ask him how core2.html v0.583.3 plays (Ctrl+F5): one screen with no scrolling, the FIRST / THEN beat cards, punch then
+   guard (the guard goes up after the punch), the house bot in Claude's corner. His rule: balance, fun, clarity + bugs, 1-10.
+2. THE PRESSURE FIGHTER ON THE STRONGER BOT (IRON2BOT): shape mode, N=200 seeds 320-321 Iron 56-64, Silk 39-45. Cardio 3,
+   speed 4, chin 6 and Walk In cost 4 did nothing (S583_DIGEST bottom table). Find the RULE: read a logged bout
+   (`core2_sim.mjs n=1 ids=silk,iron N=200 reveal=1 show=one log=1`) for how Iron gets in and what Silk has against it, then
+   one switch at a time on both bots (`sh ops/research/s583_core2/run_iron.sh` is the pattern; ~20 min for 24 runs).
+3. THE KNOCKDOWN (`TUNE.kd`, OFF): as written only Iron owns speed-3 punches -> Iron 74%. Redesign so every style can score
+   one (a counter that lands on a man mid-punch; or one heavy shot per deck), then the two-bot bar.
+4. COLLECT COREIDEAS1: Kalli SQ351, Dola SQ352 (`start` prints SEAT ANSWERS) -> pick the next probe from RULEBOOKS_S583.md.
+5. Connected mechanics (rocked, legs, tired, the 1-2) in shape mode on both bots, after 2.
+6. Animation (ROLLPIC1): Roll and Circle Out have no ring picture of their own; renders only when his game is closed.
+7. Every page change: `python proto/twohands/tools/core2_page_play.py <out> 1920 945` (and 1360 633), read the shots.
+
+## METHOD (S583, measured): THE STRONGER BOT (N=200) IS THE BAR, AND NO STAT LEVER MOVES A STYLE THERE - the pressure fighter stayed 56-68% through cardio, speed, chin and Walk In cost; S582 found the same for the out-fighter. A style out of the band on the stronger bot is fixed by a RULE, measured on both bots (default seeds 310-312, N=200 seeds 320-321), before any new mechanic goes ON.
+
 # S583 handover (written 2026-11-30, S582 - Opus 5.5)
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S582_DIGEST.md` (both parts).

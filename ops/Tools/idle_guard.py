@@ -69,6 +69,28 @@ def idle_agents() -> list[str]:
     return idle
 
 
+def scheduled_run(transcript: str) -> bool:
+    """True when the session's FIRST user message is a scheduled-task run (the app writes <scheduled-task name=...>)."""
+    try:
+        with open(transcript, encoding="utf-8", errors="replace") as fh:
+            for i, line in enumerate(fh):
+                if i > 60:
+                    break
+                try:
+                    row = json.loads(line)
+                except Exception:
+                    continue
+                if row.get("type") != "user":
+                    continue
+                content = row.get("message", {}).get("content")
+                text = content if isinstance(content, str) else " ".join(
+                    x.get("text", "") for x in content if isinstance(x, dict))
+                return text.lstrip().startswith("<scheduled-task")
+    except Exception:
+        return False
+    return False
+
+
 def main() -> None:
     if len(sys.argv) >= 3 and sys.argv[1] == "ok":
         STOP_OK.write_text("%d %s\n" % (int(time.time()), " ".join(sys.argv[2:])), encoding="utf-8")
@@ -81,6 +103,11 @@ def main() -> None:
     # S537 owner "you are burning tokens too fast": a worker console (claude_cm.ps1 sets this for it alone) finishes one
     # brief and must stop; the guard kept a done FP2POSE3 console running ($12 for one task).
     if os.environ.get("CLAUDE_CODE_EXPERIMENTAL_CODE_MODE") == "1":
+        allow()
+    # S583 owner, on the scheduled 05:00 test review being re-prompted five times to say "all green" again ("why is this
+    # doing checks if nothing changes ?"): a SCHEDULED run does its one brief with nobody present and must stop, like a
+    # worker console. Its transcript opens with a <scheduled-task ...> message - that is the mark.
+    if scheduled_run(str(payload.get("transcript_path", ""))):
         allow()
     cwd = str(payload.get("cwd", ""))
     # S366: the workflow moved into the Lean repo (ops/); the old "ChatGPT"/"Game" check made this guard a no-op since S138

@@ -4,6 +4,18 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.583.3', date: '2026-11-30', items: [
+    'The order now decides punch and guard too. GUARD, THEN PUNCH: covered for the whole beat, your punch one speed slower. PUNCH, THEN GUARD: your punch goes at full speed and the guard goes up after it - a punch of his that lands BEFORE yours is not blocked. Measured: on the usual bot every style stays 44-58%; on the stronger bot the pressure fighter is too strong (56-64%) and gets a fix next.',
+  ] },
+  { v: '0.583.2', date: '2026-11-30', items: [
+    'The beat card: what you do FIRST is always left of the line, what you do THEN is right of it (it was hands on top, feet below). Point at a beat and it says what that order does in the fight. The swap arrows flip the two.',
+    'The Rules panel now explains the order: step then punch, punch then step, guard then punch, punch then guard, slip then punch.',
+  ] },
+  { v: '0.583.1', date: '2026-11-30', items: [
+    'FIXED - "nothing works" against Claude: after Show shapes the page waited for Claude for ever when he was not at the table. Now the HOUSE BOT takes his corner when he is away (it answers in a second or two) and the corner says who is there: CLAUDE or HOUSE BOT. If Claude is there but takes more than 75 seconds, the bot plays that step.',
+    'NO MORE SCROLLING: the whole fight is one screen that scales to your window, at any size. The hand always fits; what happened in each beat now shows in big text where your hand was (the hand comes back on Next).',
+    'Your shapes stay in view while he chooses his. Tooltips sit just above the thing you point at and go away on a click. "Jab then Step In" no longer reads "punch & step out".',
+  ] },
   { v: '0.582.20', date: '2026-11-30', items: [
     'The out-fighter fixed: Silk has REACH 9 - his jab, cross and body jab land from one tile further out (Long). Walk In costs 3, Iron cardio 4. With the shape reveal: Silk 43%, Iron 56%, Ghost 52% (Silk was 29%).',
   ] },

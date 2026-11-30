@@ -4,7 +4,7 @@
 //   node proto/twohands/tools/core2_cli.mjs shapes "AS|AG|D"   step 1: A attack, AG attack+guard, AS attack+step, D defence, S step
 //   node proto/twohands/tools/core2_cli.mjs plan "stepin+jab|high|slip+cross"   step 2: beats split by |, a combined beat by +
 import { CARDS, RANGE_N } from '../core/core2_rules.mjs';
-const URL0 = 'http://127.0.0.1:8799', SIDE = 1, [cmd, arg] = process.argv.slice(2);
+const URL0 = 'http://127.0.0.1:' + (process.env.C2PORT || 8801), SIDE = 1, [cmd, arg] = process.argv.slice(2);
 const get = async () => (await fetch(`${URL0}/state?side=${SIDE}`)).json();
 const nm = (id) => CARDS[id]?.n || id;
 function show(s) { if (s.none) return console.log('no bout yet');
