@@ -6,6 +6,16 @@ Servers die with the session / a reboot, each in a terminal tab: the page server
 twohands` (it serves core2.html AND core3.html). core3.html has no match server (house bot only); the 8801 match server is
 still S583's copy and speaks core2 only.
 
+## AFTER THE HANDOVER (same session, S585) - he played core3 and spoke
+- "you explain how gai momentum but you do not explain what id does" -> v0.585.2: the purpose first (it pays for hooks 1, Overhand / Uppercut 2), a sixth line above the beats.
+- "where does it show the stamina cost of the plan ?" -> v0.585.3: the striped end of his Stamina bar, pale spent dots, a cost circle on each beat, PLAN COSTS line.
+- "it is too much based on luck guessing ,how can we make it so player needs to think more for the right actions" -> MEASURED,
+  `ops/research/LUCK_SKILL_S585.md`: a strong thinker beats a weak one 85% (the rules reward thinking), but it is all modelling HIS options from
+  public numbers the page does not lay out; the all-seeing bot wins 100%. Showing the kind of all four beats lifts the thinking premium to 95% but
+  breaks balance alone (Silk 69 / Iron 34). On the board: Q-S294-361 (Yes, build both / Show all four too / Talk first). Plan A = page only: HIS
+  OPTIONS (his cards, greyed when he cannot pay or reach) + LAST EXCHANGE row. Plan B = all four kinds, only together with IRONFIN1.
+  Tools: `core3_skill.mjs`, `s585_core3/skill_round.sh`, `skill_table.py`. `fairPlan` has two measuring-only options (opt.know, opt.first).
+
 ## S586: DO THESE FIRST
 1. HIS ANSWERS (`start` prints them): Q-S294-360 "Cut list as a fight (core3.html): keep going this way?" (Yes, keep going /
    Keep the four guards / Talk first) and Q-S294-358 (mirror the ring picture). Ask how core3.html v0.585.1 plays against

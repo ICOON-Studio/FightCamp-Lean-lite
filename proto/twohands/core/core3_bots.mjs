@@ -43,6 +43,8 @@ function guess(G, k, r, level, opt = {}) { const f = G.f[k], o = G.f[1 - k], min
 export function fairPlan(G, k, rnd = Math.random, opt = {}) { const me = G.f[k], r = rngOf(Math.floor(rnd() * 1e9) + 1), gs = [];
   for (let i = 0; i < BOT.K; i++) gs.push(guess(G, 1 - k, r, BOT.level, { his: opt.his, mine: opt.mine, hisMode: opt.hisMode }));
   { const pv = BOT.memory && G.prev && G.prev[1 - k]; if (pv && pv.length && legal(G, 1 - k, pv) && (!opt.his || opt.hisMode === 'count' || (opt.his.length === pv.length && opt.his.every((sh, i) => sh == null || shapeOf(pv[i]) === sh)))) { const twice = G.prev2 && JSON.stringify(G.prev2[1 - k]) === JSON.stringify(pv); for (let i = 0; i < (twice ? Math.ceil(BOT.K / 2) : 1); i++) gs[i] = pv; } }   /* the same line twice running: half the guesses expect it a third time */
+  if (opt.first) for (let i = 0; i < gs.length; i++) { const g = [opt.first, ...gs[i].slice(1)], g2 = [opt.first, ...gs[i].slice(1).filter((sl) => !sl.some((id) => opt.first.includes(id) && kind(id) === 'P'))]; gs[i] = legal(G, 1 - k, g) ? g : legal(G, 1 - k, g2) ? g2 : [opt.first]; }   /* measuring only: he knows the CARDS of my first beat */
+  if (opt.know) { gs.length = 0; gs.push(opt.know); }   /* measuring only (core3_skill.mjs): he KNOWS my line - the ceiling of what information is worth */
   const seeds = gs.map(() => Math.floor(r() * 1e9) + 1);
   const cands = opt.mine ? [...(opt.base ? [opt.base] : []), ...sampleShapes(me, opt.mine, r, BOT.N)] : sample(me, r, BOT.N);
   let best = opt.base || [], bv = -1e9; for (const p of cands) { if (!legal(G, k, p)) continue; let v = 0;

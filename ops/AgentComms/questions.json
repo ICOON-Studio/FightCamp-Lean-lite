@@ -9740,6 +9740,24 @@
       "note": null,
       "answered_at": null,
       "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-361",
+      "asked": "2026-11-30T15:16:17.268588+00:00",
+      "session": "S294",
+      "text": "Less guessing in the fight: build the two page aids (his options, his last exchange)?",
+      "options": [
+        "Yes, build both",
+        "Show all four too",
+        "Talk first"
+      ],
+      "attach": [
+        "research/LUCK_SKILL_S585_NOTE.md"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }
