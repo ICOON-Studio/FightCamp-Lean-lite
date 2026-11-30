@@ -234,16 +234,17 @@ const FAM = { jab: 'jab', cross: 'cross', bjab: 'body_jab', hook: 'lead_hook', r
 const ALT = { slipped: 'missed', rolled: 'missed', short: 'missed', leaned: 'missed', ko: 'landed' };
 function runFor(color, base, out, d) { const tries = []; for (const o of [out, ALT[out], 'landed'].filter(Boolean)) { const n = `${color}_${base}${o ? '_' + o : ''}`; if (out !== 'short' && d <= 2) tries.push(`${n}_r${d}`); tries.push(n); }
   return tries.find((n) => RUNS[n]) || null; }
-function idle() { const r = RUNS['blue_guard_bob'] || RUNS['blue_guard']; if (r) $('aimg').src = 'img/anim/' + r.files[0]; $('acap').textContent = ''; }
+function idle() { const d = G ? Math.max(1, G.d) : 3, r = (d <= 2 && RUNS[`blue_guard_bob_r${d}`]) || RUNS['blue_guard_bob'] || RUNS['blue_guard'];   /* S584: the hold at the range the men stand at */ if (r) $('aimg').src = 'img/anim/' + r.files[0]; $('acap').textContent = ''; }
 // which animations a beat plays: each punch with its outcome read from the beat's lines, in the order they happened
-function scene(b, d) { const lines = L.filter((l) => l.b === b).map((l) => l.t), out = [], names = [G.f[0].n, G.f[1].n], plans = [mine[b] || [], his[b] || []];
+function scene(b, D) { const d = D.p, lines = L.filter((l) => l.b === b).map((l) => l.t), out = [], names = [G.f[0].n, G.f[1].n], plans = [mine[b] || [], his[b] || []];
   for (const k of [0, 1]) { const color = k ? 'red' : 'blue', att = names[k], def = names[1 - k], pu = plans[k].find((id) => CARDS[id].t === 'S'), nm = pu && CARDS[pu].n;
     if (pu) { const find = (str) => lines.findIndex((t) => t.includes(str)); let o = null, at = -1;
       for (const [str, oc] of [[`${att}: ${nm} lands`, 'landed'], [`moves into the ${nm}`, 'landed'], [`${def}'s guard takes the ${nm}`, 'blocked'], [`${att}: ${nm} falls short`, 'short'], [`${def} slips the ${nm}`, 'slipped'], [`${def} rolls under the ${nm}`, 'rolled']]) { const i = find(str); if (i >= 0 && (at < 0 || i < at)) { o = oc; at = i; } }
       if (o === 'landed' && lines.some((t) => t.includes(`${att} wins by`))) o = 'ko';
       if (o) { const r = runFor(color, FAM[pu], o, d); if (r) out.push({ at, r, cap: `${att}: ${nm} - ${o === 'short' ? 'out of reach' : o}` }); continue; } }
     const mv = plans[k].find((id) => CARDS[id].t === 'M'), rd = plans[k].find((id) => CARDS[id].t === 'R'), ft = plans[k].includes('feint');
-    const r = mv ? RUNS[`${color}_${CARDS[mv].d < 0 ? 'step_in' : 'back_off'}`] && `${color}_${CARDS[mv].d < 0 ? 'step_in' : 'back_off'}` : rd ? `${color}_slip_in` : ft ? `${color}_feint` : null;
+    const first = plans[k][0] === mv, end = first ? D.p : D.z, sb = mv && `${color}_${CARDS[mv].d < 0 ? 'step_in' : 'back_off'}`;   /* a step run is named by the range it ENDS at (ring_ui stepChain): step in _r2 Mid, _r1 Close; back off _r2, _r3 */
+    const r = mv ? [`${sb}_r${end}`, sb].find((n) => RUNS[n]) : rd ? `${color}_slip_in` : ft ? [`${color}_feint_r${d}`, `${color}_feint`].find((n) => RUNS[n]) : null;
     if (r && RUNS[r]) out.push({ at: 99 + k, r, cap: `${att}: ${CARDS[mv || rd || 'feint'].n}` }); }
   return out.sort((x, y) => x.at - y.at); }
 async function playScene(list) { if (!list.length) { await wait(700); return; } for (const { r, cap } of list) { const run = RUNS[r]; $('acap').textContent = cap;
@@ -257,7 +258,8 @@ async function go() { if (phase === 'result') { if (G.over) return; phase = SH ?
   if (VS) { const seq0 = G.seq; phase = 'wait'; render(); const r = await api('/plan', { side: 0, plan: mine }); if (r.error) { phase = 'plan'; render(); $('hint').textContent = 'Not accepted: ' + r.error; return; }
     let s = r; const b0 = s.bout; while (!s.last || s.last.seq <= seq0) { seen(s); render(); await wait(1000); s = await api('/state?side=0'); if (s.bout !== b0) return; } seen(s); SV.seat = s.last.seat; his = s.last.plans[1]; L = s.last.log; pre = s.last.pre; G = s; phase = 'reveal'; shown = -1; render(); }
   else { his = SH ? fairPlan(G, 1, Math.random, { mine: hisShapes, his: TUNE.shapeShow === 'all' ? myShapes : TUNE.shapeShow === 'one' ? seenOf(myShapes) : myShapes, hisMode: TUNE.shapeShow === 'count' ? 'count' : '', base: hisBase }) : fairPlan(G, 1); pre = G.f.map((f) => ({ ...f, a: f.a, cool: [...(f.cool || [])] })); const n0 = G.log.length; exchange(G, [mine, his]); L = G.log.slice(n0); phase = 'reveal'; shown = -1; render(); }
-  const beats = Math.max(mine.length, his.length, 1); for (let b = 0; b < beats; b++) { await wait(250); shown = b; render(); await playScene(scene(b, G.d)); }
+  const BD = (VS ? (G.last || {}).beatD : G.beatD) || [];   /* S584: the distance at each beat (start, at the punches, end) */
+  const beats = Math.max(mine.length, his.length, 1); for (let b = 0; b < beats; b++) { await wait(250); shown = b; render(); await playScene(scene(b, BD[b] || { a: G.d, p: G.d, z: G.d })); }
   idle();
   await wait(600); pre = null; phase = 'result'; line = []; render();
   if (G.over) { $('over').innerHTML = `<div>${G.winner < 0 ? 'A DRAW' : G.f[G.winner].n.toUpperCase() + ' WINS'}</div><div style="font-size:26px;color:var(--txt)">${G.how}</div><div style="display:flex;gap:16px"><button id="again">New bout</button>${ATH ? '<button id="back" style="background:var(--gold);color:#1a1a1a">Back to training</button>' : ''}</div>`; $('over').style.display = 'flex'; $('again').onclick = start;

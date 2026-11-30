@@ -22,9 +22,10 @@ function bout(a, b, s, who = [null, null]) { const G = newGame(a, b, s), r = rng
   if (arg.log && s === seed * 1000) console.log(G.log.map((l) => `  R${l.r}.${l.x} ${l.t}`).join('\n'));
   return { G, use, shapes, slots, ex }; }
 
-const W = {}, S = { bouts: 0, ko: 0, draws: 0, use: {}, shapes: {}, st: {}, slots: 0, ex: 0, stEnd: 0 }; let i = 0;
+const W = {}, PR = {}, S = { bouts: 0, ko: 0, draws: 0, use: {}, shapes: {}, st: {}, slots: 0, ex: 0, stEnd: 0 }; let i = 0;
 for (const a of ids) for (const b of ids) { if (a === b) continue; for (let j = 0; j < n; j++) { const s = seed * 1000 + i++; blindK = +arg.blind ? j % 2 : -1; const { G, use, shapes, slots, ex } = bout(a, b, s); if (blindK >= 0) { S.blindN = (S.blindN || 0) + 1; S.blindW = (S.blindW || 0) + (G.winner === blindK ? 1 : G.winner < 0 ? 0.5 : 0); }
   S.bouts++; if (G.how !== 'the judges') S.ko++; if (G.winner < 0) S.draws++; S.slots += slots; S.ex += ex; S.stEnd += G.f[0].st / G.f[0].stMax + G.f[1].st / G.f[1].stMax;
+  { const [p, q] = [a, b].sort((x, y) => ids.indexOf(x) - ids.indexOf(y)), key = p + ' v ' + q; PR[key] ||= [0, 0]; PR[key][0] += G.winner < 0 ? 0.5 : G.f[G.winner].id === p ? 1 : 0; PR[key][1]++; }   /* S584: per PAIRING (the first name's share) - a style's line hides who beats whom */
   for (const [k, id] of [[0, a], [1, b]]) { W[id] ||= [0, 0]; W[id][0] += G.winner === k ? 1 : G.winner < 0 ? 0.5 : 0; W[id][1]++; }
   for (const [id, c] of Object.entries(use)) S.use[id] = (S.use[id] || 0) + c; for (const [id, c] of Object.entries(shapes)) S.shapes[id] = (S.shapes[id] || 0) + c;
   for (const [k, v] of Object.entries(G.stats)) { if (typeof v === 'number') S.st[k] = (S.st[k] || 0) + v; else { S.st[k] ||= {}; for (const [z, x] of Object.entries(v)) S.st[k][z] = (S.st[k][z] || 0) + x; } } } }
@@ -39,4 +40,5 @@ console.log(`cards a bout: ${Object.entries(S.use).sort((x, y) => y[1] - x[1]).m
 if (+(arg.lines ?? 1)) for (const L of Object.keys(LINES)) { let w = 0, m = 0;
   for (const a of ids) for (const b of ids) for (let j = 0; j < Math.max(1, n / 2); j++) { const s = seed * 5000 + i++, k = j % 2, who = k ? [null, L] : [L, null], pair = k ? [b, a] : [a, b]; const { G } = bout(pair[0], pair[1], s, who); w += G.winner === k ? 1 : G.winner < 0 ? 0.5 : 0; m++; }
   console.log(`LINE ${L}: wins ${pc(w, m)} of ${m} v the fair bot`); }
+console.log(`pairs: ${Object.entries(PR).map(([k, [w, m]]) => `${k} ${pc(w, m)} of ${m}`).join(', ')}`);
 console.log(`(${((Date.now() - t0) / 1000).toFixed(0)} s)`);

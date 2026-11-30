@@ -36,7 +36,7 @@ function submit(side, plan, bot) { if (!G || G.over) return 'no bout running'; i
   if (JSON.stringify(shapeLine(plan)) !== JSON.stringify(shapes[side])) return 'the plan does not fit your shapes'; if (!legal(G, side, plan)) return 'illegal plan';
   plans[side] = plan; if (side === 1) who[1] = bot ? 'bot' : 'claude';
   if (plans[0] && plans[1]) { const pre = G.f.map((f) => ({ ...fview(f, -1, -1), hand: [...f.hand] })), n0 = G.log.length, p = plans;
-    exchange(G, p); last = { seq: seq + 1, plans: p, shapes, log: G.log.slice(n0), pre, seat: who.includes('bot') ? 'bot' : 'claude' }; plans = [null, null]; shapes = [null, null]; botBase = null; who = ['', '']; seq++; }
+    exchange(G, p); last = { seq: seq + 1, plans: p, shapes, log: G.log.slice(n0), beatD: G.beatD || [], pre, seat: who.includes('bot') ? 'bot' : 'claude' }; plans = [null, null]; shapes = [null, null]; botBase = null; who = ['', '']; seq++; }
   arm(); return ''; }
 const send = (res, code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type' }); res.end(JSON.stringify(obj)); };
 http.createServer((req, res) => { const u = new URL(req.url, 'http://x');

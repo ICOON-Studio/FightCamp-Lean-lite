@@ -4,6 +4,9 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.584.1', date: '2026-11-30', items: [
+    'The ring picture now stands at the distance of each BEAT. Before, every picture of an exchange was drawn at the distance the exchange ENDED at (a jab thrown from Long could play its Close picture), and between exchanges the men always stood at Long. Now each punch plays at the distance of its own beat, a step ends where the step ends, and between exchanges the men stand where the fight left them.',
+  ] },
   { v: '0.583.3', date: '2026-11-30', items: [
     'The order now decides punch and guard too. GUARD, THEN PUNCH: covered for the whole beat, your punch one speed slower. PUNCH, THEN GUARD: your punch goes at full speed and the guard goes up after it - a punch of his that lands BEFORE yours is not blocked. Measured: on the usual bot every style stays 44-58%; on the stronger bot the pressure fighter is too strong (56-64%) and gets a fix next.',
   ] },

@@ -20,7 +20,8 @@ export const coversOf = (c) => c.covers || (c.zone === 'head' ? ['head:L', 'head
 // a thrown punch rests that many exchanges before it can be drawn again. Real shares (Thomson & Lamb 2016, amateur, THROWN):
 // jab 35%, lead hook 27%, cross 21%, rear hook 13%, uppercuts 7% (J27_FREQUENCIES_AND_THROW_DEFENCE.md).
 export const COOL = { rhook: 1, upper: 2, over: 2 };   /* heavy shots only: a resting cross gutted the out-fighter (Silk 29-38) and is thrown constantly in real boxing (21%) */
-export const TUNE = { kd: 0, kdWin: 3,   /* kd (S583, from the Boxing: the Game rulebook - probe): a heavy punch (speed 3) that LANDS in a beat where he also throws is a KNOCKDOWN: the round ends at once 10-8; kdWin knockdowns win the fight */
+export const TUNE = { handsBusy: 0, pivot: 0, busyWalk: 1, busyJab: 1, busyVs: 0,   /* milder forms of handsBusy: busyWalk 0 = Walk In keeps its cover while he punches; busyJab 0 = a jab is thrown from behind the guard (only his cross, hooks and heavy punches open him); busyVs 1 = only MY cross, hooks and heavy punches get through his busy side (a jab is still caught) */   /* S584 probes for the out-fighter on the stronger bot (Silk 31% v Iron, 30-39% v Ghost; 62-66% of his punches hit a guard HELD from beat 1 while the man steps in and punches). handsBusy: the hand that punches guards nothing that beat - a held guard does not cover the side of the punching hand (right hand punching = his left-hand punches get through). pivot: Circle Out on the ropes TURNS him - the two men swap places, he has the ropes behind him. jabStop 2: a jab stops a man stepping in even on his guard */
+  kd: 0, kdWin: 3,   /* kd (S583, from the Boxing: the Game rulebook - probe): a heavy punch (speed 3) that LANDS in a beat where he also throws is a KNOCKDOWN: the round ends at once 10-8; kdWin knockdowns win the fight */
   coverLate: 1,   /* ON (S583 owner: 'make sure it plays role the order in the fight') - PUNCH, THEN GUARD: the guard goes up after your punch, so a punch of his that lands before yours is not blocked (guard, then punch = covered all beat, your punch one speed slower). Shape mode, off -> on: default bot seeds 310-312 Silk 46-52 -> 44-45, Iron 45-53 -> 49-58, Ghost 47-57 -> 48-56 (in the band); stronger bot N=200 seeds 320-321 Silk 30-37 -> 39-45, Iron 55-59 -> 56-64, Ghost 58-61 -> 48-49: neither state holds 42-58 there - Iron needs a lever on the stronger bot (ops/research/s583_core2) */
   longArms: 1,   /* ON (S582, the out-fighter): with long arms + Walk In 3 + Iron cardio 4, shape mode seeds 200-202 Silk 43 / Iron 56 / Ghost 52, lines 0-11% (Silk was 29) */
   jabStop: 0, shapeShow: 'one',   /* jabStop (S582, the out-fighter in shape mode): a jab that lands on a man stepping in that beat puts him back out a tile */
@@ -82,7 +83,7 @@ function hurt(G, k, zone, d, what) { const o = G.f[k], att = G.f[1 - k]; d = Mat
   if (zone === 'body') o.st = Math.max(0, o.st - Math.ceil(d / 3));   /* body shots take his breath */
   say(G, `${att.n}: ${what} lands ${d} to the ${zone}`); if (o[zone] <= 0) { G.over = true; G.winner = 1 - k; G.how = zone === 'head' ? 'KO' : 'KO to the body'; say(G, `${att.n} wins by ${G.how}`); } }
 function step(G, k, c) { const x = G.x, F = G.f, dir = Math.sign(x[1 - k] - x[k]) || 1;
-  if (c.d === 0) { const mid = (RING - 1) / 2, sh = Math.sign(mid - x[k]); if (x[k] === 0 || x[k] === RING - 1) { x[k] += sh; x[1 - k] = Math.max(0, Math.min(RING - 1, x[1 - k] + sh)); } }
+  if (c.d === 0) { const mid = (RING - 1) / 2, sh = Math.sign(mid - x[k]); if (x[k] === 0 || x[k] === RING - 1) { if (TUNE.pivot) { [x[k], x[1 - k]] = [x[1 - k], x[k]]; G.stats.pivot = (G.stats.pivot || 0) + 1; say(G, `${F[k].n} turns him: ${F[1 - k].n} has the ropes behind him now`); } else { x[k] += sh; x[1 - k] = Math.max(0, Math.min(RING - 1, x[1 - k] + sh)); } } }
   else if (c.d < 0) { for (let s = 0; s < -c.d; s++) if (Math.abs(x[1 - k] - x[k]) > 1) x[k] += dir; }
   else { const nx = x[k] - dir; if (nx >= 0 && nx < RING) x[k] = nx; else { say(G, `${F[k].n} is on the ropes: no room to step back`); G.stats.ropes = (G.stats.ropes || 0) + 1; } }
   G.d = Math.min(4, Math.abs(x[1] - x[0])); }
@@ -102,17 +103,20 @@ export function exchange(G, plans) { if (G.over) return; const F = G.f, st = G.s
   for (const k of [0, 1]) { if (!legal(G, k, plans[k])) throw new Error(`illegal plan ${k}: ${JSON.stringify(plans[k])} hand ${F[k].hand} st ${F[k].st}`); const f = F[k]; f.st -= costOf(plans[k]); { const L2 = legsOf(f), steps = plans[k].flat().filter((id) => CARDS[id].t === 'M').length; if (L2 && steps) { f.st = Math.max(0, f.st - L2 * steps); st.legsPaid = (st.legsPaid || 0) + L2 * steps; } } f.jabAt = -9; f.held = {}; f.threw = 0; f.critTaken = 0; f.folded = 0; f.stairs = 0; }
   for (let beat = 0; beat < SLOTS && !G.over; beat++) { G.beat = beat; const S = [0, 1].map((k) => readSlot(plans[k][beat]));
     if (!S[0] && !S[1]) break;
-    for (const k of [0, 1]) { const f = F[k], s = S[k]; f.beatG = {}; f.beatLate = {}; f.punched = 0; f.read = null; f.ctrPlus = 0; f.bare = s ? s.bare : 0; f.catchPlus = 0; f.cameIn = 0;
+    const bd = { a: G.d, p: G.d, z: G.d }; if (beat === 0) G.beatD = []; G.beatD[beat] = bd;   /* S584, for the page's pictures: the distance at the start of the beat, at its punches, at its end */
+    for (const k of [0, 1]) { const f = F[k], s = S[k]; f.beatG = {}; f.beatLate = {}; f.punched = 0; f.read = null; f.ctrPlus = 0; f.bare = s ? s.bare : 0; f.catchPlus = 0; f.cameIn = 0; f.punchHand = s && s.punch && CARDS[s.punch].t === 'S' && (TUNE.busyJab || CARDS[s.punch].spd > 1) && (TUNE.busyWalk || !(s.move && CARDS[s.move].guard)) ? CARDS[s.punch].hand : 0;
       if (!s) continue; if (s.move && CARDS[s.move].guard) for (const key of coversOf({ zone: CARDS[s.move].guard })) f.beatG[key] = 1;   /* Walk In: in behind a high guard, that beat (held all exchange: Iron 75-77) */
       if (s.def) { const c = CARDS[s.def]; if (c.t === 'D') { for (const key of coversOf(c)) { if (s.alone || (s.move && !s.punch)) f.held[key] = 1; else if (TUNE.coverLate && s.cover) f.beatLate[key] = 1; else f.beatG[key] = 1; } } else { f.read = c.beats; f.readCtr = s.counter; } } }
     // CAUGHT ON THE WAY OUT (owner: "jab then step out which can be countered by step-in body hook"): he steps in with a punch the
     // beat you hit and step back - he follows you: your step back is lost and his punch lands +2
     for (const k of [0, 1]) { const a = S[k], b = S[1 - k]; if (TUNE.exitCatch && a && b && a.move && !a.moveFirst && CARDS[a.move].d > 0 && b.move && b.moveFirst && CARDS[b.move].d < 0 && b.punch) { a.move = null; F[1 - k].catchPlus = TUNE.catchPlus; st.caught = (st.caught || 0) + 1; say(G, `${F[1 - k].n} follows him out: caught on the way out`); } }
     for (const k of [0, 1]) if (S[k] && S[k].move && S[k].moveFirst) { const d0 = G.d; step(G, k, CARDS[S[k].move]); if (G.d < d0) F[k].cameIn = 1; }
+    bd.p = bd.z = G.d;
     const hits = [0, 1].filter((k) => S[k] && S[k].punch).map((k) => ({ k, id: S[k].punch, c: CARDS[S[k].punch], slow: S[k].counter ? 1 : 0, out: 0 }))
       .sort((x, y) => x.c.spd + x.slow - (y.c.spd + y.slow) || F[y.k].a.speed - F[x.k].a.speed || (G.r() < 0.5 ? -1 : 1));
     for (const h of hits) { if (G.over || G.kdNow != null) break; F[h.k].punched = 1; if (!h.out && F[h.k].folded && CARDS[h.id].t === 'S') { h.out = 1; F[h.k].folded = 0; say(G, `${F[h.k].n} is folded over: his ${h.c.n} never comes`); continue; } if (h.out) { say(G, `${F[h.k].n}: his ${h.c.n} is beaten to it`); continue; } strike(G, h, hits); }
     for (const k of [0, 1]) if (!G.over && G.kdNow == null && S[k] && S[k].move && !S[k].moveFirst) step(G, k, CARDS[S[k].move]);
+    bd.z = G.d;
     if (G.kdNow != null) break; }
   G.beat = -1;
   // the exchange ends: breath back, guard meters back, hands drawn up to 7
@@ -135,10 +139,13 @@ function strike(G, h, hits) { const F = G.f, k = h.k, f = F[k], o = F[1 - k], c 
   if (o.read) { const read = o.read, ctr = o.readCtr; o.read = null;
     if (read === c.line) { st.dodge = (st.dodge || 0) + 1; say(G, `${o.n} ${read === 'straight' ? 'slips' : 'rolls under'} the ${c.n}${ctr ? ' - and counters' : ''}`); if (ctr) { o.ctrPlus = TUNE.ctrPlus; st.ctrSet = (st.ctrSet || 0) + 1; } return; }
     st.misread = (st.misread || 0) + 1; plus = TUNE.missPlus; say(G, `${o.n} reads it wrong: moves into the ${c.n}`); }
-  const key = `${c.zone}:${c.hand}`, late = o.punched ? o.beatLate || {} : {}, guarded = (o.held[key] || o.beatG[key] || late[key]) && !o.broken;
+  const key = `${c.zone}:${c.hand}`, late = o.punched ? o.beatLate || {} : {}, busy = TUNE.handsBusy && o.punchHand && (!TUNE.busyVs || c.spd > 1) ? (o.punchHand === 'R' ? 'L' : 'R') : '',   /* his punching hand cannot catch the punches of my hand on that side */
+    cov = (z, hh) => hh !== busy && (o.held[`${z}:${hh}`] || o.beatG[`${z}:${hh}`] || late[`${z}:${hh}`]), guarded = cov(c.zone, c.hand) && !o.broken;
+  if (busy === c.hand && !o.broken && (o.held[key] || o.beatG[key] || late[key])) { st.busyOpen = (st.busyOpen || 0) + 1; say(G, `${o.n}'s ${o.punchHand === 'R' ? 'right' : 'left'} hand is punching: nothing is there for the ${c.n}`); }
   if (!plus && guarded) { o.gm -= c.chip; st.blocked = (st.blocked || 0) + 1; say(G, `${o.n}'s guard takes the ${c.n} (guard ${Math.max(0, o.gm)})`);
+    if (TUNE.jabStop >= 2 && h.id === 'jab' && o.cameIn) { const x = G.x, away = Math.sign(x[1 - k] - x[k]) || 1, nx = x[1 - k] + away; if (nx >= 0 && nx < RING) { x[1 - k] = nx; G.d = Math.min(4, Math.abs(x[1] - x[0])); o.cameIn = 0; st.jabStop = (st.jabStop || 0) + 1; say(G, `the jab on his gloves stops ${o.n} at the door: he is back out`); } }
     if (o.gm <= 0) { o.gm = 0; o.broken = 1; st.breaks = (st.breaks || 0) + 1; say(G, `GUARD BREAK: ${o.n} is wide open`); } return; }
-  const has = (z) => ['L', 'R'].some((hh) => o.held[`${z}:${hh}`] || o.beatG[`${z}:${hh}`] || late[`${z}:${hh}`]);
+  const has = (z) => ['L', 'R'].some((hh) => cov(z, hh));
   if (TUNE.stairs && c.zone === 'head' && f.stairs) { plus += TUNE.stairsPlus; f.stairs = 0; st.stairs = (st.stairs || 0) + 1; say(G, `the head follows the body: his elbow dropped`); }
   if (TUNE.openBody && c.zone === 'body' && has('head') && !has('body')) { plus += TUNE.openBody; st.openBody = (st.openBody || 0) + 1; }
   if (TUNE.walkOnto && o.cameIn) { plus += TUNE.walkOnto; st.walkOnto = (st.walkOnto || 0) + 1; say(G, `${o.n} walks onto it`); }

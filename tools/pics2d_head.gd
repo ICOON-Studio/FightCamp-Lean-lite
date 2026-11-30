@@ -21,7 +21,8 @@ extends "res://tools/pics2d_anim_more.gd"
 
 const HEAD_RUNS := {"jab_slipped": ["jab", "slip"], "cross_slipped": ["cross", "slip"], "lead_hook_rolled": ["lead_hook", "roll"],
 	"overhand_rolled": ["rear_hook", "roll"], "jab_leaned": ["jab", "pull"], "cross_leaned": ["cross", "pull"],
-	"lead_hook_leaned": ["lead_hook", "pull"], "overhand_leaned": ["rear_hook", "pull"]}
+	"lead_hook_leaned": ["lead_hook", "pull"], "overhand_leaned": ["rear_hook", "pull"],
+	"body_jab_slipped": ["body_jab", "slip"], "rear_hook_rolled": ["rear_hook", "roll"], "body_hook_rolled": ["body_hook", "roll"]}   # ROLLPIC1
 const KIND := {"slip": "weave", "roll": "weave", "pull": "pull"}
 const GAP_M := 0.12        # the task's bar: the head this far off the glove on the picture
 const ROLL_DROP_M := 0.20  # a roll: his head this far under where it was in the guard (try 4: pro_left_weave left him standing)
@@ -48,8 +49,23 @@ var lean_step := -1   # the boxer whose step in carries the slip
 ## punches (pics2d_anim.gd): the PUNCHER starts and ends on his spot at that range and steps into the punch's spot between;
 ## the man who moves his head stays on his own spot (his head moves, his feet stay). Names: plain = Long, _r2 Mid, _r1 Inside.
 ## The ranges each run happens at on head.html (ACT reach; a lean back only at Mid or Long):
-const HEAD_RANGES := {"jab_slipped": [3, 2], "cross_slipped": [2, 1], "lead_hook_rolled": [2, 1], "overhand_rolled": [2, 1],
-	"jab_leaned": [3, 2], "cross_leaned": [2], "lead_hook_leaned": [2], "overhand_leaned": [2]}
+const HEAD_RANGES := {"jab_slipped": [3, 2, 1], "cross_slipped": [2, 1], "lead_hook_rolled": [2, 1], "overhand_rolled": [2, 1],
+	"jab_leaned": [3, 2], "cross_leaned": [2], "lead_hook_leaned": [2], "overhand_leaned": [2],
+	"body_jab_slipped": [3, 2, 1], "rear_hook_rolled": [1], "body_hook_rolled": [1]}   # ROLLPIC1 S584: what core2.html plays
+## ROLLPIC1 (S584): a slip of a BODY punch leans further (the rib target sits near the Spine pivot, so 22 degrees moved it
+## only a few cm); the glove is aimed THROUGH the place the ribs were.
+var bslip_deg := [32.0, 6.0]
+## ROLLPIC1: the head moves with NO punch coming and the circle out (alone=1): <col> is the man who moves.
+##   <col>_roll[_r2|_r1]  pro_right_weave from the guard and back, both men on their range spots, feet still
+##   <col>_slip[_r2|_r1]  the slip's Spine lean eased in and out, nothing else moves
+##   <col>_circle_out[...] the side step take (st_l_m: StepPlay.TAKES "left", the game's own; clip_db's strafe_left / right
+##                        carry 0.03 m and are never played) carried across the line, both men turning to face again;
+##                        the distance along the line stays (the rules: Circle Out keeps the range)
+const ALONE_T := [0.0, 0.08, 0.16, 0.24, 0.32, 0.40, 0.50, 0.62]
+const ROLL_T := [0.0, 0.12, 0.24, 0.36, 0.46, 0.56, 0.66, 0.78, 0.90, 1.02, 1.14]
+const SLIP_OFF_M := 0.10   # the slip with no punch: his head this far off where it was, on the picture
+const FEET_STILL_M := 0.05 # a head move: no foot further than this off where it stood
+var place_was := Vector3.INF
 ## glide_a (the run's first kept picture: the glide in starts there) is pics2d_anim.gd's own since S564 - declared here too
 ## it stopped this tool from loading at all ("member already exists in parent class"); LAYERS1 S572 removed the copy.
 
@@ -72,6 +88,9 @@ func _run() -> void:
 		slip_deg[k] = float(_arg("slip_deg", "%f,%f" % slip_deg).split(",")[k])
 		slipin_deg[k] = float(_arg("slipin_deg", "%f,%f" % slipin_deg).split(",")[k])
 	RANGE_AT = int(_arg("range", "0"))
+	if _arg("alone", "0") == "1":
+		await _alone_all()
+		return
 	for who in 2:
 		var col: String = ["red", "blue"][who]
 		for key in HEAD_RUNS:
@@ -123,7 +142,10 @@ func _env(off: float) -> float:
 
 ## A bone's world point with the lean on it (the modifier's pose lasts one draw: the skeleton reads back the take's own).
 func _leant(i: int, bone: String) -> Vector3:
-	var p := Gate.world(stage, i, bone)
+	return _leant_p(i, Gate.world(stage, i, bone))
+
+
+func _leant_p(i: int, p: Vector3) -> Vector3:
 	if leans[i] == null or (leans[i] as Lean).world_rot.is_equal_approx(Quaternion.IDENTITY):
 		return p
 	var o := Gate.world(stage, i, "Spine")
@@ -134,6 +156,7 @@ func _head_run(who: int, fam: String, kind: String, name: String) -> void:
 	head_kind = "lean" if kind == "slip" and _arg("slip", "lean") == "lean" else kind
 	head_m = {}
 	head_was = Vector3.INF
+	place_was = Vector3.INF
 	var takes := _takes(who, fam)
 	if takes.is_empty():
 		print("PICS2D_ANIM no %s take on %s" % [fam, name])
@@ -141,6 +164,7 @@ func _head_run(who: int, fam: String, kind: String, name: String) -> void:
 		head_kind = ""
 		return
 	var d := 1 - who
+	var body: bool = FAMILIES[fam][1]
 	var clip: String = takes[0]
 	var row: Dictionary = stage.v2.db["rows"][clip]
 	var cs := float(row.get("contact_s", 0.3))
@@ -152,7 +176,7 @@ func _head_run(who: int, fam: String, kind: String, name: String) -> void:
 		await _home_guard(step, who)
 		stage.v2._play(who, clip, 0.0, "punch", false)
 		await _to_contact(who, clip, cs)
-		step += (stage.v2.target(d, false) + dirv * float(THROUGH_M[head_kind]) - stage.glove_front(who, hand)).dot(dirv)
+		step += (stage.v2.target(d, body) + dirv * float(THROUGH_M[head_kind]) - stage.glove_front(who, hand)).dot(dirv)
 	var b := {"clip": clip, "cs": cs, "hand": hand, "step": step, "side": Vector3.ZERO, "cover": ""}
 	await _home_guard(step, who)
 	_aim([0, 1])
@@ -252,26 +276,30 @@ func _pose_at(who: int, b: Dictionary, pl: Dictionary, give: Vector3, off: float
 	if head_kind == "":
 		return
 	var d := 1 - who
+	var body: bool = FAMILIES[str(pl["fam"])][1]
 	if head_kind == "lean":
-		_lean(d, float(slip_deg[0]) * _env(off), float(slip_deg[1]) * _env(off))
+		var deg: Array = bslip_deg if body else slip_deg
+		_lean(d, float(deg[0]) * _env(off), float(deg[1]) * _env(off))
 	if off <= float(pl["t0"]):
 		head_was = Gate.world(stage, d, "Head")
+		place_was = _place(d, body)
 		return
 	if not is_zero_approx(off):
 		return
 	if not head_was.is_finite():   # where his head was: the guard on the same spots, just before anything starts
 		await super(who, b, pl, give, float(pl["t0"]) - 0.01)
 		head_was = Gate.world(stage, d, "Head")
+		place_was = _place(d, body)
 		await super(who, b, pl, give, off)
 	var dirv := axis * (1.0 if who == 0 else -1.0)
 	var sc: float = _node(d).scale.x
 	var g: Vector3 = stage.glove_front(who, str(b["hand"]))
 	var head := _leant(d, "Head")
 	var ppm := SIZE / cam.size
-	head_m["gap_m"] = snappedf(_px(g).distance_to(_px(head)) / ppm, 0.001)
+	head_m["gap_m"] = snappedf(_px(g).distance_to(_px(_place(d, body))) / ppm, 0.001)   # ROLLPIC1: a body punch, to the ribs
 	head_m["over_m"] = snappedf(g.y - (head.y + 0.12 * sc), 0.001)
 	head_m["drop_m"] = snappedf(head_was.y - head.y, 0.001) if head_was.is_finite() else 0.0
-	head_m["passes_m"] = snappedf((g - head_was).dot(dirv), 0.001) if head_was.is_finite() else -9.0
+	head_m["passes_m"] = snappedf((g - place_was).dot(dirv), 0.001) if place_was.is_finite() else -9.0
 	var rear: String = str(stage.hand_of(d, "RightHand"))
 	head_m["ear_m"] = snappedf((_leant(d, rear) - head).dot(-dirv), 0.001)
 	var sh := Gate.world(stage, d, "RightUpperArm") - Gate.world(stage, d, "LeftUpperArm")
@@ -295,3 +323,132 @@ func _frame(name: String, who: Array = [0, 1]) -> bool:
 		var e := sin(PI * clampf(pos / float(STEP_T[-1]), 0.0, 1.0))
 		_lean(lean_step, float(slipin_deg[0]) * e, float(slipin_deg[1]) * e)
 	return await super._frame(name, who)
+
+
+## ROLLPIC1: where a punch goes on him, the lean on it - his head, or his ribs (Player2.target's body point).
+func _place(i: int, body: bool) -> Vector3:
+	if not body:
+		return _leant(i, "Head")
+	var fwd: Vector3 = _node(i).global_transform.basis.z.normalized()
+	return _leant_p(i, Gate.world(stage, i, "Chest") + (fwd * 0.11 + Vector3.DOWN * 0.14) * _node(i).scale.x)
+
+
+func _alone_all() -> void:
+	for who in 2:
+		var col: String = ["red", "blue"][who]
+		for rk in RANGE_IN:
+			for kind in ["roll", "slip", "circle_out"]:
+				var name := "%s_%s%s" % [col, kind, rk]
+				if _want(name):
+					await _alone_run(who, kind, name, float(RANGE_IN[rk]), {"": 3, "_r2": 2, "_r1": 1}[rk])
+		_lean(who, 0.0, 0.0)
+	_save()
+	_finish()
+
+
+## One run with no punch: the mover `who` stands on his range spot (moved in by `in_m`, as the holds stand), the other
+## man in his guard on his own spot. Gate (read over every picture's pass): roll drop_m, slip off_m, feet_m (feet still),
+## circle across_m / turn_deg / line_m (the distance along the line kept).
+func _alone_run(who: int, kind: String, name: String, in_m: float, rng: int) -> void:
+	var clip := ROLL_TAKE if kind == "roll" else _arg("circle_take", "st_l_m") if kind == "circle_out" else "guard"
+	if kind != "slip" and not _has(who, clip):
+		return
+	var ap: AnimationPlayer = stage.boxers[who]["ap"]
+	var len := ap.get_animation(clip).length if kind != "slip" else 0.62
+	var times: Array = ALONE_T
+	if kind == "roll":
+		times = ROLL_T.filter(func(t) -> bool: return float(t) <= len + 0.2)
+	elif kind == "circle_out":
+		times = STEP_T.filter(func(t) -> bool: return float(t) < len - 0.02) + [snappedf(len, 0.001)]
+	var path := RootPath.of(ap.get_animation(clip)) if kind == "circle_out" else PackedVector3Array()
+	var pw := who   # whose take carries the path: blue's mirrored step take keeps no root path (MirrorClip), so red's is
+	if kind == "circle_out" and path.is_empty():   # read - mirrored AND facing the other way, his side step crosses the
+		pw = 1 - who                                   # line to the same side of the ring as red's own left step
+		path = RootPath.of((stage.boxers[pw]["ap"] as AnimationPlayer).get_animation(clip))
+	var m := {"feet_m": 0.0, "drop_m": 0.0, "off_m": 0.0}
+	var st := {"head0": Vector3.INF, "feet0": {}, "from": Vector3.ZERO, "o": Vector3.ZERO}
+	var ppm := SIZE / cam.size
+	var build := func() -> Array:
+		await _home_guard(in_m, who)
+		st["from"] = _node(who).global_position
+		st["o"] = _node(1 - who).global_position
+		st["sb"] = (stage.boxers[pw]["skel"] as Skeleton3D).global_transform.basis
+		if kind == "slip":
+			return []
+		var todo: Array = [[0.0, func() -> void: stage.v2._play(who, clip, 0.0, "step" if kind == "circle_out" else "defence", false)]]
+		if kind == "roll":
+			todo.append([len - 0.04, func() -> void:
+				stage.v2._join_next = Player2.JOIN_HOME
+				stage.v2.guard(who)])
+		return todo
+	var each := func(t: float) -> void:
+		if kind == "slip":
+			var e := smoothstep(0.0, 0.16, t) * (1.0 - smoothstep(0.32, 0.56, t))
+			_lean(who, float(slip_deg[0]) * e, float(slip_deg[1]) * e)
+		if kind == "circle_out" and not path.is_empty():
+			var pos := ap.current_animation_position if str(ap.current_animation) == clip else len
+			var sb: Basis = st["sb"]   # the path's man's skeleton at home (both men turn during the run)
+			var whole := RootPath.world(sb, RootPath.at(path, 99.0) - RootPath.at(path, 0.0))
+			var now := RootPath.world(sb, RootPath.at(path, pos) - RootPath.at(path, 0.0))
+			var across := whole - axis * whole.dot(axis)
+			var frac := clampf(now.dot(whole) / maxf(whole.length_squared(), 0.0001), 0.0, 1.0)
+			_node(who).global_position = (st["from"] as Vector3) + across * frac
+			for i in 2:   # both turn to face each other again: the pair's line turned about the man who stood
+				var was_d: Vector3 = (home_t[1 - i].origin - home_t[i].origin) * Vector3(1, 0, 1)
+				var now_d: Vector3 = (_node(1 - i).global_position - _node(i).global_position) * Vector3(1, 0, 1)
+				var ang := was_d.signed_angle_to(now_d, Vector3.UP)
+				_node(i).global_transform.basis = Basis(Vector3.UP, ang) * home_t[i].basis
+			m["across_m"] = snappedf(across.length() * frac, 0.001)
+			m["turn_deg"] = snappedf(rad_to_deg(absf(((st["o"] as Vector3) - (st["from"] as Vector3)).signed_angle_to((st["o"] as Vector3) - _node(who).global_position, Vector3.UP))), 0.1)
+			m["line_m"] = snappedf((_node(who).global_position - (st["from"] as Vector3)).dot(axis), 0.003)
+		var head := _leant(who, "Head")
+		if t < 0.001:
+			st["head0"] = head
+			for f in ["LeftFoot", "RightFoot", "LeftToes", "RightToes"]:
+				(st["feet0"] as Dictionary)[f] = Gate.world(stage, who, f)
+			st["last"] = (st["feet0"] as Dictionary).duplicate()
+			m["skate_m"] = 0.0
+			st["low"] = {}
+			return
+		m["drop_m"] = snappedf(maxf(float(m["drop_m"]), (st["head0"] as Vector3).y - head.y), 0.001)
+		m["off_m"] = snappedf(maxf(float(m["off_m"]), _px(head).distance_to(_px(st["head0"])) / ppm), 0.001)
+		for f in (st["feet0"] as Dictionary):   # feet_m: the ankles (the gate); toes_m: the toes, which pivot on a bent knee
+			var p := Gate.world(stage, who, str(f))
+			var key := "feet_m" if str(f).ends_with("Foot") else "toes_m"
+			if kind != "circle_out":
+				var mv: float = ((p - (st["feet0"] as Dictionary)[f]) * Vector3(1, 0, 1)).length()
+				m[key] = snappedf(maxf(float(m.get(key, 0.0)), mv), 0.001)
+				if key == "feet_m":   # where the ankles are NOW: the gate reads it after the pass to the last picture = his end
+					st["end"] = mv if str(f) == "LeftFoot" else maxf(float(st.get("end", 0.0)), mv)
+					m["feet_end_m"] = snappedf(float(st["end"]), 0.001)
+			elif key == "toes_m":   # the circle: a STANDING toe (within 1.5 cm of its lowest) sliding over the canvas = skating
+				var lo: float = minf(float((st["low"] as Dictionary).get(f, INF)), p.y)
+				(st["low"] as Dictionary)[f] = lo
+				var was: Vector3 = (st["last"] as Dictionary)[f]
+				if p.y < lo + 0.015 and was.y < lo + 0.015:
+					m["skate_m"] = snappedf(float(m.get("skate_m", 0.0)) + ((p - was) * Vector3(1, 0, 1)).length(), 0.001)
+				(st["last"] as Dictionary)[f] = p
+	var gate := func() -> Dictionary:
+		var fails: Array = []
+		if kind == "roll" and float(m["drop_m"]) < ROLL_DROP_M:
+			fails.append("drop_m %.3f < %.2f" % [float(m["drop_m"]), ROLL_DROP_M])
+		if kind == "slip" and float(m["off_m"]) < SLIP_OFF_M:
+			fails.append("off_m %.3f < %.2f" % [float(m["off_m"]), SLIP_OFF_M])
+		# the slip: no ankle moves (the lean is from the Spine up; what moves is the guard's own sway). The roll: the weave
+		# take shifts an ankle 0.10-0.13 m in the dip (the take the page's *_rolled runs already play) - the bar is that he
+		# ENDS where he stood (the next hold picture), and the dip's number is said, not failed.
+		var fk := "feet_end_m" if kind == "roll" else "feet_m"
+		if kind != "circle_out" and float(m.get(fk, 0.0)) > FEET_STILL_M:
+			fails.append("%s %.3f > %.2f (his feet move)" % [fk, float(m.get(fk, 0.0)), FEET_STILL_M])
+		if kind == "circle_out" and absf(float(m.get("line_m", 0.0))) > 0.03:
+			fails.append("line_m %.3f (the distance along the line changed)" % float(m.get("line_m", 0.0)))
+		m["fails"] = fails
+		print("HEAD_GATE %s %s %s" % [name, JSON.stringify(m), "PASS" if fails.is_empty() else "FAIL"])
+		return {"fails": fails}
+	await _solo(name, clip, times, build, each, false, gate)
+	if kind == "slip":
+		_lean(who, 0.0, 0.0)
+	if runs.has(name):
+		(runs[name] as Dictionary)["range"] = rng
+		(runs[name] as Dictionary)["head"] = m.duplicate()
+		_save()
