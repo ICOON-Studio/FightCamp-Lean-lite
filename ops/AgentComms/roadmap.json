@@ -6,11 +6,11 @@
   "id": "S585",
   "owner": "claude",
   "updated": "2026-11-30",
-  "summary": "LATE S585 (he played core3 and steered it, v0.585.2-.7): what momentum does, the plan cost on the bar and beats, reach + speed on the punch cards, the row of what his man can throw + what he did last time, ONE step (no confirmation), the KNOCKDOWN only on a hurt man with the round going on (three end the bout), deck3.html (every card) and BEATS: 1 at a time by default (2 and 4 selectable). Measured, one step, 4 seeds a bot: 1 beat 50/50/51 and 49/48/53, a strong thinker beats a weak one 97% (4 beats 87%); 2 beats 65/35/50 NOT balanced. Note: ops/research/LUCK_SKILL_S585.md. S585: the owner approved the plan ('Yes, do the cut list'). The cut list is checked against the code (25 live rules: 14 kept, 7 cut, 3 folded, 1 changed) and built as a fight beside core2: core3 (proto/twohands/core/core3_rules.mjs, page core3.html v0.585.1) - five lines decide everything and stay in view, seven basics for everyone + style cards, no deck, momentum, hurt marks, the knockdown. 8 seeds a bot: Silk / Iron / Ghost 53 / 47 / 50 on the stronger bot and 53 / 46 / 51 on the default one, every pairing 47-59 (core2: 38 / 61 / 52, Silk v Iron 24), punches blocked 23-24% (core2 43%), a random line 0-1%. Still OUT of the plan's bars: bouts ending early on the stronger bot (45%, bar 40; 34% default) and beats with nothing happening (10-11%, bar under 10); draws 11-13%. The cuts ALONE made core2 worse (Silk 23%). A fixed line (hold the guard, throw one punch) won 41-63% until the bot got a memory of his last line (now 2%). His OK on the cut list: Q-S294-360.",
+  "summary": "S586: KDPIC2 collected - the knockdown and the get-up at every range on core3.html v0.586.1 (full size, the men stay where they stand). The owner asked whether the tabletop / deckbuilding / simulation / strategy genres need studying: yes, targeted - GENRE1 queued for John and Dola, Claude's first pass written; first finding: at 1 beat the fight is slip then cross. The resting card (TUNE.rest, OFF) trialled: cuts the slipping, sinks the pressure fighter. DOLALIVE1 built and tested with a stand-in (v0.586.2); the real bout waits for Dola's app. EARLIER: LATE S585 (he played core3 and steered it, v0.585.2-.7): what momentum does, the plan cost on the bar and beats, reach + speed on the punch cards, the row of what his man can throw + what he did last time, ONE step (no confirmation), the KNOCKDOWN only on a hurt man with the round going on (three end the bout), deck3.html (every card) and BEATS: 1 at a time by default (2 and 4 selectable). Measured, one step, 4 seeds a bot: 1 beat 50/50/51 and 49/48/53, a strong thinker beats a weak one 97% (4 beats 87%); 2 beats 65/35/50 NOT balanced. Note: ops/research/LUCK_SKILL_S585.md. S585: the owner app",
   "last_working_commit": "b92ef7c4b",
   "verified_playable": "core3.html v0.585.7: one step, Beats 1 / 2 / 4, played in Edge at 1920x945 and 1360x633 (no scroll, the board fits in every phase, 0 page errors over 20 + 8 + 6 + 10 random exchanges); a hurt fighter knocked down, got up, the round went on; core3_check.mjs 39 fixed exchanges ok; deck3.html fits both sizes. core2.html untouched (4 exchanges, 0 errors). core3.html v0.585.1: played in Edge at 1920x945 and 1360x633 (no scroll, nothing clipped, 0 errors over 160 random exchanges and 13 bouts with core2_page_random.py; a knockdown played with its KO and get-up pictures). core3_check.mjs: 36 fixed exchanges ok. core2.html v0.584.3 unchanged (12 random exchanges, 0 errors). NOT played by the owner yet.",
   "incomplete_blocked": "He has not played v0.585.6-.7. 'Play it live on Chrome with Dola' is NOT built: core3 has no match server and Dola's app is closed (no debug port 9333). On 1 beat: draws 10-14%, the counters-only line 14-19%, 72 presses of Fight! a bout. 2 beats needs the out-fighter rebalanced. His OK on the cut list (Q-S294-360) and his play of core3.html. KDPIC2 (the knockdown pictures worker) was still rendering at the wrap-up. core3 has no vs-Claude (no match server). Two bars out (early endings on the stronger bot, empty beats). John and Kalli wrote nothing in 5.5 / 6.5 hours; Dola's app was closed.",
-  "next_action": "FIRST (S586): (1) his words on v0.585.7 - is it still a guess, and 1 beat or 2? (2) DOLALIVE1: a core3 match server (the 8801 server speaks core2) + a relay that sends each beat to Dola as text and plays its answer, shown live in a Chrome window of our own (pattern: proto/twohands/tools/gpt_league_relay.py; Dola = ops/Tools/cici/cici.py, the app must be started with its debug port - ask him before `launch`, it opens a window). (3) collect KDPIC2. METHOD (S584 + S585): THE FIGHT MUST READ FROM THE CARDS ON THE TABLE - core3 is the cut list as a fight (five lines in view, seven basics, momentum, hurt marks, the knockdown; 53 / 47 / 50 and 53 / 46 / 51 over 8 seeds a bot). NO NEW RULE GOES INTO core2; a new rule in core3 must be a line of the table or printed on a card. Next: his answer to Q-S294-360 and his play of core3.html; collect KDPIC2; then the two bars still out (45% early on the stronger bot, 10-11% empty beats), the pressure fighter's heavy punches as his finishers, the check hook for the out-fighter, one result line a beat, two critics at 8. METHOD (measured): read pairings, 4+ seeds a bot AND the fixed lines beside every round (a perfect style table hid a never-thinking line winning half its bouts); a cut is measured with its replacement.",
+  "next_action": "FIRST (S587): (1) his answers - Q-S294-360, Q-S294-358, is v0.586.2 still a guess, 1 beat or 2, and his yes to start Dola's app (cici.py launch opens a window). (2) COLLECT GENRE1 (John SQ354 -> ops/research/GENRE1_JOHN.md, Dola SQ355), OUTBOX1, COREIDEAS1; Part B (what goes between fights) is the bigger hole - turn the answers into a scoped plan for him. (3) With Dola's app up: python proto/twohands/tools/dola_live_relay.py (match server 8803 in a terminal tab, page core3.html?vs=dola, 4 beats at a time = 18 messages a bout), one real bout, fix what the chat round trip shows. (4) RESTIRON1: TUNE.rest 4 or 5 TOGETHER with IRONFIN1 candidates (read node proto/twohands/core/core3_why.mjs n=20 seed=431 N=90 first), one-rep trial then 4 seeds on both bots with the fixed lines. METHOD (S584 + S585, unchanged): THE FIGHT MUST READ FROM THE CARDS ON THE TABLE - no new rule in core2; a new rule in core3 is a line of the table or printed on a card, measured as a switch first. METHOD (S586, measured): AT 1 BEAT THE FIGHT IS SLIP THEN CROSS (49% of punches slipped, the pressure fighter's own cards 0-1 a bout) - a fix for the guessing is measured with the pressure fighter's fix, never alone (six rest variants: Iron 24-33%).",
   "next_acceptance": "The owner has answered Q-S294-360 and played core3.html. KDPIC2 collected (strips read, the page plays its runs). Then every bar of CORE_SCOPE_S584 P1 in on both bots with the fixed lines under 10%, and two fresh critics at 8 / 8.",
   "awaiting_operator": "His play of core3.html v0.585.7 (Ctrl+F5): still a guess? 1 beat or 2? Dola's app open with its debug port for the live match. Q-S294-360: the cut list as a fight - keep going this way (try 127.0.0.1:8797/core3.html)? Q-S294-358: mirror the ring picture. His play of core3.html against core2.html. Suspend the old Render site.",
   "what": "LATE S585 (he played core3 and steered it, v0.585.2-.7): what momentum does, the plan cost on the bar and beats, reach + speed on the punch cards, the row of what his man can throw + what he did last time, ONE step (no confirmation), the KNOCKDOWN only on a hurt man with the round going on (three end the bout), deck3.html (every card) and BEATS: 1 at a time by default (2 and 4 selectable). Measured, one step, 4 seeds a bot: 1 beat 50/50/51 and 49/48/53, a strong thinker beats a weak one 97% (4 beats 87%); 2 beats 65/35/50 NOT balanced. Note: ops/research/LUCK_SKILL_S585.md. S585: the owner approved the plan ('Yes, do the cut list'). The cut list is checked against the code (25 live rules: 14 kept, 7 cut, 3 folded, 1 changed) and built as a fight beside core2: core3 (proto/twohands/core/core3_rules.mjs, page core3.html v0.585.1) - five lines decide everything and stay in view, seven basics for everyone + style cards, no deck, momentum, hurt marks, the knockdown. 8 seeds a bot: Silk / Iron / Ghost 53 / 47 / 50 on the stronger bot and 53 / 46 / 51 on the default one, every pairing 47-59 (core2: 38 / 61 / 52, Silk v Iron 24), punches blocked 23-24% (core2 43%), a random line 0-1%. Still OUT of the plan's bars: bouts ending early on the stronger bot (45%, bar 40; 34% default) and beats with nothing happening (10-11%, bar under 10); draws 11-13%. The cuts ALONE made core2 worse (Silk 23%). A fixed line (hold the guard, throw one punch) won 41-63% until the bot got a memory of his last line (now 2%). His OK on the cut list: Q-S294-360."
@@ -2588,6 +2588,12 @@
    "id": "S585",
    "date": "2026-11-30",
    "what": "S585: the owner approved the plan ('Yes, do the cut list'). The cut list is checked against the code (25 live rules: 14 kept, 7 cut, 3 folded, 1 changed) and built as a fight beside core2: core3 (proto/twohands/core/core3_rules.mjs, page core3.html v0.585.1) - five lines decide everything and stay in view, seven basics for everyone + style cards, no deck, momentum, hurt marks, the knockdown. 8 seeds a bot: Silk / Iron / Ghost 53 / 47 / 50 on the stronger bot and 53 / 46 / 51 on the default one, every pairing 47-59 (core2: 38 / 61 / 52, Silk v Iron 24), punches blocked 23-24% (core2 43%), a random line 0-1%. Still OUT of the plan's bars: bouts ending early on the stronger bot (45%, bar 40; 34% default) and beats with nothing happening (10-11%, bar under 10); draws 11-13%. The cuts ALONE made core2 worse (Silk 23%). A fixed line (hold the guard, throw one punch) won 41-63% until the bot got a memory of his last line (now 2%). His OK on the cut list: Q-S294-360."
+  },
+  {
+   "id": "S586",
+   "date": "2026-11-30",
+   "what": "S586: knockdown pictures collected and playing on core3.html v0.586.1 (half-size and sideways-hop defects fixed); the owner's genre question answered with a targeted study (TASK_GENRE1: duel games + run structure, John and Dola) and a first pass; the resting card trialled in six variants (stays OFF: sinks the pressure fighter); a seat in the other corner of core3 (match server 8803, cli, relay to Dola's chat, v0.586.2), tested with a stand-in.",
+   "commit": "775dd6f27"
   }
  ],
  "blocked_on_operator": [],
@@ -5506,7 +5512,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-11-30",
+  "updated": "2026-11-30 21:10 S586",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5708,26 +5714,32 @@
     "who": "John (Grok chat, seat queue)",
     "started": "2026-11-30T07:55",
     "run": "OUTBOX1"
-   },
-   {
-    "title": "The knockdown in pictures: he goes down where he stands (Mid, Close) and he gets up",
-    "who": "Opus 5.5 console worker (PC, tab KDPIC1 worker)",
-    "started": "2026-11-30T14:05",
-    "run": "KDPIC2"
    }
   ],
   "next": [
    {
     "id": "COREPLAY6",
     "who": "operator",
-    "title": "Your play: core3.html v0.585.7 - one step, 1 beat at a time, the knockdown only on a hurt man. Still a guess?",
+    "title": "Your play: core3.html v0.586.2 - the knockdown and the get-up in pictures, the men no longer shift sideways. Still a guess? 1 beat or 2?",
     "after": ""
+   },
+   {
+    "id": "GENRE1",
+    "who": "john",
+    "title": "Study: how the best duel games (BattleCON, Exceed, Yomi, Sakura Arms, HUSTLE) turn a hidden pick into a read, and what the best run games put between fights - John + Dola (SQ354, SQ355)",
+    "after": ""
+   },
+   {
+    "id": "RESTIRON1",
+    "who": "claude",
+    "title": "The resting Slip (it cut slipped punches 49% -> 28%, draws and empty beats in half) measured TOGETHER with the pressure fighter's fix - alone it sinks him (24-33%)",
+    "after": "IRONFIN1"
    },
    {
     "id": "DOLALIVE1",
     "who": "claude",
-    "title": "Play core3 live in Chrome against Dola: a match server for core3 and a relay to Dola's chat",
-    "after": "Dola's app open"
+    "title": "Live match against Dola: BUILT (core3.html?vs=dola, match server 8803, relay) and tested with a stand-in - needs Dola's app started with its debug port (your yes: it opens a window), then one real bout",
+    "after": "your yes"
    },
    {
     "id": "ONEBEAT1",
@@ -5745,12 +5757,6 @@
     "id": "FLIP1",
     "who": "operator",
     "title": "Your answer (Q-358): mirror the ring picture so your man stands on your side (try core2.html?flip=1)",
-    "after": ""
-   },
-   {
-    "id": "KDPIC2",
-    "who": "claude",
-    "title": "Collect the knockdown pictures (worker): KO at Mid and Close, the get-up - read the strips, check the page",
     "after": ""
    },
    {
@@ -6353,6 +6359,30 @@
   },
   "done_recently": [
    {
+    "id": "S586B",
+    "who": "claude",
+    "title": "S586: your genre question - the duel-game and run-structure study briefed and queued (John, Dola); first finding: at 1 beat the fight is slip then cross",
+    "after": ""
+   },
+   {
+    "id": "S586C",
+    "who": "claude",
+    "title": "S586: the resting card trialled in six variants - cuts the slipping, sinks the pressure fighter; stays OFF",
+    "after": ""
+   },
+   {
+    "id": "S586D",
+    "who": "claude",
+    "title": "S586: a seat in the other corner of core3 (match server, cli, relay to Dola's chat) - tested with a stand-in",
+    "after": ""
+   },
+   {
+    "id": "S586A",
+    "who": "claude",
+    "title": "S586: knockdown pictures collected - the fall and the get-up at every range on core3.html v0.586.1, full size; the men no longer shift sideways at Mid and Close",
+    "after": ""
+   },
+   {
     "id": "S585E",
     "who": "claude",
     "title": "core3 v0.585.2-.7: he played and steered it - one step, the knockdown on a hurt man, his options row, the cards page, 1 beat at a time",
@@ -6453,22 +6483,6 @@
     "who": "claude",
     "title": "Grid balance on the new bots: DONE S580 - every fighter 41-59 on the fixed bots",
     "after": ""
-   },
-   {
-    "id": "GRIDCAM1",
-    "title": "Grid camera turns (Q / E, 4 angles)"
-   },
-   {
-    "id": "GRIDAI1",
-    "title": "Grid: he thinks before he shows his turn"
-   },
-   {
-    "id": "GRIDBAR1",
-    "title": "Grid: Move / Defend / Attack bar + menus"
-   },
-   {
-    "id": "GRIDBOT1",
-    "title": "Grid: fair + reader bots (grid_bots.mjs)"
    }
   ],
   "scope_note": "S294: lean restart (E:\\FightCamp\\Lean\\docs\\RESTART_PLAN.md). Old roadmap items are parked until the weekly builds reach them.",
@@ -6516,7 +6530,7 @@
    "_codex_out": "Operator S227: 'codex out of the rotation when it finishes the current tasks' - OFFBAKE1B, GYMLOOK3B, ROOMS3B finish and are collected; then rooms (ROOMS3C office, ROOMS3D physio) and gym floor (GYMPLAY1) move to cloud Cursor, animation items are re-seated by Claude.",
    "_codex_replaced": "Operator S228: 'you take the tasks of codex from now on ? use more ludo for code and if possible ludo replace codex ?' -> LUDO writes the code (every round asks for complete paste-ready GDScript, part E); CLAUDE integrates on the PC (wires it in, tests, game-camera stills, Cascadeur, merges) - Ludo cannot run Godot/tests/Cascadeur. Cloud Cursor = UI builds, Arena = pure modules + tests. Codex: NO tasks."
   },
-  "session_started": "S585",
+  "session_started": "S586",
   "maps": [
    {
     "title": "The map: where we are, who works on what, every screen, the approved menus",
@@ -6557,6 +6571,22 @@
   "map": {
    "done_earlier": [
     {
+     "text": "Cut list checked + measured",
+     "who": "claude"
+    },
+    {
+     "text": "Core3 built: 53/47/50, 53/46/51",
+     "who": "claude"
+    },
+    {
+     "text": "Bot remembers: turtle 57% -> 2%",
+     "who": "claude"
+    },
+    {
+     "text": "core3.html v0.585.1 playable",
+     "who": "claude"
+    },
+    {
      "text": "No shape tiles: combine cards",
      "who": "claude"
     },
@@ -6595,39 +6625,23 @@
     {
      "text": "Two rulebooks read: 8 rule ideas",
      "who": "claude"
-    },
-    {
-     "text": "Punch-then-guard rule ON",
-     "who": "claude"
-    },
-    {
-     "text": "Scheduled review: no more repeats",
-     "who": "claude"
-    },
-    {
-     "text": "Greyed card says why",
-     "who": "claude"
-    },
-    {
-     "text": "Guard card gone, Fighters roster",
-     "who": "claude"
     }
    ],
    "done_session": [
     {
-     "text": "Cut list checked + measured",
+     "text": "Knockdown + get-up on core3",
      "who": "claude"
     },
     {
-     "text": "Core3 built: 53/47/50, 53/46/51",
+     "text": "Genre study briefed (John, Dola)",
      "who": "claude"
     },
     {
-     "text": "Bot remembers: turtle 57% -> 2%",
+     "text": "Resting card trialled: stays OFF",
      "who": "claude"
     },
     {
-     "text": "core3.html v0.585.1 playable",
+     "text": "Seat in core3 corner (stand-in)",
      "who": "claude"
     }
    ],
@@ -6642,6 +6656,10 @@
     },
     {
      "text": "John: out-boxer v pressure",
+     "who": "claude"
+    },
+    {
+     "text": "Duel-game study (John, Dola)",
      "who": "claude"
     }
    ],
@@ -6705,9 +6723,17 @@
     {
      "text": "Core3: early endings, empty beats",
      "who": "claude"
+    },
+    {
+     "text": "Live bout v Dola (your yes)",
+     "who": "claude"
+    },
+    {
+     "text": "Resting Slip + Iron fix",
+     "who": "claude"
     }
    ],
-   "session": "S585",
+   "session": "S586",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [
@@ -7340,7 +7366,7 @@
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
  "last_working_commit": "7b73796fe",
- "next_action": "METHOD (S584 + S585): THE FIGHT MUST READ FROM THE CARDS ON THE TABLE - core3 is the cut list as a fight (five lines in view, seven basics, momentum, hurt marks, the knockdown; 53 / 47 / 50 and 53 / 46 / 51 over 8 seeds a bot). NO NEW RULE GOES INTO core2; a new rule in core3 must be a line of the table or printed on a card. Next: his answer to Q-S294-360 and his play of core3.html; collect KDPIC2; then the two bars still out (45% early on the stronger bot, 10-11% empty beats), the pressure fighter's heavy punches as his finishers, the check hook for the out-fighter, one result line a beat, two critics at 8. METHOD (measured): read pairings, 4+ seeds a bot AND the fixed lines beside every round (a perfect style table hid a never-thinking line winning half its bouts); a cut is measured with its replacement.",
+ "next_action": "FIRST (S587): (1) his answers - Q-S294-360, Q-S294-358, is v0.586.2 still a guess, 1 beat or 2, and his yes to start Dola's app (cici.py launch opens a window). (2) COLLECT GENRE1 (John SQ354 -> ops/research/GENRE1_JOHN.md, Dola SQ355), OUTBOX1, COREIDEAS1; Part B (what goes between fights) is the bigger hole - turn the answers into a scoped plan for him. (3) With Dola's app up: python proto/twohands/tools/dola_live_relay.py (match server 8803 in a terminal tab, page core3.html?vs=dola, 4 beats at a time = 18 messages a bout), one real bout, fix what the chat round trip shows. (4) RESTIRON1: TUNE.rest 4 or 5 TOGETHER with IRONFIN1 candidates (read node proto/twohands/core/core3_why.mjs n=20 seed=431 N=90 first), one-rep trial then 4 seeds on both bots with the fixed lines. METHOD (S584 + S585, unchanged): THE FIGHT MUST READ FROM THE CARDS ON THE TABLE - no new rule in core2; a new rule in core3 is a line of the table or printed on a card, measured as a switch first. METHOD (S586, measured): AT 1 BEAT THE FIGHT IS SLIP THEN CROSS (49% of punches slipped, the pressure fighter's own cards 0-1 a bout) - a fix for the guessing is measured with the pressure fighter's fix, never alone (six rest variants: Iron 24-33%).",
  "next_acceptance": "grid_fair fair v fair every fighter 40-60% on 2 seeds; reading player v smartIntent 55-65%; every fixed line under 40%; the owner has played it; two fresh critics 8+ on design v3",
  "superseded_archive": [
   {

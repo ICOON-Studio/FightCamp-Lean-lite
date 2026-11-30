@@ -48,6 +48,7 @@ export const always = () => [...FEET, ...HANDS];
 export const STYLES = { out: ['stiff', 'circle', 'feint'], press: ['walkin', 'over', 'upper', 'bhook'], counter: ['roll', 'rhook', 'bhook'] };
 export const TRAIT = { out: 'Long arms: his straight punches reach one tile further', press: 'Walk In: a step behind a high guard', counter: 'Counter-puncher: his counter lands harder' };
 export const TUNE = {
+  rest: 0,
   coverLate: 1, handsBusy: 1, busyVs: 1, walkOnto: 2, missPlus: 2, ctrPlus: 4, interrupt: 1, feintStep: 1, longArms: 1, pivot: 1,
   ctrTrait: 2,                                  /* the counter-puncher's trait: his counter +N more */
   gmax: 6, regen: 3, breakBack: 4, hp: 40, st0: 14, stCardio: 2, stBack: 3, stRound: 6,
@@ -93,6 +94,8 @@ export function legal(G, k, plan) { const f = G.f[k]; if (plan.length > SLOTS ||
   for (const id of plan.flat()) { const i = h.indexOf(id); if (i >= 0) h.splice(i, 1); else if (!always().includes(id)) return false; }
   return costOf(plan, f) <= f.st && moOf(plan) <= f.mo; }
 
+/* TUNE.rest, bits: 1 the medium and heavy punches, 2 the jabs, 4 Slip and Roll, 8 the Feint (the tabletop duel games' answer to 'it is a guess': what he just played he cannot play now, and you can see it) */
+const rests = (id) => { const c = CARDS[id], b = c.t === 'S' ? (c.light ? 2 : 1) : c.t === 'R' ? 4 : c.t === 'F' ? 8 : 0; return !!(TUNE.rest & b); };
 const say = (G, t) => G.log.push({ r: G.round, x: G.ex, b: G.beat ?? -1, t });
 function gain(G, f, why) { if (f.moGot >= TUNE.moExch || f.mo >= TUNE.moMax) return; f.moGot++; f.mo++; G.stats.mo = (G.stats.mo || 0) + 1; say(G, `${f.n}: momentum +1 (${why})`); }
 function hurt(G, k, zone, d, what) { const o = G.f[k], att = G.f[1 - k]; d = Math.max(0, Math.round(d)); if (!d) return;
@@ -135,6 +138,7 @@ export function exchange(G, plans) { if (G.over) return; const F = G.f, st = G.s
   G.beat = -1; G.prev2 = G.prev; G.prev = plans.map((pl) => pl.map((sl) => [...sl]));   /* what each man just played: the bot (and a player) may expect a repeat */
   // the exchange ends: breath back, the guard back, every card back in the hand
   for (const f of F) { f.st = Math.min(f.stMax, f.st + TUNE.stBack); if (f.broken) { f.broken = 0; f.gm = TUNE.breakBack; } else f.gm = Math.min(TUNE.gmax, f.gm + TUNE.regen); f.hand = [...f.list]; }
+  if (TUNE.rest) for (const k of [0, 1]) { const f = F[k]; f.rest = plans[k].flat().filter(rests); f.hand = f.list.filter((id) => !f.rest.includes(id)); }   /* GENRE1 probe (S586, OFF): a card just played lies face up and rests one exchange */
   if (G.over) return; G.ex++;
   const kd = G.kdNow; G.kdNow = null; G.kdR ||= [0, 0]; if (kd != null) G.kdR[kd]++;
   if ((kd != null && TUNE.kdEnd) || G.ex >= EXCH) { const r = G.roundDealt, q = G.kdR, w = q[0] !== q[1] ? (q[0] > q[1] ? 0 : 1) : r[0] === r[1] ? -1 : r[0] > r[1] ? 0 : 1, kdw = w >= 0 ? q[w] - q[1 - w] : 0;   /* a knockdown takes the round, 10-8 (two: 10-7); kdEnd 0 (try-out): the round goes its full length */

@@ -4,6 +4,10 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.586.2', date: '2026-11-30', items: [
+    'core3.html: the range (Long, Mid, Close) is written in the corner of the ring picture, no longer across the legs of the two men.',
+    'core3.html?vs=dola (or ?vs=claude): the other corner can be a seat - Dola or Claude - through the new core3 match server (port 8803). The corner shows who is really there; when nobody is, the house bot plays it. It needs the match server running.',
+  ] },
   { v: '0.586.1', date: '2026-11-30', items: [
     'core3.html, the knockdown in pictures: the man goes down where he stands at Mid and Close too, and he GETS UP - on his back, over onto his knees, one knee, up, guard. The punch plays to its contact, then the fall, then the get-up. A knockdown that ends the bout has no get-up.',
     'core3.html: the knockdown pictures were drawn at half size - fixed.',

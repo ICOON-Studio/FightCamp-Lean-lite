@@ -1,3 +1,34 @@
+# S587 handover (written 2026-11-30, S586 - Fable 5.2)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S586_DIGEST.md` and
+`ops/research/GENRE1_CLAUDE_S586.md` (the study's first pass and the resting-card table).
+Servers die with the session / a reboot, each in a terminal tab: the page server `python proto/cardgame/serve.py 8797
+twohands`; the core3 match server `node proto/twohands/site/core3_match.mjs` (8803; a test copy: `... 8804`, page `&srv=8804`).
+
+## S587: DO THESE FIRST
+1. HIS ANSWERS: Q-S294-360 (keep going with core3), Q-S294-358 (mirror the ring picture), "is it still a guess, 1 beat
+   or 2" on v0.586.2, and his yes to start Dola's app (`python ops/Tools/cici/cici.py launch` opens a window on his screen).
+2. COLLECT GENRE1 - his question S586: "do you need to study the tabletops and the deckbuilding,simulation,strategy,
+   turn-based genres to invent fun and deep mechanics and game structure for our game ?". John SQ354 ->
+   ops/research/GENRE1_JOHN.md, Dola SQ355 -> GENRE1_DOLA.md (brief TASK_GENRE1.md). Replace the lines marked MEMORY in
+   GENRE1_CLAUDE_S586.md with their sourced ones. PART B (what the best games put between fights) is the bigger hole:
+   turn it into a scoped plan (`ops/research/STRUCTURE_SCOPE_S587.md`) and put it on the board for him - design only,
+   nothing built (his rule: design the whole game, build and balance only the main fight first).
+3. THE LIVE MATCH (DOLALIVE1, built, tested with a stand-in only): with Dola's app up (`cici.py status` reaches it),
+   `python proto/twohands/tools/dola_live_relay.py` and the page `core3.html?vs=dola`. Pick "4 at a time" before New bout
+   (18 messages a bout; 1 at a time is 72). The relay's log: E:/FightCamp/tmp/dolalive. Test without Dola:
+   `--seat echo --port 8804`. Claude in the corner: `node proto/twohands/tools/core3_cli.mjs help | state | wait | plan "slip+cross"`.
+4. RESTIRON1: the resting Slip (`TUNE.rest` 4, or 5) TOGETHER with the pressure fighter's fix (IRONFIN1). Alone, every
+   variant put him at 24-33% (table in GENRE1_CLAUDE_S586.md). One-rep trial pattern:
+   `node proto/twohands/core/core3_sim.mjs n=30 seed=410 reveal=0 N=90 lines=1 tune=slots:1,exch:24,moExch:1,stBack:1,regen:1,rest:4,<fix>`
+   then `sh ops/research/s585_core3/one_round.sh "<cand>"` (4 seeds a bot). Never edit rules / bots / sim while a round runs.
+5. Then the S586 list, untouched: CORE3BARS, CHECKHOOK1, CORE3PAGE2 (one result line a beat), two critics at 8.
+6. Every page edit: extract the module and `node --check` it, `python proto/twohands/tools/core2_page_random.py
+   http://127.0.0.1:8797/core3.html 30 <seed>` (it prints each knockdown's run sequence), shots at 1920x945 and 1360x633.
+
+## METHOD (S584 + S585, unchanged): THE FIGHT MUST READ FROM THE CARDS ON THE TABLE - no new rule goes into core2; a new rule in core3 is a line of the table or printed on a card, measured as a switch on both bots with the fixed lines first.
+## METHOD (S586, measured): AT 1 BEAT THE FIGHT IS SLIP THEN CROSS - 49% of punches thrown are slipped, Slip 34 and Cross 31 cards a bout, the pressure fighter's own cards 0-1 a bout. A fix for the guessing is measured TOGETHER with the pressure fighter's fix, never alone (six resting-card variants: Iron 24-33%).
+
 # S586 handover (written 2026-11-30, S585 - Fable 5.2)
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S585_DIGEST.md` and

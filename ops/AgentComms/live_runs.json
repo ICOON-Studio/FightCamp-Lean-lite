@@ -23,6 +23,16 @@
    "title": "Research: what a real out-boxer has against pressure, with numbers and fights",
    "brief": "ops/research/TASK_OUTBOX1.md",
    "note": "S585 13:50: 0 characters after 330 min (Kalli SQ351 the same, 388 min); Dola's app is closed"
+  },
+  "GENRE1": {
+   "id": "GENRE1",
+   "status": "running",
+   "seat": "john",
+   "agent": "John (Grok chat) + Dola, seat queue SQ354 / SQ355",
+   "started": "2026-11-30T20:40",
+   "eta": "next 30-min drain (Dola: when her app is open)",
+   "title": "Study: how the best duel games turn a hidden pick into a read, and what the best run games put between fights",
+   "brief": "ops/research/TASK_GENRE1.md"
   }
  },
  "codex_budget": {
