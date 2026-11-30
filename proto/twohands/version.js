@@ -4,6 +4,19 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.582.11', date: '2026-11-30', items: [
+    'Stacked pairs: a card now always goes into the next empty slot - it no longer stacks by itself. To stack two cards in one slot, click the slot first (it lights up gold), then the card. The X on a slot removes it; Clear all empties your line.',
+  ] },
+  { v: '0.582.10', date: '2026-11-30', items: [
+    'Stacked pairs: stepping in walks you onto his punch - if he lands one in the beat you step in (Step In, Walk In, Cut Off), it hits you +2. The answer to spamming Step In + punch: a jab waiting for you. Balance tighter: every style 41-58%.',
+  ] },
+  { v: '0.582.9', date: '2026-11-30', items: [
+    'Stacked pairs: every card says what it does, its numbers and its stamina cost in plain words (Step In: 1 tile closer. Costs 1 stamina.) - no more "your feet - always there". Moving always cost 1 stamina; the page did not say so.',
+  ] },
+  { v: '0.582.8', date: '2026-11-30', items: [
+    'Stacked pairs: YOUR HANDS ARE ALWAYS THERE (you asked why you only had Right Hand Up) - High Guard, Low Guard, Right Hand Up and Left Hand Up sit beside Step In / Step Back every exchange; the cards in your hand are your trained moves. Every style now 44-55%.',
+    'A "How an exchange works" box with an example, and after Go a beat-by-beat table: your slot, his slot, what happened.',
+  ] },
   { v: '0.582.7', date: '2026-11-30', items: [
     'Stacked pairs: COOLDOWNS ON - after you throw a heavy shot it rests: Right Hook 1 exchange, Uppercut and Overhand 2 (your panel lists what is resting). The jab and cross never rest (real boxers throw them all the time).',
     'Rebalanced for it: more left hooks in the pressure and counter decks (the punch mix now near real boxing: jab 38%, cross 24%, left hooks 29%), Iron power 7, Ghost speed 8 / cardio 7 / chin 6, a counter lands +4. Silk 56-59%, Iron 51-54%, Ghost about 40% (still a little low).',

@@ -15,7 +15,7 @@ button,select{background:#2a303b;color:var(--txt);border:1px solid var(--line);b
 #rng{text-align:center;color:var(--gold);font-weight:700;margin:4px 0}
 #line{display:flex;gap:8px;justify-content:center;margin:8px 0;min-height:64px}
 .slot{width:150px;min-height:60px;border:1px dashed var(--line);border-radius:9px;padding:6px;font-size:12px;text-align:center}.slot.f{border-style:solid;border-color:#4a5568;background:#232833}.slot .nm{font-weight:700;font-size:13px}.slot .sh{color:var(--gold);font-size:11px;margin-top:3px}
-#hand{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.cardrow{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:4px}.rowlab{text-align:center;color:var(--dim);font-size:11px;letter-spacing:1px;margin-top:8px;text-transform:uppercase}#how{max-width:780px;margin:6px auto;font-size:12.5px;background:#1b1f27;border:1px solid var(--line);border-radius:8px;padding:6px 12px}#how summary{cursor:pointer;color:var(--gold);font-weight:700}#how li{margin:3px 0}#beats{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:8px}#beats th{color:var(--dim);font-weight:600;text-align:left;border-bottom:1px solid var(--line);padding:4px}#beats td{padding:5px 4px;border-bottom:1px solid #262b34;vertical-align:top}#beats td.me{color:#9cc2ff}#beats td.him{color:#ffb4b2}#beats td.w{color:var(--txt)}
 .card{width:112px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:7px;cursor:pointer;font-size:12px}.card:hover{border-color:var(--gold)}.card.no{opacity:.35;cursor:not-allowed}
 .card .k{font-size:10px;font-weight:700;letter-spacing:1px}.card .n{font-weight:700;font-size:13px;margin:2px 0}.P .k{color:#ff8f8a}.D .k{color:#7ee28f}.M .k{color:#8ab4ff}.card.feet{border-color:#33507a}
 #ctl{display:flex;gap:8px;justify-content:center;margin-top:8px}#go{background:var(--gold);color:#222;font-weight:700;border:none;padding:8px 26px;font-size:15px}
@@ -28,37 +28,45 @@ button,select{background:#2a303b;color:var(--txt);border:1px solid var(--line);b
   <div class="pan" id="pme"></div>
   <div>
     <div id="ring"></div><div id="rng"></div>
+    <details id="how" open><summary>How an exchange works</summary><ol>
+      <li>You both plan a line of up to 4 slots in secret, then the two lines play out together, slot by slot (a slot = a beat).</li>
+      <li>In each beat: steps first, then the punches - the faster punch first (jab fast, cross and hooks medium, uppercut and overhand slow).</li>
+      <li>Stack two cards in one slot: a guard or a read before your punch = a COUNTER (it waits for his punch); after it = PUNCH AND COVER; a step before it = an ENTRY; after it = HIT AND MOVE.</li>
+      <li>Guards cover a side: High Guard the whole head, Low Guard the body, Right Hand Up catches his LEFT hand (jab, left hook), Left Hand Up his RIGHT hand (cross, right hook, overhand). A guard alone in a slot holds to the end of the exchange.</li>
+      <li>A bare punch (nothing stacked) leaves you open: his punches that beat land +1. Stepping in walks you onto his punch: if he lands one that beat, it hits you +2. Everything costs stamina from ONE pool for the bout.</li>
+      <li>Example: Step In &rarr; Jab, then Right Hand Up &rarr; Cross: you close in with the jab, then throw the cross while your right hand catches his left hook.</li></ol></details>
     <div id="line"></div>
-    <div id="hand"></div>
-    <div id="ctl"><button id="cut">New slot</button><button id="undo">Undo</button><button id="go">Go</button></div>
-    <div id="tip">Build your line (up to 4 slots). Click a punch, then a defence or a step to STACK it on that punch - the order you click is the order he sees.
-      Defence then punch = a counter. Punch then defence = punch and cover. Step then punch = an entry; punch then step = hit and move. A bare punch leaves you open.</div>
+    <div class="rowlab">Basic moves - every exchange</div><div id="always" class="cardrow"></div>
+    <div class="rowlab">Your hand - 7 cards, refilled after each exchange</div><div id="hand" class="cardrow"></div>
+    <div id="ctl"><button id="undo">Undo last card</button><button id="clear">Clear all</button><button id="go">Go</button></div>
+    <div id="tip">Click a card: it goes into the next empty slot. To stack two cards in one slot, click the slot first (it lights up), then the card - the card goes after the one already there. The &#x2715; removes a slot.</div>
   </div>
   <div class="pan" id="phim"></div>
 </div>
-<div style="padding:0 16px 16px"><div class="pan"><div id="log"></div></div></div>
+<div style="padding:0 16px 16px"><div class="pan"><table id="beats"></table><div id="log"></div></div></div>
 <script src="version.js"></script>
 <script type="module">
-import { newGame, exchange, CARDS, POOL, RANGE_N, RING, TUNE, EXCH, ROUNDS, SLOTS, FEET, COOL, kind, slotOk, costOf } from './core/core2_rules.mjs';
+import { newGame, exchange, CARDS, POOL, RANGE_N, RING, TUNE, EXCH, ROUNDS, SLOTS, FEET, COOL, always, kind, slotOk, costOf } from './core/core2_rules.mjs';
 import { fairPlan } from './core/core2_bots.mjs';
 const $ = (id) => document.getElementById(id), ids = Object.keys(POOL), STN = { out: 'Out-fighter', press: 'Pressure', counter: 'Counter-puncher' };
 $('ver').textContent = 'v' + (window.RS_CHANGES || [{ v: '?' }])[0].v;
 for (const s of ['pa', 'pb']) $(s).innerHTML = ids.map((id) => `<option value="${id}">${POOL[id].n} (${STN[POOL[id].style]})</option>`).join(''); $('pb').value = 'iron';
-let G, line = [], open = false, busy = false;   /* line: slots of {id, i} (i = hand index, -1 = feet); open: the last slot takes a stacked card */
+let G, line = [], target = -1, busy = false;   /* line: slots of {id, i} (i = hand index, -1 = basic move); target: the slot the next card stacks on (-1 = a new slot) */
 const HANDN = { L: 'his left hand', R: 'his right hand' };
+// S582 owner: "can you stop using silly comments and show what matters ?" - every text: what it does, the numbers, the cost
+const stam = (c) => `Costs ${c.cost} stamina.`;
 function txt(id) { const c = CARDS[id], rg = c.reach ? c.reach.map((r) => RANGE_N[r]).join(' or ') : '';
-  if (c.t === 'S') return `${c.n}${COOL[id] ? ' (rests ' + COOL[id] + ' exchange' + (COOL[id] > 1 ? 's' : '') + ' after you throw it)' : ''}: ${c.dmg} to the ${c.zone}${c.hand ? ' (' + (c.hand === 'L' ? 'left' : 'right') + ' hand)' : ''}, reaches ${rg}. ${['', 'Fast', 'Medium', 'Heavy - a faster clean shot stops it'][c.spd]}. A ${c.line === 'up' ? 'uppercut: no slip or roll beats it' : c.line}.`;
-  if (c.t === 'F') return 'Feint: no damage. A Slip or Roll he set goes off on empty air.';
-  if (c.t === 'M') return { stepin: 'Step In: one tile closer. Your feet - always there.', stepout: 'Step Back: one tile away (not at the ropes). Your feet - always there.', circle: 'Circle Out: off the ropes, back into the ring.', walkin: 'Walk In: one tile in behind a high guard (that beat).', cutoff: 'Cut Off: two tiles toward him.' }[id];
-  if (c.t === 'D') return `${c.n}: ${c.covers ? 'catches ' + HANDN[c.covers[0].split(':')[1]] + ' to the ' + c.zone : 'covers your whole ' + c.zone}. Alone in a slot: held to the end of the exchange; stacked on a punch: that beat only.${c.zone === 'head' && !c.covers ? ' Elbows up: his body shots land +' + TUNE.openBody + '.' : ''}`;
-  return `${c.n}: a read on his first punch that beat - a ${c.beats} misses you (stacked BEFORE your punch: you counter, +${TUNE.ctrPlus}); anything else lands +${TUNE.missPlus}.`; }
+  if (c.t === 'S') return `${c.n}: ${c.dmg} damage to the ${c.zone}, ${c.hand === 'L' ? 'left' : 'right'} hand. Reaches ${rg}. Speed: ${['', 'fast', 'medium', 'slow (a faster punch that lands first cancels it)'][c.spd]}.${c.line === 'up' ? ' Slip and Roll do not stop it.' : ''}${COOL[id] ? ` After use it is out for ${COOL[id]} exchange${COOL[id] > 1 ? 's' : ''}.` : ''} ${stam(c)}`;
+  if (c.t === 'F') return `Feint: no damage. If he set a Slip or Roll, it is used up on the feint. ${stam(c)}`;
+  if (c.t === 'M') return { stepin: `Step In: 1 tile closer. If he lands a punch in the same beat, it hits you +${TUNE.walkOnto}.`, stepout: 'Step Back: 1 tile away. Not possible on the ropes.', circle: 'Circle Out: on the ropes, moves you 1 tile off them; the distance stays.', walkin: `Walk In: 1 tile closer, with a High Guard for that beat. If he lands a punch in the same beat, it hits you +${TUNE.walkOnto}.`, cutoff: `Cut Off: 2 tiles closer. If he lands a punch in the same beat, it hits you +${TUNE.walkOnto}.` }[id] + ' ' + stam(c);
+  if (c.t === 'D') return `${c.n}: blocks ${c.covers ? { 'head:L': 'his left-hand punches to the head (jab, left hook)', 'head:R': 'his right-hand punches to the head (cross, right hook, overhand, uppercut)', 'body:L': 'his left-hand punches to the body' }[c.covers[0]] : 'all his punches to the ' + c.zone}. Alone in a slot: until the exchange ends. With a punch in the slot: that beat only.${c.zone === 'head' && !c.covers ? ` His body punches land +${TUNE.openBody} while it is up.` : ''} ${stam(c)}`;
+  return `${c.n}: his first ${c.beats === 'straight' ? 'straight punch (jab, cross)' : 'hook'} that beat misses you. Put it before your punch in the slot: your punch lands +${TUNE.ctrPlus}. Any other punch lands +${TUNE.missPlus} on you. ${stam(c)}`; }
 const used = () => line.flat().map((x) => x.i).filter((i) => i >= 0), cost = () => costOf(line.map((s) => s.map((x) => x.id)));
 function canAdd(id, i) { if (busy || G.over) return 'not now'; if (i >= 0 && used().includes(i)) return 'already in your line';
   if (cost() + CARDS[id].cost > G.f[0].st) return `needs ${CARDS[id].cost} stamina, ${G.f[0].st - cost()} left`;
-  const last = line[line.length - 1]; if (open && last && last.length === 1 && slotOk([last[0].id, id])) return '';
+  if (target >= 0) return slotOk([line[target][0].id, id]) ? '' : `cannot stack on ${CARDS[line[target][0].id].n}`;
   if (line.length >= SLOTS) return 'your line is full (4 slots)'; return ''; }
-function add(id, i) { if (canAdd(id, i)) return; const last = line[line.length - 1];
-  if (open && last && last.length === 1 && slotOk([last[0].id, id])) { last.push({ id, i }); open = false; } else { line.push([{ id, i }]); open = true; } draw(); }
+function add(id, i) { if (canAdd(id, i)) return; if (target >= 0) { line[target].push({ id, i }); target = -1; } else line.push([{ id, i }]); draw(); }
 const shape = (s) => { const k = s.map((x) => kind(x.id)).join(''); return { P: 'bare punch - open', PD: 'punch and cover', DP: 'counter', MP: 'entry', PM: 'hit and move', D: 'held all exchange', M: 'a step', MD: 'step + guard', DM: 'guard + step' }[k] || ''; };
 function panel(k) { const f = G.f[k], c = k ? 'var(--red)' : 'var(--blue)', bar = (v, m, col) => `<div class="bar"><i style="width:${(100 * v) / m}%;background:${col}"></i></div>`;
   return `<h2 style="color:${c}">${k ? 'Him' : 'You'} - ${f.n}</h2><div class="st">${STN[f.style]} - power ${f.a.power}, speed ${f.a.speed}, chin ${f.a.chin}</div>
@@ -71,20 +79,28 @@ function draw() { $('pme').innerHTML = panel(0); $('phim').innerHTML = panel(1);
   $('rd').textContent = G.over ? '' : `Round ${G.round} of ${ROUNDS} - exchange ${G.ex + 1} of ${EXCH}`; $('sc').textContent = `Judges ${G.score[0]}-${G.score[1]}`;
   $('ring').innerHTML = Array.from({ length: RING }, (_, x) => `<div class="${x === 0 || x === RING - 1 ? 'rope' : ''}">${G.x[0] === x ? '<b style="background:var(--blue)"></b>' : G.x[1] === x ? '<b style="background:var(--red)"></b>' : ''}</div>`).join('');
   $('rng').textContent = `${RANGE_N[G.d]} (${G.d} tile${G.d > 1 ? 's' : ''})` + (G.over ? ` - ${G.winner < 0 ? 'A draw' : G.f[G.winner].n + ' wins'} (${G.how})` : '');
-  $('line').innerHTML = Array.from({ length: SLOTS }, (_, n) => { const s = line[n]; return s ? `<div class="slot f"><div class="st">${n + 1}</div><div class="nm">${s.map((x) => CARDS[x.id].n).join(' &rarr; ')}</div><div class="sh">${shape(s)}</div></div>` : `<div class="slot"><div class="st">${n + 1}</div></div>`; }).join('') + `<div class="slot f" style="width:90px"><div class="st">stamina</div><div class="nm">${cost()} of ${G.f[0].st}</div></div>`;
-  const H = G.f[0].hand, cards = [...H.map((id, i) => ({ id, i })), ...FEET.map((id) => ({ id, i: -1 }))];
-  $('hand').innerHTML = cards.map(({ id, i }, n) => { const c = CARDS[id], k = kind(id), w = canAdd(id, i); return `<div class="card ${k}${w ? ' no' : ''}${i < 0 ? ' feet' : ''}" data-n="${n}"><div class="k">${{ P: c.t === 'F' ? 'FEINT' : 'PUNCH', D: c.t === 'R' ? 'READ' : 'GUARD', M: i < 0 ? 'YOUR FEET' : 'MOVE' }[k]}</div><div class="n">${c.n}</div>${'●'.repeat(c.cost) || 'free'}${c.dmg ? ' - ' + c.dmg + ' dmg' : ''}${w && w !== 'not now' ? `<div class="brk" style="font-weight:400">${w}</div>` : ''}</div>`; }).join('');
-  for (const el of $('hand').querySelectorAll('.card')) { const { id, i } = cards[+el.dataset.n]; el.onclick = () => add(id, i); el.onmouseenter = () => { $('tip').textContent = txt(id); }; }
-  $('go').disabled = busy || G.over; $('undo').disabled = busy || !line.length; $('cut').disabled = busy || !open; }
+  $('line').innerHTML = Array.from({ length: SLOTS }, (_, n) => { const s = line[n]; return s ? `<div class="slot f" data-s="${n}" title="${s.length === 1 ? 'Click to stack a second card on this slot' : 'Full: 2 cards'}" style="cursor:pointer;${target === n ? 'border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)' : ''}"><div class="st">${n + 1} <span class="rm" data-rm="${n}" title="Remove this slot" style="color:#ff7a7a;cursor:pointer">&#x2715;</span></div><div class="nm">${s.map((x) => CARDS[x.id].n).join(' &rarr; ')}</div><div class="sh">${target === n ? 'click a card to stack it here' : shape(s)}</div></div>` : `<div class="slot"><div class="st">${n + 1}</div></div>`; }).join('') + `<div class="slot f" style="width:90px"><div class="st">stamina</div><div class="nm">${cost()} of ${G.f[0].st}</div></div>`;
+  const H = G.f[0].hand, cards = [...H.map((id, i) => ({ id, i })), ...always().map((id) => ({ id, i: -1 }))];
+  const html = cards.map(({ id, i }, n) => { const c = CARDS[id], k = kind(id), w = canAdd(id, i); return `<div class="card ${k}${w ? ' no' : ''}${i < 0 ? ' feet' : ''}" data-n="${n}"><div class="k">${{ P: c.t === 'F' ? 'FEINT' : 'PUNCH', D: c.t === 'R' ? 'READ' : 'GUARD', M: 'MOVE' }[k]}</div><div class="n">${c.n}</div>${c.cost} stamina${c.dmg ? ' - ' + c.dmg + ' damage' : ''}${w && w !== 'not now' ? `<div class="brk" style="font-weight:400">${w}</div>` : ''}</div>`; });
+  $('hand').innerHTML = html.filter((_, n) => cards[n].i >= 0).join('') || '<span class="st">no cards left</span>'; $('always').innerHTML = html.filter((_, n) => cards[n].i < 0).join('');
+  for (const el of document.querySelectorAll('.cardrow .card')) { const { id, i } = cards[+el.dataset.n]; el.onclick = () => add(id, i); el.onmouseenter = () => { $('tip').textContent = txt(id); }; }
+  for (const el of $('line').querySelectorAll('.slot[data-s]')) el.onclick = (e) => { if (busy) return; const n = +el.dataset.s;
+    if (e.target.dataset.rm) { line.splice(n, 1); target = -1; } else target = target === n || line[n].length > 1 ? -1 : n; draw(); };
+  $('go').disabled = busy || G.over; $('undo').disabled = busy || !line.length; $('clear').disabled = busy || !line.length; }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 function say(t, cls = '') { const d = document.createElement('div'); d.textContent = t; d.className = cls; $('log').appendChild(d); $('log').scrollTop = $('log').scrollHeight; }
 const nice = (pl) => pl.map((s) => s.map((id) => CARDS[id].n).join(' > ')).join(' | ') || 'nothing (rests)';
-async function go() { if (busy || G.over) return; busy = true; const mine = line.map((s) => s.map((x) => x.id)), his = fairPlan(G, 1); line = []; open = false; draw();
+async function go() { if (busy || G.over) return; busy = true; const mine = line.map((s) => s.map((x) => x.id)), his = fairPlan(G, 1); line = []; target = -1; draw();
   say(`Round ${G.round}, exchange ${G.ex + 1}`, 'b'); say(`You: ${nice(mine)}`, 'me'); say(`Him: ${nice(his)}`, 'him'); const n0 = G.log.length;
-  exchange(G, [mine, his]); for (const l of G.log.slice(n0)) { await wait(450); say(l.t, l.t.startsWith(G.f[0].n) ? 'me' : l.t.startsWith(G.f[1].n) ? 'him' : ''); }
+  exchange(G, [mine, his]); const L = G.log.slice(n0), slotTxt = (pl, b) => (pl[b] ? pl[b].map((id) => CARDS[id].n).join(' &rarr; ') : '<span class="st">-</span>');
+  $('beats').innerHTML = `<tr><th>Beat</th><th>You</th><th>Him</th><th>What happened</th></tr>`;
+  for (let b = 0; b < Math.max(mine.length, his.length); b++) { await wait(500); const what = L.filter((l) => l.b === b).map((l) => l.t).join('<br>') || '<span class="st">nothing lands</span>';
+    $('beats').insertAdjacentHTML('beforeend', `<tr><td>${b + 1}</td><td class="me">${slotTxt(mine, b)}</td><td class="him">${slotTxt(his, b)}</td><td class="w">${what}</td></tr>`); }
+  const after = L.filter((l) => l.b < 0).map((l) => l.t); if (after.length) $('beats').insertAdjacentHTML('beforeend', `<tr><td></td><td colspan="3" class="w">${after.join('<br>')}</td></tr>`);
+  for (const l of L) say(l.t, l.t.startsWith(G.f[0].n) ? 'me' : l.t.startsWith(G.f[1].n) ? 'him' : '');
   busy = false; draw(); }
-function start() { G = newGame($('pa').value, $('pb').value, (Date.now() & 0xffffff) + 1); line = []; open = false; $('log').innerHTML = ''; say(`${G.f[0].n} v ${G.f[1].n}: ${ROUNDS} rounds of ${EXCH} exchanges. You start at Long.`, 'b'); draw(); }
-$('go').onclick = go; $('undo').onclick = () => { const s = line[line.length - 1]; if (!s) return; s.pop(); if (!s.length) { line.pop(); open = !!line.length && line[line.length - 1].length === 1; } else open = true; draw(); };
-$('cut').onclick = () => { open = false; draw(); }; $('newb').onclick = start; start();
+function start() { G = newGame($('pa').value, $('pb').value, (Date.now() & 0xffffff) + 1); line = []; target = -1; $('log').innerHTML = ''; say(`${G.f[0].n} v ${G.f[1].n}: ${ROUNDS} rounds of ${EXCH} exchanges. You start at Long.`, 'b'); draw(); }
+$('go').onclick = go; $('undo').onclick = () => { const s = line[line.length - 1]; if (!s) return; s.pop(); if (!s.length) line.pop(); target = -1; draw(); };
+$('clear').onclick = () => { line = []; target = -1; draw(); }; $('newb').onclick = start; start();
 window.core2State = () => ({ hand: G.f[0].hand, line, st: G.f[0].st, d: G.d, x: G.x, over: G.over, score: G.score });
 </script></body></html>
