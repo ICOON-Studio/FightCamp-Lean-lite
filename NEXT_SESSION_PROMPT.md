@@ -17,6 +17,11 @@ still S583's copy and speaks core2 only.
   HE ANSWERED "Yes, build both" -> v0.585.4 BUILT: the row `<HIS NAME> CAN THROW` above his beats (from here / after 1 step in / after 2 /
   not this exchange / and he has; `oppRow()` in core3.html) and `last time: ...` inside each of his hidden beats (`lastOf()`, from G.prev). No rule
   changed. ASK HIM how it plays now: is it still a guess? Plan B (all four kinds + IRONFIN1) waits for that answer.
+  THEN (v0.585.5-.7, all his words in LUCK_SKILL_S585.md, bottom section): reach + speed on the punch cards; ONE step (the second step behind
+  ?step2=1); the KNOCKDOWN only on a hurt man, the round goes on, three end the bout (TUNE kdHurt 1, kdEnd 0, kdWin 3); deck3.html + Cards button;
+  BEATS choice top left, default 1 at a time (rules `BEATS`, TUNE.slots / exch). 1 beat: 50/50/51 and 49/48/53, thinker's edge 97%. 2 beats is NOT
+  balanced (out-fighter 65). core3_check = 39. The S585 digest and CUTLIST page describe the OLD knockdown (two, round ends): read the note instead.
+  OPEN: he asked "can you play it live on chrome with dola ?" - see the last message of S585 for what was done.
   Tools: `core3_skill.mjs`, `s585_core3/skill_round.sh`, `skill_table.py`. `fairPlan` has two measuring-only options (opt.know, opt.first).
 
 ## S586: DO THESE FIRST

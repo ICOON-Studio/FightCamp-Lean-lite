@@ -13,7 +13,7 @@ const n = +(arg.n || 20), seed = +(arg.seed || 420), ids = arg.ids ? arg.ids.spl
 const add = (o, k, v = 1) => { o[k] = (o[k] || 0) + v; };
 
 function bout(a, b, s, T) { const G = newGame(a, b, s), r = rngOf(s * 7 + 3); let h = 0;
-  while (!G.over && h++ < 40) { let plans = [0, 1].map((k) => fairPlan(G, k, r));
+  while (!G.over && h++ < 120) { let plans = [0, 1].map((k) => fairPlan(G, k, r));
     const sh = plans.map(shapeLine), seen = (k) => { const o = sh[1 - k]; if (show === 'none') return o.map(() => null); if (show === 'one') { const i = Math.floor(r() * o.length); return o.map((x, j) => (j === i ? x : null)); } return o; };
     plans = [0, 1].map((k) => fairPlan(G, k, r, { mine: sh[k], his: seen(k), base: plans[k] }));
     for (const k of [0, 1]) { const t = T[G.f[k].id]; add(t, 'ex'); add(t, 'slots', plans[k].length); for (const sl of plans[k]) { add(t.shape, shapeLine([sl])[0]); for (const id of sl) add(t.card, id); } }

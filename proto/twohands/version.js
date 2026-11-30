@@ -4,6 +4,15 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.585.7', date: '2026-11-30', items: [
+    'core3.html: BEATS - top left you choose how many beats you plan before you see what happened: 1 at a time (the new default), 2, or 4 (the old way). A round is 24 beats either way. Measured: with 1 beat the three styles are level (50 / 50 / 51) and a strong thinker beats a weak one 97% of the time (87% with 4 beats). With 2 beats the out-fighter is too strong today (65%).',
+    'core3.html: the fighter and Beats choices moved to the top left, so the round and the score are no longer covered.',
+  ] },
+  { v: '0.585.6', date: '2026-11-30', items: [
+    'core3.html: ONE step. Build your beats and press Fight! - the second step (see one of his beats, swap cards) is gone. The old two-step flow is still there with ?step2=1 at the end of the address.',
+    'core3.html, the knockdown: only a HURT man goes down - his head bar is under the white mark, or the punch puts it there. A fresh man who is countered just takes the punch. After a knockdown he beats the count, the exchange stops and the ROUND GOES ON; it is scored 10-8 at its end. Three knockdowns end the bout (it was two, and one knockdown used to end the round at once).',
+    'NEW PAGE deck3.html - every card on one screen: what it does, where it reaches from, its speed and its costs. The Cards button on core3.html opens it over the fight.',
+  ] },
   { v: '0.585.5', date: '2026-11-30', items: [
     'core3.html: every punch card now shows its reach and its speed. Three small tags - Close, Mid, Long - are lit where the punch reaches from, and the one in gold is where you stand now; under them Speed Fast, Medium or Slow (the faster punch lands first).',
   ] },

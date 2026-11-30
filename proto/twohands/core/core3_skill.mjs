@@ -17,7 +17,7 @@ const A = cfgOf(arg.a), B = cfgOf(arg.b), n = +(arg.n || 4), seed = +(arg.seed |
 const set = (c) => { BOT.N = c.N; BOT.level = c.level; BOT.memory = c.memory; };
 
 function bout(a, b, s, cfg) { const G = newGame(a, b, s), r = rngOf(s * 7 + 3); let h = 0;
-  while (!G.over && h++ < 40) { const p1 = [0, 1].map((k) => { set(cfg[k]); return fairPlan(G, k, r); }), sh = p1.map(shapeLine), p2 = [null, null];
+  while (!G.over && h++ < 120) { const p1 = [0, 1].map((k) => { set(cfg[k]); return fairPlan(G, k, r); }), sh = p1.map(shapeLine), p2 = [null, null];
     const seen = (k) => { const o = sh[1 - k], show = cfg[k].show; if (show === 'all') return o; if (show === 'one') { const i = Math.floor(r() * o.length); return o.map((x, j) => (j === i ? x : null)); } return o.map(() => null); };
     const order = [0, 1].sort((x, y) => (cfg[x].show === 'cards' || cfg[x].show === 'first' ? 1 : 0) - (cfg[y].show === 'cards' || cfg[y].show === 'first' ? 1 : 0));   /* the man who sees cards answers the other man's FINAL line */
     for (const k of order) { set(cfg[k]); const show = cfg[k].show, o = p2[1 - k] || p1[1 - k];

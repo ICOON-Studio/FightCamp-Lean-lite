@@ -24,17 +24,18 @@ with sync_playwright() as p:
     for ex in range(NEX):
         if state()['over']:
             bouts += 1; pg.click('#again'); pg.wait_for_timeout(500)
-        for bi in range(rnd.randint(1, 4)):
+        for bi in range(rnd.randint(1, pg.locator('#myLane .slot').count())):   # core3 may have 1, 2 or 4 beats
             n0 = len(state()['line'])
             for types in rnd.choice(KINDS): put(types, n0)
         if not state()['line'] or pg.is_disabled('#go'): print(f'EX {ex}: nothing could be placed (stamina {state()["st"]}) - placing a guard'); put(['GUARD'], 0)
         if pg.is_disabled('#go'): print(f'EX {ex}: Lock in is off, line {state()["line"]}: STUCK'); break
-        pg.click('#go')
+        two = state()['phase'] == 'shape'   # core3 since v0.585.6 has ONE step (no Lock in): build, Fight!
+        if two: pg.click('#go')
         try: pg.wait_for_function("window.core2State().phase === 'plan'", timeout=30000)
         except Exception: print(f'EX {ex}: STUCK after Lock in', state()); break
         st = state(); line0 = st['line']
         if pg.is_disabled('#go'): print(f'EX {ex}: Fight! off right after Lock in - shapes {st["myShapes"]} line {line0} hint {pg.inner_text("#hint")!r}'); break
-        if rnd.random() < 0.5:   # step 2: take one card back, see the reason, put a fitting card there
+        if two and rnd.random() < 0.5:   # step 2: take one card back, see the reason, put a fitting card there
             n = rnd.randrange(len(line0)); pg.click(f'#myLane .slot >> nth={n} >> [data-take="0"]'); pg.wait_for_timeout(80); swaps += 1
             hint = pg.inner_text('#hint')
             if not pg.is_disabled('#go') and len(line0[n]) == 1: print(f'EX {ex}: Fight! still on with beat {n + 1} emptied')

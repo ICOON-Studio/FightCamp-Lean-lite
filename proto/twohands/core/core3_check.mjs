@@ -23,7 +23,10 @@ G = run(at('silk', 'iron', 2), [['cross', 'high']], [['jab']]); ok('1g punch the
 G = run(at('silk', 'iron', 2, { 1: { mo: 2 } }), [['jab']], [['over']]); ok('2 the Jab lands first and stops the Overhand', has(G, /Silk: Jab lands 3/) && has(G, /Iron: his Overhand is beaten to it/), G);
 // row 3: reads
 G = run(at('silk', 'iron', 2), [['cross']], [['slip', 'cross']]);
-ok('3a Slip beats the Cross, the counter lands +4 and is a knockdown', has(G, /Iron slips the Cross - and counters/) && has(G, /Iron: Cross lands 9/) && has(G, /KNOCKDOWN: Iron's counter/) && G.round === 2 && G.score[1] === 10 && G.score[0] === 8, G);
+ok('3a Slip beats the Cross, the counter lands +4; a FRESH man is not knocked down', has(G, /Iron slips the Cross - and counters/) && has(G, /Iron: Cross lands 9/) && !has(G, /KNOCKDOWN/) && G.round === 1, G);
+G = run(at('silk', 'iron', 2, { 0: { head: 44 } }), [['cross'], ['jab']], [['slip', 'cross']]);
+ok('3a2 the same counter on a man it leaves HURT is a knockdown: the exchange stops, the round goes on', has(G, /KNOCKDOWN: Iron's counter and Silk was hurt - Silk beats the count/) && !has(G, /Silk: Jab/) && G.round === 1 && G.ex === 1 && G.kds[1] === 1 && !G.over, G);
+G = at('silk', 'iron', 2, { 0: { head: 44 } }); G.ex = 5; run(G, [['cross']], [['slip', 'cross']]); ok('3a3 a knockdown takes the round 10-8 at its end', has(G, /Round 1 to Iron, 10-8 \(the knockdown\)/) && G.round === 2 && G.score[1] === 10 && G.score[0] === 8, G);
 G = run(at('silk', 'iron', 2), [['cross']], [['slip', 'jab']]); ok('3b a jab counter lands +4 but is no knockdown', has(G, /Iron: Jab lands 7/) && !has(G, /KNOCKDOWN/), G);
 G = run(at('silk', 'iron', 1), [['hook']], [['slip']]); ok('3c a Slip set for a hook: it lands +2', has(G, /Iron reads it wrong/) && has(G, /Silk: Left Hook lands 9/), G);
 G = run(at('ghost', 'iron', 2), [['slip', 'cross']], [['cross']]); ok('3d the counter-puncher: his counter +2 more (11)', has(G, /Ghost: Cross lands 11/), G);
@@ -53,9 +56,10 @@ G = at('silk', 'iron', 1); G.x = [0, 1]; run(G, [['circle']], [['high']]); ok('S
 G = run(at('silk', 'iron', 3), [['cross']], [['high']]); ok('S3 long arms: his Cross reaches at Long', has(G, /guard takes the Cross/), G);
 G = run(at('ghost', 'iron', 3), [['cross']], [['high']]); ok('S4 ...another man\'s falls short', has(G, /Ghost: Cross falls short/), G);
 // the pressure fighter: Walk In, and the heavy punch on a punching man
-G = run(at('silk', 'iron', 3, { 1: { mo: 2 } }), [['cross']], [['walkin', 'over']]);
-ok('K1 Walk In takes his cross on the guard, the Overhand lands on a punching man: knockdown', has(G, /Iron's guard takes the Cross/) && has(G, /KNOCKDOWN: Silk walked onto the Overhand/) && G.score[1] === 10 && G.score[0] === 8, G);
-G = at('silk', 'iron', 2); G.kds[1] = 1; run(G, [['cross']], [['slip', 'cross']]); ok('K2 two knockdowns win the bout', G.over && G.winner === 1 && G.how === '2 knockdowns', G);
+G = run(at('silk', 'iron', 3, { 0: { head: 46 }, 1: { mo: 2 } }), [['cross']], [['walkin', 'over']]);
+ok('K1 Walk In takes his cross on the guard, the Overhand lands on a punching man it leaves hurt: knockdown', has(G, /Iron's guard takes the Cross/) && has(G, /KNOCKDOWN: Silk walked onto the Overhand and Silk was hurt/) && G.kds[1] === 1, G);
+G = run(at('silk', 'iron', 3, { 1: { mo: 2 } }), [['cross']], [['walkin', 'over']]); ok('K1b ...on a fresh man it only lands', has(G, /Iron: Overhand lands 8/) && !has(G, /KNOCKDOWN/), G);
+G = at('silk', 'iron', 2, { 0: { head: 44 } }); G.kds[1] = 2; run(G, [['cross']], [['slip', 'cross']]); ok('K2 three knockdowns win the bout', G.over && G.winner === 1 && G.how === '3 knockdowns', G);
 // what was CUT stays cut
 G = run(at('silk', 'iron', 2), [['cross']], [['stepout']]); ok('C1 a punch thrown alone carries no penalty and no bonus', has(G, /Silk: Cross lands 5/), G);
 G = at('silk', 'iron', 2); G.f[1].gm = 1; run(G, [['jab'], ['cross']], [['high']]); ok('C2 a broken guard: the next punch lands plain (no x1.5)', has(G, /GUARD BREAK/) && has(G, /Silk: Cross lands 5/), G);

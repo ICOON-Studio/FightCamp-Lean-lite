@@ -9,7 +9,7 @@ if (arg.N) BOT.N = +arg.N;
 const L = arg.line || 'turtle', n = +(arg.n || 10), seed = +(arg.seed || 7), ids = Object.keys(POOL), T = { bot: {}, line: {} }, add = (o, k, v = 1) => { o[k] = (o[k] || 0) + v; };
 let w = 0, m = 0, i = 0; const how = {}, per = {};
 for (const a of ids) for (const b of ids) for (let j = 0; j < n; j++) { const s = seed * 5000 + i++, k = j % 2, G = newGame(k ? b : a, k ? a : b, s), r = rngOf(s * 7 + 3), nm = [G.f[0].n, G.f[1].n]; let h = 0;
-  while (!G.over && h++ < 40) { const plans = [0, 1].map((q) => (q === k ? LINES[L](G, q) : fairPlan(G, q, r))); const sh = plans.map(shapeLine), one = (o) => { const x = Math.floor(r() * o.length); return o.map((v, y) => (y === x ? v : null)); };
+  while (!G.over && h++ < 120) { const plans = [0, 1].map((q) => (q === k ? LINES[L](G, q) : fairPlan(G, q, r))); const sh = plans.map(shapeLine), one = (o) => { const x = Math.floor(r() * o.length); return o.map((v, y) => (y === x ? v : null)); };
     plans[1 - k] = fairPlan(G, 1 - k, r, { mine: sh[1 - k], his: one(sh[k]), base: plans[1 - k] }); for (const id of plans[1 - k].flat()) add(T.bot, 'card_' + id); exchange(G, plans); }
   const res = G.winner === k ? 1 : G.winner < 0 ? 0.5 : 0; w += res; m++; add(how, `${G.winner === k ? 'LINE' : G.winner < 0 ? 'draw' : 'bot'} ${G.how}`); const lf = G.f[k].id; per[lf] ||= [0, 0]; per[lf][0] += res; per[lf][1]++;
   for (const l of G.log) { let x; const who = (name) => (name === nm[k] ? T.line : T.bot);

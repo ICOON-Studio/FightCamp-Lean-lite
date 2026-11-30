@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Puncher's Chance - the cards (core3)</title>
+<!-- S585 (owner: "i want you to show me the deck"): every card of the core3 try-out on one screen, read live from
+     core/core3_rules.mjs - the numbers here are the numbers the fight uses. One stage laid out for 1920 x 900, scaled. -->
+<style>
+:root{--bg:#0f1116;--line:#2b313c;--txt:#eef0f4;--dim:#9aa3b2;--blue:#4c8dff;--red:#ff5a5f;--gold:#ffc23d;--green:#3fd27a;--body:#ff9a3c;--P:#e5484d;--D:#2fb36b;--R:#2bb5c4;--M:#4c8dff;--F:#e0a72e}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:#0f1116;color:var(--txt);font:18px/1.3 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;flex-direction:column;gap:10px;padding:14px 26px 12px;background:radial-gradient(ellipse at 50% 30%,#1d2230 0%,#0f1116 70%)}
+h1{margin:0;font-size:26px;color:var(--gold);letter-spacing:.5px}h1 small{font-size:16px;color:var(--dim);font-weight:600;margin-left:14px}
+.key{display:flex;gap:18px;font-size:15px;color:var(--dim);align-items:center;flex-wrap:nowrap;white-space:nowrap}.key b{color:var(--txt)}
+.key .gem,.key .mo{display:inline-flex;vertical-align:-5px;margin-right:5px}
+.band{display:flex;gap:22px;align-items:stretch;flex:1;min-height:0}
+.grp{display:flex;flex-direction:column;gap:6px;padding:8px 10px 10px;border-radius:14px;background:rgba(255,255,255,.03);min-width:0}
+.grp h2{margin:0;font-size:19px;letter-spacing:.5px}.grp .tr{font-size:15px;color:var(--dim);margin-top:-3px;white-space:nowrap}
+.cards{display:flex;gap:9px;flex:1;min-height:0}
+.card{width:176px;flex:0 1 176px;min-width:0;border-radius:14px;background:linear-gradient(180deg,#262c39,#1c2029);border:3px solid #3a4150;padding:9px 11px;display:flex;flex-direction:column;position:relative}
+.card .ty{font-size:13px;font-weight:800;letter-spacing:1.5px}.card .nm{font-size:22px;font-weight:800;line-height:1.1;margin:3px 34px 6px 0}
+.card .tx{font-size:14.5px;line-height:1.28;color:#d5dae4;margin-bottom:auto}.card .tx b{color:var(--gold)}
+.card .rg{display:flex;gap:3px;margin:6px 0 3px}.card .rg span{font-size:12px;font-weight:800;line-height:17px;padding:0 5px;border-radius:5px;border:1px solid #333a48;color:#596172}.card .rg span.on{background:#2f384d;color:#eef0f4;border-color:#5b6680}
+.card .spd{font-size:14px;font-weight:700;color:var(--dim);margin-bottom:6px}.card .spd b{font-weight:900}.s1{color:var(--green)}.s2{color:var(--gold)}.s3{color:#ff8f8a}
+.card .ft{display:flex;justify-content:space-between;align-items:flex-end}
+.gem{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#1a1a1a;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}
+.dm{font-size:19px;font-weight:800;color:#ff8f8a}
+.mo{width:30px;height:30px;border-radius:50%;background:#7fb2ff;color:#10203a;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center}.mo.earn{background:none;border:2px solid #7fb2ff;color:#7fb2ff;font-size:13px}
+.card .mo{position:absolute;top:7px;right:8px}
+.foot{font-size:15px;color:var(--dim);white-space:nowrap}.foot b{color:var(--txt)}
+</style></head><body><div id="stage">
+<h1>The cards <small id="sub"></small></h1>
+<div class="key"><span><span class="gem" style="width:26px;height:26px;font-size:14px">1</span>stamina it costs</span><span><span class="mo" style="width:24px;height:24px;font-size:12px">1</span>momentum it costs</span><span><span class="mo earn" style="width:24px;height:24px;font-size:11px">+1</span>earns 1 momentum when it lands or is blocked</span><span><b style="color:#ff8f8a">7 dmg</b> damage when it lands</span><span>lit tags: where it reaches from</span><span>Speed: the faster punch lands first</span></div>
+<div class="band" id="b1"></div>
+<div class="band" id="b2"></div>
+<div class="foot" id="foot"></div>
+</div>
+<script src="version.js"></script>
+<script type="module">
+import { CARDS, BASICS, FEET, HANDS, STYLES, POOL, TUNE, RANGE_N, BEATS, ROUNDS } from './core/core3_rules.mjs';
+const B = BEATS[+localStorage.pc3Beats] || BEATS[1], EXCH = B.exch, SLOTS = B.slots;   /* the number of beats chosen on the fight page */
+const $ = (id) => document.getElementById(id);
+function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 900), st = $('stage').style; st.width = innerWidth / s + 'px'; st.height = innerHeight / s + 'px'; st.transform = `scale(${s})`; }
+addEventListener('resize', fit); fit();
+const TY = { S: ['PUNCH', 'P'], F: ['FEINT', 'F'], M: ['MOVE', 'M'], R: ['READ', 'R'], D: ['GUARD', 'D'] };
+const KD = 'a man', HURT = TUNE.kdHurt ? ' and leaves him <b>hurt</b>' : '';
+const CK = TUNE.kdHurt ? ' - a cross or hook that leaves him hurt: <b>knockdown</b>' : '';
+const WHAT = {
+  jab: 'Straight punch to the head, left hand.', cross: 'Straight punch to the head, right hand.', bjab: 'Straight punch to the body, left hand.',
+  hook: 'Hook to the head, left hand.', rhook: 'Hook to the head, right hand.', bhook: 'Hook to the body, left hand.',
+  stiff: 'Straight punch to the head, left hand. <b>Stops a man stepping in</b>: he is back out 1 tile, even off his guard.',
+  over: `Looping punch to the head, right hand. Lands on ${KD} who is punching${HURT}: <b>knockdown</b>.`,
+  upper: `From below, to the head, right hand. Slip and Roll do not stop it. Lands on ${KD} who is punching${HURT}: <b>knockdown</b>.`,
+  high: 'Blocks his punches to the <b>head</b>. Alone in a beat: until the exchange ends. On a punch: your free hand only.',
+  low: 'Blocks his punches to the <b>body</b>. Alone in a beat: until the exchange ends. On a punch: your free hand only.',
+  slip: `His first <b>straight</b> punch of that beat misses. Your punch right after it is a counter: <b>+${TUNE.ctrPlus}</b>${CK}. A hook lands on you +${TUNE.missPlus}.`,
+  roll: `His first <b>hook</b> of that beat misses. Your punch right after it is a counter: <b>+${TUNE.ctrPlus}</b>${CK}. A straight punch lands on you +${TUNE.missPlus}.`,
+  stepin: `1 tile closer. A punch that lands on you as you come in hits <b>+${TUNE.walkOnto}</b>.`, stepout: '1 tile away. Not possible on the ropes.',
+  circle: 'On the ropes you turn him: you swap places and the ropes are behind him.', walkin: '1 tile closer <b>behind a High Guard</b> for that beat.',
+  feint: 'Looks like an attack. Uses up his Slip or Roll. No damage. Only together with a step.' };
+function card(id) { const c = CARDS[id], [ty, k] = TY[c.t];
+  return `<div class="card" style="border-top:8px solid var(--${k})"><div class="ty" style="color:var(--${k})">${ty}</div><div class="nm">${c.n}</div><div class="tx">${WHAT[id] || ''}</div>
+    ${c.t === 'S' ? `<div class="rg">${[1, 2, 3].map((d) => `<span class="${c.reach.includes(d) ? 'on' : ''}">${RANGE_N[d]}</span>`).join('')}</div><div class="spd">Speed <b class="s${c.spd}">${['', 'Fast', 'Medium', 'Slow'][c.spd]}</b></div>` : ''}
+    ${c.mo ? `<div class="mo">${c.mo}</div>` : c.light ? '<div class="mo earn">+1</div>' : ''}<div class="ft"><div class="gem">${c.cost}</div>${c.dmg ? `<div class="dm">${c.dmg} dmg</div>` : ''}</div></div>`; }
+const grp = (title, col, tr, ids) => `<div class="grp"><h2 style="color:${col}">${title}</h2><div class="tr">${tr}</div><div class="cards">${ids.map(card).join('')}</div></div>`;
+const STN = { out: 'the out-fighter', press: 'the pressure fighter', counter: 'the counter-puncher' };
+const TR = { out: 'Long arms: his Jab, Cross, Body Jab and Stiff Jab also reach from Long.', press: 'Hard to hurt, slow, tires faster.', counter: `His counter lands +${TUNE.ctrTrait} more.` };
+$('b1').innerHTML = grp('EVERYONE HAS THESE NINE', 'var(--txt)', 'Every card is back in your hand each exchange. A punch can be used once an exchange; steps and guards as often as you like.', [...FEET, ...HANDS, ...BASICS]);
+$('b2').innerHTML = Object.entries(POOL).map(([id, f]) => grp(`${f.n.toUpperCase()} - ${STN[f.style]}`, 'var(--gold)', TR[f.style], STYLES[f.style])).join('');
+$('sub').textContent = `the try-out with fewer rules - v${(window.RS_CHANGES || [{ v: '?' }])[0].v} - ${Object.keys(CARDS).length} cards`;
+$('foot').innerHTML = `A bout: <b>${ROUNDS}</b> rounds of <b>${EXCH}</b> exchanges, <b>${SLOTS}</b> beat${SLOTS > 1 ? 's' : ''} an exchange, one or two cards a beat. Momentum: you start with <b>${TUNE.mo0}</b>, hold <b>${TUNE.moMax}</b> at most. Head or body bar under half: <b>hurt</b>. Only a hurt man can be knocked down; <b>${TUNE.kdWin}</b> knockdowns end the bout.`;
+</script></body></html>

@@ -46,3 +46,28 @@ A. PAGE ONLY, no rule change: (1) HIS OPTIONS - his cards, the ones he cannot pa
 B. THEN, as a measured rule change with the pressure fighter's finishers: the kind of all four beats shown.
 C. Not recommended: showing cards (it replaces thinking), more dice, more hidden bonuses.
 Not measured: two kinds shown; beats played two at a time with a re-plan between.
+
+## Later the same session - he played it: one step, the knockdown, the number of beats (all measured)
+His words: "i dont think we need the confirmation since youcant change anything"; "idont understand what heppenned here ,
+why ami knocked down ?", "why the round finished with 2 exchanges ?", "how your rule made sense for you ?"; "also i think
+1 or 2 beat instead of 4 should be better what do you think".
+Rounds: `sh ops/research/s585_core3/one_round.sh "<cand>"` (reveal=0 = ONE step), `python ops/research/s585_core3/table.py one_`;
+4 seeds a bot, stronger bot / default bot, Silk / Iron / Ghost. Files c3_*_one_*.txt (v_2 = the new knockdown rule).
+| the fight | styles | pairings S v I, S v G, I v G | early | counters-only line | thinker's edge |
+|---|---|---|---|---|---|
+| two steps, old knockdown (v0.585.5) | 53/47/50, 53/46/51 | 56/50/51, 59/47/52 | 45% / 34% | 7% | 85% |
+| ONE step, old knockdown | 39/70/40, 39/67/44 OUT | 30/49/71, 30/48/65 | 67% / 53% | 40-47% | - |
+| one step, knockdown only on a hurt man, round ends | 48/56/46, 50/52/48 | 38/60/50, 49/52/54 | 30% / 16% | 8-9% | - |
+| one step, hurt man, the round goes on, 3 knockdowns (v0.585.6) | 44/59/47, 48/53/50 | 37/51/55, 45/52/50 | 28% / 13% | 4-7% | 87% |
+| the same, 3 beats x 8 | 50/50/50, 62/38/50 OUT | 49/53/48, 60/63/36 | 26% / 14% | 7-13% | - |
+| the same, 2 beats x 12 | 65/35/50, 67/35/49 OUT | 72/58/42, 71/62/40 | 70% / 58% | 3-9% | 96% |
+| the same, 1 beat x 24 (v0.585.7 default) | 50/50/51, 49/48/53 | 54/46/53, 54/45/49 | 36% / 35% | 14-19% | 97% |
+Reading: (1) the second step was not a formality for the bots - it was where a man avoided walking into a counter;
+without it, ONE hidden counter flooring a FRESH man was the luck (the counters-only line 40-47%). (2) The knockdown only
+on a man the punch finds or leaves under the head mark removes it (4-9%) and is boxing: he beats the count, the round
+goes on, 10-8 at the bell. My old rule (any counter with a cross or hook, the round ends at once) was tuned to the
+"25-40% early" bar and never judged from the receiving chair. (3) Fewer beats = more thinking: 87% -> 96-97%. One beat is
+the only length inside every bar on both bots as it stands; two beats needs the out-fighter rebalanced (he re-plans
+around every step in). Open on 1 beat: draws 10-14%, the counters-only line 14-19%, 72 presses of Fight! a bout.
+Other candidates that lost: the round going on with a fresh man still going down (38/77/36); a man hurt at the START
+of the exchange only (9-11% early); 2 beats with 1 stamina back (counters line 23-32%).

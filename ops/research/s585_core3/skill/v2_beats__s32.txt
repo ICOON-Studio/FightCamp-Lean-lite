@@ -1,0 +1,2 @@
+CORE3_SKILL n=6 seed=32 a=N:200,level:2,show:none b=N:30,level:1,show:none tune=- bouts=108 (79 s)
+A wins 84% of 108; as silk 83%, iron 92%, ghost 78%; early 61%, draws 6%

@@ -13,7 +13,7 @@ const n = +(arg.n || 4), seed = +(arg.seed || 1), ids = arg.ids ? arg.ids.split(
 const shapeOf = (s) => { const k = s.map(kind).join(''); return { P: 'punch alone', PD: 'punch + cover', DP: 'counter', MP: 'entry', PM: 'hit and move', D: 'defence alone', M: 'step alone', MD: 'step + guard', DM: 'guard + step' }[k] || k; };
 
 function bout(a, b, s, who = [null, null]) { const G = newGame(a, b, s), r = rngOf(s * 7 + 3), use = {}, shapes = {}; let h = 0, slots = 0, ex = 0, starved = 0;
-  while (!G.over && h++ < 40) { let plans = [0, 1].map((k) => (who[k] ? LINES[who[k]](G, k) : fairPlan(G, k, r)));
+  while (!G.over && h++ < 120) { let plans = [0, 1].map((k) => (who[k] ? LINES[who[k]](G, k) : fairPlan(G, k, r)));
     if (+arg.reveal) { const sh = plans.map(shapeLine); const show = arg.show || 'all', seen = (k) => { const o = sh[1 - k]; if (show === 'none') return o.map(() => null); if (show === 'one') { const i = Math.floor(r() * o.length); return o.map((x, j) => (j === i ? x : null)); } return o; };
       plans = [0, 1].map((k) => (who[k] ? plans[k] : fairPlan(G, k, r, { mine: sh[k], his: seen(k), hisMode: show === 'count' ? 'count' : '', base: plans[k] }))); }
     for (const k of [0, 1]) if (!who[k]) { ex++; slots += plans[k].length; if (G.f[k].mo === 0) starved++; for (const sl of plans[k]) { shapes[shapeOf(sl)] = (shapes[shapeOf(sl)] || 0) + 1; for (const id of sl) use[id] = (use[id] || 0) + 1; } }

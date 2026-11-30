@@ -1,0 +1,2 @@
+CORE3_SKILL n=6 seed=33 a=N:200,level:2,show:none b=N:30,level:1,show:none tune=slots:2,exch:12,moExch:1,stBack:2,regen:2 bouts=108 (66 s)
+A wins 96% of 108; as silk 97%, iron 100%, ghost 92%; early 99%, draws 0%

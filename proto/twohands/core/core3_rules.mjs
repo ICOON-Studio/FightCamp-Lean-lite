@@ -13,7 +13,8 @@
 //     knockdown); set for the wrong kind, his punch lands +2
 //   4 a Feint uses up his Slip or Roll
 //   5 a punch thrown at a man stepping in lands +2
-export const ROUNDS = 3, EXCH = 6, SLOTS = 4, START_D = 3, RING = 7;
+export const ROUNDS = 3, START_D = 3, RING = 7;
+export let EXCH = 6, SLOTS = 4;   /* exchanges a round, beats an exchange: TUNE.exch / TUNE.slots change them for a try-out (read at newGame; importers see the live value) */
 export const RANGE_N = ['', 'Close', 'Mid', 'Long', 'Out of reach'];
 // t: S strike, F feint, M step, D guard, R read. spd 1 fast, 2 medium, 3 heavy. cost = stamina, mo = momentum it spends.
 // light: 1 = it EARNS a momentum when it lands or is blocked.
@@ -52,10 +53,15 @@ export const TUNE = {
   gmax: 6, regen: 3, breakBack: 4, hp: 40, st0: 14, stCardio: 2, stBack: 3, stRound: 6,
   mo0: 2, moMax: 3, moExch: 2,                  /* momentum: held at the start, the most held, the most earned in one exchange. mo0 2 (S585, 4 seeds a bot): stronger bot 51 / 50 / 49, pairings 52 / 50 / 52; default bot 55 / 46 / 48, pairings 60 / 51 / 52; with 1: 54 / 45 / 52 and 55 / 41 / 53 (the pressure fighter needs it for his heavy punches) */
   hurtHead: 0.5, hurtBody: 0.5, hurtStep: 1,    /* hurt shows: under that share of the bar - punches one speed slower / every step +1 stamina; 0 = off */
-  kdCtr: 3, kdHeavy: 1, kdWin: 2, kdDmg: 0,     /* the knockdown: a landed counter (3 = to the head and not a jab; one-rep trial S585, 60 bouts: kdCtr 1 Silk 65 / Iron 45 / Ghost 40, kdCtr 3 49 / 55 / 46), or a heavy punch landing on a punching man; the round ends 10-8 */
+  kdCtr: 3, kdHeavy: 1, kdWin: 3, kdDmg: 0, kdHurt: 1, kdEnd: 0,     /* S585 (owner: 'idont understand what heppenned here , why ami knocked down ?', 'why the round finished with 2 exchanges ?'): only a HURT man goes down (kdHurt 1: head under the mark after the punch), he beats the count and the round goes its length (kdEnd 0), three knockdowns stop the bout. One step, 4 seeds a bot: 44 / 59 / 47 and 48 / 53 / 50, the counters-only line 4-7% (it won 40-47% when a fresh man went down). The old rule: kdWin 2, kdHurt 0, kdEnd 1 */
+      /* the knockdown: a landed counter (3 = to the head and not a jab; one-rep trial S585, 60 bouts: kdCtr 1 Silk 65 / Iron 45 / Ghost 40, kdCtr 3 49 / 55 / 46), or a heavy punch landing on a punching man; the round ends 10-8 */
   tie: 0,                                       /* 1 = level on the cards: the man who did more damage in the whole bout wins (S585 candidate: 9-10% of bouts are draws) */
   shapeShow: 'one',
 };
+/* HOW MANY BEATS AN EXCHANGE (S585, owner: 'i think 1 or 2 beat instead of 4 should be better'): the same bout length (24 beats a round), stamina, guard and momentum scaled with it.
+   One step, the knockdown on a hurt man, 4 seeds a bot (stronger / default bot), Silk / Iron / Ghost: 4 beats 44 / 59 / 47, 48 / 53 / 50, a strong thinker beats a weak one 87%;
+   1 beat 50 / 50 / 51, 49 / 48 / 53 (every pairing 45-54), 97%; 2 beats 65 / 35 / 50, 67 / 35 / 49 (NOT balanced: the out-fighter), 96%. */
+export const BEATS = { 1: { slots: 1, exch: 24, moExch: 1, stBack: 1, regen: 1 }, 2: { slots: 2, exch: 12, moExch: 1, stBack: 2, regen: 2 }, 4: { slots: 4, exch: 6, moExch: 2, stBack: 3, regen: 3 } };
 export const POOL = {
   silk: { n: 'Silk', style: 'out', a: { power: 5, speed: 8, chin: 5, body: 5, cardio: 7, reach: 9 } },
   iron: { n: 'Iron', style: 'press', a: { power: 7, speed: 5, chin: 7, body: 7, cardio: 4 } },
@@ -73,7 +79,7 @@ export const moOf = (plan) => plan.flat().reduce((t, id) => t + (CARDS[id].mo ||
 function mkF(id) { const P = typeof id === 'string' ? POOL[id] : id, a = P.a; id = typeof id === 'string' ? id : P.id || 'you';
   const list = [...BASICS, ...(P.cards || STYLES[P.style])], hm = 30 + 2 * a.chin + TUNE.hp, bm = 20 + 2 * a.body + Math.round(TUNE.hp / 2), sm = TUNE.st0 + TUNE.stCardio * a.cardio;
   return { id, n: P.n, style: P.style, a, head: hm, headMax: hm, body: bm, bodyMax: bm, st: sm, stMax: sm, gm: TUNE.gmax, broken: 0, mo: TUNE.mo0, list, hand: [...list], dealt: 0 }; }
-export function newGame(a, b, seed = 1) { return { r: rngOf(seed), f: [mkF(a), mkF(b)], d: START_D, x: [2, 2 + START_D], round: 1, ex: 0, score: [0, 0], kds: [0, 0], roundDealt: [0, 0], log: [], over: false, winner: -1, how: '', stats: {} }; }
+export function newGame(a, b, seed = 1) { if (TUNE.slots) SLOTS = TUNE.slots; if (TUNE.exch) EXCH = TUNE.exch; return { r: rngOf(seed), f: [mkF(a), mkF(b)], d: START_D, x: [2, 2 + START_D], round: 1, ex: 0, score: [0, 0], kds: [0, 0], kdR: [0, 0], roundDealt: [0, 0], log: [], over: false, winner: -1, how: '', stats: {} }; }
 
 // a slot: [card] or [card, card] - a punch with a guard, a read or a step (either order), or a step with a guard / read
 export function shapeOf(slot) { const t = slot.map((id) => CARDS[id].t), atk = t.some((x) => x === 'S' || x === 'F'), mv = t.includes('M'), df = t.some((x) => x === 'D' || x === 'R');
@@ -130,9 +136,10 @@ export function exchange(G, plans) { if (G.over) return; const F = G.f, st = G.s
   // the exchange ends: breath back, the guard back, every card back in the hand
   for (const f of F) { f.st = Math.min(f.stMax, f.st + TUNE.stBack); if (f.broken) { f.broken = 0; f.gm = TUNE.breakBack; } else f.gm = Math.min(TUNE.gmax, f.gm + TUNE.regen); f.hand = [...f.list]; }
   if (G.over) return; G.ex++;
-  const kd = G.kdNow; G.kdNow = null;
-  if (kd != null || G.ex >= EXCH) { const r = G.roundDealt, w = kd != null ? kd : r[0] === r[1] ? -1 : r[0] > r[1] ? 0 : 1; if (w >= 0) { G.score[w] += 10; G.score[1 - w] += kd != null ? 8 : 9; } else { G.score[0] += 10; G.score[1] += 10; }
-    say(G, kd != null ? `Round ${G.round} to ${F[w].n}, 10-8 (the knockdown)` : `Round ${G.round} to ${w < 0 ? 'nobody' : F[w].n} (${r[0]}-${r[1]})`); G.roundDealt = [0, 0]; G.ex = 0; G.d = START_D; G.x = [2, 2 + START_D];
+  const kd = G.kdNow; G.kdNow = null; G.kdR ||= [0, 0]; if (kd != null) G.kdR[kd]++;
+  if ((kd != null && TUNE.kdEnd) || G.ex >= EXCH) { const r = G.roundDealt, q = G.kdR, w = q[0] !== q[1] ? (q[0] > q[1] ? 0 : 1) : r[0] === r[1] ? -1 : r[0] > r[1] ? 0 : 1, kdw = w >= 0 ? q[w] - q[1 - w] : 0;   /* a knockdown takes the round, 10-8 (two: 10-7); kdEnd 0 (try-out): the round goes its full length */
+    G.kdR = [0, 0]; if (w >= 0) { G.score[w] += 10; G.score[1 - w] += kdw > 0 ? Math.max(7, 9 - kdw) : 9; } else { G.score[0] += 10; G.score[1] += 10; }
+    say(G, kdw > 0 ? `Round ${G.round} to ${F[w].n}, 10-${Math.max(7, 9 - kdw)} (the knockdown)` : `Round ${G.round} to ${w < 0 ? 'nobody' : F[w].n} (${r[0]}-${r[1]})`); G.roundDealt = [0, 0]; G.ex = 0; G.d = START_D; G.x = [2, 2 + START_D];
     if (G.round >= ROUNDS) { G.over = true; G.winner = G.score[0] === G.score[1] ? -1 : G.score[0] > G.score[1] ? 0 : 1; G.how = 'the judges';
       if (G.winner < 0 && TUNE.tie && F[0].dealt !== F[1].dealt) { G.winner = F[0].dealt > F[1].dealt ? 0 : 1; G.how = 'the judges (level on rounds: more damage done)'; }   /* tie 1: a level bout goes to the man who did more damage */
       return; }
@@ -161,7 +168,8 @@ function strike(G, h, hits) { const F = G.f, k = h.k, f = F[k], o = F[1 - k], c 
   if (c.light) gain(G, f, `the ${c.n}`);
   if (c.stop && o.cameIn && pushOut(G, 1 - k)) say(G, `the ${c.n} stops ${o.n} at the door: he is back out`);
   const kdC = TUNE.kdCtr && ctr && (TUNE.kdCtr < 2 || c.zone === 'head') && (TUNE.kdCtr < 3 || !c.light),   /* kdCtr 1 any counter, 2 a counter to the head, 3 a counter to the head that is not a jab */
-     kdH = TUNE.kdHeavy && c.spd === 3 && hits.some((x) => x.k === 1 - k && x.c.t === 'S');
-  if (kdC || kdH) { G.kds[k]++; G.kdNow = k; st.kd = (st.kd || 0) + 1; st[kdC ? 'kdCtr' : 'kdHeavy'] = (st[kdC ? 'kdCtr' : 'kdHeavy'] || 0) + 1; say(G, `KNOCKDOWN: ${kdC ? `${f.n}'s counter` : `${o.n} walked onto the ${c.n}`} - the round ends 10-8`);
+     kdH = TUNE.kdHeavy && c.spd === 3 && hits.some((x) => x.k === 1 - k && x.c.t === 'S'),
+     kdOk = !TUNE.kdHurt || (TUNE.kdHurt > 1 ? !!o.slowEx : hurtHead(o));   /* kdHurt 1: only a man whose head is under the mark after the punch goes down; 2: only a man who STARTED the exchange under it (the HURT he could see while planning) */
+  if ((kdC || kdH) && kdOk) { G.kds[k]++; G.kdNow = k; st.kd = (st.kd || 0) + 1; st[kdC ? 'kdCtr' : 'kdHeavy'] = (st[kdC ? 'kdCtr' : 'kdHeavy'] || 0) + 1; say(G, `KNOCKDOWN: ${kdC ? `${f.n}'s counter` : `${o.n} walked onto the ${c.n}`}${TUNE.kdHurt ? ` and ${o.n} was hurt` : ''} - ${TUNE.kdEnd ? 'the round ends 10-8' : `${o.n} beats the count, the exchange is over`}`);
     if (TUNE.kdDmg) hurt(G, 1 - k, 'head', TUNE.kdDmg, 'the knockdown');
     if (!G.over && G.kds[k] >= TUNE.kdWin) { G.over = true; G.winner = k; G.how = `${TUNE.kdWin} knockdowns`; say(G, `${f.n} wins by ${G.how}`); } } }

@@ -1,0 +1,9 @@
+CORE3_SIM n=20 seed=420 N=200 tune=v:2,slots:3,exch:8,moExch:2,stBack:2,regen:2 deck=- bouts=120 (87 s)
+win %: silk 59%, iron 45%, ghost 46%; stoppages 28%, draws 10%
+how: the judges 72%, KO 21%, KO to the body 4%, 3 knockdowns 3%; knockdowns a bout 0.9 (counter 0.7, heavy 0.2)
+beats with nothing happening 5%; slots a line 1.99; stamina left at the end 8%; momentum earned a bout 17.9, exchanges begun with none 9%
+thrown 7823: blocked 25%, fell short 12%, slipped or rolled 21%; guard breaks 128; reads wrong 377, feinted 46; counters landed 239 of 1326; heavy stopped 75; walked onto 287; busy hand open 141; stopped at the door 58; turned on the ropes 59; body 20%
+shapes: counter 31%, punch alone 19%, defence alone 15%, entry 9%, punch + cover 9%, hit and move 7%, step + guard 7%, step alone 4%
+cards a bout: cross 15.7, slip 14.0, high 9.8, stepin 6.0, jab 4.3, stepout 3.9, bjab 3.7, hook 3.2, low 3.1, bhook 2.0, stiff 1.9, rhook 1.2, circle 1.2, walkin 1.1, over 1.1, roll 0.7, feint 0.6, upper 0.2
+pairs: silk v iron 54% of 40, silk v ghost 65% of 40, iron v ghost 44% of 40
+(87 s)

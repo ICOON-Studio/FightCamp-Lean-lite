@@ -1,0 +1,21 @@
+CORE3_SIM n=30 seed=411 N=90 tune=slots:2,exch:12,moExch:1,stBack:2,regen:2,kdHurt:1 deck=- bouts=180 (89 s)
+win %: silk 63%, iron 37%, ghost 51%; stoppages 46%, draws 6%
+how: KO 26%, the judges 54%, 2 knockdowns 19%, KO to the body 1%; knockdowns a bout 0.9 (counter 0.7, heavy 0.1)
+beats with nothing happening 4%; slots a line 1.65; stamina left at the end 21%; momentum earned a bout 16.3, exchanges begun with none 14%
+thrown 12331: blocked 23%, fell short 15%, slipped or rolled 24%; guard breaks 106; reads wrong 682, feinted 37; counters landed 430 of 2140; heavy stopped 74; walked onto 434; busy hand open 175; stopped at the door 129; turned on the ropes 117; body 18%
+shapes: counter 35%, defence alone 13%, punch alone 12%, punch + cover 12%, entry 9%, step + guard 8%, hit and move 8%, step alone 3%
+cards a bout: slip 16.6, cross 15.6, high 10.6, stepin 5.9, jab 5.0, bjab 4.3, stepout 4.3, hook 3.8, low 3.0, stiff 2.3, bhook 1.7, walkin 1.5, circle 1.3, rhook 1.1, roll 0.9, over 0.8, feint 0.3, upper 0.2
+LINE random: wins 0% of 135 v the fair bot
+file:///E:/FightCamp/Lean/proto/twohands/core/core3_rules.mjs:111
+  for (const k of [0, 1]) { const f = F[k]; if (!legal(G, k, plans[k])) throw new Error(`illegal plan ${k}: ${JSON.stringify(plans[k])} hand ${f.hand} st ${f.st} mo ${f.mo}`);
+                                                                              ^
+
+Error: illegal plan 0: [["stepin","cross"],["stepin","jab"],["stepin","bjab"],["stepin","hook"]] hand jab,cross,hook,bjab,slip,stiff,circle,feint st 28 mo 2
+    at exchange (file:///E:/FightCamp/Lean/proto/twohands/core/core3_rules.mjs:111:79)
+    at bout (file:///E:/FightCamp/Lean/proto/twohands/core/core3_sim.mjs:20:5)
+    at file:///E:/FightCamp/Lean/proto/twohands/core/core3_sim.mjs:40:207
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.1

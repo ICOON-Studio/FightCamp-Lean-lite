@@ -25,7 +25,7 @@ export function planForShapes(f, shapes, r) { for (let t = 0; t < 14; t++) { con
 function sampleShapes(f, shapes, r, n) { const out = new Map(); for (let i = 0; i < n * 3 && out.size < n; i++) { const p = planForShapes(f, shapes, r); if (p) out.set(JSON.stringify(p), p); } return [...out.values()]; }
 function sample(f, r, n) { const out = new Map([['', []]]); for (let i = 0; i < n * 3 && out.size < n; i++) { const p = randomPlan(f, r); out.set(JSON.stringify(p), p); } return [...out.values()]; }
 function cloneG(G, seed) { const f = G.f.map((x) => ({ ...x, hand: [...x.hand], held: {}, beatG: {} }));
-  return { ...G, r: rngOf(seed), f, x: [...G.x], score: [...G.score], kds: [...G.kds], roundDealt: [...G.roundDealt], beatD: [],   /* every array copied: a shared one lets the look-ahead change the real bout */ log: { push() {} }, stats: {} }; }
+  return { ...G, r: rngOf(seed), f, x: [...G.x], score: [...G.score], kds: [...G.kds], kdR: [...(G.kdR || [0, 0])], roundDealt: [...G.roundDealt], beatD: [],   /* every array copied: a shared one lets the look-ahead change the real bout */ log: { push() {} }, stats: {} }; }
 const worth = (f) => f.head + f.body + 0.4 * f.gm + 0.5 * f.st + BOT.mo * f.mo;
 function value(G, C, k) { const me = G.f[k], o = G.f[1 - k]; return (worth(C.f[k]) - worth(me)) - (worth(C.f[1 - k]) - worth(o)) + (C.over ? (C.winner === k ? 100 : -100) : 0)
   + BOT.kd * ((C.kds[k] - G.kds[k]) - (C.kds[1 - k] - G.kds[1 - k])) + BOT.range * (Math.abs(G.d - PREF[me.style]) - Math.abs(C.d - PREF[me.style])); }
@@ -54,7 +54,7 @@ export function fairPlan(G, k, rnd = Math.random, opt = {}) { const me = G.f[k],
 // fixed lines (random: any legal line - the floor a thinking player must beat by a lot, or the choices do not matter)
 const take = (h, kd, pref) => { for (const id of pref) { if (always().includes(id)) return id; const i = h.indexOf(id); if (i >= 0) { h.splice(i, 1); return id; } } const i = h.findIndex((id) => kind(id) === kd); return i >= 0 ? h.splice(i, 1)[0] : null; };
 function build(G, k, shapes) { const f = G.f[k], h = [...f.hand], plan = []; let c = 0, m = 0;
-  for (const sh of shapes) { const slot = [], h0 = [...h]; for (const [kd, pref] of sh) { const id = take(h, kd, pref); if (!id) break; slot.push(id); } const [sc, sm] = payOf(f, slot);
+  for (const sh of shapes) { if (plan.length >= SLOTS) break; const slot = [], h0 = [...h]; for (const [kd, pref] of sh) { const id = take(h, kd, pref); if (!id) break; slot.push(id); } const [sc, sm] = payOf(f, slot);
     if (slot.length !== sh.length || !slotOk(slot) || c + sc > f.st || m + sm > f.mo) { h.length = 0; h.push(...h0); continue; } plan.push(slot); c += sc; m += sm; }
   return plan; }
 const P = ['P', ['cross', 'jab', 'bjab', 'hook', 'stiff', 'bhook', 'rhook', 'over', 'upper']], D = ['D', ['high', 'slip', 'roll', 'low']], IN = ['M', ['walkin', 'stepin']], RD = ['D', ['slip', 'roll']];
