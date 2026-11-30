@@ -14,6 +14,9 @@ still S583's copy and speaks core2 only.
   public numbers the page does not lay out; the all-seeing bot wins 100%. Showing the kind of all four beats lifts the thinking premium to 95% but
   breaks balance alone (Silk 69 / Iron 34). On the board: Q-S294-361 (Yes, build both / Show all four too / Talk first). Plan A = page only: HIS
   OPTIONS (his cards, greyed when he cannot pay or reach) + LAST EXCHANGE row. Plan B = all four kinds, only together with IRONFIN1.
+  HE ANSWERED "Yes, build both" -> v0.585.4 BUILT: the row `<HIS NAME> CAN THROW` above his beats (from here / after 1 step in / after 2 /
+  not this exchange / and he has; `oppRow()` in core3.html) and `last time: ...` inside each of his hidden beats (`lastOf()`, from G.prev). No rule
+  changed. ASK HIM how it plays now: is it still a guess? Plan B (all four kinds + IRONFIN1) waits for that answer.
   Tools: `core3_skill.mjs`, `s585_core3/skill_round.sh`, `skill_table.py`. `fairPlan` has two measuring-only options (opt.know, opt.first).
 
 ## S586: DO THESE FIRST

@@ -4,6 +4,10 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.585.4', date: '2026-11-30', items: [
+    'core3.html, less guessing (no rule changed): a new row above his beats shows what his man CAN THROW this exchange - from here, after one step in, after two, and what he cannot pay for - worked out from his stamina, his momentum and the distance. Red edge = to the head, orange = to the body, blue dots = the momentum it costs him. Hover a card for what stops it.',
+    'core3.html: each of his hidden beats now shows what he did in that beat LAST TIME. The house bot remembers your last line the same way.',
+  ] },
   { v: '0.585.3', date: '2026-11-30', items: [
     'core3.html: the cost of your plan is now shown where you look for it. The striped end of your Stamina bar is what the plan spends (22 -9), the momentum dots the plan spends go pale, and every beat carries its own cost in a gold circle (blue for momentum) beside its name. The line above the cards now reads PLAN COSTS 9 of your 22 stamina.',
   ] },
