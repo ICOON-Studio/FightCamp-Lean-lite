@@ -8,13 +8,13 @@ Updated 2026-11-30 by claude S294.
 
 ## Now
 
-**S584 — ?** *(claude)*
+**S585 — ?** *(claude)*
 
-S584: core2.html v0.584.3 - the shape tiles are gone (beats are built by combining real cards, the shape is read from them; a Fight! that is off says why), every clip plays at the distance of its own beat, Roll / Slip / Circle Out have their own ring pictures (ROLLPIC1). Read-out per pairing: the OUT-FIGHTER is the weak style on the stronger bot (38%; Silk beats Iron 24-31%), not the pressure fighter. Two rules hold every style in the band on both bots over 8 seeds (the punching hand guards nothing against power punches; a jab stops a step in even on the guard) - NOT switched on: the owner asked how our rules rate against three tabletop rulebooks (ours 5.5; Boxing: the Game 8, Cage Match 7.5, MMA Combat Card Game 6.5) and the plan CORE_SCOPE_S584.md (fewer rules, all readable on the table) waits for his answer.
+S585: the owner approved the plan ('Yes, do the cut list'). The cut list is checked against the code (25 live rules: 14 kept, 7 cut, 3 folded, 1 changed) and built as a fight beside core2: core3 (proto/twohands/core/core3_rules.mjs, page core3.html v0.585.1) - five lines decide everything and stay in view, seven basics for everyone + style cards, no deck, momentum, hurt marks, the knockdown. 8 seeds a bot: Silk / Iron / Ghost 53 / 47 / 50 on the stronger bot and 53 / 46 / 51 on the default one, every pairing 47-59 (core2: 38 / 61 / 52, Silk v Iron 24), punches blocked 23-24% (core2 43%), a random line 0-1%. Still OUT of the plan's bars: bouts ending early on the stronger bot (45%, bar 40; 34% default) and beats with nothing happening (10-11%, bar under 10); draws 11-13%. The cuts ALONE made core2 worse (Silk 23%). A fixed line (hold the guard, throw one punch) won 41-63% until the bot got a memory of his last line (now 2%). His OK on the cut list: Q-S294-360.
 
 ## Next
 
-S585: see NEXT_SESSION_PROMPT.md - his answers to Q-S294-359 (the plan) and Q-S294-358 (mirror the picture); if yes, the cut list then core3; collect OUTBOX1 (John) and COREIDEAS1 (Kalli, Dola).
+S586: see NEXT_SESSION_PROMPT.md - his answer to Q-S294-360 and his play of core3.html; collect KDPIC2; then the two bars still out, the pressure fighter's finishers, the check hook, one result line a beat, two critics at 8.
 
 ## Where the game actually is
 
@@ -473,3 +473,4 @@ LATER IN S500 (main 20f803461, after his two notes on the fight): (a) his "can y
 |  |  | **S582**  |  |  | *none yet* |  |
 |  |  | **S583**  |  |  | *none yet* |  |
 |  |  | **S584**  |  |  | *none yet* |  |
+|  |  | **S585**  |  |  | *none yet* |  |

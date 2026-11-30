@@ -76,7 +76,7 @@ P3. TWO FRESH CRITICS (one code-checked) at 8 on depth and 8 on play, each drawi
 | 24 | 3 rounds of 6 exchanges, 10-9 by damage, a knockout at 0 | Rules panel | KEEP | plus the knockdown, 10-8 (F) |
 | 25 | You see the kind of ONE of his beats | step 2 | KEEP | yours |
 | 26 | Eleven switches that are OFF (rocked, legs, tired, the 1-2, the liver, caught on the way out and five more) | - | RETIRE | only the knockdown and the jab that stops a step in are carried into core3 |
-Count: 25 live rules -> 14 kept as they are, 4 folded into something visible, 6 cut, 1 changed. Of the eight damage
+Count: 25 live rules -> 14 kept as they are, 3 folded into something visible, 7 cut, 1 changed (S585 recount of the table above: rows 5, 7, 9, 10, 14, 15, 18 are cut, rows 6, 16, 17 folded; S584 wrote '4 folded, 6 cut'). Of the eight damage
 bonuses that are ON, three stay (8, 11, 12) and each is a row of the table.
 
 ## Kept as evidence, not switched on (S584 sweeps, 8 seeds a bot, ops/research/s584_core2)

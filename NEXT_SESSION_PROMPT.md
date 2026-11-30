@@ -1,3 +1,48 @@
+# S586 handover (written 2026-11-30, S585 - Fable 5.2)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S585_DIGEST.md` and
+`ops/research/CUTLIST_S585.md` (the cut list, the numbers, what core3 is rule by rule).
+Servers die with the session / a reboot, each in a terminal tab: the page server `python proto/cardgame/serve.py 8797
+twohands` (it serves core2.html AND core3.html). core3.html has no match server (house bot only); the 8801 match server is
+still S583's copy and speaks core2 only.
+
+## S586: DO THESE FIRST
+1. HIS ANSWERS (`start` prints them): Q-S294-360 "Cut list as a fight (core3.html): keep going this way?" (Yes, keep going /
+   Keep the four guards / Talk first) and Q-S294-358 (mirror the ring picture). Ask how core3.html v0.585.1 plays against
+   core2.html v0.584.3 (Ctrl+F5 on both): his rule - balance, fun, clarity + bugs, 1-10 - and the two taste points of the
+   cut list: the four guard cards became two (a guard on a punch is the free hand by itself), each punch once an exchange.
+2. COLLECT KDPIC2 (Opus console worker, tab "KDPIC1 worker", launched S585 14:05). NAME CLASH: it was launched as KDPIC1,
+   which is the finished S564 / S566 task - it reads the working copy of TASK_KDPIC1.md (left uncommitted on purpose) and
+   writes docs/KDPIC1_RESULT.md. When it ends: move its result to docs/KDPIC2_RESULT.md, then restore the two old files
+   (`git show cf82e3518:ops/research/TASK_KDPIC1.md` and `git show cf82e3518:docs/KDPIC1_RESULT.md`, each redirected to
+   its path). The brief is ops/research/TASK_KDPIC2.md. What it makes:
+   KO pictures at Mid and Close + the get-up run. core3.html already asks for `<att>_<punch>_ko[_r1|_r2]` then
+   `<def>_getup[_r1|_r2]`; read its strips, check the page plays them, archive the run in live_runs.json.
+3. IF HE SAYS KEEP GOING (phase P2 / P3 of CORE_SCOPE_S584.md):
+   a. the two bars still OUT: bouts ending early on the stronger bot (45%, bar 40) and beats with nothing happening
+      (10-11%, bar under 10); draws 11-13%. Levers NOT yet tried: the knockdown only from a cross or hook counter thrown
+      at Close or Mid by a man with momentum; a blocked punch at a pure guard beat making the blocker's next punch faster
+      (plan D's second half). Tried and rejected: see the digest's list - do not repeat them.
+   b. the pressure fighter's heavy punches (Overhand lands 0.5 a bout, Uppercut 0.1): his loud cards must be his
+      finishers. Read `node proto/twohands/core/core3_why.mjs n=20 seed=431 N=90` first.
+   c. the out-fighter's third card: the check hook instead of the Feint (OUTBOX1_SEARCH_S585.md) - measure, 4+ seeds a bot.
+   d. the page: each beat's result as ONE line naming the two cards (today: the log lines with the table's number in
+      front); the Rules panel cut to what a player needs; vs-Claude on core3 (a core3 match server).
+   e. two fresh critics at 8 on depth and 8 on play (one code-checked), each drawing their 10/10 - CRITIC_PACK first.
+   IF HE SAYS KEEP THE FOUR GUARDS: Right Hand Up / Left Hand Up / Right Elbow In come back as cards in core3 (CARDS with
+   `covers`, HANDS list, the page's duo cards), re-measure. IF HE SAYS NO TO CORE3: core2 is untouched; the two measured
+   rules of S584 (`handsBusy:1,busyVs:1` or `jabStop:2`) are still switches there.
+4. Every rules edit: `node proto/twohands/core/core3_check.mjs` (36 ok), then a round on BOTH bots with the fixed lines:
+   `LINES=1 sh ops/research/s585_core3/run_round.sh "<tune> <tune>" 5`, `python ops/research/s585_core3/table.py`, and
+   `node proto/twohands/core/core3_line.mjs line=turtle`. Never edit core3_rules / bots / sim while a round runs.
+   Every page edit: extract the module and `node --check` it, `python proto/twohands/tools/core2_page_random.py
+   http://127.0.0.1:8797/core3.html 30 <seed>`, and look at the page at 1920x945 and 1360x633 before saying it works.
+5. Seats: John (OUTBOX1, SQ353) and Kalli (COREIDEAS1, SQ351) wrote nothing in 5.5 / 6.5 hours; Dola's app was closed.
+   Their accounts are the owner's: say it, do not chase.
+
+## METHOD (S584, owner's question + three rulebooks; S585 built it): THE FIGHT MUST READ FROM THE CARDS ON THE TABLE - core3 (proto/twohands/core/core3_rules.mjs, page core3.html) is the cut list as a fight: five lines decide everything and stay in view, seven basics + style cards, momentum, hurt marks, the knockdown; 8 seeds a bot 53 / 47 / 50 and 53 / 46 / 51, every pairing 47-59 (core2: 38 / 61 / 52, Silk v Iron 24). NO NEW RULE GOES INTO core2; a new rule in core3 must be a line of the table or printed on a card. His OK on the cut list is Q-S294-360.
+## METHOD (S584 + S585, measured): READ PAIRINGS, FOUR SEEDS A BOT, AND THE FIXED LINES - 80 bouts a style reads +-11 points; a perfect style table hid a line that never thinks winning 41-63% (hold the guard, throw one punch) until the bot got a memory of his last line. A round is read with the fixed lines beside it, and a cut is measured together with what replaces it (the cuts alone: Silk 23%).
+
 # S585 handover (written 2026-11-30, S584 - Fable 5.2)
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S584_DIGEST.md` and

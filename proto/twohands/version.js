@@ -4,6 +4,12 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.585.1', date: '2026-11-30', items: [
+    'NEW PAGE core3.html - the fight on fewer rules, to try beside core2.html (which is unchanged). The whole fight is five lines, always in view above the beats: a guard stops the punches of its side; the faster punch lands first; Slip beats straight punches and Roll beats hooks; a Feint uses up his Slip or Roll; a punch at a man stepping in lands +2. Each result line shows the number of the line that decided it.',
+    'Gone on that page: the punch-alone penalty, the body bonus behind a high guard, the head-after-body bonus, the broken-guard critical, the resting pile, the 12-card deck. Everyone holds the same seven basics (Jab, Cross, Left Hook, Body Jab, Guard, Slip, Step) plus the cards of his style, all of them every exchange; each punch once an exchange.',
+    'New on that page: MOMENTUM (blue dots: jabs and blocks earn it, hooks cost 1, the Overhand and the Uppercut 2), HURT marks on the head and body bars (under the mark: punches one speed slower / every step costs 1 more) and the KNOCKDOWN (a counter to the head with a cross or a hook, or a heavy punch landing on a punching man: the round ends 10-8, two knockdowns win).',
+    'A guard put on a punch is named by the hand that stays up (Left hand up, Right elbow in).',
+  ] },
   { v: '0.584.3', date: '2026-11-30', items: [
     'New ring pictures: Roll, Slip and Circle Out now have their own (a Roll or Slip with no punch coming used to play a step in; Circle Out played a step back). The jab at Close and the jab slipped at Close have their own too. Still borrowed: a slipped body jab and a rolled body hook (both read as hits when drawn, so they keep the plain miss).',
   ] },

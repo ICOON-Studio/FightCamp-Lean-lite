@@ -11,8 +11,8 @@ KINDS = [[['PUNCH', 'FEINT']], [['PUNCH'], ['GUARD', 'READ']], [['GUARD', 'READ'
 with sync_playwright() as p:
     b = p.chromium.launch(channel='msedge', headless=True)
     pg = b.new_page(viewport={'width': 1920, 'height': 945}); errs = []
-    pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'favicon' not in m.text else None); pg.on('pageerror', lambda e: errs.append('PAGEERROR ' + str(e)))
-    pg.add_init_script("localStorage.pcRulesSeen = 1; window.addEventListener('unhandledrejection', (e) => console.error('REJECTION ' + (e.reason && e.reason.stack || e.reason)));")
+    pg.on('console', lambda m: errs.append(m.text + ' @ ' + str((m.location or {}).get('url', ''))) if m.type == 'error' and 'favicon' not in m.text + str((m.location or {}).get('url', '')) else None)   # the favicon 404 carries its address only in location; pg.on('pageerror', lambda e: errs.append('PAGEERROR ' + str(e))); pg.on('response', lambda r: errs.append('HTTP %d %s' % (r.status, r.url)) if r.status >= 400 else None)
+    pg.add_init_script("localStorage.pcRulesSeen = 1; localStorage.pc3RulesSeen = 1; window.addEventListener('unhandledrejection', (e) => console.error('REJECTION ' + (e.reason && e.reason.stack || e.reason)));")
     pg.goto(URL); pg.wait_for_timeout(1200)
     state = lambda: pg.evaluate('window.core2State()')
     cards = lambda: pg.eval_on_selector_all('#hands .card', "els => els.map((e, i) => ({ i, id: e.dataset.id, no: e.classList.contains('no'), ty: e.querySelector('.ty').textContent }))")

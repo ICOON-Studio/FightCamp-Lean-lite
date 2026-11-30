@@ -9717,6 +9717,25 @@
       "attach": [
         "research/CORE_SCOPE_S584_NOTE.md"
       ],
+      "answer": "Yes, do the cut list",
+      "note": "Answered in chat S585: \"Yes, do the cut list\". Plan approved; the cut list (P0) goes to him for OK, core3 greybox started beside core2.",
+      "answered_at": "2026-11-30T11:29:32.741565+00:00",
+      "seen_by_claude": true,
+      "status": "answered"
+    },
+    {
+      "id": "Q-S294-360",
+      "asked": "2026-11-30T12:33:19.899741+00:00",
+      "session": "S294",
+      "text": "Cut list as a fight (core3.html): keep going this way?",
+      "options": [
+        "Yes, keep going",
+        "Keep the four guards",
+        "Talk first"
+      ],
+      "attach": [
+        "research/CUTLIST_S585_NOTE.md"
+      ],
       "answer": null,
       "note": null,
       "answered_at": null,
