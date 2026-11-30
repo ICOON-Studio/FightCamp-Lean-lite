@@ -4,6 +4,12 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.585.3', date: '2026-11-30', items: [
+    'core3.html: the cost of your plan is now shown where you look for it. The striped end of your Stamina bar is what the plan spends (22 -9), the momentum dots the plan spends go pale, and every beat carries its own cost in a gold circle (blue for momentum) beside its name. The line above the cards now reads PLAN COSTS 9 of your 22 stamina.',
+  ] },
+  { v: '0.585.2', date: '2026-11-30', items: [
+    'core3.html: the page now says what momentum DOES, not only how you get it - it pays for the big punches (a hook costs 1 blue dot, the Overhand and the Uppercut 2; with no dots you have only jabs and the cross). Said first in the Rules, on the momentum row, on the cards, and in a sixth line above the beats.',
+  ] },
   { v: '0.585.1', date: '2026-11-30', items: [
     'NEW PAGE core3.html - the fight on fewer rules, to try beside core2.html (which is unchanged). The whole fight is five lines, always in view above the beats: a guard stops the punches of its side; the faster punch lands first; Slip beats straight punches and Roll beats hooks; a Feint uses up his Slip or Roll; a punch at a man stepping in lands +2. Each result line shows the number of the line that decided it.',
     'Gone on that page: the punch-alone penalty, the body bonus behind a high guard, the head-after-body bonus, the broken-guard critical, the resting pile, the 12-card deck. Everyone holds the same seven basics (Jab, Cross, Left Hook, Body Jab, Guard, Slip, Step) plus the cards of his style, all of them every exchange; each punch once an exchange.',
