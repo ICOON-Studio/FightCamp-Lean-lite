@@ -52,5 +52,7 @@ with sync_playwright() as p:
         if not state()['over']: pg.click('#go'); pg.wait_for_timeout(150)
     played = pg.evaluate('window.core2Played || []'); import collections, re as _re
     c = collections.Counter(_re.sub(r'^(red|blue)_', '', x) for x in played); print('clips played', len(played), '| kinds', len(c), '|', ', '.join(f'{k} {v}' for k, v in sorted(c.items()) if _re.search('roll|slip|circle|step|back|feint', k)))
+    for i, x in enumerate(played):   # S586: a knockdown is the landed run to its contact, the fall, then the get-up made for it
+        if _re.search(r'_ko(_r\d)?$', x): print('knockdown:', ' -> '.join(played[max(0, i - 1):i + 2]))
     print('exchanges played', done, 'of', NEX, '| swaps in step 2:', swaps, '| bouts finished:', bouts); print('ERRORS', json.dumps(errs[:6], indent=1))
     b.close()

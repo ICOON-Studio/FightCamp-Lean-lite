@@ -23,17 +23,6 @@
    "title": "Research: what a real out-boxer has against pressure, with numbers and fights",
    "brief": "ops/research/TASK_OUTBOX1.md",
    "note": "S585 13:50: 0 characters after 330 min (Kalli SQ351 the same, 388 min); Dola's app is closed"
-  },
-  "KDPIC2": {
-   "id": "KDPIC2",
-   "status": "running",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab KDPIC1 worker)",
-   "started": "2026-11-30T14:05",
-   "eta": "2-3 h",
-   "title": "The knockdown in pictures: he goes down where he stands (Mid, Close) and he gets up",
-   "brief": "ops/research/TASK_KDPIC2.md",
-   "note": "Launched under the name KDPIC1 by mistake (that is the S564 / S566 task): the worker reads the working copy of TASK_KDPIC1.md and will write docs/KDPIC1_RESULT.md - at collection move it to docs/KDPIC2_RESULT.md and restore both old files from git."
   }
  },
  "codex_budget": {

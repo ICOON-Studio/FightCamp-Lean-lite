@@ -6,14 +6,14 @@
   "id": "S585",
   "owner": "claude",
   "updated": "2026-11-30",
-  "summary": "S585: the owner approved the plan ('Yes, do the cut list'). The cut list is checked against the code (25 live rules: 14 kept, 7 cut, 3 folded, 1 changed) and built as a fight beside core2: core3 (proto/twohands/core/core3_rules.mjs, page core3.html v0.585.1) - five lines decide everything and stay in view, seven basics for everyone + style cards, no deck, momentum, hurt marks, the knockdown. 8 seeds a bot: Silk / Iron / Ghost 53 / 47 / 50 on the stronger bot and 53 / 46 / 51 on the default one, every pairing 47-59 (core2: 38 / 61 / 52, Silk v Iron 24), punches blocked 23-24% (core2 43%), a random line 0-1%. Still OUT of the plan's bars: bouts ending early on the stronger bot (45%, bar 40; 34% default) and beats with nothing happening (10-11%, bar under 10); draws 11-13%. The cuts ALONE made core2 worse (Silk 23%). A fixed line (hold the guard, throw one punch) won 41-63% until the bot got a memory of his last line (now 2%). His OK on the cut list: Q-S294-360.",
-  "last_working_commit": "7b73796fe",
-  "verified_playable": "core3.html v0.585.1: played in Edge at 1920x945 and 1360x633 (no scroll, nothing clipped, 0 errors over 160 random exchanges and 13 bouts with core2_page_random.py; a knockdown played with its KO and get-up pictures). core3_check.mjs: 36 fixed exchanges ok. core2.html v0.584.3 unchanged (12 random exchanges, 0 errors). NOT played by the owner yet.",
-  "incomplete_blocked": "His OK on the cut list (Q-S294-360) and his play of core3.html. KDPIC2 (the knockdown pictures worker) was still rendering at the wrap-up. core3 has no vs-Claude (no match server). Two bars out (early endings on the stronger bot, empty beats). John and Kalli wrote nothing in 5.5 / 6.5 hours; Dola's app was closed.",
-  "next_action": "METHOD (S584 + S585): THE FIGHT MUST READ FROM THE CARDS ON THE TABLE - core3 is the cut list as a fight (five lines in view, seven basics, momentum, hurt marks, the knockdown; 53 / 47 / 50 and 53 / 46 / 51 over 8 seeds a bot). NO NEW RULE GOES INTO core2; a new rule in core3 must be a line of the table or printed on a card. Next: his answer to Q-S294-360 and his play of core3.html; collect KDPIC2; then the two bars still out (45% early on the stronger bot, 10-11% empty beats), the pressure fighter's heavy punches as his finishers, the check hook for the out-fighter, one result line a beat, two critics at 8. METHOD (measured): read pairings, 4+ seeds a bot AND the fixed lines beside every round (a perfect style table hid a never-thinking line winning half its bouts); a cut is measured with its replacement.",
+  "summary": "LATE S585 (he played core3 and steered it, v0.585.2-.7): what momentum does, the plan cost on the bar and beats, reach + speed on the punch cards, the row of what his man can throw + what he did last time, ONE step (no confirmation), the KNOCKDOWN only on a hurt man with the round going on (three end the bout), deck3.html (every card) and BEATS: 1 at a time by default (2 and 4 selectable). Measured, one step, 4 seeds a bot: 1 beat 50/50/51 and 49/48/53, a strong thinker beats a weak one 97% (4 beats 87%); 2 beats 65/35/50 NOT balanced. Note: ops/research/LUCK_SKILL_S585.md. S585: the owner approved the plan ('Yes, do the cut list'). The cut list is checked against the code (25 live rules: 14 kept, 7 cut, 3 folded, 1 changed) and built as a fight beside core2: core3 (proto/twohands/core/core3_rules.mjs, page core3.html v0.585.1) - five lines decide everything and stay in view, seven basics for everyone + style cards, no deck, momentum, hurt marks, the knockdown. 8 seeds a bot: Silk / Iron / Ghost 53 / 47 / 50 on the stronger bot and 53 / 46 / 51 on the default one, every pairing 47-59 (core2: 38 / 61 / 52, Silk v Iron 24), punches blocked 23-24% (core2 43%), a random line 0-1%. Still OUT of the plan's bars: bouts ending early on the stronger bot (45%, bar 40; 34% default) and beats with nothing happening (10-11%, bar under 10); draws 11-13%. The cuts ALONE made core2 worse (Silk 23%). A fixed line (hold the guard, throw one punch) won 41-63% until the bot got a memory of his last line (now 2%). His OK on the cut list: Q-S294-360.",
+  "last_working_commit": "b92ef7c4b",
+  "verified_playable": "core3.html v0.585.7: one step, Beats 1 / 2 / 4, played in Edge at 1920x945 and 1360x633 (no scroll, the board fits in every phase, 0 page errors over 20 + 8 + 6 + 10 random exchanges); a hurt fighter knocked down, got up, the round went on; core3_check.mjs 39 fixed exchanges ok; deck3.html fits both sizes. core2.html untouched (4 exchanges, 0 errors). core3.html v0.585.1: played in Edge at 1920x945 and 1360x633 (no scroll, nothing clipped, 0 errors over 160 random exchanges and 13 bouts with core2_page_random.py; a knockdown played with its KO and get-up pictures). core3_check.mjs: 36 fixed exchanges ok. core2.html v0.584.3 unchanged (12 random exchanges, 0 errors). NOT played by the owner yet.",
+  "incomplete_blocked": "He has not played v0.585.6-.7. 'Play it live on Chrome with Dola' is NOT built: core3 has no match server and Dola's app is closed (no debug port 9333). On 1 beat: draws 10-14%, the counters-only line 14-19%, 72 presses of Fight! a bout. 2 beats needs the out-fighter rebalanced. His OK on the cut list (Q-S294-360) and his play of core3.html. KDPIC2 (the knockdown pictures worker) was still rendering at the wrap-up. core3 has no vs-Claude (no match server). Two bars out (early endings on the stronger bot, empty beats). John and Kalli wrote nothing in 5.5 / 6.5 hours; Dola's app was closed.",
+  "next_action": "FIRST (S586): (1) his words on v0.585.7 - is it still a guess, and 1 beat or 2? (2) DOLALIVE1: a core3 match server (the 8801 server speaks core2) + a relay that sends each beat to Dola as text and plays its answer, shown live in a Chrome window of our own (pattern: proto/twohands/tools/gpt_league_relay.py; Dola = ops/Tools/cici/cici.py, the app must be started with its debug port - ask him before `launch`, it opens a window). (3) collect KDPIC2. METHOD (S584 + S585): THE FIGHT MUST READ FROM THE CARDS ON THE TABLE - core3 is the cut list as a fight (five lines in view, seven basics, momentum, hurt marks, the knockdown; 53 / 47 / 50 and 53 / 46 / 51 over 8 seeds a bot). NO NEW RULE GOES INTO core2; a new rule in core3 must be a line of the table or printed on a card. Next: his answer to Q-S294-360 and his play of core3.html; collect KDPIC2; then the two bars still out (45% early on the stronger bot, 10-11% empty beats), the pressure fighter's heavy punches as his finishers, the check hook for the out-fighter, one result line a beat, two critics at 8. METHOD (measured): read pairings, 4+ seeds a bot AND the fixed lines beside every round (a perfect style table hid a never-thinking line winning half its bouts); a cut is measured with its replacement.",
   "next_acceptance": "The owner has answered Q-S294-360 and played core3.html. KDPIC2 collected (strips read, the page plays its runs). Then every bar of CORE_SCOPE_S584 P1 in on both bots with the fixed lines under 10%, and two fresh critics at 8 / 8.",
-  "awaiting_operator": "Q-S294-360: the cut list as a fight - keep going this way (try 127.0.0.1:8797/core3.html)? Q-S294-358: mirror the ring picture. His play of core3.html against core2.html. Suspend the old Render site.",
-  "what": "S585: the owner approved the plan ('Yes, do the cut list'). The cut list is checked against the code (25 live rules: 14 kept, 7 cut, 3 folded, 1 changed) and built as a fight beside core2: core3 (proto/twohands/core/core3_rules.mjs, page core3.html v0.585.1) - five lines decide everything and stay in view, seven basics for everyone + style cards, no deck, momentum, hurt marks, the knockdown. 8 seeds a bot: Silk / Iron / Ghost 53 / 47 / 50 on the stronger bot and 53 / 46 / 51 on the default one, every pairing 47-59 (core2: 38 / 61 / 52, Silk v Iron 24), punches blocked 23-24% (core2 43%), a random line 0-1%. Still OUT of the plan's bars: bouts ending early on the stronger bot (45%, bar 40; 34% default) and beats with nothing happening (10-11%, bar under 10); draws 11-13%. The cuts ALONE made core2 worse (Silk 23%). A fixed line (hold the guard, throw one punch) won 41-63% until the bot got a memory of his last line (now 2%). His OK on the cut list: Q-S294-360."
+  "awaiting_operator": "His play of core3.html v0.585.7 (Ctrl+F5): still a guess? 1 beat or 2? Dola's app open with its debug port for the live match. Q-S294-360: the cut list as a fight - keep going this way (try 127.0.0.1:8797/core3.html)? Q-S294-358: mirror the ring picture. His play of core3.html against core2.html. Suspend the old Render site.",
+  "what": "LATE S585 (he played core3 and steered it, v0.585.2-.7): what momentum does, the plan cost on the bar and beats, reach + speed on the punch cards, the row of what his man can throw + what he did last time, ONE step (no confirmation), the KNOCKDOWN only on a hurt man with the round going on (three end the bout), deck3.html (every card) and BEATS: 1 at a time by default (2 and 4 selectable). Measured, one step, 4 seeds a bot: 1 beat 50/50/51 and 49/48/53, a strong thinker beats a weak one 97% (4 beats 87%); 2 beats 65/35/50 NOT balanced. Note: ops/research/LUCK_SKILL_S585.md. S585: the owner approved the plan ('Yes, do the cut list'). The cut list is checked against the code (25 live rules: 14 kept, 7 cut, 3 folded, 1 changed) and built as a fight beside core2: core3 (proto/twohands/core/core3_rules.mjs, page core3.html v0.585.1) - five lines decide everything and stay in view, seven basics for everyone + style cards, no deck, momentum, hurt marks, the knockdown. 8 seeds a bot: Silk / Iron / Ghost 53 / 47 / 50 on the stronger bot and 53 / 46 / 51 on the default one, every pairing 47-59 (core2: 38 / 61 / 52, Silk v Iron 24), punches blocked 23-24% (core2 43%), a random line 0-1%. Still OUT of the plan's bars: bouts ending early on the stronger bot (45%, bar 40; 34% default) and beats with nothing happening (10-11%, bar under 10); draws 11-13%. The cuts ALONE made core2 worse (Silk 23%). A fixed line (hold the guard, throw one punch) won 41-63% until the bot got a memory of his last line (now 2%). His OK on the cut list: Q-S294-360."
  },
  "next": "S586: see NEXT_SESSION_PROMPT.md - his answer to Q-S294-360 and his play of core3.html; collect KDPIC2; then the two bars still out, the pressure fighter's finishers, the check hook, one result line a beat, two critics at 8.",
  "assessment": {
@@ -5506,7 +5506,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-11-30 S585",
+  "updated": "2026-11-30",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5718,16 +5718,28 @@
   ],
   "next": [
    {
-    "id": "CUTOK1",
+    "id": "COREPLAY6",
     "who": "operator",
-    "title": "Your answer (Q-360): the cut list as a fight - keep going this way? (kept 14, cut 7, folded 3, changed 1)",
+    "title": "Your play: core3.html v0.585.7 - one step, 1 beat at a time, the knockdown only on a hurt man. Still a guess?",
     "after": ""
    },
    {
-    "id": "COREPLAY5",
-    "who": "operator",
-    "title": "Your play: core3.html v0.585.1 against core2.html - five lines in view, momentum, hurt marks, the knockdown",
-    "after": ""
+    "id": "DOLALIVE1",
+    "who": "claude",
+    "title": "Play core3 live in Chrome against Dola: a match server for core3 and a relay to Dola's chat",
+    "after": "Dola's app open"
+   },
+   {
+    "id": "ONEBEAT1",
+    "who": "claude",
+    "title": "1 beat at a time: fewer draws, the slip-and-counter line under 10%, fewer presses a bout",
+    "after": "COREPLAY6"
+   },
+   {
+    "id": "TWOBEAT1",
+    "who": "claude",
+    "title": "2 beats at a time: rebalance the out-fighter (65% today) if he prefers 2",
+    "after": "COREPLAY6"
    },
    {
     "id": "FLIP1",
@@ -6340,6 +6352,12 @@
    }
   },
   "done_recently": [
+   {
+    "id": "S585E",
+    "who": "claude",
+    "title": "core3 v0.585.2-.7: he played and steered it - one step, the knockdown on a hurt man, his options row, the cards page, 1 beat at a time",
+    "after": ""
+   },
    {
     "id": "S585A",
     "who": "claude",

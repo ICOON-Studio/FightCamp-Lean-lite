@@ -4,6 +4,11 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.586.1', date: '2026-11-30', items: [
+    'core3.html, the knockdown in pictures: the man goes down where he stands at Mid and Close too, and he GETS UP - on his back, over onto his knees, one knee, up, guard. The punch plays to its contact, then the fall, then the get-up. A knockdown that ends the bout has no get-up.',
+    'core3.html: the knockdown pictures were drawn at half size - fixed.',
+    'core3.html: the two men stay where they stand. At Mid and Close both men used to shift to the side for every red punch, step, slip or roll and back again - fixed.',
+  ] },
   { v: '0.585.7', date: '2026-11-30', items: [
     'core3.html: BEATS - top left you choose how many beats you plan before you see what happened: 1 at a time (the new default), 2, or 4 (the old way). A round is 24 beats either way. Measured: with 1 beat the three styles are level (50 / 50 / 51) and a strong thinker beats a weak one 97% of the time (87% with 4 beats). With 2 beats the out-fighter is too strong today (65%).',
     'core3.html: the fighter and Beats choices moved to the top left, so the round and the score are no longer covered.',

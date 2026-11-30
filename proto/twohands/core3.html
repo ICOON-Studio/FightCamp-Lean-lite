@@ -24,7 +24,7 @@ select{font:inherit;font-size:16px;background:#232835;color:var(--txt);border:1p
 .num{font-variant-numeric:tabular-nums;font-weight:700}.brk{color:var(--red);font-weight:800}
 #mid{text-align:center}#hud{position:absolute;top:2px;left:0;right:0;text-align:center;pointer-events:none}#hud .rd{font-size:18px;color:var(--dim);display:inline}#hud .sc{font-size:28px;font-weight:800;color:var(--gold);display:inline;margin-left:14px;pointer-events:auto}
 #arena{width:480px;height:210px;margin:0 auto;border-radius:14px;background:radial-gradient(ellipse at 50% 70%,#33405e 0%,#151b28 75%);overflow:hidden;position:relative;border:2px solid #2d3d5e}
-#arena img{position:absolute;left:57px;top:-40px;width:320px}#arena .cap{z-index:2;font-size:15px !important;position:absolute;top:4px;left:0;right:0;text-align:center;font-size:16px;font-weight:700;color:var(--gold);text-shadow:0 1px 3px #000}
+#arena img{position:absolute;left:57px;top:-40px;width:320px}#arena img.wide{left:-103px;width:640px}#arena.flip img{transform:scaleX(-1)}#arena .cap{z-index:2;font-size:15px !important;position:absolute;top:4px;left:0;right:0;text-align:center;font-size:16px;font-weight:700;color:var(--gold);text-shadow:0 1px 3px #000}
 #ring{display:flex;gap:4px;justify-content:center;position:absolute;bottom:8px;left:0;right:0}#ring div{width:30px;height:22px;border-radius:8px;background:#1f2b45;border:2px solid #2d3d5e;display:flex;align-items:center;justify-content:center}
 #ring div.rope{background:#3a2430;border-color:#6a3346}#ring b{width:16px;height:16px;border-radius:50%}
 #rng{font-size:18px;font-weight:800;color:var(--gold);position:absolute;bottom:34px;left:0;right:0;text-shadow:0 1px 3px #000}
@@ -145,7 +145,7 @@ const BAR_TXT = { Head: 'Head health. At 0 he is knocked out. Under the white ma
 const fighterTip = () => ids.map((id) => `<b>${POOL[id].n}</b> - ${STYLE_TXT[POOL[id].style]}<br><span style="color:var(--dim)">${Object.entries(POOL[id].a).map(([k, v]) => k + ' ' + v).join(', ')}</span>`).join('<br><br>');
 const TY = (id) => { const c = CARDS[id]; return c.t === 'S' ? ['PUNCH', 'P'] : c.t === 'F' ? ['FEINT', 'F'] : c.t === 'M' ? ['MOVE', 'M'] : c.t === 'R' ? ['READ', 'R'] : ['GUARD', 'D']; };
 const SHAPE = { P: 'punch - open', PD: 'punch, then cover', DP: 'counter', MP: 'step in & punch', PM: 'punch & step out', D: 'guard all exchange', M: 'step', MD: 'step + guard', DM: 'guard + step', F: 'feint', FD: 'feint, then cover', DF: 'guard + feint', MF: 'step + feint', FM: 'feint + step' };
-if (new URLSearchParams(location.search).get('flip')) document.getElementById('aimg').style.transform = 'scaleX(-1)';   /* S584 try-out (?flip=1): the ring picture mirrored, so YOUR man (blue) stands on the left, under your bars */
+if (new URLSearchParams(location.search).get('flip')) document.getElementById('arena').classList.add('flip');   /* S584 try-out (?flip=1): the ring picture mirrored, so YOUR man (blue) stands on the left, under your bars */
 const VS = false, SRV = 'http://127.0.0.1:' + (+new URLSearchParams(location.search).get('srv') || 8801);   /* S582 owner: 'can you play vs me ?' - side 0 here, Claude plays side 1 */
 const api = async (path, body) => (await fetch(SRV + path, body ? { method: 'POST', body: JSON.stringify(body) } : {})).json();
 const SV = { claudeHere: false, botIn: 0, seat: '' }, seen = (s) => { SV.claudeHere = !!s.claudeHere; SV.botIn = s.botIn || 0; };   /* S583: who is in the other corner - Claude, or the house bot when he is away */
@@ -270,28 +270,46 @@ function wireSlots() { for (const el of document.querySelectorAll('#myLane .slot
 const ROWS = [[/guard takes|hand is punching/, 1], [/beaten to it/, 2], [/slips the|rolls under|reads it wrong/, 3], [/^.+: Feint - /, 4], [/walks onto it/, 5]];
 const rowOf = (t) => { const r = ROWS.find(([re]) => re.test(t)); return r ? `<b style="color:var(--gold);margin-right:6px" data-tip="Line ${r[1]} of the table above the beats.">${r[1]}</b>` : /KNOCKDOWN/.test(t) ? '<b style="color:var(--red);margin-right:6px">!</b>' : ''; };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-let RUNS = {}; fetch('img/anim/frames.json').then((r) => r.json()).then((j) => { RUNS = j.runs; idle(); }).catch(() => {});
+let RUNS = {}, CAM = null; fetch('img/anim/frames.json').then((r) => r.json()).then((j) => { RUNS = j.runs; CAM = j.camera || null; idle(); }).catch(() => {});
 const FAM = { stiff: 'jab', jab: 'jab', cross: 'cross', bjab: 'body_jab', hook: 'lead_hook', rhook: 'rear_hook', bhook: 'body_hook', upper: 'rear_uppercut', over: 'overhand' };
 const ALT = { slipped: 'missed', rolled: 'missed', short: 'missed', leaned: 'missed', ko: 'landed' };
 function runFor(color, base, out, d) { const tries = []; for (const o of [out, ALT[out], 'landed'].filter(Boolean)) { const n = `${color}_${base}${o ? '_' + o : ''}`; if (out !== 'short' && d <= 2) tries.push(`${n}_r${d}`); tries.push(n); }
   return tries.find((n) => RUNS[n]) || null; }
-function idle() { const d = G ? Math.max(1, G.d) : 3, r = (d <= 2 && RUNS[`blue_guard_bob_r${d}`]) || RUNS['blue_guard_bob'] || RUNS['blue_guard'];   /* S584: the hold at the range the men stand at */ if (r) $('aimg').src = 'img/anim/' + r.files[0]; $('acap').textContent = ''; }
+function idle() { const d = G ? Math.max(1, G.d) : 3, r = (d <= 2 && RUNS[`blue_guard_bob_r${d}`]) || RUNS['blue_guard_bob'] || RUNS['blue_guard'];   /* S584: the hold at the range the men stand at */ if (r) show(r.files[0], false, 0); $('acap').textContent = ''; }
 // which animations a beat plays: each punch with its outcome read from the beat's lines, in the order they happened
 function scene(b, D) { const d = D.p, lines = L.filter((l) => l.b === b).map((l) => l.t), out = [], names = [G.f[0].n, G.f[1].n], plans = [mine[b] || [], his[b] || []];
   for (const k of [0, 1]) { const color = k ? 'red' : 'blue', att = names[k], def = names[1 - k], pu = plans[k].find((id) => CARDS[id].t === 'S'), nm = pu && CARDS[pu].n;
     if (pu) { const find = (str) => lines.findIndex((t) => t.includes(str)); let o = null, at = -1;
       for (const [str, oc] of [[`${att}: ${nm} lands`, 'landed'], [`moves into the ${nm}`, 'landed'], [`${def}'s guard takes the ${nm}`, 'blocked'], [`${att}: ${nm} falls short`, 'short'], [`${def} slips the ${nm}`, 'slipped'], [`${def} rolls under the ${nm}`, 'rolled']]) { const i = find(str); if (i >= 0 && (at < 0 || i < at)) { o = oc; at = i; } }
       if (o === 'landed' && lines.some((t) => t.includes(`${att} wins by`) || t.includes(`KNOCKDOWN: ${att}'s counter`) || t.includes(`KNOCKDOWN: ${def} walked onto the ${nm}`))) o = 'ko';
-      if (o) { const down = o === 'ko' && !lines.some((t) => t.includes(`${att} wins by`)), r = runFor(color, FAM[pu], o, d); if (r) out.push({ at, r, cap: `${att}: ${nm} - ${down ? 'KNOCKDOWN' : o === 'short' ? 'out of reach' : o}` });
-        if (down) { const gc = k ? 'blue' : 'red', g = [d <= 2 ? `${gc}_getup_r${d}` : `${gc}_getup`, `${gc}_getup`].find((x) => RUNS[x]); if (g) out.push({ at: at + 0.5, r: g, cap: `${def} beats the count` }); }   /* KDPIC1: he gets up (the run is played when the pictures exist) */
+      if (o) { const down = o === 'ko' && !lines.some((t) => t.includes(`${att} wins by`)), cap = `${att}: ${nm} - ${down ? 'KNOCKDOWN' : o === 'short' ? 'out of reach' : o}`;
+        (o === 'ko' ? koRuns(color, FAM[pu], d, down) : [{ r: runFor(color, FAM[pu], o, d) }]).forEach((x, i) => { if (x.r) out.push({ ...x, at: at + i / 10, cap: x.up ? `${def} beats the count` : cap }); });
         continue; } }
     const mv = plans[k].find((id) => CARDS[id].t === 'M'), rd = plans[k].find((id) => CARDS[id].t === 'R'), ft = plans[k].includes('feint');
     const first = plans[k][0] === mv, end = first ? D.p : D.z, side = mv && !CARDS[mv].d, sb = mv && `${color}_${side ? 'circle_out' : CARDS[mv].d < 0 ? 'step_in' : 'back_off'}`, at = (n, dd) => [dd <= 2 ? `${n}_r${dd}` : n, n];   /* ROLLPIC1 (S584): Circle Out, Slip and Roll have their own pictures, made at each range (plain = Long, _r2 Mid, _r1 Close) */   /* a step run is named by the range it ENDS at (ring_ui stepChain): step in _r2 Mid, _r1 Close; back off _r2, _r3 */
     const r = mv ? (side ? [...at(sb, d), `${color}_back_off`] : [`${sb}_r${end}`, sb]).find((n) => RUNS[n]) : rd ? [...at(`${color}_${rd}`, d), `${color}_slip_in`].find((n) => RUNS[n]) : ft ? [`${color}_feint_r${d}`, `${color}_feint`].find((n) => RUNS[n]) : null;
     if (r && RUNS[r]) out.push({ at: 99 + k, r, cap: `${att}: ${CARDS[mv || rd || 'feint'].n}` }); }
   return (out.some((x) => /KNOCKDOWN/.test(x.cap)) ? out.filter((x) => x.at < 99) : out).sort((x, y) => x.at - y.at); }   /* after a knockdown nothing else of that beat is shown */
-async function playScene(list) { if (!list.length) { await wait(700); return; } for (const { r, cap } of list) { const run = RUNS[r]; (window.core2Played ||= []).push(r); $('acap').textContent = cap;   /* core2Played: read by the browser checks */
-    for (const f of run.files) { $('aimg').src = 'img/anim/' + f; await wait(75); } await wait(380); } }
+/* KDPIC2 (S586): a knockdown plays the landed run up to its contact, the fall from the contact, then the get-up made for THAT fall
+   (one a range at Mid and Close; at Long one a punch, the cross's has the plain name). A bout-ending knockdown has no get-up. */
+function koRuns(color, base, d, up) { const ko = runFor(color, base, 'ko', d), m = ko && /_ko(_r\d)?$/.exec(ko), out = []; if (!m) return [{ r: ko }];
+  const rg = m[1] || '', ld = `${color}_${base}_landed${rg}`, gc = color === 'red' ? 'blue' : 'red', g = up && (rg ? [`${gc}_getup${rg}`] : [`${gc}_getup_${base}`, `${gc}_getup`]).find((x) => RUNS[x]);
+  if (RUNS[ld] && RUNS[ld].contact > 0) out.push({ r: ld, to: RUNS[ld].contact }); out.push({ r: ko }); if (g) out.push({ r: g, up: 1 }); return out; }
+/* the knockdown and get-up pictures are twice as wide about the same middle: the picture node is swapped whole, already decoded, so no picture is ever drawn at the wrong width */
+async function show(f, wide, m) { const a = $('aimg'), src = 'img/anim/' + f; if (a.classList.contains('wide') === !!wide) { a.src = src; slideTo(a, m); return; }
+  const im = new Image(); im.src = src; try { await im.decode(); } catch (e) { /* a missing picture: the swap still happens */ } im.id = 'aimg'; im.alt = ''; if (wide) im.className = 'wide'; slideTo(im, m); $('aimg').replaceWith(im); }
+/* S586: THE MEN STAY WHERE THEY STAND. The holds and blue's runs are made with red on his spot and blue stood in at the range; red's runs (and the
+   get-up after red's knockdown) are made with BLUE on his spot and red stood in, so at Mid and Close the pair sat 36 / 56 px to the side for every
+   red picture. A red picture is slid back by the range's metres (the picture tools' table, as ring_ui.js); a red step slides with its own metres. */
+const RANGE_M = { 3: 0, 2: 0.355, 1: 0.55 };
+function slideM(r, t) { if (/^red_/.test(r) === /_getup/.test(r)) return 0; const m = /_r(\d)$/.exec(r), rg = m ? +m[1] : 3, st = /^red_(step_in|back_off)/.exec(r); if (!st) return -RANGE_M[rg];
+  const to = m ? rg : st[1] === 'step_in' ? 2 : 3, from = st[1] === 'step_in' ? Math.min(3, to + 1) : Math.max(1, to - 1); return -(RANGE_M[from] + (RANGE_M[to] - RANGE_M[from]) * t); }
+function slideTo(a, m) { const k = 320 / ((CAM && CAM.render_px) || 768), fl = $('arena').classList.contains('flip') ? -1 : 1; a.style.translate = m && CAM && CAM.axis_px ? `${(m * CAM.axis_px[0] * k * fl).toFixed(1)}px ${(m * CAM.axis_px[1] * k).toFixed(1)}px` : ''; }
+const warm = (fs) => Promise.race([Promise.all(fs.map((f) => { const im = new Image(); im.src = 'img/anim/' + f; return im.decode().catch(() => {}); })), wait(1500)]);   /* every picture of the beat is in memory before the first is shown */
+async function playScene(list) { if (!list.length) { await wait(700); return; } await warm(list.flatMap(({ r, to }) => RUNS[r].files.slice(0, to || undefined))); for (const { r, cap, to, up } of list) { const run = RUNS[r], wide = /_ko(_r\d)?$|_getup|_knockdown$/.test(r), n = to || run.files.length, sp = up ? 400 : wide ? 1000 : 0; (window.core2Played ||= []).push(r); $('acap').textContent = cap;   /* core2Played: read by the browser checks */
+    for (let i = 0; i < n; i++) { await show(run.files[i], wide, slideM(r, (run.offs[i] - run.offs[0]) / (run.offs[run.files.length - 1] - run.offs[0] || 1))); await wait(sp && i + 1 < n ? Math.max(60, (run.offs[i + 1] - run.offs[i]) * sp) : 75); }   /* the fall at its own speed (1.4 s), the get-up in 2.6 s (the count is not sat through) */
+    if (!to) await wait(380); } }
+window.core3Ko = (color, base, d, up) => koRuns(color, base, d, up); window.core3Play = (list) => playScene(list);   /* tests only */
 async function go() { if (phase === 'result') { if (G.over) return; phase = SH ? 'shape' : 'plan'; myShapes = []; hisShapes = null; line = []; his = []; mine = []; L = []; shown = -1; render(); return; }
   if (phase === 'shape') { if (!line.length) return; held = null; myShapes = line.map((sl) => beatShape(sl.map((x) => x.id)));   /* S584: the shapes are read from the cards he combined */
     if (VS) { phase = 'wait'; render(); const r = await api('/shapes', { side: 0, shapes: myShapes }); if (r.error) { phase = 'shape'; render(); $('hint').textContent = 'Not accepted: ' + r.error; return; }
