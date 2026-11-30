@@ -4,6 +4,16 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.582.18', date: '2026-11-30', items: [
+    'Shape reveal: you now see ONE of his beats (and he sees one of yours) - the rest stay "?", and you no longer see how many beats he planned. Measured: seeing all his shapes let a reader win 80% of bouts against a player who does not read; one beat is a fair tell (+6 over seeing nothing).',
+  ] },
+  { v: '0.582.17', date: '2026-11-30', items: [
+    'THE SHAPE REVEAL (your idea): step 1, both of you choose the shape of each beat in secret (Attack, Attack + guard, Attack + step, Defence, Step); Show shapes flips both; step 2, fill your beats with cards that fit; then Fight!. A feint looks like an attack and combines only with a step. Works against Claude too (?vs=claude).',
+    'Each beat is one card split by a diagonal line: HANDS top-left (the punch, the guard, or "down"), FEET bottom-right (the step, or "Planted"). Small 1 and 2 show the order when two cards share a beat.',
+  ] },
+  { v: '0.582.16', date: '2026-11-30', items: [
+    'Combining makes sense now: a guard combined with a punch is the hand that is NOT punching. Cross (right hand) + any guard = Left Hand Up: it blocks his right-hand punches that beat. Jab (left hand) + any guard = Right Hand Up: it blocks his jab and left hook. Drop any guard on a punch and it turns into the right one. Every style still 44-55%.',
+  ] },
   { v: '0.582.15', date: '2026-11-30', items: [
     'NEW PAGE train.html - your athlete. Pick his body (Lean, Strong, Even); he knows only the basics. Each week gives 3 points: learn a move (1), train it to 2 or 3 copies in your deck (2, 3), sharpen a punch (+1 damage, 4), or +1 to an attribute (3). "Fight a bout" takes him into core2 with the deck you trained; the result goes on his record.',
   ] },

@@ -55,6 +55,12 @@ select{font:inherit;font-size:16px;background:#232835;color:var(--txt);border:1p
 .card .ty{font-size:14px;font-weight:800;letter-spacing:1.5px}.card .nm{font-size:23px;font-weight:800;line-height:1.1;margin:6px 0 auto}
 .card .ft{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}.card .gem{width:42px;height:42px;border-radius:50%;background:var(--gold);color:#1a1a1a;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center}
 .card .dm{font-size:19px;font-weight:800;color:#ff8f8a;white-space:nowrap}.card .why{position:absolute;left:8px;right:8px;bottom:58px;font-size:14px;color:#ff8f8a;font-weight:700}
+.beatcard{position:relative;height:96px;border-radius:12px;border:2px solid #4a5262;overflow:hidden;background:linear-gradient(to bottom right,#2b3242 0%,#2b3242 49.4%,#8a94a8 49.4%,#8a94a8 50.6%,#1c2638 50.6%,#1c2638 100%)}
+.beatcard .half{position:absolute;max-width:62%;font-weight:800;font-size:18px;line-height:1.15}.beatcard .bh{top:6px;left:12px}.beatcard .bf{bottom:6px;right:12px;text-align:right}
+.beatcard small{display:block;font-size:11px;letter-spacing:1.5px;color:var(--dim);font-weight:800}.beatcard i{color:#7b8496;font-weight:700;font-style:normal}.beatcard b[data-take]{cursor:pointer}.beatcard b[data-take]:hover{color:var(--gold)}
+.beatcard .o{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--gold);color:#1a1a1a;font-size:12px;text-align:center;line-height:18px;margin-right:4px;vertical-align:2px}
+.shp{width:150px;height:110px;border-radius:14px;border:3px solid #3a4150;background:linear-gradient(180deg,#262c39,#1c2029);display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;font-weight:800;cursor:pointer;padding:8px;flex:none}.shp:hover{border-color:var(--gold);transform:translateY(-6px)}
+.bigshape{font-size:24px;font-weight:900;text-align:center;color:#ffb4b2;letter-spacing:.5px}.bigshape.me{color:#9cc2ff}.shapehdr{position:absolute;top:6px;left:84px;font-size:14px;font-weight:800;color:var(--gold);letter-spacing:.5px}
 .card.small{width:112px;height:150px}.card.small .nm{font-size:17px}.card.small .gem{width:34px;height:34px;font-size:18px}.card.small .nm{font-size:20px}
 #tip{position:fixed;left:0;top:0;width:440px;pointer-events:none;background:#11141b;border:2px solid var(--gold);border-radius:14px;padding:14px 16px;font-size:18px;display:none;z-index:9}
 #rules{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:10}#rules div{background:#161a22;border:2px solid var(--gold);border-radius:16px;padding:22px 30px;max-width:900px;font-size:19px}#rules li{margin:8px 0}
@@ -74,9 +80,11 @@ select{font:inherit;font-size:16px;background:#232835;color:var(--txt);border:1p
 </div>
 <div id="tip"></div>
 <div id="rules"><div><h2 style="margin-top:0;color:var(--gold)">How an exchange works</h2><ol>
-  <li>You and he each plan up to 4 beats in secret. Press Fight! and both plans play out together, beat by beat.</li>
+  <li>Step 1: you and he each choose the SHAPE of up to 4 beats in secret - Attack, Attack + guard, Attack + step, Defence or Step. Press Show shapes: you both see each other\'s shapes. A feint looks like an attack.</li>
+  <li>Step 2: fill each of your beats with cards that fit its shape, in secret. Press Fight! and both plans play out together, beat by beat.</li>
   <li>In a beat: steps happen first, then punches - the faster punch lands first (jab fast; cross and hooks medium; uppercut and overhand slow).</li>
   <li>Put two cards in one beat to combine them. The order matters: guard or read, then punch = a counter. Punch, then guard = punch and cover. Step, then punch = step in and punch. Punch, then step = punch and step out.</li>
+  <li>A guard combined with a punch is always the hand that is NOT punching: throw a right-hand punch (cross, right hook, overhand, uppercut) and your LEFT hand stays up - it blocks his right-hand punches that beat. Throw a left-hand punch (jab, left hook) and your RIGHT hand stays up - it blocks his jab and left hook. Drop any guard on a punch and the game turns it into the right one.</li>
   <li>High Guard blocks his head punches, Low Guard his body punches. Right Hand Up blocks his left hand (jab, left hook); Left Hand Up his right hand (cross, right hook, overhand, uppercut).</li>
   <li>A punch with nothing combined leaves you open: his punches that beat land +1. Stepping in onto his punch: +2.</li>
   <li>Everything costs stamina from one pool for the whole bout. Between exchanges you get some back.</li></ol>
@@ -84,8 +92,8 @@ select{font:inherit;font-size:16px;background:#232835;color:var(--txt);border:1p
 <div id="over"></div>
 <script src="version.js"></script>
 <script type="module">
-import { newGame, exchange, CARDS, POOL, RANGE_N, RING, TUNE, EXCH, ROUNDS, SLOTS, COOL, always, kind, slotOk, costOf } from './core/core2_rules.mjs';
-import { fairPlan } from './core/core2_bots.mjs';
+import { newGame, exchange, CARDS, POOL, RANGE_N, RING, TUNE, EXCH, ROUNDS, SLOTS, COOL, always, kind, slotOk, costOf, freeGuard, shapeOf as beatShape, shapeLine, SHAPE_N } from './core/core2_rules.mjs';
+import { fairPlan, planForShapes } from './core/core2_bots.mjs';
 import { toFighter } from './core/train.mjs';
 const ATH = new URLSearchParams(location.search).get('athlete') ? JSON.parse(localStorage.pcAthlete || 'null') : null;   /* S582: the athlete trained on train.html */
 const $ = (id) => document.getElementById(id), ids = Object.keys(POOL), STN = { out: 'Out-fighter', press: 'Pressure', counter: 'Counter-puncher' };
@@ -111,18 +119,32 @@ const TY = (id) => { const c = CARDS[id]; return c.t === 'S' ? ['PUNCH', 'P'] : 
 const SHAPE = { P: 'punch - open', PD: 'punch, then cover', DP: 'counter', MP: 'step in & punch', PM: 'punch & step out', D: 'guard all exchange', M: 'step', MD: 'step + guard', DM: 'guard + step', F: 'feint', FD: 'feint, then cover', DF: 'guard + feint', MF: 'step + feint', FM: 'feint + step' };
 const VS = new URLSearchParams(location.search).get('vs') === 'claude', SRV = 'http://127.0.0.1:8799';   /* S582 owner: 'can you play vs me ?' - side 0 here, Claude plays side 1 */
 const api = async (path, body) => (await fetch(SRV + path, body ? { method: 'POST', body: JSON.stringify(body) } : {})).json();
+const SH = true;   /* the shape reveal (vs Claude too: the server holds both shape lines) */
+const SHAPE_TXT = { A: 'Attack: a punch - or a feint. He cannot tell which.', AG: 'Attack + guard: a punch with the free hand up, or a counter (guard or read, then the punch).', AS: 'Attack + step: a punch or a feint, with a step in or out.', D: 'Defence: a guard or a read, held for the exchange.', S: 'Step: a step in or out, maybe with a guard.' };
+const FITS1 = { A: 'SF', AG: 'SDR', AS: 'SFM', D: 'DR', S: 'MD' };
+function fits(ids, sh) { if (ids.length === 2) return slotOk(ids) && beatShape(ids) === sh; return FITS1[sh].includes(CARDS[ids[0]].t); }
+const beatsReady = () => !SH || (line.length === myShapes.length && line.every((sl, n) => beatShape(sl.map((x) => x.id)) === myShapes[n]));
+let myShapes = [], hisShapes = null, hisBase = null, hisSeen = null;   /* hisSeen: what the shape show lets you see of his (null = a hidden beat) */
+function seenOf(sh) { const m = TUNE.shapeShow; if (m === 'one') { const i = Math.floor(Math.random() * sh.length); return sh.map((x, j) => (j === i ? x : null)); } if (m === 'count') return sh.map(() => null); return sh; }
+const countLine = (sh) => Object.entries(sh.reduce((o, x) => ((o[x] = (o[x] || 0) + 1), o), {})).map(([k, v]) => `${v} ${SHAPE_N[k]}`).join(', ');
 let G, line = [], held = null, phase = 'plan', mine = [], his = [], L = [], shown = -1, pre = null;   /* held: {id, i} picked up; i = hand index, -1 = a basic move */
 const used = () => line.flat().map((x) => x.i).filter((i) => i >= 0), cost = () => costOf(line.map((s) => s.map((x) => x.id)));
 function whyCard(id, i) { if (phase !== 'plan' || G.over) return 'x'; if (i >= 0 && used().includes(i)) return 'in your plan';
   if (cost() + CARDS[id].cost > G.f[0].st) return 'not enough stamina'; return ''; }
-function whySlot(n, card) { if (!card) return 'x'; if (n > line.length) return 'fill the beats in order'; if (n === line.length) return line.length >= SLOTS ? 'full' : '';
+function whySlot(n, card) { if (!card) return 'x'; if (SH) { if (n >= myShapes.length) return 'you set ' + myShapes.length + ' beats'; const ids = [...(line[n] || []).map((x) => x.id), card.id]; if (ids.length > 2 || !fits(ids, myShapes[n])) return `does not fit ${SHAPE_N[myShapes[n]]}`; }
+  if (n > line.length) return 'fill the beats in order'; if (n === line.length) return line.length >= SLOTS ? 'full' : '';
   const s = line[n]; if (s.length >= 2) return 'this beat is full'; return slotOk([s[0].id, card.id]) ? '' : `cannot combine with ${CARDS[s[0].id].n}`; }
-function place(n) { if (!held || whySlot(n, held)) return; if (n === line.length) line.push([held]); else line[n].push(held); held = null; render(); }
+function place(n) { if (!held || whySlot(n, held)) return; if (n === line.length) line.push([held]); else line[n].push(held);
+  if (TUNE.handGuard === 2 && line[n].length === 2) { const pu = line[n].find((x) => CARDS[x.id].t === 'S'), gd = line[n].find((x) => CARDS[x.id].t === 'D'); if (pu && gd) { gd.id = freeGuard(pu.id); gd.i = -1; } }   /* the free hand stays up */
+  held = null; render(); }
 const shapeOf = (ids) => ids.length === 1 && CARDS[ids[0]].t === 'R' ? `read: his first ${CARDS[ids[0]].beats === 'straight' ? 'straight' : 'hook'} misses` : SHAPE[ids.map((id) => (CARDS[id].t === 'F' ? 'F' : kind(id))).join('')] || '';
 function cardHTML(id, i, small) { const c = CARDS[id], [ty, k] = TY(id), w = whyCard(id, i), isHeld = held && held.i === i && held.id === id;
   return `<div class="card ${small ? 'small' : ''}${w && w !== 'x' ? ' no' : ''}${isHeld ? ' held' : ''}" style="border-top:8px solid var(--${k})" draggable="${!w}" data-id="${id}" data-i="${i}" data-tip="${txt(id).replace(/"/g, '&quot;')}">
     <div class="ty" style="color:var(--${k})">${ty}</div><div class="nm">${c.n}</div>${w && w !== 'x' ? `<div class="why">${w}</div>` : ''}
     <div class="ft"><div class="gem" title="stamina">${c.cost}</div>${c.dmg ? `<div class="dm">${c.dmg} dmg</div>` : ''}</div></div>`; }
+function beatCard(ids, takeable) { const two = ids.length === 2, nm = (id) => `<b ${takeable ? `data-take="${ids.indexOf(id)}" title="Take back"` : ''} style="color:var(--${TY(id)[1]})">${two ? `<span class="o">${ids.indexOf(id) + 1}</span>` : ''}${CARDS[id].n}</b>`;
+  const hands = ids.filter((id) => CARDS[id].t !== 'M'), feet = ids.filter((id) => CARDS[id].t === 'M');
+  return `<div class="beatcard" data-tip="Top: what the HANDS do. Bottom: what the FEET do (Planted = no step).${two ? ' The numbers are the order.' : ''}"><div class="half bh"><small>HANDS</small>${hands.map(nm).join('<br>') || '<i>down</i>'}</div><div class="half bf"><small>FEET</small>${feet.map(nm).join('') || '<i>Planted</i>'}</div></div>`; }
 function miniHTML(id, extra = '') { const [, k] = TY(id); return `<div class="mini" style="border-color:var(--${k})" ${extra}>${CARDS[id].n}<small>${CARDS[id].cost} stamina${CARDS[id].dmg ? ' - ' + CARDS[id].dmg + ' dmg' : ''}</small></div>`; }
 function plate(k, f) { const c = k ? 'var(--red)' : 'var(--blue)', row = (lab, v, m, col, txt2) => `<div class="row" data-tip="${BAR_TXT[lab]}" style="cursor:help"><span>${lab}</span><div class="bar"><i style="width:${Math.max(0, (100 * v) / m)}%;background:${col}"></i></div><span class="num">${txt2 ?? v + ' / ' + m}</span></div>`;
   return `<h2 style="color:${c}">${f.n}</h2><div class="sub" data-tip="${STYLE_TXT[f.style]}" style="color:var(--txt);font-size:17px">${STYLE_TXT[f.style].split(':')[0]} - ${STYLE_TXT[f.style].split(': ')[1].split('.')[0]}.</div>
@@ -136,20 +158,24 @@ function render() { const F = pre || G.f.map((f) => ({ ...f }));
   $('rng').textContent = `${RANGE_N[G.d]} (${G.d} tile${G.d > 1 ? 's' : ''})`; $('rng').dataset.tip = 'The distance between you. Close (1 tile): every punch reaches. Mid (2): jab, cross, body jab and overhand reach. Long (3): nothing reaches - step in first. The dark red squares are the ropes: you cannot step back off them (Circle Out can).';
   $('sc').dataset.tip = 'The judges\' score. Each round goes 10-9 to the fighter who did more damage. A knockout ends the bout at once.';
   // his lane
-  $('hisLane').innerHTML = `<div class="who" style="color:var(--red)">${VS ? 'CLAUDE' : 'HIM'}</div>` + Array.from({ length: SLOTS }, (_, n) => `<div class="slot ${phase !== 'plan' && n <= shown ? 'f' : ''}"><div class="bn" data-tip="His beat ${n + 1}: hidden until you press Fight!">Beat ${n + 1}</div>${phase === 'plan' || n > shown ? '<div class="back">?</div>' : his[n] ? his[n].map((id) => miniHTML(id)).join('') + `<div class="shape">${shapeOf(his[n])}</div>` : '<div class="empty">nothing</div>'}</div>`).join('');
+  $('hisLane').innerHTML = `<div class="who" style="color:var(--red)">${VS ? 'CLAUDE' : 'HIM'}</div>` + Array.from({ length: SLOTS }, (_, n) => `<div class="slot ${phase !== 'plan' && n <= shown ? 'f' : ''}"><div class="bn" data-tip="His beat ${n + 1}: hidden until you press Fight!">Beat ${n + 1}</div>${SH && hisShapes && (phase === 'plan' || phase === 'reveal' && n > shown) ? (hisSeen && !hisSeen[n] ? '<div class="back">?</div>' : hisShapes[n] ? `<div class="bigshape" data-tip="${SHAPE_TXT[hisShapes[n]]}">${SHAPE_N[hisShapes[n]].toUpperCase()}</div>` : '<div class="empty">nothing</div>') : phase === 'plan' || phase === 'shape' || n > shown ? '<div class="back">?</div>' : his[n] ? beatCard(his[n], false) + `<div class="shape">${shapeOf(his[n])}</div>` : '<div class="empty">nothing</div>'}</div>`).join('');
   // results row
   $('res').innerHTML = '<div></div>' + Array.from({ length: SLOTS }, (_, n) => { const t = phase !== 'plan' && n <= shown ? L.filter((l) => l.b === n).map((l) => `<div class="${l.t.startsWith(G.f[0].n) ? 'me' : l.t.startsWith(G.f[1].n) ? 'him' : ''}">${l.t}</div>`).join('') || '<div style="color:var(--dim)">nothing lands</div>' : ''; return `<div class="r ${t ? 'on' : ''}">${t}</div>`; }).join('');
   drawMyLane();
   // hand
-  const H = G.f[0].hand; $('hands').innerHTML = `<div class="grp"><div class="gl">BASIC</div>${always().map((id) => cardHTML(id, -1, true)).join('')}</div><div class="grp"><div class="gl">YOUR HAND</div>${H.map((id, i) => cardHTML(id, i)).join('') || '<span style="color:var(--dim)">no cards</span>'}</div>`;
+  const H = G.f[0].hand; if (phase === 'shape') { $('hands').innerHTML = `<div class="grp"><div class="gl">SHAPES</div>${Object.keys(SHAPE_N).map((k) => `<div class="shp" data-sh="${k}" data-tip="${SHAPE_TXT[k]}">${SHAPE_N[k]}</div>`).join('')}</div><div class="grp" style="opacity:.55"><div class="gl">YOUR HAND</div>${H.map((id, i) => cardHTML(id, i)).join('')}</div>`;
+    for (const el of document.querySelectorAll('.shp')) el.onclick = () => { if (myShapes.length < SLOTS) { myShapes.push(el.dataset.sh); render(); } }; } else
+  $('hands').innerHTML = `<div class="grp"><div class="gl">BASIC</div>${always().map((id) => cardHTML(id, -1, true)).join('')}</div><div class="grp"><div class="gl">YOUR HAND</div>${H.map((id, i) => cardHTML(id, i)).join('') || '<span style="color:var(--dim)">no cards</span>'}</div>`;
   $('stam').innerHTML = `Stamina this plan: <b>${cost()}</b> of ${G.f[0].st}`;
-  render.hint = () => { $('hint').textContent = phase === 'wait' ? 'Your plan is in. Claude is planning...' : phase === 'reveal' ? 'The beats play out...' : phase === 'result' ? 'Read what happened, then press Next.' : held ? `${CARDS[held.id].n} picked up: click a beat (green) to put it there - a beat with a card in it combines them.` : 'Click a card, then a beat (or drag it there). To COMBINE two moves, put the second card on a beat that already has one.'; }; render.hint();
-  $('go').textContent = phase === 'result' ? (G.over ? 'Bout over' : 'Next') : 'Fight!'; $('go').disabled = phase === 'reveal' || phase === 'wait' || (phase === 'result' && G.over); $('clear').disabled = phase !== 'plan' || !line.length;
+  render.hint = () => { $('hint').textContent = phase === 'wait' && !hisShapes ? 'Your shapes are in. Claude is choosing his...' : phase === 'shape' ? 'Step 1: choose the SHAPE of each beat (click a shape). He does the same. Then press Show shapes - you both see each other\'s shapes, then you pick the cards.' : SH && phase === 'plan' && !held ? (TUNE.shapeShow === 'count' && hisShapes ? `He plans: ${countLine(hisShapes)} - but not in which beat. ` : '') + 'Step 2: his shapes are up. Fill each of your beats with cards that fit its shape - an ATTACK of his may be a feint.' : phase === 'wait' ? 'Your plan is in. Claude is planning...' : phase === 'reveal' ? 'The beats play out...' : phase === 'result' ? 'Read what happened, then press Next.' : held ? `${CARDS[held.id].n} picked up: click a beat (green) to put it there - a beat with a card in it combines them.` : 'Click a card, then a beat (or drag it there). To COMBINE two moves, put the second card on a beat that already has one.'; }; render.hint();
+  $('go').textContent = phase === 'shape' ? 'Show shapes' : phase === 'result' ? (G.over ? 'Bout over' : 'Next') : 'Fight!'; $('go').disabled = (phase === 'shape' && !myShapes.length) || (phase === 'plan' && !beatsReady()) || phase === 'reveal' || phase === 'wait' || (phase === 'result' && G.over); $('clear').disabled = phase !== 'plan' || !line.length;
   wire(); }
 function drawMyLane() {
+  if (phase === 'shape') { $('myLane').innerHTML = `<div class="who" style="color:var(--blue)">YOU</div>` + Array.from({ length: SLOTS }, (_, n) => `<div class="slot ${myShapes[n] ? 'f' : ''}" data-s="${n}"><div class="bn">Beat ${n + 1}</div>${myShapes[n] ? `<div class="tools"><span data-rm="1" title="Remove">&#x2715;</span></div><div class="bigshape me" data-tip="${SHAPE_TXT[myShapes[n]]}">${SHAPE_N[myShapes[n]].toUpperCase()}</div>` : '<div class="empty"></div>'}</div>`).join('');
+    for (const el of document.querySelectorAll('#myLane .slot')) el.onclick = (e) => { if (e.target.closest('[data-rm]')) { myShapes.splice(+el.dataset.s, 1); render(); } }; return; }
   $('myLane').innerHTML = `<div class="who" style="color:var(--blue)">YOU</div>` + Array.from({ length: SLOTS }, (_, n) => { const s = phase === 'plan' ? line[n] : mine[n] && mine[n].map((id) => ({ id })); const w = phase === 'plan' && held ? whySlot(n, held) : 'x';
     const cls = !s ? '' : 'f', mark = held && phase === 'plan' ? (w ? (n <= line.length ? ' bad' : '') : ' ok') : '';
-    return `<div class="slot ${cls}${mark}" data-s="${n}" title="${held ? w || 'drop here' : ''}"><div class="bn">Beat ${n + 1}</div>${s ? `${phase === 'plan' ? `<div class="tools">${s.length === 2 ? '<span data-sw="1" title="Swap the order">&#8646;</span>' : ''}<span data-rm="1" title="Remove this beat">&#x2715;</span></div>` : ''}${s.map((x, j) => miniHTML(x.id, phase === 'plan' ? `data-take="${j}" title="Take back"` : '')).join('')}<div class="shape">${shapeOf(s.map((x) => x.id))}</div>${held && !w && phase === 'plan' ? '<div class="plus">+ combine here</div>' : ''}` : `<div class="empty">${held && !w ? 'Put it here' : ''}</div>`}</div>`; }).join('');
+    return `<div class="slot ${cls}${mark}" data-s="${n}" title="${held ? w || 'drop here' : ''}"><div class="bn">Beat ${n + 1}</div>${SH && phase === 'plan' && myShapes[n] ? `<div class="shapehdr">${SHAPE_N[myShapes[n]].toUpperCase()}</div>` : ''}${s ? `${phase === 'plan' ? `<div class="tools">${s.length === 2 ? '<span data-sw="1" title="Swap the order">&#8646;</span>' : ''}<span data-rm="1" title="Remove this beat">&#x2715;</span></div>` : ''}${beatCard(s.map((x) => x.id), phase === 'plan')}<div class="shape">${shapeOf(s.map((x) => x.id))}</div>${held && !w && phase === 'plan' ? '<div class="plus">+ combine here</div>' : ''}` : `<div class="empty">${held && !w ? 'Put it here' : ''}</div>`}</div>`; }).join('');
   wireSlots(); }
 function wire() { for (const el of document.querySelectorAll('#hands .card')) { const id = el.dataset.id, i = +el.dataset.i;
     el.onclick = () => { if (whyCard(id, i)) return; held = held && held.i === i && held.id === id ? null : { id, i }; render(); };
@@ -183,18 +209,22 @@ function scene(b, d) { const lines = L.filter((l) => l.b === b).map((l) => l.t),
   return out.sort((x, y) => x.at - y.at); }
 async function playScene(list) { if (!list.length) { await wait(700); return; } for (const { r, cap } of list) { const run = RUNS[r]; $('acap').textContent = cap;
     for (const f of run.files) { $('aimg').src = 'img/anim/' + f; await wait(75); } await wait(380); } }
-async function go() { if (phase === 'result') { if (G.over) return; phase = 'plan'; line = []; his = []; mine = []; L = []; shown = -1; render(); return; }
+async function go() { if (phase === 'result') { if (G.over) return; phase = SH ? 'shape' : 'plan'; myShapes = []; hisShapes = null; line = []; his = []; mine = []; L = []; shown = -1; render(); return; }
+  if (phase === 'shape') { if (!planForShapes(G.f[0].hand, G.f[0].st, myShapes, Math.random)) { $('hint').textContent = 'Your hand and stamina cannot fill those shapes - change one.'; return; }
+    if (VS) { phase = 'wait'; render(); const r = await api('/shapes', { side: 0, shapes: myShapes }); if (r.error) { phase = 'shape'; render(); $('hint').textContent = 'Not accepted: ' + r.error; return; }
+      let s = r; while (!s.hisShapes) { await wait(1200); s = await api('/state?side=0'); } hisShapes = s.hisShapes; hisSeen = s.hisShapes; G = s; phase = 'plan'; render(); return; }
+    hisBase = fairPlan(G, 1); hisShapes = shapeLine(hisBase); hisSeen = seenOf(hisShapes); phase = 'plan'; render(); return; }
   if (phase !== 'plan' || G.over) return; held = null; mine = line.map((s) => s.map((x) => x.id));
   if (VS) { const seq0 = G.seq; phase = 'wait'; render(); const r = await api('/plan', { side: 0, plan: mine }); if (r.error) { phase = 'plan'; render(); $('hint').textContent = 'Not accepted: ' + r.error; return; }
     let s = r; while (s.seq <= seq0) { await wait(1200); s = await api('/state?side=0'); } his = s.last.plans[1]; L = s.last.log; pre = s.last.pre; G = s; phase = 'reveal'; shown = -1; render(); }
-  else { his = fairPlan(G, 1); pre = G.f.map((f) => ({ ...f, a: f.a, cool: [...(f.cool || [])] })); const n0 = G.log.length; exchange(G, [mine, his]); L = G.log.slice(n0); phase = 'reveal'; shown = -1; render(); }
+  else { his = SH ? fairPlan(G, 1, Math.random, { mine: hisShapes, his: TUNE.shapeShow === 'all' ? myShapes : TUNE.shapeShow === 'one' ? seenOf(myShapes) : myShapes, hisMode: TUNE.shapeShow === 'count' ? 'count' : '', base: hisBase }) : fairPlan(G, 1); pre = G.f.map((f) => ({ ...f, a: f.a, cool: [...(f.cool || [])] })); const n0 = G.log.length; exchange(G, [mine, his]); L = G.log.slice(n0); phase = 'reveal'; shown = -1; render(); }
   const beats = Math.max(mine.length, his.length, 1); for (let b = 0; b < beats; b++) { await wait(250); shown = b; render(); await playScene(scene(b, G.d)); }
   idle();
   await wait(600); pre = null; phase = 'result'; line = []; render(); const after = L.filter((l) => l.b < 0).map((l) => l.t);
   if (after.length) $('res').lastElementChild.insertAdjacentHTML('beforeend', `<div style="color:var(--gold);margin-top:6px">${after.join('<br>')}</div>`);
   if (G.over) { $('over').innerHTML = `<div>${G.winner < 0 ? 'A DRAW' : G.f[G.winner].n.toUpperCase() + ' WINS'}</div><div style="font-size:26px;color:var(--txt)">${G.how}</div><div style="display:flex;gap:16px"><button id="again">New bout</button>${ATH ? '<button id="back" style="background:var(--gold);color:#1a1a1a">Back to training</button>' : ''}</div>`; $('over').style.display = 'flex'; $('again').onclick = start;
     if (ATH) { const A = JSON.parse(localStorage.pcAthlete); A.record[G.winner < 0 ? 2 : G.winner === 0 ? 0 : 1]++; localStorage.pcAthlete = JSON.stringify(A); $('back').onclick = () => { location.href = 'train.html'; }; } } }
-async function start() { G = VS ? await api('/new', { a: $('pa').value, b: $('pb').value }) : newGame(ATH ? { ...toFighter(ATH), n: 'You' } : $('pa').value, $('pb').value, (Date.now() & 0xffffff) + 1); line = []; held = null; phase = 'plan'; his = []; mine = []; L = []; shown = -1; pre = null; $('over').style.display = 'none'; render(); }
+async function start() { G = VS ? await api('/new', { a: $('pa').value, b: $('pb').value }) : newGame(ATH ? { ...toFighter(ATH), n: 'You' } : $('pa').value, $('pb').value, (Date.now() & 0xffffff) + 1); line = []; held = null; phase = SH ? 'shape' : 'plan'; myShapes = []; hisShapes = null; his = []; mine = []; L = []; shown = -1; pre = null; $('over').style.display = 'none'; render(); }
 $('go').onclick = go; $('clear').onclick = () => { line = []; held = null; render(); }; $('newb').onclick = start;
 $('rulesb').onclick = () => { $('rules').style.display = 'flex'; }; $('rulesx').onclick = () => { $('rules').style.display = 'none'; };
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { held = null; render(); } });
@@ -204,5 +234,5 @@ $('go').dataset.tip = 'Lock in your plan. Both plans then play out beat by beat.
 document.addEventListener('mouseover', (e) => { const t = e.target.closest('[data-tip]'); if (!t) { $('tip').style.display = 'none'; return; } $('tip').innerHTML = t.dataset.tip; $('tip').style.display = 'block'; });
 document.addEventListener('mousemove', (e) => { const tp = $('tip'); if (tp.style.display !== 'block') return; const w = tp.offsetWidth, h = tp.offsetHeight; tp.style.left = Math.min(innerWidth - w - 10, e.clientX + 18) + 'px'; tp.style.top = (e.clientY + h + 30 > innerHeight ? e.clientY - h - 16 : e.clientY + 22) + 'px'; });
 start(); if (!localStorage.pcRulesSeen) { $('rules').style.display = 'flex'; localStorage.pcRulesSeen = 1; }
-window.core2State = () => ({ hand: G.f[0].hand, line: line.map((s) => s.map((x) => x.id)), phase, st: G.f[0].st, over: G.over });
+window.core2State = () => ({ myShapes, hisShapes, hand: G.f[0].hand, line: line.map((s) => s.map((x) => x.id)), phase, st: G.f[0].st, over: G.over });
 </script></body></html>

@@ -1,3 +1,18 @@
+# S583 handover (written 2026-11-30, S582 - Opus 5.5)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S582_DIGEST.md`.
+Restart the page server after any reboot: `python proto/cardgame/serve.py 8797 twohands` (terminal tab); vs Claude needs
+`node proto/twohands/site/core2_match.mjs` (8799).
+
+## S583: DO THESE FIRST
+1. Ask him how core2.html plays (the game screen, the shape reveal, the ring animations, the free hand guards) and train.html.
+2. Shape reveal balance (ops/research/s582_core/shapes/): every style 42-58% and a BLIND corner (fills its shapes without
+   reading his) clearly below the reader but the reader not over ~60-65%. If reading is worth too much: more feints in the
+   decks, or show only Attack / Defence / Step (merge the two attack+ shapes).
+3. Connected mechanics (rock, legs, tired, 1-2; ops/research/s582_core/connect): with the free hands ON, tune to 42-58 and
+   turn them on - they make damage feed the next plan.
+4. Every page change: Playwright msedge 1920x1080, real clicks AND drags, read the shot (memory feedback_test_like_a_player_s582).
+
 ## METHOD (S582, owner): START WITH ATTACK AND DEFENCE, THEN THE FUN OF THE EXCHANGE - the free guard made defence no choice ("defence is the most important mechanic in the game"). Plan ops/research/CORE_SCOPE_S582.md (simultaneous exchange, 3 stamina, draw 5, guard meter + break, defence cards as reads; phases P1-P6). No new rule layer on the old grid's guard / feint / punchless turns: build the core (P1) in proto/twohands/core/.
 ## METHOD (S581, measured): BALANCE ON THE HONEST BOT. The fair bot never breathed and almost never set a counter (Fable, GRIDIDEAS1): every pre-S581 balance number flattered the rules (Iron 83% for a player who breathes). TUNE.botBreathe = 1 and TUNE.botCtr = 3 are ON in grid_rules.mjs: keep them on for every sweep. Sweeps beside the owner's game: jobs=4 at Idle priority.
 ## METHOD (S580, measured): grid_sweep with paired dice, then the top candidate on 2 fresh seeds; `set=` puts attribute changes in the base.

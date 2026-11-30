@@ -1,7 +1,7 @@
 // CORE v2 sim (S582): fair bot v itself (every pairing, both corners) + the fixed lines; which pair shapes get played.
 //   node proto/twohands/core/core2_sim.mjs [n=4] [seed=1] [lines=1] [level=2] [tune=k:v,card.f:v,fighter.attr:v] [log=1]
 import os from 'node:os'; os.setPriority(os.constants.priority.PRIORITY_LOW);
-import { newGame, exchange, POOL, CARDS, TUNE, STYLES, COOL, BASIC, kind } from './core2_rules.mjs';
+import { newGame, exchange, POOL, CARDS, TUNE, STYLES, COOL, BASIC, kind, shapeLine } from './core2_rules.mjs';
 import { rngOf } from './core_rules.mjs';
 import { fairPlan, LINES, BOT } from './core2_bots.mjs';
 const arg = Object.fromEntries(process.argv.slice(2).map((x) => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1)]; }));
@@ -12,15 +12,18 @@ if (arg.level) BOT.level = +arg.level; if (arg.N) BOT.N = +arg.N;
 const n = +(arg.n || 4), seed = +(arg.seed || 1), ids = Object.keys(POOL), t0 = Date.now();
 const shapeOf = (s) => { const k = s.map(kind).join(''); return { P: 'bare punch', PD: 'punch + cover', DP: 'counter', MP: 'entry', PM: 'hit and move', D: 'defence alone', M: 'step alone', MD: 'step + guard', DM: 'guard + step' }[k] || k; };
 
+let blindK = -1;   /* blind=1: one corner fills its shapes without looking at his (the value of reading) */
 function bout(a, b, s, who = [null, null]) { const G = newGame(a, b, s), r = rngOf(s * 7 + 3), use = {}, shapes = {}; let h = 0, slots = 0, ex = 0;
-  while (!G.over && h++ < 40) { const plans = [0, 1].map((k) => (who[k] ? LINES[who[k]](G, k) : fairPlan(G, k, r)));
+  while (!G.over && h++ < 40) { let plans = [0, 1].map((k) => (who[k] ? LINES[who[k]](G, k) : fairPlan(G, k, r)));
+    if (+arg.reveal) { const sh = plans.map(shapeLine); const show = arg.show || 'all', seen = (k) => { const o = sh[1 - k]; if (show === 'none') return o.map(() => null); if (show === 'one') { const i = Math.floor(r() * o.length); return o.map((x, j) => (j === i ? x : null)); } return o; };
+    plans = [0, 1].map((k) => (who[k] ? plans[k] : fairPlan(G, k, r, { mine: sh[k], his: blindK === k ? null : seen(k), hisMode: show === 'count' ? 'count' : '', base: plans[k] }))); S.reveals = (S.reveals || 0) + 1; }
     for (const k of [0, 1]) if (!who[k]) { ex++; slots += plans[k].length; for (const sl of plans[k]) { shapes[shapeOf(sl)] = (shapes[shapeOf(sl)] || 0) + 1; for (const id of sl) use[id] = (use[id] || 0) + 1; } }
     exchange(G, plans); }
   if (arg.log && s === seed * 1000) console.log(G.log.map((l) => `  R${l.r}.${l.x} ${l.t}`).join('\n'));
   return { G, use, shapes, slots, ex }; }
 
 const W = {}, S = { bouts: 0, ko: 0, draws: 0, use: {}, shapes: {}, st: {}, slots: 0, ex: 0, stEnd: 0 }; let i = 0;
-for (const a of ids) for (const b of ids) { if (a === b) continue; for (let j = 0; j < n; j++) { const s = seed * 1000 + i++; const { G, use, shapes, slots, ex } = bout(a, b, s);
+for (const a of ids) for (const b of ids) { if (a === b) continue; for (let j = 0; j < n; j++) { const s = seed * 1000 + i++; blindK = +arg.blind ? j % 2 : -1; const { G, use, shapes, slots, ex } = bout(a, b, s); if (blindK >= 0) { S.blindN = (S.blindN || 0) + 1; S.blindW = (S.blindW || 0) + (G.winner === blindK ? 1 : G.winner < 0 ? 0.5 : 0); }
   S.bouts++; if (G.how !== 'the judges') S.ko++; if (G.winner < 0) S.draws++; S.slots += slots; S.ex += ex; S.stEnd += G.f[0].st / G.f[0].stMax + G.f[1].st / G.f[1].stMax;
   for (const [k, id] of [[0, a], [1, b]]) { W[id] ||= [0, 0]; W[id][0] += G.winner === k ? 1 : G.winner < 0 ? 0.5 : 0; W[id][1]++; }
   for (const [id, c] of Object.entries(use)) S.use[id] = (S.use[id] || 0) + c; for (const [id, c] of Object.entries(shapes)) S.shapes[id] = (S.shapes[id] || 0) + c;
@@ -29,6 +32,7 @@ const pc = (x, y) => `${Math.round((100 * x) / Math.max(1, y))}%`, st = S.st, z 
 console.log(`CORE2_SIM n=${n} seed=${seed} level=${BOT.level} tune=${arg.tune || '-'} deck=${arg.deck || '-'} bouts=${S.bouts} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
 console.log(`win %: ${Object.entries(W).map(([id, [w, m]]) => `${id} ${pc(w, m)}`).join(', ')}; stoppages ${pc(S.ko, S.bouts)}, draws ${pc(S.draws, S.bouts)}`);
 console.log(`slots a line ${(S.slots / S.ex).toFixed(2)}; stamina left at the end ${pc(S.stEnd, S.bouts * 2)}; thrown ${st.thrown || 0}: blocked ${pc(st.blocked || 0, st.thrown)}, whiffed ${pc(st.whiff || 0, st.thrown)}, into a bare man ${st.bareHit || 0}; breaks ${st.breaks || 0}; reads dodged ${st.dodge || 0} / wrong ${st.misread || 0} / feinted ${st.feintSpent || 0}; counters landed ${st.ctr || 0} of ${st.ctrSet || 0}; heavy stopped ${st.interrupt || 0}; walked onto ${st.walkOnto || 0}; body ${pc(z.body, z.body + z.head)}`);
+if (S.blindN) console.log(`BLIND (does not look at his shapes) wins ${pc(S.blindW, S.blindN)} of ${S.blindN} v the reader`);
 console.log(`shapes: ${Object.entries(S.shapes).sort((x, y) => y[1] - x[1]).map(([k, c]) => `${k} ${pc(c, shs)}`).join(', ')}`);
 { const PU = ['jab', 'bjab', 'cross', 'hook', 'rhook', 'bhook', 'upper', 'over'], ps = PU.reduce((t, p) => t + (S.use[p] || 0), 0); console.log(`punch mix: ${PU.map((p) => `${p} ${pc(S.use[p] || 0, ps)}`).join(', ')} | real (amateur thrown): jab 35, cross 21, lead hook 27, rear hook 13, uppercuts 7`); }
 console.log(`cards a bout: ${Object.entries(S.use).sort((x, y) => y[1] - x[1]).map(([id, c]) => `${id} ${(c / S.bouts / 2).toFixed(1)}`).join(', ')}`);

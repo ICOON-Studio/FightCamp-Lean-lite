@@ -20,7 +20,9 @@ export const coversOf = (c) => c.covers || (c.zone === 'head' ? ['head:L', 'head
 // a thrown punch rests that many exchanges before it can be drawn again. Real shares (Thomson & Lamb 2016, amateur, THROWN):
 // jab 35%, lead hook 27%, cross 21%, rear hook 13%, uppercuts 7% (J27_FREQUENCIES_AND_THROW_DEFENCE.md).
 export const COOL = { rhook: 1, upper: 2, over: 2 };   /* heavy shots only: a resting cross gutted the out-fighter (Silk 29-38) and is thrown constantly in real boxing (21%) */
-export const TUNE = { handGuard: 0, rock: 0, legs: 0, tired: 0, onetwo: 0, bareDmg: 0, bareHand: 0,   /* bareDmg (S582, owner: 'why would anyone prefer not to combine ?'): a punch thrown ALONE is thrown with full weight, +N damage */
+export const TUNE = { shapeShow: 'one', shapeCoarse: 0,   /* shapeShow: all | one (one beat, a tell) | count (what, not when) */
+  feintStep: 1, handGuard: 2,   /* ON (S582 owner: 'combining actions make sense'): a guard on a punch = the free hand up; seeds 170-172 Silk 44 / Iron 55 / Ghost 50, lines 0-31% */
+  rock: 0, legs: 0, tired: 0, onetwo: 0, bareDmg: 0, bareHand: 0,   /* bareDmg (S582, owner: 'why would anyone prefer not to combine ?'): a punch thrown ALONE is thrown with full weight, +N damage */
   walkOnto: 2,   /* ON (S582): seeds 121/122/123 every style 41-58 (off 36-61); step-in spam still 0% */
   hands: 1,   /* walkOnto (S582, owner: 'what is the counter to spamming step-in, punch ?'): a clean punch on a man who stepped in that beat lands +N - the stop punch */
   cool: 1,   /* hands ON (S582): seeds 115/116/117 every style 44-55, draws 3-6, turtle line 29% */
@@ -55,9 +57,16 @@ export function newGame(a, b, seed = 1) { const r = rngOf(seed); return { r, f: 
 // S582 owner: "how can high guard and cross be combined in one beat ?" - they cannot: a guard needs the hand. A punch combines
 // only with the guard of the OTHER hand (the cross with the left hand up); High / Low Guard use both hands (a step only).
 export const GUARD_HAND = { high: 'both', low: 'both', rhand: 'R', lhand: 'L', relbow: 'R' };
-export function handsOk(s) { if (!TUNE.handGuard || s.length < 2) return true; const pu = s.find((id) => CARDS[id].t === 'S'), gd = s.find((id) => CARDS[id].t === 'D');
+export const freeGuard = (punchId) => (CARDS[punchId].hand === 'R' ? 'lhand' : 'rhand');
+export function handsOk(s) { if (TUNE.handGuard !== 1 || s.length < 2) return true; const pu = s.find((id) => CARDS[id].t === 'S'), gd = s.find((id) => CARDS[id].t === 'D');
   if (!pu || !gd) return true; const g = GUARD_HAND[gd]; return g !== 'both' && g !== CARDS[pu].hand; }
-export function slotOk(s) { if (!handsOk(s)) return false; if (!s.length || s.length > 2) return false; if (s.length === 1) return true; const k = s.map(kind); return k[0] !== k[1] && (k.includes('P') || (k.includes('M') && k.includes('D'))); }
+export function shapeOf(slot) { const t = slot.map((id) => CARDS[id].t), atk = t.some((x) => x === 'S' || x === 'F'), mv = t.includes('M'), df = t.some((x) => x === 'D' || x === 'R');
+  if (TUNE.shapeCoarse && atk) return 'A';   /* coarse: only Attack / Defence / Step are shown */
+  return atk && mv ? 'AS' : atk && df ? 'AG' : atk ? 'A' : mv ? 'S' : 'D'; }
+export const shapeLine = (plan) => plan.map(shapeOf);
+export const SHAPE_N = { A: 'Attack', AG: 'Attack + guard', AS: 'Attack + step', D: 'Defence', S: 'Step' };
+export function slotOk(s) { if (!handsOk(s)) return false; if (TUNE.feintStep && s.length === 2 && s.includes('feint') && !s.some((id) => CARDS[id].t === 'M')) return false;   /* a feint combines only with a step */
+  if (!s.length || s.length > 2) return false; if (s.length === 1) return true; const k = s.map(kind); return k[0] !== k[1] && (k.includes('P') || (k.includes('M') && k.includes('D'))); }
 export const costOf = (plan) => plan.flat().reduce((t, id) => t + CARDS[id].cost, 0);
 export function legal(G, k, plan) { if (plan.length > SLOTS || !plan.every(slotOk)) return false; const h = [...G.f[k].hand];
   for (const id of plan.flat()) { const i = h.indexOf(id); if (i >= 0) h.splice(i, 1); else if (!always().includes(id)) return false; } return costOf(plan) <= G.f[k].st; }
@@ -74,7 +83,8 @@ function step(G, k, c) { const x = G.x, F = G.f, dir = Math.sign(x[1 - k] - x[k]
   G.d = Math.min(4, Math.abs(x[1] - x[0])); }
 
 // what one slot means this beat
-function readSlot(s) { if (!s) return null; const ks = s.map(kind), pi = ks.indexOf('P'), di = ks.indexOf('D'), mi = ks.indexOf('M');
+function readSlot(s) { if (!s) return null; if (TUNE.handGuard === 2 && s.length === 2) { const pu = s.find((id) => CARDS[id].t === 'S'), gd = s.find((id) => CARDS[id].t === 'D'); if (pu && gd) s = s.map((id) => (id === gd ? freeGuard(pu) : id)); }
+  const ks = s.map(kind), pi = ks.indexOf('P'), di = ks.indexOf('D'), mi = ks.indexOf('M');
   return { punch: pi >= 0 ? s[pi] : null, def: di >= 0 ? s[di] : null, move: mi >= 0 ? s[mi] : null, counter: di === 0 && pi === 1, cover: pi === 0 && di === 1, moveFirst: mi === 0, bare: s.length === 1 && pi === 0 && CARDS[s[0]].t === 'S' ? CARDS[s[0]].hand : 0, alone: s.length === 1 }; }
 
 export const rockAt = (f) => 4 + Math.ceil(f.a.chin / 2);
