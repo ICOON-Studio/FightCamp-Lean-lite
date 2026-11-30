@@ -4,6 +4,10 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.582.19', date: '2026-11-30', items: [
+    'FIXED - in step 1 (shapes) the clicks were being swallowed: removing a shape with its X did nothing and cards did nothing. Now a card click in step 1 adds its shape (punch = Attack, guard = Defence, step = Step), the X removes a shape, and a gold banner says STEP 1 of 2 / STEP 2 of 2.',
+    'Taking a card back: click a card in your hand that says "in your plan", or the red X beside it in the beat.',
+  ] },
   { v: '0.582.18', date: '2026-11-30', items: [
     'Shape reveal: you now see ONE of his beats (and he sees one of yours) - the rest stay "?", and you no longer see how many beats he planned. Measured: seeing all his shapes let a reader win 80% of bouts against a player who does not read; one beat is a fair tell (+6 over seeing nothing).',
   ] },

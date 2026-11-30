@@ -70,6 +70,7 @@ select{font:inherit;font-size:16px;background:#232835;color:var(--txt);border:1p
 <div id="opts">You <select id="pa"></select> Him <select id="pb"></select><button id="newb">New bout</button><button id="rulesb">Rules</button><span id="ver"></span></div>
 <div id="top"><div class="plate me" id="pme"></div><div id="mid"><div class="rd" id="rd"></div><div class="sc" id="sc"></div><div id="arena"><img id="aimg" alt=""><div class="cap" id="acap"></div><div id="rng"></div><div id="ring"></div></div></div><div class="plate him" id="phim"></div></div>
 <div id="board">
+  <div id="stepban" style="text-align:center;font-size:24px;font-weight:900;color:var(--gold);letter-spacing:.5px;min-height:34px;margin-bottom:6px"></div>
   <div class="lane" id="hisLane"></div>
   <div id="res"></div>
   <div class="lane" id="myLane"></div>
@@ -129,7 +130,7 @@ function seenOf(sh) { const m = TUNE.shapeShow; if (m === 'one') { const i = Mat
 const countLine = (sh) => Object.entries(sh.reduce((o, x) => ((o[x] = (o[x] || 0) + 1), o), {})).map(([k, v]) => `${v} ${SHAPE_N[k]}`).join(', ');
 let G, line = [], held = null, phase = 'plan', mine = [], his = [], L = [], shown = -1, pre = null;   /* held: {id, i} picked up; i = hand index, -1 = a basic move */
 const used = () => line.flat().map((x) => x.i).filter((i) => i >= 0), cost = () => costOf(line.map((s) => s.map((x) => x.id)));
-function whyCard(id, i) { if (phase !== 'plan' || G.over) return 'x'; if (i >= 0 && used().includes(i)) return 'in your plan';
+function whyCard(id, i) { if (phase !== 'plan' || G.over) return 'x'; if (i >= 0 && used().includes(i)) return 'in your plan - click to take back';
   if (cost() + CARDS[id].cost > G.f[0].st) return 'not enough stamina'; return ''; }
 function whySlot(n, card) { if (!card) return 'x'; if (SH) { if (n >= myShapes.length) return 'you set ' + myShapes.length + ' beats'; const ids = [...(line[n] || []).map((x) => x.id), card.id]; if (ids.length > 2 || !fits(ids, myShapes[n])) return `does not fit ${SHAPE_N[myShapes[n]]}`; }
   if (n > line.length) return 'fill the beats in order'; if (n === line.length) return line.length >= SLOTS ? 'full' : '';
@@ -142,7 +143,7 @@ function cardHTML(id, i, small) { const c = CARDS[id], [ty, k] = TY(id), w = why
   return `<div class="card ${small ? 'small' : ''}${w && w !== 'x' ? ' no' : ''}${isHeld ? ' held' : ''}" style="border-top:8px solid var(--${k})" draggable="${!w}" data-id="${id}" data-i="${i}" data-tip="${txt(id).replace(/"/g, '&quot;')}">
     <div class="ty" style="color:var(--${k})">${ty}</div><div class="nm">${c.n}</div>${w && w !== 'x' ? `<div class="why">${w}</div>` : ''}
     <div class="ft"><div class="gem" title="stamina">${c.cost}</div>${c.dmg ? `<div class="dm">${c.dmg} dmg</div>` : ''}</div></div>`; }
-function beatCard(ids, takeable) { const two = ids.length === 2, nm = (id) => `<b ${takeable ? `data-take="${ids.indexOf(id)}" title="Take back"` : ''} style="color:var(--${TY(id)[1]})">${two ? `<span class="o">${ids.indexOf(id) + 1}</span>` : ''}${CARDS[id].n}</b>`;
+function beatCard(ids, takeable) { const two = ids.length === 2, nm = (id) => `<b ${takeable ? `data-take="${ids.indexOf(id)}" title="Take back"` : ''} style="color:var(--${TY(id)[1]})">${two ? `<span class="o">${ids.indexOf(id) + 1}</span>` : ''}${CARDS[id].n}${takeable ? ' <span style="color:#ff7a7a;font-size:15px">&#x2715;</span>' : ''}</b>`;
   const hands = ids.filter((id) => CARDS[id].t !== 'M'), feet = ids.filter((id) => CARDS[id].t === 'M');
   return `<div class="beatcard" data-tip="Top: what the HANDS do. Bottom: what the FEET do (Planted = no step).${two ? ' The numbers are the order.' : ''}"><div class="half bh"><small>HANDS</small>${hands.map(nm).join('<br>') || '<i>down</i>'}</div><div class="half bf"><small>FEET</small>${feet.map(nm).join('') || '<i>Planted</i>'}</div></div>`; }
 function miniHTML(id, extra = '') { const [, k] = TY(id); return `<div class="mini" style="border-color:var(--${k})" ${extra}>${CARDS[id].n}<small>${CARDS[id].cost} stamina${CARDS[id].dmg ? ' - ' + CARDS[id].dmg + ' dmg' : ''}</small></div>`; }
@@ -163,8 +164,11 @@ function render() { const F = pre || G.f.map((f) => ({ ...f }));
   $('res').innerHTML = '<div></div>' + Array.from({ length: SLOTS }, (_, n) => { const t = phase !== 'plan' && n <= shown ? L.filter((l) => l.b === n).map((l) => `<div class="${l.t.startsWith(G.f[0].n) ? 'me' : l.t.startsWith(G.f[1].n) ? 'him' : ''}">${l.t}</div>`).join('') || '<div style="color:var(--dim)">nothing lands</div>' : ''; return `<div class="r ${t ? 'on' : ''}">${t}</div>`; }).join('');
   drawMyLane();
   // hand
-  const H = G.f[0].hand; if (phase === 'shape') { $('hands').innerHTML = `<div class="grp"><div class="gl">SHAPES</div>${Object.keys(SHAPE_N).map((k) => `<div class="shp" data-sh="${k}" data-tip="${SHAPE_TXT[k]}">${SHAPE_N[k]}</div>`).join('')}</div><div class="grp" style="opacity:.55"><div class="gl">YOUR HAND</div>${H.map((id, i) => cardHTML(id, i)).join('')}</div>`;
-    for (const el of document.querySelectorAll('.shp')) el.onclick = () => { if (myShapes.length < SLOTS) { myShapes.push(el.dataset.sh); render(); } }; } else
+  $('stepban').textContent = phase === 'shape' ? 'STEP 1 of 2: choose the SHAPE of each beat - click a shape (or a card) below, then Show shapes' : phase === 'plan' && SH ? 'STEP 2 of 2: fill each beat with cards that fit its shape, then Fight!' : phase === 'wait' ? 'Waiting for Claude...' : '';
+  const H = G.f[0].hand; if (phase === 'shape') { $('hands').innerHTML = `<div class="grp"><div class="gl">SHAPES</div>${Object.keys(SHAPE_N).map((k) => `<div class="shp" data-sh="${k}" data-tip="${SHAPE_TXT[k]}">${SHAPE_N[k]}</div>`).join('')}</div><div class="grp"><div class="gl">YOUR HAND</div>${H.map((id, i) => cardHTML(id, i)).join('')}</div>`;
+    for (const el of document.querySelectorAll('.shp')) el.onclick = () => { if (myShapes.length < SLOTS) { myShapes.push(el.dataset.sh); render(); } };
+    for (const el of document.querySelectorAll('#hands .card')) el.onclick = () => { const t = CARDS[el.dataset.id].t, sh = t === 'S' || t === 'F' ? 'A' : t === 'M' ? 'S' : 'D'; if (myShapes.length < SLOTS) { myShapes.push(sh); render(); } };   /* a card click in step 1 adds its shape */
+  } else
   $('hands').innerHTML = `<div class="grp"><div class="gl">BASIC</div>${always().map((id) => cardHTML(id, -1, true)).join('')}</div><div class="grp"><div class="gl">YOUR HAND</div>${H.map((id, i) => cardHTML(id, i)).join('') || '<span style="color:var(--dim)">no cards</span>'}</div>`;
   $('stam').innerHTML = `Stamina this plan: <b>${cost()}</b> of ${G.f[0].st}`;
   render.hint = () => { $('hint').textContent = phase === 'wait' && !hisShapes ? 'Your shapes are in. Claude is choosing his...' : phase === 'shape' ? 'Step 1: choose the SHAPE of each beat (click a shape). He does the same. Then press Show shapes - you both see each other\'s shapes, then you pick the cards.' : SH && phase === 'plan' && !held ? (TUNE.shapeShow === 'count' && hisShapes ? `He plans: ${countLine(hisShapes)} - but not in which beat. ` : '') + 'Step 2: his shapes are up. Fill each of your beats with cards that fit its shape - an ATTACK of his may be a feint.' : phase === 'wait' ? 'Your plan is in. Claude is planning...' : phase === 'reveal' ? 'The beats play out...' : phase === 'result' ? 'Read what happened, then press Next.' : held ? `${CARDS[held.id].n} picked up: click a beat (green) to put it there - a beat with a card in it combines them.` : 'Click a card, then a beat (or drag it there). To COMBINE two moves, put the second card on a beat that already has one.'; }; render.hint();
@@ -177,8 +181,10 @@ function drawMyLane() {
     const cls = !s ? '' : 'f', mark = held && phase === 'plan' ? (w ? (n <= line.length ? ' bad' : '') : ' ok') : '';
     return `<div class="slot ${cls}${mark}" data-s="${n}" title="${held ? w || 'drop here' : ''}"><div class="bn">Beat ${n + 1}</div>${SH && phase === 'plan' && myShapes[n] ? `<div class="shapehdr">${SHAPE_N[myShapes[n]].toUpperCase()}</div>` : ''}${s ? `${phase === 'plan' ? `<div class="tools">${s.length === 2 ? '<span data-sw="1" title="Swap the order">&#8646;</span>' : ''}<span data-rm="1" title="Remove this beat">&#x2715;</span></div>` : ''}${beatCard(s.map((x) => x.id), phase === 'plan')}<div class="shape">${shapeOf(s.map((x) => x.id))}</div>${held && !w && phase === 'plan' ? '<div class="plus">+ combine here</div>' : ''}` : `<div class="empty">${held && !w ? 'Put it here' : ''}</div>`}</div>`; }).join('');
   wireSlots(); }
-function wire() { for (const el of document.querySelectorAll('#hands .card')) { const id = el.dataset.id, i = +el.dataset.i;
-    el.onclick = () => { if (whyCard(id, i)) return; held = held && held.i === i && held.id === id ? null : { id, i }; render(); };
+function wire() { if (phase === 'shape') return;   /* step 1 wires its own shape clicks (render / drawMyLane) */
+  for (const el of document.querySelectorAll('#hands .card')) { const id = el.dataset.id, i = +el.dataset.i;
+    el.onclick = () => { if (i >= 0 && used().includes(i) && phase === 'plan') { for (let n = 0; n < line.length; n++) { const j = line[n].findIndex((x) => x.i === i); if (j >= 0) { line[n].splice(j, 1); if (!line[n].length) line.splice(n, 1); break; } } held = null; render(); return; }   /* owner: 'why i cannot cancel a played card' */
+      if (whyCard(id, i)) return; held = held && held.i === i && held.id === id ? null : { id, i }; render(); };
     el.ondragstart = (e) => { if (whyCard(id, i)) { e.preventDefault(); return; } held = { id, i }; e.dataTransfer.setData('text/plain', id); el.classList.add('held'); drawMyLane(); };
     el.ondragend = () => { if (held) { held = null; render(); } };
     el.onmouseenter = () => { $('hint').innerHTML = `<b style="color:var(--txt)">${txt(id)}</b>`; }; el.onmouseleave = () => { render.hint(); }; }

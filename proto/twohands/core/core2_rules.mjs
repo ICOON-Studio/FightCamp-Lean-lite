@@ -20,7 +20,8 @@ export const coversOf = (c) => c.covers || (c.zone === 'head' ? ['head:L', 'head
 // a thrown punch rests that many exchanges before it can be drawn again. Real shares (Thomson & Lamb 2016, amateur, THROWN):
 // jab 35%, lead hook 27%, cross 21%, rear hook 13%, uppercuts 7% (J27_FREQUENCIES_AND_THROW_DEFENCE.md).
 export const COOL = { rhook: 1, upper: 2, over: 2 };   /* heavy shots only: a resting cross gutted the out-fighter (Silk 29-38) and is thrown constantly in real boxing (21%) */
-export const TUNE = { shapeShow: 'one', shapeCoarse: 0,   /* shapeShow: all | one (one beat, a tell) | count (what, not when) */
+export const TUNE = { jabStop: 0, shapeShow: 'one',   /* jabStop (S582, the out-fighter in shape mode): a jab that lands on a man stepping in that beat puts him back out a tile */
+  shapeCoarse: 0,   /* shapeShow: all | one (one beat, a tell) | count (what, not when) */
   feintStep: 1, handGuard: 2,   /* ON (S582 owner: 'combining actions make sense'): a guard on a punch = the free hand up; seeds 170-172 Silk 44 / Iron 55 / Ghost 50, lines 0-31% */
   rock: 0, legs: 0, tired: 0, onetwo: 0, bareDmg: 0, bareHand: 0,   /* bareDmg (S582, owner: 'why would anyone prefer not to combine ?'): a punch thrown ALONE is thrown with full weight, +N damage */
   walkOnto: 2,   /* ON (S582): seeds 121/122/123 every style 41-58 (off 36-61); step-in spam still 0% */
@@ -137,6 +138,6 @@ function strike(G, h, hits) { const F = G.f, k = h.k, f = F[k], o = F[1 - k], c 
   if (o.broken && !o.critTaken) { o.critTaken = 1; dmg *= TUNE.crit; st.crits = (st.crits || 0) + 1; }
   if (f.ctrPlus) { st.ctr = (st.ctr || 0) + 1; f.ctrPlus = 0; }
   if (TUNE.interrupt) { const his = hits.find((x) => x.k === 1 - k && !x.out && x.c.t === 'S' && x.c.spd === 3); if (his && c.spd < 3 && hits.indexOf(his) > hits.indexOf(h)) { his.out = 1; st.interrupt = (st.interrupt || 0) + 1; } }
-  st.zone = st.zone || { head: 0, body: 0 }; st.zone[c.zone] += Math.round(dmg + plus); hurt(G, 1 - k, c.zone, dmg + plus, c.n); if (h.id === 'jab') f.jabAt = G.beat;
+  st.zone = st.zone || { head: 0, body: 0 }; st.zone[c.zone] += Math.round(dmg + plus); hurt(G, 1 - k, c.zone, dmg + plus, c.n); if (h.id === 'jab') { f.jabAt = G.beat; if (TUNE.jabStop && o.cameIn && !G.over) { const x = G.x, away = Math.sign(x[1 - k] - x[k]) || 1, nx = x[1 - k] + away; if (nx >= 0 && nx < RING) { x[1 - k] = nx; G.d = Math.min(4, Math.abs(x[1] - x[0])); o.cameIn = 0; st.jabStop = (st.jabStop || 0) + 1; say(G, `the jab stops ${o.n} at the door: he is back out`); } } }
   if (c.zone === 'body') f.stairs = 1;
   if (TUNE.liver && c.zone === 'body' && c.hand === 'L' && c.line === 'hook' && !G.over) { o.st = Math.max(0, o.st - TUNE.liverSt); o.folded = 1; st.liver = (st.liver || 0) + 1; say(G, `the liver: ${o.n} folds - his next punch will not come`); } }
