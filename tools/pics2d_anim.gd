@@ -393,6 +393,8 @@ func _pose_at(who: int, b: Dictionary, pl: Dictionary, give: Vector3, off: float
 		[float(pl["home_t"]), func() -> void:
 			stage.v2._join_next = Player2.JOIN_HOME
 			stage.v2.guard(who)]]
+	for e in pl.get("then", []):   # KDPIC1 (S585): more events on the same clock (the get-up after a knockdown), copied: fired ones are marked
+		todo.append([float(e[0]), e[1]])
 	var t := float(pl["t0"])
 	while true:
 		for e in todo:
