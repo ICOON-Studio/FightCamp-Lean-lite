@@ -4,6 +4,9 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.585.5', date: '2026-11-30', items: [
+    'core3.html: every punch card now shows its reach and its speed. Three small tags - Close, Mid, Long - are lit where the punch reaches from, and the one in gold is where you stand now; under them Speed Fast, Medium or Slow (the faster punch lands first).',
+  ] },
   { v: '0.585.4', date: '2026-11-30', items: [
     'core3.html, less guessing (no rule changed): a new row above his beats shows what his man CAN THROW this exchange - from here, after one step in, after two, and what he cannot pay for - worked out from his stamina, his momentum and the distance. Red edge = to the head, orange = to the body, blue dots = the momentum it costs him. Hover a card for what stops it.',
     'core3.html: each of his hidden beats now shows what he did in that beat LAST TIME. The house bot remembers your last line the same way.',
