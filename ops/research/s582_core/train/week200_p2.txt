@@ -1,0 +1,5 @@
+bhook to level 2 (0 left)  wins  57% of 200 v untrained (stoppages 31%)
+roll to level 2 (0 left)   wins  45% of 200 v untrained (stoppages 20%)
+cutoff to level 2 (0 left) wins  46% of 200 v untrained (stoppages 16%)
++1 body (0 left)           wins  53% of 200 v untrained (stoppages 21%)
+bjab to level 3 (3 left)   wins  54% of 200 v untrained (stoppages 23%)

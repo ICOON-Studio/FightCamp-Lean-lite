@@ -1,7 +1,7 @@
 // CORE v2 bots (S582): too many paired lines to list them all, so the bot SAMPLES ~N legal lines from its hand (every
 // shape: bare punch, punch + cover, counter, entry, hit and move, a guard or a read alone, a step), plays each against K
 // guesses of his line and keeps the best (level 2: his guesses are themselves the best of a sample against random lines).
-import { CARDS, HAND, SLOTS, STYLES, FEET, HANDS, TUNE, always, kind, legal, costOf, exchange } from './core2_rules.mjs';
+import { CARDS, HAND, SLOTS, STYLES, FEET, HANDS, TUNE, always, kind, legal, costOf, exchange, slotOk } from './core2_rules.mjs';
 import { rngOf } from './core_rules.mjs';
 export const BOT = { N: 90, K: 6, level: 2, N2: 24, K0: 3, noise: 0.15, range: 2 };
 const PREF = { out: 2, counter: 2, press: 1 };
@@ -10,11 +10,11 @@ const SHAPES = [['P'], ['P', 'D'], ['D', 'P'], ['M', 'P'], ['P', 'M'], ['D'], ['
 export function randomPlan(hand, st, r) { const h = [...hand], plan = []; let c = 0; const n = 1 + Math.floor(r() * SLOTS);
   for (let i = 0; i < n; i++) { const shape = SHAPES[Math.floor(r() * SHAPES.length)], slot = [];
     for (const kd of shape) { const opts = h.filter((id) => kind(id) === kd); if (kd === 'M') opts.push(...FEET); if (kd === 'D' && TUNE.hands) opts.push(...HANDS); if (!opts.length) { slot.length = 0; break; } const id = opts[Math.floor(r() * opts.length)]; slot.push(id); }
-    if (!slot.length) continue; const sc = slot.reduce((t, id) => t + CARDS[id].cost, 0); if (c + sc > st) continue;
+    if (!slot.length || !slotOk(slot)) continue; const sc = slot.reduce((t, id) => t + CARDS[id].cost, 0); if (c + sc > st) continue;
     for (const id of slot) { const j = h.indexOf(id); if (j >= 0) h.splice(j, 1); } plan.push(slot); c += sc; }
   return plan; }
 function sample(hand, st, r, n) { const out = new Map([['', []]]); for (let i = 0; i < n * 3 && out.size < n; i++) { const p = randomPlan(hand, st, r); out.set(JSON.stringify(p), p); } return [...out.values()]; }
-function handFromDeck(f, r) { const pool = STYLES[f.style].filter((id) => !(TUNE.hands && HANDS.includes(id))), hand = []; for (let i = 0; i < HAND && pool.length; i++) hand.push(pool.splice(Math.floor(r() * pool.length), 1)[0]); return hand; }
+function handFromDeck(f, r) { const pool = [...(f.list || STYLES[f.style].filter((id) => !(TUNE.hands && HANDS.includes(id))))], hand = []; for (let i = 0; i < HAND && pool.length; i++) hand.push(pool.splice(Math.floor(r() * pool.length), 1)[0]); return hand; }
 function cloneG(G, seed) { const f = G.f.map((x) => ({ ...x, deck: [...x.deck], disc: [...x.disc], hand: [...x.hand], held: {}, beatG: {} }));
   return { ...G, r: rngOf(seed), f, x: [...G.x], score: [...G.score], roundDealt: [...G.roundDealt], log: { push() {} }, stats: {} }; }
 const worth = (f) => f.head + f.body + 0.4 * f.gm + 0.5 * f.st;
@@ -36,7 +36,7 @@ export function fairPlan(G, k, rnd = Math.random) { const me = G.f[k], r = rngOf
 // fixed lines (random: any legal line - the floor a thinking player must beat by a lot, or the choices do not matter)
 const take = (h, kd, pref) => { for (const id of pref) { if (always().includes(id)) return id; const i = h.indexOf(id); if (i >= 0) { h.splice(i, 1); return id; } } const i = h.findIndex((id) => kind(id) === kd); return i >= 0 ? h.splice(i, 1)[0] : null; };
 function build(G, k, shapes) { const f = G.f[k], h = [...f.hand], plan = []; let c = 0;
-  for (const sh of shapes) { const slot = []; for (const [kd, pref] of sh) { const id = take(h, kd, pref); if (!id) break; slot.push(id); } if (slot.length !== sh.length) continue; const sc = slot.reduce((t, id) => t + CARDS[id].cost, 0); if (c + sc > f.st) break; plan.push(slot); c += sc; }
+  for (const sh of shapes) { const slot = []; for (const [kd, pref] of sh) { const id = take(h, kd, pref); if (!id) break; slot.push(id); } if (slot.length !== sh.length || !slotOk(slot)) continue; const sc = slot.reduce((t, id) => t + CARDS[id].cost, 0); if (c + sc > f.st) break; plan.push(slot); c += sc; }
   return plan.filter((s) => s.length); }
 const P = ['P', ['hook', 'cross', 'bhook', 'jab', 'upper', 'over', 'bjab']], D = ['D', ['high', 'slip', 'roll', 'low']], IN = ['M', ['walkin', 'cutoff', 'stepin']];
 export const LINES = {

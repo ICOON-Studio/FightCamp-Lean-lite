@@ -1,0 +1,4 @@
+upper to level 2 (0 left)  wins  53% of 200 v untrained (stoppages 21%)
+feint to level 2 (0 left)  wins  49% of 200 v untrained (stoppages 14%)
++1 power (0 left)          wins  54% of 200 v untrained (stoppages 23%)
++1 cardio (0 left)         wins  46% of 200 v untrained (stoppages 22%)

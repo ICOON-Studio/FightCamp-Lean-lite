@@ -1,0 +1,5 @@
+hook to level 2 (0 left)   wins  45% of 200 v untrained (stoppages 18%)
+over to level 2 (0 left)   wins  55% of 200 v untrained (stoppages 32%)
+walkin to level 2 (0 left) wins  56% of 200 v untrained (stoppages 19%)
++1 speed (0 left)          wins  49% of 200 v untrained (stoppages 23%)
+jab to level 3 (3 left)    wins  54% of 200 v untrained (stoppages 23%)

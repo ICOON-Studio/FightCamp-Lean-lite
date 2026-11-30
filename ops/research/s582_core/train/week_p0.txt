@@ -1,0 +1,7 @@
+hook to level 2 (0 left)   wins  36% of 40 v untrained (stoppages 20%)
+upper to level 2 (0 left)  wins  58% of 40 v untrained (stoppages 23%)
+roll to level 2 (0 left)   wins  49% of 40 v untrained (stoppages 18%)
+circle to level 2 (0 left) wins  53% of 40 v untrained (stoppages 18%)
++1 speed (0 left)          wins  50% of 40 v untrained (stoppages 28%)
++1 cardio (0 left)         wins  49% of 40 v untrained (stoppages 30%)
+bjab to level 3 (3 left)   wins  38% of 40 v untrained (stoppages 25%)

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puncher's Chance - training</title>
+<!-- S582 owner: "you take an athlete who has no knowledge of moves only physical attributes and you train them by assigning
+     points ... starting with the basic moves available only"; "build training". Rules: core/train.mjs. The bout: core2.html?athlete=1 -->
+<style>
+:root{--bg:#0f1116;--line:#2b313c;--txt:#eef0f4;--dim:#9aa3b2;--gold:#ffc23d;--green:#3fd27a;--red:#ff5a5f;--P:#e5484d;--D:#2fb36b;--R:#2bb5c4;--M:#4c8dff;--F:#e0a72e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 20%,#1d2230 0%,#0f1116 70%);color:var(--txt);font:18px/1.4 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid var(--line);background:#232835;color:var(--txt);padding:8px 18px}button:hover{border-color:var(--gold)}button:disabled{opacity:.35;cursor:not-allowed}
+.gold{background:var(--gold);color:#1a1a1a;border-color:var(--gold);font-weight:800}
+#wrap{max-width:1500px;margin:0 auto;padding:26px 32px}
+h1{margin:0;font-size:34px;color:var(--gold)}h2{font-size:22px;margin:22px 0 10px;color:var(--gold)}
+#head{display:flex;align-items:center;gap:26px;flex-wrap:wrap}#head .big{font-size:26px;font-weight:800}#head .pts{font-size:30px;font-weight:900;color:var(--gold)}
+.builds{display:flex;gap:16px;flex-wrap:wrap}.build{width:300px;border:3px solid var(--line);border-radius:14px;padding:14px 16px;background:#1a1e27;cursor:pointer}.build:hover{border-color:var(--gold)}
+.build h3{margin:0 0 6px;font-size:24px}
+.attrs{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.attr{border:2px solid var(--line);border-radius:12px;padding:12px;background:#1a1e27}.attr .v{font-size:34px;font-weight:900}.attr .l{font-size:18px;font-weight:700}.attr .t{font-size:14px;color:var(--dim);min-height:40px}
+.moves{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.mv{border:2px solid var(--line);border-left:8px solid;border-radius:12px;padding:12px 14px;background:#1a1e27;display:flex;flex-direction:column;gap:6px}
+.mv .top{display:flex;justify-content:space-between;align-items:center}.mv .n{font-size:21px;font-weight:800}.mv .lv{display:flex;gap:4px}.mv .lv i{width:16px;height:16px;border-radius:4px;background:#2a303c;display:block}.mv .lv i.on{background:var(--gold)}
+.mv .d{font-size:15px;color:var(--dim)}.mv .nx{font-size:15px}.mv .why{font-size:14px;color:#ff8f8a;font-weight:700}
+#tip{position:fixed;display:none;max-width:440px;background:#11141b;border:2px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:17px;pointer-events:none;z-index:9}
+</style></head><body><div id="wrap"></div><div id="tip"></div>
+<script src="version.js"></script>
+<script type="module">
+import { BUILDS, ATTRS, TRAINABLE, START, POINTS_A_WEEK, ATTR_COST, ATTR_MAX, LEVEL_MAX, levelCost, canSharpen, newAthlete, weekPasses, raiseMove, raiseAttr, whyNotMove, whyNotAttr, toFighter } from './core/train.mjs';
+import { CARDS, RANGE_N } from './core/core_rules.mjs';
+const $ = (id) => document.getElementById(id), KEY = 'pcAthlete';
+const ATTR_TXT = { power: 'Heavy punches (uppercut, overhand) hit +1 at 8 or more.', speed: 'Lands first when two punches of the same speed meet in a beat.', chin: 'More head health: takes more head punches before a knockout.', body: 'More body health: takes more body punches before he folds.', cardio: 'More stamina for the whole bout.' };
+const KIND = (id) => { const t = CARDS[id].t; return t === 'S' ? 'P' : t; };
+function moveTxt(id) { const c = CARDS[id];
+  if (c.t === 'S') return `${c.dmg} damage to the ${c.zone}, ${c.hand === 'L' ? 'left' : 'right'} hand, reaches ${c.reach.map((r) => RANGE_N[r]).join(' or ')}. ${['', 'Fast.', 'Medium speed.', 'Slow.'][c.spd]} Costs ${c.cost} stamina.`;
+  if (c.t === 'F') return 'No damage. A Slip or Roll he set is used up on it. Costs 0 stamina.';
+  if (c.t === 'R') return `His first ${c.beats === 'straight' ? 'straight punch (jab, cross)' : 'hook'} in that beat misses you; before your punch it becomes a counter. Costs ${c.cost} stamina.`;
+  return { walkin: 'Step in behind a high guard. Costs 2 stamina.', circle: 'Off the ropes, back into the ring. Costs 1 stamina.', cutoff: 'Two tiles toward him. Costs 1 stamina.' }[id] || ''; }
+const LVTXT = ['not learned', 'learned: 1 card in your deck', '2 cards in your deck', '3 cards in your deck', 'sharpened: +1 damage'];
+let A = JSON.parse(localStorage[KEY] || 'null');
+const save = () => { localStorage[KEY] = JSON.stringify(A); draw(); };
+function draw() { const w = $('wrap');
+  if (!A) { w.innerHTML = `<h1>Puncher's Chance - your athlete</h1><p style="font-size:20px">He knows no moves yet - only the basics (Jab, Cross, Body Jab; steps and guards). Pick his body. You train him with ${POINTS_A_WEEK} points a week.</p>
+    <div class="builds">${Object.entries(BUILDS).map(([k, b]) => `<div class="build" data-b="${k}"><h3>${b.n}</h3>${ATTRS.map((a) => `<div>${a} <b>${b.a[a]}</b></div>`).join('')}</div>`).join('')}</div>`;
+    for (const el of w.querySelectorAll('.build')) el.onclick = () => { A = newAthlete(el.dataset.b, 'You'); weekPasses(A); save(); }; return; }
+  const deck = toFighter(A).deck;
+  w.innerHTML = `<div id="head"><h1>Your athlete</h1><span class="big">Week ${A.week}</span><span>Points to spend: <span class="pts">${A.points}</span></span><span class="big">Record ${A.record[0]}-${A.record[1]}${A.record[2] ? '-' + A.record[2] : ''}</span>
+      <span style="flex:1"></span><button id="week" data-tip="End the week: +${POINTS_A_WEEK} points.">Next week (+${POINTS_A_WEEK})</button><button class="gold" id="fight" data-tip="Take him into a bout with the deck you trained.">Fight a bout</button><button id="reset" data-tip="Start again with a new athlete.">New athlete</button></div>
+    <p style="color:var(--dim);margin:6px 0 0">Deck: ${deck.length} cards (${deck.map((id) => CARDS[id].n).join(', ')}) + steps and guards every exchange. More cards of a move = you draw it more often.</p>
+    <h2>Body (+1 costs ${ATTR_COST} points, top ${ATTR_MAX})</h2><div class="attrs">${ATTRS.map((k) => { const why = whyNotAttr(A, k); return `<div class="attr"><div class="l">${k}</div><div class="v">${A.a[k]}</div><div class="t">${ATTR_TXT[k]}</div><button data-a="${k}" ${why ? 'disabled' : ''} data-tip="${why || '+1 ' + k + ' for ' + ATTR_COST + ' points'}">+1 (${ATTR_COST})</button></div>`; }).join('')}</div>
+    <h2>Moves (the next level costs its number in points: learn 1, then 2, 3, sharpen 4)</h2><div class="moves">${TRAINABLE.map((id) => { const lv = A.lv[id] || 0, top = canSharpen(id) ? LEVEL_MAX : 3, why = whyNotMove(A, id);
+      return `<div class="mv" style="border-left-color:var(--${KIND(id)})"><div class="top"><span class="n">${CARDS[id].n}</span><span class="lv">${Array.from({ length: top }, (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</span></div>
+        <div class="d">${moveTxt(id)}</div><div class="nx">Now: <b>${LVTXT[lv]}</b>${lv < top ? ` - next: ${LVTXT[lv + 1]}` : ''}</div>
+        ${lv < top ? `<button data-m="${id}" ${why ? 'disabled' : ''}>${lv ? 'Train' : 'Learn'} (${levelCost(lv)} point${levelCost(lv) > 1 ? 's' : ''})</button>` : '<div class="nx" style="color:var(--gold)">At the top</div>'}${why && lv < top ? `<div class="why">${why}</div>` : ''}</div>`; }).join('')}</div>`;
+  for (const b of w.querySelectorAll('[data-a]')) b.onclick = () => { if (!raiseAttr(A, b.dataset.a)) save(); };
+  for (const b of w.querySelectorAll('[data-m]')) b.onclick = () => { if (!raiseMove(A, b.dataset.m)) save(); };
+  $('week').onclick = () => { weekPasses(A); save(); }; $('reset').onclick = () => { A = null; delete localStorage[KEY]; draw(); };
+  $('fight').onclick = () => { location.href = 'core2.html?athlete=1'; }; }
+document.addEventListener('mouseover', (e) => { const t = e.target.closest('[data-tip]'); if (!t) { $('tip').style.display = 'none'; return; } $('tip').textContent = t.dataset.tip; $('tip').style.display = 'block'; });
+document.addEventListener('mousemove', (e) => { const tp = $('tip'); if (tp.style.display !== 'block') return; tp.style.left = Math.min(innerWidth - tp.offsetWidth - 10, e.clientX + 18) + 'px'; tp.style.top = e.clientY + 22 + 'px'; });
+draw(); window.trainState = () => A;
+</script></body></html>

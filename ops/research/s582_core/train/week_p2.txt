@@ -1,0 +1,6 @@
+bhook to level 2 (0 left)  wins  53% of 40 v untrained (stoppages 40%)
+slip to level 2 (0 left)   wins  78% of 40 v untrained (stoppages 13%)
+walkin to level 2 (0 left) wins  51% of 40 v untrained (stoppages 15%)
++1 power (0 left)          wins  38% of 40 v untrained (stoppages 25%)
++1 body (0 left)           wins  40% of 40 v untrained (stoppages 20%)
+cross to level 3 (0 left)  wins  60% of 40 v untrained (stoppages 23%)

@@ -4,6 +4,21 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.582.15', date: '2026-11-30', items: [
+    'NEW PAGE train.html - your athlete. Pick his body (Lean, Strong, Even); he knows only the basics. Each week gives 3 points: learn a move (1), train it to 2 or 3 copies in your deck (2, 3), sharpen a punch (+1 damage, 4), or +1 to an attribute (3). "Fight a bout" takes him into core2 with the deck you trained; the result goes on his record.',
+  ] },
+  { v: '0.582.14', date: '2026-11-30', items: [
+    'The ring plays the fight: each beat of the reveal shows our rendered animation of what happened - the punch landed, blocked, slipped, rolled or out of reach, the step in or out, the slip - with a caption. Blue (you) stands on the right of the ring.',
+    'Layout fixed so nothing overlaps: during the reveal the beats no longer push into the fighter bars or cover the Fight! button.',
+  ] },
+  { v: '0.582.13', date: '2026-11-30', items: [
+    'Tooltips on everything: hover a fighter picker, a style line, power / speed / chin / body / cardio, a bar, the range, a card or a button and a big box explains it. Each fighter plate says in one line how that style fights.',
+    'Play against Claude: core2.html?vs=claude - your plan goes to a local match server, Claude plans the other corner, neither sees the other plan until both are in.',
+  ] },
+  { v: '0.582.12', date: '2026-11-30', items: [
+    'The fight page is a game screen now: big text, the two fighters on top, his 4 beats (hidden until you press Fight!) above yours, the results under each beat, your cards at the bottom.',
+    'Card-game controls: click a card (or drag it), then a beat. A beat that already has a card glows green with "+ combine here" - drop the second card there to combine. The arrows swap the order, X removes a beat, click a card in a beat to take it back. The results stay until you press Next.',
+  ] },
   { v: '0.582.11', date: '2026-11-30', items: [
     'Stacked pairs: a card now always goes into the next empty slot - it no longer stacks by itself. To stack two cards in one slot, click the slot first (it lights up gold), then the card. The X on a slot removes it; Clear all empties your line.',
   ] },

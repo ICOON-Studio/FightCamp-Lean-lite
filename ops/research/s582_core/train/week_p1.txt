@@ -1,0 +1,6 @@
+rhook to level 2 (0 left)  wins  41% of 40 v untrained (stoppages 23%)
+over to level 2 (0 left)   wins  58% of 40 v untrained (stoppages 35%)
+feint to level 2 (0 left)  wins  33% of 40 v untrained (stoppages 18%)
+cutoff to level 2 (0 left) wins  49% of 40 v untrained (stoppages 15%)
++1 chin (0 left)           wins  38% of 40 v untrained (stoppages 23%)
+jab to level 3 (3 left)    wins  38% of 40 v untrained (stoppages 25%)
