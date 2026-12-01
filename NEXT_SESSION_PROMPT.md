@@ -10,7 +10,18 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then
 ## METHOD (S589, measured): BEFORE A RULE, ASK WHETHER THE BOT CAN ALREADY DO IT - the blocker hole (65-88%) closed to about 60% with NO rule once the bot read "he blocks where I show" as one pattern; six rule switches had failed at it. A fight4 change is read on `sh ops/research/s589_fight4/round2.sh <name> "<tune>"` (4 seeds, BOTH bots; `LEVELS=2` = the two-step bot only; several: `queue2.sh 3 <name=tune> ...`) AND the habits. A new OFF switch may go into rules / bots while a round runs only if the sim output is identical before and after (`fight4_sim.mjs n=10 seed=30 level=1 lines=0` to a file, twice, diff).
 
 ## S590: DO THESE FIRST
-1. HIS WORDS on `fight4.html` v0.589.6 (http://127.0.0.1:8797/fight4.html, board button "THE NEW FIGHT (fight4)",
+0. AFTER THE FIRST HANDOVER (same session, his words - read section 5 and 6 of `ops/research/FIGHT4HOLE_S589.md`):
+   - "why the % donot change dependingon theposition" -> the range rule ON (`sweet 10, smother 10`), v0.589.6.
+   - "these kind of combos need to be clear for the player" -> COMBO shown in the row and the hand, v0.589.7.
+   - "why i do not have any defense cards ?", "so we do not have counter attack mechanism yet ?" -> the leader's GUARD
+     card, `leadGuard 1` ON ON HIS WORD, v0.589.8, WITH ONE PAIRING OUT: Silk v Iron 62.5% on the one-step bot (bar
+     60). TUNE IT FIRST: `sh ops/research/s589_fight4/round2.sh <name> "<tune>"` - candidates: the Guard costs 2;
+     it stops only the first trade; something for the pressure fighter against a guarded leader. `guardW 10` (heavy
+     punches crash through) did NOT move it (61.2) and is OFF. Then the habits (`blockFirst`, `readLine`, `trader`).
+   - He did not know the counter exists (Slip / Roll on the answer screen -> "HE MISSED" window, crit +15). If he says
+     he never saw it: make it louder on the Slip / Roll card and in the exchange strip.
+   - The page is v0.589.8, `fight4_check.mjs` = 94, page tests incl. `fight4_page_guard.py <out>`.
+1. HIS WORDS on `fight4.html` v0.589.8 (http://127.0.0.1:8797/fight4.html, board button "THE NEW FIGHT (fight4)",
    Q-S294-363). New since v0.588.4: movement is a card and goes anywhere in the combination (up to 4 cards in click
    order: 3 punches and 2 steps at most; his ask: "you have restricted movmeent, i need to be able to use a movement
    as a card"), he sees the other man's steps, the house bot reads a habit and the page says so ("He has seen it"), and THE RANGE CHANGES THE NUMBERS (his

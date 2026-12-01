@@ -4,6 +4,10 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.589.8', date: '2026-12-01', items: [
+    'fight4.html: A DEFENCE CARD WHEN YOU LEAD (owner: "why i do not have any defense cards ?"). GUARD is in your hand beside the punches and moves: one of your 4 cards, 1 stamina. For that exchange his Trade or fire-back punch has to get through your guard (the card shows the %), head or body; it wears your guard as a block does. It does not stop the counter after he slips or rolls your punch. He sees your guard is up - and you see his when he leads.',
+    'Known: with the Guard the out-fighter beats the pressure fighter 62% on the simpler bot (the bar is 60) - being tuned.',
+  ] },
   { v: '0.589.7', date: '2026-12-01', items: [
     'fight4.html: COMBOS ARE IN VIEW (owner: "these kind of combos need to be clear for the player"). Behind the jab: a Jab that lands gives the next punch crit +10. Body then head: a body punch that lands gives every head punch after it crit +10. They stack. In your row a chained punch has a gold top, the word COMBO and its crit with the combo (the plain number struck through); in your hand every card that would chain with what you placed shows COMBO +10 or +20 and from which punch.',
     'fight4.html: a straight card shows its ranges on one line: Close -10 hit, Mid, Long +10 crit.',

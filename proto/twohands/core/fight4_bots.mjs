@@ -35,8 +35,9 @@ function plansMoves(G) { const k = G.lead, f = G.f[k], out = [], M = TUNE.moves,
       out.push({ step, combo: c2, mv: [...mv, []] }); if (used < M) { if (d > 1) out.push({ step, combo: c2, mv: [...mv, ['in']] }); if (d < 4) out.push({ step, combo: c2, mv: [...mv, ['back']] }); }
       if (c2.length < TUNE.comboMax) { rec(c2, [...mv, []], d, used); if (used < M) { if (d > 1) rec(c2, [...mv, ['in']], d - 1, used + 1); if (d < 4) rec(c2, [...mv, ['back']], d + 1, used + 1); } } } };
     rec([], [pre], d1, pre.length); }
+  if (TUNE.leadGuard && f.gm > 0 && !f.broken) for (const q of out.filter((x) => x.combo.length)) out.push({ ...q, guard: 1 });   /* the same plan with his guard up */
   return out.filter((p) => planLegal(G, p)); }
-export const plain = (p) => !p.mv || p.mv.every((x, i) => !i || !x.length);   /* a plan of the S587 kind: one step at most, before the punches */
+export const plain = (p) => !p.guard && (!p.mv || p.mv.every((x, i) => !i || !x.length));   /* a plan of the S587 kind: one step at most, before the punches */
 export function plansOf(G) { if (TUNE.moves) return plansMoves(G); const k = G.lead, f = G.f[k], out = [];
   for (const step of stepsOf(G)) { const d = dist(G) + (step === 'in' ? -1 : step === 'back' ? 1 : 0), left = f.st - (step === 'none' ? 0 : 1), P = punchesAt(G, k, d).filter((id) => CARDS[id].cost <= left);
     out.push({ step, combo: [] });
@@ -73,7 +74,7 @@ export function chooseLead(G, r, level = 1) { const k = G.lead, all = plansOf(G)
   const tr = level > 1 && BOT.trust && !G.sim ? trustOf(G, k) : null, pm = tr ? ((2 / 3) * (tr.hit + BOT.trust)) / (tr.n + BOT.trust) : -1;
   let best = { step: 'none', combo: [] }, bv = -1e9, bf = null;
   for (const p of plans) { let fixed = null;
-    if (level > 1 && p.combo.length) { const key = p.step + p.combo[0] + p.combo.length + (p.mv && TUNE.moves ? p.mv.join('|') : ''); if (!memo.has(key)) { const C = cloneG(G, seedOf(r)); C.hab = G.hab; setLead(C, p); memo.set(key, C.phase === 'answer' ? chooseAnswer(C, r, 1) : null); } fixed = memo.get(key); }
+    if (level > 1 && p.combo.length) { const key = p.step + p.combo[0] + p.combo.length + (p.mv && TUNE.moves ? p.mv.join('|') : '') + (p.guard ? 'g' : ''); if (!memo.has(key)) { const C = cloneG(G, seedOf(r)); C.hab = G.hab; setLead(C, p); memo.set(key, C.phase === 'answer' ? chooseAnswer(C, r, 1) : null); } fixed = memo.get(key); }
     const v = leadValue(G, p, k, seeds, us, fixed, pm) + (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = p; bf = fixed; } }
   if (tr && bf && best.combo.length) { const sk = seenKey(best.combo[0]), key = ansKey(bf); tr.pred = { sk, key, c: (G.hab[1 - k].see[sk] || {})[key] || 0, tot: G.hab[1 - k].n }; }
   return best; }

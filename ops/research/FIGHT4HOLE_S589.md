@@ -92,3 +92,24 @@ wins 52% and 51% - THE BOT STILL GAINS NOTHING FROM MOVEMENT, even now that the 
 is there for a player (the cards show it) and the bot does not take it: it weighs one exchange, samples only 30 of
 the plans with a step inside or after, and values where he stands at 0.3 a point (`BOT.pos`). That is instrument
 work (FIGHT4READ), not a rule. The blocker v the pressure fighter 50, 52 / 63, 48; the line reader 63, 59 / 63, 71.
+
+## 6. Combos in view, and a defence card for the leader (owner, after the range rule)
+"these kind of combos need to be clear for the player i had no idea that body punch and can crit" -> v0.589.7, page
+only: in the row a chained punch has a gold top, the word COMBO and its crit with the combo (the plain number struck
+through); in the hand every card that would chain with what is placed shows COMBO +10 / +20 and from which punch.
+"why i do not have any defense cards ?" / "so we do not have counter attack mechanism yet ?" -> the defence cards and
+the counter exist on the ANSWER screen only; the leader had nothing against a Trade. RULE `leadGuard 1` (ON, v0.589.8):
+GUARD is one of the leader's 4 cards, 1 stamina; the other man's Trade / fire-back punch has to get through his guard
+(block % - 10, head or body, wears the guard); it does not stop the counter after a slipped punch; both men see it.
+
+| | styles one-step | pairings (S v I / S v G / I v G) | early | styles two-step | pairings | early |
+|---|---|---|---|---|---|---|
+| before (range rule on) | 52.2 / 51.0 / 47.2 | 53.8 / 50.8 / 55.2 | 33.0% | 51.8 / 47.0 / 51.5 | 55.2 / 48.0 / 49.0 | 34.8% |
+| **`leadGuard 1` - ON on the owner's word** | 55.5 / 46.0 / 49.2 | **62.5** / 48.2 / 53.8 | 32.5% | 52.8 / 48.0 / 49.5 | 55.2 / 50.2 / 51.0 | 32.5% |
+| `leadGuard 1, guardW 10` (a heavy trade crashes through more) | 55.0 / 46.2 / 49.5 | **61.2** / 48.5 / 53.0 | 32.8% | 52.0 / 45.2 / 53.0 | 55.0 / 49.2 / 45.2 | 32.0% |
+
+OUT: Silk v Iron 62.5% on the one-step bot (bar 60) - the guard takes the pressure fighter's best answer (the heavy
+trade) away from him; `guardW` did not give it back. The bot plays the Guard 2.5 times a bout and the other bot then
+does not trade into it (0.0 stopped trades a bout): it works as a deterrent. Trade answers 18 -> 16%. The random line
+5.8% (inside the bar for the first time since movement). FIRST IN S590: tune it (cost 2; the guard only against the
+FIRST trade; or something for the pressure fighter against a guarded leader) with round2.sh, then the habits.
