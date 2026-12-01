@@ -9,7 +9,13 @@ a terminal tab). fight4 needs no match server (house bot in the page).
 ## METHOD (S587, measured): A NUMBER LEVER MOVED A STYLE ONLY WHEN IT CHANGED WHAT A STAMINA POINT BUYS (Cardio's tank, the judges counting punches). A smarter bot and single attributes did not. Every fight4 change: a TUNE switch, a one-rep trial, then `sh ops/research/s587_fight4/round.sh <name> "<tune>"` = 4 seeds on BOTH bots with the fixed lines (one seed reads +-9).
 
 ## S588: DO THESE FIRST
-1. HIS PLAY of `fight4.html` v0.587.2 (http://127.0.0.1:8797/fight4.html, board button "THE NEW FIGHT (fight4)"; the
+0. READ `ops/research/FIGHT4_PLAY_S587.md` FIRST: Claude played one whole bout by hand (lost 29-29 on the tie-break)
+   and rated it balance 5, fun 6.5, clarity 7, build 6. Its nine findings are the balance queue, most important first:
+   the defender's economy (leading costs 4-6 stamina, answering costs nothing), the clinch at Close (automatic for the
+   faster man), slip-and-counter, the step-back treadmill (`walkThrough`), the lead that does not move, block high
+   covering five of the out-fighter's six punches, the guard bar that never matters, the hurt window's trigger, the
+   scoring. Each is a switch to measure with round.sh - none is built. Page is v0.587.3.
+1. HIS PLAY of `fight4.html` v0.587.3 (http://127.0.0.1:8797/fight4.html, board button "THE NEW FIGHT (fight4)"; the
    question is on the board). His words steer it: is there something to react to, are the numbers the right ones, 1-10
    on balance, fun, clarity + bugs. Ctrl+F5 first.
 2. THE THINKING PREMIUM (OUT: the two-step bot beats the one-step bot 55%, bar 70-85). The level-2 bot only models the

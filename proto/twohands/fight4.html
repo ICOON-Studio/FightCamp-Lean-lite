@@ -57,7 +57,7 @@ import { oddsBot } from './core/fight4_bots.mjs';
 const $ = (id) => document.getElementById(id), ME = 0, HE = 1, Q = new URLSearchParams(location.search), wait = (ms) => new Promise((r) => setTimeout(r, Q.get('fast') ? 0 : ms));
 const STYLE_N = { out: 'Out-fighter', press: 'Pressure fighter', counter: 'Counter-puncher' };
 const SIG = { out: 'His jab landing in a trade wins the lead. Long arms: his straight punches reach one tile further.', press: 'When he blocks a punch he ends the exchange one tile closer. His body crits take 3 stamina.', counter: 'His counter after a slip or roll has crit +20 (the others +15).' };
-let G, bot, rnd, seen = 0, S = null, V = null, busy = false, pickR = null, fresh = null;   /* S and V: the bars and the labels AS THEY WERE at the line being shown (the rules have already run ahead) */
+let G, bot, rnd, seen = 0, S = null, V = null, busy = false, pickR = null, fresh = null, held = [];   /* S and V: the bars and the labels AS THEY WERE at the line being shown (the rules have already run ahead) */
 function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 945), st = $('stage').style; st.transform = `scale(${s})`; st.left = Math.max(0, (innerWidth - 1920 * s) / 2) + 'px'; fit.s = s; }
 addEventListener('resize', fit); fit();
 for (const id of ['pa', 'pb']) $(id).innerHTML = Object.entries(POOL).map(([k, p]) => `<option value="${k}">${p.n} - ${STYLE_N[p.style]}</option>`).join(''); $('pa').value = Q.get('a') || 'silk'; $('pb').value = Q.get('b') || 'iron'; $('plv').value = Q.get('lv') || '1';
@@ -110,7 +110,7 @@ const share = (h, keys) => { const tot = Object.values(h).reduce((a, b) => a + b
 const ANS_N = { 'block:head': 'Block high', 'block:body': 'Block low', slip: 'Slip', roll: 'Roll', back: 'Step back', trade: 'Trade', clinch: 'Clinch', none: 'Took it' };
 const pick = () => new Promise((r) => { pickR = r; });
 const done = (v) => { const r = pickR; pickR = null; if (r) r(v); };
-function resultTile(e) { if (!e.p && e.lead == null && !e.kd && !e.round) return `<div class="e nt"><b>${e.t.split(' (')[0]}</b><div class="roll">${(e.t.split(' (')[1] || '').replace(/\)$/, '')}</div></div>`;
+function resultTile(e) { if (!e.p && e.lead == null && !e.kd && !e.round) { const m = /^(.*?) \((rolled[^)]*)\)(.*)$/.exec(e.t); return `<div class="e nt"><b>${m ? m[1] + m[3] : e.t}</b><div class="roll">${m ? m[2] : ''}</div></div>`; }
   const cls = e.lead != null ? 'ld' : `${e.res === 'crit' || e.kd ? 'crit ' : ''}${e.k === ME ? 'me' : 'he'}`, i = e.t.indexOf(' ('), head = e.p ? `${who(e.k)}: ${CARDS[e.id].n} - ${e.res === 'short' ? 'FALLS SHORT' : e.res === 'slipped' && CARDS[e.id].line === 'hook' ? 'ROLLED UNDER' : e.res.toUpperCase()}${e.dmg ? ' ' + e.dmg : ''}` : e.lead != null ? `${e.lead === ME ? 'You have' : G.f[e.lead].n + ' has'} the lead` : e.t;
   const sub = e.p ? (i > 0 ? e.t.slice(i + 2, -1).replace(/^his (block|slip|roll)/, e.k === ME ? 'his $1' : 'your $1').replace('he moved into it', e.k === ME ? 'he moved into it' : 'you moved into it') : '') : e.lead != null ? e.why : ''; return `<div class="e ${cls}"><b>${head}</b><div class="roll">${sub}</div></div>`; }
 
@@ -122,7 +122,8 @@ async function playNew() { busy = true; $('q').textContent = ''; $('cards').inne
       await playScene(out === 'ko' ? koRuns(col(e.k), FAM[e.id], d, !nx.end) : [{ r: runFor(col(e.k), FAM[e.id], out, d) }]); }
     else if (e.step) await playScene([{ r: [`${col(e.k)}_${e.step === 'in' ? 'step_in' : e.step === 'back' ? 'back_off' : 'circle_out'}_r${Math.min(3, e.d)}`, `${col(e.k)}_${e.step === 'in' ? 'step_in' : e.step === 'back' ? 'back_off' : 'circle_out'}`].find((n) => RUNS[n]) }]);
     else if (e.clinch) await playScene([{ r: `${col(e.k)}_clinch` }]); else await wait(e.lead != null || e.round ? 500 : 250);
-    if (e.s) { S = e.s; V = { ...e.v, d: e.d, r: e.r, x: e.x, lead: e.lead != null || e.round || e.end ? e.v.lead : V.lead }; } if (e.p || e.lead != null || e.kd || e.round || e.note) { if (fresh) { $('ev').innerHTML = ''; $('lt').textContent = `ROUND ${fresh.r}, EXCHANGE ${fresh.x}`; fresh = null; } $('ev').insertAdjacentHTML('beforeend', resultTile(e)); } labels(); }
+    if (e.s) { S = e.s; V = { ...e.v, d: e.d, r: e.r, x: e.x, lead: e.lead != null || e.round || e.end ? e.v.lead : V.lead }; } if (e.p || e.lead != null || e.kd || e.round || e.note) { const main = e.p || e.lead != null || e.kd || e.round;   /* S587: his step or his answer alone does not wipe the last exchange - it stays readable until the first punch (or the lead) of the new one */
+      if (fresh && !main) held.push(e); else { if (fresh) { $('ev').innerHTML = ''; $('lt').textContent = `ROUND ${fresh.r}, EXCHANGE ${fresh.x}`; fresh = null; for (const h of held) $('ev').insertAdjacentHTML('beforeend', resultTile(h)); held = []; } $('ev').insertAdjacentHTML('beforeend', resultTile(e)); } } labels(); }
   live(); labels(); idle(); busy = false; }
 
 // ---- your turn to lead ----
@@ -187,7 +188,7 @@ async function run(id) { while (!G.over && id === run.id) { labels();
     else if (G.phase === 'react') react(G, G.win.who === ME ? await myReact() : bot.react(G, rnd));
     if (id !== run.id) return; await playNew(); }
   if (id !== run.id) return; labels(); $('oh').textContent = G.winner < 0 ? 'A DRAW' : G.winner === ME ? 'YOU WIN' : `${G.f[HE].n.toUpperCase()} WINS`; $('os').textContent = `${G.how || 'level on the cards'} - cards ${G.score[ME]}-${G.score[HE]}, damage done ${G.f[ME].dealt} v ${G.f[HE].dealt}, knockdowns ${G.kds[ME]} v ${G.kds[HE]}`; $('over').style.display = 'flex'; }
-function start() { const seed = +(Q.get('seed') || Math.floor(Math.random() * 1e9) + 1); G = newGame($('pa').value, $('pb').value, seed); bot = oddsBot(+$('plv').value); rnd = rngOf(seed * 7 + 3); seen = 0; pickR = null;
+function start() { const seed = +(Q.get('seed') || Math.floor(Math.random() * 1e9) + 1); G = newGame($('pa').value, $('pb').value, seed); bot = oddsBot(+$('plv').value); rnd = rngOf(seed * 7 + 3); seen = 0; pickR = null; fresh = null; held = [];
   live(); $('ev').innerHTML = ''; $('lt').textContent = 'THE EXCHANGE'; $('over').style.display = 'none'; $('acap').textContent = ''; window.f4 = { G: () => G }; run.id = (run.id || 0) + 1; idle(); run(run.id); }
 document.addEventListener('click', (e) => { const t = e.target; if (t.id === 'newb' || t.id === 'again') { start(); return; } if (!pickR || busy) return; const a = t.closest('[data-ans]'), re = t.closest('[data-re]'), st = t.closest('[data-step]'), rm = t.closest('[data-rm]'), c = t.closest('.ac.click[data-id]');
   if (t.id === 'throw') done({ go: 1 }); else if (a) done({ ans: JSON.parse(a.dataset.ans) }); else if (re) done({ re: JSON.parse(re.dataset.re) }); else if (st) done({ step: st.dataset.step }); else if (rm) done({ rm: +rm.dataset.rm }); else if (c) done({ id: c.dataset.id }); });

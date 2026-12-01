@@ -4,6 +4,10 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.587.3', date: '2026-12-01', items: [
+    'fight4.html: a block, slip or roll that FAILS now shows its roll too ("your block 88%: rolled 93, it comes through") - before, the punch simply hit.',
+    'fight4.html: the last exchange stays in the strip while he steps in and you choose your answer; it is replaced when the first punch of the new one is thrown. The last round keeps its numbers under the result.',
+  ] },
   { v: '0.587.2', date: '2026-12-01', items: [
     'fight4.html: the strip at the bottom now tells the whole exchange - what he answered, every step, a cover-up, a counter, a press - and says YOUR slip or block when it was yours.',
     'fight4.html: the hover box opens beside a card, no longer over the slots where your punches appear. A punch that hits harder because he moved into it says so. The Step back card says when a heavy punch falling short gives you the lead.',
