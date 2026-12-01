@@ -86,3 +86,9 @@ Crits 5.2 a man (bar 3-6), knockdowns 0.7, the random line 11.0%, one roll 20.5 
 The round `rngS10` (sweet alone) was running when the defaults changed: its later seeds are VOID, do not read it.
 Feedback loop: range bonus -> more crits at range -> more lead kept by the long-armed man; capped at +10 crit on
 straight punches only, and the other man's answer (a step in) puts those same punches at -10 hit.
+
+HABITS UNDER THE RANGE RULE (80 bouts a pairing, seeds 30 / 31, one-step bot): a man who never uses the new steps
+wins 52% and 51% - THE BOT STILL GAINS NOTHING FROM MOVEMENT, even now that the range changes the numbers. The edge
+is there for a player (the cards show it) and the bot does not take it: it weighs one exchange, samples only 30 of
+the plans with a step inside or after, and values where he stands at 0.3 a point (`BOT.pos`). That is instrument
+work (FIGHT4READ), not a rule. The blocker v the pressure fighter 50, 52 / 63, 48; the line reader 63, 59 / 63, 71.

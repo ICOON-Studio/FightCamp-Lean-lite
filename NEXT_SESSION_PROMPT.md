@@ -35,6 +35,9 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then
 6. FIGHT4READ: the man who slips the straight punch, rolls the hook and always counters beats the pressure fighter
    56-70% (`only=readLine`). And the bot does not value WHERE HE STANDS: a bot that never uses the new steps
    (`only=plainOnly`) wins 46% and 56% - the same blindness as the thinking bar (`BOT.pos` is 0.3).
+   STILL TRUE UNDER THE RANGE RULE (52% and 51%): the player sees the edge on his cards, the bot does not take it.
+   Make the bot use it (sample the plans that end at a better range, value the range he ends at by the numbers it
+   gives his punches) BEFORE any more movement rule - the S589 method line.
 7. After his play: two fresh critics at 8 depth / 8 play (one code-checked), CRITIC_PACK first, each draws a 10/10.
 8. Animation: every trade is one picture now. Left: at some contacts a glove ends at the wrist wrap behind the other
    man's head (needs a render, `docs/LAYERCLEAN1_RESULT.md`); the hit man's reaction is a cut, not a blend. Renders

@@ -4,6 +4,10 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.589.7', date: '2026-12-01', items: [
+    'fight4.html: COMBOS ARE IN VIEW (owner: "these kind of combos need to be clear for the player"). Behind the jab: a Jab that lands gives the next punch crit +10. Body then head: a body punch that lands gives every head punch after it crit +10. They stack. In your row a chained punch has a gold top, the word COMBO and its crit with the combo (the plain number struck through); in your hand every card that would chain with what you placed shows COMBO +10 or +20 and from which punch.',
+    'fight4.html: a straight card shows its ranges on one line: Close -10 hit, Mid, Long +10 crit.',
+  ] },
   { v: '0.589.6', date: '2026-12-01', items: [
     'fight4.html: THE RANGE CHANGES THE NUMBERS (owner: "why the % donot change dependingon theposition"). A straight punch thrown at full reach has crit +10 (Long for the long-armed out-fighter, Mid for the others); a straight punch at Close is smothered: hit -10. Hooks and uppercuts are the Close punches and keep their numbers. Each straight card says it.',
     'fight4.html: the numbers on your cards now follow your steps - add a Step in or a Step back and every card is read from where it will be thrown.',
