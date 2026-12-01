@@ -47,6 +47,12 @@ button.go{background:var(--gold);color:#1a1a1a;border:0;border-radius:12px;font:
 .bt.crit{box-shadow:inset 0 0 0 2px var(--gold)}.bt.crit:not(.good):not(.bad) .br{color:var(--gold)}.bt.on{box-shadow:inset 0 0 0 2px #fff;background:#263049}.bt.on .br{color:var(--txt);animation:pu .5s infinite}
 .bt.mv{flex:.55}.bt.mv .br{font-size:18px;color:var(--txt);white-space:normal}.bt.nt{flex:.6;background:none;border:1px dashed var(--line)}.bt.nt .br{font-size:15px;white-space:normal}
 .bt.ld{flex:.7;border:2px solid var(--line);display:flex;flex-direction:column;justify-content:center}.bt.ld .br{font-size:19px;white-space:normal}.bt.ld.me .br{color:var(--blue)}.bt.ld.he .br{color:var(--red)}.bt.ld.kd{border-color:var(--gold)}.bt.ld.kd .br{color:var(--gold)}
+.lanes{display:grid;grid-template-rows:103px 103px;gap:8px 10px;width:100%}.ll{grid-column:1;display:flex;align-items:center;font-weight:900;font-size:17px;letter-spacing:1px}.ll.me{color:var(--blue)}.ll.he{color:var(--red)}.cell{min-width:0;display:flex;gap:6px}.lend{grid-row:1 / 3;grid-column:-2 / -1;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.lc{flex:1;min-width:0;position:relative;border-radius:12px;background:#232b3f;border-top:6px solid var(--line);padding:5px 11px;overflow:hidden}.lc.me{border-top-color:var(--blue)}.lc.he{border-top-color:var(--red)}.lc h4{margin:0;font-size:19px;white-space:nowrap}.lc h4 em{font-style:normal;font-size:11px;letter-spacing:1px;color:#1a1a1a;background:var(--gold);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:3px}
+.lc small{display:block;font-size:12px;color:var(--dim);white-space:nowrap}.lc .st{font-size:23px;font-weight:900;line-height:1.15;white-space:nowrap;color:var(--dim)}.lc .st u{text-decoration:none;font-size:16px;color:var(--org);margin-left:6px}.lc.good .st{color:var(--grn)}.lc.bad .st{color:var(--red)}.lc .bs{font-size:12.5px;color:var(--dim);white-space:nowrap}
+.lc.crit{box-shadow:inset 0 0 0 2px var(--gold)}.lc.on{box-shadow:inset 0 0 0 2px #fff;background:#2c3756}.lc.on .st{color:var(--txt);animation:pu .5s infinite}.lc.df{background:#1b2233}.lc.mv .st{font-size:19px;color:var(--txt)}.lc .cost{width:24px;height:24px;font-size:14px;right:8px;top:6px}
+.lc.none{border-top-color:transparent;background:none;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:14px}
+.le{border-radius:12px;border:2px solid var(--line);padding:8px 12px;font-size:13px;color:var(--dim)}.le b{display:block;font-size:19px;color:var(--txt)}.le.me b{color:var(--blue)}.le.he b{color:var(--red)}.le.kd{border-color:var(--gold)}.le.kd b{color:var(--gold)}
 #tip{position:absolute;left:0;top:0;width:400px;pointer-events:none;background:#11141b;border:2px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:15px;display:none;z-index:9}#tip b{color:var(--gold)}
 #over{position:absolute;inset:336px 36px 33px 36px;background:#10131aee;border:2px solid var(--gold);border-radius:14px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:5;font-size:22px}#over h1{margin:0;font-size:52px;color:var(--gold)}
 </style></head><body><div id="stage">
@@ -63,7 +69,7 @@ button.go{background:var(--gold);color:#1a1a1a;border:0;border-radius:12px;font:
 <script type="module">
 import { setCorner, cornerGives, fullReach, RING, newGame, setLead, setAnswer, react, answers, planLegal, odds, dist, onRopes, stepsOf, reaches, blockP, slipP, backP, dmgOf, CARDS, POOL, TUNE, RANGE_N, CHIP, rngOf } from './core/fight4_rules.mjs';
 import { oddsBot, BOT, pattern } from './core/fight4_bots.mjs';
-import { layersReady, tradePlan, warmLayers, posIn } from './fight4_layers.js';
+import { layersReady, tradePlan, warmLayers, posIn, frontOf, frontReady } from './fight4_layers.js';
 const $ = (id) => document.getElementById(id), ME = 0, HE = 1, Q = new URLSearchParams(location.search), wait = (ms) => new Promise((r) => setTimeout(r, Q.get('fast') ? 0 : ms));
 for (const kv of (Q.get('tune') || '').split(',').filter(Boolean)) { const [k, v] = kv.split(':'); if (k in TUNE) TUNE[k] = +v; }   /* ?tune=moves:2 - try a rules switch on the page before it is a default */
 const STYLE_N = { out: 'Out-fighter', press: 'Pressure fighter', counter: 'Counter-puncher' };
@@ -101,15 +107,16 @@ const capOf = (e) => e.t.split(' (')[0].replace(G.f[ME].n + "'s", 'Your').replac
 async function playTrade(e, nx, d, nn) { const outA = outOf(e, nx), outB = outOf(nx, nn || G.log[seen + 2] || {});
   const A = { side: col(e.k), run: runFor(col(e.k), FAM[e.id], outA, d) }, B = { side: col(nx.k), run: runFor(col(nx.k), FAM[nx.id], outB, d) };
   if (outA === 'landed') B.react = runFor(A.side, FAM[e.id], 'landed', d); if (outB === 'landed') A.react = runFor(B.side, FAM[nx.id], 'landed', d);
-  const rec = { pair: `${A.run} + ${B.run}`, d, hit: { [A.side]: !!A.react, [B.side]: !!B.react } }; await layersReady;
+  const rec = { pair: `${A.run} + ${B.run}`, d, hit: { [A.side]: !!A.react, [B.side]: !!B.react } }; await layersReady; await frontReady;
   const P = tradePlan(RUNS, [A, B], d, Q.get('fast') ? null : lastPos()); if (P.miss) { rec.fallback = P.miss; window.f4Trades.push(rec); return false; }
   if (Q.get('fast')) { (window.f4Played ||= []).push(A.run, B.run); rec.fast = 1; window.f4Trades.push(rec); return true; }
   await warmLayers(P.files); (window.f4Played ||= []).push(A.run, B.run); $('acap').textContent = `${capOf(e)} / ${capOf(nx)}`;
   const lb = $('layb'), lr = $('layr'), front = A.react && !B.react ? B : A, top = front.side === 'blue' ? lb : lr;   /* the man whose punch landed is drawn in front; both or neither: the leader */
-  const oth = top === lb ? lr : lb; $('ring').insertBefore(oth, $('aimg').nextSibling); $('ring').insertBefore(top, oth.nextSibling);
+  let onTop = null; const order = (side) => { if (side === onTop) return; onTop = side; const t = side === 'blue' ? lb : lr, o = t === lb ? lr : lb; $('ring').insertBefore(o, $('aimg').nextSibling); $('ring').insertBefore(t, o.nextSibling); }; order(top === lb ? 'blue' : 'red'); rec.front = [];
   const lp = lastPos(); rec.carryPx = { blue: pxOf(P.carryIn.blue, 0), red: pxOf(P.carryIn.red, 0) }; rec.startPx = lp ? { blue: pxOf(P.steps[0].pos.blue, lp.blue), red: pxOf(P.steps[0].pos.red, lp.red), from: lastPic.f } : null;
   TR.on = { rec, last: null }; const t = TR.on; rec.steps = P.steps.length;
-  for (const s of P.steps) { for (const [el, x] of [[lb, s.blue], [lr, s.red]]) { el.src = 'img/layers/' + x.file; slideTo(el, x.dx); el.style.display = 'block'; } $('aimg').style.visibility = 'hidden'; t.last = s.pos; await wait(s.hold || 75); }
+  for (const s of P.steps) { const fa = frontOf(s.blue.file), fb = frontOf(s.red.file), fr = fa && fb && fa !== fb ? null : fa || fb; if (fr) order(fr); rec.front.push(fr ? fr[0] : '.');   /* S591: the take's own order - a jab passes behind his head, a cross in front; where the takes say nothing (or disagree) the order stays */
+    for (const [el, x] of [[lb, s.blue], [lr, s.red]]) { el.src = 'img/layers/' + x.file; slideTo(el, x.dx); el.style.display = 'block'; } $('aimg').style.visibility = 'hidden'; t.last = s.pos; await wait(s.hold || 75); }
   window.f4Trades.push(rec); await wait(120); return true; }
 function slideM(r, t) { if (/^red_/.test(r) === /_getup/.test(r)) return 0; const m = /_r(\d)$/.exec(r), rg = m ? +m[1] : 3, st = /^red_(step_in|back_off)/.exec(r); if (!st) return -RANGE_M[rg];
   const to = m ? rg : st[1] === 'step_in' ? 2 : 3, from = st[1] === 'step_in' ? Math.min(3, to + 1) : Math.max(1, to - 1); return -(RANGE_M[from] + (RANGE_M[to] - RANGE_M[from]) * t); }
@@ -160,7 +167,7 @@ let EX = [], exOn = null;
 const RES_N = { hit: 'LANDS', crit: 'CRIT', blocked: 'BLOCKED', slipped: 'SLIPPED', miss: 'MISSES', short: 'FALLS SHORT' }, esc = (t) => t.replace(/"/g, '&quot;');
 const youSay = (t) => { const n = G.f[ME].n; return t.startsWith(n + "'s ") ? 'Your ' + t.slice(n.length + 3) : t.startsWith(n + ' ') ? 'You ' + t.slice(n.length + 1).replace(/^is /, 'are ').replace(/^(press|pass)es\b/, '$1').replace(/^(answer|counter|cover|fire|step|take|circle|tie|walk)s\b/, '$1') : t; };
 const FLAG = / (counters|fires back|presses)$/, splitRoll = (t) => { const m = /^(.*?) \((rolled[^)]*)\)(.*)$/.exec(t); return m ? [m[1] + m[3], m[2]] : [t, '']; };
-function drawEx() { const T = []; let pre = [], n = 0;
+function exTiles() { const T = []; let pre = [], n = 0;
   const flush = () => { for (const x of pre) if (!FLAG.test(x.t)) T.push({ nt: x }); pre = []; };
   for (const x of EX) { const e = x.e;
     if (e.p) { const later = pre.filter((y) => FLAG.test(y.t) && y.k !== e.k);   /* 'he fires back' is said before the other man's next punch: the tag waits for the punch of the man it names */
@@ -169,7 +176,34 @@ function drawEx() { const T = []; let pre = [], n = 0;
     else if (e.lead != null || e.round || e.kd) { flush(); T.push({ ld: e }); }
     else if (e.k != null && !/ answers: (Clinch|Step back)/i.test(e.t)) pre.push(e);
     else if (T.length && !T.at(-1).ld && !pre.length) T.at(-1).post.push(e); else pre.push(e); }
-  flush();
+  flush(); return T; }
+/* THE CARDS OF THE EXCHANGE (S591, owner: 'i want tobe able to opponents card, not just read what he did'). While the exchange plays the place of the
+   hand shows two rows of real cards, a column a beat: HIS row above, YOURS below. A punch is its card (name, kind, cost) with the result stamped on it when
+   it has played; under or over it, in the other man's row, the card that met it (Block high 88%, Slip, the Trade punch) or 'no defence'. */
+function drawLanes(T) { const cols = [], col = () => { const c = { me: '', he: '', n: cols.length + 1 }; cols.push(c); return c; }; let byN = {}, ans = [null, null], end = '';
+  const card = (cls, h, kind, stamp, sub, cost, tip) => `<div class="lc ${cls}"${tip ? ` data-tip="${esc(tip)}"` : ''}>${cost ? `<span class="cost">${cost}</span>` : ''}<h4>${h}</h4><small>${kind}</small><div class="st">${stamp}</div><div class="bs">${sub}</div></div>`;
+  for (const t of T) {
+    if (t.nt || t.p) for (const x of t.p ? t.pre : [t.nt]) { const m = / answers: (.*)$/.exec(x.t); if (m && x.k != null) ans[x.k] = m[1].replace(/^Trade, .*/, 'Trade'); }
+    if (t.p) { const e = t.p, mine = e.k === ME, on = exOn === e, land = e.res === 'hit' || e.res === 'crit', c = CARDS[e.id], c0 = byN[t.n] || (byN[t.n] = col()), L = mine ? 'me' : 'he', O = mine ? 'he' : 'me';
+      const flag = t.tr || t.pre.some((x) => / answers: Trade/.test(x.t)) ? 'TRADE' : t.pre.some((x) => / counters$/.test(x.t)) ? 'COUNTER' : t.pre.some((x) => / fires back$/.test(x.t)) ? 'FIRES BACK' : t.pre.some((x) => / presses$/.test(x.t)) ? 'PRESSES ON' : '';
+      const word = e.res === 'slipped' && c.line === 'hook' ? 'ROLLED UNDER' : RES_N[e.res] || e.res.toUpperCase(), hit = /rolled (\d+) (under|over) (\d+)%/.exec(e.t.replace(/(his|your) (block|slip|roll) \d+%: rolled \d+/, '')), cr = /rolled (\d+) under crit (\d+)%/.exec(e.t);
+      c0[L] += card(`${L} ${on ? 'on' : `${e.res === 'crit' ? 'crit ' : ''}${land ? (mine ? 'good' : 'bad') : mine ? '' : 'good'}`}`, `${c.n}${flag ? `<em>${flag}</em>` : ''}`, kindOf(c), on ? '. . .' : word + (e.dmg ? `<u>-${e.dmg} ${c.zone}</u>` : ''),
+        on ? '' : cr ? `crit ${cr[2]}%, rolled ${cr[1]}` : hit ? `hit ${hit[3]}%, rolled ${hit[1]}` : '', c.cost, youSay(e.t));
+      const df = /(?:his|your) (block|slip|roll) (\d+)%: rolled (\d+)(, it comes through)?/.exec(e.t), a = ans[1 - e.k], nm = df ? (a && a.toLowerCase().startsWith(df[1]) ? a : df[1][0].toUpperCase() + df[1].slice(1)) : '';
+      if (df && !c0[O]) c0[O] = card(`${O} df ${on ? '' : df[4] ? (!land ? '' : mine ? 'good' : 'bad') : mine ? '' : 'good'}`, nm, 'the answer', `${df[2]}%`, on ? '' : `rolled ${df[3]} - ${df[4] ? 'it comes through' : 'it holds'}`, 0, '');
+      else if (!df && !c0[O] && !t.tr && !flag) c0[O] = a && !/^(takes it|Trade|Clinch|Step back)/i.test(a) ? card(`${O} df`, a, 'the answer', on ? '' : '-', on ? '' : `does not cover ${/^Block/.test(a) ? 'the ' + c.zone : 'this punch'}`, 0, '') : on || !land ? '' : `<div class="lc none">no defence</div>`; }
+    else if (t.mv) { const e = t.mv, mine = e.k === ME, [a, r] = splitRoll(youSay(e.t)), j = a.lastIndexOf(' - '), body = (j > 0 ? a.slice(0, j) : a).replace(/^(You|\S+) /, '');
+      col()[mine ? 'me' : 'he'] = card(`${mine ? 'me' : 'he'} mv`, body[0].toUpperCase() + body.slice(1), 'move', j > 0 ? a.slice(j + 3) : '', r, 0, youSay(e.t)); }
+    else if (t.ld) { const e = t.ld; end += e.lead != null ? `<div class="le ${e.lead === ME ? 'me' : 'he'}"><b>${e.lead === ME ? 'YOU HAVE' : G.f[e.lead].n.toUpperCase() + ' HAS'} THE LEAD</b>${e.why}</div>` : `<div class="le ${e.kd ? 'kd' : ''}"><b>${e.kd ? 'KNOCKDOWN' : e.t.split(': ')[0]}</b>${e.kd ? e.t.split(' - ').slice(1).join(' - ') : e.t.split(': ').slice(1).join(': ')}</div>`; } }
+  if (!cols.length && !end) return;
+  { const hp = T.filter((t) => t.p && t.p.k === HE && !t.tr && exOn !== t.p).slice(1); document.querySelectorAll('#coming .pc.back').forEach((el, i) => { if (hp[i]) el.innerHTML = `<b style="font-size:22px;color:var(--txt)">${CARDS[hp[i].p.id].n}</b>`; }); }   /* his hidden cards in the row above turn over as they are played */
+  $('cards').innerHTML = `<div class="lanes" style="grid-template-columns:96px repeat(${Math.max(1, cols.length)},minmax(0,250px))${end ? ' minmax(0,250px)' : ''}"><div class="ll he">${G.f[HE].n.toUpperCase()}</div>${cols.map((c) => `<div class="cell">${c.he}</div>`).join('') || '<div></div>'}${end ? `<div class="lend">${end}</div>` : ''}<div class="ll me">YOU</div>${cols.map((c) => `<div class="cell">${c.me}</div>`).join('') || '<div></div>'}</div>`; }
+/* the cards stay until he goes on (button, Space or Enter) once the exchange is over - core3's Next. Tests: ?fast=1 or ?auto=1 go on by themselves. */
+async function holdLanes() { const ln = $('cards').querySelector('.lanes'), last = G.log[seen - 1] || {}; if (!ln || Q.get('fast') || !(last.lead != null || last.round || last.end)) return; if (Q.get('auto')) { await wait(900); return; }
+  let box = ln.querySelector('.lend'); if (!box) { ln.style.gridTemplateColumns += ' minmax(0,250px)'; box = document.createElement('div'); box.className = 'lend'; ln.appendChild(box); }
+  box.insertAdjacentHTML('beforeend', '<button class="go" id="goon" data-tip="Space or Enter">Continue</button>');
+  await new Promise((r) => { const key = (ev) => { if (ev.code === 'Space' || ev.code === 'Enter') { ev.preventDefault(); fin(); } }, fin = () => { removeEventListener('keydown', key); r(); }; addEventListener('keydown', key); $('goon').onclick = fin; }); }
+function drawEx() { const T = exTiles(); if (busy) drawLanes(T);
   $('ev').innerHTML = T.map((t) => { const lines = (L, c) => L.map((x) => { const [a, r] = splitRoll(youSay(x.t)); return `<div class="${c}">${a}${r ? ` <span style="color:var(--dim);font-weight:600">(${r})</span>` : ''}</div>`; }).join('');
     if (t.p) { const e = t.p, mine = e.k === ME, on = exOn === e, land = e.res === 'hit' || e.res === 'crit', c = CARDS[e.id], i = e.t.indexOf(' (');
       const sub = i > 0 ? e.t.slice(i + 2, -1).replace(/^his (block|slip|roll)/, mine ? 'his $1' : 'your $1').replace(/ \([^)]*\)/g, '').replace(/ - \d+ to the (head|body)/, '').replace(/ - HIS GUARD BREAKS/, ` - <b style="color:var(--gold)">${mine ? 'HIS' : 'YOUR'} GUARD BREAKS</b>`).replace(/ - (\S+ (head|body) is HURT)/, ' - <b style="color:var(--gold)">$1</b>') : '';
@@ -197,6 +231,7 @@ async function playNew() { busy = true; $('q').textContent = ''; $('cards').inne
     else if (e.step) await playScene([{ r: [`${col(e.k)}_${e.step === 'in' ? 'step_in' : e.step === 'back' ? 'back_off' : 'circle_out'}_r${Math.min(3, e.d)}`, `${col(e.k)}_${e.step === 'in' ? 'step_in' : e.step === 'back' ? 'back_off' : 'circle_out'}`].find((n) => RUNS[n]) }]);
     else if (e.clinch) await playScene([{ r: `${col(e.k)}_clinch` }]); else await wait(e.lead != null || e.round ? 500 : 250);
     if (e.s) { S = e.s; V = { ...e.v, d: e.d, r: e.r, x: e.x, lead: e.lead != null || e.round || e.end ? e.v.lead : V.lead }; } if (e.p) $('acap').textContent = capOf(e); exOn = null; if (e.p || e.lead != null || e.kd || e.round || e.note) { exAdd(e, trNext === e); if (trNext === e) trNext = null; else if (e.p) drawEx(); } labels(); }
+  await holdLanes();
   live(); labels(); idle(); busy = false; }
 
 // ---- your turn to lead, movement cards anywhere (TUNE.moves, S589): one row of cards in the order they are clicked ----

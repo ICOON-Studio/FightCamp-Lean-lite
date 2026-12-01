@@ -8,9 +8,9 @@ Updated 2026-12-01 by claude S294.
 
 ## Now
 
-**S590 — ?** *(claude)*
+**S591 — ?** *(claude)*
 
-S590: the queue of S589, measured. GUARD CLOSED: the leader's Guard never stopped a punch (0.0-0.1 trades a bout) - it scared the other man off trading; with the Guard allowed beside TWO punches at most (guardP 2 ON) Silk v Iron went 62.5 -> 55.0 / 55.5. SEEING RED ON (Dola's PERSONA1, one trigger: a hurt pressure fighter does 15% more damage and hits 10 points less often; balance-neutral). YOUR CORNER ON (one pick between rounds: legs +4 stamina, body +5, head +5; the round card; a Ludo painting of the corner; the first build's guard pick was dead at any size). fight4.html v0.590.3, full round of today's rules on 4 seeds and both bots: styles 54.8 / 47.2 / 48.0 and 50.5 / 47.2 / 52.2, pairings 46-58, fixed lines under 5%, ending early 27.8% and 30.5%. ARENA FIGHT4THINK2 COLLECTED and read again on today's rules: its finding holds (no stamina back between exchanges + a fresh man punches sharper: the deep bot wins 66.5%, 50.5 without) but as a full round the FIXED LINES BREAK (always block 42%, always step back 41%): the house bot punches itself empty - the rule waits for a bot that values stamina. STEP BACK: a counter window when the chasing punch falls short lifts Step back from 3% to 9-13% of answers at every size, and costs the pressure fighter 4+ points at every size - OFF until the bot uses his steps (Arena FIGHT4POS1, running). PICTURES: a glove that passes behind the head is drawn whole (FIGHT4PIC4, console worker). Numbers: ops/research/FIGHT4_S590.md.
+S591: he steered on the page - "make the resolution of beats more clear, you had it better on previous version i beleive": THE EXCHANGE IS BEAT BY BEAT (v0.591.1) - one numbered tile a beat under the cards: whose card, the result in big letters (green good for him, red bad), the damage and where, what met it and the roll; the beat whose picture plays is lit and gets its result after the punch; TRADE / COUNTER / FIRES BACK / PRESSES ON tags; the lead is the last tile. TRADE PICTURES (v0.591.2, the animation item): the draw order follows the take (tools/layers_front.py reads who was in front from the shipped pictures, 20 runs -> img/layers/front.json): a jab passes behind his head, a cross lands in front, body punches behind his ribs; jab against jab (both behind) keeps the old order. Arena FIGHT4POS1 still running at the end (combined switches: plainOnly 45% / 40% overall, Silk's plain-only pairings still 61%); John has not answered (OUTBOX1, GENRE1). FIGHT4ST1 briefed for Arena (TASK_FIGHT4ST1.md), not launched.
 
 ## Next
 
@@ -479,3 +479,4 @@ LATER IN S500 (main 20f803461, after his two notes on the fight): (a) his "can y
 |  |  | **S588**  |  |  | *none yet* |  |
 |  |  | **S589**  |  |  | *none yet* |  |
 |  |  | **S590**  |  |  | *none yet* |  |
+|  |  | **S591**  |  |  | *none yet* |  |

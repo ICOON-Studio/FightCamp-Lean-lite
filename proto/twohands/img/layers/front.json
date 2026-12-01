@@ -1,0 +1,22 @@
+{
+"blue_body_hook_landed": ".....rrr...",
+"blue_body_hook_landed_r1": "rr...rrrrr.",
+"blue_body_hook_landed_r2": ".....rrrr..",
+"blue_body_jab_landed_r1": ".....rrrr.",
+"blue_body_jab_landed_r2": ".....rrr..",
+"blue_cross_landed_r1": "....bb....",
+"blue_cross_landed_r2": "....bb....",
+"blue_jab_landed": "....rrb....",
+"blue_jab_landed_r1": "....rrb....",
+"blue_jab_landed_r2": "....rrb....",
+"blue_lead_hook_landed_r1": "rr.rrr..rb.",
+"red_body_jab_landed_r1": ".....bb.bb",
+"red_cross_landed": "....r.....",
+"red_cross_landed_r1": "....r.....",
+"red_cross_landed_r2": "....r.....",
+"red_jab_landed": "....bbb....",
+"red_jab_landed_r1": "....bbb....",
+"red_jab_landed_r2": "....bbb....",
+"red_lead_hook_landed_r1": ".....b.b...",
+"red_rear_hook_landed_r2": "....rrrb..."
+}

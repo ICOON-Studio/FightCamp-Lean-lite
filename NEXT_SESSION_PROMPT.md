@@ -1,3 +1,36 @@
+# S592 handover (written 2026-12-01, S591 - Fable 5.2)
+
+## S591 IN SHORT (read this block first; the S591 page below it still holds: its METHOD lines and items 2 to 9)
+- HIS WORDS S591: "make the resolution of beats more clear, you had it better on previous version i beleive". Taken
+  as: the strip under the cards (same-sized grey tiles, the result inside a sentence) against core3's beat columns.
+  BUILT, v0.591.1: `drawEx()` in `fight4.html` - one numbered tile a beat (whose card, the result big, green good for
+  him / red bad, damage and where, what met it, the roll; full line in the tooltip), the beat being played lit with no
+  result until the punch has played (the ring caption too), TRADE / COUNTER / FIRES BACK / PRESSES ON tags on the punch
+  of the man they name, the lead as the last tile, a knockdown its own gold tile. `#last` is 166 px (lowest pixel 928).
+  HE HAS NOT SAID whether this is what he meant: ask nothing, read his next line.
+- HIS WORDS, second: "i want tobe able to opponents card, not just read what he did". BUILT, v0.591.3: `drawLanes()` -
+  while the exchange plays, the hand's place (`#cards`) shows two rows of cards, a column a beat (his above, yours
+  below): each punch its card with the result stamped once played, the card that met it in the other row; his `?`
+  cards in `#coming` turn over as played; `holdLanes()` keeps them until Continue / Space / Enter when the exchange is
+  over (`?fast=1` and `?auto=1` go on alone - the film tool uses auto). A mid-exchange choice (YOU ARE HURT, HE
+  MISSED) replaces the rows without a hold: open if he asks. The strip under it is unchanged.
+- TRADE PICTURES, v0.591.2 (item 6's draw order): `python proto/twohands/tools/layers_front.py` reads who was in
+  front in each take from the shipped pictures (20 runs, the ones filled from solo renders) -> `img/layers/front.json`;
+  `playTrade` orders the two layers per frame by it (`frontOf`). Jab = behind his head, cross = in front, body punches
+  = behind his ribs. STILL NOT RIGHT: jab against jab (each take says the other man is in front) keeps the old order,
+  so one glove still sits over a face - two flat layers cannot do it; it needs the glove as its own layer. Re-run the
+  tool after any `layers_cut.py solo=` run. Item 6's second half (solo renders for runs outside the 13 pairs) is open.
+- ARENA FIGHT4POS1 was STILL RUNNING at 16:40 (chat 01a2317f, tab in the built-in pane; branch not pushed). Its words
+  so far: combined switches `bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5` bring plainOnly to 45% / 40% overall on
+  the one-step bot, but Silk's plain-only pairings still reach 61% and the style tables favour Silk with early endings
+  under the band. Collect as item 2 says.
+- FIGHT4ST1 IS BRIEFED, NOT LAUNCHED: `ops/research/TASK_FIGHT4ST1.md` (the bot budgets stamina; base = POS1's
+  switches). Launch it in a NEW Arena chat the moment POS1 lands (`ops/Tools/lite_mirror.py push` first).
+- GROK BOTS (Kalli, John, Maria) ARE OUT OF QUOTA UNTIL THURSDAY 3 DEC (owner S591, said since S577): `roster.json`
+  `out_until` is set, `start` prints SEATS OUT and hides their runs. Do not mention OUTBOX1 / GENRE1 to him before then.
+- TRAP again: an apostrophe inside a version.js line broke the file (caught by `node --check`); a bash heredoc with
+  quotes in it fails - write the patch script with the Write tool.
+
 # S591 handover (written 2026-12-01, S590 - Fable 5.2)
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/FIGHT4_S590.md` (every

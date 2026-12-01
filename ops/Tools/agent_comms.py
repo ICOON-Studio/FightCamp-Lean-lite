@@ -1736,6 +1736,21 @@ def _await(name: str):
     return fut.result() if fut is not None else _JOBS[name]()
 
 
+def _seats_out():
+    """S591 (owner: "i told you so many times grokbots are out of quota until thursday , how can you put in memory so i do
+    not hve to remind you every session ?"): roster.json rows may carry out_until (YYYY-MM-DD, the first day the seat is
+    back) and out_why. Until that day the seat is not AVAILABLE, its runs are not listed to read, and `start` prints one
+    SEATS OUT line. {name: (out_until, out_why)}"""
+    import datetime
+    try:
+        roster = json.loads(ROSTER_JSON.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    today = datetime.date.today().isoformat()
+    return {n: (row["out_until"], row.get("out_why", "")) for n, row in roster.items()
+            if isinstance(row, dict) and str(row.get("out_until", "")) > today}
+
+
 def _collect_now():
     """S232 operator: "always collect at start of session". Reconcile every run LIVE (not the 30-min cache), sync the
     board, and print what landed or stopped FIRST - collecting is the session's first work, before any new assign."""
@@ -1762,6 +1777,8 @@ def _collect_now():
             act.append({"id": run_id, "agent": info.get("agent", ""), "verdict": "landed" if info["status"] == "landed" else "dead",
                         "why": str(info.get("reconciled", info.get("status")))})
     unread = [r for r in rows if r.get("verdict") == "unknown"]
+    out = _seats_out()  ## S591: a seat the owner said is out is not a run to read or to report as unanswered
+    unread = [r for r in unread if not any(str(r.get("agent", "")).lower().startswith(n) for n in out)]
     try:  ## S438 (operator S437: "whos verifying the boxing clips ?"): the count is printed every start so it cannot go quiet again
         box = json.loads((ROOT / "AgentComms" / "clip_verdicts.json").read_text(encoding="utf-8")).get("boxing", {})
         ok = sum(1 for v in box.values() if any(r.get("pass") for r in v))
@@ -2338,7 +2355,8 @@ def start(args: argparse.Namespace) -> int:
         roster = json.loads(ROSTER_JSON.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         roster = {}
-    available = [name for name, row in roster.items() if isinstance(row, dict) and row.get("in_rotation")]
+    seats_out = _seats_out()
+    available = [name for name, row in roster.items() if isinstance(row, dict) and row.get("in_rotation") and name not in seats_out]
     wants_gbot = any(n in available for n in ("kalli", "john", "maria"))
     ## S432 (operator: "the session start ... starts to take too long"): triage is report-only (930 rows nobody acted on)
     ## and was the slowest job (~25 s); it runs only with --full now. The live COLLECT NOW list above is the collect gate.
@@ -2358,6 +2376,10 @@ def start(args: argparse.Namespace) -> int:
     except Exception as exc:  # never breaks start
         print("NIGHTLY_FETCH failed: %s" % exc)
     print("AVAILABLE AGENTS (operator ticks): " + (", ".join(available) if available else "none"))
+    for until in sorted({v[0] for v in seats_out.values()}):
+        names = sorted(n for n, v in seats_out.items() if v[0] == until)
+        print("SEATS OUT (the owner said so - give them NOTHING, do not wait for them, do not report them as unanswered): "
+              "%s, back %s - %s" % (", ".join(names), until, seats_out[names[0]][1]))
     try:  # S521 (owner: "whyh did you stop using ludo ?"): credits left + last use, so the sweep never forgets it
         import ludo_line
         print(ludo_line.line())

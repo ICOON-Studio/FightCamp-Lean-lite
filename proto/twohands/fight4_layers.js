@@ -11,6 +11,10 @@ let L = null;
 export const layersReady = fetch('img/layers/frames.json').then((r) => r.json()).then((j) => { L = j; return j; }).catch(() => null);
 const real = (RUNS, run) => (run && RUNS[run] && RUNS[run].same_as ? RUNS[run].same_as : run);   /* the overhand plays the rear hook's frames: its layers are the rear hook's */
 export const layerRow = (RUNS, run, side) => (L && run ? L.runs[`${real(RUNS, run)}_${side}`] || null : null);
+/* S591, the trade's draw order: who was in front in the take, a letter a layer frame (tools/layers_front.py -> img/layers/front.json).
+   frontOf(layer file) = 'blue' | 'red' | null (the take has no overlap there, or the run was never read). */
+let FRONT = {}; export const frontReady = fetch('img/layers/front.json').then((r) => r.json()).then((j) => { FRONT = j; }).catch(() => {});
+export const frontOf = (file) => { const m = /^(.*)_(?:blue|red)_(\d+)\.webp$/.exec(file || ''), c = m && FRONT[m[1]] ? FRONT[m[1]][+m[2]] : ''; return c === 'b' ? 'blue' : c === 'r' ? 'red' : null; };
 let FILE = null;   /* two-man picture file -> [run, frame], to read where each man stood in the last picture shown */
 export function posIn(RUNS, f, m) { if (!L) return null; if (!FILE) { FILE = {}; for (const [run, row] of Object.entries(RUNS)) if (!row.same_as) (row.files || []).forEach((x, k) => { FILE[x] = [run, k]; }); }
   const at = FILE[f]; if (!at) return null; const out = {};

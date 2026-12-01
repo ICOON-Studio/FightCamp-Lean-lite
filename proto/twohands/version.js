@@ -4,6 +4,12 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.591.3', date: '2026-12-01', items: [
+    'fight4.html: YOU SEE THE CARDS OF THE EXCHANGE (owner: "i want tobe able to opponents card, not just read what he did"). While the exchange plays, the place of your hand shows two rows of cards, a column a beat: HIS cards above, YOURS below. Each punch is its card (name, kind, cost) with the result stamped on it once it has played, and the card that met it sits in the other row (Block high 88%, Slip, the Trade punch, or no defence). His hidden cards in the row above turn over as he plays them. The cards stay until you press Continue (or Space / Enter).',
+  ] },
+  { v: '0.591.2', date: '2026-12-01', items: [
+    'fight4.html: IN A TRADE THE GLOVES GO WHERE THE REAL PUNCH WENT. The picture used to put the man who landed on top, so a whole glove could sit over the face of the other man. Now each frame follows the filmed punch: a jab passes behind his head, a cross lands in front, a body punch goes behind his ribs. Where the gloves of both men pass behind each other at once (jab against jab) it stays as it was.',
+  ] },
   { v: '0.591.1', date: '2026-12-01', items: [
     'fight4.html: THE EXCHANGE, BEAT BY BEAT (owner: "make the resolution of beats more clear"). The strip under the cards is one numbered tile a beat, in the order it happened: whose card, the result in big letters (green = good for you, red = bad for you), the damage and where, what met it and the roll. The beat whose picture is playing is lit and gets its result when the punch has played. A trade, a counter and a fire-back carry a gold tag; the lead is the last tile.',
   ] },

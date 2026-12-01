@@ -90,6 +90,10 @@ Claude decides design and integrates; the operator approves (D49: Ludo makes ass
   line tells him to wait for the game; the page shows the action he can take now, or the plain reason he cannot. A bar
   that feeds a decision is visible and moving before it (S546: "confidence should raise even when amateur with wins
   andstreak , when its high its indication to go pro").
+- A SEAT THAT IS OUT STAYS OUT UNTIL ITS DAY (owner S591: "i told you so many times grokbots are out of quota until thursday , how can
+  you put in memory so i do not hve to remind you every session ?"): when he says a seat is out until a day, set `out_until`
+  (YYYY-MM-DD, the first day back) and `out_why` on its row in `ops/AgentComms/roster.json` the same turn. Until then `start`
+  prints it under SEATS OUT, gives it nothing and lists none of its runs; no message to him names its unanswered tasks.
 - At most 3 PC agents at once (watchdog; S419 operator: "i think thepc can handle more, change the rule ?" - seat_dispatch MAX_PC_AGENTS 2 -> 3; Godot jobs in godot_slot: GREEN 6 (owner S536 "can you get more going in parallel ?"; 4 since S534), all on the same 8 threads (S536 "Yes, use 8"), AMBER 2, RED 0), cloud seats unlimited. Every brief names its owned files, the one test command,
   and stays under the 500-line rule.
 

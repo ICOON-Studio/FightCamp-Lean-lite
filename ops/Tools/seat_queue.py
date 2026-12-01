@@ -246,8 +246,16 @@ def drain(dry: bool = False) -> list[str]:
     data = load()
     lines: list[str] = []
     busy = {i["seat"] for i in data["items"] if i.get("status") == "sent"}
+    try:  ## S591 (owner: the Grok bots are out of quota until a day he names): roster.json out_until = the first day back
+        import datetime
+        _r = json.loads((Path(__file__).resolve().parents[1] / "AgentComms" / "roster.json").read_text(encoding="utf-8"))
+        out = {n for n, row in _r.items() if isinstance(row, dict) and str(row.get("out_until", "")) > datetime.date.today().isoformat()}
+    except Exception:
+        out = set()
     for item in data["items"]:
         status, seat = item.get("status"), item.get("seat")
+        if seat in out and status in ("sent", "queued"):
+            continue  # nothing is sent to, or polled from, a seat that is out; the item waits
         try:
             if status == "sent":
                 lines.append(_dola_poll(item, dry) if seat == "dola" else _gbot_poll(item, dry))

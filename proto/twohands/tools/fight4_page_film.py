@@ -53,7 +53,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(channel='msedge', headless=True); pg = b.new_page(viewport={'width': 1920, 'height': 945}); errs = []
     pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'favicon' not in m.text + str((m.location or {}).get('url', '')) else None)
     pg.on('pageerror', lambda e: errs.append('PAGEERROR ' + str(e)))
-    pg.goto(f'http://127.0.0.1:8797/fight4.html?seed={SEED}'); pg.wait_for_timeout(1500); n = 0
+    pg.goto(f'http://127.0.0.1:8797/fight4.html?auto=1&seed={SEED}'); pg.wait_for_timeout(1500); n = 0
     if MODE != 'plain':  # the sheets show the men only: the ring's labels are hidden for the film (the page itself keeps them)
         pg.add_style_tag(content='#lead,#acap,#rng,#rnd{visibility:hidden}')
     if MODE == 'pairs':
