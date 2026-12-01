@@ -1,0 +1,6 @@
+THINK position v old level 1: wins 55% of 60
+PAIRS silk v iron 80%; silk v ghost 30%; iron v silk 50%; iron v ghost 30%; ghost v silk 80%; ghost v iron 60%
+THINK position v old level 1 deep: answers block 28%, slip 32%, roll 13%, trade 14%, clinch 7%, back 6%, none 0%
+THINK position v old level 1 deep: leads breaths 8%, punches a lead 2.25, steps 63%, stamina left 13%
+METRICS punches/bout=59.37 steps/lead=0.656 leadChanges/bout=16.47 ms/lead=16.24 maxMs=198.45
+(32 s)

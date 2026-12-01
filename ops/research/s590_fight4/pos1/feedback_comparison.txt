@@ -1,0 +1,55 @@
+Matched-seed controls only. P = BOTH fighters actual thrown punches/bout.
+plain sample s30 l1: P 60.270 -> 59.150; change -1.86%
+style sample s30 l1: P 59.356 -> 59.483; change +0.22%
+plain sample s30 l2: P 59.580 -> 58.540; change -1.75%
+style sample s30 l2: P 60.139 -> 59.061; change -1.79%
+plain sample s31 l1: P 60.190 -> 59.700; change -0.81%
+style sample s31 l1: P 59.872 -> 59.650; change -0.37%
+plain sample s31 l2: P 59.970 -> 58.390; change -2.63%
+style sample s31 l2: P 59.478 -> 59.594; change +0.20%
+habit sample blockFirst: P 61.820 -> 60.790; change -1.67%
+habit sample readLine: P 58.600 -> 56.590; change -3.43%
+habit sample saver: P 56.890 -> 56.370; change -0.91%
+habit sample trader: P 56.600 -> 55.840; change -1.34%
+direct sample s30 l1: P 60.500 -> 59.470; change -1.70%
+plain next s30 l1: P 60.270 -> 59.330; change -1.56%
+style next s30 l1: P 59.356 -> 59.828; change +0.80%
+plain next s30 l2: P 59.580 -> 59.010; change -0.96%
+style next s30 l2: P 60.139 -> 59.817; change -0.54%
+plain next s31 l1: P 60.190 -> 60.090; change -0.17%
+style next s31 l1: P 59.872 -> 60.444; change +0.96%
+plain next s31 l2: P 59.970 -> 59.730; change -0.40%
+style next s31 l2: P 59.478 -> 59.439; change -0.07%
+habit next blockFirst: P 61.820 -> 59.580; change -3.62%
+habit next readLine: P 58.600 -> 58.750; change +0.26%
+habit next saver: P 56.890 -> 56.300; change -1.04%
+habit next trader: P 56.600 -> 56.470; change -0.23%
+direct next s30 l1: P 60.500 -> 61.100; change +0.99%
+plain turn s30 l1: P 60.270 -> 59.860; change -0.68%
+style turn s30 l1: P 59.356 -> 60.822; change +2.47%
+plain turn s30 l2: P 59.580 -> 59.380; change -0.34%
+style turn s30 l2: P 60.139 -> 60.811; change +1.12%
+plain turn s31 l1: P 60.190 -> 60.380; change +0.32%
+style turn s31 l1: P 59.872 -> 60.083; change +0.35%
+plain turn s31 l2: P 59.970 -> 60.130; change +0.27%
+style turn s31 l2: P 59.478 -> 59.689; change +0.35%
+habit turn blockFirst: P 61.820 -> 62.370; change +0.89%
+habit turn readLine: P 58.600 -> 58.790; change +0.32%
+habit turn saver: P 56.890 -> 57.080; change +0.33%
+habit turn trader: P 56.600 -> 57.010; change +0.72%
+direct turn s30 l1: P 60.500 -> 60.630; change +0.21%
+plain together s30 l1: P 60.270 -> 58.450; change -3.02%
+style together s30 l1: P 59.356 -> 60.311; change +1.61%
+plain together s30 l2: P 59.580 -> 57.920; change -2.79%
+style together s30 l2: P 60.139 -> 59.478; change -1.10%
+plain together s31 l1: P 60.190 -> 58.830; change -2.26%
+style together s31 l1: P 59.872 -> 60.089; change +0.36%
+plain together s31 l2: P 59.970 -> 57.830; change -3.57%
+style together s31 l2: P 59.478 -> 58.639; change -1.41%
+habit together blockFirst: P 61.820 -> 60.350; change -2.38%
+habit together readLine: P 58.600 -> 56.970; change -2.78%
+habit together saver: P 56.890 -> 56.730; change -0.28%
+habit together trader: P 56.600 -> 55.460; change -2.01%
+direct together s30 l1: P 60.500 -> 59.370; change -1.87%
+Worst matched total-punch change: habit next blockFirst -3.62%; 0 drops >15% of 52 comparisons.
+Fresh seeds 32/33 have P/S/L in each table but no separately-run old control; do not claim a matched percentage change for them. Direct matches other than s30/l1 likewise have no exact old-v-old n=10 control in this study.

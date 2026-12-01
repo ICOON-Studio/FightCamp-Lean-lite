@@ -1,0 +1,75 @@
+selftest	node proto/twohands/core/fight4_think.mjs selftest=1 seed=30
+check_after	node proto/twohands/core/fight4_check.mjs
+perf_equivalence_sample	node proto/twohands/core/fight4_habits.mjs n=4 seed=30 only=plainOnly ids=silk,iron log=1 tune=bot.posSample:1
+perf_equivalence_next	node proto/twohands/core/fight4_habits.mjs n=4 seed=30 only=plainOnly ids=silk,iron log=1 tune=bot.posNext:0.75
+perf_equivalence_turn	node proto/twohands/core/fight4_habits.mjs n=4 seed=30 only=plainOnly ids=silk,iron log=1 tune=bot.posTurn:0.5
+perf_equivalence_together	node proto/twohands/core/fight4_habits.mjs n=4 seed=30 only=plainOnly ids=silk,iron log=1 tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+perf_equivalence_full	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=plainOnly tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s30_l1_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=30 level=1 lines=0 tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s30_l1_direct	node proto/twohands/core/fight4_think.mjs n=10 seed=30 level=1 pos=1 tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s30_l2_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=30 level=2 lines=0 tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s30_l2_direct	node proto/twohands/core/fight4_think.mjs n=10 seed=30 level=2 pos=1 tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s31_l1_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=31 level=1 lines=0 tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s31_l1_direct	node proto/twohands/core/fight4_think.mjs n=10 seed=31 level=1 pos=1 tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s31_l2_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=31 level=2 lines=0 tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s31_l2_direct	node proto/twohands/core/fight4_think.mjs n=10 seed=31 level=2 pos=1 tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s32_l1_plain	node proto/twohands/core/fight4_habits.mjs n=80 seed=32 only=plainOnly tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s32_l1_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=32 level=1 lines=0 tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s32_l1_direct	node proto/twohands/core/fight4_think.mjs n=10 seed=32 level=1 pos=1 tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s32_l2_plain	node proto/twohands/core/fight4_habits.mjs n=80 seed=32 only=plainOnly opp=level2 tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s32_l2_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=32 level=2 lines=0 tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s32_l2_direct	node proto/twohands/core/fight4_think.mjs n=10 seed=32 level=2 pos=1 tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s33_l1_plain	node proto/twohands/core/fight4_habits.mjs n=80 seed=33 only=plainOnly tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s33_l1_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=33 level=1 lines=0 tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s33_l1_direct	node proto/twohands/core/fight4_think.mjs n=10 seed=33 level=1 pos=1 tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s33_l2_plain	node proto/twohands/core/fight4_habits.mjs n=80 seed=33 only=plainOnly opp=level2 tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s33_l2_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=33 level=2 lines=0 tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s33_l2_direct	node proto/twohands/core/fight4_think.mjs n=10 seed=33 level=2 pos=1 tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+base_s30_blockFirst	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=blockFirst
+base_s30_readLine	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=readLine
+base_s30_saver	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=saver
+base_s30_trader	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=trader
+sample_s30_blockFirst	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=blockFirst tune=bot.posSample:1
+sample_s30_readLine	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=readLine tune=bot.posSample:1
+sample_s30_saver	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=saver tune=bot.posSample:1
+sample_s30_trader	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=trader tune=bot.posSample:1
+next_s30_blockFirst	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=blockFirst tune=bot.posNext:0.75
+next_s30_readLine	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=readLine tune=bot.posNext:0.75
+next_s30_saver	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=saver tune=bot.posNext:0.75
+next_s30_trader	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=trader tune=bot.posNext:0.75
+turn_s30_blockFirst	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=blockFirst tune=bot.posTurn:0.5
+turn_s30_readLine	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=readLine tune=bot.posTurn:0.5
+turn_s30_saver	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=saver tune=bot.posTurn:0.5
+turn_s30_trader	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=trader tune=bot.posTurn:0.5
+together_s30_blockFirst	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=blockFirst tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s30_readLine	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=readLine tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s30_saver	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=saver tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+together_s30_trader	node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=trader tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5
+base_s30_l1_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=30 level=1 lines=0
+base_s30_l2_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=30 level=2 lines=0
+base_s31_l1_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=31 level=1 lines=0
+base_s31_l2_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=31 level=2 lines=0
+sample_s30_l1_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=30 level=1 lines=0 tune=bot.posSample:1
+sample_s30_l1_direct	node proto/twohands/core/fight4_think.mjs n=10 seed=30 level=1 pos=1 tune=bot.posSample:1
+sample_s30_l2_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=30 level=2 lines=0 tune=bot.posSample:1
+sample_s30_l2_direct	node proto/twohands/core/fight4_think.mjs n=10 seed=30 level=2 pos=1 tune=bot.posSample:1
+sample_s31_l1_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=31 level=1 lines=0 tune=bot.posSample:1
+sample_s31_l1_direct	node proto/twohands/core/fight4_think.mjs n=10 seed=31 level=1 pos=1 tune=bot.posSample:1
+sample_s31_l2_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=31 level=2 lines=0 tune=bot.posSample:1
+sample_s31_l2_direct	node proto/twohands/core/fight4_think.mjs n=10 seed=31 level=2 pos=1 tune=bot.posSample:1
+next_s30_l1_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=30 level=1 lines=0 tune=bot.posNext:0.75
+next_s30_l1_direct	node proto/twohands/core/fight4_think.mjs n=10 seed=30 level=1 pos=1 tune=bot.posNext:0.75
+next_s30_l2_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=30 level=2 lines=0 tune=bot.posNext:0.75
+next_s30_l2_direct	node proto/twohands/core/fight4_think.mjs n=10 seed=30 level=2 pos=1 tune=bot.posNext:0.75
+next_s31_l1_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=31 level=1 lines=0 tune=bot.posNext:0.75
+next_s31_l1_direct	node proto/twohands/core/fight4_think.mjs n=10 seed=31 level=1 pos=1 tune=bot.posNext:0.75
+next_s31_l2_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=31 level=2 lines=0 tune=bot.posNext:0.75
+next_s31_l2_direct	node proto/twohands/core/fight4_think.mjs n=10 seed=31 level=2 pos=1 tune=bot.posNext:0.75
+turn_s30_l1_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=30 level=1 lines=0 tune=bot.posTurn:0.5
+turn_s30_l1_direct	node proto/twohands/core/fight4_think.mjs n=10 seed=30 level=1 pos=1 tune=bot.posTurn:0.5
+turn_s30_l2_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=30 level=2 lines=0 tune=bot.posTurn:0.5
+turn_s30_l2_direct	node proto/twohands/core/fight4_think.mjs n=10 seed=30 level=2 pos=1 tune=bot.posTurn:0.5
+turn_s31_l1_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=31 level=1 lines=0 tune=bot.posTurn:0.5
+turn_s31_l1_direct	node proto/twohands/core/fight4_think.mjs n=10 seed=31 level=1 pos=1 tune=bot.posTurn:0.5
+turn_s31_l2_style	node proto/twohands/core/fight4_sim.mjs n=30 seed=31 level=2 lines=0 tune=bot.posTurn:0.5
+turn_s31_l2_direct	node proto/twohands/core/fight4_think.mjs n=10 seed=31 level=2 pos=1 tune=bot.posTurn:0.5

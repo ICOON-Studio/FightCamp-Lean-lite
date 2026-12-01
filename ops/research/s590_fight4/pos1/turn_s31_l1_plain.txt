@@ -1,0 +1,5 @@
+FIGHT4_HABITS n=80 seed=31 tune=bot.posTurn:0.5 (each habit on the level-1 bot v the plain level-1 bot; bar 42-58)
+HABIT plainOnly: wins 51% of 480; silk 56% (v iron 63%, v ghost 49%); iron 40% (v silk 38%, v ghost 43%); ghost 56% (v silk 59%, v iron 54%); ending early 25%
+METRICS plainOnly: punches/bout=60.38 steps/lead=0.468 leadChanges/bout=17.35 ms/lead=14.68 maxMs=163.31 seconds/bout=0.487
+LATE plainOnly: {"iron":{"leads":1825,"late":206,"next":202,"better":52},"ghost":{"leads":2337,"late":296,"next":290,"better":81},"silk":{"leads":2747,"late":497,"next":491,"better":98}}
+(234 s)

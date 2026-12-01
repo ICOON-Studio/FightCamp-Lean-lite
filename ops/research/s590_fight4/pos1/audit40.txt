@@ -1,0 +1,619 @@
+FIGHT4_HABITS n=7 seed=30 tune=- (each habit on the level-1 bot v the plain level-1 bot; bar 42-58)
+PLAN iron R1.2 {"step":"in","combo":["over","jab","upper"],"mv":[["in"],[],[],[]]} over@1:hit53/crit18 jab@1:hit65/crit3 upper@1:hit57/crit18
+PLAN iron R1.4 {"step":"in","combo":["upper","cross","over"],"mv":[["in"],[],[],[]]} upper@1:hit57/crit18 cross@1:hit55/crit8 over@1:hit53/crit18
+PLAN iron R1.8 {"step":"none","combo":["cross","jab","over"],"mv":[[],[],[],[]],"guard":1} cross@1:hit55/crit8 jab@1:hit65/crit3 over@1:hit53/crit18
+PLAN iron R2.0 {"step":"in","combo":["over","cross"],"mv":[["in"],[],[]]} over@2:hit53/crit18 cross@2:hit65/crit18
+PLAN iron R2.3 {"step":"none","combo":["over","jab"],"mv":[[],[],[]]} over@1:hit53/crit18 jab@1:hit65/crit3
+PLAN iron R2.4 {"step":"none","combo":["hook"],"mv":[[],[]]} hook@1:hit61/crit23
+PLAN iron R2.6 {"step":"none","combo":["bjab","jab","cross"],"mv":[[],[],[],[]]} bjab@1:hit65/crit3 jab@1:hit65/crit13 cross@1:hit55/crit18
+PLAN iron R3.3 {"step":"in","combo":["upper","bjab","over"],"mv":[["in"],[],[],[]]} upper@1:hit57/crit28 bjab@1:hit65/crit3 over@1:hit53/crit28
+PLAN iron R3.4 {"step":"in","combo":["bhook","hook","cross"],"mv":[["in"],[],[],[]]} bhook@1:hit63/crit13 hook@1:hit61/crit23 cross@1:hit55/crit18
+PLAN iron R3.5 {"step":"back","combo":["jab"],"mv":[["back"],[]]} jab@2:hit60/crit13
+PLAN iron R1.2 {"step":"in","combo":["hook","upper","over"],"mv":[["in"],[],[],[]]} hook@1:hit61/crit13 upper@1:hit57/crit18 over@1:hit53/crit18
+PLAN iron R1.8 {"step":"none","combo":["hook","bjab","jab"],"mv":[[],["back"],[],[]]} hook@1:hit61/crit13 bjab@2:hit75/crit13 jab@2:hit75/crit13
+NEXT iron R1.8 lateExecuted=1 range=2 withoutLate=1 edge=6.85/11.37 lead=iron
+PLAN iron R1.9 {"step":"in","combo":["upper","cross","hook"],"mv":[["in"],[],[],[]]} upper@1:hit57/crit18 cross@1:hit55/crit8 hook@1:hit61/crit13
+PLAN iron R2.0 {"step":"in","combo":["cross","jab","over"],"mv":[["in"],[],[],[]]} cross@2:hit65/crit18 jab@2:hit75/crit13 over@2:hit53/crit18
+PLAN iron R2.4 {"step":"in","combo":["bjab","upper","over"],"mv":[["in"],[],[],[]]} bjab@1:hit65/crit3 upper@1:hit57/crit18 over@1:hit53/crit18
+PLAN iron R2.6 {"step":"none","combo":["hook","bjab","jab"],"mv":[[],[],[],[]]} hook@1:hit61/crit13 bjab@1:hit65/crit3 jab@1:hit65/crit3
+PLAN iron R2.7 {"step":"none","combo":["upper","bjab","jab"],"mv":[[],[],[],[]]} upper@1:hit57/crit18 bjab@1:hit65/crit3 jab@1:hit65/crit3
+PLAN iron R2.9 {"step":"in","combo":["bhook","over","upper"],"mv":[["in"],[],[],[]]} bhook@1:hit63/crit13 over@1:hit53/crit28 upper@1:hit57/crit28
+PLAN iron R3.4 {"step":"none","combo":["hook","bjab","over"],"mv":[[],[],[],[]]} hook@1:hit61/crit23 bjab@1:hit65/crit3 over@1:hit53/crit28
+PLAN iron R3.7 {"step":"in","combo":["upper","hook"],"mv":[["in","in"],[],[]]} upper@1:hit57/crit28 hook@1:hit61/crit23
+PLAN iron R1.4 {"step":"none","combo":["hook","over","upper"],"mv":[[],[],[],[]]} hook@1:hit61/crit13 over@1:hit53/crit18 upper@1:hit57/crit18
+PLAN iron R1.6 {"step":"none","combo":["upper","hook","over"],"mv":[[],[],[],[]],"guard":1} upper@1:hit57/crit18 hook@1:hit61/crit13 over@1:hit53/crit18
+PLAN iron R1.8 {"step":"in","combo":["bhook","bjab","over"],"mv":[["in"],[],[],[]]} bhook@1:hit63/crit13 bjab@1:hit65/crit3 over@1:hit53/crit18
+PLAN iron R1.9 {"step":"none","combo":["bhook","jab"],"mv":[[],["back"],[]],"guard":1} bhook@1:hit63/crit13 jab@2:hit75/crit23
+NEXT iron R1.9 lateExecuted=0 range=3 withoutLate=3 edge=-11.17/-11.17 lead=silk
+PLAN iron R2.4 {"step":"in","combo":["hook","cross","over"],"mv":[["in"],[],[],[]]} hook@1:hit61/crit23 cross@1:hit55/crit18 over@1:hit53/crit28
+PLAN iron R3.0 {"step":"in","combo":["upper","over"],"mv":[["in","in"],[],[]]} upper@1:hit57/crit28 over@1:hit53/crit28
+PLAN iron R3.2 {"step":"none","combo":["cross","over"],"mv":[[],[],[]],"guard":1} cross@2:hit65/crit28 over@2:hit53/crit28
+PLAN iron R3.8 {"step":"none","combo":["bhook","hook","jab"],"mv":[[],[],[],[]],"guard":1} bhook@1:hit63/crit13 hook@1:hit61/crit23 jab@1:hit65/crit13
+PLAN iron R3.9 {"step":"none","combo":["cross","hook","over"],"mv":[[],[],[],[]]} cross@1:hit55/crit18 hook@1:hit61/crit23 over@1:hit53/crit28
+PLAN iron R1.1 {"step":"in","combo":["jab","upper","bhook"],"mv":[["in"],[],[],[]]} jab@1:hit65/crit3 upper@1:hit57/crit18 bhook@1:hit63/crit13
+PLAN iron R1.3 {"step":"in","combo":["upper","over","cross"],"mv":[["in"],[],[],[]]} upper@1:hit57/crit18 over@1:hit53/crit18 cross@1:hit55/crit8
+PLAN iron R1.4 {"step":"none","combo":["jab","cross"],"mv":[[],[],[]]} jab@1:hit65/crit3 cross@1:hit55/crit8
+PLAN iron R1.6 {"step":"none","combo":["bjab","over","cross"],"mv":[[],[],[],[]]} bjab@1:hit65/crit3 over@1:hit53/crit18 cross@1:hit55/crit8
+PLAN iron R1.8 {"step":"none","combo":["jab","bjab","upper"],"mv":[[],[],[],[]]} jab@1:hit65/crit3 bjab@1:hit65/crit3 upper@1:hit57/crit18
+PLAN iron R2.1 {"step":"in","combo":["bhook","over","jab"],"mv":[["in"],[],[],[]]} bhook@1:hit63/crit13 over@1:hit53/crit18 jab@1:hit65/crit3
+PLAN iron R2.5 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@1:hit50/crit3
+PLAN iron R2.7 {"step":"none","combo":["jab"],"mv":[[],[]]} jab@1:hit50/crit3
+PLAN iron R3.0 {"step":"in","combo":["cross","over"],"mv":[["in"],[],[]],"guard":1} cross@2:hit65/crit18 over@2:hit53/crit18
+PLAN iron R3.2 {"step":"none","combo":["bjab","jab","cross"],"mv":[[],[],[],[]]} bjab@2:hit75/crit13 jab@2:hit75/crit13 cross@2:hit65/crit18
+PLAN iron R3.4 {"step":"none","combo":["cross"],"mv":[[],[]]} cross@2:hit50/crit18
+PLAN iron R3.5 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@2:hit60/crit13
+PLAN iron R3.8 {"step":"none","combo":["jab"],"mv":[[],[]]} jab@1:hit50/crit13
+PLAN iron R1.5 {"step":"none","combo":["over","bhook"],"mv":[[],["in"],[]],"guard":1} over@2:hit53/crit18 bhook@1:hit63/crit13
+NEXT iron R1.5 lateExecuted=1 range=1 withoutLate=2 edge=8.67/4.75 lead=iron
+PLAN iron R1.6 {"step":"none","combo":["upper","hook","over"],"mv":[[],[],[],[]]} upper@1:hit57/crit18 hook@1:hit61/crit13 over@1:hit53/crit18
+PLAN iron R2.0 {"step":"in","combo":["over","jab"],"mv":[["in","in"],[],[]]} over@1:hit53/crit18 jab@1:hit65/crit3
+PLAN iron R2.2 {"step":"none","combo":["cross","over","jab"],"mv":[[],[],[],[]]} cross@1:hit55/crit8 over@1:hit53/crit18 jab@1:hit65/crit3
+PLAN iron R2.4 {"step":"none","combo":["over","cross","upper"],"mv":[[],[],[],[]]} over@1:hit53/crit18 cross@1:hit55/crit8 upper@1:hit57/crit18
+PLAN iron R2.6 {"step":"in","combo":["bhook","over","bjab"],"mv":[["in"],[],[],[]]} bhook@1:hit63/crit13 over@1:hit53/crit18 bjab@1:hit65/crit3
+PLAN iron R2.7 {"step":"none","combo":["bjab","jab"],"mv":[[],[],[]]} bjab@1:hit50/crit3 jab@1:hit50/crit13
+PLAN iron R3.0 {"step":"in","combo":["over","cross"],"mv":[["in","in"],[],[]]} over@1:hit53/crit28 cross@1:hit55/crit18
+PLAN iron R3.1 {"step":"none","combo":["jab","over","upper"],"mv":[[],[],[],[]]} jab@1:hit65/crit13 over@1:hit53/crit28 upper@1:hit57/crit28
+PLAN iron R3.4 {"step":"none","combo":["jab","bjab","upper"],"mv":[[],["in"],[],[]]} jab@2:hit75/crit23 bjab@1:hit65/crit3 upper@1:hit57/crit28
+NEXT iron R3.4 lateExecuted=1 range=1 withoutLate=2 edge=5.92/2.50 lead=iron
+PLAN iron R3.5 {"step":"none","combo":["jab"],"mv":[[],[]]} jab@1:hit50/crit13
+PLAN iron R1.1 {"step":"in","combo":["cross","jab","upper"],"mv":[["in"],[],[],[]]} cross@1:hit55/crit8 jab@1:hit65/crit3 upper@1:hit57/crit18
+PLAN iron R1.3 {"step":"none","combo":["hook","bhook","upper"],"mv":[[],[],[],[]],"guard":1} hook@1:hit61/crit13 bhook@1:hit63/crit13 upper@1:hit57/crit18
+PLAN iron R1.7 {"step":"in","combo":["over","upper","hook"],"mv":[["in"],[],[],[]]} over@1:hit53/crit18 upper@1:hit57/crit18 hook@1:hit61/crit13
+PLAN iron R2.0 {"step":"in","combo":["over"],"mv":[["in"],["in"]]} over@2:hit53/crit18
+NEXT iron R2.0 lateExecuted=0 range=3 withoutLate=3 edge=-11.17/-11.17 lead=silk
+PLAN iron R2.5 {"step":"none","combo":["over"],"mv":[[],[]]} over@1:hit53/crit18
+PLAN iron R2.7 {"step":"none","combo":["cross","hook","upper"],"mv":[[],[],[],[]],"guard":1} cross@1:hit55/crit8 hook@1:hit61/crit13 upper@1:hit57/crit18
+PLAN iron R3.0 {"step":"in","combo":["bjab","jab","over"],"mv":[["in"],[],[],[]]} bjab@2:hit75/crit13 jab@2:hit75/crit13 over@2:hit53/crit18
+PLAN iron R3.2 {"step":"in","combo":["jab","bhook","hook"],"mv":[["in"],[],[],[]]} jab@1:hit65/crit3 bhook@1:hit63/crit13 hook@1:hit61/crit13
+PLAN iron R3.6 {"step":"none","combo":["jab","over","bjab"],"mv":[[],[],[],[]]} jab@2:hit75/crit13 over@2:hit53/crit18 bjab@2:hit75/crit13
+PLAN iron R3.8 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@1:hit50/crit3
+PLAN iron R1.5 {"step":"in","combo":["upper","hook","over"],"mv":[["in"],[],[],[]]} upper@1:hit57/crit18 hook@1:hit61/crit13 over@1:hit53/crit18
+PLAN iron R2.2 {"step":"in","combo":["over","cross","hook"],"mv":[["in"],[],[],[]]} over@1:hit53/crit18 cross@1:hit55/crit8 hook@1:hit61/crit13
+PLAN iron R2.4 {"step":"in","combo":["bhook","cross","upper"],"mv":[["in"],[],[],[]]} bhook@1:hit63/crit13 cross@1:hit55/crit8 upper@1:hit57/crit18
+PLAN iron R2.5 {"step":"none","combo":["upper","cross","over"],"mv":[[],[],[],[]]} upper@1:hit57/crit18 cross@1:hit55/crit8 over@1:hit53/crit18
+PLAN iron R2.8 {"step":"back","combo":["jab","over","cross"],"mv":[["back"],[],[],[]]} jab@2:hit75/crit13 over@2:hit53/crit18 cross@2:hit65/crit18
+PLAN iron R3.0 {"step":"in","combo":["hook","upper"],"mv":[["in","in"],[],[]]} hook@1:hit61/crit13 upper@1:hit57/crit18
+PLAN iron R3.1 {"step":"none","combo":["cross","upper"],"mv":[[],[],["back"]]} cross@1:hit55/crit18 upper@1:hit57/crit28
+NEXT iron R3.1 lateExecuted=0 range=1 withoutLate=1 edge=3.72/3.72 lead=iron
+PLAN iron R3.2 {"step":"back","combo":["jab"],"mv":[["back"],[]]} jab@2:hit60/crit13
+PLAN ghost R1.2 {"step":"none","combo":["cross","jab","bjab"],"mv":[[],[],[],[]],"guard":1} cross@2:hit71/crit24 jab@2:hit81/crit19 bjab@2:hit81/crit19
+PLAN ghost R1.6 {"step":"in","combo":["rhook","bhook"],"mv":[["in","in"],[],[]]} rhook@1:hit67/crit19 bhook@1:hit69/crit19
+PLAN ghost R1.7 {"step":"none","combo":["bjab","hook","bhook"],"mv":[[],[],[],[]]} bjab@1:hit71/crit9 hook@1:hit67/crit19 bhook@1:hit69/crit19
+PLAN ghost R1.9 {"step":"none","combo":["rhook","hook","cross"],"mv":[[],[],[],[]]} rhook@1:hit67/crit19 hook@1:hit67/crit19 cross@1:hit61/crit14
+PLAN ghost R2.6 {"step":"in","combo":["bjab","jab","cross"],"mv":[["in"],[],[],[]]} bjab@2:hit81/crit19 jab@2:hit81/crit19 cross@2:hit71/crit24
+PLAN ghost R2.7 {"step":"in","combo":["bjab","rhook"],"mv":[["in","in"],[],[]]} bjab@1:hit71/crit9 rhook@1:hit67/crit19
+PLAN ghost R2.9 {"step":"in","combo":["cross","rhook","hook"],"mv":[["in"],[],[],[]]} cross@1:hit61/crit14 rhook@1:hit67/crit19 hook@1:hit67/crit19
+PLAN ghost R3.2 {"step":"in","combo":["bjab","cross"],"mv":[["in"],[],[]],"guard":1} bjab@2:hit81/crit19 cross@2:hit71/crit24
+PLAN ghost R3.3 {"step":"in","combo":["rhook","bhook"],"mv":[["in"],[],[]],"guard":1} rhook@1:hit67/crit19 bhook@1:hit69/crit19
+PLAN ghost R3.4 {"step":"none","combo":["bhook","hook","jab"],"mv":[[],[],[],[]]} bhook@1:hit69/crit19 hook@1:hit67/crit19 jab@1:hit71/crit9
+PLAN ghost R3.6 {"step":"in","combo":["rhook","hook"],"mv":[["in"],[],[]],"guard":1} rhook@1:hit67/crit19 hook@1:hit67/crit19
+PLAN ghost R3.9 {"step":"in","combo":["bhook","rhook","hook"],"mv":[["in"],[],[],[]]} bhook@1:hit69/crit19 rhook@1:hit67/crit19 hook@1:hit67/crit19
+PLAN ghost R1.3 {"step":"in","combo":["cross","jab","rhook"],"mv":[["in"],[],[],[]]} cross@1:hit61/crit14 jab@1:hit71/crit9 rhook@1:hit67/crit19
+PLAN ghost R1.5 {"step":"in","combo":["rhook","hook"],"mv":[["in"],[],[]],"guard":1} rhook@1:hit67/crit19 hook@1:hit67/crit19
+PLAN ghost R1.8 {"step":"none","combo":["rhook","bhook","bjab"],"mv":[[],[],[],[]]} rhook@1:hit67/crit19 bhook@1:hit69/crit19 bjab@1:hit71/crit9
+PLAN ghost R2.0 {"step":"in","combo":["bjab","cross"],"mv":[["in","in"],[],[]]} bjab@1:hit71/crit9 cross@1:hit61/crit14
+PLAN ghost R2.1 {"step":"none","combo":["bhook","jab","bjab"],"mv":[[],[],[],[]],"guard":1} bhook@1:hit69/crit19 jab@1:hit71/crit9 bjab@1:hit71/crit9
+PLAN ghost R2.2 {"step":"none","combo":["bhook","cross","rhook"],"mv":[[],[],[],[]],"guard":1} bhook@1:hit69/crit19 cross@1:hit61/crit14 rhook@1:hit67/crit19
+PLAN ghost R2.4 {"step":"in","combo":["cross","jab","rhook"],"mv":[["in"],[],[],[]]} cross@1:hit61/crit14 jab@1:hit71/crit9 rhook@1:hit67/crit19
+PLAN ghost R2.8 {"step":"none","combo":["bjab","hook"],"mv":[[],["in"],["back"]]} bjab@2:hit81/crit19 hook@1:hit67/crit19
+NEXT ghost R2.8 lateExecuted=0 range=2 withoutLate=2 edge=-4.50/-4.50 lead=silk
+PLAN ghost R3.0 {"step":"in","combo":["hook","bhook"],"mv":[["in","in"],[],[]]} hook@1:hit67/crit29 bhook@1:hit69/crit19
+PLAN ghost R3.1 {"step":"none","combo":["cross","bhook","bjab"],"mv":[[],[],[],[]]} cross@1:hit61/crit24 bhook@1:hit69/crit19 bjab@1:hit71/crit9
+PLAN ghost R3.6 {"step":"in","combo":["jab","cross"],"mv":[["in"],[],[]],"guard":1} jab@2:hit81/crit29 cross@2:hit71/crit34
+PLAN ghost R1.1 {"step":"in","combo":["bhook","cross"],"mv":[["in","in"],[],[]]} bhook@1:hit69/crit19 cross@1:hit61/crit14
+PLAN ghost R1.5 {"step":"none","combo":["cross","jab","rhook"],"mv":[[],[],[],[]]} cross@1:hit61/crit14 jab@1:hit71/crit9 rhook@1:hit67/crit19
+PLAN ghost R1.8 {"step":"none","combo":["hook","cross","rhook"],"mv":[[],[],[],[]]} hook@1:hit67/crit19 cross@1:hit61/crit14 rhook@1:hit67/crit19
+PLAN ghost R1.9 {"step":"none","combo":["rhook","hook"],"mv":[[],[],[]]} rhook@1:hit67/crit19 hook@1:hit67/crit19
+PLAN ghost R2.1 {"step":"in","combo":["rhook","cross"],"mv":[["in","in"],[],[]]} rhook@1:hit67/crit19 cross@1:hit61/crit14
+PLAN ghost R2.3 {"step":"in","combo":["bhook","rhook"],"mv":[["in"],[],["back"]]} bhook@1:hit69/crit19 rhook@1:hit67/crit19
+NEXT ghost R2.3 lateExecuted=1 range=2 withoutLate=1 edge=-3.40/0.19 lead=ghost
+PLAN ghost R2.4 {"step":"none","combo":["bjab","hook","cross"],"mv":[[],["in"],[],[]]} bjab@2:hit81/crit19 hook@1:hit67/crit19 cross@1:hit61/crit14
+NEXT ghost R2.4 lateExecuted=0 range=2 withoutLate=2 edge=-3.40/-3.40 lead=silk
+PLAN ghost R2.6 {"step":"none","combo":["bjab","hook"],"mv":[[],["in"],[]],"guard":1} bjab@2:hit81/crit19 hook@1:hit67/crit19
+NEXT ghost R2.6 lateExecuted=1 range=1 withoutLate=2 edge=0.19/-3.40 lead=silk
+PLAN ghost R2.8 {"step":"none","combo":["hook","cross","rhook"],"mv":[[],[],[],[]]} hook@1:hit67/crit19 cross@1:hit61/crit14 rhook@1:hit67/crit19
+PLAN ghost R2.9 {"step":"none","combo":["jab"],"mv":[[],[]]} jab@1:hit56/crit9
+PLAN ghost R3.0 {"step":"in","combo":["bjab","cross","jab"],"mv":[["in"],[],[],[]]} bjab@2:hit81/crit19 cross@2:hit71/crit34 jab@2:hit81/crit29
+PLAN ghost R3.6 {"step":"in","combo":["rhook","bhook","hook"],"mv":[["in"],[],[],[]]} rhook@1:hit67/crit29 bhook@1:hit69/crit19 hook@1:hit67/crit29
+PLAN ghost R3.8 {"step":"none","combo":["cross","hook","rhook"],"mv":[[],[],[],[]],"guard":1} cross@1:hit61/crit24 hook@1:hit67/crit29 rhook@1:hit67/crit29
+PLAN ghost R1.1 {"step":"in","combo":["jab","bjab","bhook"],"mv":[["in"],[],[],[]]} jab@1:hit71/crit9 bjab@1:hit71/crit9 bhook@1:hit69/crit19
+PLAN ghost R1.3 {"step":"back","combo":["jab","cross","bjab"],"mv":[["back"],[],[],[]]} jab@2:hit81/crit19 cross@2:hit71/crit24 bjab@2:hit81/crit19
+PLAN ghost R1.4 {"step":"in","combo":["hook","rhook"],"mv":[["in"],[],[]],"guard":1} hook@1:hit67/crit19 rhook@1:hit67/crit19
+PLAN ghost R1.5 {"step":"none","combo":["hook","bhook","rhook"],"mv":[[],[],[],[]]} hook@1:hit67/crit19 bhook@1:hit69/crit19 rhook@1:hit67/crit19
+PLAN ghost R1.6 {"step":"none","combo":["bhook","jab","rhook"],"mv":[[],[],[],[]]} bhook@1:hit69/crit19 jab@1:hit71/crit9 rhook@1:hit67/crit19
+PLAN ghost R1.9 {"step":"in","combo":["bjab","hook","rhook"],"mv":[["in"],[],[],[]]} bjab@1:hit71/crit9 hook@1:hit67/crit19 rhook@1:hit67/crit19
+PLAN ghost R2.1 {"step":"in","combo":["bjab","cross","jab"],"mv":[["in"],[],[],[]]} bjab@2:hit81/crit19 cross@2:hit71/crit24 jab@2:hit81/crit19
+PLAN ghost R2.2 {"step":"none","combo":["jab","bjab","cross"],"mv":[[],[],[],["in"]]} jab@2:hit81/crit19 bjab@2:hit81/crit19 cross@2:hit71/crit24
+NEXT ghost R2.2 lateExecuted=0 range=2 withoutLate=2 edge=-3.40/-3.40 lead=silk
+PLAN ghost R2.4 {"step":"in","combo":["hook"],"mv":[["in","in"],[]],"guard":1} hook@1:hit67/crit19
+PLAN ghost R2.7 {"step":"none","combo":["bhook","jab","hook"],"mv":[[],[],[],[]]} bhook@1:hit69/crit19 jab@1:hit71/crit9 hook@1:hit67/crit19
+PLAN ghost R2.9 {"step":"in","combo":["bhook","hook","cross"],"mv":[["in"],[],[],[]]} bhook@1:hit69/crit19 hook@1:hit67/crit19 cross@1:hit61/crit14
+PLAN ghost R3.2 {"step":"in","combo":["bjab","jab","cross"],"mv":[["in"],[],[],[]]} bjab@2:hit81/crit19 jab@2:hit81/crit19 cross@2:hit71/crit24
+PLAN ghost R3.3 {"step":"in","combo":["bjab","rhook"],"mv":[["in"],[],[]],"guard":1} bjab@1:hit71/crit9 rhook@1:hit67/crit19
+PLAN ghost R3.4 {"step":"none","combo":["bhook","rhook","hook"],"mv":[[],[],[],[]]} bhook@1:hit69/crit19 rhook@1:hit67/crit19 hook@1:hit67/crit19
+PLAN ghost R3.6 {"step":"none","combo":["cross","bjab","jab"],"mv":[[],[],[],[]]} cross@2:hit71/crit24 bjab@2:hit81/crit19 jab@2:hit81/crit19
+PLAN ghost R3.8 {"step":"in","combo":["bhook","hook","cross"],"mv":[["in"],[],[],[]]} bhook@1:hit69/crit19 hook@1:hit67/crit19 cross@1:hit61/crit14
+PLAN ghost R1.3 {"step":"none","combo":["jab","rhook"],"mv":[[],["in"],[]],"guard":1} jab@2:hit81/crit19 rhook@1:hit67/crit19
+NEXT ghost R1.3 lateExecuted=1 range=1 withoutLate=2 edge=0.19/-3.40 lead=silk
+PLAN ghost R1.5 {"step":"none","combo":["hook","rhook","cross"],"mv":[[],[],[],[]]} hook@1:hit67/crit19 rhook@1:hit67/crit19 cross@1:hit61/crit14
+PLAN ghost R1.7 {"step":"none","combo":["cross","jab","bhook"],"mv":[[],[],[],[]]} cross@1:hit61/crit14 jab@1:hit71/crit9 bhook@1:hit69/crit19
+PLAN ghost R1.8 {"step":"none","combo":["bhook","rhook","hook"],"mv":[[],[],[],[]],"guard":1} bhook@1:hit69/crit19 rhook@1:hit67/crit19 hook@1:hit67/crit19
+PLAN ghost R2.0 {"step":"in","combo":["cross","bhook"],"mv":[["in","in"],[],[]]} cross@1:hit61/crit14 bhook@1:hit69/crit19
+PLAN ghost R2.1 {"step":"none","combo":["bhook","hook","rhook"],"mv":[[],[],[],[]]} bhook@1:hit69/crit19 hook@1:hit67/crit19 rhook@1:hit67/crit19
+PLAN ghost R2.3 {"step":"none","combo":["bjab","rhook","jab"],"mv":[[],[],[],[]]} bjab@1:hit71/crit9 rhook@1:hit67/crit19 jab@1:hit71/crit9
+PLAN ghost R2.4 {"step":"none","combo":["bjab","hook","jab"],"mv":[[],[],[],[]]} bjab@1:hit71/crit9 hook@1:hit67/crit19 jab@1:hit71/crit9
+PLAN ghost R2.7 {"step":"none","combo":["jab","bjab","cross"],"mv":[[],[],[],[]]} jab@2:hit81/crit19 bjab@2:hit81/crit19 cross@2:hit71/crit24
+PLAN ghost R2.8 {"step":"none","combo":["bjab","cross"],"mv":[[],[],[]]} bjab@2:hit81/crit19 cross@2:hit71/crit24
+PLAN ghost R3.0 {"step":"in","combo":["bhook","hook"],"mv":[["in","in"],[],[]]} bhook@1:hit69/crit19 hook@1:hit67/crit19
+PLAN ghost R3.2 {"step":"none","combo":["bjab","rhook","cross"],"mv":[[],["in"],[],[]]} bjab@2:hit81/crit19 rhook@1:hit67/crit19 cross@1:hit61/crit14
+NEXT ghost R3.2 lateExecuted=0 range=3 withoutLate=3 edge=-10.67/-10.67 lead=silk
+PLAN ghost R3.5 {"step":"none","combo":["bjab","hook","rhook"],"mv":[[],["in"],[],[]]} bjab@2:hit81/crit19 hook@1:hit67/crit19 rhook@1:hit67/crit19
+NEXT ghost R3.5 lateExecuted=1 range=1 withoutLate=2 edge=-1.66/-4.30 lead=ghost
+PLAN ghost R3.6 {"step":"none","combo":["hook"],"mv":[[],[]]} hook@1:hit52/crit29
+PLAN ghost R3.9 {"step":"none","combo":[],"mv":[[]]} 
+PLAN ghost R1.1 {"step":"in","combo":["cross","jab","bhook"],"mv":[["in"],[],[],[]]} cross@1:hit61/crit14 jab@1:hit71/crit9 bhook@1:hit69/crit19
+PLAN ghost R1.3 {"step":"in","combo":["hook","rhook","cross"],"mv":[["in"],[],[],[]]} hook@1:hit67/crit19 rhook@1:hit67/crit19 cross@1:hit61/crit14
+PLAN ghost R1.5 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@1:hit71/crit9
+PLAN ghost R1.6 {"step":"none","combo":["bhook","rhook"],"mv":[[],[],[]],"guard":1} bhook@1:hit69/crit19 rhook@1:hit67/crit19
+PLAN ghost R1.7 {"step":"none","combo":["bhook","cross","jab"],"mv":[[],[],[],[]]} bhook@1:hit69/crit19 cross@1:hit61/crit14 jab@1:hit71/crit9
+PLAN ghost R1.9 {"step":"in","combo":["bhook","hook","rhook"],"mv":[["in"],[],[],[]]} bhook@1:hit69/crit19 hook@1:hit67/crit19 rhook@1:hit67/crit19
+PLAN ghost R2.3 {"step":"in","combo":["hook","bhook","cross"],"mv":[["in"],[],[],[]]} hook@1:hit67/crit19 bhook@1:hit69/crit19 cross@1:hit61/crit14
+PLAN ghost R2.5 {"step":"none","combo":["cross","bjab","rhook"],"mv":[[],[],[],[]]} cross@1:hit61/crit14 bjab@1:hit71/crit9 rhook@1:hit67/crit19
+PLAN ghost R2.7 {"step":"in","combo":["bjab","hook","bhook"],"mv":[["in"],[],[],[]]} bjab@1:hit71/crit9 hook@1:hit67/crit29 bhook@1:hit69/crit19
+PLAN ghost R2.9 {"step":"in","combo":["bhook","rhook","hook"],"mv":[["in"],[],[],[]]} bhook@1:hit69/crit19 rhook@1:hit67/crit29 hook@1:hit67/crit29
+PLAN ghost R3.2 {"step":"back","combo":["cross","jab"],"mv":[["back"],[],[]]} cross@2:hit71/crit34 jab@2:hit81/crit29
+PLAN ghost R3.3 {"step":"none","combo":["bjab","bhook","hook"],"mv":[[],["in"],[],[]]} bjab@2:hit81/crit19 bhook@1:hit69/crit19 hook@1:hit67/crit29
+NEXT ghost R3.3 lateExecuted=0 range=3 withoutLate=3 edge=-10.67/-10.67 lead=silk
+PLAN ghost R3.5 {"step":"in","combo":["bjab","jab","cross"],"mv":[["in"],[],[],[]]} bjab@2:hit81/crit19 jab@2:hit81/crit29 cross@2:hit71/crit34
+PLAN ghost R3.6 {"step":"in","combo":["bhook","cross","rhook"],"mv":[["in"],[],[],[]]} bhook@1:hit69/crit19 cross@1:hit61/crit24 rhook@1:hit67/crit29
+PLAN ghost R3.7 {"step":"none","combo":["hook","rhook","cross"],"mv":[[],[],[],[]]} hook@1:hit67/crit19 rhook@1:hit67/crit19 cross@1:hit61/crit14
+PLAN ghost R1.2 {"step":"in","combo":["hook","rhook"],"mv":[["in","in"],[],[]]} hook@1:hit67/crit19 rhook@1:hit67/crit19
+PLAN ghost R1.4 {"step":"none","combo":["cross","hook","rhook"],"mv":[[],[],[],[]]} cross@1:hit61/crit14 hook@1:hit67/crit19 rhook@1:hit67/crit19
+PLAN ghost R1.6 {"step":"none","combo":["bhook","hook","cross"],"mv":[[],[],[],[]]} bhook@1:hit69/crit19 hook@1:hit67/crit19 cross@1:hit61/crit14
+PLAN ghost R1.8 {"step":"back","combo":["cross","bjab"],"mv":[["back"],[],[]],"guard":1} cross@2:hit71/crit24 bjab@2:hit81/crit19
+PLAN ghost R2.0 {"step":"in","combo":["cross","hook"],"mv":[["in","in"],[],[]]} cross@1:hit61/crit14 hook@1:hit67/crit19
+PLAN ghost R2.2 {"step":"none","combo":["jab","bhook"],"mv":[[],[],[]]} jab@1:hit71/crit9 bhook@1:hit69/crit19
+PLAN ghost R2.5 {"step":"none","combo":["hook","cross","bhook"],"mv":[[],[],[],[]]} hook@1:hit67/crit19 cross@1:hit61/crit14 bhook@1:hit69/crit19
+PLAN ghost R3.2 {"step":"in","combo":["jab","bhook"],"mv":[["in","in"],[],[]]} jab@1:hit71/crit9 bhook@1:hit69/crit19
+PLAN ghost R3.3 {"step":"none","combo":["bjab","rhook","cross"],"mv":[[],[],["back"],[]]} bjab@1:hit71/crit9 rhook@1:hit67/crit19 cross@2:hit71/crit24
+NEXT ghost R3.3 lateExecuted=1 range=2 withoutLate=1 edge=-3.40/0.19 lead=ghost
+PLAN ghost R3.4 {"step":"in","combo":["bhook","rhook"],"mv":[["in"],[],[]]} bhook@1:hit69/crit19 rhook@1:hit67/crit19
+PLAN silk R1.0 {"step":"in","combo":["hook","check"],"mv":[["in","in"],[],[]]} hook@1:hit79/crit17 check@1:hit79/crit17
+PLAN silk R1.1 {"step":"none","combo":["cross","check","hook"],"mv":[[],[],[],[]]} cross@1:hit73/crit12 check@1:hit79/crit17 hook@1:hit79/crit17
+PLAN silk R1.3 {"step":"back","combo":["stiff","cross","jab"],"mv":[["back"],[],[],[]]} stiff@2:hit89/crit7 cross@2:hit83/crit12 jab@2:hit93/crit7
+PLAN silk R1.4 {"step":"none","combo":["bjab","jab","check"],"mv":[[],[],["in"],[]]} bjab@3:hit93/crit17 jab@3:hit93/crit17 check@2:hit79/crit17
+NEXT silk R1.4 lateExecuted=1 range=1 withoutLate=2 edge=-8.67/-4.75 lead=silk
+PLAN silk R1.5 {"step":"none","combo":["hook","check","cross"],"mv":[[],[],["back"],[]]} hook@1:hit79/crit17 check@1:hit79/crit17 cross@2:hit83/crit12
+NEXT silk R1.5 lateExecuted=1 range=2 withoutLate=1 edge=-6.85/-11.37 lead=silk
+PLAN silk R1.6 {"step":"none","combo":["stiff"],"mv":[[],[]]} stiff@2:hit74/crit7
+PLAN silk R1.8 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@1:hit68/crit7
+PLAN silk R1.9 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@1:hit68/crit7
+PLAN silk R2.2 {"step":"back","combo":["bjab","check","cross"],"mv":[["back"],[],[],[]]} bjab@2:hit93/crit7 check@2:hit79/crit17 cross@2:hit83/crit12
+PLAN silk R2.4 {"step":"none","combo":["bjab","jab","cross"],"mv":[[],[],[],[]]} bjab@3:hit93/crit17 jab@3:hit93/crit17 cross@3:hit83/crit22
+PLAN silk R2.5 {"step":"in","combo":["hook","check","bjab"],"mv":[["in"],[],[],[]]} hook@1:hit79/crit17 check@1:hit79/crit17 bjab@1:hit83/crit7
+PLAN silk R2.7 {"step":"none","combo":["jab"],"mv":[[],[]]} jab@1:hit68/crit7
+PLAN silk R2.9 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@2:hit78/crit7
+PLAN silk R3.0 {"step":"in","combo":["cross","bjab","check"],"mv":[["in"],[],[],[]]} cross@2:hit83/crit12 bjab@2:hit93/crit7 check@2:hit79/crit17
+PLAN silk R3.2 {"step":"none","combo":["bjab","cross","stiff"],"mv":[[],[],[],[]]} bjab@2:hit93/crit7 cross@2:hit83/crit12 stiff@2:hit89/crit7
+PLAN silk R3.6 {"step":"in","combo":["bjab","hook","check"],"mv":[["in"],[],[],[]]} bjab@1:hit83/crit7 hook@1:hit79/crit27 check@1:hit79/crit27
+PLAN silk R3.7 {"step":"none","combo":["bjab","check","cross"],"mv":[[],[],[],[]]} bjab@1:hit83/crit7 check@1:hit79/crit27 cross@1:hit73/crit22
+PLAN silk R3.9 {"step":"none","combo":[],"mv":[[]]} 
+PLAN silk R1.0 {"step":"none","combo":["bjab","jab","cross"],"mv":[[],[],[],[]]} bjab@3:hit93/crit17 jab@3:hit93/crit17 cross@3:hit83/crit22
+PLAN silk R1.1 {"step":"none","combo":["check","stiff","cross"],"mv":[[],[],[],[]]} check@2:hit79/crit17 stiff@2:hit89/crit7 cross@2:hit83/crit12
+PLAN silk R1.2 {"step":"none","combo":["hook","jab","cross"],"mv":[[],["back"],[],[]]} hook@1:hit79/crit17 jab@2:hit93/crit7 cross@2:hit83/crit12
+NEXT silk R1.2 lateExecuted=0 range=1 withoutLate=1 edge=-8.67/-8.67 lead=iron
+PLAN silk R1.5 {"step":"back","combo":["bjab","check"],"mv":[["back"],[],["back"]]} bjab@2:hit93/crit7 check@2:hit79/crit17
+NEXT silk R1.5 lateExecuted=0 range=2 withoutLate=2 edge=-4.75/-4.75 lead=silk
+PLAN silk R1.6 {"step":"back","combo":["jab","bjab","cross"],"mv":[["back"],[],[],[]]} jab@3:hit93/crit17 bjab@3:hit93/crit17 cross@3:hit83/crit22
+PLAN silk R1.7 {"step":"none","combo":["bjab","stiff","cross"],"mv":[[],[],[],[]]} bjab@2:hit93/crit7 stiff@2:hit89/crit7 cross@2:hit83/crit12
+PLAN silk R1.9 {"step":"none","combo":["bjab","cross","hook"],"mv":[[],["in"],[],[]]} bjab@2:hit93/crit7 cross@1:hit73/crit12 hook@1:hit79/crit17
+NEXT silk R1.9 lateExecuted=0 range=3 withoutLate=3 edge=11.17/11.17 lead=iron
+PLAN silk R2.2 {"step":"none","combo":["bjab","cross"],"mv":[[],[],[]]} bjab@3:hit93/crit17 cross@3:hit83/crit22
+PLAN silk R2.3 {"step":"none","combo":["bjab","cross"],"mv":[[],[],[]]} bjab@3:hit93/crit17 cross@3:hit83/crit22
+PLAN silk R2.4 {"step":"none","combo":["bjab","cross","check"],"mv":[[],[],["in"],[]]} bjab@3:hit93/crit17 cross@3:hit83/crit22 check@2:hit79/crit17
+NEXT silk R2.4 lateExecuted=1 range=2 withoutLate=3 edge=-4.75/11.17 lead=silk
+PLAN silk R2.5 {"step":"none","combo":["bjab","jab","check"],"mv":[[],[],[],[]],"guard":1} bjab@2:hit93/crit7 jab@2:hit93/crit7 check@2:hit79/crit17
+PLAN silk R2.7 {"step":"none","combo":["bjab","cross","stiff"],"mv":[[],[],[],[]]} bjab@3:hit93/crit17 cross@3:hit83/crit22 stiff@3:hit89/crit17
+PLAN silk R2.8 {"step":"none","combo":["check"],"mv":[[],[]]} check@2:hit64/crit17
+PLAN silk R2.9 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@2:hit78/crit7
+PLAN silk R3.1 {"step":"none","combo":["bjab","cross"],"mv":[[],["in"],[]],"guard":1} bjab@2:hit93/crit7 cross@1:hit73/crit22
+NEXT silk R3.1 lateExecuted=1 range=1 withoutLate=2 edge=-10.87/-5.95 lead=iron
+PLAN silk R3.3 {"step":"none","combo":["bjab","stiff","check"],"mv":[[],[],[],["back"]]} bjab@1:hit83/crit7 stiff@1:hit79/crit17 check@1:hit79/crit27
+NEXT silk R3.3 lateExecuted=1 range=1 withoutLate=1 edge=-8.62/-8.62 lead=silk
+PLAN silk R3.4 {"step":"none","combo":["bjab","hook"],"mv":[[],[],[]]} bjab@1:hit68/crit7 hook@1:hit64/crit27
+PLAN silk R3.6 {"step":"none","combo":["hook"],"mv":[[],[]]} hook@1:hit64/crit27
+PLAN silk R3.8 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@2:hit78/crit7
+PLAN silk R1.0 {"step":"none","combo":["jab","cross"],"mv":[[],[],[]]} jab@3:hit93/crit17 cross@3:hit83/crit22
+PLAN silk R1.2 {"step":"back","combo":["bjab","cross","stiff"],"mv":[["back"],[],[],[]]} bjab@2:hit93/crit7 cross@2:hit83/crit12 stiff@2:hit89/crit7
+PLAN silk R1.3 {"step":"in","combo":["jab","bjab","hook"],"mv":[["in"],[],[],[]]} jab@1:hit83/crit7 bjab@1:hit83/crit7 hook@1:hit79/crit17
+PLAN silk R1.6 {"step":"none","combo":["cross","hook","check"],"mv":[[],[],[],[]]} cross@1:hit73/crit12 hook@1:hit79/crit17 check@1:hit79/crit17
+PLAN silk R1.9 {"step":"in","combo":["bjab","hook","check"],"mv":[["in"],[],[],[]]} bjab@1:hit83/crit7 hook@1:hit79/crit17 check@1:hit79/crit17
+PLAN silk R2.1 {"step":"none","combo":["bjab","check","hook"],"mv":[[],[],["in"],[]]} bjab@2:hit93/crit7 check@2:hit79/crit17 hook@1:hit79/crit17
+NEXT silk R2.1 lateExecuted=0 range=2 withoutLate=2 edge=-7.05/-7.05 lead=iron
+PLAN silk R2.3 {"step":"none","combo":["hook","check","cross"],"mv":[[],[],[],[]]} hook@1:hit79/crit17 check@1:hit79/crit17 cross@1:hit73/crit12
+PLAN silk R1.0 {"step":"none","combo":["bjab","cross"],"mv":[[],[],[]]} bjab@3:hit93/crit17 cross@3:hit83/crit22
+PLAN silk R1.1 {"step":"in","combo":["bjab","check"],"mv":[["in","in"],[],[]]} bjab@1:hit83/crit7 check@1:hit79/crit17
+PLAN silk R1.3 {"step":"in","combo":["check","hook"],"mv":[["in"],[],[]]} check@1:hit79/crit17 hook@1:hit79/crit17
+PLAN silk R1.5 {"step":"back","combo":["cross","stiff","jab"],"mv":[["back"],[],[],[]]} cross@3:hit83/crit32 stiff@3:hit89/crit27 jab@3:hit93/crit27
+PLAN silk R1.9 {"step":"back","combo":["jab","stiff","cross"],"mv":[["back"],[],[],[]]} jab@2:hit93/crit7 stiff@2:hit89/crit7 cross@2:hit83/crit12
+PLAN silk R2.0 {"step":"in","combo":["bjab","hook"],"mv":[["in"],["in"],[]]} bjab@2:hit93/crit7 hook@1:hit79/crit17
+NEXT silk R2.0 lateExecuted=1 range=1 withoutLate=2 edge=-12.27/-7.05 lead=silk
+PLAN silk R2.1 {"step":"none","combo":["cross","hook","check"],"mv":[[],[],["back"],[]]} cross@1:hit73/crit12 hook@1:hit79/crit17 check@2:hit79/crit17
+NEXT silk R2.1 lateExecuted=0 range=1 withoutLate=1 edge=-12.27/-12.27 lead=over
+PLAN silk R1.0 {"step":"in","combo":["check","bjab","cross"],"mv":[["in"],[],[],[]]} check@2:hit79/crit17 bjab@2:hit93/crit7 cross@2:hit83/crit12
+PLAN silk R1.2 {"step":"back","combo":["jab","cross"],"mv":[["back"],["back"],[]]} jab@2:hit93/crit7 cross@3:hit83/crit22
+NEXT silk R1.2 lateExecuted=0 range=2 withoutLate=2 edge=-4.75/-4.75 lead=iron
+PLAN silk R1.4 {"step":"none","combo":["cross","check","hook"],"mv":[[],[],[],[]]} cross@1:hit73/crit12 check@1:hit79/crit17 hook@1:hit79/crit17
+PLAN silk R1.5 {"step":"none","combo":["cross","hook","check"],"mv":[[],[],[],[]]} cross@1:hit73/crit12 hook@1:hit79/crit17 check@1:hit79/crit17
+PLAN silk R1.6 {"step":"none","combo":["hook","jab"],"mv":[[],[],[]]} hook@1:hit79/crit17 jab@1:hit83/crit7
+PLAN silk R1.8 {"step":"none","combo":["cross","check","hook"],"mv":[[],[],[],[]]} cross@1:hit73/crit12 check@1:hit79/crit17 hook@1:hit79/crit17
+PLAN silk R2.0 {"step":"in","combo":["bjab","cross","check"],"mv":[["in"],[],[],[]]} bjab@2:hit93/crit7 cross@2:hit83/crit12 check@2:hit79/crit17
+PLAN silk R2.1 {"step":"none","combo":["hook","bjab"],"mv":[[],[],["back"]],"guard":1} hook@1:hit79/crit27 bjab@1:hit83/crit7
+NEXT silk R2.1 lateExecuted=1 range=1 withoutLate=1 edge=-7.27/-7.27 lead=silk
+PLAN silk R2.2 {"step":"none","combo":["bjab","jab","stiff"],"mv":[[],[],[],[]]} bjab@1:hit83/crit7 jab@1:hit83/crit17 stiff@1:hit79/crit17
+PLAN silk R2.6 {"step":"none","combo":["stiff"],"mv":[[],[]]} stiff@1:hit64/crit17
+PLAN silk R2.8 {"step":"none","combo":["stiff"],"mv":[[],[]]} stiff@1:hit64/crit17
+PLAN silk R3.1 {"step":"none","combo":["bjab","jab","cross"],"mv":[[],[],[],[]]} bjab@3:hit93/crit17 jab@3:hit93/crit27 cross@3:hit83/crit32
+PLAN silk R3.2 {"step":"in","combo":["bjab","jab","cross"],"mv":[["in"],[],[],[]]} bjab@3:hit93/crit17 jab@3:hit93/crit27 cross@3:hit83/crit32
+PLAN silk R3.3 {"step":"none","combo":["bjab","stiff","cross"],"mv":[[],[],[],[]]} bjab@2:hit93/crit7 stiff@2:hit89/crit17 cross@2:hit83/crit22
+PLAN silk R3.5 {"step":"none","combo":["bjab","jab"],"mv":[[],[],["back"]]} bjab@3:hit93/crit17 jab@3:hit93/crit27
+NEXT silk R3.5 lateExecuted=0 range=4 withoutLate=4 edge=0.00/0.00 lead=silk
+PLAN silk R3.6 {"step":"in","combo":["bjab","stiff","jab"],"mv":[["in"],[],[],[]]} bjab@3:hit93/crit17 stiff@3:hit89/crit27 jab@3:hit93/crit27
+PLAN silk R3.7 {"step":"none","combo":["jab"],"mv":[[],[]]} jab@3:hit78/crit27
+PLAN silk R3.9 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@3:hit78/crit17
+PLAN silk R1.0 {"step":"none","combo":["bjab","jab","cross"],"mv":[[],[],[],[]]} bjab@3:hit93/crit17 jab@3:hit93/crit17 cross@3:hit83/crit22
+PLAN silk R1.1 {"step":"in","combo":["hook","stiff","check"],"mv":[["in"],[],[],[]]} hook@1:hit79/crit17 stiff@1:hit79/crit7 check@1:hit79/crit17
+PLAN silk R1.2 {"step":"none","combo":["stiff","cross"],"mv":[[],[],[]]} stiff@2:hit89/crit7 cross@2:hit83/crit12
+PLAN silk R1.4 {"step":"none","combo":["bjab","cross"],"mv":[[],["back"],[]]} bjab@2:hit93/crit7 cross@3:hit83/crit22
+NEXT silk R1.4 lateExecuted=1 range=3 withoutLate=2 edge=11.17/-4.75 lead=silk
+PLAN silk R1.5 {"step":"none","combo":["bjab","jab","cross"],"mv":[[],[],[],[]]} bjab@3:hit93/crit17 jab@3:hit93/crit17 cross@3:hit83/crit22
+PLAN silk R1.6 {"step":"in","combo":["stiff","bjab"],"mv":[["in","in"],[],[]]} stiff@2:hit89/crit7 bjab@2:hit93/crit7
+PLAN silk R1.7 {"step":"none","combo":["bjab","hook","jab"],"mv":[[],[],[],[]]} bjab@1:hit83/crit7 hook@1:hit79/crit17 jab@1:hit83/crit7
+PLAN silk R1.9 {"step":"back","combo":["cross"],"mv":[["back"],[]]} cross@3:hit68/crit22
+PLAN silk R2.1 {"step":"none","combo":["jab","bjab","check"],"mv":[[],[],["in"],[]]} jab@3:hit93/crit17 bjab@3:hit93/crit17 check@2:hit79/crit17
+NEXT silk R2.1 lateExecuted=1 range=1 withoutLate=2 edge=-8.67/-4.75 lead=silk
+PLAN silk R2.2 {"step":"none","combo":["bjab","hook","check"],"mv":[[],[],[],[]]} bjab@1:hit83/crit7 hook@1:hit79/crit17 check@1:hit79/crit17
+PLAN silk R2.3 {"step":"none","combo":["cross","check","hook"],"mv":[[],[],[],[]]} cross@1:hit73/crit12 check@1:hit79/crit17 hook@1:hit79/crit17
+PLAN silk R2.4 {"step":"none","combo":[],"mv":[[]]} 
+PLAN silk R2.6 {"step":"none","combo":["check","bjab","cross"],"mv":[[],[],[],[]]} check@2:hit79/crit17 bjab@2:hit93/crit7 cross@2:hit83/crit12
+PLAN silk R2.7 {"step":"none","combo":["bjab","jab","stiff"],"mv":[[],[],[],[]]} bjab@1:hit68/crit7 jab@1:hit68/crit7 stiff@1:hit64/crit7
+PLAN silk R2.8 {"step":"none","combo":["bjab"],"mv":[[],[]],"guard":1} bjab@1:hit68/crit7
+PLAN silk R3.2 {"step":"back","combo":["bjab","check","cross"],"mv":[["back"],[],[],[]]} bjab@2:hit93/crit7 check@2:hit79/crit27 cross@2:hit83/crit22
+PLAN silk R3.4 {"step":"none","combo":["jab","check","bjab"],"mv":[[],[],["back"],[]]} jab@2:hit93/crit17 check@2:hit79/crit27 bjab@3:hit93/crit17
+NEXT silk R3.4 lateExecuted=1 range=2 withoutLate=1 edge=-5.95/-10.87 lead=silk
+PLAN silk R3.5 {"step":"none","combo":["bjab","stiff","cross"],"mv":[[],[],[],["back"]]} bjab@2:hit93/crit7 stiff@2:hit89/crit17 cross@2:hit83/crit22
+NEXT silk R3.5 lateExecuted=0 range=2 withoutLate=2 edge=-4.60/-4.60 lead=silk
+PLAN silk R3.6 {"step":"none","combo":["jab"],"mv":[[],[]]} jab@2:hit78/crit17
+PLAN silk R1.0 {"step":"in","combo":["jab","cross"],"mv":[["in"],[],[]]} jab@2:hit93/crit7 cross@2:hit83/crit12
+PLAN silk R1.1 {"step":"in","combo":["hook","check"],"mv":[["in"],[],[]]} hook@1:hit79/crit17 check@1:hit79/crit17
+PLAN silk R1.3 {"step":"none","combo":["hook","bjab","check"],"mv":[[],[],[],["back"]]} hook@1:hit79/crit17 bjab@1:hit83/crit7 check@1:hit79/crit17
+NEXT silk R1.3 lateExecuted=0 range=1 withoutLate=1 edge=-8.67/-8.67 lead=iron
+PLAN silk R1.8 {"step":"none","combo":["check","cross","bjab"],"mv":[[],[],[],["back"]]} check@1:hit79/crit17 cross@1:hit73/crit12 bjab@1:hit83/crit7
+NEXT silk R1.8 lateExecuted=1 range=1 withoutLate=1 edge=-7.32/-7.32 lead=silk
+PLAN silk R1.9 {"step":"none","combo":["bjab","stiff","check"],"mv":[[],[],[],[]]} bjab@1:hit83/crit7 stiff@1:hit79/crit7 check@1:hit79/crit17
+PLAN silk R2.1 {"step":"none","combo":["bjab","stiff","cross"],"mv":[[],[],[],[]]} bjab@2:hit93/crit7 stiff@2:hit89/crit7 cross@2:hit83/crit12
+PLAN silk R2.3 {"step":"in","combo":["bjab","check","stiff"],"mv":[["in"],[],[],[]]} bjab@2:hit93/crit7 check@2:hit79/crit17 stiff@2:hit89/crit7
+PLAN silk R2.4 {"step":"back","combo":["bjab","check","cross"],"mv":[["back"],[],[],[]]} bjab@2:hit93/crit7 check@2:hit79/crit17 cross@2:hit83/crit12
+PLAN silk R2.5 {"step":"none","combo":["hook"],"mv":[[],[]]} hook@1:hit64/crit17
+PLAN silk R2.7 {"step":"none","combo":["stiff"],"mv":[[],[]]} stiff@1:hit64/crit7
+PLAN silk R2.9 {"step":"back","combo":["jab"],"mv":[["back"],[]]} jab@2:hit78/crit7
+PLAN silk R3.0 {"step":"none","combo":["cross","bjab"],"mv":[[],[],[]]} cross@3:hit83/crit22 bjab@3:hit93/crit17
+PLAN silk R3.1 {"step":"none","combo":["bjab","jab","check"],"mv":[[],[],[],[]]} bjab@2:hit93/crit7 jab@2:hit93/crit7 check@2:hit79/crit17
+PLAN silk R3.6 {"step":"none","combo":["bjab","hook","cross"],"mv":[[],[],[],[]]} bjab@1:hit83/crit7 hook@1:hit79/crit17 cross@1:hit73/crit12
+PLAN silk R3.7 {"step":"none","combo":["bjab","check"],"mv":[[],[],[]]} bjab@1:hit83/crit7 check@1:hit79/crit27
+PLAN silk R3.8 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@1:hit68/crit7
+PLAN ghost R1.0 {"step":"in","combo":["bjab","cross","jab"],"mv":[["in"],[],[],[]]} bjab@2:hit90/crit17 cross@2:hit80/crit22 jab@2:hit90/crit17
+PLAN ghost R1.1 {"step":"none","combo":["bjab","jab","cross"],"mv":[[],[],[],[]]} bjab@2:hit90/crit17 jab@2:hit90/crit17 cross@2:hit80/crit22
+PLAN ghost R1.4 {"step":"none","combo":["cross","rhook","hook"],"mv":[[],[],[],[]],"guard":1} cross@1:hit70/crit12 rhook@1:hit76/crit17 hook@1:hit76/crit17
+PLAN ghost R1.5 {"step":"none","combo":["bhook","hook","rhook"],"mv":[[],[],[],[]]} bhook@1:hit78/crit17 hook@1:hit76/crit17 rhook@1:hit76/crit17
+PLAN ghost R1.9 {"step":"none","combo":["bhook","cross","rhook"],"mv":[[],[],[],[]]} bhook@1:hit78/crit17 cross@1:hit70/crit12 rhook@1:hit76/crit17
+PLAN ghost R2.0 {"step":"in","combo":["cross","jab","bjab"],"mv":[["in"],[],[],[]]} cross@2:hit80/crit22 jab@2:hit90/crit17 bjab@2:hit90/crit17
+PLAN ghost R2.2 {"step":"in","combo":["hook","bjab","bhook"],"mv":[["in"],[],[],[]]} hook@1:hit76/crit17 bjab@1:hit80/crit7 bhook@1:hit78/crit17
+PLAN ghost R2.3 {"step":"none","combo":["rhook","bhook","hook"],"mv":[[],[],[],[]],"guard":1} rhook@1:hit76/crit17 bhook@1:hit78/crit17 hook@1:hit76/crit17
+PLAN ghost R2.4 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@1:hit65/crit7
+PLAN ghost R2.6 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@1:hit65/crit7
+PLAN ghost R2.7 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@1:hit65/crit7
+PLAN ghost R2.9 {"step":"none","combo":["jab"],"mv":[[],[]]} jab@1:hit65/crit7
+PLAN ghost R3.2 {"step":"none","combo":["hook","bhook","rhook"],"mv":[[],[],[],[]]} hook@1:hit76/crit17 bhook@1:hit78/crit17 rhook@1:hit76/crit17
+PLAN ghost R3.4 {"step":"none","combo":["bjab","rhook","hook"],"mv":[[],[],[],[]]} bjab@1:hit80/crit7 rhook@1:hit76/crit17 hook@1:hit76/crit17
+PLAN ghost R3.5 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@1:hit65/crit7
+PLAN ghost R3.7 {"step":"none","combo":["jab"],"mv":[[],[]]} jab@1:hit65/crit7
+PLAN ghost R3.9 {"step":"none","combo":["jab"],"mv":[[],[]]} jab@1:hit65/crit7
+PLAN ghost R1.0 {"step":"in","combo":["cross","jab","bjab"],"mv":[["in"],[],[],[]]} cross@2:hit80/crit22 jab@2:hit90/crit17 bjab@2:hit90/crit17
+PLAN ghost R1.2 {"step":"in","combo":["hook","rhook","bhook"],"mv":[["in"],[],[],[]]} hook@1:hit76/crit17 rhook@1:hit76/crit17 bhook@1:hit78/crit17
+PLAN ghost R1.3 {"step":"none","combo":["bhook","bjab","cross"],"mv":[[],[],[],[]]} bhook@1:hit78/crit17 bjab@1:hit80/crit7 cross@1:hit70/crit12
+PLAN ghost R1.7 {"step":"none","combo":["hook","rhook","jab"],"mv":[[],[],["back"],[]]} hook@1:hit76/crit17 rhook@1:hit76/crit17 jab@2:hit90/crit17
+NEXT ghost R1.7 lateExecuted=0 range=1 withoutLate=1 edge=-8.84/-8.84 lead=ghost
+PLAN ghost R1.8 {"step":"none","combo":["bhook","rhook","cross"],"mv":[[],[],[],[]],"guard":1} bhook@1:hit78/crit17 rhook@1:hit76/crit17 cross@1:hit70/crit12
+PLAN ghost R2.1 {"step":"in","combo":["bhook","jab","hook"],"mv":[["in"],[],[],[]]} bhook@1:hit78/crit17 jab@1:hit80/crit7 hook@1:hit76/crit17
+PLAN ghost R2.2 {"step":"none","combo":["hook","rhook"],"mv":[[],[],["back"]],"guard":1} hook@1:hit76/crit27 rhook@1:hit76/crit27
+NEXT ghost R2.2 lateExecuted=0 range=1 withoutLate=1 edge=-7.84/-7.84 lead=iron
+PLAN ghost R2.5 {"step":"in","combo":["bjab","cross","hook"],"mv":[["in"],[],[],[]]} bjab@1:hit80/crit7 cross@1:hit70/crit22 hook@1:hit76/crit27
+PLAN ghost R2.6 {"step":"none","combo":["bjab","cross"],"mv":[[],["back"],[]],"guard":1} bjab@1:hit80/crit7 cross@2:hit80/crit32
+NEXT ghost R2.6 lateExecuted=1 range=2 withoutLate=1 edge=-10.40/-11.44 lead=ghost
+PLAN ghost R2.7 {"step":"in","combo":["hook","jab","cross"],"mv":[["in"],[],[],[]]} hook@1:hit76/crit27 jab@1:hit80/crit17 cross@1:hit70/crit22
+PLAN ghost R2.9 {"step":"none","combo":["hook","jab","rhook"],"mv":[[],[],[],[]],"guard":1} hook@1:hit76/crit27 jab@1:hit80/crit17 rhook@1:hit76/crit27
+PLAN ghost R3.1 {"step":"in","combo":["cross","hook"],"mv":[["in"],[],[]]} cross@1:hit70/crit22 hook@1:hit76/crit27
+PLAN ghost R3.3 {"step":"in","combo":["bjab","hook"],"mv":[["in"],[],[]],"guard":1} bjab@1:hit80/crit7 hook@1:hit76/crit27
+PLAN ghost R3.5 {"step":"in","combo":["jab","hook","rhook"],"mv":[["in"],[],[],[]]} jab@1:hit80/crit17 hook@1:hit76/crit27 rhook@1:hit76/crit27
+PLAN ghost R3.7 {"step":"none","combo":["hook"],"mv":[[],[]]} hook@1:hit76/crit27
+PLAN ghost R3.8 {"step":"none","combo":["bjab","hook","jab"],"mv":[[],[],["back"],[]]} bjab@1:hit80/crit7 hook@1:hit76/crit27 jab@2:hit90/crit27
+NEXT ghost R3.8 lateExecuted=0 range=1 withoutLate=1 edge=-5.74/-5.74 lead=over
+PLAN ghost R1.0 {"step":"in","combo":["bjab","cross"],"mv":[["in","in"],[],[]]} bjab@1:hit80/crit7 cross@1:hit70/crit12
+PLAN ghost R1.1 {"step":"none","combo":["bjab","rhook","hook"],"mv":[[],[],[],[]]} bjab@1:hit80/crit7 rhook@1:hit76/crit17 hook@1:hit76/crit17
+PLAN ghost R1.3 {"step":"none","combo":["hook","bjab","jab"],"mv":[[],["back"],[],[]]} hook@1:hit76/crit17 bjab@2:hit90/crit17 jab@2:hit90/crit17
+NEXT ghost R1.3 lateExecuted=1 range=1 withoutLate=1 edge=-8.84/-8.84 lead=ghost
+PLAN ghost R1.4 {"step":"none","combo":["bjab","jab","hook"],"mv":[[],[],[],[]]} bjab@1:hit80/crit7 jab@1:hit80/crit7 hook@1:hit76/crit17
+PLAN ghost R1.6 {"step":"in","combo":["hook","rhook","bhook"],"mv":[["in"],[],[],[]]} hook@1:hit76/crit17 rhook@1:hit76/crit17 bhook@1:hit78/crit17
+PLAN ghost R1.8 {"step":"in","combo":["bhook","rhook","hook"],"mv":[["in"],[],[],[]]} bhook@1:hit78/crit17 rhook@1:hit76/crit17 hook@1:hit76/crit17
+PLAN ghost R2.0 {"step":"in","combo":["rhook","hook"],"mv":[["in","in"],[],[]]} rhook@1:hit76/crit17 hook@1:hit76/crit17
+PLAN ghost R2.2 {"step":"in","combo":["hook","jab","rhook"],"mv":[["in"],[],[],[]]} hook@1:hit76/crit17 jab@1:hit80/crit7 rhook@1:hit76/crit17
+PLAN ghost R2.4 {"step":"none","combo":["cross","bhook","hook"],"mv":[[],[],[],["back"]]} cross@1:hit70/crit22 bhook@1:hit78/crit17 hook@1:hit76/crit27
+NEXT ghost R2.4 lateExecuted=0 range=1 withoutLate=1 edge=-7.84/-7.84 lead=iron
+PLAN ghost R2.7 {"step":"in","combo":["bhook","jab"],"mv":[["in"],[],[]]} bhook@1:hit78/crit17 jab@1:hit80/crit17
+PLAN ghost R2.8 {"step":"none","combo":["jab"],"mv":[[],[]]} jab@1:hit65/crit17
+PLAN ghost R3.0 {"step":"in","combo":["bhook","jab"],"mv":[["in","in"],[],[]]} bhook@1:hit78/crit17 jab@1:hit80/crit17
+PLAN ghost R3.1 {"step":"none","combo":["bhook","cross","rhook"],"mv":[[],[],[],[]]} bhook@1:hit78/crit17 cross@1:hit70/crit22 rhook@1:hit76/crit27
+PLAN ghost R3.4 {"step":"none","combo":["bhook","jab","hook"],"mv":[[],[],[],["back"]]} bhook@1:hit78/crit17 jab@1:hit80/crit17 hook@1:hit76/crit27
+NEXT ghost R3.4 lateExecuted=0 range=1 withoutLate=1 edge=-9.34/-9.34 lead=ghost
+PLAN ghost R3.5 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@1:hit65/crit7
+PLAN ghost R3.6 {"step":"none","combo":["jab"],"mv":[[],[]]} jab@1:hit65/crit17
+PLAN ghost R3.9 {"step":"none","combo":["jab"],"mv":[[],[]]} jab@1:hit65/crit17
+PLAN ghost R1.0 {"step":"in","combo":["hook","cross"],"mv":[["in","in"],[],[]]} hook@1:hit76/crit17 cross@1:hit70/crit12
+PLAN ghost R1.1 {"step":"none","combo":["cross","bhook","rhook"],"mv":[[],[],[],[]],"guard":1} cross@1:hit70/crit12 bhook@1:hit78/crit17 rhook@1:hit76/crit17
+PLAN ghost R1.2 {"step":"none","combo":["bjab","rhook","hook"],"mv":[[],[],[],[]]} bjab@1:hit80/crit7 rhook@1:hit76/crit17 hook@1:hit76/crit17
+PLAN ghost R1.5 {"step":"none","combo":["bhook","hook","rhook"],"mv":[[],[],[],[]]} bhook@1:hit78/crit17 hook@1:hit76/crit17 rhook@1:hit76/crit17
+PLAN ghost R1.7 {"step":"none","combo":["cross","bhook","jab"],"mv":[[],[],[],["back"]]} cross@1:hit70/crit12 bhook@1:hit78/crit17 jab@1:hit80/crit7
+NEXT ghost R1.7 lateExecuted=1 range=2 withoutLate=1 edge=-6.75/-6.74 lead=ghost
+PLAN ghost R1.8 {"step":"none","combo":["jab","bjab"],"mv":[[],[],["back"]]} jab@2:hit75/crit17 bjab@2:hit75/crit17
+NEXT ghost R1.8 lateExecuted=1 range=3 withoutLate=2 edge=0.00/-6.75 lead=ghost
+PLAN ghost R1.9 {"step":"none","combo":[],"mv":[[]]} 
+PLAN ghost R2.1 {"step":"in","combo":["bjab","bhook","hook"],"mv":[["in"],[],[],[]]} bjab@1:hit80/crit7 bhook@1:hit78/crit17 hook@1:hit76/crit17
+PLAN ghost R2.3 {"step":"none","combo":["bhook","hook","rhook"],"mv":[[],[],[],[]]} bhook@1:hit78/crit17 hook@1:hit76/crit27 rhook@1:hit76/crit27
+PLAN ghost R2.8 {"step":"back","combo":["cross"],"mv":[["back"],[]]} cross@2:hit80/crit32
+PLAN ghost R3.0 {"step":"in","combo":["bhook","hook"],"mv":[["in","in"],[],[]]} bhook@1:hit78/crit17 hook@1:hit76/crit27
+PLAN ghost R3.2 {"step":"in","combo":["bjab","cross","rhook"],"mv":[["in"],[],[],[]]} bjab@1:hit80/crit7 cross@1:hit70/crit22 rhook@1:hit76/crit27
+PLAN ghost R3.4 {"step":"none","combo":["cross","hook","rhook"],"mv":[[],["in"],[],[]]} cross@2:hit80/crit42 hook@1:hit76/crit37 rhook@1:hit76/crit37
+NEXT ghost R3.4 lateExecuted=0 range=2 withoutLate=2 edge=-9.70/-9.70 lead=iron
+PLAN ghost R3.6 {"step":"none","combo":["bhook","rhook","hook"],"mv":[[],[],[],[]]} bhook@1:hit78/crit17 rhook@1:hit76/crit27 hook@1:hit76/crit27
+PLAN ghost R1.0 {"step":"in","combo":["bjab","jab","cross"],"mv":[["in"],[],[],[]]} bjab@2:hit90/crit17 jab@2:hit90/crit17 cross@2:hit80/crit22
+PLAN ghost R1.1 {"step":"none","combo":["cross","jab","bjab"],"mv":[[],[],[],[]]} cross@2:hit80/crit22 jab@2:hit90/crit17 bjab@2:hit90/crit17
+PLAN ghost R1.4 {"step":"none","combo":["hook"],"mv":[[],[]]} hook@1:hit76/crit17
+PLAN ghost R1.5 {"step":"none","combo":["hook","rhook"],"mv":[[],[],[]]} hook@1:hit76/crit17 rhook@1:hit76/crit17
+PLAN ghost R1.7 {"step":"none","combo":["cross","jab","rhook"],"mv":[[],[],[],[]]} cross@1:hit70/crit12 jab@1:hit80/crit7 rhook@1:hit76/crit17
+PLAN ghost R1.9 {"step":"none","combo":["bjab","hook","cross"],"mv":[[],[],[],[]]} bjab@1:hit80/crit7 hook@1:hit76/crit17 cross@1:hit70/crit12
+PLAN ghost R2.0 {"step":"in","combo":["bhook","rhook"],"mv":[["in","in"],[],[]]} bhook@1:hit78/crit17 rhook@1:hit76/crit17
+PLAN ghost R2.2 {"step":"none","combo":["bjab","hook","rhook"],"mv":[[],[],[],[]]} bjab@1:hit80/crit7 hook@1:hit76/crit17 rhook@1:hit76/crit17
+PLAN ghost R2.3 {"step":"none","combo":["rhook","cross","bhook"],"mv":[[],[],[],[]],"guard":1} rhook@1:hit76/crit17 cross@1:hit70/crit12 bhook@1:hit78/crit17
+PLAN ghost R2.5 {"step":"none","combo":["rhook","bhook"],"mv":[[],[],["back"]],"guard":1} rhook@1:hit76/crit17 bhook@1:hit78/crit17
+NEXT ghost R2.5 lateExecuted=1 range=2 withoutLate=1 edge=-7.55/-7.49 lead=ghost
+PLAN ghost R2.6 {"step":"in","combo":["bjab","hook","jab"],"mv":[["in"],[],[],[]]} bjab@1:hit80/crit7 hook@1:hit76/crit17 jab@1:hit80/crit7
+PLAN ghost R2.8 {"step":"none","combo":["jab","cross"],"mv":[[],[],[]]} jab@1:hit65/crit7 cross@1:hit55/crit12
+PLAN ghost R2.9 {"step":"none","combo":["hook","bjab"],"mv":[[],[],[]]} hook@1:hit61/crit17 bjab@1:hit65/crit7
+PLAN ghost R3.1 {"step":"in","combo":["bjab","rhook","hook"],"mv":[["in"],[],[],[]]} bjab@1:hit80/crit7 rhook@1:hit76/crit27 hook@1:hit76/crit27
+PLAN ghost R3.3 {"step":"none","combo":["rhook","hook"],"mv":[[],[],["back"]]} rhook@1:hit76/crit27 hook@1:hit76/crit27
+NEXT ghost R3.3 lateExecuted=1 range=2 withoutLate=1 edge=-6.95/-6.49 lead=ghost
+PLAN ghost R3.4 {"step":"in","combo":["rhook","bjab","jab"],"mv":[["in"],[],[],[]]} rhook@1:hit76/crit27 bjab@1:hit80/crit7 jab@1:hit80/crit17
+PLAN ghost R3.6 {"step":"none","combo":["hook"],"mv":[[],[]]} hook@1:hit61/crit27
+PLAN ghost R3.8 {"step":"none","combo":["jab"],"mv":[[],[]]} jab@1:hit65/crit17
+PLAN ghost R3.9 {"step":"none","combo":[],"mv":[[]]} 
+PLAN ghost R1.0 {"step":"in","combo":["hook","rhook"],"mv":[["in","in"],[],[]]} hook@1:hit76/crit17 rhook@1:hit76/crit17
+PLAN ghost R1.2 {"step":"none","combo":["bhook","jab","hook"],"mv":[[],[],[],[]]} bhook@1:hit78/crit17 jab@1:hit80/crit7 hook@1:hit76/crit17
+PLAN ghost R1.3 {"step":"none","combo":["bhook","jab","cross"],"mv":[[],[],[],[]]} bhook@1:hit78/crit17 jab@1:hit80/crit7 cross@1:hit70/crit12
+PLAN ghost R1.5 {"step":"in","combo":["bhook","hook"],"mv":[["in"],[],[]]} bhook@1:hit78/crit17 hook@1:hit76/crit17
+PLAN ghost R1.8 {"step":"none","combo":["bjab","cross"],"mv":[[],[],[]]} bjab@1:hit80/crit7 cross@1:hit70/crit12
+PLAN ghost R2.0 {"step":"in","combo":["bjab","jab","cross"],"mv":[["in"],[],[],[]]} bjab@2:hit90/crit17 jab@2:hit90/crit17 cross@2:hit80/crit22
+PLAN ghost R2.2 {"step":"in","combo":["rhook","cross","hook"],"mv":[["in"],[],[],[]]} rhook@1:hit76/crit17 cross@1:hit70/crit12 hook@1:hit76/crit17
+PLAN ghost R2.4 {"step":"none","combo":["bjab","cross","hook"],"mv":[[],[],[],[]]} bjab@1:hit80/crit7 cross@1:hit70/crit12 hook@1:hit76/crit17
+PLAN ghost R2.6 {"step":"none","combo":["rhook","bhook","jab"],"mv":[[],[],[],[]]} rhook@1:hit76/crit17 bhook@1:hit78/crit17 jab@1:hit80/crit7
+PLAN ghost R2.7 {"step":"none","combo":["jab","bjab","cross"],"mv":[[],[],[],[]]} jab@2:hit90/crit17 bjab@2:hit90/crit17 cross@2:hit80/crit22
+PLAN ghost R2.8 {"step":"none","combo":["bjab","jab"],"mv":[[],[],["back"]]} bjab@2:hit75/crit17 jab@2:hit75/crit17
+NEXT ghost R2.8 lateExecuted=0 range=1 withoutLate=1 edge=-6.74/-6.74 lead=iron
+PLAN ghost R3.0 {"step":"in","combo":["jab","cross"],"mv":[["in"],["in"],[]]} jab@2:hit90/crit17 cross@1:hit70/crit12
+NEXT ghost R3.0 lateExecuted=0 range=2 withoutLate=2 edge=-11.00/-11.00 lead=iron
+PLAN ghost R3.2 {"step":"none","combo":["bhook","cross","hook"],"mv":[[],[],[],["back"]]} bhook@1:hit78/crit17 cross@1:hit70/crit12 hook@1:hit76/crit17
+NEXT ghost R3.2 lateExecuted=0 range=1 withoutLate=1 edge=-7.49/-7.49 lead=iron
+PLAN ghost R3.4 {"step":"back","combo":["bjab","jab","cross"],"mv":[["back"],[],[],[]]} bjab@2:hit90/crit17 jab@2:hit90/crit17 cross@2:hit80/crit22
+PLAN ghost R3.6 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@1:hit65/crit7
+PLAN ghost R3.8 {"step":"none","combo":["jab"],"mv":[[],[]]} jab@1:hit65/crit7
+PLAN ghost R1.0 {"step":"in","combo":["cross","rhook"],"mv":[["in","in"],[],[]]} cross@1:hit70/crit12 rhook@1:hit76/crit17
+PLAN ghost R1.2 {"step":"in","combo":["bhook","bjab","cross"],"mv":[["in"],[],[],[]]} bhook@1:hit78/crit17 bjab@1:hit80/crit7 cross@1:hit70/crit12
+PLAN ghost R1.5 {"step":"in","combo":["rhook","hook","cross"],"mv":[["in"],[],[],[]]} rhook@1:hit76/crit17 hook@1:hit76/crit17 cross@1:hit70/crit12
+PLAN ghost R1.6 {"step":"none","combo":["rhook","bjab","bhook"],"mv":[[],[],[],["back"]]} rhook@1:hit76/crit17 bjab@1:hit80/crit7 bhook@1:hit78/crit17
+NEXT ghost R1.6 lateExecuted=0 range=1 withoutLate=1 edge=-6.74/-6.74 lead=iron
+PLAN ghost R1.8 {"step":"none","combo":["jab"],"mv":[[],[]]} jab@1:hit65/crit7
+PLAN ghost R2.0 {"step":"in","combo":["cross","bhook"],"mv":[["in"],["in"],[]]} cross@2:hit80/crit22 bhook@1:hit78/crit17
+NEXT ghost R2.0 lateExecuted=1 range=1 withoutLate=2 edge=-8.84/-8.70 lead=ghost
+PLAN ghost R2.1 {"step":"back","combo":["jab","bjab","cross"],"mv":[["back"],[],[],[]]} jab@2:hit90/crit17 bjab@2:hit90/crit17 cross@2:hit80/crit22
+PLAN ghost R2.3 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@2:hit75/crit17
+PLAN ghost R2.4 {"step":"none","combo":["jab"],"mv":[[],[]]} jab@2:hit75/crit17
+PLAN ghost R2.5 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@2:hit75/crit17
+PLAN ghost R2.8 {"step":"none","combo":["jab"],"mv":[[],[]]} jab@2:hit75/crit17
+PLAN ghost R3.0 {"step":"in","combo":["bjab","jab","cross"],"mv":[["in"],[],[],[]]} bjab@2:hit90/crit17 jab@2:hit90/crit17 cross@2:hit80/crit22
+PLAN ghost R3.2 {"step":"none","combo":["bjab","cross","rhook"],"mv":[[],[],[],[]]} bjab@1:hit80/crit7 cross@1:hit70/crit12 rhook@1:hit76/crit17
+PLAN ghost R3.4 {"step":"none","combo":["bjab","rhook","jab"],"mv":[[],[],[],[]]} bjab@1:hit80/crit7 rhook@1:hit76/crit17 jab@1:hit80/crit7
+PLAN ghost R3.7 {"step":"none","combo":["bjab","rhook","jab"],"mv":[[],[],[],[]]} bjab@1:hit80/crit7 rhook@1:hit76/crit17 jab@1:hit80/crit7
+PLAN ghost R3.9 {"step":"back","combo":["jab"],"mv":[["back"],[]]} jab@2:hit75/crit17
+PLAN silk R1.0 {"step":"none","combo":["bjab","cross","jab"],"mv":[[],[],[],[]]} bjab@3:hit87/crit19 cross@3:hit77/crit24 jab@3:hit87/crit19
+PLAN silk R1.1 {"step":"in","combo":["jab","cross","bjab"],"mv":[["in"],[],[],[]]} jab@3:hit87/crit19 cross@3:hit77/crit24 bjab@3:hit87/crit19
+PLAN silk R1.2 {"step":"none","combo":["bjab","jab","cross"],"mv":[[],[],[],[]]} bjab@3:hit87/crit19 jab@3:hit87/crit19 cross@3:hit77/crit24
+PLAN silk R1.3 {"step":"in","combo":["stiff","bjab"],"mv":[["in"],[],[]]} stiff@2:hit83/crit9 bjab@2:hit87/crit9
+PLAN silk R1.4 {"step":"in","combo":["bjab","cross","check"],"mv":[["in"],[],[],[]]} bjab@1:hit77/crit9 cross@1:hit67/crit14 check@1:hit73/crit19
+PLAN silk R1.7 {"step":"none","combo":["jab","bjab","cross"],"mv":[[],["back"],[],[]]} jab@1:hit77/crit9 bjab@2:hit87/crit9 cross@2:hit77/crit14
+NEXT silk R1.7 lateExecuted=1 range=2 withoutLate=1 edge=1.30/-2.89 lead=silk
+PLAN silk R1.8 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@2:hit72/crit9
+PLAN silk R2.1 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@3:hit87/crit19
+PLAN silk R2.3 {"step":"none","combo":["bjab","check","cross"],"mv":[[],[],[],[]]} bjab@2:hit87/crit9 check@2:hit73/crit19 cross@2:hit77/crit14
+PLAN silk R2.5 {"step":"none","combo":["bjab","jab","hook"],"mv":[[],[],[],[]]} bjab@1:hit77/crit9 jab@1:hit77/crit9 hook@1:hit73/crit19
+PLAN silk R2.7 {"step":"none","combo":["bjab","jab","cross"],"mv":[[],["back"],[],[]]} bjab@1:hit77/crit9 jab@2:hit87/crit9 cross@2:hit77/crit14
+NEXT silk R2.7 lateExecuted=0 range=2 withoutLate=2 edge=3.40/3.40 lead=silk
+PLAN silk R2.8 {"step":"none","combo":["jab","bjab"],"mv":[[],["back"],["in"]]} jab@2:hit87/crit9 bjab@3:hit87/crit19
+NEXT silk R2.8 lateExecuted=2 range=2 withoutLate=2 edge=3.40/3.40 lead=silk
+PLAN silk R2.9 {"step":"in","combo":["check","hook"],"mv":[["in"],[],[]]} check@1:hit73/crit19 hook@1:hit73/crit19
+PLAN silk R3.1 {"step":"back","combo":["bjab","jab","cross"],"mv":[["back"],[],[],[]]} bjab@3:hit87/crit19 jab@3:hit87/crit19 cross@3:hit77/crit24
+PLAN silk R3.2 {"step":"in","combo":["bjab","cross","stiff"],"mv":[["in"],[],[],[]]} bjab@2:hit87/crit9 cross@2:hit77/crit14 stiff@2:hit83/crit9
+PLAN silk R3.5 {"step":"back","combo":["bjab","stiff","jab"],"mv":[["back"],[],[],[]]} bjab@2:hit87/crit9 stiff@2:hit83/crit9 jab@2:hit87/crit9
+PLAN silk R3.7 {"step":"in","combo":["stiff","check","cross"],"mv":[["in"],[],[],[]]} stiff@1:hit73/crit9 check@1:hit73/crit19 cross@1:hit67/crit14
+PLAN silk R1.0 {"step":"none","combo":["cross","stiff","jab"],"mv":[[],[],["in"],[]]} cross@3:hit77/crit24 stiff@3:hit83/crit19 jab@2:hit87/crit9
+NEXT silk R1.0 lateExecuted=1 range=2 withoutLate=3 edge=3.40/10.67 lead=silk
+PLAN silk R1.1 {"step":"in","combo":["check","bjab","hook"],"mv":[["in"],[],[],[]]} check@1:hit73/crit19 bjab@1:hit77/crit9 hook@1:hit73/crit19
+PLAN silk R1.3 {"step":"none","combo":["cross","check","hook"],"mv":[[],["in"],[],[]]} cross@2:hit77/crit14 check@1:hit73/crit19 hook@1:hit73/crit19
+NEXT silk R1.3 lateExecuted=0 range=2 withoutLate=2 edge=3.40/3.40 lead=ghost
+PLAN silk R1.5 {"step":"none","combo":["bjab","stiff","cross"],"mv":[[],[],[],[]]} bjab@1:hit77/crit9 stiff@1:hit73/crit9 cross@1:hit67/crit14
+PLAN silk R1.6 {"step":"none","combo":["bjab","jab","cross"],"mv":[[],[],[],[]]} bjab@2:hit87/crit9 jab@2:hit87/crit9 cross@2:hit77/crit14
+PLAN silk R1.8 {"step":"none","combo":["hook","cross","check"],"mv":[[],[],[],["back"]]} hook@1:hit73/crit19 cross@1:hit67/crit14 check@1:hit73/crit19
+NEXT silk R1.8 lateExecuted=1 range=2 withoutLate=1 edge=3.40/-0.19 lead=ghost
+PLAN silk R2.1 {"step":"in","combo":["hook","check"],"mv":[["in"],[],[]]} hook@1:hit73/crit19 check@1:hit73/crit19
+PLAN silk R2.3 {"step":"none","combo":["hook","bjab","check"],"mv":[[],[],[],[]]} hook@1:hit73/crit19 bjab@1:hit77/crit9 check@1:hit73/crit19
+PLAN silk R2.5 {"step":"none","combo":["check","bjab","hook"],"mv":[[],[],[],[]],"guard":1} check@1:hit73/crit19 bjab@1:hit77/crit9 hook@1:hit73/crit19
+PLAN silk R2.7 {"step":"none","combo":["bjab","check"],"mv":[[],[],["back"]]} bjab@2:hit87/crit9 check@2:hit73/crit19
+NEXT silk R2.7 lateExecuted=0 range=2 withoutLate=2 edge=2.80/2.80 lead=ghost
+PLAN silk R2.9 {"step":"back","combo":["bjab","stiff","jab"],"mv":[["back"],[],[],[]]} bjab@3:hit87/crit19 stiff@3:hit83/crit19 jab@3:hit87/crit19
+PLAN silk R3.0 {"step":"none","combo":["bjab","cross","jab"],"mv":[[],[],[],[]]} bjab@3:hit87/crit19 cross@3:hit77/crit24 jab@3:hit87/crit19
+PLAN silk R3.1 {"step":"in","combo":["bjab","check","stiff"],"mv":[["in"],[],[],[]]} bjab@2:hit87/crit9 check@2:hit73/crit19 stiff@2:hit83/crit9
+PLAN silk R3.3 {"step":"none","combo":["hook","bjab","stiff"],"mv":[[],[],[],[]]} hook@1:hit73/crit29 bjab@1:hit77/crit9 stiff@1:hit73/crit19
+PLAN silk R3.7 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@2:hit72/crit9
+PLAN silk R3.9 {"step":"none","combo":[],"mv":[[]]} 
+PLAN silk R1.0 {"step":"none","combo":["bjab","cross"],"mv":[[],[],[]]} bjab@3:hit87/crit19 cross@3:hit77/crit24
+PLAN silk R1.2 {"step":"none","combo":["cross","stiff","check"],"mv":[[],[],[],[]]} cross@2:hit77/crit14 stiff@2:hit83/crit9 check@2:hit73/crit19
+PLAN silk R1.4 {"step":"none","combo":["bjab","cross","check"],"mv":[[],[],[],[]]} bjab@2:hit87/crit9 cross@2:hit77/crit14 check@2:hit73/crit19
+PLAN silk R1.6 {"step":"none","combo":["check","cross","hook"],"mv":[[],["in"],[],[]]} check@2:hit73/crit19 cross@1:hit67/crit14 hook@1:hit73/crit19
+NEXT silk R1.6 lateExecuted=0 range=2 withoutLate=2 edge=3.40/3.40 lead=silk
+PLAN silk R1.7 {"step":"none","combo":["bjab","stiff","cross"],"mv":[[],[],[],[]]} bjab@2:hit87/crit9 stiff@2:hit83/crit9 cross@2:hit77/crit14
+PLAN silk R2.0 {"step":"none","combo":["cross","bjab"],"mv":[[],[],[]]} cross@3:hit77/crit24 bjab@3:hit87/crit19
+PLAN silk R2.3 {"step":"none","combo":["hook","jab","bjab"],"mv":[[],[],[],[]]} hook@1:hit73/crit19 jab@1:hit77/crit9 bjab@1:hit77/crit9
+PLAN silk R2.4 {"step":"none","combo":["bjab","hook","check"],"mv":[[],[],[],[]],"guard":1} bjab@1:hit77/crit9 hook@1:hit73/crit19 check@1:hit73/crit19
+PLAN silk R2.6 {"step":"none","combo":["bjab","cross","check"],"mv":[[],[],[],["back"]]} bjab@2:hit87/crit9 cross@2:hit77/crit14 check@2:hit73/crit19
+NEXT silk R2.6 lateExecuted=0 range=2 withoutLate=2 edge=3.40/3.40 lead=ghost
+PLAN silk R3.0 {"step":"in","combo":["bjab","cross"],"mv":[["in"],["back"],[]]} bjab@2:hit87/crit9 cross@3:hit77/crit24
+NEXT silk R3.0 lateExecuted=0 range=2 withoutLate=2 edge=3.40/3.40 lead=ghost
+PLAN silk R3.2 {"step":"back","combo":["bjab","cross","jab"],"mv":[["back"],[],[],[]]} bjab@3:hit87/crit19 cross@3:hit77/crit24 jab@3:hit87/crit19
+PLAN silk R3.3 {"step":"in","combo":["check","bjab","cross"],"mv":[["in"],[],[],[]]} check@2:hit73/crit19 bjab@2:hit87/crit9 cross@2:hit77/crit14
+PLAN silk R3.7 {"step":"back","combo":["bjab","cross","jab"],"mv":[["back"],[],[],[]]} bjab@3:hit87/crit19 cross@3:hit77/crit24 jab@3:hit87/crit19
+PLAN silk R3.8 {"step":"none","combo":["bjab","cross","stiff"],"mv":[[],[],[],[]]} bjab@3:hit87/crit19 cross@3:hit77/crit24 stiff@3:hit83/crit19
+PLAN silk R3.9 {"step":"in","combo":["bjab","cross","jab"],"mv":[["in"],[],[],[]]} bjab@3:hit87/crit19 cross@3:hit77/crit24 jab@3:hit87/crit19
+PLAN silk R1.0 {"step":"none","combo":["cross","jab","bjab"],"mv":[[],[],[],[]]} cross@3:hit77/crit24 jab@3:hit87/crit19 bjab@3:hit87/crit19
+PLAN silk R1.1 {"step":"none","combo":["bjab","cross","jab"],"mv":[[],[],[],[]]} bjab@3:hit87/crit19 cross@3:hit77/crit24 jab@3:hit87/crit19
+PLAN silk R1.2 {"step":"in","combo":["jab","check"],"mv":[["in"],[],["back"]]} jab@2:hit87/crit9 check@2:hit73/crit19
+NEXT silk R1.2 lateExecuted=0 range=2 withoutLate=2 edge=3.40/3.40 lead=ghost
+PLAN silk R1.5 {"step":"none","combo":["hook","cross","check"],"mv":[[],[],[],[]]} hook@1:hit73/crit19 cross@1:hit67/crit14 check@1:hit73/crit19
+PLAN silk R1.7 {"step":"in","combo":["bjab","hook","check"],"mv":[["in"],[],[],[]]} bjab@1:hit77/crit9 hook@1:hit73/crit19 check@1:hit73/crit19
+PLAN silk R2.0 {"step":"in","combo":["hook","jab"],"mv":[["in","in"],[],[]]} hook@1:hit73/crit19 jab@1:hit77/crit9
+PLAN silk R2.3 {"step":"none","combo":["cross","bjab","stiff"],"mv":[[],[],[],[]]} cross@2:hit77/crit14 bjab@2:hit87/crit9 stiff@2:hit83/crit9
+PLAN silk R2.5 {"step":"none","combo":["bjab","cross","check"],"mv":[[],[],[],[]]} bjab@2:hit87/crit9 cross@2:hit77/crit14 check@2:hit73/crit19
+PLAN silk R1.0 {"step":"none","combo":["cross","jab","check"],"mv":[[],[],["in"],[]]} cross@3:hit77/crit24 jab@3:hit87/crit19 check@2:hit73/crit19
+NEXT silk R1.0 lateExecuted=1 range=2 withoutLate=3 edge=3.40/10.67 lead=ghost
+PLAN silk R1.2 {"step":"none","combo":["bjab","cross","check"],"mv":[[],[],[],[]],"guard":1} bjab@2:hit87/crit9 cross@2:hit77/crit14 check@2:hit73/crit19
+PLAN silk R1.3 {"step":"none","combo":["bjab","cross","hook"],"mv":[[],[],["in"],[]]} bjab@2:hit87/crit9 cross@2:hit77/crit14 hook@1:hit73/crit19
+NEXT silk R1.3 lateExecuted=0 range=2 withoutLate=2 edge=3.40/3.40 lead=ghost
+PLAN silk R1.6 {"step":"back","combo":["check","cross","bjab"],"mv":[["back"],[],[],[]]} check@2:hit73/crit19 cross@2:hit77/crit14 bjab@2:hit87/crit9
+PLAN silk R1.8 {"step":"none","combo":["jab","check"],"mv":[[],[],[]],"guard":1} jab@2:hit87/crit9 check@2:hit73/crit19
+PLAN silk R1.9 {"step":"none","combo":["check","bjab","jab"],"mv":[[],[],[],[]]} check@2:hit73/crit19 bjab@2:hit87/crit9 jab@2:hit87/crit9
+PLAN silk R2.0 {"step":"in","combo":["check","stiff","bjab"],"mv":[["in"],[],[],[]]} check@2:hit73/crit19 stiff@2:hit83/crit9 bjab@2:hit87/crit9
+PLAN silk R2.1 {"step":"back","combo":["bjab","cross","jab"],"mv":[["back"],[],[],[]]} bjab@3:hit87/crit19 cross@3:hit77/crit24 jab@3:hit87/crit19
+PLAN silk R2.2 {"step":"none","combo":["bjab","check","jab"],"mv":[[],["in"],[],[]]} bjab@3:hit87/crit19 check@2:hit73/crit19 jab@2:hit87/crit9
+NEXT silk R2.2 lateExecuted=1 range=2 withoutLate=3 edge=1.30/9.02 lead=silk
+PLAN silk R2.3 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@2:hit72/crit9
+PLAN silk R2.4 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@2:hit72/crit9
+PLAN silk R2.5 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@2:hit72/crit9
+PLAN silk R3.1 {"step":"none","combo":["bjab","cross","check"],"mv":[[],[],[],["back"]]} bjab@2:hit87/crit9 cross@2:hit77/crit14 check@2:hit73/crit19
+NEXT silk R3.1 lateExecuted=0 range=2 withoutLate=2 edge=2.80/2.80 lead=ghost
+PLAN silk R3.5 {"step":"back","combo":["cross","jab","check"],"mv":[["back"],[],[],[]]} cross@2:hit77/crit14 jab@2:hit87/crit9 check@2:hit73/crit19
+PLAN silk R3.7 {"step":"none","combo":["bjab","check"],"mv":[[],[],[]]} bjab@2:hit72/crit9 check@2:hit58/crit29
+PLAN silk R3.8 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@2:hit72/crit9
+PLAN silk R1.0 {"step":"in","combo":["stiff","bjab","cross"],"mv":[["in"],[],[],[]]} stiff@2:hit83/crit9 bjab@2:hit87/crit9 cross@2:hit77/crit14
+PLAN silk R1.1 {"step":"none","combo":["bjab","cross","check"],"mv":[[],[],[],[]]} bjab@2:hit87/crit9 cross@2:hit77/crit14 check@2:hit73/crit19
+PLAN silk R1.3 {"step":"none","combo":["cross","stiff","bjab"],"mv":[[],["back"],[],[]]} cross@2:hit77/crit14 stiff@3:hit83/crit19 bjab@3:hit87/crit19
+NEXT silk R1.3 lateExecuted=1 range=3 withoutLate=2 edge=10.67/3.40 lead=silk
+PLAN silk R1.4 {"step":"none","combo":["bjab","jab","check"],"mv":[[],[],["in"],[]]} bjab@3:hit87/crit19 jab@3:hit87/crit19 check@2:hit73/crit19
+NEXT silk R1.4 lateExecuted=1 range=2 withoutLate=3 edge=3.40/10.67 lead=silk
+PLAN silk R1.5 {"step":"none","combo":["cross","bjab","check"],"mv":[[],[],[],[]]} cross@2:hit77/crit14 bjab@2:hit87/crit9 check@2:hit73/crit19
+PLAN silk R1.6 {"step":"none","combo":["bjab","jab","check"],"mv":[[],[],[],["back"]]} bjab@2:hit87/crit9 jab@2:hit87/crit9 check@2:hit73/crit19
+NEXT silk R1.6 lateExecuted=1 range=3 withoutLate=2 edge=10.67/3.40 lead=silk
+PLAN silk R1.7 {"step":"none","combo":["stiff","check"],"mv":[[],["in"],[]]} stiff@3:hit83/crit19 check@2:hit73/crit19
+NEXT silk R1.7 lateExecuted=1 range=2 withoutLate=3 edge=1.30/9.02 lead=ghost
+PLAN silk R1.9 {"step":"none","combo":["jab","stiff"],"mv":[[],[],[]]} jab@3:hit72/crit19 stiff@3:hit68/crit19
+PLAN silk R2.1 {"step":"in","combo":["cross","check","hook"],"mv":[["in"],[],[],[]]} cross@1:hit67/crit14 check@1:hit73/crit19 hook@1:hit73/crit19
+PLAN silk R2.2 {"step":"back","combo":["jab","bjab","stiff"],"mv":[["back"],[],[],[]]} jab@2:hit87/crit9 bjab@2:hit87/crit9 stiff@2:hit83/crit9
+PLAN silk R2.4 {"step":"none","combo":["stiff"],"mv":[[],[]]} stiff@2:hit68/crit9
+PLAN silk R2.9 {"step":"none","combo":[],"mv":[[]]} 
+PLAN silk R3.1 {"step":"none","combo":["bjab","check","cross"],"mv":[[],[],[],[]]} bjab@2:hit87/crit9 check@2:hit73/crit19 cross@2:hit77/crit14
+PLAN silk R3.3 {"step":"none","combo":["bjab","check","hook"],"mv":[[],["in"],[],[]]} bjab@2:hit87/crit9 check@1:hit73/crit19 hook@1:hit73/crit19
+NEXT silk R3.3 lateExecuted=0 range=2 withoutLate=2 edge=3.40/3.40 lead=silk
+PLAN silk R3.4 {"step":"none","combo":["jab","hook","check"],"mv":[[],["in"],[],[]]} jab@2:hit87/crit9 hook@1:hit73/crit19 check@1:hit73/crit19
+NEXT silk R3.4 lateExecuted=0 range=2 withoutLate=2 edge=3.40/3.40 lead=ghost
+PLAN silk R3.8 {"step":"in","combo":["hook","check","cross"],"mv":[["in"],[],[],[]]} hook@1:hit73/crit19 check@1:hit73/crit19 cross@1:hit67/crit14
+PLAN silk R1.0 {"step":"in","combo":["check","stiff","cross"],"mv":[["in"],[],[],[]]} check@2:hit73/crit19 stiff@2:hit83/crit9 cross@2:hit77/crit14
+PLAN silk R1.2 {"step":"in","combo":["cross","hook","jab"],"mv":[["in"],[],[],[]]} cross@1:hit67/crit14 hook@1:hit73/crit19 jab@1:hit77/crit9
+PLAN silk R1.3 {"step":"none","combo":["cross","hook"],"mv":[[],[],[]]} cross@1:hit67/crit14 hook@1:hit73/crit19
+PLAN silk R1.5 {"step":"none","combo":["hook","check","cross"],"mv":[[],[],[],[]]} hook@1:hit73/crit19 check@1:hit73/crit19 cross@1:hit67/crit14
+PLAN silk R1.6 {"step":"none","combo":["jab","check","hook"],"mv":[[],[],[],[]]} jab@1:hit77/crit9 check@1:hit73/crit19 hook@1:hit73/crit19
+PLAN silk R1.8 {"step":"none","combo":["hook","check","cross"],"mv":[[],[],[],[]]} hook@1:hit73/crit19 check@1:hit73/crit19 cross@1:hit67/crit14
+PLAN silk R2.1 {"step":"none","combo":["bjab","cross"],"mv":[[],[],["back"]],"guard":1} bjab@2:hit87/crit9 cross@2:hit77/crit14
+NEXT silk R2.1 lateExecuted=0 range=2 withoutLate=2 edge=3.40/3.40 lead=ghost
+PLAN silk R2.4 {"step":"back","combo":["stiff","cross","bjab"],"mv":[["back"],[],[],[]]} stiff@2:hit83/crit19 cross@2:hit77/crit24 bjab@2:hit87/crit9
+PLAN silk R2.6 {"step":"none","combo":["bjab","hook","cross"],"mv":[[],[],[],[]]} bjab@1:hit77/crit9 hook@1:hit73/crit29 cross@1:hit67/crit24
+PLAN silk R2.8 {"step":"none","combo":["stiff","jab"],"mv":[[],[],[]]} stiff@1:hit58/crit9 jab@1:hit62/crit9
+PLAN silk R3.0 {"step":"in","combo":["hook","check"],"mv":[["in","in"],[],[]]} hook@1:hit73/crit29 check@1:hit73/crit29
+PLAN silk R3.2 {"step":"none","combo":["hook","check","jab"],"mv":[[],[],["back"],[]]} hook@1:hit73/crit29 check@1:hit73/crit29 jab@2:hit87/crit19
+NEXT silk R3.2 lateExecuted=0 range=1 withoutLate=1 edge=1.21/1.21 lead=ghost
+PLAN silk R3.4 {"step":"none","combo":["hook","check","cross"],"mv":[[],[],[],[]]} hook@1:hit73/crit29 check@1:hit73/crit29 cross@1:hit67/crit24
+PLAN silk R3.6 {"step":"none","combo":["stiff"],"mv":[[],[]]} stiff@1:hit58/crit19
+PLAN iron R1.2 {"step":"none","combo":["hook","cross","upper"],"mv":[[],[],[],[]]} hook@1:hit64/crit13 cross@1:hit58/crit8 upper@1:hit60/crit18
+PLAN iron R1.5 {"step":"none","combo":["upper","bjab","over"],"mv":[[],[],[],[]],"guard":1} upper@1:hit60/crit18 bjab@1:hit68/crit3 over@1:hit56/crit18
+PLAN iron R1.7 {"step":"in","combo":["cross","bjab","upper"],"mv":[["in"],[],[],[]]} cross@1:hit58/crit8 bjab@1:hit68/crit3 upper@1:hit60/crit18
+PLAN iron R1.9 {"step":"none","combo":["jab","bhook","over"],"mv":[[],[],[],[]]} jab@1:hit68/crit3 bhook@1:hit66/crit13 over@1:hit56/crit18
+PLAN iron R2.3 {"step":"none","combo":["bjab","over","cross"],"mv":[[],[],[],[]]} bjab@1:hit68/crit3 over@1:hit56/crit18 cross@1:hit58/crit8
+PLAN iron R2.5 {"step":"none","combo":["over","bjab","jab"],"mv":[[],[],[],[]],"guard":1} over@1:hit56/crit18 bjab@1:hit68/crit3 jab@1:hit68/crit3
+PLAN iron R2.7 {"step":"back","combo":["over","bjab","jab"],"mv":[["back"],[],[],[]]} over@2:hit56/crit18 bjab@2:hit78/crit13 jab@2:hit78/crit13
+PLAN iron R2.9 {"step":"none","combo":["upper","over","cross"],"mv":[[],[],[],[]]} upper@1:hit60/crit18 over@1:hit56/crit18 cross@1:hit58/crit8
+PLAN iron R3.1 {"step":"in","combo":["bjab","upper","over"],"mv":[["in"],[],[],[]]} bjab@1:hit68/crit3 upper@1:hit60/crit18 over@1:hit56/crit18
+PLAN iron R3.5 {"step":"none","combo":["bjab","bhook","upper"],"mv":[[],[],[],[]],"guard":1} bjab@1:hit68/crit3 bhook@1:hit66/crit13 upper@1:hit60/crit18
+PLAN iron R1.2 {"step":"in","combo":["over","upper"],"mv":[["in"],[],["back"]]} over@1:hit56/crit18 upper@1:hit60/crit18
+NEXT iron R1.2 lateExecuted=1 range=2 withoutLate=1 edge=8.70/8.84 lead=iron
+PLAN iron R1.3 {"step":"in","combo":["bhook","upper","hook"],"mv":[["in"],[],[],[]]} bhook@1:hit66/crit13 upper@1:hit60/crit18 hook@1:hit64/crit13
+PLAN iron R1.5 {"step":"none","combo":["hook","over"],"mv":[[],[],[]]} hook@1:hit64/crit13 over@1:hit56/crit18
+PLAN iron R2.0 {"step":"in","combo":["bjab","cross","over"],"mv":[["in"],[],[],[]]} bjab@2:hit78/crit13 cross@2:hit68/crit18 over@2:hit56/crit18
+PLAN iron R2.2 {"step":"none","combo":["jab","bhook","over"],"mv":[[],[],[],[]]} jab@1:hit68/crit3 bhook@1:hit66/crit13 over@1:hit56/crit18
+PLAN iron R2.5 {"step":"none","combo":["over"],"mv":[[],[]],"guard":1} over@2:hit56/crit18
+PLAN iron R2.7 {"step":"none","combo":[],"mv":[[]]} 
+PLAN iron R3.0 {"step":"in","combo":["bjab","jab"],"mv":[["in"],[],[]]} bjab@2:hit78/crit13 jab@2:hit78/crit13
+PLAN iron R1.4 {"step":"none","combo":["bjab","cross"],"mv":[[],[],["back"]],"guard":1} bjab@1:hit68/crit3 cross@1:hit58/crit8
+NEXT iron R1.4 lateExecuted=0 range=2 withoutLate=2 edge=8.70/8.70 lead=ghost
+PLAN iron R1.6 {"step":"back","combo":["jab","bjab","over"],"mv":[["back"],[],[],[]]} jab@2:hit78/crit13 bjab@2:hit78/crit13 over@2:hit56/crit18
+PLAN iron R1.7 {"step":"circle","combo":["over","bjab"],"mv":[["circle"],[],["back"]]} over@2:hit56/crit18 bjab@2:hit78/crit13
+NEXT iron R1.7 lateExecuted=0 range=2 withoutLate=2 edge=12.50/12.50 lead=ghost
+PLAN iron R2.1 {"step":"in","combo":["bjab","bhook","over"],"mv":[["in"],[],[],[]]} bjab@1:hit68/crit3 bhook@1:hit66/crit13 over@1:hit56/crit18
+PLAN iron R2.5 {"step":"none","combo":["upper","over","cross"],"mv":[[],[],[],[]]} upper@1:hit60/crit28 over@1:hit56/crit28 cross@1:hit58/crit18
+PLAN iron R2.6 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@1:hit53/crit3
+PLAN iron R2.8 {"step":"none","combo":["over"],"mv":[[],[]]} over@1:hit41/crit28
+PLAN iron R1.1 {"step":"none","combo":["bjab","upper","hook"],"mv":[[],["in"],[],[]]} bjab@2:hit78/crit13 upper@1:hit60/crit18 hook@1:hit64/crit13
+NEXT iron R1.1 lateExecuted=1 range=1 withoutLate=2 edge=8.84/8.70 lead=iron
+PLAN iron R1.2 {"step":"none","combo":["bjab","hook","over"],"mv":[[],[],["back"],[]]} bjab@1:hit68/crit3 hook@1:hit64/crit13 over@2:hit56/crit18
+NEXT iron R1.2 lateExecuted=0 range=1 withoutLate=1 edge=8.84/8.84 lead=ghost
+PLAN iron R1.4 {"step":"none","combo":["bhook","over","hook"],"mv":[[],[],[],["back"]]} bhook@1:hit66/crit13 over@1:hit56/crit18 hook@1:hit64/crit13
+NEXT iron R1.4 lateExecuted=0 range=1 withoutLate=1 edge=3.89/3.89 lead=iron
+PLAN iron R1.5 {"step":"none","combo":["jab"],"mv":[[],[]]} jab@1:hit53/crit3
+PLAN iron R1.8 {"step":"none","combo":[],"mv":[[]]} 
+PLAN iron R2.0 {"step":"in","combo":["upper"],"mv":[["in","in"],[]]} upper@1:hit60/crit18
+PLAN iron R2.4 {"step":"none","combo":["over","hook"],"mv":[[],[],[]]} over@1:hit56/crit18 hook@1:hit64/crit13
+PLAN iron R2.7 {"step":"none","combo":["jab"],"mv":[[],[]]} jab@1:hit53/crit3
+PLAN iron R2.9 {"step":"none","combo":[],"mv":[[]]} 
+PLAN iron R3.2 {"step":"none","combo":["bhook","over"],"mv":[[],[],[]]} bhook@1:hit66/crit13 over@1:hit56/crit18
+PLAN iron R3.4 {"step":"none","combo":["bjab","bhook","upper"],"mv":[[],[],[],[]]} bjab@1:hit68/crit3 bhook@1:hit66/crit13 upper@1:hit60/crit28
+PLAN iron R3.8 {"step":"in","combo":["bjab","upper","cross"],"mv":[["in"],[],[],[]]} bjab@1:hit68/crit3 upper@1:hit60/crit18 cross@1:hit58/crit8
+PLAN iron R3.9 {"step":"none","combo":[],"mv":[[]]} 
+PLAN iron R1.1 {"step":"none","combo":["over","cross"],"mv":[[],[],[]]} over@2:hit56/crit18 cross@2:hit68/crit18
+PLAN iron R1.2 {"step":"none","combo":["over","jab","cross"],"mv":[[],[],[],[]],"guard":1} over@2:hit56/crit18 jab@2:hit78/crit13 cross@2:hit68/crit18
+PLAN iron R1.3 {"step":"in","combo":["upper","jab"],"mv":[["in"],[],[]],"guard":1} upper@1:hit60/crit18 jab@1:hit68/crit3
+PLAN iron R1.8 {"step":"none","combo":["bhook","over"],"mv":[[],[],[]]} bhook@1:hit66/crit13 over@1:hit56/crit28
+PLAN iron R2.1 {"step":"in","combo":["bjab","upper","over"],"mv":[["in"],[],[],[]]} bjab@1:hit68/crit3 upper@1:hit60/crit28 over@1:hit56/crit28
+PLAN iron R2.2 {"step":"none","combo":["over","hook","bjab"],"mv":[[],[],[],[]]} over@1:hit56/crit28 hook@1:hit64/crit23 bjab@1:hit68/crit3
+PLAN iron R2.5 {"step":"back","combo":["over","jab"],"mv":[["back"],[],["in"]]} over@2:hit56/crit28 jab@2:hit78/crit23
+NEXT iron R2.5 lateExecuted=0 range=2 withoutLate=2 edge=7.55/7.55 lead=ghost
+PLAN iron R2.8 {"step":"none","combo":["bjab"],"mv":[[],[]]} bjab@1:hit53/crit3
+PLAN iron R3.0 {"step":"in","combo":["bjab","over","cross"],"mv":[["in"],[],[],[]]} bjab@2:hit78/crit13 over@2:hit56/crit28 cross@2:hit68/crit28
+HABIT plainOnly: wins 53% of 40; silk 50% (v iron 43%, v ghost 57%); iron 50% (v silk 57%, v ghost 43%); ghost 58% (v silk 71%, v iron 40%); ending early 30%
+METRICS plainOnly: punches/bout=60.30 steps/lead=0.446 leadChanges/bout=17.18 ms/lead=9.66 maxMs=74.87 seconds/bout=0.305
+LATE plainOnly: {"iron":{"leads":118,"late":13,"next":13,"better":3},"ghost":{"leads":207,"late":27,"next":26,"better":5},"silk":{"leads":206,"late":43,"next":42,"better":7}}
+(12 s)
