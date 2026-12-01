@@ -37,7 +37,7 @@
   },
   "FIGHT4POS1": {
    "id": "FIGHT4POS1",
-   "status": "running",
+   "status": "landed",
    "seat": "arena",
    "agent": "Arena (cloud; chat 01a2317f in the built-in browser pane)",
    "started": "2026-12-01T14:06",
@@ -46,7 +46,19 @@
    "brief": "ops/research/TASK_FIGHT4POS1.md",
    "branch": "arena/83a179f9-fightcamp-lean-lite",
    "issue": "https://arena.ai/agent/01a2317f-c924-752a-b9b3-b49a83a179f9",
-   "note": "S590: lands on the lite mirror (ICOON-Studio/FightCamp-Lean-lite); it edits fight4_bots.mjs - apply by hand onto today's file"
+   "note": "S590: lands on the lite mirror (ICOON-Studio/FightCamp-Lean-lite); it edits fight4_bots.mjs - apply by hand onto today's file",
+   "reconciled": "2026-12-01 18:10 board_reconcile: PR #479 open - collect it"
+  },
+  "ANIMOANS1": {
+   "id": "ANIMOANS1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus console worker (terminal tab ANIMOANS1 worker)",
+   "started": "2026-12-01T23:16",
+   "eta": "3-4 h",
+   "title": "The bought boxing pack in the pictures: how to bake its takes onto our boxer, then slip, roll and block pictures shown against a punch",
+   "brief": "ops/research/TASK_ANIMOANS1.md",
+   "note": "S591: owner 'Yes, start it'. Result docs/ANIMOANS1_RESULT.md, sheets ops/previews/s591_animoans1/. The page is wired by the main session after looking."
   }
  },
  "codex_budget": {
