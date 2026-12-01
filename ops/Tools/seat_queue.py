@@ -198,6 +198,9 @@ def _gbot_poll(item: dict, dry: bool) -> str:
 
 
 def _dola_reachable() -> tuple[bool, str]:
+    hold = ROOT / "AgentComms" / "dola_live.flag"  # S586: a live match (proto/twohands/tools/dola_live_relay.py) holds her chat
+    if hold.is_file() and time.time() - hold.stat().st_mtime < 900:
+        return False, "a live match holds Dola's chat (dola_live.flag, fresh)"
     try:
         r = _py("Tools/cici/cici.py", "status", timeout=60)
     except subprocess.TimeoutExpired:

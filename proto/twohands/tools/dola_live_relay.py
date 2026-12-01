@@ -24,6 +24,7 @@ ap.add_argument('--log', default='E:/FightCamp/tmp/dolalive')
 A = ap.parse_args()
 os.makedirs(A.log, exist_ok=True)
 ENV = dict(os.environ, C3PORT=A.port, C3WHO='dola')
+HOLD = os.path.join(ROOT, 'ops', 'AgentComms', 'dola_live.flag')
 LOG = open(os.path.join(A.log, time.strftime('relay_%m%d_%H%M%S.log')), 'w', encoding='utf-8')
 
 
@@ -46,13 +47,20 @@ def ask(text, new):
         echo_n[0] += 1; return ECHO[(echo_n[0] - 1) % len(ECHO)]
     msg = os.path.join(A.log, 'msg.txt'); out = os.path.join(A.log, 'transcript.txt')
     open(msg, 'w', encoding='utf-8').write(text)
-    cmd = [sys.executable, 'ops/Tools/cici/cici.py', 'send', '--file', msg, '--wait', str(A.wait), '--out', out] + (['--new'] if new else [])
-    r = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', cwd=ROOT, timeout=A.wait + 120)
+    open(HOLD, 'w').write(time.strftime('%H:%M:%S'))   # the seat queue leaves her chat alone while this file is fresh (seat_queue.py _dola_reachable)
+    cmd = [sys.executable, 'ops/Tools/cici/cici.py', 'send', '--file', msg, '--wait', '20', '--out', out] + (['--new'] if new else [])
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', cwd=ROOT, timeout=240)
     if 'REFUSING' in r.stdout or 'FAIL' in r.stdout or 'no CDP' in r.stdout:
         say('CHAT PROBLEM:', r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr.strip()[-200:]); return ''
-    body = open(out, encoding='utf-8', errors='replace').read() if os.path.exists(out) else r.stdout
-    mark = re.findall(r'\[\[beat \d+\]\]', text)[-1]
-    return body.rsplit(mark, 1)[-1] if mark in body else r.stdout.split('--- tail ---')[-1]
+    # S586 (the first real beats): the send returns as soon as the chat moves, which can be before her answer is there -
+    # the chat is read again until a PLAN: line stands after this message's mark, or the wait is over
+    mark = re.findall(r'\[\[beat \w+\]\]', text)[-1]; t0 = time.time(); after = ''
+    while True:
+        body = open(out, encoding='utf-8', errors='replace').read() if os.path.exists(out) else ''
+        after = body.rsplit(mark, 1)[-1] if mark in body else ''
+        if re.search(r'PLAN\s*:', after, flags=re.I) or time.time() - t0 > A.wait or 'No plan needed' in text: return after
+        time.sleep(3)
+        subprocess.run([sys.executable, 'ops/Tools/cici/cici.py', 'read', '--out', out], capture_output=True, text=True, encoding='utf-8', errors='replace', cwd=ROOT, timeout=90)
 
 
 def plan_of(reply):
@@ -89,4 +97,5 @@ while done < A.bouts:
         p = plan_of(reply); res = cli('plan', p) if p else 'ERROR no plan'
         say(f'beat {n} again: {p} -> {res}')
         if res.startswith('ERROR') and 'already planned' not in res: say(f'beat {n}: covering up for her ->', cli('plan', 'high'))
+if os.path.exists(HOLD): os.remove(HOLD)
 say('relay done')
