@@ -51,6 +51,7 @@ export const TUNE = {
   /* FIGHT4CORNER (S590; OFF): corner 1 = between rounds each man's corner does ONE thing, on top of the rest: 'legs' (cornerSt more stamina), 'body' (his body gets cornerBody back; the guard pick of the first build was dead at any size - the guard bar is not what a man runs out of),
      'cut' (his head gets cornerHead back). A driver may ask a side (G.askCorner[k] = 1 -> phase 'corner' until setCorner) or fix a side's pick (G.cornerOf[k] = (G, k) => pick); otherwise cornerAuto picks. No dice are used. */
   corner: 1, cornerSt: 4, cornerBody: 5, cornerHead: 5,   /* corner 1 ON since S590 (full round with guardP 2 and seeing red: styles 54.8 / 47.2 / 48.0 and 50.5 / 47.2 / 52.2, fixed lines under 5%, ending early 27.8% and 30.5%) */
+  cd: 0, cdL: 0, cdM: 1, cdH: 2, cdStyle: 0, cdAns: 0,   /* COOLDOWN1 (S591, owner: 'replaced cards go to cooldown right ?', 'Yes, try it', 'the differnt styles of each boxer can be based simply oncooldowns if you design it right'; OFF). cd 1 = a punch that was thrown sits out the next cdL / cdM / cdH exchanges (light / medium / heavy). cdStyle 1 = each style has its own clock (CD_STYLE): the out-fighter's straight punches and the pressure fighter's hooks, uppercut and body punches come back one exchange sooner, the counter-puncher's counter costs him no cooldown. cdAns N = the same answer (Block high, Slip ...) cannot be picked for the next N exchanges. All cooldowns end with the round. */
   backCounter: 0, backCrit: 1,   /* FIGHT4ANS2 (S590; OFF): backCounter N = a punch that falls short after his Step back opens the counter window for him, with punches of weight N at most (1 = a light punch only, 2 = up to a cross or hook); backCrit 0 = that counter gets no counter crit (it only takes the lead). Step back's own payoff against a leader who chases */
   /* MOVEMENT IS A CARD (S589, owner: 'you have restricted movmeent, i need to be able to use a movement as a card'): moves 0 = one step before the punches (S587);
      moves N = up to N movement cards a lead, ANYWHERE among the punches (step in between two punches, step back out after the last), seqMax cards in all. Each costs 1 stamina.
@@ -119,8 +120,12 @@ export function odds(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c =
   return { hit, crit, dmg, critDmg, stop, how, wrong, reach: reaches(f, c, d), parts: { hit: hp, crit: cp } }; }
 
 // THE LEADER: one step or none, then up to 3 different punches that reach from there.
+/* COOLDOWN1: how many exchanges card id sits out after f threw it (how: 'counter' when it was his counter) */
+export const CD_STYLE = { out: (c) => (c.line === 'straight' ? -1 : 0), press: (c) => (c.line !== 'straight' || c.zone === 'body' ? -1 : 0), counter: (c, how) => (how === 'counter' ? -9 : 0) };
+export const cdFor = (f, id, how) => (TUNE.cd ? Math.max(0, [0, TUNE.cdL, TUNE.cdM, TUNE.cdH][CARDS[id].w] + (TUNE.cdStyle && CD_STYLE[f.style] ? CD_STYLE[f.style](CARDS[id], how) : 0)) : 0);
+export const cdLeft = (f, id) => (f.cd && f.cd[id]) || 0;
 export const stepsOf = (G, k = G.lead) => { const d = dist(G), s = ['none']; if (G.f[k].st >= 1) { if (d > 1) s.push('in'); if (!onRopes(G, k) && d < 4) s.push('back'); if (onRopes(G, k)) s.push('circle'); } return s; };
-export const punchesAt = (G, k, d) => G.f[k].list.filter((id) => reaches(G.f[k], CARDS[id], d));
+export const punchesAt = (G, k, d) => G.f[k].list.filter((id) => reaches(G.f[k], CARDS[id], d) && !cdLeft(G.f[k], id));
 const dOf = (st) => (st === 'in' ? -1 : st === 'back' ? 1 : 0);
 export const mvOf = (plan) => (plan.mv ? plan.mv.map((x) => [...x]) : [plan.step && plan.step !== 'none' ? [plan.step] : [], ...plan.combo.map(() => [])]);   /* the moves before each punch, and after the last */
 // the range a punch of the combination will be thrown from: where they stand now and the steps still to come before it
@@ -133,7 +138,7 @@ export function planLegal(G, plan) { const k = G.lead, f = G.f[k]; if (G.phase !
   for (let i = 0; i <= c.length; i++) { let last = '';
     for (const st of mv[i]) { if (st === 'in') { if (d <= 1 || last === 'back') return false; d--; room++; } else if (st === 'back') { if (room <= 0 || d >= 4 || last === 'in') return false; d++; room--; }
       else if (st === 'circle') { if (room > 0 || i > 0 || mv[0].length > 1) return false; room = RING - 1 - d; } else return false; last = st; }
-    if (i < c.length) { if (!f.list.includes(c[i]) || !reaches(f, CARDS[c[i]], d)) return false; cost += CARDS[c[i]].cost; } }
+    if (i < c.length) { if (!f.list.includes(c[i]) || cdLeft(f, c[i]) || !reaches(f, CARDS[c[i]], d)) return false; cost += CARDS[c[i]].cost; } }
   return cost <= f.st; }
 function move(G, k, step) { const s = k === 0 ? 1 : -1; if (step === 'in') G.x[k] += s; else if (step === 'back') G.x[k] -= s;
   else if (step === 'circle') { const d = dist(G); G.x = k === 0 ? [RING - 1 - d, RING - 1] : [0, d]; G.turned = (G.turned || 0) + 1; } }   /* he comes off the ropes and the other man has them behind him (the page mirrors the picture) */
@@ -153,10 +158,10 @@ export function answers(G) { const cur = G.cur, o = 1 - cur.k, f = G.f[o], d = d
   if (f.st >= 1) { if (!f.broken && f.gm > 0) A.push({ t: 'block', zone: 'head', cost: 1 }, { t: 'block', zone: 'body', cost: 1 }); A.push({ t: 'slip', cost: 1 }, { t: 'roll', cost: 1 }); if (!onRopes(G, o) && d < 4) A.push({ t: 'back', cost: 1 }); }
   for (const id of punchesAt(G, o, d)) if (CARDS[id].cost <= f.st) A.push({ t: 'trade', id, cost: CARDS[id].cost });
   if (d <= 2 && f.st >= TUNE.clinchCost) A.push({ t: 'clinch', cost: TUNE.clinchCost });
-  return A; }
+  return TUNE.cdAns && f.cdA ? A.filter((a) => a.t === 'none' || a.t === 'trade' || !f.cdA[ansKey(a)]) : A; }
 const same = (a, b) => a.t === b.t && (a.zone || '') === (b.zone || '') && (a.id || '') === (b.id || '');
 export function setAnswer(G, ans) { const cur = G.cur, o = 1 - cur.k, f = G.f[o], a = answers(G).find((x) => same(x, ans)); if (G.phase !== 'answer' || !a) throw new Error('illegal answer ' + JSON.stringify(ans));
-  f.st -= a.cost; cur.ans = { ...a }; if (!G.sim) { const h = G.hab[o]; h.ans[ansKey(a)] = (h.ans[ansKey(a)] || 0) + 1; h.n++; { const sk = seenKey(cur.combo[0]); h.see[sk] ||= {}; h.see[sk][ansKey(a)] = (h.see[sk][ansKey(a)] || 0) + 1; } stat(G, 'ans_' + a.t); }
+  f.st -= a.cost; cur.ans = { ...a }; cur.ans0 = ansKey(a); if (!G.sim) { const h = G.hab[o]; h.ans[ansKey(a)] = (h.ans[ansKey(a)] || 0) + 1; h.n++; { const sk = seenKey(cur.combo[0]); h.see[sk] ||= {}; h.see[sk][ansKey(a)] = (h.see[sk][ansKey(a)] || 0) + 1; } stat(G, 'ans_' + a.t); }
   if (a.t === 'back') { const p = backP(f), r = roll(G); if (r <= p) { move(G, o, 'back'); say(G, `${f.n} steps back (rolled ${r} under ${p}%) - ${RANGE_N[dist(G)]}`, { step: 'back', k: o, note: 1 }); } else { cur.ans = { t: 'none', failed: 'back' }; say(G, `${f.n} is caught stepping back (rolled ${r} over ${p}%)`, { note: 1 }); } }
   else say(G, `${f.n} answers: ${a.t === 'block' ? 'Block ' + (a.zone === 'head' ? 'high' : 'low') : a.t === 'trade' ? 'Trade, ' + CARDS[a.id].n : a.t === 'none' ? 'takes it' : a.t[0].toUpperCase() + a.t.slice(1)}`, { note: 1, k: o });
   G.phase = 'run'; return advance(G); }
@@ -183,7 +188,7 @@ function punch(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c = CARDS
     if (c.push && !onRopes(G, 1 - k) && dist(G) < 4) { move(G, 1 - k, 'back'); note += ` - pushed back to ${RANGE_N[dist(G)]}`; } }
   else if (c.w === 3 && k === cur.k) cur.heavyMiss = 1;
   if (res === 'slipped' && c.w === 3) cur.heavyMiss = 1;
-  say(G, `${f.n}'s ${c.n}: ${res === 'short' ? 'FALLS SHORT' : res.toUpperCase()}${note ? ' (' + note + ')' : ''}`, { p: 1, k, id, res, dmg: dealt }); cur.thrown.push({ k, id, res }); if (k === cur.k) cur.lastLead = res;
+  say(G, `${f.n}'s ${c.n}: ${res === 'short' ? 'FALLS SHORT' : res.toUpperCase()}${note ? ' (' + note + ')' : ''}`, { p: 1, k, id, res, dmg: dealt }); cur.thrown.push(ctx.counter ? { k, id, res, how: 'counter' } : { k, id, res }); if (k === cur.k) cur.lastLead = res;
   if (res === 'hit' || res === 'crit') { if (o.head <= 0 || o.body <= 0) { G.over = true; G.winner = k; G.how = o.head <= 0 ? 'knockout' : 'body shot'; cur.ended = 'ko'; say(G, `${f.n} wins by ${G.how}`, { end: 1 }); }
     else if (res === 'crit' && c.zone === 'head' && hurtHead(o) && (TUNE.kdLight || c.w > 1)) { const hold = TUNE.kdChin * o.a.chin, r = hold ? roll(G) : 101; if (r <= hold) { stat(G, 'chinHeld'); say(G, `${o.n} is rocked but his chin holds (rolled ${r} under ${hold}%)`, { note: 1 }); } else knockdown(G, k, hold ? ` (his chin ${hold}%: rolled ${r})` : ''); } }
   return res; }
@@ -242,6 +247,11 @@ function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.l
   if (TUNE.landBack && cur.landed[0] !== cur.landed[1] && !G.over) { const w = F[cur.landed[0] > cur.landed[1] ? 0 : 1]; w.st = Math.min(w.stMax, w.st + TUNE.landBack); }
   if (TUNE.walkThrough && F[o].style === 'press' && (TUNE.walkThrough > 1 ? cur.blocked >= cur.combo.length : cur.blocked) && cur.blocked && dist(G) > 1 && cur.ended !== 'clinch' && !G.over) { move(G, o, 'in'); say(G, `${F[o].n} walks through it - ${RANGE_N[dist(G)]}`, { step: 'in', k: o, note: 1 }); }
   if (G.over) { G.phase = 'over'; G.cur = null; return G; }
+  if (TUNE.cd || TUNE.cdAns) for (const i of [0, 1]) { const f = F[i], cd = {}, cdA = {};   /* COOLDOWN1: the clocks tick, then what was used this exchange starts its own (new objects: the look-ahead copies a fighter shallowly) */
+    for (const id in f.cd || {}) if (f.cd[id] > 1) cd[id] = f.cd[id] - 1; for (const a in f.cdA || {}) if (f.cdA[a] > 1) cdA[a] = f.cdA[a] - 1;
+    if (TUNE.cd) for (const t of cur.thrown) if (t.k === i) { const n = cdFor(f, t.id, t.how); if (n > 0) cd[t.id] = Math.max(cd[t.id] || 0, n); }
+    if (TUNE.cdAns && i === o && cur.ans0 && cur.ans0 !== 'none' && cur.ans0 !== 'trade') cdA[cur.ans0] = TUNE.cdAns;
+    f.cd = cd; f.cdA = cdA; }
   for (const f of F) { f.st = Math.max(0, Math.min(f.stMax, f.st + TUNE.stBack - (hurtBody(f) ? 1 : 0)));   /* floored (S588, found by Arena: stBack 0 + a hurt body took it to -1 and no plan was legal) */ if (f.broken) { f.broken--; if (!f.broken) f.gm = TUNE.breakBack; } else f.gm = Math.min(TUNE.gmax, f.gm + TUNE.regen); }
   G.lead = nl; F[0].leadStreak = nl === 0 ? F[0].leadStreak + 1 : 0; F[1].leadStreak = nl === 1 ? F[1].leadStreak + 1 : 0;   /* leadCrit (S589): the lead he holds carries into the next exchange */ if (nl !== was) stat(G, 'leadChange'); stat(G, 'exch'); say(G, `${F[nl].n} has the lead (${why})`, { lead: nl, why }); G.ex++; G.cur = null; G.phase = 'lead'; G.newEx = 1;
   if (G.ex >= TUNE.exch) { const r = G.roundDealt, q = G.kdR, w = q[0] !== q[1] ? (q[0] > q[1] ? 0 : 1) : r[0] === r[1] ? -1 : r[0] > r[1] ? 0 : 1, gap = w >= 0 ? Math.abs(q[0] - q[1]) + (TUNE.wide && Math.abs(r[0] - r[1]) >= TUNE.wide ? 1 : 0) : 0;
@@ -252,7 +262,7 @@ function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.l
       if (G.winner < 0 && TUNE.tie > 1 && G.pts[0] !== G.pts[1]) { G.winner = G.pts[0] > G.pts[1] ? 0 : 1; G.how = `the judges (level on rounds: more ${TUNE.judge > 1 ? 'points' : 'clean punches'} over the bout)`; }
       if (G.winner < 0 && TUNE.tie && F[0].dealt !== F[1].dealt) { G.winner = F[0].dealt > F[1].dealt ? 0 : 1; G.how = 'the judges (level on rounds: more damage done)'; }
       say(G, G.winner < 0 ? 'A draw' : `${F[G.winner].n} wins by ${G.how}`, { end: 1 }); return G; }
-    G.round++; G.x = [...START_X]; for (const f of F) { f.gm = TUNE.gmax; f.broken = 0; f.covered = 0; f.clR = 0; f.st = Math.min(f.stMax, f.st + TUNE.stRound + TUNE.stRoundC * f.a.cardio); }
+    G.round++; G.x = [...START_X]; for (const f of F) { if (f.cd || f.cdA) { f.cd = {}; f.cdA = {}; } f.gm = TUNE.gmax; f.broken = 0; f.covered = 0; f.clR = 0; f.st = Math.min(f.stMax, f.st + TUNE.stRound + TUNE.stRoundC * f.a.cardio); }
     if (TUNE.corner) { G.cornerDone = [null, null]; for (const k of [0, 1]) if (!(G.askCorner && G.askCorner[k])) doCorner(G, k, (G.cornerOf && G.cornerOf[k] ? G.cornerOf[k] : cornerAuto)(G, k)); if (G.cornerDone.includes(null)) G.phase = 'corner'; } }
   return G; }
 // THE CORNER (S590, switch corner): one thing between rounds. What each pick gives is on its card; the other man's pick is shown when the round starts.

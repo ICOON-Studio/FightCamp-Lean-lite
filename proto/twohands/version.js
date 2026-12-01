@@ -4,6 +4,12 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.591.4', date: '2026-12-01', items: [
+    'fight4.html: EVERY CARD SHOWS ITS TARGET (owner: "you need to show which part of the body each punch targets"). A small figure on every punch card - in your hand, in his shown card, in the two rows of the exchange and in the strip - with the part it goes for lit orange: head or body (legs are ready for kicks and knees). A Block shows the part it covers in green.',
+    'fight4.html: WHY A PUNCH GOT THROUGH, in plain words. An answer is rolled against EACH punch on its own: its card now says SLIPPED / BLOCKED / FAILED with "rolled 100, needed 54 or less", or NO COVER with the reason ("covers the body, not the head", "a slip beats straight punches only").',
+    'fight4.html: the range line on a punch reads "Close: -10% to hit" and "Long: +10% to crit" - where you stand changes the chances, never the damage. How a punch scores with the judges moved to its tooltip.',
+    'To try, not on yet: COOLDOWNS - a punch you threw sits out the next exchanges (light 0, medium 1, heavy 2), each style with its own clock. Open fight4.html?tune=cd:1,cdStyle:1',
+  ] },
   { v: '0.591.3', date: '2026-12-01', items: [
     'fight4.html: YOU SEE THE CARDS OF THE EXCHANGE (owner: "i want tobe able to opponents card, not just read what he did"). While the exchange plays, the place of your hand shows two rows of cards, a column a beat: HIS cards above, YOURS below. Each punch is its card (name, kind, cost) with the result stamped on it once it has played, and the card that met it sits in the other row (Block high 88%, Slip, the Trade punch, or no defence). His hidden cards in the row above turn over as he plays them. The cards stay until you press Continue (or Space / Enter).',
   ] },
