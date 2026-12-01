@@ -33,6 +33,8 @@ lines under 10%, ending early 25-40%.
 | cdG | cdC + cdStyle:2 | 54.0 / 45.8 / 50.5 | 58.2 / 45.8 / 46.0 | Silk v Iron 59.8 | 17.5 / 21.0 | OUT: early endings |
 | slipA | slipEnd:1 | 56.2 / 44.8 / 49.2 | 54.8 / 45.5 / 50.2 | Silk v Iron 59.5 (L1) | 34.2 / 37.2 | in band; Slip 31 -> 36% of answers, Step back 3 -> 1% |
 | slipB | slipEnd:1,cd:1 | 49.0 / 50.0 / 51.2 | 55.0 / 42.5 / 52.8 | Silk v Iron 61.8 (L2) | 25.2 / 25.5 | OUT on the two-step bot |
+| spdA | slipSpd:3 | 61.0 / 42.0 / 48.0 | 62.5 / 42.0 / 45.5 | Silk v Iron 64.0 | 29.8 / 30.2 | OUT: his ask "should the rolls based onspeed ?" - the faster man (the out-fighter, Speed 8 v 5) is harder to slip and slips better |
+| spdB | slipEnd:1,slipSpd:3 | 59.8 / 44.8 / 46.2 | 59.0 / 43.2 / 48.2 | Silk v Iron 63.8 | 38.2 / 35.0 | OUT |
 Fixed lines (one-step bot): under 10% in every row (highest: the same combination every time 7.8% under cdC).
 Two-step v one-step: 48-56.5% in every row (bar 70-85: unchanged, still OUT).
 
@@ -47,6 +49,10 @@ Two-step v one-step: 48-56.5% in every row (bar 70-85: unchanged, still OUT).
 - THE BOT DOES NOT PLAN A COOLDOWN (`value()` has no price for a card that will sit out): by the S590 method line
   these rows show the rule does not break balance, not that it adds thinking. A bot that prices a card's
   availability is the instrument still owed before `cd` is judged for depth.
+
+- `slipSpd 3` (S587: "nothing") is no longer nothing on today's rules: +6 to +12 points for the out-fighter on both
+  bots. Speed already buys hit %, the lead and the step back; a slip that reads Speed too needs the slower styles paid
+  elsewhere first (a smaller size, or Power / Chin given a job in the same roll).
 
 ## Not done
 - No row is ON. `cdF` + `slipEnd:1` together not measured. The habits tool (`fight4_habits.mjs`) not run on either.
