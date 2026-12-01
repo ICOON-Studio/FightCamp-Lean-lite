@@ -25582,6 +25582,30 @@
    "note": "Launched under the name KDPIC1 by mistake (that is the S564 / S566 task): the worker reads the working copy of TASK_KDPIC1.md and will write docs/KDPIC1_RESULT.md - at collection move it to docs/KDPIC2_RESULT.md and restore both old files from git.",
    "landed": "2026-11-30T15:07",
    "collected": "S586: docs/KDPIC2_RESULT.md, core3.html v0.586.1 (6644193f3 the pictures)"
+  },
+  {
+   "id": "FIGHT4PIC",
+   "status": "done",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, terminal tab c1; page work only, no render)",
+   "started": "2026-12-01T04:33",
+   "eta": "2-3 h",
+   "title": "New fight: the trade as ONE picture - both men punching at once, built from the one-man pictures we already have",
+   "brief": "ops/research/TASK_FIGHT4PIC.md",
+   "note": "S588 04:58: DONE in 23 min (commit 64a8b9e1b) - a trade plays as one picture; sheets opened by Claude, 14 bouts replayed at both sizes with 0 errors. Left: 5 runs have no one-man layers (jab / body jab landed at Close, blue body hook), those trades still play as two runs",
+   "archived": "2026-12-01 05:10 board_sync"
+  },
+  {
+   "id": "FIGHT4PIC2",
+   "status": "done",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, terminal tab; pictures cut from ones we have, no render)",
+   "started": "2026-12-01T05:04",
+   "eta": "1 h",
+   "title": "New fight: make EVERY trade one picture - cut the one-man pictures still missing (jab and body jab at Close, the body hook)",
+   "brief": "ops/research/TASK_FIGHT4PIC2.md",
+   "note": "S588 05:10: DONE in 6 min (commit 45a6d7012) - 4 runs cut (jab and body jab landed at Close), a Trade bout now plays 7 scenes of 7 (was 4 of 7), v0.588.3. Left: blue body hook landed has no masks (its render failed the picture gate, head 0.570 m v 0.60): needs a pose change + 3 renders",
+   "archived": "2026-12-01 05:40 board_sync"
   }
  ],
  "KNOWBUILD1": {
@@ -25658,5 +25682,18 @@
   "title": "Ring pictures the fight page lacks: Roll, Slip, Circle Out and the punch outcomes that play a stand-in",
   "brief": "ops/research/TASK_ROLLPIC1.md",
   "note": "S584: 30 runs shipped (14a2df482), wired into core2.html v0.584.3; body jab slipped and body hook rolled not shipped (read as hits)"
+ },
+ "FIGHT4THINK": {
+  "id": "FIGHT4THINK",
+  "status": "done",
+  "seat": "arena",
+  "agent": "Arena (cloud agent, no load on your PC)",
+  "started": "2026-12-01T04:30",
+  "eta": "2-3 h",
+  "title": "New fight: a bot that plans the next exchange too - does deeper thinking win 70-85% of bouts? (today 55%)",
+  "brief": "ops/research/TASK_FIGHT4THINK.md",
+  "branch": "arena/ba9b4d17-fightcamp-lean-lite",
+  "url": "https://arena.ai/agent/01a22f6e-c23d-7ea9-b55c-d5b3ba9b4d17",
+  "note": "S588 05:55: DONE (lite branch arena/ba9b4d17, 101 new files, nothing changed or deleted; collected by copying the new files). The bot that plays the next exchange too wins 45.5% v the one-step bot (43/48/48/43), 44% re-measured on the S588 rules: the bar (70-85) is OUT and no single switch reaches it. It found a real bug (stBack:0 lets stamina go under 0). Its \"regen:0\" line is mislabelled: regen is the GUARD coming back, not stamina."
  }
 }

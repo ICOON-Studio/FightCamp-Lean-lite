@@ -14,9 +14,11 @@ to reason from, unequal risks).
   are rolled punch by punch in view, at most ONE reaction window opens, then the lead is settled for the next exchange.
 - Ring: 9 tiles in a line, the men start 3 apart (Long) with three tiles behind each. Ranges: 1 Close, 2 Mid, 3 Long, 4 out of reach.
   A man on the last tile has the ropes behind him.
-- Ends: head or body bar at 0 (knockout / body shot), three knockdowns, or the judges: the judges COUNT CLEAN PUNCHES
-  (a crit counts two): the round goes 10-9 to the man with more, 10-8 with a knockdown more; level on rounds = more
-  damage over the bout. (Counting punches, not damage, is what gives the out-fighter his way to win: measured S587.)
+- Ends: head or body bar at 0 (knockout / body shot), three knockdowns, or the judges: the judges SCORE CLEAN PUNCHES BY
+  WEIGHT (S588: a light punch 1, a medium punch 2, a heavy punch 3, a crit one more): the round goes 10-9 to the man
+  with more points, 10-8 with a knockdown more; level on rounds = more damage over the bout. (S587 counted every clean
+  punch as 1: the out-fighter's way to win, but a man who only blocked beat the pressure fighter 80-95% on the cards.
+  Weight scoring keeps the out-fighter's way and is the flattest table measured: ops/research/FIGHT4BAL_S588.md.)
 
 ## 2. The boxer (every attribute is a number on a card)
 | attribute | what it changes |

@@ -1,0 +1,191 @@
+[
+ {
+  "pair": "jab_v_jab_long",
+  "ok": true,
+  "rec": {
+   "pair": "red_jab_landed + blue_jab_landed",
+   "d": 3,
+   "hit": {
+    "red": true,
+    "blue": true
+   },
+   "carryPx": {
+    "blue": 0,
+    "red": 0
+   },
+   "startPx": {
+    "blue": 0,
+    "red": 0,
+    "from": "blue_guard_bob_0.webp"
+   },
+   "steps": 14,
+   "endPx": {
+    "blue": -0.0,
+    "red": 0.1,
+    "to": "blue_guard_bob_0.webp"
+   }
+  }
+ },
+ {
+  "pair": "cross_v_jab_mid",
+  "ok": true,
+  "rec": {
+   "pair": "blue_cross_landed_r2 + red_jab_landed_r2",
+   "d": 2,
+   "hit": {
+    "blue": true,
+    "red": true
+   },
+   "carryPx": {
+    "blue": 0,
+    "red": 0
+   },
+   "startPx": {
+    "blue": 0,
+    "red": 0,
+    "from": "blue_guard_bob_r2_0.webp"
+   },
+   "steps": 14,
+   "endPx": {
+    "blue": -0.1,
+    "red": 0.3,
+    "to": "blue_guard_bob_r2_0.webp"
+   }
+  }
+ },
+ {
+  "pair": "hook_v_cross_close",
+  "ok": true,
+  "rec": {
+   "pair": "red_lead_hook_landed_r1 + blue_cross_landed_r1",
+   "d": 1,
+   "hit": {
+    "red": true,
+    "blue": true
+   },
+   "carryPx": {
+    "blue": 0,
+    "red": 0
+   },
+   "startPx": {
+    "blue": 0,
+    "red": 0,
+    "from": "blue_guard_bob_r1_0.webp"
+   },
+   "steps": 14,
+   "endPx": {
+    "blue": 0.4,
+    "red": 0.2,
+    "to": "blue_guard_bob_r1_0.webp"
+   }
+  }
+ },
+ {
+  "pair": "bodyjab_v_cross_mid",
+  "ok": true,
+  "rec": {
+   "pair": "blue_body_jab_landed_r2 + red_cross_landed_r2",
+   "d": 2,
+   "hit": {
+    "blue": true,
+    "red": true
+   },
+   "carryPx": {
+    "blue": 0,
+    "red": 0
+   },
+   "startPx": {
+    "blue": 0,
+    "red": 0,
+    "from": "blue_guard_bob_r2_0.webp"
+   },
+   "steps": 13,
+   "endPx": {
+    "blue": -0.1,
+    "red": 1,
+    "to": "blue_guard_bob_r2_0.webp"
+   }
+  }
+ },
+ {
+  "pair": "overhand_v_jab_mid",
+  "ok": true,
+  "rec": {
+   "pair": "red_overhand_landed_r2 + blue_jab_landed_r2",
+   "d": 2,
+   "hit": {
+    "red": true,
+    "blue": true
+   },
+   "carryPx": {
+    "blue": 0,
+    "red": 0
+   },
+   "startPx": {
+    "blue": 0,
+    "red": 0,
+    "from": "blue_guard_bob_r2_0.webp"
+   },
+   "steps": 14,
+   "endPx": {
+    "blue": -0.1,
+    "red": 0.2,
+    "to": "blue_guard_bob_r2_0.webp"
+   }
+  }
+ },
+ {
+  "pair": "cross_v_jab_trade_misses",
+  "ok": true,
+  "rec": {
+   "pair": "blue_cross_landed_r2 + red_jab_missed_r2",
+   "d": 2,
+   "hit": {
+    "blue": false,
+    "red": true
+   },
+   "carryPx": {
+    "blue": 0,
+    "red": 0
+   },
+   "startPx": {
+    "blue": 0,
+    "red": 0,
+    "from": "blue_guard_bob_r2_0.webp"
+   },
+   "steps": 14,
+   "endPx": {
+    "blue": 0,
+    "red": 0.3,
+    "to": "blue_guard_bob_r2_0.webp"
+   }
+  }
+ },
+ {
+  "pair": "cross_misses_v_hook_close",
+  "ok": true,
+  "rec": {
+   "pair": "red_cross_missed_r1 + blue_lead_hook_landed_r1",
+   "d": 1,
+   "hit": {
+    "red": true,
+    "blue": false
+   },
+   "carryPx": {
+    "blue": 0,
+    "red": 0
+   },
+   "startPx": {
+    "blue": 0,
+    "red": 0,
+    "from": "blue_guard_bob_r1_0.webp"
+   },
+   "steps": 14,
+   "endPx": {
+    "blue": 0.5,
+    "red": 0.3,
+    "to": "blue_guard_bob_r1_0.webp"
+   }
+  }
+ }
+]

@@ -1,0 +1,14 @@
+file:///home/user/FightCamp-Lean-lite/proto/twohands/core/fight4_rules.mjs:100
+export function setLead(G, plan) { if (!planLegal(G, plan)) throw new Error('illegal plan ' + JSON.stringify(plan)); const k = G.lead, f = G.f[k], o = G.f[1 - k];
+                                                                  ^
+
+Error: illegal plan {"step":"none","combo":[]}
+    at setLead (file:///home/user/FightCamp-Lean-lite/proto/twohands/core/fight4_rules.mjs:100:67)
+    at Object.lead (file:///home/user/FightCamp-Lean-lite/proto/twohands/core/fight4_deep.mjs:85:104)
+    at bout (file:///home/user/FightCamp-Lean-lite/proto/twohands/core/fight4_think.mjs:18:95)
+    at file:///home/user/FightCamp-Lean-lite/proto/twohands/core/fight4_think.mjs:41:15
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.22.3

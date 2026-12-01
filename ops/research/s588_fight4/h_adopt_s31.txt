@@ -1,0 +1,13 @@
+FIGHT4_HABITS n=40 seed=31 tune=judge:2,tie:2 (each habit on the level-1 bot v the plain level-1 bot; bar 42-58)
+HABIT clinchClose: wins 44% of 240; silk 48% (v iron 43%, v ghost 53%); iron 44% (v silk 50%, v ghost 38%); ghost 41% (v silk 55%, v iron 28%); ending early 35%
+HABIT clinchAny: wins 36% of 240; silk 50% (v iron 48%, v ghost 53%); iron 23% (v silk 28%, v ghost 18%); ghost 36% (v silk 45%, v iron 28%); ending early 27%
+HABIT readLine: wins 42% of 240; silk 56% (v iron 73%, v ghost 40%); iron 16% (v silk 10%, v ghost 23%); ghost 54% (v silk 38%, v iron 70%); ending early 45%
+HABIT blockFirst: wins 45% of 240; silk 53% (v iron 75%, v ghost 30%); iron 28% (v silk 35%, v ghost 20%); ghost 55% (v silk 38%, v iron 73%); ending early 5%
+HABIT saver: wins 59% of 240; silk 53% (v iron 53%, v ghost 53%); iron 73% (v silk 55%, v ghost 90%); ghost 53% (v silk 55%, v iron 50%); ending early 44%
+HABIT single: wins 35% of 240; silk 46% (v iron 43%, v ghost 50%); iron 20% (v silk 23%, v ghost 18%); ghost 38% (v silk 43%, v iron 33%); ending early 30%
+HABIT keepLong: wins 47% of 240; silk 53% (v iron 48%, v ghost 58%); iron 31% (v silk 40%, v ghost 23%); ghost 56% (v silk 60%, v iron 53%); ending early 20%
+HABIT backAway: wins 22% of 240; silk 38% (v iron 45%, v ghost 30%); iron 19% (v silk 8%, v ghost 30%); ghost 9% (v silk 3%, v iron 15%); ending early 35%
+HABIT bodyFirst: wins 55% of 240; silk 56% (v iron 68%, v ghost 45%); iron 53% (v silk 45%, v ghost 60%); ghost 58% (v silk 53%, v iron 63%); ending early 48%
+HABIT level2: wins 59% of 240; silk 60% (v iron 75%, v ghost 45%); iron 54% (v silk 55%, v ghost 53%); ghost 63% (v silk 68%, v iron 58%); ending early 38%
+HABIT trader: wins 18% of 240; silk 26% (v iron 20%, v ghost 33%); iron 20% (v silk 18%, v ghost 23%); ghost 9% (v silk 8%, v iron 10%); ending early 83%
+(321 s)

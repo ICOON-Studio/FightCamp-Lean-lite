@@ -5,8 +5,8 @@
 //    answer a level-1 defender gives to each first punch; as defender it works out the combinations a level-1 leader likes.
 //  random: any legal option. LINES: fixed never-thinking lines (the floor: under 10% or the choices do not matter).
 // It never reads the hidden punches: every look-ahead of the defender replaces them with its own guess first.
-import { CARDS, TUNE, rngOf, dist, onRopes, stepsOf, punchesAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, dmgOf } from './fight4_rules.mjs';
-export const BOT = { N: 60, K: 6, M: 6, noise: 0.1, lead: 4, kd: 12, pos: 0.3, ropes: 2, pts: 2, prior: 1 };
+import { CARDS, TUNE, rngOf, dist, onRopes, stepsOf, punchesAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, dmgOf, seenKey } from './fight4_rules.mjs';
+export const BOT = { N: 60, K: 6, M: 6, noise: 0.1, lead: 4, kd: 12, pos: 0.3, ropes: 2, pts: 2, prior: 1, see: 4, pb: 1, pr: 1 };   /* see (S588): what he answered to THIS kind of first punch counts `see` times what he answered overall (0 = the S587 bot, which a man who always blocks where the first punch goes beat 80-95% as the pressure fighter's opponent) */
 // where he stands: what his three best punches from here are worth, less what the other man's are (a one-step look-ahead cannot see the next exchange's range)
 const threat = (G, k) => punchesAt(G, k, dist(G)).map((id) => (dmgOf(G.f[k], CARDS[id]) * CARDS[id].hit) / 100).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
 const pos = (G, k) => threat(G, k) - threat(G, 1 - k);
@@ -36,7 +36,8 @@ export function plansOf(G) { const k = G.lead, f = G.f[k], out = [];
 function some(list, n, r) { if (list.length <= n) return list; const a = [...list]; for (let i = 0; i < n; i++) { const j = i + Math.floor(r() * (a.length - i)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); }
 
 // what he will answer, drawn from his habits (u in 0..1 picks the same 'scenario' for every plan it is tried on)
-function habitAnswer(C, u) { const o = 1 - C.cur.k, A = answers(C), h = C.hab[o].ans, keys = [...new Set(A.map(ansKey))], w = keys.map((kk) => (h[kk] || 0) + BOT.prior), tot = w.reduce((a, b) => a + b, 0);
+function habitAnswer(C, u) { const o = 1 - C.cur.k, A = answers(C), h = C.hab[o].ans, hs = (BOT.see && C.hab[o].see[seenKey(C.cur.combo[0])]) || {}, keys = [...new Set(A.map(ansKey))], c0 = CARDS[C.cur.combo[0]], right = c0.line === 'straight' ? 'slip' : c0.line === 'hook' ? 'roll' : '',
+    w = keys.map((kk) => (h[kk] || 0) + BOT.see * (hs[kk] || 0) + BOT.prior * (kk === 'block:' + c0.zone ? BOT.pb : kk === right ? BOT.pr : 1)),   /* pb / pr (S588): before he has shown a habit, the bot expects a sensible man - one who blocks where the first punch goes (pb) or makes the right read of its line (pr) - more often than any other answer */ tot = w.reduce((a, b) => a + b, 0);
   let x = u * tot, key = keys[keys.length - 1]; for (let i = 0; i < keys.length; i++) { x -= w[i]; if (x < 0) { key = keys[i]; break; } }
   const same = A.filter((a) => ansKey(a) === key); return same[Math.floor(u * 997) % same.length]; }
 // the hidden punches, drawn from his habits (what he threw after what) - first punch and count are what the defender sees

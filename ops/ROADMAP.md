@@ -8,9 +8,9 @@ Updated 2026-12-01 by claude S294.
 
 ## Now
 
-**S587 — ?** *(claude)*
+**S588 — ?** *(claude)*
 
-S587: fight4 BUILT - the design page (docs/superpowers/specs/2026-12-01-fight4-open-exchange-design.md), the greybox (proto/twohands/core/fight4_rules / bots / sim / check, 55 facts) and a page he can play (fight4.html v0.587.1, board button). 4 seeds on both bots: styles 52 / 44 / 55 and 56 / 45 / 49, pairings 44-58, every fixed line 0-8%, bouts ending early 28-33%, crits 4.7 a man, knockdowns 0.6. OUT: the two-step bot beats the one-step bot only 55% (bar 70-85); step back 3% and clinch 5% of answers. The page: 42 whole bouts of real clicks in Edge at 1920x945 and 1360x633, 0 errors, no scrolling. EARLIER: S586 (late): he played core3 live against Dola (the relay works, 17-24 s a beat) and asked for a properly designed fight with something to react to and crit chance / crit damage. Our research said the same of every blind form. The plan FIGHT_SCOPE_S586.md (open exchange with odds) and a mock screen went to him; HE SAID YES. Nothing of it is built yet. EARLIER: S586: KDPIC2 collected - the knockdown and the get-up at every range on core3.html v0.586.1 (full size, the men stay where they stand). The owner asked whether the tabletop / deckbuilding / simulation / strategy genres need studying: yes, targeted - GENRE1 queued for John and Dola, Claude's first pass written; first finding: at 1 beat the fight is slip then cross. The resting card (TUNE.rest, OFF) trialled: cuts the slipping, sinks the pressure fighter. DOLALIVE1 built and tested with a stand-in (v0.586.2); the real bout waits for Dola's app. EARLIER: LATE S585 (he played core3 and steered it, v0.585.2-.7): what momentum does, the plan cost on the bar and beats, reach + speed on the punch ca
+S588: the new fight's balance. Every finding of Claude's own bout became a switch and was measured; a new tool (fight4_habits) lays a hand-play trick over the bot and found THE HOLE the style table hid: a man who blocks where the first punch goes beat the pressure fighter 78-95%. Fixed in part: the bot now remembers what a man answers to each kind of first punch, and THE JUDGES SCORE A PUNCH BY ITS WEIGHT (jab 1, cross 2, overhand 3, crit +1) - styles 49 / 49 / 52 and 51 / 51.5 / 48 on 4 seeds, every pairing 44-54. The hole is smaller, not closed (65-88%). Arena built a bot that plays the next exchange too: it wins only 44-45.5% against the one-step bot, so the thinking bar (70-85) stays OUT. Two console workers made a TRADE one picture (no render). fight4.html is v0.588.4 (owner: 'colour the damage number on the cards' - orange). Dola's genre study collected.
 
 ## Next
 
@@ -476,3 +476,4 @@ LATER IN S500 (main 20f803461, after his two notes on the fight): (a) his "can y
 |  |  | **S585**  |  |  | *none yet* |  |
 |  |  | **S586**  |  |  | *none yet* |  |
 |  |  | **S587**  |  |  | *none yet* |  |
+|  |  | **S588**  |  |  | *none yet* |  |

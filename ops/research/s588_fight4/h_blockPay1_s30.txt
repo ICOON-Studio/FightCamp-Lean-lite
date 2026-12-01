@@ -1,0 +1,2 @@
+FIGHT4_HABITS n=40 seed=30 tune=blockPay:1 (each habit on the level-1 bot v the plain level-1 bot; bar 42-58)
+HABIT blockFirst: wins 44% of 240; silk 50% (v iron 80%, v ghost 20%); iron 21% (v silk 25%, v ghost 18%); ghost 60% (v silk 40%, v iron 80%); ending early 3%

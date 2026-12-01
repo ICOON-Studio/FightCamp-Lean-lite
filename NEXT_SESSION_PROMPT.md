@@ -1,3 +1,59 @@
+# S589 handover (written 2026-12-01, S588 - Fable 5.2)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S588_DIGEST.md` and
+`ops/research/FIGHT4BAL_S588.md` (every round of the session and the verdict on each of the nine findings).
+The page server 8797 comes back by itself (else `python proto/cardgame/serve.py 8797 twohands` in a terminal tab).
+
+## METHOD (S586, unchanged): THE FIGHT IS AN OPEN EXCHANGE - one man leads and shows his attack, the other answers what he sees, every option shows its numbers (hit %, crit %, crit damage). NO NEW RULE OR FIX LAYER IN core3 / core2.
+## METHOD (S587, measured): A NUMBER LEVER MOVED A STYLE ONLY WHEN IT CHANGED WHAT A STAMINA POINT BUYS.
+## METHOD (S588, measured): A HAND-PLAYED FINDING IS A GUESS UNTIL IT IS A HABIT - before a rule switch, lay the trick over the bot: `node proto/twohands/core/fight4_habits.mjs n=40 seed=30 [only=...] [opp=level2] [tune=...]` (a habit far over 50% in a pairing is a hole a player will find; two of Claude's nine findings were wrong, and the real hole sat where the style table could not see it). A fight4 change is read on `sh ops/research/s588_fight4/round.sh <name> "<tune>"` (4 seeds, BOTH bots) AND the habits. Rules / bots / sim are frozen while a round runs; several rounds: `sh ops/research/s588_fight4/queue.sh 3 <name=tune> ...`.
+
+## S589: DO THESE FIRST
+1. HIS PLAY of `fight4.html` v0.588.4 (http://127.0.0.1:8797/fight4.html, board button "THE NEW FIGHT (fight4)",
+   Q-S294-363 on the board). New since he last saw it: a TRADE is one picture (both men punching at once), damage
+   numbers are orange (his ask: "colour the damage number on the cards"), the judges score a clean punch by its weight
+   (jab 1, cross 2, overhand 3, a crit one more - each card says what it scores, the ring shows the round's points),
+   and the house bot remembers what he answers to each kind of first punch. His words steer everything below.
+2. FIGHT4HOLE - THE HOLE THAT IS STILL OPEN: a man who blocks where the first punch goes beats the house pressure
+   fighter 65-88% (it was 78-95%), almost never hurt. Read a bout first:
+   `node proto/twohands/core/fight4_habits.mjs n=1 seed=31 only=blockFirst ids=ghost,iron log=ghost,iron`.
+   What is known: a pressure fighter who shows a body punch and then goes to the head beats the blocker (the blocker
+   falls to 19%), so it is half the bot's play and half Iron's tools. Measured and NOT enough alone: the guard wearing
+   through the round, the blocker paying stamina, no tax on a blocked punch, a broken guard staying broken + the
+   breaker keeping the lead (that pair makes Iron 58%), heavy punches harder to block, the sharper bot prior
+   (`bot.pb 6, bot.pr 3, bot.see 12`: closes it for Silk, but the two-step table tips to Silk v Iron 64%).
+   Bar: no habit over 65% in any pairing on 2 seeds against both bots, styles 42-58.
+3. FIGHT4THINK2 - PLANNING MUST PAY (bar: the deeper bot beats the one-step bot 70-85%). Arena's deep bot (plays the
+   next exchange too, `fight4_deep.mjs`) wins 45.5%, 44% on today's rules; only its LEAD is better (57.8%).
+   `node proto/twohands/core/fight4_think.mjs n=10 seed=30` (to 33) reads it; `docs/FIGHT4THINK_RESULT.md` has the
+   switch table (note on top: its "regen" line is the GUARD, not stamina). First candidates: the guard does not come
+   back inside a round (`regen:0`, +4.7 points, styles 52 / 48 / 51 on the old scoring), a breath worth more, and what
+   the `saver` habit shows (two punches at most + a breath at 4 stamina wins 55-59% under weight scoring, 50% before).
+4. FIGHT4ANS: `shortLead:1` (a combination that only hit air hands the lead over) took Step back from 3% to 7-8% of
+   answers - measured on the points tie-break base, where Silk sat at 56-57%. Measure it on today's defaults
+   (`round.sh a_short2 shortLead:1`). Clinch is still 6%: `clinchNoBack:2` did not move it.
+5. FIGHT4PIC3 (the animation item): blue's landed body hook has no one-man pictures - its masked render failed the
+   picture gate (head 0.570 m from the other body, gate 0.60). A pose change, then three renders (the exact line is in
+   `docs/FIGHT4PIC_RESULT.md`, section FIGHT4PIC2), then `layers_cut.py`. Renders only with his game closed.
+   Seen and left in the trade scene: the hit man's reaction is a cut, not a blend; a missed punch passes close to the
+   head (the missed runs were rendered against a man who slipped).
+6. After his play: two fresh critics at 8 depth / 8 play (one code-checked), CRITIC_PACK first, each draws a 10/10.
+7. NOT NOW: the run between fights (Dola's GENRE1 answer is in, unsourced: `ops/research/GENRE1_DOLA.md`); core3 / core2.
+
+## State at the end of S588
+- ADOPTED: `judge 2` (weight scoring) and the bot's memory per kind of first punch (`BOT.see 4`). 4 seeds on both bots:
+  styles 49.0 / 49.0 / 52.0 and 50.8 / 51.5 / 48.0, pairings 44-54, fixed lines 0-9%, ending early 32% and 39.5% (the
+  top of the bar on the stronger bot), knockdowns 0.6, crits 4.8 a man. OUT: the two-step bot 55.5% (bar 70-85), one
+  roll moves the win chance 17.5 points (bar 15), Step back 3%, Clinch 5-6%.
+- Every other switch is OFF and listed with its numbers in the digest ("Tried and left OFF"). `fight4_check.mjs` = 73.
+- Seats: Arena works from the BUILT-IN browser pane (arena.ai/agent; his sign-in is there; commit the brief, `git push`,
+  `python ops/Tools/lite_mirror.py --lean push` first). Its run lands on the lite mirror: fetch
+  `https://github.com/ICOON-Studio/FightCamp-Lean-lite arena/<id>-fightcamp-lean-lite`, check `git diff --name-status`
+  is all A, copy the new files. Console workers through `ops\Tools\claude_cm.ps1` did two page tasks in 23 and 6 min.
+  John (OUTBOX1, GENRE1) and Kalli (COREIDEAS1) have written nothing in 20 hours: their accounts are his.
+- Stopping a background round leaves its sh / xargs / node children running: list by command line, stop by PID
+  (memory reference_s588_traps).
+
 # S588 handover (written 2026-12-01, S587 - Fable 5.2)
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S587_DIGEST.md` and the

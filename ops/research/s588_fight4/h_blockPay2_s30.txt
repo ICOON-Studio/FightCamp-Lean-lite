@@ -1,0 +1,1 @@
+FIGHT4_HABITS n=40 seed=30 tune=blockPay:2 (each habit on the level-1 bot v the plain level-1 bot; bar 42-58)

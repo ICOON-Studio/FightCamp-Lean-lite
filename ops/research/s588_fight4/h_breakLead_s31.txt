@@ -1,0 +1,5 @@
+FIGHT4_HABITS n=40 seed=31 tune=breakLead:1 (each habit on the level-1 bot v the plain level-1 bot; bar 42-58)
+HABIT blockFirst: wins 53% of 240; silk 60% (v iron 85%, v ghost 35%); iron 35% (v silk 35%, v ghost 35%); ghost 63% (v silk 35%, v iron 90%); ending early 3%
+HABIT readLine: wins 43% of 240; silk 54% (v iron 63%, v ghost 45%); iron 16% (v silk 5%, v ghost 28%); ghost 60% (v silk 55%, v iron 65%); ending early 43%
+HABIT keepLong: wins 41% of 240; silk 51% (v iron 48%, v ghost 54%); iron 30% (v silk 25%, v ghost 35%); ghost 44% (v silk 48%, v iron 40%); ending early 19%
+(49 s)

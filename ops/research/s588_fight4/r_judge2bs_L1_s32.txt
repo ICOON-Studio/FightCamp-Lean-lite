@@ -1,0 +1,24 @@
+FIGHT4_SIM n=30 seed=32 level=1 N=60 tune=judge:2,breakLead:1,breakStay:1 bouts=180 (95 s)
+win %: silk 47%, iron 55%, ghost 48%; ending early 42%, draws 1%
+how: the judges (level on rounds: more damage done) 8%, knockout 41%, the judges 50%, 3 knockdowns 1%
+a bout: knockdowns 0.7, crits a man 4.8, lead changes 16.2 of 26.4 exchanges, breaths 0.5, clinches 1.4, guard breaks 0.5, stamina left at the end 18%
+the lead: silk 57%, iron 41%, ghost 51%
+a man a bout: silk damage 95, thrown 39, landed 17, crits 4.6; iron damage 111, thrown 22, landed 10, crits 3.7; ghost damage 100, thrown 28, landed 15, crits 6.0
+punches 10714 (leader 8233): hit 32%, crit 16%, blocked 18%, slipped 15%, missed 17%, short 2%; body damage 11%
+answers: slip 29%, block 26%, trade 19%, roll 17%, clinch 6%, back 3%, none 0%
+windows a bout: counter 7.9, hurt 2.4, press 1.4; chosen: cover 0.3, counter 7.9, fire 1.3, keep 0.8, press 1.4, clinch 0.1
+leads: 3 punches 18.0, step in 8.8, 1 punches 4.4, 2 punches 3.8, step back 2.1, a breath 0.5, step only 0.1, step circle 0.1
+punches a bout: cross 13.6, bjab 12.1, jab 11.3, hook 7.8, check 4.5, bhook 3.8, rhook 3.8, over 3.4, stiff 3.2, upper 2.5
+where: ghost leads at 1 5.0, ghost leads at 2 2.5, ghost leads at 3 1.5, ghost leads at 4 0.0, iron leads at 1 4.3, iron leads at 2 1.9, iron leads at 3 0.7, silk leads at 1 3.9, silk leads at 2 3.8, silk leads at 3 2.8, silk leads at 4 0.3
+ONE ROLL forced low v high (6 fresh continuations each): it moves the win chance by 18% on average over 60 rolls; by half or more in 7% of them
+LINE random: wins 14% of 90 v the odds bot
+LINE block: wins 0% of 90 v the odds bot
+LINE slip: wins 3% of 90 v the odds bot
+LINE back: wins 0% of 90 v the odds bot
+LINE trade: wins 2% of 90 v the odds bot
+LINE clinch: wins 0% of 90 v the odds bot
+LINE combo: wins 2% of 90 v the odds bot
+LINE body: wins 0% of 90 v the odds bot
+THINK: the two-step bot wins 61% of 90 v the one-step bot
+pairs: silk v iron 46% of 60, silk v ghost 48% of 60, iron v ghost 55% of 60
+(148 s)

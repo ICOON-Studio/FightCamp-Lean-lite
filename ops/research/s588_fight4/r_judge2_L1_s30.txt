@@ -1,0 +1,24 @@
+FIGHT4_SIM n=30 seed=30 level=1 N=60 tune=judge:2 bouts=180 (95 s)
+win %: silk 48%, iron 49%, ghost 53%; ending early 30%, draws 0%
+how: the judges 64%, knockout 29%, the judges (level on rounds: more damage done) 6%, 3 knockdowns 1%
+a bout: knockdowns 0.6, crits a man 4.8, lead changes 16.8 of 27.4 exchanges, breaths 0.6, clinches 1.3, guard breaks 0.6, stamina left at the end 16%
+the lead: silk 58%, iron 41%, ghost 51%
+a man a bout: silk damage 92, thrown 39, landed 17, crits 4.9; iron damage 107, thrown 23, landed 11, crits 3.7; ghost damage 100, thrown 29, landed 15, crits 5.8
+punches 11011 (leader 8500): hit 31%, crit 16%, blocked 20%, slipped 14%, missed 17%, short 2%; body damage 12%
+answers: block 29%, slip 29%, trade 18%, roll 15%, clinch 6%, back 3%, none 0%
+windows a bout: counter 8.0, hurt 2.5, press 1.4; chosen: keep 0.8, counter 8.0, fire 1.3, clinch 0.1, press 1.4, cover 0.4
+leads: 3 punches 18.0, step in 8.6, 1 punches 5.3, 2 punches 3.8, step back 2.1, a breath 0.6, step only 0.1, step circle 0.0
+punches a bout: bjab 13.2, cross 13.1, jab 11.4, hook 7.9, check 4.6, bhook 3.9, rhook 3.8, stiff 3.3, over 3.2, upper 2.4
+where: ghost leads at 1 5.5, ghost leads at 2 2.3, ghost leads at 3 1.5, iron leads at 1 4.8, iron leads at 2 2.0, iron leads at 3 0.6, silk leads at 1 4.2, silk leads at 2 3.6, silk leads at 3 3.0, silk leads at 4 0.3
+ONE ROLL forced low v high (6 fresh continuations each): it moves the win chance by 17% on average over 60 rolls; by half or more in 5% of them
+LINE random: wins 4% of 90 v the odds bot
+LINE block: wins 1% of 90 v the odds bot
+LINE slip: wins 3% of 90 v the odds bot
+LINE back: wins 0% of 90 v the odds bot
+LINE trade: wins 6% of 90 v the odds bot
+LINE clinch: wins 0% of 90 v the odds bot
+LINE combo: wins 2% of 90 v the odds bot
+LINE body: wins 1% of 90 v the odds bot
+THINK: the two-step bot wins 58% of 90 v the one-step bot
+pairs: silk v iron 55% of 60, silk v ghost 40% of 60, iron v ghost 53% of 60
+(149 s)

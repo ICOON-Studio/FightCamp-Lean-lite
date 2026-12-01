@@ -4,6 +4,20 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.588.4', date: '2026-12-01', items: [
+    'fight4.html: the judges now score a clean punch by its weight - a light punch 1, a medium punch 2, a heavy punch 3, a crit one more. Each punch card says what it scores; the ring shows the points of the round. Before, a jab scored the same as an overhand, and a man who only blocked beat the pressure fighter on the cards.',
+    'fight4.html: the house bot remembers what you answer to each kind of first punch (head or body, straight or hook): block where it is shown every time and it will show one place and hit the other.',
+  ] },
+  { v: '0.588.3', date: '2026-12-01', items: [
+    'fight4.html: a trade with a jab or body jab at Close now plays as one picture too (both men punch at once); before, these played as two punches in a row. Blue landing his body hook in a trade still plays as two punches (no one-man picture of it yet).',
+  ] },
+  { v: '0.588.2', date: '2026-12-01', items: [
+    'fight4.html: the damage numbers on the punch cards are orange (DAMAGE and CRIT DMG); crit chance stays gold, hit chance white.',
+  ] },
+  { v: '0.588.1', date: '2026-12-01', items: [
+    'fight4.html: a TRADE now plays as one picture - both men throw at the same time, the gloves travel together, and the man who was hit snaps back. Before, it played as two punches in a row, each with the other man standing still in his guard.',
+    'fight4.html: the Body Cross now shows its picture (it showed none before).',
+  ] },
   { v: '0.587.3', date: '2026-12-01', items: [
     'fight4.html: a block, slip or roll that FAILS now shows its roll too ("your block 88%: rolled 93, it comes through") - before, the punch simply hit.',
     'fight4.html: the last exchange stays in the strip while he steps in and you choose your answer; it is replaced when the first punch of the new one is thrown. The last round keeps its numbers under the result.',

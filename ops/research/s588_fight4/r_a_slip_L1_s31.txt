@@ -1,0 +1,24 @@
+FIGHT4_SIM n=30 seed=31 level=1 N=60 tune=judge:2,tie:2,slipFirst:15 bouts=180 (100 s)
+win %: silk 45%, iron 44%, ghost 61%; ending early 36%, draws 0%
+how: knockout 36%, the judges 57%, the judges (level on rounds: more points over the bout) 8%
+a bout: knockdowns 0.6, crits a man 4.9, lead changes 14.9 of 26.9 exchanges, breaths 0.4, clinches 1.5, guard breaks 0.8, stamina left at the end 14%
+the lead: silk 58%, iron 39%, ghost 52%
+a man a bout: silk damage 90, thrown 40, landed 18, crits 4.6; iron damage 106, thrown 22, landed 10, crits 3.8; ghost damage 107, thrown 30, landed 17, crits 6.3
+punches 11023 (leader 8852): hit 33%, crit 16%, blocked 23%, slipped 9%, missed 17%, short 3%; body damage 14%
+answers: block 34%, trade 23%, slip 22%, roll 10%, clinch 7%, back 3%, none 1%
+windows a bout: counter 5.0, hurt 2.7, press 1.6; chosen: counter 5.0, press 1.6, fire 1.3, clinch 0.0, cover 0.5, keep 0.9
+leads: 3 punches 17.5, step in 8.8, 1 punches 5.5, 2 punches 3.8, step back 1.7, a breath 0.4, step circle 0.0, step only 0.0
+punches a bout: bjab 13.2, cross 12.6, jab 10.8, hook 7.7, check 4.6, rhook 4.0, bhook 3.8, stiff 3.4, over 3.1, upper 2.3
+where: ghost leads at 1 5.4, ghost leads at 2 2.5, ghost leads at 3 1.5, ghost leads at 4 0.0, iron leads at 1 4.5, iron leads at 2 1.8, iron leads at 3 0.6, silk leads at 1 4.1, silk leads at 2 3.9, silk leads at 3 2.7, silk leads at 4 0.3
+ONE ROLL forced low v high (6 fresh continuations each): it moves the win chance by 20% on average over 60 rolls; by half or more in 8% of them
+LINE random: wins 12% of 90 v the odds bot
+LINE block: wins 0% of 90 v the odds bot
+LINE slip: wins 6% of 90 v the odds bot
+LINE back: wins 0% of 90 v the odds bot
+LINE trade: wins 0% of 90 v the odds bot
+LINE clinch: wins 1% of 90 v the odds bot
+LINE combo: wins 2% of 90 v the odds bot
+LINE body: wins 4% of 90 v the odds bot
+THINK: the two-step bot wins 58% of 90 v the one-step bot
+pairs: silk v iron 53% of 60, silk v ghost 37% of 60, iron v ghost 42% of 60
+(154 s)
