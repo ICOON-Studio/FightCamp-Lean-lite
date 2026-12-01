@@ -1,0 +1,4 @@
+THINK hybridA (deep lead) v one-step: wins 52% of 60
+THINK hybridA (deep lead) v one-step deep: answers block 24%, slip 31%, roll 16%, trade 20%, clinch 5%, back 4%, none 0%
+THINK hybridA (deep lead) v one-step deep: leads breaths 8%, punches a lead 2.26, steps 44%, stamina left 15%
+(5 s)

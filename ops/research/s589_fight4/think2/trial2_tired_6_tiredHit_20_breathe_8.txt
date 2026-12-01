@@ -1,0 +1,181 @@
+  R1.1 Silk leads: Cross and 2 more
+  R1.1 Iron answers: Block high
+  R1.1 Silk's Cross: BLOCKED (his block 88%: rolled 81)
+  R1.1 Silk's Body Jab: CRIT (rolled 2 under crit 7% (+5 Body Jab, +6 Timing, -4 his Chin) - 3 to the body)
+  R1.1 Silk's Stiff Jab: BLOCKED (his block 88%: rolled 38)
+  R1.1 Iron walks through it - Mid
+  R1.1 Silk has the lead (the critical hit)
+  R1.2 Silk steps in - Close
+  R1.2 Silk leads: Check Hook and 2 more
+  R1.2 Iron answers: Roll
+  R1.2 Silk's Check Hook: MISS (his roll 54%: rolled 60, it comes through; rolled 100 over 79%)
+  R1.2 Silk's Cross: MISS (rolled 90 over 83%)
+  R1.2 Silk's Jab: HIT (rolled 32 under 93% - 5 to the head (he moved into it: +2))
+  R1.2 Silk has the lead (a clean punch landed)
+  R1.3 Silk steps back - Mid
+  R1.3 Silk leads: Check Hook and 2 more
+  R1.3 Iron answers: Block high
+  R1.3 Silk's Check Hook: HIT (his block 88%: rolled 94, it comes through; rolled 28 under 79% - 6 to the head)
+  R1.3 Silk's Cross: BLOCKED (his block 88%: rolled 46)
+  R1.3 Silk's Stiff Jab: BLOCKED (his block 88%: rolled 54)
+  R1.3 Iron walks through it - Close
+  R1.3 Silk has the lead (a clean punch landed)
+  R1.4 Silk steps back - Mid
+  R1.4 Silk leads: Cross and 1 more
+  R1.4 Iron answers: Slip
+  R1.4 Silk's Cross: SLIPPED (his slip 54%: rolled 24)
+  R1.4 Iron counters
+  R1.4 Iron's Cross: MISS (rolled 67 over 65%)
+  R1.4 Iron has the lead (made him miss and countered)
+  R1.5 Iron steps in - Close
+  R1.5 Iron leads: Overhand and 2 more
+  R1.5 Silk answers: Roll
+  R1.5 Iron's Overhand: CRIT (his roll 54%: rolled 69, it comes through; rolled 17 under crit 18% (+20 Overhand, -2 his Chin) - 26 to the head)
+  R1.5 Silk covers up
+  R1.5 Iron's Uppercut: MISS (his block 78%: rolled 96, it comes through; rolled 91 over 57%)
+  R1.5 Iron's Left Body Hook: BLOCKED (his block 78%: rolled 14)
+  R1.5 Iron has the lead (the critical hit)
+  R1.6 Iron leads: Uppercut and 2 more
+  R1.6 Silk answers: Block high
+  R1.6 Iron's Uppercut: BLOCKED (his block 88%: rolled 30)
+  R1.6 Iron's Left Hook: BLOCKED (his block 88%: rolled 46 - HIS GUARD BREAKS)
+  R1.6 Iron's Jab: HIT (rolled 45 under 55% - 4 to the head)
+  R1.6 Iron presses
+  R1.6 Iron's Left Hook: MISS (rolled 89 over 41%)
+  R1.6 Iron has the lead (a clean punch landed)
+  R1.7 Iron leads: Jab
+  R1.7 Silk answers: Block high
+  R1.7 Iron's Jab: BLOCKED (his block 88%: rolled 39)
+  R1.7 Silk has the lead (every punch was stopped)
+  R1.8 Silk leads: Body Jab and 2 more
+  R1.8 Iron answers: Block high
+  R1.8 Silk's Body Jab: HIT (rolled 38 under 93% - 2 to the body)
+  R1.8 Silk's Jab: BLOCKED (his block 88%: rolled 7)
+  R1.8 Silk's Check Hook: BLOCKED (his block 88%: rolled 65)
+  R1.8 Silk has the lead (a clean punch landed)
+  R1.9 Silk leads: Body Jab and 1 more
+  R1.9 Iron answers: Block low
+  R1.9 Silk's Body Jab: BLOCKED (his block 88%: rolled 61)
+  R1.9 Silk's Jab: HIT (rolled 64 under 73% - 3 to the head)
+  R1.9 Silk has the lead (a clean punch landed)
+  R1.10 Silk leads: Check Hook and 2 more
+  R1.10 Iron answers: Block high
+  R1.10 Silk's Check Hook: BLOCKED (his block 88%: rolled 31)
+  R1.10 Silk's Body Jab: CRIT (rolled 6 under crit 17% (+5 Body Jab, +6 Timing, -4 his Chin, +10 he has no stamina) - 3 to the body)
+  R1.10 Silk is too tired to go on
+  R1.10 Silk has the lead (the critical hit)
+  R1.10 END OF ROUND 1: Silk 10-9 (points 9 v 5) - cards 10-9
+  R2.1 Silk steps in - Mid
+  R2.1 Silk leads: Jab and 2 more
+  R2.1 Iron answers: Slip
+  R2.1 Silk's Jab: SLIPPED (his slip 54%: rolled 3)
+  R2.1 Iron counters
+  R2.1 Iron's Cross: CRIT (rolled 13 under crit 23% (+10 Cross, -2 his Chin, +15 counter) - 13 to the head)
+  R2.1 Iron has the lead (the critical hit)
+  R2.2 Iron steps in - Close
+  R2.2 Iron leads: Cross and 2 more
+  R2.2 Silk answers: Block high
+  R2.2 Iron's Cross: BLOCKED (his block 88%: rolled 48)
+  R2.2 Iron's Body Jab: MISS (rolled 64 over 55%)
+  R2.2 Iron's Left Hook: BLOCKED (his block 88%: rolled 40)
+  R2.2 Silk has the lead (every punch was stopped)
+  R2.3 Silk leads: Jab and 2 more
+  R2.3 Iron answers: Block high
+  R2.3 Silk's Jab: HIT (his block 88%: rolled 95, it comes through; rolled 24 under 93% - 3 to the head)
+  R2.3 Silk's Left Hook: BLOCKED (his block 88%: rolled 45)
+  R2.3 Silk's Check Hook: BLOCKED (his block 88%: rolled 50)
+  R2.3 Silk has the lead (a clean punch landed)
+  R2.4 Silk leads: Left Hook and 1 more
+  R2.4 Iron answers: Block high
+  R2.4 Silk's Left Hook: BLOCKED (his block 88%: rolled 3)
+  R2.4 Silk's Body Jab: HIT (rolled 30 under 73% - 2 to the body)
+  R2.4 Silk has the lead (a clean punch landed)
+  R2.5 Silk leads: Stiff Jab and 1 more
+  R2.5 Iron answers: Block high
+  R2.5 Silk's Stiff Jab: BLOCKED (his block 88%: rolled 44)
+  R2.5 Silk's Body Jab: MISS (rolled 78 over 73%)
+  R2.5 Iron has the lead (every punch was stopped)
+  R2.6 Iron leads: Body Jab
+  R2.6 Silk answers: Clinch
+  R2.6 Silk ties him up (rolled 79 under 80%): the referee breaks them at Mid
+  R2.6 Silk has the lead (the faster man after the break)
+  R2.7 Silk leads: Cross and 2 more
+  R2.7 Iron answers: Slip
+  R2.7 Silk's Cross: MISS (his slip 54%: rolled 72, it comes through; rolled 88 over 63%)
+  R2.7 Silk's Body Jab: SLIPPED (his slip 54%: rolled 14)
+  R2.7 Iron counters
+  R2.7 Iron's Cross: MISS (rolled 67 over 45%)
+  R2.7 Iron has the lead (made him miss and countered)
+  R2.8 Iron leads: Body Jab
+  R2.8 Silk answers: Trade, Check Hook
+  R2.8 Iron's Body Jab: CRIT (rolled 17 under crit 28% (+5 Body Jab, -2 his Chin, +10 he has no stamina, +15 he is punching) - 5 to the body - it takes 3 stamina)
+  R2.8 Silk's Check Hook: HIT (rolled 24 under 59% - 6 to the head)
+  R2.8 Iron has the lead (the critical hit)
+  R2.9 Iron steps in - Close
+  R2.9 Iron leads: Body Jab
+  R2.9 Silk answers: Trade, Stiff Jab
+  R2.9 Iron's Body Jab: MISS (rolled 95 over 55%)
+  R2.9 Silk's Stiff Jab: MISS (rolled 93 over 69%)
+  R2.9 Iron has the lead (he keeps it)
+  R2.10 Iron leads: Jab
+  R2.10 Silk answers: Block high
+  R2.10 Iron's Jab: BLOCKED (his block 88%: rolled 1)
+  R2.10 Silk has the lead (every punch was stopped)
+  R2.10 END OF ROUND 2: Iron 10-9 (points 4 v 5) - cards 19-19
+  R3.1 Silk leads: Cross and 2 more
+  R3.1 Iron answers: Block high
+  R3.1 Silk's Cross: BLOCKED (his block 88%: rolled 80)
+  R3.1 Silk's Body Jab: HIT (rolled 22 under 93% - 2 to the body)
+  R3.1 Silk's Stiff Jab: BLOCKED (his block 88%: rolled 46)
+  R3.1 Iron walks through it - Mid
+  R3.1 Silk has the lead (a clean punch landed)
+  R3.2 Silk leads: Body Jab and 1 more
+  R3.2 Iron answers: Trade, Cross
+  R3.2 Silk's Body Jab: HIT (rolled 53 under 93% - 2 to the body)
+  R3.2 Silk's Stiff Jab: HIT (rolled 51 under 89% - 3 to the head - pushed back to Long)
+  R3.2 Iron's Cross: FALLS SHORT
+  R3.2 Silk has the lead (a clean punch landed)
+  R3.3 Silk leads: Cross and 2 more
+  R3.3 Iron answers: Block high
+  R3.3 Silk's Cross: BLOCKED (his block 88%: rolled 67)
+  R3.3 Silk's Body Jab: CRIT (rolled 2 under crit 7% (+5 Body Jab, +6 Timing, -4 his Chin) - 3 to the body)
+  R3.3 Silk's Stiff Jab: BLOCKED (his block 88%: rolled 51)
+  R3.3 Iron walks through it - Mid
+  R3.3 Silk has the lead (the critical hit)
+  R3.4 Silk leads: Body Jab
+  R3.4 Iron answers: Trade, Overhand
+  R3.4 Silk's Body Jab: HIT (rolled 43 under 73% - 2 to the body)
+  R3.4 Iron's Overhand: HIT (rolled 20 under 33% - 12 to the head)
+  R3.4 Silk has the lead (a clean punch landed)
+  R3.5 Silk leads: Body Jab and 2 more
+  R3.5 Iron answers: Slip
+  R3.5 Silk's Body Jab: MISS (his slip 54%: rolled 69, it comes through; rolled 92 over 73%)
+  R3.5 Silk's Jab: MISS (his slip 54%: rolled 62, it comes through; rolled 77 over 73%)
+  R3.5 Silk's Stiff Jab: HIT (his slip 54%: rolled 87, it comes through; rolled 28 under 69% - 3 to the head - pushed back to Long)
+  R3.5 Silk has the lead (a clean punch landed)
+  R3.6 Silk steps back - Out of reach
+  R3.6 Iron has the lead (he threw nothing)
+  R3.7 Iron takes a breath (+8 stamina)
+  R3.7 Silk has the lead (he threw nothing)
+  R3.8 Silk takes a breath (+8 stamina)
+  R3.8 Iron has the lead (he threw nothing)
+  R3.9 Iron takes a breath (+8 stamina)
+  R3.9 Silk has the lead (he threw nothing)
+  R3.10 Silk steps in - Long
+  R3.10 Silk leads: Cross and 2 more
+  R3.10 Iron answers: Block high
+  R3.10 Silk's Cross: BLOCKED (his block 88%: rolled 25)
+  R3.10 Silk's Jab: BLOCKED (his block 88%: rolled 61)
+  R3.10 Silk's Body Jab: HIT (rolled 27 under 93% - 2 to the body)
+  R3.10 Iron walks through it - Mid
+  R3.10 Silk has the lead (a clean punch landed)
+  R3.10 END OF ROUND 3: Silk 10-9 (points 8 v 3) - cards 29-28
+  R3.10 Silk wins by the judges
+THINK deep v one-step: wins 58% of 24
+THINK deep v one-step deep: answers block 38%, slip 17%, roll 12%, trade 21%, clinch 8%, back 5%, none 0%
+THINK deep v one-step deep: leads breaths 10%, punches a lead 2.29, steps 36%, stamina left 28%
+THINK deep v two-step: wins 58% of 24
+THINK deep v two-step deep: answers block 36%, slip 20%, roll 13%, trade 18%, clinch 7%, back 6%, none 0%
+THINK deep v two-step deep: leads breaths 8%, punches a lead 2.33, steps 35%, stamina left 25%
+THINK two-step v one-step: wins 54% of 24
+(33 s)
