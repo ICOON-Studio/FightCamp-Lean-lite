@@ -1,0 +1,80 @@
+{
+  "assets": [
+    {
+      "file": "corner_scene-v1.webp",
+      "command": "image create",
+      "operation_id": "createImage",
+      "body": {
+        "image_type": "art",
+        "art_style": "Cel-Shaded",
+        "aspect_ratio": "ar_16_9",
+        "prompt": "A boxing ring corner between rounds seen from inside the ring, no people. A wooden stool in the blue corner, a water bottle and a sponge in a steel bucket, a white towel hanging over the ropes, an ice pack and an enswell on the canvas. Dark arena behind with soft blue light and blurred crowd, spotlight on the stool. Clean cel-shaded game art, strong shapes, no text, no logos.",
+        "n": 2
+      },
+      "job_id": "16001be1-c03f-4638-9c53-2d3c8af421f2",
+      "credits": 1,
+      "created_at": "2026-12-01T12:17:53.904Z",
+      "model": "klimt",
+      "prompt": "From inside the boxing ring, a low three-quarter view toward the blue corner, framed by the blue corner post and canvas in the foreground. A wooden stool with a round seat and four legs stands at the center under a hard-edged white spotlight, its wood grain rendered in flat tan and brown two-tone shading. Beside it, a galvanized steel bucket holds a clear plastic water bottle and a yellow sponge with visible pores. A white towel hangs over the top rope, its folds defined by bold black outlines and flat light gray shadow shapes. On the canvas lie a translucent ice pack and a small metal enswell applicator. Behind the ropes, a dark arena with soft blue ambient light and a blurred crowd in layered rows.",
+      "variation_set": "e9603486",
+      "variation": 1
+    },
+    {
+      "file": "corner_scene-v2.webp",
+      "command": "image create",
+      "operation_id": "createImage",
+      "body": {
+        "image_type": "art",
+        "art_style": "Cel-Shaded",
+        "aspect_ratio": "ar_16_9",
+        "prompt": "A boxing ring corner between rounds seen from inside the ring, no people. A wooden stool in the blue corner, a water bottle and a sponge in a steel bucket, a white towel hanging over the ropes, an ice pack and an enswell on the canvas. Dark arena behind with soft blue light and blurred crowd, spotlight on the stool. Clean cel-shaded game art, strong shapes, no text, no logos.",
+        "n": 2
+      },
+      "job_id": "16001be1-c03f-4638-9c53-2d3c8af421f2",
+      "credits": 1,
+      "created_at": "2026-12-01T12:17:53.904Z",
+      "model": "klimt",
+      "prompt": "A side view from within the ring along the ropes of the blue corner, with the canvas occupying the lower foreground and the dark arena filling the upper background. The wooden stool stands in sharp focus at the left-center, illuminated by a single overhead spotlight that creates two flat tones on its seat and legs. At its base, a steel bucket contains a water bottle and a sponge, both shown with clean silhouettes and hard-edged shading. A white towel drapes over the middle rope on the right, hanging straight down with defined rectangular shadow areas. A frosted ice pack and a metal enswell rest on the canvas in the lower right. Soft blue light washes the background crowd, which remains out of focus, contrasting with the bright, flat colors of the corner equipment.",
+      "variation_set": "e9603486",
+      "variation": 2
+    },
+    {
+      "file": "corner_scene-v1.png",
+      "command": "image create",
+      "operation_id": "createImage",
+      "body": {
+        "image_type": "art",
+        "art_style": "Cel-Shaded",
+        "aspect_ratio": "ar_16_9",
+        "prompt": "A boxing ring corner between rounds seen from inside the ring, no people. A wooden stool in the blue corner, a water bottle and a sponge in a steel bucket, a white towel hanging over the ropes, an ice pack and an enswell on the canvas. Dark arena behind with soft blue light and blurred crowd, spotlight on the stool. Clean cel-shaded game art, strong shapes, no text, no logos.",
+        "n": 2
+      },
+      "job_id": "16001be1-c03f-4638-9c53-2d3c8af421f2",
+      "credits": 1,
+      "created_at": "2026-12-01T12:17:53.904Z",
+      "model": "klimt",
+      "prompt": "From inside the boxing ring, a low three-quarter view toward the blue corner, framed by the blue corner post and canvas in the foreground. A wooden stool with a round seat and four legs stands at the center under a hard-edged white spotlight, its wood grain rendered in flat tan and brown two-tone shading. Beside it, a galvanized steel bucket holds a clear plastic water bottle and a yellow sponge with visible pores. A white towel hangs over the top rope, its folds defined by bold black outlines and flat light gray shadow shapes. On the canvas lie a translucent ice pack and a small metal enswell applicator. Behind the ropes, a dark arena with soft blue ambient light and a blurred crowd in layered rows.",
+      "variation_set": "e9603486",
+      "variation": 1
+    },
+    {
+      "file": "corner_scene-v2.png",
+      "command": "image create",
+      "operation_id": "createImage",
+      "body": {
+        "image_type": "art",
+        "art_style": "Cel-Shaded",
+        "aspect_ratio": "ar_16_9",
+        "prompt": "A boxing ring corner between rounds seen from inside the ring, no people. A wooden stool in the blue corner, a water bottle and a sponge in a steel bucket, a white towel hanging over the ropes, an ice pack and an enswell on the canvas. Dark arena behind with soft blue light and blurred crowd, spotlight on the stool. Clean cel-shaded game art, strong shapes, no text, no logos.",
+        "n": 2
+      },
+      "job_id": "16001be1-c03f-4638-9c53-2d3c8af421f2",
+      "credits": 1,
+      "created_at": "2026-12-01T12:17:53.904Z",
+      "model": "klimt",
+      "prompt": "A side view from within the ring along the ropes of the blue corner, with the canvas occupying the lower foreground and the dark arena filling the upper background. The wooden stool stands in sharp focus at the left-center, illuminated by a single overhead spotlight that creates two flat tones on its seat and legs. At its base, a steel bucket contains a water bottle and a sponge, both shown with clean silhouettes and hard-edged shading. A white towel drapes over the middle rope on the right, hanging straight down with defined rectangular shadow areas. A frosted ice pack and a metal enswell rest on the canvas in the lower right. Soft blue light washes the background crowd, which remains out of focus, contrasting with the bright, flat colors of the corner equipment.",
+      "variation_set": "e9603486",
+      "variation": 2
+    }
+  ]
+}

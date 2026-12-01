@@ -1,0 +1,2 @@
+PAIR_DONE
+cornr: silk v iron 49% of 60, silk v ghost 48% of 60, iron v ghost 52% of 60 silk v iron 63% of 60, silk v ghost 47% of 60, iron v ghost 60% of 60 silk v iron 53% of 60, silk v ghost 60% of 60, iron v ghost 53% of 60 silk v iron 52% of 60, silk v ghost 52% of 60, iron v ghost 47% of 60  | guard: 1.7, stopped a trade 0.0 1.8, stopped a trade 0.0 1.8, stopped a trade 0.0 1.7, stopped a trade 0.0 

@@ -3,19 +3,19 @@
  "updated": "2026-12-01",
  "author": "claude S294",
  "now": {
-  "id": "S589",
+  "id": "S590",
   "owner": "claude",
   "updated": "2026-12-01",
-  "summary": "S589: the owner played and steered - \"you have restricted movmeent, i need to be able to use a movement as a card\": MOVEMENT IS A CARD and goes ANYWHERE in the combination (up to 4 cards, 3 punches and 2 steps, a step before, between or after the punches; rule moves 2 ON; styles 50.5 / 46.8 / 53.2 and 49.0 / 48.0 / 53.2 on 4 seeds, pairings 44-56), fight4.html v0.589.5. THEN his question \"why the % donot change dependingon theposition\": THE RANGE CHANGES THE NUMBERS - a straight punch at full reach crit +10, at Close hit -10 (sweet 10, smother 10 ON; styles 52.2 / 51.0 / 47.2 and 51.8 / 47.0 / 51.5, ending early 33% and 35%), the cards follow his steps, v0.589.6. THEN \"these kind of combos need to be clear for the player\": COMBO shown in the row and the hand (v0.589.7); and \"why i do not have any defense cards ?\": the leader's GUARD card (leadGuard 1 ON on his word, v0.589.8) - with one pairing out: Silk v Iron 62.5% on the one-step bot (bar 60), to tune first. THE BLOCKER HOLE closed to about 60% with no rule changed: the house bot now reads 'he blocks where I show' across every kind of first punch (BOT gen 8, genR 0, trust 2; it was 65-88% v the pressure fighter) and the page says what was read. SEAT AUDIT on his word (\"check all responses for missing threads fromdola,grokbots,arena\"): Dola's second answer on the eight rule ideas saved (the thread he linked; the queue had kept another chat), his two 'fighter personalities' chats found and sent on as PERSONA1; Grok bots and Arena had nothing unread. Two console workers: the body hook trade is one picture, 367 one-man pictures cleaned of stray scraps. Arena runs FIGHT4THINK2.",
-  "last_working_commit": "e68fe449e",
-  "verified_playable": "fight4.html v0.589.8: whole bouts of real clicks in headless Edge after the last change at 1920x945 and 1360x633, 0 page errors, no scrolling (lowest element 916 of 945, 611 of 633); fight4_page_moves.py (punch, Step in, punch built and thrown; two steps in a row; his feet shown) ok; fight4_page_step.py and fight4_page_read.py ok; fight4_check 86 ok; lead and answer screens opened as shots.",
-  "incomplete_blocked": "The leader's Guard card is ON with Silk v Iron 62.5% on the one-step bot (bar 60). He has not said how v0.589.8 plays. OUT: the thinking bar (two-step v one-step 54.8%; Arena FIGHT4THINK2 running), the line reader v the pressure fighter at the bar (56-70%), Step back as an answer 2.2-2.8% (shortLead lifts it to 5%, bar 8), the random line 11% (bar 10), one roll moves the win chance 20 points (bar 15), Clinch 6%. Kalli, John and Maria have not answered since 28 Nov.",
-  "next_action": "FIRST (S590): HIS WORDS on fight4.html v0.589.8 (board button THE NEW FIGHT; Q-S294-363) - movement as cards anywhere, the bot that reads a habit. THEN, in this order: (0) FIGHT4GUARD: the leader's Guard card is ON on his word with Silk v Iron at 62.5% on the one-step bot (bar 60) - tune it first (cost 2 / first trade only / something for the pressure fighter; guardW 10 did not move it). (1) COLLECT Arena FIGHT4THINK2 (branch arena/756ae3b4-fightcamp-lean-lite on the lite mirror; it measured on main ba463fdf, BEFORE movement and the bot's gen / trust defaults - re-read its best switch on today's rules: node proto/twohands/core/fight4_think.mjs n=10 seed=30..33 tune=<switch>); the lead from S588 is stBack:0 with the pressure fighter's tank given back. (2) COLLECT Dola PERSONA1 (SQ356 -> ops/research/PERSONA1_DOLA.md): three boxers who fight like three different men - one boxer from it as a switch, habits tool first. (3) FIGHT4CORNER: one pick between rounds (stamina / guard / the hurt head) + the round card (punches landed this round by each man) - Dola's two answers both rank it first; a switch, a one-rep trial, round2.sh. (4) FIGHT4ANS2: Step back as an answer needs its own payoff against a leader who can now chase (2.2-2.8% of answers; shortLead 1 gives 5%). (5) the line reader v Iron (56-70%) and the bot's value of WHERE HE STANDS (a bot that ignores the new steps wins 46-56%: the same blindness as the thinking bar). (6) after his play: two fresh critics at 8 / 8, each drawing a 10/10. METHOD (S586): THE FIGHT IS AN OPEN EXCHANGE - no new rule or fix layer in core3 / core2. METHOD (S587): A NUMBER LEVER MOVED A STYLE ONLY WHEN IT CHANGED WHAT A STAMINA POINT BUYS. METHOD (S588): A HAND-PLAYED FINDING IS A GUESS UNTIL IT IS A HABIT (fight4_habits.mjs, both bots) before a rule switch. METHOD (S589, measured): BEFORE A RULE, ASK WHETHER THE BOT CAN ALREADY DO IT - the blocker hole closed with no rule once the bot read the habit as a pattern; a rule to fix it would have been fixing the instrument. A fight4 change is read on round2.sh (4 seeds, BOTH bots) AND the habits; a new OFF switch is proved by an identical sim output before and after.",
-  "next_acceptance": "He has said how v0.589.8 plays; Arena's FIGHT4THINK2 collected and its best switch re-read on today's rules; PERSONA1 collected; the corner as a measured switch.",
-  "awaiting_operator": "Your play of the new fight: 127.0.0.1:8797/fight4.html (board button THE NEW FIGHT), v0.589.8, Ctrl+F5 first. New: Step in / Step back / Circle out are cards and go anywhere in your combination (up to 4 cards); the house bot reads your habits and the page tells you when. And the numbers on your cards now change with the range: a jab or cross at full reach crits more, at Close it lands less. New since: COMBO marks on your cards, and a GUARD card in your leading hand.",
-  "what": "EARLIER: S588: the new fight's balance. Every finding of Claude's own bout became a switch and was measured; a new tool (fight4_habits) lays a hand-play trick over the bot and found THE HOLE the style table hid: a man who blocks where the first punch goes beat the pressure fighter 78-95%. Fixed in part: the bot now remembers what a man answers to each kind of first punch, and THE JUDGES SCORE A PUNCH BY ITS WEIGHT (jab 1, cross 2, overhand 3, crit +1) - styles 49 / 49 / 52 and 51 / 51.5 / 48 on 4 seeds, every pairing 44-54. The hole is smaller, not closed (65-88%). Arena built a bot that plays the next exchange too: it wins only 44-45.5% against the one-step bot, so the thinking bar (70-85) stays OUT"
+  "summary": "S590: the queue of S589, measured. GUARD CLOSED: the leader's Guard never stopped a punch (0.0-0.1 trades a bout) - it scared the other man off trading; with the Guard allowed beside TWO punches at most (guardP 2 ON) Silk v Iron went 62.5 -> 55.0 / 55.5. SEEING RED ON (Dola's PERSONA1, one trigger: a hurt pressure fighter does 15% more damage and hits 10 points less often; balance-neutral). YOUR CORNER ON (one pick between rounds: legs +4 stamina, body +5, head +5; the round card; a Ludo painting of the corner; the first build's guard pick was dead at any size). fight4.html v0.590.3, full round of today's rules on 4 seeds and both bots: styles 54.8 / 47.2 / 48.0 and 50.5 / 47.2 / 52.2, pairings 46-58, fixed lines under 5%, ending early 27.8% and 30.5%. ARENA FIGHT4THINK2 COLLECTED and read again on today's rules: its finding holds (no stamina back between exchanges + a fresh man punches sharper: the deep bot wins 66.5%, 50.5 without) but as a full round the FIXED LINES BREAK (always block 42%, always step back 41%): the house bot punches itself empty - the rule waits for a bot that values stamina. STEP BACK: a counter window when the chasing punch falls short lifts Step back from 3% to 9-13% of answers at every size, and costs the pressure fighter 4+ points at every size - OFF until the bot uses his steps (Arena FIGHT4POS1, running). PICTURES: a glove that passes behind the head is drawn whole (FIGHT4PIC4, console worker). Numbers: ops/research/FIGHT4_S590.md.",
+  "last_working_commit": "ff531066c",
+  "verified_playable": "fight4.html v0.590.3: whole bouts of real clicks in headless Edge after the last change at 1920x945 and 1360x633 (fight4_page_play 0 errors, no scrolling; fight4_page_corner, _guard, _moves, _step, _read all ok); fight4_check 102 ok; the sim with no tune plays exactly as the measured round's tune.",
+  "incomplete_blocked": "He has not said how the fight plays (last word on v0.589.8). OUT: the thinking bar (two-step v one-step 55.2%, bar 70-85), one roll moves the win chance 17.8 points (bar 15), Step back 3-4% of answers (bar 8), Clinch 5-6%; Silk v Iron 57.8 on the one-step bot (bar 60) is the pairing to watch. Arena runs FIGHT4POS1. John's OUTBOX1 and GENRE1 still unanswered (his account).",
+  "next_action": "FIRST (S591): HIS WORDS on fight4.html v0.590.3 (board button THE NEW FIGHT; Q-S294-363) - the corner between rounds, the Guard with two punches, SEEING RED. THEN: (1) COLLECT Arena FIGHT4POS1 (branch arena/83a179f9-fightcamp-lean-lite on the lite mirror, chat 01a2317f; it edits fight4_bots.mjs / fight4_habits.mjs / fight4_think.mjs: habits was changed here too (corner habits) - apply by hand; bar: plainOnly 42% or less). (2) ON THE BOT THAT USES HIS STEPS, re-read the Step back counter (pair.sh with backCounter:1 and backCounter:2,backCrit:0; S590: Step back 9-13% but Iron -4) and Silk v Iron. (3) FIGHT4ST1: the bot must value a stamina point by what it buys next exchange (a BOT switch), read under stBack:0,fresh:10,breathe:6,iron.cardio:5 with the fixed lines (S590: block 42%, back 41% - the bot gasses itself) and Arena's deep bot (66.5%); brief it for Arena the moment POS1 lands. (4) The corner: the rule-of-thumb corner picks head 2.5, legs 1.2, body 0.1 a bout - a third pick that is right more often. (5) The trade's draw order (a whole glove now sits over the other man's face) and the same glove fix for runs outside the 13 pairs. (6) PERSONA1: Silk coasts when ahead, Ghost shells after two counters - bot behaviours, after POS1. (7) After his play: two fresh critics at 8 / 8, each drawing a 10/10. METHOD lines S586-S589 unchanged; METHOD (S590, measured): A RULE THAT MAKES A RESOURCE SCARCE IS JUDGED ONLY ON A BOT THAT BUDGETS IT - under no-stamina-back the style table looked fine and the never-thinking lines won 35-42%: read the fixed lines beside every round.",
+  "next_acceptance": "He has said how v0.590.3 plays; FIGHT4POS1 collected and plainOnly at 42% or less; the Step back counter re-read on that bot; FIGHT4ST1 briefed and running.",
+  "awaiting_operator": "Your play of the new fight: 127.0.0.1:8797/fight4.html (board button THE NEW FIGHT), v0.590.3, Ctrl+F5 first. New: YOUR CORNER between rounds (one pick: legs, body or head, and what each man landed last round), the Guard goes with two punches, a hurt pressure fighter SEES RED. How does it play?",
+  "what": "EARLIER: S589: the owner played and steered - \"you have restricted movmeent, i need to be able to use a movement as a card\": MOVEMENT IS A CARD and goes ANYWHERE in the combination (up to 4 cards, 3 punches and 2 steps, a step before, between or after the punches; rule moves 2 ON; styles 50.5 / 46.8 / 53.2 and 49.0 / 48.0 / 53.2 on 4 seeds, pairings 44-56), fight4.html v0.589.5. THEN his question \"why the % donot change dependingon theposition\": THE RANGE CHANGES THE NUMBERS - a straight punch at full reach crit +10, at Close hit -10 (sweet 10, smother 10 ON; styles 52.2 / 51.0 / 47.2 and 51.8 / 47.0 / 51.5, ending early 33% and 35%), the cards follow his steps, v0.589.6. THEN \"these kind of combos need to be clear for the player\": COMBO shown in the row and the hand (v0.589.7); and \"why i do not have any defense cards ?\": the leader's GUARD card (leadGuard 1 ON on his word, v0.589.8) - with one pairing out: Silk v Iron 62.5% on the one-step bot (bar 60), to tune first. THE BLOCKER HOLE closed to about 60% with no rule changed: the house bot now reads 'he blocks where I show' across every kind of first punch (BOT gen 8, genR 0, trust 2; it was 65-88% v the pressure fighter) and the page says what was read. SEAT AUDIT on his word (\"check all responses for missing threads fromdola,grokbots,arena\"): Dola's second answer on the eight rule ideas saved (the thread he linked; the queue had kept another chat), his two 'fighter personalities' chats found and sent on as PERSONA1; Grok bots and "
  },
- "next": "S590: see NEXT_SESSION_PROMPT.md - his words on fight4.html v0.589.5; collect Arena FIGHT4THINK2 and Dola PERSONA1; the corner between rounds; Step back's payoff; the line reader; two critics at 8.",
+ "next": "S591: see NEXT_SESSION_PROMPT.md - his words on fight4.html v0.590.3; collect Arena FIGHT4POS1; Step back counter on the new bot; the bot's stamina value (FIGHT4ST1); the trade's draw order.",
  "assessment": {
   "source": "Codex deep audit + Cursor televised-MMA gap assessment, both 2026-09-12",
   "bars": [
@@ -2612,6 +2612,11 @@
    "date": "2026-12-01",
    "what": "S589: the owner played and steered - \"you have restricted movmeent, i need to be able to use a movement as a card\": MOVEMENT IS A CARD and goes ANYWHERE in the combination (up to 4 cards, 3 punches and 2 steps, a step before, between or after the punches; rule moves 2 ON; styles 50.5 / 46.8 / 53.2 and 49.0 / 48.0 / 53.2 on 4 seeds, pairings 44-56), fight4.html v0.589.5. THEN his question \"why the % donot change dependingon theposition\": THE RANGE CHANGES THE NUMBERS - a straight punch at full reach crit +10, at Close hit -10 (sweet 10, smother 10 ON; styles 52.2 / 51.0 / 47.2 and 51.8 / 47.0 / 51.5, ending early 33% and 35%), the cards follow his steps, v0.589.6. THEN \"these kind of combos need to be clear for the player\": COMBO shown in the row and the hand (v0.589.7); and \"why i do not have any defense cards ?\": the leader's GUARD card (leadGuard 1 ON on his word, v0.589.8) - with one pairing out: Silk v Iron 62.5% on the one-step bot (bar 60), to tune first. THE BLOCKER HOLE closed to about 60% with no rule changed: the house bot now reads 'he blocks where I show' across every kind of first punch (BOT gen 8, genR 0, trust 2; it was 65-88% v the pressure fighter) and the page says what was read. SEAT AUDIT on his word (\"check all responses for missing threads fromdola,grokbots,arena\"): Dola's second answer on the eight rule ideas saved (the thread he linked; the queue had kept another chat), his two 'fighter personalities' chats found and sent on as PERSONA1; Grok bots and Arena had nothing unread. Two console workers: the body hook trade is one picture, 367 one-man pictures cleaned of stray scraps. Arena runs FIGHT4THINK2.",
    "commit": "e68fe449e"
+  },
+  {
+   "id": "S590",
+   "date": "2026-12-01",
+   "what": "S590: the queue of S589, measured. GUARD CLOSED: the leader's Guard never stopped a punch (0.0-0.1 trades a bout) - it scared the other man off trading; with the Guard allowed beside TWO punches at most (guardP 2 ON) Silk v Iron went 62.5 -> 55.0 / 55.5. SEEING RED ON (Dola's PERSONA1, one trigger: a hurt pressure fighter does 15% more damage and hits 10 points less often; balance-neutral). YOUR CORNER ON (one pick between rounds: legs +4 stamina, body +5, head +5; the round card; a Ludo painting of the corner; the first build's guard pick was dead at any size). fight4.html v0.590.3, full round of today's rules on 4 seeds and both bots: styles 54.8 / 47.2 / 48.0 and 50.5 / 47.2 / 52.2, pairings 46-58, fixed lines under 5%, ending early 27.8% and 30.5%. ARENA FIGHT4THINK2 COLLECTED and read again on today's rules: its finding holds (no stamina back between exchanges + a fresh man punches sharper: the deep bot wins 66.5%, 50.5 without) but as a full round the FIXED LINES BREAK (always block 42%, always step back 41%): the house bot punches itself empty - the rule waits for a bot that values stamina. STEP BACK: a counter window when the chasing punch falls short lifts Step back from 3% to 9-13% of answers at every size, and costs the pressure fighter 4+ points at every size - OFF until the bot uses his steps (Arena FIGHT4POS1, running). PICTURES: a glove that passes behind the head is drawn whole (FIGHT4PIC4, console worker). Numbers: ops/research/FIGHT4_S590.md."
   }
  ],
  "blocked_on_operator": [],
@@ -5530,7 +5535,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-01 08:40 board_sync",
+  "updated": "2026-12-01 S590",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5743,7 +5748,19 @@
    "S589E": "S589: the range changes the numbers (your question) - a straight punch at full reach crits more, at Close it lands less; your cards follow your steps, v0.589.6",
    "S589G": "S589: a defence card when you lead (your ask) - GUARD stops his Trade; in, with one pairing to tune, v0.589.8",
    "S589F": "S589: combos are in view (your ask) - COMBO +10 / +20 on the cards that chain, the crit shown with the combo, v0.589.7",
-   "FIGHT4GUARD": "New fight: the Guard card you asked for is in, but it lets the out-fighter beat the pressure fighter 62% (bar 60) - tune it"
+   "FIGHT4GUARD": "New fight: the Guard card you asked for is in, but it lets the out-fighter beat the pressure fighter 62% (bar 60) - tune it",
+   "FIGHT4PLAY3": "Your play: the new fight v0.590.3 (board button THE NEW FIGHT) - your corner between rounds, the Guard with two punches, a hurt pressure fighter sees red. How does it play?",
+   "FIGHT4POS1": "New fight: the house bot must value where he stands - collect Arena's run (a man who never uses the steps wins 46-56% today, bar 42)",
+   "FIGHT4ANS3": "New fight: Step back with a counter when the chasing punch falls short (Step back 3% -> 9-13% of answers) - read again on the bot that uses his steps; alone it costs the pressure fighter 4 points",
+   "FIGHT4ST1": "New fight: planning ahead - the bot must budget stamina before no-stamina-back between exchanges can go on (the planning bot wins 66%, but today's bot punches itself empty)",
+   "FIGHT4CORNER2": "New fight: the corner's third pick - the body pick is right once in ten bouts; make it a real choice",
+   "FIGHT4PIC5": "Fight pictures: in a trade the whole glove now sits over the other man's face - fix who is drawn in front; the same glove fix for the other runs",
+   "PERSONA2": "Personalities: the out-fighter coasts when ahead, the counter-puncher shells up after two counters - as bot behaviours with a tell",
+   "S590D": "S590: your corner between rounds is in - one pick (legs, body, head) and the round card, v0.590.3",
+   "S590C": "S590: a hurt pressure fighter sees red (harder, wilder) - the first personality trigger, from Dola's answer",
+   "S590B": "S590: the Guard goes with two punches - the out-fighter v pressure fighter pairing back to 55% (it was 62)",
+   "S590A": "S590: Arena's planning study collected - the rule works for a planning bot (66%), waits for a bot that budgets stamina",
+   "S590E": "S590: fight pictures - a glove that passes behind the head is drawn whole"
   },
   "working_now": [
    {
@@ -5759,54 +5776,54 @@
     "run": "GENRE1"
    },
    {
-    "title": "New fight: planning ahead must pay - why the bot that plans loses, and which rule makes a saved stamina point worth more later",
-    "who": "Arena (cloud; chat 01a23009 in the built-in browser pane)",
-    "started": "2026-12-01T07:17",
-    "run": "FIGHT4THINK2"
+    "title": "New fight: the house bot must value where he stands - a man who never uses the steps should lose clearly (he wins 46-56% today)",
+    "who": "Arena (cloud; chat 01a2317f in the built-in browser pane)",
+    "started": "2026-12-01T14:06",
+    "run": "FIGHT4POS1"
    }
   ],
   "next": [
    {
-    "id": "FIGHT4PLAY2",
+    "id": "FIGHT4PLAY3",
     "who": "operator",
-    "title": "Your play: the new fight v0.589.8 (board button THE NEW FIGHT) - movement cards, the range changes the numbers, COMBO marks, a Guard card when you lead. How does it play?",
+    "title": "Your play: the new fight v0.590.3 (board button THE NEW FIGHT) - your corner between rounds, the Guard with two punches, a hurt pressure fighter sees red. How does it play?",
     "after": ""
    },
    {
-    "id": "FIGHT4GUARD",
-    "who": "claude",
-    "title": "New fight: the Guard card you asked for is in, but it lets the out-fighter beat the pressure fighter 62% (bar 60) - tune it",
-    "after": ""
-   },
-   {
-    "id": "FIGHT4THINK2",
+    "id": "FIGHT4POS1",
     "who": "arena",
-    "title": "New fight: planning ahead must pay - collect Arena's run and re-read its best rule on today's rules (bar 70-85, today 55)",
+    "title": "New fight: the house bot must value where he stands - collect Arena's run (a man who never uses the steps wins 46-56% today, bar 42)",
     "after": "Arena's run"
    },
    {
-    "id": "PERSONA1",
-    "who": "dola",
-    "title": "Three boxers who fight like three different men - collect Dola's design, then one boxer as a measured switch",
-    "after": "Dola's answer"
+    "id": "FIGHT4ANS3",
+    "who": "claude",
+    "title": "New fight: Step back with a counter when the chasing punch falls short (Step back 3% -> 9-13% of answers) - read again on the bot that uses his steps; alone it costs the pressure fighter 4 points",
+    "after": "FIGHT4POS1"
    },
    {
-    "id": "FIGHT4CORNER",
+    "id": "FIGHT4ST1",
+    "who": "arena",
+    "title": "New fight: planning ahead - the bot must budget stamina before no-stamina-back between exchanges can go on (the planning bot wins 66%, but today's bot punches itself empty)",
+    "after": "FIGHT4POS1"
+   },
+   {
+    "id": "FIGHT4CORNER2",
     "who": "claude",
-    "title": "New fight: the corner - one pick between rounds (stamina, guard or the hurt head) and the round card (punches landed this round)",
+    "title": "New fight: the corner's third pick - the body pick is right once in ten bouts; make it a real choice",
+    "after": "your play"
+   },
+   {
+    "id": "FIGHT4PIC5",
+    "who": "claude",
+    "title": "Fight pictures: in a trade the whole glove now sits over the other man's face - fix who is drawn in front; the same glove fix for the other runs",
     "after": ""
    },
    {
-    "id": "FIGHT4ANS2",
+    "id": "PERSONA2",
     "who": "claude",
-    "title": "New fight: Step back as an answer needs its own payoff now that the leader can chase (2-3% of answers; bar 8)",
-    "after": ""
-   },
-   {
-    "id": "FIGHT4READ",
-    "who": "claude",
-    "title": "New fight: the man who slips the straight punch and rolls the hook still beats the pressure fighter 56-70% - and the bot does not value where he stands",
-    "after": ""
+    "title": "Personalities: the out-fighter coasts when ahead, the counter-puncher shells up after two counters - as bot behaviours with a tell",
+    "after": "FIGHT4POS1"
    },
    {
     "id": "FIGHT4CRIT",
@@ -6456,6 +6473,36 @@
   },
   "done_recently": [
    {
+    "id": "S590D",
+    "who": "claude",
+    "title": "S590: your corner between rounds is in - one pick (legs, body, head) and the round card, v0.590.3",
+    "after": ""
+   },
+   {
+    "id": "S590C",
+    "who": "claude",
+    "title": "S590: a hurt pressure fighter sees red (harder, wilder) - the first personality trigger, from Dola's answer",
+    "after": ""
+   },
+   {
+    "id": "S590B",
+    "who": "claude",
+    "title": "S590: the Guard goes with two punches - the out-fighter v pressure fighter pairing back to 55% (it was 62)",
+    "after": ""
+   },
+   {
+    "id": "S590A",
+    "who": "claude",
+    "title": "S590: Arena's planning study collected - the rule works for a planning bot (66%), waits for a bot that budgets stamina",
+    "after": ""
+   },
+   {
+    "id": "S590E",
+    "who": "claude",
+    "title": "S590: fight pictures - a glove that passes behind the head is drawn whole",
+    "after": ""
+   },
+   {
     "id": "S589G",
     "who": "claude",
     "title": "S589: a defence card when you lead (your ask) - GUARD stops his Trade; in, with one pairing to tune, v0.589.8",
@@ -6495,34 +6542,6 @@
     "id": "S589D",
     "who": "agent",
     "title": "S589: the body hook trade is one picture and 367 one-man pictures are clean of stray scraps (two console workers), v0.589.1 and .4",
-    "after": ""
-   },
-   {
-    "title": "New fight: no frayed scraps beside a man - clean the one-man pictures (found on the body hook trade)",
-    "who": "Opus 5.5 console worker (PC, terminal tab; pictures only, no render)",
-    "when": "2026-12-01"
-   },
-   {
-    "title": "New fight: the last trade without its own picture - blue's landed body hook (a pose change, three renders, the one-man cut)",
-    "who": "Opus 5.5 console worker (PC, terminal tab c1; a pose fix + 3 renders on the hidden desktop)",
-    "when": "2026-12-01"
-   },
-   {
-    "id": "S588E",
-    "who": "claude",
-    "title": "S588: the judges score a punch by its weight (jab 1, cross 2, overhand 3) - the flattest balance table so far, all three styles 48-52%",
-    "after": ""
-   },
-   {
-    "id": "S588D",
-    "who": "claude",
-    "title": "S588: found the hole my own bout missed - a man who only blocks beat the pressure fighter 9 times in 10; now about 3 in 4, still open",
-    "after": ""
-   },
-   {
-    "id": "S588C",
-    "who": "agent",
-    "title": "S588: a trade is ONE picture, both men punching at once (two console workers, no render), v0.588.1 and .3",
     "after": ""
    }
   ],
@@ -6571,7 +6590,7 @@
    "_codex_out": "Operator S227: 'codex out of the rotation when it finishes the current tasks' - OFFBAKE1B, GYMLOOK3B, ROOMS3B finish and are collected; then rooms (ROOMS3C office, ROOMS3D physio) and gym floor (GYMPLAY1) move to cloud Cursor, animation items are re-seated by Claude.",
    "_codex_replaced": "Operator S228: 'you take the tasks of codex from now on ? use more ludo for code and if possible ludo replace codex ?' -> LUDO writes the code (every round asks for complete paste-ready GDScript, part E); CLAUDE integrates on the PC (wires it in, tests, game-camera stills, Cascadeur, merges) - Ludo cannot run Godot/tests/Cascadeur. Cloud Cursor = UI builds, Arena = pure modules + tests. Codex: NO tasks."
   },
-  "session_started": "S588",
+  "session_started": "S590",
   "maps": [
    {
     "title": "The map: where we are, who works on what, every screen, the approved menus",
@@ -6612,64 +6631,6 @@
   "map": {
    "done_earlier": [
     {
-     "text": "Dola's genre study collected",
-     "who": "agent"
-    },
-    {
-     "text": "A switch for each bout finding",
-     "who": "claude"
-    },
-    {
-     "text": "Bot remembers what he was shown",
-     "who": "claude"
-    },
-    {
-     "text": "Trade = one picture (v0.588.1)",
-     "who": "agent"
-    },
-    {
-     "text": "Damage numbers orange (v0.588.2)",
-     "who": "claude"
-    },
-    {
-     "text": "Every trade one picture (v0.588.3)",
-     "who": "agent"
-    },
-    {
-     "text": "Judges score a punch by weight",
-     "who": "claude"
-    },
-    {
-     "text": "Arena's deep bot: 45%, bar out",
-     "who": "agent"
-    },
-    {
-     "text": "New fight designed + measured",
-     "who": "claude"
-    },
-    {
-     "text": "fight4.html playable (v0.587.1)",
-     "who": "claude"
-    },
-    {
-     "text": "Played a whole bout: rated 5/6.5/7",
-     "who": "claude"
-    },
-    {
-     "text": "Played v Dola; new fight planned",
-     "who": "claude"
-    },
-    {
-     "text": "New fight approved by you",
-     "who": "operator"
-    },
-    {
-     "text": "Knockdown + get-up on core3",
-     "who": "claude"
-    }
-   ],
-   "done_session": [
-    {
      "text": "Movement cards anywhere v0.589.5",
      "who": "claude"
     },
@@ -6700,16 +6661,58 @@
     {
      "text": "Guard card when you lead v0.589.8",
      "who": "claude"
+    },
+    {
+     "text": "Dola's genre study collected",
+     "who": "agent"
+    },
+    {
+     "text": "A switch for each bout finding",
+     "who": "claude"
+    },
+    {
+     "text": "Bot remembers what he was shown",
+     "who": "claude"
+    },
+    {
+     "text": "Trade = one picture (v0.588.1)",
+     "who": "agent"
+    },
+    {
+     "text": "Damage numbers orange (v0.588.2)",
+     "who": "claude"
+    },
+    {
+     "text": "Every trade one picture (v0.588.3)",
+     "who": "agent"
+    }
+   ],
+   "done_session": [
+    {
+     "text": "Guard: 2 punches, pairing 55%",
+     "who": "claude"
+    },
+    {
+     "text": "Seeing red: first personality",
+     "who": "claude"
+    },
+    {
+     "text": "Your corner + round card v0.590.3",
+     "who": "claude"
+    },
+    {
+     "text": "Arena planning study collected",
+     "who": "claude"
+    },
+    {
+     "text": "Glove behind head drawn whole",
+     "who": "claude"
     }
    ],
    "now": [
     {
-     "text": "Planning must pay: Arena",
-     "who": "agent"
-    },
-    {
-     "text": "Fighter personalities: Dola",
-     "who": "agent"
+     "text": "Bot values his range: Arena",
+     "who": "claude"
     }
    ],
    "next": [
@@ -6738,27 +6741,27 @@
      "who": "operator"
     },
     {
-     "text": "Corner between rounds + round card",
-     "who": "claude"
-    },
-    {
-     "text": "Step back needs its own payoff",
-     "who": "claude"
-    },
-    {
      "text": "Two fresh critics at 8+",
      "who": "claude"
     },
     {
-     "text": "Your play: fight v0.589.8",
+     "text": "Your play: fight v0.590.3",
      "who": "operator"
     },
     {
-     "text": "Guard card: tune Silk v Iron 62%",
+     "text": "Step back counter on the new bot",
+     "who": "claude"
+    },
+    {
+     "text": "Bot budgets stamina (planning)",
+     "who": "agent"
+    },
+    {
+     "text": "Trade: who is drawn in front",
      "who": "claude"
     }
    ],
-   "session": "S589",
+   "session": "S590",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [
@@ -7390,9 +7393,9 @@
  },
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
- "last_working_commit": "e68fe449e",
- "next_action": "FIRST (S590): HIS WORDS on fight4.html v0.589.8 (board button THE NEW FIGHT; Q-S294-363) - movement as cards anywhere, the bot that reads a habit. THEN, in this order: (0) FIGHT4GUARD: the leader's Guard card is ON on his word with Silk v Iron at 62.5% on the one-step bot (bar 60) - tune it first (cost 2 / first trade only / something for the pressure fighter; guardW 10 did not move it). (1) COLLECT Arena FIGHT4THINK2 (branch arena/756ae3b4-fightcamp-lean-lite on the lite mirror; it measured on main ba463fdf, BEFORE movement and the bot's gen / trust defaults - re-read its best switch on today's rules: node proto/twohands/core/fight4_think.mjs n=10 seed=30..33 tune=<switch>); the lead from S588 is stBack:0 with the pressure fighter's tank given back. (2) COLLECT Dola PERSONA1 (SQ356 -> ops/research/PERSONA1_DOLA.md): three boxers who fight like three different men - one boxer from it as a switch, habits tool first. (3) FIGHT4CORNER: one pick between rounds (stamina / guard / the hurt head) + the round card (punches landed this round by each man) - Dola's two answers both rank it first; a switch, a one-rep trial, round2.sh. (4) FIGHT4ANS2: Step back as an answer needs its own payoff against a leader who can now chase (2.2-2.8% of answers; shortLead 1 gives 5%). (5) the line reader v Iron (56-70%) and the bot's value of WHERE HE STANDS (a bot that ignores the new steps wins 46-56%: the same blindness as the thinking bar). (6) after his play: two fresh critics at 8 / 8, each drawing a 10/10. METHOD (S586): THE FIGHT IS AN OPEN EXCHANGE - no new rule or fix layer in core3 / core2. METHOD (S587): A NUMBER LEVER MOVED A STYLE ONLY WHEN IT CHANGED WHAT A STAMINA POINT BUYS. METHOD (S588): A HAND-PLAYED FINDING IS A GUESS UNTIL IT IS A HABIT (fight4_habits.mjs, both bots) before a rule switch. METHOD (S589, measured): BEFORE A RULE, ASK WHETHER THE BOT CAN ALREADY DO IT - the blocker hole closed with no rule once the bot read the habit as a pattern; a rule to fix it would have been fixing the instrument. A fight4 change is read on round2.sh (4 seeds, BOTH bots) AND the habits; a new OFF switch is proved by an identical sim output before and after.",
- "next_acceptance": "He has played fight4.html v0.588.4 and said how it feels; no habit over 65% in any pairing; the thinking bar read again after a stamina rule; Step back above 8% of answers with the styles in 42-58.",
+ "last_working_commit": "ff531066c",
+ "next_action": "FIRST (S591): HIS WORDS on fight4.html v0.590.3 (board button THE NEW FIGHT; Q-S294-363) - the corner between rounds, the Guard with two punches, SEEING RED. THEN: (1) COLLECT Arena FIGHT4POS1 (branch arena/83a179f9-fightcamp-lean-lite on the lite mirror, chat 01a2317f; it edits fight4_bots.mjs / fight4_habits.mjs / fight4_think.mjs: habits was changed here too (corner habits) - apply by hand; bar: plainOnly 42% or less). (2) ON THE BOT THAT USES HIS STEPS, re-read the Step back counter (pair.sh with backCounter:1 and backCounter:2,backCrit:0; S590: Step back 9-13% but Iron -4) and Silk v Iron. (3) FIGHT4ST1: the bot must value a stamina point by what it buys next exchange (a BOT switch), read under stBack:0,fresh:10,breathe:6,iron.cardio:5 with the fixed lines (S590: block 42%, back 41% - the bot gasses itself) and Arena's deep bot (66.5%); brief it for Arena the moment POS1 lands. (4) The corner: the rule-of-thumb corner picks head 2.5, legs 1.2, body 0.1 a bout - a third pick that is right more often. (5) The trade's draw order (a whole glove now sits over the other man's face) and the same glove fix for runs outside the 13 pairs. (6) PERSONA1: Silk coasts when ahead, Ghost shells after two counters - bot behaviours, after POS1. (7) After his play: two fresh critics at 8 / 8, each drawing a 10/10. METHOD lines S586-S589 unchanged; METHOD (S590, measured): A RULE THAT MAKES A RESOURCE SCARCE IS JUDGED ONLY ON A BOT THAT BUDGETS IT - under no-stamina-back the style table looked fine and the never-thinking lines won 35-42%: read the fixed lines beside every round.",
+ "next_acceptance": "He has said how v0.590.3 plays; FIGHT4POS1 collected and plainOnly at 42% or less; the Step back counter re-read on that bot; FIGHT4ST1 briefed and running.",
  "superseded_archive": [
   {
    "id": "GUARDV4",

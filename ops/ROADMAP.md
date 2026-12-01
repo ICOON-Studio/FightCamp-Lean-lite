@@ -8,13 +8,13 @@ Updated 2026-12-01 by claude S294.
 
 ## Now
 
-**S589 — ?** *(claude)*
+**S590 — ?** *(claude)*
 
-S589: the owner played and steered - "you have restricted movmeent, i need to be able to use a movement as a card": MOVEMENT IS A CARD and goes ANYWHERE in the combination (up to 4 cards, 3 punches and 2 steps, a step before, between or after the punches; rule moves 2 ON; styles 50.5 / 46.8 / 53.2 and 49.0 / 48.0 / 53.2 on 4 seeds, pairings 44-56), fight4.html v0.589.5. THEN his question "why the % donot change dependingon theposition": THE RANGE CHANGES THE NUMBERS - a straight punch at full reach crit +10, at Close hit -10 (sweet 10, smother 10 ON; styles 52.2 / 51.0 / 47.2 and 51.8 / 47.0 / 51.5, ending early 33% and 35%), the cards follow his steps, v0.589.6. THEN "these kind of combos need to be clear for the player": COMBO shown in the row and the hand (v0.589.7); and "why i do not have any defense cards ?": the leader's GUARD card (leadGuard 1 ON on his word, v0.589.8) - with one pairing out: Silk v Iron 62.5% on the one-step bot (bar 60), to tune first. THE BLOCKER HOLE closed to about 60% with no rule changed: the house bot now reads 'he blocks where I show' across every kind of first punch (BOT gen 8, genR 0, trust 2; it was 65-88% v the pressure fighter) and the page says what was read. SEAT AUDIT on his word ("check all responses for missing threads fromdola,grokbots,arena"): Dola's second answer on the eight rule ideas saved (the thread he linked; the queue had kept another chat), his two 'fighter personalities' chats found and sent on as PERSONA1; Grok bots and Arena had nothing unread. Two console workers: the body hook trade is one picture, 367 one-man pictures cleaned of stray scraps. Arena runs FIGHT4THINK2.
+S590: the queue of S589, measured. GUARD CLOSED: the leader's Guard never stopped a punch (0.0-0.1 trades a bout) - it scared the other man off trading; with the Guard allowed beside TWO punches at most (guardP 2 ON) Silk v Iron went 62.5 -> 55.0 / 55.5. SEEING RED ON (Dola's PERSONA1, one trigger: a hurt pressure fighter does 15% more damage and hits 10 points less often; balance-neutral). YOUR CORNER ON (one pick between rounds: legs +4 stamina, body +5, head +5; the round card; a Ludo painting of the corner; the first build's guard pick was dead at any size). fight4.html v0.590.3, full round of today's rules on 4 seeds and both bots: styles 54.8 / 47.2 / 48.0 and 50.5 / 47.2 / 52.2, pairings 46-58, fixed lines under 5%, ending early 27.8% and 30.5%. ARENA FIGHT4THINK2 COLLECTED and read again on today's rules: its finding holds (no stamina back between exchanges + a fresh man punches sharper: the deep bot wins 66.5%, 50.5 without) but as a full round the FIXED LINES BREAK (always block 42%, always step back 41%): the house bot punches itself empty - the rule waits for a bot that values stamina. STEP BACK: a counter window when the chasing punch falls short lifts Step back from 3% to 9-13% of answers at every size, and costs the pressure fighter 4+ points at every size - OFF until the bot uses his steps (Arena FIGHT4POS1, running). PICTURES: a glove that passes behind the head is drawn whole (FIGHT4PIC4, console worker). Numbers: ops/research/FIGHT4_S590.md.
 
 ## Next
 
-S590: see NEXT_SESSION_PROMPT.md - his words on fight4.html v0.589.5; collect Arena FIGHT4THINK2 and Dola PERSONA1; the corner between rounds; Step back's payoff; the line reader; two critics at 8.
+S591: see NEXT_SESSION_PROMPT.md - his words on fight4.html v0.590.3; collect Arena FIGHT4POS1; Step back counter on the new bot; the bot's stamina value (FIGHT4ST1); the trade's draw order.
 
 ## Where the game actually is
 
@@ -478,3 +478,4 @@ LATER IN S500 (main 20f803461, after his two notes on the fight): (a) his "can y
 |  |  | **S587**  |  |  | *none yet* |  |
 |  |  | **S588**  |  |  | *none yet* |  |
 |  |  | **S589**  |  |  | *none yet* |  |
+|  |  | **S590**  |  |  | *none yet* |  |

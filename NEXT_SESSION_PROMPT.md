@@ -1,3 +1,77 @@
+# S591 handover (written 2026-12-01, S590 - Fable 5.2)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/FIGHT4_S590.md` (every
+number of S590, ten short sections) and `ops/research/S590_DIGEST.md`. The page server 8797 comes back by itself (else
+`python proto/cardgame/serve.py 8797 twohands` in a terminal tab).
+
+## METHOD (S586, unchanged): THE FIGHT IS AN OPEN EXCHANGE - one man leads and shows his attack, the other answers what he sees, every option shows its numbers (hit %, crit %, crit damage). NO NEW RULE OR FIX LAYER IN core3 / core2.
+## METHOD (S587, measured): A NUMBER LEVER MOVED A STYLE ONLY WHEN IT CHANGED WHAT A STAMINA POINT BUYS.
+## METHOD (S588, measured): A HAND-PLAYED FINDING IS A GUESS UNTIL IT IS A HABIT (`fight4_habits.mjs n=80`, both bots).
+## METHOD (S589, measured): BEFORE A RULE, ASK WHETHER THE BOT CAN ALREADY DO IT. A fight4 change is read on `sh ops/research/s589_fight4/round2.sh <name> "<tune>"` (4 seeds, BOTH bots; several: `queue2.sh 3 <name=tune> ...`) AND the habits. A new OFF switch goes in only with the no-tune sim output identical before and after.
+## METHOD (S590, measured): A RULE THAT MAKES A RESOURCE SCARCE IS JUDGED ONLY ON A BOT THAT BUDGETS IT, AND THE FIXED LINES ARE READ BESIDE EVERY ROUND - under "no stamina back between exchanges" the style table looked fine (48.5 / 50.8 / 51.0) while a man who only blocks won 42% and one who only steps back 41%: the house bot punches itself empty. Arena's deep bot wins 66.5% under the same rule. The rule waits for the instrument.
+
+## S591: DO THESE FIRST
+1. HIS WORDS on `fight4.html` v0.590.3 (http://127.0.0.1:8797/fight4.html, board button "THE NEW FIGHT (fight4)",
+   Q-S294-363). New since v0.589.8: YOUR CORNER between rounds (one pick: LEGS +4 stamina, BODY +5, HEAD +5; a
+   painting of the corner; THE ROUND CARD = what each man landed last round; his corner's pick is shown), the GUARD
+   goes with TWO punches at most (a third punch takes it out, the grey card says why), a hurt pressure fighter SEES
+   RED (15% more damage, hit -10, a tag under his bars). He steers by playing: act on his line the same turn.
+2. COLLECT ARENA FIGHT4POS1 (chat 01a2317f in the built-in browser pane; branch `arena/83a179f9-fightcamp-lean-lite`
+   on https://github.com/ICOON-Studio/FightCamp-Lean-lite; brief `ops/research/TASK_FIGHT4POS1.md`). It edits
+   `fight4_bots.mjs` (OFF `BOT` switches), `fight4_habits.mjs`, `fight4_think.mjs`. `fight4_habits.mjs` was changed
+   here after it cloned (the corner habits, `G.cornerOf` in `bout`) and the rules gained defaults (`guardP 2`,
+   `redDmg 15`, `redHit 10`, `corner 1`): take its bots edits by hand, re-read its best switch on TODAY's rules
+   (`node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=plainOnly tune=bot.<switch>` and `opp=level2`,
+   bar 42% or less; then a `round2.sh`). Its first finding in the chat: the sampler gives only 30 slots to all
+   non-plain plans, and `pos()` ignores the range bonuses in `odds()`.
+3. ON THE BOT THAT USES HIS STEPS: the Step back counter again
+   (`IDS=silk,iron,ghost sh ops/research/s590_fight4/pair.sh a=backCounter:1 b=backCounter:2,backCrit:0`, then a
+   `round2.sh`). S590: Step back 3% -> 9-13% of answers at every size, the pressure fighter -4 points at every size
+   (Iron 44.5-45.8, 37-43 with a cross allowed and the counter crit). OFF. The page is ready for it (the counter screen
+   says HE FELL SHORT, the Step back card gains a line) - both show only with the switch on.
+4. FIGHT4ST1 for Arena the moment POS1 lands: the bot must value a stamina point by what it buys next exchange (a
+   `BOT` switch; `value()` prices it at 0.5 against 1 for a point of damage), read under
+   `stBack:0,fresh:10,breathe:6,iron.cardio:5` with the fixed lines (bar under 10 each; S590: block 42.2, back 41.2,
+   the same combination 38.5, clinch 35.2, "none" 11% of answers) and against the deep bot (66.5%). Only then is the
+   planning set a candidate for ON.
+5. THE CORNER'S THIRD PICK: the rule-of-thumb corner picks head 2.5 times a bout, legs 1.2, body 0.1; always-legs
+   wins 48-52%, always-head 46-48, always-body 41-45 against it. The guard pick of the first build was dead at any
+   size (43-44% at +3 and +6). After his play: a third pick that is right more often, and the bot picking by value.
+6. PICTURES (the animation item): in a trade the page draws the man who landed in front, so a whole glove can sit over
+   the other man's face where the take had it just behind his head (`docs/FIGHT4PIC4_RESULT.md`, "Still not right") -
+   a draw-order rule in `fight4.html`; and the same solo-render fix for runs outside the 13 pairs
+   (`tools/pics2d_anim.gd ... solo=1`, then `layers_cut.py only=<run> solo=<folder>`). Renders only with his game
+   closed (`tasklist | grep -i archeage`).
+7. PERSONA1, the rest: Silk coasts when ahead, Ghost shells up after two counters - bot behaviours with a tell
+   (`ops/research/PERSONA1_DOLA.md`, checked note on top), after POS1.
+8. After his play: two fresh critics at 8 depth / 8 play (one code-checked), CRITIC_PACK first, each draws a 10/10.
+9. NOT NOW: the run between fights; core3 / core2.
+
+## State at the end of S590
+- ON (v0.590.3, `fight4_check.mjs` = 102): everything of S589 plus `guardP 2`, `redDmg 15, redHit 10`, `corner 1`
+  (`cornerSt 4, cornerBody 5, cornerHead 5`). 4 seeds on both bots (`round_allon.log`): styles 54.8 / 47.2 / 48.0 and
+  50.5 / 47.2 / 52.2, pairings 46-58 (Silk v Iron 57.8 on the one-step bot: the one to watch), fixed lines under 5%,
+  ending early 27.8% and 30.5%.
+- OFF with numbers in FIGHT4_S590.md: `backCounter` / `backCrit`, `stCap`, `fresh`, `leadCrit` (Arena's three),
+  `guardCost 2` (the two-step bot stays at 61.2), `guardHit`, the planning set.
+- OUT: two-step v one-step 55.2% (bar 70-85), one roll moves the win chance 17.8 points (bar 15), Step back 3-4% of
+  answers (bar 8), Clinch 5-6%.
+- Tools of S590: `ops/research/s590_fight4/pair.sh` (pairings only, 4 seeds, one bot: a 3-minute screen that reads
+  about +-6 - never a verdict), `think4x.sh` (the deep bot at 4x), `hab.sh` (habits on 2 seeds);
+  `proto/twohands/tools/fight4_page_corner.py <out>` (the corner with real clicks at both sizes).
+- Page tests after any page edit: write a patch as a file (heredocs with quotes break here), extract the module and
+  `node --check` it, then `fight4_page_play.py <out> 1920 945 250 <seed>` and `... 1360 633 200 <seed>`,
+  `fight4_page_corner.py`, `_guard.py`, `_moves.py`, `_step.py`, `_read.py <out> 8` - and OPEN a shot.
+- Seats: Arena is launched from the built-in pane (repo and branch preselected after ~15 s; the first read of the
+  page comes back empty - wait and read again). A console worker
+  (`ops\Tools\claude_cm.ps1 --model claude-opus-5-5 --permission-mode auto "<prompt>"` through run_in_terminal) did
+  the picture task in 37 minutes; the grey line in its tab afterwards is a suggestion, not his words. John (OUTBOX1,
+  GENRE1) has still written nothing: his account. Ludo painted the corner (1 credit; `ludo image create
+  --aspect-ratio ar_16_9`; 603 credits left, plan to about 11 Dec).
+- E: free space fell 56 -> 30 GB for some minutes and the watchdog read RED on slow writes: it was Steam (28 GB
+  written), not a session job; it came back to 56 GB by itself. A queue script waits on RED and goes on.
+- The Godot game was not touched: no export this session.
+
 # S590 handover (written 2026-12-01, S589 - Fable 5.2)
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S589_DIGEST.md` and

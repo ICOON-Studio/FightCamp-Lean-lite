@@ -270,6 +270,14 @@
      "globs": [
       "ops/previews/s552_ringanim/*.png"
      ]
+    },
+    {
+     "id": "s590_corner",
+     "title": "S590: the corner between rounds (switch, not ON yet)",
+     "kind": "gallery",
+     "globs": [
+      "ops/previews/s590_corner/corner_guard_1920.png"
+     ]
     }
    ]
   },

@@ -1,0 +1,16 @@
+FIGHT4_SIM n=30 seed=32 level=1 N=60 tune=guardP:2,redDmg:15,redHit:10 bouts=60 (12 s)
+win %: ghost 48%, iron 52%; ending early 43%, draws 0%
+how: the judges 50%, knockout 43%, the judges (level on rounds: more damage done) 7%
+a bout: knockdowns 0.6, crits a man 4.7, lead changes 16.1 of 25.1 exchanges, breaths 1.1, clinches 0.8, guard breaks 0.5, stamina left at the end 14%
+the lead: ghost 58%, iron 42%
+a man a bout: ghost damage 97, thrown 30, landed 15, crits 5.5; iron damage 106, thrown 23, landed 9, crits 3.9
+punches 3197 (leader 2429): hit 28%, crit 18%, blocked 17%, slipped 14%, missed 23%, short 1%; body damage 14%
+answers: block 29%, slip 24%, roll 20%, trade 19%, clinch 4%, none 2%, back 1%
+windows a bout: counter 7.3, hurt 2.1, press 1.3; chosen: keep 0.7, counter 7.3, press 1.3, fire 1.1, cover 0.3, clinch 0.0
+leads: 3 punches 12.3, 1 punches 6.7, step in 5.8, 2 punches 5.4, a breath 1.1, step back 0.8, step circle 0.0, step only 0.0
+the leader's guard a bout: played 1.4, stopped a trade 0.1
+moves a bout: before the punches 8.0, between two punches 1.0, after the last 0.7
+punches a bout: jab 9.8, bjab 9.6, cross 8.2, hook 7.4, bhook 6.3, rhook 5.8, over 3.9, upper 3.5
+where: ghost leads at 1 9.8, ghost leads at 2 3.0, ghost leads at 3 2.1, iron leads at 1 8.1, iron leads at 2 1.8, iron leads at 3 0.9
+pairs: ghost v iron 48% of 60
+(12 s)

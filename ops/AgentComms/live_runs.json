@@ -35,18 +35,18 @@
    "brief": "ops/research/TASK_GENRE1.md",
    "note": "S588 04:31: Dola answered (ops/research/GENRE1_DOLA.md, no source links - checked note on top); John SQ354 still queued behind OUTBOX1 (0 characters after 20 h)"
   },
-  "FIGHT4THINK2": {
-   "id": "FIGHT4THINK2",
+  "FIGHT4POS1": {
+   "id": "FIGHT4POS1",
    "status": "running",
    "seat": "arena",
-   "agent": "Arena (cloud; chat 01a23009 in the built-in browser pane)",
-   "started": "2026-12-01T07:17",
-   "eta": "1-2 h",
-   "title": "New fight: planning ahead must pay - why the bot that plans loses, and which rule makes a saved stamina point worth more later",
-   "brief": "ops/research/TASK_FIGHT4THINK2.md",
-   "branch": "arena/756ae3b4-fightcamp-lean-lite",
-   "issue": "https://arena.ai/agent/01a23009-329e-765c-bc11-d918756ae3b4",
-   "note": "S589: lands on the lite mirror (ICOON-Studio/FightCamp-Lean-lite); collect by copying its files, check the diff first"
+   "agent": "Arena (cloud; chat 01a2317f in the built-in browser pane)",
+   "started": "2026-12-01T14:06",
+   "eta": "2-3 h",
+   "title": "New fight: the house bot must value where he stands - a man who never uses the steps should lose clearly (he wins 46-56% today)",
+   "brief": "ops/research/TASK_FIGHT4POS1.md",
+   "branch": "arena/83a179f9-fightcamp-lean-lite",
+   "issue": "https://arena.ai/agent/01a2317f-c924-752a-b9b3-b49a83a179f9",
+   "note": "S590: lands on the lite mirror (ICOON-Studio/FightCamp-Lean-lite); it edits fight4_bots.mjs - apply by hand onto today's file"
   }
  },
  "codex_budget": {

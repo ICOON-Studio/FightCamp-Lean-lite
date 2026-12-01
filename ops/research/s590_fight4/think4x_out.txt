@@ -1,0 +1,113 @@
+THINK_DONE
+ops/research/s590_fight4/t_base_s30.txt:THINK deep v one-step: wins 52% of 60
+ops/research/s590_fight4/t_base_s30.txt:THINK deep v one-step deep: answers block 34%, slip 22%, roll 9%, trade 23%, clinch 6%, back 4%, none 2%
+ops/research/s590_fight4/t_base_s30.txt:THINK deep v one-step deep: leads breaths 8%, punches a lead 2.06, steps 27%, stamina left 11%
+ops/research/s590_fight4/t_base_s30.txt:THINK deep v two-step: wins 50% of 60
+ops/research/s590_fight4/t_base_s30.txt:THINK deep v two-step deep: answers block 37%, slip 22%, roll 12%, trade 18%, clinch 6%, back 5%, none 1%
+ops/research/s590_fight4/t_base_s30.txt:THINK deep v two-step deep: leads breaths 8%, punches a lead 2.15, steps 27%, stamina left 10%
+ops/research/s590_fight4/t_base_s30.txt:THINK two-step v one-step: wins 42% of 60
+ops/research/s590_fight4/t_base_s31.txt:THINK deep v one-step: wins 42% of 60
+ops/research/s590_fight4/t_base_s31.txt:THINK deep v one-step deep: answers block 38%, slip 22%, roll 10%, trade 18%, clinch 6%, back 4%, none 0%
+ops/research/s590_fight4/t_base_s31.txt:THINK deep v one-step deep: leads breaths 8%, punches a lead 2.10, steps 28%, stamina left 11%
+ops/research/s590_fight4/t_base_s31.txt:THINK deep v two-step: wins 38% of 60
+ops/research/s590_fight4/t_base_s31.txt:THINK deep v two-step deep: answers block 39%, slip 23%, roll 10%, trade 17%, clinch 6%, back 5%, none 0%
+ops/research/s590_fight4/t_base_s31.txt:THINK deep v two-step deep: leads breaths 6%, punches a lead 2.20, steps 29%, stamina left 15%
+ops/research/s590_fight4/t_base_s31.txt:THINK two-step v one-step: wins 55% of 60
+ops/research/s590_fight4/t_base_s32.txt:THINK deep v one-step: wins 55% of 60
+ops/research/s590_fight4/t_base_s32.txt:THINK deep v one-step deep: answers block 36%, slip 23%, roll 10%, trade 19%, clinch 7%, back 4%, none 1%
+ops/research/s590_fight4/t_base_s32.txt:THINK deep v one-step deep: leads breaths 7%, punches a lead 2.14, steps 30%, stamina left 13%
+ops/research/s590_fight4/t_base_s32.txt:THINK deep v two-step: wins 60% of 60
+ops/research/s590_fight4/t_base_s32.txt:THINK deep v two-step deep: answers block 36%, slip 26%, roll 12%, trade 16%, clinch 6%, back 4%, none 0%
+ops/research/s590_fight4/t_base_s32.txt:THINK deep v two-step deep: leads breaths 6%, punches a lead 2.18, steps 31%, stamina left 11%
+ops/research/s590_fight4/t_base_s32.txt:THINK two-step v one-step: wins 53% of 60
+ops/research/s590_fight4/t_base_s33.txt:THINK deep v one-step: wins 53% of 60
+ops/research/s590_fight4/t_base_s33.txt:THINK deep v one-step deep: answers block 38%, slip 23%, roll 11%, trade 17%, clinch 6%, back 5%, none 1%
+ops/research/s590_fight4/t_base_s33.txt:THINK deep v one-step deep: leads breaths 7%, punches a lead 2.08, steps 26%, stamina left 13%
+ops/research/s590_fight4/t_base_s33.txt:THINK deep v two-step: wins 38% of 60
+ops/research/s590_fight4/t_base_s33.txt:THINK deep v two-step deep: answers block 40%, slip 18%, roll 10%, trade 19%, clinch 7%, back 6%, none 1%
+ops/research/s590_fight4/t_base_s33.txt:THINK deep v two-step deep: leads breaths 7%, punches a lead 2.14, steps 27%, stamina left 12%
+ops/research/s590_fight4/t_base_s33.txt:THINK two-step v one-step: wins 60% of 60
+ops/research/s590_fight4/t_freshBr_s30.txt:THINK deep v one-step: wins 48% of 60
+ops/research/s590_fight4/t_freshBr_s30.txt:THINK deep v one-step deep: answers block 34%, slip 25%, roll 11%, trade 17%, clinch 8%, back 4%, none 0%
+ops/research/s590_fight4/t_freshBr_s30.txt:THINK deep v one-step deep: leads breaths 7%, punches a lead 2.11, steps 29%, stamina left 18%
+ops/research/s590_fight4/t_freshBr_s30.txt:THINK deep v two-step: wins 35% of 60
+ops/research/s590_fight4/t_freshBr_s30.txt:THINK deep v two-step deep: answers block 38%, slip 24%, roll 11%, trade 15%, clinch 7%, back 5%, none 0%
+ops/research/s590_fight4/t_freshBr_s30.txt:THINK deep v two-step deep: leads breaths 7%, punches a lead 2.13, steps 32%, stamina left 13%
+ops/research/s590_fight4/t_freshBr_s30.txt:THINK two-step v one-step: wins 45% of 60
+ops/research/s590_fight4/t_freshBr_s31.txt:THINK deep v one-step: wins 48% of 60
+ops/research/s590_fight4/t_freshBr_s31.txt:THINK deep v one-step deep: answers block 37%, slip 24%, roll 11%, trade 16%, clinch 7%, back 5%, none 1%
+ops/research/s590_fight4/t_freshBr_s31.txt:THINK deep v one-step deep: leads breaths 7%, punches a lead 2.15, steps 29%, stamina left 13%
+ops/research/s590_fight4/t_freshBr_s31.txt:THINK deep v two-step: wins 50% of 60
+ops/research/s590_fight4/t_freshBr_s31.txt:THINK deep v two-step deep: answers block 35%, slip 24%, roll 11%, trade 16%, clinch 6%, back 5%, none 2%
+ops/research/s590_fight4/t_freshBr_s31.txt:THINK deep v two-step deep: leads breaths 7%, punches a lead 2.19, steps 31%, stamina left 19%
+ops/research/s590_fight4/t_freshBr_s31.txt:THINK two-step v one-step: wins 59% of 60
+ops/research/s590_fight4/t_freshBr_s32.txt:THINK deep v one-step: wins 53% of 60
+ops/research/s590_fight4/t_freshBr_s32.txt:THINK deep v one-step deep: answers block 37%, slip 24%, roll 11%, trade 16%, clinch 8%, back 4%, none 0%
+ops/research/s590_fight4/t_freshBr_s32.txt:THINK deep v one-step deep: leads breaths 9%, punches a lead 2.11, steps 28%, stamina left 19%
+ops/research/s590_fight4/t_freshBr_s32.txt:THINK deep v two-step: wins 45% of 60
+ops/research/s590_fight4/t_freshBr_s32.txt:THINK deep v two-step deep: answers block 37%, slip 23%, roll 11%, trade 16%, clinch 9%, back 3%, none 0%
+ops/research/s590_fight4/t_freshBr_s32.txt:THINK deep v two-step deep: leads breaths 5%, punches a lead 2.14, steps 30%, stamina left 19%
+ops/research/s590_fight4/t_freshBr_s32.txt:THINK two-step v one-step: wins 52% of 60
+ops/research/s590_fight4/t_freshBr_s33.txt:THINK deep v one-step: wins 53% of 60
+ops/research/s590_fight4/t_freshBr_s33.txt:THINK deep v one-step deep: answers block 36%, slip 25%, roll 9%, trade 15%, clinch 8%, back 5%, none 1%
+ops/research/s590_fight4/t_freshBr_s33.txt:THINK deep v one-step deep: leads breaths 8%, punches a lead 2.11, steps 32%, stamina left 18%
+ops/research/s590_fight4/t_freshBr_s33.txt:THINK deep v two-step: wins 57% of 60
+ops/research/s590_fight4/t_freshBr_s33.txt:THINK deep v two-step deep: answers block 37%, slip 23%, roll 12%, trade 17%, clinch 7%, back 5%, none 1%
+ops/research/s590_fight4/t_freshBr_s33.txt:THINK deep v two-step deep: leads breaths 8%, punches a lead 2.14, steps 28%, stamina left 18%
+ops/research/s590_fight4/t_freshBr_s33.txt:THINK two-step v one-step: wins 60% of 60
+ops/research/s590_fight4/t_stBack0_s30.txt:THINK deep v one-step: wins 67% of 60
+ops/research/s590_fight4/t_stBack0_s30.txt:THINK deep v one-step deep: answers block 37%, slip 23%, roll 9%, trade 11%, clinch 7%, back 4%, none 8%
+ops/research/s590_fight4/t_stBack0_s30.txt:THINK deep v one-step deep: leads breaths 25%, punches a lead 1.78, steps 20%, stamina left 7%
+ops/research/s590_fight4/t_stBack0_s30.txt:THINK deep v two-step: wins 52% of 60
+ops/research/s590_fight4/t_stBack0_s30.txt:THINK deep v two-step deep: answers block 37%, slip 22%, roll 11%, trade 11%, clinch 8%, back 4%, none 7%
+ops/research/s590_fight4/t_stBack0_s30.txt:THINK deep v two-step deep: leads breaths 23%, punches a lead 1.80, steps 20%, stamina left 8%
+ops/research/s590_fight4/t_stBack0_s30.txt:THINK two-step v one-step: wins 42% of 60
+ops/research/s590_fight4/t_stBack0_s31.txt:THINK deep v one-step: wins 68% of 60
+ops/research/s590_fight4/t_stBack0_s31.txt:THINK deep v one-step deep: answers block 34%, slip 25%, roll 8%, trade 15%, clinch 7%, back 4%, none 7%
+ops/research/s590_fight4/t_stBack0_s31.txt:THINK deep v one-step deep: leads breaths 25%, punches a lead 1.73, steps 20%, stamina left 9%
+ops/research/s590_fight4/t_stBack0_s31.txt:THINK deep v two-step: wins 60% of 60
+ops/research/s590_fight4/t_stBack0_s31.txt:THINK deep v two-step deep: answers block 36%, slip 22%, roll 9%, trade 15%, clinch 9%, back 4%, none 6%
+ops/research/s590_fight4/t_stBack0_s31.txt:THINK deep v two-step deep: leads breaths 23%, punches a lead 1.78, steps 22%, stamina left 6%
+ops/research/s590_fight4/t_stBack0_s31.txt:THINK two-step v one-step: wins 45% of 60
+ops/research/s590_fight4/t_stBack0_s32.txt:THINK deep v one-step: wins 57% of 60
+ops/research/s590_fight4/t_stBack0_s32.txt:THINK deep v one-step deep: answers block 33%, slip 23%, roll 10%, trade 13%, clinch 11%, back 4%, none 6%
+ops/research/s590_fight4/t_stBack0_s32.txt:THINK deep v one-step deep: leads breaths 24%, punches a lead 1.75, steps 22%, stamina left 7%
+ops/research/s590_fight4/t_stBack0_s32.txt:THINK deep v two-step: wins 68% of 60
+ops/research/s590_fight4/t_stBack0_s32.txt:THINK deep v two-step deep: answers block 35%, slip 23%, roll 9%, trade 13%, clinch 8%, back 5%, none 7%
+ops/research/s590_fight4/t_stBack0_s32.txt:THINK deep v two-step deep: leads breaths 24%, punches a lead 1.79, steps 20%, stamina left 9%
+ops/research/s590_fight4/t_stBack0_s32.txt:THINK two-step v one-step: wins 57% of 60
+ops/research/s590_fight4/t_stBack0_s33.txt:THINK deep v one-step: wins 58% of 60
+ops/research/s590_fight4/t_stBack0_s33.txt:THINK deep v one-step deep: answers block 34%, slip 24%, roll 10%, trade 11%, clinch 7%, back 5%, none 8%
+ops/research/s590_fight4/t_stBack0_s33.txt:THINK deep v one-step deep: leads breaths 24%, punches a lead 1.76, steps 20%, stamina left 8%
+ops/research/s590_fight4/t_stBack0_s33.txt:THINK deep v two-step: wins 60% of 60
+ops/research/s590_fight4/t_stBack0_s33.txt:THINK deep v two-step deep: answers block 37%, slip 22%, roll 7%, trade 13%, clinch 8%, back 5%, none 8%
+ops/research/s590_fight4/t_stBack0_s33.txt:THINK deep v two-step deep: leads breaths 23%, punches a lead 1.79, steps 23%, stamina left 8%
+ops/research/s590_fight4/t_stBack0_s33.txt:THINK two-step v one-step: wins 52% of 60
+ops/research/s590_fight4/t_target_s30.txt:THINK deep v one-step: wins 67% of 60
+ops/research/s590_fight4/t_target_s30.txt:THINK deep v one-step deep: answers block 38%, slip 26%, roll 11%, trade 9%, clinch 7%, back 4%, none 4%
+ops/research/s590_fight4/t_target_s30.txt:THINK deep v one-step deep: leads breaths 20%, punches a lead 1.90, steps 22%, stamina left 10%
+ops/research/s590_fight4/t_target_s30.txt:THINK deep v two-step: wins 57% of 60
+ops/research/s590_fight4/t_target_s30.txt:THINK deep v two-step deep: answers block 35%, slip 24%, roll 11%, trade 13%, clinch 7%, back 5%, none 4%
+ops/research/s590_fight4/t_target_s30.txt:THINK deep v two-step deep: leads breaths 20%, punches a lead 1.91, steps 26%, stamina left 11%
+ops/research/s590_fight4/t_target_s30.txt:THINK two-step v one-step: wins 62% of 60
+ops/research/s590_fight4/t_target_s31.txt:THINK deep v one-step: wins 72% of 60
+ops/research/s590_fight4/t_target_s31.txt:THINK deep v one-step deep: answers block 38%, slip 24%, roll 12%, trade 11%, clinch 7%, back 4%, none 5%
+ops/research/s590_fight4/t_target_s31.txt:THINK deep v one-step deep: leads breaths 20%, punches a lead 1.87, steps 26%, stamina left 12%
+ops/research/s590_fight4/t_target_s31.txt:THINK deep v two-step: wins 53% of 60
+ops/research/s590_fight4/t_target_s31.txt:THINK deep v two-step deep: answers block 40%, slip 24%, roll 10%, trade 9%, clinch 7%, back 4%, none 6%
+ops/research/s590_fight4/t_target_s31.txt:THINK deep v two-step deep: leads breaths 20%, punches a lead 1.94, steps 23%, stamina left 11%
+ops/research/s590_fight4/t_target_s31.txt:THINK two-step v one-step: wins 55% of 60
+ops/research/s590_fight4/t_target_s32.txt:THINK deep v one-step: wins 62% of 60
+ops/research/s590_fight4/t_target_s32.txt:THINK deep v one-step deep: answers block 37%, slip 25%, roll 11%, trade 11%, clinch 7%, back 3%, none 6%
+ops/research/s590_fight4/t_target_s32.txt:THINK deep v one-step deep: leads breaths 20%, punches a lead 1.90, steps 23%, stamina left 13%
+ops/research/s590_fight4/t_target_s32.txt:THINK deep v two-step: wins 43% of 60
+ops/research/s590_fight4/t_target_s32.txt:THINK deep v two-step deep: answers block 39%, slip 25%, roll 12%, trade 9%, clinch 7%, back 3%, none 7%
+ops/research/s590_fight4/t_target_s32.txt:THINK deep v two-step deep: leads breaths 21%, punches a lead 1.88, steps 23%, stamina left 15%
+ops/research/s590_fight4/t_target_s32.txt:THINK two-step v one-step: wins 57% of 60
+ops/research/s590_fight4/t_target_s33.txt:THINK deep v one-step: wins 65% of 60
+ops/research/s590_fight4/t_target_s33.txt:THINK deep v one-step deep: answers block 39%, slip 24%, roll 9%, trade 12%, clinch 5%, back 5%, none 6%
+ops/research/s590_fight4/t_target_s33.txt:THINK deep v one-step deep: leads breaths 19%, punches a lead 1.92, steps 23%, stamina left 10%
+ops/research/s590_fight4/t_target_s33.txt:THINK deep v two-step: wins 63% of 60
+ops/research/s590_fight4/t_target_s33.txt:THINK deep v two-step deep: answers block 39%, slip 25%, roll 9%, trade 11%, clinch 7%, back 5%, none 4%
+ops/research/s590_fight4/t_target_s33.txt:THINK deep v two-step deep: leads breaths 21%, punches a lead 1.93, steps 25%, stamina left 12%
+ops/research/s590_fight4/t_target_s33.txt:THINK two-step v one-step: wins 48% of 60

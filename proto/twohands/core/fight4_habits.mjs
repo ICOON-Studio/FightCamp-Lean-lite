@@ -41,9 +41,11 @@ export const HABITS = {
   level2: oddsBot(2),
   // he answers every attack with his best punch (the first trade the rules list is not sorted: take the one the bot's own maths likes, else any)
   trader: over({ answer: (G, r) => { const a = base.answer(G, r); return a.t === 'trade' ? a : has(G, 'trade') || a; } }),
+  // the corner (S590, tune=corner:1): the same pick every break, against a man whose corner picks by the rule of thumb (cornerAuto). One far over 50% = that pick is simply the best one
+  cornerLegs: over({ corner: () => 'legs' }), cornerBody: over({ corner: () => 'body' }), cornerCut: over({ corner: () => 'cut' }),
 };
 
-function bout(a, b, s, bots) { const G = newGame(a, b, s), r = [rngOf(s * 7 + 3), rngOf(s * 11 + 5)]; let guard = 0;
+function bout(a, b, s, bots) { const G = newGame(a, b, s), r = [rngOf(s * 7 + 3), rngOf(s * 11 + 5)]; let guard = 0; if (bots.some((x) => x.corner)) G.cornerOf = bots.map((x) => x.corner || null);
   while (!G.over && guard++ < 3000) { if (G.phase === 'lead') setLead(G, bots[G.lead].lead(G, r[G.lead])); else if (G.phase === 'answer') { const o = 1 - G.cur.k; setAnswer(G, bots[o].answer(G, r[o])); } else { const w = G.win.who; react(G, bots[w].react(G, r[w])); } }
   return G; }
 if (process.argv[1] && process.argv[1].endsWith('fight4_habits.mjs')) {

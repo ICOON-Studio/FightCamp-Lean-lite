@@ -3,3 +3,13 @@ base                               worst 27  mean 10.5  blue 55  | ghost 67, sna
 metronome.speed:8,snapshot.speed:7 worst  8  mean  4.5  blue 56  | ghost 57, metronome 54, truck 53, iron 48, silk 47, snapshot 42
 metronome.speed:8,snapshot.speed:7,tune:ref:4 worst 32  mean 16.8  blue 53  | metronome 70, silk 66, ghost 65, snapshot 47, truck 35, iron 18
 metronome.speed:8,snapshot.speed:7,tune:ref:3 worst 36  mean 20.7  blue 45  | ghost 77, metronome 72, silk 64, snapshot 40, truck 35, iron 14
+metronome.speed:8,snapshot.speed:7,tune:ref:2 worst 34  mean 21.5  blue 48  | metronome 81, ghost 73, silk 61, snapshot 42, truck 28, iron 16
+tune:ref:3                         worst 37  mean 19.5  blue 47  | ghost 79, silk 70, snapshot 60, metronome 43, truck 36, iron 13
+
+RANKED (worst fighter's distance from 50, then the mean) - 973 s, 1800 bouts
+metronome.speed:8,snapshot.speed:7 worst  8  mean  4.5  blue 56  | ghost 57, metronome 54, truck 53, iron 48, silk 47, snapshot 42
+base                               worst 27  mean 10.5  blue 55  | ghost 67, snapshot 62, truck 53, iron 49, silk 47, metronome 23
+metronome.speed:8,snapshot.speed:7,tune:ref:4 worst 32  mean 16.8  blue 53  | metronome 70, silk 66, ghost 65, snapshot 47, truck 35, iron 18
+metronome.speed:8,snapshot.speed:7,tune:ref:2 worst 34  mean 21.5  blue 48  | metronome 81, ghost 73, silk 61, snapshot 42, truck 28, iron 16
+metronome.speed:8,snapshot.speed:7,tune:ref:3 worst 36  mean 20.7  blue 45  | ghost 77, metronome 72, silk 64, snapshot 40, truck 35, iron 14
+tune:ref:3                         worst 37  mean 19.5  blue 47  | ghost 79, silk 70, snapshot 60, metronome 43, truck 36, iron 13

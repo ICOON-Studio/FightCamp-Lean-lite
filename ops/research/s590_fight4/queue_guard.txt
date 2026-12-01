@@ -1,0 +1,6 @@
+QUEUE gp2 start 14:05
+QUEUE gp2 done 14:18
+QUEUE gcost2 waits: the PC reads RED
+QUEUE gcost2 start 14:19
+QUEUE gcost2 done 14:31
+QUEUE_DONE

@@ -1,0 +1,7 @@
+HAB_DONE
+HABIT cornerCut: wins 46% of 480; silk 58% (v iron 68%, v ghost 48%); iron 33% (v silk 36%, v ghost 29%); ghost 47% (v silk 46%, v iron 48%); ending early 16%
+HABIT cornerCut: wins 46% of 480; silk 47% (v iron 51%, v ghost 44%); iron 40% (v silk 39%, v ghost 41%); ghost 50% (v silk 44%, v iron 56%); ending early 14%
+HABIT cornerGuard: wins 38% of 480; silk 41% (v iron 51%, v ghost 31%); iron 32% (v silk 29%, v ghost 35%); ghost 39% (v silk 38%, v iron 41%); ending early 27%
+HABIT cornerGuard: wins 42% of 480; silk 48% (v iron 56%, v ghost 39%); iron 35% (v silk 36%, v ghost 34%); ghost 43% (v silk 47%, v iron 40%); ending early 24%
+HABIT cornerLegs: wins 49% of 480; silk 60% (v iron 66%, v ghost 53%); iron 48% (v silk 49%, v ghost 46%); ghost 39% (v silk 41%, v iron 36%); ending early 31%
+HABIT cornerLegs: wins 50% of 480; silk 53% (v iron 63%, v ghost 43%); iron 54% (v silk 48%, v ghost 61%); ghost 43% (v silk 40%, v iron 45%); ending early 31%

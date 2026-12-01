@@ -1,0 +1,3 @@
+PAIR_DONE
+red_si: silk v iron 52% of 60 silk v iron 57% of 60 silk v iron 59% of 60 silk v iron 58% of 60  | guard: 1.1, stopped a trade 0.0 1.2, stopped a trade 0.1 1.3, stopped a trade 0.0 1.3, stopped a trade 0.0 
+gp2_si: silk v iron 53% of 60 silk v iron 58% of 60 silk v iron 57% of 60 silk v iron 55% of 60  | guard: 1.1, stopped a trade 0.0 1.4, stopped a trade 0.0 1.3, stopped a trade 0.0 1.2, stopped a trade 0.0 

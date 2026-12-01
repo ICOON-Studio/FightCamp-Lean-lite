@@ -4,6 +4,18 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.590.3', date: '2026-12-01', items: [
+    'fight4.html: YOUR CORNER. Between rounds your corner does ONE thing, on top of the rest: LEGS (+4 stamina), BODY (+5) or HEAD (+5). Each card shows what you have and what it gives; a card that would give nothing is grey. His corner picks too, and you see what it did.',
+    'fight4.html: THE ROUND CARD. On the corner screen: every punch each man landed last round, crits marked.',
+  ] },
+  { v: '0.590.2', date: '2026-12-01', items: [
+    'fight4.html: THE GUARD GOES WITH TWO PUNCHES, NOT THREE. With your guard up one hand stays home: a third punch takes the Guard out of the row, and the grey Guard card says why. Measured: with the Guard the out-fighter beat the pressure fighter 62 bouts in 100; now 55.',
+    'fight4.html: SEEING RED. A pressure fighter whose head is hurt gets wild - his punches do 15% more damage and hit 10 points less often, for as long as he is hurt. A SEEING RED tag shows under his bars and the numbers on his cards change with it.',
+    'To try, not on yet: the corner between rounds - one pick (legs, body or head) and what each man landed last round. Open fight4.html?tune=corner:1',
+  ] },
+  { v: '0.590.1', date: '2026-12-01', items: [
+    'fight4.html: A PUNCH THAT GOES PAST HIS HEAD KEEPS ITS GLOVE. Where a jab, cross, hook or body punch went behind the other man in the picture, the arm used to stop at the wrist; each man is now drawn whole (jabs and crosses at every range, the Close hooks and body jabs, the Mid overhand, the body hook). Where the glove really is behind his head, his head hides it.',
+  ] },
   { v: '0.589.8', date: '2026-12-01', items: [
     'fight4.html: A DEFENCE CARD WHEN YOU LEAD (owner: "why i do not have any defense cards ?"). GUARD is in your hand beside the punches and moves: one of your 4 cards, 1 stamina. For that exchange his Trade or fire-back punch has to get through your guard (the card shows the %), head or body; it wears your guard as a block does. It does not stop the counter after he slips or rolls your punch. He sees your guard is up - and you see his when he leads.',
     'Known: with the Guard the out-fighter beats the pressure fighter 62% on the simpler bot (the bar is 60) - being tuned.',

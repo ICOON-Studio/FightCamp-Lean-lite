@@ -1,0 +1,16 @@
+FIGHT4_SIM n=30 seed=32 level=1 N=60 tune=- bouts=60 (12 s)
+win %: silk 67%, iron 33%; ending early 23%, draws 0%
+how: the judges 68%, knockout 23%, the judges (level on rounds: more damage done) 8%
+a bout: knockdowns 0.5, crits a man 4.6, lead changes 15.8 of 28.3 exchanges, breaths 0.8, clinches 1.2, guard breaks 0.9, stamina left at the end 11%
+the lead: silk 60%, iron 40%
+a man a bout: silk damage 95, thrown 40, landed 19, crits 5.2; iron damage 95, thrown 22, landed 9, crits 4.0
+punches 3708 (leader 3020): hit 30%, crit 15%, blocked 24%, slipped 11%, missed 17%, short 3%; body damage 14%
+answers: block 37%, slip 28%, trade 17%, roll 9%, clinch 5%, back 4%, none 0%
+windows a bout: counter 5.8, hurt 2.8, press 1.4; chosen: keep 1.0, counter 5.8, press 1.4, fire 1.2, cover 0.6, bank 0.0, clinch 0.1
+leads: 3 punches 16.1, step in 6.4, 1 punches 6.3, 2 punches 5.2, step back 2.8, a breath 0.8, step only 0.2, step circle 0.0
+the leader's guard a bout: played 2.1, stopped a trade 0.0
+moves a bout: before the punches 9.9, between two punches 1.7, after the last 1.2
+punches a bout: bjab 15.4, cross 10.9, jab 10.0, check 6.9, hook 6.2, stiff 5.1, over 4.8, upper 3.6, bhook 2.0
+where: iron leads at 1 6.1, iron leads at 2 3.9, iron leads at 3 1.4, iron leads at 4 0.1, silk leads at 1 6.7, silk leads at 2 5.5, silk leads at 3 4.5, silk leads at 4 0.4
+pairs: silk v iron 67% of 60
+(12 s)

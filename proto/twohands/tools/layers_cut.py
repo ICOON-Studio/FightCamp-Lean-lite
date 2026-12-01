@@ -10,7 +10,12 @@ Each layer frame also records the man's FEET POINT: the mean x of his lowest leg
 from the picture's centre (frames.json `camera` px_per_m, scaled to the web size). ring_ui.js (?layers=1) places each
 layer at its man's spot and moves the spot by this track.
 
-    python proto/twohands/tools/layers_cut.py [only=<prefix>,<prefix>...]
+    python proto/twohands/tools/layers_cut.py [only=<prefix>,<prefix>...] [solo=<render_dir>,<render_dir>...]
+
+FIGHT4PIC4 (S590): solo=<render_dir> - where a render made with tools/pics2d_anim.gd solo=1 holds <frame>_solo_<side>.png
+for a frame, that man's layer is his OWN picture of the same frame (the other man not drawn), at the web size as
+anim_web.py makes the frames: whole where the other man covered him in the take (a glove behind a head ended at the
+wrist). The feet point still comes from the two-man mask. Frames with no solo picture are cut as before.
 
 Writes proto/twohands/img/layers/<run>_<side>_<k>.webp and img/layers/frames.json (merged); prints LAYERS_CUT runs=<n>.
 """
@@ -135,11 +140,25 @@ def feet_x(mask: Image.Image, side: str) -> float | None:
     return (min(feet) + max(feet)) / 2
 
 
+def solo_layer(dirs: list, stem: str, side: str, pic: Image.Image) -> Image.Image | None:
+    """FIGHT4PIC4: the man alone in this frame (pics2d_anim.gd solo=1), resized as anim_web.py resizes the frame; None if
+    no solo render holds it. Checked against the two-man frame: where the mask says this man is in front the two pictures
+    must match (SOLO_CHECK prints the mean difference there)."""
+    for d in dirs:
+        p = Path(d) / f"{stem}_solo_{side}.png"
+        if p.exists():
+            im = Image.open(p).convert("RGBA")
+            return im.resize(pic.size, Image.LANCZOS)
+    return None
+
+
 def main() -> None:
-    only = []
+    only, solo = [], []
     for a in sys.argv[1:]:
         if a.startswith("only="):
             only = [s for s in a[5:].split(",") if s]
+        if a.startswith("solo="):
+            solo = [s for s in a[5:].split(",") if s]
     doc = json.loads((ANIM / "frames.json").read_text(encoding="utf-8"))
     cam = doc.get("camera", {})
     web_k = 480 / float(cam.get("render_px", 768))
@@ -168,7 +187,19 @@ def main() -> None:
                 a = Image.composite(pic.getchannel("A"), Image.new("L", pic.size, 0), keep)
                 lay = pic.copy()
                 lay.putalpha(a)
-                lay, gone, _ = clean(lay, np.array(sm[other]) > 0)     # LAYERCLEAN1: no scraps beside the man
+                alone = solo_layer(solo, Path(f).stem, side, pic) if solo else None
+                filled = 0
+                if alone is not None:   # FIGHT4PIC4: today's cut kept; only where the OTHER man covered him (+2 px) his own picture fills in
+                    sa, la = np.array(alone), np.array(lay)
+                    cover = cv2.dilate((np.array(sm[other]) > 0).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+                    fill = cover & (sa[:, :, 3] > la[:, :, 3])
+                    la[fill] = sa[fill]
+                    filled = int(fill.sum())
+                    front = cv2.erode((np.array(sm[side]) > 0).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+                    d = np.abs(sa[:, :, :3].astype(np.int16) - np.array(pic)[:, :, :3].astype(np.int16))[front]
+                    print(f"SOLO_FILL {run} {side} {k}: +{filled} px where the other man covered him; solo v take {float(d.mean()) if d.size else 0.0:.2f} on {int(front.sum())} px")
+                    lay = Image.fromarray(la, "RGBA")
+                lay, gone, _ = clean(lay, None if filled else np.array(sm[other]) > 0)     # LAYERCLEAN1: no scraps beside the man (a filled man has no rim left)
                 if gone:
                     print(f"LAYERS_CUT {run} {side} {k}: {gone} px of scraps removed")
                 name = f"{run}_{side}_{k}.webp"

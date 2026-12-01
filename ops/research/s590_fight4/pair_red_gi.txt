@@ -1,0 +1,3 @@
+PAIR_DONE
+red_gi: ghost v iron 48% of 60 ghost v iron 55% of 60 ghost v iron 48% of 60 ghost v iron 42% of 60  | guard: 1.4, stopped a trade 0.1 1.4, stopped a trade 0.0 1.4, stopped a trade 0.1 1.5, stopped a trade 0.1 
+gp2_gi: ghost v iron 47% of 60 ghost v iron 50% of 60 ghost v iron 48% of 60 ghost v iron 43% of 60  | guard: 1.6, stopped a trade 0.1 1.4, stopped a trade 0.0 1.4, stopped a trade 0.1 1.5, stopped a trade 0.1 

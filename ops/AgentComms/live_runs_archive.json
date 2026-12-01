@@ -25719,5 +25719,30 @@
   "branch": "arena/ba9b4d17-fightcamp-lean-lite",
   "url": "https://arena.ai/agent/01a22f6e-c23d-7ea9-b55c-d5b3ba9b4d17",
   "note": "S588 05:55: DONE (lite branch arena/ba9b4d17, 101 new files, nothing changed or deleted; collected by copying the new files). The bot that plays the next exchange too wins 45.5% v the one-step bot (43/48/48/43), 44% re-measured on the S588 rules: the bar (70-85) is OUT and no single switch reaches it. It found a real bug (stBack:0 lets stamina go under 0). Its \"regen:0\" line is mislabelled: regen is the GUARD coming back, not stamina."
+ },
+ "FIGHT4THINK2_S590": {
+  "id": "FIGHT4THINK2",
+  "status": "done",
+  "seat": "arena",
+  "agent": "Arena (cloud; chat 01a23009 in the built-in browser pane)",
+  "started": "2026-12-01T07:17",
+  "eta": "1-2 h",
+  "title": "New fight: planning ahead must pay - why the bot that plans loses, and which rule makes a saved stamina point worth more later",
+  "brief": "ops/research/TASK_FIGHT4THINK2.md",
+  "branch": "arena/756ae3b4-fightcamp-lean-lite",
+  "issue": "https://arena.ai/agent/01a23009-329e-765c-bc11-d918756ae3b4",
+  "note": "S590: collected in cf7ca38e9, PR 478 closed",
+  "reconciled": "2026-12-01 14:00 board_reconcile: PR #478 open - collect it"
+ },
+ "FIGHT4PIC4": {
+  "id": "FIGHT4PIC4",
+  "status": "done",
+  "seat": "claude",
+  "agent": "Opus console worker (terminal tab FIGHT4PIC4 worker)",
+  "started": "2026-12-01T14:12",
+  "eta": "1-2 h",
+  "title": "Fight pictures: a glove that passes behind the other man's head is drawn whole (today the arm ends at the wrist)",
+  "brief": "ops/research/TASK_FIGHT4PIC4.md",
+  "note": "S590: done in 37 min, commit 5a7fefd79; sheets opened by the launching session; left: the draw order in a trade puts the whole glove in front of the head"
  }
 }

@@ -5,6 +5,15 @@ Sent: 2026-12-01 08:10 | collected: 2026-12-01 08:40 by Tools/seat_queue.py (the
 (Dola's whole fresh chat: the brief, then her reply)
 Verify the sources before using it.
 
+CHECKED S590 (Claude): no source links in the answer; the five boxers named as models (Ali, Marciano, Whitaker,
+Armstrong, W. Klitschko) are the usual examples of those styles, nothing else in it is a fact to check - it is a design
+judgement. Two of its three "player's own rules" already exist (Silk's Stiff Jab pushes back, Ghost's counter crit).
+What is new and usable: (d) ONE TRIGGER A BOXER that changes him during a bout, and (e) a TELL. Taken first, as an OFF
+switch: Iron's trigger "hurt -> wilder: power +15%, hit -10" = `redDmg 15, redHit 10` in fight4_rules.mjs (only while
+his head is hurt: the hurt state is the cap). Its Iron rule "+5% hit after each blocked punch" would not beat a block
+here (the block is its own roll, before the hit roll) - not taken. Silk "coasts when ahead" and Ghost "shells after
+two counters" are bot behaviours, not rules: they wait for the bot work (FIGHT4POS1) to land. Numbers: FIGHT4_S590.md.
+
 ---
 
 Dola

@@ -47,12 +47,33 @@ var glide_a := -INF   # S564: the run's first DRAWN offset (a run whose punch st
 ## can cut each man out of the frame - one man per picture, the page keeps each spot (ops/research/LAYERS_SCOPE_S569.md).
 const LMask := preload("res://tools/pics2d_mask.gd")
 var layer_mask: RefCounted = null
+## FIGHT4PIC4 (S590): solo=1 (with layers=1) also saves each man ALONE in the same frame, <name>_solo_red.png and
+## _solo_blue.png: two more SubViewports on the same world, their cameras copied from the picture camera before each
+## draw (as the mask's), each man's meshes on his own layer that the other man's view does not draw. Pose, camera and
+## the two-man picture stay the same; layers_cut.py solo=<dir> cuts each man from his own picture, so a glove the other
+## man covered in the take (behind his head) is drawn whole instead of ending at the wrist. Default off.
+const SOLO_BIT := [1 << 17, 1 << 18]   # red, blue
+var solo_sv: Array = []   # [[SubViewport, Camera3D] red, blue]
 
 
 func _run() -> void:
 	RANGE_AT = int(_arg("range", "0"))
 	if _arg("layers", "0") == "1":
 		layer_mask = LMask.new(root, stage, cam, sv)
+		if _arg("solo", "0") == "1":
+			for i in 2:
+				var v := SubViewport.new()
+				v.size = sv.size
+				v.transparent_bg = true
+				v.msaa_3d = sv.msaa_3d
+				v.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+				v.world_3d = cam.get_world_3d()
+				root.add_child(v)
+				var c := Camera3D.new()
+				c.environment = cam.environment
+				c.attributes = cam.attributes
+				v.add_child(c)
+				solo_sv.append([v, c])
 	SHORT = _arg("short", "0") == "1"
 	if _arg("offs", "") != "":
 		offs = []
@@ -438,9 +459,36 @@ func _frame(name: String, who: Array = [0, 1]) -> bool:
 		return false
 	if layer_mask != null:
 		layer_mask.sync()
+	_solo_sync()
 	await RenderingServer.frame_post_draw
 	sv.get_texture().get_image().save_png(out_dir.path_join(name + ".png"))
 	if layer_mask != null:
 		layer_mask.save(out_dir.path_join(name + "_mask.png"))
+	for i in solo_sv.size():
+		(solo_sv[i][0] as SubViewport).get_texture().get_image().save_png(out_dir.path_join("%s_solo_%s.png" % [name, ["red", "blue"][i]]))
 	wrote += 1
 	return true
+
+## solo=1: each man's meshes on his own layer only (the picture camera draws both), each solo camera where the picture
+## camera stands and blind to the other man (and to the mask twins).
+func _solo_sync() -> void:
+	if solo_sv.is_empty():
+		return
+	for i in 2:
+		for n in (stage.boxers[i]["node"] as Node).find_children("*", "MeshInstance3D", true, false):
+			if not n.has_meta("mask_twin"):
+				(n as MeshInstance3D).layers = SOLO_BIT[i]
+	cam.cull_mask = cam.cull_mask | SOLO_BIT[0] | SOLO_BIT[1]
+	for i in 2:
+		var c: Camera3D = solo_sv[i][1]
+		(solo_sv[i][0] as SubViewport).size = sv.size
+		c.projection = cam.projection
+		c.size = cam.size
+		c.fov = cam.fov
+		c.near = cam.near
+		c.far = cam.far
+		c.keep_aspect = cam.keep_aspect
+		c.h_offset = cam.h_offset
+		c.v_offset = cam.v_offset
+		c.global_transform = cam.global_transform
+		c.cull_mask = cam.cull_mask & ~SOLO_BIT[1 - i] & ~LMask.LAYER

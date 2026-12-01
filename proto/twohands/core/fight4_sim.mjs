@@ -42,6 +42,7 @@ console.log(`answers: ${ansN.sort((x, y) => y[1] - x[1]).map(([k, c]) => `${k.sl
 console.log(`windows a bout: ${['counter', 'hurt', 'press'].map((k) => `${k} ${per(g('win_' + k))}`).join(', ')}; chosen: ${Object.entries(st).filter(([k]) => k.startsWith('re_')).map(([k, c]) => `${k.slice(3)} ${per(c)}`).join(', ')}`);
 console.log(`leads: ${Object.entries(S.combo).filter(([k]) => !k.startsWith('#') && !k.includes(' leads at ')).sort((x, y) => y[1] - x[1]).map(([k, c]) => `${k} ${per(c)}`).join(', ')}`);
 if (TUNE.leadGuard) console.log(`the leader's guard a bout: played ${per(g('guardL'))}, stopped a trade ${per(g('guardStop'))}`);
+if (TUNE.corner) console.log(`the corner a bout: legs ${per(g('corner_legs'))}, body ${per(g('corner_body'))}, head ${per(g('corner_cut'))}`);
 if (TUNE.moves) console.log(`moves a bout: before the punches ${per(g('mv_pre'))}, between two punches ${per(g('mv_mid'))}, after the last ${per(g('mv_exit'))}`);
 console.log(`punches a bout: ${Object.entries(S.combo).filter(([k]) => k.startsWith('#')).sort((x, y) => y[1] - x[1]).map(([k, c]) => `${k.slice(1)} ${per(c)}`).join(', ')}`);
 console.log(`where: ${Object.entries(S.combo).filter(([k]) => k.includes(' leads at ')).sort().map(([k, c]) => `${k} ${per(c)}`).join(', ')}`);

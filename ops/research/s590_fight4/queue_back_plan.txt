@@ -1,0 +1,9 @@
+QUEUE back1 waits: the PC reads RED
+QUEUE back1 waits: the PC reads RED
+QUEUE back1 waits: the PC reads RED
+QUEUE back1 start 14:20
+QUEUE back1 done 14:32
+QUEUE plan1 waits: the PC reads RED
+QUEUE plan1 start 14:34
+QUEUE plan1 done 14:44
+QUEUE_DONE

@@ -1,0 +1,3 @@
+FIGHT4_HABITS n=80 seed=30 tune=corner:1,guardP:2 (each habit on the level-1 bot v the plain level-1 bot; bar 42-58)
+HABIT cornerLegs: wins 48% of 480; silk 54% (v iron 51%, v ghost 58%); iron 48% (v silk 39%, v ghost 56%); ghost 43% (v silk 43%, v iron 44%); ending early 36%
+(123 s)
