@@ -10,10 +10,11 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then
 ## METHOD (S589, measured): BEFORE A RULE, ASK WHETHER THE BOT CAN ALREADY DO IT - the blocker hole (65-88%) closed to about 60% with NO rule once the bot read "he blocks where I show" as one pattern; six rule switches had failed at it. A fight4 change is read on `sh ops/research/s589_fight4/round2.sh <name> "<tune>"` (4 seeds, BOTH bots; `LEVELS=2` = the two-step bot only; several: `queue2.sh 3 <name=tune> ...`) AND the habits. A new OFF switch may go into rules / bots while a round runs only if the sim output is identical before and after (`fight4_sim.mjs n=10 seed=30 level=1 lines=0` to a file, twice, diff).
 
 ## S590: DO THESE FIRST
-1. HIS WORDS on `fight4.html` v0.589.5 (http://127.0.0.1:8797/fight4.html, board button "THE NEW FIGHT (fight4)",
+1. HIS WORDS on `fight4.html` v0.589.6 (http://127.0.0.1:8797/fight4.html, board button "THE NEW FIGHT (fight4)",
    Q-S294-363). New since v0.588.4: movement is a card and goes anywhere in the combination (up to 4 cards in click
    order: 3 punches and 2 steps at most; his ask: "you have restricted movmeent, i need to be able to use a movement
-   as a card"), he sees the other man's steps, the house bot reads a habit and the page says so ("He has seen it").
+   as a card"), he sees the other man's steps, the house bot reads a habit and the page says so ("He has seen it"), and THE RANGE CHANGES THE NUMBERS (his
+   question: crit chance and damage did not change with the position; the cards now follow his steps).
    HE STEERS BY PLAYING: three times in S589 his one line changed the queue. Act on the line the same turn.
 2. COLLECT ARENA FIGHT4THINK2 (chat 01a23009 in the built-in browser pane; branch
    `arena/756ae3b4-fightcamp-lean-lite` on https://github.com/ICOON-Studio/FightCamp-Lean-lite). It worked on main
@@ -41,8 +42,11 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then
 9. NOT NOW: the run between fights; core3 / core2.
 
 ## State at the end of S589
-- ON: `judge 2` (S588); the bot `gen 8, genR 0, trust 2`; `moves 2, seqMax 4`. 4 seeds on both bots: styles 50.5 /
-  46.8 / 53.2 and 49.0 / 48.0 / 53.2, pairings 44-56, ending early 36.2% and 39.2%. `fight4_check.mjs` = 86.
+- ON: `judge 2` (S588); the bot `gen 8, genR 0, trust 2`; `moves 2, seqMax 4`; `sweet 10, smother 10` (AFTER the
+  first handover, his words: "why the % donot change dependingon theposition" - a straight punch at full reach crit
+  +10, at Close hit -10; section 5 of FIGHT4HOLE_S589.md). 4 seeds on both bots: styles 52.2 / 51.0 / 47.2 and 51.8 /
+  47.0 / 51.5, pairings 48-55, ending early 33.0% and 34.8%. `fight4_check.mjs` = 90. The page is v0.589.6.
+  The round files `r_rngS10_*` are VOID (defaults changed while it ran).
   Every other switch is OFF with its numbers in FIGHT4HOLE_S589.md and the S588 digest.
 - OUT: two-step v one-step 54.8% (bar 70-85), the line reader v Iron 56-70 (bar 65), the random line 11% (bar 10),
   one roll moves the win chance 20 points (bar 15), Step back 2-3% and Clinch 6% of answers.

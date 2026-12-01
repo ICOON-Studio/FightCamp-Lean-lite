@@ -6,13 +6,13 @@
   "id": "S589",
   "owner": "claude",
   "updated": "2026-12-01",
-  "summary": "S589: the owner played and steered - \"you have restricted movmeent, i need to be able to use a movement as a card\": MOVEMENT IS A CARD and goes ANYWHERE in the combination (up to 4 cards, 3 punches and 2 steps, a step before, between or after the punches; rule moves 2 ON; styles 50.5 / 46.8 / 53.2 and 49.0 / 48.0 / 53.2 on 4 seeds, pairings 44-56), fight4.html v0.589.5. THE BLOCKER HOLE closed to about 60% with no rule changed: the house bot now reads 'he blocks where I show' across every kind of first punch (BOT gen 8, genR 0, trust 2; it was 65-88% v the pressure fighter) and the page says what was read. SEAT AUDIT on his word (\"check all responses for missing threads fromdola,grokbots,arena\"): Dola's second answer on the eight rule ideas saved (the thread he linked; the queue had kept another chat), his two 'fighter personalities' chats found and sent on as PERSONA1; Grok bots and Arena had nothing unread. Two console workers: the body hook trade is one picture, 367 one-man pictures cleaned of stray scraps. Arena runs FIGHT4THINK2.",
-  "last_working_commit": "ee8eb2842",
-  "verified_playable": "fight4.html v0.589.5: whole bouts of real clicks in headless Edge after the last change at 1920x945 and 1360x633, 0 page errors, no scrolling (lowest element 916 of 945, 611 of 633); fight4_page_moves.py (punch, Step in, punch built and thrown; two steps in a row; his feet shown) ok; fight4_page_step.py and fight4_page_read.py ok; fight4_check 86 ok; lead and answer screens opened as shots.",
-  "incomplete_blocked": "He has not said how v0.589.5 plays. OUT: the thinking bar (two-step v one-step 54.8%; Arena FIGHT4THINK2 running), the line reader v the pressure fighter at the bar (56-70%), Step back as an answer 2.2-2.8% (shortLead lifts it to 5%, bar 8), the random line 11% (bar 10), one roll moves the win chance 20 points (bar 15), Clinch 6%. Kalli, John and Maria have not answered since 28 Nov.",
-  "next_action": "FIRST (S590): HIS WORDS on fight4.html v0.589.5 (board button THE NEW FIGHT; Q-S294-363) - movement as cards anywhere, the bot that reads a habit. THEN, in this order: (1) COLLECT Arena FIGHT4THINK2 (branch arena/756ae3b4-fightcamp-lean-lite on the lite mirror; it measured on main ba463fdf, BEFORE movement and the bot's gen / trust defaults - re-read its best switch on today's rules: node proto/twohands/core/fight4_think.mjs n=10 seed=30..33 tune=<switch>); the lead from S588 is stBack:0 with the pressure fighter's tank given back. (2) COLLECT Dola PERSONA1 (SQ356 -> ops/research/PERSONA1_DOLA.md): three boxers who fight like three different men - one boxer from it as a switch, habits tool first. (3) FIGHT4CORNER: one pick between rounds (stamina / guard / the hurt head) + the round card (punches landed this round by each man) - Dola's two answers both rank it first; a switch, a one-rep trial, round2.sh. (4) FIGHT4ANS2: Step back as an answer needs its own payoff against a leader who can now chase (2.2-2.8% of answers; shortLead 1 gives 5%). (5) the line reader v Iron (56-70%) and the bot's value of WHERE HE STANDS (a bot that ignores the new steps wins 46-56%: the same blindness as the thinking bar). (6) after his play: two fresh critics at 8 / 8, each drawing a 10/10. METHOD (S586): THE FIGHT IS AN OPEN EXCHANGE - no new rule or fix layer in core3 / core2. METHOD (S587): A NUMBER LEVER MOVED A STYLE ONLY WHEN IT CHANGED WHAT A STAMINA POINT BUYS. METHOD (S588): A HAND-PLAYED FINDING IS A GUESS UNTIL IT IS A HABIT (fight4_habits.mjs, both bots) before a rule switch. METHOD (S589, measured): BEFORE A RULE, ASK WHETHER THE BOT CAN ALREADY DO IT - the blocker hole closed with no rule once the bot read the habit as a pattern; a rule to fix it would have been fixing the instrument. A fight4 change is read on round2.sh (4 seeds, BOTH bots) AND the habits; a new OFF switch is proved by an identical sim output before and after.",
-  "next_acceptance": "He has said how v0.589.5 plays; Arena's FIGHT4THINK2 collected and its best switch re-read on today's rules; PERSONA1 collected; the corner as a measured switch.",
-  "awaiting_operator": "Your play of the new fight: 127.0.0.1:8797/fight4.html (board button THE NEW FIGHT), v0.589.5, Ctrl+F5 first. New: Step in / Step back / Circle out are cards and go anywhere in your combination (up to 4 cards); the house bot reads your habits and the page tells you when.",
+  "summary": "S589: the owner played and steered - \"you have restricted movmeent, i need to be able to use a movement as a card\": MOVEMENT IS A CARD and goes ANYWHERE in the combination (up to 4 cards, 3 punches and 2 steps, a step before, between or after the punches; rule moves 2 ON; styles 50.5 / 46.8 / 53.2 and 49.0 / 48.0 / 53.2 on 4 seeds, pairings 44-56), fight4.html v0.589.5. THEN his question \"why the % donot change dependingon theposition\": THE RANGE CHANGES THE NUMBERS - a straight punch at full reach crit +10, at Close hit -10 (sweet 10, smother 10 ON; styles 52.2 / 51.0 / 47.2 and 51.8 / 47.0 / 51.5, ending early 33% and 35%), the cards follow his steps, v0.589.6. THE BLOCKER HOLE closed to about 60% with no rule changed: the house bot now reads 'he blocks where I show' across every kind of first punch (BOT gen 8, genR 0, trust 2; it was 65-88% v the pressure fighter) and the page says what was read. SEAT AUDIT on his word (\"check all responses for missing threads fromdola,grokbots,arena\"): Dola's second answer on the eight rule ideas saved (the thread he linked; the queue had kept another chat), his two 'fighter personalities' chats found and sent on as PERSONA1; Grok bots and Arena had nothing unread. Two console workers: the body hook trade is one picture, 367 one-man pictures cleaned of stray scraps. Arena runs FIGHT4THINK2.",
+  "last_working_commit": "e68fe449e",
+  "verified_playable": "fight4.html v0.589.6: whole bouts of real clicks in headless Edge after the last change at 1920x945 and 1360x633, 0 page errors, no scrolling (lowest element 916 of 945, 611 of 633); fight4_page_moves.py (punch, Step in, punch built and thrown; two steps in a row; his feet shown) ok; fight4_page_step.py and fight4_page_read.py ok; fight4_check 86 ok; lead and answer screens opened as shots.",
+  "incomplete_blocked": "He has not said how v0.589.6 plays. OUT: the thinking bar (two-step v one-step 54.8%; Arena FIGHT4THINK2 running), the line reader v the pressure fighter at the bar (56-70%), Step back as an answer 2.2-2.8% (shortLead lifts it to 5%, bar 8), the random line 11% (bar 10), one roll moves the win chance 20 points (bar 15), Clinch 6%. Kalli, John and Maria have not answered since 28 Nov.",
+  "next_action": "FIRST (S590): HIS WORDS on fight4.html v0.589.6 (board button THE NEW FIGHT; Q-S294-363) - movement as cards anywhere, the bot that reads a habit. THEN, in this order: (1) COLLECT Arena FIGHT4THINK2 (branch arena/756ae3b4-fightcamp-lean-lite on the lite mirror; it measured on main ba463fdf, BEFORE movement and the bot's gen / trust defaults - re-read its best switch on today's rules: node proto/twohands/core/fight4_think.mjs n=10 seed=30..33 tune=<switch>); the lead from S588 is stBack:0 with the pressure fighter's tank given back. (2) COLLECT Dola PERSONA1 (SQ356 -> ops/research/PERSONA1_DOLA.md): three boxers who fight like three different men - one boxer from it as a switch, habits tool first. (3) FIGHT4CORNER: one pick between rounds (stamina / guard / the hurt head) + the round card (punches landed this round by each man) - Dola's two answers both rank it first; a switch, a one-rep trial, round2.sh. (4) FIGHT4ANS2: Step back as an answer needs its own payoff against a leader who can now chase (2.2-2.8% of answers; shortLead 1 gives 5%). (5) the line reader v Iron (56-70%) and the bot's value of WHERE HE STANDS (a bot that ignores the new steps wins 46-56%: the same blindness as the thinking bar). (6) after his play: two fresh critics at 8 / 8, each drawing a 10/10. METHOD (S586): THE FIGHT IS AN OPEN EXCHANGE - no new rule or fix layer in core3 / core2. METHOD (S587): A NUMBER LEVER MOVED A STYLE ONLY WHEN IT CHANGED WHAT A STAMINA POINT BUYS. METHOD (S588): A HAND-PLAYED FINDING IS A GUESS UNTIL IT IS A HABIT (fight4_habits.mjs, both bots) before a rule switch. METHOD (S589, measured): BEFORE A RULE, ASK WHETHER THE BOT CAN ALREADY DO IT - the blocker hole closed with no rule once the bot read the habit as a pattern; a rule to fix it would have been fixing the instrument. A fight4 change is read on round2.sh (4 seeds, BOTH bots) AND the habits; a new OFF switch is proved by an identical sim output before and after.",
+  "next_acceptance": "He has said how v0.589.6 plays; Arena's FIGHT4THINK2 collected and its best switch re-read on today's rules; PERSONA1 collected; the corner as a measured switch.",
+  "awaiting_operator": "Your play of the new fight: 127.0.0.1:8797/fight4.html (board button THE NEW FIGHT), v0.589.6, Ctrl+F5 first. New: Step in / Step back / Circle out are cards and go anywhere in your combination (up to 4 cards); the house bot reads your habits and the page tells you when. And the numbers on your cards now change with the range: a jab or cross at full reach crits more, at Close it lands less.",
   "what": "EARLIER: S588: the new fight's balance. Every finding of Claude's own bout became a switch and was measured; a new tool (fight4_habits) lays a hand-play trick over the bot and found THE HOLE the style table hid: a man who blocks where the first punch goes beat the pressure fighter 78-95%. Fixed in part: the bot now remembers what a man answers to each kind of first punch, and THE JUDGES SCORE A PUNCH BY ITS WEIGHT (jab 1, cross 2, overhand 3, crit +1) - styles 49 / 49 / 52 and 51 / 51.5 / 48 on 4 seeds, every pairing 44-54. The hole is smaller, not closed (65-88%). Arena built a bot that plays the next exchange too: it wins only 44-45.5% against the one-step bot, so the thinking bar (70-85) stays OUT"
  },
  "next": "S590: see NEXT_SESSION_PROMPT.md - his words on fight4.html v0.589.5; collect Arena FIGHT4THINK2 and Dola PERSONA1; the corner between rounds; Step back's payoff; the line reader; two critics at 8.",
@@ -2610,8 +2610,8 @@
   {
    "id": "S589",
    "date": "2026-12-01",
-   "what": "S589: the owner played and steered - \"you have restricted movmeent, i need to be able to use a movement as a card\": MOVEMENT IS A CARD and goes ANYWHERE in the combination (up to 4 cards, 3 punches and 2 steps, a step before, between or after the punches; rule moves 2 ON; styles 50.5 / 46.8 / 53.2 and 49.0 / 48.0 / 53.2 on 4 seeds, pairings 44-56), fight4.html v0.589.5. THE BLOCKER HOLE closed to about 60% with no rule changed: the house bot now reads 'he blocks where I show' across every kind of first punch (BOT gen 8, genR 0, trust 2; it was 65-88% v the pressure fighter) and the page says what was read. SEAT AUDIT on his word (\"check all responses for missing threads fromdola,grokbots,arena\"): Dola's second answer on the eight rule ideas saved (the thread he linked; the queue had kept another chat), his two 'fighter personalities' chats found and sent on as PERSONA1; Grok bots and Arena had nothing unread. Two console workers: the body hook trade is one picture, 367 one-man pictures cleaned of stray scraps. Arena runs FIGHT4THINK2.",
-   "commit": "ee8eb2842"
+   "what": "S589: the owner played and steered - \"you have restricted movmeent, i need to be able to use a movement as a card\": MOVEMENT IS A CARD and goes ANYWHERE in the combination (up to 4 cards, 3 punches and 2 steps, a step before, between or after the punches; rule moves 2 ON; styles 50.5 / 46.8 / 53.2 and 49.0 / 48.0 / 53.2 on 4 seeds, pairings 44-56), fight4.html v0.589.5. THEN his question \"why the % donot change dependingon theposition\": THE RANGE CHANGES THE NUMBERS - a straight punch at full reach crit +10, at Close hit -10 (sweet 10, smother 10 ON; styles 52.2 / 51.0 / 47.2 and 51.8 / 47.0 / 51.5, ending early 33% and 35%), the cards follow his steps, v0.589.6. THE BLOCKER HOLE closed to about 60% with no rule changed: the house bot now reads 'he blocks where I show' across every kind of first punch (BOT gen 8, genR 0, trust 2; it was 65-88% v the pressure fighter) and the page says what was read. SEAT AUDIT on his word (\"check all responses for missing threads fromdola,grokbots,arena\"): Dola's second answer on the eight rule ideas saved (the thread he linked; the queue had kept another chat), his two 'fighter personalities' chats found and sent on as PERSONA1; Grok bots and Arena had nothing unread. Two console workers: the body hook trade is one picture, 367 one-man pictures cleaned of stray scraps. Arena runs FIGHT4THINK2.",
+   "commit": "e68fe449e"
   }
  ],
  "blocked_on_operator": [],
@@ -5530,7 +5530,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-01",
+  "updated": "2026-12-01 08:40 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5739,7 +5739,8 @@
    "S589A": "S589: MOVEMENT IS A CARD and goes anywhere in your combination (your ask) - up to 4 cards, 3 punches and 2 steps; balanced on both bots, v0.589.5",
    "S589B": "S589: the blocker hole closed with no rule changed - the bot reads 'he blocks where I show' (65-88% -> about 60%), and the page says what he read",
    "S589C": "S589: seat audit on your word - Dola's second answer on the rule ideas saved, your 'fighter personalities' chats sent on properly; Grok bots and Arena: nothing unread",
-   "S589D": "S589: the body hook trade is one picture and 367 one-man pictures are clean of stray scraps (two console workers), v0.589.1 and .4"
+   "S589D": "S589: the body hook trade is one picture and 367 one-man pictures are clean of stray scraps (two console workers), v0.589.1 and .4",
+   "S589E": "S589: the range changes the numbers (your question) - a straight punch at full reach crits more, at Close it lands less; your cards follow your steps, v0.589.6"
   },
   "working_now": [
    {
@@ -5759,19 +5760,13 @@
     "who": "Arena (cloud; chat 01a23009 in the built-in browser pane)",
     "started": "2026-12-01T07:17",
     "run": "FIGHT4THINK2"
-   },
-   {
-    "title": "Design: three boxers who fight like three different men (your 'fighter personalities' question, with the game described)",
-    "who": "Dola (seat queue SQ356)",
-    "started": "2026-12-01T08:00",
-    "run": "PERSONA1"
    }
   ],
   "next": [
    {
     "id": "FIGHT4PLAY2",
     "who": "operator",
-    "title": "Your play: the new fight v0.589.5 (board button THE NEW FIGHT) - movement cards go anywhere in your combination, the bot reads your habits. How does it play?",
+    "title": "Your play: the new fight v0.589.6 (board button THE NEW FIGHT) - movement cards anywhere, the range changes the numbers, the bot reads your habits. How does it play?",
     "after": ""
    },
    {
@@ -6452,6 +6447,12 @@
   },
   "done_recently": [
    {
+    "id": "S589E",
+    "who": "claude",
+    "title": "S589: the range changes the numbers (your question) - a straight punch at full reach crits more, at Close it lands less; your cards follow your steps, v0.589.6",
+    "after": ""
+   },
+   {
     "id": "S589A",
     "who": "claude",
     "title": "S589: MOVEMENT IS A CARD and goes anywhere in your combination (your ask) - up to 4 cards, 3 punches and 2 steps; balanced on both bots, v0.589.5",
@@ -6514,11 +6515,6 @@
     "who": "claude",
     "title": "S588: damage numbers on the cards are orange (your ask), v0.588.2",
     "after": ""
-   },
-   {
-    "title": "New fight: make EVERY trade one picture - cut the one-man pictures still missing (jab and body jab at Close, the body hook)",
-    "who": "Opus 5.5 console worker (PC, terminal tab; pictures cut from ones we have, no render)",
-    "when": "2026-12-01"
    }
   ],
   "scope_note": "S294: lean restart (E:\\FightCamp\\Lean\\docs\\RESTART_PLAN.md). Old roadmap items are parked until the weekly builds reach them.",
@@ -6683,6 +6679,10 @@
     {
      "text": "367 one-man pictures cleaned",
      "who": "agent"
+    },
+    {
+     "text": "Range changes the numbers v0.589.6",
+     "who": "claude"
     }
    ],
    "now": [
@@ -6721,10 +6721,6 @@
      "who": "operator"
     },
     {
-     "text": "Your play: fight v0.589.5",
-     "who": "operator"
-    },
-    {
      "text": "Corner between rounds + round card",
      "who": "claude"
     },
@@ -6735,6 +6731,10 @@
     {
      "text": "Two fresh critics at 8+",
      "who": "claude"
+    },
+    {
+     "text": "Your play: fight v0.589.6",
+     "who": "operator"
     }
    ],
    "session": "S589",
@@ -7369,8 +7369,8 @@
  },
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
- "last_working_commit": "ee8eb2842",
- "next_action": "FIRST (S590): HIS WORDS on fight4.html v0.589.5 (board button THE NEW FIGHT; Q-S294-363) - movement as cards anywhere, the bot that reads a habit. THEN, in this order: (1) COLLECT Arena FIGHT4THINK2 (branch arena/756ae3b4-fightcamp-lean-lite on the lite mirror; it measured on main ba463fdf, BEFORE movement and the bot's gen / trust defaults - re-read its best switch on today's rules: node proto/twohands/core/fight4_think.mjs n=10 seed=30..33 tune=<switch>); the lead from S588 is stBack:0 with the pressure fighter's tank given back. (2) COLLECT Dola PERSONA1 (SQ356 -> ops/research/PERSONA1_DOLA.md): three boxers who fight like three different men - one boxer from it as a switch, habits tool first. (3) FIGHT4CORNER: one pick between rounds (stamina / guard / the hurt head) + the round card (punches landed this round by each man) - Dola's two answers both rank it first; a switch, a one-rep trial, round2.sh. (4) FIGHT4ANS2: Step back as an answer needs its own payoff against a leader who can now chase (2.2-2.8% of answers; shortLead 1 gives 5%). (5) the line reader v Iron (56-70%) and the bot's value of WHERE HE STANDS (a bot that ignores the new steps wins 46-56%: the same blindness as the thinking bar). (6) after his play: two fresh critics at 8 / 8, each drawing a 10/10. METHOD (S586): THE FIGHT IS AN OPEN EXCHANGE - no new rule or fix layer in core3 / core2. METHOD (S587): A NUMBER LEVER MOVED A STYLE ONLY WHEN IT CHANGED WHAT A STAMINA POINT BUYS. METHOD (S588): A HAND-PLAYED FINDING IS A GUESS UNTIL IT IS A HABIT (fight4_habits.mjs, both bots) before a rule switch. METHOD (S589, measured): BEFORE A RULE, ASK WHETHER THE BOT CAN ALREADY DO IT - the blocker hole closed with no rule once the bot read the habit as a pattern; a rule to fix it would have been fixing the instrument. A fight4 change is read on round2.sh (4 seeds, BOTH bots) AND the habits; a new OFF switch is proved by an identical sim output before and after.",
+ "last_working_commit": "e68fe449e",
+ "next_action": "FIRST (S590): HIS WORDS on fight4.html v0.589.6 (board button THE NEW FIGHT; Q-S294-363) - movement as cards anywhere, the bot that reads a habit. THEN, in this order: (1) COLLECT Arena FIGHT4THINK2 (branch arena/756ae3b4-fightcamp-lean-lite on the lite mirror; it measured on main ba463fdf, BEFORE movement and the bot's gen / trust defaults - re-read its best switch on today's rules: node proto/twohands/core/fight4_think.mjs n=10 seed=30..33 tune=<switch>); the lead from S588 is stBack:0 with the pressure fighter's tank given back. (2) COLLECT Dola PERSONA1 (SQ356 -> ops/research/PERSONA1_DOLA.md): three boxers who fight like three different men - one boxer from it as a switch, habits tool first. (3) FIGHT4CORNER: one pick between rounds (stamina / guard / the hurt head) + the round card (punches landed this round by each man) - Dola's two answers both rank it first; a switch, a one-rep trial, round2.sh. (4) FIGHT4ANS2: Step back as an answer needs its own payoff against a leader who can now chase (2.2-2.8% of answers; shortLead 1 gives 5%). (5) the line reader v Iron (56-70%) and the bot's value of WHERE HE STANDS (a bot that ignores the new steps wins 46-56%: the same blindness as the thinking bar). (6) after his play: two fresh critics at 8 / 8, each drawing a 10/10. METHOD (S586): THE FIGHT IS AN OPEN EXCHANGE - no new rule or fix layer in core3 / core2. METHOD (S587): A NUMBER LEVER MOVED A STYLE ONLY WHEN IT CHANGED WHAT A STAMINA POINT BUYS. METHOD (S588): A HAND-PLAYED FINDING IS A GUESS UNTIL IT IS A HABIT (fight4_habits.mjs, both bots) before a rule switch. METHOD (S589, measured): BEFORE A RULE, ASK WHETHER THE BOT CAN ALREADY DO IT - the blocker hole closed with no rule once the bot read the habit as a pattern; a rule to fix it would have been fixing the instrument. A fight4 change is read on round2.sh (4 seeds, BOTH bots) AND the habits; a new OFF switch is proved by an identical sim output before and after.",
  "next_acceptance": "He has played fight4.html v0.588.4 and said how it feels; no habit over 65% in any pairing; the thinking bar read again after a stamina rule; Step back above 8% of answers with the styles in 42-58.",
  "superseded_archive": [
   {

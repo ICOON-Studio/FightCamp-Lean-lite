@@ -45,6 +45,9 @@ export const TUNE = {
   /* MOVEMENT IS A CARD (S589, owner: 'you have restricted movmeent, i need to be able to use a movement as a card'): moves 0 = one step before the punches (S587);
      moves N = up to N movement cards a lead, ANYWHERE among the punches (step in between two punches, step back out after the last), seqMax cards in all. Each costs 1 stamina.
      A plan then carries mv: one list of moves before each punch and one after the last. The other man sees the feet - a step is never hidden. */
+  /* THE RANGE CHANGES THE NUMBERS (S589, owner: 'why the % donot change dependingon theposition'): sweet N = a straight punch thrown at FULL REACH (the farthest range it reaches for him) has crit +N;
+     smother N = a straight punch thrown at Close has hit -N (hooks and uppercuts are the Close punches). 0 = the range changes nothing but what reaches (S587). */
+  sweet: 10, smother: 10,   /* ON since S589: 4 seeds, both bots - styles 52.2 / 51.0 / 47.2 and 51.8 / 47.0 / 51.5, pairings 48-55, ending early 33% and 35% */
   moves: 2, seqMax: 4,   /* ON since S589: 4 seeds, both bots - styles 50.5 / 46.8 / 53.2 and 49.0 / 48.0 / 53.2, every pairing 44-56 (ops/research/FIGHT4HOLE_S589.md) */
 };
 export const POOL = {
@@ -64,6 +67,7 @@ export const blockP = (f) => clamp(TUNE.block0 + TUNE.blockD * f.a.defence, 5, 9
 export const slipP = (f) => clamp(TUNE.slip0 + TUNE.slipD * f.a.defence, 5, 95);
 export const backP = (f) => clamp(TUNE.back0 + TUNE.backS * f.a.speed, 5, 95);
 export const reaches = (f, c, d) => c.reach.includes(d) || (!!f.a.reach && c.line === 'straight' && d === Math.max(...c.reach) + 1);
+export const fullReach = (f, c) => Math.max(...c.reach) + (f.a.reach && c.line === 'straight' ? 1 : 0);   /* the farthest range his punch reaches */
 export const dmgOf = (f, c) => c.dmg + Math.max(0, Math.floor(((f.a.power - 4) * c.w) / 4));
 const say = (G, t, meta) => { if (G.sim) return; const e = { r: G.round, x: G.ex + 1, t, d: dist(G), s: G.f.map((f) => [f.head, f.body, f.st, f.gm]), v: { lead: G.lead, score: [...G.score], rd: [...G.roundDealt], kds: [...G.kds] }, ...meta }; if (G.newEx) { e.start = 1; G.newEx = 0; } G.log.push(e); };   /* meta: p (a punch: k, id, res, dmg), step, clinch, lead + why, kd, end, round, note - the page plays the bout from these lines */
 const stat = (G, key, n = 1) => { if (!G.sim) G.stats[key] = (G.stats[key] || 0) + n; };
@@ -80,11 +84,11 @@ export function newGame(a, b, seed = 1) { const r = rngOf(seed), f = [mkF(a), mk
     over: false, winner: -1, how: '', rolls: 0, newEx: 1, phase: 'lead', lead: s(0) === s(1) ? (r() < 0.5 ? 0 : 1) : s(0) > s(1) ? 0 : 1, cur: null, win: null }; }
 
 // THE NUMBERS ON A CARD: attacker k throws id. ctx: def (the answer it meets), counter, press, prevJab, bodyHit (this combination so far).
-export function odds(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c = CARDS[id], T = TUNE, a = ctx.def, hp = [], cp = [];
+export function odds(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c = CARDS[id], T = TUNE, a = ctx.def, hp = [], cp = [], d = ctx.d ?? dist(G);   /* ctx.d: the range it will be thrown from (a card still in the hand, after the steps before it) */
   const add = (list, label, v) => { if (v) list.push([label, v]); };
-  add(hp, c.n, c.hit); add(hp, 'Speed', T.spdHit * (f.a.speed - o.a.speed)); add(hp, 'tired', f.st <= T.tired ? -T.tiredHit : 0);
+  add(hp, c.n, c.hit); add(hp, 'Speed', T.spdHit * (f.a.speed - o.a.speed)); add(hp, 'tired', f.st <= T.tired ? -T.tiredHit : 0); add(hp, 'smothered at Close', c.line === 'straight' && d === 1 ? -T.smother : 0);
   add(cp, c.n, c.crit); add(cp, 'Timing', T.timCrit * (f.a.timing - 5)); add(cp, 'his Chin', -T.chinCrit * (o.a.chin - 5));
-  add(cp, 'behind the jab', ctx.prevJab ? T.cJab : 0); add(cp, 'after the body punch', ctx.bodyHit && c.zone === 'head' ? T.cBody : 0);
+  add(cp, 'at full reach', c.line === 'straight' && d === fullReach(f, c) ? T.sweet : 0); add(cp, 'behind the jab', ctx.prevJab ? T.cJab : 0); add(cp, 'after the body punch', ctx.bodyHit && c.zone === 'head' ? T.cBody : 0);
   add(cp, 'counter', ctx.counter ? T.cCounter + (f.style === 'counter' ? T.cCounterTrait : 0) : 0);
   add(cp, 'he is hurt', (c.zone === 'head' ? hurtHead(o) && !o.covered : hurtBody(o)) ? T.cHurt : 0);
   add(cp, 'he has no stamina', o.st <= 0 ? T.cGassed : 0); add(cp, 'the ropes', onRopes(G, 1 - k) ? T.cRopes : 0);
@@ -96,7 +100,7 @@ export function odds(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c =
   let stop = 0, how = '';
   if (a && !o.broken && ((a.t === 'block' && a.zone === c.zone) || a.t === 'cover')) { stop = clamp(blockP(o) - (a.t === 'cover' ? T.coverPen : 0) - T.blockW * (c.w - 1), 5, 95); how = 'blocked'; }
   else if (a && ((a.t === 'slip' && c.line === 'straight') || (a.t === 'roll' && c.line === 'hook'))) { stop = clamp(slipP(o) - T.slipSpd * (f.a.speed - o.a.speed) - (ctx.first ? T.slipFirst : 0), 5, 95); how = 'slipped'; }   /* slipSpd: a faster puncher is harder to slip */
-  return { hit, crit, dmg, critDmg, stop, how, wrong, reach: reaches(f, c, dist(G)), parts: { hit: hp, crit: cp } }; }
+  return { hit, crit, dmg, critDmg, stop, how, wrong, reach: reaches(f, c, d), parts: { hit: hp, crit: cp } }; }
 
 // THE LEADER: one step or none, then up to 3 different punches that reach from there.
 export const stepsOf = (G, k = G.lead) => { const d = dist(G), s = ['none']; if (G.f[k].st >= 1) { if (d > 1) s.push('in'); if (!onRopes(G, k) && d < 4) s.push('back'); if (onRopes(G, k)) s.push('circle'); } return s; };

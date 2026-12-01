@@ -66,3 +66,23 @@ steps back with a step in. Step back needs its own payoff against the chase (nex
 - Two-step bot: model misses -> trusts habits more -> plays like the one-step bot against odd men. Cap: `trust 2`
   never takes the model's share under a fifth after ten misses in a row.
 - Movement: more steps -> more stamina spent -> fewer punches; capped by 1 stamina a step, 2 steps and 4 cards a lead.
+
+## 5. The range changes the numbers (owner, after the handover: "why the % donot change dependingon theposition")
+He was right: nothing in the rule looked at the range - the ropes were the only place that changed a number, and
+that is also why the new steps gave a bot no edge. Other games' crit systems, by pattern: built from weapon + stats
+(we have it), POSITION (flank, behind, a sweet-spot range - we had only the ropes), the target's state (have),
+timing / counter-hit (have), earned in sequence (have), crit damage by weapon class (have).
+RULE, ON: `sweet 10` - a straight punch thrown at FULL REACH (the farthest range it reaches for him: Long for the
+long-armed out-fighter, Mid for the others) has crit +10; `smother 10` - a straight punch at Close has hit -10. Hooks
+and uppercuts are the Close punches and keep their numbers. `odds()` takes `ctx.d`, so a card in the hand is read from
+the range it will be thrown from (after the steps placed before it).
+
+| | styles one-step | pairings | ending early | styles two-step | pairings | ending early |
+|---|---|---|---|---|---|---|
+| before (movement on) | 50.5 / 46.8 / 53.2 | 56.0 / 44.2 / 49.5 | 36.2% | 49.0 / 48.0 / 53.2 | 51.2 / 46.0 / 47.0 | 39.2% |
+| **`sweet 10, smother 10` - ADOPTED** | **52.2 / 51.0 / 47.2** | **53.8 / 50.8 / 55.2** | **33.0%** | **51.8 / 47.0 / 51.5** | **55.2 / 48.0 / 49.0** | **34.8%** |
+
+Crits 5.2 a man (bar 3-6), knockdowns 0.7, the random line 11.0%, one roll 20.5 points, two-step v one-step 55.5%.
+The round `rngS10` (sweet alone) was running when the defaults changed: its later seeds are VOID, do not read it.
+Feedback loop: range bonus -> more crits at range -> more lead kept by the long-armed man; capped at +10 crit on
+straight punches only, and the other man's answer (a step in) puts those same punches at -10 hit.
