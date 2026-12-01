@@ -4,6 +4,9 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.591.6', date: '2026-12-01', items: [
+    'fight4.html: the strip says every roll the same plain way as the cards: "rolled 91, needed 89 or less" (it used to read "rolled 91 over 89%").',
+  ] },
   { v: '0.591.5', date: '2026-12-01', items: [
     'fight4.html: ONE ANSWER, SHOWN ONCE. In the two rows of the exchange his answer (Slip, Block high ...) is a full card only under the first punch, with "ONE answer, 1 stamina"; under the next punches it reads "the same Slip - rolled again for this punch". It used to look like three separate picks.',
   ] },

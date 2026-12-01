@@ -14,6 +14,15 @@
   cards in `#coming` turn over as played; `holdLanes()` keeps them until Continue / Space / Enter when the exchange is
   over (`?fast=1` and `?auto=1` go on alone - the film tool uses auto). A mid-exchange choice (YOU ARE HURT, HE
   MISSED) replaces the rows without a hold: open if he asks. The strip under it is unchanged.
+- TWO RULES HE ASKED TO TRY, BOTH OFF, MEASURED: `ops/research/COOLDOWN1_SLIPEND1_S591.md` (ten rows, both bots).
+  COOLDOWN (`cd`, `cdL/M/H`, `cdStyle`, `cdAns`): best row `cd:1,cdStyle:2` (49 / 52 / 49 and 57 / 46.5 / 46); the
+  out-fighter gains on the two-step bot in every row; heavier clocks drop the early endings to 15-21%. SLIP ENDS THE
+  COMBINATION (`slipEnd:1`): inside every bar on both bots (56 / 45 / 49 and 55 / 45.5 / 50, early 34-37%), Silk v
+  Iron 59.5. NOT measured: both together, the habits. The bot does not plan a cooldown: the instrument is owed.
+  HE DECIDES what goes on: he was given the numbers and the try links (`?tune=cd:1,cdStyle:2`, `?tune=slipEnd:1`).
+- CARDS, v0.591.4-.6: a target figure on every punch card (`zoneIcon`: head / body / legs ready for kicks, his words:
+  "same for everything kick,knees,elbows"), answer cards say SLIPPED / FAILED / NO COVER with "rolled N, needed M or
+  less", his ONE answer is a card once and "the same Slip" after, the judges' line moved to the tooltip.
 - TRADE PICTURES, v0.591.2 (item 6's draw order): `python proto/twohands/tools/layers_front.py` reads who was in
   front in each take from the shipped pictures (20 runs, the ones filled from solo renders) -> `img/layers/front.json`;
   `playTrade` orders the two layers per frame by it (`frontOf`). Jab = behind his head, cross = in front, body punches
