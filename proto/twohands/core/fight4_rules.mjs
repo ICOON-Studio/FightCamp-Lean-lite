@@ -52,6 +52,7 @@ export const TUNE = {
      'cut' (his head gets cornerHead back). A driver may ask a side (G.askCorner[k] = 1 -> phase 'corner' until setCorner) or fix a side's pick (G.cornerOf[k] = (G, k) => pick); otherwise cornerAuto picks. No dice are used. */
   corner: 1, cornerSt: 4, cornerBody: 5, cornerHead: 5,   /* corner 1 ON since S590 (full round with guardP 2 and seeing red: styles 54.8 / 47.2 / 48.0 and 50.5 / 47.2 / 52.2, fixed lines under 5%, ending early 27.8% and 30.5%) */
   slipEnd: 1,   /* SLIPEND1 (S591, owner: 'what kind of rule is that ?' on a Slip that worked twice and failed on the third punch; 'Yes, try it'; ON since v0.591.10, owner: 'Yes, switch it on' - slipA in ops/research/COOLDOWN1_SLIPEND1_S591.md: 56.2 / 44.8 / 49.2 and 54.8 / 45.5 / 50.2, early 34.2 / 37.2). 1 = a Slip or a Roll that works ENDS the combination: the punches after it are not thrown, he may counter if a punch of his reaches (as today), and the lead goes to him either way. */
+  slipTire: 0,   /* SLIPTIRE1 (S591, owner: 'slipping too much should tire more ?'; OFF). N = a Slip or Roll costs N more stamina for every exchange in a row he has answered with one (1, 1+N, 1+2N: 2 more at most); an exchange he answers another way, or the end of the round, clears it. */
   cd: 0, cdL: 0, cdM: 1, cdH: 2, cdStyle: 0, cdAns: 0,   /* COOLDOWN1 (S591, owner: 'replaced cards go to cooldown right ?', 'Yes, try it', 'the differnt styles of each boxer can be based simply oncooldowns if you design it right'; OFF). cd 1 = a punch that was thrown sits out the next cdL / cdM / cdH exchanges (light / medium / heavy). cdStyle 1 = each style has its own clock (CD_STYLE): the out-fighter's straight punches and the pressure fighter's hooks, uppercut and body punches come back one exchange sooner, the counter-puncher's counter costs him no cooldown. cdAns N = the same answer (Block high, Slip ...) cannot be picked for the next N exchanges. All cooldowns end with the round. */
   backCounter: 0, backCrit: 1,   /* FIGHT4ANS2 (S590; OFF): backCounter N = a punch that falls short after his Step back opens the counter window for him, with punches of weight N at most (1 = a light punch only, 2 = up to a cross or hook); backCrit 0 = that counter gets no counter crit (it only takes the lead). Step back's own payoff against a leader who chases */
   /* MOVEMENT IS A CARD (S589, owner: 'you have restricted movmeent, i need to be able to use a movement as a card'): moves 0 = one step before the punches (S587);
@@ -154,9 +155,10 @@ export function setLead(G, plan) { if (!planLegal(G, plan)) throw new Error('ill
   say(G, `${f.n} leads: ${CARDS[plan.combo[0]].n}${plan.combo.length > 1 ? ` and ${plan.combo.length - 1} more` : ''}${G.cur.guard ? ', his guard up' : ''}`); G.phase = 'answer'; return G; }
 
 // THE ANSWER: he sees the first punch and how many follow.
+export const slipCost = (f) => 1 + (TUNE.slipTire ? Math.min(2, (f.slipRun || 0) * TUNE.slipTire) : 0);
 export const ansKey = (a) => (a.t === 'block' ? 'block:' + a.zone : a.t === 'trade' ? 'trade' : a.t);
 export function answers(G) { const cur = G.cur, o = 1 - cur.k, f = G.f[o], d = dist(G), A = [{ t: 'none', cost: 0 }];
-  if (f.st >= 1) { if (!f.broken && f.gm > 0) A.push({ t: 'block', zone: 'head', cost: 1 }, { t: 'block', zone: 'body', cost: 1 }); A.push({ t: 'slip', cost: 1 }, { t: 'roll', cost: 1 }); if (!onRopes(G, o) && d < 4) A.push({ t: 'back', cost: 1 }); }
+  if (f.st >= 1) { if (!f.broken && f.gm > 0) A.push({ t: 'block', zone: 'head', cost: 1 }, { t: 'block', zone: 'body', cost: 1 }); { const sc = slipCost(f); if (f.st >= sc) A.push({ t: 'slip', cost: sc }, { t: 'roll', cost: sc }); } if (!onRopes(G, o) && d < 4) A.push({ t: 'back', cost: 1 }); }
   for (const id of punchesAt(G, o, d)) if (CARDS[id].cost <= f.st) A.push({ t: 'trade', id, cost: CARDS[id].cost });
   if (d <= 2 && f.st >= TUNE.clinchCost) A.push({ t: 'clinch', cost: TUNE.clinchCost });
   return TUNE.cdAns && f.cdA ? A.filter((a) => a.t === 'none' || a.t === 'trade' || !f.cdA[ansKey(a)]) : A; }
@@ -250,6 +252,7 @@ function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.l
   if (TUNE.landBack && cur.landed[0] !== cur.landed[1] && !G.over) { const w = F[cur.landed[0] > cur.landed[1] ? 0 : 1]; w.st = Math.min(w.stMax, w.st + TUNE.landBack); }
   if (TUNE.walkThrough && F[o].style === 'press' && (TUNE.walkThrough > 1 ? cur.blocked >= cur.combo.length : cur.blocked) && cur.blocked && dist(G) > 1 && cur.ended !== 'clinch' && !G.over) { move(G, o, 'in'); say(G, `${F[o].n} walks through it - ${RANGE_N[dist(G)]}`, { step: 'in', k: o, note: 1 }); }
   if (G.over) { G.phase = 'over'; G.cur = null; return G; }
+  if (TUNE.slipTire && cur.ans0) F[o].slipRun = cur.ans0 === 'slip' || cur.ans0 === 'roll' ? (F[o].slipRun || 0) + 1 : 0;
   if (TUNE.cd || TUNE.cdAns) for (const i of [0, 1]) { const f = F[i], cd = {}, cdA = {};   /* COOLDOWN1: the clocks tick, then what was used this exchange starts its own (new objects: the look-ahead copies a fighter shallowly) */
     for (const id in f.cd || {}) if (f.cd[id] > 1) cd[id] = f.cd[id] - 1; for (const a in f.cdA || {}) if (f.cdA[a] > 1) cdA[a] = f.cdA[a] - 1;
     if (TUNE.cd) for (const t of cur.thrown) if (t.k === i) { const n = cdFor(f, t.id, t.how); if (n > 0) cd[t.id] = Math.max(cd[t.id] || 0, n); }
@@ -265,7 +268,7 @@ function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.l
       if (G.winner < 0 && TUNE.tie > 1 && G.pts[0] !== G.pts[1]) { G.winner = G.pts[0] > G.pts[1] ? 0 : 1; G.how = `the judges (level on rounds: more ${TUNE.judge > 1 ? 'points' : 'clean punches'} over the bout)`; }
       if (G.winner < 0 && TUNE.tie && F[0].dealt !== F[1].dealt) { G.winner = F[0].dealt > F[1].dealt ? 0 : 1; G.how = 'the judges (level on rounds: more damage done)'; }
       say(G, G.winner < 0 ? 'A draw' : `${F[G.winner].n} wins by ${G.how}`, { end: 1 }); return G; }
-    G.round++; G.x = [...START_X]; for (const f of F) { if (f.cd || f.cdA) { f.cd = {}; f.cdA = {}; } f.gm = TUNE.gmax; f.broken = 0; f.covered = 0; f.clR = 0; f.st = Math.min(f.stMax, f.st + TUNE.stRound + TUNE.stRoundC * f.a.cardio); }
+    G.round++; G.x = [...START_X]; for (const f of F) { if (f.cd || f.cdA) { f.cd = {}; f.cdA = {}; } if (f.slipRun) f.slipRun = 0; f.gm = TUNE.gmax; f.broken = 0; f.covered = 0; f.clR = 0; f.st = Math.min(f.stMax, f.st + TUNE.stRound + TUNE.stRoundC * f.a.cardio); }
     if (TUNE.corner) { G.cornerDone = [null, null]; for (const k of [0, 1]) if (!(G.askCorner && G.askCorner[k])) doCorner(G, k, (G.cornerOf && G.cornerOf[k] ? G.cornerOf[k] : cornerAuto)(G, k)); if (G.cornerDone.includes(null)) G.phase = 'corner'; } }
   return G; }
 // THE CORNER (S590, switch corner): one thing between rounds. What each pick gives is on its card; the other man's pick is shown when the round starts.
