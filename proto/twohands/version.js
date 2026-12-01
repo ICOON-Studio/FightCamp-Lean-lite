@@ -4,6 +4,12 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.591.9', date: '2026-12-01', items: [
+    'fight4.html: CLICK THE CARD (owner: "why i cant select block or slip"). Block, Slip / Roll and Trade took a click only on their small buttons. Now a click anywhere on the card picks the half that works on the punch he shows - Block high against a head punch, Roll against a hook, your best Trade punch - and that button is lit in gold. The small buttons still choose the other half.',
+  ] },
+  { v: '0.591.8', date: '2026-12-01', items: [
+    'fight4.html: WHO HAS THE LEAD IS SAID ONCE. The ring showed "You have the lead" twice, in gold on one side and in the blue label on the other, which read as one label a man. Only the coloured label is left: blue when you lead, red when he does.',
+  ] },
   { v: '0.591.7', date: '2026-12-01', items: [
     'fight4.html: EACH FIGHTER IN HIS OWN CORNER (owner: "makeit so each fighter isin his own corner"). Your man, in blue, now stands on the left under your name and bars; the other man, in red, on the right under his. The ring picture is mirrored for it.',
   ] },
