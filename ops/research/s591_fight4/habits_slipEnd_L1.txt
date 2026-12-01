@@ -1,0 +1,17 @@
+FIGHT4_HABITS n=80 seed=30 tune=- (each habit on the level-1 bot v the plain level-1 bot; bar 42-58)
+HABIT clinchClose: wins 38% of 480; silk 38% (v iron 45%, v ghost 30%); iron 41% (v silk 38%, v ghost 44%); ghost 35% (v silk 44%, v iron 26%); ending early 31%
+HABIT clinchAny: wins 35% of 480; silk 40% (v iron 43%, v ghost 38%); iron 31% (v silk 34%, v ghost 29%); ghost 35% (v silk 39%, v iron 31%); ending early 28%
+HABIT readLine: wins 53% of 480; silk 58% (v iron 64%, v ghost 53%); iron 43% (v silk 38%, v ghost 49%); ghost 58% (v silk 54%, v iron 63%); ending early 39%
+HABIT blockFirst: wins 23% of 480; silk 26% (v iron 44%, v ghost 8%); iron 18% (v silk 13%, v ghost 23%); ghost 27% (v silk 8%, v iron 46%); ending early 24%
+HABIT saver: wins 54% of 480; silk 54% (v iron 61%, v ghost 46%); iron 59% (v silk 50%, v ghost 68%); ghost 49% (v silk 49%, v iron 49%); ending early 38%
+HABIT single: wins 30% of 480; silk 21% (v iron 19%, v ghost 24%); iron 31% (v silk 29%, v ghost 34%); ghost 38% (v silk 46%, v iron 30%); ending early 24%
+HABIT keepLong: wins 45% of 480; silk 56% (v iron 60%, v ghost 51%); iron 34% (v silk 35%, v ghost 34%); ghost 44% (v silk 44%, v iron 44%); ending early 19%
+HABIT backAway: wins 14% of 480; silk 19% (v iron 34%, v ghost 4%); iron 15% (v silk 9%, v ghost 21%); ghost 9% (v silk 4%, v iron 14%); ending early 38%
+HABIT bodyFirst: wins 51% of 480; silk 52% (v iron 51%, v ghost 52%); iron 50% (v silk 44%, v ghost 56%); ghost 53% (v silk 49%, v iron 56%); ending early 50%
+HABIT plainOnly: wins 52% of 480; silk 56% (v iron 64%, v ghost 48%); iron 49% (v silk 43%, v ghost 55%); ghost 51% (v silk 45%, v iron 58%); ending early 34%
+HABIT level2: wins 50% of 480; silk 51% (v iron 64%, v ghost 38%); iron 46% (v silk 43%, v ghost 49%); ghost 53% (v silk 46%, v iron 59%); ending early 35%
+HABIT trader: wins 11% of 480; silk 11% (v iron 18%, v ghost 5%); iron 16% (v silk 16%, v ghost 15%); ghost 7% (v silk 4%, v iron 10%); ending early 77%
+HABIT cornerLegs: wins 50% of 480; silk 57% (v iron 51%, v ghost 63%); iron 48% (v silk 39%, v ghost 56%); ghost 46% (v silk 44%, v iron 49%); ending early 46%
+HABIT cornerBody: wins 46% of 480; silk 53% (v iron 56%, v ghost 49%); iron 38% (v silk 33%, v ghost 44%); ghost 48% (v silk 55%, v iron 40%); ending early 36%
+HABIT cornerCut: wins 46% of 480; silk 53% (v iron 65%, v ghost 40%); iron 40% (v silk 38%, v ghost 43%); ghost 45% (v silk 51%, v iron 39%); ending early 30%
+(1915 s)

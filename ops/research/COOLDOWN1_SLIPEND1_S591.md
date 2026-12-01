@@ -35,6 +35,8 @@ lines under 10%, ending early 25-40%.
 | slipB | slipEnd:1,cd:1 | 49.0 / 50.0 / 51.2 | 55.0 / 42.5 / 52.8 | Silk v Iron 61.8 (L2) | 25.2 / 25.5 | OUT on the two-step bot |
 | spdA | slipSpd:3 | 61.0 / 42.0 / 48.0 | 62.5 / 42.0 / 45.5 | Silk v Iron 64.0 | 29.8 / 30.2 | OUT: his ask "should the rolls based onspeed ?" - the faster man (the out-fighter, Speed 8 v 5) is harder to slip and slips better |
 | spdB | slipEnd:1,slipSpd:3 | 59.8 / 44.8 / 46.2 | 59.0 / 43.2 / 48.2 | Silk v Iron 63.8 | 38.2 / 35.0 | OUT |
+| spdC | slipSpd:1 (slipEnd ON) | 56.0 / 46.0 / 48.2 | 56.8 / 43.5 / 50.2 | Silk v Iron 62.0 (L2) | 34.2 / 35.5 | OUT on one pairing |
+| tireA | slipTire:1 (slipEnd ON) | 56.0 / 41.0 / 53.0 | 58.2 / 40.2 / 51.0 | Silk v Iron 64.0 | 23.5 / 27.2 | OUT: the pressure fighter (least stamina) pays most |
 Fixed lines (one-step bot): under 10% in every row (highest: the same combination every time 7.8% under cdC).
 Two-step v one-step: 48-56.5% in every row (bar 70-85: unchanged, still OUT).
 
@@ -58,3 +60,15 @@ Two-step v one-step: 48-56.5% in every row (bar 70-85: unchanged, still OUT).
 - No row is ON. `cdF` + `slipEnd:1` together not measured. The habits tool (`fight4_habits.mjs`) not run on either.
 - The page shows a cooldown on the hand cards with the switch on (`?tune=cd:1,cdStyle:2`): "then sits out N
   exchanges", a grey card with "COOLDOWN: back in N". The slip rule needs no page change (a gold line under the punch).
+
+## After slipEnd went ON (v0.591.10): the habits (`ops/research/s591_fight4/`, n=80 seed=30, 480 bouts a habit)
+| habit | old rule L1 | slipEnd L1 | slipEnd L2 |
+|---|---|---|---|
+| readLine (slip / roll by the punch shown) | 42 | 53 (Silk 58, Iron 43, Ghost 58) | 53 |
+| saver | 56 | 54 | 55 |
+| plainOnly | 48 | 52 | 51 |
+| bodyFirst | 53 | 51 | 52 |
+| blockFirst / backAway / trader | - | 23 / 14 / 11 | 34 / 16 / 13 |
+readLine is the cost of slipEnd (+11). Against it: `slipTire:1` 46 (Silk 50, Iron 36, Ghost 53), `slipTire:2` 47 (Silk 60,
+Iron 27) - but the full round of slipTire:1 is OUT (above). `slipDull` (the same count paid in slip chance, not stamina)
+is the next try: `round_dullA.log` (8), `round_dullB.log` (12), `habits_dull_readLine_L1.txt`.

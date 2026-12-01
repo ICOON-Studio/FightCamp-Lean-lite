@@ -52,6 +52,7 @@ export const TUNE = {
      'cut' (his head gets cornerHead back). A driver may ask a side (G.askCorner[k] = 1 -> phase 'corner' until setCorner) or fix a side's pick (G.cornerOf[k] = (G, k) => pick); otherwise cornerAuto picks. No dice are used. */
   corner: 1, cornerSt: 4, cornerBody: 5, cornerHead: 5,   /* corner 1 ON since S590 (full round with guardP 2 and seeing red: styles 54.8 / 47.2 / 48.0 and 50.5 / 47.2 / 52.2, fixed lines under 5%, ending early 27.8% and 30.5%) */
   slipEnd: 1,   /* SLIPEND1 (S591, owner: 'what kind of rule is that ?' on a Slip that worked twice and failed on the third punch; 'Yes, try it'; ON since v0.591.10, owner: 'Yes, switch it on' - slipA in ops/research/COOLDOWN1_SLIPEND1_S591.md: 56.2 / 44.8 / 49.2 and 54.8 / 45.5 / 50.2, early 34.2 / 37.2). 1 = a Slip or a Roll that works ENDS the combination: the punches after it are not thrown, he may counter if a punch of his reaches (as today), and the lead goes to him either way. */
+  slipDull: 0,   /* SLIPDULL1 (S591; OFF): the same count as slipTire, paid in SHARPNESS instead of stamina - his Slip and Roll lose N points of chance for every exchange in a row he answered with one (2N at most). Tried because slipTire:1 put the pressure fighter (the least stamina) at 40-41%. */
   slipTire: 0,   /* SLIPTIRE1 (S591, owner: 'slipping too much should tire more ?'; OFF). N = a Slip or Roll costs N more stamina for every exchange in a row he has answered with one (1, 1+N, 1+2N: 2 more at most); an exchange he answers another way, or the end of the round, clears it. */
   cd: 0, cdL: 0, cdM: 1, cdH: 2, cdStyle: 0, cdAns: 0,   /* COOLDOWN1 (S591, owner: 'replaced cards go to cooldown right ?', 'Yes, try it', 'the differnt styles of each boxer can be based simply oncooldowns if you design it right'; OFF). cd 1 = a punch that was thrown sits out the next cdL / cdM / cdH exchanges (light / medium / heavy). cdStyle 1 = each style has its own clock (CD_STYLE): the out-fighter's straight punches and the pressure fighter's hooks, uppercut and body punches come back one exchange sooner, the counter-puncher's counter costs him no cooldown. cdAns N = the same answer (Block high, Slip ...) cannot be picked for the next N exchanges. All cooldowns end with the round. */
   backCounter: 0, backCrit: 1,   /* FIGHT4ANS2 (S590; OFF): backCounter N = a punch that falls short after his Step back opens the counter window for him, with punches of weight N at most (1 = a light punch only, 2 = up to a cross or hook); backCrit 0 = that counter gets no counter crit (it only takes the lead). Step back's own payoff against a leader who chases */
@@ -81,7 +82,7 @@ export const onRopes = (G, k) => (k === 0 ? G.x[0] === 0 : G.x[1] === RING - 1);
 export const hurtHead = (f) => f.head <= f.headMax * TUNE.hurt;
 export const hurtBody = (f) => f.body <= f.bodyMax * TUNE.hurt;
 export const blockP = (f) => clamp(TUNE.block0 + TUNE.blockD * f.a.defence, 5, 95);
-export const slipP = (f) => clamp(TUNE.slip0 + TUNE.slipD * f.a.defence, 5, 95);
+export const slipP = (f) => clamp(TUNE.slip0 + TUNE.slipD * f.a.defence - (TUNE.slipDull ? TUNE.slipDull * Math.min(2, f.slipRun || 0) : 0), 5, 95);
 export const backP = (f) => clamp(TUNE.back0 + TUNE.backS * f.a.speed, 5, 95);
 export const reaches = (f, c, d) => c.reach.includes(d) || (!!f.a.reach && c.line === 'straight' && d === Math.max(...c.reach) + 1);
 export const fullReach = (f, c) => Math.max(...c.reach) + (f.a.reach && c.line === 'straight' ? 1 : 0);   /* the farthest range his punch reaches */
@@ -252,7 +253,7 @@ function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.l
   if (TUNE.landBack && cur.landed[0] !== cur.landed[1] && !G.over) { const w = F[cur.landed[0] > cur.landed[1] ? 0 : 1]; w.st = Math.min(w.stMax, w.st + TUNE.landBack); }
   if (TUNE.walkThrough && F[o].style === 'press' && (TUNE.walkThrough > 1 ? cur.blocked >= cur.combo.length : cur.blocked) && cur.blocked && dist(G) > 1 && cur.ended !== 'clinch' && !G.over) { move(G, o, 'in'); say(G, `${F[o].n} walks through it - ${RANGE_N[dist(G)]}`, { step: 'in', k: o, note: 1 }); }
   if (G.over) { G.phase = 'over'; G.cur = null; return G; }
-  if (TUNE.slipTire && cur.ans0) F[o].slipRun = cur.ans0 === 'slip' || cur.ans0 === 'roll' ? (F[o].slipRun || 0) + 1 : 0;
+  if ((TUNE.slipTire || TUNE.slipDull) && cur.ans0) F[o].slipRun = cur.ans0 === 'slip' || cur.ans0 === 'roll' ? (F[o].slipRun || 0) + 1 : 0;
   if (TUNE.cd || TUNE.cdAns) for (const i of [0, 1]) { const f = F[i], cd = {}, cdA = {};   /* COOLDOWN1: the clocks tick, then what was used this exchange starts its own (new objects: the look-ahead copies a fighter shallowly) */
     for (const id in f.cd || {}) if (f.cd[id] > 1) cd[id] = f.cd[id] - 1; for (const a in f.cdA || {}) if (f.cdA[a] > 1) cdA[a] = f.cdA[a] - 1;
     if (TUNE.cd) for (const t of cur.thrown) if (t.k === i) { const n = cdFor(f, t.id, t.how); if (n > 0) cd[t.id] = Math.max(cd[t.id] || 0, n); }
