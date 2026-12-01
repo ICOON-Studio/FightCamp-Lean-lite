@@ -1,0 +1,4 @@
+FIGHT4_HABITS n=40 seed=30 tune=shortLead:1 (each habit on the level-1 bot v the plain level-1 bot; bar 42-58)
+HABIT clinchClose: wins 43% of 240; silk 44% (v iron 45%, v ghost 43%); iron 44% (v silk 35%, v ghost 53%); ghost 41% (v silk 53%, v iron 30%); ending early 38%
+HABIT clinchAny: wins 31% of 240; silk 44% (v iron 48%, v ghost 40%); iron 16% (v silk 8%, v ghost 25%); ghost 33% (v silk 38%, v iron 28%); ending early 35%
+HABIT readLine: wins 36% of 240; silk 50% (v iron 73%, v ghost 28%); iron 16% (v silk 10%, v ghost 23%); ghost 43% (v silk 29%, v iron 58%); ending early 60%

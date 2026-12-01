@@ -1,0 +1,24 @@
+FIGHT4_SIM n=30 seed=34 level=1 N=60 tune=bot.gen:0,bot.trust:0 bouts=180 (81 s)
+win %: silk 48%, iron 48%, ghost 53%; ending early 35%, draws 0%
+how: the judges 55%, knockout 33%, the judges (level on rounds: more damage done) 10%, 3 knockdowns 2%
+a bout: knockdowns 0.6, crits a man 4.6, lead changes 16.6 of 27.0 exchanges, breaths 0.6, clinches 1.3, guard breaks 0.7, stamina left at the end 16%
+the lead: silk 57%, iron 41%, ghost 51%
+a man a bout: silk damage 88, thrown 38, landed 16, crits 4.5; iron damage 108, thrown 23, landed 10, crits 3.6; ghost damage 97, thrown 30, landed 15, crits 5.6
+punches 10906 (leader 8443): hit 31%, crit 15%, blocked 20%, slipped 14%, missed 17%, short 3%; body damage 12%
+answers: block 29%, slip 28%, trade 18%, roll 15%, clinch 6%, back 3%, none 0%
+windows a bout: counter 7.8, hurt 2.4, press 1.4; chosen: cover 0.4, counter 7.8, keep 0.8, press 1.4, fire 1.1, bank 0.0, clinch 0.0
+leads: 3 punches 17.8, step in 8.9, 1 punches 4.9, 2 punches 4.0, step back 2.0, a breath 0.6, step only 0.1, step circle 0.1
+punches a bout: cross 13.4, bjab 12.8, jab 11.2, hook 7.8, check 4.4, rhook 4.0, bhook 3.8, over 3.4, stiff 3.1, upper 2.5
+where: ghost leads at 1 5.3, ghost leads at 2 2.6, ghost leads at 3 1.6, iron leads at 1 4.9, iron leads at 2 1.7, iron leads at 3 0.7, silk leads at 1 3.8, silk leads at 2 3.6, silk leads at 3 2.9, silk leads at 4 0.3
+ONE ROLL forced low v high (6 fresh continuations each): it moves the win chance by 17% on average over 60 rolls; by half or more in 8% of them
+LINE random: wins 9% of 90 v the odds bot
+LINE block: wins 0% of 90 v the odds bot
+LINE slip: wins 2% of 90 v the odds bot
+LINE back: wins 0% of 90 v the odds bot
+LINE trade: wins 1% of 90 v the odds bot
+LINE clinch: wins 0% of 90 v the odds bot
+LINE combo: wins 6% of 90 v the odds bot
+LINE body: wins 2% of 90 v the odds bot
+THINK: the two-step bot wins 49% of 90 v the one-step bot
+pairs: silk v iron 45% of 60, silk v ghost 52% of 60, iron v ghost 42% of 60
+(139 s)

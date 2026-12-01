@@ -4,9 +4,10 @@
 # ?fast=1 skips the pictures' waits (the runs that would have played are listed in window.f4Played).
 import sys, os, random
 from playwright.sync_api import sync_playwright
+TUNE = ('&tune=' + os.environ['F4_TUNE']) if os.environ.get('F4_TUNE') else ''   # F4_TUNE=moves:2 plays the page with a rules switch on
 OUT = sys.argv[1]; W = int(sys.argv[2]) if len(sys.argv) > 2 else 1920; H = int(sys.argv[3]) if len(sys.argv) > 3 else 945
 N = int(sys.argv[4]) if len(sys.argv) > 4 else 400; SEED = int(sys.argv[5]) if len(sys.argv) > 5 else 1
-URL = sys.argv[6] if len(sys.argv) > 6 else f'http://127.0.0.1:8797/fight4.html?fast=1&seed={SEED}'
+URL = sys.argv[6] if len(sys.argv) > 6 else f'http://127.0.0.1:8797/fight4.html?fast=1{TUNE}&seed={SEED}'
 os.makedirs(OUT, exist_ok=True); rnd = random.Random(SEED)
 with sync_playwright() as p:
     b = p.chromium.launch(channel='msedge', headless=True)
@@ -31,7 +32,7 @@ with sync_playwright() as p:
         stuck = 0; kinds[kind] = kinds.get(kind, 0) + 1; shot(kind)
         if kind == 'lead':
             # sometimes a step, then 0-3 punches, then Throw
-            steps = pg.locator('#cards [data-step], #coming [data-step]');
+            steps = pg.locator('#cards [data-step], #coming [data-step], #cards [data-mv]');
             if rnd.random() < 0.4 and steps.count() > 0: steps.nth(rnd.randrange(steps.count())).click(); pg.wait_for_timeout(30)
             for _ in range(rnd.randint(0, 3)):
                 c = pg.locator('#cards .ac.click[data-id]:not(.pick)')

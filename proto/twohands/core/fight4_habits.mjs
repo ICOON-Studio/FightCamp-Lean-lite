@@ -11,6 +11,7 @@ for (const kv of (arg.tune || '').split(',').filter(Boolean)) { const [k, v] = k
 const n = +(arg.n || 20), seed = +(arg.seed || 30), ids = arg.ids ? arg.ids.split(',') : Object.keys(POOL), base = oddsBot(1), t0 = Date.now();   /* opp=<habit>: the other corner plays that habit instead of the plain bot */
 const me = (G) => 1 - G.cur.k, has = (G, t, zone) => answers(G).find((a) => a.t === t && (!zone || a.zone === zone));
 const over = (o) => ({ lead: base.lead, answer: base.answer, react: base.react, ...o });
+const cut = (p, n) => ({ step: p.step, combo: p.combo.slice(0, n), ...(p.mv ? { mv: [...p.mv.slice(0, n), []] } : {}) });   /* the first n punches of a plan, with the moves before them (TUNE.moves) */
 
 export const HABITS = {
   // he ties up every time the other man is at Close and he is the faster man (the break gives him the lead): Claude did it 4 times, 3 held
@@ -23,9 +24,9 @@ export const HABITS = {
   // he blocks where the first punch goes, every time (defending costs 1 and comes back)
   blockFirst: over({ answer: (G, r) => has(G, 'block', CARDS[G.cur.combo[0]].zone) || base.answer(G, r) }),
   // he never leads with more than two punches and takes a breath at 4 stamina or less
-  saver: over({ lead: (G, r) => { const f = G.f[G.lead]; if (f.st <= 4) return { step: 'none', combo: [] }; const p = base.lead(G, r); return p.combo.length > 2 ? { step: p.step, combo: p.combo.slice(0, 2) } : p; } }),
+  saver: over({ lead: (G, r) => { const f = G.f[G.lead]; if (f.st <= 4) return { step: 'none', combo: [] }; const p = base.lead(G, r); return p.combo.length > 2 ? cut(p, 2) : p; } }),
   // he leads with ONE punch only (one clean punch keeps the lead, and it is cheap)
-  single: over({ lead: (G, r) => { const p = base.lead(G, r); return p.combo.length > 1 ? { step: p.step, combo: p.combo.slice(0, 1) } : p; } }),
+  single: over({ lead: (G, r) => { const p = base.lead(G, r); return p.combo.length > 1 ? cut(p, 1) : p; } }),
   // he steps back every time he leads from Mid or Close, and throws what still reaches from there
   keepLong: over({ lead: (G, r) => { const p = base.lead(G, r), k = G.lead; if (dist(G) > 2 || p.step !== 'none') return p; const q = { step: 'back', combo: p.combo.filter((id) => reaches(G.f[k], CARDS[id], dist(G) + 1)) }; return planLegal(G, q) ? q : p; } }),
   // he steps back from every attack he can
@@ -33,6 +34,9 @@ export const HABITS = {
   // he shows a body punch first and then goes to the head (the answer to a man who blocks where the first punch goes)
   bodyFirst: over({ lead: (G, r) => { const p = base.lead(G, r), k = G.lead; if (!p.combo.length) return p; const d = dist(G) + (p.step === 'in' ? -1 : p.step === 'back' ? 1 : 0), body = G.f[k].list.filter((id) => CARDS[id].zone === 'body' && reaches(G.f[k], CARDS[id], d)).sort((x, y) => CARDS[x].cost - CARDS[y].cost)[0];
     if (!body) return p; const head = p.combo.filter((id) => CARDS[id].zone === 'head'); for (let n = Math.min(2, head.length); n >= 0; n--) { const q = { step: p.step, combo: [body, ...head.slice(0, n)] }; if (planLegal(G, q)) return q; } return p; } }),
+  // he never uses a movement card inside or after his combination (TUNE.moves): one step before the punches at most, as in S587 - far under 50% = the new movement is worth having
+  plainOnly: over({ lead: (G, r) => { const p = base.lead(G, r); if (!p.mv || p.mv.every((x, i) => !i || !x.length) && p.mv[0].length < 2) return p; const k = G.lead, step = p.mv[0][0] || 'none', d = dist(G) + (step === 'in' ? -1 : step === 'back' ? 1 : 0);
+    const q = { step, combo: p.combo.filter((id) => reaches(G.f[k], CARDS[id], d)) }; return planLegal(G, q) ? q : { step: 'none', combo: [] }; } }),
   // not a habit: the two-step bot (for opp=level2 - does the deeper bot punish a habit the one-step bot cannot?)
   level2: oddsBot(2),
   // he answers every attack with his best punch (the first trade the rules list is not sorted: take the one the bot's own maths likes, else any)

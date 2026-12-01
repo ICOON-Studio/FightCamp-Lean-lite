@@ -8,13 +8,13 @@ Updated 2026-12-01 by claude S294.
 
 ## Now
 
-**S588 — ?** *(claude)*
+**S589 — ?** *(claude)*
 
-S588: the new fight's balance. Every finding of Claude's own bout became a switch and was measured; a new tool (fight4_habits) lays a hand-play trick over the bot and found THE HOLE the style table hid: a man who blocks where the first punch goes beat the pressure fighter 78-95%. Fixed in part: the bot now remembers what a man answers to each kind of first punch, and THE JUDGES SCORE A PUNCH BY ITS WEIGHT (jab 1, cross 2, overhand 3, crit +1) - styles 49 / 49 / 52 and 51 / 51.5 / 48 on 4 seeds, every pairing 44-54. The hole is smaller, not closed (65-88%). Arena built a bot that plays the next exchange too: it wins only 44-45.5% against the one-step bot, so the thinking bar (70-85) stays OUT. Two console workers made a TRADE one picture (no render). fight4.html is v0.588.4 (owner: 'colour the damage number on the cards' - orange). Dola's genre study collected.
+S589: the owner played and steered - "you have restricted movmeent, i need to be able to use a movement as a card": MOVEMENT IS A CARD and goes ANYWHERE in the combination (up to 4 cards, 3 punches and 2 steps, a step before, between or after the punches; rule moves 2 ON; styles 50.5 / 46.8 / 53.2 and 49.0 / 48.0 / 53.2 on 4 seeds, pairings 44-56), fight4.html v0.589.5. THE BLOCKER HOLE closed to about 60% with no rule changed: the house bot now reads 'he blocks where I show' across every kind of first punch (BOT gen 8, genR 0, trust 2; it was 65-88% v the pressure fighter) and the page says what was read. SEAT AUDIT on his word ("check all responses for missing threads fromdola,grokbots,arena"): Dola's second answer on the eight rule ideas saved (the thread he linked; the queue had kept another chat), his two 'fighter personalities' chats found and sent on as PERSONA1; Grok bots and Arena had nothing unread. Two console workers: the body hook trade is one picture, 367 one-man pictures cleaned of stray scraps. Arena runs FIGHT4THINK2.
 
 ## Next
 
-S586: see NEXT_SESSION_PROMPT.md - his answer to Q-S294-360 and his play of core3.html; collect KDPIC2; then the two bars still out, the pressure fighter's finishers, the check hook, one result line a beat, two critics at 8.
+S590: see NEXT_SESSION_PROMPT.md - his words on fight4.html v0.589.5; collect Arena FIGHT4THINK2 and Dola PERSONA1; the corner between rounds; Step back's payoff; the line reader; two critics at 8.
 
 ## Where the game actually is
 
@@ -477,3 +477,4 @@ LATER IN S500 (main 20f803461, after his two notes on the fight): (a) his "can y
 |  |  | **S586**  |  |  | *none yet* |  |
 |  |  | **S587**  |  |  | *none yet* |  |
 |  |  | **S588**  |  |  | *none yet* |  |
+|  |  | **S589**  |  |  | *none yet* |  |

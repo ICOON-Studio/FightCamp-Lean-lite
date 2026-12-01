@@ -1,3 +1,62 @@
+# S590 handover (written 2026-12-01, S589 - Fable 5.2)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S589_DIGEST.md` and
+`ops/research/FIGHT4HOLE_S589.md` (every round of the session). The page server 8797 comes back by itself (else
+`python proto/cardgame/serve.py 8797 twohands` in a terminal tab).
+
+## METHOD (S586, unchanged): THE FIGHT IS AN OPEN EXCHANGE - one man leads and shows his attack, the other answers what he sees, every option shows its numbers (hit %, crit %, crit damage). NO NEW RULE OR FIX LAYER IN core3 / core2.
+## METHOD (S587, measured): A NUMBER LEVER MOVED A STYLE ONLY WHEN IT CHANGED WHAT A STAMINA POINT BUYS.
+## METHOD (S588, measured): A HAND-PLAYED FINDING IS A GUESS UNTIL IT IS A HABIT - lay the trick over the bot first (`node proto/twohands/core/fight4_habits.mjs n=80 seed=30 only=<habit> [opp=level2] [tune=...]`; 40 bouts a pairing read +-15, use 80).
+## METHOD (S589, measured): BEFORE A RULE, ASK WHETHER THE BOT CAN ALREADY DO IT - the blocker hole (65-88%) closed to about 60% with NO rule once the bot read "he blocks where I show" as one pattern; six rule switches had failed at it. A fight4 change is read on `sh ops/research/s589_fight4/round2.sh <name> "<tune>"` (4 seeds, BOTH bots; `LEVELS=2` = the two-step bot only; several: `queue2.sh 3 <name=tune> ...`) AND the habits. A new OFF switch may go into rules / bots while a round runs only if the sim output is identical before and after (`fight4_sim.mjs n=10 seed=30 level=1 lines=0` to a file, twice, diff).
+
+## S590: DO THESE FIRST
+1. HIS WORDS on `fight4.html` v0.589.5 (http://127.0.0.1:8797/fight4.html, board button "THE NEW FIGHT (fight4)",
+   Q-S294-363). New since v0.588.4: movement is a card and goes anywhere in the combination (up to 4 cards in click
+   order: 3 punches and 2 steps at most; his ask: "you have restricted movmeent, i need to be able to use a movement
+   as a card"), he sees the other man's steps, the house bot reads a habit and the page says so ("He has seen it").
+   HE STEERS BY PLAYING: three times in S589 his one line changed the queue. Act on the line the same turn.
+2. COLLECT ARENA FIGHT4THINK2 (chat 01a23009 in the built-in browser pane; branch
+   `arena/756ae3b4-fightcamp-lean-lite` on https://github.com/ICOON-Studio/FightCamp-Lean-lite). It worked on main
+   ba463fdf = BEFORE the bot's gen / trust defaults and BEFORE movement: `git diff --name-status` first; its edits to
+   `fight4_think.mjs` / `fight4_deep.mjs` are its own files (take them), any new OFF switch in `fight4_rules.mjs` is
+   applied BY HAND onto today's file (it has changed a lot), then re-read its best switch on today's rules
+   (`node proto/twohands/core/fight4_think.mjs n=10 seed=30` .. 33 `tune=<switch>` + a round2.sh + saver / blockFirst).
+   The strongest lead it was given: `stBack:0` with the pressure fighter's tank given back.
+3. COLLECT DOLA PERSONA1 (SQ356 -> `ops/research/PERSONA1_DOLA.md`; `start` prints SEAT ANSWERS): three boxers who
+   fight like three different men (his own question to Dola, twice). Take ONE trigger a boxer as a switch, the habits
+   tool first. Design, then a one-rep trial; nothing ON without a round.
+4. FIGHT4CORNER: one pick between rounds (stamina back / guard / the hurt head eased) and the round card (the punches
+   each man landed this round, in view). Both of Dola's answers on the rule ideas rank it first
+   (`COREIDEAS1_DOLA.md`, `COREIDEAS1_DOLA_2.md`; what carries over is the table in `SEAT_AUDIT_S589.md`). It is also a
+   plan-ahead choice: read the thinking bar with it.
+5. FIGHT4ANS2: Step back as an ANSWER is 2.2-2.8% of answers since the leader can chase with a step in
+   (`shortLead:1` gives 5%, bar 8). It needs its own payoff against the chase.
+6. FIGHT4READ: the man who slips the straight punch, rolls the hook and always counters beats the pressure fighter
+   56-70% (`only=readLine`). And the bot does not value WHERE HE STANDS: a bot that never uses the new steps
+   (`only=plainOnly`) wins 46% and 56% - the same blindness as the thinking bar (`BOT.pos` is 0.3).
+7. After his play: two fresh critics at 8 depth / 8 play (one code-checked), CRITIC_PACK first, each draws a 10/10.
+8. Animation: every trade is one picture now. Left: at some contacts a glove ends at the wrist wrap behind the other
+   man's head (needs a render, `docs/LAYERCLEAN1_RESULT.md`); the hit man's reaction is a cut, not a blend. Renders
+   only with his game closed (`tasklist | grep -i archeage`).
+9. NOT NOW: the run between fights; core3 / core2.
+
+## State at the end of S589
+- ON: `judge 2` (S588); the bot `gen 8, genR 0, trust 2`; `moves 2, seqMax 4`. 4 seeds on both bots: styles 50.5 /
+  46.8 / 53.2 and 49.0 / 48.0 / 53.2, pairings 44-56, ending early 36.2% and 39.2%. `fight4_check.mjs` = 86.
+  Every other switch is OFF with its numbers in FIGHT4HOLE_S589.md and the S588 digest.
+- OUT: two-step v one-step 54.8% (bar 70-85), the line reader v Iron 56-70 (bar 65), the random line 11% (bar 10),
+  one roll moves the win chance 20 points (bar 15), Step back 2-3% and Clinch 6% of answers.
+- Page tests after any page edit: write the patch with the Write tool (heredocs with quotes break here), extract the
+  module and `node --check` it, then `fight4_page_play.py <out> 1920 945 250 <seed>` and `... 1360 633 200 <seed>`,
+  `fight4_page_step.py`, `fight4_page_read.py <out> 8`, `fight4_page_moves.py <out>` - and OPEN a shot of the screen
+  that changed. `?tune=moves:0` plays the old one-step builder.
+- SEATS, read at the source (`ops/research/SEAT_AUDIT_S589.md`): `node ops/Tools/grokbot_direct.mjs scan 16`;
+  `python ops/Tools/cici/dola_chats.py <dir> list` then ONE chat a run by number. Kalli, John and Maria have not
+  answered since 28 Nov 13:40 (their accounts are his). When he links a thread, open THAT thread before answering.
+- Console workers (`ops\Tools\claude_cm.ps1 --model claude-opus-5-5 --permission-mode auto "<prompt>"` through
+  run_in_terminal) did two picture tasks in 16 and 15 min; the ghost text "push it" in their tab is a suggestion,
+  not his words.
+
 # S589 handover (written 2026-12-01, S588 - Fable 5.2)
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S588_DIGEST.md` and

@@ -42,6 +42,10 @@ export const TUNE = {
      breakStay N: a broken guard stays broken for N more exchanges (no block, his crit +10); blockW N: a block is N points worse for each weight above light (a heavy punch drives through);
      shortLead 1: a combination that fell short entirely hands the lead over (step back's own payoff). */
   breakLead: 0, breakStay: 0, blockW: 0, shortLead: 0,
+  /* MOVEMENT IS A CARD (S589, owner: 'you have restricted movmeent, i need to be able to use a movement as a card'): moves 0 = one step before the punches (S587);
+     moves N = up to N movement cards a lead, ANYWHERE among the punches (step in between two punches, step back out after the last), seqMax cards in all. Each costs 1 stamina.
+     A plan then carries mv: one list of moves before each punch and one after the last. The other man sees the feet - a step is never hidden. */
+  moves: 2, seqMax: 4,   /* ON since S589: 4 seeds, both bots - styles 50.5 / 46.8 / 53.2 and 49.0 / 48.0 / 53.2, every pairing 44-56 (ops/research/FIGHT4HOLE_S589.md) */
 };
 export const POOL = {
   silk:  { n: 'Silk', style: 'out', a: { power: 5, speed: 8, timing: 7, defence: 6, chin: 6, body: 5, cardio: 7, reach: 1 } },
@@ -96,19 +100,29 @@ export function odds(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c =
 
 // THE LEADER: one step or none, then up to 3 different punches that reach from there.
 export const stepsOf = (G, k = G.lead) => { const d = dist(G), s = ['none']; if (G.f[k].st >= 1) { if (d > 1) s.push('in'); if (!onRopes(G, k) && d < 4) s.push('back'); if (onRopes(G, k)) s.push('circle'); } return s; };
-const distAfter = (G, step) => dist(G) + (step === 'in' ? -1 : step === 'back' ? 1 : 0);
 export const punchesAt = (G, k, d) => G.f[k].list.filter((id) => reaches(G.f[k], CARDS[id], d));
-export function planLegal(G, plan) { const k = G.lead, f = G.f[k]; if (G.phase !== 'lead' || !stepsOf(G).includes(plan.step)) return false;
-  const d = distAfter(G, plan.step), ok = punchesAt(G, k, d), c = plan.combo;
-  return c.length <= TUNE.comboMax && new Set(c).size === c.length && c.every((id) => ok.includes(id)) && (plan.step === 'none' ? 0 : 1) + c.reduce((t, id) => t + CARDS[id].cost, 0) <= f.st; }
+const dOf = (st) => (st === 'in' ? -1 : st === 'back' ? 1 : 0);
+export const mvOf = (plan) => (plan.mv ? plan.mv.map((x) => [...x]) : [plan.step && plan.step !== 'none' ? [plan.step] : [], ...plan.combo.map(() => [])]);   /* the moves before each punch, and after the last */
+// the range a punch of the combination will be thrown from: where they stand now and the steps still to come before it
+export const distAt = (G, j) => { const cur = G.cur; let d = dist(G); if (cur && cur.mv) for (let g = cur.mvDone; g <= j && g < cur.mv.length; g++) for (const st of cur.mv[g]) d = clamp(d + dOf(st), 1, 4); return d; };
+export function planLegal(G, plan) { const k = G.lead, f = G.f[k]; if (G.phase !== 'lead') return false; const c = plan.combo, mv = mvOf(plan), nm = mv.reduce((t, x) => t + x.length, 0);
+  if (mv.length !== c.length + 1 || c.length > TUNE.comboMax || new Set(c).size !== c.length) return false;
+  if (TUNE.moves ? nm > TUNE.moves || nm + c.length > TUNE.seqMax : nm > (mv[0].length ? 1 : 0) || nm > 1) return false;
+  let d = dist(G), room = k === 0 ? G.x[0] : RING - 1 - G.x[1], cost = nm;   /* room: tiles behind him */
+  for (let i = 0; i <= c.length; i++) { let last = '';
+    for (const st of mv[i]) { if (st === 'in') { if (d <= 1 || last === 'back') return false; d--; room++; } else if (st === 'back') { if (room <= 0 || d >= 4 || last === 'in') return false; d++; room--; }
+      else if (st === 'circle') { if (room > 0 || i > 0 || mv[0].length > 1) return false; room = RING - 1 - d; } else return false; last = st; }
+    if (i < c.length) { if (!f.list.includes(c[i]) || !reaches(f, CARDS[c[i]], d)) return false; cost += CARDS[c[i]].cost; } }
+  return cost <= f.st; }
 function move(G, k, step) { const s = k === 0 ? 1 : -1; if (step === 'in') G.x[k] += s; else if (step === 'back') G.x[k] -= s;
   else if (step === 'circle') { const d = dist(G); G.x = k === 0 ? [RING - 1 - d, RING - 1] : [0, d]; G.turned = (G.turned || 0) + 1; } }   /* he comes off the ropes and the other man has them behind him (the page mirrors the picture) */
 export function setLead(G, plan) { if (!planLegal(G, plan)) throw new Error('illegal plan ' + JSON.stringify(plan)); const k = G.lead, f = G.f[k], o = G.f[1 - k];
-  G.cur = { k, step: plan.step, combo: [...plan.combo], i: 0, ans: null, thrown: [], landed: [0, 0], lastCrit: -1, stopped: 0, blocked: 0, win: 0, ended: '', tradeDone: 0, tradeLate: 0, clinchDone: 0,
+  const mv = mvOf(plan);
+  G.cur = { k, step: mv[0][0] || 'none', mv, mvDone: 1, combo: [...plan.combo], i: 0, ans: null, thrown: [], landed: [0, 0], lastCrit: -1, stopped: 0, blocked: 0, win: 0, ended: '', tradeDone: 0, tradeLate: 0, clinchDone: 0,
     heavyMiss: 0, countered: 0, jabLead: 0, tradeLanded: 0, kd: -1, broke: 0, madeHurt: 0, justHurt: 0, lastLead: '', prevJab: [0, 0], bodyHit: [0, 0] };
-  if (plan.step !== 'none') { f.st -= 1; move(G, k, plan.step);
-    say(G, `${f.n} ${plan.step === 'in' ? 'steps in' : plan.step === 'back' ? 'steps back' : `circles out: ${o.n} has the ropes behind him`} - ${RANGE_N[dist(G)]}`, { step: plan.step, k, note: 1 }); }
-  if (!plan.combo.length) { if (plan.step === 'none') { f.st = Math.min(f.stMax, f.st + TUNE.breathe); say(G, `${f.n} takes a breath (+${TUNE.breathe} stamina)`, { note: 1 }); stat(G, 'breath'); } return finish(G); }
+  for (const st of mv[0]) { f.st -= 1; move(G, k, st); stat(G, 'mv_pre');
+    say(G, `${f.n} ${st === 'in' ? 'steps in' : st === 'back' ? 'steps back' : `circles out: ${o.n} has the ropes behind him`} - ${RANGE_N[dist(G)]}`, { step: st, k, note: 1 }); }
+  if (!plan.combo.length) { if (!mv[0].length) { f.st = Math.min(f.stMax, f.st + TUNE.breathe); say(G, `${f.n} takes a breath (+${TUNE.breathe} stamina)`, { note: 1 }); stat(G, 'breath'); } return finish(G); }
   say(G, `${f.n} leads: ${CARDS[plan.combo[0]].n}${plan.combo.length > 1 ? ` and ${plan.combo.length - 1} more` : ''}`); G.phase = 'answer'; return G; }
 
 // THE ANSWER: he sees the first punch and how many follow.
@@ -150,6 +164,9 @@ function punch(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c = CARDS
   if (res === 'hit' || res === 'crit') { if (o.head <= 0 || o.body <= 0) { G.over = true; G.winner = k; G.how = o.head <= 0 ? 'knockout' : 'body shot'; cur.ended = 'ko'; say(G, `${f.n} wins by ${G.how}`, { end: 1 }); }
     else if (res === 'crit' && c.zone === 'head' && hurtHead(o) && (TUNE.kdLight || c.w > 1)) { const hold = TUNE.kdChin * o.a.chin, r = hold ? roll(G) : 101; if (r <= hold) { stat(G, 'chinHeld'); say(G, `${o.n} is rocked but his chin holds (rolled ${r} under ${hold}%)`, { note: 1 }); } else knockdown(G, k, hold ? ` (his chin ${hold}%: rolled ${r})` : ''); } }
   return res; }
+// a movement card inside or after the combination (TUNE.moves): it is made if he can still pay for it and there is room
+function midMove(G, k, st, key) { const f = G.f[k], d = dist(G); if (f.st < 1 || (st === 'in' ? d <= 1 : onRopes(G, k) || d >= 4)) return; f.st -= 1; move(G, k, st); stat(G, key);
+  say(G, `${f.n} ${st === 'in' ? 'steps in' : 'steps back'} - ${RANGE_N[dist(G)]}`, { step: st, k, note: 1 }); }
 function tryClinch(G) { const cur = G.cur, o = 1 - cur.k, f = G.f[o], r = roll(G); cur.clinchDone = 1;
   const cp = clinchP(f);
   if (r <= cp) { cur.ended = 'clinch'; f.clR++; for (const x of G.f) if (!(TUNE.clinchNoBack === 1 && x === f) && !(TUNE.clinchNoBack === 2 && x !== f)) x.st   /* clinchNoBack 2: only the man who clinched gets the stamina (the clinch's own payoff) */ = Math.min(x.stMax, x.st + TUNE.clinchBack); while (dist(G) < 2) { if (!onRopes(G, cur.k)) move(G, cur.k, 'back'); else move(G, o, 'back'); } stat(G, 'clinch'); say(G, `${f.n} ties him up (rolled ${r} under ${cp}%): the referee breaks them at Mid`, { clinch: 1, k: o, note: 1 }); }
@@ -164,6 +181,7 @@ export function advance(G) { const cur = G.cur, k = cur.k, o = 1 - k;
     if (a.t === 'trade' && !cur.tradeDone && cur.i >= 1) { const next = cur.combo[cur.i]; if (!next || cur.tradeLate || CARDS[a.id].w <= CARDS[next].w) { tradePunch(G); continue; } cur.tradeLate = 1; }
     if (a.t === 'clinch' && !cur.clinchDone && (cur.i >= 1 || dist(G) <= 1)) { tryClinch(G); continue; }
     if (cur.i >= cur.combo.length) break;
+    while (cur.mvDone <= cur.i) { for (const st of cur.mv[cur.mvDone]) midMove(G, k, st, 'mv_mid'); cur.mvDone++; }
     const id = cur.combo[cur.i]; if (CARDS[id].cost > G.f[k].st) { say(G, `${G.f[k].n} is too tired to go on`, { note: 1 }); break; }
     cur.i++; const res = punch(G, k, id, { def: a, first: cur.i === 1 }); if (G.over || cur.ended || cur.win) continue;
     const more = cur.i < cur.combo.length, fo = G.f[o];
@@ -197,6 +215,7 @@ function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.l
   else if (cur.stopped > 0 || cur.landed[o] > 0) { nl = o; why = cur.stopped ? 'every punch was stopped' : 'the trade landed'; }
   if (!G.sim && cur.combo.length) { const h = G.hab[k], th = cur.thrown.filter((t) => t.k === k).map((t) => t.id); h.count[cur.combo.length] = (h.count[cur.combo.length] || 0) + 1;
     th.forEach((id, i) => { const p = i ? th[i - 1] : '^'; h.follow[p] ||= {}; h.follow[p][id] = (h.follow[p][id] || 0) + 1; }); }
+  if (cur.combo.length && cur.i >= cur.combo.length && cur.mvDone <= cur.combo.length && !G.over && (!cur.ended || cur.ended === 'press' || cur.ended === 'bank')) { for (const st of cur.mv[cur.combo.length]) midMove(G, k, st, 'mv_exit'); cur.mvDone = cur.combo.length + 1; }   /* the step after the last punch: lost when the combination was stopped, countered or tied up */
   if (TUNE.landBack && cur.landed[0] !== cur.landed[1] && !G.over) { const w = F[cur.landed[0] > cur.landed[1] ? 0 : 1]; w.st = Math.min(w.stMax, w.st + TUNE.landBack); }
   if (TUNE.walkThrough && F[o].style === 'press' && (TUNE.walkThrough > 1 ? cur.blocked >= cur.combo.length : cur.blocked) && cur.blocked && dist(G) > 1 && cur.ended !== 'clinch' && !G.over) { move(G, o, 'in'); say(G, `${F[o].n} walks through it - ${RANGE_N[dist(G)]}`, { step: 'in', k: o, note: 1 }); }
   if (G.over) { G.phase = 'over'; G.cur = null; return G; }

@@ -4,6 +4,10 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.589.5', date: '2026-12-01', items: [
+    'fight4.html: A MOVEMENT CARD GOES ANYWHERE in your combination (owner: "you have restricted movmeent"). Up to 4 cards in the order you click them: 3 punches and 2 moves at most. Jab, Step in, Hook; Step in twice and then punch; Jab, Cross, Step back out of his reach. Each step costs 1 stamina. A step after your last punch is lost if he stopped the combination, countered or tied you up.',
+    'fight4.html: his feet are never hidden - when he leads you see his first punch and where his steps are among the hidden ones. The house bot uses the new steps too.',
+  ] },
   { v: '0.589.4', date: '2026-12-01', items: [
     'fight4.html: no more frayed scraps of a glove beside or above the men in a trade picture. 367 of the 6066 one-man pictures carried a leftover rim or crumb of a glove or boot that the other man had covered; they are now clean. Whole gloves stay.',
   ] },

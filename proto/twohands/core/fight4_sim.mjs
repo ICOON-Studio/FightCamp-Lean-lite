@@ -41,6 +41,7 @@ console.log(`punches ${thr} (leader ${g('thrownL')}): hit ${pc(g('hitL') + g('hi
 console.log(`answers: ${ansN.sort((x, y) => y[1] - x[1]).map(([k, c]) => `${k.slice(4)} ${pc(c, ansT)}`).join(', ')}`);
 console.log(`windows a bout: ${['counter', 'hurt', 'press'].map((k) => `${k} ${per(g('win_' + k))}`).join(', ')}; chosen: ${Object.entries(st).filter(([k]) => k.startsWith('re_')).map(([k, c]) => `${k.slice(3)} ${per(c)}`).join(', ')}`);
 console.log(`leads: ${Object.entries(S.combo).filter(([k]) => !k.startsWith('#') && !k.includes(' leads at ')).sort((x, y) => y[1] - x[1]).map(([k, c]) => `${k} ${per(c)}`).join(', ')}`);
+if (TUNE.moves) console.log(`moves a bout: before the punches ${per(g('mv_pre'))}, between two punches ${per(g('mv_mid'))}, after the last ${per(g('mv_exit'))}`);
 console.log(`punches a bout: ${Object.entries(S.combo).filter(([k]) => k.startsWith('#')).sort((x, y) => y[1] - x[1]).map(([k, c]) => `${k.slice(1)} ${per(c)}`).join(', ')}`);
 console.log(`where: ${Object.entries(S.combo).filter(([k]) => k.includes(' leads at ')).sort().map(([k, c]) => `${k} ${per(c)}`).join(', ')}`);
 if (+arg.flip) console.log(`ONE ROLL forced low v high (${+(arg.flipM || 6)} fresh continuations each): it moves the win chance by ${pc(S.flips, S.flipN)} on average over ${S.flipN} rolls; by half or more in ${pc(S.flipBig || 0, S.flipN)} of them`);

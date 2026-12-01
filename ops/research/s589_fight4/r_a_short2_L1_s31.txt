@@ -1,0 +1,24 @@
+FIGHT4_SIM n=30 seed=31 level=1 N=60 tune=shortLead:1 bouts=180 (109 s)
+win %: silk 50%, iron 50%, ghost 50%; ending early 43%, draws 0%
+how: the judges 48%, knockout 43%, the judges (level on rounds: more damage done) 8%
+a bout: knockdowns 0.7, crits a man 4.9, lead changes 17.4 of 26.7 exchanges, breaths 1.2, clinches 1.2, guard breaks 0.6, stamina left at the end 22%
+the lead: silk 57%, iron 40%, ghost 52%
+a man a bout: silk damage 98, thrown 39, landed 18, crits 5.0; iron damage 108, thrown 22, landed 10, crits 3.5; ghost damage 103, thrown 29, landed 16, crits 6.0
+punches 10825 (leader 8285): hit 32%, crit 16%, blocked 16%, slipped 14%, missed 17%, short 5%; body damage 11%
+answers: slip 31%, block 23%, trade 18%, roll 15%, back 7%, clinch 6%, none 0%
+windows a bout: counter 8.4, hurt 2.8, press 1.5; chosen: counter 8.4, fire 1.4, cover 0.5, keep 0.9, press 1.5, clinch 0.0
+leads: 3 punches 18.7, step in 9.0, 2 punches 3.6, 1 punches 3.4, step back 1.7, a breath 1.2, step only 0.2, step circle 0.1
+punches a bout: bjab 13.3, cross 13.1, jab 10.8, hook 8.3, check 4.5, bhook 4.0, rhook 4.0, over 3.3, stiff 3.0, upper 2.3
+where: ghost leads at 1 5.4, ghost leads at 2 2.2, ghost leads at 3 1.3, ghost leads at 4 0.5, iron leads at 1 4.4, iron leads at 2 1.8, iron leads at 3 0.6, iron leads at 4 0.3, silk leads at 1 4.0, silk leads at 2 3.2, silk leads at 3 2.6, silk leads at 4 0.9
+ONE ROLL forced low v high (6 fresh continuations each): it moves the win chance by 16% on average over 60 rolls; by half or more in 5% of them
+LINE random: wins 8% of 90 v the odds bot
+LINE block: wins 2% of 90 v the odds bot
+LINE slip: wins 2% of 90 v the odds bot
+LINE back: wins 1% of 90 v the odds bot
+LINE trade: wins 0% of 90 v the odds bot
+LINE clinch: wins 0% of 90 v the odds bot
+LINE combo: wins 2% of 90 v the odds bot
+LINE body: wins 2% of 90 v the odds bot
+THINK: the two-step bot wins 59% of 90 v the one-step bot
+pairs: silk v iron 55% of 60, silk v ghost 45% of 60, iron v ghost 55% of 60
+(165 s)

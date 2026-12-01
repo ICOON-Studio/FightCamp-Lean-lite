@@ -4,13 +4,14 @@
 #   python proto/twohands/tools/fight4_page_read.py [out_dir] [gen=8]      real clicks in headless Edge, 1920x945
 import sys, os, json
 from playwright.sync_api import sync_playwright
+TUNE = ('&tune=' + os.environ['F4_TUNE']) if os.environ.get('F4_TUNE') else ''   # F4_TUNE=moves:2 plays the page with a rules switch on
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'E:/FightCamp/tmp/f4read'; GEN = int(sys.argv[2]) if len(sys.argv) > 2 else 8; os.makedirs(OUT, exist_ok=True)
 BODY = {'bjab', 'bhook', 'bcross'}; bad = []; seen = {'mine': '', 'his': ''}
 with sync_playwright() as p:
     b = p.chromium.launch(channel='msedge', headless=True); pg = b.new_page(viewport={'width': 1920, 'height': 945}); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     for seed in range(1, 7):
-        pg.goto(f'http://127.0.0.1:8797/fight4.html?fast=1&a=silk&b=iron&seed={seed}'); pg.wait_for_timeout(1200)
+        pg.goto(f'http://127.0.0.1:8797/fight4.html?fast=1{TUNE}&a=silk&b=iron&seed={seed}'); pg.wait_for_timeout(1200)
         pg.evaluate(f'window.f4.BOT.gen = {GEN}')
         for turn in range(90):
             try: pg.wait_for_function("document.getElementById('q').textContent !== '' || document.getElementById('over').style.display === 'flex'", timeout=20000)

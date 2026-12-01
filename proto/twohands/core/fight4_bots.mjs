@@ -5,7 +5,7 @@
 //    answer a level-1 defender gives to each first punch; as defender it works out the combinations a level-1 leader likes.
 //  random: any legal option. LINES: fixed never-thinking lines (the floor: under 10% or the choices do not matter).
 // It never reads the hidden punches: every look-ahead of the defender replaces them with its own guess first.
-import { CARDS, TUNE, rngOf, dist, onRopes, stepsOf, punchesAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, dmgOf, seenKey } from './fight4_rules.mjs';
+import { CARDS, TUNE, RING, rngOf, dist, onRopes, stepsOf, punchesAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, dmgOf, seenKey, reaches, distAt } from './fight4_rules.mjs';
 export const BOT = { N: 60, K: 6, M: 6, noise: 0.1, lead: 4, kd: 12, pos: 0.3, ropes: 2, pts: 2, prior: 1, see: 4, pb: 1, pr: 1, gen: 8, genR: 0, trust: 2 };   /* gen 8, genR 0, trust 2 since S589 (measured, ops/research/FIGHT4HOLE_S589.md): the bot carries 'he blocks where the first punch goes' over to every kind of first punch (gen), not 'he makes the right read' (genR: with it the counter-puncher fell to 41% on the two-step bot), and the two-step bot leans on his habits once its model of him keeps missing (trust). A man who blocks the shown place every time: 65-88% v the pressure fighter before, 46-64% now. see (S588): what he answered to THIS kind of first punch counts `see` times what he answered overall (0 = the S587 bot, which a man who always blocks where the first punch goes beat 80-95% as the pressure fighter's opponent) */
 // where he stands: what his three best punches from here are worth, less what the other man's are (a one-step look-ahead cannot see the next exchange's range)
 const threat = (G, k) => punchesAt(G, k, dist(G)).map((id) => (dmgOf(G.f[k], CARDS[id]) * CARDS[id].hit) / 100).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
@@ -27,7 +27,17 @@ function quick(C) { const w = C.win, f = C.f[w.who], o = w.opts;
   return f.st - CARDS[o[0].id].cost - TUNE.pressCost >= 2 ? o[0] : o[o.length - 1]; }
 const settle = (C) => { while (C.phase === 'react') react(C, quick(C)); return C; };
 
-export function plansOf(G) { const k = G.lead, f = G.f[k], out = [];
+// movement cards anywhere (TUNE.moves): steps before the punches (two at most), between two punches, after the last
+function plansMoves(G) { const k = G.lead, f = G.f[k], out = [], M = TUNE.moves, d0 = dist(G), room = k === 0 ? G.x[0] : RING - 1 - G.x[1], pres = [[]];
+  if (f.st >= 1) { if (d0 > 1) pres.push(['in']); if (room > 0 && d0 < 4) pres.push(['back']); if (room === 0) pres.push(['circle']); if (M > 1 && d0 > 2) pres.push(['in', 'in']); }
+  for (const pre of pres) { const d1 = d0 + pre.reduce((t, x) => t + (x === 'in' ? -1 : x === 'back' ? 1 : 0), 0), step = pre[0] || 'none'; out.push({ step, combo: [], mv: [pre] });
+    const rec = (combo, mv, d, used) => { for (const id of f.list) { if (combo.includes(id) || !reaches(f, CARDS[id], d)) continue; const c2 = [...combo, id];
+      out.push({ step, combo: c2, mv: [...mv, []] }); if (used < M) { if (d > 1) out.push({ step, combo: c2, mv: [...mv, ['in']] }); if (d < 4) out.push({ step, combo: c2, mv: [...mv, ['back']] }); }
+      if (c2.length < TUNE.comboMax) { rec(c2, [...mv, []], d, used); if (used < M) { if (d > 1) rec(c2, [...mv, ['in']], d - 1, used + 1); if (d < 4) rec(c2, [...mv, ['back']], d + 1, used + 1); } } } };
+    rec([], [pre], d1, pre.length); }
+  return out.filter((p) => planLegal(G, p)); }
+export const plain = (p) => !p.mv || p.mv.every((x, i) => !i || !x.length);   /* a plan of the S587 kind: one step at most, before the punches */
+export function plansOf(G) { if (TUNE.moves) return plansMoves(G); const k = G.lead, f = G.f[k], out = [];
   for (const step of stepsOf(G)) { const d = dist(G) + (step === 'in' ? -1 : step === 'back' ? 1 : 0), left = f.st - (step === 'none' ? 0 : 1), P = punchesAt(G, k, d).filter((id) => CARDS[id].cost <= left);
     out.push({ step, combo: [] });
     for (const a of P) { out.push({ step, combo: [a] }); for (const b of P) { if (b === a || CARDS[a].cost + CARDS[b].cost > left) continue; out.push({ step, combo: [a, b] });
@@ -45,7 +55,7 @@ export function habitAnswer(C, u) { const o = 1 - C.cur.k, A = answers(C), h = C
   const same = A.filter((a) => ansKey(a) === key); return same[Math.floor(u * 997) % same.length]; }
 // the hidden punches, drawn from his habits (what he threw after what) - first punch and count are what the defender sees
 function guessCombo(G, r) { const cur = G.cur, k = cur.k, f = G.f[k], h = G.hab[k].follow, seen = cur.combo.slice(0, cur.i || 1), out = [...seen]; let left = f.st - (cur.i ? 0 : CARDS[seen[0]].cost);
-  while (out.length < cur.combo.length) { const prev = out[out.length - 1], P = punchesAt(G, k, dist(G)).filter((id) => !out.includes(id) && CARDS[id].cost <= left); if (!P.length) break;
+  while (out.length < cur.combo.length) { const prev = out[out.length - 1], P = punchesAt(G, k, distAt(G, out.length)).filter((id) => !out.includes(id) && CARDS[id].cost <= left); if (!P.length) break;
     const w = P.map((id) => ((h[prev] || {})[id] || 0) + BOT.prior), tot = w.reduce((a, b) => a + b, 0); let x = r() * tot, id = P[P.length - 1]; for (let i = 0; i < P.length; i++) { x -= w[i]; if (x < 0) { id = P[i]; break; } }
     out.push(id); left -= CARDS[id].cost; }
   return out; }
@@ -59,19 +69,19 @@ const TR = new WeakMap();
 export function trustOf(G, k) { const o = 1 - k; let t = TR.get(G); if (!t) TR.set(G, (t = [{ hit: 0, n: 0, pred: null }, { hit: 0, n: 0, pred: null }])); const tr = t[k], p = tr.pred;
   if (p) { if (G.hab[o].n > p.tot) { tr.n++; if (((G.hab[o].see[p.sk] || {})[p.key] || 0) > p.c) tr.hit++; } tr.pred = null; }
   return tr; }
-export function chooseLead(G, r, level = 1) { const k = G.lead, plans = some(plansOf(G), BOT.N, r), seeds = [], us = [], memo = new Map(); for (let i = 0; i < BOT.K; i++) { seeds.push(seedOf(r)); us.push(r()); }
+export function chooseLead(G, r, level = 1) { const k = G.lead, all = plansOf(G), plans = TUNE.moves ? [...some(all.filter(plain), BOT.N, r), ...some(all.filter((p) => !plain(p)), BOT.N >> 1, r)] : some(all, BOT.N, r), seeds = [], us = [], memo = new Map(); for (let i = 0; i < BOT.K; i++) { seeds.push(seedOf(r)); us.push(r()); }
   const tr = level > 1 && BOT.trust && !G.sim ? trustOf(G, k) : null, pm = tr ? ((2 / 3) * (tr.hit + BOT.trust)) / (tr.n + BOT.trust) : -1;
   let best = { step: 'none', combo: [] }, bv = -1e9, bf = null;
   for (const p of plans) { let fixed = null;
-    if (level > 1 && p.combo.length) { const key = p.step + p.combo[0] + p.combo.length; if (!memo.has(key)) { const C = cloneG(G, seedOf(r)); C.hab = G.hab; setLead(C, p); memo.set(key, C.phase === 'answer' ? chooseAnswer(C, r, 1) : null); } fixed = memo.get(key); }
+    if (level > 1 && p.combo.length) { const key = p.step + p.combo[0] + p.combo.length + (p.mv && TUNE.moves ? p.mv.join('|') : ''); if (!memo.has(key)) { const C = cloneG(G, seedOf(r)); C.hab = G.hab; setLead(C, p); memo.set(key, C.phase === 'answer' ? chooseAnswer(C, r, 1) : null); } fixed = memo.get(key); }
     const v = leadValue(G, p, k, seeds, us, fixed, pm) + (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = p; bf = fixed; } }
   if (tr && bf && best.combo.length) { const sk = seenKey(best.combo[0]), key = ansKey(bf); tr.pred = { sk, key, c: (G.hab[1 - k].see[sk] || {})[key] || 0, tot: G.hab[1 - k].n }; }
   return best; }
 
 // every combination that fits what the defender sees, and how a level-1 leader would rate it (against MY habits, which he sees)
 function likelyCombos(G, r) { const cur = G.cur, k = cur.k, f = G.f[k], seen = cur.combo.slice(0, cur.i || 1), n = cur.combo.length, out = [];
-  const P = punchesAt(G, k, dist(G)).filter((id) => !seen.includes(id)), left = f.st - (cur.i ? 0 : CARDS[seen[0]].cost);
-  const rec = (c, l) => { if (c.length === n) { out.push(c); return; } for (const id of P) if (!c.includes(id) && CARDS[id].cost <= l) rec([...c, id], l - CARDS[id].cost); }; rec(seen, left);
+  const P = (j) => punchesAt(G, k, distAt(G, j)).filter((id) => !seen.includes(id)), left = f.st - (cur.i ? 0 : CARDS[seen[0]].cost);
+  const rec = (c, l) => { if (c.length === n) { out.push(c); return; } for (const id of P(c.length)) if (!c.includes(id) && CARDS[id].cost <= l) rec([...c, id], l - CARDS[id].cost); }; rec(seen, left);
   if (out.length < 2) return out; const seeds = [seedOf(r), seedOf(r), seedOf(r), seedOf(r)], us = seeds.map(() => r());
   const rated = out.map((c) => { let v = 0; for (let i = 0; i < seeds.length; i++) { const C = cloneG(G, seeds[i]); C.cur.combo = [...c]; if (C.phase === 'answer') setAnswer(C, habitAnswer(C, us[i])); v += value(G, settle(C), k); } return [v, c]; })   /* in a reaction window the look-ahead settles the window by the rule of thumb */.sort((a, b) => b[0] - a[0]);
   return rated.slice(0, 3).map((x) => x[1]); }
