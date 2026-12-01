@@ -1,0 +1,8 @@
+THINK deep v one-step: wins 58% of 60
+THINK deep v one-step deep: answers block 37%, slip 21%, roll 10%, trade 13%, clinch 8%, back 7%, none 4%
+THINK deep v one-step deep: leads breaths 26%, punches a lead 1.80, steps 25%, stamina left 10%
+THINK deep v two-step: wins 67% of 60
+THINK deep v two-step deep: answers block 41%, slip 17%, roll 9%, trade 17%, clinch 6%, back 4%, none 6%
+THINK deep v two-step deep: leads breaths 24%, punches a lead 1.78, steps 24%, stamina left 7%
+THINK two-step v one-step: wins 48% of 60
+(58 s)

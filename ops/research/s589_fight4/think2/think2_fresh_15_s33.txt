@@ -1,0 +1,9 @@
+THINK deep v one-step: wins 52% of 60
+THINK deep v one-step deep: answers block 35%, slip 21%, roll 9%, trade 21%, clinch 7%, back 5%, none 2%
+THINK deep v one-step deep: leads breaths 10%, punches a lead 2.13, steps 35%, stamina left 19%
+THINK deep v two-step: wins 55% of 60
+THINK deep v two-step deep: answers block 37%, slip 19%, roll 12%, trade 18%, clinch 8%, back 6%, none 0%
+THINK deep v two-step deep: leads breaths 10%, punches a lead 2.23, steps 36%, stamina left 16%
+THINK two-step v one-step: wins 55% of 60
+ST-AHEAD: the man ahead on stamina after round 1 won 49% of the 177 bouts with a leader at the bell (of 180 bouts)
+(76 s)

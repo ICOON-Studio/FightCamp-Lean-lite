@@ -1,0 +1,4 @@
+THINK hybridB (deep answer) v one-step: wins 60% of 60
+THINK hybridB (deep answer) v one-step deep: answers block 32%, slip 17%, roll 8%, trade 27%, clinch 8%, back 7%, none 1%
+THINK hybridB (deep answer) v one-step deep: leads breaths 2%, punches a lead 2.46, steps 39%, stamina left 16%
+(6 s)
