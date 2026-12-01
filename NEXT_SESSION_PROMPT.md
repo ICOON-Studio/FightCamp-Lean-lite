@@ -19,7 +19,10 @@
   out-fighter gains on the two-step bot in every row; heavier clocks drop the early endings to 15-21%. SLIP ENDS THE
   COMBINATION (`slipEnd:1`): inside every bar on both bots (56 / 45 / 49 and 55 / 45.5 / 50, early 34-37%), Silk v
   Iron 59.5. NOT measured: both together, the habits. The bot does not plan a cooldown: the instrument is owed.
-  HE DECIDES what goes on: he was given the numbers and the try links (`?tune=cd:1,cdStyle:2`, `?tune=slipEnd:1`).
+  SLIPEND IS ON since v0.591.10 (his "Yes, switch it on"; `fight4_check` = 105). SLIP BY SPEED (`slipSpd:3`, his
+  "should the rolls based onspeed ?") is OUT at that size: the out-fighter 59-62.5 on both bots. Cooldown stays OFF
+  (`?tune=cd:1,cdStyle:2` to try). Habits on the new default: `ops/research/s591_fight4/habits_slipEnd_L1.txt`, `_L2`;
+  `slipSpd:1` in `ops/research/s589_fight4/round_spdC.log` - READ BOTH if this session did not report them.
 - CARDS, v0.591.4-.6: a target figure on every punch card (`zoneIcon`: head / body / legs ready for kicks, his words:
   "same for everything kick,knees,elbows"), answer cards say SLIPPED / FAILED / NO COVER with "rolled N, needed M or
   less", his ONE answer is a card once and "the same Slip" after, the judges' line moved to the tooltip.

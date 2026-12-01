@@ -4,6 +4,9 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.591.10', date: '2026-12-01', items: [
+    'fight4.html: A SLIP THAT WORKS ENDS THE COMBINATION (owner: "Yes, switch it on"). The first punch your Slip or Roll makes miss is the last one he throws: the rest of his combination is gone and the lead is yours. You still counter if one of your punches reaches. A slip that fails on a punch is rolled again on the next one, as before. It works the same for him when you lead. Measured on both bots: styles 56 / 45 / 49 and 55 / 46 / 50, more bouts end early (34-37%).',
+  ] },
   { v: '0.591.9', date: '2026-12-01', items: [
     'fight4.html: CLICK THE CARD (owner: "why i cant select block or slip"). Block, Slip / Roll and Trade took a click only on their small buttons. Now a click anywhere on the card picks the half that works on the punch he shows - Block high against a head punch, Roll against a hook, your best Trade punch - and that button is lit in gold. The small buttons still choose the other half.',
   ] },

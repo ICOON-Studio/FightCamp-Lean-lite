@@ -162,4 +162,9 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
     const st = G.f[0].st, give = cornerGives(G.f[0], 'legs'); setCorner(G, 0, 'legs'); t('corner: legs gives the stamina its card says and the round starts', G.f[0].st === st + give && G.phase === 'lead' && G.cornerDone[0] === 'legs'); });
   withT({ corner: 1 }, () => { const G = toBreak((G) => { G.cornerOf = [() => 'body', () => 'cut']; }); if (G.over) return; t('corner: a fixed pick is applied with no phase, never asked', G.phase === 'lead' && G.cornerDone[0] === 'body' && G.cornerDone[1] === 'cut' && G.f[0].body <= G.f[0].bodyMax && G.f[1].head <= G.f[1].headMax); });
   withT({ corner: 0 }, () => { const G = toBreak(() => {}); t('corner: with the switch off there is no corner', G.over || (G.phase === 'lead' && !G.cornerDone)); }); }
+// SLIPEND1 (S591): a Slip that works ends the combination; the lead goes to the man who slipped. At Long nothing of Ghost's reaches, so there is no counter window.
+{ const withT = (o, fn) => { const old = {}; for (const k in o) { old[k] = TUNE[k]; TUNE[k] = o[k]; } try { fn(); } finally { Object.assign(TUNE, old); } };
+  const run = () => { const G = at(3); dice(G, [1, 1, 1, 1, 1, 1, 1, 1]); setLead(G, { step: 'none', combo: ['jab', 'bjab', 'stiff'] }); setAnswer(G, { t: 'slip' }); return G; };
+  withT({ slipEnd: 1 }, () => { const G = run(), n = G.log.filter((l) => l.p).length; t('slipEnd: the first slipped punch is the last one thrown', n === 1 && G.phase === 'lead', `punches ${n} phase ${G.phase}`); t('slipEnd: the lead goes to the man who slipped', G.lead === 1 && /made him miss/.test(G.log.at(-1).t), G.log.at(-1).t); });
+  withT({ slipEnd: 0 }, () => { const G = run(), n = G.log.filter((l) => l.p).length; t('slipEnd off: every punch is thrown and slipped', n === 3, `punches ${n}`); }); }
 console.log(`FIGHT4_CHECK ok=${ok} bad=${bad}`); process.exit(bad ? 1 : 0);
