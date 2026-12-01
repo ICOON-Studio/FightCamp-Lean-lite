@@ -3664,6 +3664,20 @@
    ],
    "contact": 6,
    "clip": "pro_kidney_shot",
+   "masks": [
+    "blue_body_hook_landed_0_mask.png",
+    "blue_body_hook_landed_1_mask.png",
+    "blue_body_hook_landed_2_mask.png",
+    "blue_body_hook_landed_3_mask.png",
+    "blue_body_hook_landed_4_mask.png",
+    "blue_body_hook_landed_5_mask.png",
+    "blue_body_hook_landed_6_mask.png",
+    "blue_body_hook_landed_7_mask.png",
+    "blue_body_hook_landed_8_mask.png",
+    "blue_body_hook_landed_9_mask.png",
+    "blue_body_hook_landed_10_mask.png"
+   ],
+   "range": 3,
    "hit": [
     0.374,
     0.428
@@ -12126,6 +12140,19 @@
    ],
    "contact": 6,
    "clip": "pro_kidney_shot",
+   "masks": [
+    "blue_body_hook_landed_r2_0_mask.png",
+    "blue_body_hook_landed_r2_1_mask.png",
+    "blue_body_hook_landed_r2_2_mask.png",
+    "blue_body_hook_landed_r2_3_mask.png",
+    "blue_body_hook_landed_r2_4_mask.png",
+    "blue_body_hook_landed_r2_5_mask.png",
+    "blue_body_hook_landed_r2_6_mask.png",
+    "blue_body_hook_landed_r2_7_mask.png",
+    "blue_body_hook_landed_r2_8_mask.png",
+    "blue_body_hook_landed_r2_9_mask.png",
+    "blue_body_hook_landed_r2_10_mask.png"
+   ],
    "range": 2,
    "hit": [
     0.374,
@@ -12161,6 +12188,19 @@
    ],
    "contact": 6,
    "clip": "pro_kidney_shot",
+   "masks": [
+    "blue_body_hook_landed_r1_0_mask.png",
+    "blue_body_hook_landed_r1_1_mask.png",
+    "blue_body_hook_landed_r1_2_mask.png",
+    "blue_body_hook_landed_r1_3_mask.png",
+    "blue_body_hook_landed_r1_4_mask.png",
+    "blue_body_hook_landed_r1_5_mask.png",
+    "blue_body_hook_landed_r1_6_mask.png",
+    "blue_body_hook_landed_r1_7_mask.png",
+    "blue_body_hook_landed_r1_8_mask.png",
+    "blue_body_hook_landed_r1_9_mask.png",
+    "blue_body_hook_landed_r1_10_mask.png"
+   ],
    "range": 1,
    "hit": [
     0.374,

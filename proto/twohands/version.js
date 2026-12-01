@@ -4,6 +4,19 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.589.4', date: '2026-12-01', items: [
+    'fight4.html: no more frayed scraps of a glove beside or above the men in a trade picture. 367 of the 6066 one-man pictures carried a leftover rim or crumb of a glove or boot that the other man had covered; they are now clean. Whole gloves stay.',
+  ] },
+  { v: '0.589.3', date: '2026-12-01', items: [
+    'fight4.html: MOVEMENT IS A CARD (owner: "i need to be able to use a movement as a card"). Step in, Step back and Circle out are cards in your hand beside the punches - each shows where you end up and how many of your punches reach from there - and the move has its own slot in front of the punches. The small Stay / Step switch is gone. Punch cards: shorter labels, DMG for DAMAGE, so all cards fit.',
+  ] },
+  { v: '0.589.2', date: '2026-12-01', items: [
+    'fight4.html: the house bot now reads a habit across every kind of first punch. Block where he shows every time and he starts showing the body and going to the head. The page says it under your answers: "He has seen it: you block where his first punch goes (3 of 3)".',
+    'fight4.html: the same read about him, on your lead: "He blocks where your first punch goes: 5 of 6" - show him one place and hit the other.',
+  ] },
+  { v: '0.589.1', date: '2026-12-01', items: [
+    'fight4.html: a trade where blue lands his body hook now plays as one picture too (both men punch at once, at Long, Mid and Close); before, it played as two punches in a row. It was the last trade still played as two punches.',
+  ] },
   { v: '0.588.4', date: '2026-12-01', items: [
     'fight4.html: the judges now score a clean punch by its weight - a light punch 1, a medium punch 2, a heavy punch 3, a crit one more. Each punch card says what it scores; the ring shows the points of the round. Before, a jab scored the same as an overhand, and a man who only blocked beat the pressure fighter on the cards.',
     'fight4.html: the house bot remembers what you answer to each kind of first punch (head or body, straight or hook): block where it is shown every time and it will show one place and hit the other.',

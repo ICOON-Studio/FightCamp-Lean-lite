@@ -234,6 +234,7 @@ func _punch_run(who: int, fam: String, res: String, name: String) -> void:
 		await _pose_at(who, b, pl, give, 0.0)
 		await process_frame
 		var m: Dictionary = Gate.punch(stage, who, b["hand"], res, body, dirv, _px, SIZE / cam.size, _view())
+		print("STAGE_FIT %s try %d: step %.3f apart_m %.3f feet_m %.3f head_clear_m %.3f hit_m %.3f near_m %s | %s" % [name, attempt, float(b["step"]), float(m["apart_m"]), float(m["feet_m"]), float(m["head_clear_m"]), float(m["hit_m"]), str(m.get("near_m", "-")), "; ".join(PackedStringArray(m["fails"]))])
 		if (m["fails"] as Array).is_empty():
 			break
 		var back := maxf(maxf(Gate.APART_MIN_M - float(m["apart_m"]), Gate.FEET_MIN_M - float(m["feet_m"])), Gate.HEAD_CLEAR_M - float(m["head_clear_m"]))

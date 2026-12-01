@@ -119,6 +119,18 @@ if (cmd === 'list') {
   if (out) writeFileSync(out, text, 'utf8');
   console.log('GROKBOT TAIL ' + bot.name + ' ' + text.length + ' chars' + (out ? ' -> ' + out : ''));
   if (!out) console.log(text.slice(0, 4000));
+} else if (cmd === 'scan') {
+  // S589 (owner: "check all responses for missing threads from dola, grokbots, arena"): EVERY bot and group, newest
+  // first - when it last moved, who spoke last (BOT = an answer is sitting there) and how it starts. scan [days=14]
+  const days = parseInt(rest[0] || '14', 10) || 14, rows = [];
+  const raw = await call(box, 'listAgents'), list = Array.isArray(raw) ? raw : (raw.agents || raw.items || raw.records || []);
+  for (const a of list) { const id = a.id || a.agentId; let E = [];
+    try { E = (await call(box, 'getAgentTranscriptTail', { id, limit: 4 })).entries || []; } catch { }
+    const last = E[E.length - 1] || {}, bot = last.kind === 'send-message', text = String(bot ? (last.message || {}).content || '' : last.content || '');
+    rows.push({ t: +(last.timestampMs || 0), id, name: a.name || a.displayName || '', group: !!a.isGroup, who: !E.length ? '-' : bot ? 'BOT' : 'user', n: text.length, head: text.replace(/\s+/g, ' ').slice(0, 90) }); }
+  rows.sort((x, y) => y.t - x.t); const cut = Date.now() - days * 864e5;
+  for (const r of rows.filter((x) => x.t >= cut)) console.log(`${new Date(r.t).toISOString().slice(0, 16).replace('T', ' ')}Z ${r.group ? 'GROUP' : 'BOT  '} last=${r.who} ${String(r.n).padStart(5)} ch | ${r.name.slice(0, 44)} | ${r.head} | id ${r.id}`);
+  console.log(`GROKBOT SCAN ${rows.length} threads, ${rows.filter((x) => x.t >= cut).length} moved in the last ${days} days, ${rows.filter((x) => x.t >= cut && x.who === 'BOT').length} end on a bot's answer`);
 } else {
-  fail('usage: list | send <bot> <file> | tail <bot> [limit] [--out file]');
+  fail('usage: list | scan [days] | send <bot> <file> | tail <bot> [limit] [--out file]');
 }

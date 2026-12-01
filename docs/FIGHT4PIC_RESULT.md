@@ -134,3 +134,74 @@ falls back.
 - film runs: 0 page errors; watchdog GREEN before each
 
 FIGHT4PIC2 DONE
+
+
+## FIGHT4PIC3 - blue's landed body hook gets its one-man layers (S589, console worker)
+
+Brief: `ops/research/TASK_FIGHT4PIC3.md`. Prior research followed: FIGHT4PIC2 above (the render line, "the pose moves, the
+gate stays"), LAYERS1 (a refused render keeps the old picture), PICSFIX1 (the body hooks read 0.54-0.60 head clear).
+
+### The cause
+The "move back by what the gate misses" step was not skipped: it ran, and it went round in a circle. On `pro_body_shot`
+(the first take in `pics2d_set.gd` FAMILIES, which the still search had passed) stepping blue back by the head miss made
+the glove fall short of red's ribs, and the step in that lands the glove puts blue's head back inside 0.60 - no step along
+the line passes both, so the fourth try was kept at 0.569.
+
+### Gate numbers at the contact frame, Long (`STAGE_FIT` lines; masked, south=blue)
+| run | take | try | step m | apart_m | feet_m | head_clear_m | hit_m | result |
+|---|---|---|---|---|---|---|---|---|
+| red body hook (passes) | pro_kidney_shot | 0 | 0.556 | 0.748 | 0.264 | 0.697 | 0.005 | PASS |
+| blue body hook, before | pro_body_shot | 0 | 0.410 | 0.651 | 0.176 | **0.556** | 0.003 | head in the other body |
+| | | 1 (stepped back) | 0.346 | 0.715 | 0.241 | 0.619 | **0.061** | glove short |
+| | | 2 (stepped in) | 0.397 | 0.664 | 0.189 | **0.569** | 0.013 | head in the other body |
+| | | 3 | 0.346 | 0.715 | 0.241 | 0.619 | **0.061** | glove short -> refused (0.569 kept) |
+| blue body hook, after | pro_kidney_shot | 0 | 0.497 | 0.768 | 0.298 | **0.729** | 0.004 | PASS (all three ranges the same) |
+
+### The fix
+Step (b) of the brief: the other take, `pro_kidney_shot` - the take red's body hook already uses and the one the old
+unmasked pictures of this run already showed (their table rows said `pro_kidney_shot`), so the picture the page plays is
+the same punch; it now has masks. Picked with the tool's existing `take=` argument on the render line: no code path and no
+bar changed. The only edit to `tools/pics2d_anim.gd` is one `STAGE_FIT` print in the pose step (the gate's numbers per
+try, so the next refusal says why). No lean was needed; `tools/pics2d_gate.gd` untouched.
+
+### Render lines as run (one at a time; watchdog GREEN and no ArcheAge before each)
+`python ops/Tools/godot_slot.py run --who FIGHT4PIC3 -- python tools/hidden_desktop.py run --timeout=3000 --log=<dir>.log
+C:/Users/user/AppData/Local/Programs/Godot/Godot_v4.7.2-stable_win64.exe --path . --windowed --resolution 1920x1080
+--audio-driver Dummy --fixed-fps 60 --script res://tools/pics2d_anim.gd -- <dir> art=toon set=m only=blue_body_hook_landed
+layers=1 south=blue range=<3|2|1> take=pro_kidney_shot`
+- range=3: `PICS2D_ANIM runs=1 frames=11 refused=0 gate_failed=0`
+- range=2: `PICS2D_ANIM runs=1 frames=11 refused=0 gate_failed=0`
+- range=1: `PICS2D_ANIM runs=1 frames=11 refused=0 gate_failed=0`
+Then `anim_web.py <r3> <r2> <r1> --strips ops/previews/s589_fight4pic3/strips` -> `ANIM_WEB kept=3 skipped=0` (git: the three
+rows gained `masks` (+ `range` on the Long row), 40 lines added, 0 removed) and
+`layers_cut.py only=blue_body_hook_landed` -> `LAYERS_CUT runs=3`, 66 layer pictures, `img/layers/frames.json` 270 lines
+added, 0 removed (three new rows, nothing else touched).
+
+### On the page (headless Edge; sheets opened by the worker, `ops/previews/s589_fight4pic3/`)
+| pair | before | after | edge jumps end (px, blue / red) | sheet |
+|---|---|---|---|---|
+| blue body hook v red cross Close | fallback | **scene** (12 shots) | 0.2 / 1.0 | `sheet_bodyhook_v_cross_close.jpg` |
+| blue body hook v red cross Mid | fallback | **scene** (12 shots) | -0.1 / 1.0 | `sheet_bodyhook_v_cross_mid.jpg` |
+| blue body hook v red cross Long | fallback | **scene** (11 shots) | 0.2 / 0.9 | `sheet_bodyhook_v_cross_long.jpg` |
+Start jumps 0 on all three (bar 8). The other ten pairs: scene before and after. Strips of the three runs:
+`ops/previews/s589_fight4pic3/strips/`. Read by eye: both men head to feet in every shot; blue's hook and red's cross out
+in the same two shots, blue's glove on red's ribs at the contact, blue's head clear of red's trunk; red folds, blue's head
+snaps; both back to guard. Nothing drawn on or near the men.
+Trade bout `fight4_page_film.py <out> trade 6 7`: 7 trades, 7 scenes, 0 fallbacks before and after (that bout has no blue
+landed body hook; the pairs above are the check for it).
+
+### Seen in the trade scene
+- The hit man's reaction is a cut, not a blend: red goes from punching to folded in one shot (shot 5 -> 6), blue's head
+  from the cross to the snap the same way.
+- A missed punch passes close to the head: still true in the miss pairs (cross misses v hook Close); not touched here.
+- New, small: at the contact shot (5) a frayed pink sliver of red's cross glove shows just above blue's head - the glove
+  behind his head in the take, cut by the mask (the same kind of sliver FIGHT4PIC2 saw beside the head on the Close jabs).
+
+### Test lines
+- `node --check proto/twohands/version.js`: OK (0.589.1)
+- `fight4_page_play.py <out> 1920 945 250 31`: `bouts finished 9 ... stage {'w': 1920, 'h': 945, 'low': 912, 'scroll': False}, errors 0`
+- `fight4_page_play.py <out> 1360 633 200 32`: `bouts finished 6 ... stage {'w': 1286, 'h': 633, 'low': 611, 'scroll': False}, errors 0`
+- `core2_page_random.py http://127.0.0.1:8797/core3.html 20 5`: `exchanges played 20 of 20 ... ERRORS []`
+- film runs: `errors []`
+
+FIGHT4PIC3 DONE

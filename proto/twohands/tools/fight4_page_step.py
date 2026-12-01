@@ -16,20 +16,20 @@ with sync_playwright() as p:
             if pg.is_visible('#over'): break
             if 'YOU LEAD' not in pg.inner_text('#coming .ttl'):
                 pg.locator('#cards [data-ans], #cards [data-re]').last.click(); pg.wait_for_timeout(60); continue
-            free = pg.locator('#cards .ac.click:not(.pick)'); back = pg.locator('#coming [data-step="back"]')
+            free = pg.locator('#cards .ac.click[data-id]:not(.pick)'); back = pg.locator('#cards [data-step="back"]')
             if free.count() < 2 or not back.count():
                 pg.click('#throw'); pg.wait_for_timeout(60); continue   # a breath or whatever is there: wait for a lead with two punches and room behind
-            free.nth(0).click(); pg.wait_for_timeout(40); pg.locator('#cards .ac.click:not(.pick)').nth(0).click(); pg.wait_for_timeout(40)
-            n0 = pg.locator('#cards .ac.pick').count(); names = pg.locator('#coming .pc[data-rm] h3').all_inner_texts()
-            pg.locator('#coming [data-step="back"]').click(); pg.wait_for_timeout(80)
-            n1 = pg.locator('#cards .ac.pick').count(); slots = pg.locator('#coming .pc[data-rm]').count(); btn = pg.inner_text('#throw'); off = pg.is_disabled('#throw')
+            free.nth(0).click(); pg.wait_for_timeout(40); pg.locator('#cards .ac.click[data-id]:not(.pick)').nth(0).click(); pg.wait_for_timeout(40)
+            n0 = pg.locator('#cards .ac.pick[data-id]').count(); names = pg.locator('#coming .pc[data-rm] h3').all_inner_texts()
+            pg.locator('#cards [data-step="back"]').click(); pg.wait_for_timeout(80)
+            n1 = pg.locator('#cards .ac.pick[data-id]').count(); slots = pg.locator('#coming .pc[data-rm]').count(); btn = pg.inner_text('#throw'); off = pg.is_disabled('#throw')
             pg.screenshot(path=os.path.join(OUT, 'after_step_back.png'))
             if n0 != 2: bad.append(f'picked {n0}, wanted 2')
             if n1 != 2 or slots != 2: bad.append(f'after Step back: {n1} punches picked, {slots} in the slots (were {names})')
             if off and 'does not reach' not in btn: bad.append(f'Throw is off without its reason: {btn!r}')
             if off:   # take the marked punch out by clicking it: the rest must stay
                 pg.locator('#coming .pc[data-rm]').first.click(); pg.wait_for_timeout(60)
-                if pg.locator('#cards .ac.pick').count() != 1: bad.append('taking one punch out did not leave the other')
+                if pg.locator('#cards .ac.pick[data-id]').count() != 1: bad.append('taking one punch out did not leave the other')
             pg.locator('#coming [data-step="none"]').click(); pg.wait_for_timeout(60)
             if pg.is_disabled('#throw'): bad.append(f'back on Stay, Throw is still off: {pg.inner_text("#throw")!r}')
             print(f'seed {seed} turn {turn}: picked {names}, after Step back picked {n1}, Throw {"off" if off else "on"}: {btn!r}'); done = True; break

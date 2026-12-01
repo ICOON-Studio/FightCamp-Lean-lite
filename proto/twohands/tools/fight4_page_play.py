@@ -31,10 +31,10 @@ with sync_playwright() as p:
         stuck = 0; kinds[kind] = kinds.get(kind, 0) + 1; shot(kind)
         if kind == 'lead':
             # sometimes a step, then 0-3 punches, then Throw
-            steps = pg.locator('#coming [data-step]');
-            if rnd.random() < 0.4 and steps.count() > 1: steps.nth(rnd.randrange(steps.count())).click(); pg.wait_for_timeout(30)
+            steps = pg.locator('#cards [data-step], #coming [data-step]');
+            if rnd.random() < 0.4 and steps.count() > 0: steps.nth(rnd.randrange(steps.count())).click(); pg.wait_for_timeout(30)
             for _ in range(rnd.randint(0, 3)):
-                c = pg.locator('#cards .ac.click:not(.pick)')
+                c = pg.locator('#cards .ac.click[data-id]:not(.pick)')
                 if c.count(): c.nth(rnd.randrange(c.count())).click(); pg.wait_for_timeout(30)
             if kinds[kind] == 3: shot('lead_built')
             if pg.is_disabled('#throw'): print(f'click {i}: Throw is off with {pg.locator("#cards .ac.pick").count()} punches picked: {pg.inner_text("#habits")[-80:]!r}'); break

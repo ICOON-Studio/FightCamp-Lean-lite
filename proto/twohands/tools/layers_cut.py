@@ -20,6 +20,8 @@ import json
 import sys
 from pathlib import Path
 
+import cv2
+import numpy as np
 from PIL import Image, ImageFilter
 
 HERE = Path(__file__).resolve().parent
@@ -46,6 +48,67 @@ def side_masks(mask: Image.Image) -> dict:
                     mp[x, y] = 255
         out[side] = m
     return out
+
+
+## LAYERCLEAN1 (S589): what the cut leaves of a man where the other man covered him in the take - a glove rim round the
+## other man's head, a crescent of glove above it, a boot tip - is a SCRAP. On the page each man stands on his own spot
+## (and a pair joins men from two takes), so the cover is gone and the scrap floats beside the men. A scrap is a THIN piece
+## (gone under an opening by SCRAP_K px, SCRAP_MIN px or more) with at least SCRAP_EDGE of its edge on the other man, or a
+## part DETACHED from the man's biggest part by more than SCRAP_GAP px. A thin piece goes when under SCRAP_THIN of the man's
+## pixels (a frayed rim is never a whole part); a detached part only when under SCRAP_APART (a whole glove seen past the
+## other man, its forearm hidden, is bigger and stays: taking it would leave the man without a glove).
+SCRAP_A, SCRAP_K, SCRAP_MIN, SCRAP_EDGE, SCRAP_GAP, SCRAP_THIN, SCRAP_APART = 8, 11, 20, 0.35, 3, 0.03, 0.015
+
+
+def scraps(alpha: np.ndarray, other: np.ndarray | None) -> tuple[np.ndarray, list]:
+    """(kill mask, [(kind, px, removed)]) for one layer's alpha (H x W uint8) and the other man's mask (bool, or None when
+    unknown: then only detached parts count). kill holds only the scraps under their cap (removed True)."""
+    on = (alpha >= SCRAP_A).astype(np.uint8)
+    body = max(1, int(on.sum()))
+    kill = np.zeros(on.shape, bool)
+    found = []
+    if other is not None:
+        op = cv2.morphologyEx(on, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (SCRAP_K, SCRAP_K)))
+        thin = on & (1 - op)
+        near = cv2.dilate(other.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+        n, lab, st, _ = cv2.connectedComponentsWithStats(thin.astype(np.uint8), connectivity=8)
+        for i in range(1, n):
+            a = int(st[i, cv2.CC_STAT_AREA])
+            if a < SCRAP_MIN:
+                continue
+            sel = (lab == i).astype(np.uint8)
+            edge = sel.astype(bool) & ~cv2.erode(sel, np.ones((3, 3), np.uint8)).astype(bool)
+            if (edge & near).sum() / max(1, edge.sum()) >= SCRAP_EDGE:
+                go = a < SCRAP_THIN * body
+                if go:
+                    kill |= sel > 0
+                found.append(("thin", a, go))
+    rest = (on > 0) & ~kill
+    n, lab, st, _ = cv2.connectedComponentsWithStats(rest.astype(np.uint8), connectivity=8)
+    if n > 2:
+        big = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+        dist = cv2.distanceTransform((lab != big).astype(np.uint8), cv2.DIST_L2, 5)
+        for i in range(1, n):
+            if i != big and float(dist[lab == i].min()) > SCRAP_GAP:
+                a = int(st[i, cv2.CC_STAT_AREA])
+                go = a < SCRAP_APART * body
+                if go:
+                    kill |= lab == i
+                found.append(("apart", a, go))
+    if kill.any():   # the faint fringe (alpha under SCRAP_A) touching a removed scrap goes with it
+        grown = cv2.dilate(kill.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+        kill |= grown & (alpha > 0) & (alpha < SCRAP_A)
+    return kill, found
+
+
+def clean(lay: Image.Image, other: np.ndarray | None) -> tuple[Image.Image, int, list]:
+    """The layer with its small scraps transparent: (picture, pixels removed, scraps)."""
+    rgba = np.array(lay.convert("RGBA"))
+    kill, found = scraps(rgba[:, :, 3], other)
+    if not kill.any():
+        return lay, 0, found
+    rgba[kill] = 0
+    return Image.fromarray(rgba, "RGBA"), int(kill.sum()), found
 
 
 def feet_x(mask: Image.Image, side: str) -> float | None:
@@ -105,6 +168,9 @@ def main() -> None:
                 a = Image.composite(pic.getchannel("A"), Image.new("L", pic.size, 0), keep)
                 lay = pic.copy()
                 lay.putalpha(a)
+                lay, gone, _ = clean(lay, np.array(sm[other]) > 0)     # LAYERCLEAN1: no scraps beside the man
+                if gone:
+                    print(f"LAYERS_CUT {run} {side} {k}: {gone} px of scraps removed")
                 name = f"{run}_{side}_{k}.webp"
                 lay.save(OUT / name, "WEBP", quality=88, method=4)
                 fx = feet_x(mask, side)
