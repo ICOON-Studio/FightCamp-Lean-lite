@@ -1,0 +1,22 @@
+THINK deep v one-step: wins 62% of 60
+THINK deep v one-step deep: answers block 35%, slip 19%, roll 8%, trade 17%, clinch 8%, back 5%, none 9%
+THINK deep v one-step deep: leads breaths 21%, punches a lead 1.92, steps 29%, stamina left 8%
+THINK deep v two-step: wins 56% of 60
+THINK deep v two-step deep: answers block 36%, slip 17%, roll 9%, trade 16%, clinch 9%, back 6%, none 8%
+THINK deep v two-step deep: leads breaths 22%, punches a lead 1.96, steps 30%, stamina left 12%
+file:///home/user/FightCamp-Lean-lite/proto/twohands/core/fight4_rules.mjs:100
+export function setLead(G, plan) { if (!planLegal(G, plan)) throw new Error('illegal plan ' + JSON.stringify(plan)); const k = G.lead, f = G.f[k], o = G.f[1 - k];
+                                                                  ^
+
+Error: illegal plan {"step":"none","combo":[]}
+    at setLead (file:///home/user/FightCamp-Lean-lite/proto/twohands/core/fight4_rules.mjs:100:67)
+    at leadValue (file:///home/user/FightCamp-Lean-lite/proto/twohands/core/fight4_bots.mjs:50:75)
+    at chooseLead (file:///home/user/FightCamp-Lean-lite/proto/twohands/core/fight4_bots.mjs:57:15)
+    at Object.lead (file:///home/user/FightCamp-Lean-lite/proto/twohands/core/fight4_bots.mjs:78:58)
+    at bout (file:///home/user/FightCamp-Lean-lite/proto/twohands/core/fight4_think.mjs:18:95)
+    at file:///home/user/FightCamp-Lean-lite/proto/twohands/core/fight4_think.mjs:41:15
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.22.3
