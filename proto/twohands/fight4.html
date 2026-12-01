@@ -35,9 +35,18 @@ button.go{background:var(--gold);color:#1a1a1a;border:0;border-radius:12px;font:
 .ac ul{margin:6px 0 0;padding:0;list-style:none;font-size:13px}.ac li{margin:2px 0}.ac li b{color:var(--grn)}.ac li i{color:var(--red);font-style:normal;font-weight:700}
 .n s{font-size:15px;color:var(--dim);font-weight:600;text-decoration-thickness:2px}.pc.cmb{box-shadow:0 0 0 2px #ffc83a55}.ac li.cmbl{color:var(--gold);font-weight:700}.ac li.cmbl b{color:#1a1a1a;background:var(--gold);border-radius:4px;padding:0 5px;margin-right:4px}.ac .n{margin-top:8px}.ac.lead .k{font-size:11px;letter-spacing:.4px;white-space:nowrap}.ac.lead .n{gap:6px;font-size:11px}.ac.lead .n b{font-size:22px}.ac.lead .n s{font-size:13px}.ac.lead ul{font-size:12.5px}.ac .n b{font-size:26px}.ac .pk{display:flex;gap:6px;flex-wrap:wrap;position:absolute;left:12px;right:12px;bottom:9px}.ac .pk button.b{font-size:13px;padding:4px 9px}.ac .num{position:absolute;left:-8px;top:-8px;background:var(--blue);color:#10131a;font-weight:900;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
 .cost{position:absolute;right:12px;top:10px;background:var(--gold);color:#1a1a1a;font-weight:900;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center}
-#last{position:absolute;top:762px;left:36px;right:36px;height:150px;background:#141925;border:2px solid var(--line);border-radius:14px;padding:10px 18px}
+#last{position:absolute;top:762px;left:36px;right:36px;height:166px;background:#141925;border:2px solid var(--line);border-radius:14px;padding:10px 18px}
 #lt{font-size:13px;color:var(--dim);font-weight:800;letter-spacing:1px;margin-bottom:6px}.ev{display:flex;gap:10px}
-.e{flex:1;border-radius:10px;background:var(--pan);padding:8px 12px;font-size:14px;min-width:0;max-width:420px}.e b{font-size:17px;display:block}.e .roll{color:var(--dim);font-size:12.5px}.e.crit{border:2px solid var(--gold)}.e.crit b{color:var(--gold)}.e.nt{flex:.62;background:none;border:1px dashed var(--line);padding:6px 9px}.e.nt b{font-size:14px;color:var(--dim)}.e.me b{color:var(--blue)}.e.he b{color:var(--red)}.e.ld{border:2px solid var(--line)}
+.ev{align-items:stretch;height:124px}.bt .bs.dt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.bt .bs.dt1{-webkit-line-clamp:1}.bt .bp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#lt span{float:right;font-weight:600;letter-spacing:0}#lt span b{color:var(--grn)}#lt span i{color:var(--red);font-style:normal;font-weight:800}
+/* S591 (owner: 'make the resolution of beats more clear'): one numbered tile a beat, in the order it happened - whose card, the result in big letters (green = good for you, red = bad for you), what met it, the roll. The beat being played is lit and has no result yet. */
+.bt{flex:1;min-width:0;max-width:330px;border-radius:10px;background:var(--pan);border-left:6px solid var(--line);padding:6px 11px;overflow:hidden;position:relative}.bt.me{border-left-color:var(--blue)}.bt.he{border-left-color:var(--red)}
+.bt .bh{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bt.me .bh{color:var(--blue)}.bt.he .bh{color:var(--red)}.bt .bh i{display:inline-block;min-width:20px;height:20px;border-radius:50%;background:var(--txt);color:#10131a;font-style:normal;text-align:center;line-height:20px;font-size:13px;margin-right:6px}
+.bt .bh em{font-style:normal;font-size:11px;letter-spacing:1px;color:#1a1a1a;background:var(--gold);border-radius:4px;padding:0 5px;margin-left:6px}
+.bt .br{font-size:25px;font-weight:900;line-height:1.15;white-space:nowrap;color:var(--dim)}.bt .br u{text-decoration:none;font-size:17px;color:var(--org);margin-left:6px}.bt.good .br{color:var(--grn)}.bt.bad .br{color:var(--red)}
+.bt .bs{font-size:12.5px;color:var(--dim);line-height:1.25}.bt .bs b{color:var(--txt);font-weight:700}.bt .bp{font-size:12.5px;color:var(--gold);font-weight:700;line-height:1.25}
+.bt.crit{box-shadow:inset 0 0 0 2px var(--gold)}.bt.crit:not(.good):not(.bad) .br{color:var(--gold)}.bt.on{box-shadow:inset 0 0 0 2px #fff;background:#263049}.bt.on .br{color:var(--txt);animation:pu .5s infinite}
+.bt.mv{flex:.55}.bt.mv .br{font-size:18px;color:var(--txt);white-space:normal}.bt.nt{flex:.6;background:none;border:1px dashed var(--line)}.bt.nt .br{font-size:15px;white-space:normal}
+.bt.ld{flex:.7;border:2px solid var(--line);display:flex;flex-direction:column;justify-content:center}.bt.ld .br{font-size:19px;white-space:normal}.bt.ld.me .br{color:var(--blue)}.bt.ld.he .br{color:var(--red)}.bt.ld.kd{border-color:var(--gold)}.bt.ld.kd .br{color:var(--gold)}
 #tip{position:absolute;left:0;top:0;width:400px;pointer-events:none;background:#11141b;border:2px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:15px;display:none;z-index:9}#tip b{color:var(--gold)}
 #over{position:absolute;inset:336px 36px 33px 36px;background:#10131aee;border:2px solid var(--gold);border-radius:14px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:5;font-size:22px}#over h1{margin:0;font-size:52px;color:var(--gold)}
 </style></head><body><div id="stage">
@@ -79,7 +88,7 @@ async function show(f, wide, m) { const t = TR.on; TR.on = null; lastPic = wide 
   const im = new Image(); im.src = src; try { await im.decode(); } catch (e) { /* a missing picture: the swap still happens */ } im.id = 'aimg'; im.alt = ''; if (wide) im.className = 'wide'; slideTo(im, m); $('aimg').replaceWith(im); if (t) endTrade(t, f, m, wide); }
 /* FIGHT4PIC (S588): a TRADE is one scene - both men punch at once, drawn from the one-man layers (fight4_layers.js). The
    layers stay up until the next picture is shown; then the jump of each man at that edge is recorded in window.f4Trades. */
-let lastPic = null, skipPic = -1; const TR = { on: null }; window.f4Trades = [];
+let lastPic = null, skipPic = -1, trNext = null; const TR = { on: null }; window.f4Trades = [];
 const PXM = () => (CAM && CAM.axis_px ? (CAM.axis_px[0] * 410) / (CAM.render_px || 768) : 130.2), pxOf = (a, b) => (a == null || b == null ? null : +((a - b) * PXM()).toFixed(1));
 function endTrade(t, f, m, wide) { for (const id of ['layb', 'layr']) $(id).style.display = 'none'; $('aimg').style.visibility = '';
   const p = !wide && posIn(RUNS, f, m); t.rec.endPx = p && t.last ? { blue: pxOf(p.blue, t.last.blue), red: pxOf(p.red, t.last.red), to: f } : { to: f, wide: !!wide }; }
@@ -146,22 +155,48 @@ const myRead = () => { const r = readOf(G.hab[ME].see); return r && (r[0] ? (BOT
 const ANS_N = { 'block:head': 'Block high', 'block:body': 'Block low', slip: 'Slip', roll: 'Roll', back: 'Step back', trade: 'Trade', clinch: 'Clinch', none: 'Took it' };
 const pick = () => new Promise((r) => { pickR = r; });
 const done = (v) => { const r = pickR; pickR = null; if (r) r(v); };
-function resultTile(e) { if (!e.p && e.lead == null && !e.kd && !e.round) { const m = /^(.*?) \((rolled[^)]*)\)(.*)$/.exec(e.t); return `<div class="e nt"><b>${m ? m[1] + m[3] : e.t}</b><div class="roll">${m ? m[2] : ''}</div></div>`; }
-  const cls = e.lead != null ? 'ld' : `${e.res === 'crit' || e.kd ? 'crit ' : ''}${e.k === ME ? 'me' : 'he'}`, i = e.t.indexOf(' ('), head = e.p ? `${who(e.k)}: ${CARDS[e.id].n} - ${e.res === 'short' ? 'FALLS SHORT' : e.res === 'slipped' && CARDS[e.id].line === 'hook' ? 'ROLLED UNDER' : e.res.toUpperCase()}${e.dmg ? ' ' + e.dmg : ''}` : e.lead != null ? `${e.lead === ME ? 'You have' : G.f[e.lead].n + ' has'} the lead` : e.t;
-  const sub = e.p ? (i > 0 ? e.t.slice(i + 2, -1).replace(/^his (block|slip|roll)/, e.k === ME ? 'his $1' : 'your $1').replace('he moved into it', e.k === ME ? 'he moved into it' : 'you moved into it') : '') : e.lead != null ? e.why : ''; return `<div class="e ${cls}"><b>${head}</b><div class="roll">${sub}</div></div>`; }
+/* THE EXCHANGE, BEAT BY BEAT (S591). EX: the lines of the exchange in the strip, { e, tr (the second punch of a trade) }; exOn: the line whose picture is playing - its tile is lit and its result is not shown yet. */
+let EX = [], exOn = null;
+const RES_N = { hit: 'LANDS', crit: 'CRIT', blocked: 'BLOCKED', slipped: 'SLIPPED', miss: 'MISSES', short: 'FALLS SHORT' }, esc = (t) => t.replace(/"/g, '&quot;');
+const youSay = (t) => { const n = G.f[ME].n; return t.startsWith(n + "'s ") ? 'Your ' + t.slice(n.length + 3) : t.startsWith(n + ' ') ? 'You ' + t.slice(n.length + 1).replace(/^is /, 'are ').replace(/^(press|pass)es\b/, '$1').replace(/^(answer|counter|cover|fire|step|take|circle|tie|walk)s\b/, '$1') : t; };
+const FLAG = / (counters|fires back|presses)$/, splitRoll = (t) => { const m = /^(.*?) \((rolled[^)]*)\)(.*)$/.exec(t); return m ? [m[1] + m[3], m[2]] : [t, '']; };
+function drawEx() { const T = []; let pre = [], n = 0;
+  const flush = () => { for (const x of pre) if (!FLAG.test(x.t)) T.push({ nt: x }); pre = []; };
+  for (const x of EX) { const e = x.e;
+    if (e.p) { const later = pre.filter((y) => FLAG.test(y.t) && y.k !== e.k);   /* 'he fires back' is said before the other man's next punch: the tag waits for the punch of the man it names */
+      T.push({ p: e, n: x.tr ? n : ++n, tr: x.tr, pre: pre.filter((y) => !later.includes(y)), post: [] }); pre = later; }
+    else if (e.step || e.clinch) { flush(); T.push({ mv: e, n: ++n, post: [] }); }
+    else if (e.lead != null || e.round || e.kd) { flush(); T.push({ ld: e }); }
+    else if (e.k != null && !/ answers: (Clinch|Step back)/i.test(e.t)) pre.push(e);
+    else if (T.length && !T.at(-1).ld && !pre.length) T.at(-1).post.push(e); else pre.push(e); }
+  flush();
+  $('ev').innerHTML = T.map((t) => { const lines = (L, c) => L.map((x) => { const [a, r] = splitRoll(youSay(x.t)); return `<div class="${c}">${a}${r ? ` <span style="color:var(--dim);font-weight:600">(${r})</span>` : ''}</div>`; }).join('');
+    if (t.p) { const e = t.p, mine = e.k === ME, on = exOn === e, land = e.res === 'hit' || e.res === 'crit', c = CARDS[e.id], i = e.t.indexOf(' (');
+      const sub = i > 0 ? e.t.slice(i + 2, -1).replace(/^his (block|slip|roll)/, mine ? 'his $1' : 'your $1').replace(/ \([^)]*\)/g, '').replace(/ - \d+ to the (head|body)/, '').replace(/ - HIS GUARD BREAKS/, ` - <b style="color:var(--gold)">${mine ? 'HIS' : 'YOUR'} GUARD BREAKS</b>`).replace(/ - (\S+ (head|body) is HURT)/, ' - <b style="color:var(--gold)">$1</b>') : '';
+      const flag = t.tr || t.pre.some((x) => / answers: Trade/.test(x.t)) ? 'TRADE' : t.pre.some((x) => / counters$/.test(x.t)) ? 'COUNTER' : t.pre.some((x) => / fires back$/.test(x.t)) ? 'FIRES BACK' : t.pre.some((x) => / presses$/.test(x.t)) ? 'PRESSES ON' : '', pre = t.pre.filter((x) => !/ (counters|fires back|presses)$/.test(x.t));
+      const word = e.res === 'slipped' && c.line === 'hook' ? 'ROLLED UNDER' : RES_N[e.res] || e.res.toUpperCase(), cls = on ? 'on' : `${e.res === 'crit' ? 'crit ' : ''}${land ? (mine ? 'good' : 'bad') : mine ? '' : 'good'}`;
+      return `<div class="bt ${mine ? 'me' : 'he'} ${cls}" data-tip="${esc(youSay(e.t))}"><div class="bh"><i>${t.n}</i>${mine ? 'YOU' : G.f[e.k].n.toUpperCase()} - ${c.n}${flag ? `<em>${flag}</em>` : ''}</div><div class="br">${on ? '. . .' : word + (e.dmg ? `<u>-${e.dmg} ${c.zone}</u>` : '')}</div>${lines(pre, 'bs')}${on ? '' : `${lines(t.post, 'bp')}<div class="bs dt${pre.length && t.post.length ? ' dt1' : ''}">${sub}</div>`}</div>`; }
+    if (t.mv) { const e = t.mv, mine = e.k === ME, [a, r] = splitRoll(youSay(e.t)), j = a.lastIndexOf(' - '), body = (j > 0 ? a.slice(0, j) : a).replace(/^(You|\S+) /, ''), to = j > 0 ? a.slice(j + 3) : '';
+      return `<div class="bt mv ${mine ? 'me' : 'he'}" data-tip="${esc(youSay(e.t))}"><div class="bh"><i>${t.n}</i>${mine ? 'YOU' : G.f[e.k].n.toUpperCase()}</div><div class="br">${body[0].toUpperCase() + body.slice(1)}</div><div class="bs">${to ? `now <b>${to}</b>` : ''}${r ? ' - ' + r : ''}</div>${lines(t.post, 'bp')}</div>`; }
+    if (t.ld) { const e = t.ld; if (e.lead != null) return `<div class="bt ld ${e.lead === ME ? 'me' : 'he'}"><div class="br">${e.lead === ME ? 'YOU HAVE' : G.f[e.lead].n.toUpperCase() + ' HAS'} THE LEAD</div><div class="bs">${e.why}</div></div>`;
+      const [a, r] = splitRoll(e.t), k = a.indexOf(e.kd ? ' - ' : ': '); return `<div class="bt ld ${e.kd ? 'kd' : ''}" data-tip="${esc(e.t)}"><div class="br">${e.kd ? 'KNOCKDOWN' : a.slice(0, k)}</div><div class="bs">${a.slice(k + (e.kd ? 3 : 2))}${r ? ' - ' + r : ''}</div></div>`; }
+    const [a, r] = splitRoll(youSay(t.nt.t)); return `<div class="bt nt" data-tip="${esc(youSay(t.nt.t))}"><div class="br">${a}</div><div class="bs">${r}</div></div>`; }).join(''); }
+const exTitle = (f) => { $('lt').innerHTML = `ROUND ${f.r}, EXCHANGE ${f.x} - BEAT BY BEAT<span><b>green</b> good for you - <i>red</i> bad for you</span>`; };
+/* a line goes into the strip. His step or his answer alone does not wipe the last exchange (S587): it waits in `held` until the first punch (or the lead) of the new one */
+function exAdd(e, tr) { const main = e.p || e.lead != null || e.kd || e.round; if (fresh && !main) { held.push({ e }); return; }
+  if (fresh) { exTitle(fresh); fresh = null; EX = held; held = []; } if (!EX.some((x) => x.e === e)) EX.push({ e, tr }); drawEx(); }
 
 // ---- playing what happened: every new line of the bout, with its picture and the bars as they were then ----
 async function playNew() { busy = true; $('q').textContent = ''; $('cards').innerHTML = ''; const L = G.log;
   for (; seen < L.length; seen++) { const e = L[seen], nx = L[seen + 1] || {}; if (e.start) fresh = e;   /* the last exchange stays in the strip until the new one has something to show */
-    $('acap').textContent = e.t.split(' (')[0].replace(G.f[ME].n + "'s", 'Your').replace(new RegExp('^' + G.f[ME].n + ' '), 'You: ');
-    if (e.p) { const out = outOf(e, nx), d = Math.min(3, e.d);
+    $('acap').textContent = e.lead != null ? (e.lead === ME ? 'You have the lead' : e.t.split(' (')[0]) : e.t.split(' (')[0].replace(G.f[ME].n + "'s", 'Your').replace(new RegExp('^' + G.f[ME].n + ' '), 'You: ');
+    if (e.p) { const out = outOf(e, nx), d = Math.min(3, e.d); const cap = $('acap').textContent; if (skipPic !== seen) { exOn = e; exAdd(e); $('acap').textContent = cap.split(':')[0]; }   /* the result is not said before the punch has played */
       if (skipPic === seen) { skipPic = -1; await wait(120); }   /* FIGHT4PIC: the trade punch was drawn inside the scene of the punch before it */
-      else if (out !== 'ko' && isTrade(L, seen) && await playTrade(e, nx, d)) skipPic = seen + 1;
+      else if (out !== 'ko' && isTrade(L, seen) && await playTrade(e, nx, d)) { skipPic = seen + 1; trNext = nx; }
       else await playScene(out === 'ko' ? koRuns(col(e.k), FAM[e.id], d, !nx.end) : [{ r: runFor(col(e.k), FAM[e.id], out, d) }]); }
     else if (e.step) await playScene([{ r: [`${col(e.k)}_${e.step === 'in' ? 'step_in' : e.step === 'back' ? 'back_off' : 'circle_out'}_r${Math.min(3, e.d)}`, `${col(e.k)}_${e.step === 'in' ? 'step_in' : e.step === 'back' ? 'back_off' : 'circle_out'}`].find((n) => RUNS[n]) }]);
     else if (e.clinch) await playScene([{ r: `${col(e.k)}_clinch` }]); else await wait(e.lead != null || e.round ? 500 : 250);
-    if (e.s) { S = e.s; V = { ...e.v, d: e.d, r: e.r, x: e.x, lead: e.lead != null || e.round || e.end ? e.v.lead : V.lead }; } if (e.p || e.lead != null || e.kd || e.round || e.note) { const main = e.p || e.lead != null || e.kd || e.round;   /* S587: his step or his answer alone does not wipe the last exchange - it stays readable until the first punch (or the lead) of the new one */
-      if (fresh && !main) held.push(e); else { if (fresh) { $('ev').innerHTML = ''; $('lt').textContent = `ROUND ${fresh.r}, EXCHANGE ${fresh.x}`; fresh = null; for (const h of held) $('ev').insertAdjacentHTML('beforeend', resultTile(h)); held = []; } $('ev').insertAdjacentHTML('beforeend', resultTile(e)); } } labels(); }
+    if (e.s) { S = e.s; V = { ...e.v, d: e.d, r: e.r, x: e.x, lead: e.lead != null || e.round || e.end ? e.v.lead : V.lead }; } if (e.p) $('acap').textContent = capOf(e); exOn = null; if (e.p || e.lead != null || e.kd || e.round || e.note) { exAdd(e, trNext === e); if (trNext === e) trNext = null; else if (e.p) drawEx(); } labels(); }
   live(); labels(); idle(); busy = false; }
 
 // ---- your turn to lead, movement cards anywhere (TUNE.moves, S589): one row of cards in the order they are clicked ----
@@ -269,7 +304,7 @@ async function run(id) { while (!G.over && id === run.id) { labels();
     if (id !== run.id) return; await playNew(); }
   if (id !== run.id) return; labels(); $('oh').textContent = G.winner < 0 ? 'A DRAW' : G.winner === ME ? 'YOU WIN' : `${G.f[HE].n.toUpperCase()} WINS`; $('os').textContent = `${G.how || 'level on the cards'} - cards ${G.score[ME]}-${G.score[HE]}, damage done ${G.f[ME].dealt} v ${G.f[HE].dealt}, knockdowns ${G.kds[ME]} v ${G.kds[HE]}`; $('over').style.display = 'flex'; }
 function start() { const seed = +(Q.get('seed') || Math.floor(Math.random() * 1e9) + 1); G = newGame($('pa').value, $('pb').value, seed); if (TUNE.corner) G.askCorner = [1, 0]; bot = oddsBot(+$('plv').value); rnd = rngOf(seed * 7 + 3); seen = 0; pickR = null; fresh = null; held = []; skipPic = -1; window.f4Trades = [];
-  live(); $('ev').innerHTML = ''; $('lt').textContent = 'THE EXCHANGE'; $('over').style.display = 'none'; $('acap').textContent = ''; window.f4 = { G: () => G, trade: tradeDemo, BOT, TUNE }; run.id = (run.id || 0) + 1; idle(); run(run.id); }
+  live(); EX = []; exOn = null; held = []; fresh = null; $('ev').innerHTML = ''; $('lt').textContent = 'THE EXCHANGE - BEAT BY BEAT'; $('over').style.display = 'none'; $('acap').textContent = ''; window.f4 = { G: () => G, trade: tradeDemo, BOT, TUNE }; run.id = (run.id || 0) + 1; idle(); run(run.id); }
 document.addEventListener('click', (e) => { const t = e.target; if (t.id === 'newb' || t.id === 'again') { start(); return; } if (!pickR || busy) return; const a = t.closest('[data-ans]'), re = t.closest('[data-re]'), st = t.closest('[data-step]'), mvc = t.closest('[data-mv]'), gd = t.closest('[data-guard]'), rm = t.closest('[data-rm]'), c = t.closest('.ac.click[data-id]');
   if (t.id === 'throw') done({ go: 1 }); else if (a) done({ ans: JSON.parse(a.dataset.ans) }); else if (re) done({ re: JSON.parse(re.dataset.re) }); else if (st) done({ step: st.dataset.step }); else if (mvc) done({ mv: mvc.dataset.mv }); else if (gd) done({ guard: 1 }); else if (rm) done({ rm: +rm.dataset.rm }); else if (c) done({ id: c.dataset.id }); });
 document.addEventListener('mouseover', (e) => { const t = e.target.closest('[data-tip]'), tp = $('tip'); if (!t) { tp.style.display = 'none'; return; } tp.innerHTML = t.dataset.tip; tp.style.display = 'block';

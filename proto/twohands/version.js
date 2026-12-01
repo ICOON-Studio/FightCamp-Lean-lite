@@ -4,6 +4,9 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.591.1', date: '2026-12-01', items: [
+    'fight4.html: THE EXCHANGE, BEAT BY BEAT (owner: "make the resolution of beats more clear"). The strip under the cards is one numbered tile a beat, in the order it happened: whose card, the result in big letters (green = good for you, red = bad for you), the damage and where, what met it and the roll. The beat whose picture is playing is lit and gets its result when the punch has played. A trade, a counter and a fire-back carry a gold tag; the lead is the last tile.',
+  ] },
   { v: '0.590.3', date: '2026-12-01', items: [
     'fight4.html: YOUR CORNER. Between rounds your corner does ONE thing, on top of the rest: LEGS (+4 stamina), BODY (+5) or HEAD (+5). Each card shows what you have and what it gives; a card that would give nothing is grey. His corner picks too, and you see what it did.',
     'fight4.html: THE ROUND CARD. On the corner screen: every punch each man landed last round, crits marked.',
