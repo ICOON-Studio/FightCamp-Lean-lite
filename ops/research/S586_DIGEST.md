@@ -29,3 +29,20 @@
   Long set consistently instead of mixing ranges.
 - The picture node is swapped whole at a width change; pictures of a beat are decoded before the first is shown.
 - The match server sends the whole fighter state: nothing of a core3 fighter is hidden, only this exchange's plan.
+
+## Late S586 (2026-12-01) - the live match, his verdict, the new fight approved
+- Power cut at 01:50: nothing lost (repo intact and pushed; the match server, Dola's app and the relay restarted).
+- The relay against Dola's REAL chat: two bugs from the first real beats fixed (it read the chat before her answer was
+  there; the retry crashed). Four beats in a row, 17-24 s each. `ops/AgentComms/dola_live.flag` keeps the seat queue out
+  of her chat during a match.
+- He played and stopped after a few beats: "it still feels like a guess , i want you to properly design the rules and
+  the fight , check your researches , design it as a proper game ,with depth and ease of access , i want to see critical
+  damage ,crit chance, etc", then "the issue is not its a guess the issue is there nothing to react to other step back
+  to save helath or stamina".
+- Research read again: CARDREF1 (the games he likes make the defender answer a card he can SEE; "the blind forms
+  measured as a guess or a lookup"), LUCK_SKILL_S585 (the all-seeing bot wins 100%), the S586 trial (slip or cross),
+  S579 (showing everything with no uncertainty is solved the other way). Conclusion: stop hiding the pick, put the
+  uncertainty in odds the player sees and builds.
+- `FIGHT_SCOPE_S586.md` + the mock screen `docs/mockups/s586/fight4_mock.png`: one man leads and shows his attack, the
+  other answers (five answers, each with its own payoff), a reaction window inside the exchange, hit %, crit %, crit
+  damage on every option, bars, phases. HE APPROVED IT (Q-S294-362: "yes build ..."). Nothing built yet: S587 starts at P1.

@@ -9699,10 +9699,11 @@
         "AgentComms/board_attach/Q-S294-358_0_ring_today.png",
         "AgentComms/board_attach/Q-S294-358_1_ring_flipped.png"
       ],
-      "answer": null,
+      "answer": "Leave it",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-11-30T23:58:00Z",
+      "seen_by_claude": false,
+      "comment_only": false
     },
     {
       "id": "Q-S294-359",
@@ -9736,10 +9737,11 @@
       "attach": [
         "research/CUTLIST_S585_NOTE.md"
       ],
-      "answer": null,
-      "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answer": "Yes, keep going",
+      "note": "Board answer \"Yes, keep going\" (2026-11-30 23:57), then he played core3 against Dola and asked for a new fight (Q-S294-362, yes): core3 stays playable, no more work on it.",
+      "answered_at": "2026-11-30T23:57:56Z",
+      "seen_by_claude": true,
+      "comment_only": false
     },
     {
       "id": "Q-S294-361",
@@ -9759,6 +9761,24 @@
       "answered_at": "2026-11-30T15:42:26.039214+00:00",
       "seen_by_claude": true,
       "status": "answered"
+    },
+    {
+      "id": "Q-S294-362",
+      "asked": "2026-12-01T00:43:03.988875+00:00",
+      "session": "S294",
+      "text": "New fight: he shows his attack, you answer it, odds and crits on every option. Build it?",
+      "options": [
+        "Yes, build it",
+        "Yes, with changes",
+        "Talk first"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-362_0_fight4_mock.png"
+      ],
+      "answer": "Yes, build it",
+      "note": "Answered in chat S586: \"yes build but first prepare handoff to continue on the new session\". Plan: research/FIGHT_SCOPE_S586.md; the build starts in S587.",
+      "answered_at": "2026-12-01T00:55:00Z",
+      "seen_by_claude": true
     }
   ]
 }

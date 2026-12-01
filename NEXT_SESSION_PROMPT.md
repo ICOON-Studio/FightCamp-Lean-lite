@@ -1,4 +1,63 @@
-# S587 handover (written 2026-11-30, S586 - Fable 5.2)
+# S587 handover (written 2026-12-01, S586 - Fable 5.2)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/FIGHT_SCOPE_S586.md` (the
+plan he approved) and the mock `docs/mockups/s586/fight4_mock.png` (open it: it is the screen he said yes to).
+
+## METHOD (S586, owner + our own research): THE FIGHT IS AN OPEN EXCHANGE - ONE MAN LEADS AND SHOWS HIS ATTACK, THE OTHER ANSWERS WHAT HE SEES, EVERY OPTION SHOWS ITS NUMBERS (hit %, crit %, crit damage). Owner after playing core3 against Dola: "it still feels like a guess", "i want to see critical damage ,crit chance, etc", then "the issue is not its a guess the issue is there nothing to react to other step back to save helath or stamina". HE APPROVED THE PLAN (Q-S294-362): "yes build but first prepare handoff to continue on the new session". Plan ops/research/FIGHT_SCOPE_S586.md. NO NEW RULE OR FIX LAYER IN core3 / core2 (hidden simultaneous picks): they stay playable as they are and get no more work.
+
+## S587: BUILD THE NEW FIGHT (fight4) - in this order
+1. P1 THE DESIGN, short and complete: `docs/superpowers/specs/2026-12-01-fight4-open-exchange-design.md`. Every rule of
+   FIGHT_SCOPE_S586.md turned into exact numbers and wording a builder can code: the lead (who has it, the events that
+   move it), the combination (up to 3 punches, stamina), what the defender sees, the five answers (Block, Slip / Roll,
+   Step back, Trade, Clinch) each with its OWN payoff, the one reaction window inside an exchange (he missed - counter?;
+   you are hurt - cover / clinch / fire back?; his guard broke - press?), the dice, crit chance as a sum of named
+   parts, crit damage, the knockdown as a crit on a hurt head, attributes -> numbers, the three styles, the screen.
+   His words decide ties: REACTIONS first ("nothing to react to other step back"), numbers on every option, depth with
+   ease of access. `## Feedback loops` is in the scope page - carry it over. Fold in GENRE1 if John / Dola have answered
+   (SQ354, SQ355; `start` prints SEAT ANSWERS) - do NOT wait for them. He has approved the direction: do not ask again;
+   the design goes to the builder check, not back to him.
+2. P2 THE GREYBOX: `proto/twohands/core/fight4_rules.mjs` (pure, seeded dice), `fight4_bots.mjs` (a bot that weighs the
+   shown odds one step ahead, a two-step one, a random-legal one, and fixed never-thinking lines: always block, always
+   slip, always trade, always the same combination), `fight4_sim.mjs`, `fight4_check.mjs`. Reuse the PATTERNS of
+   core3_rules / core3_bots / core3_sim / core3_check (same folder; POOL fighters, TUNE, rngOf, the tune= argument) -
+   do not import core3's exchange. One-rep trial first (60 bouts, one seed, read a logged bout by hand), then 4 seeds
+   on both bots. THE BARS are in the scope page: styles 42-58, pairings 40-60, fixed lines under 10%, the odds-weighing
+   bot beats random-legal 90%+, two-step beats one-step 70-85%, no single roll flips more than 15% of bouts, crits 3-6
+   a bout a man, knockdowns 0.3-0.8, 25-40% ending early, 8-10 exchanges a round. Sweeps beside his game: Idle priority,
+   3 at a time; never edit rules / bots / sim while a round runs; long output to a file.
+3. P3 THE PAGE: `proto/twohands/fight4.html` against the house bot, built from the mock (`proto/twohands/mock_fight4.html`
+   is its layout) with TODAY'S PICTURES - core3.html already has what is needed: `koRuns()`, `show()` (double-wide
+   knockdown pictures), `slideM()` (red pictures slid by the range), `runFor()`, `playScene()`, the one scaled stage.
+   A decision screen is a picture of the moment with the choices as cards (his S544 rule), nothing near the fighters,
+   plain facts on cards, tooltips for the rest, one screen at 1920x945 and 1360x633 with no scrolling, a version line
+   in `version.js` (v0.587.n) and a jump button on the ops board. Test like a player (Playwright, msedge, real clicks).
+   HIS PLAY IS THE GATE. Then P4: two fresh critics at 8 depth / 8 play (one code-checked), each drawing their 10/10.
+4. NOT NOW: the run between fights (GENRE1 part B) - only on top of a fight he likes. core3 work items (RESTIRON1,
+   CORE3BARS, IRONFIN1, CHECKHOOK1, CORE3PAGE2, ONEBEAT1, TWOBEAT1) are superseded; leave them parked.
+
+## State at the end of S586 (2026-12-01)
+- Board: Q-S294-362 answered yes (chat). Q-S294-360 he answered "Yes, keep going" on the board at 23:57 on 30 Nov,
+  BEFORE he played against Dola - the new fight supersedes it. Q-S294-358 (mirror the ring picture): he answered "Leave it" - the ring stays as it is (red left, blue right).
+- Power cut 01:50 on 1 Dec: nothing lost. After any boot: the page server 8797 and the ops board come back by
+  themselves; restart by hand, each in a terminal tab: `node proto/twohands/site/core3_match.mjs` (8803) and, for a live
+  match, `python proto/twohands/tools/dola_live_relay.py --bouts 20`. Dola's app autostarts WITHOUT its debug port:
+  stop every Cici process by PID, then `python ops/Tools/cici/cici.py launch` (run it in the background; he said yes
+  to its window in S586). git fsck prints 31 "could not read" lines for pruned commits in an old commit-graph: harmless,
+  main reads whole; do not run gc / repack to "fix" it.
+- Live match against Dola WORKS (core3.html?vs=dola, 17-24 s a beat); he stopped after a few beats. The seat tools
+  (`site/core3_match.mjs`, `tools/core3_cli.mjs`, `tools/dola_live_relay.py`) are the pattern for a fight4 seat later.
+- Seats: GENRE1 queued for John (SQ354) and Dola (SQ355); OUTBOX1 (John), COREIDEAS1 (Kalli, Dola) never answered -
+  their accounts are his: say it, do not chase. COREIDEAS1 and OUTBOX1 are about core2 / core3: read, do not build from.
+- Knockdown pictures: `docs/KDPIC2_RESULT.md` (falls and get-ups at every range, run names, the page's play order).
+
+# S586 first handover page (2026-11-30; SUPERSEDED by the page above where they disagree)
+
+## METHOD (S586, owner + our own research): THE FIGHT IS AN OPEN EXCHANGE - ONE MAN LEADS AND SHOWS HIS ATTACK, THE OTHER ANSWERS WHAT HE SEES, EVERY OPTION SHOWS ITS NUMBERS (hit %, crit %, crit damage). Owner after playing core3 against Dola: "it still feels like a guess", "i want to see critical damage ,crit chance, etc", then "the issue is not its a guess the issue is there nothing to react to other step back to save helath or stamina". Plan ops/research/FIGHT_SCOPE_S586.md (reactions, the lead, built crit chance, bars, phases P0-P5), mock docs/mockups/s586/fight4_mock.png. NO NEW RULE OR FIX LAYER IN core3 / core2 (hidden simultaneous picks) - they stay playable as they are; nothing of fight4 is built before his yes on the board question.
+
+## AFTER THE HANDOVER (S586, 2026-12-01) - READ THIS FIRST
+- Power cut 01:50: nothing lost. Restart after a boot: the match server (`node proto/twohands/site/core3_match.mjs`, tab), Dola's app (it autostarts WITHOUT the debug port: stop every Cici process by PID, then `python ops/Tools/cici/cici.py launch` in the background), the relay.
+- He played core3 against Dola (the relay works: 17-24 s a beat) and stopped after a few beats. His verdict is the METHOD line above. THE S587 LIST BELOW (RESTIRON1, CORE3BARS, CHECKHOOK1, CORE3PAGE2) IS SUPERSEDED by FIGHT_SCOPE_S586.md.
+- S587 FIRST: his answer to the board question ("New fight: he shows his attack, you answer it, odds and crits on every option. Build it?"). On yes: P1 the full design (docs/superpowers/specs/2026-12-01-fight4-open-exchange-design.md, GENRE1 answers folded in, builder check), P2 the greybox + bots + the bars, P3 a clickable page with today's pictures. On changes: his words into the scope page first.
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S586_DIGEST.md` and
 `ops/research/GENRE1_CLAUDE_S586.md` (the study's first pass and the resting-card table).

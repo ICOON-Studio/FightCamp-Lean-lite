@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><title>MOCK - the open exchange (S586)</title>
+<style>
+:root{--bg:#0f1218;--pan:#1a2030;--line:#2d3a57;--txt:#e9edf5;--dim:#8d99b3;--gold:#ffc83a;--red:#ff5d5d;--blue:#5aa0ff;--grn:#3ccf7a;--org:#ff9a3c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.25 "Segoe UI",sans-serif;width:1920px;height:945px;overflow:hidden;position:relative}
+.mock{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--dim);letter-spacing:2px}
+.plate{position:absolute;top:26px;width:560px}.plate.me{left:36px}.plate.him{right:36px;text-align:right}
+.plate h2{margin:0;font-size:30px}.me h2{color:var(--blue)}.him h2{color:var(--red)}.sub{color:var(--dim);font-size:14px;margin-bottom:6px}
+.bar{display:flex;align-items:center;gap:10px;margin:5px 0;font-size:14px}.him .bar{flex-direction:row-reverse}.bar i{width:70px;font-style:normal;color:var(--dim)}
+.bar b{flex:1;height:14px;border-radius:7px;background:#232b3f;position:relative;overflow:hidden}.bar b u{position:absolute;left:0;top:0;bottom:0;border-radius:7px}.him .bar b u{left:auto;right:0}
+.bar s{text-decoration:none;width:64px;font-weight:700}
+.tag{display:inline-block;padding:2px 9px;border-radius:9px;font-size:13px;font-weight:800;margin:4px 4px 0 0}
+#ring{position:absolute;top:22px;left:650px;width:620px;height:300px;border-radius:16px;background:radial-gradient(ellipse at 50% 70%,#33405e 0%,#151b28 75%);border:2px solid var(--line);overflow:hidden}
+#ring img{position:absolute;left:105px;top:-62px;width:410px}#ring .rg{position:absolute;left:14px;bottom:10px;color:var(--gold);font-weight:800;font-size:18px}#ring .rg small{display:block;color:var(--dim);font-size:12px;font-weight:600}
+#lead{position:absolute;top:10px;right:14px;background:var(--red);color:#1a0d0d;font-weight:900;padding:4px 12px;border-radius:10px;font-size:15px}
+#coming{position:absolute;top:336px;left:36px;right:36px;height:158px;background:var(--pan);border:2px solid #6a3346;border-radius:14px;padding:12px 18px;display:flex;gap:18px;align-items:center}
+#coming .ttl{width:230px;font-size:24px;font-weight:900;color:var(--red);line-height:1.1}#coming .ttl small{display:block;font-size:14px;color:var(--dim);font-weight:600;margin-top:6px}
+.pc{width:262px;height:130px;border-radius:12px;background:#232b3f;border-top:6px solid var(--red);padding:8px 12px;position:relative}
+.pc h3{margin:0 0 4px;font-size:20px}.pc .n{display:flex;gap:10px;font-size:13px;color:var(--dim);white-space:nowrap}.pc .n b{display:block;font-size:24px;color:var(--txt)}.pc .n .c b{color:var(--gold)}
+.pc.back{display:flex;align-items:center;justify-content:center;font-size:44px;color:#55607a;border-top-color:#55607a;background:repeating-linear-gradient(135deg,#1e2536,#1e2536 12px,#232b3f 12px,#232b3f 24px)}
+.why{font-size:12.5px;color:var(--dim);margin-top:5px}.why em{color:var(--gold);font-style:normal;font-weight:700}
+#habits{flex:1;font-size:14px;color:var(--dim)}#habits b{color:var(--txt)}
+#ans{position:absolute;top:508px;left:36px;right:36px}
+#ans .q{font-size:22px;font-weight:900;color:var(--gold);margin-bottom:8px}
+.row{display:flex;gap:14px}.ac{flex:1;height:214px;border-radius:14px;background:var(--pan);border:2px solid var(--line);padding:10px 14px;position:relative}
+.ac.pick{border-color:var(--gold);box-shadow:0 0 0 3px #ffc83a44}.ac h3{margin:0;font-size:23px}.ac .k{font-size:12px;font-weight:800;letter-spacing:1px}
+.ac .big{font-size:44px;font-weight:900;margin:2px 0 0;line-height:1}.ac .big small{font-size:15px;color:var(--dim);font-weight:600;margin-left:6px}
+.ac ul{margin:6px 0 0;padding:0;list-style:none;font-size:14px}.ac li{margin:2px 0}.ac li b{color:var(--grn)}.ac li i{color:var(--red);font-style:normal;font-weight:700}
+.cost{position:absolute;right:12px;top:10px;background:var(--gold);color:#1a1a1a;font-weight:900;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+#last{position:absolute;top:760px;left:36px;right:36px;height:150px;background:#141925;border:2px solid var(--line);border-radius:14px;padding:10px 18px}
+#last .t{font-size:13px;color:var(--dim);font-weight:800;letter-spacing:1px;margin-bottom:6px}.ev{display:flex;gap:12px}
+.e{flex:1;border-radius:10px;background:var(--pan);padding:8px 12px;font-size:14px}.e b{font-size:18px;display:block}.e .roll{color:var(--dim);font-size:13px}.e.crit{border:2px solid var(--gold)}.e.crit b{color:var(--gold)}
+</style></head><body>
+<div class="mock">MOCK SCREEN - NOT PLAYABLE - the moment you ANSWER his attack (numbers are examples)</div>
+<div class="plate me"><h2>Silk <span style="font-size:15px;color:var(--dim)">you</span></h2><div class="sub">Out-fighter - Speed 8 Timing 7 Power 5 Defence 6 Chin 5</div>
+ <div class="bar"><i>Head</i><b><u style="width:52%;background:var(--red)"></u></b><s>42 / 80</s></div>
+ <div class="bar"><i>Body</i><b><u style="width:80%;background:var(--org)"></u></b><s>40 / 50</s></div>
+ <div class="bar"><i>Stamina</i><b><u style="width:57%;background:var(--gold)"></u></b><s>16 / 28</s></div>
+ <div class="bar"><i>Guard</i><b><u style="width:50%;background:var(--grn)"></u></b><s>3 / 6</s></div>
+ <span class="tag" style="background:#3a2430;color:var(--red)">HEAD HURT: his crit +10%</span></div>
+<div id="ring"><img src="img/anim/red_jab_landed_r2_3.webp" alt=""><div id="lead">IRON HAS THE LEAD</div><div class="rg">Mid<small>2 tiles apart</small></div></div>
+<div class="plate him"><h2>Iron</h2><div class="sub">Pressure fighter - Power 8 Chin 7 Speed 5 Timing 5 Defence 6</div>
+ <div class="bar"><i>Head</i><b><u style="width:86%;background:var(--red)"></u></b><s>72 / 84</s></div>
+ <div class="bar"><i>Body</i><b><u style="width:63%;background:var(--org)"></u></b><s>34 / 54</s></div>
+ <div class="bar"><i>Stamina</i><b><u style="width:36%;background:var(--gold)"></u></b><s>8 / 22</s></div>
+ <div class="bar"><i>Guard</i><b><u style="width:83%;background:var(--grn)"></u></b><s>5 / 6</s></div>
+ <span class="tag" style="background:#3a3320;color:var(--gold)">TIRED SOON: 8 stamina left</span></div>
+<div id="coming"><div class="ttl">IRON THROWS<small>You see his first punch and how many follow.</small></div>
+ <div class="pc"><h3>Jab</h3><div class="n"><span>HIT<b>78%</b></span><span>DAMAGE<b>3</b></span><span class="c">CRIT<b>15%</b></span><span class="c">CRIT DMG<b>x1.5</b></span></div><div class="why">crit: 5 jab <em>+10 your head is hurt</em></div></div>
+ <div class="pc back">?</div><div class="pc back">?</div>
+ <div id="habits"><b>What you know about him</b><br>After a jab he throws: <b>Cross 55%</b> - Overhand 30% - Body Hook 15%<br>He has stamina for <b>2 more</b> punches, then he is tired (his hit % falls 15).<br>Your answers so far: Block 60% - Slip 25% - Step back 15% <span style="color:var(--dim)">(he sees this too)</span></div></div>
+<div id="ans"><div class="q">YOUR ANSWER - pick one. Every number is against this combination, from where you stand.</div><div class="row">
+ <div class="ac"><div class="k" style="color:var(--grn)">SAFE</div><h3>Block high</h3><div class="cost">1</div><div class="big" style="color:var(--grn)">88%<small>each head punch stopped</small></div><ul><li><b>+</b> each blocked punch costs him 1 more stamina</li><li><i>-</i> your guard: 3 left, each block takes 1</li><li><i>-</i> a body punch goes through (he throws one 15%)</li><li>He keeps the lead.</li></ul></div>
+ <div class="ac pick"><div class="k" style="color:var(--gold)">RISKY - TAKES THE LEAD</div><h3>Slip</h3><div class="cost">1</div><div class="big" style="color:var(--gold)">62%<small>each straight punch misses</small></div><ul><li><b>+</b> he misses: you COUNTER at once, crit <b>42%</b>, and you lead</li><li><i>-</i> a hook or overhand lands +2 (he throws one 45%)</li><li><i>-</i> slipped wrong: his crit +10%</li></ul></div>
+ <div class="ac"><div class="k" style="color:var(--blue)">RESET</div><h3>Step back</h3><div class="cost">1</div><div class="big" style="color:var(--blue)">70%<small>out of reach, to Long</small></div><ul><li><b>+</b> at Long only your straight punches reach</li><li><b>+</b> he must spend 3 stamina to walk in again</li><li><i>-</i> 2 tiles from the ropes: there he gets crit +10%</li><li>He keeps the lead.</li></ul></div>
+ <div class="ac"><div class="k" style="color:var(--red)">BET YOUR CHIN</div><h3>Trade: Cross</h3><div class="cost">1</div><div class="big" style="color:var(--red)">64%<small>your cross lands, crit 17%</small></div><ul><li><b>+</b> faster than his 2nd punch: land it and his combination stops</li><li><i>-</i> his jab comes at 78% and his crit is +15% on a man punching</li><li><i>-</i> head 42: a crit on you now is a KNOCKDOWN</li></ul></div>
+ <div class="ac"><div class="k" style="color:var(--dim)">BUY TIME</div><h3>Clinch</h3><div class="cost">3</div><div class="big">80%<small>ties him up after the jab</small></div><ul><li><b>+</b> the combination ends, the referee breaks to Mid</li><li><b>+</b> both get 2 stamina back</li><li><i>-</i> costs 3 stamina, his jab still comes</li><li>The lead goes to the faster man.</li></ul></div>
+</div></div>
+<div id="last"><div class="t">LAST EXCHANGE - YOU LED: JAB, CROSS, LEFT HOOK - HE BLOCKED HIGH</div><div class="ev">
+ <div class="e"><b>Jab - HIT 3</b><span class="roll">rolled 31 under 82%</span></div>
+ <div class="e crit"><b>Cross - CRIT 9</b><span class="roll">rolled 12 under crit 22% (10 + 10 behind the jab + 2 Timing) - 5 x1.75</span></div>
+ <div class="e"><b>Left Hook - BLOCKED</b><span class="roll">his block 85%: rolled 40 - his guard 5, your hook cost you 2</span></div>
+ <div class="e"><b>He took the lead</b><span class="roll">a blocked last punch hands it over</span></div></div></div>
+</body></html>
