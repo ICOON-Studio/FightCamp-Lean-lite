@@ -9702,7 +9702,7 @@
       "answer": "Leave it",
       "note": null,
       "answered_at": "2026-11-30T23:58:00Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": false
     },
     {
@@ -9779,6 +9779,24 @@
       "note": "Answered in chat S586: \"yes build but first prepare handoff to continue on the new session\". Plan: research/FIGHT_SCOPE_S586.md; the build starts in S587.",
       "answered_at": "2026-12-01T00:55:00Z",
       "seen_by_claude": true
+    },
+    {
+      "id": "Q-S294-363",
+      "asked": "2026-12-01T01:44:57.733537+00:00",
+      "session": "S294",
+      "text": "New fight is playable (board button THE NEW FIGHT). How does it play?",
+      "options": [
+        "Good, keep going",
+        "Better, needs changes",
+        "Still not it"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-363_0_fight4_answer.png"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }

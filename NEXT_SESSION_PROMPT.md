@@ -1,3 +1,52 @@
+# S588 handover (written 2026-12-01, S587 - Fable 5.2)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/S587_DIGEST.md` and the
+design `docs/superpowers/specs/2026-12-01-fight4-open-exchange-design.md` (its last section is the measured table).
+Servers after a boot: the page server 8797 comes back by itself (else `python proto/cardgame/serve.py 8797 twohands` in
+a terminal tab). fight4 needs no match server (house bot in the page).
+
+## METHOD (S586, unchanged): THE FIGHT IS AN OPEN EXCHANGE - one man leads and shows his attack, the other answers what he sees, every option shows its numbers (hit %, crit %, crit damage). NO NEW RULE OR FIX LAYER IN core3 / core2.
+## METHOD (S587, measured): A NUMBER LEVER MOVED A STYLE ONLY WHEN IT CHANGED WHAT A STAMINA POINT BUYS (Cardio's tank, the judges counting punches). A smarter bot and single attributes did not. Every fight4 change: a TUNE switch, a one-rep trial, then `sh ops/research/s587_fight4/round.sh <name> "<tune>"` = 4 seeds on BOTH bots with the fixed lines (one seed reads +-9).
+
+## S588: DO THESE FIRST
+1. HIS PLAY of `fight4.html` v0.587.2 (http://127.0.0.1:8797/fight4.html, board button "THE NEW FIGHT (fight4)"; the
+   question is on the board). His words steer it: is there something to react to, are the numbers the right ones, 1-10
+   on balance, fun, clarity + bugs. Ctrl+F5 first.
+2. THE THINKING PREMIUM (OUT: the two-step bot beats the one-step bot 55%, bar 70-85). The level-2 bot only models the
+   other man one level deeper. Build a bot that plays the NEXT exchange too (after `settle`, one more exchange with a
+   cheap policy on both sides: stamina, range, the worn guard, the hurt head) and read `think=1` again. Still under
+   70: a rule must make planning pay - candidates: the guard does not come back inside a round, a breath is worth
+   more, a body punch's stamina damage. Each as a switch.
+3. STEP BACK (3% of answers) and CLINCH (5%): give each its own payoff as a switch (step back: a stamina point back or
+   a free step when he falls short; clinch: he gets none of the stamina), measure, keep what lifts them above 8%
+   without breaking the styles.
+4. THE PAGE: the trade has no picture of its own (two runs in a row); `window.f4.G()` gives the live bout to a test.
+   Every page edit: extract the module and `node --check` it; `python proto/twohands/tools/fight4_page_play.py <out>
+   1920 945 400 <seed>` and `... 1360 633 300 <seed>`; `fight4_page_film.py <out>` and READ the shots.
+5. After his play: P4, two fresh critics at 8 depth / 8 play (one code-checked), CRITIC_PACK first, each draws a 10/10.
+6. NOT NOW: the run between fights; core3 / core2 work (superseded).
+
+## State at the end of S587
+- AFTER THE HANDOVER (same session): he played it and wrote "i slected 2 punches then step back and it removed allmy
+  entries i had so far", then asked "have you played it ?". I had NOT - only a random-click script had. v0.587.2: a step
+  never takes punches out (one that no longer reaches is marked red, Throw says which; `tools/fight4_page_step.py`).
+  Then I played eight exchanges myself in the browser pane (Silk v Iron, real decisions) and fixed what that showed:
+  the strip now tells the whole exchange (his answer, steps, cover-up, counter, press), "your slip" when it is yours,
+  the hover box opens beside a card (it covered the slots), a harder hit says "he moved into it", the Step back card
+  says when a heavy punch falling short gives the lead. PLAY A ROUND YOURSELF BEFORE SAYING A PAGE IS PLAYABLE.
+- Seen in my own play, NOT changed (design, his feel first): from Long, one fully blocked combination puts the pressure
+  fighter at Close in a single turn (he walks through to Mid, takes the lead, steps in); leading with three punches
+  every exchange took my stamina from 31 to 15 in five exchanges.
+- Bars IN on 4 seeds and both bots: styles 52 / 44 / 55 and 56 / 45 / 49, pairings 44-58, fixed lines 0-8%, early
+  endings 28-33%, crits 4.7 a man, knockdowns 0.6, one roll best v worst 15 points.
+- The rules as tuned differ from the mock: 3 rounds of 10 exchanges on 9 tiles; the judges count clean punches;
+  head 110 + 2 Chin; stamina 10 + 3 Cardio; the knockdown needs a medium or heavy crit and a failed chin roll; no
+  heavy counter; the clinch at Close smothers the first punch; the out-fighter has a Check Hook.
+- Tried and left OFF (do not repeat): `counterMinW:2`, `slipSpd:3`, `bot.pos:1`, Iron Power 7, Ghost Chin 5.
+- Seats: GENRE1 (John SQ354, Dola SQ355), OUTBOX1, COREIDEAS1 never answered - their accounts are his.
+- S587 began on the old handover because S586 was still writing in the same checkout: check `git log` against the
+  handover page before the first item.
+
 # S587 handover (written 2026-12-01, S586 - Fable 5.2)
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this page, then `ops/research/FIGHT_SCOPE_S586.md` (the

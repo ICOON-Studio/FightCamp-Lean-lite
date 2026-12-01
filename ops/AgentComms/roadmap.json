@@ -3,16 +3,16 @@
  "updated": "2026-12-01",
  "author": "claude S294",
  "now": {
-  "id": "S585",
+  "id": "S587",
   "owner": "claude",
   "updated": "2026-12-01",
-  "summary": "S586 (late): he played core3 live against Dola (the relay works, 17-24 s a beat) and asked for a properly designed fight with something to react to and crit chance / crit damage. Our research said the same of every blind form. The plan FIGHT_SCOPE_S586.md (open exchange with odds) and a mock screen went to him; HE SAID YES. Nothing of it is built yet. EARLIER: S586: KDPIC2 collected - the knockdown and the get-up at every range on core3.html v0.586.1 (full size, the men stay where they stand). The owner asked whether the tabletop / deckbuilding / simulation / strategy genres need studying: yes, targeted - GENRE1 queued for John and Dola, Claude's first pass written; first finding: at 1 beat the fight is slip then cross. The resting card (TUNE.rest, OFF) trialled: cuts the slipping, sinks the pressure fighter. DOLALIVE1 built and tested with a stand-in (v0.586.2); the real bout waits for Dola's app. EARLIER: LATE S585 (he played core3 and steered it, v0.585.2-.7): what momentum does, the plan cost on the bar and beats, reach + speed on the punch ca",
+  "summary": "S587: fight4 BUILT - the design page (docs/superpowers/specs/2026-12-01-fight4-open-exchange-design.md), the greybox (proto/twohands/core/fight4_rules / bots / sim / check, 55 facts) and a page he can play (fight4.html v0.587.1, board button). 4 seeds on both bots: styles 52 / 44 / 55 and 56 / 45 / 49, pairings 44-58, every fixed line 0-8%, bouts ending early 28-33%, crits 4.7 a man, knockdowns 0.6. OUT: the two-step bot beats the one-step bot only 55% (bar 70-85); step back 3% and clinch 5% of answers. The page: 42 whole bouts of real clicks in Edge at 1920x945 and 1360x633, 0 errors, no scrolling. EARLIER: S586 (late): he played core3 live against Dola (the relay works, 17-24 s a beat) and asked for a properly designed fight with something to react to and crit chance / crit damage. Our research said the same of every blind form. The plan FIGHT_SCOPE_S586.md (open exchange with odds) and a mock screen went to him; HE SAID YES. Nothing of it is built yet. EARLIER: S586: KDPIC2 collected - the knockdown and the get-up at every range on core3.html v0.586.1 (full size, the men stay where they stand). The owner asked whether the tabletop / deckbuilding / simulation / strategy genres need studying: yes, targeted - GENRE1 queued for John and Dola, Claude's first pass written; first finding: at 1 beat the fight is slip then cross. The resting card (TUNE.rest, OFF) trialled: cuts the slipping, sinks the pressure fighter. DOLALIVE1 built and tested with a stand-in (v0.586.2); the real bout waits for Dola's app. EARLIER: LATE S585 (he played core3 and steered it, v0.585.2-.7): what momentum does, the plan cost on the bar and beats, reach + speed on the punch ca",
   "last_working_commit": "b92ef7c4b",
-  "verified_playable": "core3.html v0.585.7: one step, Beats 1 / 2 / 4, played in Edge at 1920x945 and 1360x633 (no scroll, the board fits in every phase, 0 page errors over 20 + 8 + 6 + 10 random exchanges); a hurt fighter knocked down, got up, the round went on; core3_check.mjs 39 fixed exchanges ok; deck3.html fits both sizes. core2.html untouched (4 exchanges, 0 errors). core3.html v0.585.1: played in Edge at 1920x945 and 1360x633 (no scroll, nothing clipped, 0 errors over 160 random exchanges and 13 bouts with core2_page_random.py; a knockdown played with its KO and get-up pictures). core3_check.mjs: 36 fixed exchanges ok. core2.html v0.584.3 unchanged (12 random exchanges, 0 errors). NOT played by the owner yet.",
-  "incomplete_blocked": "He has not played v0.585.6-.7. 'Play it live on Chrome with Dola' is NOT built: core3 has no match server and Dola's app is closed (no debug port 9333). On 1 beat: draws 10-14%, the counters-only line 14-19%, 72 presses of Fight! a bout. 2 beats needs the out-fighter rebalanced. His OK on the cut list (Q-S294-360) and his play of core3.html. KDPIC2 (the knockdown pictures worker) was still rendering at the wrap-up. core3 has no vs-Claude (no match server). Two bars out (early endings on the stronger bot, empty beats). John and Kalli wrote nothing in 5.5 / 6.5 hours; Dola's app was closed.",
-  "next_action": "FIRST (S587): BUILD THE NEW FIGHT, fight4 - he approved the plan (Q-S294-362: 'yes build but first prepare handoff to continue on the new session'). P1 the design docs/superpowers/specs/2026-12-01-fight4-open-exchange-design.md from ops/research/FIGHT_SCOPE_S586.md (the lead, the combination, what the defender sees, five answers each with its own payoff, one reaction window, dice in view, crit chance built from named parts, crit damage, the knockdown as a crit on a hurt head, attributes as numbers, three styles, the screen); P2 the greybox proto/twohands/core/fight4_rules.mjs + bots + sim + check against the bars of the scope page (one-rep trial, then 4 seeds on both bots, fixed lines beside it); P3 proto/twohands/fight4.html from the mock (proto/twohands/mock_fight4.html, docs/mockups/s586/fight4_mock.png) with today's pictures - his play is the gate; then two critics at 8. METHOD (S586, owner + our own research): THE FIGHT IS AN OPEN EXCHANGE - ONE MAN LEADS AND SHOWS HIS ATTACK, THE OTHER ANSWERS WHAT HE SEES, EVERY OPTION SHOWS ITS NUMBERS (hit %, crit %, crit damage); his words: 'the issue is not its a guess the issue is there nothing to react to other step back to save helath or stamina', 'i want to see critical damage ,crit chance, etc'. NO NEW RULE OR FIX LAYER IN core3 / core2. Also: collect GENRE1 (John SQ354, Dola SQ355) without waiting for it. After a boot: restart the core3 match server; Dola's app = stop Cici by PID, then cici.py launch.",
-  "next_acceptance": "The owner has answered Q-S294-360 and played core3.html. KDPIC2 collected (strips read, the page plays its runs). Then every bar of CORE_SCOPE_S584 P1 in on both bots with the fixed lines under 10%, and two fresh critics at 8 / 8.",
-  "awaiting_operator": "His play of core3.html v0.585.7 (Ctrl+F5): still a guess? 1 beat or 2? Dola's app open with its debug port for the live match. Q-S294-360: the cut list as a fight - keep going this way (try 127.0.0.1:8797/core3.html)? Q-S294-358: mirror the ring picture. His play of core3.html against core2.html. Suspend the old Render site.",
+  "verified_playable": "fight4.html v0.587.1: played in Edge with real clicks, 17 + 14 whole bouts at 1920x945 and 11 at 1360x633, 0 page errors, no scrolling (lowest element 912 of 945); every screen seen (lead, answer, he missed, you are hurt, he is open, bout over); ring pictures read at real speed; fight4_check.mjs 55 ok. core3.html v0.586.2 unchanged.",
+  "incomplete_blocked": "He has not played fight4.html. Two bars OUT: thinking premium 55% (bar 70-85), step back and clinch rarely chosen. The trade has no picture of its own. Critics wait for his play. GENRE1 / OUTBOX1 / COREIDEAS1 unanswered by the seats.",
+  "next_action": "FIRST (S588): (1) HIS PLAY of fight4.html v0.587.1 (board button THE NEW FIGHT; Q on the board) - his words steer it. (2) THE TWO BARS OUT: the two-step bot beats the one-step bot 55% (bar 70-85) - build a bot that plays the NEXT exchange too (stamina, range, the worn guard), read the bar again; if still under 70 a rule must make planning pay. Step back 3% and clinch 5% of answers: raise their own payoff as switches, one-rep trial then `sh ops/research/s587_fight4/round.sh <name> <tune>`. (3) the trade picture (both men punching). (4) only after his play: two fresh critics at 8 / 8, each drawing their 10/10. METHOD (S586, unchanged): THE FIGHT IS AN OPEN EXCHANGE - one man leads and shows his attack, the other answers what he sees, every option shows its numbers. NO NEW RULE OR FIX LAYER IN core3 / core2. METHOD (S587, measured): A NUMBER LEVER MOVED A STYLE ONLY WHEN IT CHANGED WHAT A STAMINA POINT BUYS (Cardio, the judges counting punches); bot skill and single attributes did not. Measure a fight4 change with round.sh on 4 seeds and BOTH bots, never on one seed (one seed reads +-9).",
+  "next_acceptance": "He has played fight4.html and said how it feels; the thinking premium read with a bot that looks one exchange further; every answer above 8% of picks or changed.",
+  "awaiting_operator": "Your play of the new fight: 127.0.0.1:8797/fight4.html (board button THE NEW FIGHT). Is there something to react to now? Are the numbers on the cards the right ones?",
   "what": "LATE S585 (he played core3 and steered it, v0.585.2-.7): what momentum does, the plan cost on the bar and beats, reach + speed on the punch cards, the row of what his man can throw + what he did last time, ONE step (no confirmation), the KNOCKDOWN only on a hurt man with the round going on (three end the bout), deck3.html (every card) and BEATS: 1 at a time by default (2 and 4 selectable). Measured, one step, 4 seeds a bot: 1 beat 50/50/51 and 49/48/53, a strong thinker beats a weak one 97% (4 beats 87%); 2 beats 65/35/50 NOT balanced. Note: ops/research/LUCK_SKILL_S585.md. S585: the owner approved the plan ('Yes, do the cut list'). The cut list is checked against the code (25 live rules: 14 kept, 7 cut, 3 folded, 1 changed) and built as a fight beside core2: core3 (proto/twohands/core/core3_rules.mjs, page core3.html v0.585.1) - five lines decide everything and stay in view, seven basics for everyone + style cards, no deck, momentum, hurt marks, the knockdown. 8 seeds a bot: Silk / Iron / Ghost 53 / 47 / 50 on the stronger bot and 53 / 46 / 51 on the default one, every pairing 47-59 (core2: 38 / 61 / 52, Silk v Iron 24), punches blocked 23-24% (core2 43%), a random line 0-1%. Still OUT of the plan's bars: bouts ending early on the stronger bot (45%, bar 40; 34% default) and beats with nothing happening (10-11%, bar under 10); draws 11-13%. The cuts ALONE made core2 worse (Silk 23%). A fixed line (hold the guard, throw one punch) won 41-63% until the bot got a memory of his last line (now 2%). His OK on the cut list: Q-S294-360."
  },
  "next": "S586: see NEXT_SESSION_PROMPT.md - his answer to Q-S294-360 and his play of core3.html; collect KDPIC2; then the two bars still out, the pressure fighter's finishers, the check hook, one result line a beat, two critics at 8.",
@@ -2594,6 +2594,11 @@
    "date": "2026-11-30",
    "what": "S586: knockdown pictures collected and playing on core3.html v0.586.1 (half-size and sideways-hop defects fixed); the owner's genre question answered with a targeted study (TASK_GENRE1: duel games + run structure, John and Dola) and a first pass; the resting card trialled in six variants (stays OFF: sinks the pressure fighter); a seat in the other corner of core3 (match server 8803, cli, relay to Dola's chat, v0.586.2), tested with a stand-in. LATE: a power cut (nothing lost); the live match against Dola's real chat works; the owner's verdict ('nothing to react to', 'i want to see critical damage ,crit chance') became FIGHT_SCOPE_S586.md - an open exchange with odds - which he approved (Q-S294-362).",
    "commit": "cc9dccee8"
+  },
+  {
+   "id": "S587",
+   "date": "2026-12-01",
+   "what": "S587: fight4 BUILT - the design page (docs/superpowers/specs/2026-12-01-fight4-open-exchange-design.md), the greybox (proto/twohands/core/fight4_rules / bots / sim / check, 55 facts) and a page he can play (fight4.html v0.587.1, board button). 4 seeds on both bots: styles 52 / 44 / 55 and 56 / 45 / 49, pairings 44-58, every fixed line 0-8%, bouts ending early 28-33%, crits 4.7 a man, knockdowns 0.6. OUT: the two-step bot beats the one-step bot only 55% (bar 70-85); step back 3% and clinch 5% of answers. The page: 42 whole bouts of real clicks in Edge at 1920x945 and 1360x633, 0 errors, no scrolling."
   }
  ],
  "blocked_on_operator": [],
@@ -5512,7 +5517,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-01 02:58 S586",
+  "updated": "2026-12-01",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5724,10 +5729,34 @@
   ],
   "next": [
    {
-    "id": "FIGHT4",
-    "who": "claude",
-    "title": "BUILD THE NEW FIGHT (you said yes): the full design, a greybox measured against the bars (the better plan wins, crits 3-6 a bout), then a page you can play - he shows his attack, you answer it, odds and crits on every option",
+    "id": "FIGHT4PLAY",
+    "who": "operator",
+    "title": "Your play: the new fight, fight4.html v0.587.1 (board button THE NEW FIGHT) - he shows his attack, you answer it, odds and crits on every card. Is there something to react to now?",
     "after": ""
+   },
+   {
+    "id": "FIGHT4THINK",
+    "who": "claude",
+    "title": "New fight: a deeper plan must win more often (the two-step bot beats the one-step bot 55%, bar 70-85) - a bot that looks one exchange further, then a rule if needed",
+    "after": ""
+   },
+   {
+    "id": "FIGHT4ANS",
+    "who": "claude",
+    "title": "New fight: Step back (3% of answers) and Clinch (5%) need a payoff of their own",
+    "after": ""
+   },
+   {
+    "id": "FIGHT4PIC",
+    "who": "claude",
+    "title": "New fight: a picture for the trade (both men punching at once); today it plays as two punches in a row",
+    "after": "his play"
+   },
+   {
+    "id": "FIGHT4CRIT",
+    "who": "claude",
+    "title": "New fight: two fresh critics at 8 depth / 8 play, each drawing their 10/10",
+    "after": "his play"
    },
    {
     "id": "COREPLAY6",
@@ -6371,6 +6400,24 @@
   },
   "done_recently": [
    {
+    "id": "S587C",
+    "who": "claude",
+    "title": "S587: the new fight is PLAYABLE - fight4.html v0.587.1, 42 whole bouts of real clicks in Edge, no errors, one screen",
+    "after": ""
+   },
+   {
+    "id": "S587B",
+    "who": "claude",
+    "title": "S587: the new fight measured on 4 seeds and both bots - styles 44-56%, every never-thinking line under 10%, crits 4.7 a man, knockdowns 0.6",
+    "after": ""
+   },
+   {
+    "id": "S587A",
+    "who": "claude",
+    "title": "S587: the new fight designed in full - the lead, five answers each with its own payoff, one reaction window, crit chance from named parts",
+    "after": ""
+   },
+   {
     "id": "S586F",
     "who": "operator",
     "title": "Your yes to the new fight: an open exchange - one man leads and shows his attack, the other answers, hit %, crit % and crit damage on every option",
@@ -6422,78 +6469,6 @@
     "id": "S585B",
     "who": "claude",
     "title": "S585: core3 built - five lines, seven basics, momentum, the knockdown; 53 / 47 / 50 and 53 / 46 / 51, 8 seeds a bot",
-    "after": ""
-   },
-   {
-    "id": "S585C",
-    "who": "claude",
-    "title": "S585: a never-thinking line won half its bouts - the bot now remembers his last line (2%)",
-    "after": ""
-   },
-   {
-    "id": "S585D",
-    "who": "claude",
-    "title": "S585: core3.html v0.585.1 playable - the table in view, momentum dots, hurt marks, knockdown pictures",
-    "after": ""
-   },
-   {
-    "id": "S584A",
-    "who": "claude",
-    "title": "S584: no shape tiles - you build beats by combining cards; a Fight that is off says why",
-    "after": ""
-   },
-   {
-    "id": "S584B",
-    "who": "claude",
-    "title": "S584: every ring picture at the distance of its own beat; Roll, Slip, Circle Out pictures (worker)",
-    "after": ""
-   },
-   {
-    "id": "S584C",
-    "who": "claude",
-    "title": "S584: read-out per pairing - the out-fighter is the weak style on the stronger bot (38%); two rules fix it (8 seeds), kept OFF",
-    "after": ""
-   },
-   {
-    "id": "S584D",
-    "who": "claude",
-    "title": "S584: three tabletop rulebooks rated against ours (8 / 7.5 / 6.5 against 5.5) and the plan to simplify",
-    "after": ""
-   },
-   {
-    "id": "S583A",
-    "who": "claude",
-    "title": "S583: the fight no longer hangs against Claude (house bot corner) and fits one screen with no scrolling",
-    "after": ""
-   },
-   {
-    "id": "S583B",
-    "who": "claude",
-    "title": "S583: beats read FIRST left / THEN right; the order decides punch and guard (measured on two bots)",
-    "after": ""
-   },
-   {
-    "id": "S583C",
-    "who": "claude",
-    "title": "S583: two card-game rulebooks read - eight rule ideas, to Kalli and Dola",
-    "after": ""
-   },
-   {
-    "id": "S583D",
-    "who": "claude",
-    "title": "S583: the 05:00 review no longer repeats itself (a scheduled run may stop)",
-    "after": ""
-   },
-   {
-    "id": "S580A",
-    "who": "claude",
-    "title": "S580: balance 44-54 on the fixed bots (sweep), hidden step, Condition, Push / Spin out",
-    "after": ""
-   },
-   {
-    "id": "S580B",
-    "who": "claude",
-    "title": "S580: AI agents play the grid - league, memory, match server; Fable 1st, Opus 2nd",
     "after": ""
    }
   ],
@@ -6583,6 +6558,14 @@
   "map": {
    "done_earlier": [
     {
+     "text": "Played v Dola; new fight planned",
+     "who": "claude"
+    },
+    {
+     "text": "New fight approved by you",
+     "who": "operator"
+    },
+    {
      "text": "Knockdown + get-up on core3",
      "who": "claude"
     },
@@ -6629,24 +6612,16 @@
     {
      "text": "Roll, Slip, Circle Out pictures",
      "who": "claude"
-    },
-    {
-     "text": "Out-fighter is the weak style",
-     "who": "claude"
-    },
-    {
-     "text": "3 rulebooks rated against ours",
-     "who": "claude"
     }
    ],
    "done_session": [
     {
-     "text": "Played v Dola; new fight planned",
+     "text": "New fight designed + measured",
      "who": "claude"
     },
     {
-     "text": "New fight approved by you",
-     "who": "operator"
+     "text": "fight4.html playable (v0.587.1)",
+     "who": "claude"
     }
    ],
    "now": [
@@ -6664,10 +6639,6 @@
     },
     {
      "text": "Duel-game study (John, Dola)",
-     "who": "claude"
-    },
-    {
-     "text": "RESTIRON1: rest + Iron fix",
      "who": "claude"
     }
    ],
@@ -6730,6 +6701,14 @@
     },
     {
      "text": "Core3: early endings, empty beats",
+     "who": "claude"
+    },
+    {
+     "text": "Your play: the new fight",
+     "who": "operator"
+    },
+    {
+     "text": "A deeper plan must win more",
      "who": "claude"
     }
    ],
@@ -7366,7 +7345,7 @@
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
  "last_working_commit": "7b73796fe",
- "next_action": "FIRST (S587): BUILD THE NEW FIGHT, fight4 - he approved the plan (Q-S294-362: 'yes build but first prepare handoff to continue on the new session'). P1 the design docs/superpowers/specs/2026-12-01-fight4-open-exchange-design.md from ops/research/FIGHT_SCOPE_S586.md (the lead, the combination, what the defender sees, five answers each with its own payoff, one reaction window, dice in view, crit chance built from named parts, crit damage, the knockdown as a crit on a hurt head, attributes as numbers, three styles, the screen); P2 the greybox proto/twohands/core/fight4_rules.mjs + bots + sim + check against the bars of the scope page (one-rep trial, then 4 seeds on both bots, fixed lines beside it); P3 proto/twohands/fight4.html from the mock (proto/twohands/mock_fight4.html, docs/mockups/s586/fight4_mock.png) with today's pictures - his play is the gate; then two critics at 8. METHOD (S586, owner + our own research): THE FIGHT IS AN OPEN EXCHANGE - ONE MAN LEADS AND SHOWS HIS ATTACK, THE OTHER ANSWERS WHAT HE SEES, EVERY OPTION SHOWS ITS NUMBERS (hit %, crit %, crit damage); his words: 'the issue is not its a guess the issue is there nothing to react to other step back to save helath or stamina', 'i want to see critical damage ,crit chance, etc'. NO NEW RULE OR FIX LAYER IN core3 / core2. Also: collect GENRE1 (John SQ354, Dola SQ355) without waiting for it. After a boot: restart the core3 match server; Dola's app = stop Cici by PID, then cici.py launch.",
+ "next_action": "FIRST (S588): (1) HIS PLAY of fight4.html v0.587.1 (board button THE NEW FIGHT; Q on the board) - his words steer it. (2) THE TWO BARS OUT: the two-step bot beats the one-step bot 55% (bar 70-85) - build a bot that plays the NEXT exchange too (stamina, range, the worn guard), read the bar again; if still under 70 a rule must make planning pay. Step back 3% and clinch 5% of answers: raise their own payoff as switches, one-rep trial then `sh ops/research/s587_fight4/round.sh <name> <tune>`. (3) the trade picture (both men punching). (4) only after his play: two fresh critics at 8 / 8, each drawing their 10/10. METHOD (S586, unchanged): THE FIGHT IS AN OPEN EXCHANGE - one man leads and shows his attack, the other answers what he sees, every option shows its numbers. NO NEW RULE OR FIX LAYER IN core3 / core2. METHOD (S587, measured): A NUMBER LEVER MOVED A STYLE ONLY WHEN IT CHANGED WHAT A STAMINA POINT BUYS (Cardio, the judges counting punches); bot skill and single attributes did not. Measure a fight4 change with round.sh on 4 seeds and BOTH bots, never on one seed (one seed reads +-9).",
  "next_acceptance": "grid_fair fair v fair every fighter 40-60% on 2 seeds; reading player v smartIntent 55-65%; every fixed line under 40%; the owner has played it; two fresh critics 8+ on design v3",
  "superseded_archive": [
   {

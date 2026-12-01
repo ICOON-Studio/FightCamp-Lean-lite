@@ -4,6 +4,16 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.587.2', date: '2026-12-01', items: [
+    'fight4.html: the strip at the bottom now tells the whole exchange - what he answered, every step, a cover-up, a counter, a press - and says YOUR slip or block when it was yours.',
+    'fight4.html: the hover box opens beside a card, no longer over the slots where your punches appear. A punch that hits harder because he moved into it says so. The Step back card says when a heavy punch falling short gives you the lead.',
+    'fight4.html: choosing a step no longer takes your punches out. A punch that does not reach from the new range stays in its slot, marked red, and the Throw button says which one - take it out yourself or change the step.',
+  ] },
+  { v: '0.587.1', date: '2026-12-01', items: [
+    'NEW PAGE fight4.html - the open exchange. One man leads and shows his first punch and how many follow; the other answers what he sees: Block, Slip or Roll, Step back, Trade, Clinch - each with its own payoff and its numbers.',
+    'fight4.html: every punch card shows hit %, damage, crit % and crit damage against the man as he stands; hover any card for the parts each number is made of. The dice are shown beside the chance, punch by punch.',
+    'fight4.html: one reaction inside an exchange - he missed (counter?), you are hurt (cover up, clinch, fire back?), he is open (press?). The judges count clean punches; a crit on a hurt head is a knockdown unless the chin holds.',
+  ] },
   { v: '0.586.2', date: '2026-11-30', items: [
     'core3.html: the range (Long, Mid, Close) is written in the corner of the ring picture, no longer across the legs of the two men.',
     'core3.html?vs=dola (or ?vs=claude): the other corner can be a seat - Dola or Claude - through the new core3 match server (port 8803). The corner shows who is really there; when nobody is, the house bot plays it. It needs the match server running.',

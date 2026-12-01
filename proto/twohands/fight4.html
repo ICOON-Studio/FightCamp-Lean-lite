@@ -1,0 +1,199 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Puncher's Chance - the open exchange</title>
+<style>
+:root{--bg:#0f1218;--pan:#1a2030;--line:#2d3a57;--txt:#e9edf5;--dim:#8d99b3;--gold:#ffc83a;--red:#ff5d5d;--blue:#5aa0ff;--grn:#3ccf7a;--org:#ff9a3c}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:945px;transform-origin:0 0;color:var(--txt);font:16px/1.25 "Segoe UI",sans-serif;overflow:hidden}
+#bar{position:absolute;top:3px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);z-index:3}#bar select,#bar button{background:#232b3f;color:var(--txt);border:1px solid var(--line);border-radius:6px;font-size:12px;padding:1px 6px;cursor:pointer}
+.plate{position:absolute;top:26px;width:560px}.plate.me{left:36px}.plate.him{right:36px;text-align:right}
+.plate h2{margin:0;font-size:30px}.me h2{color:var(--blue)}.him h2{color:var(--red)}.plate h2 span{font-size:15px;color:var(--dim)}.sub{color:var(--dim);font-size:14px;margin-bottom:6px}
+.bar{display:flex;align-items:center;gap:10px;margin:5px 0;font-size:14px}.him .bar{flex-direction:row-reverse}.bar i{width:70px;font-style:normal;color:var(--dim)}
+.bar b{flex:1;height:14px;border-radius:7px;background:#232b3f;position:relative;overflow:hidden}.bar b u{position:absolute;left:0;top:0;bottom:0;border-radius:7px;transition:width .45s ease}.him .bar b u{left:auto;right:0}
+.bar b em{position:absolute;top:0;bottom:0;width:2px;background:#fff8;left:50%}.bar s{text-decoration:none;width:74px;font-weight:700}
+.tag{display:inline-block;padding:2px 9px;border-radius:9px;font-size:13px;font-weight:800;margin:4px 4px 0 0;background:#3a2430;color:var(--red)}.tag.y{background:#3a3320;color:var(--gold)}.tag.g{background:#1f3a2c;color:var(--grn)}
+.pulse{animation:pu .5s 2}@keyframes pu{50%{filter:brightness(1.8)}}
+#ring{position:absolute;top:26px;left:650px;width:620px;height:296px;border-radius:16px;background:radial-gradient(ellipse at 50% 70%,#33405e 0%,#151b28 75%);border:2px solid var(--line);overflow:hidden}
+#ring img{position:absolute;left:105px;top:-62px;width:410px}#ring img.wide{left:-100px;width:820px}
+#rng{position:absolute;left:14px;bottom:10px;color:var(--gold);font-weight:800;font-size:18px}#rng small{display:block;color:var(--dim);font-size:12px;font-weight:600}
+#lead{position:absolute;top:10px;right:14px;font-weight:900;padding:4px 12px;border-radius:10px;font-size:15px;color:#10131a}
+#acap{position:absolute;top:10px;left:14px;font-size:14px;font-weight:700;color:var(--gold);text-shadow:0 1px 3px #000;max-width:380px}
+#rnd{position:absolute;right:14px;bottom:10px;color:var(--dim);font-size:13px;font-weight:700;text-align:right}
+#coming{position:absolute;top:336px;left:36px;right:36px;height:158px;background:var(--pan);border:2px solid var(--line);border-radius:14px;padding:12px 18px;display:flex;gap:14px;align-items:center}
+#coming .ttl{width:250px;font-size:24px;font-weight:900;line-height:1.1;flex:none}#coming .ttl small{display:block;font-size:14px;color:var(--dim);font-weight:600;margin-top:6px}
+.pc{width:232px;height:130px;border-radius:12px;background:#232b3f;border-top:6px solid var(--red);padding:8px 12px;position:relative;flex:none}
+.pc h3{margin:0 0 4px;font-size:20px}.n{display:flex;gap:10px;font-size:12px;color:var(--dim);white-space:nowrap}.n b{display:block;font-size:23px;color:var(--txt)}.n .c b{color:var(--gold)}
+.pc.back{display:flex;align-items:center;justify-content:center;font-size:44px;color:#55607a;border-top-color:#55607a;background:repeating-linear-gradient(135deg,#1e2536,#1e2536 12px,#232b3f 12px,#232b3f 24px)}
+.pc.slot{border-top-color:var(--blue);display:flex;align-items:center;justify-content:center;color:#55607a;font-size:15px}
+.why{font-size:12.5px;color:var(--dim);margin-top:5px}.why em{color:var(--gold);font-style:normal;font-weight:700}
+#habits{flex:1;font-size:14px;color:var(--dim);min-width:0}#habits b{color:var(--txt)}
+.steps{display:flex;flex-direction:column;gap:5px;flex:none}
+button.b{background:#232b3f;color:var(--txt);border:2px solid var(--line);border-radius:9px;font:700 14px "Segoe UI",sans-serif;padding:5px 12px;cursor:pointer}button.b:hover{border-color:var(--gold)}button.b.on{border-color:var(--gold);background:#3a3320}
+button.go{background:var(--gold);color:#1a1a1a;border:0;border-radius:12px;font:900 19px "Segoe UI",sans-serif;padding:14px 20px;cursor:pointer;flex:none;max-width:250px}button.go:disabled{background:#4a4f5c;color:#9aa;cursor:default}
+#ans{position:absolute;top:506px;left:36px;right:36px}#q{font-size:21px;font-weight:900;color:var(--gold);margin-bottom:7px;height:27px}
+.row{display:flex;gap:12px}.ac{flex:1;height:214px;border-radius:14px;background:var(--pan);border:2px solid var(--line);padding:10px 13px;position:relative;min-width:0}
+.ac.click{cursor:pointer}.ac.click:hover,.ac.pick{border-color:var(--gold);box-shadow:0 0 0 3px #ffc83a44}.ac.off{opacity:.45}
+.ac h3{margin:0;font-size:22px}.ac .k{font-size:12px;font-weight:800;letter-spacing:1px}.ac .big{font-size:42px;font-weight:900;margin:2px 0 0;line-height:1}.ac .big small{font-size:13px;color:var(--dim);font-weight:600;margin-left:6px}
+.ac ul{margin:6px 0 0;padding:0;list-style:none;font-size:13px}.ac li{margin:2px 0}.ac li b{color:var(--grn)}.ac li i{color:var(--red);font-style:normal;font-weight:700}
+.ac .n{margin-top:8px}.ac .n b{font-size:26px}.ac .pk{display:flex;gap:6px;flex-wrap:wrap;position:absolute;left:12px;right:12px;bottom:9px}.ac .pk button.b{font-size:13px;padding:4px 9px}.ac .num{position:absolute;left:-8px;top:-8px;background:var(--blue);color:#10131a;font-weight:900;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
+.cost{position:absolute;right:12px;top:10px;background:var(--gold);color:#1a1a1a;font-weight:900;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+#last{position:absolute;top:762px;left:36px;right:36px;height:150px;background:#141925;border:2px solid var(--line);border-radius:14px;padding:10px 18px}
+#lt{font-size:13px;color:var(--dim);font-weight:800;letter-spacing:1px;margin-bottom:6px}.ev{display:flex;gap:10px}
+.e{flex:1;border-radius:10px;background:var(--pan);padding:8px 12px;font-size:14px;min-width:0;max-width:420px}.e b{font-size:17px;display:block}.e .roll{color:var(--dim);font-size:12.5px}.e.crit{border:2px solid var(--gold)}.e.crit b{color:var(--gold)}.e.nt{flex:.62;background:none;border:1px dashed var(--line);padding:6px 9px}.e.nt b{font-size:14px;color:var(--dim)}.e.me b{color:var(--blue)}.e.he b{color:var(--red)}.e.ld{border:2px solid var(--line)}
+#tip{position:absolute;left:0;top:0;width:400px;pointer-events:none;background:#11141b;border:2px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:15px;display:none;z-index:9}#tip b{color:var(--gold)}
+#over{position:absolute;inset:336px 36px 33px 36px;background:#10131aee;border:2px solid var(--gold);border-radius:14px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:5;font-size:22px}#over h1{margin:0;font-size:52px;color:var(--gold)}
+</style></head><body><div id="stage">
+<div id="bar">You <select id="pa"></select> Him <select id="pb"></select> He thinks <select id="plv"><option value="1">one step ahead</option><option value="2">two steps ahead</option></select> <button id="newb">New bout</button> <span id="ver"></span></div>
+<div class="plate me" id="pme"></div>
+<div id="ring"><img id="aimg" alt=""><div id="acap"></div><div id="lead"></div><div id="rng"></div><div id="rnd"></div></div>
+<div class="plate him" id="phim"></div>
+<div id="coming"></div>
+<div id="ans"><div id="q"></div><div class="row" id="cards"></div></div>
+<div id="last"><div id="lt">THE EXCHANGE</div><div class="ev" id="ev"></div></div>
+<div id="over"><h1 id="oh"></h1><div id="os"></div><button class="go" id="again">New bout</button></div>
+<div id="tip"></div></div>
+<script src="version.js"></script>
+<script type="module">
+import { newGame, setLead, setAnswer, react, answers, planLegal, odds, dist, onRopes, stepsOf, reaches, blockP, slipP, backP, dmgOf, CARDS, POOL, TUNE, RANGE_N, CHIP, rngOf } from './core/fight4_rules.mjs';
+import { oddsBot } from './core/fight4_bots.mjs';
+const $ = (id) => document.getElementById(id), ME = 0, HE = 1, Q = new URLSearchParams(location.search), wait = (ms) => new Promise((r) => setTimeout(r, Q.get('fast') ? 0 : ms));
+const STYLE_N = { out: 'Out-fighter', press: 'Pressure fighter', counter: 'Counter-puncher' };
+const SIG = { out: 'His jab landing in a trade wins the lead. Long arms: his straight punches reach one tile further.', press: 'When he blocks a punch he ends the exchange one tile closer. His body crits take 3 stamina.', counter: 'His counter after a slip or roll has crit +20 (the others +15).' };
+let G, bot, rnd, seen = 0, S = null, V = null, busy = false, pickR = null, fresh = null;   /* S and V: the bars and the labels AS THEY WERE at the line being shown (the rules have already run ahead) */
+function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 945), st = $('stage').style; st.transform = `scale(${s})`; st.left = Math.max(0, (innerWidth - 1920 * s) / 2) + 'px'; fit.s = s; }
+addEventListener('resize', fit); fit();
+for (const id of ['pa', 'pb']) $(id).innerHTML = Object.entries(POOL).map(([k, p]) => `<option value="${k}">${p.n} - ${STYLE_N[p.style]}</option>`).join(''); $('pa').value = Q.get('a') || 'silk'; $('pb').value = Q.get('b') || 'iron'; $('plv').value = Q.get('lv') || '1';
+$('ver').textContent = window.RS_CHANGES ? 'v' + window.RS_CHANGES[0].v : '';
+
+// ---- the ring picture (core3.html's functions: the same runs, the men stay where they stand) ----
+let RUNS = {}, CAM = null;
+const FAM = { stiff: 'jab', jab: 'jab', cross: 'cross', bjab: 'body_jab', hook: 'lead_hook', check: 'lead_hook', rhook: 'rear_hook', bhook: 'body_hook', upper: 'rear_uppercut', over: 'overhand' };
+const ALT = { slipped: 'missed', rolled: 'missed', short: 'missed', ko: 'landed' }, RANGE_M = { 3: 0, 2: 0.355, 1: 0.55 };
+function runFor(color, base, out, d) { const tries = []; for (const o of [out, ALT[out], 'landed'].filter(Boolean)) { const n = `${color}_${base}_${o}`; if (out !== 'short' && d <= 2) tries.push(`${n}_r${d}`); tries.push(n); } return tries.find((n) => RUNS[n]) || null; }
+function koRuns(color, base, d, up) { const ko = runFor(color, base, 'ko', d), m = ko && /_ko(_r\d)?$/.exec(ko), out = []; if (!m) return [{ r: ko }];
+  const rg = m[1] || '', ld = `${color}_${base}_landed${rg}`, gc = color === 'red' ? 'blue' : 'red', g = up && (rg ? [`${gc}_getup${rg}`] : [`${gc}_getup_${base}`, `${gc}_getup`]).find((x) => RUNS[x]);
+  if (RUNS[ld] && RUNS[ld].contact > 0) out.push({ r: ld, to: RUNS[ld].contact }); out.push({ r: ko }); if (g) out.push({ r: g, up: 1 }); return out; }
+function slideTo(a, m) { const k = 410 / ((CAM && CAM.render_px) || 768); a.style.translate = m && CAM && CAM.axis_px ? `${(m * CAM.axis_px[0] * k).toFixed(1)}px ${(m * CAM.axis_px[1] * k).toFixed(1)}px` : ''; }
+async function show(f, wide, m) { const a = $('aimg'), src = 'img/anim/' + f; if (a.classList.contains('wide') === !!wide) { a.src = src; slideTo(a, m); return; }
+  const im = new Image(); im.src = src; try { await im.decode(); } catch (e) { /* a missing picture: the swap still happens */ } im.id = 'aimg'; im.alt = ''; if (wide) im.className = 'wide'; slideTo(im, m); $('aimg').replaceWith(im); }
+function slideM(r, t) { if (/^red_/.test(r) === /_getup/.test(r)) return 0; const m = /_r(\d)$/.exec(r), rg = m ? +m[1] : 3, st = /^red_(step_in|back_off)/.exec(r); if (!st) return -RANGE_M[rg];
+  const to = m ? rg : st[1] === 'step_in' ? 2 : 3, from = st[1] === 'step_in' ? Math.min(3, to + 1) : Math.max(1, to - 1); return -(RANGE_M[from] + (RANGE_M[to] - RANGE_M[from]) * t); }
+const warm = (fs) => Promise.race([Promise.all(fs.map((f) => { const im = new Image(); im.src = 'img/anim/' + f; return im.decode().catch(() => {}); })), new Promise((r) => setTimeout(r, 1500))]);
+async function playScene(list) { list = list.filter((x) => x.r && RUNS[x.r]); if (!list.length) { await wait(450); return; } if (Q.get('fast')) { (window.f4Played ||= []).push(...list.map((x) => x.r)); return; }
+  await warm(list.flatMap(({ r, to }) => RUNS[r].files.slice(0, to || undefined)));
+  for (const { r, to, up } of list) { const run = RUNS[r], wide = /_ko(_r\d)?$|_getup|_knockdown$/.test(r), n = to || run.files.length, sp = up ? 400 : wide ? 1000 : 0; (window.f4Played ||= []).push(r);
+    for (let i = 0; i < n; i++) { await show(run.files[i], wide, slideM(r, (run.offs[i] - run.offs[0]) / (run.offs[run.files.length - 1] - run.offs[0] || 1))); await wait(sp && i + 1 < n ? Math.max(60, (run.offs[i + 1] - run.offs[i]) * sp) : 75); }
+    if (!to) await wait(380); } }
+function idle() { const d = Math.min(3, Math.max(1, dist(G))), r = (d <= 2 && RUNS[`blue_guard_bob_r${d}`]) || RUNS['blue_guard_bob'] || RUNS['blue_guard']; if (r) show(r.files[0], false, 0); }
+
+// ---- the plates, the ring labels ----
+const col = (k) => (k === ME ? 'blue' : 'red'), who = (k) => (k === ME ? 'You' : G.f[k].n), pct = (x, y) => Math.round((100 * x) / Math.max(1, y));
+function plate(k) { const f = G.f[k], s = S[k], a = f.a, hh = s[0] <= f.headMax * TUNE.hurt, hb = s[1] <= f.bodyMax * TUNE.hurt, tags = [];
+  if (hh) tags.push(`<span class="tag" data-tip="The head is under half: punches at it have crit +${TUNE.cHurt}, and a medium or heavy crit there is a KNOCKDOWN unless the chin holds (${TUNE.kdChin * a.chin}%).">HEAD HURT</span>`);
+  if (hb) tags.push(`<span class="tag" data-tip="The body is under half: no stamina comes back between exchanges, and body punches have crit +${TUNE.cHurt}.">BODY HURT</span>`);
+  if (s[2] <= TUNE.tired) tags.push(`<span class="tag y" data-tip="Stamina at ${TUNE.tired} or less: his own punches lose ${TUNE.tiredHit} hit %. At 0, punches at him have crit +${TUNE.cGassed}.">TIRED</span>`);
+  if (onRopes(G, k)) tags.push(`<span class="tag y" data-tip="The ropes are behind him: no step back, and punches at him have crit +${TUNE.cRopes}.">ON THE ROPES</span>`);
+  if (V.kds[1 - k]) tags.push(`<span class="tag" data-tip="${TUNE.kdWin} knockdowns end the bout.">DOWN ${V.kds[1 - k]} of ${TUNE.kdWin}</span>`);
+  const bar = (n, v, m, c, mark, tip) => `<div class="bar" data-tip="${tip}"><i>${n}</i><b><u style="width:${pct(Math.max(0, v), m)}%;background:var(--${c})"></u>${mark ? '<em></em>' : ''}</b><s>${Math.max(0, v)} / ${m}</s></div>`;
+  $(k === ME ? 'pme' : 'phim').innerHTML = `<h2 data-tip="<b>${STYLE_N[f.style]}</b><br>${SIG[f.style]}">${f.n}${k === ME ? ' <span>you</span>' : ''}</h2>
+    <div class="sub" data-tip="<b>Power</b> damage and crit damage<br><b>Speed</b> hit %, who leads, step back %<br><b>Timing</b> crit %<br><b>Defence</b> block, slip and roll %<br><b>Chin</b> lowers his crits, holds a knockdown<br><b>Cardio</b> stamina">${STYLE_N[f.style]} - Power ${a.power} Speed ${a.speed} Timing ${a.timing} Defence ${a.defence} Chin ${a.chin} Cardio ${a.cardio}</div>
+    ${bar('Head', s[0], f.headMax, 'red', 1, 'At 0: knocked out. Under the mark (half): HURT.')}${bar('Body', s[1], f.bodyMax, 'org', 1, 'At 0: stopped by a body shot. Under the mark (half): HURT.')}
+    ${bar('Stamina', s[2], f.stMax, 'gold', 0, `Pays for punches, steps and answers. +${TUNE.stBack} back each exchange, ${TUNE.stRoundC * a.cardio} between rounds.`)}${bar('Guard', s[3], TUNE.gmax, 'grn', 0, `Each blocked punch takes 1 (light), 2 (medium) or 4 (heavy). At 0 the guard is BROKEN for the rest of the combination. +${TUNE.regen} back each exchange.`)}${tags.join('')}`; }
+function labels() { plate(ME); plate(HE); const d = V.d, l = $('lead'); $('rng').innerHTML = `${RANGE_N[d]}<small>${d} tile${d > 1 ? 's' : ''} apart</small>`;
+  l.textContent = V.lead === ME ? 'YOU HAVE THE LEAD' : `${G.f[HE].n.toUpperCase()} HAS THE LEAD`; l.style.background = `var(--${col(V.lead)})`;
+  $('rnd').innerHTML = `Round ${V.r} of ${TUNE.rounds} - exchange ${Math.min(TUNE.exch, V.x)} of ${TUNE.exch}<br>Cards ${V.score[ME]}-${V.score[HE]} - clean punches this round ${V.rd[ME]}-${V.rd[HE]}`; }
+const live = () => { V = { d: dist(G), lead: G.lead, r: G.round, x: G.ex + 1, score: G.score, rd: G.roundDealt, kds: G.kds }; S = G.f.map((f) => [f.head, f.body, f.st, f.gm]); };
+
+// ---- cards ----
+const partsTip = (o) => `<b>Hit ${o.hit}%</b><br>${o.parts.hit.map((p) => `${p[1] > 0 ? '+' : ''}${p[1]} ${p[0]}`).join('<br>')}<br><b>Crit ${o.crit}%</b><br>${o.parts.crit.map((p) => `${p[1] > 0 ? '+' : ''}${p[1]} ${p[0]}`).join('<br>')}<br><b>Damage ${o.dmg}</b>, a crit ${o.critDmg}`;
+const nums = (o) => `<div class="n"><span>HIT<b>${o.hit}%</b></span><span>DAMAGE<b>${o.dmg}</b></span><span class="c">CRIT<b>${o.crit}%</b></span><span class="c">CRIT DMG<b>${o.critDmg}</b></span></div>`;
+const kindOf = (c) => `${['', 'light', 'medium', 'heavy'][c.w]} - ${c.line === 'up' ? 'uppercut' : c.line} to the ${c.zone}`;
+const share = (h, keys) => { const tot = Object.values(h).reduce((a, b) => a + b, 0); return tot ? keys.filter((k) => h[k]).sort((a, b) => h[b] - h[a]).map((k) => `<b>${ANS_N[k]} ${pct(h[k], tot)}%</b>`).join(' - ') : 'nothing yet'; };
+const ANS_N = { 'block:head': 'Block high', 'block:body': 'Block low', slip: 'Slip', roll: 'Roll', back: 'Step back', trade: 'Trade', clinch: 'Clinch', none: 'Took it' };
+const pick = () => new Promise((r) => { pickR = r; });
+const done = (v) => { const r = pickR; pickR = null; if (r) r(v); };
+function resultTile(e) { if (!e.p && e.lead == null && !e.kd && !e.round) return `<div class="e nt"><b>${e.t.split(' (')[0]}</b><div class="roll">${(e.t.split(' (')[1] || '').replace(/\)$/, '')}</div></div>`;
+  const cls = e.lead != null ? 'ld' : `${e.res === 'crit' || e.kd ? 'crit ' : ''}${e.k === ME ? 'me' : 'he'}`, i = e.t.indexOf(' ('), head = e.p ? `${who(e.k)}: ${CARDS[e.id].n} - ${e.res === 'short' ? 'FALLS SHORT' : e.res === 'slipped' && CARDS[e.id].line === 'hook' ? 'ROLLED UNDER' : e.res.toUpperCase()}${e.dmg ? ' ' + e.dmg : ''}` : e.lead != null ? `${e.lead === ME ? 'You have' : G.f[e.lead].n + ' has'} the lead` : e.t;
+  const sub = e.p ? (i > 0 ? e.t.slice(i + 2, -1).replace(/^his (block|slip|roll)/, e.k === ME ? 'his $1' : 'your $1').replace('he moved into it', e.k === ME ? 'he moved into it' : 'you moved into it') : '') : e.lead != null ? e.why : ''; return `<div class="e ${cls}"><b>${head}</b><div class="roll">${sub}</div></div>`; }
+
+// ---- playing what happened: every new line of the bout, with its picture and the bars as they were then ----
+async function playNew() { busy = true; $('q').textContent = ''; $('cards').innerHTML = ''; const L = G.log;
+  for (; seen < L.length; seen++) { const e = L[seen], nx = L[seen + 1] || {}; if (e.start) fresh = e;   /* the last exchange stays in the strip until the new one has something to show */
+    $('acap').textContent = e.t.split(' (')[0].replace(G.f[ME].n + "'s", 'Your').replace(new RegExp('^' + G.f[ME].n + ' '), 'You: ');
+    if (e.p) { const out = e.res === 'hit' || e.res === 'crit' ? (nx.kd || nx.end ? 'ko' : 'landed') : e.res === 'slipped' ? (CARDS[e.id].line === 'hook' ? 'rolled' : 'slipped') : e.res === 'miss' ? 'missed' : e.res, d = Math.min(3, e.d);
+      await playScene(out === 'ko' ? koRuns(col(e.k), FAM[e.id], d, !nx.end) : [{ r: runFor(col(e.k), FAM[e.id], out, d) }]); }
+    else if (e.step) await playScene([{ r: [`${col(e.k)}_${e.step === 'in' ? 'step_in' : e.step === 'back' ? 'back_off' : 'circle_out'}_r${Math.min(3, e.d)}`, `${col(e.k)}_${e.step === 'in' ? 'step_in' : e.step === 'back' ? 'back_off' : 'circle_out'}`].find((n) => RUNS[n]) }]);
+    else if (e.clinch) await playScene([{ r: `${col(e.k)}_clinch` }]); else await wait(e.lead != null || e.round ? 500 : 250);
+    if (e.s) { S = e.s; V = { ...e.v, d: e.d, r: e.r, x: e.x, lead: e.lead != null || e.round || e.end ? e.v.lead : V.lead }; } if (e.p || e.lead != null || e.kd || e.round || e.note) { if (fresh) { $('ev').innerHTML = ''; $('lt').textContent = `ROUND ${fresh.r}, EXCHANGE ${fresh.x}`; fresh = null; } $('ev').insertAdjacentHTML('beforeend', resultTile(e)); } labels(); }
+  live(); labels(); idle(); busy = false; }
+
+// ---- your turn to lead ----
+async function myLead() { let step = 'none', combo = []; const f = G.f[ME], o = G.f[HE];
+  for (;;) { const d = dist(G) + (step === 'in' ? -1 : step === 'back' ? 1 : 0), plan = { step, combo }, cost = (step === 'none' ? 0 : 1) + combo.reduce((t, id) => t + CARDS[id].cost, 0), legal = planLegal(G, plan), short = combo.filter((id) => !reaches(f, CARDS[id], d)), RN = d >= 4 ? 'that far away' : RANGE_N[d];
+    const stepB = stepsOf(G).map((s) => `<button class="b${s === step ? ' on' : ''}" data-step="${s}" data-tip="${s === 'none' ? 'Punch from where you stand.' : s === 'in' ? 'One tile closer before you punch. Costs 1 stamina.' : s === 'back' ? 'One tile further before you punch. Costs 1 stamina.' : 'Circle out: you come off the ropes and he has them behind him. Costs 1 stamina.'}">${{ none: 'Stay', in: 'Step in (1)', back: 'Step back (1)', circle: 'Circle out (1)' }[s]}</button>`).join('');
+    const slots = [0, 1, 2].map((i) => (combo[i] ? `<div class="pc" style="border-top-color:var(--${reaches(f, CARDS[combo[i]], d) ? 'blue' : 'red'})" data-rm="${i}" data-tip="Click to take it out."><h3>${i + 1}. ${CARDS[combo[i]].n}</h3>${nums(odds(G, ME, combo[i], {}))}<div class="why">${reaches(f, CARDS[combo[i]], d) ? `costs ${CARDS[combo[i]].cost}` : `<b style="color:var(--red)">does not reach from ${RN}</b>`}</div></div>` : `<div class="pc slot">punch ${i + 1}</div>`)).join('');
+    $('coming').style.borderColor = '#2c4a78'; $('coming').innerHTML = `<div class="ttl" style="color:var(--blue)">YOU LEAD<small>${RANGE_N[d]}${step !== 'none' ? ' after your step' : ''}. He will see your first punch and how many follow.</small></div><div class="steps">${stepB}</div>${slots}
+      <button class="go" id="throw" ${legal ? '' : 'disabled'}>${short.length ? `${CARDS[short[0]].n} does not reach from ${RN}` : combo.length ? `Throw (${cost} stamina)` : step === 'none' ? `Take a breath (+${TUNE.breathe} stamina, he leads)` : 'Only step (he leads)'}</button>
+      <div id="habits"><b>What you know about him</b><br>His answers so far: ${share(G.hab[HE].ans, Object.keys(ANS_N))}<br>His guard ${o.gm} of ${TUNE.gmax}, stamina ${o.st}.${short.length ? `<br><b style="color:var(--red)">${short.map((id) => CARDS[id].n).join(' and ')} ${short.length > 1 ? 'do' : 'does'} not reach from ${RN}: click ${short.length > 1 ? 'them' : 'it'} to take ${short.length > 1 ? 'them' : 'it'} out, or change your step.</b>` : ''}${cost > f.st ? `<br><b style="color:var(--red)">This costs ${cost}, you have ${f.st}.</b>` : ''}</div>`;
+    $('q').textContent = 'YOUR COMBINATION - up to 3 punches, in the order you click them. Every number is against him as he stands now.';
+    $('cards').innerHTML = f.list.map((id) => { const c = CARDS[id], od = odds(G, ME, id, {}), n = combo.indexOf(id), reach = reaches(f, c, d), pay = cost + (n < 0 ? c.cost : 0) <= f.st, off = !reach || (n < 0 && (!pay || combo.length >= TUNE.comboMax));
+      return `<div class="ac ${off && n < 0 ? 'off' : 'click'}${n >= 0 ? ' pick' : ''}" data-id="${id}" data-tip="${partsTip(od)}">${n >= 0 ? `<div class="num">${n + 1}</div>` : ''}<div class="k" style="color:var(--dim)">${kindOf(c).toUpperCase()}</div><h3>${c.n}</h3><div class="cost">${c.cost}</div>${nums(od)}
+        <ul><li>reaches ${c.reach.map((r) => RANGE_N[r]).join(', ')}${f.a.reach && c.line === 'straight' ? ', Long' : ''}</li>${c.push ? '<li><b>+</b> lands: he is pushed back a tile</li>' : ''}${c.jab ? `<li><b>+</b> lands: the next punch crit +${TUNE.cJab}</li>` : ''}${c.zone === 'body' ? `<li><b>+</b> lands: head punches after it crit +${TUNE.cBody}</li>` : ''}${c.w === 3 ? '<li><i>-</i> miss it and he leads</li>' : ''}${c.line === 'up' ? '<li><b>+</b> cannot be slipped or rolled</li>' : ''}${!reach ? `<li><i>does not reach from ${RN}</i></li>` : !pay && n < 0 ? `<li><i>costs ${c.cost}: not enough stamina</i></li>` : ''}</ul></div>`; }).join('');
+    const v = await pick(); if (v.step) step = v.step;   /* S587, owner: 'i slected 2 punches then step back and it removed allmy entries' - a step never takes his punches out; one that no longer reaches is marked and Throw says why */ else if (v.rm != null) combo.splice(v.rm, 1); else if (v.id) { const i = combo.indexOf(v.id); if (i >= 0) combo.splice(i, 1); else if (combo.length < TUNE.comboMax) combo.push(v.id); } else if (v.go && planLegal(G, { step, combo })) return { step, combo }; } }
+
+// ---- your answer to what he shows ----
+function comingRow(title, small) { const cur = G.cur, k = cur.k, shown = Math.max(1, cur.i), h = G.hab[HE].follow[cur.combo[shown - 1]] || {}, tot = Object.values(h).reduce((a, b) => a + b, 0);
+  const cards = cur.combo.map((id, i) => (i < shown ? `<div class="pc" data-tip="${partsTip(odds(G, k, id, {}))}"><h3>${CARDS[id].n}</h3>${nums(odds(G, k, id, {}))}<div class="why">${kindOf(CARDS[id])}${i < cur.i ? ' - <em>thrown</em>' : ''}</div></div>` : '<div class="pc back">?</div>')).join('');
+  $('coming').style.borderColor = '#6a3346'; $('coming').innerHTML = `<div class="ttl" style="color:var(--red)">${title}<small>${small}</small></div>${cards}<div id="habits"><b>What you know about him</b><br>After his ${CARDS[cur.combo[shown - 1]].n} he threw: ${tot ? Object.entries(h).sort((a, b) => b[1] - a[1]).map(([id, n]) => `<b>${CARDS[id].n} ${pct(n, tot)}%</b>`).join(' - ') : 'nothing seen yet'}<br>He has ${G.f[HE].st} stamina${G.f[HE].st <= TUNE.tired ? ' - <b>tired: his hit % is down 15</b>' : ''}.<br>Your answers so far (he sees this too): ${share(G.hab[ME].ans, Object.keys(ANS_N))}</div>`; }
+async function myAnswer() { const cur = G.cur, f = G.f[ME], o = G.f[HE], A = answers(G), has = (t, z) => A.find((a) => a.t === t && (!z || a.zone === z)), first = CARDS[cur.combo[0]], n = cur.combo.length, d = dist(G), od1 = odds(G, HE, cur.combo[0], {});
+  comingRow(`${o.n.toUpperCase()} THROWS`, `You see his first punch${n > 1 ? ` and that ${n - 1} more follow${n > 2 ? '' : 's'}` : '. It is the only one'}.`);
+  $('q').textContent = 'YOUR ANSWER - pick one. Every number is against this combination, from where you stand.';
+  const btn = (a, label, tip) => `<button class="b" data-ans='${JSON.stringify(a)}' data-tip="${tip}">${label}</button>`, bp = blockP(f), sp = slipP(f), stopsFirst = (t, z) => (t === 'block' ? first.zone === z : t === 'slip' ? first.line === 'straight' : first.line === 'hook');
+  const firstLine = (t, z) => (stopsFirst(t, z) ? `<li><b>+</b> works on his ${first.n}</li>` : `<li><i>-</i> does nothing to his ${first.n} (${t === 'block' ? 'it goes to the ' + first.zone : 'it is ' + (first.line === 'up' ? 'an uppercut' : 'a ' + first.line + ' punch')})</li>`);
+  const cardsH = [];
+  cardsH.push(`<div class="ac${has('block') ? '' : ' off'}" data-tip="Each stopped punch costs him 1 more stamina. Stop every punch and you lead. Each block wears your guard (1 light, 2 medium, 4 heavy); at 0 it is broken for the rest of the combination and his crit is +${TUNE.cBroken}."><div class="k" style="color:var(--grn)">SAFE</div><h3>Block</h3><div class="cost">1</div><div class="big" style="color:var(--grn)">${bp}%<small>each one to that target stopped</small></div>
+    <ul><li><b>+</b> stop them all and you lead</li><li><i>-</i> your guard ${f.gm}: his ${first.n} takes ${CHIP[first.w]}</li><li><i>-</i> the other target comes through</li></ul>
+    <div class="pk">${has('block') ? btn({ t: 'block', zone: 'head' }, 'Block high', stopsFirst('block', 'head') ? `His ${first.n} goes to the head: stopped at ${bp}%.` : `His ${first.n} goes to the body: a high block does nothing to it.`) + btn({ t: 'block', zone: 'body' }, 'Block low', stopsFirst('block', 'body') ? `His ${first.n} goes to the body: stopped at ${bp}%.` : `His ${first.n} goes to the head: a low block does nothing to it.`) : '<i style="color:var(--red)">no stamina or no guard</i>'}</div></div>`);
+  cardsH.push(`<div class="ac${has('slip') ? '' : ' off'}"><div class="k" style="color:var(--gold)">RISKY - TAKES THE LEAD</div><h3>Slip / Roll</h3><div class="cost">1</div><div class="big" style="color:var(--gold)">${sp}%<small>each one of that kind misses</small></div>
+    <ul><li><b>+</b> he misses: COUNTER, crit +${TUNE.cCounter + (f.style === 'counter' ? TUNE.cCounterTrait : 0)}, you lead</li><li><i>-</i> the other kind: +${TUNE.wrongDmg} damage, his crit +${TUNE.cWrong}</li><li><i>-</i> an uppercut ignores both</li></ul>
+    <div class="pk">${has('slip') ? btn({ t: 'slip' }, 'Slip (straight punches)', first.line === 'straight' ? `His ${first.n} is straight: it misses at ${sp}%.` : `His ${first.n} is not a straight punch: you would move into it.`) + btn({ t: 'roll' }, 'Roll (hooks, overhand)', first.line === 'hook' ? `His ${first.n} comes round: it misses at ${sp}%.` : `His ${first.n} does not come round: you would move into it.`) : '<i style="color:var(--red)">no stamina</i>'}</div></div>`);
+  { const ok = has('back'), far = !reaches(o, first, d + 1); cardsH.push(`<div class="ac ${ok ? 'click' : 'off'}" ${ok ? `data-ans='{"t":"back"}'` : ''}><div class="k" style="color:var(--blue)">RESET</div><h3>Step back</h3><div class="cost">1</div><div class="big" style="color:var(--blue)">${backP(f)}%<small>a tile further, to ${RANGE_N[Math.min(4, d + 1)]}</small></div>
+    <ul>${ok ? (far ? `<li><b>+</b> his ${first.n} does not reach from there</li>` : `<li><i>-</i> his ${first.n} still reaches from there</li>`) : `<li><i>${onRopes(G, ME) ? 'the ropes are behind you' : 'no stamina'}</i></li>`}${first.w === 3 && far ? '<li><b>+</b> a heavy punch that falls short: you lead</li>' : '<li><i>-</i> he keeps the lead</li>'}<li><i>-</i> if it fails you have no defence</li><li><i>-</i> ${G.x[ME] === 0 ? 0 : ME === 0 ? G.x[0] : 0} tile${G.x[0] === 1 ? '' : 's'} to the ropes behind you</li></ul></div>`); }
+  { const tr = A.filter((a) => a.t === 'trade').sort((x, y) => dmgOf(f, CARDS[y.id]) * CARDS[y.id].hit - dmgOf(f, CARDS[x.id]) * CARDS[x.id].hit).slice(0, 4); cardsH.push(`<div class="ac${tr.length ? '' : ' off'}"><div class="k" style="color:var(--red)">BET YOUR CHIN</div><h3>Trade</h3><div class="big" style="color:var(--red)">${od1.hit}%<small>his ${first.n} lands on you</small></div>
+    <ul><li><b>+</b> land yours: his combination stops</li><li><i>-</i> his punches: no defence, crit ${Math.min(od1.hit, od1.crit + TUNE.cTrade)}%</li></ul>
+    <div class="pk">${tr.length ? tr.map((a) => { const x = odds(G, ME, a.id, {}); return btn(a, `${CARDS[a.id].n.replace('Left ', '').replace('Right ', 'R. ')} ${x.hit}%`, `Your ${CARDS[a.id].n}: hit ${x.hit}%, damage ${x.dmg}, crit ${x.crit}% for ${x.critDmg}. Costs ${a.cost}. ${CARDS[a.id].w === 1 ? 'A light punch goes before his second punch.' : 'It goes before his second punch only if that one is no faster.'}`); }).join('') : `<i style="color:var(--red)">${d > 2 ? 'nothing of yours reaches' : 'no stamina'}</i>`}</div></div>`); }
+  { const ok = has('clinch'); cardsH.push(`<div class="ac ${ok ? 'click' : 'off'}" ${ok ? `data-ans='{"t":"clinch"}'` : ''}><div class="k" style="color:var(--dim)">BUY TIME</div><h3>Clinch</h3><div class="cost">${TUNE.clinchCost}</div><div class="big">${TUNE.clinch}%<small>you tie him up</small></div>
+    <ul>${ok ? '' : `<li><i>${d > 2 ? 'too far: Close or Mid only' : 'not enough stamina'}</i></li>`}<li><b>+</b> the combination ends, both get ${TUNE.clinchBack} stamina, the referee breaks to Mid</li><li>${d <= 1 ? '<b>+</b> at Close it smothers his first punch too' : `<i>-</i> from Mid his ${first.n} comes first, undefended`}</li><li>the lead goes to the faster man (${f.a.speed >= o.a.speed ? 'you' : 'him'})</li></ul></div>`); }
+  $('cards').innerHTML = cardsH.join('') + `<div class="ac click" style="flex:.45" data-ans='{"t":"none"}' data-tip="No answer: his punches come at their plain numbers. Costs nothing."><div class="k" style="color:var(--dim)">FREE</div><h3>Take it</h3><ul><li>no defence</li><li>costs nothing</li></ul></div>`;
+  for (;;) { const v = await pick(); if (v.ans) return v.ans; } }
+
+// ---- the reaction window ----
+async function myReact() { const w = G.win, f = G.f[ME], o = G.f[HE]; let cardsH = '';
+  if (w.kind === 'counter') { comingRow('HE MISSED', 'Counter now and his combination ends, or stay covered.'); $('q').textContent = 'COUNTER? - one click.';
+    cardsH = w.opts.filter((x) => x.t === 'counter').map((x) => { const od = odds(G, ME, x.id, { counter: 1 }); return `<div class="ac click" data-re='${JSON.stringify(x)}' data-tip="${partsTip(od)}"><div class="k" style="color:var(--gold)">COUNTER - YOU LEAD</div><h3>${CARDS[x.id].n}</h3><div class="cost">${CARDS[x.id].cost}</div>${nums(od)}<ul><li><b>+</b> his combination ends, you take the lead</li></ul></div>`; }).join('')
+      + `<div class="ac click" data-re='{"t":"stay"}'><div class="k" style="color:var(--dim)">STAY COVERED</div><h3>Keep slipping</h3><ul><li>what follows still meets your slip</li><li>stop every punch and you lead anyway</li><li>costs nothing</li></ul></div>`; }
+  else if (w.kind === 'hurt') { comingRow('YOU ARE HURT', `${G.cur.combo.length - G.cur.i} more coming. Change your answer?`); $('q').textContent = 'YOU ARE HURT - one click.';
+    cardsH = w.opts.map((x) => (x.t === 'cover' ? `<div class="ac click" data-re='{"t":"cover"}'><div class="k" style="color:var(--grn)">COVER UP</div><h3>Cover up</h3><div class="cost">1</div><div class="big" style="color:var(--grn)">${blockP(f) - TUNE.coverPen}%<small>head AND body punches stopped</small></div><ul><li><i>-</i> each block wears your guard (${f.gm})</li></ul></div>`
+      : x.t === 'clinch' ? `<div class="ac click" data-re='{"t":"clinch"}'><div class="k" style="color:var(--dim)">CLINCH</div><h3>Clinch</h3><div class="cost">${TUNE.clinchCost}</div><div class="big">${TUNE.clinch}%<small>the combination ends now</small></div><ul><li><b>+</b> both get ${TUNE.clinchBack} stamina, break to Mid</li><li><i>-</i> if it fails you have no defence</li></ul></div>`
+      : x.t === 'fire' ? (() => { const od = odds(G, ME, x.id, {}); return `<div class="ac click" data-re='${JSON.stringify(x)}' data-tip="${partsTip(od)}"><div class="k" style="color:var(--red)">FIRE BACK</div><h3>${CARDS[x.id].n}</h3><div class="cost">${CARDS[x.id].cost}</div>${nums(od)}<ul><li><b>+</b> land it and his combination stops</li><li><i>-</i> his punches come undefended, crit +${TUNE.cTrade}</li></ul></div>`; })()
+      : `<div class="ac click" data-re='{"t":"keep"}'><div class="k" style="color:var(--dim)">KEEP YOUR ANSWER</div><h3>Carry on</h3><ul><li>nothing changes</li><li>costs nothing</li></ul></div>`)).join(''); }
+  else { $('coming').style.borderColor = '#2c4a78'; $('coming').innerHTML = `<div class="ttl" style="color:var(--blue)">HE IS OPEN<small>${o.broken ? 'His guard is broken.' : 'He is hurt.'} One more punch, or bank it.</small></div><div id="habits">A press costs ${TUNE.pressCost} more stamina than the punch, comes undefended and has crit +${TUNE.cPress}. You have ${f.st} stamina.</div>`; $('q').textContent = 'PRESS? - one click.';
+    cardsH = w.opts.filter((x) => x.t === 'press').map((x) => { const od = odds(G, ME, x.id, { press: 1 }); return `<div class="ac click" data-re='${JSON.stringify(x)}' data-tip="${partsTip(od)}"><div class="k" style="color:var(--gold)">PRESS</div><h3>${CARDS[x.id].n}</h3><div class="cost">${CARDS[x.id].cost + TUNE.pressCost}</div>${nums(od)}</div>`; }).join('')
+      + `<div class="ac click" data-re='{"t":"bank"}'><div class="k" style="color:var(--dim)">BANK IT</div><h3>Bank it</h3><ul><li><b>+</b> ${TUNE.bank} stamina back</li><li>the exchange ends here</li></ul></div>`; }
+  $('cards').innerHTML = cardsH; for (;;) { const v = await pick(); if (v.re) return v.re; } }
+
+// ---- the bout ----
+async function run(id) { while (!G.over && id === run.id) { labels();
+    if (G.phase === 'lead') { if (G.lead === ME) setLead(G, await myLead()); else { $('coming').innerHTML = `<div class="ttl" style="color:var(--red)">${G.f[HE].n.toUpperCase()} LEADS<small>he is choosing</small></div>`; await wait(350); setLead(G, bot.lead(G, rnd)); } }
+    else if (G.phase === 'answer') setAnswer(G, G.cur.k === ME ? bot.answer(G, rnd) : await myAnswer());
+    else if (G.phase === 'react') react(G, G.win.who === ME ? await myReact() : bot.react(G, rnd));
+    if (id !== run.id) return; await playNew(); }
+  if (id !== run.id) return; labels(); $('oh').textContent = G.winner < 0 ? 'A DRAW' : G.winner === ME ? 'YOU WIN' : `${G.f[HE].n.toUpperCase()} WINS`; $('os').textContent = `${G.how || 'level on the cards'} - cards ${G.score[ME]}-${G.score[HE]}, damage done ${G.f[ME].dealt} v ${G.f[HE].dealt}, knockdowns ${G.kds[ME]} v ${G.kds[HE]}`; $('over').style.display = 'flex'; }
+function start() { const seed = +(Q.get('seed') || Math.floor(Math.random() * 1e9) + 1); G = newGame($('pa').value, $('pb').value, seed); bot = oddsBot(+$('plv').value); rnd = rngOf(seed * 7 + 3); seen = 0; pickR = null;
+  live(); $('ev').innerHTML = ''; $('lt').textContent = 'THE EXCHANGE'; $('over').style.display = 'none'; $('acap').textContent = ''; window.f4 = { G: () => G }; run.id = (run.id || 0) + 1; idle(); run(run.id); }
+document.addEventListener('click', (e) => { const t = e.target; if (t.id === 'newb' || t.id === 'again') { start(); return; } if (!pickR || busy) return; const a = t.closest('[data-ans]'), re = t.closest('[data-re]'), st = t.closest('[data-step]'), rm = t.closest('[data-rm]'), c = t.closest('.ac.click[data-id]');
+  if (t.id === 'throw') done({ go: 1 }); else if (a) done({ ans: JSON.parse(a.dataset.ans) }); else if (re) done({ re: JSON.parse(re.dataset.re) }); else if (st) done({ step: st.dataset.step }); else if (rm) done({ rm: +rm.dataset.rm }); else if (c) done({ id: c.dataset.id }); });
+document.addEventListener('mouseover', (e) => { const t = e.target.closest('[data-tip]'), tp = $('tip'); if (!t) { tp.style.display = 'none'; return; } tp.innerHTML = t.dataset.tip; tp.style.display = 'block';
+  const s = fit.s || 1, st = $('stage').getBoundingClientRect(), r = t.getBoundingClientRect(), x = (r.left - st.left) / s, y = (r.top - st.top) / s; const w = r.width / s, card = t.closest('#cards .ac'); if (card) { tp.style.left = (x + w + 8 + 400 < 1920 ? x + w + 8 : x - 408) + 'px'; tp.style.top = Math.max(8, Math.min(937 - tp.offsetHeight, y)) + 'px'; return; }
+  tp.style.left = Math.max(8, Math.min(1920 - 410, x)) + 'px'; tp.style.top = (y > 520 ? Math.max(8, y - tp.offsetHeight - 10) : y + r.height / s + 10) + 'px'; });
+for (const id of ['pa', 'pb', 'plv']) $(id).addEventListener('change', start);
+fetch('img/anim/frames.json').then((r) => r.json()).then((j) => { RUNS = j.runs; CAM = j.camera || null; }).catch(() => {}).then(start);
+</script></body></html>

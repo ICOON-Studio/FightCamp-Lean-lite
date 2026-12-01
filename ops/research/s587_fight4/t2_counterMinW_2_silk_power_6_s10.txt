@@ -1,0 +1,14 @@
+FIGHT4_SIM n=30 seed=10 level=1 N=60 tune=counterMinW:2,silk.power:6 bouts=180 (18 s)
+win %: silk 33%, iron 59%, ghost 58%; ending early 34%, draws 0%
+how: the judges (level on rounds: more damage done) 10%, the judges 56%, knockout 31%, 3 knockdowns 3%
+a bout: knockdowns 0.7, crits a man 4.6, lead changes 14.6 of 26.5 exchanges, breaths 0.4, clinches 1.2, guard breaks 0.6, stamina left at the end 11%
+the lead: silk 56%, iron 39%, ghost 54%
+a man a bout: silk damage 68, thrown 34, landed 14, crits 3.7; iron damage 104, thrown 22, landed 10, crits 3.8; ghost damage 89, thrown 29, landed 16, crits 6.3
+punches 10308 (leader 8371): hit 30%, crit 16%, blocked 26%, slipped 8%, missed 17%, short 2%; body damage 14%
+answers: block 40%, trade 29%, slip 12%, roll 10%, clinch 6%, back 3%, none 1%
+windows a bout: counter 2.7, hurt 2.4, press 1.3; chosen: counter 2.7, press 1.3, keep 1.1, cover 0.4, fire 0.9, clinch 0.0, bank 0.0
+leads: 3 punches 15.3, 1 punches 7.8, step in 7.7, 2 punches 3.3, step back 1.4, a breath 0.4, step only 0.1, step circle 0.0
+punches a bout: bjab 13.6, jab 12.9, cross 10.1, hook 5.6, stiff 4.2, rhook 3.3, check 3.0, over 2.8, bhook 2.7, upper 2.0
+where: ghost leads at 1 5.4, ghost leads at 2 3.0, ghost leads at 3 1.5, ghost leads at 4 0.0, iron leads at 1 4.8, iron leads at 2 1.3, iron leads at 3 0.7, silk leads at 1 3.7, silk leads at 2 4.0, silk leads at 3 2.4, silk leads at 4 0.2
+pairs: silk v iron 37% of 60, silk v ghost 28% of 60, iron v ghost 55% of 60
+(18 s)

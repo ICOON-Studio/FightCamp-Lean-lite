@@ -1,0 +1,95 @@
+// FIGHT4 bots (S587). A bot is { lead(G, r), answer(G, r), react(G, r) } - one function for each decision of the open exchange.
+//  odds bot, level 1: weighs the SHOWN odds one step ahead. As leader it tries N plans against K answers drawn from the
+//    defender's habits so far (the row the page shows); as defender it fills the hidden punches from the leader's habits.
+//  odds bot, level 2 (the two-step thinker): expects the other man to be the level-1 bot - as leader it works out the
+//    answer a level-1 defender gives to each first punch; as defender it works out the combinations a level-1 leader likes.
+//  random: any legal option. LINES: fixed never-thinking lines (the floor: under 10% or the choices do not matter).
+// It never reads the hidden punches: every look-ahead of the defender replaces them with its own guess first.
+import { CARDS, TUNE, rngOf, dist, onRopes, stepsOf, punchesAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, dmgOf } from './fight4_rules.mjs';
+export const BOT = { N: 60, K: 6, M: 6, noise: 0.1, lead: 4, kd: 12, pos: 0.3, ropes: 2, pts: 2, prior: 1 };
+// where he stands: what his three best punches from here are worth, less what the other man's are (a one-step look-ahead cannot see the next exchange's range)
+const threat = (G, k) => punchesAt(G, k, dist(G)).map((id) => (dmgOf(G.f[k], CARDS[id]) * CARDS[id].hit) / 100).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
+const pos = (G, k) => threat(G, k) - threat(G, 1 - k);
+const pick = (list, r) => list[Math.floor(r() * list.length)];
+const seedOf = (r) => Math.floor(r() * 1e9) + 1;
+
+export function cloneG(G, seed) { const c = G.cur;
+  return { ...G, r: rngOf(seed), sim: 1, f: G.f.map((f) => ({ ...f })), x: [...G.x], score: [...G.score], kds: [...G.kds], kdR: [...G.kdR], roundDealt: [...G.roundDealt], pts: [...G.pts], flipAt: 0,
+    cur: c && { ...c, combo: [...c.combo], ans: c.ans && { ...c.ans }, thrown: [...c.thrown], landed: [...c.landed], prevJab: [...c.prevJab], bodyHit: [...c.bodyHit] }, win: G.win && { ...G.win } }; }
+const worth = (f) => f.head + 0.8 * f.body + 0.3 * f.gm + 0.5 * f.st;
+export function value(G, C, k) { const d = (i) => worth(C.f[i]) - worth(G.f[i]);
+  return d(k) - d(1 - k) + (C.over ? (C.winner === k ? 100 : C.winner < 0 ? 0 : -100) : BOT.lead * (C.lead === k ? 1 : -1))
+    + BOT.kd * ((C.kds[k] - G.kds[k]) - (C.kds[1 - k] - G.kds[1 - k])) + BOT.pts * ((C.pts[k] - G.pts[k]) - (C.pts[1 - k] - G.pts[1 - k])) + BOT.pos * (pos(C, k) - pos(G, k)) - BOT.ropes * (onRopes(C, k) ? 1 : 0); }
+// inside a look-ahead a reaction is settled by a rule of thumb (no recursion)
+function quick(C) { const w = C.win, f = C.f[w.who], o = w.opts;
+  if (w.kind === 'counter') return o[0];
+  if (w.kind === 'hurt') return o.find((x) => x.t === 'cover') || o.find((x) => x.t === 'clinch') || o[o.length - 1];
+  return f.st - CARDS[o[0].id].cost - TUNE.pressCost >= 2 ? o[0] : o[o.length - 1]; }
+const settle = (C) => { while (C.phase === 'react') react(C, quick(C)); return C; };
+
+export function plansOf(G) { const k = G.lead, f = G.f[k], out = [];
+  for (const step of stepsOf(G)) { const d = dist(G) + (step === 'in' ? -1 : step === 'back' ? 1 : 0), left = f.st - (step === 'none' ? 0 : 1), P = punchesAt(G, k, d).filter((id) => CARDS[id].cost <= left);
+    out.push({ step, combo: [] });
+    for (const a of P) { out.push({ step, combo: [a] }); for (const b of P) { if (b === a || CARDS[a].cost + CARDS[b].cost > left) continue; out.push({ step, combo: [a, b] });
+      for (const c of P) if (c !== a && c !== b && CARDS[a].cost + CARDS[b].cost + CARDS[c].cost <= left) out.push({ step, combo: [a, b, c] }); } } }
+  return out; }
+function some(list, n, r) { if (list.length <= n) return list; const a = [...list]; for (let i = 0; i < n; i++) { const j = i + Math.floor(r() * (a.length - i)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); }
+
+// what he will answer, drawn from his habits (u in 0..1 picks the same 'scenario' for every plan it is tried on)
+function habitAnswer(C, u) { const o = 1 - C.cur.k, A = answers(C), h = C.hab[o].ans, keys = [...new Set(A.map(ansKey))], w = keys.map((kk) => (h[kk] || 0) + BOT.prior), tot = w.reduce((a, b) => a + b, 0);
+  let x = u * tot, key = keys[keys.length - 1]; for (let i = 0; i < keys.length; i++) { x -= w[i]; if (x < 0) { key = keys[i]; break; } }
+  const same = A.filter((a) => ansKey(a) === key); return same[Math.floor(u * 997) % same.length]; }
+// the hidden punches, drawn from his habits (what he threw after what) - first punch and count are what the defender sees
+function guessCombo(G, r) { const cur = G.cur, k = cur.k, f = G.f[k], h = G.hab[k].follow, seen = cur.combo.slice(0, cur.i || 1), out = [...seen]; let left = f.st - (cur.i ? 0 : CARDS[seen[0]].cost);
+  while (out.length < cur.combo.length) { const prev = out[out.length - 1], P = punchesAt(G, k, dist(G)).filter((id) => !out.includes(id) && CARDS[id].cost <= left); if (!P.length) break;
+    const w = P.map((id) => ((h[prev] || {})[id] || 0) + BOT.prior), tot = w.reduce((a, b) => a + b, 0); let x = r() * tot, id = P[P.length - 1]; for (let i = 0; i < P.length; i++) { x -= w[i]; if (x < 0) { id = P[i]; break; } }
+    out.push(id); left -= CARDS[id].cost; }
+  return out; }
+
+function leadValue(G, plan, k, seeds, us, fixed) { let v = 0;
+  for (let i = 0; i < seeds.length; i++) { const C = cloneG(G, seeds[i]); setLead(C, plan); if (C.phase === 'answer') { const a = fixed && i % 3 !== 2 ? answers(C).find((x) => ansKey(x) === ansKey(fixed) && (x.id || '') === (fixed.id || '')) : null; setAnswer(C, a || habitAnswer(C, us[i])); }
+    v += value(G, settle(C), k); }
+  return v / seeds.length; }
+export function chooseLead(G, r, level = 1) { const k = G.lead, plans = some(plansOf(G), BOT.N, r), seeds = [], us = [], memo = new Map(); for (let i = 0; i < BOT.K; i++) { seeds.push(seedOf(r)); us.push(r()); }
+  let best = { step: 'none', combo: [] }, bv = -1e9;
+  for (const p of plans) { let fixed = null;
+    if (level > 1 && p.combo.length) { const key = p.step + p.combo[0] + p.combo.length; if (!memo.has(key)) { const C = cloneG(G, seedOf(r)); C.hab = G.hab; setLead(C, p); memo.set(key, C.phase === 'answer' ? chooseAnswer(C, r, 1) : null); } fixed = memo.get(key); }
+    const v = leadValue(G, p, k, seeds, us, fixed) + (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = p; } }
+  return best; }
+
+// every combination that fits what the defender sees, and how a level-1 leader would rate it (against MY habits, which he sees)
+function likelyCombos(G, r) { const cur = G.cur, k = cur.k, f = G.f[k], seen = cur.combo.slice(0, cur.i || 1), n = cur.combo.length, out = [];
+  const P = punchesAt(G, k, dist(G)).filter((id) => !seen.includes(id)), left = f.st - (cur.i ? 0 : CARDS[seen[0]].cost);
+  const rec = (c, l) => { if (c.length === n) { out.push(c); return; } for (const id of P) if (!c.includes(id) && CARDS[id].cost <= l) rec([...c, id], l - CARDS[id].cost); }; rec(seen, left);
+  if (out.length < 2) return out; const seeds = [seedOf(r), seedOf(r), seedOf(r), seedOf(r)], us = seeds.map(() => r());
+  const rated = out.map((c) => { let v = 0; for (let i = 0; i < seeds.length; i++) { const C = cloneG(G, seeds[i]); C.cur.combo = [...c]; if (C.phase === 'answer') setAnswer(C, habitAnswer(C, us[i])); v += value(G, settle(C), k); } return [v, c]; })   /* in a reaction window the look-ahead settles the window by the rule of thumb */.sort((a, b) => b[0] - a[0]);
+  return rated.slice(0, 3).map((x) => x[1]); }
+function scenarios(G, r, level, n) { const sc = []; if (level > 1 && G.cur.combo.length > (G.cur.i || 1)) { const top = likelyCombos(G, r); for (let i = 0; i < n; i++) sc.push((i < n / 2 ? top[0] : i < (5 * n) / 6 ? top[1] : null) || guessCombo(G, r)); }
+  else for (let i = 0; i < n; i++) sc.push(guessCombo(G, r)); return sc.filter(Boolean); }
+export function chooseAnswer(G, r, level = 1) { const cur = G.cur, o = 1 - cur.k, sc = scenarios(G, r, level, BOT.K), seeds = sc.map(() => seedOf(r)); let best = { t: 'none' }, bv = -1e9;
+  for (const a of answers(G)) { let v = 0; for (let i = 0; i < sc.length; i++) { const C = cloneG(G, seeds[i]); C.cur.combo = [...sc[i]]; setAnswer(C, a); v += value(G, settle(C), o); }
+    v = v / sc.length + (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = a; } }
+  return best; }
+export function chooseReact(G, r, level = 1) { const w = G.win, hidden = w.who !== G.cur.k, sc = hidden ? scenarios(G, r, level, BOT.M) : Array(BOT.M).fill(G.cur.combo), seeds = sc.map(() => seedOf(r)); let best = w.opts[w.opts.length - 1], bv = -1e9;
+  for (const c of w.opts) { let v = 0; for (let i = 0; i < sc.length; i++) { const C = cloneG(G, seeds[i]); C.cur.combo = [...sc[i]]; react(C, c); v += value(G, settle(C), w.who); }
+    v = v / sc.length + (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = c; } }
+  return best; }
+
+export const oddsBot = (level = 1) => ({ lead: (G, r) => chooseLead(G, r, level), answer: (G, r) => chooseAnswer(G, r, level), react: (G, r) => chooseReact(G, r, level) });
+export const randomBot = { lead: (G, r) => pick(plansOf(G), r), answer: (G, r) => pick(answers(G), r), react: (G, r) => pick(G.win.opts, r) };
+// fixed lines: the same thing every time. basic() = that combination, stepping in when it does not reach, shorter when he cannot pay.
+function basic(G, combo) { for (let n = combo.length; n > 0; n--) for (const step of ['none', 'in']) { const p = { step, combo: combo.slice(0, n) }; if (planLegal(G, p)) return p; } return planLegal(G, { step: 'in', combo: [] }) && dist(G) > 2 ? { step: 'in', combo: [] } : { step: 'none', combo: [] }; }
+const ans = (G, want) => answers(G).find((a) => want.some((w) => a.t === w.t && (!w.zone || a.zone === w.zone) && (!w.id || a.id === w.id))) || { t: 'none' };
+const last = (G) => G.win.opts[G.win.opts.length - 1];
+const line = (combo, want, re) => ({ lead: (G) => basic(G, combo), answer: (G) => ans(G, want), react: re || last });
+export const LINES = {
+  random: randomBot,
+  block: line(['jab', 'cross'], [{ t: 'block', zone: 'head' }]),
+  slip: line(['jab', 'cross'], [{ t: 'slip' }], (G) => G.win.opts[0]),
+  back: line(['jab', 'cross'], [{ t: 'back' }, { t: 'block', zone: 'head' }]),
+  trade: line(['jab', 'cross'], [{ t: 'trade', id: 'cross' }, { t: 'trade' }]),
+  clinch: line(['jab', 'cross'], [{ t: 'clinch' }, { t: 'block', zone: 'head' }]),
+  combo: line(['jab', 'cross', 'hook'], [{ t: 'block', zone: 'head' }], (G) => G.win.opts[0]),
+  body: line(['bjab', 'cross', 'jab'], [{ t: 'block', zone: 'body' }]),
+};
+export { odds };
