@@ -72,3 +72,7 @@ Two-step v one-step: 48-56.5% in every row (bar 70-85: unchanged, still OUT).
 readLine is the cost of slipEnd (+11). Against it: `slipTire:1` 46 (Silk 50, Iron 36, Ghost 53), `slipTire:2` 47 (Silk 60,
 Iron 27) - but the full round of slipTire:1 is OUT (above). `slipDull` (the same count paid in slip chance, not stamina)
 is the next try: `round_dullA.log` (8), `round_dullB.log` (12), `habits_dull_readLine_L1.txt`.
+
+`slipDull` results: 8 -> readLine 40 (Silk 51, Iron 23, Ghost 46); round 56.5 / 45.2 / 48.2 and 59.5 / 43.8 / 47.5, Silk v
+Iron 58.2 / 61.5, early 32.5 / 33.2. 12 -> readLine 35; round 57.2 / 48.5 / 45.0 and 57.5 / 41.0 / 51.5, Silk v Iron 59.5 /
+63.0. Both OUT on the two-step bot (the out-fighter over, or the pressure fighter under). Open: the always-slip habit at 53%.

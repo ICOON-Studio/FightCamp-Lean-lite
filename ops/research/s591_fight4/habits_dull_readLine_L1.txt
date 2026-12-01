@@ -1,0 +1,2 @@
+dull 8: HABIT readLine: wins 40% of 480; silk 51% (v iron 61%, v ghost 41%); iron 23% (v silk 18%, v ghost 28%); ghost 46% (v silk 39%, v iron 54%); ending early 47%
+dull 12: HABIT readLine: wins 35% of 480; silk 44% (v iron 65%, v ghost 24%); iron 20% (v silk 13%, v ghost 28%); ghost 41% (v silk 28%, v iron 55%); ending early 58%

@@ -1,0 +1,157 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Puncher's Chance - the week before the bout (RUNDESIGN1 mock-up)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#120e0b;font-family:"Segoe UI",Arial,sans-serif;color:#f3e9dc}
+.scene{position:absolute;inset:0;background:
+ radial-gradient(ellipse 900px 520px at 50% 18%,rgba(255,196,120,.22),transparent 70%),
+ radial-gradient(ellipse 700px 400px at 15% 85%,rgba(120,60,30,.35),transparent 70%),
+ linear-gradient(180deg,#2a1d14 0%,#1a120d 55%,#0e0a08 100%)}
+.scene:before{content:"";position:absolute;left:0;right:0;top:640px;height:440px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 120px,transparent 120px 240px);transform:perspective(600px) rotateX(55deg);transform-origin:top}
+.lamp{position:absolute;left:930px;top:0;width:60px;height:40px;background:#3a2a1c;border-radius:0 0 30px 30px;box-shadow:0 30px 120px 40px rgba(255,190,110,.25)}
+.bag{position:absolute;right:70px;top:60px;width:90px;height:300px;border-radius:40px;background:linear-gradient(90deg,#5a1d16,#8c2f22 45%,#4a1610);opacity:.55}
+.bag:before{content:"";position:absolute;left:43px;top:-60px;width:4px;height:60px;background:#444}
+/* the road */
+.road{position:absolute;left:0;right:0;top:28px;display:flex;justify-content:center;align-items:center;gap:0}
+.rung{display:flex;flex-direction:column;align-items:center;width:150px}
+.rung .dots{display:flex;gap:10px}
+.dot{width:26px;height:26px;border-radius:50%;border:3px solid #8a7560;background:#1d1510}
+.dot.w{background:#d9a441;border-color:#f1c76a}
+.dot.l{background:#7c2a22;border-color:#c0473a}
+.dot.now{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.18),0 0 18px rgba(255,220,150,.8);animation:p 1.4s infinite}
+@keyframes p{50%{box-shadow:0 0 0 8px rgba(255,255,255,.05),0 0 26px rgba(255,220,150,1)}}
+.rung .nm{margin-top:8px;font-size:17px;letter-spacing:2px;text-transform:uppercase;color:#cdb79c}
+.rung.cur .nm{color:#fff;font-weight:700}
+.link{width:60px;height:3px;background:#5d4b3a;margin-bottom:26px}
+.belt{font-size:30px;margin-bottom:0}
+.record{position:absolute;right:60px;top:34px;font-size:22px;color:#cdb79c}
+.record b{color:#fff;font-size:30px}
+.lives{position:absolute;left:60px;top:34px;font-size:20px;color:#cdb79c}
+.lives span{display:inline-block;width:20px;height:20px;border-radius:50%;background:#c0473a;margin-left:6px;vertical-align:-3px}
+.lives span.gone{background:#3a2a22;border:2px solid #6a4a3a}
+h1{position:absolute;left:0;right:0;top:132px;text-align:center;font-size:44px;letter-spacing:6px;font-weight:800;text-transform:uppercase;text-shadow:0 3px 12px #000}
+h1 small{display:block;font-size:20px;letter-spacing:3px;font-weight:400;color:#cdb79c;margin-top:6px}
+/* cards */
+.card{position:absolute;background:linear-gradient(180deg,#2d2119,#1c140f);border:2px solid #6d5640;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.6);overflow:hidden}
+.card .art{height:250px;position:relative;overflow:hidden}
+.card .art i{position:absolute;right:12px;bottom:8px;font-style:normal;font-size:13px;color:rgba(255,255,255,.45);letter-spacing:1px}
+.card .name{font-size:30px;font-weight:800;padding:16px 22px 6px;letter-spacing:1px}
+.card ul{list-style:none;padding:4px 22px 0}
+.card li{font-size:21px;line-height:1.55;color:#e9dccb}
+.card li em{font-style:normal;color:#9fe08a;font-weight:700}
+.card li.bad em{color:#ff8a78}
+.btn{position:absolute;left:22px;right:22px;bottom:20px;height:62px;border-radius:12px;background:linear-gradient(180deg,#e0ad4a,#b9832c);color:#1d130b;font-size:24px;font-weight:800;letter-spacing:2px;display:flex;align-items:center;justify-content:center;text-transform:uppercase;box-shadow:0 4px 0 #6d4a17}
+.pick{width:360px;height:640px;top:236px}
+.pick:hover{transform:translateY(-8px);border-color:#f1c76a}
+.p1{left:410px}.p2{left:795px}.p3{left:1180px}
+.p1 .art{background:radial-gradient(circle at 60% 45%,#c46a3a 0 60px,transparent 62px),radial-gradient(circle at 40% 55%,#8c2f22 0 46px,transparent 48px),linear-gradient(135deg,#4b2a1a,#22140d)}
+.p2 .art{background:radial-gradient(ellipse 160px 60px at 50% 70%,#2c4a5e,transparent),radial-gradient(circle at 50% 30%,rgba(255,230,180,.45),transparent 50%),linear-gradient(180deg,#1d2a33,#0e1419)}
+.p3 .art{background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 3px,transparent 3px 6px),radial-gradient(ellipse 120px 150px at 50% 60%,#3a3a3a,transparent),linear-gradient(180deg,#26313a,#12171b)}
+.tag{display:inline-block;margin:14px 0 0 22px;padding:4px 12px;border-radius:20px;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.tag.new{background:#2f6b2a;color:#dff7d6}
+.tag.need{background:#7c2a22;color:#ffe1dc}
+/* you and him */
+.side{width:420px;height:640px;top:236px}
+.you{left:40px;width:340px}.him{left:1730px;width:0}
+.him{left:auto;right:-470px}
+.you .art{height:330px;background:radial-gradient(ellipse 110px 150px at 50% 62%,#7a5a44,transparent 70%),radial-gradient(circle at 50% 30%,#9a7458 0 52px,transparent 54px),linear-gradient(180deg,#3b2a1e,#1a120c)}
+.vs .art{height:330px;background:radial-gradient(ellipse 120px 160px at 50% 62%,#5a3a32,transparent 70%),radial-gradient(circle at 50% 30%,#7d5446 0 56px,transparent 58px),linear-gradient(180deg,#3a1d18,#170c0a)}
+.who{position:absolute;top:14px;left:18px;font-size:16px;letter-spacing:3px;color:#cdb79c;text-transform:uppercase;z-index:2}
+.hurt{position:absolute;left:120px;top:96px;width:30px;height:12px;background:#c0473a;border-radius:6px;transform:rotate(-20deg);box-shadow:0 0 10px #ff6a50}
+.vs{width:320px;height:640px;top:236px;left:1565px}
+/* hand strip */
+.hand{position:absolute;left:410px;top:906px;width:1140px;height:150px;display:flex;gap:10px;align-items:flex-end}
+.hand .lbl{position:absolute;left:0;top:-30px;font-size:16px;letter-spacing:3px;color:#cdb79c;text-transform:uppercase}
+.mini{width:128px;height:128px;border-radius:10px;background:linear-gradient(180deg,#3a2b20,#241a13);border:2px solid #6d5640;display:flex;flex-direction:column;justify-content:flex-end;padding:8px;font-size:16px;font-weight:700}
+.mini span{font-size:13px;font-weight:400;color:#cdb79c}
+.mini.style{border-color:#d9a441}
+.mini.open{border:2px dashed #9fe08a;background:rgba(80,140,70,.12);color:#9fe08a;align-items:center;justify-content:center;text-align:center}
+.foot{position:absolute;left:1565px;top:906px;width:320px;font-size:18px;color:#cdb79c;line-height:1.5}
+</style></head><body>
+<div class="scene"></div>
+
+<div class="lives" title="Three losses end the road. You have lost once.">Losses left <span></span><span></span><span class="gone"></span></div>
+<div class="road" title="The road: two bouts a rung. Win the title bout to win the road.">
+ <div class="rung"><div class="dots"><div class="dot w"></div><div class="dot w"></div></div><div class="nm">Club</div></div>
+ <div class="link"></div>
+ <div class="rung cur"><div class="dots"><div class="dot l"></div><div class="dot w"></div><div class="dot now"></div></div><div class="nm">Regional</div></div>
+ <div class="link"></div>
+ <div class="rung"><div class="dots"><div class="dot"></div><div class="dot"></div></div><div class="nm">National</div></div>
+ <div class="link"></div>
+ <div class="rung"><div class="dots"><div class="dot" style="width:34px;height:34px"></div></div><div class="nm">Title</div></div>
+</div>
+<div class="record">Record <b>3-1</b></div>
+
+<h1>Fight week<small>Pick one. Then the bell.</small></h1>
+
+<div class="card side you" title="Your fighter. The red mark is what you carry from the last bout.">
+ <div class="art"><div class="who">You</div><div class="hurt"></div><i>painting</i></div>
+ <div class="name">Silk</div>
+ <ul>
+  <li>Out-fighter</li>
+  <li class="bad"><em>Cut eye</em></li>
+  <li class="bad">Head <em>80%</em> at the bell</li>
+  <li>Hand <em>7 of 8</em></li>
+ </ul>
+</div>
+
+<div class="card pick p1" title="Pad work all week. The Overhand joins your hand: 9 damage, hits 62%, crit 20%, costs 3 stamina. The cut stays: his crits on your head +5.">
+ <div class="art"><i>painting: pads at night</i></div>
+ <span class="tag new">New card</span>
+ <div class="name">Learn the Overhand</div>
+ <ul>
+  <li>9 damage</li>
+  <li>Costs 3 stamina</li>
+  <li>Fills your open slot</li>
+  <li class="bad"><em>Cut eye</em> stays</li>
+ </ul>
+ <div class="btn">Train it</div>
+</div>
+
+<div class="card pick p2" title="A week off. Head back to 100% at the bell, the cut eye closes. Nothing new in your hand.">
+ <div class="art"><i>painting: ice and a quiet room</i></div>
+ <span class="tag need">You are hurt</span>
+ <div class="name">Rest</div>
+ <ul>
+  <li>Head <em>100%</em> at the bell</li>
+  <li>Cut eye <em>healed</em></li>
+  <li>Nothing new</li>
+ </ul>
+ <div class="btn">Rest</div>
+</div>
+
+<div class="card pick p3" title="Watch his last fights. Two more of his habits are shown before the bell and on his side of the fight screen.">
+ <div class="art"><i>painting: tape on an old TV</i></div>
+ <div class="name">Study his tape</div>
+ <ul>
+  <li>See <em>2 more</em> of his habits</li>
+  <li>Known now: 1 of 3</li>
+  <li class="bad"><em>Cut eye</em> stays</li>
+ </ul>
+ <div class="btn">Watch</div>
+</div>
+
+<div class="card vs" title="Your next man. Beat him and you fight for the regional belt's spot at the national rung.">
+ <div class="art"><div class="who">Next</div><i>painting</i></div>
+ <div class="name">Anvil Mareck</div>
+ <ul>
+  <li>Pressure fighter</li>
+  <li>Record 9-2</li>
+  <li>Win: <em>National</em></li>
+  <li>Known: <em>blocks every jab</em></li>
+ </ul>
+</div>
+
+<div class="foot">He sees red when hurt.<br>Two habits still unknown.</div>
+<div class="hand" title="Your hand in the next bout. Gold = your style's cards. The open slot takes a new card.">
+ <div class="lbl">Your hand</div>
+ <div class="mini">Jab<span>3 dmg</span></div>
+ <div class="mini">Body Jab<span>2 dmg</span></div>
+ <div class="mini">Cross<span>5 dmg</span></div>
+ <div class="mini">Left Hook<span>7 dmg</span></div>
+ <div class="mini style">Stiff Jab<span>3 dmg</span></div>
+ <div class="mini style">Check Hook<span>6 dmg</span></div>
+ <div class="mini">Guard<span>1 stamina</span></div>
+ <div class="mini open">open<br>slot</div>
+</div>
+</body></html>

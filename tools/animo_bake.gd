@@ -1,0 +1,186 @@
+extends "res://tools/owned_mocap_bake.gd"
+## ANIMOANS1 (S591, ops/research/TASK_ANIMOANS1.md): THE ANIMO PACK'S BIPED RIG ON OUR BOXER.
+## The bought "Boxing Additional" pack (assets/anim/animo_boxing/AA_Boxing_Additional_Motion.fbx, 121 takes, paid, not in
+## git) is on a 3ds Max Biped rig ("Robot:Bip01 Pelvis ..."; Godot reads it as "Robot_Bip01 Pelvis"). This is the
+## owned-mocap route (tools/owned_mocap_bake.gd: the MoCap Online pack's route, plant + fit + smooth onto a MetaHuman)
+## with one more name table, BIPED, and a take picked by name (the parent takes the longest take of a file).
+## The FBX is read RAW (FBXDocument at run time, ~1 s for the whole pack): nothing is imported, nothing is copied.
+## Output: one Animation per take, bone-name tracks, Hips as a delta from the rest (FightClips._add_baked reads it), saved
+## OUTSIDE the repo by default (E:/FightCamp/wt_tmp/animo_baked/animo_<take>.res): anything baked from the paid pack
+## stays out of git and out of FightClips' auto-loaded folder.
+##   <godot> --headless --audio-driver Dummy --path . --script res://tools/animo_bake.gd -- takes=Basic_Guard,Lay_Back
+##       [dir=<abs dir>] [glb=mh_boxer_10] [amount=<0..1>] [list]
+## amount=0.5: the take's move at half size - every bone's turn and every tracked point eased from the take's FIRST pose
+## toward each key by that share (a crouch half as deep, the stance kept); saved as animo_<take>_a<percent>.res.
+## A take is named by the end of its name in the file (AA_Boxing_Philly_Shell_Lay_Back = Lay_Back); "Guard" alone means
+## the Philly shell guard (Basic_Guard is the other). Prints ANIMO_BAKE <take> -> <file> and ANIMO_BAKE DONE errors=<n>.
+
+const FBX_PATH := "res://assets/anim/animo_boxing/AA_Boxing_Additional_Motion.fbx"
+const OUT_DEF := "E:/FightCamp/wt_tmp/animo_baked"
+## Biped -> our names (LAYERS1_RESULT.md item 2). Four Biped spines on our three: the top one carries the chest, so
+## UpperChest = Spine3 and Chest = Spine2 (the retarget reads each mapped bone's WORLD turn, so the in-between spine
+## only spreads the bend).
+const BIPED := {
+	"Hips": "Bip01 Pelvis", "Spine": "Bip01 Spine", "Chest": "Bip01 Spine2", "UpperChest": "Bip01 Spine3",
+	"Neck": "Bip01 Neck", "Head": "Bip01 Head", "HeadTop": "Bip01 HeadNub",
+	"LeftShoulder": "Bip01 L Clavicle", "LeftUpperArm": "Bip01 L UpperArm", "LeftLowerArm": "Bip01 L Forearm",
+	"LeftHand": "Bip01 L Hand", "LeftHandEnd": "Bip01 L Finger2",
+	"RightShoulder": "Bip01 R Clavicle", "RightUpperArm": "Bip01 R UpperArm", "RightLowerArm": "Bip01 R Forearm",
+	"RightHand": "Bip01 R Hand", "RightHandEnd": "Bip01 R Finger2",
+	"LeftUpperLeg": "Bip01 L Thigh", "LeftLowerLeg": "Bip01 L Calf", "LeftFoot": "Bip01 L Foot", "LeftToes": "Bip01 L Toe0",
+	"LeftToesEnd": "Bip01 L Toe0Nub",
+	"RightUpperLeg": "Bip01 R Thigh", "RightLowerLeg": "Bip01 R Calf", "RightFoot": "Bip01 R Foot", "RightToes": "Bip01 R Toe0",
+	"RightToesEnd": "Bip01 R Toe0Nub",
+}
+
+var _scene: Node = null
+var _take_name := ""
+var _amount := 1.0
+
+
+func _initialize() -> void:
+	var args := {}
+	var flags: Array = []
+	for a in OS.get_cmdline_user_args():
+		var s := str(a)
+		if s.contains("="):
+			args[s.get_slice("=", 0)] = s.substr(s.find("=") + 1)
+		else:
+			flags.append(s)
+	Fit.room_soft = float(args.get("room", str(Fit.ROOM)))
+	Fit.room_hard = float(args.get("hard", str(Fit.HARD_ROOM)))
+	_facing = str(args.get("facing", "1")) != "0"
+	_pin = str(args.get("pin", "1")) != "0"
+	_smooth = str(args.get("smooth", "1")) != "0"
+	_amount = clampf(float(args.get("amount", "1")), 0.0, 1.0)
+	if not _load_pack():
+		quit(1)
+		return
+	var ap := _scene.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+	if flags.has("list"):
+		for nm in ap.get_animation_list():
+			print("ANIMO_BAKE take %s %.3f s" % [nm, ap.get_animation(nm).length])
+		quit(0)
+		return
+	var dir := str(args.get("dir", OUT_DEF))
+	DirAccess.make_dir_recursive_absolute(dir)
+	var errors := 0
+	for take in str(args.get("takes", "Basic_Guard")).split(",", false):
+		_take_name = _resolve(ap, str(take))
+		if _take_name == "":
+			print("ANIMO_BAKE FAIL no take ends with %s" % take)
+			errors += 1
+			continue
+		var src := _from_fbx(FBX_PATH, 0.0, -1.0)
+		if src.is_empty():
+			errors += 1
+			continue
+		src["hold"] = []
+		var stem := str(take) if _amount >= 1.0 else "%s_a%d" % [take, int(round(_amount * 100))]
+		var out := dir.path_join("animo_%s.res" % stem)
+		var e := _bake(src, out, str(args.get("glb", "mh_boxer_10")), "animo_" + stem)
+		errors += e
+		print("ANIMO_BAKE %s (%s) -> %s err=%d" % [take, _take_name, out, e])
+	print("ANIMO_BAKE DONE errors=%d" % errors)
+	quit(1 if errors else 0)
+
+
+func _load_pack() -> bool:
+	var doc := FBXDocument.new()
+	var st := FBXState.new()
+	if doc.append_from_file(ProjectSettings.globalize_path(FBX_PATH), st) != OK:
+		print("ANIMO_BAKE FAIL cannot read ", FBX_PATH)
+		return false
+	_scene = doc.generate_scene(st)
+	root.add_child(_scene)
+	return true
+
+
+## Guard = the Philly shell guard; any other name = the one take whose name ends with "_<name>".
+static func _resolve(ap: AnimationPlayer, take: String) -> String:
+	var hits: Array = []
+	for nm in ap.get_animation_list():
+		if str(nm).ends_with("_" + take):
+			hits.append(str(nm))
+	if hits.size() > 1:
+		hits = hits.filter(func(n) -> bool: return str(n).contains("Philly"))
+	return str(hits[0]) if hits.size() == 1 else ""
+
+
+static func _biped(n: String) -> String:
+	var i := n.find("Bip01")
+	return n.substr(i) if i >= 0 else n
+
+
+## The parent's reader (world turn of each mapped bone from its rest, positions of the tracked joints, 30 fps) on the
+## named take of the pack already in memory, with the Biped names.
+func _from_fbx(path: String, t0: float, t1: float) -> Dictionary:
+	var skel := _scene.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	var ap := _scene.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+	var anim := ap.get_animation(_take_name)
+	var names := {}
+	for i in skel.get_bone_count():
+		names[_biped(skel.get_bone_name(i))] = i
+	var idx := {}
+	for ours in BIPED:
+		if names.has(BIPED[ours]):
+			idx[ours] = names[BIPED[ours]]
+	for need in MAPPED:
+		if not idx.has(need):
+			print("ANIMO_BAKE FAIL the rig has no bone for %s (%s)" % [need, BIPED.get(need, "?")])
+			return {}
+	var tr := {}
+	for t in anim.get_track_count():
+		var p := anim.track_get_path(t)
+		if p.get_subname_count() == 0:
+			continue
+		var b := skel.find_bone(str(p.get_subname(0)))
+		if b >= 0:
+			tr["%d|%d" % [b, anim.track_get_type(t)]] = t
+	var sg := _chain_xf(skel)
+	var rest_g := []
+	for i in skel.get_bone_count():
+		rest_g.append(sg * skel.get_bone_global_rest(i))
+	var rest := {}
+	for ours in idx:
+		rest[ours] = (rest_g[idx[ours]] as Transform3D).origin
+	var end := anim.length if t1 < 0.0 else minf(t1, anim.length)
+	var frames := []
+	var t := t0
+	while t <= end + 0.0001:
+		var g := []
+		g.resize(skel.get_bone_count())
+		for i in skel.get_bone_count():
+			var pos := skel.get_bone_rest(i).origin
+			var rot := skel.get_bone_rest(i).basis.get_rotation_quaternion()
+			var scl := skel.get_bone_rest(i).basis.get_scale()
+			var k := "%d|%d" % [i, Animation.TYPE_POSITION_3D]
+			if tr.has(k):
+				pos = anim.position_track_interpolate(tr[k], t)
+			k = "%d|%d" % [i, Animation.TYPE_ROTATION_3D]
+			if tr.has(k):
+				rot = anim.rotation_track_interpolate(tr[k], t)
+			k = "%d|%d" % [i, Animation.TYPE_SCALE_3D]
+			if tr.has(k):
+				scl = anim.scale_track_interpolate(tr[k], t)
+			var local := Transform3D(Basis(rot).scaled(scl), pos)
+			var par := skel.get_bone_parent(i)
+			g[i] = (g[par] as Transform3D) * local if par >= 0 else local
+		var D := {}
+		var P := {}
+		for ours in MAPPED:
+			var w := (sg * (g[idx[ours]] as Transform3D)).basis.get_rotation_quaternion()
+			D[ours] = (w * (rest_g[idx[ours]] as Transform3D).basis.get_rotation_quaternion().inverse()).normalized()
+		for j in TRACKED:
+			P[j] = (sg * (g[idx[j]] as Transform3D)).origin
+		frames.append({"D": D, "P": P})
+		t += 1.0 / FPS
+	if _amount < 1.0 and frames.size() > 1:
+		var f0: Dictionary = frames[0]
+		for f in frames:
+			for b in f["D"]:
+				f["D"][b] = (f0["D"][b] as Quaternion).slerp(f["D"][b] as Quaternion, _amount).normalized()
+			for j in f["P"]:
+				f["P"][j] = (f0["P"][j] as Vector3).lerp(f["P"][j] as Vector3, _amount)
+	print("ANIMO_BAKE source %s: %.2f s, %d frames, %d tracks, amount %.2f" % [_take_name, anim.length, frames.size(), anim.get_track_count(), _amount])
+	return {"name": _take_name, "rest": rest, "frames": frames}

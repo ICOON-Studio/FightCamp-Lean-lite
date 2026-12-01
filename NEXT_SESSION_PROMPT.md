@@ -26,6 +26,35 @@
 - CARDS, v0.591.4-.6: a target figure on every punch card (`zoneIcon`: head / body / legs ready for kicks, his words:
   "same for everything kick,knees,elbows"), answer cards say SLIPPED / FAILED / NO COVER with "rolled N, needed M or
   less", his ONE answer is a card once and "the same Slip" after, the judges' line moved to the tooltip.
+- HIS VERDICT AND A SCOPE CHANGE (2 Dec, 00:05): "fight is not that bad , but i want to see it with kicks and wrestle
+  and submisions , you can start both" (both = the card art and the design behind the fight). THREE CONSOLE WORKERS
+  RUNNING (terminal tabs c1, c2, c3 of the S591 session; collect by result page):
+  ANIMOANS1 (`docs/ANIMOANS1_RESULT.md`, sheets `ops/previews/s591_animoans1/`: the bought Animo pack baked onto our
+  boxer, slip / roll / block pictures against a punch - wire them into fight4.html after looking);
+  FIGHT4MMA0 (`docs/FIGHT4MMA0_RESULT.md`, map `ops/research/FIGHT4MMA_MAP_S591.md`, greybox `fight4m_*.mjs`: kicks +
+  a LEGS bar, takedown, ground, submissions - then two fresh critics at 8 / 8, then the page);
+  RUNDESIGN1 (`docs/RUNDESIGN1_RESULT.md`, map `ops/research/RUNDESIGN1_MAP.md`, a mock-up: the game between bouts -
+  two fresh critics at 8 / 8 before it reaches his board).
+  CARD ART: style sample made with Ludo (4.5 credits, 602 left, plan to ~11 Dec): `ops/previews/s591_cardart/` - nine
+  HE PICKED "Cel-shaded". The set is made: `ops/previews/s591_cardart/set/` (19 cards x 2 takes, in the style of
+  `jab_cel.png` through `ludo image generate-with-style`; `batch.sh <name ...>` remakes any; NOT in git - previews are
+  ignored: copy the picks to `proto/twohands/img/cards/` when they go on the page). My picks: bjab v1, cross v1, stiff v1,
+  over v2, upper v1, bhook v2, blockhigh v1, blocklow v1, roll v2, back v2, trade v1, clinch v1, stepin v1, circle v1,
+  guard v2 (v1 has red gloves on the blue man), takeit v1, plus jab_cel and slip_cel. WEAK: hook, rhook and check
+  still read as straight punches; he added "also uppercut is not looking good". A longer pose prompt made them WORSE
+  (headless torsos, the style drifts). WHAT WORKS: repaint OUR OWN contact frame - crop `proto/twohands/img/anim/
+  <run>_6.webp` waist up, then `ludo image edit --image pose/<n>.png --reference-image jab_cel.png --image-type
+  card-art` with "keep the pose exactly" (one "AI server error" in two tries: retry once), then mirror so blue is on
+  the left. Results in `ops/previews/s591_cardart/picks/` (hookP, rhookP, upperP-v1; sheetP4): right hook good, left
+  hook is our long looping hook, uppercut usable - HIS EYES OWED. The fighters' faces differ from the first set (the
+  red man's skin): repaint the WHOLE set this way if he likes it. Ludo: 568 credits left.
+  He also asked "should we working onthe hud too ?" - proposed: one mock-up of the whole fight screen (HUD + cards with
+  art) before building. NEXT: the card layout with its picture on fight4.html (his eyes).
+  SLIP TIRING, final: slipDull 8 = habit 53 -> 40, L1 56.5 / 45 / 48, L2 59.5 / 44 / 47.5 (Silk v Iron 61.5);
+  slipDull 12 = L2 Iron 41, Silk v Iron 63. Both OUT on the two-step bot. slipEnd stays ON; the always-slip habit
+  (53%) is the open cost.
+  SLIP TIRING (`slipTire:1`) is OUT (the pressure fighter 40-41%); `slipDull` 8 / 12 was running at 00:10
+  (`round_dullA.log`, `round_dullB.log`, `ops/research/s591_fight4/habits_dull_readLine_L1.txt`).
 - TRADE PICTURES, v0.591.2 (item 6's draw order): `python proto/twohands/tools/layers_front.py` reads who was in
   front in each take from the shipped pictures (20 runs, the ones filled from solo renders) -> `img/layers/front.json`;
   `playTrade` orders the two layers per frame by it (`frontOf`). Jab = behind his head, cross = in front, body punches
