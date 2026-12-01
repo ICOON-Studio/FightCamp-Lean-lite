@@ -4,6 +4,9 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.591.5', date: '2026-12-01', items: [
+    'fight4.html: ONE ANSWER, SHOWN ONCE. In the two rows of the exchange his answer (Slip, Block high ...) is a full card only under the first punch, with "ONE answer, 1 stamina"; under the next punches it reads "the same Slip - rolled again for this punch". It used to look like three separate picks.',
+  ] },
   { v: '0.591.4', date: '2026-12-01', items: [
     'fight4.html: EVERY CARD SHOWS ITS TARGET (owner: "you need to show which part of the body each punch targets"). A small figure on every punch card - in your hand, in his shown card, in the two rows of the exchange and in the strip - with the part it goes for lit orange: head or body (legs are ready for kicks and knees). A Block shows the part it covers in green.',
     'fight4.html: WHY A PUNCH GOT THROUGH, in plain words. An answer is rolled against EACH punch on its own: its card now says SLIPPED / BLOCKED / FAILED with "rolled 100, needed 54 or less", or NO COVER with the reason ("covers the body, not the head", "a slip beats straight punches only").',

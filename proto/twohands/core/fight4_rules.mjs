@@ -121,7 +121,7 @@ export function odds(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c =
 
 // THE LEADER: one step or none, then up to 3 different punches that reach from there.
 /* COOLDOWN1: how many exchanges card id sits out after f threw it (how: 'counter' when it was his counter) */
-export const CD_STYLE = { out: (c) => (c.line === 'straight' ? -1 : 0), press: (c) => (c.line !== 'straight' || c.zone === 'body' ? -1 : 0), counter: (c, how) => (how === 'counter' ? -9 : 0) };
+export const CD_STYLE = { out: (c) => (c.line === 'straight' && (TUNE.cdStyle < 2 || c.w === 1) ? -1 : 0),   /* cdStyle 2 (S591, after cdStyle 1 put the out-fighter at 59-60% on the two-step bot): only his LIGHT straight punches come back sooner */ press: (c) => (c.line !== 'straight' || c.zone === 'body' ? -1 : 0), counter: (c, how) => (how === 'counter' ? -9 : 0) };
 export const cdFor = (f, id, how) => (TUNE.cd ? Math.max(0, [0, TUNE.cdL, TUNE.cdM, TUNE.cdH][CARDS[id].w] + (TUNE.cdStyle && CD_STYLE[f.style] ? CD_STYLE[f.style](CARDS[id], how) : 0)) : 0);
 export const cdLeft = (f, id) => (f.cd && f.cd[id]) || 0;
 export const stepsOf = (G, k = G.lead) => { const d = dist(G), s = ['none']; if (G.f[k].st >= 1) { if (d > 1) s.push('in'); if (!onRopes(G, k) && d < 4) s.push('back'); if (onRopes(G, k)) s.push('circle'); } return s; };
