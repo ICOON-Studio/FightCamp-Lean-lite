@@ -6,7 +6,7 @@
 //  random: any legal option. LINES: fixed never-thinking lines (the floor: under 10% or the choices do not matter).
 // It never reads the hidden punches: every look-ahead of the defender replaces them with its own guess first.
 import { CARDS, TUNE, rngOf, dist, onRopes, stepsOf, punchesAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, dmgOf, seenKey } from './fight4_rules.mjs';
-export const BOT = { N: 60, K: 6, M: 6, noise: 0.1, lead: 4, kd: 12, pos: 0.3, ropes: 2, pts: 2, prior: 1, see: 4, pb: 1, pr: 1 };   /* see (S588): what he answered to THIS kind of first punch counts `see` times what he answered overall (0 = the S587 bot, which a man who always blocks where the first punch goes beat 80-95% as the pressure fighter's opponent) */
+export const BOT = { N: 60, K: 6, M: 6, noise: 0.1, lead: 4, kd: 12, pos: 0.3, ropes: 2, pts: 2, prior: 1, see: 4, pb: 1, pr: 1, gen: 0, genR: -1, trust: 0 };   /* see (S588): what he answered to THIS kind of first punch counts `see` times what he answered overall (0 = the S587 bot, which a man who always blocks where the first punch goes beat 80-95% as the pressure fighter's opponent) */
 // where he stands: what his three best punches from here are worth, less what the other man's are (a one-step look-ahead cannot see the next exchange's range)
 const threat = (G, k) => punchesAt(G, k, dist(G)).map((id) => (dmgOf(G.f[k], CARDS[id]) * CARDS[id].hit) / 100).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
 const pos = (G, k) => threat(G, k) - threat(G, 1 - k);
@@ -36,8 +36,11 @@ export function plansOf(G) { const k = G.lead, f = G.f[k], out = [];
 function some(list, n, r) { if (list.length <= n) return list; const a = [...list]; for (let i = 0; i < n; i++) { const j = i + Math.floor(r() * (a.length - i)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); }
 
 // what he will answer, drawn from his habits (u in 0..1 picks the same 'scenario' for every plan it is tried on)
-function habitAnswer(C, u) { const o = 1 - C.cur.k, A = answers(C), h = C.hab[o].ans, hs = (BOT.see && C.hab[o].see[seenKey(C.cur.combo[0])]) || {}, keys = [...new Set(A.map(ansKey))], c0 = CARDS[C.cur.combo[0]], right = c0.line === 'straight' ? 'slip' : c0.line === 'hook' ? 'roll' : '',
-    w = keys.map((kk) => (h[kk] || 0) + BOT.see * (hs[kk] || 0) + BOT.prior * (kk === 'block:' + c0.zone ? BOT.pb : kk === right ? BOT.pr : 1)),   /* pb / pr (S588): before he has shown a habit, the bot expects a sensible man - one who blocks where the first punch goes (pb) or makes the right read of its line (pr) - more often than any other answer */ tot = w.reduce((a, b) => a + b, 0);
+const rightOf = (line) => (line === 'straight' ? 'slip' : line === 'hook' ? 'roll' : '');
+// the pattern across kinds (S589, BOT.gen): how often he blocked WHERE THE FIRST PUNCH WENT, and how often he made the right read of its line, against every OTHER kind of first punch he was shown
+export function pattern(see, sk0) { let bz = 0, rr = 0; for (const sk in see) { if (sk === sk0) continue; const [zone, line] = sk.split(':'); bz += see[sk]['block:' + zone] || 0; rr += see[sk][rightOf(line)] || 0; } return [bz, rr]; }
+export function habitAnswer(C, u) { const o = 1 - C.cur.k, A = answers(C), h = C.hab[o].ans, sk0 = seenKey(C.cur.combo[0]), hs = (BOT.see && C.hab[o].see[sk0]) || {}, keys = [...new Set(A.map(ansKey))], c0 = CARDS[C.cur.combo[0]], right = rightOf(c0.line), [bz, rr] = BOT.gen || BOT.genR > 0 ? pattern(C.hab[o].see, sk0) : [0, 0],
+    w = keys.map((kk) => (h[kk] || 0) + BOT.see * (hs[kk] || 0) + (kk === 'block:' + c0.zone ? BOT.gen * bz : kk === right ? (BOT.genR < 0 ? BOT.gen : BOT.genR) * rr : 0) + BOT.prior * (kk === 'block:' + c0.zone ? BOT.pb : kk === right ? BOT.pr : 1)),   /* pb / pr (S588): before he has shown a habit, the bot expects a sensible man - one who blocks where the first punch goes (pb) or makes the right read of its line (pr) - more often than any other answer */ tot = w.reduce((a, b) => a + b, 0);
   let x = u * tot, key = keys[keys.length - 1]; for (let i = 0; i < keys.length; i++) { x -= w[i]; if (x < 0) { key = keys[i]; break; } }
   const same = A.filter((a) => ansKey(a) === key); return same[Math.floor(u * 997) % same.length]; }
 // the hidden punches, drawn from his habits (what he threw after what) - first punch and count are what the defender sees
@@ -47,15 +50,22 @@ function guessCombo(G, r) { const cur = G.cur, k = cur.k, f = G.f[k], h = G.hab[
     out.push(id); left -= CARDS[id].cost; }
   return out; }
 
-function leadValue(G, plan, k, seeds, us, fixed) { let v = 0;
-  for (let i = 0; i < seeds.length; i++) { const C = cloneG(G, seeds[i]); setLead(C, plan); if (C.phase === 'answer') { const a = fixed && i % 3 !== 2 ? answers(C).find((x) => ansKey(x) === ansKey(fixed) && (x.id || '') === (fixed.id || '')) : null; setAnswer(C, a || habitAnswer(C, us[i])); }
+function leadValue(G, plan, k, seeds, us, fixed, pm = -1) { let v = 0;
+  for (let i = 0; i < seeds.length; i++) { const C = cloneG(G, seeds[i]); setLead(C, plan); if (C.phase === 'answer') { const a = fixed && (pm < 0 ? i % 3 !== 2 : (i + 0.5) / seeds.length < pm) ? answers(C).find((x) => ansKey(x) === ansKey(fixed) && (x.id || '') === (fixed.id || '')) : null; setAnswer(C, a || habitAnswer(C, us[i])); }
     v += value(G, settle(C), k); }
   return v / seeds.length; }
+// the two-step leader expects a level-1 defender - until the man in front of him shows he is not one (S589, BOT.trust): each time the model's call of his answer was wrong, fewer look-aheads use it and more use his habits
+const TR = new WeakMap();
+export function trustOf(G, k) { const o = 1 - k; let t = TR.get(G); if (!t) TR.set(G, (t = [{ hit: 0, n: 0, pred: null }, { hit: 0, n: 0, pred: null }])); const tr = t[k], p = tr.pred;
+  if (p) { if (G.hab[o].n > p.tot) { tr.n++; if (((G.hab[o].see[p.sk] || {})[p.key] || 0) > p.c) tr.hit++; } tr.pred = null; }
+  return tr; }
 export function chooseLead(G, r, level = 1) { const k = G.lead, plans = some(plansOf(G), BOT.N, r), seeds = [], us = [], memo = new Map(); for (let i = 0; i < BOT.K; i++) { seeds.push(seedOf(r)); us.push(r()); }
-  let best = { step: 'none', combo: [] }, bv = -1e9;
+  const tr = level > 1 && BOT.trust && !G.sim ? trustOf(G, k) : null, pm = tr ? ((2 / 3) * (tr.hit + BOT.trust)) / (tr.n + BOT.trust) : -1;
+  let best = { step: 'none', combo: [] }, bv = -1e9, bf = null;
   for (const p of plans) { let fixed = null;
     if (level > 1 && p.combo.length) { const key = p.step + p.combo[0] + p.combo.length; if (!memo.has(key)) { const C = cloneG(G, seedOf(r)); C.hab = G.hab; setLead(C, p); memo.set(key, C.phase === 'answer' ? chooseAnswer(C, r, 1) : null); } fixed = memo.get(key); }
-    const v = leadValue(G, p, k, seeds, us, fixed) + (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = p; } }
+    const v = leadValue(G, p, k, seeds, us, fixed, pm) + (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = p; bf = fixed; } }
+  if (tr && bf && best.combo.length) { const sk = seenKey(best.combo[0]), key = ansKey(bf); tr.pred = { sk, key, c: (G.hab[1 - k].see[sk] || {})[key] || 0, tot: G.hab[1 - k].n }; }
   return best; }
 
 // every combination that fits what the defender sees, and how a level-1 leader would rate it (against MY habits, which he sees)

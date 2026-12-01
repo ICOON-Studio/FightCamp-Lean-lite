@@ -1,7 +1,7 @@
 // FIGHT4 check (S587): the rules of the open exchange, one fact a line.   node proto/twohands/core/fight4_check.mjs
 // Dice are forced where a rule is checked (G.r returns the roll wanted), so a line fails on the rule and never on luck.
 import { newGame, setLead, setAnswer, react, answers, planLegal, odds, dist, CARDS, POOL, TUNE, RING, rngOf, blockP, slipP } from './fight4_rules.mjs';
-import { plansOf, chooseLead, chooseAnswer, randomBot, oddsBot } from './fight4_bots.mjs';
+import { plansOf, chooseLead, chooseAnswer, randomBot, oddsBot, BOT, pattern, habitAnswer, trustOf, cloneG } from './fight4_bots.mjs';
 let ok = 0, bad = 0;
 const t = (name, cond, extra = '') => { if (cond) ok++; else { bad++; console.log(`FAIL ${name} ${extra}`); } };
 const dice = (G, rolls) => { let i = 0; G.r = () => ((i < rolls.length ? rolls[i++] : 50) - 1) / 100 + 0.001; };
@@ -106,4 +106,17 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
   const air = () => { const G = at(2, 'iron', 'silk'); dice(G, [1]); setLead(G, { step: 'none', combo: ['cross'] }); setAnswer(G, { t: 'back' }); return [G.lead, dist(G)]; };
   t('shortLead: a combination that only hit air hands the lead over', air().join() === '0,3' && sw({ shortLead: 1 }, air).join() === '1,3');
   { const G = at(2); dice(G, [1]); setLead(G, { step: 'none', combo: ['jab'] }); setAnswer(G, { t: 'block', zone: 'head' }); t('his answers are remembered for each kind of first punch', G.hab[1].see['head:straight']['block:head'] === 1 && G.hab[1].ans['block:head'] === 1); } }
+// the bot reads a habit across kinds of first punch (S589): "he blocks where I show", "he makes the right read"
+{ const see = { 'head:straight': { 'block:head': 3, slip: 1 }, 'head:hook': { 'block:head': 2, roll: 4 }, 'body:straight': { 'block:body': 5 } }, p = pattern(see, 'body:straight');
+  t('pattern: blocks of the shown place and right reads are counted over the OTHER kinds of first punch', p[0] === 5 && p[1] === 5);
+  const expects = (gen, genR) => { const was = [BOT.gen, BOT.genR]; BOT.gen = gen; BOT.genR = genR; const G = at(2, 'iron', 'ghost'); G.hab[1].see = { 'head:straight': { 'block:head': 3 }, 'head:hook': { 'block:head': 3 } }; G.hab[1].ans = { 'block:head': 6 }; G.hab[1].n = 6;
+    const C = cloneG(G, 1); setLead(C, { step: 'none', combo: ['bjab', 'cross'] }); let low = 0, high = 0; for (let i = 0; i < 100; i++) { const a = habitAnswer(C, (i + 0.5) / 100); if (a.t === 'block') { if (a.zone === 'body') low++; else high++; } } [BOT.gen, BOT.genR] = was; return [low, high]; };
+  const g0 = expects(0, -1), g8 = expects(8, -1);
+  t('gen: a man who blocked high against six head punches is expected to block LOW when shown a body punch', g0[0] < g0[1] && g8[0] > 2 * g8[1] && g8[0] > 60, `gen 0 ${g0} gen 8 ${g8}`);
+  const reads = (gen, genR) => { const was = [BOT.gen, BOT.genR]; BOT.gen = gen; BOT.genR = genR; const G = at(1, 'iron', 'ghost'); G.hab[1].see = { 'head:straight': { slip: 6 } }; G.hab[1].ans = { slip: 6 }; G.hab[1].n = 6;
+    const C = cloneG(G, 1); setLead(C, { step: 'none', combo: ['hook', 'cross'] }); let n = 0; for (let i = 0; i < 100; i++) if (habitAnswer(C, (i + 0.5) / 100).t === 'roll') n++; [BOT.gen, BOT.genR] = was; return n; };
+  t('genR: the right-read pattern has its own weight (0 = only the block pattern is carried over)', reads(8, -1) > 60 && reads(8, 0) === reads(0, -1) && reads(8, 0) < 30, `${reads(8, -1)} ${reads(8, 0)} ${reads(0, -1)}`);
+  const G = at(2, 'iron', 'ghost'), tr = trustOf(G, 0); tr.pred = { sk: 'head:straight', key: 'slip', c: 0, tot: 0 }; G.hab[1].n = 1; G.hab[1].see = { 'head:straight': { 'block:head': 1 } }; trustOf(G, 0);
+  tr.pred = { sk: 'head:straight', key: 'block:head', c: 1, tot: 1 }; G.hab[1].n = 2; G.hab[1].see['head:straight']['block:head'] = 2; trustOf(G, 0);
+  t('trust: the two-step bot counts how often its model called his answer (one miss, one hit)', tr.n === 2 && tr.hit === 1 && tr.pred === null); }
 console.log(`FIGHT4_CHECK ok=${ok} bad=${bad}`); process.exit(bad ? 1 : 0);
