@@ -1,0 +1,127 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#11141c;font-family:"Segoe UI",Arial,sans-serif;color:#e8ecf4}
+.top{position:absolute;left:0;top:0;width:1920px;height:130px}
+.ring{position:absolute;left:0;top:0;width:1920px;height:640px;background:linear-gradient(#1b2340 0%,#2a3561 38%,#3a2d44 60%,#8b8f9c 61%,#c9ccd4 100%)}
+.rope{position:absolute;left:0;width:1920px;height:10px;background:#c8303a;opacity:.85}
+.post{position:absolute;top:120px;width:70px;height:420px;border-radius:8px}
+.panel{background:rgba(18,22,34,.92);border:1px solid #2c3552;border-radius:10px}
+.score{position:absolute;left:640px;top:12px;width:640px;height:110px;display:flex}
+.score .n{flex:1;display:flex;align-items:center;justify-content:center;gap:24px;font-size:38px;font-weight:800}
+.score .mid{width:220px;background:#f5c518;color:#111;text-align:center;font-weight:800;padding-top:8px;font-size:18px}
+.place{position:absolute;left:440px;top:132px;width:850px;height:58px;display:flex;gap:6px;align-items:center;justify-content:center}
+.pl{height:46px;padding:0 14px;white-space:nowrap;display:flex;align-items:center;border-radius:8px;background:#232a3d;color:#7c86a3;font-weight:700;font-size:18px;letter-spacing:1px}
+.pl.on{background:#c8303a;color:#fff;box-shadow:0 0 0 3px #ff8a8a inset}
+.arrow{color:#55607e;font-size:22px}
+.rung small{font-size:13px;margin-left:8px;opacity:.85}
+.ringside{position:absolute;left:24px;top:14px;width:590px;height:96px;padding:14px 20px;border-left:5px solid #f5c518}
+.picks{position:absolute;left:1300px;top:14px;width:600px;height:170px;padding:14px 20px}
+.bar{height:14px;background:#2a3147;border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%}
+.fp{position:absolute;top:440px;width:540px;height:190px;padding:14px 18px}
+.fp h2{font-size:38px;font-weight:900}
+.row{display:flex;justify-content:space-between;font-size:15px;margin:8px 0 3px;font-weight:700}
+.tag{display:inline-block;padding:5px 10px;border-radius:6px;font-weight:800;font-size:14px;margin-right:6px}
+.race{position:absolute;left:20px;top:650px;width:640px;height:415px;padding:18px 22px}
+.locks{display:flex;gap:12px;margin:16px 0 10px}
+.lk{flex:1;height:96px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:34px;border:3px solid #3a4462;color:#55607e}
+.lk.full{background:#c8303a;border-color:#ff8a8a;color:#fff}
+.lk.next{border-color:#f5c518;color:#f5c518;box-shadow:0 0 22px #f5c51888;animation:p 1s infinite alternate}
+.lk.tap{border-style:dashed}
+.lk small{font-size:13px;font-weight:700;letter-spacing:1px}
+@keyframes p{from{box-shadow:0 0 6px #f5c51855}to{box-shadow:0 0 28px #f5c518}}
+.stam{margin-top:14px}
+.stripe{background:repeating-linear-gradient(45deg,#f5c518 0 8px,#8a6d00 8px 16px)!important}
+.cards{position:absolute;left:680px;top:650px;width:1220px;height:415px}
+.cards h3{font-size:16px;color:#f5c518;margin:2px 0 10px}
+.cg{display:flex;gap:14px}
+.card{width:290px;height:368px;border-radius:12px;background:#1a2032;border:2px solid #34405f;padding:14px;position:relative}
+.card .pic{height:120px;border-radius:8px;background:linear-gradient(135deg,#2b3657,#151a2a);margin-bottom:10px;display:flex;align-items:center;justify-content:center}
+.card b{font-size:24px;display:block}
+.card .k{font-size:14px;font-weight:800;letter-spacing:1px;margin:4px 0}
+.card .pc{font-size:44px;font-weight:900}
+.card .l{font-size:15px;color:#b8c0d6;margin-top:4px;line-height:1.35}
+.cost{position:absolute;right:14px;top:14px;background:#f5c518;color:#111;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+.card.pick{border-color:#f5c518;box-shadow:0 0 0 2px #f5c518}
+</style></head><body>
+<div class="ring">
+ <div class="post" style="left:60px;background:#2c5fd6"></div><div class="post" style="right:60px;background:#c8303a"></div>
+ <div class="rope" style="top:200px"></div><div class="rope" style="top:270px;background:#e8ecf4"></div><div class="rope" style="top:340px;background:#2c5fd6"></div>
+</div>
+<!-- the fighters on the mat: shapes only, nothing written near them -->
+<svg style="position:absolute;left:660px;top:250px" width="600" height="370" viewBox="0 0 600 370">
+ <ellipse cx="300" cy="330" rx="270" ry="26" fill="#00000033"/>
+ <!-- bottom man (red, on his back), legs locked high round the top man's head and arm -->
+ <ellipse cx="150" cy="300" rx="80" ry="34" fill="#8a4b3a"/>
+ <circle cx="70" cy="296" r="30" fill="#7a4232"/>
+ <rect x="200" y="285" width="70" height="34" rx="16" fill="#c8303a"/>
+ <path d="M250 300 Q330 150 360 150 Q380 150 372 180" stroke="#7a4232" stroke-width="34" fill="none" stroke-linecap="round"/>
+ <path d="M240 300 Q290 230 330 220 Q360 214 368 190" stroke="#8a4b3a" stroke-width="30" fill="none" stroke-linecap="round"/>
+ <!-- top man (blue), caught, head and one arm inside the legs, posturing -->
+ <path d="M520 315 L470 250 L430 230" stroke="#e7c3a3" stroke-width="30" fill="none" stroke-linecap="round"/>
+ <rect x="455" y="270" width="80" height="40" rx="16" fill="#2c5fd6"/>
+ <path d="M520 300 Q560 310 575 320" stroke="#e7c3a3" stroke-width="30" stroke-linecap="round"/>
+ <ellipse cx="400" cy="215" rx="70" ry="40" fill="#e7c3a3" transform="rotate(-25 400 215)"/>
+ <circle cx="352" cy="172" r="28" fill="#e7c3a3"/>
+ <path d="M370 200 Q300 250 210 285" stroke="#e7c3a3" stroke-width="22" fill="none" stroke-linecap="round"/>
+ <circle cx="205" cy="287" r="16" fill="#2c5fd6"/>
+ <path d="M140 290 Q120 250 100 240" stroke="#8a4b3a" stroke-width="20" fill="none" stroke-linecap="round"/>
+ <circle cx="98" cy="238" r="15" fill="#c8303a"/>
+</svg>
+<div class="ringside panel"><div style="color:#f5c518;font-weight:800;font-size:15px">RINGSIDE</div><div style="font-size:21px;margin-top:6px">The triangle is tight. Lock 1 of 3 is on.</div></div>
+<div class="score"><div class="n panel" style="border-radius:10px 0 0 10px"><span style="color:#5d8dff">ANVIL</span><span>9</span></div>
+ <div class="mid">ROUND 2 OF 3<div style="font-size:34px">2</div>EXCHANGE 6 OF 10</div>
+ <div class="n panel" style="border-radius:0 10px 10px 0"><span>10</span><span style="color:#ff5a63">VINE</span></div></div>
+<div class="place">
+ <div class="pl">STANDING</div><span class="arrow">&rsaquo;</span>
+ <div class="pl">CLINCH</div><span class="arrow">&rsaquo;</span>
+ <div class="pl on rung">GUARD<small>0 pts</small></div>
+ <div class="pl rung">SIDE<small>+1</small></div>
+ <div class="pl rung">MOUNT<small>+1</small></div>
+ <div class="pl" style="background:#5a1418;color:#ffb3b8">HE HOLDS</div>
+</div>
+<div class="picks panel">
+ <div style="display:flex;justify-content:space-between"><span style="color:#ff5a63;font-weight:800">VINE IN A HOLD SO FAR</span><span style="color:#9aa3bd">5 seen</span></div>
+ <div class="row"><span>Tightens</span><span>60%</span></div><div class="bar"><i style="width:60%;background:#ff5a63"></i></div>
+ <div class="row"><span>Hits you</span><span>40%</span></div><div class="bar"><i style="width:40%;background:#ff5a63"></i></div>
+ <div style="font-size:15px;color:#f5c518;margin-top:10px;font-weight:700">After you fight the hands, he hits: 2 of 2.</div>
+</div>
+<div class="fp panel" style="left:0;border-radius:0 10px 10px 0;border-top:4px solid #2c5fd6">
+ <h2 style="color:#5d8dff">ANVIL <span style="font-size:16px;color:#9aa3bd;font-weight:600">Wrestler - you</span></h2>
+ <div class="row"><span>HEAD</span><span>71 / 106</span></div><div class="bar"><i style="width:67%;background:#e24b55"></i></div>
+ <div class="row"><span>BODY</span><span>44 / 50</span></div><div class="bar"><i style="width:88%;background:#f0a030"></i></div>
+ <div style="margin-top:14px"><span class="tag" style="background:#2b3a2b;color:#7be08a">STAMINA 9 of 31</span><span class="tag" style="background:#3a1a22;color:#ff8a8a">CAUGHT</span></div>
+</div>
+<div class="fp panel" style="right:0;border-radius:10px 0 0 10px;border-top:4px solid #c8303a;text-align:right">
+ <h2 style="color:#ff5a63"><span style="font-size:16px;color:#9aa3bd;font-weight:600">Submission man</span> VINE</h2>
+ <div class="row"><span>HEAD</span><span>88 / 106</span></div><div class="bar"><i style="width:83%;background:#e24b55"></i></div>
+ <div class="row"><span>BODY</span><span>40 / 52</span></div><div class="bar"><i style="width:77%;background:#f0a030"></i></div>
+ <div style="margin-top:14px"><span class="tag" style="background:#3a3218;color:#f5c518">HOLDING</span><span class="tag" style="background:#2b3a2b;color:#7be08a">STAMINA 14 of 30</span></div>
+</div>
+<div class="race panel">
+ <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:24px;font-weight:900;color:#ff5a63">TRIANGLE</span><span style="color:#9aa3bd;font-size:15px">he leads - you answer</span></div>
+ <div class="locks">
+  <div class="lk full">1<small>LOCKED</small></div>
+  <div class="lk next">2<small>NEXT</small></div>
+  <div class="lk">3<small>&nbsp;</small></div>
+  <div class="lk tap">TAP<small>&nbsp;</small></div>
+ </div>
+ <div style="font-size:16px;color:#b8c0d6">Fighting the hands keeps the lock where it is. Only Escape or Stack gets you out.</div>
+ <div class="stam">
+  <div class="row"><span style="color:#5d8dff">YOUR STAMINA</span><span>9 &rarr; 8 to fight the hands</span></div>
+  <div class="bar" style="height:20px;display:flex"><i style="width:26%;background:#5d8dff"></i><i class="stripe" style="width:3%"></i></div>
+  <div class="row"><span style="color:#ff5a63">HIS STAMINA</span><span>14 &rarr; 12 to tighten</span></div>
+  <div class="bar" style="height:20px;display:flex"><i style="width:40%;background:#ff5a63"></i><i class="stripe" style="width:7%"></i></div>
+ </div>
+ <div style="margin-top:14px;font-size:16px;color:#9aa3bd">Lock 3 = he taps you. At 0 stamina he must let go.</div>
+</div>
+<div class="cards">
+ <h3>HE SHOWS: HOLD (tighten or hit?) - pick one answer. Odds are against this lock.</h3>
+ <div class="cg">
+  <div class="card pick"><div class="cost">1</div><div class="pic"><svg width="120" height="90"><path d="M20 60 Q60 20 100 60" stroke="#e7c3a3" stroke-width="14" fill="none" stroke-linecap="round"/></svg></div><b>Fight the hands</b><div class="k" style="color:#7be08a">SAFE</div><div class="pc" style="color:#7be08a">64%</div><div class="l">stops a tighten - the lock stays at 1<br>- his hit still lands</div></div>
+  <div class="card"><div class="cost">2</div><div class="pic"><svg width="120" height="90"><path d="M20 70 L60 25 L100 70" stroke="#5d8dff" stroke-width="14" fill="none" stroke-linecap="round"/></svg></div><b>Stack</b><div class="k" style="color:#f5c518">RISKY - TAKES TOP</div><div class="pc" style="color:#f5c518">31%</div><div class="l">wrestling v his jiu-jitsu - out and on top in Side<br>- fail: tighten +10</div></div>
+  <div class="card"><div class="cost">2</div><div class="pic"><svg width="120" height="90"><path d="M15 45 H105 M80 25 L105 45 L80 65" stroke="#9aa3bd" stroke-width="12" fill="none" stroke-linecap="round"/></svg></div><b>Escape</b><div class="k" style="color:#ff8a8a">LONG SHOT</div><div class="pc" style="color:#ff8a8a">22%</div><div class="l">out to his guard, no points<br>- worse each lock</div></div>
+  <div class="card"><div class="cost" style="background:#3a4462;color:#e8ecf4">0</div><div class="pic"><svg width="120" height="90"><circle cx="60" cy="45" r="24" stroke="#55607e" stroke-width="10" fill="none"/></svg></div><b>Breathe</b><div class="k" style="color:#9aa3bd">FREE</div><div class="pc" style="color:#9aa3bd">+3</div><div class="l">stamina back<br>- a tighten goes to lock 2</div></div>
+ </div>
+</div>
+</body></html>

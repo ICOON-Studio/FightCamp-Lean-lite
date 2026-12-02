@@ -53,14 +53,14 @@
    "tab": "c11",
    "brief": "ops/research/TASK_GODOTFIGHT4.md"
   },
-  "MMACRIT3_A": {
-   "title": "Critic A (reads the code) on kicks, wrestling and submissions, round 3",
+  "FIGHT4MMA4": {
+   "title": "Kicks, wrestling and submissions, round 4 from both critics (the hold a real race, the clinch lasts, no plan bonus)",
    "seat": "claude console (Opus 5.5)",
    "status": "running",
-   "started": "2026-12-02T21:41",
-   "eta": "2026-12-02T23:30",
-   "tab": "c12",
-   "brief": "ops/research/TASK_MMACRIT3.md"
+   "started": "2026-12-02T22:05",
+   "eta": "2026-12-03T00:30",
+   "tab": "c14",
+   "brief": "ops/research/TASK_FIGHT4MMA4.md"
   }
  },
  "codex_budget": {

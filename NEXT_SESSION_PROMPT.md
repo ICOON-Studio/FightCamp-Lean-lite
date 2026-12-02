@@ -21,8 +21,12 @@ Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say
 3c. Q-S294-370 ANSWERED "Yes, I play them": GODOTFIGHT4 RUNNING (tab "GODOTFIGHT4", brief TASK_GODOTFIGHT4.md, result
    docs/GODOTFIGHT4_RESULT.md) - every booked bout fought in Fight4. Collect: open stills s596_fight4d/, run fight4_career /
    golden_path / fight4_screen, export, check from the pack, WHAT_TO_TRY.
-3d. FIGHT4MMA3 DONE (f7f789cdd). MMACRIT3-A RUNNING (tab "MMACRIT3-A"); MMACRIT3-B NOT launched yet (launch it as critic B
-   with the same brief when a PC seat frees). Then KICKSPEC2 (TASK_KICKSPEC2.md).
+3e. HIS RULE (S596): "first you make them then you play them and then you rate the fun" - the MMA rules are not playable,
+   so MMACRIT4 (after FIGHT4MMA4) scores BALANCE + DEPTH only (copy TASK_MMACRIT3.md, drop PLAY); never quote a fun number
+   for an unbuilt mechanic (CLAUDE.md, CRITIC_PACK.md updated).
+3d. FIGHT4MMA3 DONE (f7f789cdd). MMACRIT3 A + B DONE (balance risk 7 / 6, depth 6 / 6). FIGHT4MMA4 RUNNING (tab "FIGHT4MMA4",
+   TASK_FIGHT4MMA4.md) from both "to 10" lists (A: one Trade button, the hold slips when not squeezed,
+   balance with bot.plan:0 as control, clinch 3, Stand Up from Guard). Then KICKSPEC2 (TASK_KICKSPEC2.md).
 4. COLLECT PLANWATCH3 (tab "PLANWATCH3", `docs/PLANWATCH3_RESULT.md`): if its bars pass, two FRESH critics (`TASK_PLANCRIT2.md`).
 5. THE WRESTLING PAIRS: the three owned takes now meet on our rig (`tools/kick_sheet.gd vflip=1 align=1`, assets/anim/grapple/,
    sheets on the review board). Nothing plays them yet: they become the page's takedown / throw pictures the day the MMA fight

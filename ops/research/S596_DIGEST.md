@@ -88,3 +88,13 @@ Board: Q-S294-369 (how the .exe fight plays), Q-S294-367 (the page). Weekly limi
   plain Boxer v Kicker pairing on 15-bout cells, the 'grind hole' was the Sub man's place. Three bars miss by one cell each
   (Kicker's place v the Sub man 36-38, a 60.9 cell that is the plain bot, Teep 2.9% on one seed). Critics now: MMACRIT3-A
   (tab c12) launched; MMACRIT3-B launches when a PC seat frees (PLANWATCH3 still running).
+- MMACRIT3-A (4d176e2b4): balance risk 7, kicks 6/6.5, clinch 4/4, ground 6.5/6, whole 6/6, speed 4, first five minutes 4.
+  No solved line (pullsub 45.8%, holdhit 48.1%). Main findings: the Sub man's place stands on the bot's plan bonus (plan:0 ->
+  ground 27-30%), 14 answer buttons a beat, the hold freezes the ground, the clinch is 2 exchanges, Knee the Shot dead.
+  MMACRIT3-B (tab c13) launched 21:52. Revision 4 waits for B, then takes both lists.
+- MMACRIT3-B (f0521f74e): balance risk 6, depth whole 6. The man on top wins rounds with nothing landed; the hold is a coin
+  (Defend frees it at lock 1, 0 taps in 7 holds); Block high always right on the ground; the kicker pulls guard. FIGHT4MMA4
+  (tab c14) launched from both lists.
+- HIS RULE: "i donnot think you can apply fun for these mechanics , first you make them then you play them and then you
+  rate the fun" - no PLAY score for an unbuilt mechanic; CLAUDE.md + CRITIC_PACK.md + memory updated; MMACRIT4 = balance +
+  depth only.

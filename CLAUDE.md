@@ -64,6 +64,10 @@ Claude decides design and integrates; the operator approves (D49: Ludo makes ass
   now 8+ on DEPTH and 8+ on PLAY (fun) from critics, replacing the 7+ below. Order (S534 DEPTH_AUDIT: five maps passed at 7+
   and failed when measured): probe the lever on a greybox FIRST, then two fresh critics (one code-checked), then build. A
   built mechanic that cannot reach 8 goes to him as "cut it or keep it" - never removed silently. ops/research/DEPTH_SCOPE_S534.md.
+  FUN IS RATED AFTER IT IS PLAYED (owner S596, on a critic's "6 for fun" of the unbuilt MMA rules: "i donnot think you can
+  apply fun for these mechanics , first you make them then you play them and then you rate the fun"): a design / rules /
+  probe round is scored on BALANCE and DEPTH only - no PLAY (fun) score, no fun words in reports. PLAY is scored only on a
+  build someone has played (him, a playtester, a critic playing the page or .exe), and the 8+ PLAY bar applies there.
   FREE HAND (owner S534: "you can remove,add from scratch or interconnect current and current with needed mechanics"): to reach 8, Claude may remove a mechanic, add one from scratch, or interconnect existing ones
   (with each other or with a new one) - decided and done, then reported with the probe and critic evidence.
 - FEEDBACK LOOPS BEFORE THE PROBE (owner S541 "Yes, add it", after COACHDEEP4's class nights followed members that followed
