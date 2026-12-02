@@ -48,7 +48,8 @@ Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say
    but one plan per style still beats the field 62-70% below skill ~0.85 (FAIL) and scouting punishes a repeater only 5 more (FAIL).
    NEXT (before critics, its own rec 1; brief TASK_PLANWATCH4.md, next free seat): PLANWATCH4 = the same meta with every AI corner scouting at 0.8, bar 'no plan over 60%
    v a scouting field over 15 bouts'. Critics (TASK_PLANCRIT2) only after that passes. Owner question on the tycoon loop on the board.
-   FEINTANY1 launched S596 (tab c17). AFTER IT: GUARD2 (TASK_GUARD2.md; owner 'a gurd can be used with 2punches at most ? why ?
+   FEINTANY1 LANDED OFF (docs/FEINTANY1_RESULT.md): bots fake the FIRST card 80-86% (bar 70) - a later fake has half the payoff.
+   Its fix to probe: a fake does not count against the 3-punch limit (FEINTANY2, after GUARD2). HUDFX1 launched S596 (tab c18). AFTER IT: GUARD2 (TASK_GUARD2.md; owner 'a gurd can be used with 2punches at most ? why ?
    it is so restrictive'): lead-hand-only Guard / guardHit / guardFade measured v guardP 2; least restrictive that passes.
    MECHMINE1 (owner "it doesn't look like you used your creativity enough, there are so many strategy, board, tabletop, card games
    to find mechanism and reform them"): Kalli SQ357 + Dola SQ358 answers due (MECHMINE1_BRIEF_*.md) + MECHMINE1_CLAUDE.md -> merge,

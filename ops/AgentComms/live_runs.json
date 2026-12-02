@@ -67,8 +67,16 @@
    "seat": "claude-console",
    "started": "2026-12-03T00:15:54",
    "eta": "90 min",
-   "status": "running",
+   "status": "landed",
    "tab": "c17"
+  },
+  "HUDFX1": {
+   "title": "Slicker fight HUD + real hit effects: study, 3 looks to pick",
+   "seat": "claude-console",
+   "started": "2026-12-03T01:23:34",
+   "eta": "3 h",
+   "status": "running",
+   "tab": "c18"
   }
  },
  "codex_budget": {

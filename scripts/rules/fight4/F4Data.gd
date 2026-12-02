@@ -48,6 +48,7 @@ const TUNE := {
 	"leadGuard": 1, "guardW": 0, "guardCost": 1, "guardHit": 0, "guardP": 2,
 	"feint": 1, "feintCost": 1, "feintOpen": 2, "feintPen": 15, "feintCap": 1,
 	"feintPunish": 1, "feintHalf": 0, "feintAgain": 0, "feintSee": 1, "feintRefund": 1, "holdAfterWarn": 60,
+	"feintAny": 0, "feintLatePen": 0,  # FEINTANY1 (S596): OFF in the JS, not ported - the probe failed its slot bar (docs/FEINTANY1_RESULT.md)
 	"holdWarn": 3, "clinchHead": 4,
 	"moves": 2, "seqMax": 4,
 }

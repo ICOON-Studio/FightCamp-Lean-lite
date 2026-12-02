@@ -191,4 +191,16 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
   t('feintPunish: a feint met by a block opens his counter window, light punches only', withT({ feintPunish: 1 }, () => { const [G] = fe({ t: 'block', zone: 'head' }); return G.phase === 'react' && G.win.who === 1 && G.win.kind === 'counter' && G.win.opts.filter((o) => o.t === 'counter').every((o) => CARDS[o.id].w === 1); }) && withT({ feintPunish: 0 }, () => fe({ t: 'block', zone: 'head' })[0].phase !== 'react'));
   t('feintRefund: a hold at Close that swallows the feint gives back the once-a-round', withT({ feintRefund: 1 }, () => fe({ t: 'clinch' }, 1)[0].f[0].feintR === 0) && withT({ feintRefund: 0 }, () => fe({ t: 'clinch' }, 1)[0].f[0].feintR === 1));
   t('holdAfterWarn: after the warning his next hold holds at P%', withT({ holdAfterWarn: 60, holdWarn: 3 }, () => clinchP({ clR: 2 }) === 60 && clinchP({ clR: 1 }) !== 60) && withT({ holdAfterWarn: 0 }, () => clinchP({ clR: 2 }) !== 60 || TUNE.clinch === 60)); }
+// FEINTANY1 (S596, owner: 'i think you should be able to select fake any punch'): the feint on any card but the last (plan.fi = its index)
+{ const withT = (o, fn) => { const was = {}; for (const k in o) { was[k] = TUNE[k]; TUNE[k] = o[k]; } try { return fn(); } finally { Object.assign(TUNE, was); } };
+  const P = (fi) => ({ step: 'none', combo: ['jab', 'cross', 'bjab'], feint: 1, fi });
+  t('feintAny 0: only the first card can be the feint', withT({ feint: 1, feintAny: 0 }, () => planLegal(at(2), P(0)) && !planLegal(at(2), P(1))));
+  t('feintAny 1: any card but the last', withT({ feint: 1, feintAny: 1 }, () => planLegal(at(2), P(0)) && planLegal(at(2), P(1)) && !planLegal(at(2), P(2)) && !planLegal(at(2), P(-1))));
+  withT({ feint: 1, feintAny: 1, feintPunish: 0, feintHalf: 0 }, () => { const G = at(2), st0 = G.f[0].st; setLead(G, P(1)); const paidNow = st0 - G.f[0].st; dice(G, [40, 40, 40, 40, 40, 40, 40, 40]); setAnswer(G, { t: 'roll' });
+    const ps = G.log.filter((l) => l.p && l.k === 0).map((l) => l.id), n = G.log.find((l) => l.feint);
+    t('feintAny: the card before the fake is thrown, the fake is not, the one after it is', ps[0] === 'jab' && !ps.includes('cross') && (ps.includes('bjab') || G.over || G.cur.ended), 'thrown ' + ps.join(','));
+    t('feintAny: a roll bites at the faked card', n && n.id === 'cross' && n.bit === 1, JSON.stringify(n));
+    t('feintAny: a later fake is paid when it is shown, not before', paidNow === 0, 'paid at the lead ' + paidNow); });
+  withT({ feint: 1, feintAny: 1, feintPunish: 1 }, () => { const G = at(2); setLead(G, P(1)); dice(G, [99, 99, 99, 99, 99, 99]); setAnswer(G, { t: 'block', zone: 'head' });
+    t('feintAny: a Block of a later fake opens his counter', G.phase === 'react' && G.win.who === 1 && G.win.kind === 'counter', G.phase); }); }
 console.log(`FIGHT4_CHECK ok=${ok} bad=${bad}`); process.exit(bad ? 1 : 0);

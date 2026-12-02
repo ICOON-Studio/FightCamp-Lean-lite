@@ -133,7 +133,7 @@ function plansMoves(G) { const k = G.lead, f = G.f[k], out = [], M = TUNE.moves,
       if (c2.length < TUNE.comboMax) { rec(c2, [...mv, []], d, used); if (used < M) { if (d > 1) rec(c2, [...mv, ['in']], d - 1, used + 1); if (d < 4) rec(c2, [...mv, ['back']], d + 1, used + 1); } } } };
     rec([], [pre], d1, pre.length); }
   if (TUNE.leadGuard && f.gm > 0 && !f.broken) for (const q of out.filter((x) => x.combo.length)) out.push({ ...q, guard: 1 });   /* the same plan with his guard up */
-  if (TUNE.feint) for (const q of out.filter((x) => x.combo.length > 1)) out.push({ ...q, feint: 1 });   /* FEINT1: the same plan opening with a feint */
+  if (TUNE.feint) for (const q of out.filter((x) => x.combo.length > 1)) { out.push({ ...q, feint: 1 }); if (TUNE.feintAny) for (let fi = 1; fi < q.combo.length - 1; fi++) out.push({ ...q, feint: 1, fi }); }   /* FEINT1: the same plan opening with a feint; FEINTANY1: or faking a later card */
   return out.filter((p) => planLegal(G, p)); }
 export const plain = (p) => !p.guard && (!p.mv || p.mv.every((x, i) => !i || !x.length));   /* a plan of the S587 kind: one step at most, before the punches */
 export function plansOf(G) { if (TUNE.moves) return plansMoves(G); const k = G.lead, f = G.f[k], out = [];
@@ -141,7 +141,7 @@ export function plansOf(G) { if (TUNE.moves) return plansMoves(G); const k = G.l
     out.push({ step, combo: [] });
     for (const a of P) { out.push({ step, combo: [a] }); for (const b of P) { if (b === a || CARDS[a].cost + CARDS[b].cost > left) continue; out.push({ step, combo: [a, b] });
       for (const c of P) if (c !== a && c !== b && CARDS[a].cost + CARDS[b].cost + CARDS[c].cost <= left) out.push({ step, combo: [a, b, c] }); } } }
-  if (TUNE.feint) for (const q of out.filter((x) => x.combo.length > 1)) { const fq = { ...q, feint: 1 }; if (planLegal(G, fq)) out.push(fq); }   /* FEINT1 */
+  if (TUNE.feint) for (const q of out.filter((x) => x.combo.length > 1)) for (let fi = 0; fi < (TUNE.feintAny ? q.combo.length - 1 : 1); fi++) { const fq = fi ? { ...q, feint: 1, fi } : { ...q, feint: 1 }; if (planLegal(G, fq)) out.push(fq); }   /* FEINT1; FEINTANY1: any card but the last */
   return out; }
 function some(list, n, r) { if (list.length <= n) return list; const a = [...list]; for (let i = 0; i < n; i++) { const j = i + Math.floor(r() * (a.length - i)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); }
 
@@ -195,9 +195,12 @@ function scenarios(G, r, level, n) { const sc = []; if (level > 1 && G.cur.combo
   else for (let i = 0; i < n; i++) sc.push(guessCombo(G, r)); return sc.filter(Boolean); }
 // FEINT1: the defender cannot see a feint - his look-ahead guesses it from how often this man has opened with one
 export const feintRate = (G, k) => { const h = G.hab[k]; return ((h.feints || 0) + 0.5) / ((h.leads2 || 0) + 4); };
+// FEINTANY1: and WHERE in the combination, from the slots he has faked before (0.5 a slot before he has shown one)
+export const feintSlot = (G, k, n, u) => { const h = G.hab[k], w = []; for (let j = 0; j < n - 1; j++) w.push((h['fs' + j] || 0) + 0.5); let x = u * w.reduce((a, b) => a + b, 0); for (let j = 0; j < w.length; j++) { x -= w[j]; if (x < 0) return j; } return w.length - 1; };
 export function chooseAnswer(G, r, level = 1) { if (!G.sim && (BOT.posNext || BOT.posTurn || BOT.stVal || BOT.breathVal)) { positionCache = new Map(); buyCache = new Map(); } const cur = G.cur, o = 1 - cur.k, sc = scenarios(G, r, level, BOT.K), seeds = sc.map(() => seedOf(r)); let best = { t: 'none' }, bv = -1e9;
   const fg = TUNE.feint && !cur.i && cur.combo.length > 1 ? sc.map(() => (r() < feintRate(G, cur.k) ? 1 : 0)) : null;
-  for (const a of personaAns(G, o, answers(G))) { let v = 0; for (let i = 0; i < sc.length; i++) { const C = cloneG(G, seeds[i]); C.cur.combo = [...sc[i]]; if (fg) C.cur.feint = fg[i]; setAnswer(C, a); v += value(G, settle(C), o); }
+  const fs = fg && TUNE.feintAny ? sc.map((c) => feintSlot(G, cur.k, c.length, r())) : null;
+  for (const a of personaAns(G, o, answers(G))) { let v = 0; for (let i = 0; i < sc.length; i++) { const C = cloneG(G, seeds[i]); C.cur.combo = [...sc[i]]; if (fg) { C.cur.feint = fg[i]; if (fs) C.cur.fi = fs[i]; } setAnswer(C, a); v += value(G, settle(C), o); }
     v = v / sc.length + (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = a; } }
   return best; }
 export function chooseReact(G, r, level = 1) { if (!G.sim && (BOT.posNext || BOT.posTurn || BOT.stVal || BOT.breathVal)) { positionCache = new Map(); buyCache = new Map(); } const w = G.win, hidden = w.who !== G.cur.k, sc = hidden ? scenarios(G, r, level, BOT.M) : Array(BOT.M).fill(G.cur.combo), seeds = sc.map(() => seedOf(r)); let best = w.opts[w.opts.length - 1], bv = -1e9;
