@@ -4,6 +4,13 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.594.2', date: '2026-12-02', items: [
+    'fight4.html: THE FIGHT SCREEN AS MOCK-UP v3 (owner: "Yes, build it"). The HUD on top: each man with his four bars and their numbers, his tags under them; in the middle ROUND n OF 3, the exchange pips, the cards and who leads. The range CLOSE / MID / LONG under the ring.',
+    'fight4.html: PICTURE CARDS. Every punch, move, the Guard and the answers are cards with a painting on top, the cost gem, speed dots, kind and target, HIT / DAMAGE / CRIT / CRIT DMG in boxes and one effect line; the rules are in the tooltip. A card you cannot play is grey with its reason.',
+    'fight4.html: YOUR COMBINATION top left as small picture cards with the THROW button under them; when he leads, his shown cards sit there and his hidden ones face down, turning over as he throws them.',
+    'fight4.html: RINGSIDE: one short line from the announcer after each exchange (who led, the big moment). HIS PICKS SO FAR on the right as bars.',
+    'fight4.html: THE BEAT BOX: the last exchange stays on screen while you choose, your row on top, his below, a column a beat, then AFTER (who leads next and why) and NOW (hurt, tired). The cooling-down pile shows only when cooldowns are switched on.'
+  ] },
   { v: '0.594.1', date: '2026-12-02', items: [
     'fight4.html: THE FEINT IS IN (owner: "where is the feint card ?"). When you lead with two punches or more, the Feint card makes your first punch a show: he sees it, it is not thrown, it costs 1. If he slips or rolls it, his slip and roll are -15% against the rest. Once a round. He feints too.',
     'fight4.html: THE CLINCH IS A WAY TO SURVIVE (owner: "the guy who clinch should not have the lead"). Holding ends his combination and gives YOU 3 stamina and 4 head; he keeps the lead. The referee warns you at your 2nd hold of a round and takes a point at the 3rd.',

@@ -1,0 +1,17 @@
+{"you":"silk","him":"iron","lvl":0,"hand":"base","head":1,"drill":"def","n":60,"SW":[0,3],"DW":[2,29],"D":[0,0],"DL":[0,18],"SL":[0,8],"byCard":{},"drilled":0}
+{"you":"silk","him":"iron","lvl":1,"hand":"base","head":1,"drill":"def","n":60,"SW":[0,4],"DW":[2,31],"D":[0,0],"DL":[0,12],"SL":[0,11],"byCard":{},"drilled":0}
+{"you":"silk","him":"iron","lvl":0,"hand":"over","head":1,"drill":"def","n":60,"SW":[1,21],"DW":[0,21],"D":[0,0],"DL":[0,10],"SL":[0,7],"byCard":{},"drilled":0}
+{"you":"silk","him":"iron","lvl":1,"hand":"over","head":1,"drill":"def","n":60,"SW":[2,18],"DW":[1,21],"D":[0,0],"DL":[0,5],"SL":[0,13],"byCard":{},"drilled":0}
+{"you":"silk","him":"iron","lvl":0,"hand":"rhook","head":1,"drill":"def","n":60,"SW":[0,5],"DW":[1,19],"D":[0,0],"DL":[0,16],"SL":[0,19],"byCard":{},"drilled":0}
+{"you":"silk","him":"iron","lvl":1,"hand":"rhook","head":1,"drill":"def","n":60,"SW":[2,7],"DW":[1,24],"D":[0,0],"DL":[0,16],"SL":[0,10],"byCard":{},"drilled":0}
+{"you":"silk","him":"iron","lvl":0,"hand":"both","head":1,"drill":"def","n":60,"SW":[0,24],"DW":[0,15],"D":[0,0],"DL":[0,5],"SL":[0,16],"byCard":{},"drilled":0}
+{"you":"silk","him":"iron","lvl":1,"hand":"both","head":1,"drill":"def","n":60,"SW":[2,22],"DW":[0,15],"D":[0,0],"DL":[0,8],"SL":[0,13],"byCard":{},"drilled":0}
+{"you":"silk","him":"ghost","lvl":0,"hand":"base","head":1,"drill":"def","n":60,"SW":[0,5],"DW":[2,23],"D":[0,0],"DL":[0,26],"SL":[0,4],"byCard":{},"drilled":0}
+{"you":"silk","him":"ghost","lvl":1,"hand":"base","head":1,"drill":"def","n":60,"SW":[0,6],"DW":[2,19],"D":[0,0],"DL":[0,28],"SL":[0,5],"byCard":{},"drilled":0}
+{"you":"silk","him":"ghost","lvl":0,"hand":"over","head":1,"drill":"def","n":60,"SW":[0,19],"DW":[0,16],"D":[0,0],"DL":[0,16],"SL":[0,9],"byCard":{},"drilled":0}
+{"you":"silk","him":"ghost","lvl":1,"hand":"over","head":1,"drill":"def","n":60,"SW":[2,15],"DW":[0,22],"D":[0,0],"DL":[0,15],"SL":[0,6],"byCard":{},"drilled":0}
+{"you":"silk","him":"ghost","lvl":0,"hand":"rhook","head":1,"drill":"def","n":60,"SW":[0,5],"DW":[0,22],"D":[0,0],"DL":[0,30],"SL":[0,3],"byCard":{},"drilled":0}
+{"you":"silk","him":"ghost","lvl":1,"hand":"rhook","head":1,"drill":"def","n":60,"SW":[0,7],"DW":[0,18],"D":[0,0],"DL":[0,30],"SL":[0,5],"byCard":{},"drilled":0}
+{"you":"silk","him":"ghost","lvl":0,"hand":"both","head":1,"drill":"def","n":60,"SW":[3,22],"DW":[0,13],"D":[0,0],"DL":[0,13],"SL":[0,9],"byCard":{},"drilled":0}
+{"you":"silk","him":"ghost","lvl":1,"hand":"both","head":1,"drill":"def","n":60,"SW":[1,24],"DW":[1,8],"D":[0,0],"DL":[0,17],"SL":[0,9],"byCard":{},"drilled":0}
+CAMP_DONE silk

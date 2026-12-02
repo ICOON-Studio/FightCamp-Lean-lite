@@ -12,7 +12,7 @@ OUT = sys.argv[1]; MAXB = int(sys.argv[2]) if len(sys.argv) > 2 else 24; os.make
 BOUTS = [(s, a, b) for s in (5, 7, 11, 13, 17, 19, 23, 29) for (a, b) in (('silk', 'ghost'), ('silk', 'iron'), ('ghost', 'silk'))][:MAXB]
 WANT = [f'{a}_{d}' for a in ('slip', 'blockhigh', 'blocklow') for d in (3, 2)]
 RN = {3: 'long', 2: 'mid'}
-RING = {'x': 652, 'y': 28, 'width': 616, 'height': 292}
+RING = {'x': 732, 'y': 168, 'width': 456, 'height': 216}   # CARDHUD1: the ring is drawn at 0.74 under the HUD
 got, shown, errs = {}, [], []
 AT = "(() => { const a = window.f4Contact; return a ? { key: a.ans + '_' + a.d, pair: a.pair, stamp: a.stamp } : null; })()"
 RECS = "JSON.stringify(window.f4Answers || [])"

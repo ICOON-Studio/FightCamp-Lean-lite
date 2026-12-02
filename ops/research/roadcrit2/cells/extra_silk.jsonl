@@ -1,0 +1,13 @@
+{"you":"silk","him":"iron","lvl":0,"hand":"base","head":1,"drill":"","spar":1,"n":60,"SW":[0,7],"DW":[1,27],"D":[0,0],"DL":[0,8],"SL":[0,17],"byCard":{},"drilled":0}
+{"you":"silk","him":"iron","lvl":1,"hand":"base","head":1,"drill":"","spar":1,"n":60,"SW":[1,6],"DW":[0,31],"D":[0,0],"DL":[0,7],"SL":[0,15],"byCard":{},"drilled":0}
+{"you":"silk","him":"iron","lvl":0,"hand":"over","head":1,"drill":"","spar":0,"n":60,"SW":[0,25],"DW":[0,18],"D":[0,0],"DL":[0,8],"SL":[0,9],"byCard":{},"drilled":0}
+{"you":"silk","him":"iron","lvl":1,"hand":"over","head":1,"drill":"","spar":0,"n":60,"SW":[3,17],"DW":[3,15],"D":[0,0],"DL":[0,6],"SL":[0,16],"byCard":{},"drilled":0}
+{"you":"silk","him":"iron","lvl":0,"hand":"over","head":1,"drill":"","spar":1,"n":60,"SW":[0,22],"DW":[0,23],"D":[0,1],"DL":[0,5],"SL":[0,9],"byCard":{},"drilled":0}
+{"you":"silk","him":"iron","lvl":1,"hand":"over","head":1,"drill":"","spar":1,"n":60,"SW":[2,17],"DW":[0,24],"D":[0,0],"DL":[0,6],"SL":[0,11],"byCard":{},"drilled":0}
+{"you":"silk","him":"ghost","lvl":0,"hand":"base","head":1,"drill":"","spar":1,"n":60,"SW":[1,8],"DW":[1,25],"D":[0,0],"DL":[0,23],"SL":[0,2],"byCard":{},"drilled":0}
+{"you":"silk","him":"ghost","lvl":1,"hand":"base","head":1,"drill":"","spar":1,"n":60,"SW":[0,5],"DW":[0,25],"D":[0,0],"DL":[0,26],"SL":[0,4],"byCard":{},"drilled":0}
+{"you":"silk","him":"ghost","lvl":0,"hand":"over","head":1,"drill":"","spar":0,"n":60,"SW":[2,24],"DW":[0,16],"D":[0,0],"DL":[0,12],"SL":[0,6],"byCard":{},"drilled":0}
+{"you":"silk","him":"ghost","lvl":1,"hand":"over","head":1,"drill":"","spar":0,"n":60,"SW":[1,24],"DW":[1,17],"D":[0,0],"DL":[0,6],"SL":[0,11],"byCard":{},"drilled":0}
+{"you":"silk","him":"ghost","lvl":0,"hand":"over","head":1,"drill":"","spar":1,"n":60,"SW":[1,25],"DW":[0,18],"D":[0,0],"DL":[0,10],"SL":[0,6],"byCard":{},"drilled":0}
+{"you":"silk","him":"ghost","lvl":1,"hand":"over","head":1,"drill":"","spar":1,"n":60,"SW":[0,20],"DW":[0,19],"D":[0,0],"DL":[0,20],"SL":[0,1],"byCard":{},"drilled":0}
+EXTRA_DONE silk

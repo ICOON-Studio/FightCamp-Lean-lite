@@ -1,0 +1,7 @@
+ROAD random roads 200 belt 6.5% bouts/road 5.4 bout win 46.4% hurt bells 41% ended {"regional":76,"national":46,"club":46,"BELT":13,"title":19} week picks {"cond":199,"rest":349,"tape":209,"learn":126,"spar":203} replaced 43
+ROAD even roads 200 belt 12.0% bouts/road 6.3 bout win 54.8% hurt bells 0% ended {"regional":71,"national":53,"club":38,"BELT":24,"title":14} week picks {"spar":41,"rest":778,"learn":209,"cond":193,"tape":31} replaced 104
+ROAD learn roads 200 belt 6.0% bouts/road 5.6 bout win 48.0% hurt bells 38% ended {"regional":71,"club":61,"national":51,"title":5,"BELT":12} week picks {"rest":314,"learn":353,"cond":442,"tape":7,"spar":12} replaced 223
+ROAD rest roads 200 belt 8.5% bouts/road 5.9 bout win 51.1% hurt bells 0% ended {"national":41,"regional":78,"club":49,"BELT":17,"title":15} week picks {"rest":1010,"cond":119,"tape":17,"spar":26,"learn":6} replaced 0
+ROAD tune roads 200 belt 19.0% bouts/road 6.3 bout win 58.2% hurt bells 0% ended {"national":56,"regional":63,"club":33,"BELT":38,"title":10} week picks {"cond":233,"rest":762,"learn":196,"tape":44,"spar":31} replaced 93
+ROAD danger roads 200 belt 24.0% bouts/road 4.8 bout win 45.9% hurt bells 0% ended {"BELT":48,"national":49,"regional":43,"title":35,"club":25} week picks {"learn":156,"rest":611,"cond":133,"tape":31,"spar":23} replaced 58
+REPRO_DONE

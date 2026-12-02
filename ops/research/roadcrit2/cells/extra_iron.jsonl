@@ -1,0 +1,13 @@
+{"you":"iron","him":"silk","lvl":0,"hand":"base","head":1,"drill":"","spar":1,"n":60,"SW":[1,16],"DW":[0,6],"D":[0,0],"DL":[0,34],"SL":[0,3],"byCard":{},"drilled":0}
+{"you":"iron","him":"silk","lvl":1,"hand":"base","head":1,"drill":"","spar":1,"n":60,"SW":[0,10],"DW":[0,9],"D":[0,0],"DL":[0,34],"SL":[0,7],"byCard":{},"drilled":0}
+{"you":"iron","him":"silk","lvl":0,"hand":"spd","head":1,"drill":"","spar":0,"n":60,"SW":[0,12],"DW":[0,15],"D":[0,0],"DL":[0,31],"SL":[0,2],"byCard":{},"drilled":0}
+{"you":"iron","him":"silk","lvl":1,"hand":"spd","head":1,"drill":"","spar":0,"n":60,"SW":[1,11],"DW":[0,12],"D":[0,0],"DL":[0,28],"SL":[0,8],"byCard":{},"drilled":0}
+{"you":"iron","him":"silk","lvl":0,"hand":"spd","head":1,"drill":"","spar":1,"n":60,"SW":[1,14],"DW":[0,9],"D":[0,0],"DL":[0,31],"SL":[0,5],"byCard":{},"drilled":0}
+{"you":"iron","him":"silk","lvl":1,"hand":"spd","head":1,"drill":"","spar":1,"n":60,"SW":[0,10],"DW":[0,9],"D":[0,0],"DL":[0,36],"SL":[0,5],"byCard":{},"drilled":0}
+{"you":"iron","him":"ghost","lvl":0,"hand":"base","head":1,"drill":"","spar":1,"n":60,"SW":[0,19],"DW":[0,10],"D":[0,0],"DL":[0,27],"SL":[0,4],"byCard":{},"drilled":0}
+{"you":"iron","him":"ghost","lvl":1,"hand":"base","head":1,"drill":"","spar":1,"n":60,"SW":[1,19],"DW":[0,8],"D":[0,0],"DL":[0,27],"SL":[0,5],"byCard":{},"drilled":0}
+{"you":"iron","him":"ghost","lvl":0,"hand":"spd","head":1,"drill":"","spar":0,"n":60,"SW":[0,17],"DW":[0,10],"D":[0,0],"DL":[0,27],"SL":[0,6],"byCard":{},"drilled":0}
+{"you":"iron","him":"ghost","lvl":1,"hand":"spd","head":1,"drill":"","spar":0,"n":60,"SW":[0,17],"DW":[0,7],"D":[0,0],"DL":[0,27],"SL":[0,9],"byCard":{},"drilled":0}
+{"you":"iron","him":"ghost","lvl":0,"hand":"spd","head":1,"drill":"","spar":1,"n":60,"SW":[1,16],"DW":[0,17],"D":[0,0],"DL":[0,19],"SL":[0,7],"byCard":{},"drilled":0}
+{"you":"iron","him":"ghost","lvl":1,"hand":"spd","head":1,"drill":"","spar":1,"n":60,"SW":[1,21],"DW":[0,12],"D":[0,0],"DL":[0,21],"SL":[0,5],"byCard":{},"drilled":0}
+EXTRA_DONE iron

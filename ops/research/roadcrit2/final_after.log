@@ -1,0 +1,14 @@
+RULE {"need":"1,2,1,1","lvls":"-1,0,1,1","losses":3,"hurtOn":"loss","fade":0.1,"sparHeal":0.1,"tuneHeal":0.1,"tuneStep":0,"dangerDay":1,"dangerStep":1,"camp":"def","spar":"def","first":1,"K":48,"tuneLoss":0.5,"maxB":12,"hurtLvl":0.9,"slHurt":0.8,"dangerWipe":0}
+ROAD2 {"name":"random","belt":24.6,"silk":36.6,"iron":7.8,"ghost":29.3,"boutsPerRoad":7.1,"hurtBells":22,"restShare":42,"picks":{"danger":12227,"L":9187,"T":18502,"S":18386,"tune":12328,"even":12246,"R":16605}}
+ROAD2 {"name":"randoffer","belt":26.8,"silk":39.2,"iron":8.3,"ghost":32.9,"boutsPerRoad":7.2,"hurtBells":0,"restShare":45,"picks":{"danger":12468,"R":18276,"L":9070,"T":23301,"S":11827,"even":12405,"tune":12543}}
+ROAD2 {"name":"danger","belt":27.8,"silk":43,"iron":10.6,"ghost":29.9,"boutsPerRoad":5.4,"hurtBells":0,"restShare":55,"picks":{"danger":26526,"R":18007,"L":8508,"T":15680,"S":5189}}
+ROAD2 {"name":"tune","belt":0,"silk":0,"iron":0,"ghost":0,"boutsPerRoad":11,"hurtBells":0,"restShare":34,"picks":{"tune":60109,"R":20710,"L":9815,"T":39399,"S":29584}}
+ROAD2 {"name":"rest","belt":23.5,"silk":30.9,"iron":18.9,"ghost":20.7,"boutsPerRoad":5.4,"hurtBells":0,"restShare":100,"picks":{"even":26611,"R":26611}}
+ROAD2 {"name":"learn","belt":33.6,"silk":48.5,"iron":11.8,"ghost":40.4,"boutsPerRoad":5.4,"hurtBells":38,"restShare":0,"picks":{"even":26407,"L":10000,"T":26407,"S":16407}}
+ROAD2 {"name":"rest_when_hurt","belt":35.4,"silk":50.8,"iron":14.1,"ghost":41.4,"boutsPerRoad":5.5,"hurtBells":0,"restShare":39,"picks":{"even":26907,"R":10383,"L":8709,"T":16524,"S":7815}}
+ROAD2 {"name":"learn_when_hurt","belt":35.1,"silk":50.9,"iron":11.8,"ghost":42.8,"boutsPerRoad":5.5,"hurtBells":37,"restShare":0,"picks":{"even":26811,"L":10000,"S":21445,"T":22177}}
+ROAD2 {"name":"tune_when_hurt","belt":33.6,"silk":49.5,"iron":9.2,"ghost":42.3,"boutsPerRoad":7.4,"hurtBells":33,"restShare":0,"picks":{"tune":14467,"L":10000,"T":38211,"even":23744,"S":28211}}
+ROAD2 {"name":"even_thumb","belt":35.4,"silk":50.8,"iron":14.1,"ghost":41.4,"boutsPerRoad":5.5,"hurtBells":0,"restShare":39,"picks":{"even":26907,"R":10383,"L":8709,"T":16524,"S":7815}}
+ROAD2 {"name":"reader","belt":38.2,"silk":50.2,"iron":17.8,"ghost":46.6,"boutsPerRoad":5.6,"hurtBells":13,"restShare":41,"picks":{"even":13682,"R":12627,"L":8534,"T":9365,"danger":13794,"S":18585}}
+RULE {"need":"1,2,1,1","lvls":"-1,0,1,1","losses":3,"hurtOn":"loss","fade":0.1,"sparHeal":0.1,"tuneHeal":0.1,"tuneStep":0,"dangerDay":1,"dangerStep":1,"camp":"def","spar":"def","first":1,"K":24,"tuneLoss":0.5,"maxB":12,"hurtLvl":0.9,"slHurt":0.8,"dangerWipe":0}
+ROAD2 {"name":"thinker","belt":38.3,"silk":53.5,"iron":11.5,"ghost":50,"boutsPerRoad":8.1,"hurtBells":27,"restShare":10,"picks":{"even":2403,"L":985,"T":3560,"R":443,"tune":1831,"S":3064,"danger":11}}

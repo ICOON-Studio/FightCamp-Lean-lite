@@ -1,0 +1,16 @@
+BELL 1 club v ghost: odds 52%
+  -> LOSS, head at next bell 90%, his camp drills: yes
+WEEK 1 (2 days, head 90%, club 0/1, losses 1): tune L+T 60% | tune L+S 68% | tune T+S 57% | tune R 55% | even L+T 57% | even L+S 65% | even T+S 54% | even R 52% | danger L+T 54% | danger L+S 62% | danger T+S 51% | danger R 49%
+  PICK danger L+S
+BELL 2 -> LOSS, head next 80%, hand +over, rung club
+WEEK 2 (2 days, head 80%, club 0/1, losses 2): tune L+T 56% | tune L+S 62% | tune T+S 62% | tune R 73% | even L+T 52% | even L+S 58% | even T+S 58% | even R 70% | danger L+T 47% | danger L+S 54% | danger T+S 54% | danger R 66%
+  PICK danger R
+BELL 3 -> WIN, head next 100%, hand +over, rung regional
+BELL 1 club v iron: odds 64%
+  -> LOSS, head at next bell 80%, his camp drills: yes
+WEEK 1 (2 days, head 80%, club 0/1, losses 1): tune L+T 56% | tune L+S 62% | tune T+S 55% | tune R 67% | even L+T 52% | even L+S 58% | even T+S 51% | even R 64% | danger L+T 48% | danger L+S 54% | danger T+S 47% | danger R 60%
+  PICK danger R
+BELL 2 -> WIN, head next 100%, hand +-, rung regional
+WEEK 2 (3 days, head 100%, regional 0/2, losses 1): tune L+T+S 75% | tune R+L 70% | tune R+T 64% | tune R+S 69% | even L+T+S 72% | even R+L 66% | even R+T 60% | even R+S 66% | danger L+T+S 69% | danger R+L 63% | danger R+T 56% | danger R+S 62%
+  PICK danger L+T+S
+BELL 3 -> WIN, head next 100%, hand +over, rung regional
