@@ -51,7 +51,7 @@
    "status": "running",
    "seat": "claude",
    "agent": "Opus console worker (terminal tab ROADCRIT1-A critic, code-checked); critic B DONE",
-   "started": "2026-12-02T05:20",
+   "started": "2026-12-02T05:26",
    "eta": "1-2 h",
    "title": "Two fresh critics score the design behind the fight - the road of 7 bouts (8 on depth and 8 on play needed)",
    "brief": "ops/research/TASK_ROADCRIT1.md",
@@ -67,6 +67,19 @@
    "title": "Fight page: slips and blocks at long and middle range drawn from the bought boxing pack",
    "brief": "ops/research/TASK_ANSWERPICS1.md",
    "note": "Owns fight4.html, fight4_layers.js, version.js, tools/fight4_page_answers.py. The roll and Close stay on today's pictures. Result docs/ANSWERPICS1_RESULT.md."
+  },
+  "FIGHT4ST1": {
+   "id": "FIGHT4ST1",
+   "status": "running",
+   "seat": "arena",
+   "agent": "Arena (cloud; chat 01a234cc in the built-in browser pane)",
+   "started": "2026-12-02T05:28",
+   "eta": "2-3 h",
+   "title": "New fight: the house bot must budget stamina - value a stamina point by what it buys next exchange",
+   "brief": "ops/research/TASK_FIGHT4ST1.md",
+   "branch": "arena/ea734832-fightcamp-lean-lite",
+   "issue": "https://arena.ai/agent/01a234cc-bc64-7324-9052-c6eaea734832",
+   "note": "S592: lands on the lite mirror (ICOON-Studio/FightCamp-Lean-lite); it edits fight4_bots.mjs - merge by hand (three-way, as POS1) onto the day's file."
   }
  },
  "codex_budget": {

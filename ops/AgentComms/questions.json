@@ -9793,6 +9793,24 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-363_0_fight4_answer.png"
       ],
+      "answer": "Good, keep going",
+      "note": null,
+      "answered_at": "2026-12-01T22:40:44Z",
+      "seen_by_claude": true,
+      "comment_only": false
+    },
+    {
+      "id": "Q-S294-364",
+      "asked": "2026-12-02T03:32:05.616657+00:00",
+      "session": "S294",
+      "text": "Fight page with picture cards and a new HUD (mock-up attached, punches now land). Build it like this?",
+      "options": [
+        "Yes, build it",
+        "Change it first"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-364_0_fight_screen_v2.png"
+      ],
       "answer": null,
       "note": null,
       "answered_at": null,

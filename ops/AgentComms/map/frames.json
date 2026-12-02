@@ -278,6 +278,23 @@
      "globs": [
       "ops/previews/s590_corner/corner_guard_1920.png"
      ]
+    },
+    {
+     "id": "s592_cards",
+     "title": "S592 card pictures: every head punch lands (your marks: doesnt connect)",
+     "kind": "gallery",
+     "globs": [
+      "ops/previews/s591_cardart/sheetC/cards_that_land.png"
+     ]
+    },
+    {
+     "id": "s592_roadcrit",
+     "title": "S592 the road between bouts: the mock-up and critic B's 10/10 (scores 5-7, another round)",
+     "kind": "gallery",
+     "globs": [
+      "ops/previews/s591_rundesign1/fight_week.png",
+      "ops/research/roadcrit1/B_10.png"
+     ]
     }
    ]
   },

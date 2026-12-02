@@ -1,3 +1,59 @@
+# S593 handover (written 2026-12-02 05:40, S592 - Fable 5.2)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then `ops/research/S592_DIGEST.md` (what was
+collected, what is running, the read-the-first-punch table, the traps). The METHOD lines of the S592 and S591 pages below
+still hold.
+
+## METHOD (S592, his marks): A PUNCH THAT LANDS IS SEEN LANDING. In our own contact frames the hit man still holds his guard, so a repaint that keeps the pose shows a blocked punch ("wtf is this it doesnt connec"). Card art of a landed punch = the puncher's pose from our frame, the hit man's guard opened in words (`ops/previews/s591_cardart/repaint_connect.py`); check the whole set for it before a sheet goes to him.
+
+## HIS WORDS (2 Dec): the fight - "Good, keep going" (Q-S294-363). Kicks, wrestling and submissions are his call (S591): do not ask again.
+FABLE'S WEEKLY LIMIT WAS AT 88% at 05:35 on 2 Dec (it resets Thursday 3 Dec 16:00): console workers and critics run on
+Opus (`--model claude-opus-5-5`) until then. Kalli, John and Maria are OUT until Thursday 3 Dec.
+
+## S593: DO THESE FIRST
+1. HIS ANSWERS: Q-S294-364 ("Fight page with picture cards and a new HUD ... Build it like this?", mock-up
+   `ops/previews/s591_cardart/mock/fight_screen_v2.png`) and any mark on the new card sheet
+   (`ops/previews/s591_cardart/sheetC/cards_that_land.png`, review board + map frame `s592_cards`: nine head punches with
+   the glove on the face). On "Yes, build it": the picks in `picks2/` (and `cards/` for the cards with no head punch) to
+   `proto/twohands/img/cards/` as webp, then CARDHUD1 on `fight4.html` - AFTER ANSWERPICS1 has landed (it owns the page).
+   A card he marks: `python repaint_connect.py <card>` (4 new takes in `connect/`), open each at full size.
+2. COLLECT (each result page whole, every picture opened):
+   - ANSWERPICS1 (tab "ANSWERPICS1 worker"; `docs/ANSWERPICS1_RESULT.md`): slips and blocks at Long and Mid from the bought
+     pack on the page. Open its six contact shots; run `fight4_page_play.py <out> 1920 945 250 31`; say the new version
+     line to him.
+   - ROADCRIT1-A (tab "ROADCRIT1-A critic"; `ops/research/ROADCRIT1_A.md`) beside ROADCRIT1-B (DONE: balance risk 4,
+     the week 5 / 6, the road 6 / 7). Under 8: RUNDESIGN2 = the map revised by both lists (B's nine are in its page;
+     first: a hurt not rested gets worse, the first bout before the first week, DANGEROUS does not skip a bout), then two
+     FRESH critics again. It reaches his board only at 8 / 8.
+   - MMACRIT1-A (tab "MMACRIT1-A critic"; `ops/research/MMACRIT1_A.md`). MMACRIT1-B was NOT launched: launch it
+     (`ops\Tools\claude_cm.ps1 --model claude-opus-5-5 --permission-mode auto "You are critic B of
+     ops/research/TASK_MMACRIT1.md ..."` through run_in_terminal, as the S592 lines in the digest). At 8 / 8: kicks first
+     on a page; under: FIGHT4MMA1 = the map revised.
+   - Arena FIGHT4ST1 (chat 01a234cc in the built-in pane, branch `arena/ea734832-fightcamp-lean-lite` on the lite
+     mirror; `start` prints its PR): collect as POS1 was - `git fetch --no-write-fetch-head origin
+     refs/pull/<n>/head:refs/remotes/origin/pr<n>`, the three sides of each changed file from git (`git show`), `git
+     merge-file`, `node --check`, `fight4_check` (105), the no-tune sim identical before and after, then its best switch
+     re-read on the day's rules.
+3. THE ROLL from the pack: re-bake at half size and render (`docs/ANIMOANS1_RESULT.md` section 1 and 3:
+   `takes=Bend_At_Waist amount=0.5`, then `ans=roll:Bend_At_Waist_a50`), only with his game closed (`tasklist | grep -i
+   archeage`); then the answers at Close (the Philly lean taken out in the bake).
+4. THE MAN WHO READS THE FIRST PUNCH (53%; Silk v Iron 64): a bot setting does not close it (`genR` 8 / -1, `see` 8:
+   50-51, the pressure fighter 36-39 - table in the digest). What is left is a rule or a card (a feint: the punch shown is
+   not the punch thrown; or the right read paying less on the FIRST punch). A design item: probe first, one-rep trial,
+   then two critics. Not started.
+5. STILL OPEN from the pages below: the Step back counter on the stepping bot, the corner's third pick, jab against
+   jab in a trade (the glove as its own layer), PERSONA1's rest, the fight's own two critics (FIGHT4CRIT).
+
+## State at the end of S592
+- `fight4.html` is v0.591.10 as S591 left it (ANSWERPICS1 will add v0.592.n). `fight4_check` 105. Rules unchanged.
+  New OFF bot switches from Arena: `posSample`, `posNext`, `posTurn` (blocked: the no-steps man 50 -> 48, bar 42).
+- New tools: `ops/previews/s591_cardart/repaint_connect.py` (not in git, like the folder); briefs `TASK_MMACRIT1.md`,
+  `TASK_ROADCRIT1.md`, `TASK_ANSWERPICS1.md`.
+- THE PC: memory 91-99% beside his game all session; the workers wait on a RED watchdog by their briefs. Before a render
+  of your own read the watchdog on its own line. Close a finished worker's tab (`stop_terminal_tab close`): each holds
+  about 0.5 GB.
+- The Godot game was not touched: no export this session.
+
 # S592 handover (written 2026-12-02 01:00, S591 - Fable 5.2)
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then `ops/research/S591_DIGEST.md` (his

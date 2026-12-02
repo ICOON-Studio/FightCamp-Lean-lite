@@ -8,13 +8,13 @@ Updated 2026-12-02 by claude S294.
 
 ## Now
 
-**S591 — ?** *(claude)*
+**S592 — ?** *(claude)*
 
-S591 (1-2 Dec): he steered the fight page all session and gave his first verdict - "fight is not that bad , but i want to see it with kicks and wrestle and submisions , you can start both". PAGE v0.591.1-.10: the exchange beat by beat (numbered tiles) and as two rows of real cards (his above, yours below; Continue / Space), a target figure on every card, rolls in plain words, each fighter in his own corner, whole answer cards clickable. RULES: a Slip or Roll that works ends the combination is ON (his 'Yes, switch it on'); cooldowns, slip by speed and two forms of slip tiring measured and left OFF. STARTED on his word and DONE by three console workers: the bought Animo pack onto our boxer with slip / roll / block pictures (ANIMOANS1), the fight with kicks, wrestling and submissions as a map and a rules test (FIGHT4MMA0), the design behind the fight (RUNDESIGN1: THE ROAD). CARD ART: cel-shaded (his pick), repainted from our own poses; a fight-screen mock-up with picture cards and a new HUD sent for his eyes. Grok bots marked out until 3 Dec in the tools.
+S592 (2 Dec): his board answer on the fight - 'Good, keep going' - and three marks on the hook / uppercut card pictures ('wtf is this it doesnt connec', 'same doesntconnect', 'not good'). CAUSE FOUND: in our own contact frames the hit man still holds his guard, so the repaint copied a blocked punch on every head punch. NINE CARD PICTURES REMADE with the glove on the face (hook, rear hook, uppercut, check hook, cross, overhand, jab, stiff jab, take it), each opened at full size; the fight-screen mock-up rebuilt with them and asked on the board (Q-S294-364). COLLECTED: Arena's bot work (three OFF switches, the no-steps man 50 -> 48, bar 42: stays OFF), the bought pack's answers looked at (slip and blocks read at Long and Mid; the roll bends too deep), the two design result pages. STARTED: critics on the kicks / wrestling design and on the design behind the fight (one done: 5-7, another round), the pack's slips and blocks onto the fight page, Arena on the bot that budgets stamina. MEASURED: the bot knowing 'he reads my first punch' does not beat that man (53 -> 50-51): it needs a rule or a card, not a setting.
 
 ## Next
 
-S591: see NEXT_SESSION_PROMPT.md - his words on fight4.html v0.590.3; collect Arena FIGHT4POS1; Step back counter on the new bot; the bot's stamina value (FIGHT4ST1); the trade's draw order.
+S593: see NEXT_SESSION_PROMPT.md - his answer on the mock-up (Q-S294-364); collect ANSWERPICS1, the two critics still running, Arena FIGHT4ST1; launch the second MMA critic; revise the road map by its critics.
 
 ## Where the game actually is
 
@@ -480,3 +480,4 @@ LATER IN S500 (main 20f803461, after his two notes on the fight): (a) his "can y
 |  |  | **S589**  |  |  | *none yet* |  |
 |  |  | **S590**  |  |  | *none yet* |  |
 |  |  | **S591**  |  |  | *none yet* |  |
+|  |  | **S592**  |  |  | *none yet* |  |

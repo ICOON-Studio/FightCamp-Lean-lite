@@ -1,0 +1,5 @@
+FIGHT4_HABITS n=80 seed=30 tune=- (each habit on the level-1 bot v the plain level-1 bot; bar 42-58)
+HABIT readLine: wins 53% of 480; silk 61% (v iron 64%, v ghost 58%); iron 43% (v silk 38%, v ghost 48%); ghost 54% (v silk 58%, v iron 51%); ending early 42%
+METRICS readLine: punches/bout=57.71 steps/lead=0.583 leadChanges/bout=18.61 ms/lead=8.74 maxMs=132.19 seconds/bout=0.256
+LATE readLine: {"iron":{"leads":1912,"late":181,"next":178,"better":34},"ghost":{"leads":2233,"late":391,"next":383,"better":53},"silk":{"leads":2198,"late":568,"next":553,"better":82}}
+(123 s)

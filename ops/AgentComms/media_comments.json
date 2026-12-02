@@ -4034,6 +4034,41 @@
       "at": "2026-11-27T16:19:00Z",
       "seen_by_claude": true,
       "addressed": "cited by 6582df8c6 2026-11-27"
+    },
+    {
+      "path": "_sent/2026-11-28_2112_puncher_s_chance_ring_view_isometric_v_z/iso_ring-v1.png",
+      "text": "looks ok",
+      "at": "2026-11-28T23:24:19Z",
+      "seen_by_claude": true,
+      "id": "C523"
+    },
+    {
+      "path": "_sent/2026-11-28_2112_puncher_s_chance_ring_view_isometric_v_z/topdown_ring-v1.png",
+      "text": "ok",
+      "at": "2026-11-28T23:24:35Z",
+      "seen_by_claude": true,
+      "id": "C524"
+    },
+    {
+      "id": "C525",
+      "path": "media:_sent/2026-12-02_0040_card_art_hooks_and_uppercut_remade_from_/contact.png",
+      "text": "MARKUP: 1 marks -> Feedback/2026-12-02-01/README.md",
+      "at": "2026-12-02T03:02:56Z",
+      "seen_by_claude": true
+    },
+    {
+      "id": "C526",
+      "path": "media:_sent/2026-12-02_0040_card_art_hooks_and_uppercut_remade_from_/contact.png",
+      "text": "MARKUP: 2 marks -> Feedback/2026-12-02-02/README.md",
+      "at": "2026-12-02T03:03:17Z",
+      "seen_by_claude": true
+    },
+    {
+      "id": "C527",
+      "path": "media:_sent/2026-12-02_0040_card_art_hooks_and_uppercut_remade_from_/contact.png",
+      "text": "MARKUP: 3 marks -> Feedback/2026-12-02-03/README.md",
+      "at": "2026-12-02T03:03:25Z",
+      "seen_by_claude": true
     }
   ]
 }
