@@ -21,6 +21,8 @@ export const HABITS = {
   // he reads the first punch: slip a straight one, roll under a hook, and always takes the counter
   readLine: over({ answer: (G, r) => { const c = CARDS[G.cur.combo[0]]; return (c.line === 'straight' ? has(G, 'slip') : c.line === 'hook' ? has(G, 'roll') : has(G, 'block', 'head')) || base.answer(G, r); },
     react: (G, r) => (G.win.kind === 'counter' ? G.win.opts[0] : base.react(G, r)) }),
+  // FEINT1 (S593): he opens every combination of two or more with a feint when he may (the hole check: a feint that always pays)
+  feinter: over({ lead: (G, r) => { const p = base.lead(G, r); if (p.combo.length > 1 && !p.feint) { const q = { ...p, feint: 1 }; if (planLegal(G, q)) return q; } return p; } }),
   // he blocks where the first punch goes, every time (defending costs 1 and comes back)
   blockFirst: over({ answer: (G, r) => has(G, 'block', CARDS[G.cur.combo[0]].zone) || base.answer(G, r) }),
   // he never leads with more than two punches and takes a breath at 4 stamina or less

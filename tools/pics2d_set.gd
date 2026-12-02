@@ -34,7 +34,7 @@ const FAMILIES := {
 	"rear_uppercut": [["pro_right_uppercut", "pro_right_uppercut_hurt"], false],
 }
 const RESULTS := ["landed", "blocked", "missed"]
-const SETS := {"w": ["11", "14"], "m": ["02", "01"]}   # Lucy Jackson v Priya Nair; Isaiah v Victor (Faces.CAST / MEN_CM)
+const SETS := {"w": ["11", "14"], "m": ["02", "01"], "e": ["01", "03"]}   # Lucy Jackson v Priya Nair; Isaiah v Victor (Faces.CAST / MEN_CM); e (S593 card art, owner "the blue guy is way taller"): red 183 cm (he crouches) v blue 179 cm
 const ORTHO_M := 2.55
 const LOOK_Y := 1.02
 const KO_CLIP := "pro_knockout_v1"

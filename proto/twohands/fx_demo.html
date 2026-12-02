@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Puncher's Chance - the big moments (FX1, S593)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0f1218;--pan:#1a2030;--line:#2d3a57;--txt:#e9edf5;--dim:#8d99b3;--gold:#ffc83a;--red:#ff5d5d;--blue:#5aa0ff;--grn:#3ccf7a;--org:#ff9a3c}
+body{width:1920px;height:1080px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#22304f 0%,#10141f 55%,#080a10 100%);color:var(--txt);font-family:"Bahnschrift","Segoe UI",sans-serif}
+#hud{position:absolute;top:20px;left:36px;right:36px;display:flex;justify-content:space-between;font-weight:900}
+.who{font-size:40px}.who small{font-size:16px;color:var(--dim);margin-left:10px}
+.stam{display:flex;align-items:center;gap:6px;font-size:30px;margin-top:6px}.stam svg{width:34px;height:34px}
+#stage{position:absolute;top:110px;left:36px;right:36px;height:470px;border-radius:18px;background:radial-gradient(ellipse at 50% 80%,#2b3a63 0%,#151b2c 70%);border:2px solid var(--line);overflow:hidden}
+#stage img{position:absolute;left:50%;top:-40px;width:560px;margin-left:-280px;transform:scaleX(-1);filter:drop-shadow(0 14px 10px #0008)}
+#him{position:absolute;right:26px;top:22px;width:130px;height:130px;border-radius:16px;border:4px solid var(--red);background:#2a1a22;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900;color:var(--red)}
+#cards{position:absolute;left:0;right:0;top:620px;display:flex;justify-content:center;gap:26px}
+.ac{width:300px;min-height:250px;border-radius:18px;background:var(--pan);border:4px solid #0a0d17;box-shadow:0 0 0 3px #40507a,0 12px 22px #0009;padding:16px 18px;position:relative;cursor:pointer}
+.ac .k{font-size:15px;letter-spacing:3px;font-weight:900}
+.ac h3{font-size:34px;font-weight:900;margin:4px 0 10px}
+.ac .big{font-size:64px;font-weight:900;line-height:1}.ac .big small{font-size:18px;color:var(--dim);margin-left:8px;letter-spacing:1px}
+.ac .gemc{position:absolute;right:14px;top:12px}
+.ac .fx-badges{margin-top:16px}
+#bar{position:absolute;left:36px;bottom:16px;display:flex;gap:8px}
+#bar button{font:800 15px "Bahnschrift","Segoe UI",sans-serif;padding:6px 14px;border-radius:9px;border:2px solid var(--line);background:#141a28;color:var(--txt);cursor:pointer}
+#ver{position:absolute;right:36px;bottom:20px;font-size:12px;color:#55607e}
+</style></head><body>
+<div id="hud"><div><div class="who" style="color:var(--blue)">SILK<small>you</small></div><div class="stam" id="mySt"></div></div>
+  <div style="text-align:right"><div class="who" style="color:var(--red)"><small>Pressure fighter</small>IRON</div></div></div>
+<div id="stage"><img id="pair" src="img/anim/blue_guard_bob_r2_2.webp" alt=""><div id="him">57</div></div>
+<div id="cards"></div>
+<div id="bar"><button data-m="open">He is open</button><button data-m="broken">Guard broken</button><button data-m="hurt">You are hurt</button><button data-m="missed">He missed</button><button data-m="crit">Critical</button><button data-m="kd">Knockdown</button></div>
+<div id="ver">FX1 - the moments as effects, the rules as icons. Hover a badge for the words.</div>
+<script src="fx.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+$('mySt').innerHTML = FX.icon('bolt', 'gold') + '<span>23</span>';
+const card = (o) => `<div class="ac fx-card ${o.go ? 'go' : ''}" style="--fxc:${o.col};animation-delay:${o.d}s" title="${o.tip}"><div class="k" style="color:${o.col}">${o.k}</div><h3>${o.h}</h3>${o.gem != null ? `<span class="gemc">${FX.gem(o.gem, o.plus)}</span>` : ''}${o.big ? `<div class="big" style="color:${o.bigc || '#fff'}">${o.big}<small>${o.bigs || ''}</small></div>` : ''}${FX.badges(o.b)}</div>`;
+const SETS = {
+  open: [
+    { k: 'PRESS', h: 'Cross', col: '#ffc83a', go: 1, gem: 3, plus: 1, big: '83%', bigs: 'HIT', d: 0.35, tip: 'One more punch: it costs 1 more stamina than the punch, comes undefended and has crit +10.',
+      b: [{ i: 'noguard', t: 'NO DEFENCE', c: 'grn', tip: 'he cannot block, slip or step back' }, { i: 'crit', t: '+10', c: 'org', tip: 'crit chance +10' }, { i: 'fist', t: '5', c: 'red', tip: 'damage 5' }] },
+    { k: 'PRESS', h: 'Left Hook', col: '#ffc83a', gem: 3, plus: 1, big: '79%', bigs: 'HIT', d: 0.45, tip: 'One more punch: undefended, crit +10.',
+      b: [{ i: 'noguard', t: 'NO DEFENCE', c: 'grn' }, { i: 'crit', t: '+10', c: 'org' }, { i: 'fist', t: '7', c: 'red' }] },
+    { k: 'BANK IT', h: 'Bank it', col: '#8d99b3', d: 0.55, tip: 'Take 1 stamina back; the exchange ends here.',
+      b: [{ i: 'bolt', t: '+1', c: 'grn', tip: '1 stamina back' }, { i: 'stop', t: 'END', c: 'dim', tip: 'the exchange ends' }] },
+  ],
+  hurt: [
+    { k: 'COVER UP', h: 'Cover up', col: '#3ccf7a', go: 1, gem: 1, big: '63%', bigs: 'STOPPED', bigc: '#3ccf7a', d: 0.35, tip: 'Head AND body punches stopped; each block wears your guard.',
+      b: [{ i: 'guard', t: 'HEAD + BODY', c: 'grn' }, { i: 'guard', t: '-1', c: 'red', tip: 'each block wears your guard' }] },
+    { k: 'CLINCH', h: 'Clinch', col: '#8d99b3', gem: 2, big: '80%', bigs: 'HOLDS', d: 0.45, tip: 'The combination ends now; both get 2 stamina; the referee breaks you to Mid. If it fails you have no defence.',
+      b: [{ i: 'stop', t: 'ENDS IT', c: 'grn' }, { i: 'bolt', t: '+2', c: 'grn' }, { i: 'noguard', t: 'IF IT FAILS', c: 'red' }] },
+    { k: 'FIRE BACK', h: 'Jab', col: '#ff5d5d', gem: 1, big: '84%', bigs: 'HIT', d: 0.55, tip: 'Land it and his combination stops; his punches come undefended, crit +15.',
+      b: [{ i: 'stop', t: 'STOPS HIM', c: 'grn' }, { i: 'noguard', t: 'OPEN', c: 'red' }, { i: 'crit', t: '+15 HIM', c: 'red' }] },
+  ],
+  missed: [
+    { k: 'COUNTER', h: 'Cross', col: '#ffc83a', go: 1, gem: 2, big: '79%', bigs: 'HIT', d: 0.35, tip: 'His combination ends, you take the lead.',
+      b: [{ i: 'swap', t: 'YOU LEAD', c: 'grn' }, { i: 'crit', t: '+15', c: 'org' }, { i: 'fist', t: '5', c: 'red' }] },
+    { k: 'STAY COVERED', h: 'Keep slipping', col: '#8d99b3', d: 0.45, tip: 'What follows still meets your slip; stop every punch and you lead anyway; costs nothing.',
+      b: [{ i: 'guard', t: 'SLIP STAYS', c: 'grn' }, { i: 'bolt', t: '0', c: 'dim' }] },
+  ],
+};
+function play(m) {
+  $('stage').querySelectorAll('.fx-layer').forEach((x) => x.remove()); $('him').classList.remove('fx-hurt');
+  const keep = new URLSearchParams(location.search).has('t');
+  FX.moment($('stage'), m, { hurt: m === 'open' || m === 'broken' || m === 'crit' || m === 'kd' ? $('him') : null, keep });
+  $('cards').innerHTML = (SETS[m === 'broken' ? 'open' : m] || []).map(card).join('');
+}
+document.querySelectorAll('#bar button').forEach((b) => (b.onclick = () => play(b.dataset.m)));
+const q = new URLSearchParams(location.search); play(q.get('m') || 'open');
+if (q.has('t')) requestAnimationFrame(() => FX.freeze(parseFloat(q.get('t'))));
+</script></body></html>

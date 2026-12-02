@@ -4,6 +4,9 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.592.1', date: '2026-12-02', items: [
+    'fight4.html: SLIPS AND BLOCKS FROM THE BOUGHT BOXING PACK. At long and middle range a slipped straight punch, a blocked head punch and a blocked body punch are now drawn from the pack you bought: he leans back and the punch falls short of his head, the rear glove comes up and the jab lands on it, the elbows close on the ribs and the body jab lands on the forearm. Up close, the roll, and every number stay as before.',
+  ] },
   { v: '0.591.10', date: '2026-12-01', items: [
     'fight4.html: A SLIP THAT WORKS ENDS THE COMBINATION (owner: "Yes, switch it on"). The first punch your Slip or Roll makes miss is the last one he throws: the rest of his combination is gone and the lead is yours. You still counter if one of your punches reaches. A slip that fails on a punch is rolled again on the next one, as before. It works the same for him when you lead. Measured on both bots: styles 56 / 45 / 49 and 55 / 46 / 50, more bouts end early (34-37%).',
   ] },

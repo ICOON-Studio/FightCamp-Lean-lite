@@ -21,6 +21,18 @@ export function posIn(RUNS, f, m) { if (!L) return null; if (!FILE) { FILE = {};
   for (const s of ['blue', 'red']) { const r = L.runs[`${at[0]}_${s}`]; if (!r || r.root[at[1]] == null) return null; out[s] = r.root[Math.min(at[1], r.root.length - 1)] + (m || 0); }
   return out; }
 function spots(d) { const s = d >= 3 ? '' : `_r${d}`, b = L.runs[`blue_guard_bob${s}_blue`], r = L.runs[`blue_guard_bob${s}_red`]; return b && r ? { blue: b.root[0], red: r.root[0] } : null; }
+/* shared by tradePlan and answerPlan: the gap to the last picture shown (eased out x0.45 a frame), one man placed in a step,
+   and the end - the way back to the guard: the last picture holds, then 3 frames of the range's guard (blue_guard_bob) carry
+   the gap to the guard spot and ease it out (x0.45 a frame) - the idle picture that follows then lands within a pixel or two */
+const carryOf = (last, sp, sides) => Object.fromEntries(sides.map((s) => [s, last && last[s] != null && Math.abs(last[s] - sp[s]) < 0.3 ? last[s] - sp[s] : 0]));
+function put(st, side, file, root, want, carry) { want += carry[side]; carry[side] *= 0.45; st[side] = { file, dx: want - root }; st.pos[side] = want; return want; }
+function done(steps, d, sp, last, sides) {
+  if (steps.length) { steps[steps.length - 1].hold = 260; const s = d >= 3 ? '' : `_r${d}`, g = { blue: L.runs[`blue_guard_bob${s}_blue`], red: L.runs[`blue_guard_bob${s}_red`] }, end = steps[steps.length - 1].pos, c = { blue: end.blue - sp.blue, red: end.red - sp.red };
+    for (let k = 0; k < 3; k++) { const st = { t: null, tail: 1, pos: {} };
+      for (const side of ['blue', 'red']) { const r = g[side], i = Math.min(k, r.files.length - 1); c[side] *= 0.45; const want = sp[side] + (r.root[i] - r.root[0]) + c[side]; st[side] = { file: r.files[i], dx: want - r.root[i] }; st.pos[side] = want; }
+      steps.push(st); } }
+  return { steps, files: [...new Set(steps.flatMap((s) => [s.blue.file, s.red.file]))], carryIn: Object.fromEntries(sides.map((x) => [x, last && last[x] != null ? last[x] - sp[x] : null])) };
+}
 const near = (offs, t, from) => { let j = from || 0; for (let i = j; i < offs.length; i++) if (Math.abs(offs[i] - t) < Math.abs(offs[j] - t)) j = i; return j; };
 /* men: [{ side, run, react }] - run = his own attack run (two-man name), react = the other man's landed run when he was hit.
    Returns the steps to draw ({ blue: {file, dx}, red: {file, dx}, pos }) or { miss: [what has no layers] }. */
@@ -42,21 +54,44 @@ export function tradePlan(RUNS, men, d, last) {
   for (const x of M) x.reach = Math.max(0, ...x.att.root.slice(0, x.att.contact + 1).map((_, i) => tow(x, i)));
   const sum = M.reduce((s, x) => s + x.reach, 0), big = Math.max(...M.map((x) => x.reach)), sc = sum > 0.02 ? big / sum : 1;
   const mv = (x, i) => tow(x, i) * sc * (x.side === 'blue' ? -1 : 1);
-  const carry = {}, prev = {}; for (const x of M) { const w0 = sp[x.side]; carry[x.side] = last && last[x.side] != null && Math.abs(last[x.side] - w0) < 0.3 ? last[x.side] - w0 : 0; }
+  const carry = carryOf(last, sp, M.map((x) => x.side)), prev = {};
   const steps = times.map((t) => { const st = { t, pos: {} };
     for (const x of M) { const a = x.att, ca = a.contact; let file, want, root;
       if (x.re && t > 0) { const r = x.re, j = near(r.offs, t, r.contact); file = r.files[j]; root = r.root[j]; want = sp[x.side] + (r.root[j] - r.root[0]);
         if (!x.hitAt) { x.hitAt = 1; carry[x.side] = prev[x.side] - want; } }   /* hit: his reaction where the other man's landed run has him (it ends where today's run ends); the gap from where his own punch had taken him is eased out like a run boundary */
       else { let i = 0; for (let k = 0; k < a.offs.length; k++) if (a.offs[k] <= t + 1e-6) i = k; file = a.files[i]; root = a.root[i]; want = sp[x.side] + mv(x, i); }
-      want += carry[x.side]; carry[x.side] *= 0.45; prev[x.side] = want; st[x.side] = { file, dx: want - root }; st.pos[x.side] = want; }
+      prev[x.side] = put(st, x.side, file, root, want, carry); }
     return st; });
-  /* the way back to the guard: the last picture holds, then 3 frames of the range's guard (blue_guard_bob) carry the gap to
-     the guard spot and ease it out (x0.45 a frame) - the idle picture that follows then lands within a pixel or two */
-  if (steps.length) { steps[steps.length - 1].hold = 260; const s = d >= 3 ? '' : `_r${d}`, g = { blue: L.runs[`blue_guard_bob${s}_blue`], red: L.runs[`blue_guard_bob${s}_red`] }, end = steps[steps.length - 1].pos, c = { blue: end.blue - sp.blue, red: end.red - sp.red };
-    for (let k = 0; k < 3; k++) { const st = { t: null, tail: 1, pos: {} };
-      for (const side of ['blue', 'red']) { const r = g[side], i = Math.min(k, r.files.length - 1); c[side] *= 0.45; const want = sp[side] + (r.root[i] - r.root[0]) + c[side]; st[side] = { file: r.files[i], dx: want - r.root[i] }; st.pos[side] = want; }
-      steps.push(st); } }
-  return { steps, files: [...new Set(steps.flatMap((s) => [s.blue.file, s.red.file]))], carryIn: Object.fromEntries(M.map((x) => [x.side, last && last[x.side] != null ? last[x.side] - sp[x.side] : null])) };
+  return done(steps, d, sp, last, M.map((x) => x.side));
+}
+/* ANSWERPICS1 (S592): a punch SLIPPED or BLOCKED at Long / Mid as one scene from the bought pack (ANIMOANS1): the attacker
+   from his own LANDED one-man run (his glove goes where the head was), the defender from his one-man answer run
+   <side>_ans_<slip|blockhigh|blocklow>[_r<d>]; the two runs lined up on their contact frames (tools/animo_ans_sheets.py's
+   rule). Placement as tradePlan: the range's guard spot, the attacker's own movement TOWARD the other man only, the
+   defender's own movement; the carry-in and the way back to the guard shared. att = { side, run }, def = { side, ans }.
+   The step at the contact carries contact: 1. Returns tradePlan's shape, or { miss: [...] }.
+   A BLOCK STOPS THE PUNCH SHORT: the block takes bring the defender's arms (and head) toward the punch, so a landed run's
+   glove would end past the raised glove / forearm on the face or ribs. STOP = how far the attacker stops short at the
+   contact, metres [Long, Mid], measured on the part masks at the contact frame, both men attacking (the glove's front 26 px
+   on the blocking arm, at most 2 px on any other part of him): ramped in from his first frame, held to his last, eased out
+   by the scene's end. A punch with no entry (the hooks, the uppercut) plays today's run. */
+const STOP = { blockhigh: { jab: [0.13, 0.19], cross: [0.14, 0.30] }, blocklow: { body_jab: [0.20, 0.20], body_cross: [0.20, 0.24] } };
+export function answerPlan(RUNS, att, def, d, last) {
+  if (!L) return { miss: ['layers not loaded'] };
+  const s = d >= 3 ? '' : `_r${d}`, sp = spots(d), miss = [], dn = `${def.side}_ans_${def.ans}${s}`, a = layerRow(RUNS, att.run, att.side), r = L.runs[`${dn}_${def.side}`];
+  const fam = (att.run || '').replace(/^(blue|red)_/, '').replace(/_landed(_r\d)?$/, ''), B = def.ans === 'slip' ? 0 : STOP[def.ans] && STOP[def.ans][fam] ? STOP[def.ans][fam][d >= 3 ? 0 : 1] : null;
+  if (B == null) miss.push(`no stop measured for ${fam} v ${def.ans}`); if (!sp) miss.push(`blue_guard_bob${s}`); if (!a || !(a.contact >= 0)) miss.push(`${att.run || '(no run)'}_${att.side}${a ? ' has no contact frame' : ''}`); if (!r || !(r.contact >= 0)) miss.push(`${dn}_${def.side}`);
+  if (miss.length) return { miss };
+  const sh = a.offs[a.contact] - r.offs[r.contact], at = (offs, t) => { let i = 0; for (let k = 0; k < offs.length; k++) if (offs[k] <= t + 1e-6) i = k; return i; };
+  const times = [...a.offs, ...r.offs.map((t) => t + sh)].sort((x, y) => x - y).filter((t, k, A) => !k || t - A[k - 1] > 0.03);   /* the two clocks merged; steps closer than 0.03 s are one */
+  const tc = a.offs[a.contact], sg = att.side === 'blue' ? -1 : 1, carry = carryOf(last, sp, ['blue', 'red']), t0 = a.offs[0], tA = a.offs[a.offs.length - 1], tE = times[times.length - 1];
+  const back = (t) => B * (t <= tc ? Math.max(0, (t - t0) / (tc - t0 || 1)) : t <= tA ? 1 : Math.max(0, 1 - (t - tA) / (tE - tA || 1)));
+  const steps = times.map((t) => { const st = { t, pos: {} }, i = at(a.offs, t), j = at(r.offs, t - sh);
+    if (Math.abs(t - tc) < 0.016) st.contact = 1;
+    put(st, att.side, a.files[i], a.root[i], sp[att.side] + sg * (Math.max(0, sg * (a.root[i] - a.root[0])) - back(t)), carry);
+    put(st, def.side, r.files[j], r.root[j], sp[def.side] + (r.root[j] - r.root[0]), carry); return st; });
+  if (!steps.some((x) => x.contact)) steps[near(steps.map((x) => x.t), tc)].contact = 1;
+  return { ...done(steps, d, sp, last, ['blue', 'red']), run: dn };
 }
 const PRE = {};
 export const warmLayers = (files) => Promise.race([Promise.all(files.map((f) => PRE[f] || (PRE[f] = new Promise((ok) => { const e = new Image(); e.onload = e.onerror = ok; e.src = 'img/layers/' + f; })))), new Promise((r) => setTimeout(r, 1500))]);
