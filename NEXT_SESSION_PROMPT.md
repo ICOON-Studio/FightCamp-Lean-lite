@@ -18,6 +18,11 @@ Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say
    the Sub man's way to the ground (own place 40%+), holds 1.0; then two FRESH critics (`TASK_MMACRIT3.md`, written); then KICKSPEC2 (`TASK_KICKSPEC2.md`, written - starts
    only after FIGHT4MMA3 is collected, same files).
 3b. GODOTFIGHT3 DONE (1df189276, .exe 20:02): sounds + RINGSIDE / HIS PICKS panels, verified from the pack.
+3c. Q-S294-370 ANSWERED "Yes, I play them": GODOTFIGHT4 RUNNING (tab "GODOTFIGHT4", brief TASK_GODOTFIGHT4.md, result
+   docs/GODOTFIGHT4_RESULT.md) - every booked bout fought in Fight4. Collect: open stills s596_fight4d/, run fight4_career /
+   golden_path / fight4_screen, export, check from the pack, WHAT_TO_TRY.
+3d. FIGHT4MMA3 DONE (f7f789cdd). MMACRIT3-A RUNNING (tab "MMACRIT3-A"); MMACRIT3-B NOT launched yet (launch it as critic B
+   with the same brief when a PC seat frees). Then KICKSPEC2 (TASK_KICKSPEC2.md).
 4. COLLECT PLANWATCH3 (tab "PLANWATCH3", `docs/PLANWATCH3_RESULT.md`): if its bars pass, two FRESH critics (`TASK_PLANCRIT2.md`).
 5. THE WRESTLING PAIRS: the three owned takes now meet on our rig (`tools/kick_sheet.gd vflip=1 align=1`, assets/anim/grapple/,
    sheets on the review board). Nothing plays them yet: they become the page's takedown / throw pictures the day the MMA fight

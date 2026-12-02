@@ -1,0 +1,2 @@
+HABIT teep: wins 40.4% of 360 v L2 (hands 42.2%, blade 35.0%, anvil 38.9%, vine 45.6%) | maxPair anvil>hands 56.7% | pairs: anvil>hands 56.7%, hands>blade 53.3%, vine>anvil 53.3%, blade>vine 48.3%, vine>hands 43.3%, vine>blade 40.0%, hands>anvil 36.7%, hands>vine 36.7%, anvil>vine 33.3%, blade>hands 30.0%, blade>anvil 26.7%, anvil>blade 26.7%
+(219 s)

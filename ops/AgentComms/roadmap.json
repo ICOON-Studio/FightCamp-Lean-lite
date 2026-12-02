@@ -5570,7 +5570,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-02 20:03 board_sync",
+  "updated": "2026-12-02 21:39 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5821,10 +5821,16 @@
     "run": "PLANWATCH3"
    },
    {
-    "title": "Kicks, wrestling and submissions, round 3: close the teep and grind holes, get the submission fighter to the ground, holds 1.0",
+    "title": "Your gym's booked bouts are fought in the card fight (fight night opens it with your boxer)",
     "who": "",
-    "started": "2026-12-02T19:51",
-    "run": "FIGHT4MMA3"
+    "started": "2026-12-02T21:40",
+    "run": "GODOTFIGHT4"
+   },
+   {
+    "title": "Critic A (reads the code) on kicks, wrestling and submissions, round 3",
+    "who": "",
+    "started": "2026-12-02T21:41",
+    "run": "MMACRIT3_A"
    }
   ],
   "next": [
@@ -6542,6 +6548,11 @@
   },
   "done_recently": [
    {
+    "title": "Kicks, wrestling and submissions, round 3: close the teep and grind holes, get the submission fighter to the ground, holds 1.0",
+    "who": "",
+    "when": "2026-12-02"
+   },
+   {
     "title": "The .exe fight gets its sounds and the ringside + habits panels",
     "who": "",
     "when": "2026-12-02"
@@ -6594,11 +6605,6 @@
    {
     "title": "The bought pack's slip, roll and blocks at close range (where 44 of 46 rolls happen)",
     "who": "Opus console worker (terminal tab ANIMOCLOSE1 worker)",
-    "when": "2026-12-02"
-   },
-   {
-    "title": "The fight with kicks, wrestling and submissions revised by its two critics and re-measured",
-    "who": "Arena - collected S596 (PR 481 closed)",
     "when": "2026-12-02"
    }
   ],
@@ -6788,11 +6794,19 @@
     {
      "text": "Fight sounds + panels in .exe",
      "who": "claude"
+    },
+    {
+     "text": "MMA round 3: bars pass",
+     "who": "claude"
     }
    ],
    "now": [
     {
      "text": "MMA round 3 running",
+     "who": "claude"
+    },
+    {
+     "text": "Career bouts in card fight",
      "who": "claude"
     }
    ],

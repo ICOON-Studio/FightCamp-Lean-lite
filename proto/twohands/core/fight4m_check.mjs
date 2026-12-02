@@ -4,6 +4,10 @@
 import { shootP, stackP, tiesFor, cardCost, newGame, setLead, setAnswer, react, answers, planLegal, odds, godds, dist, CARDS, POOL, TUNE, rngOf, checkP, catchP, blockP, stepP, posOf, setRange, escP, canPlay } from './fight4m_rules.mjs';
 import { plansOf, chooseLead, chooseAnswer, randomBot, oddsBot, HABITS, LINES, BOT, planBonus, makeHabits } from './fight4m_bots.mjs';
 import { seenKey, hurtLegs } from './fight4m_rules.mjs';
+import { teepHabit } from './fight4m_bots.mjs';
+// S596 REVISION 3 (FIGHT4MMA3): its switches at their revision-2 values for the revision-1 and revision-2 lines; the REV3 block at the end turns the defaults back on
+const REV3_OFF = { pullSure: 0, pullClinch: 1, tieStart: 1, clinchMax: 3, escHold0: 45, holdGrd0: 35, pullWho: 0, shootAnsBase: 45, triMiss: 1, botTry: 0, legCatch: 0, botBusy: 0, kneeShot0: 60 }, ESC3 = CARDS.esc.base, DEF3 = { ...TUNE };
+Object.assign(TUNE, REV3_OFF); CARDS.esc.base = 45;
 // S596: lines 1-? test revision 1 with the revision-2 switches OFF; the S596 block at the end tests revision 2 with the defaults ON
 const DEF = { ...TUNE }, REV2 = ['teepPushMid', 'teepNoLead', 'legCount', 'checkCounts', 'tieStart', 'pummelFirst', 'bodyLock', 'kneeShot', 'kickHide', 'scramble', 'frameBusy', 'mountBusy', 'sweepFramed'];
 for (const k of [...REV2, 'frameUp']) TUNE[k] = 0; TUNE.teepDrain = 1; TUNE.pummelAns0 = 50; TUNE.outLead = 1; TUNE.riseCard = 1; TUNE.ctrlRung = [0, 1, 2]; TUNE.stack0 = 38; /* revision-1 numbers the old lines were written for */ const PLAN0 = BOT.plan; BOT.plan = 0;
@@ -254,8 +258,8 @@ const play = (a, b, s, bots) => { const G = newGame(a, b, s), r = [rngOf(s), rng
   for (const l of ['headkick', 'underhook']) { const H2 = play('blade', 'anvil', 17, [LINES[l], oddsBot(1)]); habOk = habOk && H2.over; }
   t('Critic A habits and S594 fixed lines play full legal bouts', habOk);
 }
-// S596 REVISION 2 (MMACRIT2 A + B), defaults ON
-Object.assign(TUNE, DEF); BOT.plan = PLAN0;
+// S596 REVISION 2 (MMACRIT2 A + B), defaults ON (revision-3 switches at their revision-2 values)
+Object.assign(TUNE, DEF, REV3_OFF); BOT.plan = PLAN0;
 { let G = at(3, 'blade', 'anvil'); dice(G, [50]); setLead(G, P(['teep'])); setAnswer(G, { t: 'none' });
   t('A2 teep: a landed Teep from Long pushes nothing, drains nothing and does not keep the lead', dist(G) === 3 && G.lead === 1 && G.f[1].st === G.f[1].stMax);
   G = at(2, 'blade', 'anvil'); dice(G, [50]); setLead(G, P(['teep'])); setAnswer(G, { t: 'none' }); t('A2 teep: from Mid it still pushes him to Long, and only then keeps the lead (teepNoLead 1)', dist(G) === 3 && G.lead === 0 && sw({ teepNoLead: 2 }, () => { const H3 = at(2, 'blade', 'anvil'); dice(H3, [50]); setLead(H3, P(['teep'])); setAnswer(H3, { t: 'none' }); return H3.lead === 1; }));
@@ -293,5 +297,40 @@ Object.assign(TUNE, DEF); BOT.plan = PLAN0;
   dice(G, [1]); react(G, { t: 'knee' }); t('B3 the kicker knees a Shoot under his kick: the shot and the kick both stop, he leads', kw && G.pos === 'stand' && G.lead === 0 && G.f[1].head === G.f[1].headMax - TUNE.kneeShotDmg);
   G = ground(0, 1, 'anvil', 'hands'); G.lead = 1; G.framed = 1; dice(G, [1]); setLead(G, P(['esc'])); setAnswer(G, { t: 'none' }); t('A3 framed, a won Get Up stands him up from Side', G.pos === 'stand' && sw({ frameUp: 0 }, () => { const H2 = ground(0, 1, 'anvil', 'hands'); H2.lead = 1; H2.framed = 1; dice(H2, [1]); setLead(H2, P(['esc'])); setAnswer(H2, { t: 'none' }); return H2.pos === 'ground' && H2.rung === 0; }));
   t('revision 2: random bouts end in every pairing; the teep habit and the kicklow / locker lines play full legal bouts', all2); }
+
+// S596 REVISION 3 (FIGHT4MMA3), defaults ON - forced dice, one fact a line
+Object.assign(TUNE, DEF3); CARDS.esc.base = ESC3;
+{ let G = at(2, 'vine', 'hands'); dice(G, [100, 100, 100]); setLead(G, P(['pull'])); setAnswer(G, { t: 'grd' });
+  t('R3 pullSure: a guard player\'s Pull Guard at Mid lands with no roll, Defend or not: he is on his back', G.pos === 'ground' && G.top === 1 && G.rung === 0);
+  G = at(2, 'hands', 'vine'); dice(G, [100, 100]); setLead(G, P(['pull'])); setAnswer(G, { t: 'none' });
+  t('R3 pullWho: a striker (jiu-jitsu under wrestling) who pulls still rolls - a 100 fails', G.pos === 'stand');
+  G = at(2, 'vine', 'hands'); dice(G, [1]); setLead(G, P(['pull'])); setAnswer(G, { t: 'back' });
+  t('R3 stepping out of reach still makes the sure pull short', G.pos === 'stand' && dist(G) === 3);
+  t('R3 pullClinch 0: Pull Guard from Close or Mid standing, never from Long', planLegal(at(2, 'vine', 'hands'), P(['pull'])) && planLegal(at(1, 'vine', 'hands'), P(['pull'])) && !planLegal(at(3, 'vine', 'hands'), P(['pull'])) && !sw({ pullClinch: 1 }, () => planLegal(at(2, 'vine', 'hands'), P(['pull']))));
+  const pp = sw({ pullPunch: 1 }, () => { const H = at(2, 'vine', 'hands'); dice(H, [1]); setLead(H, P(['pull'])); setAnswer(H, { t: 'none' }); return H; });
+  t('R3 pullPunch (dropped, 0): when on, the top man throws one free Ground Punch as the pull lands', pp.stats.pullPunch === 1 && pp.f[0].head < pp.f[0].headMax && TUNE.pullPunch === 0);
+  const pt = sw({ pullTop: 1 }, () => { const H = at(2, 'vine', 'hands'); dice(H, [50]); setLead(H, P(['pull'])); setAnswer(H, { t: 'none' }); return H; });
+  t('R3 pullTop (dropped, 0): when on, the top man leads after the pull; off, the puller leads', pt.lead === 1 && G.lead !== undefined && (() => { const H = at(2, 'vine', 'hands'); dice(H, [50]); setLead(H, P(['pull'])); setAnswer(H, { t: 'none' }); return H.lead === 0; })()); }
+{ const leg = (d, a = 'blade', b = 'vine', card = 'bodyk') => { const G = at(d, a, b); setLead(G, P([card])); return answers(G).some((x) => x.t === 'legcatch'); };
+  t('R3 legCatch 2: offered to a guard player against a shown kick at Mid or Long, never against a punch or to a striker', leg(2) && leg(3) && !leg(2, 'blade', 'vine', 'cross') && !leg(2, 'vine', 'hands') && !sw({ legCatch: 1 }, () => leg(3)));
+  let G = at(2, 'blade', 'vine'); dice(G, [1]); setLead(G, P(['bodyk'])); setAnswer(G, { t: 'legcatch' });
+  t('R3 a caught leg: he sits to his back with it - the kicker on top in Guard, the catcher leads, the kick does not land', G.pos === 'ground' && G.top === 0 && G.rung === 0 && G.lead === 1 && G.f[1].body === G.f[1].bodyMax);
+  G = at(2, 'blade', 'vine'); dice(G, [100, 1]); setLead(G, P(['bodyk'])); setAnswer(G, { t: 'legcatch' });
+  t('R3 a missed leg catch eats the kick as a wrong read', G.pos === 'stand' && G.stats.legCatchTry === 1 && !G.stats.legCatch && G.f[1].body < G.f[1].bodyMax); }
+{ const tri = (o) => sw(o, () => { const G = ground(0, 0, 'hands', 'vine'); G.lead = 1; dice(G, [100]); setLead(G, P(['gsub'])); setAnswer(G, { t: 'none' }); return G; });
+  const A = tri({}), B = tri({ triMiss: 1, botTry: 0, botBusy: 0 });
+  t('R3 triMiss 0: a missed Triangle keeps his Guard (revision 2: Side)', A.pos === 'ground' && A.rung === 0 && B.rung === 1);
+  t('R3 botTry: a missed Triangle from the bottom still scores 1 for him', A.pts[1] === 1 && B.pts[1] === 0);
+  t('R3 botBusy: a Triangle try from the bottom is not a quiet exchange for the referee', A.quiet === 0 && B.quiet === 1); }
+{ const cl = (o) => sw(o, () => { const G = at(1, 'hands', 'anvil'); dice(G, [50, 1]); setLead(G, P(['jab'])); setAnswer(G, { t: 'clinch' }); return G; });
+  const A = cl({}), B = cl({ tieStart: 1 });
+  t('R3 tieStart 0: the man who ties up starts at no ties (revision 2: +1)', A.pos === 'clinch' && A.ties === 0 && B.ties === -1);
+  const G = clinch(0, 'anvil', 'blade'); setLead(G, { step: 'none', combo: [] }); const one = G.pos; setLead(G, { step: 'none', combo: [] });
+  t('R3 clinchMax 2: the referee breaks the clinch after 2 exchanges', one === 'clinch' && G.pos === 'stand'); }
+{ const G = at(2, 'hands', 'anvil'); setLead(G, P(['over']));
+  t('R3 shootAnsBase 40: Shoot under an Overhand, wrestler 8 v boxer 4, is 40 + 20 + 5 = 65', shootP(G, 1, 'over') === 65);
+  t('R3 numbers: Escape 50, Defend v Squeeze 50, Get Up 55, Knee the Shot 50', TUNE.escHold0 === 50 && TUNE.holdGrd0 === 50 && CARDS.esc.base === 55 && TUNE.kneeShot0 === 50);
+  const H = at(2, 'blade', 'hands'); dice(H, [50]); setLead(H, P(['teep'])); H.f[0].leads4 = ['teep', 'jab', 'teep'];
+  t('R3 the teep read (BOT.teepRead, dropped, 0): 2 Teeps in his last 4 standing leads is a habit, 1 is not; setLead records his leads', teepHabit(H, 0) && !teepHabit({ f: [{ leads4: ['teep', 'jab', 'cross', 'hook'] }] }, 0) && BOT.teepRead === 0 && (() => { const K = at(2, 'blade', 'hands'); setLead(K, P(['teep'])); return K.f[0].leads4.join() === 'teep'; })()); }
 console.log('FIGHT4M_CHECK ok=' + ok + ' bad=' + bad);
 process.exit(bad ? 1 : 0);

@@ -9904,6 +9904,24 @@
       "note": null,
       "answered_at": null,
       "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-370",
+      "asked": "2026-12-02T18:04:27.898335+00:00",
+      "session": "S294",
+      "text": "Should your gym's booked bouts be fought with the new card fight, you picking the cards?",
+      "options": [
+        "Yes, I play them",
+        "Only title bouts",
+        "No, keep auto"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-370_0_fight4_l_panels_lead.jpg"
+      ],
+      "answer": "Yes, I play them",
+      "note": "answered in chat S596",
+      "answered_at": "2026-12-02T19:36:27.417914+00:00",
+      "seen_by_claude": true
     }
   ]
 }

@@ -44,14 +44,23 @@
    "tab": "c7",
    "brief": "ops/research/TASK_PLANWATCH3.md"
   },
-  "FIGHT4MMA3": {
-   "title": "Kicks, wrestling and submissions, round 3: close the teep and grind holes, get the submission fighter to the ground, holds 1.0",
+  "GODOTFIGHT4": {
+   "title": "Your gym's booked bouts are fought in the card fight (fight night opens it with your boxer)",
    "seat": "claude console (Opus 5.5)",
    "status": "running",
-   "started": "2026-12-02T19:51",
+   "started": "2026-12-02T21:40",
+   "eta": "2026-12-03T00:30",
+   "tab": "c11",
+   "brief": "ops/research/TASK_GODOTFIGHT4.md"
+  },
+  "MMACRIT3_A": {
+   "title": "Critic A (reads the code) on kicks, wrestling and submissions, round 3",
+   "seat": "claude console (Opus 5.5)",
+   "status": "running",
+   "started": "2026-12-02T21:41",
    "eta": "2026-12-02T23:30",
-   "tab": "c9",
-   "brief": "ops/research/TASK_FIGHT4MMA3.md"
+   "tab": "c12",
+   "brief": "ops/research/TASK_MMACRIT3.md"
   }
  },
  "codex_budget": {

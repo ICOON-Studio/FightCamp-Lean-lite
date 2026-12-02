@@ -365,3 +365,60 @@ an exchange). Changes, each measured on two seeds before it stayed (`q_*.txt`, `
 
 B7 (the holder's chain) stays **left**: holds are 0.87 / 0.80 a bout, short of the 1.0 the brief set as its
 condition, and taps are already inside their bar - a chain would add taps, not meetings.
+
+## 12. Revision 3 (S596) - FIGHT4MMA3: the four bars revision 2 missed, lever by lever
+
+Brief: `ops/research/TASK_FIGHT4MMA3.md`. Result and full tables: `docs/FIGHT4MMA3_RESULT.md`. Probe tables (one seed, L1,
+n=30 unless named): `ops/research/s596_fight4m3/p_*.txt`. Every lever is a `TUNE` switch (revision-2 value in brackets);
+`fight4m_check.mjs` has a forced-dice line for each (17 new, ok=162). The cards, kits, TUNE and fighters moved to
+`fight4m_data.mjs` (rules was at 499 lines); `fight4m_rules.mjs` re-exports them.
+
+### What the holes were
+- **Teep (71.7%)**: not a teep. Teep is the Kicker's card only, so the "teep" habit is the plain bot for the other three; the
+  cell was Boxer v Kicker bot-v-bot on 15-bout cells. The habits now run at 30 bouts a cell a seed (`hn=30`).
+- **Grind (65.0%)**: the Kicker v Sub man bouts barely reached the ground (trial: 3 of 4 only late in round 3). Same lever as
+  the Sub man's place.
+
+### Each lever, kept or dropped, and the number that decided it
+| lever (switch) | probe | number | verdict |
+|---|---|---|---|
+| teep read (`BOT.teepRead` 0) | L2, teep habit, hn=30, seed 41 | the Kicker's teep line 35.0% -> **50.6%** with the read | **dropped** (the bot answered the read worse than its own guess) |
+| `lockTie` 10 -> 5 | p_locktie5 | Boxer / Kicker v Wrestler place 32.4 / 33.2 -> 30.7 / 33.7 | **dropped** |
+| `tieStart` 1 -> 0 | p_tiestart0 | 35.1 / 38.0, Wrestler 48.6, Body Locks 0.59 -> 0.18 | **kept** |
+| `clinchMax` 3 -> 2 | p_tieD; p_D2 (back to 3) | 37.9 / 42.3; with 3 again the Boxer v Wrestler fell to 36.7 / 37.4 | **kept** |
+| Pull Guard always lands (`pullSure` 0 -> 1) | p_pullsure (clinch only) | Sub man place 38.6 / 27.7 / 33.8 | kept, with the next two |
+| Pull Guard standing at Close / Mid (`pullClinch` 1 -> 0) | p_pullstand | 40.2 / 28.6 / 40.9, taps 37% | **kept** |
+| only a guard player pulls for sure (`pullWho` 0 -> 1) | diag_hands_anvil | the Wrestler was using the sure pull (0.32 a bout) v the Boxer | **kept** |
+| the top man leads after a pull (`pullTop`) | p_pullA | Sub man place 26.5 / 18.0 / 28.0 (the bot stopped pulling) | **dropped** |
+| one free Ground Punch as the pull lands (`pullPunch`) | p_pullF / p_pullG | 32.0 / 27.8 / 34.1 | **dropped** |
+| a pull stepping back cannot dodge (`pullSure: 2`) | p_D1 v p_E1 | Boxer v Sub man place 37.7 -> 39.5-42.2 with `pullSure: 1` | **not taken** (1 kept) |
+| a missed Triangle keeps his Guard (`triMiss` 1 -> 0) | p_X | Sub man 52.8 (from 42.2), Kicker v Sub man pairing 63.3 -> 46.7 | **kept** |
+| his bottom tries score (`botTry` 0 -> 1) | p_bottry, p_Y | no place change alone; part of the set that put the styles 46-55 | **kept** |
+| a working guard is not quiet (`botBusy` 0 -> 1) | C1 v D1 | Get Ups v referee stand-ups 0.07 v 0.12 -> 0.07 v 0.06 | **kept** |
+| leg catch, the guard player's answer to a shown kick (`legCatch` 0 -> 2, base `legCatch0` 60) | C2 (Mid only), D1, E1 / E2 | Mid only: 0.04 catches a bout; Mid + Long: Sub man v Kicker 34-36 -> 39.5-41.3 | **kept** (a rule, after the bot-first pull failed v the Kicker) |
+| shoot-under base (`shootAnsBase` 45 -> 40) | diag_hands_anvil, p_W | the Wrestler's main road down v the Boxer (0.87 a bout); Boxer v Wrestler 38.4 -> 39.6 | **kept** |
+| Takedown base 50 -> 45 | p_U | Boxer v Wrestler 35.4 (worse) | **dropped** |
+| Get Up 45 -> 55 (`CARDS.esc.base`) | p_R | Boxer v Wrestler 37.6, the bottom man has a way out | **kept** |
+| top man pays 3 a ground exchange (`topCost` 2 -> 3) | p_S | 38.8, Sub man 45.8 | **dropped** |
+| Escape 45 -> 50 (`escHold0`) | p_I v p_pullE | taps 38.2 -> 36.6 | kept (small) |
+| Defend v Squeeze 35 -> 50 (`holdGrd0`) | p_O (45), D1 (50) | taps 36.6% -> 23.1% -> 19.8-25.2% of stoppages, holds stay 1.1-1.4 | **kept** |
+| Knee the Shot 60 -> 50 (`kneeShot0`) | p_F1 | Wrestler v Kicker place 39.4 / 39.6 -> 40.5 / 41.8 | **kept** |
+| the holder's chain (B7) | - | holds 1.31-1.32 a bout without it | **not built** |
+
+### Revision 3 numbers (4 seeds, n=60 a pairing a seed, both bots)
+| bar | L1 | L2 |
+|---|---|---|
+| styles 42-58 | 49.5 / 49.3 / 51.6 / 49.6 | 51.4 / 46.8 / 52.8 / 48.9 |
+| pairings 40-60 | 46-53.3 | 46.9-57.1 |
+| habits / lines over 60 | none (worst 53.3) | one cell, vine>hands 60.9 under "teep" (= the plain bot) |
+| early endings 25-40 | 29.9% | 29.2% |
+| cards 3%+ of offered | Teep lead 2.9% on one seed | none under |
+| holds, taps | 1.32, 23.2% | 1.31, 21.3% |
+| Get Ups v referee stand-ups | 0.06 v 0.05 | 0.07 v 0.07 |
+| own place 40+ | all but Kicker v Sub man **37.6** | all but Kicker v Sub man **36.2** |
+| Sub man's place v Boxer / Kicker / Wrestler | 47.5 / 41.9 / 43.6 | 43.5 / 40.9 / 43.4 |
+| places stand / clinch / ground | 48.9 / 14 / 37.1 | 49.7 / 14.3 / 36 |
+
+Kicker v Sub man is a trade: their two places add up to ~78-80 (the rest is the clinch and Close), and every lever that gave
+one man 2 points took about 2 from the other. Revision 3 keeps the Sub man's 40+ (this brief's bar 2). Next lever to probe
+there: less clinch / Close between them. The next step is two FRESH critics (MMACRIT3).

@@ -5,7 +5,11 @@ import { CARDS, TUNE, RING, rngOf, dist, onRopes, cardsAt, planLegal, setLead, a
 // S596 (B2): plan = each style's bot plays its plan as a MINIMUM (planW added to a plan card whose odds are planFloor+, only while the quota is unmet):
 // wrestler a takedown try a round, submission man a hold a bout and a try to take it down (pull, shot, trip) a round, kicker a kick in kickPlan of his standing leads. trace = count distinct plans tried.
 export const BOT = { N: 36, K: 5, K2: 3, M: 4, noise: 0.1, lead: 4, kd: 12, pts: 2, pos: 1, ropes: 2, prior: 0.45, see: 4, pb: 2, gen: 3, trust: 2, hold: 13, legW: 1.15, gsk: 0.65, tieW: 6.2, frameW: 3.2,
-  lowW: 8, plan: 1, planW: 5, planFloor: 30, kickPlan: 0.35, trace: 0, traceRows: [] };
+  lowW: 8, plan: 1, planW: 5, planFloor: 30, kickPlan: 0.35, trace: 0, traceRows: [], teepRead: 0 };
+// S596 (FIGHT4MMA3) the teep read: a level-2 defender who sees KICK at Mid from a man who led Teep in 2+ of his last 4 standing leads reads it as the Teep
+// (and so weighs Step in / Block body against it); the read looks at his last 4 leads only, so it fades when he stops teeping.
+let readLevel = 1;
+export const teepHabit = (G, k) => (G.f[k].leads4 || []).filter((id) => id === 'teep').length >= 2;
 const plOf = (G, k) => { const pl = (G.plan || [{}, {}])[k] || {}; return { shots: pl.r === G.round ? pl.shots || 0 : 0, kickShare: (pl.kicks || 0) / Math.max(1, pl.leads || 0), holds: (G.stats && G.stats['holdBy' + k]) || 0 }; };
 export function planBonus(G, k, p) { if (!BOT.plan || !p.combo.length) return 0; const st = G.f[k].style, q = plOf(G, k), last = p.combo[p.combo.length - 1], c = CARDS[last];
   if (st === 'wrest' && !q.shots && ['shot', 'trip', 'lock'].includes(c.g)) return godds(G, k, last).p >= BOT.planFloor ? BOT.planW : 0;
@@ -17,6 +21,7 @@ const reactBonus = (G, who, c) => (BOT.plan && G.f[who].style === 'sub' && !plOf
 // S596 (B4): a shown kick says only KICK - the defender guesses which kick from what this man has thrown first before
 const kickGuess = (G, r) => { const cur = G.cur, k = cur.k, f = G.f[k], h = G.hab[k].follow['^'] || {}, d = distAt(G, 0), left = f.st;
   const P = f.list.filter((id) => CARDS[id].line === 'kick' && canPlay(G, k, id, d) && cardCost(G, k, id) <= left); if (P.length < 2) return cur.combo[0];
+  if (BOT.teepRead && readLevel > 1 && d === 2 && P.includes('teep') && teepHabit(G, k)) { if (!G.sim) G.stats.teepRead = (G.stats.teepRead || 0) + 1; return 'teep'; }
   const w = P.map((id) => (h[id] || 0) + BOT.prior * 3), tot = w.reduce((a, b) => a + b, 0); let x = r() * tot; for (let i = 0; i < P.length; i++) { x -= w[i]; if (x < 0) return P[i]; } return P[P.length - 1]; };
 const seenOf = (G, r) => { const cur = G.cur, s = cur.combo.slice(0, cur.i || 1); if (TUNE.kickHide && !cur.i && posOf(G, cur.k) === 'stand' && CARDS[s[0]].line === 'kick') s[0] = kickGuess(G, r); return s; };
 const pick = (list, r) => list[Math.floor(r() * list.length)];
@@ -206,7 +211,7 @@ function scenarios(G, r, level, n) { const sc = [];
 
 export function chooseAnswer(G, r, level = 1, kScen = BOT.K) {
   if (!G.sim) edgeCache = new Map();
-  const cur = G.cur, o = 1 - cur.k, sc = scenarios(G, r, level, kScen), seeds = sc.map(() => seedOf(r)); let best = { t: 'none' }, bv = -1e9;
+  readLevel = level; const cur = G.cur, o = 1 - cur.k, sc = scenarios(G, r, level, kScen), seeds = sc.map(() => seedOf(r)); let best = { t: 'none' }, bv = -1e9;
   for (const a of answers(G)) { let v = 0; for (let i = 0; i < sc.length; i++) { const C = cloneG(G, seeds[i]); C.cur.combo = [...sc[i]]; setAnswer(C, a); v += value(G, settle(C), o); }
     v = v / sc.length + ansBonus(G, o, a) + (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = a; } }
   return best; }

@@ -80,3 +80,11 @@ Board: Q-S294-369 (how the .exe fight plays), Q-S294-367 (the page). Weekly limi
   ringside / screen / rules-match (all 0), re-exported 20:02 (pack 553 MB) and checked from the shipped pack: SOUNDS
   played=91 missing=0, PANELS ringside=30 habits=63, failures=0; every fight sound file loads from the pack (18 of 18).
   No spoken count: SoundBank has no kept ref voice.
+- Q-S294-370 ANSWERED in chat: "Yes, I play them" - every booked bout of the career is fought in the card fight.
+  GODOTFIGHT4 (tab c11) launched: F4Career adapter (career stats -> Fight4 fighter; Fight4 log -> the rounds BoutFinish
+  reads), fight night opens Fight4 in career mode, the old BoutNight stays for PlanTest / play_out.
+- FIGHT4MMA3 COLLECTED (f7f789cdd; I re-ran fight4m_check 162 ok, fight4_check 122 ok): styles L1 49.5/49.3/51.6/49.6,
+  L2 51.4/46.8/52.8/48.9; pairings 46-57; holds 1.31-1.32; taps 21-23%; the Sub man's place 41-48. The 'teep hole' was the
+  plain Boxer v Kicker pairing on 15-bout cells, the 'grind hole' was the Sub man's place. Three bars miss by one cell each
+  (Kicker's place v the Sub man 36-38, a 60.9 cell that is the plain bot, Teep 2.9% on one seed). Critics now: MMACRIT3-A
+  (tab c12) launched; MMACRIT3-B launches when a PC seat frees (PLANWATCH3 still running).

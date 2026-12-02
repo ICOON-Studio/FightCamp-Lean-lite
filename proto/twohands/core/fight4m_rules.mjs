@@ -7,112 +7,9 @@ export const RING = 9, START_X = [3, 6];
 export const RANGE_N = ['', 'Close', 'Mid', 'Long', 'Out of reach'];
 export const RUNG_N = ['Guard', 'Side', 'Mount'];
 export const CRIT_MUL = [0, 1.5, 1.75, 2], CHIP = [0, 1, 2, 4];
-const S = ['stand'], SC = ['stand', 'clinch'];
-export const CARDS = {
-  // punches (fight4's numbers); hooks also work in the clinch (dirty boxing; upper and bhook gated by clinchClean)
-  jab:    { n: 'Jab', cost: 1, w: 1, reach: [1, 2], dmg: 3, hit: 84, crit: 5, line: 'straight', zone: 'head', at: S, jab: 1 },
-  bjab:   { n: 'Body Jab', cost: 1, w: 1, reach: [1, 2], dmg: 2, hit: 84, crit: 5, line: 'straight', zone: 'body', at: S },
-  cross:  { n: 'Cross', cost: 2, w: 2, reach: [1, 2], dmg: 5, hit: 74, crit: 10, line: 'straight', zone: 'head', at: S },
-  hook:   { n: 'Left Hook', cost: 2, w: 2, reach: [1], dmg: 7, hit: 70, crit: 15, line: 'hook', zone: 'head', at: SC },
-  over:   { n: 'Overhand', cost: 3, w: 3, reach: [1, 2], dmg: 9, hit: 62, crit: 20, line: 'hook', zone: 'head', at: S },
-  upper:  { n: 'Uppercut', cost: 3, w: 3, reach: [1], dmg: 9, hit: 66, crit: 20, line: 'up', zone: 'head', at: SC },
-  bhook:  { n: 'Left Body Hook', cost: 2, w: 2, reach: [1], dmg: 6, hit: 76, crit: 16, line: 'hook', zone: 'body', at: SC },
-  // KICKS (step A): body, head and teep reach Mid and Long; low kick reaches Mid only; at Close they are jammed
-  lowk:   { n: 'Low Kick', cost: 1, w: 2, reach: [2, 3], dmg: 5, hit: 78, crit: 10, line: 'kick', zone: 'legs', at: S, sw: 'kicks' },
-  bodyk:  { n: 'Body Kick', cost: 2, w: 2, reach: [2, 3], dmg: 6, hit: 70, crit: 12, line: 'kick', zone: 'body', at: S, sw: 'kicks' },
-  headk:  { n: 'Head Kick', cost: 3, w: 3, reach: [2, 3], dmg: 10, hit: 56, crit: 22, line: 'kick', zone: 'head', at: S, sw: 'kicks' },
-  teep:   { n: 'Teep', cost: 1, w: 1, reach: [2, 3], dmg: 4, hit: 86, crit: 14, line: 'kick', zone: 'body', at: S, sw: 'kicks', push: 1 },
-  knee:   { n: 'Knee', cost: 2, w: 2, reach: [1], dmg: 6, hit: 74, crit: 12, line: 'knee', zone: 'body', at: SC, sw: 'kicks' },
-  hknee:  { n: 'Knee to the Head', cost: 3, w: 3, reach: [1], dmg: 9, hit: 58, crit: 20, line: 'knee', zone: 'head', at: ['clinch'], sw: 'grapple' },
-  elbow:  { n: 'Elbow', cost: 2, w: 2, reach: [1], dmg: 6, hit: 72, crit: 20, line: 'elbow', zone: 'head', at: ['clinch', 'top'], sw: 'grapple', r: [1, 2] },
-  // WRESTLING & CLINCH (step B): a grapple card ends the combination - strikes may come before it, never after
-  shot:   { n: 'Takedown', cost: 3, g: 'shot', reach: [1, 2], base: 50, at: S, sw: 'grapple', sk: 'wrestle' },
-  tie:    { n: 'Tie Up', cost: 1, g: 'tie', reach: [1], base: 75, at: S, sw: 'grapple', sk: 'wrestle' },
-  pummel: { n: 'Pummel', cost: 1, g: 'pummel', base: 70, at: ['clinch'], sw: 'grapple', sk: 'wrestle' },
-  trip:   { n: 'Trip', cost: 2, g: 'trip', base: 55, at: ['clinch'], sw: 'grapple', sk: 'wrestle' },
-  out:    { n: 'Step Out', cost: 1, g: 'out', base: 85, at: ['clinch'], sw: 'grapple', sk: 'wrestle' },
-  lock:   { n: 'Body Lock', cost: 3, g: 'lock', base: 35, at: ['clinch'], sw: 'grapple', sk: 'wrestle' }, // S596 (B5): the wrestler's clinch takedown, needs 1 tie, lands in Side
-  kneeshot: { n: 'Knee the Shot', cost: 2, ans: 1, at: [], sw: 'kicks', sk: 'kick' }, // S596 (B3): the kicker's ANSWER to a shown or hidden takedown (never a lead)
-  pull:   { n: 'Pull Guard', cost: 1, g: 'pull', reach: [1, 2], base: 88, at: SC, sw: 'grapple', sk: 'bjj' },
-  // THE GROUND: the top man's cards, then the bottom man's. r = the rungs it works from (0 Guard, 1 Side, 2 Mount)
-  gpunch: { n: 'Ground Punch', cost: 2, w: 2, dmg: 4, hit: 72, crit: 12, line: 'gnp', zone: 'head', at: ['top'], sw: 'grapple' },
-  pass:   { n: 'Pass', cost: 2, g: 'pass', base: 48, at: ['top'], r: [0, 1], sw: 'grapple', sk: 'bjj' },
-  tsub:   { n: 'Arm Lock', cost: 2, g: 'sub', base: 48, at: ['top'], r: [1, 2], sw: 'grapple', sk: 'bjj' },
-  rise:   { n: 'Stand Up', cost: 1, g: 'rise', base: 95, at: ['top'], sw: 'grapple', sk: 'wrestle' },
-  bpunch: { n: 'Punch from Below', cost: 1, w: 1, dmg: 2, hit: 70, crit: 5, line: 'gnp', zone: 'head', at: ['bot'], sw: 'grapple' },
-  frame:  { n: 'Frame', cost: 1, g: 'frame', base: 72, at: ['bot'], sw: 'grapple', sk: 'wrestle' },
-  sweep:  { n: 'Reverse', cost: 2, g: 'sweep', base: 44, at: ['bot'], r: [0], sw: 'grapple', sk: 'bjj' },
-  gsub:   { n: 'Triangle', cost: 2, g: 'sub', base: 46, at: ['bot'], r: [0], sw: 'grapple', sk: 'bjj' },
-  esc:    { n: 'Get Up', cost: 2, g: 'esc', base: 45, at: ['bot'], sw: 'grapple', sk: 'wrestle' },
-  // THE HOLD: the holder squeezes or hits while holding (or leads nothing to let go); the caught man answers
-  squeeze:{ n: 'Squeeze', cost: 2, g: 'squeeze', base: 75, at: ['hold'], sw: 'grapple', sk: 'bjj' },
-  hhit:   { n: 'Hold and Hit', cost: 1, w: 1, dmg: 3, hit: 68, crit: 8, line: 'gnp', zone: 'head', at: ['hold'], sw: 'grapple' },
-};
-export const BASICS = ['jab', 'bjab', 'cross', 'hook', 'lowk', 'bodyk', 'knee', 'shot', 'tie', 'pummel', 'trip', 'out', 'pull', 'gpunch', 'pass', 'tsub', 'rise', 'bpunch', 'frame', 'sweep', 'gsub', 'esc', 'squeeze', 'hhit'];
-export const STYLES = { box: ['over', 'upper', 'bhook'], kick: ['headk', 'teep', 'hknee', 'elbow', 'kneeshot'], wrest: ['elbow', 'upper', 'lock'], sub: ['hknee'] };
-export const TUNE = {
-  rounds: 3, exch: 10, comboMax: 3, gComboMax: 2,
-  hp: 62, bp: 18, st0: 10, stCardio: 3, stBack: 1, stRoundC: 2, tired: 3, tiredHit: 15,
-  gmax: 6, regen: 2, breakBack: 3, blockTax: 1, hurt: 0.5,
-  block0: 70, blockD: 3, slip0: 26, slipD: 4, rollBonus: 10, back0: 46, backS: 3, clinch: 80, clinchCost: 2, clinchBack: 2, clinchWinnerLeads: 1, coverPen: 10,
-  spdHit: 3, timCrit: 3, chinCrit: 2,
-  cJab: 10, cBody: 10, cCounter: 15, cHurt: 10, cGassed: 10, cRopes: 10, cTrade: 15, cBroken: 10, cWrong: 10, cPress: 10,
-  wrongDmg: 2, pressCost: 1, bank: 1, breathe: 4, judge: 2, kdWin: 3, kdChin: 12, counterW: 2, counterMinW: 1, noKickSlipCounter: 1, tie: 1, heavyMiss: 1,
-  sweet: 10, smother: 10, leadGuard: 1, guardCost: 1, guardP: 2, moves: 2, seqMax: 4, slipEnd: 1, corner: 1, cornerSt: 4, cornerBody: 5, cornerHead: 5,
-  /* STEP A - KICKS */ kicks: 1,
-  lp: 6,         // LEGS bar = 20 + 2 x legs + lp; at 0 he cannot stand: the bout is stopped ('legs')
-  kickSk: 4,     // a kick's hit +kickSk for each point of kick skill over 5 (under 5: worse)
-  legHit: 10,    // hurt legs (half the bar): his own kicks hit legHit worse, his steps legStep worse
-  legStep: 15, stepFloor: 30,
-  legSlowLead: 1,// S594 (A3.3): hurt legs cap the leader to at most 1 movement card in an exchange
-  checkBack: 3,  // a checked low kick costs the KICKER checkBack of his own legs
-  check0: 48, checkD: 5, catch0: 14, catchD: 5,
-  mergeCheck: 1, // S594 (A3): Block low covers body AND checks low kicks at checkP; separate Check button hidden
-  catchAns: 0,   // S594 (A3): Catch cut as a separate standing answer (0 = off; 1 = S591 separate Catch)
-  kickLast: 1,   // a kick ends the combination
-  noKickAfterKick: 1, // S594 (B8): once he has thrown a kick in this exchange, his press/counter cannot be a second kick
-  lowMid: 1,     // the low kick reaches Mid only
-  jamDmg: 0,     // S594 (A3.6): a jammed kick is smothered for 0 damage (matches punch resolution) and opens counter
-  jamCounter: 1,
-  /* STEP B - WRESTLING, CLINCH TIES, GROUND, HOLD RACE */
-  grapple: 1, gSk: 5,
-  grd0: 30, holdGrd0: 35, grdD: 5, grdA: 3, // S594 (A3.1): Defend vs Squeeze uses holdGrd0, elsewhere grd0 (30)
-  sprawlCost: 2, stuffCost: 2, freeStuffKnee: 1, // S594 (A3.5): sprawler's knee off a stuffed shot is free
-  hiGuard: 10,
-  hipsBack: 1, hipsCost: 1, hipsPen: 30, // S594 (A1): leader's "Hips back" beside Guard: -30 to Shoot under it, miss = stuffed
-  shootAns: 1, shootAnsBase: 45, shootKick: 15, shootHeavy: 5,
-  shootKickFirst: 1, // S594 (B1): Shoot under a kick resolves BEFORE the kick; a miss eats the kick with wrong-read crit
-  shootUncommit: 20, // S594 (A2): Shoot under an uncommitted punch (light/medium) at Mid gets -20
-  gateAns: 1,    // S594 (B3): standing Sprawl only when grapple shown or hidden cards remain; Step in only when kick/Long/hidden
-  tieLead: 0,    // S594: standing Tie Up lead cut (0 = off; the Clinch answer enters the clinch)
-  clinchMax: 3, dirty: 8, clinchClean: 1, // S594 (A7, B3): cut Body Hook and Uppercut in clinch; dirty boxing penalty 8
-  clinchTies: 1, tieKnee: 10, tieTrip: 14, tieHoldCost: 1, outGrdPen: 25, pummelAns: 1, // S594 (A7, B4): clinch ties 0..2, Pummel lead & answer
-  pullClinch: 1, pullLead: 0, pullPt: 0, // S594 (A8): Pull Guard in clinch only, and the puller leads once in Guard
-  rungDmg: [0.7, 1, 1.3], rungHit: [-8, 0, 8],
-  topCost: 2, standQ: 5, guardQuiet: 1, // S594 (A3.4): pitter-patter punches in Guard do not reset the referee's quiet count
-  ctrlPt: 1, ctrlByRung: 1, ctrlRung: [0, 1, 1], // S594 (A4): control points by rung (Guard 0, Side 1, Mount 2)
-  tdPt: 2, passPt: 1, holdPt: 1,
-  botFrame: 1, bpunchAnsOnly: 1, frameEsc: 35, frameStop: 35, frameGrdPen: 40, framePass: 15, frameHit: 15, // S594 (A5, B5): Frame replaces Punch from Below as bottom lead
-  tradeTax: 1,   // S594 (B7): Trade costs +1 stamina in the clinch and on the ground
-  lock0: 1, tapAt: 3, squeezeDrain: 1,
-  squeezeOne: 1, squeezeCritDrain: 2, failLoosen: 1, // S594 (B2 + cap): Squeeze always +1 lock (crit drains +2 st); failed squeeze loosens 1 lock
-  escHold0: 45, escHoldL: 5, escHoldD: 5, // S594 (A6): Escape base 35, -5 per lock
-  stackAns: 1, stackCost: 2, stack0: 30, stackFailPen: 10, // S594 (A6, B6): Wrestler's Stack answer in a hold (wrestling v bjj)
-  holdHit: 1,    // S594 (A6): Hold and Hit card for the holder
-  kdFollow: 1, guilt: 42, stallPt: 1, gBreath: 0,
-  /* S596 REVISION 2 (MMACRIT2 A + B), 0 = revision 1. A2 teep: pushes only from Mid, drains nothing, a landed Teep keeps no lead. A4 legs: 3 landed low kicks
-     = hurt legs, a checked one counts against the kicker. A5/B5 clinch: the man who ties up starts +1 tie, Pummel answer 45 before his card, Step Out no lead,
-     Body Lock 50 + 5 x gap + 10 a tie to Side. B3 Knee the Shot (kick v wrestling; a miss = +15 to the shot). B4 a shown kick says only KICK. A3/B1 a failed
-     Pass / Get Up / Reverse opens the other man's hold window. A3/A6 a won Frame is not quiet, Mount never. B6 Stand Up cut, Reverse only after a won Frame. */
-  teepPushMid: 1, teepDrain: 0, teepNoLead: 1, legCount: 2, checkCounts: 1, tieStart: 1, pummelAns0: 45, pummelFirst: 1, outLead: 0, bodyLock: 1, lockTie: 10,
-  kneeShot: 1, kneeShot0: 60, kneeShotDmg: 8, kneeShotMiss: 15, kickHide: 1, scramble: 1, scrLock0: 0, scrBonus: 30, frameBusy: 1, mountBusy: 1, riseCard: 0, sweepFramed: 1, frameUp: 1, scrFramed: 0, escGrdPen: 15,
-};
-export const POOL = {
-  hands: { n: 'Hands', style: 'box',   a: { power: 7, speed: 6, timing: 7, defence: 7, chin: 6, body: 6, cardio: 6, kick: 2, wrestle: 4, bjj: 3, legs: 4 } },
-  blade: { n: 'Blade', style: 'kick',  a: { power: 6, speed: 6, timing: 6, defence: 7, chin: 6, body: 6, cardio: 6, kick: 8, wrestle: 4, bjj: 4, legs: 7 } },
-  anvil: { n: 'Anvil', style: 'wrest', a: { power: 6, speed: 5, timing: 5, defence: 5, chin: 7, body: 7, cardio: 7, kick: 3, wrestle: 8, bjj: 5, legs: 6 } },
-  vine:  { n: 'Vine',  style: 'sub',   a: { power: 4, speed: 5, timing: 6, defence: 6, chin: 7, body: 6, cardio: 7, kick: 3, wrestle: 5, bjj: 8, legs: 5 } },
-};
+// the cards, kits, TUNE and fighters live in fight4m_data.mjs (S596 split); re-exported here
+import { CARDS, BASICS, STYLES, TUNE, POOL } from './fight4m_data.mjs';
+export { CARDS, BASICS, STYLES, TUNE, POOL };
 export function rngOf(seed) { let s = Math.imul((seed >>> 0) ^ 0x9e3779b9, 2654435761) >>> 0 || 1; s ^= s >>> 15; s = Math.imul(s, 0x85ebca6b) >>> 0 || 1;
   return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
 export const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -121,6 +18,7 @@ export const onRopes = (G, k) => (k === 0 ? G.x[0] === 0 : G.x[1] === RING - 1);
 export const hurtHead = (f) => f.head <= f.headMax * TUNE.hurt;
 export const hurtBody = (f) => f.body <= f.bodyMax * TUNE.hurt;
 export const hurtLegs = (f) => f.legs <= f.legsMax * TUNE.hurt || (!!TUNE.legCount && (f.lowN || 0) >= TUNE.legCount);
+export const sureP = (f) => (TUNE.pullWho && !(f.a.bjj > f.a.wrestle) ? 0 : TUNE.pullSure || 0);
 export const isG = (id) => !!CARDS[id].g;
 export const posOf = (G, k) => (G.hold ? 'hold' : G.pos === 'ground' ? (G.top === k ? 'top' : 'bot') : G.pos);
 export const tiesFor = (G, k) => (G.pos === 'clinch' && TUNE.clinchTies ? (k === 0 ? G.ties : -G.ties) : 0);
@@ -206,14 +104,16 @@ export function godds(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c 
   if ((c.g === 'sweep' || id === 'gsub') && G.framed > 0) add('framed', Math.round(T.frameEsc * 0.75));
   if (c.g === 'pass' && G.framed > 0) add('his frame', -T.framePass);
   if (c.g === 'squeeze' && G.cur && G.cur.stackFailed) add('stacked in', T.stackFailPen);
-  const p = clamp(pp.reduce((t, x) => t + x[1], 0), 5, 95), crit = clamp(10 + 3 * (me - 5), 0, p);
+  if (c.g === 'pull' && sureP(f)) add('he sits to his back', 100);
+  const p = clamp(pp.reduce((t, x) => t + x[1], 0), 5, 95), crit = c.g === 'pull' && sureP(f) ? 0 : clamp(10 + 3 * (me - 5), 0, p);
   let stop = 0; const g0 = c.g === 'squeeze' ? T.holdGrd0 : T.grd0;
   if (a && a.t === 'grd' && c.g !== 'rise' && !(c.g === 'out' && tiesFor(G, k) > 0)) {
     const pen = (c.g === 'out' ? T.outGrdPen : 0) + (c.g === 'esc' ? T.escGrdPen : 0) + (c.g === 'frame' ? T.frameGrdPen : 0) + (G.pos === 'ground' && posOf(G, k) === 'bot' && G.framed > 0 ? T.frameStop : 0);
     stop = clamp(g0 + T.grdD * him - T.grdA * (me - 5) - pen, 5, 90);
   }
   if (a && a.t === 'back' && c.g === 'pull') stop = a.stepped ? 100 : stepP(o);
-  return { p, crit, stop, how: c.g === 'shot' ? 'sprawled' : 'defended', reach: !c.reach || G.pos !== 'stand' || reaches(f, c, d), parts: { p: pp } }; }
+  if (c.g === 'pull' && sureP(f)) stop = 0;
+  return { p, crit, stop, how: c.g === 'shot' ? 'sprawled' : 'defended', reach: !c.reach || G.pos !== 'stand' || reaches(f, c, d) || (c.g === 'pull' && sureP(f) > 1 && d <= 3), parts: { p: pp } }; }
 // THE LEADER: movement cards (standing only), then up to comboMax cards; a grapple card or kick is the last one.
 export const stepsOf = (G, k = G.lead) => { if (G.pos !== 'stand') return ['none']; const d = dist(G), s = ['none']; if (G.f[k].st >= 1) { if (d > 1) s.push('in'); if (!onRopes(G, k) && d < 4) s.push('back'); if (onRopes(G, k)) s.push('circle'); } return s; };
 const dOf = (st) => (st === 'in' ? -1 : st === 'back' ? 1 : 0);
@@ -249,7 +149,7 @@ function countLeadOffers(G, k) {
 }
 export function setLead(G, plan) { if (!planLegal(G, plan)) throw new Error('illegal plan ' + JSON.stringify(plan)); const k = G.lead, f = G.f[k], mv = mvOf(plan);
   if (!G.sim) countLeadOffers(G, k);
-  if (!G.sim) { const pl = (G.plan ||= [{}, {}])[k], P = posOf(G, k); if (pl.r !== G.round) { pl.r = G.round; pl.shots = 0; } if (P === 'stand') { pl.leads = (pl.leads || 0) + 1; if (plan.combo.some((id) => CARDS[id].line === 'kick')) pl.kicks = (pl.kicks || 0) + 1; }
+  if (!G.sim) { const pl = (G.plan ||= [{}, {}])[k], P = posOf(G, k); if (pl.r !== G.round) { pl.r = G.round; pl.shots = 0; } if (P === 'stand') { pl.leads = (pl.leads || 0) + 1; if (plan.combo.some((id) => CARDS[id].line === 'kick')) pl.kicks = (pl.kicks || 0) + 1; if (plan.combo.length) { f.leads4 = [...(f.leads4 || []), plan.combo[0]].slice(-4); if (plan.combo[0] === 'teep') pl.teeps = (pl.teeps || 0) + 1; } }
     if (plan.combo.some((id) => ['shot', 'trip', 'lock', 'pull'].includes(CARDS[id].g))) { pl.shots++; pl.shotsAll = (pl.shotsAll || 0) + 1; } if (plan.combo.some((id) => CARDS[id].g === 'sub')) pl.subs = (pl.subs || 0) + 1; }
   G.cur = { k, pos0: G.pos, d0: dist(G), top0: G.top, mv, mvDone: 1, guard: plan.guard ? 1 : 0, hips: plan.hips ? 1 : 0, combo: [...plan.combo], i: 0, ans: null, thrown: [], landed: [0, 0], big: 0, gwin: -1, gfail: -1, lastCrit: -1, stopped: 0, win: 0, ended: '',
     tradeDone: 0, tradeLate: 0, clinchDone: 0, pummelDone: 0, escDone: 0, stackDone: 0, stackFailed: 0, framedOnly: 0, heavyMiss: 0, countered: 0, kd: -1, broke: 0, madeHurt: 0, justHurt: 0, lastLead: '', prevJab: [0, 0], bodyHit: [0, 0] };
@@ -285,6 +185,7 @@ export function answers(G) { const cur = G.cur, o = 1 - cur.k, f = G.f[o], d = d
   const tax = P !== 'stand' ? TUNE.tradeTax : 0;
   for (const id of strikesAt(G, o, d, true)) if (CARDS[id].cost + tax <= f.st) A.push({ t: 'trade', id, cost: CARDS[id].cost + tax });
   if (P === 'stand' && d <= 2 && f.st >= TUNE.clinchCost) A.push({ t: 'clinch', cost: TUNE.clinchCost });
+  if (TUNE.legCatch && P === 'stand' && (d === 2 || (TUNE.legCatch > 1 && d === 3)) && c0.line === 'kick' && sureP(f) && f.a.bjj > f.a.wrestle && f.st >= 1) A.push({ t: 'legcatch', cost: 1 });
   if (TUNE.grapple && TUNE.shootAns && P === 'stand' && d <= 2 && f.st >= CARDS.shot.cost && f.list.includes('shot') && !isG(cur.combo[0])) A.push({ t: 'shoot', cost: CARDS.shot.cost });
   return A; }
 export const same = (a, b) => a.t === b.t && (a.zone || '') === (b.zone || '') && (a.id || '') === (b.id || '');
@@ -339,16 +240,16 @@ function kneeTheShot(G, k) { const cur = G.cur, o = 1 - k, f = G.f[o], fk = G.f[
 function grapple(G, k, id) { const f = G.f[k], o = 1 - k, c = CARDS[id], cur = G.cur; cur.framedAt = G.framed > 0; f.st = Math.max(0, f.st - cardCost(G, k, id)); stat(G, 'g_' + c.g);
   if (c.g === 'shot' && cur.ans && cur.ans.t === 'kneeshot' && k === cur.k && dist(G) <= 2 && kneeTheShot(G, k)) return 'kneed';
   const od = godds(G, k, id, { def: cur.ans });
-  let res; if (!od.reach) res = 'short'; else if (od.stop === 100 && cur.ans && cur.ans.stepped) res = 'stopped';
+  let res; if (!od.reach) res = 'short'; else if (c.g === 'pull' && sureP(f) > 1) res = 'won'; else if (od.stop === 100 && cur.ans && cur.ans.stepped) res = 'stopped'; else if (c.g === 'pull' && sureP(f)) res = 'won';
   else { const r = od.stop ? roll(G) : 0; if (od.stop && r <= od.stop) res = 'stopped'; else { const r2 = roll(G); res = r2 <= od.crit ? 'crit' : r2 <= od.p ? 'won' : 'failed'; } }
   stat(G, 'g_' + c.g + '_' + res); cur.thrown.push({ k, id, res }); cur.lastLead = res;
   say(G, f.n + "'s " + c.n + ': ' + res.toUpperCase(), { g: 1, k, id, res });
   if (res === 'won' || res === 'crit') { const cr = res === 'crit'; cur.gwin = k;
-    if (c.g === 'shot' || c.g === 'trip' || c.g === 'lock') { toGround(G, k, cr || c.g === 'lock' ? 1 : 0); score(G, k, TUNE.tdPt); stat(G, 'td'); if (c.g === 'lock') stat(G, 'lockTd'); }
+    if (c.g === 'shot' || c.g === 'trip' || c.g === 'lock') { toGround(G, k, cr || c.g === 'lock' ? 1 : 0); score(G, k, TUNE.tdPt); stat(G, 'td'); stat(G, 'tdBy_' + f.style + '_' + c.g); if (c.g === 'lock') stat(G, 'lockTd'); }
     else if (c.g === 'tie') { G.pos = 'clinch'; G.clEx = 0; G.clRun = 0; G.ties = 0; if (TUNE.clinchTies) shiftTies(G, k, cr ? 2 : 1); setRange(G, 1); stat(G, 'clinchIn'); }
     else if (c.g === 'pummel') { if (tiesFor(G, k) <= 0) score(G, k, 1); shiftTies(G, k, cr ? 2 : 1); stat(G, 'pummeled'); }
     else if (c.g === 'out') { endClinchRun(G); G.pos = 'stand'; G.ties = 0; setRange(G, 2); }
-    else if (c.g === 'pull') { toGround(G, o, 0); stat(G, 'pulled'); if (TUNE.pullPt) score(G, o, TUNE.pullPt); if (TUNE.pullLead) { cur.gwin = o; cur.pulled = 1; } else cur.pulled = 1; }
+    else if (c.g === 'pull') { toGround(G, o, 0); stat(G, 'pulled'); stat(G, 'pullBy_' + f.style); if (TUNE.pullPt) score(G, o, TUNE.pullPt); if (TUNE.pullLead || TUNE.pullTop) { cur.gwin = o; cur.pulled = 1; } else cur.pulled = 1; if (TUNE.pullPunch) { stat(G, 'pullPunch'); punch(G, o, 'gpunch', { paid: 1 }); } }
     else if (c.g === 'pass') { G.rung = Math.min(2, G.rung + (cr ? 2 : 1)); G.framed = 0; score(G, k, TUNE.passPt); }
     else if (c.g === 'frame') { G.framed = 2; cur.framedOnly = 1; stat(G, 'framed'); if (cr && G.rung > 0) G.rung = Math.max(0, G.rung - 1); }
     else if (c.g === 'sweep') { G.top = k; G.rung = cr ? 1 : 0; G.framed = 0; score(G, k, TUNE.tdPt); stat(G, 'swept'); }
@@ -358,9 +259,9 @@ function grapple(G, k, id) { const f = G.f[k], o = 1 - k, c = CARDS[id], cur = G
     else if (c.g === 'rise') { G.pos = 'stand'; G.framed = 0; setRange(G, 2); stat(G, 'topStood'); }
     else if (c.g === 'squeeze') { const h = G.hold, oo = G.f[o]; h.lock += TUNE.squeezeOne ? 1 : (cr ? 2 : 1); oo.st = Math.max(0, oo.st - TUNE.squeezeDrain - (TUNE.squeezeOne && cr ? TUNE.squeezeCritDrain : 0));
       if (h.lock >= TUNE.tapAt) { stat(G, 'tap'); end(G, k, 'submission'); } } }
-  else { cur.gfail = k;
+  else { cur.gfail = k; if (TUNE.botTry && (c.g === 'sub' || c.g === 'sweep') && posOf(G, k) === 'bot') { score(G, k, TUNE.botTry); stat(G, 'botTryPt'); }
     if (res === 'stopped' && c.g === 'shot') { f.st = Math.max(0, f.st - TUNE.stuffCost); stat(G, 'stuffed'); setRange(G, 1); const fo = G.f[o], opts = [{ t: 'knee' }, { t: 'up' }]; if (fo.st >= 2) opts.unshift({ t: 'choke' }, { t: 'spin' }); openWindow(G, o, 'stuffed', opts); return res; }
-    if (c.g === 'sub' && G.pos === 'ground') { const wasFramed = G.framed > 0; G.framed = 0; if (posOf(G, k) === 'top') G.rung = Math.max(0, G.rung - 1); else if (!wasFramed) G.rung = 1; stat(G, 'subLost'); }
+    if (c.g === 'sub' && G.pos === 'ground') { const wasFramed = G.framed > 0; G.framed = 0; if (posOf(G, k) === 'top') G.rung = Math.max(0, G.rung - 1); else if (!wasFramed && TUNE.triMiss) G.rung = 1; stat(G, 'subLost'); }
     if (c.g === 'squeeze' && G.hold && TUNE.failLoosen) { G.hold.lock -= TUNE.failLoosen; stat(G, 'lockLoosened');
       if (G.hold.lock <= 0) { const from = G.hold.from; G.hold = null; cur.gwin = o; G.rung = from === 'top' ? 0 : 1; stat(G, 'escaped'); say(G, G.f[o].n + ' works free of the hold', { note: 1 }); }
       else say(G, 'The hold loosens to lock ' + G.hold.lock, { note: 1 }); }
@@ -386,6 +287,7 @@ export function advance(G) { const cur = G.cur, k = cur.k, o = 1 - k;
     if (a.t === 'pummel' && !cur.pummelDone && cur.i >= (TUNE.pummelFirst ? 0 : 1) && G.pos === 'clinch') { tryPummel(G); continue; }
     if (a.t === 'esc' && !cur.escDone) { cur.escDone = 1; holdEscape(G); continue; }
     if (a.t === 'stack' && !cur.stackDone) { cur.stackDone = 1; holdStack(G); continue; }
+    if (a.t === 'legcatch' && !cur.catchDone && cur.i === 0) { cur.catchDone = 1; legCatch(G); continue; }
     if (a.t === 'shoot' && !cur.shootDone && ((TUNE.shootKickFirst && firstIsKick) ? cur.i === 0 : cur.i >= 1)) { cur.shootDone = 1; shootUnder(G, cur.combo[Math.max(0, cur.i - 1)]); continue; }
     if (cur.i >= cur.combo.length) break;
     while (cur.mvDone <= cur.i) { for (const st of cur.mv[cur.mvDone]) midMove(G, k, st); cur.mvDone++; }
@@ -409,6 +311,9 @@ export const shootP = (G, o, id) => { const f = G.f[o], l = G.f[1 - o], c = CARD
   const commit = c.line === 'kick' ? TUNE.shootKick : c.w === 3 ? TUNE.shootHeavy : d >= 2 ? -TUNE.shootUncommit : 0;
   const hips = G.cur && G.cur.hips ? -TUNE.hipsPen : 0;
   return clamp((TUNE.shootAnsBase ?? CARDS.shot.base) + TUNE.gSk * (f.a.wrestle - l.a.wrestle) + commit + hips - (f.st <= TUNE.tired ? TUNE.tiredHit : 0), 5, 95); };
+function legCatch(G) { const cur = G.cur, o = 1 - cur.k, f = G.f[o], fk = G.f[cur.k], p = clamp(TUNE.legCatch0 + TUNE.gSk * (f.a.bjj - (fk.a.kick ?? 5)), 5, 95), r = roll(G); stat(G, 'legCatchTry');
+  if (r <= p) { toGround(G, cur.k, 0); stat(G, 'legCatch'); stat(G, 'pullBy_' + f.style + '_catch'); cur.gwin = o; cur.ended = 'legcatch'; say(G, f.n + ' catches the leg and sits to his back with it', { note: 1, k: o }); }
+  else { cur.ans = { t: 'grd' }; cur.gfail = o; say(G, f.n + ' grabs for the leg and misses', { note: 1, k: o }); } }
 function shootUnder(G, id) { const cur = G.cur, o = 1 - cur.k, f = G.f[o], fk = G.f[cur.k];
   if (TUNE.kneeShot && !cur.kneeAsked && dist(G) <= 2 && fk.list.includes('kneeshot') && fk.st >= CARDS.kneeshot.cost) { cur.kneeAsked = 1; cur.shootId = id; return openWindow(G, cur.k, 'kneeshot', [{ t: 'knee' }, { t: 'no' }]); }
   const p = clamp(shootP(G, o, id) + (cur.kneeR && cur.kneeR.missed ? TUNE.kneeShotMiss : 0), 5, 95), r = roll(G); stat(G, 'shootAns');
@@ -473,7 +378,7 @@ function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.l
   if (G.pos === 'ground' && P0 === 'ground') { G.gRun++; if (!G.sim) G.stats.gRunMax = Math.max(G.stats.gRunMax || 0, G.gRun);
     if (G.framed > 0) G.framed--;
     if (!G.hold) { F[G.top].st = Math.max(0, F[G.top].st - TUNE.topCost); const cp = TUNE.ctrlByRung ? TUNE.ctrlRung[G.rung] : TUNE.ctrlPt; stat(G, 'gx_r' + G.rung); if (cp) { score(G, G.top, cp); stat(G, 'ctrlPt_r' + G.rung, cp); }
-      const busy = cur.big || (cur.gwin >= 0 && (!cur.framedOnly || TUNE.frameBusy)) || (TUNE.mountBusy && G.rung === 2); G.quiet = busy ? 0 : G.quiet + 1;
+      const busy = cur.big || (cur.gwin >= 0 && (!cur.framedOnly || TUNE.frameBusy)) || (TUNE.mountBusy && G.rung === 2) || (TUNE.botBusy && cur.top0 !== k && cur.combo.some((id) => CARDS[id].g === 'sub' || CARDS[id].g === 'sweep')); G.quiet = busy ? 0 : G.quiet + 1;
       if (G.quiet >= TUNE.standQ) { G.pos = 'stand'; G.framed = 0; setRange(G, 2); stat(G, 'refStand'); say(G, 'The referee stands them up', { note: 1 }); } } }
   if (P0 === 'ground' && G.pos !== 'ground') endRun(G);
   if (P0 === 'clinch' && G.pos !== 'clinch') endClinchRun(G);

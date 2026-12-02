@@ -123,6 +123,10 @@ $1,800/month (replaced the $500 upkeep); England Boxing fees $315 club + $18 a b
 months of costs ($14,600); 4 weeks in a row below $0 = the gym closes; a loss costs 3 members + 2 reputation (stoppage 5 + 4). (Code since the S397 money work: 8 weeks below $0; a loss costs 1 member, a stoppage 2: read the code, GymBills and BoutRules, before quoting these.)
 Week 4 (Kalli K-PROLINE1): pro offer at 7 wins + top-3 ranking or 9 wins; debut purse $1,500 (+$500 a win, top $3,000),
 gym share 35% (the code has 25%: read it before quoting), stipend stops, 4-round debut; a new move is a weapon (mastery 30) in 2-3 weeks of pad time.
+HE PLAYS EVERY BOOKED BOUT (owner S596, Q-S294-370, asked "Should your gym's booked bouts be fought with the new card fight,
+you picking the cards?": "Yes, I play them"): fight night opens the Fight4 card fight (scripts/ui/fight4, rules
+scripts/rules/fight4) with his boxer v the booked opponent; its result goes through BoutFinish unchanged. The old BoutNight
+auto fight stays only for PlanTest / play_out. Where the Week 5 line below disagrees, this wins.
 Week 5 (Kalli K-FIGHT3D1): the 3D fight never decides - it shows the settled round. 40 s a watched round (full), highlights
 default; landed punches close 4-3 / clear 5-2 / dominant 6-1 (power gap < 1.5 / >= 4.0); the winner lands last and presses;
 round 2+ opens on the corner call; one broadcast camera + a 1.5 s close-up on the big shot. 3D runs only with a picture
