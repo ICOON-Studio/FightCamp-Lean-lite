@@ -4069,6 +4069,20 @@
       "text": "MARKUP: 3 marks -> Feedback/2026-12-02-03/README.md",
       "at": "2026-12-02T03:03:25Z",
       "seen_by_claude": true
+    },
+    {
+      "path": "_sent/2026-12-02_0523_card_pictures_remade_so_the_punch_lands_/cards_that_land.png",
+      "text": "rear hook is wrong",
+      "at": "2026-12-02T03:42:28Z",
+      "seen_by_claude": true,
+      "id": "C528"
+    },
+    {
+      "path": "_sent/2026-12-02_0532_fight_screen_mock_up_with_the_remade_car/fight_screen_v2.png",
+      "text": "where is the discard/cooldown pile ?",
+      "at": "2026-12-02T03:43:45Z",
+      "seen_by_claude": true,
+      "id": "C529"
     }
   ]
 }

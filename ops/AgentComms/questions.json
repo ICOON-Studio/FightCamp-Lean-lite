@@ -9811,6 +9811,24 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-364_0_fight_screen_v2.png"
       ],
+      "answer": "where is the resolution of the cards shown , i wnat to see  the resolution per beat formboth fighters what they played",
+      "note": null,
+      "answered_at": "2026-12-02T03:41:21Z",
+      "seen_by_claude": true,
+      "comment_only": true
+    },
+    {
+      "id": "Q-S294-365",
+      "asked": "2026-12-02T04:03:04.756176+00:00",
+      "session": "S294",
+      "text": "Fight screen v3: announcer and beat-by-beat box back, cooldown pile added. Build it like this?",
+      "options": [
+        "Yes, build it",
+        "Change something"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-365_0_fight_screen_v3.png"
+      ],
       "answer": null,
       "note": null,
       "answered_at": null,

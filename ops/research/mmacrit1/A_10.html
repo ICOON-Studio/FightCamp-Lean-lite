@@ -1,0 +1,112 @@
+<!doctype html><html><head><meta charset="utf-8"><title>MMACRIT1 A - 10/10 ground with a hold</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#12151b;font-family:"Segoe UI",Arial,sans-serif;color:#e9edf3}
+.top{height:92px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:#1b2029;border-bottom:2px solid #2a313d}
+.name{font-size:30px;font-weight:700;letter-spacing:.5px}.name small{display:block;font-size:15px;color:#9aa6b8;font-weight:400}
+.clock{text-align:center}.clock b{font-size:30px}.clock div{font-size:15px;color:#9aa6b8}
+.strip{position:absolute;top:104px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center}
+.pl{padding:8px 22px;border-radius:20px;background:#232a35;color:#7f8a9c;font-size:17px;font-weight:600}
+.pl.on{background:#3b2f14;color:#ffcf5a;border:2px solid #ffcf5a}
+.rung{display:flex;gap:4px;margin-left:10px}.rung span{padding:6px 14px;border-radius:6px;background:#232a35;color:#7f8a9c;font-size:15px}
+.rung span.on{background:#5a3a10;color:#ffd98a;outline:2px solid #ffcf5a}
+.arr{color:#4a5466;font-size:20px}
+.side{position:absolute;top:160px;width:330px;bottom:300px;background:#1a1f28;border:1px solid #2a313d;border-radius:12px;padding:20px}
+.L{left:24px}.R{right:24px}
+.side h3{font-size:16px;color:#9aa6b8;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.bar{margin:10px 0}.bar .t{display:flex;justify-content:space-between;font-size:16px;margin-bottom:4px}
+.bar .b{height:16px;background:#2a313d;border-radius:8px;overflow:hidden}.bar .b i{display:block;height:100%;border-radius:8px}
+.hd i{background:#e5534b}.bd i{background:#e0823d}.lg i{background:#c9b03c}.st i{background:#3fb6d8}
+.dn{color:#e5534b;font-size:14px}
+.tag{display:inline-block;margin-top:14px;padding:6px 10px;border-radius:6px;background:#2a313d;font-size:15px}
+.scene{position:absolute;top:160px;left:378px;right:378px;bottom:300px;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#3a4658 0%,#1d232d 70%)}
+.hold{position:absolute;left:24px;right:24px;bottom:24px;height:258px;display:flex;gap:18px}
+.track{width:520px;background:#1f1a12;border:2px solid #ffcf5a;border-radius:14px;padding:18px 22px}
+.track h2{font-size:22px;color:#ffcf5a;margin-bottom:4px}.track .sub{font-size:15px;color:#c9b88a;margin-bottom:14px}
+.locks{display:flex;gap:10px;margin-bottom:16px}.lk{flex:1;height:58px;border-radius:10px;background:#2b2518;border:2px solid #5a4a26;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#6f6040}
+.lk.on{background:#ffcf5a;color:#2b2010;border-color:#ffcf5a}.lk.next{border-color:#ffcf5a;color:#ffcf5a;animation:p 1s infinite alternate}
+.lk.tap{background:#3a1616;border-color:#e5534b;color:#e5534b}
+@keyframes p{from{box-shadow:0 0 0 #ffcf5a}to{box-shadow:0 0 22px #ffcf5a}}
+.race{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:16px}.race div{background:#2b2518;border-radius:8px;padding:8px 10px}.race b{color:#ffcf5a}
+.ans{flex:1;display:flex;gap:16px}
+.card{flex:1;background:#1a1f28;border:2px solid #2f3846;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column}
+.card.best{border-color:#5ecf7a}
+.card h4{font-size:22px;margin-bottom:2px}.card .c{font-size:15px;color:#9aa6b8;margin-bottom:12px}
+.num{display:flex;justify-content:space-between;font-size:17px;padding:5px 0;border-bottom:1px solid #262d38}.num b{font-size:20px}
+.g{color:#5ecf7a}.r{color:#e5534b}.y{color:#ffcf5a}
+.card .then{margin-top:auto;font-size:15px;color:#c3cad6;padding-top:8px}
+.card .new{display:inline-block;font-size:12px;background:#5ecf7a;color:#10301a;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.key{position:absolute;bottom:4px;right:10px;font-size:13px;color:#5d6778}
+</style></head><body>
+<div class="top">
+  <div class="name">ANVIL<small>you - wrestler</small></div>
+  <div class="clock"><b>Round 2 &middot; exchange 6 of 10</b><div>cards 10-9 you &middot; this round 7 - 9 points</div></div>
+  <div class="name" style="text-align:right">VINE<small>submission man - he leads</small></div>
+</div>
+<div class="strip">
+  <span class="pl">Standing</span><span class="arr">&#9656;</span><span class="pl">Clinch</span><span class="arr">&#9656;</span><span class="pl on">Ground</span>
+  <span class="rung"><span class="on">Guard</span><span>Side</span><span>Mount</span></span>
+  <span class="pl" style="margin-left:10px">you on top &middot; his triangle on</span>
+</div>
+<div class="side L"><h3>You</h3>
+  <div class="bar hd"><div class="t"><span>Head</span><span>41 / 74 <span class="dn">-6</span></span></div><div class="b"><i style="width:55%"></i></div></div>
+  <div class="bar bd"><div class="t"><span>Body</span><span>58 / 69</span></div><div class="b"><i style="width:84%"></i></div></div>
+  <div class="bar lg"><div class="t"><span>Legs</span><span>46 / 46</span></div><div class="b"><i style="width:100%"></i></div></div>
+  <div class="bar st"><div class="t"><span>Stamina</span><span>14 / 31 <span class="dn">-1 a squeeze</span></span></div><div class="b"><i style="width:45%"></i></div></div>
+  <div class="tag">Wrestling 8 &middot; Jiu-jitsu 5</div><br><div class="tag">Neck: hurt in 1 more squeeze</div>
+</div>
+<div class="side R"><h3>Him</h3>
+  <div class="bar hd"><div class="t"><span>Head</span><span>52 / 72</span></div><div class="b"><i style="width:72%"></i></div></div>
+  <div class="bar bd"><div class="t"><span>Body</span><span>44 / 65</span></div><div class="b"><i style="width:68%"></i></div></div>
+  <div class="bar lg"><div class="t"><span>Legs</span><span>40 / 44</span></div><div class="b"><i style="width:91%"></i></div></div>
+  <div class="bar st"><div class="t"><span>Stamina</span><span>9 / 28 <span class="dn">-2 a squeeze</span></span></div><div class="b"><i style="width:32%"></i></div></div>
+  <div class="tag">Jiu-jitsu 8 &middot; Wrestling 5</div><br><div class="tag">Squeezes left before he is tired: 3</div>
+</div>
+<div class="scene">
+<svg width="1164" height="620" viewBox="300 250 640 330" preserveAspectRatio="xMidYMid meet">
+  <ellipse cx="582" cy="470" rx="470" ry="110" fill="#2c3646"/>
+  <ellipse cx="582" cy="470" rx="420" ry="88" fill="#36425a"/>
+  <!-- bottom man (him, on his back, legs locked around the top man's neck and arm) -->
+  <g fill="#b0855e" stroke="#1b1f27" stroke-width="3">
+    <ellipse cx="420" cy="455" rx="46" ry="34"/>
+    <path d="M455 450 Q560 470 640 450 L640 485 Q560 505 455 488 Z" fill="#3c6fb8"/>
+    <path d="M630 455 Q690 380 650 330 L676 318 Q725 382 662 470 Z"/>
+    <path d="M640 470 Q720 420 760 360 L782 374 Q742 440 655 492 Z"/>
+    <path d="M470 452 Q520 400 600 382 L606 404 Q530 420 485 470 Z"/>
+  </g>
+  <!-- top man (you, kneeling in his guard, posture broken) -->
+  <g fill="#8a5a3a" stroke="#1b1f27" stroke-width="3">
+    <path d="M700 300 Q760 360 790 430 L740 450 Q715 380 672 330 Z" fill="#b83c3c"/>
+    <path d="M790 430 Q840 470 870 470 L866 494 Q820 494 760 456 Z"/>
+    <path d="M770 440 Q790 480 830 500 L818 518 Q770 500 744 456 Z"/>
+    <path d="M700 300 Q660 330 650 360 L628 352 Q640 310 684 286 Z"/>
+    <circle cx="664" cy="350" r="30"/>
+    <path d="M700 310 Q640 380 600 396 L594 376 Q630 360 682 300 Z"/>
+  </g>
+  <!-- the squeeze: light on the locked limb only -->
+  <path d="M630 455 Q690 380 650 330 L676 318 Q725 382 662 470 Z" fill="none" stroke="#ffcf5a" stroke-width="5" opacity=".9"/>
+  <path d="M640 470 Q720 420 760 360 L782 374 Q742 440 655 492 Z" fill="none" stroke="#ffcf5a" stroke-width="5" opacity=".9"/>
+</svg></div>
+<div class="hold">
+  <div class="track"><h2>Triangle - lock 2 of 3</h2><div class="sub">He squeezes next. One more lock and you tap.</div>
+    <div class="locks"><div class="lk on">1</div><div class="lk on">2</div><div class="lk next tap">TAP</div></div>
+    <div class="race"><div>His squeeze works <b>63%</b></div><div>Better (two locks) <b>16%</b></div>
+      <div>More stamina: <b class="g">+10 escape</b></div><div>Cost a squeeze: him <b>2</b>, you <b>1</b></div></div>
+  </div>
+  <div class="ans">
+    <div class="card"><h4>Defend</h4><div class="c">fight the hands &middot; costs 1 stamina</div>
+      <div class="num"><span>stops the squeeze</span><b class="g">46%</b></div><div class="num"><span>he still has the hold</span><b class="y">lock 2</b></div>
+      <div class="then">If it fails: lock 3 - you tap (34%)</div></div>
+    <div class="card"><h4>Escape</h4><div class="c">before he squeezes &middot; costs 2 stamina</div>
+      <div class="num"><span>you are out</span><b class="g">25%</b></div><div class="num"><span>where you land</span><b>top, Side</b></div>
+      <div class="then">If it fails: he squeezes free (63%)</div></div>
+    <div class="card best"><h4>Stack him <span class="new">NEW</span></h4><div class="c">drive your weight down &middot; costs 3 stamina</div>
+      <div class="num"><span>squeeze worse</span><b class="g">-20</b></div><div class="num"><span>hits his head</span><b>6 &middot; 72%</b></div>
+      <div class="then">Wrestling 8 v 5: your power answer</div></div>
+    <div class="card"><h4>Nothing</h4><div class="c">save stamina &middot; free</div>
+      <div class="num"><span>squeeze works</span><b class="r">63%</b></div><div class="num"><span>you tap</span><b class="r">63%</b></div>
+      <div class="then">Only if he cannot pay the squeeze</div></div>
+  </div>
+</div>
+<div class="key">MMACRIT1 critic A - 10/10 drawing</div>
+</body></html>
