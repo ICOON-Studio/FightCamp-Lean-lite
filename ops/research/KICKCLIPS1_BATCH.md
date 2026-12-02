@@ -83,3 +83,7 @@ GrappleMap are on disk under E:\FightCamp\downloads). That is the next question 
 | takedown_gnp / takedown_stand / throw (PAIRS) | the attacker and the victim do not meet on our rig - as authored the shot goes AWAY from him, turned half round (vflip) it goes past him; the throw flies off the camera | clips fine, PLACEMENT NOT SOLVED: a pair-alignment step (victim's hips to the attacker's hands at contact) is the job the day the ground reaches a page; left untracked |
 | grab_slam | a solo slam of an empty floor (no victim take) | NOT KEPT |
 Committed: the 11 KEEP files + CREDITS.md lines. Nothing in the game loads them yet (the page's picture runs come first).
+PAIRS SOLVED (S596, later the same day): `tools/kick_sheet.gd vflip=1 align=1` (victim turned half round, then moved flat so
+his hips sit between the attacker's hands at 40% of the take) - all three pairs meet: takedown_stand (shot, down, he stands),
+takedown_gnp (down, on top, punches), throw (over and down; the take travels 4.5 m, so start it mid-ring). Committed with
+assets/anim/grapple/CREDITS.md; grab_slam stays out. Sheets: E:/FightCamp/tmp/kickalign_v1/sheets/.

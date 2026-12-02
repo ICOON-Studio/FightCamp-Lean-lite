@@ -162,8 +162,8 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
     const st = G.f[0].st, give = cornerGives(G.f[0], 'legs'); setCorner(G, 0, 'legs'); t('corner: legs gives the stamina its card says and the round starts', G.f[0].st === st + give && G.phase === 'lead' && G.cornerDone[0] === 'legs'); });
   withT({ corner: 1 }, () => { const G = toBreak((G) => { G.cornerOf = [() => 'body', () => 'cut']; }); if (G.over) return; t('corner: a fixed pick is applied with no phase, never asked', G.phase === 'lead' && G.cornerDone[0] === 'body' && G.cornerDone[1] === 'cut' && G.f[0].body <= G.f[0].bodyMax && G.f[1].head <= G.f[1].headMax); });
   /* START1 (S595): the distance at the bell is a switch */
-  t('START1: the default bell distance is Long (3), as the first build', TUNE.startD === 3 && dist(newGame('silk', 'iron', 41)) === 3);
-  withT({ startD: 2 }, () => { t('START1: startD 2 = both men start the bout at Mid', dist(newGame('silk', 'iron', 41)) === 2); });
+  t('START1: the default bell distance is Mid (2) since S596 (measured: start1_s596)', TUNE.startD === 2 && dist(newGame('silk', 'iron', 41)) === 2);
+  withT({ startD: 3 }, () => { t('START1: startD 3 = both men start the bout at Long (the first build)', dist(newGame('silk', 'iron', 41)) === 3); });
   /* CORNER3 (S595): the breath ends inside the round; the house corner weighs its picks */
   { const G = newGame('silk', 'iron', 41), f = G.f[0]; f.breathR = 1; G.ex = TUNE.cornerBreathN; const on = breathNow(G, f); G.ex = TUNE.cornerBreathN + 1; const off = breathNow(G, f);
     t('CORNER3 defaults: the breath runs through exchange 5, the house corner is the smart one', TUNE.cornerBreathN === 5 && TUNE.cornerSmart === 10 && TUNE.cornerLow === 50);

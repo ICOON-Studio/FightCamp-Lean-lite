@@ -5563,7 +5563,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-02 16:50 S595",
+  "updated": "2026-12-02 18:15 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5808,88 +5808,25 @@
     "run": "GENRE1"
    },
    {
-    "title": "Two fresh critics score the fight with kicks, wrestling and submissions (8 on depth and 8 on play needed)",
-    "who": "critic A DONE (balance 4, whole 6/5); critic B: Opus console worker, terminal tab \"MMACRIT1-B critic\" (S593 07:5x)",
-    "started": "2026-12-02T05:20",
-    "run": "MMACRIT1",
-    "state": "LANDED - Claude collects"
+    "title": "Kicks, wrestling and submissions - revision 2 from the second critics (hold window, teep wall, style plans)",
+    "who": "",
+    "started": "2026-12-02T18:06",
+    "run": "FIGHT4MMA2"
    },
    {
-    "title": "Fight page: slips and blocks at long and middle range drawn from the bought boxing pack",
-    "who": "Opus console worker (terminal tab ANSWERPICS1 worker)",
-    "started": "2026-12-02T05:26",
-    "run": "ANSWERPICS1",
-    "state": "LANDED - Claude collects"
+    "title": "The new fight as a playable Godot screen on the HUD he picked",
+    "who": "",
+    "started": "2026-12-02T18:16",
+    "run": "GODOTFIGHT1B"
    },
    {
-    "title": "The road between bouts revised by its two critics (the hurt fades, the dangerous man never skips a bout, two-day weeks, his camp reacts) and re-measured",
-    "who": "Opus console worker (terminal tab RUNDESIGN2 worker) - LANDED ae455d2a7 (critics held for PLANWATCH1)",
-    "started": "2026-12-02T08:00",
-    "run": "RUNDESIGN2",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Fight screen as mock-up v3 (his \"Yes, build it\"): picture cards, the new HUD, the beat box, the ringside line",
-    "who": "Opus console worker (terminal tab CARDHUD1 worker) - LANDED 0531870b6 (v0.594.2)",
-    "started": "2026-12-02T10:33",
-    "run": "CARDHUD1",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Two fresh critics on the Feint and the survival clinch (8 depth / 8 play)",
-    "who": "A: feint 6/7, clinch 5/5; B: feint 6/5, clinch 4/4 - under 8; next round after PLANWATCH1",
-    "started": "2026-12-02T10:45",
-    "run": "FEINTCRIT1",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "His idea probed: plan the fight per range, watch it, corner distance calls, big moments as a coach card play, scouting",
-    "who": "Opus console worker (terminal tab PLANWATCH1 worker)",
-    "started": "2026-12-02T11:25",
-    "run": "PLANWATCH1",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "The fight with kicks, wrestling and submissions revised by its two critics and re-measured",
-    "who": "Arena (chat 01a235f9, FightCamp-Lean-lite) - stalled twice in S595, reconnected, editing at 14:20, nothing pushed",
-    "started": "2026-12-02T11:50",
-    "run": "FIGHT4MMA1"
-   },
-   {
-    "title": "The bought pack's slip, roll and blocks at close range (where 44 of 46 rolls happen)",
-    "who": "Opus console worker (terminal tab ANIMOCLOSE1 worker)",
-    "started": "2026-12-02T12:15",
-    "run": "ANIMOCLOSE1",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Fight pictures: every other run's one-man layers re-cut from solo renders (no arm cut at the wrist)",
-    "who": "Opus console worker (terminal tab FIGHT4PIC5 worker)",
-    "started": "2026-12-02T12:40",
-    "run": "FIGHT4PIC5",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Your plan idea, round 2: the fighter answers, the plan leads, coach cards that change the fight, the best plan moves with training",
-    "who": "Opus console worker (terminal tab PLANWATCH2 worker)",
-    "started": "2026-12-02T13:05",
-    "run": "PLANWATCH2",
-    "state": "LANDED - Claude collects"
+    "title": "Plan the fight: does the plan weigh more for a fighter who does not yet think for himself",
+    "who": "",
+    "started": "2026-12-02T18:16",
+    "run": "PLANWATCH3"
    }
   ],
   "next": [
-   {
-    "id": "GODOTFIGHT1",
-    "who": "Claude",
-    "title": "Build the fight in the Godot game: the rules ported and matched to the test page, one fight screen on the HUD you picked (broadcast + beat-by-beat row), an .exe you play",
-    "after": "now"
-   },
-   {
-    "id": "HUDMOCK2",
-    "who": "Claude",
-    "title": "One mock-up of the HUD you picked: A as the base with the beat-by-beat row of C",
-    "after": "now"
-   },
    {
     "id": "START1",
     "who": "Claude",
@@ -5897,28 +5834,16 @@
     "after": "now"
    },
    {
-    "id": "PLANWATCH3",
-    "who": "Opus console worker (to launch when memory is off RED)",
-    "title": "Your plan idea, round 3: the plan as a young fighter's script that fades as he matures; the corner as the game",
-    "after": "the watchdog off RED"
-   },
-   {
     "id": "KICKSPEC2",
     "who": "Claude",
-    "title": "Special moves for the kicker (your idea): the Superman Punch as a faked kick, alone, in the whole fight; then onto the revised rules",
-    "after": "Arena FIGHT4MMA1"
+    "title": "Special moves for the kicker (your idea): Arena's revision already lifted the kicker to 49-50% (was 42), so the Superman Punch is now a depth card, not a rescue - weighed after the MMA critics (MMACRIT2), on Arena's rules, as an OFF switch",
+    "after": "MMACRIT2"
    },
    {
     "id": "KICKCLIPS2",
     "who": "Claude",
     "title": "The 19 kick, knee and takedown clips you already owned: each played on our fighter, the bad ones named",
     "after": "your game closed (the graphics card)"
-   },
-   {
-    "id": "MMACRIT2",
-    "who": "two fresh critics",
-    "title": "Two fresh critics on the revised fight with kicks, wrestling and submissions (8 depth / 8 play)",
-    "after": "Arena FIGHT4MMA1"
    },
    {
     "id": "SILKBODY1",
@@ -6616,77 +6541,64 @@
   },
   "done_recently": [
    {
-    "id": "HUDIDEAS1",
-    "title": "Three HUD ideas drawn; you picked the broadcast screen with the beat-by-beat row"
-   },
-   {
-    "id": "PAGESERVER1",
-    "title": "The fight page server is a hidden background task: closing a window can no longer empty the ring"
-   },
-   {
-    "id": "CORNER3",
-    "title": "Your corner: the body rub was the best pick every time (56-57%); its breath now lasts six exchanges and the other corner weighs its picks"
-   },
-   {
-    "id": "FX2",
-    "title": "Fight effects: every big moment has its own look (your mark: all effects look similar)"
-   },
-   {
-    "id": "PLANWATCH2",
-    "title": "Your plan idea, round 2: the corner parts work (cards +11, calls +7.5), the plan itself is worth 6 points of 30 - round 3 before any page"
-   },
-   {
-    "id": "FIGHT4PIC5",
-    "title": "Fight pictures: arms, gloves and the clinch body whole in 175 more runs"
-   },
-   {
-    "id": "KICKSPEC1",
-    "title": "Special moves for the kicker (your idea), first probe: the Superman Punch as a faked kick takes boxer v kicker from 62 to 56"
-   },
-   {
-    "id": "KICKCLIPS1",
-    "title": "Kick clips: the 19 we need were already in your Downloads folder; Mixamo has no ground holds"
-   },
-   {
-    "id": "PLANWATCH1",
-    "title": "Your plan idea probed: the plan is worth ~30 points (target met) and fighter skill is the strongest lever (50% -> 80%); but a fixed defence per range is solvable, and calls / reads / moments are dead as built - round 2 running",
-    "who": "Opus console worker"
-   },
-   {
-    "id": "ANIMOCLOSE1",
-    "title": "Slips, rolls and blocks up close from the bought pack (the forward lean taken out); wired in v0.594.6",
-    "who": "Opus console worker"
-   },
-   {
-    "id": "CARDHUD1",
-    "title": "New fight screen v0.594.2 as your mock-up v3: picture cards, the new top bar, the beat-by-beat box for both men, the ringside line, his picks as bars",
-    "who": "Opus console worker"
-   },
-   {
-    "id": "RUNDESIGN2",
-    "title": "The road between bouts revised by its critics: thinking pays +13.7, an even player takes the belt 35-38%; found: a good habit gets 92% of best play because the fight's levers are small, and Iron has no lever",
-    "who": "Opus console worker"
-   },
-   {
-    "id": "FIGHT4CLEAR1",
-    "title": "New fight v0.594.1: the Feint card and the survival clinch (referee warns, then takes a point) are in; speed dots on every punch; a Trade and the punch it raced share one beat; punches not thrown are shown; big moments are effects",
-    "who": "Claude"
-   },
-   {
-    "id": "ANSWERPICS1",
-    "title": "New fight v0.592.1: slips and blocks at long and middle range drawn from the bought boxing pack",
-    "who": "Opus console worker"
-   },
-   {
-    "title": "New fight: the house bot must budget stamina - value a stamina point by what it buys next exchange",
-    "who": "Arena (cloud) - PR 480 collected by S593 (three-way merge with FEINT1/CLINCH2), closed",
+    "title": "Fresh critic B on the revised fight with kicks, wrestling and submissions (8 depth / 8 play needed)",
+    "who": "Opus console worker (terminal tab MMACRIT2-B critic)",
     "when": "2026-12-02"
    },
    {
-    "id": "S593-RHOOK",
-    "who": "Claude",
-    "title": "Rear hook card from our own fighter: a real hook, the glove lands, even heights, no hump (your four marks)",
-    "after": ""
+    "title": "Fresh critic A on the revised fight with kicks, wrestling and submissions (8 depth / 8 play needed)",
+    "who": "Opus console worker (terminal tab MMACRIT2-A critic)",
+    "when": "2026-12-02"
+   },
+   {
+    "title": "One mock-up of the HUD you picked: A as the base with the beat-by-beat row of C",
+    "who": "Opus console worker (terminal tab HUDMOCK2 worker)",
+    "when": "2026-12-02"
+   },
+   {
+    "title": "The fight rules and the house bot in Godot, matched bout for bout to the test page",
+    "who": "Opus console worker (terminal tab GODOTFIGHT1A worker)",
+    "when": "2026-12-02"
+   },
+   {
+    "title": "Your plan idea, round 2: the fighter answers, the plan leads, coach cards that change the fight, the best plan moves with training",
+    "who": "Opus console worker (terminal tab PLANWATCH2 worker)",
+    "when": "2026-12-02"
+   },
+   {
+    "title": "Fight pictures: every other run's one-man layers re-cut from solo renders (no arm cut at the wrist)",
+    "who": "Opus console worker (terminal tab FIGHT4PIC5 worker)",
+    "when": "2026-12-02"
+   },
+   {
+    "title": "The bought pack's slip, roll and blocks at close range (where 44 of 46 rolls happen)",
+    "who": "Opus console worker (terminal tab ANIMOCLOSE1 worker)",
+    "when": "2026-12-02"
+   },
+   {
+    "title": "The fight with kicks, wrestling and submissions revised by its two critics and re-measured",
+    "who": "Arena - collected S596 (PR 481 closed)",
+    "when": "2026-12-02"
+   },
+   {
+    "title": "His idea probed: plan the fight per range, watch it, corner distance calls, big moments as a coach card play, scouting",
+    "who": "Opus console worker (terminal tab PLANWATCH1 worker)",
+    "when": "2026-12-02"
+   },
+   {
+    "title": "Two fresh critics on the Feint and the survival clinch (8 depth / 8 play)",
+    "who": "A: feint 6/7, clinch 5/5; B: feint 6/5, clinch 4/4 - under 8; next round after PLANWATCH1",
+    "when": "2026-12-02"
+   },
+   {
+    "title": "Fight screen as mock-up v3 (his \"Yes, build it\"): picture cards, the new HUD, the beat box, the ringside line",
+    "who": "Opus console worker (terminal tab CARDHUD1 worker) - LANDED 0531870b6 (v0.594.2)",
+    "when": "2026-12-02"
+   },
+   {
+    "title": "The road between bouts revised by its two critics (the hurt fades, the dangerous man never skips a bout, two-day weeks, his camp reacts) and re-measured",
+    "who": "Opus console worker (terminal tab RUNDESIGN2 worker) - LANDED ae455d2a7 (critics held for PLANWATCH1)",
+    "when": "2026-12-02"
    }
   ],
   "scope_note": "S294: lean restart (E:\\FightCamp\\Lean\\docs\\RESTART_PLAN.md). Old roadmap items are parked until the weekly builds reach them.",
@@ -6775,64 +6687,6 @@
   "map": {
    "done_earlier": [
     {
-     "text": "New fight screen (mock-up v3)",
-     "who": "agent"
-    },
-    {
-     "text": "Feint + survival clinch ON",
-     "who": "claude"
-    },
-    {
-     "text": "Answers up close (pack)",
-     "who": "agent"
-    },
-    {
-     "text": "Corner body pick: breath back",
-     "who": "claude"
-    },
-    {
-     "text": "Plan idea probed: worth 30 pts",
-     "who": "agent"
-    },
-    {
-     "text": "Card pictures: punches land",
-     "who": "claude"
-    },
-    {
-     "text": "Arena bot work collected (OFF)",
-     "who": "agent"
-    },
-    {
-     "text": "S593",
-     "who": "claude"
-    },
-    {
-     "text": "Rear hook card from our rig",
-     "who": "claude"
-    },
-    {
-     "text": "Feint + clinch measured",
-     "who": "claude"
-    },
-    {
-     "text": "fight4: exchange beat by beat",
-     "who": "claude"
-    },
-    {
-     "text": "trade gloves follow the take",
-     "who": "claude"
-    },
-    {
-     "text": "fight4: cards of the exchange",
-     "who": "claude"
-    },
-    {
-     "text": "bought pack: answer pictures",
-     "who": "claude"
-    }
-   ],
-   "done_session": [
-    {
      "text": "Effects: each its own look",
      "who": "claude"
     },
@@ -6859,14 +6713,67 @@
     {
      "text": "HUD picked: broadcast + beats",
      "who": "claude"
-    }
-   ],
-   "now": [
+    },
     {
-     "text": "MMA rules revised (Arena)",
+     "text": "New fight screen (mock-up v3)",
+     "who": "agent"
+    },
+    {
+     "text": "Feint + survival clinch ON",
+     "who": "claude"
+    },
+    {
+     "text": "Answers up close (pack)",
+     "who": "agent"
+    },
+    {
+     "text": "Corner body pick: breath back",
+     "who": "claude"
+    },
+    {
+     "text": "Plan idea probed: worth 30 pts",
+     "who": "agent"
+    },
+    {
+     "text": "Card pictures: punches land",
+     "who": "claude"
+    },
+    {
+     "text": "Arena bot work collected (OFF)",
      "who": "agent"
     }
    ],
+   "done_session": [
+    {
+     "text": "MMA rules revised: collected",
+     "who": "agent"
+    },
+    {
+     "text": "Kick clips on our boxer: 11 kept",
+     "who": "claude"
+    },
+    {
+     "text": "Rules + bot in Godot: 0 diffs",
+     "who": "agent"
+    },
+    {
+     "text": "HUD mock-up: A + beat row",
+     "who": "agent"
+    },
+    {
+     "text": "Mid start is the default",
+     "who": "claude"
+    },
+    {
+     "text": "MMA critics r2: 6-7, bot bug",
+     "who": "agent"
+    },
+    {
+     "text": "Wrestling pairs meet on our rig",
+     "who": "claude"
+    }
+   ],
+   "now": [],
    "next": [
     {
      "text": "Drawn hand + Fatigue cards",
@@ -6893,16 +6800,8 @@
      "who": "operator"
     },
     {
-     "text": "Two fresh critics at 8+",
-     "who": "claude"
-    },
-    {
      "text": "Step back counter on the new bot",
      "who": "claude"
-    },
-    {
-     "text": "Your play: fight v0.594.6",
-     "who": "operator"
     },
     {
      "text": "Feint + hold round 3",
@@ -6913,19 +6812,19 @@
      "who": "claude"
     },
     {
-     "text": "Plan round 3 (launch off RED)",
+     "text": "The .exe with the new fight",
      "who": "claude"
     },
     {
-     "text": "Kick clips on our fighter",
+     "text": "MMA critics round 3 at 8+",
      "who": "claude"
     },
     {
-     "text": "Build the fight in Godot",
-     "who": "claude"
+     "text": "Your play: fight v0.596.1",
+     "who": "operator"
     }
    ],
-   "session": "S595",
+   "session": "S596",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [

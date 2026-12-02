@@ -35,99 +35,32 @@
    "brief": "ops/research/TASK_GENRE1.md",
    "note": "Grok bots out of quota until 2026-12-03 (owner). S588 04:31: Dola answered (ops/research/GENRE1_DOLA.md, no source links - checked note on top); John SQ354 still queued "
   },
-  "MMACRIT1": {
-   "id": "MMACRIT1",
-   "status": "landed",
-   "seat": "claude",
-   "agent": "critic A DONE (balance 4, whole 6/5); critic B: Opus console worker, terminal tab \"MMACRIT1-B critic\" (S593 07:5x)",
-   "started": "2026-12-02T05:20",
-   "eta": "1-2 h",
-   "title": "Two fresh critics score the fight with kicks, wrestling and submissions (8 on depth and 8 on play needed)",
-   "brief": "ops/research/TASK_MMACRIT1.md",
-   "note": "A = code-checked, writes ops/research/MMACRIT1_A.md; B = design and play, MMACRIT1_B.md. Each draws its 10/10 in ops/research/mmacrit1/."
-  },
-  "ANSWERPICS1": {
-   "id": "ANSWERPICS1",
-   "status": "landed",
-   "seat": "claude",
-   "agent": "Opus console worker (terminal tab ANSWERPICS1 worker)",
-   "started": "2026-12-02T05:26",
-   "eta": "1-2 h",
-   "title": "Fight page: slips and blocks at long and middle range drawn from the bought boxing pack",
-   "brief": "ops/research/TASK_ANSWERPICS1.md",
-   "note": "Owns fight4.html, fight4_layers.js, version.js, tools/fight4_page_answers.py. The roll and Close stay on today's pictures. Result docs/ANSWERPICS1_RESULT.md."
-  },
-  "RUNDESIGN2": {
-   "id": "RUNDESIGN2",
-   "status": "landed",
-   "seat": "claude",
-   "agent": "Opus console worker (terminal tab RUNDESIGN2 worker) - LANDED ae455d2a7 (critics held for PLANWATCH1)",
-   "started": "2026-12-02T08:00",
-   "eta": "2-3 h",
-   "title": "The road between bouts revised by its two critics (the hurt fades, the dangerous man never skips a bout, two-day weeks, his camp reacts) and re-measured"
-  },
-  "CARDHUD1": {
-   "id": "CARDHUD1",
-   "status": "landed",
-   "seat": "claude",
-   "agent": "Opus console worker (terminal tab CARDHUD1 worker) - LANDED 0531870b6 (v0.594.2)",
-   "started": "2026-12-02T10:33",
-   "eta": "2-3 h",
-   "title": "Fight screen as mock-up v3 (his \"Yes, build it\"): picture cards, the new HUD, the beat box, the ringside line"
-  },
-  "FEINTCRIT1": {
-   "id": "FEINTCRIT1",
-   "status": "landed",
-   "seat": "claude",
-   "agent": "A: feint 6/7, clinch 5/5; B: feint 6/5, clinch 4/4 - under 8; next round after PLANWATCH1",
-   "started": "2026-12-02T10:45",
-   "eta": "1-2 h",
-   "title": "Two fresh critics on the Feint and the survival clinch (8 depth / 8 play)"
-  },
-  "PLANWATCH1": {
-   "id": "PLANWATCH1",
-   "status": "landed",
-   "seat": "claude",
-   "agent": "Opus console worker (terminal tab PLANWATCH1 worker)",
-   "started": "2026-12-02T11:25",
-   "eta": "2-3 h",
-   "title": "His idea probed: plan the fight per range, watch it, corner distance calls, big moments as a coach card play, scouting"
-  },
-  "FIGHT4MMA1": {
-   "id": "FIGHT4MMA1",
+  "FIGHT4MMA2": {
+   "title": "Kicks, wrestling and submissions - revision 2 from the second critics (hold window, teep wall, style plans)",
+   "seat": "claude console (Opus 5.5)",
    "status": "running",
-   "seat": "arena",
-   "agent": "Arena (chat 01a235f9, FightCamp-Lean-lite) - stalled twice in S595, reconnected, editing at 14:20, nothing pushed",
-   "started": "2026-12-02T11:50",
-   "eta": "1-2 h",
-   "title": "The fight with kicks, wrestling and submissions revised by its two critics and re-measured"
+   "started": "2026-12-02T18:06",
+   "eta": "2026-12-02T20:30",
+   "tab": "c5",
+   "brief": "ops/research/TASK_FIGHT4MMA2.md"
   },
-  "ANIMOCLOSE1": {
-   "id": "ANIMOCLOSE1",
-   "status": "landed",
-   "seat": "claude",
-   "agent": "Opus console worker (terminal tab ANIMOCLOSE1 worker)",
-   "started": "2026-12-02T12:15",
-   "eta": "2-3 h",
-   "title": "The bought pack's slip, roll and blocks at close range (where 44 of 46 rolls happen)"
+  "GODOTFIGHT1B": {
+   "title": "The new fight as a playable Godot screen on the HUD he picked",
+   "seat": "claude console (Opus 5.5)",
+   "status": "running",
+   "started": "2026-12-02T18:16",
+   "eta": "2026-12-02T21:00",
+   "tab": "c6",
+   "brief": "ops/research/TASK_GODOTFIGHT1B.md"
   },
-  "FIGHT4PIC5": {
-   "id": "FIGHT4PIC5",
-   "status": "landed",
-   "seat": "claude",
-   "agent": "Opus console worker (terminal tab FIGHT4PIC5 worker)",
-   "started": "2026-12-02T12:40",
-   "eta": "1-2 h",
-   "title": "Fight pictures: every other run's one-man layers re-cut from solo renders (no arm cut at the wrist)"
-  },
-  "PLANWATCH2": {
-   "id": "PLANWATCH2",
-   "status": "landed",
-   "seat": "claude",
-   "agent": "Opus console worker (terminal tab PLANWATCH2 worker)",
-   "started": "2026-12-02T13:05",
-   "eta": "2-3 h",
-   "title": "Your plan idea, round 2: the fighter answers, the plan leads, coach cards that change the fight, the best plan moves with training"
+  "PLANWATCH3": {
+   "title": "Plan the fight: does the plan weigh more for a fighter who does not yet think for himself",
+   "seat": "claude console (Opus 5.5)",
+   "status": "running",
+   "started": "2026-12-02T18:16",
+   "eta": "2026-12-02T21:00",
+   "tab": "c7",
+   "brief": "ops/research/TASK_PLANWATCH3.md"
   }
  },
  "codex_budget": {

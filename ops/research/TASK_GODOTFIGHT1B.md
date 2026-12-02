@@ -65,6 +65,14 @@ code first). No new addon.
    word, text under 14 px, a grey button with no reason. Then copy the final four to ops/previews/s596_fight4/.
 8. Add the two new tests to the TESTS list in tools/run_tests.sh (fight4_rules_match_test fight4_screen_test, at the end).
 
+## Export traps (the main session exports right after you)
+- The .exe packs only IMPORTED resources (export_presets.cfg `export_filter="all_resources"`). Load every picture with
+  `load("res://assets/fight4/...")` / preload, never `Image.load_from_file` or FileAccess on a picture - a raw read works in
+  the editor and is empty in the .exe. A non-resource file you read (a .json table) must be added to `include_filter` in
+  export_presets.cfg (append `, assets/fight4/*.json`; that one edit is yours).
+- The bell distance: the main session makes Mid the default (startD 2, START1 measured it) in BOTH the JS and F4Data right
+  after GODOTFIGHT1A lands, before you start. Read it from the rules (F4Core.startX), never a number of your own.
+
 ## Running Godot (nothing may open on his monitors)
 Headless: `"$LOCALAPPDATA/Programs/Godot/Godot_v4.7.2-stable_win64.exe" --headless --audio-driver Dummy --path E:/FightCamp/Lean
 --script res://tests/<name>.gd`. Windowed ONLY through tools/hidden_desktop.py. Never the `_console.exe`, never an image viewer.
@@ -75,7 +83,7 @@ The first headless run after adding assets imports them (can take minutes): run 
 - No export (the main session exports and writes WHAT_TO_TRY.txt).
 
 ## Contract
-- OWNS: scenes/fight4/Fight4.tscn, scripts/ui/fight4/ (new files), assets/fight4/ (new), scripts/ui/TitleScreen.gd (one menu
+- OWNS: scenes/fight4/Fight4.tscn, scripts/ui/fight4/ (new files), assets/fight4/ (new), export_presets.cfg (one include line, only if needed), scripts/ui/TitleScreen.gd (one menu
   line), tests/fight4_screen_test.gd, tools/fight4_still.gd, tools/run_tests.sh (two names added), ops/previews/s596_fight4/,
   docs/GODOTFIGHT1B_RESULT.md
 - RED_TEST: tests/fight4_screen_test.gd (red until the scene exists)

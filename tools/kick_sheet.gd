@@ -99,6 +99,17 @@ func _initialize() -> void:
 			if _arg("vflip", "0") == "1":
 				node_b.rotate_y(PI)
 			vic = _clip(b, path.replace("_attacker", "_victim"), "ks_vic")
+			if vic != null and _arg("align", "0") == "1":
+				# align=1: at the contact moment (contact= share of the take, default 0.4) move the victim flat so his hips
+				# sit between the attacker's hands - the pair takes do not share an origin on our rig
+				var tc := anim.length * float(_arg("contact", "0.4"))
+				_seek(a, "ks_" + nm, tc)
+				_seek(b, "ks_vic", minf(tc, vic.length))
+				var sa: Skeleton3D = a["skel"]
+				var hands := (_w(sa, "LeftHand") + _w(sa, "RightHand")) * 0.5
+				var vh0 := _w(b["skel"], "Hips")
+				node_b.global_position += Vector3(hands.x - vh0.x, 0.0, hands.z - vh0.z)
+				print("KSHEET %s aligned: victim moved %.2f m at %.2f s" % [nm, Vector2(hands.x - vh0.x, hands.z - vh0.z).length(), tc])
 		else:
 			node_b.global_transform = b_home
 			(b["ap"] as AnimationPlayer).stop()

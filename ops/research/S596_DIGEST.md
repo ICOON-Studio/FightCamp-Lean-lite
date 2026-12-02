@@ -23,3 +23,23 @@ the JS (GODOTFIGHT1A, worker) and the HUD mock-up he picked (HUDMOCK2, worker) i
   L2 49.2 / 49.7 / 53.6 / 47.5; pairings 42.5-57.5; early endings 30.7%. MMACRIT2 critics A and B launched on it.
 - KICKSPEC2 RE-SCOPED: Arena's revision lifted the kicker to 49-50% in the whole fight (S595's KICKSPEC1 table had him at 42
   on the old rules). The Superman Punch is now a depth card, weighed after MMACRIT2, on Arena's rules, as an OFF switch.
+- START1 MEASURED (ops/research/start1_s596/, 4 seeds 30-33 x both bots + the habits): Mid start (startD 2) holds every bar.
+  L1 Long 48.5 / 45.2 / 56.5 -> Mid 49.2 / 46.5 / 54.5 (early 33.2 -> 33.8%, pairings 45.2-53.0); L2 Long 50.0 / 49.2 /
+  50.8 -> Mid 45.8 / 50.8 / 53.8 (early 37.2 -> 36.8%; silk v iron 47.8, silk v ghost 43.2, iron v ghost 49.0). The habits
+  are BETTER at Mid: the read line's silk v iron 63 -> 50 and ghost v iron 61 -> 51; clinch lines 35% / 24% (were 41 / 19).
+  DECIDED: Mid is the default (his S595 wish, "fighters should start at middle position not long") - set in the JS and the
+  Godot port together once GODOTFIGHT1A lands (its fixtures were dumped at Long), before PLANWATCH3 launches.
+- MMACRIT2 (two fresh critics on Arena's revision): A (code-checked) balance risk 5, kicks 5/5, clinch 6/6, ground 6/6.5,
+  whole 6/6; B balance risk 5, kicks 7/7, clinch 6/5, ground 7/5, whole 6.5/6 - under the 8 bar. A found the MMA bot's plan
+  sampler swapped nothing (it only ever tried the first n plans): FIXED (2dc55cd11, FIGHT4M_CHECK ok=121); the 4-seed tables
+  re-run on the fixed bot (ops/research/s596_fight4m/). FIGHT4MMA2 briefed from both lists (TASK_FIGHT4MMA2.md): the hold
+  window after a failed scramble, the teep wall, each style's bot plays its plan, knee the shot, the clinch at +1 tie + Body
+  Lock. Their 10/10 pictures: ops/research/mmacrit2/A_10.png, B_10.png.
+- KICKCLIPS2 PAIRS SOLVED (9068bd949): `tools/kick_sheet.gd vflip=1 align=1` - the victim turned half round and moved flat
+  so his hips sit between the attacker's hands at 40% of the take. All three owned wrestling pairs now meet on our rig
+  (takedown to standing, takedown to ground-and-pound, shoulder throw); committed with assets/anim/grapple/CREDITS.md;
+  sheets on the review board. The throw travels 4.5 m: stage it from mid-ring.
+- MMA ON THE FIXED BOT (ops/research/s596_fight4m/, 4 seeds 41-44, n=30): the sampler fix made Arena's balance a weak-bot
+  balance. L1 hands 54.5 / blade 43.7 / anvil 55.2 / vine 46.6, L2 58.3 / 44.4 / 55.2 / 42.0; pairings 31.7-70.8 (bar 40-60);
+  early endings 40.5-40.8% (bar 25-40); holds 0.40 a bout, got up 0.03. The kicker and the submission man fall when the bot
+  plays better - FIGHT4MMA2 (running, tab c5) starts from these tables.

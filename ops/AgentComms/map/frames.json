@@ -295,6 +295,14 @@
       "ops/previews/s591_rundesign1/fight_week.png",
       "ops/research/roadcrit1/B_10.png"
      ]
+    },
+    {
+     "id": "s596_hud",
+     "title": "Fight HUD: A + C's beat row (Godot builds this)",
+     "kind": "gallery",
+     "globs": [
+      "ops/previews/s596_hud/hud_ac_1080.png"
+     ]
     }
    ]
   },
@@ -789,6 +797,20 @@
       "ops/previews/s595_hud/a_broadcast.png",
       "ops/previews/s595_hud/b_arcade.png",
       "ops/previews/s595_hud/c_corner.png"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fight: MMA",
+   "frames": [
+    {
+     "id": "s596_mmacrit2",
+     "title": "MMA critics round 2 - their 10/10",
+     "kind": "gallery",
+     "globs": [
+      "ops/research/mmacrit2/A_10.png",
+      "ops/research/mmacrit2/B_10.png"
      ]
     }
    ]
