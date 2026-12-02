@@ -34,6 +34,15 @@ Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say
      second set) - fold into WOMENART1 (it renders the women's set anyway).
    - WHAT IT COST shows a man's body figure for Lucy (older than S596).
    THEN export (held .exe: 20:02) and WOMENART1 (TASK_WOMENART1.md): Lucy v Maria are drawn as the house men.
+3g. Q-S294-367 'Needs changes': "remove the bars and put the holo gfighter and link the numbers to head and body" ->
+   HOLOHUD1 (TASK_HOLOHUD1.md, written): the .exe fight's HEAD / BODY bars become the holo fighter (holo_f / holo_m) with
+   the numbers linked to head and body; also the result page's male holo for Lucy. Launch after WOMENART1 lands.
+   HE PLAYED THE 20:02 .exe (3 Dec): "your tooltips are crap they hinder things and visually shit" (Godot's default grey
+   tooltip over the other cards) -> TIPS1 (TASK_TIPS1.md): our own hover panel, above the hand, numbers first.
+   Order in scripts/ui/fight4: WOMENART1 -> TIPS1 -> HOLOHUD1 -> CARDFRAME1 (CARDART4 runs beside, pictures only).
+3h. HIS ASK (3 Dec, playing the .exe): "i think you should be able to select fake any punch what do you think ?" Claude:
+   yes, any punch but the last, once a round, IF the probe passes -> FEINTANY1 (TASK_FEINTANY1.md): probe on both bots first
+   (rules only - can run beside WOMENART1), the .exe slot pick after TIPS1. NEXT FREE SEAT, before CARDART4.
 3e. HIS RULE (S596): "first you make them then you play them and then you rate the fun" - the MMA rules are not playable,
    so MMACRIT4 (after FIGHT4MMA4) scores BALANCE + DEPTH only (copy TASK_MMACRIT3.md, drop PLAY); never quote a fun number
    for an unbuilt mechanic (CLAUDE.md, CRITIC_PACK.md updated).
@@ -45,6 +54,7 @@ Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say
    colour = family. CARDART3 DONE by the main session (ops/research/CARDART3_RESULT.md): Jab / Guard / Feint painted from our
    rig, three card looks on the board - Q-S294-371 (A window / B full art / C framed; my pick B). On his pick: paint the other
    17 cards the same way, then a worker builds the frame in scripts/ui/fight4.
+   HE PICKED B (Q-S294-371 'B: full art') -> CARDFRAME1 (TASK_CARDFRAME1.md) after CARDART4 + HOLOHUD1.
    CARDART4 (TASK_CARDART4.md, written): the other 17 paintings - the frame pick does not change them; launch on the next
    free seat.
 4. COLLECT PLANWATCH3 (tab "PLANWATCH3", `docs/PLANWATCH3_RESULT.md`): if its bars pass, two FRESH critics (`TASK_PLANCRIT2.md`).
