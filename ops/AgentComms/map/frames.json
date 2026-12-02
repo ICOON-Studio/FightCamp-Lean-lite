@@ -777,6 +777,21 @@
      ]
     }
    ]
+  },
+  {
+   "title": "Fight screen",
+   "frames": [
+    {
+     "id": "s595_hud",
+     "title": "HUD ideas: three directions (S595)",
+     "kind": "gallery",
+     "globs": [
+      "ops/previews/s595_hud/a_broadcast.png",
+      "ops/previews/s595_hud/b_arcade.png",
+      "ops/previews/s595_hud/c_corner.png"
+     ]
+    }
+   ]
   }
  ]
 }
