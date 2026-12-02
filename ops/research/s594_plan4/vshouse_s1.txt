@@ -1,0 +1,8 @@
+VSHOUSE seed=1 n=30 a pairing an arm (both corners), defBot=0
+silk v iron (his corner: the house bot): climbed plan 26.7 | sensible 20.0 | random 20.0 | the house bot itself 53.3
+silk v ghost (his corner: the house bot): climbed plan 30.0 | sensible 6.7 | random 6.7 | the house bot itself 50.0
+iron v silk (his corner: the house bot): climbed plan 6.7 | sensible 6.7 | random 6.7 | the house bot itself 46.7
+iron v ghost (his corner: the house bot): climbed plan 20.0 | sensible 13.3 | random 3.3 | the house bot itself 46.7
+ghost v silk (his corner: the house bot): climbed plan 10.0 | sensible 6.7 | random 10.0 | the house bot itself 60.0
+ghost v iron (his corner: the house bot): climbed plan 26.7 | sensible 26.7 | random 23.3 | the house bot itself 60.0
+ALL: climbed 20.0 | sensible 13.3 | random 11.7 | house bot 52.8 || premium v the house bot: climbed-random 8.3

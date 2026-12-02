@@ -1,0 +1,8 @@
+CALLS2 seed=1 n=60 R=8 (calls 2 a round, 3 exchanges each); the other corner: the auto policy
+silk v iron (10 bouts): no calls 80.0 | auto calls 90.0 (1.9 a bout) | calls used well 70.0 (4.8 a bout) || worth used well -10.0
+silk v ghost (10 bouts): no calls 100.0 | auto calls 100.0 (3.2 a bout) | calls used well 90.0 (4.1 a bout) || worth used well -10.0
+iron v silk (10 bouts): no calls 60.0 | auto calls 60.0 (2.8 a bout) | calls used well 50.0 (4.3 a bout) || worth used well -10.0
+iron v ghost (10 bouts): no calls 80.0 | auto calls 50.0 (3.6 a bout) | calls used well 50.0 (4.9 a bout) || worth used well -30.0
+ghost v silk (10 bouts): no calls 60.0 | auto calls 60.0 (2.9 a bout) | calls used well 100.0 (3.9 a bout) || worth used well 40.0
+ghost v iron (10 bouts): no calls 90.0 | auto calls 70.0 (2.6 a bout) | calls used well 70.0 (4.2 a bout) || worth used well -20.0
+ALL: no calls 78.3 | auto 71.7 | used well 71.7 || a call used well is worth -6.7 points over a bout

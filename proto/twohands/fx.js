@@ -1,6 +1,7 @@
 // FX1 (S593) - the fight's big moments shown, not written. Owner S593 on the HE IS OPEN row ("He is hurt. One more punch,
 // or bank it." + "A press costs 1 more stamina than the punch, comes undefended and has crit +10. You have 23 stamina."):
 // "these needs to be shown with visual special effects deckbuilding games have a tone of effects the do not use the text like that".
+// S594: the slam sits on the ring (y 168-384 on v0.594.2), not over the names and bars (CARDHUD1: it covered the HUD).
 // One file, no page edits: FX.moment(stage, kind, opts) slams a title over the ring (flash, shake, burst, sparks); FX.icon(name)
 // and FX.badges([...]) put the rule on a card as icons + numbers (the words go to the tooltip). FX.freeze(t) stops every
 // animation at t seconds - for stills. The page wires it in CARDHUD1 (after ANSWERPICS1 hands fight4.html back).
@@ -9,14 +10,14 @@
 .fx-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:50}
 .fx-flash{position:absolute;inset:0;animation:fxFlash .55s ease-out forwards}
 .fx-vig{position:absolute;inset:0;animation:fxVig 1.6s ease-out forwards}
-.fx-burst{position:absolute;left:50%;top:70px;width:1400px;height:1400px;margin:-700px 0 0 -700px;animation:fxBurst 1.1s cubic-bezier(.15,.8,.3,1) forwards}
-.fx-ring{position:absolute;left:50%;top:70px;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:10px solid;animation:fxRing .8s ease-out forwards}
-.fx-title{position:absolute;left:0;right:0;top:8px;text-align:center;animation:fxSlam .5s cubic-bezier(.2,1.6,.4,1) forwards}
+.fx-burst{position:absolute;left:50%;top:276px;width:1400px;height:1400px;margin:-700px 0 0 -700px;animation:fxBurst 1.1s cubic-bezier(.15,.8,.3,1) forwards}
+.fx-ring{position:absolute;left:50%;top:276px;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:10px solid;animation:fxRing .8s ease-out forwards}
+.fx-title{position:absolute;left:0;right:0;top:206px;text-align:center;animation:fxSlam .5s cubic-bezier(.2,1.6,.4,1) forwards}
 .fx-title:before{content:"";position:absolute;left:18%;right:18%;top:6px;height:96px;background:linear-gradient(90deg,#0000,#0a0d17e6 18%,#0a0d17e6 82%,#0000);border-top:3px solid var(--fxc);border-bottom:3px solid var(--fxc);transform:skewX(-12deg);z-index:-1}
 .fx-title b{display:inline-block;font:900 84px/1.25 "Bahnschrift","Segoe UI",sans-serif;letter-spacing:4px;color:#fff;
   -webkit-text-stroke:5px #0a0d17;paint-order:stroke fill;text-shadow:0 0 30px var(--fxc),0 0 70px var(--fxc),6px 8px 0 #0a0d17;transform:skewX(-8deg)}
 .fx-title i{display:block;margin-top:14px;font:800 22px "Bahnschrift","Segoe UI",sans-serif;font-style:normal;letter-spacing:6px;color:var(--fxc);text-shadow:0 2px 6px #000;animation:fxSub .9s ease-out forwards}
-.fx-spark{position:absolute;left:50%;top:70px;width:12px;height:12px;border-radius:3px;background:var(--fxc);box-shadow:0 0 12px var(--fxc);animation:fxSpark 1s ease-out forwards}
+.fx-spark{position:absolute;left:50%;top:276px;width:12px;height:12px;border-radius:3px;background:var(--fxc);box-shadow:0 0 12px var(--fxc);animation:fxSpark 1s ease-out forwards}
 .fx-shake{animation:fxShake .42s cubic-bezier(.36,.07,.19,.97) both}
 .fx-hurt{animation:fxHurt .9s ease-in-out 3}
 .fx-crack{position:absolute;inset:0;animation:fxCrack 1.2s ease-out forwards}

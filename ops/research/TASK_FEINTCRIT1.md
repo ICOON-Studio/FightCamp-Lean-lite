@@ -17,10 +17,14 @@ Two rules that went ON in v0.594.1 of `proto/twohands/fight4.html` (rules `proto
   holding ends his combination, only the man who held gets 3 stamina and 4 head back, the leader KEEPS the lead (the
   owner's ruling: "the guy who clinch should not have the lead"), the referee warns at his 2nd hold of a round and takes
   a POINT at the 3rd.
+SINCE v0.594.4 (critic B judges this version): a feint met by a BLOCK opens the blocker's counter window with light
+punches (`feintPunish`); a hold at Close that swallows the feint gives it back (`feintRefund`); after the referee's warning
+his next hold holds at 60% (`holdAfterWarn`); answers to a feint are remembered under 'feint' (`feintSee`). Silk's
+speed is 7 (was 8).
 Why they exist: a man who always reads the first punch won 53% (the feint is the answer to that); the old clinch's only
 reward was the lead, so with the owner's ruling it died (0.2 a bout).
 
-You are a FRESH critic. Do NOT open: any `*CRIT*` page, `docs/FEINT1_RESULT.md` (the author's numbers and verdict),
+You are a FRESH critic. Do NOT open: any `*CRIT*` page, `ops/research/FEINT2_S594.md`, `docs/FEINT1_RESULT.md` (the author's numbers and verdict),
 NEXT_SESSION_PROMPT.md, the S593 / S594 digests. Judge as a senior designer who has shipped turn-based duel and card games
 and who knows boxing. The owner's bar: a mechanic stays only with 8+ on DEPTH and 8+ on PLAY (fun). Balance first.
 

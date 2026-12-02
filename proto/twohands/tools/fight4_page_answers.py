@@ -10,8 +10,8 @@ import sys, os, json, random, time
 from playwright.sync_api import sync_playwright
 OUT = sys.argv[1]; MAXB = int(sys.argv[2]) if len(sys.argv) > 2 else 24; os.makedirs(OUT, exist_ok=True)
 BOUTS = [(s, a, b) for s in (5, 7, 11, 13, 17, 19, 23, 29) for (a, b) in (('silk', 'ghost'), ('silk', 'iron'), ('ghost', 'silk'))][:MAXB]
-WANT = [f'{a}_{d}' for a in ('slip', 'blockhigh', 'blocklow') for d in (3, 2)]
-RN = {3: 'long', 2: 'mid'}
+WANT = [f'{a}_{d}' for a in ('slip', 'blockhigh', 'blocklow') for d in (3, 2, 1)] + ['roll_1']   # S594: Close wired (ANIMOCLOSE1); the roll mostly at Close (44 of 46), rare at Mid
+RN = {3: 'long', 2: 'mid', 1: 'close'}
 RING = {'x': 732, 'y': 168, 'width': 456, 'height': 216}   # CARDHUD1: the ring is drawn at 0.74 under the HUD
 got, shown, errs = {}, [], []
 AT = "(() => { const a = window.f4Contact; return a ? { key: a.ans + '_' + a.d, pair: a.pair, stamp: a.stamp } : null; })()"

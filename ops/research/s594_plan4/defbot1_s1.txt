@@ -1,0 +1,11 @@
+DEFBOT seed=1 defBot=1 (8 bouts v each of the other 35 plans)
+  56.1%  silk [gen1 silk]
+  58.6%  ghost [gen1 ghost]
+  62.9%  silk [silk_all]
+  59.6%  ghost [ghost_all]
+  53.8%  iron [gen2 iron]
+  51.1%  iron [iron_all_x]
+  26.4%  silk [sensible Jab and move]
+  36.4%  iron [sensible Walk him down]
+  47.3%  ghost [sensible Make him lead]
+(52 s)

@@ -1,0 +1,9 @@
+LOOPS seed=2 n=120 a pairing (the climbed plan v the 3 sensible plans of his style)
+climbed plan, skill 0.85, reads on: wins 72.5% | longest run of won exchanges 5.8 a bout (max 14) | exchanges won 33.5% | reads reached the cap in 99.2% of bouts
+climbed plan, reads OFF: wins 72.5% | longest run of won exchanges 5.7 a bout (max 14) | exchanges won 33.2% | reads reached the cap in 0.0% of bouts
+climbed plan, reads cap 3: wins 72.5% | longest run of won exchanges 5.7 a bout (max 14) | exchanges won 33.4% | reads reached the cap in 88.3% of bouts
+climbed plan, skill 0.5: wins 53.3% | longest run of won exchanges 5.1 a bout (max 15) | exchanges won 32.1% | reads reached the cap in 99.2% of bouts
+climbed plan, skill 0.7: wins 60.8% | longest run of won exchanges 5.6 a bout (max 15) | exchanges won 33.5% | reads reached the cap in 100.0% of bouts
+climbed plan, skill 1: wins 75.0% | longest run of won exchanges 5.7 a bout (max 20) | exchanges won 32.2% | reads reached the cap in 100.0% of bouts
+random plans, reads on: wins 50.8% | longest run of won exchanges 4.3 a bout (max 16) | exchanges won 26.6% | reads reached the cap in 98.3% of bouts
+reads are worth 0.0 points to the climbed plan

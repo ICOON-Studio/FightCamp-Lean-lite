@@ -1,0 +1,48 @@
+META seed=1: start 30 plans; 2 generations of climbs v the population
+  gen 1 silk: trained 81.7% v 30 :: long: bjab-jab-stiff +back [feint] / then in bjab-cross +back [feint] | def high; mid: bjab-cross-jab / then back bjab-cross-stiff | def read; close: bjab-jab-cross +back | def block; when heHurt -> body
+  gen 1 iron: trained 53.2% v 31 :: long: in bjab-jab-over / then in jab-bjab | def trade; mid: over-jab-cross [feint] / then jab-bjab-over [feint] | def back; close: bhook-upper [guard] / then hook-upper +back [feint] | def high; when -
+  gen 1 ghost: trained 85.9% v 32 :: long: in bjab [guard] / then in+in bjab-rhook [feint] | def read; mid: in rhook-bjab-cross / then in hook-bjab | def read; close: bhook-hook-jab / then hook-rhook +back [feint] | def read; when -
+  gen 2 silk: trained 80.3% v 33 :: long: cross-jab [feint] / then bjab-cross +back | def read; mid: back bjab-jab [feint] / then cross-check-stiff +back | def block; close: bjab-hook [feint] / then hook-stiff-check | def read; when heHurt -> body
+  gen 2 iron: trained 73.5% v 34 :: long: in+in bjab-hook | def read; mid: in jab-bhook | def block; close: cross-bhook-over / then bhook-jab | def read; when -
+  gen 2 ghost: trained 77.1% v 35 :: long: in+in rhook-cross [feint] / then in+in bjab-bhook [feint] | def back; mid: in jab-bhook +back / then in hook-cross +back | def read; close: jab-bhook [feint] | def read; when heHurt -> body
+every plan v the other 35 (8 bouts each, fresh seeds):
+  75.4%  silk [gen1 silk]  (v silk 63.6, iron 90.6, ghost 70.8)
+  74.3%  ghost [gen1 ghost]  (v silk 78.1, iron 74.0, ghost 70.5)
+  67.9%  silk [silk_all]  (v silk 62.5, iron 84.4, ghost 56.3)
+  66.1%  silk [gen2 silk]  (v silk 52.3, iron 82.3, ghost 62.5)
+  65.0%  silk [silk_br_ghost_all_x]  (v silk 55.7, iron 77.1, ghost 61.5)
+  62.1%  ghost [ghost_all]  (v silk 56.3, iron 76.0, ghost 53.4)
+  62.1%  silk [silk_all_x]  (v silk 51.1, iron 77.1, ghost 57.3)
+  60.7%  ghost [ghost_all_x]  (v silk 57.8, iron 71.4, ghost 52.3)
+  60.7%  ghost [ghost_ghost]  (v silk 60.4, iron 61.5, ghost 60.2)
+  60.0%  silk [sensible Body and out]  (v silk 53.4, iron 75.0, ghost 51.0)
+  60.0%  silk [silk_silk]  (v silk 52.3, iron 76.0, ghost 51.0)
+  60.0%  ghost [gen2 ghost]  (v silk 50.0, iron 67.7, ghost 62.5)
+  59.6%  silk [silk_ghost]  (v silk 44.3, iron 71.9, ghost 61.5)
+  59.3%  ghost [ghost_br_ghost_all_x]  (v silk 57.3, iron 62.5, ghost 58.0)
+  59.3%  ghost [ghost_iron]  (v silk 57.3, iron 67.7, ghost 52.3)
+  55.0%  ghost [ghost_silk]  (v silk 49.0, iron 63.5, ghost 52.3)
+  52.9%  iron [gen2 iron]  (v silk 44.8, iron 64.8, ghost 50.0)
+  52.1%  iron [iron_all_x]  (v silk 43.8, iron 58.0, ghost 55.2)
+  51.1%  silk [sensible Sharp shooter]  (v silk 51.1, iron 59.4, ghost 42.7)
+  50.0%  ghost [ghost_br_silk_all_x]  (v silk 49.0, iron 65.6, ghost 34.1)
+  47.9%  ghost [sensible Make him lead]  (v silk 41.7, iron 57.3, ghost 44.3)
+  47.7%  iron [iron_br_ghost_all_x]  (v silk 40.6, iron 60.2, ghost 43.2)
+  43.2%  silk [silk_iron]  (v silk 31.8, iron 62.5, ghost 34.4)
+  40.2%  iron [iron_all]  (v silk 34.4, iron 48.3, ghost 38.5)
+  39.1%  iron [iron_br_silk_all_x]  (v silk 30.2, iron 41.5, ghost 45.8)
+  38.2%  iron [sensible Body digger]  (v silk 34.4, iron 52.3, ghost 29.2)
+  38.2%  iron [iron_ghost]  (v silk 27.1, iron 46.6, ghost 41.7)
+  37.5%  iron [gen1 iron]  (v silk 29.2, iron 53.4, ghost 31.3)
+  36.8%  silk [silk_br_silk_all_x]  (v silk 33.0, iron 49.0, ghost 28.1)
+  35.7%  iron [iron_silk]  (v silk 33.3, iron 37.5, ghost 36.5)
+  35.2%  ghost [sensible Body counter]  (v silk 46.4, iron 39.6, ghost 18.2)
+  33.2%  ghost [sensible Counter and step]  (v silk 22.9, iron 52.1, ghost 23.9)
+  29.6%  iron [sensible Walk him down]  (v silk 28.1, iron 36.4, ghost 25.0)
+  28.2%  iron [iron_iron]  (v silk 15.6, iron 53.4, ghost 17.7)
+  23.2%  iron [sensible Overhand bomber]  (v silk 17.7, iron 27.3, ghost 25.0)
+  18.2%  silk [sensible Jab and move]  (v silk 20.5, iron 24.0, ghost 10.4)
+BEST silk: 75.4% [gen1 silk] :: long: bjab-jab-stiff +back [feint] / then in bjab-cross +back [feint] | def high; mid: bjab-cross-jab / then back bjab-cross-stiff | def read; close: bjab-jab-cross +back | def block; when heHurt -> body
+BEST iron: 52.9% [gen2 iron] :: long: in+in bjab-hook | def read; mid: in jab-bhook | def block; close: cross-bhook-over / then bhook-jab | def read; when -
+BEST ghost: 74.3% [gen1 ghost] :: long: in bjab [guard] / then in+in bjab-rhook [feint] | def read; mid: in rhook-bjab-cross / then in hook-bjab | def read; close: bhook-hook-jab / then hook-rhook +back [feint] | def read; when -
+(431 s)

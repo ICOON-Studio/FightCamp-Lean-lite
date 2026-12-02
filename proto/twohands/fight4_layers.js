@@ -75,11 +75,11 @@ export function tradePlan(RUNS, men, d, last) {
    contact, metres [Long, Mid], measured on the part masks at the contact frame, both men attacking (the glove's front 26 px
    on the blocking arm, at most 2 px on any other part of him): ramped in from his first frame, held to his last, eased out
    by the scene's end. A punch with no entry (the hooks, the uppercut) plays today's run. */
-const STOP = { blockhigh: { jab: [0.13, 0.19], cross: [0.14, 0.30] }, blocklow: { body_jab: [0.20, 0.20], body_cross: [0.20, 0.24] } };
+const STOP = { blockhigh: { jab: [0.13, 0.19, 0.24], cross: [0.14, 0.30, 0.34] }, blocklow: { body_jab: [0.20, 0.20, 0.30], body_cross: [0.20, 0.24, 0.36] } };   /* [Long, Mid, Close]; Close measured by ANIMOCLOSE1 (S594) */
 export function answerPlan(RUNS, att, def, d, last) {
   if (!L) return { miss: ['layers not loaded'] };
   const s = d >= 3 ? '' : `_r${d}`, sp = spots(d), miss = [], dn = `${def.side}_ans_${def.ans}${s}`, a = layerRow(RUNS, att.run, att.side), r = L.runs[`${dn}_${def.side}`];
-  const fam = (att.run || '').replace(/^(blue|red)_/, '').replace(/_landed(_r\d)?$/, ''), B = def.ans === 'slip' ? 0 : STOP[def.ans] && STOP[def.ans][fam] ? STOP[def.ans][fam][d >= 3 ? 0 : 1] : null;
+  const fam = (att.run || '').replace(/^(blue|red)_/, '').replace(/_landed(_r\d)?$/, ''), B = def.ans === 'slip' || def.ans === 'roll' ? 0 :   /* S594: the roll goes under the hook (ANIMOANS1: 0 px at every range), no stop */ STOP[def.ans] && STOP[def.ans][fam] ? STOP[def.ans][fam][d >= 3 ? 0 : d === 2 ? 1 : 2] : null;
   if (B == null) miss.push(`no stop measured for ${fam} v ${def.ans}`); if (!sp) miss.push(`blue_guard_bob${s}`); if (!a || !(a.contact >= 0)) miss.push(`${att.run || '(no run)'}_${att.side}${a ? ' has no contact frame' : ''}`); if (!r || !(r.contact >= 0)) miss.push(`${dn}_${def.side}`);
   if (miss.length) return { miss };
   const sh = a.offs[a.contact] - r.offs[r.contact], at = (offs, t) => { let i = 0; for (let k = 0; k < offs.length; k++) if (offs[k] <= t + 1e-6) i = k; return i; };

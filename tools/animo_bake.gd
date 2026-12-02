@@ -9,9 +9,15 @@ extends "res://tools/owned_mocap_bake.gd"
 ## OUTSIDE the repo by default (E:/FightCamp/wt_tmp/animo_baked/animo_<take>.res): anything baked from the paid pack
 ## stays out of git and out of FightClips' auto-loaded folder.
 ##   <godot> --headless --audio-driver Dummy --path . --script res://tools/animo_bake.gd -- takes=Basic_Guard,Lay_Back
-##       [dir=<abs dir>] [glb=mh_boxer_10] [amount=<0..1>] [list]
+##       [dir=<abs dir>] [glb=mh_boxer_10] [amount=<0..1>] [upright=<m>] [list]
 ## amount=0.5: the take's move at half size - every bone's turn and every tracked point eased from the take's FIRST pose
 ## toward each key by that share (a crouch half as deep, the stance kept); saved as animo_<take>_a<percent>.res.
+## upright=<m> (ANIMOCLOSE1, S594): THE PHILLY LEAN TAKEN OUT. The whole take's trunk is tilted back about the hips'
+## side-to-side axis by ONE fixed angle (Spine a third, Chest two thirds, UpperChest / Neck / Head all of it; the arms
+## ride the UpperChest, so the gloves keep their place on the body; hips and legs untouched) - the angle that puts the head
+## <m> metres ahead of the hips at the take's FIRST pose (the Philly guard has it 0.18 m ahead; our high guard stands over
+## its hips). The move itself (the bend, the lay back, the parry) is kept, from an upright start. Saved as
+## animo_<take>[_a<n>]_up.res. Prints ANIMO_BAKE upright <take>: head ahead of the hips <m> -> <m>, tilt <deg>.
 ## A take is named by the end of its name in the file (AA_Boxing_Philly_Shell_Lay_Back = Lay_Back); "Guard" alone means
 ## the Philly shell guard (Basic_Guard is the other). Prints ANIMO_BAKE <take> -> <file> and ANIMO_BAKE DONE errors=<n>.
 
@@ -36,6 +42,7 @@ const BIPED := {
 var _scene: Node = null
 var _take_name := ""
 var _amount := 1.0
+const ARMS := ["LeftShoulder", "LeftUpperArm", "LeftLowerArm", "LeftHand", "RightShoulder", "RightUpperArm", "RightLowerArm", "RightHand"]
 
 
 func _initialize() -> void:
@@ -77,6 +84,9 @@ func _initialize() -> void:
 			continue
 		src["hold"] = []
 		var stem := str(take) if _amount >= 1.0 else "%s_a%d" % [take, int(round(_amount * 100))]
+		if args.has("upright"):
+			_upright(src["frames"], float(args["upright"]), src["rest"])
+			stem += "_up"
 		var out := dir.path_join("animo_%s.res" % stem)
 		var e := _bake(src, out, str(args.get("glb", "mh_boxer_10")), "animo_" + stem)
 		errors += e
@@ -184,3 +194,46 @@ func _from_fbx(path: String, t0: float, t1: float) -> Dictionary:
 				f["P"][j] = (f0["P"][j] as Vector3).lerp(f["P"][j] as Vector3, _amount)
 	print("ANIMO_BAKE source %s: %.2f s, %d frames, %d tracks, amount %.2f" % [_take_name, anim.length, frames.size(), anim.get_track_count(), _amount])
 	return {"name": _take_name, "rest": rest, "frames": frames}
+
+
+
+const TILT := {"Spine": 1.0 / 3.0, "Chest": 2.0 / 3.0, "UpperChest": 1.0, "Neck": 1.0, "Head": 1.0}
+const CHAIN := [["Hips", "Spine"], ["Spine", "Chest"], ["Chest", "UpperChest"], ["UpperChest", "Neck"], ["Neck", "Head"]]
+
+
+## The head's lead over the hips (forward, metres) of one frame with an extra tilt a (radians) about the side axis:
+## each trunk segment is its bone's world turn (D) on its rest vector, the tilt on top as TILT shares it.
+static func _ahead(f: Dictionary, rest: Dictionary, lat: Vector3, fwd: Vector3, a: float) -> float:
+	var p := Vector3.ZERO
+	for seg in CHAIN:
+		var q: Quaternion = Quaternion(lat, a * float(TILT.get(seg[0], 0.0))) * (f["D"][seg[0]] as Quaternion)
+		p += q * ((rest[seg[1]] as Vector3) - (rest[seg[0]] as Vector3))
+	return p.dot(fwd)
+
+
+func _upright(frames: Array, want: float, rest: Dictionary) -> void:
+	var lat: Vector3 = rest["LeftUpperLeg"] - rest["RightUpperLeg"]
+	lat = Vector3(lat.x, 0.0, lat.z).normalized()
+	var fwd := lat.cross(Vector3.UP).normalized()
+	var f0: Dictionary = frames[0]
+	var before := _ahead(f0, rest, lat, fwd, 0.0)
+	# which way is back: the sign whose small tilt lowers the lead
+	var dir := -1.0 if _ahead(f0, rest, lat, fwd, 0.05) > before else 1.0
+	var lo := 0.0
+	var hi := deg_to_rad(45.0)
+	for _i in 40:
+		var mid := (lo + hi) * 0.5
+		if _ahead(f0, rest, lat, fwd, dir * mid) > want:
+			lo = mid
+		else:
+			hi = mid
+	var a := dir * (lo + hi) * 0.5
+	for f in frames:
+		for b in TILT:
+			f["D"][b] = (Quaternion(lat, a * float(TILT[b])) * (f["D"][b] as Quaternion)).normalized()
+		for b in ARMS:
+			f["D"][b] = (Quaternion(lat, a) * (f["D"][b] as Quaternion)).normalized()
+		var hp: Vector3 = f["P"]["Hips"]
+		for j in ["Head", "LeftHand", "RightHand"]:
+			f["P"][j] = hp + Quaternion(lat, a) * ((f["P"][j] as Vector3) - hp)
+	print("ANIMO_BAKE upright %s: head ahead of the hips %.3f m -> %.3f m, tilt %.1f deg" % [_take_name, before, _ahead(f0, rest, lat, fwd, 0.0), rad_to_deg(a)])

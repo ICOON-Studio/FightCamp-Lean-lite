@@ -1,0 +1,20 @@
+SCOUT seed=1 table n=48 a cell, 400 careers of 15 bouts (the first 3 unscouted)
+silk v iron: repeat 73.0 -> 55.9 (0.5) / 54.6 (0.8) | mix 51.5 -> 42.0 / 42.5 || the repeater loses 7.7 (0.5) and 9.4 (0.8) points more than the mixer
+   table (his plans: Walk him down, Overhand bomber, Body digger, climbed, climbed): climbed [83.3 91.7 81.3 54.2 56.3]; Jab and move [31.3 60.4 35.4 14.6 14.6]; Sharp shooter [58.3 72.9 25.0 56.3 50.0]; Body and out [72.9 68.8 79.2 56.3 81.3]
+   both corners scout (0.8): you win 57.3; plans played (mine:his) 0:2 0:4 3:3 3:3 3:3 2:3 3:3 2:2 0:2 0:3 0:3 0:3 -> no fixed cycle
+silk v ghost: repeat 65.8 -> 58.3 (0.5) / 58.3 (0.8) | mix 42.9 -> 23.1 / 23.3 || the repeater loses -12.4 (0.5) and -12.2 (0.8) points more than the mixer
+   table (his plans: Make him lead, Counter and step, Body counter, climbed, climbed): climbed [58.3 70.8 83.3 58.3 58.3]; Jab and move [58.3 54.2 31.3 15.6 0.0]; Sharp shooter [45.8 60.4 32.3 20.8 8.3]; Body and out [56.3 91.7 43.8 43.8 25.0]
+   both corners scout (0.8): you win 55.6; plans played (mine:his) 3:4 0:4 0:4 0:4 0:0 0:0 0:0 0:4 0:0 0:0 0:4 0:0 -> no fixed cycle
+iron v silk: repeat 52.6 -> 25.7 (0.5) / 25.1 (0.8) | mix 38.8 -> 22.4 / 22.6 || the repeater loses 10.6 (0.5) and 11.4 (0.8) points more than the mixer
+   table (his plans: Jab and move, Sharp shooter, Body and out, climbed, climbed): climbed [93.8 58.3 33.3 54.2 25.0]; Walk him down [62.5 39.6 33.3 29.2 12.5]; Overhand bomber [43.8 31.3 27.1 16.7 25.0]; Body digger [77.1 66.7 25.0 16.7 16.7]
+   both corners scout (0.8): you win 27.4; plans played (mine:his) 0:3 0:4 0:4 0:4 0:4 0:4 0:4 0:4 0:4 0:4 0:4 0:4 -> no fixed cycle
+iron v ghost: repeat 46.4 -> 15.6 (0.5) / 15.1 (0.8) | mix 35.6 -> 17.3 / 16.7 || the repeater loses 12.5 (0.5) and 12.3 (0.8) points more than the mixer
+   table (his plans: Make him lead, Counter and step, Body counter, Counter and step, climbed): climbed [58.3 64.6 79.2 16.7 14.6]; Walk him down [16.7 25.0 66.7 18.8 27.1]; Overhand bomber [47.9 25.0 52.1 10.4 16.7]; Body digger [41.7 54.2 59.4 25.0 6.3]
+   both corners scout (0.8): you win 21.0; plans played (mine:his) 0:3 0:3 1:3 3:3 3:4 1:4 1:4 1:3 0:0 0:3 3:4 0:4 -> no fixed cycle
+ghost v silk: repeat 59.5 -> 38.2 (0.5) / 36.4 (0.8) | mix 42.7 -> 30.6 / 30.5 || the repeater loses 9.3 (0.5) and 10.9 (0.8) points more than the mixer
+   table (his plans: Jab and move, Sharp shooter, Body and out, climbed, climbed): climbed [87.5 85.4 50.0 41.7 35.4]; Make him lead [58.3 41.7 31.3 35.4 31.3]; Counter and step [51.0 47.9 10.4 18.8 22.9]; Body counter [83.3 58.3 68.8 12.5 31.3]
+   both corners scout (0.8): you win 38.0; plans played (mine:his) 0:2 0:4 3:4 3:4 0:3 0:3 0:3 0:4 0:4 0:4 0:3 0:4 -> no fixed cycle
+ghost v iron: repeat 76.9 -> 70.9 (0.5) / 67.5 (0.8) | mix 63.2 -> 53.3 / 53.2 || the repeater loses -3.9 (0.5) and -0.5 (0.8) points more than the mixer
+   table (his plans: Walk him down, Overhand bomber, Body digger, climbed, climbed): climbed [87.5 83.3 66.7 81.3 66.7]; Make him lead [79.2 50.0 60.4 39.6 62.5]; Counter and step [70.8 75.0 39.6 33.3 60.4]; Body counter [43.8 27.1 56.3 33.3 41.7]
+   both corners scout (0.8): you win 70.3; plans played (mine:his) 0:3 0:3 0:3 0:2 0:2 0:2 0:2 0:2 0:2 0:2 0:4 0:2 -> no fixed cycle
+(45 s)

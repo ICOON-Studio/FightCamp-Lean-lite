@@ -1,0 +1,8 @@
+SCOUT2 seed=1 (meta population 36 plans) table n=24 a cell, 400 careers of 15 bouts (the first 3 unscouted)
+silk v iron (12 v 12 plans): repeat 75.0 -> 76.6 (scout 0.5) / 75.6 (0.8) | mix 63.7 -> 66.4 / 66.9 || the repeater loses 1.2 (0.5) / 2.6 (0.8) more
+silk v ghost (12 v 12 plans): repeat 25.0 -> 31.2 (scout 0.5) / 26.0 (0.8) | mix 57.5 -> 53.8 / 53.0 || the repeater loses -9.9 (0.5) / -5.5 (0.8) more
+iron v silk (12 v 12 plans): repeat 37.5 -> 28.7 (scout 0.5) / 25.6 (0.8) | mix 31.9 -> 23.4 / 19.9 || the repeater loses 0.4 (0.5) / -0.2 (0.8) more
+iron v ghost (12 v 12 plans): repeat 45.8 -> 43.3 (scout 0.5) / 39.3 (0.8) | mix 43.0 -> 42.6 / 41.3 || the repeater loses 2.1 (0.5) / 4.8 (0.8) more
+ghost v silk (12 v 12 plans): repeat 79.2 -> 36.6 (scout 0.5) / 31.4 (0.8) | mix 46.0 -> 41.7 / 40.2 || the repeater loses 38.3 (0.5) / 42.0 (0.8) more
+ghost v iron (12 v 12 plans): repeat 50.0 -> 51.6 (scout 0.5) / 50.1 (0.8) | mix 47.2 -> 52.3 / 50.4 || the repeater loses 3.5 (0.5) / 3.0 (0.8) more
+ALL: repeat 52.1 -> 44.7 / 41.3 | mix 48.2 -> 46.7 / 45.3 || the repeater loses 5.9 (0.5) / 7.8 (0.8) points more than the mixer

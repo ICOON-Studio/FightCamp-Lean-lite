@@ -1,0 +1,163 @@
+// PLAN4 (S594, PLANWATCH1) - the owner's idea on the fight4 rules: a PLAN per range (Long / Mid / Close) the fighter follows
+// as well as his skill lets him, the corner's DISTANCE CALLS (N a round, K exchanges each), THE BIG MOMENTS as a coach card
+// play (a hand of 3 coach cards, one decision), and READS that stack inside a round. Map: ops/research/PLANWATCH1_MAP.md.
+// fight4's rules decide every exchange unchanged: this file only chooses setLead / setAnswer / react options for a side.
+// A bout: B = newBout(a, b, seed, [side0, side1]); playBout(B, hooks). A side: { plan, skill } or { bot } (a fight4 bot).
+import { newGame, setLead, setAnswer, react, answers, planLegal, reaches, dist, onRopes, hurtHead, hurtBody, dmgOf, CARDS, POOL, STYLES, BASICS, TUNE, rngOf } from './fight4_rules.mjs';
+import { cloneG, plansOf, plain, chooseAnswer } from './fight4_bots.mjs';
+
+export const PT = { cardLen: 0, defBot: 0, reads: 1, maxReads: 2, readAttr: 'timing', calls: 2, callLen: 3, moments: 1, momCap: 1, hand: 3, adapt: 0.5, free: 2, skill: 0.85, lostSwitch: 2 };
+export const ROWS = ['long', 'mid', 'close'];
+export const rowOf = (d) => (d >= 3 ? 'long' : d === 2 ? 'mid' : 'close');
+export const ROW_D = { long: 3, mid: 2, close: 1 };
+export const DEFS = ['block', 'high', 'read', 'back', 'trade', 'clinch'];
+export const DEF_N = { block: 'Block where it goes', high: 'Hands high', read: 'Slip straights, roll hooks', back: 'Step back', trade: 'Fire back', clinch: 'Tie him up' };
+export const WHENS = [null, ['heHurt', 'finish'], ['heHurt', 'body'], ['meHurt', 'clinch'], ['meHurt', 'back'], ['meHurt', 'cover'], ['hePresses', 'back'], ['hePresses', 'trade'], ['hePresses', 'clinch']];
+export const listOf = (id) => [...BASICS, ...STYLES[POOL[id].style]];
+// THE COACH'S CARDS (the big moments): each overrides the plan for n exchanges with a lead kind and an answer kind
+export const COACH = {
+  finish: { n: 'Finish him', side: 'off', lead: 'finish', ans: 'trade', len: 2 }, body: { n: 'Go to the body', side: 'off', lead: 'body', ans: 'block', len: 2 },
+  patient: { n: 'Stay patient', side: 'off', lead: 'patient', ans: 'block', len: 2 }, miss: { n: 'Make him miss', side: 'off', lead: 'safe', ans: 'read', len: 2 },
+  tie: { n: 'Tie him up', side: 'def', lead: 'safe', ans: 'clinch', len: 2 }, bike: { n: 'Get on your bike', side: 'def', lead: 'safe', ans: 'back', len: 2 },
+  fire: { n: 'Fire back', side: 'def', lead: 'finish', ans: 'trade', len: 1 }, cover: { n: 'Cover and breathe', side: 'def', lead: 'breath', ans: 'high', len: 2 },
+  steal: { n: 'Steal the round', side: 'last', lead: 'steal', ans: 'trade', len: 1 }, shell: { n: 'Hold on to it', side: 'last', lead: 'safe', ans: 'clinch', len: 1 },
+  sharp: { n: 'One clean shot', side: 'last', lead: 'patient', ans: 'read', len: 1 },
+};
+export const coachOf = (side) => Object.keys(COACH).filter((c) => COACH[c].side === side);
+
+// ---- the plan menu: what a page offers at each range (a lead = feet before, up to 3 punches, feet after, guard, feint) ----
+export const L = (combo, o = {}) => ({ pre: o.pre || 0, combo, post: o.post || 0, guard: o.guard || 0, feint: o.feint || 0 });
+export function menu(id, row) { const f = { a: POOL[id].a }, list = listOf(id), out = [L([])], d0 = ROW_D[row];
+  const pres = row === 'long' ? [0, 1, 2] : row === 'mid' ? [0, 1, -1] : [0, -1];
+  for (const pre of pres) { const d = d0 - pre; if (d < 1 || d > 4) continue; const P = list.filter((c) => reaches(f, CARDS[c], d));
+    if (pre === 1 && row !== 'close') out.push(L([], { pre: 1 }));
+    const combos = []; for (const a of P) { combos.push([a]); for (const b of P) if (b !== a) { combos.push([a, b]); for (const c of P) if (c !== a && c !== b) combos.push([a, b, c]); } }
+    for (const c of combos) for (const post of [0, 1]) for (const guard of [0, 1]) for (const feint of [0, 1]) { const mv = Math.abs(pre) + post;
+      if (mv > TUNE.moves || mv + c.length + guard > TUNE.seqMax || (guard && c.length > TUNE.guardP) || (feint && c.length < 2) || (post && pre < 0)) continue; out.push(L(c, { pre, post, guard, feint })); } }
+  return out; }
+const MENU = {}; export const menuOf = (id, row) => (MENU[id + row] ||= menu(id, row));
+export const pick = (a, r) => a[Math.floor(r() * a.length)];
+export function randomPlan(id, r) { const rows = {}; for (const row of ROWS) { const m = menuOf(id, row); rows[row] = { a: pick(m, r), b: r() < 0.5 ? pick(m, r) : null, def: pick(DEFS, r) }; } return { id, rows, when: pick(WHENS, r) }; }
+export const planKey = (p) => JSON.stringify([ROWS.map((w) => [p.rows[w].a, p.rows[w].b, p.rows[w].def]), p.when]);
+export function mutate(p, r) { const q = JSON.parse(JSON.stringify(p)), row = pick(ROWS, r), x = r(), R = q.rows[row];
+  if (x < 0.4) R.a = pick(menuOf(p.id, row), r); else if (x < 0.55) R.b = r() < 0.3 ? null : pick(menuOf(p.id, row), r); else if (x < 0.8) R.def = pick(DEFS, r); else q.when = pick(WHENS, r);
+  return q; }
+
+// ---- making a lead legal where he stands: keep the punches, fix the feet, then drop extras, then shorten ----
+const bpl = (pre, combo, post, guard, feint) => ({ step: pre[0] || 'none', combo, mv: [pre, ...combo.slice(1).map(() => []), ...(combo.length ? [post] : [])], guard, feint });
+export function realize(G, k, t) { const d = dist(G), f = G.f[k];
+  const pre0 = t.pre > 0 ? Array(t.pre).fill('in') : t.pre < 0 ? ['back'] : [], post0 = t.post ? ['back'] : [];
+  if (!t.combo.length) { for (const pre of [pre0, pre0.slice(0, 1)]) { const p = { step: pre[0] || 'none', combo: [], mv: [pre] }; if (planLegal(G, p)) return p; } return { step: 'none', combo: [], mv: [[]] }; }
+  const pres = [pre0]; for (const n of [1, 2]) { const p = Array(n).fill('in'); if (!pres.some((x) => x.join() === p.join())) pres.push(p); } pres.push([]);
+  for (let n = t.combo.length; n > 0; n--) { const sets = [t.combo.slice(0, n)]; const fit = t.combo.filter((c) => f.list.includes(c)).slice(0, n); if (fit.join() !== sets[0].join()) sets.push(fit);
+    for (const combo of sets) for (const pre of pres) for (const post of [post0, []]) for (const guard of [t.guard, 0]) for (const feint of [t.feint, 0]) { if (!combo.length) continue; const p = bpl(pre, combo, post, guard, feint); if (planLegal(G, p)) return p; } }
+  return { step: 'none', combo: [], mv: [[]] }; }
+// the lead kinds a when line, a call or a coach card asks for
+const best = (G, k, d, by) => G.f[k].list.filter((c) => reaches(G.f[k], CARDS[c], d)).sort((x, y) => by(y) - by(x));
+export function leadKind(G, k, kind) { const d = dist(G), f = G.f[k], ev = (c) => (dmgOf(f, CARDS[c]) * CARDS[c].hit) / 100;
+  if (kind === 'finish') { const pre = Math.min(2, d - 1); return L(best(G, k, d - pre, ev).slice(0, 3), { pre }); }
+  if (kind === 'body') { const pre = best(G, k, d, ev).length ? 0 : 1, at = d - pre, all = best(G, k, at, ev), b = all.filter((c) => CARDS[c].zone === 'body'), h = all.filter((c) => CARDS[c].zone === 'head'); return L([...b.slice(0, 2), ...h.slice(0, 1)], { pre }); }
+  if (kind === 'safe') { const j = f.list.includes('stiff') ? 'stiff' : 'jab'; return L([j], { pre: reaches(f, CARDS[j], d) ? 0 : 1, post: 1 }); }
+  if (kind === 'patient') { const pre = reaches(f, CARDS.jab, d) ? 0 : 1; return L(['jab', 'cross'], { pre, guard: 1 }); }
+  if (kind === 'steal') { const pre = best(G, k, d, ev).length ? 0 : 1; return L(best(G, k, d - pre, (c) => CARDS[c].w * 10 + ev(c)).slice(0, 3), { pre }); }
+  return L([]); }
+export function ansKind(G, kind) { const A = answers(G), c0 = CARDS[G.cur.combo[0]], o = 1 - G.cur.k, f = G.f[o], find = (t, z) => A.find((a) => a.t === t && (!z || a.zone === z));
+  const trade = () => A.filter((a) => a.t === 'trade').sort((x, y) => dmgOf(f, CARDS[y.id]) * CARDS[y.id].hit - dmgOf(f, CARDS[x.id]) * CARDS[x.id].hit)[0];
+  const a = kind === 'block' ? find('block', c0.zone) : kind === 'high' ? find('block', 'head') : kind === 'read' ? (c0.line === 'straight' ? find('slip') : c0.line === 'hook' ? find('roll') : find('block', 'head'))
+    : kind === 'back' ? find('back') || find('block', c0.zone) : kind === 'trade' ? trade() || find('block', c0.zone) : kind === 'clinch' ? find('clinch') || find('back') || find('block', c0.zone) : null;
+  return a || find('block', c0.zone) || { t: 'none' }; }
+const rightKind = (c) => (c.line === 'straight' ? 'read' : c.line === 'hook' ? 'read' : 'high');
+
+// ---- a bout ----
+export function newBout(a, b, seed, sides, opt = {}) { const G = newGame(a, b, seed);
+  const P = { side: sides.map((s) => ({ ...s, skill: s.skill ?? PT.skill })), base: G.f.map((f) => f.a), reads: [0, 0], calls: [PT.calls, PT.calls], act: [null, null], ov: [null, null], mom: [0, 0], momN: [0, 0], cardsPlayed: [[], []],
+    seen: [{}, {}], useB: [{}, {}], lostRow: [{}, {}], pressed: [0, 0], net: [{}, {}], run: [0, 0], runMax: [0, 0], won: [0, 0], exN: 0, snap: null, dec: [null, null], callsMade: [0, 0], readsMax: 0, ...opt };
+  return { G, P, r: [rngOf(seed * 7 + 3), rngOf(seed * 11 + 5)], rd: rngOf(seed * 13 + 9) }; }
+const snapOf = (G) => ({ ex: G.ex, round: G.round, over: G.over, pts: [...G.pts], hurt: G.f.map((f) => hurtHead(f) || hurtBody(f)), kds: [...G.kds], broken: G.f.map((f) => f.broken), d: dist(G), lead: G.lead });
+// what the follower decides for side k: the coach card, else the call, else the when line, else the plan's row
+function sideNow(B, k) { const { G, P } = B, s = P.side[k], plan = s.plan, d = dist(G), me = G.f[k], him = G.f[1 - k];
+  if (P.ov[k]) return { src: 'card', c: COACH[P.ov[k].card] };
+  const w = plan.when, trig = w && ((w[0] === 'heHurt' && (hurtHead(him) || hurtBody(him))) || (w[0] === 'meHurt' && (hurtHead(me) || hurtBody(me))) || (w[0] === 'hePresses' && P.pressed[1 - k]));
+  return { src: trig ? 'when' : 'plan', w: trig ? w : null, row: rowOf(d) }; }
+const WHEN_DO = { finish: ['finish', 'trade'], body: ['body', null], clinch: ['safe', 'clinch'], back: ['safe', 'back'], cover: ['breath', 'high'], trade: [null, 'trade'] };
+function chooseLeadP(B, k) { const { G, P } = B, s = P.side[k], r = B.r[k], now = sideNow(B, k), d = dist(G);
+  if (r() >= s.skill) { const all = plansOf(G).filter((p) => plain(p) && p.combo.length >= 1 && p.combo.length <= 2 && !p.feint && !p.guard); P.dec[k] = 'imp'; return all.length ? pick(all, r) : { step: 'none', combo: [], mv: [[]] }; }
+  if (now.src === 'card') { P.dec[k] = 'card'; return realize(G, k, leadKind(G, k, now.c.lead)); }
+  if (now.w && WHEN_DO[now.w[1]][0]) { P.dec[k] = 'when'; return realize(G, k, leadKind(G, k, WHEN_DO[now.w[1]][0])); }
+  P.dec[k] = 'plan'; const act = P.act[k];
+  if (act && d > act.to) { const pre = Math.min(2, d - act.to), R = s.plan.rows[rowOf(d - pre)], t = { ...(P.useB[k][rowOf(d - pre)] && R.b ? R.b : R.a) }; t.pre = pre; t.post = 0; return realize(G, k, t); }
+  const row = rowOf(d), R = s.plan.rows[row], t = { ...(P.useB[k][row] && R.b ? R.b : R.a) };
+  if (act && d < act.to) { t.post = 1; if (t.pre > 0) t.pre = 0; }
+  return realize(G, k, t); }
+function chooseAnswerP(B, o) { const { G, P } = B, s = P.side[o], r = B.r[o], now = sideNow(B, o), d = dist(G), c0 = CARDS[G.cur.combo[0]];
+  if (r() >= s.skill) { P.dec[o] = 'imp'; const A = answers(G).filter((a) => a.t !== 'none'); return A.length ? pick(A, r) : { t: 'none' }; }
+  if (now.src === 'card') { P.dec[o] = 'card'; return ansKind(G, now.c.ans); }
+  if (now.w && WHEN_DO[now.w[1]][1]) { P.dec[o] = 'when'; return ansKind(G, WHEN_DO[now.w[1]][1]); }
+  P.dec[o] = 'plan'; const key = c0.zone + ':' + c0.line, act = P.act[o];
+  if (PT.defBot && !(act && d < act.to)) return chooseAnswer(G, r, 1);   /* defBot (variant): his answers are his own (fight4's look-ahead on the shown punch and the leader's habits); the plan keeps the leads, the when line and the calls */
+  if ((P.seen[o][key] || 0) >= PT.free && r() < PT.adapt) return ansKind(G, c0.zone === 'body' ? 'block' : rightKind(c0));   /* he has seen this opener twice this round: he adjusts */
+  let def = s.plan.rows[rowOf(d)].def; if (act && d < act.to) def = 'back'; else if (act && d > act.to && def === 'back') def = 'block';
+  return ansKind(G, def); }
+function chooseReactP(B, w) { const { G, P } = B, W = G.win, o = W.opts, f = G.f[w], now = sideNow(B, w), find = (t) => o.find((x) => x.t === t), want = now.src === 'card' ? now.c.ans : now.w ? WHEN_DO[now.w[1]][1] : null;
+  if (W.kind === 'counter') return o[0].t === 'counter' && f.st - CARDS[o[0].id].cost >= 1 ? o[0] : o[o.length - 1];
+  if (W.kind === 'hurt') return (want === 'clinch' && find('clinch')) || (want === 'trade' && find('fire')) || find('cover') || find('clinch') || o[o.length - 1];
+  return (want === 'trade' || (now.w && now.w[1] === 'finish')) && o[0].t === 'press' ? o[0] : o[0].t === 'press' && f.st - CARDS[o[0].id].cost - TUNE.pressCost >= 2 ? o[0] : o[o.length - 1]; }
+
+// after each exchange: reads, runs, the leader's row lines, calls, the big moments
+function boundary(B, hooks) { const { G, P } = B, S = P.snap; if (!S) { P.snap = snapOf(G); return; } if (S.ex === G.ex && S.round === G.round && S.over === G.over) return;   /* nothing played since (a fork's first step): no second bookkeeping */
+  const dp = [G.pts[0] - S.pts[0], G.pts[1] - S.pts[1]], win = dp[0] === dp[1] ? -1 : dp[0] > dp[1] ? 0 : 1, row = rowOf(S.d); P.exN++;
+  for (const i of [0, 1]) { const net = dp[i] - dp[1 - i]; P.net[i][row] = (P.net[i][row] || 0) + net;
+    if (win === i) { P.won[i]++; P.run[i]++; P.runMax[i] = Math.max(P.runMax[i], P.run[i]); } else if (win >= 0) P.run[i] = 0;
+    if (PT.reads && P.dec[i] === 'plan' && P.side[i].plan) { if (win === i) P.reads[i] = Math.min(PT.maxReads, P.reads[i] + 1); else if (win === 1 - i) P.reads[i] = Math.max(-PT.maxReads, P.reads[i] - 1); }
+    if (S.lead === i && P.side[i].plan && P.dec[i] === 'plan') { const lr = P.lostRow[i]; lr[row] = win === 1 - i ? (lr[row] || 0) + 1 : 0; if (lr[row] >= PT.lostSwitch && P.side[i].plan.rows[row].b) { P.useB[i][row] = !P.useB[i][row]; lr[row] = 0; } }
+    if (P.ov[i] && --P.ov[i].left <= 0) P.ov[i] = null; if (P.act[i] && --P.act[i].left <= 0) P.act[i] = null; }
+  P.readsMax = Math.max(P.readsMax, Math.abs(P.reads[0]), Math.abs(P.reads[1]));
+  if (G.round !== S.round) { P.reads = [0, 0]; P.calls = [PT.calls, PT.calls]; P.act = [null, null]; P.mom = [0, 0]; P.seen = [{}, {}]; P.ov = [null, null]; }
+  for (const i of [0, 1]) { const a = P.base[i], v = a[PT.readAttr] + P.reads[i]; G.f[i].a = P.reads[i] ? { ...a, [PT.readAttr]: v } : a; }
+  P.dec = [null, null];
+  if (!G.over) { const N = snapOf(G); P.snap = N;   /* set before the hooks: a look-ahead forked inside a hook starts on a counted exchange */
+    for (const i of [0, 1]) if (P.side[i].plan && PT.calls && P.calls[i] > 0 && !P.act[i]) { const cb = hooks.call || autoCall, to = cb(B, i); if (to) { P.act[i] = { to, left: PT.callLen }; P.calls[i]--; P.callsMade[i]++; } }
+    if (PT.moments) for (const i of [0, 1]) { if (!P.side[i].plan || P.mom[i] >= PT.momCap) continue; let kind = null;
+      if (G.kds[1 - i] > S.kds[1 - i] || (N.hurt[1 - i] && !S.hurt[1 - i]) || (N.broken[1 - i] && !S.broken[1 - i])) kind = 'off';
+      if (G.kds[i] > S.kds[i] || (N.hurt[i] && !S.hurt[i]) || (N.broken[i] && !S.broken[i])) kind = 'def';
+      if (!kind && G.ex === TUNE.exch - 1 && Math.abs(G.roundDealt[0] - G.roundDealt[1]) <= 2) kind = 'last';
+      if (kind) { const deck = coachOf(kind), hand = []; const rr = B.rd; while (hand.length < Math.min(PT.hand, deck.length)) { const c = pick(deck, rr); if (!hand.includes(c)) hand.push(c); }
+        const cb = (hooks.moment && hooks.moment[i]) || randomCard, card = cb(B, i, kind, hand); P.mom[i]++; P.momN[i]++; if (card) { P.ov[i] = { card, left: PT.cardLen || COACH[card].len }; P.cardsPlayed[i].push(kind + ':' + card); } } }
+    P.snap = N; } }
+export const randomCard = (B, i, kind, hand) => pick(hand, B.rd);
+// the corner's distance call (the measuring policy): to the range where his plan has scored best, once the range he is at is losing
+export function autoCall(B, i) { const { G, P } = B, d = dist(G), here = rowOf(d), net = P.net[i]; if ((net[here] ?? 0) >= 0) return null;
+  let bestR = null; for (const row of ROWS) if (row !== here && net[row] !== undefined && net[row] > (net[here] ?? 0) + 2 && (!bestR || net[row] > net[bestR])) bestR = row;
+  return bestR ? ROW_D[bestR] : null; }
+export function stepBout(B, hooks = {}) { const { G, P } = B;
+  if (G.phase === 'lead') { boundary(B, hooks); if (G.over || G.phase !== 'lead') return; const k = G.lead, s = P.side[k]; let p;
+    if (s.bot) { p = s.bot.lead(G, B.r[k]); P.dec[k] = 'bot'; } else { p = chooseLeadP(B, k); }
+    P.pressed[k] = p.mv && p.mv[0].includes('in') ? 1 : 0; setLead(G, p); if (P.dec[1 - k] === null) P.dec[1 - k] = 'none'; return; }
+  if (G.phase === 'answer') { const o = 1 - G.cur.k, s = P.side[o]; const key = CARDS[G.cur.combo[0]].zone + ':' + CARDS[G.cur.combo[0]].line;
+    const a = s.bot ? s.bot.answer(G, B.r[o]) : chooseAnswerP(B, o); if (s.bot) P.dec[o] = 'bot'; P.seen[o][key] = (P.seen[o][key] || 0) + 1; setAnswer(G, a); return; }
+  if (G.phase === 'react') { const w = G.win.who, s = P.side[w]; react(G, s.bot ? s.bot.react(G, B.r[w]) : chooseReactP(B, w)); return; }
+  throw new Error('plan4: stuck in phase ' + G.phase); }
+export function playBout(B, hooks = {}) { let n = 0; while (!B.G.over && n++ < 4000) stepBout(B, hooks); if (!B.G.over) throw new Error('plan4: bout did not end'); boundary(B, hooks); return B; }
+// a fork of a bout for a look-ahead: fight4 state through cloneG (sim: habits and log untouched), the plan state copied
+export function forkBout(B, seed) { const G = cloneG(B.G, seed), P = JSON.parse(JSON.stringify({ ...B.P, side: null, base: null })); P.side = B.P.side; P.base = B.P.base;
+  return { G, P, r: [rngOf(seed * 3 + 1), rngOf(seed * 5 + 2)], rd: rngOf(seed * 7 + 5) }; }
+// ---- THE FIELD: plans a coach would write for each style (the sensible opponents every measurement plays against) ----
+const R = (a, def, b = null) => ({ a, b, def });
+export const FIELD = {
+  silk: [
+    { id: 'silk', n: 'Jab and move', rows: { long: R(L(['stiff', 'cross']), 'block'), mid: R(L(['jab', 'cross'], { post: 1 }), 'read'), close: R(L(['jab'], { post: 1 }), 'clinch') }, when: ['hePresses', 'back'] },
+    { id: 'silk', n: 'Sharp shooter', rows: { long: R(L(['stiff', 'cross'], { guard: 1 }), 'read'), mid: R(L(['jab', 'check']), 'read'), close: R(L(['check', 'hook'], { post: 1 }), 'block') }, when: ['heHurt', 'finish'] },
+    { id: 'silk', n: 'Body and out', rows: { long: R(L(['bjab', 'jab']), 'block'), mid: R(L(['bjab', 'cross'], { post: 1 }), 'block'), close: R(L(['hook', 'bjab'], { post: 1 }), 'block') }, when: ['meHurt', 'clinch'] },
+  ],
+  iron: [
+    { id: 'iron', n: 'Walk him down', rows: { long: R(L(['jab', 'cross'], { pre: 1 }), 'block'), mid: R(L(['hook', 'bhook'], { pre: 1 }), 'block'), close: R(L(['bhook', 'hook', 'upper']), 'trade') }, when: ['heHurt', 'finish'] },
+    { id: 'iron', n: 'Overhand bomber', rows: { long: R(L(['jab', 'over'], { pre: 1 }), 'high'), mid: R(L(['jab', 'over']), 'trade'), close: R(L(['upper', 'hook']), 'trade') }, when: ['hePresses', 'trade'] },
+    { id: 'iron', n: 'Body digger', rows: { long: R(L(['bjab', 'cross'], { pre: 1 }), 'block'), mid: R(L(['bhook', 'hook'], { pre: 1 }), 'block'), close: R(L(['bhook', 'upper'], { guard: 1 }), 'block') }, when: ['meHurt', 'clinch'] },
+  ],
+  ghost: [
+    { id: 'ghost', n: 'Make him lead', rows: { long: R(L([]), 'read'), mid: R(L(['jab'], { post: 1 }), 'read'), close: R(L(['rhook', 'hook']), 'read') }, when: ['heHurt', 'finish'] },
+    { id: 'ghost', n: 'Counter and step', rows: { long: R(L(['jab'], { pre: 1 }), 'read'), mid: R(L(['jab', 'cross'], { guard: 1 }), 'block'), close: R(L(['hook', 'rhook'], { post: 1 }), 'read') }, when: ['hePresses', 'back'] },
+    { id: 'ghost', n: 'Body counter', rows: { long: R(L(['bjab'], { pre: 1 }), 'block'), mid: R(L(['bjab', 'cross']), 'read'), close: R(L(['bhook', 'rhook']), 'clinch') }, when: ['meHurt', 'clinch'] },
+  ],
+};
+export const winOf = (G, k) => (G.winner === k ? 1 : G.winner < 0 ? 0.5 : 0);

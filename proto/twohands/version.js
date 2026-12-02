@@ -4,6 +4,24 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.594.6', date: '2026-12-02', items: [
+    'fight4.html: SLIPS, ROLLS AND BLOCKS UP CLOSE from the bought pack. At close range - where nearly every hook is rolled - the lay-back slip, the duck under a hook and both blocks now play as one scene: he straightens up, then makes the move, and the punch meets the glove or forearm, or goes past.'
+    ,'fight4.html: YOUR CORNER - the BODY pick (rub the ribs) now also brings your breath back: +1 stamina every exchange of the next round. Legs, body and head are now three real choices (always-body won 42%, now 50%); it suits the pressure fighter most.'
+  ] },
+  { v: '0.594.5', date: '2026-12-02', items: [
+    'fight4.html: FEINT READY / FEINT SPENT and HOLDS n / 3 on each man in the top bar, so you can read whether his feint is still coming and how close he is to the referee.',
+    'fight4.html: the feinted card says FEINT - not thrown (it said thrown); after you block a feint the stay card says Keep blocking; the ringside box marks the last exchange LAST while the new one plays.'
+  ] },
+  { v: '0.594.4', date: '2026-12-02', items: [
+    'fight4.html: A FEINT IS A GAMBLE NOW. If he blocks your feint he can counter with a light punch (YOU READ THE FEINT on his side). A hold at close range that swallows your feint gives the feint back.',
+    'fight4.html: after the referee warns you for holding, your next hold works only 60% of the time.',
+    'fight4.html: the beat box shows why a feint hurt: INTO IT when he slipped or rolled the wrong way into a punch, and the -15 on his slip after he bit.',
+    'fight4.html: the roll from the bought pack: at long and middle range, a hook you roll under now plays as one scene - he bends under the punch.'
+  ] },
+  { v: '0.594.3', date: '2026-12-02', items: [
+    'fight4.html: the big-moment titles (YOUR LEAD, FEINT!, CRITICAL ...) now land on the ring, not over the names and bars at the top.',
+    'Balance: Silk is a little slower (speed 8 -> 7). After the feint and the new clinch went on, Silk beat Iron about two bouts in three; now the three styles win 46-55%.'
+  ] },
   { v: '0.594.2', date: '2026-12-02', items: [
     'fight4.html: THE FIGHT SCREEN AS MOCK-UP v3 (owner: "Yes, build it"). The HUD on top: each man with his four bars and their numbers, his tags under them; in the middle ROUND n OF 3, the exchange pips, the cards and who leads. The range CLOSE / MID / LONG under the ring.',
     'fight4.html: PICTURE CARDS. Every punch, move, the Guard and the answers are cards with a painting on top, the cost gem, speed dots, kind and target, HIT / DAMAGE / CRIT / CRIT DMG in boxes and one effect line; the rules are in the tooltip. A card you cannot play is grey with its reason.',

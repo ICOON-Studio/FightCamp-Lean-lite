@@ -1,0 +1,6 @@
+MOMENTS seed=3 n=60 R=16 rollouts a card (cap 1 a round a corner, hand 3)
+moments a bout (the player corner): 1.47 (def 0.45, off 0.67, last 0.35)
+one moment: best card - worst card = 7.5 points of win chance (look-ahead)
+a bout: always best 85.0 | random card 85.0 | no card (the plan) 86.7 | always worst 80.0 || SWING best-worst 5.0, best-random 0.0
+each card when dealt (look-ahead win %): Get on your bike 59.1 (22), Fire back 40.3 (18), Cover and breathe 64.1 (19), Stay patient 90.7 (31), Make him miss 90.2 (32), Go to the body 88.5 (31), Finish him 93.3 (26), One clean shot 84.2 (21), Hold on to it 80.1 (21), Steal the round 77.2 (21), Tie him up 59.4 (22)
+(25 s)
