@@ -50,6 +50,12 @@ Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say
    v a scouting field over 15 bouts'. Critics (TASK_PLANCRIT2) only after that passes. Owner question on the tycoon loop on the board.
    FEINTANY1 launched S596 (tab c17). AFTER IT: GUARD2 (TASK_GUARD2.md; owner 'a gurd can be used with 2punches at most ? why ?
    it is so restrictive'): lead-hand-only Guard / guardHit / guardFade measured v guardP 2; least restrictive that passes.
+   MECHMINE1 (owner "it doesn't look like you used your creativity enough, there are so many strategy, board, tabletop, card games
+   to find mechanism and reform them"): Kalli SQ357 + Dola SQ358 answers due (MECHMINE1_BRIEF_*.md) + MECHMINE1_CLAUDE.md -> merge,
+   top 5 probed on both bots (a console worker brief), critics balance + depth. BODYDRAIN1 WAITS for it (wound cards / winded
+   stacks may replace it).
+   AFTER GUARD2: BODYDRAIN1 (TASK_BODYDRAIN1.md; owner "shouldnt there be ? or at lkeast as a critical hit effect"): body punches take
+   stamina for every style (crit drain for all / every landed body punch / + rocking head crit), no stun-lock bar.
    Order in scripts/ui/fight4: WOMENART1 -> TIPS1 (+ THINKLIFE1 beside) -> FIGHTLOG1 -> HOLOHUD1 -> CARDFRAME1 (CARDART4 runs beside, pictures only).
 3h. HIS ASK (3 Dec, playing the .exe): "i think you should be able to select fake any punch what do you think ?" Claude:
    yes, any punch but the last, once a round, IF the probe passes -> FEINTANY1 (TASK_FEINTANY1.md): probe on both bots first

@@ -10,6 +10,13 @@ pick, must fit), memory: no text near the fighters, every value a word and a num
 Owner S596: "your visual effects are not so good , what are we missing ?"; "i dont like this" (the after-exchange screen);
 "the hud needs to be slicker".
 
+## Hard requirements for ALL three directions (the owner, 3 Dec)
+- "the fight should be bigger, the hud uses a lot of unecessary space, those bars can be reformed to a small metter with just the
+  numbers": the ring takes most of the screen (say its share of 1920x1080; today ~45%); the HEAD / BODY / STAMINA / GUARD bars
+  become small meters with the numbers (and Q-S294-367: "remove the bars and put the holo fighter and link the numbers to head
+  and body" - the holo body with HEAD / BODY numbers on it is the meter). Chips only when they matter now; panels slim.
+- Nothing on or near the fighters; hand cards readable at hand size; nothing cut at 1080 or his 1920x945 window.
+
 ## Do
 1. STUDY (ops/research/HUDFX_STUDY_S596.md): watch gameplay of Street Fighter 6, Tekken 8, Undisputed, Punch Club 2, Slay the
    Spire, Monster Train, Marvel Snap, Hearthstone, Hades (the eyes / watch-video skills; public videos; frames to

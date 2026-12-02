@@ -57,7 +57,9 @@ choosing between. Three faults: it covers what he is deciding on, it is unstyled
    EVERY ANSWER costs 1 (he has N) / CAN THROW only punches costing N or less / BACK +1 an exchange, +4 if he rests a lead.
    HEAD bar -> HURT AT <half> (now N) / THEN a crit with a Cross or heavier can knock him down / KO at 0. When the opponent can
    only afford light punches, his chip hover says "cannot knock you down this exchange" (knockdowns need a medium or heavy crit).
-   Numbers from TUNE (tired, tiredHit, stBack, breathe, hurt, kdLight), never typed in. Test: the TIRED and HEAD hovers carry
+   STAMINA chip (owner: "how to damage his stamina?") -> HE PAYS every answer (block / slip / step back 1, a trade the punch's
+   cost, clinch 2) / HE PAYS +1 to press / BODY HURT (half) = no stamina back / RESTS +4 if he leads with no punch / YOUR BLOCKED
+   PUNCH costs you 1. Numbers from TUNE (tired, tiredHit, stBack, breathe, hurt, kdLight, pressCost, clinchCost, blockTax), never typed in. Test: the TIRED and HEAD hovers carry
    those rows (`STATEHELP tired=1 head=1`).
 11. THE COMBINATION'S LIMITS ON THE SLOTS (the owner, 3 Dec: "can i throw 4 punches?" - the four empty slots look alike and the
    limit is only in the small line above the hand). With comboMax punches in (the feint counts), the empty slots read

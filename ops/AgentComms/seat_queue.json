@@ -5207,6 +5207,24 @@
    "answered_at": "2026-12-01 08:40",
    "answer": "research/PERSONA1_DOLA.md",
    "seen_by_claude": true
+  },
+  {
+   "id": "SQ357",
+   "seat": "kalli",
+   "brief": "research/MECHMINE1_BRIEF.md",
+   "stem": "MECHMINE1_BRIEF_KALLI",
+   "status": "queued",
+   "queued_at": "2026-12-03 01:07",
+   "tries": 0
+  },
+  {
+   "id": "SQ358",
+   "seat": "dola",
+   "brief": "research/MECHMINE1_BRIEF.md",
+   "stem": "MECHMINE1_BRIEF_DOLA",
+   "status": "queued",
+   "queued_at": "2026-12-03 01:07",
+   "tries": 0
   }
  ]
 }

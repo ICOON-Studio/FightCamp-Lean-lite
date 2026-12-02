@@ -16,6 +16,8 @@ HUD
    main screen.
 5. The after-exchange screen (his "i dont like this"): the hand disappears and leaves ~40% of the screen empty navy with a giant
    yellow CONTINUE floating in it; the exchange he just watched is a strip of small rows.
+6b. (owner, 3 Dec) "the fight should be bigger, the hud uses a lot of unecessary space, those bars can be reformed to a small
+   metter with just the numbers": the ring is ~45% of the screen; the bars, chips and panels take the rest.
 EFFECTS
 6. An ordinary landed punch gets nothing: no impact at the glove, no hit-stop, no head snap, no ring kick. Only 11 "moments"
    (crit, knockdown, guard broken...) get an effect.
