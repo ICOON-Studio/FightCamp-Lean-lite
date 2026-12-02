@@ -46,3 +46,24 @@ Iron 55 but Ghost 41-45; + the clincher's own breather (clinchNoBack 2, clinchBa
 n=60 study of a counterweight before it goes ON (CLINCHLEAD1).
 
 FEINT1 DONE
+
+## CLINCH2 - the clinch redesigned (owner: "THEN YOU HAVE NOT DESIGN THE MECHANISM CORRECTLY")
+He was right: the clinch's only reward was the lead, so with his ruling it was a dead card (0.2 a bout) and the balance had
+rested on a side effect (both men +2 stamina, which Iron lived on). Redesign = what holding is in boxing, a SURVIVAL move:
+it stops his combination, the referee breaks them at Mid, ONLY the man who held gets his breath (clinchNoBack 2,
+clinchBack 3) and clears his head (clinchHead N), the leader keeps the lead (clinchLead 0, his ruling), and holding has a
+price - the referee warns at the 2nd hold of a round and takes a POINT at the 3rd (holdWarn 3). The bot prices a lost
+point (BOT.ded 15). Commit 49a2ee0a6; no-tune sim identical, check 105 ok.
+Study (feint B cap 1 in every run, n=60 a pairing, seeds 30-33, `ops/research/s593_clinch/study/`), Silk / Iron / Ghost:
+| | s30 | s31 | s32 | s33 | clinches a bout |
+|---|---|---|---|---|---|
+| feint only, old clinch | 52/54/44 | 52/51/47 | 59/45/46 | 48/51/51 | 1.5 |
+| his ruling alone | 56/42/51 | 51/43/55 | 63/44/44 | 54/45/51 | 0.2 |
+| **CLINCH2, head 4** | **53/48/49** | **57/43/50** | **57/51/42** | **51/51/48** | **1.7** |
+| CLINCH2, head 6 | 60/42/48 | 60/42/48 | 59/42/49 | 51/50/48 | 2.7 |
+| CLINCH2, head 8 | 53/47/50 | 63/38/49 | 55/51/44 | 58/48/45 | 4.0 |
+| head 6, warning at the 1st, point at the 2nd | 58/40/53 | 62/43/46 | 61/42/46 | 50/52/48 | 2.1 |
+CLINCH2 head 4: pairings 47-62 (Silk v Iron 62 on s31; the feint-only base has 60), fixed lines 9-11% (base 12),
+early 27-37%. CHOSEN: `clinchLead:0, clinchNoBack:2, clinchBack:3, clinchHead:4, holdWarn:3` with the feint
+`feint:1, feintOpen:2, feintCap:1`. Goes ON with the page wiring (the page and version.js are ANSWERPICS1's today): the
+referee's warning and point need an effect (fx.js), the feint a card.

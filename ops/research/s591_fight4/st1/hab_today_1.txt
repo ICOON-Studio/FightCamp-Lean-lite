@@ -1,0 +1,11 @@
+FIGHT4_HABITS n=80 seed=30 tune=- (each habit on the level-1 bot v the plain level-1 bot; bar 42-58)
+HABIT blockFirst: wins 29% of 480; silk 35% (v iron 49%, v ghost 21%); iron 18% (v silk 19%, v ghost 16%); ghost 35% (v silk 13%, v iron 58%); ending early 25%
+METRICS blockFirst: punches/bout=61.16 steps/lead=0.464 leadChanges/bout=15.11 ms/lead=8.16 maxMs=134.45 seconds/bout=0.248
+LATE blockFirst: {"iron":{"leads":1910,"late":180,"next":173,"better":74},"ghost":{"leads":2691,"late":309,"next":304,"better":93},"silk":{"leads":2852,"late":471,"next":463,"better":186}}
+HABIT readLine: wins 54% of 480; silk 68% (v iron 73%, v ghost 63%); iron 43% (v silk 29%, v ghost 58%); ghost 52% (v silk 51%, v iron 53%); ending early 43%
+METRICS readLine: punches/bout=57.11 steps/lead=0.589 leadChanges/bout=18.18 ms/lead=9.11 maxMs=48.26 seconds/bout=0.266
+LATE readLine: {"iron":{"leads":1860,"late":186,"next":179,"better":30},"ghost":{"leads":2177,"late":400,"next":391,"better":69},"silk":{"leads":2201,"late":592,"next":573,"better":107}}
+HABIT saver: wins 46% of 480; silk 44% (v iron 48%, v ghost 39%); iron 50% (v silk 39%, v ghost 62%); ghost 44% (v silk 50%, v iron 39%); ending early 36%
+METRICS saver: punches/bout=56.75 steps/lead=0.578 leadChanges/bout=17.73 ms/lead=10.21 maxMs=65.09 seconds/bout=0.316
+LATE saver: {"iron":{"leads":1798,"late":256,"next":248,"better":53},"ghost":{"leads":2352,"late":401,"next":387,"better":90},"silk":{"leads":2471,"late":638,"next":622,"better":149}}
+(398 s)

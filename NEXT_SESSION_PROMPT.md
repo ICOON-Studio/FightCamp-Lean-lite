@@ -1,3 +1,38 @@
+# S594 handover (written 2026-12-02 08:30, S593 - Opus 5.5)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then `ops/research/S593_DIGEST.md` (his eight
+lines and what each became, the traps). The METHOD lines of the S592 and S591 pages below still hold.
+
+## METHOD (S593, his marks): CARD ART = OUR RIG'S POSE, RESTYLED WITH NO REFERENCE IMAGE. The jab reference image made Ludo copy a jab on every repaint (5 failed rear-hook rounds). Render the arm shape from our rig (pics2d_anim.gd south=blue yaw=-20 set=e), restyle with `ludo image edit --image-type generic` and NO `--reference-image`, then a second edit naming who is hit. Never a sixth round on the same source.
+## METHOD (S593): FIGHT MOMENTS ARE EFFECTS AND ICONS, NOT SENTENCES ("deckbuilding games ... do not use the text like that") - proto/twohands/fx.js.
+## WORKERS: launch console workers with `ops\Tools\claude_cm.ps1` through run_in_terminal as always; if the auto-mode check refuses, tell him in one line and ask - never send him a command to run (S593: "you opened console windows on the previous session").
+
+## S594: DO THESE FIRST
+1. COLLECT: ANSWERPICS1 (tab "ANSWERPICS1 worker"; `docs/ANSWERPICS1_RESULT.md`; it owns `fight4.html` + `version.js`,
+   uncommitted edits were in the tree at S593's end), MMACRIT1-B (tab "MMACRIT1-B critic"; with A's 6/5 -> FIGHT4MMA1 =
+   the map revised), RUNDESIGN2 (tab "RUNDESIGN2 worker"; `docs/RUNDESIGN2_RESULT.md`; then two FRESH critics).
+   Close each finished tab (`stop_terminal_tab close`): ~0.5 GB each; he plays ArcheAge beside us.
+2. THE FIGHT PAGE IN ONE PASS (after ANSWERPICS1): `ops/research/FIGHT4CLEAR1_S593.md` (speed pips on every card,
+   punches not thrown greyed "stopped", a trade as one beat with the faster punch first, the lead's cause as an effect, no
+   word "answer", the press window named by its real cause) + FX1 (`fx.js` moments) + the beat box of mock-up v3 +
+   turn ON `feint:1,feintOpen:2,feintCap:1` and `clinchLead:0,clinchNoBack:2,clinchBack:3,clinchHead:4,holdWarn:3`
+   (`docs/FEINT1_RESULT.md`) with a Feint card for the player and the referee's warning / point as effects. A version
+   line + changelog; play it in Edge at 1920x945 like a player; then two fresh critics on feint + clinch (8/8).
+3. His board question Q-S294-365 (mock-up v3: build it like this?) - quote his answer.
+4. CARDPOSE2 (tried again at S593's end, `E:/FightCamp/tmp/cards3/sheet.png`): the LEAD HOOK in our clip swings high
+   and wide over the top at every moment (-0.20 .. 0.0 s) - an animation fix, not a card fix. The UPPERCUT render at -0.04 s
+   (yaw -20, set e) is good (Silk crouched in, glove rising under the chin) but the no-reference restyle leans him back and
+   makes Iron a head taller (rawg/upper2-*, 2 rounds) - next: crop tighter on the arm and chin, or restyle with a hard
+   'his upper body leans FORWARD into the punch' line. No OVERHAND take exists (pics2d_anim_more.gd: the page borrows the
+   rear hook) - the overhand card waits for an overhand animation.
+5. The roll at half size is rendered in `E:/FightCamp/wt_tmp/ROLLHALF/` (Mid reads, Close overlaps): merge into
+   img/anim + img/layers with anim_web.py + layers_cut.py once the page is free; Close needs the Philly lean out.
+
+## State at the end of S593
+- `fight4.html` untouched by S593 (ANSWERPICS1's). Rules: FEINT1 + CLINCH2 switches OFF; Arena's stVal / breathVal OFF.
+  `fight4_check` 105 ok; no-tune sim identical to S592.
+- Godot game untouched: no export.
+
 # S593 handover (written 2026-12-02 05:40, S592 - Fable 5.2)
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then `ops/research/S592_DIGEST.md` (what was

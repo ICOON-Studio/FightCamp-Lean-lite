@@ -8,9 +8,9 @@ Updated 2026-12-02 by claude S294.
 
 ## Now
 
-**S592 — ?** *(claude)*
+**S593 — ?** *(claude)*
 
-S592 (2 Dec): his board answer on the fight - 'Good, keep going' - and three marks on the hook / uppercut card pictures ('wtf is this it doesnt connec', 'same doesntconnect', 'not good'). CAUSE FOUND: in our own contact frames the hit man still holds his guard, so the repaint copied a blocked punch on every head punch. NINE CARD PICTURES REMADE with the glove on the face (hook, rear hook, uppercut, check hook, cross, overhand, jab, stiff jab, take it), each opened at full size; the fight-screen mock-up rebuilt with them and asked on the board (Q-S294-364). COLLECTED: Arena's bot work (three OFF switches, the no-steps man 50 -> 48, bar 42: stays OFF), the bought pack's answers looked at (slip and blocks read at Long and Mid; the roll bends too deep), the two design result pages. STARTED: critics on the kicks / wrestling design and on the design behind the fight (one done: 5-7, another round), the pack's slips and blocks onto the fight page, Arena on the bot that budgets stamina. MEASURED: the bot knowing 'he reads my first punch' does not beat that man (53 -> 50-51): it needs a rule or a card, not a setting.
+S593 (2 Dec): freed memory for his game (stopped six finished workers, 1.2 -> 5.3 GB). His marks all acted on: fight-screen mock-up v3 (the announcer line and the last exchange BEAT BY BEAT for both men back, cooldown pile, no word 'answer'; Q-S294-365); the rear hook card remade from OUR rig (root cause: the jab reference image made Ludo copy a jab every time; method: render the L arm, restyle with no reference, then land it) - even heights (set e), no hump; the roll at half size (Mid reads, Close still overlaps); FX1 effects layer (fx.js + fx_demo.html: slammed title, flash, burst, cards as icons - his 'deckbuilding games ... do not use the text like that'). FEINT1 built OFF and measured: B with one feint a round takes readLine 53 -> 44, feinter 48, styles 49-53. His clinch ruling: alone it killed the clinch and Iron; CLINCH2 redesign (survival move, head 4, referee warns then takes a point) keeps every style 42-58 on four seeds. Both go ON with the page wiring after ANSWERPICS1. Collected: Arena FIGHT4ST1 (OFF), ROADCRIT1 A+B (under 8), MMACRIT1-A (under 8). Launched: MMACRIT1-B, RUNDESIGN2.
 
 ## Next
 
@@ -481,3 +481,4 @@ LATER IN S500 (main 20f803461, after his two notes on the fight): (a) his "can y
 |  |  | **S590**  |  |  | *none yet* |  |
 |  |  | **S591**  |  |  | *none yet* |  |
 |  |  | **S592**  |  |  | *none yet* |  |
+|  |  | **S593**  |  |  | *none yet* |  |

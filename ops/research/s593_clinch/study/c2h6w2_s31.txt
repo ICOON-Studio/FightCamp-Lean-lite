@@ -1,0 +1,25 @@
+FIGHT4_SIM n=60 seed=31 level=1 N=60 tune=feint:1,feintOpen:2,feintCap:1,clinchLead:0,clinchNoBack:2,clinchBack:3,holdWarn:3,clinchHead:6,holdWarn:2 bouts=360 (73 s)
+win %: silk 62%, iron 43%, ghost 46%; ending early 33%, draws 0%
+how: the judges 57%, knockout 31%, the judges (level on rounds: more damage done) 10%, 3 knockdowns 1%, body shot 0%
+a bout: knockdowns 0.8, crits a man 5.4, lead changes 14.4 of 27.6 exchanges, breaths 0.7, clinches 2.1, guard breaks 0.6, stamina left at the end 18%
+the lead: silk 53%, iron 42%, ghost 55%
+a man a bout: silk damage 106, thrown 35, landed 18, crits 5.4; iron damage 116, thrown 22, landed 10, crits 4.2; ghost damage 111, thrown 29, landed 16, crits 6.6
+punches 20752 (leader 15868): hit 32%, crit 19%, blocked 17%, slipped 11%, missed 21%, short 1%; body damage 12%
+answers: trade 29%, slip 26%, block 24%, roll 12%, clinch 7%, back 1%, none 1%
+windows a bout: counter 5.2, hurt 3.5, press 1.7; chosen: cover 0.4, counter 5.2, clinch 0.8, press 1.7, keep 1.2, fire 1.0, bank 0.0, stay 0.0
+leads: 3 punches 16.9, step in 8.0, 2 punches 6.8, 1 punches 3.5, step back 1.7, a breath 0.7, step only 0.1, step circle 0.1
+the leader's guard a bout: played 2.3, stopped a trade 0.0
+the corner a bout: legs 1.2, body 0.1, head 2.5
+moves a bout: before the punches 11.1, between two punches 1.7, after the last 1.2
+punches a bout: bjab 12.9, cross 11.7, hook 9.4, jab 9.2, check 5.5, bhook 5.2, rhook 4.7, over 3.5, stiff 2.9, upper 2.6
+where: ghost leads at 1 5.6, ghost leads at 2 2.9, ghost leads at 3 1.6, ghost leads at 4 0.0, iron leads at 1 4.4, iron leads at 2 2.3, iron leads at 3 0.9, silk leads at 1 4.6, silk leads at 2 3.0, silk leads at 3 2.5, silk leads at 4 0.1
+LINE random: wins 12% of 180 v the odds bot
+LINE block: wins 3% of 180 v the odds bot
+LINE slip: wins 2% of 180 v the odds bot
+LINE back: wins 1% of 180 v the odds bot
+LINE trade: wins 3% of 180 v the odds bot
+LINE clinch: wins 2% of 180 v the odds bot
+LINE combo: wins 6% of 180 v the odds bot
+LINE body: wins 0% of 180 v the odds bot
+pairs: silk v iron 63% of 120, silk v ghost 60% of 120, iron v ghost 48% of 120
+(205 s)

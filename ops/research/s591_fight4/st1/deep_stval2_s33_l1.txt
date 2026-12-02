@@ -1,0 +1,5 @@
+THINK new level 1 v deep(old value): wins 53% of 60
+THINK new level 1 v deep(old value) deep: answers block 38%, slip 19%, roll 10%, trade 10%, clinch 7%, back 10%, none 5%
+THINK new level 1 v deep(old value) deep: leads breaths 16%, punches a lead 1.99, steps 62%, stamina left 13%
+METRICS punches/bout=51.58 steps/lead=0.688 leadChanges/bout=18.55 ms/lead=34.88 maxMs=470.32
+(70 s)

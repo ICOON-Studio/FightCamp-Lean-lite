@@ -1,0 +1,25 @@
+FIGHT4_SIM n=10 seed=30 level=1 N=60 tune=stBack:0,fresh:10,breathe:6,iron.cardio:5,bot.stVal:2 bouts=60 (29 s)
+win %: silk 35%, iron 49%, ghost 66%; ending early 7%, draws 2%
+how: the judges 88%, the judges (level on rounds: more damage done) 5%, knockout 7%
+a bout: knockdowns 0.2, crits a man 3.9, lead changes 17.3 of 29.4 exchanges, breaths 4.0, clinches 2.3, guard breaks 0.3, stamina left at the end 11%
+the lead: silk 56%, iron 42%, ghost 52%
+a man a bout: silk damage 56, thrown 33, landed 13, crits 3.7; iron damage 89, thrown 20, landed 9, crits 3.5; ghost damage 75, thrown 24, landed 12, crits 4.5
+punches 3084 (leader 2589): hit 30%, crit 15%, blocked 20%, slipped 11%, missed 15%, short 9%; body damage 17%
+answers: block 30%, slip 23%, clinch 11%, trade 11%, back 10%, roll 8%, none 6%
+windows a bout: counter 5.0, hurt 2.5, press 1.6; chosen: counter 5.0, keep 1.2, press 1.0, fire 0.7, bank 0.6, cover 0.5, stay 0.1, clinch 0.2
+leads: 3 punches 11.7, step in 10.3, 2 punches 9.9, a breath 4.0, 1 punches 3.0, step back 2.9, step only 0.8, step circle 0.1
+the leader's guard a bout: played 2.1, stopped a trade 0.0
+the corner a bout: legs 1.9, body 0.2, head 1.9
+moves a bout: before the punches 15.4, between two punches 1.8, after the last 1.9
+punches a bout: bjab 13.4, cross 10.8, jab 10.6, hook 5.3, bhook 3.8, stiff 3.7, rhook 3.6, over 3.3, check 2.1, upper 1.6
+where: ghost leads at 1 3.9, ghost leads at 2 3.8, ghost leads at 3 2.6, iron leads at 1 4.0, iron leads at 2 2.4, iron leads at 3 1.8, silk leads at 1 2.0, silk leads at 2 3.6, silk leads at 3 3.4, silk leads at 4 1.9
+LINE random: wins 7% of 27 v the odds bot
+LINE block: wins 15% of 27 v the odds bot
+LINE slip: wins 22% of 27 v the odds bot
+LINE back: wins 15% of 27 v the odds bot
+LINE trade: wins 0% of 27 v the odds bot
+LINE clinch: wins 19% of 27 v the odds bot
+LINE combo: wins 15% of 27 v the odds bot
+LINE body: wins 15% of 27 v the odds bot
+pairs: silk v iron 40% of 20, silk v ghost 30% of 20, iron v ghost 38% of 20
+(74 s)

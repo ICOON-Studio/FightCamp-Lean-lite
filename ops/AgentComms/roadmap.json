@@ -3,14 +3,14 @@
  "updated": "2026-12-02",
  "author": "claude S294",
  "now": {
-  "id": "S592",
+  "id": "S593",
   "owner": "claude",
   "updated": "2026-12-02",
-  "summary": "S592 (2 Dec): his board answer on the fight - 'Good, keep going' - and three marks on the hook / uppercut card pictures ('wtf is this it doesnt connec', 'same doesntconnect', 'not good'). CAUSE FOUND: in our own contact frames the hit man still holds his guard, so the repaint copied a blocked punch on every head punch. NINE CARD PICTURES REMADE with the glove on the face (hook, rear hook, uppercut, check hook, cross, overhand, jab, stiff jab, take it), each opened at full size; the fight-screen mock-up rebuilt with them and asked on the board (Q-S294-364). COLLECTED: Arena's bot work (three OFF switches, the no-steps man 50 -> 48, bar 42: stays OFF), the bought pack's answers looked at (slip and blocks read at Long and Mid; the roll bends too deep), the two design result pages. STARTED: critics on the kicks / wrestling design and on the design behind the fight (one done: 5-7, another round), the pack's slips and blocks onto the fight page, Arena on the bot that budgets stamina. MEASURED: the bot knowing 'he reads my first punch' does not beat that man (53 -> 50-51): it needs a rule or a card, not a setting.",
-  "last_working_commit": "799650a8b",
+  "summary": "S593 (2 Dec): freed memory for his game (stopped six finished workers, 1.2 -> 5.3 GB). His marks all acted on: fight-screen mock-up v3 (the announcer line and the last exchange BEAT BY BEAT for both men back, cooldown pile, no word 'answer'; Q-S294-365); the rear hook card remade from OUR rig (root cause: the jab reference image made Ludo copy a jab every time; method: render the L arm, restyle with no reference, then land it) - even heights (set e), no hump; the roll at half size (Mid reads, Close still overlaps); FX1 effects layer (fx.js + fx_demo.html: slammed title, flash, burst, cards as icons - his 'deckbuilding games ... do not use the text like that'). FEINT1 built OFF and measured: B with one feint a round takes readLine 53 -> 44, feinter 48, styles 49-53. His clinch ruling: alone it killed the clinch and Iron; CLINCH2 redesign (survival move, head 4, referee warns then takes a point) keeps every style 42-58 on four seeds. Both go ON with the page wiring after ANSWERPICS1. Collected: Arena FIGHT4ST1 (OFF), ROADCRIT1 A+B (under 8), MMACRIT1-A (under 8). Launched: MMACRIT1-B, RUNDESIGN2.",
+  "last_working_commit": "eceec0fcd",
   "verified_playable": "fight4.html v0.591.10 unchanged by this session (the page is owned by ANSWERPICS1 until it lands); fight4_check 105 ok after Arena's merge; the no-tune fight output identical before and after.",
   "incomplete_blocked": "His answer to Q-S294-364 (the mock-up) and his look at the nine remade card pictures. Running, not collected: ANSWERPICS1, ROADCRIT1-A, MMACRIT1-A, Arena FIGHT4ST1. MMACRIT1-B not launched. The road scored 5-7 by its first critic: another round. The roll from the pack needs a new bake at half size (his game closed). The man who reads the first punch: 53%, a design item.",
-  "next_action": "FIRST (S593): his answer to Q-S294-364 and his marks on the new card sheet; collect ANSWERPICS1 (open its six shots), ROADCRIT1-A, MMACRIT1-A, Arena FIGHT4ST1; launch MMACRIT1-B on Opus. THEN: the road map revised by its critics (RUNDESIGN2) and two fresh critics; picture cards + HUD on the page on his yes; the roll at half size; the feint design item.",
+  "next_action": "FIRST (S594): collect ANSWERPICS1 (it owns fight4.html + version.js), MMACRIT1-B, RUNDESIGN2. THEN on fight4.html in one pass: FIGHT4CLEAR1 (ops/research/FIGHT4CLEAR1_S593.md - speed pips, punches not thrown, the trade as one beat, the lead cause, no 'answer' word, the press cause) + FX1 wiring (fx.js) + turn ON feint:1,feintOpen:2,feintCap:1 and clinchLead:0,clinchNoBack:2,clinchBack:3,clinchHead:4,holdWarn:3 (docs/FEINT1_RESULT.md), with a Feint card and the referee's warning as effects; then two fresh critics on feint + clinch. Card art: lead hook / uppercut / overhand need our animation's pose (lead hook arm ~140 deg, uppercut leans back) - not another repaint.",
   "next_acceptance": "The card pictures as he likes them and on the page; the pack's slips and blocks in play; both design maps at 8 / 8 from two fresh critics or revised.",
   "awaiting_operator": "Q-S294-364 on the board: the fight page with picture cards and a new HUD - build it like the mock-up? Your eyes on the nine remade card pictures (review board, S592). The fight to play: 127.0.0.1:8797/fight4.html (Ctrl+F5).",
   "what": "EARLIER: S592 (2 Dec): his board answer on the fight - 'Good, keep going' - and three marks on the hook / uppercut card pictures ('wtf is this it doesnt connec', 'same doesntconnect', 'not good'). CAUSE FOUND: in our own contact frames the hit man still holds his guard, so the repaint copied a blocked punch on every head punch. NINE CARD PICTURES REMADE with the glove on the face (hook, rear hook, uppercut, check hook, cross, overhand, jab, stiff jab, take it), each opened at full size; the fight-screen mock-up rebuilt with them and asked on the board (Q-S294-364). COLLECTED: Arena's bot work (three OFF switches, the no-steps man 50 -> 48, bar 42: stays OFF), the bought pack's answers looked at (slip and blocks read at Long and Mid; the roll bends too deep), the two design result pages. STARTED: critics on the kicks / wrestling design and on the design behind the fight (one done: 5-7, another round), the pack's slips and blocks onto the fight page, Arena on the bot that budgets stamina. MEASURED: the bot knowing 'he reads my first punch' does not beat that man (53 -> 50-51): it needs a rule or a card, not a setting. S591: he steered on the page - \"make the resolution of beats more clear, you had it better on previous version i beleive\": THE EXCHANGE IS BEAT BY BEAT (v0.591.1) - one numbered tile a beat under the cards: whose card, the result in big letters (green good for him, red bad), the damage and where, what met it and the roll; the beat whose picture plays is lit and gets its result after the punch; TRADE / COUNTER / FIRES BACK / PRESSES ON tags; the lead is the last tile. TRADE PICTURES (v0.591.2, the animation item): the draw order follows the take (tools/layers_front.py reads who was in front from the shipped pictures, 20 runs -> img/layers/front.json): a jab passes behind his head, a cross lands in front, body punches behind his ribs; jab against jab (both behind) keeps the old order. Arena FIGHT4POS1 still running at the end (combined switches: plainOnly 45% / 40% overall, Silk's plain-only pairings still 61%); John has not answered (OUTBOX1, GENRE1). FIGHT4ST1 briefed for Arena (TASK_FIGHT4ST1.md), not launched."
@@ -2628,6 +2628,12 @@
    "date": "2026-12-02",
    "what": "S592 (2 Dec): his board answer on the fight - 'Good, keep going' - and three marks on the hook / uppercut card pictures ('wtf is this it doesnt connec', 'same doesntconnect', 'not good'). CAUSE FOUND: in our own contact frames the hit man still holds his guard, so the repaint copied a blocked punch on every head punch. NINE CARD PICTURES REMADE with the glove on the face (hook, rear hook, uppercut, check hook, cross, overhand, jab, stiff jab, take it), each opened at full size; the fight-screen mock-up rebuilt with them and asked on the board (Q-S294-364). COLLECTED: Arena's bot work (three OFF switches, the no-steps man 50 -> 48, bar 42: stays OFF), the bought pack's answers looked at (slip and blocks read at Long and Mid; the roll bends too deep), the two design result pages. STARTED: critics on the kicks / wrestling design and on the design behind the fight (one done: 5-7, another round), the pack's slips and blocks onto the fight page, Arena on the bot that budgets stamina. MEASURED: the bot knowing 'he reads my first punch' does not beat that man (53 -> 50-51): it needs a rule or a card, not a setting.",
    "digest": "ops/research/S592_DIGEST.md"
+  },
+  {
+   "id": "S593",
+   "date": "2026-12-02",
+   "what": "S593 (2 Dec): freed memory for his game (stopped six finished workers, 1.2 -> 5.3 GB). His marks all acted on: fight-screen mock-up v3 (the announcer line and the last exchange BEAT BY BEAT for both men back, cooldown pile, no word 'answer'; Q-S294-365); the rear hook card remade from OUR rig (root cause: the jab reference image made Ludo copy a jab every time; method: render the L arm, restyle with no reference, then land it) - even heights (set e), no hump; the roll at half size (Mid reads, Close still overlaps); FX1 effects layer (fx.js + fx_demo.html: slammed title, flash, burst, cards as icons - his 'deckbuilding games ... do not use the text like that'). FEINT1 built OFF and measured: B with one feint a round takes readLine 53 -> 44, feinter 48, styles 49-53. His clinch ruling: alone it killed the clinch and Iron; CLINCH2 redesign (survival move, head 4, referee warns then takes a point) keeps every style 42-58 on four seeds. Both go ON with the page wiring after ANSWERPICS1. Collected: Arena FIGHT4ST1 (OFF), ROADCRIT1 A+B (under 8), MMACRIT1-A (under 8). Launched: MMACRIT1-B, RUNDESIGN2.",
+   "commit": "eceec0fcd"
   }
  ],
  "blocked_on_operator": [],
@@ -5546,7 +5552,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-02",
+  "updated": "2026-12-02 09:40 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5771,7 +5777,11 @@
    "S590C": "S590: a hurt pressure fighter sees red (harder, wilder) - the first personality trigger, from Dola's answer",
    "S590B": "S590: the Guard goes with two punches - the out-fighter v pressure fighter pairing back to 55% (it was 62)",
    "S590A": "S590: Arena's planning study collected - the rule works for a planning bot (66%), waits for a bot that budgets stamina",
-   "S590E": "S590: fight pictures - a glove that passes behind the head is drawn whole"
+   "S590E": "S590: fight pictures - a glove that passes behind the head is drawn whole",
+   "FIGHT4CLEAR1": "Fight page explains itself: speed on every card, punches that were not thrown, a trade as one beat, the lead's cause, effects instead of sentences - after the picture worker hands the page back",
+   "FEINTON": "Turn ON the Feint (once a round) and the new clinch (survival move, referee warns then takes a point) with the page - both measured in balance",
+   "FEINTCRIT": "Two fresh critics on the feint and the new clinch (8 depth / 8 play)",
+   "CARDPOSE2": "Card pictures for the lead hook, uppercut and overhand from a better pose of our fighter (the lead hook arm is too open, the uppercut leans back)"
   },
   "working_now": [
    {
@@ -5787,31 +5797,49 @@
     "run": "GENRE1"
    },
    {
+    "title": "Two fresh critics score the fight with kicks, wrestling and submissions (8 on depth and 8 on play needed)",
+    "who": "critic A DONE (balance 4, whole 6/5); critic B running (terminal tab MMACRIT1-B critic)",
+    "started": "2026-12-02T05:20",
+    "run": "MMACRIT1"
+   },
+   {
     "title": "Fight page: slips and blocks at long and middle range drawn from the bought boxing pack",
     "who": "Opus console worker (terminal tab ANSWERPICS1 worker)",
     "started": "2026-12-02T05:26",
     "run": "ANSWERPICS1"
    },
    {
-    "title": "Two fresh critics score the fight with kicks, wrestling and submissions (8 and 8 needed) - the first is running, the second not started",
-    "who": "Opus console worker (terminal tab MMACRIT1-A critic)",
-    "started": "2026-12-02T05:20",
-    "run": "MMACRIT1"
-   },
-   {
-    "title": "Two fresh critics score the design behind the fight - the first gave 5 to 7 (another round), the second is running",
-    "who": "Opus console worker (terminal tab ROADCRIT1-A critic)",
-    "started": "2026-12-02T05:26",
-    "run": "ROADCRIT1"
-   },
-   {
-    "title": "New fight: the house bot must budget stamina (so the planning rules can be judged)",
-    "who": "Arena (cloud; chat 01a234cc in the built-in browser pane)",
-    "started": "2026-12-02T05:28",
-    "run": "FIGHT4ST1"
+    "title": "The road between bouts revised by its two critics (the hurt fades, the dangerous man never skips a bout, two-day weeks, his camp reacts) and re-measured",
+    "who": "Opus console worker (terminal tab RUNDESIGN2 worker)",
+    "started": "2026-12-02T08:00",
+    "run": "RUNDESIGN2"
    }
   ],
   "next": [
+   {
+    "id": "FIGHT4CLEAR1",
+    "who": "Claude",
+    "title": "Fight page explains itself: speed on every card, punches that were not thrown, a trade as one beat, the lead's cause, effects instead of sentences - after the picture worker hands the page back",
+    "after": "ANSWERPICS1"
+   },
+   {
+    "id": "FEINTON",
+    "who": "Claude",
+    "title": "Turn ON the Feint (once a round) and the new clinch (survival move, referee warns then takes a point) with the page - both measured in balance",
+    "after": "FIGHT4CLEAR1"
+   },
+   {
+    "id": "FEINTCRIT",
+    "who": "Opus console worker",
+    "title": "Two fresh critics on the feint and the new clinch (8 depth / 8 play)",
+    "after": "FEINTON"
+   },
+   {
+    "id": "CARDPOSE2",
+    "who": "Claude",
+    "title": "Card pictures for the lead hook, uppercut and overhand from a better pose of our fighter (the lead hook arm is too open, the uppercut leans back)",
+    "after": ""
+   },
    {
     "id": "CARDHUD1",
     "who": "Claude",
@@ -5822,30 +5850,6 @@
     "id": "CARDEYES2",
     "who": "operator",
     "title": "Your eyes: nine card pictures remade so the punch lands, and the fight-screen mock-up with them (question on the board)",
-    "after": ""
-   },
-   {
-    "id": "RUNDESIGN2",
-    "who": "Claude",
-    "title": "The design behind the fight, revised by its critics (a hurt not rested gets worse, first bout before the first week), then two fresh critics",
-    "after": "ROADCRIT1"
-   },
-   {
-    "id": "MMACRIT1B",
-    "who": "Opus console worker",
-    "title": "The second critic on kicks / wrestling / submissions (design and play)",
-    "after": ""
-   },
-   {
-    "id": "ROLLHALF",
-    "who": "Claude",
-    "title": "The pack's roll re-baked at half size (today it folds to belt height) - renders only with your game closed",
-    "after": "ANSWERPICS1"
-   },
-   {
-    "id": "FEINT1",
-    "who": "Claude",
-    "title": "The man who always reads the first punch wins 53%: a design answer (a feint, or the first read paying less) - probe first",
     "after": ""
    },
    {
@@ -6526,6 +6530,47 @@
   },
   "done_recently": [
    {
+    "id": "S593-RHOOK",
+    "who": "Claude",
+    "title": "Rear hook card from our own fighter: a real hook, the glove lands, even heights, no hump (your four marks)",
+    "after": ""
+   },
+   {
+    "id": "S593-FEINT",
+    "who": "Claude",
+    "title": "The Feint card built and measured (off until the page shows it): the first-punch reader 53% -> 44%",
+    "after": ""
+   },
+   {
+    "id": "S593-CLINCH",
+    "who": "Claude",
+    "title": "The clinch redesigned after your ruling: a survival move, no lead, the referee takes a point for the third hold - balanced on four seeds",
+    "after": ""
+   },
+   {
+    "id": "S593-FX",
+    "who": "Claude",
+    "title": "Big moments as effects and icons (fx.js demo): HE IS OPEN, YOU ARE HURT, HE MISSED, DOWN",
+    "after": ""
+   },
+   {
+    "id": "S593-ROLL",
+    "who": "Claude",
+    "title": "The roll at half size: dips to the shoulder, not the belt (Close still overlaps)",
+    "after": ""
+   },
+   {
+    "id": "S593-ARENA",
+    "who": "agent",
+    "title": "Arena's stamina-budget bot collected (off): it beats the deep bot",
+    "after": ""
+   },
+   {
+    "title": "Two fresh critics score the design behind the fight - the road of 7 bouts (8 on depth and 8 on play needed)",
+    "who": "Opus console workers: critic A DONE (balance 3, week 4/5, road 5/5), critic B DONE (balance 4, week 5/6, road 6/7)",
+    "when": "2026-12-02"
+   },
+   {
     "id": "S592-CARDS",
     "who": "Claude",
     "title": "Card pictures: nine head punches remade so the glove lands on the face (your marks: doesnt connect)",
@@ -6565,78 +6610,6 @@
     "id": "FIGHT4MMA0",
     "who": "Console worker",
     "title": "Kicks, wrestling and submissions: design and a rules test with numbers",
-    "after": ""
-   },
-   {
-    "id": "RUNDESIGN1",
-    "who": "Console worker",
-    "title": "The design behind the fight: a road of seven bouts, with a mock-up",
-    "after": ""
-   },
-   {
-    "id": "S591-BEATS",
-    "who": "Claude",
-    "title": "Fight page: the exchange is shown beat by beat (numbered tiles, big results)",
-    "after": ""
-   },
-   {
-    "id": "S591-FRONT",
-    "who": "Claude",
-    "title": "Trade pictures: the gloves go where the real punch went",
-    "after": ""
-   },
-   {
-    "id": "S590D",
-    "who": "claude",
-    "title": "S590: your corner between rounds is in - one pick (legs, body, head) and the round card, v0.590.3",
-    "after": ""
-   },
-   {
-    "id": "S590C",
-    "who": "claude",
-    "title": "S590: a hurt pressure fighter sees red (harder, wilder) - the first personality trigger, from Dola's answer",
-    "after": ""
-   },
-   {
-    "id": "S590B",
-    "who": "claude",
-    "title": "S590: the Guard goes with two punches - the out-fighter v pressure fighter pairing back to 55% (it was 62)",
-    "after": ""
-   },
-   {
-    "id": "S590A",
-    "who": "claude",
-    "title": "S590: Arena's planning study collected - the rule works for a planning bot (66%), waits for a bot that budgets stamina",
-    "after": ""
-   },
-   {
-    "id": "S590E",
-    "who": "claude",
-    "title": "S590: fight pictures - a glove that passes behind the head is drawn whole",
-    "after": ""
-   },
-   {
-    "id": "S589G",
-    "who": "claude",
-    "title": "S589: a defence card when you lead (your ask) - GUARD stops his Trade; in, with one pairing to tune, v0.589.8",
-    "after": ""
-   },
-   {
-    "id": "S589F",
-    "who": "claude",
-    "title": "S589: combos are in view (your ask) - COMBO +10 / +20 on the cards that chain, the crit shown with the combo, v0.589.7",
-    "after": ""
-   },
-   {
-    "id": "S589E",
-    "who": "claude",
-    "title": "S589: the range changes the numbers (your question) - a straight punch at full reach crits more, at Close it lands less; your cards follow your steps, v0.589.6",
-    "after": ""
-   },
-   {
-    "id": "S589A",
-    "who": "claude",
-    "title": "S589: MOVEMENT IS A CARD and goes anywhere in your combination (your ask) - up to 4 cards, 3 punches and 2 steps; balanced on both bots, v0.589.5",
     "after": ""
    }
   ],
@@ -6790,6 +6763,18 @@
     {
      "text": "Arena bot work collected (OFF)",
      "who": "agent"
+    },
+    {
+     "text": "S593",
+     "who": "claude"
+    },
+    {
+     "text": "Rear hook card from our rig",
+     "who": "claude"
+    },
+    {
+     "text": "Feint + clinch measured",
+     "who": "claude"
     }
    ],
    "now": [
@@ -6862,6 +6847,10 @@
     {
      "text": "Your look: 9 card pictures",
      "who": "operator"
+    },
+    {
+     "text": "Fight page: clarity + feint",
+     "who": "claude"
     }
    ],
    "session": "S592",
@@ -7496,8 +7485,8 @@
  },
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
- "last_working_commit": "799650a8b",
- "next_action": "FIRST (S593): his answer to Q-S294-364 and his marks on the new card sheet; collect ANSWERPICS1 (open its six shots), ROADCRIT1-A, MMACRIT1-A, Arena FIGHT4ST1; launch MMACRIT1-B on Opus. THEN: the road map revised by its critics (RUNDESIGN2) and two fresh critics; picture cards + HUD on the page on his yes; the roll at half size; the feint design item.",
+ "last_working_commit": "eceec0fcd",
+ "next_action": "FIRST (S594): collect ANSWERPICS1 (it owns fight4.html + version.js), MMACRIT1-B, RUNDESIGN2. THEN on fight4.html in one pass: FIGHT4CLEAR1 (ops/research/FIGHT4CLEAR1_S593.md - speed pips, punches not thrown, the trade as one beat, the lead cause, no 'answer' word, the press cause) + FX1 wiring (fx.js) + turn ON feint:1,feintOpen:2,feintCap:1 and clinchLead:0,clinchNoBack:2,clinchBack:3,clinchHead:4,holdWarn:3 (docs/FEINT1_RESULT.md), with a Feint card and the referee's warning as effects; then two fresh critics on feint + clinch. Card art: lead hook / uppercut / overhand need our animation's pose (lead hook arm ~140 deg, uppercut leans back) - not another repaint.",
  "next_acceptance": "The card pictures as he likes them and on the page; the pack's slips and blocks in play; both design maps at 8 / 8 from two fresh critics or revised.",
  "superseded_archive": [
   {

@@ -59,16 +59,18 @@
   },
   "FIGHT4ST1": {
    "id": "FIGHT4ST1",
-   "status": "running",
+   "status": "done",
    "seat": "arena",
-   "agent": "Arena (cloud; chat 01a234cc in the built-in browser pane)",
+   "agent": "Arena (cloud) - PR 480 collected by S593 (three-way merge with FEINT1/CLINCH2), closed",
    "started": "2026-12-02T05:28",
    "eta": "2-3 h",
    "title": "New fight: the house bot must budget stamina - value a stamina point by what it buys next exchange",
    "brief": "ops/research/TASK_FIGHT4ST1.md",
    "branch": "arena/ea734832-fightcamp-lean-lite",
    "issue": "https://arena.ai/agent/01a234cc-bc64-7324-9052-c6eaea734832",
-   "note": "S592: lands on the lite mirror (ICOON-Studio/FightCamp-Lean-lite); it edits fight4_bots.mjs - merge by hand (three-way, as POS1) onto the day's file."
+   "note": "S592: lands on the lite mirror (ICOON-Studio/FightCamp-Lean-lite); it edits fight4_bots.mjs - merge by hand (three-way, as POS1) onto the day's file.",
+   "reconciled": "2026-12-02 09:40 board_reconcile: PR #480 open - collect it",
+   "landed": "2026-12-02T08:20"
   },
   "RUNDESIGN2": {
    "id": "RUNDESIGN2",

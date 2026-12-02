@@ -1,0 +1,25 @@
+FIGHT4_SIM n=60 seed=30 level=1 N=60 tune=feint:1,feintOpen:2,feintCap:1,clinchLead:0 bouts=360 (105 s)
+win %: silk 56%, iron 42%, ghost 51%; ending early 31%, draws 0%
+how: knockout 31%, the judges 59%, the judges (level on rounds: more damage done) 9%, 3 knockdowns 1%
+a bout: knockdowns 0.7, crits a man 5.4, lead changes 15.6 of 27.3 exchanges, breaths 1.0, clinches 0.2, guard breaks 0.6, stamina left at the end 14%
+the lead: silk 53%, iron 42%, ghost 55%
+a man a bout: silk damage 101, thrown 36, landed 17, crits 5.4; iron damage 111, thrown 23, landed 10, crits 4.1; ghost damage 111, thrown 31, landed 16, crits 6.8
+punches 21402 (leader 16288): hit 30%, crit 18%, blocked 19%, slipped 10%, missed 21%, short 1%; body damage 12%
+answers: trade 31%, block 28%, slip 26%, roll 11%, back 1%, none 1%, clinch 1%
+windows a bout: counter 5.3, hurt 3.3, press 1.7; chosen: press 1.7, counter 5.3, keep 1.6, fire 1.0, cover 0.7, stay 0.0, clinch 0.1, bank 0.0
+leads: 3 punches 15.5, step in 6.8, 2 punches 6.5, 1 punches 4.5, step back 1.8, a breath 1.0, step only 0.1, step circle 0.0
+the leader's guard a bout: played 2.0, stopped a trade 0.0
+the corner a bout: legs 1.3, body 0.1, head 2.4
+moves a bout: before the punches 9.8, between two punches 1.6, after the last 1.1
+punches a bout: bjab 12.8, cross 10.4, jab 9.5, hook 8.7, check 5.1, bhook 4.7, rhook 4.3, stiff 3.2, over 3.0, upper 2.2
+where: ghost leads at 1 6.3, ghost leads at 2 2.3, ghost leads at 3 1.5, ghost leads at 4 0.0, iron leads at 1 4.9, iron leads at 2 1.6, iron leads at 3 0.9, iron leads at 4 0.0, silk leads at 1 5.0, silk leads at 2 2.6, silk leads at 3 2.3, silk leads at 4 0.1
+LINE random: wins 7% of 180 v the odds bot
+LINE block: wins 3% of 180 v the odds bot
+LINE slip: wins 2% of 180 v the odds bot
+LINE back: wins 4% of 180 v the odds bot
+LINE trade: wins 2% of 180 v the odds bot
+LINE clinch: wins 1% of 180 v the odds bot
+LINE combo: wins 9% of 180 v the odds bot
+LINE body: wins 1% of 180 v the odds bot
+pairs: silk v iron 60% of 120, silk v ghost 53% of 120, iron v ghost 44% of 120
+(310 s)

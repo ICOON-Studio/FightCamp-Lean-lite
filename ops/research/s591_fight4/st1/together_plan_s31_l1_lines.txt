@@ -1,0 +1,25 @@
+FIGHT4_SIM n=30 seed=31 level=1 N=60 tune=stBack:0,fresh:10,breathe:6,iron.cardio:5,bot.stVal:2,bot.breathVal:1 bouts=180 (90 s)
+win %: silk 53%, iron 44%, ghost 53%; ending early 9%, draws 0%
+how: the judges 80%, knockout 9%, the judges (level on rounds: more damage done) 11%, 3 knockdowns 1%
+a bout: knockdowns 0.2, crits a man 4.0, lead changes 16.9 of 29.1 exchanges, breaths 3.8, clinches 2.7, guard breaks 0.4, stamina left at the end 14%
+the lead: silk 58%, iron 41%, ghost 51%
+a man a bout: silk damage 56, thrown 34, landed 14, crits 3.6; iron damage 87, thrown 19, landed 8, crits 3.5; ghost damage 73, thrown 22, landed 12, crits 4.8
+punches 9062 (leader 7645): hit 29%, crit 16%, blocked 20%, slipped 11%, missed 16%, short 9%; body damage 16%
+answers: block 29%, slip 23%, clinch 12%, back 11%, trade 10%, roll 8%, none 6%
+windows a bout: counter 4.8, hurt 2.5, press 1.6; chosen: fire 0.7, bank 0.7, counter 4.7, press 0.9, keep 1.0, cover 0.5, clinch 0.3, stay 0.1
+leads: 3 punches 11.7, step in 10.3, 2 punches 9.9, a breath 3.8, 1 punches 3.1, step back 3.0, step only 0.7, step circle 0.1
+the leader's guard a bout: played 1.9, stopped a trade 0.0
+the corner a bout: legs 1.8, body 0.2, head 1.8
+moves a bout: before the punches 15.3, between two punches 1.7, after the last 2.0
+punches a bout: bjab 13.6, cross 11.4, jab 10.3, hook 5.3, stiff 4.0, bhook 3.6, over 3.2, rhook 3.2, check 1.9, upper 1.6
+where: ghost leads at 1 3.4, ghost leads at 2 4.0, ghost leads at 3 2.5, ghost leads at 4 0.0, iron leads at 1 3.0, iron leads at 2 2.9, iron leads at 3 1.8, iron leads at 4 0.0, silk leads at 1 1.9, silk leads at 2 4.0, silk leads at 3 3.6, silk leads at 4 1.9
+LINE random: wins 4% of 90 v the odds bot
+LINE block: wins 21% of 90 v the odds bot
+LINE slip: wins 8% of 90 v the odds bot
+LINE back: wins 24% of 90 v the odds bot
+LINE trade: wins 1% of 90 v the odds bot
+LINE clinch: wins 29% of 90 v the odds bot
+LINE combo: wins 26% of 90 v the odds bot
+LINE body: wins 4% of 90 v the odds bot
+pairs: silk v iron 63% of 60, silk v ghost 42% of 60, iron v ghost 52% of 60
+(255 s)

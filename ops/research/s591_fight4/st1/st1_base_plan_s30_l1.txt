@@ -1,0 +1,12 @@
+ST1 fair level=1 seed=30 n=30 tune=stBack:0,fresh:10,breathe:6,iron.cardio:5 bouts=180 (the style-table bout replica; telemetry only)
+ST1 win %: silk 56%, iron 50%, ghost 44%; ending early 32%, draws 0%
+ST1 pairs: silk v iron 60% of 60, silk v ghost 52% of 60, iron v ghost 60% of 60
+ST1 stamina at the start of an exchange by style (both men, 9974 man-exchanges): out mean 11.8, at 3 or less 19% (n=3392), press mean 9.0, at 3 or less 28% (n=3217), counter mean 10.0, at 3 or less 25% (n=3365)
+ST1 stamina at the start of an exchange, the leader only: out mean 11.7, at 3 or less 23% (n=1822), press mean 8.2, at 3 or less 33% (n=1400), counter mean 9.9, at 3 or less 28% (n=1765)
+ST1 at the start he cannot afford his best two-punch lead: out 19%, press 35%, counter 24%; cannot answer at all (st 0, or broken with no slip money): out 10%, press 18%, counter 13%
+ST1 answers: none 9%; cost 1 75%, cost 2 13%, cost 3 3% (of 4175)
+ST1 a bout: punches 57.6, breaths 4.48, movement cards 14.4, lead changes 18.6, exchanges 27.4
+ST1 the third punch of a combination (5.44 a bout): blocked 21%, hit 27%, crit 22%, miss 19%, short 2%, slipped 8%
+ST1 man-exchanges that START at 3 stamina or less: 24% - what that man did the exchange before: led12 27%, led3 25%, ledStep 16%, react2 15%, ans2 3%, press 3%
+ST1 breath/lead lock: longest breath-lead-breath run 4 exchanges (ghost breathing v iron leading)
+(48 s)
