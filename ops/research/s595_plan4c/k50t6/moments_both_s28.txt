@@ -1,0 +1,6 @@
+MOMENTS seed=28 n=300 R=8 rollouts a card (cap 2 a round a corner, hand 3)
+moments a bout (the player corner): 3.50 (off 1.74, last 0.50, def 1.26)
+one moment: best card - worst card = 18.5 points of win chance (look-ahead)
+a bout: always best 72.3 | random card 65.0 | no card (the plan) 68.3 | always worst 58.0 || SWING best-worst 14.3, best-random 7.3
+each card when dealt (look-ahead win %): Move your feet 72.6 (218), Rub the ribs 71.0 (235), Hands up 70.7 (242), Breathe 70.2 (232), Tighten up 69.2 (250), Go downstairs 69.0 (243), Pick your shots 68.2 (256), Jab and move (remade) 67.6 (244), Clear his head 67.6 (229), Go get him 67.5 (252), Sit down on it 66.3 (239), Tie him up 64.6 (254), Jab and move 63.0 (256)
+(345 s)

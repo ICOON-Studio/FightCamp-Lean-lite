@@ -1,0 +1,5 @@
+SPREAD seed=23 tag= K=20 nE=8 PT {"follow":0.85,"gassed":1,"momAtk":0,"momDef":0,"deckX":0,"ans":1,"tilt":0.2,"feet":1,"info":0,"coach":1,"cardMin":4,"cardLen":0,"defBot":0,"reads":0,"maxReads":2,"readAttr":"timing","calls":2,"callLen":3,"moments":1,"momCap":2,"hand":3,"adapt":0.5,"free":2,"skill":0.9,"lostSwitch":2}
+silk: mean 48.1 | observed SD 7.7 | dice SD 5.9 | TRUE SD 4.9 | best 61.1 worst 38.9 | sensible 41.7 / 57.6 / 44.4
+iron: mean 49.9 | observed SD 7.4 | dice SD 5.9 | TRUE SD 4.5 | best 62.5 worst 33.3 | sensible 62.5 / 41.7 / 56.9
+ghost: mean 51.8 | observed SD 7.6 | dice SD 5.9 | TRUE SD 4.7 | best 65.3 worst 40.3 | sensible 52.8 / 43.1 / 53.5
+ALL true SD 4.7 (best of 20 ~ +8.8 over the middle)

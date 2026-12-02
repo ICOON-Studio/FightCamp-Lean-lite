@@ -1,0 +1,387 @@
+=== silk (Jab and move) v iron (Overhand bomber): Iron by the judges
+  R1.1 Mid: Silk leads: Jab and 1 more
+  R1.1 Mid: Iron answers: Block high
+  R1.1 Mid: Silk's Jab: BLOCKED (his block 88%: rolled 53)
+  R1.1 Mid: Silk's Cross: MISS (his block 88%: rolled 92, it comes through; rolled 83 over 80%)
+  R1.1 Long: Silk steps back - Long
+  R1.1 Mid: Iron walks through it - Mid
+  R1.1 Mid: Iron has the lead (every punch was stopped)
+  R1.2 Close: Iron steps in - Close
+  R1.2 Close: Iron leads: Uppercut and 1 more
+  R1.2 Mid: Silk steps back (rolled 5 under 67%) - Mid
+  R1.2 Mid: Iron's Uppercut: FALLS SHORT
+  R1.2 Mid: Iron's Left Hook: FALLS SHORT
+  R1.2 Mid: Silk has the lead (a missed heavy punch)
+  R1.3 Mid: Silk leads: Stiff Jab
+  R1.3 Mid: Iron answers: Block high
+  R1.3 Mid: Silk's Stiff Jab: BLOCKED (his block 88%: rolled 42)
+  R1.3 Long: Silk steps back - Long
+  R1.3 Mid: Iron walks through it - Mid
+  R1.3 Mid: Iron has the lead (every punch was stopped)
+  R1.4 Close: Iron steps in - Close
+  R1.4 Close: Iron leads: Uppercut and 1 more
+  R1.4 Close: Silk answers: Block high
+  R1.4 Close: Iron's Uppercut: BLOCKED (his block 88%: rolled 65)
+  R1.4 Close: Iron's Left Hook: BLOCKED (his block 88%: rolled 16 - HIS GUARD BREAKS)
+  R1.4 Close: Iron presses
+  R1.4 Close: Iron's Uppercut: CRIT (rolled 2 under crit 48% (+20 Uppercut, -2 his Chin, +10 the ropes, +10 guard broken, +10 the press) - 26 to the head)
+  R1.4 Close: Iron has the lead (the critical hit)
+  R1.5 Close: Iron leads: Uppercut and 1 more
+  R1.5 Close: Silk answers: Clinch
+  R1.5 Mid: Silk ties him up (rolled 78 under 80%): the referee breaks them at Mid
+  R1.5 Mid: Iron has the lead (he keeps it)
+  R1.6 Close: Iron steps in - Close
+  R1.6 Close: Iron leads: Uppercut and 1 more
+  R1.6 Close: Silk answers: Block high
+  R1.6 Close: Iron's Uppercut: BLOCKED (his block 88%: rolled 80)
+  R1.6 Close: Iron's Left Hook: BLOCKED (his block 88%: rolled 24 - HIS GUARD BREAKS)
+  R1.6 Close: Silk has the lead (every punch was stopped)
+  R1.7 Close:    MOMENT Iron (def), hand plant/shots/ribs -> plays plant
+  R1.7 Close: Silk leads: Stiff Jab
+  R1.7 Close: Iron answers: Trade, Jab
+  R1.7 Mid: Silk's Stiff Jab: HIT (rolled 72 under 76% - 3 to the head - pushed back to Mid)
+  R1.7 Mid: Iron's Jab: HIT (rolled 60 under 63% - 4 to the head)
+  R1.7 Mid: Silk has the lead (a clean punch landed)
+  R1.8 Mid: Silk leads: Stiff Jab
+  R1.8 Mid: Iron answers: Trade, Jab
+  R1.8 Long: Silk's Stiff Jab: HIT (rolled 45 under 86% - 3 to the head - pushed back to Long)
+  R1.8 Long: Iron's Jab: FALLS SHORT
+  R1.8 Long: Silk has the lead (a clean punch landed)
+  R1.9 Long: Silk leads: Stiff Jab
+  R1.9 Long: Iron answers: Block high
+  R1.9 Long: Silk's Stiff Jab: BLOCKED (his block 88%: rolled 55)
+  R1.9 Mid: Iron walks through it - Mid
+  R1.9 Mid: Iron has the lead (every punch was stopped)
+  R1.10 Mid: Iron takes a breath (+4 stamina)
+  R1.10 Mid: Silk has the lead (he threw nothing)
+  R1.10 Mid: END OF ROUND 1: Iron 10-9 (points 2 v 5) - cards 9-10
+  R2.1 Mid: Silk's corner: his head, +5
+  R2.1 Mid: Iron's corner: his head, +5
+  R2.1 Close: Silk steps in - Close
+  R2.1 Close: Silk leads: Body Jab and 1 more
+  R2.1 Close: Iron answers: Trade, Uppercut
+  R2.1 Close: Silk's Body Jab: HIT (rolled 47 under 80% - 2 to the body)
+  R2.1 Close: Silk's Left Hook: CRIT (rolled 16 under crit 42% (+15 Left Hook, +6 Timing, -4 his Chin, +10 after the body punch, +15 he is punching) - 12 to the head)
+  R2.1 Close: Iron's Uppercut: HIT (rolled 57 under 60% - 12 to the head)
+  R2.1 Close: Silk has the lead (the critical hit)
+  R2.2 Close: Silk leads: Jab
+  R2.2 Close: Iron answers: Trade, Uppercut
+  R2.2 Close: Silk's Jab: HIT (rolled 67 under 80% - 3 to the head)
+  R2.2 Close: Iron's Uppercut: HIT (rolled 37 under 60% - 12 to the head)
+  R2.2 Close: Silk has the lead (a clean punch landed)
+  R2.3 Close: Silk leads: Jab
+  R2.3 Close: Iron answers: Trade, Overhand
+  R2.3 Close: Silk's Jab: HIT (rolled 44 under 80% - 3 to the head)
+  R2.3 Close: Iron's Overhand: MISS (rolled 67 over 56%)
+  R2.3 Mid: Silk steps back - Mid
+  R2.3 Mid: Silk has the lead (a clean punch landed)
+  R2.4 Mid: Silk leads: Jab and 1 more
+  R2.4 Mid: Iron answers: Trade, Overhand
+  R2.4 Mid: Silk's Jab: HIT (rolled 69 under 90% - 3 to the head)
+  R2.4 Mid: Silk's Cross: MISS (rolled 90 over 80%)
+  R2.4 Mid: Iron's Overhand: HIT (rolled 53 under 56% - 12 to the head)
+  R2.4 Mid: Silk has the lead (a clean punch landed)
+  R2.5 Mid: Silk leads: Jab and 1 more
+  R2.5 Mid: Iron answers: Trade, Overhand
+  R2.5 Mid: Silk's Jab: HIT (rolled 30 under 90% - 3 to the head)
+  R2.5 Mid: Silk's Cross: CRIT (rolled 2 under crit 37% (+10 Cross, +6 Timing, -4 his Chin, +10 behind the jab, +15 he is punching) - 9 to the head)
+  R2.5 Mid: Iron's Overhand: HIT (rolled 41 under 41% - 12 to the head - Silk's head is HURT)
+  R2.5 Mid: Silk has the lead (the critical hit)
+  R2.6 Mid:    MOMENT Silk (def), hand body/plant/tight -> plays body
+  R2.6 Mid:    MOMENT Iron (off), hand hands/tight/finish -> plays hands
+  R2.6 Mid: Silk leads: Body Jab and 1 more
+  R2.6 Mid: Iron answers: Trade, Overhand
+  R2.6 Mid: Silk's Body Jab: HIT (rolled 85 under 90% - 2 to the body)
+  R2.6 Mid: Silk's Check Hook: HIT (rolled 70 under 76% - 6 to the head)
+  R2.6 Mid: Iron's Overhand: HIT (rolled 38 under 41% - 12 to the head)
+  R2.6 Mid: Silk has the lead (a clean punch landed)
+  R2.7 Mid:    MOMENT Iron (def), hand body/feet/breathe -> plays body
+  R2.7 Mid: Silk leads: Body Jab and 1 more
+  R2.7 Mid: Iron answers: Trade, Cross
+  R2.7 Mid: Silk's Body Jab: MISS (rolled 92 over 90%)
+  R2.7 Mid: Iron's Cross: CRIT (rolled 21 under crit 28% (+10 Cross, -2 his Chin, +10 at full reach, +10 he is hurt) - 13 to the head)
+  R2.7 Mid: Silk is rocked but his chin holds (rolled 41 under 72%)
+  R2.7 Mid: it stops Silk's combination
+  R2.7 Mid: Iron has the lead (the critical hit)
+  R2.8 Mid: Iron leads: Body Jab
+  R2.8 Mid: Silk answers: Slip
+  R2.8 Mid: Iron's Body Jab: SLIPPED (his slip 54%: rolled 13)
+  R2.8 Mid: Silk counters
+  R2.8 Mid: Silk's Check Hook: MISS (rolled 96 over 76%)
+  R2.8 Mid: Silk has the lead (made him miss and countered)
+  R2.9 Mid: Silk leads: Body Jab and 1 more
+  R2.9 Mid: Iron answers: Block high
+  R2.9 Mid: Silk's Body Jab: HIT (rolled 34 under 90% - 2 to the body)
+  R2.9 Mid: Silk's Check Hook: BLOCKED (his block 88%: rolled 48)
+  R2.9 Close: Iron walks through it - Close
+  R2.9 Close: Silk has the lead (a clean punch landed)
+  R2.10 Mid: Silk steps back - Mid
+  R2.10 Mid: Silk leads: Body Jab and 1 more
+  R2.10 Mid: Iron answers: Trade, Jab
+  R2.10 Mid: Silk's Body Jab: MISS (rolled 98 over 90%)
+  R2.10 Mid: Iron's Jab: CRIT (rolled 20 under crit 23% (+5 Jab, -2 his Chin, +10 at full reach, +10 he is hurt) - 7 to the head)
+  R2.10 Mid: it stops Silk's combination
+  R2.10 Mid: Iron has the lead (the critical hit)
+  R2.10 Mid: END OF ROUND 2: Iron 10-9 (points 15 v 20) - cards 18-20
+  R3.1 Mid: Silk's corner: his head, +5
+  R3.1 Mid: Iron's corner: his legs, +4 stamina
+  R3.1 Close: Iron steps in - Close
+  R3.1 Close: Iron leads: Uppercut and 1 more
+  R3.1 Mid: Silk steps back (rolled 39 under 67%) - Mid
+  R3.1 Mid: Iron's Uppercut: FALLS SHORT
+  R3.1 Mid: Iron's Left Hook: FALLS SHORT
+  R3.1 Mid: Silk has the lead (a missed heavy punch)
+  R3.2 Mid: Silk leads: Stiff Jab
+  R3.2 Mid: Iron answers: Trade, Overhand
+  R3.2 Long: Silk's Stiff Jab: HIT (rolled 39 under 86% - 3 to the head - pushed back to Long)
+  R3.2 Long: Iron's Overhand: FALLS SHORT
+  R3.2 Out: Silk steps back - Out of reach
+  R3.2 Out: Silk has the lead (a clean punch landed)
+  R3.3 Long: Silk steps in - Long
+  R3.3 Long: Silk leads: Stiff Jab
+  R3.3 Long: Iron answers: Block high
+  R3.3 Long: Silk's Stiff Jab: BLOCKED (his block 88%: rolled 42)
+  R3.3 Out: Silk steps back - Out of reach
+  R3.3 Long: Iron walks through it - Long
+  R3.3 Long: Iron has the lead (every punch was stopped)
+  R3.4 Mid: Iron steps in - Mid
+  R3.4 Close: Iron steps in - Close
+  R3.4 Close: Iron leads: Uppercut
+  R3.4 Mid: Silk steps back (rolled 18 under 67%) - Mid
+  R3.4 Mid: Iron's Uppercut: FALLS SHORT
+  R3.4 Mid: Silk has the lead (a missed heavy punch)
+  R3.5 Mid:    MOMENT Iron (def), hand bike/hold/cut -> plays bike
+  R3.5 Mid: Silk leads: Stiff Jab
+  R3.5 Mid: Iron is caught stepping back (rolled 91 over 61%)
+  R3.5 Mid: Silk's Stiff Jab: MISS (rolled 88 over 86%)
+  R3.5 Mid: Silk has the lead (he keeps it)
+  R3.6 Mid: Silk leads: Stiff Jab
+  R3.6 Mid: Iron answers: Slip
+  R3.6 Mid: Silk's Stiff Jab: MISS (his slip 54%: rolled 72, it comes through; rolled 88 over 86%)
+  R3.6 Mid: Silk has the lead (he keeps it)
+  R3.7 Mid: Silk leads: Stiff Jab
+  R3.7 Mid: Iron answers: Block high
+  R3.7 Mid: Silk's Stiff Jab: BLOCKED (his block 88%: rolled 15)
+  R3.7 Close: Iron walks through it - Close
+  R3.7 Close: Iron has the lead (every punch was stopped)
+  R3.8 Close: Iron leads: Jab
+  R3.8 Close: Silk answers: Clinch
+  R3.8 Mid: Silk ties him up (rolled 46 under 80%): the referee breaks them at Mid
+  R3.8 Mid: Iron has the lead (he keeps it)
+  R3.9 Mid: Iron leads: Jab
+  R3.9 Mid: Silk answers: Slip
+  R3.9 Mid: Iron's Jab: SLIPPED (his slip 54%: rolled 28)
+  R3.9 Mid: Silk counters
+  R3.9 Mid: Silk's Check Hook: HIT (rolled 70 under 76% - 6 to the head)
+  R3.9 Mid: Silk has the lead (made him miss and countered)
+  R3.10 Mid: Silk leads: Jab and 1 more
+  R3.10 Mid: Iron answers: Slip
+  R3.10 Mid: Silk's Jab: SLIPPED (his slip 54%: rolled 45)
+  R3.10 Mid: Iron made him miss: the combination is over
+  R3.10 Mid: Iron has the lead (he made him miss)
+  R3.10 Mid: END OF ROUND 3: Silk 10-9 (points 3 v 0) - cards 28-29
+  R3.10 Mid: Iron wins by the judges
+  decisions: {"Silk lead:plan":6,"Iron answer:look":10,"Iron lead:plan":7,"Silk answer:habit":8,"Silk lead:when":9,"Silk answer:look":1,"Iron answer:habit":10,"Silk lead:imp":2,"Silk lead:card":3,"Iron lead:card":3} | moments [{"def":1},{"def":3,"off":1}]
+  plan state: won 7,5, longest run 2,1, reads max 0, calls 6,0, moments 1,4, cards [["def:body"],["def:plant","off:hands","def:body","def:bike"]], net by range [{"mid":-2,"close":-3,"long":0},{"mid":2,"close":3,"long":0}]
+=== ghost (Make him lead) v silk (Sharp shooter): Ghost by the judges
+  R1.1 Mid: Ghost leads: Jab
+  R1.1 Mid: Silk answers: Trade, Stiff Jab
+  R1.1 Mid: Ghost's Jab: HIT (rolled 60 under 84% - 3 to the head)
+  R1.1 Long: Silk's Stiff Jab: HIT (rolled 78 under 80% - 3 to the head - pushed back to Long)
+  R1.1 Long: Silk has the lead (his jab won it)
+  R1.2 Long: Silk leads: Stiff Jab and 1 more, his guard up
+  R1.2 Long: Ghost answers: Block high
+  R1.2 Long: Silk's Stiff Jab: BLOCKED (his block 94%: rolled 36)
+  R1.2 Long: Silk's Cross: BLOCKED (his block 94%: rolled 13)
+  R1.2 Long: Ghost has the lead (every punch was stopped)
+  R1.3 Mid: Ghost steps in - Mid
+  R1.3 Mid: Ghost leads: Jab
+  R1.3 Mid: Silk answers: Slip
+  R1.3 Mid: Ghost's Jab: MISS (his slip 54%: rolled 89, it comes through; rolled 90 over 84%)
+  R1.3 Mid: Ghost has the lead (he keeps it)
+  R1.4 Mid: Ghost leads: Jab
+  R1.4 Mid: Silk answers: Slip
+  R1.4 Mid: Ghost's Jab: HIT (his slip 54%: rolled 86, it comes through; rolled 33 under 84% - 3 to the head)
+  R1.4 Mid: Ghost has the lead (a clean punch landed)
+  R1.5 Mid: Ghost leads: Jab
+  R1.5 Mid: Silk answers: Slip
+  R1.5 Mid: Ghost's Jab: MISS (his slip 54%: rolled 77, it comes through; rolled 86 over 84%)
+  R1.5 Mid: Ghost has the lead (he keeps it)
+  R1.6 Mid: Ghost leads: Jab
+  R1.6 Mid: Silk answers: Slip
+  R1.6 Mid: Ghost's Jab: SLIPPED (his slip 54%: rolled 53)
+  R1.6 Mid: Silk counters
+  R1.6 Mid: Silk's Check Hook: HIT (rolled 56 under 70% - 6 to the head)
+  R1.6 Mid: Silk has the lead (made him miss and countered)
+  R1.7 Mid: Silk leads: Jab and 1 more
+  R1.7 Mid: Ghost answers: Slip
+  R1.7 Mid: Silk's Jab: SLIPPED (his slip 62%: rolled 13)
+  R1.7 Mid: Ghost counters
+  R1.7 Mid: Ghost's Cross: CRIT (rolled 20 under crit 44% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach, +20 counter) - 9 to the head)
+  R1.7 Mid: Ghost has the lead (the critical hit)
+  R1.8 Mid: Ghost leads: Jab
+  R1.8 Mid: Silk answers: Slip
+  R1.8 Mid: Ghost's Jab: SLIPPED (his slip 54%: rolled 27)
+  R1.8 Mid: Silk counters
+  R1.8 Mid: Silk's Check Hook: MISS (rolled 72 over 70%)
+  R1.8 Mid: Silk has the lead (made him miss and countered)
+  R1.9 Mid: Silk leads: Jab and 1 more
+  R1.9 Mid: Ghost answers: Slip
+  R1.9 Mid: Silk's Jab: HIT (his slip 62%: rolled 68, it comes through; rolled 70 under 84% - 3 to the head)
+  R1.9 Mid: Silk's Check Hook: MISS (rolled 87 over 70%)
+  R1.9 Long: Silk steps back - Long
+  R1.9 Long: Silk has the lead (a clean punch landed)
+  R1.10 Long:    MOMENT Ghost (last), hand plant/shots/ribs -> plays plant
+  R1.10 Long:    MOMENT Silk (last), hand body/cut/finish -> plays body
+  R1.10 Long: Silk leads: Body Jab and 1 more
+  R1.10 Long: Ghost answers: Slip
+  R1.10 Long: Silk's Body Jab: SLIPPED (his slip 62%: rolled 47)
+  R1.10 Long: Ghost made him miss: the combination is over
+  R1.10 Long: Ghost has the lead (he made him miss)
+  R1.10 Long: END OF ROUND 1: Ghost 10-9 (points 5 v 4) - cards 10-9
+  R2.1 Mid: Ghost's corner: his head, +5
+  R2.1 Mid: Silk's corner: his head, +5
+  R2.1 Mid: Ghost leads: Jab
+  R2.1 Mid: Silk answers: Trade, Check Hook
+  R2.1 Mid: Ghost's Jab: CRIT (rolled 8 under crit 34% (+5 Jab, +6 Timing, -2 his Chin, +10 at full reach, +15 he is punching) - 5 to the head)
+  R2.1 Mid: Silk's Check Hook: CRIT (rolled 12 under crit 19% (+15 Check Hook, +6 Timing, -2 his Chin) - 11 to the head)
+  R2.1 Mid: Silk has the lead (the critical hit)
+  R2.2 Close: Silk steps in - Close
+  R2.2 Close: Silk leads: Stiff Jab and 1 more
+  R2.2 Close: Ghost answers: Slip
+  R2.2 Mid: Silk's Stiff Jab: CRIT (his slip 62%: rolled 96, it comes through; rolled 6 under crit 9% (+5 Stiff Jab, +6 Timing, -2 his Chin) - 5 to the head - pushed back to Mid)
+  R2.2 Mid: Ghost covers up
+  R2.2 Mid: Silk's Check Hook: BLOCKED (his block 84%: rolled 37)
+  R2.2 Mid: Silk has the lead (the critical hit)
+  R2.3 Mid:    MOMENT Ghost (def), hand hands/cut/feet -> plays hands
+  R2.3 Mid:    MOMENT Silk (off), hand plant/hands/ribs -> plays plant
+  R2.3 Long: Silk steps back - Long
+  R2.3 Long: Silk leads: Stiff Jab and 1 more
+  R2.3 Long: Ghost answers: Slip
+  R2.3 Out: Silk's Stiff Jab: HIT (his slip 66%: rolled 70, it comes through; rolled 53 under 80% - 3 to the head - pushed back to Out of reach)
+  R2.3 Out: Silk's Body Jab: FALLS SHORT
+  R2.3 Out: Silk has the lead (a clean punch landed)
+  R2.4 Long: Silk steps in - Long
+  R2.4 Long: Silk leads: Stiff Jab and 1 more, his guard up
+  R2.4 Long: Ghost answers: Slip
+  R2.4 Long: Silk's Stiff Jab: SLIPPED (his slip 66%: rolled 48)
+  R2.4 Long: Ghost made him miss: the combination is over
+  R2.4 Long: Ghost has the lead (he made him miss)
+  R2.5 Mid: Ghost steps in - Mid
+  R2.5 Close: Ghost steps in - Close
+  R2.5 Close: Ghost leads: Body Jab and 1 more
+  R2.5 Close: Silk answers: Block low
+  R2.5 Close: Ghost's Body Jab: BLOCKED (his block 88%: rolled 9)
+  R2.5 Close: Ghost's Cross: HIT (rolled 59 under 64% - 5 to the head)
+  R2.5 Close: Ghost has the lead (a clean punch landed)
+  R2.6 Close: Ghost leads: Right Hook and 1 more
+  R2.6 Close: Silk answers: Block high
+  R2.6 Close: Ghost's Right Hook: BLOCKED (his block 88%: rolled 57)
+  R2.6 Close: Ghost's Left Hook: HIT (his block 88%: rolled 96, it comes through; rolled 66 under 70% - 7 to the head)
+  R2.6 Mid: Ghost steps back - Mid
+  R2.6 Mid: Ghost has the lead (a clean punch landed)
+  R2.7 Mid: Ghost leads: Jab
+  R2.7 Mid: Silk answers: Slip
+  R2.7 Mid: Ghost's Jab: HIT (his slip 54%: rolled 65, it comes through; rolled 33 under 84% - 3 to the head)
+  R2.7 Long: Ghost steps back - Long
+  R2.7 Long: Ghost has the lead (a clean punch landed)
+  R2.8 Long:    MOMENT Ghost (off), hand body/hold/bike -> plays body
+  R2.8 Long:    MOMENT Silk (def), hand shots/breathe/feet -> plays shots
+  R2.8 Mid: Ghost steps in - Mid
+  R2.8 Close: Ghost steps in - Close
+  R2.8 Close: Ghost leads: Left Body Hook and 1 more
+  R2.8 Close: Silk answers: Trade, Check Hook
+  R2.8 Close: Ghost's Left Body Hook: HIT (rolled 51 under 72% - 5 to the body)
+  R2.8 Close: Silk's Check Hook: MISS (rolled 99 over 70%)
+  R2.8 Close: Ghost's Left Hook: CRIT (rolled 8 under crit 44% (+15 Left Hook, +6 Timing, -2 his Chin, +10 after the body punch, +15 he is punching) - 12 to the head)
+  R2.8 Close: Ghost presses
+  R2.8 Close: Ghost's Left Hook: MISS (rolled 99 over 70%)
+  R2.8 Close: Ghost has the lead (the critical hit)
+  R2.9 Close: Ghost leads: Left Body Hook and 2 more
+  R2.9 Close: Silk answers: Roll
+  R2.9 Close: Ghost's Left Body Hook: MISS (his roll 54%: rolled 87, it comes through; rolled 96 over 72%)
+  R2.9 Close: Ghost's Body Jab: HIT (rolled 30 under 74% - 4 to the body (he moved into it: +2))
+  R2.9 Close: Ghost's Left Hook: SLIPPED (his roll 54%: rolled 44)
+  R2.9 Close: Silk counters
+  R2.9 Close: Silk's Left Hook: CRIT (rolled 41 under crit 43% (+15 Left Hook, +15 Timing, -2 his Chin, +15 counter) - 12 to the head)
+  R2.9 Close: Silk has the lead (the critical hit)
+  R2.10 Close: Silk leads: Check Hook and 1 more
+  R2.10 Close: Ghost answers: Roll
+  R2.10 Close: Silk's Check Hook: HIT (his roll 62%: rolled 91, it comes through; rolled 48 under 70% - 6 to the head)
+  R2.10 Close: Silk's Left Hook: SLIPPED (his roll 62%: rolled 58)
+  R2.10 Close: Ghost counters
+  R2.10 Close: Ghost's Left Hook: CRIT (rolled 1 under crit 39% (+15 Left Hook, +6 Timing, -2 his Chin, +20 counter) - 12 to the head)
+  R2.10 Close: Ghost has the lead (the critical hit)
+  R2.10 Close: END OF ROUND 2: Ghost 10-9 (points 16 v 11) - cards 20-18
+  R3.1 Mid: Ghost's corner: his legs, +4 stamina
+  R3.1 Mid: Silk's corner: his body, +5
+  R3.1 Mid: Ghost leads: Body Jab and 1 more
+  R3.1 Mid: Silk answers: Slip
+  R3.1 Mid: Ghost's Body Jab: CRIT (his slip 54%: rolled 84, it comes through; rolled 2 under crit 19% (+5 Body Jab, +6 Timing, -2 his Chin, +10 at full reach) - 3 to the body)
+  R3.1 Mid: Silk covers up
+  R3.1 Mid: Ghost's Cross: BLOCKED (his block 78%: rolled 38)
+  R3.1 Mid: Ghost has the lead (the critical hit)
+  R3.2 Mid: Ghost leads: Jab
+  R3.2 Mid: Silk answers: Slip
+  R3.2 Mid: Ghost's Jab: SLIPPED (his slip 54%: rolled 33)
+  R3.2 Mid: Silk counters
+  R3.2 Mid: Silk's Check Hook: HIT (rolled 46 under 70% - 6 to the head)
+  R3.2 Mid: Silk has the lead (made him miss and countered)
+  R3.3 Mid: Silk leads: Jab and 1 more
+  R3.3 Long: Ghost steps back (rolled 16 under 67%) - Long
+  R3.3 Long: Silk's Jab: HIT (rolled 33 under 84% - 3 to the head)
+  R3.3 Long: Silk's Check Hook: FALLS SHORT
+  R3.3 Out: Silk steps back - Out of reach
+  R3.3 Out: Silk has the lead (a clean punch landed)
+  R3.4 Long: Silk steps in - Long
+  R3.4 Mid: Silk steps in - Mid
+  R3.4 Mid: Silk leads: Jab and 1 more
+  R3.4 Mid: Ghost answers: Slip
+  R3.4 Mid: Silk's Jab: HIT (his slip 62%: rolled 85, it comes through; rolled 35 under 84% - 3 to the head)
+  R3.4 Mid: Silk's Check Hook: HIT (rolled 67 under 70% - 8 to the head (he moved into it: +2) - Ghost's head is HURT)
+  R3.4 Mid: Silk presses
+  R3.4 Mid: Silk's Check Hook: CRIT (rolled 27 under crit 39% (+15 Check Hook, +6 Timing, -2 his Chin, +10 he is hurt, +10 the press) - 11 to the head)
+  R3.4 Mid: Ghost is rocked but his chin holds (rolled 58 under 72%)
+  R3.4 Mid: Silk has the lead (the critical hit)
+  R3.5 Mid:    MOMENT Ghost (def), hand finish/breathe/tight -> plays finish
+  R3.5 Mid:    MOMENT Silk (off), hand bike/tight/hold -> plays bike
+  R3.5 Mid: Silk leads: Stiff Jab
+  R3.5 Mid: Ghost answers: Slip
+  R3.5 Long: Silk's Stiff Jab: HIT (his slip 62%: rolled 75, it comes through; rolled 23 under 80% - 3 to the head - pushed back to Long)
+  R3.5 Out: Silk steps back - Out of reach
+  R3.5 Out: Silk has the lead (a clean punch landed)
+  R3.6 Long: Silk steps in - Long
+  R3.6 Long: Silk leads: Stiff Jab
+  R3.6 Long: Ghost answers: Block high
+  R3.6 Long: Silk's Stiff Jab: BLOCKED (his block 94%: rolled 21)
+  R3.6 Out: Silk steps back - Out of reach
+  R3.6 Out: Ghost has the lead (every punch was stopped)
+  R3.7 Long: Ghost steps in - Long
+  R3.7 Mid: Ghost steps in - Mid
+  R3.7 Mid: Ghost leads: Jab
+  R3.7 Long: Silk steps back (rolled 41 under 67%) - Long
+  R3.7 Long: Ghost's Jab: FALLS SHORT
+  R3.7 Long: Ghost has the lead (he keeps it)
+  R3.8 Mid: Ghost steps in - Mid
+  R3.8 Close: Ghost steps in - Close
+  R3.8 Close: Ghost leads: Left Hook and 1 more
+  R3.8 Close: Silk answers: Block high
+  R3.8 Close: Ghost's Left Hook: BLOCKED (his block 88%: rolled 15)
+  R3.8 Close: Ghost's Right Hook: BLOCKED (his block 88%: rolled 58)
+  R3.8 Close: Silk has the lead (every punch was stopped)
+  R3.9 Mid: Silk steps back - Mid
+  R3.9 Mid: Silk leads: Body Jab and 1 more
+  R3.9 Mid: Ghost answers: Trade, Cross
+  R3.9 Mid: Silk's Body Jab: HIT (rolled 64 under 84% - 2 to the body)
+  R3.9 Mid: Ghost's Cross: HIT (rolled 28 under 74% - 5 to the head)
+  R3.9 Mid: it stops Silk's combination
+  R3.9 Mid: Silk has the lead (a clean punch landed)
+  R3.10 Mid: Silk leads: Stiff Jab
+  R3.10 Mid: Ghost answers: Slip
+  R3.10 Mid: Silk's Stiff Jab: MISS (his slip 62%: rolled 98, it comes through; rolled 99 over 80%)
+  R3.10 Long: Silk steps back - Long
+  R3.10 Long: Silk has the lead (he keeps it)
+  R3.10 Long: END OF ROUND 3: Silk 10-9 (points 4 v 11) - cards 29-28
+  R3.10 Long: Ghost wins by the judges
+  decisions: {"Ghost lead:plan":10,"Silk answer:look":7,"Silk lead:plan":7,"Ghost answer:look":5,"Silk answer:habit":9,"Ghost answer:habit":9,"Silk lead:card":4,"Silk lead:imp":3,"Ghost lead:imp":3,"Ghost lead:card":3} | moments [{"last":1,"def":2,"off":1},{"last":1,"off":2,"def":1}]
+  plan state: won 9,10, longest run 4,4, reads max 0, calls 3,3, moments 4,4, cards [["last:plant","def:hands","off:body","def:finish"],["last:body","off:plant","def:shots","off:bike"]], net by range [{"mid":-4,"long":1,"close":2},{"mid":4,"long":-1,"close":-2}]

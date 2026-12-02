@@ -39,7 +39,18 @@ Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say
    the numbers linked to head and body; also the result page's male holo for Lucy. Launch after WOMENART1 lands.
    HE PLAYED THE 20:02 .exe (3 Dec): "your tooltips are crap they hinder things and visually shit" (Godot's default grey
    tooltip over the other cards) -> TIPS1 (TASK_TIPS1.md): our own hover panel, above the hand, numbers first.
-   Order in scripts/ui/fight4: WOMENART1 -> TIPS1 -> HOLOHUD1 -> CARDFRAME1 (CARDART4 runs beside, pictures only).
+   HIS ASK (3 Dec): "you need a log to see how imy head took so much damage in such short time" -> FIGHTLOG1
+   (TASK_FIGHTLOG1.md): a FIGHT LOG panel (every exchange, damage, both men after) + the hits on the HEAD hover.
+   HIS ASK (3 Dec): "the fighters do need to be alive when player things maybe let exchange some punches showcase you
+   blender/cascadeur skills" -> THINKLIFE1 (TASK_THINKLIFE1.md): a think loop (bounce, paw, feint, short shadow exchanges
+   that never land), men's + women's sets. After WOMENART1, beside TIPS1 (different files).
+   PLANWATCH3 LANDED (docs/PLANWATCH3_RESULT.md): the plan is worth 23.5 for a young fighter (skill 0.5) and 9.8 at 0.9 - both PASS;
+   but one plan per style still beats the field 62-70% below skill ~0.85 (FAIL) and scouting punishes a repeater only 5 more (FAIL).
+   NEXT (before critics, its own rec 1; brief TASK_PLANWATCH4.md, next free seat): PLANWATCH4 = the same meta with every AI corner scouting at 0.8, bar 'no plan over 60%
+   v a scouting field over 15 bouts'. Critics (TASK_PLANCRIT2) only after that passes. Owner question on the tycoon loop on the board.
+   FEINTANY1 launched S596 (tab c17). AFTER IT: GUARD2 (TASK_GUARD2.md; owner 'a gurd can be used with 2punches at most ? why ?
+   it is so restrictive'): lead-hand-only Guard / guardHit / guardFade measured v guardP 2; least restrictive that passes.
+   Order in scripts/ui/fight4: WOMENART1 -> TIPS1 (+ THINKLIFE1 beside) -> FIGHTLOG1 -> HOLOHUD1 -> CARDFRAME1 (CARDART4 runs beside, pictures only).
 3h. HIS ASK (3 Dec, playing the .exe): "i think you should be able to select fake any punch what do you think ?" Claude:
    yes, any punch but the last, once a round, IF the probe passes -> FEINTANY1 (TASK_FEINTANY1.md): probe on both bots first
    (rules only - can run beside WOMENART1), the .exe slot pick after TIPS1. NEXT FREE SEAT, before CARDART4.
@@ -76,6 +87,10 @@ Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then `ops/research/S595_DIGEST.md` (his seven lines
 and what each became, the traps). The METHOD lines of the S595 / S594 / S593 / S592 / S591 pages below still hold.
 FABLE'S WEEKLY LIMIT WAS AT 93% (resets Thu 3 Dec 16:00): console workers and critics on Opus (`--model claude-opus-5-5`).
+
+## METHOD (S596 HUD + effects): owner "your visual effects are not so good , what are we missing ?", "i dont like this" (the
+after-exchange screen), "the hud needs to be slicker" -> ops/research/HUDFX_SCOPE_S596.md. No new visual layer in scripts/ui/fight4
+until HUDFX1's mock-ups are picked; TIPS1 / HOLOHUD1 / CARDFRAME1 / FIGHTLOG1 take their LOOK from the pick. HUDFX1 = next free seat.
 
 ## METHOD (S595, PLANWATCH2): A FIGHTER WHO ANSWERS EVERYTHING HIMSELF LEAVES THE PLAN ABOUT 6 POINTS (target 30). The player's skill lives in the CORNER (coach cards +11, calls +7.5 chosen well, the opener told +5); the plan can only weigh much for a fighter who does not yet think for himself. No plan page before PLANWATCH3 has measured the plan by experience and two fresh critics score 8 / 8.
 ## METHOD (S595, CORNER3): THE SIZE OF A BONUS IS A LEVER BEFORE THE CHOICE OF IT. The body pick's breath was a solved pick (always-body 56-57%) hidden by a house corner that never took it; a house corner that took it fully pushed early endings to 45%. Read the fixed picks AND the early endings on both bots before a corner rule goes ON.

@@ -4128,6 +4128,13 @@
       "at": "2026-12-02T09:40:12Z",
       "seen_by_claude": true,
       "id": "C535"
+    },
+    {
+      "id": "C536",
+      "path": "AgentComms/board_attach/Q-S294-369_0_fight4_a_lead.png",
+      "text": "MARKUP for Q-S294-369: 1 marks -> Feedback/2026-12-02-06/README.md",
+      "at": "2026-12-02T21:36:54Z",
+      "seen_by_claude": false
     }
   ]
 }

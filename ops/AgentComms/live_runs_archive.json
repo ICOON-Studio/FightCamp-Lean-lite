@@ -25886,6 +25886,72 @@
    "brief": "ops/research/TASK_GODOTFIGHT2.md",
    "archived": "2026-12-02 19:47 board_sync",
    "id": "GODOTFIGHT2"
+  },
+  {
+   "title": "The .exe fight gets its sounds and the ringside + habits panels",
+   "seat": "claude console (Opus 5.5)",
+   "status": "collected",
+   "started": "2026-12-02T19:53",
+   "eta": "2026-12-02T23:00",
+   "tab": "c10",
+   "brief": "ops/research/TASK_GODOTFIGHT3.md",
+   "archived": "2026-12-02 20:03 board_sync",
+   "id": "GODOTFIGHT3"
+  },
+  {
+   "title": "Kicks, wrestling and submissions, round 3: close the teep and grind holes, get the submission fighter to the ground, holds 1.0",
+   "seat": "claude console (Opus 5.5)",
+   "status": "collected",
+   "started": "2026-12-02T19:51",
+   "eta": "2026-12-02T23:30",
+   "tab": "c9",
+   "brief": "ops/research/TASK_FIGHT4MMA3.md",
+   "archived": "2026-12-02 21:39 board_sync",
+   "id": "FIGHT4MMA3"
+  },
+  {
+   "title": "Critic A (reads the code) on kicks, wrestling and submissions, round 3",
+   "seat": "claude console (Opus 5.5)",
+   "status": "collected",
+   "started": "2026-12-02T21:41",
+   "eta": "2026-12-02T23:30",
+   "tab": "c12",
+   "brief": "ops/research/TASK_MMACRIT3.md",
+   "archived": "2026-12-02 21:48 board_sync",
+   "id": "MMACRIT3_A"
+  },
+  {
+   "title": "Critic B (design and play) on kicks, wrestling and submissions, round 3",
+   "seat": "claude console (Opus 5.5)",
+   "status": "collected",
+   "started": "2026-12-02T21:52",
+   "eta": "2026-12-02T23:30",
+   "tab": "c13",
+   "brief": "ops/research/TASK_MMACRIT3.md",
+   "archived": "2026-12-02 21:53 board_sync",
+   "id": "MMACRIT3_B"
+  },
+  {
+   "title": "Your gym's booked bouts are fought in the card fight (fight night opens it with your boxer)",
+   "seat": "claude console (Opus 5.5)",
+   "status": "collected",
+   "started": "2026-12-02T21:40",
+   "eta": "2026-12-03T00:30",
+   "tab": "c11",
+   "brief": "ops/research/TASK_GODOTFIGHT4.md",
+   "archived": "2026-12-02 22:47 board_sync",
+   "id": "GODOTFIGHT4"
+  },
+  {
+   "title": "Career card fight finished: the versus page first, one set of cards, a result page that reads the card fight",
+   "seat": "claude console (Opus 5.5)",
+   "status": "collected",
+   "started": "2026-12-02T22:45",
+   "eta": "2026-12-03T01:30",
+   "tab": "c15",
+   "brief": "ops/research/TASK_GODOTFIGHT5.md",
+   "archived": "2026-12-02 23:24 board_sync",
+   "id": "GODOTFIGHT5"
   }
  ],
  "KNOWBUILD1": {

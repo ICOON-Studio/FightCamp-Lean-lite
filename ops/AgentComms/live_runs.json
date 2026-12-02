@@ -38,7 +38,7 @@
   "PLANWATCH3": {
    "title": "Plan the fight: does the plan weigh more for a fighter who does not yet think for himself",
    "seat": "claude console (Opus 5.5)",
-   "status": "running",
+   "status": "landed",
    "started": "2026-12-02T18:16",
    "eta": "2026-12-02T21:00",
    "tab": "c7",
@@ -53,14 +53,22 @@
    "tab": "c14",
    "brief": "ops/research/TASK_FIGHT4MMA4.md"
   },
-  "GODOTFIGHT5": {
-   "title": "Career card fight finished: the versus page first, one set of cards, a result page that reads the card fight",
+  "WOMENART1": {
+   "title": "Draw the women boxers in the card fight and make the fight follow the booked corner colour",
    "seat": "claude console (Opus 5.5)",
    "status": "running",
-   "started": "2026-12-02T22:45",
-   "eta": "2026-12-03T01:30",
-   "tab": "c15",
-   "brief": "ops/research/TASK_GODOTFIGHT5.md"
+   "started": "2026-12-02T23:40",
+   "eta": "2026-12-03T02:30",
+   "tab": "c16",
+   "brief": "ops/research/TASK_WOMENART1.md"
+  },
+  "FEINTANY1": {
+   "title": "Fake any punch: rules test on both bots, then ON or OFF",
+   "seat": "claude-console",
+   "started": "2026-12-03T00:15:54",
+   "eta": "90 min",
+   "status": "running",
+   "tab": "c17"
   }
  },
  "codex_budget": {

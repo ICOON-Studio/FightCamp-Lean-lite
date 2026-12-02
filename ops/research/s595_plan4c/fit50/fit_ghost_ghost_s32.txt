@@ -1,0 +1,13 @@
+FIT seed=32 climb 240 x 12 a field plan; judged on 60 fresh bouts a field plan (common seeds)
+ghost v ghost: base best 80.6 :: long: jab-bjab [feint] / then cross-bjab [feint] | def high; mid: bjab [guard] | def read; close: bjab-bhook-hook [feint] / then bhook-hook [guard] | def read; when heHurt -> body || control (other training seeds) gap 17.2
+   +1 speed: old plan 81.7 | new best 81.7 | gap 0.0 -> RIGHT (same plan)
+   +2 speed: old plan 80.6 | new best 78.9 | gap -1.7 -> RIGHT (changed: mid/close)
+   +1 power: old plan 74.4 | new best 60.6 | gap -13.9 -> RIGHT (changed: mid/close)
+   +2 power: old plan 75.0 | new best 80.6 | gap 5.6 -> OK (changed: mid/close) :: long: jab-bjab [feint] / then cross-bjab [feint] | def high; mid: cross [guard] | def read; close: rhook-jab-cross [feint] / then bhook-hook [guard] | def read; when -
+   +1 timing: old plan 76.7 | new best 80.6 | gap 3.9 -> OK (changed: mid/close) :: long: jab-bjab [feint] / then cross-bjab [feint] | def high; mid: cross [guard] | def read; close: jab-hook [feint] / then bhook-hook [guard] | def read; when -
+   +2 timing: old plan 75.6 | new best 73.3 | gap -2.2 -> RIGHT (changed: mid/close)
+   +1 defence: old plan 78.9 | new best 48.9 | gap -30.0 -> RIGHT (changed: mid/close)
+   +2 defence: old plan 80.0 | new best 57.2 | gap -22.8 -> RIGHT (changed: mid/close)
+   +1 cardio: old plan 81.1 | new best 75.6 | gap -5.6 -> RIGHT (changed: mid/close)
+   +2 cardio: old plan 81.7 | new best 85.6 | gap 3.9 -> OK (changed: mid/close) :: long: jab-bjab [feint] / then cross-bjab [feint] | def high; mid: cross [guard] | def read; close: hook-bjab-jab [feint] / then hook-jab-bjab [feint] | def read; when heHurt -> body
+ALL: right 7, ok 3, wrong 0 of 10; the best plan stayed the same in 1

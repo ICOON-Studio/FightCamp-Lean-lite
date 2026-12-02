@@ -1,0 +1,8 @@
+THUMB seed=31 n=600 a pairing, skill 0.9 (calls 2 a round, 3 exchanges each); the other corner: the auto policy
+silk v iron: none 59.0 | auto 59.0 | mine 56.0 | scored 60.0 | deny 59.0
+silk v ghost: none 52.0 | auto 47.0 | mine 49.0 | scored 48.5 | deny 53.5
+iron v silk: none 63.0 | auto 59.0 | mine 63.0 | scored 64.0 | deny 63.0
+iron v ghost: none 62.0 | auto 66.0 | mine 62.0 | scored 58.0 | deny 62.0
+ghost v silk: none 66.0 | auto 55.5 | mine 63.0 | scored 60.0 | deny 69.0
+ghost v iron: none 49.0 | auto 49.0 | mine 50.0 | scored 53.0 | deny 53.0
+ALL: none 58.5 (worth 0.0, 0.0 calls a bout) | auto 55.9 (worth -2.6, 3.3 calls a bout) | mine 57.2 (worth -1.3, 2.4 calls a bout) | scored 57.3 (worth -1.3, 1.5 calls a bout) | deny 59.9 (worth 1.4, 3.4 calls a bout)

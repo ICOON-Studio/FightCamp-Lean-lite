@@ -215,3 +215,58 @@ Not solved any more for Ghost and Iron (best 54-55% v the field), still for Silk
 matter, the feint is not it). The plan premium FELL to ~6 points (target 30): the plan's lever was its fixed defence. The coach's cards
 (+11 best v worst over a bout) and the calls used well (+7.5) carry the player's decisions in the fight now. Not built until the owner
 answers the open questions of the result.
+
+## Round 3 (S596, PLANWATCH3) - the plan carries a young fighter, the corner works the bout
+
+METHOD (S594 / S595): a plan with a fixed defence per range is solvable; a fighter who answers everything himself leaves the plan ~6
+points. So the plan weighs most for a fighter who does not yet think for himself, and the player's skill in the bout lives in the corner.
+Numbers: `docs/PLANWATCH3_RESULT.md`. Greybox: the same three files, round 3 behind switches (`ROUND3`; `plan4_sim.mjs r3=0` = round 2).
+
+### R3.1 What a plan is worth by the fighter's experience
+His leads follow the plan 85% at every skill (a novice is drilled on the script). His answers: his own look-ahead with probability
+skill x (1 - tilt), else his row's habit; the tilt falls as he matures: **tilt = 0.2 + (0.9 - skill)**.
+
+| Skill (experience) | Answers he thinks through | Plan premium (climbed - random) | Spread of plans (true SD) | Solved? (best plan v the field) |
+|---|---|---|---|---|
+| 0.4 (first amateur bouts) | 12% | 21 | 11.2 | - |
+| 0.5 (novice) | 20% | **23.5** | 10.7 | yes, 65-71% |
+| 0.6 | 30% | 16 | 9.7 | - |
+| 0.75 (seasoned amateur) | 49% | 14 | 6.3 | yes, 65-70% |
+| 0.9 (pro) | 72% | **9.8** | 4.7 | no, 58-61% |
+
+Skill is the profile's "Experience" (answers he thinks through). It rises with bouts and sparring; it tops out at 0.9.
+The novice floor: below ~0.85 a plan can be written against a habit-heavy field (a scouting AI corner answers it: a repeated plan loses
+17 points once read). The plan's best mix depends on the OPPONENT (premium per pairing -2 to +42 at 0.5), not on his stat line (a stat
+point moves the best plan less than re-climbing on other seeds: item 5).
+
+### R3.2 The corner as the game
+- The coach's moments: **one attack + one defence moment a round** (and the close round's last exchange); the "he gasses" trigger is gone.
+  3.5 moments a bout at every skill. Deck of 8 (the top 8 by value when dealt): Breathe, Move your feet, Hands up, Clear his head, Go
+  downstairs, Pick your shots, Tighten up, Sit down on it. Cut: Jab and move (old and remade), Tie him up, Go get him, Rub the ribs.
+  Open: the 8 are within 4 points of each other when dealt, so the choice in a hand is flat - cards whose worth depends on the moment
+  are the next design step (result, open question 3).
+- Distance calls: **no rule a page can teach pays** (five rules, -5 to +1.4). Proposed: the free calls go; the range becomes two coach
+  cards ("Get inside", "Keep him long") played at a moment (result, open question 4). Not decided until measured and approved.
+- The between-rounds corner of fight4 is unchanged (outside this probe).
+
+### R3.3 Menus (where it appears, what it is wired to) - updated
+| Screen | Shows | Wired to |
+|---|---|---|
+| Plan (pre-fight) | three range strips of card slots + Guard / Feint, a HABIT chip per range, the when line; a "how much he leans on it" bar from his Experience | plan.rows[*].a / b / def, plan.when; tiltOf(skill) |
+| Watch (fight) | the 3D fight; a moment = slow-down + 3 coach cards from the 8 (1 attack + 1 defence a round) | hooks.moment -> playCard; PT.momAtk / momDef |
+| Corner (between rounds) | fight4's corner pick (unchanged) + the cards still running | TUNE.corner, P.ov |
+| Coach deck (between bouts) | the 8 cards (the 12 + the remade one shown, 8 picked) | side.deck / DECK8 |
+| Fighter profile | Experience (answers thought through), the habit he falls back on, how much the plan carries him | side.skill, tiltOf |
+| Scouting (before a bout) | the other corner's last 3 plans as read | the scout tables |
+| Distance call buttons | REMOVED as free calls (proposal) | - |
+
+### R3.4 Feedback loops (caps)
+- Experience x plan: bouts raise skill, the plan's weight falls 23.5 -> 9.8. Cap: skill 0.9. The cards fade too (best - worst 9.4 at 0.5,
+  2.3 at 0.9 on 13 cards; any card v none +6.2 / +3.9 on the 8) - a veteran's bout has few decisions left: open question 6.
+- Habit x scouting: scouted, a novice's repeated plan loses 17, a mixer 12. Cap: the when line and the cards change the habit mid-bout.
+- Coach cards: capped 1 + 1 a round; a heal no longer brings a moment.
+
+### R3.5 Cut for good
+The flat tilt; improvised leads scaled by skill; the gassed trigger; Jab and move (both forms), Tie him up, Go get him, Rub the ribs as
+cards; distance calls by a rule; "re-plan because he trained" as the tycoon loop (the plan fits the opponent, not the stats).
+

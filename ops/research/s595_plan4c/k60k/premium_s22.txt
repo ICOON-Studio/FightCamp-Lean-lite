@@ -1,0 +1,11 @@
+PREMIUM seed=22 n=60 a pairing (each arm), field = the 3 sensible plans of his style, both corners; PT {"tiltK":1,"follow":0.85,"gassed":1,"momAtk":0,"momDef":0,"deckX":0,"ans":1,"tilt":0.2,"feet":1,"info":0,"coach":1,"cardMin":4,"cardLen":0,"defBot":0,"reads":0,"maxReads":2,"readAttr":"timing","calls":2,"callLen":3,"moments":1,"momCap":2,"hand":3,"adapt":0.5,"free":2,"skill":0.6,"lostSwitch":2}
+silk v silk: best 53.3 | sensible 53.3 | random 43.3 | house bot NaN || PREMIUM best-random 10.0, best-sensible 0.0
+silk v iron: best 70.0 | sensible 43.3 | random 65.0 | house bot NaN || PREMIUM best-random 5.0, best-sensible 26.7
+silk v ghost: best 73.3 | sensible 50.0 | random 45.0 | house bot NaN || PREMIUM best-random 28.3, best-sensible 23.3
+iron v silk: best 41.7 | sensible 46.7 | random 35.0 | house bot NaN || PREMIUM best-random 6.7, best-sensible -5.0
+iron v iron: best 53.3 | sensible 48.3 | random 51.7 | house bot NaN || PREMIUM best-random 1.7, best-sensible 5.0
+iron v ghost: best 52.5 | sensible 40.0 | random 40.0 | house bot NaN || PREMIUM best-random 12.5, best-sensible 12.5
+ghost v silk: best 50.0 | sensible 45.0 | random 36.7 | house bot NaN || PREMIUM best-random 13.3, best-sensible 5.0
+ghost v iron: best 66.7 | sensible 61.7 | random 56.7 | house bot NaN || PREMIUM best-random 10.0, best-sensible 5.0
+ghost v ghost: best 63.3 | sensible 48.3 | random 34.2 | house bot NaN || PREMIUM best-random 29.2, best-sensible 15.0
+(26 s)

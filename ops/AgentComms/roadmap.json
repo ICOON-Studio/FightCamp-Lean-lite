@@ -13,7 +13,8 @@
   "next_action": "Collect FIGHT4MMA2 (docs/FIGHT4MMA2_RESULT.md) then two FRESH critics (MMACRIT3); collect PLANWATCH3 (its bars decide PLANCRIT2). The fight screen's next pass (after his play): the runs played as pictures (the page's *_ans_* and trade pictures), fx effects + sounds, the knockdown count, the two small flaws (a cut beat line, the YOUR LEAD tab on the end screen).",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": "His play of the fight (Q-S294-367). The combined HUD mock-up when it is drawn.",
-  "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1."
+  "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
+  "method_hudfx": "S596: HUD + effects scope (HUDFX_SCOPE_S596.md) - no new visual layer in fight4 until HUDFX1 mock-ups are picked"
  },
  "next": "S597: see NEXT_SESSION_PROMPT.md - his board Q-369 (.exe) / Q-367; collect GODOTFIGHT2 then export + verify from the pack; collect FIGHT4MMA2 then MMACRIT3; collect PLANWATCH3.",
  "assessment": {
@@ -5570,7 +5571,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-02 22:47 board_sync",
+  "updated": "2026-12-03 00:15 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5818,7 +5819,8 @@
     "title": "Plan the fight: does the plan weigh more for a fighter who does not yet think for himself",
     "who": "",
     "started": "2026-12-02T18:16",
-    "run": "PLANWATCH3"
+    "run": "PLANWATCH3",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "Kicks, wrestling and submissions, round 4 from both critics (the hold a real race, the clinch lasts, no plan bonus)",
@@ -5827,13 +5829,25 @@
     "run": "FIGHT4MMA4"
    },
    {
-    "title": "Career card fight finished: the versus page first, one set of cards, a result page that reads the card fight",
+    "title": "Draw the women boxers in the card fight and make the fight follow the booked corner colour",
     "who": "",
-    "started": "2026-12-02T22:45",
-    "run": "GODOTFIGHT5"
+    "started": "2026-12-02T23:40",
+    "run": "WOMENART1"
+   },
+   {
+    "title": "Fake any punch: rules test on both bots, then ON or OFF",
+    "who": "",
+    "started": "2026-12-03T00:15:54",
+    "run": "FEINTANY1"
    }
   ],
   "next": [
+   {
+    "id": "HUDFX1",
+    "who": "console worker",
+    "title": "Slicker fight HUD + real hit effects: study, 3 looks to pick",
+    "after": "next free seat"
+   },
    {
     "id": "START1",
     "who": "Claude",
@@ -6548,6 +6562,11 @@
   },
   "done_recently": [
    {
+    "title": "Career card fight finished: the versus page first, one set of cards, a result page that reads the card fight",
+    "who": "",
+    "when": "2026-12-02"
+   },
+   {
     "title": "Your gym's booked bouts are fought in the card fight (fight night opens it with your boxer)",
     "who": "",
     "when": "2026-12-02"
@@ -6600,11 +6619,6 @@
    {
     "title": "One mock-up of the HUD you picked: A as the base with the beat-by-beat row of C",
     "who": "Opus console worker (terminal tab HUDMOCK2 worker)",
-    "when": "2026-12-02"
-   },
-   {
-    "title": "The fight rules and the house bot in Godot, matched bout for bout to the test page",
-    "who": "Opus console worker (terminal tab GODOTFIGHT1A worker)",
     "when": "2026-12-02"
    }
   ],

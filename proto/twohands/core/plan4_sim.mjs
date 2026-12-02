@@ -3,13 +3,15 @@
 // Outputs go to ops/research/s594_plan4/ (the climbed plans: best_<me>_<vs>.txt, JSON).
 import os from 'node:os'; os.setPriority(os.constants.priority.PRIORITY_LOW);
 import fs from 'node:fs';
-import { newBout, playBout, forkBout, FIELD, randomPlan, mutate, planKey, PT, COACH, COACH2, DECK, ROUND2, CC, playCard, winOf, ROWS, DEF_N } from './plan4_rules.mjs';
+import { newBout, playBout, forkBout, FIELD, randomPlan, mutate, planKey, PT, COACH, COACH2, DECK, ROUND2, ROUND3, THUMB, setDeck8, CC, playCard, winOf, ROWS, DEF_N } from './plan4_rules.mjs';
 import { rngOf, POOL, CARDS } from './fight4_rules.mjs';
 import { oddsBot } from './fight4_bots.mjs';
 const arg = Object.fromEntries(process.argv.slice(2).map((x) => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1)]; }));
 if (+(arg.r2 ?? 1)) Object.assign(PT, ROUND2);   /* PLANWATCH2: round 2 is the default; r2=0 = the round-1 rules */
+if (+(arg.r2 ?? 1) && +(arg.r3 ?? 1)) Object.assign(PT, ROUND3);   /* PLANWATCH3: round 3 on top; r3=0 = the round-2 rules */
+if (arg.deck8) setDeck8(arg.deck8.split(','));
 for (const kv of (arg.tune || '').split(',').filter(Boolean)) { const [k, v] = kv.split(':'); if (k.startsWith('cc.')) CC[k.slice(3)] = +v; else PT[k] = isNaN(+v) ? v : +v; }
-const OUT = new URL('../../../ops/research/' + (arg.dir || 's594_plan4b') + '/', import.meta.url), mode = arg.mode || 'trial', seed = +(arg.seed || 1), n = +(arg.n || 60), IDS = Object.keys(POOL), t0 = Date.now();
+const OUT = new URL('../../../ops/research/' + (arg.dir || 's595_plan4c') + '/', import.meta.url), mode = arg.mode || 'trial', seed = +(arg.seed || 1), n = +(arg.n || 60), IDS = Object.keys(POOL), t0 = Date.now();
 fs.mkdirSync(OUT, { recursive: true });
 const pc = (x) => (100 * x).toFixed(1);
 const bestOf = (me, vs) => { try { return JSON.parse(fs.readFileSync(new URL('best_' + me + '_' + vs + '.txt', OUT), 'utf8')); } catch { return null; } };
@@ -17,6 +19,8 @@ const bestOf = (me, vs) => { try { return JSON.parse(fs.readFileSync(new URL('be
 export function bout(meId, himId, meSide, himSide, s, c, hooks) { if (typeof meSide === 'function') meSide = meSide(s); const ids = c ? [himId, meId] : [meId, himId], sides = c ? [himSide, meSide] : [meSide, himSide]; const B = newBout(ids[0], ids[1], s, sides); playBout(B, hooks); return { w: winOf(B.G, c), B, c }; }
 // my plan against a field: every field plan, both corners, n bouts each (common seeds base..)
 export function vsField(meId, mySide, field, nEach, base) { let w = 0, m = 0; for (let f = 0; f < field.length; f++) for (let j = 0; j < nEach; j++) { const c = j % 2, s = base + f * 1000 + j; w += bout(meId, field[f].id, typeof mySide === 'function' ? mySide(s) : mySide, { plan: field[f] }, s, c).w; m++; } return w / m; }
+// (PLANWATCH3) nobjab=1: Silk's body jab taken out of his rows (a jab instead) - the fight4 balance item measured apart
+const noB = (p) => ((+arg.nobjab === 1 && p.id === 'silk') || +arg.nobjab === 2 ? JSON.parse(JSON.stringify(p).replaceAll('"bjab"', '"jab"')) : p);
 const fieldOf = (vs, extra = []) => (vs === 'all' ? [...IDS.flatMap((i) => FIELD[i]), ...extra] : [...FIELD[vs], ...extra.filter((p) => p.id === vs)]);
 function climb(me, field, iters, nEach, r, tb = 5000) { let cur = null, cv = -1; const cands = [...FIELD[me], ...Array.from({ length: 16 }, () => randomPlan(me, r))];
   for (const p of cands) { const v = vsField(me, { plan: p }, field, nEach, tb); if (v > cv) { cv = v; cur = p; } }
@@ -51,7 +55,7 @@ if (mode === 'premium') { const house = +(arg.house ?? 1), hb = oddsBot(1); say(
 
 // (b) NO SOLVED PLAN: the climbed plan v the whole field (all styles' sensible plans + the other climbed plans), fresh seeds
 if (mode === 'solved') { const extra = IDS.map((i) => bestOf(i, 'all')).filter(Boolean).map((x) => x.plan); say('SOLVED seed=' + seed + ' n=' + n + ' a field plan');
-  for (const me of IDS) for (const tag of ['all', 'all_x']) { const bp = bestOf(me, tag); if (!bp) continue; const fld = [...IDS.flatMap((i) => FIELD[i]), ...extra.filter((p) => planKey(p) !== planKey(bp.plan))], base = seed * 100000 + IDS.indexOf(me) * 7000;
+  for (const me of IDS) for (const tag of ['all', 'all_x']) { const bp = bestOf(me, tag); if (!bp) continue; const fld = [...IDS.flatMap((i) => FIELD[i]), ...extra.filter((p) => planKey(p) !== planKey(bp.plan))].map(noB); bp.plan = noB(bp.plan); const base = seed * 100000 + IDS.indexOf(me) * 7000;
     const byStyle = IDS.map((vs) => vs + ' ' + pc(vsField(me, { plan: bp.plan }, fld.filter((p) => p.id === vs), Math.ceil(n / 2), base + IDS.indexOf(vs) * 500)));
     say(me + ' [' + tag + ', trained ' + pc(bp.train) + '% v ' + bp.field + ' plans]: v the whole field ' + pc(vsField(me, { plan: bp.plan }, fld, Math.ceil(n / 4), base)) + '% (' + byStyle.join(', ') + ') :: ' + sayPlan(bp.plan)); }
   save('solved_s' + seed + '.txt'); }
@@ -199,3 +203,18 @@ if (mode === 'spread') { const K = +(arg.K || 20), nE = +(arg.ne || 8), fld = ID
     const v = plans.map((p, a) => vsField(me, { plan: p }, fld, nE, seed * 100000 + 50000)); const m = v.reduce((t, x) => t + x, 0) / v.length, sd2 = v.reduce((t, x) => t + (x - m) ** 2, 0) / (v.length - 1), dice = (m * (1 - m)) / N, tru = Math.sqrt(Math.max(0, sd2 - dice));
     tot.push(tru); say(me + ': mean ' + pc(m) + ' | observed SD ' + pc(Math.sqrt(sd2)) + ' | dice SD ' + pc(Math.sqrt(dice)) + ' | TRUE SD ' + pc(tru) + ' | best ' + pc(Math.max(...v)) + ' worst ' + pc(Math.min(...v)) + ' | sensible ' + v.slice(0, 3).map(pc).join(' / ')); }
   say('ALL true SD ' + pc(tot.reduce((a, b) => a + b, 0) / 3) + ' (best of 20 ~ +' + pc((1.87 * tot.reduce((a, b) => a + b, 0)) / 3) + ' over the middle)'); save('spread' + (arg.tag ? '_' + arg.tag : '') + '_s' + seed + '.txt'); }
+
+// (PLANWATCH3 item 4) THE CALLS A PLAYER CAN MAKE: three rules of thumb from what a page shows, each v no calls (same seeds; the other corner auto)
+if (mode === 'thumb') { say('THUMB seed=' + seed + ' n=' + n + ' a pairing, skill ' + PT.skill + ' (calls ' + PT.calls + ' a round, ' + PT.callLen + ' exchanges each); the other corner: the auto policy'); const pol = ['none', 'auto', ...Object.keys(THUMB)], all = Object.fromEntries(pol.map((p) => [p, [0, 0]])); let M = 0;
+  for (const me of IDS) for (const vs of IDS) { if (me === vs) continue; const p = bestOf(me, vs)?.plan || FIELD[me][0], base = seed * 100000 + IDS.indexOf(me) * 10000 + IDS.indexOf(vs) * 1000, w = Object.fromEntries(pol.map((q) => [q, 0])); let m = 0;
+    for (let j = 0; j < Math.ceil(n / 6); j++) { const s = base + j, c = j % 2, f = FIELD[vs][j % 3];
+      for (const q of pol) { const mine = q === 'none' ? () => null : q === 'auto' ? autoC : THUMB[q]; const r = bout(me, vs, { plan: p }, { plan: f }, s, c, { call: (B, i) => (i === c ? mine(B, i) : autoC(B, i)) }); w[q] += r.w; all[q][1] += r.B.P.callsMade[c]; } m++; }
+    for (const q of pol) all[q][0] += w[q]; M += m; say(me + ' v ' + vs + ': ' + pol.map((q) => q + ' ' + pc(w[q] / m)).join(' | ')); }
+  say('ALL: ' + pol.map((q) => q + ' ' + pc(all[q][0] / M) + ' (worth ' + pc((all[q][0] - all.none[0]) / M) + ', ' + (all[q][1] / M).toFixed(1) + ' calls a bout)').join(' | ')); save('thumb' + (arg.tag || '') + '_s' + seed + '.txt'); }
+
+// (PLANWATCH3 item 2) THE META'S POPULATION AGAIN, every plan v every other (fresh seeds), optionally with the body jab taken out (nobjab=1 Silk, 2 everyone)
+if (mode === 'metaeval') { const pop = JSON.parse(fs.readFileSync(new URL('meta_pop_s' + (arg.pop || 24) + '.txt', OUT), 'utf8')).map(noB), ne = +(arg.fe || 8); say('METAEVAL seed=' + seed + ' pop ' + pop.length + ' nobjab=' + (arg.nobjab || 0) + ' skill ' + PT.skill + ' (' + ne + ' bouts each)');
+  const rows = pop.map((p, a) => { let w = 0, m = 0; const by = {}; for (let b = 0; b < pop.length; b++) { if (b === a) continue; for (let j = 0; j < ne; j++) { const x = bout(p.id, pop[b].id, { plan: p }, { plan: pop[b] }, seed * 1000000 + a * 3000 + b * 30 + j, j % 2).w; w += x; m++; by[pop[b].id] ||= [0, 0]; by[pop[b].id][0] += x; by[pop[b].id][1]++; } } return { p, v: w / m, by }; }).sort((x, y) => y.v - x.v);
+  for (const x of rows.slice(0, 8)) say('  ' + pc(x.v) + '%  ' + x.p.id + ' [' + x.p.tag + ']');
+  for (const me of IDS) { const top = rows.find((x) => x.p.id === me); say('BEST ' + me + ': ' + pc(top.v) + '% [' + top.p.tag + '] :: ' + sayPlan(top.p)); }
+  save('metaeval_b' + (arg.nobjab || 0) + '_s' + seed + '.txt'); }

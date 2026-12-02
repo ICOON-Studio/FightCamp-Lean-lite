@@ -1,0 +1,13 @@
+FIT seed=32 climb 240 x 12 a field plan; judged on 60 fresh bouts a field plan (common seeds)
+iron v ghost: base best 83.3 :: long: jab-cross / then over-bjab-jab [feint] | def high; mid: cross-over-bjab / then bjab-jab-cross [feint] | def high; close: over-cross-upper [feint] / then cross-upper | def read; when meHurt -> cover || control (other training seeds) gap 16.7
+   +1 speed: old plan 85.6 | new best 72.2 | gap -13.3 -> RIGHT (changed: mid/close)
+   +2 speed: old plan 86.1 | new best 78.3 | gap -7.8 -> RIGHT (changed: mid/close)
+   +1 power: old plan 82.8 | new best 73.3 | gap -9.4 -> RIGHT (changed: mid/close)
+   +2 power: old plan 86.7 | new best 76.1 | gap -10.6 -> RIGHT (changed: mid/close)
+   +1 timing: old plan 83.3 | new best 77.8 | gap -5.6 -> RIGHT (changed: long/mid/close)
+   +2 timing: old plan 82.2 | new best 82.2 | gap 0.0 -> RIGHT (same plan)
+   +1 defence: old plan 84.4 | new best 81.1 | gap -3.3 -> RIGHT (changed: close)
+   +2 defence: old plan 85.6 | new best 80.0 | gap -5.6 -> RIGHT (changed: mid/close)
+   +1 cardio: old plan 84.4 | new best 72.2 | gap -12.2 -> RIGHT (changed: mid/close)
+   +2 cardio: old plan 86.7 | new best 78.9 | gap -7.8 -> RIGHT (changed: mid/close)
+ALL: right 10, ok 0, wrong 0 of 10; the best plan stayed the same in 1

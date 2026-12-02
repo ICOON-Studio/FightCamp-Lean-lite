@@ -6,7 +6,7 @@
 import { newGame, setLead, setAnswer, react, answers, planLegal, reaches, dist, onRopes, hurtHead, hurtBody, dmgOf, CARDS, POOL, STYLES, BASICS, TUNE, rngOf } from './fight4_rules.mjs';
 import { cloneG, plansOf, plain, chooseAnswer } from './fight4_bots.mjs';
 
-export const PT = { ans: 0, tilt: 0.2, feet: 0, info: 0, coach: 0, cardMin: 4, cardLen: 0, defBot: 0, reads: 1, maxReads: 2, readAttr: 'timing', calls: 2, callLen: 3, moments: 1, momCap: 1, hand: 3, adapt: 0.5, free: 2, skill: 0.85, lostSwitch: 2 };
+export const PT = { tiltK: 0, follow: 0, gassed: 1, momAtk: 0, momDef: 0, deckX: 0, ans: 0, tilt: 0.2, feet: 0, info: 0, coach: 0, cardMin: 4, cardLen: 0, defBot: 0, reads: 1, maxReads: 2, readAttr: 'timing', calls: 2, callLen: 3, moments: 1, momCap: 1, hand: 3, adapt: 0.5, free: 2, skill: 0.85, lostSwitch: 2 };
 export const ROWS = ['long', 'mid', 'close'];
 export const rowOf = (d) => (d >= 3 ? 'long' : d === 2 ? 'mid' : 'close');
 export const ROW_D = { long: 3, mid: 2, close: 1 };
@@ -46,7 +46,16 @@ export const COACH2 = {
   finish: { n: 'Go get him', lead: 'finish', ans: 'trade' },
   bike: { n: 'Jab and move', lead: 'safe', ans: 'back' },
 };
-export const DECK = Object.keys(COACH2);
+COACH2.move = { n: 'Jab and move (remade)', mod: { speed: CC.spd }, ans: 'back' };   /* round 3: the order card remade as an effect (+2 Speed, Step back his habit) */
+export const DECK = Object.keys(COACH2).filter((c) => c !== 'move'), DECK13 = Object.keys(COACH2);
+export let DECK8 = ['breathe', 'feet', 'hands', 'cut', 'body', 'shots', 'tight', 'plant'];   /* the top 8 by value when dealt at skill 0.5 and 0.9 (docs/PLANWATCH3_RESULT.md, item 3) */
+export const setDeck8 = (d) => { DECK8 = d; };
+// ---- ROUND 3 (PLANWATCH3). follow > 0: his LEADS follow the plan with this fixed share at any skill (a novice is drilled on the script;
+// skill is only how many answers he thinks through); gassed 0: the "he gasses" moment is gone; momAtk / momDef: a per-round cap on the
+// attack / defence moments of a corner (0 = none); deckX 13 = the 12 + the remade Jab and move, 8 = DECK8.
+export const ROUND3 = { follow: 0.85, tiltK: 1, momAtk: 1, momDef: 1, gassed: 0, deckX: 8 };
+// tiltK > 0: the habit weighs more the greener he is - tilt = PT.tilt + tiltK x (0.9 - skill), never under PT.tilt (0.6 at skill 0.5, 0.2 at 0.9)
+export const tiltOf = (skill) => Math.min(0.9, PT.tilt + (PT.tiltK || 0) * Math.max(0, 0.9 - skill));
 const cardOf = (id) => (PT.coach ? COACH2 : COACH)[id];
 // play coach card id for side i now: its effect at once, its modifiers / lead / answer for the rest of the round (cardMin at least)
 export function playCard(B, i, card) { const { G, P } = B, c = COACH2[card]; if (c.fx) c.fx(G.f[i]); P.ov[i] = { card, left: Math.max(TUNE.exch - G.ex, PT.cardMin) }; setAttrs(B); }
@@ -100,7 +109,7 @@ const rightKind = (c) => (c.line === 'straight' ? 'read' : c.line === 'hook' ? '
 // ---- a bout ----
 export function newBout(a, b, seed, sides, opt = {}) { const G = newGame(a, b, seed);
   const P = { side: sides.map((s) => ({ ...s, skill: s.skill ?? PT.skill })), base: G.f.map((f) => f.a), reads: [0, 0], calls: [PT.calls, PT.calls], act: [null, null], ov: [null, null], mom: [0, 0], momN: [0, 0], cardsPlayed: [[], []],
-    seen: [{}, {}], useB: [{}, {}], lrun: [0, 0], pile: [[], []], momK: [{}, {}], lostRow: [{}, {}], pressed: [0, 0], net: [{}, {}], run: [0, 0], runMax: [0, 0], won: [0, 0], exN: 0, snap: null, dec: [null, null], callsMade: [0, 0], readsMax: 0, ...opt };
+    seen: [{}, {}], momR: [{}, {}], netR: [{}, {}], useB: [{}, {}], lrun: [0, 0], pile: [[], []], momK: [{}, {}], lostRow: [{}, {}], pressed: [0, 0], net: [{}, {}], run: [0, 0], runMax: [0, 0], won: [0, 0], exN: 0, snap: null, dec: [null, null], callsMade: [0, 0], readsMax: 0, ...opt };
   return { G, P, r: [rngOf(seed * 7 + 3), rngOf(seed * 11 + 5)], rd: rngOf(seed * 13 + 9) }; }
 const snapOf = (G) => ({ st: G.f.map((f) => f.st), ex: G.ex, round: G.round, over: G.over, pts: [...G.pts], hurt: G.f.map((f) => hurtHead(f) || hurtBody(f)), kds: [...G.kds], broken: G.f.map((f) => f.broken), d: dist(G), lead: G.lead });
 // what the follower decides for side k: the coach card, else the call, else the when line, else the plan's row
@@ -110,7 +119,7 @@ function sideNow(B, k) { const { G, P } = B, s = P.side[k], plan = s.plan, d = d
   return { src: trig ? 'when' : 'plan', w: trig ? w : null, row: rowOf(d) }; }
 const WHEN_DO = { finish: ['finish', 'trade'], body: ['body', null], clinch: ['safe', 'clinch'], back: ['safe', 'back'], cover: ['breath', 'high'], trade: [null, 'trade'] };
 function chooseLeadP(B, k) { const { G, P } = B, s = P.side[k], r = B.r[k], now = sideNow(B, k), d = dist(G);
-  if (r() >= s.skill) { const all = plansOf(G).filter((p) => plain(p) && p.combo.length >= 1 && p.combo.length <= 2 && !p.feint && !p.guard); P.dec[k] = 'imp'; return all.length ? pick(all, r) : { step: 'none', combo: [], mv: [[]] }; }
+  if (r() >= (PT.follow || s.skill)) { const all = plansOf(G).filter((p) => plain(p) && p.combo.length >= 1 && p.combo.length <= 2 && !p.feint && !p.guard); P.dec[k] = 'imp'; return all.length ? pick(all, r) : { step: 'none', combo: [], mv: [[]] }; }
   if (now.src === 'card' && now.c.lead) { P.dec[k] = 'card'; return realize(G, k, leadKind(G, k, now.c.lead)); }
   if (now.w && WHEN_DO[now.w[1]][0]) { P.dec[k] = 'when'; return realize(G, k, leadKind(G, k, WHEN_DO[now.w[1]][0])); }
   P.dec[k] = 'plan'; const act = P.act[k];
@@ -123,7 +132,7 @@ function chooseLeadP(B, k) { const { G, P } = B, s = P.side[k], r = B.r[k], now 
 function chooseAnswerP(B, o) { const { G, P } = B, s = P.side[o], r = B.r[o], now = sideNow(B, o), d = dist(G), c0 = CARDS[G.cur.combo[0]];
   if (PT.ans) { const act = P.act[o]; let habit = (now.src === 'card' && now.c.ans) || (now.w && WHEN_DO[now.w[1]][1]) || s.plan.rows[rowOf(d)].def;   /* round 2: he answers, the habit tilts */
     if (act && d < act.to) habit = 'back'; if ((PT.info || s.info) && P.side[1 - o].plan) habit = c0.zone === 'body' ? 'block' : rightKind(c0);
-    if (habit === 'none') habit = null; if (r() < s.skill * (habit ? 1 - PT.tilt : 1)) { P.dec[o] = 'look'; return chooseAnswer(G, r, 1); }
+    if (habit === 'none') habit = null; if (r() < s.skill * (habit ? 1 - tiltOf(s.skill) : 1)) { P.dec[o] = 'look'; return chooseAnswer(G, r, 1); }
     P.dec[o] = 'habit'; if (habit) return ansKind(G, habit); const A = answers(G).filter((a) => a.t !== 'none'); return A.length ? pick(A, r) : { t: 'none' }; }
   if (r() >= s.skill) { P.dec[o] = 'imp'; const A = answers(G).filter((a) => a.t !== 'none'); return A.length ? pick(A, r) : { t: 'none' }; }
   if (now.src === 'card' && now.c.ans) { P.dec[o] = 'card'; return ansKind(G, now.c.ans); }
@@ -141,14 +150,14 @@ function chooseReactP(B, w) { const { G, P } = B, W = G.win, o = W.opts, f = G.f
 // after each exchange: reads, runs, the leader's row lines, calls, the big moments
 function boundary(B, hooks) { const { G, P } = B, S = P.snap; if (!S) { P.snap = snapOf(G); return; } if (S.ex === G.ex && S.round === G.round && S.over === G.over) return;   /* nothing played since (a fork's first step): no second bookkeeping */
   const dp = [G.pts[0] - S.pts[0], G.pts[1] - S.pts[1]], win = dp[0] === dp[1] ? -1 : dp[0] > dp[1] ? 0 : 1, row = rowOf(S.d); P.exN++;
-  for (const i of [0, 1]) { const net = dp[i] - dp[1 - i]; P.net[i][row] = (P.net[i][row] || 0) + net;
+  for (const i of [0, 1]) { const net = dp[i] - dp[1 - i]; P.net[i][row] = (P.net[i][row] || 0) + net; P.netR[i][row] = (P.netR[i][row] || 0) + net;
     if (win === i) { P.won[i]++; P.run[i]++; P.runMax[i] = Math.max(P.runMax[i], P.run[i]); P.lrun[i] = 0; } else if (win >= 0) { P.run[i] = 0; P.lrun[i]++; }
     if (PT.coach && P.ov[i] && COACH2[P.ov[i].card].stEx) G.f[i].st = Math.min(G.f[i].stMax, G.f[i].st + CC.stEx);
     if (PT.reads && P.dec[i] === 'plan' && P.side[i].plan) { if (win === i) P.reads[i] = Math.min(PT.maxReads, P.reads[i] + 1); else if (win === 1 - i) P.reads[i] = Math.max(-PT.maxReads, P.reads[i] - 1); }
     if (S.lead === i && P.side[i].plan && P.dec[i] === 'plan') { const lr = P.lostRow[i]; lr[row] = win === 1 - i ? (lr[row] || 0) + 1 : 0; if (lr[row] >= PT.lostSwitch && P.side[i].plan.rows[row].b) { P.useB[i][row] = !P.useB[i][row]; lr[row] = 0; } }
     if (P.ov[i] && --P.ov[i].left <= 0) P.ov[i] = null; if (P.act[i] && --P.act[i].left <= 0) P.act[i] = null; }
   P.readsMax = Math.max(P.readsMax, Math.abs(P.reads[0]), Math.abs(P.reads[1]));
-  if (G.round !== S.round) { P.reads = [0, 0]; P.calls = [PT.calls, PT.calls]; P.act = [null, null]; P.mom = [0, 0]; P.seen = [{}, {}]; if (!PT.coach) P.ov = [null, null]; }   /* a coach card runs on into the next round when fewer than cardMin exchanges were left */
+  if (G.round !== S.round) { P.reads = [0, 0]; P.calls = [PT.calls, PT.calls]; P.act = [null, null]; P.mom = [0, 0]; P.momR = [{}, {}]; P.netR = [{}, {}]; P.seen = [{}, {}]; if (!PT.coach) P.ov = [null, null]; }   /* a coach card runs on into the next round when fewer than cardMin exchanges were left */
   setAttrs(B);
   P.dec = [null, null];
   if (!G.over) { const N = snapOf(G); P.snap = N;   /* set before the hooks: a look-ahead forked inside a hook starts on a counted exchange */
@@ -157,8 +166,10 @@ function boundary(B, hooks) { const { G, P } = B, S = P.snap; if (!S) { P.snap =
       if (G.kds[1 - i] > S.kds[1 - i] || (N.hurt[1 - i] && !S.hurt[1 - i]) || (N.broken[1 - i] && !S.broken[1 - i])) kind = 'off';
       if (G.kds[i] > S.kds[i] || (N.hurt[i] && !S.hurt[i]) || (N.broken[i] && !S.broken[i])) kind = 'def';
       if (!kind && G.ex === TUNE.exch - 1 && Math.abs(G.roundDealt[0] - G.roundDealt[1]) <= 2) kind = 'last';
-      if (PT.coach && !kind) { const me = G.f[i]; if (P.run[i] === 3) kind = 'off'; else if (P.lrun[i] === 3 || (me.st <= TUNE.tired && S.st && S.st[i] > TUNE.tired)) kind = 'def'; }   /* round 2: a run of three won / lost, or he gasses */
-      if (kind && PT.coach) { const deck = P.side[i].deck || DECK, pile = P.pile[i], hand = []; while (hand.length < Math.min(PT.hand, deck.length)) { if (!pile.length) pile.push(...deck.filter((c) => !hand.includes(c)).sort(() => B.rd() - 0.5)); const c = pile.pop(); if (!hand.includes(c)) hand.push(c); }
+      if (PT.coach && !kind) { const me = G.f[i]; if (P.run[i] === 3) kind = 'off'; else if (P.lrun[i] === 3 || (PT.gassed && me.st <= TUNE.tired && S.st && S.st[i] > TUNE.tired)) kind = 'def'; }
+      if (kind && ((kind === 'off' && PT.momAtk && (P.momR[i].off || 0) >= PT.momAtk) || (kind === 'def' && PT.momDef && (P.momR[i].def || 0) >= PT.momDef))) kind = null;
+      if (kind) P.momR[i][kind] = (P.momR[i][kind] || 0) + 1;   /* round 2: a run of three won / lost, or he gasses */
+      if (kind && PT.coach) { const deck = P.side[i].deck || (PT.deckX === 13 ? DECK13 : PT.deckX === 8 ? DECK8 : DECK), pile = P.pile[i], hand = []; while (hand.length < Math.min(PT.hand, deck.length)) { if (!pile.length) pile.push(...deck.filter((c) => !hand.includes(c)).sort(() => B.rd() - 0.5)); const c = pile.pop(); if (!hand.includes(c)) hand.push(c); }
         const cb = (hooks.moment && hooks.moment[i]) || randomCard, card = cb(B, i, kind, hand); P.mom[i]++; P.momN[i]++; P.momK[i][kind] = (P.momK[i][kind] || 0) + 1; if (card) { playCard(B, i, card); P.cardsPlayed[i].push(kind + ':' + card); } continue; }
       if (kind) { const deck = coachOf(kind), hand = []; const rr = B.rd; while (hand.length < Math.min(PT.hand, deck.length)) { const c = pick(deck, rr); if (!hand.includes(c)) hand.push(c); }
         const cb = (hooks.moment && hooks.moment[i]) || randomCard, card = cb(B, i, kind, hand); P.mom[i]++; P.momN[i]++; if (card) { P.ov[i] = { card, left: PT.cardLen || COACH[card].len }; P.cardsPlayed[i].push(kind + ':' + card); } } }
@@ -168,6 +179,19 @@ export const randomCard = (B, i, kind, hand) => pick(hand, B.rd);
 export function autoCall(B, i) { const { G, P } = B, d = dist(G), here = rowOf(d), net = P.net[i]; if ((net[here] ?? 0) >= 0) return null;
   let bestR = null; for (const row of ROWS) if (row !== here && net[row] !== undefined && net[row] > (net[here] ?? 0) + 2 && (!bestR || net[row] > net[bestR])) bestR = row;
   return bestR ? ROW_D[bestR] : null; }
+// ---- ROUND 3: three rules of thumb a player can follow from what the page shows (his instinct's range, where he scored this round, the other man's range) ----
+const instRow = (G, k) => rowOf(INSTINCT[G.f[k].style] || 2);
+export const THUMB = {
+  mine: (B, i) => { const { G, P } = B, here = rowOf(dist(G)), want = instRow(G, i); return here !== want && (P.netR[i][here] ?? 0) < 0 ? ROW_D[want] : null; },
+  scored: (B, i) => { const { G, P } = B, here = rowOf(dist(G)), net = P.netR[i]; if ((net[here] ?? 0) >= 0) return null; let b = null; for (const row of ROWS) if (row !== here && (net[row] ?? 0) > 0 && (!b || net[row] > net[b])) b = row; return b ? ROW_D[b] : null; },
+  deny: (B, i) => { const { G, P } = B, here = rowOf(dist(G)), his = instRow(G, 1 - i), mine = instRow(G, i); if (here !== his || (P.netR[i][here] ?? 0) > 0) return null;
+    const to = his === 'close' ? 'long' : his === 'long' ? 'close' : mine !== 'mid' ? mine : 'long'; return ROW_D[to]; },
+};
+// odds: the page shows what one exchange is worth at each range (6 forks a range, the fight moved there); losing here this round -> call the best
+THUMB.odds = (B, i) => { const { G, P } = B, here = rowOf(dist(G)); if ((P.netR[i][here] ?? 0) >= 0) return null; const val = {};
+  for (const row of ROWS) { let v = 0; for (let q = 0; q < 6; q++) { const F = forkBout(B, G.rolls * 17 + q * 101 + ROW_D[row]), ex0 = F.G.ex, r0 = F.G.round, p0 = [...F.G.pts]; F.G.x = [F.G.x[0], F.G.x[0] + ROW_D[row]]; F.P.mom = [99, 99]; F.P.calls = [0, 0];
+      let g = 0; while (!F.G.over && F.G.ex === ex0 && F.G.round === r0 && g++ < 60) stepBout(F, {}); v += (F.G.pts[i] - p0[i]) - (F.G.pts[1 - i] - p0[1 - i]); } val[row] = v / 6; }
+  let b = here; for (const row of ROWS) if (val[row] > val[b] + 0.5) b = row; return b === here ? null : ROW_D[b]; };
 export function stepBout(B, hooks = {}) { const { G, P } = B;
   if (G.phase === 'lead') { boundary(B, hooks); if (G.over || G.phase !== 'lead') return; const k = G.lead, s = P.side[k]; let p;
     if (s.bot) { p = s.bot.lead(G, B.r[k]); P.dec[k] = 'bot'; } else { p = chooseLeadP(B, k); }

@@ -1,0 +1,12 @@
+METAEVAL seed=26 pop 30 nobjab=2 skill 0.75 (8 bouts each)
+  64.2%  silk [silk_all_x]
+  60.3%  silk [silk_all]
+  59.1%  iron [gen1 iron]
+  57.8%  ghost [gen1 ghost]
+  56.9%  silk [silk_ghost]
+  56.9%  iron [gen2 iron]
+  56.5%  silk [sensible Sharp shooter]
+  56.5%  ghost [ghost_all_x]
+BEST silk: 64.2% [silk_all_x] :: long: jab-jab [guard] [feint] | def read; mid: check-jab-jab [feint] / then stiff-jab-cross | def high; close: hook-check-cross [feint] / then check-jab-cross [feint] | def high; when heHurt -> body
+BEST iron: 59.1% [gen1 iron] :: long: jab-cross [feint] / then over-cross [guard] [feint] | def trade; mid: over-jab [guard] [feint] / then over-jab-jab [feint] | def block; close: over-upper-hook | def block; when heHurt -> body
+BEST ghost: 57.8% [gen1 ghost] :: long: jab-cross-jab / then jab-cross-jab | def high; mid: jab-cross [guard] | def read; close: cross-bhook-hook / then rhook [guard] | def high; when -

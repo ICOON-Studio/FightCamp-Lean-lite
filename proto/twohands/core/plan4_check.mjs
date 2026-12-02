@@ -24,7 +24,7 @@ t('POOL and TUNE unchanged after the bouts', JSON.stringify(POOL) === pool0 && J
 { const B = newBout('ghost', 'iron', 9, [{ plan: FIELD.ghost[0] }, { plan: FIELD.iron[0] }]); for (let i = 0; i < 40; i++) stepBout(B); const h = JSON.stringify(B.G.hab), n = B.G.log.length, p = JSON.stringify(B.P.reads);
   for (let q = 0; q < 5; q++) playBout(forkBout(B, 100 + q)); t('a fork leaves habits, log and reads alone', JSON.stringify(B.G.hab) === h && B.G.log.length === n && JSON.stringify(B.P.reads) === p); }
 // 7 the follower follows: skill 1, Silk's Long row is thrown as written
-{ const B = newBout('silk', 'iron', 11, [{ plan: FIELD.silk[0], skill: 1 }, { plan: FIELD.iron[0], skill: 1 }]); B.G.lead = 0; stepBout(B); t('skill 1: the Long row is his first lead', B.G.cur && B.G.cur.combo.join() === 'stiff,cross', B.G.cur && B.G.cur.combo.join()); }
+{ const B = newBout('silk', 'iron', 11, [{ plan: FIELD.silk[0], skill: 1 }, { plan: FIELD.iron[0], skill: 1 }]); B.G.lead = 0; B.G.x = [3, 6]; stepBout(B); t('skill 1: the Long row is his first lead', B.G.cur && B.G.cur.combo.join() === 'stiff,cross', B.G.cur && B.G.cur.combo.join()); }
 // 8 the answer kinds read the shown punch
 { const G = newGame('iron', 'ghost', 2); G.lead = 0; G.x = [3, 5]; setLead(G, { step: 'none', combo: ['jab', 'cross'] }); t('read v a straight = Slip', ansKind(G, 'read').t === 'slip'); t('block = where it goes', ansKind(G, 'block').zone === 'head');
   const H = newGame('iron', 'ghost', 2); H.lead = 0; H.x = [3, 4]; setLead(H, { step: 'none', combo: ['bhook'] }); t('read v a hook = Roll', ansKind(H, 'read').t === 'roll'); t('block v a body hook = low', ansKind(H, 'block').zone === 'body'); }
@@ -76,4 +76,30 @@ t('POOL and TUNE unchanged after the bouts', JSON.stringify(POOL) === pool0 && J
     { const B = newBout('iron', 'ghost', 90, [{ plan: flat('iron', 'block'), skill: 1 }, { plan: flat('ghost', 'high'), skill: 0, info: 1 }]); B.G.lead = 0; B.G.x = [3, 5]; stepBout(B); const ok1 = B.G.phase !== 'answer' ? false : (stepBout(B), B.G.log.some((x) => /answers: Slip/.test(x.t)));
       t('r2 info: told a straight is coming he slips it', ok1); }
   } catch (e) { t('r2 rules exist', false, e.message); } finally { for (const k of Object.keys(PT)) if (!(k in keep)) delete PT[k]; Object.assign(PT, keep); } }
+// ---- ROUND 3 (PLANWATCH3): each line is red on the round-2 code (no follow / gassed / momAtk / deckX switch, no THUMB, no remade card) ----
+{ const keep = { ...PT }; Object.assign(PT, P4.ROUND2, P4.ROUND3 || { r3missing: 1 });
+  try {
+    // r3.1 a novice is drilled on the script: at skill 0 his leads still come from the plan (follow 0.85), only his answers are habit
+    { let imp = 0, n = 0; for (let s = 0; s < 8; s++) { const B = newBout('iron', 'silk', 200 + s, [{ plan: FIELD.iron[0], skill: 0 }, { plan: FIELD.silk[0] }]); let g = 0;
+        while (!B.G.over && g++ < 600) { const ld = B.G.phase === 'lead' && B.G.lead === 0; stepBout(B); if (ld && B.P.dec[0]) { n++; if (B.P.dec[0] === 'imp') imp++; } } }
+      t('r3 follow: skill 0, his leads follow the plan (improvised under 30%)', n > 20 && imp / n < 0.3, imp + '/' + n); }
+    t('r3 tilt by experience: 0.6 at skill 0.5, 0.2 at 0.9', Math.abs(P4.tiltOf(0.5) - 0.6) < 1e-9 && Math.abs(P4.tiltOf(0.9) - 0.2) < 1e-9);
+    // r3.2 gassed 0: fewer defence moments than with the gassed trigger
+    { const defs = (g) => { PT.gassed = g; let d = 0; for (let i = 0; i < 60; i++) { const B = newBout(IDS[i % 3], IDS[(i + 1) % 3], 300 + i, [{ plan: FIELD[IDS[i % 3]][i % 3] }, { plan: FIELD[IDS[(i + 1) % 3]][(i + 2) % 3] }]); playBout(B); d += (B.P.momK[0].def || 0) + (B.P.momK[1].def || 0); } return d; };
+      const d1 = defs(1), d0 = defs(0); PT.gassed = keep.gassed ?? 1; t('r3 gassed 0: fewer defence moments', d0 < d1, d0 + ' v ' + d1); }
+    // r3.3 momAtk / momDef 1: one attack and one defence moment a round a corner at most
+    { PT.momAtk = 1; PT.momDef = 1; let worst = 0; for (let i = 0; i < 60; i++) { const seen = {}; const hk = { moment: [0, 1].map((k) => (B, j, kind) => { const key = j + ':' + B.G.round + ':' + kind; seen[key] = (seen[key] || 0) + 1; return null; }) };
+        playBout(newBout(IDS[i % 3], IDS[(i + 2) % 3], 400 + i, [{ plan: FIELD[IDS[i % 3]][i % 3] }, { plan: FIELD[IDS[(i + 2) % 3]][(i + 1) % 3] }]), hk);
+        for (const [k, v] of Object.entries(seen)) if (!k.endsWith('last')) worst = Math.max(worst, v); }
+      PT.momAtk = keep.momAtk ?? 0; PT.momDef = keep.momDef ?? 0; t('r3 caps: one attack + one defence moment a round', worst === 1, worst); }
+    // r3.4 Jab and move remade as an effect: +2 Speed while it runs, Step back his habit, no lead override
+    { const c = P4.COACH2.move; t('r3 remade Jab and move: +Speed, Step back habit, no lead', c && c.mod.speed === P4.CC.spd && c.ans === 'back' && !c.lead); }
+    // r3.5 deckX 8: a moment deals only the 8 cards of the deck
+    { PT.deckX = 8; const dealt = new Set(); for (let i = 0; i < 30; i++) playBout(newBout(IDS[i % 3], IDS[(i + 1) % 3], 500 + i, [{ plan: FIELD[IDS[i % 3]][0] }, { plan: FIELD[IDS[(i + 1) % 3]][1] }]), { moment: [0, 1].map(() => (B, j, kind, hand) => { hand.forEach((c) => dealt.add(c)); return null; }) });
+      PT.deckX = keep.deckX ?? 0; t('r3 deck 8: only its cards are dealt', dealt.size > 0 && [...dealt].every((c) => P4.DECK8.includes(c)), [...dealt].join()); }
+    // r3.6 the rules of thumb: Silk losing at Close this round calls his own range (Long); Iron losing at Mid where Silk scored nothing calls nothing by 'scored'
+    { const B = newBout('silk', 'iron', 600, [{ plan: FIELD.silk[0] }, { plan: FIELD.iron[0] }]); B.G.x = [3, 4]; B.P.netR[0] = { close: -2 };
+      t('r3 thumb mine: losing off his range -> call his instinct', P4.THUMB.mine(B, 0) === 3); B.P.netR[0] = { close: -2, mid: 1 }; t('r3 thumb scored: -> where he scored this round', P4.THUMB.scored(B, 0) === 2);
+      t('r3 thumb deny: at Iron\'s range and losing -> Long', P4.THUMB.deny(B, 0) === 3); }
+  } catch (e) { t('r3 rules exist', false, e.message); } finally { for (const k of Object.keys(PT)) if (!(k in keep)) delete PT[k]; Object.assign(PT, keep); } }
 console.log('PLAN4_CHECK ok=' + ok + ' bad=' + bad);

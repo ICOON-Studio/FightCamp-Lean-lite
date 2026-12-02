@@ -1,0 +1,42 @@
+META seed=24: start 24 plans; 2 generations of climbs v the population
+  gen 1 silk: trained 75.0% v 24 :: long: cross-stiff-bjab / then jab-stiff | def back; mid: bjab-check-stiff / then jab-check-cross [feint] | def read; close: cross-jab-check [feint] / then bjab-stiff-hook [feint] | def clinch; when -
+  gen 1 iron: trained 70.0% v 25 :: long: bjab-over [feint] / then over-cross [guard] [feint] | def read; mid: bjab-over-cross [feint] / then over-bjab-jab [feint] | def trade; close: bhook-jab-upper / then upper-bjab-jab [feint] | def clinch; when heHurt -> body
+  gen 1 ghost: trained 76.9% v 26 :: long: jab-cross-bjab / then jab-cross-bjab | def read; mid: jab-bjab [guard] [feint] / then bjab-jab-cross | def read; close: bjab-hook-bhook [feint] / then cross-bhook [guard] | def read; when heHurt -> finish
+  gen 2 silk: trained 81.5% v 27 :: long: stiff-bjab-jab [feint] / then stiff-jab [guard] | def trade; mid: check-stiff-bjab | def read; close: check-jab-hook | def read; when meHurt -> back
+  gen 2 iron: trained 71.4% v 28 :: long: cross-jab-bjab | def read; mid: over-cross-jab [feint] / then over-jab-bjab | def clinch; close: cross-over [feint] / then cross-upper-bhook [feint] | def clinch; when heHurt -> body
+  gen 2 ghost: trained 71.6% v 29 :: long: jab-bjab [guard] [feint] / then jab-bjab-cross [feint] | def clinch; mid: cross-bjab / then jab-bjab | def high; close: hook-bhook-jab / then rhook-bjab-hook | def block; when heHurt -> body
+every plan v the other 29 (8 bouts each, fresh seeds):
+  60.3%  silk [gen2 silk]  (v silk 62.5, iron 58.8, ghost 60.0)
+  59.1%  ghost [ghost_ghost]  (v silk 65.0, iron 56.3, ghost 55.6)
+  56.9%  ghost [ghost_silk]  (v silk 50.0, iron 66.3, ghost 54.2)
+  56.9%  silk [gen1 silk]  (v silk 61.1, iron 56.3, ghost 53.8)
+  56.5%  silk [silk_all_x]  (v silk 58.3, iron 62.5, ghost 48.8)
+  56.0%  silk [silk_all]  (v silk 52.8, iron 56.3, ghost 58.8)
+  55.4%  ghost [ghost_all_x]  (v silk 59.4, iron 57.5, ghost 48.6)
+  54.7%  silk [sensible Sharp shooter]  (v silk 62.5, iron 57.5, ghost 45.0)
+  53.0%  iron [iron_iron]  (v silk 52.5, iron 50.0, ghost 56.3)
+  51.7%  iron [iron_all]  (v silk 50.0, iron 56.9, ghost 48.8)
+  51.5%  ghost [gen2 ghost]  (v silk 52.5, iron 57.5, ghost 43.8)
+  51.3%  silk [silk_iron]  (v silk 62.5, iron 43.8, ghost 48.8)
+  50.9%  iron [iron_ghost]  (v silk 52.5, iron 48.6, ghost 51.2)
+  50.9%  silk [silk_ghost]  (v silk 52.8, iron 51.2, ghost 48.8)
+  50.4%  iron [gen1 iron]  (v silk 46.3, iron 50.0, ghost 55.0)
+  50.4%  ghost [gen1 ghost]  (v silk 47.5, iron 45.0, ghost 59.7)
+  50.0%  iron [sensible Overhand bomber]  (v silk 47.5, iron 52.8, ghost 50.0)
+  49.6%  ghost [sensible Make him lead]  (v silk 43.8, iron 57.5, ghost 47.2)
+  48.7%  ghost [ghost_all]  (v silk 48.8, iron 53.8, ghost 43.1)
+  47.8%  iron [sensible Walk him down]  (v silk 46.3, iron 48.6, ghost 48.8)
+  47.0%  silk [silk_silk]  (v silk 38.9, iron 50.0, ghost 51.2)
+  46.8%  silk [sensible Body and out]  (v silk 39.6, iron 46.3, ghost 53.8)
+  46.6%  iron [iron_all_x]  (v silk 53.8, iron 48.6, ghost 37.5)
+  45.7%  ghost [sensible Body counter]  (v silk 45.0, iron 41.3, ghost 51.4)
+  45.7%  iron [iron_silk]  (v silk 51.2, iron 44.4, ghost 41.3)
+  45.3%  iron [sensible Body digger]  (v silk 46.9, iron 34.7, ghost 53.1)
+  45.3%  iron [gen2 iron]  (v silk 42.5, iron 44.4, ghost 48.8)
+  44.4%  ghost [ghost_iron]  (v silk 40.0, iron 53.8, ghost 38.9)
+  38.8%  ghost [sensible Counter and step]  (v silk 32.5, iron 48.8, ghost 34.7)
+  35.8%  silk [sensible Jab and move]  (v silk 30.6, iron 31.3, ghost 45.0)
+BEST silk: 60.3% [gen2 silk] :: long: stiff-bjab-jab [feint] / then stiff-jab [guard] | def trade; mid: check-stiff-bjab | def read; close: check-jab-hook | def read; when meHurt -> back
+BEST iron: 53.0% [iron_iron] :: long: over-cross [feint] | def block; mid: cross / then cross-bjab [guard] | def trade; close: hook-jab-cross / then bhook-upper-jab | def high; when heHurt -> finish
+BEST ghost: 59.1% [ghost_ghost] :: long: cross-bjab [guard] [feint] | def block; mid: jab-bjab-cross [feint] / then cross-bjab-jab [feint] | def trade; close: cross-hook-bhook [feint] / then bhook-rhook-bjab | def clinch; when -
+(1163 s)
