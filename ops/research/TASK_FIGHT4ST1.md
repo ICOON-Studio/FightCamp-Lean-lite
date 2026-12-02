@@ -3,6 +3,8 @@
 Kind: measure + small build (node only, no Godot, no browser). Model: the seat's best. Discipline: boxing
 (Puncher's Chance). Seat: Arena (cloud). Estimate: 2-3 hours. Starts only after FIGHT4POS1 has landed (its switches
 are the base: read `docs/FIGHT4POS1_RESULT.md` first and keep them at the values it recommends).
+S592 note: FIGHT4POS1 landed BLOCKED and is on main (commit 1334600ff): its three switches (`posSample`, `posNext`,
+`posTurn`) are in `fight4_bots.mjs` and stay OFF (0). The base for this task is main as it is; do not turn them on.
 
 ## Why
 `fight4` is the open exchange (rules `proto/twohands/core/fight4_rules.mjs`, bots `fight4_bots.mjs`, sim

@@ -1,0 +1,6 @@
+sample IDENTICAL bout logs and HABIT summary
+next IDENTICAL bout logs and HABIT summary
+turn IDENTICAL bout logs and HABIT summary
+together IDENTICAL bout logs and HABIT summary
+FULL n=80 seed=30 (480 bouts): IDENTICAL HABIT summary including every pairing and early ending share
+HABIT plainOnly: wins 45% of 480; silk 60% (v iron 61%, v ghost 59%); iron 39% (v silk 23%, v ghost 55%); ghost 36% (v silk 30%, v iron 43%); ending early 18%

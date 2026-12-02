@@ -25630,6 +25630,53 @@
    "brief": "ops/research/TASK_LAYERCLEAN1.md",
    "note": "S589 07:51: DONE in 15 min (commit 01dc7d6bc) - 367 of 6,066 one-man pictures carried a detached scrap; cleaned in place and the cutter now removes them. Sheets opened by Claude: the pink scrap is gone from the body hook trade. Left: at some contacts a glove ends at the wrist wrap behind the other man's head (needs a render)",
    "archived": "2026-12-01 08:11 board_sync"
+  },
+  {
+   "id": "FIGHT4POS1",
+   "status": "done",
+   "seat": "arena",
+   "agent": "Arena (cloud; chat 01a2317f in the built-in browser pane)",
+   "started": "2026-12-01T14:06",
+   "eta": "2-3 h",
+   "title": "New fight: the house bot must value where he stands - a man who never uses the steps should lose clearly (he wins 46-56% today)",
+   "brief": "ops/research/TASK_FIGHT4POS1.md",
+   "branch": "arena/83a179f9-fightcamp-lean-lite",
+   "issue": "https://arena.ai/agent/01a2317f-c924-752a-b9b3-b49a83a179f9",
+   "note": "COLLECTED S592 (commit 1334600ff, PR 479 closed): three OFF bot switches merged by hand; on today's rules the no-steps man 50% -> 48% with its best set (bar 42): stays OFF.",
+   "reconciled": "2026-12-01 18:10 board_reconcile: PR #479 open - collect it"
+  },
+  {
+   "id": "ANIMOANS1",
+   "status": "done",
+   "seat": "claude",
+   "agent": "Opus console worker (terminal tab ANIMOANS1 worker)",
+   "started": "2026-12-01T23:16",
+   "eta": "3-4 h",
+   "title": "The bought boxing pack in the pictures: how to bake its takes onto our boxer, then slip, roll and block pictures shown against a punch",
+   "brief": "ops/research/TASK_ANIMOANS1.md",
+   "note": "COLLECTED S592: sheets looked at. Slip, block high, block low read at Long and Mid; the roll bends to belt height (re-bake at half size before it goes on the page). Wiring = ANSWERPICS1."
+  },
+  {
+   "id": "FIGHT4MMA0",
+   "status": "done",
+   "seat": "claude",
+   "agent": "Opus console worker (terminal tab FIGHT4MMA0 worker)",
+   "started": "2026-12-02T00:09",
+   "eta": "4-6 h",
+   "title": "The new fight with kicks, wrestling and submissions: the design map and a rules test with numbers (no page yet)",
+   "brief": "ops/research/TASK_FIGHT4MMA0.md",
+   "note": "COLLECTED S592: result page read; two fresh critics launched (MMACRIT1)."
+  },
+  {
+   "id": "RUNDESIGN1",
+   "status": "done",
+   "seat": "claude",
+   "agent": "Opus console worker (terminal tab RUNDESIGN1 worker)",
+   "started": "2026-12-02T00:09",
+   "eta": "2-3 h",
+   "title": "The design behind the fight: what the player does between bouts - a design map and one mock-up for approval",
+   "brief": "ops/research/TASK_RUNDESIGN1.md",
+   "note": "COLLECTED S592: result page read; two fresh critics launched (ROADCRIT1)."
   }
  ],
  "KNOWBUILD1": {

@@ -1,0 +1,137 @@
+<!doctype html><html><head><meta charset="utf-8"><title>ROADCRIT1-B 10/10 - Fight week</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;background:radial-gradient(1200px 700px at 30% 20%,#4a3220 0%,#221610 60%,#150d09 100%);color:#f3e6d2;font-family:"Segoe UI",Arial,sans-serif}
+.top{position:absolute;left:0;top:0;width:1920px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 44px;font-size:20px;color:#cdb89a}
+.dots{display:flex;gap:8px;align-items:center}
+.d{width:22px;height:22px;border-radius:50%;border:3px solid #6a5642}
+.g{background:#e8b040;border-color:#e8b040}.r{background:#b8392f;border-color:#b8392f}.n{border-color:#fff;box-shadow:0 0 14px #fff}
+.rung{display:flex;gap:8px;align-items:center;margin:0 18px}.rung b{font-size:15px;letter-spacing:3px;margin-left:8px}
+.ladder{display:flex;align-items:center}.ln{width:46px;height:2px;background:#6a5642}
+/* the man */
+.man{position:absolute;left:40px;top:100px;width:560px;height:940px;border-radius:18px;overflow:hidden;border:2px solid #7a2f26;background:linear-gradient(180deg,#4a1a16 0%,#2a100e 55%,#1a0b0a 100%)}
+.man .tag{position:absolute;left:24px;top:20px;font-size:15px;letter-spacing:4px;color:#e8a79d}
+.man h1{position:absolute;left:24px;top:44px;font-size:46px;font-weight:900}
+.man .sub{position:absolute;left:24px;top:104px;font-size:21px;color:#e2c9b0}
+.sil{position:absolute;left:130px;top:160px;width:300px;height:420px}
+.sil .head{position:absolute;left:92px;top:0;width:116px;height:132px;border-radius:50%;background:#8a5a48}
+.sil .body{position:absolute;left:20px;top:118px;width:260px;height:320px;border-radius:130px 130px 30px 30px;background:linear-gradient(180deg,#7a4a3a,#3a1c16)}
+.sil .gl{position:absolute;top:150px;width:96px;height:104px;border-radius:44px;background:#b8392f;border:3px solid #6d1d17}
+.note{position:absolute;right:16px;top:560px;font-size:13px;color:#9a7f6a}
+.hab{position:absolute;left:24px;top:612px;font-size:15px;letter-spacing:4px;color:#e8a79d}
+.habs{position:absolute;left:24px;top:644px;display:flex;gap:14px}
+.hc{width:161px;height:210px;border-radius:12px;border:2px solid #8a6a4a;padding:14px;background:#2c1d16}
+.hc.up{background:#f3e6d2;color:#2a1a12;border-color:#e8b040}
+.hc.up .k{font-size:14px;letter-spacing:2px;color:#8a5a2a}.hc.up .v{font-size:23px;font-weight:800;margin-top:8px;line-height:1.15}.hc.up .p{font-size:40px;font-weight:900;color:#b8392f;margin-top:10px}
+.hc.dn{background:repeating-linear-gradient(45deg,#3a261b 0 12px,#2c1d16 12px 24px);display:flex;align-items:center;justify-content:center;font-size:70px;color:#8a6a4a;font-weight:900}
+.win{position:absolute;left:24px;bottom:22px;font-size:21px;color:#e2c9b0}.win b{color:#9be08a}
+/* week */
+.ttl{position:absolute;left:640px;top:100px;font-size:40px;font-weight:900;letter-spacing:8px}
+.ttl span{font-size:19px;letter-spacing:4px;color:#cdb89a;margin-left:22px;font-weight:400}
+.card{position:absolute;top:168px;width:400px;height:560px;border-radius:18px;border:2px solid #8a6a4a;background:#2a1c15;overflow:hidden}
+.pic{height:270px;position:relative}
+.pic .cap{position:absolute;right:12px;bottom:8px;font-size:13px;color:#cdb89a;opacity:.7}
+.card h2{font-size:32px;font-weight:900;margin:18px 24px 6px}
+.card ul{list-style:none;margin:0 24px;font-size:22px;line-height:1.5}
+.card li b{color:#9be08a}.card li i{color:#ff8f80;font-style:normal;font-weight:700}
+.btn{position:absolute;left:24px;right:24px;bottom:22px;height:62px;border-radius:10px;background:linear-gradient(180deg,#f0c060,#c08a2a);color:#2a1a08;font-weight:900;font-size:24px;letter-spacing:4px;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 0 #7a5516}
+.pulse{box-shadow:0 5px 0 #7a5516,0 0 0 5px rgba(240,192,96,.35),0 0 30px rgba(240,192,96,.6)}
+/* in-the-ring strips: what the click changes on the fight screen */
+.ring{position:absolute;left:24px;right:24px;top:176px;height:56px;border-radius:10px;background:rgba(10,8,14,.82);border:1px solid #55657f;display:flex;align-items:center;padding:0 14px;gap:12px;font-size:15px;color:#b9c6dc}
+.bar{flex:1;height:14px;border-radius:7px;background:#28324a;position:relative;overflow:hidden}
+.bar u{position:absolute;left:0;top:0;bottom:0;background:#ff5a5a;border-radius:7px}
+.bar s{position:absolute;top:0;bottom:0;background:#7be08a}
+.mini{width:42px;height:44px;border-radius:6px;background:#1c2338;border:1px solid #55657f;font-size:10px;color:#dfe7f5;display:flex;align-items:flex-end;padding:3px}
+.mini.new{border:2px solid #f0c060;color:#f0c060;font-weight:800}
+.mini.out{opacity:.35;border-style:dashed}
+.flip{width:42px;height:44px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900}
+.flip.a{background:#f3e6d2;color:#2a1a12;font-size:11px}.flip.b{background:#f3e6d2;color:#b8392f;border:2px solid #f0c060;font-size:18px}
+/* you */
+.you{position:absolute;left:640px;top:752px;width:1240px;height:288px;border-radius:18px;border:2px solid #4a6a9a;background:linear-gradient(180deg,#1c2a44,#141c2e)}
+.you .face{position:absolute;left:24px;top:22px;width:150px;height:150px;border-radius:14px;background:#2a3a5c;overflow:hidden}
+.you .face .h{position:absolute;left:38px;top:22px;width:76px;height:88px;border-radius:50%;background:#c79a80}
+.you .face .c{position:absolute;left:46px;top:50px;width:26px;height:8px;border-radius:4px;background:#e0382c;transform:rotate(-18deg)}
+.you .face .b{position:absolute;left:14px;top:100px;width:122px;height:80px;border-radius:60px 60px 0 0;background:#3a5aa0}
+.you h3{position:absolute;left:24px;top:182px;font-size:30px;font-weight:900;color:#7fb2ff}
+.you .st{position:absolute;left:24px;top:222px;font-size:18px;color:#b9c6dc}
+.chip{position:absolute;left:206px;top:24px;background:#8a2a22;color:#ffd9d2;font-weight:800;font-size:15px;letter-spacing:2px;padding:3px 12px;border-radius:12px}
+.hb{position:absolute;left:520px;top:20px;width:692px}
+.hb .l{font-size:15px;letter-spacing:3px;color:#b9c6dc;display:flex;justify-content:space-between}
+.hb .bar{height:18px;margin-top:8px;border-radius:9px}
+.hand{position:absolute;left:206px;top:92px;display:flex;gap:10px}
+.hd{width:117px;height:168px;border-radius:10px;border:2px solid #55657f;background:#1c2338;padding:10px;position:relative}
+.hd .n{font-size:17px;font-weight:800}.hd .o{position:absolute;left:10px;bottom:10px;font-size:26px;font-weight:900}.hd .o small{font-size:14px;color:#f0c060;margin-left:6px}
+.hd.lock{border-color:#39445c}.hd.lock:after{content:"stays";position:absolute;right:8px;top:44px;font-size:11px;color:#7f8ba3;letter-spacing:1px}
+.hd.sty{border-color:#f0c060}
+.ghost{position:absolute;left:0;top:-22px;width:117px;text-align:center;font-size:12px;letter-spacing:2px;color:#f0c060}
+</style></head><body>
+<div class="top">
+ <div class="dots">Losses left &nbsp;<span class="d r"></span><span class="d r"></span><span class="d"></span></div>
+ <div class="ladder">
+  <div class="rung"><span class="d g"></span><span class="d g"></span><b>CLUB</b></div><div class="ln"></div>
+  <div class="rung"><span class="d r"></span><span class="d g"></span><span class="d n"></span><b style="color:#fff">REGIONAL</b></div><div class="ln"></div>
+  <div class="rung"><span class="d"></span><span class="d"></span><b>NATIONAL</b></div><div class="ln"></div>
+  <div class="rung"><span class="d" style="width:30px;height:30px"></span><b>TITLE</b></div>
+ </div>
+ <div>Record <b style="font-size:30px;color:#fff">3-1</b></div>
+</div>
+
+<div class="man">
+ <div class="tag">SATURDAY NIGHT</div>
+ <h1>Anvil Mareck</h1>
+ <div class="sub">Pressure fighter &middot; 9-2</div>
+ <div class="sil"><div class="body"></div><div class="head"></div><div class="gl" style="left:-10px"></div><div class="gl" style="right:-10px"></div></div>
+ <div class="note">painting: him on the scales</div>
+ <div class="hab">HIS HABITS</div>
+ <div class="habs">
+  <div class="hc up"><div class="k">AFTER YOUR JAB</div><div class="v">Blocks high</div><div class="p">80%</div></div>
+  <div class="hc dn">?</div><div class="hc dn">?</div>
+ </div>
+ <div class="win">Beat him: <b>National</b></div>
+</div>
+
+<div class="ttl">FIGHT WEEK<span>ONE THING BEFORE THE BELL</span></div>
+
+<div class="card" style="left:640px">
+ <div class="pic" style="background:radial-gradient(circle at 60% 40%,#d0703a 0 70px,transparent 72px),radial-gradient(circle at 38% 52%,#8a2e22 0 58px,transparent 60px),linear-gradient(180deg,#5a2a18,#2a140c)">
+  <div class="ring"><span>YOUR HAND</span><div class="mini">Jab</div><div class="mini out">?</div><div class="mini new">Over hand</div><span style="color:#f0c060">new</span></div>
+  <div class="cap">painting: pads at night</div></div>
+ <h2>Learn the Overhand</h2>
+ <ul><li>Hit <b>53%</b> &middot; 12 damage</li><li>Takes a card's place</li><li><i>Cut eye</i> stays</li></ul>
+ <div class="btn">TRAIN IT</div>
+</div>
+
+<div class="card" style="left:1060px">
+ <div class="pic" style="background:radial-gradient(ellipse at 50% 30%,#8a8a78 0 60px,transparent 150px),radial-gradient(ellipse at 50% 80%,#2a5a8a 0 120px,transparent 220px),linear-gradient(180deg,#1a2a3a,#0e1620)">
+  <div class="ring"><span>HEAD</span><div class="bar"><u style="width:80%"></u><s style="left:80%;width:20%"></s></div><span style="color:#7be08a;font-weight:800">80 &rarr; 100%</span></div>
+  <div class="cap">painting: ice and a quiet room</div></div>
+ <h2>Rest</h2>
+ <ul><li>Head <b>80% &rarr; 100%</b></li><li>Cut eye <b>gone</b></li><li>He cannot aim at it</li></ul>
+ <div class="btn">REST</div>
+</div>
+
+<div class="card" style="left:1480px">
+ <div class="pic" style="background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 5px),radial-gradient(ellipse at 50% 45%,#5a6a70 0 90px,transparent 200px),linear-gradient(180deg,#1c2a36,#10161c)">
+  <div class="ring"><span>HIS HABITS</span><div class="flip a">80%</div><div class="flip b">?&rarr;</div><div class="flip b">?&rarr;</div><span style="color:#f0c060">2 turned over</span></div>
+  <div class="cap">painting: tape on an old TV</div></div>
+ <h2>Study his tape</h2>
+ <ul><li><b>2 habits</b> turned over</li><li>Their odds show on your cards</li><li><i>Cut eye</i> stays</li></ul>
+ <div class="btn">WATCH</div>
+</div>
+
+<div class="you">
+ <div class="face"><div class="b"></div><div class="h"></div><div class="c"></div></div>
+ <h3>Silk</h3><div class="st">Out-fighter</div><div class="chip">CUT EYE &middot; UNRESTED, IT OPENS</div>
+ <div class="hb"><div class="l"><span>HEAD AT THE BELL</span><span style="color:#ff8f80;font-weight:800">80%</span></div><div class="bar"><u style="width:80%"></u></div></div>
+ <div class="hand">
+  <div class="hd lock"><div class="n">Jab</div><div class="o">83%<small>3</small></div></div>
+  <div class="hd"><div class="n">Body Jab</div><div class="o">83%<small>2</small></div></div>
+  <div class="hd"><div class="n">Cross</div><div class="o">73%<small>5</small></div></div>
+  <div class="hd"><div class="n">Left Hook</div><div class="o">79%<small>7</small></div></div>
+  <div class="hd sty"><div class="n">Stiff Jab</div><div class="o">79%<small>3</small></div></div>
+  <div class="hd sty"><div class="n">Check Hook</div><div class="o">79%<small>6</small></div></div>
+  <div class="hd sty"><div class="n">Right Hook</div><div class="o">64%<small>9</small></div></div>
+  <div class="hd lock"><div class="n">Guard</div><div class="o">78%</div></div>
+ </div>
+</div>
+</body></html>

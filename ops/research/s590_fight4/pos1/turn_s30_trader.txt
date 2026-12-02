@@ -1,0 +1,5 @@
+FIGHT4_HABITS n=80 seed=30 tune=bot.posTurn:0.5 (each habit on the level-1 bot v the plain level-1 bot; bar 42-58)
+HABIT trader: wins 14% of 480; silk 16% (v iron 28%, v ghost 5%); iron 13% (v silk 11%, v ghost 15%); ghost 12% (v silk 3%, v iron 21%); ending early 72%
+METRICS trader: punches/bout=57.01 steps/lead=0.505 leadChanges/bout=9.30 ms/lead=11.84 maxMs=125.97 seconds/bout=0.323
+LATE trader: {"iron":{"leads":1864,"late":170,"next":160,"better":28},"ghost":{"leads":2538,"late":260,"next":250,"better":56},"silk":{"leads":2884,"late":483,"next":467,"better":102}}
+(155 s)

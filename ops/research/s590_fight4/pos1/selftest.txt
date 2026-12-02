@@ -1,0 +1,2 @@
+(0 s)
+FIGHT4POS1_SELFTEST ok=162 bad=0

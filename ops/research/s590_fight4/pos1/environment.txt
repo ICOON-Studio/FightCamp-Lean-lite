@@ -1,0 +1,23 @@
+Task FIGHT4POS1
+Tue Dec  1 13:14:21 UTC 2026
+08c75edeed20fd168441c83d1abf0f2d95532403
+arena/83a179f9-fightcamp-lean-lite
+062bed9a5963add8c1e475e8ffd6e7acd05e7f39ed2e6e9d20e58e30fe13513d  ops/research/TASK_FIGHT4POS1.md
+8294acd4a6cfcc162e3cb25b04a0d59f856e2908dfc7fad7e7015a36e59888ce  proto/twohands/core/fight4_bots.mjs
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Model name:                              Intel(R) Xeon(R) Processor @ 2.60GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      1
+NUMA node0 CPU(s):                       0,1
+
+At most two node simulation jobs; each script runs node synchronously.
+f8d01132c299c36bcd6c08b84aa02e4d6ed01cbb5dc8c78cccec406a1d3d4098  proto/twohands/core/fight4_bots.mjs
+10c8d63e2e2bbce11270754f509279a12e540895023d7414b25c4abb768541c4  proto/twohands/core/fight4_bots.mjs
+
+Final source / runtime (one-core probes run serially, no other node jobs):
+Tue Dec  1 15:10:16 UTC 2026
+v22.22.3
+f1fad31749074ada9414f92b09f7495c56262170c54933550d717a4b313b3b03  proto/twohands/core/fight4_bots.mjs
+
+Timing commands: taskset -c 0 node proto/twohands/core/fight4_think.mjs pos=1 n=20 seed=30 level=<1|2> tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5

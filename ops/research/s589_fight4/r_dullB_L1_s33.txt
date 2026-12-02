@@ -1,0 +1,27 @@
+FIGHT4_SIM n=30 seed=33 level=1 N=60 tune=slipDull:12 bouts=180 (170 s)
+win %: silk 58%, iron 48%, ghost 45%; ending early 34%, draws 0%
+how: the judges 58%, knockout 33%, the judges (level on rounds: more damage done) 8%, 3 knockdowns 2%
+a bout: knockdowns 0.7, crits a man 5.3, lead changes 16.6 of 27.0 exchanges, breaths 0.8, clinches 1.6, guard breaks 0.7, stamina left at the end 18%
+the lead: silk 55%, iron 42%, ghost 53%
+a man a bout: silk damage 101, thrown 37, landed 17, crits 5.6; iron damage 114, thrown 23, landed 10, crits 4.1; ghost damage 104, thrown 29, landed 15, crits 6.2
+punches 10680 (leader 8347): hit 30%, crit 18%, blocked 19%, slipped 13%, missed 19%, short 1%; body damage 12%
+answers: slip 32%, block 26%, trade 19%, roll 14%, clinch 8%, back 1%, none 0%
+windows a bout: counter 6.8, hurt 3.1, press 1.8; chosen: counter 6.8, press 1.8, keep 1.0, fire 1.4, clinch 0.1, cover 0.6, bank 0.0, stay 0.0
+leads: 3 punches 16.4, step in 7.5, 2 punches 6.3, 1 punches 3.8, step back 2.1, a breath 0.8, step only 0.1, step circle 0.1
+the leader's guard a bout: played 1.9, stopped a trade 0.0
+the corner a bout: legs 1.2, body 0.1, head 2.5
+moves a bout: before the punches 10.9, between two punches 1.6, after the last 0.9
+punches a bout: bjab 12.6, cross 11.8, jab 9.1, hook 8.8, check 5.5, bhook 4.7, rhook 4.5, over 3.4, stiff 2.9, upper 2.4
+where: ghost leads at 1 5.3, ghost leads at 2 2.6, ghost leads at 3 1.7, iron leads at 1 4.7, iron leads at 2 1.6, iron leads at 3 1.0, silk leads at 1 4.5, silk leads at 2 3.5, silk leads at 3 2.3, silk leads at 4 0.1
+ONE ROLL forced low v high (6 fresh continuations each): it moves the win chance by 24% on average over 60 rolls; by half or more in 12% of them
+LINE random: wins 6% of 90 v the odds bot
+LINE block: wins 1% of 90 v the odds bot
+LINE slip: wins 4% of 90 v the odds bot
+LINE back: wins 2% of 90 v the odds bot
+LINE trade: wins 1% of 90 v the odds bot
+LINE clinch: wins 0% of 90 v the odds bot
+LINE combo: wins 6% of 90 v the odds bot
+LINE body: wins 0% of 90 v the odds bot
+THINK: the two-step bot wins 49% of 90 v the one-step bot
+pairs: silk v iron 63% of 60, silk v ghost 52% of 60, iron v ghost 58% of 60
+(277 s)

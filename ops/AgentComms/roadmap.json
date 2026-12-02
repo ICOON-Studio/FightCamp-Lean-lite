@@ -1,19 +1,19 @@
 {
  "_note": "SINGLE SOURCE OF TRUTH for the roadmap. The ops board reads this file directly and ROADMAP.md is GENERATED from it by Tools/render_roadmap.py. Do not hand-maintain a second copy anywhere - that is the defect R136/U62 named and it has cost this project eight times.",
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "author": "claude S294",
  "now": {
   "id": "S591",
   "owner": "claude",
-  "updated": "2026-12-01",
-  "summary": "S591: he steered on the page - \"make the resolution of beats more clear, you had it better on previous version i beleive\": THE EXCHANGE IS BEAT BY BEAT (v0.591.1) - one numbered tile a beat under the cards: whose card, the result in big letters (green good for him, red bad), the damage and where, what met it and the roll; the beat whose picture plays is lit and gets its result after the punch; TRADE / COUNTER / FIRES BACK / PRESSES ON tags; the lead is the last tile. TRADE PICTURES (v0.591.2, the animation item): the draw order follows the take (tools/layers_front.py reads who was in front from the shipped pictures, 20 runs -> img/layers/front.json): a jab passes behind his head, a cross lands in front, body punches behind his ribs; jab against jab (both behind) keeps the old order. Arena FIGHT4POS1 still running at the end (combined switches: plainOnly 45% / 40% overall, Silk's plain-only pairings still 61%); John has not answered (OUTBOX1, GENRE1). FIGHT4ST1 briefed for Arena (TASK_FIGHT4ST1.md), not launched.",
-  "last_working_commit": "4c4864a5e",
-  "verified_playable": "fight4.html v0.591.2: whole bouts of real clicks in headless Edge after the last change at 1920x945 and 1360x633 (fight4_page_play 0 errors, no scrolling, lowest pixel 928 / 622); _moves, _guard, _corner, _read, _step ok; trade film 13 pairs 13 scenes 0 fallbacks; fight4_check 102 ok.",
-  "incomplete_blocked": "He has not said how the fight plays, nor whether the beat strip is what he meant. Jab against jab in a trade still shows one glove over a face (two flat layers cannot put both gloves behind both heads). Arena FIGHT4POS1 not landed. OUT bars as in S590.",
-  "next_action": "FIRST (S592): HIS WORDS on fight4.html v0.591.2 (the beat strip; Q-S294-363). THEN: (1) COLLECT Arena FIGHT4POS1 (chat 01a2317f, branch arena/83a179f9-fightcamp-lean-lite on the lite mirror, not pushed at 16:40) by hand onto today fight4_bots.mjs, re-read its best switch on today rules; (2) LAUNCH FIGHT4ST1 for Arena (brief ready: ops/research/TASK_FIGHT4ST1.md); (3) the Step back counter on the bot that uses his steps; (4) the corner third pick; (5) PERSONA1 rest.",
-  "next_acceptance": "He has said how v0.591.2 reads; FIGHT4POS1 collected; FIGHT4ST1 running.",
-  "awaiting_operator": "Your play of the new fight: 127.0.0.1:8797/fight4.html (board button THE NEW FIGHT), v0.591.2, Ctrl+F5 first. New: the exchange strip under the cards is beat by beat (numbered tiles, big results, green good for you, red bad), and in a trade the gloves go where the real punch went.",
-  "what": "EARLIER: S590: the queue of S589, measured. GUARD CLOSED: the leader's Guard never stopped a punch (0.0-0.1 trades a bout) - it scared the other man off trading; with the Guard allowed beside TWO punches at most (guardP 2 ON) Silk v Iron went 62.5 -> 55.0 / 55.5. SEEING RED ON (Dola's PERSONA1, one trigger: a hurt pressure fighter does 15% more damage and hits 10 points less often; balance-neutral). YOUR CORNER ON (one pick between rounds: legs +4 stamina, body +5, head +5; the round card; a Ludo painting of the corner; the first build's guard pick was dead at any size). fight4.html v0.590.3, full round of today's rules on 4 seeds and both bots: styles 54.8 / 47.2 / 48.0 and 50.5 / 47.2 / 52.2, pairings 46-58, fixed lines under 5%, ending early 27.8% and 30.5%. ARENA FIGHT4THINK2 COLLECTED and read again on today's rules: its finding holds (no stamina back between exchanges + a fresh man punches sharper: the deep bot wins 66.5%, 50.5 without) but as a full round the FIXED LINES BREAK (always block 42%, always step back 41%): the house bot punches itself empty - the rule waits for a bot that values stamina. STEP BACK: a counter window when the chasing punch falls short lifts Step back from 3% to 9-13% of answers at every size, and costs the pressure fighter 4+ points at every size - OFF until the bot uses his steps (Arena FIGHT4POS1, running). PICTURES: a glove that passes behind the head is drawn whole (FIGHT4PIC4, console worker). Numbers: ops/research/FIGHT4_S590.md."
+  "updated": "2026-12-02",
+  "summary": "S591 (1-2 Dec): he steered the fight page all session and gave his first verdict - \"fight is not that bad , but i want to see it with kicks and wrestle and submisions , you can start both\". PAGE v0.591.1-.10: the exchange beat by beat (numbered tiles) and as two rows of real cards (his above, yours below; Continue / Space), a target figure on every card, rolls in plain words, each fighter in his own corner, whole answer cards clickable. RULES: a Slip or Roll that works ends the combination is ON (his 'Yes, switch it on'); cooldowns, slip by speed and two forms of slip tiring measured and left OFF. STARTED on his word and DONE by three console workers: the bought Animo pack onto our boxer with slip / roll / block pictures (ANIMOANS1), the fight with kicks, wrestling and submissions as a map and a rules test (FIGHT4MMA0), the design behind the fight (RUNDESIGN1: THE ROAD). CARD ART: cel-shaded (his pick), repainted from our own poses; a fight-screen mock-up with picture cards and a new HUD sent for his eyes. Grok bots marked out until 3 Dec in the tools.",
+  "last_working_commit": "a2d2e03fc",
+  "verified_playable": "fight4.html v0.591.10: whole bouts of real clicks in headless Edge at 1920x945 and 1360x633 (fight4_page_play 0 errors, no scrolling); _moves, _guard, _corner, _read, _step ok; the real-speed film plays; 45 real clicks on the answer cards; fight4_check 105.",
+  "incomplete_blocked": "He has not answered the fight-screen mock-up and the repainted cards. Three worker results not collected onto the page. The always-slip habit wins 53% since slipEnd. Arena FIGHT4POS1 not collected. Jab against jab in a trade.",
+  "next_action": "FIRST (S592): his eyes on the mock-up and the card set, then build the card layout + HUD on fight4.html. THEN: collect ANIMOANS1 (wire the Long / Mid answer pictures), two fresh critics each for FIGHT4MMA0 and RUNDESIGN1 (8 / 8), the always-slip habit in the bot, Arena FIGHT4POS1 then FIGHT4ST1.",
+  "next_acceptance": "Picture cards and the new HUD on the page as he likes them; the answer pictures from the pack in play; both design maps scored by two fresh critics.",
+  "awaiting_operator": "Your eyes: the fight-screen mock-up with picture cards and a new HUD, and the repainted card set (review board, S591). The fight to play: 127.0.0.1:8797/fight4.html v0.591.10 (Ctrl+F5).",
+  "what": "EARLIER: S591: he steered on the page - \"make the resolution of beats more clear, you had it better on previous version i beleive\": THE EXCHANGE IS BEAT BY BEAT (v0.591.1) - one numbered tile a beat under the cards: whose card, the result in big letters (green good for him, red bad), the damage and where, what met it and the roll; the beat whose picture plays is lit and gets its result after the punch; TRADE / COUNTER / FIRES BACK / PRESSES ON tags; the lead is the last tile. TRADE PICTURES (v0.591.2, the animation item): the draw order follows the take (tools/layers_front.py reads who was in front from the shipped pictures, 20 runs -> img/layers/front.json): a jab passes behind his head, a cross lands in front, body punches behind his ribs; jab against jab (both behind) keeps the old order. Arena FIGHT4POS1 still running at the end (combined switches: plainOnly 45% / 40% overall, Silk's plain-only pairings still 61%); John has not answered (OUTBOX1, GENRE1). FIGHT4ST1 briefed for Arena (TASK_FIGHT4ST1.md), not launched."
  },
  "next": "S591: see NEXT_SESSION_PROMPT.md - his words on fight4.html v0.590.3; collect Arena FIGHT4POS1; Step back counter on the new bot; the bot's stamina value (FIGHT4ST1); the trade's draw order.",
  "assessment": {
@@ -2620,8 +2620,8 @@
   },
   {
    "id": "S591",
-   "date": "2026-12-01",
-   "what": "S591: he steered on the page - \"make the resolution of beats more clear, you had it better on previous version i beleive\": THE EXCHANGE IS BEAT BY BEAT (v0.591.1) - one numbered tile a beat under the cards: whose card, the result in big letters (green good for him, red bad), the damage and where, what met it and the roll; the beat whose picture plays is lit and gets its result after the punch; TRADE / COUNTER / FIRES BACK / PRESSES ON tags; the lead is the last tile. TRADE PICTURES (v0.591.2, the animation item): the draw order follows the take (tools/layers_front.py reads who was in front from the shipped pictures, 20 runs -> img/layers/front.json): a jab passes behind his head, a cross lands in front, body punches behind his ribs; jab against jab (both behind) keeps the old order. Arena FIGHT4POS1 still running at the end (combined switches: plainOnly 45% / 40% overall, Silk's plain-only pairings still 61%); John has not answered (OUTBOX1, GENRE1). FIGHT4ST1 briefed for Arena (TASK_FIGHT4ST1.md), not launched."
+   "date": "2026-12-02",
+   "what": "S591 (1-2 Dec): he steered the fight page all session and gave his first verdict - \"fight is not that bad , but i want to see it with kicks and wrestle and submisions , you can start both\". PAGE v0.591.1-.10: the exchange beat by beat (numbered tiles) and as two rows of real cards (his above, yours below; Continue / Space), a target figure on every card, rolls in plain words, each fighter in his own corner, whole answer cards clickable. RULES: a Slip or Roll that works ends the combination is ON (his 'Yes, switch it on'); cooldowns, slip by speed and two forms of slip tiring measured and left OFF. STARTED on his word and DONE by three console workers: the bought Animo pack onto our boxer with slip / roll / block pictures (ANIMOANS1), the fight with kicks, wrestling and submissions as a map and a rules test (FIGHT4MMA0), the design behind the fight (RUNDESIGN1: THE ROAD). CARD ART: cel-shaded (his pick), repainted from our own poses; a fight-screen mock-up with picture cards and a new HUD sent for his eyes. Grok bots marked out until 3 Dec in the tools."
   }
  ],
  "blocked_on_operator": [],
@@ -5540,7 +5540,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02 05:10 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5784,10 +5784,56 @@
     "title": "New fight: the house bot must value where he stands - a man who never uses the steps should lose clearly (he wins 46-56% today)",
     "who": "Arena (cloud; chat 01a2317f in the built-in browser pane)",
     "started": "2026-12-01T14:06",
-    "run": "FIGHT4POS1"
+    "run": "FIGHT4POS1",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "The bought boxing pack in the pictures: how to bake its takes onto our boxer, then slip, roll and block pictures shown against a punch",
+    "who": "Opus console worker (terminal tab ANIMOANS1 worker)",
+    "started": "2026-12-01T23:16",
+    "run": "ANIMOANS1",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "The new fight with kicks, wrestling and submissions: the design map and a rules test with numbers (no page yet)",
+    "who": "Opus console worker (terminal tab FIGHT4MMA0 worker)",
+    "started": "2026-12-02T00:09",
+    "run": "FIGHT4MMA0",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "The design behind the fight: what the player does between bouts - a design map and one mock-up for approval",
+    "who": "Opus console worker (terminal tab RUNDESIGN1 worker)",
+    "started": "2026-12-02T00:09",
+    "run": "RUNDESIGN1",
+    "state": "LANDED - Claude collects"
    }
   ],
   "next": [
+   {
+    "id": "CARDHUD1",
+    "who": "Claude",
+    "title": "Picture cards and a new HUD on the fight page (after his look at the mock-up)",
+    "after": ""
+   },
+   {
+    "id": "ANSWERPICS",
+    "who": "Claude",
+    "title": "Put the pack's slip, roll and block pictures into the fight",
+    "after": "ANIMOANS1"
+   },
+   {
+    "id": "MMACRITICS",
+    "who": "Two fresh critics",
+    "title": "Score the kicks / wrestling / submissions design (8 needed), then build kicks first",
+    "after": "FIGHT4MMA0"
+   },
+   {
+    "id": "ROADCRITICS",
+    "who": "Two fresh critics",
+    "title": "Score the design behind the fight (8 needed), then his board",
+    "after": "RUNDESIGN1"
+   },
    {
     "id": "FIGHT4PLAY3",
     "who": "operator",
@@ -6478,6 +6524,36 @@
   },
   "done_recently": [
    {
+    "id": "S591-CARDS",
+    "who": "Claude",
+    "title": "Fight page: you see both men's cards as the exchange plays",
+    "after": ""
+   },
+   {
+    "id": "S591-SLIP",
+    "who": "Claude",
+    "title": "Rule: a slip that works ends his combination (on)",
+    "after": ""
+   },
+   {
+    "id": "ANIMOANS1",
+    "who": "Console worker",
+    "title": "The bought boxing pack goes onto our boxer: slip, roll and block pictures",
+    "after": ""
+   },
+   {
+    "id": "FIGHT4MMA0",
+    "who": "Console worker",
+    "title": "Kicks, wrestling and submissions: design and a rules test with numbers",
+    "after": ""
+   },
+   {
+    "id": "RUNDESIGN1",
+    "who": "Console worker",
+    "title": "The design behind the fight: a road of seven bouts, with a mock-up",
+    "after": ""
+   },
+   {
     "id": "S591-BEATS",
     "who": "Claude",
     "title": "Fight page: the exchange is shown beat by beat (numbered tiles, big results)",
@@ -6712,11 +6788,31 @@
     {
      "text": "trade gloves follow the take",
      "who": "claude"
+    },
+    {
+     "text": "fight4: cards of the exchange",
+     "who": "claude"
+    },
+    {
+     "text": "bought pack: answer pictures",
+     "who": "claude"
+    },
+    {
+     "text": "kicks, wrestling, subs: design",
+     "who": "claude"
+    },
+    {
+     "text": "design behind the fight",
+     "who": "claude"
     }
    ],
    "now": [
     {
      "text": "Bot values his range: Arena",
+     "who": "claude"
+    },
+    {
+     "text": "slip ends the combination",
      "who": "claude"
     }
    ],
@@ -6767,6 +6863,10 @@
     },
     {
      "text": "Arena: bot budgets stamina",
+     "who": "claude"
+    },
+    {
+     "text": "picture cards + HUD on page",
      "who": "claude"
     }
    ],

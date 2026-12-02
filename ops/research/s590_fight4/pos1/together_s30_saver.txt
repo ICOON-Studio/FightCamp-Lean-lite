@@ -1,0 +1,5 @@
+FIGHT4_HABITS n=80 seed=30 tune=bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5 (each habit on the level-1 bot v the plain level-1 bot; bar 42-58)
+HABIT saver: wins 53% of 480; silk 70% (v iron 74%, v ghost 66%); iron 44% (v silk 34%, v ghost 54%); ghost 46% (v silk 38%, v iron 54%); ending early 19%
+METRICS saver: punches/bout=56.73 steps/lead=0.749 leadChanges/bout=16.28 ms/lead=16.51 maxMs=149.41 seconds/bout=0.536
+LATE saver: {"iron":{"leads":1744,"late":311,"next":300,"better":96},"ghost":{"leads":2125,"late":436,"next":421,"better":101},"silk":{"leads":2890,"late":1050,"next":1038,"better":170}}
+(257 s)

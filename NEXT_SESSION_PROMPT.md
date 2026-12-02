@@ -1,76 +1,54 @@
-# S592 handover (written 2026-12-01, S591 - Fable 5.2)
+# S592 handover (written 2026-12-02 01:00, S591 - Fable 5.2)
 
-## S591 IN SHORT (read this block first; the S591 page below it still holds: its METHOD lines and items 2 to 9)
-- HIS WORDS S591: "make the resolution of beats more clear, you had it better on previous version i beleive". Taken
-  as: the strip under the cards (same-sized grey tiles, the result inside a sentence) against core3's beat columns.
-  BUILT, v0.591.1: `drawEx()` in `fight4.html` - one numbered tile a beat (whose card, the result big, green good for
-  him / red bad, damage and where, what met it, the roll; full line in the tooltip), the beat being played lit with no
-  result until the punch has played (the ring caption too), TRADE / COUNTER / FIRES BACK / PRESSES ON tags on the punch
-  of the man they name, the lead as the last tile, a knockdown its own gold tile. `#last` is 166 px (lowest pixel 928).
-  HE HAS NOT SAID whether this is what he meant: ask nothing, read his next line.
-- HIS WORDS, second: "i want tobe able to opponents card, not just read what he did". BUILT, v0.591.3: `drawLanes()` -
-  while the exchange plays, the hand's place (`#cards`) shows two rows of cards, a column a beat (his above, yours
-  below): each punch its card with the result stamped once played, the card that met it in the other row; his `?`
-  cards in `#coming` turn over as played; `holdLanes()` keeps them until Continue / Space / Enter when the exchange is
-  over (`?fast=1` and `?auto=1` go on alone - the film tool uses auto). A mid-exchange choice (YOU ARE HURT, HE
-  MISSED) replaces the rows without a hold: open if he asks. The strip under it is unchanged.
-- TWO RULES HE ASKED TO TRY, BOTH OFF, MEASURED: `ops/research/COOLDOWN1_SLIPEND1_S591.md` (ten rows, both bots).
-  COOLDOWN (`cd`, `cdL/M/H`, `cdStyle`, `cdAns`): best row `cd:1,cdStyle:2` (49 / 52 / 49 and 57 / 46.5 / 46); the
-  out-fighter gains on the two-step bot in every row; heavier clocks drop the early endings to 15-21%. SLIP ENDS THE
-  COMBINATION (`slipEnd:1`): inside every bar on both bots (56 / 45 / 49 and 55 / 45.5 / 50, early 34-37%), Silk v
-  Iron 59.5. NOT measured: both together, the habits. The bot does not plan a cooldown: the instrument is owed.
-  SLIPEND IS ON since v0.591.10 (his "Yes, switch it on"; `fight4_check` = 105). SLIP BY SPEED (`slipSpd:3`, his
-  "should the rolls based onspeed ?") is OUT at that size: the out-fighter 59-62.5 on both bots. Cooldown stays OFF
-  (`?tune=cd:1,cdStyle:2` to try). Habits on the new default: `ops/research/s591_fight4/habits_slipEnd_L1.txt`, `_L2`;
-  `slipSpd:1` in `ops/research/s589_fight4/round_spdC.log` - READ BOTH if this session did not report them.
-- CARDS, v0.591.4-.6: a target figure on every punch card (`zoneIcon`: head / body / legs ready for kicks, his words:
-  "same for everything kick,knees,elbows"), answer cards say SLIPPED / FAILED / NO COVER with "rolled N, needed M or
-  less", his ONE answer is a card once and "the same Slip" after, the judges' line moved to the tooltip.
-- HIS VERDICT AND A SCOPE CHANGE (2 Dec, 00:05): "fight is not that bad , but i want to see it with kicks and wrestle
-  and submisions , you can start both" (both = the card art and the design behind the fight). THREE CONSOLE WORKERS
-  RUNNING (terminal tabs c1, c2, c3 of the S591 session; collect by result page):
-  ANIMOANS1 (`docs/ANIMOANS1_RESULT.md`, sheets `ops/previews/s591_animoans1/`: the bought Animo pack baked onto our
-  boxer, slip / roll / block pictures against a punch - wire them into fight4.html after looking);
-  FIGHT4MMA0 (`docs/FIGHT4MMA0_RESULT.md`, map `ops/research/FIGHT4MMA_MAP_S591.md`, greybox `fight4m_*.mjs`: kicks +
-  a LEGS bar, takedown, ground, submissions - then two fresh critics at 8 / 8, then the page);
-  RUNDESIGN1 (`docs/RUNDESIGN1_RESULT.md`, map `ops/research/RUNDESIGN1_MAP.md`, a mock-up: the game between bouts -
-  two fresh critics at 8 / 8 before it reaches his board).
-  CARD ART: style sample made with Ludo (4.5 credits, 602 left, plan to ~11 Dec): `ops/previews/s591_cardart/` - nine
-  HE PICKED "Cel-shaded". The set is made: `ops/previews/s591_cardart/set/` (19 cards x 2 takes, in the style of
-  `jab_cel.png` through `ludo image generate-with-style`; `batch.sh <name ...>` remakes any; NOT in git - previews are
-  ignored: copy the picks to `proto/twohands/img/cards/` when they go on the page). My picks: bjab v1, cross v1, stiff v1,
-  over v2, upper v1, bhook v2, blockhigh v1, blocklow v1, roll v2, back v2, trade v1, clinch v1, stepin v1, circle v1,
-  guard v2 (v1 has red gloves on the blue man), takeit v1, plus jab_cel and slip_cel. WEAK: hook, rhook and check
-  still read as straight punches; he added "also uppercut is not looking good". A longer pose prompt made them WORSE
-  (headless torsos, the style drifts). WHAT WORKS: repaint OUR OWN contact frame - crop `proto/twohands/img/anim/
-  <run>_6.webp` waist up, then `ludo image edit --image pose/<n>.png --reference-image jab_cel.png --image-type
-  card-art` with "keep the pose exactly" (one "AI server error" in two tries: retry once), then mirror so blue is on
-  the left. Results in `ops/previews/s591_cardart/picks/` (hookP, rhookP, upperP-v1; sheetP4): right hook good, left
-  hook is our long looping hook, uppercut usable - HIS EYES OWED. The fighters' faces differ from the first set (the
-  red man's skin): repaint the WHOLE set this way if he likes it. Ludo: 568 credits left.
-  He also asked "should we working onthe hud too ?" - proposed: one mock-up of the whole fight screen (HUD + cards with
-  art) before building. NEXT: the card layout with its picture on fight4.html (his eyes).
-  SLIP TIRING, final: slipDull 8 = habit 53 -> 40, L1 56.5 / 45 / 48, L2 59.5 / 44 / 47.5 (Silk v Iron 61.5);
-  slipDull 12 = L2 Iron 41, Silk v Iron 63. Both OUT on the two-step bot. slipEnd stays ON; the always-slip habit
-  (53%) is the open cost.
-  SLIP TIRING (`slipTire:1`) is OUT (the pressure fighter 40-41%); `slipDull` 8 / 12 was running at 00:10
-  (`round_dullA.log`, `round_dullB.log`, `ops/research/s591_fight4/habits_dull_readLine_L1.txt`).
-- TRADE PICTURES, v0.591.2 (item 6's draw order): `python proto/twohands/tools/layers_front.py` reads who was in
-  front in each take from the shipped pictures (20 runs, the ones filled from solo renders) -> `img/layers/front.json`;
-  `playTrade` orders the two layers per frame by it (`frontOf`). Jab = behind his head, cross = in front, body punches
-  = behind his ribs. STILL NOT RIGHT: jab against jab (each take says the other man is in front) keeps the old order,
-  so one glove still sits over a face - two flat layers cannot do it; it needs the glove as its own layer. Re-run the
-  tool after any `layers_cut.py solo=` run. Item 6's second half (solo renders for runs outside the 13 pairs) is open.
-- ARENA FIGHT4POS1 was STILL RUNNING at 16:40 (chat 01a2317f, tab in the built-in pane; branch not pushed). Its words
-  so far: combined switches `bot.posSample:1,bot.posNext:0.75,bot.posTurn:0.5` bring plainOnly to 45% / 40% overall on
-  the one-step bot, but Silk's plain-only pairings still reach 61% and the style tables favour Silk with early endings
-  under the band. Collect as item 2 says.
-- FIGHT4ST1 IS BRIEFED, NOT LAUNCHED: `ops/research/TASK_FIGHT4ST1.md` (the bot budgets stamina; base = POS1's
-  switches). Launch it in a NEW Arena chat the moment POS1 lands (`ops/Tools/lite_mirror.py push` first).
-- GROK BOTS (Kalli, John, Maria) ARE OUT OF QUOTA UNTIL THURSDAY 3 DEC (owner S591, said since S577): `roster.json`
-  `out_until` is set, `start` prints SEATS OUT and hides their runs. Do not mention OUTBOX1 / GENRE1 to him before then.
-- TRAP again: an apostrophe inside a version.js line broke the file (caught by `node --check`); a bash heredoc with
-  quotes in it fails - write the patch script with the Write tool.
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then `ops/research/S591_DIGEST.md` (his
+fifteen lines in order and what each became). The page server 8797 comes back by itself (else
+`python proto/cardgame/serve.py 8797 twohands` in a terminal tab). The METHOD lines of the S591 page below still hold.
+
+## METHOD (S591, measured): A PICTURE OF A MOVE COMES FROM OUR OWN POSE, NEVER FROM WORDS. Text prompts cannot draw a hook or an uppercut (two batches; his word: "these are terrible"). Card art = our contact frame repainted (`ops/previews/s591_cardart/repaint.py`).
+## METHOD (S591, his words): ON A CARD A CHANCE IS "-10% to hit", A ROLL IS "rolled N, needed M or less", A COST IS ITS CHIP. No sentence that explains a rule ("this is not how games explaint things you do not need to spell it outlike that"): the tooltip holds it.
+
+## HIS VERDICT AND SCOPE (2 Dec): "fight is not that bad , but i want to see it with kicks and wrestle and submisions , you can start both"
+Kicks, wrestling and submissions in the fight are HIS call: do not ask again. "both" = the card art and the design
+behind the fight. Kalli, John and Maria are OUT until Thursday 3 Dec (`start` prints SEATS OUT): say nothing about them.
+
+## S592: DO THESE FIRST
+1. HIS EYES on what was sent last (review board, S591): the fight-screen mock-up `ops/previews/s591_cardart/mock/
+   fight_screen.png` (picture cards + a new HUD) and the repainted card set (`sheetR1`, `sheetR2`). He has not answered.
+   If he likes the direction: copy the picks to `proto/twohands/img/cards/` (webp) and build the card layout and the HUD
+   on `fight4.html`. Rejects by eye: stiff-v1, over-v2, bhook-v1, rhook-v2 (the men swapped sides), upper-v2 (no vest);
+   `python repaint.py <card>` after deleting its two files in `cards/` remakes one. `trade` has no pose of ours (the
+   text take `set/trade-v1.png` stands in). Ludo: about 548 credits, plan to ~11 Dec.
+2. THREE WORKERS ARE DONE AND NOT COLLECTED (read each result page whole, open its pictures, then act):
+   - ANIMOANS1 `docs/ANIMOANS1_RESULT.md` (sheets `ops/previews/s591_animoans1/sheets/`): the bought pack bakes onto our
+     boxer in one command; slip / roll / block high / block low as one-man runs. Good at Long and Mid; at Close three of
+     four lean into the punch. WIRE the Long and Mid runs into `fight4.html` (the answer's picture) after looking; the
+     Close fix and the hits / staggers / knockdowns are the next brief (its section "For the next task").
+   - FIGHT4MMA0 `docs/FIGHT4MMA0_RESULT.md`, map `ops/research/FIGHT4MMA_MAP_S591.md`, greybox `fight4m_*.mjs`: styles
+     56.8 / 42.0 / 57.0 / 44.3 (the kicker at the floor), early endings 19%, four dead cards. NEXT: two fresh critics
+     (CRITIC_PACK first, one code-checked, depth and play, each draws a 10 / 10) - at 8 / 8 build KICKS first on a page.
+   - RUNDESIGN1 `docs/RUNDESIGN1_RESULT.md`, map `ops/research/RUNDESIGN1_MAP.md`, mock-up `ops/previews/
+     s591_rundesign1/fight_week.png`: THE ROAD (7 bouts with a career's face). NEXT: two fresh critics at 8 / 8, then
+     his board with the mock-up and its five questions (each has a recommendation).
+3. THE ALWAYS-SLIP HABIT: `slipEnd` is ON (his "Yes, switch it on") and a man who slips / rolls by the punch shown went
+   42 -> 53% (Silk and Ghost 58). Tiring (stamina) and dulling (chance) both fix the habit and break the two-step bot.
+   Next try in the BOT, not the rules (S589 method): the house bot should feint its first punch's kind against a man
+   who reads it (it already reads "he blocks where I show"). `node proto/twohands/core/fight4_habits.mjs n=80 seed=30
+   only=readLine` is the bar: 45 or less.
+4. ARENA: FIGHT4POS1 was still running at 16:40 on 1 Dec (chat 01a2317f in the built-in pane; branch `arena/83a179f9-
+   fightcamp-lean-lite` on the lite mirror) - collect by hand onto today's `fight4_bots.mjs`. Then launch FIGHT4ST1
+   (`ops/research/TASK_FIGHT4ST1.md`) in a NEW chat (`ops/Tools/lite_mirror.py push` first).
+5. STILL OPEN from the S591 page below: the Step back counter on the stepping bot, the corner's third pick, jab against
+   jab in a trade (the glove as its own layer), PERSONA1's rest.
+
+## State at the end of S591
+- `fight4.html` v0.591.10, `fight4_check` 105, seven page tests 0 errors at 1920x945 and 1360x633. ON: everything of
+  S590 plus `slipEnd`. OFF with numbers in `ops/research/COOLDOWN1_SLIPEND1_S591.md`: cooldowns (`cd`, `cdStyle`,
+  `cdAns`), `slipSpd`, `slipTire`, `slipDull`. Try links: `?tune=cd:1,cdStyle:2`, `?tune=slipTire:1`.
+- New tools: `proto/twohands/tools/layers_front.py` (who was in front in a take), `ops/previews/s591_cardart/repaint.py`
+  and `batch.sh` (card art), `roster.json` `out_until` / `out_why` (a seat that is out).
+- Traps: an apostrophe in a version.js line breaks the file (`node --check`); a bash heredoc with quotes fails (write the
+  script with the Write tool); a long pose prompt makes Ludo's pictures WORSE; `ludo image edit` gives "AI server
+  error" about one time in three (retry once, credits come back); `ops/previews/` is not in git.
 
 # S591 handover (written 2026-12-01, S590 - Fable 5.2)
 

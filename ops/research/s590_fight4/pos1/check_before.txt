@@ -1,0 +1,1 @@
+FIGHT4_CHECK ok=94 bad=0

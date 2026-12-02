@@ -4,7 +4,7 @@
 // far under 50% it is a trap. The bar for a rule change: every habit 42-58% overall and for each fighter who can use it.
 //   node proto/twohands/core/fight4_habits.mjs [n=20] [seed=30] [tune=k:v,...] [only=clinchClose,saver] [ids=silk,iron]
 import os from 'node:os'; os.setPriority(os.constants.priority.PRIORITY_LOW);
-import { newGame, setLead, setAnswer, react, answers, planLegal, reaches, POOL, CARDS, TUNE, rngOf, dist } from './fight4_rules.mjs';
+import { newGame, setLead, setAnswer, react, answers, planLegal, reaches, POOL, CARDS, TUNE, rngOf, dist, mvOf, odds } from './fight4_rules.mjs';
 import { oddsBot, BOT } from './fight4_bots.mjs';
 const arg = Object.fromEntries(process.argv.slice(2).map((x) => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1)]; }));
 for (const kv of (arg.tune || '').split(',').filter(Boolean)) { const [k, v] = kv.split(':'); if (k.startsWith('bot.')) { BOT[k.slice(4)] = +v; continue; } if (k.includes('.')) { const [id, f] = k.split('.'); if (POOL[id]) POOL[id].a[f] = +v; else CARDS[id][f] = +v; } else TUNE[k] = +v; }
@@ -45,15 +45,39 @@ export const HABITS = {
   cornerLegs: over({ corner: () => 'legs' }), cornerBody: over({ corner: () => 'body' }), cornerCut: over({ corner: () => 'cut' }),
 };
 
-function bout(a, b, s, bots) { const G = newGame(a, b, s), r = [rngOf(s * 7 + 3), rngOf(s * 11 + 5)]; let guard = 0; if (bots.some((x) => x.corner)) G.cornerOf = bots.map((x) => x.corner || null);
-  while (!G.over && guard++ < 3000) { if (G.phase === 'lead') setLead(G, bots[G.lead].lead(G, r[G.lead])); else if (G.phase === 'answer') { const o = 1 - G.cur.k; setAnswer(G, bots[o].answer(G, r[o])); } else { const w = G.win.who; react(G, bots[w].react(G, r[w])); } }
+// Telemetry never draws random numbers and never changes a decision. audit=1 prints the
+// house corner's plans and actual next-exchange ranges; counterfactual is geometric:
+// hold the other man's moves/pushes fixed and remove executed late steps, clamped 1..4.
+function rangeEdge(G, k, d) {
+  const threat = (who) => G.f[who].list.map((id) => { const o = odds(G, who, id, { d }); return o.reach ? ((o.hit - o.crit) * o.dmg + o.crit * o.critDmg) / 100 : 0; }).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
+  return threat(k) - threat(1 - k);
+}
+function bout(a, b, s, bots, rec, house) { const G = newGame(a, b, s), r = [rngOf(s * 7 + 3), rngOf(s * 11 + 5)]; let guard = 0, pending = null; if (bots.some((x) => x.corner)) G.cornerOf = bots.map((x) => x.corner || null);
+  const finishProbe = () => { if (!pending) return; const q = pending, logs = G.log.slice(q.log), moves = logs.filter((l) => l.k === q.k && l.step && !l.t.includes('walks through'));
+    // Pre moves were already logged before q.log. Remaining step records are late moves.
+    const delta = moves.reduce((v, l) => v + (l.step === 'in' ? -1 : l.step === 'back' ? 1 : 0), 0), d = dist(G), without = G.round !== q.round ? d : Math.max(1, Math.min(4, d - delta)), row = rec.styles[q.id];
+    if (!G.over) { row.next++; if (rangeEdge(G, q.k, d) > rangeEdge(G, q.k, without) + 1e-9) row.better++; }
+    if (+arg.audit) console.log(`NEXT ${q.id} R${q.round}.${q.ex} lateExecuted=${moves.length} range=${d} withoutLate=${without} edge=${rangeEdge(G, q.k, d).toFixed(2)}/${rangeEdge(G, q.k, without).toFixed(2)} lead=${G.over ? 'over' : G.f[G.lead].id}`);
+    pending = null; };
+  while (!G.over && guard++ < 3000) { if (G.phase === 'lead') { finishProbe(); const k = G.lead, t = performance.now(), p = bots[k].lead(G, r[k]); const ms = performance.now() - t; rec.ms += ms; rec.maxMs = Math.max(rec.maxMs, ms); rec.decisions++;
+      const mv = mvOf(p), late = mv.slice(1).some((x) => x.length); rec.leads++; rec.steps += mv.flat().length;
+      if (k === house) { const id = G.f[k].id, row = rec.styles[id] ||= { leads: 0, late: 0, next: 0, better: 0 }; row.leads++; if (late) row.late++;
+        if (+arg.audit) { let d = dist(G); const cards = []; for (let j = 0; j < mv.length; j++) { for (const st of mv[j]) d += st === 'in' ? -1 : st === 'back' ? 1 : 0; if (j < p.combo.length) { const id = p.combo[j], o = odds(G, k, id, { d }); cards.push(`${id}@${d}:hit${o.hit}/crit${o.crit}`); } } console.log(`PLAN ${id} R${G.round}.${G.ex} ${JSON.stringify(p)} ${cards.join(' ')}`); }
+        if (late) pending = { k, id, round: G.round, ex: G.ex };
+      }
+      setLead(G, p); if (pending) pending.log = G.log.length;
+    } else if (G.phase === 'answer') { const o = 1 - G.cur.k; setAnswer(G, bots[o].answer(G, r[o])); } else { const w = G.win.who; react(G, bots[w].react(G, r[w])); } }
+  finishProbe(); if (!G.over) throw new Error('bout did not end');
+  rec.punches += G.f.reduce((v, f) => v + (f.thrownN || 0), 0); rec.changes += G.stats.leadChange || 0;
   return G; }
 if (process.argv[1] && process.argv[1].endsWith('fight4_habits.mjs')) {
   const pc = (x, y) => `${Math.round((100 * x) / Math.max(1, y))}%`; let i = 0;
-  console.log(`FIGHT4_HABITS n=${n} seed=${seed} tune=${arg.tune || '-'} (each habit on the level-1 bot v the plain level-1 bot; bar 42-58)`);
-  for (const h of (arg.only ? arg.only.split(',') : Object.keys(HABITS))) { const W = {}; let w = 0, m = 0, early = 0;
-    for (const a of ids) for (const b of ids) { if (a === b) continue; for (let j = 0; j < n; j++) { const s = seed * 3000 + i++, k = j % 2, OPP = arg.opp ? HABITS[arg.opp] : base, G = bout(k ? b : a, k ? a : b, s, k ? [OPP, HABITS[h]] : [HABITS[h], OPP]), v = G.winner === k ? 1 : G.winner < 0 ? 0.5 : 0;
-      if (arg.log && W[a] === undefined && arg.log === a + ',' + b) console.log(G.log.map((l) => `  R${l.r}.${l.x} ${l.t} [st ${l.s[0][2]}/${l.s[1][2]} g ${l.s[0][3]}/${l.s[1][3]}]`).join(String.fromCharCode(10)));
+  console.log(`FIGHT4_HABITS n=${n} seed=${seed} tune=${arg.tune || '-'} (each habit on the level-1 bot v ${arg.opp || 'the plain level-1 bot'}; bar 42-58)`);
+  for (const h of (arg.only ? arg.only.split(',') : Object.keys(HABITS))) { const habitStart = Date.now(), W = {}; let w = 0, m = 0, early = 0; const rec = { punches: 0, steps: 0, leads: 0, changes: 0, ms: 0, maxMs: 0, decisions: 0, styles: {} };
+    for (const a of ids) for (const b of ids) { if (a === b) continue; for (let j = 0; j < n; j++) { if (arg.bouts && m >= +arg.bouts) continue; const s = seed * 3000 + i++, k = j % 2, OPP = arg.opp ? HABITS[arg.opp] : base, G = bout(k ? b : a, k ? a : b, s, k ? [OPP, HABITS[h]] : [HABITS[h], OPP], rec, 1 - k), v = G.winner === k ? 1 : G.winner < 0 ? 0.5 : 0;
+      if (arg.log && W[a] === undefined && (arg.log === '1' || arg.log === a + ',' + b)) console.log(G.log.map((l) => `  R${l.r}.${l.x} ${l.t} [st ${l.s[0][2]}/${l.s[1][2]} g ${l.s[0][3]}/${l.s[1][3]}]`).join(String.fromCharCode(10)));
       w += v; m++; W[a] ||= {}; W[a][b] ||= [0, 0]; W[a][b][0] += v; W[a][b][1]++; if (!G.how.startsWith('the judges')) early++; } }
-    console.log(`HABIT ${h}: wins ${pc(w, m)} of ${m}; ${ids.map((a) => `${a} ${pc(Object.values(W[a]).reduce((t, x) => t + x[0], 0), Object.values(W[a]).reduce((t, x) => t + x[1], 0))} (${Object.entries(W[a]).map(([b, x]) => `v ${b} ${pc(x[0], x[1])}`).join(', ')})`).join('; ')}; ending early ${pc(early, m)}`); }
+    console.log(`HABIT ${h}: wins ${pc(w, m)} of ${m}; ${ids.map((a) => `${a} ${pc(Object.values(W[a]).reduce((t, x) => t + x[0], 0), Object.values(W[a]).reduce((t, x) => t + x[1], 0))} (${Object.entries(W[a]).map(([b, x]) => `v ${b} ${pc(x[0], x[1])}`).join(', ')})`).join('; ')}; ending early ${pc(early, m)}`);
+    console.log(`METRICS ${h}: punches/bout=${(rec.punches / m).toFixed(2)} steps/lead=${(rec.steps / rec.leads).toFixed(3)} leadChanges/bout=${(rec.changes / m).toFixed(2)} ms/lead=${(rec.ms / rec.decisions).toFixed(2)} maxMs=${rec.maxMs.toFixed(2)} seconds/bout=${((Date.now() - habitStart) / 1000 / m).toFixed(3)}`);
+    console.log(`LATE ${h}: ${JSON.stringify(rec.styles)}`); }
   console.log(`(${((Date.now() - t0) / 1000).toFixed(0)} s)`); }
