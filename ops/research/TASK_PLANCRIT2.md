@@ -25,7 +25,8 @@ You are a FRESH critic. Do NOT open: `docs/PLANWATCH1_RESULT.md`, `docs/PLANWATC
 verdict), any `*CRIT*` page, NEXT_SESSION_PROMPT.md, the S594 / S595 digests, `ops/research/s594_plan4*/` (the author's run
 outputs). Judge as a senior designer who has shipped management games with a watched match (the plan-then-watch family:
 football and boxing managers, auto-battlers) and deckbuilders, and who knows boxing. The owner's bar: a mechanic stays only
-with 8+ on DEPTH and 8+ on PLAY (fun). Balance first. The question under every score: is writing the plan a decision the player
+with 8+ on DEPTH (and 8+ on PLAY once it is built and played - owner S596: "first you make them then you play them and
+then you rate the fun": NO fun score here, the plan is not playable yet). Balance first. The question under every score: is writing the plan a decision the player
 thinks about and returns to, or is there one best plan he finds once and never touches again?
 
 ## Critic A (CODE-CHECKED) -> ops/research/PLANCRIT2_A.md
@@ -56,7 +57,7 @@ thinks about and returns to, or is there one best plan he finds once and never t
 
 ## Both: the page you write (at most 800 words)
 1. BALANCE RISK 1-10 (10 = no solved plan visible) and the plan you would break it with.
-2. DEPTH 1-10 and PLAY (fun) 1-10 - the plan, the calls, the coach cards, the fit, and the whole.
+2. DEPTH 1-10 - the plan, the calls, the coach cards, the fit, and the whole. No PLAY (fun) score (not built, not played).
 3. What each part is missing, what is useless (say "cut it" where you mean it), what each changes.
 4. THE CHANGES THAT TAKE IT TO 10/10 (owner S405): most important first, each specific enough to build, each naming the
    problem it solves.

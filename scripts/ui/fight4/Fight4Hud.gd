@@ -152,6 +152,11 @@ func _plate(k: int, scr) -> void:
 		items.reverse()
 	for it in items:
 		row.add_child(it)
+	# GODOTFIGHT4: five chips (DOWN, FEINT, HEAD HURT, GUARD, STAMINA) ran past the screen's right edge on his plate - the
+	# row grows toward the ring instead, never off the screen
+	var need: float = row.get_combined_minimum_size().x
+	if right and need > 524.0:
+		row.position.x = 18.0 + 524.0 - need
 
 
 func _bar(p: Control, y: float, word: String, v, m, col: Color, right: bool, tip: String) -> void:

@@ -81,6 +81,8 @@ func end(parent: Control) -> void:
 	var p := _panel(parent, 470, 590.0)   # under the ring: the last picture (a knockout) stays in view
 	var w: int = G.winner
 	var head := "A DRAW" if w < 0 else ("YOU WIN" if w == 0 else str(G.f[1].n).to_upper() + " WINS")
+	if scr.cm != null:   # GODOTFIGHT4: his boxer by name
+		head = "A DRAW" if w < 0 else str(G.f[w].n).to_upper() + " WINS"
 	Kit.put(p, head, 64, Kit.GOLD if w == 0 else (Kit.RED if w == 1 else Kit.TXT), Rect2(0, 30, 960, 84), HORIZONTAL_ALIGNMENT_CENTER)
 	var how := str(G.how) if str(G.how) != "" else "level on the cards"
 	Kit.put(p, how.substr(0, 1).to_upper() + how.substr(1), 22, Kit.TXT, Rect2(40, 120, 880, 34), HORIZONTAL_ALIGNMENT_CENTER, "semi")
@@ -92,6 +94,14 @@ func end(parent: Control) -> void:
 		Kit.put(b, fc[0], 14, Kit.DIM, Rect2(0, 8, 200, 24), HORIZONTAL_ALIGNMENT_CENTER)
 		Kit.put(b, fc[1], 30, Kit.TXT, Rect2(0, 34, 200, 50), HORIZONTAL_ALIGNMENT_CENTER)
 		x += 212
+	if scr.cm != null:
+		Kit.put(p, scr.cm.night_words(), 16, Kit.DIM, Rect2(40, 290, 880, 28), HORIZONTAL_ALIGNMENT_CENTER, "semi")
+		var go := Kit.button("CONTINUE", 30, Kit.GOLD, Kit.INK, scr.cm.finish, "The result goes on the record (Space or Enter).")
+		go.name = "CareerContinue"
+		go.position = Vector2(300, 360)
+		go.size = Vector2(360, 72)
+		p.add_child(go)
+		return
 	Kit.put(p, "%s (you, %s) v %s (%s) - the house bot thinks %s." % [G.f[0].n, STYLE_N[G.f[0].style].to_lower(), G.f[1].n, STYLE_N[G.f[1].style].to_lower(), "one step ahead" if scr.pick_level == 1 else "two steps ahead"], 16, Kit.DIM, Rect2(40, 290, 880, 28), HORIZONTAL_ALIGNMENT_CENTER, "semi")
 	var again := Kit.button("FIGHT AGAIN", 26, Kit.GOLD, Kit.INK, scr.fight_again, "A new bout: pick the men again.")
 	again.name = "FightAgain"

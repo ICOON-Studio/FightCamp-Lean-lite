@@ -27,12 +27,14 @@ const ProLadder := preload("res://scripts/state/ProLadder.gd")
 const JudgeNight := preload("res://scripts/state/JudgeNight.gd")
 const GymSpend := preload("res://scripts/state/GymSpend.gd")
 const ClubShow := preload("res://scripts/rules/ClubShow.gd")
+const Fight4Screen := preload("res://scripts/ui/fight4/Fight4Screen.gd")   # GODOTFIGHT4: fight night is the card fight
 
 var failures := 0
 var main: Node
 
 
 func _initialize() -> void:
+	Fight4Screen.test_auto = {"beat_s": 0.0, "auto_me": true, "use_thread": false}
 	main = load("res://scenes/Main.tscn").instantiate()
 	root.add_child(main)
 	await process_frame
@@ -64,6 +66,42 @@ func _judged(m: Dictionary) -> void:
 	_check(reason_ok, "at least two cards carry a reason: %s" % str(j["reasons"]))
 	_check(str(m["outcome"]) == BoutRules.verdict(m["cards"]) or str(m.get("stopped", "")) != "", "the verdict follows the judges' cards")
 	print("  judges: %s %s, %s" % [str(j["verdict"]), str(j["leans"]), str(j["reasons"])])
+
+
+## GODOTFIGHT4: fight night in the card fight - the screen opens on her and the booked opponent, the house bot plays both
+## corners at pace 0, CONTINUE books the result. Returns Fight4's winner (0 hers, 1 his, -1 a draw; -2 = it never opened).
+func _card_fight(c: Career, check: bool) -> int:
+	var scr = main.get_node_or_null("Fight4Career")
+	var f := c.fighter()
+	_check(scr != null and str(main.modal.get("type", "")) != "fight", "fight night opens the card fight, not the old fight pop-up")
+	if scr == null:
+		return -2
+	var opp: Dictionary = f["bout"]["opp"]
+	_check(str(scr.G.f[0].n) == str(f["first"]) and str(scr.G.f[1].n) == str(opp["first"]) and int(scr.G.T.rounds) == BoutNight.rounds_of(f),
+		"her name and the booked opponent on the cards: %s v %s, %d rounds" % [scr.G.f[0].n, scr.G.f[1].n, int(scr.G.T.rounds)])
+	_check(scr.over_layer.find_child("Back", true, false) == null and scr.over_layer.find_child("Fight", true, false) == null, "career mode: no pick, no BACK")
+	var steps := 0
+	while scr.state != "end" and steps < 20000:
+		steps += 1
+		await process_frame
+	_check(scr.state == "end" and bool(scr.G.over), "the card fight reaches its end (%d frames, %s by %s)" % [steps, str(scr.G.winner), str(scr.G.how)])
+	var w: int = scr.G.winner
+	_check(scr.over_layer.find_child("FightAgain", true, false) == null, "career mode: no FIGHT AGAIN")
+	var go: Button = scr.over_layer.find_child("CareerContinue", true, false)
+	_check(go != null, "the end panel has CONTINUE")
+	if go != null:
+		go.pressed.emit()
+	await process_frame
+	_check(not is_instance_valid(scr) or scr.is_queued_for_deletion(), "CONTINUE closes the card fight")
+	return w
+
+
+## GODOTFIGHT4: the result of a card fight - the cards are the round count (no judges' panel: Fight4 scored it), and the
+## verdict is Fight4's own winner.
+func _f4_judged(m: Dictionary, w: int) -> void:
+	var want := "win" if w == 0 else ("loss" if w == 1 else str(m.get("outcome", "")))
+	_check(m.get("cards", []) == BoutRules.cards_of(m["rounds"]) and str(m["outcome"]) == want and (m["rounds"] as Array).all(func(r): return bool(r.get("f4", false))),
+		"the result is the card fight's: %s, cards %s" % [str(m["outcome"]), str(m.get("cards", []))])
 
 
 func _check(ok: bool, label: String) -> void:
@@ -115,7 +153,7 @@ func _play() -> void:
 	_check(Needs.go_state(c, false)["t"] == "CONTINUE", "with nobody waiting, the button reads CONTINUE")
 	main.act("area", "home")
 
-	_week_two(c)
+	await _week_two(c)   # GODOTFIGHT4: the card fight is played out frame by frame
 	_week_three(c)
 	_week_four(main.career)
 	_draw_everything()
@@ -266,28 +304,16 @@ func _week_two(c: Career) -> void:
 	var members_fight := c.members
 	var morale_fight := float(c.fighter()["morale"])
 	main.act("go_btn")
-	_check(main.modal.get("type", "") == "fight" and main.modal["step"] == "tape", "fight night opens on the tale of the tape")
-	_press(_modal_button("Begin"), "Begin fight")
-	_check(main.modal_node() != null and main.modal_node().find_child("Shout_*", true, false) != null, "S308: round 1 opens on the shout bar")
-	_shout_round()
-	_check(int(main.modal.get("round", 0)) == 1 and (main.modal["rounds"][0]["lines"] as Array).size() >= 3, "round 1 told in words, exchanges counted")
-	_pictures()
-	_press(_modal_button("Corner_long"), "corner call after round 1")
-	_shout_round()
-	_press(_modal_button("Corner_body"), "corner call after round 2")
-	_shout_round()
-	_check(int(main.modal["round"]) == 3 and main.modal["rounds"][2]["corner"] == "body", "round 3 carries the call")
-	var told: Array = []
-	for r in main.modal["rounds"]:
-		told.append_array(r["lines"])
-	_check(told.size() >= 9 and told.all(func(l): return not str(l).contains("{")), "three rounds in words, every name filled: %s" % str(told[4]))
-	_check(FileAccess.file_exists("res://assets/data/fight_words.json"), "the fight-words bank is in the game")
-	_press(_modal_button("Scorecards"), "To the scorecards")
+	# GODOTFIGHT4 (owner Q-S294-370 "Yes, I play them"): fight night is the card fight with her v the booked opponent; the
+	# house bot plays both corners here (beat_s 0), CONTINUE books it through BoutFinish and opens the result page.
+	var f4w := await _card_fight(c, true)
+	if f4w < -1:
+		return
 	# S442 LOOP: the headline card comes first, once; See the fight opens the result page.
 	_check(_modal_button("BackHome") == null, "the headline card before the result page")
 	_press(_modal_button("HeadlineGo"), "the headline card: See the fight")
 	_check(main.modal.get("step", "") == "result" and (main.modal.get("cards", []) as Array).size() == 3, "the result shows three scorecards")
-	_judged(main.modal)
+	_f4_judged(main.modal, f4w)
 	var win := bool(main.modal.get("win", false))
 	print("  bout: %s, rounds %s, why %s" % ["WIN" if win else "LOSS",
 		str((main.modal["rounds"] as Array).map(func(r): return r["won"])), str(main.modal.get("why", []))])
@@ -300,7 +326,7 @@ func _week_two(c: Career) -> void:
 		_check(str(f["focus"]) == str(rep["focus"]) and main.modal.get("step", "") == "result", "the body report's button sets her focus: %s" % str(f["focus"]))
 	_check(int(f["w"]) + int(f["l"]) == 5, "her record moved to %d-%d" % [f["w"], f["l"]])
 	_check(c.cash == cash_fight + 450, "the club's $450 ticket cut is in")
-	_check(c.members == members_fight + (8 if win else 0), "members after the news: %d" % c.members)
+	_check(c.members == members_fight + (8 if win else -int(main.modal.get("members_lost", 0))), "members after the news: %d (GODOTFIGHT4: the card fight can lose - a loss costs its members)" % c.members)
 	_check(c.results.size() == 1 and (f["history"] as Array).size() == 1, "the result and her finished goal are on the books: %s" % str(f["history"]))
 	# Fight model step 1: the booking, the result and the goal moved her stored morale; the reason names the last one.
 	# S356: measured across the result (a twist card's morale before the bout can bring the sum back to the 60 it started at).
@@ -433,12 +459,12 @@ func _week_three(c: Career) -> void:
 	main.run_to_stop()
 	_check(Bouts.fight_day(c, c.fighter()), "the second fight night")
 	main.act("go_btn")
-	main.act("fightstep", "sim")
-	_check(main.modal.get("step", "") == "result", "Sim to result plays all three rounds")
+	_check(main.get_node_or_null("Fight4Career") != null, "the second fight night opens the card fight too")
+	main.act("fightstep", "sim")   # GODOTFIGHT4: no player - the house bot plays both corners, the result is booked
+	_check(main.modal.get("step", "") == "result" and bool(main.modal.get("f4", false)), "Sim to result plays the card fight to the result page")
 	var en: Array = (main.modal["rounds"] as Array).map(func(r): return r.get("energy", {}))
-	_check(en.size() >= 2 and absf(float(en[0].get("a", 0.0)) - (100.0 - float(c.fighter()["bout"].get("stale", 0.0)))) < 0.001 and float(en[-1].get("a", 100.0)) < 100.0
-		and float(en[-1].get("a_end", 100.0)) < float(en[-1].get("a", 0.0)),
-		"S302 energy: she starts full (S380: less the camp's heavy legs), each round spends, the break gives some back (%s)" % JSON.stringify(en.map(func(e): return [snappedf(float(e.get("a", 0)), 0.1), snappedf(float(e.get("a_end", 0)), 0.1)])))
+	_check(en.size() >= 1 and en.all(func(e): return float(e.get("a", -1)) >= 0.0 and float(e.get("a", 101)) <= 100.0 and float(e.get("a_end", -1)) >= 0.0),
+		"GODOTFIGHT4 energy: every round carries her stamina at its bells, 0-100 (%s)" % JSON.stringify(en.map(func(e): return [snappedf(float(e.get("a", 0)), 0.1), snappedf(float(e.get("a_end", 0)), 0.1)])))
 	print("  bout 2: %s vs Priya Nair, %s" % ["WIN" if bool(main.modal.get("win", false)) else "LOSS", ", ".join(main.modal.get("cards", []))])
 	main.act("afterfight")
 	_check(c.results.size() == 2 and int(c.fighter()["w"]) + int(c.fighter()["l"]) == 6, "two bouts on her record: %d-%d" % [c.fighter()["w"], c.fighter()["l"]])
@@ -617,26 +643,19 @@ func _week_four(c: Career) -> void:
 					Bouts.decline(c, str(o["id"]))
 	main.act("go", "home:0")
 	main.act("go_btn")
-	_check(main.modal.get("type", "") == "fight" and int(main.modal.get("total", 0)) == 4, "fight night: four rounds")
+	var f4d = main.get_node_or_null("Fight4Career")
+	_check(f4d != null and int(f4d.G.T.rounds) == 4 and int(f4d.pick_level) == 2, "fight night: the card fight, four rounds, the house bot two steps ahead for a pro")
 	var debut_gym := int(Roster.debut_night(c, lucy)["gym"])   # the gym's cut of the tickets (S543 v17: the purse is paid beside it)
 	var purse_gym := Roster.gym_cut(int(lucy["bout"]["purse"]), lucy)
-	_press(_modal_button("Begin"), "Begin the debut")
-	_shout_round()
-	if BoutNight.stopped(main.modal) == "" and int(main.modal.get("round", 0)) == 1:   # S523 map M13: the debut's corner note, once
-		_check(main.modal_node().find_child("DebutNote", true, false) != null, "the debut's first corner minute has the coach's pro note")
-	# S440: a bout can end inside the distance (PR 211 made a 56-62 call count more): call the corner while it goes on.
-	for k in ["long", "body", "calm"]:
-		if BoutNight.stopped(main.modal) != "" or _modal_button("Corner_" + k) == null:
-			break
-		_press(_modal_button("Corner_" + k), "corner call: " + k)
-		_shout_round()
+	var dw: int = -1
+	if f4d != null:
+		main.act("fightstep", "sim")   # GODOTFIGHT4: the house bot plays both corners to the end, CONTINUE books it
+		dw = int(f4d.G.winner)
 	var stopped_in := BoutNight.stopped(main.modal)
 	_check(int(main.modal.get("round", 0)) == 4 or stopped_in != "", "the debut went four rounds or was stopped (round %d, %s)" % [int(main.modal.get("round", 0)), stopped_in if stopped_in != "" else "distance"])
-	_press(_modal_button("Scorecards"), "To the scorecards")
 	_press(_modal_button("HeadlineGo"), "the debut's headline card: See the fight")
 	print("  pro debut: %s, %s" % [main.modal.get("outcome", "?"), ", ".join(main.modal.get("cards", []))])
-	if stopped_in == "":
-		_judged(main.modal)
+	_f4_judged(main.modal, dw)
 	_check(int(lucy.get("pro_w", 0)) + int(lucy.get("pro_l", 0)) + int(lucy.get("pro_d", 0)) == 1 and int(lucy["w"]) == 9,
 		"a pro record of one bout; the amateur record stays 9-%d" % lucy["l"])
 	_check(c.ledger.any(func(e): return str(e["t"]).begins_with("Debut tickets") and int(e["amount"]) == debut_gym),

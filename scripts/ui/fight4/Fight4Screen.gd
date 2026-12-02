@@ -17,12 +17,17 @@ const Over := preload("res://scripts/ui/fight4/Fight4Over.gd")
 const Show := preload("res://scripts/ui/fight4/Fight4Show.gd")
 const Sound := preload("res://scripts/ui/fight4/Fight4Sound.gd")
 const Panels := preload("res://scripts/ui/fight4/Fight4Panels.gd")
+const Bottom := preload("res://scripts/ui/fight4/Fight4Bottom.gd")
+const CareerMode := preload("res://scripts/ui/fight4/Fight4CareerMode.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const C := preload("res://scripts/rules/fight4/F4Core.gd")
 const R := preload("res://scripts/rules/fight4/F4Rules.gd")
 const Bot := preload("res://scripts/rules/fight4/F4Bot.gd")
 
 signal picked(v)
+
+## GODOTFIGHT4: tests set {beat_s, auto_me, use_thread} here before a career fight night opens the screen
+static var test_auto: Dictionary = {}
 
 var G: Dictionary = {}
 var bot
@@ -60,6 +65,8 @@ var show   # Fight4Show: what the ring plays for each line (GODOTFIGHT2)
 var sound  # Fight4Sound (GODOTFIGHT3)
 var panels # Fight4Panels: RINGSIDE + his picks (GODOTFIGHT3)
 var stage: Control
+var cm = null              # GODOTFIGHT4: Fight4CareerMode when the career's booked bout is fought here
+var auto_me := false       # the house bot plays your corner too (tests, the trial)
 
 
 func _ready() -> void:
@@ -96,7 +103,19 @@ func build() -> void:
 	lead_ui = Hand.new(self)
 	ans_ui = Answer.new(self)
 	over_ui = Over.new(self)
-	show_pick()
+	if cm != null:
+		start_bout()   # career mode: no pick, the booked bout starts at once
+	else:
+		show_pick()
+
+
+## GODOTFIGHT4: before add_child - the career's booked bout (his boxer v the booked opponent) instead of the house pick
+func career_open(main_node: Node, f: Dictionary) -> void:
+	name = "Fight4Career"
+	cm = CareerMode.new(self, main_node, f)
+	beat_s = float(test_auto.get("beat_s", beat_s))
+	auto_me = bool(test_auto.get("auto_me", false))
+	use_thread = bool(test_auto.get("use_thread", use_thread))
 
 
 func _center() -> void:
@@ -145,8 +164,12 @@ func choose_level(lv: int) -> void:
 func start_bout() -> void:
 	run_id += 1
 	var seed: int = seed_override if seed_override else randi_range(1, 999999999)
-	G = R.new_game(pick_ids[0], pick_ids[1], seed)
-	if G.T.corner:
+	if cm != null:
+		cm.begin()
+		seed = cm.seed
+	else:
+		G = R.new_game(pick_ids[0], pick_ids[1], seed)
+	if G.T.corner and not auto_me:
 		G.askCorner = [1, 0]
 	bot = Bot.new(pick_level)
 	rnd = D.rng_of(seed * 7 + 3)
@@ -164,8 +187,16 @@ func fight_again() -> void:
 
 
 func back() -> void:
+	if cm != null:   # career mode: no way out of a booked bout but through it
+		return
+	leave()
+
+
+func leave() -> void:
 	run_id += 1
 	sound.stop()
+	if cm != null:
+		name = "Fight4CareerDone"   # a new fight night the same frame opens its own screen
 	queue_free()
 
 
@@ -199,7 +230,7 @@ func _run(id: int) -> void:
 	while not G.over and id == run_id:
 		var ph: String = G.phase
 		if ph == "lead":
-			if G.lead == 0:
+			if G.lead == 0 and not auto_me:
 				lead_ui.reset()
 				var plan = await _ask("lead", id)
 				if id != run_id:
@@ -212,7 +243,7 @@ func _run(id: int) -> void:
 				R.set_lead(G, bp)
 		elif ph == "answer":
 			var a
-			if G.cur.k == 0:
+			if G.cur.k == 0 or auto_me:
 				a = await _think("answer", id)
 			else:
 				a = await _ask("answer", id)
@@ -221,7 +252,7 @@ func _run(id: int) -> void:
 			R.set_answer(G, a)
 		elif ph == "react":
 			var ch
-			if G.win.who == 0:
+			if G.win.who == 0 and not auto_me:
 				show.react_fx(G)
 				ch = await _ask("react", id)
 			else:
@@ -312,9 +343,13 @@ func go_on() -> void:
 
 
 func _unhandled_input(ev: InputEvent) -> void:
-	if state == "continue" and ev is InputEventKey and ev.pressed and ev.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]:
-		get_viewport().set_input_as_handled()
-		go_on()
+	if ev is InputEventKey and ev.pressed and ev.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]:
+		if state == "continue":
+			get_viewport().set_input_as_handled()
+			go_on()
+		elif state == "end" and cm != null:   # GODOTFIGHT4: CONTINUE on the end panel
+			get_viewport().set_input_as_handled()
+			cm.finish()
 
 
 # ---- playing back what happened: every new line, a beat at a time, the bars as they were then ----
@@ -389,7 +424,8 @@ func _play_new(id: int) -> void:
 	if last.has("lead") or Beats.has(last, "round") or Beats.has(last, "end"):
 		state = "continue"
 		redraw()
-		await picked
+		if not auto_me:
+			await picked
 		if id != run_id:
 			return
 	live()
@@ -433,58 +469,10 @@ func his_thrown() -> Array:
 	return out
 
 
-# ---- the bottom of the screen ----
+# ---- the bottom of the screen (Fight4Bottom) ----
 func redraw() -> void:
-	panels.habits(self)
-	_clear(left)
-	_clear(hand)
-	var him := str(G.f[1].n).to_upper()
-	match state:
-		"lead":
-			lead_ui.draw(left, hand)
-		"answer":
-			ans_ui.draw_answer(left, hand)
-		"react":
-			ans_ui.draw_react(left, hand)
-		"corner":
-			ans_ui.draw_corner(left, hand)
-		"think", "busy", "continue":
-			if G.cur != null and G.cur.k == 1 and G.phase != "lead":
-				ans_ui.coming(left, him + " THROWS", "", Kit.RED)
-			elif G.cur != null and G.cur.k == 0 and EXI != null and G.phase != "lead":
-				_mine(left)
-			elif state == "think":
-				Kit.put(left, him + " LEADS", 22, Kit.RED, Rect2(12, 0, 440, 30))
-				Kit.put(left, "he is choosing", 14, Kit.DIM, Rect2(12, 30, 440, 22), HORIZONTAL_ALIGNMENT_LEFT, "semi")
-			if state == "think":
-				Kit.put(hand, him + " IS CHOOSING . . .", 22, Kit.DIM, Rect2(0, 110, 1408, 40), HORIZONTAL_ALIGNMENT_CENTER)
-			elif state == "continue":
-				var b := Kit.button("CONTINUE", 30, Kit.GOLD, Kit.INK, go_on, "Space or Enter")
-				b.name = "Continue"
-				b.position = Vector2(524, 86)
-				b.size = Vector2(360, 76)
-				hand.add_child(b)
-				Kit.put(hand, "Space or Enter", 16, Kit.DIM, Rect2(524, 168, 360, 26), HORIZONTAL_ALIGNMENT_CENTER, "semi")
+	Bottom.redraw(self)
 
 
-func _mine(l: Control) -> void:
-	Kit.put(l, "YOUR COMBINATION", 22, Kit.BLUE, Rect2(12, 0, 440, 30))
-	var x := 12.0
-	for id in EXI.combo:
-		var s := Kit.slot({"art": id, "name": D.CARDS[id].n, "sub": "SPEED %d - %s" % [Kit.speed(D.CARDS[id]), str(D.CARDS[id].zone).to_upper()]}, Answer.SLOT)
-		s.position = Vector2(x, 76)
-		l.add_child(s)
-		x += Answer.SLOT.x + 8
-
-
-## cards along the bottom: up to 230 wide, as many as fit in one row
 func lay_cards(h: Control, cards: Array) -> void:
-	var n := cards.size()
-	if n == 0:
-		return
-	var w := minf(230.0, (h.size.x - 10.0 * (n - 1)) / n)
-	for i in n:
-		var c := Kit.card(cards[i], Vector2(w, 284))
-		c.position = Vector2(i * (w + 10), 26)
-		c.name = "Card%d" % i
-		h.add_child(c)
+	Bottom.lay_cards(h, cards)

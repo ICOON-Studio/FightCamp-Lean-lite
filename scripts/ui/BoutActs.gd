@@ -22,6 +22,7 @@ const PlanCards := preload("res://scripts/rules/PlanCards.gd")
 const DrillTray := preload("res://scripts/ui/DrillTray.gd")
 const StudyWeek := preload("res://scripts/rules/StudyWeek.gd")
 const ProLadder := preload("res://scripts/state/ProLadder.gd")
+const F4_SCENE := "res://scenes/fight4/Fight4.tscn"   # GODOTFIGHT4: the booked bout is fought here
 
 
 ## The fighter an action means: by id, else the open moment's, else the first.
@@ -278,12 +279,21 @@ static func act(main: Node, name: String, arg: String) -> bool:
 				else "The bout is off. The gym pays %s for the empty slot." % UI.money(BoutRules.MISSED_WEIGHT_COST))
 			main.render()
 		"fightnight":
+			# GODOTFIGHT4 (owner Q-S294-370 "Yes, I play them"): he fights the booked bout in the card fight (Fight4 screen,
+			# career mode); its CONTINUE books the result through BoutFinish and opens the result page.
 			var f := Bouts.fighting_today(c)
-			if not f.is_empty():
+			if not f.is_empty() and _f4(main) == null:
 				# S302: a toast still showing (weigh-in) never draws over the fight's captions.
 				main.clear_toast()
-				main.open_modal(Bouts.fight_modal(f))
+				var scr = load(F4_SCENE).instantiate()
+				scr.career_open(main, f)
+				main.add_child(scr)
 		"fightstep":
+			# GODOTFIGHT4: a caller with no player ("sim" / "rest" / "end") - the house bot plays both corners of the card fight
+			if _f4(main) != null:
+				if arg in ["sim", "rest", "end"]:
+					_f4(main).cm.auto_now()
+				return true
 			Bouts.fight_step(c, who(main, ""), main.modal, arg)
 			main.redraw_modal()
 			main.render()
@@ -291,6 +301,9 @@ static func act(main: Node, name: String, arg: String) -> bool:
 			main.modal["watched"] = int(arg)
 			main.redraw_modal()
 		"fightskip":
+			if _f4(main) != null:
+				_f4(main).cm.auto_now()
+				return true
 			Bouts.fight_step(c, who(main, ""), main.modal, "rest")
 			main.modal["watched"] = int(main.modal["round"])
 			main.redraw_modal()
@@ -314,6 +327,12 @@ static func act(main: Node, name: String, arg: String) -> bool:
 		_:
 			return false
 	return true
+
+
+## GODOTFIGHT4: the open career fight screen, or null (one being freed does not count)
+static func _f4(main: Node) -> Node:
+	var n := main.get_node_or_null("Fight4Career")
+	return null if n == null or n.is_queued_for_deletion() else n
 
 
 ## S398 Week v8: one evening's kind as the player's exception (WeekPhase.edit_eve); on a weekend it is next week's.

@@ -345,6 +345,28 @@ static func _energy(f: Dictionary, n: int, corner: String) -> Dictionary:
 		"bonus": Combos.edge(mine, a0) + OwnCombos.ring_edge(f, a0, (a0 + a1) / 2.0) - Combos.tired_penalty(a1) + Combos.tired_penalty(b1)}
 
 
+## GODOTFIGHT4 (S596, owner Q-S294-370 "Yes, I play them"): the player's own fight night is fought in the card fight
+## (scripts/ui/fight4, career mode). f4_open is the first bell's bookkeeping ("start" without the old rounds): the Tank and
+## the peak camp (_peak), the pro read, the boxer at the first bell. f4_finish takes F4Career.rounds_of's records and runs
+## the same finish as every other bout (BoutFinish). The rounds above (LiveRound) stay for PlanTest / FixLab / play_out.
+static func f4_open(c: Career, f: Dictionary) -> Dictionary:
+	var m := fight_modal(f)
+	m["step"] = "round"
+	m["round"] = 0
+	m["rounds"] = []
+	_peak(c, f)
+	ProReadWire.open(f)
+	m["f4"] = true   # no "lab_from": the plan does not fight a card bout, so the result page measures no plan fix
+	return m
+
+
+static func f4_finish(c: Career, f: Dictionary, m: Dictionary, res: Dictionary) -> void:
+	m["rounds"] = res["rounds"]
+	m["round"] = (res["rounds"] as Array).size()
+	m["f4_how"] = str(res.get("how", ""))
+	_finish(c, f, m)
+
+
 ## SPLIT471: the end-of-bout bookkeeping moved to BoutFinish.gd; this one-liner keeps every caller unchanged.
 static func _finish(c: Career, f: Dictionary, m: Dictionary) -> void:
 	BoutFinish.run(c, f, m)
