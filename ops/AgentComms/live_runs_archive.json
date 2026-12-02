@@ -25864,6 +25864,28 @@
    "brief": "ops/research/TASK_GODOTFIGHT1B.md",
    "archived": "2026-12-02 19:03 board_sync",
    "id": "GODOTFIGHT1B"
+  },
+  {
+   "title": "Kicks, wrestling and submissions - revision 2 from the second critics (hold window, teep wall, style plans)",
+   "seat": "claude console (Opus 5.5)",
+   "status": "collected",
+   "started": "2026-12-02T18:06",
+   "eta": "2026-12-02T20:30",
+   "tab": "c5",
+   "brief": "ops/research/TASK_FIGHT4MMA2.md",
+   "archived": "2026-12-02 19:47 board_sync",
+   "id": "FIGHT4MMA2"
+  },
+  {
+   "title": "The fight in the .exe, second pass: the men play their runs, effects, the knockdown count",
+   "seat": "claude console (Opus 5.5)",
+   "status": "collected",
+   "started": "2026-12-02T19:04",
+   "eta": "2026-12-02T22:00",
+   "tab": "c8",
+   "brief": "ops/research/TASK_GODOTFIGHT2.md",
+   "archived": "2026-12-02 19:47 board_sync",
+   "id": "GODOTFIGHT2"
   }
  ],
  "KNOWBUILD1": {

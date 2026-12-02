@@ -1,4 +1,4 @@
-# FIGHT4MMA - the open exchange with kicks, wrestling and submissions: the map (S591, rev. S594)
+# FIGHT4MMA - the open exchange with kicks, wrestling and submissions: the map (S591, rev. S594, rev. 2 S596)
 
 Owner, 2 Dec 2026: "fight is not that bad , but i want to see it with kicks and wrestle and submisions". This page says HOW,
 in plain words; the greybox that proves it is `proto/twohands/core/fight4m_*.mjs`, the baseline numbers are in
@@ -187,6 +187,20 @@ control on the judges' cards:
 | The fight: the hold | lock track `1 - 2 - TAP`, Squeeze / Hold and Hit, and Defend / Escape / Stack chances | `G.hold`, `escP`, `stackP`, `godds(squeeze)`, `odds(hhit)` |
 | Round card & Result | landed strikes, takedowns, passes, holds, rung control points; ending: KO, body, LEGS, SUBMISSION, 3KD, judges | `G.roundDealt`, `G.stats`, `G.how` |
 
+**Revision 2 page requirements (S596; page work, not built here - MMACRIT2 A7, B8, B9):**
+- **The hold is its own panel, drawn as a race** (A7, B section 5): three lock blocks and TAP, the next one pulsing; the
+  caught man's Defend / Escape / Stack with their odds; both staminas as one race with this squeeze's cost striped. A
+  scramble hold starts at lock 0 (an empty first block). Nothing on or beside the fighters.
+- **The place strip** under the score: STANDING > CLINCH (ties as pips under the plate) > a GUARD / SIDE / MOUNT ladder lit
+  in the top man's colour with its points; the camera says the place.
+- **A shown kick says only KICK** (B4, `kickHide`): one word and the kick icon, never which kick.
+- **Two new windows**: the SCRAMBLE (after a failed Pass / Get Up / Reverse: Hold or Let it go, with the hold's odds) and
+  KNEE THE SHOT (the kicker's reply when the other man Shoots under his kick: Knee or not, with its odds). Body Lock and Knee
+  the Shot are cards with the same face as the others; Reverse replaces Sweep; Step Out and Stand Up are gone.
+- **First five minutes** (B8): the first bout of a career is standing only; the clinch opens in bout 2, the ground in bout 3,
+  each with one coach line. Never more than five answer buttons on screen; the rest behind "more" (sorted by the odds shown).
+- **Speed** (B9): the answer defaults to the last one used in that place; one click repeats it. Target 6 seconds a beat.
+
 ## 9. Cut on purpose
 
 - Half guard, back control, the turtle, leg locks, spinning kicks, standing elbows, cage / rope wrestling: each a rung or
@@ -243,3 +257,111 @@ and `clips_sources.md` (`Q157_DIGEST.md`, `ANIMO_PACK_S570.md` - single-actor po
 6. **B4.6 (Wrestler's hold answer `Stack`, `2` st, `wrestling v jiu-jitsu`):** **Taken** - `stackAns: 1, stackCost: 2, stack0: 38` reverses bottom holds to Side on top (`+3` smash dmg) and clears top holds to Guard, risking `stackFailPen: 10` on failure.
 7. **B4.7 (`Trade` costs `+1` st in clinch & ground; merge `Elbow` and `Ground Punch` on ground):** **Taken (`tradeTax: 1`) / Left (`Elbow` merge)** - took `+1` stamina `tradeTax` in clinch & ground (cutting blind Trades and lifting Pummel/Defend above `3%`); kept `Elbow` separate from `Ground Punch` because `Ground Punch` works in all 3 rungs (`dmg 4`) while `Elbow` is the reward for passing Guard (`Side/Mount`, `dmg 6, crit 20`, style card for Kicker & Wrestler, picked `50-52%` of offered).
 8. **B4.8 (Trace why a 3-card combination threw two `Head Kicks`):** **Taken (traced & fixed)** - in `Blade v Anvil` seed `41` R1.3, `Blade` led legal 3-card combo `['bjab', 'cross', 'headk']` (`kickLast: 1` held on the lead), `Head Kick` rolled `CRIT`, and `openPress()` offered every affordable strike in range including a second `headk` as the press follow-up; fixed by `noKickAfterKick: 1` (blocking any kick in `openPress`/counters once a kick was thrown in the exchange).
+
+---
+
+## 11. Revision 2 (S596) - Critic A (`MMACRIT2_A`) and Critic B (`MMACRIT2_B`), item by item
+
+Both critics scored revision 1 at 5 on balance risk and 6 / 6-6.5 on the whole, and said the same thing in two ways: the
+bout is boxing with a few kicks, the hold race is met once every two or three fights, the man underneath has no way out but
+the referee, and the wrestler and the submission man box instead of playing their plan. Critic A also found that the bot
+only ever tried the first plans it built (the sampler's swap did nothing); that was fixed by the main session before this
+revision (commit `2dc55cd11`) and every number below is from the fixed bot. Every change is a `TUNE` switch (`0` = revision 1);
+`fight4m_check.mjs` tests revision 1 with them off and revision 2 with them on.
+
+### Critic A section 5 - to 10/10
+1. **A1 (fix the sampler, re-run everything):** **Done before this revision** (main session, `2dc55cd11`). Checked again here: in one
+   decision the bot weighs only distinct plans, more than `N` of them (new check line; `BOT.trace` prints them).
+2. **A2 (break the teep wall):** **Taken** - `teepPushMid: 1` (Teep pushes him back only from Mid to Long, never from Long to
+   Out of reach), `teepDrain: 0` (no stamina drain), `teepNoLead: 1` (a landed Teep does not keep the lead - only a landed
+   punch, knee or kick does). The teep line is now a habit in the sim (`teep`).
+3. **A3 (the bottom man's way out) + B1 (the hold window):** **Taken as ONE rule, "the scramble"** - the same moment seen from
+   both men. When a Pass, a Get Up or a Reverse fails, the OTHER man gets a window: **Hold** (Arm Lock if he is on top,
+   Triangle if underneath, at the normal hold odds with no Defend, `2` stamina) or **Let it go**. One window a failed move
+   (`scramble: 1`). With it: a won Frame is no longer "quiet" for the referee (`frameBusy: 1`), so Frame -> Get Up is a real
+   route out instead of a stall that waits for the referee. A's "Get Up from Guard while framed about 45%" was already the
+   number (`45 + 8 + 25` before his Defend); what was missing was time to use it.
+4. **A4 (legs matter or the bar goes):** **Taken (the counter)** - `legCount: 3`: three landed low kicks hurt his legs, whatever
+   the bar says (the bar still ends the bout at `0`); a checked low kick counts against the KICKER (`checkCounts: 1`); the
+   corner takes one count back when it treats the legs.
+5. **A5 (clinch starts at +1 tie; Pummel answer 45 before his card):** **Taken** - `tieStart: 1`, `pummelAns0: 45`,
+   `pummelFirst: 1` (a won Pummel answer stops his card).
+6. **A6 (Mount never quiet; claims 4-8 into the map):** **Taken** - `mountBusy: 1`; claims written below (section 11, "map v code").
+7. **A7 (show the hold as a race):** **Page work** - written into section 8 as a requirement.
+8. **A8 (fresh critic habits, none over 60%):** **For the next critics** - this revision adds A's teep line as a habit and two
+   fixed lines of my own (`kicklow`, `locker`); the fresh habits are theirs to write.
+
+### Critic B section 4 - to 10/10
+1. **B1 (hold window):** **Taken** - see A3 above (one rule).
+2. **B2 (each style's bot plays its plan, measured):** **Taken** - `BOT.plan: 1`: while the quota is unmet, a plan card is worth
+   `planW 5` more to the bot - the wrestler a takedown try a round (lead Takedown / Trip / Body Lock or a Shoot under answer),
+   the submission man a hold a bout (Arm Lock / Triangle / Pull Guard, the guillotine and the scramble hold), the kicker a kick
+   in `35%` of his standing leads. The cap from the brief: the bonus is added only to a card whose odds are `30%+`
+   (`planFloor`), so a hopeless plan card is still dropped. "Time in his own place" is measured by pairing (boxer: standing;
+   kicker: standing at Mid or Long; wrestler: the clinch or on top; submission man: the ground).
+3. **B3 (Knee the Shot):** **Taken** - the kicker's answer, `2` stamina, offered against a shown Takedown or hidden cards
+   (the shot may hide behind a jab). It goes when the shot comes: `50 + 5 x (his kick - the shooter's wrestling)`; lands = `8`
+   to the head, the shot is stopped, the kicker leads; misses = he is on one leg, the shot gets `+15`. If no shot comes, the
+   knee was the wrong read (a punch into it crits as "he moved into it").
+4. **B4 (a shown kick says only "high or low?"):** **Taken, simpler** - a shown kick says only **KICK** (`kickHide: 1`). The
+   defender's read is then Block low (covers the low kick, the body kick and the teep), Block high / Roll (the head kick),
+   Step in or Shoot under (any kick). The bots guess which kick from what he has thrown first before.
+5. **B5 (Body Lock; Step Out cut as a lead):** **Taken** - Body Lock is the wrestler's clinch card: needs `1` tie, `3` stamina,
+   `50 + 5 x wrestling gap + 10 a tie`, lands him on top in Side; failing it loses a tie. Step Out is no longer a lead
+   (`outLead: 0`): leaving happens at the referee's break.
+6. **B6 (cut Sweep and Stand Up):** **Taken** - Stand Up is cut (`riseCard: 0`). Sweep is renamed **Reverse** and is only
+   offered on the lead after a won Frame, from any rung (`sweepFramed: 1`): Frame -> Get Up or Reverse, as B drew it.
+7. **B7 (the holder's chain):** **Left** - the brief's condition: only if holds rise enough that it is met. Decided on the
+   numbers in "what changed" below.
+8. **B8 (first five minutes, never more than five answer buttons):** **Page work** - section 8 requirement.
+9. **B9 (speed, 6 seconds a beat):** **Page work** - section 8 requirement.
+
+### Map v code (A section 3, claims 4-8 written in; claims 1-3 were code changes)
+- A3.1 "the man who ties him up starts with +1 tie" - now true (`tieStart: 1`).
+- A3.2 Pummel answer - now `45 + 5 x wrestling gap` (`pummelAns0`) and it resolves BEFORE his first card (`pummelFirst`).
+- A3.3 "Mount is never quiet" - now true (`mountBusy: 1`); the referee's count is 4 quiet exchanges (`standQ: 4`).
+- A3.4 Teep drain - revision 1 drained 1 stamina; revision 2 drains nothing (`teepDrain: 0`).
+- A3.5 A critical Frame takes back one rung from Side or Mount (code since S594; now written here).
+- A3.6 Defend v Step Out was -25 whoever held the ties - moot: Step Out is no longer a lead.
+- A3.7 A won Pummel lead from no ties scores 1 judge point; a missed Triangle without a Frame drops him to Side (both code
+  since S594; now written here).
+
+### What the measuring changed (S596 tuning rounds; every number a `TUNE` / `BOT` value, tables in `ops/research/s596_fight4m2/`)
+Round 1 with the critics' numbers as written (`r1_l1/l2_seed41.txt`): Wrestler **65.6% / 67.2%**, legs hurt in 1% of the
+kicker's bouts, Get Ups 0.01 a bout v 0.48 referee stand-ups, holds 0.72, taps 30% of stoppages. The trial bouts showed why:
+the wrestler tied up (+1 tie), Body Locked at 80%, passed to Mount and sat there for whole rounds (Mount never quiet, 2 points
+an exchange). Changes, each measured on two seeds before it stayed (`q_*.txt`, `abl_*.txt`):
+1. **Body Lock base 35**, not B's 50 (at 50 plus the tie start the Wrestler beat the Boxer 95-5 in the ablation).
+2. **The top man pays 2 stamina a ground exchange** (`topCost` 1 -> 2) and **Mount scores 1, not 2** (`ctrlRung [0, 1, 1]`):
+   Mount never quiet made 2 points an exchange a snowball; Mount still hits harder (`rungHit +8`, `rungDmg 1.3`).
+3. **The way out works only if the bot can reach it**: a diagnostic of the bottom man's leads (`trace`) showed he met a framed
+   lead 0.6 times a bout because the top man's Defend stopped half the Frames. So: Defend v Frame -40 (`frameGrdPen` 25 -> 40),
+   framed bonuses 35 (`frameEsc`, `frameStop` 25 -> 35), Defend v Get Up -15 (`escGrdPen`), a framed Get Up stands him up
+   **from any rung** (`frameUp`), and a failed framed Get Up opens no scramble (`scrFramed: 0`). The referee waits **5** quiet
+   exchanges (`standQ` 3 -> 5). Result: Get Ups 0.09 v referee stand-ups 0.08 (L1), 0.10 v 0.07 (L2).
+4. **The hold race met more and tapping less**: scramble holds start at lock 0 (`scrLock0`), +30 to catch one (`scrBonus`);
+   Escape 45 (from 35), Defend v Squeeze 35 (from 28), Stack 30 (from 38).
+5. **Legs**: at 3 kicks and a 2-stamina low kick, legs were hurt in 1-5% of the kicker's bouts. Now **2 landed low kicks**
+   (`legCount: 2`), the low kick costs **1** (a cheap leg kick, as in kickboxing), and the bot values each count (`BOT.lowW 8`).
+6. **Teep is the kicker's card** (out of the basics: once it lost the push from Long and the drain, nobody else picked it, 2.8%),
+   and a landed Teep keeps the lead **only when it pushed him back** (from Mid; `teepNoLead: 1`, `2` = never).
+7. **Knee the Shot** is an answer only to a SHOWN Takedown (against hidden cards it was picked 0.8% of the times offered) and,
+   as B wrote, also the kicker's reply when the other man **Shoots under his kick** (a window: Knee / no); `kneeShot0` 60.
+8. **The submission man's plan** also asks for one try a round to take it down (Pull Guard, Takedown, Trip, Shoot under).
+9. **Kicker defence 7** (from 6): he was 43.7% / 44.4% on the fixed bot before any revision-2 rule.
+10. **Head bar `hp` 62** (from 70) and the clinch break at **3** (from 4): with fewer taps, early endings fell to 21%.
+
+### Revision 2 numbers (4 seeds 41-44, n = 60 a pairing a seed, both bots; full tables in `docs/FIGHT4MMA2_RESULT.md`)
+| bar | L1 | L2 |
+|---|---|---|
+| styles 42-58 | 49.8 / 47.4 / 56.8 / 46 | 47 / 48.4 / **58.1** / 46.5 |
+| pairings 40-60 | 44.6-**60.4** (anvil v vine) | **39.6** (hands v anvil)-59.3 |
+| early endings 25-40 | 32.8% | 29.5% |
+| every card / answer 3%+ of offered | none under | none under |
+| holds 1.0+ a bout, taps 15-25% of stoppages | **0.87**, 22% | **0.80**, 20.4% |
+| Get Ups >= referee stand-ups | 0.09 v 0.08 | 0.10 v 0.07 |
+| legs hurt in 30%+ of the kicker's bouts | 34.3% | 31.7% |
+| places stand / clinch / ground | 42.9 / 27.1 / 29.9 | 44 / 27 / 29 |
+
+B7 (the holder's chain) stays **left**: holds are 0.87 / 0.80 a bout, short of the 1.0 the brief set as its
+condition, and taps are already inside their bar - a chain would add taps, not meetings.

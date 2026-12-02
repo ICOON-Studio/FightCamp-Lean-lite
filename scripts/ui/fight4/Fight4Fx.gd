@@ -1,0 +1,137 @@
+extends "res://scripts/ui/fight4/Fight4FxLooks.gd"
+## GODOTFIGHT2 (S596): the fight's big moments SHOWN, not written - port of proto/twohands/fx.js (FX1 S593, FX2 S595: "all
+## effects look similar" -> each moment its own look). Over the ring (fx_layer of Fight4Ring), never a word on the men: the
+## moment's word goes on the lead tab, which moves its own way per moment. Looks:
+##   crit = a comic impact star + rays + sparks, kd = the floor answers (shock ring, dust, quake), missed = wind streaks,
+##   broken = a shield flying apart + cracks, hurt = the screen beats red + a heartbeat line, open = a sight closes on him,
+##   leadme / leadhe = arrows run the way the lead went, warn / point = the referee's card + tape, feint = a ghost fist.
+## pace 0 (tests): nothing is drawn, the moment is only counted (played). freeze(t) stops every tween at t s (stills).
+
+const M := {
+	"open": {"word": "HE IS OPEN", "c": "#5aa0ff", "look": "lock", "vig": "#06204acc", "ms": 1500},
+	"broken": {"word": "GUARD BROKEN", "c": "#9fc4ff", "look": "shatter", "vig": "#06204acc", "shake": 1, "ms": 1500},
+	"hurt": {"word": "YOU ARE HURT", "c": "#ff5d5d", "look": "pulse", "shake": 1, "ms": 1700},
+	"missed": {"word": "HE MISSED", "c": "#ffc83a", "look": "whoosh", "vig": "#3a2a0088", "ms": 1250},
+	"crit": {"word": "CRITICAL", "c": "#ff9a3c", "look": "star", "vig": "#4a1800cc", "shake": 1, "ms": 1500},
+	"kd": {"word": "DOWN!", "c": "#ff5d5d", "look": "drop", "vig": "#000000ee", "shake": 2, "ms": 1900},
+	"leadme": {"word": "YOUR LEAD", "c": "#5aa0ff", "look": "chev", "dir": 1, "ms": 1150},
+	"leadhe": {"word": "HIS LEAD", "c": "#ff5d5d", "look": "chev", "dir": -1, "ms": 1150},
+	"warn": {"word": "WARNING", "c": "#ffc83a", "look": "card", "mark": "!", "ms": 1600},
+	"point": {"word": "POINT TAKEN", "c": "#ff5d5d", "look": "card", "mark": "", "minus": 1, "shake": 1, "ms": 1700},
+	"feint": {"word": "FEINT!", "c": "#c58cff", "look": "ghost", "vig": "#2a0a4aaa", "ms": 1350},
+}
+
+var layer: Control
+var ring: Control
+var hud
+var pace := 1.0
+var played := {}
+var _tab_pos = null
+var _tab_tw: Tween
+
+
+func _init(ring_ctl: Control, hud_ctl) -> void:
+	ring = ring_ctl
+	layer = ring_ctl.fx_layer
+	hud = hud_ctl
+
+
+func clear() -> void:
+	tws = []
+	if root != null and is_instance_valid(root):
+		root.queue_free()
+	root = null
+	ring.position = Vector2.ZERO
+
+
+## play a moment over the ring; opt.word replaces the tab word; opt.keep holds it (stills)
+func moment(kind: String, opt: Dictionary = {}) -> void:
+	if not M.has(kind):
+		return
+	played[kind] = int(played.get(kind, 0)) + 1
+	if pace <= 0.0:
+		return
+	var m: Dictionary = M[kind]
+	clear()
+	root = Control.new()
+	root.size = layer.size
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(root)
+	var col := Color(m.c)
+	if m.has("vig"):
+		_vig(Color(m.vig), 0.38 if kind != "kd" else 0.2, 1.6)
+	call("_look_" + str(m.look), m, col)
+	if m.has("shake"):
+		_shake(int(m.shake))
+	_tab(kind, str(opt.get("word", m.word)), col, m)
+	if not opt.get("keep", false):
+		var r := root
+		var tw := r.create_tween()
+		tw.tween_interval(float(m.ms) / 1000.0 * maxf(pace, 0.4))
+		tw.tween_property(r, "modulate:a", 0.0, 0.35)
+		tw.tween_callback(r.queue_free)
+
+
+## every running tween of the moment stopped t seconds in (the still tool)
+func freeze(t: float) -> void:
+	for tw in tws:
+		if tw is Tween and tw.is_valid():
+			tw.custom_step(t)
+			tw.pause()
+
+
+func _shake(kind: int) -> void:
+	var tw := _tw(ring)
+	if kind == 2:   # the quake: the floor drops, then settles
+		tw.tween_interval(0.37)
+		for p in [Vector2(0, 22), Vector2(0, -12), Vector2(-3, 9), Vector2(3, -6), Vector2(0, 4), Vector2.ZERO]:
+			tw.tween_property(ring, "position", p, 0.06)
+	else:
+		for p in [Vector2(-2, 1), Vector2(5, -3), Vector2(-9, 4), Vector2(9, -4), Vector2(-9, 4), Vector2(5, -3), Vector2.ZERO]:
+			tw.tween_property(ring, "position", p, 0.05)
+
+
+## the lead tab says the word and moves its own way
+func _tab(kind: String, word: String, col: Color, m: Dictionary) -> void:
+	if hud == null or hud.flash == null:
+		return
+	hud.moment(word, col)
+	var tab: Control = hud.flash.get_parent()
+	if _tab_pos == null:
+		_tab_pos = tab.position
+	var base: Vector2 = _tab_pos
+	if _tab_tw != null and _tab_tw.is_valid():   # the last moment's tab motion stops before this one starts
+		_tab_tw.kill()
+	tab.position = base
+	tab.rotation = 0.0
+	tab.modulate = Color.WHITE
+	var tw := tab.create_tween()
+	_tab_tw = tw
+	match str(m.look):
+		"star":
+			for r in [0.16, -0.12, 0.07, 0.0]:
+				tw.tween_property(tab, "rotation", r, 0.07)
+		"drop":
+			tab.position = base + Vector2(0, -70)
+			tw.tween_property(tab, "position", base, 0.3).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+		"whoosh":
+			tab.position = base + Vector2(-320, 0)
+			tw.tween_property(tab, "position", base, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		"shatter":
+			for dx in [-10, 10, -7, 7, -3, 0]:
+				tw.tween_property(tab, "position", base + Vector2(dx, 0), 0.04)
+		"pulse":
+			for a in [0.4, 1.0, 0.4, 1.0]:
+				tw.tween_property(tab, "modulate", Color(1, a, a), 0.12)
+		"lock":
+			for a in [0.5, 1.0, 0.5, 1.0]:
+				tw.tween_property(tab, "modulate:a", a, 0.1)
+		"chev":
+			tab.position = base + Vector2(-240 * int(m.dir), 0)
+			tw.tween_property(tab, "position", base, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		"card":
+			tab.rotation = -0.5
+			tw.tween_property(tab, "rotation", 0.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		"ghost":
+			for a in [0.0, 1.0, 0.2, 1.0, 0.4, 1.0]:
+				tw.tween_property(tab, "modulate:a", a, 0.07)

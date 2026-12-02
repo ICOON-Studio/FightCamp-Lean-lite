@@ -5,7 +5,7 @@ import os from 'node:os'; try { os.setPriority(os.constants.priority.PRIORITY_LO
 import { newGame, setLead, setAnswer, react, POOL, CARDS, TUNE, rngOf } from './fight4m_rules.mjs';
 import { oddsBot, makeHabits, LINES, BOT } from './fight4m_bots.mjs';
 const arg = Object.fromEntries(process.argv.slice(2).map((x) => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1)]; }));
-for (const kv of (arg.tune || '').split(',').filter(Boolean)) { const [k, v] = kv.split(':'); if (k.startsWith('bot.')) { BOT[k.slice(4)] = +v; continue; } if (k.includes('.')) { const [id, f] = k.split('.'); if (POOL[id]) POOL[id].a[f] = +v; else CARDS[id][f] = +v; } else TUNE[k] = +v; }
+for (const kv of (arg.tune || '').split(',').filter(Boolean)) { const [k, v] = kv.split(':'); if (k.startsWith('bot.')) { BOT[k.slice(4)] = +v; continue; } if (k.includes('.')) { const [id, f] = k.split('.'); if (POOL[id]) POOL[id].a[f] = +v; else CARDS[id][f] = +v; } else TUNE[k] = v.includes('/') ? v.split('/').map(Number) : +v; }
 if (arg.N) BOT.N = +arg.N; if (arg.K) BOT.K = +arg.K;
 const n = arg.n !== undefined ? +arg.n : 15, level = +(arg.level || 1), seed = +(arg.seed || 1), ids = arg.ids ? arg.ids.split(',') : Object.keys(POOL), t0 = Date.now(), GR = ['anvil', 'vine'];
 
@@ -18,7 +18,7 @@ export function bout(a, b, s, bots) { const G = newGame(a, b, s), r = [rngOf(s *
   return G; }
 
 if (process.argv[1] && process.argv[1].endsWith('fight4m_sim.mjs')) {
-const fair = oddsBot(level), W = {}, PR = {}, S = { bouts: 0, early: 0, draws: 0, st: {}, how: {}, gx: [0, 0], gb: 0, gbHit: 0, gRunMax: 0, gRuns: 0, gRunSum: 0, clRunMax: 0, clRuns: 0, clRunSum: 0 }; let i = 0;
+const fair = oddsBot(level), W = {}, PR = {}, S = { bouts: 0, early: 0, draws: 0, st: {}, how: {}, gx: [0, 0], gb: 0, gbHit: 0, gRunMax: 0, gRuns: 0, gRunSum: 0, clRunMax: 0, clRuns: 0, clRunSum: 0, own: {}, ownP: {}, plan: {}, legsK: [0, 0] }; let i = 0;
 const pc = (x, y) => (Math.round((1000 * x) / Math.max(1, y)) / 10).toFixed(1) + '%';
 for (const a of ids) for (const b of ids) { if (a === b) continue; for (let j = 0; j < n; j++) { const s = seed * 1000 + i++, G = bout(a, b, s, [fair, fair]);
   S.bouts++; if (!G.how.startsWith('the judges')) S.early++; if (G.winner < 0) S.draws++; S.how[G.how || 'draw'] = (S.how[G.how || 'draw'] || 0) + 1;
@@ -27,6 +27,10 @@ for (const a of ids) for (const b of ids) { if (a === b) continue; for (let j = 
   for (const [k2, v] of Object.entries(G.stats)) if (!k2.startsWith('gRun') && !k2.startsWith('clRun')) S.st[k2] = (S.st[k2] || 0) + v;
   S.gRunMax = Math.max(S.gRunMax, G.stats.gRunMax || 0); S.gRuns += G.stats.gRuns || 0; S.gRunSum += G.stats.gRunSum || 0;
   S.clRunMax = Math.max(S.clRunMax, G.stats.clRunMax || 0); S.clRuns += G.stats.clRuns || 0; S.clRunSum += G.stats.clRunSum || 0;
+  { const ex = G.stats.exch || 1; for (const [k, id] of [[0, a], [1, b]]) { const o = k ? a : b, st = POOL[id].style, ow = G.stats['own' + k] || 0, pl = (G.plan || [])[k] || {};
+      S.own[id] ||= [0, 0]; S.own[id][0] += ow; S.own[id][1] += ex; const pk = id + '>' + o; S.ownP[pk] ||= [0, 0]; S.ownP[pk][0] += ow; S.ownP[pk][1] += ex;
+      const P = (S.plan[id] ||= { b: 0, r: 0, shots: 0, holds: 0, leads: 0, kicks: 0, w: 0 }); P.b++; P.r += G.round; P.shots += pl.shotsAll || 0; P.holds += G.stats['holdBy' + k] || 0; P.leads += pl.leads || 0; P.kicks += pl.kicks || 0; P.w += G.winner === k ? 1 : G.winner < 0 ? 0.5 : 0;
+      if (st === 'kick') { S.legsK[1]++; if (G.stats['legsHurt' + (1 - k)]) S.legsK[0]++; } } }
   if (GR.includes(a) || GR.includes(b)) { const g = G.stats; S.gb++; const tot = (g.px_stand || 0) + (g.px_clinch || 0) + (g.px_ground || 0); S.gx[0] += g.px_ground || 0; S.gx[1] += tot; if ((g.px_ground || 0) / Math.max(1, tot) > 0.1) S.gbHit++; }
   if (arg.log && arg.log === a + ',' + b && j < +(arg.logN || 1)) console.log(G.log.map((l) => '  R' + l.r + '.' + l.x + ' [' + l.pos + (l.pos === 'ground' ? ' top ' + l.top + ' r' + l.rung : l.pos === 'clinch' ? ' ties ' + (l.ties || 0) : '') + ' d' + l.d + '] ' + l.t + '   (' + l.s.map((x) => x.join('/')).join(' | ') + ')').join('\n')); } }
 if (n > 0) {
@@ -42,9 +46,12 @@ console.log('CONTROL BY RUNG a bout: Guard exch ' + per(g('gx_r0')) + ' (pts ' +
 const totShots = g('g_shot') + g('shootAns'), totStuff = g('g_shot_stopped') + g('shootAnsStuffed');
 console.log('WRESTLING a bout: lead shots ' + per(g('g_shot')) + ' (in ' + pc(g('g_shot_won') + g('g_shot_crit'), g('g_shot')) + ', sprawled ' + pc(g('g_shot_stopped'), g('g_shot')) + '), answer shots ' + per(g('shootAns')) + ' (in ' + pc(g('shootAnsTd'), g('shootAns')) + ', stuffed ' + pc(g('shootAnsStuffed'), g('shootAns')) + '), all shots ' + per(totShots) + ' (stuffed ' + pc(totStuff, totShots) + '), hips back ' + per(g('hipsL')) + ', guard up ' + per(g('guardL')) + ', trips ' + per(g('g_trip')) + ' (' + pc(g('g_trip_won') + g('g_trip_crit'), g('g_trip')) + '), takedowns ' + per(g('td')) + ' (caught ' + per(g('caughtTd')) + ', spin ' + per(g('spinTd')) + '), guillotines ' + per(g('guillotine')) + ' of ' + per(g('guillTry')) + ', follow-downs ' + per(g('followDown')));
 console.log('KICKS a bout: thrown ' + per(['hit', 'crit', 'miss', 'blocked', 'checked', 'caught', 'jammed', 'short'].reduce((t, r) => t + g('kick_' + r), 0)) + ' - ' + ['hit', 'crit', 'miss', 'blocked', 'checked', 'caught', 'jammed', 'short'].map((r) => r + ' ' + per(g('kick_' + r))).join(', ') + '; legs hurt ' + per(g('hurt_legs')) + ', checks that hurt the kicker ' + per(g('checkHurt')) + ', leg damage ' + per(g('dmg_legs')) + ' (head ' + per(g('dmg_head')) + ', body ' + per(g('dmg_body')) + ')');
+console.log('OWN PLACE (box stand, kick stand at Mid/Long, wrest clinch or on top, sub ground; bar 40%+ v every other style) ' + Object.entries(S.ownP).map(([k, [x, y]]) => k + ' ' + pc(x, y)).join(', '));
+console.log('PLANS ' + Object.entries(S.plan).map(([id, P]) => id + ': takedown tries a round ' + (P.shots / Math.max(1, P.r)).toFixed(2) + ', holds a bout ' + (P.holds / P.b).toFixed(2) + ', kick share of standing leads ' + pc(P.kicks, P.leads) + ', wins ' + pc(P.w, P.b)).join(' | ') + ' [bot.plan=' + BOT.plan + ']');
+console.log('REV2 a bout: legs hurt in the kicker\'s bouts ' + pc(S.legsK[0], S.legsK[1]) + ', knee the shot ' + per(g('kneeShotHit')) + ' of ' + per(g('kneeShotTry')) + ', body locks ' + per(g('g_lock')) + ' (in ' + per(g('lockTd')) + '), scrambles ' + per(g('scrOpen')) + ' (holds ' + per(g('scrHold')) + ' of ' + per(g('scrTry')) + ' tries), get ups ' + per(g('gotUp')) + ' v referee stand-ups ' + per(g('refStand')) + ', holds ' + per(g('holdOn')) + ', taps ' + per(g('tap')) + ' (' + pc(S.how.submission || 0, stops) + ' of stoppages)');
 console.log('a bout: knockdowns ' + per(g('kd')) + ', lead changes ' + per(g('leadChange')) + ' of ' + per(g('exch')) + ', breaths ' + per(g('breath')));
 
-const activeLeadIds = Object.keys(CARDS).filter((id) => (!CARDS[id].sw || TUNE[CARDS[id].sw]) && !(id === 'tie' && !TUNE.tieLead) && !(id === 'bpunch' && TUNE.bpunchAnsOnly) && !(id === 'hhit' && !TUNE.holdHit) && !(id === 'pummel' && !TUNE.clinchTies) && !(id === 'frame' && !TUNE.botFrame));
+const activeLeadIds = Object.keys(CARDS).filter((id) => !CARDS[id].ans && !(id === 'out' && !TUNE.outLead) && !(id === 'rise' && !TUNE.riseCard) && !(id === 'lock' && !TUNE.bodyLock) && (!CARDS[id].sw || TUNE[CARDS[id].sw]) && !(id === 'tie' && !TUNE.tieLead) && !(id === 'bpunch' && TUNE.bpunchAnsOnly) && !(id === 'hhit' && !TUNE.holdHit) && !(id === 'pummel' && !TUNE.clinchTies) && !(id === 'frame' && !TUNE.botFrame));
 const leadRates = activeLeadIds.map((id) => [id, g('lead_' + id), g('offer_' + id), g('offer_' + id) ? (100 * g('lead_' + id)) / g('offer_' + id) : 0]).sort((a, b) => a[3] - b[3]);
 console.log('PICKED/OFFERED LEADS (bar >= 3%) ' + leadRates.map(([id, p, o, r]) => id + ' ' + r.toFixed(1) + '% (' + p + '/' + o + ')').join(', '));
 console.log('  leads under 3% of offered: ' + (leadRates.filter((x) => x[3] < 3).map((x) => x[0] + ' ' + x[3].toFixed(1) + '%').join(', ') || 'NONE'));
@@ -67,7 +74,7 @@ const runVsBot = (tag, name, agent, reps) => {
 };
 
 if (+(arg.habits ?? 1)) { const H = makeHabits(level), hn = +(arg.hn || Math.max(4, Math.round(n / 2))); for (const hnName of (arg.onlyH ? arg.onlyH.split(',') : Object.keys(H))) runVsBot('HABIT', hnName, H[hnName], hn); }
-if (+(arg.lines ?? 1)) { const ln = +(arg.ln || Math.max(4, Math.round(n / 2))), want = arg.only ? arg.only.split(',') : ['headkick', 'underhook', 'legs', 'shots', 'pull', 'stall', 'random']; for (const Ln of want) if (LINES[Ln]) runVsBot('LINE', Ln, LINES[Ln], ln); }
+if (+(arg.lines ?? 1)) { const ln = +(arg.ln || Math.max(4, Math.round(n / 2))), want = arg.only ? arg.only.split(',') : ['headkick', 'underhook', 'kicklow', 'locker', 'legs', 'shots', 'pull', 'stall', 'random']; for (const Ln of want) if (LINES[Ln]) runVsBot('LINE', Ln, LINES[Ln], ln); }
 if (+(arg.think ?? 0)) { let w = 0, m = 0; const two = oddsBot(2), one = oddsBot(1), tn = +(arg.tn || Math.max(4, Math.round(n / 2)));
   for (const a of ids) for (const b of ids) { if (a === b) continue; for (let j = 0; j < tn; j++) { const s = seed * 9000 + i++, k = j % 2, G = bout(k ? b : a, k ? a : b, s, k ? [one, two] : [two, one]); w += G.winner === k ? 1 : G.winner < 0 ? 0.5 : 0; m++; } }
   console.log('THINK: level-2 bot wins ' + pc(w, m) + ' of ' + m + ' v level-1 bot'); }

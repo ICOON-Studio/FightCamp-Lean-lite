@@ -2,7 +2,10 @@ extends SceneTree
 ## GODOTFIGHT1B (S596): the fight screen plays a whole bout headless. A scripted player picks through the SAME functions the
 ## buttons call (the first legal lead - or a breath -, the first answer that is open, the first reaction, the first corner,
 ## CONTINUE), from the pick to the end screen. Then every Control on screen must lie inside 1920x1080 (BOUNDS lines).
-## Prints FIGHT4_SCREEN failures=N exchanges=E rounds=R and quits 1 on a failure.
+## Prints FIGHT4_SCREEN failures=N exchanges=E rounds=R and quits 1 on a failure. GODOTFIGHT2: RUNS missing=N (every run a
+## beat asked for has all its frames on disk; N must be 0). GODOTFIGHT3: SOUNDS played=N missing=0 (every sound id it asks for
+## has a kept file), PANELS ringside=<lines> habits=<updates>, BOUNDS at his 1920x945 window, and the same seed with the
+## sound off plays the same bout (SOUND_OFF).
 ##   Godot --headless --audio-driver Dummy --path . --script res://tests/fight4_screen_test.gd
 
 const SCENE := "res://scenes/fight4/Fight4.tscn"
@@ -30,7 +33,119 @@ func _initialize() -> void:
 	if scr.state != "pick":
 		_fail("the screen opens on the pick, not " + scr.state)
 	_bounds("pick")
+	var res: Dictionary = await _bout(true)
+	var steps: int = res.steps
+	var seen_states: Dictionary = res.seen
+	var lead_with_two: bool = res.two
+	_bounds("end")
+	if scr.state != "end":
+		_fail("the bout did not reach the end screen (state %s after %d steps)" % [scr.state, steps])
+	if not scr.G.get("over", false):
+		_fail("the rules say the bout is not over")
+	if scr.over_layer.get_child_count() == 0:
+		_fail("no end panel")
+	for need in ["lead", "answer", "think", "busy", "continue"]:
+		if not seen_states.has(need):
+			_fail("never saw the state " + need)
+	if not lead_with_two:
+		_fail("never built a lead of two punches")
+	var mx := 0
+	for m in scr.bot_ms:
+		mx = maxi(mx, m)
+	print("FIGHT4_SCREEN bot decisions=%d worst_ms=%d winner=%d how=%s" % [scr.bot_ms.size(), mx, scr.G.winner, scr.G.how])
+	# BACK frees it
+	var fight_again: Node = scr.over_layer.find_child("FightAgain", true, false)
+	if fight_again == null:
+		_fail("no FIGHT AGAIN button")
+	# GODOTFIGHT2: every beat of the bout found its run's frames (pace 0 checks each frame on disk instead of drawing it)
+	var ring = scr.ring
+	var st: Dictionary = scr.show.stats
+	print("RUNS missing=%d played=%d punches=%d trades=%d answers=%d fallbacks=%d knockdowns=%d fx=%s" % [ring.missing, ring.played.size(),
+		st.runs, st.trades, st.answers, st.fallbacks, st.knockdowns, scr.show.fx.played])
+	for w in scr.show.why.slice(0, 12):
+		print("FALLBACK ", w)
+	if ring.missing:
+		_fail("runs with frames not found: " + ", ".join(ring.missing_names.slice(0, 8)))
+	if ring.played.size() < st.runs - st.trades:   # a trade is one scene for its two punches
+		_fail("fewer runs played (%d) than punches (%d) less trades (%d)" % [ring.played.size(), st.runs, st.trades])
+	if st.trades == 0 or st.answers == 0:
+		_fail("no trade scene or no answer scene played (trades %d, answers %d)" % [st.trades, st.answers])
+	# GODOTFIGHT3: the sound (every id asked for has a kept file in SoundBank) and the two panels
+	var snd = scr.sound
+	var pun := 0
+	for id in snd.played:
+		if str(id).begins_with("punch_"):
+			pun += int(snd.played[id])
+	print("SOUNDS played=%d missing=%d kinds=%d punches=%d %s" % [snd.total, snd.missing.size(), snd.played.size(), pun, JSON.stringify(snd.played)])
+	if snd.missing.size():
+		_fail("sounds asked for with no kept file: " + ", ".join(snd.missing))
+	for need in ["bell_round_start", "bell_round_end", "crowd_arena_loop"]:
+		if not snd.played.has(need):
+			_fail("never played " + need)
+	if pun != st.runs:
+		_fail("punch sounds %d != punches played %d" % [pun, st.runs])
+	var pn = scr.panels
+	print("PANELS ringside=%d habits=%d" % [pn.ringside_lines, pn.habits_updates])
+	print("RINGSIDE last: ", pn.said)
+	print("HABITS last: ", pn.last_extra.replace("\n", " | "))
+	if pn.ringside_lines < scr.exchanges / 2 or pn.habits_updates < 2:
+		_fail("panels not fed (ringside %d lines for %d exchanges, habits %d updates)" % [pn.ringside_lines, scr.exchanges, pn.habits_updates])
+	# his window: 1920x945 usable (the game stretches canvas_items / expand) - every Control still inside what he sees
+	root.size = Vector2i(1920, 945)
+	await process_frame
+	_bounds("end_945")
+	root.size = Vector2i(1920, 1080)
+	await process_frame
+	# the control arm: the same seed with the sound off plays the same bout (sound and panels never change the fight)
+	var n_log: int = scr.G.log.size()
+	var n_ex: int = scr.exchanges
+	scr.fight_again()
+	await process_frame
+	await _bout(false)
+	print("SOUND_OFF log=%d exchanges=%d (on: log=%d exchanges=%d) played=%d" % [scr.G.log.size(), scr.exchanges, n_log, n_ex, scr.sound.total])
+	if scr.G.log.size() != n_log or scr.exchanges != n_ex:
+		_fail("the bout with the sound off played differently")
+	_done(scr.exchanges, int(scr.G.round))
+	scr.back()
+	await process_frame
+	await process_frame
+	if is_instance_valid(scr):
+		_fail("BACK did not free the screen")
+	quit(1 if failures else 0)
+
+
+var _checked := {}
+
+
+func _bounds_once(tag: String) -> void:
+	if not _checked.has(tag):
+		_checked[tag] = 1
+		_bounds(tag)
+
+
+## every visible Control inside the 1920x1080 frame
+func _bounds(tag: String) -> void:
+	var frame := Rect2(Vector2.ZERO, root.get_visible_rect().size)
+	if tag.ends_with("945"):
+		print("BOUNDS frame at 945: ", frame)
+	var bad := 0
+	for n in scr.find_children("*", "Control", true, false):
+		var c: Control = n
+		if not c.is_visible_in_tree() or c.size == Vector2.ZERO:
+			continue
+		var r := c.get_global_rect()
+		if not frame.grow(0.5).encloses(r):
+			bad += 1
+			if bad <= 10:
+				print("BOUNDS %s %s %s" % [tag, c.get_path(), r])
+	if bad:
+		_fail("%d controls outside %s at %s" % [bad, frame.size, tag])
+
+
+## one bout of the scripted player from the pick to the end screen (GODOTFIGHT3: sound_on false = the control arm)
+func _bout(sound_on: bool) -> Dictionary:
 	scr.beat_s = 0.0
+	scr.sound.enabled = sound_on
 	scr.seed_override = 4242
 	scr.choose_man(0, "silk")
 	scr.choose_man(1, "iron")
@@ -39,6 +154,8 @@ func _initialize() -> void:
 	var steps := 0
 	var seen_states := {}
 	var lead_with_two := false
+	var answers := 0
+	var late := false
 	while scr.state != "end" and steps < 4000:
 		steps += 1
 		await process_frame
@@ -47,6 +164,9 @@ func _initialize() -> void:
 		match st:
 			"lead":
 				_bounds_once("lead")
+				if sound_on and not late and scr.exchanges >= 12:   # GODOTFIGHT3: mid-bout, both panels full
+					late = true
+					_bounds("lead_late")
 				var h = scr.lead_ui
 				h.calc()
 				# the first two playable punch cards, then THROW; a breath when nothing is legal
@@ -71,6 +191,10 @@ func _initialize() -> void:
 					if a.t != "none":
 						pick = a
 						break
+				answers += 1   # GODOTFIGHT2: every third answer a Trade when one is open, so the trade scene plays too
+				for a in A:
+					if answers % 3 == 0 and a.t == "trade":
+						pick = a
 				scr.answer_done(pick)
 			"react":
 				_bounds_once("react")
@@ -80,59 +204,7 @@ func _initialize() -> void:
 				scr.corner_done("legs")
 			"continue":
 				scr.go_on()
-	_bounds("end")
-	if scr.state != "end":
-		_fail("the bout did not reach the end screen (state %s after %d steps)" % [scr.state, steps])
-	if not scr.G.get("over", false):
-		_fail("the rules say the bout is not over")
-	if scr.over_layer.get_child_count() == 0:
-		_fail("no end panel")
-	for need in ["lead", "answer", "think", "busy", "continue"]:
-		if not seen_states.has(need):
-			_fail("never saw the state " + need)
-	if not lead_with_two:
-		_fail("never built a lead of two punches")
-	var mx := 0
-	for m in scr.bot_ms:
-		mx = maxi(mx, m)
-	print("FIGHT4_SCREEN bot decisions=%d worst_ms=%d winner=%d how=%s" % [scr.bot_ms.size(), mx, scr.G.winner, scr.G.how])
-	# BACK frees it
-	var fight_again: Node = scr.over_layer.find_child("FightAgain", true, false)
-	if fight_again == null:
-		_fail("no FIGHT AGAIN button")
-	_done(scr.exchanges, int(scr.G.round))
-	scr.back()
-	await process_frame
-	await process_frame
-	if is_instance_valid(scr):
-		_fail("BACK did not free the screen")
-	quit(1 if failures else 0)
-
-
-var _checked := {}
-
-
-func _bounds_once(tag: String) -> void:
-	if not _checked.has(tag):
-		_checked[tag] = 1
-		_bounds(tag)
-
-
-## every visible Control inside the 1920x1080 frame
-func _bounds(tag: String) -> void:
-	var frame := Rect2(0, 0, 1920, 1080)
-	var bad := 0
-	for n in scr.find_children("*", "Control", true, false):
-		var c: Control = n
-		if not c.is_visible_in_tree() or c.size == Vector2.ZERO:
-			continue
-		var r := c.get_global_rect()
-		if not frame.grow(0.5).encloses(r):
-			bad += 1
-			if bad <= 10:
-				print("BOUNDS %s %s %s" % [tag, c.get_path(), r])
-	if bad:
-		_fail("%d controls outside 1920x1080 at %s" % [bad, tag])
+	return {"steps": steps, "seen": seen_states, "two": lead_with_two}
 
 
 func _done(ex: int, rounds: int) -> void:

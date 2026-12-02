@@ -11,18 +11,13 @@ Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say
 
 ## S597: DO THESE FIRST
 1. HIS BOARD: Q-S294-369 (how the .exe fight plays) and Q-S294-367 (the page). Quote each answer, act on it.
-2. COLLECT GODOTFIGHT2 (tab "GODOTFIGHT2", brief `ops/research/TASK_GODOTFIGHT2.md`, `docs/GODOTFIGHT2_RESULT.md`): open EVERY
-   still in ops/previews/s596_fight4b/ (no text on the men, nothing cut, each effect distinct), run
-   `tests/fight4_screen_test.gd` (failures=0, RUNS missing=0) and `tests/fight4_rules_match_test.gd`, then `sh tools/export.sh`
-   (through `python ops/Tools/godot_slot.py run --who S597 -- sh tools/export.sh`) and VERIFY FROM THE SHIPPED PACK: the Godot
-   program `--headless --audio-driver Dummy --main-pack E:/FightCamp/Lean/Builds/FightCamp.pck --script
-   E:/FightCamp/Lean/tests/fight4_screen_test.gd` (the renamed FightCamp.exe IGNORES --script - it sits in the menu). WHAT_TO_TRY
-   S596 section: update "NOT YET IN THE GAME". Stills on the review board + map, SendUserFile.
-3. COLLECT FIGHT4MMA2 (tab "FIGHT4MMA2", `docs/FIGHT4MMA2_RESULT.md`): its before-tables are the fixed-bot ones
-   (ops/research/s596_fight4m/: pairings 31.7-70.8, early 40.5%). If its bars hold (styles 42-58, pairings 40-60, holds 1.0+ a bout,
-   Get Ups >= stand-ups, no habit over 60): two FRESH critics MMACRIT3 (copy TASK_MMACRIT2.md, point at revision 2; one
-   code-checked; CRITIC_PACK first; 10/10 drawings). Then KICKSPEC2 (the Superman Punch as an OFF switch `spec` on the revised
-   fight4m_rules.mjs).
+2. DONE IN S596 (late): GODOTFIGHT2 collected (the men move, effects BEHIND the men, knockdown count), .exe re-exported 19:45
+   and verified from the pack. FIGHT4MMA2 collected - bars still fail (teep line 71.7, grind 65, Sub man's place 19-32%, holds 0.8;
+   docs/FIGHT4MMA2_RESULT.md section "What is still not right").
+3. FIGHT4MMA3 RUNNING (tab "FIGHT4MMA3", brief ops/research/TASK_FIGHT4MMA3.md, result docs/FIGHT4MMA3_RESULT.md): the teep line (Boxer v Kicker 71.7), the grind line (Kicker v Sub man 65),
+   the Sub man's way to the ground (own place 40%+), holds 1.0; then two FRESH critics (`TASK_MMACRIT3.md`, written); then KICKSPEC2 (`TASK_KICKSPEC2.md`, written - starts
+   only after FIGHT4MMA3 is collected, same files).
+3b. GODOTFIGHT3 DONE (1df189276, .exe 20:02): sounds + RINGSIDE / HIS PICKS panels, verified from the pack.
 4. COLLECT PLANWATCH3 (tab "PLANWATCH3", `docs/PLANWATCH3_RESULT.md`): if its bars pass, two FRESH critics (`TASK_PLANCRIT2.md`).
 5. THE WRESTLING PAIRS: the three owned takes now meet on our rig (`tools/kick_sheet.gd vflip=1 align=1`, assets/anim/grapple/,
    sheets on the review board). Nothing plays them yet: they become the page's takedown / throw pictures the day the MMA fight

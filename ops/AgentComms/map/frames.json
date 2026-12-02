@@ -828,6 +828,30 @@
       "ops/previews/s596_fight4/fight4_c_react.png",
       "ops/previews/s596_fight4/fight4_d_end.png"
      ]
+    },
+    {
+     "id": "s596_fight4b",
+     "title": "The .exe fight: the men move (S596)",
+     "kind": "gallery",
+     "globs": [
+      "ops/previews/s596_fight4b/fight4_e_knockdown_count.jpg",
+      "ops/previews/s596_fight4b/fight4_i_trade_contact.jpg",
+      "ops/previews/s596_fight4b/fight4_f_crit.jpg",
+      "ops/previews/s596_fight4b/fight4_g_corner.jpg"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fight in the game",
+   "frames": [
+    {
+     "id": "s596_fight4c",
+     "title": "The .exe fight: sounds + two panels (S596)",
+     "kind": "gallery",
+     "globs": [
+      "ops/previews/s596_fight4c/fight4_[klm]_*.jpg"
+     ]
     }
    ]
   }

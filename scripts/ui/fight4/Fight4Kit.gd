@@ -32,6 +32,11 @@ const ART := {"jab": "jab", "stiff": "stiff", "cross": "cross", "hook": "hook", 
 const WEIGHT := ["", "LIGHT", "MEDIUM", "HEAVY"]
 
 
+## GODOTFIGHT3: every button of the fight screen clicks (ui_click - the kept click; menu_click has no kept file)
+static func click() -> void:
+	preload("res://scripts/audio/Sfx.gd").play("ui_click")
+
+
 static func tex(id: String) -> Texture2D:
 	if not ART.has(id):
 		return null
@@ -158,6 +163,7 @@ static func button(text: String, size: int, bg: Color, ink: Color, cb: Callable,
 		b.add_theme_color_override(c, ink)
 	b.add_theme_color_override("font_disabled_color", Color("#b9c0cc"))
 	b.pressed.connect(cb)
+	b.pressed.connect(click)
 	return b
 
 
@@ -181,6 +187,7 @@ static func card(o: Dictionary, sz: Vector2) -> Button:
 	b.disabled = off
 	if o.has("cb") and not off:
 		b.pressed.connect(o.cb)
+		b.pressed.connect(click)
 	var w := sz.x
 	var ah := 100.0
 	var t: Texture2D = tex(str(o.get("art", "")))
@@ -245,6 +252,7 @@ static func slot(o: Dictionary, sz: Vector2) -> Control:
 	b.tooltip_text = str(o.get("tip", ""))
 	if o.has("cb"):
 		b.pressed.connect(o.cb)
+		b.pressed.connect(click)
 	var t: Texture2D = tex(str(o.get("art", "")))
 	if t:
 		picture(b, Rect2(3, 3, sz.x - 6, 54), t)

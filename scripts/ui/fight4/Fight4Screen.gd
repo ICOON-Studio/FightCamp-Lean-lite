@@ -14,6 +14,9 @@ const Ring := preload("res://scripts/ui/fight4/Fight4Ring.gd")
 const Hand := preload("res://scripts/ui/fight4/Fight4Hand.gd")
 const Answer := preload("res://scripts/ui/fight4/Fight4Answer.gd")
 const Over := preload("res://scripts/ui/fight4/Fight4Over.gd")
+const Show := preload("res://scripts/ui/fight4/Fight4Show.gd")
+const Sound := preload("res://scripts/ui/fight4/Fight4Sound.gd")
+const Panels := preload("res://scripts/ui/fight4/Fight4Panels.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const C := preload("res://scripts/rules/fight4/F4Core.gd")
 const R := preload("res://scripts/rules/fight4/F4Rules.gd")
@@ -53,6 +56,10 @@ var over_layer: Control
 var lead_ui
 var ans_ui
 var over_ui
+var show   # Fight4Show: what the ring plays for each line (GODOTFIGHT2)
+var sound  # Fight4Sound (GODOTFIGHT3)
+var panels # Fight4Panels: RINGSIDE + his picks (GODOTFIGHT3)
+var stage: Control
 
 
 func _ready() -> void:
@@ -65,26 +72,36 @@ func build() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var bg := ColorRect.new()
 	bg.color = Kit.BG
-	bg.size = Vector2(1920, 1080)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
+	stage = _area(self, Rect2(0, 0, 1920, 1080))   # GODOTFIGHT3: the 1920 stage, centred in a wider window (his 1920x945)
+	get_viewport().size_changed.connect(_center)
+	_center()
 	ring = Ring.new()
-	add_child(ring)
+	stage.add_child(ring)
 	ring.build(620)
 	hud = Hud.new()
-	add_child(hud)
+	stage.add_child(hud)
 	hud.build()
-	var bottom := Control.new()
-	bottom.position = Vector2(0, 760)
-	bottom.size = Vector2(1920, 320)
-	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bottom)
+	panels = Panels.new()
+	stage.add_child(panels)
+	panels.build()
+	sound = Sound.new()
+	show = Show.new(self)
+	var bottom := _area(stage, Rect2(0, 760, 1920, 320))
 	left = _area(bottom, Rect2(24, 8, 456, 312))
 	hand = _area(bottom, Rect2(496, 8, 1408, 312))
-	over_layer = _area(self, Rect2(0, 0, 1920, 1080))
+	over_layer = _area(stage, Rect2(0, 0, 1920, 1080))
 	lead_ui = Hand.new(self)
 	ans_ui = Answer.new(self)
 	over_ui = Over.new(self)
 	show_pick()
+
+
+func _center() -> void:
+	if is_instance_valid(stage) and is_inside_tree():
+		stage.position.x = maxf(0.0, floorf((get_viewport_rect().size.x - 1920.0) / 2.0))
 
 
 func _area(parent: Control, r: Rect2) -> Control:
@@ -105,6 +122,7 @@ static func _clear(c: Control) -> void:
 # ---- before and after the bout ----
 func show_pick() -> void:
 	run_id += 1
+	sound.stop()
 	state = "pick"
 	G = R.new_game(pick_ids[0], pick_ids[1], 1)
 	_reset_show()
@@ -134,7 +152,9 @@ func start_bout() -> void:
 	rnd = D.rng_of(seed * 7 + 3)
 	exchanges = 0
 	bot_ms = []
+	show.set_pace(beat_s / 0.4)
 	_reset_show()
+	sound.start()
 	_clear(over_layer)
 	_run(run_id)
 
@@ -145,6 +165,7 @@ func fight_again() -> void:
 
 func back() -> void:
 	run_id += 1
+	sound.stop()
 	queue_free()
 
 
@@ -160,6 +181,7 @@ func _reset_show() -> void:
 	ex_title = "LAST EXCHANGE"
 	ex_sub = ""
 	live()
+	panels.reset(G)
 	hud.refresh(self)
 	_draw_lanes()
 	ring.idle(C.dist(G))
@@ -200,6 +222,7 @@ func _run(id: int) -> void:
 		elif ph == "react":
 			var ch
 			if G.win.who == 0:
+				show.react_fx(G)
 				ch = await _ask("react", id)
 			else:
 				ch = await _think("react", id)
@@ -207,7 +230,10 @@ func _run(id: int) -> void:
 				return
 			R.react(G, ch)
 		elif ph == "corner":
+			ring.show_corner(true)
+			sound.corner()
 			var pk = await _ask("corner", id)
+			ring.show_corner(false)
 			if id != run_id:
 				return
 			R.set_corner(G, 0, pk)
@@ -218,6 +244,7 @@ func _run(id: int) -> void:
 	if id != run_id:
 		return
 	state = "end"
+	sound.end(G)
 	redraw()
 	over_ui.end(over_layer)
 
@@ -314,29 +341,25 @@ func _play_new(id: int) -> void:
 			EXI = {"combo": e.combo, "feint": e.get("fk", 0), "k": e.lk}
 		if Beats.has(e, "feint") and Beats.has(e, "note"):
 			HS.feint[e.k] = e.r
-			hud.moment("FEINT - HE BIT" if Beats.has(e, "bit") else "FEINT - NO BITE", Kit.PUR)
+		show.line_fx(e)
+		sound.line(e)
+		panels.line(e, G)
 		if Beats.has(e, "clinch"):
 			if not HS.hold.has(e.k):
 				HS.hold[e.k] = {}
 			HS.hold[e.k][e.r] = int(HS.hold[e.k].get(e.r, 0)) + 1
-		if Beats.has(e, "warn"):
-			hud.moment("POINT TAKEN" if e.warn > 1 else "WARNING", Kit.GOLD)
-		if Beats.has(e, "kd"):
-			hud.moment("KNOCKDOWN", Kit.GOLD)
 		var trf := is_same(tr_next, e)
 		if Beats.has(e, "p"):
-			if not trf and _is_trade(L, seen):
+			if not trf and Show.is_trade(L, seen):
 				tr_next = nx
 			ex_on = e
 			_ex_add(e, trf)
 			_draw_lanes()
-			ring.punch(e.k, e.id, _out(e, nx), int(e.d))
-			await _wait(beat_s)
-			if e.res == "crit":
-				hud.moment("CRITICAL", Kit.GOLD)
-		elif e.has("step") or Beats.has(e, "clinch"):
-			ring.idle(int(e.d))
-			await _wait(beat_s * 0.75)
+			await show.punch(e, nx, L, seen)
+		elif e.has("step"):
+			await show.step(e)
+		elif Beats.has(e, "clinch"):
+			await show.clinch(e)
 		else:
 			await _wait(beat_s * (1.0 if (e.has("lead") or Beats.has(e, "round")) else 0.4))
 		if id != run_id:
@@ -347,7 +370,7 @@ func _play_new(id: int) -> void:
 			V = {"d": e.d, "lead": ld, "r": e.r, "x": e.x, "score": e.v.score, "rd": e.v.rd, "kds": e.v.kds}
 		if e.has("lead") and e.get("was", null) != null and e.lead != e.was:
 			hud.refresh(self)
-			hud.moment("YOUR LEAD" if e.lead == 0 else str(G.f[1].n).to_upper() + " LEADS", Kit.BLUE if e.lead == 0 else Kit.RED)
+			show.lead_fx(e)
 		ex_on = null
 		if Beats.has(e, "p") or e.has("lead") or Beats.has(e, "kd") or Beats.has(e, "round") or Beats.has(e, "note"):
 			_ex_add(e, trf)
@@ -373,37 +396,6 @@ func _play_new(id: int) -> void:
 	hud.refresh(self)
 	if not G.over:
 		ring.idle(C.dist(G))
-
-
-static func _out(e: Dictionary, nx: Dictionary) -> String:
-	if e.res == "hit" or e.res == "crit":
-		return "ko" if Beats.has(nx, "kd") or Beats.has(nx, "end") else "landed"
-	if e.res == "slipped":
-		return "rolled" if D.CARDS[e.id].line == "hook" else "slipped"
-	if e.res == "miss":
-		return "missed"
-	return str(e.res)
-
-
-## a trade in the log: his punch, then the punch of the man who answered "Trade" (fight4.html isTrade)
-func _is_trade(L: Array, i: int) -> bool:
-	var e: Dictionary = L[i]
-	if i + 1 >= L.size():
-		return false
-	var nx: Dictionary = L[i + 1]
-	if not Beats.has(e, "p") or not Beats.has(nx, "p") or nx.k == e.k or nx.r != e.r or nx.x != e.x:
-		return false
-	if _out(nx, L[i + 2] if i + 2 < L.size() else {}) == "ko":
-		return false
-	for j in range(i - 1, -1, -1):
-		var l: Dictionary = L[j]
-		if l.r != e.r or l.x != e.x:
-			return false
-		if Beats.has(l, "note") and l.get("k", -1) == nx.k and str(l.t).contains(" answers: Trade"):
-			return true
-		if Beats.has(l, "start"):
-			return false
-	return false
 
 
 ## a line goes into the beat row; his step or answer alone does not wipe the last exchange (S587): it waits in held
@@ -443,6 +435,7 @@ func his_thrown() -> Array:
 
 # ---- the bottom of the screen ----
 func redraw() -> void:
+	panels.habits(self)
 	_clear(left)
 	_clear(hand)
 	var him := str(G.f[1].n).to_upper()

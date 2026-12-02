@@ -35,15 +35,6 @@
    "brief": "ops/research/TASK_GENRE1.md",
    "note": "Grok bots out of quota until 2026-12-03 (owner). S588 04:31: Dola answered (ops/research/GENRE1_DOLA.md, no source links - checked note on top); John SQ354 still queued "
   },
-  "FIGHT4MMA2": {
-   "title": "Kicks, wrestling and submissions - revision 2 from the second critics (hold window, teep wall, style plans)",
-   "seat": "claude console (Opus 5.5)",
-   "status": "running",
-   "started": "2026-12-02T18:06",
-   "eta": "2026-12-02T20:30",
-   "tab": "c5",
-   "brief": "ops/research/TASK_FIGHT4MMA2.md"
-  },
   "PLANWATCH3": {
    "title": "Plan the fight: does the plan weigh more for a fighter who does not yet think for himself",
    "seat": "claude console (Opus 5.5)",
@@ -53,14 +44,14 @@
    "tab": "c7",
    "brief": "ops/research/TASK_PLANWATCH3.md"
   },
-  "GODOTFIGHT2": {
-   "title": "The fight in the .exe, second pass: the men play their runs, effects, the knockdown count",
+  "FIGHT4MMA3": {
+   "title": "Kicks, wrestling and submissions, round 3: close the teep and grind holes, get the submission fighter to the ground, holds 1.0",
    "seat": "claude console (Opus 5.5)",
    "status": "running",
-   "started": "2026-12-02T19:04",
-   "eta": "2026-12-02T22:00",
-   "tab": "c8",
-   "brief": "ops/research/TASK_GODOTFIGHT2.md"
+   "started": "2026-12-02T19:51",
+   "eta": "2026-12-02T23:30",
+   "tab": "c9",
+   "brief": "ops/research/TASK_FIGHT4MMA3.md"
   }
  },
  "codex_budget": {

@@ -1,8 +1,24 @@
 // FIGHT4M bots (S594, TASK FIGHT4MMA1): BOTH bots - level 1 (one-step house bot) and level 2 (two-step thinker with trust),
 // plus Critic A's two habits (shoot, grind) and the fixed lines (including headkick and underhook).
 // It never reads the hidden cards: every look-ahead of the defender replaces them with its own guess first.
-import { CARDS, TUNE, RING, rngOf, dist, onRopes, cardsAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, godds, dmgOf, seenKey, canPlay, isG, posOf, distAt, tiesFor, cardCost, maxMoves, hurtHead, hurtBody, hurtLegs } from './fight4m_rules.mjs';
-export const BOT = { N: 36, K: 5, K2: 3, M: 4, noise: 0.1, lead: 4, kd: 12, pts: 2, pos: 1, ropes: 2, prior: 0.45, see: 4, pb: 2, gen: 3, trust: 2, hold: 13, legW: 1.15, gsk: 0.65, tieW: 6.2, frameW: 3.2 };
+import { CARDS, TUNE, RING, rngOf, dist, onRopes, cardsAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, godds, dmgOf, seenKey, canPlay, isG, posOf, distAt, tiesFor, cardCost, maxMoves, hurtHead, hurtBody, hurtLegs, shootP } from './fight4m_rules.mjs';
+// S596 (B2): plan = each style's bot plays its plan as a MINIMUM (planW added to a plan card whose odds are planFloor+, only while the quota is unmet):
+// wrestler a takedown try a round, submission man a hold a bout and a try to take it down (pull, shot, trip) a round, kicker a kick in kickPlan of his standing leads. trace = count distinct plans tried.
+export const BOT = { N: 36, K: 5, K2: 3, M: 4, noise: 0.1, lead: 4, kd: 12, pts: 2, pos: 1, ropes: 2, prior: 0.45, see: 4, pb: 2, gen: 3, trust: 2, hold: 13, legW: 1.15, gsk: 0.65, tieW: 6.2, frameW: 3.2,
+  lowW: 8, plan: 1, planW: 5, planFloor: 30, kickPlan: 0.35, trace: 0, traceRows: [] };
+const plOf = (G, k) => { const pl = (G.plan || [{}, {}])[k] || {}; return { shots: pl.r === G.round ? pl.shots || 0 : 0, kickShare: (pl.kicks || 0) / Math.max(1, pl.leads || 0), holds: (G.stats && G.stats['holdBy' + k]) || 0 }; };
+export function planBonus(G, k, p) { if (!BOT.plan || !p.combo.length) return 0; const st = G.f[k].style, q = plOf(G, k), last = p.combo[p.combo.length - 1], c = CARDS[last];
+  if (st === 'wrest' && !q.shots && ['shot', 'trip', 'lock'].includes(c.g)) return godds(G, k, last).p >= BOT.planFloor ? BOT.planW : 0;
+  if (st === 'sub' && ((!q.holds && c.g === 'sub') || (!q.shots && ['shot', 'trip', 'pull'].includes(c.g)))) return godds(G, k, last).p >= BOT.planFloor ? BOT.planW : 0;
+  if (st === 'kick' && posOf(G, k) === 'stand' && q.kickShare < BOT.kickPlan && p.combo.some((id) => CARDS[id].line === 'kick')) return BOT.planW;
+  return 0; }
+const ansBonus = (G, o, a) => (BOT.plan && a.t === 'shoot' && ['wrest', 'sub'].includes(G.f[o].style) && !plOf(G, o).shots && shootP(G, o, G.cur.combo[0]) >= BOT.planFloor ? BOT.planW : 0);
+const reactBonus = (G, who, c) => (BOT.plan && G.f[who].style === 'sub' && !plOf(G, who).holds && (c.t === 'choke' || (G.win.kind === 'scramble' && c.t === 'sub')) ? BOT.planW : 0);
+// S596 (B4): a shown kick says only KICK - the defender guesses which kick from what this man has thrown first before
+const kickGuess = (G, r) => { const cur = G.cur, k = cur.k, f = G.f[k], h = G.hab[k].follow['^'] || {}, d = distAt(G, 0), left = f.st;
+  const P = f.list.filter((id) => CARDS[id].line === 'kick' && canPlay(G, k, id, d) && cardCost(G, k, id) <= left); if (P.length < 2) return cur.combo[0];
+  const w = P.map((id) => (h[id] || 0) + BOT.prior * 3), tot = w.reduce((a, b) => a + b, 0); let x = r() * tot; for (let i = 0; i < P.length; i++) { x -= w[i]; if (x < 0) return P[i]; } return P[P.length - 1]; };
+const seenOf = (G, r) => { const cur = G.cur, s = cur.combo.slice(0, cur.i || 1); if (TUNE.kickHide && !cur.i && posOf(G, cur.k) === 'stand' && CARDS[s[0]].line === 'kick') s[0] = kickGuess(G, r); return s; };
 const pick = (list, r) => list[Math.floor(r() * list.length)];
 const seedOf = (r) => Math.floor(r() * 1e9) + 1;
 
@@ -28,7 +44,7 @@ export function placeEdge(G, k, place) {
   }
   Object.assign(G, keep); return v;
 }
-const PTS = { shot: 'tdPt', trip: 'tdPt', sweep: 'tdPt', pass: 'passPt', sub: 'holdPt' };
+const PTS = { shot: 'tdPt', trip: 'tdPt', lock: 'tdPt', sweep: 'tdPt', pass: 'passPt', sub: 'holdPt' };
 const gainOf = (G, k, c) => {
   const here = placeEdge(G, k), o = 1 - k, pts = PTS[c.g] ? TUNE[PTS[c.g]] * BOT.pts : 0;
   if (c.g === 'sub') return BOT.hold * 1.15 + pts;
@@ -36,7 +52,7 @@ const gainOf = (G, k, c) => {
   const nt = Math.max(-2, Math.min(2, (G.ties || 0) + (k === 0 ? 1 : -1)));
   const to = c.g === 'shot' || c.g === 'trip' ? { pos: 'ground', top: k, rung: 0, framed: 0 }
     : c.g === 'pull' ? { pos: 'ground', top: o, rung: 0, framed: 0 }
-    : c.g === 'sweep' ? { pos: 'ground', top: k, rung: 0, framed: 0 }
+    : c.g === 'sweep' ? { pos: 'ground', top: k, rung: 0, framed: 0 } : c.g === 'lock' ? { pos: 'ground', top: k, rung: 1, framed: 0 }
     : c.g === 'pass' ? { pos: 'ground', top: k, rung: Math.min(2, G.rung + 1), framed: 0 }
     : c.g === 'frame' ? { pos: 'ground', top: G.top, rung: G.rung, framed: 1 }
     : c.g === 'pummel' ? { pos: 'clinch', ties: nt }
@@ -72,7 +88,7 @@ const lockFor = (G, k) => { if (!G.hold) return 0; const bjj = G.f[G.hold.k].a.b
 export function cloneG(G, seed) { const c = G.cur;
   return { ...G, r: rngOf(seed), sim: 1, f: G.f.map((f) => ({ ...f })), x: [...G.x], score: [...G.score], kds: [...G.kds], kdR: [...G.kdR], roundDealt: [...G.roundDealt], pts: [...G.pts], hold: G.hold && { ...G.hold },
     cur: c && { ...c, combo: [...c.combo], ans: c.ans && { ...c.ans }, thrown: [...c.thrown], landed: [...c.landed], prevJab: [...c.prevJab], bodyHit: [...c.bodyHit] }, win: G.win && { ...G.win, opts: [...G.win.opts] } }; }
-const worth = (f) => f.head + 0.8 * f.body + BOT.legW * f.legs + 0.3 * f.gm + 0.5 * f.st;
+const worth = (f) => f.head + 0.8 * f.body + BOT.legW * f.legs - BOT.lowW * Math.min(f.lowN || 0, TUNE.legCount || 0) + 0.3 * f.gm + 0.5 * f.st; // S596: each low-kick count toward hurt legs
 export function value(G, C, k) { const d = (i) => worth(C.f[i]) - worth(G.f[i]);
   return d(k) - d(1 - k) + (C.over ? (C.winner === k ? 100 : C.winner < 0 ? 0 : -100) : BOT.lead * (C.lead === k ? 1 : -1))
     + BOT.kd * ((C.kds[k] - G.kds[k]) - (C.kds[1 - k] - G.kds[1 - k])) + BOT.pts * ((C.pts[k] - G.pts[k]) - (C.pts[1 - k] - G.pts[1 - k]))
@@ -84,6 +100,8 @@ export function quick(C) { const w = C.win, f = C.f[w.who], o = w.opts, has = (t
   if (w.kind === 'caught') return (f.a.wrestle >= 5 && has('dump')) || has('hit') || has('push') || o[0];
   if (w.kind === 'stuffed') return (f.a.bjj >= 6 && has('choke')) || (f.a.wrestle >= 6 && has('spin')) || has('knee') || o[o.length - 1];
   if (w.kind === 'follow') return f.a.bjj >= 5 || f.a.wrestle >= 6 ? has('follow') : has('letup');
+  if (w.kind === 'kneeshot') return has('knee');
+  if (w.kind === 'scramble') return (f.a.bjj >= 6 && has('sub')) || has('let');
   return o[0].id && f.st - cardCost(C, w.who, o[0].id) - TUNE.pressCost >= 2 ? o[0] : o[o.length - 1]; }
 const settle = (C) => { let n = 0; while (C.phase === 'react' && n++ < 20) react(C, quick(C)); return C; };
 
@@ -119,7 +137,7 @@ export function habitAnswer(C, u) { const o = 1 - C.cur.k, A = answers(C), h = C
   let x = u * tot, key = keys[keys.length - 1]; for (let i = 0; i < keys.length; i++) { x -= w[i]; if (x < 0) { key = keys[i]; break; } }
   const same = A.filter((a) => ansKey(a) === key); return same[Math.floor(u * 997) % same.length]; }
 
-function guessCombo(G, r) { const cur = G.cur, k = cur.k, f = G.f[k], h = G.hab[k].follow, seen = cur.combo.slice(0, cur.i || 1), out = [...seen]; let left = f.st - (cur.i ? 0 : cardCost(G, k, seen[0]));
+function guessCombo(G, r) { const cur = G.cur, k = cur.k, f = G.f[k], h = G.hab[k].follow, seen = seenOf(G, r), out = [...seen]; let left = f.st - (cur.i ? 0 : cardCost(G, k, seen[0]));
   while (out.length < cur.combo.length) { const prev = out[out.length - 1], lastSlot = out.length === cur.combo.length - 1;
     const P = f.list.filter((id) => !out.includes(id) && (lastSlot || !(isG(id) || (TUNE.kickLast && CARDS[id].line === 'kick'))) && cardCost(G, k, id) <= left && canPlay(G, k, id, distAt(G, out.length))); if (!P.length) break;
     const w = P.map((id) => ((h[prev] || {})[id] || 0) + BOT.prior), tot = w.reduce((a, b) => a + b, 0); let x = r() * tot, id = P[P.length - 1]; for (let i = 0; i < P.length; i++) { x -= w[i]; if (x < 0) { id = P[i]; break; } }
@@ -152,6 +170,7 @@ export function chooseLead(G, r, level = 1) {
   const plans = [...some(short, BOT.N, r), ...some(combos, Math.ceil(BOT.N * 0.7), r), ...some(gEnd, 10, r), ...some(guardP, 8, r), ...some(hipsP, 12, r)];
   const seeds = [], us = [], memo = new Map(); for (let i = 0; i < BOT.K; i++) { seeds.push(seedOf(r)); us.push(r()); }
   const tr = level > 1 && BOT.trust && !G.sim ? trustOf(G, k) : null, pm = tr ? ((2 / 3) * (tr.hit + BOT.trust)) / (tr.n + BOT.trust) : -1;
+  if (BOT.trace && !G.sim) BOT.traceRows.push([P, all.length, plans.length, new Set(plans.map((p) => JSON.stringify(p))).size]);
   let best = plans[0] || { step: 'none', combo: [] }, bv = -1e9, bf = null;
   for (const p of plans) {
     let fixed = null;
@@ -160,7 +179,7 @@ export function chooseLead(G, r, level = 1) {
       if (!memo.has(key)) { const C = cloneG(G, seedOf(r)); C.hab = G.hab; setLead(C, p); memo.set(key, C.phase === 'answer' ? chooseAnswer(C, r, 1, BOT.K2) : null); }
       fixed = memo.get(key);
     }
-    const v = leadValue(G, p, k, seeds, us, fixed, pm) + (r() - 0.5) * 20 * BOT.noise;
+    const v = leadValue(G, p, k, seeds, us, fixed, pm) + planBonus(G, k, p) + (r() - 0.5) * 20 * BOT.noise;
     if (v > bv) { bv = v; best = p; bf = fixed; }
   }
   if (tr && bf && best.combo.length) { const C = cloneG(G, 1); setLead(C, best); const sk = seenKey(C, best.combo[0]), key = ansKey(bf); tr.pred = { sk, key, c: (G.hab[1 - k].see[sk] || {})[key] || 0, tot: G.hab[1 - k].n }; }
@@ -168,7 +187,7 @@ export function chooseLead(G, r, level = 1) {
 }
 
 function likelyCombos(G, r) {
-  const cur = G.cur, k = cur.k, f = G.f[k], seen = cur.combo.slice(0, cur.i || 1), n = cur.combo.length, out = [];
+  const cur = G.cur, k = cur.k, f = G.f[k], seen = seenOf(G, r), n = cur.combo.length, out = [];
   const left0 = f.st - (cur.i ? 0 : cardCost(G, k, seen[0]));
   const rec = (c, l) => { if (c.length === n) { out.push(c); return; } if (out.length >= 24) return;
     const lastSlot = c.length === n - 1, d = distAt(G, c.length);
@@ -189,14 +208,14 @@ export function chooseAnswer(G, r, level = 1, kScen = BOT.K) {
   if (!G.sim) edgeCache = new Map();
   const cur = G.cur, o = 1 - cur.k, sc = scenarios(G, r, level, kScen), seeds = sc.map(() => seedOf(r)); let best = { t: 'none' }, bv = -1e9;
   for (const a of answers(G)) { let v = 0; for (let i = 0; i < sc.length; i++) { const C = cloneG(G, seeds[i]); C.cur.combo = [...sc[i]]; setAnswer(C, a); v += value(G, settle(C), o); }
-    v = v / sc.length + (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = a; } }
+    v = v / sc.length + ansBonus(G, o, a) + (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = a; } }
   return best; }
 
 export function chooseReact(G, r, level = 1) {
   if (!G.sim) edgeCache = new Map();
   const w = G.win, hidden = w.who !== G.cur.k, sc = hidden ? scenarios(G, r, level, BOT.M) : Array(BOT.M).fill(G.cur.combo), seeds = sc.map(() => seedOf(r)); let best = w.opts[w.opts.length - 1], bv = -1e9;
   for (const c of w.opts) { let v = 0; for (let i = 0; i < sc.length; i++) { const C = cloneG(G, seeds[i]); C.cur.combo = [...sc[i]]; react(C, c); v += value(G, settle(C), w.who); }
-    v = v / sc.length + (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = c; } }
+    v = v / sc.length + reactBonus(G, w.who, c) + (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = c; } }
   return best; }
 
 export const oddsBot = (level = 1) => ({ lead: (G, r) => chooseLead(G, r, level), answer: (G, r) => chooseAnswer(G, r, level), react: (G, r) => chooseReact(G, r, level) });
@@ -206,7 +225,7 @@ export const randomBot = { lead: (G, r) => pick(plansOf(G), r), answer: (G, r) =
 const tryPlans = (G, combos) => { for (const combo of combos) for (const pre of [[], ['in'], ['back'], ['in', 'in']]) { const p = { step: pre[0] || 'none', combo, mv: [pre, ...combo.map(() => [])] }; if (planLegal(G, p)) return p; } return null; };
 const breath = { step: 'none', combo: [] };
 const ans = (G, want) => answers(G).find((a) => want.some((w) => a.t === w.t && (!w.zone || a.zone === w.zone))) || { t: 'none' };
-const off = (G, P) => P === 'top' ? tryPlans(G, [['pass'], ['gpunch']]) : P === 'bot' ? tryPlans(G, [['frame'], ['esc']]) : P === 'hold' ? tryPlans(G, [['squeeze']]) : tryPlans(G, [['out']]);
+const off = (G, P) => P === 'top' ? tryPlans(G, [['pass'], ['gpunch']]) : P === 'bot' ? tryPlans(G, [['frame'], ['esc']]) : P === 'hold' ? tryPlans(G, [['squeeze']]) : tryPlans(G, [['out'], ['knee']]);
 const line = (standCombos, standAns, ground) => ({
   lead: (G) => { const P = posOf(G, G.lead); return (P === 'stand' ? tryPlans(G, standCombos) : (ground && ground(G, P)) || off(G, P)) || breath; },
   answer: (G) => { const P = posOf(G, 1 - G.cur.k); return ans(G, P === 'stand' ? standAns : P === 'hold' ? [{ t: 'esc' }, { t: 'stack' }, { t: 'grd' }] : [{ t: 'block', zone: 'head' }]); },
@@ -219,6 +238,8 @@ export const makeHabits = (level = 1) => {
     // Critic A habit 1: shoot under everything standing whenever legal
     shoot: { lead: b.lead, react: b.react, answer: (G, r) => answers(G).find((a) => a.t === 'shoot') || b.answer(G, r) },
     // Critic A habit 2: the grinder - bot standing/clinch; on top only Ground Punch (never pass/stand/sub); bottom only Get Up; hold Squeeze/Escape
+    // Critic A (MMACRIT2) the teep line: leads Teep every time he stands and can; the bot decides everything else
+    teep: { answer: b.answer, react: b.react, lead: (G, r) => (posOf(G, G.lead) === 'stand' && tryPlans(G, [['teep']])) || b.lead(G, r) },
     grind: { react: b.react,
       lead: (G, r) => { const P = posOf(G, G.lead); return (P === 'top' ? gp(G, ['gpunch']) : P === 'bot' ? gp(G, ['esc']) : P === 'hold' ? gp(G, ['squeeze']) : null) || b.lead(G, r); },
       answer: (G, r) => { const P = posOf(G, 1 - G.cur.k); if (P === 'hold') return answers(G).find((a) => a.t === 'esc') || answers(G).find((a) => a.t === 'grd') || { t: 'none' }; return b.answer(G, r); } },
@@ -235,6 +256,17 @@ export const LINES = {
   stall: line([['jab', 'cross'], ['jab']], [{ t: 'block', zone: 'head' }, { t: 'grd' }], (G, P) => P === 'hold' ? tryPlans(G, [['squeeze']]) : breath),
   stallG: { lead: (G, r) => (G.pos === 'ground' && !(G.hold && G.hold.k === G.lead) ? breath : bot1.lead(G, r)),
     answer: (G, r) => (G.pos === 'ground' ? ans(G, [{ t: 'grd' }, { t: 'block', zone: 'head' }]) : bot1.answer(G, r)), react: bot1.react },
+  // S596 fixed line A: low kick at Mid every time, Block low against everything (tests the 3-kick leg counter); on the ground the generic exits
+  kicklow: line([['lowk'], ['jab', 'lowk']], [{ t: 'block', zone: 'body' }, { t: 'block', zone: 'head' }]),
+  // S596 fixed line B: the body-lock bully - clinches every answer, pummels to a tie, Body Lock / Trip / Knee; on top passes and arm-locks
+  locker: { lead: (G) => { const k = G.lead, P = posOf(G, k); if (P === 'stand') return tryPlans(G, [['jab', 'shot'], ['knee'], ['jab']]) || breath;
+      if (P === 'clinch') return (tiesFor(G, k) <= 0 ? tryPlans(G, [['pummel'], ['knee']]) : tryPlans(G, [['lock'], ['trip'], ['knee']])) || breath;
+      if (P === 'top') return tryPlans(G, [['pass'], ['tsub'], ['elbow'], ['gpunch']]) || breath; if (P === 'bot') return tryPlans(G, [['frame'], ['sweep'], ['esc']]) || breath;
+      return tryPlans(G, [['squeeze'], ['hhit']]) || breath; },
+    answer: (G) => { const o = 1 - G.cur.k, P = posOf(G, o); if (P === 'stand') return ans(G, [{ t: 'clinch' }, { t: 'grd' }, { t: 'block', zone: 'head' }]);
+      if (P === 'clinch') return ans(G, tiesFor(G, o) <= 0 ? [{ t: 'pummel' }, { t: 'grd' }] : [{ t: 'grd' }, { t: 'block', zone: 'head' }]); if (P === 'hold') return ans(G, [{ t: 'stack' }, { t: 'esc' }, { t: 'grd' }]);
+      return ans(G, [{ t: 'grd' }, { t: 'block', zone: 'head' }]); },
+    react: (G) => G.win.opts[0] },
   // New fixed line 1 (Critic B's balance-risk line): steps back to Mid/Long for Head Kick (or Body Jab -> Head Kick / Body Kick), steps back when pressed
   headkick: {
     lead: (G) => { const P = posOf(G, G.lead);

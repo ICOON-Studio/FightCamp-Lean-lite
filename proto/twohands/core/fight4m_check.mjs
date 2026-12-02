@@ -2,7 +2,11 @@
 //   node proto/twohands/core/fight4m_check.mjs   -> FIGHT4M_CHECK ok=<n> bad=0
 // Dice are forced where a rule is checked (G.r returns the roll wanted), so a line fails on the rule and never on luck.
 import { shootP, stackP, tiesFor, cardCost, newGame, setLead, setAnswer, react, answers, planLegal, odds, godds, dist, CARDS, POOL, TUNE, rngOf, checkP, catchP, blockP, stepP, posOf, setRange, escP, canPlay } from './fight4m_rules.mjs';
-import { plansOf, chooseLead, chooseAnswer, randomBot, oddsBot, HABITS, LINES, BOT } from './fight4m_bots.mjs';
+import { plansOf, chooseLead, chooseAnswer, randomBot, oddsBot, HABITS, LINES, BOT, planBonus, makeHabits } from './fight4m_bots.mjs';
+import { seenKey, hurtLegs } from './fight4m_rules.mjs';
+// S596: lines 1-? test revision 1 with the revision-2 switches OFF; the S596 block at the end tests revision 2 with the defaults ON
+const DEF = { ...TUNE }, REV2 = ['teepPushMid', 'teepNoLead', 'legCount', 'checkCounts', 'tieStart', 'pummelFirst', 'bodyLock', 'kneeShot', 'kickHide', 'scramble', 'frameBusy', 'mountBusy', 'sweepFramed'];
+for (const k of [...REV2, 'frameUp']) TUNE[k] = 0; TUNE.teepDrain = 1; TUNE.pummelAns0 = 50; TUNE.outLead = 1; TUNE.riseCard = 1; TUNE.ctrlRung = [0, 1, 2]; TUNE.stack0 = 38; /* revision-1 numbers the old lines were written for */ const PLAN0 = BOT.plan; BOT.plan = 0;
 let ok = 0, bad = 0;
 const await_shoot = (G, id) => shootP(G, 1, id);
 const t = (name, cond, extra = '') => { if (cond) ok++; else { bad++; console.log('FAIL ' + name + ' ' + extra); } };
@@ -250,5 +254,44 @@ const play = (a, b, s, bots) => { const G = newGame(a, b, s), r = [rngOf(s), rng
   for (const l of ['headkick', 'underhook']) { const H2 = play('blade', 'anvil', 17, [LINES[l], oddsBot(1)]); habOk = habOk && H2.over; }
   t('Critic A habits and S594 fixed lines play full legal bouts', habOk);
 }
+// S596 REVISION 2 (MMACRIT2 A + B), defaults ON
+Object.assign(TUNE, DEF); BOT.plan = PLAN0;
+{ let G = at(3, 'blade', 'anvil'); dice(G, [50]); setLead(G, P(['teep'])); setAnswer(G, { t: 'none' });
+  t('A2 teep: a landed Teep from Long pushes nothing, drains nothing and does not keep the lead', dist(G) === 3 && G.lead === 1 && G.f[1].st === G.f[1].stMax);
+  G = at(2, 'blade', 'anvil'); dice(G, [50]); setLead(G, P(['teep'])); setAnswer(G, { t: 'none' }); t('A2 teep: from Mid it still pushes him to Long, and only then keeps the lead (teepNoLead 1)', dist(G) === 3 && G.lead === 0 && sw({ teepNoLead: 2 }, () => { const H3 = at(2, 'blade', 'anvil'); dice(H3, [50]); setLead(H3, P(['teep'])); setAnswer(H3, { t: 'none' }); return H3.lead === 1; }));
+  G = at(2, 'blade', 'anvil'); G.f[1].lowN = TUNE.legCount - 1; dice(G, [50]); setLead(G, P(['lowk'])); setAnswer(G, { t: 'none' });
+  t('A4 legs: the last landed low kick of the count (legCount) hurts the legs while the bar is over half', hurtLegs(G.f[1]) && G.f[1].legs > G.f[1].legsMax / 2 && G.stats.legsHurt1 === 1);
+  G = at(2, 'blade', 'hands'); dice(G, [1]); setLead(G, P(['lowk'])); setAnswer(G, { t: 'block', zone: 'body' }); t('A4 legs: a checked low kick counts against the kicker', G.f[0].lowN === 1 && !G.f[1].lowN);
+  G = at(2, 'hands', 'anvil'); dice(G, [99, 1]); setLead(G, P(['jab'])); setAnswer(G, { t: 'clinch' }); t('A5 the man who ties up starts at +1 tie', G.pos === 'clinch' && tiesFor(G, 1) === 1);
+  G = clinch(0, 'anvil', 'blade'); dice(G, [1]); setLead(G, P(['knee'])); setAnswer(G, { t: 'pummel' });
+  t('A5 a Pummel answer goes before his card: won, his knee never comes and the ties are mine', tiesFor(G, 1) === 1 && G.lead === 1 && !G.stats.thrownL);
+  t('B5 Body Lock needs a tie and the wrestler; +10 a tie', !planLegal(clinch(0, 'anvil', 'blade'), P(['lock'])) && planLegal(clinch(1, 'anvil', 'blade'), P(['lock'])) && !planLegal(clinch(1, 'hands', 'blade'), P(['lock'])) && godds(clinch(2, 'anvil', 'blade'), 0, 'lock').p - godds(clinch(1, 'anvil', 'blade'), 0, 'lock').p === TUNE.lockTie);
+  G = clinch(1, 'anvil', 'blade'); dice(G, [50]); setLead(G, P(['lock'])); setAnswer(G, { t: 'none' }); t('B5 a Body Lock takes him down into Side', G.pos === 'ground' && G.top === 0 && G.rung === 1 && G.stats.lockTd === 1);
+  G = ground(0, 0); G.lead = 0; t('B5 + B6: Step Out and Stand Up are not leads any more', !planLegal(clinch(1), P(['out'])) && !planLegal(G, P(['rise'])));
+  G = ground(0, 1); G.lead = 1; const rv0 = planLegal(G, P(['sweep'])); G.framed = 1; t('B6 Reverse only after a won Frame, from any rung', !rv0 && planLegal(G, P(['sweep'])) && CARDS.sweep.n === 'Reverse');
+  G = at(2, 'anvil', 'blade'); setLead(G, P(['shot'])); const kOff = answers(G).some((a) => a.t === 'kneeshot'); const H = at(2, 'blade', 'anvil'); setLead(H, P(['shot']));
+  t('B3 Knee the Shot: the kicker has it against a shot, the wrestler does not', kOff && !answers(H).some((a) => a.t === 'kneeshot'));
+  dice(G, [1]); setAnswer(G, { t: 'kneeshot' }); t('B3 a landed knee stops the shot: 8 to the head, the kicker leads', G.pos === 'stand' && G.lead === 1 && G.f[0].head === G.f[0].headMax - TUNE.kneeShotDmg);
+  G = at(2, 'anvil', 'blade'); setLead(G, P(['shot'])); t('B3 a missed knee: the shot gets +15 (he is on one leg)', godds(G, 0, 'shot', { def: { t: 'kneeshot', missed: 1 } }).p - godds(G, 0, 'shot', { def: { t: 'kneeshot' } }).p === TUNE.kneeShotMiss);
+  G = at(2); t('B4 a shown kick says only KICK', seenKey(G, 'headk') === seenKey(G, 'lowk') && seenKey(G, 'jab') !== seenKey(G, 'lowk') && sw({ kickHide: 0 }, () => seenKey(G, 'headk') !== seenKey(G, 'lowk')));
+  G = ground(0, 0, 'anvil', 'vine'); G.lead = 0; dice(G, [99]); setLead(G, P(['pass'])); setAnswer(G, { t: 'none' }); const scr = G.phase === 'react' && G.win.kind === 'scramble' && G.win.who === 1;
+  dice(G, [1]); react(G, { t: 'sub' }); t('A3 + B1 a failed Pass opens the bottom man\'s hold window; he catches it', scr && G.hold && G.hold.k === 1 && G.hold.from === 'bot' && G.lead === 1);
+  G = ground(0, 0, 'vine', 'anvil'); G.lead = 1; dice(G, [99]); setLead(G, P(['esc'])); setAnswer(G, { t: 'none' }); const scr2 = G.phase === 'react' && G.win.who === 0;
+  react(G, { t: 'let' }); t('A3 + B1 a failed Get Up opens the top man\'s window; let go = no hold, he leads', scr2 && !G.hold && G.lead === 0 && G.pos === 'ground');
+  const fq = (o) => sw(o, () => { const F = ground(0, 0, 'anvil', 'hands'); F.lead = 1; dice(F, [1]); setLead(F, P(['frame'])); setAnswer(F, { t: 'none' }); return F.quiet; });
+  t('A3 a won Frame is not quiet', fq({}) === 0 && fq({ frameBusy: 0 }) === 1);
+  const mq = (o) => sw(o, () => { const M = ground(0, 2, 'anvil', 'hands'); M.lead = 0; setLead(M, { step: 'none', combo: [] }); return M.quiet; });
+  t('A6 Mount is never quiet', mq({}) === 0 && mq({ mountBusy: 0 }) === 1);
+  G = at(2, 'hands', 'blade'); dice(G, [50]); setLead(G, P(['jab'])); setAnswer(G, { t: 'none' }); t('B2 time in his own place: boxer standing, kicker standing at Mid/Long', G.stats.own0 === 1 && G.stats.own1 === 1);
+  G = at(2, 'anvil', 'hands'); const pb0 = planBonus(G, 0, P(['shot'])); G.plan = [{ r: 1, shots: 1 }, {}];
+  t('B2 the wrestler\'s plan: a takedown try a round is worth planW until he has tried one', pb0 === BOT.planW && planBonus(G, 0, P(['shot'])) === 0 && planBonus(at(2, 'hands', 'anvil'), 0, P(['jab'])) === 0);
+  BOT.trace = 1; BOT.traceRows.length = 0; chooseLead(at(2, 'hands', 'anvil'), rngOf(9), 1); const tr = BOT.traceRows[0]; BOT.trace = 0;
+  t('S596 sampler: every plan the bot tries is a different one, more than N of them', tr && tr[3] === tr[2] && tr[2] > BOT.N, JSON.stringify(tr));
+  let all2 = true; for (const a of Object.keys(POOL)) for (const b of Object.keys(POOL)) if (a !== b) for (let s = 1; s <= 3; s++) all2 = all2 && play(a, b, s * 17, [randomBot, randomBot]).over;
+  const HB = makeHabits(1); for (const h of ['teep']) all2 = all2 && play('blade', 'anvil', 19, [HB[h], oddsBot(1)]).over; for (const l of ['kicklow', 'locker']) all2 = all2 && play('anvil', 'blade', 19, [LINES[l], oddsBot(1)]).over;
+  G = at(2, 'blade', 'anvil'); dice(G, [50]); setLead(G, P(['lowk'])); setAnswer(G, { t: 'shoot' }); const kw = G.phase === 'react' && G.win.kind === 'kneeshot' && G.win.who === 0;
+  dice(G, [1]); react(G, { t: 'knee' }); t('B3 the kicker knees a Shoot under his kick: the shot and the kick both stop, he leads', kw && G.pos === 'stand' && G.lead === 0 && G.f[1].head === G.f[1].headMax - TUNE.kneeShotDmg);
+  G = ground(0, 1, 'anvil', 'hands'); G.lead = 1; G.framed = 1; dice(G, [1]); setLead(G, P(['esc'])); setAnswer(G, { t: 'none' }); t('A3 framed, a won Get Up stands him up from Side', G.pos === 'stand' && sw({ frameUp: 0 }, () => { const H2 = ground(0, 1, 'anvil', 'hands'); H2.lead = 1; H2.framed = 1; dice(H2, [1]); setLead(H2, P(['esc'])); setAnswer(H2, { t: 'none' }); return H2.pos === 'ground' && H2.rung === 0; }));
+  t('revision 2: random bouts end in every pairing; the teep habit and the kicklow / locker lines play full legal bouts', all2); }
 console.log('FIGHT4M_CHECK ok=' + ok + ' bad=' + bad);
 process.exit(bad ? 1 : 0);

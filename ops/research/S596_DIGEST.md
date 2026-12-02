@@ -62,3 +62,21 @@ the JS (GODOTFIGHT1A, worker) and the HUD mock-up he picked (HUDMOCK2, worker) i
 - FIGHT4MMA2 (tab c5): MMA revision 2 from MMACRIT2 A + B, on the fixed-bot tables.
 - PLANWATCH3 (tab c7): the plan for a fighter who does not yet think for himself.
 Board: Q-S294-369 (how the .exe fight plays), Q-S294-367 (the page). Weekly limit 78% at 19:00 (resets Thu 14:00 UTC).
+- GODOTFIGHT2 COLLECTED (810314abe) + my fix (f6be54b2c): the men play their runs, trades / answers as scenes, the knockdown
+  fall + count + get-up, the corner picture, one effect per moment. I moved the effects layer BEHIND the men (the reticle,
+  feint boxes, shards and referee tape had crossed the fighters - his S559 / S562 rule) and removed CRITICAL's star (it hid
+  the landing). Re-exported 19:45 (pack 553 MB), verified from the shipped pack: RUNS missing=0, failures=0. Film + stills on
+  the review board, sent to him.
+- FIGHT4MMA2 COLLECTED (7e04e1b5b; fight4m_check 145): Body Lock, Knee the Shot, scrambles (the hold window), leg counter,
+  framed Get Up, a plan floor for the style bots. Styles L1 49.8 / 47.4 / 56.8 / 46, L2 47 / 48.4 / 58.1 / 46.5; early
+  29.5-32.8% (was 40.5); Get Ups 0.09 v stand-ups 0.08 (was 0.03 v 0.60); taps 20-22%. STILL FAILING: the teep line 71.7
+  (Boxer v Kicker, L2) and grind 65 (Kicker v Sub man) - a solved line; the Sub man reaches his place 19-32% (bar 40); holds
+  0.80-0.87 (bar 1.0); two pairings 0.4 outside 40-60. DECIDED: no critics on a board with a 71.7 habit - FIGHT4MMA3 first
+  (teep line, grind line, the Sub man's way to the ground; then MMACRIT3).
+- FIGHT4MMA3 (tab c9) launched 19:51: brief `TASK_FIGHT4MMA3.md` (teep / grind lines, the Sub man's place, the Wrestler's tie,
+  holds 1.0; bot answers before rules). TASK_MMACRIT3.md and TASK_KICKSPEC2.md written to follow it.
+- GODOTFIGHT3 COLLECTED (1df189276): the .exe fight's sounds (kept bank only; punch at its contact frame) + RINGSIDE and
+  HIS PICKS panels in the top corners (not near the men; his 1920x945 window centred). I opened stills k / l / m, re-ran
+  ringside / screen / rules-match (all 0), re-exported 20:02 (pack 553 MB) and checked from the shipped pack: SOUNDS
+  played=91 missing=0, PANELS ringside=30 habits=63, failures=0; every fight sound file loads from the pack (18 of 18).
+  No spoken count: SoundBank has no kept ref voice.

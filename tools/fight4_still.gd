@@ -1,12 +1,19 @@
 extends SceneTree
 ## GODOTFIGHT1B (S596): stills of the new fight screen at 1920x1080 - (a) your lead being built with 2 cards in the slots and
 ## the last exchange's row filled, (b) you answering his shown punch, (c) a react window, (d) the end screen.
+## GODOTFIGHT2 (S596): (e) a knockdown with the count, (f) every moment's effect at its peak (f_<kind>), (g) the corner
+## between rounds, (h) a slip scene at its contact, (i) a trade scene at its contact, (j) a run mid-punch; then film/ - the
+## first exchanges of a bout played at the game's pace: the "film" argument with Godot's --write-movie <avi> --fixed-fps 24.
+## GODOTFIGHT3 (S596): (k) his lead mid-bout and (l) your lead mid-bout, both panels (RINGSIDE, his picks) full; (m) the
+## same screen in his 1920x945 window.
 ## Run ONLY on the never-shown desktop:
 ##   python tools/hidden_desktop.py run --timeout=180 <godot.exe> --path . --windowed --resolution 1920x1080 \
 ##       --script res://tools/fight4_still.gd -- E:/FightCamp/tmp/fight4_stills
 
 const C := preload("res://scripts/rules/fight4/F4Core.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
+const Ring := preload("res://scripts/ui/fight4/Fight4Ring.gd")
+const Lay := preload("res://scripts/ui/fight4/Fight4Layers.gd")
 
 var out_dir := "user://fight4_stills"
 var scr
@@ -26,19 +33,24 @@ func _initialize() -> void:
 	for i in 3:
 		await process_frame
 	print("FIGHT4_STILL window ", DisplayServer.window_get_size())
+	if args.size() > 1 and args[1] == "film":   # run with --write-movie <file.avi> --fixed-fps 24: the exchange film only
+		await _film(false)
+		quit(0)
+		return
 	for seed in [4242, 77, 901, 3131, 55, 1234]:
-		if got.size() >= 4:
+		if got.has("a") and got.has("b") and got.has("c") and got.has("d") and got.has("g") and got.has("k") and got.has("l"):
 			break
 		await _bout(seed)
+	await _extras()
 	print("FIGHT4_STILL saved=%d %s" % [got.size(), ",".join(got.keys())])
-	quit(0 if got.size() >= 4 else 1)
+	quit(0 if got.size() >= 8 else 1)
 
 
 func _bout(seed: int) -> void:
 	scr = load("res://scenes/fight4/Fight4.tscn").instantiate()
 	root.add_child(scr)
 	await process_frame
-	scr.beat_s = 0.0
+	scr.beat_s = 0.004   # the ring still draws every frame (pace 0.01), nothing waits long
 	scr.seed_override = seed
 	scr.choose_man(0, "silk")
 	scr.choose_man(1, "iron")
@@ -61,6 +73,18 @@ func _bout(seed: int) -> void:
 						h.calc()
 				if not got.has("a") and h.st.combo.size() >= 2 and scr.EX.size() > 2:
 					await _shot("a", "fight4_a_lead")
+				if not got.has("l") and h.st.combo.size() >= 2 and scr.exchanges >= 14:
+					await _shot("l", "fight4_l_panels_lead")
+					if DisplayServer.get_name() != "headless":
+						DisplayServer.window_set_size(Vector2i(1920, 945))
+						root.size = Vector2i(1920, 945)
+						for w in 4:
+							await process_frame
+						await _shot("m", "fight4_m_window945")
+						DisplayServer.window_set_size(Vector2i(1920, 1080))
+						root.size = Vector2i(1920, 1080)
+						for w in 4:
+							await process_frame
 				if not h.st.legal:
 					h.reset()
 					scr.redraw()
@@ -69,6 +93,8 @@ func _bout(seed: int) -> void:
 				answers += 1
 				if not got.has("b") and answers >= 2:
 					await _shot("b", "fight4_b_answer")
+				if not got.has("k") and scr.exchanges >= 10:
+					await _shot("k", "fight4_k_panels_answer")
 				var A: Array = C.answers(scr.G)
 				var pick: Dictionary = A[0]
 				for a in A:   # a slip opens the counter window when it works
@@ -80,6 +106,9 @@ func _bout(seed: int) -> void:
 					await _shot("c", "fight4_c_react")
 				scr.react_done(scr.G.win.opts[0])
 			"corner":
+				if not got.has("g"):
+					await create_timer(0.6).timeout
+					await _shot("g", "fight4_g_corner")
 				scr.corner_done("legs")
 			"continue":
 				scr.go_on()
@@ -98,3 +127,131 @@ func _shot(key: String, name: String) -> void:
 	img.save_png(path)
 	got[key] = path
 	print("FIGHT4_STILL ", path, " ", img.get_size())
+
+
+## a screen at its first lead with the ring drawing at the game's pace, for the set-up stills
+func _ready_screen(seed: int) -> void:
+	scr = load("res://scenes/fight4/Fight4.tscn").instantiate()
+	root.add_child(scr)
+	await process_frame
+	scr.beat_s = 0.004   # the ring still draws every frame (pace 0.01), nothing waits long
+	scr.seed_override = seed
+	scr.start_bout()
+	var n := 0
+	while scr.state != "lead" and n < 2000:
+		n += 1
+		await process_frame
+		if scr.state == "answer":
+			scr.answer_done(C.answers(scr.G)[0])
+		elif scr.state == "continue":
+			scr.go_on()
+	scr.show.set_pace(1.0)
+
+
+func _extras() -> void:
+	await _ready_screen(4242)
+	var ring = scr.ring
+	var fx = scr.show.fx
+	# (e) the knockdown: the man down (the fall's last frame) and the count
+	var ko := Ring.run_for("blue", "cross", "ko", 2)
+	var n: int = (Pics_frames(ko)).size()
+	ring.show_frame(ko, n - 1, Ring.slide_m(ko, 1.0))
+	ring.show_count_still(6)
+	await _shot("e", "fight4_e_knockdown_count")
+	ring.count_lbl.visible = false
+	# (f) every moment at its peak, over the guard at Mid
+	var peak := {"crit": 0.3, "kd": 0.55, "missed": 0.45, "broken": 0.45, "hurt": 0.35, "open": 0.6, "leadme": 0.6, "leadhe": 0.6, "warn": 0.7, "point": 0.75, "feint": 0.4}
+	for kind in peak:
+		ring.idle(2)
+		fx.moment(kind, {"keep": true})
+		fx.freeze(peak[kind])
+		await _shot("f_" + kind, "fight4_f_" + kind)
+		fx.clear()
+	# (h) a slip of his jab at Mid, at the contact (the answer scene)
+	var P: Dictionary = Lay.answer_plan({"side": "red", "run": Ring.run_for("red", "jab", "landed", 2)}, {"side": "blue", "ans": "slip"}, 2, {})
+	if not P.has("miss"):
+		for s in P.steps:
+			if s.has("contact"):
+				ring.draw_step(s)
+		await _shot("h", "fight4_h_slip_contact")
+	# (i) a trade at Mid: your jab and his cross both land, at the contact
+	var A := {"side": "blue", "run": Ring.run_for("blue", "jab", "landed", 2), "react": Ring.run_for("red", "cross", "landed", 2)}
+	var B := {"side": "red", "run": Ring.run_for("red", "cross", "landed", 2), "react": Ring.run_for("blue", "jab", "landed", 2)}
+	var T: Dictionary = Lay.trade_plan([A, B], 2, {})
+	if not T.has("miss"):
+		var best = T.steps[0]
+		for s in T.steps:
+			if s.has("t") and absf(float(s.t)) < absf(float(best.get("t", 9.0))):
+				best = s
+		ring.draw_step(best)
+		await _shot("i", "fight4_i_trade_contact")
+	else:
+		print("FIGHT4_STILL trade plan missing ", T.miss)
+	# (j) a run mid-punch: your cross landing at Mid
+	var cr := Ring.run_for("blue", "cross", "landed", 2)
+	ring.show_frame(cr, int(preload("res://scripts/ui/fight4/Fight4Pics.gd").RUNS[cr][1]), Ring.slide_m(cr, 0.5))
+	await _shot("j", "fight4_j_cross_landing")
+	scr.back()
+	await process_frame
+
+
+static func Pics_frames(run: String) -> Array:
+	return preload("res://scripts/ui/fight4/Fight4Pics.gd").frames(run)
+
+
+## the first exchanges of a bout at the game's pace (the movie writer records every frame; pngs = also every 4th frame to film/)
+func _film(pngs: bool) -> void:
+	var dir := out_dir.path_join("film")
+	if pngs:
+		DirAccess.make_dir_recursive_absolute(dir)
+	scr = load("res://scenes/fight4/Fight4.tscn").instantiate()
+	root.add_child(scr)
+	await process_frame
+	scr.beat_s = 0.4
+	scr.seed_override = 77
+	scr.use_thread = true
+	scr.start_bout()
+	var k := 0
+	var fr := 0
+	var t0 := Time.get_ticks_msec()
+	var answers := 0
+	while fr < 24 * 18 and scr.state != "end":   # 18 s of the game at a fixed 24 frames a second
+		await process_frame
+		fr += 1
+		match scr.state:
+			"lead":
+				var h = scr.lead_ui
+				h.calc()
+				for id in scr.G.f[0].list:
+					if h.st.combo.size() >= 2:
+						break
+					var c: Dictionary = D.CARDS[id]
+					if C.reaches(scr.G.f[0], c, h.st.d) and h.st.cost + int(c.cost) <= scr.G.f[0].st:
+						h.click_card(id)
+						h.calc()
+				if not h.st.legal:
+					h.reset()
+					scr.redraw()
+				h.throw()
+			"answer":
+				answers += 1
+				var A: Array = C.answers(scr.G)
+				var pick: Dictionary = A[0]
+				for a in A:
+					if a.t == ["slip", "trade", "block"][answers % 3]:
+						pick = a
+				scr.answer_done(pick)
+			"react":
+				scr.react_done(scr.G.win.opts[0])
+			"corner":
+				scr.corner_done("legs")
+			"continue":
+				scr.go_on()
+		if pngs and fr % 4 == 0:
+			var img := root.get_texture().get_image()
+			img.resize(960, 540, Image.INTERPOLATE_BILINEAR)
+			img.save_png(dir.path_join("f_%04d.png" % k))
+			k += 1
+	print("FIGHT4_STILL film frames=%d in %d ms" % [k, Time.get_ticks_msec() - t0])
+	scr.back()
+	await process_frame
