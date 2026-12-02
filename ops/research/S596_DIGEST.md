@@ -98,3 +98,10 @@ Board: Q-S294-369 (how the .exe fight plays), Q-S294-367 (the page). Weekly limi
 - HIS RULE: "i donnot think you can apply fun for these mechanics , first you make them then you play them and then you
   rate the fun" - no PLAY score for an unbuilt mechanic; CLAUDE.md + CRITIC_PACK.md + memory updated; MMACRIT4 = balance +
   depth only.
+- GODOTFIGHT4 COLLECTED (7f1377ce8): every booked bout opens the card fight in career mode (F4Career: stat 0-100 -> 1-10,
+  one point per 15; a 20-point edge leans 11-9 bot v bot, 40 decides 19-1); CONTINUE -> BoutFinish unchanged. I re-ran
+  fight4_career / golden_path / fight4_screen / rules_match (all 0) and opened the stills: TWO SETS OF CARDS (end panel 28-28,
+  result page a 29-28 split), the result page reads the old fight (0-0 rounds, 0 punches, 'won 0 of 6 exchanges'), the
+  versus/tape step is gone (tape_versus, punch_range, grey_reason red), and Lucy v Maria are drawn as the house MEN.
+  The .exe is HELD (20:02 build stays). GODOTFIGHT5 (tab c15) fixes the first three; TASK_WOMENART1 written (set=w render,
+  starts after GODOTFIGHT5).

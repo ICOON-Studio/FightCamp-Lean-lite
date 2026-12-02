@@ -18,15 +18,22 @@ Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say
    the Sub man's way to the ground (own place 40%+), holds 1.0; then two FRESH critics (`TASK_MMACRIT3.md`, written); then KICKSPEC2 (`TASK_KICKSPEC2.md`, written - starts
    only after FIGHT4MMA3 is collected, same files).
 3b. GODOTFIGHT3 DONE (1df189276, .exe 20:02): sounds + RINGSIDE / HIS PICKS panels, verified from the pack.
-3c. Q-S294-370 ANSWERED "Yes, I play them": GODOTFIGHT4 RUNNING (tab "GODOTFIGHT4", brief TASK_GODOTFIGHT4.md, result
-   docs/GODOTFIGHT4_RESULT.md) - every booked bout fought in Fight4. Collect: open stills s596_fight4d/, run fight4_career /
-   golden_path / fight4_screen, export, check from the pack, WHAT_TO_TRY.
+3c. Q-S294-370 ANSWERED "Yes, I play them": GODOTFIGHT4 DONE (7f1377ce8) - every booked bout opens the card fight. The .exe
+   is HELD (20:02 build) until GODOTFIGHT5 (RUNNING, tab "GODOTFIGHT5", TASK_GODOTFIGHT5.md) lands: one set of cards, the
+   result page reads the card fight, the versus page first, tape_versus / punch_range / grey_reason green. Collect: open the
+   stills s596_fight4e/ (check every result number against the log), run its tests, export, `--main-pack` check, WHAT_TO_TRY.
+   THEN WOMENART1 (TASK_WOMENART1.md, written): Lucy v Maria are drawn as the house men - render the women's set (set=w).
 3e. HIS RULE (S596): "first you make them then you play them and then you rate the fun" - the MMA rules are not playable,
    so MMACRIT4 (after FIGHT4MMA4) scores BALANCE + DEPTH only (copy TASK_MMACRIT3.md, drop PLAY); never quote a fun number
    for an unbuilt mechanic (CLAUDE.md, CRITIC_PACK.md updated).
 3d. FIGHT4MMA3 DONE (f7f789cdd). MMACRIT3 A + B DONE (balance risk 7 / 6, depth 6 / 6). FIGHT4MMA4 RUNNING (tab "FIGHT4MMA4",
    TASK_FIGHT4MMA4.md) from both "to 10" lists (A: one Trade button, the hold slips when not squeezed,
    balance with bot.plan:0 as control, clinch 3, Stand Up from Guard). Then KICKSPEC2 (TASK_KICKSPEC2.md).
+3f. HIS ASK (S596): "i want real on the cards . check how hearthstone and other card games have nice art on their cards".
+   Study done (ops/research/CARDART_STUDY_S596.md): the picture IS the card, 2-4 numbers in fixed corners, name banner, frame
+   colour = family. CARDART3 DONE by the main session (ops/research/CARDART3_RESULT.md): Jab / Guard / Feint painted from our
+   rig, three card looks on the board - Q-S294-371 (A window / B full art / C framed; my pick B). On his pick: paint the other
+   17 cards the same way, then a worker builds the frame in scripts/ui/fight4.
 4. COLLECT PLANWATCH3 (tab "PLANWATCH3", `docs/PLANWATCH3_RESULT.md`): if its bars pass, two FRESH critics (`TASK_PLANCRIT2.md`).
 5. THE WRESTLING PAIRS: the three owned takes now meet on our rig (`tools/kick_sheet.gd vflip=1 align=1`, assets/anim/grapple/,
    sheets on the review board). Nothing plays them yet: they become the page's takedown / throw pictures the day the MMA fight

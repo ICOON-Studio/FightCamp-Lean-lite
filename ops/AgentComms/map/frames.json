@@ -852,6 +852,14 @@
      "globs": [
       "ops/previews/s596_fight4c/fight4_[klm]_*.jpg"
      ]
+    },
+    {
+     "id": "s596_cardart3",
+     "title": "Fight cards with real art - three looks",
+     "kind": "gallery",
+     "globs": [
+      "ops/previews/s596_cardart3/look_*.png"
+     ]
     }
    ]
   }

@@ -9922,6 +9922,26 @@
       "note": "answered in chat S596",
       "answered_at": "2026-12-02T19:36:27.417914+00:00",
       "seen_by_claude": true
+    },
+    {
+      "id": "Q-S294-371",
+      "asked": "2026-12-02T21:06:23.162824+00:00",
+      "session": "S294",
+      "text": "Which card look for the fight cards?",
+      "options": [
+        "A: art window",
+        "B: full art",
+        "C: framed art"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-371_0_look_A.png",
+        "AgentComms/board_attach/Q-S294-371_1_look_B.png",
+        "AgentComms/board_attach/Q-S294-371_2_look_C.png"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }

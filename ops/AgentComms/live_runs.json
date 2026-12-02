@@ -44,15 +44,6 @@
    "tab": "c7",
    "brief": "ops/research/TASK_PLANWATCH3.md"
   },
-  "GODOTFIGHT4": {
-   "title": "Your gym's booked bouts are fought in the card fight (fight night opens it with your boxer)",
-   "seat": "claude console (Opus 5.5)",
-   "status": "running",
-   "started": "2026-12-02T21:40",
-   "eta": "2026-12-03T00:30",
-   "tab": "c11",
-   "brief": "ops/research/TASK_GODOTFIGHT4.md"
-  },
   "FIGHT4MMA4": {
    "title": "Kicks, wrestling and submissions, round 4 from both critics (the hold a real race, the clinch lasts, no plan bonus)",
    "seat": "claude console (Opus 5.5)",
@@ -61,6 +52,15 @@
    "eta": "2026-12-03T00:30",
    "tab": "c14",
    "brief": "ops/research/TASK_FIGHT4MMA4.md"
+  },
+  "GODOTFIGHT5": {
+   "title": "Career card fight finished: the versus page first, one set of cards, a result page that reads the card fight",
+   "seat": "claude console (Opus 5.5)",
+   "status": "running",
+   "started": "2026-12-02T22:45",
+   "eta": "2026-12-03T01:30",
+   "tab": "c15",
+   "brief": "ops/research/TASK_GODOTFIGHT5.md"
   }
  },
  "codex_budget": {
