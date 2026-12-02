@@ -1,0 +1,61 @@
+=== LEVEL 1 (4 SEEDS 41..44, n=30, 1440 BOUTS) ===
+Bouts: 1440 (4 seeds)
+Styles: hands 52.9% [60.3/55.6/45/50.8], blade 49.2% [47.8/42.2/54.4/52.2], anvil 53.2% [50.8/54.4/53.3/54.4], vine 44.7% [41.1/47.8/47.2/42.5]
+Early endings: 30.7% [32.8/30.8/28.9/30.3], draws 0.22%
+Pairings: hands v blade 54.2% [58.3/66.7/36.7/55], hands v anvil 51.7% [60/56.7/50/40], hands v vine 52.9% [62.5/43.3/48.3/57.5], blade v anvil 44.2% [41.7/40/41.7/53.3], blade v vine 57.5% [60/53.3/58.3/58.3], anvil v vine 55.7% [54.2/60/51.7/56.7]
+Stoppages (442): knockout 52.0% (230), submission 22.4% (99), body shot 19.5% (86), legs 5.0% (22), 3 knockdowns 1.1% (5)
+Places: stand 61.6%, clinch 15.7%, ground 22.8% (w/ grappler 24.5%, >10% ground 77.7%)
+Clinch loop: runs 2688, mean 3.14 exch, longest 4; a bout: clinches 1.60, pummels won 0.15, pulls 0.46, ref breaks 0.56
+Ground & hold loop: runs 2205, mean 3.66 exch, longest 9; a bout: ref stand-ups 0.65, got up 0.02, sweeps 0.07, frames 0.58, top stood 0.29, holds 0.35, escapes 0.16/0.30 (stacks 0.07/0.19, loosened 0.09), let go 0.01, taps 0.07
+Control by rung: Guard 1.92 exch (0.00 pts), Side 2.24 exch (2.24 pts), Mount 0.99 exch (1.98 pts); bottom got up 0.02, recovered guard 0.13, reversed 0.13
+Shots & wrestling: lead shots 0.86 (in 47.2%, sprawled 10.9%), answer shots 0.92 (in 56.1%, stuffed 1.1%), all shots 1.78 (stuffed 5.8%), hips back 0.92, guard up 1.72, trips 0.21 (61.6%), takedowns 1.05, guillotines 0.00/0.01, follow-downs 0.20
+Picked/offered leads (all 29): out 3.7% (227/6198), pummel 3.9% (241/6174), teep 4.1% (985/24016), bhook 5.5% (325/5904), trip 6.2% (382/6135), bodyk 8.2% (1931/23463), rise 10.5% (482/4599), tsub 11.9% (321/2693), sweep 12.4% (248/1992), shot 12.6% (2928/23204), upper 16.3% (1758/10810), knee 16.9% (4838/28547), lowk 17.3% (4046/23374), hook 18.1% (5164/28547), pull 18.2% (1129/6197), bjab 22.0% (5293/24046), esc 22.6% (773/3418), cross 30.1% (7046/23432), gsub 36.9% (735/1992), headk 40.4% (2429/6009), over 44.7% (2695/6031), squeeze 45.8% (396/865), jab 50.5% (12141/24046), elbow 51.5% (2494/4841), hhit 53.3% (468/878), hknee 53.6% (1687/3147), gpunch 56.2% (2503/4457), frame 61.3% (1715/2799), pass 66.8% (2498/3740)
+Picked/offered answers (all 13): roll 4.3% (1029/23717), pummel 4.3% (268/6177), back 6.4% (1499/23405), shoot 6.7% (1377/20673), block:body 7.2% (2715/37863), in 9.1% (1353/14801), clinch 13.1% (2801/21345), grd 16.6% (4789/28771), block:head 16.7% (6342/37863), esc 18.0% (152/846), trade 20.1% (7522/37365), slip 30.3% (7183/23717), stack 32.7% (277/846)
+Habit shoot: 29.8% [29.4/31.4/26.4/31.9] | pairs: anvil>blade 53.3%, anvil>hands 51.7%, vine>hands 50.0%, anvil>vine 38.3%, vine>blade 38.3%, hands>blade 21.7%, blade>vine 20.0%, vine>anvil 20.0%, hands>anvil 20.0%, blade>anvil 16.6%, blade>hands 14.1%, hands>vine 13.3%
+Habit grind: 43.5% [41.7/45.8/41.1/45.3] | pairs: hands>blade 63.3%, anvil>vine 55.0%, blade>hands 52.5%, anvil>blade 51.6%, blade>vine 46.7%, blade>anvil 46.6%, hands>anvil 41.7%, vine>blade 40.0%, hands>vine 35.0%, anvil>hands 31.7%, vine>hands 30.0%, vine>anvil 27.5%
+Line headkick: 8.3% [8.3/11.7/10/3.3] | maxPair blade>hands 22.5% | top3: blade>hands 22.5%, blade>vine 20.0%, blade>anvil 15.0%
+Line underhook: 5.0% [5/5.8/5/4.2] | maxPair blade>hands 15.0% | top3: blade>hands 15.0%, vine>anvil 12.5%, blade>vine 7.5%
+Line legs: 12.1% [10/13.3/14.2/10.8] | maxPair blade>hands 45.0% | top3: blade>hands 45.0%, anvil>hands 27.5%, anvil>vine 22.5%
+Line shots: 5.0% [10/5/1.7/3.3] | maxPair vine>hands 25.0% | top3: vine>hands 25.0%, anvil>hands 7.5%, vine>blade 5.0%
+Line pull: 1.5% [1.7/1.7/1.7/0.8] | maxPair blade>anvil 10.0% | top3: blade>anvil 10.0%, vine>hands 5.0%, blade>hands 2.5%
+Line stall: 1.0% [0.8/0.8/0/2.5] | maxPair hands>anvil 7.5% | top3: hands>anvil 7.5%, blade>anvil 2.5%, blade>vine 2.5%
+Line random: 8.6% [10/12.5/4.2/7.5] | maxPair anvil>vine 20.0% | top3: anvil>vine 20.0%, hands>anvil 12.5%, blade>anvil 12.5%
+
+=== LEVEL 1 HABITS & NEW LINES AT hn=30, ln=30 (4 SEEDS 41..44, 1440 BOUTS PER HABIT/LINE) ===
+Habit shoot: 25.8% [25.7/24.9/25.4/27.2] | pairs: anvil>blade 51.7%, anvil>hands 41.6%, vine>hands 39.2%, vine>blade 38.3%, anvil>vine 33.3%, hands>blade 25.0%, hands>anvil 15.8%, hands>vine 15.8%, vine>anvil 14.6%, blade>vine 13.3%, blade>hands 10.8%, blade>anvil 10.0%
+Habit grind: 43.0% [46.1/40.7/42.8/42.5] | pairs: anvil>vine 55.0%, hands>blade 52.5%, hands>anvil 47.5%, hands>vine 46.7%, anvil>hands 45.8%, blade>vine 45.0%, blade>hands 42.9%, anvil>blade 41.3%, vine>anvil 40.4%, blade>anvil 35.8%, vine>hands 34.2%, vine>blade 29.2%
+Line headkick: 6.6% [7.9/6.1/6.4/6.1] | maxPair hands>blade 13.3% | top3: hands>blade 13.3%, blade>vine 11.6%, blade>anvil 10.0%
+Line underhook: 7.4% [8.9/5.8/7.2/7.8] | maxPair blade>anvil 17.5% | top3: blade>anvil 17.5%, blade>hands 11.7%, vine>hands 9.2%
+
+=== LEVEL 2 (4 SEEDS 41..44, n=30, 1440 BOUTS) ===
+Bouts: 1440 (4 seeds)
+Styles: hands 49.2% [47.2/47.5/50.6/51.4], blade 49.7% [50/53.1/48.9/46.7], anvil 53.6% [58.1/52.5/51.7/52.2], vine 47.5% [44.7/46.9/48.9/49.7]
+Early endings: 30.7% [34.4/28.1/29.2/31.1], draws 0.58%
+Pairings: hands v blade 56.7% [58.3/51.7/61.7/55], hands v anvil 42.5% [34.2/43.3/46.7/45.8], hands v vine 48.3% [49.2/47.5/43.3/53.3], blade v anvil 51.0% [51.7/55.8/51.7/45], blade v vine 54.6% [56.7/55/56.7/50], anvil v vine 54.4% [60/56.7/53.3/47.5]
+Stoppages (442): knockout 54.8% (242), submission 21.3% (94), body shot 20.8% (92), legs 2.7% (12), 3 knockdowns 0.5% (2)
+Places: stand 61.0%, clinch 17.3%, ground 21.8% (w/ grappler 23.3%, >10% ground 74.8%)
+Clinch loop: runs 2954, mean 3.21 exch, longest 4; a bout: clinches 1.71, pummels won 0.20, pulls 0.45, ref breaks 0.64
+Ground & hold loop: runs 2113, mean 3.59 exch, longest 9; a bout: ref stand-ups 0.59, got up 0.03, sweeps 0.07, frames 0.57, top stood 0.32, holds 0.32, escapes 0.14/0.28 (stacks 0.06/0.17, loosened 0.08), let go 0.02, taps 0.07
+Control by rung: Guard 1.81 exch (0.00 pts), Side 2.09 exch (2.09 pts), Mount 0.92 exch (1.83 pts); bottom got up 0.03, recovered guard 0.11, reversed 0.14
+Shots & wrestling: lead shots 0.92 (in 48.4%, sprawled 9.2%), answer shots 0.78 (in 53.8%, stuffed 2.0%), all shots 1.70 (stuffed 5.9%), hips back 1.37, guard up 1.87, trips 0.24 (62.7%), takedowns 1.02, guillotines 0.00/0.01, follow-downs 0.19
+Picked/offered leads (all 29): out 3.2% (216/6756), pummel 3.9% (261/6735), bhook 4.3% (253/5828), teep 5.0% (1184/23576), trip 6.3% (423/6663), bodyk 7.6% (1747/23029), tsub 12.5% (309/2476), sweep 12.6% (235/1858), rise 12.7% (554/4362), upper 13.5% (1453/10799), shot 13.5% (3079/22748), lowk 16.4% (3768/22949), pull 17.0% (1147/6755), knee 18.0% (5139/28629), hook 18.6% (5316/28629), bjab 20.9% (4924/23609), esc 22.6% (726/3206), cross 30.9% (7103/22994), headk 34.7% (2005/5784), gsub 35.0% (651/1858), over 41.4% (2467/5952), squeeze 46.3% (382/825), elbow 49.9% (2549/5112), hhit 52.1% (441/846), hknee 52.5% (1878/3575), jab 55.0% (12975/23609), gpunch 57.4% (2419/4214), frame 63.4% (1651/2604), pass 68.6% (2425/3534)
+Picked/offered answers (all 13): roll 3.6% (827/23157), pummel 5.6% (377/6722), shoot 5.7% (1163/20420), back 6.7% (1533/22909), block:body 6.8% (2539/37426), in 9.9% (1456/14771), clinch 13.9% (2927/21067), grd 14.9% (4415/29599), block:head 16.8% (6299/37426), esc 18.3% (144/789), trade 21.1% (7786/36892), slip 30.8% (7129/23157), stack 32.1% (253/789)
+Habit shoot: 29.1% [26.7/30.6/31.1/27.8] | pairs: anvil>blade 50.0%, vine>hands 46.7%, anvil>hands 43.4%, vine>blade 43.3%, anvil>vine 43.3%, hands>blade 23.4%, vine>anvil 21.6%, hands>anvil 20.0%, blade>hands 20.0%, blade>vine 16.6%, blade>anvil 13.3%, hands>vine 6.7%
+Habit grind: 41.9% [38.3/41.1/45/43.3] | pairs: hands>blade 60.0%, blade>vine 56.6%, blade>anvil 52.5%, anvil>vine 46.6%, hands>anvil 45.8%, vine>blade 45.0%, vine>anvil 38.4%, anvil>hands 35.0%, blade>hands 35.0%, hands>vine 31.7%, anvil>blade 31.7%, vine>hands 25.0%
+Line headkick: 10.6% [11.7/9.2/10/11.7] | maxPair blade>hands 32.5% | top3: blade>hands 32.5%, hands>blade 17.5%, vine>hands 15.0%
+Line underhook: 10.2% [9.2/14.2/6.7/10.8] | maxPair blade>anvil 25.0% | top3: blade>anvil 25.0%, vine>hands 17.5%, blade>hands 17.5%
+Think (L2 vs L1): 53.7% [53.9/53.1/54.4/53.3]
+
+=== STEP A ONLY (tune=grapple:0, 4 SEEDS 41..44, n=15, 720 BOUTS) ===
+Bouts: 720 (4 seeds)
+Styles: hands 62.0% [60/60/60/67.8], blade 58.9% [54.4/63.3/58.9/58.9], anvil 39.0% [41.1/37.2/43.3/34.4], vine 40.1% [44.4/39.4/37.8/38.9]
+Early endings: 38.6% [37.2/38.3/41.7/37.2], draws 0.15%
+Pairings: hands v blade 61.7% [66.7/50/63.3/66.7], hands v anvil 62.5% [63.3/60/53.3/73.3], hands v vine 61.7% [50/70/63.3/63.3], blade v anvil 64.2% [60/66.7/63.3/66.7], blade v vine 74.2% [70/73.3/76.7/76.7], anvil v vine 43.8% [46.7/38.3/46.7/43.3]
+Stoppages (278): knockout 81.7% (227), legs 10.8% (30), body shot 7.2% (20), 3 knockdowns 0.4% (1)
+Places: stand 100.0%, clinch 0.0%, ground 0.0% (w/ grappler 0.0%, >10% ground 0.0%)
+Clinch loop: runs 0, mean 0.00 exch, longest 0; a bout: clinches 1.58, pummels won 0.00, pulls 0.00, ref breaks 0.00
+Ground & hold loop: runs 0, mean 0.00 exch, longest 0; a bout: ref stand-ups 0.00, got up 0.00, sweeps 0.00, frames 0.00, top stood 0.00, holds 0.00, escapes 0.00/0.00 (stacks 0.00/0.00, loosened 0.00), let go 0.00, taps 0.00
+Control by rung: Guard 0.00 exch (0.00 pts), Side 0.00 exch (0.00 pts), Mount 0.00 exch (0.00 pts); bottom got up 0.00, recovered guard 0.00, reversed 0.00
+Shots & wrestling: lead shots 0.00 (in 0.0%, sprawled 0.0%), answer shots 0.00 (in 0.0%, stuffed 0.0%), all shots 0.00 (stuffed 0.0%), hips back 1.10, guard up 3.51, trips 0.00 (0.0%), takedowns 0.00, guillotines 0.00/0.00, follow-downs 0.00
+Picked/offered leads (all 12): bhook 7.1% (306/4280), teep 7.8% (1501/19355), knee 8.5% (1494/17549), bodyk 8.6% (1641/19023), hook 14.0% (2453/17549), lowk 16.8% (3177/18951), bjab 17.8% (3466/19431), upper 20.7% (1727/8354), cross 25.5% (4845/19002), over 38.5% (1742/4521), headk 40.1% (1906/4752), jab 47.3% (9182/19431)
+Picked/offered answers (all 8): roll 5.4% (1029/19181), back 6.3% (1170/18608), clinch 7.9% (1299/16507), block:body 9.3% (1793/19181), block:head 12.2% (2336/19181), in 15.6% (1706/10966), trade 24.1% (4618/19181), slip 27.2% (5221/19181)

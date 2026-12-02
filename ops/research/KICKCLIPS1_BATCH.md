@@ -64,3 +64,22 @@ choke hold, triangle, mount, guard, clinch or superman punch. "Smash" is a rifle
 previewed); "Strangling / Being Strangled" and "Hold Off / Knock Off Assailant" were NOT previewed. So: kicks, knees, elbows and the takedown are covered by what he owns; the SPRAWL and
 every GROUND HOLD have no Mixamo clip. Known wall (ops/research/topics/ground.md, BJJ_SOURCES_S334.md: the BJJ Blender set and
 GrappleMap are on disk under E:\FightCamp\downloads). That is the next question when the ground reaches a page - not before.
+
+## KICKCLIPS2 (S596) - each clip PLAYED ON OUR BOXER and looked at (his game closed)
+`tools/kick_sheet.gd` (RkRetarget, raw, side camera, 8 moments; the target at 1.25 m for kicks, 0.6 m for knees / elbows) +
+`tools/kick_sheet.py` -> sheets in E:/FightCamp/tmp/kickclips2/sheets (four on the review board, S596).
+| take | on our rig | verdict |
+|---|---|---|
+| body_kick | rear shin to the ribs, foot 0.95 m, slide 0.17 m | KEEP - the Body Kick |
+| head_kick | rear leg to the shoulder / head, 1.27 m | KEEP - the Head Kick |
+| roundhouse | belly height, then he turns his back (overcommits) | KEEP - the MISSED body kick |
+| roundhouse_rear | thigh height, standing foot planted (0.02 m) | KEEP - a second low kick |
+| spin_back_kick | the spin reads, heel at shoulder height; ends inside his guard (hips 0.67 m) | KEEP - KICKSPEC's spin card |
+| side_kick | lead leg, back to the camera, slide 0.54 m | spare |
+| knee, knee_short | at Close the knee drives into the belly | KEEP - the Knee |
+| elbow, elbow_cross | at Close a short swing at head height | KEEP - the Elbow (small on a picture) |
+| mma_idle | a kicker's stance, still | KEEP |
+| flying_knee_punch | the take carries him 3.8 m, out of the ring | NOT KEPT |
+| takedown_gnp / takedown_stand / throw (PAIRS) | the attacker and the victim do not meet on our rig - as authored the shot goes AWAY from him, turned half round (vflip) it goes past him; the throw flies off the camera | clips fine, PLACEMENT NOT SOLVED: a pair-alignment step (victim's hips to the attacker's hands at contact) is the job the day the ground reaches a page; left untracked |
+| grab_slam | a solo slam of an empty floor (no victim take) | NOT KEPT |
+Committed: the 11 KEEP files + CREDITS.md lines. Nothing in the game loads them yet (the page's picture runs come first).

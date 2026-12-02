@@ -1,0 +1,76 @@
+FIGHT4M_SIM n=15 seed=41 level=1 N=36 K=5 tune=grapple:0 bouts=180 (38 s)
+STYLES hands 60.0%, blade 54.4%, anvil 41.1%, vine 44.4%; ending early 37.2%, draws 0.0%
+PAIRS hands v blade 66.7%, hands v anvil 63.3%, hands v vine 50.0%, blade v anvil 60.0%, blade v vine 70.0%, anvil v vine 46.7%
+HOW (share of stoppages) knockout 86.6%, legs 7.5%, body shot 6.0% | stoppages 67
+PLACES stand 100.0%, clinch 0.0%, ground 0.0%; ground in bouts with a wrestler or submission man 0.0% (bouts over 10% ground: 0.0%)
+CLINCH runs 0, mean 0.00 exchanges, longest 0; a bout: clinches 1.70, pummels won 0.00, pulls 0.00, referee breaks 0.00
+GROUND runs 0, mean 0.00 exchanges, longest 0; a bout: referee stand-ups 0.00, got up 0.00, sweeps 0.00, frames 0.00, top stood 0.00, holds put on 0.00, escapes 0.00 of 0.00 tries (stacks 0.00 of 0.00, loosened 0.00), let go 0.00, taps 0.00
+CONTROL BY RUNG a bout: Guard exch 0.00 (pts 0.00), Side exch 0.00 (pts 0.00), Mount exch 0.00 (pts 0.00); bottom got up 0.00, recovered guard 0.00, reversed (sweep+stack) 0.00
+WRESTLING a bout: lead shots 0.00 (in 0.0%, sprawled 0.0%), answer shots 0.00 (in 0.0%, stuffed 0.0%), all shots 0.00 (stuffed 0.0%), hips back 1.08, guard up 3.47, trips 0.00 (0.0%), takedowns 0.00 (caught 0.00, spin 0.00), guillotines 0.00 of 0.00, follow-downs 0.00
+KICKS a bout: thrown 11.04 - hit 3.52, crit 1.69, miss 2.32, blocked 1.79, checked 0.15, caught 0.00, jammed 1.00, short 0.57; legs hurt 0.26, checks that hurt the kicker 0.15, leg damage 14.26 (head 155.29, body 28.25)
+a bout: knockdowns 0.39, lead changes 15.82 of 26.97, breaths 0.41
+PICKED/OFFERED LEADS (bar >= 3%) bodyk 8.0% (383/4762), bhook 8.0% (86/1069), teep 8.1% (391/4844), knee 8.4% (370/4394), hook 14.9% (656/4394), lowk 16.6% (790/4748), bjab 17.2% (838/4865), upper 22.3% (461/2065), cross 25.6% (1220/4761), headk 37.8% (447/1183), over 38.1% (428/1123), jab 45.8% (2228/4865)
+  leads under 3% of offered: NONE
+PICKED/OFFERED ANSWERS (bar >= 3%) roll 5.9% (283/4803), back 6.5% (301/4647), clinch 8.5% (353/4151), block:body 9.0% (430/4803), block:head 12.2% (586/4803), in 15.7% (417/2662), trade 23.8% (1141/4803), slip 26.9% (1290/4803)
+  answers under 3% of offered: NONE
+LEAD CARDS IN THEIR OWN PLACE stand [4828]: jab 46.1%, cross 25.3%, bjab 17.4%, lowk 16.4%, hook 13.6%, upper 9.5%, headk 9.3%, over 8.9%, teep 8.1%, bodyk 7.9%, knee 7.7%, bhook 1.8% | clinch [0]:  | top [0]:  | bot [0]:  | hold [0]: 
+ANSWERS (share) slip 26.7%, trade 23.6%, block:head 12.1%, block:body 8.9%, in 8.6%, clinch 7.3%, back 6.2%, roll 5.9%, none 0.6%
+WINDOWS a bout counter_counter 6.12, counter_stay 0.01, hurt_clinch 0.17, hurt_cover 0.17, hurt_fire 0.86, hurt_keep 0.78, press_bank 0.03, press_press 1.57
+(38 s)
+FIGHT4M_SIM n=15 seed=42 level=1 N=36 K=5 tune=grapple:0 bouts=180 (38 s)
+STYLES hands 60.0%, blade 63.3%, anvil 37.2%, vine 39.4%; ending early 38.3%, draws 0.6%
+PAIRS hands v blade 50.0%, hands v anvil 60.0%, hands v vine 70.0%, blade v anvil 66.7%, blade v vine 73.3%, anvil v vine 38.3%
+HOW (share of stoppages) knockout 78.3%, legs 15.9%, body shot 5.8% | stoppages 69
+PLACES stand 100.0%, clinch 0.0%, ground 0.0%; ground in bouts with a wrestler or submission man 0.0% (bouts over 10% ground: 0.0%)
+CLINCH runs 0, mean 0.00 exchanges, longest 0; a bout: clinches 1.61, pummels won 0.00, pulls 0.00, referee breaks 0.00
+GROUND runs 0, mean 0.00 exchanges, longest 0; a bout: referee stand-ups 0.00, got up 0.00, sweeps 0.00, frames 0.00, top stood 0.00, holds put on 0.00, escapes 0.00 of 0.00 tries (stacks 0.00 of 0.00, loosened 0.00), let go 0.00, taps 0.00
+CONTROL BY RUNG a bout: Guard exch 0.00 (pts 0.00), Side exch 0.00 (pts 0.00), Mount exch 0.00 (pts 0.00); bottom got up 0.00, recovered guard 0.00, reversed (sweep+stack) 0.00
+WRESTLING a bout: lead shots 0.00 (in 0.0%, sprawled 0.0%), answer shots 0.00 (in 0.0%, stuffed 0.0%), all shots 0.00 (stuffed 0.0%), hips back 1.13, guard up 3.34, trips 0.00 (0.0%), takedowns 0.00 (caught 0.00, spin 0.00), guillotines 0.00 of 0.00, follow-downs 0.00
+KICKS a bout: thrown 11.40 - hit 3.74, crit 1.67, miss 2.21, blocked 2.01, checked 0.24, caught 0.00, jammed 0.96, short 0.57; legs hurt 0.31, checks that hurt the kicker 0.24, leg damage 14.77 (head 150.55, body 29.79)
+a bout: knockdowns 0.39, lead changes 15.93 of 27.07, breaths 0.41
+PICKED/OFFERED LEADS (bar >= 3%) teep 8.2% (400/4865), bhook 8.5% (94/1101), knee 8.5% (377/4413), bodyk 8.6% (409/4783), hook 13.6% (599/4413), lowk 16.6% (788/4759), bjab 18.1% (883/4891), upper 21.7% (459/2112), cross 25.0% (1195/4771), over 36.9% (428/1159), headk 39.9% (477/1196), jab 46.6% (2281/4891)
+  leads under 3% of offered: NONE
+PICKED/OFFERED ANSWERS (bar >= 3%) roll 5.1% (248/4827), back 6.0% (283/4685), clinch 8.1% (337/4144), block:body 9.8% (473/4827), block:head 12.5% (602/4827), in 16.9% (465/2756), trade 23.6% (1138/4827), slip 26.5% (1278/4827)
+  answers under 3% of offered: NONE
+LEAD CARDS IN THEIR OWN PLACE stand [4853]: jab 47.0%, cross 24.6%, bjab 18.2%, lowk 16.2%, hook 12.3%, headk 9.8%, upper 9.5%, over 8.8%, bodyk 8.4%, teep 8.2%, knee 7.8%, bhook 1.9% | clinch [0]:  | top [0]:  | bot [0]:  | hold [0]: 
+ANSWERS (share) slip 26.3%, trade 23.4%, block:head 12.4%, block:body 9.7%, in 9.6%, clinch 6.9%, back 5.8%, roll 5.1%, none 0.6%
+WINDOWS a bout counter_counter 6.27, counter_stay 0.01, hurt_clinch 0.26, hurt_cover 0.23, hurt_fire 0.87, hurt_keep 0.82, press_bank 0.03, press_press 1.64
+(38 s)
+FIGHT4M_SIM n=15 seed=43 level=1 N=36 K=5 tune=grapple:0 bouts=180 (37 s)
+STYLES hands 60.0%, blade 58.9%, anvil 43.3%, vine 37.8%; ending early 41.7%, draws 0.0%
+PAIRS hands v blade 63.3%, hands v anvil 53.3%, hands v vine 63.3%, blade v anvil 63.3%, blade v vine 76.7%, anvil v vine 46.7%
+HOW (share of stoppages) knockout 84.0%, body shot 8.0%, legs 8.0% | stoppages 75
+PLACES stand 100.0%, clinch 0.0%, ground 0.0%; ground in bouts with a wrestler or submission man 0.0% (bouts over 10% ground: 0.0%)
+CLINCH runs 0, mean 0.00 exchanges, longest 0; a bout: clinches 1.40, pummels won 0.00, pulls 0.00, referee breaks 0.00
+GROUND runs 0, mean 0.00 exchanges, longest 0; a bout: referee stand-ups 0.00, got up 0.00, sweeps 0.00, frames 0.00, top stood 0.00, holds put on 0.00, escapes 0.00 of 0.00 tries (stacks 0.00 of 0.00, loosened 0.00), let go 0.00, taps 0.00
+CONTROL BY RUNG a bout: Guard exch 0.00 (pts 0.00), Side exch 0.00 (pts 0.00), Mount exch 0.00 (pts 0.00); bottom got up 0.00, recovered guard 0.00, reversed (sweep+stack) 0.00
+WRESTLING a bout: lead shots 0.00 (in 0.0%, sprawled 0.0%), answer shots 0.00 (in 0.0%, stuffed 0.0%), all shots 0.00 (stuffed 0.0%), hips back 1.08, guard up 3.62, trips 0.00 (0.0%), takedowns 0.00 (caught 0.00, spin 0.00), guillotines 0.00 of 0.00, follow-downs 0.00
+KICKS a bout: thrown 11.32 - hit 3.60, crit 1.72, miss 2.38, blocked 1.88, checked 0.19, caught 0.00, jammed 0.93, short 0.61; legs hurt 0.22, checks that hurt the kicker 0.19, leg damage 12.56 (head 157.01, body 30.11)
+a bout: knockdowns 0.42, lead changes 15.17 of 26.54, breaths 0.43
+PICKED/OFFERED LEADS (bar >= 3%) bhook 5.2% (54/1041), teep 7.4% (353/4775), knee 8.5% (370/4346), bodyk 9.0% (421/4697), hook 13.2% (574/4346), lowk 16.9% (792/4679), bjab 17.8% (856/4801), upper 19.5% (406/2082), cross 25.7% (1205/4690), over 41.1% (453/1103), headk 41.6% (485/1165), jab 48.5% (2329/4801)
+  leads under 3% of offered: NONE
+PICKED/OFFERED ANSWERS (bar >= 3%) roll 5.2% (244/4732), back 6.1% (283/4611), clinch 6.7% (274/4073), block:body 9.0% (425/4732), block:head 12.0% (568/4732), in 15.1% (416/2751), trade 26.0% (1229/4732), slip 27.3% (1290/4732)
+  answers under 3% of offered: NONE
+LEAD CARDS IN THEIR OWN PLACE stand [4759]: jab 48.9%, cross 25.3%, bjab 18.0%, lowk 16.6%, hook 12.1%, headk 10.2%, over 9.5%, bodyk 8.8%, upper 8.5%, knee 7.8%, teep 7.4%, bhook 1.1% | clinch [0]:  | top [0]:  | bot [0]:  | hold [0]: 
+ANSWERS (share) slip 27.1%, trade 25.8%, block:head 11.9%, block:body 8.9%, in 8.7%, back 5.9%, clinch 5.8%, roll 5.1%, none 0.6%
+WINDOWS a bout counter_counter 5.89, counter_stay 0.01, hurt_clinch 0.18, hurt_cover 0.32, hurt_fire 0.84, hurt_keep 0.84, press_bank 0.04, press_press 1.67
+(37 s)
+FIGHT4M_SIM n=15 seed=44 level=1 N=36 K=5 tune=grapple:0 bouts=180 (36 s)
+STYLES hands 67.8%, blade 58.9%, anvil 34.4%, vine 38.9%; ending early 37.2%, draws 0.0%
+PAIRS hands v blade 66.7%, hands v anvil 73.3%, hands v vine 63.3%, blade v anvil 66.7%, blade v vine 76.7%, anvil v vine 43.3%
+HOW (share of stoppages) knockout 77.6%, legs 11.9%, body shot 9.0%, 3 knockdowns 1.5% | stoppages 67
+PLACES stand 100.0%, clinch 0.0%, ground 0.0%; ground in bouts with a wrestler or submission man 0.0% (bouts over 10% ground: 0.0%)
+CLINCH runs 0, mean 0.00 exchanges, longest 0; a bout: clinches 1.62, pummels won 0.00, pulls 0.00, referee breaks 0.00
+GROUND runs 0, mean 0.00 exchanges, longest 0; a bout: referee stand-ups 0.00, got up 0.00, sweeps 0.00, frames 0.00, top stood 0.00, holds put on 0.00, escapes 0.00 of 0.00 tries (stacks 0.00 of 0.00, loosened 0.00), let go 0.00, taps 0.00
+CONTROL BY RUNG a bout: Guard exch 0.00 (pts 0.00), Side exch 0.00 (pts 0.00), Mount exch 0.00 (pts 0.00); bottom got up 0.00, recovered guard 0.00, reversed (sweep+stack) 0.00
+WRESTLING a bout: lead shots 0.00 (in 0.0%, sprawled 0.0%), answer shots 0.00 (in 0.0%, stuffed 0.0%), all shots 0.00 (stuffed 0.0%), hips back 1.11, guard up 3.62, trips 0.00 (0.0%), takedowns 0.00 (caught 0.00, spin 0.00), guillotines 0.00 of 0.00, follow-downs 0.00
+KICKS a bout: thrown 11.27 - hit 3.47, crit 1.83, miss 2.33, blocked 2.02, checked 0.25, caught 0.00, jammed 0.83, short 0.54; legs hurt 0.23, checks that hurt the kicker 0.25, leg damage 13.03 (head 157.16, body 29.27)
+a bout: knockdowns 0.39, lead changes 15.70 of 26.97, breaths 0.39
+PICKED/OFFERED LEADS (bar >= 3%) bhook 6.7% (72/1069), teep 7.3% (357/4871), knee 8.6% (377/4396), bodyk 9.0% (428/4781), hook 14.2% (624/4396), lowk 16.9% (807/4765), bjab 18.2% (889/4874), upper 19.1% (401/2095), cross 25.6% (1225/4780), over 38.1% (433/1136), headk 41.1% (497/1208), jab 48.1% (2344/4874)
+  leads under 3% of offered: NONE
+PICKED/OFFERED ANSWERS (bar >= 3%) roll 5.3% (254/4819), back 6.5% (303/4665), clinch 8.1% (335/4139), block:body 9.6% (465/4819), block:head 12.0% (580/4819), in 14.6% (408/2797), trade 23.0% (1110/4819), slip 28.3% (1363/4819)
+  answers under 3% of offered: NONE
+LEAD CARDS IN THEIR OWN PLACE stand [4840]: jab 48.4%, cross 25.3%, bjab 18.4%, lowk 16.7%, hook 12.9%, headk 10.3%, over 8.9%, bodyk 8.8%, upper 8.3%, knee 7.8%, teep 7.4%, bhook 1.5% | clinch [0]:  | top [0]:  | bot [0]:  | hold [0]: 
+ANSWERS (share) slip 28.2%, trade 22.9%, block:head 12.0%, block:body 9.6%, in 8.4%, clinch 6.9%, back 6.3%, roll 5.2%, none 0.5%
+WINDOWS a bout counter_counter 6.17, counter_stay 0.02, hurt_clinch 0.17, hurt_cover 0.27, hurt_fire 0.92, hurt_keep 0.84, press_bank 0.03, press_press 1.67
+(36 s)

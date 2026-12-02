@@ -1,0 +1,126 @@
+<!doctype html><html><head><meta charset="utf-8"><title>MMACRIT2 B - 10/10: the ground, a hold tightening</title>
+<style>
+:root{--bg:#0d1017;--pan:#151b29;--line:#2c3854;--txt:#eef1f7;--dim:#8f9ab2;--gold:#ffc83a;--red:#ff5757;--blue:#5aa0ff;--grn:#3ccf7a;--org:#ff9a3c}
+*{box-sizing:border-box}body{margin:0;width:1920px;height:1080px;background:var(--bg);color:var(--txt);font:16px/1.25 "Segoe UI",sans-serif;overflow:hidden;position:relative}
+.top{position:absolute;top:0;left:0;right:0;height:150px;background:linear-gradient(#0a0d14,#121827);border-bottom:2px solid var(--line)}
+.score{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:0}
+.score .side{width:300px;padding:6px 18px;font-weight:900;font-size:40px;display:flex;align-items:center;gap:14px}
+.score .side.l{justify-content:flex-end;color:var(--blue)}.score .side.r{color:var(--red)}
+.score .side small{font-size:12px;color:var(--dim);letter-spacing:2px;font-weight:800}
+.score .mid{background:var(--gold);color:#1a1a1a;text-align:center;padding:6px 26px;font-weight:900;letter-spacing:3px;font-size:13px}
+.score .mid b{display:block;font-size:30px;letter-spacing:1px}
+.lead{position:absolute;top:96px;left:50%;transform:translateX(-50%);background:var(--red);padding:4px 28px;font-weight:900;letter-spacing:4px;font-size:15px;border-radius:0 0 8px 8px}
+/* place strip */
+.place{position:absolute;top:100px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px}
+.place .pl{padding:8px 16px;border:2px solid var(--line);border-radius:8px;color:var(--dim);font-weight:900;letter-spacing:2px;font-size:14px;background:#0f1420}
+.place .arrow{color:#3b4766;font-size:22px}
+.ladder{display:flex;gap:4px;padding:4px;border:2px solid var(--red);border-radius:9px;background:#1d1216;box-shadow:0 0 14px #ff575755}
+.ladder span{padding:6px 14px;border-radius:6px;font-weight:900;font-size:14px;letter-spacing:1.5px;color:#a07a80;background:#26181c}
+.ladder span em{font-style:normal;font-size:11px;color:#a07a80;margin-left:6px}
+.ladder span.on{background:var(--red);color:#fff}.ladder span.on em{color:#ffe0e0}
+.placecap{position:absolute;top:110px;left:40px;font-size:12px;color:var(--dim);letter-spacing:1px}
+.placecap b{color:var(--red)}
+.ties{position:absolute;top:18px;right:40px;text-align:right;font-size:12px;color:var(--dim);letter-spacing:1px}
+.ties .row{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}.ties i{width:22px;height:10px;border-radius:2px;background:#262f45}
+/* arena */
+.arena{position:absolute;top:150px;left:0;right:0;height:440px;background:radial-gradient(ellipse at 50% 60%,#3a4660 0%,#1c2333 55%,#0d1017 100%);overflow:hidden}
+.mat{position:absolute;left:310px;right:310px;top:40px;bottom:-60px;background:linear-gradient(#5b6a86,#46536d);transform:perspective(900px) rotateX(42deg);border-radius:12px;border:6px solid #2a3348}
+.mat:after{content:"";position:absolute;inset:40px;border:3px solid #ffffff22;border-radius:50%}
+svg.f{position:absolute;left:640px;top:70px}
+/* plates */
+.plate{position:absolute;top:330px;width:520px;padding:12px 18px;background:#121826ee;border-top:3px solid}
+.plate.me{left:0;border-color:var(--blue)}.plate.him{right:0;border-color:var(--red);text-align:right}
+.plate h2{margin:0 0 6px;font-size:30px;font-weight:900;letter-spacing:1px}.me h2{color:var(--blue)}.him h2{color:var(--red)}
+.plate h2 small{font-size:14px;color:var(--dim);font-weight:600;letter-spacing:0}
+.bars{display:flex;gap:10px}.him .bars{flex-direction:row-reverse}
+.bx{flex:1;background:#0b0f18;border:1px solid #273250;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:800;letter-spacing:1px;color:var(--dim)}
+.bx b{display:block;font-size:20px;color:var(--txt);letter-spacing:0}.bx b small{font-size:11px;color:var(--dim)}
+.bx.low b{color:var(--org)}
+/* hold panel */
+.hold{position:absolute;top:600px;left:40px;width:640px;height:230px;background:var(--pan);border:2px solid var(--red);border-radius:12px;padding:16px 22px}
+.hold h3{margin:0;font-size:13px;letter-spacing:3px;color:var(--red)}.hold .nm{font-size:30px;font-weight:900;margin:4px 0 12px}
+.track{display:flex;gap:10px;align-items:center}
+.seg{width:150px;height:56px;border-radius:10px;border:3px solid var(--red);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;color:#7a3a40;background:#1d1216}
+.seg.full{background:var(--red);color:#fff}.seg.next{border-style:dashed;animation:pu 1s infinite;color:var(--red)}
+.seg.tap{width:120px;border-color:#fff;color:#fff;background:#3a0f14}
+@keyframes pu{50%{box-shadow:0 0 22px var(--red)}}
+.hold .shows{margin-top:16px;display:flex;gap:30px;font-size:14px;color:var(--dim)}
+.hold .shows b{color:var(--txt);font-size:20px}
+/* his picks */
+.picks{position:absolute;top:600px;left:700px;width:520px;height:230px;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px 22px}
+.picks h3{margin:0 0 10px;font-size:13px;letter-spacing:3px;color:var(--dim)}
+.pk{display:flex;align-items:center;gap:12px;margin:9px 0;font-size:15px}.pk span{width:150px}.pk i{height:12px;border-radius:6px;background:var(--red)}.pk b{width:60px}
+.drain{position:absolute;top:600px;left:1240px;width:640px;height:230px;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px 22px}
+.drain h3{margin:0 0 12px;font-size:13px;letter-spacing:3px;color:var(--dim)}
+.st{display:flex;align-items:center;gap:12px;margin:12px 0;font-weight:800}.st span{width:90px}.st div{flex:1;height:22px;background:#0b0f18;border-radius:11px;border:1px solid #273250;position:relative;overflow:hidden}
+.st div u{position:absolute;left:0;top:0;bottom:0;border-radius:11px}.st div s{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,#ff575788 0 6px,transparent 6px 12px)}
+.drain p{margin:8px 0 0;font-size:14px;color:var(--dim)}.drain p b{color:var(--gold)}
+/* answers */
+.ans{position:absolute;top:846px;left:40px;right:40px;height:220px}
+.ans h4{margin:0 0 8px;font-size:13px;letter-spacing:2px;color:var(--gold)}
+.cards{display:flex;gap:16px}
+.card{width:350px;height:186px;background:#161d2d;border:2px solid var(--line);border-radius:12px;padding:14px 18px;position:relative}
+.card.best{border-color:var(--gold);box-shadow:0 0 18px #ffc83a44}
+.card h5{margin:0;font-size:24px;font-weight:900}.card .k{font-size:12px;font-weight:900;letter-spacing:1.5px;margin-top:2px}
+.card .pc{font-size:46px;font-weight:900;margin:6px 0 2px}.card .w{font-size:14px;color:var(--dim)}
+.card .cost{position:absolute;top:14px;right:16px;background:#0b0f18;border:1px solid #273250;border-radius:6px;padding:3px 9px;font-size:12px;font-weight:900;color:var(--gold)}
+.g{color:var(--grn)}.o{color:var(--org)}.r{color:var(--red)}.b{color:var(--blue)}
+</style></head><body>
+<div class="top">
+  <div class="place"><div class="pl">STANDING</div><div class="arrow">&rsaquo;</div><div class="pl">CLINCH</div><div class="arrow">&rsaquo;</div>
+    <div class="ladder"><span>GUARD<em>0</em></span><span class="on">SIDE<em>+1</em></span><span>MOUNT<em>+2</em></span></div></div>
+  <div class="placecap"><b>VINE ON TOP</b> &middot; 2nd exchange on the ground</div>
+  <div class="score"><div class="side l"><small>JUDGES</small>8 ANVIL</div><div class="mid">ROUND 2 OF 3<b>2</b>EXCHANGE 6 OF 10</div><div class="side r">VINE 11<small>JUDGES</small></div></div>
+  
+  <div class="ties">QUIET EXCHANGES<div class="row"><i></i><i></i><i></i></div><div style="margin-top:6px">3 = the referee stands them up</div></div>
+</div>
+<div class="arena"><div class="mat"></div>
+<svg class="f" width="640" height="380" viewBox="0 0 640 380">
+  <!-- bottom man (blue) on his back, seen from above-side -->
+  <ellipse cx="320" cy="300" rx="230" ry="26" fill="#0006"/>
+  <g>
+    <rect x="150" y="235" width="250" height="62" rx="30" fill="#c58a5e"/>
+    <rect x="350" y="238" width="110" height="56" rx="20" fill="#2f6bd8"/>
+    <rect x="440" y="246" width="150" height="22" rx="11" fill="#c58a5e"/>
+    <rect x="440" y="270" width="140" height="22" rx="11" fill="#b37c52"/>
+    <rect x="580" y="244" width="34" height="26" rx="8" fill="#333"/><rect x="570" y="268" width="34" height="26" rx="8" fill="#333"/>
+    <circle cx="128" cy="262" r="34" fill="#c58a5e"/>
+    <!-- trapped arm, straightened upward -->
+    <rect x="232" y="128" width="22" height="118" rx="11" fill="#c58a5e"/>
+    <circle cx="243" cy="122" r="17" fill="#2f6bd8"/>
+  </g>
+  <!-- top man (red) across, legs over the head and chest: arm lock -->
+  <g>
+    <rect x="190" y="150" width="190" height="70" rx="32" fill="#8a5a3c"/>
+    <rect x="330" y="150" width="70" height="70" rx="22" fill="#d23030"/>
+    <rect x="90" y="196" width="170" height="26" rx="13" fill="#8a5a3c" transform="rotate(14 90 196)"/>
+    <rect x="380" y="186" width="120" height="26" rx="13" fill="#7a4e33" transform="rotate(28 380 186)"/>
+    <circle cx="176" cy="160" r="30" fill="#8a5a3c"/>
+    <rect x="200" y="118" width="80" height="22" rx="11" fill="#8a5a3c" transform="rotate(-8 200 118)"/>
+    <circle cx="214" cy="130" r="16" fill="#d23030"/><circle cx="262" cy="124" r="16" fill="#d23030"/>
+  </g>
+</svg>
+<div class="plate me"><h2>ANVIL <small>Wrestler &middot; you</small></h2>
+  <div class="bars"><div class="bx">HEAD<b>61 <small>/114</small></b></div><div class="bx">BODY<b>34 <small>/52</small></b></div><div class="bx">LEGS<b>38 <small>/38</small></b></div><div class="bx low">STAMINA<b>9 <small>/31</small></b></div></div></div>
+<div class="plate him"><h2><small>Submission man</small> VINE</h2>
+  <div class="bars"><div class="bx">HEAD<b>72 <small>/114</small></b></div><div class="bx">BODY<b>41 <small>/50</small></b></div><div class="bx">LEGS<b>36 <small>/36</small></b></div><div class="bx">STAMINA<b>15 <small>/30</small></b></div></div></div>
+</div>
+<div class="hold"><h3>THE HOLD</h3><div class="nm">Arm Lock</div>
+  <div class="track"><div class="seg full">1</div><div class="seg full">2</div><div class="seg next">3</div><div class="seg tap">TAP</div></div>
+  <div class="shows"><div>He shows<br><b>SQUEEZE</b></div><div>Lands<br><b class="r">78%</b></div><div>If it lands<br><b class="r">TAP</b></div><div>If stopped<br><b class="g">back to 1</b></div></div></div>
+<div class="picks"><h3>HIS PICKS IN HOLDS</h3>
+  <div class="pk"><span>Squeeze</span><i style="width:220px"></i><b>3 of 4</b></div>
+  <div class="pk"><span>Hold and Hit</span><i style="width:74px"></i><b>1 of 4</b></div>
+  <div class="pk"><span>Let go</span><i style="width:4px"></i><b>0</b></div>
+  <div style="margin-top:14px;font-size:14px;color:var(--dim)">He hits when you are tired.</div></div>
+<div class="drain"><h3>THE RACE</h3>
+  <div class="st"><span class="b">YOU</span><div><u style="width:29%;background:var(--blue)"></u><s style="left:19%;width:10%"></s></div><b>9</b></div>
+  <div class="st"><span class="r">HIM</span><div><u style="width:50%;background:var(--red)"></u><s style="left:43%;width:7%"></s></div><b>15</b></div>
+  <p>Striped = what this squeeze costs. Under <b>8</b> stamina your Escape and Stack drop 15.</p></div>
+<div class="ans"><h4>YOUR ANSWER &middot; one card</h4><div class="cards">
+  <div class="card best"><div class="cost">2 STAMINA</div><h5>Stack</h5><div class="k o">WRESTLING v JIU-JITSU</div><div class="pc g">47%</div><div class="w">Free, back to Guard. Fails: he hits harder.</div></div>
+  <div class="card"><div class="cost">1 STAMINA</div><h5>Fight the hands</h5><div class="k b">STOPS THE SQUEEZE</div><div class="pc">41%</div><div class="w">Stopped: lock back to 1.</div></div>
+  <div class="card"><div class="cost">2 STAMINA</div><h5>Escape</h5><div class="k b">JIU-JITSU</div><div class="pc">18%</div><div class="w">Free, back to Guard.</div></div>
+  <div class="card"><div class="cost">0</div><h5>Take it</h5><div class="k r">NO DEFENCE</div><div class="pc r">TAP 78%</div><div class="w">Keeps your stamina.</div></div>
+</div></div>
+</body></html>
