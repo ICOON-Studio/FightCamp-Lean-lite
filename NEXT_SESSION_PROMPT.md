@@ -8,6 +8,23 @@ FABLE'S WEEKLY LIMIT WAS AT 93% (resets Thu 3 Dec 16:00): console workers and cr
 ## METHOD (S595, CORNER3): THE SIZE OF A BONUS IS A LEVER BEFORE THE CHOICE OF IT. The body pick's breath was a solved pick (always-body 56-57%) hidden by a house corner that never took it; a house corner that took it fully pushed early endings to 45%. Read the fixed picks AND the early endings on both bots before a corner rule goes ON.
 ## METHOD (S595, KICKSPEC1, his idea): A SPECIAL MOVE IS WORTH WHAT THE ANSWERS TO IT ARE. A long punch for the kicker fed the boxer's slip-and-counter (no better); the same punch as a FAKED KICK (slip / roll do nothing, kick answers are the wrong read, only Block high stops it) took boxer v kicker 62 -> 56. Each style needs three cards it can use where it fights.
 
+## AFTER THE HANDOVER, SAME DAY (his words, in order - these outrank the list below)
+- "i am aconfused , when are we going to actually build the game ? , we arte not releasing and html game right ?" THE BROWSER PAGE IS A
+  TEST BENCH; THE GAME IS THE GODOT .EXE. The last .exe is from 25 Nov; the weekly build had lapsed unannounced. Say in the FIRST
+  message of every session what is prototype and what is game, and when the next .exe lands.
+- He asked for a rating (given: fight prototype 5.5 / 10, as a game 3 / 10; balance 7, depth 6, clarity 6, look 4.5) and for HUD ideas.
+  Three mock-ups at 1920x945 (`ops/previews/s595_hud/a_broadcast.png`, `b_arcade.png`, `c_corner.png`; `make_hud.py` rebuilds them;
+  review board + map frame s595_hud). HIS PICK: "ok" to "A as the base, with C's beat-by-beat row" = the ring fills the top, a TV score
+  bug, a name plate a man at the ring's edges (HEAD, BODY bars; STAMINA, GUARD as word + number), the last exchange beat by beat for
+  BOTH men with the cards' pictures, the hand along the bottom. Every value a WORD and a NUMBER ("wtf is this" on the speed dots).
+- DECIDED (Claude, developer; he did not answer "start the Godot build now?" - do not ask again, say it as the plan): S596 STARTS THE
+  GODOT BUILD OF THE FIGHT with that HUD. Order: (1) one combined mock-up A + C's beat row for his eye (make_hud.py), in parallel
+  (2) `fight4_rules.mjs` (312 lines) ported to a pure GDScript rule module + a test that plays the same seeded bouts as the JS and
+  must match line for line (a JS run dumps the log to a fixture); (3) the fight screen as ONE Godot scene on that HUD, using the
+  card art and the pair / layer pictures as they are; (4) `sh tools/export.sh`, an .exe he plays. Files under 500 lines. The page
+  stays for trying new rules (kicks, the plan idea) - items 2-8 below go on beside the build, never instead of it.
+- "i think fighters should start at middle position not long" -> item 0 below (the `startD` switch, to measure, then the default).
+
 ## S596: DO THESE FIRST
 00. THE PAGE SERVER (8797) IS A HIDDEN SCHEDULED TASK NOW: "FightCamp Page Server" (S595, his "Yes, make it" after an empty ring:
    "where is the fighters" - the server had run in a terminal window that got closed). Definition `ops/Tools/page_server_task.xml` (a copy
