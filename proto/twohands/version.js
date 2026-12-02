@@ -4,6 +4,14 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.594.1', date: '2026-12-02', items: [
+    'fight4.html: THE FEINT IS IN (owner: "where is the feint card ?"). When you lead with two punches or more, the Feint card makes your first punch a show: he sees it, it is not thrown, it costs 1. If he slips or rolls it, his slip and roll are -15% against the rest. Once a round. He feints too.',
+    'fight4.html: THE CLINCH IS A WAY TO SURVIVE (owner: "the guy who clinch should not have the lead"). Holding ends his combination and gives YOU 3 stamina and 4 head; he keeps the lead. The referee warns you at your 2nd hold of a round and takes a point at the 3rd.',
+    'fight4.html: SPEED ON EVERY PUNCH (owner: "i still see no speed indicator"): three dots, light 3, medium 2, heavy 1. In a Trade the faster punch goes first and the Trade and the punch it raced share one beat, marked FIRST or SECOND.',
+    'fight4.html: PUNCHES NOT THROWN ARE SHOWN (owner: "where are the rest of my punches ?"): greyed, STOPPED or NOT THROWN, with why.',
+    'fight4.html: BIG MOMENTS ARE EFFECTS, NOT SENTENCES (owner: "deckbuilding games have a tone of effects"): the lead changing hands with its cause as an icon, CRITICAL / GUARD BROKEN / HE IS HURT when you can press (the real cause, not always "he is hurt"), HE MISSED, YOU ARE HURT, DOWN!, FEINT!, WARNING and POINT TAKEN from the referee. The press rule is four icons, its words in the tooltips.',
+    'fight4.html: the word "answer" is gone (owner: "remove the word answer"): the strip says "Block high", the cards "ONE pick".'
+  ] },
   { v: '0.592.1', date: '2026-12-02', items: [
     'fight4.html: SLIPS AND BLOCKS FROM THE BOUGHT BOXING PACK. At long and middle range a slipped straight punch, a blocked head punch and a blocked body punch are now drawn from the pack you bought: he leans back and the punch falls short of his head, the rear glove comes up and the jab lands on it, the elbows close on the ribs and the body jab lands on the forearm. Up close, the roll, and every number stay as before.',
   ] },

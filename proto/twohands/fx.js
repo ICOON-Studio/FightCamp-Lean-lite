@@ -27,7 +27,8 @@
 @keyframes fxSlam{0%{transform:scale(3.2);opacity:0;filter:blur(12px)}60%{transform:scale(.92);opacity:1;filter:blur(0)}100%{transform:scale(1)}}
 @keyframes fxSub{0%,35%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
 @keyframes fxSpark{0%{transform:translate(0,0) rotate(0) scale(1.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(540deg) scale(.2);opacity:0}}
-@keyframes fxShake{10%,90%{transform:translate(-2px,1px)}20%,80%{transform:translate(5px,-3px)}30%,50%,70%{transform:translate(-9px,4px)}40%,60%{transform:translate(9px,-4px)}}
+@keyframes fxShake{10%,90%{translate:-2px 1px}20%,80%{translate:5px -3px}30%,50%,70%{translate:-9px 4px}40%,60%{translate:9px -4px}}   /* translate, not transform: the page scales #stage with transform (S594) */
+.fx-title b svg{width:70px;height:70px;vertical-align:-6px;margin-right:16px}
 @keyframes fxHurt{0%,100%{filter:none}50%{filter:drop-shadow(0 0 18px #ff2b2b) saturate(1.6) brightness(1.15)}}
 @keyframes fxCrack{0%{opacity:0;transform:scale(1.3)}25%{opacity:1;transform:scale(1)}100%{opacity:.85}}
 /* cards that carry the rule as icons */
@@ -69,13 +70,19 @@
     missed:  { t: 'HE MISSED', s: '', c: '#ffc83a', vig: 'radial-gradient(ellipse at 50% 45%,#0000 40%,#3a2a00aa 100%)', shake: 0 },
     crit:    { t: 'CRITICAL!', s: '', c: '#ff9a3c', vig: 'radial-gradient(ellipse at 50% 45%,#0000 30%,#4a1800cc 100%)', shake: 2 },
     kd:      { t: 'DOWN!', s: '', c: '#ff5d5d', vig: 'radial-gradient(ellipse at 50% 45%,#0000 20%,#000e 100%)', shake: 3, crack: 1 },
+    /* S594 (FIGHT4CLEAR1): the lead changing hands with its cause as an icon, the referee on holding, a feint */
+    leadme:  { t: 'YOUR LEAD', s: '', c: '#5aa0ff', vig: 'radial-gradient(ellipse at 50% 45%,#0000 45%,#06204a99 100%)', shake: 0 },
+    leadhe:  { t: 'HIS LEAD', s: '', c: '#ff5d5d', vig: 'radial-gradient(ellipse at 50% 45%,#0000 45%,#4a060699 100%)', shake: 0 },
+    warn:    { t: 'WARNING', s: 'HOLDING', c: '#ffc83a', vig: 'radial-gradient(ellipse at 50% 45%,#0000 40%,#3a2a00aa 100%)', shake: 1 },
+    point:   { t: 'POINT TAKEN', s: 'HOLDING', c: '#ff5d5d', vig: 'radial-gradient(ellipse at 50% 45%,#0000 30%,#5a0000cc 100%)', shake: 2, crack: 1 },
+    feint:   { t: 'FEINT!', s: '', c: '#c58cff', vig: 'radial-gradient(ellipse at 50% 45%,#0000 40%,#2a0a4aaa 100%)', shake: 1 },
   };
   const burstSvg = (c) => `<svg class="fx-burst" viewBox="-100 -100 200 200">${Array.from({ length: 18 }, (_, i) => { const a = (i / 18) * Math.PI * 2, w = 0.09; return `<path d="M0 0 L${Math.cos(a - w) * 100} ${Math.sin(a - w) * 100} L${Math.cos(a + w) * 100} ${Math.sin(a + w) * 100}z" fill="${c}" opacity="${i % 2 ? 0.35 : 0.6}"/>`; }).join('')}</svg>`;
   const crackSvg = () => `<svg class="fx-crack" viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="none" stroke="#fff" stroke-width=".5" opacity=".75"><path d="M50 48 30 20 22 4M50 48 78 14M50 48 92 52M50 48 70 90M50 48 34 96M50 48 6 62M30 20 12 26M78 14 96 10M70 90 88 84M6 62 4 80"/></g></svg>`;
   function moment(stage, kind, o = {}) {
     const m = M[kind]; if (!m) return; const L = document.createElement('div'); L.className = 'fx-layer'; L.style.setProperty('--fxc', m.c);
     const sparks = Array.from({ length: 26 }, (_, i) => { const a = (i / 26) * Math.PI * 2 + i, d = 260 + (i * 47) % 260; return `<i class="fx-spark" style="--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d * 0.6}px;animation-delay:${0.05 + (i % 5) * 0.03}s"></i>`; }).join('');
-    L.innerHTML = `<div class="fx-vig" style="background:${m.vig}"></div><div class="fx-flash" style="background:${m.c}"></div>${burstSvg(m.c)}<div class="fx-ring" style="border-color:${m.c}"></div>${m.crack ? crackSvg() : ''}${sparks}<div class="fx-title"><b>${o.title || m.t}</b>${(o.sub ?? m.s) ? `<i>${o.sub ?? m.s}</i>` : ''}</div>`;
+    L.innerHTML = `<div class="fx-vig" style="background:${m.vig}"></div><div class="fx-flash" style="background:${m.c}"></div>${burstSvg(m.c)}<div class="fx-ring" style="border-color:${m.c}"></div>${m.crack ? crackSvg() : ''}${sparks}<div class="fx-title"><b>${o.icon ? icon(o.icon, m.c) : ''}${o.title || m.t}</b>${(o.sub ?? m.s) ? `<i>${o.sub ?? m.s}</i>` : ''}</div>`;
     stage.appendChild(L);
     if (m.shake) { stage.classList.remove('fx-shake'); void stage.offsetWidth; stage.classList.add('fx-shake'); }
     if (o.hurt) o.hurt.classList.add('fx-hurt');

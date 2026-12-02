@@ -1,0 +1,117 @@
+<!doctype html><html><head><meta charset="utf-8"><title>FEINTCRIT1 A - 10/10: a feint that bites</title>
+<style>
+:root{--bg:#0f1218;--pan:#1a2030;--line:#2d3a57;--txt:#e9edf5;--dim:#8d99b3;--gold:#ffc83a;--red:#ff5d5d;--blue:#5aa0ff;--grn:#3ccf7a;--org:#ff9a3c;--vio:#c58cff}
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;background:var(--bg);overflow:hidden;color:var(--txt);font:16px/1.25 "Segoe UI",sans-serif}
+.plate{position:absolute;top:24px;width:560px}.me{left:36px}.him{right:36px;text-align:right}
+.plate h2{margin:0;font-size:32px}.me h2{color:var(--blue)}.him h2{color:var(--red)}.plate h2 span{font-size:15px;color:var(--dim);font-weight:600}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}.him .bar{flex-direction:row-reverse}.bar i{width:70px;font-style:normal;color:var(--dim)}
+.bar b{flex:1;height:14px;border-radius:7px;background:#232b3f;position:relative;overflow:hidden}.bar b u{position:absolute;top:0;bottom:0;left:0;border-radius:7px}.him .bar b u{left:auto;right:0}
+.bar s{text-decoration:none;width:60px;font-weight:800}
+/* hold meter: the referee's three pips, always in the plate */
+.hold{display:flex;gap:8px;align-items:center;margin-top:10px}.him .hold{justify-content:flex-end}
+.pip{width:46px;height:46px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;background:#171d2b}
+.pip.used{background:#232b3f;border-color:#55617d}.pip.warn{border-color:var(--gold);background:#3a3320}.pip.pt{border-color:var(--red);background:#3a2430}.pip.next{animation:pu 1s infinite}
+@keyframes pu{50%{box-shadow:0 0 18px var(--gold)}}
+.feintpip{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:13px;color:var(--dim)}.him .feintpip{justify-content:flex-end}
+.fp{width:30px;height:30px;border-radius:50%;border:2px solid var(--vio);display:grid;place-items:center}.fp.spent{background:var(--vio)}
+#ring{position:absolute;top:24px;left:650px;width:620px;height:330px;border-radius:16px;background:radial-gradient(ellipse at 50% 70%,#33405e 0%,#151b28 75%);border:2px solid var(--line);overflow:hidden}
+.fig{position:absolute;bottom:22px;width:120px;height:240px}
+#score{position:absolute;top:24px;left:50%;transform:translateX(-50%);display:none}
+/* the exchange strip */
+#strip{position:absolute;top:376px;left:36px;right:36px;height:330px;background:var(--pan);border:2px solid var(--line);border-radius:16px;padding:18px 22px;display:flex;gap:18px;align-items:stretch}
+.lbl{width:190px;flex:none;display:flex;flex-direction:column;justify-content:center}.lbl .t{font-size:26px;font-weight:900;line-height:1.05}.lbl .s{color:var(--dim);font-size:14px;margin-top:8px}
+.beat{flex:1;border-radius:14px;background:#141a27;border:2px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:10px;position:relative}
+.beat .n{position:absolute;top:-14px;left:14px;background:var(--bg);padding:0 8px;color:var(--dim);font-weight:800;font-size:13px}
+.card{height:150px;border-radius:12px;background:#232b3f;border-top:6px solid var(--blue);padding:10px 12px;position:relative}
+.card h3{margin:0;font-size:22px}.card .nums{display:flex;gap:14px;margin-top:6px;font-size:12px;color:var(--dim)}.card .nums b{display:block;font-size:24px;color:var(--txt)}.card .nums .c b{color:var(--gold)}
+.ghost{background:repeating-linear-gradient(135deg,#2a2140 0 14px,#231c37 14px 28px);border-top-color:var(--vio)}
+.ghost::after{content:"";position:absolute;inset:0;border-radius:12px;border:3px dashed var(--vio);opacity:.8}
+.stamp{position:absolute;right:10px;top:50%;transform:translateY(-50%) rotate(-12deg);font-weight:900;font-size:30px;letter-spacing:2px;padding:2px 12px;border:4px solid;border-radius:10px}
+.stamp.v{color:var(--vio);border-color:var(--vio)}.stamp.h{color:var(--red);border-color:var(--red);font-size:34px}
+.ans{display:flex;align-items:center;gap:10px;height:60px;border-radius:10px;background:#1d1a2b;padding:0 12px;border:2px solid #3b2f55}
+.ans.bad{border-color:var(--red);background:#2e1b22}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9px;font-weight:900;font-size:16px}
+.chip.r{background:#3a2430;color:var(--red)}.chip.y{background:#3a3320;color:var(--gold)}.chip.g{background:#1f3a2c;color:var(--grn)}.chip.v{background:#2f2547;color:var(--vio)}
+.dmg{font-size:44px;font-weight:900;color:var(--red);margin-left:auto}
+.arrow{width:46px;flex:none;display:grid;place-items:center}
+/* bottom: what changed */
+#bot{position:absolute;top:726px;left:36px;right:36px;height:330px;display:flex;gap:18px}
+.pan{background:var(--pan);border:2px solid var(--line);border-radius:16px;padding:16px 20px;flex:1}
+.pan h4{margin:0 0 10px;font-size:15px;color:var(--dim);letter-spacing:1px}
+.row{display:flex;align-items:center;gap:12px;margin:10px 0;font-size:18px}.row .big{font-size:30px;font-weight:900;width:110px}
+.read{display:flex;gap:8px;margin-top:6px}.rb{flex:1;height:130px;background:#141a27;border-radius:10px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:6px;font-size:13px;color:var(--dim)}
+.rb u{position:absolute;bottom:46px;left:20%;right:20%;border-radius:6px 6px 0 0}.rb b{color:var(--txt);font-size:15px}
+.next{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.btn{margin-top:16px;display:inline-block;padding:14px 26px;border-radius:12px;background:var(--gold);color:#10131a;font-weight:900;font-size:22px;animation:pu 1.2s infinite}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="whistle" viewBox="0 0 24 24"><path fill="currentColor" d="M3 10a6 6 0 0 0 11.6 2H21v-4h-9.5A6 6 0 0 0 3 10zm6-2.5A2.5 2.5 0 1 1 9 12.5a2.5 2.5 0 0 1 0-5z"/></symbol>
+<symbol id="hug" viewBox="0 0 24 24"><path fill="currentColor" d="M8 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm8 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM5 9h6l1 3 1-3h6l-2 11h-3l-2-6-2 6H7z"/></symbol>
+<symbol id="mask" viewBox="0 0 24 24"><path fill="currentColor" d="M3 6c3-2 15-2 18 0 0 7-3 12-9 12S3 13 3 6zm5 3a2 2 0 0 0 0 3 2 2 0 0 0 2-1.5zm8 0-2 1.5a2 2 0 0 0 2 1.5 2 2 0 0 0 0-3z"/></symbol>
+<symbol id="air" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M3 8h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 18h7"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
+<symbol id="lung" viewBox="0 0 24 24"><path fill="currentColor" d="M11 3h2v7l3 2c3 0 5 3 5 7 0 2-2 2-3 1l-5-4V9l-1-1-1 1v7l-5 4c-1 1-3 1-3-1 0-4 2-7 5-7l3-2z"/></symbol>
+<symbol id="head" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6" fill="currentColor"/><path fill="currentColor" d="M7 15h10l2 7H5z"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path fill="currentColor" d="M4 10h11V5l7 7-7 7v-5H4z"/></symbol>
+</defs></svg>
+
+<div class="plate me"><h2>YOU <span>Silk - out-fighter</span></h2>
+ <div class="bar"><i>Head</i><b><u style="width:78%;background:var(--grn)"></u></b><s>91</s></div>
+ <div class="bar"><i>Body</i><b><u style="width:86%;background:var(--grn)"></u></b><s>58</s></div>
+ <div class="bar"><i>Stamina</i><b><u style="width:52%;background:var(--gold)"></u></b><s>16</s></div>
+ <div class="feintpip"><span class="fp spent"><svg width="16" height="16" style="color:#10131a"><use href="#mask"/></svg></span> feint this round</div>
+ <div class="hold"><div class="pip"><svg width="24" height="24" style="color:#55617d"><use href="#hug"/></svg></div><div class="pip"><svg width="24" height="24" style="color:#55617d"><use href="#whistle"/></svg></div><div class="pip"><b style="color:#55617d">-1</b></div></div>
+</div>
+<div class="plate him"><h2><span>pressure - </span>IRON</h2>
+ <div class="bar"><i>Head</i><b><u style="width:41%;background:var(--red)"></u></b><s>52</s></div>
+ <div class="bar"><i>Body</i><b><u style="width:80%;background:var(--grn)"></u></b><s>55</s></div>
+ <div class="bar"><i>Stamina</i><b><u style="width:30%;background:var(--org)"></u></b><s>7</s></div>
+ <div class="feintpip">feint this round <span class="fp"></span></div>
+ <div class="hold"><div class="pip used"><svg width="24" height="24" style="color:var(--txt)"><use href="#hug"/></svg></div><div class="pip warn next"><svg width="26" height="26" style="color:var(--gold)"><use href="#whistle"/></svg></div><div class="pip pt"><b style="color:var(--red);font-size:20px">-1</b></div></div>
+</div>
+
+<div id="ring">
+ <svg class="fig" style="left:170px" viewBox="0 0 120 240"><circle cx="60" cy="34" r="22" fill="#5aa0ff"/><path d="M30 64h60l10 90H20z" fill="#3d6fb8"/><path d="M28 70 4 98l14 10 22-20z" fill="#5aa0ff"/><path d="M92 70l26 20-10 14-24-14z" fill="#5aa0ff"/><path d="M30 154h24l-4 84H34zM66 154h24l-2 84H72z" fill="#2c4f86"/></svg>
+ <svg class="fig" style="left:330px;transform:rotate(-8deg)" viewBox="0 0 120 240"><circle cx="58" cy="40" r="22" fill="#ff5d5d"/><path d="M28 70h60l10 88H18z" fill="#b84040"/><path d="M30 76 10 60l-8 14 22 16z" fill="#ff5d5d"/><path d="M88 76l20-18 10 12-22 20z" fill="#ff5d5d"/><path d="M28 158h24l-6 80H30zM64 158h24l-2 80H70z" fill="#862c2c"/></svg>
+</div>
+
+<div id="strip">
+ <div class="lbl"><div class="t" style="color:var(--vio)">FEINT<br>BITES</div><div class="s">Round 2 &middot; exchange 6</div></div>
+ <div class="beat"><span class="n">BEAT 1</span>
+  <div class="card ghost"><h3>Body Jab</h3><div class="nums"><span>hit<b>84%</b></span><span class="c">crit<b>5%</b></span><span>dmg<b>2</b></span></div><div class="stamp v">FEINT</div></div>
+  <div class="ans bad"><span class="chip r">SLIP</span><svg width="34" height="34" style="color:var(--vio)"><use href="#air"/></svg><span class="chip v"><svg width="16" height="16"><use href="#mask"/></svg> BIT</span></div>
+ </div>
+ <div class="arrow"><svg width="40" height="40" style="color:var(--vio)"><use href="#arr"/></svg></div>
+ <div class="beat"><span class="n">BEAT 2</span>
+  <div class="card" style="border-top-color:var(--blue)"><h3>Left Hook</h3><div class="nums"><span>hit<b>70%</b></span><span class="c">crit<b>25%</b></span><span>dmg<b>9</b></span></div><div class="stamp h">CRIT</div></div>
+  <div class="ans bad"><span class="chip r">SLIP</span><span class="chip y">+10 crit</span><span class="chip y">+2 dmg</span><div class="dmg">-14</div></div>
+ </div>
+ <div class="arrow"><svg width="40" height="40" style="color:var(--dim)"><use href="#arr"/></svg></div>
+ <div class="beat"><span class="n">BEAT 3</span>
+  <div class="card"><h3>Cross</h3><div class="nums"><span>hit<b>74%</b></span><span class="c">crit<b>10%</b></span><span>dmg<b>5</b></span></div></div>
+  <div class="ans"><span class="chip r">SLIP</span><span class="chip v">-15%</span><span class="chip g">47% &rarr; 32%</span><div class="dmg" style="color:var(--org)">-5</div></div>
+ </div>
+</div>
+
+<div id="bot">
+ <div class="pan"><h4>WHAT HE READS FROM YOU</h4>
+  <div class="read">
+   <div class="rb"><u style="height:48px;background:var(--vio)"></u><b>2 of 7</b>feints</div>
+   <div class="rb"><u style="height:30px;background:var(--blue)"></u><b>4</b>body first</div>
+   <div class="rb"><u style="height:62px;background:var(--blue)"></u><b>9</b>head first</div>
+  </div>
+  <div class="row" style="font-size:15px;color:var(--dim)"><svg width="20" height="20" style="color:var(--vio)"><use href="#mask"/></svg> the more you feint, the less he bites</div>
+ </div>
+ <div class="pan"><h4>THIS EXCHANGE</h4>
+  <div class="row"><span class="big" style="color:var(--red)">-19</span><svg width="26" height="26" style="color:var(--red)"><use href="#head"/></svg> his head &middot; <span class="chip r">HURT</span></div>
+  <div class="row"><span class="big" style="color:var(--vio)">-1</span><svg width="26" height="26" style="color:var(--gold)"><use href="#lung"/></svg> the feint cost</div>
+  <div class="row"><span class="big" style="color:var(--blue)">YOU</span><svg width="26" height="26" style="color:var(--blue)"><use href="#bolt"/></svg> keep the lead</div>
+ </div>
+ <div class="pan next"><h4>IF HE HOLDS</h4>
+  <div class="row"><svg width="34" height="34" style="color:var(--gold)"><use href="#hug"/></svg><span class="chip g">+4 head</span><span class="chip g">+3 stamina</span></div>
+  <div class="row"><svg width="34" height="34" style="color:var(--gold)"><use href="#whistle"/></svg><span class="chip y">WARNING</span><span style="color:var(--dim);font-size:15px">2nd hold</span></div>
+  <div class="row"><b style="color:var(--red);font-size:26px;width:34px;text-align:center">-1</b><span class="chip r">POINT</span><span style="color:var(--dim);font-size:15px">3rd hold</span></div>
+  <span class="btn">YOUR LEAD</span>
+ </div>
+</div>
+</body></html>

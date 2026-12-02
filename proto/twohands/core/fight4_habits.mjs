@@ -11,7 +11,8 @@ for (const kv of (arg.tune || '').split(',').filter(Boolean)) { const [k, v] = k
 const n = +(arg.n || 20), seed = +(arg.seed || 30), ids = arg.ids ? arg.ids.split(',') : Object.keys(POOL), base = oddsBot(1), t0 = Date.now();   /* opp=<habit>: the other corner plays that habit instead of the plain bot */
 const me = (G) => 1 - G.cur.k, has = (G, t, zone) => answers(G).find((a) => a.t === t && (!zone || a.zone === zone));
 const over = (o) => ({ lead: base.lead, answer: base.answer, react: base.react, ...o });
-const cut = (p, n) => ({ step: p.step, combo: p.combo.slice(0, n), ...(p.mv ? { mv: [...p.mv.slice(0, n), []] } : {}), ...(p.guard ? { guard: 1 } : {}) });   /* the first n punches of a plan, with the moves before them (TUNE.moves) */
+const cut = (p, n) => (p.feint && n < 2 ? { step: p.step, combo: p.combo.slice(1, 2), ...(p.mv ? { mv: [p.mv[0] || [], []] } : {}), ...(p.guard ? { guard: 1 } : {}) }   /* S594 (FEINTCRIT1-A): a feint needs 2 punches - cut to one, the feint goes and the real first punch stays */
+  : { step: p.step, combo: p.combo.slice(0, n), ...(p.mv ? { mv: [...p.mv.slice(0, n), []] } : {}), ...(p.guard ? { guard: 1 } : {}), ...(p.feint ? { feint: 1 } : {}) });   /* the first n punches of a plan, with the moves before them (TUNE.moves) */
 
 export const HABITS = {
   // he ties up every time the other man is at Close and he is the faster man (the break gives him the lead): Claude did it 4 times, 3 held

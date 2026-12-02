@@ -1,6 +1,6 @@
 // FIGHT4 check (S587): the rules of the open exchange, one fact a line.   node proto/twohands/core/fight4_check.mjs
 // Dice are forced where a rule is checked (G.r returns the roll wanted), so a line fails on the rule and never on luck.
-import { setCorner, cornerGives, CORNER, newGame, setLead, setAnswer, react, answers, planLegal, odds, dist, CARDS, POOL, TUNE, RING, rngOf, blockP, slipP } from './fight4_rules.mjs';
+import { setCorner, cornerGives, CORNER, newGame, setLead, setAnswer, react, answers, planLegal, odds, dist, CARDS, POOL, TUNE, RING, rngOf, blockP, slipP, feintPrice, clinchP } from './fight4_rules.mjs';
 import { plansOf, chooseLead, chooseAnswer, randomBot, oddsBot, BOT, pattern, habitAnswer, trustOf, cloneG } from './fight4_bots.mjs';
 let ok = 0, bad = 0;
 const t = (name, cond, extra = '') => { if (cond) ok++; else { bad++; console.log(`FAIL ${name} ${extra}`); } };
@@ -80,7 +80,7 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
   const landed = () => { const G = at(2); G.f[0].st = 10; dice(G, [50]); setLead(G, { step: 'none', combo: ['jab'] }); setAnswer(G, { t: 'none' }); return G.f[0].st; };
   t('landBack: landing more gives stamina back', landed() === 10 && sw({ landBack: 2 }, landed) === 12);
   const tied = () => { const G = at(1); G.f[0].st = G.f[1].st = 10; dice(G, [1]); setLead(G, { step: 'none', combo: ['jab'] }); setAnswer(G, { t: 'clinch' }); return [G.f[0].st, G.f[1].st, G]; };
-  t('clinchNoBack: the man who clinched gets nothing back', tied()[1] === 11 && sw({ clinchNoBack: 1 }, () => { const x = tied(); return x[0] === 13 && x[1] === 9; }));
+  t('clinchNoBack: the man who clinched gets nothing back (S594: pinned to the old clinch, clinchBack 2)', sw({ clinchBack: 2, clinchNoBack: 0, clinchHead: 0 }, () => tied()[1] === 11) && sw({ clinchBack: 2, clinchNoBack: 1, clinchHead: 0 }, () => { const x = tied(); return x[0] === 13 && x[1] === 9; }) && (() => { const a = sw({ clinchNoBack: 0 }, tied), b = sw({ clinchNoBack: 2 }, tied); return b[0] === a[0] - TUNE.clinchBack && b[1] === a[1]; })());
   const twice = () => { const G = tied()[2]; G.x = [3, 4]; G.lead = 0; dice(G, [70]); setLead(G, { step: 'none', combo: ['jab'] }); setAnswer(G, { t: 'clinch' }); return G.stats.clinch; };
   t('clinch2: his second clinch of the round holds less often', twice() === 2 && sw({ clinch2: 60 }, twice) === 1);
   t('slipFirst: the first punch is harder to slip', sw({ slipFirst: 15 }, () => { const G = at(2); return odds(G, 0, 'cross', { def: { t: 'slip' }, first: 1 }).stop === slipP(G.f[1]) - 15 && odds(G, 0, 'cross', { def: { t: 'slip' } }).stop === slipP(G.f[1]); }));
@@ -167,4 +167,16 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
   const run = () => { const G = at(3); dice(G, [1, 1, 1, 1, 1, 1, 1, 1]); setLead(G, { step: 'none', combo: ['jab', 'bjab', 'stiff'] }); setAnswer(G, { t: 'slip' }); return G; };
   withT({ slipEnd: 1 }, () => { const G = run(), n = G.log.filter((l) => l.p).length; t('slipEnd: the first slipped punch is the last one thrown', n === 1 && G.phase === 'lead', `punches ${n} phase ${G.phase}`); t('slipEnd: the lead goes to the man who slipped', G.lead === 1 && /made him miss/.test(G.log.at(-1).t), G.log.at(-1).t); });
   withT({ slipEnd: 0 }, () => { const G = run(), n = G.log.filter((l) => l.p).length; t('slipEnd off: every punch is thrown and slipped', n === 3, `punches ${n}`); }); }
+// FEINT1 (ON since S594) and FEINT2 (S594, OFF switches): the feint's price, its cap, the bite, and the revision's switches
+{ const withT = (o, fn) => { const was = {}; for (const k in o) { was[k] = TUNE[k]; TUNE[k] = o[k]; } try { return fn(); } finally { Object.assign(TUNE, was); } };
+  const fe = (ans, dd = 2) => { const G = at(dd), st0 = G.f[0].st; setLead(G, { step: 'none', combo: ['jab', 'cross'], feint: 1 }); const paid = st0 - G.f[0].st; dice(G, [1, 1, 1, 1]); setAnswer(G, ans); return [G, paid]; };
+  withT({ feint: 1, feintHalf: 0, feintPunish: 0 }, () => { const [G, paid] = fe({ t: 'slip' }); const n = G.log.find((l) => l.feint);
+    t('feint: it costs feintCost, the shown punch is not thrown, a slip bites', paid === TUNE.feintCost && n && n.bit === 1 && !G.log.some((l) => l.p && l.id === 'jab'), `paid ${paid}`);
+    const H = at(2); H.f[0].feintR = TUNE.feintCap || 1; t('feint: once a round (feintCap)', !TUNE.feintCap || !planLegal(H, { step: 'none', combo: ['jab', 'cross'], feint: 1 }));
+    t('feint: needs a second punch', !planLegal(at(2), { step: 'none', combo: ['jab'], feint: 1 })); });
+  t('feintHalf: half the shown punch, rounded up', withT({ feintHalf: 1 }, () => feintPrice('cross') === Math.ceil(CARDS.cross.cost / 2) && feintPrice('jab') === Math.ceil(CARDS.jab.cost / 2)) && withT({ feintHalf: 0 }, () => feintPrice('cross') === TUNE.feintCost));
+  t('feintAgain: the feinted card may come again', withT({ feintAgain: 0 }, () => !planLegal(at(2), { step: 'none', combo: ['jab', 'cross', 'jab'], feint: 1 })) && withT({ feintAgain: 1 }, () => planLegal(at(2), { step: 'none', combo: ['jab', 'cross', 'jab'], feint: 1 })) && withT({ feintAgain: 1 }, () => !planLegal(at(2), { step: 'none', combo: ['jab', 'cross', 'jab'] })));
+  t('feintPunish: a feint met by a block opens his counter window, light punches only', withT({ feintPunish: 1 }, () => { const [G] = fe({ t: 'block', zone: 'head' }); return G.phase === 'react' && G.win.who === 1 && G.win.kind === 'counter' && G.win.opts.filter((o) => o.t === 'counter').every((o) => CARDS[o.id].w === 1); }) && withT({ feintPunish: 0 }, () => fe({ t: 'block', zone: 'head' })[0].phase !== 'react'));
+  t('feintRefund: a hold at Close that swallows the feint gives back the once-a-round', withT({ feintRefund: 1 }, () => fe({ t: 'clinch' }, 1)[0].f[0].feintR === 0) && withT({ feintRefund: 0 }, () => fe({ t: 'clinch' }, 1)[0].f[0].feintR === 1));
+  t('holdAfterWarn: after the warning his next hold holds at P%', withT({ holdAfterWarn: 60, holdWarn: 3 }, () => clinchP({ clR: 2 }) === 60 && clinchP({ clR: 1 }) !== 60) && withT({ holdAfterWarn: 0 }, () => clinchP({ clR: 2 }) !== 60 || TUNE.clinch === 60)); }
 console.log(`FIGHT4_CHECK ok=${ok} bad=${bad}`); process.exit(bad ? 1 : 0);
