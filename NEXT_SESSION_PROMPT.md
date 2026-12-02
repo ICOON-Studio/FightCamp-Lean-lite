@@ -9,11 +9,11 @@ FABLE'S WEEKLY LIMIT WAS AT 93% (resets Thu 3 Dec 16:00): console workers and cr
 ## METHOD (S595, KICKSPEC1, his idea): A SPECIAL MOVE IS WORTH WHAT THE ANSWERS TO IT ARE. A long punch for the kicker fed the boxer's slip-and-counter (no better); the same punch as a FAKED KICK (slip / roll do nothing, kick answers are the wrong read, only Block high stops it) took boxer v kicker 62 -> 56. Each style needs three cards it can use where it fights.
 
 ## S596: DO THESE FIRST
-00. THE PAGE SERVER (8797) DOES NOT COME BACK BY ITSELF - no scheduled task or tool starts it (S595: it was down, he saw an empty
-   ring: "where is the fighters"). First thing: `curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8797/fight4.html`; if not 200,
-   `python proto/cardgame/serve.py 8797 twohands` through run_in_terminal (title "fight page server 8797") and tell him never to
-   close that tab. Asked him whether to make it a hidden scheduled task like the ops board - act on his answer. New test with the
-   pictures ON: `python proto/twohands/tools/fight4_page_ring.py <out> 40 31 [tune]` (the ring is never empty; it clicks CONTINUE).
+00. THE PAGE SERVER (8797) IS A HIDDEN SCHEDULED TASK NOW: "FightCamp Page Server" (S595, his "Yes, make it" after an empty ring:
+   "where is the fighters" - the server had run in a terminal window that got closed). Definition `ops/Tools/page_server_task.xml` (a copy
+   of the ops board's: logon, boot, every 5 minutes, IgnoreNew). Down? `Start-ScheduledTask -TaskName "FightCamp Page Server"`. Never
+   start `serve.py 8797` in a terminal tab again (the port would be taken). The page also says so in the ring when pictures cannot load.
+   New test with the pictures ON: `python proto/twohands/tools/fight4_page_ring.py <out> 40 31 [tune]` (the ring is never empty).
 0. HIS LINE AFTER THE HANDOVER (he played v0.595.3): "i think fighters should start at middle position not long". Built as a switch,
    `startD` (3 = Long, today; 2 = Mid), v0.595.4, try link http://127.0.0.1:8797/fight4.html?tune=startD:2 (page test 3 bouts, 0
    errors). NOT the default: the PC was RED on memory, nothing was measured. FIRST JOB when the watchdog is not RED: 4 seeds on
