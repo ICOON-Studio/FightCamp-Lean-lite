@@ -5,8 +5,8 @@
 //    answer a level-1 defender gives to each first punch; as defender it works out the combinations a level-1 leader likes.
 //  random: any legal option. LINES: fixed never-thinking lines (the floor: under 10% or the choices do not matter).
 // It never reads the hidden punches: every look-ahead of the defender replaces them with its own guess first.
-import { CARDS, TUNE, RING, rngOf, dist, onRopes, stepsOf, punchesAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, dmgOf, seenKey, reaches, distAt } from './fight4_rules.mjs';
-export const BOT = { N: 60, K: 6, M: 6, noise: 0.1, lead: 4, kd: 12, pos: 0.3, ropes: 2, pts: 2, prior: 1, see: 4, pb: 1, pr: 1, gen: 8, genR: 0, trust: 2, posSample: 0, posNext: 0, posTurn: 0 };   /* gen 8, genR 0, trust 2 since S589 (measured, ops/research/FIGHT4HOLE_S589.md): the bot carries 'he blocks where the first punch goes' over to every kind of first punch (gen), not 'he makes the right read' (genR: with it the counter-puncher fell to 41% on the two-step bot), and the two-step bot leans on his habits once its model of him keeps missing (trust). A man who blocks the shown place every time: 65-88% v the pressure fighter before, 46-64% now. see (S588): what he answered to THIS kind of first punch counts `see` times what he answered overall (0 = the S587 bot, which a man who always blocks where the first punch goes beat 80-95% as the pressure fighter's opponent) */
+import { CARDS, TUNE, RING, rngOf, dist, onRopes, stepsOf, punchesAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, dmgOf, seenKey, reaches, distAt, hurtHead, hurtBody, slipCost } from './fight4_rules.mjs';
+export const BOT = { N: 60, K: 6, M: 6, noise: 0.1, lead: 4, kd: 12, pos: 0.3, ropes: 2, pts: 2, prior: 1, see: 4, pb: 1, pr: 1, gen: 8, genR: 0, trust: 2, posSample: 0, posNext: 0, posTurn: 0, stVal: 0, breathVal: 0 };   /* gen 8, genR 0, trust 2 since S589 (measured, ops/research/FIGHT4HOLE_S589.md): the bot carries 'he blocks where the first punch goes' over to every kind of first punch (gen), not 'he makes the right read' (genR: with it the counter-puncher fell to 41% on the two-step bot), and the two-step bot leans on his habits once its model of him keeps missing (trust). A man who blocks the shown place every time: 65-88% v the pressure fighter before, 46-64% now. see (S588): what he answered to THIS kind of first punch counts `see` times what he answered overall (0 = the S587 bot, which a man who always blocks where the first punch goes beat 80-95% as the pressure fighter's opponent) */
 // where he stands: what his three best punches from here are worth, less what the other man's are (a one-step look-ahead cannot see the next exchange's range)
 const threat = (G, k) => punchesAt(G, k, dist(G)).map((id) => (dmgOf(G.f[k], CARDS[id]) * CARDS[id].hit) / 100).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
 const pos = (G, k) => threat(G, k) - threat(G, 1 - k);
@@ -17,7 +17,43 @@ export function cloneG(G, seed) { const c = G.cur;
   return { ...G, r: rngOf(seed), sim: 1, f: G.f.map((f) => ({ ...f })), x: [...G.x], score: [...G.score], kds: [...G.kds], kdR: [...G.kdR], roundDealt: [...G.roundDealt], pts: [...G.pts], flipAt: 0,
     cur: c && { ...c, combo: [...c.combo], ans: c.ans && { ...c.ans }, thrown: [...c.thrown], landed: [...c.landed], prevJab: [...c.prevJab], bodyHit: [...c.bodyHit] }, win: G.win && { ...G.win } }; }
 const worth = (f) => f.head + 0.8 * f.body + 0.3 * f.gm + 0.5 * f.st;
-export function value(G, C, k) { const d = (i) => worth(C.f[i]) - worth(G.f[i]);
+// ---- ST1 (S591) OFF switches: the stamina-budget instrument. Both default 0 = the S587 bot, unchanged. ----
+// stVal > 0 replaces the flat 0.5 a point: the stamina a man would have LEFT is priced by what it buys NEXT
+// exchange - his best affordable combination of punches (nextThreat, real odds) plus his best affordable ANSWER,
+// the damage it stops of the other man's best punch (Block high/low, Slip, Roll; a trade is his lead, a clinch
+// and a step back stop nothing measurable here). Each state is priced at the range it leaves the next exchange
+// at, so one more point is worth exactly what it adds there: most near the cost of his best lead (a Slip / Block
+// is the cheap threshold), nothing once the tank already funds everything (least when he is full), and the
+// tired / gassed / fresh breakpoints of odds() are priced too. The pre-exchange state is priced once per decision
+// (it cancels between the two men within one decision); the post-exchange state is what the plan is charged for.
+let buyCache = null;
+// the highest stamina the curve can tell apart: above it no affordability or breakpoint of odds() changes
+// (the dearest combination costs 8; with fresh on, the +crit for a man above two thirds of his tank is priced too,
+// so the clamp must sit above that threshold - under PLAN it is the biggest breakpoint left in the tank).
+const buySat = (f) => Math.max(8, Math.floor((2 / 3) * f.stMax) + 1);
+function buyKey(G, i, d) { const f = G.f[i], o = G.f[1 - i];
+  return [i, d, f.id, o.id, Math.min(f.st, buySat(f)), Math.min(o.st, buySat(o)), f.gm, +onRopes(G, i), +onRopes(G, 1 - i),
+    +(f.st <= TUNE.tired), +(o.st <= TUNE.tired), +hurtHead(f), +hurtBody(f), +hurtHead(o), +hurtBody(o),
+    +!!f.broken, +!!o.broken, +!!f.covered, +!!o.covered, TUNE.fresh ? +(f.st > (2 / 3) * f.stMax) : 0,
+    TUNE.leadCrit ? f.leadStreak : 0, TUNE.slipDull ? (f.slipRun || 0) : 0].join('/'); }
+export function buyOf(G, i, d = dist(G)) { const f = G.f[i], o = G.f[1 - i], view = G.cur ? { ...G, cur: null } : G;
+  const lead = nextThreat(view, i, d); let ans = 0;
+  const A = []; if (f.st >= 1 && !f.broken && f.gm > 0) A.push({ t: 'block', zone: 'head' }, { t: 'block', zone: 'body' });
+  { const sc = slipCost(f); if (f.st >= sc) A.push({ t: 'slip' }, { t: 'roll' }); }
+  for (const a of A) { let best = 0;
+    for (const id of punchesAt(view, 1 - i, d)) { if (CARDS[id].cost > o.st) continue;
+      const od = odds(view, 1 - i, id, { d, def: a }); if (!od.reach) continue;
+      best = Math.max(best, (od.stop / 100) * (((od.hit - od.crit) * od.dmg + od.crit * od.critDmg) / 100)); }
+    if (best > ans) ans = best; }
+  return lead + ans; }
+function stBuyOf(G, i, d) { const key = buyKey(G, i, d); let v = buyCache?.get(key); if (v === undefined) { v = buyOf(G, i, d); if (buyCache) { if (buyCache.size > 40000) buyCache.clear(); buyCache.set(key, v); } } return v; }
+// the breath (stBreath, S591): take it when the value of the points it gives beats the value of his best lead -
+// the gain is priced by the same buy curve, the lead he gives up by nextThreat at the range he stands at.
+export function breathEdge(G, k) { const f = G.f[k], st = Math.min(f.stMax, f.st + TUNE.breathe), d = dist(G);
+  const full = { ...G, cur: null, f: G.f.map((x, j) => (j === k ? { ...x, st } : x)) };
+  return stBuyOf(full, k, d) - stBuyOf(G, k, d) - nextThreat(G.cur ? { ...G, cur: null } : G, k, d); }
+export function value(G, C, k) { const d = (i) => { const w = worth(C.f[i]) - worth(G.f[i]); if (!BOT.stVal || C.over) return w;
+    return w - 0.5 * (C.f[i].st - G.f[i].st) + BOT.stVal * (stBuyOf(C, i, dist(C)) - stBuyOf(G, i, dist(G))); };
   return d(k) - d(1 - k) + (C.over ? (C.winner === k ? 100 : C.winner < 0 ? 0 : -100) : BOT.lead * (C.lead === k ? 1 : -1))
     + BOT.kd * ((C.kds[k] - G.kds[k]) - (C.kds[1 - k] - G.kds[1 - k])) + BOT.pts * ((C.pts[k] - G.pts[k]) - (C.pts[1 - k] - G.pts[1 - k])) + BOT.pos * (pos(C, k) - pos(G, k)) - BOT.ropes * (onRopes(C, k) ? 1 : 0)
     + (!C.over && BOT.posNext ? BOT.posNext * (nextPosition(C, k) - nextPosition(G, k)) : 0)
@@ -130,12 +166,14 @@ const TR = new WeakMap();
 export function trustOf(G, k) { const o = 1 - k; let t = TR.get(G); if (!t) TR.set(G, (t = [{ hit: 0, n: 0, pred: null }, { hit: 0, n: 0, pred: null }])); const tr = t[k], p = tr.pred;
   if (p) { if (G.hab[o].n > p.tot) { tr.n++; if (((G.hab[o].see[p.sk] || {})[p.key] || 0) > p.c) tr.hit++; } tr.pred = null; }
   return tr; }
-export function chooseLead(G, r, level = 1) { if (!G.sim && (BOT.posNext || BOT.posTurn)) positionCache = new Map(); const k = G.lead, all = plansOf(G), plans = BOT.posSample && TUNE.moves ? positionCandidates(G, all, r) : TUNE.moves ? [...some(all.filter(plain), BOT.N, r), ...some(all.filter((p) => !plain(p)), BOT.N >> 1, r)] : some(all, BOT.N, r), seeds = [], us = [], memo = new Map(); for (let i = 0; i < BOT.K; i++) { seeds.push(seedOf(r)); us.push(r()); }
+export function chooseLead(G, r, level = 1) { if (!G.sim && (BOT.posNext || BOT.posTurn || BOT.stVal || BOT.breathVal)) { positionCache = new Map(); buyCache = new Map(); } const k = G.lead, all = plansOf(G), plans = BOT.posSample && TUNE.moves ? positionCandidates(G, all, r) : TUNE.moves ? [...some(all.filter(plain), BOT.N, r), ...some(all.filter((p) => !plain(p)), BOT.N >> 1, r)] : some(all, BOT.N, r), seeds = [], us = [], memo = new Map(); for (let i = 0; i < BOT.K; i++) { seeds.push(seedOf(r)); us.push(r()); }
   const tr = level > 1 && BOT.trust && !G.sim ? trustOf(G, k) : null, pm = tr ? ((2 / 3) * (tr.hit + BOT.trust)) / (tr.n + BOT.trust) : -1;
   let best = { step: 'none', combo: [] }, bv = -1e9, bf = null;
   for (const p of plans) { let fixed = null;
     if (level > 1 && p.combo.length) { const key = p.step + p.combo[0] + p.combo.length + (p.mv && TUNE.moves ? p.mv.join('|') : '') + (p.guard ? 'g' : ''); if (!memo.has(key)) { const C = cloneG(G, seedOf(r)); C.hab = G.hab; setLead(C, p); memo.set(key, C.phase === 'answer' ? chooseAnswer(C, r, 1) : null); } fixed = memo.get(key); }
-    const v = leadValue(G, p, k, seeds, us, fixed, pm) + (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = p; bf = fixed; } }
+    let v = leadValue(G, p, k, seeds, us, fixed, pm);
+    if (BOT.breathVal && !p.combo.length && !(p.mv && p.mv[0].length)) v += BOT.breathVal * breathEdge(G, k);   /* stBreath: the points the breath gives must beat the best lead it hands over */
+    v += (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = p; bf = fixed; } }
   if (tr && bf && best.combo.length) { const sk = seenKey(best.combo[0]), key = ansKey(bf); tr.pred = { sk, key, c: (G.hab[1 - k].see[sk] || {})[key] || 0, tot: G.hab[1 - k].n }; }
   return best; }
 
@@ -148,11 +186,11 @@ function likelyCombos(G, r) { const cur = G.cur, k = cur.k, f = G.f[k], seen = c
   return rated.slice(0, 3).map((x) => x[1]); }
 function scenarios(G, r, level, n) { const sc = []; if (level > 1 && G.cur.combo.length > (G.cur.i || 1)) { const top = likelyCombos(G, r); for (let i = 0; i < n; i++) sc.push((i < n / 2 ? top[0] : i < (5 * n) / 6 ? top[1] : null) || guessCombo(G, r)); }
   else for (let i = 0; i < n; i++) sc.push(guessCombo(G, r)); return sc.filter(Boolean); }
-export function chooseAnswer(G, r, level = 1) { if (!G.sim && (BOT.posNext || BOT.posTurn)) positionCache = new Map(); const cur = G.cur, o = 1 - cur.k, sc = scenarios(G, r, level, BOT.K), seeds = sc.map(() => seedOf(r)); let best = { t: 'none' }, bv = -1e9;
+export function chooseAnswer(G, r, level = 1) { if (!G.sim && (BOT.posNext || BOT.posTurn || BOT.stVal || BOT.breathVal)) { positionCache = new Map(); buyCache = new Map(); } const cur = G.cur, o = 1 - cur.k, sc = scenarios(G, r, level, BOT.K), seeds = sc.map(() => seedOf(r)); let best = { t: 'none' }, bv = -1e9;
   for (const a of answers(G)) { let v = 0; for (let i = 0; i < sc.length; i++) { const C = cloneG(G, seeds[i]); C.cur.combo = [...sc[i]]; setAnswer(C, a); v += value(G, settle(C), o); }
     v = v / sc.length + (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = a; } }
   return best; }
-export function chooseReact(G, r, level = 1) { if (!G.sim && (BOT.posNext || BOT.posTurn)) positionCache = new Map(); const w = G.win, hidden = w.who !== G.cur.k, sc = hidden ? scenarios(G, r, level, BOT.M) : Array(BOT.M).fill(G.cur.combo), seeds = sc.map(() => seedOf(r)); let best = w.opts[w.opts.length - 1], bv = -1e9;
+export function chooseReact(G, r, level = 1) { if (!G.sim && (BOT.posNext || BOT.posTurn || BOT.stVal || BOT.breathVal)) { positionCache = new Map(); buyCache = new Map(); } const w = G.win, hidden = w.who !== G.cur.k, sc = hidden ? scenarios(G, r, level, BOT.M) : Array(BOT.M).fill(G.cur.combo), seeds = sc.map(() => seedOf(r)); let best = w.opts[w.opts.length - 1], bv = -1e9;
   for (const c of w.opts) { let v = 0; for (let i = 0; i < sc.length; i++) { const C = cloneG(G, seeds[i]); C.cur.combo = [...sc[i]]; react(C, c); v += value(G, settle(C), w.who); }
     v = v / sc.length + (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = c; } }
   return best; }

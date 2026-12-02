@@ -43,6 +43,9 @@ export const HABITS = {
   trader: over({ answer: (G, r) => { const a = base.answer(G, r); return a.t === 'trade' ? a : has(G, 'trade') || a; } }),
   // the corner (S590, tune=corner:1): the same pick every break, against a man whose corner picks by the rule of thumb (cornerAuto). One far over 50% = that pick is simply the best one
   cornerLegs: over({ corner: () => 'legs' }), cornerBody: over({ corner: () => 'body' }), cornerCut: over({ corner: () => 'cut' }),
+  // not a habit (S591, only with only=_fair / opp=_fair): the PLAIN level-1 bot on both corners, so a logged bout
+  // (log=<ids>) is the house bot against itself - the clean read of where it spends itself empty under a tune.
+  _fair: over({}),
 };
 
 // Telemetry never draws random numbers and never changes a decision. audit=1 prints the
@@ -73,7 +76,7 @@ function bout(a, b, s, bots, rec, house) { const G = newGame(a, b, s), r = [rngO
 if (process.argv[1] && process.argv[1].endsWith('fight4_habits.mjs')) {
   const pc = (x, y) => `${Math.round((100 * x) / Math.max(1, y))}%`; let i = 0;
   console.log(`FIGHT4_HABITS n=${n} seed=${seed} tune=${arg.tune || '-'} (each habit on the level-1 bot v ${arg.opp || 'the plain level-1 bot'}; bar 42-58)`);
-  for (const h of (arg.only ? arg.only.split(',') : Object.keys(HABITS))) { const habitStart = Date.now(), W = {}; let w = 0, m = 0, early = 0; const rec = { punches: 0, steps: 0, leads: 0, changes: 0, ms: 0, maxMs: 0, decisions: 0, styles: {} };
+  for (const h of (arg.only ? arg.only.split(',') : Object.keys(HABITS).filter((x) => !x.startsWith('_')))) { const habitStart = Date.now(), W = {}; let w = 0, m = 0, early = 0; const rec = { punches: 0, steps: 0, leads: 0, changes: 0, ms: 0, maxMs: 0, decisions: 0, styles: {} };
     for (const a of ids) for (const b of ids) { if (a === b) continue; for (let j = 0; j < n; j++) { if (arg.bouts && m >= +arg.bouts) continue; const s = seed * 3000 + i++, k = j % 2, OPP = arg.opp ? HABITS[arg.opp] : base, G = bout(k ? b : a, k ? a : b, s, k ? [OPP, HABITS[h]] : [HABITS[h], OPP], rec, 1 - k), v = G.winner === k ? 1 : G.winner < 0 ? 0.5 : 0;
       if (arg.log && W[a] === undefined && (arg.log === '1' || arg.log === a + ',' + b)) console.log(G.log.map((l) => `  R${l.r}.${l.x} ${l.t} [st ${l.s[0][2]}/${l.s[1][2]} g ${l.s[0][3]}/${l.s[1][3]}]`).join(String.fromCharCode(10)));
       w += v; m++; W[a] ||= {}; W[a][b] ||= [0, 0]; W[a][b][0] += v; W[a][b][1]++; if (!G.how.startsWith('the judges')) early++; } }
