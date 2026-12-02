@@ -1,0 +1,7 @@
+CALLS seed=4 n=60 (calls 2 a round, 3 exchanges each)
+silk v iron: no calls 51.7 | with calls 58.3 | worth 6.7 points, 4.1 calls a bout
+silk v ghost: no calls 56.7 | with calls 51.7 | worth -5.0 points, 4.3 calls a bout
+iron v silk: no calls 63.3 | with calls 56.7 | worth -6.7 points, 3.7 calls a bout
+iron v ghost: no calls 51.7 | with calls 63.3 | worth 11.7 points, 4.3 calls a bout
+ghost v silk: no calls 63.3 | with calls 48.3 | worth -15.0 points, 3.8 calls a bout
+ghost v iron: no calls 48.3 | with calls 45.0 | worth -3.3 points, 3.6 calls a bout

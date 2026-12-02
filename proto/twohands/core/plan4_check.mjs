@@ -1,5 +1,6 @@
 // PLAN4 check (S594, PLANWATCH1): the plan greybox, one fact a line.   node proto/twohands/core/plan4_check.mjs
 import { newBout, playBout, stepBout, forkBout, realize, leadKind, ansKind, menuOf, randomPlan, mutate, FIELD, PT, COACH, ROWS, rowOf, winOf, L } from './plan4_rules.mjs';
+import * as P4 from './plan4_rules.mjs';
 import { newGame, setLead, planLegal, dist, POOL, TUNE, CARDS, rngOf } from './fight4_rules.mjs';
 import { oddsBot } from './fight4_bots.mjs';
 let ok = 0, bad = 0; const t = (name, c, x = '') => { if (c) ok++; else { bad++; console.log('FAIL ' + name + ' ' + x); } };
@@ -41,4 +42,38 @@ t('POOL and TUNE unchanged after the bouts', JSON.stringify(POOL) === pool0 && J
 { const B = newBout('silk', 'ghost', 14, [{ bot: oddsBot(1) }, { plan: FIELD.ghost[1] }]); playBout(B); t('a fight4 bot in one corner, a plan in the other', B.G.over); }
 // 12 a mutation keeps the plan legal to play
 { const r = rngOf(3); let p = randomPlan('ghost', r), err = ''; for (let i = 0; i < 40; i++) p = mutate(p, r); try { playBout(newBout('ghost', 'silk', 15, [{ plan: p }, { plan: FIELD.silk[2] }])); } catch (e) { err = e.message; } t('a mutated plan plays', !err, err); }
+// ---- ROUND 2 (PLANWATCH2): each line is red on the round-1 code (no switch, or no playCard / ROUND2 there) ----
+{ const keep = { ...PT }; Object.assign(PT, P4.ROUND2 || { r2missing: 1 }); const R = (a, def) => ({ a, b: null, def }), flat = (id, def) => ({ id, rows: { long: R(L(['jab', 'cross']), def), mid: R(L(['jab', 'cross']), def), close: R(L(['jab', 'hook']), def) }, when: null });
+  try {
+    // r2.1 feet out of the rows: no lead on the menu carries a step
+    t('r2 feet: the menu rows carry no feet', ROWS.every((w) => menuOf('silk', w).every((x) => !x.pre && !x.post)));
+    // r2.2 his instinct moves the feet: the out-fighter at Mid throws his row and steps back out after it (no step in the row)
+    { const B = newBout('silk', 'iron', 21, [{ plan: flat('silk', 'block'), skill: 1 }, { plan: flat('iron', 'block'), skill: 1 }]); B.G.lead = 0; B.G.x = [3, 5]; stepBout(B); const mv = B.G.cur && B.G.cur.mv;
+      t('r2 feet: the out-fighter at Mid steps back out after his row (instinct)', mv && mv[mv.length - 1].includes('back'), JSON.stringify(mv)); }
+    // r2.3 the fighter answers: skill 1 and no habit = his own look-ahead every time
+    PT.moments = 0; PT.calls = 0; { let look = 0, n = 0; for (let s = 0; s < 6; s++) { const B = newBout('iron', 'ghost', 30 + s, [{ plan: flat('iron', 'block') }, { plan: flat('ghost', null), skill: 1 }]); let g = 0;
+        while (!B.G.over && g++ < 200) { const ans = B.G.phase === 'answer' && B.G.cur.k === 0; stepBout(B); if (ans) { n++; if (B.P.dec[1] === 'look') look++; } } }
+      t('r2 answers: skill 1, no habit -> his own look-ahead answers', n > 10 && look === n, look + '/' + n); }
+    // r2.4 the habit tilts, never rules at skill 1; at skill 0 it is all he has
+    { let hi = 0, n = 0; const B = newBout('iron', 'ghost', 40, [{ plan: flat('iron', 'block') }, { plan: flat('ghost', 'high'), skill: 0 }]); let g = 0;
+      while (!B.G.over && g++ < 400) { const f = B.G.f[1], ans = B.G.phase === 'answer' && B.G.cur.k === 0 && f.st >= 1 && !f.broken && f.gm > 0, l0 = B.G.log.length; stepBout(B); if (ans) { n++; if (B.G.log.slice(l0).some((x) => /Ghost answers: Block high/.test(x.t))) hi++; } }
+      t('r2 habit: at skill 0 he answers with his habit (Hands high)', n > 5 && hi === n, hi + '/' + n); }
+    PT.moments = 1; PT.calls = 2;
+    // r2.5 reads are cut: his attributes never move from a read
+    { let rm = 0; for (let s = 0; s < 20; s++) { const B = newBout('silk', 'ghost', 60 + s, [{ plan: FIELD.silk[0] }, { plan: FIELD.ghost[0] }]); playBout(B); rm = Math.max(rm, B.P.readsMax); } t('r2 reads cut: no read in 20 bouts', rm === 0, rm); }
+    // r2.6 a coach card lasts the rest of the round, cardMin at least (it runs on into the next round)
+    { const B = newBout('ghost', 'iron', 70, [{ plan: FIELD.ghost[0] }, { plan: FIELD.iron[0] }]); while (B.G.ex < 8 && !B.G.over) stepBout(B); P4.playCard(B, 0, 'tight'); const r0 = B.G.round;
+      t('r2 card: played at the 9th exchange it lasts 4', B.P.ov[0] && B.P.ov[0].left === 4, JSON.stringify(B.P.ov[0])); t('r2 card: Tighten up adds defence while it runs', B.G.f[0].a.defence === POOL.ghost.a.defence + P4.CC.def);
+      let g = 0; while (!B.G.over && B.G.round === r0 && g++ < 400) stepBout(B); t('r2 card: it runs on into the next round', B.G.round === r0 + 1 && B.P.ov[0] && B.P.ov[0].card === 'tight', JSON.stringify(B.P.ov[0]));
+      g = 0; while (!B.G.over && B.P.ov[0] && g++ < 400) stepBout(B); stepBout(B); t('r2 card: then his defence is his own again', B.G.f[0].a.defence === POOL.ghost.a.defence, B.G.f[0].a.defence); }
+    // r2.7 a card DOES a fight4 thing at once: Breathe gives stamina, Hands up mends a broken guard
+    { const B = newBout('iron', 'silk', 71, [{ plan: FIELD.iron[0] }, { plan: FIELD.silk[0] }]); const f = B.G.f[0]; f.st = 2; f.gm = 0; f.broken = 1; P4.playCard(B, 0, 'breathe'); t('r2 card: Breathe gives stamina at once', f.st === 2 + P4.CC.st, f.st);
+      P4.playCard(B, 0, 'hands'); t('r2 card: Hands up mends the guard', f.gm === TUNE.gmax && !f.broken); }
+    // r2.8 the moments: 2 a round a corner at most, and they come
+    { let mm = 0, tot = 0; for (let i = 0; i < 60; i++) { const B = newBout(IDS[i % 3], IDS[(i + 1) % 3], 80 + i, [{ plan: FIELD[IDS[i % 3]][i % 3] }, { plan: FIELD[IDS[(i + 1) % 3]][(i + 2) % 3] }]); playBout(B); mm = Math.max(mm, ...B.P.momN); tot += B.P.momN[0] + B.P.momN[1]; }
+      t('r2 moments: never past 2 a round a corner', mm <= 2 * TUNE.rounds, mm); t('r2 moments: 2+ a bout a corner on average', tot / 120 >= 2, (tot / 120).toFixed(2)); }
+    // r2.9 information: told the opener, at skill 0 he answers it right (slip the straight)
+    { const B = newBout('iron', 'ghost', 90, [{ plan: flat('iron', 'block'), skill: 1 }, { plan: flat('ghost', 'high'), skill: 0, info: 1 }]); B.G.lead = 0; B.G.x = [3, 5]; stepBout(B); const ok1 = B.G.phase !== 'answer' ? false : (stepBout(B), B.G.log.some((x) => /answers: Slip/.test(x.t)));
+      t('r2 info: told a straight is coming he slips it', ok1); }
+  } catch (e) { t('r2 rules exist', false, e.message); } finally { for (const k of Object.keys(PT)) if (!(k in keep)) delete PT[k]; Object.assign(PT, keep); } }
 console.log('PLAN4_CHECK ok=' + ok + ' bad=' + bad);

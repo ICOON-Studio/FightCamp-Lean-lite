@@ -3,12 +3,13 @@
 // Outputs go to ops/research/s594_plan4/ (the climbed plans: best_<me>_<vs>.txt, JSON).
 import os from 'node:os'; os.setPriority(os.constants.priority.PRIORITY_LOW);
 import fs from 'node:fs';
-import { newBout, playBout, forkBout, FIELD, randomPlan, mutate, planKey, PT, COACH, winOf, ROWS, DEF_N } from './plan4_rules.mjs';
+import { newBout, playBout, forkBout, FIELD, randomPlan, mutate, planKey, PT, COACH, COACH2, DECK, ROUND2, CC, playCard, winOf, ROWS, DEF_N } from './plan4_rules.mjs';
 import { rngOf, POOL, CARDS } from './fight4_rules.mjs';
 import { oddsBot } from './fight4_bots.mjs';
 const arg = Object.fromEntries(process.argv.slice(2).map((x) => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1)]; }));
-for (const kv of (arg.tune || '').split(',').filter(Boolean)) { const [k, v] = kv.split(':'); PT[k] = isNaN(+v) ? v : +v; }
-const OUT = new URL('../../../ops/research/s594_plan4/', import.meta.url), mode = arg.mode || 'trial', seed = +(arg.seed || 1), n = +(arg.n || 60), IDS = Object.keys(POOL), t0 = Date.now();
+if (+(arg.r2 ?? 1)) Object.assign(PT, ROUND2);   /* PLANWATCH2: round 2 is the default; r2=0 = the round-1 rules */
+for (const kv of (arg.tune || '').split(',').filter(Boolean)) { const [k, v] = kv.split(':'); if (k.startsWith('cc.')) CC[k.slice(3)] = +v; else PT[k] = isNaN(+v) ? v : +v; }
+const OUT = new URL('../../../ops/research/' + (arg.dir || 's594_plan4b') + '/', import.meta.url), mode = arg.mode || 'trial', seed = +(arg.seed || 1), n = +(arg.n || 60), IDS = Object.keys(POOL), t0 = Date.now();
 fs.mkdirSync(OUT, { recursive: true });
 const pc = (x) => (100 * x).toFixed(1);
 const bestOf = (me, vs) => { try { return JSON.parse(fs.readFileSync(new URL('best_' + me + '_' + vs + '.txt', OUT), 'utf8')); } catch { return null; } };
@@ -17,18 +18,21 @@ export function bout(meId, himId, meSide, himSide, s, c, hooks) { if (typeof meS
 // my plan against a field: every field plan, both corners, n bouts each (common seeds base..)
 export function vsField(meId, mySide, field, nEach, base) { let w = 0, m = 0; for (let f = 0; f < field.length; f++) for (let j = 0; j < nEach; j++) { const c = j % 2, s = base + f * 1000 + j; w += bout(meId, field[f].id, typeof mySide === 'function' ? mySide(s) : mySide, { plan: field[f] }, s, c).w; m++; } return w / m; }
 const fieldOf = (vs, extra = []) => (vs === 'all' ? [...IDS.flatMap((i) => FIELD[i]), ...extra] : [...FIELD[vs], ...extra.filter((p) => p.id === vs)]);
-function climb(me, field, iters, nEach, r) { let cur = null, cv = -1; const cands = [...FIELD[me], ...Array.from({ length: 16 }, () => randomPlan(me, r))];
-  for (const p of cands) { const v = vsField(me, { plan: p }, field, nEach, 5000); if (v > cv) { cv = v; cur = p; } }
+function climb(me, field, iters, nEach, r, tb = 5000) { let cur = null, cv = -1; const cands = [...FIELD[me], ...Array.from({ length: 16 }, () => randomPlan(me, r))];
+  for (const p of cands) { const v = vsField(me, { plan: p }, field, nEach, tb); if (v > cv) { cv = v; cur = p; } }
   const seen = new Set([planKey(cur)]);
-  for (let i = 0; i < iters; i++) { const q = mutate(cur, r), k = planKey(q); if (seen.has(k)) continue; seen.add(k); const v = vsField(me, { plan: q }, field, nEach, 5000); if (v >= cv) { cv = v; cur = q; } }
+  for (let i = 0; i < iters; i++) { const q = mutate(cur, r), k = planKey(q); if (seen.has(k)) continue; seen.add(k); const v = vsField(me, { plan: q }, field, nEach, tb); if (v >= cv) { cv = v; cur = q; } }
   return { plan: cur, v: cv }; }
 export const sayPlan = (p) => ROWS.map((row) => { const R = p.rows[row], l = (x) => (x ? (x.pre > 0 ? 'in'.repeat(1).replace('in', x.pre > 1 ? 'in+in ' : 'in ') : x.pre < 0 ? 'back ' : '') + (x.combo.length ? x.combo.join('-') : 'wait') + (x.post ? ' +back' : '') + (x.guard ? ' [guard]' : '') + (x.feint ? ' [feint]' : '') : ''); return row + ': ' + l(R.a) + (R.b ? ' / then ' + l(R.b) : '') + ' | def ' + R.def; }).join('; ') + '; when ' + (p.when ? p.when.join(' -> ') : '-');
 const log = []; const say = (s) => { console.log(s); log.push(s); };
 const save = (name) => fs.writeFileSync(new URL(name, OUT), log.join('\n') + '\n');
 
-if (mode === 'trial') { for (const [a, b, s] of [['silk', 'iron', 1], ['ghost', 'silk', 2]]) { const B = newBout(a, b, s, [{ plan: FIELD[a][0] }, { plan: FIELD[b][1] }]); playBout(B);
+if (mode === 'trial') { for (const [a, b, s] of [['silk', 'iron', 1], ['ghost', 'silk', 2]]) { const B = newBout(a, b, s, [{ plan: FIELD[a][0] }, { plan: FIELD[b][1] }]), dec = {};
+    const hk = { moment: [0, 1].map(() => (B2, i, kind, hand) => { const c = hand[0]; B2.G.log.push({ r: B2.G.round, x: B2.G.ex + 1, d: B2.G.x[1] - B2.G.x[0], t: '   MOMENT ' + B2.G.f[i].n + ' (' + kind + '), hand ' + hand.join('/') + ' -> plays ' + c }); return c; }) };
+    while (!B.G.over) { const ph = B.G.phase, who = ph === 'lead' ? B.G.lead : ph === 'answer' ? 1 - B.G.cur.k : -1; stepBout(B, hk); if (who >= 0 && B.P.dec[who]) { const key = B.G.f[who].n + ' ' + ph + ':' + B.P.dec[who]; dec[key] = (dec[key] || 0) + 1; } } playBout(B, hk);
     say('=== ' + a + ' (' + FIELD[a][0].n + ') v ' + b + ' (' + FIELD[b][1].n + '): ' + (B.G.winner < 0 ? 'draw' : B.G.f[B.G.winner].n) + ' by ' + B.G.how);
     for (const l of B.G.log) say('  R' + l.r + '.' + l.x + ' ' + ['', 'Close', 'Mid', 'Long', 'Out'][l.d] + ': ' + l.t);
+    say('  decisions: ' + JSON.stringify(dec) + ' | moments ' + JSON.stringify(B.P.momK));
     say('  plan state: won ' + B.P.won + ', longest run ' + B.P.runMax + ', reads max ' + B.P.readsMax + ', calls ' + B.P.callsMade + ', moments ' + B.P.momN + ', cards ' + JSON.stringify(B.P.cardsPlayed) + ', net by range ' + JSON.stringify(B.P.net)); }
   save('trial_s' + seed + '.txt'); }
 
@@ -59,12 +63,12 @@ if (mode === 'calls') { say('CALLS seed=' + seed + ' n=' + n + ' (calls ' + PT.c
       for (const on of [0, 1]) { const r = bout(me, vs, { plan: p }, { plan: FIELD[vs][f] }, s, c, on ? {} : { call: (B, i) => (i === c ? null : autoC(B, i)) }); w[on] += r.w; if (on) calls += r.B.P.callsMade[c]; } m++; }
     say(me + ' v ' + vs + ': no calls ' + pc(w[0] / m) + ' | with calls ' + pc(w[1] / m) + ' | worth ' + pc((w[1] - w[0]) / m) + ' points, ' + (calls / m).toFixed(1) + ' calls a bout'); }
   save('calls_s' + seed + '.txt'); }
-import { autoCall as autoC } from './plan4_rules.mjs';
+import { autoCall as autoC, stepBout } from './plan4_rules.mjs';
 
 // (e) THE BIG MOMENTS: how many a bout; the swing between the best and worst card in the hand (look-ahead R rollouts a card),
 // and the bout-level swing: always the best card v always the worst card v a random card v no card
 if (mode === 'moments') { const R = +(arg.R || 16); say('MOMENTS seed=' + seed + ' n=' + n + ' R=' + R + ' rollouts a card (cap ' + PT.momCap + ' a round a corner, hand ' + PT.hand + ')');
-  const judge = (B, i, hand) => hand.map((card) => { let v = 0; for (let q = 0; q < R; q++) { const F = forkBout(B, (B.G.rolls + 1) * 7919 + q * 104729 + card.length); F.P.ov[i] = { card, left: PT.cardLen || COACH[card].len }; F.P.mom[i] = 9; playBout(F, {}); v += winOf(F.G, i); } return [v / R, card]; }).sort((a, b) => b[0] - a[0]);
+  const judge = (B, i, hand) => hand.map((card) => { let v = 0; for (let q = 0; q < R; q++) { const F = forkBout(B, (B.G.rolls + 1) * 7919 + q * 104729 + card.length); if (PT.coach) playCard(F, i, card); else F.P.ov[i] = { card, left: PT.cardLen || COACH[card].len }; F.P.mom[i] = 99; playBout(F, {}); v += winOf(F.G, i); } return [v / R, card]; }).sort((a, b) => b[0] - a[0]);
   let tot = { moms: 0, bouts: 0, swing: 0, sw: 0, kinds: {} }; const arms = { best: 0, worst: 0, random: 0, none: 0 }, cardWins = {};
   for (const me of IDS) for (const vs of IDS) { if (me === vs) continue; const bp = bestOf(me, vs)?.plan || FIELD[me][0];
     for (let j = 0; j < Math.ceil(n / 6); j++) { const s = seed * 100000 + IDS.indexOf(me) * 10000 + IDS.indexOf(vs) * 1000 + j, c = j % 2, fp = FIELD[vs][j % 3];
@@ -74,7 +78,7 @@ if (mode === 'moments') { const R = +(arg.R || 16); say('MOMENTS seed=' + seed +
   const N = tot.bouts; say('moments a bout (the player corner): ' + (tot.moms / N).toFixed(2) + ' (' + Object.entries(tot.kinds).map(([k, v]) => k + ' ' + (v / N).toFixed(2)).join(', ') + ')');
   say('one moment: best card - worst card = ' + pc(tot.swing / tot.sw) + ' points of win chance (look-ahead)');
   say('a bout: always best ' + pc(arms.best / N) + ' | random card ' + pc(arms.random / N) + ' | no card (the plan) ' + pc(arms.none / N) + ' | always worst ' + pc(arms.worst / N) + ' || SWING best-worst ' + pc((arms.best - arms.worst) / N) + ', best-random ' + pc((arms.best - arms.random) / N));
-  say('each card when dealt (look-ahead win %): ' + Object.entries(cardWins).map(([k, [v, m]]) => COACH[k].n + ' ' + pc(v / m) + ' (' + m + ')').join(', '));
+  say('each card when dealt (look-ahead win %): ' + Object.entries(cardWins).sort((x, y) => y[1][0] / y[1][1] - x[1][0] / x[1][1]).map(([k, [v, m]]) => (PT.coach ? COACH2 : COACH)[k].n + ' ' + pc(v / m) + ' (' + m + ')').join(', '));
   say('(' + ((Date.now() - t0) / 1000).toFixed(0) + ' s)'); save('moments' + (arg.tag || '') + '_s' + seed + '.txt'); }
 
 // (c) SCOUTING: a player who repeats one plan v one who mixes three, against a corner that scouts his last 3 bouts (skill = the share of
@@ -169,3 +173,29 @@ if (mode === 'vshouse') { const hb = oddsBot(1); say('VSHOUSE seed=' + seed + ' 
     for (const side of [{ plan: bp }, (s) => ({ plan: FIELD[me][s % 3] }), (s) => ({ plan: randomPlan(me, rngOf(s * 3 + 11)) }), { bot: hb }]) { let w = 0; for (let j = 0; j < n; j++) w += bout(me, vs, side, { bot: hb }, base + j, j % 2).w; row.push(w / n); }
     row.forEach((v, i) => (all[i] += v)); k++; say(me + ' v ' + vs + ' (his corner: the house bot): climbed plan ' + pc(row[0]) + ' | sensible ' + pc(row[1]) + ' | random ' + pc(row[2]) + ' | the house bot itself ' + pc(row[3])); }
   say('ALL: climbed ' + pc(all[0] / k) + ' | sensible ' + pc(all[1] / k) + ' | random ' + pc(all[2] / k) + ' | house bot ' + pc(all[3] / k) + ' || premium v the house bot: climbed-random ' + pc((all[0] - all[2]) / k)); save('vshouse' + (PT.defBot ? '_defbot' : '') + '_s' + seed + '.txt'); }
+
+// (g) THE TYCOON FIT (the owner's note): the best plan at his stats, then +1 / +2 in one stat - does the best plan change, and how much does
+// keeping the old plan cost (right < 3 points, ok < 7, wrong 7+)? Control: the base climbed again on other training seeds (the noise floor).
+if (mode === 'fit') { const STATS = ['speed', 'power', 'timing', 'defence', 'cardio'], iters = +(arg.iters || 80), ne = +(arg.ne || 6), nf = +(arg.nf || 60), mes = (arg.me || IDS.join(',')).split(','), vss = (arg.vs || IDS.join(',')).split(',');
+  const withA = (id, mod, fn) => { const a0 = POOL[id].a; POOL[id].a = { ...a0, ...mod }; try { return fn(); } finally { POOL[id].a = a0; } };
+  say('FIT seed=' + seed + ' climb ' + iters + ' x ' + ne + ' a field plan; judged on ' + nf + ' fresh bouts a field plan (common seeds)'); const tally = { right: 0, ok: 0, wrong: 0, same: 0, n: 0 };
+  for (const me of mes) for (const vs of vss) { const fld = FIELD[vs], fb = seed * 100000 + IDS.indexOf(me) * 10000 + IDS.indexOf(vs) * 1000 + 777, ev = (p) => vsField(me, { plan: p }, fld, nf, fb), cl = (tb) => climb(me, fld, iters, ne, rngOf(seed * 31 + 7), tb).plan;
+    const b0 = cl(5000), b0c = cl(9000), e0 = ev(b0), noise = Math.abs(ev(b0c) - e0); say(me + ' v ' + vs + ': base best ' + pc(e0) + ' :: ' + sayPlan(b0) + ' || control (other training seeds) gap ' + pc(noise) + (planKey(b0c) === planKey(b0) ? ' (same plan)' : ''));
+    for (const st of STATS) for (const dv of [1, 2]) withA(me, { [st]: POOL[me].a[st] + dv }, () => { const bn = cl(5000), en = ev(bn), eo = ev(b0), g = en - eo, same = planKey(bn) === planKey(b0), fit = g < 0.03 ? 'right' : g < 0.07 ? 'ok' : 'wrong';
+      const rows = ROWS.filter((w) => JSON.stringify(bn.rows[w]) !== JSON.stringify(b0.rows[w])); tally[fit]++; tally.n++; if (same) tally.same++;
+      say('   +' + dv + ' ' + st + ': old plan ' + pc(eo) + ' | new best ' + pc(en) + ' | gap ' + pc(g) + ' -> ' + fit.toUpperCase() + (same ? ' (same plan)' : ' (changed: ' + (rows.join('/') || 'when') + ')') + (fit !== 'right' ? ' :: ' + sayPlan(bn) : '')); }); }
+  say('ALL: right ' + tally.right + ', ok ' + tally.ok + ', wrong ' + tally.wrong + ' of ' + tally.n + '; the best plan stayed the same in ' + tally.same); save('fit' + (arg.tag || '') + '_s' + seed + '.txt'); }
+
+// (h) INFORMATION instead of the +Timing read: the corner tells him the kind of the opener coming (side.info) - worth with - without, same plans, same seeds
+if (mode === 'info') { say('INFO seed=' + seed + ' n=' + n + ' a pairing (the climbed plan v the 3 sensible plans of his style)'); let all = [0, 0], M = 0;
+  for (const me of IDS) for (const vs of IDS) { const p = bestOf(me, vs)?.plan || FIELD[me][0], base = seed * 100000 + IDS.indexOf(me) * 10000 + IDS.indexOf(vs) * 1000, ne = Math.ceil(n / 3);
+    const w0 = vsField(me, { plan: p }, FIELD[vs], ne, base), w1 = vsField(me, { plan: p, info: 1 }, FIELD[vs], ne, base); all[0] += w0; all[1] += w1; M++; say(me + ' v ' + vs + ': without ' + pc(w0) + ' | told the opener ' + pc(w1) + ' | worth ' + pc(w1 - w0)); }
+  say('ALL: without ' + pc(all[0] / M) + ' | with ' + pc(all[1] / M) + ' | worth ' + pc((all[1] - all[0]) / M)); save('info_s' + seed + '.txt'); }
+
+// (i) THE SPREAD of plans (a cheap premium): K random plans + the 3 sensible ones of each style v the whole sensible field, nE bouts a field plan;
+// the TRUE spread = sqrt(observed variance - dice variance). With 20 plans the best sits ~1.9 true SDs over the middle.
+if (mode === 'spread') { const K = +(arg.K || 20), nE = +(arg.ne || 8), fld = IDS.flatMap((i) => FIELD[i]); say('SPREAD seed=' + seed + ' tag=' + (arg.tag || '') + ' K=' + K + ' nE=' + nE + ' PT ' + JSON.stringify(PT)); const tot = [];
+  for (const me of IDS) { const r = rngOf(seed * 41 + IDS.indexOf(me)), plans = [...FIELD[me], ...Array.from({ length: K }, () => randomPlan(me, r))], N = fld.length * nE;
+    const v = plans.map((p, a) => vsField(me, { plan: p }, fld, nE, seed * 100000 + 50000)); const m = v.reduce((t, x) => t + x, 0) / v.length, sd2 = v.reduce((t, x) => t + (x - m) ** 2, 0) / (v.length - 1), dice = (m * (1 - m)) / N, tru = Math.sqrt(Math.max(0, sd2 - dice));
+    tot.push(tru); say(me + ': mean ' + pc(m) + ' | observed SD ' + pc(Math.sqrt(sd2)) + ' | dice SD ' + pc(Math.sqrt(dice)) + ' | TRUE SD ' + pc(tru) + ' | best ' + pc(Math.max(...v)) + ' worst ' + pc(Math.min(...v)) + ' | sensible ' + v.slice(0, 3).map(pc).join(' / ')); }
+  say('ALL true SD ' + pc(tot.reduce((a, b) => a + b, 0) / 3) + ' (best of 20 ~ +' + pc((1.87 * tot.reduce((a, b) => a + b, 0)) / 3) + ' over the middle)'); save('spread' + (arg.tag ? '_' + arg.tag : '') + '_s' + seed + '.txt'); }

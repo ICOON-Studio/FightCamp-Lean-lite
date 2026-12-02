@@ -1,0 +1,35 @@
+FIT seed=1 climb 80 x 6 a field plan; judged on 60 fresh bouts a field plan (common seeds)
+ghost v silk: base best 49.4 :: long: bjab-cross-jab | def read; mid: jab-bjab-cross [feint] / then cross-bjab-jab [feint] | def trade; close: cross-hook-bhook [feint] / then hook-cross [feint] | def clinch; when heHurt -> body || control (other training seeds) gap 1.9
+   +1 speed: old plan 64.4 | new best 43.9 | gap -20.6 -> RIGHT (changed: long/mid/close)
+   +2 speed: old plan 67.2 | new best 55.0 | gap -12.2 -> RIGHT (changed: long/mid/close)
+   +1 power: old plan 48.6 | new best 58.9 | gap 10.3 -> WRONG (changed: long/mid/close) :: long: cross [guard] / then bjab-jab [feint] | def read; mid: jab +back / then bjab-cross [guard] | def read; close: bjab-cross [guard] [feint] / then bjab-rhook-jab | def block; when -
+   +2 power: old plan 49.4 | new best 59.7 | gap 10.3 -> WRONG (changed: long/mid/close) :: long: cross [guard] / then bjab-jab [feint] | def read; mid: jab +back / then bjab-jab-cross | def read; close: bjab-cross [guard] [feint] / then bjab-rhook-jab | def block; when -
+   +1 timing: old plan 55.6 | new best 62.2 | gap 6.7 -> OK (changed: long/mid/close) :: long: bjab-cross-jab / then bjab-jab [feint] | def read; mid: cross-bjab-jab / then bjab-cross [guard] | def high; close: jab-bhook [guard] / then bjab-rhook-jab | def block; when meHurt -> cover
+   +2 timing: old plan 56.9 | new best 62.8 | gap 5.8 -> OK (changed: long/mid/close) :: long: cross-bjab / then bjab-jab [feint] | def trade; mid: bjab-jab [feint] / then jab-bjab [feint] | def high; close: bhook-jab-hook / then bjab-rhook-jab | def block; when meHurt -> cover
+   +1 defence: old plan 53.9 | new best 54.7 | gap 0.8 -> RIGHT (changed: long/mid/close)
+   +2 defence: old plan 62.2 | new best 64.4 | gap 2.2 -> RIGHT (changed: long/mid/close)
+   +1 cardio: old plan 51.7 | new best 54.4 | gap 2.8 -> RIGHT (changed: long/mid/close)
+   +2 cardio: old plan 53.3 | new best 56.7 | gap 3.3 -> OK (changed: long/mid/close) :: long: bjab-cross-jab / then bjab-jab [feint] | def read; mid: jab-bjab [guard] [feint] / then bjab-jab-cross | def read; close: bhook-hook-bjab / then bjab-rhook-jab | def block; when hePresses -> clinch
+ghost v iron: base best 57.8 :: long: cross-bjab / then bjab-jab [feint] | def read; mid: bjab-jab [feint] / then bjab-cross [guard] | def read; close: bhook-jab-hook / then bjab-rhook-jab | def back; when heHurt -> body || control (other training seeds) gap 5.6
+   +1 speed: old plan 65.0 | new best 67.8 | gap 2.8 -> RIGHT (changed: long/mid/close)
+   +2 speed: old plan 71.1 | new best 63.9 | gap -7.2 -> RIGHT (changed: long/mid/close)
+   +1 power: old plan 60.6 | new best 66.7 | gap 6.1 -> OK (changed: long/mid/close) :: long: bjab-cross-jab / then bjab-jab [feint] | def read; mid: cross-bjab / then bjab-cross [guard] | def high; close: jab-bhook [guard] / then bjab-rhook-jab | def block; when heHurt -> body
+   +2 power: old plan 60.6 | new best 69.2 | gap 8.6 -> WRONG (changed: long/mid/close) :: long: bjab-cross-jab / then bjab-jab [feint] | def read; mid: bjab-jab-cross [feint] / then bjab-cross [guard] | def read; close: cross-rhook-bjab / then bjab-rhook-jab | def block; when heHurt -> body
+   +1 timing: old plan 61.7 | new best 60.8 | gap -0.8 -> RIGHT (changed: long/mid/close)
+   +2 timing: old plan 62.8 | new best 61.1 | gap -1.7 -> RIGHT (changed: long/mid/close)
+   +1 defence: old plan 59.4 | new best 60.6 | gap 1.1 -> RIGHT (changed: long/mid/close)
+   +2 defence: old plan 60.0 | new best 55.6 | gap -4.4 -> RIGHT (changed: long/mid/close)
+   +1 cardio: old plan 61.9 | new best 57.5 | gap -4.4 -> RIGHT (changed: long/mid/close)
+   +2 cardio: old plan 66.7 | new best 70.0 | gap 3.3 -> OK (changed: long/mid/close) :: long: bjab-cross-jab / then bjab-jab [feint] | def read; mid: bjab-jab-cross / then bjab-cross [guard] | def high; close: cross-rhook [guard] / then bjab-rhook-jab | def back; when meHurt -> cover
+ghost v ghost: base best 49.4 :: long: bjab-jab [guard] / then bjab-jab [feint] | def read; mid: jab-bjab [guard] [feint] / then jab-bjab [feint] | def read; close: bhook-bjab-jab / then hook-bjab [guard] [feint] | def block; when hePresses -> clinch || control (other training seeds) gap 6.7
+   +1 speed: old plan 48.3 | new best 49.4 | gap 1.1 -> RIGHT (changed: mid/close)
+   +2 speed: old plan 47.8 | new best 50.6 | gap 2.8 -> RIGHT (changed: mid/close)
+   +1 power: old plan 47.2 | new best 59.2 | gap 11.9 -> WRONG (changed: long/mid/close) :: long: bjab-cross-jab / then bjab-jab [feint] | def read; mid: cross [guard] / then bjab-cross [guard] | def trade; close: cross-rhook-bjab / then bjab-rhook-jab | def trade; when -
+   +2 power: old plan 47.8 | new best 52.2 | gap 4.4 -> OK (changed: long/mid/close) :: long: bjab-cross-jab / then bjab-jab [feint] | def read; mid: bjab-cross / then bjab-cross [guard] | def trade; close: bhook-bjab-rhook [feint] / then bjab-rhook-jab | def clinch; when meHurt -> back
+   +1 timing: old plan 50.0 | new best 58.6 | gap 8.6 -> WRONG (changed: long/mid/close) :: long: cross-jab-bjab / then bjab-jab [feint] | def read; mid: cross [guard] / then bjab-cross [guard] | def trade; close: bhook-bjab-rhook [feint] / then bjab-rhook-jab | def clinch; when meHurt -> cover
+   +2 timing: old plan 50.6 | new best 52.8 | gap 2.2 -> RIGHT (changed: mid/close)
+   +1 defence: old plan 52.8 | new best 58.9 | gap 6.1 -> OK (changed: long/mid/close) :: long: bjab-cross-jab / then bjab-jab [feint] | def read; mid: jab-bjab-cross [feint] / then bjab-jab-cross | def read; close: cross-hook-bhook [feint] / then bjab-rhook-jab | def read; when hePresses -> clinch
+   +2 defence: old plan 50.0 | new best 60.0 | gap 10.0 -> WRONG (changed: long/mid/close) :: long: bjab-cross-jab / then bjab-jab [feint] | def read; mid: jab +back / then bjab-cross [guard] | def read; close: cross-bhook [feint] / then bjab-rhook-jab | def block; when meHurt -> cover
+   +1 cardio: old plan 46.7 | new best 58.3 | gap 11.7 -> WRONG (changed: mid/close) :: long: bjab-jab [guard] / then bjab-jab [feint] | def read; mid: cross [guard] / then bjab-jab-cross | def read; close: bhook-bjab-rhook [feint] / then bjab-rhook-jab | def back; when hePresses -> trade
+   +2 cardio: old plan 48.6 | new best 48.9 | gap 0.3 -> RIGHT (changed: long/mid/close)
+ALL: right 16, ok 7, wrong 7 of 30; the best plan stayed the same in 0

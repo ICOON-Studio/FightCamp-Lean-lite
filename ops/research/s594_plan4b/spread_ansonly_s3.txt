@@ -1,0 +1,5 @@
+SPREAD seed=3 tag=ansonly K=20 nE=8 PT {"ans":1,"tilt":0.2,"feet":0,"info":0,"coach":0,"cardMin":4,"cardLen":0,"defBot":0,"reads":0,"maxReads":2,"readAttr":"timing","calls":2,"callLen":3,"moments":1,"momCap":2,"hand":3,"adapt":0.5,"free":2,"skill":0.85,"lostSwitch":2}
+silk: mean 50.2 | observed SD 8.0 | dice SD 5.9 | TRUE SD 5.4 | best 69.4 worst 30.6 | sensible 30.6 / 56.9 / 54.2
+iron: mean 47.8 | observed SD 7.9 | dice SD 5.9 | TRUE SD 5.3 | best 62.5 worst 31.9 | sensible 41.7 / 47.2 / 48.6
+ghost: mean 55.7 | observed SD 8.1 | dice SD 5.9 | TRUE SD 5.6 | best 74.3 worst 41.0 | sensible 56.9 / 41.0 / 47.2
+ALL true SD 5.5 (best of 20 ~ +10.2 over the middle)

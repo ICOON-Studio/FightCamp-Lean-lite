@@ -1,0 +1,5 @@
+SPREAD seed=3 tag=skill6 K=20 nE=8 PT {"ans":1,"tilt":0.2,"feet":1,"info":0,"coach":1,"cardMin":4,"cardLen":0,"defBot":0,"reads":0,"maxReads":2,"readAttr":"timing","calls":2,"callLen":3,"moments":1,"momCap":2,"hand":3,"adapt":0.5,"free":2,"skill":0.6,"lostSwitch":2}
+silk: mean 47.7 | observed SD 9.1 | dice SD 5.9 | TRUE SD 7.0 | best 61.1 worst 27.8 | sensible 36.8 / 59.7 / 55.6
+iron: mean 47.0 | observed SD 8.1 | dice SD 5.9 | TRUE SD 5.6 | best 58.3 worst 30.6 | sensible 50.0 / 55.6 / 45.8
+ghost: mean 48.5 | observed SD 7.3 | dice SD 5.9 | TRUE SD 4.4 | best 59.7 worst 26.4 | sensible 56.9 / 48.6 / 51.4
+ALL true SD 5.6 (best of 20 ~ +10.6 over the middle)

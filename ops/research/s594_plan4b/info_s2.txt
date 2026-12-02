@@ -1,0 +1,11 @@
+INFO seed=2 n=60 a pairing (the climbed plan v the 3 sensible plans of his style)
+silk v silk: without 45.0 | told the opener 48.3 | worth 3.3
+silk v iron: without 80.0 | told the opener 71.7 | worth -8.3
+silk v ghost: without 60.0 | told the opener 66.7 | worth 6.7
+iron v silk: without 58.3 | told the opener 73.3 | worth 15.0
+iron v iron: without 53.3 | told the opener 63.3 | worth 10.0
+iron v ghost: without 55.0 | told the opener 58.3 | worth 3.3
+ghost v silk: without 47.5 | told the opener 58.3 | worth 10.8
+ghost v iron: without 63.3 | told the opener 68.3 | worth 5.0
+ghost v ghost: without 41.7 | told the opener 58.3 | worth 16.7
+ALL: without 56.0 | with 63.0 | worth 6.9

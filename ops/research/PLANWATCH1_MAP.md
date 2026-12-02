@@ -141,3 +141,77 @@ deck is built between bouts, the hand is played in the bout, 2-3 times. The grey
    a sure clinch) so the coach's deck is a real deckbuilder (1-2 exchange choice cards measured at +2.5 points a bout: filler).
 5. Scouting -> keep both ways, measure again once no plan dominates.
 6. PvE difficulty -> opponents are plan followers with skill and a camp, never the house bot (it beats any plan 80%+), never a cheat.
+
+
+## Round 2 (S594, PLANWATCH2) - the fighter answers, the plan leads, the coach's cards change the fight
+
+METHOD (S594, from PLANWATCH1): a plan with a fixed defence per range is solvable. The plan writes the LEADS per range and the
+when line; the fighter ANSWERS by his own judgement, scaled by his skill. Feet are the fighter's and the corner's, not the rows'.
+Numbers: `docs/PLANWATCH2_RESULT.md`. Greybox: the same three files, every change behind a switch (`PT`; `ROUND2` turns them all on;
+`plan4_sim.mjs r2=0` plays the round-1 rules).
+
+### R2.1 What a plan is now
+| Part | Round 1 | Round 2 |
+|---|---|---|
+| A row (Long / Mid / Close) | feet before, punches, feet after, Guard, Feint | the punches, Guard, Feint - what he THROWS there. No feet. |
+| Second choice | the same | the same (swaps after two lost exchanges at that range) |
+| Defence at a range | a fixed rule (Block where it goes, Slip straights ...) | a HABIT (the same six kinds, or none): he answers with his own look-ahead with probability skill x (1 - tilt), else the habit. tilt 0.2. A habit is what a tired or green fighter falls back on, never a rule. |
+| When line | overrides the row's lead and answer | overrides the lead; its answer becomes the habit while it holds |
+| Where the fight is | the rows' feet | his style's INSTINCT (out-fighter Long, counter-puncher Mid, pressure fighter Close: he steps in up to two before his row, or steps back out after it) + the corner's calls |
+
+### R2.2 The fighter's skill
+Skill (0-1) is now the share of answers he thinks through (fight4's look-ahead on what he is shown and the leader's habits). The rest
+he answers with his habit. His leads keep the round-1 rule (skill = the share of leads he takes from the plan; the rest improvised).
+
+### R2.3 The corner
+- Distance calls: unchanged (2 a round, 3 exchanges each). With the feet out of the rows the call is the ONLY way the player moves
+  the fight: "Get inside!", "Keep him long!", "Mid". While it lasts the call is his instinct's range; a call to Long while he is closer
+  makes Step back his habit.
+- Reading him: the +Timing read is CUT. Its information form (the corner tells him the kind of the opener coming: his habit becomes the
+  right answer to it) is measured, not built into the page.
+
+### R2.4 The coach's cards (the big moments as a deckbuilder)
+A moment opens when: he hurts the other man, scores a knockdown or breaks his guard, or wins three exchanges in a row (ATTACK);
+the same happens to him, he loses three in a row, or he gasses (DEFENCE); the last exchange of a close round (ROUND). At most 2 a round
+for each corner. The watch slows, 3 cards are dealt from the coach's deck (drawn without putting back; the pile is reshuffled when it
+runs out), the player plays one (or none). A card lasts THE REST OF THE ROUND, 4 exchanges at least (it runs on into the next round).
+
+| Card | What it does in fight4 | Size (CC) |
+|---|---|---|
+| Breathe | +3 stamina now and +1 every exchange it runs | st 3, stEx 1 |
+| Clear his head | +8 head now (never over his max) | head 8 |
+| Rub the ribs | +8 body now | body 8 |
+| Move your feet | +2 Speed (hit +6, Step back +6) | spd 2 |
+| Pick your shots | +3 Timing (crit +9) | tim 3 |
+| Sit down on it | +2 Power (damage, crit damage) | pow 2 |
+| Tighten up | +2 Defence (block +6, slip +8) | def 2 |
+| Hands up | his guard mended now (broken -> full) and +1 Defence | - |
+| Tie him up | his holds this round forgotten (the referee's count starts again); Tie him up becomes his habit | - |
+| Go downstairs | his leads go to the body first | - |
+| Go get him | his leads step in and throw the heaviest three; Fire back becomes his habit | - |
+| Jab and move | his leads are jab and step back; Step back becomes his habit | - |
+
+The deck: the coach owns these 12 and takes 8 into a bout (the build between bouts: training a card in = a camp's choice). Measured with
+all 12 in the deck; which 8 a deck should hold is the result's card table.
+
+### R2.5 Menus (where it appears, what it is wired to)
+| Screen | Shows | Wired to |
+|---|---|---|
+| Plan (pre-fight) | three range strips of card slots + Guard / Feint toggles, a HABIT chip per range, the when line | plan.rows[*].a / b / def, plan.when |
+| Watch (fight) | the 3D fight; the call buttons (2 a round); a moment = slow-down + 3 coach cards | P.act (calls), hooks.moment -> playCard |
+| Corner (between rounds) | fight4's corner pick (unchanged) + the cards still running | TUNE.corner, P.ov |
+| Coach deck (between bouts) | the 12 cards, 8 picked | side.deck |
+| Fighter profile | Skill (answers thought through), the habit he falls back on | side.skill |
+
+### R2.6 Feedback loops (caps)
+- Skill x plan: a skilled fighter wins more, wins pay for training, training raises skill. Cap: the ladder's opponents rise too.
+  Measured: the same climbed plan at skill 0.5 / 0.7 / 0.85 / 1.0 wins 45 / 55 / 62 / 60%.
+- Coach cards: a card that heals keeps him in the fight and more moments come. Cap: 2 moments a round a corner. Measured 4.5-4.7 a bout.
+- Scouting: both corners see the other's last 3 plans; it does not cycle and mostly settles once one side's plan dominates.
+- Calls: 2 a round; never the whole fight (a call used well is worth 5-10 points over a bout).
+
+### R2.7 Verdict of the probe (details in the result)
+Not solved any more for Ghost and Iron (best 54-55% v the field), still for Silk (65.5%: body jab first, check hook at Mid - a fight4
+matter, the feint is not it). The plan premium FELL to ~6 points (target 30): the plan's lever was its fixed defence. The coach's cards
+(+11 best v worst over a bout) and the calls used well (+7.5) carry the player's decisions in the fight now. Not built until the owner
+answers the open questions of the result.

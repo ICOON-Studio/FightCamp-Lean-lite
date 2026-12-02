@@ -105,3 +105,6 @@ or out, with the lead or without - and gives up a little now for a better next e
 
 ## Prefab check
 Our own rules and bots; nothing to buy or download. Expectimax over two exchanges with a rollout policy is textbook.
+
+## VISUAL GATE
+None: bots, rules switches and text files. No picture, page or animation changes in this task.

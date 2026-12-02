@@ -1,6 +1,6 @@
 // FIGHT4 check (S587): the rules of the open exchange, one fact a line.   node proto/twohands/core/fight4_check.mjs
 // Dice are forced where a rule is checked (G.r returns the roll wanted), so a line fails on the rule and never on luck.
-import { setCorner, cornerGives, CORNER, newGame, setLead, setAnswer, react, answers, planLegal, odds, dist, CARDS, POOL, TUNE, RING, rngOf, blockP, slipP, feintPrice, clinchP } from './fight4_rules.mjs';
+import { cornerAuto, breathNow, setCorner, cornerGives, CORNER, newGame, setLead, setAnswer, react, answers, planLegal, odds, dist, CARDS, POOL, TUNE, RING, rngOf, blockP, slipP, feintPrice, clinchP } from './fight4_rules.mjs';
 import { plansOf, chooseLead, chooseAnswer, randomBot, oddsBot, BOT, pattern, habitAnswer, trustOf, cloneG } from './fight4_bots.mjs';
 let ok = 0, bad = 0;
 const t = (name, cond, extra = '') => { if (cond) ok++; else { bad++; console.log(`FAIL ${name} ${extra}`); } };
@@ -161,6 +161,15 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
     t('corner: the asked side gets the corner phase, the other side has already picked', G.phase === 'corner' && G.round === 2 && G.cornerDone[0] === null && G.cornerDone[1] in CORNER);
     const st = G.f[0].st, give = cornerGives(G.f[0], 'legs'); setCorner(G, 0, 'legs'); t('corner: legs gives the stamina its card says and the round starts', G.f[0].st === st + give && G.phase === 'lead' && G.cornerDone[0] === 'legs'); });
   withT({ corner: 1 }, () => { const G = toBreak((G) => { G.cornerOf = [() => 'body', () => 'cut']; }); if (G.over) return; t('corner: a fixed pick is applied with no phase, never asked', G.phase === 'lead' && G.cornerDone[0] === 'body' && G.cornerDone[1] === 'cut' && G.f[0].body <= G.f[0].bodyMax && G.f[1].head <= G.f[1].headMax); });
+  /* CORNER3 (S595): the breath ends inside the round; the house corner weighs its picks */
+  { const G = newGame('silk', 'iron', 41), f = G.f[0]; f.breathR = 1; G.ex = TUNE.cornerBreathN; const on = breathNow(G, f); G.ex = TUNE.cornerBreathN + 1; const off = breathNow(G, f);
+    t('CORNER3 defaults: the breath runs through exchange 5, the house corner is the smart one', TUNE.cornerBreathN === 5 && TUNE.cornerSmart === 10 && TUNE.cornerLow === 50);
+    t('CORNER3: the body pick gives its breath through exchange cornerBreathN and none after', on === 1 && off === 0);
+    withT({ cornerBreathN: 0 }, () => { G.ex = 9; t('CORNER3: cornerBreathN 0 = the breath lasts the whole round', breathNow(G, f) === 1); }); G.ex = 0; f.breathR = 0;
+    t('CORNER3: a fresh unhurt man takes the body rub (the breath is worth more than nothing back)', cornerAuto(G, 0) === 'body');
+    f.st = Math.floor(f.stMax * 0.5); t('CORNER3: under half his tank the house corner takes legs', cornerAuto(G, 0) === 'legs'); f.st = f.stMax;
+    f.head = f.headMax - 5; t('CORNER3: five head points down and his body whole, it takes the head', cornerAuto(G, 0) === 'cut'); f.head = f.headMax;
+    withT({ cornerSmart: 0 }, () => { t('CORNER3: cornerSmart 0 = the old rule of thumb (a fresh unhurt man: head)', cornerAuto(G, 0) === 'cut'); }); }
   withT({ corner: 0 }, () => { const G = toBreak(() => {}); t('corner: with the switch off there is no corner', G.over || (G.phase === 'lead' && !G.cornerDone)); }); }
 // SLIPEND1 (S591): a Slip that works ends the combination; the lead goes to the man who slipped. At Long nothing of Ghost's reaches, so there is no counter window.
 { const withT = (o, fn) => { const old = {}; for (const k in o) { old[k] = TUNE[k]; TUNE[k] = o[k]; } try { fn(); } finally { Object.assign(TUNE, old); } };

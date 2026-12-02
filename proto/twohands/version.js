@@ -4,6 +4,12 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.595.3', date: '2026-12-02', items: [
+    'fight4.html: WHOLE ARMS AND GLOVES. In 175 more picture runs the part of a man that the other man stood in front of is now drawn from his own picture: the man tying up in a clinch was a torso in pieces and is one whole man, the push has both arms out to the gloves, a slipped cross keeps its glove, the low kicks and uppercuts keep their boots and legs.'
+  ] },
+  { v: '0.595.2', date: '2026-12-02', items: [
+    'fight4.html: YOUR CORNER - the BODY pick was too strong: picking it every break won 56-57 bouts in 100 against the house corner. Its breath (+1 stamina an exchange) now lasts the first 6 exchanges of the next round, not all 10, and the other corner now weighs its three picks: the head when it is hurt, the legs when he is under half his tank, the body when the breath pays. Body, legs and head every break now win 53, 50 and 46.'
+  ] },
   { v: '0.595.1', date: '2026-12-02', items: [
     'fight4.html: EVERY BIG MOMENT HAS ITS OWN LOOK (they were one banner in different colours). He is hurt: a sight closes on him. Guard broken: a shield flies apart. Critical: a comic impact star. You are hurt: the screen beats like a heart. He missed: wind streaks, no hit. Knockdown: the word drops and bounces on the floor. The lead changing hands: arrows run from the man who leads now. The referee: his card and tape, and a -1 when a point goes. A feint: the ghost of the punch that was never thrown.'
   ] },
