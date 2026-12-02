@@ -104,6 +104,10 @@ addEventListener('resize', fit); fit();
 for (const id of ['pa', 'pb']) $(id).innerHTML = Object.entries(POOL).map(([k, p]) => `<option value="${k}">${p.n} - ${STYLE_N[p.style]}</option>`).join(''); $('pa').value = Q.get('a') || 'silk'; $('pb').value = Q.get('b') || 'iron'; $('plv').value = Q.get('lv') || '1';
 $('ver').textContent = window.RS_CHANGES ? 'v' + window.RS_CHANGES[0].v : '';
 
+/* S595 (owner, on an empty ring: 'where is the fighters' - the page server had stopped and no picture could load): a picture that fails says so in the ring instead of leaving it empty; the next picture that loads clears it */
+{ const np = document.createElement('div'); np.id = 'nopic'; np.style.cssText = 'position:absolute;left:650px;top:236px;width:620px;text-align:center;font:800 17px "Segoe UI",sans-serif;color:var(--red);display:none;z-index:6;pointer-events:none'; np.textContent = 'The pictures are not loading - the page server is off.'; $('stage').appendChild(np);
+  $('ring').addEventListener('error', (e) => { if (e.target.tagName === 'IMG' && e.target.getAttribute('src')) np.style.display = 'block'; }, true);
+  $('ring').addEventListener('load', (e) => { if (e.target.tagName === 'IMG') np.style.display = 'none'; }, true); }
 // ---- the ring picture (core3.html's functions: the same runs, the men stay where they stand) ----
 let RUNS = {}, CAM = null;
 const FAM = { stiff: 'jab', jab: 'jab', cross: 'cross', bjab: 'body_jab', hook: 'lead_hook', check: 'lead_hook', rhook: 'rear_hook', bhook: 'body_hook', upper: 'rear_uppercut', over: 'overhand', bcross: 'body_cross' };   /* FIGHT4PIC: the Body Cross had no family, so it played no picture */

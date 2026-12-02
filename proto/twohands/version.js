@@ -4,6 +4,9 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.595.6', date: '2026-12-02', items: [
+    'fight4.html: an EMPTY RING now says why. When the pictures cannot load (the page server has stopped), the ring shows a red line saying so instead of two missing men; it clears by itself when the pictures come back.'
+  ] },
   { v: '0.595.5', date: '2026-12-02', items: [
     'fight4.html: the three dots and the word LIGHT on every punch are gone. A punch now says SPEED 3, SPEED 2 or SPEED 1 (3 is the fastest: in a trade the faster punch goes first), on the hand cards, in your combination and in the beat-by-beat box.'
   ] },
