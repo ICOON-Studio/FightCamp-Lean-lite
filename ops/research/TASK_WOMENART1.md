@@ -39,6 +39,11 @@ Our own render tools and MetaHuman bodies. Nothing to buy or download.
    men's run's fallback rule the screen already has - never the men's picture for women).
 3. The screen picks the set: career mode reads the two boxers' sex (f["sex"], the opponent's division sex); TITLE > NEW
    FIGHT stays the men's house bout. A women's bout never shows a man's frame (the test checks every run played).
+3b. THE CORNER COLOUR (main session, S596, from the GODOTFIGHT5 stills): the versus, headline and result pages draw his boxer
+   in her BOOKED corner (Lucy red), the card fight draws the player BLUE. Make the card fight follow the booked corner: when
+   his boxer is in the red corner, the HUD names / bars / chips use red for him, and the pictures show him in red (render the
+   women's set with `south=red` for that case or tint the trunks / gloves in the frames - pick the cheaper that looks right,
+   say which). Check: the versus page, the fight and the result page show the same colour for the same boxer.
 4. tests/fight4_screen_test.gd gets a women's bout: `RUNS missing=0` and `SET women frames_from_men=0`; fight4_career_test
    still green. After adding assets run `--headless --import` once.
 5. Stills (n_w) career fight night Lucy v Maria at the lead, (e_w) a knockdown, (i_w) a trade at contact - opened, copied to

@@ -75,6 +75,8 @@ static func decides() -> bool:
 ## exchanges; the cards come from them only when decides(), else (and for rounds with no exchanges) BoutRules.cards_of.
 ## Deciding, each round also carries its three scores (r["judges"]) for the round chips (Broadcast.judge_rounds).
 static func cards(f: Dictionary, m: Dictionary) -> Array:
+	if is_card_bout(m):
+		return card_bout(m)
 	var j := score(f, m)
 	if j.is_empty():
 		m.erase("judges")
@@ -89,6 +91,39 @@ static func cards(f: Dictionary, m: Dictionary) -> Array:
 	return (j["cards"] as Array).map(func(c): return "%d-%d" % [int(c[0]), int(c[1])])
 
 
+## GODOTFIGHT5 ONE VERDICT: a bout fought in the card fight (m["f4"], or rounds from F4Career.rounds_of) is scored by the
+## card fight's own judging - the one card he watched fill up round by round (each round's "pts", 10-9 / 10-10 / 10-8).
+## All three judges show that card, so the end panel, the headline and the result page read the same numbers; the verdict
+## is "unanimous" when the card has a winner and "level" when it is level (the card fight's tie-break, m["f4_outcome"],
+## names the winner). Nothing of the old route changes.
+static func is_card_bout(m: Dictionary) -> bool:
+	if bool(m.get("f4", false)):
+		return true
+	var played: Array = m.get("rounds", [])
+	return not played.is_empty() and bool((played[0] as Dictionary).get("f4", false))
+
+
+static func card_bout(m: Dictionary) -> Array:
+	var played: Array = m.get("rounds", [])
+	var tot := [0, 0]
+	for r in played:
+		var p: Array = (r as Dictionary).get("pts", [0, 0])
+		tot[0] += int(p[0])
+		tot[1] += int(p[1])
+		var by: Array = []
+		for _j in 3:
+			by.append({"a": int(p[0]), "b": int(p[1])})
+		(r as Dictionary)["judges"] = by
+	var outcome := str(m.get("f4_outcome", BoutRules.verdict(BoutRules.cards_of(played))))
+	var winner := "a" if outcome == "win" else ("b" if outcome == "loss" else "")
+	var verdict := "unanimous" if tot[0] != tot[1] else ("draw" if winner == "" else "level")
+	var by_round: Array = played.map(func(r): return (r as Dictionary)["judges"])
+	m["judges"] = {"cards": [tot.duplicate(), tot.duplicate(), tot.duplicate()], "by_round": by_round, "verdict": verdict,
+		"winner": winner, "leans": [], "reasons": [], "decides": true, "f4": true}
+	var text := "%d-%d" % [tot[0], tot[1]]
+	return [text, text, text]
+
+
 ## The result's headline words from the judges: "Split decision", "Majority decision", "Unanimous decision", "Draw".
 static func verdict_words(m: Dictionary) -> String:
 	var j: Dictionary = m.get("judges", {})
@@ -101,4 +136,6 @@ static func verdict_words(m: Dictionary) -> String:
 			return "Majority decision"
 		"draw":
 			return "Draw"
+		"level":
+			return "Level cards, decided on the tie-break"
 	return ""

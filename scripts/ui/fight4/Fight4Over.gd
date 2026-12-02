@@ -81,10 +81,13 @@ func end(parent: Control) -> void:
 	var p := _panel(parent, 470, 590.0)   # under the ring: the last picture (a knockout) stays in view
 	var w: int = G.winner
 	var head := "A DRAW" if w < 0 else ("YOU WIN" if w == 0 else str(G.f[1].n).to_upper() + " WINS")
-	if scr.cm != null:   # GODOTFIGHT4: his boxer by name
+	var how := str(G.how) if str(G.how) != "" else "level on the cards"
+	if scr.cm != null:   # GODOTFIGHT4: his boxer by name; GODOTFIGHT5: the verdict the career books (one verdict everywhere)
+		var ew: Array = scr.cm.end_words()
+		w = int(ew[0])
+		how = str(ew[1])
 		head = "A DRAW" if w < 0 else str(G.f[w].n).to_upper() + " WINS"
 	Kit.put(p, head, 64, Kit.GOLD if w == 0 else (Kit.RED if w == 1 else Kit.TXT), Rect2(0, 30, 960, 84), HORIZONTAL_ALIGNMENT_CENTER)
-	var how := str(G.how) if str(G.how) != "" else "level on the cards"
 	Kit.put(p, how.substr(0, 1).to_upper() + how.substr(1), 22, Kit.TXT, Rect2(40, 120, 880, 34), HORIZONTAL_ALIGNMENT_CENTER, "semi")
 	var facts := [["JUDGES' CARDS", "%s - %s" % [D.num(G.score[0]), D.num(G.score[1])]], ["DAMAGE DONE", "%s v %s" % [D.num(G.f[0].dealt), D.num(G.f[1].dealt)]],
 		["KNOCKDOWNS", "%s v %s" % [D.num(G.kds[0]), D.num(G.kds[1])]], ["ROUNDS", "%s of %s" % [D.num(G.round), D.num(G.T.rounds)]]]

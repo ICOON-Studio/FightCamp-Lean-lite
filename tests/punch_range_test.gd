@@ -108,7 +108,11 @@ func _initialize() -> void:
 		print("PUNCH_RANGE failures=1 (no fight modal)")
 		quit(1)
 		return
-	main.act("fightstep", "start")
+	# GODOTFIGHT5: fight night's Begin fight now opens the card fight; this ruler measures the OLD 3D fight (FightView on the
+	# old rounds, which PlanTest / FixLab / play_out still use), so it starts those rounds itself on the versus page's modal
+	Bouts.fight_step(main.career, f, main.modal, "start")
+	main.redraw_modal()
+	main.render()
 	await _wait(2)
 	view = main._fight_layer.get_child(0) if main._fight_layer.get_child_count() > 0 else null
 	if view != null:

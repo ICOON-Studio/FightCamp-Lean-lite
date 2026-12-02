@@ -81,6 +81,8 @@ static func to_round3(main: Node) -> void:
 	main.act("fightstep", "start")
 	for k in 4:
 		await tree.process_frame
+	if main.get_node_or_null("Fight4Career") != null:   # GODOTFIGHT5: Begin fight opens the card fight - the jump lands there
+		return
 	var view: Node = main.get("_fight_layer").get_child(0)
 	for ch in view.get_children():
 		if ch.has_method("cue_touch"):

@@ -89,16 +89,15 @@ func _initialize() -> void:
 	await _check_moment("17_home_fightnight")
 	main.act("go_btn")
 	await _check_moment("18_tape")
+	# GODOTFIGHT5: the versus page's Begin fight opens the card fight (owner Q-S294-370 "Yes, I play them"); "end" lets the
+	# house bot play the rest and CONTINUE books it (the old rounds, corner calls and shouts are gone from fight night)
 	main.act("fightstep", "start")
-	await _check_moment("19_round1")
-	main.act("fightwatched", "1")
-	await _check_moment("19b_corner1")
-	main.act("fightstep", "corner:body")
-	main.act("fightwatched", "2")
-	await _check_moment("19c_corner2")
-	main.act("fightstep", "corner:long")
-	await _check_moment("20_round3")
+	await _check_moment("19_card_fight")
 	main.act("fightstep", "end")
+	await _check_moment("20_headline")
+	var hg := main.find_child("HeadlineGo", true, false) as Button
+	if hg != null:
+		hg.pressed.emit()
 	await _check_moment("21_result")
 	main.act("afterfight")
 	main.act("goaltalk", "lucy")

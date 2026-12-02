@@ -104,29 +104,12 @@ func _initialize() -> void:
 	main.act("go_btn")
 	main.career.fighter()["arrows"] = [{"move": "1-1"}, {"move": "step_back"}, {"move": "pivot_out"}, {"move": "tie_up"}]   # S388 so the Why panel has a plan to read
 	await _shot("18_tape")
+	# GODOTFIGHT5: the versus page's Begin fight opens the card fight (owner Q-S294-370 "Yes, I play them"); "end" lets the
+	# house bot play the rest and CONTINUE books it - the old rounds, corner screens and top-down view are not fight night now
 	main.act("fightstep", "start")
-	await _shot("19_round1")
-	# S303: the corner screens between rounds (energy at the bell + Kalli's corner line). S352 (board review: both corner
-	# shots and round 3 showed round 1's modal): a live round ignores the corner call - box each one out to the bell first.
-	main.act("fightstep", "round_out")
-	main.act("fightwatched", "1")
-	await _shot("19b_corner1")
-	main.act("fightstep", "corner:body")
-	main.act("fightstep", "round_out")
-	main.act("fightwatched", "2")
-	await _shot("19c_corner2")
-	main.act("fightstep", "corner:long")
-	await _shot("20_round3")
-	var top := main.find_child("TopDown", true, false) as Button   # S531 TOPDOWN1: the round from above; S533 the corner's eye: 3 exchanges in, then 7
-	if top != null:
-		var fv := top.get_parent().get("view") as Node
-		if fv != null and fv.get("t") != null:
-			fv.set("t", 3 * 30.0 + 1.0)
-		top.emit_signal("pressed")
-		await _shot("20c_round3_topdown_early")
-		if fv != null and fv.get("t") != null:
-			fv.set("t", 5 * 30.0 + 1.0)
-		await _shot("20b_round3_topdown")
+	for _i in 30:
+		await process_frame
+	await _shot("19_card_fight")
 	main.act("fightstep", "end")
 	await _shot("21a_headline")   # S442 LOOP: the headline card first; See the fight opens the result page
 	var see := main.find_child("HeadlineGo", true, false) as Button

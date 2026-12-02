@@ -18,11 +18,22 @@ Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say
    the Sub man's way to the ground (own place 40%+), holds 1.0; then two FRESH critics (`TASK_MMACRIT3.md`, written); then KICKSPEC2 (`TASK_KICKSPEC2.md`, written - starts
    only after FIGHT4MMA3 is collected, same files).
 3b. GODOTFIGHT3 DONE (1df189276, .exe 20:02): sounds + RINGSIDE / HIS PICKS panels, verified from the pack.
-3c. Q-S294-370 ANSWERED "Yes, I play them": GODOTFIGHT4 DONE (7f1377ce8) - every booked bout opens the card fight. The .exe
-   is HELD (20:02 build) until GODOTFIGHT5 (RUNNING, tab "GODOTFIGHT5", TASK_GODOTFIGHT5.md) lands: one set of cards, the
-   result page reads the card fight, the versus page first, tape_versus / punch_range / grey_reason green. Collect: open the
-   stills s596_fight4e/ (check every result number against the log), run its tests, export, `--main-pack` check, WHAT_TO_TRY.
-   THEN WOMENART1 (TASK_WOMENART1.md, written): Lucy v Maria are drawn as the house men - render the women's set (set=w).
+3c. Q-S294-370 ANSWERED "Yes, I play them": GODOTFIGHT4 DONE (7f1377ce8), GODOTFIGHT5 DONE (bb0e9feee): one verdict from the
+   card fight's own judging (end panel = headline = result page, 28-28 "won on the tie-break"), the result page reads the card
+   fight (rounds / cost / why / exchanges / numbers / punches, checked against the log), the versus page first. Main session
+   added she / her for women's bouts (Fight4Kit.say, tests/fight4_she_test.gd). OPEN, seen in its stills:
+   - the END PANEL shows an EMPTY RING on seed 572639102 (Lucy v Maria, 28-28, the last exchange a slipped body jab):
+     re-rendered at 23:55 on the night's own dice (`natural`, no re-rolls) - STILL EMPTY, so it is not the still tool's
+     retries. GODOTFIGHT4's bout (another seed) showed both men. Suspects: the slip run's last frame not loaded, or
+     ring.idle(1) drawing only when ring.pace > 0 (fight4_career_still.gd no longer calls show.set_pace). That render ran
+     with WOMENART1's edits half done in the checkout. CHECK on WOMENART1's stills / a career end panel after it lands;
+     fix before the export. All GODOTFIGHT5 tests green (tape_versus, grey_reason, result_defects / tabs / marks,
+     golden_path, fight4_career / screen / rules_match, fight4_she).
+   - COLOURS: in the card fight his boxer is BLUE (fight4 draws the player blue), on the versus / headline / result pages
+     she is RED (her booked corner). Decide: the card fight follows the booked corner (HUD names, bars; frames tinted or a
+     second set) - fold into WOMENART1 (it renders the women's set anyway).
+   - WHAT IT COST shows a man's body figure for Lucy (older than S596).
+   THEN export (held .exe: 20:02) and WOMENART1 (TASK_WOMENART1.md): Lucy v Maria are drawn as the house men.
 3e. HIS RULE (S596): "first you make them then you play them and then you rate the fun" - the MMA rules are not playable,
    so MMACRIT4 (after FIGHT4MMA4) scores BALANCE + DEPTH only (copy TASK_MMACRIT3.md, drop PLAY); never quote a fun number
    for an unbuilt mechanic (CLAUDE.md, CRITIC_PACK.md updated).
@@ -34,6 +45,8 @@ Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say
    colour = family. CARDART3 DONE by the main session (ops/research/CARDART3_RESULT.md): Jab / Guard / Feint painted from our
    rig, three card looks on the board - Q-S294-371 (A window / B full art / C framed; my pick B). On his pick: paint the other
    17 cards the same way, then a worker builds the frame in scripts/ui/fight4.
+   CARDART4 (TASK_CARDART4.md, written): the other 17 paintings - the frame pick does not change them; launch on the next
+   free seat.
 4. COLLECT PLANWATCH3 (tab "PLANWATCH3", `docs/PLANWATCH3_RESULT.md`): if its bars pass, two FRESH critics (`TASK_PLANCRIT2.md`).
 5. THE WRESTLING PAIRS: the three owned takes now meet on our rig (`tools/kick_sheet.gd vflip=1 align=1`, assets/anim/grapple/,
    sheets on the review board). Nothing plays them yet: they become the page's takedown / throw pictures the day the MMA fight

@@ -141,7 +141,8 @@ static func clue(m: Dictionary) -> Dictionary:
 static func row(m: Dictionary) -> HBoxContainer:
 	var h := UI.hbox(14)
 	h.name = "ResultTiles"
-	for t in take(m) + [clue(m)]:
+	var card_bout: bool = load("res://scripts/ui/fight4/F4Read.gd").is_f4(m)   # GODOTFIGHT5: a card bout fights no plan: no clue tile
+	for t in take(m) + ([] if card_bout else [clue(m)]):
 		h.add_child(tile(t))
 	return h
 

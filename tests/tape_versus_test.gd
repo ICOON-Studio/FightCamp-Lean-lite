@@ -105,8 +105,9 @@ func _picture() -> void:
 		var sr := sim.get_global_rect()
 		var br := begin.get_global_rect()
 		_check(not sr.intersects(br) and sr.size.x > 1.0 and br.size.x > 1.0, "the two buttons do not overlap")
-		_check(begin.tooltip_text.find("shout a call") >= 0, "the shout note is the Begin fight tooltip")
-		_check(_blob(page).find("Every 30 seconds") < 0, "the shout note is not printed on the picture")
+		# GODOTFIGHT5: Begin fight opens the card fight; its note is the tooltip, not printed on the picture
+		_check(begin.tooltip_text.find("card fight") >= 0, "the card-fight note is the Begin fight tooltip")
+		_check(_blob(page).find("card fight") < 0, "the card-fight note is not printed on the picture")
 
 
 func _begin() -> void:
@@ -116,9 +117,17 @@ func _begin() -> void:
 	if begin != null:
 		begin.pressed.emit()
 	await _settle(3)
-	_check(str(main.modal.get("step", "")) == "round", "Begin fight starts the round (fightstep start)")
-	var node: Node = main.modal_node()
-	_check(node != null and node.find_child("Shout_*", true, false) != null, "the round opens on the shout bar")
+	# GODOTFIGHT5 (owner Q-S294-370 "Yes, I play them"): the versus page's Begin fight opens the card fight on the booked bout
+	var scr: Node = main.get_node_or_null("Fight4Career")
+	_check(scr != null and main.modal.is_empty(), "Begin fight opens the card fight (fightstep start)")
+	if scr != null:
+		var f: Dictionary = main.career.fighter()
+		_check(str(scr.G.f[0].n) == str(f["first"]) and str(scr.G.f[1].n) == str(f["bout"]["opp"].get("first", "")) and int(scr.G.T.rounds) == int(f["bout"].get("rounds", 3)),
+			"the card fight is the booked bout: %s v %s, %d rounds" % [scr.G.f[0].n, scr.G.f[1].n, int(scr.G.T.rounds)])
+		var tape := scr.find_child("FromTheTape", true, false) as Label
+		_check(tape != null and tape.text.begins_with("From the tape:"), "his picks panel opens on the tape's line (%s)" % (tape.text if tape != null else "none"))
+		scr.leave()
+		await _settle(2)
 
 
 func _sim() -> void:
@@ -128,7 +137,7 @@ func _sim() -> void:
 	if sim != null:
 		sim.pressed.emit()
 	await _settle(3)
-	_check(str(main.modal.get("step", "")) == "result", "Sim to result plays the bout (fightstep sim)")
+	_check(str(main.modal.get("step", "")) == "result" and bool(main.modal.get("f4", false)), "Sim to result plays the bout in the card fight and lands on the result (fightstep sim)")
 
 
 func _open() -> void:

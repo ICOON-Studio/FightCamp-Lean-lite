@@ -12,6 +12,7 @@ const PlanLines := preload("res://scripts/rules/PlanLines.gd")
 const ResultCause := preload("res://scripts/ui/ResultCause.gd")
 const ResultTiles := preload("res://scripts/ui/ResultTiles.gd")
 const ResultRounds := preload("res://scripts/ui/ResultRounds.gd")
+const F4Read := preload("res://scripts/ui/fight4/F4Read.gd")   # GODOTFIGHT5 a card bout's read
 
 const WIDE := 1120.0
 const SIDES := ["your boxer", "the opponent"]
@@ -20,6 +21,12 @@ const SIDES := ["your boxer", "the opponent"]
 static func blocks(m: Dictionary, f: Dictionary, ctx: Dictionary) -> Array:
 	var names: Array = ctx["names"]
 	var win := bool(m.get("win", false))
+	if F4Read.is_f4(m):   # GODOTFIGHT5: a card bout - the card fight's read, no plan and no clue
+		return [
+			{"icon": "hand-fist", "col": UI.RED if not win else UI.GOLD, "title": "WHY IT WAS WON" if win else "WHY IT WAS LOST", "lines": F4Read.why(m).map(func(w): return [str(w[0]), UI.FG, 21 if str(w[1]) == "head" else 19])},
+			{"icon": "user", "col": UI.GREEN, "title": "WHAT IT COST YOUR BOXER", "lines": _cost(m)},
+			{"icon": "ladder", "col": UI.MUTED, "title": "RANK AND THE GYM", "lines": _club(m, ctx)},
+			{"icon": "cards", "col": Palette.ACCENT, "title": "THE CARDS", "lines": _cards(m, ctx)}]
 	return [
 		{"icon": "hand-fist", "col": UI.RED if not win else UI.GOLD, "title": "WHY IT WAS WON, AND WHAT TO SHARPEN" if win else "WHY IT WAS LOST, AND THE MEASURED FIX", "lines": _why(m, names, win)},
 		{"icon": "clue", "col": UI.GOLD, "title": "THE PLAN'S CLUE", "lines": [[str(m.get("clue", ResultTiles.NO_CLUE)), UI.FG, 19]]},
@@ -127,7 +134,13 @@ static func _cards(m: Dictionary, ctx: Dictionary) -> Array:
 		var js := ""
 		if i < scores.size():
 			js = " " + "/".join(PackedStringArray((scores[i] as Array).map(func(sc): return "%d-%d" % [int(sc[0]), int(sc[1])])))
-		per.append("round %d %s%s (exchanges %d-%d)" % [i + 1, SIDES[0] if bool(r["won"]) else SIDES[1], js, won, exs.size() - won])
+		if F4Read.is_f4(m):   # GODOTFIGHT5: the card fight's round - its score, punches landed, knockdowns
+			var p: Array = r.get("pts", [0, 0])
+			var ld: Array = r.get("landed", [0, 0])
+			per.append("round %d %s (punches landed %d-%d%s)" % [i + 1, "%d-%d" % [int(p[0]), int(p[1])] if not (int(p[0]) == 0 and int(p[1]) == 0) else "stopped",
+				int(ld[0]), int(ld[1]), "" if str(r.get("down", "")) == "" else ", %s down" % (SIDES[0] if str(r["down"]) == "a" else SIDES[1])])
+		else:
+			per.append("round %d %s%s (exchanges %d-%d)" % [i + 1, SIDES[0] if bool(r["won"]) else SIDES[1], js, won, exs.size() - won])
 		var en: Dictionary = r.get("energy", {})
 		if not en.is_empty():
 			energy.append("%d v %d" % [roundi(float(en.get("a_end", 0))), roundi(float(en.get("b_end", 0)))])

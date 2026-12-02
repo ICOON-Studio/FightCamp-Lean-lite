@@ -19,6 +19,8 @@ const RS_RECT := Rect2(24, 14, 600, 96)
 const HB_RECT := Rect2(1290, 14, 606, 356)
 const ROW_H := 24.0
 
+var tape_line := ""   # GODOTFIGHT5: "From the tape: ..." (career mode), shown while nothing of his is seen yet
+
 var rs_head: Label
 var rs_tag: Panel
 var rs_text: Label
@@ -74,7 +76,7 @@ func line(e: Dictionary, G: Dictionary) -> void:
 
 
 func _say(t: String, old: bool, waiting: bool) -> void:
-	rs_text.text = t
+	rs_text.text = Kit.say(t)
 	rs_tag.visible = old
 	rs_text.add_theme_color_override("font_color", Kit.DIM if (old or waiting) else Kit.TXT)
 	rs_text.add_theme_font_size_override("font_size", 18 if (old or waiting) else 20)
@@ -172,6 +174,10 @@ func _picks(G: Dictionary, extra: String) -> void:
 	if keys.is_empty():
 		Kit.put(hb, "nothing seen yet", 15, Kit.DIM, Rect2(18, y, 400, ROW_H), HORIZONTAL_ALIGNMENT_LEFT, "semi")
 		y += ROW_H
+		if tape_line != "":   # GODOTFIGHT5: the versus page's tape, until his picks show
+			var tl := Kit.put(hb, tape_line, 15, Kit.TXT, Rect2(18, y, 570, ROW_H), HORIZONTAL_ALIGNMENT_LEFT, "semi")
+			tl.name = "FromTheTape"
+			y += ROW_H
 	for k in keys:
 		var p := roundi(100.0 * int(h[k]) / maxf(1.0, tot))
 		Kit.put(hb, str(ANS_N[k]), 15, Kit.TXT, Rect2(18, y, 130, ROW_H - 2), HORIZONTAL_ALIGNMENT_LEFT, "semi")
@@ -193,7 +199,7 @@ func _picks(G: Dictionary, extra: String) -> void:
 	rt.add_theme_font_size_override("normal_font_size", 15)
 	rt.add_theme_font_size_override("bold_font_size", 15)
 	rt.add_theme_color_override("default_color", Kit.DIM)
-	rt.text = extra.replace("[b]", "[b][color=#e9edf5]").replace("[/b]", "[/color][/b]").replace("[g]", "[b][color=#ffc83a]").replace("[/g]", "[/color][/b]")
+	rt.text = Kit.say(extra).replace("[b]", "[b][color=#e9edf5]").replace("[/b]", "[/color][/b]").replace("[g]", "[b][color=#ffc83a]").replace("[/g]", "[/color][/b]")
 	rt.fit_content = true
 	rt.position = Vector2(18, y + 6)
 	rt.size = Vector2(HB_RECT.size.x - 36, 20)

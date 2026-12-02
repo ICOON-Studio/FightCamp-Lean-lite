@@ -1,15 +1,17 @@
 extends SceneTree
-## GODOTFIGHT4 (S596): stills of fight night in CAREER mode - (n) her booked bout in the card fight at her first lead (her
-## name and numbers v the booked opponent), (n2) the end panel with CONTINUE, (o) the page he lands on after CONTINUE (the
-## headline card), (o2) the result page behind it. BOUNDS lines for each at 1920x1080 and at his 1920x945 window.
+## GODOTFIGHT5 (S596; GODOTFIGHT4's tool, redone): stills of fight night in CAREER mode - (p) the versus page fight night
+## opens on, (q) the card fight's end panel, (r) the headline card CONTINUE lands on, (s) the result page's SUMMARY, (t) THE
+## EXCHANGES tab, plus (u) THE NUMBERS, (v) PUNCH BY PUNCH and (w) the SCORECARD at 1080. BOUNDS lines for each at
+## 1920x1080 and at his 1920x945 window. One bout with a knockdown: the night's dice are tried until one falls (seed_test);
+## `natural` keeps the night's own dice and prints the bookkeeping (record, money, ladder, members) to compare runs.
 ## Run ONLY on the never-shown desktop:
 ##   python tools/hidden_desktop.py run --timeout=240 <godot.exe> --path . --windowed --resolution 1920x1080 \
-##       --audio-driver Dummy --script res://tools/fight4_career_still.gd -- E:/FightCamp/tmp/fight4_stills5
+##       --audio-driver Dummy --script res://tools/fight4_career_still.gd -- E:/FightCamp/tmp/fight4_stills6 [natural]
 
 const TestJump := preload("res://scripts/ui/TestJump.gd")
 const Fight4Screen := preload("res://scripts/ui/fight4/Fight4Screen.gd")
 
-var out_dir := "user://fight4_stills5"
+var out_dir := "user://fight4_stills6"
 var main: Node
 var got := {}
 var bad := 0
@@ -19,55 +21,52 @@ func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	if not args.is_empty():
 		out_dir = args[0]
+	var natural := args.has("natural")
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	if DisplayServer.get_name() != "headless":
 		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, true)
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 		DisplayServer.window_set_size(Vector2i(1920, 1080))
 	root.size = Vector2i(1920, 1080)
-	Fight4Screen.test_auto = {"beat_s": 0.004, "use_thread": false}
+	Fight4Screen.test_auto = {"beat_s": 0.0, "auto_me": true, "use_thread": false}
 	main = load("res://scenes/Main.tscn").instantiate()
 	root.add_child(main)
 	await process_frame
 	TestJump.run(main, "fight")
-	var scr = main.get_node_or_null("Fight4Career")
-	if scr == null:
-		print("CAREER_STILL FAIL no card fight at fight night (modal %s)" % str(main.modal.get("type", "")))
+	for i in 6:
+		await process_frame
+	if str(main.modal.get("step", "")) != "tape":
+		print("CAREER_STILL FAIL fight night did not open on the versus page (modal %s)" % str(main.modal))
 		quit(1)
 		return
-	var n := 0
-	while scr.state != "lead" and n < 3000:
-		n += 1
-		await process_frame
-	if scr.state == "lead":   # her first lead: two cards in the slots, like a player building one
-		var h = scr.lead_ui
-		h.calc()
-		for id in scr.G.f[0].list:
-			if h.st.combo.size() >= 2:
-				break
-			var c: Dictionary = preload("res://scripts/rules/fight4/F4Data.gd").CARDS[id]
-			if preload("res://scripts/rules/fight4/F4Core.gd").reaches(scr.G.f[0], c, h.st.d) and h.st.cost + int(c.cost) <= scr.G.f[0].st:
-				h.click_card(id)
-				h.calc()
-		await _both("n", "fight4_n_career_lead", scr)
-		print("CAREER_STILL her %s %s v his %s %s, %d rounds, bot level %d" % [scr.G.f[0].n, JSON.stringify(scr.G.f[0].a), scr.G.f[1].n,
-			JSON.stringify(scr.G.f[1].a), int(scr.G.T.rounds), int(scr.pick_level)])
-		h.reset()
-		scr.auto_me = true
-		scr.lead_done(scr.bot.lead(scr.G, scr.rnd))
-	scr.auto_me = true
-	scr.beat_s = 0.0
-	scr.show.set_pace(0.0)
-	n = 0
-	while scr.state != "end" and n < 30000:
-		n += 1
-		if scr.state == "continue":
-			scr.go_on()
-		elif scr.state == "corner":   # the corner was asked for before the bot took her corner
-			scr.corner_done("legs")
-		await process_frame
+	await _both("p", "fight5_p_versus", main)
+	var c: Career = main.career
+	var f: Dictionary = c.fighter()
+	var before := {"cash": c.cash, "members": c.members, "rec": "%d-%d" % [int(f.get("w", 0)), int(f.get("l", 0))]}
+	main.act("fightstep", "start")
+	var scr = main.get_node_or_null("Fight4Career")
+	if scr == null:
+		print("CAREER_STILL FAIL Begin fight did not open the card fight")
+		quit(1)
+		return
+	for tries in 40:
+		if tries > 0:
+			scr.cm.seed_test = int(scr.cm.seed) + 101
+			scr.start_bout()
+		var n := 0
+		while scr.state != "end" and n < 30000:
+			n += 1
+			if scr.state == "continue":
+				scr.go_on()
+			elif scr.state == "corner":
+				scr.corner_done("legs")
+			await process_frame
+		var kds: int = int(scr.G.kds[0]) + int(scr.G.kds[1])
+		print("CAREER_STILL try %d seed %d: %s by %s, card %s, knockdowns %s" % [tries, int(scr.cm.seed), str(scr.G.winner), str(scr.G.how), str(scr.G.score), str(scr.G.kds)])
+		if natural or (kds > 0 and str(scr.G.how).begins_with("the judges")):
+			break
 	scr.ring.idle(1)
-	await _both("n2", "fight4_n2_career_end", scr)
+	await _both("q", "fight5_q_end_panel", scr)
 	var go: Button = scr.over_layer.find_child("CareerContinue", true, false)
 	if go == null:
 		print("CAREER_STILL FAIL no CONTINUE on the end panel")
@@ -76,16 +75,30 @@ func _initialize() -> void:
 	go.pressed.emit()
 	for i in 4:
 		await process_frame
-	await _both("o", "fight4_o_lands_headline", main)
+	await _both("r", "fight5_r_headline", main)
 	var hg: Node = main.find_child("HeadlineGo", true, false)
 	if hg is Button:
 		(hg as Button).pressed.emit()
 		for i in 4:
 			await process_frame
-	await _both("o2", "fight4_o2_result_page", main)
-	print("CAREER_STILL saved=%d bounds_bad=%d %s modal_step=%s outcome=%s cards=%s" % [got.size(), bad, ",".join(got.keys()),
-		str(main.modal.get("step", "")), str(main.modal.get("outcome", "")), str(main.modal.get("cards", []))])
-	quit(0 if got.size() >= 4 else 1)
+	await _both("s", "fight5_s_result_summary", main)
+	for tab in [["t", "exchanges"], ["u", "numbers"], ["v", "punches"], ["w", "scorecard"]]:
+		main.modal["result_tab"] = tab[1]
+		main.redraw_modal()
+		for i in 4:
+			await process_frame
+		if tab[0] == "t":
+			await _both("t", "fight5_t_exchanges", main)
+		else:
+			await _shot(tab[0], "fight5_%s_%s" % [tab[0], tab[1]])
+			_bounds("fight5_%s_%s_1080" % [tab[0], tab[1]], main)
+	var m: Dictionary = main.modal
+	print("CAREER_STILL book: record %s -> %d-%d, cash %+d, members %+d, ladder points %s, outcome %s, cards %s, stopped '%s'" % [before.rec,
+		int(f.get("w", 0)), int(f.get("l", 0)), c.cash - int(before.cash), c.members - int(before.members),
+		str((m.get("ladder_pts", {}) as Dictionary).get("a_delta", "-")), str(m.get("outcome", "")), str(m.get("cards", [])), str(m.get("stopped", ""))])
+	print("CAREER_STILL night: %s" % JSON.stringify(m.get("night", {}).get("f4_cause", "")))
+	print("CAREER_STILL saved=%d bounds_bad=%d %s" % [got.size(), bad, ",".join(got.keys())])
+	quit(0 if got.size() >= 8 else 1)
 
 
 ## the still at 1920x1080, BOUNDS there, then BOUNDS at his 1920x945 window (and a still of it)

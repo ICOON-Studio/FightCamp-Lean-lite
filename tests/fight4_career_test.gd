@@ -12,6 +12,10 @@ const C := preload("res://scripts/rules/fight4/F4Core.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const Bot := preload("res://scripts/rules/fight4/F4Bot.gd")
 const BoutNight := preload("res://scripts/state/BoutNight.gd")
+const JudgeNight := preload("res://scripts/state/JudgeNight.gd")
+const Headline := preload("res://scripts/rules/Headline.gd")
+const F4Read := preload("res://scripts/ui/fight4/F4Read.gd")
+const CareerMode := preload("res://scripts/ui/fight4/Fight4CareerMode.gd")
 
 var failures := 0
 
@@ -113,6 +117,31 @@ func _played() -> void:
 		for r in res.rounds:
 			lines_ok = lines_ok and (r.lines as Array).size() >= 1 and not str(r.lines).contains("{") and r.has("energy") and r.has("landed")
 		_check(lines_ok, "bout %d: every round has words, landed counts and energy" % i)
+		_one_verdict(i, G, res)
+
+
+## GODOTFIGHT5 ONE VERDICT: the end panel (winner + G.score), the judges' three cards, the headline's title and the result
+## page's verdict all say the same winner and the same card.
+func _one_verdict(i: int, G: Dictionary, res: Dictionary) -> void:
+	var f := {"id": "t", "first": "Lucy", "bout": {"opp": {"name": "Priya Nair", "first": "Priya"}}}
+	var m := {"rounds": res.rounds, "f4": true, "f4_outcome": res.outcome, "f4_tiebreak": res.tiebreak, "f4_how": str(G.how), "f4_log": G.log}
+	var cards := JudgeNight.cards(f, m)
+	var outcome := BoutNight.outcome_of(f, m)
+	m["outcome"] = outcome
+	m["stopped"] = res.stopped
+	var end := CareerMode.end_words_of(res, str(G.how))
+	var panel_card := "%d-%d" % [int(G.score[0]), int(G.score[1])]
+	var panel_side := int(end[0])
+	var title := Headline.title({"first": "Lucy", "opp_first": "Priya", "outcome": outcome, "stopped": res.stopped, "won": res.rounds.map(func(r): return r.won),
+		"cards": cards, "f4": true, "f4_card": F4Read.card(m)})
+	var card_ok: bool = res.stopped != "" or (cards == [panel_card, panel_card, panel_card])
+	var side_ok: bool = panel_side == (0 if outcome == "win" else (1 if outcome == "loss" else -1))
+	var hi := maxi(int(G.score[0]), int(G.score[1]))
+	var lo := mini(int(G.score[0]), int(G.score[1]))
+	var title_ok: bool = res.stopped != "" or title.contains("%d-%d" % [hi, lo])
+	title_ok = title_ok and title.contains("wins" if outcome == "win" else ("loses" if outcome == "loss" else "draw"))
+	_check(card_ok and side_ok and title_ok and F4Read.cause(m) != "",
+		"ONE VERDICT end panel == headline == result page, bout %d: panel %s side %d, judges %s, outcome %s, title \"%s\", cause \"%s\"" % [i, panel_card, panel_side, str(cards), outcome, title, F4Read.cause(m)])
 
 
 static func L(r: int, extra: Dictionary) -> Dictionary:
@@ -142,6 +171,12 @@ func _made_up() -> void:
 	var dec := [hit(1, 0), L(1, {"kd": 1, "k": 0, "t": "KNOCKDOWN"}), end_of(1, [10, 8]), hit(2, 1), end_of(2, [19, 18]), hit(3, 1), hit(3, 0), end_of(3, [28, 28]), L(3, {"end": 1, "t": "Lucy wins by the judges"})]
 	var r3 := F4C.rounds_of(dec, 3, 0, "the judges (level on rounds: more damage done)")
 	_check(r3.stopped == "" and r3.swung == 1 and _outcome(r3) == "win" and r3.outcome == "win", "a 10-8 round and the tie-break: one close round swung, outcome_of reads her win (%s, %s)" % [_outcome(r3), str(r3.rounds.map(func(r): return r.won))])
+	var f3 := {"id": "t", "first": "Lucy", "bout": {"opp": {"name": "Priya Nair", "first": "Priya"}}}
+	var m3 := {"rounds": r3.rounds, "f4": true, "f4_outcome": r3.outcome, "f4_how": "the judges (level on rounds: more damage done)", "outcome": "win"}
+	var c3 := JudgeNight.cards(f3, m3)
+	var t3 := Headline.title({"first": "Lucy", "outcome": BoutNight.outcome_of(f3, m3), "cards": c3, "f4": true, "f4_card": F4Read.card(m3)})
+	_check(c3 == ["28-28", "28-28", "28-28"] and BoutNight.outcome_of(f3, m3) == "win" and t3 == "Lucy wins on the tie-break, 28-28" and F4Read.cause(m3) == "Level on the cards, 28-28: your boxer won it on more damage done.",
+		"ONE VERDICT on a level card (the S596 still: 28-28 on the panel, a split on the page): judges %s, \"%s\", \"%s\"" % [str(c3), t3, F4Read.cause(m3)])
 	var dec2 := [end_of(1, [10, 9]), end_of(2, [19, 19]), end_of(3, [28, 29]), L(3, {"end": 1, "t": "Priya wins by the judges"})]
 	var r3b := F4C.rounds_of(dec2, 3, 1, "the judges")
 	_check(_outcome(r3b) == "loss" and r3b.swung == 0, "a plain decision for him: the level round 2 is his, no swing (%s)" % str(r3b.rounds.map(func(r): return r.won)))

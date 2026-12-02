@@ -23,6 +23,12 @@ const PUR := Color("#c58cff")
 const INK := Color("#1a1a1a")
 const CLEAR := Color(0, 0, 0, 0)
 const MIN_TEXT := 14
+## S596 (Lucy v Maria said "makes him pay", "his weapon"): a women's bout says she / her. Fight4Screen.start_bout sets `she`
+## from the career boxer's sex (both boxers are women: women only box women); every word on the screen goes through say().
+const SHE := {"he": "she", "He": "She", "HE": "SHE", "him": "her", "Him": "Her", "HIM": "HER", "his": "her", "His": "Her",
+	"HIS": "HER", "himself": "herself", "Himself": "Herself"}
+static var she := false
+static var _she_re: RegEx = null
 
 ## card id -> picture (fight4_hud.js ART); the Body Cross shows the Body Jab's, the Feint has none
 const ART := {"jab": "jab", "stiff": "stiff", "cross": "cross", "hook": "hook", "check": "check", "rhook": "rhook", "upper": "upper",
@@ -48,9 +54,23 @@ static func speed(c: Dictionary) -> int:
 	return 4 - int(c.w)
 
 
+## the words as this bout says them (she / her in a women's bout)
+static func say(t: String) -> String:
+	if not she or t == "":
+		return t
+	if _she_re == null:
+		_she_re = RegEx.create_from_string("\\b(he|He|HE|him|Him|HIM|his|His|HIS|himself|Himself)\\b")
+	var out := ""
+	var at := 0
+	for m in _she_re.search_all(t):
+		out += t.substr(at, m.get_start() - at) + str(SHE[m.get_string()])
+		at = m.get_end()
+	return out + t.substr(at)
+
+
 static func label(text: String, size: int, color: Color = TXT, kind: String = "bold") -> Label:
 	var l := Label.new()
-	l.text = text
+	l.text = say(text)
 	l.add_theme_font_override("font", UI.font(kind))
 	l.add_theme_font_size_override("font_size", maxi(size, MIN_TEXT))
 	l.add_theme_color_override("font_color", color)
@@ -141,7 +161,7 @@ static func chip(parent: Control, pos: Vector2, text: String, bg: Color, ink: Co
 	var w := 18.0 + text.length() * 9.5
 	var p := box(parent, Rect2(pos, Vector2(w, 26)), bg, CLEAR, 5)
 	p.mouse_filter = Control.MOUSE_FILTER_PASS
-	p.tooltip_text = tip
+	p.tooltip_text = say(tip)
 	put(p, text, 14, ink, Rect2(0, 0, w, 26), HORIZONTAL_ALIGNMENT_CENTER)
 	return w
 
@@ -149,9 +169,9 @@ static func chip(parent: Control, pos: Vector2, text: String, bg: Color, ink: Co
 ## a flat button (THROW, CONTINUE, the small answer buttons)
 static func button(text: String, size: int, bg: Color, ink: Color, cb: Callable, tip: String = "") -> Button:
 	var b := Button.new()
-	b.text = text
+	b.text = say(text)
 	b.focus_mode = Control.FOCUS_NONE
-	b.tooltip_text = tip
+	b.tooltip_text = say(tip)
 	b.add_theme_font_override("font", UI.font("bold"))
 	b.add_theme_font_size_override("font_size", maxi(size, MIN_TEXT))
 	for s in ["normal", "focus"]:

@@ -31,6 +31,12 @@ static func title(f: Dictionary) -> String:
 	var stop := str(f.get("stopped", ""))
 	if stop != "":
 		return "%s %s by %s in round %d" % [who, verb, "knockout" if stop == "KO" else "stoppage", (f.get("won", []) as Array).size()]
+	if bool(f.get("f4", false)):   # GODOTFIGHT5: a card bout - the card fight's one card, read by all three judges
+		var cd: Array = f.get("f4_card", [0, 0])
+		var sc := "%d-%d" % [maxi(int(cd[0]), int(cd[1])), mini(int(cd[0]), int(cd[1]))]
+		if int(cd[0]) == int(cd[1]):
+			return "%s %s on the tie-break, %s" % [who, verb, sc]
+		return "%s %s on points, %s" % [who, verb, sc]
 	var n := _judges(f.get("cards", []))
 	var mine: int = int(n[0]) if outcome == "win" else int(n[1])
 	var other: int = int(n[1]) if outcome == "win" else int(n[0])
@@ -44,6 +50,8 @@ static func title(f: Dictionary) -> String:
 ## ONE line on why: a loss or a draw gives FightWhy's against line (its first sentence); a win names the round that
 ## decided it (the stoppage round, the split's flipped round, else the clearest round won). "" when the bout holds none.
 static func cause(f: Dictionary) -> String:
+	if str(f.get("f4_cause", "")) != "":   # GODOTFIGHT5: the card fight's deciding moment (F4Read.cause), win or loss
+		return str(f["f4_cause"])
 	if str(f.get("outcome", "loss")) != "win":
 		var against := str(f.get("against", "")).strip_edges()
 		if against == "":

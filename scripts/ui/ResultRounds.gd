@@ -17,6 +17,7 @@ const ResultMarks := preload("res://scripts/ui/ResultMarks.gd")
 const ResultTabs := preload("res://scripts/ui/ResultTabs.gd")
 const AftermathTiles := preload("res://scripts/ui/AftermathTiles.gd")
 const Tip := preload("res://scripts/ui/Tip.gd")
+const F4Read := preload("res://scripts/ui/fight4/F4Read.gd")   # GODOTFIGHT5 a card bout's counts come from its log
 
 const SIDES := ["your boxer", "the opponent"]
 
@@ -168,7 +169,7 @@ static func cost(main: Node, m: Dictionary, f: Dictionary) -> PanelContainer:
 	var p := ResultCause.panel("WHAT IT COST YOUR BOXER")
 	p.name = "Cost"
 	var v: VBoxContainer = p.get_child(0)
-	var st := FightStats.of(m["rounds"])
+	var st: Dictionary = F4Read.stats(m) if F4Read.is_f4(m) else FightStats.of(m["rounds"])
 	var took := int(st["landed"][1])
 	var body := int(st["body"][1])
 	var dmg := {}
@@ -263,6 +264,9 @@ static func _count(n: int, words: String, node_name: String, tip: String) -> VBo
 
 ## Times hurt, times the opponent was hurt, standing counts: [hurt, dealt, counts, liver folds as "round n"].
 static func tally(m: Dictionary) -> Array:
+	if F4Read.is_f4(m):   # GODOTFIGHT5: the card fight's hurts and knockdowns (each knockdown is a count)
+		var s := F4Read.stats(m)
+		return [int(s.hurt[0]), int(s.hurt[1]), int(s.down[0]), []]
 	var hurt := 0
 	var dealt := 0
 	var folds: Array = []   # S467 LIVERRIBS1: which counts were body knockdowns from the liver

@@ -225,6 +225,7 @@ static func _buttons(main: Node, total: int) -> Control:
 	row.name = "TapeButtons"
 	var sim := UI.button("Sim to result", "BtnQuiet", main.act.bind("fightstep", "sim"))
 	sim.name = "Sim"
+	sim.tooltip_text = "The house bot plays your boxer's cards too; the result goes on the record."   # GODOTFIGHT5
 	_button(sim)
 	row.add_child(sim)
 	var begin := UI.button("Begin fight", "BtnSolid", main.act.bind("fightstep", "start"))
@@ -244,4 +245,5 @@ static func _button(b: Button) -> void:
 static func _shout(total: int) -> String:
 	var n := "Three" if total == 3 else "Four"
 	var extra := ", a pro debut" if total > BoutRules.ROUNDS else ""
-	return "%s rounds of three minutes%s. Every 30 seconds you can shout a call; read the clue, pick what fits, watch it work. In the corner between rounds you set the plan." % [n, extra]
+	# GODOTFIGHT5: Begin fight opens the card fight (owner Q-S294-370 "Yes, I play them")
+	return "%s rounds%s in the card fight: you play your boxer's cards, exchange by exchange. Between rounds you call the corner." % [n, extra]

@@ -163,10 +163,12 @@ func choose_level(lv: int) -> void:
 
 func start_bout() -> void:
 	run_id += 1
+	Kit.she = cm != null and cm.women()
 	var seed: int = seed_override if seed_override else randi_range(1, 999999999)
 	if cm != null:
 		cm.begin()
 		seed = cm.seed
+		panels.tape_line = cm.tape_line()
 	else:
 		G = R.new_game(pick_ids[0], pick_ids[1], seed)
 	if G.T.corner and not auto_me:

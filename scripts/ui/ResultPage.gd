@@ -38,6 +38,8 @@ const TABS := [["summary", "SUMMARY"], ["scorecard", "SCORECARD"], ["exchanges",
 	["punches", "PUNCH BY PUNCH"]]   # S511 FIGHTFILM1 map 5: opens the FIGHT ANALYSIS page on the whole fight
 const FightAnalysisOwn := preload("res://scripts/ui/FightAnalysisOwn.gd")
 const FightWeekEvents := preload("res://scripts/rules/FightWeekEvents.gd")
+const F4Read := preload("res://scripts/ui/fight4/F4Read.gd")   # GODOTFIGHT5 a card bout reads the card fight's log
+const F4ResultUi := preload("res://scripts/ui/fight4/F4ResultUi.gd")
 const WIDE := 1800.0
 const TEXT := 20
 
@@ -47,8 +49,9 @@ static func build(main: Node, v: VBoxContainer, m: Dictionary) -> void:
 	var f: Dictionary = c.fighter_by_id(str(m["fid"]))
 	var opp: Dictionary = f["bout"]["opp"]
 	var names := [str(f["first"]), str(opp["first"])]
+	var card_bout := F4Read.is_f4(m)
 	if not m.has("fixlab"):   # measured once a bout, on the first draw; the first-bell copy is not needed after
-		m["fixlab"] = FixLab.run(c, m)
+		m["fixlab"] = {"ok": false} if card_bout else FixLab.run(c, m)   # GODOTFIGHT5: a card bout fights no plan
 		m.erase("lab_from")
 	v.add_theme_constant_override("separation", 10)
 	var panel := v.get_parent().get_parent().get_parent() as Control
@@ -58,15 +61,24 @@ static func build(main: Node, v: VBoxContainer, m: Dictionary) -> void:
 	var tab := str(m.get("result_tab", "summary"))
 	v.add_child(_tab_bar(main, m, tab))
 	var body: Control
+	if card_bout and tab in ["exchanges", "numbers", "punches", "plan"]:   # GODOTFIGHT5: from the card fight's log
+		body = F4ResultUi.tab(m, names, tab)
+	else:
+		body = _tab(main, m, f, opp, names, tab)
+	body.name = "Tab_" + tab
+	v.add_child(body)
+	v.add_child(footer(main, m, f, opp, tab == "summary"))
+
+
+static func _tab(main: Node, m: Dictionary, f: Dictionary, opp: Dictionary, names: Array, tab: String) -> Control:
+	var body: Control
 	match tab:
 		"scorecard": body = ResultScorecard.tab(main, m, f, names)
 		"exchanges": body = ResultTabs.exchanges(m, names)
 		"numbers": body = ResultTabs.numbers(main, m, f, opp, names)
 		"plan": body = ResultTabs.plan(m, names)
 		_: body = summary(main, m, f, names)
-	body.name = "Tab_" + tab
-	v.add_child(body)
-	v.add_child(footer(main, m, f, opp, tab == "summary"))
+	return body
 
 
 ## Both boxers either side of the verdict and the judges.
@@ -103,7 +115,9 @@ static func header(c: Career, f: Dictionary, m: Dictionary, names: Array) -> HBo
 	var top := UI.vbox(0)
 	top.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(UI.display(word, 96, col))
-	top.add_child(UI.label(_how(m), 24, UI.FG, "bold"))
+	var how_l := UI.label(_how(m), 24, UI.FG, "bold", true)   # GODOTFIGHT5: a level card's tie-break words wrap, never widen the page
+	how_l.custom_minimum_size = Vector2(300, 0)
+	top.add_child(how_l)
 	mid.add_child(top)
 	if str(m.get("stopped", "")) == "":
 		var cards := UI.vbox(8)
@@ -178,6 +192,8 @@ static func _how(m: Dictionary) -> String:
 	var rounds: Array = m["rounds"]
 	if stop != "":
 		return "%s in round %d of %d" % ["Knockout" if stop == "KO" else ("Retired on the stool" if stop.begins_with("RTD") else "Referee stops it"), rounds.size(), int(m.get("total", BoutRules.ROUNDS))]
+	if F4Read.is_f4(m) and str((m.get("judges", {}) as Dictionary).get("verdict", "")) == "level":   # GODOTFIGHT5
+		return "On points: level cards, " + F4Read.tie_words(m)
 	var said := str(VERDICT.get(str((m.get("judges", {}) as Dictionary).get("verdict", "")), "")) if _judged(m) else ""   # S443 R29
 	if said != "":
 		return "On points: " + said
@@ -282,9 +298,11 @@ static func _tab_bar(main: Node, m: Dictionary, open: String) -> HBoxContainer:
 	var bar := UI.hbox(8)
 	bar.name = "ResultTabs"
 	for t in TABS:
+		if str(t[0]) == "plan" and F4Read.is_f4(m):   # GODOTFIGHT5: a card bout fights no plan
+			continue
 		var on := str(t[0]) == open
 		var b := UI.button(str(t[1]), "Btn" if on else "BtnQuiet", func():
-			if str(t[0]) == "punches":
+			if str(t[0]) == "punches" and not F4Read.is_f4(m):
 				punches(main, m)
 				return
 			m["result_tab"] = str(t[0])
@@ -324,8 +342,9 @@ static func punches(main: Node, m: Dictionary) -> Control:
 static func summary(main: Node, m: Dictionary, f: Dictionary, names: Array) -> VBoxContainer:
 	var v := UI.vbox(10)
 	var row := UI.hbox(14)
-	var cause := ResultTiles.why(main, m, f, names)
-	var rounds := ResultRounds.card(m, names, m.get("fixlab", {}), scores(m))
+	var card_bout := F4Read.is_f4(m)
+	var cause: Control = F4ResultUi.why(m) if card_bout else ResultTiles.why(main, m, f, names)
+	var rounds: Control = F4ResultUi.rounds(m) if card_bout else ResultRounds.card(m, names, m.get("fixlab", {}), scores(m))
 	var cost := ResultRounds.cost(main, m, f)
 	for part in [[cause, 1.0], [rounds, 1.12], [cost, 0.88]]:
 		(part[0] as Control).size_flags_horizontal = Control.SIZE_EXPAND_FILL

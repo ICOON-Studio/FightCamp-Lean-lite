@@ -230,7 +230,10 @@ static func reason(m: Dictionary, j: Dictionary, ji: int, ri: int) -> String:
 	var sc: Dictionary = row[ji]
 	var mine := int(sc["a"]) > int(sc["b"])
 	var lines: PackedStringArray = []
-	lines.append("Round %d · Judge %d gave it to %s" % [ri + 1, ji + 1, "red, your boxer" if mine else "blue"])
+	if int(sc["a"]) == int(sc["b"]):   # GODOTFIGHT5: the card fight scores a level round 10-10
+		lines.append("Round %d · Judge %d scored it level, %d-%d" % [ri + 1, ji + 1, int(sc["a"]), int(sc["b"])])
+	else:
+		lines.append("Round %d · Judge %d gave it to %s, %d-%d" % [ri + 1, ji + 1, "red, your boxer" if mine else "blue", int(sc["a"]), int(sc["b"])])
 	var f := _facts(r)
 	lines.append("Exchanges won: red %d · blue %d" % [f["won"][0], f["won"][1]])
 	lines.append("Punches landed: red %d · blue %d" % [f["landed"][0], f["landed"][1]])
@@ -246,7 +249,9 @@ static func reason(m: Dictionary, j: Dictionary, ji: int, ri: int) -> String:
 		if k != ji and (int(row[k]["a"]) > int(row[k]["b"])) == mine:
 			others += 1
 	var who := "red" if mine else "blue"
-	if others == row.size() - 1:
+	if r.has("ex_won"):   # GODOTFIGHT5: the card fight judges a round on what landed: its own end-of-round line
+		lines.append(_card_line(r))
+	elif others == row.size() - 1:
 		if int(f["won"][0]) == int(f["won"][1]):
 			lines.append("Level on exchanges: %s did more in them. All three judges agreed." % who)
 		else:
@@ -275,6 +280,10 @@ static func _facts(r: Dictionary) -> Dictionary:
 		out["pinned"] += int(bool(x.get("pinned", false)))
 	if exs.is_empty() and r.has("landed"):
 		out["landed"] = [int(r["landed"][0]), int(r["landed"][1])]
+	if r.has("ex_won"):   # GODOTFIGHT5: a card bout's round - its exchanges and hurts from the card fight's log
+		out["won"] = [int(r["ex_won"][0]), int(r["ex_won"][1])]
+		out["hurt"] = [int(r.get("hurt_n", [0, 0])[0]), int(r.get("hurt_n", [0, 0])[1])]
+		out["n"] = int(r.get("ex_n", 0))
 	return out
 
 
@@ -358,8 +367,18 @@ static func _share(a: int, b: int) -> HBoxContainer:
 	return h
 
 
+## GODOTFIGHT5: a card bout's round as the card fight scored it ("Round 1: Lucy 10-9 (damage 12 v 8) - cards 10-9").
+static func _card_line(r: Dictionary) -> String:
+	var lines: Array = r.get("lines", [])
+	if lines.is_empty() or not str(lines[0]).begins_with("Round"):
+		return "The round was stopped: no card."
+	return str(lines[0]).get_slice(" - cards", 0) + "."
+
+
 ## The one line that decided the round: a count, the ropes, or the exchanges and punches.
 static func _decided(r: Dictionary, f: Dictionary, split: bool) -> String:
+	if r.has("ex_won"):
+		return _card_line(r)
 	var won := bool(r.get("won", false))
 	var who := "Your boxer" if won else "The opponent"
 	var down := str(r.get("down", ""))
@@ -389,6 +408,11 @@ static func _means(main: Node, m: Dictionary, f: Dictionary, j: Dictionary) -> P
 		v.add_child(UI.label("A stoppage: the cards were never needed.", TEXT, UI.FG, "body", true))
 	elif not cards.is_empty():
 		v.add_child(UI.label("The cards: %s." % ", ".join(PackedStringArray(cards.map(func(c): return str(c)))), TEXT, UI.FG, "body", true))
+		if str((m.get("judges", {}) as Dictionary).get("verdict", "")) == "level":   # GODOTFIGHT5: the card fight's tie-break
+			var tb := UI.label("Level cards: %s won it on %s." % ["your boxer" if str(m.get("outcome", "")) == "win" else "the opponent",
+				load("res://scripts/ui/fight4/F4Read.gd").tie_words(m)], TEXT, UI.FG, "body", true)
+			tb.name = "TieBreak"
+			v.add_child(tb)
 	var close := _close_round(j)
 	if close >= 0 and stop == "":
 		var cl := UI.label("Round %d was the close one: one judge had it the other way." % (close + 1), TEXT, UI.FG, "body", true)

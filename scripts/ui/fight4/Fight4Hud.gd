@@ -88,7 +88,7 @@ func moment(word: String, col: Color) -> void:
 		return
 	var tab: Control = flash.get_parent()
 	var keep := flash.text
-	flash.text = word
+	flash.text = Kit.say(word)
 	tab.add_theme_stylebox_override("panel", Kit.style(col, Kit.CLEAR, 4))
 	tab.pivot_offset = tab.size / 2
 	var tw := tab.create_tween()
@@ -162,7 +162,7 @@ func _plate(k: int, scr) -> void:
 func _bar(p: Control, y: float, word: String, v, m, col: Color, right: bool, tip: String) -> void:
 	var tr := Kit.box(p, Rect2(18, y, 524, 28), Color("#0b0f18"), Color("#273250"), 4, 1)
 	tr.mouse_filter = Control.MOUSE_FILTER_PASS
-	tr.tooltip_text = tip
+	tr.tooltip_text = Kit.say(tip)
 	var w := 522.0 * clampf(float(maxf(0, v)) / maxf(1, m), 0.0, 1.0)
 	var fill := Kit.box(tr, Rect2(523 - w if right else 1, 1, w, 26), col, Kit.CLEAR, 4)
 	fill.modulate.a = 0.95
@@ -176,7 +176,7 @@ func _stat(word: String, val: String, of: String, col: Color, tip: String) -> Co
 	st.content_margin_left = 10
 	st.content_margin_right = 10
 	pc.add_theme_stylebox_override("panel", st)
-	pc.tooltip_text = tip
+	pc.tooltip_text = Kit.say(tip)
 	pc.mouse_filter = Control.MOUSE_FILTER_PASS
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 6)
@@ -196,7 +196,7 @@ func _chip(text: String, bg: Color, ink: Color, tip: String) -> Control:
 	st.content_margin_left = 9
 	st.content_margin_right = 9
 	pc.add_theme_stylebox_override("panel", st)
-	pc.tooltip_text = tip
+	pc.tooltip_text = Kit.say(tip)
 	pc.mouse_filter = Control.MOUSE_FILTER_PASS
 	var l := Kit.label(text, 14, ink)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -293,7 +293,7 @@ func _cell(p: Control, r: Rect2, c: Dictionary) -> void:
 	cell.position = r.position
 	cell.size = r.size
 	cell.clip_contents = true
-	cell.tooltip_text = str(c.tip)
+	cell.tooltip_text = Kit.say(str(c.tip))
 	cell.mouse_filter = Control.MOUSE_FILTER_PASS
 	p.add_child(cell)
 	if cls.contains(" gh"):
@@ -345,6 +345,6 @@ func _end(p: Control, r: Rect2, e: Dictionary) -> void:
 	var cell := Kit.box(p, r, Kit.PAN2, Kit.LINE if side == "now" else col, 8, 0, 5)
 	cell.clip_contents = true
 	cell.mouse_filter = Control.MOUSE_FILTER_PASS
-	cell.tooltip_text = str(e.tip)
+	cell.tooltip_text = Kit.say(str(e.tip))
 	Kit.put(cell, str(e.title), 16, col, Rect2(12, 2, r.size.x - 18, 24))
 	Kit.put(cell, str(e.sub), 14, Kit.DIM, Rect2(12, 24, r.size.x - 18, 22), HORIZONTAL_ALIGNMENT_LEFT, "semi")

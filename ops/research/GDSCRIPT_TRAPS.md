@@ -8,3 +8,7 @@
 - `callv` with the wrong arity returns `{}`, not null. Headless `get_bone_global_pose()` needs the skeleton updated.
 - A Label that has already grown to its text never shrinks back: set `clip_text`/overrun BEFORE `size` (S213 STRESSHDR1).
 - `get_theme_stylebox()` / any theme read on a Control not yet in the tree returns Godot's default (dark grey box), with no error. Copying it into an override paints every button dark (S407 Money). Do it in `b.ready.connect(func(): ..., CONNECT_ONE_SHOT)`. `WarmKit.panel` is safe: it sets its own override first.
+
+## "\b" in a GDScript string is a BACKSPACE, not a regex word edge (S596)
+`RegEx.create_from_string("\bhis\b")` matches nothing: GDScript turns `\b` into the backspace character. Write `"\bhis\b"`.
+A Python script that writes GDScript has to double it again (`"\\b"` in a normal Python string). Check the bytes with `od -c`.

@@ -185,6 +185,7 @@ static func rounds_of(log: Array, n_rounds: int, winner: int, how: String, st_ma
 			"corner": "", "energy": {}, "lines": [], "counts": 0, "up_at": [], "down": "", "stopped": "", "calls": 0, "worked": 0, "fix": "",
 			"habits_paid": {}, "fix_came": 0, "arrows": {}, "plan": [], "ropes": 0, "hurt_at_bell": false, "leads": [0, 0], "f4": true})
 	var swung := 0
+	var tb_step := -1
 	if stop != "":
 		var last: Dictionary = recs[-1]
 		last.stopped = stop
@@ -192,6 +193,7 @@ static func rounds_of(log: Array, n_rounds: int, winner: int, how: String, st_ma
 		last.counts = maxi(1, int(last.counts))
 		last.won = winner == 0
 	else:
+		tb_step = _tiebreak_step(recs) if winner < 0 else -1
 		swung = _settle_cards(recs, winner)
 	for r in recs:
 		r.up_at = []
@@ -202,7 +204,12 @@ static func rounds_of(log: Array, n_rounds: int, winner: int, how: String, st_ma
 		outcome = "loss" if winner == 1 else "win"
 	else:
 		outcome = BoutRules.verdict(BoutRules.cards_of(recs))
-	return {"rounds": recs, "outcome": outcome, "stopped": stop, "winner": winner, "how": how, "swung": swung}
+	# GODOTFIGHT5 ONE VERDICT: the card fight's own card (the last bell's totals) is what all three judges show
+	var tb := ""
+	if stop == "" and winner < 0 and outcome != "draw" and tb_step >= 0:
+		tb = TIEBREAK_WORDS[tb_step]
+	return {"rounds": recs, "outcome": outcome, "stopped": stop, "winner": winner, "how": how, "swung": swung, "card": prev.duplicate(),
+		"tiebreak": tb}
 
 
 static func _pct(s, i: int, top: Array) -> float:
@@ -238,7 +245,6 @@ static func _settle_cards(recs: Array, winner: int) -> int:
 			break
 		best.won = not flip_ours
 		best.swung = true
-		(best.lines as Array).append("The cards: this close round went the other way on the night's totals.")
 		swung += 1
 	return swung
 
@@ -264,3 +270,21 @@ static func _tiebreak(recs: Array) -> int:
 			return 0 if pair[0] > pair[1] else 1
 	var last: Dictionary = recs[-1]
 	return 0 if int(last.landed[0]) >= int(last.landed[1]) else 1
+
+
+const TIEBREAK_WORDS := ["more rounds won", "more clean punches", "more critical hits", "the last round's punches"]
+
+
+## Which step of _tiebreak picked (0 rounds won, 1 clean punches, 2 crits, 3 the last round), for the verdict's words.
+static func _tiebreak_step(recs: Array) -> int:
+	var pairs := [[0, 0], [0, 0], [0, 0]]
+	for r in recs:
+		if not r.level:
+			pairs[0][0 if r.won else 1] += 1
+		for i in [0, 1]:
+			pairs[1][i] += int(r.landed[i])
+			pairs[2][i] += int(r.crits[i])
+	for s in 3:
+		if pairs[s][0] != pairs[s][1]:
+			return s
+	return 3

@@ -49,6 +49,7 @@ const CornerTrust := preload("res://scripts/rules/CornerTrust.gd")
 const AfterFight := preload("res://scripts/state/AfterFight.gd")
 const JudgeNight := preload("res://scripts/state/JudgeNight.gd")
 const BoutFinish := preload("res://scripts/state/BoutFinish.gd")
+const F4Read := preload("res://scripts/ui/fight4/F4Read.gd")   # GODOTFIGHT5 the card fight's log, read for the result page
 
 
 ## The fight-night moment: {type, fid, step: tape|round|result, round, rounds, total, ...}.
@@ -135,6 +136,8 @@ static func outcome_of(f: Dictionary, m: Dictionary) -> String:
 	var rounds: Array = m["rounds"]
 	var won := rounds.filter(func(r): return bool(r["won"])).size()
 	var outcome := BoutRules.verdict(JudgeNight.cards(f, m))   # S443 R29: the judges, stored; deciding only when switched on
+	if JudgeNight.is_card_bout(m):   # GODOTFIGHT5: the card fight's winner (its tie-break on a level card), not a level card's draw
+		outcome = str(m.get("f4_outcome", BoutRules.verdict(BoutRules.cards_of(rounds))))
 	if stopped(m) != "":
 		outcome = "loss" if stopped(m) == "RTD" or (str((rounds[-1] as Dictionary)["down"]) == "a" and stopped(m) != CrackWire.STOP_B) else "win"
 	if outcome == "draw" and f["bout"].has("champ"):
@@ -360,11 +363,35 @@ static func f4_open(c: Career, f: Dictionary) -> Dictionary:
 	return m
 
 
-static func f4_finish(c: Career, f: Dictionary, m: Dictionary, res: Dictionary) -> void:
+static func f4_finish(c: Career, f: Dictionary, m: Dictionary, res: Dictionary, log: Array = []) -> void:
 	m["rounds"] = res["rounds"]
 	m["round"] = (res["rounds"] as Array).size()
 	m["f4_how"] = str(res.get("how", ""))
+	# GODOTFIGHT5: ONE VERDICT (the card fight's winner, its tie-break on a level card) and the log the result page reads
+	m["f4_outcome"] = str(res.get("outcome", ""))
+	m["f4_tiebreak"] = str(res.get("tiebreak", ""))
+	m["f4_log"] = []
+	for e in log:
+		var kept := {}
+		for k in F4_LOG_KEYS:
+			if (e as Dictionary).has(k):
+				kept[k] = e[k]
+		(m["f4_log"] as Array).append(kept)
+	var exs: Array = F4Read.exchanges(m["f4_log"])
+	for r in m["rounds"]:   # each round's exchanges won and times hurt, for the judges' sheets
+		var mine := exs.filter(func(x): return int(x.r) == int(r["n"]))
+		r["ex_won"] = [mine.filter(func(x): return int(x.won) == 0).size(), mine.filter(func(x): return int(x.won) == 1).size()]
+		r["ex_n"] = mine.size()
+		r["hurt_n"] = [mine.reduce(func(a, x): return a + int(x.hurt[0]), 0), mine.reduce(func(a, x): return a + int(x.hurt[1]), 0)]
 	_finish(c, f, m)
+	if m.has("night"):   # the headline card: the card's own numbers and the moment that decided it
+		m["night"]["f4"] = true
+		m["night"]["f4_cause"] = F4Read.cause(m)
+		m["night"]["f4_card"] = F4Read.card(m)
+		m["night"]["f4_tie"] = F4Read.tie_words(m)
+
+
+const F4_LOG_KEYS := ["r", "x", "t", "combo", "lk", "p", "k", "id", "res", "dmg", "kd", "round", "end", "lead", "was", "start"]
 
 
 ## SPLIT471: the end-of-bout bookkeeping moved to BoutFinish.gd; this one-liner keeps every caller unchanged.

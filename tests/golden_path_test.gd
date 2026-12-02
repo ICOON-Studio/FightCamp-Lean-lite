@@ -43,37 +43,13 @@ func _initialize() -> void:
 	quit(1 if failures > 0 else 0)
 
 
-## S443 R29: every judged bout keeps three judges (JudgeNight) with a lean each, each card its rounds' sum, reasons; while
-## they do not decide (S443 HOLD until JUDGES1) the result's cards stay BoutRules.cards_of and the page hides JudgeCards.
-func _judged(m: Dictionary) -> void:
-	var j: Dictionary = m.get("judges", {})
-	_check(not j.is_empty() and (j["leans"] as Array).size() == 3, "the bout was judged by three judges with a lean each: %s" % str(j.get("leans", [])))
-	if j.is_empty():
-		return
-	var ok := true
-	for k in 3:
-		var a := 0
-		var b := 0
-		for row in j["by_round"]:
-			a += int(row[k]["a"])
-			b += int(row[k]["b"])
-		ok = ok and j["cards"][k] == [a, b]
-	_check(ok, "each judge's card adds up its rounds: %s" % str(j["cards"]))
-	var deciding := bool(j.get("decides", false))
-	_check(deciding == JudgeNight.decides() and (deciding or m["cards"] == BoutRules.cards_of(m["rounds"])),
-		"while the judges do not decide, the result keeps today's cards: %s" % str(m["cards"]))
-	var reason_ok := (j["reasons"] as Array).filter(func(t): return str(t) != "").size() >= 2
-	_check(reason_ok, "at least two cards carry a reason: %s" % str(j["reasons"]))
-	_check(str(m["outcome"]) == BoutRules.verdict(m["cards"]) or str(m.get("stopped", "")) != "", "the verdict follows the judges' cards")
-	print("  judges: %s %s, %s" % [str(j["verdict"]), str(j["leans"]), str(j["reasons"])])
-
-
 ## GODOTFIGHT4: fight night in the card fight - the screen opens on her and the booked opponent, the house bot plays both
 ## corners at pace 0, CONTINUE books the result. Returns Fight4's winner (0 hers, 1 his, -1 a draw; -2 = it never opened).
 func _card_fight(c: Career, check: bool) -> int:
+	_check(str(main.modal.get("step", "")) == "tape", "GODOTFIGHT5: fight night opens on the versus page; Begin fight opens the card fight")
+	main.act("fightstep", "start")
 	var scr = main.get_node_or_null("Fight4Career")
 	var f := c.fighter()
-	_check(scr != null and str(main.modal.get("type", "")) != "fight", "fight night opens the card fight, not the old fight pop-up")
 	if scr == null:
 		return -2
 	var opp: Dictionary = f["bout"]["opp"]
@@ -96,12 +72,12 @@ func _card_fight(c: Career, check: bool) -> int:
 	return w
 
 
-## GODOTFIGHT4: the result of a card fight - the cards are the round count (no judges' panel: Fight4 scored it), and the
-## verdict is Fight4's own winner.
+## GODOTFIGHT5 ONE VERDICT: the three cards are the card fight's own card (its rounds' points), the verdict its winner.
 func _f4_judged(m: Dictionary, w: int) -> void:
 	var want := "win" if w == 0 else ("loss" if w == 1 else str(m.get("outcome", "")))
-	_check(m.get("cards", []) == BoutRules.cards_of(m["rounds"]) and str(m["outcome"]) == want and (m["rounds"] as Array).all(func(r): return bool(r.get("f4", false))),
-		"the result is the card fight's: %s, cards %s" % [str(m["outcome"]), str(m.get("cards", []))])
+	var t: Array = (m["rounds"] as Array).reduce(func(a, r): return [a[0] + int(r.pts[0]), a[1] + int(r.pts[1])], [0, 0])
+	_check(m.get("cards", []) == ["%d-%d" % t, "%d-%d" % t, "%d-%d" % t] and str(m["outcome"]) == want and (m["rounds"] as Array).all(func(r): return bool(r.get("f4", false))),
+		"the result is the card fight's: %s, cards %s (its card %d-%d)" % [str(m["outcome"]), str(m.get("cards", [])), t[0], t[1]])
 
 
 func _check(ok: bool, label: String) -> void:
@@ -459,8 +435,8 @@ func _week_three(c: Career) -> void:
 	main.run_to_stop()
 	_check(Bouts.fight_day(c, c.fighter()), "the second fight night")
 	main.act("go_btn")
-	_check(main.get_node_or_null("Fight4Career") != null, "the second fight night opens the card fight too")
-	main.act("fightstep", "sim")   # GODOTFIGHT4: no player - the house bot plays both corners, the result is booked
+	_check(str(main.modal.get("step", "")) == "tape", "the second fight night opens on the versus page too")
+	main.act("fightstep", "sim")   # GODOTFIGHT5: Sim to result - the house bot plays both corners of the card fight, booked
 	_check(main.modal.get("step", "") == "result" and bool(main.modal.get("f4", false)), "Sim to result plays the card fight to the result page")
 	var en: Array = (main.modal["rounds"] as Array).map(func(r): return r.get("energy", {}))
 	_check(en.size() >= 1 and en.all(func(e): return float(e.get("a", -1)) >= 0.0 and float(e.get("a", 101)) <= 100.0 and float(e.get("a_end", -1)) >= 0.0),
@@ -643,6 +619,7 @@ func _week_four(c: Career) -> void:
 					Bouts.decline(c, str(o["id"]))
 	main.act("go", "home:0")
 	main.act("go_btn")
+	main.act("fightstep", "start")   # GODOTFIGHT5: the versus page's Begin fight
 	var f4d = main.get_node_or_null("Fight4Career")
 	_check(f4d != null and int(f4d.G.T.rounds) == 4 and int(f4d.pick_level) == 2, "fight night: the card fight, four rounds, the house bot two steps ahead for a pro")
 	var debut_gym := int(Roster.debut_night(c, lucy)["gym"])   # the gym's cut of the tickets (S543 v17: the purse is paid beside it)

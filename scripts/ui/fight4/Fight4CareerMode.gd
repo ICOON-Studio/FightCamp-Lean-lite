@@ -23,6 +23,7 @@ var pro := false
 var done := false
 var mine: Dictionary = {}
 var his: Dictionary = {}
+var seed_test := 0   # GODOTFIGHT5 stills only: another night's dice (tools/fight4_career_still.gd looks for a knockdown)
 
 
 func _init(screen, main_node: Node, f: Dictionary) -> void:
@@ -33,6 +34,11 @@ func _init(screen, main_node: Node, f: Dictionary) -> void:
 
 func fighter() -> Dictionary:
 	return main.career.fighter_by_id(fid)
+
+
+## a women's bout (women only box women): the screen says she / her (Kit.say)
+func women() -> bool:
+	return str(fighter().get("sex", "m")) == "f"
 
 
 static func names_of(f: Dictionary, opp: Dictionary) -> Array:
@@ -53,12 +59,24 @@ func begin() -> void:
 	var nm := names_of(f, opp)
 	mine = F4Career.fighter_of(f["stats"], nm[0], 0, str(f.get("style", "")))
 	his = F4Career.fighter_of(RoundStyle.from_opponent(opp)["stats"], nm[1], 1, str(opp.get("style", "")))
-	seed = F4Career.seed_of(int(b.get("day", c.day)), fid, str(opp.get("name", "")))
+	seed = seed_test if seed_test > 0 else F4Career.seed_of(int(b.get("day", c.day)), fid, str(opp.get("name", "")))
 	pro = bool(b.get("pro", false))
 	level = F4Career.bot_level(pro)
 	var off := F4Career.tank_off(float(b.get("stale", 0.0)) + float(b.get("hurt", 0.0)))
 	scr.G = F4Career.new_bout(mine, his, BoutNight.rounds_of(f), seed, off)
 	scr.pick_level = level
+
+
+## GODOTFIGHT5: the versus page's tape as one line on his picks panel ("From the tape: pressure fighter, southpaw.")
+func tape_line() -> String:
+	var opp: Dictionary = (fighter().get("bout", {}) as Dictionary).get("opp", {})
+	var parts := PackedStringArray()
+	for k in ["style", "stance"]:
+		if str(opp.get(k, "")) != "":
+			parts.append(str(opp[k]).to_lower())
+	if (opp.get("file_found", []) as Array).has("weapon") and str(opp.get("threat", "")) != "":
+		parts.append("his weapon the " + str(opp["threat"]).to_lower())
+	return "" if parts.is_empty() else "From the tape: %s." % ", ".join(parts)
 
 
 ## the end panel's line under the facts
@@ -67,6 +85,27 @@ func night_words() -> String:
 	var b: Dictionary = f.get("bout", {})
 	var kind := "Pro bout" if pro else ("Championship bout" if b.has("champ") else "Amateur bout")
 	return "%s, %d rounds v %s - CONTINUE puts it on the record." % [kind, int(scr.G.T.rounds), str((b.get("opp", {}) as Dictionary).get("name", "him"))]
+
+
+## GODOTFIGHT5 ONE VERDICT: the bout as the career books it (F4Career.rounds_of) - the end panel says the same winner and
+## card the headline and the result page will.
+func verdict() -> Dictionary:
+	var G: Dictionary = scr.G
+	return F4Career.rounds_of(G.log, int(G.T.rounds), int(G.winner), str(G.how), [int(G.f[0].stMax), int(G.f[1].stMax)])
+
+
+## The end panel's head and how-line: [winner side (-1 a draw), "how" words].
+func end_words() -> Array:
+	return end_words_of(verdict(), str(scr.G.how))
+
+
+static func end_words_of(res: Dictionary, g_how: String) -> Array:
+	var o := str(res.get("outcome", ""))
+	var side := 0 if o == "win" else (1 if o == "loss" else -1)
+	var how := g_how
+	if str(res.get("tiebreak", "")) != "":
+		how = "the judges (level on the cards: %s)" % str(res.tiebreak)
+	return [side, how if how != "" else "level on the cards"]
 
 
 ## No player (old callers' "sim" / "rest" / "end", TestJump): the house bot plays both corners from here to the end.
@@ -85,9 +124,9 @@ func finish() -> void:
 		return
 	done = true
 	var G: Dictionary = scr.G
-	var res := F4Career.rounds_of(G.log, int(G.T.rounds), int(G.winner), str(G.how), [int(G.f[0].stMax), int(G.f[1].stMax)])
+	var res := verdict()
 	var f := fighter()
-	BoutNight.f4_finish(main.career, f, m, res)
+	BoutNight.f4_finish(main.career, f, m, res, G.log)
 	scr.leave()
 	main.open_modal(m)
 	main.render()
