@@ -1,0 +1,20 @@
+FIGHT4M_SIM n=15 seed=41 N=40 K=5 tune=grapple:0 bouts=180 (30 s)
+STYLES hands 70.0%, blade 53.3%, anvil 52.8%, vine 23.9%; ending early 40.0%, draws 0.6%
+PAIRS hands v blade 70.0%, hands v anvil 66.7%, hands v vine 73.3%, blade v anvil 56.7%, blade v vine 73.3%, anvil v vine 81.7%
+HOW (share of stoppages) knockout 87.5%, body shot 12.5% | stoppages 72
+PLACES stand 100.0%, clinch 0.0%, ground 0.0%; ground in bouts with a wrestler or submission man 0.0% (bouts over 10% ground: 0.0%)
+GROUND runs 0, mean 0.00 exchanges, longest 0; a bout: referee stand-ups 0.00, got up 0.00, sweeps 0.00, top stood 0.00, holds put on 0.00, escapes 0.00 of 0.00 tries, let go 0.00, taps 0.00
+WRESTLING a bout: shots 0.00 (in 0.0%, sprawled 0.0%), trips 0.00 (0.0%), takedowns 0.00 (off a caught kick 0.00, spin 0.00), pulls 0.00, clinches 2.52, referee breaks 0.00, guillotines 0.00 of 0.00, knockdown follow-downs 0.00
+KICKS a bout: thrown 8.53 - hit 2.51, crit 1.55, miss 1.98, blocked 1.82, checked 0.27, caught 0.08, jammed 0.07, short 0.26; legs hurt 0.03, checks that hurt the kicker 0.27, leg damage 6.23 (head 172.11, body 46.74)
+a bout: knockdowns 0.67, lead changes 14.61 of 26.34, breaths 0.68
+LEAD CARDS (share of leads, dead under 2%) cross 34.6%, hook 27.6%, jab 26.8%, knee 25.6%, bjab 25.0%, upper 21.4%, headk 13.0%, over 11.4%, bodyk 9.0%, lowk 7.0%, teep 4.0%, bhook 3.5%
+LEAD CARDS IN THEIR OWN PLACE (share of the leads made there) stand [4677 leads]: cross 34.6%, hook 27.6%, jab 26.8%, knee 25.6%, bjab 25.0%, upper 21.4%, headk 13.0%, over 11.4%, bodyk 9.0%, lowk 7.0%, teep 4.0%, bhook 3.5% | clinch [0 leads]:  | top [0 leads]:  | bot [0 leads]:  | hold [0 leads]: 
+  never led: 
+ANSWERS (share) slip 25.1%, trade 23.5%, block:head 14.4%, clinch 11.2%, block:body 8.4%, roll 7.5%, back 5.6%, block:legs 1.6%, none 1.4%, catch 0.9%, in 0.4%
+WINDOWS a bout caught_hit 0.08, counter_counter 4.41, counter_stay 0.01, hurt_clinch 0.23, hurt_cover 0.32, hurt_fire 1.03, hurt_keep 0.87, press_bank 0.04, press_press 1.97
+LINE random: wins 10.0% of 60 v the bot (hands 26.7%, blade 0.0%, anvil 6.7%, vine 6.7%)
+LINE legs: wins 25.0% of 60 v the bot (hands 13.3%, blade 66.7%, anvil 20.0%, vine 0.0%)
+LINE shots: wins 0.0% of 60 v the bot (hands 0.0%, blade 0.0%, anvil 0.0%, vine 0.0%)
+LINE pull: wins 0.0% of 60 v the bot (hands 0.0%, blade 0.0%, anvil 0.0%, vine 0.0%)
+LINE stall: wins 44.2% of 60 v the bot (hands 73.3%, blade 40.0%, anvil 50.0%, vine 13.3%)
+(57 s)

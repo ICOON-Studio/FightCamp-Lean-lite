@@ -1,0 +1,21 @@
+FIGHT4M_SIM n=15 seed=42 N=40 K=5 tune=kicks:1 bouts=180 (247 s)
+STYLES hands 53.3%, blade 36.7%, anvil 65.6%, vine 44.4%; ending early 19.4%, draws 0.0%
+PAIRS hands v blade 66.7%, hands v anvil 36.7%, hands v vine 56.7%, blade v anvil 33.3%, blade v vine 43.3%, anvil v vine 66.7%
+HOW (share of stoppages) knockout 48.6%, submission 40.0%, legs 11.4% | stoppages 35
+PLACES stand 70.4%, clinch 9.8%, ground 19.8%; ground in bouts with a wrestler or submission man 21.5% (bouts over 10% ground: 68.7%)
+GROUND runs 213, mean 4.19 exchanges, longest 9; a bout: referee stand-ups 0.58, got up 0.02, sweeps 0.05, top stood 0.00, holds put on 0.14, escapes 0.01 of 0.06 tries, let go 0.01, taps 0.08
+WRESTLING a bout: shots 0.16 (in 69.0%, sprawled 6.9%), trips 0.11 (57.9%), takedowns 1.01 (off a caught kick 0.04, spin 0.00), pulls 0.01, clinches 1.08, referee breaks 0.74, guillotines 0.00 of 0.00, knockdown follow-downs 0.33
+KICKS a bout: thrown 7.88 - hit 2.75, crit 1.42, miss 1.79, blocked 0.80, checked 0.16, caught 0.12, jammed 0.62, short 0.22; legs hurt 0.19, checks that hurt the kicker 0.16, leg damage 18.62 (head 150.58, body 34.09)
+a bout: knockdowns 0.42, lead changes 15.64 of 27.70, breaths 0.52
+LEAD CARDS (share of leads, dead under 2%) cross 22.7%, hook 21.0%, jab 20.0%, knee 19.5%, bjab 18.9%, upper 15.3%, lowk 12.1%, gpunch 8.9%, over 7.5%, headk 6.9%, elbow 5.2%, pass 4.9%, bpunch 4.8%, bodyk 3.7%, hknee 3.4%, teep 3.3%, bhook 2.9%, esc 2.6%, shot 1.5%, squeeze 1.2%, rise 0.8%, tie 0.7%, out 0.6%, trip 0.5%, sweep 0.5%, tsub 0.5%, gsub 0.4%, pull 0.1%
+LEAD CARDS IN THEIR OWN PLACE (share of the leads made there) stand [3443 leads]: cross 32.4%, jab 28.6%, bjab 27.0%, hook 24.0%, knee 21.2%, upper 17.5%, lowk 17.3%, over 10.7%, headk 9.8%, bodyk 5.3%, teep 4.7%, bhook 3.2%, shot 2.2%, tie 1.0%, pull 0.2% | clinch [480 leads]: knee 47.1%, hook 42.5%, hknee 34.6%, upper 31.0%, elbow 12.5%, bhook 6.5%, out 6.0%, trip 5.6% | top [596 leads]: gpunch 73.8%, pass 40.6%, elbow 33.2%, rise 6.5%, tsub 4.2% | bot [342 leads]: bpunch 68.4%, esc 37.7%, sweep 7.6%, gsub 6.4% | hold [57 leads]: squeeze 100.0%
+  never led: 
+ANSWERS (share) block:head 22.6%, trade 21.8%, slip 16.0%, block:body 8.0%, in 4.7%, grd 4.7%, roll 4.6%, clinch 4.6%, shoot 4.6%, back 4.3%, none 2.6%, catch 0.8%, block:legs 0.7%, esc 0.2%
+WINDOWS a bout caught_dump 0.08, caught_hit 0.04, caught_push 0.01, counter_counter 3.57, counter_stay 0.01, follow_follow 0.33, follow_letup 0.01, hurt_clinch 0.06, hurt_cover 0.37, hurt_fire 1.06, hurt_keep 1.09, press_bank 0.04, press_press 1.65, stuffed_knee 0.01
+LINE random: wins 3.3% of 60 v the bot (hands 0.0%, blade 6.7%, anvil 6.7%, vine 0.0%)
+LINE legs: wins 13.3% of 60 v the bot (hands 0.0%, blade 13.3%, anvil 26.7%, vine 13.3%)
+LINE shots: wins 6.7% of 60 v the bot (hands 6.7%, blade 6.7%, anvil 13.3%, vine 0.0%)
+LINE pull: wins 8.3% of 60 v the bot (hands 0.0%, blade 20.0%, anvil 6.7%, vine 6.7%)
+LINE stall: wins 1.7% of 60 v the bot (hands 6.7%, blade 0.0%, anvil 0.0%, vine 0.0%)
+LINE stallG: wins 43.3% of 60 v the bot (hands 53.3%, blade 40.0%, anvil 40.0%, vine 40.0%)
+(536 s)
