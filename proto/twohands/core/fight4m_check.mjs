@@ -1,15 +1,18 @@
-// FIGHT4M check (S591, TASK FIGHT4MMA0): the rules of the open exchange with kicks, the clinch, the ground and the holds, one fact a line.
+// FIGHT4M check (S594, TASK FIGHT4MMA1): the rules of the open exchange with kicks, clinch ties, ground frame/rungs and hold race, one fact a line.
 //   node proto/twohands/core/fight4m_check.mjs   -> FIGHT4M_CHECK ok=<n> bad=0
 // Dice are forced where a rule is checked (G.r returns the roll wanted), so a line fails on the rule and never on luck.
-import { shootP, newGame, setLead, setAnswer, react, answers, planLegal, odds, godds, dist, CARDS, POOL, TUNE, rngOf, checkP, catchP, blockP, stepP, posOf, setRange, escP, canPlay } from './fight4m_rules.mjs';
-import { plansOf, chooseLead, chooseAnswer, randomBot, oddsBot, LINES, BOT } from './fight4m_bots.mjs';
+import { shootP, stackP, tiesFor, cardCost, newGame, setLead, setAnswer, react, answers, planLegal, odds, godds, dist, CARDS, POOL, TUNE, rngOf, checkP, catchP, blockP, stepP, posOf, setRange, escP, canPlay } from './fight4m_rules.mjs';
+import { plansOf, chooseLead, chooseAnswer, randomBot, oddsBot, HABITS, LINES, BOT } from './fight4m_bots.mjs';
 let ok = 0, bad = 0;
 const await_shoot = (G, id) => shootP(G, 1, id);
 const t = (name, cond, extra = '') => { if (cond) ok++; else { bad++; console.log('FAIL ' + name + ' ' + extra); } };
 const dice = (G, rolls) => { let i = 0; G.r = () => ((i < rolls.length ? rolls[i++] : 50) - 1) / 100 + 0.001; };
+const sw = (o, fn) => { const was = {}; for (const k of Object.keys(o)) { was[k] = TUNE[k]; TUNE[k] = o[k]; } try { return fn(); } finally { Object.assign(TUNE, was); } };
 const at = (d, a = 'blade', b = 'anvil') => { const G = newGame(a, b, 5); G.lead = 0; setRange(G, d); return G; };
 const ground = (top, rung, a = 'anvil', b = 'vine') => { const G = newGame(a, b, 5); G.pos = 'ground'; G.top = top; G.rung = rung; setRange(G, 1); return G; };
-const P = (combo, pre = []) => ({ step: pre[0] || 'none', combo, mv: [pre, ...combo.map(() => [])] });
+const clinch = (ties = 0, a = 'anvil', b = 'blade') => { const G = newGame(a, b, 5); G.pos = 'clinch'; G.ties = ties; G.lead = 0; setRange(G, 1); return G; };
+const P = (combo, pre = [], extra = {}) => ({ step: pre[0] || 'none', combo, mv: [pre, ...combo.map(() => [])], ...extra });
+const snap = (G) => JSON.stringify({ ...G, r: 0 });
 const keep = { ...TUNE };
 const play = (a, b, s, bots) => { const G = newGame(a, b, s), r = [rngOf(s), rngOf(s + 1)]; let n = 0;
   while (!G.over && n++ < 3000) { if (G.phase === 'lead') setLead(G, bots[G.lead].lead(G, r[G.lead])); else if (G.phase === 'answer') setAnswer(G, bots[1 - G.cur.k].answer(G, r[1 - G.cur.k])); else react(G, bots[G.win.who].react(G, r[G.win.who])); } return G; };
@@ -52,22 +55,22 @@ const play = (a, b, s, bots) => { const G = newGame(a, b, s), r = [rngOf(s), rng
   G = ground(0, 0); const g0 = odds(G, 0, 'gpunch'); G.rung = 2; t('the top man hits harder from Mount', odds(G, 0, 'gpunch').hit - g0.hit === TUNE.rungHit[2] - TUNE.rungHit[0] && odds(G, 0, 'gpunch').dmg > g0.dmg); }
 // 4 legs
 { let G = at(2); dice(G, [50]); const l0 = G.f[1].legs; setLead(G, P(['lowk'])); setAnswer(G, { t: 'none' }); t('a low kick hurts the legs', G.f[1].legs < l0 && G.f[1].head === G.f[1].headMax);
-  G = at(2); dice(G, [1]); const k0 = G.f[0].legs; setLead(G, P(['lowk'])); setAnswer(G, { t: 'block', zone: 'legs' }); t('a checked kick hurts the kicker', G.f[0].legs === k0 - TUNE.checkBack);
+  sw({ mergeCheck: 0 }, () => { G = at(2); dice(G, [1]); const k0 = G.f[0].legs; setLead(G, P(['lowk'])); setAnswer(G, { t: 'block', zone: 'legs' }); t('a checked kick hurts the kicker', G.f[0].legs === k0 - TUNE.checkBack); });
   G = at(2); G.f[1].legs = 2; dice(G, [50]); setLead(G, P(['lowk'])); setAnswer(G, { t: 'none' }); t('legs at 0: stopped on his legs', G.over && G.winner === 0 && G.how === 'legs');
-  G = at(2); dice(G, [1, 50]); setLead(G, P(['bodyk'])); setAnswer(G, { t: 'catch' }); t('a caught kick opens a window for the catcher', G.phase === 'react' && G.win.kind === 'caught' && G.win.who === 1 && G.win.opts.some((o) => o.t === 'dump'));
-  react(G, { t: 'dump' }); t('dumped off a caught kick: he is on top', G.pos === 'ground' && G.top === 1);
+  sw({ catchAns: 1 }, () => { G = at(2); dice(G, [1, 50]); setLead(G, P(['bodyk'])); setAnswer(G, { t: 'catch' }); t('a caught kick opens a window for the catcher', G.phase === 'react' && G.win.kind === 'caught' && G.win.who === 1 && G.win.opts.some((o) => o.t === 'dump'));
+    react(G, { t: 'dump' }); t('dumped off a caught kick: he is on top', G.pos === 'ground' && G.top === 1); });
   G = at(2); dice(G, [1]); setLead(G, P(['bodyk'])); setAnswer(G, { t: 'in' }); t('he steps in: the kick is jammed', dist(G) === 1 && G.log.some((l) => l.res === 'jammed'));
   t('a jammed kick opens his counter', G.phase === 'react' && G.win.kind === 'counter' && G.win.who === 1); react(G, { t: 'stay' }); t('and the lead goes to him', G.lead === 1);
-  G = at(2, 'blade', 'anvil'); dice(G, [99, 1]); setLead(G, P(['lowk'])); t('the takedown is an answer to a strike', answers(G).some((a) => a.t === 'shoot')); setAnswer(G, { t: 'shoot' }); t('he shoots under the kick: a takedown', G.pos === 'ground' && G.top === 1);
-  G = at(2, 'blade', 'anvil'); t('a kick makes the shot under it easier', (await_shoot(G, 'lowk') - await_shoot(G, 'jab')) === TUNE.shootKick); }
+  sw({ shootKickFirst: 0 }, () => { G = at(2, 'blade', 'anvil'); dice(G, [99, 1]); setLead(G, P(['lowk'])); t('the takedown is an answer to a strike', answers(G).some((a) => a.t === 'shoot')); setAnswer(G, { t: 'shoot' }); t('he shoots under the kick: a takedown', G.pos === 'ground' && G.top === 1); });
+  sw({ shootUncommit: 0 }, () => { G = at(2, 'blade', 'anvil'); t('a kick makes the shot under it easier', (await_shoot(G, 'lowk') - await_shoot(G, 'jab')) === TUNE.shootKick); }); }
 // 5 wrestling
 { let G = at(2, 'anvil', 'hands'); dice(G, [50]); setLead(G, P(['shot'])); setAnswer(G, { t: 'none' }); t('a takedown: he is on top in Guard', G.pos === 'ground' && G.top === 0 && G.rung === 0 && G.pts[0] === TUNE.tdPt && G.lead === 0);
   G = at(2, 'anvil', 'hands'); dice(G, [1]); setLead(G, P(['shot'])); setAnswer(G, { t: 'none' }); t('a crit takedown lands past the guard', G.pos === 'ground' && G.rung === 1);
   G = at(2, 'anvil', 'vine'); const s0 = G.f[0].st; dice(G, [1]); setLead(G, P(['shot'])); setAnswer(G, { t: 'grd' }); t('a sprawl stuffs the shot: the sprawler picks what follows', G.phase === 'react' && G.win.kind === 'stuffed' && G.win.who === 1 && G.f[0].st === s0 - CARDS.shot.cost - TUNE.stuffCost);
   dice(G, [1]); react(G, { t: 'choke' }); t('the guillotine: a hold from underneath', G.hold && G.hold.k === 1 && G.pos === 'ground' && G.top === 0 && G.lead === 1);
   G = at(2, 'anvil', 'hands'); dice(G, [99]); setLead(G, P(['shot'])); setAnswer(G, { t: 'none' }); t('a failed shot hands the lead over', G.pos === 'stand' && G.lead === 1);
-  G = at(2, 'vine', 'anvil'); dice(G, [50]); setLead(G, P(['pull'])); setAnswer(G, { t: 'none' }); t('Pull Guard: he is underneath, in Guard, and the top man leads', G.pos === 'ground' && G.top === 1 && G.rung === 0 && G.lead === 1);
-  G = at(2, 'vine', 'anvil'); dice(G, [1]); setLead(G, P(['pull'])); setAnswer(G, { t: 'back' }); t('a man who steps off will not go down with him', G.pos === 'stand');
+  sw({ pullClinch: 0, pullLead: 1 }, () => { G = at(2, 'vine', 'anvil'); dice(G, [50]); setLead(G, P(['pull'])); setAnswer(G, { t: 'none' }); t('Pull Guard: he is underneath, in Guard, and the top man leads', G.pos === 'ground' && G.top === 1 && G.rung === 0 && G.lead === 1);
+    G = at(2, 'vine', 'anvil'); dice(G, [1]); setLead(G, P(['pull'])); setAnswer(G, { t: 'back' }); t('a man who steps off will not go down with him', G.pos === 'stand'); });
   G = at(2); dice(G, [1]); setLead(G, P(['jab'])); setAnswer(G, { t: 'clinch' }); t('the clinch is a place', G.pos === 'clinch' && dist(G) === 1);
   t('clinch answers: no slip, no step', !answers((() => { const H = at(2); H.pos = 'clinch'; setRange(H, 1); setLead(H, P(['knee'])); return H; })()).some((a) => a.t === 'slip' || a.t === 'back'));
   G = at(1); G.pos = 'clinch'; dice(G, [20]); setLead(G, P(['trip'])); setAnswer(G, { t: 'none' }); t('a trip from the clinch', G.pos === 'ground' && G.top === 0);
@@ -78,26 +81,174 @@ const play = (a, b, s, bots) => { const G = newGame(a, b, s), r = [rngOf(s), rng
   G = ground(0, 0); G.lead = 1; dice(G, [50]); setLead(G, P(['sweep'])); setAnswer(G, { t: 'none' }); t('a sweep: he is on top', G.top === 1 && G.lead === 1);
   G = ground(0, 0, 'vine', 'anvil'); G.lead = 1; dice(G, [1]); setLead(G, P(['esc'])); setAnswer(G, { t: 'none' }); t('Get Up from Guard: on his feet', G.pos === 'stand');
   G = ground(0, 1, 'vine', 'anvil'); G.lead = 1; dice(G, [1]); setLead(G, P(['esc'])); setAnswer(G, { t: 'none' }); t('Get Up from Side: back to Guard first', G.pos === 'ground' && G.rung === 0);
-  G = ground(0, 0); const st0 = G.f[0].st; G.lead = 1; setLead(G, { step: 'none', combo: [] }); t('the top man pays to hold the top', G.f[0].st === Math.min(G.f[0].stMax, st0 - TUNE.topCost + TUNE.stBack) && G.pts[0] === TUNE.ctrlPt + TUNE.stallPt);
-  t('leading nothing on the ground: no breath, a point to the other man', G.f[1].st <= G.f[1].stMax && G.stats.stall === 1 && !G.stats.breath);
+  sw({ ctrlByRung: 0 }, () => { G = ground(0, 0); const st0 = G.f[0].st; G.lead = 1; setLead(G, { step: 'none', combo: [] }); t('the top man pays to hold the top', G.f[0].st === Math.min(G.f[0].stMax, st0 - TUNE.topCost + TUNE.stBack) && G.pts[0] === TUNE.ctrlPt + TUNE.stallPt);
+    t('leading nothing on the ground: no breath, a point to the other man', G.f[1].st <= G.f[1].stMax && G.stats.stall === 1 && !G.stats.breath); });
   G = ground(0, 0); for (let i = 0; i < TUNE.standQ; i++) { G.lead = 1; setLead(G, { step: 'none', combo: [] }); } t('quiet on the ground: the referee stands them up', G.pos === 'stand');
   G = ground(0, 0); G.lead = 0; setLead(G, P(['gpunch'])); t('ground answers: no slip, no step, no catch', !answers(G).some((a) => ['slip', 'roll', 'back', 'in', 'catch', 'clinch'].includes(a.t)) && answers(G).some((a) => a.t === 'grd')); }
 // 7 the hold
-{ let G = ground(0, 1, 'vine', 'anvil'); G.lead = 0; dice(G, [50]); setLead(G, P(['tsub'])); setAnswer(G, { t: 'none' }); t('an arm lock that works: a hold at lock 1', G.hold && G.hold.k === 0 && G.hold.lock === TUNE.lock0 && G.lead === 0);
-  t('in a hold: Squeeze or let go, nothing else', plansOf(G).every((p) => !p.combo.length || (p.combo.length === 1 && p.combo[0] === 'squeeze')));
-  setLead(G, P(['squeeze'])); t('the man caught: Defend, Escape or nothing', answers(G).map((a) => a.t).sort().join() === 'esc,grd,none');
-  const c0 = G.f[1].st; dice(G, [50]); setAnswer(G, { t: 'none' }); t('a squeeze tightens and drains him', G.hold && G.hold.lock === TUNE.lock0 + 1 && G.f[1].st <= c0 - TUNE.squeezeDrain + TUNE.stBack);
-  G.lead = 0; dice(G, [50]); setLead(G, P(['squeeze'])); setAnswer(G, { t: 'none' }); t('at the tap line: the submission', G.over && G.winner === 0 && G.how === 'submission');
-  G = ground(0, 1, 'vine', 'anvil'); G.hold = { k: 0, lock: 1, from: 'top' }; G.lead = 0; dice(G, [1]); setLead(G, P(['squeeze'])); setAnswer(G, { t: 'esc' }); t('an escape: the hold is gone and the attacker gives up his rung', !G.hold && G.rung === 0 && G.lead === 1);
+{ sw({ holdHit: 0, stackAns: 0 }, () => { let G = ground(0, 1, 'vine', 'anvil'); G.lead = 0; dice(G, [50]); setLead(G, P(['tsub'])); setAnswer(G, { t: 'none' }); t('an arm lock that works: a hold at lock 1', G.hold && G.hold.k === 0 && G.hold.lock === TUNE.lock0 && G.lead === 0);
+    t('in a hold: Squeeze or let go, nothing else', plansOf(G).every((p) => !p.combo.length || (p.combo.length === 1 && p.combo[0] === 'squeeze')));
+    setLead(G, P(['squeeze'])); t('the man caught: Defend, Escape or nothing', answers(G).map((a) => a.t).sort().join() === 'esc,grd,none');
+    const c0 = G.f[1].st; dice(G, [50]); setAnswer(G, { t: 'none' }); t('a squeeze tightens and drains him', G.hold && G.hold.lock === TUNE.lock0 + 1 && G.f[1].st <= c0 - TUNE.squeezeDrain + TUNE.stBack);
+    G.lead = 0; dice(G, [50]); setLead(G, P(['squeeze'])); setAnswer(G, { t: 'none' }); t('at the tap line: the submission', G.over && G.winner === 0 && G.how === 'submission'); });
+  let G = ground(0, 1, 'vine', 'anvil'); G.hold = { k: 0, lock: 1, from: 'top' }; G.lead = 0; dice(G, [1]); setLead(G, P(['squeeze'])); setAnswer(G, { t: 'esc' }); t('an escape: the hold is gone and the attacker gives up his rung', !G.hold && G.rung === 0 && G.lead === 1);
   G = ground(0, 0, 'vine', 'anvil'); G.lead = 0; dice(G, [99]); setLead(G, P(['pass'])); t('no hold, no escape answer', !answers(G).some((a) => a.t === 'esc'));
   G = ground(0, 1, 'vine', 'anvil'); G.hold = { k: 0, lock: 1, from: 'top' }; const e1 = escP(G, 1); G.hold.lock = 2; t('a tighter hold is harder to escape', escP(G, 1) === e1 - TUNE.escHoldL || escP(G, 1) === 5);
   G = ground(0, 1, 'vine', 'anvil'); G.hold = { k: 0, lock: 1, from: 'top' }; G.lead = 0; setLead(G, { step: 'none', combo: [] }); t('he lets the hold go', !G.hold && G.pos === 'ground');
   G = ground(1, 0, 'vine', 'anvil'); G.lead = 0; dice(G, [99, 99]); setLead(G, P(['gsub'])); setAnswer(G, { t: 'none' }); t('a failed triangle gives up the guard: he is passed', G.rung === 1); }
 // 8 the round, the bots
 { const G = ground(0, 1); G.ex = TUNE.exch - 1; G.lead = 1; setLead(G, { step: 'none', combo: [] }); t('the bell: they start the next round standing', G.round === 2 && G.pos === 'stand' && !G.hold);
-  let legal = true, n = 0; for (const [a, b] of [['hands', 'blade'], ['anvil', 'vine'], ['blade', 'anvil']]) { const H = play(a, b, 31, [randomBot, randomBot]); for (const s of [1, 2]) { const Gx = play(a, b, s, [randomBot, randomBot]); n++; } }
-  for (const mk of [() => at(2), () => at(1), () => ground(0, 0), () => ground(1, 1), () => { const H = at(1); H.pos = 'clinch'; return H; }, () => { const H = ground(0, 1); H.hold = { k: 0, lock: 1, from: 'top' }; H.lead = 0; return H; }]) {
-    const G2 = mk(); legal = legal && plansOf(G2).every((p) => planLegal(G2, p)); const p = chooseLead(G2, rngOf(3)); legal = legal && planLegal(G2, p); setLead(G2, p); if (G2.phase === 'answer') { const a = chooseAnswer(G2, rngOf(4)); legal = legal && answers(G2).some((x) => x.t === a.t); } }
+  let legal = true; for (const mk of [() => at(2), () => at(1), () => ground(0, 0), () => ground(1, 1), () => clinch(1), () => { const H = ground(0, 1); H.hold = { k: 0, lock: 1, from: 'top' }; H.lead = 0; return H; }]) {
+    const G2 = mk(); legal = legal && plansOf(G2).every((p) => planLegal(G2, p)); const p = chooseLead(G2, rngOf(3), 1); legal = legal && planLegal(G2, p); setLead(G2, p); if (G2.phase === 'answer') { const a = chooseAnswer(G2, rngOf(4), 1); legal = legal && answers(G2).some((x) => x.t === a.t); } }
   t('the bot plays a legal plan and answer in every place', legal);
   let lines = true; for (const L of Object.keys(LINES)) { try { play('blade', 'vine', 9, [LINES[L], randomBot]); play('anvil', 'hands', 9, [randomBot, LINES[L]]); } catch (e) { lines = false; console.log(L, e.message); } } t('every fixed line plays a whole bout', lines); }
+
+// 9 REVISION 1 (S594, TASK FIGHT4MMA1): every new rule and every map-v-code fix, checked with forced dice
+{
+  // A1: Leader's Hips back beside Guard
+  let G = at(2, 'hands', 'anvil');
+  t('hipsBack: legal with a strike, mutually exclusive with Guard, not legal with a grapple card',
+    planLegal(G, P(['jab'], [], { hips: 1 })) && !planLegal(G, P(['jab'], [], { guard: 1, hips: 1 })) && !planLegal(G, P(['shot'], [], { hips: 1 })));
+  setLead(G, P(['jab'], [], { hips: 1 }));
+  const pHips = shootP(G, 1, 'jab');
+  const Gnh = at(2, 'hands', 'anvil'); setLead(Gnh, P(['jab']));
+  t('hipsBack: drops Shoot under it by hipsPen', Gnh.f[0].st - G.f[0].st === TUNE.hipsCost && shootP(Gnh, 1, 'jab') - pHips === TUNE.hipsPen);
+  const stAnv = G.f[1].st; dice(G, [50, 99]); setAnswer(G, { t: 'shoot' });
+  t('hipsBack: a missed Shoot under it is stuffed, costs stuffCost, and opens the sprawler window',
+    G.phase === 'react' && G.win.kind === 'stuffed' && G.win.who === 0 && G.f[1].st === stAnv - CARDS.shot.cost - TUNE.stuffCost);
+  const stHands = G.f[0].st; dice(G, [50]); react(G, { t: 'knee' });
+  t('gap 5 (freeStuffKnee): sprawler knee in stuffed window costs 0 stamina', G.f[0].st === Math.min(G.f[0].stMax, stHands + TUNE.stBack) && G.lead === 0);
+
+  // A2 + B1: Shoot committed strikes only, and resolved FIRST under a kick
+  G = at(2, 'blade', 'anvil'); dice(G, [1]); const hAnv = G.f[1].head; setLead(G, P(['headk'])); setAnswer(G, { t: 'shoot' });
+  t('shootKickFirst: a working shot under a kick takes him down BEFORE the kick is thrown',
+    G.pos === 'ground' && G.top === 1 && G.f[1].head === hAnv && !G.log.some((l) => l.p && l.id === 'headk'));
+  G = at(2, 'blade', 'anvil'); dice(G, [99, 1]); setLead(G, P(['headk'])); setAnswer(G, { t: 'shoot' });
+  const hk = G.log.find((l) => l.p && l.id === 'headk');
+  t('shootKickFirst: a failed shot under a kick eats the kick with wrong-read crit',
+    G.pos === 'stand' && hk && hk.res === 'crit' && hk.dmg > odds(at(2, 'blade', 'anvil'), 0, 'headk').critDmg - 1);
+  G = at(2, 'hands', 'anvil'); const Gc = at(1, 'hands', 'anvil');
+  t('shootUncommit: Jab/Cross at Mid gets -shootUncommit; Close, heavy Overhand and kicks do not',
+    shootP(Gc, 1, 'jab') - shootP(G, 1, 'jab') === TUNE.shootUncommit && shootP(G, 1, 'over') - shootP(G, 1, 'jab') === TUNE.shootHeavy + TUNE.shootUncommit);
+
+  // A3 + B3: Merge Check into Block low, cut Catch, gate standing Sprawl & Tie Up
+  G = at(2, 'blade', 'hands'); dice(G, [1]); const kLegs = G.f[0].legs; setLead(G, P(['lowk']));
+  t('mergeCheck + catchAns 0: Block low is shown, separate block:legs and catch are not',
+    answers(G).some((a) => a.t === 'block' && a.zone === 'body') && !answers(G).some((a) => a.t === 'block' && a.zone === 'legs') && !answers(G).some((a) => a.t === 'catch'));
+  setAnswer(G, { t: 'block', zone: 'body' });
+  t('mergeCheck: Block low checks a Low Kick and hurts the kicker checkBack legs', G.f[0].legs === kLegs - TUNE.checkBack);
+  G = at(2, 'hands', 'anvil'); setLead(G, P(['jab']));
+  const G2 = at(2, 'hands', 'anvil'); setLead(G2, P(['jab', 'cross']));
+  const G3 = at(2, 'anvil', 'hands'); setLead(G3, P(['shot']));
+  t('gateAns: standing Sprawl hidden on a single shown strike, shown when hidden cards follow or grapple is shown',
+    !answers(G).some((a) => a.t === 'grd') && answers(G2).some((a) => a.t === 'grd') && answers(G3).some((a) => a.t === 'grd'));
+  t('tieLead 0: standing Tie Up lead is cut by default', !planLegal(at(1, 'anvil', 'hands'), P(['tie'])) && sw({ tieLead: 1 }, () => planLegal(at(1, 'anvil', 'hands'), P(['tie']))));
+
+  // A7 + B4 + A8: Clinch Ties (0..2), Pummel lead & answer, Step Out free with ties, clinchClean, Pull Guard clinch-only
+  G = clinch(0, 'anvil', 'blade'); dice(G, [20]); setLead(G, P(['pummel'])); setAnswer(G, { t: 'none' });
+  t('clinchTies: Pummel lead wins a tie and keeps the lead', tiesFor(G, 0) === 1 && G.lead === 0);
+  const kNo = odds(clinch(0, 'anvil', 'blade'), 0, 'knee').hit, kYes = odds(clinch(2, 'anvil', 'blade'), 0, 'knee').hit, kAgainst = odds(clinch(-2, 'anvil', 'blade'), 0, 'knee').hit;
+  const trYes = godds(clinch(2, 'anvil', 'blade'), 0, 'trip').p, trAgainst = godds(clinch(-2, 'anvil', 'blade'), 0, 'trip').p;
+  t('clinchTies: ties boost knees and Trip and penalise the man without them; capped at 2',
+    kYes - kNo === 2 * TUNE.tieKnee && kNo - kAgainst === 2 * TUNE.tieKnee && trYes > trAgainst && !canPlay(clinch(2, 'anvil', 'blade'), 0, 'pummel'));
+  G = clinch(1, 'anvil', 'blade'); const stOut = G.f[0].st; dice(G, [20]); setLead(G, P(['out'])); setAnswer(G, { t: 'none' });
+  t('clinchTies: Step Out is free (0 stamina) when holding ties', cardCost(clinch(1, 'anvil', 'blade'), 0, 'out') === 0 && G.pos === 'stand' && G.f[0].st === Math.min(G.f[0].stMax, stOut + TUNE.stBack));
+  G = clinch(0, 'blade', 'anvil'); dice(G, [99, 10]); setLead(G, P(['knee', 'hknee'])); setAnswer(G, { t: 'pummel' });
+  t('clinchTies: Pummel answer swims inside after card 1, wins a tie, smothers card 2 and takes the lead',
+    tiesFor(G, 1) === 1 && G.lead === 1 && G.log.filter((l) => l.p).length === 1);
+  G = clinch(1, 'anvil', 'blade'); const stHolder = G.f[0].st; dice(G, [99]); setLead(G, P(['knee'])); setAnswer(G, { t: 'none' });
+  t('clinchTies cap: tie-holder pays tieHoldCost stamina at end of clinch exchange', G.f[0].st === stHolder - CARDS.knee.cost - TUNE.tieHoldCost + TUNE.stBack);
+  t('clinchClean: Body Hook and Uppercut are cut in the clinch', !canPlay(clinch(0, 'hands', 'anvil'), 0, 'bhook') && !canPlay(clinch(0, 'hands', 'anvil'), 0, 'upper') && canPlay(clinch(0, 'hands', 'anvil'), 0, 'hook'));
+  G = clinch(0, 'vine', 'anvil'); dice(G, [20]); setLead(G, P(['pull'])); setAnswer(G, { t: 'none' });
+  t('pullClinch + pullLead 0: Pull Guard is clinch-only and the puller leads once in Guard',
+    !planLegal(at(2, 'vine', 'anvil'), P(['pull'])) && G.pos === 'ground' && G.top === 1 && G.rung === 0 && G.lead === 0);
+
+  // A4 + A5 + B5 + B7: Control points by rung, guardQuiet, bpunch answer-only, Frame, tradeTax
+  const rPts = [0, 1, 2].map((rg) => { const H = ground(0, rg); H.lead = 0; dice(H, [99]); setLead(H, P(['gpunch'])); setAnswer(H, { t: 'none' }); return H.pts[0]; });
+  t('ctrlByRung: Guard scores 0 control points, Side 1, Mount 2', rPts[0] === 0 && rPts[1] === 1 && rPts[2] === 2);
+  G = ground(0, 2); for (let i = 0; i < TUNE.standQ; i++) { G.lead = 0; dice(G, [99]); setLead(G, P(['gpunch'])); setAnswer(G, { t: 'none' }); }
+  t('ctrlByRung cap: 3 quiet exchanges in Mount still trigger referee stand-up', G.pos === 'stand');
+  G = ground(0, 0); for (let i = 0; i < TUNE.standQ; i++) { G.lead = 0; dice(G, [60]); setLead(G, P(['gpunch'])); setAnswer(G, { t: 'none' }); }
+  t('guardQuiet: non-crit Ground Punches in Guard do not reset the referee quiet count', G.pos === 'stand');
+  G = ground(0, 1); for (let i = 0; i < TUNE.standQ; i++) { G.lead = 0; dice(G, [60]); setLead(G, P(['gpunch'])); setAnswer(G, { t: 'none' }); }
+  t('guardQuiet: landed Ground Punches in Side DO reset the quiet count', G.pos === 'ground');
+  G = ground(0, 0); G.lead = 1;
+  t('bpunchAnsOnly: Punch from Below cannot be led, but is offered as a Trade answer',
+    !planLegal(G, P(['bpunch'])) && (() => { const H = ground(0, 0); H.lead = 0; setLead(H, P(['gpunch'])); return answers(H).some((a) => a.t === 'trade' && a.id === 'bpunch'); })());
+  G = ground(0, 0, 'anvil', 'hands'); G.lead = 1; dice(G, [30]); setLead(G, P(['frame'])); setAnswer(G, { t: 'none' });
+  t('botFrame: Frame wins space (G.framed=1 next exchange), keeps the lead, and cannot be spammed twice in a row',
+    G.framed === 1 && G.lead === 1 && !planLegal(G, P(['frame'])) && godds(G, 1, 'esc').p - godds(ground(0, 0, 'anvil', 'hands'), 1, 'esc').p === TUNE.frameEsc && godds(ground(0, 0, 'anvil', 'hands'), 0, 'pass').p - godds(G, 0, 'pass').p === TUNE.framePass && odds(ground(0, 0, 'anvil', 'hands'), 0, 'gpunch').hit - odds(G, 0, 'gpunch').hit === TUNE.frameHit);
+  const trStand = (() => { const H = at(1, 'hands', 'anvil'); setLead(H, P(['jab'])); return answers(H).find((a) => a.t === 'trade' && a.id === 'jab').cost; })();
+  const trGround = (() => { const H = ground(0, 0, 'anvil', 'hands'); H.lead = 0; setLead(H, P(['gpunch'])); return answers(H).find((a) => a.t === 'trade' && a.id === 'bpunch').cost; })();
+  const trClinch = (() => { const H = clinch(0, 'anvil', 'blade'); setLead(H, P(['knee'])); return answers(H).find((a) => a.t === 'trade' && a.id === 'knee').cost; })();
+  t('tradeTax: Trade costs +1 stamina in clinch and ground, +0 standing',
+    trStand === CARDS.jab.cost && trGround === CARDS.bpunch.cost + TUNE.tradeTax && trClinch === CARDS.knee.cost + TUNE.tradeTax);
+
+  // A6 + B2 + B6: Hold race (3 squeezes, crit drains stamina, failed squeeze loosens lock, Stack, Hold and Hit)
+  G = ground(0, 1, 'vine', 'anvil'); G.hold = { k: 0, lock: 1, from: 'top' }; G.lead = 0; const stV = G.f[1].st;
+  dice(G, [1]); setLead(G, P(['squeeze'])); setAnswer(G, { t: 'none' });
+  t('squeezeOne: a CRIT Squeeze adds 1 lock (not 2) and drains extra stamina',
+    !G.over && G.hold.lock === 2 && G.f[1].st === stV - TUNE.squeezeDrain - TUNE.squeezeCritDrain + TUNE.stBack);
+  G = ground(0, 1, 'vine', 'anvil'); G.hold = { k: 0, lock: 2, from: 'top' }; G.lead = 0;
+  dice(G, [1]); setLead(G, P(['squeeze'])); setAnswer(G, { t: 'grd' });
+  t('failLoosen + gap 1 (holdGrd0=40): stopping Squeeze loosens 1 lock, and Defend uses holdGrd0',
+    G.hold && G.hold.lock === 1 && godds(G, 0, 'squeeze', { def: { t: 'grd' } }).stop === Math.max(5, Math.min(90, TUNE.holdGrd0 + TUNE.grdD * POOL.anvil.a.bjj - TUNE.grdA * (POOL.vine.a.bjj - 5))));
+  G.lead = 0; dice(G, [1]); setLead(G, P(['squeeze'])); setAnswer(G, { t: 'grd' });
+  t('failLoosen: loosening lock 1 frees the caught man and drops rung', !G.hold && G.rung === 0 && G.lead === 1);
+  G = ground(0, 0, 'anvil', 'vine'); G.hold = { k: 1, lock: 1, from: 'bot' }; G.lead = 1; const hVine = G.f[1].head;
+  dice(G, [1]); setLead(G, P(['squeeze'])); setAnswer(G, { t: 'stack' });
+  t('stackAns: Wrestler stacks out of a bottom hold to Side, deals smash damage and takes the lead',
+    !G.hold && G.top === 0 && G.rung === 1 && G.f[1].head === hVine - 3 && G.lead === 0 && stackP({ ...G, hold: { k: 1, lock: 1, from: 'bot' } }, 0) > escP({ ...G, hold: { k: 1, lock: 1, from: 'bot' } }, 0));
+  G = ground(0, 1, 'vine', 'anvil'); G.hold = { k: 0, lock: 1, from: 'top' }; G.lead = 0; const hAnv2 = G.f[1].head;
+  dice(G, [40]); setLead(G, P(['hhit'])); setAnswer(G, { t: 'grd' });
+  t('holdHit: Hold and Hit lands through Defend, deals damage and keeps the lock and lead',
+    G.hold && G.hold.lock === 1 && G.f[1].head < hAnv2 && G.lead === 0);
+
+  // Remaining map-v-code fixes + B8 + Both bots
+  sw({ catchAns: 1 }, () => { G = at(2, 'blade', 'anvil'); const stBl = G.f[0].st; dice(G, [1]); setLead(G, P(['bodyk'])); setAnswer(G, { t: 'catch' }); react(G, { t: 'push' });
+    t('gap 2 (caught push): Push shoves him to Long, drains 1 stamina and takes the lead', dist(G) === 3 && G.lead === 1 && G.f[0].st < stBl); });
+  G = at(3, 'hands', 'blade'); G.f[0].legs = 1;
+  t('gap 3 (legSlowLead): hurt legs cap the leader to 1 movement card', !planLegal(G, P(['jab'], ['in', 'in'])) && planLegal(G, P([], ['in'])));
+  G = at(2); dice(G, [1, 50]); const h1 = G.f[1].head, b1 = G.f[1].body; setLead(G, P(['bodyk'])); setAnswer(G, { t: 'in' }); if (G.phase === 'react') react(G, { t: 'stay' });
+  t('gap 6 (jamDmg=0): a jammed kick deals 0 damage, matching odds()', G.f[1].body === b1 && G.f[1].head === h1 && odds(at(1), 0, 'bodyk').dmg === 0);
+  sw({ pullClinch: 0 }, () => { G = at(1, 'vine', 'anvil'); dice(G, [1, 1]); setLead(G, P(['pull'])); setAnswer(G, { t: 'back' });
+    t('gap 10 (pull step-off): Step back from Close refuses Pull Guard in one roll, not two', G.pos === 'stand' && G.rolls === 1); });
+  G = ground(0, 0, 'hands', 'vine'); G.lead = 0; dice(G, [50]); setLead(G, P(['rise'])); setAnswer(G, { t: 'none' });
+  t('gap 11 (topStood): Stand Up writes topStood stat', G.pos === 'stand' && G.stats.topStood === 1);
+  G = at(2, 'blade', 'anvil'); dice(G, [50, 50, 1]); setLead(G, P(['bjab', 'cross', 'headk'])); setAnswer(G, { t: 'none' });
+  t('B8 (noKickAfterKick): after Head Kick CRIT, press window offers no second kick', G.phase === 'react' && G.win.kind === 'press' && !G.win.opts.some((o) => o.id && CARDS[o.id].line === 'kick'));
+  G = at(1, 'hands', 'vine'); dice(G, [1]); setLead(G, P(['jab'])); setAnswer(G, { t: 'clinch' });
+  t('clinchWinnerLeads: the man who ties him up leads in the clinch even against the faster boxer', G.pos === 'clinch' && G.lead === 1);
+  G = at(2, 'hands', 'blade'); dice(G, [1]); setLead(G, P(['jab'])); setAnswer(G, { t: 'slip' });
+  t('noKickSlipCounter: slipping a punch counters with hands, not kicks', G.phase === 'react' && G.win.kind === 'counter' && !G.win.opts.some((o) => o.id && CARDS[o.id].line === 'kick'));
+  G = at(2, 'blade', 'hands'); dice(G, [1]); setLead(G, P(['headk'])); setAnswer(G, { t: 'roll' });
+  t('roll ducks Head Kick with rollBonus and opens a hand counter', G.phase === 'react' && G.win.kind === 'counter' && odds(at(2, 'blade', 'hands'), 0, 'headk', { def: { t: 'roll' } }).stop - odds(at(2, 'blade', 'hands'), 0, 'jab', { def: { t: 'slip' } }).stop === TUNE.rollBonus);
+  G = clinch(1, 'hands', 'anvil'); G.clRun = 3; dice(G, [1, 1]); setLead(G, P(['out'])); setAnswer(G, { t: 'grd' });
+  t('outGrdPen: Break Off with ties ignores Defend, clears ties and resets clRun; neutral out penalizes Defend by outGrdPen',
+    G.pos === 'stand' && G.ties === 0 && G.clRun === 0 && godds(clinch(1, 'hands', 'anvil'), 0, 'out', { def: { t: 'grd' } }).stop === 0 && sw({ outGrdPen: 0 }, () => godds(clinch(0, 'hands', 'anvil'), 0, 'out', { def: { t: 'grd' } }).stop) - godds(clinch(0, 'hands', 'anvil'), 0, 'out', { def: { t: 'grd' } }).stop === TUNE.outGrdPen);
+  G = ground(0, 0, 'anvil', 'hands'); G.lead = 1; dice(G, [1, 1]); setLead(G, P(['frame'])); setAnswer(G, { t: 'grd' });
+  const Gfr = ground(0, 0, 'anvil', 'hands'); Gfr.framed = 1;
+  t('frameGrdPen + frameStop: Defend vs Frame loses frameGrdPen, and active Frame cuts top Defend vs bottom esc by frameStop',
+    !G.framed && godds(ground(0, 0, 'anvil', 'hands'), 1, 'esc', { def: { t: 'grd' } }).stop - godds(Gfr, 1, 'esc', { def: { t: 'grd' } }).stop === TUNE.frameStop && sw({ frameGrdPen: 0 }, () => godds(ground(0, 0, 'anvil', 'hands'), 1, 'frame', { def: { t: 'grd' } }).stop) - godds(ground(0, 0, 'anvil', 'hands'), 1, 'frame', { def: { t: 'grd' } }).stop === TUNE.frameGrdPen);
+  t('novice sub penalty: bjj < 5 loses 6% per point below 5 on sub attempts',
+    godds(ground(0, 1, 'hands', 'anvil'), 0, 'tsub').p === Math.max(5, CARDS.tsub.base + TUNE.gSk * (POOL.hands.a.bjj - POOL.anvil.a.bjj) + 6 * (POOL.hands.a.bjj - 5)));
+  G = ground(0, 1, 'anvil', 'hands'); G.lead = 1; dice(G, [1]); setLead(G, P(['esc'])); setAnswer(G, { t: 'none' });
+  const regOk = G.pos === 'ground' && G.rung === 0 && G.stats.reguard === 1;
+  G.lead = 1; dice(G, [1]); setLead(G, P(['esc'])); setAnswer(G, { t: 'none' });
+  t('esc ladder: Side -> Guard increments reguard; Guard -> Stand increments gotUp', regOk && G.pos === 'stand' && G.stats.gotUp === 1);
+
+  // Both bots (level 1 and level 2), Critic A habits & new fixed lines
+  G = at(2, 'hands', 'anvil'); const before = snap(G); chooseLead(G, rngOf(9), 1); chooseLead(G, rngOf(9), 2);
+  t('both bots: look-ahead leaves bout state untouched (leader L1 & L2)', snap(G) === before);
+  setLead(G, P(['jab', 'cross', 'over'])); const mid = snap(G);
+  const a1 = chooseAnswer(G, rngOf(4), 1), a2 = chooseAnswer(G, rngOf(4), 2);
+  const untouched = snap(G) === mid;
+  G.cur.combo = ['jab', 'bjab', 'shot'];
+  const ca1 = chooseAnswer(G, rngOf(4), 1), ca2 = chooseAnswer(G, rngOf(4), 2);
+  t('both bots: defender look-ahead leaves bout untouched and never reads hidden cards (L1 & L2)', untouched && JSON.stringify([a1, a2]) === JSON.stringify([ca1, ca2]));
+  let habOk = true; for (const h of Object.keys(HABITS)) { const H1 = play('anvil', 'hands', 17, [HABITS[h], oddsBot(1)]); habOk = habOk && H1.over; }
+  for (const l of ['headkick', 'underhook']) { const H2 = play('blade', 'anvil', 17, [LINES[l], oddsBot(1)]); habOk = habOk && H2.over; }
+  t('Critic A habits and S594 fixed lines play full legal bouts', habOk);
+}
 console.log('FIGHT4M_CHECK ok=' + ok + ' bad=' + bad);
+process.exit(bad ? 1 : 0);
