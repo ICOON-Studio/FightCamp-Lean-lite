@@ -8,13 +8,13 @@ Updated 2026-12-02 by claude S294.
 
 ## Now
 
-**S594 — ?** *(claude)*
+**S595 — ?** *(claude)*
 
-S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.
+S595 (2 Dec): his marks acted on - the uppercut card remade twice (the other glove at his cheek; the punching elbow lowered, 'this angle is not normal for the glove'), FX2: every fight moment its own look (v0.595.1, 'all effects look similar'). CORNER3 ON (v0.595.2): the body pick was a solved pick (always-body 56-57%); the breath now runs six exchanges and the house corner weighs its picks (48.5 / 45.2 / 56.5 and 50.0 / 49.2 / 50.8, fixed picks 53 / 50.5 / 46). Collected PLANWATCH2 (the plan is worth 6 points of 30 once the fighter answers himself; the corner carries the skill: cards +11, calls +7.5) and FIGHT4PIC5 (175 runs re-cut, v0.595.3). His kicks questions: kicks are not in the fight yet; KICKSPEC1 (his idea, special moves): the Superman Punch as a faked kick takes boxer v kicker 62 -> 56, the kicker 42 -> 46. His board: 'Yes, download it' - the 19 kick / knee / takedown clips were already in his Downloads folder; Mixamo has no ground holds. PLANWATCH3 briefed, NOT launched (PC RED on memory beside his game).
 
 ## Next
 
-S593: see NEXT_SESSION_PROMPT.md - his answer on the mock-up (Q-S294-364); collect ANSWERPICS1, the two critics still running, Arena FIGHT4ST1; launch the second MMA critic; revise the road map by its critics.
+S596: see NEXT_SESSION_PROMPT.md - watchdog, launch PLANWATCH3, collect Arena FIGHT4MMA1 + critics, KICKSPEC1 the Superman Punch alone, the kick clips on our fighter.
 
 ## Where the game actually is
 
@@ -483,3 +483,4 @@ LATER IN S500 (main 20f803461, after his two notes on the fight): (a) his "can y
 |  |  | **S592**  |  |  | *none yet* |  |
 |  |  | **S593**  |  |  | *none yet* |  |
 |  |  | **S594**  |  |  | *none yet* |  |
+|  |  | **S595**  |  |  | *none yet* |  |

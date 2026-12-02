@@ -4075,14 +4075,59 @@
       "text": "rear hook is wrong",
       "at": "2026-12-02T03:42:28Z",
       "seen_by_claude": true,
-      "id": "C528"
+      "id": "C528",
+      "addressed": "cited by 9903e7d57 2026-12-02"
     },
     {
       "path": "_sent/2026-12-02_0532_fight_screen_mock_up_with_the_remade_car/fight_screen_v2.png",
       "text": "where is the discard/cooldown pile ?",
       "at": "2026-12-02T03:43:45Z",
       "seen_by_claude": true,
-      "id": "C529"
+      "id": "C529",
+      "addressed": "cited by 9903e7d57 2026-12-02"
+    },
+    {
+      "id": "C530",
+      "path": "AgentComms/board_attach/Q-S294-365_0_fight_screen_v3.png",
+      "text": "MARKUP for Q-S294-365: 1 marks -> Feedback/2026-12-02-04/README.md",
+      "at": "2026-12-02T05:35:10Z",
+      "seen_by_claude": true
+    },
+    {
+      "id": "C531",
+      "path": "AgentComms/board_attach/Q-S294-365_0_fight_screen_v3.png",
+      "text": "MARKUP for Q-S294-365: 1 marks -> Feedback/2026-12-02-05/README.md",
+      "at": "2026-12-02T05:37:13Z",
+      "seen_by_claude": true
+    },
+    {
+      "path": "_sent/2026-12-02_1035_uppercut_card_remade_he_now_leans_forwar/upper_s594.png",
+      "text": "blues right hand doesnt make sense",
+      "at": "2026-12-02T09:38:31Z",
+      "seen_by_claude": true,
+      "id": "C532"
+    },
+    {
+      "path": "_sent/2026-12-02_0735_rear_hook_card_the_hump_on_his_back_remo/rhook.png",
+      "text": "Looks fine",
+      "at": "2026-12-02T09:39:20Z",
+      "seen_by_claude": true,
+      "id": "C533"
+    },
+    {
+      "path": "_sent/2026-12-02_0725_the_big_moments_as_effects_the_rules_as_/fx1_sheet.png",
+      "text": "more variety maybe ? all effects look similar",
+      "at": "2026-12-02T09:39:52Z",
+      "seen_by_claude": true,
+      "id": "C534",
+      "addressed": "cited by 16dc6433f 2026-12-02"
+    },
+    {
+      "path": "_sent/2026-12-02_0732_the_roll_at_half_size_dips_to_his_should/roll_half_close.png",
+      "text": "Looks fine",
+      "at": "2026-12-02T09:40:12Z",
+      "seen_by_claude": true,
+      "id": "C535"
     }
   ]
 }

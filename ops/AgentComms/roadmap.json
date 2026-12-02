@@ -3,19 +3,19 @@
   "updated": "2026-12-02",
   "author": "claude S294",
   "now": {
-    "id": "S594",
+    "id": "S595",
     "owner": "claude",
     "updated": "2026-12-02",
-    "summary": "S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
-    "last_working_commit": "cf960b7b4",
-    "verified_playable": "fight4.html v0.594.6: fight4_check 113; page tests play 1920x945 / 1360x633, hud, read, guard, moves, step, corner, answers - 0 errors; stills opened.",
-    "incomplete_blocked": "Running: PLANWATCH2 (tab PLANWATCH2 worker), FIGHT4PIC5 (tab FIGHT4PIC5 worker), Arena FIGHT4MMA1 (chat 01a235f9). Waiting: his play Q-S294-367.",
-    "next_action": "METHOD (S594, PLANWATCH1): A PLAN WITH A FIXED DEFENCE PER RANGE IS SOLVABLE - the fighter answers, the plan leads. FIRST (S595): his answer to Q-S294-367 (play v0.594.6); collect PLANWATCH2 (docs/PLANWATCH2_RESULT.md -> two FRESH critics if its bars pass), FIGHT4PIC5 (open the five before/after sheets), Arena FIGHT4MMA1 (collect onto today's fight4m files, then two fresh critics). THEN: RUNDESIGN2's critics (with the plan result), FEINT3 (critics' lists: bots feint when he slips a lot, a move for the held man, holds per bout, a style twist each), the auto corner picks body when it pays.",
-    "next_acceptance": "His play of v0.594.6; PLANWATCH2 passing its own bars (no plan over 60%, calls +3, coach cards 5-15); then two fresh critics at 8 / 8.",
-    "awaiting_operator": "Q-S294-367: play the new fight v0.594.6 (board button THE NEW FIGHT). Your eye: the remade uppercut card (review board).",
-    "what": "EARLIER: S593 (2 Dec): freed memory for his game (stopped six finished workers, 1.2 -> 5.3 GB). His marks all acted on: fight-screen mock-up v3 (the announcer line and the last exchange BEAT BY BEAT for both men back, cooldown pile, no word 'answer'; Q-S294-365); the rear hook card remade from OUR rig (root cause: the jab reference image made Ludo copy a jab every time; method: render the L arm, restyle with no reference, then land it) - even heights (set e), no hump; the roll at half size (Mid reads, Close still overlaps); FX1 effects layer (fx.js + fx_demo.html: slammed title, flash, burst, cards as "
+    "summary": "S595 (2 Dec): his marks acted on - the uppercut card remade twice (the other glove at his cheek; the punching elbow lowered, 'this angle is not normal for the glove'), FX2: every fight moment its own look (v0.595.1, 'all effects look similar'). CORNER3 ON (v0.595.2): the body pick was a solved pick (always-body 56-57%); the breath now runs six exchanges and the house corner weighs its picks (48.5 / 45.2 / 56.5 and 50.0 / 49.2 / 50.8, fixed picks 53 / 50.5 / 46). Collected PLANWATCH2 (the plan is worth 6 points of 30 once the fighter answers himself; the corner carries the skill: cards +11, calls +7.5) and FIGHT4PIC5 (175 runs re-cut, v0.595.3). His kicks questions: kicks are not in the fight yet; KICKSPEC1 (his idea, special moves): the Superman Punch as a faked kick takes boxer v kicker 62 -> 56, the kicker 42 -> 46. His board: 'Yes, download it' - the 19 kick / knee / takedown clips were already in his Downloads folder; Mixamo has no ground holds. PLANWATCH3 briefed, NOT launched (PC RED on memory beside his game).",
+    "last_working_commit": "c22983254",
+    "verified_playable": "fight4.html v0.595.3: fight4_check 120; page play 1920x945 8 bouts 0 errors; corner test at both sizes ok; fx sheet shot on the real page; five FIGHT4PIC5 sheets opened.",
+    "incomplete_blocked": "NOT launched: PLANWATCH3 (watchdog RED on memory, 96-97% beside ArcheAge; seven finished worker windows hold ~3 GB, only he can close them). Running: Arena FIGHT4MMA1 (chat 01a235f9, stalled twice, was editing at 14:20, nothing pushed). Waiting: his play Q-S294-367.",
+    "next_action": "METHOD (S595, PLANWATCH2): A FIGHTER WHO ANSWERS EVERYTHING HIMSELF LEAVES THE PLAN ABOUT 6 POINTS - the player's skill lives in the corner; the plan can only weigh much for a fighter who does not yet think for himself. FIRST (S596): watchdog; launch PLANWATCH3 when not RED (no fight4 default change while it runs); collect Arena FIGHT4MMA1 then two fresh critics (TASK_MMACRIT2); KICKSPEC1: the Superman Punch alone in the whole fight, then onto Arena's revised rules as a switch; look at the 19 kick clips on our fighter with his game closed. THEN: the habits on the new corner, SILKBODY1, IRONFIX1.",
+    "next_acceptance": "PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
+    "awaiting_operator": "Q-S294-367: how the new fight plays (v0.595.3). Your eye: the uppercut card with the lowered elbow and the remade effects (review board). The seven old worker windows (about 3 GB).",
+    "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1."
   },
-  "next": "S593: see NEXT_SESSION_PROMPT.md - his answer on the mock-up (Q-S294-364); collect ANSWERPICS1, the two critics still running, Arena FIGHT4ST1; launch the second MMA critic; revise the road map by its critics.",
+  "next": "S596: see NEXT_SESSION_PROMPT.md - watchdog, launch PLANWATCH3, collect Arena FIGHT4MMA1 + critics, KICKSPEC1 the Superman Punch alone, the kick clips on our fighter.",
   "assessment": {
     "source": "Codex deep audit + Cursor televised-MMA gap assessment, both 2026-09-12",
     "bars": [
@@ -2640,6 +2640,11 @@
       "date": "2026-12-02",
       "what": "S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
       "commit": "cf960b7b4"
+    },
+    {
+      "id": "S595",
+      "date": "2026-12-02",
+      "what": "S595 (2 Dec): his marks acted on - the uppercut card remade twice (the other glove at his cheek; the punching elbow lowered, 'this angle is not normal for the glove'), FX2: every fight moment its own look (v0.595.1, 'all effects look similar'). CORNER3 ON (v0.595.2): the body pick was a solved pick (always-body 56-57%); the breath now runs six exchanges and the house corner weighs its picks (48.5 / 45.2 / 56.5 and 50.0 / 49.2 / 50.8, fixed picks 53 / 50.5 / 46). Collected PLANWATCH2 (the plan is worth 6 points of 30 once the fighter answers himself; the corner carries the skill: cards +11, calls +7.5) and FIGHT4PIC5 (175 runs re-cut, v0.595.3). His kicks questions: kicks are not in the fight yet; KICKSPEC1 (his idea, special moves): the Superman Punch as a faked kick takes boxer v kicker 62 -> 56, the kicker 42 -> 46. His board: 'Yes, download it' - the 19 kick / knee / takedown clips were already in his Downloads folder; Mixamo has no ground holds. PLANWATCH3 briefed, NOT launched (PC RED on memory beside his game)."
     }
   ],
   "blocked_on_operator": [],
@@ -5558,7 +5563,7 @@
   },
   "plan": {
     "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-    "updated": "2026-12-02 11:40 board_sync",
+    "updated": "2026-12-02 14:40 S595",
     "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
     "titles": {
       "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5803,78 +5808,47 @@
         "run": "GENRE1"
       },
       {
-        "title": "Two fresh critics score the fight with kicks, wrestling and submissions (8 on depth and 8 on play needed)",
-        "who": "critic A DONE (balance 4, whole 6/5); critic B: Opus console worker, terminal tab \"MMACRIT1-B critic\" (S593 07:5x)",
-        "started": "2026-12-02T05:20",
-        "run": "MMACRIT1",
-        "state": "LANDED - Claude collects"
-      },
-      {
-        "title": "Fight page: slips and blocks at long and middle range drawn from the bought boxing pack",
-        "who": "Opus console worker (terminal tab ANSWERPICS1 worker)",
-        "started": "2026-12-02T05:26",
-        "run": "ANSWERPICS1",
-        "state": "LANDED - Claude collects"
-      },
-      {
-        "title": "The road between bouts revised by its two critics (the hurt fades, the dangerous man never skips a bout, two-day weeks, his camp reacts) and re-measured",
-        "who": "Opus console worker (terminal tab RUNDESIGN2 worker) - LANDED ae455d2a7 (critics held for PLANWATCH1)",
-        "started": "2026-12-02T08:00",
-        "run": "RUNDESIGN2",
-        "state": "LANDED - Claude collects"
-      },
-      {
-        "title": "Fight screen as mock-up v3 (his \"Yes, build it\"): picture cards, the new HUD, the beat box, the ringside line",
-        "who": "Opus console worker (terminal tab CARDHUD1 worker) - LANDED 0531870b6 (v0.594.2)",
-        "started": "2026-12-02T10:33",
-        "run": "CARDHUD1",
-        "state": "LANDED - Claude collects"
-      },
-      {
-        "title": "Two fresh critics on the Feint and the survival clinch (8 depth / 8 play)",
-        "who": "A: feint 6/7, clinch 5/5; B: feint 6/5, clinch 4/4 - under 8; next round after PLANWATCH1",
-        "started": "2026-12-02T10:45",
-        "run": "FEINTCRIT1",
-        "state": "LANDED - Claude collects"
-      },
-      {
-        "title": "His idea probed: plan the fight per range, watch it, corner distance calls, big moments as a coach card play, scouting",
-        "who": "Opus console worker (terminal tab PLANWATCH1 worker)",
-        "started": "2026-12-02T11:25",
-        "run": "PLANWATCH1",
-        "state": "LANDED - Claude collects"
-      },
-      {
         "title": "The fight with kicks, wrestling and submissions revised by its two critics and re-measured",
-        "who": "Arena (chat 01a235f9 in the built-in pane, FightCamp-Lean-lite)",
+        "who": "Arena (chat 01a235f9; stalled twice in S595, told to continue, editing at 14:20, nothing pushed)",
         "started": "2026-12-02T11:50",
         "run": "FIGHT4MMA1"
-      },
-      {
-        "title": "The bought pack's slip, roll and blocks at close range (where 44 of 46 rolls happen)",
-        "who": "Opus console worker (terminal tab ANIMOCLOSE1 worker)",
-        "started": "2026-12-02T12:15",
-        "run": "ANIMOCLOSE1",
-        "state": "LANDED - Claude collects"
-      },
-      {
-        "title": "Fight pictures: every other run's one-man layers re-cut from solo renders (no arm cut at the wrist)",
-        "who": "Opus console worker (terminal tab FIGHT4PIC5 worker)",
-        "started": "2026-12-02T12:40",
-        "run": "FIGHT4PIC5"
-      },
-      {
-        "title": "Your plan idea, round 2: the fighter answers, the plan leads, coach cards that change the fight, the best plan moves with training",
-        "who": "Opus console worker (terminal tab PLANWATCH2 worker)",
-        "started": "2026-12-02T13:05",
-        "run": "PLANWATCH2"
       }
     ],
     "next": [
       {
+        "id": "PLANWATCH3",
+        "who": "Opus console worker (to launch when memory is off RED)",
+        "title": "Your plan idea, round 3: the plan as a young fighter's script that fades as he matures; the corner as the game",
+        "after": "the watchdog off RED"
+      },
+      {
+        "id": "KICKSPEC2",
+        "who": "Claude",
+        "title": "Special moves for the kicker (your idea): the Superman Punch as a faked kick, alone, in the whole fight; then onto the revised rules",
+        "after": "Arena FIGHT4MMA1"
+      },
+      {
+        "id": "KICKCLIPS2",
+        "who": "Claude",
+        "title": "The 19 kick, knee and takedown clips you already owned: each played on our fighter, the bad ones named",
+        "after": "your game closed (the graphics card)"
+      },
+      {
+        "id": "MMACRIT2",
+        "who": "two fresh critics",
+        "title": "Two fresh critics on the revised fight with kicks, wrestling and submissions (8 depth / 8 play)",
+        "after": "Arena FIGHT4MMA1"
+      },
+      {
+        "id": "SILKBODY1",
+        "who": "Claude",
+        "title": "Balance: the out-fighter's body jab first + check hook (65% as a plan) and the habits on the new corner",
+        "after": "PLANWATCH3"
+      },
+      {
         "id": "FIGHT4PLAY4",
         "who": "operator",
-        "title": "Your play: the new fight screen (board button THE NEW FIGHT, v0.594.3) - picture cards, the beat box, the Feint, the new clinch",
+        "title": "Your play: the new fight (board button THE NEW FIGHT, v0.595.3) - the remade effects, the corner, whole arms and gloves",
         "after": "CARDHUD1"
       },
       {
@@ -5896,18 +5870,6 @@
         "after": "FEINTON"
       },
       {
-        "id": "FIGHT4MMA1",
-        "who": "Arena (chat 01a235f9)",
-        "title": "The fight with kicks, wrestling and submissions revised by its two critics (A: balance 4, 6/5; B: balance 6, 7/6) and re-measured",
-        "after": "MMACRIT1"
-      },
-      {
-        "id": "CARDPOSE2",
-        "who": "Claude",
-        "title": "Card pictures for the lead hook, uppercut and overhand from a better pose of our fighter (the lead hook arm is too open, the uppercut leans back)",
-        "after": ""
-      },
-      {
         "id": "FIGHT4PLAY3",
         "who": "operator",
         "title": "Your play: the new fight v0.590.3 (board button THE NEW FIGHT) - your corner between rounds, the Guard with two punches, a hurt pressure fighter sees red. How does it play?",
@@ -5918,12 +5880,6 @@
         "who": "claude",
         "title": "New fight: Step back with a counter when the chasing punch falls short (Step back 3% -> 9-13% of answers) - read again on the bot that uses his steps; alone it costs the pressure fighter 4 points",
         "after": "FIGHT4POS1"
-      },
-      {
-        "id": "FIGHT4CORNER2",
-        "who": "claude",
-        "title": "New fight: the corner's third pick - the body pick is right once in ten bouts; make it a real choice",
-        "after": "your play"
       },
       {
         "id": "PERSONA2",
@@ -6579,6 +6535,30 @@
     },
     "done_recently": [
       {
+        "id": "CORNER3",
+        "title": "Your corner: the body rub was the best pick every time (56-57%); its breath now lasts six exchanges and the other corner weighs its picks"
+      },
+      {
+        "id": "FX2",
+        "title": "Fight effects: every big moment has its own look (your mark: all effects look similar)"
+      },
+      {
+        "id": "PLANWATCH2",
+        "title": "Your plan idea, round 2: the corner parts work (cards +11, calls +7.5), the plan itself is worth 6 points of 30 - round 3 before any page"
+      },
+      {
+        "id": "FIGHT4PIC5",
+        "title": "Fight pictures: arms, gloves and the clinch body whole in 175 more runs"
+      },
+      {
+        "id": "KICKSPEC1",
+        "title": "Special moves for the kicker (your idea), first probe: the Superman Punch as a faked kick takes boxer v kicker from 62 to 56"
+      },
+      {
+        "id": "KICKCLIPS1",
+        "title": "Kick clips: the 19 we need were already in your Downloads folder; Mixamo has no ground holds"
+      },
+      {
         "id": "PLANWATCH1",
         "title": "Your plan idea probed: the plan is worth ~30 points (target met) and fighter skill is the strongest lever (50% -> 80%); but a fixed defence per range is solvable, and calls / reads / moments are dead as built - round 2 running",
         "who": "Opus console worker"
@@ -6630,41 +6610,6 @@
         "who": "Claude",
         "title": "The clinch redesigned after your ruling: a survival move, no lead, the referee takes a point for the third hold - balanced on four seeds",
         "after": ""
-      },
-      {
-        "id": "S593-FX",
-        "who": "Claude",
-        "title": "Big moments as effects and icons (fx.js demo): HE IS OPEN, YOU ARE HURT, HE MISSED, DOWN",
-        "after": ""
-      },
-      {
-        "id": "S593-ROLL",
-        "who": "Claude",
-        "title": "The roll at half size: dips to the shoulder, not the belt (Close still overlaps)",
-        "after": ""
-      },
-      {
-        "id": "S593-ARENA",
-        "who": "agent",
-        "title": "Arena's stamina-budget bot collected (off): it beats the deep bot",
-        "after": ""
-      },
-      {
-        "title": "Two fresh critics score the design behind the fight - the road of 7 bouts (8 on depth and 8 on play needed)",
-        "who": "Opus console workers: critic A DONE (balance 3, week 4/5, road 5/5), critic B DONE (balance 4, week 5/6, road 6/7)",
-        "when": "2026-12-02"
-      },
-      {
-        "id": "S592-CARDS",
-        "who": "Claude",
-        "title": "Card pictures: nine head punches remade so the glove lands on the face (your marks: doesnt connect)",
-        "after": ""
-      },
-      {
-        "id": "S592-POS1",
-        "who": "agent",
-        "title": "Arena's bot work collected: three switches, all OFF (the no-steps man 50 -> 48, bar 42)",
-        "after": ""
       }
     ],
     "scope_note": "S294: lean restart (E:\\FightCamp\\Lean\\docs\\RESTART_PLAN.md). Old roadmap items are parked until the weekly builds reach them.",
@@ -6712,7 +6657,7 @@
       "_codex_out": "Operator S227: 'codex out of the rotation when it finishes the current tasks' - OFFBAKE1B, GYMLOOK3B, ROOMS3B finish and are collected; then rooms (ROOMS3C office, ROOMS3D physio) and gym floor (GYMPLAY1) move to cloud Cursor, animation items are re-seated by Claude.",
       "_codex_replaced": "Operator S228: 'you take the tasks of codex from now on ? use more ludo for code and if possible ludo replace codex ?' -> LUDO writes the code (every round asks for complete paste-ready GDScript, part E); CLAUDE integrates on the PC (wires it in, tests, game-camera stills, Cascadeur, merges) - Ludo cannot run Godot/tests/Cascadeur. Cloud Cursor = UI builds, Arena = pure modules + tests. Codex: NO tasks."
     },
-    "session_started": "S592",
+    "session_started": "S595",
     "maps": [
       {
         "title": "The map: where we are, who works on what, every screen, the approved menus",
@@ -6753,6 +6698,26 @@
     "map": {
       "done_earlier": [
         {
+          "text": "New fight screen (mock-up v3)",
+          "who": "agent"
+        },
+        {
+          "text": "Feint + survival clinch ON",
+          "who": "claude"
+        },
+        {
+          "text": "Answers up close (pack)",
+          "who": "agent"
+        },
+        {
+          "text": "Corner body pick: breath back",
+          "who": "claude"
+        },
+        {
+          "text": "Plan idea probed: worth 30 pts",
+          "who": "agent"
+        },
+        {
           "text": "Card pictures: punches land",
           "who": "claude"
         },
@@ -6787,59 +6752,35 @@
         {
           "text": "bought pack: answer pictures",
           "who": "claude"
-        },
-        {
-          "text": "kicks, wrestling, subs: design",
-          "who": "claude"
-        },
-        {
-          "text": "design behind the fight",
-          "who": "claude"
-        },
-        {
-          "text": "Guard: 2 punches, pairing 55%",
-          "who": "claude"
-        },
-        {
-          "text": "Seeing red: first personality",
-          "who": "claude"
-        },
-        {
-          "text": "Your corner + round card v0.590.3",
-          "who": "claude"
         }
       ],
       "done_session": [
         {
-          "text": "New fight screen (mock-up v3)",
-          "who": "agent"
-        },
-        {
-          "text": "Feint + survival clinch ON",
+          "text": "Effects: each its own look",
           "who": "claude"
         },
         {
-          "text": "Answers up close (pack)",
-          "who": "agent"
-        },
-        {
-          "text": "Corner body pick: breath back",
+          "text": "Uppercut card: glove at cheek",
           "who": "claude"
         },
         {
-          "text": "Plan idea probed: worth 30 pts",
+          "text": "Corner: body rub no longer best",
+          "who": "claude"
+        },
+        {
+          "text": "Plan round 2: corner carries it",
           "who": "agent"
+        },
+        {
+          "text": "Pictures: whole arms, 175 runs",
+          "who": "agent"
+        },
+        {
+          "text": "Kicker: Superman Punch probed",
+          "who": "claude"
         }
       ],
       "now": [
-        {
-          "text": "Plan idea round 2",
-          "who": "agent"
-        },
-        {
-          "text": "Layers re-cut (no cut wrists)",
-          "who": "agent"
-        },
         {
           "text": "MMA rules revised (Arena)",
           "who": "agent"
@@ -6889,9 +6830,17 @@
         {
           "text": "Road critics after plan r2",
           "who": "claude"
+        },
+        {
+          "text": "Plan round 3 (launch off RED)",
+          "who": "claude"
+        },
+        {
+          "text": "Kick clips on our fighter",
+          "who": "claude"
         }
       ],
-      "session": "S594",
+      "session": "S595",
       "parked_s581": {
         "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
         "now": [
@@ -7523,7 +7472,7 @@
   },
   "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
   "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
-  "last_working_commit": "eceec0fcd",
+  "last_working_commit": "c22983254",
   "next_action": "FIRST (S594): collect ANSWERPICS1 (it owns fight4.html + version.js), MMACRIT1-B, RUNDESIGN2. THEN on fight4.html in one pass: FIGHT4CLEAR1 (ops/research/FIGHT4CLEAR1_S593.md - speed pips, punches not thrown, the trade as one beat, the lead cause, no 'answer' word, the press cause) + FX1 wiring (fx.js) + turn ON feint:1,feintOpen:2,feintCap:1 and clinchLead:0,clinchNoBack:2,clinchBack:3,clinchHead:4,holdWarn:3 (docs/FEINT1_RESULT.md), with a Feint card and the referee's warning as effects; then two fresh critics on feint + clinch. Card art: lead hook / uppercut / overhand need our animation's pose (lead hook arm ~140 deg, uppercut leans back) - not another repaint.",
   "next_acceptance": "The card pictures as he likes them and on the page; the pack's slips and blocks in play; both design maps at 8 / 8 from two fresh critics or revised.",
   "superseded_archive": [

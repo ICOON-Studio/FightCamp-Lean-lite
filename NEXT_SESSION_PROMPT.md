@@ -1,3 +1,51 @@
+# S596 handover (written 2026-12-02 ~14:40, S595 - Fable 5.2, handed over at 570k context)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then `ops/research/S595_DIGEST.md` (his seven lines
+and what each became, the traps). The METHOD lines of the S595 / S594 / S593 / S592 / S591 pages below still hold.
+FABLE'S WEEKLY LIMIT WAS AT 93% (resets Thu 3 Dec 16:00): console workers and critics on Opus (`--model claude-opus-5-5`).
+
+## METHOD (S595, PLANWATCH2): A FIGHTER WHO ANSWERS EVERYTHING HIMSELF LEAVES THE PLAN ABOUT 6 POINTS (target 30). The player's skill lives in the CORNER (coach cards +11, calls +7.5 chosen well, the opener told +5); the plan can only weigh much for a fighter who does not yet think for himself. No plan page before PLANWATCH3 has measured the plan by experience and two fresh critics score 8 / 8.
+## METHOD (S595, CORNER3): THE SIZE OF A BONUS IS A LEVER BEFORE THE CHOICE OF IT. The body pick's breath was a solved pick (always-body 56-57%) hidden by a house corner that never took it; a house corner that took it fully pushed early endings to 45%. Read the fixed picks AND the early endings on both bots before a corner rule goes ON.
+## METHOD (S595, KICKSPEC1, his idea): A SPECIAL MOVE IS WORTH WHAT THE ANSWERS TO IT ARE. A long punch for the kicker fed the boxer's slip-and-counter (no better); the same punch as a FAKED KICK (slip / roll do nothing, kick answers are the wrong read, only Block high stops it) took boxer v kicker 62 -> 56. Each style needs three cards it can use where it fights.
+
+## S596: DO THESE FIRST
+1. THE PC WAS RED ON MEMORY (96-97% beside ArcheAge) when S595 ended: watchdog first. Seven finished console workers hold about
+   3 GB (the safety check refuses stopping them by PID - only he can close their windows; say it once, not every message).
+2. LAUNCH PLANWATCH3 the moment the watchdog is not RED (brief `ops/research/TASK_PLANWATCH3.md`, committed):
+   `powershell -NoProfile -ExecutionPolicy Bypass -File ops\Tools\claude_cm.ps1 --model claude-opus-5-5 --permission-mode auto
+   "Read ops/research/WORKER_S566.md first, then do ops/research/TASK_PLANWATCH3.md. Commit by pathspec, push, last line
+   PLANWATCH3 DONE in docs/PLANWATCH3_RESULT.md."` through run_in_terminal. While it runs: NO fight4 DEFAULT change (a new OFF
+   switch is safe). After it: two FRESH critics (`TASK_PLANCRIT2.md`, written) only if its bars pass.
+3. COLLECT ARENA FIGHT4MMA1 (chat https://arena.ai/agent/01a235f9-9e5e-7cb8-b539-3b1a1710e1b5 in the built-in pane; branch
+   `arena/1710e1b5-fightcamp-lean-lite` on FightCamp-Lean-lite - not pushed at 14:20). It stalled twice in S595 (stopped with
+   no change; "Something went wrong" -> Reconnect); read the page's leaf text (`main *` with no children), not innerText. If it
+   is dead again: a NEW chat with the same prompt (`python ops/Tools/lite_mirror.py --lean push` first), or an Opus console
+   worker. Collect: three sides from git, `git merge-file`, `node --check`, `fight4m_check`, its `fight4_check` count is 113 on
+   its branch and 120 on main (it must not touch fight4 files). Then two FRESH critics: `TASK_MMACRIT2.md` (written).
+4. KICKSPEC1 (his idea; `ops/research/KICKSPEC1_S595.md`): run the Superman Punch ALONE in the whole fight
+   (`E:\FightCamp\wt_tmp\KICKSPEC1\v2`: `node fight4m_sim.mjs n=15 seed=41 lines=1 tune=spec:1,spin.cost:99`, seeds 41-44, two
+   at a time) - does kicker v wrestler come back from 35 to 42? Then put `sup` (line `fake`) onto Arena's revised
+   `fight4m_rules.mjs` as an OFF switch `spec`, re-measure there, and give the critics the table. Ask the same of the other
+   three styles: three cards each that work where he fights.
+5. THE KICK CLIPS: 19 Mixamo FBX he already owned sit UNTRACKED in `assets/anim/kicks/` and `assets/anim/grapple/` (table:
+   `ops/research/KICKCLIPS1_BATCH.md`). With his game closed (`tasklist | grep -i archeage`) play each on our fighter
+   (`tools/kick_probe.gd`, the pics2d kick route), open the stills, name the bad ones, commit only the good ones with a
+   CREDITS line. No sprawl or ground hold exists on Mixamo (the known wall: `topics/ground.md`, `BJJ_SOURCES_S334.md`).
+6. HIS EYE, not answered: the uppercut card `ops/previews/s591_cardart/picks2/upper_s595b.png` (elbow lowered; wire to
+   `proto/twohands/img/cards/upper.webp` on his yes - do not ask again), the effects sheet (FX2), Q-S294-367 (how the fight plays).
+7. FIGHT4 BALANCE, after PLANWATCH3 (defaults are frozen while it runs): re-read the habits on the new corner
+   (`node proto/twohands/core/fight4_habits.mjs n=80 seed=30`); SILKBODY1 = Silk's body jab first + check hook at Mid (65.5% as a
+   plan; "after the body punch" +10 crit and a low block that leaves the head); IRONFIX1 (Iron 45 on the one-step bot).
+8. HELD as before: RUNDESIGN2's critics and FEINT3, until the plan world settles.
+
+## State at the end of S595
+- fight4.html v0.595.3 (c22983254 is the last commit of the session's work before the wrap-up): FX2 effects, CORNER3 ON
+  (`cornerBreathN 5, cornerSmart 10, cornerLow 50`), FIGHT4PIC5's 175 re-cut runs. `fight4_check` 120; page play 1920x945 8
+  bouts 0 errors; corner test both sizes ok. Balance (all ON, 4 seeds): 48.5 / 45.2 / 56.5 and 50.0 / 49.2 / 50.8.
+- The fight4m rules on main are untouched (Arena's revision is not in). KICKSPEC1's cards live only in the scratch copy.
+- Godot game untouched: no export. `E:\FightCamp\downloads\mixamo_s595` holds the staged copies.
+- Board: Q-S294-367 open; Q-S294-368 answered ("Yes, download it" - nothing had to be downloaded).
+
 # S595 handover (written 2026-12-02 ~13:20, S594 - Opus 5.5, handed over at 633k context)
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then `ops/research/S594_DIGEST.md` (every number).
