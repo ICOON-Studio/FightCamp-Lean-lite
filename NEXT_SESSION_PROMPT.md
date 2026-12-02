@@ -1,3 +1,42 @@
+# S595 handover (written 2026-12-02 ~13:20, S594 - Opus 5.5, handed over at 633k context)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then `ops/research/S594_DIGEST.md` (every number).
+The METHOD lines of the S593 / S592 / S591 pages below still hold.
+
+## METHOD (S594, PLANWATCH1): A PLAN WITH A FIXED DEFENCE PER RANGE IS SOLVABLE. Silk / Ghost plans beat the whole field 74-75%; the fighter answering by his own look-ahead cuts the same plans to 56-59%. The plan writes the LEADS per range and the when line; the fighter answers; the feet are his and the corner's. No plan-page work before PLANWATCH2 passes its bars and two fresh critics score 8 / 8.
+## METHOD (S594): NUMBERS FROM A LEAKY BOT ARE NOT THE GAME'S. `cloneG` shared `G.hab`: the look-ahead counted its own plans as real feints, so S593's feint / clinch tables were wrong. After any bot or habit fix, re-run the 4-seed table before trusting an earlier verdict.
+## METHOD (S594): THE LIVE RULES RUN AHEAD OF THE PAGE. Anything the HUD shows about this exchange (feint spent, holds) is counted from the log lines as PLAYED, never read from G.f (it would give a bot's feint away before the answer).
+## DIRECTION (his words, S594): plan the fight per range from the cards, watch it, call distance from the corner a few times a round, the big moments as a short coach card play (deckbuilder); his corner scouts yours (no hidden cheat); a hidden best plan per matchup that TRAINING moves ("mad games tycoon ... perfect combination"). Q-S294-366: "Probe it first". The turn-by-turn duel becomes the big-moment play.
+
+## S595: DO THESE FIRST
+1. HIS BOARD: Q-S294-367 (play the new fight, v0.594.6 now - the question says .5). Quote it, act on it.
+2. COLLECT (each result page whole, every picture opened):
+   - PLANWATCH2 (tab "PLANWATCH2 worker", `docs/PLANWATCH2_RESULT.md`): the fighter answers, feet out of the rows, coach cards that
+     last the round and change the fight, the Tycoon fit (does the best plan move when a stat grows?). If its bars pass (no plan
+     over 60, calls +3, cards 5-15, scouting 10): two FRESH critics (CRITIC_PACK first, one code-checked, 10/10 drawings). If not:
+     cut what stays dead (calls?) and say so to him.
+   - FIGHT4PIC5 (tab "FIGHT4PIC5 worker", `docs/FIGHT4PIC5_RESULT.md`): open the five before / after sheets.
+   - Arena FIGHT4MMA1 (chat 01a235f9 in the built-in pane, branch `arena/1710e1b5-fightcamp-lean-lite` on FightCamp-Lean-lite,
+     relayed to an arena/* PR here): three sides from git, `git merge-file`, `node --check`, `fight4m_check`, then two FRESH critics.
+     Close the Arena tab after.
+3. HELD until PLANWATCH2: RUNDESIGN2's two critics (its own section 6 is the brief; the plan fit may be the bigger lever the road
+   needs - RUNDESIGN2: a good habit gets 92% of best play, Iron has no lever), and FEINT3 (critic lists A and B: bots feint 1-2 a
+   round when the defender slips a lot - today 0.1 a bout; a move for the held man; holds per bout with falling odds; one style
+   twist each). In the plan world these become plan lines and coach cards - re-read them there.
+4. SMALL: the auto corner (`cornerAuto`) still picks body 0.2 a bout - make it pick body when the breath pays (Iron); the remade
+   uppercut card on the review board (his eye; `picks2/upper_s594.png` -> `img/cards/upper.webp` on his yes); the lead hook card
+   needs a pose from our animation (text edits cannot bend the arm); no overhand take exists.
+
+## State at the end of S594
+- fight4.html v0.594.6 (cf960b7b4): CARDHUD1's screen; Feint + survival clinch + FEINT2 part ON; Silk speed 7; corner breath ON;
+  the pack's answers at Long / Mid / Close; check 113; page tests green. Balance (all ON, s32): 50 / 48 / 52, pairs 48-53; seed 33
+  before FEINT2 had Silk v Iron 65 - run the 4-seed table once more before any new rule.
+- OFF switches built: feintHalf, feintAgain (cheap feints gave Ghost 60 on the feinter habit), BOT.coast / BOT.shell (PERSONA2:
+  a tell is worth something only to a reader who can see it - on the page first).
+- Godot game untouched: no export. Four finished workers from S593 may still hold memory (the safety check refused stopping
+  them by PID); his machine read GREEN all session.
+- Tool notes: the Lean lite mirror is `python ops/Tools/lite_mirror.py --lean push`; `fight4_page_answers.py` knows Close now.
+
 # S594 handover (written 2026-12-02 08:30, S593 - Opus 5.5)
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then `ops/research/S593_DIGEST.md` (his eight

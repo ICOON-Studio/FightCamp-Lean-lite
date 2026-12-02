@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Puncher's Chance - the big moments (FX1, S593)</title>
+<!doctype html><html><head><meta charset="utf-8"><title>Puncher's Chance - the big moments (FX2, S595)</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#0f1218;--pan:#1a2030;--line:#2d3a57;--txt:#e9edf5;--dim:#8d99b3;--gold:#ffc83a;--red:#ff5d5d;--blue:#5aa0ff;--grn:#3ccf7a;--org:#ff9a3c}
@@ -24,8 +24,8 @@ body{width:1920px;height:1080px;overflow:hidden;background:radial-gradient(ellip
   <div style="text-align:right"><div class="who" style="color:var(--red)"><small>Pressure fighter</small>IRON</div></div></div>
 <div id="stage"><img id="pair" src="img/anim/blue_guard_bob_r2_2.webp" alt=""><div id="him">57</div></div>
 <div id="cards"></div>
-<div id="bar"><button data-m="open">He is open</button><button data-m="broken">Guard broken</button><button data-m="hurt">You are hurt</button><button data-m="missed">He missed</button><button data-m="crit">Critical</button><button data-m="kd">Knockdown</button></div>
-<div id="ver">FX1 - the moments as effects, the rules as icons. Hover a badge for the words.</div>
+<div id="bar"><button data-m="open">He is open</button><button data-m="broken">Guard broken</button><button data-m="hurt">You are hurt</button><button data-m="missed">He missed</button><button data-m="crit">Critical</button><button data-m="kd">Knockdown</button><button data-m="leadme">Your lead</button><button data-m="leadhe">His lead</button><button data-m="warn">Warning</button><button data-m="point">Point taken</button><button data-m="feint">Feint</button></div>
+<div id="ver">FX2 - every moment has its own look. Hover a badge for the words.</div>
 <script src="fx.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
@@ -58,7 +58,8 @@ const SETS = {
 function play(m) {
   $('stage').querySelectorAll('.fx-layer').forEach((x) => x.remove()); $('him').classList.remove('fx-hurt');
   const keep = new URLSearchParams(location.search).has('t');
-  FX.moment($('stage'), m, { hurt: m === 'open' || m === 'broken' || m === 'crit' || m === 'kd' ? $('him') : null, keep });
+  const X = { leadme: { icon: 'swap', sub: 'HE MADE HIM MISS' }, leadhe: { title: 'IRON LEADS', icon: 'fist', sub: 'THE TRADE LANDED' }, warn: { sub: 'IRON - HOLDING' }, point: { sub: 'IRON - HOLDING' }, feint: { sub: 'HE BIT' }, crit: { sub: 'ONE MORE PUNCH' } }[m] || {};
+  FX.moment($('stage'), m, { ...X, hurt: m === 'open' || m === 'broken' || m === 'crit' || m === 'kd' ? $('him') : null, keep });
   $('cards').innerHTML = (SETS[m === 'broken' ? 'open' : m] || []).map(card).join('');
 }
 document.querySelectorAll('#bar button').forEach((b) => (b.onclick = () => play(b.dataset.m)));

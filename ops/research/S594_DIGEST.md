@@ -44,3 +44,45 @@
 - A background `( ... ) &` inside a run_in_background Bash call dies at once: run the loop plainly in the background call.
 - version.js: an apostrophe inside a single-quoted string breaks the file (again) - `node --check` every edit.
 - The safety check refused stopping finished workers by PID (4 old Claude workers, ~0.5 GB each, still alive).
+
+## Later in S594
+- IRONFIX1: Silk speed 8 -> 7 (commit with the habits fix). 4 seeds x 360 (`ops/research/s594_silk7/`): s30 52/47/51
+  (pairs 53/51/47), s31 52/46/52 (60/43/53), s32 52/43/55; feinter habit Silk 65 -> 54, readLine 42. iron.cardio 5 put
+  Ghost at 43 (rejected); feintPen 10 did nothing.
+- FEINTCRIT1-A (`FEINTCRIT1_A.md`): feint D6 / P7, clinch 5 / 5, the fight 6.5 / 6.5; the bite is mostly the old
+  wrong-line rule; a feint is a free bonus against a block; the habit tool dropped feints (fixed); no feint check existed
+  (7 added, check 113). FEINT2 switches built OFF (`FEINT2_S594.md`). All on: styles 52/44/55, 51/46/53, but the feinter
+  habit gives Ghost 60 (v Silk 66) - the cheap feints (half price, feint-then-same-punch) suspected; subset measured.
+- PERSONA2 (BOT.coast 3, BOT.shell 2; OFF): 57/48/45, 55/43/51, early 21-24% (under the 25 bar). Coasting HELPS Silk
+  because the house bot does not punish the tell: a tell is worth something only to a reader who can see it - stays OFF
+  until the page shows it.
+- CARDHUD1 landed (0531870b6, v0.594.2): the mock-up v3 screen; 11 page tests green; its stills opened (lead, answer,
+  trade beat, press window): whole, readable, nothing on the fighters. FX slam moved onto the ring (v0.594.3).
+- RUNDESIGN2 landed (ae455d2a7): thinking +13.7 over random, an even player 35-38% belts; a good habit gets 92% of best
+  play because the fight's levers are small; Iron has no lever; the DANGEROUS man is dead for the best player. Its two
+  critics HELD until PLANWATCH1 (the plan fit may be the bigger lever the road needs).
+- The roll (Bend_At_Waist at half size) shipped for Long and Mid (anim_web + layers_cut, 4 runs; Close skipped: it
+  overlaps); the page plays it as an answer scene when a hook is rolled.
+- His idea (Q-S294-366 "Probe it first"): PLANWATCH1 (Opus worker) - and his Mad Games Tycoon note (a hidden best plan
+  per matchup that training moves) added to the brief for the map's next round. The November PlanLines / PlanRead are
+  the base (plan worth 16 points, target 30).
+- Arena: FIGHT4MMA1 (chat 01a235f9, branch arena/1710e1b5-fightcamp-lean-lite on FightCamp-Lean-lite).
+- lite mirror for Lean: `python ops/Tools/lite_mirror.py --lean push` (without --lean it tries the old repo's master).
+- Silk 7 table, seed 33 (before FEINT2): 52/42/56, pairs Silk v Iron 65, Silk v Ghost 39 - outside 40-60 on one seed
+  (+-9 at 120 bouts). Habits (all, seed 30): clinchClose 37, clinchAny 26, readLine 46, feinter 50, blockFirst 19, saver 51.
+  Silk v Iron is not settled: the next balance pass runs FEINT2-on on 4 seeds before any new rule.
+- FEINTCRIT1-B (`FEINTCRIT1_B.md`, on v0.594.4): feint 6 / 5, clinch 4 / 4, the fight 6.5 / 6; the bots feint 0.1 a bout,
+  the hold is a free button (0 points in 120 bouts). Page defects fixed in v0.594.5 + FEINT READY / SPENT and HOLDS
+  tags (from the PLAYED lines - the live rules run ahead). Round 3 (FEINT3) waits for PLANWATCH1.
+- CORNER2: `cornerBreath` (OFF) - the body pick also gives stamina every exchange of the next round; measured with the
+  fixed corner habits at 0 / 1 / 2 (`ops/research/s594_corner2/`).
+- Q-S294-367 on the board: his play of v0.594.5.
+- CORNER2 ON (cornerBreath 1): fixed corner habits n=80 s30 - breath 0: legs 53 / body 42 / head 47; breath 1: 52 / 50 / 47;
+  breath 2: 52 / 59 / 46 (body becomes the answer). Iron with the body pick 34 -> 58 at breath 1. Styles s30 52/45/53.
+- ANIMOCLOSE1 landed (41edba725): `animo_bake.gd upright=0.02` takes the Philly lean out (tilt -22.4 deg, head 0.168 ->
+  0.020 m ahead); 8 Close runs; STOP rows d = 1 wired in v0.594.6 (cf960b7b4). Close shots opened: right.
+- PLANWATCH1 landed (d5f3fef51): plan premium 29.7 (target 30), follower skill 0.5 -> 1.0 = 50 -> 80%; SOLVED plans with a fixed
+  defence per range (Silk / Ghost 74-75%; the fighter's own answers: 56-59%); calls -3, reads 0, moments +2.5 (+5.4 with
+  round-long cards) - DEAD as built; scouting 6-8 (bar 10); a plan follower loses 80%+ to the house bot (PvE = plan followers).
+  METHOD line written (roadmap now; TASK_PLANWATCH2). PLANWATCH2 launched (Opus console worker).
+- FIGHT4PIC5 launched (census + solo re-cut of the layers outside the 13 pairs).

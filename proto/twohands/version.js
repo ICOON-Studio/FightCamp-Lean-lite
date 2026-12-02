@@ -4,6 +4,9 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.595.1', date: '2026-12-02', items: [
+    'fight4.html: EVERY BIG MOMENT HAS ITS OWN LOOK (they were one banner in different colours). He is hurt: a sight closes on him. Guard broken: a shield flies apart. Critical: a comic impact star. You are hurt: the screen beats like a heart. He missed: wind streaks, no hit. Knockdown: the word drops and bounces on the floor. The lead changing hands: arrows run from the man who leads now. The referee: his card and tape, and a -1 when a point goes. A feint: the ghost of the punch that was never thrown.'
+  ] },
   { v: '0.594.6', date: '2026-12-02', items: [
     'fight4.html: SLIPS, ROLLS AND BLOCKS UP CLOSE from the bought pack. At close range - where nearly every hook is rolled - the lay-back slip, the duck under a hook and both blocks now play as one scene: he straightens up, then makes the move, and the punch meets the glove or forearm, or goes past.'
     ,'fight4.html: YOUR CORNER - the BODY pick (rub the ribs) now also brings your breath back: +1 stamina every exchange of the next round. Legs, body and head are now three real choices (always-body won 42%, now 50%); it suits the pressure fighter most.'

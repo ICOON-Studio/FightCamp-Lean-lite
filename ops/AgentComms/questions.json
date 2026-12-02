@@ -9829,6 +9829,41 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-365_0_fight_screen_v3.png"
       ],
+      "answer": "Yes, build it",
+      "note": null,
+      "answered_at": "2026-12-02T08:13:45Z",
+      "seen_by_claude": true,
+      "comment_only": false
+    },
+    {
+      "id": "Q-S294-366",
+      "asked": "2026-12-02T08:39:35.195507+00:00",
+      "session": "S294",
+      "text": "Your plan-the-fight idea (plan per range, watch, corner calls, card moments): how do we start?",
+      "options": [
+        "Probe it first",
+        "Build the page now",
+        "Keep the duel"
+      ],
+      "attach": [],
+      "answer": "Probe it first",
+      "note": null,
+      "answered_at": "2026-12-02T08:46:48Z",
+      "seen_by_claude": true,
+      "comment_only": false
+    },
+    {
+      "id": "Q-S294-367",
+      "asked": "2026-12-02T09:19:43.957942+00:00",
+      "session": "S294",
+      "text": "New fight screen v0.594.5 (your mock-up v3, Feint, new clinch) is playable. How does it play?",
+      "options": [
+        "Good, keep going",
+        "Needs changes"
+      ],
+      "attach": [
+        "AgentComms/board_attach/S594_fight_v0.594.5.png"
+      ],
       "answer": null,
       "note": null,
       "answered_at": null,

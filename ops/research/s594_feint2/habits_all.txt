@@ -1,0 +1,20 @@
+FIGHT4_HABITS n=80 seed=30 tune=feintPunish:1,feintHalf:1,feintAgain:1,feintSee:1,feintRefund:1,holdAfterWarn:60 (each habit on the level-1 bot v the plain level-1 bot; bar 42-58)
+HABIT feinter: wins 53% of 480; silk 54% (v iron 55%, v ghost 53%); iron 45% (v silk 39%, v ghost 51%); ghost 60% (v silk 66%, v iron 54%); ending early 25%
+METRICS feinter: punches/bout=58.65 steps/lead=0.578 leadChanges/bout=16.45 ms/lead=9.85 maxMs=121.92 seconds/bout=0.315
+LATE feinter: {"iron":{"leads":1950,"late":252,"next":248,"better":52},"ghost":{"leads":2484,"late":419,"next":410,"better":90},"silk":{"leads":2415,"late":562,"next":555,"better":120}}
+HABIT readLine: wins 41% of 480; silk 43% (v iron 51%, v ghost 35%); iron 34% (v silk 33%, v ghost 35%); ghost 47% (v silk 44%, v iron 50%); ending early 49%
+METRICS readLine: punches/bout=55.08 steps/lead=0.583 leadChanges/bout=16.04 ms/lead=8.31 maxMs=124.16 seconds/bout=0.240
+LATE readLine: {"iron":{"leads":1826,"late":214,"next":203,"better":36},"ghost":{"leads":2329,"late":416,"next":403,"better":99},"silk":{"leads":2156,"late":646,"next":625,"better":151}}
+file:///E:/FightCamp/Lean/proto/twohands/core/fight4_rules.mjs:160
+export function setLead(G, plan) { if (!planLegal(G, plan)) throw new Error('illegal plan ' + JSON.stringify(plan)); const k = G.lead, f = G.f[k], o = G.f[1 - k];
+                                                                  ^
+
+Error: illegal plan {"step":"none","combo":["check"],"mv":[[],[]]}
+    at setLead (file:///E:/FightCamp/Lean/proto/twohands/core/fight4_rules.mjs:160:67)
+    at bout (file:///E:/FightCamp/Lean/proto/twohands/core/fight4_habits.mjs:71:7)
+    at file:///E:/FightCamp/Lean/proto/twohands/core/fight4_habits.mjs:80:230
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.1

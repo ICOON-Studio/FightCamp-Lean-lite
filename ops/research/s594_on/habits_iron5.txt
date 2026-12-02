@@ -1,0 +1,2 @@
+HABIT feinter: wins 47% of 480; silk 49% (v iron 41%, v ghost 56%); iron 52% (v silk 43%, v ghost 61%); ghost 41% (v silk 41%, v iron 40%); ending early 38%
+HABIT readLine: wins 43% of 480; silk 49% (v iron 51%, v ghost 46%); iron 38% (v silk 29%, v ghost 47%); ghost 44% (v silk 51%, v iron 36%); ending early 53%

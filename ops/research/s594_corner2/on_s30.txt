@@ -1,0 +1,4 @@
+win %: silk 52%, iron 45%, ghost 53%; ending early 26%, draws 0%
+windows a bout: counter 7.9, hurt 3.0, press 1.7; chosen: counter 7.9, press 1.7, keep 0.9, cover 0.3, fire 1.2, clinch 0.6, bank 0.0, stay 0.0
+the corner a bout: legs 1.2, body 0.2, head 2.5
+pairs: silk v iron 55% of 120, silk v ghost 48% of 120, iron v ghost 46% of 120

@@ -1,0 +1,3 @@
+HABIT cornerLegs: wins 52% of 480; silk 53% (v iron 51%, v ghost 54%); iron 51% (v silk 43%, v ghost 59%); ghost 54% (v silk 56%, v iron 51%); ending early 37%
+HABIT cornerBody: wins 59% of 480; silk 51% (v iron 55%, v ghost 48%); iron 71% (v silk 60%, v ghost 81%); ghost 54% (v silk 49%, v iron 59%); ending early 52%
+HABIT cornerCut: wins 46% of 480; silk 55% (v iron 63%, v ghost 48%); iron 35% (v silk 35%, v ghost 35%); ghost 49% (v silk 50%, v iron 48%); ending early 26%

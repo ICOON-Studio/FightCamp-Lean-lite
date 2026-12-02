@@ -1,0 +1,8 @@
+silk.speed:7 s30: win %: silk 52%, iron 47%, ghost 51%; ending early 30%, draws 0% windows a bout: counter 6
+
+silk.speed:7 s32: win %: silk 52%, iron 43%, ghost 55%; ending early 31%, draws 0% windows a bout: counter 6
+
+silk.timing:6 s30: win %: silk 59%, iron 44%, ghost 48%; ending early 30%, draws 0% windows a bout: counter 6
+
+silk.timing:6 s32: win %: silk 56%, iron 45%, ghost 49%; ending early 31%, draws 0% windows a bout: counter 6
+

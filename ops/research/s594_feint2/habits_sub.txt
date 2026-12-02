@@ -1,0 +1,1 @@
+HABIT feinter: wins 52% of 480; silk 51% (v iron 49%, v ghost 53%); iron 49% (v silk 48%, v ghost 51%); ghost 57% (v silk 66%, v iron 48%); ending early 25%

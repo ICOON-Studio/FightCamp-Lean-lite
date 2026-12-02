@@ -8,9 +8,9 @@ Updated 2026-12-02 by claude S294.
 
 ## Now
 
-**S593 — ?** *(claude)*
+**S594 — ?** *(claude)*
 
-S593 (2 Dec): freed memory for his game (stopped six finished workers, 1.2 -> 5.3 GB). His marks all acted on: fight-screen mock-up v3 (the announcer line and the last exchange BEAT BY BEAT for both men back, cooldown pile, no word 'answer'; Q-S294-365); the rear hook card remade from OUR rig (root cause: the jab reference image made Ludo copy a jab every time; method: render the L arm, restyle with no reference, then land it) - even heights (set e), no hump; the roll at half size (Mid reads, Close still overlaps); FX1 effects layer (fx.js + fx_demo.html: slammed title, flash, burst, cards as icons - his 'deckbuilding games ... do not use the text like that'). FEINT1 built OFF and measured: B with one feint a round takes readLine 53 -> 44, feinter 48, styles 49-53. His clinch ruling: alone it killed the clinch and Iron; CLINCH2 redesign (survival move, head 4, referee warns then takes a point) keeps every style 42-58 on four seeds. Both go ON with the page wiring after ANSWERPICS1. Collected: Arena FIGHT4ST1 (OFF), ROADCRIT1 A+B (under 8), MMACRIT1-A (under 8). Launched: MMACRIT1-B, RUNDESIGN2.
+S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.
 
 ## Next
 
@@ -482,3 +482,4 @@ LATER IN S500 (main 20f803461, after his two notes on the fight): (a) his "can y
 |  |  | **S591**  |  |  | *none yet* |  |
 |  |  | **S592**  |  |  | *none yet* |  |
 |  |  | **S593**  |  |  | *none yet* |  |
+|  |  | **S594**  |  |  | *none yet* |  |
