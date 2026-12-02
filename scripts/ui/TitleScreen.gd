@@ -44,6 +44,7 @@ func build(main: Node) -> void:
 		items.append(_item("Resume", "RESUME CAREER", saved, true, main.act.bind("load", "")))
 	items.append(_item("NewCareer", "NEW CAREER", "your past, then your gym", saved == "", main.act.bind("newcareer", "")))
 	items.append(_item("QuickStart", "QUICK START", "a ready gym in London", false, main.act.bind("quick", "")))
+	items.append(_item("NewFight", "NEW FIGHT", "against the house bot", false, func(): main.add_child(load("res://scenes/fight4/Fight4.tscn").instantiate())))   # GODOTFIGHT1B: BACK frees it
 	if saved != "":
 		items.append(_item("LoadCareer", "LOAD CAREER", "", false, main.act.bind("load", "")))
 	items.append(_item("Settings", "SETTINGS", "", false, main.act.bind("settings", "")))

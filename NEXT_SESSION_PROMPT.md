@@ -1,3 +1,42 @@
+# S597 handover (written 2026-12-02 ~19:10, S596 - Opus 5.5, handed over at ~310k context)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then `ops/research/S596_DIGEST.md` (every number).
+The METHOD lines of the S595 / S594 pages below still hold. Weekly limit read 78% at 19:00 (resets Thu 3 Dec 14:00 UTC); Fable 97%:
+console workers on Opus (`--model claude-opus-5-5`).
+
+## FIRST MESSAGE: prototype v game (his S595 rule)
+THE NEW FIGHT IS IN THE GAME .EXE since S596 (Builds/FightCamp.exe, 19:10, TITLE > NEW FIGHT): the page's rules + house bot
+ported to GDScript (0 differences), his HUD (A + C's beat row), Mid start. The browser page stays the test bench for new rules.
+Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say when in the first message.
+
+## S597: DO THESE FIRST
+1. HIS BOARD: Q-S294-369 (how the .exe fight plays) and Q-S294-367 (the page). Quote each answer, act on it.
+2. COLLECT GODOTFIGHT2 (tab "GODOTFIGHT2", brief `ops/research/TASK_GODOTFIGHT2.md`, `docs/GODOTFIGHT2_RESULT.md`): open EVERY
+   still in ops/previews/s596_fight4b/ (no text on the men, nothing cut, each effect distinct), run
+   `tests/fight4_screen_test.gd` (failures=0, RUNS missing=0) and `tests/fight4_rules_match_test.gd`, then `sh tools/export.sh`
+   (through `python ops/Tools/godot_slot.py run --who S597 -- sh tools/export.sh`) and VERIFY FROM THE SHIPPED PACK: the Godot
+   program `--headless --audio-driver Dummy --main-pack E:/FightCamp/Lean/Builds/FightCamp.pck --script
+   E:/FightCamp/Lean/tests/fight4_screen_test.gd` (the renamed FightCamp.exe IGNORES --script - it sits in the menu). WHAT_TO_TRY
+   S596 section: update "NOT YET IN THE GAME". Stills on the review board + map, SendUserFile.
+3. COLLECT FIGHT4MMA2 (tab "FIGHT4MMA2", `docs/FIGHT4MMA2_RESULT.md`): its before-tables are the fixed-bot ones
+   (ops/research/s596_fight4m/: pairings 31.7-70.8, early 40.5%). If its bars hold (styles 42-58, pairings 40-60, holds 1.0+ a bout,
+   Get Ups >= stand-ups, no habit over 60): two FRESH critics MMACRIT3 (copy TASK_MMACRIT2.md, point at revision 2; one
+   code-checked; CRITIC_PACK first; 10/10 drawings). Then KICKSPEC2 (the Superman Punch as an OFF switch `spec` on the revised
+   fight4m_rules.mjs).
+4. COLLECT PLANWATCH3 (tab "PLANWATCH3", `docs/PLANWATCH3_RESULT.md`): if its bars pass, two FRESH critics (`TASK_PLANCRIT2.md`).
+5. THE WRESTLING PAIRS: the three owned takes now meet on our rig (`tools/kick_sheet.gd vflip=1 align=1`, assets/anim/grapple/,
+   sheets on the review board). Nothing plays them yet: they become the page's takedown / throw pictures the day the MMA fight
+   reaches a page.
+6. HELD as before: SILKBODY1 / IRONFIX1 (fight4 balance, after PLANWATCH3), FEINT3, ROADCRIT2.
+
+## State at the end of S596
+- Godot: scripts/rules/fight4/ (8 files, GODOTFIGHT1A), scripts/ui/fight4/ (10 files, GODOTFIGHT1B), scenes/fight4/Fight4.tscn,
+  assets/fight4/ (5.7 MB). Tests: fight4_rules_match + fight4_screen are in tools/run_tests.sh (nightly); fight4_rules_edge and
+  fight4_bot_match (199 s whole, `-- quick=1` 40 s) run by name after a rules change. Fixtures tests/fixtures/fight4/ (set startlong =
+  the old Long start; dump: `node proto/twohands/tools/fight4_dump.mjs set=all` after ANY rules change, then the match tests).
+- Page: fight4.html v0.596.2 (Mid default, round-2 row fix); fight4_check 122; fight4m_check 121 (+ whatever FIGHT4MMA2 adds).
+- A RULES CHANGE NOW HAS TWO HOMES: fight4_rules.mjs AND scripts/rules/fight4/ - change both, re-dump, the match tests at 0.
+
 # S596 handover (written 2026-12-02 ~14:40, S595 - Fable 5.2, handed over at 570k context)
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then `ops/research/S595_DIGEST.md` (his seven lines

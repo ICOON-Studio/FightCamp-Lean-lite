@@ -25853,6 +25853,17 @@
    "title": "Fresh critic B on the revised fight with kicks, wrestling and submissions (8 depth / 8 play needed)",
    "note": "B: kicks 7/7 clinch 6/5 ground 7/5 whole 6.5/6 - under 8, FIGHT4MMA2 briefed",
    "archived": "2026-12-02 18:15 board_sync"
+  },
+  {
+   "title": "The new fight as a playable Godot screen on the HUD he picked",
+   "seat": "claude console (Opus 5.5)",
+   "status": "collected",
+   "started": "2026-12-02T18:16",
+   "eta": "2026-12-02T21:00",
+   "tab": "c6",
+   "brief": "ops/research/TASK_GODOTFIGHT1B.md",
+   "archived": "2026-12-02 19:03 board_sync",
+   "id": "GODOTFIGHT1B"
   }
  ],
  "KNOWBUILD1": {

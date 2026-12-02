@@ -814,6 +814,22 @@
      ]
     }
    ]
+  },
+  {
+   "title": "Fight: game build",
+   "frames": [
+    {
+     "id": "s596_fight4_exe",
+     "title": "The new fight in the .exe (S596)",
+     "kind": "gallery",
+     "globs": [
+      "ops/previews/s596_fight4/fight4_a_lead.png",
+      "ops/previews/s596_fight4/fight4_b_answer.png",
+      "ops/previews/s596_fight4/fight4_c_react.png",
+      "ops/previews/s596_fight4/fight4_d_end.png"
+     ]
+    }
+   ]
   }
  ]
 }

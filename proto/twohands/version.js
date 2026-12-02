@@ -4,6 +4,9 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.596.2', date: '2026-12-02', items: [
+    'fight4.html: the first exchange of round 2 and 3 now gets its own row in "the last exchange" (the END OF ROUND line had taken its start, so it ran on in the old row).'
+  ] },
   { v: '0.596.1', date: '2026-12-02', items: [
     'fight4.html: both men now start every round at MID (your call: "fighters should start at middle position not long"). Measured first on 4 seeds with both house bots: every style stays 45-55, no habit over 58. The old Long start is still there to try: fight4.html?tune=startD:3 .'
   ] },

@@ -44,15 +44,6 @@
    "tab": "c5",
    "brief": "ops/research/TASK_FIGHT4MMA2.md"
   },
-  "GODOTFIGHT1B": {
-   "title": "The new fight as a playable Godot screen on the HUD he picked",
-   "seat": "claude console (Opus 5.5)",
-   "status": "running",
-   "started": "2026-12-02T18:16",
-   "eta": "2026-12-02T21:00",
-   "tab": "c6",
-   "brief": "ops/research/TASK_GODOTFIGHT1B.md"
-  },
   "PLANWATCH3": {
    "title": "Plan the fight: does the plan weigh more for a fighter who does not yet think for himself",
    "seat": "claude console (Opus 5.5)",
@@ -61,6 +52,15 @@
    "eta": "2026-12-02T21:00",
    "tab": "c7",
    "brief": "ops/research/TASK_PLANWATCH3.md"
+  },
+  "GODOTFIGHT2": {
+   "title": "The fight in the .exe, second pass: the men play their runs, effects, the knockdown count",
+   "seat": "claude console (Opus 5.5)",
+   "status": "running",
+   "started": "2026-12-02T19:04",
+   "eta": "2026-12-02T22:00",
+   "tab": "c8",
+   "brief": "ops/research/TASK_GODOTFIGHT2.md"
   }
  },
  "codex_budget": {

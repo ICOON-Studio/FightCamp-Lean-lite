@@ -9885,8 +9885,25 @@
       "answer": "Yes, download it",
       "note": null,
       "answered_at": "2026-12-02T11:37:21Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": false
+    },
+    {
+      "id": "Q-S294-369",
+      "asked": "2026-12-02T17:00:28.111623+00:00",
+      "session": "S294",
+      "text": "The new fight is in the .exe (TITLE > NEW FIGHT). How does it play?",
+      "options": [
+        "Good, keep going",
+        "Needs changes"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-369_0_fight4_a_lead.png"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }

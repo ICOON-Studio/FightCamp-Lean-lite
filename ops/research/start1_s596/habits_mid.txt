@@ -1,0 +1,32 @@
+FIGHT4_HABITS n=80 seed=30 tune=startD:2 (each habit on the level-1 bot v the plain level-1 bot; bar 42-58)
+HABIT clinchClose: wins 35% of 480; silk 23% (v iron 14%, v ghost 33%); iron 46% (v silk 44%, v ghost 49%); ghost 34% (v silk 54%, v iron 15%); ending early 33%
+METRICS clinchClose: punches/bout=56.20 steps/lead=0.591 leadChanges/bout=14.13 ms/lead=7.31 maxMs=111.08 seconds/bout=0.226
+LATE clinchClose: {"iron":{"leads":2515,"late":622,"next":608,"better":165},"ghost":{"leads":2482,"late":427,"next":420,"better":111},"silk":{"leads":2301,"late":605,"next":592,"better":172}}
+HABIT clinchAny: wins 24% of 480; silk 11% (v iron 20%, v ghost 1%); iron 31% (v silk 43%, v ghost 19%); ghost 29% (v silk 43%, v iron 16%); ending early 17%
+METRICS clinchAny: punches/bout=49.70 steps/lead=0.713 leadChanges/bout=11.00 ms/lead=7.36 maxMs=85.39 seconds/bout=0.230
+LATE clinchAny: {"iron":{"leads":2603,"late":583,"next":572,"better":162},"ghost":{"leads":3679,"late":962,"next":930,"better":204},"silk":{"leads":2752,"late":701,"next":676,"better":146}}
+HABIT readLine: wins 41% of 480; silk 43% (v iron 50%, v ghost 36%); iron 31% (v silk 20%, v ghost 41%); ghost 49% (v silk 48%, v iron 51%); ending early 54%
+METRICS readLine: punches/bout=54.46 steps/lead=0.531 leadChanges/bout=15.23 ms/lead=7.04 maxMs=55.53 seconds/bout=0.196
+LATE readLine: {"iron":{"leads":1776,"late":246,"next":234,"better":45},"ghost":{"leads":2160,"late":386,"next":371,"better":80},"silk":{"leads":2095,"late":586,"next":555,"better":155}}
+HABIT feinter: wins 47% of 480; silk 50% (v iron 56%, v ghost 44%); iron 44% (v silk 48%, v ghost 41%); ghost 47% (v silk 51%, v iron 43%); ending early 32%
+METRICS feinter: punches/bout=58.56 steps/lead=0.540 leadChanges/bout=15.76 ms/lead=7.14 maxMs=61.23 seconds/bout=0.224
+LATE feinter: {"iron":{"leads":1900,"late":301,"next":293,"better":57},"ghost":{"leads":2463,"late":425,"next":413,"better":88},"silk":{"leads":2352,"late":580,"next":564,"better":143}}
+HABIT blockFirst: wins 24% of 480; silk 26% (v iron 40%, v ghost 11%); iron 21% (v silk 23%, v ghost 20%); ghost 24% (v silk 10%, v iron 39%); ending early 31%
+METRICS blockFirst: punches/bout=60.39 steps/lead=0.428 leadChanges/bout=14.19 ms/lead=6.28 maxMs=34.07 seconds/bout=0.188
+LATE blockFirst: {"iron":{"leads":1801,"late":203,"next":190,"better":65},"ghost":{"leads":2680,"late":283,"next":278,"better":76},"silk":{"leads":2739,"late":459,"next":452,"better":213}}
+HABIT saver: wins 50% of 480; silk 48% (v iron 51%, v ghost 44%); iron 54% (v silk 51%, v ghost 56%); ghost 48% (v silk 56%, v iron 40%); ending early 38%
+METRICS saver: punches/bout=55.92 steps/lead=0.513 leadChanges/bout=15.54 ms/lead=7.30 maxMs=47.19 seconds/bout=0.224
+LATE saver: {"iron":{"leads":1806,"late":283,"next":272,"better":43},"ghost":{"leads":2446,"late":460,"next":449,"better":96},"silk":{"leads":2321,"late":587,"next":568,"better":160}}
+file:///E:/FightCamp/Lean/proto/twohands/core/fight4_rules.mjs:162
+export function setLead(G, plan) { if (!planLegal(G, plan)) throw new Error('illegal plan ' + JSON.stringify(plan)); const k = G.lead, f = G.f[k], o = G.f[1 - k];
+                                                                  ^
+
+Error: illegal plan {"step":"back","combo":["check"],"mv":[["back"],[]]}
+    at setLead (file:///E:/FightCamp/Lean/proto/twohands/core/fight4_rules.mjs:162:67)
+    at bout (file:///E:/FightCamp/Lean/proto/twohands/core/fight4_habits.mjs:71:7)
+    at file:///E:/FightCamp/Lean/proto/twohands/core/fight4_habits.mjs:80:230
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.1

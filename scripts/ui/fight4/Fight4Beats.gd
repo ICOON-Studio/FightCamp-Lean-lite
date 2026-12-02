@@ -1,0 +1,327 @@
+extends RefCounted
+## GODOTFIGHT1B (S596): THE EXCHANGE, BEAT BY BEAT as data - fight4.html exTiles() and fight4_hud.js lanesHTML() in GDScript.
+## The log lines of one exchange become columns (a beat each) with one cell for you and one for him (a cell list each: a
+## trade can share a beat), then the AFTER lines (who leads next and why, a knockdown, the round) and NOW (hurt / tired).
+## A cell: {cls, flag, title, kind, stamp, sub, tip, art}. cls holds "me"/"he" and good / bad / crit / on / gh / fe / df / mv / none.
+## Pure: no nodes; the screen draws what this returns.
+
+const D := preload("res://scripts/rules/fight4/F4Data.gd")
+
+const RES_N := {"hit": "LANDS", "crit": "CRIT", "blocked": "BLOCKED", "slipped": "SLIPPED", "miss": "MISSES", "short": "FALLS SHORT"}
+const ANS_ART := {"Block high": "blockhigh", "Block low": "blocklow", "Slip": "slip", "Roll": "roll", "Clinch": "clinch", "Trade": "cross"}
+static var _rx := {}
+
+
+static func rx(p: String) -> RegEx:
+	if not _rx.has(p):
+		var r := RegEx.new()
+		r.compile(p)
+		_rx[p] = r
+	return _rx[p]
+
+
+static func has(e: Dictionary, key: String) -> bool:
+	return e.has(key) and e[key] != null and not (typeof(e[key]) == TYPE_INT and e[key] == 0)
+
+
+static func is_flag(t: String) -> bool:
+	return rx(" (counters|fires back|presses)$").search(t) != null
+
+
+## "Silk's Jab" -> "Your Jab", "Silk steps in" -> "You step in"; the answers lose "answers:" (owner S593)
+static func you_say(t: String, me: String) -> String:
+	var s := t
+	if s.begins_with(me + "'s "):
+		s = "Your " + s.substr(me.length() + 3)
+	elif s.begins_with(me + " "):
+		var r := s.substr(me.length() + 1)
+		r = rx("^is ").sub(r, "are ")
+		r = rx("^(press|pass)es\\b").sub(r, "$1")
+		r = rx("^(answer|counter|cover|fire|step|take|circle|tie|walk)s\\b").sub(r, "$1")
+		s = "You " + r
+	s = rx("^(You|\\S+) answers?: ").sub(s, "")
+	s = rx("^Trade, ").sub(s, "Trade: ")
+	return s
+
+
+## "x (rolled 12 under 46%) - Mid" -> ["x - Mid", "rolled 12 under 46%"]
+static func split_roll(t: String) -> Array:
+	var m := rx("^(.*?) \\((rolled[^)]*)\\)(.*)$").search(t)
+	return [m.get_string(1) + m.get_string(3), m.get_string(2)] if m else [t, ""]
+
+
+static func _flush(T: Array, pre: Array) -> void:
+	for x in pre:
+		if not is_flag(str(x.t)):
+			T.append({"nt": x})
+
+
+## exTiles: EX = [{e, tr}] (tr: the second punch of a trade) -> tiles {p, n, tr, pre, post} | {mv} | {fe} | {ld} | {nt}
+static func tiles(EX: Array) -> Array:
+	var T: Array = []
+	var pre: Array = []
+	var n := 0
+	for x in EX:
+		var e: Dictionary = x.e
+		if has(e, "p"):
+			var later: Array = []
+			var keep: Array = []
+			for y in pre:
+				if is_flag(str(y.t)) and y.has("k") and y.k != e.k:
+					later.append(y)
+				else:
+					keep.append(y)
+			if not x.get("tr", false):
+				n += 1
+			T.append({"p": e, "n": n, "tr": x.get("tr", false), "pre": keep, "post": []})
+			pre = later
+		elif e.has("step") or has(e, "clinch"):
+			_flush(T, pre)
+			pre = []
+			n += 1
+			T.append({"mv": e, "n": n, "post": []})
+		elif has(e, "feint"):
+			_flush(T, pre)
+			pre = []
+			n += 1
+			T.append({"fe": e, "n": n, "post": []})
+		elif e.has("lead") or has(e, "round") or has(e, "kd"):
+			_flush(T, pre)
+			pre = []
+			T.append({"ld": e})
+		elif e.has("k") and rx("(?i) answers: (Clinch|Step back)").search(str(e.t)) == null:
+			pre.append(e)
+		elif T.size() and not T[-1].has("ld") and pre.is_empty():
+			T[-1].post.append(e)
+		else:
+			pre.append(e)
+	_flush(T, pre)
+	return T
+
+
+static func _cell(cls: String, flag: String, title: String, kind: String, stamp: String, sub: String, tip: String, art: String) -> Dictionary:
+	return {"cls": cls, "flag": flag, "title": title, "kind": kind, "stamp": stamp, "sub": sub, "tip": tip, "art": art}
+
+
+static func _ans_art(a: String) -> String:
+	for k in ANS_ART:
+		if a.begins_with(k):
+			return ANS_ART[k]
+	return "takeit"
+
+
+## lanesHTML as data. X: {G, ME, HE, EXI, exOn, S}. Returns {cols: [{me: [cell], he: [cell]}], end: [{side, title, sub, tip}]}
+static func lanes(T: Array, X: Dictionary) -> Dictionary:
+	var G: Dictionary = X.G
+	var TU: Dictionary = G.T
+	var ME: int = X.ME
+	var me_n: String = G.f[ME].n
+	var cols: Array = []
+	var by_n := {}
+	var ans: Array = ["", ""]
+	var end: Array = []
+	var again: Array = [0, 0]
+	var EXI = X.get("EXI", null)
+	var lk: int = EXI.k if EXI else -1
+	var fo: int = 1 if EXI and EXI.feint else 0
+	var lp := 0
+	var race_col = null
+	var trade_col = null
+	var trade_id := ""
+	var bite := -1
+	var raced := ""
+	if EXI and EXI.combo.size() > fo + 1:
+		raced = EXI.combo[fo + 1]
+	for t in T:
+		if t.has("fe"):
+			var e: Dictionary = t.fe
+			var Lr := "me" if e.k == ME else "he"
+			var Or := "he" if e.k == ME else "me"
+			var c: Dictionary = D.CARDS[e.id]
+			var mine: bool = e.k == ME
+			var bit := has(e, "bit")
+			if bit:
+				bite = 1 - e.k
+			var c0 := {"me": [], "he": []}
+			cols.append(c0)
+			c0[Lr].append(_cell(Lr + " fe", "FEINT", c.n, "shown, not thrown", "FEINT", "costs %d stamina" % TU.feintCost, "A feint: the %s was shown and not thrown." % c.n, e.id))
+			var good := (not mine) if bit else mine
+			c0[Or].append(_cell(Or + " df " + ("bad" if good else "good"), "", "Bit" if bit else "Held", "slip / roll on empty air" if bit else "did not bite",
+				"BIT" if bit else "NO BITE", ("slip -%d%% on the rest" % TU.feintPen) if bit else "", "", "slip" if bit else "blockhigh"))
+			continue
+		if t.has("nt") or t.has("p"):
+			for x in (t.pre if t.has("p") else [t.nt]):
+				var m := rx(" answers: (.*)$").search(str(x.t))
+				if m and x.has("k"):
+					ans[x.k] = "Trade" if m.get_string(1).begins_with("Trade, ") else m.get_string(1)
+		if t.has("p"):
+			var e: Dictionary = t.p
+			var mine: bool = e.k == ME
+			var on: bool = is_same(X.get("exOn", null), e)
+			var land: bool = e.res == "hit" or e.res == "crit"
+			var c: Dictionary = D.CARDS[e.id]
+			var Lr := "me" if mine else "he"
+			var Or := "he" if mine else "me"
+			var pre_tr := false
+			for x in t.pre:
+				if str(x.t).contains(" answers: Trade"):
+					pre_tr = true
+			var is_tr: bool = (t.tr or pre_tr) and e.k != lk
+			var c0
+			if is_tr:
+				if race_col != null and race_col[Lr].is_empty():
+					c0 = race_col
+				else:
+					trade_col = {"me": [], "he": []}
+					cols.append(trade_col)
+					c0 = trade_col
+				trade_id = e.id
+			else:
+				var second := false
+				if e.k == lk:
+					lp += 1
+					second = lp == 2 and trade_col != null and trade_col[Lr].is_empty()
+				if second:
+					c0 = trade_col
+				elif by_n.has(t.n) and by_n[t.n][Lr].is_empty():
+					c0 = by_n[t.n]
+				else:
+					c0 = {"me": [], "he": []}
+					cols.append(c0)
+					by_n[t.n] = c0
+			if e.k == lk and lp == 2 and not is_tr:
+				race_col = c0
+			var rc = D.CARDS[raced] if is_tr and raced != "" else null
+			var first := ""
+			if rc:
+				first = "1ST" if c.w <= rc.w else "2ND"
+			var flag := ""
+			var pre_txt := ""
+			for x in t.pre:
+				pre_txt += str(x.t) + "\n"
+			if is_tr:
+				flag = "TRADE" + ((" " + first) if first != "" else "")
+			elif rx(" counters\\n").search(pre_txt):
+				flag = "COUNTER"
+			elif rx(" fires back\\n").search(pre_txt):
+				flag = "FIRES BACK"
+			elif rx(" presses\\n").search(pre_txt):
+				flag = "PRESSES ON"
+			elif e.k == lk:
+				flag = "LEADS" if lp == 1 else "THEN"
+			var word: String = "ROLLED UNDER" if e.res == "slipped" and c.line == "hook" else str(RES_N.get(e.res, str(e.res).to_upper()))
+			var txt := str(e.t)
+			var hit := rx("rolled (\\d+) (under|over) (\\d+)%").search(rx("(his|your) (block|slip|roll) \\d+%: rolled \\d+").sub(txt, "", true))
+			var cr := rx("rolled (\\d+) under crit (\\d+)%").search(txt)
+			var stamp := ". . ." if on else word
+			if not on and int(e.get("dmg", 0)):
+				stamp += "  -%d %s" % [int(e.dmg), str(c.zone).to_upper()]
+			if not on and txt.contains("moved into it"):
+				stamp += "  INTO IT"
+			var sub := ""
+			if on:
+				sub = ("speed %d v his %s %d" % [4 - c.w, rc.n, 4 - rc.w]) if rc else ""
+			elif cr:
+				sub = "crit: rolled %s, needed %s" % [cr.get_string(1), cr.get_string(2)]
+			elif hit:
+				sub = "rolled %s, needed %s" % [hit.get_string(1), hit.get_string(3)]
+			var tone := ""
+			if not on:
+				tone = ("good" if mine else "bad") if land else ("" if mine else "good")
+			var cls := Lr + (" on" if on else ((" crit" if e.res == "crit" else "") + " " + tone))
+			c0[Lr].append(_cell(cls, flag, c.n, "SPEED %d - %s" % [4 - c.w, str(c.zone).to_upper()], stamp, sub, you_say(txt, me_n), e.id))
+			var df := rx("(?:his|your) (block|slip|roll) (\\d+)%: rolled (\\d+)(, it comes through)?").search(txt)
+			var a: String = ans[1 - e.k]
+			var nm := ""
+			if df:
+				var w := df.get_string(1)
+				nm = a if a.to_lower().begins_with(w) else w.substr(0, 1).to_upper() + w.substr(1)
+			var ag: int = again[1 - e.k]
+			var big_flag := rx("TRADE|COUNTER|FIRES|PRESSES").search(flag) != null
+			if (df or (a != "" and not t.tr and not big_flag)) and c0[Or].is_empty():
+				again[1 - e.k] = 1
+			if df and c0[Or].is_empty():
+				var through := df.get_string(4) != ""
+				var dtone := ""
+				if not on:
+					dtone = (("" if not land else ("good" if mine else "bad")) if through else ("" if mine else "good"))
+				var w2 := df.get_string(1)
+				var st2 := df.get_string(2) + "%" if on else ("FAILED" if through else ("STOPS IT" if w2 == "block" else ("WORKS" if w2 == "slip" else "ROLLED UNDER")))
+				var sub2 := "" if on else "rolled %s, needed %s" % [df.get_string(3), df.get_string(2)]
+				if not on and bite == 1 - e.k and w2 != "block":
+					sub2 += " (feint -%d)" % TU.feintPen
+				c0[Or].append(_cell(Or + " df " + dtone, "", ("the same " + nm) if ag else nm, "rolled again" if ag else "ONE pick - %s%% a punch" % df.get_string(2),
+					st2, sub2, "Every punch is rolled on its own: %s%% each time. This one: rolled %s." % [df.get_string(2), df.get_string(3)], _ans_art(nm)))
+			elif not df and c0[Or].is_empty() and not t.tr and not big_flag:
+				if a != "" and rx("(?i)^(takes it|Trade|Clinch|Step back)").search(a) == null:
+					var why := "does not cover this punch"
+					if a.begins_with("Block"):
+						why = "covers the %s, not the %s" % ["body" if a.contains("low") else "head", c.zone]
+					elif a.begins_with("Slip"):
+						why = "a slip beats straight punches only"
+					elif a.begins_with("Roll"):
+						why = "a roll beats hooks only"
+					c0[Or].append(_cell(Or + " df", "", ("the same " + a) if ag else a, "the same pick" if ag else "ONE pick", "" if on else "NO COVER", "" if on else why, "", _ans_art(a)))
+				elif not on and land:
+					c0[Or].append(_cell(Or + " none", "", "no defence", "", "", "", "Nothing covered this punch.", ""))
+		elif t.has("mv"):
+			var e: Dictionary = t.mv
+			var mine: bool = e.k == ME
+			var Lr := "me" if mine else "he"
+			var sr := split_roll(you_say(str(e.t), me_n))
+			var a: String = sr[0]
+			var j := a.rfind(" - ")
+			var body := rx("^(You|\\S+) ").sub(a.substr(0, j) if j > 0 else a, "")
+			var art := "clinch" if has(e, "clinch") else ("in" if str(e.get("step", "")) == "in" else ("circle" if str(e.get("step", "")) == "circle" else "back"))
+			var c0 := {"me": [], "he": []}
+			cols.append(c0)
+			c0[Lr].append(_cell(Lr + " mv", "", body.substr(0, 1).to_upper() + body.substr(1), "move", a.substr(j + 3) if j > 0 else "", sr[1], you_say(str(e.t), me_n), art))
+		elif t.has("ld"):
+			var e: Dictionary = t.ld
+			if e.has("lead") and e.get("left", []).size():
+				var left: Array = e.left
+				for i in left.size():
+					var c: Dictionary = D.CARDS[left[i]]
+					var Lr := "me" if e.lk == ME else "he"
+					var why := "too tired"
+					match str(e.get("ended", "")):
+						"stopped":
+							why = "the combination was stopped" if i else (("%s %s went first" % ["his" if e.lk == ME else "your", D.CARDS[trade_id].n]) if trade_id != "" else "the Trade landed first")
+						"clinch":
+							why = "tied up"
+						"slip":
+							why = "the slip ended it"
+						"counter":
+							why = "countered"
+					var c0
+					if i == 0 and str(e.get("ended", "")) == "stopped" and trade_col != null and trade_col[Lr].is_empty():
+						c0 = trade_col
+					else:
+						c0 = {"me": [], "he": []}
+						cols.append(c0)
+					c0[Lr].append(_cell(Lr + " gh", "", c.n, "%s - %s" % [["", "light", "medium", "heavy"][c.w], c.zone], "STOPPED" if str(e.get("ended", "")) == "stopped" else "NOT THROWN", why, "Not thrown: %s." % why, left[i]))
+			if e.has("lead"):
+				end.append({"side": "me" if e.lead == ME else "he", "title": "YOU LEAD NEXT" if e.lead == ME else str(G.f[e.lead].n).to_upper() + " LEADS NEXT", "sub": str(e.why), "tip": str(e.why)})
+			elif has(e, "kd"):
+				var parts := str(e.t).split(" - ")
+				end.append({"side": "kd", "title": "KNOCKDOWN", "sub": " - ".join(parts.slice(1)), "tip": str(e.t)})
+			else:
+				var p2 := str(e.t).split(": ")
+				end.append({"side": "", "title": p2[0], "sub": ": ".join(p2.slice(1)), "tip": str(e.t)})
+	var S = X.get("S", null)
+	if end.size() and S != null:
+		var now: Array = []
+		for k in [0, 1]:
+			var f: Dictionary = G.f[k]
+			var s: Array = S[k]
+			var w: Array = []
+			if s[0] <= f.headMax * TU.hurt:
+				w.append("HEAD HURT")
+			if s[1] <= f.bodyMax * TU.hurt:
+				w.append("BODY HURT")
+			if s[2] <= TU.tired:
+				w.append("TIRED - STAMINA %s of %s" % [D.num(s[2]), D.num(f.stMax)])
+			if w.size():
+				now.append(("YOU " if k == ME else str(f.n).to_upper() + " ") + ", ".join(w))
+		end.append({"side": "now", "title": "NOW", "sub": "   ".join(now) if now.size() else "nobody hurt or tired", "tip": ""})
+	return {"cols": cols, "end": end}

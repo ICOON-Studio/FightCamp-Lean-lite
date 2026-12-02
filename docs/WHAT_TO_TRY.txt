@@ -1,3 +1,19 @@
+S596 build (2026-12-02) - THE NEW FIGHT IS IN THE GAME (until now it lived only on the browser test page)
+
+IN THE .EXE:
+A. TITLE SCREEN > NEW FIGHT: the fight you have been playing on the page, now in the game - the same rules and the same
+   house bot (checked bout for bout against the page: the same seed gives the same fight, line for line). Pick your man
+   (Silk, Iron or Ghost), his man and the bot's level, then fight three rounds.
+B. THE SCREEN IS THE HUD YOU PICKED: A (the broadcast: the ring on top, the TV score bug, a name plate a man with HEAD and
+   BODY bars, STAMINA and GUARD as word + number) with C's beat-by-beat row of the last exchange for both men.
+C. You lead: pick up to 3 punches and the steps between them, then THROW. He leads: you see his first punch and how many
+   follow, and answer (Block high / low, Slip, Roll, Step back, Trade, Clinch, Take it) - each with its chance.
+D. Both men start every round at MID (your call; measured first: every style stays 45-55). After a miss you get a
+   counter window (one click), when hurt cover / clinch / fire back, between rounds your corner (Legs / Body / Head).
+   The end shows who won and how, the cards, the damage - FIGHT AGAIN or BACK. Space / Enter = CONTINUE.
+NOT YET IN THE GAME: the men are one still picture a beat (the page plays the runs), no effects or sounds, no knockdown
+count; the page's answer pictures and ringside panel. Kicks and wrestling: still being judged on the page.
+
 S556 build (2026-11-25, about 17:10) - two small things from S548 in the .exe; the new work is on the Ring Switches page
 
 IN THE .EXE (built in S548, in no export until now):

@@ -43,3 +43,22 @@ the JS (GODOTFIGHT1A, worker) and the HUD mock-up he picked (HUDMOCK2, worker) i
   balance. L1 hands 54.5 / blade 43.7 / anvil 55.2 / vine 46.6, L2 58.3 / 44.4 / 55.2 / 42.0; pairings 31.7-70.8 (bar 40-60);
   early endings 40.5-40.8% (bar 25-40); holds 0.40 a bout, got up 0.03. The kicker and the submission man fall when the bot
   plays better - FIGHT4MMA2 (running, tab c5) starts from these tables.
+- MID IS THE DEFAULT (d3ca9b91b, v0.596.1): `startD 2` in fight4_rules.mjs and F4Data.gd; fixtures re-dumped (the startmid set
+  became startlong, so Long stays covered); fight4_check 122 (its START1 line now pins Mid); Godot rules match 0 / 33, edge 0 / 54,
+  bot quick 0 / 795. Page ring test (Edge, pictures ON): Mid 40 checks, Long (?tune=startD:3) 30 checks - 0 empty rings, 0 errors.
+- GODOTFIGHT1B LANDED (83d647838): TITLE > NEW FIGHT opens the fight screen (scenes/fight4, scripts/ui/fight4, 10 files all
+  under 500 lines, assets/fight4 5.7 MB): pick, lead / answer / react / corner, end with FIGHT AGAIN / BACK; the bot on a
+  Thread. FIGHT4_SCREEN failures=0 (23 exchanges, 3 rounds, every control inside 1920x1080); rules / edge / bot match 0.
+  Stills opened by me (ops/previews/s596_fight4/): as the mock-up, nothing cut. Small, for the next pass: a beat line ends
+  "needed 76 ..." (cut), the end screen still shows the YOUR LEAD tab. It found the page's round-2 row bug (fixed, v0.596.2).
+- THE .EXE (Builds/, 18:45): `sh tools/export.sh` (pck route). Verified from the SHIPPED pack: the Godot program with
+  `--main-pack Builds/FightCamp.pck --script tests/fight4_screen_test.gd` -> failures=0, 23 exchanges. (The renamed
+  FightCamp.exe ignores `--script` and sits in the game's menu - not a hang of the fight.)
+- The two small flaws FIXED and the .exe re-exported (19:10): beat lines read "rolled 51, needed 76" whole; the end tab says
+  who won (IRON WINS / YOU WIN / DRAW). Stills re-rendered and opened; from the shipped pack the screen test is failures=0.
+
+## Running at handover (~19:15)
+- GODOTFIGHT2 (tab c8): the fight screen's second pass - the men play their runs, fx effects, the knockdown count, the corner picture.
+- FIGHT4MMA2 (tab c5): MMA revision 2 from MMACRIT2 A + B, on the fixed-bot tables.
+- PLANWATCH3 (tab c7): the plan for a fighter who does not yet think for himself.
+Board: Q-S294-369 (how the .exe fight plays), Q-S294-367 (the page). Weekly limit 78% at 19:00 (resets Thu 14:00 UTC).
