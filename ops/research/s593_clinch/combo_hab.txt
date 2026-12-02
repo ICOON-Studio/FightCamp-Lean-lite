@@ -1,0 +1,8 @@
+FIGHT4_HABITS n=80 seed=30 tune=feint:1,feintCap:1,clinchLead:0 (each habit on the level-1 bot v the plain level-1 bot; bar 42-58)
+HABIT readLine: wins 39% of 480; silk 55% (v iron 60%, v ghost 50%); iron 20% (v silk 11%, v ghost 29%); ghost 41% (v silk 35%, v iron 48%); ending early 46%
+METRICS readLine: punches/bout=56.53 steps/lead=0.553 leadChanges/bout=14.95 ms/lead=9.74 maxMs=21.34 seconds/bout=0.280
+LATE readLine: {"iron":{"leads":1707,"late":182,"next":178,"better":56},"ghost":{"leads":2230,"late":364,"next":352,"better":82},"silk":{"leads":2255,"late":631,"next":604,"better":170}}
+HABIT feinter: wins 51% of 480; silk 58% (v iron 66%, v ghost 50%); iron 42% (v silk 39%, v ghost 45%); ghost 53% (v silk 54%, v iron 53%); ending early 28%
+METRICS feinter: punches/bout=59.08 steps/lead=0.542 leadChanges/bout=14.88 ms/lead=9.18 maxMs=29.83 seconds/bout=0.284
+LATE feinter: {"iron":{"leads":1829,"late":213,"next":208,"better":48},"ghost":{"leads":2377,"late":352,"next":347,"better":79},"silk":{"leads":2567,"late":564,"next":555,"better":173}}
+(271 s)

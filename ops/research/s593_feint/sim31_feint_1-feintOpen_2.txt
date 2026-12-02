@@ -1,0 +1,25 @@
+FIGHT4_SIM n=30 seed=31 level=1 N=60 tune=feint:1,feintOpen:2 bouts=180 (55 s)
+win %: silk 59%, iron 43%, ghost 48%; ending early 36%, draws 0%
+how: the judges (level on rounds: more damage done) 7%, the judges 57%, knockout 34%, 3 knockdowns 2%
+a bout: knockdowns 0.8, crits a man 5.2, lead changes 15.3 of 27.3 exchanges, breaths 0.7, clinches 1.4, guard breaks 0.5, stamina left at the end 19%
+the lead: silk 58%, iron 38%, ghost 54%
+a man a bout: silk damage 102, thrown 35, landed 18, crits 5.2; iron damage 112, thrown 22, landed 10, crits 3.8; ghost damage 106, thrown 28, landed 16, crits 6.5
+punches 10141 (leader 7682): hit 32%, crit 18%, blocked 19%, slipped 8%, missed 21%, short 1%; body damage 11%
+answers: trade 36%, block 26%, slip 21%, roll 9%, clinch 6%, back 1%, none 1%
+windows a bout: counter 3.7, hurt 3.3, press 1.8; chosen: cover 0.8, counter 3.7, keep 1.6, fire 0.8, press 1.8, clinch 0.1, bank 0.0, stay 0.0
+leads: 3 punches 16.6, step in 7.5, 2 punches 6.7, 1 punches 3.5, step back 1.6, a breath 0.7, step only 0.1, step circle 0.0
+the leader's guard a bout: played 2.2, stopped a trade 0.1
+the corner a bout: legs 1.2, body 0.1, head 2.6
+moves a bout: before the punches 10.3, between two punches 1.9, after the last 1.2
+punches a bout: bjab 12.8, cross 11.2, jab 9.7, hook 9.1, check 5.3, bhook 5.2, rhook 4.2, stiff 3.5, over 3.3, upper 2.4
+where: ghost leads at 1 5.8, ghost leads at 2 2.5, ghost leads at 3 1.6, ghost leads at 4 0.0, iron leads at 1 4.4, iron leads at 2 1.6, iron leads at 3 0.9, silk leads at 1 4.5, silk leads at 2 3.7, silk leads at 3 2.6, silk leads at 4 0.1
+LINE random: wins 10% of 90 v the odds bot
+LINE block: wins 4% of 90 v the odds bot
+LINE slip: wins 2% of 90 v the odds bot
+LINE back: wins 2% of 90 v the odds bot
+LINE trade: wins 3% of 90 v the odds bot
+LINE clinch: wins 2% of 90 v the odds bot
+LINE combo: wins 7% of 90 v the odds bot
+LINE body: wins 0% of 90 v the odds bot
+pairs: silk v iron 58% of 60, silk v ghost 60% of 60, iron v ghost 45% of 60
+(153 s)

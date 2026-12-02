@@ -69,6 +69,9 @@ export const TUNE = {
   /* FEINT1 (S593, owner: 'where is the feint card ?'; OFF): feint 1 = a plan may open with a FEINT - its first card is SHOWN as that punch but not thrown (costs feintCost, not the punch's cost; at least one real punch follows).
      A Slip or Roll BITES: feintOpen 1 = the next punches meet no defence; feintOpen 2 = his slip / roll at -feintPen against them. A Block holds, a Trade or Clinch goes on as usual. feintCap N = N feints a round for each man (0 = any). */
   feint: 0, feintCost: 1, feintOpen: 1, feintPen: 15, feintCap: 0,
+  /* CLINCH2 (S593, owner: 'the guy who clinch should not have the lead', then 'THEN YOU HAVE NOT DESIGN THE MECHANISM CORRECTLY'; OFF): with clinchLead 0 the clinch is a SURVIVAL move -
+     clinchNoBack 2 = only the man who clinched gets his breath back; holdWarn N = the referee warns at his (N-1)th hold of a round and takes a POINT off his card at the Nth and every one after. */
+  holdWarn: 0, clinchHead: 0,   /* clinchHead N: holding clears his head - the man who clinched gets N head back (never over his max) */
   moves: 2, seqMax: 4,   /* ON since S589: 4 seeds, both bots - styles 50.5 / 46.8 / 53.2 and 49.0 / 48.0 / 53.2, every pairing 44-56 (ops/research/FIGHT4HOLE_S589.md) */
 };
 export const POOL = {
@@ -206,7 +209,7 @@ function midMove(G, k, st, key) { const f = G.f[k], d = dist(G); if (f.st < 1 ||
   say(G, `${f.n} ${st === 'in' ? 'steps in' : 'steps back'} - ${RANGE_N[dist(G)]}`, { step: st, k, note: 1 }); }
 function tryClinch(G) { const cur = G.cur, o = 1 - cur.k, f = G.f[o], r = roll(G); cur.clinchDone = 1;
   const cp = clinchP(f);
-  if (r <= cp) { cur.ended = 'clinch'; f.clR++; for (const x of G.f) if (!(TUNE.clinchNoBack === 1 && x === f) && !(TUNE.clinchNoBack === 2 && x !== f)) x.st   /* clinchNoBack 2: only the man who clinched gets the stamina (the clinch's own payoff) */ = Math.min(x.stMax, x.st + TUNE.clinchBack); while (dist(G) < 2) { if (!onRopes(G, cur.k)) move(G, cur.k, 'back'); else move(G, o, 'back'); } stat(G, 'clinch'); say(G, `${f.n} ties him up (rolled ${r} under ${cp}%): the referee breaks them at Mid`, { clinch: 1, k: o, note: 1 }); }
+  if (r <= cp) { cur.ended = 'clinch'; f.clR++; if (TUNE.clinchHead) f.head = Math.min(f.headMax, f.head + TUNE.clinchHead); for (const x of G.f) if (!(TUNE.clinchNoBack === 1 && x === f) && !(TUNE.clinchNoBack === 2 && x !== f)) x.st   /* clinchNoBack 2: only the man who clinched gets the stamina (the clinch's own payoff) */ = Math.min(x.stMax, x.st + TUNE.clinchBack); while (dist(G) < 2) { if (!onRopes(G, cur.k)) move(G, cur.k, 'back'); else move(G, o, 'back'); } stat(G, 'clinch'); say(G, `${f.n} ties him up (rolled ${r} under ${cp}%): the referee breaks them at Mid`, { clinch: 1, k: o, note: 1 }); if (TUNE.holdWarn) { if (f.clR >= TUNE.holdWarn) { G.dedR ||= [0, 0]; G.dedR[o]++; G.dedT ||= [0, 0]; G.dedT[o]++; stat(G, 'holdPoint'); say(G, `the referee takes a point from ${f.n} for holding`, { note: 1, k: o, warn: 2 }); } else if (f.clR === TUNE.holdWarn - 1) say(G, `the referee warns ${f.n} for holding`, { note: 1, k: o, warn: 1 }); } }
   else { cur.ans = { t: 'none', failed: 'clinch' }; say(G, `${f.n} cannot tie him up (rolled ${r} over ${cp}%)`, { note: 1 }); } }
 function tradePunch(G) { const cur = G.cur, o = 1 - cur.k, a = cur.ans; cur.tradeDone = 1; const res = punch(G, o, a.id, { paid: 1 });
   if ((res === 'hit' || res === 'crit') && !G.over && !cur.ended) { cur.tradeLanded = 1; if (cur.i < cur.combo.length) say(G, `it stops ${G.f[cur.k].n}'s combination`, { note: 1 }); cur.ended = 'stopped'; if (CARDS[a.id].jab && G.f[o].style === 'out' && TUNE.jabLead) cur.jabLead = 1; } }
@@ -274,6 +277,7 @@ function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.l
   G.lead = nl; F[0].leadStreak = nl === 0 ? F[0].leadStreak + 1 : 0; F[1].leadStreak = nl === 1 ? F[1].leadStreak + 1 : 0;   /* leadCrit (S589): the lead he holds carries into the next exchange */ if (nl !== was) stat(G, 'leadChange'); stat(G, 'exch'); say(G, `${F[nl].n} has the lead (${why})`, { lead: nl, why }); G.ex++; G.cur = null; G.phase = 'lead'; G.newEx = 1;
   if (G.ex >= TUNE.exch) { const r = G.roundDealt, q = G.kdR, w = q[0] !== q[1] ? (q[0] > q[1] ? 0 : 1) : r[0] === r[1] ? -1 : r[0] > r[1] ? 0 : 1, gap = w >= 0 ? Math.abs(q[0] - q[1]) + (TUNE.wide && Math.abs(r[0] - r[1]) >= TUNE.wide ? 1 : 0) : 0;
     if (w < 0) { G.score[0] += 10; G.score[1] += 10; } else { G.score[w] += 10; G.score[1 - w] += 9 - Math.min(2, gap); }
+    if (G.dedR) { for (const i of [0, 1]) G.score[i] -= G.dedR[i]; G.dedR = [0, 0]; }   /* CLINCH2 holdWarn: points taken for holding */
     G.ex = TUNE.exch - 1; say(G, `END OF ROUND ${G.round}: ${w < 0 ? 'level 10-10' : `${F[w].n} 10-${9 - Math.min(2, gap)}`} (${TUNE.judge > 1 ? 'points' : TUNE.judge ? 'clean punches' : 'damage'} ${r[0]} v ${r[1]}) - cards ${G.score[0]}-${G.score[1]}`, { round: 1 });
     if (G.round < TUNE.rounds) { G.rlPrev = G.rl; G.rl = [[], []]; G.roundDealt = [0, 0]; G.kdR = [0, 0]; G.ex = 0; }   /* the last round keeps its numbers on the screen under the result */
     if (G.round >= TUNE.rounds) { G.over = true; G.phase = 'over'; G.winner = G.score[0] === G.score[1] ? -1 : G.score[0] > G.score[1] ? 0 : 1; G.how = 'the judges';

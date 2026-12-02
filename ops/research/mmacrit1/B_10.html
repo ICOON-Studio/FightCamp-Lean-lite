@@ -1,0 +1,82 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--bg:#0f1218;--pan:#1a2030;--line:#2d3a57;--txt:#e9edf5;--dim:#8d99b3;--gold:#ffc83a;--red:#ff5d5d;--blue:#5aa0ff;--grn:#3ccf7a;--org:#ff9a3c}
+*{box-sizing:border-box}body{margin:0;width:1920px;height:1080px;background:var(--bg);color:var(--txt);font:16px/1.25 "Segoe UI",sans-serif;overflow:hidden;position:relative}
+.plate{position:absolute;top:24px;width:560px}.me{left:36px}.him{right:36px;text-align:right}
+h2{margin:0;font-size:30px}.me h2{color:var(--blue)}.him h2{color:var(--red)}h2 span{font-size:15px;color:var(--dim)}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}.him .bar{flex-direction:row-reverse}.bar i{width:70px;font-style:normal;color:var(--dim)}
+.bar b{flex:1;height:14px;border-radius:7px;background:#232b3f;position:relative;overflow:hidden}.bar b u{position:absolute;top:0;bottom:0;border-radius:7px}.me u{left:0}.him u{right:0}.bar s{text-decoration:none;width:60px;font-weight:700}
+.tag{display:inline-block;padding:2px 9px;border-radius:9px;font-size:13px;font-weight:800;margin-top:6px;background:#3a2430;color:var(--red)}
+#ring{position:absolute;top:24px;left:650px;width:620px;height:330px;border-radius:16px;background:radial-gradient(ellipse at 50% 75%,#3a4766 0%,#151b28 75%);border:2px solid var(--line);overflow:hidden}
+#place{position:absolute;top:370px;left:36px;right:36px;height:92px;background:var(--pan);border:2px solid var(--line);border-radius:14px;display:flex;align-items:center;padding:0 22px;gap:18px}
+.pl{width:180px;height:58px;border-radius:10px;background:#232b3f;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#55607a;border:2px solid transparent}
+.pl.on{color:var(--txt);border-color:var(--gold);background:#3a3320}
+.arrow{color:#55607a;font-size:26px}
+.rungs{display:flex;gap:6px;margin-left:8px}.rg{width:120px;height:44px;border-radius:8px;background:#232b3f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#55607a}
+.rg.on{background:#3a2430;color:var(--red);border:2px solid var(--red)}.rg small{font-size:11px;font-weight:600}
+.who{margin-left:auto;text-align:right;font-size:15px;color:var(--dim)}.who b{color:var(--red);font-size:20px;display:block}
+#hold{position:absolute;top:476px;left:36px;right:36px;height:200px;background:var(--pan);border:2px solid var(--red);border-radius:14px;padding:16px 24px;display:flex;gap:30px;align-items:center}
+.ttl{width:260px;font-size:28px;font-weight:900;line-height:1.1}.ttl small{display:block;font-size:15px;color:var(--dim);font-weight:600;margin-top:8px}
+.lock{display:flex;gap:14px;align-items:flex-end}.nk{width:120px;height:120px;border-radius:14px;border:3px solid #55607a;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#55607a}
+.nk.f{background:var(--red);border-color:var(--red);color:#1a0d0d}.nk.next{border-color:var(--red);color:var(--red);box-shadow:0 0 22px #ff5d5d88}.nk.tap{border-style:dashed}
+.sq{flex:1;display:flex;gap:26px;justify-content:flex-end}.num{text-align:center}.num b{display:block;font-size:46px}.num span{font-size:14px;color:var(--dim)}
+.cost{font-size:14px;color:var(--dim)}
+#ans{position:absolute;top:690px;left:36px;right:36px;height:230px;display:flex;gap:22px}
+.q{width:260px;font-size:22px;font-weight:900;padding-top:20px}.q small{display:block;font-size:14px;color:var(--dim);font-weight:600;margin-top:8px}
+.card{width:330px;height:220px;border-radius:14px;background:#232b3f;border-top:7px solid var(--blue);padding:14px 18px;position:relative}
+.card h3{margin:0 0 6px;font-size:24px}.card .big{font-size:54px;font-weight:900;color:var(--gold)}.card .sm{font-size:15px;color:var(--dim)}
+.card .lines{margin-top:8px;font-size:15px}.card .lines div{display:flex;justify-content:space-between;border-top:1px solid #2d3a57;padding:3px 0}
+.card.pick{border:3px solid var(--gold);border-top:7px solid var(--gold);background:#2b2a26}
+.card .key{position:absolute;right:14px;top:12px;font-size:13px;color:#55607a;border:1px solid #55607a;border-radius:5px;padding:1px 7px}
+#last{position:absolute;top:936px;left:36px;right:36px;height:120px;background:var(--pan);border:2px solid var(--line);border-radius:14px;padding:12px 20px}
+#last .t{font-size:13px;color:var(--dim);font-weight:800;letter-spacing:1px}.beats{display:flex;gap:12px;margin-top:10px}
+.bt{flex:1;height:64px;border-radius:9px;background:#232b3f;padding:8px 12px;font-size:14px}.bt b{display:block;font-size:17px}.bt.r{border-left:5px solid var(--red)}.bt.bl{border-left:5px solid var(--blue)}
+</style></head><body>
+<div class="plate me"><h2>You <span>Wrestler</span></h2>
+<div class="bar"><i>Head</i><b><u style="width:71%;background:var(--blue)"></u></b><s>71</s></div>
+<div class="bar"><i>Body</i><b><u style="width:80%;background:var(--blue)"></u></b><s>52</s></div>
+<div class="bar"><i>Legs</i><b><u style="width:92%;background:var(--blue)"></u></b><s>44</s></div>
+<div class="bar"><i>Stamina</i><b><u style="width:38%;background:var(--org)"></u></b><s>9</s></div>
+<span class="tag">CAUGHT IN A TRIANGLE</span></div>
+<div class="plate him"><h2><span>Submission man</span> Him</h2>
+<div class="bar"><i>Head</i><b><u style="width:64%;background:var(--red)"></u></b><s>64</s></div>
+<div class="bar"><i>Body</i><b><u style="width:85%;background:var(--red)"></u></b><s>58</s></div>
+<div class="bar"><i>Legs</i><b><u style="width:100%;background:var(--red)"></u></b><s>48</s></div>
+<div class="bar"><i>Stamina</i><b><u style="width:58%;background:var(--org)"></u></b><s>14</s></div></div>
+<div id="ring"><svg width="620" height="330" viewBox="0 0 620 330">
+<ellipse cx="310" cy="282" rx="250" ry="30" fill="#0c1018" opacity=".6"/>
+<!-- him, on his back, legs locked around your head and arm -->
+<g fill="#8a5a3c"><ellipse cx="400" cy="262" rx="95" ry="24"/><circle cx="505" cy="250" r="22"/></g>
+<rect x="322" y="252" width="80" height="24" rx="10" fill="#c0392b"/>
+<path d="M330 258 Q270 190 238 168 L250 152 Q300 175 345 240 Z" fill="#8a5a3c"/>
+<path d="M352 256 Q300 230 236 214 L240 196 Q310 205 366 244 Z" fill="#8a5a3c"/>
+<!-- you, kneeling into his guard, posture broken -->
+<g fill="#e6c3a0"><ellipse cx="205" cy="206" rx="60" ry="34" transform="rotate(-22 205 206)"/><circle cx="252" cy="186" r="22"/>
+<path d="M160 222 L120 270 L150 280 L180 240 Z"/><path d="M196 230 L188 282 L220 284 L222 240 Z"/></g>
+<rect x="150" y="222" width="70" height="26" rx="10" fill="#2f6fd6" transform="rotate(-20 185 235)"/>
+<path d="M265 200 L330 232 L322 246 L258 214 Z" fill="#e6c3a0"/>
+</svg></div>
+<div id="place">
+<div class="pl">STANDING</div><div class="arrow">&#8594;</div><div class="pl">CLINCH</div><div class="arrow">&#8594;</div><div class="pl on">GROUND</div>
+<div class="rungs"><div class="rg on">GUARD<small>his legs around you</small></div><div class="rg">SIDE</div><div class="rg">MOUNT</div></div>
+<div class="who">On top: <b style="color:var(--blue)">You</b>Exchange 6 of 10 &middot; Round 3</div></div>
+<div id="hold">
+<div class="ttl">HE HAS A TRIANGLE<small>3 locks and you tap. Each squeeze costs him 2 stamina.</small></div>
+<div class="lock"><div class="nk f">1</div><div class="nk next">2</div><div class="nk tap">TAP</div></div>
+<div class="sq">
+<div class="num"><b style="color:var(--red)">68%</b><span>his squeeze works<br>if you do nothing</span></div>
+<div class="num"><b>14 v 9</b><span>stamina, his v yours<br>(he can squeeze 7 more times)</span></div>
+<div class="num"><b style="color:var(--grn)">4</b><span>exchanges to the bell<br>(the bell ends the hold)</span></div></div></div>
+<div id="ans">
+<div class="q">YOUR ANSWER<small>He squeezes. Hover a card for the sums.</small></div>
+<div class="card pick"><span class="key">1</span><h3>Fight the hands</h3><div class="big">52%</div><div class="sm">squeeze stopped &middot; 1 stamina</div>
+<div class="lines"><div><span>If it works</span><span>lock stays at 1</span></div><div><span>If not</span><span>lock 2, you lose 1 stamina</span></div></div></div>
+<div class="card"><span class="key">2</span><h3>Escape</h3><div class="big">31%</div><div class="sm">out of the hold &middot; 2 stamina</div>
+<div class="lines"><div><span>If it works</span><span>you pass to Side</span></div><div><span>If not</span><span>lock 2 and you tire</span></div></div></div>
+<div class="card"><span class="key">3</span><h3>Stack him</h3><div class="big">44%</div><div class="sm">your wrestling v his jiu-jitsu &middot; 2 stamina</div>
+<div class="lines"><div><span>If it works</span><span>lock back to 0, he stays under</span></div><div><span>If not</span><span>lock 2</span></div></div></div>
+<div class="card"><span class="key">4</span><h3>Nothing</h3><div class="big" style="color:var(--dim)">0</div><div class="sm">save stamina</div>
+<div class="lines"><div><span>He squeezes</span><span>68% to lock 2</span></div><div><span>You keep</span><span>9 stamina</span></div></div></div>
+</div>
+<div id="last"><div class="t">THE EXCHANGE SO FAR</div><div class="beats">
+<div class="bt bl"><b>You: Pass</b>stopped by his guard</div><div class="bt r"><b>Him: Triangle</b>works &middot; lock 1</div><div class="bt bl"><b>You: Fight the hands</b>held &middot; lock 1</div><div class="bt r"><b>Him: Squeeze</b>now &middot; your answer</div></div></div>
+</body></html>
