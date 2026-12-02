@@ -50,6 +50,7 @@ export const TUNE = {
   redDmg: 15, redHit: 10,   /* ON since S590 (full round with guardP 2: every bar that was in stays in) */
   /* FIGHT4CORNER (S590; OFF): corner 1 = between rounds each man's corner does ONE thing, on top of the rest: 'legs' (cornerSt more stamina), 'body' (his body gets cornerBody back; the guard pick of the first build was dead at any size - the guard bar is not what a man runs out of),
      'cut' (his head gets cornerHead back). A driver may ask a side (G.askCorner[k] = 1 -> phase 'corner' until setCorner) or fix a side's pick (G.cornerOf[k] = (G, k) => pick); otherwise cornerAuto picks. No dice are used. */
+  startD: 3,   /* START1 (S595, owner: 'i think fighters should start at middle position not long'): the distance at the bell of every round - 3 = Long (the first build), 2 = Mid. Try link ?tune=startD:2; the default changes only with a 4-seed table on both bots */
   corner: 1, cornerSt: 4, cornerBody: 5, cornerHead: 5, cornerBreath: 1, cornerSmart: 10, cornerLow: 50, cornerBreathN: 5,   /* CORNER3 (S595, ON; ops/research/CORNER3_S595.md): the breath runs through exchange cornerBreathN of the round (0 = all of it); the house corner weighs the three picks (cornerSmart = tenths of the breath it prices in; 0 = the old rule of thumb) and takes legs under cornerLow % of his tank */   /* CORNER2 (S594, OFF): the body pick (rub the ribs, get the breathing back) also gives +cornerBreath stamina every exchange of the next round */
     /* corner 1 ON since S590 (full round with guardP 2 and seeing red: styles 54.8 / 47.2 / 48.0 and 50.5 / 47.2 / 52.2, fixed lines under 5%, ending early 27.8% and 30.5%) */
   slipEnd: 1,   /* SLIPEND1 (S591, owner: 'what kind of rule is that ?' on a Slip that worked twice and failed on the third punch; 'Yes, try it'; ON since v0.591.10, owner: 'Yes, switch it on' - slipA in ops/research/COOLDOWN1_SLIPEND1_S591.md: 56.2 / 44.8 / 49.2 and 54.8 / 45.5 / 50.2, early 34.2 / 37.2). 1 = a Slip or a Roll that works ENDS the combination: the punches after it are not thrown, he may counter if a punch of his reaches (as today), and the lead goes to him either way. */
@@ -110,7 +111,7 @@ export const feintPrice = (id) => (TUNE.feintHalf ? Math.ceil(CARDS[id].cost / 2
 const newHab = () => ({ ans: {}, n: 0, follow: {}, count: {}, see: {} });
 export const seenKey = (id) => CARDS[id].zone + ':' + CARDS[id].line;   /* what the first punch shows him: head or body, straight / hook / up - his answers are remembered for each (S588) */
 export function newGame(a, b, seed = 1) { const r = rngOf(seed), f = [mkF(a), mkF(b)], s = (i) => f[i].a.speed * 100 + f[i].a.timing;
-  return { r, f, x: [...START_X], round: 1, ex: 0, score: [0, 0], kds: [0, 0], kdR: [0, 0], roundDealt: [0, 0], pts: [0, 0], rl: [[], []], rlPrev: [[], []], log: [], stats: {}, hab: [newHab(), newHab()],
+  return { r, f, x: startX(), round: 1, ex: 0, score: [0, 0], kds: [0, 0], kdR: [0, 0], roundDealt: [0, 0], pts: [0, 0], rl: [[], []], rlPrev: [[], []], log: [], stats: {}, hab: [newHab(), newHab()],
     over: false, winner: -1, how: '', rolls: 0, newEx: 1, phase: 'lead', lead: s(0) === s(1) ? (r() < 0.5 ? 0 : 1) : s(0) > s(1) ? 0 : 1, cur: null, win: null }; }
 
 // THE NUMBERS ON A CARD: attacker k throws id. ctx: def (the answer it meets), counter, press, prevJab, bodyHit (this combination so far).
@@ -292,12 +293,13 @@ function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.l
       if (G.winner < 0 && TUNE.tie > 1 && G.pts[0] !== G.pts[1]) { G.winner = G.pts[0] > G.pts[1] ? 0 : 1; G.how = `the judges (level on rounds: more ${TUNE.judge > 1 ? 'points' : 'clean punches'} over the bout)`; }
       if (G.winner < 0 && TUNE.tie && F[0].dealt !== F[1].dealt) { G.winner = F[0].dealt > F[1].dealt ? 0 : 1; G.how = 'the judges (level on rounds: more damage done)'; }
       say(G, G.winner < 0 ? 'A draw' : `${F[G.winner].n} wins by ${G.how}`, { end: 1 }); return G; }
-    G.round++; G.x = [...START_X]; for (const f of F) { if (f.feintR) f.feintR = 0; if (f.ctrR) f.ctrR = 0; if (f.breathR) f.breathR = 0; if (f.cd || f.cdA) { f.cd = {}; f.cdA = {}; } if (f.slipRun) f.slipRun = 0; f.gm = TUNE.gmax; f.broken = 0; f.covered = 0; f.clR = 0; f.st = Math.min(f.stMax, f.st + TUNE.stRound + TUNE.stRoundC * f.a.cardio); }
+    G.round++; G.x = startX(); for (const f of F) { if (f.feintR) f.feintR = 0; if (f.ctrR) f.ctrR = 0; if (f.breathR) f.breathR = 0; if (f.cd || f.cdA) { f.cd = {}; f.cdA = {}; } if (f.slipRun) f.slipRun = 0; f.gm = TUNE.gmax; f.broken = 0; f.covered = 0; f.clR = 0; f.st = Math.min(f.stMax, f.st + TUNE.stRound + TUNE.stRoundC * f.a.cardio); }
     if (TUNE.corner) { G.cornerDone = [null, null]; for (const k of [0, 1]) if (!(G.askCorner && G.askCorner[k])) doCorner(G, k, (G.cornerOf && G.cornerOf[k] ? G.cornerOf[k] : cornerAuto)(G, k)); if (G.cornerDone.includes(null)) G.phase = 'corner'; } }
   return G; }
 // THE CORNER (S590, switch corner): one thing between rounds. What each pick gives is on its card; the other man's pick is shown when the round starts.
 export const CORNER = { legs: 'Legs', body: 'Body', cut: 'Head' };
 export const cornerGives = (f, pick) => (pick === 'legs' ? Math.min(TUNE.cornerSt, f.stMax - f.st) : pick === 'body' ? Math.min(TUNE.cornerBody, f.bodyMax - f.body) : pick === 'cut' ? Math.min(TUNE.cornerHead, f.headMax - f.head) : 0);
+export const startX = () => [START_X[0], START_X[0] + TUNE.startD];   /* where each man stands at the bell */
 export const breathNow = (G, f) => (f.breathR && (!TUNE.cornerBreathN || G.ex <= TUNE.cornerBreathN) ? f.breathR : 0);   /* the body pick's breath this exchange (G.ex counts from 0) */
 export function cornerAuto(G, k) { const f = G.f[k];
   /* CORNER3 (S595): a hurt head first; legs when he is low; else the most points back, a stamina point worth half a point of head or body (as the bots price it) */

@@ -4,6 +4,12 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.595.5', date: '2026-12-02', items: [
+    'fight4.html: the three dots and the word LIGHT on every punch are gone. A punch now says SPEED 3, SPEED 2 or SPEED 1 (3 is the fastest: in a trade the faster punch goes first), on the hand cards, in your combination and in the beat-by-beat box.'
+  ] },
+  { v: '0.595.4', date: '2026-12-02', items: [
+    'fight4.html: TRY IT - both men start every round at MID instead of Long: open fight4.html?tune=startD:2 . Not the default yet: the balance with it has to be measured first (it should suit the pressure fighter and cost the out-fighter a step).'
+  ] },
   { v: '0.595.3', date: '2026-12-02', items: [
     'fight4.html: WHOLE ARMS AND GLOVES. In 175 more picture runs the part of a man that the other man stood in front of is now drawn from his own picture: the man tying up in a clinch was a torso in pieces and is one whole man, the push has both arms out to the gloves, a slipped cross keeps its glove, the low kicks and uppercuts keep their boots and legs.'
   ] },

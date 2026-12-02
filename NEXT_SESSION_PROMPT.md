@@ -9,6 +9,13 @@ FABLE'S WEEKLY LIMIT WAS AT 93% (resets Thu 3 Dec 16:00): console workers and cr
 ## METHOD (S595, KICKSPEC1, his idea): A SPECIAL MOVE IS WORTH WHAT THE ANSWERS TO IT ARE. A long punch for the kicker fed the boxer's slip-and-counter (no better); the same punch as a FAKED KICK (slip / roll do nothing, kick answers are the wrong read, only Block high stops it) took boxer v kicker 62 -> 56. Each style needs three cards it can use where it fights.
 
 ## S596: DO THESE FIRST
+0. HIS LINE AFTER THE HANDOVER (he played v0.595.3): "i think fighters should start at middle position not long". Built as a switch,
+   `startD` (3 = Long, today; 2 = Mid), v0.595.4, try link http://127.0.0.1:8797/fight4.html?tune=startD:2 (page test 3 bouts, 0
+   errors). NOT the default: the PC was RED on memory, nothing was measured. FIRST JOB when the watchdog is not RED: 4 seeds on
+   both bots (`node proto/twohands/core/fight4_sim.mjs n=30 seed=30..33 level=1|2 lines=0 tune=startD:2`, base = the CORNER3
+   adopted arm in `ops/research/CORNER3_S595.md`) + the habits (`fight4_habits.mjs n=80 seed=30 tune=startD:2`). If the bars hold,
+   make 2 the default BEFORE PLANWATCH3 is launched (defaults freeze while it runs) and tell him the numbers; expect Iron up,
+   Silk down (in the one logged bout Silk spent his first move stepping back to Long). `fight4_check` is 122.
 1. THE PC WAS RED ON MEMORY (96-97% beside ArcheAge) when S595 ended: watchdog first. Seven finished console workers hold about
    3 GB (the safety check refuses stopping them by PID - only he can close their windows; say it once, not every message).
 2. LAUNCH PLANWATCH3 the moment the watchdog is not RED (brief `ops/research/TASK_PLANWATCH3.md`, committed):
