@@ -89,9 +89,12 @@ func _ready() -> void:
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
+	move_child(bg, 0)   # behind the ring and the HUD whenever _ready runs
 
 
 func start(bout: Dictionary) -> void:
+	if not is_inside_tree():   # the stage needs the tree (opened from a SceneTree's _initialize, it enters a frame later)
+		await tree_entered
 	B = bout
 	var rr: Dictionary = Bout.rerun(bout)
 	names = (bout.get("names", ["", ""]) as Array).duplicate()

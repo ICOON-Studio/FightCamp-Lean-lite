@@ -77,7 +77,7 @@ body jab is the one to make first.
 ```
 JS lines=170 picks=58 winner=1 how=knockout beats=76 rounds=3 seconds=111.0 stand_in={"bcross":2,"bjab":9,"check":4,"over":3,"stiff":2}
 BEATS js punches=54 counts=2 bells=2 rounds=3 end=end
-NET made=net names=["SullyCy", "BrickCy"] why=''
+NET made=net names=["SullyCy", "BrickCy"] why=''   (since CARDS2 turns genTie on: NET SKIP - the FIGHTNET1 log predates the rule, as in fight4_watch_test)
 BEATS net punches=52 counts=0 bells=3 rounds=4 end=end
 TAMPERED seed='pick 5: the file played react while the rules wait for lead' | pick='pick 30: ...' | line='line 13: the file's dmg is 10, the rules' 9'
 HOUSE picks=58 lines=170 beats=76 winner=1 why=''
@@ -90,17 +90,23 @@ REPLAY3D ok beats=76 diff=0
 (The GDScript house bout made the very same 58 picks and 170 lines as the JS dump: the bot port holds.)
 Rules change -> remake the sample: `node proto/twohands/tools/fight4_dump.mjs set=boutfile a=silk b=iron seed=30`.
 
-## Stills (acceptance 2) - WAITING FOR THE GPU
-Three framed stills (both men head to feet, else STILL_FRAMING FAIL and a retry): `r01_landed_jab`, `r02_block`,
-`r03_knockdown` from the sample bout, on the hidden desktop:
+## Stills (acceptance 2) - NOT DONE YET
+Command (hidden desktop, one windowed render at a time):
 ```
 python ops/Tools/godot_slot.py run --who replay3d1 -- python tools/hidden_desktop.py run --timeout=900 <godot.exe> --path . --windowed \
   --resolution 1920x1080 --audio-driver Dummy --script res://scripts/fight4replay/ReplayStills.gd -- \
   res://tests/data/silk_iron_30.fcbout.json replay_shots=E:/FightCamp/Lean/ops/previews/s597_replay3d1 replay_speed=2 replay_quit=1
 ```
-Not rendered yet: SHARPMEN1's render chain holds the GPU (about 20 batches, ~3 h from 19:40), and the owner rule allows one
-windowed render at a time. A waiter in this worker's tab starts the render on its own the moment no windowed Godot runs
-and SHARPMEN1 holds no slot (log: `ops/previews/s597_replay3d1/run.log`).
+- First render (20:07): all three saved as "framed", but every picture was BLACK. Bug: ReplayStills opened the screen inside
+  `_initialize`, before the node was in the tree. The stage was built outside the tree (thousands of `!is_inside_tree`
+  errors), and the background rect was added last, on top of everything. The framing check read bones, not pixels, so it
+  passed. Fixed: `Replay3D.start` waits for the tree, the background goes to child 0, and ReplayStills waits a frame.
+  The three black files were deleted.
+- That render ran beside SHARPMEN1's batch `n_lm` for about 40 s: my free-GPU check looked during its 11-second gap
+  between batches. The next try must start only when SHARPMEN1's `progress.txt` ends in ALL DONE (or a `wait:` line) and
+  no windowed Godot runs.
+- After the fix, the test re-run was queued (the PC was AMBER/RED), then Claude Code stopped it because the PC ran low on
+  memory. So the fixed tree and test are **not re-run yet**. Last green run, before these fixes: REPLAY3D ok beats=76 diff=0.
 
 ## Phase 2 - the exact hooks (for HUDC3 and NARRATE4; not built here)
 ### .exe - the Fight4 end panel (HUDC3 owns scripts/ui/fight4)

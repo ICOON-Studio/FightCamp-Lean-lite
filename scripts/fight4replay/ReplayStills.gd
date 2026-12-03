@@ -23,6 +23,7 @@ func _initialize() -> void:
 		quit(2)
 		return
 	print("REPLAY3D_STILLS bout=%s names=%s" % [path, str(B.names)])
+	await process_frame   # root takes children a frame after _initialize
 	var v := Replay3D.open(root, B)
 	create_timer(MAX_S, true, false, true).timeout.connect(func():
 		print("REPLAY3D_STILLS timed out at t=%.1f saved=%s" % [float(v.t), str(v.shots.saved.keys() if v.shots else [])])

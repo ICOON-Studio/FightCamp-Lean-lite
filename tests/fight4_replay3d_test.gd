@@ -58,9 +58,12 @@ func _initialize() -> void:
 	_beats_ok(B.log, js, "js")
 	# 2. an online bout log
 	var N: Dictionary = Bout.load_file(NET_FILE)
+	var stale: Array = preload("res://scripts/ui/fight4/Fight4Watch.gd").tune_diff(N.get("tune", {})) if N.size() else []
 	var nr: Dictionary = Bout.rerun(N) if N.size() else {"why": "no file"}
 	print("NET made=%s names=%s why='%s'" % [str(N.get("made", "")), str(N.get("names", [])), str(nr.why)])
-	if str(nr.why) != "":
+	if stale.size():   # the saved log is older than today's rules (as fight4_watch_test: remake it, do not fail the replay)
+		print("NET SKIP: the log was made with other rules (%s differ): node proto/twohands/tools/f4_two_bots.mjs base=spawn seed=4242 save=tests/data" % ", ".join(stale.slice(0, 4)))
+	elif str(nr.why) != "":
 		_fail("the online bout log does not re-run: " + str(nr.why))
 	else:
 		_beats_ok(N.log, Beats.build(nr.G.log, N.names), "net")
@@ -139,6 +142,7 @@ func _beats_ok(log: Array, list: Dictionary, tag: String) -> void:
 func _screen(B: Dictionary) -> Dictionary:
 	var v = Replay3D.new()
 	root.add_child(v)
+	await process_frame
 	v.start(B)
 	Engine.time_scale = 40.0
 	var t0 := Time.get_ticks_msec()

@@ -37,12 +37,13 @@
   },
   "PLANWATCH5": {
    "id": "PLANWATCH5",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c31)",
    "started": "2026-12-03T04:02",
    "eta": "3-5 h",
-   "title": "Game plans, round 5: an answer plan is a bet - strong against one plan, weak against the others"
+   "title": "Game plans, round 5: an answer plan is a bet - strong against one plan, weak against the others",
+   "note": "1ab317a89: round 5 (bets + the camp prepared answer) passes specificity 10.0, bar A, bar B 11.3 at skill 0.5; premium 16.7/12.4 off target -> PLANWATCH6 tilt probe, then PLANCRIT2 critics"
   },
   "GRAPPLEMAP5": {
    "title": "MMA ground map round 5: the guard is a fight, counters cost, the guard player's door has a price, dead ways cut; critics MMACRIT6",
@@ -166,7 +167,8 @@
    "who": "claude console c14",
    "started": "2026-12-03T17:49",
    "eta": "~2 h",
-   "status": "running"
+   "status": "landed",
+   "note": "7afa94eb6 probe + map; critics A/B to run by main (after his game: RAM)"
   },
   "CARDFACE3": {
    "title": "Cards v2 to your note: no speed word (gold pips), the figure as a dark ink silhouette with a gold rim",
@@ -219,6 +221,13 @@
    "who": "claude console c21",
    "started": "2026-12-03T19:21",
    "eta": "~2 h",
+   "status": "running"
+  },
+  "PLANWATCH6": {
+   "title": "Game plans, round 6: a coach plan matters a lot to a novice, little to a veteran (tilt probe), then two critics",
+   "who": "claude console c56",
+   "started": "2026-12-03T20:10",
+   "eta": "~4 h",
    "status": "running"
   }
  },

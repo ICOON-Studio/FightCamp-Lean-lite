@@ -5582,7 +5582,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-03 19:41 board_sync",
+  "updated": "2026-12-03 20:06 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5818,7 +5818,8 @@
     "title": "Game plans, round 5: an answer plan is a bet - strong against one plan, weak against the others",
     "who": "Opus 5.5 console worker (PC, tab c31)",
     "started": "2026-12-03T04:02",
-    "run": "PLANWATCH5"
+    "run": "PLANWATCH5",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "MMA ground map round 5: the guard is a fight, counters cost, the guard player's door has a price, dead ways cut; critics MMACRIT6",
@@ -5960,6 +5961,12 @@
     "who": "",
     "started": "2026-12-03T19:21",
     "run": "NARRATE4"
+   },
+   {
+    "title": "Game plans, round 6: a coach plan matters a lot to a novice, little to a veteran (tilt probe), then two critics",
+    "who": "",
+    "started": "2026-12-03T20:10",
+    "run": "PLANWATCH6"
    }
   ],
   "next": [
@@ -5976,6 +5983,12 @@
     "after": "HUDC3, NARRATE4"
    },
    {
+    "id": "DEFENCE2C",
+    "who": "two fresh critics",
+    "title": "Your defence idea, measured: Cover as an answer (weaker), a feint that catches a wrong block, Check for leg kicks - two critics on depth and balance before anything is built",
+    "after": "your game closed (RAM)"
+   },
+   {
     "id": "HUDC3",
     "who": "console worker",
     "title": "Look C in the .exe, round 3: the critic's list to 10 - the lead becomes a thrown glove above the heads (your mark 06), the crit moment clears the bottom, readable captions",
@@ -5986,12 +5999,6 @@
     "who": "console worker",
     "title": "The web fight page tidy: \"Iron attacks\" said once, no 5 s freeze on counters, nothing over the men, a bigger strip, the thrown-glove lead",
     "after": "CARDFACE3"
-   },
-   {
-    "id": "DEFENCE2",
-    "who": "console worker",
-    "title": "Your idea: defence by body part (High / Low / Cover / Check for kicks), the target lit on your holo, a feint costs rhythm - probe + critics first",
-    "after": "a free tab"
    },
    {
     "id": "CARDANIM1",
@@ -7045,6 +7052,10 @@
     },
     {
      "text": "CARDFACE3 cards v2 (ink figure)",
+     "who": "agent"
+    },
+    {
+     "text": "DEFENCE2 defence probe + map",
      "who": "agent"
     }
    ],
