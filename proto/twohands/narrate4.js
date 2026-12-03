@@ -251,7 +251,10 @@ function analyst(N, X) {
     const ctip = `crit: ${(/crit \d+% \(([^)]*)\)/.exec(kl.t) || [])[1] || ''}`, mis = misfit(N, c, a, o);
     if (top && CRITWHY[top[0]]) { const [t, key] = CRITWHY[top[0]](N, k, o); return R(t, key, ctip); }
     if (mis) return R(mis[0], mis[1], ctip);
-    const cp = pctOf(kl.t, /crit (\d+)%/); return R(`${!a || /^takes it/.test(a) ? `${Who(N, o)} picked no defence - the ${c.n} came in clean` : `The ${c.n} got through`}, and its ${cp}% crit chance came up.`, null, ctip); }
+    const cp = pctOf(kl.t, /crit (\d+)%/);   /* NARRATE4 (critic: "some whys only blame the dice"): first why it got through, then the roll */
+    const df = /(?:his|your) (block|slip|roll) (\d+)%: rolled \d+, it comes through/.exec(kl.t || '');   /* round 2: read the failed defence from the punch's own line, never from the answer list (it said "You traded" after a tie-up) */
+    const thru = df ? `${Whose(N, o)} ${df[1]} was the right answer but lost its roll (it works ${df[2]}%) - the ${c.n} came through` : !a || /^takes it/.test(a) ? `${Who(N, o)} picked no defence - the ${c.n} came in clean` : `The ${c.n} got through`;
+    return R(`${thru}, and its ${cp}% crit chance came up.`, null, ctip); }
   if (kind === 'feint') return R(`${Whose(N, A)} feint pulled ${whose(N, B)} defence - the real punch was free.`, 'an_feint', (X.feintBit || {}).t);
   if (kind === 'stop') { const cut = ld.left && ld.left[0] && C[ld.left[0]];
     const firstIn = !P.some((l) => l.k === A && land(l) && P.indexOf(l) < P.indexOf(kl));   /* his punch landed before any of the combination's */
@@ -374,6 +377,7 @@ export const BOOTH_CSS = `
 #narr.na .ls{font:700 24px Bahnschrift;color:#5a4a00;margin:2px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:520px}
 #narr.na .chs{background:#05070cf2;padding:7px 26px 8px;font:700 26px/1.25 Bahnschrift;color:#fff;width:574px}#narr.na .chs .k0,#narr.na .chs .k1{color:#fff;padding:0 6px;border-radius:3px;font-size:20px;letter-spacing:1px;vertical-align:2px}#narr.na .chs .k0{background:#1d5fd6}#narr.na .chs .k1{background:#c8202c}
 #narr.na .chs i{display:block;font-style:normal;color:#cfd6e6;font-size:24px;margin-top:2px}
+#narr.na .npb,#narr.na .nay{flex:none}#narr.na .chs{flex:0 1 auto;min-height:0;overflow:hidden}#narr.na.t1 .chs{font-size:21px}#narr.na.t1 .chs i{font-size:20px}#narr.na.t1 .npb b{font-size:31px}#narr.na.t1 .nay p{font-size:27px}#narr.na.t2 .chs{font-size:18px}#narr.na.t2 .chs i{font-size:18px}#narr.na.t2 .nay p{font-size:24px}#narr.na.t2 .nx{font-size:23px}   /* NARRATE4: t1 / t2 = the booth stepped down to fit; the chain gives way first */
 #narr.na .st{display:flex;gap:8px;align-items:center;margin-top:8px;background:#b3121d;color:#fff;font:700 24px Bahnschrift;padding:4px 12px;border-radius:4px;text-transform:uppercase}#narr.na .st.am{background:#a86a00}
 #narr.na .npb{background:linear-gradient(100deg,#ffd200,#ffb000);color:#111;clip-path:polygon(0 0,100% 0,95% 100%,0 100%);padding:8px 44px 10px 26px}#narr.na .npb .who{background:#111;color:#ffd200;margin-bottom:5px}
 
@@ -382,7 +386,7 @@ export const BOOTH_CSS = `
 #narr.na.bell .npb b{font-size:40px}
 /* NARRATE3 (critic round 2: "the right booth is jammed under IRON'S PICKS"): his picks sit on the edge away from the booth (look A hides the ringside line, so the left top is free) */
 #stage.narr-a:has(#narr.na.R) #habits{right:auto;left:30px;text-align:left}
-#narr .ch,#narr.na .chs{white-space:pre-line}#narr .kg{color:#8d99b3;font-weight:600}#narr.na .chs .kg{color:#8d99b3;background:none;padding:0;font-size:inherit;letter-spacing:0;vertical-align:0}
+#narr .ch,#narr.na .chs{white-space:pre-line}#narr .kg{color:#8d99b3;font-weight:600}#narr.na .chs .kg{color:#c8ced9;background:none;padding:0;font-size:inherit;letter-spacing:0;vertical-align:0}
 /* one voice (critic round 1): in look A the booth says why the lead moved, so the strip's end tile keeps only its numbers line */
 #stage.narr-a .lend .le.me,#stage.narr-a .lend .le.he{display:none}#stage.narr-a #ringside{display:none}#stage.narr-b #ringside .rs,#stage.narr-c #ringside .rs{display:none}
 /* look b: broadcast bar over the strip + analyst box right */
@@ -442,7 +446,8 @@ export function booth(root, o) {
     const A = d.bell ? `<div class="nay${pop}"><span class="who">${ico('eye')}<span>ROUND STORY</span></span>${storyHTML(d)}</div>`
       : d.why ? `<div class="nay on${pop}"${d.tip ? ` data-tip="${esc(d.tip)}"` : ''}><span class="who">${ico('eye')}<span>WHY</span></span><p>${mark(d.why)}</p>${look === 'a' ? (d.next ? `<div class="nx">${esc(d.next)}</div>` : '') + stRow(d.tag) : nx(d)}</div>` : '<div class="nay none"></div>';
     const R = look === 'c' ? [live, ...rows].filter(Boolean).slice(0, 5).map((r, i) => rowHTML(r, i === 0)).join('') : '';
-    el.innerHTML = (look === 'c' ? hd : '') + (look === 'c' ? '' : P + A) + `<div class="nrows">${R}</div>`; };
+    el.innerHTML = (look === 'c' ? hd : '') + (look === 'c' ? '' : P + A) + `<div class="nrows">${R}</div>`;
+    if (look === 'a') { el.classList.remove('t1', 't2'); const mx = parseFloat(getComputedStyle(el).maxHeight) || 1e9, need = () => [...el.children].reduce((s, c) => s + (c.classList.contains('chs') ? c.scrollHeight : c.offsetHeight) + (parseFloat(getComputedStyle(c).marginTop) || 0), 0); for (const c of ['t1', 't2']) if (need() > mx) el.classList.add(c); } };   /* NARRATE4 (critic: the WHY card's NEXT line and its badge were cut at the booth's bottom): a long booth steps its chain and words down a size, never cutting the WHY */
   const api = {
     look,
     get spoke() { return N ? N.spoke : []; },

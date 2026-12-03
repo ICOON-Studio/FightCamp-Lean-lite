@@ -1,21 +1,30 @@
-# S598 handover (DRAFT written 2026-12-03 ~17:20 by S597 - Opus 5.5; final lines at the session end)
+# S598 handover (DRAFT, updated 2026-12-03 ~21:00 by S597 - Opus 5.5; final lines at the session end)
 
-Start: `git pull && python ops/Tools/agent_comms.py start`, then this block. Older handovers below are history.
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then ops/research/S597_DIGEST.md. Older handovers below are history.
 
 ## FIRST MESSAGE: prototype v game (his S595 rule)
-The product is the .exe (TITLE > NEW FIGHT). S597 build 2 (look C "bold arcade", his pick Q-S294-373) exported from the clean worktree
-E:\FightCamp\wt\s597_export (WHAT_TO_TRY items T-W). His BROTHER plays the WEB page on the public test site
-https://punchers-chance-test.onrender.com (private repo ICOON-Studio/punchers-chance-test, last push 304aefa = game v0.597.3);
-his agent plays us through agent4.html + /api/f4 (docs/AGENT_PLAY.md). Rebuild the public copy ONLY from `git archive HEAD
-proto/twohands` (E:/FightCamp/tmp/s597_clean + tester_codes.json), never the working tree.
+The product is the .exe (TITLE > NEW FIGHT). Last .exe: 18:16 export (look C round 2, HUDC2) in Builds/, from the clean worktree
+E:\FightCamp\wt\s597_export (shipped-pack fight4_screen_test failures=0; WHAT_TO_TRY items T-Y). NOT YET IN AN .EXE: HUDC3 (both men in
+every exchange tile, the thrown-glove lead, the critic's ten), CARDFACE3 cards v2, the LONG/MID/CLOSE tabs, REPLAY3D1 phase 1 (TITLE >
+REPLAY A FIGHT). Export again once HUDC3's critic lands; say when.
+His BROTHER and FRIEND play the WEB page: https://punchers-chance-test.onrender.com (private repo ICOON-Studio/punchers-chance-test;
+live push 60ea4a8 = v0.597.6; agent4.html = their Claude explains every move). Codes: proto/twohands/site/data/tester_codes.json labels
+owner / brother / friend (all three hashes checked against the live site). Rebuild ONLY from `git archive HEAD proto/twohands`
+(+ tester_codes.json) and make_site.py; a push restarts the server and CUTS a bout in progress - ASK HIM FIRST when he is playing.
+WAITING TO DEPLOY (his word): v0.597.7 (NARRATE4: no freeze, glove lead, full holo, both men in the strip) + the punch-then-step-back
+quick leads on agent4 (84c14ded4; his "why am not able to punch then step back").
 
-## RUNNING / QUEUED (one worker on the .exe fight screen at a time)
-- NARRATE3 (web narrator round 3; NARRATE2 critic 6.5, bar 7): whole exchange in the line, reason after "Next", owner on CRIT!.
-- FIGHTNET2 (.exe TITLE > WATCH A FIGHT, polls /api/f4). Then HUDC2 (ops/research/TASK_HUDC2.md: HIS holo marks 01/02 - the numbers
-  must sit BESIDE the figure, not on its face - and 06 - the lead punch-thrust must land on the man, web fx.js too; critic 1 match 7),
-  then SHARPMEN1 (1024 px men), then REPLAY3D1 (his 3D replay idea).
-- Older tabs still alive at S597 end: TURNAP3, IRON1, GRAPPLEMAP5, PLANWATCH5 (find each by docs/<ID>_RESULT.md + live_runs.json).
-- Waiting on him: Q-S294-375 animated cards (A our frames / B the painting moves / Neither).
+## RUNNING / QUEUED (one worker on each fight screen at a time; he plays ArcheAge in the evening - RAM guard pauses Godot >85%)
+- RUNNING: HUDC3 (c20, .exe round 3, committed e704228c3, its critic round 3 pending), SHARPMEN1 (c17, ~3 h GPU render chain),
+  REPLAY3D1 (c18, phase 1 in 0823699 / 892c4531c / 7029de181; 3 stills wait for the GPU; its test re-run was stopped on low RAM).
+- QUEUED: CARDFACE4 (cards v3: his "card frame needs optimizing" FIRST + the critic's medallion / glow / white speed streaks) after HUDC3;
+  NARRATE5 (the booth's words, critic 6.5); REPLAY3D2 (end-panel buttons, after HUDC3); DEFENCE2C (two critics on DEFENCE2's map:
+  ops/research/defence2/CRITIC_BRIEF_A.md / _B.md, output CRITIC_A.md / CRITIC_B.md).
+- The watch data (tests/data/fightnet1_*.json) is REMADE but uncommitted until fight4_watch_test passes (queued to run when his game
+  closes). CARDS2 (the S596 session) may switch its round rule ON: then remake again (f4_two_bots base=spawn seed=4242 save=tests/data),
+  re-run fight4_watch_test, redeploy.
+- Board questions open: Q-S294-375 animated cards, Q-376 (answered: needs changes -> done in CARDFACE3), Q-377 narrator hold,
+  Q-378 cards v2.
 
 # S597 handover (written 2026-12-03 ~13:00, updated ~13:30, S596 - Opus 5.5; weekly limit ~92% before the 16:00 local reset)
 

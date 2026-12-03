@@ -221,7 +221,8 @@
    "who": "claude console c21",
    "started": "2026-12-03T19:21",
    "eta": "~2 h",
-   "status": "running"
+   "status": "landed",
+   "note": "b9338a757 v0.597.7 all items, critic 6.5 (booth text) -> NARRATE5"
   },
   "PLANWATCH6": {
    "title": "Game plans, round 6: a coach plan matters a lot to a novice, little to a veteran (tilt probe), then two critics",

@@ -41,3 +41,10 @@ No scripts/ui/ (THINKLIFE5 / EXCHFLOW2 own the screen), no turnap files (TURNAP3
 ## End
 docs/CARDS2_RESULT.md (our numbers beside the chat's, the verdict, a plain paragraph for the owner). Last line `CARDS2 DONE`.
 `git pull --rebase` (never --autostash), commit by pathspec, push, stop.
+
+## Added (S596, 3 Dec evening): one more re-dump after any TUNE change
+A new or changed TUNE key makes the .exe watch test's bout data read as "made with other rules" (fight4_watch_test fails; S597 saw it
+after CARDS2's keys). After the fixtures re-dump, also remake them from a clean archive of HEAD:
+`node proto/twohands/tools/f4_two_bots.mjs base=spawn seed=4242 save=tests/data` (tests/data/fightnet1_bout.json, fightnet1_live.json),
+then `TESTS="fight4_watch_test" JOBS=1` via godot_slot, and commit them with your rules change. The public site's server
+(proto/twohands/site/f4_server.mjs) reads the same rules: the S597 session redeploys it - say in your result that it needs a redeploy.

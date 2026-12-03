@@ -4,6 +4,12 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.7', date: '2026-12-03', items: [
+    'fight4.html: the fighters never stand frozen any more - between punches and while you pick (a counter, your answer, your lead) both men bob in their guard; before, the ring held one still picture up to 7 s.',
+    'fight4.html: "Iron attacks" is said once, by the commentator\'s NEXT line. The ribbon under the round is now only a colour and a glove pointing at the man who gets hit (hover it for the words), the big button says ATTACK or DEFEND, and the lead change is a glove in the leader\'s colour thrown over both heads along the top rope - no words on the ring.',
+    'fight4.html strip: every tile shows BOTH men at the moment the punch lands (the ring\'s own picture), the thrower\'s line in his colour and the other man\'s answer under it with his name; bigger text (16 px and up), the roll line shortened so it is not cut.',
+    'fight4.html: the badges show a full holo body (~130 px) with the HEAD and BODY rings beside it, nothing written on the body; the hurt part lights red. Effect words (YOU ARE HURT, FEINT!, ...) sit at the ring edge, never over the men.'
+  ] },
   { v: '0.597.6', date: '2026-12-03', items: [
     'fight4.html cards: the small figure is redrawn to sit in the painting - a dark ink silhouette with a thin gold rim like the card border, small, in the bottom-right corner of the picture above the name (no cyan outline, no glowing plate). Only the part a punch hits glows, in its power colour (yellow light, orange medium, red heavy); a defence lights what it covers in blue. The FAST / MID / SLOW word is gone (MID was confusing beside the CLOSE / MID / LONG ranges): a punch shows its speed as 1-3 gold chevrons beside the figure (3 = fast), hover them for the word.'
   ] },

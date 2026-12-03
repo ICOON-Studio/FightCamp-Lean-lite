@@ -5,7 +5,7 @@
 // FX2 (S595) - owner on the FX1 sheet: "more variety maybe ? all effects look similar" (every moment was the same ribbon,
 // burst and sparks in another colour). Each moment now has its OWN look (M[kind].look): lock = a sight closing on him,
 // shatter = a shield flying apart, pulse = a heartbeat, whoosh = wind streaks, star = a comic impact star, drop = the word
-// falls and bounces on the floor, chev = a punch thrown from the leader toward the other man (no arrows, S597), card = the referee's card and tape,
+// falls and bounces on the floor, chev = a glove thrown from the leader over both heads toward the other man (NARRATE4, S597), card = the referee's card and tape,
 // ghost = the punch that was never thrown. The API did not change.
 // One file, no page edits: FX.moment(stage, kind, opts) plays a moment over the ring; FX.icon(name) and FX.badges([...])
 // put the rule on a card as icons + numbers (the words go to the tooltip). FX.freeze(t) stops every animation at t seconds
@@ -88,17 +88,18 @@
 @keyframes fxDrop{0%{transform:translateY(-560px) scaleY(1.25);opacity:0}15%{opacity:1}46%{transform:translateY(0) scale(1.14,.78)}62%{transform:translateY(-36px) scale(.97,1.05)}78%{transform:translateY(0) scale(1.05,.93)}89%{transform:translateY(-9px)}100%{transform:none}}
 @keyframes fxWave{0%{transform:scale(1);opacity:0}10%{opacity:1}100%{transform:scale(30,8);opacity:0}}
 @keyframes fxDust{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:.6}100%{transform:translate(var(--dx),var(--dy)) scale(1.9);opacity:0}}
-/* thrust - the lead changes hands (HUDC1, his mark 2026-12-03-06 on the old arrows: "can the arrows be replaced with like a
-   punch thrown to the direction ? it looks cheap effects"). HUDC2 (critic 1: "a ring with long rays landing in EMPTY AIR
-   behind him ... the rays reach the crowd"): the fist (~90 px glow) rises from behind the leader's head, flies in the gap
-   ABOVE the two heads with a short tapered trail (< 300 px) and lands ON the other man's head edge - a small shock ring and
-   7 short speed lines, no long rays. Behind the men (S596). Same numbers as the .exe (Fight4FxLooks._look_thrust), in stage
-   px: the arena is the same 1920x1080 stage, centred at x 960, --cy 276 = the top of the heads. */
-.fx-flip{transform:scaleX(var(--dir))}
-.fx-thw{position:absolute;left:50%;top:var(--cy);width:0;height:0}#arena .fx-thw{top:calc(var(--cy) + 70px)}   /* the fight page: the heads' tops at y ~346 (men x2.3) */
-.fx-thr{width:800px;height:400px;margin:-200px 0 0 -400px;overflow:visible;animation:fxThrOut 1.1s ease-out both}
-.fx-thr .tr{stroke-dasharray:330;stroke-dashoffset:330;animation:fxThrTr .26s cubic-bezier(.5,0,.9,.6) both}
-.fx-thr .hit{transform-origin:475px 200px;animation:fxThrHit .65s .25s cubic-bezier(.2,1.4,.4,1) both}
+/* thrust - the lead changes hands. NARRATE4 (S597, his mark 06 on HUDC2's comet: it flew at head height and its painted
+   "YOUR LEAD" hid behind the men): a THROWN GLOVE in the leader's colour (~90 px) flies from the leader's side toward the
+   other man along the top-rope line ABOVE both heads, 3 speed lines behind it, 0.4 s; no ring, no burst on anyone; behind
+   the men. HUDC3 builds the same in the .exe (same numbers). Fight page: the stage is 1920 wide, the men's heads at y ~330,
+   the top rope at y ~250 - the glove's centre runs at y 262, from x 600 to x 1240 (mirrored for him). */
+.fx-gl{position:absolute;left:50%;top:calc(var(--cy) - 40px);width:0;height:0;transform:scaleX(var(--dir))}#arena .fx-gl{top:262px}
+.fx-glv{position:absolute;left:-48px;top:-36px;width:96px;height:72px;animation:fxGlove .4s cubic-bezier(.25,.6,.35,1) both,fxGlOut .3s .6s ease-in forwards}
+.fx-glv svg{position:absolute;left:0;top:0;width:96px;height:72px;filter:drop-shadow(0 0 10px var(--fxc)) drop-shadow(0 3px 2px #000a)}
+.fx-glv i{position:absolute;right:84px;height:6px;border-radius:6px;background:linear-gradient(90deg,#0000,var(--fxc) 60%,#fff);animation:fxLines .4s ease-out both}
+@keyframes fxGlove{0%{transform:translateX(-360px) scale(.7);opacity:0}15%{opacity:1}100%{transform:translateX(280px) scale(1);opacity:1}}
+@keyframes fxGlOut{to{opacity:0;transform:translateX(300px)}}
+@keyframes fxLines{0%{opacity:0;transform:scaleX(.3);transform-origin:100% 50%}30%{opacity:1}100%{opacity:.85;transform:none}}
 .fx-t-chev{top:230px;animation:fxFrom .45s cubic-bezier(.2,1.3,.4,1) both}
 .fx-t-chev b{font-size:56px;line-height:1.3;padding:0 52px;background:var(--fxc);color:#0a0d17;-webkit-text-stroke:0;text-shadow:none;clip-path:polygon(22px 0,100% 0,calc(100% - 22px) 100%,0 100%)}
 .fx-t-chev b svg{width:48px;height:48px;vertical-align:-8px;margin-right:12px}
@@ -191,19 +192,15 @@
         + Array.from({ length: 26 }, (_, i) => { const a = (i / 26) * Math.PI * 2 + i, d = 300 + (i * 47) % 300; return `<i class="fx-c fx-spark" style="--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d * 0.6}px;animation-delay:${0.05 + (i % 5) * 0.03}s"></i>`; }).join(''); },
     drop: (m) => `<div class="fx-flash" style="background:${m.c};animation-delay:.37s"></div><div class="fx-c fx-wave"></div>`
       + Array.from({ length: 12 }, (_, i) => `<i class="fx-c fx-dust" style="--s:${50 + Math.round(rnd(i, 1) * 60)}px;--dx:${Math.round((i - 5.5) * 105)}px;--dy:${-30 - Math.round(rnd(i, 2) * 70)}px;animation-delay:${(0.37 + rnd(i, 3) * 0.12).toFixed(2)}s"></i>`).join(''),
-    chev: (m) => { const id = `thr${m.dir > 0 ? 'b' : 'r'}`, path = 'M200 180Q387 90 475 200', lines = Array.from({ length: 7 }, (_, i) => { const a = -Math.PI / 2 + (i - 3) * 0.5 + 0.25, P = (r) => `${(475 + Math.cos(a) * r).toFixed(1)} ${(200 + Math.sin(a) * r).toFixed(1)}`; return `<path d="M${P(54)}L${P(108)}"/>`; }).join('');
-      return `<div class="fx-thw fx-flip"><svg class="fx-thr" viewBox="0 0 800 400"><defs><linearGradient id="${id}t" x1="200" x2="475" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${m.c}" stop-opacity="0"/><stop offset=".6" stop-color="${m.c}" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient><radialGradient id="${id}f"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="#fff" stop-opacity=".9"/><stop offset=".65" stop-color="${m.c}" stop-opacity=".45"/><stop offset="1" stop-color="${m.c}" stop-opacity="0"/></radialGradient></defs>`
-        + `<path class="tr" d="${path}" fill="none" stroke="url(#${id}t)" stroke-width="26" stroke-linecap="round"/>`
-        + `<circle r="58" fill="url(#${id}f)"><animateMotion dur=".26s" fill="freeze" path="${path}" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".5 0 .9 .6"/></circle>`
-        + `<g class="hit" fill="none" stroke-linecap="round"><ellipse cx="475" cy="200" rx="46" ry="38" stroke="#fff" stroke-opacity=".9" stroke-width="8"/><ellipse cx="475" cy="200" rx="46" ry="38" stroke="${m.c}" stroke-width="4"/><g stroke="#fff" stroke-opacity=".9" stroke-width="5">${lines}</g></g></svg></div>`; },
+    chev: (m) => `<div class="fx-gl"><div class="fx-glv"><i style="top:16px;width:80px"></i><i style="top:33px;width:120px"></i><i style="top:50px;width:80px"></i><svg viewBox="0 0 96 72"><path d="M14 22 Q14 8 30 8 L62 8 Q90 8 90 36 Q90 64 62 64 L30 64 Q22 64 20 56 L14 56 Z" fill="${m.c}" stroke="#0a0d17" stroke-width="4" stroke-linejoin="round"/><path d="M40 64 Q34 46 50 42 Q66 40 66 54" fill="none" stroke="#0a0d17" stroke-width="3.5" stroke-linecap="round"/><path d="M62 14 Q82 16 84 34" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/><rect x="2" y="22" width="16" height="34" rx="4" fill="#fff" stroke="#0a0d17" stroke-width="4"/></svg></div></div>`,
     card: (m) => `<div class="fx-tape" style="top:172px;--tx:-100%"></div><div class="fx-tape" style="top:366px;--tx:100%"></div><div class="fx-c fx-ref" style="left:calc(50% - 470px);top:calc(var(--cy) + 4px)">${m.mark}</div>${m.minus ? '<div class="fx-c fx-minus" style="left:calc(50% + 470px)">-1</div>' : ''}`,
     ghost: (m, ttl) => `<div class="fx-c fx-fist"><svg viewBox="0 0 32 32"><rect x="5" y="9" width="20" height="15" rx="7" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M24 14c4 0 5 5 1 6" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/><rect x="9" y="22" width="12" height="7" rx="2" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/></svg></div>`,
   };
   const SOFT = { lock: 1, pulse: 1, drop: 1, ghost: 1 };   // looks with no band: a soft dark cloud keeps the word readable over the men
   function moment(stage, kind, o = {}) {
     const m = M[kind]; if (!m) return; const L = document.createElement('div'); L.className = `fx-layer fx-k-${kind}`; L.style.setProperty('--fxc', m.c); L.style.setProperty('--dir', m.dir || 1);
-    const ttl = o.title || m.t, sub = o.sub ?? m.s, ic = o.icon ? icon(o.icon, m.look === 'chev' ? '#fff' : m.c) : '';
-    L.innerHTML = `${m.vig ? `<div class="fx-vig" style="background:${m.vig}"></div>` : ''}${LOOK[m.look](m, ttl)}<div class="fx-title fx-t-${m.look}${SOFT[m.look] ? ' fx-soft' : ''}"><b>${ic}${ttl}</b>${sub ? `<i>${sub}</i>` : ''}</div>`;
+    const ttl = o.title ?? m.t, sub = o.sub ?? m.s, ic = o.icon ? icon(o.icon, m.look === 'chev' ? '#fff' : m.c) : '';
+    L.innerHTML = `${m.vig ? `<div class="fx-vig" style="background:${m.vig}"></div>` : ''}${LOOK[m.look](m, ttl)}${ttl ? `<div class="fx-title fx-t-${m.look}${SOFT[m.look] ? ' fx-soft' : ''}"><b>${ic}${ttl}</b>${sub ? `<i>${sub}</i>` : ''}</div>` : ''}`;   /* NARRATE4: title '' = the picture only */
     stage.appendChild(L);
     if (m.shake) setTimeout(() => { stage.classList.remove('fx-shake', 'fx-quake'); void stage.offsetWidth; stage.classList.add(m.shake); }, m.shakeAt || 0);
     if (o.hurt) o.hurt.classList.add('fx-hurt');
