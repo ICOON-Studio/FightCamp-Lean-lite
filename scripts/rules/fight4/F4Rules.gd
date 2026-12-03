@@ -143,6 +143,19 @@ static func _stop_word(how: String, c: Dictionary) -> String:
 	return "block" if how == "blocked" else ("roll" if c.line == "hook" else "slip")
 
 
+## BODYDRAIN1 (S596): the stamina a landed punch takes (0 = none); all switches 0 = only the pressure fighter's body crit, bodyDrain
+static func drain_of(T: Dictionary, f: Dictionary, c: Dictionary, res: String):
+	var crit: bool = res == "crit"
+	var press = T.bdPress if f.style == "press" else 0
+	if c.zone == "body":
+		if T.bdHit:
+			return (c.w - 1) * (2 if crit else 1) * T.bdHit + (press if crit else 0) + (T.bdPressHit if press else 0)
+		if T.bdAll:
+			return T.bdAll + press if crit else 0
+		return T.bodyDrain if crit and press else 0
+	return T.headDrain if crit else 0
+
+
 ## one punch, dice in view
 static func punch(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> String:
 	var T: Dictionary = G.T
@@ -242,9 +255,12 @@ static func punch(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> St
 		if res == "crit":
 			cur.lastCrit = k
 			f.crits = f.get("crits", 0) + 1
-			if c.zone == "body" and f.style == "press":
-				o.st = max(0, o.st - T.bodyDrain)
-				note += " - it takes " + D.num(T.bodyDrain) + " stamina"
+		var dr = drain_of(T, f, c, res)
+		if dr > 0:
+			var st_was = o.st
+			o.st = max(0, o.st - dr)
+			C.stat(G, "drain", st_was - o.st)
+			note += " - it takes " + D.num(dr) + " stamina"
 		if c.get("push", 0) and not C.on_ropes(G, 1 - k) and C.dist(G) < 4:
 			C.move(G, 1 - k, "back")
 			note += " - pushed back to " + D.RANGE_N[C.dist(G)]

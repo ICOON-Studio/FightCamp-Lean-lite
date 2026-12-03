@@ -5,21 +5,22 @@
  "now": {
   "id": "S596",
   "owner": "claude",
-  "updated": "2026-12-02",
-  "summary": "S596 (2 Dec): THE NEW FIGHT IS IN THE GAME .EXE (Builds/, 18:45; TITLE > NEW FIGHT): GODOTFIGHT1A ported the fight4 rules + house bot to GDScript (0 differences over 33 bouts / 2,475 bot decisions / 54 edge bouts), HUDMOCK2 drew his pick (A + C's beat row), GODOTFIGHT1B built the screen on it (screen test 0 failures; verified from the shipped pack). Mid is the default bell distance (START1: every bar held, habits better), v0.596.2 page. MMA: critics round 2 scored 6-7 (under 8), A found the bot's sampler swapped nothing - fixed; on the fixed bot pairings 31.7-70.8, so FIGHT4MMA2 (running) revises it. The three owned wrestling pairs meet on our rig (kick_sheet align=1).",
+  "updated": "2026-12-03T12:40",
+  "summary": "S596 (2-3 Dec): the fight is in the .exe; 3 Dec: his TURN IDEA probed (TURNAP1: one card at a time, 5 AP a turn, bank; greybox proto/twohands/turnap.html, board button) and played by him (his review: ops/research/turnap3/PLAYTEST_REVIEW_S596.md - the turn works, the engine is invisible, trades are a free tax, a 15-AP turn breaks his 2-turn rule). Landed 3 Dec: WOMENART2, GRAPPLEMAP4 (MMACRIT5 6/6.5), THINKLIFE4 (5/10), EXCHFLOW1 (flow 2->3, return 2->5), FEINTANY2 + outBody ON, TURNAP1. Midday .exe: HOLOHUD2, GUARD2, THINKLIFE3, FEINTANY2, outBody, WOMENART2 (4 fight tests PASS in the clean copy).",
   "last_working_commit": "78543dfc4 (the .exe export + verification)",
   "verified_playable": "Builds/FightCamp.exe (pck route): fight4_screen_test from the shipped pack failures=0, 23 exchanges, 3 rounds. fight4.html v0.596.2: fight4_check 122, page ring test 79 checks 0 errors.",
   "incomplete_blocked": "Running: FIGHT4MMA2 (tab c5), PLANWATCH3 (tab c7). Waiting: his play of the .exe (Q-S294-369) and of the page (Q-S294-367).",
-  "next_action": "Collect FIGHT4MMA2 (docs/FIGHT4MMA2_RESULT.md) then two FRESH critics (MMACRIT3); collect PLANWATCH3 (its bars decide PLANCRIT2). The fight screen's next pass (after his play): the runs played as pictures (the page's *_ans_* and trade pictures), fx effects + sounds, the knockdown count, the two small flaws (a cut beat line, the YOUR LEAD tab on the end screen).",
+  "next_action": "S597: collect the six running workers as they land (TURNAP2 c48, THINKLIFE5 c49, GRAPPLEMAP5 c45, BODYDRAIN1 c43, SETUP3 c42, PLANWATCH5 c31). After TURNAP2: launch TURNAP3 (his playtest review). After THINKLIFE5 / EXCHFLOW1 next: EXCHFLOW2 (combo scene from layers, Close renders for the missed jab, trade glove check). Export a fresh .exe from the clean worktree once THINKLIFE4/5 + EXCHFLOW1 are in it.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
-  "awaiting_operator": "His play of the fight (Q-S294-367). The combined HUD mock-up when it is drawn.",
+  "awaiting_operator": "Q-S294-373 (HUD look A/B/C - the men's screen size goes with it), Q-S294-369, Q-S294-372; his play of turnap.html after TURNAP2/3.",
   "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
   "method_hudfx": "S596: HUD + effects scope (HUDFX_SCOPE_S596.md) - no new visual layer in fight4 until HUDFX1 mock-ups are picked",
   "method": [
-   "S596 MMACRIT4: a ground answer must be a way on the map (counter-ways first), no map number tuning before them"
+   "S596 MMACRIT4: a ground answer must be a way on the map (counter-ways first), no map number tuning before them",
+   "S596 TURNAP1: his turn rule is exact - a turn never holds more than 2 turns' AP (bank cap 5); a trade on his turn costs the AP he kept"
   ]
  },
- "next": "S597: see NEXT_SESSION_PROMPT.md - his board Q-369 (.exe) / Q-367; collect GODOTFIGHT2 then export + verify from the pack; collect FIGHT4MMA2 then MMACRIT3; collect PLANWATCH3.",
+ "next": "S597: see NEXT_SESSION_PROMPT.md - collect TURNAP2 then launch TURNAP3; collect THINKLIFE5, GRAPPLEMAP5, BODYDRAIN1, SETUP3, PLANWATCH5; export.",
  "assessment": {
   "source": "Codex deep audit + Cursor televised-MMA gap assessment, both 2026-09-12",
   "bars": [
@@ -2656,6 +2657,13 @@
    "model": "Opus 5.5",
    "digest": "ops/research/S596_DIGEST.md",
    "what": "The new fight is in the game .exe (TITLE > NEW FIGHT): rules + house bot ported to GDScript with 0 differences (GODOTFIGHT1A), his HUD (HUDMOCK2), the screen (GODOTFIGHT1B), two flaws fixed, exported and verified from the shipped pack. Mid start is the default (START1). MMA critics round 2 (6-7, the bot sampler bug fixed; fixed-bot tables unbalanced -> FIGHT4MMA2). Wrestling pairs meet on our rig. Page v0.596.2. Running at handover: GODOTFIGHT2, FIGHT4MMA2, PLANWATCH3."
+  },
+  {
+   "id": "S596b",
+   "date": "2026-12-03",
+   "model": "Opus 5.5",
+   "digest": "ops/research/S596_DIGEST.md",
+   "what": "3 Dec: his turn idea probed (TURNAP1, 5 AP, greybox + board button), his playtest review -> TURNAP3 brief; WOMENART2, GRAPPLEMAP4, THINKLIFE4, EXCHFLOW1, FEINTANY2, outBody, TURNAP1 landed; midday .exe from the clean worktree. Running at handover: TURNAP2, THINKLIFE5, GRAPPLEMAP5, BODYDRAIN1, SETUP3, PLANWATCH5."
   }
  ],
  "blocked_on_operator": [],
@@ -5574,7 +5582,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-03 05:39 board_sync",
+  "updated": "2026-12-03T12:40",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5807,18 +5815,6 @@
   },
   "working_now": [
    {
-    "title": "Research: what a real out-boxer has against pressure, with numbers and fights",
-    "who": "John (Grok chat, seat queue)",
-    "started": "2026-11-30T07:55",
-    "run": "OUTBOX1"
-   },
-   {
-    "title": "Study: how the best duel games turn a hidden pick into a read, and what the best run games put between fights",
-    "who": "John (Grok chat, seat queue SQ354); Dola's half is in",
-    "started": "2026-11-30T20:40",
-    "run": "GENRE1"
-   },
-   {
     "title": "Plan the fight: does the plan weigh more for a fighter who does not yet think for himself",
     "who": "",
     "started": "2026-12-02T18:16",
@@ -5947,25 +5943,29 @@
     "title": "Women boxers get the real hit reactions + the clinch, slipped cross and Close answers",
     "who": "",
     "started": "2026-12-03T04:35",
-    "run": "WOMENART2"
+    "run": "WOMENART2",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "Holo fighter round 2: the hurt part glows, the lines touch the part, chips stay inside the panel",
     "who": "",
     "started": "2026-12-03T05:11",
-    "run": "HOLOHUD2"
+    "run": "HOLOHUD2",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "MMA ground map round 3: every move gets a named counter (both critics), then the balance bars",
     "who": "",
     "started": "2026-12-03T05:39",
-    "run": "GRAPPLEMAP3"
+    "run": "GRAPPLEMAP3",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "Fake any punch, round 2: the fake does not count against the 3-punch limit",
     "who": "",
     "started": "2026-12-03T05:26",
-    "run": "FEINTANY2"
+    "run": "FEINTANY2",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "Two fresh critics on the MMA ground map (balance + depth)",
@@ -5978,10 +5978,88 @@
     "title": "Boxing balance: the counter-puncher light-opener leak and Silk body jab",
     "who": "",
     "started": "2026-12-03T05:27",
-    "run": "FIGHT4BAL1"
+    "run": "FIGHT4BAL1",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Fighters alive while you think, round 3: our own video critic, then 7/10 (step cut, circling)",
+    "who": "",
+    "started": "2026-12-03T05:54",
+    "run": "THINKLIFE3",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "MMA ground map round 4: cut the Turtle, a third way where one climbs, wrestler v sub man in the clinch, fresh critics",
+    "who": "",
+    "started": "2026-12-03T08:14",
+    "run": "GRAPPLEMAP4",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Fighters alive while you think, round 4: re-made loop takes (feet that work, shadows under the boots)",
+    "who": "",
+    "started": "2026-12-03T08:29",
+    "run": "THINKLIFE4",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Setting up moves (the mark), round 3: measured against a no-habit control, then a bigger payoff",
+    "who": "",
+    "started": "2026-12-03T09:01",
+    "run": "SETUP3"
+   },
+   {
+    "title": "Body punches take stamina, for every fighter (his ask from playing)",
+    "who": "",
+    "started": "2026-12-03T09:49",
+    "run": "BODYDRAIN1"
+   },
+   {
+    "title": "The exchange flows: no statue between punches, no snap to stance, no glove through a head",
+    "who": "",
+    "started": "2026-12-03T09:53",
+    "run": "EXCHFLOW1",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "MMA ground map round 5: the guard is a fight, counters cost, the guard player's door has a price, dead ways cut; critics MMACRIT6",
+    "who": "",
+    "started": "2026-12-03T10:15",
+    "run": "GRAPPLEMAP5"
+   },
+   {
+    "title": "Owner's turn idea: one card at a time with action points, bank up to 2 turns, a correct read steals the lead - probe + greybox page",
+    "who": "",
+    "started": "2026-12-03T10:54",
+    "run": "TURNAP1",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "The turn idea, round 2: a hit-back that is harder to defend, a face-down punch, a shorter round",
+    "who": "",
+    "started": "2026-12-03T12:01",
+    "run": "TURNAP2"
+   },
+   {
+    "title": "Men alive while you think, round 5: feet that travel, more spots, no shared snap home",
+    "who": "",
+    "started": "2026-12-03T12:17",
+    "run": "THINKLIFE5"
    }
   ],
   "next": [
+   {
+    "id": "TURNAP3",
+    "who": "console worker",
+    "title": "Your turn idea, round 3 from your playtest: the bank never holds more than your 2 turns, his hit-backs cost the points he kept, rest at long range not for doing nothing, and the page shows what the game is doing (live crit, his tiredness in words, Defend / Counter rows)",
+    "after": "TURNAP2"
+   },
+   {
+    "id": "EXCHFLOW2",
+    "who": "console worker",
+    "title": "Punch flow round 2: two landed punches in a row drawn as one scene, the missed jab drawn at close range, no glove through a head in trades",
+    "after": "THINKLIFE5"
+   },
    {
     "id": "HUDFX1",
     "who": "console worker",
@@ -6702,6 +6780,31 @@
   },
   "done_recently": [
    {
+    "title": "The women's fights redrawn: their own hit reactions, clinch, slipped cross and close-range answers",
+    "who": "",
+    "when": "2026-12-03"
+   },
+   {
+    "title": "Kicks, wrestling and submissions map, round 4: wrestler v submission man 70 -> 56 (critics 6 / 6.5)",
+    "who": "",
+    "when": "2026-12-03"
+   },
+   {
+    "title": "The waiting men, round 4: no floating boots, shadows under them (5/10 - round 5 running)",
+    "who": "",
+    "when": "2026-12-03"
+   },
+   {
+    "title": "Punches of a combination follow on with no frozen pause; men walk back to guard; no glove through a head",
+    "who": "",
+    "when": "2026-12-03"
+   },
+   {
+    "title": "Your turn idea tested: 5 points a turn is the only fair pace; a plain page to play it (board button)",
+    "who": "",
+    "when": "2026-12-03"
+   },
+   {
     "title": "Career card fight finished: the versus page first, one set of cards, a result page that reads the card fight",
     "who": "",
     "when": "2026-12-02"
@@ -6952,18 +7055,29 @@
     {
      "text": "MMA round 3: bars pass",
      "who": "claude"
-    }
-   ],
-   "now": [
-    {
-     "text": "MMA round 3 running",
-     "who": "claude"
     },
     {
-     "text": "Career bouts in card fight",
+     "text": "Turn idea: 5 AP, greybox",
+     "who": "agent"
+    },
+    {
+     "text": "Punch flow: no statue, walk home",
+     "who": "agent"
+    },
+    {
+     "text": "Women's fights redrawn",
+     "who": "agent"
+    },
+    {
+     "text": "MMA map r4: wrestler 70->56",
+     "who": "agent"
+    },
+    {
+     "text": "Midday .exe (holo, feint, women)",
      "who": "claude"
     }
    ],
+   "now": [],
    "next": [
     {
      "text": "Drawn hand + Fatigue cards",
@@ -6994,15 +7108,7 @@
      "who": "claude"
     },
     {
-     "text": "Feint + hold round 3",
-     "who": "claude"
-    },
-    {
      "text": "Road critics after plan r2",
-     "who": "claude"
-    },
-    {
-     "text": "MMA critics round 3 at 8+",
      "who": "claude"
     },
     {
@@ -7010,8 +7116,12 @@
      "who": "operator"
     },
     {
-     "text": "MMA rev 3: teep + grind lines",
-     "who": "claude"
+     "text": "TURNAP3: your playtest review",
+     "who": "agent"
+    },
+    {
+     "text": "EXCHFLOW2: combo scene, trades",
+     "who": "agent"
     }
    ],
    "session": "S596",

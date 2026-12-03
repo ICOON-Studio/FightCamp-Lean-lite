@@ -8,13 +8,13 @@ Updated 2026-12-02 by claude S294.
 
 ## Now
 
-**S595 — ?** *(claude)*
+**S596 — ?** *(claude)*
 
-S595 (2 Dec): his marks acted on - the uppercut card remade twice (the other glove at his cheek; the punching elbow lowered, 'this angle is not normal for the glove'), FX2: every fight moment its own look (v0.595.1, 'all effects look similar'). CORNER3 ON (v0.595.2): the body pick was a solved pick (always-body 56-57%); the breath now runs six exchanges and the house corner weighs its picks (48.5 / 45.2 / 56.5 and 50.0 / 49.2 / 50.8, fixed picks 53 / 50.5 / 46). Collected PLANWATCH2 (the plan is worth 6 points of 30 once the fighter answers himself; the corner carries the skill: cards +11, calls +7.5) and FIGHT4PIC5 (175 runs re-cut, v0.595.3). His kicks questions: kicks are not in the fight yet; KICKSPEC1 (his idea, special moves): the Superman Punch as a faked kick takes boxer v kicker 62 -> 56, the kicker 42 -> 46. His board: 'Yes, download it' - the 19 kick / knee / takedown clips were already in his Downloads folder; Mixamo has no ground holds. PLANWATCH3 briefed, NOT launched (PC RED on memory beside his game).
+S596 (2-3 Dec): the fight is in the .exe; 3 Dec: his TURN IDEA probed (TURNAP1: one card at a time, 5 AP a turn, bank; greybox proto/twohands/turnap.html, board button) and played by him (his review: ops/research/turnap3/PLAYTEST_REVIEW_S596.md - the turn works, the engine is invisible, trades are a free tax, a 15-AP turn breaks his 2-turn rule). Landed 3 Dec: WOMENART2, GRAPPLEMAP4 (MMACRIT5 6/6.5), THINKLIFE4 (5/10), EXCHFLOW1 (flow 2->3, return 2->5), FEINTANY2 + outBody ON, TURNAP1. Midday .exe: HOLOHUD2, GUARD2, THINKLIFE3, FEINTANY2, outBody, WOMENART2 (4 fight tests PASS in the clean copy).
 
 ## Next
 
-S596: see NEXT_SESSION_PROMPT.md - watchdog, launch PLANWATCH3, collect Arena FIGHT4MMA1 + critics, KICKSPEC1 the Superman Punch alone, the kick clips on our fighter.
+S597: see NEXT_SESSION_PROMPT.md - collect TURNAP2 then launch TURNAP3; collect THINKLIFE5, GRAPPLEMAP5, BODYDRAIN1, SETUP3, PLANWATCH5; export.
 
 ## Where the game actually is
 
@@ -484,3 +484,5 @@ LATER IN S500 (main 20f803461, after his two notes on the fight): (a) his "can y
 |  |  | **S593**  |  |  | *none yet* |  |
 |  |  | **S594**  |  |  | *none yet* |  |
 |  |  | **S595**  |  |  | *none yet* |  |
+|  |  | **S596**  |  |  | *none yet* |  |
+|  |  | **S596b**  |  |  | *none yet* |  |

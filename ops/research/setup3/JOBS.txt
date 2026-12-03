@@ -1,0 +1,108 @@
+# SETUP3 runs. cwd E:/FightCamp/wt_tmp/SETUP3/core; logs in E:/FightCamp/wt_tmp/SETUP3/<log>. Each line: <log>|<node args>
+# run through gate.sh (watchdog gate, then node lowrun.mjs <args> at low priority), 3 at a time (runall.sh)
+# Arms: N = setup:1,markCrit:15,markSlipHead:1,markPen:10,reset:2,slipHole:2,tell:1
+#       P = setup:1,markCrit:20,markSlipHead:1,markPen:15,reset:2,slipHole:2,tell:1
+#       Q = setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+#       R = Q + bot.mark:4      OFF = setup:0      (outBody 1 is the scratch default)
+# stage 1 (one-step bot)
+a1_N_plain_s30.log|fight4_habits.mjs n=30 seed=30 only=plain tune=setup:1,markCrit:15,markSlipHead:1,markPen:10,reset:2,slipHole:2,tell:1
+a1_N_plain_s31.log|fight4_habits.mjs n=30 seed=31 only=plain tune=setup:1,markCrit:15,markSlipHead:1,markPen:10,reset:2,slipHole:2,tell:1
+a1_N_plain_s32.log|fight4_habits.mjs n=30 seed=32 only=plain tune=setup:1,markCrit:15,markSlipHead:1,markPen:10,reset:2,slipHole:2,tell:1
+a1_N_plain_s33.log|fight4_habits.mjs n=30 seed=33 only=plain tune=setup:1,markCrit:15,markSlipHead:1,markPen:10,reset:2,slipHole:2,tell:1
+a1_N_setter_s30.log|fight4_habits.mjs n=30 seed=30 only=setter tune=setup:1,markCrit:15,markSlipHead:1,markPen:10,reset:2,slipHole:2,tell:1
+a1_N_setter_s31.log|fight4_habits.mjs n=30 seed=31 only=setter tune=setup:1,markCrit:15,markSlipHead:1,markPen:10,reset:2,slipHole:2,tell:1
+a1_N_setter_s32.log|fight4_habits.mjs n=30 seed=32 only=setter tune=setup:1,markCrit:15,markSlipHead:1,markPen:10,reset:2,slipHole:2,tell:1
+a1_N_setter_s33.log|fight4_habits.mjs n=30 seed=33 only=setter tune=setup:1,markCrit:15,markSlipHead:1,markPen:10,reset:2,slipHole:2,tell:1
+a1_N_jabber_s30.log|fight4_habits.mjs n=30 seed=30 only=jabber tune=setup:1,markCrit:15,markSlipHead:1,markPen:10,reset:2,slipHole:2,tell:1
+a1_N_jabber_s31.log|fight4_habits.mjs n=30 seed=31 only=jabber tune=setup:1,markCrit:15,markSlipHead:1,markPen:10,reset:2,slipHole:2,tell:1
+a1_N_jabber_s32.log|fight4_habits.mjs n=30 seed=32 only=jabber tune=setup:1,markCrit:15,markSlipHead:1,markPen:10,reset:2,slipHole:2,tell:1
+a1_N_jabber_s33.log|fight4_habits.mjs n=30 seed=33 only=jabber tune=setup:1,markCrit:15,markSlipHead:1,markPen:10,reset:2,slipHole:2,tell:1
+a1_N_L1_s30.log|fight4_sim.mjs n=30 seed=30 level=1 lines=1 markStats=1 tune=setup:1,markCrit:15,markSlipHead:1,markPen:10,reset:2,slipHole:2,tell:1
+a1_N_L1_s31.log|fight4_sim.mjs n=30 seed=31 level=1 lines=1 markStats=1 tune=setup:1,markCrit:15,markSlipHead:1,markPen:10,reset:2,slipHole:2,tell:1
+a1_N_L1_s32.log|fight4_sim.mjs n=30 seed=32 level=1 lines=1 markStats=1 tune=setup:1,markCrit:15,markSlipHead:1,markPen:10,reset:2,slipHole:2,tell:1
+a1_N_L1_s33.log|fight4_sim.mjs n=30 seed=33 level=1 lines=1 markStats=1 tune=setup:1,markCrit:15,markSlipHead:1,markPen:10,reset:2,slipHole:2,tell:1
+a1_P_plain_s30.log|fight4_habits.mjs n=30 seed=30 only=plain tune=setup:1,markCrit:20,markSlipHead:1,markPen:15,reset:2,slipHole:2,tell:1
+a1_P_plain_s31.log|fight4_habits.mjs n=30 seed=31 only=plain tune=setup:1,markCrit:20,markSlipHead:1,markPen:15,reset:2,slipHole:2,tell:1
+a1_P_plain_s32.log|fight4_habits.mjs n=30 seed=32 only=plain tune=setup:1,markCrit:20,markSlipHead:1,markPen:15,reset:2,slipHole:2,tell:1
+a1_P_plain_s33.log|fight4_habits.mjs n=30 seed=33 only=plain tune=setup:1,markCrit:20,markSlipHead:1,markPen:15,reset:2,slipHole:2,tell:1
+a1_P_setter_s30.log|fight4_habits.mjs n=30 seed=30 only=setter tune=setup:1,markCrit:20,markSlipHead:1,markPen:15,reset:2,slipHole:2,tell:1
+a1_P_setter_s31.log|fight4_habits.mjs n=30 seed=31 only=setter tune=setup:1,markCrit:20,markSlipHead:1,markPen:15,reset:2,slipHole:2,tell:1
+a1_P_setter_s32.log|fight4_habits.mjs n=30 seed=32 only=setter tune=setup:1,markCrit:20,markSlipHead:1,markPen:15,reset:2,slipHole:2,tell:1
+a1_P_setter_s33.log|fight4_habits.mjs n=30 seed=33 only=setter tune=setup:1,markCrit:20,markSlipHead:1,markPen:15,reset:2,slipHole:2,tell:1
+a1_P_jabber_s30.log|fight4_habits.mjs n=30 seed=30 only=jabber tune=setup:1,markCrit:20,markSlipHead:1,markPen:15,reset:2,slipHole:2,tell:1
+a1_P_jabber_s31.log|fight4_habits.mjs n=30 seed=31 only=jabber tune=setup:1,markCrit:20,markSlipHead:1,markPen:15,reset:2,slipHole:2,tell:1
+a1_P_jabber_s32.log|fight4_habits.mjs n=30 seed=32 only=jabber tune=setup:1,markCrit:20,markSlipHead:1,markPen:15,reset:2,slipHole:2,tell:1
+a1_P_jabber_s33.log|fight4_habits.mjs n=30 seed=33 only=jabber tune=setup:1,markCrit:20,markSlipHead:1,markPen:15,reset:2,slipHole:2,tell:1
+a1_P_L1_s30.log|fight4_sim.mjs n=30 seed=30 level=1 lines=1 markStats=1 tune=setup:1,markCrit:20,markSlipHead:1,markPen:15,reset:2,slipHole:2,tell:1
+a1_P_L1_s31.log|fight4_sim.mjs n=30 seed=31 level=1 lines=1 markStats=1 tune=setup:1,markCrit:20,markSlipHead:1,markPen:15,reset:2,slipHole:2,tell:1
+a1_P_L1_s32.log|fight4_sim.mjs n=30 seed=32 level=1 lines=1 markStats=1 tune=setup:1,markCrit:20,markSlipHead:1,markPen:15,reset:2,slipHole:2,tell:1
+a1_P_L1_s33.log|fight4_sim.mjs n=30 seed=33 level=1 lines=1 markStats=1 tune=setup:1,markCrit:20,markSlipHead:1,markPen:15,reset:2,slipHole:2,tell:1
+a1_Q_plain_s30.log|fight4_habits.mjs n=30 seed=30 only=plain tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a1_Q_plain_s31.log|fight4_habits.mjs n=30 seed=31 only=plain tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a1_Q_plain_s32.log|fight4_habits.mjs n=30 seed=32 only=plain tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a1_Q_plain_s33.log|fight4_habits.mjs n=30 seed=33 only=plain tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a1_Q_setter_s30.log|fight4_habits.mjs n=30 seed=30 only=setter tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a1_Q_setter_s31.log|fight4_habits.mjs n=30 seed=31 only=setter tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a1_Q_setter_s32.log|fight4_habits.mjs n=30 seed=32 only=setter tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a1_Q_setter_s33.log|fight4_habits.mjs n=30 seed=33 only=setter tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a1_Q_jabber_s30.log|fight4_habits.mjs n=30 seed=30 only=jabber tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a1_Q_jabber_s31.log|fight4_habits.mjs n=30 seed=31 only=jabber tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a1_Q_jabber_s32.log|fight4_habits.mjs n=30 seed=32 only=jabber tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a1_Q_jabber_s33.log|fight4_habits.mjs n=30 seed=33 only=jabber tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a1_Q_L1_s30.log|fight4_sim.mjs n=30 seed=30 level=1 lines=1 markStats=1 tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a1_Q_L1_s31.log|fight4_sim.mjs n=30 seed=31 level=1 lines=1 markStats=1 tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a1_Q_L1_s32.log|fight4_sim.mjs n=30 seed=32 level=1 lines=1 markStats=1 tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a1_Q_L1_s33.log|fight4_sim.mjs n=30 seed=33 level=1 lines=1 markStats=1 tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a1_OFF_plain_s30.log|fight4_habits.mjs n=30 seed=30 only=plain tune=setup:0
+a1_OFF_plain_s31.log|fight4_habits.mjs n=30 seed=31 only=plain tune=setup:0
+a1_OFF_plain_s32.log|fight4_habits.mjs n=30 seed=32 only=plain tune=setup:0
+a1_OFF_plain_s33.log|fight4_habits.mjs n=30 seed=33 only=plain tune=setup:0
+a1_OFF_jabber_s30.log|fight4_habits.mjs n=30 seed=30 only=jabber tune=setup:0
+a1_OFF_jabber_s31.log|fight4_habits.mjs n=30 seed=31 only=jabber tune=setup:0
+a1_OFF_jabber_s32.log|fight4_habits.mjs n=30 seed=32 only=jabber tune=setup:0
+a1_OFF_jabber_s33.log|fight4_habits.mjs n=30 seed=33 only=jabber tune=setup:0
+a1_OFF_L1_s30.log|fight4_sim.mjs n=30 seed=30 level=1 lines=1 markStats=1 tune=setup:0
+a1_OFF_L1_s31.log|fight4_sim.mjs n=30 seed=31 level=1 lines=1 markStats=1 tune=setup:0
+a1_OFF_L1_s32.log|fight4_sim.mjs n=30 seed=32 level=1 lines=1 markStats=1 tune=setup:0
+a1_OFF_L1_s33.log|fight4_sim.mjs n=30 seed=33 level=1 lines=1 markStats=1 tune=setup:0
+# stage 2 (two-step bot, thinking premium, arm R)
+a2_Q_plain_s30.log|fight4_habits.mjs n=30 seed=30 base=2 only=plain tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a2_Q_plain_s31.log|fight4_habits.mjs n=30 seed=31 base=2 only=plain tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a2_Q_plain_s32.log|fight4_habits.mjs n=30 seed=32 base=2 only=plain tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a2_Q_plain_s33.log|fight4_habits.mjs n=30 seed=33 base=2 only=plain tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a2_Q_setter_s30.log|fight4_habits.mjs n=30 seed=30 base=2 only=setter tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a2_Q_setter_s31.log|fight4_habits.mjs n=30 seed=31 base=2 only=setter tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a2_Q_setter_s32.log|fight4_habits.mjs n=30 seed=32 base=2 only=setter tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a2_Q_setter_s33.log|fight4_habits.mjs n=30 seed=33 base=2 only=setter tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a2_Q_jabber_s30.log|fight4_habits.mjs n=30 seed=30 base=2 only=jabber tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a2_Q_jabber_s31.log|fight4_habits.mjs n=30 seed=31 base=2 only=jabber tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a2_Q_jabber_s32.log|fight4_habits.mjs n=30 seed=32 base=2 only=jabber tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a2_Q_jabber_s33.log|fight4_habits.mjs n=30 seed=33 base=2 only=jabber tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a2_Q_L2_s30.log|fight4_sim.mjs n=30 seed=30 level=2 lines=0 markStats=1 tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a2_Q_L2_s31.log|fight4_sim.mjs n=30 seed=31 level=2 lines=0 markStats=1 tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a2_Q_L2_s32.log|fight4_sim.mjs n=30 seed=32 level=2 lines=0 markStats=1 tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a2_Q_L2_s33.log|fight4_sim.mjs n=30 seed=33 level=2 lines=0 markStats=1 tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a2_Q_think_s30.log|fight4_think.mjs n=10 seed=30 tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a2_Q_think_s31.log|fight4_think.mjs n=10 seed=31 tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a2_Q_think_s32.log|fight4_think.mjs n=10 seed=32 tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a2_Q_think_s33.log|fight4_think.mjs n=10 seed=33 tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1
+a2_OFF_think_s30.log|fight4_think.mjs n=10 seed=30 tune=setup:0
+a2_OFF_think_s31.log|fight4_think.mjs n=10 seed=31 tune=setup:0
+a2_OFF_think_s32.log|fight4_think.mjs n=10 seed=32 tune=setup:0
+a2_OFF_think_s33.log|fight4_think.mjs n=10 seed=33 tune=setup:0
+a1_R_plain_s30.log|fight4_habits.mjs n=30 seed=30 only=plain tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1,bot.mark:4
+a1_R_plain_s31.log|fight4_habits.mjs n=30 seed=31 only=plain tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1,bot.mark:4
+a1_R_plain_s32.log|fight4_habits.mjs n=30 seed=32 only=plain tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1,bot.mark:4
+a1_R_plain_s33.log|fight4_habits.mjs n=30 seed=33 only=plain tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1,bot.mark:4
+a1_R_setter_s30.log|fight4_habits.mjs n=30 seed=30 only=setter tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1,bot.mark:4
+a1_R_setter_s31.log|fight4_habits.mjs n=30 seed=31 only=setter tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1,bot.mark:4
+a1_R_setter_s32.log|fight4_habits.mjs n=30 seed=32 only=setter tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1,bot.mark:4
+a1_R_setter_s33.log|fight4_habits.mjs n=30 seed=33 only=setter tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1,bot.mark:4
+a1_R_jabber_s30.log|fight4_habits.mjs n=30 seed=30 only=jabber tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1,bot.mark:4
+a1_R_jabber_s31.log|fight4_habits.mjs n=30 seed=31 only=jabber tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1,bot.mark:4
+a1_R_jabber_s32.log|fight4_habits.mjs n=30 seed=32 only=jabber tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1,bot.mark:4
+a1_R_jabber_s33.log|fight4_habits.mjs n=30 seed=33 only=jabber tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1,bot.mark:4
+a1_R_L1_s30.log|fight4_sim.mjs n=30 seed=30 level=1 lines=1 markStats=1 tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1,bot.mark:4
+a1_R_L1_s31.log|fight4_sim.mjs n=30 seed=31 level=1 lines=1 markStats=1 tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1,bot.mark:4
+a1_R_L1_s32.log|fight4_sim.mjs n=30 seed=32 level=1 lines=1 markStats=1 tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1,bot.mark:4
+a1_R_L1_s33.log|fight4_sim.mjs n=30 seed=33 level=1 lines=1 markStats=1 tune=setup:1,markCrit:25,markSlipHead:1,markPen:20,reset:2,slipHole:2,tell:1,bot.mark:4

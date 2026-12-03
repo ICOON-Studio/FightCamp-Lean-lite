@@ -83,7 +83,7 @@
   "changed": "2026-10-04T12:20:00Z",
   "role": "CODER (free tier, runs commands on this PC): trial seat."
  },
- "note": "S352 in flight: TRAINCLIPS1 r5 (Ziva, PC editor on E:/FightCamp/wt/ZIVA_LEAN, branch ziva/trainclips1, chat 'Round 5 Task Progress'); SMOOTH3 r3 (Goose, ICOON-Studio/FightCamp-Lean issue 18, run 41359780831). CLINCH2 held for Ziva.",
+ "note": "S596 handover 3 Dec ~13:00: in flight (console tabs): TURNAP2 c48, THINKLIFE5 c49, GRAPPLEMAP5 c45, BODYDRAIN1 c43, SETUP3 c42, PLANWATCH5 c31. Queued: TURNAP3 (after TURNAP2), EXCHFLOW2 (after THINKLIFE5).",
  "_note": "S232 in flight: KICKREACH1 goose run 38918175220; OFFERREDS1 qwen #209; UICARDS1B cursor #201 (auto_continue); SPLITFIX1 grok #210; CORNERCONTRACT2 arena 01a14544; D69 dola; LUDO_R93 read blocked (operator).",
  "ziva": {
   "in_rotation": true,

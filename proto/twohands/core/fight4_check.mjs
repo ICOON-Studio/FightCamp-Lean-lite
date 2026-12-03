@@ -1,6 +1,6 @@
 // FIGHT4 check (S587): the rules of the open exchange, one fact a line.   node proto/twohands/core/fight4_check.mjs
 // Dice are forced where a rule is checked (G.r returns the roll wanted), so a line fails on the rule and never on luck.
-import { cornerAuto, breathNow, setCorner, cornerGives, CORNER, newGame, setLead, setAnswer, react, answers, planLegal, odds, dist, CARDS, POOL, TUNE, RING, rngOf, blockP, slipP, feintPrice, clinchP } from './fight4_rules.mjs';
+import { drainOf, cornerAuto, breathNow, setCorner, cornerGives, CORNER, newGame, setLead, setAnswer, react, answers, planLegal, odds, dist, CARDS, POOL, TUNE, RING, rngOf, blockP, slipP, feintPrice, clinchP } from './fight4_rules.mjs';
 import { plansOf, chooseLead, chooseAnswer, randomBot, oddsBot, BOT, pattern, habitAnswer, trustOf, cloneG } from './fight4_bots.mjs';
 let ok = 0, bad = 0;
 const t = (name, cond, extra = '') => { if (cond) ok++; else { bad++; console.log(`FAIL ${name} ${extra}`); } };
@@ -214,4 +214,14 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
   withT({ feint: 1, feintAny: 1, feintFree: 1, feintPunish: 0, feintHalf: 0 }, () => { const G = at(2); G.f[0].st = 30; setLead(G, Q(four, 1)); dice(G, Array(30).fill(40)); setAnswer(G, { t: 'roll' });
     const ps = G.log.filter((l) => l.p && l.k === 0).map((l) => l.id), n = G.log.find((l) => l.feint);
     t('feintFree: jab, FAKE cross, stiff, bjab - the fake is not thrown, the three real punches are', n && n.id === 'cross' && !ps.includes('cross') && ps[0] === 'jab' && (ps.includes('stiff') || G.over || G.cur.ended), 'thrown ' + ps.join(',') + ' ' + JSON.stringify(n)); }); }
+// BODYDRAIN1 (S596, owner: "shouldnt there be ? or at lkeast as a critical hit effect or something"): what a landed punch takes from his stamina
+{ const withT = (o, fn) => { const was = {}; for (const k in o) { was[k] = TUNE[k]; TUNE[k] = o[k]; } try { return fn(); } finally { Object.assign(TUNE, was); } };
+  const S = { style: 'out' }, I = { style: 'press' }, Gh = { style: 'counter' }, off = { bdAll: 0, bdHit: 0, headDrain: 0, bdPress: 1, bdPressHit: 0 };
+  t('drain off: only the pressure fighter\'s body crit takes stamina', withT(off, () => drainOf(I, CARDS.bhook, 'crit') === TUNE.bodyDrain && drainOf(S, CARDS.bcross, 'crit') === 0 && drainOf(Gh, CARDS.bjab, 'crit') === 0 && drainOf(I, CARDS.bhook, 'hit') === 0 && drainOf(I, CARDS.hook, 'crit') === 0));
+  t('bdAll 2: a body crit takes 2 from anyone, the pressure fighter 3', withT({ ...off, bdAll: 2 }, () => drainOf(S, CARDS.bcross, 'crit') === 2 && drainOf(Gh, CARDS.bjab, 'crit') === 2 && drainOf(I, CARDS.bhook, 'crit') === 3 && drainOf(S, CARDS.bcross, 'hit') === 0));
+  t('bdHit 1: light 0, medium 1, a crit doubles; the pressure crit +1, bdPressHit on any of his body punches', withT({ ...off, bdHit: 1 }, () => drainOf(S, CARDS.bjab, 'hit') === 0 && drainOf(S, CARDS.bcross, 'hit') === 1 && drainOf(Gh, CARDS.bcross, 'crit') === 2 && drainOf(I, CARDS.bhook, 'crit') === 3 && drainOf(I, CARDS.bhook, 'hit') === 1)
+    && withT({ ...off, bdHit: 1, bdPressHit: 1 }, () => drainOf(I, CARDS.bhook, 'hit') === 2 && drainOf(S, CARDS.bcross, 'hit') === 1));
+  t('headDrain 1: a head crit takes 1, a head hit nothing', withT({ ...off, headDrain: 1 }, () => drainOf(S, CARDS.cross, 'crit') === 1 && drainOf(S, CARDS.cross, 'hit') === 0));
+  withT({ ...off, bdAll: 2 }, () => { const G = at(1, 'silk', 'ghost'); setLead(G, { step: 'none', combo: ['bcross'] }); const st0 = G.f[1].st; dice(G, [1, 1, 1, 1]); setAnswer(G, { t: 'none' });
+    const l = G.log.find((x) => x.p && x.id === 'bcross'); t('bdAll 2: the out-fighter\'s Body Cross crit takes 2 of the counter-puncher\'s stamina, and the beat says so', l && l.res === 'crit' && /takes 2 stamina/.test(l.t) && G.f[1].st <= st0 - 2 + TUNE.stBack + 1, l ? l.t : 'no punch'); }); }
 console.log(`FIGHT4_CHECK ok=${ok} bad=${bad}`); process.exit(bad ? 1 : 0);

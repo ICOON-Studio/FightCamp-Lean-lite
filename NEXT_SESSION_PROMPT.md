@@ -1,4 +1,36 @@
-# S597 handover (written 2026-12-02 ~19:10, S596 - Opus 5.5, handed over at ~310k context)
+# S597 handover (written 2026-12-03 ~13:00, S596 - Opus 5.5; weekly limit 89% before the 16:00 local reset)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then `ops/research/S596_DIGEST.md` (every number).
+Console workers on Opus (`--model claude-opus-5-5`, ops\Tools\claude_cm.ps1 via run_in_terminal). At most 6 tabs.
+
+## FIRST MESSAGE: prototype v game (his S595 rule)
+The fight is in the .exe (TITLE > NEW FIGHT). The midday .exe (export started 11:32 from the clean worktree E:\FightCamp\wt\s596_export
+at a2e3219aa; the 4 fight tests PASS there) carries HOLOHUD2, GUARD2, THINKLIFE3, FEINTANY2 (fake any punch, 4th slot), outBody, WOMENART2;
+WHAT_TO_TRY O-T. DONE 12:44 and verified from the shipped pack (failures=0, 30 exchanges; run the pack check from the worktree, not main). Re-run the
+export (memory reference_s596_clean_build_and_frame_caps). NOT YET IN AN .EXE: THINKLIFE4, EXCHFLOW1. Say when the next .exe lands.
+The browser pages are prototypes: turnap.html is his TURN IDEA's test bench, not the product.
+
+## S597: DO THESE FIRST
+1. HIS TURN IDEA (3 Dec, his words in TASK_TURNAP1.md; "3 action points sound too little"): TURNAP1 found 5 AP a turn (the only fair
+   pace). HE PLAYED IT and wrote a review (his Claude Doc https://claude.ai/artifact/US2W1bd5gpwKz7FVQ2s7Np, copy
+   ops/research/turnap3/PLAYTEST_REVIEW_S596.md): the turn works and the fight is won on HIS turn; the engine is invisible (help text
+   says answers cost AP - they cost stamina; card crit 27% v 37% resolved; his tiredness a number); Iron trades every card at 0 AP;
+   a 15-AP turn (bank 10 + 5) breaks his "cannot accumulate more than 2 turns"; resting pays for doing nothing. TURNAP2 RUNNING c48
+   (counter -15: always-defend +9.1 -> +4.8; always-bank +9.5 - the bank is the hole). WHEN IT LANDS: collect, then launch TURNAP3
+   (ops/research/TASK_TURNAP3.md, written: bank cap 5, a trade costs the AP he kept, breath by range, the page shows the engine, his bugs).
+   Tell him the results in plain words; his page is the board button "TRY: your turn idea".
+2. RUNNING (each writes docs/<ID>_RESULT.md ending "<ID> DONE"; close a tab only at its idle prompt; live_runs.json has them):
+   TURNAP2 c48, THINKLIFE5 c49 (feet travel, 4-5 marks, no shared snap home; bar idle 7 / feet 6), GRAPPLEMAP5 c45 (+ MMACRIT6 critics;
+   bar 7), BODYDRAIN1 c43 (body punches take stamina - it had uncommitted edits in proto/twohands/core/fight4_rules.mjs and the
+   tests/fixtures/fight4/*.json: they are ITS work), SETUP3 c42 (the mark, round 3), PLANWATCH5 c31.
+3. NEXT for a free tab: EXCHFLOW2 after THINKLIFE5 (same screen - two workers filming one checkout spoil each other's films, THINKLIFE4's
+   lesson): two landed punches in a row as one layered scene, Close renders for the missed jab / body jab, the glove check on trades
+   (docs/EXCHFLOW1_RESULT.md sections 2-4). Then an .exe with THINKLIFE4/5 + EXCHFLOW1.
+4. SHIP S596: `agent_comms.py ship` was refused at handover only for the running workers' uncommitted research (MMACRIT6_BRIEF, PLANCRIT2_BRIEF, s596_plan5/, turnap2/, s596_grapplemap/) - run it after they land.
+5. HIS BOARD: Q-S294-373 (HUD look A/B/C; THINKLIFE4: the men are ~200 px tall on the fight screen, a third of THINKLIFE3's films -
+   belongs to that pick), Q-S294-369, Q-S294-372. Quote any answer, act.
+
+## OLDER: S596 day-1 handover (2 Dec ~19:10) - kept for its notes; the 3 Dec block above wins
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then `ops/research/S596_DIGEST.md` (every number).
 The METHOD lines of the S595 / S594 pages below still hold. Weekly limit read 78% at 19:00 (resets Thu 3 Dec 14:00 UTC); Fable 97%:
@@ -9,7 +41,7 @@ THE NEW FIGHT IS IN THE GAME .EXE since S596 (Builds/FightCamp.exe, 19:10, TITLE
 ported to GDScript (0 differences), his HUD (A + C's beat row), Mid start. The browser page stays the test bench for new rules.
 Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say when in the first message.
 
-## S597: DO THESE FIRST
+## S596 day-1 list (2 Dec)
 1. HIS BOARD: Q-S294-369 (how the .exe fight plays) and Q-S294-367 (the page). Quote each answer, act on it.
 2. DONE IN S596 (late): GODOTFIGHT2 collected (the men move, effects BEHIND the men, knockdown count), .exe re-exported 19:45
    and verified from the pack. FIGHT4MMA2 collected - bars still fail (teep line 71.7, grind 65, Sub man's place 19-32%, holds 0.8;

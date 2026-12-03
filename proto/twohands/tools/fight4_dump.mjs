@@ -15,7 +15,7 @@ const OUT = arg.out || 'tests/fixtures/fight4', which = arg.set || 'all';
 const IDS = ['silk', 'iron', 'ghost'], PAIRS = [];
 for (const a of IDS) for (const b of IDS) if (a !== b) PAIRS.push([a, b]);
 const TUNE0 = { ...TUNE }, BOT0 = { ...BOT };
-const SWITCHES = 'cd:1,cdStyle:1,cdAns:1,slipTire:1,backCounter:1,stCap:1,fresh:5,leadCrit:5,leadMore:1,blockPay:1,landBack:1,breakLead:1,breakStay:1,blockW:3,shortLead:1,hurtWin:1,wide:6,tie:2,outBody:1,feintHalf:1,feintAgain:1,slipDull:2,clinch2:60,guardHit:5,guardW:5,kdLight:1';
+const SWITCHES = 'cd:1,cdStyle:1,cdAns:1,slipTire:1,backCounter:1,stCap:1,fresh:5,leadCrit:5,leadMore:1,blockPay:1,landBack:1,breakLead:1,breakStay:1,blockW:3,shortLead:1,hurtWin:1,wide:6,tie:2,outBody:1,feintHalf:1,feintAgain:1,slipDull:2,clinch2:60,guardHit:5,guardW:5,kdLight:1,bdHit:1,bdPressHit:1,headDrain:1';   /* BODYDRAIN1: the drain switches walk the port too */
 const parseTune = (s) => Object.fromEntries(s.split(',').filter(Boolean).map((kv) => { const [k, v] = kv.split(':'); return [k, +v]; }));
 
 function bout(a, b, s, levels, askCorner, flip, setup) {

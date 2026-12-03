@@ -29,6 +29,7 @@ export const TUNE = {
   spdHit: 3, timCrit: 3, chinCrit: 2,
   cJab: 10, cBody: 10, cCounter: 15, cCounterTrait: 5, cHurt: 10, cGassed: 10, cRopes: 10, cTrade: 15, cBroken: 10, cWrong: 10, cPress: 10,
   wrongDmg: 2, pressCost: 1, bank: 1, breathe: 4, bodyDrain: 3,
+  bdAll: 0, bdHit: 0, headDrain: 0, bdPress: 1, bdPressHit: 0,   /* BODYDRAIN1 (S596, owner: "shouldnt there be ? or at lkeast as a critical hit effect or something"): bdAll N = a body CRIT by ANY fighter takes N stamina (the pressure fighter bdPress more); bdHit 1 = EVERY landed body punch takes stamina by weight (light 0, medium 1, heavy 2; a crit doubles it; the pressure fighter's crit bdPress more, any of his body punches that lands bdPressHit more); headDrain N = a head crit takes N (the legs go). All 0 = today: only the pressure fighter's body crit, bodyDrain. */
   judge: 2, kdWin: 3, kdChin: 12, kdLight: 0, counterW: 2, counterMinW: 1, tie: 1, clinchLead: 0, jabLead: 1, walkThrough: 1, heavyMiss: 1,
   /* judge 2 since S588 (measured, ops/research/FIGHT4BAL_S588.md): a clean punch scores its WEIGHT - light 1, medium 2, heavy 3, a crit one more; judge 1 = every clean punch 1 (a crit 2), judge 0 = damage.
      S588 switches from Claude's own bout (FIGHT4_PLAY_S587.md), all OFF = the S587 rules:
@@ -192,6 +193,10 @@ export function setAnswer(G, ans) { const cur = G.cur, o = 1 - cur.k, f = G.f[o]
 
 function knockdown(G, k, note = '') { const f = G.f[k], o = G.f[1 - k], cur = G.cur; G.kds[k]++; G.kdR[k]++; o.covered = 1; cur.kd = k; cur.ended = 'kd'; stat(G, 'kd'); say(G, `KNOCKDOWN: a crit on a hurt head - ${o.n} is down${note}`, { kd: 1, k });
   if (G.kds[k] >= TUNE.kdWin) { G.over = true; G.winner = k; G.how = `${TUNE.kdWin} knockdowns`; say(G, `${f.n} wins by ${G.how}`, { end: 1 }); } }
+// BODYDRAIN1: the stamina a landed punch takes (0 = none). Today (all switches 0): the pressure fighter's body crit, bodyDrain.
+export const drainOf = (f, c, res) => { const crit = res === 'crit', press = f.style === 'press' ? TUNE.bdPress : 0;
+  if (c.zone === 'body') { if (TUNE.bdHit) return (c.w - 1) * (crit ? 2 : 1) * TUNE.bdHit + (crit ? press : 0) + (press ? TUNE.bdPressHit : 0); if (TUNE.bdAll) return crit ? TUNE.bdAll + press : 0; return crit && press ? TUNE.bodyDrain : 0; }
+  return crit ? TUNE.headDrain : 0; };
 // one punch, dice in view. lead = it is a punch of the leader's combination (it meets the answer).
 function punch(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c = CARDS[id], cur = G.cur, me = k === cur.k ? 'L' : 'D';
   const od = odds(G, k, id, { ...ctx, ...(k !== cur.k && cur.guard && !ctx.counter && !ctx.def ? { def: { t: 'cover', lead: 1 } } : {}), prevJab: cur.prevJab[k], bodyHit: cur.bodyHit[k] });   /* the leader's guard meets a trade or a fire-back, not a counter */ if (!ctx.paid) f.st = Math.max(0, f.st - c.cost - (ctx.press ? TUNE.pressCost : 0)); cur.prevJab[k] = 0; cur.justHurt = 0;
@@ -208,7 +213,8 @@ function punch(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c = CARDS
     if (TUNE.stCap && c.zone === 'body' && dealt) { o.stMax = Math.max(o.stMax0 * 0.5, o.stMax - TUNE.stCap * dealt); if (o.st > o.stMax) o.st = o.stMax; }   /* stCap (S589): body damage lowers his stamina ceiling for the rest of the bout */ { const pt = TUNE.judge > 1 ? c.w + (res === 'crit' ? 1 : 0) : TUNE.judge ? (res === 'crit' ? 2 : 1) : dmg;   /* judge 2 (S588): a clean punch scores its weight - light 1, medium 2, heavy 3 - and a crit one more */ G.roundDealt[k] += pt; G.pts[k] += pt; }   /* the judges count clean punches (a crit counts two); judge 0 = they add up damage */ cur.landed[k]++; if (!G.sim) G.rl = G.rl.map((x, i) => (i === k ? [...x, id + (res === 'crit' ? '!' : '')] : x));   /* the round card (S590): what each man landed this round, a crit marked ! */ stat(G, 'dmg_' + c.zone, dmg); note += ` - ${dmg} to the ${c.zone}${od.wrong ? ` (he moved into it: +${TUNE.wrongDmg})` : ''}`;
     if (c.jab) cur.prevJab[k] = 1; if (c.zone === 'body') cur.bodyHit[k] = 1;
     if (!was && (c.zone === 'head' ? hurtHead(o) : hurtBody(o))) { if (k === cur.k) { cur.madeHurt = 1; cur.justHurt = 1; } note += ` - ${o.n}'s ${c.zone} is HURT`; }
-    f.landedN = (f.landedN || 0) + 1; if (res === 'crit') { cur.lastCrit = k; f.crits = (f.crits || 0) + 1; if (c.zone === 'body' && f.style === 'press') { o.st = Math.max(0, o.st - TUNE.bodyDrain); note += ` - it takes ${TUNE.bodyDrain} stamina`; } }
+    f.landedN = (f.landedN || 0) + 1; if (res === 'crit') { cur.lastCrit = k; f.crits = (f.crits || 0) + 1; }
+     { const dr = drainOf(f, c, res); if (dr > 0) { const was = o.st; o.st = Math.max(0, o.st - dr); stat(G, 'drain', was - o.st); note += ` - it takes ${dr} stamina`; } }   /* BODYDRAIN1 */
     if (c.push && !onRopes(G, 1 - k) && dist(G) < 4) { move(G, 1 - k, 'back'); note += ` - pushed back to ${RANGE_N[dist(G)]}`; } }
   else if (c.w === 3 && k === cur.k) cur.heavyMiss = 1;
   if (res === 'slipped' && c.w === 3) cur.heavyMiss = 1;

@@ -155,3 +155,26 @@ Board: Q-S294-369 (how the .exe fight plays), Q-S294-367 (the page). Weekly limi
   glove-through-head frame check.
 - .exe rebuild started in the clean worktree (main 95ae6a899): re-import of the women's re-renders (slow: PC RED with two
   workers' Godot jobs), then the 4 fight tests, then export.
+
+## 3 DEC MIDDAY (10:20-13:00)
+- HIS TURN IDEA: "the player plays a card , it get resolved and then he can continue with another card on the same turn until he
+  has no action points or to reserve them for next turn (cannot accumulate more than 2 turns) , or if opponent react correct he
+  takes lead and player can counter or defend". Then "3 action points sound too little ... try to find the right turn pace".
+  TURNAP1 (352051a46): sweep 4-8 AP grounded in CompuBox (56-59 thrown a round, combinations 2-4): 5 AP is the only pace with styles
+  45-55 (54.8 / 48.8 / 46.5), pairings 47-56, early 34.5, think 52.8 v 43; always-bank +1.0, always-spend -7.9, always-counter -9.8,
+  ALWAYS-DEFEND +4.5 (miss); 1.4 s between decisions, 31.8 s a round (26.1 chained; miss). Greybox proto/twohands/turnap.html, board
+  button, version.js 0.596.turnap1. Depth read 6. -> TURNAP2 (c48: counter -15, face-down card, other man's turn 1.5x).
+- HIS PLAYTEST of turnap.html (his Claude Doc; copy ops/research/turnap3/PLAYTEST_REVIEW_S596.md): the turn works, the fight is won on
+  the other man's turn; the engine is invisible (help text says AP - answers cost stamina; card crit 27% v 37%; tiredness a
+  number); trades on every card at 0 AP; a 15-AP turn (bank 10 + 5) breaks his 2-turn rule; resting rewards doing nothing; bugs
+  (fakes do not come back after Close, typo, "his turn" label). -> TASK_TURNAP3 (after TURNAP2): bank cap 5, a trade costs the AP he
+  kept, breath by range, the page shows the engine. METHOD added to roadmap now.method.
+- THINKLIFE4 landed (idle 5 / feet 4; takes credited: nothing floats, contact shadows, one-hand paw; the stray hit burst was the
+  crit moment played after the scene - fixed, CRIT_BURST check) -> THINKLIFE5 (c49) after EXCHFLOW1.
+- EXCHFLOW1 landed (919a5281e): chained punches 0 guard frames / 0 statue (was 10 / 455 ms), walk home 4-26 px (was 44-70),
+  biggest jump 126 -> 77 px, glove through a head 36 -> 0 runs (the man hit gives ground from the layers), uppercut contact at the
+  chin; Fight4RingPlay / Fight4RingTail split; critic 2 -> 3 (return 2 -> 5). Films sent and on /review.
+- tests/fight4_screen_test.gd back under 500 lines (tips -> tests/fight4_tips_check.gd; PASS).
+- Midday .exe export from the clean worktree (a2e3219aa; 4 fight tests PASS there) - check it finished (pck newer than 11:32).
+- Claude Docs connector turned ON for his account (to read his review).
+- MIDDAY .EXE DONE (Builds/FightCamp.pck 12:44, from a2e3219aa): verified from the SHIPPED pack with the build's own test (run from the worktree: main's newer tests do not match an older pack) -> FIGHT4_SCREEN failures=0, 30 exchanges, 3 rounds, no script error. Shortcuts + telegram ping sent from main.
