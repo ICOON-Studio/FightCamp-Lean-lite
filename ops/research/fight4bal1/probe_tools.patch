@@ -1,0 +1,130 @@
+diff --git a/a/fight4_habits.mjs b/b/fight4_habits.mjs
+index e0d49ea..ebca41a 100644
+--- a/a/fight4_habits.mjs
++++ b/b/fight4_habits.mjs
+@@ -8,7 +8,7 @@ import { newGame, setLead, setAnswer, react, answers, planLegal, reaches, POOL,
+ import { oddsBot, BOT } from './fight4_bots.mjs';
+ const arg = Object.fromEntries(process.argv.slice(2).map((x) => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1)]; }));
+ for (const kv of (arg.tune || '').split(',').filter(Boolean)) { const [k, v] = kv.split(':'); if (k.startsWith('bot.')) { BOT[k.slice(4)] = +v; continue; } if (k.includes('.')) { const [id, f] = k.split('.'); if (POOL[id]) POOL[id].a[f] = +v; else CARDS[id][f] = +v; } else TUNE[k] = +v; }
+-const n = +(arg.n || 20), seed = +(arg.seed || 30), ids = arg.ids ? arg.ids.split(',') : Object.keys(POOL), base = oddsBot(1), t0 = Date.now();   /* opp=<habit>: the other corner plays that habit instead of the plain bot */
++const n = +(arg.n || 20), seed = +(arg.seed || 30), ids = arg.ids ? arg.ids.split(',') : Object.keys(POOL), base = oddsBot(+(arg.base || 1)), t0 = Date.now();   /* opp=<habit>: the other corner plays that habit instead of the plain bot */
+ const me = (G) => 1 - G.cur.k, has = (G, t, zone) => answers(G).find((a) => a.t === t && (!zone || a.zone === zone));
+ const over = (o) => ({ lead: base.lead, answer: base.answer, react: base.react, ...o });
+ const cut = (p, n) => (p.feint && n < 2 ? { step: p.step, combo: p.combo.slice(1, 2), ...(p.mv ? { mv: [p.mv[0] || [], []] } : {}), ...(p.guard ? { guard: 1 } : {}) }   /* S594 (FEINTCRIT1-A): a feint needs 2 punches - cut to one, the feint goes and the real first punch stays */
+@@ -42,6 +42,11 @@ export const HABITS = {
+     const q = { step, combo: p.combo.filter((id) => reaches(G.f[k], CARDS[id], d)) }; return planLegal(G, q) ? q : { step: 'none', combo: [] }; } }),
+   // not a habit: the two-step bot (for opp=level2 - does the deeper bot punish a habit the one-step bot cannot?)
+   level2: oddsBot(2),
++  // SETUP2 control: he always opens with a light punch (the setter's opener, never the cash) - runs with setup OFF too
++  jabber: over({ lead: (G, r) => { const k = G.lead, p = base.lead(G, r); if (!p.combo.length || CARDS[p.combo[0]].w === 1) return p;
++    for (const lt of ['jab', 'bjab', 'stiff']) { const q = { step: p.step, combo: [lt, ...p.combo.filter((x) => x !== lt)].slice(0, TUNE.comboMax) }; if (planLegal(G, q)) return q; } return p; } }),
++  // FIGHT4BAL1 control: no habit at all (the plain bot in the habit corner) - each fighter's own baseline
++  plain: over({}),
+   // he answers every attack with his best punch (the first trade the rules list is not sorted: take the one the bot's own maths likes, else any)
+   trader: over({ answer: (G, r) => { const a = base.answer(G, r); return a.t === 'trade' ? a : has(G, 'trade') || a; } }),
+   // the corner (S590, tune=corner:1): the same pick every break, against a man whose corner picks by the rule of thumb (cornerAuto). One far over 50% = that pick is simply the best one
+@@ -77,7 +82,7 @@ if (process.argv[1] && process.argv[1].endsWith('fight4_habits.mjs')) {
+   const pc = (x, y) => `${Math.round((100 * x) / Math.max(1, y))}%`; let i = 0;
+   console.log(`FIGHT4_HABITS n=${n} seed=${seed} tune=${arg.tune || '-'} (each habit on the level-1 bot v ${arg.opp || 'the plain level-1 bot'}; bar 42-58)`);
+   for (const h of (arg.only ? arg.only.split(',') : Object.keys(HABITS))) { const habitStart = Date.now(), W = {}; let w = 0, m = 0, early = 0; const rec = { punches: 0, steps: 0, leads: 0, changes: 0, ms: 0, maxMs: 0, decisions: 0, styles: {} };
+-    for (const a of ids) for (const b of ids) { if (a === b) continue; for (let j = 0; j < n; j++) { if (arg.bouts && m >= +arg.bouts) continue; const s = seed * 3000 + i++, k = j % 2, OPP = arg.opp ? HABITS[arg.opp] : base, G = bout(k ? b : a, k ? a : b, s, k ? [OPP, HABITS[h]] : [HABITS[h], OPP], rec, 1 - k), v = G.winner === k ? 1 : G.winner < 0 ? 0.5 : 0;
++    for (const a of ids) for (const b of ids) { if (a === b || (arg.who && a !== arg.who)) continue; for (let j = 0; j < n; j++) { if (arg.bouts && m >= +arg.bouts) continue; const s = seed * 3000 + i++, k = j % 2, OPP = arg.opp ? HABITS[arg.opp] : base, G = bout(k ? b : a, k ? a : b, s, k ? [OPP, HABITS[h]] : [HABITS[h], OPP], rec, 1 - k), v = G.winner === k ? 1 : G.winner < 0 ? 0.5 : 0;
+       if (arg.log && W[a] === undefined && (arg.log === '1' || arg.log === a + ',' + b)) console.log(G.log.map((l) => `  R${l.r}.${l.x} ${l.t} [st ${l.s[0][2]}/${l.s[1][2]} g ${l.s[0][3]}/${l.s[1][3]}]`).join(String.fromCharCode(10)));
+       w += v; m++; W[a] ||= {}; W[a][b] ||= [0, 0]; W[a][b][0] += v; W[a][b][1]++; if (!G.how.startsWith('the judges')) early++; } }
+     console.log(`HABIT ${h}: wins ${pc(w, m)} of ${m}; ${ids.map((a) => `${a} ${pc(Object.values(W[a]).reduce((t, x) => t + x[0], 0), Object.values(W[a]).reduce((t, x) => t + x[1], 0))} (${Object.entries(W[a]).map(([b, x]) => `v ${b} ${pc(x[0], x[1])}`).join(', ')})`).join('; ')}; ending early ${pc(early, m)}`);
+diff --git a/a/fight4_sim.mjs b/b/fight4_sim.mjs
+index 7cf3260..628b618 100644
+--- a/a/fight4_sim.mjs
++++ b/b/fight4_sim.mjs
+@@ -20,7 +20,8 @@ function bout(a, b, s, bots, flip) { const G = newGame(a, b, s), r = [rngOf(s *
+   if (!G.over) throw new Error('bout did not end');
+   return { G, led, combo }; }
+ 
+-const fair = oddsBot(level), W = {}, PR = {}, LED = {}, FS = {}, S = { bouts: 0, early: 0, draws: 0, st: {}, how: {}, combo: {}, flips: 0, flipN: 0, stEnd: 0 }; let i = 0;
++const fair0 = oddsBot(level); if (+arg.split) { LINES.comboL = { ...fair0, lead: LINES.combo.lead }; LINES.comboD = { ...LINES.combo, lead: fair0.lead }; LINES.blockHi = { ...fair0, answer: LINES.combo.answer }; for (const k of Object.keys(LINES)) if (!['combo', 'comboL', 'comboD', 'blockHi'].includes(k)) delete LINES[k]; }   /* FIGHT4BAL1 split=1: the combo line's lead half and answer half apart */
++const fair = fair0, W = {}, PR = {}, LED = {}, FS = {}, S = { bouts: 0, early: 0, draws: 0, st: {}, how: {}, combo: {}, flips: 0, flipN: 0, stEnd: 0 }; let i = 0;
+ const pc = (x, y) => `${Math.round((100 * x) / Math.max(1, y))}%`;
+ for (const a of ids) for (const b of ids) { if (a === b) continue; for (let j = 0; j < n; j++) { const s = seed * 1000 + i++, { G, led, combo } = bout(a, b, s, [fair, fair]);
+   S.bouts++; if (!G.how.startsWith('the judges')) S.early++; if (G.winner < 0) S.draws++; S.how[G.how || 'draw'] = (S.how[G.how || 'draw'] || 0) + 1; S.stEnd += G.f[0].st / G.f[0].stMax + G.f[1].st / G.f[1].stMax;
+diff --git a/a/plan4_sim.mjs b/b/plan4_sim.mjs
+index 8aa6b8a..2b7e2e1 100644
+--- a/a/plan4_sim.mjs
++++ b/b/plan4_sim.mjs
+@@ -4,7 +4,8 @@
+ import os from 'node:os'; os.setPriority(os.constants.priority.PRIORITY_LOW);
+ import fs from 'node:fs';
+ import { newBout, playBout, forkBout, FIELD, randomPlan, mutate, planKey, PT, COACH, COACH2, DECK, ROUND2, ROUND3, THUMB, setDeck8, CC, playCard, winOf, ROWS, DEF_N } from './plan4_rules.mjs';
+-import { rngOf, POOL, CARDS } from './fight4_rules.mjs';
++import { rngOf, POOL, CARDS, TUNE as F4T } from './fight4_rules.mjs';
++for (const kv of (process.argv.find((x) => x.startsWith('ftune=')) || 'ftune=').slice(6).split(',').filter(Boolean)) { const [k, v] = kv.split(':'); F4T[k] = +v; }   /* FIGHT4BAL1: fight4 TUNE switches for a whole table */
+ import { oddsBot } from './fight4_bots.mjs';
+ const arg = Object.fromEntries(process.argv.slice(2).map((x) => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1)]; }));
+ if (+(arg.r2 ?? 1)) Object.assign(PT, ROUND2);   /* PLANWATCH2: round 2 is the default; r2=0 = the round-1 rules */
+@@ -20,7 +21,10 @@ export function bout(meId, himId, meSide, himSide, s, c, hooks) { if (typeof meS
+ // my plan against a field: every field plan, both corners, n bouts each (common seeds base..)
+ export function vsField(meId, mySide, field, nEach, base) { let w = 0, m = 0; for (let f = 0; f < field.length; f++) for (let j = 0; j < nEach; j++) { const c = j % 2, s = base + f * 1000 + j; w += bout(meId, field[f].id, typeof mySide === 'function' ? mySide(s) : mySide, { plan: field[f] }, s, c).w; m++; } return w / m; }
+ // (PLANWATCH3) nobjab=1: Silk's body jab taken out of his rows (a jab instead) - the fight4 balance item measured apart
+-const noB = (p) => ((+arg.nobjab === 1 && p.id === 'silk') || +arg.nobjab === 2 ? JSON.parse(JSON.stringify(p).replaceAll('"bjab"', '"jab"')) : p);
++const noB = (p) => ((+arg.nobjab === 1 && p.id === 'silk') || +arg.nobjab === 2 ? JSON.parse(JSON.stringify(p).replaceAll('"bjab"', '"jab"')) : +arg.nobjab === 3 && p.id === 'silk' ? swapB(p) : p);
++/* FIGHT4BAL1 nobjab=3: Silk's body jab replaced by the first of jab / stiff / cross NOT already in that combination (nobjab=1 made 'jab, bjab, stiff' into 'jab, jab, stiff', which is illegal and shrank to one jab) */
++function swapB(p) { const q = JSON.parse(JSON.stringify(p)), fix = (a) => { if (!a || !Array.isArray(a.combo)) return; a.combo = a.combo.map((c) => (c === 'bjab' ? [...(F4T.outBody ? ['bcross'] : []), 'jab', 'stiff', 'cross'].find((x) => !a.combo.includes(x)) : c)); };
++  for (const r of Object.values(q.rows || {})) { fix(r.a); fix(r.b); } return q; }
+ const fieldOf = (vs, extra = []) => (vs === 'all' ? [...IDS.flatMap((i) => FIELD[i]), ...extra] : [...FIELD[vs], ...extra.filter((p) => p.id === vs)]);
+ function climb(me, field, iters, nEach, r, tb = 5000) { let cur = null, cv = -1; const cands = [...FIELD[me], ...Array.from({ length: 16 }, () => randomPlan(me, r))];
+   for (const p of cands) { const v = vsField(me, { plan: p }, field, nEach, tb); if (v > cv) { cv = v; cur = p; } }
+diff --git a/a/fight4_rules_scratch.mjs b/b/fight4_rules_scratch.mjs
+index af1c8de..51ad2fa 100644
+--- a/a/fight4_rules_scratch.mjs
++++ b/b/fight4_rules_scratch.mjs
+@@ -67,7 +67,7 @@ export const TUNE = {
+   /* A DEFENCE CARD FOR THE LEADER (S589, owner: 'why i do not have any defense cards ?'): leadGuard 1 = the man who leads may play GUARD - one of his cards, 1 stamina.
+      For that exchange the other man's Trade / fire-back punch has to get through his guard (his block % - coverPen, head or body; it wears his guard). It does not stop the counter after a punch of his was slipped.
+      The other man sees it. 0 = the leader has no defence (S587). */
+-  leadGuard: 1, guardW: 0, guardCost: 1, guardHit: 0, guardP: 0, guardLead: 0, guardFade: 10,   /* GUARD2 ON (S596, docs/GUARD2_RESULT.md): no punch limit; the Guard fades 10 a punch after the first (guardP 2 -> 0) */   /* guardP 2 ON since S590 (measured, ops/research/FIGHT4_S590.md): the Guard goes with two punches at most - Silk v Iron 62.5 -> 55.0 / 55.5, styles 52.0 / 48.0 / 50.2 and 54.2 / 45.8 / 50.2 with seeing red. S590 tune switches: guardCost N = the Guard card costs N stamina; guardHit N = with his guard up the leader's own punches are N points less likely to hit (one hand stays home); guardP N = the Guard goes with N punches at most (0 = any). GUARD2 (S596): guardLead 1 = with the Guard up only LEAD-hand punches (card field hand), any number; guardFade N = the Guard stops N points less for each punch of the combination after the first */     /* leadGuard ON since S589 ON THE OWNER'S WORD, with one pairing OUT on the one-step bot: styles 55.5 / 46.0 / 49.2 (Silk v Iron 62.5, bar 60) and 52.8 / 48.0 / 49.5; guardW 10 did not move it (61.2). Tune first in S590. */   /* guardW N: the leader's guard is N points worse for each weight above light (a medium trade -N, a heavy one -2N: a big punch crashes through hands that are busy punching) */
++  leadGuard: 1, guardW: 0, guardCost: 1, guardHit: 0, guardP: 0, guardLead: 0, guardFade: 10, bodyNext: 0, lowCounter: 0,   /* FIGHT4BAL1 (OFF): bodyNext 1 = 'after the body punch' helps only the next punch (as 'behind the jab'); lowCounter 1 = a light body punch that is blocked opens his counter window (the head came down) */   /* GUARD2 ON (S596, docs/GUARD2_RESULT.md): no punch limit; the Guard fades 10 a punch after the first (guardP 2 -> 0) */   /* guardP 2 ON since S590 (measured, ops/research/FIGHT4_S590.md): the Guard goes with two punches at most - Silk v Iron 62.5 -> 55.0 / 55.5, styles 52.0 / 48.0 / 50.2 and 54.2 / 45.8 / 50.2 with seeing red. S590 tune switches: guardCost N = the Guard card costs N stamina; guardHit N = with his guard up the leader's own punches are N points less likely to hit (one hand stays home); guardP N = the Guard goes with N punches at most (0 = any). GUARD2 (S596): guardLead 1 = with the Guard up only LEAD-hand punches (card field hand), any number; guardFade N = the Guard stops N points less for each punch of the combination after the first */     /* leadGuard ON since S589 ON THE OWNER'S WORD, with one pairing OUT on the one-step bot: styles 55.5 / 46.0 / 49.2 (Silk v Iron 62.5, bar 60) and 52.8 / 48.0 / 49.5; guardW 10 did not move it (61.2). Tune first in S590. */   /* guardW N: the leader's guard is N points worse for each weight above light (a medium trade -N, a heavy one -2N: a big punch crashes through hands that are busy punching) */
+   /* FEINT1 (S593, owner: 'where is the feint card ?'; OFF): feint 1 = a plan may open with a FEINT - its first card is SHOWN as that punch but not thrown (costs feintCost, not the punch's cost; at least one real punch follows).
+      A Slip or Roll BITES: feintOpen 1 = the next punches meet no defence; feintOpen 2 = his slip / roll at -feintPen against them. A Block holds, a Trade or Clinch goes on as usual. feintCap N = N feints a round for each man (0 = any). */
+   feint: 1, feintCost: 1, feintOpen: 2, feintPen: 15, feintCap: 1,
+@@ -193,7 +193,7 @@ function knockdown(G, k, note = '') { const f = G.f[k], o = G.f[1 - k], cur = G.
+   if (G.kds[k] >= TUNE.kdWin) { G.over = true; G.winner = k; G.how = `${TUNE.kdWin} knockdowns`; say(G, `${f.n} wins by ${G.how}`, { end: 1 }); } }
+ // one punch, dice in view. lead = it is a punch of the leader's combination (it meets the answer).
+ function punch(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c = CARDS[id], cur = G.cur, me = k === cur.k ? 'L' : 'D';
+-  const od = odds(G, k, id, { ...ctx, ...(k !== cur.k && cur.guard && !ctx.counter && !ctx.def ? { def: { t: 'cover', lead: 1 } } : {}), prevJab: cur.prevJab[k], bodyHit: cur.bodyHit[k] });   /* the leader's guard meets a trade or a fire-back, not a counter */ if (!ctx.paid) f.st = Math.max(0, f.st - c.cost - (ctx.press ? TUNE.pressCost : 0)); cur.prevJab[k] = 0; cur.justHurt = 0;
++  const od = odds(G, k, id, { ...ctx, ...(k !== cur.k && cur.guard && !ctx.counter && !ctx.def ? { def: { t: 'cover', lead: 1 } } : {}), prevJab: cur.prevJab[k], bodyHit: cur.bodyHit[k] });   /* the leader's guard meets a trade or a fire-back, not a counter */ if (!ctx.paid) f.st = Math.max(0, f.st - c.cost - (ctx.press ? TUNE.pressCost : 0)); cur.prevJab[k] = 0; if (TUNE.bodyNext) cur.bodyHit[k] = 0; cur.justHurt = 0;
+   stat(G, 'thrown' + me); f.thrownN = (f.thrownN || 0) + 1; let res, note = '', dealt = 0;
+   if (!od.reach) res = 'short';
+   else { let r = od.stop ? roll(G) : 0;
+@@ -244,7 +244,8 @@ export function advance(G) { const cur = G.cur, k = cur.k, o = 1 - k;
+     const id = cur.combo[cur.i]; if (CARDS[id].cost > G.f[k].st) { say(G, `${G.f[k].n} is too tired to go on`, { note: 1 }); break; }
+     cur.i++; const res = punch(G, k, id, { def: a, first: cur.i === 1 }); if (G.over || cur.ended || cur.win) continue;
+     const more = cur.i < cur.combo.length, fo = G.f[o];
+-    if ((res === 'slipped' && CARDS[id].w >= TUNE.counterMinW) || (TUNE.backCounter && res === 'short' && cur.ans && cur.ans.t === 'back')) {   /* backCounter (S590): he stepped back and the punch fell short - the same counter window as after a slip, with the punches that reach from where he now stands */ const sh = res === 'short', opts = payable(G, o).filter((x) => CARDS[x].w <= (sh ? Math.min(TUNE.counterW, TUNE.backCounter) : TUNE.counterW)).map((x) => ({ t: 'counter', id: x, ...(sh ? { short: 1 } : {}) })); if (TUNE.slipEnd && !sh) cur.slipEnded = 1; if (opts.length) return openWindow(G, o, 'counter', [...opts, { t: 'stay' }]); if (cur.slipEnded) { cur.ended = 'slip'; if (more) say(G, `${fo.n} made him miss: the combination is over`, { note: 1 }); } }
++    if ((res === 'slipped' && CARDS[id].w >= TUNE.counterMinW) || (TUNE.lowCounter === 1 && res === 'blocked' && CARDS[id].zone === 'body' && CARDS[id].w === 1) || (TUNE.backCounter && res === 'short' && cur.ans && cur.ans.t === 'back')) {   /* backCounter (S590): he stepped back and the punch fell short - the same counter window as after a slip, with the punches that reach from where he now stands */ const sh = res === 'short', opts = payable(G, o).filter((x) => CARDS[x].w <= (sh ? Math.min(TUNE.counterW, TUNE.backCounter) : TUNE.counterW)).map((x) => ({ t: 'counter', id: x, ...(sh ? { short: 1 } : {}) })); if (TUNE.slipEnd && !sh && res === 'slipped') cur.slipEnded = 1; if (opts.length) return openWindow(G, o, 'counter', [...opts, { t: 'stay' }]); if (cur.slipEnded) { cur.ended = 'slip'; if (more) say(G, `${fo.n} made him miss: the combination is over`, { note: 1 }); } }
++    else if (TUNE.lowCounter === 2 && res === 'blocked' && CARDS[id].zone === 'body' && CARDS[id].w === 1) { cur.slipEnded = 1; cur.ended = 'slip'; if (more) say(G, `${fo.n} took it on the elbow: the combination is over`, { note: 1 }); }   /* FIGHT4BAL1 lowCounter 2: a light body punch that is blocked ends the combination and the lead goes to him (no counter) */
+     else if ((TUNE.hurtWin ? (res === 'hit' || res === 'crit') && CARDS[id].w >= 2 && (CARDS[id].zone === 'head' ? hurtHead(fo) : hurtBody(fo)) : res === 'crit' || cur.justHurt) && more) { const opts = [];
+       if (fo.st >= 1 && !fo.broken && fo.gm > 0 && a.t !== 'cover') opts.push({ t: 'cover' }); if (dist(G) <= 2 && fo.st >= TUNE.clinchCost && a.t !== 'clinch') opts.push({ t: 'clinch' });
+       if (a.t !== 'trade') for (const x of payable(G, o).slice(0, 3)) opts.push({ t: 'fire', id: x });
+diff --git a/a/fight4_bots_scratch.mjs b/b/fight4_bots_scratch.mjs
+index ed4c15c..04b48d1 100644
+--- a/a/fight4_bots_scratch.mjs
++++ b/b/fight4_bots_scratch.mjs
+@@ -6,7 +6,7 @@
+ //  random: any legal option. LINES: fixed never-thinking lines (the floor: under 10% or the choices do not matter).
+ // It never reads the hidden punches: every look-ahead of the defender replaces them with its own guess first.
+ import { CARDS, TUNE, RING, rngOf, dist, onRopes, stepsOf, punchesAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, dmgOf, seenKey, reaches, distAt, hurtHead, hurtBody, slipCost } from './fight4_rules.mjs';
+-export const BOT = { coast: 0, shell: 0, N: 60, K: 6, M: 6, noise: 0.1, lead: 4, kd: 12, pos: 0.3, ropes: 2, pts: 2, prior: 1, see: 4, pb: 1, pr: 1, gen: 8, genR: 0, trust: 2, posSample: 0, posNext: 0, posTurn: 0, stVal: 0, breathVal: 0, ded: 15 };   /* gen 8, genR 0, trust 2 since S589 (measured, ops/research/FIGHT4HOLE_S589.md): the bot carries 'he blocks where the first punch goes' over to every kind of first punch (gen), not 'he makes the right read' (genR: with it the counter-puncher fell to 41% on the two-step bot), and the two-step bot leans on his habits once its model of him keeps missing (trust). A man who blocks the shown place every time: 65-88% v the pressure fighter before, 46-64% now. see (S588): what he answered to THIS kind of first punch counts `see` times what he answered overall (0 = the S587 bot, which a man who always blocks where the first punch goes beat 80-95% as the pressure fighter's opponent) */
++export const BOT = { coast: 0, shell: 0, N: 60, K: 6, M: 6, noise: 0.1, lead: 4, kd: 12, pos: 0.3, ropes: 2, pts: 2, prior: 1, see: 4, pb: 1, pr: 1, gen: 8, genR: 0, trust: 2, posSample: 0, posNext: 0, posTurn: 0, stVal: 0, breathVal: 0, ded: 15, genFade: 0 };   /* gen 8, genR 0, trust 2 since S589 (measured, ops/research/FIGHT4HOLE_S589.md): the bot carries 'he blocks where the first punch goes' over to every kind of first punch (gen), not 'he makes the right read' (genR: with it the counter-puncher fell to 41% on the two-step bot), and the two-step bot leans on his habits once its model of him keeps missing (trust). A man who blocks the shown place every time: 65-88% v the pressure fighter before, 46-64% now. see (S588): what he answered to THIS kind of first punch counts `see` times what he answered overall (0 = the S587 bot, which a man who always blocks where the first punch goes beat 80-95% as the pressure fighter's opponent) */
+ // where he stands: what his three best punches from here are worth, less what the other man's are (a one-step look-ahead cannot see the next exchange's range)
+ const threat = (G, k) => punchesAt(G, k, dist(G)).map((id) => (dmgOf(G.f[k], CARDS[id]) * CARDS[id].hit) / 100).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
+ const pos = (G, k) => threat(G, k) - threat(G, 1 - k);
+@@ -149,8 +149,8 @@ function some(list, n, r) { if (list.length <= n) return list; const a = [...lis
+ const rightOf = (line) => (line === 'straight' ? 'slip' : line === 'hook' ? 'roll' : '');
+ // the pattern across kinds (S589, BOT.gen): how often he blocked WHERE THE FIRST PUNCH WENT, and how often he made the right read of its line, against every OTHER kind of first punch he was shown
+ export function pattern(see, sk0) { let bz = 0, rr = 0; for (const sk in see) { if (sk === sk0) continue; const [zone, line] = sk.split(':'); bz += see[sk]['block:' + zone] || 0; rr += see[sk][rightOf(line)] || 0; } return [bz, rr]; }
+-export function habitAnswer(C, u) { const o = 1 - C.cur.k, A = answers(C), h = C.hab[o].ans, sk0 = seenKey(C.cur.combo[0]), hs = (BOT.see && C.hab[o].see[sk0]) || {}, keys = [...new Set(A.map(ansKey))], c0 = CARDS[C.cur.combo[0]], right = rightOf(c0.line), [bz, rr] = BOT.gen || BOT.genR > 0 ? pattern(C.hab[o].see, sk0) : [0, 0],
+-    w = keys.map((kk) => (h[kk] || 0) + BOT.see * (hs[kk] || 0) + (kk === 'block:' + c0.zone ? BOT.gen * bz : kk === right ? (BOT.genR < 0 ? BOT.gen : BOT.genR) * rr : 0) + BOT.prior * (kk === 'block:' + c0.zone ? BOT.pb : kk === right ? BOT.pr : 1)),   /* pb / pr (S588): before he has shown a habit, the bot expects a sensible man - one who blocks where the first punch goes (pb) or makes the right read of its line (pr) - more often than any other answer */ tot = w.reduce((a, b) => a + b, 0);
++export function habitAnswer(C, u) { const o = 1 - C.cur.k, A = answers(C), h = C.hab[o].ans, sk0 = seenKey(C.cur.combo[0]), hs = (BOT.see && C.hab[o].see[sk0]) || {}, keys = [...new Set(A.map(ansKey))], c0 = CARDS[C.cur.combo[0]], right = rightOf(c0.line), [bz, rr] = BOT.gen || BOT.genR > 0 ? pattern(C.hab[o].see, sk0) : [0, 0], gf = BOT.genFade ? 1 / (1 + BOT.genFade * Object.values(hs).reduce((a, b) => a + b, 0)) : 1,   /* FIGHT4BAL1 genFade: the guess from his OTHER answers fades as he shows his answer to THIS first punch (a man who always blocks high is not read as 'blocks where it goes' once he has met the body jab) */
++    w = keys.map((kk) => (h[kk] || 0) + BOT.see * (hs[kk] || 0) + gf * (kk === 'block:' + c0.zone ? BOT.gen * bz : kk === right ? (BOT.genR < 0 ? BOT.gen : BOT.genR) * rr : 0) + BOT.prior * (kk === 'block:' + c0.zone ? BOT.pb : kk === right ? BOT.pr : 1)),   /* pb / pr (S588): before he has shown a habit, the bot expects a sensible man - one who blocks where the first punch goes (pb) or makes the right read of its line (pr) - more often than any other answer */ tot = w.reduce((a, b) => a + b, 0);
+   let x = u * tot, key = keys[keys.length - 1]; for (let i = 0; i < keys.length; i++) { x -= w[i]; if (x < 0) { key = keys[i]; break; } }
+   const same = A.filter((a) => ansKey(a) === key); return same[Math.floor(u * 997) % same.length]; }
+ // the hidden punches, drawn from his habits (what he threw after what) - first punch and count are what the defender sees

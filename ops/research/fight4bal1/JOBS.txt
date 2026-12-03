@@ -1,0 +1,13 @@
+# FIGHT4BAL1 runs (cwd E:/FightCamp/wt_tmp/FIGHT4BAL1/core unless pw; logs in E:/FightCamp/wt_tmp/FIGHT4BAL1)
+node fight4_habits.mjs n=60 seed=30..33 only=jabber,plain                      > c1_L1_s*.log
+node fight4_habits.mjs n=120 seed=34..37 only=plain | only=jabber              > c2_plain_s*.log / c2_jab_s*.log   (paired dice)
+node fight4_habits.mjs n=50 seed=30..33 base=2 only=jabber | only=plain        > c3_L2jab_s*.log / c3_L2plain_s*.log
+node fight4_habits.mjs n=60 seed=30..33 only=jabber|plain tune=cJab:0          > h_cj0_*.log
+node fight4_bal1.mjs n=30 seed=30..33 [drop=silk:bjab] [tune=cBody:0|bodyNext:1|lowCounter:1|bodyNext:1,lowCounter:1] > b_*.log, i_base_*.log
+node fight4_sim.mjs n=30 seed=30..33 level=1 lines=1 [tune=...]  /  level=2 lines=0   > r_<arm>_L1/L2_s*.log  (arms off, lc, lc2, ob, lcg0, lcpb0, g0, lcf1, lcf05, lc2f1, f1)
+node fight4_sim.mjs n=30 seed=30..33 level=1 lines=1 split=1 [tune=...]               > r_s<arm>_L1_s*.log
+node fight4_habits.mjs n=60 seed=30..33 only=jabber|plain [tune=lowCounter:2|outBody:1] > rh_<arm>_*.log
+# career (cwd pw/proto/twohands/core)
+node plan4_sim.mjs mode=ctable src=s595_plan4c/k50t6 dir=fb/<world> seed=<41,42 | 47,48> nT=30 me=<silk|iron|ghost> nobjab=<0|1|3> tune=skill:0.5 [ftune=...]
+node plan4_sim.mjs mode=career dir=fb/career seed=61 worlds="k50:41,42;k50nb1:47,48;k50nb3:47,48"   > career_fb.log
+  worlds lc/lcnb3, bnlc/bnlcnb3 (career_fb2), lc2/lc2nb3 (career_fb3), ob/obnb3 (career_fb4)

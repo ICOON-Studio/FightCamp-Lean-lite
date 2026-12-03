@@ -257,8 +257,10 @@
    "seat": "claude console",
    "started": "2026-12-03T05:27",
    "eta": "~2 h",
-   "status": "running",
-   "brief": "ops/research/TASK_FIGHT4BAL1.md"
+   "status": "landed",
+   "brief": "ops/research/TASK_FIGHT4BAL1.md",
+   "landed": "2026-12-03T09:01",
+   "note": "outBody ON = ops/research/fight4bal1/outbody_on.patch, port after FEINTANY2"
   },
   "THINKLIFE3": {
    "title": "Fighters alive while you think, round 3: our own video critic, then 7/10 (step cut, circling)",
@@ -284,6 +286,14 @@
    "eta": "~2.5 h",
    "status": "running",
    "brief": "ops/research/TASK_THINKLIFE4.md"
+  },
+  "SETUP3": {
+   "title": "Setting up moves (the mark), round 3: measured against a no-habit control, then a bigger payoff",
+   "seat": "claude console",
+   "started": "2026-12-03T09:01",
+   "eta": "~2 h",
+   "status": "running",
+   "brief": "ops/research/TASK_SETUP3.md"
   }
  },
  "codex_budget": {

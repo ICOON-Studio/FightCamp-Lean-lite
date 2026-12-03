@@ -1,0 +1,39 @@
+diff --git a/proto/twohands/core/fight4_rules.mjs b/proto/twohands/core/fight4_rules.mjs
+index af1c8de..676d0a3 100644
+--- a/proto/twohands/core/fight4_rules.mjs
++++ b/proto/twohands/core/fight4_rules.mjs
+@@ -37,7 +37,7 @@ export const TUNE = {
+      counterLead 0: a counter no longer takes the lead (a crit still does); walkThrough 2: only when EVERY punch was blocked; leadMore 1: the lead to the man who landed more, level = it changes hands
+      (2: the leader keeps it only when more of his punches landed than were stopped); outBody 1: the out-fighter has a Body Cross; hurtWin 1: the hurt window opens on a medium / heavy punch landing on a hurt target;
+      wide N: a round won by N clean punches is 10-8; tie 2: level cards go to clean punches over the bout, then damage. */
+-  blockPay: 0, landBack: 0, clinchNoBack: 2, clinch2: 0, slipFirst: 0, counterLead: 1, leadMore: 0, outBody: 0, hurtWin: 0, wide: 0,
++  blockPay: 0, landBack: 0, clinchNoBack: 2, clinch2: 0, slipFirst: 0, counterLead: 1, leadMore: 0, outBody: 1, hurtWin: 0, wide: 0,
+   /* the guard as a real cap on blocking (S588: a man who always blocks where the first punch goes beat the pressure fighter 80-95%): breakLead 1: the man who BREAKS a guard keeps the lead;
+      breakStay N: a broken guard stays broken for N more exchanges (no block, his crit +10); blockW N: a block is N points worse for each weight above light (a heavy punch drives through);
+      shortLead 1: a combination that fell short entirely hands the lead over (step back's own payoff). */
+diff --git a/scripts/rules/fight4/F4Data.gd b/scripts/rules/fight4/F4Data.gd
+index 2410404..f61e9bc 100644
+--- a/scripts/rules/fight4/F4Data.gd
++++ b/scripts/rules/fight4/F4Data.gd
+@@ -35,7 +35,7 @@ const TUNE := {
+ 	"cJab": 10, "cBody": 10, "cCounter": 15, "cCounterTrait": 5, "cHurt": 10, "cGassed": 10, "cRopes": 10, "cTrade": 15, "cBroken": 10, "cWrong": 10, "cPress": 10,
+ 	"wrongDmg": 2, "pressCost": 1, "bank": 1, "breathe": 4, "bodyDrain": 3,
+ 	"judge": 2, "kdWin": 3, "kdChin": 12, "kdLight": 0, "counterW": 2, "counterMinW": 1, "tie": 1, "clinchLead": 0, "jabLead": 1, "walkThrough": 1, "heavyMiss": 1,
+-	"blockPay": 0, "landBack": 0, "clinchNoBack": 2, "clinch2": 0, "slipFirst": 0, "counterLead": 1, "leadMore": 0, "outBody": 0, "hurtWin": 0, "wide": 0,
++	"blockPay": 0, "landBack": 0, "clinchNoBack": 2, "clinch2": 0, "slipFirst": 0, "counterLead": 1, "leadMore": 0, "outBody": 1, "hurtWin": 0, "wide": 0,
+ 	"breakLead": 0, "breakStay": 0, "blockW": 0, "shortLead": 0,
+ 	"stCap": 0, "fresh": 0, "leadCrit": 0,
+ 	"redDmg": 15, "redHit": 10,
+diff --git a/proto/twohands/core/fight4_check.mjs b/proto/twohands/core/fight4_check.mjs
+index c795194..a9e3ef4 100644
+--- a/proto/twohands/core/fight4_check.mjs
++++ b/proto/twohands/core/fight4_check.mjs
+@@ -90,7 +90,7 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
+   t('walkThrough 2: he walks in only when every punch was blocked', walked() === 2 && sw({ walkThrough: 2 }, walked) === 3);
+   const half = () => { const G = at(2); dice(G, [1, 99, 50]); setLead(G, { step: 'none', combo: ['jab', 'cross'] }); setAnswer(G, { t: 'block', zone: 'head' }); return G.lead; };
+   t('leadMore: one landed, one stopped - 1 keeps the lead, 2 hands it over', half() === 0 && sw({ leadMore: 1 }, half) === 0 && sw({ leadMore: 2 }, half) === 1);
+-  t('outBody: only the out-fighter gets the Body Cross', !newGame('silk', 'iron', 1).f[0].list.includes('bcross') && sw({ outBody: 1 }, () => { const G = newGame('silk', 'iron', 1); return G.f[0].list.includes('bcross') && !G.f[1].list.includes('bcross'); }));
++  t('outBody ON (FIGHT4BAL1): only the out-fighter gets the Body Cross; outBody 0 takes it away', newGame('silk', 'iron', 1).f[0].list.includes('bcross') && !newGame('silk', 'iron', 1).f[1].list.includes('bcross') && sw({ outBody: 0 }, () => !newGame('silk', 'iron', 1).f[0].list.includes('bcross')));
+   const hurtW = (combo) => { const G = at(2); G.f[1].head = Math.floor(G.f[1].headMax * TUNE.hurt); dice(G, [50]); setLead(G, { step: 'none', combo }); setAnswer(G, { t: 'none' }); return G.phase === 'react' && G.win.kind === 'hurt'; };
+   t('hurtWin: a medium punch on a hurt head opens the window, a light one does not', !hurtW(['cross', 'jab']) && sw({ hurtWin: 1 }, () => hurtW(['cross', 'jab']) && !hurtW(['jab', 'cross'])));
+   const roundEnd = () => { const G = at(2); G.ex = TUNE.exch - 1; G.roundDealt = [7, 0]; setLead(G, { step: 'none', combo: [] }); return G.score[1]; };
