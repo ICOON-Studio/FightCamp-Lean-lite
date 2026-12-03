@@ -27,6 +27,20 @@ const TAKES := {
 	"fidget3": ["pro_idle_fidget_v3", 0.0, "fidget", [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.92, 2.04]],
 	"weave_l": ["pro_left_weave", 0.0, "defence", [0.0, 0.08, 0.16, 0.24, 0.32, 0.40, 0.48, 0.56, 0.64, 0.72, 0.80, 0.88, 1.0, 1.12]],
 	"weave_r": ["pro_right_weave", 0.0, "defence", [0.0, 0.08, 0.16, 0.24, 0.32, 0.40, 0.48, 0.56, 0.64, 0.72, 0.80, 0.88, 1.0, 1.12]],
+	# THINKLIFE2 (S596 critic: "no reaction when the other paws"): the start of a cover and of a pull, 3 pictures out and home
+	"flinch": ["pro_idle_to_block", 0.2, "defence", [0.0, 0.06, 0.12, 0.18, 0.26, 0.36, 0.48]],
+	"pull": ["pro_back_dodge", 0.18, "defence", [0.0, 0.06, 0.12, 0.18, 0.26, 0.36, 0.48]],
+}
+## THINKLIFE2 (S596 critic: "feet bolted, no micro-steps"): the step takes (pics2d_anim_more STEPS) done by BOTH men at once,
+## each cut to his own layer - row -> [step, the range it ends on (m in from Long), ranged (pics2d_anim_more._step_run)].
+## The ring chains two (in then back out, or out then back in), so a man always comes back to his range's spot.
+const STEPRUNS := {
+	"in3": ["step_in", 0.0, false],        # from a step outside Long onto Long
+	"in2": ["step_in", RANGE_MID_M, true],   # Long -> Mid
+	"in1": ["step_in", RANGE_INSIDE_M, true],   # Mid -> Close
+	"out4": ["back_off", 0.0, false],      # Long -> a step outside
+	"out3": ["back_off", RANGE_LONG_M, true],   # Mid -> Long
+	"out2": ["back_off", RANGE_MID_M, true],    # Close -> Mid
 }
 ## the rhythm loops: cycle s, pictures, and the wave of each part over one cycle p = 0..TAU (metres / degrees):
 ## up = the hips rise onto the toes, dip = the knees bend, heel = the heels lift (the toes stay), sway = forward (+) / back,
@@ -36,6 +50,11 @@ const LOOPS := {
 	"hop": {"cycle": 0.46, "n": 10, "up": 0.03, "dip": 0.03, "heel": 0.035, "sway": 0.015, "roll": 3.0, "nod": 2.0},
 	"stalk": {"cycle": 1.0, "n": 16, "up": 0.0, "dip": 0.018, "heel": 0.0, "sway": 0.05, "roll": 4.5, "nod": 3.0},
 	"sit": {"cycle": 1.5, "n": 12, "up": 0.0, "dip": 0.015, "heel": 0.0, "sway": -0.015, "roll": 2.0, "nod": -2.5},
+	# THINKLIFE2 (the brief: "tired men slow to ~1.2 bounces a second and drop the lead hand a little"): drop = rad the lead
+	# upper arm hangs lower (~0.2 rad = the glove ~9 cm down), breathing deeper
+	"hopt": {"cycle": 0.83, "n": 14, "up": 0.018, "dip": 0.028, "heel": 0.02, "sway": 0.012, "roll": 2.5, "nod": 2.0, "drop": 0.28},
+	"stalkt": {"cycle": 1.4, "n": 16, "up": 0.0, "dip": 0.022, "heel": 0.0, "sway": 0.035, "roll": 3.5, "nod": 2.5, "drop": 0.28},
+	"sitt": {"cycle": 1.9, "n": 14, "up": 0.0, "dip": 0.024, "heel": 0.0, "sway": -0.015, "roll": 2.0, "nod": -3.0, "drop": 0.28},
 }
 ## S596 video critic on the first loops (6 / 8 / 8 pictures, hop 2.2 cm): "a 3-pose ping-pong bounce", "~7 updates a second read
 ## as stutter", "head, torso, hips and gloves move as one rigid brick", "no heel lift": more pictures a cycle (10 / 16 / 12, 20-24
@@ -55,6 +74,8 @@ class Life extends Bob:
 	var chest := -1
 	var neck := -1
 	var toes: Array = []     # [left, right] toe bones (-1 none)
+	var drop := 0.0          # THINKLIFE2: rad the lead upper arm hangs lower (tired)
+	var arm := [-1, -1]      # [LeftUpperArm, LeftLowerArm]
 
 	func _process_modification() -> void:
 		var skel := get_skeleton()
@@ -81,6 +102,11 @@ class Life extends Bob:
 			_turn(skel, chest, up_n, roll)
 		if nod != 0.0 and neck >= 0 and fwd_s != Vector3.ZERO:
 			_turn(skel, neck, fwd_s.cross(up_n).normalized(), -nod)
+		if drop != 0.0 and int(arm[0]) >= 0 and int(arm[1]) >= 0:   # the upper arm turned toward straight down
+			var dir := (skel.get_bone_global_pose(arm[1]).origin - skel.get_bone_global_pose(arm[0]).origin).normalized()
+			var ax := dir.cross(-up_n)
+			if ax.length() > 1e-4:
+				_turn(skel, arm[0], ax.normalized(), drop)
 		seen = [xf * skel.get_bone_global_pose(head).origin, xf * skel.get_bone_global_pose(toes[0] if int(toes[0]) >= 0 else legs[0][2]).origin,
 			xf * skel.get_bone_global_pose(toes[1] if int(toes[1]) >= 0 else legs[1][2]).origin]
 
@@ -157,6 +183,7 @@ func _run() -> void:
 		b.chest = skel.find_bone("Chest")
 		b.neck = skel.find_bone("Neck")
 		b.toes = [skel.find_bone("LeftToes"), skel.find_bone("RightToes")]
+		b.arm = [skel.find_bone("LeftUpperArm"), skel.find_bone("LeftLowerArm")]
 		for leg in [["LeftUpperLeg", "LeftLowerLeg", "LeftFoot"], ["RightUpperLeg", "RightLowerLeg", "RightFoot"]]:
 			b.legs.append((leg as Array).map(func(n): return skel.find_bone(str(n))))
 		skel.add_child(b)
@@ -167,6 +194,9 @@ func _run() -> void:
 	for key in TAKES:
 		if _want("life_" + str(key)):
 			await _take_run(str(key), "life_" + str(key))
+	for key in STEPRUNS:
+		if _want("life_" + str(key)):
+			await _step_both(str(key), "life_" + str(key))
 	_finish()
 
 
@@ -177,6 +207,7 @@ func _life_off() -> void:
 		b.heel = 0.0
 		b.roll = 0.0
 		b.nod = 0.0
+		b.drop = 0.0
 
 
 ## one rhythm picture at time t: each man the same wave (each is cut into his own layer; the ring sets the phases)
@@ -196,6 +227,7 @@ func _life_at(L: Dictionary, t: float) -> void:
 		b.sway = b.fwd * float(L.sway) * (s if float(L.sway) > 0.0 else c)
 		b.roll = deg_to_rad(float(L.roll)) * sin(p - LAG)
 		b.nod = deg_to_rad(float(L.nod)) * (sin(p - LAG) if float(L.nod) > 0.0 else 0.5 * (1.0 - cos(p - LAG)))
+		b.drop = float(L.get("drop", 0.0)) * (0.85 + 0.15 * c)   # the hand sags a little more as he breathes in
 
 
 func _loop_run(key: String, name: String) -> void:
@@ -272,3 +304,62 @@ func _take_run(key: String, name: String) -> void:
 				stage.v2.guard(who)])
 		return ev
 	await _solo(name, clip, T[3], build)
+
+
+## THINKLIFE2: a step take by both men at once (pics2d_anim_more._step_run's carry, for each man): the take played on the
+## spot, each body carried along the line by the share of its hip travel made so far; each man cut to his own layer.
+func _step_both(key: String, name: String) -> void:
+	var S: Array = STEPRUNS[key]
+	var skey := str(S[0])
+	var clip: String = STEPS[skey][0]
+	if not _has(0, clip) or not _has(1, clip):
+		return
+	var ap: AnimationPlayer = stage.boxers[0]["ap"]
+	var way := float(STEPS[skey][1])
+	var dist := float(STEPS[skey][2])
+	var end_in := float(S[1])
+	var froms: Array = []
+	var toward: Array = []
+	for who in 2:
+		toward.append(axis * (1.0 if who == 0 else -1.0))
+		var from: Vector3 = home_t[who].origin - ((toward[who] as Vector3) * dist if way > 0.0 else Vector3.ZERO)
+		if bool(S[2]):
+			var ins := [RANGE_LONG_M, RANGE_MID_M, RANGE_INSIDE_M]
+			var at := ins.find(end_in)
+			var start_in: float = end_in - way * dist
+			if at >= 0:
+				start_in = float(ins[at - 1]) if way > 0.0 and at > 0 else (float(ins[at + 1]) if way < 0.0 and at < 2 else start_in)
+			from = home_t[who].origin + (toward[who] as Vector3) * start_in
+		froms.append(from)
+	var start_in0: float = (froms[0] as Vector3 - home_t[0].origin).dot(toward[0])
+	var travel: float = absf(end_in - start_in0) if bool(S[2]) else float(STEPS[skey][2])
+	var path := RootPath.of(ap.get_animation(clip))
+	var len := ap.get_animation(clip).length
+	var times := STEP_T.filter(func(t) -> bool: return float(t) <= len)
+	var span := [1.0]
+	if skey == "back_off" and not path.is_empty() and not times.is_empty():
+		var whole0 := RootPath.at(path, 99.0) - RootPath.at(path, 0.0)
+		if whole0.length() > 0.01:
+			span[0] = clampf((RootPath.at(path, float(times.back())) - RootPath.at(path, 0.0)).dot(whole0) / whole0.length_squared(), 0.5, 1.0)
+	var build := func() -> Array:
+		_life_off()
+		await _home_guard()
+		for who in 2:
+			_node(who).global_position = froms[who]
+		for f in 20:
+			await process_frame
+		return [[0.0, func() -> void:
+			for who in 2:
+				stage.v2._play(who, clip, 0.0, "step", false)]]
+	var each := func(_t: float) -> void:
+		var pos := ap.current_animation_position if str(ap.current_animation) == clip else len
+		var frac := smoothstep(0.17 * len, 0.82 * len, pos)
+		if not path.is_empty():
+			var whole := RootPath.at(path, 99.0) - RootPath.at(path, 0.0)
+			if whole.length() > 0.01:
+				frac = clampf((RootPath.at(path, pos) - RootPath.at(path, 0.0)).dot(whole) / whole.length_squared(), 0.0, 1.0)
+		frac = minf(frac / span[0], 1.0)
+		for who in 2:
+			_node(who).global_position = (froms[who] as Vector3) + (toward[who] as Vector3) * way * travel * frac
+	await _solo(name, clip, times, build, each)
+	print("LIFE_STEP %s: %s carried %.3f m each" % [name, clip, travel])

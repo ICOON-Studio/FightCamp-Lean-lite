@@ -36,9 +36,24 @@ const TEMPO := [0.93, 1.08]            # GuardLife.TEMPO: each man his own rate 
 const NEAREST := {"paw": 3, "jabfeint": 2, "crossfeint": 2, "bodyfeint": 3}
 const SPEED := {"jabfeint": 1.2, "crossfeint": 1.15, "bodyfeint": 1.3, "level": 1.2}   # GuardLife.KINDS speeds
 const SHADOW_EVERY := Vector2(5.0, 9.0)
-const TIRED := 0.34                    # stamina share under which a man only breathes
+const TIRED := 0.30                    # THINKLIFE2 brief: stamina under 30% = the slow tired rhythm, the lead hand down
+const TIRED_ROW := {"hop": "hopt", "stalk": "stalkt", "sit": "sitt"}   # tools/pics2d_life.gd LOOPS: ~1.2 bounces a second
 const HURT := 0.4                      # head share under which he only breathes too (S596 critic: "took a -26 crit, half a second later bounces with the same fresh, carefree tempo")
 const BASE := ["life_hop", "life_stalk", "life_sit"]
+## THINKLIFE2 (S596 critic: "feet bolted, no micro-steps", "no reaction when the other paws"):
+## STEPS: a step and the step back (tools/pics2d_life.gd STEPRUNS, one man a layer), so a man always comes home to his
+## range's spot - the pressure fighter stalks in and back, the out-fighter drifts out and back, the counter-puncher now and
+## then. Rows by the range he stands at: "in" = [step in, step back out], "out" = [step out, step back in]. Never in the
+## first STEP_FIRST s of a wait (the beat most often starts from the spot), never while tired or hurt.
+const STEP := {"press": {"kind": "in", "every": Vector2(4.5, 8.0)}, "out": {"kind": "out", "every": Vector2(4.0, 7.5)},
+	"counter": {"kind": "out", "every": Vector2(7.0, 12.0)}}
+## A step in only from Long: from Mid the one-man step put his glove in the other man's face on the first film (THINKLIFE2).
+const STEP_ROWS := {"in": {3: ["in2", "out3"]}, "out": {3: ["out4", "in3"], 2: ["out3", "in2"], 1: ["out2", "in1"]}}
+const STEP_FIRST := 3.5
+## REACTIONS: a lone paw or feint makes the other man cover (flinch) or pull his head back, 0.1 s after it starts
+const REACT := {"paw": "flinch", "jabfeint": "flinch", "crossfeint": "pull", "bodyfeint": "flinch"}
+const REACT_P := 0.7
+const REACT_AFTER := 0.1
 
 var rows: Dictionary = {}              # row -> [offs, root] (Fight4LifeData)
 var d := 3
@@ -46,8 +61,12 @@ var men: Array = []                    # [blue, red]: {side, style, tired, q: [{
 var rng := RandomNumberGenerator.new()
 var shadow_at := 0.0
 var shadows := 0
+var steps := 0                         # tests: step pairs planned
+var reacts := 0                        # tests: reactions planned
+var _in_shadow := false
 
 
+## state per man: "" | "tired" (the slow loop, the lead hand down) | "hurt" (only breathes) - a bool true reads as "hurt"
 func setup(data: Dictionary, dist: int, styles: Array, tired: Array, seed_v: int) -> void:
 	rows = data
 	d = clampi(dist, 1, 3)
@@ -56,8 +75,11 @@ func setup(data: Dictionary, dist: int, styles: Array, tired: Array, seed_v: int
 	for i in 2:
 		var side: String = ["blue", "red"][i]
 		var st: String = str(styles[i]) if STYLE.has(str(styles[i])) else ["out", "press"][i]
-		var m := {"side": side, "style": st, "tired": bool(tired[i]), "q": [], "end": 0.0, "last": "", "used": {}, "starts": []}
+		var stt: String = ("hurt" if tired[i] else "") if tired[i] is bool else str(tired[i])
+		var m := {"side": side, "style": st, "tired": stt != "", "state": stt, "q": [], "end": 0.0, "last": "", "used": {},
+			"starts": [], "o": 0.0}
 		m.next_move = _r(STYLE[st].every) * (0.5 if i == 0 else 0.8)
+		m.step_at = STEP_FIRST + rng.randf_range(0.0, 3.0) + 1.5 * i
 		_hold(m, rng.randf_range(0.0, 0.12) + 0.07 * i)   # never in step: each starts his rhythm at his own moment
 		men.append(m)
 	shadow_at = _r(SHADOW_EVERY) * 0.6
@@ -75,22 +97,36 @@ func _r(v: Vector2) -> float:
 
 
 func _base_row(m: Dictionary) -> String:
-	var b: String = "life_sit" if m.tired else "life_" + str(STYLE[m.style].base)
+	var b: String = "life_" + str(STYLE[m.style].base)
+	if m.state == "hurt":
+		b = "life_sit"
+	elif m.state == "tired":
+		var t := "life_" + str(TIRED_ROW[str(STYLE[m.style].base)])
+		b = t if rows.has(t + "_" + str(m.side)) else "life_sit"
 	return b + "_" + str(m.side)
 
 
-func _push(m: Dictionary, row: String, speed: float) -> void:
+func _push(m: Dictionary, row: String, speed: float, kind := "") -> void:
 	var offs: Array = []
 	for t in rows[row][0]:
 		offs.append(float(t) / speed)
-	m.q.append({"row": row, "offs": offs, "t0": float(m.end)})
+	var seg := {"row": row, "offs": offs, "t0": float(m.end), "o": float(m.o), "kind": kind}
+	if kind == "step" or kind == "home":   # the man is carried by the step's own track (the row's roots)
+		var r: Array = rows[row][1]
+		var moved: float = float(r[-1]) - float(r[0])
+		if kind == "home":   # the step back lands him ON his spot: what the two tracks miss is spread over the step
+			seg["fix"] = -(float(m.o) + moved)
+			m.o = 0.0
+		else:
+			m.o = float(m.o) + moved
+	m.q.append(seg)
 	var last: float = float(offs[-1]) + (float(offs[-1]) - float(offs[-2]) if offs.size() > 1 else 0.1)
 	m.end = float(m.end) + last
 
 
 ## the plain guard held (the rhythm loop's first picture)
 func _hold(m: Dictionary, s: float) -> void:
-	m.q.append({"row": _base_row(m), "offs": [0.0], "t0": float(m.end), "hold": s})
+	m.q.append({"row": _base_row(m), "offs": [0.0], "t0": float(m.end), "hold": s, "o": float(m.o), "kind": ""})
 	m.end = float(m.end) + s
 
 
@@ -133,18 +169,65 @@ func _do(m: Dictionary, mv: String) -> void:
 	(m.starts as Array).append(float(m.end))
 	if (m.starts as Array).size() > 6:
 		(m.starts as Array).pop_front()
-	_push(m, "life_%s_%s" % [mv, m.side], float(SPEED.get(mv, 1.0)) * (0.85 if m.tired else 1.0))
+	var t0 := float(m.end)
+	_push(m, "life_%s_%s" % [mv, m.side], float(SPEED.get(mv, 1.0)) * (0.85 if m.tired else 1.0), "move")
+	if REACT.has(mv) and not _in_shadow and rng.randf() < REACT_P:
+		_react(men[1 - men.find(m)], t0 + REACT_AFTER, str(REACT[mv]))
+
+
+## the other man answers a paw or a feint: his queue is cut at t (only rhythm there, on his spot) and the reaction goes in
+func _react(B: Dictionary, t: float, kind: String) -> void:
+	var row := "life_%s_%s" % [kind, B.side]
+	if B.tired or not rows.has(row):
+		return
+	while float(B.end) < t:   # his queue does not reach t yet: his rhythm on to there first
+		_push(B, _base_row(B), float(TEMPO[0 if B.side == "blue" else 1]))
+	for s in B.q:
+		if float(s.t0) + float((s.offs as Array)[-1]) + float(s.get("hold", 0.0)) > t and (str(s.kind) != "" or float(s.o) != 0.0):
+			return   # he is in a move or a step then: no reaction
+	while (B.q as Array).size() > 1 and float(B.q[-1].t0) >= t:
+		B.q.pop_back()
+	B.end = t
+	_push(B, row, 1.0, "move")
+	_hold(B, rng.randf_range(0.05, 0.15))
+	B.next_move = maxf(float(B.next_move), float(B.end) + 0.8)
+	reacts += 1
+
+
+## a step and the step back (STEP_ROWS): the man ends on his spot
+func _step(m: Dictionary) -> bool:
+	var k: String = STEP[m.style].kind
+	if not (STEP_ROWS[k] as Dictionary).has(d):
+		return false   # the pressure fighter does not step back to wait: he holds his ground
+	var pr: Array = STEP_ROWS[k][d]
+	for n in pr:
+		if not rows.has("life_%s_%s" % [n, m.side]):
+			return false
+	_push(m, "life_%s_%s" % [pr[0], m.side], 1.0, "step")
+	_push(m, _base_row(m), float(TEMPO[0 if m.side == "blue" else 1]), "")   # one rhythm cycle where the step put him
+	_hold(m, rng.randf_range(0.0, 0.25))
+	_push(m, "life_%s_%s" % [pr[1], m.side], 1.0, "home")
+	steps += 1
+	return true
 
 
 ## fills both men's queues to time t
 func fill(t: float) -> void:
 	if not ok():
 		return
-	if t + 1.0 >= shadow_at and d >= 2 and not men[0].tired and not men[1].tired:
+	if t + 1.0 >= shadow_at and d >= 2 and not men[0].tired and not men[1].tired and _home_after(t + 1.0):
 		_shadow()
 	for m in men:
 		while float(m.end) < t + 1.0:
-			var due: bool = float(m.end) >= float(m.next_move) + (2.0 if m.tired else 0.0)
+			if not m.tired and float(m.end) >= float(m.step_at):
+				if _near_other(m):   # the other man is starting something: the step a moment later
+					m.step_at = float(m.end) + 0.4
+				else:
+					m.step_at = float(m.end) + _r(STEP[m.style].every)
+					if _step(m):
+						m.next_move = maxf(float(m.next_move), float(m.end) + 0.6)
+						continue
+			var due: bool = not m.tired and float(m.end) >= float(m.next_move)
 			if due and _near_other(m):   # the other man is starting something: one more cycle of rhythm first
 				due = false
 				m.next_move = float(m.end) + 0.3
@@ -155,12 +238,17 @@ func fill(t: float) -> void:
 					_hold(m, rng.randf_range(0.05, 0.2))
 				m.next_move = float(m.end) + _r(STYLE[m.style].every) * (1.6 if m.tired else 1.0)
 			else:
-				var tempo: float = float(TEMPO[0 if m.side == "blue" else 1]) * (0.8 if m.tired else 1.0)
+				var tempo: float = float(TEMPO[0 if m.side == "blue" else 1]) * (0.8 if m.state == "hurt" else 1.0)
 				_push(m, _base_row(m), tempo)
 	# drop what is long past
 	for m in men:
 		while (m.q as Array).size() > 2 and float(m.q[1].t0) < t - 2.0:
 			m.q.pop_front()
+
+
+## both men's queues end on their spots (no step pair still running)
+func _home_after(_t: float) -> bool:
+	return absf(float(men[0].o)) < 1e-6 and absf(float(men[1].o)) < 1e-6
 
 
 func _near_other(m: Dictionary) -> bool:
@@ -181,10 +269,12 @@ func _shadow() -> void:
 			_hold(m, t0 - float(m.end))
 	var a: int = rng.randi_range(0, 1)
 	var hand := "paw" if d >= 3 else "jabfeint"
+	_in_shadow = true
 	for turn in 2:
 		var A: Dictionary = men[a if turn == 0 else 1 - a]
 		var B: Dictionary = men[1 - a if turn == 0 else a]
 		if not rows.has("life_%s_%s" % [hand, A.side]) or not rows.has("life_level_" + str(B.side)):
+			_in_shadow = false
 			return
 		_do(A, hand if turn == 0 or rng.randf() < 0.5 else "crossfeint" if rows.has("life_crossfeint_" + str(A.side)) else hand)
 		_hold(B, 0.08)
@@ -194,13 +284,14 @@ func _shadow() -> void:
 			_hold(m, e - float(m.end))
 		if turn == 1 and rng.randf() < 0.4:
 			break
+	_in_shadow = false
 	shadows += 1
 	shadow_at = maxf(float(men[0].end), float(men[1].end)) + _r(SHADOW_EVERY)
 	for m in men:
 		m.next_move = float(m.end) + _r(STYLE[m.style].every) * 0.7
 
 
-## what man i shows at time t: [row, frame] (fill(t) first)
+## what man i shows at time t: [row, frame, dx] (fill(t) first); he stands at his spot + dx + (root[frame] - root[0])
 func frame_at(i: int, t: float) -> Array:
 	var q: Array = men[i].q
 	var seg: Dictionary = q[0]
@@ -210,10 +301,12 @@ func frame_at(i: int, t: float) -> Array:
 		else:
 			break
 	var k := 0
-	for j in (seg.offs as Array).size():
+	var n: int = (seg.offs as Array).size()
+	for j in n:
 		if float(seg.offs[j]) <= t - float(seg.t0) + 1e-6:
 			k = j
-	return [str(seg.row), k]
+	var dx: float = float(seg.get("o", 0.0)) + float(seg.get("fix", 0.0)) * (float(k) / float(maxi(1, n - 1)))
+	return [str(seg.row), k, dx]
 
 
 ## true when man i stands on his plain guard at t (between two things)

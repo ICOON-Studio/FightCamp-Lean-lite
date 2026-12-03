@@ -13,6 +13,7 @@ const Set := preload("res://scripts/ui/fight4/Fight4Set.gd")   # WOMENART1: the 
 const Life := preload("res://scripts/ui/fight4/Fight4Life.gd")   # THINKLIFE1: what each man does while the player thinks
 const LifeData := preload("res://scripts/ui/fight4/Fight4LifeData.gd")
 const C4 := preload("res://scripts/rules/fight4/F4Core.gd")   # THINKLIFE1: the range now, when the loop comes back after a scene
+const Shadows := preload("res://scripts/ui/fight4/Fight4Shadows.gd")   # THINKLIFE2: a soft shadow under each boot
 
 const FAM := {"stiff": "jab", "jab": "jab", "cross": "cross", "bjab": "body_jab", "hook": "lead_hook", "check": "lead_hook", "rhook": "rear_hook",
 	"bhook": "body_hook", "upper": "rear_uppercut", "over": "overhand", "bcross": "body_cross"}
@@ -29,6 +30,7 @@ var lr: TextureRect
 var corner: TextureRect
 var count_lbl: Label
 var fx_layer: Control
+var shadows: Control         # THINKLIFE2: the boots' shadows, on the canvas under the men
 var pace := 1.0
 var last_pic := {}          # the last pair picture: {run, k, m} (posIn)
 var missing := 0
@@ -71,6 +73,8 @@ func build(h: float) -> void:
 	fx_layer.size = Vector2(1920, h)
 	fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(fx_layer)
+	shadows = Shadows.new()
+	add_child(shadows)
 	men = _rect()
 	lb = _rect()
 	lr = _rect()
@@ -222,6 +226,7 @@ func show_frame(run: String, k: int, m: float) -> void:
 	_kit(men)
 	men.size = Vector2(MEN * (2.0 if wide else 1.0), MEN)
 	men.position = Vector2(960 - men.size.x / 2 - m * PXM, MEN_TOP)
+	shadows.put("men", Set.dir() + f, men.position, men.size)
 	last_pic = {} if wide else {"run": str(Set.runs()[run][0]), "k": k, "m": m}
 
 
@@ -313,6 +318,7 @@ func draw_step(s: Dictionary) -> void:
 		_kit(t)
 		t.position = Vector2(960 - MEN / 2 - float(pair[1].dx) * PXM, MEN_TOP)
 		t.visible = true
+		shadows.put("lb" if t == lb else "lr", Set.ld_dir() + str(pair[1].file), t.position, t.size)
 	men.visible = false
 
 
@@ -411,14 +417,16 @@ func _life_start(d: int) -> void:
 	if pace <= 0.0 or data.is_empty() or not is_inside_tree():
 		return
 	var styles := ["out", "press"]
-	var tired := [false, false]
+	var tired := ["", ""]   # THINKLIFE2: "hurt" (head low: he only breathes) | "tired" (stamina low: slow, the lead hand down)
 	var G = _game()
 	if G is Dictionary and G.has("f"):
 		for i in 2:
 			var f: Dictionary = G.f[i]
 			styles[i] = str(f.get("style", styles[i]))
-			tired[i] = float(f.get("st", 1.0)) < Life.TIRED * maxf(1.0, float(f.get("stMax", 1.0))) \
-				or float(f.get("head", 1.0)) < Life.HURT * maxf(1.0, float(f.get("headMax", 1.0)))
+			if float(f.get("head", 1.0)) < Life.HURT * maxf(1.0, float(f.get("headMax", 1.0))):
+				tired[i] = "hurt"
+			elif float(f.get("st", 1.0)) < Life.TIRED * maxf(1.0, float(f.get("stMax", 1.0))):
+				tired[i] = "tired"
 	var L := Life.new()
 	L.setup(data, d, styles, tired, _life_rng.randi())
 	if not L.ok():
@@ -441,7 +449,7 @@ func _life_loop(id: int, d: int, data: Dictionary) -> void:
 			var f: Array = life.frame_at(i, t)
 			var row: String = f[0]
 			var r: Array = data[row]
-			var spot: float = float(sp.get(side, r[1][0]))
+			var spot: float = float(sp.get(side, r[1][0])) + float(f[2])   # THINKLIFE2: + where his steps put him
 			pos[side] = spot + float(r[1][int(f[1])]) - float(r[1][0])
 			var key := "%s_%d" % [row, int(f[1])]
 			if key == shown[i]:
@@ -451,6 +459,7 @@ func _life_loop(id: int, d: int, data: Dictionary) -> void:
 			tr.texture = load(LifeData.dir(Set.women) + key + ".webp")
 			_kit(tr)
 			tr.position = Vector2(960 - MEN / 2 - (spot - float(r[1][0])) * PXM, MEN_TOP)
+			shadows.put("lb" if i == 0 else "lr", LifeData.dir(Set.women) + key + ".webp", tr.position, tr.size)
 			tr.visible = true
 			men.visible = false
 			life_frames += 1
