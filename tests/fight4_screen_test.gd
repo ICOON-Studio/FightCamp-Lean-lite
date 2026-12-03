@@ -411,7 +411,41 @@ func _lead_checks() -> void:
 	if full != 1 or grey != free or reason != 1 or slot != 1:
 		_fail("with the punches full the punch cards are not all grey with the reason, or the empty slot does not say what it takes")
 	_cards_b()   # CARDFRAME1: the hand and the slots in look B (the punches full: used, grey and free cards all on screen)
+	_feint_pick(h, reach)
 	f.st = st0
+	h.reset()
+	scr.redraw()
+
+
+## FEINTANY2: the Feint card, then click the punch to fake - FEINT on that slot; with feintFree a 4th punch fits on top
+func _feint_pick(h, reach: Array) -> void:
+	var T: Dictionary = scr.G.T
+	if not T.feint or reach.size() < 2:
+		return
+	var fr = scr.G.f[0].get("feintR", 0)
+	scr.G.f[0].feintR = 0
+	h.reset()
+	scr.redraw()
+	var n: int = mini(reach.size(), int(T.comboMax))
+	for i in n:
+		h.click_card(reach[i])
+	h.toggle_feint()   # the Feint card: now he picks
+	var picking := 1 if h.st.picking and not h.st.legal else 0
+	var want: int = 1 if T.feintAny and n > 2 else 0
+	h.remove(want)   # he clicks that slot: its punch is the fake
+	var on_slot := 1 if h.st.fi == want and h.st.plan.get("feint", 0) and int(h.st.plan.get("fi", 0)) == want else 0
+	var label := 0
+	for nd in scr.left.find_children("*", "Control", true, false):
+		if Tip.text_of(nd).contains("(feint) - slot %d" % (want + 1)):
+			label = 1
+	var extra := -1
+	if T.feintFree and reach.size() > n:
+		h.click_card(reach[n])
+		extra = 1 if h.st.combo.size() == n + 1 and h.st.real == n and h.st.legal else 0
+	print("FEINTPICK picking=%d on_slot=%d label=%d extra=%d" % [picking, on_slot, label, extra])
+	if picking != 1 or on_slot != 1 or label != 1 or extra == 0:
+		_fail("the Feint card does not let him click the punch to fake, the slot does not read FEINT, or the fake is not on top")
+	scr.G.f[0].feintR = fr
 	h.reset()
 	scr.redraw()
 

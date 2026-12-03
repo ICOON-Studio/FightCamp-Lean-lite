@@ -5,7 +5,7 @@
 //    answer a level-1 defender gives to each first punch; as defender it works out the combinations a level-1 leader likes.
 //  random: any legal option. LINES: fixed never-thinking lines (the floor: under 10% or the choices do not matter).
 // It never reads the hidden punches: every look-ahead of the defender replaces them with its own guess first.
-import { CARDS, TUNE, RING, rngOf, dist, onRopes, stepsOf, punchesAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, dmgOf, seenKey, reaches, distAt, hurtHead, hurtBody, slipCost } from './fight4_rules.mjs';
+import { CARDS, TUNE, RING, rngOf, dist, onRopes, stepsOf, punchesAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, mvOf, dmgOf, seenKey, reaches, distAt, hurtHead, hurtBody, slipCost } from './fight4_rules.mjs';
 export const BOT = { coast: 0, shell: 0, N: 60, K: 6, M: 6, noise: 0.1, lead: 4, kd: 12, pos: 0.3, ropes: 2, pts: 2, prior: 1, see: 4, pb: 1, pr: 1, gen: 8, genR: 0, trust: 2, posSample: 0, posNext: 0, posTurn: 0, stVal: 0, breathVal: 0, ded: 15 };   /* gen 8, genR 0, trust 2 since S589 (measured, ops/research/FIGHT4HOLE_S589.md): the bot carries 'he blocks where the first punch goes' over to every kind of first punch (gen), not 'he makes the right read' (genR: with it the counter-puncher fell to 41% on the two-step bot), and the two-step bot leans on his habits once its model of him keeps missing (trust). A man who blocks the shown place every time: 65-88% v the pressure fighter before, 46-64% now. see (S588): what he answered to THIS kind of first punch counts `see` times what he answered overall (0 = the S587 bot, which a man who always blocks where the first punch goes beat 80-95% as the pressure fighter's opponent) */
 // where he stands: what his three best punches from here are worth, less what the other man's are (a one-step look-ahead cannot see the next exchange's range)
 const threat = (G, k) => punchesAt(G, k, dist(G)).map((id) => (dmgOf(G.f[k], CARDS[id]) * CARDS[id].hit) / 100).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
@@ -124,6 +124,9 @@ function quick(C) { const w = C.win, f = C.f[w.who], o = w.opts;
   return f.st - CARDS[o[0].id].cost - TUNE.pressCost >= 2 ? o[0] : o[o.length - 1]; }
 const settle = (C) => { while (C.phase === 'react') react(C, quick(C)); return C; };
 
+// FEINTANY2: with feintFree the fake is EXTRA - a full combination plus one faked card anywhere but last (moves before it stay before it)
+const withFake = (G, q, f) => { const out = [], mv = mvOf(q); for (const x of f.list) { if (q.combo.includes(x)) continue; for (let fi = 0; fi < q.combo.length; fi++) { if (fi && !TUNE.feintAny) break;
+  const p = { ...q, combo: [...q.combo.slice(0, fi), x, ...q.combo.slice(fi)], mv: [...mv.slice(0, fi + 1), [], ...mv.slice(fi + 1)], feint: 1, ...(fi ? { fi } : {}) }; if (!q.mv) delete p.mv; if (planLegal(G, p)) out.push(p); } } return out; };
 // movement cards anywhere (TUNE.moves): steps before the punches (two at most), between two punches, after the last
 function plansMoves(G) { const k = G.lead, f = G.f[k], out = [], M = TUNE.moves, d0 = dist(G), room = k === 0 ? G.x[0] : RING - 1 - G.x[1], pres = [[]];
   if (f.st >= 1) { if (d0 > 1) pres.push(['in']); if (room > 0 && d0 < 4) pres.push(['back']); if (room === 0) pres.push(['circle']); if (M > 1 && d0 > 2) pres.push(['in', 'in']); }
@@ -134,6 +137,7 @@ function plansMoves(G) { const k = G.lead, f = G.f[k], out = [], M = TUNE.moves,
     rec([], [pre], d1, pre.length); }
   if (TUNE.leadGuard && f.gm > 0 && !f.broken) for (const q of out.filter((x) => x.combo.length)) out.push({ ...q, guard: 1 });   /* the same plan with his guard up */
   if (TUNE.feint) for (const q of out.filter((x) => x.combo.length > 1)) { out.push({ ...q, feint: 1 }); if (TUNE.feintAny) for (let fi = 1; fi < q.combo.length - 1; fi++) out.push({ ...q, feint: 1, fi }); }   /* FEINT1: the same plan opening with a feint; FEINTANY1: or faking a later card */
+  if (TUNE.feint && TUNE.feintFree) for (const q of out.filter((x) => x.combo.length === TUNE.comboMax && !x.feint)) out.push(...withFake(G, q, f));   /* FEINTANY2 */
   return out.filter((p) => planLegal(G, p)); }
 export const plain = (p) => !p.guard && (!p.mv || p.mv.every((x, i) => !i || !x.length));   /* a plan of the S587 kind: one step at most, before the punches */
 export function plansOf(G) { if (TUNE.moves) return plansMoves(G); const k = G.lead, f = G.f[k], out = [];
@@ -142,6 +146,7 @@ export function plansOf(G) { if (TUNE.moves) return plansMoves(G); const k = G.l
     for (const a of P) { out.push({ step, combo: [a] }); for (const b of P) { if (b === a || CARDS[a].cost + CARDS[b].cost > left) continue; out.push({ step, combo: [a, b] });
       for (const c of P) if (c !== a && c !== b && CARDS[a].cost + CARDS[b].cost + CARDS[c].cost <= left) out.push({ step, combo: [a, b, c] }); } } }
   if (TUNE.feint) for (const q of out.filter((x) => x.combo.length > 1)) for (let fi = 0; fi < (TUNE.feintAny ? q.combo.length - 1 : 1); fi++) { const fq = fi ? { ...q, feint: 1, fi } : { ...q, feint: 1 }; if (planLegal(G, fq)) out.push(fq); }   /* FEINT1; FEINTANY1: any card but the last */
+  if (TUNE.feint && TUNE.feintFree) for (const q of out.filter((x) => x.combo.length === TUNE.comboMax && !x.feint)) out.push(...withFake(G, q, f));   /* FEINTANY2 */
   return out; }
 function some(list, n, r) { if (list.length <= n) return list; const a = [...list]; for (let i = 0; i < n; i++) { const j = i + Math.floor(r() * (a.length - i)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); }
 

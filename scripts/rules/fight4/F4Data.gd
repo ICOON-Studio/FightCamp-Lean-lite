@@ -48,7 +48,7 @@ const TUNE := {
 	"leadGuard": 1, "guardW": 0, "guardCost": 1, "guardHit": 0, "guardP": 0, "guardLead": 0, "guardFade": 10,  # GUARD2 (S596): no punch limit, the Guard fades 10 a punch after the first
 	"feint": 1, "feintCost": 1, "feintOpen": 2, "feintPen": 15, "feintCap": 1,
 	"feintPunish": 1, "feintHalf": 0, "feintAgain": 0, "feintSee": 1, "feintRefund": 1, "holdAfterWarn": 60,
-	"feintAny": 0, "feintLatePen": 0,  # FEINTANY1 (S596): OFF in the JS, not ported - the probe failed its slot bar (docs/FEINTANY1_RESULT.md)
+	"feintAny": 1, "feintLatePen": 0, "feintFree": 1,  # FEINTANY1 + FEINTANY2 (S596): ON - a fake on any card but the last, and it does not count against comboMax / seqMax (docs/FEINTANY2_RESULT.md)
 	"holdWarn": 3, "clinchHead": 4,
 	"moves": 2, "seqMax": 4,
 }

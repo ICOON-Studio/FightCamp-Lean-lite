@@ -7,6 +7,7 @@ extends RefCounted
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const C := preload("res://scripts/rules/fight4/F4Core.gd")
 const Fin := preload("res://scripts/rules/fight4/F4Finish.gd")
+const Fe := preload("res://scripts/rules/fight4/F4Feint.gd")
 
 
 static func new_game(a, b, seed = 1, tune_over: Dictionary = {}) -> Dictionary:
@@ -29,11 +30,13 @@ static func set_lead(G: Dictionary, plan: Dictionary) -> Dictionary:
 	var mv: Array = C.mv_of(plan)
 	var combo: Array = plan.combo.duplicate()
 	var feint: bool = bool(plan.get("feint", 0))
+	var fi: int = C.fi_of(plan)
 	G.cur = {"k": k, "step": mv[0][0] if mv[0].size() else "none", "mv": mv, "mvDone": 1, "guard": 1 if plan.get("guard", 0) else 0, "combo": combo, "i": 0, "ans": null,
 		"thrown": [], "landed": [0, 0], "lastCrit": -1, "stopped": 0, "blocked": 0, "win": 0, "ended": "", "tradeDone": 0, "tradeLate": 0, "clinchDone": 0,
 		"heavyMiss": 0, "countered": 0, "jabLead": 0, "tradeLanded": 0, "kd": -1, "broke": 0, "madeHurt": 0, "justHurt": 0, "lastLead": "", "prevJab": [0, 0], "bodyHit": [0, 0]}
 	if feint:
 		G.cur.feint = 1
+		G.cur.fi = fi
 	for st in mv[0]:
 		f.st -= 1
 		C.move(G, k, st)
@@ -53,12 +56,19 @@ static func set_lead(G: Dictionary, plan: Dictionary) -> Dictionary:
 		var h: Dictionary = {} if G.sim else G.hab[k]   # a look-ahead copy shares G.hab - only real plays are counted
 		h.leads2 = h.get("leads2", 0) + 1
 		if feint:
-			f.st -= C.feint_price(T, combo[0])
+			if not fi:   # a later fake is paid when it is shown (FEINTANY1)
+				f.st -= C.feint_price(T, combo[0])
 			f.feintR = f.get("feintR", 0) + 1
 			h.feints = h.get("feints", 0) + 1
+			h["fs%d" % fi] = h.get("fs%d" % fi, 0) + 1
 			C.stat(G, "feint")
+			C.stat(G, "feint_s%d" % (fi + 1))
+			if combo.size() == 3:
+				C.stat(G, "feint3_s%d" % (fi + 1))
+			if combo.size() > T.comboMax:
+				C.stat(G, "feintX_s%d" % (fi + 1))
 	var more: String = (" and " + D.num(combo.size() - 1) + " more") if combo.size() > 1 else ""
-	C.say(G, f.n + " leads: " + D.CARDS[combo[0]].n + more + (", his guard up" if G.cur.guard else ""), {"combo": combo.duplicate(), "fk": 1 if feint else 0, "lk": k})
+	C.say(G, f.n + " leads: " + D.CARDS[combo[0]].n + more + (", his guard up" if G.cur.guard else ""), ({"combo": combo.duplicate(), "fk": 1, "fi": fi, "lk": k} if feint and T.feintAny else {"combo": combo.duplicate(), "fk": 1 if feint else 0, "lk": k}))
 	G.phase = "answer"
 	return G
 
@@ -273,7 +283,8 @@ static func _try_clinch(G: Dictionary) -> void:
 	cur.clinchDone = 1
 	if T.feintRefund and cur.get("feint", 0) and not cur.get("feintDone", 0):   # FEINT2: the hold swallowed the feint
 		var L: Dictionary = G.f[cur.k]
-		L.st = min(L.stMax, L.st + C.feint_price(T, cur.combo[0]))
+		if not cur.get("fi", 0):
+			L.st = min(L.stMax, L.st + C.feint_price(T, cur.combo[0]))
 		L.feintR = max(0, L.get("feintR", 0) - 1)
 		cur.feint = 0
 	var cp = C.clinch_p(T, f)
@@ -326,38 +337,6 @@ static func _trade_punch(G: Dictionary) -> void:
 			cur.jabLead = 1
 
 
-## FEINT1: the first card was a feint - nothing is thrown; a slip or roll goes on empty air
-static func _feint_beat(G: Dictionary) -> void:
-	var T: Dictionary = G.T
-	var cur: Dictionary = G.cur
-	var k: int = cur.k
-	var o: int = 1 - k
-	var a = cur.ans
-	var id: String = cur.combo[0]
-	cur.i = 1
-	cur.feintDone = 1
-	if a and (a.t == "slip" or a.t == "roll"):
-		if T.feintOpen == 2:
-			cur.feintPen = T.feintPen
-		else:
-			cur.ans = {"t": "none", "bit": "feint"}
-		C.stat(G, "feint_bit")
-		C.say(G, G.f[k].n + "'s " + D.CARDS[id].n + " was a FEINT: " + G.f[o].n + "'s " + a.t + " goes on empty air", {"note": 1, "k": k, "feint": 1, "id": id, "bit": 1})
-	else:
-		C.stat(G, "feint_held")
-		C.say(G, G.f[k].n + "'s " + D.CARDS[id].n + " was a FEINT: " + G.f[o].n + " did not bite", {"note": 1, "k": k, "feint": 1, "id": id})
-		if T.feintPunish and a and a.t == "block":   # FEINT2: a held feint can be countered
-			var opts: Array = []
-			for x in C.payable(G, o):
-				if D.CARDS[x].w == 1:
-					opts.append({"t": "counter", "id": x})
-			if opts.size():
-				cur.feintPunish = 1
-				C.stat(G, "feint_punish")
-				opts.append({"t": "stay"})
-				C.open_window(G, o, "counter", opts)
-
-
 static func advance(G: Dictionary) -> Dictionary:
 	var T: Dictionary = G.T
 	var cur: Dictionary = G.cur
@@ -374,17 +353,17 @@ static func advance(G: Dictionary) -> Dictionary:
 		if a.t == "clinch" and not cur.clinchDone and (cur.i >= 1 or C.dist(G) <= 1):
 			_try_clinch(G)
 			continue
-		if cur.get("feint", 0) and cur.i == 0:
-			_feint_beat(G)
-			if cur.win:
-				return G
-			continue
 		if cur.i >= cur.combo.size():
 			break
 		while cur.mvDone <= cur.i:
 			for st in cur.mv[cur.mvDone]:
 				C.mid_move(G, k, st, "mv_mid")
 			cur.mvDone += 1
+		if cur.get("feint", 0) and not cur.get("feintDone", 0) and cur.i == int(cur.get("fi", 0)):   # FEINTANY1: the moves before the faked card come first
+			Fe.beat(G)
+			if G.phase == "react":
+				return G
+			continue
 		var id: String = cur.combo[cur.i]
 		if D.CARDS[id].cost > G.f[k].st:
 			C.say(G, G.f[k].n + " is too tired to go on", {"note": 1})

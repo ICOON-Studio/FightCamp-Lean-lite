@@ -206,5 +206,12 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
     t('feintAny: a roll bites at the faked card', n && n.id === 'cross' && n.bit === 1, JSON.stringify(n));
     t('feintAny: a later fake is paid when it is shown, not before', paidNow === 0, 'paid at the lead ' + paidNow); });
   withT({ feint: 1, feintAny: 1, feintPunish: 1 }, () => { const G = at(2); setLead(G, P(1)); dice(G, [99, 99, 99, 99, 99, 99]); setAnswer(G, { t: 'block', zone: 'head' });
-    t('feintAny: a Block of a later fake opens his counter', G.phase === 'react' && G.win.who === 1 && G.win.kind === 'counter', G.phase); }); }
+    t('feintAny: a Block of a later fake opens his counter', G.phase === 'react' && G.win.who === 1 && G.win.kind === 'counter', G.phase); });
+  // FEINTANY2 (S596): feintFree 1 = the fake is extra - it does not count against comboMax (3 real punches + the fake)
+  const Q = (combo, fi, feint = 1) => ({ step: 'none', combo, ...(feint ? { feint: 1, fi } : {}) }), four = ['jab', 'cross', 'stiff', 'bjab'];
+  t('feintFree 0: a fake still counts against the 3-punch limit', withT({ feint: 1, feintAny: 1, feintFree: 0 }, () => !planLegal(at(2), Q(four, 1))));
+  t('feintFree 1: 3 real punches + a fake is legal, the fake anywhere but last; 4 real is not; 5 with a fake is not', withT({ feint: 1, feintAny: 1, feintFree: 1 }, () => planLegal(at(2), Q(four, 0)) && planLegal(at(2), Q(four, 1)) && planLegal(at(2), Q(four, 2)) && !planLegal(at(2), Q(four, 3)) && !planLegal(at(2), Q(four, 0, 0)) && !planLegal(at(2), Q([...four, 'check'], 1))));
+  withT({ feint: 1, feintAny: 1, feintFree: 1, feintPunish: 0, feintHalf: 0 }, () => { const G = at(2); G.f[0].st = 30; setLead(G, Q(four, 1)); dice(G, Array(30).fill(40)); setAnswer(G, { t: 'roll' });
+    const ps = G.log.filter((l) => l.p && l.k === 0).map((l) => l.id), n = G.log.find((l) => l.feint);
+    t('feintFree: jab, FAKE cross, stiff, bjab - the fake is not thrown, the three real punches are', n && n.id === 'cross' && !ps.includes('cross') && ps[0] === 'jab' && (ps.includes('stiff') || G.over || G.cur.ended), 'thrown ' + ps.join(',') + ' ' + JSON.stringify(n)); }); }
 console.log(`FIGHT4_CHECK ok=${ok} bad=${bad}`); process.exit(bad ? 1 : 0);

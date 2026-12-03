@@ -109,6 +109,11 @@ static func clinch_p(T: Dictionary, f: Dictionary):
 	return T.clinch
 
 
+## FEINTANY1: the faked card's index, -1 = no feint
+static func fi_of(plan: Dictionary) -> int:
+	return int(plan.get("fi", 0)) if plan.get("feint", 0) else -1
+
+
 static func feint_price(T: Dictionary, id: String):
 	return int(ceil(D.CARDS[id].cost / 2.0)) if T.feintHalf else T.feintCost
 
@@ -348,18 +353,21 @@ static func plan_legal(G: Dictionary, plan: Dictionary) -> bool:
 		nm += x.size()
 	var feint: bool = bool(plan.get("feint", 0))
 	var fa: int = 1 if feint and T.feintAgain else 0
+	var fi: int = fi_of(plan)
+	var ff: int = 1 if feint and T.feintFree else 0   # FEINTANY2: the fake does not count against comboMax / seqMax
 	var uniq: Dictionary = {}
-	for i in range(fa, c.size()):
-		uniq[c[i]] = 1
-	if mv.size() != c.size() + 1 or c.size() > T.comboMax or uniq.size() != c.size() - fa:
+	for i in c.size():
+		if not (fa and i == fi):
+			uniq[c[i]] = 1
+	if mv.size() != c.size() + 1 or c.size() > T.comboMax + ff or uniq.size() != c.size() - fa:
 		return false
 	var g: int = 1 if plan.get("guard", 0) else 0
 	if g and (not T.leadGuard or c.is_empty() or f.broken or f.gm <= 0 or (T.guardP and c.size() > T.guardP) or (T.guardLead and _any_rear(c))):
 		return false
-	if feint and (not T.feint or c.size() < 2 or (T.feintCap and f.get("feintR", 0) >= T.feintCap)):
+	if feint and (not T.feint or c.size() < 2 or (T.feintCap and f.get("feintR", 0) >= T.feintCap) or (fi > 0 and not T.feintAny) or fi > c.size() - 2 or fi < 0):   # FEINTANY1: any card but the last
 		return false
 	if T.moves:
-		if nm > T.moves or nm + c.size() + g > T.seqMax:
+		if nm > T.moves or nm + c.size() - ff + g > T.seqMax:
 			return false
 	elif nm > (1 if mv[0].size() else 0) or nm > 1:
 		return false
@@ -389,7 +397,7 @@ static func plan_legal(G: Dictionary, plan: Dictionary) -> bool:
 		if i < c.size():
 			if not f.list.has(c[i]) or cd_left(f, c[i]) or not reaches(f, D.CARDS[c[i]], d):
 				return false
-			cost += feint_price(T, c[0]) if i == 0 and feint else D.CARDS[c[i]].cost
+			cost += feint_price(T, c[i]) if i == fi else D.CARDS[c[i]].cost
 	return cost <= f.st
 
 

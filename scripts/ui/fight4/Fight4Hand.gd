@@ -4,6 +4,8 @@ extends RefCounted
 ## YOUR HAND along the bottom (each card HIT %, DAMAGE, CRIT, CRIT DAMAGE from odds(), SPEED, HEAD / BODY, the stamina cost).
 ## A card that cannot be played is grey and says why. The buttons call click_card / click_move / toggle_guard /
 ## toggle_feint / remove / throw - the test calls the same functions.
+## FEINTANY2 (S596): the Feint card, then click the punch to fake (a slot or a hand card); FEINT on that slot. Any punch but
+## the last; with feintFree the fake is on top of the 3 punches (a 5th slot opens).
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
@@ -19,7 +21,8 @@ const SLOT := Vector2(104, 128)
 var scr
 var seq: Array = []
 var guard := 0
-var feint := 0
+var feint := 0   # the Feint card is played
+var fake_id := ""   # FEINTANY2: the punch it fakes ("" = he still has to click one)
 var st: Dictionary = {}   # the plan as it stands: computed by calc()
 
 
@@ -31,6 +34,7 @@ func reset() -> void:
 	seq = []
 	guard = 0
 	feint = 0
+	fake_id = ""
 
 
 func rn(x: int) -> String:
@@ -58,25 +62,33 @@ func calc() -> Dictionary:
 		at.append(d)
 	if guard and (combo.is_empty() or (T.guardP and combo.size() > T.guardP) or (T.guardLead and C._any_rear(combo))):
 		guard = 0
-	if feint and combo.size() < 2:
-		feint = 0
+	if fake_id != "" and not combo.has(fake_id):
+		fake_id = ""
+	var fi: int = combo.find(fake_id) if feint and fake_id != "" else -1
+	var ff: int = 1 if fi >= 0 and T.feintFree else 0   # the fake is on top of the punches and the cards
 	var plan := {"step": mv[0][0] if mv[0].size() else "none", "combo": combo, "mv": mv}
 	if guard:
 		plan.guard = 1
-	if feint:
+	if fi >= 0:
 		plan.feint = 1
+		if fi:
+			plan.fi = fi
 	var nm: int = seq.size() - combo.size()
 	var cost: int = nm + guard * int(T.guardCost)
 	for id in combo:
 		cost += int(D.CARDS[id].cost)
-	if feint:
-		cost += int(C.feint_price(T, combo[0])) - int(D.CARDS[combo[0]].cost)
+	if fi >= 0:
+		cost += int(C.feint_price(T, fake_id)) - int(D.CARDS[fake_id].cost)
 	var short: Array = []
 	for i in seq.size():
 		if seq[i].has("id") and not C.reaches(f, D.CARDS[seq[i].id], at[i]):
 			short.append(seq[i].id)
-	st = {"d": d, "room": room, "at": at, "combo": combo, "plan": plan, "nm": nm, "cost": cost, "short": short,
-		"legal": C.plan_legal(G, plan), "full": seq.size() + guard >= int(T.seqMax)}
+	var picking: bool = feint and fake_id == ""
+	var more: int = 1 if (picking or fi >= 0) and T.feintFree else 0   # FEINTANY2: room for the fake on top
+	st = {"d": d, "room": room, "at": at, "combo": combo, "plan": plan, "nm": nm, "cost": cost, "short": short, "fi": fi, "picking": picking,
+		"real": combo.size() - (1 if fi >= 0 else 0), "more": more,
+		"legal": C.plan_legal(G, plan) and not picking, "full": seq.size() + guard - ff >= int(T.seqMax)}
+	st.can_add = seq.size() + guard < int(T.seqMax) + more and (st.real < int(T.comboMax) if fi >= 0 else combo.size() < int(T.comboMax) + more)
 	return st
 
 
@@ -129,9 +141,14 @@ static func reach_of(c: Dictionary) -> String:
 # ---- the buttons (and the test) ----
 func click_card(id: String) -> void:
 	var i := _find(id)
-	if i >= 0:
+	if st.get("picking", false):   # FEINTANY2: the punch he clicks is the fake
+		if i < 0 and st.can_add:
+			seq.append({"id": id})
+		if _find(id) >= 0:
+			fake_id = id
+	elif i >= 0:
 		seq.remove_at(i)
-	elif st.combo.size() < int(scr.G.T.comboMax) and not st.full:
+	elif st.can_add:
 		seq.append({"id": id})
 	scr.redraw()
 
@@ -148,12 +165,15 @@ func toggle_guard() -> void:
 
 func toggle_feint() -> void:
 	feint = 0 if feint else 1
+	fake_id = ""
 	scr.redraw()
 
 
 func remove(i: int) -> void:
 	if i >= seq.size():
 		guard = 0
+	elif st.get("picking", false) and seq[i].has("id"):   # FEINTANY2: picking - the slot he clicks is the fake
+		fake_id = seq[i].id
 	else:
 		seq.remove_at(i)
 	scr.redraw()
@@ -181,19 +201,21 @@ func draw(left: Control, hand: Control) -> void:
 	var d0: int = C.dist(G)
 	var cost: int = st.cost
 	Kit.put(left, "YOUR COMBINATION", 14, Kit.DIM, Rect2(12, 0, 160, 22))
-	var full: bool = st.combo.size() >= int(T.comboMax)
-	Kit.put(left, "PUNCHES %d of %s" % [st.combo.size(), D.num(T.comboMax)], 14, Kit.RED if full else Kit.GOLD, Rect2(176, 0, 140, 22))   # TIPS1
+	var full: bool = st.real >= int(T.comboMax)
+	Kit.put(left, "PUNCHES %d of %s%s" % [st.real, D.num(T.comboMax), " + FAKE" if st.fi >= 0 else ""], 14, Kit.RED if full else Kit.GOLD, Rect2(176, 0, 150, 22))   # TIPS1
 	Kit.put(left, "from %s" % rn(d0), 14, Kit.DIM, Rect2(316, 0, 120, 22), HORIZONTAL_ALIGNMENT_RIGHT, "semi")
 	# the slots
 	var combo_ids: Array = []
-	for i in int(T.seqMax):
-		var pos := Vector2(12 + i * (SLOT.x + 8), 28)
+	var ns: int = int(T.seqMax) + st.more   # FEINTANY2: a 5th slot for the fake on top
+	var sz := Vector2(minf(SLOT.x, floorf((444.0 - (ns - 1) * 8) / ns)), SLOT.y)
+	for i in ns:
+		var pos := Vector2(12 + i * (sz.x + 8), 28)
 		var node: Control
 		if i < seq.size():
 			var it: Dictionary = seq[i]
 			if it.has("m"):
 				node = Kit.slot({"art": it.m, "n": i + 1, "name": MV_N[it.m], "sub": ("he gets the ropes" if it.m == "circle" else "to " + rn(st.at[i])) + "\ncosts 1", "col": Kit.GRN,
-					"tip": MV_T[it.m] + "\nSLOT|%d\n- Click: takes it out, the slots close up." % (i + 1), "cb": remove.bind(i)}, SLOT)
+					"tip": MV_T[it.m] + "\nSLOT|%d\n- Click: takes it out, the slots close up." % (i + 1), "cb": remove.bind(i)}, sz)
 			else:
 				var c: Dictionary = D.CARDS[it.id]
 				var ch := chain(combo_ids, it.id)
@@ -202,7 +224,7 @@ func draw(left: Control, hand: Control) -> void:
 				ctx.d = st.at[i]
 				var o1: Dictionary = C.odds(G, 0, it.id, ctx) if ch[1].size() else o0
 				var ok := C.reaches(f, c, st.at[i])
-				var fk: bool = feint and combo_ids.is_empty()
+				var fk: bool = st.fi >= 0 and combo_ids.size() == st.fi
 				var sub := "does not reach from " + rn(st.at[i])
 				if ok:
 					sub = "shown, not thrown" if fk else "HIT %s%%\nDAMAGE %s" % [D.num(o1.hit), D.num(o1.dmg)]
@@ -213,14 +235,16 @@ func draw(left: Control, hand: Control) -> void:
 					tip += "COMBO|crit, if it lands|gold\n"
 					for w in ch[1]:
 						tip += "  %s\n" % _part(str(w))
-				tip += parts_tip(o1) + "\n- Click: takes it out, the slots close up."
-				node = Kit.slot({"art": it.id, "n": i + 1, "name": c.n + (" FEINT" if fk else ""), "sub": sub, "sub_col": Kit.TXT if ok else Kit.RED,
-					"col": (Kit.PUR if fk else (Kit.GOLD if ch[1].size() else Kit.ME)) if ok else Kit.RED, "tip": tip, "cb": remove.bind(i)}, SLOT)
+				tip += parts_tip(o1) + ("\n- Click: fakes this punch." if st.picking else "\n- Click: takes it out, the slots close up.")
+				if st.picking and ok:
+					sub = "click: FAKE it"
+				node = Kit.slot({"art": it.id, "n": i + 1, "name": c.n + (" FEINT" if fk else ""), "sub": sub, "sub_col": (Kit.PUR if st.picking else Kit.TXT) if ok else Kit.RED,
+					"col": (Kit.PUR if fk or st.picking else (Kit.GOLD if ch[1].size() else Kit.ME)) if ok else Kit.RED, "tip": tip, "cb": remove.bind(i)}, sz)
 				combo_ids.append(it.id)
 		elif guard and i == seq.size():
-			node = Kit.slot({"art": "guard", "n": i + 1, "name": "Guard", "sub": "stops his Trade %d%%\ncosts 1" % _gp(), "col": Kit.GRN, "tip": _guard_tip() + "\n- Click: takes it out.", "cb": remove.bind(i)}, SLOT)
+			node = Kit.slot({"art": "guard", "n": i + 1, "name": "Guard", "sub": "stops his Trade %d%%\ncosts 1" % _gp(), "col": Kit.GRN, "tip": _guard_tip() + "\n- Click: takes it out.", "cb": remove.bind(i)}, sz)
 		else:
-			node = Kit.empty_slot(i + 1, SLOT, "move or Guard" if full else "")
+			node = Kit.empty_slot(i + 1, sz, "the fake" if st.picking else ("move or Guard" if full else ""))
 		node.position = pos
 		left.add_child(node)
 	# the movement cards: a row of tiles under the slots
@@ -265,8 +289,10 @@ func draw(left: Control, hand: Control) -> void:
 		label = "ONLY MOVE"
 		small = "he leads"
 	var why_not := ""
-	if not st.legal:
-		why_not = "This costs %d stamina, you have %s." % [cost, D.num(f.st)] if cost > f.st else "Not a legal combination."
+	if st.picking:
+		why_not = "Click the punch to fake."
+	elif not st.legal:
+		why_not = "This costs %d stamina, you have %s." % [cost, D.num(f.st)] if cost > f.st else ("The fake needs a real punch after it." if st.fi >= 0 and st.fi == st.combo.size() - 1 else "Not a legal combination.")
 	var tb := Kit.button("", 14, Kit.GOLD, Kit.INK, throw, ("# %s\nNOT NOW|%s|red" % [label, why_not.trim_suffix(".")]) if why_not != "" else "")
 	tb.name = "Throw"
 	tb.disabled = not st.legal
@@ -324,14 +350,14 @@ func _hand(hand: Control) -> void:
 		var reason := ""
 		var why_long := ""   # the hover's NOT NOW: the card's line is too short for all of it
 		if n < 0:
-			if st.combo.size() >= int(T.comboMax):   # TIPS1: the limit first - it is why every punch is grey
+			if not st.can_add and (st.real >= int(T.comboMax) or st.combo.size() >= int(T.comboMax) + st.more):   # TIPS1: the limit first - it is why every punch is grey
 				reason = "%s punches already" % D.num(T.comboMax)
-				why_long = reason + (" - the feint counts" if T.feint else "")
+				why_long = reason + ((" - a fake on top is free" if T.feintFree else " - the feint counts") if T.feint else "")
 			elif not reach:
 				reason = "too far from " + rn(d)
 			elif not pay:
 				reason = "costs %s: not enough stamina" % D.num(c.cost)
-			elif st.full:
+			elif not st.can_add:
 				reason = "%s cards at most" % D.num(T.seqMax)
 		var line := ""
 		var lc := Kit.GRN
@@ -341,6 +367,9 @@ func _hand(hand: Control) -> void:
 		elif reason != "":
 			line = reason
 			lc = Kit.RED
+		elif st.picking:
+			line = "click: put it in as the FAKE"
+			lc = Kit.PUR
 		elif ch[1].size():
 			line = "COMBO: crit +%d" % (int(T.cJab) * int(ch[0].prevJab) + int(T.cBody) * int(ch[0].bodyHit))
 			lc = Kit.GOLD
@@ -374,19 +403,19 @@ func _hand(hand: Control) -> void:
 		if not feint:
 			if used:
 				why = "once a round: used"
-			elif st.combo.size() < 2:
-				why = "needs 2 punches"
-			elif cost - int(D.CARDS[st.combo[0]].cost) + int(C.feint_price(T, st.combo[0])) > f.st:
+			elif cost + int(C.feint_price(T, "jab")) > f.st and st.combo.is_empty():
 				why = "not enough stamina"
-		var ftip := "# Feint\nFAKES|your 1st punch|pur\nCOSTS|%s stamina, not the punch's\nIF HE SLIPS OR ROLLS|his slip and roll -%s%% v your next punches\nIF HE BLOCKS|he may counter\nLIMIT|%s" % [D.num(T.feintCost), D.num(T.feintPen), "once a round" if int(T.feintCap) == 1 else "%s a round" % D.num(T.feintCap)]
+		var ftip := "# Feint\nFAKES|%s|pur\n%sCOSTS|%s stamina, not the punch's\nIF HE SLIPS OR ROLLS|his slip and roll -%s%% v your next punches\nIF HE BLOCKS|he may counter\nLIMIT|%s" % ["the punch you click - any but the last" if T.feintAny else "your 1st punch", ("ON TOP|it is not one of your %s punches\n" % D.num(T.comboMax)) if T.feintFree else "", D.num(T.feintCost), D.num(T.feintPen), "once a round" if int(T.feintCap) == 1 else "%s a round" % D.num(T.feintCap)]
 		if feint:
-			ftip += "\n- Click: takes the feint off your 1st punch."
+			ftip += "\n- Click: takes the feint off."
 		elif why != "":
 			ftip += "\nNOT NOW|%s|red" % why
-		cards.append({"id": "feint", "glyph": "?!", "name": "Feint", "kind": "TRICK", "kind_col": Kit.PUR, "cost": C.feint_price(T, "jab"), "pick": false,
-			"big": "-%s%%" % D.num(T.feintPen), "big_col": Kit.PUR, "big_word": "HIS SLIP", "small": "his slip / roll, if he bites", "line": ("on slot 1 - click to take it off" if feint else (why if why != "" else "shows the first punch")),
-			"line_col": Kit.RED if why != "" else Kit.DIM, "off": why != "", "cb": toggle_feint, "tip": ftip,
-			"used": "ON SLOT 1" if feint else "", "used_n": "1", "used_col": Kit.PUR})
+		var fs: int = _find(fake_id) + 1   # FEINTANY2: the slot the fake sits in (0 = none yet)
+		var fline: String = ("click a punch to fake it" if st.picking else "on slot %d - click to take it off" % fs) if feint else (why if why != "" else "then click the punch to fake")
+		cards.append({"id": "feint", "glyph": "?!", "name": "Feint", "kind": "TRICK", "kind_col": Kit.PUR, "cost": C.feint_price(T, "jab"), "pick": st.picking,
+			"big": "-%s%%" % D.num(T.feintPen), "big_col": Kit.PUR, "big_word": "HIS SLIP", "small": "his slip / roll, if he bites", "line": fline,
+			"line_col": Kit.RED if why != "" else (Kit.PUR if st.picking else Kit.DIM), "off": why != "", "cb": toggle_feint, "tip": ftip,
+			"used": ("PICK A PUNCH" if st.picking else "ON SLOT %d" % fs) if feint else "", "used_n": str(maxi(fs, 1)), "used_col": Kit.PUR})
 	if T.leadGuard:
 		var why := ""
 		if not guard:

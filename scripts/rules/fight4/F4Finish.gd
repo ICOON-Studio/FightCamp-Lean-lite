@@ -18,6 +18,8 @@ static func finish(G: Dictionary) -> Dictionary:
 	var nl: int = k
 	var why: String = "he keeps it"
 	var n: int = cur.combo.size()
+	if cur.get("feint", 0) and cur.get("fi", 0) and not cur.get("feintDone", 0):   # FEINTANY1: the exchange ended before his fake was shown - not paid, the once-a-round comes back
+		G.f[k].feintR = max(0, G.f[k].get("feintR", 0) - 1)
 	if cur.kd >= 0:
 		nl = cur.kd
 		why = "the knockdown"

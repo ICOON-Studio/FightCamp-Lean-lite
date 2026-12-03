@@ -102,7 +102,44 @@ static func plans_moves(G: Dictionary) -> Array:
 			var fq: Dictionary = q.duplicate()
 			fq.feint = 1
 			out.append(fq)
+			if T.feintAny:   # FEINTANY1: or faking a later card
+				for fi in range(1, q.combo.size() - 1):
+					var fq2: Dictionary = q.duplicate()
+					fq2.feint = 1
+					fq2.fi = fi
+					out.append(fq2)
+	_add_fakes(G, f, out)
 	return out.filter(func(p): return C.plan_legal(G, p))
+
+
+## FEINTANY2: with feintFree the fake is EXTRA - a full combination plus one faked card anywhere but last
+static func _add_fakes(G: Dictionary, f: Dictionary, out: Array) -> void:
+	var T: Dictionary = G.T
+	if not (T.feint and T.feintFree):
+		return
+	for q in out.filter(func(x): return x.combo.size() == T.comboMax and not x.get("feint", 0)):
+		var mv: Array = C.mv_of(q)
+		for x in f.list:
+			if q.combo.has(x):
+				continue
+			for fi in q.combo.size():
+				if fi and not T.feintAny:
+					break
+				var p: Dictionary = q.duplicate()
+				var c2: Array = q.combo.slice(0, fi)
+				c2.append(x)
+				c2.append_array(q.combo.slice(fi))
+				p.combo = c2
+				if q.has("mv"):
+					var m2: Array = mv.slice(0, fi + 1)
+					m2.append([])
+					m2.append_array(mv.slice(fi + 1))
+					p.mv = m2
+				p.feint = 1
+				if fi:
+					p.fi = fi
+				if C.plan_legal(G, p):
+					out.append(p)
 
 
 ## a plan of the S587 kind: one step at most, before the punches
@@ -140,10 +177,14 @@ static func plans_of(G: Dictionary) -> Array:
 						out.append({"step": step, "combo": [a, b, c]})
 	if T.feint:
 		for q in out.filter(func(x): return x.combo.size() > 1):
-			var fq: Dictionary = q.duplicate()
-			fq.feint = 1
-			if C.plan_legal(G, fq):
-				out.append(fq)
+			for fi in range(q.combo.size() - 1 if T.feintAny else 1):   # FEINT1; FEINTANY1: any card but the last
+				var fq: Dictionary = q.duplicate()
+				fq.feint = 1
+				if fi:
+					fq.fi = fi
+				if C.plan_legal(G, fq):
+					out.append(fq)
+	_add_fakes(G, f, out)
 	return out
 
 
@@ -276,6 +317,11 @@ static func choose_answer(G: Dictionary, r, level: int, B: Dictionary) -> Dictio
 		fg = []
 		for _x in sc:
 			fg.append(1 if r.next() < S.feint_rate(G, cur.k) else 0)
+	var fs = null
+	if fg != null and T.feintAny:   # FEINTANY1: and where in the combination
+		fs = []
+		for c in sc:
+			fs.append(S.feint_slot(G, cur.k, c.size(), r.next()))
 	for a in persona_ans(G, o, C.answers(G), B):
 		var v: float = 0.0
 		for i in sc.size():
@@ -283,6 +329,8 @@ static func choose_answer(G: Dictionary, r, level: int, B: Dictionary) -> Dictio
 			X.cur.combo = sc[i].duplicate()
 			if fg != null:
 				X.cur.feint = fg[i]
+				if fs != null:
+					X.cur.fi = fs[i]
 			R.set_answer(X, a)
 			v += S.value(G, S.settle(X), o, B)
 		v = v / sc.size() + (r.next() - 0.5) * 20 * B.noise

@@ -257,3 +257,20 @@ static func scenarios(G: Dictionary, r, level: int, n: int, B: Dictionary) -> Ar
 static func feint_rate(G: Dictionary, k: int) -> float:
 	var h: Dictionary = G.hab[k]
 	return (h.get("feints", 0) + 0.5) / (h.get("leads2", 0) + 4)
+
+
+## FEINTANY1: and WHERE in the combination, from the slots he has faked before (0.5 a slot before he has shown one)
+static func feint_slot(G: Dictionary, k: int, n: int, u: float) -> int:
+	var h: Dictionary = G.hab[k]
+	var w: Array = []
+	var tot: float = 0.0
+	for j in range(n - 1):
+		w.append(h.get("fs%d" % j, 0) + 0.5)
+	for x in w:
+		tot += x
+	var left: float = u * tot
+	for j in w.size():
+		left -= w[j]
+		if left < 0:
+			return j
+	return w.size() - 1
