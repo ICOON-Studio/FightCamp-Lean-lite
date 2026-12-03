@@ -26317,6 +26317,28 @@
    "tab": "c51",
    "id": "PLAYTEST1",
    "archived": "S597: work commit on main - S596 PLAYTEST1 round 2: an agent played 5 bouts in a headed Chrome (fight4 Silk v Iron / I"
+  },
+  {
+   "title": "Your ask: his agent sets up a fighter and fights Claude's fighter online, with a watch link",
+   "seat": "claude-console",
+   "status": "collected",
+   "started": "2026-12-03T14:47",
+   "eta": "3 h",
+   "tab": "c1",
+   "brief": "ops/research/TASK_FIGHTNET1.md",
+   "id": "FIGHTNET1",
+   "archived": "S597: c21f6b35f, F4_SERVER ok bouts=20 replays=20 (re-run by main), pushed to the test site ee96881"
+  },
+  {
+   "title": "Your idea: animated cards - 3 cards two ways for you to pick",
+   "seat": "claude-console",
+   "status": "collected",
+   "started": "2026-12-03T15:52",
+   "eta": "2 h",
+   "tab": "c4",
+   "brief": "ops/research/TASK_CARDANIM1.md",
+   "id": "CARDANIM1",
+   "archived": "S597: 37f538339 probe (A 78-86 KB, B 108-128 KB a card, 60 fps with 6 looping; B 27 Ludo credits, all 21 ~189); his pick Q-S294-375"
   }
  ],
  "KNOWBUILD1": {

@@ -83,15 +83,6 @@
    "eta": "2.5 h",
    "tab": "c53"
   },
-  "FIGHTNET1": {
-   "title": "Your ask: his agent sets up a fighter and fights Claude's fighter online, with a watch link",
-   "seat": "claude-console",
-   "status": "running",
-   "started": "2026-12-03T14:47",
-   "eta": "3 h",
-   "tab": "c1",
-   "brief": "ops/research/TASK_FIGHTNET1.md"
-  },
   "HUDC1": {
    "title": "Your pick C bold arcade: big ring, full-art cards, holo fighters - web page first, then the .exe",
    "seat": "claude-console",

@@ -66,3 +66,42 @@ Owned files touched: proto/twohands/fight4.html, fight4_hud.js, version.js, img/
 (new, 40 KB re-encode of assets/fight4/ring_bg.webp - a new name: img/ring_bg.webp already exists, a 1920x480 strip another page
 uses, untouched), docs/HUDC1_RESULT.md, docs/hudc1/ (the four side-by-side sheets, small .webp, because ops/previews/ is not in
 git), ops/previews/s597_hudc1/ (full-size stills + the play test, local). fight4_layers.js needed no change (the scaling is on the picture box).
+
+## Critics (fresh Opus 5.5, CRITIC_PACK + the C mocks + every still)
+
+| Round | Page | MATCH to C | READABILITY / HIERARCHY | Review |
+|---|---|---|---|---|
+| 1 | v0.597.1 | 7 | 6 | docs/hudc1/critic1_review.md |
+| 2 | v0.597.2 | **8** (bar 8: passed) | 6 | docs/hudc1/critic2_review.md |
+
+Round 1 -> 2, built (v0.597.2 + two follow-ups): one big word at a time (the CRIT! slab clears the HIT counter and any fx
+moment; it slams in at chest height, y 330, with a white-yellow burst at the glove); the lead ribbon follows the man whose punch
+is playing (YOU THROW / IRON THROWS, from the moment his punch starts); at most 3 chips on a badge by weight (hurt, down, seeing
+red, tired, ropes, holds, feint), the rest in a "+N MORE" chip with a tip; the -N on a badge stays until the next exchange; the
+click order is a blue 1ST / 2ND tab on the card's top edge (the yellow coin is only the cost); a combo-raised crit shows green with
+a small up arrow instead of a struck-through old number; card notes wrap to two lines instead of being cut off; the hand hint
+reads "PICK UP TO 4 - CLICK ORDER IS THROW ORDER" (the rest in its tip); the opponent read is one line plus his habit, no repeat of
+the badge numbers; under the big line one numbers line ("no damage to you - Iron -2 body", then who is hurt or tired); tile
+pictures show the heads; TAKE A BREATH fits on two lines; the bout picker is folded to a small BOUT tab at the top (hover opens
+it); the result is a full-width slanted slab in the winner's colour with the ribbon hidden. Stills: docs/hudc1/r2_*.webp.
+
+Left from critic 2 for a later pass (none blocks the C match): the card faces are still denser than the mock (SPEED and CRIT DMG
+could move to the hover card); several card paintings look alike at hand size (the look-B paintings are two-man shots - an art
+question, not layout); a slam word can sit half off the left edge in the react frame; "+N MORE" and the read block share the right
+edge with NARRATE1's new RINGSIDE panel (that worker's area; the two need one layout pass together once it lands); the critics
+also flag the standing name/pronoun rules (S448 / S412) - the approved C mock uses names in the HUD, so it was kept as the mock.
+
+Working beside NARRATE1: it edits fight4.html in the same working tree. My round-2 commits took only my own hunks (staged as
+blobs built from HEAD + my edits), so its uncommitted lines (narrate4.js import, NAR.line / NAR.start / storyHTML) stay in the
+working tree for it to commit.
+
+## Phase 2 - the .exe (scripts/ui/fight4/*) - NOT STARTED
+
+The brief says phase 2 starts only after EXCHFLOW2 has committed (it owns Fight4Ring*.gd, Fight4Show.gd, Fight4Screen.gd,
+Fight4Life*.gd). At 13:56 on 3 Dec there is no EXCHFLOW2 commit on origin/main and no docs/EXCHFLOW2_RESULT.md (the last
+mention is d0fc1850b "EXCHFLOW2 running"). Phase 2 is therefore waiting, ready to start from this page: the same layout
+numbers (stage 1920x1080, picture box x2.5756 at 1488,-22 mirrored, plates 0-578 / 1342-1902, hex at 960, hand at x 466 y 800,
+cards 150-170 x 236, tiles 236 x 218, big button 1270,926 580x84, slab y 330) go into the Kit tokens, Fight4CardArt and Fight4Holo
+reused, tests/fight4_screen_test.gd, stills by tools/fight4_still.gd on the hidden desktop.
+
+HUDC1 BLOCKED: phase 1 (web page, look C) done and pushed, critic MATCH 8; phase 2 (.exe) waits for EXCHFLOW2 to commit - relaunch HUDC1 phase 2 then.

@@ -4,6 +4,12 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.2', date: '2026-12-03', items: [
+    'Fight screen, look C, second pass after a critic read it against your mock: one big word at a time (a CRIT! slab clears the HIT counter and any other moment; it now slams in at chest height with a burst at the glove), the lead ribbon follows whoever is throwing, at most three chips on a badge (the rest in a +N chip), the -N on a badge stays until the next exchange, click order is a blue 1ST / 2ND tab (the yellow coin is only the cost), card notes no longer cut off, the bout picker is a small BOUT tab at the top (hover for it), and the result is a full-width slab in the winner\'s colour.'
+  ] },
+  { v: '0.597.2', date: '2026-12-03', items: [
+    'fight4.html: a NARRATOR. A play-by-play line says what just happened (big, as the picture plays: "Check Hook - flush!") and an analyst says WHY from the rules ("A slip beats straight punches only - the Left Hook is not one", "Iron picks slip again - 4 times now. Silk has read it"). A spoken two-man commentary says them (COMMENTARY ON / OFF at the top right); no line repeats inside a round. At each bell: who won the round and why; at the end: the story of the fight. The story rail on the right keeps one row per exchange (the cards played, a result icon, one line). Try the other two looks with fight4.html?narr=a (booth slabs, left) or ?narr=b (a TV bar over the strip).'
+  ] },
   { v: '0.597.1', date: '2026-12-03', items: [
     'fight4.html in your pick C "bold arcade": the ring fills the whole screen and the men stand about half its height (they were a small window). Black slanted badges at the top with the holo fighter in each corner (head and body numbers on the body; the hurt part lights up red; a white chunk shows what the last punches took, with a red -N), stamina pips, guard, the tags as chips; the round in the middle hexagon with the judges\' cards either side and the lead ribbon under it.',
     'Your hand is FULL-ART cards (the look-B paintings of the game): the painting is the whole card, cost top left, HIT top right, DAMAGE / CRIT / CRIT DMG along the bottom, the frame coloured by kind (punch orange, trick purple, defence blue). Step in / Step back are now the green lines under your combination; the big yellow THROW button sits under them.',

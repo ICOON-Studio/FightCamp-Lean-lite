@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Animated cards - CARDANIM1 probe</title>
+<!-- CARDANIM1 (S597, owner: "would animated art be possible on the cards ? small scaled single fighter clips on loop?"): three cards
+     (Jab, Cross, Guard) at their real size in look B, three ways: the painting still (today), A = our fighter's own frames, B = the
+     painting animated by Ludo. Each loop is one strip .webp (img/cards_anim/a_<card>.webp, b_<card>.webp, 256x384 a frame) played
+     with a CSS steps() animation - no script per frame. ?mode=all loops every card; the default loops only the card under the
+     mouse and the picked cards (click to pick). window.measure(ms) gives the frame times; nothing here runs a rule. -->
+<style>
+:root{--bg:#05070c;--pan:#0b1020;--line:#2d3a57;--txt:#e9edf5;--dim:#9aa6bd;--gold:#ffd200;--red:#ff4d5a;--blue:#3d8bff;--grn:#5fe08e;--org:#ff7a45;--pur:#b48cff}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:'Segoe UI',Arial,sans-serif}
+#stage{width:1920px;height:1080px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#1a2238,#05070c 70%)}
+h1{margin:0;padding:28px 40px 4px;font-size:34px;letter-spacing:1px}h1 small{font-size:16px;color:var(--dim);font-weight:400;margin-left:14px}
+.bar{display:flex;gap:10px;align-items:center;padding:6px 40px 0;font-size:15px;color:var(--dim)}
+.bar button{background:#1a2238;color:var(--txt);border:2px solid var(--line);padding:6px 14px;font-size:15px;cursor:pointer}.bar button.on{border-color:var(--gold);color:var(--gold)}
+.groups{display:flex;gap:56px;padding:70px 40px 0;justify-content:center}
+.grp h2{margin:0 0 4px;font-size:20px;text-align:center}.grp p{margin:0 0 22px;font-size:13px;color:var(--dim);text-align:center;height:34px}
+.grp.a h2{color:#7fe3ff}.grp.b h2{color:var(--gold)}
+.row{display:flex;gap:10px;height:250px;align-items:flex-end}
+/* look B, copied from fight4.html (HUDC1): the painting is the whole card */
+.ac{clip-path:polygon(0 0,88% 0,100% 8%,100% 100%,12% 100%,0 92%)}
+.ac{--f:#ff7a45;flex:0 0 170px;width:170px;height:236px;background:#111;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:5px;transition:transform .14s ease-out;cursor:pointer}
+.ac::before{content:'';position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(#0000,#000d 45%,#000f);z-index:1;pointer-events:none}.ac::after{content:'';position:absolute;inset:0;border:3px solid var(--f);box-shadow:inset 0 0 0 1px #0008,inset 0 0 18px #0009;z-index:3;pointer-events:none}
+.ac .art{position:absolute;inset:0;z-index:0}.ac>*:not(.art){position:relative;z-index:2}
+.ac:hover{transform:translateY(-6px)}.ac.pick{transform:translateY(-14px)}.ac.pick::after{border-color:#ffd34d;box-shadow:inset 0 0 0 2px #ffd34d,inset 0 0 26px #ffd34daa;background:linear-gradient(105deg,#0000 35%,#ffffff30 48%,#0000 60%) -200% 0/250% 100% no-repeat;animation:sheen 2.4s linear infinite}@keyframes sheen{to{background-position:200% 0}}
+.art{position:relative;overflow:hidden;background:#0b0f18}.art img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+.ac h3{margin:0 6px;text-align:center;font-size:19px;line-height:1.1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 3px #000}
+.ac .k{margin:1px 6px 0;text-align:center;font-size:10px;font-weight:700;letter-spacing:1px;color:#cfd6e6;white-space:nowrap;overflow:hidden}.ac .k b{color:var(--org)}
+.ac .nb{display:flex;justify-content:space-between;gap:4px;margin:4px 8px 0;line-height:1}.ac .nb span{font-size:10px;color:#cfd6e6;letter-spacing:.5px}.ac .nb span i{font-style:normal;display:block}.ac .nb b{display:block;font-size:19px;color:#fff;margin-top:1px}.ac .nb .c b{color:var(--gold)}.ac .nb .d b{color:#ffb08a}.ac .nb span:last-child{text-align:right}
+.ac>.nb{position:static}.ac .nb span:first-child{position:absolute;right:6px;top:6px;z-index:2;padding:2px 6px;background:#000c;border:2px solid var(--f);text-align:center}.ac .nb span:first-child b{font-size:21px}
+.ac .big{position:absolute!important;right:6px;top:6px;margin:0;padding:3px 8px;background:#000c;border:2px solid var(--f);font-size:24px;font-weight:700;line-height:1}.ac .big.g{color:var(--grn)}
+.ac .fx1{margin:3px 5px 0;text-align:center;font-size:12px;line-height:1.15;font-weight:700;color:var(--grn);max-height:28px;overflow:hidden}
+.spd{margin-right:6px;font-size:10px;font-weight:900;letter-spacing:1px;color:#7fe3ff}
+.cost{position:absolute!important;left:6px;top:6px;background:radial-gradient(circle at 35% 30%,#fff3b0,#f2b81f 45%,#8a5a00);color:#2a1800;font-weight:700;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 2px 4px #000c}
+/* THE LOOP: one strip of --n frames; frame 0 is the still card. steps(n, jump-none) lands on each frame, 0 and last included */
+.anim{position:absolute;left:0;top:-7px;width:100%;aspect-ratio:2/3;background-image:var(--sheet);background-repeat:no-repeat;background-size:calc(var(--n) * 100%) 100%;background-position:0 0}
+.ac:hover .anim,.ac.pick .anim,body.all .anim{animation:play var(--dur) steps(var(--n),jump-none) infinite}
+@keyframes play{from{background-position-x:0%}to{background-position-x:100%}}
+#meter{position:absolute;left:40px;bottom:30px;font:14px Consolas,monospace;color:var(--dim);white-space:pre;line-height:1.5}
+#note{position:absolute;right:40px;bottom:30px;width:760px;font-size:15px;color:#cfd6e6;line-height:1.45}
+#note b{color:var(--gold)}
+</style></head><body>
+<div id="stage">
+  <h1>Animated cards <small>CARDANIM1 - Jab, Cross, Guard at their real size (look B). Hover a card, click to pick.</small></h1>
+  <div class="bar">Loop: <button id="m-hover">on the card under the mouse + picked cards</button><button id="m-all">every card</button></div>
+  <div class="groups" id="groups"></div>
+  <div id="meter">measuring...</div>
+  <div id="note"><b>A</b> - our own fighter frames (the moves the fight plays), cropped to the card over the ring.<br>
+  <b>B</b> - the card's painting moving (Ludo), played there and back so the still card is the painting.</div>
+</div>
+<script type="module">
+import { pcard, boxes } from './fight4_hud.js';
+const Q = new URLSearchParams(location.search);
+/* demo numbers (the card numbers here are not from a bout) */
+const CARD = { jab: { name: 'Left Jab', cost: 1, kind: '<span class="spd">FAST</span> &middot; <b>HEAD</b>', od: { hit: 78, dmg: 6, crit: 10, critDmg: 11 } },
+  cross: { name: 'Right Cross', cost: 2, kind: '<span class="spd">MID</span> &middot; <b>HEAD</b>', od: { hit: 64, dmg: 11, crit: 14, critDmg: 19 } },
+  guard: { name: 'Guard', cost: 1, kind: '<b style="color:#5fa8ff">DEFENCE</b>', big: '+20%' } };
+const WAYS = [{ k: 's', title: 'Today: the painting', sub: 'still', cls: '' }, { k: 'a', title: 'A - our fighter frames', sub: 'the fight\'s own frames of the move,<br>16 frames, 1.33 s, hold on the guard', cls: 'a', n: 16, dur: '1.33s' },
+  { k: 'b', title: 'B - the painting moves', sub: 'Ludo animates the painting,<br>17 frames there and back, 1.42 s', cls: 'b', n: 17, dur: '1.42s' }];
+const artHTML = (w, id) => w.k === 's' ? `<div class="art"><img src="img/cards_b/${id}.webp" alt="" draggable="false"></div>`
+  : `<div class="art"><div class="anim" style="--sheet:url(img/cards_anim/${w.k}_${id}.webp);--n:${w.n};--dur:${w.dur}"></div></div>`;
+document.getElementById('groups').innerHTML = WAYS.map((w) => `<div class="grp ${w.cls}"><h2>${w.title}</h2><p>${w.sub}</p><div class="row">${['jab', 'cross', 'guard'].map((id) => {
+  const c = CARD[id]; return pcard({ art: id, artHTML: artHTML(w, id), attrs: `data-way="${w.k}" data-id="${id}"`, cost: c.cost, name: c.name, kind: c.kind, body: c.od ? boxes(c.od) : `<div class="big g">${c.big}</div>`, line: id === 'guard' ? 'block chance up' : '' }); }).join('')}</div></div>`).join('');
+const setMode = (m) => { document.body.classList.toggle('all', m === 'all'); document.getElementById('m-all').classList.toggle('on', m === 'all'); document.getElementById('m-hover').classList.toggle('on', m !== 'all'); };
+setMode(Q.get('mode') === 'all' ? 'all' : 'hover');
+document.getElementById('m-all').onclick = () => setMode('all'); document.getElementById('m-hover').onclick = () => setMode('hover');
+document.addEventListener('click', (e) => { const c = e.target.closest('.ac'); if (c) c.classList.toggle('pick'); });
+/* every strip decoded before the first loop (a strip is ~100 KB; the page server sends no-cache) */
+const strips = [...document.querySelectorAll('.anim')].map((d) => d.style.getPropertyValue('--sheet').slice(4, -1));
+window.ready = Promise.all(strips.map((u) => { const i = new Image(); i.src = u; return i.decode().catch(() => null); })).then(() => performance.now());
+window.measure = (ms = 5000) => new Promise((ok) => { const d = []; let last = performance.now(); const t0 = last;
+  const f = (t) => { d.push(t - last); last = t; if (t - t0 < ms) requestAnimationFrame(f); else { d.sort((a, b) => a - b); const mean = d.reduce((a, b) => a + b, 0) / d.length;
+    ok({ frames: d.length, fps: +(1000 / mean).toFixed(1), mean: +mean.toFixed(2), p95: +d[Math.floor(d.length * .95)].toFixed(2), max: +d[d.length - 1].toFixed(2), over20: d.filter((x) => x > 20).length }); } };
+  requestAnimationFrame(f); });
+window.loadInfo = () => { const nav = performance.getEntriesByType('navigation')[0] || {}, res = performance.getEntriesByType('resource').filter((r) => /cards_anim|cards_b/.test(r.name));
+  return { loadMs: Math.round(nav.loadEventEnd || 0), images: res.length, kb: Math.round(res.reduce((a, r) => a + (r.encodedBodySize || r.transferSize || 0), 0) / 1024) }; };
+window.ready.then(async (t) => { const m = await window.measure(3000), l = window.loadInfo();
+  document.getElementById('meter').textContent = `strips decoded at ${Math.round(t)} ms - ${l.images} pictures, ${l.kb} KB\nmode ${document.body.classList.contains('all') ? 'all loop' : 'hover'}: ${m.fps} fps, frame mean ${m.mean} ms, p95 ${m.p95} ms, max ${m.max} ms`; });
+</script></body></html>

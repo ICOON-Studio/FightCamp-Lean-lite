@@ -20,13 +20,13 @@ export const famOf = (id) => (CARDS[id] ? 'punch' : id === 'feint' ? 'trick' : i
 export const art = (id) => (artOf(id) ? `<div class="art"><img src="${artOf(id)}" alt="" draggable="false"></div>` : '<div class="art none"></div>');
 
 /* the four numbers of a punch in boxes. c: the same punch with its combo - the crit shows the plain number struck through */
-export const boxes = (o, c) => `<div class="nb"><span><i>HIT</i><b>${o.hit}%</b></span><span class="d"><i>DAMAGE</i><b>${o.dmg}</b></span><span class="c"><i>CRIT</i><b>${c && c.crit !== o.crit ? `<s>${o.crit}</s>${c.crit}%` : o.crit + '%'}</b></span><span class="d"><i>CRIT DMG</i><b>${o.critDmg}</b></span></div>`;
+export const boxes = (o, c) => `<div class="nb"><span><i>HIT</i><b>${o.hit}%</b></span><span class="d"><i>DAMAGE</i><b>${o.dmg}</b></span><span class="c"><i>CRIT</i>${c && c.crit !== o.crit ? `<b class="up" title="was ${o.crit}%: the combo raised it">${c.crit}%</b>` : `<b>${o.crit}%</b>`}</span><span class="d"><i>CRIT DMG</i><b>${o.critDmg}</b></span></div>`;
 
 /* A PICTURE CARD of the hand: picture on top, the cost gem top right, the order number top left, the name, one kind line,
    the body (number boxes or one big number), ONE effect line at the bottom; the rule's words live in the tooltip.
    o: { cls, attrs, tip, art (card id) | artHTML, cost, costStyle, num, numCol, name, kind, body, line, lineCls, pk } */
 export function pcard(o) {
-  return `<div class="ac ${o.cls || ''}${o.pk ? ' haspk' : ''}" ${o.attrs || ''} style="--f:${o.art ? FAMC[famOf(o.art)] : '#ffd200'}"${o.tip ? ` data-tip="${o.tip}"` : ''}>${o.artHTML || art(o.art)}${o.num ? `<div class="num"${o.numCol ? ` style="background:${o.numCol}"` : ''}>${o.num}</div>` : ''}${o.cost != null ? `<div class="cost"${o.costStyle || ''}>${o.cost}</div>` : ''}<h3>${o.name}</h3>${o.kind ? `<div class="k">${o.kind}</div>` : ''}${o.body || ''}${o.pk ? `<div class="pk">${o.pk}</div>` : ''}${o.line ? `<div class="fx1 ${o.lineCls || ''}">${o.line}</div>` : ''}</div>`;
+  return `<div class="ac ${o.cls || ''}${o.pk ? ' haspk' : ''}" ${o.attrs || ''} style="--f:${o.art ? FAMC[famOf(o.art)] : '#ffd200'}"${o.tip ? ` data-tip="${o.tip}"` : ''}>${o.artHTML || art(o.art)}${o.num ? `<div class="num"${o.numCol ? ` style="background:${o.numCol}"` : ''}>${o.num}${typeof o.num === 'number' ? `<small>${['ST', 'ND', 'RD'][o.num - 1] || 'TH'}</small>` : ''}</div>` : ''}${o.cost != null ? `<div class="cost"${o.costStyle || ''}>${o.cost}</div>` : ''}<h3>${o.name}</h3>${o.kind ? `<div class="k">${o.kind}</div>` : ''}${o.body || ''}${o.pk ? `<div class="pk">${o.pk}</div>` : ''}${o.line ? `<div class="fx1 ${o.lineCls || ''}">${o.line}</div>` : ''}</div>`;
 }
 /* a SMALL picture card: a slot of your combination, or one of his cards when he leads. o: { cls, attrs, tip, art, n, name, sub, col } */
 export const slot = (o) => `<div class="pc ${o.cls || ''}" ${o.attrs || ''} style="--c:var(--${o.col || 'blue'})"${o.tip ? ` data-tip="${o.tip}"` : ''}>${art(o.art)}${o.n ? `<div class="sn">${o.n}</div>` : ''}<h3>${o.name}</h3><div class="why">${o.sub || ''}</div></div>`;
@@ -90,7 +90,9 @@ export function ringside(lines, names = ['You', 'Him']) {
    roll; the last column AFTER (who leads next and why, with the cause icon) and NOW (hurt / tired). The feint beat, the
    Trade sharing a beat with the punch it raced (TRADE 1ST / 2ND), the punches NOT THROWN greyed with why: all kept from
    v0.594.1 (S591-S594). X: the page's state and helpers. Returns { html, flips: his hidden cards now played, in order }. */
+const TILES = { n: 0 };
 export function lanesHTML(T, X) {
+  if (!T.length || (T.length === 1 && !T[0].p && !T[0].mv && !T[0].fe)) TILES.n = 0;
   const { G, ME, HE, EXI, exOn, TUNE, pips, spdOf, kindOf, zoneTag, youSay, esc, whyIcon, RES_N, splitRoll, S } = X;
   const cols = [], col = () => { const c = { me: '', he: '', n: cols.length + 1 }; cols.push(c); return c; }; let byN = {}, ans = [null, null], end = '', again = [0, 0];   /* again: his ONE pick already shown this exchange - the next columns show only its new roll (S591) */
   const card = (cls, h, kind, stamp, sub, cost, tip, zt, art) => `<div class="lc ${cls}${zt ? ' hasz' : ''}"${art ? ` data-art="${art}"` : ''}${tip ? ` data-tip="${esc(tip)}"` : ''}>${zt || ''}<div class="l1"><h4>${h}</h4><small>${kind}</small></div><div class="l2"><b class="st">${stamp}</b><span class="bs">${sub}</span></div></div>`;
@@ -118,15 +120,19 @@ export function lanesHTML(T, X) {
     else if (t.ld) { const e = t.ld;
       if (e.lead != null && e.left && e.left.length) e.left.forEach((id, i) => { const c = CARDS[id], L = rowOf(e.lk), why = { stopped: i ? 'the combination was stopped' : tradeId ? `${e.lk === ME ? 'his' : 'your'} ${CARDS[tradeId].n} went first` : 'the Trade landed first', clinch: 'tied up', slip: 'the slip ended it', counter: 'countered' }[e.ended] || 'too tired', c0 = i === 0 && e.ended === 'stopped' && tradeCol && !tradeCol[L] ? tradeCol : col();
         c0[L] = card(`${L} gh`, `${c.n}${pips(c)}`, kindOf(c), e.ended === 'stopped' ? 'STOPPED' : 'NOT THROWN', why, 0, `Not thrown: ${why}.`, zt(c.zone), id); });
-      end += e.lead != null ? `<div class="le ${e.lead === ME ? 'me' : 'he'}" data-tip="${esc(e.why)}"><b>${whyIcon(e.why, e.lead === ME ? 'blue' : 'red')}${e.why.toUpperCase()}</b><span>${e.lead === ME ? 'You lead next' : G.f[e.lead].n + ' leads next'}</span></div>` : `<div class="le ${e.kd ? 'kd' : ''}" data-tip="${esc(e.t)}"><b>${e.kd ? 'KNOCKDOWN' : e.t.split(': ')[0]}</b><span>${e.kd ? e.t.split(' - ').slice(1).join(' - ') : e.t.split(': ').slice(1).join(': ')}</span></div>`; } }
+      end += e.lead != null ? `<div class="le ${e.lead === ME ? 'me' : 'he'}" data-tip="${esc(e.why)} - ${e.lead === ME ? 'you lead next' : G.f[e.lead].n + ' leads next'}"><b>${e.why.toUpperCase()}</b></div>` : `<div class="le ${e.kd ? 'kd' : ''}" data-tip="${esc(e.t)}"><b>${e.kd ? 'KNOCKDOWN' : e.t.split(': ')[0]}</b><span>${e.kd ? e.t.split(' - ').slice(1).join(' - ') : e.t.split(': ').slice(1).join(': ')}</span></div>`; } }
   if (!cols.length && !end) return null;
-  if (end && S) { const now = [ME, HE].map((k) => { const f = G.f[k], s = S[k], w = []; if (s[0] <= f.headMax * TUNE.hurt) w.push('HEAD HURT'); if (s[1] <= f.bodyMax * TUNE.hurt) w.push('BODY HURT'); if (s[2] <= TUNE.tired) w.push('TIRED'); return w.length ? `<i class="${k === ME ? 'me' : 'he'}">${k === ME ? 'YOU' : f.n.toUpperCase()}</i> ${w.join(' &middot; ')}` : ''; }).filter(Boolean);
-    end += `<div class="le now"><small>NOW</small><span>${now.length ? now.join(' &nbsp; ') : 'nobody hurt or tired'}</span></div>`; }
+  /* HUDC1 round 2 (critic): under the big line ONE numbers line - what each man took this exchange, then who is hurt or tired */
+  if (end && S) { const took = [0, 0], zn = [{}, {}]; for (const t of T) if (t.p && (t.p.res === 'hit' || t.p.res === 'crit')) { took[1 - t.p.k] += t.p.dmg || 0; zn[1 - t.p.k][CARDS[t.p.id].zone] = 1; }
+    const nm = (k) => (k === ME ? 'You' : G.f[k].n), part = (k) => (took[k] ? `${nm(k)} -${took[k]}${Object.keys(zn[k]).length === 1 ? ' ' + Object.keys(zn[k])[0] : ''}` : `no damage to ${k === ME ? 'you' : nm(k)}`);
+    const now = [ME, HE].map((k) => { const f = G.f[k], s = S[k], w = []; if (s[0] <= f.headMax * TUNE.hurt) w.push('head hurt'); if (s[1] <= f.bodyMax * TUNE.hurt) w.push('body hurt'); if (s[2] <= TUNE.tired) w.push(`tired, stamina ${Math.max(0, s[2])}`); return w.length ? `${nm(k)} ${w.join(', ')}` : ''; }).filter(Boolean);
+    end += `<div class="le now"><span>${[part(ME), part(HE), ...now].join(' &middot; ')}</span></div>`; }
   const flips = T.filter((t) => t.p && t.p.k === HE && !t.tr && exOn !== t.p).slice(1).map((t) => t.p.id);   /* his hidden cards turn over as they are played */
   /* HUDC1 (look C frame b): one picture tile a beat - who did it and the beat number, the card's painting, what it was, the result
      big, the roll small; the other man's part of that beat (his block, his slip) as one line under it */
   const isDef = (s) => !s || /class="lc (?:me|he) df|class="lc none/.test(s), artB = artOf;
-  const tiles = cols.map((c) => { const pm = !isDef(c.me), ph = !isDef(c.he), row = pm && ph ? (lk === HE ? 'he' : 'me') : pm ? 'me' : ph ? 'he' : c.me ? 'me' : 'he';
+  const tiles = cols.map((c, i) => { const pm = !isDef(c.me), ph = !isDef(c.he), row = pm && ph ? (lk === HE ? 'he' : 'me') : pm ? 'me' : ph ? 'he' : c.me ? 'me' : 'he';
     const P = c[row] || '', O = c[row === 'me' ? 'he' : 'me'] || '', art = (/data-art="([^"]*)"/.exec(P) || [])[1], on = /class="lc [^"]*\bon\b/.test(P + O), gh = /class="lc [^"]*\bgh\b/.test(P);
-    return `<div class="bt ${row}${on ? ' on' : ''}${gh ? ' gh' : ''}"><div class="w">${row === 'me' ? 'YOU' : G.f[HE].n.toUpperCase()} &middot; ${c.n}${on ? ' &middot; NOW' : ''}</div><div class="pic">${art && artB(art) ? `<img src="${artB(art)}" alt="" draggable="false">` : ''}</div>${P}${O ? `<div class="o">${O}</div>` : ''}</div>`; });
+    return `<div class="bt ${row}${on ? ' on' : ''}${gh ? ' gh' : ''}${i >= TILES.n ? ' nw' : ''}"><div class="w">${row === 'me' ? 'YOU' : G.f[HE].n.toUpperCase()} &middot; ${c.n}${on ? ' &middot; NOW' : ''}</div><div class="pic">${art && artB(art) ? `<img src="${artB(art)}" alt="" draggable="false">` : ''}</div>${P}${O ? `<div class="o">${O}</div>` : ''}</div>`; });
+  TILES.n = tiles.length;   /* only a tile that is new slides in (the row is redrawn on every line) */
   return { flips, html: `<div class="lanes"><div class="tiles">${tiles.join('')}</div>${end ? `<div class="lend">${end}</div>` : ''}</div>` }; }

@@ -195,3 +195,93 @@ export function fightStory(N, e) {
   const ko = /knockout|stopp/.test(e.t);
   return { lines, voice: [ko ? say(N, 'pbp_ko') : null, w >= 0 ? say(N, nameKey(N, 'win', w)) : say(N, 'pbp_draw'), say(N, 'an_fight')].filter(Boolean) };
 }
+
+/* ======================= THE PAGE PART (fight4.html): the booth on screen + the voice ======================= */
+/* One DOM, three looks (board Q-S294-374): a = booth slabs on the left, b = a broadcast bar over the strip + the analyst box on
+   the right, c = the story rail on the right (one row per exchange, newest open with its why). ?narr=a|b|c picks; ?narr=0 hides.
+   The rail / slabs fade while the CRIT! slab or the hit counter is on their side (HUDC1's moments stay on top). */
+export const BOOTH_CSS = `
+#narr{position:absolute;z-index:5;font-family:Bahnschrift,'Segoe UI',sans-serif;pointer-events:none;transition:opacity .15s}#narr .on{pointer-events:auto}
+#narr .who{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;letter-spacing:3px;padding:2px 11px;transform:skewX(-14deg);vertical-align:middle}
+#narr .who>*{transform:skewX(14deg)}#narr svg{width:1em;height:1em;flex:none}
+#narr .wv{display:inline-flex;gap:3px;align-items:center;height:24px;vertical-align:middle;margin-left:8px;opacity:0}#narr .wv i{width:4px;border-radius:2px;background:currentColor;animation:nwv .5s ease-in-out infinite alternate}
+#narr.talk .wv{opacity:1}@keyframes nwv{0%{height:5px}100%{height:22px}}
+#ncom{position:absolute;right:30px;top:198px;z-index:7;font:700 14px Bahnschrift;letter-spacing:2px;color:#cfd6e6;background:#05070ccc;padding:4px 12px;border:1px solid #ffffff33;border-radius:6px;cursor:pointer;display:flex;gap:8px;align-items:center}
+#ncom b{color:#5fe08e}#ncom.off b{color:#ff6b74}#ncom svg{width:16px;height:16px}
+#narr .npb,#narr .nay{display:none}#narr .nay.none{display:none!important}
+#narr .npb b{display:block;font:italic 700 36px/1.08 Bahnschrift}#narr .nay p{font:italic 600 23px/1.25 Bahnschrift;color:#fff}#narr .nay p em{color:#3dd9ff;font-style:italic}
+#narr .pop{animation:npop .22s ease-out}@keyframes npop{0%{transform:translateX(-24px);opacity:.2}100%{transform:none;opacity:1}}
+/* look a: booth slabs, left */
+#narr.na{left:0;top:270px;width:500px;display:flex;flex-direction:column;gap:10px}#narr.na .npb,#narr.na .nay{display:block}
+#narr.na .npb b{font-size:31px}#narr.na .npb{background:linear-gradient(100deg,#ffd200,#ffb000);color:#111;clip-path:polygon(0 0,100% 0,94% 100%,0 100%);padding:10px 48px 12px 28px}#narr.na .npb .who{background:#111;color:#ffd200;margin-bottom:6px}
+#narr.na .nay{background:linear-gradient(100deg,#0b1020f5,#0b1020d9);clip-path:polygon(0 0,100% 0,95% 100%,0 100%);padding:10px 40px 12px 28px;border-left:6px solid #3dd9ff;width:470px}#narr.na .nay .who{background:#3dd9ff;color:#05070c;margin-bottom:6px}
+#stage.narr-a #ringside{display:none}#stage.narr-b #ringside .rs,#stage.narr-c #ringside .rs{display:none}
+/* look b: broadcast bar over the strip + analyst box right */
+#narr.nb{left:30px;top:742px;width:1860px;height:0}#narr.nb .npb{display:flex;position:absolute;left:0;top:0;width:1230px;height:58px;background:linear-gradient(90deg,#05070cf2,#0b1020f0);border-top:4px solid #ffd200;align-items:center;gap:14px;padding:0 16px;box-shadow:0 -6px 24px #000a}
+#narr.nb .npb b{font-size:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}#narr.nb .npb .who{background:#ffd200;color:#111}
+#narr.nb .nay{display:block;position:absolute;left:1240px;top:-150px;width:620px;background:#0b1020f2;border-left:6px solid #3dd9ff;padding:10px 16px 12px}#narr.nb .nay .who{background:#3dd9ff;color:#05070c;margin-bottom:6px}
+#narr.nb .nay:empty,#narr.nb .nay.none{display:none}
+/* look c: the story rail, right */
+#narr.nc{right:30px;top:322px;width:480px}#narr.nc .nhd{background:#05070cd9;padding:5px 12px;font:700 14px Bahnschrift;letter-spacing:3px;color:#e6ebf5;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+#narr .nrows{display:none}#narr.nc .nrows{display:block}
+#narr .nr{display:flex;align-items:center;gap:10px;background:#05070cd9;border-left:6px solid var(--c);margin-bottom:6px;padding:7px 12px;min-height:62px}
+#narr .nr .n{font:italic 700 24px Bahnschrift;color:#9aa6bd;width:28px;flex:none}#narr .nr .th{display:flex;gap:3px;flex:none}#narr .nr .th img{width:38px;height:48px;object-fit:cover;border-radius:4px;border:2px solid var(--c)}
+#narr .nr .t{flex:1;font:italic 700 22px/1.12 Bahnschrift;color:#fff}#narr .nr .ri{font-size:28px;display:flex;flex:none}
+#narr .nr.top{flex-wrap:wrap;background:#0b1020f2;box-shadow:0 0 0 2px #ffd200,0 8px 24px #000c}#narr .nr.top .t{font-size:27px}
+#narr .nr .an{flex-basis:100%;margin-top:6px;font:italic 600 20px/1.25 Bahnschrift;color:#cfe9ff;border-top:1px solid #ffffff22;padding-top:6px;display:flex;gap:9px}#narr .nr .an svg{color:#3dd9ff;margin-top:3px}
+#narr .nr.old{opacity:.78}#narr .nr.bell{--c:#ffd200}#narr .nr.bell .t{font-size:30px}
+/* HUDC1's moments win their side: the rail / slabs step back while the CRIT! slab or the hit counter is up there */
+#stage:has(#slab.r.go) #narr.nc,#stage:has(#combo.r[style*="block"]) #narr.nc,#stage:has(#slab.l.go) #narr.na,#stage:has(#combo.l[style*="block"]) #narr.na{opacity:.12}
+#over #nstory{margin:14px 0 4px;font:italic 600 22px/1.4 Bahnschrift;color:#e6ebf5;text-align:center;max-width:900px}#over #nstory b{color:#ffd200;font-style:italic}
+`;
+const SV = { mic: 'M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z', eye: 'M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+  hit: 'M12 1l2.6 6.3L21 5l-3 6 5 3-6.5 1 1 7-5.5-4.5L6.5 22l1-7L1 14l5-3-3-6 6.4 2.3z', shield: 'M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z', bell: 'M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 0 0-5-5.9V4a1 1 0 0 0-2 0v1.1A6 6 0 0 0 6 11v5l-2 2v1h16v-1z',
+  spk: 'M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z', miss: 'M4 12h12M12 6l7 6-7 6', down: 'M12 3v14M5 11l7 7 7-7' };
+const ico = (n, c) => `<svg viewBox="0 0 24 24"${c ? ` style="color:${c}"` : ''}><path ${n === 'miss' || n === 'down' ? 'fill="none" stroke="currentColor" stroke-width="3"' : 'fill="currentColor"'} d="${SV[n]}"/></svg>`;
+const RICO = { kd: ['down', '#ff4d5a'], crit: ['hit', '#ffd200'], hurt: ['hit', '#ff4d5a'], hit: ['hit', '#5fe08e'], counter: ['hit', '#3dd9ff'], trade: ['hit', '#ffd200'], feint: ['eye', '#b98cff'], shield: ['shield', '#9aa6bd'], miss: ['miss', '#9aa6bd'], clinch: ['shield', '#cfd6e6'], card: ['bell', '#ffd200'], breath: ['miss', '#5a6478'] };
+const wave = '<span class="wv">' + [0, 1, 2, 3, 4].map((i) => `<i style="animation-delay:${i * 0.09}s"></i>`).join('') + '</span>';
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+/* the booth on a page. root: the 1920x1080 stage; o: { look: 'a'|'b'|'c'|'0', artOf(id) -> picture url } */
+export function booth(root, o) {
+  const look = ['a', 'b', 'c'].includes(o.look) ? o.look : o.look === '0' ? '' : 'c';
+  if (!document.getElementById('narrcss')) { const st = document.createElement('style'); st.id = 'narrcss'; st.textContent = BOOTH_CSS; document.head.appendChild(st); }
+  let el = null, com = null, N = null, acc = [], rows = [], live = null, story = null, on = localStorage.getItem('f4comm') !== 'off', have = null, q = [], cur = null, G = null;
+  fetch('snd/voice/voice.json').then((r) => r.json()).then((j) => { have = new Set(Object.keys(j.have || {})); if (N) N.have = have; }).catch(() => { have = new Set(); if (N) N.have = have; });
+  if (look) { el = document.createElement('div'); el.id = 'narr'; el.className = 'n' + look; root.appendChild(el); root.classList.add('narr-' + look);
+    com = document.createElement('button'); com.id = 'ncom'; com.dataset.tip = 'The commentary voice: on or off. The words stay on screen either way.'; root.appendChild(com);
+    const paint = () => { com.className = on ? '' : 'off'; com.innerHTML = `${ico('spk')} COMMENTARY <b>${on ? 'ON' : 'OFF'}</b>`; };
+    com.onclick = () => { on = !on; localStorage.setItem('f4comm', on ? 'on' : 'off'); if (!on) { q = []; if (cur) cur.pause(); cur = null; el.classList.remove('talk'); } paint(); }; paint(); }
+  /* THE VOICE: one line at a time; a big line cuts in, the rest wait (at most two waiting, the oldest dropped) */
+  const playNext = () => { if (cur || !q.length || !on) return; const v = q.shift(), a = new Audio(v.file); a.volume = 0.85; cur = a; if (el) el.classList.add('talk');
+    const end = () => { if (cur === a) { cur = null; if (el) el.classList.remove('talk'); setTimeout(playNext, 120); } }; a.onended = end; a.onerror = end; a.play().catch(end); };
+  const speak = (vs, big) => { vs = vs.filter(Boolean); if (!vs.length || !on || !look) return; if (big) { q = []; if (cur) { cur.pause(); cur = null; } } q.push(...vs); while (q.length > 3) q.shift(); playNext(); };
+  const thumbs = (ids) => ids.slice(0, 3).map((id) => (o.artOf && o.artOf(id) ? `<img src="${o.artOf(id)}" alt="">` : '')).join('');
+  const rowHTML = (r, top) => r.bell ? `<div class="nr bell${top ? ' top' : ' old'}"><span class="ri">${ico('bell', '#ffd200')}</span><span class="t">${esc(r.text)}</span>${r.why && top ? `<div class="an">${ico('eye')}<span>${esc(r.why)}</span></div>` : ''}</div>`
+    : `<div class="nr${top ? ' top' : ' old'}" style="--c:${r.k === 0 ? '#3d8bff' : '#ff3b4a'}"${r.tip ? ` data-tip="${esc(r.tip)}"` : ''}><span class="n">${r.n}</span><span class="th">${thumbs(r.cards)}</span><span class="t">${esc(r.text)}</span><span class="ri">${ico(...(RICO[r.res] || RICO.hit))}</span>${r.why && top ? `<div class="an">${ico('eye')}<span>${esc(r.why)}</span></div>` : ''}</div>`;
+  const draw = (pbp, an, popIt) => { if (!el) return; const hd = `<div class="nhd"><span>${ico('mic')} RINGSIDE · ROUND ${N ? Math.min(N.round, (G && G.round) || N.round) : 1}</span>${wave}</div>`;
+    const P = pbp ? `<div class="npb${popIt ? ' pop' : ''}"><span class="who">${ico(pbp.bell ? 'bell' : 'mic')}<span>${pbp.bell ? 'BELL' : look === 'b' ? 'LIVE' : 'PLAY-BY-PLAY'}</span></span>${look === 'b' ? wave : ''}<b>${esc(pbp.text)}</b></div>` : '<div class="npb"></div>';
+    const A = an ? `<div class="nay${popIt ? ' pop' : ''}"${an.tip ? ` data-tip="${esc(an.tip)}"` : ''}><span class="who">${ico('eye')}<span>${an.bell ? 'ROUND STORY' : 'ANALYST'}</span></span><p>${esc(an.text)}</p></div>` : '<div class="nay none"></div>';
+    const R = [live, ...rows].filter(Boolean).slice(0, 5).map((r, i) => rowHTML(r, i === 0)).join('');
+    el.innerHTML = (look === 'c' ? hd : '') + P + A + `<div class="nrows">${R}</div>`; };
+  const api = {
+    look,
+    get spoke() { return N ? N.spoke : []; },
+    /* a new bout: G from newGame; CARDS / TUNE from the rules */
+    start(g, CARDS, TUNE) { G = g; N = newNarrator({ ids: g.f.map((f) => f.id), names: g.f.map((f) => f.n), CARDS, TUNE, have }); acc = []; rows = []; live = null; story = null; q = []; if (cur) cur.pause(); cur = null;
+      const s = document.getElementById('nstory'); if (s) s.remove(); if (el) { el.innerHTML = ''; el.classList.remove('talk'); } },
+    /* every log line AFTER its picture has played (fight4.html playNew) */
+    line(e) { if (!N) return; G = G || null;
+      if (e.round) { const r = onRound(N, e); rows.unshift({ bell: 1, text: r.pbp.text, why: r.an.text }); live = null; acc = []; draw({ bell: 1, text: r.pbp.text }, { bell: 1, text: r.an.text }, 1); speak([r.pbp.voice, r.pbp.voice2, r.an.voice], 1); return; }
+      if (e.end) { story = fightStory(N, e); speak(story.voice, 1); return; }
+      if (e.start && !acc.length && live) { rows.unshift(live); live = null; }
+      acc.push(e); const b = onLine(N, e);
+      if (b) { live = { n: e.x, k: e.k != null ? (e.kd ? e.k : e.p ? e.k : 1 - e.k) : 0, cards: acc.filter((l) => l.p).map((l) => l.id), res: b.icon, text: b.text, why: '' }; draw({ text: b.text }, null, 1); speak([b.voice], b.big); }
+      if (e.lead != null) { const x = onExchange(N, acc); acc = []; live = { ...x.row, tip: x.an && x.an.tip ? x.an.tip : '' }; draw(x.pbp, x.an, 1); speak([x.pbp.voice, x.an && x.an.voice], 0); rows.unshift(live); live = null; while (rows.length > 6) rows.pop(); } },
+    /* the end panel's story (fight4.html shows it under the result) */
+    storyHTML() { return story ? `<div id="nstory">${story.lines.map((l, i) => (i === 0 ? `<b>${esc(l)}</b>` : esc(l))).join('<br>')}</div>` : ''; },
+    stop() { q = []; if (cur) cur.pause(); cur = null; },
+  };
+  window.f4Narr = api;   /* tests read the voice record (repeats per round) */
+  return api;
+}

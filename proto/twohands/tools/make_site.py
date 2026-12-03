@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 GAME = HERE.parent
 SALT = "punchers-chance-test"
 PAGES = ["fight4.html", "agent4.html", "watch4.html", "order.html", "online.html", "head.html", "kick.html", "punch.html", "wait.html", "scene.html", "changelog.html"]
-SCRIPTS = ["ring_ui.js", "body_ui.js", "strip_ui.js", "version.js", "online_ui.js", "scenes.js", "scene_ui.js", "clock_ui.js", "hand_ui.js", "vtable.json", "vtable_wait.json", "fx.js", "fight4_hud.js", "fight4_layers.js"]
+SCRIPTS = ["ring_ui.js", "body_ui.js", "strip_ui.js", "version.js", "online_ui.js", "scenes.js", "scene_ui.js", "clock_ui.js", "hand_ui.js", "vtable.json", "vtable_wait.json", "fx.js", "fight4_hud.js", "fight4_layers.js", "narrate4.js", "layers_ui.js"]
 CORE = ["fight4_rules.mjs", "fight4_bots.mjs"]   # S597: the card fight's rules + house bot (ES modules)
 
 
@@ -59,6 +59,12 @@ def main() -> None:
     (target / "core").mkdir()
     for name in CORE:
         shutil.copy2(GAME / "core" / name, target / "core" / name)
+    # S597: every script a page loads must be in the copy (narrate4.js was left out once: the public page would break)
+    import re
+    for page in PAGES:
+        html = (target / page).read_text(encoding="utf-8")
+        for ref in re.findall(r"(?:from '\./|src=\")([A-Za-z0-9_./-]+\.m?js)", html):
+            assert (target / ref).exists(), f"{page} loads {ref}, which the site copy does not have: add it to SCRIPTS / CORE"
     (target / "tools").mkdir(exist_ok=True)
     shutil.copy2(HERE / "rules.mjs", target / "tools" / "rules.mjs")
     (target / "site").mkdir(exist_ok=True)

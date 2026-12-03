@@ -74,5 +74,56 @@ Cost 106 credits (balance 421.01 -> 315.01). Mono 48 kHz Vorbis, loudness-normal
 board swap is one CAST line + a re-run.
 Names are said only for Silk / Iron / Ghost (round, knockdown, win); any other boxer falls back to "he".
 
-## 3. Page build
-WAITING: HUDC1 phase 1 owns fight4.html / fight4_hud.js / version.js until it commits (no HUDC1 commit at 13:16).
+## 3. Page build - v0.597.2 (fight4.html on HUDC1's look C, da6058d)
+**Which look:** he has not answered Q-S294-374 yet. The brief's fallback (two fresh critics score clarity) could not run:
+starting a critic session from this worker tab was refused by the permission check, and I did not work around it. So the
+page builds ALL THREE on one narrator and one DOM - `fight4.html?narr=a` (booth slabs), `?narr=b` (broadcast bar), `?narr=c`
+(story rail), `?narr=0` (off) - and the default is **C, the story rail**: it is the literal answer to "the strip is too small"
+(one sofa-readable row per exchange with the cards as pictures and the result as an icon), it keeps the left of the ring
+and the bottom strip as HUDC1 built them, and nothing of it sits near the men (x >= 1410, the men end ~1250). When he picks,
+the default is one word in fight4.html (`|| 'c'`).
+
+What is on the page (narrate4.js, 290 lines; fight4.html +6 lines: import, one booth, NAR.line(e) after each picture,
+NAR.start in start(), the story under the result):
+- PLAY-BY-PLAY: a crit, a knockdown, a guard break or a bitten feint is said the moment its picture has played; the
+  exchange's line when the lead line comes ("Silk stops the combination with the Check Hook! Silk leads now.").
+- ANALYST (WHY): under it, from the rules' own words; hover shows the numbers (the crit's parts, the roll, his answers so far).
+- THE RAIL (look C): the exchange now playing on top, open, with its why; the 4 before it under it, each with the card
+  pictures and a result icon. At the bell a gold row: "Round 1 to Iron, 10-9" + why ("The heavier work won it - points 26 to 11").
+- END PANEL: the fight story under the result (who and how / the turn / the pattern).
+- VOICE: two voices queued one at a time (a knockdown or crit cuts in, at most 3 waiting), volume 0.85 (the page has no
+  punch sounds yet); COMMENTARY ON / OFF chip at the top right, remembered (localStorage f4comm). The rail and the slabs step
+  back (opacity .12) while HUDC1's CRIT! slab or hit counter is up on their side.
+- HUDC1's small ringside line is hidden while a narrator look is on (the narrator says it bigger); its punch caption stays.
+
+Checks (all green):
+- `node ops/previews/s597_narrate1/narrate4_check.mjs` -> 91 fixture bouts, 0 repeats in 198 rounds, NARRATE4 CHECK PASS.
+- `python ops/previews/s597_narrate1/narr_play.py <out> <a|b|c> fast 80` (random legal clicks, whole bouts, Edge headless at
+  1920x1080): c 12 bouts / 522 voice lines, a 12 / 534, b 14 / 551 - **repeats inside a round 0, page errors 0** in all three.
+- Real speed: stills ops/previews/s597_narrate1/page_c_rail.png, page_a_booth.png, page_b_bar.png.
+- FILM WITH THE VOICE: ops/previews/s597_narrate1/narrate1_film_c.mp4 (73.5 s, look C, real speed, 20 voice lines laid on
+  at the times the page played them - the frames are screenshots, about 2.4 a second, so the motion is choppy; the timing of
+  words to pictures is the real one). Not committed (ops/previews is git-ignored): it is on disk for the main session.
+- The local page server (8797) refuses some animation frames under load (img/anim/*, img/layers/*): seen in every run,
+  not from this change.
+
+**Critic score (acceptance: "do I understand what happened and why", bar 7): NOT DONE** - the critic launch was refused
+in this tab (see above). The main session should run one fresh critic on the film + the three stills.
+
+## Phase 2 (.exe)
+Waits on EXCHFLOW2 (no EXCHFLOW2 commit yet at 13:47). Plan, same lines and files: scripts/ui/fight4/Fight4Narrator.gd reads
+the same log lines (the GDScript rules write the same fields - GODOTFIGHT1A's fixtures prove it), BANK copied as a const,
+voice files copied to assets/audio/voice/narr/, one AudioStreamPlayer on the Voice bus under the punches; the hook is the
+screen's per-line callback; tests/fight4_screen_test.gd + the parse gate.
+
+## Where it stands (13:59)
+- Steps 1-3 done and pushed (d4efd17): study, three looks on the board (Q-S294-374), page v0.597.2 with the voice, 0 repeats.
+- Not done here: the fresh critic score (bar 7) - the critic launch was refused in this tab; the main session runs it on
+  ops/previews/s597_narrate1/narrate1_film_c.mp4 + page_*.png.
+- Phase 2 (.exe) not started: EXCHFLOW2 has no commit yet and is editing scripts/ui/fight4/* in this checkout right now
+  (Fight4Screen.gd, Fight4Show.gd, Fight4Ring*.gd modified, uncommitted). The .exe already has a pure Fight4Ringside.gd and
+  Fight4Sound.gd (EAR RULE: only kept files play), so the port is one pure Fight4Narrator.gd (BANK + the same rules), a
+  match fixture against narrate4.js, and one call in the screen's line loop (Fight4Screen.gd ~line 395, beside sound.line(e)).
+  Re-launch NARRATE1 phase 2 once EXCHFLOW2 lands.
+
+NARRATE1 BLOCKED: phase 2 (.exe narrator) waits on EXCHFLOW2's commit; the critic score needs the main session (critic launch refused in this tab)
