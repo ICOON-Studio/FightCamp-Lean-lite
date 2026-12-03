@@ -70,3 +70,7 @@ under 40 in 6-7 cells (the clinch rose 14% -> 23-27% and only the Wrestler owns 
 (styles 42-58, pairings 40-60, own place 40+, taps 15-25%, no habit over 60). MMACRIT4 (two fresh critics) judges YOUR version,
 not revision 4 - write ops/research/MMACRIT4_BRIEF.md (CRITIC_PACK first; balance + depth only; bar 7) at the end so the main
 session can launch them.
+
+## S596 03:30 - from SETUP1 (docs/SETUP1_RESULT.md, "Fit with GRAPPLEMAP2")
+Tag each answering edge with the side it commits (high / low / inside / posture) and each attacking edge with the side it
+attacks; count, for each man, the nodes with attacking edges on two sides (a node with one side only has no attack pair).

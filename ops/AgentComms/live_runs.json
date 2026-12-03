@@ -112,12 +112,13 @@
   },
   "SETUP1": {
    "id": "SETUP1",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c22)",
    "started": "2026-12-03T02:26",
    "eta": "4-6 h",
-   "title": "Your ask: one way to SET UP moves that works for boxing, kicks, clinch and ground - study, three designs, tested on the bots, critics"
+   "title": "Your ask: one way to SET UP moves that works for boxing, kicks, clinch and ground - study, three designs, tested on the bots, critics",
+   "note": "27b092826: THE MARK picked; all bars but always-set-up 55.0; critics SQ362/363 pending"
   },
   "THINKLIFE1": {
    "id": "THINKLIFE1",
@@ -164,6 +165,15 @@
    "started": "2026-12-03T03:15",
    "eta": "4-6 h",
    "title": "Your GrappleMap idea: the clinch and ground as a map of positions, each card a way out of where you are"
+  },
+  "SETUP2": {
+   "id": "SETUP2",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c29)",
+   "started": "2026-12-03T03:28",
+   "eta": "2-3 h",
+   "title": "Setting up moves, round 2: a cheap Reset so the marked man has a real answer"
   }
  },
  "codex_budget": {
