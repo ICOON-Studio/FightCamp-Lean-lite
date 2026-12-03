@@ -164,6 +164,7 @@ func choose_level(lv: int) -> void:
 func start_bout() -> void:
 	run_id += 1
 	Kit.she = cm != null and cm.women()
+	preload("res://scripts/ui/fight4/Fight4Set.gd").career(cm != null, Kit.she)   # WOMENART1: whose pictures, which corner colours
 	var seed: int = seed_override if seed_override else randi_range(1, 999999999)
 	if cm != null:
 		cm.begin()

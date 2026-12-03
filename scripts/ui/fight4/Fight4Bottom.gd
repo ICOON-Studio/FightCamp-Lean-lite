@@ -27,11 +27,11 @@ static func redraw(scr) -> void:
 			scr.ans_ui.draw_corner(left, hand)
 		"think", "busy", "continue":
 			if G.cur != null and G.cur.k == 1 and G.phase != "lead":
-				scr.ans_ui.coming(left, him + " THROWS", "", Kit.RED)
+				scr.ans_ui.coming(left, him + " THROWS", "", Kit.HIM)
 			elif G.cur != null and G.cur.k == 0 and scr.EXI != null and G.phase != "lead":
 				_mine(scr, left)
 			elif state == "think":
-				Kit.put(left, him + " LEADS", 22, Kit.RED, Rect2(12, 0, 440, 30))
+				Kit.put(left, him + " LEADS", 22, Kit.HIM, Rect2(12, 0, 440, 30))
 				Kit.put(left, "he is choosing", 14, Kit.DIM, Rect2(12, 30, 440, 22), HORIZONTAL_ALIGNMENT_LEFT, "semi")
 			if state == "think":
 				Kit.put(hand, him + " IS CHOOSING . . .", 22, Kit.DIM, Rect2(0, 110, 1408, 40), HORIZONTAL_ALIGNMENT_CENTER)
@@ -45,7 +45,7 @@ static func redraw(scr) -> void:
 
 
 static func _mine(scr, l: Control) -> void:
-	Kit.put(l, "YOUR COMBINATION", 22, Kit.BLUE, Rect2(12, 0, 440, 30))
+	Kit.put(l, "YOUR COMBINATION", 22, Kit.ME, Rect2(12, 0, 440, 30))
 	var x := 12.0
 	for id in scr.EXI.combo:
 		var s := Kit.slot({"art": id, "name": D.CARDS[id].n, "sub": "SPEED %d - %s" % [Kit.speed(D.CARDS[id]), str(D.CARDS[id].zone).to_upper()]}, Answer.SLOT)

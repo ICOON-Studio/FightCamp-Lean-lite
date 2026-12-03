@@ -4,8 +4,7 @@ extends RefCounted
 ## Each step is {blue: {file, dx}, red: {file, dx}, pos: {blue, red}, hold?, contact?}: dx in metres on the page's axis (the
 ## ring flips it). A plan with a missing row returns {miss: [...]}: the screen then plays the run of the punch alone, as the page.
 
-const LD := preload("res://scripts/ui/fight4/Fight4LayerData.gd")
-const Pics := preload("res://scripts/ui/fight4/Fight4Pics.gd")
+const Set := preload("res://scripts/ui/fight4/Fight4Set.gd")   # WOMENART1: the men's or the women's tables
 
 ## how far a BLOCKED punch stops short of the face at the contact, metres [Long, Mid, Close] (fight4_layers.js STOP)
 const STOP := {"blockhigh": {"jab": [0.13, 0.19, 0.24], "cross": [0.14, 0.30, 0.34]},
@@ -13,14 +12,14 @@ const STOP := {"blockhigh": {"jab": [0.13, 0.19, 0.24], "cross": [0.14, 0.30, 0.
 
 
 static func real(run: String) -> String:   # the overhand plays the rear hook's frames: its layers are the rear hook's
-	return str(Pics.RUNS[run][0]) if Pics.RUNS.has(run) else run
+	return str(Set.runs()[run][0]) if Set.runs().has(run) else run
 
 
 ## a layer row as {files, offs, root, contact} or {}
 static func row(name: String) -> Dictionary:
-	if not LD.RUNS.has(name):
+	if not Set.ld_runs().has(name):
 		return {}
-	var x: Array = LD.RUNS[name]
+	var x: Array = Set.ld_runs()[name]
 	var files: Array = []
 	for i in (x[1] as Array).size():
 		files.append("%s_%d.webp" % [name, i])
@@ -45,9 +44,9 @@ static func spots(d: int) -> Dictionary:
 
 ## where each man stood in a pair picture (run, frame k) slid by m (posIn), or {}
 static func pos_in(run: String, k: int, m: float) -> Dictionary:
-	if not LD.POS.has(run):
+	if not Set.ld_pos().has(run):
 		return {}
-	var p: Array = LD.POS[run]
+	var p: Array = Set.ld_pos()[run]
 	var out := {}
 	for i in 2:
 		var roots: Array = p[i]
@@ -58,9 +57,9 @@ static func pos_in(run: String, k: int, m: float) -> Dictionary:
 ## who is in front in this layer frame: "blue" | "red" | "" (frontOf)
 static func front_of(file: String) -> String:
 	var m := RegEx.create_from_string("^(.*)_(?:blue|red)_(\\d+)\\.webp$").search(file)
-	if m == null or not LD.FRONT.has(m.get_string(1)):
+	if m == null or not Set.ld_front().has(m.get_string(1)):
 		return ""
-	var s: String = LD.FRONT[m.get_string(1)]
+	var s: String = Set.ld_front()[m.get_string(1)]
 	var i := int(m.get_string(2))
 	var c := s[i] if i < s.length() else ""
 	return "blue" if c == "b" else "red" if c == "r" else ""

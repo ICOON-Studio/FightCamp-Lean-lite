@@ -164,7 +164,7 @@ func _picks(G: Dictionary, extra: String) -> void:
 	var tot := 0
 	for k in h:
 		tot += int(h[k])
-	Kit.put(hb, "%s'S PICKS SO FAR" % nm, 16, Kit.RED, Rect2(18, 8, 380, 24))
+	Kit.put(hb, "%s'S PICKS SO FAR" % nm, 16, Kit.HIM, Rect2(18, 8, 380, 24))
 	if tot:
 		Kit.put(hb, "%d seen" % tot, 14, Kit.DIM, Rect2(400, 8, 186, 24), HORIZONTAL_ALIGNMENT_RIGHT, "semi")
 	var keys: Array = ANS_N.keys().filter(func(k): return int(h.get(k, 0)) > 0)
@@ -182,7 +182,7 @@ func _picks(G: Dictionary, extra: String) -> void:
 		var p := roundi(100.0 * int(h[k]) / maxf(1.0, tot))
 		Kit.put(hb, str(ANS_N[k]), 15, Kit.TXT, Rect2(18, y, 130, ROW_H - 2), HORIZONTAL_ALIGNMENT_LEFT, "semi")
 		var tr := Kit.box(hb, Rect2(152, y + 5, 360, ROW_H - 10), Color("#0b0f18"), Color("#273250"), 4, 1)
-		Kit.box(tr, Rect2(1, 1, maxf(0.0, 358.0 * p / 100.0), ROW_H - 12), Kit.RED, Kit.CLEAR, 3)
+		Kit.box(tr, Rect2(1, 1, maxf(0.0, 358.0 * p / 100.0), ROW_H - 12), Kit.HIM, Kit.CLEAR, 3)
 		Kit.put(hb, "%d%%" % p, 15, Kit.TXT, Rect2(520, y, 66, ROW_H - 2), HORIZONTAL_ALIGNMENT_RIGHT)
 		y += ROW_H
 	if extra == "":

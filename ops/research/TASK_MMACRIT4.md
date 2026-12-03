@@ -22,7 +22,8 @@ You are a FRESH critic. Do NOT open: any `*CRIT*` result page (the first round's
 the opinion and "what is still not right" parts of `docs/FIGHT4MMA1_RESULT.md`, NEXT_SESSION_PROMPT.md, the S591-S596 digests. Judge as a senior designer who has shipped
 turn-based tactics and card games and who knows what an MMA fight looks like.
 
-The owner's bar: a mechanic stays only with 8+ on DEPTH from critics, and 8+ on PLAY (fun) once it is BUILT AND PLAYED.
+The owner's bar (S596, lowered from 8: "maket it 7 then and we revise"): a mechanic stays with 7+ on DEPTH from critics, and 7+
+on PLAY (fun) once it is BUILT AND PLAYED.
 NO FUN SCORE HERE (owner S596: "first you make them then you play them and then you rate the fun"): these rules have no
 page yet, so you score BALANCE and DEPTH only - no PLAY / fun number, no fun words. Balance comes first: give BALANCE RISK first.
 

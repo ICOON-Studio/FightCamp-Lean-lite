@@ -60,6 +60,9 @@ Claude decides design and integrates; the operator approves (D49: Ludo makes ass
   build's stills. Dola parked. Codex: none (operator S228). Ludo: assets only.
 - CRITICS KNOW THE WHOLE GAME (operator S403: "i want every screen you design to have the right options so every critic needs to know the whole game design and mechanics to guide you"): every critic brief opens with `ops/research/CRITIC_PACK.md` and `ops/research/CRITIC_ACCESS.md` (the Miro board, real screens, mockups) and asks which options a screen is missing, which are useless and what each changes. The pack gives the game, never our proposal or an earlier score. Update it when a mechanic or screen lands.
 - CRITICS SAY HOW TO REACH 10 (operator S405: "i want the critics everytime to state what to change to reach 10/10"): every critic, on every score of anything, ends with the concrete list of changes that would take it to 10/10. Most important first, specific enough to build. A score without that list is not finished. S411 operator ("have them draw what would be their 10/10 on each occasion"): every critic also draws its 10/10, a 1920x1080 HTML page rendered with tools/render_mockup.py, and the review links the picture.
+- BAR LOWERED TO 7 FOR NOW (owner S596, 3 Dec, told MMA's critics scored kicks 6-7 / clinch 4 / the whole 6, "well below the 8 a
+  mechanic needs to stay": "maket it 7 then and we revise"): a mechanic stays with 7+ on DEPTH (and 7+ on PLAY once built and
+  played); 8 returns when he says so. Where the S534 line below says 8, read 7.
 - MECHANICS NEED 8 TO STAY (owner S534: "mechanics need an 8 critic's to stay in the game for depth and fun"): the bar is
   now 8+ on DEPTH and 8+ on PLAY (fun) from critics, replacing the 7+ below. Order (S534 DEPTH_AUDIT: five maps passed at 7+
   and failed when measured): probe the lever on a greybox FIRST, then two fresh critics (one code-checked), then build. A

@@ -8,9 +8,8 @@ extends Control
 ## run asked for is checked on disk instead (missing counts the runs with a frame not found).
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
-const Pics := preload("res://scripts/ui/fight4/Fight4Pics.gd")
 const Lay := preload("res://scripts/ui/fight4/Fight4Layers.gd")
-const LD := preload("res://scripts/ui/fight4/Fight4LayerData.gd")
+const Set := preload("res://scripts/ui/fight4/Fight4Set.gd")   # WOMENART1: the men's or the women's pictures
 
 const FAM := {"stiff": "jab", "jab": "jab", "cross": "cross", "bjab": "body_jab", "hook": "lead_hook", "check": "lead_hook", "rhook": "rear_hook",
 	"bhook": "body_hook", "upper": "rear_uppercut", "over": "overhand", "bcross": "body_cross"}
@@ -33,6 +32,8 @@ var missing := 0
 var missing_names: Array = []
 var played: Array = []
 var _checked := {}
+var dirs := {}              # WOMENART1: frame folders checked, folder -> frames (a women's bout must never ask the men's)
+var _swap: ShaderMaterial = null   # WOMENART1: the kit colours swapped (Set.needs_swap: his boxer in the red corner)
 var cues: Array = []         # GODOTFIGHT3: sounds (Callables) for the next contact frames; what is left plays at the scene's end
 
 
@@ -100,9 +101,9 @@ static func run_for(color: String, fam: String, out: String, d: int) -> String:
 		if o == "":
 			continue
 		var n := "%s_%s_%s" % [color, fam, o]
-		if out != "short" and d <= 2 and Pics.RUNS.has("%s_r%d" % [n, d]):
+		if out != "short" and d <= 2 and Set.runs().has("%s_r%d" % [n, d]):
 			return "%s_r%d" % [n, d]
-		if Pics.RUNS.has(n):
+		if Set.runs().has(n):
 			return n
 	return ""
 
@@ -116,13 +117,13 @@ static func ko_runs(color: String, fam: String, d: int, up: bool) -> Array:
 	var rg := m.get_string(1)
 	var out: Array = []
 	var ld := "%s_%s_landed%s" % [color, fam, rg]
-	if Pics.RUNS.has(ld) and int(Pics.RUNS[ld][1]) > 0:
-		out.append({"r": ld, "to": int(Pics.RUNS[ld][1])})
+	if Set.runs().has(ld) and int(Set.runs()[ld][1]) > 0:
+		out.append({"r": ld, "to": int(Set.runs()[ld][1])})
 	out.append({"r": ko})
 	if up:
 		var gc := "blue" if color == "red" else "red"
 		for g in ([gc + "_getup" + rg] if rg != "" else [gc + "_getup_" + fam, gc + "_getup"]):
-			if Pics.RUNS.has(g):
+			if Set.runs().has(g):
 				out.append({"r": g, "up": 1})
 				break
 	return out
@@ -131,7 +132,7 @@ static func ko_runs(color: String, fam: String, d: int, up: bool) -> Array:
 static func step_run(color: String, step: String, d: int) -> String:
 	var n := color + "_" + ("step_in" if step == "in" else "back_off" if step == "back" else "circle_out")
 	for x in ["%s_r%d" % [n, mini(3, d)], n]:
-		if Pics.RUNS.has(x):
+		if Set.runs().has(x):
 			return x
 	return ""
 
@@ -156,15 +157,17 @@ static func is_wide(r: String) -> bool:
 
 ## every frame of the run on disk (pace 0 checks instead of drawing)
 func check(r: String) -> bool:
-	if _checked.has(r):
-		return _checked[r]
-	var ok := r != "" and Pics.RUNS.has(r)
+	var key := Set.dir() + r   # WOMENART1: the men's and the women's set are checked apart
+	if _checked.has(key):
+		return _checked[key]
+	var ok := r != "" and Set.runs().has(r)
 	if ok:
-		for f in Pics.frames(r):
-			if not ResourceLoader.exists(Pics.DIR + f):
+		dirs[Set.dir()] = int(dirs.get(Set.dir(), 0)) + Set.frames(r).size()
+		for f in Set.frames(r):
+			if not ResourceLoader.exists(Set.dir() + f):
 				ok = false
 				break
-	_checked[r] = ok
+	_checked[key] = ok
 	if not ok:
 		missing += 1
 		missing_names.append(r if r != "" else "(no run)")
@@ -172,8 +175,9 @@ func check(r: String) -> bool:
 
 
 func check_plan(P: Dictionary) -> bool:
+	dirs[Set.ld_dir()] = int(dirs.get(Set.ld_dir(), 0)) + P.files.size()
 	for f in P.files:
-		if not ResourceLoader.exists(LD.DIR + str(f)):
+		if not ResourceLoader.exists(Set.ld_dir() + str(f)):
 			missing += 1
 			missing_names.append(str(f))
 			return false
@@ -188,7 +192,7 @@ func _wait(ms: float) -> void:
 
 
 func show_frame(run: String, k: int, m: float) -> void:
-	var files := Pics.frames(run)
+	var files := Set.frames(run)
 	if files.is_empty():
 		return
 	var f: String = files[clampi(k, 0, files.size() - 1)]
@@ -196,16 +200,17 @@ func show_frame(run: String, k: int, m: float) -> void:
 	lb.visible = false
 	lr.visible = false
 	men.visible = true
-	men.texture = load(Pics.DIR + f)
+	men.texture = load(Set.dir() + f)
+	_kit(men)
 	men.size = Vector2(MEN * (2.0 if wide else 1.0), MEN)
 	men.position = Vector2(960 - men.size.x / 2 - m * PXM, MEN_TOP)
-	last_pic = {} if wide else {"run": str(Pics.RUNS[run][0]), "k": k, "m": m}
+	last_pic = {} if wide else {"run": str(Set.runs()[run][0]), "k": k, "m": m}
 
 
 func idle(d: int) -> void:
 	var dd := clampi(d, 1, 3)
 	for n in ["blue_guard_bob_r%d" % dd if dd <= 2 else "blue_guard_bob", "blue_guard_bob", "blue_guard"]:
-		if Pics.RUNS.has(n):
+		if Set.runs().has(n):
 			if pace > 0.0:
 				show_frame(n, 0, 0.0)
 			return
@@ -226,13 +231,13 @@ func play_scene(list: Array) -> void:
 		played.append(r)
 		if pace <= 0.0:
 			continue
-		var offs: Array = Pics.RUNS[r][2]
+		var offs: Array = Set.runs()[r][2]
 		var n: int = int(x.get("to", 0)) if int(x.get("to", 0)) > 0 else offs.size()
 		var sp := 400.0 if x.has("up") else 1000.0 if is_wide(r) else 0.0
 		var span: float = float(offs[-1]) - float(offs[0])
 		for i in n:
 			show_frame(r, i, slide_m(r, (float(offs[i]) - float(offs[0])) / (span if span != 0.0 else 1.0)))
-			if i == int(Pics.RUNS[r][1]):
+			if i == int(Set.runs()[r][1]):
 				_cue()
 			await _wait(maxf(60.0, (float(offs[i + 1]) - float(offs[i])) * sp) if sp > 0.0 and i + 1 < n else 75.0)
 		if not x.has("to"):
@@ -280,10 +285,18 @@ func flush_cues() -> void:
 func draw_step(s: Dictionary) -> void:
 	for pair in [[lb, s.blue], [lr, s.red]]:
 		var t: TextureRect = pair[0]
-		t.texture = load(LD.DIR + str(pair[1].file))
+		t.texture = load(Set.ld_dir() + str(pair[1].file))
+		_kit(t)
 		t.position = Vector2(960 - MEN / 2 - float(pair[1].dx) * PXM, MEN_TOP)
 		t.visible = true
 	men.visible = false
+
+
+func _kit(t: TextureRect) -> void:
+	if Set.needs_swap() and _swap == null:
+		_swap = ShaderMaterial.new()
+		_swap.shader = load("res://scripts/ui/fight4/kit_swap.gdshader")
+	t.material = _swap if Set.needs_swap() else null
 
 
 func _front(side: String) -> void:

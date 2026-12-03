@@ -194,7 +194,7 @@ func draw(left: Control, hand: Control) -> void:
 					sub = "shown, not thrown" if fk else "HIT %s%%\nDAMAGE %s" % [D.num(o1.hit), D.num(o1.dmg)]
 				var tip := ("A FEINT: shown to him, not thrown. " if fk else "") + ("COMBO: %s crit, if it lands. " % " and ".join(ch[1]) if ch[1].size() else "") + parts_tip(o1) + "\nClick to take it out."
 				node = Kit.slot({"art": it.id, "n": i + 1, "name": c.n + (" FEINT" if fk else ""), "sub": sub, "sub_col": Kit.TXT if ok else Kit.RED,
-					"col": (Kit.PUR if fk else (Kit.GOLD if ch[1].size() else Kit.BLUE)) if ok else Kit.RED, "tip": tip, "cb": remove.bind(i)}, SLOT)
+					"col": (Kit.PUR if fk else (Kit.GOLD if ch[1].size() else Kit.ME)) if ok else Kit.RED, "tip": tip, "cb": remove.bind(i)}, SLOT)
 				combo_ids.append(it.id)
 		elif guard and i == seq.size():
 			node = Kit.slot({"art": "guard", "n": i + 1, "name": "Guard", "sub": "stops his Trade %d%%\ncosts 1" % _gp(), "col": Kit.GRN, "tip": "Click to take it out.", "cb": remove.bind(i)}, SLOT)

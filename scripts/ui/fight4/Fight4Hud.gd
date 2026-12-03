@@ -60,7 +60,7 @@ func _bug(G: Dictionary, V: Dictionary) -> void:
 	for k in [0, 1]:
 		var x := 655.0 if k == 0 else 1062.0
 		var bx := Kit.box(bug, Rect2(x, 12, 203, 80), Color(0.07, 0.09, 0.14, 0.92), Kit.CLEAR, 6)
-		var col := Kit.BLUE if k == 0 else Kit.RED
+		var col := Kit.ME if k == 0 else Kit.HIM
 		var nm := str(G.f[k].n).to_upper()
 		Kit.put(bx, nm, 34, col, Rect2(14 if k == 0 else 80, 8, 112, 50), HORIZONTAL_ALIGNMENT_LEFT if k == 0 else HORIZONTAL_ALIGNMENT_RIGHT)
 		var sx := 130.0 if k == 0 else 12.0
@@ -74,10 +74,10 @@ func _bug(G: Dictionary, V: Dictionary) -> void:
 	Kit.put(mid, "EXCHANGE %s OF %s" % [D.num(mini(int(T.exch), int(V.x))), D.num(T.exch)], 14, Kit.INK, Rect2(0, 56, 204, 22), HORIZONTAL_ALIGNMENT_CENTER)
 	var me_lead: bool = V.lead == 0
 	var tab_txt := "YOUR LEAD" if me_lead else str(G.f[1].n).to_upper() + " LEADS"
-	var tab_col: Color = Kit.BLUE if me_lead else Kit.RED
+	var tab_col: Color = Kit.ME if me_lead else Kit.HIM
 	if G.over:   # S596: the end screen says who won, not whose lead it was
 		tab_txt = "DRAW" if G.winner < 0 else ("YOU WIN" if G.winner == 0 else str(G.f[1].n).to_upper() + " WINS")
-		tab_col = Kit.GOLD if G.winner < 0 else (Kit.BLUE if G.winner == 0 else Kit.RED)
+		tab_col = Kit.GOLD if G.winner < 0 else (Kit.ME if G.winner == 0 else Kit.HIM)
 	var tab := Kit.box(bug, Rect2(868, 92, 184, 30), tab_col, Kit.CLEAR, 4)
 	flash = Kit.put(tab, tab_txt, 18, Kit.INK, Rect2(0, 0, 184, 30), HORIZONTAL_ALIGNMENT_CENTER)
 
@@ -109,7 +109,7 @@ func _plate(k: int, scr) -> void:
 	var s: Array = scr.S[k]
 	var right := k == 1
 	var x0 := 1360.0 if right else 0.0
-	var col := Kit.RED if right else Kit.BLUE
+	var col := Kit.HIM if right else Kit.ME
 	var p := Kit.box(c, Rect2(x0, 436, 560, 184), Color(0.06, 0.08, 0.12, 0.86), Kit.CLEAR, 0)
 	Kit.box(p, Rect2(0, 0, 560, 4), col, Kit.CLEAR, 0)
 	var al := HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT
@@ -222,8 +222,8 @@ func lanes(data: Dictionary, title: String, sub: String, him: String) -> void:
 	var p := Kit.box(beats, Rect2(0, ROW_Y, 1920, 138), Kit.PAN, Kit.LINE, 0, 0)
 	Kit.box(p, Rect2(0, 0, 1920, 2), Kit.LINE, Kit.CLEAR, 0)
 	Kit.put(p, title, 14, Kit.GOLD, Rect2(24, 4, 150, 22))
-	Kit.put(p, "YOU", 20, Kit.BLUE, Rect2(24, 30, 150, 48))
-	Kit.put(p, him.to_upper(), 20, Kit.RED, Rect2(24, 84, 150, 48))
+	Kit.put(p, "YOU", 20, Kit.ME, Rect2(24, 30, 150, 48))
+	Kit.put(p, him.to_upper(), 20, Kit.HIM, Rect2(24, 84, 150, 48))
 	var cols: Array = data.get("cols", [])
 	var end: Array = data.get("end", [])
 	if cols.is_empty() and end.is_empty():
@@ -264,7 +264,7 @@ func _cell(p: Control, r: Rect2, c: Dictionary) -> void:
 		var nb := Kit.box(p, r, Kit.CLEAR, Kit.LINE, 8, 1)
 		Kit.put(nb, str(c.title), 14, Kit.DIM, Rect2(Vector2.ZERO, r.size), HORIZONTAL_ALIGNMENT_CENTER, "semi")
 		return
-	var edge := Kit.BLUE if me else Kit.RED
+	var edge := Kit.ME if me else Kit.HIM
 	if cls.contains(" fe"):
 		edge = Kit.PUR
 	var bg := Kit.PAN2
@@ -341,7 +341,7 @@ func _cell(p: Control, r: Rect2, c: Dictionary) -> void:
 
 func _end(p: Control, r: Rect2, e: Dictionary) -> void:
 	var side := str(e.side)
-	var col := Kit.BLUE if side == "me" else (Kit.RED if side == "he" else (Kit.GOLD if side == "kd" else Kit.TXT))
+	var col := Kit.ME if side == "me" else (Kit.HIM if side == "he" else (Kit.GOLD if side == "kd" else Kit.TXT))
 	var cell := Kit.box(p, r, Kit.PAN2, Kit.LINE if side == "now" else col, 8, 0, 5)
 	cell.clip_contents = true
 	cell.mouse_filter = Control.MOUSE_FILTER_PASS

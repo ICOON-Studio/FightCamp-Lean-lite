@@ -44,4 +44,6 @@ motion, card-to-board, impact on a played card), Hades (one art direction for ev
   redesigned. TIPS1's hover panel, HOLOHUD1's holo, CARDFRAME1's card look and FIGHTLOG1's panel are built IN this direction
   (their functions stay; their looks come from the mock-up).
 - P3 HUDFX3: the hit layer + moments remade (textured, particles, glow, hit-stop, punch-in), words off the fighters.
+- CLICKS (FUN_REVIEW_S596: the fun in the reference games died from click count and ceremony): P2 counts the clicks of one
+  exchange today (lead and answer) and sets a target the mock-up must meet; no full-screen step that only says CONTINUE.
 Functional work that goes on meanwhile: FEINTANY1, GUARD2, the rules, TIPS1 items 7-11 (what a card / chip / slot SAYS).

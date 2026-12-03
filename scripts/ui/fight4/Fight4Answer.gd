@@ -38,7 +38,7 @@ func coming(left: Control, title: String, small: String, col: Color) -> void:
 			var od: Dictionary = C.odds(G, 1, id, {})
 			var c: Dictionary = D.CARDS[id]
 			var fk: bool = i == 0 and cur.get("feintDone", 0)
-			node = Kit.slot({"art": id, "n": i + 1, "name": c.n, "col": Kit.RED, "tip": Hand.parts_tip(od),
+			node = Kit.slot({"art": id, "n": i + 1, "name": c.n, "col": Kit.HIM, "tip": Hand.parts_tip(od),
 				"sub": "FEINT - not thrown" if fk else "HIT %s%%  DAMAGE %s\nSPEED %d - %s" % [D.num(od.hit), D.num(od.dmg), Kit.speed(c), str(c.zone).to_upper()]}, SLOT)
 		else:
 			node = Kit.slot({"art": "", "name": "hidden", "sub": "turns over when he throws it", "col": Color("#55607a"), "tip": "Not shown yet: it turns over when he throws it."}, SLOT)
@@ -77,7 +77,7 @@ func draw_answer(left: Control, hand: Control) -> void:
 	var d: int = C.dist(G)
 	var od1: Dictionary = C.odds(G, 1, cur.combo[0], {})
 	var more := (" and that %d more follow%s" % [n - 1, "" if n > 2 else "s"]) if n > 1 else ". It is the only one"
-	coming(left, str(o.n).to_upper() + " THROWS", "You see his first punch%s." % more, Kit.RED)
+	coming(left, str(o.n).to_upper() + " THROWS", "You see his first punch%s." % more, Kit.HIM)
 	Kit.put(hand, "YOUR MOVE - pick one card. Every number is against this combination, from where you stand (%s)." % D.RANGE_N[mini(4, d)], 14, Kit.GOLD, Rect2(0, 0, 1400, 22))
 	var cards: Array = []
 	var bp: int = int(C.block_p(T, f))
@@ -184,7 +184,7 @@ func draw_react(left: Control, hand: Control) -> void:
 					"line_col": Kit.DIM, "cb": scr.react_done.bind(x), "tip": "Nothing changes. Costs nothing."})
 	else:
 		var kind := "CRITICAL" if cur.get("lastLead", "") == "crit" else ("GUARD BROKEN" if cur.get("broke", 0) else "HE IS HURT")
-		coming(left, kind, "One more punch with no defence for him (crit +%s, costs %s more), or bank it." % [D.num(T.cPress), D.num(T.pressCost)], Kit.BLUE)
+		coming(left, kind, "One more punch with no defence for him (crit +%s, costs %s more), or bank it." % [D.num(T.cPress), D.num(T.pressCost)], Kit.ME)
 		Kit.put(hand, "PRESS? - one click.", 14, Kit.GOLD, Rect2(0, 0, 1400, 22))
 		for x in w.opts:
 			if x.t == "press":
@@ -206,7 +206,7 @@ func draw_corner(left: Control, hand: Control) -> void:
 	var G: Dictionary = scr.G
 	var T: Dictionary = G.T
 	var f: Dictionary = G.f[0]
-	Kit.put(left, "YOUR CORNER", 22, Kit.BLUE, Rect2(12, 0, 440, 30))
+	Kit.put(left, "YOUR CORNER", 22, Kit.ME, Rect2(12, 0, 440, 30))
 	Kit.put(left, "One thing before round %s." % D.num(G.round), 14, Kit.DIM, Rect2(12, 30, 440, 22), HORIZONTAL_ALIGNMENT_LEFT, "semi")
 	Kit.put(left, "ROUND %s" % D.num(G.round - 1), 16, Kit.TXT, Rect2(12, 64, 440, 24))
 	Kit.wrap_text(left, "You landed: " + _landed(G.rlPrev[0]), 14, Kit.DIM, Rect2(12, 92, 440, 60))
@@ -214,7 +214,7 @@ func draw_corner(left: Control, hand: Control) -> void:
 	Kit.put(hand, "YOUR CORNER - one click.", 14, Kit.GOLD, Rect2(0, 0, 1400, 22))
 	var cards: Array = []
 	for p in [["legs", "LEGS", "Water and a breath", "stamina", Kit.GRN, "you have %s of %s" % [D.num(f.st), D.num(f.stMax)]],
-			["body", "BODY", "Rub the ribs", "body", Kit.BLUE, ("and +%s stamina an exchange next round" % D.num(T.cornerBreath)) if T.cornerBreath else "you have %s of %s" % [D.num(f.body), D.num(f.bodyMax)]],
+			["body", "BODY", "Rub the ribs", "body", Kit.ME, ("and +%s stamina an exchange next round" % D.num(T.cornerBreath)) if T.cornerBreath else "you have %s of %s" % [D.num(f.body), D.num(f.bodyMax)]],
 			["cut", "HEAD", "Ice and the towel", "head", Kit.GOLD, "you have %s of %s" % [D.num(f.head), D.num(f.headMax)]]]:
 		var g = K.corner_gives(T, f, p[0])
 		cards.append({"art": "takeit", "name": p[2], "kind": p[1], "kind_col": p[4], "big": "+%s %s" % [D.num(g), p[3]], "big_col": p[4], "small": p[5],

@@ -5,7 +5,7 @@ extends SceneTree
 ## Prints FIGHT4_SCREEN failures=N exchanges=E rounds=R and quits 1 on a failure. GODOTFIGHT2: RUNS missing=N (every run a
 ## beat asked for has all its frames on disk; N must be 0). GODOTFIGHT3: SOUNDS played=N missing=0 (every sound id it asks for
 ## has a kept file), PANELS ringside=<lines> habits=<updates>, BOUNDS at his 1920x945 window, and the same seed with the
-## sound off plays the same bout (SOUND_OFF).
+## sound off plays the same bout (SOUND_OFF). WOMENART1: the same bout with the women's set (RUNS women, SET women lines).
 ##   Godot --headless --audio-driver Dummy --path . --script res://tests/fight4_screen_test.gd
 
 const SCENE := "res://scenes/fight4/Fight4.tscn"
@@ -105,6 +105,7 @@ func _initialize() -> void:
 	print("SOUND_OFF log=%d exchanges=%d (on: log=%d exchanges=%d) played=%d" % [scr.G.log.size(), scr.exchanges, n_log, n_ex, scr.sound.total])
 	if scr.G.log.size() != n_log or scr.exchanges != n_ex:
 		_fail("the bout with the sound off played differently")
+	await _women(n_log, n_ex)
 	_done(scr.exchanges, int(scr.G.round))
 	scr.back()
 	await process_frame
@@ -205,6 +206,42 @@ func _bout(sound_on: bool) -> Dictionary:
 			"continue":
 				scr.go_on()
 	return {"steps": steps, "seen": seen_states, "two": lead_with_two}
+
+
+## WOMENART1 (S596): the same bout drawn with the women's set (career: two women box). Every run it plays has all its frames in
+## assets/fight4/women (RUNS missing=0), no frame is asked of the men's folders (SET women frames_from_men=0), and the set
+## changes nothing in the fight (the same seed plays the same log).
+func _women(n_log: int, n_ex: int) -> void:
+	var S = preload("res://scripts/ui/fight4/Fight4Set.gd")
+	var ring = scr.ring
+	var miss0: int = ring.missing
+	var played0: int = ring.played.size()
+	var st0: Dictionary = (scr.show.stats as Dictionary).duplicate()
+	ring.dirs = {}
+	S.force_women = true
+	scr.fight_again()
+	await process_frame
+	await _bout(false)
+	S.force_women = false
+	var st: Dictionary = scr.show.stats
+	var men := 0
+	var women := 0
+	for d in ring.dirs:
+		if str(d).contains("/fight4/men/"):
+			men += int(ring.dirs[d])
+		elif str(d).contains("/fight4/women/"):
+			women += int(ring.dirs[d])
+	print("RUNS women missing=%d played=%d punches=%d trades=%d answers=%d fallbacks=%d knockdowns=%d" % [ring.missing - miss0,
+		ring.played.size() - played0, st.runs - st0.runs, st.trades - st0.trades, st.answers - st0.answers, st.fallbacks - st0.fallbacks,
+		st.knockdowns - st0.knockdowns])
+	print("SET women frames_from_men=%d frames_from_women=%d log=%d exchanges=%d (men: log=%d exchanges=%d)" % [men, women,
+		scr.G.log.size(), scr.exchanges, n_log, n_ex])
+	if ring.missing > miss0:
+		_fail("women's bout: runs with frames not found: " + ", ".join(ring.missing_names.slice(miss0, miss0 + 8)))
+	if men > 0 or women == 0:
+		_fail("women's bout: %d frames asked of the men's set, %d of the women's" % [men, women])
+	if scr.G.log.size() != n_log or scr.exchanges != n_ex:
+		_fail("the women's set changed the bout (log %d v %d)" % [scr.G.log.size(), n_log])
 
 
 func _done(ex: int, rounds: int) -> void:

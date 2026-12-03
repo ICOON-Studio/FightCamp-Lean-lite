@@ -11,6 +11,8 @@ extends SceneTree
 ## body. Nothing in scripts/fight3d is changed (FIGHTPLAYER2 method line). docs/PICSFIX1_RESULT.md.
 ##   python tools/hidden_desktop.py run --timeout=1800 --log=<f> <godot.exe> --path . --windowed --resolution 1920x1080 \
 ##       --audio-driver Dummy --fixed-fps 60 --script res://tools/pics2d_set.gd -- <out_dir> art=toon set=w|m [only=<prefix> | only=*<part>] [gate=report]
+## WOMENART1 (S596): kit=swap dresses the man on the left (red's spot) in the blue kit and the right one in red - every run
+## keeps its name and place; the career draws HIS boxer (the blue spot of the card fight) in the red corner he was booked in.
 ## Prints PICS2D_SET wrote=<n> refused=<n> gate_failed=<n>, writes <out_dir>/contacts.json (pixels + the gate's measures).
 
 const SIZE := 768
@@ -104,7 +106,7 @@ func _setup() -> bool:
 	var pair: Array = SETS[_arg("set", "w")]
 	var spec: Array = []
 	for i in 2:
-		spec.append({"glb": "res://assets/models/metahuman/mh_boxer_%s.glb" % pair[i], "corner": ["red", "blue"][i], "stance": "southpaw" if _arg("south", "") == ["red", "blue"][i] else "orthodox"})   # south=blue: he is mirrored, so both men show the camera their chest
+		spec.append({"glb": "res://assets/models/metahuman/mh_boxer_%s.glb" % pair[i], "corner": ["red", "blue"][i] if _arg("kit", "") != "swap" else ["blue", "red"][i], "stance": "southpaw" if _arg("south", "") == ["red", "blue"][i] else "orthodox"})   # south=blue: he is mirrored, so both men show the camera their chest
 	print("PICS2D_SET set=%s bodies %s" % [_arg("set", "w"), pair])
 	stage.setup(spec[0], spec[1])
 	if stage.v2 == null:

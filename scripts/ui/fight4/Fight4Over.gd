@@ -33,7 +33,7 @@ func pick(parent: Control) -> void:
 	Kit.put(p, "NEW FIGHT", 40, Kit.GOLD, Rect2(0, 22, 960, 54), HORIZONTAL_ALIGNMENT_CENTER)
 	Kit.put(p, "Three rounds of ten exchanges against the house bot.", 16, Kit.DIM, Rect2(0, 78, 960, 26), HORIZONTAL_ALIGNMENT_CENTER, "semi")
 	var y := 128.0
-	for side in [["YOU", 0, Kit.BLUE], ["HIM", 1, Kit.RED]]:
+	for side in [["YOU", 0, Kit.ME], ["HIM", 1, Kit.HIM]]:
 		Kit.put(p, side[0], 20, side[2], Rect2(40, y, 120, 64))
 		var x := 160.0
 		for id in ["silk", "iron", "ghost"]:
@@ -87,7 +87,7 @@ func end(parent: Control) -> void:
 		w = int(ew[0])
 		how = str(ew[1])
 		head = "A DRAW" if w < 0 else str(G.f[w].n).to_upper() + " WINS"
-	Kit.put(p, head, 64, Kit.GOLD if w == 0 else (Kit.RED if w == 1 else Kit.TXT), Rect2(0, 30, 960, 84), HORIZONTAL_ALIGNMENT_CENTER)
+	Kit.put(p, head, 64, Kit.GOLD if w == 0 else (Kit.HIM if w == 1 else Kit.TXT), Rect2(0, 30, 960, 84), HORIZONTAL_ALIGNMENT_CENTER)
 	Kit.put(p, how.substr(0, 1).to_upper() + how.substr(1), 22, Kit.TXT, Rect2(40, 120, 880, 34), HORIZONTAL_ALIGNMENT_CENTER, "semi")
 	var facts := [["JUDGES' CARDS", "%s - %s" % [D.num(G.score[0]), D.num(G.score[1])]], ["DAMAGE DONE", "%s v %s" % [D.num(G.f[0].dealt), D.num(G.f[1].dealt)]],
 		["KNOCKDOWNS", "%s v %s" % [D.num(G.kds[0]), D.num(G.kds[1])]], ["ROUNDS", "%s of %s" % [D.num(G.round), D.num(G.T.rounds)]]]

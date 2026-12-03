@@ -51,6 +51,9 @@ Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say
    FEINTANY1 LANDED OFF (docs/FEINTANY1_RESULT.md): bots fake the FIRST card 80-86% (bar 70) - a later fake has half the payoff.
    Its fix to probe: a fake does not count against the 3-punch limit (FEINTANY2, after GUARD2). HUDFX1 launched S596 (tab c18). AFTER IT: GUARD2 (TASK_GUARD2.md; owner 'a gurd can be used with 2punches at most ? why ?
    it is so restrictive'): lead-hand-only Guard / guardHit / guardFade measured v guardP 2; least restrictive that passes.
+   GRAPPLEMAP2 (TASK_GRAPPLEMAP2.md; GRAPPLEMAP1 = S541 reader + BJJ slice + 2D pictures in proto/grapplemap/; owner "maybe this can help for structuring card moves https://eel.is/GrappleMap/index.html",
+   "maybe if they are interact"): the ground + clinch as a map of positions, each card a way out of where you stand (public-domain
+   graph); AFTER FIGHT4MMA4 is collected, before MMACRIT4's critics read the ground.
    MECHMINE1 (owner "it doesn't look like you used your creativity enough, there are so many strategy, board, tabletop, card games
    to find mechanism and reform them"): Kalli SQ357 + Dola SQ358 answers due (MECHMINE1_BRIEF_*.md) + MECHMINE1_CLAUDE.md -> merge,
    top 5 probed on both bots (a console worker brief), critics balance + depth. BODYDRAIN1 WAITS for it (wound cards / winded

@@ -28,6 +28,10 @@ const MIN_TEXT := 14
 const SHE := {"he": "she", "He": "She", "HE": "SHE", "him": "her", "Him": "Her", "HIM": "HER", "his": "her", "His": "Her",
 	"HIS": "HER", "himself": "herself", "Himself": "Herself"}
 static var she := false
+## WOMENART1 (S596): the side colours - you and him. The house bout: you blue, him red. The career books HIS boxer in the red
+## corner (fight night, the result page): there you are red and he is blue, so the card fight says the same (Fight4Screen.start_bout).
+static var ME := BLUE
+static var HIM := RED
 static var _she_re: RegEx = null
 
 ## card id -> picture (fight4_hud.js ART); the Body Cross shows the Body Jab's, the Feint has none
