@@ -1,4 +1,4 @@
-# S597 handover (written 2026-12-03 ~13:00, S596 - Opus 5.5; weekly limit 89% before the 16:00 local reset)
+# S597 handover (written 2026-12-03 ~13:00, updated ~13:30, S596 - Opus 5.5; weekly limit ~92% before the 16:00 local reset)
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then `ops/research/S596_DIGEST.md` (every number).
 Console workers on Opus (`--model claude-opus-5-5`, ops\Tools\claude_cm.ps1 via run_in_terminal). At most 6 tabs.
@@ -21,14 +21,30 @@ The browser pages are prototypes: turnap.html is his TURN IDEA's test bench, not
    Tell him the results in plain words; his page is the board button "TRY: your turn idea".
 2. RUNNING (each writes docs/<ID>_RESULT.md ending "<ID> DONE"; close a tab only at its idle prompt; live_runs.json has them):
    TURNAP2 c48, THINKLIFE5 c49 (feet travel, 4-5 marks, no shared snap home; bar idle 7 / feet 6), GRAPPLEMAP5 c45 (+ MMACRIT6 critics;
-   bar 7), BODYDRAIN1 c43 (body punches take stamina - it had uncommitted edits in proto/twohands/core/fight4_rules.mjs and the
-   tests/fixtures/fight4/*.json: they are ITS work), SETUP3 c42 (the mark, round 3), PLANWATCH5 c31.
+   bar 7), IRON1 c50 (Iron 43.3 -> 45+ on the one-step bot, then the gentle body drain bdAll:1,bdPress:2 ON in both homes - BODYDRAIN1
+   LANDED 1b125b98c: every drain cut Iron, all kept OFF), PLANWATCH5 c31. SETUP3 LANDED 52df5dff2: the set-up mark still fails
+   (cashes too rare, over half are SLIP marks); next = a Mid cash for every fighter, else the mark becomes a hover line only.
+   Tab numbers may differ in a new session: find the worker by docs/<ID>_RESULT.md and live_runs.json.
 3. NEXT for a free tab: EXCHFLOW2 after THINKLIFE5 (same screen - two workers filming one checkout spoil each other's films, THINKLIFE4's
    lesson): two landed punches in a row as one layered scene, Close renders for the missed jab / body jab, the glove check on trades
    (docs/EXCHFLOW1_RESULT.md sections 2-4). Then an .exe with THINKLIFE4/5 + EXCHFLOW1.
 4. SHIP S596: `agent_comms.py ship` was refused at handover only for the running workers' uncommitted research (MMACRIT6_BRIEF, PLANCRIT2_BRIEF, s596_plan5/, turnap2/, s596_grapplemap/) - run it after they land.
 5. HIS BOARD: Q-S294-373 (HUD look A/B/C; THINKLIFE4: the men are ~200 px tall on the fight screen, a third of THINKLIFE3's films -
    belongs to that pick), Q-S294-369, Q-S294-372. Quote any answer, act.
+
+6. HIS SECOND PLAYTEST CHAT (claude.ai chat "Game playtest review report", project Puncher's Chance; saved
+   ops/research/turnap3/CHAT_REVIEW2_S596.md): scoring hides the fight (15-0 round scored 10-9; the hold warning costs nothing; 10-8 only on
+   a knockdown - checked in code: TUNE.wide OFF, holdWarn 3), range ratchet (AI closes free), one-move AI, dead feints, invisible systems.
+   Folded into TASK_TURNAP3.md (section "Added 3 Dec 13:15"). On his word ("can you give him the version with your best visuals and rules")
+   that chat was SENT punchers_chance_best.zip (fight4 page + rules + bots + turnap + guide + README; art by URL from 127.0.0.1:8797) and asked
+   for its own version with rules as TUNE switches + a changelog. WHEN IT DELIVERS (he brings it, or read the chat in Chrome): measure its rule
+   changes with the bot harness first, take what passes, before TURNAP3 rebuilds anything.
+7. OPEN QUESTION TO HIM: launch PLAYTEST1 (ops/research/TASK_PLAYTEST1.md: a hidden headless-browser agent that plays each new page version
+   like a player and writes a review in his chat's shape) or leave playtesting to his chat? His word decides; do not launch before.
+8. RENAME (his "should we rename project and folders to Puncher's chance"): DONE where the player sees it - window title (Main.gd) and the
+   .exe file details; config/name stays FightCamp so his save folder does not move; folders / repo / tools keep the FightCamp code name
+   (156 tool files, scheduled tasks, worktrees, memory path). TODO with the next export: the .exe FILE name (tools/export.sh,
+   make_shortcuts.ps1, build_playable.py, godot_desktop/hidden.ps1, register_play_tasks.ps1, TestJump.gd, StrikeBrowser.gd, grapple/*.gd).
 
 ## OLDER: S596 day-1 handover (2 Dec ~19:10) - kept for its notes; the 3 Dec block above wins
 

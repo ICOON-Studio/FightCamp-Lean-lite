@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>TURNAP1 greybox - one card at a time</title>
+<html lang="en"><head><meta charset="utf-8"><title>TURNAP2 greybox - one card at a time</title>
 <style>
  body{font:15px/1.35 system-ui,Segoe UI,Arial;background:#1d1f24;color:#e8e8e8;margin:0;padding:14px}
  h1{font-size:18px;margin:0 0 6px} .sub{color:#9aa;font-size:13px;margin-bottom:10px}
@@ -9,12 +9,12 @@
  .mid{min-width:220px;text-align:center} .big{font-size:22px;font-weight:600}
  #opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0} button.o{background:#343844;color:#eee;border:1px solid #555c6b;border-radius:6px;padding:8px 10px;cursor:pointer;text-align:left;min-width:150px}
  button.o:hover{background:#3f4554} button.o .c{color:#e0c04a;float:right;margin-left:8px} button.o small{display:block;color:#aab;font-size:12px}
- button.o.end{border-color:#e0c04a} button.o.guard{border-color:#7fc4ff} button.o.feint{border-style:dashed}
+ button.o.fd{border-color:#c79bff;background:#2e2838} button.o.end{border-color:#e0c04a} button.o.guard{border-color:#7fc4ff} button.o.feint{border-style:dashed}
  #shown{font-size:16px;margin:8px 0;color:#ffcf6b;min-height:22px} #log{height:330px;overflow:auto;font:13px/1.35 Consolas,monospace;background:#16181c;padding:8px;border-radius:6px;white-space:pre-wrap}
  select,button.n{background:#343844;color:#eee;border:1px solid #555c6b;border-radius:4px;padding:4px 8px} .warn{color:#ffb36b}
 </style></head><body>
 <h1>Turn test (greybox): play one card at a time</h1>
-<div class="sub">A prototype for trying out the turn, not the game. On your turn: play a card, see what happens, then play another or END TURN (the AP you keep goes to your bank, at most 2 turns' worth). GUARD UP ends your turn with your guard up. If he reads you right (blocks a heavy punch, or slips or rolls a medium or heavy one), your turn ends and he hits back first. A tired man gets fewer AP. Pace: 5 AP a turn, 10 turns a round, 3 rounds. <span id="ver">v0.596.turnap1</span></div>
+<div class="sub">A prototype for trying out the turn, not the game. On your turn: play a card, see what happens, then play another or END TURN (the AP you keep goes to your bank, at most 2 turns' worth). GUARD UP ends your turn with your guard up. If he reads you right (blocks a heavy punch, or slips or rolls a medium or heavy one), your turn ends and he hits back first - and his hit-back is hard to stop (-15 on your block / slip: you are still turning from your own punch). Each card you add to a turn takes 5 off his block / slip. A tired man gets fewer AP. His turn plays at 1.5x speed. Pace: 5 AP a turn, 10 turns a round, 3 rounds. <span id="ver">v0.596.turnap2</span></div>
 <div class="row" style="margin-bottom:10px"><span>You: <select id="you"></select></span><span>Him: <select id="him"></select></span><button class="n" id="new">New bout</button><span id="status" class="warn"></span></div>
 <div class="row">
  <div class="box man you" id="m0"></div>
@@ -41,14 +41,14 @@ function draw() { const v = view(G);
   $('m0').innerHTML = man(v.men[0], 0, v).replace('his turn', 'your turn').replace('he counters', 'you counter'); $('m1').innerHTML = man(v.men[1], 1, v);
   $('m0').classList.toggle('turn', v.lead === 0 && !v.over); $('m1').classList.toggle('turn', v.lead === 1 && !v.over);
   $('rd').textContent = v.round + '/' + TUNE.rounds; $('tn').textContent = v.turn + '/' + v.turns; $('rg').textContent = v.range; $('sc').textContent = v.score.join(' - '); $('pt').textContent = v.pts.join(' v ');
-  $('shown').textContent = G.phase === 'answer' && G.cur && G.cur.k === 1 ? 'He shows: ' + CARDS[G.cur.combo[0]].n + (G.cur.ctr ? ' (a COUNTER: answer it from the AP you kept)' : '') + ' - how do you answer?' : '';
+  $('shown').textContent = G.phase === 'answer' && G.cur && G.cur.k === 1 ? (G.cur.fd ? 'He plays a punch FACE DOWN - you answer blind' : 'He shows: ' + CARDS[G.cur.combo[0]].n) + (G.cur.ctr ? ' (a COUNTER: answer it from the AP you kept)' : '') + ' - how do you answer?' : '';
   const o = busy ? [] : options(G); $('opts').innerHTML = '';
   for (const x of o) { const b = document.createElement('button'); b.className = 'o ' + x.kind; b.innerHTML = x.label + '<span class="c">' + (x.cost ? x.cost + ' AP' : '') + '</span><small>' + x.info + '</small>';
     if (x.kind === 'answer' || x.kind === 'react') b.querySelector('.c').textContent = x.cost ? x.cost + ' st' : '';
     b.onclick = () => { play(G, x); after(); }; $('opts').appendChild(b); }
   $('log').textContent = G.log.map((l) => 'R' + l.r + '.' + l.x + '  ' + l.t).slice(-60).reverse().join('\n');
   $('status').textContent = v.over ? (v.winner < 0 ? 'A draw' : (v.winner === 0 ? 'You win' : 'He wins') + ' by ' + v.how) : ''; }
-function after() { draw(); if (G.over) return; busy = true; setTimeout(function tick() { if (botStep(G)) { draw(); setTimeout(tick, 450); return; } busy = false; draw(); }, 450); }
-$('new').onclick = () => { G = start($('you').value, $('him').value, 1 + Math.floor(Math.random() * 1e6)); busy = false; after(); };
+function after() { draw(); if (G.over) return; busy = true; setTimeout(function tick() { if (botStep(G)) { draw(); setTimeout(tick, G.lead === 1 ? 300 : 450); return; }   /* TURNAP2: his turn plays at 1.5x */ busy = false; draw(); }, 450); }
+$('new').onclick = () => { G = start($('you').value, $('him').value, 1 + Math.floor(Math.random() * 1e6), /[?&]fd=1/.test(location.search) ? { faceDown: 1 } : {}); busy = false; after(); };
 $('new').onclick();
 </script></body></html>

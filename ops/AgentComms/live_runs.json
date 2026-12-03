@@ -296,16 +296,18 @@
    "seat": "claude console",
    "started": "2026-12-03T09:01",
    "eta": "~2 h",
-   "status": "running",
-   "brief": "ops/research/TASK_SETUP3.md"
+   "status": "landed",
+   "brief": "ops/research/TASK_SETUP3.md",
+   "note": "mark still fails (cashes 3-6%, SLIP over 40%); next: a Mid cash for every fighter, else a hover line only"
   },
   "BODYDRAIN1": {
    "title": "Body punches take stamina, for every fighter (his ask from playing)",
    "seat": "claude console",
    "started": "2026-12-03T09:49",
    "eta": "~2.5 h",
-   "status": "running",
-   "brief": "ops/research/TASK_BODYDRAIN1.md"
+   "status": "landed",
+   "brief": "ops/research/TASK_BODYDRAIN1.md",
+   "note": "kept OFF; Iron L1 43.3 blocks bdAll:1,bdPress:2 -> IRON1"
   },
   "EXCHFLOW1": {
    "title": "The exchange flows: no statue between punches, no snap to stance, no glove through a head",
@@ -348,6 +350,14 @@
    "started": "2026-12-03T12:17",
    "eta": "2.5 h",
    "tab": "c49"
+  },
+  "IRON1": {
+   "title": "Lift the pressure fighter to 45+ on the simpler bot, then turn on gentle body drain",
+   "seat": "claude-console",
+   "status": "running",
+   "started": "2026-12-03T13:01",
+   "eta": "1.5 h",
+   "tab": "c50"
   }
  },
  "codex_budget": {

@@ -60,3 +60,22 @@ No edit to proto/twohands/core/*.mjs or scripts/; no Godot; no questions; open n
 docs/TURNAP3_RESULT.md (each rule and its numbers, each page item done, the bugs, the open questions answered, bars table,
 depth read, a plain paragraph for the owner). Last line `TURNAP3 DONE`. `git pull --rebase` (never --autostash), commit by
 pathspec, push, stop.
+
+## Added 3 Dec 13:15 - the owner's second playtest chat (ops/research/turnap3/CHAT_REVIEW2_S596.md)
+Checked in the code: 10-8 by margin is TUNE.wide (OFF), so only a knockdown makes 10-8; the hold warning (TUNE.holdWarn 3) costs
+nothing, a point only at the 3rd hold; ring position adds crit (cRopes) but nothing to the card. Add to this task:
+- A RUNNING SCORECARD on the page during the round (display only).
+- Probe, one at a time against the bars: wide 10 (10-8 on a 10-point margin); a 10-8 when the other man could not answer 3 turns
+  (0 AP / 0 stamina); the warning itself costs a point (holdWarn 2). Ring generalship / effective aggression only as a tiebreaker
+  inside a round when the margin is 3 or less, never as scoring on its own (walking forward without landing scores nothing).
+- The range ratchet: Step in at Long for the player; closing costs the AI AP too.
+- BEFORE starting: his chat was handed our best page + rules (punchers_chance_best.zip) and is building its own version. If it has
+  delivered (ask the developer), measure its rule changes with the bot harness first and take what passes; do not rebuild them.
+
+## Added 3 Dec ~13:30 - TURNAP2 landed (docs/TURNAP2_RESULT.md - read it WHOLE first; build on its scratch and page v0.596.turnap2)
+- The pace now: counter -15 (ctrDef 15) + chain 5 (chainPen 5); his turn at 1.5x; round 21.7 s. Misses left: ending early 40.9%
+  (bar 25-35), ALWAYS-BANK +4.0, ALWAYS-DEFEND +3.8 (bar under +3).
+- Measured and REJECTED there: defending the counter from the AP he kept (ctrAP 1) -> ALWAYS-BANK +16.8. Your "a trade on his turn costs
+  the AP he kept" is a different rule (the TRADE answer, not the defence) - measure it beside ALWAYS-BANK and drop it if the bank habit grows.
+- The face-down card is OFF (out-fighter 61-67%); do not turn it on.
+- START AFTER PLAYTEST1 LANDS (it plays turnap.html on screen for the owner; do not edit the page under it) and take its P0 list in too.

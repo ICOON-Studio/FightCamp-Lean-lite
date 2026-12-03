@@ -4,6 +4,9 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.596.turnap2', date: '2026-12-03', items: [
+    'turnap.html: his hit-back after a read is harder to stop (-15 on your block or slip: you are still turning from your own punch), each card you add to a turn takes 5 off his block or slip, and his turn plays at 1.5x speed. The face-down card is there to try with turnap.html?fd=1 (not on by default: it made the out-fighter too strong).'
+  ] },
   { v: '0.596.turnap1', date: '2026-12-03', items: [
     'turnap.html (new, a plain test page): your turn idea - play one card, see it land, then play another, END TURN (the points you keep are saved, up to 10) or GUARD UP. 5 points a turn. A slip of a cross or hook, or a block of a big punch, ends your turn and he hits back first.'
   ] },

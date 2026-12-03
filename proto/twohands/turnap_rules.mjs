@@ -1,4 +1,4 @@
-// TURNAP1 (S596) - A COPY of the scratch rules (E:\FightCamp\wt_tmp\TURNAP1\core) for the greybox page turnap.html only.
+// TURNAP2 (S596) - A COPY of the scratch rules (E:\FightCamp\wt_tmp\TURNAP2\core) for the greybox page turnap.html only.
 // The game's rules stay in core/fight4_rules.mjs; nothing imports this file but turnap.html. TUNE.turnAP is set ON by the page.
 // FIGHT4 rules (S587) - THE OPEN EXCHANGE. Owner S586: "the issue is not its a guess the issue is there nothing to react
 // to other step back to save helath or stamina"; "i want to see critical damage ,crit chance, etc".
@@ -91,6 +91,9 @@ export const TUNE = {
      A CORRECT READ STEALS THE LEAD: a slip / roll that works (stealSlip), a block of the right zone on a punch of weight stealPow or more, a block of a feint, a trade that lands when his punch did not (stealTrade):
      his turn ends, the reader's turn starts with a counter window (his first punch is a counter: +cCounter crit), and the old leader answers that one card from the AP he had left. A counter cannot be stolen.
      In this mode exch counts TURNS a round. */
+  /* TURNAP2 (S596): ctrDef N = the counter card meets the defence at -N (he is still turning from his own punch); ctrAP 1 = defending the counter costs the AP he kept for his next turn (none goes to the bank);
+     faceDown 1 = the leader may play a punch FACE DOWN for fdCost more AP: the defender sees only that a punch comes, answers blind, it is revealed as it lands; never a fake, never the counter, never two face down in a row in one turn */
+  ctrDef: 0, ctrAP: 0, faceDown: 0, fdCost: 1, fdLine: 0, chainPen: 0, fdHit: 0, fdMinW: 0, fdFirst: 0,   /* fdMinW N: only a punch of weight N or more goes face down; fdFirst 1: only the first card of a turn */   /* fdHit N: a face-down punch lands N% less often (thrown without its set-up) */   /* chainPen N: each earlier card of this turn takes N off the defender's block / slip % (a man under a combination is worked: fewer cards a turn must not be the safe play) */   /* fdLine 1: a face-down card still shows its line (straight / hook / up) - not head or body, not its weight */
   turnAP: 0, apTurn: 3, apBank: 6, apFloor: 1, stealPow: 2, stealSlip: 1, stealTrade: 1, turnBreath: 1, clinchEnds: 0, ansOnce: 1, stealSlipW: 1,
   moves: 2, seqMax: 4,   /* ON since S589: 4 seeds, both bots - styles 50.5 / 46.8 / 53.2 and 49.0 / 48.0 / 53.2, every pairing 44-56 (ops/research/FIGHT4HOLE_S589.md) */
 };
@@ -131,7 +134,7 @@ function newGame0(a, b, seed) { const r = rngOf(seed), f = [mkF(a), mkF(b)], s =
     over: false, winner: -1, how: '', rolls: 0, newEx: 1, phase: 'lead', lead: s(0) === s(1) ? (r() < 0.5 ? 0 : 1) : s(0) > s(1) ? 0 : 1, cur: null, win: null, ...(TUNE.turnAP ? { cardsT: 0, ctrNext: -1, biteNext: 0 } : {}) }; }
 // TURNAP1: a turn starts - fresh AP (his stamina caps it, apFloor at least) plus his bank
 export const apFresh = (f) => clamp(Math.min(TUNE.apTurn, Math.floor(f.st)), TUNE.apFloor, TUNE.apTurn);
-export function startTurn(G, k) { const f = G.f[k]; f.ap = apFresh(f) + (f.bank || 0); f.bank = 0; G.cardsT = 0; G.mvT = 0; G.lastStT = ''; G.tPrev = null; G.defPaid = -1; return G; }   /* mvT / lastStT: the movement cards of this turn (TUNE.moves at most, never in then back) */
+export function startTurn(G, k) { const f = G.f[k]; f.ap = apFresh(f) + (f.bank || 0); f.bank = 0; G.cardsT = 0; G.mvT = 0; G.lastStT = ''; G.tPrev = null; G.defPaid = -1; G.fdLast = 0; return G; }   /* mvT / lastStT: the movement cards of this turn (TUNE.moves at most, never in then back) */
 const bankIt = (f, n) => { f.bank = Math.min(TUNE.apBank, (f.bank || 0) + Math.max(0, n)); };
 
 // THE NUMBERS ON A CARD: attacker k throws id. ctx: def (the answer it meets), counter, press, prevJab, bodyHit (this combination so far).
@@ -148,11 +151,14 @@ export function odds(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c =
   add(cp, 'he is punching', a && a.t === 'trade' ? T.cTrade : 0); add(cp, 'guard broken', o.broken ? T.cBroken : 0);
   const wrong = !!a && ((a.t === 'slip' && c.line === 'hook') || (a.t === 'roll' && c.line === 'straight'));
   add(cp, 'he moved into it', wrong ? T.cWrong : 0); add(cp, 'the press', ctx.press ? T.cPress : 0);
+  if (T.turnAP && T.fdHit && G.cur && G.cur.fd && k === G.cur.k && !ctx.counter) hp.push(['face down', -T.fdHit]);
   const hit = clamp(hp.reduce((t, p) => t + p[1], 0), 5, 95), crit = clamp(cp.reduce((t, p) => t + p[1], 0), 0, Math.min(60, hit));
   const dmg = (red && T.redDmg ? Math.round(dmgOf(f, c) * (1 + T.redDmg / 100)) : dmgOf(f, c)) + (wrong ? T.wrongDmg : 0), critDmg = Math.round(dmg * (CRIT_MUL[c.w] + 0.05 * (f.a.power - 5)));
   let stop = 0, how = '';
   if (a && !o.broken && ((a.t === 'block' && a.zone === c.zone) || a.t === 'cover')) { stop = clamp(blockP(o) - (a.t === 'cover' ? T.coverPen : 0) - T.blockW * (c.w - 1) - (a.lead ? T.guardW * (c.w - 1) + T.guardFade * Math.max(0, (T.turnAP ? G.cardsT || 1 : (G.cur && G.cur.combo.length) || 1) - 1) : 0), 5, 95); how = 'blocked'; }
   else if (a && ((a.t === 'slip' && c.line === 'straight') || (a.t === 'roll' && c.line === 'hook'))) { stop = clamp(slipP(o) - T.slipSpd * (f.a.speed - o.a.speed) - (ctx.first ? T.slipFirst : 0) - (G.cur && G.cur.feintPen && k === G.cur.k ? G.cur.feintPen : 0), 5, 95); how = 'slipped'; }   /* slipSpd: a faster puncher is harder to slip */
+  if (stop && ctx.counter && T.turnAP && T.ctrDef) stop = clamp(stop - T.ctrDef, 5, 95);
+  if (stop && T.turnAP && T.chainPen && !ctx.counter && G.cur && k === G.cur.k && (G.cardsT || 1) > 1) stop = clamp(stop - T.chainPen * ((G.cardsT || 1) - 1), 5, 95);   /* TURNAP2: the counter meets the defence late */
   return { hit, crit, dmg, critDmg, stop, how, wrong, reach: reaches(f, c, d), parts: { hit: hp, crit: cp } }; }
 
 // THE LEADER: one step or none, then up to 3 different punches that reach from there.
@@ -168,6 +174,7 @@ export const mvOf = (plan) => (plan.mv ? plan.mv.map((x) => [...x]) : [plan.step
 export const distAt = (G, j) => { const cur = G.cur; let d = dist(G); if (cur && cur.mv) for (let g = cur.mvDone; g <= j && g < cur.mv.length; g++) for (const st of cur.mv[g]) d = clamp(d + dOf(st), 1, 4); return d; };
 export function planLegal(G, plan) { const k = G.lead, f = G.f[k]; if (G.phase !== 'lead') return false; const c = plan.combo, mv = mvOf(plan), nm = mv.reduce((t, x) => t + x.length, 0);
   const fa = plan.feint && TUNE.feintAgain ? 1 : 0, fi = fiOf(plan), ff = plan.feint && TUNE.feintFree ? 1 : 0; if (mv.length !== c.length + 1 || c.length > TUNE.comboMax + ff || new Set(fa ? c.filter((_, j) => j !== fi) : c).size !== c.length - fa) return false;   /* feintAgain: the feinted card may come again */
+  if (plan.fd && (!TUNE.turnAP || !TUNE.faceDown || c.length !== 1 || (TUNE.fdMinW && CARDS[c[0]].w < TUNE.fdMinW) || (TUNE.fdFirst && G.cardsT) || nm || plan.feint || plan.guard || G.fdLast || G.ctrNext === k)) return false;   /* TURNAP2: one punch, face down - never a fake, the counter, or twice in a row */
   if (TUNE.turnAP && (c.length > 1 || (c.length && nm) || nm > 1 || (plan.guard && (c.length || nm || f.broken || f.gm <= 0)) || (plan.feint && (c.length !== 1 || !TUNE.feint || (TUNE.feintCap && (f.feintR || 0) >= TUNE.feintCap))))) return false;   /* TURNAP1: ONE card - a punch, a feint, a step; or END TURN / GUARD UP */
   if (TUNE.turnAP) { if (plan.guard) return f.ap >= TUNE.guardCost && f.st >= TUNE.guardCost; if (!c.length && !nm) return true;
     if (nm && ((TUNE.moves && (G.mvT || 0) >= TUNE.moves) || (mv[0][0] === 'in' && G.lastStT === 'back') || (mv[0][0] === 'back' && G.lastStT === 'in'))) return false; }   /* TURNAP1: the movement rules of a lead carry over to the turn - TUNE.moves steps a turn, never in then back */
@@ -179,7 +186,7 @@ export function planLegal(G, plan) { const k = G.lead, f = G.f[k]; if (G.phase !
     for (const st of mv[i]) { if (st === 'in') { if (d <= 1 || last === 'back') return false; d--; room++; } else if (st === 'back') { if (room <= 0 || d >= 4 || last === 'in') return false; d++; room--; }
       else if (st === 'circle') { if (room > 0 || i > 0 || mv[0].length > 1) return false; room = RING - 1 - d; } else return false; last = st; }
     if (i < c.length) { if (!f.list.includes(c[i]) || cdLeft(f, c[i]) || !reaches(f, CARDS[c[i]], d)) return false; cost += i === fi ? feintPrice(c[i]) : CARDS[c[i]].cost; } }
-  return cost <= f.st && (!TUNE.turnAP || cost <= f.ap); }
+  return cost <= f.st && (!TUNE.turnAP || cost + (plan.fd ? TUNE.fdCost : 0) <= f.ap); }
 function move(G, k, step) { const s = k === 0 ? 1 : -1; if (step === 'in') G.x[k] += s; else if (step === 'back') G.x[k] -= s;
   else if (step === 'circle') { const d = dist(G); G.x = k === 0 ? [RING - 1 - d, RING - 1] : [0, d]; G.turned = (G.turned || 0) + 1; } }   /* he comes off the ropes and the other man has them behind him (the page mirrors the picture) */
 export function setLead(G, plan) { if (!planLegal(G, plan)) throw new Error('illegal plan ' + JSON.stringify(plan)); const k = G.lead, f = G.f[k], o = G.f[1 - k];
@@ -206,7 +213,7 @@ export function answers(G) { const cur = G.cur, o = 1 - cur.k, f = G.f[o], d = d
   return TUNE.cdAns && f.cdA ? A.filter((a) => a.t === 'none' || a.t === 'trade' || !f.cdA[ansKey(a)]) : A; }
 const same = (a, b) => a.t === b.t && (a.zone || '') === (b.zone || '') && (a.id || '') === (b.id || '');
 export function setAnswer(G, ans) { const cur = G.cur, o = 1 - cur.k, f = G.f[o], a = answers(G).find((x) => same(x, ans)); if (G.phase !== 'answer' || !a) throw new Error('illegal answer ' + JSON.stringify(ans));
-  f.st -= a.cost; if (TUNE.turnAP && cur.ctr) f.apHold -= a.cost; if (TUNE.turnAP && a.cost && !cur.ctr && ['block', 'slip', 'roll', 'back'].includes(a.t)) G.defPaid = o; cur.ans = { ...a }; cur.ans0 = ansKey(a); if (!G.sim) { const h = G.hab[o]; h.ans[ansKey(a)] = (h.ans[ansKey(a)] || 0) + 1; h.n++; { const sk = TUNE.feintSee && cur.feint ? 'feint:feint' : seenKey(cur.combo[0]); h.see[sk] ||= {}; h.see[sk][ansKey(a)] = (h.see[sk][ansKey(a)] || 0) + 1; } stat(G, 'ans_' + a.t); }
+  f.st -= a.cost; if (TUNE.turnAP && cur.ctr) f.apHold -= a.cost; if (TUNE.turnAP && cur.ctr && TUNE.ctrAP && ['block', 'slip', 'roll', 'back'].includes(a.t)) f.apHold = 0; if (TUNE.turnAP && a.cost && !cur.ctr && ['block', 'slip', 'roll', 'back'].includes(a.t)) G.defPaid = o; cur.ans = { ...a }; cur.ans0 = ansKey(a); if (!G.sim) { const h = G.hab[o]; h.ans[ansKey(a)] = (h.ans[ansKey(a)] || 0) + 1; h.n++; { const sk = cur.fd ? 'fd:' + (TUNE.fdLine ? CARDS[cur.combo[0]].line : 'fd') : TUNE.feintSee && cur.feint ? 'feint:feint' : seenKey(cur.combo[0]); h.see[sk] ||= {}; h.see[sk][ansKey(a)] = (h.see[sk][ansKey(a)] || 0) + 1; } stat(G, 'ans_' + a.t); }
   if (a.t === 'back') { const p = backP(f), r = roll(G); if (r <= p) { move(G, o, 'back'); say(G, `${f.n} steps back (rolled ${r} under ${p}%) - ${RANGE_N[dist(G)]}`, { step: 'back', k: o, note: 1 }); } else { cur.ans = { t: 'none', failed: 'back' }; say(G, `${f.n} is caught stepping back (rolled ${r} over ${p}%)`, { note: 1 }); } }
   else say(G, `${f.n} answers: ${a.t === 'block' ? 'Block ' + (a.zone === 'head' ? 'high' : 'low') : a.t === 'trade' ? 'Trade, ' + CARDS[a.id].n : a.t === 'none' ? 'takes it' : a.t[0].toUpperCase() + a.t.slice(1)}`, { note: 1, k: o });
   G.phase = 'run'; return advance(G); }
@@ -355,6 +362,8 @@ function setLeadTurn(G, plan, k, f, o, mv) { const fi = plan.feint ? 0 : -1, ctr
     if (plan.guard) { f.st -= TUNE.guardCost; f.ap -= TUNE.guardCost; f.guardUp = 1; G.cur.guardUp = 1; stat(G, 'guardUp'); say(G, `${f.n} puts his guard up (${f.ap} AP to the bank)`, { note: 1, k, guardUp: 1 }); }
     else { const b = !G.cardsT && TUNE.turnBreath; if (b) { f.st = Math.min(f.stMax, f.st + TUNE.breathe); stat(G, 'breath'); } stat(G, 'endTurn'); say(G, `${f.n} ends his turn (${f.ap} AP to the bank${b ? `, a breath +${TUNE.breathe} stamina` : ''})`, { note: 1, k, endTurn: 1 }); }
     return finish(G); }
+  if (plan.fd) { f.ap -= TUNE.fdCost; G.cur.fd = 1; stat(G, 'fd'); if (!G.sim) { const h = G.hab[k]; h.fdN = (h.fdN || 0) + 1; h.fdId ||= {}; h.fdId[plan.combo[0]] = (h.fdId[plan.combo[0]] || 0) + 1; } }   /* TURNAP2: face down */
+  if (plan.combo.length) { G.fdLast = plan.fd ? 1 : 0; stat(G, 'punchCard'); }
   G.cardsT = (G.cardsT || 0) + 1; f.ap -= mv[0].length + (plan.combo.length ? (plan.feint ? feintPrice(plan.combo[0]) : CARDS[plan.combo[0]].cost) : 0);
   if (G.biteNext && plan.combo.length) { G.cur.feintPen = G.biteNext; G.biteNext = 0; }   /* his feint bit last card: the slip / roll against this one is worse */
   for (const st of mv[0]) { f.st -= 1; move(G, k, st); stat(G, 'mv_pre'); G.mvT = (G.mvT || 0) + 1; G.lastStT = st;
@@ -362,7 +371,7 @@ function setLeadTurn(G, plan, k, f, o, mv) { const fi = plan.feint ? 0 : -1, ctr
   if (!plan.combo.length) return finish(G);
   if (plan.feint) { f.st -= feintPrice(plan.combo[0]); f.feintR = (f.feintR || 0) + 1; const h = G.sim ? {} : G.hab[k]; h.feints = (h.feints || 0) + 1; stat(G, 'feint'); }
   if (!G.sim) { const h = G.hab[k]; h.leads2 = (h.leads2 || 0) + 1; }
-  say(G, `${f.n}${ctr ? ' counters' : ''}: ${CARDS[plan.combo[0]].n} (${f.ap} AP left)`, { combo: [...plan.combo], fk: plan.feint ? 1 : 0, lk: k, ...(ctr ? { ctr: 1 } : {}) }); G.phase = 'answer'; return G; }
+  say(G, `${f.n}${ctr ? ' counters' : ''}: ${plan.fd ? 'a punch FACE DOWN' : CARDS[plan.combo[0]].n} (${f.ap} AP left)`, { combo: [...plan.combo], fk: plan.feint ? 1 : 0, lk: k, ...(ctr ? { ctr: 1 } : {}), ...(plan.fd ? { fd: 1 } : {}) }); G.phase = 'answer'; return G; }
 // THE CORNER (S590, switch corner): one thing between rounds. What each pick gives is on its card; the other man's pick is shown when the round starts.
 export const CORNER = { legs: 'Legs', body: 'Body', cut: 'Head' };
 export const cornerGives = (f, pick) => (pick === 'legs' ? Math.min(TUNE.cornerSt, f.stMax - f.st) : pick === 'body' ? Math.min(TUNE.cornerBody, f.bodyMax - f.body) : pick === 'cut' ? Math.min(TUNE.cornerHead, f.headMax - f.head) : 0);
