@@ -16,8 +16,7 @@ const R := preload("res://scripts/rules/fight4/F4Rules.gd")
 const C := preload("res://scripts/rules/fight4/F4Core.gd")
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const Set4 := preload("res://scripts/ui/fight4/Fight4Set.gd")
-const STYLE_N := {"out": "out-fighter", "press": "pressure fighter", "counter": "counter-puncher"}
-const BAR_R := Rect2(24, 244, 400, 292)   # the watch bar: in the blue ring corner, clear of the men, the plates and the tiles
+const Bar := preload("res://scripts/ui/fight4/Fight4WatchBar.gd")   # the watch bar + the stills
 
 static var on := false   # a watched bout is on screen: the HUD names both men (no "YOUR LEAD" / "YOU WIN")
 static var names := ["", ""]
@@ -229,7 +228,7 @@ func begin() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("shots="):
 			shots = a.substr(6)
-	_build_bar()
+	Bar.build(self)
 	_go(scr.run_id)
 
 
@@ -282,7 +281,7 @@ func _open() -> void:
 	scr.panels.visible = true
 	scr.sound.start()
 	scr._clear(scr.over_layer)
-	_fill_bar()
+	Bar.fill(self)
 
 
 ## a finished bout: pick by pick through the rules, the screen playing each pick's lines
@@ -338,7 +337,7 @@ func _play(id: int) -> void:
 		return
 	var L: Array = scr.G.log
 	if scr.seen and next_cut(L, scr.seen - 1) == scr.seen:   # an exchange ended: hold, pause or the next one
-		await _shot("exchange")
+		await Bar.shot(self, "exchange")
 		await _between(id)
 
 
@@ -372,7 +371,7 @@ func _end() -> void:
 		var n: Node = bar.find_child(b, false, false)
 		if n:
 			n.visible = false
-	await _shot("end")
+	await Bar.shot(self, "end")
 
 
 ## the end panel's line and buttons (Fight4Over.end hands them here)
@@ -424,54 +423,6 @@ func _stop(head: String, why: String) -> void:
 	_say("STOPPED")
 
 
-# ---- the watch bar: what is watched, both sheets, PAUSE / NEXT EXCHANGE / BACK ----
-func _build_bar() -> void:
-	bar = Kit.box(scr.stage, BAR_R, Color(0.02, 0.03, 0.05, 0.9), Kit.GOLD, 10, 2)
-	bar.name = "WatchBar"
-	bar.mouse_filter = Control.MOUSE_FILTER_STOP
-	status = Kit.put(bar, "", 18, Kit.GOLD, Rect2(14, 8, 372, 28), HORIZONTAL_ALIGNMENT_LEFT, "slant")
-	status.clip_text = true
-	status.name = "WatchStatus"
-	pause_b = _btn("PAUSE", Rect2(14, 232, 108, 46), toggle_pause, "Stop after this exchange (PLAY goes on).")
-	pause_b.name = "Pause"
-	var nx := _btn("NEXT EXCHANGE", Rect2(130, 232, 170, 46), next_exchange, "Play one more exchange, then wait.")
-	nx.name = "NextExchange"
-	var bk := _btn("BACK", Rect2(308, 232, 78, 46), scr.leave, "Back to the title.")
-	bk.name = "WatchBack"
-
-
-func _btn(t: String, r: Rect2, cb: Callable, tip: String) -> Button:
-	var b := Kit.button(t, 16, Color("#232b3f"), Kit.TXT, cb, tip)
-	b.position = r.position
-	b.size = r.size
-	bar.add_child(b)
-	return b
-
-
-func _fill_bar() -> void:
-	for c in bar.get_children():
-		if c.name.begins_with("Sheet"):
-			c.queue_free()
-	var sh: Array = B.sheets
-	for k in [0, 1]:
-		var s: Dictionary = sh[k]
-		var a: Dictionary = s.get("a", {})
-		var y: float = 40.0 + k * 94.0
-		var nm := Kit.put(bar, "%s - %s%s" % [str(s.name).to_upper(), STYLE_N.get(str(s.style), str(s.style)), ", long arms" if int(s.get("reach", 0)) else ""],
-			18, Kit.ME if k == 0 else Kit.HIM, Rect2(14, y, 372, 26))
-		nm.name = "Sheet%dName" % k
-		var nums := "POW %d  SPD %d  TIM %d  DEF %d\nCHIN %d  BODY %d  CARDIO %d  -  corner %s" % [int(a.get("power", 0)), int(a.get("speed", 0)),
-			int(a.get("timing", 0)), int(a.get("defence", 0)), int(a.get("chin", 0)), int(a.get("body", 0)), int(a.get("cardio", 0)), _corner_word(s.get("corner", "ask"))]
-		var l := Kit.put(bar, nums, 15, Kit.TXT, Rect2(14, y + 26, 372, 60))
-		l.name = "Sheet%dNums" % k
-
-
-static func _corner_word(c) -> String:
-	if typeof(c) == TYPE_ARRAY:
-		return " then ".join(PackedStringArray(c))
-	return "asks" if str(c) == "ask" else str(c)
-
-
 func _say(t: String) -> void:
 	if is_instance_valid(status):
 		status.text = ("BOUT %s - " % str(B.get("id", bout_id)) if B.size() or bout_id != "" else "") + t
@@ -488,21 +439,3 @@ func next_exchange() -> void:
 	nudge = true
 	if is_instance_valid(pause_b):
 		pause_b.text = "PLAY"
-
-
-## user arg shots=<dir>: a still after the second exchange, one in round 2, one at the end; then the game quits
-func _shot(kind: String) -> void:
-	if shots == "":
-		return
-	var want := (kind == "exchange" and (shot_n == 0 and beats > 20 or shot_n == 1 and int(scr.G.round) >= 2)) or kind == "end"
-	if not want:
-		return
-	await scr.get_tree().create_timer(0.8).timeout
-	await RenderingServer.frame_post_draw
-	DirAccess.make_dir_recursive_absolute(shots)
-	var img: Image = scr.get_viewport().get_texture().get_image()
-	img.save_png(shots.path_join("fightnet2_%d_%s.png" % [shot_n + 1, kind]))
-	print("FIGHTNET2_SHOT %d %s round=%d beats=%d mode=%s" % [shot_n + 1, kind, int(scr.G.round), beats, mode])
-	shot_n += 1
-	if kind == "end":
-		scr.get_tree().quit(0)

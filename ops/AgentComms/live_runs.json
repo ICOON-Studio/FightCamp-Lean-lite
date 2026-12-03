@@ -134,7 +134,8 @@
    "who": "claude console",
    "started": "2026-12-03T16:59",
    "eta": "~60 min",
-   "status": "running"
+   "status": "landed",
+   "note": "219683a9c critic 6.5 (bar 7) - rest outside its files -> NARRATE4"
   },
   "CARDFACE2": {
    "title": "Your card marks: a small body holo on each card (where it hits / what it covers, power by colour) + game fonts",
@@ -149,14 +150,16 @@
    "who": "claude console c12",
    "started": "2026-12-03T17:26",
    "eta": "~90 min",
-   "status": "running"
+   "status": "landed",
+   "note": "d52073f9e 43f4b350f; critic round 2 run by main (c16); export by main"
   },
   "AGENTGUIDE1": {
    "title": "His Claude explains every move on the page + a guide line each turn (friend learns by watching)",
    "who": "claude console",
    "started": "2026-12-03T17:33",
    "eta": "~90 min",
-   "status": "running"
+   "status": "landed",
+   "note": "d271b554f f4_server_test 5x, 3 bouts, 0 errors; public site pushed 42e7f72"
   },
   "DEFENCE2": {
    "title": "His idea: defence by body part + target on the holo + feint costs rhythm (probe + critics)",
@@ -170,6 +173,21 @@
    "who": "claude console c15",
    "started": "2026-12-03T17:53",
    "eta": "~60 min",
+   "status": "running"
+  },
+  "HUDC2CRIT2": {
+   "title": "Fresh critic: the .exe fight screen round 2 vs your look C",
+   "who": "claude console c16",
+   "started": "2026-12-03T18:16",
+   "eta": "~20 min",
+   "status": "landed",
+   "note": "MATCH 7 READ 7, mark 06 partly -> HUDC3"
+  },
+  "SHARPMEN1": {
+   "title": "The fighters sharp at their new size: the fight pictures re-rendered bigger",
+   "who": "claude console c17",
+   "started": "2026-12-03T18:16",
+   "eta": "~90 min",
    "status": "running"
   }
  },

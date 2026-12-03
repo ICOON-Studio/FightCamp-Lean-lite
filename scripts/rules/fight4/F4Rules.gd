@@ -27,6 +27,7 @@ static func set_lead(G: Dictionary, plan: Dictionary) -> Dictionary:
 	var k: int = G.lead
 	var f: Dictionary = G.f[k]
 	var o: Dictionary = G.f[1 - k]
+	G.d0 = C.dist(G)   # CARDS2: the distance the exchange starts at (genPush)
 	var mv: Array = C.mv_of(plan)
 	var combo: Array = plan.combo.duplicate()
 	var feint: bool = bool(plan.get("feint", 0))
@@ -230,6 +231,10 @@ static func punch(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> St
 		var pt = (c.w + (1 if res == "crit" else 0)) if T.judge > 1 else (((2 if res == "crit" else 1)) if T.judge else dmg)
 		G.roundDealt[k] += pt
 		G.pts[k] += pt
+		if T.genTie:   # CARDS2: effective aggression - landing while leading, more with him on the ropes
+			var ag: int = (T.aggrLead if k == cur.k else 0) + (T.aggrRopes if C.on_ropes(G, 1 - k) else 0)
+			if ag:
+				f.aggR = f.get("aggR", 0) + ag
 		cur.landed[k] += 1
 		if not G.sim:
 			var rl: Array = []

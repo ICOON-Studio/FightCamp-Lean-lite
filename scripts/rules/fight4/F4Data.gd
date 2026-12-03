@@ -52,6 +52,10 @@ const TUNE := {
 	"feintPunish": 1, "feintHalf": 0, "feintAgain": 0, "feintSee": 1, "feintRefund": 1, "holdAfterWarn": 60,
 	"feintAny": 1, "feintLatePen": 0, "feintFree": 1,  # FEINTANY1 + FEINTANY2 (S596): ON - a fake on any card but the last, and it does not count against comboMax / seqMax (docs/FEINTANY2_RESULT.md)
 	"holdWarn": 3, "clinchHead": 4,
+	# CARDS2 (S597): a round level on clean punches (or within genClose) goes to ring generalship, then effective aggression,
+	# then the closer work - never above clean punching or a knockdown. genTie 0 = today's card. wideRatio: 10-8 by margin also
+	# needs the loser under P% of the winner's points (only with wide). proto/twohands/core/fight4_rules.mjs is the source.
+	"genTie": 0, "genClose": 1, "genRopes": 1, "genPush": 1, "aggrLead": 1, "aggrRopes": 1, "aggrHold": 2, "wideRatio": 0,
 	"moves": 2, "seqMax": 4,
 }
 const POOL := {

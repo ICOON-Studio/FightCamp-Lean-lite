@@ -131,6 +131,13 @@ static func finish(G: Dictionary) -> Dictionary:
 				f.gm = T.breakBack
 		else:
 			f.gm = min(T.gmax, f.gm + T.regen)
+	if T.genTie:   # CARDS2: ring generalship - the other man on the ropes at the end, the leader closed the distance
+		for i in [0, 1]:
+			var g: int = T.genRopes if C.on_ropes(G, 1 - i) else 0
+			if i == k and G.has("d0") and C.dist(G) < G.d0:
+				g += T.genPush
+			if g:
+				F[i].genR = F[i].get("genR", 0) + g
 	G.lead = nl
 	F[0].leadStreak = F[0].leadStreak + 1 if nl == 0 else 0
 	F[1].leadStreak = F[1].leadStreak + 1 if nl == 1 else 0
@@ -152,10 +159,31 @@ static func _end_round(G: Dictionary) -> void:
 	var F: Array = G.f
 	var r: Array = G.roundDealt
 	var q: Array = G.kdR
-	var w: int = (0 if q[0] > q[1] else 1) if q[0] != q[1] else (-1 if r[0] == r[1] else (0 if r[0] > r[1] else 1))
+	var w: int
+	var cw: String = "points" if T.judge > 1 else ("clean punches" if T.judge else "damage")
+	if q[0] != q[1]:
+		w = 0 if q[0] > q[1] else 1
+		cw = "the knockdown"
+	elif T.genTie and abs(r[0] - r[1]) <= T.genClose:   # CARDS2: level (or inside genClose) goes to the other criteria, in the judges' order
+		var gn: Array = [F[0].get("genR", 0), F[1].get("genR", 0)]
+		var ag: Array = [F[0].get("aggR", 0) - T.aggrHold * F[0].get("clR", 0), F[1].get("aggR", 0) - T.aggrHold * F[1].get("clR", 0)]
+		if gn[0] != gn[1]:
+			w = 0 if gn[0] > gn[1] else 1
+			cw = "ring generalship"
+		elif ag[0] != ag[1]:
+			w = 0 if ag[0] > ag[1] else 1
+			cw = "effective aggression"
+		elif r[0] != r[1]:
+			w = 0 if r[0] > r[1] else 1
+			cw = "the closer work"
+		else:
+			w = -1
+	else:
+		w = -1 if r[0] == r[1] else (0 if r[0] > r[1] else 1)
 	var gap = 0
 	if w >= 0:
-		gap = absi(q[0] - q[1]) + (1 if T.wide and abs(r[0] - r[1]) >= T.wide else 0)
+		var wide_hit: bool = T.wide and abs(r[0] - r[1]) >= T.wide and (not T.wideRatio or r[1 - w] < (r[w] * T.wideRatio) / 100.0)
+		gap = absi(q[0] - q[1]) + (1 if wide_hit else 0)
 	if w < 0:
 		G.score[0] += 10
 		G.score[1] += 10
@@ -167,9 +195,10 @@ static func _end_round(G: Dictionary) -> void:
 			G.score[i] -= G.dedR[i]
 		G.dedR = [0, 0]
 	G.ex = T.exch - 1
-	var res: String = "level 10-10" if w < 0 else F[w].n + " 10-" + D.num(9 - min(2, gap))
+	var res: String = "level 10-10" if w < 0 else F[w].n + " 10-" + D.num(9 - min(2, gap)) + (" on " + cw if T.genTie else "")
 	var what: String = "points" if T.judge > 1 else ("clean punches" if T.judge else "damage")
-	C.say(G, "END OF ROUND " + D.num(G.round) + ": " + res + " (" + what + " " + D.num(r[0]) + " v " + D.num(r[1]) + ") - cards " + D.num(G.score[0]) + "-" + D.num(G.score[1]), {"round": 1})
+	var cols: String = (" | ring " + D.num(F[0].get("genR", 0)) + "-" + D.num(F[1].get("genR", 0)) + " | aggression " + D.num(F[0].get("aggR", 0)) + "-" + D.num(F[1].get("aggR", 0))) if T.genTie else ""
+	C.say(G, "END OF ROUND " + D.num(G.round) + ": " + res + " (" + what + " " + D.num(r[0]) + " v " + D.num(r[1]) + cols + ") - cards " + D.num(G.score[0]) + "-" + D.num(G.score[1]), {"round": 1})
 	if G.round < T.rounds:
 		G.rlPrev = G.rl
 		G.rl = [[], []]
@@ -203,6 +232,10 @@ static func _end_round(G: Dictionary) -> void:
 			f.cdA = {}
 		if f.get("slipRun", 0):
 			f.slipRun = 0
+		if f.get("genR", 0):
+			f.genR = 0
+		if f.get("aggR", 0):
+			f.aggR = 0
 		f.gm = T.gmax
 		f.broken = 0
 		f.covered = 0

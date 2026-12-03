@@ -86,7 +86,7 @@ func build(side: int) -> void:
 		var row := Panel.new()   # the badge ON the part
 		row.name = part.capitalize()
 		row.size = sz
-		row.pivot_offset = sz * 0.5
+		row.pivot_offset = Vector2(sz.x * 0.5, 0.0) if part == "HEAD" else sz * 0.5   # the head badge sits at the frame's top edge: it swells downward (IRON1: the swell poked 0.9 px over the top)
 		row.mouse_filter = Control.MOUSE_FILTER_STOP
 		row.set_meta("part", part)
 		add_child(row)

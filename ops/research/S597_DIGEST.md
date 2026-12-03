@@ -30,7 +30,9 @@
 | .exe build 2 (look C) | export from E:\FightCamp\wt\s597_export | shipped pack fight4_screen_test failures=0 exchanges=12 |
 | TURNAP3 his turn rules round 3 | 21b757164 | bank 5 in; trade-costs-AP and breath-by-range rejected on 480-bout rows |
 | FIGHTNET2 .exe TITLE > WATCH A FIGHT | 57f04d629, 696966912 | its own export + result page |
-| CARDFACE2 mini body holo on cards (web + .exe) | 3daa56229, bb8bfd3e6, 39be296db | running at digest time |
+| CARDFACE2 mini body holo on cards (web + .exe) | 3daa56229, bb8bfd3e6, 39be296db, e93ecf4eb | first design; missed his evening note -> Q-S294-376 Needs changes -> CARDFACE3 |
+| IRON1 body work ON (pBodyCrit 30, both homes) | 5a2fad166 | Iron ~50% |
+| Watch data remade after IRON1 (clean archive, seed 4242) | pending the watch test | bout b1 the judges, 175 lines, 71 picks |
 
 ## Decided by Claude (why)
 - Public copy built ONLY from `git archive HEAD proto/twohands` (other workers' uncommitted edits leaked into the first copy);
@@ -42,10 +44,13 @@
 - A commit beside a worker editing the same file: apply only my hunk with `git apply --cached` (2f7dd56a6).
 
 ## Traps
+- A Monitor-run RAM guard that expires leaves the jobs it paused suspended: re-arm it with -Seed <pids>.
 - A retired worktree: `cd <wt>; git checkout --detach main` ran in the MAIN checkout and detached it (fixed by fast-forward).
 - godot_slot + `timeout` resolves to Windows TIMEOUT.exe: the test never ran.
 - Claude-in-Chrome tab groups open in his MAIN window: for "a new window" run chrome.exe --new-window <url> (memory).
 - The export's telegram ping lives in ops/ (not in the sparse worktree): ping from main.
 
 ## Running at digest time
-HUDC2 (c12), CARDFACE2 (c11), NARRATE3 (c10), AGENTGUIDE1 (c13), FIGHTNET2 (c8, finishing), IRON1, PLANWATCH5 (older tabs).
+HUDC2 (c12), CARDFACE3 (c15), NARRATE3 (c10), AGENTGUIDE1 (c13), DEFENCE2 (c14), PLANWATCH5 (older tab). FIGHTNET2's
+WatchBar split (Fight4Watch.gd 513 -> 441 + Fight4WatchBar.gd) is under test in wt/s597_export (paused while he plays ArcheAge).
+Another session holds CARDS2 (round judging, all OFF) uncommitted in fight4_rules.mjs / scripts/rules/fight4 - not ours.

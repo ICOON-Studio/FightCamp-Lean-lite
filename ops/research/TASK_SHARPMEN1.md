@@ -1,7 +1,11 @@
 # SHARPMEN1 - the fighters sharp at look C's size: the layer and move pictures rendered at 1024 px (S597)
 
 Kind: render (pictures). Model: claude-opus-5-5. Discipline: boxing (fight4).
-START AFTER HUDC1 PHASE 2 HAS COMMITTED (one worker on the fight screen's pictures at a time).
+START AFTER HUDC1 PHASE 2 HAS COMMITTED (one worker on the fight screen's pictures at a time). HUDC1 + HUDC2 are in (S597).
+SIZE NOW (S597): his note "they seem to step outside" made the men SMALLER - web x2.3 (feet y 785), the .exe likewise in
+HUDC2 0a. Measure the men's drawn height on today's page and .exe stills first and render for THAT (or 2x it if it is under
+~540 px); do not assume 1056 px. CARDFACE3 (tab c15) edits the card files and takes hand stills: do not touch cards, and
+take your screen stills after its commit (git log -1 --grep=CARDFACE3).
 Why: look C (his pick Q-S294-373, "i wan tthe best hud version we have") draws the men ~1056 px tall; the pictures are 480 px,
 so they are soft at 2.5x (HUDC1 worker note, docs/HUDC1_RESULT.md). He judges the look at full screen.
 Read first: ops/research/WORKER_S566.md, this brief, docs/HUDC1_RESULT.md, docs/EXCHFLOW2_RESULT.md, docs/FILMANIM1 / LAYERS

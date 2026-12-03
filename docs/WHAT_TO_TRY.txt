@@ -7,6 +7,13 @@ U. THE HOLO (your marks): head / body numbers sit on the figure (no lines into t
 V. WHO LEADS: no more chevron arrows - a punch-thrust shoots across the ring in the leader's colour, behind the men.
 W. PUNCHES FLOW: a combination's next punch starts before the last one is fully back, the man hit is still reacting; no glove
    through a head in trades; missed jabs at Close have their own pictures.
+X. TITLE > WATCH A FIGHT: paste a watch link from the online agent page (or pick a bout from the list) and the .exe replays it
+   in the look C screen - PAUSE / NEXT EXCHANGE / WATCH AGAIN; a live bout grows one exchange at a time. You sign in once
+   with your tester code.
+Y. LOOK C ROUND 2 (your marks 01 / 02 / 06 and your two notes, 18:16 build): the HEAD / BODY numbers sit BESIDE the holo
+   figure, never on it; the men are smaller and stand IN the ring; STEP IN / STEP BACK are big green buttons with an arrow;
+   after an exchange big words on the thrower's side ("YOUR CRIT" / "IRON'S CRIT"), then "NEXT: IRON ATTACKS"; the lead
+   thrust lands on the men's heads.
 
 S597 build (3 Dec, afternoon) - THE FIGHTERS' FEET MOVE WHILE YOU THINK
 

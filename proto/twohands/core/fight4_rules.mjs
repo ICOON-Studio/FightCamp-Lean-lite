@@ -84,6 +84,19 @@ export const TUNE = {
   /* CLINCH2 (S593, owner: 'the guy who clinch should not have the lead', then 'THEN YOU HAVE NOT DESIGN THE MECHANISM CORRECTLY'; OFF): with clinchLead 0 the clinch is a SURVIVAL move -
      clinchNoBack 2 = only the man who clinched gets his breath back; holdWarn N = the referee warns at his (N-1)th hold of a round and takes a POINT off his card at the Nth and every one after. */
   holdWarn: 3, clinchHead: 4,   /* clinchHead N: holding clears his head - the man who clinched gets N head back (never over his max) */
+  /* CARDS2 (Claude, S597) - WHAT WINS A CLOSE ROUND. Owner: "whoever control middle and pushes more should be rewarded".
+     Today the card is clean punches only: a knockdown makes 10-8 (wide OFF), ring position adds crit but nothing to the card,
+     and a hold costs a point only at the 3rd. So a man who circles out, ties up and lands 3 points beats a man who walks him
+     down and lands 0. These switches add the other three judging criteria UNDER clean punching - they never outrank it.
+     All OFF (genTie 0, wideRatio 0) = today's card, exactly. */
+  genTie: 0,      /* OFF until measured on our harness (CARDS2, S597; the chat's own 540 bouts: styles 51.9 / 46.1 / 51.9, early 34.3%). */ /* genTie 1 = a round LEVEL on clean punches (or inside genClose) is decided by ring generalship, then effective aggression, then the man who held less. 0 = level is 10-10 and any margin at all wins the round (today). */
+  genClose: 1,    /* genClose N = a clean-punch margin of N or less counts as level and goes to the tiebreakers. 0 = only a dead-level round does. 1 = a one-point round (one light punch) cannot take a round on its own. */
+  genRopes: 1,    /* genRopes N = N points of generalship for each exchange that ENDS with the other man on the ropes. */
+  genPush: 1,     /* genPush N = N points of generalship for each exchange the leader ends NEARER than he started it (he closed the distance). */
+  aggrLead: 1,    /* aggrLead N = N of effective aggression for each clean punch he lands while LEADING the exchange (aggression is landing while coming forward, not throwing). */
+  aggrRopes: 1,   /* aggrRopes N = N more for each clean punch he lands with the other man on the ropes. */
+  aggrHold: 2,    /* aggrHold N = each hold of his takes N off his OWN effective aggression - holding is the opposite of aggression, and it bites before the referee's point does. */
+  wideRatio: 0,   /* inert while wide is 0. The chat measured wide 14 + wideRatio 40 and did not ship it (ghost v silk 65%, bar 60). */ /* wideRatio P (only with wide N) = 10-8 by margin also needs the loser under P% of the winner's points, so a 24-20 round is not called a shut-out. 0 = margin alone (today's wide). */
   moves: 2, seqMax: 4,   /* ON since S589: 4 seeds, both bots - styles 50.5 / 46.8 / 53.2 and 49.0 / 48.0 / 53.2, every pairing 44-56 (ops/research/FIGHT4HOLE_S589.md) */
 };
 export const POOL = {
@@ -166,7 +179,7 @@ export function planLegal(G, plan) { const k = G.lead, f = G.f[k]; if (G.phase !
   return cost <= f.st; }
 function move(G, k, step) { const s = k === 0 ? 1 : -1; if (step === 'in') G.x[k] += s; else if (step === 'back') G.x[k] -= s;
   else if (step === 'circle') { const d = dist(G); G.x = k === 0 ? [RING - 1 - d, RING - 1] : [0, d]; G.turned = (G.turned || 0) + 1; } }   /* he comes off the ropes and the other man has them behind him (the page mirrors the picture) */
-export function setLead(G, plan) { if (!planLegal(G, plan)) throw new Error('illegal plan ' + JSON.stringify(plan)); const k = G.lead, f = G.f[k], o = G.f[1 - k];
+export function setLead(G, plan) { if (!planLegal(G, plan)) throw new Error('illegal plan ' + JSON.stringify(plan)); const k = G.lead, f = G.f[k], o = G.f[1 - k]; G.d0 = dist(G);
   const mv = mvOf(plan);
   G.cur = { k, step: mv[0][0] || 'none', mv, mvDone: 1, guard: plan.guard ? 1 : 0, combo: [...plan.combo], i: 0, ans: null, thrown: [], landed: [0, 0], lastCrit: -1, stopped: 0, blocked: 0, win: 0, ended: '', tradeDone: 0, tradeLate: 0, clinchDone: 0,
     heavyMiss: 0, countered: 0, jabLead: 0, tradeLanded: 0, kd: -1, broke: 0, madeHurt: 0, justHurt: 0, lastLead: '', prevJab: [0, 0], bodyHit: [0, 0], ...(plan.feint ? { feint: 1, fi: fiOf(plan) } : {}) };
@@ -211,7 +224,7 @@ function punch(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c = CARDS
   else if (res === 'slipped') cur.stopped++;
   else if (res === 'hit' || res === 'crit') { const dmg = res === 'crit' ? od.critDmg : od.dmg, was = c.zone === 'head' ? hurtHead(o) : hurtBody(o);
     o[c.zone] -= dmg; dealt = dmg; f.dealt += dmg;
-    if (TUNE.stCap && c.zone === 'body' && dealt) { o.stMax = Math.max(o.stMax0 * 0.5, o.stMax - TUNE.stCap * dealt); if (o.st > o.stMax) o.st = o.stMax; }   /* stCap (S589): body damage lowers his stamina ceiling for the rest of the bout */ { const pt = TUNE.judge > 1 ? c.w + (res === 'crit' ? 1 : 0) : TUNE.judge ? (res === 'crit' ? 2 : 1) : dmg;   /* judge 2 (S588): a clean punch scores its weight - light 1, medium 2, heavy 3 - and a crit one more */ G.roundDealt[k] += pt; G.pts[k] += pt; }   /* the judges count clean punches (a crit counts two); judge 0 = they add up damage */ cur.landed[k]++; if (!G.sim) G.rl = G.rl.map((x, i) => (i === k ? [...x, id + (res === 'crit' ? '!' : '')] : x));   /* the round card (S590): what each man landed this round, a crit marked ! */ stat(G, 'dmg_' + c.zone, dmg); note += ` - ${dmg} to the ${c.zone}${od.wrong ? ` (he moved into it: +${TUNE.wrongDmg})` : ''}`;
+    if (TUNE.stCap && c.zone === 'body' && dealt) { o.stMax = Math.max(o.stMax0 * 0.5, o.stMax - TUNE.stCap * dealt); if (o.st > o.stMax) o.st = o.stMax; }   /* stCap (S589): body damage lowers his stamina ceiling for the rest of the bout */ { const pt = TUNE.judge > 1 ? c.w + (res === 'crit' ? 1 : 0) : TUNE.judge ? (res === 'crit' ? 2 : 1) : dmg;   /* judge 2 (S588): a clean punch scores its weight - light 1, medium 2, heavy 3 - and a crit one more */ G.roundDealt[k] += pt; G.pts[k] += pt; if (TUNE.genTie) { const _lead = k === cur.k ? TUNE.aggrLead : 0, _rp = onRopes(G, 1 - k) ? TUNE.aggrRopes : 0; if (_lead + _rp) f.aggR = (f.aggR || 0) + _lead + _rp; }   /* CARDS2: effective aggression */ }   /* the judges count clean punches (a crit counts two); judge 0 = they add up damage */ cur.landed[k]++; if (!G.sim) G.rl = G.rl.map((x, i) => (i === k ? [...x, id + (res === 'crit' ? '!' : '')] : x));   /* the round card (S590): what each man landed this round, a crit marked ! */ stat(G, 'dmg_' + c.zone, dmg); note += ` - ${dmg} to the ${c.zone}${od.wrong ? ` (he moved into it: +${TUNE.wrongDmg})` : ''}`;
     if (c.jab) cur.prevJab[k] = 1; if (c.zone === 'body') cur.bodyHit[k] = 1;
     if (!was && (c.zone === 'head' ? hurtHead(o) : hurtBody(o))) { if (k === cur.k) { cur.madeHurt = 1; cur.justHurt = 1; } note += ` - ${o.n}'s ${c.zone} is HURT`; }
     f.landedN = (f.landedN || 0) + 1; if (res === 'crit') { cur.lastCrit = k; f.crits = (f.crits || 0) + 1; }
@@ -296,17 +309,28 @@ function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.l
     if (TUNE.cdAns && i === o && cur.ans0 && cur.ans0 !== 'none' && cur.ans0 !== 'trade') cdA[cur.ans0] = TUNE.cdAns;
     f.cd = cd; f.cdA = cdA; }
   for (const f of F) { f.st = Math.max(0, Math.min(f.stMax, f.st + TUNE.stBack + breathNow(G, f) - (hurtBody(f) ? 1 : 0)));   /* floored (S588, found by Arena: stBack 0 + a hurt body took it to -1 and no plan was legal) */ if (f.broken) { f.broken--; if (!f.broken) f.gm = TUNE.breakBack; } else f.gm = Math.min(TUNE.gmax, f.gm + TUNE.regen); }
+  if (TUNE.genTie) { for (const i of [0, 1]) { let g = onRopes(G, 1 - i) ? TUNE.genRopes : 0; if (i === k && G.d0 !== undefined && dist(G) < G.d0) g += TUNE.genPush; if (g) F[i].genR = (F[i].genR || 0) + g; } }   /* CARDS2: ring generalship */
   G.lead = nl; F[0].leadStreak = nl === 0 ? F[0].leadStreak + 1 : 0; F[1].leadStreak = nl === 1 ? F[1].leadStreak + 1 : 0;   /* leadCrit (S589): the lead he holds carries into the next exchange */ if (nl !== was) stat(G, 'leadChange'); stat(G, 'exch'); say(G, `${F[nl].n} has the lead (${why})`, { lead: nl, why, was, lk: k, left: cur.combo.slice(cur.i), ended: cur.ended }); G.ex++; G.cur = null; G.phase = 'lead'; G.newEx = 1;
-  if (G.ex >= TUNE.exch) { const r = G.roundDealt, q = G.kdR, w = q[0] !== q[1] ? (q[0] > q[1] ? 0 : 1) : r[0] === r[1] ? -1 : r[0] > r[1] ? 0 : 1, gap = w >= 0 ? Math.abs(q[0] - q[1]) + (TUNE.wide && Math.abs(r[0] - r[1]) >= TUNE.wide ? 1 : 0) : 0;
+  if (G.ex >= TUNE.exch) { const r = G.roundDealt, q = G.kdR; let w, cw = TUNE.judge > 1 ? 'points' : TUNE.judge ? 'clean punches' : 'damage';
+    if (q[0] !== q[1]) { w = q[0] > q[1] ? 0 : 1; cw = 'the knockdown'; }
+    else if (TUNE.genTie && Math.abs(r[0] - r[1]) <= TUNE.genClose) {   /* CARDS2: level (or inside genClose) goes to the other three criteria, in the judges' order */
+      const gn = [F[0].genR || 0, F[1].genR || 0], ag = [(F[0].aggR || 0) - TUNE.aggrHold * (F[0].clR || 0), (F[1].aggR || 0) - TUNE.aggrHold * (F[1].clR || 0)];
+      if (gn[0] !== gn[1]) { w = gn[0] > gn[1] ? 0 : 1; cw = 'ring generalship'; }
+      else if (ag[0] !== ag[1]) { w = ag[0] > ag[1] ? 0 : 1; cw = 'effective aggression'; }
+      else if (r[0] !== r[1]) { w = r[0] > r[1] ? 0 : 1; cw = 'the closer work'; }
+      else w = -1; }
+    else if (r[0] === r[1]) w = -1; else w = r[0] > r[1] ? 0 : 1;
+    const wideHit = TUNE.wide && w >= 0 && Math.abs(r[0] - r[1]) >= TUNE.wide && (!TUNE.wideRatio || r[1 - w] < (r[w] * TUNE.wideRatio) / 100);
+    const gap = w >= 0 ? Math.abs(q[0] - q[1]) + (wideHit ? 1 : 0) : 0;
     if (w < 0) { G.score[0] += 10; G.score[1] += 10; } else { G.score[w] += 10; G.score[1 - w] += 9 - Math.min(2, gap); }
     if (G.dedR) { for (const i of [0, 1]) G.score[i] -= G.dedR[i]; G.dedR = [0, 0]; }   /* CLINCH2 holdWarn: points taken for holding */
-    G.ex = TUNE.exch - 1; say(G, `END OF ROUND ${G.round}: ${w < 0 ? 'level 10-10' : `${F[w].n} 10-${9 - Math.min(2, gap)}`} (${TUNE.judge > 1 ? 'points' : TUNE.judge ? 'clean punches' : 'damage'} ${r[0]} v ${r[1]}) - cards ${G.score[0]}-${G.score[1]}`, { round: 1 });
+    G.ex = TUNE.exch - 1; say(G, `END OF ROUND ${G.round}: ${w < 0 ? 'level 10-10' : `${F[w].n} 10-${9 - Math.min(2, gap)}${TUNE.genTie ? ` on ${cw}` : ''}`} (${TUNE.judge > 1 ? 'points' : TUNE.judge ? 'clean punches' : 'damage'} ${r[0]} v ${r[1]}${TUNE.genTie ? ` | ring ${F[0].genR || 0}-${F[1].genR || 0} | aggression ${F[0].aggR || 0}-${F[1].aggR || 0}` : ''}) - cards ${G.score[0]}-${G.score[1]}`, { round: 1 });
     if (G.round < TUNE.rounds) { G.rlPrev = G.rl; G.rl = [[], []]; G.roundDealt = [0, 0]; G.kdR = [0, 0]; G.ex = 0; }   /* the last round keeps its numbers on the screen under the result */
     if (G.round >= TUNE.rounds) { G.over = true; G.phase = 'over'; G.winner = G.score[0] === G.score[1] ? -1 : G.score[0] > G.score[1] ? 0 : 1; G.how = 'the judges';
       if (G.winner < 0 && TUNE.tie > 1 && G.pts[0] !== G.pts[1]) { G.winner = G.pts[0] > G.pts[1] ? 0 : 1; G.how = `the judges (level on rounds: more ${TUNE.judge > 1 ? 'points' : 'clean punches'} over the bout)`; }
       if (G.winner < 0 && TUNE.tie && F[0].dealt !== F[1].dealt) { G.winner = F[0].dealt > F[1].dealt ? 0 : 1; G.how = 'the judges (level on rounds: more damage done)'; }
       say(G, G.winner < 0 ? 'A draw' : `${F[G.winner].n} wins by ${G.how}`, { end: 1 }); return G; }
-    G.round++; G.x = startX(); for (const f of F) { if (f.feintR) f.feintR = 0; if (f.ctrR) f.ctrR = 0; if (f.breathR) f.breathR = 0; if (f.cd || f.cdA) { f.cd = {}; f.cdA = {}; } if (f.slipRun) f.slipRun = 0; f.gm = TUNE.gmax; f.broken = 0; f.covered = 0; f.clR = 0; f.st = Math.min(f.stMax, f.st + TUNE.stRound + TUNE.stRoundC * f.a.cardio); }
+    G.round++; G.x = startX(); for (const f of F) { if (f.feintR) f.feintR = 0; if (f.ctrR) f.ctrR = 0; if (f.breathR) f.breathR = 0; if (f.cd || f.cdA) { f.cd = {}; f.cdA = {}; } if (f.slipRun) f.slipRun = 0; if (f.genR) f.genR = 0; if (f.aggR) f.aggR = 0; f.gm = TUNE.gmax; f.broken = 0; f.covered = 0; f.clR = 0; f.st = Math.min(f.stMax, f.st + TUNE.stRound + TUNE.stRoundC * f.a.cardio); }
     if (TUNE.corner) { G.cornerDone = [null, null]; for (const k of [0, 1]) if (!(G.askCorner && G.askCorner[k])) doCorner(G, k, (G.cornerOf && G.cornerOf[k] ? G.cornerOf[k] : cornerAuto)(G, k)); if (G.cornerDone.includes(null)) G.phase = 'corner'; } }
   return G; }
 // THE CORNER (S590, switch corner): one thing between rounds. What each pick gives is on its card; the other man's pick is shown when the round starts.

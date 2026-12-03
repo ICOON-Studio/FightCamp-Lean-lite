@@ -5582,7 +5582,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-03 17:45 board_sync",
+  "updated": "2026-12-03 18:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5892,7 +5892,8 @@
     "title": "Your card marks: a small body holo on each card (where it hits / what it covers, power by colour) + game fonts",
     "who": "",
     "started": "2026-12-03T17:18",
-    "run": "CARDFACE2"
+    "run": "CARDFACE2",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "Look C .exe round 2: holo numbers beside the figure, men in the ring, step buttons, critic list",
@@ -5905,14 +5906,32 @@
     "who": "",
     "started": "2026-12-03T17:33",
     "run": "AGENTGUIDE1"
+   },
+   {
+    "title": "His idea: defence by body part + target on the holo + feint costs rhythm (probe + critics)",
+    "who": "",
+    "started": "2026-12-03T17:49",
+    "run": "DEFENCE2"
+   },
+   {
+    "title": "Cards v2 to your note: no speed word (gold pips), the figure as a dark ink silhouette with a gold rim",
+    "who": "",
+    "started": "2026-12-03T17:53",
+    "run": "CARDFACE3"
    }
   ],
   "next": [
    {
-    "id": "AGENTGUIDE1",
+    "id": "HUDC3",
     "who": "console worker",
-    "title": "Your ask: his Claude explains every move on the page (what it sees, options, why) + a guide line each turn, so your friend learns by watching",
-    "after": "a free tab"
+    "title": "Look C in the .exe, round 3: the critic's list to 10 - the lead becomes a thrown glove above the heads (your mark 06), the crit moment clears the bottom, readable captions",
+    "after": "CARDFACE3"
+   },
+   {
+    "id": "NARRATE4",
+    "who": "console worker",
+    "title": "The web fight page tidy: \"Iron attacks\" said once, no 5 s freeze on counters, nothing over the men, a bigger strip, the thrown-glove lead",
+    "after": "CARDFACE3"
    },
    {
     "id": "DEFENCE2",
@@ -5921,40 +5940,16 @@
     "after": "a free tab"
    },
    {
-    "id": "NARRATE3",
-    "who": "console worker",
-    "title": "Narrator round 3 (critic 6.5, bar 7): the whole exchange in the line, a reason after \"Next\", whose CRIT! it is",
-    "after": "NARRATE2"
-   },
-   {
-    "id": "CARDFACE2",
-    "who": "console worker",
-    "title": "Your card marks: a small body holo shows where a punch hits (power by colour) / what a guard covers; game fonts on cards and headers",
-    "after": ""
-   },
-   {
     "id": "CARDANIM1",
     "who": "console worker",
     "title": "Your idea: animated cards - a small looping clip of the fighter on each card; 3 cards two ways (our fighter frames / the painting moves) for you to pick",
     "after": ""
    },
    {
-    "id": "HUDC2",
-    "who": "console worker",
-    "title": "Your look C in the .exe, round 2: big words after an exchange on the thrower's side, \"NEXT: Iron attacks\", the critic's list",
-    "after": "FIGHTNET2"
-   },
-   {
     "id": "SHARPMEN1",
     "who": "console worker",
     "title": "The fighters sharp at look C's size: the fight pictures re-rendered at 1024 px (today 480 px drawn 2.5x, slightly soft)",
     "after": "HUDC1"
-   },
-   {
-    "id": "FIGHTNET2",
-    "who": "console worker",
-    "title": "Watch an online fight in the .exe's full-art fight screen (TITLE > WATCH A FIGHT)",
-    "after": "EXCHFLOW2, FIGHTNET1"
    },
    {
     "id": "REPLAY3D1",
@@ -6987,6 +6982,18 @@
     {
      "text": "Watch online fight in .exe",
      "who": "agent"
+    },
+    {
+     "text": "NARRATE3 narrator r3 (6.5)",
+     "who": "agent"
+    },
+    {
+     "text": "AGENTGUIDE1 Claude explains moves",
+     "who": "agent"
+    },
+    {
+     "text": "HUDC2 look C .exe round 2",
+     "who": "agent"
     }
    ],
    "now": [
@@ -7000,6 +7007,10 @@
     },
     {
      "text": "Look C .exe round 2 (HUDC2)",
+     "who": "agent"
+    },
+    {
+     "text": "SHARPMEN1 sharper fighters",
      "who": "agent"
     }
    ],
