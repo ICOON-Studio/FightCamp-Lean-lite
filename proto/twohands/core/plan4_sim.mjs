@@ -212,6 +212,70 @@ if (mode === 'thumb') { say('THUMB seed=' + seed + ' n=' + n + ' a pairing, skil
     for (const q of pol) all[q][0] += w[q]; M += m; say(me + ' v ' + vs + ': ' + pol.map((q) => q + ' ' + pc(w[q] / m)).join(' | ')); }
   say('ALL: ' + pol.map((q) => q + ' ' + pc(all[q][0] / M) + ' (worth ' + pc((all[q][0] - all.none[0]) / M) + ', ' + (all[q][1] / M).toFixed(1) + ' calls a bout)').join(' | ')); save('thumb' + (arg.tag || '') + '_s' + seed + '.txt'); }
 
+// ---- ROUND 4 (PLANWATCH4): THE SCOUTING FIELD over a career. ctable: the table of real bouts, his plans (the meta population of his style +
+// K random legal plans) x every plan of each style's meta population (src = the round-3 world holding meta_pop_s24). career: 15-bout careers
+// v opponents of random styles, every AI corner scouting (plan4_rules careerRun / scoutPick), the player repeating / mixing; the levers.
+import { careerRun, scoutPick, generalPick, ROUND4 } from './plan4_rules.mjs';
+const SRC = (w) => new URL('../../../ops/research/' + w + '/', import.meta.url);
+if (mode === 'ctable') { const pop = JSON.parse(fs.readFileSync(new URL('meta_pop_s24.txt', SRC(arg.src)), 'utf8')).map(noB), nT = Math.min(30, +(arg.nT || 30)), K = +(arg.K || 6);
+  for (const me of (arg.me || IDS.join(',')).split(',')) { const r = rngOf(seed * 53 + IDS.indexOf(me)), rows = [...pop.filter((p) => p.id === me), ...Array.from({ length: K }, (_, k) => noB({ ...randomPlan(me, r), tag: 'random ' + (k + 1) }))], T = {}, cols = {};
+    for (const vs of IDS) { cols[vs] = pop.filter((p) => p.id === vs).map((p) => p.tag); T[vs] = rows.map((p, a) => pop.filter((q) => q.id === vs).map((q, b) => vsField(me, { plan: p }, [q], nT, seed * 1000000 + IDS.indexOf(me) * 200000 + IDS.indexOf(vs) * 50000 + a * 1000 + b * 30))); }
+    fs.writeFileSync(new URL('table_' + me + '_s' + seed + '.json', OUT), JSON.stringify({ me, seed, nT, skill: PT.skill, nobjab: +(arg.nobjab || 0), meta: rows.length - K, rows: rows.map((p) => p.tag), plans: rows, cols, T }));
+    console.log('CTABLE ' + me + ' s' + seed + ' skill ' + PT.skill + ': ' + rows.length + ' x ' + IDS.map((v) => cols[v].length).join('/') + ' cells, ' + nT + ' bouts each (' + ((Date.now() - t0) / 1000).toFixed(0) + ' s)'); } }
+// the tables of a world (dir) and seeds, averaged cell by cell
+const tablesOf = (dir, seeds) => Object.fromEntries(IDS.map((me) => { const ts = seeds.map((s) => JSON.parse(fs.readFileSync(new URL('../' + dir + '/table_' + me + '_s' + s + '.json', OUT), 'utf8')));
+  const T = {}; for (const vs of IDS) T[vs] = ts[0].T[vs].map((rw, a) => rw.map((_, b) => ts.reduce((t, x) => t + x.T[vs][a][b], 0) / ts.length)); return [me, { ...ts[0], T, each: ts }]; }));
+// the player's corners: index lists into his rows (0..meta-1 = the climbed meta, meta.. = random legal plans)
+function policies(tb) { const M = tb.meta, meta = [...Array(M).keys()], rnd = tb.rows.map((_, a) => a).slice(M), mean = (a, vss = IDS) => vss.reduce((t, v) => t + tb.T[v][a].reduce((x, y) => x + y, 0) / tb.T[v][a].length, 0) / vss.length;
+  const order = [...meta].sort((x, y) => mean(y) - mean(x)), best = order[0], top3 = order.slice(0, 3), byStyle = Object.fromEntries(IDS.map((v) => [v, [...meta].sort((x, y) => mean(y, [v]) - mean(x, [v]))[0]]));
+  return { best, top3, byStyle, meta, rnd, P: {
+    repeat: () => best,
+    mixStyle: (i, vs) => byStyle[vs],
+    mix3: (i, vs, h, r) => top3[Math.floor(r() * 3)],
+    reader: (i, vs, h) => { const T = tb.T[vs], b = scoutPick(T, h.map((x) => x.a), () => 0, { s: 1, rows: meta }); return meta.reduce((bA, a) => (T[a][b] > T[bA][b] ? a : bA), byStyle[vs]); },
+    random: (i, vs, h, r) => rnd[Math.floor(r() * rnd.length)] } }; }
+// careers: the corners decide on table S (the player's lists, the scout's answers), the bouts are scored on table E (other seeds) - a pick
+// made on a table's noise must not score on the same noise (the one-rep trial: a reader 75 on its own table, 53 in real bouts)
+function careers(tS, tE, pol, o = {}) { const runs = +(arg.runs || 4000), L = 15, gen = Object.fromEntries(IDS.map((v) => [v, [...Array(tS.meta).keys()]])); let w = 0, w4 = 0;
+  for (let i = 0; i < runs; i++) { const rs = rngOf(seed * 7 + i * 13 + 1), rp = rngOf(seed * 11 + i * 17 + 3), rk = rngOf(seed * 19 + i * 23 + 5), styles = Array.from({ length: L }, () => IDS[Math.floor(rs() * 3)]);
+    const c = careerRun({ styles, Ts: tS.T, Te: tE.T, pick: (j, vs, h) => pol(j, vs, h, rp), r: rk, gen, scout: o.scout ?? 1, n: o.n ?? 3, s: o.s ?? 0.8, from: o.from ?? 0, nMine: tS.meta, blind: o.blind ?? arg.blind ?? 'best' }); w += c.w; w4 += c.w4; }
+  return { w: w / runs, w4: w4 / runs }; }
+// both ways round (decide on A score on B, decide on B score on A), averaged; pol(tS) builds the corner from the deciding table
+const cross = (ts, polOf, o = {}) => { const n = ts.length, out = { w: 0, w4: 0 }; for (let k = 0; k < n; k++) { const tS = ts[k], tE = ts[n > 1 ? (k + 1) % n : k], c = careers(tS, tE, polOf(tS), o); out.w += c.w / n; out.w4 += c.w4 / n; } return out; };
+const KEYS = ['repeat', 'mixStyle', 'mix3', 'reader', 'random'];
+if (mode === 'career') { const worlds = (arg.worlds || 'k50:41,42').split(';').map((x) => { const [d, s] = x.split(':'); return [d, s.split(',').map(Number)]; });
+  say('CAREER seed=' + seed + ' runs=' + (arg.runs || 4000) + ' careers of 15 bouts, opponents of random styles; every AI corner scouts (default: last 3 bouts, read right 0.8).');
+  say('Field: with no report (and with scouting off) an AI corner writes ' + ((arg.blind || 'best') === 'random' ? 'ANY plan of its camp at random (the round-3 field)' : 'its BEST plan in general (the climbed meta)') + '.');
+  say('Corners decide on one table, bouts are scored on the other (both ways round). Win % over the 15 bouts (bouts 4-15 in brackets where given).');
+  for (const [dir, seeds] of worlds) { const tbs = tablesOf(dir, seeds); say('\n=== WORLD ' + dir + ' (tables s' + seeds.join(',s') + ', skill ' + tbs.silk.skill + (tbs.silk.nobjab ? ', no body jab for Silk' : '') + ') ===');
+    const sum = {}, add = (k, v) => { sum[k] = (sum[k] || 0) + v.w / 3; };
+    for (const me of IDS) { const ts = tbs[me].each, row = {};
+      for (const k of KEYS) { row[k] = cross(ts, (t) => policies(t).P[k]); row[k + '0'] = cross(ts, (t) => policies(t).P[k], { scout: 0 }); add(k, row[k]); add(k + '0', row[k + '0']); }
+      const M = ts[0].meta, singles = [...Array(M).keys()].map((a) => [cross(ts, () => () => a), a]).sort((x, y) => y[0].w - x[0].w);   /* every single plan, the whole career */
+      const honest = cross(ts, (t) => { let bA = 0, bv = -1; for (let a = 0; a < M; a++) { const v = careers(t, t, () => a).w; if (v > bv) { bv = v; bA = a; } } return () => bA; });   /* the best single plan picked on one table, scored on the other */
+      say(me + ': repeat ' + pc(row.repeat.w) + ' [' + pc(row.repeat.w4) + '] (unscouted ' + pc(row.repeat0.w) + ') | mix by style ' + pc(row.mixStyle.w) + ' [' + pc(row.mixStyle.w4) + '] (' + pc(row.mixStyle0.w) + ') | mix of 3 at random ' + pc(row.mix3.w) + ' (' + pc(row.mix30.w) + ') | reads the scout ' + pc(row.reader.w) + ' | random plans ' + pc(row.random.w) + ' (' + pc(row.random0.w) + ')');
+      say('   BAR A best single plan over the career, picked on one table and scored on the other ' + pc(honest.w) + ' | the max of the 10 on the cross score ' + pc(singles[0][0].w) + ' [' + ts[0].rows[singles[0][1]] + '], 2nd ' + pc(singles[1][0].w) + ' [' + ts[0].rows[singles[1][1]] + '], worst ' + pc(singles[M - 1][0].w) + ' | each single plan unscouted max ' + pc(Math.max(...[...Array(M).keys()].map((a) => cross(ts, () => () => a, { scout: 0 }).w))));
+      say('   BAR B mix by style - repeat ' + pc(row.mixStyle.w - row.repeat.w) + ' (unscouted ' + pc(row.mixStyle0.w - row.repeat0.w) + ') | mix of 3 - repeat ' + pc(row.mix3.w - row.repeat.w) + ' | reader - repeat ' + pc(row.reader.w - row.repeat.w) + ' | PREMIUM mix by style - random ' + pc(row.mixStyle.w - row.random.w) + ' (unscouted ' + pc(row.mixStyle0.w - row.random0.w) + ')');
+      say('   lists (table s' + ts[0].seed + '): repeater [' + ts[0].rows[policies(ts[0]).best] + '], by style ' + IDS.map((v) => v + ' [' + ts[0].rows[policies(ts[0]).byStyle[v]] + ']').join(', '));
+      sum.single = (sum.single || 0) + singles[0][0].w / 3; sum.singleMax = Math.max(sum.singleMax || 0, singles[0][0].w); sum.hon = Math.max(sum.hon || 0, honest.w); }
+    say('ALL ' + dir + ': repeat ' + pc(sum.repeat) + ' (unscouted ' + pc(sum.repeat0) + ') | mix by style ' + pc(sum.mixStyle) + ' (' + pc(sum.mixStyle0) + ') | mix3 ' + pc(sum.mix3) + ' | reader ' + pc(sum.reader) + ' | random ' + pc(sum.random) + ' (' + pc(sum.random0) + ')');
+    say('  BAR A best single plan (picked on one table, scored on the other) max over styles ' + pc(sum.hon) + ' | max of the 10 on the cross score: max over styles ' + pc(sum.singleMax) + ', mean ' + pc(sum.single) + ' | BAR B mix by style - repeat ' + pc(sum.mixStyle - sum.repeat) + ' (unscouted ' + pc(sum.mixStyle0 - sum.repeat0) + ') | PREMIUM scouted ' + pc(sum.mixStyle - sum.random) + ', unscouted ' + pc(sum.mixStyle0 - sum.random0));
+    if (+(arg.levers ?? 1)) { say('LEVERS ' + dir + ' (one at a time from memory 3 / strength 0.8 / from bout 1): best single plan (max over styles) | B mix by style - repeat | B mix of 3 - repeat | B reads the scout - repeat | premium');
+      const LV = (arg.lv ? JSON.parse(arg.lv) : [{}, { n: 2 }, { n: 5 }, { s: 0.6 }, { s: 1 }, { from: 5 }, { from: 10 }, { n: 5, s: 1 }, { n: 2, s: 1 }, { n: 1, s: 1 }]);
+      for (const o of LV) { let mx = 0, b = 0, b3 = 0, pr = 0, br = 0; for (const me of IDS) { const ts = tbs[me].each, M = ts[0].meta; mx = Math.max(mx, ...[...Array(M).keys()].map((a) => cross(ts, () => () => a, o).w));
+          const ms = cross(ts, (t) => policies(t).P.mixStyle, o).w; b += (ms - cross(ts, (t) => policies(t).P.repeat, o).w) / 3; b3 += (cross(ts, (t) => policies(t).P.mix3, o).w - cross(ts, (t) => policies(t).P.repeat, o).w) / 3; pr += (ms - cross(ts, (t) => policies(t).P.random, o).w) / 3; br += (cross(ts, (t) => policies(t).P.reader, o).w - cross(ts, (t) => policies(t).P.repeat, o).w) / 3; }
+        say('  ' + (JSON.stringify(o) === '{}' ? 'base' : JSON.stringify(o)) + ': best single ' + pc(mx) + ' | B ' + pc(b) + ' | B3 ' + pc(b3) + ' | Br ' + pc(br) + ' | premium ' + pc(pr)); } } }
+  say('(' + ((Date.now() - t0) / 1000).toFixed(0) + ' s)'); save('career' + (arg.tag || '') + '_s' + seed + '.txt'); }
+// the one-rep trial: one career a corner, REAL bouts (the table only chooses the scout's plan), every bout written out
+if (mode === 'ctrial') { const tbs = tablesOf(arg.tdir, [+(arg.ts || 40)]), me = arg.me || 'silk', tb = tbs[me], pp = policies(tb), rs = rngOf(seed * 7 + 1), styles = Array.from({ length: 15 }, () => IDS[Math.floor(rs() * 3)]);
+  const pop = JSON.parse(fs.readFileSync(new URL('meta_pop_s24.txt', SRC(arg.src)), 'utf8')), gen = Object.fromEntries(IDS.map((v) => [v, [...Array(tb.meta).keys()]]));
+  for (const k of ['repeat', 'mixStyle', 'reader']) { say('=== ' + me + ' corner: ' + k + ', skill ' + PT.skill + ' (table s' + tb.seed + ', n ' + tb.nT + ')'); const rp = rngOf(seed + 5), rk = rngOf(seed + 9); let real = 0;
+    const c = careerRun({ styles, Ts: tb.T, pick: (j, vs, h) => pp.P[k](j, vs, h, rp), r: rk, gen, scout: 1, n: 3, s: 0.8, nMine: tb.meta });
+    c.hist.forEach((h, i) => { const his = pop.filter((p) => p.id === h.vs)[h.b], x = bout(me, h.vs, { plan: tb.plans[h.a] }, { plan: his }, seed * 1000 + i, i % 2).w; real += x;
+      say('  bout ' + (i + 1) + ' v ' + h.vs + ': he scouted [' + c.hist.slice(Math.max(0, i - 3), i).map((q) => tb.rows[q.a]).join(', ') + '] -> writes [' + his.tag + '] | I play [' + tb.rows[h.a] + '] | table ' + pc(h.x) + ' | real bout ' + (x === 1 ? 'WIN' : x === 0 ? 'loss' : 'draw')); });
+    say('  career: table ' + pc(c.w) + ' | real ' + pc(real / 15)); }
+  save('ctrial_' + me + '_s' + seed + '.txt'); }
+
 // (PLANWATCH3 item 2) THE META'S POPULATION AGAIN, every plan v every other (fresh seeds), optionally with the body jab taken out (nobjab=1 Silk, 2 everyone)
 if (mode === 'metaeval') { const pop = JSON.parse(fs.readFileSync(new URL('meta_pop_s' + (arg.pop || 24) + '.txt', OUT), 'utf8')).map(noB), ne = +(arg.fe || 8); say('METAEVAL seed=' + seed + ' pop ' + pop.length + ' nobjab=' + (arg.nobjab || 0) + ' skill ' + PT.skill + ' (' + ne + ' bouts each)');
   const rows = pop.map((p, a) => { let w = 0, m = 0; const by = {}; for (let b = 0; b < pop.length; b++) { if (b === a) continue; for (let j = 0; j < ne; j++) { const x = bout(p.id, pop[b].id, { plan: p }, { plan: pop[b] }, seed * 1000000 + a * 3000 + b * 30 + j, j % 2).w; w += x; m++; by[pop[b].id] ||= [0, 0]; by[pop[b].id][0] += x; by[pop[b].id][1]++; } } return { p, v: w / m, by }; }).sort((x, y) => y.v - x.v);

@@ -1,0 +1,51 @@
+=== silk corner: repeat, skill 0.5 (table s40, n 4)
+  bout 1 v silk: he scouted [] -> writes [gen1 silk] | I play [silk_all] | table 25.0 | real bout WIN
+  bout 2 v silk: he scouted [silk_all] -> writes [gen1 silk] | I play [silk_all] | table 25.0 | real bout loss
+  bout 3 v iron: he scouted [silk_all, silk_all] -> writes [sensible Overhand bomber] | I play [silk_all] | table 50.0 | real bout loss
+  bout 4 v iron: he scouted [silk_all, silk_all, silk_all] -> writes [iron_all_x] | I play [silk_all] | table 25.0 | real bout loss
+  bout 5 v silk: he scouted [silk_all, silk_all, silk_all] -> writes [gen1 silk] | I play [silk_all] | table 25.0 | real bout WIN
+  bout 6 v iron: he scouted [silk_all, silk_all, silk_all] -> writes [iron_all_x] | I play [silk_all] | table 25.0 | real bout loss
+  bout 7 v iron: he scouted [silk_all, silk_all, silk_all] -> writes [iron_all_x] | I play [silk_all] | table 25.0 | real bout WIN
+  bout 8 v ghost: he scouted [silk_all, silk_all, silk_all] -> writes [ghost_all] | I play [silk_all] | table 25.0 | real bout WIN
+  bout 9 v iron: he scouted [silk_all, silk_all, silk_all] -> writes [iron_all_x] | I play [silk_all] | table 25.0 | real bout loss
+  bout 10 v iron: he scouted [silk_all, silk_all, silk_all] -> writes [iron_all_x] | I play [silk_all] | table 25.0 | real bout loss
+  bout 11 v silk: he scouted [silk_all, silk_all, silk_all] -> writes [gen1 silk] | I play [silk_all] | table 25.0 | real bout loss
+  bout 12 v ghost: he scouted [silk_all, silk_all, silk_all] -> writes [ghost_all_x] | I play [silk_all] | table 0.0 | real bout loss
+  bout 13 v silk: he scouted [silk_all, silk_all, silk_all] -> writes [gen1 silk] | I play [silk_all] | table 25.0 | real bout loss
+  bout 14 v iron: he scouted [silk_all, silk_all, silk_all] -> writes [iron_all_x] | I play [silk_all] | table 25.0 | real bout loss
+  bout 15 v ghost: he scouted [silk_all, silk_all, silk_all] -> writes [ghost_all_x] | I play [silk_all] | table 0.0 | real bout WIN
+  career: table 23.3 | real 33.3
+=== silk corner: mixStyle, skill 0.5 (table s40, n 4)
+  bout 1 v silk: he scouted [] -> writes [gen1 silk] | I play [silk_silk] | table 25.0 | real bout loss
+  bout 2 v silk: he scouted [silk_silk] -> writes [gen1 silk] | I play [silk_silk] | table 25.0 | real bout loss
+  bout 3 v iron: he scouted [silk_silk, silk_silk] -> writes [iron_all] | I play [sensible Body and out] | table 50.0 | real bout loss
+  bout 4 v iron: he scouted [silk_silk, silk_silk, sensible Body and out] -> writes [gen2 iron] | I play [sensible Body and out] | table 75.0 | real bout loss
+  bout 5 v silk: he scouted [silk_silk, sensible Body and out, sensible Body and out] -> writes [silk_all] | I play [silk_silk] | table 75.0 | real bout WIN
+  bout 6 v iron: he scouted [sensible Body and out, sensible Body and out, silk_silk] -> writes [iron_all_x] | I play [sensible Body and out] | table 75.0 | real bout loss
+  bout 7 v iron: he scouted [sensible Body and out, silk_silk, sensible Body and out] -> writes [iron_all] | I play [sensible Body and out] | table 50.0 | real bout WIN
+  bout 8 v ghost: he scouted [silk_silk, sensible Body and out, sensible Body and out] -> writes [ghost_silk] | I play [silk_all] | table 75.0 | real bout WIN
+  bout 9 v iron: he scouted [sensible Body and out, sensible Body and out, silk_all] -> writes [sensible Overhand bomber] | I play [sensible Body and out] | table 50.0 | real bout loss
+  bout 10 v iron: he scouted [sensible Body and out, silk_all, sensible Body and out] -> writes [sensible Overhand bomber] | I play [sensible Body and out] | table 50.0 | real bout loss
+  bout 11 v silk: he scouted [silk_all, sensible Body and out, sensible Body and out] -> writes [silk_all] | I play [silk_silk] | table 75.0 | real bout loss
+  bout 12 v ghost: he scouted [sensible Body and out, sensible Body and out, silk_silk] -> writes [ghost_silk] | I play [silk_all] | table 75.0 | real bout WIN
+  bout 13 v silk: he scouted [sensible Body and out, silk_silk, silk_all] -> writes [gen1 silk] | I play [silk_silk] | table 25.0 | real bout WIN
+  bout 14 v iron: he scouted [silk_silk, silk_all, silk_silk] -> writes [gen2 iron] | I play [sensible Body and out] | table 75.0 | real bout loss
+  bout 15 v ghost: he scouted [silk_all, silk_silk, sensible Body and out] -> writes [ghost_all] | I play [silk_all] | table 25.0 | real bout WIN
+  career: table 55.0 | real 40.0
+=== silk corner: reader, skill 0.5 (table s40, n 4)
+  bout 1 v silk: he scouted [] -> writes [gen1 silk] | I play [sensible Body and out] | table 75.0 | real bout WIN
+  bout 2 v silk: he scouted [sensible Body and out] -> writes [silk_all] | I play [silk_silk] | table 75.0 | real bout WIN
+  bout 3 v iron: he scouted [sensible Body and out, silk_silk] -> writes [iron_all] | I play [sensible Body and out] | table 50.0 | real bout loss
+  bout 4 v iron: he scouted [sensible Body and out, silk_silk, sensible Body and out] -> writes [iron_all] | I play [sensible Body and out] | table 50.0 | real bout loss
+  bout 5 v silk: he scouted [silk_silk, sensible Body and out, sensible Body and out] -> writes [silk_all] | I play [silk_silk] | table 75.0 | real bout WIN
+  bout 6 v iron: he scouted [sensible Body and out, sensible Body and out, silk_silk] -> writes [iron_all_x] | I play [sensible Body and out] | table 75.0 | real bout loss
+  bout 7 v iron: he scouted [sensible Body and out, silk_silk, sensible Body and out] -> writes [iron_all] | I play [sensible Body and out] | table 50.0 | real bout WIN
+  bout 8 v ghost: he scouted [silk_silk, sensible Body and out, sensible Body and out] -> writes [ghost_silk] | I play [silk_all_x] | table 100.0 | real bout WIN
+  bout 9 v iron: he scouted [sensible Body and out, sensible Body and out, silk_all_x] -> writes [sensible Overhand bomber] | I play [sensible Sharp shooter] | table 100.0 | real bout WIN
+  bout 10 v iron: he scouted [sensible Body and out, silk_all_x, sensible Sharp shooter] -> writes [gen2 iron] | I play [sensible Body and out] | table 75.0 | real bout WIN
+  bout 11 v silk: he scouted [silk_all_x, sensible Sharp shooter, sensible Body and out] -> writes [gen2 silk] | I play [silk_silk] | table 75.0 | real bout loss
+  bout 12 v ghost: he scouted [sensible Sharp shooter, sensible Body and out, silk_silk] -> writes [ghost_silk] | I play [silk_all_x] | table 100.0 | real bout WIN
+  bout 13 v silk: he scouted [sensible Body and out, silk_silk, silk_all_x] -> writes [gen1 silk] | I play [sensible Body and out] | table 75.0 | real bout loss
+  bout 14 v iron: he scouted [silk_silk, silk_all_x, sensible Body and out] -> writes [gen2 iron] | I play [sensible Body and out] | table 75.0 | real bout loss
+  bout 15 v ghost: he scouted [silk_all_x, sensible Body and out, sensible Body and out] -> writes [gen2 ghost] | I play [sensible Sharp shooter] | table 75.0 | real bout loss
+  career: table 75.0 | real 53.3

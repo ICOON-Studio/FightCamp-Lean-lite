@@ -270,3 +270,36 @@ point moves the best plan less than re-climbing on other seeds: item 5).
 The flat tilt; improvised leads scaled by skill; the gassed trigger; Jab and move (both forms), Tie him up, Go get him, Rub the ribs as
 cards; distance calls by a rule; "re-plan because he trained" as the tycoon loop (the plan fits the opponent, not the stats).
 
+
+## Round 4 (S596, PLANWATCH4) - the field scouts, over a career
+
+Numbers: `docs/PLANWATCH4_RESULT.md`. Greybox: `ROUND4` in `plan4_rules.mjs` (`scoutPick`, `careerRun`; `scout`, `scoutN`, `scoutS`,
+`scoutFrom`, `scoutBlind`), `plan4_sim.mjs mode=ctable | career | ctrial`. Runs: `ops/research/s596_plan4d/`.
+
+### R4.1 The career
+15 bouts against opponents of random styles. Every AI corner reads the player's last 3 bouts (right 4 times in 5) and writes the plan of
+its camp that beats that report best. With no report it writes its best plan in general (the climbed meta), or in the second field
+any plan of its camp (round 3's field). The player's corner either repeats its best plan, plays its best plan for the opponent's style
+("mix by style"), picks one of its top 3 at random, or reads the scout (plays what beats the answer it expects).
+
+| Skill | Best single plan over a career (bar 60) | Mixing pays (mix by style - repeat, bar 10 at 0.5) | Plan premium (bar 20+ at 0.5, under 10 at 0.9) |
+|---|---|---|---|
+| 0.5 | **52-53 PASS** (66 without scouting, round-3 field) | **7.4-7.6 FAIL** (Silk -0.4, Iron 12.5, Ghost 10.7) | **21-22 PASS** |
+| 0.75 | **54-55 PASS** (upper bound 60.0, on the line) | 4.3-4.4 | 19 |
+| 0.9 | 54 | 2.4-2.5 | **9.1-9.2 PASS** |
+
+No scout setting passes bar B (memory 1 / 2 / 3 / 5, strength 0.6 / 0.8 / 1.0, scouting only from bout 6 or 11: 5.6 to 8.7).
+Why: a scout's answer is not specific. On fresh bouts, the plan written against your plan beats it no more than his camp's best plan
+in general does (Silk 36 v 38, Iron 29 v 27, Ghost 37 v 37). There is nothing to dodge, so changing plan buys little. Silk's best plan
+is his best against two of the three styles, so his "mixer" is a repeater.
+
+### R4.2 What it means for the design
+- A solved novice plan is answered by a field that writes its best plan, with or without scouting (bar A passes either way). Scouting
+  matters only against a field that does not know the player (round 3's field: a repeated plan 66 -> 53 once scouted).
+- Reading the other camp (the "Scouting (before a bout)" screen) is worth 7-9 points at 0.5 and 2-4 at 0.9 - below the bar. It needs
+  answers that are specific (an answer that beats ONE plan and pays for it against the others) before it can carry a screen.
+- Silk's body jab: worth 10-16 points of Silk's career win chance even when scouted (a fight4 balance item).
+
+### R4.3 Feedback loops (caps)
+- Repeat -> scouted -> answered -> change plan: the scout reads at most 3 bouts (memory 1-5 measured: bar B moves 1.1 at most); one
+  answer a bout. The loop is weak, not runaway: being found out costs the repeater about as much as the mixer.

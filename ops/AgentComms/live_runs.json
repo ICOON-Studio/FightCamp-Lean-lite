@@ -122,12 +122,13 @@
   },
   "THINKLIFE1": {
    "id": "THINKLIFE1",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c24)",
    "started": "2026-12-03T02:42",
    "eta": "3-5 h",
-   "title": "Your ask: the fighters look real and keep moving while you think - bounce, paw, breathe, each style its own rhythm"
+   "title": "Your ask: the fighters look real and keep moving while you think - bounce, paw, breathe, each style its own rhythm",
+   "note": "afed358a7: each man on his own clock and style; Gemini idle life 4/10 -> THINKLIFE2"
   },
   "CARDFRAME1": {
    "id": "CARDFRAME1",
@@ -150,12 +151,13 @@
   },
   "PLANWATCH4": {
    "id": "PLANWATCH4",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c27)",
    "started": "2026-12-03T03:05",
    "eta": "3-5 h",
-   "title": "The fight plan against AI corners that scout you over a 15-bout career"
+   "title": "The fight plan against AI corners that scout you over a 15-bout career",
+   "note": "9caee5187: bar A pass (meta corners), bar B 7.4-7.6 fail -> PLANWATCH5"
   },
   "GRAPPLEMAP2": {
    "id": "GRAPPLEMAP2",
@@ -174,6 +176,24 @@
    "started": "2026-12-03T03:28",
    "eta": "2-3 h",
    "title": "Setting up moves, round 2: a cheap Reset so the marked man has a real answer"
+  },
+  "THINKLIFE2": {
+   "id": "THINKLIFE2",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c30)",
+   "started": "2026-12-03T03:50",
+   "eta": "3-5 h",
+   "title": "The waiting fighters, round 2: half-steps, reactions to a paw, shadows under the boots - to 7/10 on the video critic"
+  },
+  "PLANWATCH5": {
+   "id": "PLANWATCH5",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c31)",
+   "started": "2026-12-03T04:02",
+   "eta": "3-5 h",
+   "title": "Game plans, round 5: an answer plan is a bet - strong against one plan, weak against the others"
   }
  },
  "codex_budget": {

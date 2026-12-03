@@ -10,6 +10,9 @@ extends Control
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const Lay := preload("res://scripts/ui/fight4/Fight4Layers.gd")
 const Set := preload("res://scripts/ui/fight4/Fight4Set.gd")   # WOMENART1: the men's or the women's pictures
+const Life := preload("res://scripts/ui/fight4/Fight4Life.gd")   # THINKLIFE1: what each man does while the player thinks
+const LifeData := preload("res://scripts/ui/fight4/Fight4LifeData.gd")
+const C4 := preload("res://scripts/rules/fight4/F4Core.gd")   # THINKLIFE1: the range now, when the loop comes back after a scene
 
 const FAM := {"stiff": "jab", "jab": "jab", "cross": "cross", "bjab": "body_jab", "hook": "lead_hook", "check": "lead_hook", "rhook": "rear_hook",
 	"bhook": "body_hook", "upper": "rear_uppercut", "over": "overhand", "bcross": "body_cross"}
@@ -35,11 +38,24 @@ var _checked := {}
 var dirs := {}              # WOMENART1: frame folders checked, folder -> frames (a women's bout must never ask the men's)
 var _swap: ShaderMaterial = null   # WOMENART1: the kit colours swapped (Set.needs_swap: his boxer in the red corner)
 var cues: Array = []         # GODOTFIGHT3: sounds (Callables) for the next contact frames; what is left plays at the scene's end
+## THINKLIFE1: the think loop (idle() starts it, anything the ring plays stops it the same instant)
+var life: RefCounted = null
+var life_id := 0
+var life_on := false
+var life_frames := 0         # tests: pictures the loop drew
+var life_lands := 0          # tests: pictures of a landed punch the loop drew (must stay 0)
+var life_rows: Dictionary = {}   # tests: rows the loop drew
+var life_stops := 0
+var life_off_m := 0.0        # tests: at the last stop, how far a man stood from his guard spot (m)
+var life_pos := {}           # where the men stood when the loop stopped (the next plan carries in from there)
+## the loop's own dice: the bout seeds the global ones, and every wait replayed the first one move for move (S596 critic)
+var _life_rng := RandomNumberGenerator.new()
 
 
 func build(h: float) -> void:
 	position = Vector2.ZERO
 	size = Vector2(1920, h)
+	_life_rng.randomize()
 	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	Kit.picture(self, Rect2(0, 0, 1920, h), load("res://assets/fight4/ring_bg.webp"))
@@ -192,6 +208,8 @@ func _wait(ms: float) -> void:
 
 
 func show_frame(run: String, k: int, m: float) -> void:
+	life_stop()
+	life_pos = {}
 	var files := Set.frames(run)
 	if files.is_empty():
 		return
@@ -213,11 +231,13 @@ func idle(d: int) -> void:
 		if Set.runs().has(n):
 			if pace > 0.0:
 				show_frame(n, 0, 0.0)
-			return
+			break
+	_life_start(dd)
 
 
 ## the runs one after another, each frame at the page's pace (playScene): [{r, to?, up?}]
 func play_scene(list: Array) -> void:
+	life_stop()
 	var todo: Array = []
 	for x in list:
 		if check(str(x.get("r", ""))):
@@ -243,10 +263,13 @@ func play_scene(list: Array) -> void:
 		if not x.has("to"):
 			await _wait(380)
 	flush_cues()
+	_life_later()
 
 
 ## a trade or an answer: the two layers step by step (drawPlan); top = who is in front first; follow = the take's own order
 func play_plan(P: Dictionary, top: String, follow: bool) -> void:
+	life_stop()
+	life_pos = {}
 	if not check_plan(P):
 		flush_cues()
 		return
@@ -268,6 +291,7 @@ func play_plan(P: Dictionary, top: String, follow: bool) -> void:
 		await _wait(float(s.get("hold", 75)))
 	flush_cues()
 	await _wait(120)
+	_life_later()
 
 
 func _cue() -> void:
@@ -308,6 +332,8 @@ func _front(side: String) -> void:
 
 ## where the men stood in the last pair picture (posIn), for a plan's carry-in
 func last_pos() -> Dictionary:
+	if not life_pos.is_empty() and pace > 0.0:   # THINKLIFE1: the loop drew last
+		return life_pos
 	if last_pic.is_empty() or pace <= 0.0:
 		return {}
 	return Lay.pos_in(last_pic.run, last_pic.k, last_pic.m)
@@ -315,6 +341,7 @@ func last_pos() -> Dictionary:
 
 ## the count over the ring (beside the men, never on them): 1 .. n, a beat each
 func count(n: int) -> void:
+	life_stop()
 	if pace <= 0.0:
 		return
 	count_lbl.visible = true
@@ -339,7 +366,111 @@ func show_count_still(n: int) -> void:   # the still tool: one number held
 
 
 func show_corner(on: bool) -> void:
+	if on:
+		life_stop()
 	corner.visible = on
 	if on:
 		corner.modulate.a = 0.0
 		corner.create_tween().tween_property(corner, "modulate:a", 1.0, 0.35)
+
+
+# ---- THINKLIFE1: the think loop (Fight4Life plans, this draws each man on his own layer at the page's pace) ----
+func _screen() -> Node:
+	var n := get_parent()
+	while n != null:
+		if n.get("G") != null:
+			return n
+		n = n.get_parent()
+	return null
+
+
+func _game() -> Variant:
+	var s := _screen()
+	return s.get("G") if s != null else null
+
+
+## after a scene, when the screen waits on the player (CONTINUE, a lead) and nothing else plays, the loop comes back (S596
+## video critic: "once the exchange finishes, both boxers freeze 100% motionless for 3.5 seconds")
+func _life_later() -> void:
+	if pace <= 0.0 or not is_inside_tree():
+		return
+	var id := life_id
+	for k in 12:
+		await get_tree().create_timer(0.25 * pace).timeout
+		if id != life_id or life_on or not is_inside_tree():
+			return
+		var s := _screen()
+		if s != null and str(s.get("state")) in ["continue", "lead"] and s.get("G") is Dictionary and not bool((s.get("G") as Dictionary).get("over", false)):
+			_life_start(C4.dist(s.get("G")))
+			return
+
+
+func _life_start(d: int) -> void:
+	life_stop()
+	var data: Dictionary = LifeData.rows(Set.women)
+	if pace <= 0.0 or data.is_empty() or not is_inside_tree():
+		return
+	var styles := ["out", "press"]
+	var tired := [false, false]
+	var G = _game()
+	if G is Dictionary and G.has("f"):
+		for i in 2:
+			var f: Dictionary = G.f[i]
+			styles[i] = str(f.get("style", styles[i]))
+			tired[i] = float(f.get("st", 1.0)) < Life.TIRED * maxf(1.0, float(f.get("stMax", 1.0))) \
+				or float(f.get("head", 1.0)) < Life.HURT * maxf(1.0, float(f.get("headMax", 1.0)))
+	var L := Life.new()
+	L.setup(data, d, styles, tired, _life_rng.randi())
+	if not L.ok():
+		return
+	life = L
+	life_on = true
+	_life_loop(life_id, d, data)
+
+
+func _life_loop(id: int, d: int, data: Dictionary) -> void:
+	var sp := Lay.spots(d)
+	var shown := ["", ""]
+	var t := 0.0
+	var step := 1.0 / 30.0
+	while id == life_id and is_inside_tree():
+		life.fill(t)
+		var pos := {}
+		for i in 2:
+			var side: String = ["blue", "red"][i]
+			var f: Array = life.frame_at(i, t)
+			var row: String = f[0]
+			var r: Array = data[row]
+			var spot: float = float(sp.get(side, r[1][0]))
+			pos[side] = spot + float(r[1][int(f[1])]) - float(r[1][0])
+			var key := "%s_%d" % [row, int(f[1])]
+			if key == shown[i]:
+				continue
+			shown[i] = key
+			var tr: TextureRect = lb if i == 0 else lr
+			tr.texture = load(LifeData.dir(Set.women) + key + ".webp")
+			_kit(tr)
+			tr.position = Vector2(960 - MEN / 2 - (spot - float(r[1][0])) * PXM, MEN_TOP)
+			tr.visible = true
+			men.visible = false
+			life_frames += 1
+			life_rows[row] = 1
+			if row.contains("_landed"):
+				life_lands += 1
+		life_pos = pos
+		await get_tree().create_timer(step * pace).timeout
+		t += step
+
+
+## the loop stops the instant the ring plays anything: a hard cut (a cross-fade of two poses read as a double exposure to the
+## S596 video critic); every wait move is short and starts and ends on the guard, so the cut is mostly guard to guard
+func life_stop() -> void:
+	life_id += 1
+	if not life_on:
+		return
+	life_on = false
+	life_stops += 1
+	var sp := Lay.spots(clampi(int(life.d), 1, 3)) if life != null else {}
+	life_off_m = 0.0
+	for side in life_pos:
+		life_off_m = maxf(life_off_m, absf(float(life_pos[side]) - float(sp.get(side, life_pos[side]))))

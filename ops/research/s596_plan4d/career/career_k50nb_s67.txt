@@ -1,0 +1,20 @@
+CAREER seed=67 runs=4000 careers of 15 bouts, opponents of random styles; every AI corner scouts (default: last 3 bouts, read right 0.8).
+Field: with no report (and with scouting off) an AI corner writes its BEST plan in general (the climbed meta).
+Corners decide on one table, bouts are scored on the other (both ways round). Win % over the 15 bouts (bouts 4-15 in brackets where given).
+
+=== WORLD k50nb (tables s47,s48, skill 0.5, no body jab for Silk) ===
+silk: repeat 36.1 [36.0] (unscouted 36.6) | mix by style 41.9 [41.3] (46.1) | mix of 3 at random 37.1 (38.1) | reads the scout 49.2 | random plans 17.4 (15.2)
+   BAR A best single plan over the career, picked on one table and scored on the other 36.4 | the max of the 10 on the cross score 42.6 [gen1 silk], 2nd 38.1 [silk_all_x], worst 18.6 | each single plan unscouted max 42.2
+   BAR B mix by style - repeat 5.7 (unscouted 9.5) | mix of 3 - repeat 1.0 | reader - repeat 13.0 | PREMIUM mix by style - random 24.5 (unscouted 30.9)
+   lists (table s47): repeater [silk_all], by style silk [silk_all], iron [gen1 silk], ghost [silk_all]
+iron: repeat 45.9 [45.7] (unscouted 48.9) | mix by style 51.1 [51.2] (46.1) | mix of 3 at random 44.6 (45.6) | reads the scout 52.5 | random plans 27.3 (26.6)
+   BAR A best single plan over the career, picked on one table and scored on the other 45.9 | the max of the 10 on the cross score 45.9 [gen1 iron], 2nd 42.7 [iron_all], worst 20.2 | each single plan unscouted max 48.9
+   BAR B mix by style - repeat 5.2 (unscouted -2.8) | mix of 3 - repeat -1.3 | reader - repeat 6.6 | PREMIUM mix by style - random 23.8 (unscouted 19.5)
+   lists (table s47): repeater [gen1 iron], by style silk [iron_all], iron [gen1 iron], ghost [gen2 iron]
+ghost: repeat 44.8 [44.8] (unscouted 43.9) | mix by style 57.1 [57.5] (52.2) | mix of 3 at random 52.1 (52.4) | reads the scout 55.3 | random plans 24.2 (27.7)
+   BAR A best single plan over the career, picked on one table and scored on the other 46.4 | the max of the 10 on the cross score 51.1 [ghost_ghost], 2nd 49.8 [ghost_all_x], worst 19.8 | each single plan unscouted max 60.0
+   BAR B mix by style - repeat 12.3 (unscouted 8.3) | mix of 3 - repeat 7.3 | reader - repeat 10.4 | PREMIUM mix by style - random 32.9 (unscouted 24.5)
+   lists (table s47): repeater [ghost_all], by style silk [gen2 ghost], iron [ghost_all], ghost [ghost_all]
+ALL k50nb: repeat 42.3 (unscouted 43.1) | mix by style 50.0 (48.1) | mix3 44.6 | reader 52.3 | random 23.0 (23.2)
+  BAR A best single plan (picked on one table, scored on the other) max over styles 46.4 | max of the 10 on the cross score: max over styles 51.1, mean 46.5 | BAR B mix by style - repeat 7.7 (unscouted 5.0) | PREMIUM scouted 27.1, unscouted 25.0
+(17 s)

@@ -44,6 +44,12 @@ Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say
    S596 03:05: TIPS1 + CARDFRAME1 + CARDART4 + HUDFX1 landed (look pick = Q-S294-373). DEBT: tests/fight4_screen_test.gd is
    ~534 lines (over 500) from three workers' checks - split it (checks into tests/fight4_screen_checks_*.gd) after THINKLIFE1
    lands. Card text cut with '...' ('in slot 1 - each punch o...') and answer cards say CHANCE - HUDFX2's.
+   S596 04:05 STATE: weekly 84% (reset 16:00 local; pace ~1.3%/h with 6 workers = on track). RUNNING (tabs): GRAPPLEMAP2 c28,
+   GUARD2 c26, FILMANIM1 c20, SETUP2 c29, THINKLIFE2 c30, PLANWATCH5 c31. LANDED tonight: TIPS1, CARDART4, CARDFRAME1, HUDFX1
+   (+critics; his pick Q-S294-373), THINKLIFE1 (Gemini 4/10), SETUP1 (THE MARK), PLANWATCH4 (bar A pass, B fail), FIGHT4MMA4
+   (rev 4 misses). EXPORT the .exe once FILMANIM1 lands (its renders are mid-way in the checkout). NEXT for a free tab:
+   WOMENART2, MMACRIT4 (after GRAPPLEMAP2), FEINTANY2 (after GUARD2), BODYDRAIN1 (after MECHMINE1 seats), fight4 balance:
+   Silk's body jab (PLANWATCH4 q3), split tests/fight4_screen_test.gd (>500 lines). Close a tab only at its idle prompt.
    HIS IDEA (3 Dec, unanswered): a REAL-TIME fight on a timeline, cards played any time with energy that refills. Claude: yes
    with wind-ups shown on the timeline, slow-down while his wind-up shows, a pause key; test page first. Asked him.
 3g. Q-S294-367 'Needs changes': "remove the bars and put the holo gfighter and link the numbers to head and body" ->

@@ -224,3 +224,26 @@ export const FIELD = {
   ],
 };
 export const winOf = (G, k) => (G.winner === k ? 1 : G.winner < 0 ? 0.5 : 0);
+// ---- ROUND 4 (PLANWATCH4): THE SCOUTING FIELD over a career. scout 1: every AI corner reads the player's last scoutN bouts (each read
+// right with chance scoutS, else it sees one of his plans at random) and writes the plan of its style that beats that report best (a table of
+// real bouts, T[my plan][his plan] = my win chance); with no report (or scout 0, or before bout scoutFrom) it writes its best plan in general
+// (the climbed meta's answer to all of mine). Cap: the scout reads at most scoutN bouts; the answer is one plan a bout.
+// scoutBlind: what a corner writes when it has no report - 'best' = its best plan in general (the climbed meta knows the player's plans), 'random' =
+// any plan of its camp (the round-3 field: a corner that does not know him; round 3's "a repeated plan loses 17 once scouted" was against this one)
+export const ROUND4 = { scout: 1, scoutN: 3, scoutS: 0.8, scoutFrom: 0, scoutBlind: 'best' };
+Object.assign(PT, { scout: 0, scoutN: 3, scoutS: 0.8, scoutFrom: 0, scoutBlind: 'best' });
+// his best plan in general: the column with the lowest sum over 'rows' (my plans he expects; default all)
+export function generalPick(T, rows) { const A = rows || T.map((_, a) => a); let b0 = 0, v0 = Infinity; for (let b = 0; b < T[0].length; b++) { const v = A.reduce((t, a) => t + T[a][b], 0); if (v < v0 - 1e-12) { v0 = v; b0 = b; } } return b0; }
+// what a scouting corner writes against the report (my plan indices, last first or last; only the last scoutN are read)
+export function scoutPick(T, report, r, opt = {}) { const N = opt.n ?? PT.scoutN, S = opt.s ?? PT.scoutS, nMine = opt.nMine ?? T.length, rep = N > 0 ? report.slice(-N) : [];
+  if (!rep.length) return generalPick(T, opt.rows); const seen = rep.map((a) => (r() < S ? a : Math.floor(r() * nMine)));
+  let b0 = 0, v0 = Infinity; for (let b = 0; b < T[0].length; b++) { const v = seen.reduce((t, a) => t + T[a][b], 0); if (v < v0 - 1e-12) { v0 = v; b0 = b; } } return b0; }
+// one career: L bouts, opponents' styles in 'styles' (one a bout), Ts[style] = the table v that style, pick(i, style, hist) = my plan index;
+// hist = [{a, vs, b}] so far. Returns my mean win chance (all bouts, and from bout 'from' on) and the bouts.
+export function careerRun({ styles, Ts, Te, pick, r, gen = {}, scout = PT.scout, n, s, from = PT.scoutFrom, nMine, blind = PT.scoutBlind }) {   /* Te: the table that scores the bouts (fresh seeds; default Ts) */ const hist = []; let w = 0, w2 = 0, m2 = 0;
+  for (let i = 0; i < styles.length; i++) { const vs = styles[i], T = Ts[vs], a = pick(i, vs, hist);
+    const blindPick = () => (blind === 'random' ? Math.floor(r() * T[0].length) : generalPick(T, gen[vs])), rep = (n ?? PT.scoutN) > 0 ? hist.slice(-(n ?? PT.scoutN)) : [];
+    const b = scout && i >= from && rep.length ? scoutPick(T, hist.map((h) => h.a), r, { n, s, nMine, rows: gen[vs] }) : blindPick();
+    const x = (Te || Ts)[vs][a][b]; w += x; if (i >= 3) { w2 += x; m2++; } hist.push({ a, vs, b, x }); }
+  return { w: w / styles.length, w4: m2 ? w2 / m2 : NaN, hist }; }
+

@@ -33,6 +33,7 @@ func _initialize() -> void:
 	if scr.state != "pick":
 		_fail("the screen opens on the pick, not " + scr.state)
 	_bounds("pick")
+	await _life_check()
 	await _tips("pick")
 	var res: Dictionary = await _bout(true)
 	var steps: int = res.steps
@@ -461,3 +462,35 @@ func _cards_b() -> void:
 	var why: String = preload("res://tests/fight4_cards_b_check.gd").run(scr)
 	if why != "":
 		_fail(why)
+
+# ---- THINKLIFE1: the men alive while the player thinks ----
+## At the pick, the ring at the page's pace for 3 s (men's set, then women's): the picture changes (LIFE frames>1), every
+## picture is a wait move (no landed punch: lands=0), both men drawn, and the first beat stops the loop the same instant with
+## both men on their guard spots (clean: the beat starts from where they stand).
+func _life_check() -> void:
+	var S = preload("res://scripts/ui/fight4/Fight4Set.gd")
+	var ring = scr.ring
+	var pace0: float = ring.pace
+	var w0: bool = S.women
+	for women in [false, true]:
+		S.women = women
+		ring.pace = 1.0
+		ring.life_frames = 0
+		ring.life_rows = {}
+		var stops0: int = ring.life_stops
+		ring.idle(C.dist(scr.G))
+		var on: bool = ring.life_on
+		await create_timer(3.0).timeout
+		var frames: int = ring.life_frames
+		var rows: Array = ring.life_rows.keys()
+		var both: bool = rows.any(func(r): return str(r).ends_with("_blue")) and rows.any(func(r): return str(r).ends_with("_red"))
+		ring.show_frame("blue_guard_bob", 0, 0.0)   # the first beat's picture
+		var stopped: bool = not ring.life_on and ring.life_stops > stops0
+		var clean: bool = stopped and ring.life_off_m < 0.05
+		await create_timer(0.2).timeout
+		print("LIFE%s frames=%d lands=%d rows=%d both=%d started=%d stopped=%d off=%.3f clean=%d %s" % [" women" if women else "", frames,
+			ring.life_lands, rows.size(), int(both), int(on), int(stopped), ring.life_off_m, int(clean), ",".join(PackedStringArray(rows))])
+		if frames <= 1 or ring.life_lands > 0 or not both or not clean:
+			_fail("think loop (%s): frames=%d lands=%d both=%s clean=%s" % ["women" if women else "men", frames, ring.life_lands, both, clean])
+	S.women = w0
+	ring.pace = pace0

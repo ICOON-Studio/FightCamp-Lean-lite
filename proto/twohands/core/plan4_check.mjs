@@ -102,4 +102,20 @@ t('POOL and TUNE unchanged after the bouts', JSON.stringify(POOL) === pool0 && J
       t('r3 thumb mine: losing off his range -> call his instinct', P4.THUMB.mine(B, 0) === 3); B.P.netR[0] = { close: -2, mid: 1 }; t('r3 thumb scored: -> where he scored this round', P4.THUMB.scored(B, 0) === 2);
       t('r3 thumb deny: at Iron\'s range and losing -> Long', P4.THUMB.deny(B, 0) === 3); }
   } catch (e) { t('r3 rules exist', false, e.message); } finally { for (const k of Object.keys(PT)) if (!(k in keep)) delete PT[k]; Object.assign(PT, keep); } }
+// ---- ROUND 4 (PLANWATCH4): the scouting field over a career. Each line is red on the round-3 code (no scoutPick / careerRun / ROUND4 there) ----
+{ const keep = { ...PT }; Object.assign(PT, P4.ROUND2, P4.ROUND3, P4.ROUND4 || { r4missing: 1 });
+  try {
+    const T = [[0.6, 0.1], [0.2, 0.9]], T2 = { silk: T }, one = () => 0;   /* my plan 0 beats his plan 0, loses to his plan 1; his best in general is plan 0 */
+    t('r4 scout: no report -> his best plan in general', P4.scoutPick(T, [], one) === 0);
+    t('r4 scout: read right, he answers my plan', P4.scoutPick(T, [0], one, { s: 1 }) === 1 && P4.scoutPick(T, [1], one, { s: 1 }) === 0);
+    t('r4 scout: he reads only the last N bouts', P4.scoutPick(T, [0, 0, 0, 1], one, { s: 1, n: 1 }) === 0 && P4.scoutPick(T, [1, 0, 0, 0], one, { s: 1, n: 3 }) === 1);
+    { const styles = Array(15).fill('silk'), run = (o) => P4.careerRun({ styles, Ts: T2, pick: () => 0, r: rngOf(5), n: 3, s: 1, nMine: 2, ...o }).w;
+      t('r4 career: a repeated plan is found out after one bout', Math.abs(run({ scout: 1 }) - (0.6 + 14 * 0.1) / 15) < 1e-9, run({ scout: 1 }));
+      t('r4 career: with no scouting the repeater keeps his 60%', Math.abs(run({ scout: 0 }) - 0.6) < 1e-9);
+      t('r4 career: scouting only from bout 6', Math.abs(run({ scout: 1, from: 5 }) - (5 * 0.6 + 10 * 0.1) / 15) < 1e-9, run({ scout: 1, from: 5 }));
+      t('r4 career: the bouts are scored on the fresh table', Math.abs(run({ scout: 0, Te: { silk: [[0.5, 0], [0, 0]] } }) - 0.5) < 1e-9);
+      { let w = 0; for (let k = 0; k < 40; k++) w += P4.careerRun({ styles, Ts: T2, pick: () => 0, r: rngOf(700 + k), scout: 0, blind: 'random', nMine: 2 }).w; t('r4 career: a blind random corner writes either plan', Math.abs(w / 40 - 0.35) < 0.06, (w / 40).toFixed(3)); }
+      const mix = P4.careerRun({ styles, Ts: T2, pick: (i) => i % 2, r: rngOf(5), n: 1, s: 1, nMine: 2, scout: 1 }).w; t('r4 career: a corner that switches beats a scout with a memory of 1', mix > run({ scout: 1 }), mix); }
+    { const run = () => { const B = newBout('silk', 'iron', 4, [{ plan: FIELD.silk[0] }, { plan: FIELD.iron[0] }]); playBout(B); return B.G.log.map((l) => l.t).join('|'); }, a = run(); PT.scout = 0; t('r4: scouting never touches a bout (it only picks his plan)', run() === a); }
+  } catch (e) { t('r4 rules exist', false, e.message); } finally { for (const k of Object.keys(PT)) if (!(k in keep)) delete PT[k]; Object.assign(PT, keep); } }
 console.log('PLAN4_CHECK ok=' + ok + ' bad=' + bad);
