@@ -14,8 +14,17 @@ const Holo := preload("res://scripts/ui/fight4/Fight4Holo.gd")   # HOLOHUD1: the
 const STYLE_N := {"out": "Out-fighter", "press": "Pressure fighter", "counter": "Counter-puncher"}
 const RING_H := 620.0
 const ROW_Y := 622.0
-## HOLOHUD1: the plate's words keep clear of the holo's column on its ring side (Fight4Holo.FIG_W + its margins)
-const TEXT_W := 400.0
+## HOLOHUD1: the plate's words keep clear of the holo's column on its ring side. HOLOHUD2: the column runs the plate's
+## whole height (Fight4Holo.FIG_W + COL_X + a 10 px gap), so the name, the numbers and the chips all keep to the text side.
+const TEXT_X := 18.0
+const TEXT_W := 560.0 - TEXT_X - Holo.COL_X - Holo.FIG_W - 10.0   # 374
+## HOLOHUD2 (the main session on HOLOHUD1's still: "DOWN 1 of 3" ran past the plate's right edge): the chips wrap - rows of
+## TEXT_W from the plate's bottom up, never past its edge; a set that needs a third row takes the plate's full width instead
+## (over the figure's legs, never off the plate).
+const CHIP_GAP := 8.0
+const CHIP_VGAP := 4.0
+const CHIP_BOTTOM := 180.0
+const FULL_W := 524.0
 
 var bug: Control
 var plates: Array = [null, null]
@@ -122,7 +131,7 @@ func _plate(k: int, scr) -> void:
 	var p := Kit.box(c, Rect2(x0, 436, 560, 184), Color(0.06, 0.08, 0.12, 0.86), Kit.CLEAR, 0)
 	Kit.box(p, Rect2(0, 0, 560, 4), col, Kit.CLEAR, 0)
 	var al := HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT
-	var tx := 142.0 if right else 18.0   # HOLOHUD1: the holo stands on the ring side
+	var tx := 560.0 - TEXT_X - TEXT_W if right else TEXT_X   # HOLOHUD1: the holo stands on the ring side
 	var nm := Kit.put(p, str(f.n).to_upper(), 40, col, Rect2(tx, 8, TEXT_W, 50), al)
 	var a: Dictionary = f.a
 	Kit.help(nm, "# %s - %s\nPOWER|%s\nSPEED|%s\nTIMING|%s\nDEFENCE|%s\nCHIN|%s\nCARDIO|%s" % [f.n, STYLE_N[f.style], a.power, a.speed, a.timing, a.defence, a.chin, a.cardio], "up", p)
@@ -131,11 +140,8 @@ func _plate(k: int, scr) -> void:
 	Kit.put(p, sty, 16, Kit.DIM, Rect2(tx if right else 30 + nw, 22, TEXT_W - nw - 16, 30), al, "semi")
 	# HOLOHUD1 (owner Q-S294-367): no bars - the numbers hang on the holo's head and body, the parts glow by what is left
 	holos[k].show_numbers(s[0], f.headMax, s[1], f.bodyMax, float(T.hurt), head_tip(T, f, s[0], k), body_tip(T, f, s[1]))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	row.alignment = BoxContainer.ALIGNMENT_END if right else BoxContainer.ALIGNMENT_BEGIN
-	row.position = Vector2(18, 136)   # HOLOHUD1: the chips row runs under the holo's column (the figure ends above it)
-	row.size = Vector2(524, 36)
+	var row := Control.new()   # HOLOHUD2: the chips, wrapped (flow_chips)
+	row.name = "Chips"
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_child(row)
 	var items: Array = []
@@ -167,16 +173,61 @@ func _plate(k: int, scr) -> void:
 		items.append(_chip("HOLDS %d of %s" % [holds, D.num(T.holdWarn)], Kit.GOLD, Kit.INK, "# Holds this round - %d\nTHE REFEREE WARNS AT|%s\nTAKES A POINT AT|%s|red" % [holds, D.num(T.holdWarn - 1), D.num(T.holdWarn)]))
 	if V.kds[1 - k]:
 		items.append(_chip("DOWN %s of %s" % [D.num(V.kds[1 - k]), D.num(T.kdWin)], Color("#e23b4a"), Kit.TXT, "# Knockdowns - %s\nTHE BOUT ENDS AT|%s|red" % [D.num(V.kds[1 - k]), D.num(T.kdWin)]))
-	if right:
-		items.reverse()
 	for it in items:
 		row.add_child(it)
 		Kit.help(it, it.get_meta("f4tip", ""), "up", p)   # TIPS1: a chip's help opens above its own plate, never on the men
-	# GODOTFIGHT4: five chips (DOWN, FEINT, HEAD HURT, GUARD, STAMINA) ran past the screen's right edge on his plate - the
-	# row grows toward the ring instead, never off the screen
-	var need: float = row.get_combined_minimum_size().x
-	if right and need > 524.0:
-		row.position.x = 18.0 + 524.0 - need
+	# a set that needs the plate's full width (3 rows at the text side) runs under the figure: the figure stops above it
+	flow_chips(row, items, right)
+	var hc: Control = holos[k].clip
+	hc.size.y = Holo.CLIP_H if row.size.x <= TEXT_W else minf(Holo.CLIP_H, row.position.y - 4.0 - hc.position.y)
+
+
+## HOLOHUD2: lay the chips in rows (his plate from the left, the opponent's from the right, the first chips nearest the
+## plate's outer edge), the last row ending at CHIP_BOTTOM; the row node spans the block. Returns the rows used.
+static func flow_chips(row: Control, items: Array, right: bool) -> int:
+	var w := TEXT_W
+	var lay := _rows(items, w)
+	if lay.size() > 2:
+		w = FULL_W
+		lay = _rows(items, w)
+	var h := 0.0
+	for r in lay:
+		h += float(r.h)
+	h += CHIP_VGAP * maxf(0.0, lay.size() - 1)
+	row.position = Vector2(560.0 - TEXT_X - w if right else TEXT_X, CHIP_BOTTOM - h)
+	row.size = Vector2(w, h)
+	var y := 0.0
+	for r in lay:
+		var x: float = w - float(r.w) if right else 0.0
+		var line: Array = r.items
+		if right:
+			line = line.duplicate()
+			line.reverse()   # STAMINA stays nearest the outer edge on his side too
+		for it in line:
+			var ms: Vector2 = (it as Control).get_combined_minimum_size()
+			(it as Control).position = Vector2(x, y + (float(r.h) - ms.y) * 0.5)
+			(it as Control).size = ms
+			x += ms.x + CHIP_GAP
+		y += float(r.h) + CHIP_VGAP
+	return lay.size()
+
+
+static func _rows(items: Array, w: float) -> Array:
+	var lay: Array = []
+	var cur := {"items": [], "w": 0.0, "h": 0.0}
+	for it in items:
+		var ms: Vector2 = (it as Control).get_combined_minimum_size()
+		var add: float = ms.x + (CHIP_GAP if cur.items.size() else 0.0)
+		if cur.items.size() and float(cur.w) + add > w:
+			lay.append(cur)
+			cur = {"items": [], "w": 0.0, "h": 0.0}
+			add = ms.x
+		cur.items.append(it)
+		cur.w = float(cur.w) + add
+		cur.h = maxf(float(cur.h), ms.y)
+	if cur.items.size():
+		lay.append(cur)
+	return lay
 
 
 ## BODY: the help the BODY bar had (HOLOHUD1: now on the holo's body number and torso)

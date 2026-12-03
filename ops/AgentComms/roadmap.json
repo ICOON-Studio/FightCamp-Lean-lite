@@ -14,7 +14,10 @@
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": "His play of the fight (Q-S294-367). The combined HUD mock-up when it is drawn.",
   "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
-  "method_hudfx": "S596: HUD + effects scope (HUDFX_SCOPE_S596.md) - no new visual layer in fight4 until HUDFX1 mock-ups are picked"
+  "method_hudfx": "S596: HUD + effects scope (HUDFX_SCOPE_S596.md) - no new visual layer in fight4 until HUDFX1 mock-ups are picked",
+  "method": [
+   "S596 MMACRIT4: a ground answer must be a way on the map (counter-ways first), no map number tuning before them"
+  ]
  },
  "next": "S597: see NEXT_SESSION_PROMPT.md - his board Q-369 (.exe) / Q-367; collect GODOTFIGHT2 then export + verify from the pack; collect FIGHT4MMA2 then MMACRIT3; collect PLANWATCH3.",
  "assessment": {
@@ -5571,7 +5574,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-03 00:15 board_sync",
+  "updated": "2026-12-03 05:39 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5826,19 +5829,156 @@
     "title": "Kicks, wrestling and submissions, round 4 from both critics (the hold a real race, the clinch lasts, no plan bonus)",
     "who": "",
     "started": "2026-12-02T22:05",
-    "run": "FIGHT4MMA4"
+    "run": "FIGHT4MMA4",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "Draw the women boxers in the card fight and make the fight follow the booked corner colour",
     "who": "",
     "started": "2026-12-02T23:40",
-    "run": "WOMENART1"
+    "run": "WOMENART1",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "Fake any punch: rules test on both bots, then ON or OFF",
     "who": "",
     "started": "2026-12-03T00:15:54",
-    "run": "FEINTANY1"
+    "run": "FEINTANY1",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Slicker fight HUD + real hit effects: study, 3 looks to pick",
+    "who": "",
+    "started": "2026-12-03T01:23:34",
+    "run": "HUDFX1",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Your tooltip asks: a played card reads as used, the feint chip says when it is back, tired / head / stamina hovers explain themselves, the 3-punch limit shows on the slots",
+    "who": "Opus 5.5 console worker (PC, tab c19)",
+    "started": "2026-12-03T02:22",
+    "run": "TIPS1",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Higgsfield before it ends (motion reference for missing moves, one cinematic replay test from our stills), the bought animations on the fight's worst moments, and the list of what a film-like fight still lacks",
+    "who": "Opus 5.5 console worker (PC, tab c20)",
+    "started": "2026-12-03T02:26",
+    "run": "FILMANIM1",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "The other 17 fight cards painted in the full-art look you picked (B)",
+    "who": "Opus 5.5 console worker (PC, tab c21)",
+    "started": "2026-12-03T02:26",
+    "run": "CARDART4",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Your ask: one way to SET UP moves that works for boxing, kicks, clinch and ground - study, three designs, tested on the bots, critics",
+    "who": "Opus 5.5 console worker (PC, tab c22)",
+    "started": "2026-12-03T02:26",
+    "run": "SETUP1",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Your ask: the fighters look real and keep moving while you think - bounce, paw, breathe, each style its own rhythm",
+    "who": "Opus 5.5 console worker (PC, tab c24)",
+    "started": "2026-12-03T02:42",
+    "run": "THINKLIFE1",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "The painted full-art cards (look B) in the game's hand, slots and answers",
+    "who": "Opus 5.5 console worker (PC, tab c25)",
+    "started": "2026-12-03T03:00",
+    "run": "CARDFRAME1",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Your 'a guard with 2 punches at most is so restrictive': the Guard on the lead hand only, probed on both bots",
+    "who": "Opus 5.5 console worker (PC, tab c26)",
+    "started": "2026-12-03T03:10",
+    "run": "GUARD2",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "The fight plan against AI corners that scout you over a 15-bout career",
+    "who": "Opus 5.5 console worker (PC, tab c27)",
+    "started": "2026-12-03T03:05",
+    "run": "PLANWATCH4",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Your GrappleMap idea: the clinch and ground as a map of positions, each card a way out of where you are",
+    "who": "Opus 5.5 console worker (PC, tab c28)",
+    "started": "2026-12-03T03:15",
+    "run": "GRAPPLEMAP2",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Setting up moves, round 2: a cheap Reset so the marked man has a real answer",
+    "who": "Opus 5.5 console worker (PC, tab c29)",
+    "started": "2026-12-03T03:28",
+    "run": "SETUP2",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "The waiting fighters, round 2: half-steps, reactions to a paw, shadows under the boots - to 7/10 on the video critic",
+    "who": "Opus 5.5 console worker (PC, tab c30)",
+    "started": "2026-12-03T03:50",
+    "run": "THINKLIFE2",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Game plans, round 5: an answer plan is a bet - strong against one plan, weak against the others",
+    "who": "Opus 5.5 console worker (PC, tab c31)",
+    "started": "2026-12-03T04:02",
+    "run": "PLANWATCH5"
+   },
+   {
+    "title": "Fight screen: the HEAD / BODY bars become the holo fighter with the numbers on head and body (his Q-367)",
+    "who": "",
+    "started": "2026-12-03T04:33",
+    "run": "HOLOHUD1",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Women boxers get the real hit reactions + the clinch, slipped cross and Close answers",
+    "who": "",
+    "started": "2026-12-03T04:35",
+    "run": "WOMENART2"
+   },
+   {
+    "title": "Holo fighter round 2: the hurt part glows, the lines touch the part, chips stay inside the panel",
+    "who": "",
+    "started": "2026-12-03T05:11",
+    "run": "HOLOHUD2"
+   },
+   {
+    "title": "MMA ground map round 3: every move gets a named counter (both critics), then the balance bars",
+    "who": "",
+    "started": "2026-12-03T05:39",
+    "run": "GRAPPLEMAP3"
+   },
+   {
+    "title": "Fake any punch, round 2: the fake does not count against the 3-punch limit",
+    "who": "",
+    "started": "2026-12-03T05:26",
+    "run": "FEINTANY2"
+   },
+   {
+    "title": "Two fresh critics on the MMA ground map (balance + depth)",
+    "who": "",
+    "started": "2026-12-03T05:26",
+    "run": "MMACRIT4",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Boxing balance: the counter-puncher light-opener leak and Silk body jab",
+    "who": "",
+    "started": "2026-12-03T05:27",
+    "run": "FIGHT4BAL1"
    }
   ],
   "next": [

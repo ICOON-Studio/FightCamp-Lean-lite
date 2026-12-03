@@ -116,6 +116,7 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, the
 and what each became, the traps). The METHOD lines of the S595 / S594 / S593 / S592 / S591 pages below still hold.
 FABLE'S WEEKLY LIMIT WAS AT 93% (resets Thu 3 Dec 16:00): console workers and critics on Opus (`--model claude-opus-5-5`).
 
+## METHOD (S596, MMACRIT4 on GRAPPLEMAP2): A GROUND ANSWER MUST BE A WAY ON THE MAP, NOT A LOOKUP. Critic A depth 6 (subs 4), critic B depth 5: Defend / Block answers make the ground a table; both put "one named counter-way per way" first (Mount <- Bridge / Knee In, Arm Lock <- Hide the arm, Recover Guard <- Crossface). No number tuning of the map before the counter-ways are built (GRAPPLEMAP3 redirected, TASK_GRAPPLEMAP3.md REDIRECT).
 ## METHOD (S596 HUD + effects): owner "your visual effects are not so good , what are we missing ?", "i dont like this" (the
 after-exchange screen), "the hud needs to be slicker" -> ops/research/HUDFX_SCOPE_S596.md. No new visual layer in scripts/ui/fight4
 until HUDFX1's mock-ups are picked; TIPS1 / HOLOHUD1 / CARDFRAME1 / FIGHTLOG1 take their LOOK from the pick. HUDFX1 = next free seat.

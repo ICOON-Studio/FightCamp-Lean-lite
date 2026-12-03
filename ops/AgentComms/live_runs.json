@@ -93,12 +93,13 @@
   },
   "FILMANIM1": {
    "id": "FILMANIM1",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c20)",
    "started": "2026-12-03T02:26",
    "eta": "3-5 h",
-   "title": "Higgsfield before it ends (motion reference for missing moves, one cinematic replay test from our stills), the bought animations on the fight's worst moments, and the list of what a film-like fight still lacks"
+   "title": "Higgsfield before it ends (motion reference for missing moves, one cinematic replay test from our stills), the bought animations on the fight's worst moments, and the list of what a film-like fight still lacks",
+   "landed": "2026-12-03T04:33"
   },
   "CARDART4": {
    "id": "CARDART4",
@@ -142,12 +143,13 @@
   },
   "GUARD2": {
    "id": "GUARD2",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c26)",
    "started": "2026-12-03T03:10",
    "eta": "3-5 h",
-   "title": "Your 'a guard with 2 punches at most is so restrictive': the Guard on the lead hand only, probed on both bots"
+   "title": "Your 'a guard with 2 punches at most is so restrictive': the Guard on the lead hand only, probed on both bots",
+   "landed": "2026-12-03T05:26"
   },
   "PLANWATCH4": {
    "id": "PLANWATCH4",
@@ -161,30 +163,33 @@
   },
   "GRAPPLEMAP2": {
    "id": "GRAPPLEMAP2",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c28)",
    "started": "2026-12-03T03:15",
    "eta": "4-6 h",
-   "title": "Your GrappleMap idea: the clinch and ground as a map of positions, each card a way out of where you are"
+   "title": "Your GrappleMap idea: the clinch and ground as a map of positions, each card a way out of where you are",
+   "landed": "2026-12-03T05:26"
   },
   "SETUP2": {
    "id": "SETUP2",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c29)",
    "started": "2026-12-03T03:28",
    "eta": "2-3 h",
-   "title": "Setting up moves, round 2: a cheap Reset so the marked man has a real answer"
+   "title": "Setting up moves, round 2: a cheap Reset so the marked man has a real answer",
+   "landed": "2026-12-03T05:27"
   },
   "THINKLIFE2": {
    "id": "THINKLIFE2",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c30)",
    "started": "2026-12-03T03:50",
    "eta": "3-5 h",
-   "title": "The waiting fighters, round 2: half-steps, reactions to a paw, shadows under the boots - to 7/10 on the video critic"
+   "title": "The waiting fighters, round 2: half-steps, reactions to a paw, shadows under the boots - to 7/10 on the video critic",
+   "landed": "2026-12-03T04:34"
   },
   "PLANWATCH5": {
    "id": "PLANWATCH5",
@@ -194,6 +199,64 @@
    "started": "2026-12-03T04:02",
    "eta": "3-5 h",
    "title": "Game plans, round 5: an answer plan is a bet - strong against one plan, weak against the others"
+  },
+  "HOLOHUD1": {
+   "title": "Fight screen: the HEAD / BODY bars become the holo fighter with the numbers on head and body (his Q-367)",
+   "seat": "claude console c32",
+   "started": "2026-12-03T04:33",
+   "eta": "~1.5 h",
+   "status": "landed",
+   "brief": "ops/research/TASK_HOLOHUD1.md",
+   "landed": "2026-12-03T05:10"
+  },
+  "WOMENART2": {
+   "title": "Women boxers get the real hit reactions + the clinch, slipped cross and Close answers",
+   "seat": "claude console c33",
+   "started": "2026-12-03T04:35",
+   "eta": "~2 h",
+   "status": "running",
+   "brief": "ops/research/TASK_WOMENART2.md"
+  },
+  "HOLOHUD2": {
+   "title": "Holo fighter round 2: the hurt part glows, the lines touch the part, chips stay inside the panel",
+   "seat": "claude console c34",
+   "started": "2026-12-03T05:11",
+   "eta": "~1 h",
+   "status": "running",
+   "brief": "ops/research/TASK_HOLOHUD2.md"
+  },
+  "GRAPPLEMAP3": {
+   "title": "MMA ground map round 3: every move gets a named counter (both critics), then the balance bars",
+   "seat": "claude console",
+   "started": "2026-12-03T05:39",
+   "eta": "~2 h",
+   "status": "running",
+   "brief": "ops/research/TASK_GRAPPLEMAP3.md"
+  },
+  "FEINTANY2": {
+   "title": "Fake any punch, round 2: the fake does not count against the 3-punch limit",
+   "seat": "claude console",
+   "started": "2026-12-03T05:26",
+   "eta": "~2 h",
+   "status": "running",
+   "brief": "ops/research/TASK_FEINTANY2.md"
+  },
+  "MMACRIT4": {
+   "title": "Two fresh critics on the MMA ground map (balance + depth)",
+   "seat": "claude -p jobs",
+   "started": "2026-12-03T05:26",
+   "eta": "~1 h",
+   "status": "landed",
+   "brief": "ops/research/MMACRIT4_BRIEF.md",
+   "landed": "2026-12-03T05:39"
+  },
+  "FIGHT4BAL1": {
+   "title": "Boxing balance: the counter-puncher light-opener leak and Silk body jab",
+   "seat": "claude console",
+   "started": "2026-12-03T05:27",
+   "eta": "~2 h",
+   "status": "running",
+   "brief": "ops/research/TASK_FIGHT4BAL1.md"
   }
  },
  "codex_budget": {

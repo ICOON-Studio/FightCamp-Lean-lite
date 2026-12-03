@@ -40,3 +40,21 @@ default (revision 4 the control arm). Long runs to files.
 ## End
 docs/GRAPPLEMAP3_RESULT.md (per change: what and its effect; the bars table map ON v revision 4; critics' points taken).
 Last line `GRAPPLEMAP3 DONE`. `git pull --rebase`, commit your paths by pathspec, push, stop.
+
+## REDIRECT (main session, S596 05:50) - SUPERSEDES "Do" above: the critics say the METHOD, not the numbers
+MMACRIT4 landed: critic A (code-checked) balance risk 7, ground depth 6, submissions 4; critic B balance risk 5, depth 5. Both
+put the SAME change first: the defender's ground answers are a LOOKUP (Defend / Block), not ways on the map. Number tuning
+cannot lift depth to 7. Decided (Claude, free hand S534): build the structure first, then tune.
+1. COUNTER-WAYS: every way gets one named counter-way for the man underneath / on top, which is itself a way on the map and
+   moves him (A: Mount <- Knee In -> Half; Recover Guard <- Crossface, stays Side; Triangle <- Stack -> Side. B: Pass - Knee
+   shield; Mount - Bridge; Arm Lock - Hide the arm; Rear Choke - Hand fight). Ground answers become: Block high / Block low /
+   its counter-way / Trade / none. Every hold escape, failed hold and Frame crit lands on a place through `enter()`.
+2. SIDE PUSHES YOU ON (B2): a repeated strike in one place -10 to hit; Mount / Knee on Belly carry the bonus.
+3. A SECOND SUBMISSION per bottom place (B3: Kimura 34-40%); hold race Escape base 76 -> 64 on the map (A3).
+4. TURTLE REACHABLE (A4 / B5): the stuffed / sprawled shot -> Turtle; Take the Back re-numbered - or cut Turtle, with numbers.
+5. Stand Up costs 2 (A6). Bot: a wrestler never pulls guard on a striker; Squeeze at lock 3 (B7).
+6. THEN the balance bars of "Do" step 2, measured at n >= 30 a pairing (A8: 15-bout seeds swing 10 points). Boxer v Kicker 65%
+   (your baseline) is a STANDING issue (A7): report it, fix it only if one change does it.
+7. Write section 13's map table and the ground screen paragraph (both critics drew it: ops/research/mmacrit4/A_10.png,
+   B_10.png - the map as the range strip, my ways blue with odds, his red dashed, where each leads).
+Your baseline run is in ops/research/s596_grapplemap/r3/ (keep it, do not rerun it).

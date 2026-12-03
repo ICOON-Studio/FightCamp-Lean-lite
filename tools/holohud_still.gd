@@ -1,5 +1,5 @@
 extends SceneTree
-## HOLOHUD1 (S596): stills of the holo fighter on the fight screen's side plates - (a) a men's house bout at the first lead,
+## HOLOHUD2 (S596): + (c) a body hurt, (d) the busiest chips on both plates. HOLOHUD1 (S596): stills of the holo fighter on the fight screen's side plates - (a) a men's house bout at the first lead,
 ## (b) right after a big head shot (the head red, its number down, the part flashing), (c) a women's career bout (Lucy, the
 ## test club's fight night) at the lead, (d) that bout's result page (WHAT IT COST). Prints HOLOSTILL lines (the figure each
 ## side shows, the result page's figure) and BOUNDS for the plates. Run ONLY on the never-shown desktop:
@@ -29,7 +29,7 @@ func _initialize() -> void:
 	await _house()
 	await _career()
 	print("HOLOSTILL saved=%d" % saved)
-	quit(0 if saved >= 4 else 1)
+	quit(0 if saved >= 7 else 1)
 
 
 func _house() -> void:
@@ -45,12 +45,53 @@ func _house() -> void:
 	await _until(scr, func(): return scr.state == "lead")
 	await _shot("holohud_a_lead")
 	_say("house", scr)
+	await _hurt(scr, 0, "holohud_b_head_shot")
+	await _hurt(scr, 1, "holohud_c_body_hurt")
+	# HOLOHUD2: the busiest chip set on both plates (HEAD HURT, BODY HURT, TIRED, FEINT READY, HOLDS, DOWN)
+	for tries in 3:
+		if scr.state == "end":
+			scr.seed_override = 4242
+			scr.fight_again()
+			scr.choose_man(0, "silk")
+			scr.choose_man(1, "iron")
+			scr.choose_level(1)
+			scr.start_bout()
+			for i in 3:
+				await process_frame
+		await _until(scr, func(): return scr.state == "lead" or scr.state == "end")
+		if scr.state == "lead":
+			break
+	var G: Dictionary = scr.G.duplicate(true)
+	G.T.feint = true
+	if not G.T.get("holdWarn", 0):
+		G.T.holdWarn = 3
+	var V: Dictionary = scr.V.duplicate(true)
+	V.r = 1
+	V.kds = [2, 2]
+	var busy := {"G": G, "V": V, "HS": {"feint": {}, "hold": {0: {1: 2}, 1: {1: 2}}}, "S": [[1, 1, 0, 0], [1, 1, 0, 0]]}
+	busy.HS.hold = {}
+	for k in [0, 1]:
+		scr.hud._plate(k, busy)
+	await create_timer(0.3).timeout
+	await _shot("holohud_d_busiest")
+	busy.HS.hold = {0: {1: 2}, 1: {1: 2}}   # + HOLDS: eight chips, three rows at the text side -> the plate's full width
+	for k in [0, 1]:
+		scr.hud._plate(k, busy)
+	await create_timer(0.3).timeout
+	await _shot("holohud_d2_busiest_holds")
+	scr.queue_free()
+	await process_frame
+
+
+## play on until a shot takes side's HEAD (part 0) or BODY (part 1) to or under the hurt line, then the still while the
+## number runs down and the part flashes; a bout that ends first is played again on the next seed (at most 8)
+func _hurt(scr, part: int, still: String) -> void:
 	# play on until a head shot takes a head to or under the hurt line, then the still while the number runs down and the
 	# head flashes; a bout that ends first is played again on the next seed (at most 8)
 	var hurt_side := -1
 	for tries in 8:
-		if tries > 0:
-			scr.seed_override = 4242 + 97 * tries
+		if tries > 0 or part == 1:
+			scr.seed_override = 4242 + 97 * tries + 1000 * part
 			scr.fight_again()
 			scr.choose_man(0, "silk")
 			scr.choose_man(1, "iron")
@@ -62,19 +103,19 @@ func _house() -> void:
 			await process_frame
 			for k in [0, 1]:
 				var s: Array = scr.S[k] if scr.S.size() > k else []
-				if s.size() and float(s[0]) <= float(scr.G.f[k].headMax) * float(scr.G.T.hurt):
+				var mx: float = float(scr.G.f[k].headMax if part == 0 else scr.G.f[k].bodyMax)
+				var head_ok: bool = part == 0 or (s.size() and float(s[0]) > float(scr.G.f[k].headMax) * float(scr.G.T.hurt))
+				if s.size() and float(s[part]) <= mx * float(scr.G.T.hurt) and head_ok:
 					hurt_side = k
 			if hurt_side < 0:
 				_step(scr)
 		if hurt_side >= 0:
-			print("HOLOSTILL head hurt on seed %d" % int(scr.seed_override))
+			print("HOLOSTILL %s hurt on seed %d" % ["head" if part == 0 else "body", int(scr.seed_override)])
 			break
 	await create_timer(0.08).timeout
-	await _shot("holohud_b_head_shot")
-	print("HOLOSTILL head shot side %d: head %s of %s, pulses %d/%d" % [hurt_side, str(scr.S[maxi(0, hurt_side)][0]), str(scr.G.f[maxi(0, hurt_side)].headMax),
+	await _shot(still)
+	print("HOLOSTILL %s side %d: %s, pulses %d/%d" % [still, hurt_side, str(scr.S[maxi(0, hurt_side)]),
 		int(scr.hud.holos[0].pulses), int(scr.hud.holos[1].pulses)])
-	scr.queue_free()
-	await process_frame
 
 
 func _career() -> void:
@@ -94,7 +135,7 @@ func _career() -> void:
 		return
 	await _until(scr, func(): return scr.state == "lead" and scr.exchanges >= 3, true)
 	await create_timer(0.5).timeout
-	await _shot("holohud_c_women_career")
+	await _shot("holohud_e_women_career")
 	_say("career", scr)
 	scr.auto_me = true
 	await _until(scr, func(): return scr.state == "end", true)
@@ -113,7 +154,7 @@ func _career() -> void:
 		if n.get_script() == BodyFigure and n.get("_tex") != null:
 			figs.append("%s=%s" % [n.get_path().get_name(n.get_path().get_name_count() - 1), str((n.get("_tex") as Texture2D).resource_path).get_file()])
 	print("HOLOSTILL result figures: %s" % ", ".join(figs))
-	await _shot("holohud_d_result_cost")
+	await _shot("holohud_f_result_cost")
 	Fight4Screen.test_auto = {}
 
 
