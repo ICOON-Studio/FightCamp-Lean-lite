@@ -326,10 +326,19 @@
   "TURNAP1": {
    "title": "Owner's turn idea: one card at a time with action points, bank up to 2 turns, a correct read steals the lead - probe + greybox page",
    "seat": "claude-console",
-   "status": "running",
+   "status": "landed",
    "started": "2026-12-03T10:54",
    "eta": "2 h",
-   "tab": "c47"
+   "tab": "c47",
+   "note": "5 AP a turn, bank 10: styles 54.8/48.8/46.5, early 34.5, think 52.8 v 43; miss: always-defend +4.5, 31.8 s a round; greybox turnap.html"
+  },
+  "TURNAP2": {
+   "title": "The turn idea, round 2: a hit-back that is harder to defend, a face-down punch, a shorter round",
+   "seat": "claude-console",
+   "status": "running",
+   "started": "2026-12-03T12:01",
+   "eta": "1.5 h",
+   "tab": "c48"
   }
  },
  "codex_budget": {

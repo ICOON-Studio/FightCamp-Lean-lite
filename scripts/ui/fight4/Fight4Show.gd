@@ -67,6 +67,31 @@ static func is_trade(L: Array, i: int) -> bool:
 	return false
 
 
+## EXCHFLOW1: punch line i is the next punch of ONE combination - the punch before it in the same exchange is the same man's,
+## with only notes (a feint, "covers up") between them. Such a punch starts at its run's frame 1 and nothing waits before it.
+static func chained(L: Array, i: int) -> bool:
+	var e: Dictionary = L[i]
+	for j in range(i - 1, -1, -1):
+		var l: Dictionary = L[j]
+		if l.r != e.r or l.x != e.x:
+			return false
+		if Beats.has(l, "p"):
+			return l.k == e.k
+		if not Beats.has(l, "note") or l.has("step") or l.has("lead") or Beats.has(l, "clinch") or Beats.has(l, "kd"):
+			return false
+	return false
+
+
+## EXCHFLOW1: after line i the combination goes on - the next punch (only notes between) is chained
+static func chain_next(L: Array, i: int) -> bool:
+	for j in range(i + 1, L.size()):
+		if Beats.has(L[j], "p"):
+			return chained(L, j)
+		if not Beats.has(L[j], "note"):
+			return false
+	return false
+
+
 ## the moments a line carries before its picture (feint, the referee)
 func line_fx(e: Dictionary) -> void:
 	if Beats.has(e, "feint") and Beats.has(e, "note"):
@@ -84,23 +109,29 @@ func punch(e: Dictionary, nx: Dictionary, L: Array, i: int) -> void:
 	var d := mini(3, int(e.d))
 	var out := out_of(e, nx)
 	stats.runs += 1
+	var cin := chained(L, i)   # EXCHFLOW1: one combination plays as one flowing action
+	var cout := chain_next(L, i)
+	ring.dist = d
+	if ring.trace != null:
+		ring.trace.append(["beat", i, cin, str(e.id)])
 	var done := false
 	if skip_pic == i:   # the trade's second punch was drawn inside the scene of the punch before it
 		skip_pic = -1
 		done = true
-		await ring._wait(120)
+		if not cout:
+			await ring._wait(120)
 	if not done and out != "ko" and is_trade(L, i):
-		done = await _trade(e, nx, d, L[i + 2] if i + 2 < L.size() else {})
+		done = await _trade(e, nx, d, L[i + 2] if i + 2 < L.size() else {}, cin, chain_next(L, i + 1))
 		if done:
 			skip_pic = i + 1
 	if not done and (out in ["blocked", "rolled"] or (out == "slipped" and D.CARDS[e.id].line == "straight" and D.CARDS[e.id].zone == "head")):
-		done = await _answer(e, d, out)
+		done = await _answer(e, d, out, cin, cout)
 	if not done and out == "ko":
 		done = true
-		await _knockdown(e, d, not (Beats.has(nx, "end") or (i + 2 < L.size() and Beats.has(L[i + 2], "end"))))
+		await _knockdown(e, d, not (Beats.has(nx, "end") or (i + 2 < L.size() and Beats.has(L[i + 2], "end"))), cin)
 	if not done:
 		ring.cues.append(cue(e, out))   # GODOTFIGHT3: the punch sounds at its contact frame
-		await ring.play_scene([{"r": Ring.run_for(col(e.k), Ring.FAM[e.id], out, d)}])
+		await ring.play_scene([{"r": Ring.run_for(col(e.k), Ring.FAM[e.id], out, d)}], cin, cout)
 	crit_shown = e.res == "crit" and out != "ko"
 
 
@@ -117,7 +148,7 @@ func cue(e: Dictionary, out: String) -> Callable:
 		scr.sound.crit()
 
 
-func _trade(e: Dictionary, nx: Dictionary, d: int, nn: Dictionary) -> bool:
+func _trade(e: Dictionary, nx: Dictionary, d: int, nn: Dictionary, cin := false, cout := false) -> bool:
 	var out_a := out_of(e, nx)
 	var out_b := out_of(nx, nn)
 	var A := {"side": col(e.k), "run": Ring.run_for(col(e.k), Ring.FAM[e.id], out_a, d)}
@@ -134,11 +165,11 @@ func _trade(e: Dictionary, nx: Dictionary, d: int, nn: Dictionary) -> bool:
 	stats.trades += 1
 	ring.cues.append(cue(e, out_a))
 	ring.cues.append(cue(nx, out_b))
-	await ring.play_plan(P, str(B.side if (A.has("react") and not B.has("react")) else A.side), true)   # the man whose punch landed is in front
+	await ring.play_plan(P, str(B.side if (A.has("react") and not B.has("react")) else A.side), true, cin, cout)   # who landed is in front
 	return true
 
 
-func _answer(e: Dictionary, d: int, out: String) -> bool:
+func _answer(e: Dictionary, d: int, out: String, cin := false, cout := false) -> bool:
 	var ans := ("blocklow" if D.CARDS[e.id].zone == "body" else "blockhigh") if out == "blocked" else "roll" if out == "rolled" else "slip"
 	var att := {"side": col(e.k), "run": Ring.run_for(col(e.k), Ring.FAM[e.id], "landed", d)}
 	var P := Lay.answer_plan(att, {"side": col(1 - int(e.k)), "ans": ans}, d, ring.last_pos())
@@ -148,12 +179,12 @@ func _answer(e: Dictionary, d: int, out: String) -> bool:
 		return false
 	stats.answers += 1
 	ring.cues.append(cue(e, out))
-	await ring.play_plan(P, str(att.side), false)
+	await ring.play_plan(P, str(att.side), false, cin, cout)
 	return true
 
 
 ## the knockdown: his punch to the contact, DOWN, the fall, the count, then the get-up - or the count to 10 and he stays down
-func _knockdown(e: Dictionary, d: int, up: bool) -> void:
+func _knockdown(e: Dictionary, d: int, up: bool, cin := false) -> void:
 	stats.knockdowns += 1
 	var list := Ring.ko_runs(col(e.k), Ring.FAM[e.id], d, up)
 	var getup: Array = []
@@ -161,7 +192,7 @@ func _knockdown(e: Dictionary, d: int, up: bool) -> void:
 		getup = [list.pop_back()]
 	ring.cues.append(scr.sound.punch_cb(e, "ko"))
 	if list.size() > 1:
-		await ring.play_scene([list[0]])
+		await ring.play_scene([list[0]], cin)
 		list = list.slice(1)
 	fx.moment("kd")
 	scr.sound.knockdown(not up)

@@ -16,6 +16,7 @@ const C4 := preload("res://scripts/rules/fight4/F4Core.gd")   # THINKLIFE1: the 
 const Shadows := preload("res://scripts/ui/fight4/Fight4Shadows.gd")   # THINKLIFE2: a soft shadow under each boot
 
 const Runs := preload("res://scripts/ui/fight4/Fight4RingRuns.gd")   # THINKLIFE3: the "which run" statics
+const Play := preload("res://scripts/ui/fight4/Fight4RingPlay.gd")   # EXCHFLOW1: the scenes' playback, the walk home
 const FAM := Runs.FAM
 const ALT := Runs.ALT
 const RANGE_M := {3: 0.0, 2: 0.355, 1: 0.55}
@@ -52,6 +53,9 @@ var life_off_m := 0.0        # tests: at the last stop, how far a man stood from
 var life_pos := {}           # where the men stood when the loop stopped (the next plan carries in from there)
 var life_t := 0.0            # THINKLIFE3: the loop's clock (where a step is when the ring cuts in)
 var life_settles := 0        # tests: times a man finished his step home before a beat
+var player = Play.new(self)   # EXCHFLOW1
+var dist := 2                # EXCHFLOW1: the range the men wait at after this scene (Fight4Show sets it)
+var trace = null             # EXCHFLOW1 (tests/fight4_flow_check.gd): every picture drawn and every wait, in order
 const SETTLE_S := 0.4        # THINKLIFE3: a click mid-step: the step home at its own pace (at most this long) before the beat
                              # (0.15 s read as "a snap back to the mark, 75 px in one quarter second" to the frame critic)
 ## the loop's own dice: the bout seeds the global ones, and every wait replayed the first one move for move (S596 critic)
@@ -162,6 +166,8 @@ func check_plan(P: Dictionary) -> bool:
 
 # ---- drawing ----
 func _wait(ms: float) -> void:
+	if trace != null:
+		trace.append(["wait", ms])
 	if pace <= 0.0:
 		return
 	await get_tree().create_timer(ms * pace / 1000.0).timeout
@@ -183,6 +189,8 @@ func show_frame(run: String, k: int, m: float) -> void:
 	men.size = Vector2(MEN * (2.0 if wide else 1.0), MEN)
 	men.position = Vector2(960 - men.size.x / 2 - m * PXM, MEN_TOP)
 	shadows.put("men", Set.dir() + f, men.position, men.size)
+	if trace != null:
+		trace.append(["men", Set.dir() + f, men.position.x, men.size.x])
 	last_pic = {} if wide else {"run": str(Set.runs()[run][0]), "k": k, "m": m}
 
 
@@ -199,65 +207,14 @@ func idle(d: int) -> void:
 	_life_start(dd)
 
 
-## the runs one after another, each frame at the page's pace (playScene): [{r, to?, up?}]
-func play_scene(list: Array) -> void:
-	await _settle()
-	life_stop()
-	var todo: Array = []
-	for x in list:
-		if check(str(x.get("r", ""))):
-			todo.append(x)
-	if todo.is_empty():
-		flush_cues()
-		await _wait(450)
-		return
-	for x in todo:
-		var r: String = x.r
-		played.append(r)
-		if pace <= 0.0:
-			continue
-		var offs: Array = Set.runs()[r][2]
-		var n: int = int(x.get("to", 0)) if int(x.get("to", 0)) > 0 else offs.size()
-		var sp := 400.0 if x.has("up") else 1000.0 if is_wide(r) else 0.0
-		var span: float = float(offs[-1]) - float(offs[0])
-		for i in n:
-			show_frame(r, i, slide_m(r, (float(offs[i]) - float(offs[0])) / (span if span != 0.0 else 1.0)))
-			if i == int(Set.runs()[r][1]):
-				_cue()
-			await _wait(maxf(60.0, (float(offs[i + 1]) - float(offs[i])) * sp) if sp > 0.0 and i + 1 < n else 75.0)
-		if not x.has("to"):
-			await _wait(380)
-	flush_cues()
-	_life_later()
+## the runs one after another, each frame at the page's pace (playScene): [{r, to?, up?}]; a trade or an answer, the two layers
+## step by step (drawPlan). EXCHFLOW1: both played by Fight4RingPlay (cin / cout: one combination flows, the walk home)
+func play_scene(list: Array, cin := false, cout := false) -> void:
+	await player.scene(list, cin, cout)
 
 
-## a trade or an answer: the two layers step by step (drawPlan); top = who is in front first; follow = the take's own order
-func play_plan(P: Dictionary, top: String, follow: bool) -> void:
-	await _settle()
-	life_stop()
-	life_pos = {}
-	if not check_plan(P):
-		flush_cues()
-		return
-	played.append("plan")
-	if pace <= 0.0:
-		flush_cues()
-		return
-	_front(top)
-	for s in P.steps:
-		if follow:
-			var fa := Lay.front_of(s.blue.file)
-			var fb := Lay.front_of(s.red.file)
-			var fr := "" if (fa != "" and fb != "" and fa != fb) else (fa if fa != "" else fb)
-			if fr != "":
-				_front(fr)
-		draw_step(s)
-		if s.has("contact"):
-			_cue()
-		await _wait(float(s.get("hold", 75)))
-	flush_cues()
-	await _wait(120)
-	_life_later()
+func play_plan(P: Dictionary, top: String, follow: bool, cin := false, cout := false) -> void:
+	await player.plan(P, top, follow, cin, cout)
 
 
 func _cue() -> void:
@@ -281,6 +238,8 @@ func draw_step(s: Dictionary) -> void:
 		t.visible = true
 		shadows.put("lb" if t == lb else "lr", Set.ld_dir() + str(pair[1].file), t.position, t.size)
 	men.visible = false
+	if trace != null:
+		trace.append(["pair", Set.ld_dir() + str(s.blue.file), lb.position.x, Set.ld_dir() + str(s.red.file), lr.position.x])
 
 
 func _kit(t: TextureRect) -> void:
@@ -432,6 +391,8 @@ func _life_draw(i: int, f: Array, sp: Dictionary, data: Dictionary, shown: Array
 		life_frames += 1
 		life_rows[row] = 1
 		life_lands += int(row.contains("_landed"))
+		if trace != null:
+			trace.append(["life", i, LifeData.dir(Set.women) + key + ".webp", tr.position.x])
 	return spot + float(r[1][int(f[1])]) - float(r[1][0])
 
 

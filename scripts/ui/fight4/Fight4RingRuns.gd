@@ -12,15 +12,15 @@ const RANGE_M := {3: 0.0, 2: 0.355, 1: 0.55}
 
 # ---- which run (fight4.html runFor / koRuns / the steps) ----
 ## the run's name for this colour, punch family, outcome and distance, or ""
+## EXCHFLOW1 (S596): the nearest range first, across the outcomes that read the same - a slipped jab at Close has no Close
+## picture: the missed jab at Mid (0.2 m off), not at Long (0.55 m off: the men jumped ~125 px at both cuts)
 static func run_for(color: String, fam: String, out: String, d: int) -> String:
-	for o in [out, ALT.get(out, ""), "landed"]:
-		if o == "":
-			continue
-		var n := "%s_%s_%s" % [color, fam, o]
-		if out != "short" and d <= 2 and Set.runs().has("%s_r%d" % [n, d]):
-			return "%s_r%d" % [n, d]
-		if Set.runs().has(n):
-			return n
+	var sfx: Array = [""] if out == "short" or d >= 3 else ["_r1", "_r2", ""] if d <= 1 else ["_r2", "_r1", ""]
+	for outs in ([["ko"], ["landed"]] if out == "ko" else [[out, ALT.get(out, "")], ["landed"]]):   # a knockdown needs its fall
+		for s in sfx:
+			for o in outs:
+				if o != "" and Set.runs().has("%s_%s_%s%s" % [color, fam, o, s]):
+					return "%s_%s_%s%s" % [color, fam, o, s]
 	return ""
 
 

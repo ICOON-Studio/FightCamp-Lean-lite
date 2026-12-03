@@ -366,6 +366,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 
 # ---- playing back what happened: every new line, a beat at a time, the bars as they were then ----
 func _wait(s: float) -> void:
+	if ring.trace != null:   # EXCHFLOW1: the beat waits in the ring's trace, in ms at the page's pace
+		ring.trace.append(["wait", s * 1000.0 / maxf(0.0001, ring.pace)])
 	if s <= 0.0:
 		await get_tree().process_frame
 	else:
@@ -407,6 +409,8 @@ func _play_new(id: int) -> void:
 			await show.step(e)
 		elif Beats.has(e, "clinch"):
 			await show.clinch(e)
+		elif Beats.has(e, "note") and Show.chain_next(L, seen):   # EXCHFLOW1: a note inside one combination (a feint, "covers up") holds nothing
+			await _wait(0.0)
 		else:
 			await _wait(beat_s * (1.0 if (e.has("lead") or Beats.has(e, "round")) else 0.4))
 		if id != run_id:

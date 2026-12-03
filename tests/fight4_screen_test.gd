@@ -115,6 +115,7 @@ func _initialize() -> void:
 	if scr.G.log.size() != n_log or scr.exchanges != n_ex:
 		_fail("the bout with the sound off played differently")
 	await _women(n_log, n_ex)
+	await preload("res://tests/fight4_flow_check.gd").gate(self, scr)   # EXCHFLOW1: FLOW lines
 	_done(scr.exchanges, int(scr.G.round))
 	scr.back()
 	await process_frame
