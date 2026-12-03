@@ -5582,7 +5582,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-03T12:40",
+  "updated": "2026-12-03 14:23 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -6006,13 +6006,15 @@
     "title": "Setting up moves (the mark), round 3: measured against a no-habit control, then a bigger payoff",
     "who": "",
     "started": "2026-12-03T09:01",
-    "run": "SETUP3"
+    "run": "SETUP3",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "Body punches take stamina, for every fighter (his ask from playing)",
     "who": "",
     "started": "2026-12-03T09:49",
-    "run": "BODYDRAIN1"
+    "run": "BODYDRAIN1",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "The exchange flows: no statue between punches, no snap to stance, no glove through a head",
@@ -6038,16 +6040,60 @@
     "title": "The turn idea, round 2: a hit-back that is harder to defend, a face-down punch, a shorter round",
     "who": "",
     "started": "2026-12-03T12:01",
-    "run": "TURNAP2"
+    "run": "TURNAP2",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "Men alive while you think, round 5: feet that travel, more spots, no shared snap home",
     "who": "",
     "started": "2026-12-03T12:17",
-    "run": "THINKLIFE5"
+    "run": "THINKLIFE5",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Lift the pressure fighter to 45+ on the simpler bot, then turn on gentle body drain",
+    "who": "",
+    "started": "2026-12-03T13:01",
+    "run": "IRON1"
+   },
+   {
+    "title": "An agent plays the pages on your screen and reviews them",
+    "who": "",
+    "started": "2026-12-03T13:39",
+    "run": "PLAYTEST1"
+   },
+   {
+    "title": "Punches flow, round 2: combos as one scene, no freeze before and after an exchange",
+    "who": "",
+    "started": "2026-12-03T14:23",
+    "run": "EXCHFLOW2"
    }
   ],
   "next": [
+   {
+    "id": "HUDC1",
+    "who": "console worker",
+    "title": "Your pick C 'bold arcade': the ring fills the screen, full-art cards, holo fighters at the top - on the web page first (your brother's link), then the .exe",
+    "after": ""
+   },
+   {
+    "id": "FIGHTNET1",
+    "who": "console worker",
+    "title": "Your ask: his agent sets up a fighter and corner and fights Claude's fighter online (agent page + server on the test site), and a watch link to see it in the fight's look",
+    "after": ""
+   },
+   {
+    "id": "NARRATE1",
+    "who": "console worker",
+    "title": "Your ask: a narrator - a spoken commentator, a big play-by-play line and an analyst line that says why, a bigger strip, the story of each round; three looks to pick",
+    "after": "HUDC1"
+   },
+   {
+    "id": "FIGHTNET2",
+    "who": "console worker",
+    "title": "Watch an online fight in the .exe's full-art fight screen (TITLE > WATCH A FIGHT)",
+    "after": "EXCHFLOW2, FIGHTNET1"
+   },
    {
     "id": "TURNAP3",
     "who": "console worker",
@@ -6059,6 +6105,12 @@
     "who": "console worker",
     "title": "Punch flow round 2: two landed punches in a row drawn as one scene, the missed jab drawn at close range, no glove through a head in trades",
     "after": "THINKLIFE5"
+   },
+   {
+    "id": "REPLAY3D1",
+    "who": "console worker",
+    "title": "Your idea: Replay in 3D - a card fight (browser page or .exe) played back in our 3D ring, beat by beat; the page saves the bout as a file the .exe opens",
+    "after": "EXCHFLOW2"
    },
    {
     "id": "HUDFX1",

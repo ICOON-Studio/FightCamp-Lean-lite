@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { matchHandle } from './match_server.mjs';
+import { f4Handle } from './f4_server.mjs';   // FIGHTNET1 (S597): the card fight online, /api/f4/ (agents and people; the rules run here)
 
 const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
 const PORT = Number(process.env.PORT || 8790), ROOT = path.resolve(process.env.GAME_ROOT || path.join(here, '..')), DATA = path.resolve(process.env.GATE_DATA || path.join(here, 'data'));
@@ -20,7 +21,9 @@ const SECRET = process.env.GATE_SECRET || ''; if (!SECRET && process.env.RENDER)
 const KEY = SECRET || crypto.randomBytes(24).toString('hex'), SALT = 'punchers-chance-test';
 fs.mkdirSync(DATA, { recursive: true });
 const TESTERS = JSON.parse(fs.readFileSync(path.join(here, 'testers.json'), 'utf8'));
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.ogg': 'audio/ogg', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
+// S597: the page a tester lands on after sign-in - the card fight (owner: a link his brother plays with full art)
+const HOME = '/' + (process.env.HOME_PAGE || 'fight4.html');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.ogg': 'audio/ogg', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
 const HIDDEN = [/^tools\//i, /^site\//i, /(^|\/)\./, /^(switch|index|body)\.html$/i, /\.import$/i, /^(render\.yaml|package\.json|README\.md)$/i];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), now = () => new Date().toISOString();
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex'), sign = (s) => crypto.createHmac('sha256', KEY).update(s).digest('hex').slice(0, 32);
@@ -64,18 +67,19 @@ http.createServer(async (req, res) => { try {
   if (rel === '_signin' && req.method === 'POST') { const t = tries.get(ip) || { n: 0, at: Date.now() }; if (Date.now() - t.at > 60000) { t.n = 0; t.at = Date.now(); } t.n++; tries.set(ip, t); if (t.n > 5) return signIn(res, 'Too many tries. Wait a minute.');
     const f = await form(req), email = String(f.get('email') || '').trim().toLowerCase().slice(0, 120), code = String(f.get('code') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, ''), who = TESTERS.find((x) => x.hash === sha(SALT + code));
     if (!who || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return signIn(res, 'That code or email is not right.');
-    add('signins.jsonl', { time: now(), label: who.label, email }); return send(res, 303, 'text/plain', 'ok', { Location: '/online.html', 'Set-Cookie': cookie({ label: who.label, email, agreed: '', exp: Date.now() + 30 * 86400000 }) }); }
+    add('signins.jsonl', { time: now(), label: who.label, email }); return send(res, 303, 'text/plain', 'ok', { Location: HOME, 'Set-Cookie': cookie({ label: who.label, email, agreed: '', exp: Date.now() + 30 * 86400000 }) }); }
   const me = read(req);
   if (!me) return rel.startsWith('api/') ? send(res, 401, 'application/json', JSON.stringify({ error: 'sign in first: open the game page' })) : signIn(res, '');
-  if (rel === '_agree' && req.method === 'POST') { const f = await form(req); if (f.get('hash') !== n.hash) return send(res, 303, 'text/plain', 'ok', { Location: '/online.html' });
-    add('agreed.jsonl', { time: now(), label: me.label, email: me.email, version: n.version, hash: n.hash }); return send(res, 303, 'text/plain', 'ok', { Location: '/online.html', 'Set-Cookie': cookie({ ...me, agreed: n.hash }) }); }
+  if (rel === '_agree' && req.method === 'POST') { const f = await form(req); if (f.get('hash') !== n.hash) return send(res, 303, 'text/plain', 'ok', { Location: HOME });
+    add('agreed.jsonl', { time: now(), label: me.label, email: me.email, version: n.version, hash: n.hash }); return send(res, 303, 'text/plain', 'ok', { Location: HOME, 'Set-Cookie': cookie({ ...me, agreed: n.hash }) }); }
   if (rel === '_signout') return send(res, 303, 'text/plain', 'ok', { Location: '/', 'Set-Cookie': 'pc=; Path=/; Max-Age=0' });
   const okd = me.agreed === n.hash;
+  if (rel.startsWith('api/f4/')) return okd ? f4Handle(req, res) : send(res, 403, 'application/json', JSON.stringify({ error: 'agree to the notice first: open the game page' }));
   if (rel.startsWith('api/')) return okd ? matchHandle(req, res) : send(res, 403, 'application/json', JSON.stringify({ error: 'agree to the notice first: open the game page' }));
   if (rel === 'owner/log') return (TESTERS.find((t) => t.label === me.label) || {}).owner ? ownerLog(res, url) : page(res, 403, "Puncher's chance", '<h1>Not yours</h1><p>This page is for the owner.</p>');
-  if (rel === '') return send(res, 302, 'text/plain', 'ok', { Location: '/online.html' });
+  if (rel === '') return send(res, 302, 'text/plain', 'ok', { Location: HOME });
   const file = path.resolve(ROOT, rel), ext = path.extname(file).toLowerCase(), inside = file.startsWith(ROOT + path.sep);
-  if (!inside || !TYPES[ext] || HIDDEN.some((h) => h.test(rel.replace(/\\/g, '/'))) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return page(res, 404, "Puncher's chance", '<h1>Not here</h1><p><a href="/online.html">To the ring</a></p>');
+  if (!inside || !TYPES[ext] || HIDDEN.some((h) => h.test(rel.replace(/\\/g, '/'))) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return page(res, 404, "Puncher's chance", `<h1>Not here</h1><p><a href="${HOME}">To the ring</a></p>`);
   if (!okd) { if (ext !== '.html') return send(res, 403, 'text/plain', 'agree to the notice first');
     return page(res, 200, "Puncher's chance - before you play", `<h1>Puncher's chance - before you play</h1><p>You are signed in as <b>${esc(me.email)}</b>.</p><pre>${esc(n.text)}</pre>
 <form method="post" action="/_agree"><input type="hidden" name="hash" value="${n.hash}"><button>I agree</button></form>`); }

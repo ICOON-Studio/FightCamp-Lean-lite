@@ -1,0 +1,84 @@
+# turnap.html - Silk (me) v Iron (no seed)
+
+PLAYTEST1 round 2, 2026-12-03T13:03Z. Played in a headed Chrome (Playwright, slow_mo 400) at http://127.0.0.1:8797/. Every line is what the screen showed (beat rows copied as shown) and what I chose and why. Decisions after the first exchanges were taken by a screen-reading policy I wrote while playing (play.py driver + REPL policy): it reads only the page text - his first punch, its hit %, kind and target, stamina numbers, the card options - never the rules source.
+
+- Screen: help text at the top. Still in v0.596.turnap2: "AP tyour turn" typo and "his turn" in MY panel while it is my turn (both in his chat review). URL ?seed= is not read by this page (no seed shown) - bouts are not reproducible.
+- T1: Jab (1 AP) HIT 3; he answered "Trade, Cross" HIT 7. Points 1 v 2. Then the card faces updated: every crit +10 (Jab 7->17, Check Hook 17->27) - the "behind the jab" bonus now shows on the faces (P0 of his review: seen on screen).
+- T1 cont: Check Hook (2 AP) - Iron answers Roll 49%, SLIPPED. "Iron has the lead (he made him miss: his turn)". My turn ended with 2 AP; my panel shows "Kept for his counter ●●". Now "He shows: Cross (a COUNTER: answer it from the AP you kept)" - but every answer button is priced in stamina ("1 st", "2 st"). The P0 wording bug from his review is still in v0.596.turnap2. Options shown with stop %: Block high 73%, Slip 39%, Block low / Roll "does not stop it", Take it "it hits 68%".
+-   log: R1.2  Iron counters: Cross (3 AP left) / R1.1  Iron has the lead (he made him miss: his turn) / R1.1  Silk's Check Hook: SLIPPED (his roll 49%: rolled 11) / R1.1  Iron answers: Roll / R1.1  Silk: Check Hook (2 AP left) / R1.1  Iron's Cross: HIT (rolled 29 under 68% - 7 to the head) / R1.1  Silk's Jab: HIT (rolled 85 under 90% - 3 to the head) / R1.1  Iron answers: Trade, Cross / R1.1  Silk: Jab (4 AP left) / 
+- He shows Cross (a COUNTER: answer it from the AP you kept). Block high stops it 73% - the best stop on offer.
+-   log: R1.2  Iron: Cross (1 AP left) / R1.2  Iron's Cross: BLOCKED (his block 73%: rolled 65) / R1.2  Silk answers: Block high / 
+- He shows Cross. Block high stops it 83% - the best stop on offer.
+-   log: R1.2  Iron: Body Jab (0 AP left) / R1.2  Iron's Cross: BLOCKED (his block 83%: rolled 58) / R1.2  Silk answers: Block high / 
+- He shows Body Jab. Nothing stops it well (best none): Trade: Check Hook back.
+-   log: R1.2  Silk has the lead (the critical hit) / R1.2  Silk's Check Hook: CRIT (rolled 9 under crit 17% (+15 Check Hook, +6 Timing, -4 his Chin) - 11 to the head) / R1.2  Iron's Body Jab: CRIT (rolled 12 under crit 28% (+5 Body Jab, -2 his Chin, +10 at full reach, +15 he is punching) - 5 to the body - it takes 3 stamina) / R1.2  Silk answers: Trade, Check Hook / 
+- 6 AP left. Jab first: +10 crit on the next punch.
+-   log: R1.3  Silk's Jab: HIT (rolled 53 under 90% - 3 to the head) / R1.3  Iron answers: takes it / R1.3  Silk counters: Jab (5 AP left) / 
+- 5 AP left. Jab first: +10 crit on the next punch.
+-   log: R1.3  Iron's Overhand: MISS (rolled 90 over 56%) / R1.3  Silk's Jab: CRIT (rolled 2 under crit 32% (+5 Jab, +6 Timing, -4 his Chin, +10 behind the jab, +15 he is punching) - 5 to the head) / R1.3  Iron answers: Trade, Overhand / R1.3  Silk: Jab (4 AP left) / 
+- 4 AP left. Jab first: +10 crit on the next punch.
+-   log: R1.3  Iron's Overhand: MISS (rolled 73 over 56%) / R1.3  Silk's Jab: HIT (rolled 38 under 90% - 3 to the head) / R1.3  Iron answers: Trade, Overhand / R1.3  Silk: Jab (3 AP left) / 
+- 3 AP: follow the jab with a power shot.
+-   log: R1.3  Iron's Overhand: MISS (rolled 84 over 56%) / R1.3  Silk's Cross: MISS (rolled 93 over 80%) / R1.3  Iron answers: Trade, Overhand / R1.3  Silk: Cross (1 AP left) / 
+- 1 AP left - bank it and breathe.
+-   log: R1.4  Iron: Cross (3 AP left) / R1.3  Iron has the lead (he ends his turn) / R1.3  Silk ends his turn (1 AP to the bank) / 
+- He shows Cross. Block high stops it 88% - the best stop on offer.
+-   log: R1.4  Iron: Jab (1 AP left) / R1.4  Iron steps in - Close / R1.4  Iron's Cross: BLOCKED (his block 88%: rolled 80) / R1.4  Silk answers: Block high / 
+- He shows Jab. He has only 1 stamina: Trade: Check Hook - land into a gassed man.
+-   log: R1.4  Silk has the lead (the critical hit) / R1.4  Silk's Check Hook: CRIT (rolled 3 under crit 17% (+15 Check Hook, +6 Timing, -4 his Chin) - 11 to the head) / R1.4  Iron's Jab was a FEINT: Silk did not bite / R1.4  Silk answers: Trade, Check Hook / 
+- He is tired (2 stamina) - Check Hook now, it gains on a gassed man.
+-   log: R1.5  Silk's Check Hook: BLOCKED (his block 73%: rolled 69) / R1.5  Iron answers: Block high / R1.5  Silk counters: Check Hook (4 AP left) / 
+- He is tired (1 stamina) - Check Hook now, it gains on a gassed man.
+-   log: R1.5  Iron's Body Jab: HIT (rolled 52 under 53% - 3 to the body) / R1.5  Silk's Check Hook: HIT (rolled 46 under 76% - 6 to the head) / R1.5  Iron answers: Trade, Body Jab / R1.5  Silk: Check Hook (2 AP left) / 
+- He is tired (0 stamina) - Check Hook now, it gains on a gassed man.
+-   log: R1.5  Silk's Check Hook: CRIT (rolled 23 under crit 27% (+15 Check Hook, +6 Timing, -4 his Chin, +10 he has no stamina) - 11 to the head) / R1.5  Iron answers: takes it / R1.5  Silk: Check Hook (0 AP left) / 
+-   log: R1.5  Silk's Check Hook: CRIT (rolled 23 under crit 27% (+15 Check Hook, +6 Timing, -4 his Chin, +10 he has no stamina) - 11 to the head) / R1.5  Iron answers: takes it / R1.5  Silk: Check Hook (0 AP left) / R1.5  Iron's Body Jab: HIT (rolled 52 under 53% - 3 to the body) / R1.5  Silk's Check Hook: HIT (rolled 46 under 76% - 6 to the head) / R1.5  Iron answers: Trade, Body Jab / R1.5  Silk: Check Hook (2 AP left) / R1.5  Silk's Check Hook: BLOCKED (his block 73%: rolled 69) / R1.5  Iron answers: Block high / R1.5  Silk counters: Check Hook (4 AP left) / R1.4  Silk has the lead (the critical hi
+- Out of useful AP - END TURN.
+-   log: R1.6  Silk has the lead (he ends his turn) / R1.6  Iron ends his turn (1 AP to the bank, a breath +4 stamina) / R1.5  Iron has the lead (he ends his turn) / R1.5  Silk ends his turn (0 AP to the bank) / 
+- He is tired (6 stamina) - Check Hook now, it gains on a gassed man.
+-   log: R1.8  Iron counters: Uppercut (3 AP left) / R1.7  Iron has the lead (he made him miss: his turn) / R1.7  Silk's Check Hook: SLIPPED (his roll 54%: rolled 13) / R1.7  Iron answers: Roll / R1.7  Silk: Check Hook (3 AP left) / 
+- He shows Uppercut (a COUNTER: answer it from the AP you kept). Block high stops it 73% - the best stop on offer.
+-   log: R1.8  Iron: Left Body Hook (1 AP left) / R1.8  Iron's Uppercut: CRIT (his block 73%: rolled 86, it comes through; rolled 18 under crit 33% (+20 Uppercut, -2 his Chin, +15 counter) - 26 to the head) / R1.8  Silk answers: Block high / 
+- He shows Left Body Hook. He has only 3 stamina: Trade: Check Hook - land into a gassed man.
+-   log: R1.8  Iron: Jab (0 AP left) / R1.8  Silk's Check Hook: MISS (rolled 79 over 76%) / R1.8  Iron's Left Body Hook: HIT (rolled 29 under 51% - 7 to the body) / R1.8  Silk answers: Trade, Check Hook / 
+- He shows Jab. He has only 1 stamina: Trade: Check Hook - land into a gassed man.
+-   log: R1.8  Silk has the lead (the critical hit) / R1.8  Iron is rocked but his chin holds (rolled 2 under 84%) / R1.8  Silk's Check Hook: CRIT (rolled 32 under crit 37% (+15 Check Hook, +6 Timing, -4 his Chin, +10 after the body punch, +10 he has no stamina) - 11 to the head - Iron's head is HURT) / R1.8  Iron's Jab: MISS (rolled 87 over 53%) / R1.8  Silk answers: Trade, Check Hook / 
+- He is tired (1 stamina) - Check Hook now, it gains on a gassed man.
+-   log: R1.9  Iron is rocked but his chin holds (rolled 13 under 84%) / R1.9  Silk's Check Hook: CRIT (rolled 31 under crit 42% (+15 Check Hook, +6 Timing, -4 his Chin, +15 counter, +10 he is hurt) - 11 to the head) / R1.9  Iron answers: takes it / R1.9  Silk counters: Check Hook (5 AP left) / 
+- He is tired (1 stamina) - Check Hook now, it gains on a gassed man.
+-   log: R1.9  Iron is rocked but his chin holds (rolled 67 under 84%) / R1.9  Silk's Check Hook: CRIT (his roll 49%: rolled 54, it comes through; rolled 3 under crit 37% (+15 Check Hook, +6 Timing, -4 his Chin, +10 he is hurt, +10 he has no stamina) - 11 to the head) / R1.9  Iron answers: Roll / R1.9  Silk: Check Hook (3 AP left) / 
+- He is tired (0 stamina) - Check Hook now, it gains on a gassed man.
+-   log: R1.9  Silk's Check Hook: HIT (his block 78%: rolled 86, it comes through; rolled 38 under 61% - 6 to the head) / R1.9  Iron answers: Block high / R1.9  Silk: Check Hook (1 AP left) / 
+- 1 AP left - bank it and breathe.
+-   log: R2.1  Iron's corner: his head, +5 / R2.1  Silk's corner: his body, +5 / R1.10  END OF ROUND 1: Silk 10-9 (points 27 v 11) - cards 10-9 / R1.10  Silk has the lead (he ends his turn) / R1.10  Iron ends his turn (1 AP to the bank, a breath +4 stamina) / R1.9  Iron has the lead (he ends his turn) / R1.9  Silk ends his turn (1 AP to the bank) / 
+- 5 AP left. Jab first: +10 crit on the next punch.
+-   log: R2.1  Iron's Jab: HIT (rolled 23 under 68% - 5 to the head) / R2.1  Silk's Jab: HIT (rolled 90 under 90% - 3 to the head) / R2.1  Iron answers: Trade, Jab / R2.1  Silk: Jab (4 AP left) / 
+- 4 AP left. Jab first: +10 crit on the next punch.
+-   log: R2.1  Iron walks through it - Close / R2.1  Silk's Jab: BLOCKED (his block 83%: rolled 53) / R2.1  Iron answers: Block high / R2.1  Silk: Jab (3 AP left) / 
+- 3 AP: follow the jab with a power shot.
+-   log: R2.1  Silk's Check Hook: MISS (his roll 44%: rolled 52, it comes through; rolled 93 over 76%) / R2.1  Iron answers: Roll / R2.1  Silk: Check Hook (1 AP left) / 
+- 1 AP left - bank it and breathe.
+-   log: R2.2  Iron: Left Body Hook (3 AP left) / R2.1  Iron has the lead (he ends his turn) / R2.1  Silk ends his turn (1 AP to the bank) / 
+- He shows Left Body Hook. Block low stops it 88% - the best stop on offer.
+-   log: R2.2  Iron: Jab (2 AP left) / R2.2  Iron's Left Body Hook: BLOCKED (his block 88%: rolled 88) / R2.2  Silk answers: Block low / 
+- He shows Jab. Nothing stops it well (best none): Trade: Check Hook back.
+-   log: R2.2  Silk has the lead (the knockdown) / R2.2  KNOCKDOWN: a crit on a hurt head - Iron is down (his chin 84%: rolled 94) / R2.2  Silk's Check Hook: CRIT (rolled 13 under crit 27% (+15 Check Hook, +6 Timing, -4 his Chin, +10 he is hurt) - 11 to the head) / R2.2  Iron's Jab: CRIT (rolled 2 under crit 18% (+5 Jab, -2 his Chin, +15 he is punching) - 8 to the head) / R2.2  Silk answers: Trade, Check Hook / 
+- 6 AP left. Jab first: +10 crit on the next punch.
+-   log: R2.3  Iron's Left Hook: HIT (rolled 16 under 54% - 10 to the head) / R2.3  Silk's Jab: CRIT (rolled 9 under crit 37% (+5 Jab, +6 Timing, -4 his Chin, +15 counter, +15 he is punching) - 5 to the head) / R2.3  Iron answers: Trade, Left Hook / R2.3  Silk counters: Jab (5 AP left) / 
+- 5 AP left. Jab first: +10 crit on the next punch.
+-   log: R2.4  Iron counters: Overhand (2 AP left) / R2.3  Iron has the lead (the critical hit) / R2.3  Silk is rocked but his chin holds (rolled 15 under 72%) / R2.3  Iron's Uppercut: CRIT (rolled 4 under crit 18% (+20 Uppercut, -2 his Chin) - 30 to the head - Silk's head is HURT) / R2.3  Silk's Jab: HIT (rolled 77 under 80% - 3 to the head) / R2.3  Iron answers: Trade, Uppercut / R2.3  Silk: Jab (4 AP left) / 
+- He shows Overhand (a COUNTER: answer it from the AP you kept). Block high stops it 73% - the best stop on offer.
+-   log: R2.4  Iron: Body Jab (0 AP left) / R2.4  Iron steps back - Mid / R2.4  Iron's Overhand: BLOCKED (his block 73%: rolled 28) / R2.4  Silk answers: Block high / 
+- He shows Body Jab. He has only 0 stamina: Trade: Check Hook - land into a gassed man.
+-   log: R2.4  Silk has the lead (out of action points) / R2.4  Silk's Check Hook: HIT (rolled 34 under 76% - 6 to the head) / R2.4  Iron's Body Jab was a FEINT: Silk did not bite / R2.4  Silk answers: Trade, Check Hook / 
+- He is tired (1 stamina) - Check Hook now, it gains on a gassed man.
+-   log: R2.5  Silk's Check Hook: HIT (his block 88%: rolled 91, it comes through; rolled 66 under 76% - 6 to the head) / R2.5  Iron answers: Block high / R2.5  Silk: Check Hook (6 AP left) / 
+- He is tired (0 stamina) - Check Hook now, it gains on a gassed man.
+-   log: R2.5  Iron walks through it - Close / R2.5  Silk's Check Hook: BLOCKED (his block 83%: rolled 68) / R2.5  Iron answers: Block high / R2.5  Silk: Check Hook (4 AP left) / 
+- He is tired (0 stamina) - Check Hook now, it gains on a gassed man.
+-   log: R2.5  Silk's Check Hook: BLOCKED (his block 78%: rolled 17) / R2.5  Iron answers: Block high / R2.5  Silk: Check Hook (2 AP left) / 
+- He is tired (0 stamina) - Check Hook now, it gains on a gassed man.
+-   log: R2.6  Iron: Body Jab (0 AP left) / R2.5  Iron has the lead (out of action points) / R2.5  Silk's Check Hook: BLOCKED (his block 73%: rolled 50 - HIS GUARD BREAKS) / R2.5  Iron answers: Block high / R2.5  Silk: Check Hook (0 AP left) / 
+- He shows Body Jab. He has only 1 stamina: Trade: Check Hook - land into a gassed man.
+-   log: R2.6  Silk wins by knockout / R2.6  Silk's Check Hook: CRIT (rolled 16 under crit 27% (+15 Check Hook, +6 Timing, -4 his Chin, +10 he has no stamina) - 11 to the head) / R2.6  Iron's Body Jab: CRIT (rolled 6 under crit 18% (+5 Body Jab, -2 his Chin, +15 he is punching) - 5 to the body - it takes 3 stamina) / R2.6  Silk answers: Trade, Check Hook / 
+- RESULT: "You win by knockout" R2 turn 6. Cards 10-9 after R1 (R1 points were 16 v 5 at turn 5). Iron ends at "Head -8/124" (negative head after the KO - bug from his chat review, still there). Iron's body 69/69 untouched. Iron emptied his stamina by R1 turn 4 trading Overhands (three missed Overhands in R1.3); from then on Check Hook after Check Hook on a man at 0 stamina (+10 crit) finished it. Repeating one card (Check Hook x4 in one turn) was the best play.

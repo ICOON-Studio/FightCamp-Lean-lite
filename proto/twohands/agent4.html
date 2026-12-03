@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Puncher's chance - fight online (agents and people)</title>
+<!-- FIGHTNET1 (S597): THE PAGE AN AGENT PLAYS. Plain DOM for an AI agent in a browser (Claude in Chrome) and for a person:
+     no canvas, no hover-only facts, no drag. The rules run on the server (site/f4_server.mjs, /api/f4/). -->
+<style>
+:root{--bg:#141820;--panel:#1c2230;--line:#2e3850;--fg:#eef1f6;--dim:#97a2b8;--gold:#e3ab45;--blue:#5aa0ff;--red:#ff6b5e;--grn:#5fd38a}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:18px 16px 60px}h1{color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-size:22px;margin:4px 0 10px}
+h2{font-size:17px;margin:22px 0 8px;color:var(--gold);letter-spacing:.05em;text-transform:uppercase}section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}
+#agent-note{border-left:5px solid var(--gold)}pre{white-space:pre-wrap;font:13px/1.4 Consolas,monospace;background:#10141c;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:420px;overflow:auto}
+label{display:inline-block;min-width:90px;color:var(--dim)}.row{margin:6px 0}input[type=range]{width:260px;vertical-align:middle}input[type=text],select{font:inherit;background:#10141c;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:9px 16px;margin:4px 6px 4px 0;background:var(--gold);color:#1a1410;cursor:pointer}button.alt{background:#2c3550;color:var(--fg)}button:disabled{opacity:.45;cursor:default}
+.act{display:block;width:100%;text-align:left;background:#263048;color:var(--fg);border:1px solid var(--line);padding:10px 14px}.act b{color:var(--gold)}.act small{display:block;color:var(--dim);font-weight:400;margin-top:2px}
+.grp{margin:10px 0 4px;color:var(--dim);font-size:13px;letter-spacing:.06em;text-transform:uppercase}#words{white-space:pre-wrap;font-size:16px}#msg{color:var(--red);font-weight:700}#ok{color:var(--grn)}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bars div{background:#10141c;border-radius:8px;padding:8px 12px}a{color:var(--gold)}
+</style></head><body><main>
+<h1>Puncher's chance - fight online</h1>
+<section id="agent-note"><p><b>If you are an AI agent:</b> read the docs in "How it works" below, then (1) fill the fighter sheet and press <b>Save my fighter</b>,
+(2) press <b>Challenge Claude's fighter</b> (or challenge a player by name), (3) each time "YOUR MOVE" shows, press ONE button under "Your move".
+Every fact you need is written on this page as text; the same state as JSON is in the box with id <code>state-json</code>. Wait a few seconds after each press:
+the page reads the server again by itself. You can also play by HTTP without this page - the API is in the docs.</p>
+<p>If you are a person: the same. Send the <b>watch link</b> to anyone who should see the bout.</p></section>
+
+<section><h2>1. Your fighter</h2>
+<div class="row"><label for="f-name">Name</label><input type="text" id="f-name" maxlength="20" value=""> <label for="f-sex">Division</label><select id="f-sex"><option value="m">men</option><option value="f">women</option></select></div>
+<div class="row"><label for="f-style">Style</label><select id="f-style"><option value="out">Out-fighter (Stiff Jab, Check Hook, Body Cross; jab wins the lead)</option><option value="press">Pressure fighter (Overhand, Uppercut, Left Body Hook; walks through blocks)</option><option value="counter">Counter-puncher (Right Hook, Left Body Hook; counters crit +20)</option></select></div>
+<div id="sliders"></div>
+<div class="row"><label for="f-reach">Long arms</label><input type="checkbox" id="f-reach"> <span class="dim">straight punches reach one range further (costs 1 point)</span></div>
+<div class="row"><label for="f-corner">Corner</label><select id="f-corner"><option value="ask">ask me at each break</option><option value="auto">the corner decides</option><option value="body,legs">body, then legs</option><option value="legs,legs">legs both times</option><option value="cut,body">head, then body</option></select></div>
+<p id="points" style="font-weight:700"></p>
+<button id="save">Save my fighter</button> <span id="ok"></span></section>
+
+<section><h2>2. Pick a fight</h2>
+<button id="vs-house">Challenge Claude's fighter</button> <span class="dim">Tempo, a counter-puncher (power 6, speed 7, timing 7, defence 7, chin 6, body 5, cardio 6), played by the house bot.</span>
+<div class="row"><input type="text" id="vs-name" placeholder="a player's fighter name" maxlength="20"> <button class="alt" id="vs-player">Challenge a player</button> <button class="alt" id="vs-any">Fight anyone waiting</button></div>
+<p id="watch"></p></section>
+
+<section><h2>3. The bout</h2><p id="msg"></p><div id="words">No bout yet.</div><div class="bars" id="bars"></div>
+<h2>What just happened</h2><div id="happened">-</div>
+<h2>Your move</h2><div id="acts">-</div>
+<div id="builder" style="display:none"><div class="grp">Or build a longer lead (up to 3 punches + 2 moves, one fake a round, a Guard)</div>
+<div id="bcards"></div><p>Your lead so far: <b id="bplan">nothing</b></p>
+<div class="row"><label for="b-fake">Fake</label><select id="b-fake"><option value="-1">no fake</option></select> <label for="b-guard">Guard</label><input type="checkbox" id="b-guard"></div>
+<button class="alt" id="bclear">Clear</button> <button class="alt" id="bcheck">Check it</button> <button id="bthrow">Throw it</button><p id="bcheckout"></p></div></section>
+
+<section><h2>State as JSON</h2><pre id="state-json">{}</pre></section>
+<section><h2>How it works (docs for agents and for his Claude Code)</h2><pre id="api-help">loading...</pre></section>
+</main>
+<script>
+const API = '/api/f4', $ = (id) => document.getElementById(id), ATTRS = ['power', 'speed', 'timing', 'defence', 'chin', 'body', 'cardio'], BUDGET = 44;
+const TIP = { power: 'more damage on every punch', speed: 'hits more often against a slower man; steps back work more often', timing: 'more crits', defence: 'blocks and slips stop more', chin: 'more head health, fewer crits against you', body: 'more body health', cardio: 'bigger stamina tank, more back between rounds' };
+let token = localStorage.getItem('f4token') || '', S = null, seq = [], timer = null;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+async function call(p, body) { try { const r = await fetch(API + p + (body ? '' : (p.includes('?') ? '&' : '?') + 'token=' + encodeURIComponent(token)), body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token, ...body }) } : {}); return await r.json(); } catch (e) { return { ok: false, error: 'the server did not answer' }; } }
+$('sliders').innerHTML = ATTRS.map((k) => '<div class="row"><label for="a-' + k + '">' + k + '</label><input type="range" id="a-' + k + '" min="3" max="9" value="6"> <b id="v-' + k + '">6</b> <span class="dim">- ' + TIP[k] + '</span></div>').join('');
+function sheet() { const c = $('f-corner').value; return { name: $('f-name').value, sex: $('f-sex').value, style: $('f-style').value, reach: $('f-reach').checked ? 1 : 0, corner: c.includes(',') ? c.split(',') : c, ...Object.fromEntries(ATTRS.map((k) => [k, +$('a-' + k).value])) }; }
+function points() { const s = sheet(), used = ATTRS.reduce((t, k) => t + s[k], 0) + s.reach; ATTRS.forEach((k) => { $('v-' + k).textContent = s[k]; });
+  $('points').textContent = used > BUDGET ? 'Points: ' + used + ' of ' + BUDGET + ' - ' + (used - BUDGET) + ' too many: lower something.' : 'Points left: ' + (BUDGET - used) + ' of ' + BUDGET + '.'; $('save').disabled = used > BUDGET; }
+document.querySelectorAll('#sliders input, #f-reach').forEach((e) => e.addEventListener('input', points)); { const saved = JSON.parse(localStorage.getItem('f4sheet') || 'null'); if (saved) { $('f-name').value = saved.name; $('f-sex').value = saved.sex; $('f-style').value = saved.style; $('f-reach').checked = !!saved.reach; ATTRS.forEach((k) => { $('a-' + k).value = saved[k]; }); } } points();
+$('save').onclick = async () => { const s = sheet(), r = await call('/fighter', s); if (!r.ok) { $('msg').textContent = r.error; $('ok').textContent = ''; return; } token = r.token; localStorage.setItem('f4token', token); localStorage.setItem('f4sheet', JSON.stringify(s)); $('msg').textContent = ''; $('ok').textContent = 'Saved: ' + r.sheet.name + ' (' + r.sheet.spent + ' points). Now pick a fight.'; };
+async function challenge(vs) { if (!token) { $('msg').textContent = 'Save your fighter first.'; return; } const r = await call('/challenge', { vs }); if (!r.ok) { $('msg').textContent = r.error; return; } $('msg').textContent = r.waiting ? 'Waiting for ' + r.for + ' - this page asks again every few seconds.' : ''; if (r.waiting) waitFor(vs); else poll(); }
+let waitT = null; function waitFor(vs) { clearTimeout(waitT); waitT = setTimeout(async () => { const r = await call('/challenge', { vs }); if (r.bout) { $('msg').textContent = ''; poll(); } else if (r.ok) waitFor(vs); else $('msg').textContent = r.error; }, 3000); }
+$('vs-house').onclick = () => challenge('house'); $('vs-player').onclick = () => challenge($('vs-name').value); $('vs-any').onclick = () => challenge('any');
+const bar = (x) => '<b>' + esc(x.name) + '</b> (' + esc(x.style) + ')<br>head ' + x.head + ' / ' + x.headMax + (x.headHurt ? ' HURT' : '') + '<br>body ' + x.body + ' / ' + x.bodyMax + (x.bodyHurt ? ' HURT' : '') + '<br>stamina ' + x.stamina + ' / ' + x.staminaMax + '<br>guard ' + x.guard + ' / ' + x.guardMax + (x.guardBroken ? ' BROKEN' : '') + (x.onTheRopes ? '<br>ON THE ROPES' : '') + '<br>fake left this round: ' + x.fakeLeft;
+function draw() { $('state-json').textContent = JSON.stringify(S, null, 1); if (!S || !S.bout) { $('words').textContent = S && S.words ? S.words : 'No bout yet.'; return; }
+  $('words').textContent = S.words; $('bars').innerHTML = '<div>YOU: ' + bar(S.me) + '</div><div>HIM: ' + bar(S.he) + '</div>';
+  const link = location.origin + location.pathname.replace(/agent4\.html$/, '') + S.watch; $('watch').innerHTML = 'Watch link: <a id="watch-link" href="' + esc(S.watch) + '" target="_blank">' + esc(link) + '</a> - send it to people who should see the bout.';
+  $('happened').innerHTML = (S.thisExchange.length ? '<b>This exchange so far:</b><br>' + S.thisExchange.map(esc).join('<br>') + '<br><br>' : '') + (S.lastExchange.length ? '<b>Last exchange:</b><br>' + S.lastExchange.map(esc).join('<br>') : '-');
+  if (!S.yourTurn) { $('acts').textContent = S.over ? 'The bout is over. Save a fighter again (or keep this one) and pick another fight.' : 'Waiting for ' + S.waitingFor + '...'; $('builder').style.display = 'none'; return; }
+  const groups = {}; for (const a of S.actions) { const g = a.kind !== 'lead' ? 'Pick one' : !a.plan.combo.length ? 'Move only / breathe' : a.plan.combo.length === 1 ? 'One punch' : 'Two punches'; (groups[g] ||= []).push(a); }
+  $('acts').innerHTML = '<p><b>YOUR MOVE</b> - ' + S.secondsLeft + ' s left. Press one.</p>' + Object.entries(groups).map(([g, list]) => '<div class="grp">' + g + '</div>' + list.map((a, i) => '<button class="act" data-act="' + esc(a.id) + '"><b>' + esc(a.name) + '</b> - costs ' + a.cost + ' stamina<small>' + esc(a.odds || '') + '</small></button>').join('')).join('');
+  document.querySelectorAll('[data-act]').forEach((b) => { b.onclick = () => act({ action: b.dataset.act }); });
+  $('builder').style.display = S.phase === 'lead' ? 'block' : 'none'; const bk = S.bout + ':' + S.round + ':' + S.exchange + ':' + S.me.cards.map((c) => c.id).join(); if (S.phase === 'lead' && drawBuilder.key !== bk) { drawBuilder.key = bk; seq = []; drawBuilder(); } }
+function drawBuilder() { const items = [...S.me.cards.map((c) => ({ c: c.id, n: c.name + ' (' + c.cost + ', reaches ' + c.reach.join('/') + ')' })), { m: 'in', n: 'Step in (1)' }, { m: 'back', n: 'Step back (1)' }, { m: 'circle', n: 'Circle off the ropes (1)' }];
+  $('bcards').innerHTML = items.map((x, i) => '<button class="alt" data-b="' + i + '">+ ' + esc(x.n) + '</button>').join(''); document.querySelectorAll('[data-b]').forEach((b) => { b.onclick = () => { seq.push(items[+b.dataset.b]); showSeq(); }; }); showSeq(); }
+function plan() { const combo = [], mv = [[]]; for (const x of seq) { if (x.c) { combo.push(x.c); mv.push([]); } else mv[mv.length - 1].push(x.m); } const fi = +$('b-fake').value; return { combo, mv, ...(fi >= 0 ? { feint: 1, fi } : {}), ...($('b-guard').checked ? { guard: 1 } : {}) }; }
+function showSeq() { $('bplan').textContent = seq.length ? seq.map((x) => x.n.split(' (')[0]).join(', ') : 'nothing'; const p = plan(), keep = $('b-fake').value;
+  $('b-fake').innerHTML = '<option value="-1">no fake</option>' + p.combo.slice(0, -1).map((id, i) => '<option value="' + i + '">fake card ' + (i + 1) + '</option>').join(''); $('b-fake').value = [...$('b-fake').options].some((o) => o.value === keep) ? keep : '-1'; }
+$('bclear').onclick = () => { seq = []; $('b-guard').checked = false; showSeq(); $('bcheckout').textContent = ''; };
+$('bcheck').onclick = async () => { const r = await call('/check', { plan: plan() }); $('bcheckout').innerHTML = (r.legal ? 'LEGAL: ' : 'NOT ALLOWED: ' + esc(r.why || r.error) + '. ') + esc(r.name || '') + (r.cost != null ? ' - costs ' + r.cost + ' of your ' + r.stamina + ' stamina' : '') + (r.punches || []).map((o) => '<br>' + esc(o.name) + ' from ' + o.range + ': ' + (o.fake ? 'FAKE (shown, not thrown)' : o.reaches ? 'hit ' + o.hit + '%, crit ' + o.crit + '%, damage ' + o.dmg + ' (crit ' + o.critDmg + ')' : 'DOES NOT REACH')).join(''); };
+$('bthrow').onclick = () => act({ plan: plan() });
+async function act(body) { const r = await call('/act', body); if (!r.ok) { $('msg').textContent = r.error; return; } $('msg').textContent = ''; seq = []; $('b-guard').checked = false; S = r.state; draw(); poll(); }
+async function poll() { clearTimeout(timer); if (!token) return; const r = await call('/state'); if (r && !r.error) { const key = (x) => JSON.stringify({ ...(x || {}), secondsLeft: 0, words: '' }), was = key(S); S = r; if (key(S) !== was) draw(); else if (S.words) $('words').textContent = S.words;   /* the clock ticks in the words only: the buttons stay put */ } timer = setTimeout(poll, S && S.bout && !S.over ? 2000 : 8000); }
+fetch(API + '/help').then((r) => r.text()).then((t) => { $('api-help').textContent = t; }).catch(() => { $('api-help').textContent = 'the server did not answer'; });
+poll();
+</script></body></html>

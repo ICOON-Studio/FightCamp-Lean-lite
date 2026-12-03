@@ -26,8 +26,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 GAME = HERE.parent
 SALT = "punchers-chance-test"
-PAGES = ["order.html", "online.html", "head.html", "kick.html", "punch.html", "wait.html", "scene.html", "changelog.html"]
-SCRIPTS = ["ring_ui.js", "body_ui.js", "strip_ui.js", "version.js", "online_ui.js", "scenes.js", "scene_ui.js", "clock_ui.js", "hand_ui.js", "vtable.json", "vtable_wait.json"]
+PAGES = ["fight4.html", "agent4.html", "watch4.html", "order.html", "online.html", "head.html", "kick.html", "punch.html", "wait.html", "scene.html", "changelog.html"]
+SCRIPTS = ["ring_ui.js", "body_ui.js", "strip_ui.js", "version.js", "online_ui.js", "scenes.js", "scene_ui.js", "clock_ui.js", "hand_ui.js", "vtable.json", "vtable_wait.json", "fx.js", "fight4_hud.js", "fight4_layers.js"]
+CORE = ["fight4_rules.mjs", "fight4_bots.mjs"]   # S597: the card fight's rules + house bot (ES modules)
 
 
 def main() -> None:
@@ -54,10 +55,14 @@ def main() -> None:
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(src, dst)
                 n += 1
+    shutil.rmtree(target / "core", ignore_errors=True)
+    (target / "core").mkdir()
+    for name in CORE:
+        shutil.copy2(GAME / "core" / name, target / "core" / name)
     (target / "tools").mkdir(exist_ok=True)
     shutil.copy2(HERE / "rules.mjs", target / "tools" / "rules.mjs")
     (target / "site").mkdir(exist_ok=True)
-    for name in ["public_server.mjs", "match_server.mjs", "notice.txt"]:
+    for name in ["public_server.mjs", "match_server.mjs", "f4_server.mjs", "notice.txt"]:   # f4_server: FIGHTNET1, the card fight online
         shutil.copy2(GAME / "site" / name, target / "site" / name)
     # the codes: kept on this PC only, hashed into the copy
     store = GAME / "site" / "data" / "tester_codes.json"

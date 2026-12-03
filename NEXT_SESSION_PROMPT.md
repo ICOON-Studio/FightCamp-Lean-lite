@@ -52,6 +52,11 @@ The browser pages are prototypes: turnap.html is his TURN IDEA's test bench, not
    launch AFTER IRON1 lands. PLAYTEST1 was restarted at ~14:15 (round 1 hung: Playwright's Chromium is not installed - it now drives the
    installed Chrome, channel="chrome").
 
+10. PLAYTEST1 LANDED 9d57d7264 (an agent played 5 bouts in a visible Chrome on his screen; driver ops/research/playtest1/play.py, reusable,
+   --headless flag): fight4 (the .exe's rules) - a TIRED man defends at full strength (blockP/slipP ignore stamina), a full block hands the
+   blocker the lead, a harder trade does not take it -> TASK_FIGHT4FIX1.md, queued after CARDS2. Display lies (strip feint/thrown labels,
+   stale side panel) listed there for the next screen task. TURNAP3 RUNNING (c54 at 15:06). Order on the rules file: IRON1 -> CARDS2 -> FIGHT4FIX1.
+
 ## OLDER: S596 day-1 handover (2 Dec ~19:10) - kept for its notes; the 3 Dec block above wins
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then `ops/research/S596_DIGEST.md` (every number).

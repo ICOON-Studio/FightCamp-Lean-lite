@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Puncher's chance - watch a bout</title>
+<!-- FIGHTNET1 (S597): WATCH IN THE HUD. watch4.html?bout=<id> draws a bout of the online card fight (site/f4_server.mjs) with the
+     card fight's look: the ring pictures (img/anim, the same runs as fight4.html), the bars, the announcer line (fight4_hud.js
+     ringside), the big moments (fx.js). It polls /api/f4/bout every 3 s; the server gives a live bout up to the end of the last
+     finished exchange (nothing of an open exchange leaks). When it ends: REPLAY. Read-only use of the fight4 modules. -->
+<style>
+:root{--bg:#0f1218;--panel:#161c28;--line:#2a3448;--txt:#eef1f6;--dim:#8f9ab0;--gold:#e3ab45;--blue:#5aa0ff;--red:#ff5d5d;--grn:#5fd38a}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:945px;transform-origin:0 0;color:var(--txt);font:16px/1.25 "Segoe UI",sans-serif;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#1b2337 0%,#0f1218 70%)}
+#top{position:absolute;left:0;right:0;top:0;height:120px;display:grid;grid-template-columns:1fr 360px 1fr;align-items:center;padding:0 40px;border-bottom:2px solid var(--line);background:#121826}
+.nm{font-size:34px;font-weight:900;letter-spacing:1px}.nm small{display:block;font-size:15px;font-weight:600;color:var(--dim);letter-spacing:2px;text-transform:uppercase}#nb{color:var(--blue)}#nr{color:var(--red);text-align:right}
+#mid{text-align:center}#mid .rd{font-size:14px;font-weight:900;letter-spacing:3px;color:var(--gold)}#mid .sc{font-size:44px;font-weight:900}#mid .sc span{font-size:13px;color:var(--dim);letter-spacing:2px;margin:0 14px;vertical-align:middle}#mid .ex{font-size:13px;color:var(--dim)}
+.plate{position:absolute;top:150px;width:520px;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:14px 18px}#pb{left:40px;border-top:5px solid var(--blue)}#pr{right:40px;border-top:5px solid var(--red)}
+.bar{margin:8px 0}.bar i{font-style:normal;font-size:12px;font-weight:900;letter-spacing:2px;color:var(--dim)}.bar b{float:right;font-size:14px}.bar .t{height:16px;background:#0b0e14;border-radius:8px;overflow:hidden;margin-top:3px}.bar .f{height:100%;transition:width .45s ease;border-radius:8px}
+.f.hd{background:linear-gradient(90deg,#c0392b,#ff6b5e)}.f.bd{background:linear-gradient(90deg,#b7791f,#f0b44a)}.f.st{background:linear-gradient(90deg,#d8a028,#ffe08a)}.f.gd{background:linear-gradient(90deg,#2d9b5a,#5fd38a)}
+.tags{min-height:26px;margin-top:6px}.tag{display:inline-block;font-size:12px;font-weight:900;letter-spacing:1px;padding:3px 8px;border-radius:6px;background:#4a1b1b;color:#ff9d95;margin:2px 4px 0 0}
+.sheet{margin-top:12px;font-size:14px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}.sheet b{color:var(--txt)}
+#ring{transform:scale(-.74,.74);transform-origin:50% 0;position:absolute;top:166px;left:650px;width:620px;height:296px;border-radius:16px;background:radial-gradient(ellipse at 50% 70%,#33405e 0%,#151b28 75%);border:2px solid var(--line);overflow:hidden}
+#ring img{position:absolute;left:105px;top:-62px;width:410px}#ring img.wide{left:-100px;width:820px}
+#range{position:absolute;top:392px;left:650px;width:620px;text-align:center;font-size:14px;font-weight:900;letter-spacing:3px;color:var(--gold)}
+#ringside{position:absolute;top:430px;left:650px;width:620px;min-height:70px;box-sizing:border-box;background:#121826;border:2px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:10px 14px}
+#ringside .rh{font-size:11px;font-weight:900;letter-spacing:2px;color:var(--gold)}#ringside .rs{font-size:19px;font-weight:700;margin-top:4px}
+#feed{position:absolute;left:650px;top:530px;width:620px;height:300px;box-sizing:border-box;overflow:hidden;background:#121826;border:2px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.45}
+#feed div{color:var(--dim)}#feed div.b{color:#a9cbff}#feed div.r{color:#ffb0a8}#feed div.big{color:var(--gold);font-weight:800}
+#status{position:absolute;left:0;right:0;bottom:0;height:90px;display:flex;align-items:center;justify-content:center;gap:24px;border-top:2px solid var(--line);background:#121826;font-size:20px;font-weight:800}
+#status button{font:inherit;font-size:18px;font-weight:900;border:0;border-radius:10px;padding:12px 30px;background:var(--gold);color:#1a1410;cursor:pointer;letter-spacing:2px}
+.live{color:var(--red);letter-spacing:3px}.live::before{content:'\25CF  '}
+</style></head><body><div id="stage">
+<div id="top"><div class="nm" id="nb">-<small></small></div><div id="mid"><div class="rd" id="rd">ROUND -</div><div class="sc"><b id="sb">0</b><span>CARDS</span><b id="sr">0</b></div><div class="ex" id="ex"></div></div><div class="nm" id="nr">-<small></small></div></div>
+<div class="plate" id="pb"></div><div class="plate" id="pr"></div>
+<div id="ring"><img id="aimg" alt=""></div><div id="range"></div>
+<div id="ringside"><div class="rh">RINGSIDE</div><div class="rs" id="rs">waiting for the first exchange</div></div>
+<div id="feed"></div>
+<div id="status"><span id="st">Loading the bout...</span><button id="replay" style="display:none">REPLAY</button></div>
+</div>
+<script src="fx.js"></script>
+<script type="module">
+import { TUNE, CARDS, RANGE_N } from './core/fight4_rules.mjs';
+import { ringside } from './fight4_hud.js';
+const $ = (id) => document.getElementById(id), Q = new URLSearchParams(location.search), ID = Q.get('bout') || '', SPEED = +(Q.get('speed') || 1), wait = (ms) => new Promise((r) => setTimeout(r, ms / SPEED));
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 945), st = $('stage').style; st.transform = 'scale(' + s + ')'; st.left = Math.max(0, (innerWidth - 1920 * s) / 2) + 'px'; } addEventListener('resize', fit); fit();
+const STYLE_N = { out: 'Out-fighter', press: 'Pressure fighter', counter: 'Counter-puncher' }, col = (k) => (k === 0 ? 'blue' : 'red');
+let B = null, RUNS = {}, CAM = null, seen = 0, busy = false, names = ['', ''], MAX = null, exLines = [];
+// ---- the ring pictures: the same runs and names as fight4.html (img/anim/frames.json) ----
+const FAM = { stiff: 'jab', jab: 'jab', cross: 'cross', bjab: 'body_jab', hook: 'lead_hook', check: 'lead_hook', rhook: 'rear_hook', bhook: 'body_hook', upper: 'rear_uppercut', over: 'overhand', bcross: 'body_cross' };
+const ALT = { slipped: 'missed', rolled: 'missed', short: 'missed', ko: 'landed' };
+function runFor(color, base, out, d) { const tries = []; for (const o of [out, ALT[out], 'landed'].filter(Boolean)) { const n = color + '_' + base + '_' + o; if (out !== 'short' && d <= 2) tries.push(n + '_r' + d); tries.push(n); } return tries.find((n) => RUNS[n]) || null; }
+const outOf = (e, nx) => (e.res === 'hit' || e.res === 'crit' ? (nx.kd || nx.end ? 'ko' : 'landed') : e.res === 'slipped' ? (CARDS[e.id].line === 'hook' ? 'rolled' : 'slipped') : e.res === 'miss' ? 'missed' : e.res);
+async function show(f, wide) { const a = $('aimg'), src = 'img/anim/' + f; if (a.classList.contains('wide') === !!wide) { a.src = src; return; }
+  const im = new Image(); im.src = src; try { await im.decode(); } catch (e) { /* a missing picture */ } im.id = 'aimg'; im.alt = ''; if (wide) im.className = 'wide'; $('aimg').replaceWith(im); }
+const warm = (fs) => Promise.race([Promise.all(fs.map((f) => { const im = new Image(); im.src = 'img/anim/' + f; return im.decode().catch(() => {}); })), new Promise((r) => setTimeout(r, 1500))]);
+async function playRun(r, fast) { const run = RUNS[r]; if (!run) { await wait(fast ? 0 : 350); return; } if (fast) { show(run.files[run.files.length - 1], /_ko|_getup|_knockdown/.test(r)); return; }
+  await warm(run.files); const wide = /_ko(_r\d)?$|_getup|_knockdown$/.test(r); for (let i = 0; i < run.files.length; i++) { await show(run.files[i], wide); await wait(wide ? 90 : 75); } await wait(250); }
+function idle(d) { const dd = Math.min(3, Math.max(1, d || 2)), r = (dd <= 2 && RUNS['blue_guard_bob_r' + dd]) || RUNS.blue_guard_bob || RUNS.blue_guard; if (r) show(r.files[0], false); }
+const fx = (kind, o) => { if (window.FX && SPEED < 4) FX.moment($('stage'), kind, o || {}); };
+// ---- the plates ----
+function maxes(s) { return { head: 30 + 2 * s.a.chin + TUNE.hp, body: 20 + 2 * s.a.body + TUNE.bp, st: TUNE.st0 + TUNE.stCardio * s.a.cardio }; }
+const bar = (lab, v, m, c) => '<div class="bar"><i>' + lab + '</i><b>' + Math.max(0, v) + ' / ' + m + '</b><div class="t"><div class="f ' + c + '" style="width:' + Math.max(0, Math.min(100, (100 * v) / m)) + '%"></div></div></div>';
+function plate(k, s) { const sh = B.sheets[k], M = MAX[k], tags = []; if (s[0] <= M.head * TUNE.hurt) tags.push('HEAD HURT'); if (s[1] <= M.body * TUNE.hurt) tags.push('BODY HURT'); if (s[2] <= TUNE.tired) tags.push('TIRED'); if (s[3] <= 0) tags.push('GUARD BROKEN');
+  $(k === 0 ? 'pb' : 'pr').innerHTML = bar('HEAD', s[0], M.head, 'hd') + bar('BODY', s[1], M.body, 'bd') + bar('STAMINA', s[2], M.st, 'st') + bar('GUARD', s[3], TUNE.gmax, 'gd') + '<div class="tags">' + tags.map((t) => '<span class="tag">' + t + '</span>').join('') + '</div>' +
+    '<div class="sheet"><b>' + esc(sh.name) + '</b> - ' + STYLE_N[sh.style] + (sh.reach ? ', long arms' : '') + (k === B.houseSide ? ' - <b>Claude\'s fighter</b> (house bot)' : '') + '<br>' + Object.entries(sh.a).map(([a, v]) => a + ' <b>' + v + '</b>').join(' &middot; ') + '<br>corner: ' + esc(Array.isArray(sh.corner) ? sh.corner.join(', ') : sh.corner) + '</div>'; }
+function head(e) { $('rd').textContent = 'ROUND ' + e.r + ' OF ' + TUNE.rounds; $('ex').textContent = 'exchange ' + Math.min(TUNE.exch, e.x) + ' of ' + TUNE.exch; $('sb').textContent = e.v.score[0]; $('sr').textContent = e.v.score[1]; $('range').textContent = (RANGE_N[e.d] || '').toUpperCase(); plate(0, e.s[0]); plate(1, e.s[1]); }
+function feed(e) { const d = document.createElement('div'); d.textContent = 'R' + e.r + '.' + Math.min(TUNE.exch, e.x) + '  ' + e.t; d.className = e.kd || e.end || e.round ? 'big' : e.k === 0 ? 'b' : e.k === 1 ? 'r' : ''; $('feed').prepend(d); while ($('feed').children.length > 14) $('feed').lastChild.remove(); }
+// ---- play the log, line by line ----
+async function playNew() { if (busy) return; busy = true; const L = B.log;
+  while (seen < L.length) { const e = L[seen], nx = L[seen + 1] || {}, fast = L.length - seen > 40 && B.live;   /* far behind a live bout: catch up without pictures */
+    head(e); feed(e); exLines.push(e); const d = Math.min(3, e.d || 2);
+    if (e.p) { const out = outOf(e, nx), r = runFor(col(e.k), FAM[e.id], out, d); await playRun(r, fast); if (!fast) { if (e.res === 'crit') fx('crit', { title: 'CRITICAL!', sub: names[e.k] }); else if (e.res === 'slipped' || e.res === 'miss') fx('missed', { title: 'MISSED', sub: names[e.k] }); } }
+    else if (e.step) { const base = e.step === 'in' ? 'step_in' : e.step === 'back' ? 'back_off' : 'circle_out'; await playRun([col(e.k) + '_' + base + '_r' + d, col(e.k) + '_' + base].find((n) => RUNS[n]), fast); }
+    else if (e.kd) { fx('kd', { title: 'DOWN!', sub: names[1 - e.k] }); await wait(fast ? 0 : 1500); }
+    else if (e.lead != null) { $('rs').textContent = ringside(exLines, names) || e.t; exLines = []; if (!fast && e.was != null && e.lead !== e.was) fx(e.lead === 0 ? 'leadme' : 'leadhe', { title: names[e.lead].toUpperCase() + ' LEADS' }); await wait(fast ? 0 : 900); idle(e.d); }
+    else if (e.round) { $('rs').textContent = e.t; await wait(fast ? 0 : 1600); }
+    else if (e.end) { $('rs').textContent = e.t; await wait(fast ? 0 : 600); }
+    else { if (!fast && e.note && /feint|fake/i.test(e.t)) fx('feint', { title: 'FEINT!' }); await wait(fast ? 0 : 500); }
+    seen++; }
+  busy = false; status(); }
+function status() { if (!B) return; $('replay').style.display = B.live ? 'none' : 'inline-block';
+  $('st').innerHTML = B.live ? '<span class="live">LIVE</span> ' + esc(names[0]) + ' v ' + esc(names[1]) + ' - the ring shows each exchange once it is over' : busy ? 'Replaying...' : B.result ? (B.result.winner < 0 ? 'A DRAW' : esc(B.result.name).toUpperCase() + ' WINS - ' + esc(B.result.how)) + ' (cards ' + B.result.score.join('-') + ')' : 'Over'; }
+$('replay').onclick = () => { if (busy) return; seen = 0; exLines = []; $('feed').innerHTML = ''; $('rs').textContent = ''; playNew(); status(); };
+async function load() { try { const r = await fetch('/api/f4/bout?id=' + encodeURIComponent(ID)); const b = await r.json(); if (b.error) { $('st').textContent = b.error; return; }
+    const first = !B; B = b; if (first) { names = b.names; MAX = b.sheets.map(maxes); $('nb').innerHTML = esc(names[0]) + '<small>' + STYLE_N[b.sheets[0].style] + '</small>'; $('nr').innerHTML = esc(names[1]) + '<small>' + STYLE_N[b.sheets[1].style] + '</small>';
+      plate(0, [MAX[0].head, MAX[0].body, MAX[0].st, TUNE.gmax]); plate(1, [MAX[1].head, MAX[1].body, MAX[1].st, TUNE.gmax]); idle(TUNE.startD); if (!b.live && !Q.get('play')) { seen = b.log.length; if (b.log.length) head(b.log[b.log.length - 1]); for (const e of b.log.slice(-14)) feed(e); $('rs').textContent = (b.log[b.log.length - 1] || {}).t || ''; } }
+    status(); playNew(); if (b.live) setTimeout(load, 3000); } catch (e) { $('st').textContent = 'The server did not answer - trying again.'; setTimeout(load, 5000); } }
+fetch('img/anim/frames.json').then((r) => r.json()).then((j) => { RUNS = j.runs; CAM = j.camera || null; }).catch(() => {}).then(() => { if (!ID) $('st').textContent = 'No bout: open watch4.html?bout=<id> (the agent page shows the link).'; else load(); });
+</script></body></html>

@@ -1,3 +1,11 @@
+S597 build (3 Dec, afternoon) - THE FIGHTERS' FEET MOVE WHILE YOU THINK
+
+IN THE .EXE (TITLE > NEW FIGHT, or any booked career bout):
+R. WHILE YOU PICK, the men shuffle, creep in and drift back on their feet (not only the hips), each in his style.
+S. The window title reads Puncher's Chance.
+COMING NEXT (being built now): your look C 'bold arcade' - the ring fills the screen, full-art cards, holo fighters at the top;
+   then the narrator (voice + big lines that say what happened and why).
+
 S596 build (3 Dec, midday) - RULES YOU ASKED FOR, THE HOLO FIXED, THE WOMEN'S FIGHTS REDRAWN
 
 IN THE .EXE (TITLE > NEW FIGHT, or any booked career bout):

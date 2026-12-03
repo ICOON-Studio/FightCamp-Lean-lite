@@ -1,0 +1,163 @@
+# turnap.html - Iron (me) v Silk (no seed)
+
+PLAYTEST1 round 2, 2026-12-03T13:03Z. Played in a headed Chrome (Playwright, slow_mo 400) at http://127.0.0.1:8797/. Every line is what the screen showed (beat rows copied as shown) and what I chose and why. Decisions after the first exchanges were taken by a screen-reading policy I wrote while playing (play.py driver + REPL policy): it reads only the page text - his first punch, its hit %, kind and target, stamina numbers, the card options - never the rules source.
+
+- Start (no seed): Silk opened by stepping back to Long and jabbing. At Long my answer menu has NO Trade and NO Step in - only Take it / Block high 83% / Block low / Slip 49% / Roll / Step back (the range ratchet from his chat review: Silk steps away for free inside his turn, and I cannot follow from the answer row).
+-   log: R1.1  Silk: Jab (3 AP left) / R1.1  Silk steps back - Long / 
+- He shows Jab. Block high stops it 83% - the best stop on offer.
+-   log: R1.1  Silk: Stiff Jab (2 AP left) / R1.1  Iron walks through it - Mid / R1.1  Silk's Jab: BLOCKED (his block 83%: rolled 74) / R1.1  Iron answers: Block high / 
+- He shows Stiff Jab. Nothing stops it well (best none): Trade: Cross back.
+-   log: R1.1  Silk: Body Jab (1 AP left) / R1.1  Iron's Cross: FALLS SHORT / R1.1  Silk's Stiff Jab: HIT (rolled 34 under 86% - 3 to the head - pushed back to Long) / R1.1  Iron answers: Trade, Cross / 
+- He shows Body Jab. No good answer and I am low on stamina: take it.
+-   log: R1.1  Silk: Jab (0 AP left) / R1.1  Silk's Body Jab: HIT (rolled 86 under 90% - 2 to the body) / R1.1  Iron answers: takes it / 
+- He shows Jab. No good answer and I am low on stamina: take it.
+-   log: R1.1  Iron has the lead (out of action points) / R1.1  Silk's Jab: HIT (rolled 88 under 90% - 3 to the head) / R1.1  Iron answers: takes it / 
+- 5 AP, range Long. Pressure fighter: Step in to Close first.
+-   log: R1.2  Iron steps in - Mid / 
+- 4 AP, range Mid. Pressure fighter: Step in to Close first.
+-   log: R1.2  Iron steps in - Close / 
+- 3 AP. Left Hook (2 AP).
+-   log: R1.2  Silk's Left Hook: HIT (rolled 18 under 76% - 7 to the head) / R1.2  Iron's Left Hook: HIT (rolled 40 under 64% - 9 to the head) / R1.2  Silk answers: Trade, Left Hook / R1.2  Iron: Left Hook (1 AP left) / 
+- 1 AP: one more Jab.
+-   log: R1.3  Silk: Stiff Jab (4 AP left) / R1.2  Silk has the lead (out of action points) / R1.2  Silk ties him up (rolled 27 under 80%): the referee breaks them at Mid / R1.2  Silk answers: Clinch / R1.2  Iron: Jab (0 AP left) / 
+- He shows Stiff Jab. Block high stops it 88% - the best stop on offer.
+-   log: R1.3  Silk: Stiff Jab (3 AP left) / R1.3  Iron walks through it - Close / R1.3  Silk's Stiff Jab: BLOCKED (his block 88%: rolled 20) / R1.3  Iron answers: Block high / 
+- He shows Stiff Jab. Nothing stops it well (best none): Trade: Left Hook back.
+-   log: R1.3  Silk: Stiff Jab (2 AP left) / R1.3  Iron's Left Hook: HIT (rolled 31 under 64% - 9 to the head) / R1.3  Silk's Stiff Jab: MISS (rolled 87 over 76%) / R1.3  Iron answers: Trade, Left Hook / 
+- He shows Stiff Jab. Nothing stops it well (best none): Trade: Left Hook back.
+-   log: R1.3  Silk: Stiff Jab (1 AP left) / R1.3  Iron's Left Hook: FALLS SHORT / R1.3  Silk's Stiff Jab: CRIT (rolled 1 under crit 22% (+5 Stiff Jab, +6 Timing, -4 his Chin, +15 he is punching) - 5 to the head - pushed back to Mid) / R1.3  Iron answers: Trade, Left Hook / 
+- He shows Stiff Jab. Nothing stops it well (best none): Trade: Cross back.
+-   log: R1.3  Silk: Jab (0 AP left) / R1.3  Iron's Cross: FALLS SHORT / R1.3  Silk's Stiff Jab: CRIT (rolled 20 under crit 22% (+5 Stiff Jab, +6 Timing, -4 his Chin, +15 he is punching) - 5 to the head - pushed back to Long) / R1.3  Iron answers: Trade, Cross / 
+- He shows Jab. No good answer and I am low on stamina: take it.
+-   log: R1.3  Iron has the lead (out of action points) / R1.3  Silk's Jab: HIT (rolled 33 under 90% - 3 to the head) / R1.3  Iron answers: takes it / 
+- 5 AP, range Long. Pressure fighter: Step in to Close first.
+-   log: R1.4  Iron steps in - Mid / 
+- 4 AP, range Mid. Pressure fighter: Step in to Close first.
+-   log: R1.4  Iron steps in - Close / 
+- 3 AP. Jab to set up (+10 crit next).
+-   log: R1.4  the referee warns Silk for holding / R1.4  Silk ties him up (rolled 80 under 80%): the referee breaks them at Mid / R1.4  Silk answers: Clinch / R1.4  Iron: Jab (2 AP left) / 
+- 2 AP. Cross (2 AP).
+-   log: R1.5  Silk: Cross (2 AP left) / R1.5  Silk steps back - Long / R1.4  Silk has the lead (out of action points) / R1.4  Silk's Check Hook: MISS (rolled 98 over 76%) / R1.4  Iron's Cross: HIT (rolled 62 under 68% - 7 to the head) / R1.4  Silk answers: Trade, Check Hook / R1.4  Iron: Cross (0 AP left) / 
+- He shows Cross. Block high stops it 83% - the best stop on offer.
+-   log: R1.5  Silk: Stiff Jab (1 AP left) / R1.5  Iron walks through it - Mid / R1.5  Silk's Cross: BLOCKED (his block 83%: rolled 57) / R1.5  Iron answers: Block high / 
+- He shows Stiff Jab. Nothing stops it well (best none): Trade: Cross back.
+-   log: R1.5  Silk: Jab (0 AP left) / R1.5  Iron's Cross: FALLS SHORT / R1.5  Silk's Stiff Jab: HIT (rolled 33 under 86% - 3 to the head - pushed back to Long) / R1.5  Iron answers: Trade, Cross / 
+- He shows Jab. No good answer and I am low on stamina: take it.
+-   log: R1.5  Iron has the lead (out of action points) / R1.5  Silk's Jab: HIT (rolled 65 under 90% - 3 to the head) / R1.5  Iron answers: takes it / 
+- 5 AP, range Long. Pressure fighter: Step in to Close first.
+-   log: R1.6  Iron steps in - Mid / 
+- 4 AP, range Mid. Pressure fighter: Step in to Close first.
+-   log: R1.6  Iron steps in - Close / 
+- Only 4 stamina left - END TURN and breathe (+4).
+-   log: R1.7  Silk: Body Cross (3 AP left) / R1.6  Silk has the lead (he ends his turn) / R1.6  Iron ends his turn (3 AP to the bank) / 
+- He shows Body Cross. Block low stops it 88% - the best stop on offer.
+-   log: R1.7  Silk: Cross (1 AP left) / R1.7  Silk's Body Cross: BLOCKED (his block 88%: rolled 47) / R1.7  Iron answers: Block low / 
+- He shows Cross. No good answer and I am low on stamina: take it.
+-   log: R1.7  Silk: Stiff Jab (0 AP left) / R1.7  Silk's Cross: HIT (rolled 62 under 70% - 5 to the head) / R1.7  Iron answers: takes it / 
+- He shows Stiff Jab. No good answer and I am low on stamina: take it.
+-   log: R1.7  Iron has the lead (out of action points) / R1.7  Silk's Stiff Jab: MISS (rolled 86 over 76%) / R1.7  Iron answers: takes it / 
+- 8 AP. Left Hook (2 AP).
+-   log: R1.9  Silk counters: Cross (3 AP left) / R1.8  Silk has the lead (he made him miss: his turn) / R1.8  Iron's Left Hook: SLIPPED (his roll 54%: rolled 25) / R1.8  Silk answers: Roll / R1.8  Iron: Left Hook (6 AP left) / 
+- He shows Cross (a COUNTER: answer it from the AP you kept). Block high stops it 73% - the best stop on offer.
+-   log: R1.9  Silk: Jab (2 AP left) / R1.9  Silk's Cross: BLOCKED (his block 73%: rolled 25) / R1.9  Iron answers: Block high / 
+- He shows Jab. Block high stops it 83% - the best stop on offer.
+-   log: R1.9  Silk: Stiff Jab (1 AP left) / R1.9  Silk's Jab: BLOCKED (his block 83%: rolled 48) / R1.9  Iron answers: Block high / 
+- He shows Stiff Jab. No good answer and I am low on stamina: take it.
+-   log: R1.9  Silk: Stiff Jab (0 AP left) / R1.9  Silk's Stiff Jab: HIT (rolled 37 under 76% - 3 to the head - pushed back to Mid) / R1.9  Iron answers: takes it / 
+- He shows Stiff Jab. No good answer and I am low on stamina: take it.
+-   log: R1.9  Iron has the lead (out of action points) / R1.9  Silk's Stiff Jab: HIT (rolled 16 under 86% - 3 to the head - pushed back to Long) / R1.9  Iron answers: takes it / 
+- 8 AP, range Long. Pressure fighter: Step in to Close first.
+-   log: R1.10  Iron steps in - Mid / 
+- 7 AP, range Mid. Pressure fighter: Step in to Close first.
+-   log: R1.10  Iron steps in - Close / 
+- Only 1 stamina left - END TURN and breathe (+4).
+-   log: R2.1  Silk: Body Cross (2 AP left) / R2.1  Silk steps back - Long / R2.1  Silk's corner: his head, +5 / R2.1  Iron's corner: his legs, +4 stamina / R1.10  END OF ROUND 1: Silk 10-9 (points 6 v 16) - cards 9-10 / R1.10  Silk has the lead (he ends his turn) / R1.10  Iron ends his turn (6 AP to the bank) / 
+- He shows Body Cross. Block low stops it 83% - the best stop on offer.
+-   log: R2.1  Silk: Jab (0 AP left) / R2.1  Silk steps back - Long / R2.1  Iron walks through it - Mid / R2.1  Silk's Body Cross: BLOCKED (his block 83%: rolled 56) / R2.1  Iron answers: Block low / 
+- He shows Jab. No good answer and I am low on stamina: take it.
+-   log: R2.1  Iron has the lead (out of action points) / R2.1  Silk's Jab: HIT (rolled 90 under 90% - 3 to the head) / R2.1  Iron answers: takes it / 
+- 5 AP, range Long. Pressure fighter: Step in to Close first.
+-   log: R2.2  Iron steps in - Mid / 
+- 4 AP, range Mid. Pressure fighter: Step in to Close first.
+-   log: R2.2  Iron steps in - Close / 
+- 3 AP. Left Hook (2 AP).
+-   log: R2.2  Silk ties him up (rolled 49 under 80%): the referee breaks them at Mid / R2.2  Silk answers: Clinch / R2.2  Iron: Left Hook (1 AP left) / 
+- 1 AP: one more Jab.
+-   log: R2.3  Silk: Stiff Jab (4 AP left) / R2.2  Silk has the lead (out of action points) / R2.2  Silk's Check Hook: HIT (rolled 46 under 76% - 6 to the head) / R2.2  Iron's Jab: HIT (rolled 53 under 78% - 4 to the head) / R2.2  Silk answers: Trade, Check Hook / R2.2  Iron: Jab (0 AP left) / 
+- He shows Stiff Jab. Block high stops it 88% - the best stop on offer.
+-   log: R2.3  Silk: Check Hook (2 AP left) / R2.3  Iron walks through it - Close / R2.3  Silk's Stiff Jab: BLOCKED (his block 88%: rolled 29) / R2.3  Iron answers: Block high / 
+- He shows Check Hook. Nothing stops it well (best none): Trade: Left Hook back.
+-   log: R2.3  Iron has the lead (the critical hit) / R2.3  Iron's Left Hook: CRIT (rolled 13 under crit 13% (+15 Left Hook, -2 his Chin) - 17 to the head) / R2.3  Silk's Check Hook: HIT (rolled 60 under 76% - 6 to the head) / R2.3  Iron answers: Trade, Left Hook / 
+- 5 AP. Left Hook (2 AP).
+-   log: R2.4  the referee warns Silk for holding / R2.4  Silk ties him up (rolled 74 under 80%): the referee breaks them at Mid / R2.4  Silk answers: Clinch / R2.4  Iron counters: Left Hook (3 AP left) / 
+- 3 AP, range Mid. Pressure fighter: Step in to Close first.
+-   log: R2.4  Iron steps in - Close / 
+- 2 AP. Left Hook (2 AP).
+-   log: R2.5  Silk: Cross (3 AP left) / R2.4  Silk has the lead (out of action points) / R2.4  Iron's Left Hook: BLOCKED (his block 78%: rolled 15) / R2.4  Silk answers: Block high / R2.4  Iron: Left Hook (0 AP left) / 
+- He shows Cross. Block high stops it 88% - the best stop on offer.
+-   log: R2.5  Silk: Cross (1 AP left) / R2.5  Silk's Cross: BLOCKED (his block 88%: rolled 3) / R2.5  Iron answers: Block high / 
+- He shows Cross. No good answer and I am low on stamina: take it.
+-   log: R2.5  Silk: Body Jab (0 AP left) / R2.5  KNOCKDOWN: a crit on a hurt head - Iron is down (his chin 84%: rolled 90) / R2.5  Silk's Cross: CRIT (rolled 4 under crit 12% (+10 Cross, +6 Timing, -4 his Chin) - 9 to the head - Iron's head is HURT) / R2.5  Iron answers: takes it / 
+- He shows Body Jab. No good answer and I am low on stamina: take it.
+-   log: R2.5  Iron has the lead (out of action points) / R2.5  Silk's Body Jab: MISS (rolled 92 over 80%) / R2.5  Iron answers: takes it / 
+- 5 AP. Left Hook (2 AP).
+-   log: R2.7  Silk counters: Check Hook (3 AP left) / R2.6  Silk has the lead (he made him miss: his turn) / R2.6  Iron's Left Hook: SLIPPED (his roll 54%: rolled 32) / R2.6  Silk answers: Roll / R2.6  Iron: Left Hook (3 AP left) / 
+- He shows Check Hook (a COUNTER: answer it from the AP you kept). Block high stops it 73% - the best stop on offer.
+-   log: R2.7  Silk: Left Hook (1 AP left) / R2.7  Silk's Check Hook: BLOCKED (his block 73%: rolled 69) / R2.7  Iron answers: Block high / 
+- He shows Left Hook. Block high stops it 83% - the best stop on offer.
+-   log: R2.7  Silk: Stiff Jab (0 AP left) / R2.7  Silk's Left Hook: BLOCKED (his block 83%: rolled 15) / R2.7  Iron answers: Block high / 
+- He shows Stiff Jab. He has only 3 stamina: Trade: Left Hook - land into a gassed man.
+-   log: R2.7  Iron has the lead (he ends his turn) / R2.7  Silk ends his turn (0 AP to the bank) / R2.7  Iron's Left Hook: FALLS SHORT / R2.7  Silk's Stiff Jab: CRIT (rolled 1 under crit 22% (+5 Stiff Jab, +6 Timing, -4 his Chin, +15 he is punching) - 5 to the head - pushed back to Mid) / R2.7  Iron answers: Trade, Left Hook / 
+- 5 AP, range Mid. Pressure fighter: Step in to Close first.
+-   log: R2.8  Iron steps in - Close / 
+- Only 2 stamina left - END TURN and breathe (+4).
+-   log: R2.9  Silk: Cross (2 AP left) / R2.8  Silk has the lead (he ends his turn) / R2.8  Iron ends his turn (4 AP to the bank) / 
+- He shows Cross. Block high stops it 88% - the best stop on offer.
+-   log: R2.9  Silk: Left Hook (1 AP left) / R2.9  Silk's Cross: BLOCKED (his block 88%: rolled 42) / R2.9  Iron answers: Block high / 
+- He shows Left Hook. He has only 0 stamina: Trade: Left Hook - land into a gassed man.
+-   log: R2.9  Iron has the lead (out of action points) / R2.9  Iron's Left Hook: MISS (rolled 76 over 39%) / R2.9  Silk's Left Hook was a FEINT: Iron did not bite / R2.9  Iron answers: Trade, Left Hook / 
+- Only 1 stamina left - END TURN and breathe (+4).
+-   log: R3.1  Silk: Stiff Jab (4 AP left) / R3.1  Silk's corner: his head, +5 / R3.1  Iron's corner: his head, +5 / R2.10  END OF ROUND 2: Silk 10-8 (points 4 v 10) - cards 17-20 / R2.10  Silk has the lead (he ends his turn) / R2.10  Iron ends his turn (5 AP to the bank, a breath +4 stamina) / 
+- He shows Stiff Jab. Block high stops it 88% - the best stop on offer.
+-   log: R3.1  Silk: Jab (3 AP left) / R3.1  Iron walks through it - Close / R3.1  Silk's Stiff Jab: BLOCKED (his block 88%: rolled 75) / R3.1  Iron answers: Block high / 
+- He shows Jab. Nothing stops it well (best none): Trade: Left Hook back.
+-   log: R3.1  Silk: Stiff Jab (2 AP left) / R3.1  Iron's Left Hook: MISS (rolled 81 over 54%) / R3.1  Silk's Jab: HIT (rolled 63 under 80% - 3 to the head) / R3.1  Iron answers: Trade, Left Hook / 
+- He shows Stiff Jab. Nothing stops it well (best none): Trade: Left Hook back.
+-   log: R3.1  Silk: Stiff Jab (1 AP left) / R3.1  Iron's Left Hook: FALLS SHORT / R3.1  Silk's Stiff Jab: HIT (rolled 75 under 76% - 3 to the head - pushed back to Mid) / R3.1  Iron answers: Trade, Left Hook / 
+- He shows Stiff Jab. Nothing stops it well (best none): Trade: Cross back.
+-   log: R3.1  Silk: Body Jab (0 AP left) / R3.1  Iron's Cross: FALLS SHORT / R3.1  Silk's Stiff Jab: HIT (rolled 67 under 86% - 3 to the head - pushed back to Long) / R3.1  Iron answers: Trade, Cross / 
+- He shows Body Jab. No good answer and I am low on stamina: take it.
+-   log: R3.1  Iron has the lead (out of action points) / R3.1  Silk's Body Jab was a FEINT: Iron did not bite / R3.1  Iron answers: takes it / 
+- 5 AP, range Long. Pressure fighter: Step in to Close first.
+-   log: R3.2  Iron steps in - Mid / 
+- 4 AP, range Mid. Pressure fighter: Step in to Close first.
+-   log: R3.2  Iron steps in - Close / 
+- 3 AP. Left Hook (2 AP).
+-   log: R3.3  Silk counters: Body Cross (3 AP left) / R3.2  Silk has the lead (the critical hit) / R3.2  Iron is rocked but his chin holds (rolled 84 under 84%) / R3.2  Silk's Left Hook: CRIT (rolled 24 under crit 27% (+15 Left Hook, +6 Timing, -4 his Chin, +10 he is hurt) - 12 to the head) / R3.2  Iron's Left Hook: HIT (rolled 44 under 54% - 10 to the head) / R3.2  Silk answers: Trade, Left Hook / R3.2  Iron: Left Hook (1 AP left) / 
+- He shows Body Cross (a COUNTER: answer it from the AP you kept). Block low stops it 73% - the best stop on offer.
+-   log: R3.3  Silk: Cross (1 AP left) / R3.3  Silk's Body Cross: BLOCKED (his block 73%: rolled 4) / R3.3  Iron answers: Block low / 
+- He shows Cross. Block high stops it 83% - the best stop on offer.
+-   log: R3.3  Silk: Stiff Jab (0 AP left) / R3.3  Silk's Cross: BLOCKED (his block 83%: rolled 8) / R3.3  Iron answers: Block high / 
+- He shows Stiff Jab. No good answer and I am low on stamina: take it.
+-   log: R3.3  Iron has the lead (out of action points) / R3.3  Silk's Stiff Jab: HIT (rolled 46 under 76% - 3 to the head - pushed back to Mid) / R3.3  Iron answers: takes it / 
+- 4 AP, range Mid. Pressure fighter: Step in to Close first.
+-   log: R3.4  Iron steps in - Close / 
+- Only 3 stamina left - END TURN and breathe (+4).
+-   log: R3.5  Silk: Check Hook (3 AP left) / R3.4  Silk has the lead (he ends his turn) / R3.4  Iron ends his turn (3 AP to the bank) / 
+- He shows Check Hook. Block high stops it 88% - the best stop on offer.
+-   log: R3.5  Silk: Stiff Jab (1 AP left) / R3.5  Silk steps back - Mid / R3.5  Silk's Check Hook: BLOCKED (his block 88%: rolled 2) / R3.5  Iron answers: Block high / 
+- He shows Stiff Jab. He has only 1 stamina: Trade: Cross - land into a gassed man.
+-   log: R3.5  Iron has the lead (out of action points) / R3.5  Iron's Cross: MISS (rolled 63 over 43%) / R3.5  Silk's Stiff Jab: MISS (rolled 87 over 71%) / R3.5  Iron answers: Trade, Cross / 
+- 5 AP, range Mid. Pressure fighter: Step in to Close first.
+-   log: R3.6  Iron steps in - Close / 
+- Only 1 stamina left - END TURN and breathe (+4).
+-   log: R3.7  Silk: Stiff Jab (1 AP left) / R3.7  Silk steps back - Mid / R3.6  Silk has the lead (he ends his turn) / R3.6  Iron ends his turn (4 AP to the bank) / 
+- He shows Stiff Jab. He has only 1 stamina: Trade: Cross - land into a gassed man.
+-   log: R3.7  Iron has the lead (out of action points) / R3.7  Iron's Cross: MISS (rolled 44 over 43%) / R3.7  Silk's Stiff Jab: MISS (rolled 81 over 71%) / R3.7  Iron answers: Trade, Cross / 
+- 5 AP, range Mid. Pressure fighter: Step in to Close first.
+-   log: R3.9  Silk: Stiff Jab (1 AP left) / R3.9  Silk steps back - Mid / R3.8  Silk has the lead (out of action points) / R3.8  Iron steps in - Close / 
+- He shows Stiff Jab. He has only 1 stamina: Trade: Jab - land into a gassed man.
+-   log: R3.9  Iron has the lead (he ends his turn) / R3.9  Silk ends his turn (1 AP to the bank) / R3.9  Iron's Jab: FALLS SHORT / R3.9  Silk's Stiff Jab: CRIT (rolled 42 under crit 42% (+5 Stiff Jab, +6 Timing, -4 his Chin, +10 he is hurt, +10 he has no stamina, +15 he is punching) - 5 to the head - pushed back to Long) / R3.9  Iron answers: Trade, Jab / 
+- 5 AP, range Long. Pressure fighter: Step in to Close first.
+-   log: R3.10  Silk wins by the judges / R3.10  END OF ROUND 3: Silk 10-9 (points 2 v 9) - cards 26-30 / R3.10  Silk has the lead (out of action points) / R3.10  Iron steps in - Mid / 
+- RESULT: "He wins by the judges" cards 26-30. Rounds: END OF ROUND 1: Silk 10-9 (points 6 v 16) - cards 9-10  ; END OF ROUND 2: Silk 10-8 (points 4 v 10) - cards 17-20  ; END OF ROUND 3: Silk 10-9 (points 2 v 9) - cards 26-30 . Range moves in the log: 18 times Iron (me) stepped in, 7 times Silk stepped back - the presser pays 1 AP every turn to undo a free-looking step back; at Long my answer row has no Trade. Final: my head 28/124, his 92/122, his body 65/65 untouched.

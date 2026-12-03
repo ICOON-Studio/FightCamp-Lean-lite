@@ -347,10 +347,11 @@
   "THINKLIFE5": {
    "title": "Men alive while you think, round 5: feet that travel, more spots, no shared snap home",
    "seat": "claude-console",
-   "status": "running",
+   "status": "landed",
    "started": "2026-12-03T12:17",
    "eta": "2.5 h",
-   "tab": "c49"
+   "tab": "c49",
+   "note": "idle 5 / feet 5 (bar 7 / 6); the men stand gloves-to-face at Mid = his HUD look pick Q-373; freeze around the exchange -> EXCHFLOW2"
   },
   "IRON1": {
    "title": "Lift the pressure fighter to 45+ on the simpler bot, then turn on gentle body drain",
@@ -363,14 +364,17 @@
   "TURNAP3": {
    "title": "Your turn idea, round 3: your playtest fixes + scoring",
    "seat": "claude-console",
-   "status": "queued",
-   "note": "starts after PLAYTEST1"
+   "status": "running",
+   "note": "his playtest fixes + scoring + PLAYTEST1 turnap items",
+   "started": "2026-12-03T15:06",
+   "eta": "2.5 h",
+   "tab": "c54"
   },
   "PLAYTEST1": {
    "title": "An agent plays the pages on your screen and reviews them",
    "seat": "claude-console",
-   "status": "running",
-   "note": "plays on his screen (visible window + thought banner)",
+   "status": "landed",
+   "note": "5 bouts on screen; fight4: a tired man defends at full strength, a full block wins the lead, a harder trade does not -> FIGHT4FIX1; scores fight4 5/6/6, turnap 4/5/4",
    "started": "2026-12-03T13:39",
    "eta": "1.5 h",
    "tab": "c51"
@@ -380,6 +384,47 @@
    "seat": "claude-console",
    "status": "queued",
    "note": "starts after IRON1 (same rules file)"
+  },
+  "EXCHFLOW2": {
+   "title": "Punches flow, round 2: combos as one scene, no freeze before and after an exchange",
+   "seat": "claude-console",
+   "status": "running",
+   "started": "2026-12-03T14:23",
+   "eta": "2.5 h",
+   "tab": "c53"
+  },
+  "FIGHTNET1": {
+   "title": "Your ask: his agent sets up a fighter and fights Claude's fighter online, with a watch link",
+   "seat": "claude-console",
+   "status": "running",
+   "started": "2026-12-03T14:47",
+   "eta": "3 h",
+   "tab": "c1",
+   "brief": "ops/research/TASK_FIGHTNET1.md"
+  },
+  "HUDC1": {
+   "title": "Your pick C bold arcade: big ring, full-art cards, holo fighters - web page first, then the .exe",
+   "seat": "claude-console",
+   "status": "running",
+   "started": "2026-12-03T14:58",
+   "eta": "3 h",
+   "tab": "c2",
+   "brief": "ops/research/TASK_HUDC1.md"
+  },
+  "NARRATE1": {
+   "title": "Your ask: a narrator - voice, big play-by-play and analyst lines, bigger strip, round story; three looks to pick",
+   "seat": "claude-console",
+   "status": "running",
+   "started": "2026-12-03T15:02",
+   "eta": "4 h",
+   "tab": "c3",
+   "brief": "ops/research/TASK_NARRATE1.md"
+  },
+  "FIGHT4FIX1": {
+   "title": "Tired men defend worse; a block alone does not win the lead",
+   "seat": "claude-console",
+   "status": "queued",
+   "note": "after CARDS2 (same rules file)"
   }
  },
  "codex_budget": {
