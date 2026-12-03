@@ -46,10 +46,10 @@ Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say
    FILMANIM1 (men), HOLOHUD1. NOT YET IN AN .EXE: HOLOHUD2 (holo fix), GUARD2 (guardFade ON), THINKLIFE3 (5/10, step cut fixed,
    women's pre-bout frame). Next export once WOMENART2 lands (the women's red_clinch picture - the screen test's one failure).
    RUNNING (tabs, each writes docs/<ID>_RESULT.md ending "<ID> DONE"; close a tab only at its idle prompt): PLANWATCH5 c31,
-   WOMENART2 c33, FEINTANY2 c36, SETUP3 c42 (the mark with a plain control on outBody), GRAPPLEMAP4 c40 (+ MMACRIT5 critics),
+   WOMENART2 c33, BODYDRAIN1 c43, SETUP3 c42 (the mark with a plain control on outBody), GRAPPLEMAP4 c40 (+ MMACRIT5 critics),
    THINKLIFE4 c41. LANDED this morning: FILMANIM1, THINKLIFE2, THINKLIFE3 (our frame critic tools/video_critic_frames.py),
    HOLOHUD1+2, GUARD2, GRAPPLEMAP2+3, MMACRIT4 (A 6 / B 5), SETUP2 (MARK stays OFF; waits on FIGHT4BAL1, then crit 20 / pen 15).
-   PORT outBody ON once FEINTANY2 lands (FIGHT4BAL1: ops/research/fight4bal1/outbody_on.patch, JS + GDScript, re-dump, match tests). NEXT for a free tab: BODYDRAIN1 (MECHMINE1 seats), the exchange's gloves through heads + snap
+   FEINTANY2 ON + outBody ON committed (09:50, match tests PASS) - both NOT YET IN AN .EXE. NEXT for a free tab: BODYDRAIN1 (MECHMINE1 seats), the exchange's gloves through heads + snap
    back to stance (THINKLIFE3 sec 6.5), commit the untracked scripts/**/*.gd.uid files. Video critic: agy gone, Gemini 402 -
    use tools/video_critic_frames.py.
    HIS IDEA (3 Dec, unanswered): a REAL-TIME fight on a timeline, cards played any time with energy that refills. Claude: yes

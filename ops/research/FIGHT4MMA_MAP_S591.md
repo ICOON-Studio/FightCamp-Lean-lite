@@ -219,6 +219,7 @@ the result page, "What is still not right".
 
 
 ## 13. Map of positions (S596, GRAPPLEMAP2 - switch `TUNE.map`, preset `MAP_TUNE` in `proto/twohands/core/fight4m_map.mjs`)
+(Round 4 is section 13.2: where it and the text below disagree - the Turtle, Get Up, the third ways - 13.2 wins.)
 The owner, 3 Dec: "maybe this can help for structuring card moves https://eel.is/GrappleMap/index.html", "maybe if they are
 interact". The ground is no longer three rungs: it is six places, each with a top man and a bottom man, and the cards in your
 hand are the ways out of the place you are in. The full cut, the 35 ways with their odds and skill gates, and what GrappleMap
@@ -275,6 +276,39 @@ his ways from his role are red dashed arrows, each carrying the name of MY count
 Half Guard"). When he leads, the answer row is the named counter of the way he shows (with its stop odds and its landing place),
 Block high, Block low, Trade, or nothing; Defend appears only when his first card is a strike with a card hidden behind it. A hold
 sits on its node as 1-2-3-TAP. No rung numbers anywhere; the chain of this ground run reads left to right as pills under the map.
+
+### 13.2 Round 4 (S596, GRAPPLEMAP4): the Turtle cut, a third way where one climbs, the Arm Drag
+Measured on the final `MAP_TUNE` (n=30 a pairing a seed, 4 seeds 41-44, both bot levels; `ops/research/s596_grapplemap/r4/final_*`).
+What changed (details and the GrappleMap source of each: `ops/research/s596_grapplemap/CUT_GRAPH.md` section 8):
+- **The Turtle is cut.** Get Up from Side and from Knee on Belly is now a two-step stand-up for every man (no wrestling gate):
+  the card puts him on his knees; the second step rolls 60 + 5 x (his wrestling - the top man's); a miss gives his back - the
+  top man is on the Back and scores 2. Go Behind off a stuffed shot lands in Side; an escaped Rear Choke turns in to Guard.
+- **A third way where one climbs**: Arm Lock from Half (top), Take the Back from Knee on Belly; also Arm Lock from the Back and the
+  Arm Triangle from Mount (a new hold card). Each has its counter (Hide the Arm, Face Him -> Half, Hide the Arm, Hand Fight).
+- **Mount from the Back / the Back from Mount score nothing** (a change between two dominant places is not a place won).
+- **The Arm Drag** (clinch, jiu-jitsu 6+): the answer when the leader reaches for the ties (Pummel, Trip, Body Lock) or holds
+  them: 45 + 5 x (his jiu-jitsu - the leader's wrestling); it works -> the Back, he is on top, 2 points; a miss -> the card +10.
+  Wrestler v Submission man with it 53.1%, without it 67.6% (6 seeds, 360 bouts each); offered 2.3 times a bout, picked 72-82%.
+
+| place (role) | ways: share of tries / works % (level-2 share) | tries (4 seeds, L1) |
+|---|---|---|
+| Guard (bottom) | Triangle 36 / 56 (L2 28), Frame 29 / 64 (L2 31), Kimura 19 / 51 (L2 24), Get Up 12 / 72 (L2 11), Reverse 5 / 57 (L2 6) | 853 |
+| Guard (top) | Pass 64 / 45 (L2 62), Stand Up 36 / 61 (L2 38) | 448 |
+| Half (bottom) | Recover Guard 42 / 27 (L2 46), Kimura 21 / 44 (L2 16), Reverse 21 / 48 (L2 13), Frame 16 / 71 (L2 24), Get Up 1 / 58 (L2 1) | 330 |
+| Half (top) | Pass 58 / 41 (L2 61), Mount 20 / 57 (L2 21), Stand Up 14 / 51 (L2 8), Arm Lock 8 / 36 (L2 10) | 188 |
+| Side (bottom) | Recover Guard 48 / 38 (L2 44), Kimura 35 / 46 (L2 34), Frame 12 / 62 (L2 16), Get Up 5 / 35 (L2 6) | 228 |
+| Side (top) | Knee on Belly 48 / 35 (L2 47), Mount 47 / 39 (L2 47), Arm Lock 4 / 41 (L2 5), Take the Back 1 / 41 (L2 1) | 473 |
+| Knee on Belly (bottom) | Recover Guard 81 / 49 (L2 76), Frame 19 / 75 (L2 24) | 34 |
+| Knee on Belly (top) | Take the Back 44 / 19 (L2 41), Mount 31 / 31 (L2 24), Arm Lock 25 / 29 (L2 35) | 59 |
+| Mount (bottom) | Bridge 46 / 33 (L2 41), Frame 36 / 54 (L2 47), Recover Guard 19 / 26 (L2 13) | 86 |
+| Mount (top) | Take the Back 69 / 42 (L2 69), Arm Lock 25 / 42 (L2 24), Arm Triangle 6 / 54 (L2 6) | 119 |
+| Back (bottom) | Turn In 47 / 27 (L2 44), Frame 39 / 71 (L2 46), Get Up 14 / 61 (L2 10) | 58 |
+| Back (top) | Mount 54 / 54 (L2 52), Arm Lock 24 / 46 (L2 20), Rear Choke 22 / 56 (L2 28) | 112 |
+
+Places (share of ground exchanges, L1 / L2): Guard 31 / 33, Side 20 / 19, Half 15 / 14, Mount 6.7 / 7.1, Back 4.6 / 5.6
+(+ 1.1 / 1.4 in a Rear Choke or Back Arm Lock), Knee on Belly 3.1 / 2.9, Turtle 0 (cut), in a hold ~19. The one way over 70%
+of its place's tries is Recover Guard under Knee on Belly (81 / 76): the man there is mostly the submission man and it is his
+road home; a Reverse from there (tried, `mapKobRev`) made the top man stop using Knee on Belly (3.1% -> 0.6%). Holds 1.3 a bout.
 
 ## Prior research named in the brief, and what each gave
 

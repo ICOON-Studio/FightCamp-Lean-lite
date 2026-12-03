@@ -115,7 +115,7 @@ export function godds(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c 
   if ((c.g === 'sweep' || id === 'gsub') && G.framed > 0) add('framed', Math.round(T.frameEsc * 0.75));
   if (c.g === 'pass' && G.framed > 0) add('his frame', -T.framePass);
   if (c.g === 'squeeze' && G.cur && G.cur.stackFailed) add('stacked in', T.stackFailPen);
-  if (c.g === 'pull' && sureP(f)) add('he sits to his back', 100);
+  if (c.g === 'pull' && sureP(f)) add('he sits to his back', 100); if (a && a.failed === 'drag') add('he reached for the arm', T.mapDragMiss || 0);
   const p = clamp(pp.reduce((t, x) => t + x[1], 0), 5, 95), crit = c.g === 'pull' && sureP(f) ? 0 : clamp(10 + 3 * (me - 5), 0, p);
   let stop = 0; const g0 = c.g === 'squeeze' ? T.holdGrd0 : T.grd0;
   if (a && a.t === 'grd' && (c.g !== 'rise' || (T.map && T.riseDef)) && !(c.g === 'out' && tiesFor(G, k) > 0)) {
@@ -196,6 +196,7 @@ export function answers(G) { const cur = G.cur, o = 1 - cur.k, f = G.f[o], d = d
       }
     }
     if (P === 'clinch' && TUNE.grapple && TUNE.clinchTies && TUNE.pummelAns && tiesFor(G, o) < 2) A.push({ t: 'pummel', cost: 1 });
+    if (P === 'clinch' && TUNE.mapDrag && (['pummel', 'trip', 'lock'].includes(cur.combo[0]) || tiesFor(G, cur.k) > 0) && f.a.bjj >= 6 && f.st >= 2) A.push({ t: 'drag', cost: 2 }); // GRAPPLEMAP4: the Arm Drag
   }
   if (TUNE.kneeShot && TUNE.kicks && P === 'stand' && d <= 2 && f.list.includes('kneeshot') && f.st >= CARDS.kneeshot.cost && (cur.combo[0] === 'shot' || cur.fake || (TUNE.kneeHidden && hidden))) A.push({ t: 'kneeshot', cost: CARDS.kneeshot.cost });
   const cwOn = TUNE.map && TUNE.mapCounter && G.pos === 'ground', cw = cwOn && g0 ? counterOf(G, cur.k, cur.combo[0]) : null; // GRAPPLEMAP3: a shown way is met by its named counter; Defend only v a hidden way
@@ -295,6 +296,10 @@ function tryClinch(G) { const cur = G.cur, o = 1 - cur.k, f = G.f[o], r = roll(G
   if (r <= TUNE.clinch) { cur.ended = 'clinch'; stat(G, 'clinch'); if (TUNE.grapple) { G.pos = 'clinch'; G.clEx = 0; G.clRun = 0; G.ties = 0; if (TUNE.clinchTies && TUNE.tieStart) shiftTies(G, o, TUNE.tieStart); setRange(G, 1); say(G, f.n + ' ties him up: the clinch', { clinch: 1, k: o }); }
     else { for (const x of G.f) x.st = Math.min(x.stMax, x.st + TUNE.clinchBack); setRange(G, 2); say(G, f.n + ' ties him up: the referee breaks them at Mid', { clinch: 1, k: o }); } }
   else { cur.ans = { t: 'none', failed: 'clinch' }; say(G, f.n + ' cannot tie him up', { note: 1 }); } }
+// GRAPPLEMAP4: the Arm Drag - he reaches for the ties, the jiu-jitsu man drags the arm and takes the Back (before the card; a miss gives the card +mapDragMiss)
+function armDrag(G) { const cur = G.cur, o = 1 - cur.k, f = G.f[o], l = G.f[cur.k], p = clamp(TUNE.mapDrag + TUNE.gSk * (f.a.bjj - l.a.wrestle) - (f.st <= TUNE.tired ? TUNE.tiredHit : 0), 5, 95), r = roll(G); stat(G, 'dragTry');
+  if (r <= p) { toGround(G, o, 1); enter(G, 'back', o); score(G, o, TUNE.tdPt); stat(G, 'dragBack'); cur.gwin = o; cur.ended = 'drag'; say(G, f.n + ' drags the arm and takes his back', { note: 1, k: o }); }
+  else { cur.ans = { t: 'none', failed: 'drag' }; say(G, f.n + ' reaches for the arm drag and misses', { note: 1 }); } }
 function tryPummel(G) { const cur = G.cur, o = 1 - cur.k, f = G.f[o], l = G.f[cur.k], p = clamp((TUNE.pummelAns0 ?? 50) + TUNE.gSk * (f.a.wrestle - l.a.wrestle) - (f.st <= TUNE.tired ? TUNE.tiredHit : 0), 10, 90), r = roll(G); cur.pummelDone = 1; stat(G, 'pummelAns');
   if (r <= p) { shiftTies(G, o, 1); cur.ended = 'pummel'; if (cur.lastCrit < 0 && cur.gwin < 0) cur.gwin = o; stat(G, 'pummeled'); say(G, f.n + ' pummels inside for the ties', { note: 1, k: o }); }
   else say(G, f.n + ' cannot swim inside', { note: 1 }); }
@@ -307,6 +312,7 @@ export function advance(G) { const cur = G.cur, k = cur.k, o = 1 - k;
   while (!G.over && !cur.ended && G.phase !== 'react') { const a = cur.ans, firstIsKick = cur.combo.length && CARDS[cur.combo[0]].line === 'kick';
     if (a.t === 'trade' && !cur.tradeDone && cur.i >= 1) { const next = cur.combo[cur.i]; if (!next || cur.tradeLate || isG(next) || CARDS[a.id].w <= CARDS[next].w) { tradePunch(G); continue; } cur.tradeLate = 1; }
     if (a.t === 'clinch' && !cur.clinchDone && (cur.i >= 1 || dist(G) <= 1)) { tryClinch(G); continue; }
+    if (a.t === 'drag' && !cur.dragDone) { cur.dragDone = 1; armDrag(G); continue; }
     if (a.t === 'pummel' && !cur.pummelDone && cur.i >= (TUNE.pummelFirst ? 0 : 1) && G.pos === 'clinch') { tryPummel(G); continue; }
     if (a.t === 'esc' && !cur.escDone) { cur.escDone = 1; holdEscape(G); continue; }
     if (a.t === 'stack' && !cur.stackDone) { cur.stackDone = 1; holdStack(G); continue; }

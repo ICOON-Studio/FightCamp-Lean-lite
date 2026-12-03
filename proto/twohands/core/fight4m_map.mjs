@@ -33,20 +33,26 @@ export const WAYS = [
   ['kim', 'guard', 'B', 'hold', 0, -4, ['bjj', 6], null, 'mapKim'], ['kim', 'half', 'B', 'hold', 0, 0, ['bjj', 6], null, 'mapKim'], ['kim', 'side', 'B', 'hold', 0, -10, ['bjj', 7], null, 'mapKim'],
   // S596 GRAPPLEMAP3 (B2): Knee on Belly from Side (switch mapKob): it strikes well and opens Mount
   ['kob', 'side', 'T', 'kob', 0, -8, null, null, 'mapKob'], ['mnt', 'kob', 'T', 'mount', 0, 4, null], ['tsub', 'kob', 'T', 'hold', 0, 10, null],
-  ['rguard', 'kob', 'B', 'half', 0, -4, null], ['turtle', 'kob', 'B', 'turtle', 0, 0, null], ['esc', 'kob', 'B', 'stand', 0, -10, ['wrestle', 6]], ['frame', 'kob', 'B', 'kob', 0, 0, null],
+  ['rguard', 'kob', 'B', 'half', 0, -4, null], ['turtle', 'kob', 'B', 'turtle', 0, 0, null], ['esc', 'kob', 'B', 'stand', 0, 0, ['wrestle', 6]], ['frame', 'kob', 'B', 'kob', 0, 0, null],
   ['bridge', 'mount', 'B', 'guard', 1, 0, null], ['rguard', 'mount', 'B', 'half', 0, -10, null], ['frame', 'mount', 'B', 'mount', 0, 0, null],
-  ['rnc', 'back', 'T', 'hold', 0, 0, null], ['mnt', 'back', 'T', 'mount', 0, 0, null],
+  ['rnc', 'back', 'T', 'hold', 0, 0, null], ['mnt', 'back', 'T', 'mount', 0, 0, null], ['tsub', 'back', 'T', 'hold', 0, -4, null, null, 'mapBackLock'],
+  ['atri', 'mount', 'T', 'hold', 0, 0, null, null, 'mapAtri'], ['sweep', 'kob', 'B', 'guard', 1, -8, ['any', 6], null, 'mapKobRev'], // GRAPPLEMAP4: Arm Triangle from Mount; Reverse from under Knee on Belly // GRAPPLEMAP4: the Arm Lock from the Back
   ['turnin', 'back', 'B', 'guard', 1, -8, null], ['esc', 'back', 'B', 'stand', 0, -18, ['wrestle', 6]], ['frame', 'back', 'B', 'back', 0, 0, null],
+  // S596 GRAPPLEMAP4: a third way where one climbs - the Arm Lock from Half (top) and Take the Back from Knee on Belly (he turns away from the knee)
+  ['tsub', 'half', 'T', 'hold', 0, -6, null, null, 'mapHalfLock'], ['tback', 'kob', 'T', 'back', 0, -4, null, null, 'mapKobBack'],
   ['tback', 'turtle', 'T', 'back', 0, 8, null], ['fchoke', 'turtle', 'T', 'hold', 0, 0, ['bjj', 5]], ['rise', 'turtle', 'T', 'stand', 0, 0, null],
   ['esc', 'turtle', 'B', 'stand', 0, 12, null], ['sitg', 'turtle', 'B', 'guard', 0, 0, null],
 ];
 // strikes each place allows (top man; the bottom man's Punch from Below stays an answer)
 // the map's own numbers, applied over TUNE by the sim's map=1 (TUNE.map stays 0 by default: revision 4 is the control arm)
-export const MAP_TUNE = { map: 1, escHold0: 64, riseDef: 1, mapCounter: 1, mapCwCost: 1, mapCwMiss: 10, mapHoldLand: 1, mapRepeat: 10, mapKim: 1, mapKob: 1, mapTurtleSpin: 1, mapRiseCost: 1, mapFailTurtle: 1, mapTurtleLead: 0, mapCwTopStay: 1 };
+// GRAPPLEMAP4: mapNoTurtle = the Turtle cut; Get Up from Side / Knee on Belly is a two-step stand-up open to every man (mapUpMod on the card; the second step
+// mapUp2 + 5 x wrestling gap, a miss = he gives his back: the top man takes the Back, mapUpBackPt); mapHalfLock / mapKobBack = the third ways; mapDrag = the
+// Arm Drag (rules: answers / armDrag), the submission man's clinch answer to Pummel / Trip / Body Lock, jiu-jitsu 6+; a miss gives the card +mapDragMiss
+export const MAP_TUNE = { mapDomPts0: 1, mapNoTurtle: 1, mapUpMod: 10, mapUp2: 60, mapUpBackPt: 2, mapHalfLock: 1, mapKobBack: 1, mapBackLock: 1, mapAtri: 1, mapKobRev: 0, mapDrag: 45, mapDragMiss: 10, map: 1, escHold0: 64, riseDef: 1, mapCounter: 1, mapCwCost: 1, mapCwMiss: 10, mapHoldLand: 1, mapRepeat: 10, mapKim: 1, mapKob: 1, mapTurtleSpin: 0, mapRiseCost: 1, mapFailTurtle: 0, mapTurtleLead: 0, mapCwTopStay: 1 };
 // GRAPPLEMAP3: escHold0 76 -> 64 (A3); mapCounter = counter-ways (A1 / B1); mapHoldLand = holds and Frame crits land through enter() (A2);
 // mapRepeat = a second strike in the same place -10 to hit, not from Mount or Knee on Belly (B2); mapKim / mapKob = the Kimura and Knee on Belly ways;
 // mapTurtleSpin = the sprawler's Go Behind off a stuffed shot lands on the Turtle (A4 / B5); mapRiseCost = Stand Up costs +1 (A6)
-export const MAP_BOT = { mapV: 2.5, noPullWr: 1, sqz3: 1 }; // GRAPPLEMAP3 (B7): bot fixes, map only
+export const MAP_BOT = { strikerSafe: 0, mapV: 2.5, noPullWr: 1, sqz3: 1 }; // GRAPPLEMAP3 (B7): bot fixes, map only
 export const PTS = { pass: 1, mnt: 2, tback: 2, sweep: 2, bridge: 2, turnin: 1, kob: 1 };
 export const STRIKES = { guard: ['gpunch', 'gbody'], half: ['gpunch', 'gbody', 'elbow'], side: ['gpunch', 'gbody', 'elbow'], mount: ['gpunch', 'elbow'], back: ['gpunch'], turtle: ['gpunch', 'gbody'], kob: ['gpunch', 'gbody', 'elbow'] };
 // S596 GRAPPLEMAP3 COUNTER-WAYS (MMACRIT4 A1 / B1): each way has one named answer for the other man. It is his Defend with a name and a
@@ -62,23 +68,24 @@ const CW = { 'pass/guard/T': ['kshield', '', 1], 'rise/guard/T': ['upkick', '', 
   'mnt/kob/T': ['kneein', 'half'], 'tsub/kob/T': ['hidearm', 'side'], 'rguard/kob/B': ['crossface', 'side'], 'esc/kob/B': ['drag', 'side'],
   'tsub/mount/T': ['hidearm', ''], 'tback/mount/T': ['elbowesc', 'half'], 'bridge/mount/B': ['post', ''], 'rguard/mount/B': ['crossface', ''],
   'rnc/back/T': ['handfight', ''], 'mnt/back/T': ['turnin', 'guard'], 'turnin/back/B': ['hooks', ''], 'esc/back/B': ['drag', ''],
-  'tback/turtle/T': ['rollout', 'guard'], 'fchoke/turtle/T': ['handfight', ''], 'rise/turtle/T': ['single', ''], 'esc/turtle/B': ['flat', 'side'], 'sitg/turtle/B': ['spin', 'back'] };
+  'tback/turtle/T': ['rollout', 'guard'], 'tsub/half/T': ['hidearm', ''], 'tsub/back/T': ['hidearm', ''], 'atri/mount/T': ['handfight', ''], 'sweep/kob/B': ['base', ''], 'tback/kob/T': ['facehim', 'half'], 'fchoke/turtle/T': ['handfight', ''], 'rise/turtle/T': ['single', ''], 'esc/turtle/B': ['flat', 'side'], 'sitg/turtle/B': ['spin', 'back'] };
 // the counter of the way k shows (card id), or null; Frame's answer is Flatten everywhere
 export const counterOf = (G, k, id) => { const w = wayOf(G, k, id); if (!w) return null; const c = id === 'frame' ? ['flat', ''] : CW[id + '/' + w[1] + '/' + w[2]] || ['flat', '']; return { id: c[0], n: CW_N[c[0]], to: c[1], fr: c[2] || 0, way: id }; };
 // the counter worked: the man who answered moves (top stays top - every counter keeps who is on top); fr = it also frames him (his next way out is easier: mapCwFrame)
 export function counterMove(G, cw, who = -1) { if (TUNE.mapCwTopStay && who === G.top && cw.id !== 'stack') cw = { ...cw, to: '' }; /* the top man's counter holds him where he is; only the Stack passes */ if (cw.id === 'stack' && TUNE.mapStackTo) cw = { ...cw, to: ['side', '', 'half'][TUNE.mapStackTo] }; if (cw.to && cw.to !== nodeOf(G)) enter(G, cw.to, G.top); else G.nHit = 0; if (cw.fr && TUNE.mapCwFrame) G.framed = 2; }
 // S596 GRAPPLEMAP3 (A2): every hold ending lands on a named place through enter(). [place, flip] - flip: the man underneath comes up on top
-const HOLD_ESC = { gsub: ['side', 0], kim: ['side', 0], tsub: ['half', 0], rnc: ['turtle', 0], fchoke: ['guard', 1] };
-const HOLD_FAIL = { tsub: { side: 'half', mount: 'side', kob: 'side' }, rnc: { back: 'side' }, fchoke: { turtle: ['guard', 1] } };
+const HOLD_ESC = { atri: ['half', 0], gsub: ['side', 0], kim: ['side', 0], tsub: ['half', 0], rnc: ['turtle', 0], fchoke: ['guard', 1] };
+const HOLD_FAIL = { tsub: { side: 'half', mount: 'side', kob: 'side', half: 'guard', back: ['guard', 1] }, rnc: { back: 'side' }, atri: { mount: 'half' }, fchoke: { turtle: ['guard', 1] } };
 const FRAME_CRIT = { mount: 'half', back: 'turtle', side: 'half', kob: 'half', turtle: 'guard', half: 'guard' };
 // the hold h is gone (escaped, stacked, slipped, loosened): where they are now
-export function holdGone(G, h) { const e = HOLD_ESC[h.id] || (h.from === 'top' ? ['guard', 0] : ['side', 0]); enter(G, e[0], e[1] ? 1 - G.top : G.top); }
+export function holdGone(G, h) { const e = (TUNE.mapNoTurtle && h.id === 'rnc' ? ['guard', 1] : HOLD_ESC[h.id]) || (h.from === 'top' ? ['guard', 0] : ['side', 0]); enter(G, e[0], e[1] ? 1 - G.top : G.top); }
 // a hold tried and failed (not stopped by his answer): where the holder ends; returns true when the map moved them
 export function holdFailed(G, id) { const t = (HOLD_FAIL[id] || {})[nodeOf(G)]; if (!t) return false; const [n, fl] = Array.isArray(t) ? t : [t, 0]; enter(G, n, fl ? 1 - G.top : G.top); return true; }
 // a way that fails on its own dice (not stopped): a failed Get Up from Side, Half or Knee on Belly leaves him turtled (mapFailTurtle)
+const UP2 = { 'esc/side/B': 1, 'esc/kob/B': 1 }; const up2 = (w) => !!(TUNE.mapNoTurtle && UP2[w[0] + '/' + w[1] + '/' + w[2]]);
 const FAIL_TO = { 'esc/side/B': 'turtle', 'esc/half/B': 'turtle', 'esc/kob/B': 'turtle' };
 export function failTo(G, k, id) { const w = wayOf(G, k, id); const to = w && TUNE.mapFailTurtle ? FAIL_TO[id + '/' + w[1] + '/' + w[2]] : ''; if (to) enter(G, to, G.top); }
-export function frameCrit(G) { const n = FRAME_CRIT[nodeOf(G)]; if (n) enter(G, n, G.top); }
+export function frameCrit(G) { const n = TUNE.mapNoTurtle && nodeOf(G) === 'back' ? 'half' : FRAME_CRIT[nodeOf(G)]; if (n) enter(G, n, G.top); }
 // S596 GRAPPLEMAP3: a skill bonus on one way ([skill, minimum, TUNE key of the bonus]) and an extra stamina price on one way (TUNE key)
 export const XB = { 'rguard/side/B': ['bjj', 7, 'mapRgSide'] };
 export const XC = { 'mnt/side/T': 'mapMntSideCost', 'tsub/side/T': 'mapTsubSideCost' };
@@ -90,7 +97,8 @@ const skillOk = (f, need) => !need || (need[0] === 'any' ? Math.max(f.a.wrestle,
 // may he play this card here? (called by canPlay for 'top' / 'bot' when TUNE.map)
 export function mapAllows(G, k, id, asAns) { const c = CARDS[id], f = G.f[k], node = nodeOf(G), P = roleOf(G, k);
   if (!c.g) { if (id === 'bpunch') return P === 'B' && (asAns || !TUNE.bpunchAnsOnly); return P === 'T' && (STRIKES[node] || []).includes(id); }
-  const w = wayOf(G, k, id); if (!w || !skillOk(f, w[6]) || (w[8] && !TUNE[w[8]])) return false;
+  const w = wayOf(G, k, id); if (!w || !(skillOk(f, w[6]) || up2(w)) || (w[8] && !TUNE[w[8]])) return false;
+  if (TUNE.mapNoTurtle && (w[1] === 'turtle' || w[3] === 'turtle')) return false; // GRAPPLEMAP4: the Turtle is cut (folded into the two-step Get Up)
   if (id === 'frame' && (!TUNE.botFrame || G.framed > 0)) return false;
   if (id === 'rise' && !TUNE.riseCard) return false;
   return true; }
@@ -102,15 +110,17 @@ export function enter(G, node, top) { G.node = node; G.rung = NODES[node].rung; 
 export const chainWay = (G, k, id) => { if (!TUNE.mapChain || !TUNE.map || G.pos !== 'ground' || G.hold) return false; const w = wayOf(G, k, id); return !!w && w[3] !== 'hold' && w[3] !== 'stand' && id !== 'frame'; };
 export const chainWayAny = (G, k, id) => { if (!TUNE.map || G.pos !== 'ground' || G.hold) return false; const w = wayOf(G, k, id); return !!w && w[3] !== 'hold' && w[3] !== 'stand' && id !== 'frame'; };
 // the odds modifier of the way (godds adds it)
-export const wayMod = (G, k, id) => { const w = wayOf(G, k, id); if (!w) return 0; const key = id + '/' + w[1] + '/' + w[2], xb = XB[key]; return w[5] + (xb && skillOk(G.f[k], xb) ? TUNE[xb[2]] || 0 : 0); };
+export const wayMod = (G, k, id) => { const w = wayOf(G, k, id); if (!w) return 0; const key = id + '/' + w[1] + '/' + w[2], xb = XB[key]; return w[5] + (up2(w) ? TUNE.mapUpMod || 0 : 0) + (xb && skillOk(G.f[k], xb) ? TUNE[xb[2]] || 0 : 0); };
 // the extra stamina price of a way (XC), added by cardCost
 export const wayCost = (G, k, id) => { const w = wayOf(G, k, id); return w ? (TUNE[XC[id + '/' + w[1] + '/' + w[2]]] || 0) + (id === 'rise' ? TUNE.mapRiseCost || 0 : 0) : 0; };
 // a won way: move to its place. Returns the result word, or '' when the card is not a way here (the old rules handle it).
 export function mapMove(G, k, id, crit, h) { const w = wayOf(G, k, id); if (!w || w[3] === 'hold' || id === 'frame') return '';
   const o = 1 - k; G.gChain = (G.gChain || 0) + 1; h.stat(G, 'way_' + w[1] + '_' + w[2] + '_' + id);
+  if (w[3] === 'stand' && up2(w)) { const f = G.f[k], fo = G.f[o], p2 = Math.max(5, Math.min(95, TUNE.mapUp2 + TUNE.gSk * (f.a.wrestle - fo.a.wrestle))); G.rolls++; h.stat(G, 'up2Try');
+    if (Math.floor(G.r() * 100) + 1 > p2) { enter(G, 'back', G.top); G.framed = 0; h.stat(G, 'up2Back'); if (TUNE.mapUpBackPt) h.score(G, o, TUNE.mapUpBackPt); G.cur.gwin = o; return 'back'; } }
   if (w[3] === 'stand') { G.pos = 'stand'; G.framed = 0; h.setRange(G, 2); if (id === 'rise') { h.stat(G, 'topStood'); if (TUNE.riseLead) G.cur.gwin = o; } else h.stat(G, 'gotUp'); return 'stand'; }
   const to = crit && w[7] ? w[7] : w[3], top = w[4] ? k : G.top; enter(G, to, top); G.framed = 0;
-  const pt = TUNE.mapPts ? PTS[id] || 0 : w[4] ? TUNE.tdPt : w[2] === 'T' ? TUNE.passPt : 0; if (pt) h.score(G, k, pt);
+  const pt = TUNE.mapDomPts0 && ['mount', 'back'].includes(w[1]) && ['mount', 'back'].includes(to) ? 0 : TUNE.mapPts ? PTS[id] || 0 : w[4] ? TUNE.tdPt : w[2] === 'T' ? TUNE.passPt : 0; if (pt) h.score(G, k, pt);
   if (w[4]) h.stat(G, 'swept'); else if (w[2] === 'B') h.stat(G, 'reguard');
   if (to === 'turtle' && w[2] === 'B' && TUNE.mapTurtleLead) { G.cur.gwin = o; h.stat(G, 'turtleUp'); } // GRAPPLEMAP3: the Turtle is a shell - the man on top leads
   return to; }

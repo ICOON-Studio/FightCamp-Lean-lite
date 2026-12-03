@@ -214,8 +214,9 @@
    "seat": "claude console c33",
    "started": "2026-12-03T04:35",
    "eta": "~2 h",
-   "status": "running",
-   "brief": "ops/research/TASK_WOMENART2.md"
+   "status": "landed",
+   "brief": "ops/research/TASK_WOMENART2.md",
+   "landed": "2026-12-03T09:52"
   },
   "HOLOHUD2": {
    "title": "Holo fighter round 2: the hurt part glows, the lines touch the part, chips stay inside the panel",
@@ -240,8 +241,9 @@
    "seat": "claude console",
    "started": "2026-12-03T05:26",
    "eta": "~2 h",
-   "status": "running",
-   "brief": "ops/research/TASK_FEINTANY2.md"
+   "status": "landed",
+   "brief": "ops/research/TASK_FEINTANY2.md",
+   "landed": "2026-12-03T09:49"
   },
   "MMACRIT4": {
    "title": "Two fresh critics on the MMA ground map (balance + depth)",
@@ -294,6 +296,22 @@
    "eta": "~2 h",
    "status": "running",
    "brief": "ops/research/TASK_SETUP3.md"
+  },
+  "BODYDRAIN1": {
+   "title": "Body punches take stamina, for every fighter (his ask from playing)",
+   "seat": "claude console",
+   "started": "2026-12-03T09:49",
+   "eta": "~2.5 h",
+   "status": "running",
+   "brief": "ops/research/TASK_BODYDRAIN1.md"
+  },
+  "EXCHFLOW1": {
+   "title": "The exchange flows: no statue between punches, no snap to stance, no glove through a head",
+   "seat": "claude console",
+   "started": "2026-12-03T09:53",
+   "eta": "~3 h",
+   "status": "running",
+   "brief": "ops/research/TASK_EXCHFLOW1.md"
   }
  },
  "codex_budget": {

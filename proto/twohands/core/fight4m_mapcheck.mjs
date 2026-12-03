@@ -19,14 +19,14 @@ sw(MAP, () => {
   let G = at('side'); t('Side, top: Mount and Arm Lock are in the hand', canPlay(G, 0, 'mnt') && canPlay(G, 0, 'tsub'));
   t('Side, top: Take the Back needs jiu-jitsu 6 (Anvil 5 has not got it)', !canPlay(G, 0, 'tback'));
   G = at('side', 1); t('Side, top: Vine (jiu-jitsu 8) has Take the Back', canPlay(G, 1, 'tback'));
-  G = at('side'); t('Side, bottom: Recover Guard and Turtle Up; no Triangle, no Reverse', canPlay(G, 1, 'rguard') && canPlay(G, 1, 'turtle') && !canPlay(G, 1, 'gsub') && !canPlay(G, 1, 'sweep'));
+  G = at('side'); t('Side, bottom: Recover Guard and Get Up; no Turtle Up (cut), no Triangle, no Reverse', canPlay(G, 1, 'rguard') && canPlay(G, 1, 'esc') && !canPlay(G, 1, 'turtle') && !canPlay(G, 1, 'gsub') && !canPlay(G, 1, 'sweep'));
   G = at('guard'); t('Guard, bottom: Triangle, Reverse, Get Up; no Recover Guard (he is in it)', canPlay(G, 1, 'gsub') && canPlay(G, 1, 'sweep') && canPlay(G, 1, 'esc') && !canPlay(G, 1, 'rguard'));
   t('Guard, top: Pass and Stand Up; no Mount from Guard', canPlay(G, 0, 'pass') && canPlay(G, 0, 'rise') && !canPlay(G, 0, 'mnt'));
   G = at('back'); t('Back, top: Rear Choke; bottom: Turn In', canPlay(G, 0, 'rnc') && canPlay(G, 1, 'turnin'));
   G = at('guard', 0, 'hands', 'blade'); t('a striker (jiu-jitsu 4) on his back has no Triangle and no Reverse', !canPlay(G, 1, 'gsub') && !canPlay(G, 1, 'sweep') && canPlay(G, 1, 'esc'));
   // 2 every place deals every man 2+ ways for each role (strikes not counted)
-  for (const id of Object.keys(POOL)) for (const node of Object.keys(NODES)) for (const role of ['T', 'B']) {
-    const f = { a: POOL[id].a }, n = WAYS.filter((w) => w[1] === node && w[2] === role && (!w[6] || (w[6][0] === 'any' ? Math.max(f.a.wrestle, f.a.bjj) : f.a[w[6][0]]) >= w[6][1]) && !(TUNE.skillGate && ['gsub', 'sweep'].includes(w[0]) && f.a.bjj < TUNE.skillGate)).length;
+  for (const id of Object.keys(POOL)) for (const node of Object.keys(NODES)) for (const role of ['T', 'B']) { if (TUNE.mapNoTurtle && node === 'turtle') continue;
+    const other = id === 'vine' ? 'anvil' : 'vine', g2 = role === 'T' ? at(node, 0, id, other) : at(node, 0, other, id), k2 = role === 'T' ? 0 : 1, n = [...new Set(WAYS.filter((w) => w[1] === node && w[2] === role).map((w) => w[0]))].filter((wid) => canPlay(g2, k2, wid)).length;
     t('2+ ways: ' + id + ' ' + node + ' ' + role, n >= 2, '(' + n + ')'); }
   // 3 one strike a combination in Guard / Half / Side; two from Mount, Back, Turtle
   G = at('guard'); t('Guard: one strike a combination', !planLegal(G, P(['gpunch', 'gbody'])) && planLegal(G, P(['gpunch'])));
@@ -72,8 +72,28 @@ sw(MAP, () => {
   // 15 Stand Up costs 2; a Frame crit from Mount lands in Half Guard
   t('Stand Up costs 2 on the map', cardCost(at('guard'), 0, 'rise') === 2);
   G = at('mount', 0, 'anvil', 'vine', 1); dice(G, [1]); setLead(G, P(['frame'])); setAnswer(G, none(G)); t('a Frame crit under Mount: Half Guard', nodeOf(G) === 'half' && G.top === 0, nodeOf(G));
-  // 16 the stuffed shot: the sprawler's Go Behind lands on the Turtle
+  // 16 the stuffed shot: the sprawler's Go Behind lands in Side Control (GRAPPLEMAP4: the Turtle is cut)
   G = newGame('anvil', 'vine', 5); G.lead = 0; setRange(G, 2); dice(G, [1]); setLead(G, P(['shot'])); const sp = answers(G).find((a) => a.t === 'grd'); setAnswer(G, sp);
-  if (G.phase === 'react' && G.win.opts.some((o) => o.t === 'spin')) { dice(G, [1]); react(G, { t: 'spin' }); t('a stuffed shot, Go Behind: the Turtle, the sprawler on top', G.pos === 'ground' && nodeOf(G) === 'turtle' && G.top === 1, G.pos + ' ' + nodeOf(G)); } else t('the stuffed window opens with Go Behind', false, G.phase);
+  if (G.phase === 'react' && G.win.opts.some((o) => o.t === 'spin')) { dice(G, [1]); react(G, { t: 'spin' }); t('a stuffed shot, Go Behind: Side Control, the sprawler on top', G.pos === 'ground' && nodeOf(G) === 'side' && G.top === 1, G.pos + ' ' + nodeOf(G)); } else t('the stuffed window opens with Go Behind', false, G.phase);
+  // 17 GRAPPLEMAP4: the Turtle is cut - Get Up from Side is a two-step stand-up for every man; a miss on the second step gives the Back
+  G = at('side', 0, 'vine', 'hands'); t('Get Up from Side is in a striker\'s hand (jiu-jitsu 3, wrestling 4)', canPlay(G, 1, 'esc') && !canPlay(G, 1, 'turtle'));
+  G = at('side', 0, 'anvil', 'vine', 1); dice(G, [30, 99]); let pa = G.pts[0]; setLead(G, P(['esc'])); setAnswer(G, none(G)); t('Get Up from Side: up on the knees, then caught - the top man takes the Back (+' + TUNE.mapUpBackPt + ')', G.pos === 'ground' && nodeOf(G) === 'back' && G.top === 0 && G.pts[0] - pa >= TUNE.mapUpBackPt, G.pos + ' ' + nodeOf(G));
+  G = at('side', 0, 'anvil', 'vine', 1); dice(G, [30, 1]); setLead(G, P(['esc'])); setAnswer(G, none(G)); t('Get Up from Side: both steps work - on the feet', G.pos === 'stand', G.pos);
+  t('no way leads into the Turtle', ['side', 'kob'].every((n2) => !canPlay(at(n2), 1, 'turtle')));
+  // 18 the third ways: Arm Lock from Half (top), Take the Back from Knee on Belly
+  t('Half, top: Arm Lock is a third way (Pass, Stand Up, Arm Lock)', canPlay(at('half'), 0, 'tsub') && canPlay(at('half'), 0, 'pass') && canPlay(at('half'), 0, 'rise'));
+  t('Knee on Belly, top: Take the Back is a third way (Mount, Arm Lock, Take the Back)', canPlay(at('kob'), 0, 'tback') && canPlay(at('kob'), 0, 'mnt') && canPlay(at('kob'), 0, 'tsub'));
+  G = at('half'); setLead(G, P(['tsub'])); t('the Arm Lock from Half is met by Hide the Arm', cw(G) && cw(G).id === 'hidearm');
+  // 19 the Arm Drag: the jiu-jitsu man's clinch answer to Pummel / Trip / Body Lock - it takes the Back
+  const cl = (a, b) => { const C = newGame(a, b, 5); C.pos = 'clinch'; C.lead = 0; setRange(C, 1); return C; };
+  G = cl('anvil', 'vine'); setLead(G, P(['pummel'])); const dr = answers(G).find((a) => a.t === 'drag'); t('a shown Pummel: Vine (jiu-jitsu 8) may Arm Drag', !!dr);
+  dice(G, [1]); pa = G.pts[1]; setAnswer(G, dr); t('an Arm Drag that works: the Back, Vine on top, 2 points, his lead', G.pos === 'ground' && nodeOf(G) === 'back' && G.top === 1 && G.pts[1] - pa === 2 && G.lead === 1, G.pos + ' ' + nodeOf(G));
+  G = cl('vine', 'hands'); setLead(G, P(['pummel'])); t('Hands (jiu-jitsu 3) has no Arm Drag', !answers(G).some((a) => a.t === 'drag'));
+  G = cl('anvil', 'vine'); setLead(G, P(['knee'])); t('no Arm Drag against a Knee when the ties are even', !answers(G).some((a) => a.t === 'drag'));
+  G = cl('anvil', 'vine'); G.ties = 1; setLead(G, P(['knee'])); t('... but when he holds the ties, the Arm Drag is there against any lead', answers(G).some((a) => a.t === 'drag'));
+  G = at('back'); dice(G, [20]); pa = G.pts[0]; setLead(G, P(['mnt'])); setAnswer(G, none(G)); t('Mount from the Back scores nothing (dominant to dominant)', nodeOf(G) === 'mount' && G.pts[0] - pa <= 1, String(G.pts[0] - pa));
+  t('Mount, top: the Arm Triangle is a third way', canPlay(at('mount'), 0, 'atri') && canPlay(at('mount'), 0, 'tback') && canPlay(at('mount'), 0, 'tsub'));
+  t('under Knee on Belly: no Reverse (mapKobRev off: tried, the top man stopped using Knee on Belly)', !canPlay(at('kob', 0, 'anvil', 'vine'), 1, 'sweep') && sw({ mapKobRev: 1 }, () => canPlay(at('kob', 0, 'anvil', 'vine'), 1, 'sweep') && !canPlay(at('kob', 0, 'vine', 'hands'), 1, 'sweep')));
+  t('map off: no Arm Drag', sw({ map: 0, mapDrag: 0 }, () => { const C = cl('anvil', 'vine'); setLead(C, P(['pummel'])); return !answers(C).some((a) => a.t === 'drag'); }));
 });
 console.log('FIGHT4M_MAPCHECK ok=' + ok + ' bad=' + bad);

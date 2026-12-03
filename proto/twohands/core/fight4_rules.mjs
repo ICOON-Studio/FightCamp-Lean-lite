@@ -37,7 +37,7 @@ export const TUNE = {
      counterLead 0: a counter no longer takes the lead (a crit still does); walkThrough 2: only when EVERY punch was blocked; leadMore 1: the lead to the man who landed more, level = it changes hands
      (2: the leader keeps it only when more of his punches landed than were stopped); outBody 1: the out-fighter has a Body Cross; hurtWin 1: the hurt window opens on a medium / heavy punch landing on a hurt target;
      wide N: a round won by N clean punches is 10-8; tie 2: level cards go to clean punches over the bout, then damage. */
-  blockPay: 0, landBack: 0, clinchNoBack: 2, clinch2: 0, slipFirst: 0, counterLead: 1, leadMore: 0, outBody: 0, hurtWin: 0, wide: 0,
+  blockPay: 0, landBack: 0, clinchNoBack: 2, clinch2: 0, slipFirst: 0, counterLead: 1, leadMore: 0, outBody: 1, hurtWin: 0, wide: 0,
   /* the guard as a real cap on blocking (S588: a man who always blocks where the first punch goes beat the pressure fighter 80-95%): breakLead 1: the man who BREAKS a guard keeps the lead;
      breakStay N: a broken guard stays broken for N more exchanges (no block, his crit +10); blockW N: a block is N points worse for each weight above light (a heavy punch drives through);
      shortLead 1: a combination that fell short entirely hands the lead over (step back's own payoff). */

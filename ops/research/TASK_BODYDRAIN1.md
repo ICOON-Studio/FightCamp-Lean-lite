@@ -53,3 +53,10 @@ None (our rules).
 ## End
 docs/BODYDRAIN1_RESULT.md (the table, the pick and why, a plain paragraph for the owner). Last line `BODYDRAIN1 DONE`.
 Commit by pathspec, push, stop.
+
+## Start now (main session, S596 09:50)
+GUARD2 (guardFade 10), FEINTANY2 (feintAny + feintFree) and FIGHT4BAL1's outBody (the out-fighter's Body Cross) are all ON in
+the rules and the .exe - measure against THAT baseline. Use FIGHT4BAL1's `plain` control for every fixed / habit line
+(ops/research/fight4bal1/probe_tools.patch: a habit's win % beside the same bot with no habit, same dice) - SETUP2 misread a
+style rate as a free line without it. SETUP3 runs beside you in a scratch copy (no conflict). `git pull --rebase` (never
+--autostash) before you commit; commit only your paths.

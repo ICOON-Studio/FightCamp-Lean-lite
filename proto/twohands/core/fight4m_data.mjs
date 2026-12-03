@@ -50,11 +50,12 @@ export const CARDS = {
   sitg:   { n: 'Sit to Guard', cost: 1, g: 'move', base: 62, at: ['bot'], sw: 'map', sk: 'bjj', mx: 1 },
   rnc:    { n: 'Rear Choke', cost: 2, g: 'sub', base: 52, at: ['top'], sw: 'map', sk: 'bjj' },
   fchoke: { n: 'Front Choke', cost: 2, g: 'sub', base: 44, at: ['top'], sw: 'map', sk: 'bjj' },
+  atri:   { n: 'Arm Triangle', cost: 2, g: 'sub', base: 46, at: ['top'], sw: 'map', sk: 'bjj' }, // S596 GRAPPLEMAP4: the third way from Mount
   kim:    { n: 'Kimura', cost: 2, g: 'sub', base: 40, at: ['bot'], sw: 'map', sk: 'bjj' }, // S596 GRAPPLEMAP3 (B3): the second submission from underneath
   kob:    { n: 'Knee on Belly', cost: 2, g: 'move', base: 52, at: ['top'], sw: 'map', sk: 'wrestle' }, // S596 GRAPPLEMAP3 (B2): Side -> Knee on Belly
   hhit:   { n: 'Hold and Hit', cost: 1, w: 1, dmg: 3, hit: 68, crit: 8, line: 'gnp', zone: 'head', at: ['hold'], sw: 'grapple' },
 };
-export const BASICS = ['jab', 'bjab', 'cross', 'hook', 'lowk', 'bodyk', 'knee', 'shot', 'tie', 'pummel', 'trip', 'out', 'pull', 'gpunch', 'gbody', 'pass', 'tsub', 'rise', 'bpunch', 'frame', 'sweep', 'gsub', 'esc', 'squeeze', 'hhit', 'mnt', 'tback', 'rguard', 'bridge', 'turtle', 'turnin', 'sitg', 'rnc', 'fchoke', 'kim', 'kob'];
+export const BASICS = ['jab', 'bjab', 'cross', 'hook', 'lowk', 'bodyk', 'knee', 'shot', 'tie', 'pummel', 'trip', 'out', 'pull', 'gpunch', 'gbody', 'pass', 'tsub', 'rise', 'bpunch', 'frame', 'sweep', 'gsub', 'esc', 'squeeze', 'hhit', 'mnt', 'tback', 'rguard', 'bridge', 'turtle', 'turnin', 'sitg', 'rnc', 'fchoke', 'kim', 'kob', 'atri'];
 export const STYLES = { box: ['over', 'upper', 'bhook'], kick: ['headk', 'teep', 'hknee', 'elbow', 'kneeshot'], wrest: ['elbow', 'upper', 'lock'], sub: ['hknee'] };
 export const TUNE = {
   rounds: 3, exch: 10, comboMax: 3, gComboMax: 2,

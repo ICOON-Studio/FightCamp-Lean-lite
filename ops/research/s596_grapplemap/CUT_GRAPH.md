@@ -129,3 +129,23 @@ What GrappleMap has that we lack: open guards (butterfly, spider, x-guard...), l
 the omoplata / arm triangle / darce, the crucifix, standing back control, the half-way steps of a takedown (single leg,
 double leg chains). None is needed for a first MMA fight; the omoplata (6 ways from guard) is the first to add if the guard
 needs a second submission.
+
+## 8. Round 4 (S596, GRAPPLEMAP4): what changed on the map
+- **The Turtle is cut** (`mapNoTurtle`): it held 1.1% of ground time after every lever of round 3. No way leads into it (Turtle
+  Up is gone from Side and Knee on Belly; the sprawler's Go Behind lands in Side; an escaped Rear Choke turns in to Guard with the
+  escaper on top; a Frame crit under the Back turns him to Half). The place stays in the table, unreached.
+- **Get Up from Side and from Knee on Belly is a two-step stand-up for every man** (it was wrestling 6+): the card is step one
+  (to his knees; Side -10, Knee on Belly +10 on the card's 55); step two rolls 60 + 5 x (his wrestling - the top man's): a miss
+  and he gives his back - the top man is on the Back and scores 2. GrappleMap's side -> turtle -> back road, folded into one card.
+- **A third way where one climbs**: the Arm Lock from Half (top, -6; Hide the Arm holds; a failed one drops to Guard) and Take
+  the Back from Knee on Belly (top, -4; Face Him -> Half). Also the **Arm Lock from the Back** (-4; a failed one: he turns in, on
+  top in Guard) and the **Arm Triangle from Mount** (a new hold card, 46; Hand Fight; escaped -> Half, failed -> Half). GrappleMap
+  records each (armbar from back 5 ways, arm triangle from mount / side).
+- **Mount from the Back and the Back from Mount score nothing** (`mapDomPts0`): a change between two dominant places is not a
+  new place won (BJJ scoring). Without it the top man farmed Back -> Mount -> Back for 2 points each.
+- **The Arm Drag** (`mapDrag`, the clinch): the submission man's answer (jiu-jitsu 6+) when the leader reaches for the ties
+  (Pummel, Trip, Body Lock) or holds them (any lead while he has a tie): 45 + 5 x (his jiu-jitsu - the leader's wrestling); it
+  works -> they are on the ground, he is on the Back, 2 points and his lead; it misses -> the leader's card gets +10. The clinch
+  was where the wrestler out-scored the submission man 8-10 points to 4 a bout.
+- Tried and left OFF: the Reverse from under Knee on Belly (`mapKobRev`: the top man stopped using Knee on Belly, 3.1% -> 0.6%
+  of ground time) and the level-1 bot's striker-safe ways (`BOT.strikerSafe`: no effect on Hands / Blade v Vine).

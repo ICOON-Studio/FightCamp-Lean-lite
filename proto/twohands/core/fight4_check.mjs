@@ -90,7 +90,7 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
   t('walkThrough 2: he walks in only when every punch was blocked', walked() === 2 && sw({ walkThrough: 2 }, walked) === 3);
   const half = () => { const G = at(2); dice(G, [1, 99, 50]); setLead(G, { step: 'none', combo: ['jab', 'cross'] }); setAnswer(G, { t: 'block', zone: 'head' }); return G.lead; };
   t('leadMore: one landed, one stopped - 1 keeps the lead, 2 hands it over', half() === 0 && sw({ leadMore: 1 }, half) === 0 && sw({ leadMore: 2 }, half) === 1);
-  t('outBody: only the out-fighter gets the Body Cross', !newGame('silk', 'iron', 1).f[0].list.includes('bcross') && sw({ outBody: 1 }, () => { const G = newGame('silk', 'iron', 1); return G.f[0].list.includes('bcross') && !G.f[1].list.includes('bcross'); }));
+  t('outBody ON (FIGHT4BAL1): only the out-fighter gets the Body Cross; outBody 0 takes it away', newGame('silk', 'iron', 1).f[0].list.includes('bcross') && !newGame('silk', 'iron', 1).f[1].list.includes('bcross') && sw({ outBody: 0 }, () => !newGame('silk', 'iron', 1).f[0].list.includes('bcross')));
   const hurtW = (combo) => { const G = at(2); G.f[1].head = Math.floor(G.f[1].headMax * TUNE.hurt); dice(G, [50]); setLead(G, { step: 'none', combo }); setAnswer(G, { t: 'none' }); return G.phase === 'react' && G.win.kind === 'hurt'; };
   t('hurtWin: a medium punch on a hurt head opens the window, a light one does not', !hurtW(['cross', 'jab']) && sw({ hurtWin: 1 }, () => hurtW(['cross', 'jab']) && !hurtW(['jab', 'cross'])));
   const roundEnd = () => { const G = at(2); G.ex = TUNE.exch - 1; G.roundDealt = [7, 0]; setLead(G, { step: 'none', combo: [] }); return G.score[1]; };

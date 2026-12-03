@@ -6,7 +6,7 @@ import { CARDS, TUNE, RING, rngOf, dist, onRopes, cardsAt, planLegal, setLead, a
 // S596 (B2): plan = each style's bot plays its plan as a MINIMUM (planW added to a plan card whose odds are planFloor+, only while the quota is unmet):
 // wrestler a takedown try a round, submission man a hold a bout and a try to take it down (pull, shot, trip) a round, kicker a kick in kickPlan of his standing leads. trace = count distinct plans tried.
 export const BOT = { N: 36, K: 5, K2: 3, M: 4, noise: 0.1, lead: 4, kd: 12, pts: 2, pos: 1, ropes: 2, prior: 0.45, see: 4, pb: 2, gen: 3, trust: 2, hold: 13, legW: 1.15, gsk: 0.65, tieW: 6.2, frameW: 3.2,
-  lowW: 8, mapV: 1, plan: 1, planW: 5, planFloor: 30, kickPlan: 0.35, trace: 0, traceRows: [], teepRead: 0 };
+  lowW: 8, mapV: 1, strikerSafe: 0, plan: 1, planW: 5, planFloor: 30, kickPlan: 0.35, trace: 0, traceRows: [], teepRead: 0 };
 // S596 (FIGHT4MMA3) the teep read: a level-2 defender who sees KICK at Mid from a man who led Teep in 2+ of his last 4 standing leads reads it as the Teep
 // (and so weighs Step in / Block body against it); the read looks at his last 4 leads only, so it fades when he stops teeping.
 let readLevel = 1;
@@ -62,7 +62,7 @@ const PTS = { shot: 'tdPt', trip: 'tdPt', lock: 'tdPt', sweep: 'tdPt', pass: 'pa
 const gainOf = (G, k, c, id) => {
   const here = placeEdge(G, k), o = 1 - k, w = TUNE.map && G.pos === 'ground' && id ? wayOf(G, k, id) : null;
   if (w && w[3] !== 'hold' && id !== 'frame') { const to = w[3] === 'stand' ? { pos: 'stand', ties: 0, framed: 0 } : { pos: 'ground', top: w[4] ? k : G.top, rung: NODES[w[3]].rung, node: w[3], framed: 0 };
-    return Math.max(0, placeEdge(G, k, to) - here) + (TUNE.mapPts ? MAP_PTS[id] || 0 : w[4] ? TUNE.tdPt : w[2] === 'T' && w[3] !== 'stand' ? TUNE.passPt : 0) * BOT.pts; }
+    return Math.max(0, placeEdge(G, k, to) - here) + (TUNE.mapDomPts0 && ['mount', 'back'].includes(w[1]) && ['mount', 'back'].includes(w[3]) ? 0 : TUNE.mapPts ? MAP_PTS[id] || 0 : w[4] ? TUNE.tdPt : w[2] === 'T' && w[3] !== 'stand' ? TUNE.passPt : 0) * BOT.pts; }
   const pts = PTS[c.g] ? TUNE[PTS[c.g]] * BOT.pts : 0;
   if (c.g === 'sub') return BOT.hold * 1.15 + pts;
   if (c.g === 'squeeze') return BOT.hold * 1.5;
@@ -178,9 +178,14 @@ export function trustOf(G, k) { const o = 1 - k; let t = TR.get(G); if (!t) TR.s
   if (p) { if (G.hab[o].n > p.tot) { tr.n++; if (((G.hab[o].see[p.sk] || {})[p.key] || 0) > p.c) tr.hit++; } tr.pred = null; }
   return tr; }
 
+// GRAPPLEMAP4 (level-1 bot): a striker on the ground with a submission man 3+ better at jiu-jitsu takes the striker's ways out - on top he strikes, stands
+// up or locks an arm instead of climbing (each climb hands the man underneath a move into his guard game); underneath he frames and gets up instead of recovering guard
+const SAFE_DROP = { top: ['kob', 'mnt', 'tback', 'pass'], bot: ['rguard', 'sweep'] };
+export const strikerSafe = (G, k, P, plans) => { if (!BOT.strikerSafe || !TUNE.map || !SAFE_DROP[P] || !['box', 'kick'].includes(G.f[k].style) || G.f[1 - k].a.bjj - G.f[k].a.bjj < 3) return plans;
+  const kept = plans.filter((p) => !p.combo.some((id) => SAFE_DROP[P].includes(id))); return kept.some((p) => p.combo.length) ? kept : plans; };
 export function chooseLead(G, r, level = 1) {
   if (!G.sim) edgeCache = new Map();
-  const k = G.lead, P = posOf(G, k), raw = plansOf(G);
+  const k = G.lead, P = posOf(G, k), raw = level === 1 ? strikerSafe(G, k, P, plansOf(G)) : plansOf(G);
   const all = P !== 'stand' && P !== 'hold' && raw.some((p) => p.combo.length > 0) ? raw.filter((p) => p.combo.length > 0) : raw;
   const short = all.filter((p) => p.combo.length <= 1 && !p.guard && !p.hips && !p.fake), fakeP = all.filter((p) => p.fake);
   const gEnd = all.filter((p) => p.combo.length > 1 && isG(p.combo[p.combo.length - 1]));
