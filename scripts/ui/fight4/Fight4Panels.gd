@@ -8,6 +8,7 @@ extends Control
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const UI := preload("res://scripts/ui/UI.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
+const Beats := preload("res://scripts/ui/fight4/Fight4Beats.gd")
 const Rs := preload("res://scripts/ui/fight4/Fight4Ringside.gd")
 const Sim := preload("res://scripts/rules/fight4/F4BotSim.gd")
 
@@ -26,6 +27,7 @@ var tape_line := ""   # GODOTFIGHT5: "From the tape: ..." (career mode), shown w
 var rs_head: Label
 var rs_tag: Panel
 var rs_text: Label
+var rs_plate: Panel   # HUDC3 item 4: a dark plate under the old / waiting line
 var hb: Panel
 var lines: Array = []      # the lines of the exchange being played (the page's RSL)
 var st := {"pend": false}
@@ -50,6 +52,10 @@ func build() -> void:
 	rs_tag = Kit.slab(p, Rect2(28, 9, 52, 20), Kit.DIM)
 	Kit.put(rs_tag, "LAST", 14, Kit.INK, Rect2(0, 0, 52, 20), HORIZONTAL_ALIGNMENT_CENTER, "slant")
 	rs_tag.visible = false
+	rs_plate = Kit.box(p, Rect2(0, 0, 10, 10), Kit.CAP_PLATE, Kit.CLEAR, 4)
+	rs_plate.name = "RingsidePlate"
+	rs_plate.visible = false
+	p.move_child(rs_plate, 0)
 	rs_text = Kit.outline(Kit.wrap_text(p, "", 20, Kit.TXT, Rect2(28, 4, RS_RECT.size.x - 34, RS_RECT.size.y - 4), "lean"))
 	hb = Kit.box(self, HB_RECT, Kit.CLEAR, Kit.CLEAR, 0)
 	# HUDC2 (critic 1 item 6: "no dark box over the red corner post"): the words stand on the ring with a thick outline
@@ -77,6 +83,10 @@ func line(e: Dictionary, G: Dictionary) -> void:
 		if said != "":
 			_say(said, true, false)
 	lines.append(e)
+	if Beats.has(e, "p") and str(e.get("res", "")) == "crit":   # HUDC3 (critic 2 item 2): the crit is said as it lands
+		var c: Dictionary = D.CARDS[e.id]
+		var who := "You land" if int(e.k) == 0 else str(G.f[int(e.k)].n) + " lands"
+		_say("%s a CRIT: %s  -%d %s" % [who, str(c.n), int(e.get("dmg", 0)), str(c.zone)], false, false)
 	if e.get("lead", null) != null:
 		var names: Array = G.f.map(func(f): return str(f.n))
 		said = Rs.line(lines, names)
@@ -89,9 +99,22 @@ func _say(t: String, old: bool, waiting: bool) -> void:
 	rs_text.position.x = 88.0 if old else 28.0   # LAST sits before an old line
 	rs_text.size.x = RS_RECT.size.x - rs_text.position.x - 6.0
 	rs_tag.visible = old
-	rs_text.add_theme_color_override("font_color", Kit.DIM if (old or waiting) else Kit.TXT)
+	rs_text.add_theme_color_override("font_color", Kit.CAP if (old or waiting) else Kit.TXT)   # HUDC3 item 4: #c8cdd8, not grey
+	rs_plate.visible = old or waiting
+	if rs_plate.visible:
+		_plate_rs.call_deferred()
 	rs_text.add_theme_font_size_override("font_size", 18 if (old or waiting) else 23)   # HUDC2 (critic 1 item 11): what just happened, louder
 	rs_text.add_theme_font_override("font", Kit.font_of("semi" if (old or waiting) else "bold"))
+
+
+
+func _plate_rs() -> void:
+	var f: Font = rs_text.get_theme_font("font")
+	var fs: int = rs_text.get_theme_font_size("font_size")
+	var w: float = minf(rs_text.size.x, f.get_string_size(rs_text.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+	var x0: float = (rs_tag.position.x - 6.0) if rs_tag.visible else (rs_text.position.x - 26.0)
+	rs_plate.position = Vector2(x0, 4.0)
+	rs_plate.size = Vector2(rs_text.position.x + w + 12.0 - x0, float(fs) + 16.0)
 
 
 ## the habits panel for the screen's state: your lead (his read, guard, stamina), his lead (after his punch, tired, your picks)
@@ -184,11 +207,18 @@ func _picks(G: Dictionary, extra: String) -> void:
 	var head := "[color=#ff5d5d]%s'S PICKS[/color]  " % nm
 	head += ("%d seen  %s" % [tot, "  ".join(bits)]) if tot else "nothing seen yet"
 	var y := 0.0
+	# HUDC3 (critic 2 item 3: "red text on the red corner pad"): the one line stands on its own dark plate (black 72%), sized to
+	# the words, right-aligned under his bar; what he knows beyond it is on the hover ("more on hover")
+	var plate := Kit.box(hb, Rect2(0, 0, 10, 30), Kit.CAP_PLATE, Kit.CLEAR, 4)
+	plate.name = "PicksPlate"
+	if extra != "":
+		head += "  [color=#c8cdd8]- more on hover[/color]"
 	var hl := _rich(head, 18, Vector2(0, y))
 	hl.name = "Picks"
-	y += 28.0
+	_plate.call_deferred(hl, plate)
+	y += 32.0
 	if keys.is_empty() and tape_line != "":   # GODOTFIGHT5: the versus page's tape, until his picks show
-		var tl := Kit.outline(Kit.put(hb, tape_line, 15, Kit.TXT, Rect2(0, y, HB_RECT.size.x, ROW_H), HORIZONTAL_ALIGNMENT_RIGHT, "slant"))
+		var tl := Kit.outline(Kit.put(hb, tape_line, 16, Kit.TXT, Rect2(0, y, HB_RECT.size.x, ROW_H), HORIZONTAL_ALIGNMENT_RIGHT, "slant"))
 		tl.name = "FromTheTape"
 		y += ROW_H
 	if extra == "":
@@ -202,9 +232,7 @@ func _picks(G: Dictionary, extra: String) -> void:
 	for l in all_lines:
 		tip += "\n" + plain.sub(str(l), "", true)
 	Kit.help(hb, tip, "down")
-	var rt := _rich(str(all_lines[0]).replace("[b]", "[b][color=#e9edf5]").replace("[/b]", "[/color][/b]").replace("[g]", "[b][color=#ffc83a]").replace("[/g]", "[/color][/b]") + ("  [color=#8d99b3]+%d more (hover)[/color]" % (all_lines.size() - 1) if all_lines.size() > 1 else ""), 16, Vector2(0, y))
-	rt.add_theme_color_override("default_color", Color("#b8c2d6"))
-	_fit.call_deferred(rt)
+	hb.size.y = y + 6.0
 
 
 ## a right-aligned outlined line of rich text in the picks block (look C: words straight on the ring, no panel)
@@ -228,6 +256,21 @@ func _rich(t: String, sz: int, at: Vector2) -> RichTextLabel:
 	rt.size = Vector2(HB_RECT.size.x - 24, 20)
 	hb.add_child(rt)
 	return rt
+
+
+## HUDC3: the picks plate hugs its line (right-aligned words: the plate grows leftward from the right edge)
+func _plate(o: Variant, plate: Variant) -> void:
+	if not is_instance_valid(o) or not is_instance_valid(plate):
+		return
+	var rt := o as RichTextLabel
+	var cw: float = 0.0
+	for i in rt.get_line_count():
+		cw = maxf(cw, rt.get_line_width(i))
+	if cw <= 0.0:
+		cw = rt.get_content_width()
+	var right: float = rt.position.x + rt.size.x
+	(plate as Control).position = Vector2(right - cw - 14.0, rt.position.y - 4.0)
+	(plate as Control).size = Vector2(cw + 22.0, rt.get_content_height() + 8.0)
 
 
 ## the panel ends under its last line (never past HB_RECT, so never over the plates)

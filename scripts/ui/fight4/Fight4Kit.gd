@@ -46,10 +46,12 @@ const TIP_KEEP_OUT := Rect2(520, 176, 880, 610)
 ## visible behind them - not giants on the canvas' back edge. Measured on the web page's own stills (Silk's hair at y 333,
 ## his rear boot at 815 at 1920x1080): x1.248 of the 700 px frames, lifted 155 (the old x1.51 / -31 put them at 262 / 782)
 const RING_SCALE := 1.248
-const RING_Y := 155.0
+const RING_Y := 145.0   # HUDC3 (critic 2 item 8): 10 px higher, no boot sole on the hand caption
 const SKEW := 0.22                 # StyleBoxFlat.skew of the slabs, ribbons and the big buttons
 const SLANT := 0.2                 # the lean of the bold slanted type (FontVariation)
 const SLAB := Color(0.03, 0.04, 0.07, 0.86)
+const CAP := Color("#c8cdd8")       # HUDC3 (critic 2 item 4): every small caption at least this light, on a dark plate, 16 px+
+const CAP_PLATE := Color(0, 0, 0, 0.72)
 const PLATE_L := Rect2(18, 16, 560, 150)    # his plate (the opponent's: mirrored at 1920 - x - w)
 const CHIP_Y := 158.0                       # the chips, under the plate's slab
 const LEFT_R := Rect2(24, 776, 440, 302)    # the combination / his shown punches / the corner words

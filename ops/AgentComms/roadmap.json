@@ -5582,7 +5582,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-03 19:11 board_sync",
+  "updated": "2026-12-03 19:41 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5920,7 +5920,8 @@
     "title": "Cards v2 to your note: no speed word (gold pips), the figure as a dark ink silhouette with a gold rim",
     "who": "",
     "started": "2026-12-03T17:53",
-    "run": "CARDFACE3"
+    "run": "CARDFACE3",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "Fresh critic: the .exe fight screen round 2 vs your look C",
@@ -5940,6 +5941,25 @@
     "who": "",
     "started": "2026-12-03T18:58",
     "run": "REPLAY3D1"
+   },
+   {
+    "title": "Fresh critic: does the ink figure belong to the painted card?",
+    "who": "",
+    "started": "2026-12-03T19:21",
+    "run": "CARDFACE3CRIT",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Look C .exe round 3: both men in every exchange tile (your note), the thrown-glove lead, the critic's list to 10",
+    "who": "",
+    "started": "2026-12-03T19:21",
+    "run": "HUDC3"
+   },
+   {
+    "title": "Web fight page tidy: the holo at the .exe size, both men in the strip, \"Iron attacks\" once, no freeze, the thrown-glove lead",
+    "who": "",
+    "started": "2026-12-03T19:21",
+    "run": "NARRATE4"
    }
   ],
   "next": [
@@ -5948,6 +5968,12 @@
     "who": "console worker",
     "title": "Cards v3 (critic 6 / 5 / 5 on v2): the target figure in a gold medallion at the card edge, the hit glowing in the painting, a shape per defence, speed as white streaks",
     "after": "HUDC3, NARRATE4, your Q-378"
+   },
+   {
+    "id": "REPLAY3D2",
+    "who": "console worker",
+    "title": "3D replay, part 2: a \"Replay in 3D\" button at the end of every fight (.exe) and \"Save this bout\" on the web page; the body jab clip first",
+    "after": "HUDC3, NARRATE4"
    },
    {
     "id": "HUDC3",
@@ -5978,12 +6004,6 @@
     "who": "console worker",
     "title": "The fighters sharp at look C's size: the fight pictures re-rendered at 1024 px (today 480 px drawn 2.5x, slightly soft)",
     "after": "HUDC1"
-   },
-   {
-    "id": "REPLAY3D1",
-    "who": "console worker",
-    "title": "Your idea: Replay in 3D - a card fight (browser page or .exe) played back in our 3D ring, beat by beat; the page saves the bout as a file the .exe opens",
-    "after": "EXCHFLOW2"
    },
    {
     "id": "HUDFX1",

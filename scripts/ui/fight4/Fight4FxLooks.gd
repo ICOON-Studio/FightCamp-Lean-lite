@@ -115,18 +115,10 @@ static func rnd(i: int, k: int) -> float:   # the same picture every time (still
 
 
 # ---- the looks (fx.js LOOK) ----
-func _look_star(m: Dictionary, col: Color) -> void:   # CRITICAL: a comic impact star, rays, sparks
+func _look_star(m: Dictionary, col: Color) -> void:   # CRITICAL: a white flash and a soft burst behind the struck head
 	_flash(Color.WHITE, 0.0, 0.4, 0.6)
-	var burst := _node(C)
-	for i in 18:
-		var a := float(i) / 18.0 * TAU
-		var p := _poly(burst, PackedVector2Array([Vector2.ZERO, Vector2(cos(a - 0.09), sin(a - 0.09)) * 700.0, Vector2(cos(a + 0.09), sin(a + 0.09)) * 700.0]), col)
-		p.color.a = 0.12 if i % 2 else 0.22   # faint: the men stay seen through the rays
-	burst.scale = Vector2(0.1, 0.1)
-	var tw := _tw(burst).set_parallel()
-	tw.tween_property(burst, "scale", Vector2.ONE, 1.1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tw.tween_property(burst, "rotation", deg_to_rad(25), 1.1)
-	tw.tween_property(burst, "modulate:a", 0.0, 1.1).set_ease(Tween.EASE_IN)
+	# HUDC3 (owner S562 "nothing near the fighters"; HUDC2's stills showed a red ring framing the struck head and rays over both
+	# men): no rays, no ring - only the soft white-blue glow behind the head, mostly hidden by it, 0.3 s
 	# S596 (main session): no impact star - it sat on both faces and hid the punch landing (owner: nothing on or near the
 	# fighters); the word is on the lead tab. HUDC2 (critic 1 item 5: "replace the scattered orange squares with C's
 	# white-blue burst at the glove contact"): a white flash with the thrower's colour rim where his glove meets the other's
@@ -139,11 +131,10 @@ func _look_star(m: Dictionary, col: Color) -> void:   # CRITICAL: a comic impact
 	var hit := _node(at)
 	var glow := TextureRect.new()
 	glow.texture = core_t
-	glow.size = Vector2(164, 164)
+	glow.size = Vector2(120, 120)   # HUDC3: smaller - it stays behind the struck head
 	glow.position = -glow.size * 0.5
 	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hit.add_child(glow)
-	_line(hit, _ellipse(70, 62), Color(col.lightened(0.2), 0.95), 6.0, true)
 	hit.scale = Vector2(0.3, 0.3)
 	var th := _tw(hit)
 	th.tween_property(hit, "scale", Vector2.ONE, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -291,95 +282,71 @@ func _look_lock(m: Dictionary, col: Color) -> void:   # HE IS OPEN: a sight clos
 
 
 ## HUDC1 (S597, his mark ops/Feedback/2026-12-03-06 on the chevrons: "arrow colour matches fighters ? can the arrows be
-## replaced with like a punch thrown to the direction ? it looks cheap effects"): the lead goes to a man = a punch thrown
-## from his side toward the other man, in his corner's colour, BEHIND the men (S596). No arrows.
-## HUDC2 (S597, critic 1 on mark 06: "the ring with long rays landing in EMPTY AIR behind him ... the rays reach the crowd"):
-## the fist (a ~90 px glow, white core) rises from behind the leader's head and travels in the gap ABOVE the two heads, a
-## short tapered trail behind it (never past THRUST_TRAIL), and lands ON the other man's head edge: a small shock ring and
-## 7 short speed lines there - no long rays. Still behind the men (the S596 rule wins over the critic's "draw it in front"):
-## the path is chosen so the fist never crosses a man.
+## replaced with like a punch thrown to the direction ? it looks cheap effects"): the lead = a punch thrown toward the other side.
+## HUDC3 (critic 2 item 1: HUDC2's fist ended in a starburst ON the other man's head - "reads as 'Silk got hit'" and breaks the
+## S562 rule "nothing near the fighters"): A THROWN GLOVE ABOVE BOTH HEADS. A painted glove in the leader's colour (~90 px on
+## the stage) flies from the leader's side toward the other along the top-rope line, three speed lines behind it, 0.4 s, then
+## fades - behind the men (the ring's fx layer), never lower than THRUST_Y + half a glove, so it crosses no head; nothing lands
+## on anyone. The web page (NARRATE4, fx.js) uses the same numbers: y = HEAD_TOP - 72 ring px, x from C -/+ 300 to C +/- 260,
+## glove 66 ring px, 3 lines 70 / 110 / 70 px, 0.4 s ease-out, 0.35 s fade.
 const HEAD_Y := 188.0          # the heads on the ring picture (ring px), at the guard
 const HEAD_DX := 78.0          # each head from the middle
 const HEAD_TOP := 150.0        # the top of a head
-const THRUST_TRAIL := 200.0    # ring px (x1.35 on the stage: under 300)
+const THRUST_Y := HEAD_TOP - 72.0   # the glove's line: the top rope, its lower edge ~40 ring px above the heads
+const THRUST_FROM := 300.0     # ring px from the middle, the leader's side
+const THRUST_TO := 260.0       # ring px from the middle, the other side
 const THRUST_FIST := 66.0      # ring px (~90 on the stage)
+const THRUST_S := 0.4
 
 
-static func thrust_path(dir: float, t: float) -> Vector2:   # the fist's flight: over the leader's head, down onto the other's
-	var s := Vector2(C.x - 190.0 * dir, HEAD_TOP - 18.0)
-	var q := Vector2(C.x - 10.0 * dir, HEAD_TOP - 78.0)
-	var p := thrust_hit(dir)
-	return s.lerp(q, t).lerp(q.lerp(p, t), t)
+static func thrust_path(dir: float, t: float) -> Vector2:   # the glove's flight: straight along the top rope, a 6 px rise
+	return Vector2(C.x + lerpf(-THRUST_FROM, THRUST_TO, t) * dir, THRUST_Y - sin(t * PI) * 6.0)
 
 
-static func thrust_hit(dir: float) -> Vector2:              # where it lands: the top edge of the other man's head, his near side
-	return Vector2(C.x + (HEAD_DX - 22.0) * dir, HEAD_TOP + 4.0)
+## the painted glove (knuckles toward +x; the node's scale.x = dir turns it): the mitt, the thumb, the cuff, a shine, a dark rim
+func _glove(parent: Node, col: Color) -> Node2D:
+	var g := Node2D.new()
+	parent.add_child(g)
+	var ink := Color(0.04, 0.05, 0.08, 0.95)
+	var mitt := _ellipse(27, 23)
+	var thumb := PackedVector2Array()
+	for p in _ellipse(12, 9):
+		thumb.append(p + Vector2(-2, 17))
+	var cuff := PackedVector2Array([Vector2(-36, -17), Vector2(-20, -19), Vector2(-20, 19), Vector2(-36, 17)])
+	for shape in [[cuff, Color(0.93, 0.94, 0.97)], [mitt, col], [thumb, col.darkened(0.15)]]:
+		_poly(g, shape[0], shape[1])
+		_line(g, shape[0], ink, 3.0, true)
+	var shine := PackedVector2Array()
+	for p in _ellipse(11, 6):
+		shine.append(p + Vector2(6, -11))
+	_poly(g, shine, Color(1, 1, 1, 0.55))
+	_line(g, PackedVector2Array([Vector2(-28, -10), Vector2(-28, 10)]), ink, 2.0)   # the lace line on the cuff
+	return g
 
 
 func _look_thrust(m: Dictionary, col: Color) -> void:
 	var dir := float(m.dir)
 	var n := _node(Vector2.ZERO)
-	var trail := Line2D.new()   # tapered: thin and clear at the tail, full at the fist
-	trail.width = 34.0
-	var wc := Curve.new()
-	wc.add_point(Vector2(0.0, 0.08))
-	wc.add_point(Vector2(1.0, 1.0))
-	trail.width_curve = wc
-	var gr := Gradient.new()
-	gr.offsets = PackedFloat32Array([0.0, 0.6, 1.0])
-	gr.colors = PackedColorArray([Color(col, 0.0), Color(col, 0.55), Color(col.lightened(0.5), 0.9)])
-	trail.gradient = gr
-	trail.joint_mode = Line2D.LINE_JOINT_ROUND
-	n.add_child(trail)
-	var glow_t := _grad_tex([[0.0, Color(1, 1, 1, 1.0)], [0.28, Color(col.lightened(0.55), 0.9)], [0.65, Color(col, 0.45)], [1.0, Color(col, 0.0)]], true, 128, 128)
-	glow_t.fill_from = Vector2(0.5, 0.5)
-	glow_t.fill_to = Vector2(1.0, 0.5)
-	var fist := TextureRect.new()
-	fist.texture = glow_t
-	fist.size = Vector2(THRUST_FIST, THRUST_FIST) * 1.3   # the glow's soft rim; the bright fist ~THRUST_FIST
-	fist.pivot_offset = fist.size * 0.5
-	fist.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	n.add_child(fist)
+	var lines: Array = []
+	for i in 3:   # the speed lines: behind the glove, in his colour, the middle one longest
+		var l := _line(n, PackedVector2Array([Vector2.ZERO, Vector2.ZERO]), Color(col.lightened(0.45), 0.85), 5.0 if i == 1 else 3.5)
+		lines.append(l)
+	var glove := _glove(n, col)
+	glove.scale = Vector2(dir, 1.0)
 	var fly := func(t: float) -> void:
-		var tip := thrust_path(dir, t)
-		var pts := PackedVector2Array()
-		var steps := 14
-		var len_left := THRUST_TRAIL
-		var prev := tip
-		pts.append(tip)
-		for i in range(1, steps + 1):   # back along the path, at most THRUST_TRAIL long
-			var u := t - float(i) / steps * t
-			var q := thrust_path(dir, maxf(0.0, u))
-			var seg := prev.distance_to(q)
-			if seg >= len_left:
-				pts.append(prev + (q - prev).normalized() * len_left)
-				break
-			len_left -= seg
-			pts.append(q)
-			prev = q
-		pts.reverse()
-		trail.points = pts
-		fist.position = tip - fist.size * 0.5
+		var p := thrust_path(dir, t)
+		glove.position = p
+		glove.rotation = -0.08 * dir * (1.0 - t)
+		for i in 3:
+			var dy := (float(i) - 1.0) * 14.0
+			var ln := (110.0 if i == 1 else 70.0) * clampf(t * 3.0, 0.0, 1.0)
+			var back := Vector2(p.x - 40.0 * dir, p.y + dy)
+			(lines[i] as Line2D).points = PackedVector2Array([back - Vector2(ln * dir, 0), back])
 	fly.call(0.0)
 	var tw := _tw(n)
-	tw.tween_method(fly, 0.0, 1.0, 0.26).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tw.tween_interval(0.2)
-	tw.tween_property(n, "modulate:a", 0.0, 0.4)
-	# the landing ON his head edge: a small shock ring and short speed lines, nothing that reaches the crowd
-	var hit := _node(thrust_hit(dir))
-	var ring := _line(hit, _ellipse(34, 28), Color(col.lightened(0.35), 0.95), 7.0, true)
-	for i in 7:
-		var ang := -PI * 0.5 + (float(i) - 3.0) * 0.5 + 0.25 * dir   # a fan around the top, leaning on with the punch
-		var d := Vector2(cos(ang), sin(ang))
-		_line(hit, PackedVector2Array([d * 40.0, d * 80.0]), Color(col.lightened(0.6), 0.9), 4.0)
-	hit.modulate.a = 0.0
-	hit.scale = Vector2(0.4, 0.4)
-	var th := _tw(hit)
-	th.tween_interval(0.25)
-	th.tween_property(hit, "modulate:a", 1.0, 0.03)
-	th.parallel().tween_property(hit, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	th.parallel().tween_property(ring, "width", 2.0, 0.5)
-	th.tween_property(hit, "modulate:a", 0.0, 0.35)
+	tw.tween_method(fly, 0.0, 1.0, THRUST_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.15)
+	tw.tween_property(n, "modulate:a", 0.0, 0.35)
 
 
 func _look_card(m: Dictionary, col: Color) -> void:   # the referee: his card comes up, tape closes the fight

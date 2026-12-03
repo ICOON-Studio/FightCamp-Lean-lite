@@ -26,6 +26,7 @@ var timer: Timer
 var wait: Control = null
 var on: Control = null
 var shown := 0          # how many times a panel opened (the test reads it)
+var _opened_at := Vector2(-1, -1)   # HUDC3: the mouse when the panel opened (a test's show_for never moves it)
 
 
 ## the help of a control: its spec, read the way the panel reads it ("" = none)
@@ -91,6 +92,19 @@ func build() -> void:
 	cur = self
 
 
+## HUDC3 (owner 3 Dec: a tile's panel "stays open over it"): a panel whose control is gone, hidden, or no longer under a mouse
+## that has moved since it opened closes on the next frame - a redraw that hides or frees the control sends no mouse_exited.
+func _process(_d: float) -> void:
+	if not panel.visible:
+		return
+	if not is_instance_valid(on) or not on.is_visible_in_tree():
+		hide_tip()
+		return
+	var m := get_global_mouse_position()
+	if m != _opened_at and not on.get_global_rect().grow(2.0).has_point(m):
+		hide_tip()
+
+
 func _exit_tree() -> void:
 	if cur == self:
 		cur = null
@@ -142,6 +156,7 @@ func show_for(c: Control) -> void:
 	panel.visible = true
 	on = c
 	shown += 1
+	_opened_at = get_global_mouse_position()
 
 
 ## what the panel may cover: the stage (the 1920x1080 picture) inside the window he sees

@@ -83,7 +83,7 @@ const reName = (c) => (c.t === 'counter' ? 'Counter: ' + CARDS[c.id].n : c.t ===
 const oddsW = (o) => 'hit ' + o.hit + '%, crit ' + o.crit + '%, damage ' + o.dmg + ' (crit ' + o.critDmg + ')';
 const stepW = { in: 'Step in', back: 'Step back', circle: 'Circle off the ropes' };
 export const planName = (plan) => { const mv = R.mvOf(plan), w = []; plan.combo.forEach((id, i) => { for (const s of mv[i]) w.push(stepW[s]); w.push((plan.feint && R.fiOf(plan) === i ? 'FAKE ' : '') + CARDS[id].n); }); for (const s of mv[plan.combo.length] || []) w.push(stepW[s]);
-  return (w.length ? w.join(', ') : 'Take a breath (+' + TUNE.breathe + ' stamina)') + (plan.guard ? ', Guard up' : ''); };
+  return (w.length ? w.join(', ') + (plan.combo.length ? '' : ' (no punch)') : 'Take a breath (+' + TUNE.breathe + ' stamina)') + (plan.guard ? ', Guard up' : ''); };   /* owner S597: "when i select it it removes my first punch" - a move-only lead says so */
 // the numbers of each punch of a plan, from the range it is thrown at (combination bonuses: behind a jab, after a body punch)
 export function planOdds(G, k, plan) { const mv = R.mvOf(plan), out = []; let d = R.dist(G);
   plan.combo.forEach((id, i) => { for (const s of mv[i]) d = Math.max(1, Math.min(4, d + (s === 'in' ? -1 : s === 'back' ? 1 : 0))); const prev = CARDS[plan.combo[i - 1]] || {}, o = R.odds(G, k, id, { d, prevJab: prev.jab ? 1 : 0, bodyHit: prev.zone === 'body' ? 1 : 0 });
@@ -117,6 +117,7 @@ export function actions(G, k) { if (!awaiting(G).includes(k)) return []; const o
       out.push({ id: 'lead:' + JSON.stringify(plan), kind: 'lead', plan, name: planName(plan), cost: planCost(G, k, plan), odds: od.map((o) => o.name + ' from ' + o.range + ': ' + oddsW(o)).join('; '), punches: od }); };
     add({ combo: [], mv: [[]] }); for (const s of ['in', 'back', 'circle']) add({ combo: [], mv: [[s]] });
     for (const pre of [[], ['in']]) for (const id of f.list) add({ combo: [id], mv: [pre, []] });
+    for (const id of f.list) add({ combo: [id], mv: [[], ['back']] });   /* hit and get out (owner S597: "why am not able to punch then step back") */
     for (const a of f.list) for (const b of f.list) if (a !== b) add({ combo: [a, b], mv: [[], [], []] });
     return out; }
   if (G.phase === 'answer') { const cur = G.cur, sh = cur.combo[0], d = R.distAt(G, 0);

@@ -196,7 +196,8 @@
    "who": "claude console c18",
    "started": "2026-12-03T18:58",
    "eta": "~90 min",
-   "status": "running"
+   "status": "running",
+   "note": "phase 1 0823699 + 892c4531c tested; 3 stills wait for the GPU behind SHARPMEN1 (waiter in c18)"
   },
   "CARDFACE3CRIT": {
    "title": "Fresh critic: does the ink figure belong to the painted card?",

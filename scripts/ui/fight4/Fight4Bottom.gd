@@ -24,6 +24,7 @@ static func redraw(scr) -> void:
 	scr._clear(hand)
 	var him := str(G.f[1].n).to_upper()
 	scr.hud.beats.visible = state in ["think", "busy", "continue"]
+	scr.hud.range_box.visible = state != "corner"   # HUDC3 (critic 2 item 9): no range tabs between rounds
 	scr.hud.replay(scr)   # HUDC2: the replay words on the ring + "NEXT: ..." on the ribbon after an exchange
 	match state:
 		"lead":
@@ -35,7 +36,7 @@ static func redraw(scr) -> void:
 		"corner":
 			scr.ans_ui.draw_corner(left, hand)
 		"think", "busy", "continue":
-			var big: Control = _big_area(hand)
+			var big: Control = _big_area(hand, preload("res://scripts/ui/fight4/Fight4Tiles.gd").count(scr.hud.beats))
 			if state == "think":
 				Kit.outline(Kit.put(big, Kit.say(him + " IS CHOOSING . . ."), 30, Kit.DIM, Rect2(0, 80, Kit.BIG_R.size.x, 50), HORIZONTAL_ALIGNMENT_RIGHT, "slant"))
 			elif state == "continue":
@@ -43,10 +44,12 @@ static func redraw(scr) -> void:
 
 
 ## the big line's box, in the hand's coordinates (the hand area lies under the tiles and the big line)
-static func _big_area(hand: Control) -> Control:
+## HUDC3 (critic 2 item 10): it sits 40 px after the last tile (C), never further right than BIG_R
+static func _big_area(hand: Control, tiles: int = 0) -> Control:
 	var c := Control.new()
 	c.name = "Big"
-	c.position = Kit.BIG_R.position - Kit.HAND_R.position
+	var x := minf(Kit.BIG_R.position.x, preload("res://scripts/ui/fight4/Fight4Tiles.gd").row_end(tiles) + 40.0) if tiles > 0 else Kit.BIG_R.position.x
+	c.position = Vector2(x, Kit.BIG_R.position.y) - Kit.HAND_R.position
 	c.size = Kit.BIG_R.size
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hand.add_child(c)

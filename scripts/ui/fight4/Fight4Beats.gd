@@ -6,6 +6,8 @@ extends RefCounted
 ## Pure: no nodes; the screen draws what this returns.
 
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
+const Runs := preload("res://scripts/ui/fight4/Fight4RingRuns.gd")   # HUDC3: the pair picture of a beat (the ring's own runs)
+const Set := preload("res://scripts/ui/fight4/Fight4Set.gd")
 
 const RES_N := {"hit": "LANDS", "crit": "CRIT", "blocked": "BLOCKED", "slipped": "SLIPPED", "miss": "MISSES", "short": "FALLS SHORT"}
 const ANS_ART := {"Block high": "blockhigh", "Block low": "blocklow", "Slip": "slip", "Roll": "roll", "Clinch": "clinch", "Trade": "cross"}
@@ -110,6 +112,44 @@ static func _ans_art(a: String) -> String:
 	return "takeit"
 
 
+## HUDC3 (owner 3 Dec on the tiles: "need to show action reaction from both fighters"): a beat's picture is BOTH men at its
+## moment, one frame of the pair run the ring plays for it: {run, k} (Fight4Tiles crops and draws it) or {}.
+## A punch: its run for the colour / family / outcome / range at its contact frame; a step or a clinch: the last frame.
+static func pic_punch(e: Dictionary) -> Dictionary:
+	var fam := str(Runs.FAM.get(str(e.id), ""))
+	if fam == "":
+		return {}
+	var out := "landed"
+	match str(e.res):
+		"slipped":
+			out = "rolled" if str(D.CARDS[e.id].line) == "hook" else "slipped"
+		"miss":
+			out = "missed"
+		"blocked", "short":
+			out = str(e.res)
+	var r := Runs.run_for("blue" if int(e.k) == 0 else "red", fam, out, mini(3, int(e.get("d", 3))))
+	if r == "":
+		return {}
+	var k := int(Set.runs()[r][1])
+	return {"run": r, "k": k if k >= 0 else (Set.runs()[r][2] as Array).size() - 1}
+
+
+static func pic_move(e: Dictionary) -> Dictionary:
+	var c := "blue" if int(e.k) == 0 else "red"
+	var r := (c + "_clinch") if has(e, "clinch") else Runs.step_run(c, str(e.get("step", "back")), int(e.get("d", 3)))
+	if r == "" or not Set.runs().has(r):
+		return pic_guard(int(e.get("d", 3)))
+	return {"run": r, "k": (Set.runs()[r][2] as Array).size() - 1}
+
+
+## a feint / a punch not thrown: the two men in their guard at that range
+static func pic_guard(d: int) -> Dictionary:
+	for r in ["blue_guard_bob_r%d" % d if d <= 2 else "blue_guard_bob", "blue_guard_bob", "blue_guard"]:
+		if Set.runs().has(r):
+			return {"run": r, "k": 0}
+	return {}
+
+
 ## lanesHTML as data. X: {G, ME, HE, EXI, exOn, S}. Returns {cols: [{me: [cell], he: [cell]}], end: [{side, title, sub, tip}]}
 static func lanes(T: Array, X: Dictionary) -> Dictionary:
 	var G: Dictionary = X.G
@@ -130,6 +170,7 @@ static func lanes(T: Array, X: Dictionary) -> Dictionary:
 	var trade_id := ""
 	var bite := -1
 	var raced := ""
+	var mv_col = null
 	if EXI and EXI.combo.size() > fo + 1:
 		raced = EXI.combo[fo + 1]
 	for t in T:
@@ -142,7 +183,7 @@ static func lanes(T: Array, X: Dictionary) -> Dictionary:
 			var bit := has(e, "bit")
 			if bit:
 				bite = 1 - e.k
-			var c0 := {"me": [], "he": []}
+			var c0 := {"me": [], "he": [], "pic": pic_guard(mini(3, int(e.get("d", 3))))}
 			cols.append(c0)
 			c0[Lr].append(_cell(Lr + " fe", "FEINT", c.n, "shown, not thrown", "FEINT", "costs %d stamina" % TU.feintCost, "A feint: the %s was shown and not thrown." % c.n, e.id))
 			var good := (not mine) if bit else mine
@@ -191,6 +232,8 @@ static func lanes(T: Array, X: Dictionary) -> Dictionary:
 					by_n[t.n] = c0
 			if e.k == lk and lp == 2 and not is_tr:
 				race_col = c0
+			if not c0.has("pic") or (c0.pic as Dictionary).is_empty():
+				c0["pic"] = pic_punch(e)
 			var rc = D.CARDS[raced] if is_tr and raced != "" else null
 			var first := ""
 			if rc:
@@ -276,8 +319,14 @@ static func lanes(T: Array, X: Dictionary) -> Dictionary:
 			var j := a.rfind(" - ")
 			var body := rx("^(You|\\S+) ").sub(a.substr(0, j) if j > 0 else a, "")
 			var art := "clinch" if has(e, "clinch") else ("in" if str(e.get("step", "")) == "in" else ("circle" if str(e.get("step", "")) == "circle" else "back"))
-			var c0 := {"me": [], "he": []}
-			cols.append(c0)
+			var c0: Dictionary
+			if mv_col != null and is_same(cols[-1], mv_col) and (mv_col[Lr] as Array).is_empty():
+				c0 = mv_col   # HUDC3 (c): a move and the other man's answer share a beat (you step back -> he walks through)
+			else:
+				c0 = {"me": [], "he": []}
+				cols.append(c0)
+			mv_col = c0
+			c0["pic"] = pic_move(e)   # the pair after the last move
 			c0[Lr].append(_cell(Lr + " mv", "", body.substr(0, 1).to_upper() + body.substr(1), "move", a.substr(j + 3) if j > 0 else "", sr[1], you_say(str(e.t), me_n), art))
 		elif t.has("ld"):
 			var e: Dictionary = t.ld
@@ -300,7 +349,7 @@ static func lanes(T: Array, X: Dictionary) -> Dictionary:
 					if i == 0 and str(e.get("ended", "")) == "stopped" and trade_col != null and trade_col[Lr].is_empty():
 						c0 = trade_col
 					else:
-						c0 = {"me": [], "he": []}
+						c0 = {"me": [], "he": [], "pic": pic_guard(mini(3, int(e.get("d", 3))))}
 						cols.append(c0)
 					c0[Lr].append(_cell(Lr + " gh", "", c.n, "%s - %s" % [["", "light", "medium", "heavy"][c.w], c.zone], "STOPPED" if str(e.get("ended", "")) == "stopped" else "NOT THROWN", why, "Not thrown: %s." % why, left[i]))
 			if e.has("lead"):

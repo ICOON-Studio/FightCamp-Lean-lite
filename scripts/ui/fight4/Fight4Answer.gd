@@ -26,7 +26,7 @@ func coming(left: Control, title: String, small: String, col: Color) -> void:
 	var G: Dictionary = scr.G
 	var cur = G.cur
 	Kit.outline(Kit.put(left, title, 24, col, Rect2(12, 0, 428, 32), HORIZONTAL_ALIGNMENT_LEFT, "slant"))
-	Kit.wrap_text(left, small, 14, Kit.DIM, Rect2(12, 30, 440, 40))
+	Kit.outline(Kit.wrap_text(left, small, 16, Kit.CAP, Rect2(12, 30, 440, 44)))   # HUDC3 item 4
 	if cur == null or cur.k != 1:
 		return
 	var thrown: Array = scr.his_thrown()
@@ -209,19 +209,23 @@ func draw_corner(left: Control, hand: Control) -> void:
 	var T: Dictionary = G.T
 	var f: Dictionary = G.f[0]
 	Kit.put(left, "YOUR CORNER", 22, Kit.ME, Rect2(12, 0, 440, 30))
-	Kit.put(left, "One thing before round %s." % D.num(G.round), 14, Kit.DIM, Rect2(12, 30, 440, 22), HORIZONTAL_ALIGNMENT_LEFT, "semi")
+	Kit.put(left, "One thing before round %s." % D.num(G.round), 16, Kit.CAP, Rect2(12, 30, 440, 22), HORIZONTAL_ALIGNMENT_LEFT, "semi")
 	Kit.put(left, "ROUND %s" % D.num(G.round - 1), 16, Kit.TXT, Rect2(12, 64, 440, 24))
-	Kit.wrap_text(left, "You landed: " + _landed(G.rlPrev[0]), 14, Kit.DIM, Rect2(12, 92, 440, 60))
-	Kit.wrap_text(left, "%s landed: %s" % [G.f[1].n, _landed(G.rlPrev[1])], 14, Kit.DIM, Rect2(12, 156, 440, 60))
-	Kit.put(hand, "YOUR CORNER - one click.", 14, Kit.GOLD, Rect2(0, 0, 1400, 22))
+	Kit.wrap_text(left, "You landed: " + _landed(G.rlPrev[0]), 16, Kit.CAP, Rect2(12, 92, 440, 60))
+	Kit.wrap_text(left, "%s landed: %s" % [G.f[1].n, _landed(G.rlPrev[1])], 16, Kit.CAP, Rect2(12, 156, 440, 60))
+	Kit.outline(Kit.put(hand, "YOUR CORNER - ONE CLICK", 16, Kit.GOLD, Rect2(0, 0, 1400, 22), HORIZONTAL_ALIGNMENT_LEFT, "bold"))
 	var cards: Array = []
-	for p in [["legs", "LEGS", "Water and a breath", "stamina", Kit.GRN, "you have %s of %s" % [D.num(f.st), D.num(f.stMax)]],
+	for p in [["legs", "LEGS", "Catch a breath", "stamina", Kit.GRN, "you have %s of %s" % [D.num(f.st), D.num(f.stMax)]],
 			["body", "BODY", "Rub the ribs", "body", Kit.ME, ("and +%s stamina an exchange next round" % D.num(T.cornerBreath)) if T.cornerBreath else "you have %s of %s" % [D.num(f.body), D.num(f.bodyMax)]],
-			["cut", "HEAD", "Ice and the towel", "head", Kit.GOLD, "you have %s of %s" % [D.num(f.head), D.num(f.headMax)]]]:
+			["cut", "HEAD", "Ice and towel", "head", Kit.GOLD, "you have %s of %s" % [D.num(f.head), D.num(f.headMax)]]]:
 		var g = K.corner_gives(T, f, p[0])
-		cards.append({"art": "takeit", "name": p[2], "kind": p[1], "kind_col": p[4], "big": "+%s %s" % [D.num(g), p[3]], "big_col": p[4], "small": p[5],
-			"line": "", "cb": scr.corner_done.bind(p[0]), "tip": "# %s\nGIVES|+%s %s|grn\nNOW|%s" % [p[2], D.num(g), p[3], p[5]]})
+		var none: bool = float(g) <= 0.0   # HUDC3 (critic 2 item 9): a "+0" choice is greyed and says why
+		cards.append({"art": "takeit", "name": p[2], "kind": p[1], "kind_col": p[4], "big": "+%s %s" % [D.num(g), p[3]], "big_col": Kit.OFF_INK if none else p[4], "small": "you are full - nothing to gain" if none else p[5],
+			"line": "", "off": none, "cb": scr.corner_done.bind(p[0]), "tip": ("# %s\nNOTHING TO GAIN|you are full|dim\nNOW|%s" % [p[2], p[5]]) if none else ("# %s\nGIVES|+%s %s|grn\nNOW|%s" % [p[2], D.num(g), p[3], p[5]])})
 	scr.lay_cards(hand, cards)
+	for i in cards.size():
+		if cards[i].off and hand.has_node("Card%d" % i):
+			(hand.get_node("Card%d" % i) as Control).modulate = Color(0.62, 0.62, 0.66, 0.75)
 
 
 func _landed(list: Array) -> String:

@@ -11,7 +11,7 @@ const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const W := 164.0
 const H := 72.0
 const PIPS_MAX := 12
-const PIP_H := 12.0                # HUDC2 (critic 1 item 10): thicker pips, the lost ones shown dark - the drop reads from across the room
+const PIP_H := 14.0                # HUDC2 (critic 1 item 10): thicker pips, the lost ones shown dark - the drop reads from across the room
 const PIP_GAP := 3.0
 const LOST := Color(0.0, 0.0, 0.0, 0.6)
 const LOST_RIM := Color(1, 1, 1, 0.22)
@@ -40,11 +40,11 @@ func setup(w: String, c: Color, lc: Color = Kit.RED) -> void:
 	size = Vector2(W, H)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	set_meta("chip", w)
-	lbl_word = Kit.put(self, w, 14, Kit.DIM, Rect2(0, 0, W, 18))
+	lbl_word = Kit.outline(Kit.put(self, w, 16, Kit.CAP, Rect2(0, -2, W, 20)))   # HUDC3 item 4: 16 px, #c8cdd8; item 5: pips 14 px
 	lbl_num = Kit.put(self, "", 34, col, Rect2(0, 14, 80, 40), HORIZONTAL_ALIGNMENT_LEFT, "slant")
 	lbl_num.clip_text = false
 	lbl_num.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
-	lbl_of = Kit.put(self, "", 14, Kit.DIM, Rect2(0, 30, 70, 22), HORIZONTAL_ALIGNMENT_LEFT, "slant")
+	lbl_of = Kit.outline(Kit.put(self, "", 16, Kit.CAP, Rect2(0, 29, 70, 22), HORIZONTAL_ALIGNMENT_LEFT, "slant"))
 
 
 ## the value as the screen shows it; a drop tweens the number and the pips, crossing into the low band pulses the gauge

@@ -32,7 +32,12 @@
 | FIGHTNET2 .exe TITLE > WATCH A FIGHT | 57f04d629, 696966912 | its own export + result page |
 | CARDFACE2 mini body holo on cards (web + .exe) | 3daa56229, bb8bfd3e6, 39be296db, e93ecf4eb | first design; missed his evening note -> Q-S294-376 Needs changes -> CARDFACE3 |
 | IRON1 body work ON (pBodyCrit 30, both homes) | 5a2fad166 | Iron ~50% |
-| Watch data remade after IRON1 (clean archive, seed 4242) | pending the watch test | bout b1 the judges, 175 lines, 71 picks |
+| Watch data remade after IRON1 (clean archive, seed 4242) | 3bda45923 (+ the WatchBar split) | FIGHT4_WATCH ok beats=175 same_result=true |
+| Public site redeploys (agent guide; cards v2 + range tabs for his friend) | public 42e7f72, 60ea4a8 (v0.597.6) | F4_SERVER ok bouts=20 replays=20, pages 200 locally, 3 tester hashes match |
+| Range tabs LONG / MID / CLOSE (his note via S596) | 4a1cfa46c | fight4_screen_test failures=0, web 1920x945 |
+| .exe export 18:16 (HUDC2) | Builds/ | shipped pack fight4_screen_test failures=0 |
+| CARDFACE3 cards v2 | 9174d266d | critic BELONGS 6 / READS 5 / SPEED 5 -> CARDFACE4 (+ his "card frame needs optimizing") |
+| HUDC2 critic round 2 | docs/hudc2/exe_critic2_review.md | MATCH 7 / READ 7, mark 06 partly -> HUDC3 (+ his tile note) | bout b1 the judges, 175 lines, 71 picks |
 
 ## Decided by Claude (why)
 - Public copy built ONLY from `git archive HEAD proto/twohands` (other workers' uncommitted edits leaked into the first copy);

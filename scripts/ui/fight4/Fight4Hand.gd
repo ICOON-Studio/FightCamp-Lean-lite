@@ -200,13 +200,13 @@ func draw(left: Control, hand: Control) -> void:
 	var f: Dictionary = G.f[0]
 	var d0: int = C.dist(G)
 	var cost: int = st.cost
-	Kit.outline(Kit.put(left, "COMBINATION", 14, Kit.TXT, Rect2(12, 0, 160, 22), HORIZONTAL_ALIGNMENT_LEFT, "slant"))
+	Kit.outline(Kit.put(left, "COMBINATION", 16, Kit.TXT, Rect2(12, 0, 160, 22), HORIZONTAL_ALIGNMENT_LEFT, "bold"))
 	var full: bool = st.real >= int(T.comboMax)
-	Kit.outline(Kit.put(left, "PUNCHES %d of %s%s" % [st.real, D.num(T.comboMax), " + FAKE" if st.fi >= 0 else ""], 14, Kit.RED if full else Kit.GOLD, Rect2(176, 0, 150, 22)))   # TIPS1
+	Kit.outline(Kit.put(left, "PUNCHES %d of %s%s" % [st.real, D.num(T.comboMax), " + FAKE" if st.fi >= 0 else ""], 16, Kit.RED if full else Kit.GOLD, Rect2(150, 0, 190, 22)))   # TIPS1
 	# the slots
 	var combo_ids: Array = []
 	var ns: int = int(T.seqMax) + st.more   # FEINTANY2: a 5th slot for the fake on top
-	var sz := Vector2(minf(SLOT.x, floorf((444.0 - (ns - 1) * 8) / ns)), SLOT.y)
+	var sz := Vector2(minf(SLOT.x, floorf((424.0 - (ns - 1) * 8) / ns)), SLOT.y)   # HUDC3 item 7: 12 px clear before card 1
 	for i in ns:
 		var pos := Vector2(12 + i * (sz.x + 8), 26)
 		var node: Control
@@ -334,7 +334,11 @@ func _hand(hand: Control) -> void:
 	var f: Dictionary = G.f[0]
 	var d: int = st.d
 	var cost: int = st.cost
-	var hl := Kit.outline(Kit.put(hand, "HAND - UP TO %s - CLICK ORDER IS THROW ORDER - NUMBERS FROM %s" % [D.num(T.seqMax), rn(d).to_upper()], 14, Kit.TXT, Rect2(0, 0, 1400, 22), HORIZONTAL_ALIGNMENT_LEFT, "slant"))
+	# HUDC3 (critic 2 item 7): C's short caption, 16 px on a dark plate; the rest is on the hover
+	var cap := "HAND - UP TO %s - CLICK ORDER" % D.num(T.seqMax)
+	var cpl := Kit.box(hand, Rect2(0, -1, Kit.font_of("bold").get_string_size(cap, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 24.0, 24), Kit.CAP_PLATE, Kit.CLEAR, 4)
+	cpl.name = "HandCaption"
+	var hl := Kit.put(cpl, cap, 16, Kit.CAP, Rect2(10, 0, cpl.size.x - 12, 24), HORIZONTAL_ALIGNMENT_LEFT, "bold")
 	hl.mouse_filter = Control.MOUSE_FILTER_PASS
 	Kit.help(hl, "# Your hand\nUP TO|%s cards, in click order\nPUNCHES|%s at most\nMOVES|%s at most\nAND|a Guard\nNUMBERS|from %s" % [D.num(T.seqMax), D.num(T.comboMax), D.num(T.moves), rn(d)], "up")
 	var cards: Array = []

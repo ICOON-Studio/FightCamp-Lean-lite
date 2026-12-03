@@ -28,8 +28,8 @@ const COL_X := 10.0                      # its margin from the outer edge
 const FIG_Y := 6.0
 const FIG_H := 173.0                     # the whole figure; the column shows it head to the knees
 const CLIP_H := 140.0
-const HEAD_D := 54.0                     # the head badge (round), beside the head
-const BODY_SZ := Vector2(54, 54)         # the body badge (round), beside the chest
+const HEAD_D := 60.0                     # the head badge (round), beside the head
+const BODY_SZ := Vector2(60, 60)         # the body badge (round), beside the chest
 const BADGE_GAP := 4.0                   # between the figure's column and the badges
 const CALM := Color("#6fd3ff")
 const BADGE := Color(0.04, 0.07, 0.12, 0.9)
@@ -93,7 +93,7 @@ func build(side: int) -> void:
 		var num := Kit.put(row, "", 22, Kit.TXT, Rect2(-4, 3, sz.x + 8, sz.y * 0.58), HORIZONTAL_ALIGNMENT_CENTER, "slant")
 		num.clip_text = false
 		num.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
-		var word := Kit.put(row, "", 14, Kit.DIM, Rect2(0, sz.y * 0.55, sz.x, sz.y * 0.4), HORIZONTAL_ALIGNMENT_CENTER)
+		var word := Kit.put(row, "", 14, Kit.CAP, Rect2(0, sz.y * 0.55, sz.x, sz.y * 0.4), HORIZONTAL_ALIGNMENT_CENTER)   # HUDC3 item 6: badges 60 px (from 54), three digits clear of the rim
 		rows[part] = {"row": row, "word": word, "num": num, "zone": zone, "v": -1.0, "m": 0.0, "hurt": false}
 
 

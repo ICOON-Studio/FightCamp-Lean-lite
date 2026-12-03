@@ -39,7 +39,7 @@ func _initialize() -> void:
 		quit(0)
 		return
 	for seed in [4242, 77, 901, 3131, 55, 1234]:
-		if got.has("a") and got.has("b") and got.has("c") and got.has("d") and got.has("g") and got.has("k") and got.has("l"):
+		if got.has("a") and got.has("b") and got.has("c") and got.has("d") and got.has("g") and got.has("k") and got.has("l") and got.has("t_block") and got.has("t_crit") and got.has("t_walk") and got.has("q"):
 			break
 		await _bout(seed)
 	await _extras()
@@ -99,7 +99,7 @@ func _bout(seed: int) -> void:
 				var A: Array = C.answers(scr.G)
 				var pick: Dictionary = A[0]
 				for a in A:   # a slip opens the counter window when it works
-					if a.t == ("slip" if answers % 2 else "block"):
+					if a.t == ("back" if answers % 3 == 0 else "slip" if answers % 2 else "block"):   # HUDC3: a step back too (the walk-through tile)
 						pick = a
 				scr.answer_done(pick)
 			"react":
@@ -112,16 +112,41 @@ func _bout(seed: int) -> void:
 					await _shot("g", "fight4_g_corner")
 				scr.corner_done("legs")
 			"busy":   # HUDC1: an exchange playing - the picture tiles with the NOW tile
+				if not got.has("q") and int(scr.hud.slams) > 0:   # HUDC3 (critic 2 item 2): a crit in a real exchange - the bottom is the tiles
+					await _shot("q", "fight4_q_crit_exchange")
 				if not got.has("o") and scr.EX.size() >= 3 and scr.ex_on != null:
 					await _shot("o", "fight4_o_busy_tiles")
 			"continue":
 				if not got.has("n") and scr.EX.size() >= 3:   # HUDC1: after the exchange - the C mock's frame b
 					await _shot("n", "fight4_n_after")
+				for kind in _tile_kinds():   # HUDC3: the three exchanges the owner named - a blocked punch, a landed crit, a step + walk-through
+					if not got.has("t_" + kind):
+						await _shot("t_" + kind, "fight4_t_" + kind)
 				scr.go_on()
 	if scr.state == "end" and not got.has("d"):
 		await _shot("d", "fight4_d_end")
 	scr.back()
 	await process_frame
+
+
+## HUDC3: which of the named exchanges the tiles on screen show ("block", "crit", "walk")
+func _tile_kinds() -> Array:
+	var out: Array = []
+	for c in scr.hud.lane_data.get("cols", []):
+		var cells: Array = (c.me as Array) + (c.he as Array)
+		var txt := ""
+		var mv := 0
+		for x in cells:
+			txt += str(x.cls) + " " + str(x.stamp) + " | "
+			if str(x.cls).contains(" mv"):
+				mv += 1
+		if txt.contains("STOPS IT") and not out.has("block"):
+			out.append("block")
+		if txt.contains(" crit") and not out.has("crit"):
+			out.append("crit")
+		if mv >= 2 and not out.has("walk"):
+			out.append("walk")
+	return out
 
 
 func _shot(key: String, name: String) -> void:

@@ -13,12 +13,35 @@ const HEAD_H := 24.0
 const PIC_H := 104.0
 
 
+## HUDC3: how many tiles the layer shows now (named Tile1..TileN)
+static func count(layer: Node) -> int:
+	var n := 0
+	for t in layer.get_children():
+		if str(t.name).begins_with("Tile") and str(t.name).substr(4).is_valid_int() and not t.is_queued_for_deletion():
+			n += 1
+	return n
+
+
+## HUDC3: where a row of n tiles ends on the stage (the big line sits 40 px after it)
+static func row_end(n: int) -> float:
+	var r: Rect2 = Kit.TILE_R
+	if n <= 0:
+		return r.position.x
+	var w := minf(TILE_W, (r.size.x - GAP * (n - 1)) / n)
+	return r.position.x + n * w + (n - 1) * GAP
+
+
 ## the tiles into parent (a full-stage layer); r = Kit.TILE_R
 static func draw(parent: Control, data: Dictionary, title: String, sub: String, him: String) -> void:
 	var r: Rect2 = Kit.TILE_R
 	var cols: Array = data.get("cols", [])
 	var head := "THE EXCHANGE" if title != "LAST EXCHANGE" or sub == "" else "LAST EXCHANGE"
-	Kit.put(parent, (head + ("  -  " + sub if sub != "" else "")).to_upper(), 14, Kit.DIM, Rect2(r.position, Vector2(r.size.x, 22)), HORIZONTAL_ALIGNMENT_LEFT, "slant")
+	var htxt := (head + ("  -  " + sub if sub != "" else "")).to_upper()
+	# HUDC3 (critic 2 item 4): the header readable - #c8cdd8, 16 px, on a dark plate (was 14 px grey on the floor gradient)
+	var hw := minf(r.size.x, Kit.font_of("bold").get_string_size(htxt, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 24.0)
+	var plate := Kit.box(parent, Rect2(r.position + Vector2(0, -2), Vector2(hw, 24)), Color(0, 0, 0, 0.72), Kit.CLEAR, 4)
+	plate.name = "ExchangeHead"
+	Kit.put(plate, htxt, 16, Kit.CAP, Rect2(12, 0, hw - 16, 24), HORIZONTAL_ALIGNMENT_LEFT, "bold")
 	if cols.is_empty():
 		return
 	var n := cols.size()
@@ -29,8 +52,8 @@ static func draw(parent: Control, data: Dictionary, title: String, sub: String, 
 		var main := _main(c)
 		if main.is_empty():
 			continue
-		var other: Dictionary = _first(c["he" if main.side == "me" else "me"])
-		_tile(parent, Rect2(r.position.x + i * (w + GAP), r.position.y + 28.0, w, h), i + 1, main.cell, main.side, other, him)
+		var other: Dictionary = _answer(c["he" if main.side == "me" else "me"])
+		_tile(parent, Rect2(r.position.x + i * (w + GAP), r.position.y + 28.0, w, h), i + 1, main.cell, main.side, other, him, c.get("pic", {}))
 
 
 ## the beat's main cell: the man who did something (a punch, a feint, a step), else the first cell there is
@@ -47,6 +70,12 @@ static func _main(c: Dictionary) -> Dictionary:
 	return {}
 
 
+## the other man's cell for his line: his answer, else "no defence" (a "none" cell)
+static func _answer(list: Array) -> Dictionary:
+	var f := _first(list)
+	return f if not f.is_empty() or list.is_empty() else list[0]
+
+
 static func _first(list: Array) -> Dictionary:
 	for x in list:
 		if not str(x.cls).contains("none"):
@@ -54,7 +83,18 @@ static func _first(list: Array) -> Dictionary:
 	return {}
 
 
-static func _tile(parent: Control, r: Rect2, n: int, c: Dictionary, side: String, other: Dictionary, him: String) -> void:
+## HUDC3 (owner 3 Dec, on THE EXCHANGE: "this is not clean at all need to show action reaction from both fighters"): ONE TILE =
+## ONE BEAT WITH BOTH MEN - the picture is the pair at the moment (the frame the ring plays for that beat: Fight4Beats pic_*,
+## never a one-man card painting), and under it one line a man in his colour: "YOU  Left Hook" / "IRON  Block high  STOPS IT".
+## A move and its answer share the tile. No arrow glyph (the old "> " came out as a broken "I," in the slanted type).
+const LINE_H := 30.0
+const STRIP_H := 26.0
+## the pair in a 480 px frame stands in x 105..445, y 78..250 (head to knee): the crop, in frame units
+const CROP := Rect2(105.0 / 480.0, 78.0 / 480.0, 340.0 / 480.0, 172.0 / 480.0)
+static var _swap: ShaderMaterial = null
+
+
+static func _tile(parent: Control, r: Rect2, n: int, c: Dictionary, side: String, other: Dictionary, him: String, pic: Dictionary = {}) -> void:
 	var cls := str(c.cls)
 	var on := cls.contains(" on")
 	var crit := cls.contains(" crit")
@@ -63,42 +103,93 @@ static func _tile(parent: Control, r: Rect2, n: int, c: Dictionary, side: String
 	t.name = "Tile%d" % n
 	t.clip_contents = true
 	t.mouse_filter = Control.MOUSE_FILTER_PASS
-	Kit.help(t, str(c.tip), "up")
+	var tip := str(c.tip)
+	if not other.is_empty() and str(other.tip) != "":
+		tip += "\n" + str(other.tip).replace("# ", "")
+	Kit.help(t, tip, "up")
 	if cls.contains(" gh"):
 		t.modulate = Color(1, 1, 1, 0.55)
-	var strip := Kit.slab(t, Rect2(-8, 0, r.size.x * 0.62, HEAD_H), Kit.PUR if cls.contains(" fe") else col)
-	Kit.put(strip, "%s - %d" % [preload("res://scripts/ui/fight4/Fight4Watch.gd").side_word(side, him), n], 14, Color.WHITE, Rect2(16, 0, r.size.x * 0.6 - 16, HEAD_H), HORIZONTAL_ALIGNMENT_LEFT, "slant")
+	var ph := r.size.y - LINE_H * 2 - 8.0
+	var well := Kit.box(t, Rect2(3, 3, r.size.x - 6, ph - 3), Color(0.10, 0.12, 0.18, 1.0), Kit.CLEAR, 3)
+	well.name = "Pic"
+	var at := pair_texture(pic)
+	if at != null:
+		var tr := Kit.picture(well, Rect2(0, 0, well.size.x, well.size.y), at, true)   # the frames have blue on the right: flipped, as the ring
+		tr.name = "Pair"
+		if preload("res://scripts/ui/fight4/Fight4Set.gd").needs_swap():
+			if _swap == null:
+				_swap = ShaderMaterial.new()
+				_swap.shader = load("res://scripts/ui/fight4/kit_swap.gdshader")
+			tr.material = _swap
+	var strip := Kit.slab(t, Rect2(-8, 0, minf(150.0, r.size.x * 0.5), STRIP_H), Kit.PUR if cls.contains(" fe") else col)
+	Kit.put(strip, "%s - %d" % [preload("res://scripts/ui/fight4/Fight4Watch.gd").side_word(side, him), n], 16, Color.WHITE, Rect2(14, 0, minf(150.0, r.size.x * 0.5) - 18, STRIP_H), HORIZONTAL_ALIGNMENT_LEFT, "slant")
 	if on:
-		var now := Kit.slab(t, Rect2(r.size.x - 62, 2, 56, 20), Kit.GOLD)
-		Kit.put(now, "NOW", 14, Kit.INK, Rect2(0, 0, 56, 20), HORIZONTAL_ALIGNMENT_CENTER, "slant")
-	var tex: Texture2D = Kit.tex(str(c.art))
-	if tex:
-		var pic := Kit.picture(t, Rect2(3, HEAD_H + 2, r.size.x - 6, PIC_H), tex, side == "he")
-		pic.get_parent().name = "Pic"
-	var y := HEAD_H + PIC_H + 4.0
-	var flag := str(c.flag)
-	var name := str(c.title)
-	Kit.put(t, name, 24, Kit.TXT, Rect2(10, y, r.size.x - 20, 24), HORIZONTAL_ALIGNMENT_LEFT, "arcade")
-	y += 24.0
-	var stamp := str(c.stamp)
-	if stamp == "" and flag != "" and flag != "LEADS" and flag != "THEN":
-		stamp = flag
-	var sc := Kit.TXT
-	if cls.contains("good"):
-		sc = Kit.GRN
-	elif cls.contains("bad"):
-		sc = Kit.RED
-	elif cls.contains(" fe"):
-		sc = Kit.PUR
-	if crit:
-		sc = Kit.GOLD
-	Kit.put(t, stamp if stamp != "" else str(c.kind), 30, sc, Rect2(10, y, r.size.x - 20, 28), HORIZONTAL_ALIGNMENT_LEFT, "arcade")
-	y += 28.0
-	var sub := str(c.sub) if str(c.sub) != "" else str(c.kind)
-	if stamp != "" and sub != "":
-		Kit.put(t, sub, 14, Kit.DIM, Rect2(10, y, r.size.x - 20, 20), HORIZONTAL_ALIGNMENT_LEFT, "semi")
-		y += 20.0
+		var now := Kit.slab(t, Rect2(r.size.x - 62, 3, 56, 22), Kit.GOLD)
+		Kit.put(now, "NOW", 16, Kit.INK, Rect2(0, 0, 56, 22), HORIZONTAL_ALIGNMENT_CENTER, "slant")
+	var y := ph + 2.0
+	_line(t, Rect2(8, y, r.size.x - 16, LINE_H), side, him, c)
 	if not other.is_empty():
-		var oc := str(other.cls)
-		var w := (str(other.title) + " " + str(other.stamp)).strip_edges()
-		Kit.put(t, "> " + w, 14, Kit.GRN if oc.contains("good") else (Kit.RED if oc.contains("bad") else Kit.DIM), Rect2(10, y, r.size.x - 20, 20), HORIZONTAL_ALIGNMENT_LEFT, "slant")
+		_line(t, Rect2(8, y + LINE_H, r.size.x - 16, LINE_H), "he" if side == "me" else "me", him, other)
+
+
+## the beat's picture: the pair frame cropped to the two men (head to knee), or null
+static func pair_texture(pic: Dictionary) -> Texture2D:
+	if pic.is_empty():
+		return null
+	var S := preload("res://scripts/ui/fight4/Fight4Set.gd")
+	var files: Array = S.frames(str(pic.run))
+	if files.is_empty():
+		return null
+	var path: String = S.dir() + str(files[clampi(int(pic.k), 0, files.size() - 1)])
+	if not ResourceLoader.exists(path):
+		return null
+	var src: Texture2D = load(path)
+	var sz := src.get_size()
+	var a := AtlasTexture.new()
+	a.atlas = src
+	a.region = Rect2(CROP.position * sz, CROP.size * sz)
+	return a
+
+
+## one man's line: WHO in his colour, what he did, the result in its tone ("LANDS -3 HEAD", "STOPS IT", "BLOCKED")
+static func _line(t: Control, r: Rect2, side: String, him: String, c: Dictionary) -> void:
+	var cls := str(c.cls)
+	var who := str(preload("res://scripts/ui/fight4/Fight4Watch.gd").side_word(side, him)).to_upper()
+	var col: Color = Kit.ME if side == "me" else Kit.HIM
+	var what := str(c.title).trim_prefix("the same ")   # the tile shows the beat: "the same Block high" -> "Block high"
+	if what != "" and what.substr(0, 1) != what.substr(0, 1).to_upper():
+		what = what.substr(0, 1).to_upper() + what.substr(1)
+	var res := str(c.stamp)
+	var flag := str(c.flag)
+	if res == "" and flag != "" and flag != "LEADS" and flag != "THEN":
+		res = flag
+	if res == ". . .":
+		res = ""
+	var rc := Kit.TXT
+	if cls.contains("good"):
+		rc = Kit.GRN
+	elif cls.contains("bad"):
+		rc = Kit.RED
+	elif cls.contains(" fe"):
+		rc = Kit.PUR
+	if cls.contains(" crit"):
+		rc = Kit.GOLD
+	var f: Font = Kit.font_of("arcade")
+	var fs := 22
+	var full := who + "  " + what + ("  " + res if res != "" else "")
+	if f.get_string_size(full, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x + 24.0 > r.size.x and RegEx.create_from_string(" (HEAD|BODY)$").search(res) != null:
+		res = res.substr(0, res.rfind(" "))   # too long even at 20 px: "CRIT -26 HEAD" -> "CRIT -26" (the hover has the rest)
+		full = who + "  " + what + "  " + res
+	while fs > 20 and f.get_string_size(full, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 24.0 > r.size.x:   # a long line steps down to 20 px (under 20 Kit.put swaps to the upright face), then the move name ends in "..."
+		fs -= 1
+	var x := r.position.x
+	var w1 := f.get_string_size(who, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 6.0
+	Kit.outline(Kit.put(t, who, fs, col.lightened(0.15), Rect2(x, r.position.y, w1, r.size.y), HORIZONTAL_ALIGNMENT_LEFT, "arcade"))
+	x += w1 + 6.0
+	var wr := f.get_string_size(res, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 6.0 if res != "" else 0.0
+	var room := r.end.x - x - (wr + 8.0 if res != "" else 0.0)
+	var ww := minf(f.get_string_size(what, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 6.0, maxf(60.0, room))
+	Kit.put(t, what, fs, Kit.TXT, Rect2(x, r.position.y, ww, r.size.y), HORIZONTAL_ALIGNMENT_LEFT, "arcade")
+	x += ww + 8.0
+	if res != "":
+		Kit.put(t, res, fs, rc, Rect2(x, r.position.y, maxf(10.0, r.end.x - x), r.size.y), HORIZONTAL_ALIGNMENT_LEFT, "arcade")
