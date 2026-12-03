@@ -57,3 +57,14 @@ Our own holo figures (bought pack, already baked). Nothing new to buy.
 ## End
 docs/HOLOHUD1_RESULT.md (files + line counts, pass lines, stills' paths, what you fixed after looking). Last line
 `HOLOHUD1 DONE`. Commit your paths by pathspec, push, stop.
+
+## Start now (main session, S596 04:50)
+- WOMENART1, TIPS1, CARDFRAME1 and FILMANIM1 have landed. THINKLIFE2 is RUNNING beside you: it owns Fight4Ring.gd,
+  Fight4Life*.gd, Fight4Shadows.gd, Fight4FeetData.gd and is moving checks out of tests/fight4_screen_test.gd (534 lines).
+- So: put your HOLO checks in a NEW tests/fight4_holo_check.gd, called from the screen test with ONE added line; never
+  rewrite or reorder the screen test. `git pull --rebase` before you commit; commit only your paths.
+- The screen test in the main checkout may be red from THINKLIFE2's uncommitted work (state think, exit 139). If so, run your
+  regression in your own clean worktree (git worktree add E:\FightCamp\wt\holohud1 HEAD, then
+  `powershell -File ops\Tools\seed_godot_cache.ps1 -Worktree <wt>`, copy your files in) and say which you used.
+- HUDFX METHOD: the look pick (Q-S294-373) is still open. Build the holo from Kit tokens and the existing BodyHolo art; no new
+  styling layer.

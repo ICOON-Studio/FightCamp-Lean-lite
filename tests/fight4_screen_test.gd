@@ -33,6 +33,7 @@ func _initialize() -> void:
 	if scr.state != "pick":
 		_fail("the screen opens on the pick, not " + scr.state)
 	_bounds("pick")
+	preload("res://tests/fight4_holo_check.gd").start(self, scr)   # HOLOHUD1: the holo fighter on both plates (HOLO lines)
 	await _life_check()
 	await _tips("pick")
 	var res: Dictionary = await _bout(true)
@@ -436,13 +437,13 @@ func _state_help() -> void:
 	var tired := 0
 	var head := 0
 	var kd := 0
-	for n in scr.hud.plates[1].find_children("*", "Control", true, false):
+	for n in scr.hud.plates[1].find_children("*", "Control", true, false) + scr.hud.holos[1].find_children("*", "Control", true, false):
 		var t := Tip.text_of(n)
 		if str(n.get_meta("chip", "")) == "TIRED":
 			tired = 1 if t.contains("HIS PUNCHES|") and t.contains("EVERY ANSWER|") and t.contains("CAN THROW|") and t.contains("BACK|") else 0
 			kd = 1 if t.contains("CANNOT|knock you down") else 0
 			print("STATEHELP tired tip: ", t.replace("\n", " / "))
-		if str(n.get_meta("bar", "")) == "HEAD":
+		if str(n.get_meta("part", n.get_meta("bar", ""))) == "HEAD":
 			head = 1 if t.contains("HURT AT|") and t.contains("THEN|") and t.contains("KO AT|") else 0
 	print("STATEHELP tired=%d head=%d cannot_kd=%d" % [tired, head, kd])
 	if tired != 1 or head != 1:

@@ -19,14 +19,19 @@ static func has() -> bool:
 	return ResourceLoader.exists(HOLO + ".png") and FileAccess.file_exists(HOLO + ".json")
 
 
-## The holo for this body: the male figure for a man's body (when baked), else the female one.
-static func holo_for(stem: String) -> String:
+## The holo for this body: the male figure for a man's body (when baked), else the female one. HOLOHUD1 (S596): a known
+## sex ("f" / "m") picks the figure first - a woman never shows the male holo, whatever body stem came with her.
+static func holo_for(stem: String, sex: String = "") -> String:
+	if sex == "f":
+		return HOLO
+	if sex == "m" and ResourceLoader.exists(HOLO_M + ".png"):
+		return HOLO_M
 	return HOLO_M if Faces.MEN_CM.has(stem) and ResourceLoader.exists(HOLO_M + ".png") else HOLO
 
 
 ## {"tex", "anchors", "mask", "holo": true, "face"} for the boxer with this model stem.
-static func portrait(stem: String) -> Dictionary:
-	var holo := holo_for(stem)
+static func portrait(stem: String, sex: String = "") -> Dictionary:
+	var holo := holo_for(stem, sex)
 	var a = JSON.parse_string(FileAccess.get_file_as_string(holo + ".json"))
 	var face := FACES.path_join(stem + ".jpg")
 	return {"tex": load(holo + ".png"), "anchors": a if a is Dictionary else {}, "holo": true,

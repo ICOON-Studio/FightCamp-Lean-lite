@@ -2,20 +2,24 @@ extends Control
 ## GODOTFIGHT1B (S596): the HUD over the ring, as the mock-up he picked (hud_ac_1080.png): the TV score bug (names, JUDGES
 ## score, ROUND n OF 3, EXCHANGE n OF 10, whose lead), a name plate a man on the ring's lower edges (HEAD and BODY bars with
 ## numbers, STAMINA and GUARD as word + number, the chips), RANGE Close / Mid / Long, and the beat-by-beat row of the last
-## exchange. It draws what the screen hands it: the bars AS THEY WERE at the line being shown (S), never the live rules.
+## exchange. HOLOHUD1: the HEAD / BODY bars are the holo fighter now (Fight4Holo). It draws what the screen hands it: the bars AS THEY WERE at the line being shown (S), never the live rules.
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const UI := preload("res://scripts/ui/UI.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const C := preload("res://scripts/rules/fight4/F4Core.gd")
 const Help := preload("res://scripts/ui/fight4/Fight4StateHelp.gd")
+const Holo := preload("res://scripts/ui/fight4/Fight4Holo.gd")   # HOLOHUD1: the holo fighter where the HEAD / BODY bars were
 
 const STYLE_N := {"out": "Out-fighter", "press": "Pressure fighter", "counter": "Counter-puncher"}
 const RING_H := 620.0
 const ROW_Y := 622.0
+## HOLOHUD1: the plate's words keep clear of the holo's column on its ring side (Fight4Holo.FIG_W + its margins)
+const TEXT_W := 400.0
 
 var bug: Control
 var plates: Array = [null, null]
+var holos: Array = [null, null]   # HOLOHUD1: Fight4Holo per side, kept across refreshes (its numbers tween)
 var range_box: Control
 var beats: Control
 var flash: Label
@@ -27,6 +31,11 @@ func build() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bug = _layer()
 	plates = [_layer(), _layer()]
+	for k in [0, 1]:
+		var h = Holo.new()
+		add_child(h)
+		h.build(k)
+		holos[k] = h
 	range_box = _layer()
 	beats = _layer()
 
@@ -113,18 +122,19 @@ func _plate(k: int, scr) -> void:
 	var p := Kit.box(c, Rect2(x0, 436, 560, 184), Color(0.06, 0.08, 0.12, 0.86), Kit.CLEAR, 0)
 	Kit.box(p, Rect2(0, 0, 560, 4), col, Kit.CLEAR, 0)
 	var al := HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT
-	var nm := Kit.put(p, str(f.n).to_upper(), 40, col, Rect2(18, 8, 524, 50), al)
+	var tx := 142.0 if right else 18.0   # HOLOHUD1: the holo stands on the ring side
+	var nm := Kit.put(p, str(f.n).to_upper(), 40, col, Rect2(tx, 8, TEXT_W, 50), al)
 	var a: Dictionary = f.a
 	Kit.help(nm, "# %s - %s\nPOWER|%s\nSPEED|%s\nTIMING|%s\nDEFENCE|%s\nCHIN|%s\nCARDIO|%s" % [f.n, STYLE_N[f.style], a.power, a.speed, a.timing, a.defence, a.chin, a.cardio], "up", p)
 	var nw: float = UI.font("bold").get_string_size(str(f.n).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 40).x
 	var sty: String = STYLE_N[f.style] + (" - you" if k == 0 else "")
-	Kit.put(p, sty, 16, Kit.DIM, Rect2(18 if right else 30 + nw, 22, 524 - nw - 16, 30), al, "semi")
-	_bar(p, 64, "HEAD", s[0], f.headMax, Kit.RED, right, head_tip(T, f, s[0], k))
-	_bar(p, 98, "BODY", s[1], f.bodyMax, Kit.ORG, right, "# Body - %s of %s\nHURT AT|%s (now %s)\nTHEN|no stamina back between exchanges\n  body punches crit|+%s\nSTOPPED AT|0" % [D.num(maxi(0, int(s[1]))), D.num(f.bodyMax), D.num(floori(f.bodyMax * T.hurt)), D.num(maxi(0, int(s[1]))), T.cHurt])
+	Kit.put(p, sty, 16, Kit.DIM, Rect2(tx if right else 30 + nw, 22, TEXT_W - nw - 16, 30), al, "semi")
+	# HOLOHUD1 (owner Q-S294-367): no bars - the numbers hang on the holo's head and body, the parts glow by what is left
+	holos[k].show_numbers(s[0], f.headMax, s[1], f.bodyMax, float(T.hurt), head_tip(T, f, s[0], k), body_tip(T, f, s[1]))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	row.alignment = BoxContainer.ALIGNMENT_END if right else BoxContainer.ALIGNMENT_BEGIN
-	row.position = Vector2(18, 136)
+	row.position = Vector2(18, 136)   # HOLOHUD1: the chips row runs under the holo's column (the figure ends above it)
 	row.size = Vector2(524, 36)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_child(row)
@@ -169,15 +179,9 @@ func _plate(k: int, scr) -> void:
 		row.position.x = 18.0 + 524.0 - need
 
 
-func _bar(p: Control, y: float, word: String, v, m, col: Color, right: bool, tip: String) -> void:
-	var tr := Kit.box(p, Rect2(18, y, 524, 28), Color("#0b0f18"), Color("#273250"), 4, 1)
-	tr.set_meta("bar", word)
-	Kit.help(tr, tip, "up", p)
-	var w := 522.0 * clampf(float(maxf(0, v)) / maxf(1, m), 0.0, 1.0)
-	var fill := Kit.box(tr, Rect2(523 - w if right else 1, 1, w, 26), col, Kit.CLEAR, 4)
-	fill.modulate.a = 0.95
-	Kit.outline(Kit.put(tr, word, 14, Kit.TXT, Rect2(10, 0, 504, 28), HORIZONTAL_ALIGNMENT_LEFT))
-	Kit.put(tr, "%s / %s" % [D.num(maxf(0, v) if typeof(v) == TYPE_FLOAT else maxi(0, v)), D.num(m)], 18, Kit.TXT, Rect2(10, 0, 504, 28), HORIZONTAL_ALIGNMENT_RIGHT)
+## BODY: the help the BODY bar had (HOLOHUD1: now on the holo's body number and torso)
+static func body_tip(T: Dictionary, f: Dictionary, now) -> String:
+	return "# Body - %s of %s\nHURT AT|%s (now %s)\nTHEN|no stamina back between exchanges\n  body punches crit|+%s\nSTOPPED AT|0" % [D.num(maxi(0, int(now))), D.num(f.bodyMax), D.num(floori(f.bodyMax * T.hurt)), D.num(maxi(0, int(now))), T.cHurt]
 
 
 func _stat(word: String, val: String, of: String, col: Color, tip: String) -> Control:

@@ -18,6 +18,7 @@ const ResultTabs := preload("res://scripts/ui/ResultTabs.gd")
 const AftermathTiles := preload("res://scripts/ui/AftermathTiles.gd")
 const Tip := preload("res://scripts/ui/Tip.gd")
 const F4Read := preload("res://scripts/ui/fight4/F4Read.gd")   # GODOTFIGHT5 a card bout's counts come from its log
+const Faces := preload("res://scripts/rules/Faces.gd")   # HOLOHUD1: the figure by the boxer's sex
 
 const SIDES := ["your boxer", "the opponent"]
 
@@ -164,6 +165,16 @@ static func _rule() -> ColorRect:
 	return c
 
 
+## HOLOHUD1 (S596: WHAT IT COST showed the MALE holo for Lucy): the body the figure is drawn on, by the boxer's sex - a
+## body of the other sex (a stale or missing m["bodies"]) gives way to the boxer's own (Faces.stem), so a woman never
+## shows the male holo and a man never the female one.
+static func body_of(f: Dictionary, glb: String) -> String:
+	var sx := Faces.sex(f)
+	if sx == "" or Faces.MEN_CM.has(glb.get_file().get_basename()) == (sx == "m"):
+		return glb
+	return Faces.glb(Faces.stem(f))
+
+
 ## What the bout cost your boxer.
 static func cost(main: Node, m: Dictionary, f: Dictionary) -> PanelContainer:
 	var p := ResultCause.panel("WHAT IT COST YOUR BOXER")
@@ -177,7 +188,7 @@ static func cost(main: Node, m: Dictionary, f: Dictionary) -> PanelContainer:
 		if str((t as Dictionary).get("id", "")) == "damage":
 			dmg = t
 	var bodies: Array = m.get("bodies", ["", ""])
-	var fig: Control = ResultMarks.figure(m.get("body_map", {}), "a", str(bodies[0]), "red", m.get("body_track", {}))
+	var fig: Control = ResultMarks.figure(m.get("body_map", {}), "a", body_of(f, str(bodies[0])), "red", m.get("body_track", {}))
 	var marked := fig != null and fig.has_meta("result_size")   # close-ups pinned either side: the counts go above
 	if marked:
 		fig.custom_minimum_size = fig.get_meta("result_size")
