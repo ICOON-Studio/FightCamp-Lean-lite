@@ -35,18 +35,18 @@ func _initialize() -> void:
 	_bounds("pick")
 	preload("res://tests/fight4_holo_check.gd").start(self, scr)   # HOLOHUD1: the holo fighter on both plates (HOLO lines)
 	await _life_check()
-	await _tips("pick")
+	await tips.run(self, scr, "pick")
 	var res: Dictionary = await _bout(true)
 	var steps: int = res.steps
 	var seen_states: Dictionary = res.seen
 	var lead_with_two: bool = res.two
 	_bounds("end")
-	await _tips("end")
+	await tips.run(self, scr, "end")
 	_feint_chip()
 	_state_help()
-	print("TIPS builtin=%d overlap=%d outside=%d ring=%d hovers=%d" % [tip_builtin, tip_overlap, tip_outside, tip_ring, tip_hovers])
-	if tip_builtin or tip_overlap or tip_outside or tip_ring or tip_hovers < 20:
-		_fail("hover help: %d built-in tooltips, %d card panels over another card, %d panels outside the window, %d hovers" % [tip_builtin, tip_overlap, tip_outside, tip_hovers])
+	print("TIPS builtin=%d overlap=%d outside=%d ring=%d hovers=%d" % [tips.builtin, tips.overlap, tips.outside, tips.ring, tips.hovers])
+	if tips.builtin or tips.overlap or tips.outside or tips.ring or tips.hovers < 20:
+		_fail("hover help: %d built-in tooltips, %d card panels over another card, %d panels outside the window, %d hovers" % [tips.builtin, tips.overlap, tips.outside, tips.hovers])
 	if scr.state != "end":
 		_fail("the bout did not reach the end screen (state %s after %d steps)" % [scr.state, steps])
 	if not scr.G.get("over", false):
@@ -182,7 +182,7 @@ func _bout(sound_on: bool) -> Dictionary:
 				if sound_on and not _checked.has("tips_lead"):
 					_checked["tips_lead"] = 1
 					await _lead_checks()
-					await _tips("lead")
+					await tips.run(self, scr, "lead")
 				if sound_on and not late and scr.exchanges >= 12:   # GODOTFIGHT3: mid-bout, both panels full
 					late = true
 					_bounds("lead_late")
@@ -206,7 +206,7 @@ func _bout(sound_on: bool) -> Dictionary:
 				_bounds_once("answer")
 				if sound_on and not _checked.has("tips_answer"):
 					_checked["tips_answer"] = 1
-					await _tips("answer")
+					await tips.run(self, scr, "answer")
 				var A: Array = C.answers(scr.G)
 				var pick: Dictionary = A[0]
 				for a in A:
@@ -222,13 +222,13 @@ func _bout(sound_on: bool) -> Dictionary:
 				_bounds_once("react")
 				if sound_on and not _checked.has("tips_react"):
 					_checked["tips_react"] = 1
-					await _tips("react")
+					await tips.run(self, scr, "react")
 				scr.react_done(scr.G.win.opts[0])
 			"corner":
 				_bounds_once("corner")
 				if sound_on and not _checked.has("tips_corner"):
 					_checked["tips_corner"] = 1
-					await _tips("corner")
+					await tips.run(self, scr, "corner")
 				scr.corner_done("legs")
 			"continue":
 				scr.go_on()
@@ -274,73 +274,7 @@ func _women(n_log: int, n_ex: int) -> void:
 # ---- TIPS1: the hover panel, the used card, the limits, the feint chip, the state help ----
 const Tip := preload("res://scripts/ui/fight4/Fight4Tip.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
-var tip_builtin := 0
-var tip_overlap := 0
-var tip_outside := 0
-var tip_hovers := 0
-var tip_ring := 0
-
-
-## every visible control: no built-in tooltip; every control with help opens Fight4Tip inside the window (1080 and his 945),
-## and a card's panel covers no other card
-func _tips(tag: String) -> void:
-	for size in [Vector2i(1920, 1080), Vector2i(1920, 945)]:
-		root.size = size
-		await process_frame
-		var frame := Rect2(Vector2.ZERO, root.get_visible_rect().size)
-		var cards: Array = []
-		for n in scr.hand.get_children():
-			if n is Control and str(n.name).begins_with("Card"):
-				cards.append(n)
-		for n in scr.find_children("*", "Control", true, false):
-			var c: Control = n
-			if not c.is_visible_in_tree():
-				continue
-			if c.tooltip_text != "":
-				tip_builtin += 1
-				if tip_builtin <= 5:
-					print("TIPS builtin %s %s: %s" % [tag, c.get_path(), c.tooltip_text.left(60)])
-			if Tip.text_of(c) == "" or c.size == Vector2.ZERO:
-				continue
-			scr.tip.show_for(c)
-			tip_hovers += 1
-			var pr: Rect2 = scr.tip.panel.get_global_rect()
-			if pr.intersects(scr.tip.keep_out()):
-				tip_ring += 1
-				if tip_ring <= 5:
-					print("TIPS ring %s %s %s" % [tag, c.get_path(), pr])
-			if not frame.grow(0.5).encloses(pr):
-				tip_outside += 1
-				if tip_outside <= 5:
-					print("TIPS outside %s %s %s in %s" % [tag, c.get_path(), pr, frame])
-			var own: Control = null
-			for cd in cards:
-				if cd == c or (cd as Control).is_ancestor_of(c):
-					own = cd
-			if own != null:
-				for cd in cards:
-					if cd != own and pr.intersects((cd as Control).get_global_rect()):
-						tip_overlap += 1
-						if tip_overlap <= 5:
-							print("TIPS overlap %s %s over %s" % [tag, c.get_path(), cd.name])
-			scr.tip.hide_tip()
-	root.size = Vector2i(1920, 1080)
-	await process_frame
-	if tag == "lead":   # the delay: nothing before 0.3 s, the panel after, gone at once on exit
-		var c0: Control = null
-		for n in scr.hand.get_children():
-			if Tip.text_of(n) != "":
-				c0 = n
-				break
-		if c0 != null:
-			scr.tip.enter(c0)
-			var early: bool = scr.tip.panel.visible
-			await create_timer(0.45).timeout
-			var shown: bool = scr.tip.panel.visible
-			scr.tip.leave(c0)
-			print("TIPDELAY early=%d shown=%d hidden=%d" % [int(early), int(shown), int(not scr.tip.panel.visible)])
-			if early or not shown or scr.tip.panel.visible:
-				_fail("the hover panel does not wait 0.3 s, open, then close on exit")
+var tips = preload("res://tests/fight4_tips_check.gd").new()   # TIPS1: the hover panel checks (split for the 500-line rule)
 
 
 func _hand_card(id: String) -> Control:

@@ -312,8 +312,9 @@
    "seat": "claude console",
    "started": "2026-12-03T09:53",
    "eta": "~3 h",
-   "status": "running",
-   "brief": "ops/research/TASK_EXCHFLOW1.md"
+   "status": "landed",
+   "brief": "ops/research/TASK_EXCHFLOW1.md",
+   "note": "guard frames 10->0, statue 455 ms->0, snap 44-70->4-26 px, glove-through-head 36->0 runs; critic 2->3 (return 2->5)"
   },
   "GRAPPLEMAP5": {
    "title": "MMA ground map round 5: the guard is a fight, counters cost, the guard player's door has a price, dead ways cut; critics MMACRIT6",
@@ -339,6 +340,14 @@
    "started": "2026-12-03T12:01",
    "eta": "1.5 h",
    "tab": "c48"
+  },
+  "THINKLIFE5": {
+   "title": "Men alive while you think, round 5: feet that travel, more spots, no shared snap home",
+   "seat": "claude-console",
+   "status": "running",
+   "started": "2026-12-03T12:17",
+   "eta": "2.5 h",
+   "tab": "c49"
   }
  },
  "codex_budget": {

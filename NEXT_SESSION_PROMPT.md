@@ -45,6 +45,16 @@ Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say
    E:\FightCamp\wt\s596_export - see memory reference_s596_clean_build_and_frame_caps): TIPS1, CARDFRAME1, THINKLIFE1+2,
    FILMANIM1 (men), HOLOHUD1. NOT YET IN AN .EXE: HOLOHUD2 (holo fix), GUARD2 (guardFade ON), THINKLIFE3 (5/10, step cut fixed,
    women's pre-bout frame). Next export once WOMENART2 lands (the women's red_clinch picture - the screen test's one failure).
+   S596 12:20 UPDATE: HIS TURN IDEA (3 Dec, verbatim in TASK_TURNAP1.md: play a card, it resolves, play another until no
+   action points or keep them, bank max 2 turns, a correct read takes the lead) -> TURNAP1 landed: 5 AP a turn, bank 10 (his
+   "3 action points sound too little" - 3 fits only jab-cross; 5 is the only pace with styles 45-55), styles 54.8/48.8/46.5,
+   early 34.5, think 52.8 v 43; MISS always-defend +4.5 and 31.8 s a round (bar 25); depth 6. Greybox proto/twohands/turnap.html
+   (board button "TRY: your turn idea"). TURNAP2 c48 (counter -15 to defend, a face-down card +1 AP, the other man's turn at
+   1.5x). .exe build of the turn = 2-3 sessions, only after he plays the greybox and depth 7.
+   EXCHFLOW1 landed (919a5281e): chained punches 0 guard frames / 0 statue, walk home 4-26 px, glove-through-head 36 -> 0, critic
+   2 -> 3 (return 2 -> 5); next: a combo scene from the layers for two landed punches in a row, Close renders for the missed jab,
+   the trade glove check. THINKLIFE4 landed: idle 5 / feet 4 (bar 7 / 6) -> THINKLIFE5 c49 (feet travel, 4-5 marks, no shared
+   snap home). tests/fight4_screen_test.gd split (tips -> tests/fight4_tips_check.gd, 444 lines).
    S596 10:20 UPDATE: WOMENART2 landed (533c7d18b, WOMEN_SET 266/266: hit takes, clinch, slipped cross, Close answers).
    GRAPPLEMAP4 landed (wrestler v sub 70 -> 56, the Back 1 -> 5%, Turtle cut; MMACRIT5 depth A 6.5 / B 6, bar 7) ->
    GRAPPLEMAP5 c45 (their shared core: guard is a fight, counters cost stamina, Pull Guard has a price, dead ways cut; MMACRIT6).

@@ -1,0 +1,172 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>MMACRIT6 B - the ground as a map (10/10)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;background:#121826;font-family:"Segoe UI",Arial,sans-serif;color:#e8ecf4;overflow:hidden;position:relative}
+.top{position:absolute;left:655px;top:6px;width:610px;height:84px;display:flex}
+.top .s{flex:1;background:#1d2536;display:flex;align-items:center;justify-content:space-around;font-weight:800}
+.top .s b{font-size:34px}.top .s i{font-style:normal;font-size:40px}
+.top .m{width:200px;background:#f6c431;color:#1b1b1b;text-align:center;font-weight:800;padding-top:4px;font-size:14px;line-height:18px}
+.top .m div{font-size:28px;line-height:32px}
+.lead{position:absolute;left:868px;top:92px;width:184px;height:28px;background:#3d8bf2;text-align:center;font-weight:800;line-height:28px}
+.scene{position:absolute;left:560px;top:125px;width:800px;height:310px;border-radius:10px;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 85%,#d9d3c4 0,#b9b1a0 45%,#2a2f3d 46%,#1a1f2c 100%)}
+.scene img{position:absolute;left:220px;top:-30px;width:360px;height:360px;clip-path:inset(0 0 17% 0)}
+.panel{position:absolute;top:125px;width:540px;height:500px;background:#18202f;border-radius:10px;padding:16px 18px}
+.L{left:10px;border-top:4px solid #3d8bf2}.R{right:10px;border-top:4px solid #e64a4a}
+.name{font-size:38px;font-weight:900}.L .name{color:#5aa2ff}.R .name{color:#ff6060;text-align:right}
+.role{font-size:16px;color:#aab3c5;margin:2px 0 10px}.R .role{text-align:right}
+.bar{height:26px;border-radius:4px;margin:6px 0;position:relative;font-size:15px;font-weight:700;line-height:26px;padding:0 8px}
+.bar span{position:absolute;right:8px}
+.head{background:linear-gradient(90deg,#ef5b5b 78%,#3a2026 78%)}.body{background:linear-gradient(90deg,#f39b35 90%,#3b2a1a 90%)}
+.head2{background:linear-gradient(90deg,#ef5b5b 64%,#3a2026 64%)}.body2{background:linear-gradient(90deg,#f39b35 70%,#3b2a1a 70%)}
+.chips{display:flex;gap:8px;margin:10px 0}.chip{background:#222c3f;border-radius:6px;padding:6px 10px;font-size:14px;font-weight:700}
+.chip em{font-style:normal;color:#ffd24a;font-size:20px}
+h4{font-size:14px;letter-spacing:1px;color:#ffd24a;margin:14px 0 6px}
+.R h4{color:#ff8a8a}
+.threat{display:flex;align-items:center;gap:10px;background:#2a1d24;border-left:4px solid #e64a4a;border-radius:6px;padding:7px 10px;margin:6px 0;font-size:15px}
+.threat .w{font-weight:800;width:120px}.threat .to{color:#ffb3b3;width:105px}.threat .p{font-weight:900;color:#fff;width:42px}
+.threat .ans{color:#9fd0ff;font-size:13px;width:170px}
+.lock{display:flex;gap:4px;margin-left:auto}.lock i{width:16px;height:16px;border-radius:3px;background:#3a2b33;display:block}
+.lock i.on{background:#ff6060}.lock i.tap{background:#3a2b33;outline:2px solid #ff6060}
+.chain{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.chain span{background:#24324a;border-radius:12px;padding:4px 10px;font-size:13px}
+.chain span.now{background:#3d8bf2;font-weight:800}
+.note{font-size:13px;color:#9aa6bb;line-height:1.35}
+/* the map */
+.map{position:absolute;left:560px;top:440px;width:800px;height:310px;background:#161d2b;border-radius:10px;border:1px solid #2b3650}
+.map .t{position:absolute;left:14px;top:8px;font-size:13px;letter-spacing:1px;color:#8d99b0;font-weight:700}
+.node{position:absolute;width:118px;height:50px;border-radius:25px;background:#222c40;border:2px solid #34405a;text-align:center;font-weight:800;font-size:15px;line-height:15px;padding-top:9px}
+.node small{display:block;font-size:11px;color:#8d99b0;font-weight:600;margin-top:3px}
+.node.here{background:#f6c431;color:#1a1a1a;border-color:#fff;box-shadow:0 0 18px #f6c43188}
+.node.here small{color:#3a3000}
+.node.v:after{content:"+1";position:absolute;right:-8px;top:-10px;background:#7a5cff;color:#fff;font-size:11px;border-radius:8px;padding:1px 5px}
+.node.hold{border-style:dashed;border-color:#5aa2ff;background:#1b2740}
+.node.hold.his{border-color:#e64a4a;background:#2a1d24}
+svg.ar{position:absolute;left:0;top:0;width:800px;height:320px;pointer-events:none}
+/* hand */
+.hand{position:absolute;left:10px;top:758px;width:1900px;height:255px;background:#121826}
+.hand .lab{font-size:15px;font-weight:800;color:#ffd24a;margin-bottom:6px}
+.cards{display:flex;gap:12px}
+.card{width:250px;height:228px;overflow:hidden;background:#1d2638;border-radius:10px;border:2px solid #34405a;padding:10px 12px;position:relative}
+.card.way{border-color:#3d8bf2}.card.sel{box-shadow:0 0 0 3px #f6c431;border-color:#f6c431}
+.card .nm{font-size:22px;font-weight:900}
+.card .k{font-size:12px;font-weight:800;letter-spacing:1px;color:#5aa2ff}
+.card .dest{display:flex;align-items:center;gap:8px;margin:6px 0;background:#13203a;border-radius:6px;padding:6px 8px;font-weight:800;font-size:15px}
+.card .dest b{color:#f6c431}
+.row{display:flex;justify-content:space-between;font-size:15px;padding:3px 0;border-bottom:1px solid #2a3449}
+.row b{font-size:17px}
+.card .ct{margin-top:6px;font-size:13px;color:#ffb3b3;line-height:1.3}
+.card .st{position:absolute;right:10px;top:10px;background:#f6c431;color:#111;border-radius:12px;font-weight:900;font-size:13px;padding:2px 8px}
+.card.strike .k{color:#ffa24a}
+.combo{width:300px;height:228px;background:#151c2a;border-radius:10px;padding:10px 12px;border:1px dashed #3a4660}
+.slot{background:#222c40;border-radius:8px;padding:6px 10px;margin:5px 0;font-size:15px;font-weight:700}
+.slot.e{color:#5d6a82;font-weight:600}
+.go{margin-top:6px;background:#f6c431;color:#111;border-radius:8px;font-size:22px;font-weight:900;padding:8px 14px}
+.go small{float:right;font-size:13px;margin-top:8px}
+</style></head><body>
+
+<div class="top"><div class="s"><b style="color:#5aa2ff">ANVIL</b><i>4</i></div>
+<div class="m">ROUND 2 OF 3<div>2</div>EXCHANGE 5 OF 10</div>
+<div class="s"><i>2</i><b style="color:#ff6060">VINE</b></div></div>
+<div class="lead">YOUR LEAD</div>
+
+<div class="scene"><img src="../../../proto/grapplemap/out/pass.svg" alt=""></div>
+
+<div class="panel L">
+ <div class="name">ANVIL</div><div class="role">Wrestler - you - on top</div>
+ <div class="bar head">HEAD<span>90 / 115</span></div>
+ <div class="bar body">BODY<span>50 / 55</span></div>
+ <div class="chips"><div class="chip">STAMINA <em>21</em> of 30</div><div class="chip">GUARD <em>6</em></div><div class="chip">QUIET <em>0</em> of 5</div></div>
+ <h4>THIS TIME DOWN</h4>
+ <div class="chain"><span>Pull Guard read</span><span>Side Control</span><span>+1 point</span><span class="now">Side Control - now</span></div>
+ <h4>WHAT YOUR PLACE GIVES</h4>
+ <div class="note">Side Control: your strikes hit +0, damage x0.9, one a combination.<br>
+ Two ways that move score: to Mount +2, to Knee on Belly +1.<br>
+ He framed last exchange: his next escape is <b style="color:#ffd24a">+12</b>.</div>
+ <h4>HIS LAST TWO ANSWERS HERE</h4>
+ <div class="note">Shrimp Out (worked) - Defend (held)</div>
+</div>
+
+<div class="panel R">
+ <div class="name">VINE</div><div class="role">Submission man - underneath</div>
+ <div class="bar head2">HEAD<span>70 / 110</span></div>
+ <div class="bar body2">BODY<span>36 / 52</span></div>
+ <div class="chips" style="justify-content:flex-end"><div class="chip">FRAMED <em>+12</em></div><div class="chip">GUARD <em>6</em></div><div class="chip">STAMINA <em>14</em> of 27</div></div>
+ <h4>HIS WAYS FROM HERE - IF HE GETS THE LEAD</h4>
+ <div class="threat"><span class="w">Recover Guard</span><span class="to">-> Half Guard</span><span class="p">58%</span><span class="ans">your Crossface 54%<br>keeps him here</span></div>
+ <div class="threat"><span class="w">Kimura</span><span class="to">-> his hold</span><span class="p">30%</span><span class="ans">your Hide the Arm 50%<br>-> Side, you stay on top</span>
+   <span class="lock"><i></i><i></i><i></i><i class="tap"></i></span></div>
+ <div class="threat"><span class="w">Get Up</span><span class="to">-> his knees</span><span class="p">45%</span><span class="ans">your Drag Down 60%;<br>a miss gives you his back</span></div>
+ <div class="note" style="margin-top:10px">His lock meter fills 1-2-3-TAP on the map's hold node, in red, the moment he catches you.</div>
+</div>
+
+<div class="map"><div class="t">THE GROUND - WHERE YOU ARE AND WHERE EACH WAY LEADS</div>
+<svg class="ar" viewBox="0 0 800 320">
+ <defs>
+  <marker id="mb" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#3d8bf2"/></marker>
+  <marker id="mr" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#e64a4a"/></marker>
+  <marker id="mg" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#4a5670"/></marker>
+ </defs>
+ <!-- grey: the rest of the map -->
+ <path d="M140,85 L255,85" stroke="#4a5670" stroke-width="2" marker-end="url(#mg)" fill="none"/>
+ <path d="M375,85 L460,140" stroke="#4a5670" stroke-width="2" marker-end="url(#mg)" fill="none"/>
+ <path d="M640,85 L720,85" stroke="#4a5670" stroke-width="2" marker-end="url(#mg)" fill="none"/>
+ <!-- my ways: blue -->
+ <path d="M520,190 C560,150 590,120 600,108" stroke="#3d8bf2" stroke-width="5" marker-end="url(#mb)" fill="none"/>
+ <path d="M580,215 L668,215" stroke="#3d8bf2" stroke-width="5" marker-end="url(#mb)" fill="none"/>
+ <path d="M520,240 C530,270 540,280 560,280" stroke="#3d8bf2" stroke-width="5" marker-end="url(#mb)" fill="none"/>
+ <!-- his ways: red dashed -->
+ <path d="M462,205 C420,170 360,130 330,112" stroke="#e64a4a" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#mr)" fill="none"/>
+ <path d="M462,232 C420,265 380,280 345,282" stroke="#e64a4a" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#mr)" fill="none"/>
+ <path d="M462,218 C350,215 250,215 168,215" stroke="#e64a4a" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#mr)" fill="none"/>
+ <!-- labels on arrows -->
+ <text x="566" y="140" fill="#9fc6ff" font-size="14" font-weight="800">50%  +2</text>
+ <text x="592" y="207" fill="#9fc6ff" font-size="14" font-weight="800">40%  +1</text>
+ <text x="482" y="268" fill="#9fc6ff" font-size="14" font-weight="800">48%</text>
+ <text x="355" y="150" fill="#ff9a9a" font-size="13" font-weight="700">58%</text>
+ <text x="250" y="208" fill="#ff9a9a" font-size="13" font-weight="700">45%  then 2nd step</text>
+ <text x="395" y="290" fill="#ff9a9a" font-size="13" font-weight="700">30%</text>
+</svg>
+ <div class="node v" style="left:22px;top:60px">GUARD<small>he pulled it</small></div>
+ <div class="node" style="left:258px;top:60px">HALF GUARD<small>his road home</small></div>
+ <div class="node" style="left:522px;top:60px">MOUNT<small>strikes x1.35</small></div>
+ <div class="node" style="left:722px;top:60px;width:70px;padding-top:16px">BACK</div>
+ <div class="node here" style="left:462px;top:190px">SIDE CONTROL<small>you, on top</small></div>
+ <div class="node" style="left:672px;top:190px;width:118px">KNEE ON<small>BELLY</small></div>
+ <div class="node" style="left:48px;top:190px">ON THE FEET<small>he stands</small></div>
+ <div class="node hold" style="left:562px;top:258px">ARM LOCK<small>your hold</small></div>
+ <div class="node hold his" style="left:228px;top:258px">KIMURA<small>his hold</small></div>
+</div>
+
+<div class="hand">
+ <div class="lab">YOUR HAND IN SIDE CONTROL - one strike, then one way. Each way shows where it puts you and his answer.</div>
+ <div class="cards">
+  <div class="combo"><div style="font-size:13px;font-weight:800;color:#8d99b0">YOUR COMBINATION</div>
+   <div class="slot">1. Elbow - hit 68%, 6 damage</div>
+   <div class="slot">2. Mount -> MOUNT, 50%</div>
+   <div class="slot e">If Mount works: one strike from Mount, x1.35</div>
+   <div class="go">GO <small>costs 4 stamina</small></div></div>
+  <div class="card way sel"><span class="st">2</span><div class="k">WAY - CLIMB</div><div class="nm">Mount</div>
+   <div class="dest">-> <b>MOUNT</b> &nbsp;+2 points</div>
+   <div class="row">WORKS<b>50%</b></div><div class="row">IF IT FAILS<b>you keep the lead</b></div>
+   <div class="ct">His Knee In 46% stops it and puts him in Half Guard. A counter that fails: you land as a crit.</div></div>
+  <div class="card way"><span class="st">2</span><div class="k">WAY - CLIMB</div><div class="nm">Knee on Belly</div>
+   <div class="dest">-> <b>KNEE ON BELLY</b> &nbsp;+1</div>
+   <div class="row">WORKS<b>40%</b></div><div class="row">NEXT<b>Back / Mount / Arm</b></div>
+   <div class="ct">His Shrimp Out 52% -> Half Guard. Push the Knee waits for you there.</div></div>
+  <div class="card way"><span class="st">2</span><div class="k">WAY - HOLD</div><div class="nm">Arm Lock</div>
+   <div class="dest">-> <b>HOLD</b> &nbsp;1-2-3-TAP</div>
+   <div class="row">CATCHES<b>48%</b></div><div class="row">HE DEFENDS<b>the ARM</b></div>
+   <div class="ct">His Hide the Arm 50% -> Half Guard. Caught: he sees ARM LOCK, Switch shows as your lead.</div></div>
+  <div class="card strike"><span class="st">1</span><div class="k">STRIKE</div><div class="nm">Elbow</div>
+   <div class="row">HIT<b>68%</b></div><div class="row">DAMAGE<b>6</b></div><div class="row">CRIT<b>14%</b></div>
+   <div class="ct" style="color:#c7d0e0">Blocked: you KEEP the lead on top - he only gets back a breath.</div></div>
+  <div class="card strike"><span class="st">1</span><div class="k">STRIKE</div><div class="nm">Body Shot</div>
+   <div class="row">HIT<b>74%</b></div><div class="row">DAMAGE<b>4 body</b></div><div class="row">CRIT<b>9%</b></div>
+   <div class="ct" style="color:#c7d0e0">Drains his stamina 2: a tired man's ways out cost more.</div></div>
+  <div class="card"><span class="st">0</span><div class="k" style="color:#9aa6bb">HOLD THE TOP</div><div class="nm">Crossface</div>
+   <div class="row">HIS NEXT WAY<b>-15</b></div><div class="row">PRICE<b>quiet +1</b></div>
+   <div class="ct" style="color:#c7d0e0">Kills his framed +12. Five quiet exchanges: the referee stands you up.</div></div>
+ </div>
+</div>
+</body></html>
