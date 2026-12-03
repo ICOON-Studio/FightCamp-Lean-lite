@@ -1,0 +1,42 @@
+META seed=24: start 24 plans; 2 generations of climbs v the population
+  gen 1 silk: trained 79.2% v 24 :: long: jab-bjab [guard] [feint] / then jab-stiff | def slip; mid: cross-check-bjab [feint] / then check [guard] | def high; close: bjab-cross [guard] | def back; when -
+  gen 1 iron: trained 74.0% v 25 :: long: jab-cross [feint] / then over-cross [guard] [feint] | def high; mid: cross-over [guard] / then bjab-cross-jab | def trade; close: over-cross-hook | def roll; when -
+  gen 1 ghost: trained 76.9% v 26 :: long: wait / then jab-cross-bjab | def low; mid: cross-jab [feint] / then cross-bjab | def slip; close: bjab-hook-cross / then cross-bhook [guard] | def roll; when -
+  gen 2 silk: trained 79.6% v 27 :: long: cross-bjab / then stiff-jab [guard] | def roll; mid: jab-check-cross [feint] | def slip; close: cross-check-bjab | def roll; when heHurt -> finish
+  gen 2 iron: trained 66.1% v 28 :: long: cross-over-bjab [feint] | def back; mid: over-jab [guard] / then bjab-over [guard] [feint] | def slip; close: jab-bjab-hook | def low; when heHurt -> body
+  gen 2 ghost: trained 75.9% v 29 :: long: bjab-cross-jab [feint] / then jab-bjab-cross [feint] | def slip; mid: cross-bjab / then cross-bjab [feint] | def slip; close: cross / then rhook-bjab-hook | def read; when hePresses -> trade
+every plan v the other 29 (8 bouts each, fresh seeds):
+  75.9%  silk [silk_silk]  (v silk 70.8, iron 68.8, ghost 87.5)
+  73.7%  silk [silk_all_x]  (v silk 61.1, iron 77.5, ghost 81.3)
+  70.7%  silk [silk_ghost]  (v silk 61.1, iron 70.0, ghost 80.0)
+  59.3%  silk [silk_all]  (v silk 45.8, iron 65.0, ghost 65.6)
+  58.6%  silk [gen2 silk]  (v silk 43.1, iron 63.7, ghost 67.5)
+  57.8%  silk [gen1 silk]  (v silk 55.6, iron 63.7, ghost 53.8)
+  57.3%  ghost [ghost_all_x]  (v silk 42.5, iron 70.0, ghost 59.7)
+  57.3%  ghost [ghost_ghost]  (v silk 46.3, iron 56.3, ghost 70.8)
+  54.7%  ghost [gen2 ghost]  (v silk 38.8, iron 58.8, ghost 68.1)
+  54.5%  ghost [ghost_all]  (v silk 41.9, iron 68.8, ghost 52.8)
+  54.3%  silk [sensible Sharp shooter]  (v silk 62.5, iron 50.0, ghost 51.2)
+  53.0%  iron [iron_all_x]  (v silk 55.0, iron 52.8, ghost 51.2)
+  52.8%  iron [iron_silk]  (v silk 48.8, iron 72.9, ghost 38.8)
+  52.6%  iron [iron_all]  (v silk 58.8, iron 50.0, ghost 48.8)
+  52.6%  ghost [gen1 ghost]  (v silk 33.8, iron 65.0, ghost 59.7)
+  47.8%  iron [iron_ghost]  (v silk 37.5, iron 50.0, ghost 56.3)
+  46.8%  ghost [ghost_silk]  (v silk 38.1, iron 50.0, ghost 52.8)
+  46.6%  ghost [sensible Make him lead]  (v silk 38.8, iron 45.0, ghost 56.9)
+  46.3%  silk [silk_iron]  (v silk 35.4, iron 53.8, ghost 48.8)
+  44.8%  iron [gen1 iron]  (v silk 31.3, iron 58.3, ghost 46.3)
+  43.1%  iron [sensible Body digger]  (v silk 55.0, iron 40.3, ghost 33.8)
+  41.4%  silk [sensible Jab and move]  (v silk 38.9, iron 36.3, ghost 48.8)
+  41.4%  iron [iron_iron]  (v silk 28.7, iron 51.4, ghost 45.0)
+  40.5%  ghost [ghost_iron]  (v silk 25.0, iron 61.3, ghost 34.7)
+  39.7%  silk [sensible Body and out]  (v silk 41.7, iron 45.0, ghost 32.5)
+  39.2%  iron [sensible Walk him down]  (v silk 36.3, iron 34.7, ghost 46.3)
+  36.6%  iron [sensible Overhand bomber]  (v silk 25.0, iron 36.1, ghost 48.8)
+  36.2%  iron [gen2 iron]  (v silk 23.8, iron 40.3, ghost 45.0)
+  35.3%  ghost [sensible Counter and step]  (v silk 23.8, iron 55.0, ghost 26.4)
+  28.4%  ghost [sensible Body counter]  (v silk 30.0, iron 18.8, ghost 37.5)
+BEST silk: 75.9% [silk_silk] :: long: bjab-jab [guard] [feint] | def slip; mid: check-stiff / then jab-stiff | def slip; close: cross-stiff-bjab / then check-stiff-bjab | def roll; when heHurt -> body
+BEST iron: 53.0% [iron_all_x] :: long: bjab [guard] | def slip; mid: bjab-cross-jab | def slip; close: bjab-hook-bhook | def high; when heHurt -> body
+BEST ghost: 57.3% [ghost_all_x] :: long: jab-cross [guard] | def slip; mid: jab +back / then bjab-cross-jab | def slip; close: bhook-bjab-jab / then bhook-rhook-bjab | def roll; when -
+(800 s)

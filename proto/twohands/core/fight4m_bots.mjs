@@ -1,7 +1,7 @@
 // FIGHT4M bots (S594, TASK FIGHT4MMA1): BOTH bots - level 1 (one-step house bot) and level 2 (two-step thinker with trust),
 // plus Critic A's two habits (shoot, grind) and the fixed lines (including headkick and underhook).
 // It never reads the hidden cards: every look-ahead of the defender replaces them with its own guess first.
-import { NODES, nodeOf, wayOf, PTS as MAP_PTS, chainWay } from './fight4m_map.mjs'; // S596 GRAPPLEMAP2
+import { NODES, nodeOf, wayOf, PTS as MAP_PTS, chainWay, fxEdge } from './fight4m_map.mjs'; // S596 GRAPPLEMAP2
 import { CARDS, TUNE, RING, rngOf, dist, onRopes, cardsAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, godds, dmgOf, seenKey, canPlay, isG, posOf, distAt, tiesFor, cardCost, maxMoves, hurtHead, hurtBody, hurtLegs, shootP, endsCombo, canFake, kickOpens } from './fight4m_rules.mjs';
 // S596 (B2): plan = each style's bot plays its plan as a MINIMUM (planW added to a plan card whose odds are planFloor+, only while the quota is unmet):
 // wrestler a takedown try a round, submission man a hold a bout and a try to take it down (pull, shot, trip) a round, kicker a kick in kickPlan of his standing leads. trace = count distinct plans tried.
@@ -26,7 +26,7 @@ const kickGuess = (G, r) => { const cur = G.cur, k = cur.k, f = G.f[k], h = G.ha
   const w = P.map((id) => (h[id] || 0) + BOT.prior * 3), tot = w.reduce((a, b) => a + b, 0); let x = r() * tot; for (let i = 0; i < P.length; i++) { x -= w[i]; if (x < 0) return P[i]; } return P[P.length - 1]; };
 // S596 rev 4: the caught man sees only HOLD - he guesses Squeeze or Hold and Hit from what this holder did before; a shown GRAPPLE from a man who can fake is a shot or a faked strike
 const wPick = (P, w, r) => { const tot = w.reduce((a, b) => a + b, 0); let x = r() * tot; for (let i = 0; i < P.length; i++) { x -= w[i]; if (x < 0) return P[i]; } return P[P.length - 1]; };
-const holdGuess = (G, r) => { const k = G.cur.k, f = G.f[k], h = G.hab[k].follow['^'] || {}, P = ['squeeze', 'hhit'].filter((id) => canPlay(G, k, id) && cardCost(G, k, id) <= f.st); return P.length < 2 ? G.cur.combo[0] : wPick(P, P.map((id) => (h[id] || 0) + BOT.prior * 3), r); };
+const holdGuess = (G, r) => { const k = G.cur.k, f = G.f[k], h = G.hab[k].follow['^'] || {}, P = ['squeeze', 'hhit', 'swap'].filter((id) => canPlay(G, k, id) && cardCost(G, k, id) <= f.st); return P.length < 2 ? G.cur.combo[0] : wPick(P, P.map((id) => (h[id] || 0) + BOT.prior * 3), r); };
 const fakeGuess = (G, r) => { const k = G.cur.k, f = G.f[k], h = G.hab[k].follow['^'] || {}, d = dist(G), left = f.st - (TUNE.fakeCost || 0);
   if (wPick([0, 1], [(f.shotsLed || 0) + BOT.prior * 3, (f.fakes || 0) + BOT.prior * 3], r) === 0) return 'shot';
   const S = f.list.filter((id) => !isG(id) && CARDS[id].line !== 'kick' && canPlay(G, k, id, d) && cardCost(G, k, id) <= left); return S.length ? wPick(S, S.map((id) => (h[id] || 0) + BOT.prior), r) : 'shot'; };
@@ -82,7 +82,7 @@ export const threat = (G, k) => cardsAt(G, k, dist(G)).map((id) => { const c = C
 
 function stateKey(G) {
   const a = G.f[0], b = G.f[1];
-  return [G.pos, G.top, G.rung, G.node || '', G.ties || 0, G.framed > 0 ? 1 : 0, G.hold ? G.hold.k + ':' + G.hold.lock : '-', dist(G), +onRopes(G, 0), +onRopes(G, 1),
+  return [G.pos, G.top, G.rung, G.node || '', G.ties || 0, G.framed > 0 ? 1 : 0, G.hold ? G.hold.k + ':' + G.hold.lock + (TUNE.mapZone ? ':' + (G.hold.id || '') + (G.hold.sw ? 's' : '') : '') : '-', TUNE.mapStyleBot || TUNE.mapGrips ? fxEdge(G, 1) : '', dist(G), +onRopes(G, 0), +onRopes(G, 1),
     +(a.st <= TUNE.tired), +(b.st <= TUNE.tired), +(a.st <= 0), +(b.st <= 0), +hurtHead(a), +hurtBody(a), +hurtLegs(a), +!!a.broken, +!!a.covered,
     +hurtHead(b), +hurtBody(b), +hurtLegs(b), +!!b.broken, +!!b.covered].join('/');
 }
@@ -94,6 +94,7 @@ const edge = (G, k) => {
     const gSub = G.pos === 'ground' && !G.hold ? BOT.gsk * (G.f[0].a.bjj - G.f[1].a.bjj) : 0;
     v0 = threat(G, 0) - threat(G, 1)
       + (G.pos === 'ground' && !G.hold ? (G.top === 0 ? 1 : -1) * (2.5 + 2 * cp * BOT.pts + (TUNE.map ? 1.25 * BOT.mapV * NODES[nodeOf(G)].v : 1.5 * G.rung)) + gSub + (G.framed > 0 ? (G.top === 0 ? -BOT.frameW : BOT.frameW) : 0) : 0)
+      + (TUNE.map && G.pos === 'ground' ? fxEdge(G, BOT.fxW || 0) : 0)
       + (G.pos === 'clinch' ? BOT.tieW * tiesFor(G, 0) + BOT.gsk * 0.8 * (G.f[0].a.wrestle - G.f[1].a.wrestle) + BOT.gsk * 0.7 * (G.f[0].a.bjj - G.f[1].a.bjj) : 0);
     if (edgeCache) { if (edgeCache.size > 8000) edgeCache.clear(); edgeCache.set(key, v0); }
   }
@@ -124,7 +125,7 @@ const settle = (C) => { let n = 0; while (C.phase === 'react' && n++ < 20) react
 
 // every plan worth trying from here (pruned by stamina inside recursion for speed)
 export function plansOf(G) { const k = G.lead, f = G.f[k], out = [], P = posOf(G, k);
-  if (P === 'hold' && BOT.sqz3 && G.hold.k === k && G.hold.lock >= TUNE.tapAt - 1) { const q = { step: 'none', combo: ['squeeze'] }; if (planLegal(G, q)) return [q]; } // GRAPPLEMAP3 (B7): one lock from the tap he squeezes
+  if (P === 'hold' && BOT.sqz3 && G.hold.k === k && G.hold.lock >= TUNE.tapAt - 1) { const q = ['squeeze', 'swap'].map((id) => ({ step: 'none', combo: [id] })).filter((x) => planLegal(G, x)); if (q.length) return q; } // GRAPPLEMAP3 (B7): one lock from the tap he squeezes
   if (P !== 'stand') { out.push({ step: 'none', combo: [] }); const L = cardsAt(G, k, dist(G)), max = P === 'hold' ? 1 : TUNE.gComboMax;
     for (const a of L) { const ca = cardCost(G, k, a); if (ca > f.st) continue; out.push({ step: 'none', combo: [a] });
       if (max > 1 && (!isG(a) || chainWay(G, k, a)) && !(TUNE.kickLast && CARDS[a].line === 'kick')) for (const b of L) if (b !== a && !(isG(a) && isG(b)) && ca + cardCost(G, k, b) <= f.st) out.push({ step: 'none', combo: [a, b] }); }

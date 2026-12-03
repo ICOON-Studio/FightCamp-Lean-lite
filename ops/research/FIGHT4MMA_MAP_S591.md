@@ -310,6 +310,55 @@ Places (share of ground exchanges, L1 / L2): Guard 31 / 33, Side 20 / 19, Half 1
 of its place's tries is Recover Guard under Knee on Belly (81 / 76): the man there is mostly the submission man and it is his
 road home; a Reverse from there (tried, `mapKobRev`) made the top man stop using Knee on Belly (3.1% -> 0.6%). Holds 1.3 a bout.
 
+## 14. Round 5 (S596, GRAPPLEMAP5 - the switches `MAP_R5` in `proto/twohands/core/fight4m_map.mjs`, on with `map=1`; `map=1 r4=1` = round 4)
+MMACRIT5's two critics (depth 6 / 6.5, bar 7) agreed on one core: the Guard is a place you sit in and race a hold, counters and holds
+are one-click reflexes, the guard player's Pull Guard is a free door, dead ways sit on the map. Round 5, rule by rule (the full way
+table, generated from the code, is ops/research/s596_grapplemap/CUT_GRAPH.md section 4; the changes, section 9):
+1. **The Guard is a fight.** A won Pass out of a guard player's Guard (jiu-jitsu 5+ underneath) throws a free Ground Punch. Two quiet
+   exchanges in Guard - the top man works, the man underneath leads nothing - score the top man 1. **Break Grips** (Guard top, only
+   over a jiu-jitsu 6+ man; 1 stamina, 70 base, skill against skill): his Triangle / Kimura -20 and your Pass +10 for two exchanges; his answer Hand Fight.
+2. **Counters cost what they stop**: 1 + stop / 30 stamina (rounded down; a 50% counter costs 2, a 70% one 3). A counter that fails gives
+   the way +15, and a way that moves lands as a crit (Pass -> Side, Reverse -> Mount; never Frame or a hold). Beside every named counter the man may **Defend**:
+   1 stamina, 15 weaker against a shown way that moves (not against a hold), no move, nothing extra when it fails.
+3. **The hold**: the caught man's Defend names the **arm** (Kimura, Arm Lock) or the **neck** (Triangle, Rear Choke, chokes); the wrong one
+   stops nothing. The holder may **Switch** once a hold - Triangle / Rear Choke -> Arm Lock, the Kimura -> Triangle in Guard - the lock
+   kept and +1 if it works. The caught man still sees only HOLD.
+4. **The guard player's door has a price**: Pull Guard at Close or Mid against a Sprawl or Knee the Shot is stopped half the time (he
+   lands under Side Control); the Triangle is 9 harder and the Kimura from Guard 12 harder (fewer holds; Escape unchanged); a Triangle or
+   Kimura from Guard that fails on its own dice opens the guard (the top man is in Half); a won Stack lands in Side with a free Ground Punch.
+5. **Style bottoms**: the kicker's **Up Kick** (Guard bottom, a lead; landed: his Get Up +20 the next exchange); the boxer's **Punch from
+   Below** as a lead (landed: the top man's Pass -15 the next exchange).
+6. **Dead ways cut**: Get Up from the Back, Knee on Belly and Half; Take the Back from Side; the Arm Triangle. **Push the Knee** under Knee
+   on Belly (-> Side, 75, 1 stamina; his answer Drive the Knee). Take the Back from Mount -6 more, Knee on Belly from Side -4 more.
+
+### 14.1 The measured map, round 5 (level 1, 4 seeds 41-44, n = 30, `ops/research/s596_grapplemap/r5/final2_*`)
+| place | man | ways tried a seed | each way: share of tries / works |
+|---|---|---|---|
+| Back | bottom | 102 | Turn In 60 / 36, Frame 40 / 77 |
+| Back | top | 93 | Rear Choke 45 / 66, Mount 28 / 38, Arm Lock 27 / 50 |
+| Guard | bottom | 679 | Triangle 39 / 57, Frame 28 / 66, Kimura 18 / 38, Get Up 9 / 66, Reverse 7 / 58 |
+| Guard | top | 445 | Pass 77 / 43, Stand Up 18 / 59, Break Grips 5 / 38 |
+| Half Guard | bottom | 318 | Recover Guard 44 / 31, Kimura 24 / 52, Reverse 19 / 54, Frame 13 / 70 |
+| Half Guard | top | 282 | Pass 38 / 41, Stand Up 35 / 68, Arm Lock 14 / 37, Mount 13 / 59 |
+| Knee on Belly | bottom | 87 | Recover Guard 60 / 40, Push the Knee 27 / 52, Frame 13 / 72 |
+| Knee on Belly | top | 85 | Take the Back 65 / 20, Mount 27 / 27, Arm Lock 8 / 20 |
+| Mount | bottom | 78 | Bridge 50 / 36, Frame 43 / 65, Recover Guard 7 / 26 |
+| Mount | top | 74 | Take the Back 69 / 34, Arm Lock 31 / 55 |
+| Side Control | bottom | 232 | Recover Guard 45 / 39, Kimura 33 / 42, Frame 15 / 73, Get Up 7 / 42 |
+| Side Control | top | 455 | Knee on Belly 69 / 39, Mount 27 / 38, Arm Lock 4 / 48 |
+
+Places (share of ground exchanges, level 1 / level 2): Guard 29.3 / 30.1, in a hold there 10.1 / 10.6, Half 16.9 / 16.0,
+Side 19.5 / 18.6, Knee on Belly 5.6 / 5.8, Mount 5.3 / 4.9, Back 5.8 / 6.3 (+ 1.6 / 2.1 in its holds).
+Win shares (level 1 / level 2): Hands 45.4 / 46.2, Blade 41.6 / 45.5, Anvil 54.4 / 49.2, Vine 58.6 / 59.1.
+
+### 14.2 What the code does that the words above leave out (MMACRIT6 A)
+- Break Grips is 70 at its base, but it is skill against skill (the top man's best skill v the guard player's): over a jiu-jitsu 8 man it
+  works about half the time. Its effect lasts two exchanges, so it covers the guard player's next lead.
+- Defend's -15 hits every shown way that is not a hold; a failed counter crits a way that moves (not Frame, not Break Grips, not a hold).
+- Kept from earlier rounds: a hold or Reverse tried from underneath that fails still scores the man underneath 1 (the bout's
+  "try" point), and a Pass that fails opens a scramble where the man underneath grabs a hold +30. MMACRIT6 A names both as the
+  main reason the submission man wins; they are the next round's first item.
+
 ## Prior research named in the brief, and what each gave
 
 S587 (a lever moves a style only when it changes what a stamina point buys): the Escape / Squeeze numbers and the Body Shot

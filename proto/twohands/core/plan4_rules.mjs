@@ -75,10 +75,10 @@ export function menu(id, row) { const f = { a: POOL[id].a }, list = listOf(id), 
   return out; }
 const MENU = {}; export const menuOf = (id, row) => (MENU[id + row + PT.feet] ||= menu(id, row));
 export const pick = (a, r) => a[Math.floor(r() * a.length)];
-export function randomPlan(id, r) { const rows = {}; for (const row of ROWS) { const m = menuOf(id, row); rows[row] = { a: pick(m, r), b: r() < 0.5 ? pick(m, r) : null, def: pick(DEFS, r) }; } return { id, rows, when: pick(WHENS, r) }; }
+export function randomPlan(id, r) { const rows = {}; for (const row of ROWS) { const m = menuOf(id, row); rows[row] = { a: pick(m, r), b: r() < 0.5 ? pick(m, r) : null, def: pick(PT.bet ? DEFS5 : DEFS, r) }; } return { id, rows, when: pick(WHENS, r) }; }
 export const planKey = (p) => JSON.stringify([ROWS.map((w) => [p.rows[w].a, p.rows[w].b, p.rows[w].def]), p.when]);
 export function mutate(p, r) { const q = JSON.parse(JSON.stringify(p)), row = pick(ROWS, r), x = r(), R = q.rows[row];
-  if (x < 0.4) R.a = pick(menuOf(p.id, row), r); else if (x < 0.55) R.b = r() < 0.3 ? null : pick(menuOf(p.id, row), r); else if (x < 0.8) R.def = pick(DEFS, r); else q.when = pick(WHENS, r);
+  if (x < 0.4) R.a = pick(menuOf(p.id, row), r); else if (x < 0.55) R.b = r() < 0.3 ? null : pick(menuOf(p.id, row), r); else if (x < 0.8) R.def = pick(PT.bet ? DEFS5 : DEFS, r); else q.when = pick(WHENS, r);
   return q; }
 
 // ---- making a lead legal where he stands: keep the punches, fix the feet, then drop extras, then shorten ----
@@ -101,7 +101,7 @@ export function leadKind(G, k, kind) { const d = dist(G), f = G.f[k], ev = (c) =
   return L([]); }
 export function ansKind(G, kind) { const A = answers(G), c0 = CARDS[G.cur.combo[0]], o = 1 - G.cur.k, f = G.f[o], find = (t, z) => A.find((a) => a.t === t && (!z || a.zone === z));
   const trade = () => A.filter((a) => a.t === 'trade').sort((x, y) => dmgOf(f, CARDS[y.id]) * CARDS[y.id].hit - dmgOf(f, CARDS[x.id]) * CARDS[x.id].hit)[0];
-  const a = kind === 'block' ? find('block', c0.zone) : kind === 'high' ? find('block', 'head') : kind === 'read' ? (c0.line === 'straight' ? find('slip') : c0.line === 'hook' ? find('roll') : find('block', 'head'))
+  const a = kind === 'block' ? find('block', c0.zone) : kind === 'high' ? find('block', 'head') : kind === 'low' ? find('block', 'body') : kind === 'slip' ? find('slip') : kind === 'roll' ? find('roll') : kind === 'read' ? (c0.line === 'straight' ? find('slip') : c0.line === 'hook' ? find('roll') : find('block', 'head'))
     : kind === 'back' ? find('back') || find('block', c0.zone) : kind === 'trade' ? trade() || find('block', c0.zone) : kind === 'clinch' ? find('clinch') || find('back') || find('block', c0.zone) : null;
   return a || find('block', c0.zone) || { t: 'none' }; }
 const rightKind = (c) => (c.line === 'straight' ? 'read' : c.line === 'hook' ? 'read' : 'high');
@@ -130,7 +130,7 @@ function chooseLeadP(B, k) { const { G, P } = B, s = P.side[k], r = B.r[k], now 
   if (act && d < act.to) { t.post = 1; if (t.pre > 0) t.pre = 0; }
   return realize(G, k, t); }
 function chooseAnswerP(B, o) { const { G, P } = B, s = P.side[o], r = B.r[o], now = sideNow(B, o), d = dist(G), c0 = CARDS[G.cur.combo[0]];
-  if (PT.ans) { const act = P.act[o]; let habit = (now.src === 'card' && now.c.ans) || (now.w && WHEN_DO[now.w[1]][1]) || s.plan.rows[rowOf(d)].def;   /* round 2: he answers, the habit tilts */
+  if (PT.ans) { const act = P.act[o]; let habit = (now.src === 'card' && now.c.ans) || (now.w && WHEN_DO[now.w[1]][1]) || betDef(s.plan.rows[rowOf(d)].def, rowOf(d));   /* round 2: he answers, the habit tilts */
     if (act && d < act.to) habit = 'back'; if ((PT.info || s.info) && P.side[1 - o].plan) habit = c0.zone === 'body' ? 'block' : rightKind(c0);
     if (habit === 'none') habit = null; if (r() < s.skill * (habit ? 1 - tiltOf(s.skill) : 1)) { P.dec[o] = 'look'; return chooseAnswer(G, r, 1); }
     P.dec[o] = 'habit'; if (habit) return ansKind(G, habit); const A = answers(G).filter((a) => a.t !== 'none'); return A.length ? pick(A, r) : { t: 'none' }; }
@@ -247,3 +247,28 @@ export function careerRun({ styles, Ts, Te, pick, r, gen = {}, scout = PT.scout,
     const x = (Te || Ts)[vs][a][b]; w += x; if (i >= 3) { w2 += x; m2++; } hist.push({ a, vs, b, x }); }
   return { w: w / styles.length, w4: m2 ? w2 / m2 : NaN, hist }; }
 
+// ---- ROUND 5 (PLANWATCH5): THE HABIT IS A BET. bet 1: a row's defence is a drilled reflex he commits to before the punch comes - Block low,
+// Block high, Slip (right v straights, he moves into a hook), Roll (right v hooks, he moves into a straight), Step back, Fire back, Tie him up.
+// "Block where it goes" and "Slip straights, roll hooks" read the shown punch, so they were right against every plan: under bet they are gone
+// from the menu, and an old plan's reading row is played as the commonest guess (block -> Block high; read -> Slip, Roll at Close).
+// So a row written against one plan's openers (Block low at Close v a body digger) is wrong against another's (a head hunter): an answer plan
+// is a bet. His own look-ahead (skill x (1 - tilt) of his answers) still reads the punch: the bet weighs most for a green fighter.
+export const ROUND5 = { bet: 1 };
+PT.bet = 0;
+export const DEFS5 = ['low', 'high', 'slip', 'roll', 'back', 'trade', 'clinch'];
+Object.assign(DEF_N, { low: 'Block low', slip: 'Slip', roll: 'Roll' });
+export const betDef = (def, row) => (!PT.bet ? def : def === 'block' ? 'high' : def === 'read' ? (row === 'close' ? 'roll' : 'slip') : def);
+// THE ANSWER PLAN (round 5): a scout who has read a plan writes his camp's plan against it - each row's habit bets on what the read row opens
+// with (a body punch -> Block low; a straight to the head -> Slip; a hook to the head -> Roll), and each row's lead opens where the read row's
+// habit leaves a hole (v Block low a head punch first, v Block high a body punch, v Slip a hook, v Roll a straight) when his lead holds such a
+// punch (the same punches, only their order changes, and only into a lead the menu offers). Right v the plan read, wrong v a plan that opens
+// elsewhere: the scout's answer is a bet.
+export const betAgainst = (id) => { const c = CARDS[id]; return c.zone === 'body' ? 'low' : c.line === 'hook' ? 'roll' : 'slip'; };
+export const HOLE = { low: (c) => c.zone === 'head', high: (c) => c.zone === 'body', slip: (c) => c.line === 'hook', roll: (c) => c.line === 'straight' };
+const leadKey = (t) => JSON.stringify([t.pre || 0, t.combo, t.post || 0, t.guard || 0, t.feint || 0]);
+export function answerPlan(base, read) { const q = JSON.parse(JSON.stringify(base)); q.tag = (base.tag || base.n || base.id) + ' answers ' + (read.tag || read.n || read.id);
+  for (const row of ROWS) { const R = q.rows[row], M = read.rows[row], op = M.a && M.a.combo[0]; if (op) R.def = betAgainst(op);
+    const hole = HOLE[betDef(M.def, row)], menu = hole && new Set(menuOf(base.id, row).map(leadKey));
+    if (hole) for (const k of ['a', 'b']) { const t = R[k]; if (!t || t.combo.length < 2) continue; const i = t.combo.findIndex((c) => hole(CARDS[c])); if (i <= 0) continue;
+      const u = { ...t, combo: [t.combo[i], ...t.combo.filter((_, j) => j !== i)] }; if (menu.has(leadKey(u))) R[k] = u; } }
+  return q; }

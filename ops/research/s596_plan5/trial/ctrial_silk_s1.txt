@@ -1,0 +1,51 @@
+=== silk corner: repeat, skill 0.5 (table s51, n 30)
+  bout 1 v silk: he scouted [] -> writes [climbed v silk_iron] | I play [silk_all_x] | table 60.0 | real bout WIN
+  bout 2 v silk: he scouted [silk_all_x] -> writes [climbed v silk_silk] | I play [silk_all_x] | table 23.3 | real bout WIN
+  bout 3 v iron: he scouted [silk_all_x, silk_all_x] -> writes [iron_all_x] | I play [silk_all_x] | table 53.3 | real bout WIN
+  bout 4 v iron: he scouted [silk_all_x, silk_all_x, silk_all_x] -> writes [climbed v gen1 silk] | I play [silk_all_x] | table 16.7 | real bout loss
+  bout 5 v silk: he scouted [silk_all_x, silk_all_x, silk_all_x] -> writes [climbed v silk_silk] | I play [silk_all_x] | table 23.3 | real bout loss
+  bout 6 v iron: he scouted [silk_all_x, silk_all_x, silk_all_x] -> writes [climbed v random 6] | I play [silk_all_x] | table 66.7 | real bout WIN
+  bout 7 v iron: he scouted [silk_all_x, silk_all_x, silk_all_x] -> writes [climbed v gen1 silk] | I play [silk_all_x] | table 16.7 | real bout loss
+  bout 8 v ghost: he scouted [silk_all_x, silk_all_x, silk_all_x] -> writes [climbed v random 2] | I play [silk_all_x] | table 46.7 | real bout WIN
+  bout 9 v iron: he scouted [silk_all_x, silk_all_x, silk_all_x] -> writes [climbed v gen1 silk] | I play [silk_all_x] | table 16.7 | real bout loss
+  bout 10 v iron: he scouted [silk_all_x, silk_all_x, silk_all_x] -> writes [climbed v gen1 silk] | I play [silk_all_x] | table 16.7 | real bout loss
+  bout 11 v silk: he scouted [silk_all_x, silk_all_x, silk_all_x] -> writes [climbed v silk_silk] | I play [silk_all_x] | table 23.3 | real bout loss
+  bout 12 v ghost: he scouted [silk_all_x, silk_all_x, silk_all_x] -> writes [climbed v silk_all_x] | I play [silk_all_x] | table 33.3 | real bout WIN
+  bout 13 v silk: he scouted [silk_all_x, silk_all_x, silk_all_x] -> writes [climbed v silk_silk] | I play [silk_all_x] | table 23.3 | real bout loss
+  bout 14 v iron: he scouted [silk_all_x, silk_all_x, silk_all_x] -> writes [climbed v gen1 silk] | I play [silk_all_x] | table 16.7 | real bout loss
+  bout 15 v ghost: he scouted [silk_all_x, silk_all_x, silk_all_x] -> writes [climbed v silk_all_x] | I play [silk_all_x] | table 33.3 | real bout loss
+  career: table 31.3 | real 40.0
+=== silk corner: mixStyle, skill 0.5 (table s51, n 30)
+  bout 1 v silk: he scouted [] -> writes [climbed v silk_iron] | I play [gen1 silk] | table 66.7 | real bout WIN
+  bout 2 v silk: he scouted [gen1 silk] -> writes [climbed v silk_silk] | I play [gen1 silk] | table 33.3 | real bout WIN
+  bout 3 v iron: he scouted [gen1 silk, gen1 silk] -> writes [climbed v random 6] | I play [gen2 silk] | table 73.3 | real bout WIN
+  bout 4 v iron: he scouted [gen1 silk, gen1 silk, gen2 silk] -> writes [climbed v gen1 silk] | I play [gen2 silk] | table 50.0 | real bout loss
+  bout 5 v silk: he scouted [gen1 silk, gen2 silk, gen2 silk] -> writes [climbed v silk_silk] | I play [gen1 silk] | table 33.3 | real bout loss
+  bout 6 v iron: he scouted [gen2 silk, gen2 silk, gen1 silk] -> writes [climbed v random 6] | I play [gen2 silk] | table 73.3 | real bout WIN
+  bout 7 v iron: he scouted [gen2 silk, gen1 silk, gen2 silk] -> writes [climbed v gen1 silk] | I play [gen2 silk] | table 50.0 | real bout loss
+  bout 8 v ghost: he scouted [gen1 silk, gen2 silk, gen2 silk] -> writes [gen2 ghost] | I play [silk_all_x] | table 73.3 | real bout WIN
+  bout 9 v iron: he scouted [gen2 silk, gen2 silk, silk_all_x] -> writes [climbed v gen1 silk] | I play [gen2 silk] | table 50.0 | real bout loss
+  bout 10 v iron: he scouted [gen2 silk, silk_all_x, gen2 silk] -> writes [climbed v gen1 silk] | I play [gen2 silk] | table 50.0 | real bout WIN
+  bout 11 v silk: he scouted [silk_all_x, gen2 silk, gen2 silk] -> writes [silk_all_x] | I play [gen1 silk] | table 63.3 | real bout WIN
+  bout 12 v ghost: he scouted [gen2 silk, gen2 silk, gen1 silk] -> writes [climbed v silk_all_x] | I play [silk_all_x] | table 33.3 | real bout WIN
+  bout 13 v silk: he scouted [gen2 silk, gen1 silk, silk_all_x] -> writes [climbed v silk_silk] | I play [gen1 silk] | table 33.3 | real bout WIN
+  bout 14 v iron: he scouted [gen1 silk, silk_all_x, gen1 silk] -> writes [climbed v gen1 silk] | I play [gen2 silk] | table 50.0 | real bout WIN
+  bout 15 v ghost: he scouted [silk_all_x, gen1 silk, gen2 silk] -> writes [climbed v silk_all_x] | I play [silk_all_x] | table 33.3 | real bout loss
+  career: table 51.1 | real 66.7
+=== silk corner: reader, skill 0.5 (table s51, n 30)
+  bout 1 v silk: he scouted [] -> writes [climbed v silk_iron] | I play [gen1 silk] | table 66.7 | real bout WIN
+  bout 2 v silk: he scouted [gen1 silk] -> writes [climbed v silk_silk] | I play [sensible Body and out] | table 73.3 | real bout loss
+  bout 3 v iron: he scouted [gen1 silk, sensible Body and out] -> writes [iron_silk] | I play [gen2 silk] | table 70.0 | real bout WIN
+  bout 4 v iron: he scouted [gen1 silk, sensible Body and out, gen2 silk] -> writes [climbed v random 6] | I play [gen2 silk] | table 73.3 | real bout WIN
+  bout 5 v silk: he scouted [sensible Body and out, gen2 silk, gen2 silk] -> writes [silk_all_x] | I play [gen1 silk] | table 63.3 | real bout loss
+  bout 6 v iron: he scouted [gen2 silk, gen2 silk, gen1 silk] -> writes [climbed v random 6] | I play [sensible Body and out] | table 16.7 | real bout loss
+  bout 7 v iron: he scouted [gen2 silk, gen1 silk, sensible Body and out] -> writes [climbed v random 6] | I play [gen2 silk] | table 73.3 | real bout loss
+  bout 8 v ghost: he scouted [gen1 silk, sensible Body and out, gen2 silk] -> writes [ghost_all_x] | I play [silk_ghost] | table 66.7 | real bout WIN
+  bout 9 v iron: he scouted [sensible Body and out, gen2 silk, silk_ghost] -> writes [iron_silk] | I play [silk_silk] | table 80.0 | real bout loss
+  bout 10 v iron: he scouted [gen2 silk, silk_ghost, silk_silk] -> writes [climbed v gen1 silk] | I play [sensible Body and out] | table 93.3 | real bout loss
+  bout 11 v silk: he scouted [silk_ghost, silk_silk, sensible Body and out] -> writes [silk_silk] | I play [silk_all_x] | table 63.3 | real bout WIN
+  bout 12 v ghost: he scouted [silk_silk, sensible Body and out, silk_all_x] -> writes [climbed v random 2] | I play [sensible Sharp shooter] | table 83.3 | real bout WIN
+  bout 13 v silk: he scouted [sensible Body and out, silk_all_x, sensible Sharp shooter] -> writes [climbed v silk_silk] | I play [gen1 silk] | table 33.3 | real bout WIN
+  bout 14 v iron: he scouted [silk_all_x, sensible Sharp shooter, gen1 silk] -> writes [climbed v silk_ghost] | I play [gen2 silk] | table 66.7 | real bout WIN
+  bout 15 v ghost: he scouted [sensible Sharp shooter, gen1 silk, gen2 silk] -> writes [climbed v silk_all] | I play [silk_ghost] | table 86.7 | real bout WIN
+  career: table 67.3 | real 60.0

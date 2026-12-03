@@ -1,7 +1,7 @@
 // FIGHT4M MAP check (S596, TASK GRAPPLEMAP2): the map of positions, one fact a line. Dice forced where a rule is checked.
 //   node proto/twohands/core/fight4m_mapcheck.mjs   -> FIGHT4M_MAPCHECK ok=<n> bad=0
 import { newGame, setLead, setAnswer, answers, planLegal, godds, odds, cardCost, canPlay, setRange, react, TUNE, POOL, CARDS } from './fight4m_rules.mjs';
-import { WAYS, NODES, MAP_TUNE, wayOf, nodeOf } from './fight4m_map.mjs';
+import { WAYS, NODES, MAP_TUNE, MAP_R5, wayOf, nodeOf } from './fight4m_map.mjs';
 let ok = 0, bad = 0;
 const t = (name, cond, extra = '') => { if (cond) ok++; else { bad++; console.log('FAIL ' + name + ' ' + extra); } };
 const dice = (G, rolls) => { let i = 0; G.r = () => ((i < rolls.length ? rolls[i++] : 50) - 1) / 100 + 0.001; };
@@ -9,7 +9,7 @@ const sw = (o, fn) => { const was = {}; for (const k of Object.keys(o)) { was[k]
 const P = (combo) => ({ step: 'none', combo, mv: [[], ...combo.map(() => [])] });
 const at = (node, top = 0, a = 'anvil', b = 'vine', lead = top) => { const G = newGame(a, b, 5); G.pos = 'ground'; G.top = top; G.node = node; G.rung = NODES[node].rung; G.visit = '|' + node + ':' + top; G.lead = lead; setRange(G, 1); return G; };
 const none = (G) => answers(G).find((a) => a.t === 'none'), grd = (G) => answers(G).find((a) => a.t === 'grd' || a.t === 'cw'), cw = (G) => answers(G).find((a) => a.t === 'cw');
-const MAP = { ...MAP_TUNE };
+const MAP = { ...MAP_TUNE, ...MAP_R5 }; // GRAPPLEMAP5: the checks run on round 5; round-4 facts that round 5 changed run with its switch off
 
 // 0 map off: the map's cards never play and revision 4 is untouched
 t('map off: no map card is ever legal', sw({ map: 0 }, () => { const G = at('side'); return ['mnt', 'tback', 'rguard', 'bridge', 'turtle', 'turnin', 'sitg', 'rnc', 'fchoke'].every((id) => !canPlay(G, 0, id) && !canPlay(G, 1, id)); }));
@@ -18,7 +18,7 @@ sw(MAP, () => {
   // 1 the hand is the ways of the place you are in, dealt by skill
   let G = at('side'); t('Side, top: Mount and Arm Lock are in the hand', canPlay(G, 0, 'mnt') && canPlay(G, 0, 'tsub'));
   t('Side, top: Take the Back needs jiu-jitsu 6 (Anvil 5 has not got it)', !canPlay(G, 0, 'tback'));
-  G = at('side', 1); t('Side, top: Vine (jiu-jitsu 8) has Take the Back', canPlay(G, 1, 'tback'));
+  G = at('side', 1); t('Side, top: Vine (jiu-jitsu 8) has Take the Back (round 4; cut in round 5)', sw({ mapCut5: 0 }, () => canPlay(G, 1, 'tback')) && !canPlay(G, 1, 'tback'));
   G = at('side'); t('Side, bottom: Recover Guard and Get Up; no Turtle Up (cut), no Triangle, no Reverse', canPlay(G, 1, 'rguard') && canPlay(G, 1, 'esc') && !canPlay(G, 1, 'turtle') && !canPlay(G, 1, 'gsub') && !canPlay(G, 1, 'sweep'));
   G = at('guard'); t('Guard, bottom: Triangle, Reverse, Get Up; no Recover Guard (he is in it)', canPlay(G, 1, 'gsub') && canPlay(G, 1, 'sweep') && canPlay(G, 1, 'esc') && !canPlay(G, 1, 'rguard'));
   t('Guard, top: Pass and Stand Up; no Mount from Guard', canPlay(G, 0, 'pass') && canPlay(G, 0, 'rise') && !canPlay(G, 0, 'mnt'));
@@ -54,7 +54,7 @@ sw(MAP, () => {
   // 10 holds come from their places: Rear Choke from the Back puts a hold on
   G = at('back'); dice(G, [20]); setLead(G, P(['rnc'])); setAnswer(G, none(G)); t('a won Rear Choke is a hold', !!G.hold && G.hold.k === 0 && G.hold.id === 'rnc');
   // 11 GRAPPLEMAP3 counter-ways: a shown way is met by its named counter (no Defend); it stops the way and moves him
-  G = at('side'); setLead(G, P(['mnt'])); let A = answers(G); t('a shown Mount from Side: the answer is Knee In, not Defend', !!cw(G) && cw(G).id === 'kneein' && !A.some((a) => a.t === 'grd'), JSON.stringify(A.map((a) => a.t + (a.id ? ':' + a.id : ''))));
+  G = at('side'); setLead(G, P(['mnt'])); let A = answers(G); t('a shown Mount from Side: the answer is Knee In (and, round 5, a plain Defend beside it)', !!cw(G) && cw(G).id === 'kneein' && A.some((a) => a.t === 'grd') === !!TUNE.mapCwDef, JSON.stringify(A.map((a) => a.t + (a.id ? ':' + a.id : ''))));
   dice(G, [1]); setAnswer(G, cw(G)); t('Knee In that works: he is in Half Guard, the top man still on top, and the lead is his', nodeOf(G) === 'half' && G.top === 0 && G.lead === 1, nodeOf(G) + ' lead ' + G.lead);
   G = at('guard', 0, 'anvil', 'vine', 1); setLead(G, P(['gsub'])); t('a shown Triangle is met by Stack', cw(G) && cw(G).id === 'stack');
   dice(G, [1]); setAnswer(G, cw(G)); t('a Stack that works lands the stacker in Side Control', nodeOf(G) === 'side' && G.top === 0 && !G.hold, nodeOf(G));
@@ -92,7 +92,43 @@ sw(MAP, () => {
   G = cl('anvil', 'vine'); setLead(G, P(['knee'])); t('no Arm Drag against a Knee when the ties are even', !answers(G).some((a) => a.t === 'drag'));
   G = cl('anvil', 'vine'); G.ties = 1; setLead(G, P(['knee'])); t('... but when he holds the ties, the Arm Drag is there against any lead', answers(G).some((a) => a.t === 'drag'));
   G = at('back'); dice(G, [20]); pa = G.pts[0]; setLead(G, P(['mnt'])); setAnswer(G, none(G)); t('Mount from the Back scores nothing (dominant to dominant)', nodeOf(G) === 'mount' && G.pts[0] - pa <= 1, String(G.pts[0] - pa));
-  t('Mount, top: the Arm Triangle is a third way', canPlay(at('mount'), 0, 'atri') && canPlay(at('mount'), 0, 'tback') && canPlay(at('mount'), 0, 'tsub'));
+  t('Mount, top: the Arm Triangle is a third way (round 4; cut in round 5: 1 hold in 360 bouts)', sw({ mapCut5: 0 }, () => canPlay(at('mount'), 0, 'atri')) && !canPlay(at('mount'), 0, 'atri') && canPlay(at('mount'), 0, 'tback') && canPlay(at('mount'), 0, 'tsub'));
+  // 20 GRAPPLEMAP5 (MMACRIT5): the Guard is a fight
+  G = at('guard'); dice(G, [20, 50]); setLead(G, P(['pass'])); setAnswer(G, none(G)); t('a won Pass out of the Guard throws a free Ground Punch from Half Guard', nodeOf(G) === 'half' && G.stats.passHit === 1 && G.log.some((l) => /Ground Punch/.test(l.t) && l.pos === 'ground'), nodeOf(G) + ' ' + G.stats.passHit);
+  G = at('guard', 0, 'anvil', 'hands'); t('Break Grips and the free strike only against a guard player: not over Hands (jiu-jitsu 3)', !canPlay(G, 0, 'grips')); dice(G, [20, 50]); setLead(G, P(['pass'])); setAnswer(G, none(G)); t('... a won Pass out of Hands\'s Guard throws no free strike', nodeOf(G) === 'half' && !G.stats.passHit);
+  G = at('half'); dice(G, [20, 50]); setLead(G, P(['pass'])); setAnswer(G, none(G)); t('... but not a Pass out of Half Guard', nodeOf(G) === 'side' && !G.stats.passHit, nodeOf(G));
+  G = at('guard'); for (let i = 0; i < 2; i++) { G.lead = 0; dice(G, [50]); setLead(G, P(['gpunch'])); setAnswer(G, none(G)); }
+  t('two quiet exchanges in Guard (the top man works, no way tried underneath): the top man scores 1', G.stats.guardQPt === 1, JSON.stringify(G.stats.guardQPt));
+  G = at('guard'); t('Guard, top: Break Grips is a way', canPlay(G, 0, 'grips')); const tri0 = godds(at('guard'), 1, 'gsub').p, pass0 = godds(at('guard'), 0, 'pass').p;
+  dice(G, [10]); setLead(G, P(['grips'])); setAnswer(G, none(G)); t('a won Break Grips: still in Guard, his Triangle ' + TUNE.mapGripsSub + ' and your Pass +' + TUNE.mapGripsPass + ' the next exchange', nodeOf(G) === 'guard' && godds(G, 1, 'gsub').p === tri0 + TUNE.mapGripsSub && godds(G, 0, 'pass').p === pass0 + TUNE.mapGripsPass, godds(G, 1, 'gsub').p + ' ' + godds(G, 0, 'pass').p);
+  G.ex += 1; t('... still on through his next lead (' + TUNE.mapGripsLast + ' exchanges)', godds(G, 1, 'gsub').p === tri0 + TUNE.mapGripsSub);
+  G.ex += 1; t('... and then gone', godds(G, 1, 'gsub').p === tri0);
+  // 21 counters cost what they stop; a failed counter gives the way +15 and a crit
+  G = at('side'); setLead(G, P(['mnt'])); A = cw(G); const st5 = godds(G, 0, 'mnt', { def: { t: 'cw', id: A.id, way: 'mnt' } }).stop; t('Knee In costs 1 + its stop (' + st5 + ') / 30, rounded', A.cost === Math.round(1 + st5 / 30) && A.cost >= 2, String(A.cost));
+  dice(G, [99, 50]); setAnswer(G, A); t('a Knee In that fails: the Mount lands as a crit', G.log.some((l) => /Mount: CRIT/.test(l.t)) && nodeOf(G) === 'mount', nodeOf(G));
+  // 22 the hold: Defend names arm or neck; the Switch
+  const hold = (id, node = 'guard', from = 'bot') => { const H = at(node, 0, 'anvil', 'vine', 1); H.hold = { k: 1, lock: 1, from, id }; H.lead = 1; return H; };
+  G = hold('gsub'); setLead(G, P(['squeeze'])); A = answers(G); t('in a hold Defend names the arm or the neck', A.some((a) => a.t === 'grd' && a.zone === 'arm') && A.some((a) => a.t === 'grd' && a.zone === 'neck') && !A.some((a) => a.t === 'grd' && !a.zone));
+  t('Defend the arm against a Triangle\'s Squeeze stops nothing; Defend the neck does', godds(G, 1, 'squeeze', { def: { t: 'grd', zone: 'arm' } }).stop === 0 && godds(G, 1, 'squeeze', { def: { t: 'grd', zone: 'neck' } }).stop > 0);
+  G = hold('gsub'); t('the holder of a Triangle may Switch', canPlay(G, 1, 'swap')); dice(G, [10]); setLead(G, P(['swap'])); setAnswer(G, answers(G).find((a) => a.zone === 'neck'));
+  t('a Switch past Defend the neck: Arm Lock, lock 1 -> 2 (kept and tightened), one Switch a hold', G.hold && G.hold.id === 'tsub' && G.hold.lock === 2 && !canPlay(G, 1, 'swap'), JSON.stringify(G.hold));
+  t('the Kimura switches to the Triangle in Guard, not from Half; no Switch from an Arm Lock', canPlay(hold('kim'), 1, 'swap') && !canPlay(hold('kim', 'half'), 1, 'swap') && !canPlay(hold('tsub', 'side', 'top'), 1, 'swap'));
+  // 23 the guard player's door has a price
+  G = newGame('vine', 'hands', 5); G.lead = 0; setRange(G, 1); setLead(G, P(['pull'])); const spr = answers(G).find((a) => a.t === 'grd'); dice(G, [10]); setAnswer(G, spr);
+  t('Pull Guard at Close v a Sprawl, read: he lands under Side Control', G.pos === 'ground' && nodeOf(G) === 'side' && G.top === 1, G.pos + ' ' + nodeOf(G));
+  G = newGame('vine', 'hands', 5); G.lead = 0; setRange(G, 1); setLead(G, P(['pull'])); dice(G, [90]); setAnswer(G, answers(G).find((a) => a.t === 'grd')); t('... not read: he is on his back in Guard as before', G.pos === 'ground' && nodeOf(G) === 'guard' && G.top === 1);
+  t('the Triangle is ' + TUNE.mapTriMod + ' from Guard', godds(at('guard'), 1, 'gsub').p === sw({ mapTriMod: 0 }, () => godds(at('guard'), 1, 'gsub').p) + TUNE.mapTriMod);
+  G = hold('gsub'); setLead(G, P(['squeeze'])); dice(G, [1, 50, 50]); setAnswer(G, answers(G).find((a) => a.t === 'stack')); t('a won Stack: Side Control, the stacker on top, and a free Ground Punch', nodeOf(G) === 'side' && G.top === 0 && G.stats.stackHit === 1, nodeOf(G));
+  G = at('guard', 0, 'anvil', 'vine', 1); dice(G, [99]); setLead(G, P(['gsub'])); setAnswer(G, none(G)); t('a Triangle that fails on its own dice opens the guard: Half Guard, the top man still on top', nodeOf(G) === 'half' && G.top === 0 && !G.hold, nodeOf(G));
+  // 24 style bottoms: the kicker's Up Kick, the boxer's Punch from Below as a lead
+  G = at('guard', 0, 'anvil', 'blade', 1); t('Guard, bottom: the kicker has the Up Kick, the boxer has not', canPlay(G, 1, 'upk') && !canPlay(at('guard', 0, 'anvil', 'hands', 1), 1, 'upk'));
+  const up0 = godds(G, 1, 'esc').p; dice(G, [30]); setLead(G, P(['upk'])); setAnswer(G, none(G)); t('a landed Up Kick: his Get Up +' + TUNE.mapUpkGetUp + ' the next exchange', godds(G, 1, 'esc').p === Math.min(95, up0 + TUNE.mapUpkGetUp), godds(G, 1, 'esc').p + ' v ' + up0);
+  G = at('guard', 0, 'anvil', 'hands', 1); const pb0 = godds(G, 0, 'pass').p; t('the boxer leads Punch from Below; the kicker does not', canPlay(G, 1, 'bpunch') && !canPlay(at('guard', 0, 'anvil', 'blade', 1), 1, 'bpunch'));
+  dice(G, [30]); setLead(G, P(['bpunch'])); setAnswer(G, none(G)); t('a landed Punch from Below: the top man\'s Pass ' + TUNE.mapBplPass + ' the next exchange', godds(G, 0, 'pass').p === pb0 + TUNE.mapBplPass, String(godds(G, 0, 'pass').p));
+  // 25 the dead ways are cut; Push the Knee
+  t('cut: Get Up from the Back, Knee on Belly, Half; Take the Back from Side', !canPlay(at('back', 0, 'vine', 'anvil'), 1, 'esc') && !canPlay(at('kob'), 1, 'esc') && !canPlay(at('half'), 1, 'esc') && !canPlay(at('side', 1), 1, 'tback'));
+  G = at('kob', 0, 'anvil', 'vine', 1); t('under Knee on Belly: Push the Knee', canPlay(G, 1, 'pushk')); dice(G, [10]); setLead(G, P(['pushk'])); setAnswer(G, none(G)); t('a won Push the Knee: Side Control', nodeOf(G) === 'side' && G.top === 0, nodeOf(G));
+  t('map off: no round-5 card is legal', sw({ map: 0 }, () => { const H = at('guard'); return ['grips', 'pushk', 'upk', 'swap'].every((id) => !canPlay(H, 0, id) && !canPlay(H, 1, id)); }));
   t('under Knee on Belly: no Reverse (mapKobRev off: tried, the top man stopped using Knee on Belly)', !canPlay(at('kob', 0, 'anvil', 'vine'), 1, 'sweep') && sw({ mapKobRev: 1 }, () => canPlay(at('kob', 0, 'anvil', 'vine'), 1, 'sweep') && !canPlay(at('kob', 0, 'vine', 'hands'), 1, 'sweep')));
   t('map off: no Arm Drag', sw({ map: 0, mapDrag: 0 }, () => { const C = cl('anvil', 'vine'); setLead(C, P(['pummel'])); return !answers(C).some((a) => a.t === 'drag'); }));
 });

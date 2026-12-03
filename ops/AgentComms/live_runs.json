@@ -338,10 +338,11 @@
   "TURNAP2": {
    "title": "The turn idea, round 2: a hit-back that is harder to defend, a face-down punch, a shorter round",
    "seat": "claude-console",
-   "status": "running",
+   "status": "landed",
    "started": "2026-12-03T12:01",
    "eta": "1.5 h",
-   "tab": "c48"
+   "tab": "c48",
+   "note": "counter -15 + chain 5 accepted; face-down OFF (out-fighter 61-67%); misses: ending early 40.9, BANK +4.0, DEFEND +3.8"
   },
   "THINKLIFE5": {
    "title": "Men alive while you think, round 5: feet that travel, more spots, no shared snap home",
@@ -358,6 +359,21 @@
    "started": "2026-12-03T13:01",
    "eta": "1.5 h",
    "tab": "c50"
+  },
+  "TURNAP3": {
+   "title": "Your turn idea, round 3: your playtest fixes + scoring",
+   "seat": "claude-console",
+   "status": "queued",
+   "note": "starts after PLAYTEST1"
+  },
+  "PLAYTEST1": {
+   "title": "An agent plays the pages on your screen and reviews them",
+   "seat": "claude-console",
+   "status": "running",
+   "note": "plays on his screen (visible window + thought banner)",
+   "started": "2026-12-03T13:39",
+   "eta": "1.5 h",
+   "tab": "c51"
   }
  },
  "codex_budget": {

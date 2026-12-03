@@ -3,12 +3,13 @@
 // Outputs go to ops/research/s594_plan4/ (the climbed plans: best_<me>_<vs>.txt, JSON).
 import os from 'node:os'; os.setPriority(os.constants.priority.PRIORITY_LOW);
 import fs from 'node:fs';
-import { newBout, playBout, forkBout, FIELD, randomPlan, mutate, planKey, PT, COACH, COACH2, DECK, ROUND2, ROUND3, THUMB, setDeck8, CC, playCard, winOf, ROWS, DEF_N } from './plan4_rules.mjs';
+import { newBout, playBout, forkBout, FIELD, randomPlan, mutate, planKey, PT, COACH, COACH2, DECK, ROUND2, ROUND3, ROUND5, THUMB, setDeck8, CC, playCard, winOf, ROWS, DEF_N } from './plan4_rules.mjs';
 import { rngOf, POOL, CARDS } from './fight4_rules.mjs';
 import { oddsBot } from './fight4_bots.mjs';
 const arg = Object.fromEntries(process.argv.slice(2).map((x) => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1)]; }));
 if (+(arg.r2 ?? 1)) Object.assign(PT, ROUND2);   /* PLANWATCH2: round 2 is the default; r2=0 = the round-1 rules */
 if (+(arg.r2 ?? 1) && +(arg.r3 ?? 1)) Object.assign(PT, ROUND3);   /* PLANWATCH3: round 3 on top; r3=0 = the round-2 rules */
+if (+(arg.r2 ?? 1) && +(arg.r3 ?? 1) && +(arg.r5 ?? 1)) Object.assign(PT, ROUND5);   /* PLANWATCH5: the habit is a bet (r5=0 = the round-4 rules) */
 if (arg.deck8) setDeck8(arg.deck8.split(','));
 for (const kv of (arg.tune || '').split(',').filter(Boolean)) { const [k, v] = kv.split(':'); if (k.startsWith('cc.')) CC[k.slice(3)] = +v; else PT[k] = isNaN(+v) ? v : +v; }
 const OUT = new URL('../../../ops/research/' + (arg.dir || 's595_plan4c') + '/', import.meta.url), mode = arg.mode || 'trial', seed = +(arg.seed || 1), n = +(arg.n || 60), IDS = Object.keys(POOL), t0 = Date.now();
@@ -215,7 +216,7 @@ if (mode === 'thumb') { say('THUMB seed=' + seed + ' n=' + n + ' a pairing, skil
 // ---- ROUND 4 (PLANWATCH4): THE SCOUTING FIELD over a career. ctable: the table of real bouts, his plans (the meta population of his style +
 // K random legal plans) x every plan of each style's meta population (src = the round-3 world holding meta_pop_s24). career: 15-bout careers
 // v opponents of random styles, every AI corner scouting (plan4_rules careerRun / scoutPick), the player repeating / mixing; the levers.
-import { careerRun, scoutPick, generalPick, ROUND4 } from './plan4_rules.mjs';
+import { careerRun, scoutPick, generalPick, ROUND4, answerPlan } from './plan4_rules.mjs';
 const SRC = (w) => new URL('../../../ops/research/' + w + '/', import.meta.url);
 if (mode === 'ctable') { const pop = JSON.parse(fs.readFileSync(new URL('meta_pop_s24.txt', SRC(arg.src)), 'utf8')).map(noB), nT = Math.min(30, +(arg.nT || 30)), K = +(arg.K || 6);
   for (const me of (arg.me || IDS.join(',')).split(',')) { const r = rngOf(seed * 53 + IDS.indexOf(me)), rows = [...pop.filter((p) => p.id === me), ...Array.from({ length: K }, (_, k) => noB({ ...randomPlan(me, r), tag: 'random ' + (k + 1) }))], T = {}, cols = {};
@@ -223,8 +224,25 @@ if (mode === 'ctable') { const pop = JSON.parse(fs.readFileSync(new URL('meta_po
     fs.writeFileSync(new URL('table_' + me + '_s' + seed + '.json', OUT), JSON.stringify({ me, seed, nT, skill: PT.skill, nobjab: +(arg.nobjab || 0), meta: rows.length - K, rows: rows.map((p) => p.tag), plans: rows, cols, T }));
     console.log('CTABLE ' + me + ' s' + seed + ' skill ' + PT.skill + ': ' + rows.length + ' x ' + IDS.map((v) => cols[v].length).join('/') + ' cells, ' + nT + ' bouts each (' + ((Date.now() - t0) / 1000).toFixed(0) + ' s)'); } }
 // the tables of a world (dir) and seeds, averaged cell by cell
-const tablesOf = (dir, seeds) => Object.fromEntries(IDS.map((me) => { const ts = seeds.map((s) => JSON.parse(fs.readFileSync(new URL('../' + dir + '/table_' + me + '_s' + s + '.json', OUT), 'utf8')));
+const tablesOf = (dir, seeds) => Object.fromEntries(IDS.map((me) => { const ts = seeds.map((s) => withAns(dir, me, s, JSON.parse(fs.readFileSync(new URL('../' + dir + '/table_' + me + '_s' + s + '.json', OUT), 'utf8'))));
   const T = {}; for (const vs of IDS) T[vs] = ts[0].T[vs].map((rw, a) => rw.map((_, b) => ts.reduce((t, x) => t + x.T[vs][a][b], 0) / ts.length)); return [me, { ...ts[0], T, each: ts }]; }));
+// (round 5) ans=1: a table's columns are his meta's plans + the ANSWER PLANS his camp writes (plan4_rules answerPlan: his best plan in general
+// rewritten against each of my meta's plans) - table_ans_<me>_s<seed>.json beside the table, made by mode=atable
+function withAns(dir, me, s, tb) { if (!arg.ans || arg.ans === '0') return tb; const A = JSON.parse(fs.readFileSync(new URL('../' + dir + '/table_ans' + (arg.ans === '1' ? '' : '_' + arg.ans) + '_' + me + '_s' + s + '.json', OUT), 'utf8'));
+  const T = {}, cols = {}; for (const vs of IDS) { T[vs] = tb.T[vs].map((rw, a) => [...rw, ...A.T[vs][a]]); cols[vs] = [...tb.cols[vs], ...A.cols[vs]]; } return { ...tb, T, cols, nAns: A.cols.silk.length, ansPlans: A.plans }; }
+if (mode === 'atable') { const src = arg.src, pop = JSON.parse(fs.readFileSync(new URL('meta_pop_s24.txt', SRC(src)), 'utf8')).map(noB), nT = Math.min(30, +(arg.nT || 30)), base = (arg.base || '').split(',').map(Number);
+  const aw = arg.aw || 'rule';
+  for (const me of (arg.me || IDS.join(',')).split(',')) { const tbs = base.map((s) => JSON.parse(fs.readFileSync(new URL('table_' + me + '_s' + s + '.json', SRC(src)), 'utf8'))), tb = tbs[0], M = tb.meta, meta = [...Array(M).keys()], T = {}, cols = {}, plans = {};
+    const cf = new URL('answers_' + aw + '_' + me + '.json', OUT); let cache = null, fresh = 0; try { cache = JSON.parse(fs.readFileSync(cf, 'utf8')); } catch {}
+    for (const vs of IDS) { const his = pop.filter((p) => p.id === vs), Tm = tb.T[vs].map((rw, a) => rw.map((_, b) => tbs.reduce((t, x) => t + x.T[vs][a][b], 0) / tbs.length)), g = generalPick(Tm, meta);
+      plans[vs] = tb.plans.map((_, a) => (cache && cache[vs] && cache[vs][a]) || (() => { fresh = 1; const w = answerPlan(his[g], tb.plans[a]); if (aw !== 'climb') return w; const c = climbFrom(vs, [his[g], w], [tb.plans[a]], +(arg.aiters || 60), +(arg.ane || 16), rngOf(seed * 7 + a * 131 + IDS.indexOf(vs)));
+        return { ...c.plan, tag: 'climbed v ' + (tb.plans[a].tag || a), train: c.v }; })()); cols[vs] = plans[vs].map((p) => p.tag);   /* an answer for every plan of mine, the random ones too (a scout reads whatever I play) */
+      T[vs] = tb.plans.map((p, a) => plans[vs].map((q, b) => vsField(me, { plan: p }, [q], nT, seed * 1000000 + IDS.indexOf(me) * 200000 + IDS.indexOf(vs) * 50000 + a * 1000 + (b + 10) * 30))); }
+    if (fresh) fs.writeFileSync(cf, JSON.stringify(plans)); fs.writeFileSync(new URL('table_ans' + (aw === 'rule' ? '' : '_' + aw) + '_' + me + '_s' + seed + '.json', OUT), JSON.stringify({ me, seed, nT, skill: PT.skill, base, aw, cols, plans, T }));
+    console.log('ATABLE ' + me + ' s' + seed + ' skill ' + PT.skill + ': ' + tb.rows.length + ' x ' + M + ' answer plans a style, ' + nT + ' bouts each (' + ((Date.now() - t0) / 1000).toFixed(0) + ' s)'); } }
+// a camp preparing for ONE plan: the best of its starts, then a climb (mutations of rows, defences, leads) judged only against 'field'
+function climbFrom(id, starts, field, iters, nEach, r, tb = 7000) { let cur = null, cv = -1; for (const p of starts) { const v = vsField(id, { plan: p }, field, nEach, tb); if (v > cv) { cv = v; cur = p; } }
+  const seen = new Set([planKey(cur)]); for (let i = 0; i < iters; i++) { const q = mutate(cur, r), k = planKey(q); if (seen.has(k)) continue; seen.add(k); const v = vsField(id, { plan: q }, field, nEach, tb); if (v >= cv) { cv = v; cur = q; } } return { plan: cur, v: cv }; }
 // the player's corners: index lists into his rows (0..meta-1 = the climbed meta, meta.. = random legal plans)
 function policies(tb) { const M = tb.meta, meta = [...Array(M).keys()], rnd = tb.rows.map((_, a) => a).slice(M), mean = (a, vss = IDS) => vss.reduce((t, v) => t + tb.T[v][a].reduce((x, y) => x + y, 0) / tb.T[v][a].length, 0) / vss.length;
   const order = [...meta].sort((x, y) => mean(y) - mean(x)), best = order[0], top3 = order.slice(0, 3), byStyle = Object.fromEntries(IDS.map((v) => [v, [...meta].sort((x, y) => mean(y, [v]) - mean(x, [v]))[0]]));
@@ -240,8 +258,10 @@ function careers(tS, tE, pol, o = {}) { const runs = +(arg.runs || 4000), L = 15
   for (let i = 0; i < runs; i++) { const rs = rngOf(seed * 7 + i * 13 + 1), rp = rngOf(seed * 11 + i * 17 + 3), rk = rngOf(seed * 19 + i * 23 + 5), styles = Array.from({ length: L }, () => IDS[Math.floor(rs() * 3)]);
     const c = careerRun({ styles, Ts: tS.T, Te: tE.T, pick: (j, vs, h) => pol(j, vs, h, rp), r: rk, gen, scout: o.scout ?? 1, n: o.n ?? 3, s: o.s ?? 0.8, from: o.from ?? 0, nMine: tS.meta, blind: o.blind ?? arg.blind ?? 'best' }); w += c.w; w4 += c.w4; }
   return { w: w / runs, w4: w4 / runs }; }
+// fold=1 (round 5): decide on the mean of every other table, score on table k (k = each table in turn): a pick made on 60-90 bouts a cell
+const foldOf = (ts, k) => { const o = ts.filter((_, j) => j !== k), T = {}; for (const vs of IDS) T[vs] = o[0].T[vs].map((rw, a) => rw.map((_, b) => o.reduce((t, x) => t + x.T[vs][a][b], 0) / o.length)); return { ...o[0], T }; };
 // both ways round (decide on A score on B, decide on B score on A), averaged; pol(tS) builds the corner from the deciding table
-const cross = (ts, polOf, o = {}) => { const n = ts.length, out = { w: 0, w4: 0 }; for (let k = 0; k < n; k++) { const tS = ts[k], tE = ts[n > 1 ? (k + 1) % n : k], c = careers(tS, tE, polOf(tS), o); out.w += c.w / n; out.w4 += c.w4 / n; } return out; };
+const cross = (ts, polOf, o = {}) => { const n = ts.length, out = { w: 0, w4: 0 }; for (let k = 0; k < n; k++) { const tS = +(arg.fold || 0) && n > 2 ? foldOf(ts, k) : ts[k], tE = +(arg.fold || 0) && n > 2 ? ts[k] : ts[n > 1 ? (k + 1) % n : k], c = careers(tS, tE, polOf(tS), o); out.w += c.w / n; out.w4 += c.w4 / n; } return out; };
 const KEYS = ['repeat', 'mixStyle', 'mix3', 'reader', 'random'];
 if (mode === 'career') { const worlds = (arg.worlds || 'k50:41,42').split(';').map((x) => { const [d, s] = x.split(':'); return [d, s.split(',').map(Number)]; });
   say('CAREER seed=' + seed + ' runs=' + (arg.runs || 4000) + ' careers of 15 bouts, opponents of random styles; every AI corner scouts (default: last 3 bouts, read right 0.8).');
@@ -271,7 +291,7 @@ if (mode === 'ctrial') { const tbs = tablesOf(arg.tdir, [+(arg.ts || 40)]), me =
   const pop = JSON.parse(fs.readFileSync(new URL('meta_pop_s24.txt', SRC(arg.src)), 'utf8')), gen = Object.fromEntries(IDS.map((v) => [v, [...Array(tb.meta).keys()]]));
   for (const k of ['repeat', 'mixStyle', 'reader']) { say('=== ' + me + ' corner: ' + k + ', skill ' + PT.skill + ' (table s' + tb.seed + ', n ' + tb.nT + ')'); const rp = rngOf(seed + 5), rk = rngOf(seed + 9); let real = 0;
     const c = careerRun({ styles, Ts: tb.T, pick: (j, vs, h) => pp.P[k](j, vs, h, rp), r: rk, gen, scout: 1, n: 3, s: 0.8, nMine: tb.meta });
-    c.hist.forEach((h, i) => { const his = pop.filter((p) => p.id === h.vs)[h.b], x = bout(me, h.vs, { plan: tb.plans[h.a] }, { plan: his }, seed * 1000 + i, i % 2).w; real += x;
+    c.hist.forEach((h, i) => { const hm = pop.filter((p) => p.id === h.vs), his = h.b < hm.length ? hm[h.b] : tb.ansPlans[h.vs][h.b - hm.length], x = bout(me, h.vs, { plan: tb.plans[h.a] }, { plan: his }, seed * 1000 + i, i % 2).w; real += x;
       say('  bout ' + (i + 1) + ' v ' + h.vs + ': he scouted [' + c.hist.slice(Math.max(0, i - 3), i).map((q) => tb.rows[q.a]).join(', ') + '] -> writes [' + his.tag + '] | I play [' + tb.rows[h.a] + '] | table ' + pc(h.x) + ' | real bout ' + (x === 1 ? 'WIN' : x === 0 ? 'loss' : 'draw')); });
     say('  career: table ' + pc(c.w) + ' | real ' + pc(real / 15)); }
   save('ctrial_' + me + '_s' + seed + '.txt'); }
@@ -282,3 +302,20 @@ if (mode === 'metaeval') { const pop = JSON.parse(fs.readFileSync(new URL('meta_
   for (const x of rows.slice(0, 8)) say('  ' + pc(x.v) + '%  ' + x.p.id + ' [' + x.p.tag + ']');
   for (const me of IDS) { const top = rows.find((x) => x.p.id === me); say('BEST ' + me + ': ' + pc(top.v) + '% [' + top.p.tag + '] :: ' + sayPlan(top.p)); }
   save('metaeval_b' + (arg.nobjab || 0) + '_s' + seed + '.txt'); }
+
+// ---- ROUND 5 (PLANWATCH5): SPECIFICITY on the tables of a world. For each plan of my meta: the answer his camp writes to IT (the scout's
+// pick reading it right, one bout) and his best plan in general, both picked on one table and scored on the other (both ways round).
+// sharp = my plan v his general plan - my plan v the answer to it (bar 8+); cost = my OTHER plans v that answer - v his general plan (the bet's price).
+if (mode === 'spec') { const worlds = (arg.worlds || 'k50:41,42').split(';').map((x) => { const [d, s] = x.split(':'); return [d, s.split(',').map(Number)]; });
+  say('SPEC: the answer written to one plan (read right, one bout) v his best plan in general; picked on one table, scored on the other.');
+  for (const [dir, seeds] of worlds) { const tbs = tablesOf(dir, seeds), all = { sh: 0, co: 0, shP: 0, n: 0, nP: 0 }; say('\n=== WORLD ' + dir + ' (tables s' + seeds.join(',s') + ', skill ' + tbs.silk.skill + ') ===');
+    for (const me of IDS) { const ts = tbs[me].each, M = ts[0].meta, meta = [...Array(M).keys()], line = [];
+      for (const vs of IDS) { let sh = 0, co = 0, shP = 0, va = 0, vg = 0, vo = 0, n = 0, shW = 0, coW = 0;
+        for (let k = 0; k < ts.length; k++) { const F = +(arg.fold || 0) && ts.length > 2, tS = F ? foldOf(ts, k) : ts[k], S = tS.T[vs], E = (F ? ts[k] : ts[(k + 1) % ts.length]).T[vs], gen = generalPick(S, meta), play = policies(tS).byStyle[vs];
+          for (const a of meta) { const ans = scoutPick(S, [a], () => 0, { n: 1, s: 1 }), oth = meta.filter((x) => x !== a), c = oth.reduce((t, x) => t + E[x][ans] - E[x][gen], 0) / oth.length;
+            sh += E[a][gen] - E[a][ans]; co += c; if (ts[k].nAns) { const w = M + a; shW += E[a][gen] - E[a][w]; coW += oth.reduce((t, x) => t + E[x][w] - E[x][gen], 0) / oth.length; } va += E[a][ans]; vg += E[a][gen]; vo += oth.reduce((t, x) => t + E[x][ans], 0) / oth.length; n++; if (a === play) shP += E[a][gen] - E[a][ans]; } }
+        const N = n, K = ts.length; all.shW = (all.shW || 0) + shW / N; all.coW = (all.coW || 0) + coW / N; line.push(vs + ': sharp ' + pc(sh / N) + (ts[0].nAns ? ' (the plan written to it ' + pc(shW / N) + ', its cost ' + pc(coW / N) + ')' : '') + ' (his plan ' + pc(shP / K) + ') cost ' + pc(co / N) + ' [v the answer ' + pc(va / N) + ' | others v it ' + pc(vo / N) + ' | v his general ' + pc(vg / N) + ']');
+        all.sh += sh / N; all.co += co / N; all.shP += shP / K; all.n++; }
+      say(me + ' | ' + line.join(' | ')); }
+    say('ALL ' + dir + ': SPECIFICITY (sharp) ' + pc(all.sh / all.n) + ' (the plan he plays by style ' + pc(all.shP / all.n) + ') | the bet costs the answer ' + pc(all.co / all.n) + ' v my other plans' + (all.shW !== undefined ? ' | the plan WRITTEN to it: sharp ' + pc(all.shW / all.n) + ', cost ' + pc(all.coW / all.n) : '')); }
+  save('spec' + (arg.tag || '') + '_s' + seed + '.txt'); }

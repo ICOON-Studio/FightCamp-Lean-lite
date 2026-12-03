@@ -1,0 +1,7 @@
+SPEC: the answer written to one plan (read right, one bout) v his best plan in general; picked on one table, scored on the other.
+
+=== WORLD k50 (tables s51,s52,s57,s58, skill 0.5) ===
+silk | silk: sharp 7.5 (his plan 2.1) cost 5.4 [v the answer 31.0 | others v it 43.9 | v his general 38.6] | iron: sharp 5.8 (his plan -7.5) cost 7.1 [v the answer 38.2 | others v it 51.2 | v his general 44.0] | ghost: sharp 0.8 (his plan 2.5) cost 6.5 [v the answer 51.3 | others v it 58.6 | v his general 52.1]
+iron | silk: sharp 1.8 (his plan -3.3) cost 7.7 [v the answer 21.3 | others v it 30.8 | v his general 23.2] | iron: sharp 11.1 (his plan 13.3) cost 5.3 [v the answer 28.3 | others v it 44.7 | v his general 39.4] | ghost: sharp 9.8 (his plan 10.8) cost 9.8 [v the answer 24.3 | others v it 43.9 | v his general 34.1]
+ghost | silk: sharp -0.8 (his plan 0.0) cost 3.1 [v the answer 16.4 | others v it 18.7 | v his general 15.6] | iron: sharp 2.5 (his plan -7.5) cost 8.0 [v the answer 40.8 | others v it 51.2 | v his general 43.2] | ghost: sharp 8.0 (his plan 23.3) cost 6.2 [v the answer 24.8 | others v it 39.0 | v his general 32.8]
+ALL k50: SPECIFICITY (sharp) 5.2 (the plan he plays by style 3.8) | the bet costs the answer 6.6 v my other plans | the plan WRITTEN to it: sharp 0.0, cost 0.0

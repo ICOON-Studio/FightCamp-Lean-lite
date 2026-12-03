@@ -53,10 +53,15 @@ export const CARDS = {
   atri:   { n: 'Arm Triangle', cost: 2, g: 'sub', base: 46, at: ['top'], sw: 'map', sk: 'bjj' }, // S596 GRAPPLEMAP4: the third way from Mount
   kim:    { n: 'Kimura', cost: 2, g: 'sub', base: 40, at: ['bot'], sw: 'map', sk: 'bjj' }, // S596 GRAPPLEMAP3 (B3): the second submission from underneath
   kob:    { n: 'Knee on Belly', cost: 2, g: 'move', base: 52, at: ['top'], sw: 'map', sk: 'wrestle' }, // S596 GRAPPLEMAP3 (B2): Side -> Knee on Belly
+  // S596 GRAPPLEMAP5 (MMACRIT5): Break Grips (Guard top), Push the Knee (under Knee on Belly), the kicker's Up Kick (Guard bottom), Switch (in a hold)
+  grips:  { n: 'Break Grips', cost: 1, g: 'move', base: 70, at: ['top'], sw: 'map', sk: 'wrestle', mx: 1 },
+  pushk:  { n: 'Push the Knee', cost: 1, g: 'move', base: 75, at: ['bot'], sw: 'map', sk: 'wrestle', mx: 1 },
+  upk:    { n: 'Up Kick', cost: 2, w: 2, dmg: 6, hit: 58, crit: 12, line: 'kick', zone: 'head', at: ['bot'], sw: 'map' },
+  swap:   { n: 'Switch', cost: 2, g: 'swap', base: 55, at: ['hold'], sw: 'map', sk: 'bjj' },
   hhit:   { n: 'Hold and Hit', cost: 1, w: 1, dmg: 3, hit: 68, crit: 8, line: 'gnp', zone: 'head', at: ['hold'], sw: 'grapple' },
 };
-export const BASICS = ['jab', 'bjab', 'cross', 'hook', 'lowk', 'bodyk', 'knee', 'shot', 'tie', 'pummel', 'trip', 'out', 'pull', 'gpunch', 'gbody', 'pass', 'tsub', 'rise', 'bpunch', 'frame', 'sweep', 'gsub', 'esc', 'squeeze', 'hhit', 'mnt', 'tback', 'rguard', 'bridge', 'turtle', 'turnin', 'sitg', 'rnc', 'fchoke', 'kim', 'kob', 'atri'];
-export const STYLES = { box: ['over', 'upper', 'bhook'], kick: ['headk', 'teep', 'hknee', 'elbow', 'kneeshot'], wrest: ['elbow', 'upper', 'lock'], sub: ['hknee'] };
+export const BASICS = ['jab', 'bjab', 'cross', 'hook', 'lowk', 'bodyk', 'knee', 'shot', 'tie', 'pummel', 'trip', 'out', 'pull', 'gpunch', 'gbody', 'pass', 'tsub', 'rise', 'bpunch', 'frame', 'sweep', 'gsub', 'esc', 'squeeze', 'hhit', 'mnt', 'tback', 'rguard', 'bridge', 'turtle', 'turnin', 'sitg', 'rnc', 'fchoke', 'kim', 'kob', 'atri', 'grips', 'pushk', 'swap'];
+export const STYLES = { box: ['over', 'upper', 'bhook'], kick: ['headk', 'teep', 'hknee', 'elbow', 'kneeshot', 'upk'], wrest: ['elbow', 'upper', 'lock'], sub: ['hknee'] };
 export const TUNE = {
   rounds: 3, exch: 10, comboMax: 3, gComboMax: 2,
   hp: 62, bp: 18, st0: 10, stCardio: 3, stBack: 1, stRoundC: 2, tired: 3, tiredHit: 15,

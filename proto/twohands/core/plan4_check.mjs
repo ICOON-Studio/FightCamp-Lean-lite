@@ -118,4 +118,24 @@ t('POOL and TUNE unchanged after the bouts', JSON.stringify(POOL) === pool0 && J
       const mix = P4.careerRun({ styles, Ts: T2, pick: (i) => i % 2, r: rngOf(5), n: 1, s: 1, nMine: 2, scout: 1 }).w; t('r4 career: a corner that switches beats a scout with a memory of 1', mix > run({ scout: 1 }), mix); }
     { const run = () => { const B = newBout('silk', 'iron', 4, [{ plan: FIELD.silk[0] }, { plan: FIELD.iron[0] }]); playBout(B); return B.G.log.map((l) => l.t).join('|'); }, a = run(); PT.scout = 0; t('r4: scouting never touches a bout (it only picks his plan)', run() === a); }
   } catch (e) { t('r4 rules exist', false, e.message); } finally { for (const k of Object.keys(PT)) if (!(k in keep)) delete PT[k]; Object.assign(PT, keep); } }
+// ---- ROUND 5 (PLANWATCH5): the habit is a bet. Each line is red on the round-4 code (no ROUND5 / DEFS5 / betDef there) ----
+{ const keep = { ...PT }; Object.assign(PT, P4.ROUND2, P4.ROUND3, P4.ROUND5 || { r5missing: 1 });
+  try { const R = (a, def) => ({ a, b: null, def }), flat = (id, def, c) => ({ id, rows: { long: R(L(c), def), mid: R(L(c), def), close: R(L(c), def) }, when: null });
+    t('r5 bet: the reading defences are off the menu', !P4.DEFS5.includes('block') && !P4.DEFS5.includes('read') && ['low', 'high', 'slip', 'roll'].every((x) => P4.DEFS5.includes(x)));
+    { const r = rngOf(9); let bad5 = 0; for (let i = 0; i < 200; i++) { let p = randomPlan(IDS[i % 3], r); p = mutate(mutate(p, r), r); for (const w of ROWS) if (!P4.DEFS5.includes(p.rows[w].def)) bad5++; } t('r5 bet: random and mutated plans write only committed defences', bad5 === 0, bad5); }
+    { const G = newGame('iron', 'ghost', 2); G.lead = 0; G.x = [3, 5]; setLead(G, { step: 'none', combo: ['jab', 'cross'] }); t('r5 Block low v a head jab = blocks low (a wrong bet)', ansKind(G, 'low').zone === 'body'); t('r5 Roll v a straight = Roll (a wrong bet)', ansKind(G, 'roll').t === 'roll'); t('r5 Slip v a straight = Slip', ansKind(G, 'slip').t === 'slip'); }
+    t('r5 an old reading row is played as a guess', P4.betDef('block', 'mid') === 'high' && P4.betDef('read', 'long') === 'slip' && P4.betDef('read', 'close') === 'roll' && P4.betDef('low', 'mid') === 'low');
+    // at skill 0 his habit is all he has: 'block' under bet = Block high, even against a body hook (round 4: Block low, where it goes)
+    { const habitLog = () => { const B = newBout('iron', 'ghost', 41, [{ plan: flat('iron', 'high', ['bhook']), skill: 1 }, { plan: flat('ghost', 'block', ['jab']), skill: 0 }]); B.G.lead = 0; B.G.x = [3, 4]; stepBout(B); const l0 = B.G.log.length; if (B.G.phase === 'answer') stepBout(B); return B.G.log.slice(l0).map((x) => x.t).join('|'); };
+      const on = habitLog(); PT.bet = 0; const off = habitLog(); PT.bet = 1; t('r5 at skill 0 v a body hook: bet -> Block high, round 4 -> Block low', /Block high/.test(on) && /Block low/.test(off), on.slice(0, 80) + ' / ' + off.slice(0, 80)); }
+  } catch (e) { t('r5 rules exist', false, e.message); } finally { for (const k of Object.keys(PT)) if (!(k in keep)) delete PT[k]; Object.assign(PT, keep); } }
+// r5 the answer plan: a scout's plan written against a read plan bets its habits on that plan's openers and leads into its holes
+{ const keep = { ...PT }; Object.assign(PT, P4.ROUND2, P4.ROUND3, P4.ROUND5 || {});
+  try { const R = (a, def) => ({ a, b: null, def }), read = { id: 'iron', rows: { long: R(L(['bjab', 'cross']), 'low'), mid: R(L(['jab', 'cross']), 'slip'), close: R(L(['hook', 'bhook']), 'high') }, when: null };
+    const base = { id: 'silk', rows: { long: R(L(['jab', 'bjab']), 'trade'), mid: R(L(['cross', 'check']), 'trade'), close: R(L(['jab', 'bjab']), 'trade') }, when: null }, q = P4.answerPlan(base, read);
+    t('r5 answer: habits bet on the read openers (body -> Block low, straight -> Slip, hook -> Roll)', q.rows.long.def === 'low' && q.rows.mid.def === 'slip' && q.rows.close.def === 'roll', ROWS.map((w) => q.rows[w].def).join());
+    t('r5 answer: leads open into the read habit\'s hole (v Block low a head punch, v Slip a hook, v Block high a body punch)', q.rows.long.a.combo[0] === 'jab' && q.rows.mid.a.combo[0] === 'check' && q.rows.close.a.combo[0] === 'bjab', ROWS.map((w) => q.rows[w].a.combo.join('-')).join(' | '));
+    t('r5 answer: the read plan and the base are untouched', base.rows.mid.a.combo[0] === 'cross' && base.rows.long.def === 'trade');
+    { let err = ''; for (let i = 0; i < 30; i++) { const r = rngOf(900 + i), a = IDS[i % 3], b = IDS[(i + 1) % 3]; try { playBout(newBout(b, a, 950 + i, [{ plan: P4.answerPlan(randomPlan(b, r), randomPlan(a, r)) }, { plan: randomPlan(a, r) }])); } catch (e) { err = e.message; } } t('r5 answer plans of random plans play legal bouts', !err, err); }
+  } catch (e) { t('r5 answer plan exists', false, e.message); } finally { for (const k of Object.keys(PT)) if (!(k in keep)) delete PT[k]; Object.assign(PT, keep); } }
 console.log('PLAN4_CHECK ok=' + ok + ' bad=' + bad);
