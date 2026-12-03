@@ -7,6 +7,10 @@ extends Control
 ## start); a hit tweens the number down and flashes the part. Hover a number or its part: the help the bar had.
 ## Persistent across refreshes (Fight4Hud rebuilds its plates every line; this keeps the last numbers so it can tween).
 ##   build(k)   show_numbers(k, head, head_max, body, body_max, hurt, head_tip, body_tip)
+## HUDC1 (S597, look C + his marks ops/Feedback/2026-12-03-01/-02: "move the pointer and line next to the body not inside", "same
+## here not in his face"): no pointer lines any more. The holo stands in the plate's OUTER corner, as in the C mock, and each
+## number sits ON its part as a badge - the head's a round badge where the head is, the body's a pill on the torso - its rim
+## in the part's state (calm cyan, worn amber, red and filled under the rules' hurt line). Nothing points into the figure.
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
@@ -15,25 +19,22 @@ const BodyHolo := preload("res://scripts/ui/BodyHolo.gd")
 const BM := preload("res://scripts/rules/BodyMap.gd")
 const Set := preload("res://scripts/ui/fight4/Fight4Set.gd")
 
-const PLATE := Rect2(0, 436, 560, 184)   # the side plate (Fight4Hud._plate), x 1360 for his side
-## HOLOHUD2 (S596, the main session on HOLOHUD1's still: "the figure is small"): the column runs the plate's whole height on
-## its ring side (the chips keep to the text side, Fight4Hud), so the figure is shown ~1.4x bigger, head to mid-thigh.
-const FIG_W := 150.0                     # the holo's column (the figure fits it by its width: arms out)
-const COL_X := 8.0                       # its margin from the plate's ring-side edge
-const FIG_Y := 4.0
-const FIG_H := 262.0                     # the whole figure; the column shows it head to mid-thigh
-const CLIP_H := 176.0                    # the column: plate top + 4 to plate bottom - 4
-const ROW_W := 236.0                     # a number row: the word, the number
-const ROW_H := 26.0
-const ROW_Y := {"HEAD": 52.0, "BODY": 78.0}   # under the name, above the chips (Fight4Hud.CHIP_BOTTOM)
+const PLATE := Kit.PLATE_L               # his plate (the opponent's mirrored)
+const FIG_W := 124.0                     # the holo's column at the plate's outer edge
+const COL_X := 10.0                      # its margin from the outer edge
+const FIG_Y := 6.0
+const FIG_H := 214.0                     # the whole figure; the column shows it head to mid-thigh
+const CLIP_H := 140.0
+const HEAD_D := 58.0                     # the head badge (round)
+const BODY_SZ := Vector2(70, 46)         # the body badge (a pill on the torso)
+const CALM := Color("#6fd3ff")
+const BADGE := Color(0.04, 0.07, 0.12, 0.9)
 ## HOLOHUD2 (the hurt head read "only a speck of red on the face"): the hurt part is lit WHOLE - the head box takes skull,
 ## face and neck, each rib box half the torso (ribs and belly) - in the shader's SPOTS (x, y, rx, ry of the portrait; the
 ## shader grows each by BodyFigure.SPOT_GROW, so these are given before it). Full colour inside 0.35 of a box, none at its rim.
 const LIT := {"head": [0.5, 0.08, 0.118, 0.127], "left_ribs": [0.555, 0.33, 0.145, 0.235], "right_ribs": [0.445, 0.33, 0.145, 0.235]}
-const DOT_R := 3.0                       # the dot a line ends on, on its part
 const TWEEN_S := 0.35
 const PULSE := 1.3
-const LINE_W := 1.5
 
 var k := 0
 var right := false
@@ -41,11 +42,10 @@ var fig: Control = null
 var clip: Control = null      # the column the figure is cut to
 var sex := ""                 # "f" / "m": the holo on show
 var holo_path := ""           # tests: which figure is drawn
-var rows := {}                # "HEAD" / "BODY" -> {row, word, num, zone, v, m}
+var rows := {}                # "HEAD" / "BODY" -> {row (the badge), word (its "/ max"), num, zone, v, m}
 var updates := 0              # tests: numbers shown
 var parts := {}               # "HEAD" / "BODY" -> the part's box in this plate (the baked anchors: head; both rib sides)
-var lines := {}               # "HEAD" / "BODY" -> [from, to] as drawn (tests)
-var ink: Control = null       # the lines, drawn OVER the figure (HOLOHUD1 drew them under it: they vanished in the body)
+var lines := {}               # "HEAD" / "BODY" -> where its number sits (tests: on its part)
 var pulses := 0               # tests: a part that took damage pulsed
 
 
@@ -53,19 +53,19 @@ func build(side: int) -> void:
 	k = side
 	right = side == 1
 	name = "Holo%d" % side
-	position = Vector2(1360.0 if right else 0.0, PLATE.position.y)
+	position = Vector2(1920.0 - PLATE.position.x - PLATE.size.x if right else PLATE.position.x, PLATE.position.y)
 	size = PLATE.size
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	clip = Control.new()
 	clip.name = "Column"
 	clip.clip_contents = true
 	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	clip.position = Vector2(COL_X if right else PLATE.size.x - COL_X - FIG_W, FIG_Y)
+	clip.position = Vector2(PLATE.size.x - COL_X - FIG_W - PLATE.size.y * Kit.SKEW * 0.5 if right else COL_X + PLATE.size.y * Kit.SKEW * 0.5, FIG_Y)
 	clip.size = Vector2(FIG_W, CLIP_H)
 	add_child(clip)
 	fig = HoloFig.new()
 	fig.name = "Figure"
-	fig.no_plate = true   # the plate behind is the dark side panel already
+	fig.no_plate = true   # the plate behind is the dark slab already
 	fig.blink = true      # a struck part blinks (the live side holo, S405)
 	fig.position = Vector2.ZERO
 	fig.custom_minimum_size = Vector2(FIG_W, FIG_H)
@@ -73,29 +73,24 @@ func build(side: int) -> void:
 	clip.add_child(fig)
 	fig.mouse_filter = Control.MOUSE_FILTER_IGNORE   # its own tooltips are built-in ones: the zones below carry the help
 	for part in ["HEAD", "BODY"]:
-		var row := Control.new()
-		row.name = part.capitalize()
-		row.size = Vector2(ROW_W, ROW_H)
-		row.position = Vector2(clip.position.x + FIG_W + 10.0 if right else clip.position.x - 10.0 - ROW_W, ROW_Y[part])
-		row.mouse_filter = Control.MOUSE_FILTER_STOP
-		row.set_meta("part", part)
-		add_child(row)
-		var word := Kit.put(row, part, 14, Kit.DIM, Rect2(0, 0, 56, ROW_H), HORIZONTAL_ALIGNMENT_LEFT)
-		var num := Kit.put(row, "", 22, Kit.TXT, Rect2(56, 0, ROW_W - 56, ROW_H), HORIZONTAL_ALIGNMENT_LEFT if right else HORIZONTAL_ALIGNMENT_RIGHT)
-		num.clip_text = false
-		num.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 		var zone := Control.new()   # the part itself on the holo: the same help as its number
 		zone.name = part.capitalize() + "Zone"
 		zone.mouse_filter = Control.MOUSE_FILTER_STOP
 		zone.set_meta("part", part)
 		add_child(zone)
+		var sz := Vector2(HEAD_D, HEAD_D) if part == "HEAD" else BODY_SZ
+		var row := Panel.new()   # the badge ON the part
+		row.name = part.capitalize()
+		row.size = sz
+		row.pivot_offset = sz * 0.5
+		row.mouse_filter = Control.MOUSE_FILTER_STOP
+		row.set_meta("part", part)
+		add_child(row)
+		var num := Kit.put(row, "", 24 if part == "HEAD" else 26, Kit.TXT, Rect2(0, 3, sz.x, sz.y * 0.58), HORIZONTAL_ALIGNMENT_CENTER, "slant")
+		num.clip_text = false
+		num.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+		var word := Kit.put(row, "", 14, Kit.DIM, Rect2(0, sz.y * 0.55, sz.x, sz.y * 0.4), HORIZONTAL_ALIGNMENT_CENTER)
 		rows[part] = {"row": row, "word": word, "num": num, "zone": zone, "v": -1.0, "m": 0.0, "hurt": false}
-	ink = Control.new()
-	ink.name = "Lines"
-	ink.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ink.size = PLATE.size
-	add_child(ink)   # after the column: over the figure
-	ink.draw.connect(_draw_lines)
 
 
 ## the holo for this bout's boxers: the women's figure in a women's bout (Fight4Set.women), the men's otherwise
@@ -118,7 +113,7 @@ func _figure() -> void:
 
 
 ## the part boxes in this plate (from the baked anchors on the drawn portrait): the head; the torso = both rib sides, down
-## to the belly. Hover zones = these boxes; each line ends at its box's centre (tests: lines_on_part).
+## to the belly. Hover zones = these boxes; each number's badge sits on its box's centre (tests: numbers_on_part).
 func _part_boxes(baked: Dictionary) -> void:
 	var tex: Texture2D = fig.get("_tex")
 	var ts := Vector2(tex.get_size()) if tex != null else Vector2(FIG_W, FIG_H)
@@ -135,7 +130,9 @@ func _part_boxes(baked: Dictionary) -> void:
 	for part in parts:
 		(rows[part].zone as Control).position = (parts[part] as Rect2).position
 		(rows[part].zone as Control).size = (parts[part] as Rect2).size
-	ink.queue_redraw()
+		var row: Control = rows[part].row
+		row.position = (parts[part] as Rect2).get_center() - row.size * 0.5
+		lines[part] = row.position + row.size * 0.5
 
 
 ## the figure's top left in this plate's coordinates
@@ -161,7 +158,6 @@ func show_numbers(head, head_max, body, body_max, hurt: float, head_tip: String,
 	var bv := glow(float(body), float(body_max), hurt)
 	fig.set_values({"head": hv, "left_eye": hv, "right_eye": hv, "nose": hv, "left_ribs": bv, "right_ribs": bv})
 	fig.set_track({"core": 100.0 * (1.0 - clampf(maxf(0.0, float(body)) / maxf(1.0, float(body_max)), 0.0, 1.0))})
-	ink.queue_redraw()
 
 
 ## what is left -> the BodyFigure 0..100 place value: the HURT band (BodyMap.HURT) starts where the rules' hurt line is
@@ -181,60 +177,42 @@ func _part(part: String, v: float, m: float, hurt: float, tip: String, raw) -> v
 	var num: Label = r.num
 	var was: float = r.v
 	var low := v <= m * hurt
-	num.add_theme_color_override("font_color", Kit.RED if low else Kit.TXT)
-	(r.word as Label).add_theme_color_override("font_color", Kit.RED if low else Kit.DIM)
+	var worn := v < m * 0.6
+	var row: Panel = r.row
+	var st := Kit.style(Color("#d8323f") if low else BADGE, Color.WHITE if low else (Kit.ORG if worn else CALM), int(row.size.y * 0.5), 3)
+	row.add_theme_stylebox_override("panel", st)
+	(r.word as Label).text = "/ " + D.num(m)
+	(r.word as Label).add_theme_color_override("font_color", Color.WHITE if low else Kit.DIM)
 	var final := words(raw, m)
 	num.set_meta("target", final)
 	r.hurt = low
 	if not r.has("tip") or str(r.tip) != tip:
 		r.tip = tip
-		Kit.help(r.row, tip, "up", self)
-		Kit.help(r.zone, tip, "up", self)
+		Kit.help(r.row, tip, "down", self)
+		Kit.help(r.zone, tip, "down", self)
 	r.m = m
 	r.v = v
+	var shown := D.num(maxf(0, raw) if typeof(raw) == TYPE_FLOAT else maxi(0, int(raw)))
 	if was < 0.0 or v >= was or not is_inside_tree():
-		num.text = final
+		num.text = shown
 		return
-	# damage: the number runs down, the part flashes, the number swells once
+	# damage: the number runs down, the part flashes, the badge swells once
 	pulses += 1
 	for p in (["head"] if part == "HEAD" else ["left_ribs", "right_ribs"]):
 		fig.hit(p, "")
 	var tw := num.create_tween()
-	tw.tween_method(func(x: float): num.text = "%s / %s" % [D.num(int(round(maxf(0.0, x)))), D.num(m)], was, maxf(0.0, v), TWEEN_S)
-	tw.tween_callback(func(): num.text = str(num.get_meta("target", final)))
-	num.pivot_offset = Vector2(num.size.x if not right else 0.0, num.size.y * 0.5)
-	var sw := num.create_tween()
-	sw.tween_property(num, "scale", Vector2(PULSE, PULSE), 0.1)
-	sw.tween_property(num, "scale", Vector2.ONE, 0.25)
+	tw.tween_method(func(x: float): num.text = D.num(int(round(maxf(0.0, x)))), was, maxf(0.0, v), TWEEN_S)
+	tw.tween_callback(func(): num.text = shown)
+	var sw := row.create_tween()
+	sw.tween_property(row, "scale", Vector2(PULSE, PULSE), 0.1)
+	sw.tween_property(row, "scale", Vector2.ONE, 0.25)
 
 
-## the thin lines from each number to its part (in the plate, never in the ring), OVER the figure, each ending on a dot on
-## its part: the head's centre, the torso's (ribs / belly)
-func _draw_lines() -> void:
-	if fig == null or rows.is_empty() or sex == "" or parts.is_empty():
-		return
-	for part in ["HEAD", "BODY"]:
-		var r: Dictionary = rows[part]
-		var pts := line_of(part)
-		var to: Vector2 = pts[2]
-		var col: Color = Kit.RED if bool(r.hurt) else Kit.TXT
-		var under := Color(Kit.BG, 0.8)
-		ink.draw_polyline(pts, under, LINE_W + 2.0, true)   # a dark edge so the line reads over the lit figure
-		ink.draw_polyline(pts, col, LINE_W, true)
-		ink.draw_circle(to, DOT_R + 1.0, under)
-		ink.draw_circle(to, DOT_R, col)
-
-
-## a number's line in this plate: its row's inner edge, an elbow level with the row, the part's centre (tests read it)
+## where a number sits in this plate: its badge's centre, ON its part (tests: numbers_on_part). HUDC1: no line is drawn
+## (his marks: a line ended inside the torso and in the face); the three points are kept for the old callers.
 func line_of(part: String) -> PackedVector2Array:
-	var row: Control = rows[part].row
-	var from := Vector2(row.position.x - 4.0 if right else row.position.x + row.size.x + 4.0, row.position.y + row.size.y * 0.5)
-	var to := _head_at() if part == "HEAD" else _body_at()
-	var box: Rect2 = parts.get(part, Rect2(to, Vector2.ZERO))
-	var edge := box.position.x + box.size.x if right else box.position.x
-	var pts := PackedVector2Array([from, Vector2(lerpf(from.x, edge, 0.5), from.y), to])
-	lines[part] = pts
-	return pts
+	var c: Vector2 = lines.get(part, (rows[part].row as Control).position + (rows[part].row as Control).size * 0.5)
+	return PackedVector2Array([c, c, c])
 
 
 ## HOLOHUD2: the side holo's figure - a part under the rules' hurt line is lit whole by its band (amber hurt, red worse),

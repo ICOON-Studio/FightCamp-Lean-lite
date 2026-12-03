@@ -16,7 +16,7 @@ const MV_N := {"in": "Step in", "back": "Step back", "circle": "Circle out"}
 const MV_T := {"in": "# Step in\nMOVES YOU|one tile closer\nCOSTS|1 stamina\nPUT IT|before a punch, between two, or after the last",
 	"back": "# Step back\nMOVES YOU|one tile further\nCOSTS|1 stamina\nAFTER YOUR LAST PUNCH|takes you out of his reach",
 	"circle": "# Circle out\nYOU|come off the ropes\nHE|gets the ropes behind him\nCOSTS|1 stamina\nONLY|as your first card"}
-const SLOT := Vector2(104, 128)
+const SLOT := Vector2(104, 120)
 
 var scr
 var seq: Array = []
@@ -200,16 +200,15 @@ func draw(left: Control, hand: Control) -> void:
 	var f: Dictionary = G.f[0]
 	var d0: int = C.dist(G)
 	var cost: int = st.cost
-	Kit.put(left, "YOUR COMBINATION", 14, Kit.DIM, Rect2(12, 0, 160, 22))
+	Kit.outline(Kit.put(left, "COMBINATION", 14, Kit.TXT, Rect2(12, 0, 160, 22), HORIZONTAL_ALIGNMENT_LEFT, "slant"))
 	var full: bool = st.real >= int(T.comboMax)
-	Kit.put(left, "PUNCHES %d of %s%s" % [st.real, D.num(T.comboMax), " + FAKE" if st.fi >= 0 else ""], 14, Kit.RED if full else Kit.GOLD, Rect2(176, 0, 150, 22))   # TIPS1
-	Kit.put(left, "from %s" % rn(d0), 14, Kit.DIM, Rect2(316, 0, 120, 22), HORIZONTAL_ALIGNMENT_RIGHT, "semi")
+	Kit.outline(Kit.put(left, "PUNCHES %d of %s%s" % [st.real, D.num(T.comboMax), " + FAKE" if st.fi >= 0 else ""], 14, Kit.RED if full else Kit.GOLD, Rect2(176, 0, 150, 22)))   # TIPS1
 	# the slots
 	var combo_ids: Array = []
 	var ns: int = int(T.seqMax) + st.more   # FEINTANY2: a 5th slot for the fake on top
 	var sz := Vector2(minf(SLOT.x, floorf((444.0 - (ns - 1) * 8) / ns)), SLOT.y)
 	for i in ns:
-		var pos := Vector2(12 + i * (sz.x + 8), 28)
+		var pos := Vector2(12 + i * (sz.x + 8), 26)
 		var node: Control
 		if i < seq.size():
 			var it: Dictionary = seq[i]
@@ -270,10 +269,10 @@ func draw(left: Control, hand: Control) -> void:
 			var where: String = "off the ropes" if x == "circle" else ("out of reach" if d2 >= 4 else "to " + D.RANGE_N[d2])
 			var b := Kit.button("", 14, Color("#1d3328") if why == "" else Color("#20242e"), Kit.TXT, click_move.bind(x), MV_T[x] + ("\nNOT NOW|%s|red" % why if why != "" else ""))
 			b.disabled = why != ""
-			b.position = Vector2(mx, 164)
-			b.size = Vector2(140, 48)
-			Kit.put(b, MV_N[x], 15, Kit.GRN if why == "" else Kit.DIM, Rect2(8, 2, 124, 22))
-			Kit.put(b, why if why != "" else where + " - 1 stamina", 14, Kit.RED if why != "" else Kit.DIM, Rect2(8, 23, 124, 22), HORIZONTAL_ALIGNMENT_LEFT, "semi")
+			b.position = Vector2(mx, 152)
+			b.size = Vector2(140, 44)
+			Kit.put(b, MV_N[x].to_upper(), 15, Kit.GRN if why == "" else Kit.DIM, Rect2(8, 0, 124, 22), HORIZONTAL_ALIGNMENT_LEFT, "slant")
+			Kit.put(b, why if why != "" else where + " - 1 stamina", 14, Kit.RED if why != "" else Kit.DIM, Rect2(8, 21, 124, 21), HORIZONTAL_ALIGNMENT_LEFT, "semi")
 			left.add_child(b)
 			mx += 148
 	# THROW
@@ -293,16 +292,15 @@ func draw(left: Control, hand: Control) -> void:
 		why_not = "Click the punch to fake."
 	elif not st.legal:
 		why_not = "This costs %d stamina, you have %s." % [cost, D.num(f.st)] if cost > f.st else ("The fake needs a real punch after it." if st.fi >= 0 and st.fi == st.combo.size() - 1 else "Not a legal combination.")
-	var tb := Kit.button("", 14, Kit.GOLD, Kit.INK, throw, ("# %s\nNOT NOW|%s|red" % [label, why_not.trim_suffix(".")]) if why_not != "" else "")
+	# HUDC1 (look C): THROW is the big yellow slanted button
+	var tb := Kit.big_button(label.to_upper() if st.short.is_empty() else label, small.to_upper(), throw, ("# %s\nNOT NOW|%s|red" % [label, why_not.trim_suffix(".")]) if why_not != "" else "")
 	tb.name = "Throw"
 	tb.disabled = not st.legal
-	tb.position = Vector2(12, 222)
-	tb.size = Vector2(440, 62)
-	Kit.put(tb, label, 26, Kit.INK if st.legal else Color("#c9ced8"), Rect2(16, 0, 250, 62), HORIZONTAL_ALIGNMENT_LEFT)
-	Kit.put(tb, small, 15, Kit.INK if st.legal else Color("#c9ced8"), Rect2(240, 0, 190, 62), HORIZONTAL_ALIGNMENT_RIGHT, "semi")
+	tb.position = Vector2(12, 202)
+	tb.size = Vector2(424, 76)
 	left.add_child(tb)
 	if why_not != "":
-		Kit.put(left, why_not, 14, Kit.RED, Rect2(12, 288, 440, 22), HORIZONTAL_ALIGNMENT_LEFT, "semi")
+		Kit.outline(Kit.put(left, why_not, 14, Kit.RED, Rect2(12, 280, 440, 20), HORIZONTAL_ALIGNMENT_LEFT, "semi"))
 	_hand(hand)
 
 
@@ -333,7 +331,9 @@ func _hand(hand: Control) -> void:
 	var f: Dictionary = G.f[0]
 	var d: int = st.d
 	var cost: int = st.cost
-	Kit.put(hand, "YOUR HAND - up to %s cards in click order: %s punches, %s moves, a Guard. Numbers are from %s." % [D.num(T.seqMax), D.num(T.comboMax), D.num(T.moves), rn(d)], 14, Kit.DIM, Rect2(0, 0, 1400, 22))
+	var hl := Kit.outline(Kit.put(hand, "HAND - UP TO %s - CLICK ORDER IS THROW ORDER - NUMBERS FROM %s" % [D.num(T.seqMax), rn(d).to_upper()], 14, Kit.TXT, Rect2(0, 0, 1400, 22), HORIZONTAL_ALIGNMENT_LEFT, "slant"))
+	hl.mouse_filter = Control.MOUSE_FILTER_PASS
+	Kit.help(hl, "# Your hand\nUP TO|%s cards, in click order\nPUNCHES|%s at most\nMOVES|%s at most\nAND|a Guard\nNUMBERS|from %s" % [D.num(T.seqMax), D.num(T.comboMax), D.num(T.moves), rn(d)], "up")
 	var cards: Array = []
 	for id in f.list:
 		var c: Dictionary = D.CARDS[id]

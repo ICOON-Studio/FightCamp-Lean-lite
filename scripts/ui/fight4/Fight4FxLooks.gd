@@ -281,25 +281,68 @@ func _look_lock(m: Dictionary, col: Color) -> void:   # HE IS OPEN: a sight clos
 		tb.tween_property(b, "modulate:a", 1.0, 0.5)
 
 
-func _look_chev(m: Dictionary, col: Color) -> void:   # the lead changes hands: arrows run the way the lead went
-	var row := _node(C)
-	row.scale = Vector2(float(m.dir), 1.0)
+## HUDC1 (S597, his mark ops/Feedback/2026-12-03-06 on the chevrons: "arrow colour matches fighters ? can the arrows be
+## replaced with like a punch thrown to the direction ? it looks cheap effects"): the lead goes to a man = a punch thrown
+## from his side toward the other man, in his corner's colour, BEHIND the men (S596): a fist-shaped head on a tapered
+## trail shoots in at chest height with speed lines, then a shock ring and short rays burst where it lands (around the
+## other man - the men stay in front of it). No arrows.
+func _look_thrust(m: Dictionary, col: Color) -> void:
+	var dir := float(m.dir)
+	var y := C.y - 10.0
+	var x0 := C.x - 430.0 * dir          # behind the leader's back
+	var x1 := C.x + 230.0 * dir          # past the middle: behind the other man
+	var n := _node(Vector2.ZERO)
+	var trail := _poly(n, PackedVector2Array(), Color.WHITE)   # fades in from the tail to the fist (vertex colours)
+	trail.vertex_colors = PackedColorArray([Color(col, 0.0), Color(col, 0.75), Color(col, 0.75), Color(col, 0.0)])
+	var core := _poly(n, PackedVector2Array(), Color.WHITE)
+	core.vertex_colors = PackedColorArray([Color(1, 1, 1, 0.0), Color(col.lightened(0.7), 0.95), Color(col.lightened(0.7), 0.95), Color(1, 1, 1, 0.0)])
+	var glow_t := _grad_tex([[0.0, Color(1, 1, 1, 0.95)], [0.3, Color(col.lightened(0.4), 0.8)], [0.7, Color(col, 0.3)], [1.0, Color(col, 0.0)]], true, 128, 128)
+	glow_t.fill_from = Vector2(0.5, 0.5)
+	glow_t.fill_to = Vector2(1.0, 0.5)
+	var fist := TextureRect.new()   # the fist: a hot glow, not a flat disc
+	fist.texture = glow_t
+	fist.size = Vector2(150, 130)
+	fist.pivot_offset = fist.size * 0.5
+	fist.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	n.add_child(fist)
+	var shine := Node2D.new()
+	n.add_child(shine)
+	var lines: Array = []
+	for i in 4:
+		var l := _line(n, PackedVector2Array([Vector2.ZERO, Vector2.ZERO]), Color(col.lightened(0.3), 0.8), 5.0 - i * 0.8)
+		lines.append(l)
+	var shoot := func(t: float) -> void:
+		var tip := lerpf(x0, x1, t)
+		var tail := lerpf(x0, x0 + (x1 - x0) * 0.25, t)
+		var back := tail - dir * 10.0
+		trail.polygon = PackedVector2Array([Vector2(back, y - 6), Vector2(tip, y - 40), Vector2(tip, y + 40), Vector2(back, y + 6)])
+		core.polygon = PackedVector2Array([Vector2(back, y - 2), Vector2(tip, y - 14), Vector2(tip, y + 14), Vector2(back, y + 2)])
+		fist.position = Vector2(tip + dir * 10.0, y) - fist.size * 0.5
+		shine.position = Vector2(tip, y)
+		for i in lines.size():
+			var oy: float = [-62.0, 58.0, -94.0, 90.0][i]
+			var ln: float = (220.0 - i * 40.0) * t
+			(lines[i] as Line2D).points = PackedVector2Array([Vector2(tip - dir * (60.0 + ln), y + oy), Vector2(tip - dir * 50.0, y + oy * 0.8)])
+	shoot.call(0.0)
+	var tw := _tw(n)
+	tw.tween_method(shoot, 0.0, 1.0, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.25)
+	tw.tween_property(n, "modulate:a", 0.0, 0.45)
+	# the landing: a shock ring and short rays around the other man, after the fist arrives
+	var hit := _node(Vector2(x1, y))
+	var ring := _line(hit, _ellipse(30, 26), Color(col.lightened(0.2), 0.95), 9.0, true)
 	for i in 10:
-		var c := Node2D.new()
-		c.position = Vector2(-540 + i * 108, 0)
-		row.add_child(c)
-		_poly(c, PackedVector2Array([Vector2(-36, -72), Vector2(-4, -72), Vector2(38, 0), Vector2(-4, 72), Vector2(-36, 72), Vector2(6, 0)]), col)
-		c.modulate.a = 0.0
-		c.position.x -= 70
-		c.scale = Vector2(0.7, 0.7)
-		var tw := _tw(c).set_parallel()
-		var dl := i * 0.045
-		tw.tween_property(c, "position:x", -540.0 + i * 108.0, 0.75).set_delay(dl).set_ease(Tween.EASE_OUT)
-		tw.tween_property(c, "scale", Vector2.ONE, 0.75).set_delay(dl)
-		tw.tween_property(c, "modulate:a", 0.95, 0.26).set_delay(dl)
-		tw.chain().tween_property(c, "modulate:a", 0.14, 0.49)
-	row.position.x = C.x - 90 * float(m.dir)
-	_tw(row).tween_property(row, "position:x", C.x + 50 * float(m.dir), 1.15).set_ease(Tween.EASE_OUT)
+		var a := float(i) / 10.0 * TAU + 0.3
+		var p := _poly(hit, PackedVector2Array([Vector2(cos(a - 0.05), sin(a - 0.05)) * 70.0, Vector2(cos(a), sin(a)) * 190.0, Vector2(cos(a + 0.05), sin(a + 0.05)) * 70.0]), Color.WHITE)
+		p.vertex_colors = PackedColorArray([Color(col.lightened(0.5), 0.9), Color(col, 0.0), Color(col.lightened(0.5), 0.9)])
+	hit.modulate.a = 0.0
+	hit.scale = Vector2(0.3, 0.3)
+	var th := _tw(hit)
+	th.tween_interval(0.22)
+	th.tween_property(hit, "modulate:a", 1.0, 0.03)
+	th.parallel().tween_property(hit, "scale", Vector2(1.6, 1.6), 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	th.parallel().tween_property(ring, "width", 2.0, 0.55)
+	th.tween_property(hit, "modulate:a", 0.0, 0.35)
 
 
 func _look_card(m: Dictionary, col: Color) -> void:   # the referee: his card comes up, tape closes the fight

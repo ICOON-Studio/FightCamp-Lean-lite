@@ -35,8 +35,25 @@ const TIP_TXT := 15
 const TIP_GAP := 10.0
 const TIP_DELAY := 0.3
 const TIP_SHADOW := Color(0, 0, 0, 0.55)
-## the ring between the two plates, above the beat row (stage coords): no hover panel goes there - the men are in it
-const TIP_KEEP_OUT := Rect2(560, 0, 800, 622)
+## the men on the ring (stage coords): no hover panel goes there. HUDC1 (look C, S597): the ring fills the screen and the men
+## stand ~half its height, between the plates' bottom and the hand
+const TIP_KEEP_OUT := Rect2(520, 176, 880, 610)
+## HUDC1 (S597, his pick Q-S294-373 "C bold arcade", ops/previews/s596_hudfx/mock/C_arcade_*.png): the look's tokens.
+## The ring picture covers the whole 1920x1080 stage, the men drawn RING_SCALE x their 700 px frames (1056 px, as the web page's
+## 410 px box x 2.5756), RING_Y lifts the picture so the heads sit under the plates. Plates are slanted (SKEW) black slabs.
+const RING_SCALE := 1056.0 / 700.0
+const RING_Y := -31.0
+const SKEW := 0.22                 # StyleBoxFlat.skew of the slabs, ribbons and the big buttons
+const SLANT := 0.2                 # the lean of the bold slanted type (FontVariation)
+const SLAB := Color(0.03, 0.04, 0.07, 0.86)
+const PLATE_L := Rect2(18, 16, 560, 150)    # his plate (the opponent's: mirrored at 1920 - x - w)
+const CHIP_Y := 158.0                       # the chips, under the plate's slab
+const LEFT_R := Rect2(24, 776, 440, 302)    # the combination / his shown punches / the corner words
+const HAND_R := Rect2(472, 800, 1436, 278)  # the hand of full-art cards
+const TILE_R := Rect2(24, 808, 1226, 262)   # while an exchange plays: one picture tile a beat
+const BIG_R := Rect2(1270, 836, 630, 234)   # the big slanted line + the big yellow button
+static var _slant: FontVariation = null
+static var _lean: FontVariation = null
 const MIN_TEXT := 14
 ## S596 (Lucy v Maria said "makes him pay", "his weapon"): a women's bout says she / her. Fight4Screen.start_bout sets `she`
 ## from the career boxer's sex (both boxers are women: women only box women); every word on the screen goes through say().
@@ -92,10 +109,84 @@ static func say(t: String) -> String:
 	return out + t.substr(at)
 
 
+## HUDC1: the bold type leaning forward (look C's names, numbers, big lines, buttons)
+static func slant_font() -> Font:
+	if _slant == null:
+		_slant = FontVariation.new()
+		_slant.base_font = UI.font("bold")
+		_slant.variation_embolden = 0.5
+		_slant.variation_transform = Transform2D(Vector2(1, 0), Vector2(-SLANT, 1), Vector2.ZERO)
+	return _slant
+
+
+## the same lean without the extra weight: small lines (under 22 px) stay crisp with an outline
+static func lean_font() -> Font:
+	if _lean == null:
+		_lean = FontVariation.new()
+		_lean.base_font = UI.font("bold")
+		_lean.variation_transform = Transform2D(Vector2(1, 0), Vector2(-SLANT, 1), Vector2.ZERO)
+	return _lean
+
+
+static func font_of(kind: String) -> Font:
+	return slant_font() if kind == "slant" else (lean_font() if kind == "lean" else UI.font(kind))
+
+
+## HUDC1: a slanted slab (plates, ribbons, the big buttons); the colour bar at its foot when bar is not clear
+static func slab_style(bg: Color, border: Color = CLEAR, bw: int = 0) -> StyleBoxFlat:
+	var s := style(bg, border, 2, bw)
+	s.skew = Vector2(SKEW, 0)
+	return s
+
+
+static func slab(parent: Control, rect: Rect2, bg: Color, border: Color = CLEAR, bw: int = 0) -> Panel:
+	var p := Panel.new()
+	p.add_theme_stylebox_override("panel", slab_style(bg, border, bw))
+	p.position = rect.position
+	p.size = rect.size
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(p)
+	return p
+
+
+## HUDC1: the big yellow slanted button (THROW, YOUR LEAD - PICK YOUR PUNCHES, CONTINUE): big word left, small words right
+static func big_button(word: String, small: String, cb: Callable, tip: String = "", bg: Color = GOLD) -> Button:
+	var b := button("", 14, bg, INK, cb, tip)
+	for s in ["normal", "focus"]:
+		b.add_theme_stylebox_override(s, slab_style(bg, INK, 3))
+	b.add_theme_stylebox_override("hover", slab_style(bg.lightened(0.15), Color.WHITE, 3))
+	b.add_theme_stylebox_override("pressed", slab_style(bg.darkened(0.15), INK, 3))
+	b.add_theme_stylebox_override("disabled", slab_style(Color("#4a4f5c"), CLEAR, 0))
+	b.set_meta("word", word)
+	b.set_meta("small", small)
+	b.resized.connect(func(): _big_words(b))
+	b.tree_entered.connect(func(): _big_words(b))
+	return b
+
+
+static func _big_words(b: Button) -> void:
+	for ch in b.get_children():
+		if ch is Label:
+			b.remove_child(ch)
+			ch.queue_free()
+	var ink: Color = INK if not b.disabled else Color("#c9ced8")
+	var sz := b.size
+	var word := say(str(b.get_meta("word", "")))
+	var small := say(str(b.get_meta("small", "")))
+	var x0 := sz.y * SKEW * 0.5 + 18.0
+	var sw: float = slant_font().get_string_size(small, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+	var room := sz.x - 2.0 * x0 - sw - 16.0
+	var big := int(clampf(sz.y * 0.52, 24, 46))
+	while big > 22 and slant_font().get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, big).x > room:
+		big -= 2
+	put(b, word, big, ink, Rect2(x0, 0, room + 8.0, sz.y), HORIZONTAL_ALIGNMENT_LEFT, "slant")
+	put(b, small, 15, ink, Rect2(sz.x - x0 - sw - 4.0, 0, sw + 8.0, sz.y), HORIZONTAL_ALIGNMENT_RIGHT, "slant")
+
+
 static func label(text: String, size: int, color: Color = TXT, kind: String = "bold") -> Label:
 	var l := Label.new()
 	l.text = say(text)
-	l.add_theme_font_override("font", UI.font(kind))
+	l.add_theme_font_override("font", font_of("bold" if kind in ["slant", "lean"] and size < 22 else kind))   # skewed glyphs blur under 22 px
 	l.add_theme_font_size_override("font_size", maxi(size, MIN_TEXT))
 	l.add_theme_color_override("font_color", color)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -117,8 +208,8 @@ static func put(parent: Control, text: String, size: int, color: Color, rect: Re
 
 ## a dark rim so words stay readable over a bar's edge
 static func outline(l: Label) -> Label:
-	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
-	l.add_theme_constant_override("outline_size", 4)
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	l.add_theme_constant_override("outline_size", 3)
 	return l
 
 

@@ -104,4 +104,98 @@ numbers (stage 1920x1080, picture box x2.5756 at 1488,-22 mirrored, plates 0-578
 cards 150-170 x 236, tiles 236 x 218, big button 1270,926 580x84, slab y 330) go into the Kit tokens, Fight4CardArt and Fight4Holo
 reused, tests/fight4_screen_test.gd, stills by tools/fight4_still.gd on the hidden desktop.
 
-HUDC1 BLOCKED: phase 1 (web page, look C) done and pushed, critic MATCH 8; phase 2 (.exe) waits for EXCHFLOW2 to commit - relaunch HUDC1 phase 2 then.
+
+## Phase 2 - look C in the .exe fight screen (S597)
+
+The Godot fight screen (TITLE > NEW FIGHT and every career bout) now wears look C "bold arcade" (his pick Q-S294-373).
+Stills from the game's own window are in ops/previews/s597_hudc1/exe/ (fight4_*.png). Side-by-side sheets, the C mock on the
+left and the .exe on the right, are in docs/hudc1/exe_compare_a.webp, exe_compare_a945.webp, exe_compare_b.webp and
+exe_compare_c.webp.
+
+### What changed on screen
+- **The ring fills the screen.** The ring picture covers the whole stage, corner posts in view, as in the mock. The men and
+  the ring floor are scaled up together (x1.51), so the men are as big as in the mock. A dark fade sits under the HUD at the
+  top and under the hand at the bottom.
+- **Slanted dark slabs** for both name plates, with the name in big slanted type and a colour bar under each.
+- **The middle block** is a hexagon with R1 and EXCH x / 10, the two round scores in boxes beside it, and the lead ribbon
+  under it. The ribbon reads YOUR LEAD in blue, IRON LEADS in red, or CRITICAL in orange.
+- **"-N" on the plate.** After an exchange, a red slab on the plate shows what the exchange took from that man (the mock's
+  "-19"). It clears when the next exchange starts.
+- **A chip row** under each plate: HEAD HURT, TIRED, FEINT READY and the rest, in order of weight. If there are too many,
+  the last ones fold into one "+N MORE" chip that lists them on hover.
+- **The range tabs** (CLOSE / MID / LONG) are slanted tabs above the hand.
+- **Combination slots, the hand and THROW.** The four combination slots sit on the left, with the big yellow THROW slab under
+  them showing its cost on the right. The hand runs along the bottom (the card faces are look B, kept). Small labels are
+  outlined so they read over the ring.
+- **After an exchange:** the exchange is shown as picture tiles (who threw what, and LANDS / SLIPPED / NOT THROWN in its
+  colour). The reason is in big slanted type, and a pulsing yellow slab names the next step: YOUR LEAD / NEXT ROUND /
+  THE RESULT / IRON LEADS.
+- **While the exchange plays:** the same tiles, with the beat that is playing marked NOW.
+- **The CRIT! slab** slams in from the edge of the man who threw it: CRIT! in gold, with the punch and the damage on a black
+  strip under it. It holds a moment, then fades.
+- **The end panel and the corner** use the same slanted slab.
+- **Small text is crisp.** Slanted type under 22 px blurred, so small labels use the upright bold font. Only the big words
+  are slanted.
+
+### His marks
+1. **"move the pointer and line next to the body not inside"** - ANSWERED: the pointer lines are gone. Each number is now a
+   badge sitting ON its part of the figure (head on the head, body on the chest). The badge is cyan when calm, orange under
+   60%, and red with a white rim once that part is hurt. A hit flashes the part and pulses its badge. The figure sits at the
+   plate's outer edge, beside the name, not over it.
+2. **"same here not in his face"** - ANSWERED, the same way: no line reaches the face. The head badge sits on the head of
+   the small figure, and nothing crosses the fighter's own picture.
+3. **"some better gauges here maybe instead of text"** - ANSWERED: STAMINA and GUARD are each a big number with "/ max" and
+   a row of slanted pips under it. Stamina pips are gold and turn red at the tired line; guard pips are green. The pips
+   slide when the value changes and the gauge pulses when it crosses a band. The hover tip with the exact numbers is kept.
+4. **The lead chevrons ("can the arrows be replaced with like a punch thrown to the direction ? it looks cheap effects")** -
+   ANSWERED in the .exe: the chevrons are gone. When the lead changes, a punch-thrust shoots across the ring in the leader's
+   colour (blue for you, red for him): a glowing fist with a fading trail and speed lines, ending in a burst ring with rays.
+   It runs BEHIND the men, and the lead ribbon under the score says YOUR LEAD / IRON LEADS. The web page (proto/twohands/fx.js)
+   still draws the chevrons. That file is not mine, so the main session should port the thrust there too (both homes).
+
+### Tests (all through godot_slot)
+- tests/fight4_screen_test.gd: FIGHT4_SCREEN failures=0 exchanges=12 rounds=2. Its key lines:
+  - TIPS builtin=0 overlap=0 outside=0 ring=0 hovers=342
+  - HOLO hurt_lit=1 numbers_on_part=2 chips_inside=1 (numbers checked 72, 0 off; chips checked 52, 0 out; busiest at 1080
+    and 945: 0)
+  - USED / LIMITS / CARDS / FEINTPICK / FEINTCHIP / STATEHELP all ok
+  - RUNS missing=0 (men and women)
+  - FLOW statue_ms_max=0
+- tests/fight4_career_test.gd: failures=0. tests/fight4_she_test.gd: failures=0. tests/fight4_ringside_test.gd: failures=0
+  cases=9.
+- On the way, the bounds check caught the CRIT! slab sliding in from 40 px past the screen edge. It now grows from the edge
+  and never leaves the frame.
+- Stills: tools/fight4_still.gd on the hidden desktop gives 26 shots and 0 script errors. Three new shots:
+  - n_after: after an exchange
+  - o_busy_tiles: an exchange playing
+  - p_crit_slab: the CRIT! slab
+
+### Critic
+I wrote a fresh-critic brief: ops/previews/s597_hudc1/exe/critic1_brief.md. It asks for MATCH, READABILITY and his four marks,
+plus the list to 10/10, and the review goes to docs/hudc1/exe_critic1_review.md. **It did not run**: starting a nested
+`claude -p` from this worker was refused by the permission check. The main session should run it (or a console worker).
+My own check against the mock sheets:
+- **Matches:** the frame, plates, hexagon, ribbon, tabs, slots, THROW, tiles, reason line and CRIT! slab.
+- **Still differs:**
+  - The cards are denser than the mock (9 cards, look B faces).
+  - The plate figure is the holo body, not the mock's shirt icon (his phase-1 holo).
+  - The after-exchange frame has no big "2 HITS -19 HEAD" replay words on the ring (only the -N slab on the plate).
+  - The lead ribbon does not say "NEXT:".
+
+### Files
+- **New:** scripts/ui/fight4/Fight4LookC.gd (the ring view and scaler), Fight4Gauge.gd (pip gauges), Fight4Tiles.gd (the
+  exchange tiles).
+- **Edited:** Fight4Kit, Screen, Holo, Hud, Panels, Bottom, Hand, Answer, Fx, FxLooks, Over and Show.
+  - Show: the crit cue passes its slab words.
+  - Over: the end panel's slab.
+  - All files stay under 500 lines (Screen 495).
+- **Tests and tools:**
+  - tests/fight4_screen_test.gd: bounds are clipped to clipping parents.
+  - tests/fight4_holo_check.gd (outside my list, minimal): its words now say numbers_on_part, since there are no lines.
+  - tools/fight4_still.gd: three new shots.
+- **Untouched:** no rules change. core/*.mjs and scripts/rules/fight4 are not touched.
+
+**MAIN SESSION: export the .exe** (`sh tools/export.sh`) so he can play look C. Also port the punch-thrust lead effect to the
+web page's fx.js, and run the critic brief above.
+
+HUDC1 DONE

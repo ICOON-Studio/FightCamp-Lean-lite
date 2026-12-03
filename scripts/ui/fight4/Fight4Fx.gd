@@ -4,7 +4,8 @@ extends "res://scripts/ui/fight4/Fight4FxLooks.gd"
 ## moment's word goes on the lead tab, which moves its own way per moment. Looks:
 ##   crit = a comic impact star + rays + sparks, kd = the floor answers (shock ring, dust, quake), missed = wind streaks,
 ##   broken = a shield flying apart + cracks, hurt = the screen beats red + a heartbeat line, open = a sight closes on him,
-##   leadme / leadhe = arrows run the way the lead went, warn / point = the referee's card + tape, feint = a ghost fist.
+##   leadme / leadhe = a punch thrust in the leader's colour toward the other man, behind the men (HUDC1, his mark -06: "can
+##   the arrows be replaced with like a punch thrown to the direction ? it looks cheap effects"), warn / point = the referee's card + tape, feint = a ghost fist.
 ## pace 0 (tests): nothing is drawn, the moment is only counted (played). freeze(t) stops every tween at t s (stills).
 
 const M := {
@@ -14,8 +15,8 @@ const M := {
 	"missed": {"word": "HE MISSED", "c": "#ffc83a", "look": "whoosh", "vig": "#3a2a0088", "ms": 1250},
 	"crit": {"word": "CRITICAL", "c": "#ff9a3c", "look": "star", "vig": "#4a1800cc", "shake": 1, "ms": 1500},
 	"kd": {"word": "DOWN!", "c": "#ff5d5d", "look": "drop", "vig": "#000000ee", "shake": 2, "ms": 1900},
-	"leadme": {"word": "YOUR LEAD", "c": "#5aa0ff", "look": "chev", "dir": 1, "ms": 1150},
-	"leadhe": {"word": "HIS LEAD", "c": "#ff5d5d", "look": "chev", "dir": -1, "ms": 1150},
+	"leadme": {"word": "YOUR LEAD", "c": "#5aa0ff", "look": "thrust", "dir": 1, "ms": 1150},
+	"leadhe": {"word": "HIS LEAD", "c": "#ff5d5d", "look": "thrust", "dir": -1, "ms": 1150},
 	"warn": {"word": "WARNING", "c": "#ffc83a", "look": "card", "mark": "!", "ms": 1600},
 	"point": {"word": "POINT TAKEN", "c": "#ff5d5d", "look": "card", "mark": "", "minus": 1, "shake": 1, "ms": 1700},
 	"feint": {"word": "FEINT!", "c": "#c58cff", "look": "ghost", "vig": "#2a0a4aaa", "ms": 1350},
@@ -60,12 +61,16 @@ func moment(kind: String, opt: Dictionary = {}) -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(root)
 	var col := Color(m.c)
+	if kind == "leadme" or kind == "leadhe":   # HUDC1: the leader's own corner colour ("arrow colour matches fighters ?")
+		col = Kit.ME if kind == "leadme" else Kit.HIM
 	if m.has("vig"):
 		_vig(Color(m.vig), 0.38 if kind != "kd" else 0.2, 1.6)
 	call("_look_" + str(m.look), m, col)
 	if m.has("shake"):
 		_shake(int(m.shake))
 	_tab(kind, str(opt.get("word", m.word)), col, m)
+	if opt.has("slab") and hud != null and hud.has_method("crit_slab"):   # HUDC1: the CRIT! slab (Fight4Hud)
+		hud.crit_slab(int(opt.get("k", 0)), str(opt.slab), pace)
 	if not opt.get("keep", false):
 		var r := root
 		var tw := r.create_tween()
@@ -128,7 +133,7 @@ func _tab(kind: String, word: String, col: Color, m: Dictionary) -> void:
 		"lock":
 			for a in [0.5, 1.0, 0.5, 1.0]:
 				tw.tween_property(tab, "modulate:a", a, 0.1)
-		"chev":
+		"thrust":
 			tab.position = base + Vector2(-240 * int(m.dir), 0)
 			tw.tween_property(tab, "position", base, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		"card":

@@ -1,10 +1,17 @@
 extends RefCounted
 ## GODOTFIGHT4 (S596): the bottom of the fight screen, split out of Fight4Screen.gd (it had reached 490 lines): what the
-## left box and the hand show for each state (redraw), your combination while it plays, and the row of cards.
+## left box and the hand show for each state (redraw), and the row of cards.
+## HUDC1 (S597, look C): the hand of full-art cards along the foot (Kit.HAND_R), the combination and the big yellow THROW on
+## the left (Kit.LEFT_R). While an exchange plays the hand gives way to the exchange's picture tiles (Fight4Tiles, the HUD's
+## beats layer); after it the big slanted line says what happened (the C mock's "HE MISSED A HEAVY PUNCH") with one numbers
+## line under it, and the big yellow button says who leads next (YOUR LEAD - PICK YOUR PUNCHES / IRON LEADS / NEXT ROUND).
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const Answer := preload("res://scripts/ui/fight4/Fight4Answer.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
+
+const CARD_W := 176.0
+const CARD_H := 250.0
 
 
 static func redraw(scr) -> void:
@@ -16,6 +23,7 @@ static func redraw(scr) -> void:
 	scr._clear(left)
 	scr._clear(hand)
 	var him := str(G.f[1].n).to_upper()
+	scr.hud.beats.visible = state in ["think", "busy", "continue"]
 	match state:
 		"lead":
 			scr.lead_ui.draw(left, hand)
@@ -26,42 +34,79 @@ static func redraw(scr) -> void:
 		"corner":
 			scr.ans_ui.draw_corner(left, hand)
 		"think", "busy", "continue":
-			if G.cur != null and G.cur.k == 1 and G.phase != "lead":
-				scr.ans_ui.coming(left, him + " THROWS", "", Kit.HIM)
-			elif G.cur != null and G.cur.k == 0 and scr.EXI != null and G.phase != "lead":
-				_mine(scr, left)
-			elif state == "think":
-				Kit.put(left, him + " LEADS", 22, Kit.HIM, Rect2(12, 0, 440, 30))
-				Kit.put(left, "he is choosing", 14, Kit.DIM, Rect2(12, 30, 440, 22), HORIZONTAL_ALIGNMENT_LEFT, "semi")
+			var big: Control = _big_area(hand)
 			if state == "think":
-				Kit.put(hand, him + " IS CHOOSING . . .", 22, Kit.DIM, Rect2(0, 110, 1408, 40), HORIZONTAL_ALIGNMENT_CENTER)
+				Kit.outline(Kit.put(big, Kit.say(him + " IS CHOOSING . . ."), 30, Kit.DIM, Rect2(0, 80, Kit.BIG_R.size.x, 50), HORIZONTAL_ALIGNMENT_RIGHT, "slant"))
 			elif state == "continue":
-				var b := Kit.button("CONTINUE", 30, Kit.GOLD, Kit.INK, scr.go_on, "# Continue\nKEYS|Space or Enter")
-				b.name = "Continue"
-				b.position = Vector2(524, 86)
-				b.size = Vector2(360, 76)
-				hand.add_child(b)
-				Kit.put(hand, "Space or Enter", 16, Kit.DIM, Rect2(524, 168, 360, 26), HORIZONTAL_ALIGNMENT_CENTER, "semi")
+				_after(scr, big)
 
 
-static func _mine(scr, l: Control) -> void:
-	Kit.put(l, "YOUR COMBINATION", 22, Kit.ME, Rect2(12, 0, 440, 30))
-	var x := 12.0
-	for id in scr.EXI.combo:
-		var s := Kit.slot({"art": id, "name": D.CARDS[id].n, "sub": "SPEED %d - %s" % [Kit.speed(D.CARDS[id]), str(D.CARDS[id].zone).to_upper()]}, Answer.SLOT)
-		s.position = Vector2(x, 76)
-		l.add_child(s)
-		x += Answer.SLOT.x + 8
+## the big line's box, in the hand's coordinates (the hand area lies under the tiles and the big line)
+static func _big_area(hand: Control) -> Control:
+	var c := Control.new()
+	c.name = "Big"
+	c.position = Kit.BIG_R.position - Kit.HAND_R.position
+	c.size = Kit.BIG_R.size
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hand.add_child(c)
+	return c
 
 
-## cards along the bottom: up to 230 wide, as many as fit in one row
+## after an exchange: the reason big and slanted, one numbers line, and the button that says who leads next
+static func _after(scr, big: Control) -> void:
+	var G: Dictionary = scr.G
+	var end: Array = scr.hud.lane_data.get("end", [])
+	var reason := ""
+	var nums := ""
+	if end.size():
+		reason = str(end[0].sub) if str(end[0].sub) != "" else str(end[0].title)
+		var rest: Array = []
+		for e in end.slice(1):
+			rest.append((str(e.title) + " " + str(e.sub)).strip_edges())
+		nums = "  -  ".join(rest)
+	var col := Kit.GOLD
+	if end.size():
+		var side := str(end[0].side)
+		col = Kit.ME if side == "me" else (Kit.HIM if side == "he" else Kit.GOLD)
+	var line := Kit.outline(Kit.put(big, Kit.say(reason).to_upper(), 30, col, Rect2(0, 0, Kit.BIG_R.size.x, 44), HORIZONTAL_ALIGNMENT_LEFT, "slant"))
+	line.name = "Reason"
+	if nums != "":
+		Kit.outline(Kit.put(big, Kit.say(nums), 16, Kit.TXT, Rect2(0, 44, Kit.BIG_R.size.x, 26), HORIZONTAL_ALIGNMENT_LEFT, "slant"))
+	var word := "CONTINUE"
+	var small := "SPACE OR ENTER"
+	var V: Dictionary = scr.V
+	var last: Dictionary = G.log[scr.seen - 1] if scr.seen and scr.seen <= G.log.size() else {}
+	var him := str(G.f[1].n).to_upper()
+	if G.over:
+		word = "THE RESULT"
+		small = "CONTINUE"
+	elif last.get("round", 0):
+		word = "NEXT ROUND"
+	elif int(V.lead) == 0:
+		word = "YOUR LEAD"
+		small = "PICK YOUR PUNCHES"
+	else:
+		word = Kit.say(him + " LEADS")
+		small = "CONTINUE"
+	var b := Kit.big_button(word, small, scr.go_on, "# Continue\nKEYS|Space or Enter")
+	b.name = "Continue"
+	b.position = Vector2(10, 96)
+	b.size = Vector2(Kit.BIG_R.size.x - 20, 86)
+	big.add_child(b)
+	var pulse := b.create_tween().set_loops()   # the one next action pulses (S544)
+	b.pivot_offset = b.size * 0.5
+	pulse.tween_property(b, "scale", Vector2(1.03, 1.03), 0.5)
+	pulse.tween_property(b, "scale", Vector2.ONE, 0.5)
+
+
+## cards along the bottom: look B full-art cards, up to CARD_W wide, as many as fit in one row
 static func lay_cards(h: Control, cards: Array) -> void:
 	var n := cards.size()
 	if n == 0:
 		return
-	var w := minf(230.0, (h.size.x - 10.0 * (n - 1)) / n)
+	var w := minf(CARD_W, (h.size.x - 10.0 * (n - 1)) / n)
 	for i in n:
-		var c := Kit.card(cards[i], Vector2(w, 284))
-		c.position = Vector2(i * (w + 10), 26)
+		var c := Kit.card(cards[i], Vector2(w, CARD_H))
+		c.position = Vector2(i * (w + 10), h.size.y - CARD_H - 2.0)
 		c.name = "Card%d" % i
 		h.add_child(c)

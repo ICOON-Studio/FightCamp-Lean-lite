@@ -78,7 +78,7 @@
   "EXCHFLOW2": {
    "title": "Punches flow, round 2: combos as one scene, no freeze before and after an exchange",
    "seat": "claude-console",
-   "status": "running",
+   "status": "landed",
    "started": "2026-12-03T14:23",
    "eta": "2.5 h",
    "tab": "c53"
@@ -86,16 +86,17 @@
   "HUDC1": {
    "title": "Your look C in the .exe + your holo marks (lines beside the body, gauges, no chevron arrows)",
    "seat": "claude-console",
-   "status": "running",
+   "status": "landed",
    "started": "2026-12-03T16:36",
    "eta": "3 h",
    "tab": "c7",
-   "brief": "ops/research/TASK_HUDC1.md"
+   "brief": "ops/research/TASK_HUDC1.md",
+   "note": "phase 2 committed b72d8e6ed; .exe export running"
   },
   "NARRATE1": {
    "title": "Your ask: a narrator - voice, big play-by-play and analyst lines, bigger strip, round story; three looks to pick",
    "seat": "claude-console",
-   "status": "running",
+   "status": "collected",
    "started": "2026-12-03T15:02",
    "eta": "4 h",
    "tab": "c3",
@@ -110,11 +111,34 @@
   "NARRATE2": {
    "title": "The narrator, round 2: your pick A, the slab on the acting man's side, no frozen pose at the bell + the critic's list",
    "seat": "claude-console",
-   "status": "running",
+   "status": "landed",
    "started": "2026-12-03T16:27",
    "eta": "2 h",
    "tab": "c6",
-   "brief": "ops/research/TASK_NARRATE2.md"
+   "brief": "ops/research/TASK_NARRATE2.md",
+   "note": "9c0bb5a19, critic 6.5 (bar 7) -> NARRATE3"
+  },
+  "FIGHTNET2": {
+   "title": "Watch an online card fight in the .exe (look C screen)",
+   "who": "claude console c8",
+   "started": "2026-12-03 16:56",
+   "eta": "~90 min",
+   "status": "running"
+  },
+  "HUDC1CRIT": {
+   "title": "Fresh critic: .exe fight screen vs your look C mock",
+   "who": "claude console c9",
+   "started": "2026-12-03 16:56",
+   "eta": "~15 min",
+   "status": "landed",
+   "note": "match 7 / read 7, mark 02 open -> HUDC2"
+  },
+  "NARRATE3": {
+   "title": "Narrator round 3: whole exchange in the chain, reason on NEXT, owner on CRIT!",
+   "who": "claude console",
+   "started": "2026-12-03T16:59",
+   "eta": "~60 min",
+   "status": "running"
   }
  },
  "codex_budget": {

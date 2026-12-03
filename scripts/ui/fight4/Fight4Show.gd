@@ -150,8 +150,9 @@ func cue(e: Dictionary, out: String, tr := false) -> Callable:
 	return func() -> void:
 		cb.call()
 		_row_now(e, tr)
-		if crit:
-			fx.moment("crit")
+		if crit:   # HUDC1 (look C, the C mock's frame c): the CRIT! slab from his edge says what and how much
+			var c4: Dictionary = D.CARDS[e.id]
+			fx.moment("crit", {"slab": "%s  -%d %s" % [str(c4.n).to_upper(), int(e.get("dmg", 0)), str(c4.zone).to_upper()], "k": int(e.k)})
 			scr.sound.crit()
 
 

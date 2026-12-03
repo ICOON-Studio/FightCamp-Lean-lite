@@ -25,12 +25,14 @@ func _init(screen) -> void:
 func coming(left: Control, title: String, small: String, col: Color) -> void:
 	var G: Dictionary = scr.G
 	var cur = G.cur
-	Kit.put(left, title, 22, col, Rect2(12, 0, 440, 30))
+	Kit.outline(Kit.put(left, title, 24, col, Rect2(12, 0, 428, 32), HORIZONTAL_ALIGNMENT_LEFT, "slant"))
 	Kit.wrap_text(left, small, 14, Kit.DIM, Rect2(12, 30, 440, 40))
 	if cur == null or cur.k != 1:
 		return
 	var thrown: Array = scr.his_thrown()
 	var shown: int = maxi(1, int(cur.i))
+	var nn: int = cur.combo.size()   # HUDC1: the slots fit the left box (it ends where the hand starts)
+	var sz := Vector2(minf(SLOT.x, floorf((428.0 - 8.0 * (nn - 1)) / maxf(1, nn))), SLOT.y)
 	for i in cur.combo.size():
 		var id: String = cur.combo[i]
 		var node: Control
@@ -39,10 +41,10 @@ func coming(left: Control, title: String, small: String, col: Color) -> void:
 			var c: Dictionary = D.CARDS[id]
 			var fk: bool = i == 0 and cur.get("feintDone", 0)
 			node = Kit.slot({"art": id, "n": i + 1, "name": c.n, "col": Kit.HIM, "tip": Hand.parts_tip(od, "His %s - punch %d" % [c.n, i + 1], Hand.reach_of(c)) + ("\nFEINT|shown, not thrown|pur" if fk else ""),
-				"sub": "FEINT - not thrown" if fk else "HIT %s%%  DAMAGE %s\nSPEED %d - %s" % [D.num(od.hit), D.num(od.dmg), Kit.speed(c), str(c.zone).to_upper()]}, SLOT)
+				"sub": "FEINT - not thrown" if fk else "HIT %s%%  DAMAGE %s\nSPEED %d - %s" % [D.num(od.hit), D.num(od.dmg), Kit.speed(c), str(c.zone).to_upper()]}, sz)
 		else:
-			node = Kit.slot({"art": "", "name": "hidden", "sub": "turns over when he throws it", "col": Color("#55607a"), "tip": "# Hidden - punch %d\nNOT SHOWN YET|it turns over when he throws it" % (i + 1)}, SLOT)
-		node.position = Vector2(12 + i * (SLOT.x + 8), 76)
+			node = Kit.slot({"art": "", "name": "hidden", "sub": "turns over when he throws it", "col": Color("#55607a"), "tip": "# Hidden - punch %d\nNOT SHOWN YET|it turns over when he throws it" % (i + 1)}, sz)
+		node.position = Vector2(12 + i * (sz.x + 8), 76)
 		left.add_child(node)
 	var y := 220.0
 	var feet: Array = []

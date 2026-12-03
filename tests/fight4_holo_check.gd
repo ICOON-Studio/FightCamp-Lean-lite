@@ -109,7 +109,7 @@ func _tick() -> void:
 		_holohud2()
 
 
-## HOLOHUD2: HOLO hurt_lit=1 lines_on_part=2 chips_inside=1 (the main session's still: the hurt head a speck, the lines on
+## HOLOHUD2: HOLO hurt_lit=1 numbers_on_part=2 chips_inside=1 (HUDC1: the numbers sit ON the parts, no lines) (the main session's still: the hurt head a speck, the lines on
 ## the shoulder and hip, "DOWN 1 of 3" past the plate)
 func _holohud2() -> void:
 	var lp := 0
@@ -124,12 +124,12 @@ func _holohud2() -> void:
 	for wy in busy_at:
 		busy_ok = busy_ok and int(busy_at[wy]) == 0
 	var ci := 1 if busy_ok and chip_bad == 0 and chip_n > 0 else 0
-	print("HOLO hurt_lit=%d lines_on_part=%d chips_inside=%d (%s; lines checked %d, %d off; chips checked %d, %d out; busiest at %s)" % [
+	print("HOLO hurt_lit=%d numbers_on_part=%d chips_inside=%d (%s; numbers checked %d, %d off; chips checked %d, %d out; busiest at %s)" % [
 		1 if lit_ok else 0, lp if line_bad == 0 else 0, ci, lit, line_n, line_bad, chip_n, chip_bad, str(busy_at)])
 	if not lit_ok:
 		_fail("a hurt part is not lit clearly apart from a calm one: " + lit)
 	if lp != 2 or line_bad:
-		_fail("a HEAD / BODY line does not end on its part (%d of %d leads off)" % [line_bad, line_n])
+		_fail("a HEAD / BODY number does not sit on its part (%d of %d leads off)" % [line_bad, line_n])
 	if ci != 1:
 		_fail("a chip crosses its plate's edge: %d of %d live, busiest %s" % [chip_bad, chip_n, str(busy_at)])
 

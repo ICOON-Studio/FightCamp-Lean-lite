@@ -10,7 +10,7 @@
   "last_working_commit": "78543dfc4 (the .exe export + verification)",
   "verified_playable": "Builds/FightCamp.exe (pck route): fight4_screen_test from the shipped pack failures=0, 23 exchanges, 3 rounds. fight4.html v0.596.2: fight4_check 122, page ring test 79 checks 0 errors.",
   "incomplete_blocked": "Running: FIGHT4MMA2 (tab c5), PLANWATCH3 (tab c7). Waiting: his play of the .exe (Q-S294-369) and of the page (Q-S294-367).",
-  "next_action": "S597: collect the six running workers as they land (TURNAP2 c48, THINKLIFE5 c49, GRAPPLEMAP5 c45, BODYDRAIN1 c43, SETUP3 c42, PLANWATCH5 c31). After TURNAP2: launch TURNAP3 (his playtest review). After THINKLIFE5 / EXCHFLOW1 next: EXCHFLOW2 (combo scene from layers, Close renders for the missed jab, trade glove check). Export a fresh .exe from the clean worktree once THINKLIFE4/5 + EXCHFLOW1 are in it.",
+  "next_action": "S597: workers running - NARRATE2 c6 (narrator round 2, look A default, his marks), FIGHTNET2 c8 (watch an online fight in the .exe), HUDC1 exe critic c9, and older tabs TURNAP3, IRON1, GRAPPLEMAP5, PLANWATCH5. A fresh .exe with look C (b72d8e6ed + web thrust bc1e4126a) is exporting from E:/FightCamp/wt/s597_export. When NARRATE2 lands: fresh critic (same brief, bar 7), rebuild the public test site from a clean git archive and push. After FIGHTNET2: SHARPMEN1 (1024 px men), then the .exe 'big words after an exchange' gap (HUDC1 result), then REPLAY3D1. Waiting on him: Q-S294-375 animated cards.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": "Q-S294-373 (HUD look A/B/C - the men's screen size goes with it), Q-S294-369, Q-S294-372; his play of turnap.html after TURNAP2/3.",
   "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
@@ -5582,7 +5582,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-03 16:11 board_sync",
+  "updated": "2026-12-03 16:41 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5845,9 +5845,9 @@
     "run": "EXCHFLOW2"
    },
    {
-    "title": "Your pick C bold arcade: big ring, full-art cards, holo fighters - web page first, then the .exe",
+    "title": "Your look C in the .exe + your holo marks (lines beside the body, gauges, no chevron arrows)",
     "who": "",
-    "started": "2026-12-03T14:58",
+    "started": "2026-12-03T16:36",
     "run": "HUDC1"
    },
    {
@@ -5855,9 +5855,21 @@
     "who": "",
     "started": "2026-12-03T15:02",
     "run": "NARRATE1"
+   },
+   {
+    "title": "The narrator, round 2: your pick A, the slab on the acting man's side, no frozen pose at the bell + the critic's list",
+    "who": "",
+    "started": "2026-12-03T16:27",
+    "run": "NARRATE2"
    }
   ],
   "next": [
+   {
+    "id": "NARRATE3",
+    "who": "console worker",
+    "title": "Narrator round 3 (critic 6.5, bar 7): the whole exchange in the line, a reason after \"Next\", whose CRIT! it is",
+    "after": "NARRATE2"
+   },
    {
     "id": "HUDC1",
     "who": "console worker",
@@ -5869,6 +5881,12 @@
     "who": "console worker",
     "title": "Your idea: animated cards - a small looping clip of the fighter on each card; 3 cards two ways (our fighter frames / the painting moves) for you to pick",
     "after": ""
+   },
+   {
+    "id": "HUDC2",
+    "who": "console worker",
+    "title": "Your look C in the .exe, round 2: big words after an exchange on the thrower's side, \"NEXT: Iron attacks\", the critic's list",
+    "after": "FIGHTNET2"
    },
    {
     "id": "SHARPMEN1",
@@ -6927,9 +6945,38 @@
     {
      "text": "Midday .exe (holo, feint, women)",
      "who": "claude"
+    },
+    {
+     "text": "Look C in the .exe (HUDC1)",
+     "who": "agent"
+    },
+    {
+     "text": "Web lead = punch thrust",
+     "who": "claude"
+    },
+    {
+     "text": "Online card fight server",
+     "who": "agent"
+    },
+    {
+     "text": "Punch flow round 2 (EXCHFLOW2)",
+     "who": "agent"
     }
    ],
-   "now": [],
+   "now": [
+    {
+     "text": "Watch online fight in .exe",
+     "who": "agent"
+    },
+    {
+     "text": "Narrator round 2 (look A)",
+     "who": "agent"
+    },
+    {
+     "text": "Fresh .exe with look C",
+     "who": "claude"
+    }
+   ],
    "next": [
     {
      "text": "Drawn hand + Fatigue cards",
@@ -6972,7 +7019,11 @@
      "who": "agent"
     },
     {
-     "text": "EXCHFLOW2: combo scene, trades",
+     "text": "Sharp 1024 px fighters",
+     "who": "agent"
+    },
+    {
+     "text": "Replay a fight in 3D",
      "who": "agent"
     }
    ],

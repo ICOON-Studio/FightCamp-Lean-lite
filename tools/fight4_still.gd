@@ -5,7 +5,8 @@ extends SceneTree
 ## between rounds, (h) a slip scene at its contact, (i) a trade scene at its contact, (j) a run mid-punch; then film/ - the
 ## first exchanges of a bout played at the game's pace: the "film" argument with Godot's --write-movie <avi> --fixed-fps 24.
 ## GODOTFIGHT3 (S596): (k) his lead mid-bout and (l) your lead mid-bout, both panels (RINGSIDE, his picks) full; (m) the
-## same screen in his 1920x945 window.
+## same screen in his 1920x945 window. HUDC1 (S597, look C): (n) after an exchange - the tiles, the big line and the big
+## button (the C mock's frame b), (o) an exchange playing (the NOW tile), (p) the CRIT! slab (frame c).
 ## Run ONLY on the never-shown desktop:
 ##   python tools/hidden_desktop.py run --timeout=180 <godot.exe> --path . --windowed --resolution 1920x1080 \
 ##       --script res://tools/fight4_still.gd -- E:/FightCamp/tmp/fight4_stills
@@ -110,7 +111,12 @@ func _bout(seed: int) -> void:
 					await create_timer(0.6).timeout
 					await _shot("g", "fight4_g_corner")
 				scr.corner_done("legs")
+			"busy":   # HUDC1: an exchange playing - the picture tiles with the NOW tile
+				if not got.has("o") and scr.EX.size() >= 3 and scr.ex_on != null:
+					await _shot("o", "fight4_o_busy_tiles")
 			"continue":
+				if not got.has("n") and scr.EX.size() >= 3:   # HUDC1: after the exchange - the C mock's frame b
+					await _shot("n", "fight4_n_after")
 				scr.go_on()
 	if scr.state == "end" and not got.has("d"):
 		await _shot("d", "fight4_d_end")
@@ -159,6 +165,13 @@ func _extras() -> void:
 	ring.show_count_still(6)
 	await _shot("e", "fight4_e_knockdown_count")
 	ring.count_lbl.visible = false
+	# HUDC1: the CRIT! slab (the C mock's frame c) over a cross landing, both edges
+	ring.idle(2)
+	fx.moment("crit", {"keep": true, "slab": "CROSS  -15 HEAD", "k": 0})
+	await create_timer(0.3).timeout
+	fx.freeze(0.3)
+	await _shot("p", "fight4_p_crit_slab")
+	fx.clear()
 	# (f) every moment at its peak, over the guard at Mid
 	var peak := {"crit": 0.3, "kd": 0.55, "missed": 0.45, "broken": 0.45, "hurt": 0.35, "open": 0.6, "leadme": 0.6, "leadhe": 0.6, "warn": 0.7, "point": 0.75, "feint": 0.4}
 	for kind in peak:

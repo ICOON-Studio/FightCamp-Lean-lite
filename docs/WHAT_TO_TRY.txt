@@ -1,3 +1,13 @@
+S597 build 2 (3 Dec, evening) - YOUR LOOK C IN THE .EXE
+
+IN THE .EXE (TITLE > NEW FIGHT, or any booked career bout):
+T. LOOK C 'bold arcade' (your pick): the ring fills the screen, the men big, slanted name plates, R1 hexagon, YOUR LEAD ribbon,
+   full-art cards in the hand, a big THROW button, exchange tiles and big words after an exchange, CRIT! slab.
+U. THE HOLO (your marks): head / body numbers sit on the figure (no lines into the face or chest); stamina and guard are pip gauges.
+V. WHO LEADS: no more chevron arrows - a punch-thrust shoots across the ring in the leader's colour, behind the men.
+W. PUNCHES FLOW: a combination's next punch starts before the last one is fully back, the man hit is still reacting; no glove
+   through a head in trades; missed jabs at Close have their own pictures.
+
 S597 build (3 Dec, afternoon) - THE FIGHTERS' FEET MOVE WHILE YOU THINK
 
 IN THE .EXE (TITLE > NEW FIGHT, or any booked career bout):

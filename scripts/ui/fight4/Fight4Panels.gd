@@ -15,8 +15,10 @@ const ANS_N := {"block:head": "Block high", "block:body": "Block low", "slip": "
 	"trade": "Trade", "clinch": "Clinch", "none": "Took it"}
 const HIS_READ := ["He blocks where your first punch goes", "He slips your straight punches and rolls under your hooks"]
 const MY_READ := ["you block where his first punch goes", "you slip his straight punches and roll under his hooks"]
-const RS_RECT := Rect2(24, 14, 600, 96)
-const HB_RECT := Rect2(1290, 14, 606, 356)
+## HUDC1 (S597, look C): no boxes - the ringside line under his plate (a white slanted line with a play mark), his picks under
+## the opponent's plate, right-aligned (one line of picks, his read and stamina small under it); both outlined over the ring
+const RS_RECT := Rect2(24, 196, 700, 64)
+const HB_RECT := Rect2(1236, 196, 664, 200)
 const ROW_H := 24.0
 
 var tape_line := ""   # GODOTFIGHT5: "From the tape: ..." (career mode), shown while nothing of his is seen yet
@@ -37,15 +39,20 @@ func build() -> void:
 	position = Vector2.ZERO
 	size = Vector2(1920, 620)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var p := Kit.box(self, RS_RECT, Color(0.07, 0.09, 0.14, 0.92), Kit.LINE, 10, 2)
+	var p := Kit.box(self, RS_RECT, Kit.CLEAR, Kit.CLEAR, 0)
 	p.name = "Ringside"
-	Kit.box(p, Rect2(0, 0, 5, RS_RECT.size.y), Kit.GOLD, Kit.CLEAR, 2)
-	rs_head = Kit.put(p, "RINGSIDE", 14, Kit.GOLD, Rect2(18, 6, 160, 22))
-	rs_tag = Kit.box(p, Rect2(110, 8, 52, 19), Kit.DIM, Kit.CLEAR, 3)
-	Kit.put(rs_tag, "LAST", 14, Kit.INK, Rect2(0, -1, 52, 20), HORIZONTAL_ALIGNMENT_CENTER)
+	var play := Polygon2D.new()   # the play mark before the line
+	play.polygon = PackedVector2Array([Vector2(8, 12), Vector2(20, 19), Vector2(8, 26)])
+	play.color = Kit.TXT
+	p.add_child(play)
+	rs_head = Kit.put(p, "RINGSIDE", 14, Kit.GOLD, Rect2(28, 40, 0, 0))   # kept for callers; look C shows no title
+	rs_head.visible = false
+	rs_tag = Kit.slab(p, Rect2(28, 9, 52, 20), Kit.DIM)
+	Kit.put(rs_tag, "LAST", 14, Kit.INK, Rect2(0, 0, 52, 20), HORIZONTAL_ALIGNMENT_CENTER, "slant")
 	rs_tag.visible = false
-	rs_text = Kit.wrap_text(p, "", 20, Kit.TXT, Rect2(18, 32, RS_RECT.size.x - 34, RS_RECT.size.y - 38), "bold")
-	hb = Kit.box(self, HB_RECT, Color(0.07, 0.09, 0.14, 0.92), Kit.LINE, 12, 2)
+	rs_text = Kit.outline(Kit.wrap_text(p, "", 20, Kit.TXT, Rect2(28, 4, RS_RECT.size.x - 34, RS_RECT.size.y - 4), "lean"))
+	hb = Kit.box(self, HB_RECT, Kit.CLEAR, Kit.CLEAR, 0)
+	hb.add_theme_stylebox_override("panel", Kit.slab_style(Color(0.02, 0.03, 0.05, 0.62)))   # readable over the red corner post
 	hb.name = "Habits"
 
 
@@ -77,10 +84,12 @@ func line(e: Dictionary, G: Dictionary) -> void:
 
 func _say(t: String, old: bool, waiting: bool) -> void:
 	rs_text.text = Kit.say(t)
+	rs_text.position.x = 88.0 if old else 28.0   # LAST sits before an old line
+	rs_text.size.x = RS_RECT.size.x - rs_text.position.x - 6.0
 	rs_tag.visible = old
 	rs_text.add_theme_color_override("font_color", Kit.DIM if (old or waiting) else Kit.TXT)
 	rs_text.add_theme_font_size_override("font_size", 18 if (old or waiting) else 20)
-	rs_text.add_theme_font_override("font", UI.font("semi" if (old or waiting) else "bold"))
+	rs_text.add_theme_font_override("font", Kit.font_of("semi" if (old or waiting) else "bold"))
 
 
 ## the habits panel for the screen's state: your lead (his read, guard, stamina), his lead (after his punch, tired, your picks)
@@ -164,30 +173,32 @@ func _picks(G: Dictionary, extra: String) -> void:
 	var tot := 0
 	for k in h:
 		tot += int(h[k])
-	Kit.put(hb, "%s'S PICKS SO FAR" % nm, 16, Kit.HIM, Rect2(18, 8, 380, 24))
-	if tot:
-		Kit.put(hb, "%d seen" % tot, 14, Kit.DIM, Rect2(400, 8, 186, 24), HORIZONTAL_ALIGNMENT_RIGHT, "semi")
 	var keys: Array = ANS_N.keys().filter(func(k): return int(h.get(k, 0)) > 0)
 	keys.sort_custom(func(a, b): return int(h[a]) > int(h[b]))
-	var y := 38.0
-	hb.size.y = HB_RECT.size.y if extra != "" else 0.0
-	if keys.is_empty():
-		Kit.put(hb, "nothing seen yet", 15, Kit.DIM, Rect2(18, y, 400, ROW_H), HORIZONTAL_ALIGNMENT_LEFT, "semi")
-		y += ROW_H
-		if tape_line != "":   # GODOTFIGHT5: the versus page's tape, until his picks show
-			var tl := Kit.put(hb, tape_line, 15, Kit.TXT, Rect2(18, y, 570, ROW_H), HORIZONTAL_ALIGNMENT_LEFT, "semi")
-			tl.name = "FromTheTape"
-			y += ROW_H
-	for k in keys:
-		var p := roundi(100.0 * int(h[k]) / maxf(1.0, tot))
-		Kit.put(hb, str(ANS_N[k]), 15, Kit.TXT, Rect2(18, y, 130, ROW_H - 2), HORIZONTAL_ALIGNMENT_LEFT, "semi")
-		var tr := Kit.box(hb, Rect2(152, y + 5, 360, ROW_H - 10), Color("#0b0f18"), Color("#273250"), 4, 1)
-		Kit.box(tr, Rect2(1, 1, maxf(0.0, 358.0 * p / 100.0), ROW_H - 12), Kit.HIM, Kit.CLEAR, 3)
-		Kit.put(hb, "%d%%" % p, 15, Kit.TXT, Rect2(520, y, 66, ROW_H - 2), HORIZONTAL_ALIGNMENT_RIGHT)
+	# HUDC1 (look C): one line - HIS PICKS, how many seen, the kinds with their share (gold), right-aligned over the ring
+	var bits: Array = []
+	for k in keys.slice(0, 3):
+		bits.append("[color=#ffc83a]%s %d%%[/color]" % [str(ANS_N[k]).to_upper(), roundi(100.0 * int(h[k]) / maxf(1.0, tot))])
+	var head := "[color=#ff5d5d]%s'S PICKS[/color]  " % nm
+	head += ("%d seen  %s" % [tot, "  ".join(bits)]) if tot else "nothing seen yet"
+	var y := 0.0
+	var hl := _rich(head, 18, Vector2(0, y))
+	hl.name = "Picks"
+	y += 28.0
+	if keys.is_empty() and tape_line != "":   # GODOTFIGHT5: the versus page's tape, until his picks show
+		var tl := Kit.outline(Kit.put(hb, tape_line, 15, Kit.TXT, Rect2(0, y, HB_RECT.size.x, ROW_H), HORIZONTAL_ALIGNMENT_RIGHT, "slant"))
+		tl.name = "FromTheTape"
 		y += ROW_H
 	if extra == "":
 		hb.size.y = y + 10.0
 		return
+	var rt := _rich(Kit.say(extra).replace("[b]", "[b][color=#e9edf5]").replace("[/b]", "[/color][/b]").replace("[g]", "[b][color=#ffc83a]").replace("[/g]", "[/color][/b]"), 15, Vector2(0, y))
+	rt.add_theme_color_override("default_color", Color("#b8c2d6"))
+	_fit.call_deferred(rt)
+
+
+## a right-aligned outlined line of rich text in the picks block (look C: words straight on the ring, no panel)
+func _rich(t: String, sz: int, at: Vector2) -> RichTextLabel:
 	var rt := RichTextLabel.new()
 	rt.bbcode_enabled = true
 	rt.scroll_active = false
@@ -196,15 +207,17 @@ func _picks(G: Dictionary, extra: String) -> void:
 	rt.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rt.add_theme_font_override("normal_font", UI.font("semi"))
 	rt.add_theme_font_override("bold_font", UI.font("bold"))
-	rt.add_theme_font_size_override("normal_font_size", 15)
-	rt.add_theme_font_size_override("bold_font_size", 15)
-	rt.add_theme_color_override("default_color", Kit.DIM)
-	rt.text = Kit.say(extra).replace("[b]", "[b][color=#e9edf5]").replace("[/b]", "[/color][/b]").replace("[g]", "[b][color=#ffc83a]").replace("[/g]", "[/color][/b]")
+	rt.add_theme_font_size_override("normal_font_size", sz)
+	rt.add_theme_font_size_override("bold_font_size", sz)
+	rt.add_theme_color_override("default_color", Kit.TXT)
+	rt.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	rt.add_theme_constant_override("outline_size", 3)
+	rt.text = "[right]" + t + "[/right]"
 	rt.fit_content = true
-	rt.position = Vector2(18, y + 6)
-	rt.size = Vector2(HB_RECT.size.x - 36, 20)
+	rt.position = at + Vector2(0, 4)
+	rt.size = Vector2(HB_RECT.size.x - 24, 20)
 	hb.add_child(rt)
-	_fit.call_deferred(rt)
+	return rt
 
 
 ## the panel ends under its last line (never past HB_RECT, so never over the plates)
@@ -212,4 +225,4 @@ func _fit(o: Variant) -> void:   # TIPS1: untyped - a label freed by a second re
 	if is_instance_valid(o) and (o as RichTextLabel).get_parent() == hb:
 		var rt := o as RichTextLabel
 		var h: float = rt.position.y + rt.get_content_height() + 12.0
-		hb.size.y = clampf(h, 90.0, HB_RECT.size.y)
+		hb.size.y = clampf(h, 30.0, HB_RECT.size.y)

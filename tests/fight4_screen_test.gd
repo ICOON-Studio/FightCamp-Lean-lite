@@ -145,6 +145,14 @@ func _bounds(tag: String) -> void:
 		if not c.is_visible_in_tree() or c.size == Vector2.ZERO:
 			continue
 		var r := c.get_global_rect()
+		# HUDC1 (look C): the ring is drawn scaled inside a clipping view (Fight4LookC) - a control counts by what is SEEN of it
+		var p := c.get_parent()
+		while p != null and p != scr.get_parent():
+			if p is Control and (p as Control).clip_contents:
+				r = r.intersection((p as Control).get_global_rect())
+			p = p.get_parent()
+		if not r.has_area():
+			continue
 		if not frame.grow(0.5).encloses(r):
 			bad += 1
 			if bad <= 10:

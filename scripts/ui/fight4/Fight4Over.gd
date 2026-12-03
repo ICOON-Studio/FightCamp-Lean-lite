@@ -23,6 +23,8 @@ func _panel(parent: Control, h: float, top: float = -1.0) -> Panel:
 	dim.size = Vector2(1920, 1080)
 	parent.add_child(dim)
 	var p := Kit.box(parent, Rect2(480, (1080 - h) / 2 if top < 0 else top, 960, h), Color("#10131a"), Kit.GOLD, 14, 2)
+	if top >= 0:   # HUDC1 (look C): the result is a slanted slab like the plates
+		p.add_theme_stylebox_override("panel", Kit.slab_style(Color(0.03, 0.04, 0.07, 0.96), Kit.GOLD, 3))
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	return p
 
@@ -87,7 +89,7 @@ func end(parent: Control) -> void:
 		w = int(ew[0])
 		how = str(ew[1])
 		head = "A DRAW" if w < 0 else str(G.f[w].n).to_upper() + " WINS"
-	Kit.put(p, head, 64, Kit.GOLD if w == 0 else (Kit.HIM if w == 1 else Kit.TXT), Rect2(0, 30, 960, 84), HORIZONTAL_ALIGNMENT_CENTER)
+	Kit.put(p, head, 72, Kit.GOLD if w == 0 else (Kit.HIM if w == 1 else Kit.TXT), Rect2(0, 24, 960, 90), HORIZONTAL_ALIGNMENT_CENTER, "slant")
 	Kit.put(p, how.substr(0, 1).to_upper() + how.substr(1), 22, Kit.TXT, Rect2(40, 120, 880, 34), HORIZONTAL_ALIGNMENT_CENTER, "semi")
 	var facts := [["JUDGES' CARDS", "%s - %s" % [D.num(G.score[0]), D.num(G.score[1])]], ["DAMAGE DONE", "%s v %s" % [D.num(G.f[0].dealt), D.num(G.f[1].dealt)]],
 		["KNOCKDOWNS", "%s v %s" % [D.num(G.kds[0]), D.num(G.kds[1])]], ["ROUNDS", "%s of %s" % [D.num(G.round), D.num(G.T.rounds)]]]

@@ -1,42 +1,49 @@
 extends Control
-## GODOTFIGHT1B (S596): the HUD over the ring, as the mock-up he picked (hud_ac_1080.png): the TV score bug (names, JUDGES
-## score, ROUND n OF 3, EXCHANGE n OF 10, whose lead), a name plate a man on the ring's lower edges (HEAD and BODY bars with
-## numbers, STAMINA and GUARD as word + number, the chips), RANGE Close / Mid / Long, and the beat-by-beat row of the last
-## exchange. HOLOHUD1: the HEAD / BODY bars are the holo fighter now (Fight4Holo). It draws what the screen hands it: the bars AS THEY WERE at the line being shown (S), never the live rules.
+## GODOTFIGHT1B (S596): the HUD over the ring. HUDC1 (S597, his pick Q-S294-373 "C bold arcade", the C mock frames
+## ops/previews/s596_hudfx/mock/C_arcade_*.png, the web page v0.597 the same): look C -
+##  - the two plates at the TOP corners: black slanted slabs, the holo fighter in the outer corner with the HEAD and BODY
+##    numbers ON the figure (Fight4Holo), the name in big slanted type, the style, STAMINA and GUARD as gauges (Fight4Gauge:
+##    the number big, pips that drain), the chips under the slab (the weightiest that fit, the rest in "+N MORE");
+##  - the middle: the judges' score either side of the R hexagon (round, EXCH n / 10), the lead ribbon under it (YOUR LEAD /
+##    IRON LEADS; the fight's moments flash on it, Fight4Fx);
+##  - the range tabs CLOSE / MID / LONG over the combination; the exchange as picture tiles (Fight4Tiles) while it plays.
+## It draws what the screen hands it: the bars AS THEY WERE at the line being shown (S), never the live rules.
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const UI := preload("res://scripts/ui/UI.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const C := preload("res://scripts/rules/fight4/F4Core.gd")
 const Help := preload("res://scripts/ui/fight4/Fight4StateHelp.gd")
-const Holo := preload("res://scripts/ui/fight4/Fight4Holo.gd")   # HOLOHUD1: the holo fighter where the HEAD / BODY bars were
+const Holo := preload("res://scripts/ui/fight4/Fight4Holo.gd")
+const Gauge := preload("res://scripts/ui/fight4/Fight4Gauge.gd")
+const Tiles := preload("res://scripts/ui/fight4/Fight4Tiles.gd")
 
 const STYLE_N := {"out": "Out-fighter", "press": "Pressure fighter", "counter": "Counter-puncher"}
-const RING_H := 620.0
-const ROW_Y := 622.0
-## HOLOHUD1: the plate's words keep clear of the holo's column on its ring side. HOLOHUD2: the column runs the plate's
-## whole height (Fight4Holo.FIG_W + COL_X + a 10 px gap), so the name, the numbers and the chips all keep to the text side.
-const TEXT_X := 18.0
-const TEXT_W := 560.0 - TEXT_X - Holo.COL_X - Holo.FIG_W - 10.0   # 374
-## HOLOHUD2 (the main session on HOLOHUD1's still: "DOWN 1 of 3" ran past the plate's right edge): the chips wrap - rows of
-## TEXT_W from the plate's bottom up, never past its edge; a set that needs a third row takes the plate's full width instead
-## (over the figure's legs, never off the plate).
-const CHIP_GAP := 8.0
-const CHIP_VGAP := 4.0
-const CHIP_BOTTOM := 180.0
-const FULL_W := 524.0
+const PW := 560.0                 # a plate's width (Kit.PLATE_L)
+const SLAB_H := 150.0
+const TEXT_IN := 172.0            # the words start this far in from the plate's outer edge (the holo is there)
+const CHIP_GAP := 6.0
+## the weight of a chip: the first ones that fit are shown, the rest go in "+N MORE" (web v0.597.2: "at most 3 by weight")
+const ORDER := ["DOWN", "HEAD HURT", "BODY HURT", "TIRED", "HOLDS", "FEINT"]
 
 var bug: Control
 var plates: Array = [null, null]
-var holos: Array = [null, null]   # HOLOHUD1: Fight4Holo per side, kept across refreshes (its numbers tween)
+var holos: Array = [null, null]    # Fight4Holo per side, kept across refreshes (its numbers tween)
+var gauges: Array = [[], []]       # HUDC1: [STAMINA, GUARD] per side, kept across refreshes (they tween)
 var range_box: Control
 var beats: Control
 var flash: Label
+var lane_data: Dictionary = {}     # the last exchange's tiles (Fight4Bottom's big line reads its end cells)
+var slam: Control                  # HUDC1: the CRIT! slab
+var _hp: Array = [-1, -1]          # HUDC1: head + body last shown per side, and what this exchange took ("-19" on the plate)
+var _took: Array = [0, 0]
+var _took_at: Array = ["", ""]
+var slams := 0                     # tests: CRIT! slabs shown
 
 
 func build() -> void:
 	position = Vector2.ZERO
-	size = Vector2(1920, 760)
+	size = Vector2(1920, 1080)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bug = _layer()
 	plates = [_layer(), _layer()]
@@ -45,16 +52,32 @@ func build() -> void:
 		add_child(h)
 		h.build(k)
 		holos[k] = h
+		var x0 := _x0(k)
+		for i in 2:
+			var g = Gauge.new()
+			add_child(g)
+			g.setup(["STAMINA", "GUARD"][i], [Kit.GOLD, Kit.GRN][i])
+			g.position = Vector2(x0 + (_text_x(k) + i * 186.0 if k == 0 else PW - TEXT_IN - Gauge.W - (1 - i) * 186.0), Kit.PLATE_L.position.y + 78.0)
+			gauges[k].append(g)
 	range_box = _layer()
 	beats = _layer()
+	slam = _layer()
 
 
 func _layer() -> Control:
 	var c := Control.new()
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c.size = Vector2(1920, 760)
+	c.size = Vector2(1920, 1080)
 	add_child(c)
 	return c
+
+
+static func _x0(k: int) -> float:
+	return 1920.0 - Kit.PLATE_L.position.x - PW if k == 1 else Kit.PLATE_L.position.x
+
+
+static func _text_x(k: int) -> float:
+	return TEXT_IN if k == 0 else 20.0
 
 
 static func _clear(c: Control) -> void:
@@ -77,37 +100,69 @@ func _bug(G: Dictionary, V: Dictionary) -> void:
 	var T: Dictionary = G.T
 	var sc: Array = V.score
 	for k in [0, 1]:
-		var x := 655.0 if k == 0 else 1062.0
-		var bx := Kit.box(bug, Rect2(x, 12, 203, 80), Color(0.07, 0.09, 0.14, 0.92), Kit.CLEAR, 6)
-		var col := Kit.ME if k == 0 else Kit.HIM
-		var nm := str(G.f[k].n).to_upper()
-		Kit.put(bx, nm, 34, col, Rect2(14 if k == 0 else 80, 8, 112, 50), HORIZONTAL_ALIGNMENT_LEFT if k == 0 else HORIZONTAL_ALIGNMENT_RIGHT)
-		var sx := 130.0 if k == 0 else 12.0
-		Kit.put(bx, D.num(sc[k]), 44, Kit.TXT, Rect2(sx, 0, 62, 56), HORIZONTAL_ALIGNMENT_CENTER)
-		Kit.put(bx, "JUDGES", 14, Kit.DIM, Rect2(sx - 6, 52, 74, 22), HORIZONTAL_ALIGNMENT_CENTER)
-		Kit.help(bx, "# The judges\nA ROUND|10 to its winner\nTHIS ROUND SO FAR|\n  you|%s\n  %s|%s" % [D.num(V.rd[0]), G.f[1].n, D.num(V.rd[1])], "down")
-	var mid := Kit.box(bug, Rect2(858, 12, 204, 80), Kit.GOLD, Kit.CLEAR, 2)
-	Kit.put(mid, "ROUND %s OF %s" % [D.num(V.r), D.num(T.rounds)], 14, Kit.INK, Rect2(0, 4, 204, 20), HORIZONTAL_ALIGNMENT_CENTER)
-	Kit.put(mid, D.num(V.r), 34, Kit.INK, Rect2(0, 18, 204, 40), HORIZONTAL_ALIGNMENT_CENTER)
-	Kit.put(mid, "EXCHANGE %s OF %s" % [D.num(mini(int(T.exch), int(V.x))), D.num(T.exch)], 14, Kit.INK, Rect2(0, 56, 204, 22), HORIZONTAL_ALIGNMENT_CENTER)
+		var bx := Kit.box(bug, Rect2(772.0 if k == 0 else 1088.0, 42, 60, 60), Color(0.02, 0.03, 0.05, 0.94), Kit.CLEAR, 2)
+		bx.mouse_filter = Control.MOUSE_FILTER_PASS
+		Kit.put(bx, D.num(sc[k]), 40, Kit.TXT, Rect2(0, 0, 60, 60), HORIZONTAL_ALIGNMENT_CENTER, "slant")
+		Kit.help(bx, "# The judges - %s\nA ROUND|10 to its winner\nTHIS ROUND SO FAR|\n  you|%s\n  %s|%s" % ["you" if k == 0 else str(G.f[1].n), D.num(V.rd[0]), G.f[1].n, D.num(V.rd[1])], "down")
+	var hex := Polygon2D.new()
+	hex.polygon = PackedVector2Array([Vector2(840, 72), Vector2(870, 14), Vector2(1050, 14), Vector2(1080, 72), Vector2(1050, 130), Vector2(870, 130)])
+	hex.color = Color(0.02, 0.03, 0.05, 0.94)
+	bug.add_child(hex)
+	var mid := Control.new()
+	mid.position = Vector2(860, 14)
+	mid.size = Vector2(200, 116)
+	mid.mouse_filter = Control.MOUSE_FILTER_PASS
+	bug.add_child(mid)
+	Kit.help(mid, "# Round %s of %s\nEXCHANGE|%s of %s" % [D.num(V.r), D.num(T.rounds), D.num(mini(int(T.exch), int(V.x))), D.num(T.exch)], "down")
+	Kit.put(mid, "R" + D.num(V.r), 50, Kit.GOLD, Rect2(0, 4, 200, 62), HORIZONTAL_ALIGNMENT_CENTER, "slant")
+	Kit.put(mid, "EXCH %s / %s" % [D.num(mini(int(T.exch), int(V.x))), D.num(T.exch)], 16, Kit.TXT, Rect2(0, 68, 200, 26), HORIZONTAL_ALIGNMENT_CENTER)
 	var me_lead: bool = V.lead == 0
 	var tab_txt := "YOUR LEAD" if me_lead else str(G.f[1].n).to_upper() + " LEADS"
 	var tab_col: Color = Kit.ME if me_lead else Kit.HIM
 	if G.over:   # S596: the end screen says who won, not whose lead it was
 		tab_txt = "DRAW" if G.winner < 0 else ("YOU WIN" if G.winner == 0 else str(G.f[1].n).to_upper() + " WINS")
 		tab_col = Kit.GOLD if G.winner < 0 else (Kit.ME if G.winner == 0 else Kit.HIM)
-	var tab := Kit.box(bug, Rect2(868, 92, 184, 30), tab_col, Kit.CLEAR, 4)
-	flash = Kit.put(tab, tab_txt, 18, Kit.INK, Rect2(0, 0, 184, 30), HORIZONTAL_ALIGNMENT_CENTER)
+	var tab := Kit.slab(bug, Rect2(808, 136, 304, 42), tab_col)
+	tab.name = "Lead"
+	flash = Kit.put(tab, tab_txt, 24, Kit.INK if tab_col == Kit.GOLD else Color.WHITE, Rect2(0, 0, 304, 42), HORIZONTAL_ALIGNMENT_CENTER, "slant")
 
 
-## a fight moment as a word on the lead tab (fx.js): CRITICAL, KNOCKDOWN, HE MISSED, YOUR LEAD ... then it settles back
+## HUDC1 (the C mock's frame c): a crit slams a big yellow CRIT! slab in from the puncher's edge at chest height, the punch
+## and its damage on a black strip under it; it holds, then slides out. Never over the men (they stand from x 520 to 1400).
+func crit_slab(k: int, words: String, pace: float = 1.0) -> void:
+	slams += 1
+	_clear(slam)
+	if pace <= 0.0:
+		return
+	var right := k == 1
+	var box := Control.new()
+	box.name = "Crit"
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.size = Vector2(470, 190)
+	box.position = Vector2(1920.0 - 470.0 if right else 0.0, 300)   # from his edge, never past it
+	box.pivot_offset = Vector2(470.0 if right else 0.0, 95)
+	box.scale = Vector2(0.15, 1.0)
+	slam.add_child(box)
+	var big := Kit.slab(box, Rect2(0, 0, 450, 124), Kit.GOLD)
+	Kit.put(big, "CRIT!", 92, Kit.INK, Rect2(60 if not right else 40, 0, 380, 124), HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT, "slant")
+	var strip := Kit.slab(box, Rect2(0 if not right else 120, 128, 350, 50), Color(0.02, 0.03, 0.05, 0.94))
+	Kit.put(strip, Kit.say(words), 26, Kit.GOLD, Rect2(40, 0, 290, 50), HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT, "slant")
+	var tw := box.create_tween()
+	tw.tween_property(box, "scale", Vector2.ONE, 0.09).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.9 * maxf(pace, 0.4))
+	tw.tween_property(box, "modulate:a", 0.0, 0.3)
+	tw.tween_callback(box.queue_free)
+
+
+## a fight moment as a word on the lead ribbon (fx.js): CRITICAL, KNOCKDOWN, HE MISSED, YOUR LEAD ... then it settles back
 func moment(word: String, col: Color) -> void:
 	if flash == null:
 		return
 	var tab: Control = flash.get_parent()
 	var keep := flash.text
 	flash.text = Kit.say(word)
-	tab.add_theme_stylebox_override("panel", Kit.style(col, Kit.CLEAR, 4))
+	tab.add_theme_stylebox_override("panel", Kit.slab_style(col))
+	flash.add_theme_color_override("font_color", Kit.INK if col.get_luminance() > 0.55 else Color.WHITE)
 	tab.pivot_offset = tab.size / 2
 	var tw := tab.create_tween()
 	tw.tween_property(tab, "scale", Vector2(1.25, 1.25), 0.12)
@@ -126,29 +181,36 @@ func _plate(k: int, scr) -> void:
 	var f: Dictionary = G.f[k]
 	var s: Array = scr.S[k]
 	var right := k == 1
-	var x0 := 1360.0 if right else 0.0
 	var col := Kit.HIM if right else Kit.ME
-	var p := Kit.box(c, Rect2(x0, 436, 560, 184), Color(0.06, 0.08, 0.12, 0.86), Kit.CLEAR, 0)
-	Kit.box(p, Rect2(0, 0, 560, 4), col, Kit.CLEAR, 0)
+	var p := Control.new()   # the plate: the slab and the chips under it (tests: hud.plates[k].get_child(0))
+	p.name = "Plate"
+	p.position = Vector2(_x0(k), Kit.PLATE_L.position.y)
+	p.size = Vector2(PW, Kit.CHIP_Y + 30.0)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.add_child(p)
+	Kit.slab(p, Rect2(0, 0, PW, SLAB_H), Kit.SLAB)
+	Kit.slab(p, Rect2(0, SLAB_H - 5.0, PW, 5), col)
 	var al := HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT
-	var tx := 560.0 - TEXT_X - TEXT_W if right else TEXT_X   # HOLOHUD1: the holo stands on the ring side
-	var nm := Kit.put(p, str(f.n).to_upper(), 40, col, Rect2(tx, 8, TEXT_W, 50), al)
+	var tx := _text_x(k)
+	var tw := PW - TEXT_IN - 20.0
+	var nm := Kit.put(p, str(f.n).to_upper(), 48, col, Rect2(tx, 2, tw, 60), al, "slant")
+	nm.mouse_filter = Control.MOUSE_FILTER_PASS
 	var a: Dictionary = f.a
-	Kit.help(nm, "# %s - %s\nPOWER|%s\nSPEED|%s\nTIMING|%s\nDEFENCE|%s\nCHIN|%s\nCARDIO|%s" % [f.n, STYLE_N[f.style], a.power, a.speed, a.timing, a.defence, a.chin, a.cardio], "up", p)
-	var nw: float = UI.font("bold").get_string_size(str(f.n).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 40).x
-	var sty: String = STYLE_N[f.style] + (" - you" if k == 0 else "")
-	Kit.put(p, sty, 16, Kit.DIM, Rect2(tx if right else 30 + nw, 22, TEXT_W - nw - 16, 30), al, "semi")
-	# HOLOHUD1 (owner Q-S294-367): no bars - the numbers hang on the holo's head and body, the parts glow by what is left
+	Kit.help(nm, "# %s - %s\nPOWER|%s\nSPEED|%s\nTIMING|%s\nDEFENCE|%s\nCHIN|%s\nCARDIO|%s" % [f.n, STYLE_N[f.style], a.power, a.speed, a.timing, a.defence, a.chin, a.cardio], "down", p)
+	Kit.put(p, (STYLE_N[f.style] + (" - you" if k == 0 else "")).to_upper(), 14, Kit.DIM, Rect2(tx + (0.0 if right else 4.0), 58, tw - 4.0, 20), al)
+	# HOLOHUD1 (owner Q-S294-367): no bars - the numbers sit on the holo's head and body, the parts glow by what is left
 	holos[k].show_numbers(s[0], f.headMax, s[1], f.bodyMax, float(T.hurt), head_tip(T, f, s[0], k), body_tip(T, f, s[1]))
-	var row := Control.new()   # HOLOHUD2: the chips, wrapped (flow_chips)
+	gauges[k][0].show_value(float(s[2]), float(f.stMax), float(T.tired), Help.stamina_tip(G, k, s))
+	gauges[k][1].show_value(float(s[3]), float(T.gmax), 0.0, "# Guard - %s of %s\nEACH BLOCKED PUNCH|takes 1 light, 2 medium, 4 heavy\nAT 0|the guard is BROKEN|red\nBACK|+%s each exchange" % [D.num(s[3]), D.num(T.gmax), T.regen])
+	_took_slab(k, scr, p, s)
+	var row := Control.new()
 	row.name = "Chips"
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_child(row)
 	var items: Array = []
-	var hs := Help.stamina_tip(G, k, s)
-	items.append(_stat("STAMINA", D.num(s[2]), "of " + D.num(f.stMax), Kit.GOLD, hs))
-	items.append(_stat("GUARD", D.num(s[3]), "of " + D.num(T.gmax), Kit.GRN, "# Guard - %s of %s\nEACH BLOCKED PUNCH|takes 1 light, 2 medium, 4 heavy\nAT 0|the guard is BROKEN|red\nBACK|+%s each exchange" % [D.num(s[3]), D.num(T.gmax), T.regen]))
 	var V: Dictionary = scr.V
+	if V.kds[1 - k]:
+		items.append(_chip("DOWN %s of %s" % [D.num(V.kds[1 - k]), D.num(T.kdWin)], Color("#e23b4a"), Kit.TXT, "# Knockdowns - %s\nTHE BOUT ENDS AT|%s|red" % [D.num(V.kds[1 - k]), D.num(T.kdWin)]))
 	if s[0] <= f.headMax * T.hurt:
 		items.append(_chip("HEAD HURT", Color("#e23b4a"), Kit.TXT, head_tip(T, f, s[0], k)))
 	if s[1] <= f.bodyMax * T.hurt:
@@ -157,6 +219,9 @@ func _plate(k: int, scr) -> void:
 		var tc := _chip("TIRED", Kit.GOLD, Kit.INK, Help.tired_tip(G, k, s))
 		tc.set_meta("chip", "TIRED")
 		items.append(tc)
+	var holds: int = int(scr.HS.hold.get(k, {}).get(V.r, 0))
+	if T.holdWarn and holds:
+		items.append(_chip("HOLDS %d of %s" % [holds, D.num(T.holdWarn)], Kit.GOLD, Kit.INK, "# Holds this round - %d\nTHE REFEREE WARNS AT|%s\nTAKES A POINT AT|%s|red" % [holds, D.num(T.holdWarn - 1), D.num(T.holdWarn)]))
 	if T.feint:   # TIPS1: READY bright purple; USED grey, with the round it comes back
 		var spent: bool = int(scr.HS.feint.get(k, -1)) == int(V.r)
 		var last: bool = int(V.r) >= int(T.rounds)
@@ -164,70 +229,61 @@ func _plate(k: int, scr) -> void:
 		var ftip: String = "# Feint ready\nTHIS ROUND|one feint: the 1st punch shown, not thrown|pur"
 		if spent:
 			ftip = "# Feint used\nTHIS ROUND|used|dim\nBACK|%s" % ("not in this bout: the last round" if last else back.trim_prefix("back "))
-		var fc := _chip("FEINT USED" if spent else "FEINT READY", Kit.OFF if spent else Color("#3a2a5a"), Kit.OFF_INK if spent else Kit.PUR, ftip, back if spent else "")
+		var fc := _chip("FEINT USED" if spent else "FEINT READY", Kit.OFF if spent else Color("#5b2fa0"), Kit.OFF_INK if spent else Color.WHITE, ftip)
 		fc.set_meta("chip", "FEINT")
 		fc.set_meta("feint_state", "used" if spent else "ready")
 		items.append(fc)
-	var holds: int = int(scr.HS.hold.get(k, {}).get(V.r, 0))
-	if T.holdWarn and holds:
-		items.append(_chip("HOLDS %d of %s" % [holds, D.num(T.holdWarn)], Kit.GOLD, Kit.INK, "# Holds this round - %d\nTHE REFEREE WARNS AT|%s\nTAKES A POINT AT|%s|red" % [holds, D.num(T.holdWarn - 1), D.num(T.holdWarn)]))
-	if V.kds[1 - k]:
-		items.append(_chip("DOWN %s of %s" % [D.num(V.kds[1 - k]), D.num(T.kdWin)], Color("#e23b4a"), Kit.TXT, "# Knockdowns - %s\nTHE BOUT ENDS AT|%s|red" % [D.num(V.kds[1 - k]), D.num(T.kdWin)]))
 	for it in items:
 		row.add_child(it)
-		Kit.help(it, it.get_meta("f4tip", ""), "up", p)   # TIPS1: a chip's help opens above its own plate, never on the men
-	# a set that needs the plate's full width (3 rows at the text side) runs under the figure: the figure stops above it
-	flow_chips(row, items, right)
-	var hc: Control = holos[k].clip
-	hc.size.y = Holo.CLIP_H if row.size.x <= TEXT_W else minf(Holo.CLIP_H, row.position.y - 4.0 - hc.position.y)
+		Kit.help(it, it.get_meta("f4tip", ""), "down", p)
+	lay_chips(row, items, right)
 
 
-## HOLOHUD2: lay the chips in rows (his plate from the left, the opponent's from the right, the first chips nearest the
-## plate's outer edge), the last row ending at CHIP_BOTTOM; the row node spans the block. Returns the rows used.
-static func flow_chips(row: Control, items: Array, right: bool) -> int:
-	var w := TEXT_W
-	var lay := _rows(items, w)
-	if lay.size() > 2:
-		w = FULL_W
-		lay = _rows(items, w)
-	var h := 0.0
-	for r in lay:
-		h += float(r.h)
-	h += CHIP_VGAP * maxf(0.0, lay.size() - 1)
-	row.position = Vector2(560.0 - TEXT_X - w if right else TEXT_X, CHIP_BOTTOM - h)
-	row.size = Vector2(w, h)
-	var y := 0.0
-	for r in lay:
-		var x: float = w - float(r.w) if right else 0.0
-		var line: Array = r.items
-		if right:
-			line = line.duplicate()
-			line.reverse()   # STAMINA stays nearest the outer edge on his side too
-		for it in line:
-			var ms: Vector2 = (it as Control).get_combined_minimum_size()
-			(it as Control).position = Vector2(x, y + (float(r.h) - ms.y) * 0.5)
-			(it as Control).size = ms
+## HUDC1 (the C mock's frame b, "-19" in red on the plate): what this exchange has taken from him, head and body together, on
+## a red slab beside his gauges; it stays until the next exchange starts
+func _took_slab(k: int, scr, p: Control, s: Array) -> void:
+	var hp := int(s[0]) + int(s[1])
+	var key := "%s-%s" % [str(scr.V.r), str(scr.V.x)]
+	if key != _took_at[k]:
+		_took_at[k] = key
+		_took[k] = 0
+	if _hp[k] >= 0 and hp < _hp[k]:
+		_took[k] += _hp[k] - hp
+	_hp[k] = hp
+	if _took[k] <= 0:
+		return
+	var right := k == 1
+	var tk := Kit.slab(p, Rect2(PW - 130.0 if not right else 50.0, 40, 78, 38), Color("#e23b4a"))
+	tk.name = "Took"
+	Kit.put(tk, "-%d" % _took[k], 26, Color.WHITE, Rect2(0, 0, 74, 36), HORIZONTAL_ALIGNMENT_CENTER, "slant")
+
+
+## HUDC1: the chips in one row under the slab from the plate's outer edge, the weightiest first; what does not fit goes in
+## a "+N MORE" chip whose help lists them (they stay in the row, hidden, so their state can still be read)
+func lay_chips(row: Control, items: Array, right: bool) -> void:
+	row.position = Vector2(0, Kit.CHIP_Y)
+	row.size = Vector2(PW, 28)
+	var x := 0.0
+	var hid: Array = []
+	for i in items.size():
+		var it: Control = items[i]
+		var ms := it.get_combined_minimum_size()
+		var room := PW - (70.0 if i < items.size() - 1 else 0.0)
+		if hid.is_empty() and x + ms.x <= room:
+			it.size = ms
+			it.position = Vector2(PW - x - ms.x if right else x, 0)
 			x += ms.x + CHIP_GAP
-		y += float(r.h) + CHIP_VGAP
-	return lay.size()
-
-
-static func _rows(items: Array, w: float) -> Array:
-	var lay: Array = []
-	var cur := {"items": [], "w": 0.0, "h": 0.0}
-	for it in items:
-		var ms: Vector2 = (it as Control).get_combined_minimum_size()
-		var add: float = ms.x + (CHIP_GAP if cur.items.size() else 0.0)
-		if cur.items.size() and float(cur.w) + add > w:
-			lay.append(cur)
-			cur = {"items": [], "w": 0.0, "h": 0.0}
-			add = ms.x
-		cur.items.append(it)
-		cur.w = float(cur.w) + add
-		cur.h = maxf(float(cur.h), ms.y)
-	if cur.items.size():
-		lay.append(cur)
-	return lay
+		else:
+			it.visible = false
+			hid.append(it)
+	if hid.size():
+		var words: Array = hid.map(func(h): return "  " + ((h as Control).get_child(0) as Label).text if (h as Control).get_child(0) is Label else "")
+		var more := _chip("+%d MORE" % hid.size(), Color("#2a3147"), Kit.TXT, "# Also\n" + "\n".join(words))
+		row.add_child(more)
+		Kit.help(more, more.get_meta("f4tip", ""), "down", row.get_parent())
+		var ms := more.get_combined_minimum_size()
+		more.size = ms
+		more.position = Vector2(PW - x - ms.x if right else x, 0)
 
 
 ## BODY: the help the BODY bar had (HOLOHUD1: now on the holo's body number and torso)
@@ -235,35 +291,15 @@ static func body_tip(T: Dictionary, f: Dictionary, now) -> String:
 	return "# Body - %s of %s\nHURT AT|%s (now %s)\nTHEN|no stamina back between exchanges\n  body punches crit|+%s\nSTOPPED AT|0" % [D.num(maxi(0, int(now))), D.num(f.bodyMax), D.num(floori(f.bodyMax * T.hurt)), D.num(maxi(0, int(now))), T.cHurt]
 
 
-func _stat(word: String, val: String, of: String, col: Color, tip: String) -> Control:
-	var pc := PanelContainer.new()
-	var st := Kit.style(Color("#11151f"), Kit.CLEAR, 6)
-	st.content_margin_left = 10
-	st.content_margin_right = 10
-	pc.add_theme_stylebox_override("panel", st)
-	pc.set_meta("chip", word)
-	Kit.help(pc, tip)
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 6)
-	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pc.add_child(h)
-	for x in [[word, 14, col], [val, 24, col], [of, 14, Kit.DIM]]:
-		var l := Kit.label(x[0], x[1], x[2])
-		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		l.size_flags_vertical = Control.SIZE_FILL
-		h.add_child(l)
-	return pc
-
-
 func _chip(text: String, bg: Color, ink: Color, tip: String, under: String = "") -> Control:
 	var pc := PanelContainer.new()
-	var st := Kit.style(bg, Kit.CLEAR, 5)
+	var st := Kit.slab_style(bg)
 	st.content_margin_left = 9
 	st.content_margin_right = 9
 	pc.add_theme_stylebox_override("panel", st)
 	pc.set_meta("bg", bg)
 	Kit.help(pc, tip)
-	var l := Kit.label(text, 14, ink)
+	var l := Kit.label(text, 14, ink, "slant")
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	if under == "":
 		pc.add_child(l)
@@ -285,144 +321,23 @@ static func head_tip(T: Dictionary, f: Dictionary, now, k: int) -> String:
 	return "# Head - %s of %s\nHURT AT|%s (now %s)\nTHEN|%s\n  head punches crit|+%s\nKO AT|0|red" % [D.num(maxi(0, int(now))), D.num(f.headMax), D.num(hurt_at), D.num(maxi(0, int(now))), kd, T.cHurt]
 
 
+## HUDC1: the range as three slanted tabs over the combination (look C); the one he stands at in yellow
 func _range(d: int) -> void:
 	_clear(range_box)
-	var p := Kit.box(range_box, Rect2(770, 572, 380, 42), Color(0.07, 0.09, 0.14, 0.92), Kit.LINE, 8, 1)
-	Kit.help(p, "# Range - out of reach\nNOTHING|lands from here" if d >= 4 else "# Range - %s\nAPART|%d tile%s" % [D.RANGE_N[d], d, "s" if d > 1 else ""], "down")
-	Kit.put(p, "RANGE", 14, Kit.DIM, Rect2(12, 0, 70, 42))
+	var p := Control.new()
+	p.position = Vector2(30, 732)
+	p.size = Vector2(384, 38)
+	p.mouse_filter = Control.MOUSE_FILTER_PASS
+	range_box.add_child(p)
+	Kit.help(p, "# Range - out of reach\nNOTHING|lands from here" if d >= 4 else "# Range - %s\nAPART|%d tile%s" % [D.RANGE_N[d], d, "s" if d > 1 else ""], "up")
 	for i in 3:
 		var on := mini(3, d) == i + 1 and d < 4
-		var pill := Kit.box(p, Rect2(86 + i * 96, 6, 88, 30), Kit.GOLD if on else Kit.PAN, Kit.GOLD if on else Kit.LINE, 6, 1)
-		Kit.put(pill, ["CLOSE", "MID", "LONG"][i], 14, Kit.INK if on else Kit.DIM, Rect2(0, 0, 88, 30), HORIZONTAL_ALIGNMENT_CENTER)
+		var tab := Kit.slab(p, Rect2(i * 128, 0, 122, 38), Kit.GOLD if on else Color(0.05, 0.06, 0.10, 0.92))
+		Kit.put(tab, ["CLOSE", "MID", "LONG"][i], 18, Kit.INK if on else Kit.DIM, Rect2(0, 0, 122, 38), HORIZONTAL_ALIGNMENT_CENTER, "slant")
 
 
-## THE BEAT ROW: data from Fight4Beats.lanes; title "LAST EXCHANGE" / "THIS EXCHANGE"; sub "round r - exchange x of 10"
+## THE EXCHANGE: data from Fight4Beats.lanes, drawn as picture tiles (Fight4Tiles); title "LAST EXCHANGE" / "THIS EXCHANGE"
 func lanes(data: Dictionary, title: String, sub: String, him: String) -> void:
 	_clear(beats)
-	var p := Kit.box(beats, Rect2(0, ROW_Y, 1920, 138), Kit.PAN, Kit.LINE, 0, 0)
-	Kit.box(p, Rect2(0, 0, 1920, 2), Kit.LINE, Kit.CLEAR, 0)
-	Kit.put(p, title, 14, Kit.GOLD, Rect2(24, 4, 150, 22))
-	Kit.put(p, "YOU", 20, Kit.ME, Rect2(24, 30, 150, 48))
-	Kit.put(p, him.to_upper(), 20, Kit.HIM, Rect2(24, 84, 150, 48))
-	var cols: Array = data.get("cols", [])
-	var end: Array = data.get("end", [])
-	if cols.is_empty() and end.is_empty():
-		Kit.put(p, "Each exchange shows here, beat by beat, one row a man.", 16, Kit.DIM, Rect2(184, 30, 1000, 48), HORIZONTAL_ALIGNMENT_LEFT, "semi")
-		return
-	Kit.put(p, sub, 14, Kit.DIM, Rect2(1500, 4, 396, 22), HORIZONTAL_ALIGNMENT_RIGHT, "semi")
-	var x0 := 184.0
-	var W := 1896.0 - x0
-	var units := cols.size() + (1.05 if end.size() else 0.0)
-	var gap := 8.0
-	var cw := (W - gap * (cols.size() + (1 if end.size() else 0) - 1)) / maxf(1.0, units)
-	var x := x0
-	for i in cols.size():
-		Kit.put(p, "BEAT %d" % (i + 1), 14, Kit.DIM, Rect2(x + 10, 4, cw - 10, 22))
-		for r in [["me", 30.0], ["he", 84.0]]:
-			var list: Array = cols[i][r[0]]
-			var n := list.size()
-			for j in n:
-				var w := (cw - 6 * (n - 1)) / n
-				_cell(p, Rect2(x + j * (w + 6), r[1], w, 48), list[j])
-		x += cw + gap
-	if end.size():
-		var ew := cw * 1.05
-		Kit.put(p, "AFTER", 14, Kit.DIM, Rect2(x + 10, 4, 60, 22))
-		_end(p, Rect2(x, 30, ew, 48), end[0])
-		if end.size() > 1:
-			var rest: Dictionary = end[end.size() - 1].duplicate()
-			if end.size() > 2:
-				rest = end[1].duplicate()
-				rest.sub = str(rest.sub) + "  |  " + str(end[end.size() - 1].title) + " " + str(end[end.size() - 1].sub)
-			_end(p, Rect2(x, 84, ew, 48), rest)
-
-
-func _cell(p: Control, r: Rect2, c: Dictionary) -> void:
-	var cls: String = c.cls
-	var me := cls.begins_with("me")
-	if cls.contains("none"):
-		var nb := Kit.box(p, r, Kit.CLEAR, Kit.LINE, 8, 1)
-		Kit.put(nb, str(c.title), 14, Kit.DIM, Rect2(Vector2.ZERO, r.size), HORIZONTAL_ALIGNMENT_CENTER, "semi")
-		return
-	var edge := Kit.ME if me else Kit.HIM
-	if cls.contains(" fe"):
-		edge = Kit.PUR
-	var bg := Kit.PAN2
-	var border := Kit.CLEAR
-	var bw := 0
-	if cls.contains(" on"):
-		bg = Color("#2c3756")
-		border = Color.WHITE
-		bw = 2
-	elif cls.contains(" crit"):
-		border = Kit.GOLD
-		bw = 2
-	elif cls.contains(" df"):
-		bg = Color("#182032")
-	var st := Kit.style(bg, border, 8, bw, 5)
-	st.border_color = border if bw else edge
-	var cell := Panel.new()
-	cell.add_theme_stylebox_override("panel", st)
-	if bw:
-		var lb := Kit.style(Kit.CLEAR, edge, 8, 0, 5)
-		var edge_p := Panel.new()
-		edge_p.add_theme_stylebox_override("panel", lb)
-		edge_p.size = r.size
-		edge_p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		cell.add_child(edge_p)
-	cell.position = r.position
-	cell.size = r.size
-	cell.clip_contents = true
-	Kit.help(cell, str(c.tip), "down")   # TIPS1: the beat row's help opens under it, never over the ring
-	p.add_child(cell)
-	if cls.contains(" gh"):
-		cell.modulate = Color(1, 1, 1, 0.55)
-	var tx := 10.0
-	var t: Texture2D = Kit.tex(str(c.art))
-	if t and r.size.x > 150:
-		Kit.picture(cell, Rect2(9, 5, 60, 38), t)
-		tx = 76.0
-	var w := r.size.x - tx - 6
-	var fx := tx
-	var flag := str(c.flag)
-	var f14: Font = UI.font("bold")
-	if flag != "":
-		var quiet := flag == "LEADS" or flag == "THEN"
-		var fw := f14.get_string_size(flag, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 10
-		if quiet:
-			Kit.put(cell, flag, 14, Kit.DIM, Rect2(fx, 3, fw, 22))
-		else:
-			var pill := Kit.box(cell, Rect2(fx, 5, fw, 19), Kit.GOLD if flag != "FEINT" else Kit.PUR, Kit.CLEAR, 3)
-			Kit.put(pill, flag, 14, Kit.INK, Rect2(0, -1, fw, 20), HORIZONTAL_ALIGNMENT_CENTER)
-		fx += fw + 6
-	Kit.put(cell, str(c.title), 16, Kit.TXT, Rect2(fx, 2, maxf(10, tx + w - fx), 24))
-	var stamp := str(c.stamp)
-	var col := Kit.DIM
-	if cls.contains(" on"):
-		col = Kit.TXT
-	elif cls.contains("good"):
-		col = Kit.GRN
-	elif cls.contains("bad"):
-		col = Kit.RED
-	elif cls.contains(" fe"):
-		col = Kit.PUR
-	elif cls.contains(" mv"):
-		col = Kit.TXT
-	var sw := 0.0
-	if stamp != "":
-		sw = minf(w, f14.get_string_size(stamp, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 8)
-		Kit.put(cell, stamp, 14, col, Rect2(tx, 24, sw, 22))
-	var sub := str(c.sub)
-	if sub == "":
-		sub = str(c.kind)
-	Kit.put(cell, sub, 14, Kit.DIM, Rect2(tx + sw, 24, maxf(10, w - sw), 22), HORIZONTAL_ALIGNMENT_LEFT, "semi")
-
-
-func _end(p: Control, r: Rect2, e: Dictionary) -> void:
-	var side := str(e.side)
-	var col := Kit.ME if side == "me" else (Kit.HIM if side == "he" else (Kit.GOLD if side == "kd" else Kit.TXT))
-	var cell := Kit.box(p, r, Kit.PAN2, Kit.LINE if side == "now" else col, 8, 0, 5)
-	cell.clip_contents = true
-	Kit.help(cell, str(e.tip), "down")
-	Kit.put(cell, str(e.title), 16, col, Rect2(12, 2, r.size.x - 18, 24))
-	Kit.put(cell, str(e.sub), 14, Kit.DIM, Rect2(12, 24, r.size.x - 18, 22), HORIZONTAL_ALIGNMENT_LEFT, "semi")
+	lane_data = data
+	Tiles.draw(beats, data, title, sub, him)
