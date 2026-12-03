@@ -19,6 +19,7 @@ export function pairTiles(beats, pics, keyOf, names) {
   for (const bt of beats.querySelectorAll('.bt')) { const o = bt.querySelector('.o .lc h4'), oc = o && o.closest('.lc'); if (o && names && !o.querySelector('.nm')) { const k = oc.classList.contains('me') ? 'me' : 'he'; o.insertAdjacentHTML('afterbegin', '<span class="nm ' + k + '">' + names[k] + '</span>'); } const lc = bt.querySelector('.lc[data-tip]'), p = lc && pics.get(keyOf(lc.getAttribute('data-tip'))), pic = bt.querySelector('.pic');
     for (const s of bt.querySelectorAll('.o .same')) s.textContent = s.textContent.replace(/^the same /, '');   /* his one pick, said once per tile */
     for (const b of bt.querySelectorAll('.lc .bs')) b.textContent = b.textContent.replace(/^crit: /, '').replace(/needed (\d+) or less/, 'needs ≤$1');   /* the roll line fits the tile */
+    for (const b of bt.querySelectorAll('.lc .bs')) { const c = b.closest('.lc'), t = b.textContent.trim(); if (t && c && !(c.dataset.tip || '').includes(t)) c.dataset.tip = (c.dataset.tip ? c.dataset.tip + '<br>' : '') + t; }   /* NARRATE6: the roll / cover line is shown on hover (the tile keeps the 26 px outcome word) */
     if (!pic || !p) continue; const w = pic.clientWidth || 220; pic.classList.add('pair'); pic.innerHTML = '<div class="pc0">' + snapHTML(p, w) + '</div>'; } }
 
 /* the holo figure: head, neck, a torso to the hips, arms and legs; head and torso fill to what is left (white = what this

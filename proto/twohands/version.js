@@ -4,6 +4,13 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.10', date: '2026-12-03', items: [
+    'fight4.html commentator, sofa sizes: the headline is 40 px, the punch list and the WHY 30 px, LAST 24 px, nothing under 22; the booth is 640 px wide and sits 32 px off the screen edge; IRON\'S PICKS has a dark panel; the round story is 30 px.',
+    'fight4.html commentator: one punch a line, each with its man\'s chip; the defence comes first ("IRON defends: TRADE"); a punch that never came gets a grey line ("Cross: not thrown (combo cut)"); words like Trade, Press, Counter and Crit are explained once a fight in grey.',
+    'fight4.html commentator: the headline ends on the biggest punch with its number ("YOUR LEFT HOOK lands flush! -12") and the WHY talks about that same punch, cause first; the % moved to a grey line under it, and when Iron keeps picking one defence it says so and what beats it.',
+    'fight4.html commentator: NEXT says the lead rule ("NEXT: IRON ATTACKS - a crit takes the lead") with the deciding punch in grey under it.',
+    'fight4.html: the booth stays 24 px above the card tray and the strip (it steps its sizes down before anything is cut); the round story stays until you click on (no round-2 lines over the corner screen); the corner screen\'s summary is 24 px with the round\'s one takeaway in gold; the CRIT! slab keeps 48 px off the edges; the strip\'s result word is 26 px and the dice roll moved to the tile\'s hover.',
+  ] },
   { v: '0.597.8', date: '2026-12-03', items: [
     'fight4.html commentator: the punch list now shows every defence each man picked (Slip, Roll, Block high, Clinch, Trade, Guard up, a failed tie-up, a step back), so the WHY never names a defence you cannot see; the headline has one subject ("YOUR CHECK HOOK STOPS IRON\'S COMBINATION", never "IRON WINS IT 16-6 - ..."); under the list: "Damage: you took 16 - Iron took 6".',
     'fight4.html commentator: NEXT says the punch that decided it ("Iron\'s Left Hook crit", "you slipped Iron\'s Jab and countered", "only your Check Hook landed") and on the last exchange of a round it says NEXT: THE BELL.',

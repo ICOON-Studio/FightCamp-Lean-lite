@@ -21,3 +21,9 @@ driven exactly like core/fight4_sim.mjs bout() (bot rngs rngOf(s*7+3) / rngOf(s*
 
 When a JS default moves (TUNE in core/fight4_rules.mjs), re-dump and change the one default in scripts/rules/fight4/F4Data.gd:
 tests/fight4_rules_match_test.gd checks default.json's TUNE against it key for key.
+
+## narrate.json (NARREXE1, S597)
+The web narrator's (proto/twohands/narrate4.js) every output for 50 bouts - the fightnet1 bout from both sides, the
+silk_iron_30 replay, default.json's 18 bouts and every other edge.json bout (each bout names its log's `src`) - plus its
+BANK and CAST. Rebuild after any narrate4.js word change: `node proto/twohands/tools/narrate4_dump.mjs`; read by
+tests/fight4_narrate_test.gd (scripts/rules/fight4/F4Narrate*.gd must say the same, 0 differences).
