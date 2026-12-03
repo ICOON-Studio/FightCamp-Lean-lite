@@ -47,3 +47,11 @@ motion, card-to-board, impact on a played card), Hades (one art direction for ev
 - CLICKS (FUN_REVIEW_S596: the fun in the reference games died from click count and ceremony): P2 counts the clicks of one
   exchange today (lead and answer) and sets a target the mock-up must meet; no full-screen step that only says CONTINUE.
 Functional work that goes on meanwhile: FEINTANY1, GUARD2, the rules, TIPS1 items 7-11 (what a card / chip / slot SAYS).
+
+## Video critic (S596): Gemini 4 Neon watched our .exe film (ops/research/VIDEOCRITIC_FIGHT4_S596.md)
+Scores: animation 3, hit feedback 1.5, effects 1, HUD 3, overall 2.5. It confirms faults 1, 4, 5, 6, 6b, 7, 9 above and adds:
+the ring is ~40% of the frame and the men's boots touch the HUD's top edge; names twice (score bug + plates); the round box
+stacks four facts; BODY numbers white on yellow (contrast); the CRITICAL pick drawer drops 7 cards while the ring goes white;
+dead air during "IRON IS CHOOSING"; beats of a counter resolve in under 1 s (it asks 0.45-0.65 s a beat, 0.8-1.0 s on a
+stop or finisher). P2 / P3 answer each of these. Its "health bar desync" was FALSE (checked on frames) - check every number it
+quotes. Each phase's result runs the same critic on its own film (agy, model gemini-4-neon-high) and answers each note.

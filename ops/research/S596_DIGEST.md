@@ -105,3 +105,17 @@ Board: Q-S294-369 (how the .exe fight plays), Q-S294-367 (the page). Weekly limi
   versus/tape step is gone (tape_versus, punch_range, grey_reason red), and Lucy v Maria are drawn as the house MEN.
   The .exe is HELD (20:02 build stays). GODOTFIGHT5 (tab c15) fixes the first three; TASK_WOMENART1 written (set=w render,
   starts after GODOTFIGHT5).
+- 3 DEC NIGHT: GODOTFIGHT5, PLANWATCH3 and FEINTANY1 collected. WOMENART1 COLLECTED (82da44ab8): women's set, colour = booked
+  corner, end panel ring fine; .exe exported 02:13 (WHAT_TO_TRY G-I). Left: clinch / slipped cross / Close answers for women
+  (WOMENART2, ~25 min of renders), the player's spot is one body whoever the boxer is (decided: not now, 2.5 h re-render).
+- VIDEO CRITIC: ops/Tools/video_critic.py (Gemini API; key has no credit, 402) -> run through Antigravity `agy -p ...
+  --model gemini-4-neon-high`. It watched our fight film: 2.5/10 (animation 3, hit feedback 1.5, effects 1, HUD 3).
+  Its health-bar desync was FALSE (frames: 115 -> 103 correct) and the silence is our Dummy recorder; its motion notes hold.
+  Fed into HUDFX_SCOPE, THINKLIFE1, TIPS1 (roll math into the hover). ops/research/VIDEOCRITIC_FIGHT4_S596.md.
+- HIS IDEAS: a real-time fight on a timeline with refilling energy (my answer: yes with wind-ups shown, slow-down + pause;
+  test page first; asked him); "a good mechanism for setting up moves, useful for all disciplines" -> SETUP1 (Kalli / John /
+  Dola SQ359-361 + console worker c22, probe in a scratch copy); "keep improving animations ... use higgsfield before it
+  expires ... the animations we purchased ... what is missing for a movie-like fight video" -> FILMANIM1 (c20); full-art
+  cards had sat unstarted -> CARDART4 (c21); "make it look real, hop while the player thinks" -> THINKLIFE1 bar (next tab).
+- USAGE: weekly 82% at 02:25, reset 16:00; his "we have 18% to consume until 1600 pm, manage it properly" -> 6 workers
+  (the tab limit): FIGHT4MMA4 c14, HUDFX1 c18, TIPS1 c19, FILMANIM1 c20, CARDART4 c21, SETUP1 c22.

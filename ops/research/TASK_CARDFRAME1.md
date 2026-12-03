@@ -46,3 +46,10 @@ Our own paintings.
 
 ## End
 docs/CARDFRAME1_RESULT.md. Last line `CARDFRAME1 DONE`. Commit by pathspec, push, stop.
+
+## S596 03:00 - start now (owner: "speed things up")
+CARDART4 landed (all 21 paintings: ops/previews/s596_cardart3/art + s596_cardart4/art; bcross uses bjab's). Do not wait for
+HOLOHUD1: you own Fight4Kit.card() / slot() drawing only; TIPS1 (running) owns the tooltip lines in Fight4Kit.gd /
+Fight4Hand.gd and adds checks to tests/fight4_screen_test.gd; THINKLIFE1 adds checks there too. `git pull --rebase` before
+each commit, commit by pathspec, add your test checks at the end of the file. Colours / sizes from Kit tokens (HUDFX2 restyles).
+Known flaw to answer: Hook and Check Hook paintings look alike (same rig run) - note it, do not repaint.

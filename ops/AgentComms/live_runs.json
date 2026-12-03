@@ -56,11 +56,12 @@
   "WOMENART1": {
    "title": "Draw the women boxers in the card fight and make the fight follow the booked corner colour",
    "seat": "claude console (Opus 5.5)",
-   "status": "running",
+   "status": "landed",
    "started": "2026-12-02T23:40",
    "eta": "2026-12-03T02:30",
    "tab": "c16",
-   "brief": "ops/research/TASK_WOMENART1.md"
+   "brief": "ops/research/TASK_WOMENART1.md",
+   "note": "collected S596: tests green, stills checked, .exe exported 02:13"
   },
   "FEINTANY1": {
    "title": "Fake any punch: rules test on both bots, then ON or OFF",
@@ -76,7 +77,54 @@
    "started": "2026-12-03T01:23:34",
    "eta": "3 h",
    "status": "running",
-   "tab": "c18"
+   "tab": "c18",
+   "note": "study + 3 looks done; two critics running in tab c23 (claude -p)"
+  },
+  "TIPS1": {
+   "id": "TIPS1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c19)",
+   "started": "2026-12-03T02:22",
+   "eta": "2-3 h",
+   "title": "Your tooltip asks: a played card reads as used, the feint chip says when it is back, tired / head / stamina hovers explain themselves, the 3-punch limit shows on the slots"
+  },
+  "FILMANIM1": {
+   "id": "FILMANIM1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c20)",
+   "started": "2026-12-03T02:26",
+   "eta": "3-5 h",
+   "title": "Higgsfield before it ends (motion reference for missing moves, one cinematic replay test from our stills), the bought animations on the fight's worst moments, and the list of what a film-like fight still lacks"
+  },
+  "CARDART4": {
+   "id": "CARDART4",
+   "status": "landed",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c21)",
+   "started": "2026-12-03T02:26",
+   "eta": "3-4 h",
+   "title": "The other 17 fight cards painted in the full-art look you picked (B)",
+   "note": "18 of 18 painted (c3d3e7d16), sheet checked; 40 Ludo credits"
+  },
+  "SETUP1": {
+   "id": "SETUP1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c22)",
+   "started": "2026-12-03T02:26",
+   "eta": "4-6 h",
+   "title": "Your ask: one way to SET UP moves that works for boxing, kicks, clinch and ground - study, three designs, tested on the bots, critics"
+  },
+  "THINKLIFE1": {
+   "id": "THINKLIFE1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c24)",
+   "started": "2026-12-03T02:42",
+   "eta": "3-5 h",
+   "title": "Your ask: the fighters look real and keep moving while you think - bounce, paw, breathe, each style its own rhythm"
   }
  },
  "codex_budget": {

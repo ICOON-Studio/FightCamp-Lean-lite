@@ -92,3 +92,11 @@ Godot's own Control / PanelContainer; nothing to buy.
 
 ## End
 docs/TIPS1_RESULT.md (files + line counts, pass lines, stills). Last line `TIPS1 DONE`. Commit by pathspec, push, stop.
+
+## METHOD (HUDFX_SCOPE_S596, set after this brief was written)
+The fight screen's LOOK is being redesigned (HUDFX1 is making three looks; the owner picks; HUDFX2 rebuilds the HUD in it).
+So build what each tooltip / chip / slot SAYS and DOES (items 1-11, their check lines) with ONE small hover panel class whose
+colours, font sizes and corner radius come from Fight4Kit tokens only (no new one-off styles), so HUDFX2 can restyle it in
+one place. No new effect, no new panel art, nothing added over the ring. Video critic notes in
+ops/research/VIDEOCRITIC_FIGHT4_S596.md (11: names twice, BODY numbers white on yellow, roll math as debug text) are
+HUDFX2's, except the roll math: on the beat row keep the chance word + number and move "rolled X, needed Y" into the hover.

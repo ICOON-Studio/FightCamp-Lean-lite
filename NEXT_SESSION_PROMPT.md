@@ -34,6 +34,15 @@ Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say
      second set) - fold into WOMENART1 (it renders the women's set anyway).
    - WHAT IT COST shows a man's body figure for Lucy (older than S596).
    THEN export (held .exe: 20:02) and WOMENART1 (TASK_WOMENART1.md): Lucy v Maria are drawn as the house men.
+   DONE S596 02:13: WOMENART1 landed (women's set, colour = booked corner, end panel ring NOT empty in its stills), .exe exported,
+   WHAT_TO_TRY G-I. LEFT (WOMENART2, ~25 min of renders, after TIPS1 frees ui files): the women's clinch (re-render, wider gap),
+   blue's slipped cross, the 4 Close answers (runner stopped for low memory). KNOWN LIMIT, decided not now (Claude): the
+   player's spot is always the same body (Priya's for women, the house man for men) whoever the career boxer is - a 2.5 h
+   re-render each; wait for CARDART / HUDFX picks before spending it. Hand cards + beat-strip pictures still show men (CARDART4).
+   GEMINI 4 NEON VIDEO CRITIC works through Antigravity (`agy -p ... --model gemini-4-neon-high`; the API key has no credit):
+   ops/research/VIDEOCRITIC_FIGHT4_S596.md, 2.5/10; its bar-desync note was FALSE on frames - check its numbers.
+   HIS IDEA (3 Dec, unanswered): a REAL-TIME fight on a timeline, cards played any time with energy that refills. Claude: yes
+   with wind-ups shown on the timeline, slow-down while his wind-up shows, a pause key; test page first. Asked him.
 3g. Q-S294-367 'Needs changes': "remove the bars and put the holo gfighter and link the numbers to head and body" ->
    HOLOHUD1 (TASK_HOLOHUD1.md, written): the .exe fight's HEAD / BODY bars become the holo fighter (holo_f / holo_m) with
    the numbers linked to head and body; also the result page's male holo for Lucy. Launch after WOMENART1 lands.

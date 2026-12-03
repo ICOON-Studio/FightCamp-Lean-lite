@@ -57,3 +57,26 @@ Mixamo clips already on disk; the Animo pack (baked, S591); our rig.
 ## End
 docs/THINKLIFE1_RESULT.md (runs added, clips used and why, MB added, pass lines, film path). Last line `THINKLIFE1 DONE`.
 Commit by pathspec (the new webp runs too), push, stop.
+
+## Video critic on today's film (S596, Gemini 4 Neon watched ops/previews/s596_fight4b/exchange.mp4; its notes, checked)
+Read ops/research/VIDEOCRITIC_FIGHT4_S596.md. In this task's reach: (1) both men FREEZE while "IRON IS CHOOSING" -
+this task's whole point; (2) they SNAP to a stiff neutral guard between beats - blend the end of one beat into the next
+pose (hold the follow-through ~150 ms, then ease) instead of a cut; (3) feet glued flat, no stance bounce - the bounce is
+yours. NOT yours (queued to the animation scope): poses that contradict the log (slip shown as standing, "Block low" with
+gloves high, "no defence" in a high guard), gloves through forearms at Close, one shadow under the hips.
+CHECK YOUR OWN WORK WITH IT: record a 20 s film of the thinking wait on the hidden desktop, then run
+`agy -p "<the DEFAULT_BRIEF from ops/Tools/video_critic.py, plus: judge only the idle life while a fighter chooses>" --model gemini-4-neon-high --add-dir <film dir> --print-timeout 840s`
+and put its notes + your answer to each in your result. Its small-number reads are unreliable (it invented a bar bug):
+check any HUD number it quotes on a frame.
+
+## Owner, 3 Dec (on "a 2D replay from our own rendered pictures gets there faster than 3D"): "ok but make it look real ,
+## the fighters as i asked can hop while player thinks etc"
+LOOK REAL is the bar: a real boxer's rhythm, not a loop - weight rocking front foot to back, heels light, small knee bend,
+the lead hand pawing, shoulders rolling, the occasional half-step or feint, breathing heavier when tired, each style its own
+rhythm (out-fighter bounces on the toes, pressure fighter stalks flat-footed and forward, counter-puncher still and sitting).
+Two men never in step with each other. Take real numbers: bounce rate (~2 a second on the toes), height, step length, from
+reference - FILMANIM1 (running beside you, tab c20) generates a "guard bounce while waiting" Higgsfield clip under
+ops/previews/s596_filmanim/; use it if it is there, else find real footage numbers (research/topics/pace_calibration.md).
+SHARED FILES with FILMANIM1 (it renders runs too): tools/pics2d_anim.gd ADDITIONS only, never rewrite its lines; new runs only
+in assets/fight4/; tests/fight4_screen_test.gd add your own checks at the end (TIPS1 adds too) - `git pull --rebase` before
+each commit, commit by pathspec. Check it with the video critic (agy, gemini-4-neon-high) on a 20 s film of the thinking wait.
