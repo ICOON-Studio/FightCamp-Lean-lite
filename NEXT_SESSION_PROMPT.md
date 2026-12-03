@@ -45,9 +45,14 @@ Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say
    E:\FightCamp\wt\s596_export - see memory reference_s596_clean_build_and_frame_caps): TIPS1, CARDFRAME1, THINKLIFE1+2,
    FILMANIM1 (men), HOLOHUD1. NOT YET IN AN .EXE: HOLOHUD2 (holo fix), GUARD2 (guardFade ON), THINKLIFE3 (5/10, step cut fixed,
    women's pre-bout frame). Next export once WOMENART2 lands (the women's red_clinch picture - the screen test's one failure).
+   S596 10:20 UPDATE: WOMENART2 landed (533c7d18b, WOMEN_SET 266/266: hit takes, clinch, slipped cross, Close answers).
+   GRAPPLEMAP4 landed (wrestler v sub 70 -> 56, the Back 1 -> 5%, Turtle cut; MMACRIT5 depth A 6.5 / B 6, bar 7) ->
+   GRAPPLEMAP5 c45 (their shared core: guard is a fight, counters cost stamina, Pull Guard has a price, dead ways cut; MMACRIT6).
+   .EXE REBUILD in progress in the clean worktree (moved to main 95ae6a899, re-import of the re-rendered women's set, then the 4
+   fight tests, then export) - it carries HOLOHUD2, GUARD2, THINKLIFE3, FEINTANY2, outBody, WOMENART2.
    RUNNING (tabs, each writes docs/<ID>_RESULT.md ending "<ID> DONE"; close a tab only at its idle prompt): PLANWATCH5 c31,
-   WOMENART2 c33, BODYDRAIN1 c43, SETUP3 c42 (the mark with a plain control on outBody), GRAPPLEMAP4 c40 (+ MMACRIT5 critics),
-   THINKLIFE4 c41. LANDED this morning: FILMANIM1, THINKLIFE2, THINKLIFE3 (our frame critic tools/video_critic_frames.py),
+   BODYDRAIN1 c43, SETUP3 c42 (the mark with a plain control on outBody), GRAPPLEMAP5 c45 (+ MMACRIT6 critics),
+   THINKLIFE4 c41, EXCHFLOW1 c44 (chained punches without the statue wait, no snap to stance, no glove through a head). LANDED this morning: FILMANIM1, THINKLIFE2, THINKLIFE3 (our frame critic tools/video_critic_frames.py),
    HOLOHUD1+2, GUARD2, GRAPPLEMAP2+3, MMACRIT4 (A 6 / B 5), SETUP2 (MARK stays OFF; waits on FIGHT4BAL1, then crit 20 / pen 15).
    FEINTANY2 ON + outBody ON committed (09:50, match tests PASS) - both NOT YET IN AN .EXE. NEXT for a free tab: BODYDRAIN1 (MECHMINE1 seats), the exchange's gloves through heads + snap
    back to stance (THINKLIFE3 sec 6.5), commit the untracked scripts/**/*.gd.uid files. Video critic: agy gone, Gemini 402 -

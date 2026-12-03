@@ -278,8 +278,9 @@
    "seat": "claude console",
    "started": "2026-12-03T08:14",
    "eta": "~3 h",
-   "status": "running",
-   "brief": "ops/research/TASK_GRAPPLEMAP4.md"
+   "status": "landed",
+   "brief": "ops/research/TASK_GRAPPLEMAP4.md",
+   "note": "wrestler v sub 56, Back 5%; MMACRIT5 depth 6/6.5 (bar 7)"
   },
   "THINKLIFE4": {
    "title": "Fighters alive while you think, round 4: re-made loop takes (feet that work, shadows under the boots)",
@@ -312,6 +313,14 @@
    "eta": "~3 h",
    "status": "running",
    "brief": "ops/research/TASK_EXCHFLOW1.md"
+  },
+  "GRAPPLEMAP5": {
+   "title": "MMA ground map round 5: the guard is a fight, counters cost, the guard player's door has a price, dead ways cut; critics MMACRIT6",
+   "seat": "claude-console",
+   "status": "running",
+   "started": "2026-12-03T10:15",
+   "eta": "2.5 h",
+   "tab": "c45"
   }
  },
  "codex_budget": {

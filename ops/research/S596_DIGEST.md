@@ -142,3 +142,16 @@ Board: Q-S294-369 (how the .exe fight plays), Q-S294-367 (the page). Weekly limi
   -> GRAPPLEMAP4 (cut Turtle, third ways, clinch fix, MMACRIT5).
 - John's OUTBOX1 / GENRE1 (30 Nov) marked lost: the seat was out until today.
 - Running at 06:30: PLANWATCH5, WOMENART2, FEINTANY2, FIGHT4BAL1, THINKLIFE3, GRAPPLEMAP4.
+
+## 3 DEC LATE MORNING (09:30-10:20)
+- WOMENART2 landed (533c7d18b): the women's 46 landed runs re-rendered with Animo hit takes, the clinch (gap 0.607), blue's
+  slipped cross x3, the 4 Close answers; WOMEN_SET runs=266/266, frames_from_men=0.
+- GRAPPLEMAP4 landed (34b5cbba7): Turtle folded into a two-step Get Up from Side, the Arm Drag clinch way for the sub man
+  (wrestler v sub 70 -> 56), third ways where one climbs, the Back 1 -> 5% of ground time. MMACRIT5 two fresh critics: depth
+  A 6.5 / B 6 (bar 7). Shared core -> TASK_GRAPPLEMAP5 (c45): a won Pass gives a free strike + a quiet guard gives the top man a
+  point + Break Grips; counters cost 1 + stop/30 stamina, a failed counter gives +15 and a crit; Pull Guard meets a read;
+  dead ways cut; CUT_GRAPH's table generated from WAYS.
+- EXCHFLOW1 launched (c44): chained punches start at frame 1 with no screen wait between them, a walk back to stance, the
+  glove-through-head frame check.
+- .exe rebuild started in the clean worktree (main 95ae6a899): re-import of the women's re-renders (slow: PC RED with two
+  workers' Godot jobs), then the 4 fight tests, then export.
