@@ -95,6 +95,7 @@ export const CF_CSS = String.raw`
 .cfrow .cffig{flex:none;filter:drop-shadow(0 0 3px #5fd8ff66)}
 .cfrow .cfw{font-family:'CF Label',sans-serif;font-size:13px;letter-spacing:1.6px;text-shadow:0 1px 2px #000}
 .ac.off .cfrow{opacity:.5}
+.ac.haspk .cfrow{height:44px;margin-top:-2px}.ac.haspk .cffig{width:30px;height:43px}.ac.haspk h3{font-size:24px}
 `;
 /* add the fonts, the styles and the glow filter once */
 export function injectCardFace(doc = document) { if (doc.getElementById('cfcss')) return;

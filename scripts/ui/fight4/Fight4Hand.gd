@@ -246,16 +246,21 @@ func draw(left: Control, hand: Control) -> void:
 			node = Kit.empty_slot(i + 1, sz, "the fake" if st.picking else ("move or Guard" if full else ""))
 		node.position = pos
 		left.add_child(node)
-	# the movement cards: a row of tiles under the slots
-	var mx := 12.0
+	# HUDC2 (S597, his note of 3 Dec on the step moves "not displayed well for the player to notice it"; web 2f7dd56a6): the
+	# moves are real green slanted buttons with an arrow, the name big ("STEP IN"), where it takes you small; grey when not now
 	if int(T.moves):
 		var last: Dictionary = seq[seq.size() - 1] if seq.size() else {}
+		var mvs: Array = []
 		for x in ["in", "back", "circle"]:
 			var d: int = st.d
 			var room: int = st.room
 			var avail: bool = (d > 1) if x == "in" else ((room > 0 and d < 4) if x == "back" else (room == 0 and seq.is_empty()))
-			if not avail:
-				continue
+			if avail:
+				mvs.append(x)
+		var bw := (424.0 - 10.0 * maxf(0.0, mvs.size() - 1)) / maxf(1.0, mvs.size())
+		var mx := 12.0
+		for x in mvs:
+			var d: int = st.d
 			var why := ""
 			if st.full:
 				why = "%s cards at most" % D.num(T.seqMax)
@@ -267,14 +272,12 @@ func draw(left: Control, hand: Control) -> void:
 				why = "undoes your last step"
 			var d2: int = d + (-1 if x == "in" else (1 if x == "back" else 0))
 			var where: String = "off the ropes" if x == "circle" else ("out of reach" if d2 >= 4 else "to " + D.RANGE_N[d2])
-			var b := Kit.button("", 14, Color("#1d3328") if why == "" else Color("#20242e"), Kit.TXT, click_move.bind(x), MV_T[x] + ("\nNOT NOW|%s|red" % why if why != "" else ""))
-			b.disabled = why != ""
-			b.position = Vector2(mx, 152)
-			b.size = Vector2(140, 44)
-			Kit.put(b, MV_N[x].to_upper(), 15, Kit.GRN if why == "" else Kit.DIM, Rect2(8, 0, 124, 22), HORIZONTAL_ALIGNMENT_LEFT, "slant")
-			Kit.put(b, why if why != "" else where + " - 1 stamina", 14, Kit.RED if why != "" else Kit.DIM, Rect2(8, 21, 124, 21), HORIZONTAL_ALIGNMENT_LEFT, "semi")
+			var b := step_button(str(MV_N[x]).to_upper(), why if why != "" else where + " · 1 stamina", x, why == "", click_move.bind(x), MV_T[x] + ("\nNOT NOW|%s|red" % why if why != "" else ""))
+			b.position = Vector2(mx, 150)
+			b.size = Vector2(bw, 46)
+			b.name = "Step_" + x
 			left.add_child(b)
-			mx += 148
+			mx += bw + 10.0
 	# THROW
 	var label := "TAKE A BREATH"
 	var small := "+%s stamina, he leads" % D.num(T.breathe)
@@ -437,3 +440,33 @@ func _hand(hand: Control) -> void:
 			"line_col": Kit.RED if why != "" else Kit.DIM, "off": why != "", "cb": toggle_guard, "tip": gtip,
 			"used": ("IN SLOT %d" % (seq.size() + 1)) if guard else "", "used_n": str(seq.size() + 1), "used_col": Kit.GRN})
 	scr.lay_cards(hand, cards)
+
+
+## HUDC2: a step move as a real button - a green slanted slab, an arrow (back points back), the name big, where it takes you small
+static func step_button(word: String, small: String, x: String, on: bool, cb: Callable, tip: String) -> Button:
+	var bg := Color("#2fd677") if on else Color("#2a3242")
+	var ink := Color("#0b1a10") if on else Color("#8590a8")
+	var b := Kit.button("", 14, bg, ink, cb, tip)
+	for sname in ["normal", "focus"]:
+		b.add_theme_stylebox_override(sname, Kit.slab_style(bg))
+	b.add_theme_stylebox_override("hover", Kit.slab_style(bg.lightened(0.18), Color.WHITE, 2))
+	b.add_theme_stylebox_override("pressed", Kit.slab_style(bg.darkened(0.15)))
+	b.add_theme_stylebox_override("disabled", Kit.slab_style(bg))
+	b.disabled = not on
+	var arrow := Polygon2D.new()   # a block arrow, 22 px
+	var pts := [Vector2(0, 7), Vector2(12, 7), Vector2(12, 0), Vector2(22, 11), Vector2(12, 22), Vector2(12, 15), Vector2(0, 15)]
+	var poly := PackedVector2Array()
+	for p in pts:
+		poly.append(Vector2(22.0 - p.x, p.y) if x == "back" else p)
+	arrow.polygon = poly
+	arrow.color = ink
+	arrow.position = Vector2(16, 12)
+	b.add_child(arrow)
+	Kit.put(b, word, 22, ink, Rect2(46, 0, 300, 28), HORIZONTAL_ALIGNMENT_LEFT, "slant")
+	Kit.put(b, small, 14, Kit.RED.darkened(0.1) if not on else ink, Rect2(46, 25, 300, 19), HORIZONTAL_ALIGNMENT_LEFT, "semi")
+	b.set_meta("step", x)
+	b.resized.connect(func():   # the words fit the button (ellipsis, never past its edge)
+		for ch in b.get_children():
+			if ch is Label:
+				(ch as Label).size.x = maxf(40.0, b.size.x - 56.0))
+	return b

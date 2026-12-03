@@ -34,6 +34,7 @@ const TUNE := {
 	"spdHit": 3, "timCrit": 3, "chinCrit": 2,
 	"cJab": 10, "cBody": 10, "cCounter": 15, "cCounterTrait": 5, "cHurt": 10, "cGassed": 10, "cRopes": 10, "cTrade": 15, "cBroken": 10, "cWrong": 10, "cPress": 10,
 	"wrongDmg": 2, "pressCost": 1, "bank": 1, "breathe": 4, "bodyDrain": 3,
+	"pBodyCrit": 30,
 	"bdAll": 0, "bdHit": 0, "headDrain": 0, "bdPress": 1, "bdPressHit": 0,
 	"judge": 2, "kdWin": 3, "kdChin": 12, "kdLight": 0, "counterW": 2, "counterMinW": 1, "tie": 1, "clinchLead": 0, "jabLead": 1, "walkThrough": 1, "heavyMiss": 1,
 	"blockPay": 0, "landBack": 0, "clinchNoBack": 2, "clinch2": 0, "slipFirst": 0, "counterLead": 1, "leadMore": 0, "outBody": 1, "hurtWin": 0, "wide": 0,

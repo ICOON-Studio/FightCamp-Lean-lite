@@ -7,7 +7,7 @@ extends RefCounted
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 
-const TILE_W := 236.0
+const TILE_W := 300.0   # HUDC2 (critic 1 item 12): the row fills its band - a short exchange gets wider tiles
 const GAP := 8.0
 const HEAD_H := 24.0
 const PIC_H := 104.0
@@ -78,7 +78,7 @@ static func _tile(parent: Control, r: Rect2, n: int, c: Dictionary, side: String
 	var y := HEAD_H + PIC_H + 4.0
 	var flag := str(c.flag)
 	var name := str(c.title)
-	Kit.put(t, name, 17, Kit.TXT, Rect2(10, y, r.size.x - 20, 24), HORIZONTAL_ALIGNMENT_LEFT, "slant")
+	Kit.put(t, name, 24, Kit.TXT, Rect2(10, y, r.size.x - 20, 24), HORIZONTAL_ALIGNMENT_LEFT, "arcade")
 	y += 24.0
 	var stamp := str(c.stamp)
 	if stamp == "" and flag != "" and flag != "LEADS" and flag != "THEN":
@@ -92,7 +92,7 @@ static func _tile(parent: Control, r: Rect2, n: int, c: Dictionary, side: String
 		sc = Kit.PUR
 	if crit:
 		sc = Kit.GOLD
-	Kit.put(t, stamp if stamp != "" else str(c.kind), 21, sc, Rect2(10, y, r.size.x - 20, 28), HORIZONTAL_ALIGNMENT_LEFT, "slant")
+	Kit.put(t, stamp if stamp != "" else str(c.kind), 30, sc, Rect2(10, y, r.size.x - 20, 28), HORIZONTAL_ALIGNMENT_LEFT, "arcade")
 	y += 28.0
 	var sub := str(c.sub) if str(c.sub) != "" else str(c.kind)
 	if stamp != "" and sub != "":

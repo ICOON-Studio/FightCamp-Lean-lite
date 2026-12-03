@@ -41,8 +41,12 @@ const TIP_KEEP_OUT := Rect2(520, 176, 880, 610)
 ## HUDC1 (S597, his pick Q-S294-373 "C bold arcade", ops/previews/s596_hudfx/mock/C_arcade_*.png): the look's tokens.
 ## The ring picture covers the whole 1920x1080 stage, the men drawn RING_SCALE x their 700 px frames (1056 px, as the web page's
 ## 410 px box x 2.5756), RING_Y lifts the picture so the heads sit under the plates. Plates are slanted (SKEW) black slabs.
-const RING_SCALE := 1056.0 / 700.0
-const RING_Y := -31.0
+## HUDC2 (S597, his note of 3 Dec "they are not alligned properly with the ring they seem to step outside"; the web page in
+## 2f7dd56a6): the men x2.3 of the web's 410 box (was 2.5756, -11%) with their feet on the canvas at stage y ~785, the floor
+## visible behind them - not giants on the canvas' back edge. Measured on the web page's own stills (Silk's hair at y 333,
+## his rear boot at 815 at 1920x1080): x1.248 of the 700 px frames, lifted 155 (the old x1.51 / -31 put them at 262 / 782)
+const RING_SCALE := 1.248
+const RING_Y := 155.0
 const SKEW := 0.22                 # StyleBoxFlat.skew of the slabs, ribbons and the big buttons
 const SLANT := 0.2                 # the lean of the bold slanted type (FontVariation)
 const SLAB := Color(0.03, 0.04, 0.07, 0.86)
@@ -115,13 +119,32 @@ static func say(t: String) -> String:
 
 
 ## HUDC1: the bold type leaning forward (look C's names, numbers, big lines, buttons)
+## HUDC2 (S597, critic 1 item 3 "the type is upright where C is italic"): Godot hands variation_transform to FreeType as
+## [xx = x.x, xy = x.y, yx = y.x, yy = y.y] (x' = x + xy * y), so the lean is the X axis' y - the old (0,1)/(-SLANT,1) tilted
+## the baseline instead and every "slanted" word stood upright. LEAN_T leans the glyphs forward ~12 degrees, as look C.
+const LEAN_T := Transform2D(Vector2(1, SLANT), Vector2(0, 1), Vector2.ZERO)
+static var _arcade: FontVariation = null
+
+
 static func slant_font() -> Font:
 	if _slant == null:
 		_slant = FontVariation.new()
 		_slant.base_font = UI.font("bold")
 		_slant.variation_embolden = 0.5
-		_slant.variation_transform = Transform2D(Vector2(1, 0), Vector2(-SLANT, 1), Vector2.ZERO)
+		_slant.variation_transform = LEAN_T
 	return _slant
+
+
+## HUDC2: look C's arcade type - the game display family (CARDFACE2's Bebas Neue), heavy and leaning: names, the lead ribbon,
+## the big yellow buttons, the replay words, the after-line, the tile results. Never under 20 px (the plain bold below).
+static func arcade_font() -> Font:
+	if _arcade == null:
+		_arcade = FontVariation.new()
+		_arcade.base_font = load(DISPLAY_FONT)
+		_arcade.variation_embolden = 0.55
+		_arcade.variation_transform = LEAN_T
+		_arcade.spacing_glyph = 1
+	return _arcade
 
 
 ## the same lean without the extra weight: small lines (under 22 px) stay crisp with an outline
@@ -129,7 +152,7 @@ static func lean_font() -> Font:
 	if _lean == null:
 		_lean = FontVariation.new()
 		_lean.base_font = UI.font("bold")
-		_lean.variation_transform = Transform2D(Vector2(1, 0), Vector2(-SLANT, 1), Vector2.ZERO)
+		_lean.variation_transform = LEAN_T
 	return _lean
 
 
@@ -146,6 +169,8 @@ static func display_font() -> Font:
 static func font_of(kind: String) -> Font:
 	if kind == "display":
 		return display_font()
+	if kind == "arcade":
+		return arcade_font()
 	return slant_font() if kind == "slant" else (lean_font() if kind == "lean" else UI.font(kind))
 
 
@@ -193,17 +218,17 @@ static func _big_words(b: Button) -> void:
 	var x0 := sz.y * SKEW * 0.5 + 18.0
 	var sw: float = slant_font().get_string_size(small, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
 	var room := sz.x - 2.0 * x0 - sw - 16.0
-	var big := int(clampf(sz.y * 0.52, 24, 46))
-	while big > 22 and slant_font().get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, big).x > room:
+	var big := int(clampf(sz.y * 0.7, 24, 60))   # HUDC2: the arcade type (condensed caps: bigger px for the same height)
+	while big > 22 and arcade_font().get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, big).x > room:
 		big -= 2
-	put(b, word, big, ink, Rect2(x0, 0, room + 8.0, sz.y), HORIZONTAL_ALIGNMENT_LEFT, "slant")
+	put(b, word, big, ink, Rect2(x0, 0, room + 8.0, sz.y), HORIZONTAL_ALIGNMENT_LEFT, "arcade")
 	put(b, small, 15, ink, Rect2(sz.x - x0 - sw - 4.0, 0, sw + 8.0, sz.y), HORIZONTAL_ALIGNMENT_RIGHT, "slant")
 
 
 static func label(text: String, size: int, color: Color = TXT, kind: String = "bold") -> Label:
 	var l := Label.new()
 	l.text = say(text)
-	l.add_theme_font_override("font", font_of("bold" if (kind in ["slant", "lean"] and size < 22) or (kind == "display" and size < 20) else kind))   # skewed glyphs blur under 22 px (the condensed display type: 20)
+	l.add_theme_font_override("font", font_of("bold" if (kind in ["slant", "lean"] and size < 22) or (kind in ["display", "arcade"] and size < 20) else kind))   # skewed glyphs blur under 22 px (the condensed display type: 20)
 	l.add_theme_font_size_override("font_size", maxi(size, MIN_TEXT))
 	l.add_theme_color_override("font_color", color)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -8,11 +8,13 @@ extends Control
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 
-const W := 176.0
-const H := 66.0
+const W := 164.0
+const H := 72.0
 const PIPS_MAX := 12
-const PIP_H := 9.0
+const PIP_H := 12.0                # HUDC2 (critic 1 item 10): thicker pips, the lost ones shown dark - the drop reads from across the room
 const PIP_GAP := 3.0
+const LOST := Color(0.0, 0.0, 0.0, 0.6)
+const LOST_RIM := Color(1, 1, 1, 0.22)
 const TWEEN_S := 0.35
 
 var word := ""
@@ -91,7 +93,8 @@ func _draw() -> void:
 		var x := 4.0 + i * (pw + PIP_GAP)
 		var fill := clampf((maxf(0.0, v) - i * per) / per, 0.0, 1.0)
 		var back := PackedVector2Array([Vector2(x + lean, y), Vector2(x + pw + lean, y), Vector2(x + pw, y + PIP_H), Vector2(x, y + PIP_H)])
-		draw_colored_polygon(back, Color(1, 1, 1, 0.13))
+		draw_colored_polygon(back, LOST)
+		draw_polyline(back + PackedVector2Array([back[0]]), LOST_RIM, 1.0)
 		if fill > 0.0:
 			var fw := pw * fill
 			draw_colored_polygon(PackedVector2Array([Vector2(x + lean, y), Vector2(x + fw + lean, y), Vector2(x + fw, y + PIP_H), Vector2(x, y + PIP_H)]), c)

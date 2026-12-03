@@ -224,4 +224,8 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
   t('headDrain 1: a head crit takes 1, a head hit nothing', withT({ ...off, headDrain: 1 }, () => drainOf(S, CARDS.cross, 'crit') === 1 && drainOf(S, CARDS.cross, 'hit') === 0));
   withT({ ...off, bdAll: 2 }, () => { const G = at(1, 'silk', 'ghost'); setLead(G, { step: 'none', combo: ['bcross'] }); const st0 = G.f[1].st; dice(G, [1, 1, 1, 1]); setAnswer(G, { t: 'none' });
     const l = G.log.find((x) => x.p && x.id === 'bcross'); t('bdAll 2: the out-fighter\'s Body Cross crit takes 2 of the counter-puncher\'s stamina, and the beat says so', l && l.res === 'crit' && /takes 2 stamina/.test(l.t) && G.f[1].st <= st0 - 2 + TUNE.stBack + 1, l ? l.t : 'no punch'); }); }
+// IRON1 (S596): body work - the pressure fighter's body punches crit +pBodyCrit (ON 30); nobody else's, and not his head punches
+{ const G = newGame('iron', 'silk', 1), part = (k, id) => (odds(G, k, id, { d: 1 }).parts.crit.find((p) => p[0] === 'body work') || [0, 0])[1];
+  t('pBodyCrit 30 is the default', TUNE.pBodyCrit === 30, String(TUNE.pBodyCrit));
+  t('body work: Iron\'s Body Hook and Body Jab crit +30, his Hook nothing, Silk\'s Body Jab nothing', part(0, 'bhook') === 30 && part(0, 'bjab') === 30 && part(0, 'hook') === 0 && part(1, 'bjab') === 0, [part(0, 'bhook'), part(0, 'bjab'), part(0, 'hook'), part(1, 'bjab')].join('/')); }
 console.log(`FIGHT4_CHECK ok=${ok} bad=${bad}`); process.exit(bad ? 1 : 0);

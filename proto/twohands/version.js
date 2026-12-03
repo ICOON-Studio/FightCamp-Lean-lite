@@ -4,6 +4,9 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.5', date: '2026-12-03', items: [
+    'fight4.html cards: the "SPEED 3 - HEAD" line is gone - a small holo body on every card lights where the punch lands (head, chin, the side of the head, the body, the ribs) and its power is the colour (yellow light, orange medium, red heavy), with FAST / MID / SLOW beside it. Guard, Block high / low, Slip, Roll, Clinch light what they cover in blue, the steps light the legs in green, the Feint shows what he looks at, dashed. Card names and the big numbers are in a game font (Bebas Neue, slanted); small labels stay upright. Hover still gives every number.'
+  ] },
   { v: '0.596.turnap3', date: '2026-12-03', items: [
     'turnap.html (your playtest review): what you keep at END TURN is now at most 5 (never more than 2 turns of AP). The help says it right: defending costs STAMINA. Every card shows its live hit and crit (hover it for every number behind it), a tired or empty man says so in words on his panel, the answers are split into Defend and Hit back, Step in is an answer at Long, a running scorecard shows what the judges would give if the bell went now, close rounds (3 points or less) go to the man who landed while stepping in, 10-8 also for a 10-point round or a man caught empty 3 turns, no free breath for doing nothing, the log is grouped by turn with crits and reads marked, ?seed= replays a bout. Fixed: "AP tyour turn", "his turn" in your panel, a head below 0 after a KO.'
   ] },

@@ -26,10 +26,15 @@ html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
 #feed div{color:var(--dim)}#feed div.b{color:#a9cbff}#feed div.r{color:#ffb0a8}#feed div.big{color:var(--gold);font-weight:800}
 #status{position:absolute;left:0;right:0;bottom:0;height:90px;display:flex;align-items:center;justify-content:center;gap:24px;border-top:2px solid var(--line);background:#121826;font-size:20px;font-weight:800}
 #status button{font:inherit;font-size:18px;font-weight:900;border:0;border-radius:10px;padding:12px 30px;background:var(--gold);color:#1a1410;cursor:pointer;letter-spacing:2px}
+/* AGENTGUIDE1: each side's reasons beside its plate, never over a fighter (S562) - the agent page's panel style */
+.think{position:absolute;top:500px;bottom:104px;width:520px;box-sizing:border-box;overflow:hidden;background:#0f131b;border:2px solid var(--line);border-radius:12px;padding:10px 16px}#tkb{left:40px;border-left:6px solid var(--blue)}#tkr{right:40px;border-left:6px solid var(--red)}
+.think .th{font-size:14px;font-weight:900;letter-spacing:2px;color:var(--gold);text-transform:uppercase}.think .it{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.think .it:first-of-type{border-top:0;padding-top:2px}
+.think .h{font-size:14px;font-weight:700;color:var(--dim)}.think .w{font-size:18px;line-height:1.35;color:#e9edf5;margin-top:3px}.think .it:first-of-type .w{font-size:22px;color:#fff}.think .none{color:var(--dim);font-style:italic;font-size:17px}
 .live{color:var(--red);letter-spacing:3px}.live::before{content:'\25CF  '}
 </style></head><body><div id="stage">
 <div id="top"><div class="nm" id="nb">-<small></small></div><div id="mid"><div class="rd" id="rd">ROUND -</div><div class="sc"><b id="sb">0</b><span>CARDS</span><b id="sr">0</b></div><div class="ex" id="ex"></div></div><div class="nm" id="nr">-<small></small></div></div>
 <div class="plate" id="pb"></div><div class="plate" id="pr"></div>
+<div class="think" id="tkb"></div><div class="think" id="tkr"></div>
 <div id="ring"><img id="aimg" alt=""></div><div id="range"></div>
 <div id="ringside"><div class="rh">RINGSIDE</div><div class="rs" id="rs">waiting for the first exchange</div></div>
 <div id="feed"></div>
@@ -64,10 +69,15 @@ function plate(k, s) { const sh = B.sheets[k], M = MAX[k], tags = []; if (s[0] <
     '<div class="sheet"><b>' + esc(sh.name) + '</b> - ' + STYLE_N[sh.style] + (sh.reach ? ', long arms' : '') + (k === B.houseSide ? ' - <b>Claude\'s fighter</b> (house bot)' : '') + '<br>' + Object.entries(sh.a).map(([a, v]) => a + ' <b>' + v + '</b>').join(' &middot; ') + '<br>corner: ' + esc(Array.isArray(sh.corner) ? sh.corner.join(', ') : sh.corner) + '</div>'; }
 function head(e) { $('rd').textContent = 'ROUND ' + e.r + ' OF ' + TUNE.rounds; $('ex').textContent = 'exchange ' + Math.min(TUNE.exch, e.x) + ' of ' + TUNE.exch; $('sb').textContent = e.v.score[0]; $('sr').textContent = e.v.score[1]; $('range').textContent = (RANGE_N[e.d] || '').toUpperCase(); plate(0, e.s[0]); plate(1, e.s[1]); }
 function feed(e) { const d = document.createElement('div'); d.textContent = 'R' + e.r + '.' + Math.min(TUNE.exch, e.x) + '  ' + e.t; d.className = e.kd || e.end || e.round ? 'big' : e.k === 0 ? 'b' : e.k === 1 ? 'r' : ''; $('feed').prepend(d); while ($('feed').children.length > 14) $('feed').lastChild.remove(); }
+// ---- the reasons (AGENTGUIDE1): a move's why shows when the watch reaches the move (w.i = its first log line) ----
+const PH = { lead: 'lead', answer: 'answer', window: 'window', corner: 'corner' };
+function drawWhys(upto) { if (!B) return; for (const k of [0, 1]) { const W = (B.whys || []).filter((w) => w.k === k && w.i <= upto).reverse().slice(0, 6), el = $(k === 0 ? 'tkb' : 'tkr'), key = W.length + ':' + upto; if (el.dataset.key === key) continue; el.dataset.key = key;
+    el.innerHTML = '<div class="th">' + esc(names[k]) + ' - thinking</div>' + (W.length ? W.map((w) => '<div class="it"><div class="h">R' + w.r + '.' + w.x + ' ' + (PH[w.phase] || esc(w.phase)) + ': ' + esc(w.move) + '</div><div class="w' + (w.why ? '' : ' none') + '">' + (w.why ? esc(w.why) : '(no reason given)') + '</div></div>').join('')
+      : '<div class="it"><div class="none">' + (k === B.houseSide ? "Claude's fighter is played by the house bot: it does not explain its moves." : 'No move explained yet. The reasons show here as each exchange plays.') + '</div></div>'); } }
 // ---- play the log, line by line ----
 async function playNew() { if (busy) return; busy = true; const L = B.log;
   while (seen < L.length) { const e = L[seen], nx = L[seen + 1] || {}, fast = L.length - seen > 40 && B.live;   /* far behind a live bout: catch up without pictures */
-    head(e); feed(e); exLines.push(e); const d = Math.min(3, e.d || 2);
+    head(e); feed(e); exLines.push(e); drawWhys(seen); const d = Math.min(3, e.d || 2);
     if (e.p) { const out = outOf(e, nx), r = runFor(col(e.k), FAM[e.id], out, d); await playRun(r, fast); if (!fast) { if (e.res === 'crit') fx('crit', { title: 'CRITICAL!', sub: names[e.k] }); else if (e.res === 'slipped' || e.res === 'miss') fx('missed', { title: 'MISSED', sub: names[e.k] }); } }
     else if (e.step) { const base = e.step === 'in' ? 'step_in' : e.step === 'back' ? 'back_off' : 'circle_out'; await playRun([col(e.k) + '_' + base + '_r' + d, col(e.k) + '_' + base].find((n) => RUNS[n]), fast); }
     else if (e.kd) { fx('kd', { title: 'DOWN!', sub: names[1 - e.k] }); await wait(fast ? 0 : 1500); }
@@ -76,10 +86,10 @@ async function playNew() { if (busy) return; busy = true; const L = B.log;
     else if (e.end) { $('rs').textContent = e.t; await wait(fast ? 0 : 600); }
     else { if (!fast && e.note && /feint|fake/i.test(e.t)) fx('feint', { title: 'FEINT!' }); await wait(fast ? 0 : 500); }
     seen++; }
-  busy = false; status(); }
+  busy = false; drawWhys(seen); status(); }
 function status() { if (!B) return; $('replay').style.display = B.live ? 'none' : 'inline-block';
   $('st').innerHTML = B.live ? '<span class="live">LIVE</span> ' + esc(names[0]) + ' v ' + esc(names[1]) + ' - the ring shows each exchange once it is over' : busy ? 'Replaying...' : B.result ? (B.result.winner < 0 ? 'A DRAW' : esc(B.result.name).toUpperCase() + ' WINS - ' + esc(B.result.how)) + ' (cards ' + B.result.score.join('-') + ')' : 'Over'; }
-$('replay').onclick = () => { if (busy) return; seen = 0; exLines = []; $('feed').innerHTML = ''; $('rs').textContent = ''; playNew(); status(); };
+$('replay').onclick = () => { if (busy) return; seen = 0; exLines = []; $('feed').innerHTML = ''; drawWhys(-1); $('rs').textContent = ''; playNew(); status(); };
 async function load() { try { const r = await fetch('/api/f4/bout?id=' + encodeURIComponent(ID)); const b = await r.json(); if (b.error) { $('st').textContent = b.error; return; }
     const first = !B; B = b; if (first) { names = b.names; MAX = b.sheets.map(maxes); $('nb').innerHTML = esc(names[0]) + '<small>' + STYLE_N[b.sheets[0].style] + '</small>'; $('nr').innerHTML = esc(names[1]) + '<small>' + STYLE_N[b.sheets[1].style] + '</small>';
       plate(0, [MAX[0].head, MAX[0].body, MAX[0].st, TUNE.gmax]); plate(1, [MAX[1].head, MAX[1].body, MAX[1].st, TUNE.gmax]); idle(TUNE.startD); if (!b.live && !Q.get('play')) { seen = b.log.length; if (b.log.length) head(b.log[b.log.length - 1]); for (const e of b.log.slice(-14)) feed(e); $('rs').textContent = (b.log[b.log.length - 1] || {}).t || ''; } }

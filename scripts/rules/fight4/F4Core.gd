@@ -227,6 +227,7 @@ static func odds(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> Dic
 	_add(cp, "he is punching", T.cTrade if a and a.t == "trade" else 0)
 	_add(cp, "guard broken", T.cBroken if o.broken else 0)
 	var wrong: bool = a != null and ((a.t == "slip" and c.line == "hook") or (a.t == "roll" and c.line == "straight"))
+	_add(cp, "body work", T.pBodyCrit if T.pBodyCrit and f.style == "press" and c.zone == "body" else 0)   # IRON1
 	_add(cp, "he moved into it", T.cWrong if wrong else 0)
 	_add(cp, "the press", T.cPress if ctx.get("press", 0) else 0)
 	var hs = 0

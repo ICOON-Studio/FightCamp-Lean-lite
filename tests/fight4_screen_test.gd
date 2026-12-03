@@ -194,6 +194,7 @@ func _bout(sound_on: bool) -> Dictionary:
 				if sound_on and not late and scr.exchanges >= 12:   # GODOTFIGHT3: mid-bout, both panels full
 					late = true
 					_bounds("lead_late")
+				_hudc2_steps()
 				var h = scr.lead_ui
 				h.calc()
 				# the first two playable punch cards, then THROW; a breath when nothing is legal
@@ -239,6 +240,7 @@ func _bout(sound_on: bool) -> Dictionary:
 					await tips.run(self, scr, "corner")
 				scr.corner_done("legs")
 			"continue":
+				_hudc2_after()
 				scr.go_on()
 	return {"steps": steps, "seen": seen_states, "two": lead_with_two}
 
@@ -434,6 +436,9 @@ func _state_help() -> void:
 
 
 func _done(ex: int, rounds: int) -> void:
+	print("HUDC2 replays=%d replay_bad=%d next_ok=%d next_bad=%d step_buttons=%d" % [_h2.rep, _h2.rep_bad, _h2.next, _h2.next_bad, _h2.steps])
+	if _h2.rep == 0 or _h2.rep_bad or _h2.next_bad or _h2.steps == 0:
+		_fail("HUDC2 replay words / NEXT ribbon / step buttons: %s" % str(_h2))
 	print("FIGHT4_SCREEN failures=%d exchanges=%d rounds=%d" % [failures, ex, rounds])
 	if failures and not is_instance_valid(scr):
 		quit(1)
@@ -450,3 +455,35 @@ func _life_check() -> void:
 	var why: String = await preload("res://tests/fight4_life_check.gd").run(self, scr)
 	if why != "":
 		_fail(why)
+
+
+## HUDC2 (S597): after an exchange the replay words stand on the thrower's side, clear of the men and inside the screen; the
+## ribbon says what comes next ("NEXT: YOU ATTACK" / "NEXT: IRON ATTACKS"); the step moves are real buttons
+var _h2 := {"rep": 0, "rep_bad": 0, "next": 0, "next_bad": 0, "steps": 0}
+
+
+func _hudc2_after() -> void:
+	var hud = scr.hud
+	for r in hud.replays:
+		_h2.rep += 1
+		var box: Control = hud.rep.get_node_or_null("Replay%d" % int(r[0]))
+		if box == null:
+			_h2.rep_bad += 1
+			continue
+		var br := Rect2(box.get_meta("at", box.position), box.size)   # where its slide-in ends
+		var right_side := br.get_center().x > 960.0
+		if br.intersects(hud.REPLAY_KEEP_OUT) or br.position.x < 0 or br.end.x > 1920 or right_side != (int(r[0]) == 1):
+			_h2.rep_bad += 1
+			print("HUDC2 replay off: ", r, " ", br)
+	if not scr.G.over and hud.flash != null:
+		if str(hud.flash.text).begins_with("NEXT: "):
+			_h2.next += 1
+		else:
+			_h2.next_bad += 1
+			print("HUDC2 ribbon after an exchange: '%s'" % hud.flash.text)
+
+
+func _hudc2_steps() -> void:
+	for ch in scr.left.get_children():
+		if ch is Button and ch.has_meta("step"):
+			_h2.steps += 1

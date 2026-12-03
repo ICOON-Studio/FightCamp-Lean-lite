@@ -21,7 +21,8 @@ const Tiles := preload("res://scripts/ui/fight4/Fight4Tiles.gd")
 const STYLE_N := {"out": "Out-fighter", "press": "Pressure fighter", "counter": "Counter-puncher"}
 const PW := 560.0                 # a plate's width (Kit.PLATE_L)
 const SLAB_H := 150.0
-const TEXT_IN := 172.0            # the words start this far in from the plate's outer edge (the holo is there)
+const TEXT_IN := 206.0            # the words start this far in from the plate's outer edge (the holo + its badges, HUDC2)
+const GAUGE_STEP := 172.0         # STAMINA to GUARD
 const CHIP_GAP := 6.0
 ## the weight of a chip: the first ones that fit are shown, the rest go in "+N MORE" (web v0.597.2: "at most 3 by weight")
 const ORDER := ["DOWN", "HEAD HURT", "BODY HURT", "TIRED", "HOLDS", "FEINT"]
@@ -39,6 +40,11 @@ var _hp: Array = [-1, -1]          # HUDC1: head + body last shown per side, and
 var _took: Array = [0, 0]
 var _took_at: Array = ["", ""]
 var slams := 0                     # tests: CRIT! slabs shown
+var rep: Control                   # HUDC2: the replay words on the ring after an exchange
+var replays := []                  # tests: the replay words shown last ([side, hits, words])
+var who := ["YOU", "HIM"]          # HUDC2: how the screen names each side (YOU / IRON; both names when watched)
+var _hb: Array = [[-1, -1], [-1, -1]]   # HUDC2: head, body last shown per side, and what this exchange took of each
+var _tk: Array = [[0, 0], [0, 0]]
 
 
 func build() -> void:
@@ -57,11 +63,13 @@ func build() -> void:
 			var g = Gauge.new()
 			add_child(g)
 			g.setup(["STAMINA", "GUARD"][i], [Kit.GOLD, Kit.GRN][i])
-			g.position = Vector2(x0 + (_text_x(k) + i * 186.0 if k == 0 else PW - TEXT_IN - Gauge.W - (1 - i) * 186.0), Kit.PLATE_L.position.y + 78.0)
+			g.position = Vector2(x0 + (_text_x(k) + i * GAUGE_STEP if k == 0 else PW - TEXT_IN - Gauge.W - (1 - i) * GAUGE_STEP), Kit.PLATE_L.position.y + 76.0)
 			gauges[k].append(g)
 	range_box = _layer()
 	beats = _layer()
 	slam = _layer()
+	rep = _layer()
+	rep.name = "Replay"
 
 
 func _layer() -> Control:
@@ -89,6 +97,8 @@ static func _clear(c: Control) -> void:
 ## everything above the hand: scr holds G, S (bars as shown), V (round, exchange, lead, score, kds as shown), HS (feints, holds played)
 func refresh(scr) -> void:
 	var G: Dictionary = scr.G
+	var Wt := preload("res://scripts/ui/fight4/Fight4Watch.gd")
+	who = [Wt.side_word("me", str(G.f[1].n)), Wt.side_word("he", str(G.f[1].n))]
 	_bug(G, scr.V)
 	for k in [0, 1]:
 		_plate(k, scr)
@@ -124,7 +134,7 @@ func _bug(G: Dictionary, V: Dictionary) -> void:
 		tab_col = Kit.GOLD if G.winner < 0 else (Kit.ME if G.winner == 0 else Kit.HIM)
 	var tab := Kit.slab(bug, Rect2(808, 136, 304, 42), tab_col)
 	tab.name = "Lead"
-	flash = Kit.put(tab, tab_txt, 24, Kit.INK if tab_col == Kit.GOLD else Color.WHITE, Rect2(0, 0, 304, 42), HORIZONTAL_ALIGNMENT_CENTER, "slant")
+	flash = Kit.put(tab, tab_txt, 34, Kit.INK if tab_col == Kit.GOLD else Color.WHITE, Rect2(0, 0, 304, 42), HORIZONTAL_ALIGNMENT_CENTER, "arcade")
 
 
 ## HUDC1 (the C mock's frame c): a crit slams a big yellow CRIT! slab in from the puncher's edge at chest height, the punch
@@ -144,14 +154,107 @@ func crit_slab(k: int, words: String, pace: float = 1.0) -> void:
 	box.scale = Vector2(0.15, 1.0)
 	slam.add_child(box)
 	var big := Kit.slab(box, Rect2(0, 0, 450, 124), Kit.GOLD)
-	Kit.put(big, "CRIT!", 92, Kit.INK, Rect2(60 if not right else 40, 0, 380, 124), HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT, "slant")
-	var strip := Kit.slab(box, Rect2(0 if not right else 120, 128, 350, 50), Color(0.02, 0.03, 0.05, 0.94))
-	Kit.put(strip, Kit.say(words), 26, Kit.GOLD, Rect2(40, 0, 290, 50), HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT, "slant")
+	Kit.put(big, "CRIT!", 118, Kit.INK, Rect2(60 if not right else 40, 0, 380, 124), HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT, "arcade")
+	var strip := Kit.slab(box, Rect2(0 if not right else 50, 128, 420, 50), Color(0.02, 0.03, 0.05, 0.94))
+	# HUDC2 (critic 1 item 5: "the crit slab never says who landed it"): the thrower first - "YOU - CROSS -15 HEAD"
+	Kit.put(strip, Kit.say(str(who[k]) + " - " + words), 30, Kit.ME if k == 0 else Kit.HIM, Rect2(30, 0, 370, 50), HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT, "arcade")
 	var tw := box.create_tween()
 	tw.tween_property(box, "scale", Vector2.ONE, 0.09).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_interval(0.9 * maxf(pace, 0.4))
 	tw.tween_property(box, "modulate:a", 0.0, 0.3)
 	tw.tween_callback(box.queue_free)
+
+
+## HUDC2: the ribbon word for a crit - whose it is ("YOUR CRIT" / "IRON'S CRIT"), never just CRITICAL
+func crit_word(k: int) -> String:
+	return Kit.say("YOUR CRIT" if str(who[k]) == "YOU" else str(who[k]) + "'S CRIT")
+
+
+## HUDC2 (item 1, the C mock's frame b "2 HITS -19 HEAD"; his S597 mark on the web narrator: "appear on either side depending
+## on the action"): after an exchange, each man who landed gets his replay words big and slanted on HIS side of the ring -
+## "IRON LANDS" small, "2 HITS" big in his colour, "-12 HEAD  -7 BODY" white. Never over a fighter (S562: the men stand in
+## REPLAY_KEEP_OUT), behind nothing - the words sit on the ring picture's crowd and posts. Item 2 (NARRATE2 item 3): the lead
+## ribbon says what comes next in plain words, "NEXT: YOU ATTACK" / "NEXT: IRON ATTACKS". Cleared when the next state comes.
+const REPLAY_W := 500.0
+const REPLAY_Y := 286.0
+const REPLAY_KEEP_OUT := Rect2(640, 250, 640, 560)
+static var _dmg_re: RegEx = null
+
+
+func replay(scr) -> void:
+	_clear(rep)
+	replays = []
+	if str(scr.state) != "continue":
+		return
+	var G: Dictionary = scr.G
+	if not G.over and flash != null:
+		var nk := int(scr.V.lead)
+		var nw := "NEXT: YOU ATTACK" if str(who[nk]) == "YOU" else "NEXT: %s ATTACKS" % str(who[nk])
+		flash.text = Kit.say(nw)
+		var tab: Control = flash.get_parent()
+		tab.add_theme_stylebox_override("panel", Kit.slab_style(Kit.ME if nk == 0 else Kit.HIM))
+		flash.add_theme_color_override("font_color", Color.WHITE)
+	if _dmg_re == null:
+		_dmg_re = RegEx.create_from_string("-\\d+\\s*(HEAD|BODY|head|body)")
+	for k in [0, 1]:
+		var took: Array = _tk[1 - k]   # what k's punches took from the other man
+		var hits := 0
+		for c in lane_data.get("cols", []):
+			for x in (c as Dictionary).get("me" if k == 0 else "he", []):
+				var t := "%s %s %s" % [str(x.get("stamp", "")), str(x.get("flag", "")), str(x.get("sub", ""))]
+				if _dmg_re.search(t) != null and not str(x.get("cls", "")).contains(" df"):
+					hits += 1
+		var dmg := int(took[0]) + int(took[1])
+		if dmg <= 0:
+			continue
+		hits = maxi(1, hits)
+		var parts: Array = []
+		if int(took[0]) > 0:
+			parts.append("-%d HEAD" % int(took[0]))
+		if int(took[1]) > 0:
+			parts.append("-%d BODY" % int(took[1]))
+		var right: bool = k == 1
+		var col: Color = Kit.ME if k == 0 else Kit.HIM
+		var box := Control.new()
+		box.name = "Replay%d" % k
+		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.size = Vector2(REPLAY_W, 230)
+		box.position = Vector2(1920.0 - 70.0 - REPLAY_W if right else 36.0, REPLAY_Y)
+		rep.add_child(box)
+		var al := HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT
+		# a dark slanted slab behind, fading out toward the middle: the words read over the corner post and the crowd
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+		g.colors = PackedColorArray([Color(0.02, 0.03, 0.05, 0.82), Color(0.02, 0.03, 0.05, 0.6), Color(0.02, 0.03, 0.05, 0.0)])
+		var gt := GradientTexture2D.new()
+		gt.gradient = g
+		gt.width = 64
+		gt.height = 4
+		gt.fill_from = Vector2(1.0, 0.5) if right else Vector2(0.0, 0.5)
+		gt.fill_to = Vector2(0.0, 0.5) if right else Vector2(1.0, 0.5)
+		var back := TextureRect.new()
+		back.texture = gt
+		back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		back.stretch_mode = TextureRect.STRETCH_SCALE
+		back.size = Vector2(REPLAY_W + 60.0, 226)
+		back.position = Vector2(-20.0 if right else -50.0, -4)
+		back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(back)
+		var lands := "YOU LAND" if str(who[k]) == "YOU" else str(who[k]) + " LANDS"
+		Kit.outline(Kit.put(box, Kit.say(lands), 34, col, Rect2(0, 0, REPLAY_W, 40), al, "arcade")).add_theme_constant_override("outline_size", 8)
+		var big := Kit.put(box, "%d HIT%s" % [hits, "" if hits == 1 else "S"], 120, col, Rect2(0, 30, REPLAY_W, 120), al, "arcade")
+		Kit.outline(big).add_theme_constant_override("outline_size", 12)
+		var dl := Kit.put(box, "  ".join(parts), 62, Color.WHITE, Rect2(0, 146, REPLAY_W, 70), al, "arcade")
+		Kit.outline(dl).add_theme_constant_override("outline_size", 10)
+		for l in box.get_children():
+			if l is Label:
+				(l as Label).clip_text = false   # the lean overhangs the box
+		replays.append([k, hits, "  ".join(parts)])
+		var dx := 60.0 if right else -60.0
+		box.set_meta("at", box.position)   # where it settles (tests)
+		box.position.x += dx
+		var tw := box.create_tween()   # slides in from his edge, readable from the first frame
+		tw.tween_property(box, "position:x", box.position.x - dx, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 ## a fight moment as a word on the lead ribbon (fx.js): CRITICAL, KNOCKDOWN, HE MISSED, YOUR LEAD ... then it settles back
@@ -193,7 +296,8 @@ func _plate(k: int, scr) -> void:
 	var al := HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT
 	var tx := _text_x(k)
 	var tw := PW - TEXT_IN - 20.0
-	var nm := Kit.put(p, str(f.n).to_upper(), 48, col, Rect2(tx, 2, tw, 60), al, "slant")
+	var nm := Kit.put(p, str(f.n).to_upper(), 60, col, Rect2(tx, -2, tw, 58), al, "arcade")
+	nm.clip_text = false   # the italic leans past its box: never cut
 	nm.mouse_filter = Control.MOUSE_FILTER_PASS
 	var a: Dictionary = f.a
 	Kit.help(nm, "# %s - %s\nPOWER|%s\nSPEED|%s\nTIMING|%s\nDEFENCE|%s\nCHIN|%s\nCARDIO|%s" % [f.n, STYLE_N[f.style], a.power, a.speed, a.timing, a.defence, a.chin, a.cardio], "down", p)
@@ -247,15 +351,21 @@ func _took_slab(k: int, scr, p: Control, s: Array) -> void:
 	if key != _took_at[k]:
 		_took_at[k] = key
 		_took[k] = 0
+		_tk[k] = [0, 0]
+	for i in 2:   # HUDC2: head and body apart, for the replay words ("-19 HEAD")
+		if int(_hb[k][i]) >= 0 and int(s[i]) < int(_hb[k][i]):
+			_tk[k][i] = int(_tk[k][i]) + int(_hb[k][i]) - int(s[i])
+		_hb[k][i] = int(s[i])
 	if _hp[k] >= 0 and hp < _hp[k]:
 		_took[k] += _hp[k] - hp
 	_hp[k] = hp
 	if _took[k] <= 0:
 		return
 	var right := k == 1
-	var tk := Kit.slab(p, Rect2(PW - 130.0 if not right else 50.0, 40, 78, 38), Color("#e23b4a"))
+	# HUDC2 (critic 1 item 11): 1.5x the size, held until the next exchange starts
+	var tk := Kit.slab(p, Rect2(PW - 150.0 if not right else 40.0, 20, 110, 52), Color("#e23b4a"))
 	tk.name = "Took"
-	Kit.put(tk, "-%d" % _took[k], 26, Color.WHITE, Rect2(0, 0, 74, 36), HORIZONTAL_ALIGNMENT_CENTER, "slant")
+	Kit.put(tk, "-%d" % _took[k], 46, Color.WHITE, Rect2(0, 0, 106, 52), HORIZONTAL_ALIGNMENT_CENTER, "arcade")
 
 
 ## HUDC1: the chips in one row under the slab from the plate's outer edge, the weightiest first; what does not fit goes in
@@ -333,7 +443,7 @@ func _range(d: int) -> void:
 	for i in 3:
 		var on := mini(3, d) == i + 1 and d < 4
 		var tab := Kit.slab(p, Rect2(i * 128, 0, 122, 38), Kit.GOLD if on else Color(0.05, 0.06, 0.10, 0.92))
-		Kit.put(tab, ["CLOSE", "MID", "LONG"][i], 18, Kit.INK if on else Kit.DIM, Rect2(0, 0, 122, 38), HORIZONTAL_ALIGNMENT_CENTER, "slant")
+		Kit.put(tab, ["CLOSE", "MID", "LONG"][i], 28, Kit.INK if on else Kit.DIM, Rect2(0, 0, 122, 38), HORIZONTAL_ALIGNMENT_CENTER, "arcade")
 
 
 ## THE EXCHANGE: data from Fight4Beats.lanes, drawn as picture tiles (Fight4Tiles); title "LAST EXCHANGE" / "THIS EXCHANGE"

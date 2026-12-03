@@ -2,6 +2,12 @@
    that return HTML - the picture cards (hand, combination slots, his cards), the beat box (two rows, a man each, a column
    a beat), his picks so far, the cooling-down pile, and the RINGSIDE line. fight4.html imports it; nothing here runs a rule. */
 import { CARDS } from './core/fight4_rules.mjs';
+import { faceRow, injectCardFace } from './cardface.js';
+/* CARDFACE2 (S597, his marks 2026-12-03-10): every picture card shows the small holo body in place of its kind line (a punch: where
+   it hits, its power as the colour; a defence: what it covers) and the game fonts (.cf on the page: Bebas Neue names and numbers). */
+if (typeof document !== 'undefined' && document.body) { injectCardFace(); document.body.classList.add('cf'); }
+/* what is left of a kind line once the figure says the speed and the target (a punch's COUNTER - YOU LEAD, FIRE BACK, PRESS) */
+const kindRest = (k) => String(k || '').replace(/<span class="spd"[\s\S]*?<\/span>/, '').replace(/&middot;\s*<b>(HEAD|BODY)<\/b>/, '').replace(/^(\s|&middot;)+|(\s|&middot;)+$/g, '');
 
 /* the card pictures by card id. HUDC1 (S597, look C): the look-B full-art paintings (img/cards_b/<file>.webp, 384x576, the
    Godot game's assets/fight4/cards_b) - the painting is the whole card. The Body Cross shows the Body Jab's painting. */
@@ -26,7 +32,9 @@ export const boxes = (o, c) => `<div class="nb"><span><i>HIT</i><b>${o.hit}%</b>
    the body (number boxes or one big number), ONE effect line at the bottom; the rule's words live in the tooltip.
    o: { cls, attrs, tip, art (card id) | artHTML, cost, costStyle, num, numCol, name, kind, body, line, lineCls, pk } */
 export function pcard(o) {
-  return `<div class="ac ${o.cls || ''}${o.pk ? ' haspk' : ''}" ${o.attrs || ''} style="--f:${o.art ? FAMC[famOf(o.art)] : '#ffd200'}"${o.tip ? ` data-tip="${o.tip}"` : ''}>${o.artHTML || art(o.art)}${o.num ? `<div class="num"${o.numCol ? ` style="background:${o.numCol}"` : ''}>${o.num}${typeof o.num === 'number' ? `<small>${['ST', 'ND', 'RD'][o.num - 1] || 'TH'}</small>` : ''}</div>` : ''}${o.cost != null ? `<div class="cost"${o.costStyle || ''}>${o.cost}</div>` : ''}<h3>${o.name}</h3>${o.kind ? `<div class="k">${o.kind}</div>` : ''}${o.body || ''}${o.pk ? `<div class="pk">${o.pk}</div>` : ''}${o.line ? `<div class="fx1 ${o.lineCls || ''}">${o.line}</div>` : ''}</div>`;
+  const fr = o.art && !o.noFace ? faceRow(o.art) : '', rest = fr && CARDS[o.art] ? kindRest(o.kind) : '';
+  const kindH = fr ? fr + (rest.replace(/<[^>]+>/g, '').trim() ? `<div class="k">${rest}</div>` : '') : o.kind ? `<div class="k">${o.kind}</div>` : '';
+  return `<div class="ac ${o.cls || ''}${o.pk ? ' haspk' : ''}" ${o.attrs || ''} style="--f:${o.art ? FAMC[famOf(o.art)] : '#ffd200'}"${o.tip ? ` data-tip="${o.tip}"` : ''}>${o.artHTML || art(o.art)}${o.num ? `<div class="num"${o.numCol ? ` style="background:${o.numCol}"` : ''}>${o.num}${typeof o.num === 'number' ? `<small>${['ST', 'ND', 'RD'][o.num - 1] || 'TH'}</small>` : ''}</div>` : ''}${o.cost != null ? `<div class="cost"${o.costStyle || ''}>${o.cost}</div>` : ''}<h3>${o.name}</h3>${kindH}${o.body || ''}${o.pk ? `<div class="pk">${o.pk}</div>` : ''}${o.line ? `<div class="fx1 ${o.lineCls || ''}">${o.line}</div>` : ''}</div>`;
 }
 /* a SMALL picture card: a slot of your combination, or one of his cards when he leads. o: { cls, attrs, tip, art, n, name, sub, col } */
 export const slot = (o) => `<div class="pc ${o.cls || ''}" ${o.attrs || ''} style="--c:var(--${o.col || 'blue'})"${o.tip ? ` data-tip="${o.tip}"` : ''}>${art(o.art)}${o.n ? `<div class="sn">${o.n}</div>` : ''}<h3>${o.name}</h3><div class="why">${o.sub || ''}</div></div>`;

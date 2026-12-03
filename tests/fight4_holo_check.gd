@@ -117,24 +117,36 @@ func _holohud2() -> void:
 		var h = scr.hud.holos[k]
 		var ok := 0
 		for part in ["HEAD", "BODY"]:
-			var to: Vector2 = h.line_of(part)[2]
-			ok += 1 if (h.parts[part] as Rect2).has_point(to) else 0
+			ok += 1 if beside(h, part) else 0
 		lp = ok if k == 0 else mini(lp, ok)
 	var busy_ok := not busy_at.is_empty()
 	for wy in busy_at:
 		busy_ok = busy_ok and int(busy_at[wy]) == 0
 	var ci := 1 if busy_ok and chip_bad == 0 and chip_n > 0 else 0
-	print("HOLO hurt_lit=%d numbers_on_part=%d chips_inside=%d (%s; numbers checked %d, %d off; chips checked %d, %d out; busiest at %s)" % [
+	print("HOLO hurt_lit=%d numbers_beside=%d chips_inside=%d (%s; numbers checked %d, %d off; chips checked %d, %d out; busiest at %s)" % [
 		1 if lit_ok else 0, lp if line_bad == 0 else 0, ci, lit, line_n, line_bad, chip_n, chip_bad, str(busy_at)])
 	if not lit_ok:
 		_fail("a hurt part is not lit clearly apart from a calm one: " + lit)
 	if lp != 2 or line_bad:
-		_fail("a HEAD / BODY number does not sit on its part (%d of %d leads off)" % [line_bad, line_n])
+		_fail("a HEAD / BODY number is not beside its part - over the figure or not level (%d of %d leads off)" % [line_bad, line_n])
 	if ci != 1:
 		_fail("a chip crosses its plate's edge: %d of %d live, busiest %s" % [chip_bad, chip_n, str(busy_at)])
 
 
-## every lead: each chip inside its plate, each line's end inside its part's box
+## HUDC2 (his marks 01 / 02, critic 1: "nothing in the face"): a number's badge is clear of the figure's column and level with
+## its part (its rows overlap the part's rows, or the badge sits right under the head's badge)
+static func beside(h, part: String) -> bool:
+	var row: Control = h.rows[part].row
+	var br := Rect2(row.position, row.size)
+	var col := Rect2((h.clip as Control).position, (h.clip as Control).size)
+	if br.grow(-0.5).intersects(col):
+		return false
+	var pr: Rect2 = h.parts[part]
+	var level := br.position.y <= pr.end.y + 30.0 and br.end.y >= pr.position.y - 30.0
+	return level
+
+
+## every lead: each chip inside its plate, each number's badge beside its part
 func _layout() -> void:
 	for k in [0, 1]:
 		var out := _chips_out(scr.hud, k)
@@ -143,7 +155,7 @@ func _layout() -> void:
 		var h = scr.hud.holos[k]
 		for part in ["HEAD", "BODY"]:
 			line_n += 1
-			if not (h.parts[part] as Rect2).has_point(h.line_of(part)[2]):
+			if not beside(h, part):
 				line_bad += 1
 
 

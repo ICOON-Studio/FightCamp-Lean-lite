@@ -63,12 +63,20 @@ func moment(kind: String, opt: Dictionary = {}) -> void:
 	var col := Color(m.c)
 	if kind == "leadme" or kind == "leadhe":   # HUDC1: the leader's own corner colour ("arrow colour matches fighters ?")
 		col = Kit.ME if kind == "leadme" else Kit.HIM
+	if kind == "crit" and opt.has("k"):   # HUDC2: the crit in the thrower's colour (the burst's rim, the ribbon)
+		col = Kit.ME if int(opt.k) == 0 else Kit.HIM
 	if m.has("vig"):
 		_vig(Color(m.vig), 0.38 if kind != "kd" else 0.2, 1.6)
-	call("_look_" + str(m.look), m, col)
+	var mm: Dictionary = m.duplicate()
+	if opt.has("k"):
+		mm.k = opt.k   # HUDC2: whose punch (the crit burst sits at his glove)
+	call("_look_" + str(m.look), mm, col)
 	if m.has("shake"):
 		_shake(int(m.shake))
-	_tab(kind, str(opt.get("word", m.word)), col, m)
+	var word := str(opt.get("word", m.word))
+	if kind == "crit" and opt.has("k") and not opt.has("word") and hud != null and hud.get("who") != null:
+		word = hud.crit_word(int(opt.k))   # HUDC2 (critic 1 item 5): the ribbon says whose crit, not CRITICAL
+	_tab(kind, word, col, m)
 	if opt.has("slab") and hud != null and hud.has_method("crit_slab"):   # HUDC1: the CRIT! slab (Fight4Hud)
 		hud.crit_slab(int(opt.get("k", 0)), str(opt.slab), pace)
 	if not opt.get("keep", false):

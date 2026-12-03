@@ -52,7 +52,9 @@ func build() -> void:
 	rs_tag.visible = false
 	rs_text = Kit.outline(Kit.wrap_text(p, "", 20, Kit.TXT, Rect2(28, 4, RS_RECT.size.x - 34, RS_RECT.size.y - 4), "lean"))
 	hb = Kit.box(self, HB_RECT, Kit.CLEAR, Kit.CLEAR, 0)
-	hb.add_theme_stylebox_override("panel", Kit.slab_style(Color(0.02, 0.03, 0.05, 0.62)))   # readable over the red corner post
+	# HUDC2 (critic 1 item 6: "no dark box over the red corner post"): the words stand on the ring with a thick outline
+	hb.add_theme_stylebox_override("panel", Kit.slab_style(Kit.CLEAR))
+	hb.mouse_filter = Control.MOUSE_FILTER_PASS
 	hb.name = "Habits"
 
 
@@ -88,7 +90,7 @@ func _say(t: String, old: bool, waiting: bool) -> void:
 	rs_text.size.x = RS_RECT.size.x - rs_text.position.x - 6.0
 	rs_tag.visible = old
 	rs_text.add_theme_color_override("font_color", Kit.DIM if (old or waiting) else Kit.TXT)
-	rs_text.add_theme_font_size_override("font_size", 18 if (old or waiting) else 20)
+	rs_text.add_theme_font_size_override("font_size", 18 if (old or waiting) else 23)   # HUDC2 (critic 1 item 11): what just happened, louder
 	rs_text.add_theme_font_override("font", Kit.font_of("semi" if (old or waiting) else "bold"))
 
 
@@ -192,7 +194,15 @@ func _picks(G: Dictionary, extra: String) -> void:
 	if extra == "":
 		hb.size.y = y + 10.0
 		return
-	var rt := _rich(Kit.say(extra).replace("[b]", "[b][color=#e9edf5]").replace("[/b]", "[/color][/b]").replace("[g]", "[b][color=#ffc83a]").replace("[/g]", "[/color][/b]"), 15, Vector2(0, y))
+	# HUDC2 (critic 1 item 6: "slim the opponent's read to C's one line ... the extra lines go to a hover panel"): the first
+	# line under HIS PICKS, all of it on hover (at 945 the three-line box was unreadable small text)
+	var all_lines := Kit.say(extra).split("\n")
+	var plain := RegEx.create_from_string("\\[/?[a-z]+[^\\]]*\\]")
+	var tip := "# What you know about %s" % Kit.say("him")
+	for l in all_lines:
+		tip += "\n" + plain.sub(str(l), "", true)
+	Kit.help(hb, tip, "down")
+	var rt := _rich(str(all_lines[0]).replace("[b]", "[b][color=#e9edf5]").replace("[/b]", "[/color][/b]").replace("[g]", "[b][color=#ffc83a]").replace("[/g]", "[/color][/b]") + ("  [color=#8d99b3]+%d more (hover)[/color]" % (all_lines.size() - 1) if all_lines.size() > 1 else ""), 16, Vector2(0, y))
 	rt.add_theme_color_override("default_color", Color("#b8c2d6"))
 	_fit.call_deferred(rt)
 
@@ -211,7 +221,7 @@ func _rich(t: String, sz: int, at: Vector2) -> RichTextLabel:
 	rt.add_theme_font_size_override("bold_font_size", sz)
 	rt.add_theme_color_override("default_color", Kit.TXT)
 	rt.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
-	rt.add_theme_constant_override("outline_size", 3)
+	rt.add_theme_constant_override("outline_size", 6)
 	rt.text = "[right]" + t + "[/right]"
 	rt.fit_content = true
 	rt.position = at + Vector2(0, 4)

@@ -55,10 +55,11 @@
   "IRON1": {
    "title": "Lift the pressure fighter to 45+ on the simpler bot, then turn on gentle body drain",
    "seat": "claude-console",
-   "status": "running",
+   "status": "landed",
    "started": "2026-12-03T13:01",
    "eta": "1.5 h",
-   "tab": "c50"
+   "tab": "c50",
+   "note": "5a2fad166 body work pBodyCrit 30 ON both homes: Iron 43.3 -> 50.8 / 46.5 -> 50.3"
   },
   "TURNAP3": {
    "title": "Your turn idea, round 3: your playtest fixes + scoring",
@@ -72,8 +73,11 @@
   "CARDS2": {
    "title": "Your chat's close-round rule (ring control + aggression): measure it, then into the game",
    "seat": "claude-console",
-   "status": "queued",
-   "note": "starts after IRON1 (same rules file)"
+   "status": "running",
+   "note": "starts after IRON1 (same rules file)",
+   "started": "2026-12-03T17:45",
+   "eta": "2 h",
+   "tab": "c55"
   },
   "EXCHFLOW2": {
    "title": "Punches flow, round 2: combos as one scene, no freeze before and after an exchange",
@@ -115,7 +119,7 @@
    "started": "2026-12-03 16:56",
    "eta": "~90 min",
    "status": "landed",
-   "note": "57f04d629 TITLE > WATCH A FIGHT"
+   "note": "57f04d629 + 696966912 + fa523b6d0; WatchBar split finished by main session"
   },
   "HUDC1CRIT": {
    "title": "Fresh critic: .exe fight screen vs your look C mock",
@@ -137,7 +141,8 @@
    "who": "claude console",
    "started": "2026-12-03T17:18",
    "eta": "~90 min",
-   "status": "running"
+   "status": "landed",
+   "note": "e93ecf4eb first design; missed his evening note -> CARDFACE3"
   },
   "HUDC2": {
    "title": "Look C .exe round 2: holo numbers beside the figure, men in the ring, step buttons, critic list",
@@ -151,6 +156,20 @@
    "who": "claude console",
    "started": "2026-12-03T17:33",
    "eta": "~90 min",
+   "status": "running"
+  },
+  "DEFENCE2": {
+   "title": "His idea: defence by body part + target on the holo + feint costs rhythm (probe + critics)",
+   "who": "claude console c14",
+   "started": "2026-12-03T17:49",
+   "eta": "~2 h",
+   "status": "running"
+  },
+  "CARDFACE3": {
+   "title": "Cards v2 to your note: no speed word (gold pips), the figure as a dark ink silhouette with a gold rim",
+   "who": "claude console c15",
+   "started": "2026-12-03T17:53",
+   "eta": "~60 min",
    "status": "running"
   }
  },

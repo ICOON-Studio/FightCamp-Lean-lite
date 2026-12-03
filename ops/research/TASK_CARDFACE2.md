@@ -53,3 +53,14 @@ None: card faces only.
 ## Acceptance
 All 21 cards in both homes show the mini holo with the right part lit and the power colour, the new font, nothing cut at
 1080 or his 945 window; fight4_screen_test green; 0 console errors over 5 page bouts; the board question with the sheet.
+
+## OWNER, 3 Dec evening (to the S596 session, on a still of the Body Jab and Cross cards) - DO THIS BEFORE YOU FINISH
+"the holo is terrible looking compared to the background art , one says fast which is speed the other says mid wihch range , it is
+confusing to the player to understand those like that"
+Decided (S596, Claude as designer):
+1. NO SPEED WORD. "MID" is a range word everywhere else (CLOSE / MID / LONG tabs), so FAST / MID / SLOW goes. Speed shows as 1-3
+   small speed pips (or chevrons) in the card's own gold, with a tooltip "Speed: fast / medium / slow". No word beside the figure.
+2. THE FIGURE MATCHES THE CARD ART, NOT A HOLOGRAM. No cyan wireframe outline on a painted card. Draw it as a solid dark ink
+   silhouette (the card frame's dark) with a thin gold rim like the card border, small, in the corner; only the part hit glows in
+   the power colour (defences: the covered part in the defence colour). Same in both homes (cardface.js + Fight4CardFace.gd).
+3. Check it on a still of the hand at 1920x1080 next to the painted art before you call it done; open the still yourself.

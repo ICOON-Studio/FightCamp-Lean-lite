@@ -5582,7 +5582,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-03 17:11 board_sync",
+  "updated": "2026-12-03 17:45 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5824,19 +5824,28 @@
     "title": "MMA ground map round 5: the guard is a fight, counters cost, the guard player's door has a price, dead ways cut; critics MMACRIT6",
     "who": "",
     "started": "2026-12-03T10:15",
-    "run": "GRAPPLEMAP5"
+    "run": "GRAPPLEMAP5",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "Lift the pressure fighter to 45+ on the simpler bot, then turn on gentle body drain",
     "who": "",
     "started": "2026-12-03T13:01",
-    "run": "IRON1"
+    "run": "IRON1",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "Your turn idea, round 3: your playtest fixes + scoring",
     "who": "",
     "started": "2026-12-03T15:06",
-    "run": "TURNAP3"
+    "run": "TURNAP3",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Your chat's close-round rule (ring control + aggression): measure it, then into the game",
+    "who": "",
+    "started": "2026-12-03T17:45",
+    "run": "CARDS2"
    },
    {
     "title": "Punches flow, round 2: combos as one scene, no freeze before and after an exchange",
@@ -5863,7 +5872,8 @@
     "title": "Watch an online card fight in the .exe (look C screen)",
     "who": "",
     "started": "2026-12-03 16:56",
-    "run": "FIGHTNET2"
+    "run": "FIGHTNET2",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "Fresh critic: .exe fight screen vs your look C mock",
@@ -5877,6 +5887,24 @@
     "who": "",
     "started": "2026-12-03T16:59",
     "run": "NARRATE3"
+   },
+   {
+    "title": "Your card marks: a small body holo on each card (where it hits / what it covers, power by colour) + game fonts",
+    "who": "",
+    "started": "2026-12-03T17:18",
+    "run": "CARDFACE2"
+   },
+   {
+    "title": "Look C .exe round 2: holo numbers beside the figure, men in the ring, step buttons, critic list",
+    "who": "",
+    "started": "2026-12-03T17:26",
+    "run": "HUDC2"
+   },
+   {
+    "title": "His Claude explains every move on the page + a guide line each turn (friend learns by watching)",
+    "who": "",
+    "started": "2026-12-03T17:33",
+    "run": "AGENTGUIDE1"
    }
   ],
   "next": [
@@ -5884,6 +5912,12 @@
     "id": "AGENTGUIDE1",
     "who": "console worker",
     "title": "Your ask: his Claude explains every move on the page (what it sees, options, why) + a guide line each turn, so your friend learns by watching",
+    "after": "a free tab"
+   },
+   {
+    "id": "DEFENCE2",
+    "who": "console worker",
+    "title": "Your idea: defence by body part (High / Low / Cover / Check for kicks), the target lit on your holo, a feint costs rhythm - probe + critics first",
     "after": "a free tab"
    },
    {

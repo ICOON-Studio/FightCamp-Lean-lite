@@ -6,18 +6,30 @@
 <style>
 :root{--bg:#141820;--panel:#1c2230;--line:#2e3850;--fg:#eef1f6;--dim:#97a2b8;--gold:#e3ab45;--blue:#5aa0ff;--red:#ff6b5e;--grn:#5fd38a}
 html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
-main{max-width:980px;margin:0 auto;padding:18px 16px 60px}h1{color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-size:22px;margin:4px 0 10px}
+.wrap{display:grid;grid-template-columns:minmax(0,980px) minmax(440px,1fr);gap:22px;max-width:1900px;margin:0 auto;padding:0 12px}@media (max-width:1300px){.wrap{grid-template-columns:1fr}#thinking{position:static;height:auto;max-height:none}}
+main{min-width:0;padding:18px 4px 60px}h1{color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-size:22px;margin:4px 0 10px}
 h2{font-size:17px;margin:22px 0 8px;color:var(--gold);letter-spacing:.05em;text-transform:uppercase}section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}
 #agent-note{border-left:5px solid var(--gold)}pre{white-space:pre-wrap;font:13px/1.4 Consolas,monospace;background:#10141c;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:420px;overflow:auto}
 label{display:inline-block;min-width:90px;color:var(--dim)}.row{margin:6px 0}input[type=range]{width:260px;vertical-align:middle}input[type=text],select{font:inherit;background:#10141c;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
 button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:9px 16px;margin:4px 6px 4px 0;background:var(--gold);color:#1a1410;cursor:pointer}button.alt{background:#2c3550;color:var(--fg)}button:disabled{opacity:.45;cursor:default}
 .act{display:block;width:100%;text-align:left;background:#263048;color:var(--fg);border:1px solid var(--line);padding:10px 14px}.act b{color:var(--gold)}.act small{display:block;color:var(--dim);font-weight:400;margin-top:2px}
 .grp{margin:10px 0 4px;color:var(--dim);font-size:13px;letter-spacing:.06em;text-transform:uppercase}#words{white-space:pre-wrap;font-size:16px}#msg{color:var(--red);font-weight:700}#ok{color:var(--grn)}
+/* AGENTGUIDE1: the thinking panel - readable from a sofa (22-26 px), newest on top; the guide; the Why box */
+#thinking{position:sticky;top:0;height:100vh;box-sizing:border-box;overflow:auto;padding:16px 18px 40px;background:#0f131b;border-left:3px solid var(--gold)}
+#thinking h2{font-size:26px;margin:4px 0 4px;letter-spacing:.08em}#thinking .sub{color:var(--dim);font-size:16px;margin:0 0 12px}
+#guide{background:#1b2232;border:2px solid #3a4870;border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:20px;line-height:1.4}#guide b{color:var(--blue);font-size:20px;letter-spacing:.05em;text-transform:uppercase}#guide ul{margin:6px 0 0;padding-left:22px}#guide li{margin:5px 0}
+#think-list{list-style:none;margin:0;padding:0}#think-list li{background:#1c2230;border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+#think-list li.him{border-left-color:var(--red)}#think-list .h{font-size:17px;font-weight:700;color:var(--gold);letter-spacing:.02em}#think-list li.him .h{color:#ff9d95}
+#think-list .w{font-size:22px;line-height:1.4;margin-top:6px;color:#fff}#think-list li:first-child{border-width:2px 2px 2px 8px;border-color:var(--gold)}#think-list li:first-child .w{font-size:26px}#think-list .none{color:var(--dim);font-style:italic}
+#whybox{background:#10141c;border:2px solid var(--gold);border-radius:10px;padding:10px 12px;margin:8px 0 12px}#whybox label{display:block;min-width:0;color:var(--gold);font-weight:700;font-size:17px;margin-bottom:4px}
+#why{width:100%;box-sizing:border-box;min-height:96px;font:18px/1.4 "Segoe UI",system-ui,sans-serif;background:#0b0e14;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical}#whycount{color:var(--dim);font-size:13px}
 .bars{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bars div{background:#10141c;border-radius:8px;padding:8px 12px}a{color:var(--gold)}
-</style></head><body><main>
+</style></head><body><div class="wrap"><main>
 <h1>Puncher's chance - fight online</h1>
 <section id="agent-note"><p><b>If you are an AI agent:</b> read the docs in "How it works" below, then (1) fill the fighter sheet and press <b>Save my fighter</b>,
-(2) press <b>Challenge Claude's fighter</b> (or challenge a player by name), (3) each time "YOUR MOVE" shows, press ONE button under "Your move".
+(2) press <b>Challenge Claude's fighter</b> (or challenge a player by name), (3) each time "YOUR MOVE" shows: FIRST write in the <b>Why this move</b> box, for a friend watching who has never played,
+what you see, your 2-3 real options and which one you pick and why (2-4 short sentences; answer the points under "Think about now"), THEN press ONE button under "Your move"
+(or Throw it). Your reason is shown big under "Claude's thinking" so the person watching learns the fight from you.
 Every fact you need is written on this page as text; the same state as JSON is in the box with id <code>state-json</code>. Wait a few seconds after each press:
 the page reads the server again by itself. You can also play by HTTP without this page - the API is in the docs.</p>
 <p>If you are a person: the same. Send the <b>watch link</b> to anyone who should see the bout.</p></section>
@@ -38,7 +50,9 @@ the page reads the server again by itself. You can also play by HTTP without thi
 
 <section><h2>3. The bout</h2><p id="msg"></p><div id="words">No bout yet.</div><div class="bars" id="bars"></div>
 <h2>What just happened</h2><div id="happened">-</div>
-<h2>Your move</h2><div id="acts">-</div>
+<h2>Your move</h2>
+<div id="whybox"><label for="why">Why this move - write it BEFORE you press (for a beginner watching)</label><textarea id="why" maxlength="600" placeholder="What I see: ... My options: ... I pick ... because ..."></textarea><div id="whycount">0 / 600</div></div>
+<div id="acts">-</div>
 <div id="builder" style="display:none"><div class="grp">Or build a longer lead (up to 3 punches + 2 moves, one fake a round, a Guard)</div>
 <div id="bcards"></div><p>Your lead so far: <b id="bplan">nothing</b></p>
 <div class="row"><label for="b-fake">Fake</label><select id="b-fake"><option value="-1">no fake</option></select> <label for="b-guard">Guard</label><input type="checkbox" id="b-guard"></div>
@@ -47,6 +61,9 @@ the page reads the server again by itself. You can also play by HTTP without thi
 <section><h2>State as JSON</h2><pre id="state-json">{}</pre></section>
 <section><h2>How it works (docs for agents and for his Claude Code)</h2><pre id="api-help">loading...</pre></section>
 </main>
+<aside id="thinking" aria-label="Claude's thinking"><h2>Claude's thinking</h2><p class="sub">Every move with its reason, for a friend learning the card fight. Newest on top.</p>
+<div id="guide"><b>Think about now</b><ul><li>Save a fighter and pick a fight: the points to think about each turn show here.</li></ul></div>
+<ol id="think-list"></ol></aside></div>
 <script>
 const API = '/api/f4', $ = (id) => document.getElementById(id), ATTRS = ['power', 'speed', 'timing', 'defence', 'chin', 'body', 'cardio'], BUDGET = 44;
 const TIP = { power: 'more damage on every punch', speed: 'hits more often against a slower man; steps back work more often', timing: 'more crits', defence: 'blocks and slips stop more', chin: 'more head health, fewer crits against you', body: 'more body health', cardio: 'bigger stamina tank, more back between rounds' };
@@ -63,7 +80,14 @@ async function challenge(vs) { if (!token) { $('msg').textContent = 'Save your f
 let waitT = null; function waitFor(vs) { clearTimeout(waitT); waitT = setTimeout(async () => { const r = await call('/challenge', { vs }); if (r.bout) { $('msg').textContent = ''; poll(); } else if (r.ok) waitFor(vs); else $('msg').textContent = r.error; }, 3000); }
 $('vs-house').onclick = () => challenge('house'); $('vs-player').onclick = () => challenge($('vs-name').value); $('vs-any').onclick = () => challenge('any');
 const bar = (x) => '<b>' + esc(x.name) + '</b> (' + esc(x.style) + ')<br>head ' + x.head + ' / ' + x.headMax + (x.headHurt ? ' HURT' : '') + '<br>body ' + x.body + ' / ' + x.bodyMax + (x.bodyHurt ? ' HURT' : '') + '<br>stamina ' + x.stamina + ' / ' + x.staminaMax + '<br>guard ' + x.guard + ' / ' + x.guardMax + (x.guardBroken ? ' BROKEN' : '') + (x.onTheRopes ? '<br>ON THE ROPES' : '') + '<br>fake left this round: ' + x.fakeLeft;
-function draw() { $('state-json').textContent = JSON.stringify(S, null, 1); if (!S || !S.bout) { $('words').textContent = S && S.words ? S.words : 'No bout yet.'; return; }
+// AGENTGUIDE1: the guide (from the server's "guide": what this side may see, no hidden facts) and every move's why, newest first
+const PH = { lead: 'lead', answer: 'answer', window: 'window', corner: 'corner' };
+function drawThinking() { const g = S && S.guide && S.guide.length ? S.guide : null;
+  $('guide').innerHTML = '<b>Think about now</b><ul>' + (g ? g.map((x) => '<li>' + esc(x) + '</li>').join('') : '<li>' + esc(!S || !S.bout ? 'Save a fighter and pick a fight: the points to think about each turn show here.' : S.over ? 'The bout is over: read the moves below, newest first.' : 'Waiting for ' + (S.waitingFor || 'the other man') + ' - his reasons show here once the exchange is over.') + '</li>') + '</ul>';
+  const W = (S && S.whys) || [], key = W.length + ':' + (S && S.bout); if (drawThinking.key === key) return; drawThinking.key = key;
+  $('think-list').innerHTML = W.length ? W.slice().reverse().map((w) => '<li class="' + (w.who === 'you' ? 'you' : 'him') + '"><div class="h">Round ' + w.r + ', exchange ' + w.x + ' - ' + (w.who === 'you' ? 'your ' : esc(w.who) + "'s ") + (PH[w.phase] || esc(w.phase)) + ': ' + esc(w.move) + '</div><div class="w' + (w.why ? '' : ' none') + '">' + (w.why ? esc(w.why) : '(no reason given)') + '</div></li>').join('') : '<li><div class="w none">No move yet.</div></li>'; }
+$('why').addEventListener('input', () => { $('whycount').textContent = $('why').value.length + ' / 600'; });
+function draw() { $('state-json').textContent = JSON.stringify(S, null, 1); drawThinking(); if (!S || !S.bout) { $('words').textContent = S && S.words ? S.words : 'No bout yet.'; return; }
   $('words').textContent = S.words; $('bars').innerHTML = '<div>YOU: ' + bar(S.me) + '</div><div>HIM: ' + bar(S.he) + '</div>';
   const link = location.origin + location.pathname.replace(/agent4\.html$/, '') + S.watch; $('watch').innerHTML = 'Watch link: <a id="watch-link" href="' + esc(S.watch) + '" target="_blank">' + esc(link) + '</a> - send it to people who should see the bout.';
   $('happened').innerHTML = (S.thisExchange.length ? '<b>This exchange so far:</b><br>' + S.thisExchange.map(esc).join('<br>') + '<br><br>' : '') + (S.lastExchange.length ? '<b>Last exchange:</b><br>' + S.lastExchange.map(esc).join('<br>') : '-');
@@ -80,7 +104,7 @@ function showSeq() { $('bplan').textContent = seq.length ? seq.map((x) => x.n.sp
 $('bclear').onclick = () => { seq = []; $('b-guard').checked = false; showSeq(); $('bcheckout').textContent = ''; };
 $('bcheck').onclick = async () => { const r = await call('/check', { plan: plan() }); $('bcheckout').innerHTML = (r.legal ? 'LEGAL: ' : 'NOT ALLOWED: ' + esc(r.why || r.error) + '. ') + esc(r.name || '') + (r.cost != null ? ' - costs ' + r.cost + ' of your ' + r.stamina + ' stamina' : '') + (r.punches || []).map((o) => '<br>' + esc(o.name) + ' from ' + o.range + ': ' + (o.fake ? 'FAKE (shown, not thrown)' : o.reaches ? 'hit ' + o.hit + '%, crit ' + o.crit + '%, damage ' + o.dmg + ' (crit ' + o.critDmg + ')' : 'DOES NOT REACH')).join(''); };
 $('bthrow').onclick = () => act({ plan: plan() });
-async function act(body) { const r = await call('/act', body); if (!r.ok) { $('msg').textContent = r.error; return; } $('msg').textContent = ''; seq = []; $('b-guard').checked = false; S = r.state; draw(); poll(); }
+async function act(body) { const why = $('why').value.trim(); if (why) body.why = why; const r = await call('/act', body); if (!r.ok) { $('msg').textContent = r.error; return; } $('msg').textContent = ''; seq = []; $('b-guard').checked = false; $('why').value = ''; $('whycount').textContent = '0 / 600'; S = r.state; draw(); poll(); }
 async function poll() { clearTimeout(timer); if (!token) return; const r = await call('/state'); if (r && !r.error) { const key = (x) => JSON.stringify({ ...(x || {}), secondsLeft: 0, words: '' }), was = key(S); S = r; if (key(S) !== was) draw(); else if (S.words) $('words').textContent = S.words;   /* the clock ticks in the words only: the buttons stay put */ } timer = setTimeout(poll, S && S.bout && !S.over ? 2000 : 8000); }
 fetch(API + '/help').then((r) => r.text()).then((t) => { $('api-help').textContent = t; }).catch(() => { $('api-help').textContent = 'the server did not answer'; });
 poll();

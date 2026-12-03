@@ -128,18 +128,27 @@ func _look_star(m: Dictionary, col: Color) -> void:   # CRITICAL: a comic impact
 	tw.tween_property(burst, "rotation", deg_to_rad(25), 1.1)
 	tw.tween_property(burst, "modulate:a", 0.0, 1.1).set_ease(Tween.EASE_IN)
 	# S596 (main session): no impact star - it sat on both faces and hid the punch landing (owner: nothing on or near the
-	# fighters); the word CRITICAL is on the lead tab, the rays and sparks carry the moment
-	for i in 26:
-		var a := float(i) / 26.0 * TAU + i
-		var d := 300.0 + (i * 47) % 300
-		var s := _poly(_node(C), PackedVector2Array([Vector2(-6, -6), Vector2(6, -6), Vector2(6, 6), Vector2(-6, 6)]), col)
-		var n: Node2D = s.get_parent()
-		n.scale = Vector2(1.4, 1.4)
-		var ts := _tw(n).set_parallel()
-		ts.tween_property(n, "position", C + Vector2(cos(a) * d, sin(a) * d * 0.6), 1.0).set_delay(0.05 + (i % 5) * 0.03).set_ease(Tween.EASE_OUT)
-		ts.tween_property(n, "rotation", deg_to_rad(540), 1.0).set_delay(0.05 + (i % 5) * 0.03)
-		ts.tween_property(n, "scale", Vector2(0.2, 0.2), 1.0).set_delay(0.05 + (i % 5) * 0.03)
-		ts.tween_property(n, "modulate:a", 0.0, 1.0).set_delay(0.05 + (i % 5) * 0.03)
+	# fighters); the word is on the lead tab. HUDC2 (critic 1 item 5: "replace the scattered orange squares with C's
+	# white-blue burst at the glove contact"): a white flash with the thrower's colour rim where his glove meets the other's
+	# head (behind the men, ~220 px on the stage), 0.3 s - no confetti.
+	var k := int(m.get("k", -1))
+	var at := C + Vector2((HEAD_DX if k == 0 else -HEAD_DX) if k >= 0 else 0.0, HEAD_Y - C.y)
+	var core_t := _grad_tex([[0.0, Color(1, 1, 1, 1.0)], [0.35, Color(0.85, 0.93, 1.0, 0.95)], [0.7, Color(col, 0.55)], [1.0, Color(col, 0.0)]], true, 128, 128)
+	core_t.fill_from = Vector2(0.5, 0.5)
+	core_t.fill_to = Vector2(1.0, 0.5)
+	var hit := _node(at)
+	var glow := TextureRect.new()
+	glow.texture = core_t
+	glow.size = Vector2(164, 164)
+	glow.position = -glow.size * 0.5
+	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hit.add_child(glow)
+	_line(hit, _ellipse(70, 62), Color(col.lightened(0.2), 0.95), 6.0, true)
+	hit.scale = Vector2(0.3, 0.3)
+	var th := _tw(hit)
+	th.tween_property(hit, "scale", Vector2.ONE, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	th.tween_interval(0.18)
+	th.tween_property(hit, "modulate:a", 0.0, 0.35)
 
 
 func _look_drop(m: Dictionary, col: Color) -> void:   # DOWN: the floor answers - a shock ring, dust, the quake
@@ -283,65 +292,93 @@ func _look_lock(m: Dictionary, col: Color) -> void:   # HE IS OPEN: a sight clos
 
 ## HUDC1 (S597, his mark ops/Feedback/2026-12-03-06 on the chevrons: "arrow colour matches fighters ? can the arrows be
 ## replaced with like a punch thrown to the direction ? it looks cheap effects"): the lead goes to a man = a punch thrown
-## from his side toward the other man, in his corner's colour, BEHIND the men (S596): a fist-shaped head on a tapered
-## trail shoots in at chest height with speed lines, then a shock ring and short rays burst where it lands (around the
-## other man - the men stay in front of it). No arrows.
+## from his side toward the other man, in his corner's colour, BEHIND the men (S596). No arrows.
+## HUDC2 (S597, critic 1 on mark 06: "the ring with long rays landing in EMPTY AIR behind him ... the rays reach the crowd"):
+## the fist (a ~90 px glow, white core) rises from behind the leader's head and travels in the gap ABOVE the two heads, a
+## short tapered trail behind it (never past THRUST_TRAIL), and lands ON the other man's head edge: a small shock ring and
+## 7 short speed lines there - no long rays. Still behind the men (the S596 rule wins over the critic's "draw it in front"):
+## the path is chosen so the fist never crosses a man.
+const HEAD_Y := 188.0          # the heads on the ring picture (ring px), at the guard
+const HEAD_DX := 78.0          # each head from the middle
+const HEAD_TOP := 150.0        # the top of a head
+const THRUST_TRAIL := 200.0    # ring px (x1.35 on the stage: under 300)
+const THRUST_FIST := 66.0      # ring px (~90 on the stage)
+
+
+static func thrust_path(dir: float, t: float) -> Vector2:   # the fist's flight: over the leader's head, down onto the other's
+	var s := Vector2(C.x - 190.0 * dir, HEAD_TOP - 18.0)
+	var q := Vector2(C.x - 10.0 * dir, HEAD_TOP - 78.0)
+	var p := thrust_hit(dir)
+	return s.lerp(q, t).lerp(q.lerp(p, t), t)
+
+
+static func thrust_hit(dir: float) -> Vector2:              # where it lands: the top edge of the other man's head, his near side
+	return Vector2(C.x + (HEAD_DX - 22.0) * dir, HEAD_TOP + 4.0)
+
+
 func _look_thrust(m: Dictionary, col: Color) -> void:
 	var dir := float(m.dir)
-	var y := C.y - 10.0
-	var x0 := C.x - 430.0 * dir          # behind the leader's back
-	var x1 := C.x + 230.0 * dir          # past the middle: behind the other man
 	var n := _node(Vector2.ZERO)
-	var trail := _poly(n, PackedVector2Array(), Color.WHITE)   # fades in from the tail to the fist (vertex colours)
-	trail.vertex_colors = PackedColorArray([Color(col, 0.0), Color(col, 0.75), Color(col, 0.75), Color(col, 0.0)])
-	var core := _poly(n, PackedVector2Array(), Color.WHITE)
-	core.vertex_colors = PackedColorArray([Color(1, 1, 1, 0.0), Color(col.lightened(0.7), 0.95), Color(col.lightened(0.7), 0.95), Color(1, 1, 1, 0.0)])
-	var glow_t := _grad_tex([[0.0, Color(1, 1, 1, 0.95)], [0.3, Color(col.lightened(0.4), 0.8)], [0.7, Color(col, 0.3)], [1.0, Color(col, 0.0)]], true, 128, 128)
+	var trail := Line2D.new()   # tapered: thin and clear at the tail, full at the fist
+	trail.width = 34.0
+	var wc := Curve.new()
+	wc.add_point(Vector2(0.0, 0.08))
+	wc.add_point(Vector2(1.0, 1.0))
+	trail.width_curve = wc
+	var gr := Gradient.new()
+	gr.offsets = PackedFloat32Array([0.0, 0.6, 1.0])
+	gr.colors = PackedColorArray([Color(col, 0.0), Color(col, 0.55), Color(col.lightened(0.5), 0.9)])
+	trail.gradient = gr
+	trail.joint_mode = Line2D.LINE_JOINT_ROUND
+	n.add_child(trail)
+	var glow_t := _grad_tex([[0.0, Color(1, 1, 1, 1.0)], [0.28, Color(col.lightened(0.55), 0.9)], [0.65, Color(col, 0.45)], [1.0, Color(col, 0.0)]], true, 128, 128)
 	glow_t.fill_from = Vector2(0.5, 0.5)
 	glow_t.fill_to = Vector2(1.0, 0.5)
-	var fist := TextureRect.new()   # the fist: a hot glow, not a flat disc
+	var fist := TextureRect.new()
 	fist.texture = glow_t
-	fist.size = Vector2(150, 130)
+	fist.size = Vector2(THRUST_FIST, THRUST_FIST) * 1.3   # the glow's soft rim; the bright fist ~THRUST_FIST
 	fist.pivot_offset = fist.size * 0.5
 	fist.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	n.add_child(fist)
-	var shine := Node2D.new()
-	n.add_child(shine)
-	var lines: Array = []
-	for i in 4:
-		var l := _line(n, PackedVector2Array([Vector2.ZERO, Vector2.ZERO]), Color(col.lightened(0.3), 0.8), 5.0 - i * 0.8)
-		lines.append(l)
-	var shoot := func(t: float) -> void:
-		var tip := lerpf(x0, x1, t)
-		var tail := lerpf(x0, x0 + (x1 - x0) * 0.25, t)
-		var back := tail - dir * 10.0
-		trail.polygon = PackedVector2Array([Vector2(back, y - 6), Vector2(tip, y - 40), Vector2(tip, y + 40), Vector2(back, y + 6)])
-		core.polygon = PackedVector2Array([Vector2(back, y - 2), Vector2(tip, y - 14), Vector2(tip, y + 14), Vector2(back, y + 2)])
-		fist.position = Vector2(tip + dir * 10.0, y) - fist.size * 0.5
-		shine.position = Vector2(tip, y)
-		for i in lines.size():
-			var oy: float = [-62.0, 58.0, -94.0, 90.0][i]
-			var ln: float = (220.0 - i * 40.0) * t
-			(lines[i] as Line2D).points = PackedVector2Array([Vector2(tip - dir * (60.0 + ln), y + oy), Vector2(tip - dir * 50.0, y + oy * 0.8)])
-	shoot.call(0.0)
+	var fly := func(t: float) -> void:
+		var tip := thrust_path(dir, t)
+		var pts := PackedVector2Array()
+		var steps := 14
+		var len_left := THRUST_TRAIL
+		var prev := tip
+		pts.append(tip)
+		for i in range(1, steps + 1):   # back along the path, at most THRUST_TRAIL long
+			var u := t - float(i) / steps * t
+			var q := thrust_path(dir, maxf(0.0, u))
+			var seg := prev.distance_to(q)
+			if seg >= len_left:
+				pts.append(prev + (q - prev).normalized() * len_left)
+				break
+			len_left -= seg
+			pts.append(q)
+			prev = q
+		pts.reverse()
+		trail.points = pts
+		fist.position = tip - fist.size * 0.5
+	fly.call(0.0)
 	var tw := _tw(n)
-	tw.tween_method(shoot, 0.0, 1.0, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.tween_interval(0.25)
-	tw.tween_property(n, "modulate:a", 0.0, 0.45)
-	# the landing: a shock ring and short rays around the other man, after the fist arrives
-	var hit := _node(Vector2(x1, y))
-	var ring := _line(hit, _ellipse(30, 26), Color(col.lightened(0.2), 0.95), 9.0, true)
-	for i in 10:
-		var a := float(i) / 10.0 * TAU + 0.3
-		var p := _poly(hit, PackedVector2Array([Vector2(cos(a - 0.05), sin(a - 0.05)) * 70.0, Vector2(cos(a), sin(a)) * 190.0, Vector2(cos(a + 0.05), sin(a + 0.05)) * 70.0]), Color.WHITE)
-		p.vertex_colors = PackedColorArray([Color(col.lightened(0.5), 0.9), Color(col, 0.0), Color(col.lightened(0.5), 0.9)])
+	tw.tween_method(fly, 0.0, 1.0, 0.26).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_interval(0.2)
+	tw.tween_property(n, "modulate:a", 0.0, 0.4)
+	# the landing ON his head edge: a small shock ring and short speed lines, nothing that reaches the crowd
+	var hit := _node(thrust_hit(dir))
+	var ring := _line(hit, _ellipse(34, 28), Color(col.lightened(0.35), 0.95), 7.0, true)
+	for i in 7:
+		var ang := -PI * 0.5 + (float(i) - 3.0) * 0.5 + 0.25 * dir   # a fan around the top, leaning on with the punch
+		var d := Vector2(cos(ang), sin(ang))
+		_line(hit, PackedVector2Array([d * 40.0, d * 80.0]), Color(col.lightened(0.6), 0.9), 4.0)
 	hit.modulate.a = 0.0
-	hit.scale = Vector2(0.3, 0.3)
+	hit.scale = Vector2(0.4, 0.4)
 	var th := _tw(hit)
-	th.tween_interval(0.22)
+	th.tween_interval(0.25)
 	th.tween_property(hit, "modulate:a", 1.0, 0.03)
-	th.parallel().tween_property(hit, "scale", Vector2(1.6, 1.6), 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	th.parallel().tween_property(ring, "width", 2.0, 0.55)
+	th.parallel().tween_property(hit, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	th.parallel().tween_property(ring, "width", 2.0, 0.5)
 	th.tween_property(hit, "modulate:a", 0.0, 0.35)
 
 

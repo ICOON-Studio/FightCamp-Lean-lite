@@ -11,6 +11,9 @@ extends Control
 ## here not in his face"): no pointer lines any more. The holo stands in the plate's OUTER corner, as in the C mock, and each
 ## number sits ON its part as a badge - the head's a round badge where the head is, the body's a pill on the torso - its rim
 ## in the part's state (calm cyan, worn amber, red and filled under the rules' hurt line). Nothing points into the figure.
+## HUDC2 (S597, fresh critic 1 on marks 01 / 02: "the BODY number is now a ring badge sitting ON the chest", "the HEAD ring
+## badge covers the holo figure's whole face"): the two badges stand BESIDE the figure, on the plate's side of it, the head's
+## level with the head and the body's level with the chest. Nothing is drawn over the figure but the hurt part's glow.
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
@@ -20,13 +23,14 @@ const BM := preload("res://scripts/rules/BodyMap.gd")
 const Set := preload("res://scripts/ui/fight4/Fight4Set.gd")
 
 const PLATE := Kit.PLATE_L               # his plate (the opponent's mirrored)
-const FIG_W := 124.0                     # the holo's column at the plate's outer edge
+const FIG_W := 100.0                     # the holo's column at the plate's outer edge
 const COL_X := 10.0                      # its margin from the outer edge
 const FIG_Y := 6.0
-const FIG_H := 214.0                     # the whole figure; the column shows it head to mid-thigh
+const FIG_H := 173.0                     # the whole figure; the column shows it head to the knees
 const CLIP_H := 140.0
-const HEAD_D := 58.0                     # the head badge (round)
-const BODY_SZ := Vector2(70, 46)         # the body badge (a pill on the torso)
+const HEAD_D := 54.0                     # the head badge (round), beside the head
+const BODY_SZ := Vector2(54, 54)         # the body badge (round), beside the chest
+const BADGE_GAP := 4.0                   # between the figure's column and the badges
 const CALM := Color("#6fd3ff")
 const BADGE := Color(0.04, 0.07, 0.12, 0.9)
 ## HOLOHUD2 (the hurt head read "only a speck of red on the face"): the hurt part is lit WHOLE - the head box takes skull,
@@ -86,7 +90,7 @@ func build(side: int) -> void:
 		row.mouse_filter = Control.MOUSE_FILTER_STOP
 		row.set_meta("part", part)
 		add_child(row)
-		var num := Kit.put(row, "", 24 if part == "HEAD" else 26, Kit.TXT, Rect2(0, 3, sz.x, sz.y * 0.58), HORIZONTAL_ALIGNMENT_CENTER, "slant")
+		var num := Kit.put(row, "", 22, Kit.TXT, Rect2(-4, 3, sz.x + 8, sz.y * 0.58), HORIZONTAL_ALIGNMENT_CENTER, "slant")
 		num.clip_text = false
 		num.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 		var word := Kit.put(row, "", 14, Kit.DIM, Rect2(0, sz.y * 0.55, sz.x, sz.y * 0.4), HORIZONTAL_ALIGNMENT_CENTER)
@@ -131,8 +135,17 @@ func _part_boxes(baked: Dictionary) -> void:
 		(rows[part].zone as Control).position = (parts[part] as Rect2).position
 		(rows[part].zone as Control).size = (parts[part] as Rect2).size
 		var row: Control = rows[part].row
-		row.position = (parts[part] as Rect2).get_center() - row.size * 0.5
+		# HUDC2: beside the figure on the plate's side (his marks 01 / 02), level with its part, inside the slab
+		var bx := clip.position.x - BADGE_GAP - row.size.x if right else clip.position.x + FIG_W + BADGE_GAP
+		var cy := clampf((parts[part] as Rect2).get_center().y, 6.0 + row.size.y * 0.5, PLATE.size.y - 6.0 - row.size.y * 0.5)
+		row.position = Vector2(bx, cy - row.size.y * 0.5)
 		lines[part] = row.position + row.size * 0.5
+	# the two badges never overlap: the body's goes under the head's when the parts sit close
+	var hr: Control = rows.HEAD.row
+	var br: Control = rows.BODY.row
+	if br.position.y < hr.position.y + hr.size.y + 4.0:
+		br.position.y = minf(hr.position.y + hr.size.y + 4.0, PLATE.size.y - 4.0 - br.size.y)
+		lines.BODY = br.position + br.size * 0.5
 
 
 ## the figure's top left in this plate's coordinates
@@ -208,7 +221,7 @@ func _part(part: String, v: float, m: float, hurt: float, tip: String, raw) -> v
 	sw.tween_property(row, "scale", Vector2.ONE, 0.25)
 
 
-## where a number sits in this plate: its badge's centre, ON its part (tests: numbers_on_part). HUDC1: no line is drawn
+## where a number sits in this plate: its badge's centre, BESIDE its part (tests: numbers_beside). No line is drawn
 ## (his marks: a line ended inside the torso and in the face); the three points are kept for the old callers.
 func line_of(part: String) -> PackedVector2Array:
 	var c: Vector2 = lines.get(part, (rows[part].row as Control).position + (rows[part].row as Control).size * 0.5)

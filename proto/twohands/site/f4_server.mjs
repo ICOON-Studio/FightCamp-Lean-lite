@@ -45,13 +45,21 @@ const norm = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const seedNew = () => crypto.randomInt(1, 1e9);
 
 export function startBout(sheets, sides, seed = seedNew()) { const id = 'b' + nextId++, G = R.newGame(toF(sheets[0]), toF(sheets[1]), seed); G.askCorner = [1, 1];
-  const B = { id, seed, sheets, sides, G, picks: [], bots: sides.map((s, k) => (s === 'house' ? { bot: oddsBot(1), r: R.rngOf(seed * 7 + 3 + k) } : null)), since: Date.now(), started: new Date().toISOString(), over: false, result: null };
+  const B = { id, seed, sheets, sides, G, picks: [], whys: [], bots: sides.map((s, k) => (s === 'house' ? { bot: oddsBot(1), r: R.rngOf(seed * 7 + 3 + k) } : null)), since: Date.now(), started: new Date().toISOString(), over: false, result: null };
   bouts.set(id, B); for (const t of sides) if (players.has(t)) { players.get(t).bout = id; players.get(t).waiting = null; } auto(B); return B; }
 // who must move now: the leader, the defender, the man with a window, or each corner still to pick
 export function awaiting(G) { if (G.over) return []; if (G.phase === 'lead') return [G.lead]; if (G.phase === 'answer') return [1 - G.cur.k]; if (G.phase === 'react') return [G.win.who];
   if (G.phase === 'corner') return [0, 1].filter((k) => G.cornerDone[k] === null); return []; }
 // one pick through the rules (the same function the replay uses)
 export function applyPick(G, p) { if (p.p === 'lead') R.setLead(G, p.plan); else if (p.p === 'answer') R.setAnswer(G, p.ans); else if (p.p === 'react') R.react(G, p.ch); else if (p.p === 'corner') R.setCorner(G, p.k, p.pick); else if (p.p !== 'retire') throw new Error('pick ' + p.p); }
+// AGENTGUIDE1 (S597): a move's WHY - the player's own words for a watching beginner. Plain text only: tags and control characters
+// out, spaces folded, at most WHY_MAX characters; the pages escape it again where they show it. The rules never read it.
+export const WHY_MAX = 600;
+export function cleanWhy(s) { if (s == null) return ''; return String(s).slice(0, 20000).replace(/<[^>]*>?/g, ' ').replace(/[<>]/g, ' ').replace(/[\x00-\x1f\x7f-\x9f]|\u{2028}|\u{2029}/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, WHY_MAX); }
+const PHASE_W = { lead: 'lead', answer: 'answer', react: 'window', corner: 'corner' };
+// what a side may read of the whys: all of its own; the other man's only up to the end of the last finished exchange (a lead's why
+// names the face-down cards)
+const whysFor = (B, k, cut) => B.whys.filter((w) => w.k === k || w.i < cut);
 function play(B, p) { applyPick(B.G, p); B.picks.push(p); B.since = Date.now(); if (B.G.over) end(B); }
 function cornerPlan(B, k) { const s = B.sheets[k], i = B.G.round - 2; return s.house || s.corner === 'auto' ? R.cornerAuto(B.G, k) : Array.isArray(s.corner) && s.corner[i] ? s.corner[i] : null; }
 function auto(B) { let n = 0; while (!B.over && n++ < 400) { const G = B.G, w = awaiting(G); let moved = false;
@@ -124,13 +132,44 @@ const bars = (G, k) => { const f = G.f[k]; return { name: f.n, style: STYLE_N[f.
   headHurt: R.hurtHead(f), bodyHurt: R.hurtBody(f), guardBroken: !!f.broken, onTheRopes: R.onRopes(G, k), fakeLeft: TUNE.feint ? Math.max(0, TUNE.feintCap - (f.feintR || 0)) : 0, cards: f.list.map((id) => ({ id, name: CARDS[id].n, cost: CARDS[id].cost, reach: CARDS[id].reach.map((r) => RANGE_N[r]) })), attributes: { ...f.a } }; };
 // the log cut a watcher (and the other man) may read while the bout runs: up to the end of the last finished exchange
 export function cutOf(G) { let c = 0; G.log.forEach((e, i) => { if (e.lead != null || e.round || e.corner != null || e.end) c = i + 1; }); return c; }
+// WHAT THE OTHER MAN HAS SHOWN (AGENTGUIDE1, for the guide line): his answers so far (each is seen the moment he makes it) and the
+// punches he threw in the finished exchanges - nothing of an open exchange, no fake counts
+const ANS_W = { 'block:head': 'Block high', 'block:body': 'Block low' };
+const ansWord = (key) => { const t = key.split(':')[0]; return ANS_W[key] || (t === 'trade' ? 'Trade a punch' : NAMES[t] || t); };
+function seenOf(G, o, cut, him) { const ans = {}, threw = {}; let n = 0; for (const [key, v] of Object.entries((G.hab[o] || {}).ans || {})) { ans[ansWord(key)] = (ans[ansWord(key)] || 0) + v; n += v; }
+  for (const e of G.log.slice(0, cut)) if (e.p && e.k === o && CARDS[e.id]) threw[CARDS[e.id].n] = (threw[CARDS[e.id].n] || 0) + 1;
+  return { who: him, answers: ans, answered: n, threw }; }
 export function view(B, k) { const G = B.G, o = 1 - k, w = awaiting(G), cut = cutOf(G), cur = G.cur, me = B.sheets[k].name, him = B.sheets[o].name;
   const shown = cur && cur.k === o ? { leader: him, firstPunch: CARDS[cur.combo[0]].n, firstPunchId: cur.combo[0], cards: cur.combo.length, guardUp: !!cur.guard, thrownSoFar: cur.i } : null;
   const lastEx = (() => { let a = cut - 1; while (a > 0 && !G.log[a - 1].lead && !G.log[a - 1].round) a--; return G.log.slice(Math.max(0, a), cut).map((e) => e.t); })();
   const S = { bout: B.id, you: me, him, side: k, phase: B.over ? 'over' : G.phase, yourTurn: !B.over && w.includes(k), waitingFor: B.over ? '' : w.map((i) => B.sheets[i].name).join(' and '),
     round: G.round, rounds: TUNE.rounds, exchange: Math.min(TUNE.exch, G.ex + 1), exchanges: TUNE.exch, range: R.dist(G), rangeName: RANGE_N[R.dist(G)], lead: B.sheets[G.lead].name, cards: [G.score[k], G.score[o]], knockdownsOnYou: G.kds[k], knockdownsOnHim: G.kds[o],
-    me: bars(G, k), he: bars(G, o), shown, thisExchange: G.log.slice(cut).map((e) => e.t), lastExchange: lastEx, actions: actions(G, k), secondsLeft: B.over ? 0 : Math.max(0, Math.round((MOVE - (Date.now() - B.since)) / 1000)), over: B.over, result: B.result, watch: 'watch4.html?bout=' + B.id };
-  S.words = words(S); return S; }
+    me: bars(G, k), he: bars(G, o), shown, seen: seenOf(G, o, cut, him), whys: whysFor(B, k, cut).map((w) => ({ ...w, who: w.k === k ? 'you' : him })), thisExchange: G.log.slice(cut).map((e) => e.t), lastExchange: lastEx, actions: actions(G, k), secondsLeft: B.over ? 0 : Math.max(0, Math.round((MOVE - (Date.now() - B.since)) / 1000)), over: B.over, result: B.result, watch: 'watch4.html?bout=' + B.id };
+  S.guide = guideOf(S); S.words = words(S); return S; }
+// THE GUIDE (AGENTGUIDE1): "Think about now" - 2 to 4 short points from what this side may see (no hidden information), the numbers
+// beside a reason. The agent page shows it every turn and asks the agent to answer it in its why; an HTTP agent gets it in "guide".
+const pctOf = (s) => { const m = /(\d+)%/.exec(s || ''); return m ? +m[1] : 0; };
+const tally = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([n, v]) => n + ' ' + v).join(', ');
+function guideOf(S) { if (S.over || !S.yourTurn) return []; const m = S.me, h = S.he, out = [], R0 = S.rangeName, sn = S.seen;
+  const cond = () => { const t = ['Stamina: you ' + m.stamina + '/' + m.staminaMax + ', him ' + h.stamina + '/' + h.staminaMax + ' - every card costs stamina' + (m.stamina <= TUNE.tired ? '; YOU are tired, so cheap moves or a breath' : h.stamina <= TUNE.tired ? '; HE is tired: push now' : '')];
+    if (h.headHurt) t.push('his head is HURT: a crit to the head now is a knockdown'); if (m.headHurt) t.push('YOUR head is hurt: a crit on you is a knockdown, so defend first');
+    if (h.guardBroken) t.push('his guard is broken: blocks do not save him'); if (h.onTheRopes) t.push('he is on the ropes: he cannot step back'); if (m.onTheRopes) t.push('you are on the ropes: circle off before stepping back');
+    t.push('the judges have it ' + S.cards[0] + '-' + S.cards[1] + (S.cards[0] < S.cards[1] ? ' against you' : S.cards[0] > S.cards[1] ? ' for you' : ''));
+    return t.join('; ') + '.'; };
+  if (S.phase === 'lead') { const reach = m.cards.filter((c) => c.reach.includes(R0)), far = m.cards.filter((c) => !c.reach.includes(R0));
+    out.push('Range ' + R0 + '. From here you reach with ' + (reach.length ? reach.map((c) => c.name).join(', ') : 'nothing') + '.' + (far.length ? ' Too far from ' + R0 + ': ' + far.map((c) => c.name + ' (needs ' + c.reach.join('/') + ')').join(', ') + ' - a step first changes the range.' : ''));
+    const one = S.actions.filter((a) => a.kind === 'lead' && a.punches && a.punches.length === 1 && !a.plan.mv.flat().length).map((a) => a.punches[0]).filter((p) => p.reaches).sort((a, b) => b.hit * b.dmg - a.hit * a.dmg)[0];
+    out.push('You lead: he sees only your FIRST punch and how many cards follow, then answers.' + (one ? ' Best single punch now: ' + one.name + ' - hit ' + one.hit + '%, crit ' + one.crit + '%, damage ' + one.dmg + ' (crit ' + one.critDmg + ').' : ''));
+    out.push(sn.answered ? sn.who + ' has answered ' + sn.answered + ' times: ' + tally(sn.answers) + ' - open with a punch his favourite answer does not stop.' : sn.who + ' has not answered yet: no habit to read, so test him.'); }
+  else if (S.phase === 'answer') { const sh = S.shown || {}, best = S.actions.map((a) => ({ a, p: a.odds && /stops|gets away|holds/.test(a.odds) ? pctOf(a.odds) : 0 })).sort((x, y) => y.p - x.p)[0];
+    out.push(sh.leader + ' leads with a ' + sh.firstPunch + (sh.cards > 1 ? ' and ' + (sh.cards - 1) + ' more card(s) face down' : ', one card only') + (sh.guardUp ? ', guard up' : '') + '. The first punch is all you see: answer it, and the rest comes after.');
+    if (best && best.p) out.push('Best stop on paper: ' + best.a.name + ' (' + best.p + '%, costs ' + best.a.cost + ' stamina). A slip or roll that works can open a counter.');
+    out.push(Object.keys(sn.threw).length ? sn.who + ' has thrown: ' + tally(sn.threw) + ' - what usually follows his ' + sh.firstPunch + '?' : sn.who + ' has thrown nothing yet in a finished exchange: no pattern to read.'); }
+  else if (S.phase === 'react') { const hit = S.actions.filter((a) => /hit \d+%/.test(a.odds)).sort((a, b) => pctOf(b.odds) - pctOf(a.odds))[0];
+    out.push('A window is open: something just went wrong for one man. Options: ' + S.actions.map((a) => a.name).join(', ') + '.' + (hit ? ' Best punch: ' + hit.name + ' (' + hit.odds.split(',').slice(0, 2).join(',') + ').' : '')); }
+  else if (S.phase === 'corner') { const fr = [['legs (stamina)', m.stamina / m.staminaMax], ['body', m.body / m.bodyMax], ['head', m.head / m.headMax]].sort((a, b) => a[1] - b[1]);
+    out.push('Between rounds your corner fixes ONE thing. Your lowest now: ' + fr[0][0] + ' at ' + Math.round(100 * fr[0][1]) + '%. Fix what he is aiming at, or what you will need next round.'); }
+  out.push(cond()); return out.slice(0, 4); }
 function words(S) { const m = S.me, h = S.he, L = [];
   L.push('Bout ' + S.bout + ': ' + S.you + ' v ' + S.him + '. Round ' + S.round + ' of ' + S.rounds + ', exchange ' + S.exchange + ' of ' + S.exchanges + '. The judges: ' + S.cards[0] + '-' + S.cards[1] + '.');
   L.push('Range: ' + S.rangeName + '. ' + S.lead + ' has the lead.'); const b = (x) => x.name + ': head ' + x.head + '/' + x.headMax + ', body ' + x.body + '/' + x.bodyMax + ', stamina ' + x.stamina + '/' + x.staminaMax + ', guard ' + x.guard + '/' + x.guardMax + (x.headHurt ? ', HEAD HURT' : '') + (x.bodyHurt ? ', BODY HURT' : '') + (x.guardBroken ? ', GUARD BROKEN' : '') + (x.onTheRopes ? ', ON THE ROPES' : '') + '.';
@@ -139,10 +178,11 @@ function words(S) { const m = S.me, h = S.he, L = [];
   else if (S.shown) L.push(S.him + ' leads: you see his ' + S.shown.firstPunch + (S.shown.cards > 1 ? ' and ' + (S.shown.cards - 1) + ' more card(s) face down' : '') + (S.shown.guardUp ? ', his guard up' : '') + '.');
   if (!S.over) L.push(S.yourTurn ? 'YOUR MOVE (' + S.phase + '): pick one of the ' + S.actions.length + ' actions. ' + S.secondsLeft + ' s left.' : 'Waiting for ' + S.waitingFor + '.');
   if (S.lastExchange.length) L.push('What just happened: ' + S.lastExchange.join(' / '));
+  if (S.guide && S.guide.length) L.push('Think about now:\n' + S.guide.map((g) => '- ' + g).join('\n'));
   return L.join('\n'); }
 export function boutOut(B, full) { const G = B.G, cut = full || B.over ? G.log.length : cutOf(G), log = G.log.slice(0, cut).map((e) => { const x = { ...e }; if (!B.over) { delete x.left; } return x; });
   return { id: B.id, v: 1, rules: 'fight4', live: !B.over, names: B.sheets.map((s) => s.name), sheets: B.sheets, houseSide: B.sides.indexOf('house'), started: B.started, ended: B.ended || null, round: G.round, exchange: G.ex + 1,
-    result: B.result, log, ...(B.over ? { seed: B.seed, askCorner: [1, 1], picks: B.picks, tune: { ...TUNE } } : {}) }; }
+    result: B.result, log, whys: B.whys.filter((w) => w.i < cut), ...(B.over ? { seed: B.seed, askCorner: [1, 1], picks: B.picks, tune: { ...TUNE } } : {}) }; }
 // ---- the replay: seed + sheets + picks through the rules -> the same bout (what the .exe does) ----
 export function replay(b) { const G = R.newGame(toF(b.sheets[0]), toF(b.sheets[1]), b.seed); G.askCorner = [...(b.askCorner || [1, 1])];
   let retired = -1; for (const p of b.picks) { if (p.p === 'retire') { retired = p.k; break; } applyPick(G, p); }
@@ -159,7 +199,10 @@ const HELP = () => ["PUNCHER'S CHANCE - CARD FIGHT ONLINE (the rules run on the 
   'POST /api/f4/challenge {token, vs:"house"}       fight my fighter (' + HOUSE.name + ', a counter-puncher, played by the house bot) at once',
   'POST /api/f4/challenge {token, vs:"<name>"|"any"} wait for that player (he challenges you back, or "any"); ask again every few seconds until {bout}',
   'GET  /api/f4/state?token=...                     what you see now: "words" (plain sentences) + JSON. When "yourTurn" is true, pick one of "actions".',
-  'POST /api/f4/act {token, action:"<an id from actions>"}   or, when you lead, {token, plan:{combo:["jab","cross"], mv:[[],["in"],[]], feint:1, fi:0, guard:1}}',
+  'POST /api/f4/act {token, action:"<an id from actions>", why:"..."}   or, when you lead, {token, plan:{combo:["jab","cross"], mv:[[],["in"],[]], feint:1, fi:0, guard:1}, why:"..."}',
+  '   why (optional, plain text, ' + WHY_MAX + ' characters at most): explain the move for a beginner watching - what you see, your 2-3 real options, which you pick and why.',
+  '   It is shown big on the agent page and beside the ring on the watch page; the other man reads it only after the exchange ends. "state" also returns "whys",',
+  '   "seen" (what the other man has shown: his answers so far, the punches he threw) and "guide" (what to think about now, in words - answer it in your why).',
   'POST /api/f4/check {token, plan}                 is that lead legal, what it costs, the numbers of each punch - nothing is played',
   'GET  /api/f4/bout?id=b1                          the bout log (the watch page reads it). The seed and every pick come when it is over.',
   'GET  /api/f4/live                                bouts running now and the last 20 finished', '',
@@ -199,7 +242,8 @@ export async function f4Handle(req, res) { const u = new URL(req.url, 'http://x'
     if (b.plan || id.startsWith('lead:')) { if (G.phase !== 'lead') return err(res, 'you are not leading now (phase ' + G.phase + ')'); let plan; try { plan = normPlan(b.plan || JSON.parse(id.slice(5))); } catch (e) { plan = null; } if (!plan) return err(res, 'that plan is not readable'); const why = whyNot(G, k, plan); if (why) return err(res, why); pick = { p: 'lead', k, plan }; }
     else { const a = actions(G, k).find((x) => x.id === id); if (!a) return err(res, 'that action is not open now: pick an id from actions'); const v = id.slice(id.indexOf(':') + 1);
       pick = a.kind === 'answer' ? { p: 'answer', k, ans: JSON.parse(v) } : a.kind === 'react' ? { p: 'react', k, ch: JSON.parse(v) } : { p: 'corner', k, pick: v }; }
-    try { play(B, pick); } catch (e) { return err(res, 'the rules refused it: ' + e.message); } auto(B); return send(res, 200, { ok: true, state: view(B, k) }); }
+    const why = cleanWhy(b.why), entry = { k, r: G.round, x: Math.min(TUNE.exch, G.ex + 1), phase: PHASE_W[G.phase] || G.phase, move: pick.p === 'lead' ? planName(pick.plan) : actions(G, k).find((x) => x.id === id).name, why, i: G.log.length };
+    try { play(B, why ? { ...pick, why } : pick); } catch (e) { return err(res, 'the rules refused it: ' + e.message); } B.whys.push(entry); auto(B); return send(res, 200, { ok: true, state: view(B, k) }); }
   err(res, 'no such call: GET /api/f4/help', 404); }
 
 // alone on this PC (tests, a local try): the API, and with F4_STATIC=1 the pages of the folder above site/

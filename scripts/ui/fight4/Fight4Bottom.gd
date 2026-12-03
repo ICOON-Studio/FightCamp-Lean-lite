@@ -24,6 +24,7 @@ static func redraw(scr) -> void:
 	scr._clear(hand)
 	var him := str(G.f[1].n).to_upper()
 	scr.hud.beats.visible = state in ["think", "busy", "continue"]
+	scr.hud.replay(scr)   # HUDC2: the replay words on the ring + "NEXT: ..." on the ribbon after an exchange
 	match state:
 		"lead":
 			scr.lead_ui.draw(left, hand)
@@ -68,7 +69,7 @@ static func _after(scr, big: Control) -> void:
 	if end.size():
 		var side := str(end[0].side)
 		col = Kit.ME if side == "me" else (Kit.HIM if side == "he" else Kit.GOLD)
-	var line := Kit.outline(Kit.put(big, Kit.say(reason).to_upper(), 30, col, Rect2(0, 0, Kit.BIG_R.size.x, 44), HORIZONTAL_ALIGNMENT_LEFT, "slant"))
+	var line := Kit.outline(Kit.put(big, Kit.say(reason).to_upper(), 42, col, Rect2(0, -4, Kit.BIG_R.size.x, 48), HORIZONTAL_ALIGNMENT_LEFT, "arcade"))
 	line.name = "Reason"
 	if nums != "":
 		Kit.outline(Kit.put(big, Kit.say(nums), 16, Kit.TXT, Rect2(0, 44, Kit.BIG_R.size.x, 26), HORIZONTAL_ALIGNMENT_LEFT, "slant"))

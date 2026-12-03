@@ -29,6 +29,7 @@ export const TUNE = {
   spdHit: 3, timCrit: 3, chinCrit: 2,
   cJab: 10, cBody: 10, cCounter: 15, cCounterTrait: 5, cHurt: 10, cGassed: 10, cRopes: 10, cTrade: 15, cBroken: 10, cWrong: 10, cPress: 10,
   wrongDmg: 2, pressCost: 1, bank: 1, breathe: 4, bodyDrain: 3,
+  pBodyCrit: 30,   /* IRON1 (S596, docs/IRON1_RESULT.md; ON): BODY WORK - the pressure fighter's body punches crit +N (his body crit also takes bodyDrain stamina). Iron was 43.3 / 46.5 on the one-step / two-step bot; with 30: 50.8 / 50.3, ending early 30.8 / 34.3. 0 = before IRON1 */
   bdAll: 0, bdHit: 0, headDrain: 0, bdPress: 1, bdPressHit: 0,   /* BODYDRAIN1 (S596, owner: "shouldnt there be ? or at lkeast as a critical hit effect or something"): bdAll N = a body CRIT by ANY fighter takes N stamina (the pressure fighter bdPress more); bdHit 1 = EVERY landed body punch takes stamina by weight (light 0, medium 1, heavy 2; a crit doubles it; the pressure fighter's crit bdPress more, any of his body punches that lands bdPressHit more); headDrain N = a head crit takes N (the legs go). All 0 = today: only the pressure fighter's body crit, bodyDrain. */
   judge: 2, kdWin: 3, kdChin: 12, kdLight: 0, counterW: 2, counterMinW: 1, tie: 1, clinchLead: 0, jabLead: 1, walkThrough: 1, heavyMiss: 1,
   /* judge 2 since S588 (measured, ops/research/FIGHT4BAL_S588.md): a clean punch scores its WEIGHT - light 1, medium 2, heavy 3, a crit one more; judge 1 = every clean punch 1 (a crit 2), judge 0 = damage.
@@ -133,7 +134,7 @@ export function odds(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c =
   add(cp, 'the lead holds', T.leadCrit && f.leadStreak ? T.leadCrit * f.leadStreak : 0);   /* leadCrit (S589): holding the lead a second exchange in a row adds crit */
   add(cp, 'he is punching', a && a.t === 'trade' ? T.cTrade : 0); add(cp, 'guard broken', o.broken ? T.cBroken : 0);
   const wrong = !!a && ((a.t === 'slip' && c.line === 'hook') || (a.t === 'roll' && c.line === 'straight'));
-  add(cp, 'he moved into it', wrong ? T.cWrong : 0); add(cp, 'the press', ctx.press ? T.cPress : 0);
+  add(cp, 'body work', T.pBodyCrit && f.style === 'press' && c.zone === 'body' ? T.pBodyCrit : 0); add(cp, 'he moved into it', wrong ? T.cWrong : 0); add(cp, 'the press', ctx.press ? T.cPress : 0);
   const hit = clamp(hp.reduce((t, p) => t + p[1], 0), 5, 95), crit = clamp(cp.reduce((t, p) => t + p[1], 0), 0, Math.min(60, hit));
   const dmg = (red && T.redDmg ? Math.round(dmgOf(f, c) * (1 + T.redDmg / 100)) : dmgOf(f, c)) + (wrong ? T.wrongDmg : 0), critDmg = Math.round(dmg * (CRIT_MUL[c.w] + 0.05 * (f.a.power - 5)));
   let stop = 0, how = '';

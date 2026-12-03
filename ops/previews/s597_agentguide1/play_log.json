@@ -1,0 +1,229 @@
+{
+ "moves": 34,
+ "over": true,
+ "result": {
+  "winner": 0,
+  "name": "Rocco3",
+  "how": "knockout",
+  "score": [
+   19,
+   18
+  ],
+  "kds": [
+   1,
+   0
+  ]
+ },
+ "whys": 34,
+ "noreason": 0,
+ "errs": {
+  "agent": [],
+  "watch": []
+ },
+ "watch": "watch4.html?bout=b3",
+ "panel_replay": "ROCCO3 - THINKING\nR2.3 answer: Block low\nHe opens with a Left Body Hook and 2 hidden card(s). I only see the first punch, so I answer that one: Block low (stops his Left Body Hook 88%). Take it or Block high were the other choices, but they stop it less often.\nR2.2 answer: Block low\nHe opens with a Left Body Hook and 2 hidden card(s). I only see the first punch, so I answer that one: Block low (st",
+ "sample": [
+  [
+   "answer",
+   "Block high",
+   "He opens with a Jab and 2 hidden card(s). I only see the first punch, so I answer that one: Block high (stops his Jab 88%). Take it or Block low were the other choices, but they stop it less often."
+  ],
+  [
+   "answer",
+   "Block high",
+   "He opens with a Right Hook and 3 hidden card(s). I only see the first punch, so I answer that one: Block high (stops his Right Hook 88%). Take it or Block low were the other choices, but they stop it less often."
+  ],
+  [
+   "react",
+   "Counter: Jab",
+   "A window: something went wrong for one of us. Counter: Jab hits 71%, and I have 27 stamina to pay for it, so I take the free shot."
+  ],
+  [
+   "lead",
+   "Left Body Hook, Uppercut",
+   "I lead at Close. He has shown no habit yet, so I go Left Body Hook, Uppercut: Left Body Hook lands 69% and crits 46%; Uppercut lands 63% and crits 31%, for 5 stamina. I also looked at Overhand, Uppercut and Uppercut, Overhand, but they pay less for the stamina."
+  ],
+  [
+   "react",
+   "Press: Jab",
+   "A window: something went wrong for one of us. Press: Jab hits 71%, and I have 22 stamina to pay for it, so I take the free shot."
+  ],
+  [
+   "lead",
+   "Left Body Hook, Uppercut",
+   "I lead at Close. He mostly answers Roll 1, so I go Left Body Hook, Uppercut: Left Body Hook lands 69% and crits 46%; Uppercut lands 63% and crits 31%, for 5 stamina. I also looked at Overhand, Uppercut and Uppercut, Overhand, but they pay less for the stamina."
+  ]
+ ],
+ "log": [
+  [
+   "answer",
+   "Block high",
+   "He opens with a Jab and 2 hidden card(s). I only see the first punch, so I answer that one: Block high (stops his Jab 88%). Take it or Block low were the other choices, but they stop it less often."
+  ],
+  [
+   "answer",
+   "Block high",
+   "He opens with a Right Hook and 3 hidden card(s). I only see the first punch, so I answer that one: Block high (stops his Right Hook 88%). Take it or Block low were the other choices, but they stop it less often."
+  ],
+  [
+   "react",
+   "Counter: Jab",
+   "A window: something went wrong for one of us. Counter: Jab hits 71%, and I have 27 stamina to pay for it, so I take the free shot."
+  ],
+  [
+   "lead",
+   "Left Body Hook, Uppercut",
+   "I lead at Close. He has shown no habit yet, so I go Left Body Hook, Uppercut: Left Body Hook lands 69% and crits 46%; Uppercut lands 63% and crits 31%, for 5 stamina. I also looked at Overhand, Uppercut and Uppercut, Overhand, but they pay less for the stamina."
+  ],
+  [
+   "react",
+   "Press: Jab",
+   "A window: something went wrong for one of us. Press: Jab hits 71%, and I have 22 stamina to pay for it, so I take the free shot."
+  ],
+  [
+   "lead",
+   "Left Body Hook, Uppercut",
+   "I lead at Close. He mostly answers Roll 1, so I go Left Body Hook, Uppercut: Left Body Hook lands 69% and crits 46%; Uppercut lands 63% and crits 31%, for 5 stamina. I also looked at Overhand, Uppercut and Uppercut, Overhand, but they pay less for the stamina."
+  ],
+  [
+   "lead",
+   "Left Body Hook, Uppercut",
+   "I lead at Close. He mostly answers Roll 2, so I go Left Body Hook, Uppercut: Left Body Hook lands 69% and crits 46%; Uppercut lands 63% and crits 31%, for 5 stamina. I also looked at Overhand, Uppercut and Uppercut, Overhand, but they pay less for the stamina."
+  ],
+  [
+   "react",
+   "Press: Jab",
+   "A window: something went wrong for one of us. Press: Jab hits 71%, and I have 15 stamina to pay for it, so I take the free shot."
+  ],
+  [
+   "lead",
+   "Overhand, Uppercut",
+   "I lead at Close. He mostly answers Roll 2, Trade a punch 1, so I go Overhand, Uppercut: Overhand lands 59% and crits 31%; Uppercut lands 63% and crits 31%, for 6 stamina. I also looked at Uppercut, Overhand and Left Body Hook, Uppercut, but they pay less for the stamina."
+  ],
+  [
+   "lead",
+   "Left Body Hook, Uppercut",
+   "I lead at Close. He mostly answers Roll 3, Trade a punch 1, so I go Left Body Hook, Uppercut: Left Body Hook lands 69% and crits 46%; Uppercut lands 63% and crits 31%, for 5 stamina. I also looked at Overhand, Uppercut and Uppercut, Overhand, but they pay less for the stamina."
+  ],
+  [
+   "answer",
+   "Block low",
+   "He opens with a Body Jab and 2 hidden card(s). I only see the first punch, so I answer that one: Block low (stops his Body Jab 88%). Take it or Block high were the other choices, but they stop it less often."
+  ],
+  [
+   "answer",
+   "Block low",
+   "He opens with a Body Jab and 1 hidden card(s). I only see the first punch, so I answer that one: Block low (stops his Body Jab 88%). Take it or Block high were the other choices, but they stop it less often."
+  ],
+  [
+   "answer",
+   "Block low",
+   "He opens with a Body Jab. I only see the first punch, so I answer that one: Block low (stops his Body Jab 88%). Take it or Block high were the other choices, but they stop it less often."
+  ],
+  [
+   "corner",
+   "Corner: head",
+   "Between rounds the corner fixes one thing. My head is lowest (50%), so Corner: head (+5 head)."
+  ],
+  [
+   "lead",
+   "Jab, Overhand",
+   "I lead at Mid. He mostly answers Roll 4, Trade a punch 1, so I go Jab, Overhand: Jab lands 81% and crits 26%; Overhand lands 59% and crits 41%, for 4 stamina. I also looked at Cross, Overhand and Overhand, Cross, but they pay less for the stamina."
+  ],
+  [
+   "answer",
+   "Block low",
+   "He opens with a Left Body Hook and 2 hidden card(s). I only see the first punch, so I answer that one: Block low (stops his Left Body Hook 88%). Take it or Block high were the other choices, but they stop it less often."
+  ],
+  [
+   "answer",
+   "Block low",
+   "He opens with a Left Body Hook and 2 hidden card(s). I only see the first punch, so I answer that one: Block low (stops his Left Body Hook 88%). Take it or Block high were the other choices, but they stop it less often."
+  ],
+  [
+   "lead",
+   "Overhand, Uppercut",
+   "I lead at Close. He mostly answers Roll 4, Trade a punch 1, so I go Overhand, Uppercut: Overhand lands 59% and crits 31%; Uppercut lands 63% and crits 31%, for 6 stamina. I also looked at Uppercut, Overhand and Left Body Hook, Uppercut, but they pay less for the stamina."
+  ],
+  [
+   "react",
+   "Bank it",
+   "A window, but my stamina is 7: I take Bank it and keep my legs for the next exchange."
+  ],
+  [
+   "answer",
+   "Block high",
+   "He opens with a Jab. I only see the first punch, so I answer that one: Block high (stops his Jab 88%). Take it or Block low were the other choices, but they stop it less often."
+  ],
+  [
+   "lead",
+   "Overhand, Uppercut",
+   "I lead at Close. He mostly answers Roll 4, Block high 2, so I go Overhand, Uppercut: Overhand lands 59% and crits 31%; Uppercut lands 63% and crits 31%, for 6 stamina. I also looked at Uppercut, Overhand and Left Body Hook, Uppercut, but they pay less for the stamina."
+  ],
+  [
+   "lead",
+   "Take a breath (+4 stamina)",
+   "I lead at Close. He mostly answers Roll 4, Block high 3, so I take a breath: my stamina is 3 of 28 and a tired man gets hit. I also looked at Jab and Body Jab, but they pay less for the stamina."
+  ],
+  [
+   "answer",
+   "Block low",
+   "He opens with a Left Body Hook and 2 hidden card(s). I only see the first punch, so I answer that one: Block low (stops his Left Body Hook 88%). Take it or Block high were the other choices, but they stop it less often."
+  ],
+  [
+   "react",
+   "Take it",
+   "A window, but my stamina is 7: I take Take it and keep my legs for the next exchange."
+  ],
+  [
+   "answer",
+   "Block high",
+   "He opens with a Left Hook. I only see the first punch, so I answer that one: Block high (stops his Left Hook 88%). Take it or Block low were the other choices, but they stop it less often."
+  ],
+  [
+   "corner",
+   "Corner: head",
+   "Between rounds the corner fixes one thing. My head is lowest (38%), so Corner: head (+5 head)."
+  ],
+  [
+   "lead",
+   "Jab, Overhand",
+   "I lead at Mid. He mostly answers Roll 4, Block high 3, so I go Jab, Overhand: Jab lands 71% and crits 26%; Overhand lands 49% and crits 41%, for 4 stamina. I also looked at Cross, Overhand and Overhand, Cross, but they pay less for the stamina."
+  ],
+  [
+   "answer",
+   "Block low",
+   "He opens with a Body Jab and 2 hidden card(s). I only see the first punch, so I answer that one: Block low (stops his Body Jab 88%). Take it or Block high were the other choices, but they stop it less often."
+  ],
+  [
+   "react",
+   "Fire back: Left Hook",
+   "A window: something went wrong for one of us. Fire back: Left Hook hits 57%, and I have 14 stamina to pay for it, so I take the free shot."
+  ],
+  [
+   "lead",
+   "Left Body Hook, Uppercut",
+   "I lead at Close. He mostly answers Roll 4, Block high 4, so I go Left Body Hook, Uppercut: Left Body Hook lands 59% and crits 46%; Uppercut lands 53% and crits 41%, for 5 stamina. I also looked at Overhand, Uppercut and Uppercut, Overhand, but they pay less for the stamina."
+  ],
+  [
+   "lead",
+   "Jab, Overhand",
+   "I lead at Mid. He mostly answers Roll 4, Block high 4, so I go Jab, Overhand: Jab lands 71% and crits 26%; Overhand lands 49% and crits 41%, for 4 stamina. I also looked at Cross, Overhand and Overhand, Cross, but they pay less for the stamina."
+  ],
+  [
+   "answer",
+   "Block high",
+   "He opens with a Left Hook and 2 hidden card(s). I only see the first punch, so I answer that one: Block high (stops his Left Hook 88%). Take it or Block low were the other choices, but they stop it less often."
+  ],
+  [
+   "answer",
+   "Block low",
+   "He opens with a Body Jab. I only see the first punch, so I answer that one: Block low (stops his Body Jab 88%). Take it or Block high were the other choices, but they stop it less often."
+  ],
+  [
+   "lead",
+   "Left Body Hook, Uppercut",
+   "I lead at Close. He mostly answers Roll 4, Block high 4, so I go Left Body Hook, Uppercut: Left Body Hook lands 59% and crits 46%; Uppercut lands 53% and crits 41%, for 5 stamina. I also looked at Overhand, Uppercut and Uppercut, Overhand, but they pay less for the stamina."
+  ]
+ ]
+}

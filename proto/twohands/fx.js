@@ -89,23 +89,23 @@
 @keyframes fxWave{0%{transform:scale(1);opacity:0}10%{opacity:1}100%{transform:scale(30,8);opacity:0}}
 @keyframes fxDust{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:.6}100%{transform:translate(var(--dx),var(--dy)) scale(1.9);opacity:0}}
 /* thrust - the lead changes hands (HUDC1, his mark 2026-12-03-06 on the old arrows: "can the arrows be replaced with like a
-   punch thrown to the direction ? it looks cheap effects"): a punch shoots from the leader's side toward the other man in
-   the leader's colour, a shock ring and rays where it lands; the same look as the .exe (Fight4FxLooks._look_thrust) */
+   punch thrown to the direction ? it looks cheap effects"). HUDC2 (critic 1: "a ring with long rays landing in EMPTY AIR
+   behind him ... the rays reach the crowd"): the fist (~90 px glow) rises from behind the leader's head, flies in the gap
+   ABOVE the two heads with a short tapered trail (< 300 px) and lands ON the other man's head edge - a small shock ring and
+   7 short speed lines, no long rays. Behind the men (S596). Same numbers as the .exe (Fight4FxLooks._look_thrust), in stage
+   px: the arena is the same 1920x1080 stage, centred at x 960, --cy 276 = the top of the heads. */
 .fx-flip{transform:scaleX(var(--dir))}
-.fx-thr{width:1280px;height:400px;margin:-210px 0 0 -640px;overflow:visible;animation:fxThrOut 1.15s ease-out both}
-.fx-thr .tr{transform-origin:210px 200px;animation:fxThrTr .24s cubic-bezier(.2,.8,.3,1) both}
-.fx-thr .fi{animation:fxThrFi .24s cubic-bezier(.2,.8,.3,1) both}
-.fx-thr .sp{animation:fxThrSp .5s ease-out both}
-.fx-thr .hit{transform-origin:870px 200px;animation:fxThrHit .7s .2s cubic-bezier(.2,1.4,.4,1) both}
+.fx-thw{position:absolute;left:50%;top:var(--cy);width:0;height:0}#arena .fx-thw{top:calc(var(--cy) + 70px)}   /* the fight page: the heads' tops at y ~346 (men x2.3) */
+.fx-thr{width:800px;height:400px;margin:-200px 0 0 -400px;overflow:visible;animation:fxThrOut 1.1s ease-out both}
+.fx-thr .tr{stroke-dasharray:330;stroke-dashoffset:330;animation:fxThrTr .26s cubic-bezier(.5,0,.9,.6) both}
+.fx-thr .hit{transform-origin:475px 200px;animation:fxThrHit .65s .25s cubic-bezier(.2,1.4,.4,1) both}
 .fx-t-chev{top:230px;animation:fxFrom .45s cubic-bezier(.2,1.3,.4,1) both}
 .fx-t-chev b{font-size:56px;line-height:1.3;padding:0 52px;background:var(--fxc);color:#0a0d17;-webkit-text-stroke:0;text-shadow:none;clip-path:polygon(22px 0,100% 0,calc(100% - 22px) 100%,0 100%)}
 .fx-t-chev b svg{width:48px;height:48px;vertical-align:-8px;margin-right:12px}
 .fx-t-chev i{background:#0a0d17d9;padding:4px 18px;border-radius:6px;margin-top:10px}
 @keyframes fxThrOut{0%,55%{opacity:1}100%{opacity:0}}
-@keyframes fxThrTr{0%{transform:scaleX(0)}100%{transform:none}}
-@keyframes fxThrFi{0%{transform:translateX(-660px);opacity:.4}100%{transform:none;opacity:1}}
-@keyframes fxThrSp{0%{transform:translateX(-500px);opacity:0}30%{opacity:.85}100%{transform:none;opacity:0}}
-@keyframes fxThrHit{0%{transform:scale(.3);opacity:0}35%{transform:scale(1);opacity:1}100%{transform:scale(1.35);opacity:0}}
+@keyframes fxThrTr{0%{stroke-dashoffset:330}100%{stroke-dashoffset:0}}
+@keyframes fxThrHit{0%{transform:scale(.4);opacity:0}30%{transform:scale(1);opacity:1}100%{transform:scale(1.1);opacity:0}}
 @keyframes fxFrom{0%{transform:translateX(calc(var(--dir) * -560px));opacity:0}100%{transform:none;opacity:1}}
 /* card - the referee: his card comes up, tape closes the ring */
 .fx-tape{position:absolute;left:-5%;width:110%;height:24px;background:repeating-linear-gradient(-45deg,var(--fxc) 0 24px,#0a0d17 24px 48px);box-shadow:0 3px 10px #000a;animation:fxTape .35s cubic-bezier(.2,.9,.3,1) both}
@@ -191,12 +191,11 @@
         + Array.from({ length: 26 }, (_, i) => { const a = (i / 26) * Math.PI * 2 + i, d = 300 + (i * 47) % 300; return `<i class="fx-c fx-spark" style="--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d * 0.6}px;animation-delay:${0.05 + (i % 5) * 0.03}s"></i>`; }).join(''); },
     drop: (m) => `<div class="fx-flash" style="background:${m.c};animation-delay:.37s"></div><div class="fx-c fx-wave"></div>`
       + Array.from({ length: 12 }, (_, i) => `<i class="fx-c fx-dust" style="--s:${50 + Math.round(rnd(i, 1) * 60)}px;--dx:${Math.round((i - 5.5) * 105)}px;--dy:${-30 - Math.round(rnd(i, 2) * 70)}px;animation-delay:${(0.37 + rnd(i, 3) * 0.12).toFixed(2)}s"></i>`).join(''),
-    chev: (m) => { const id = `thr${m.dir > 0 ? 'b' : 'r'}`, rays = Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2 + 0.3, w = 0.05, P = (r, d) => `${(870 + Math.cos(a + d) * r).toFixed(1)} ${(200 + Math.sin(a + d) * r).toFixed(1)}`; return `<path d="M${P(70, -w)}L${P(190, 0)}L${P(70, w)}z" fill="url(#${id}r)"/>`; }).join('');
-      return `<div class="fx-c fx-flip"><svg class="fx-thr" viewBox="0 0 1280 400"><defs><linearGradient id="${id}t" x1="210" x2="870" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${m.c}" stop-opacity="0"/><stop offset="1" stop-color="${m.c}" stop-opacity=".8"/></linearGradient><linearGradient id="${id}c" x1="210" x2="870" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient><radialGradient id="${id}f"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="${m.c}" stop-opacity=".85"/><stop offset=".7" stop-color="${m.c}" stop-opacity=".3"/><stop offset="1" stop-color="${m.c}" stop-opacity="0"/></radialGradient><radialGradient id="${id}r" cx="870" cy="200" r="190" gradientUnits="userSpaceOnUse"><stop offset=".35" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="${m.c}" stop-opacity="0"/></radialGradient></defs>`
-        + `<g class="tr"><path d="M375 194L870 160V240L375 206z" fill="url(#${id}t)"/><path d="M375 198L870 186V214L375 202z" fill="url(#${id}c)"/></g>`
-        + `<g class="sp" stroke="${m.c}" stroke-linecap="round" opacity=".8">${[[-62, 5], [58, 4.2], [-94, 3.4], [90, 2.6]].map(([o, w], i) => `<line x1="${600 - i * 40}" y1="${200 + o}" x2="${820}" y2="${200 + o * 0.8}" stroke-width="${w}"/>`).join('')}</g>`
-        + `<g class="fi"><ellipse cx="880" cy="200" rx="75" ry="65" fill="url(#${id}f)"/></g>`
-        + `<g class="hit">${rays}<ellipse cx="870" cy="200" rx="30" ry="26" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="9"/><ellipse cx="870" cy="200" rx="30" ry="26" fill="none" stroke="${m.c}" stroke-width="4"/></g></svg></div>`; },
+    chev: (m) => { const id = `thr${m.dir > 0 ? 'b' : 'r'}`, path = 'M200 180Q387 90 475 200', lines = Array.from({ length: 7 }, (_, i) => { const a = -Math.PI / 2 + (i - 3) * 0.5 + 0.25, P = (r) => `${(475 + Math.cos(a) * r).toFixed(1)} ${(200 + Math.sin(a) * r).toFixed(1)}`; return `<path d="M${P(54)}L${P(108)}"/>`; }).join('');
+      return `<div class="fx-thw fx-flip"><svg class="fx-thr" viewBox="0 0 800 400"><defs><linearGradient id="${id}t" x1="200" x2="475" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${m.c}" stop-opacity="0"/><stop offset=".6" stop-color="${m.c}" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient><radialGradient id="${id}f"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="#fff" stop-opacity=".9"/><stop offset=".65" stop-color="${m.c}" stop-opacity=".45"/><stop offset="1" stop-color="${m.c}" stop-opacity="0"/></radialGradient></defs>`
+        + `<path class="tr" d="${path}" fill="none" stroke="url(#${id}t)" stroke-width="26" stroke-linecap="round"/>`
+        + `<circle r="58" fill="url(#${id}f)"><animateMotion dur=".26s" fill="freeze" path="${path}" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".5 0 .9 .6"/></circle>`
+        + `<g class="hit" fill="none" stroke-linecap="round"><ellipse cx="475" cy="200" rx="46" ry="38" stroke="#fff" stroke-opacity=".9" stroke-width="8"/><ellipse cx="475" cy="200" rx="46" ry="38" stroke="${m.c}" stroke-width="4"/><g stroke="#fff" stroke-opacity=".9" stroke-width="5">${lines}</g></g></svg></div>`; },
     card: (m) => `<div class="fx-tape" style="top:172px;--tx:-100%"></div><div class="fx-tape" style="top:366px;--tx:100%"></div><div class="fx-c fx-ref" style="left:calc(50% - 470px);top:calc(var(--cy) + 4px)">${m.mark}</div>${m.minus ? '<div class="fx-c fx-minus" style="left:calc(50% + 470px)">-1</div>' : ''}`,
     ghost: (m, ttl) => `<div class="fx-c fx-fist"><svg viewBox="0 0 32 32"><rect x="5" y="9" width="20" height="15" rx="7" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M24 14c4 0 5 5 1 6" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/><rect x="9" y="22" width="12" height="7" rx="2" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/></svg></div>`,
   };
