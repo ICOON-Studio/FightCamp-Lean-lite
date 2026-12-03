@@ -62,3 +62,11 @@ GrappleMap (public domain): graph + joint data.
 ## End
 docs/GRAPPLEMAP2_RESULT.md (counts, the cut graph, the probe table, critic scores, the animation note). Last line
 `GRAPPLEMAP2 DONE`. Commit by pathspec, push, stop.
+
+## S596 03:10 - start now (FIGHT4MMA4 landed: docs/FIGHT4MMA4_RESULT.md)
+Revision 4 has every critic rule in but misses bars revision 3 passed: Wrestler 57-59 (plan off 58.9), W v S 61.7, own place
+under 40 in 6-7 cells (the clinch rose 14% -> 23-27% and only the Wrestler owns it), taps 27% of stoppages, teep habit
+63.8-71.7. Your map is the fix route for the clinch and the ground: the probe's bars in Do 4 now include revision 4's misses
+(styles 42-58, pairings 40-60, own place 40+, taps 15-25%, no habit over 60). MMACRIT4 (two fresh critics) judges YOUR version,
+not revision 4 - write ops/research/MMACRIT4_BRIEF.md (CRITIC_PACK first; balance + depth only; bar 7) at the end so the main
+session can launch them.

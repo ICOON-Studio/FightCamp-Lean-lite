@@ -41,6 +41,9 @@ Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say
    re-render each; wait for CARDART / HUDFX picks before spending it. Hand cards + beat-strip pictures still show men (CARDART4).
    GEMINI 4 NEON VIDEO CRITIC works through Antigravity (`agy -p ... --model gemini-4-neon-high`; the API key has no credit):
    ops/research/VIDEOCRITIC_FIGHT4_S596.md, 2.5/10; its bar-desync note was FALSE on frames - check its numbers.
+   S596 03:05: TIPS1 + CARDFRAME1 + CARDART4 + HUDFX1 landed (look pick = Q-S294-373). DEBT: tests/fight4_screen_test.gd is
+   ~534 lines (over 500) from three workers' checks - split it (checks into tests/fight4_screen_checks_*.gd) after THINKLIFE1
+   lands. Card text cut with '...' ('in slot 1 - each punch o...') and answer cards say CHANCE - HUDFX2's.
    HIS IDEA (3 Dec, unanswered): a REAL-TIME fight on a timeline, cards played any time with energy that refills. Claude: yes
    with wind-ups shown on the timeline, slow-down while his wind-up shows, a pause key; test page first. Asked him.
 3g. Q-S294-367 'Needs changes': "remove the bars and put the holo gfighter and link the numbers to head and body" ->

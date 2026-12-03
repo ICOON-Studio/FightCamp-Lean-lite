@@ -23,7 +23,7 @@ export const CARDS = {
   tie:    { n: 'Tie Up', cost: 1, g: 'tie', reach: [1], base: 75, at: S, sw: 'grapple', sk: 'wrestle' },
   pummel: { n: 'Pummel', cost: 1, g: 'pummel', base: 70, at: ['clinch'], sw: 'grapple', sk: 'wrestle' },
   trip:   { n: 'Trip', cost: 2, g: 'trip', base: 55, at: ['clinch'], sw: 'grapple', sk: 'wrestle' },
-  out:    { n: 'Step Out', cost: 1, g: 'out', base: 85, at: ['clinch'], sw: 'grapple', sk: 'wrestle' },
+  out:    { n: 'Frame Off', cost: 1, g: 'out', base: 85, at: ['clinch'], sw: 'grapple', sk: 'wrestle' },
   lock:   { n: 'Body Lock', cost: 3, g: 'lock', base: 35, at: ['clinch'], sw: 'grapple', sk: 'wrestle' }, // S596 (B5): the wrestler's clinch takedown, needs 1 tie, lands in Side
   kneeshot: { n: 'Knee the Shot', cost: 2, ans: 1, at: [], sw: 'kicks', sk: 'kick' }, // S596 (B3): the kicker's ANSWER to a shown or hidden takedown (never a lead)
   pull:   { n: 'Pull Guard', cost: 1, g: 'pull', reach: [1, 2], base: 88, at: SC, sw: 'grapple', sk: 'bjj' },
@@ -35,13 +35,14 @@ export const CARDS = {
   bpunch: { n: 'Punch from Below', cost: 1, w: 1, dmg: 2, hit: 70, crit: 5, line: 'gnp', zone: 'head', at: ['bot'], sw: 'grapple' },
   frame:  { n: 'Frame', cost: 1, g: 'frame', base: 72, at: ['bot'], sw: 'grapple', sk: 'wrestle' },
   sweep:  { n: 'Reverse', cost: 2, g: 'sweep', base: 44, at: ['bot'], r: [0], sw: 'grapple', sk: 'bjj' },
-  gsub:   { n: 'Triangle', cost: 2, g: 'sub', base: 46, at: ['bot'], r: [0], sw: 'grapple', sk: 'bjj' },
+  gsub:   { n: 'Triangle', cost: 2, g: 'sub', base: 51, at: ['bot'], r: [0], sw: 'grapple', sk: 'bjj' },
   esc:    { n: 'Get Up', cost: 2, g: 'esc', base: 55, at: ['bot'], sw: 'grapple', sk: 'wrestle' },
   // THE HOLD: the holder squeezes or hits while holding (or leads nothing to let go); the caught man answers
-  squeeze:{ n: 'Squeeze', cost: 2, g: 'squeeze', base: 75, at: ['hold'], sw: 'grapple', sk: 'bjj' },
+  squeeze:{ n: 'Squeeze', cost: 2, g: 'squeeze', base: 60, at: ['hold'], sw: 'grapple', sk: 'bjj' },
+  gbody:  { n: 'Body Shot', cost: 2, w: 2, dmg: 3, hit: 60, crit: 12, line: 'gnp', zone: 'body', at: ['top'], sw: 'grapple' }, // S596 rev 4 (B3): the top man's body line - Block high no longer covers every top strike
   hhit:   { n: 'Hold and Hit', cost: 1, w: 1, dmg: 3, hit: 68, crit: 8, line: 'gnp', zone: 'head', at: ['hold'], sw: 'grapple' },
 };
-export const BASICS = ['jab', 'bjab', 'cross', 'hook', 'lowk', 'bodyk', 'knee', 'shot', 'tie', 'pummel', 'trip', 'out', 'pull', 'gpunch', 'pass', 'tsub', 'rise', 'bpunch', 'frame', 'sweep', 'gsub', 'esc', 'squeeze', 'hhit'];
+export const BASICS = ['jab', 'bjab', 'cross', 'hook', 'lowk', 'bodyk', 'knee', 'shot', 'tie', 'pummel', 'trip', 'out', 'pull', 'gpunch', 'gbody', 'pass', 'tsub', 'rise', 'bpunch', 'frame', 'sweep', 'gsub', 'esc', 'squeeze', 'hhit'];
 export const STYLES = { box: ['over', 'upper', 'bhook'], kick: ['headk', 'teep', 'hknee', 'elbow', 'kneeshot'], wrest: ['elbow', 'upper', 'lock'], sub: ['hknee'] };
 export const TUNE = {
   rounds: 3, exch: 10, comboMax: 3, gComboMax: 2,
@@ -78,7 +79,7 @@ export const TUNE = {
   shootUncommit: 20, // S594 (A2): Shoot under an uncommitted punch (light/medium) at Mid gets -20
   gateAns: 1,    // S594 (B3): standing Sprawl only when grapple shown or hidden cards remain; Step in only when kick/Long/hidden
   tieLead: 0,    // S594: standing Tie Up lead cut (0 = off; the Clinch answer enters the clinch)
-  clinchMax: 2, dirty: 8, clinchClean: 1, // S594 (A7, B3): cut Body Hook and Uppercut in clinch; dirty boxing penalty 8
+  clinchMax: 3, dirty: 8, clinchClean: 1, // S594 (A7, B3): cut Body Hook and Uppercut in clinch; dirty boxing penalty 8
   clinchTies: 1, tieKnee: 10, tieTrip: 14, tieHoldCost: 1, outGrdPen: 25, pummelAns: 1, // S594 (A7, B4): clinch ties 0..2, Pummel lead & answer
   pullClinch: 0, pullLead: 0, pullPt: 0, // S594 (A8): Pull Guard in clinch only, and the puller leads once in Guard
   rungDmg: [0.7, 1, 1.3], rungHit: [-8, 0, 8],
@@ -87,9 +88,9 @@ export const TUNE = {
   tdPt: 2, passPt: 1, holdPt: 1,
   botFrame: 1, bpunchAnsOnly: 1, frameEsc: 35, frameStop: 35, frameGrdPen: 40, framePass: 15, frameHit: 15, // S594 (A5, B5): Frame replaces Punch from Below as bottom lead
   tradeTax: 1,   // S594 (B7): Trade costs +1 stamina in the clinch and on the ground
-  lock0: 1, tapAt: 3, squeezeDrain: 1,
+  lock0: 1, squeezeDrain: 1, // tapAt: revision 4 block
   squeezeOne: 1, squeezeCritDrain: 2, failLoosen: 1, // S594 (B2 + cap): Squeeze always +1 lock (crit drains +2 st); failed squeeze loosens 1 lock
-  escHold0: 50, escHoldL: 5, escHoldD: 5, // S594 (A6): Escape base 35, -5 per lock
+  escHoldL: 5, // escHold0 / escHoldD: revision 4 block // S594 (A6): Escape base 35, -5 per lock
   stackAns: 1, stackCost: 2, stack0: 30, stackFailPen: 10, // S594 (A6, B6): Wrestler's Stack answer in a hold (wrestling v bjj)
   holdHit: 1,    // S594 (A6): Hold and Hit card for the holder
   kdFollow: 1, guilt: 42, stallPt: 1, gBreath: 0,
@@ -97,8 +98,8 @@ export const TUNE = {
      = hurt legs, a checked one counts against the kicker. A5/B5 clinch: the man who ties up starts +1 tie, Pummel answer 45 before his card, Step Out no lead,
      Body Lock 50 + 5 x gap + 10 a tie to Side. B3 Knee the Shot (kick v wrestling; a miss = +15 to the shot). B4 a shown kick says only KICK. A3/B1 a failed
      Pass / Get Up / Reverse opens the other man's hold window. A3/A6 a won Frame is not quiet, Mount never. B6 Stand Up cut, Reverse only after a won Frame. */
-  teepPushMid: 1, teepDrain: 0, teepNoLead: 1, legCount: 2, checkCounts: 1, tieStart: 0, pummelAns0: 45, pummelFirst: 1, outLead: 0, bodyLock: 1, lockTie: 10,
-  kneeShot: 1, kneeShot0: 50, kneeShotDmg: 8, kneeShotMiss: 15, kickHide: 1, scramble: 1, scrLock0: 0, scrBonus: 30, frameBusy: 1, mountBusy: 1, riseCard: 0, sweepFramed: 1, frameUp: 1, scrFramed: 0, escGrdPen: 15,
+  teepPushMid: 1, teepDrain: 0, teepNoLead: 1, legCount: 2, checkCounts: 1, tieStart: 1, pummelAns0: 45, pummelFirst: 1, outLead: 1, bodyLock: 1, lockTie: 10,
+  kneeShot: 1, kneeShot0: 50, kneeShotDmg: 8, kneeShotMiss: 15, kickHide: 1, scramble: 1, scrLock0: 0, scrBonus: 30, frameBusy: 1, mountBusy: 1, riseCard: 1, sweepFramed: 1, frameUp: 1, scrFramed: 0, escGrdPen: 15,
   /* S596 REVISION 3 (FIGHT4MMA3), 0 = revision 2. pullSure: Pull Guard always lands him on his back (no roll, no Defend; stepping out of reach still makes it short).
      pullTop: after a pull the top man leads (the price of going to his back). botTry: a Triangle or Reverse tried from the bottom scores botTry for the judges even
      when it fails (his bottom game scores). The holder's chain (B7) was NOT built: holds reached 1.2-1.4 a bout without it. */
@@ -106,6 +107,26 @@ export const TUNE = {
   botBusy: 1, // 1 = an exchange where the bottom man tried a Triangle or Reverse is not quiet: the referee does not stand up a working guard
   pullWho: 1, // 1 = pullSure only for a guard player (his jiu-jitsu over his wrestling); a striker or wrestler who pulls still rolls
   triMiss: 0, // 1 = a missed Triangle without a Frame drops him to Side (revision 2); 0 = he keeps his Guard
+  /* S596 REVISION 4 (FIGHT4MMA4, MMACRIT3 A + B), 0 = revision 3. Map section 13. */
+  oneTrade: 1,   // A1: ONE Trade answer - the rules pick his best strike for it (expected damage); the rest is the page's hover
+  tapAt: 4, escHold0: 60, escHoldD: 3, // rev 4 race: lock 1 -> 4 taps (3 won Squeezes), Escape 60 - 3 x jiu-jitsu gap - 5 a lock (revision 3: tap at 3, Escape 50 - 5 x gap)
+  holdSlip: 1,   // A2: a hold slips one lock each exchange the holder does not Squeeze (Hold and Hit keeps nothing); at 0 it is gone
+  defNoFree: 1,  // B1: Defend stops the tighten but never frees; a failed Squeeze never takes the hold under lock 1 - only Escape / Stack free
+  holdHide: 1,   // B1: the caught man sees only HOLD (Squeeze or Hold and Hit hidden), as a kick shows only KICK
+  ctrlWork: 1,   // B2: Side / Mount score a control point only for work (the top man landed or won a grapple, or the bottom man's move failed)
+  gBody: 1,      // B3: the Body Shot card on top
+  bodyKickHigh: 10, // A6: Body Kick +10 to hit against Block high (raised hands open the ribs)
+  kneeHidden: 1, // A7: Knee the Shot also offered against hidden cards at Close / Mid (a wrong read eats the strikes)
+  kneeShotPt: 3, // a landed Knee the Shot scores 3 for the judges (now in the map)
+  lockNeed: 2,   // A4: Body Lock needs 2 ties
+  outAgainst: 15,// B6: Frame Off (the clinch exit, 1 stamina, a lead again) is 15 harder for each tie against him
+  riseGuard: 1, riseLead: 1, // A5: Stand Up for the top man from Guard only, and it gives the lead away
+  wrestGate: 6, skillGate: 5,  // B4 (simpler: jiu-jitsu 5+, so the Wrestler keeps his Triangle; strikers lose Pull / Triangle / Reverse): Pull Guard / Triangle / Reverse / the scramble hold need jiu-jitsu 6+; Takedown as a lead, Body Lock and Fake Shot wrestling 6+
+  kickOpen: 6,   // B5: with kicking 6+, Low Kick or Teep may OPEN a combination (punches after); one kick a combination
+  rollAns: 0,    // B9: Roll cut as a standing answer (slip, block cover it)
+  scrLet: 0,     // B9: the scramble's "Let it go" cut (the window is his one hold try)
+  pullBackAny: 1,// B7: a man who steps back (Close or Mid) makes even a sure Pull Guard short
+  fakeShot: 1, fakeCost: 1, // B8: Fake Shot - a one-card strike shown as GRAPPLE (wrestling 6+): Sprawl and Shoot under cost a read
   pullSure: 1, pullTop: 0, botTry: 1, pullPunch: 0, // pullPunch: when a pull lands, the top man throws one free Ground Punch. pullTop and pullPunch were probed and DROPPED (the bot stopped pulling: his place fell to 18-32%)
   /* revision 3 numbers (FIGHT4MMA3 probes, ops/research/s596_fight4m3/p_*.txt): tieStart 1 -> 0 and clinchMax 3 -> 2 (the tie costs a Pummel, the referee breaks sooner),
      shootAnsBase 45 -> 40 (the shoot under was the wrestler's free road down), Escape 45 -> 50 and Defend v Squeeze 35 -> 50 (taps back under 25% of stoppages),

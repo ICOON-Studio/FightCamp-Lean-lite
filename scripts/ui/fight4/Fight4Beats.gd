@@ -219,17 +219,20 @@ static func lanes(T: Array, X: Dictionary) -> Dictionary:
 			if not on and txt.contains("moved into it"):
 				stamp += "  INTO IT"
 			var sub := ""
+			var roll := ""   # TIPS1 (video critic: roll math read as debug text): the row says the chance, the hover the roll
 			if on:
 				sub = ("speed %d v his %s %d" % [4 - c.w, rc.n, 4 - rc.w]) if rc else ""
 			elif cr:
-				sub = "crit: rolled %s, needed %s" % [cr.get_string(1), cr.get_string(2)]
+				sub = "crit %s%%" % cr.get_string(2)
+				roll = "\nCRIT CHANCE|%s%%|gold\nROLLED|%s, needed under %s" % [cr.get_string(2), cr.get_string(1), cr.get_string(2)]
 			elif hit:
-				sub = "rolled %s, needed %s" % [hit.get_string(1), hit.get_string(3)]
+				sub = "hit %s%%" % hit.get_string(3)
+				roll = "\nHIT CHANCE|%s%%\nROLLED|%s, needed under %s" % [hit.get_string(3), hit.get_string(1), hit.get_string(3)]
 			var tone := ""
 			if not on:
 				tone = ("good" if mine else "bad") if land else ("" if mine else "good")
 			var cls := Lr + (" on" if on else ((" crit" if e.res == "crit" else "") + " " + tone))
-			c0[Lr].append(_cell(cls, flag, c.n, "SPEED %d - %s" % [4 - c.w, str(c.zone).to_upper()], stamp, sub, you_say(txt, me_n), e.id))
+			c0[Lr].append(_cell(cls, flag, c.n, "SPEED %d - %s" % [4 - c.w, str(c.zone).to_upper()], stamp, sub, "# %s%s\n- %s" % [c.n, roll, you_say(txt, me_n)], e.id))
 			var df := rx("(?:his|your) (block|slip|roll) (\\d+)%: rolled (\\d+)(, it comes through)?").search(txt)
 			var a: String = ans[1 - e.k]
 			var nm := ""
@@ -247,11 +250,11 @@ static func lanes(T: Array, X: Dictionary) -> Dictionary:
 					dtone = (("" if not land else ("good" if mine else "bad")) if through else ("" if mine else "good"))
 				var w2 := df.get_string(1)
 				var st2 := df.get_string(2) + "%" if on else ("FAILED" if through else ("STOPS IT" if w2 == "block" else ("WORKS" if w2 == "slip" else "ROLLED UNDER")))
-				var sub2 := "" if on else "rolled %s, needed %s" % [df.get_string(3), df.get_string(2)]
+				var sub2 := "" if on else "%s%% a punch" % df.get_string(2)
 				if not on and bite == 1 - e.k and w2 != "block":
 					sub2 += " (feint -%d)" % TU.feintPen
 				c0[Or].append(_cell(Or + " df " + dtone, "", ("the same " + nm) if ag else nm, "rolled again" if ag else "ONE pick - %s%% a punch" % df.get_string(2),
-					st2, sub2, "Every punch is rolled on its own: %s%% each time. This one: rolled %s." % [df.get_string(2), df.get_string(3)], _ans_art(nm)))
+					st2, sub2, "# %s\nCHANCE|%s%% a punch\nROLLED|%s, needed under %s\n- Every punch is rolled on its own." % [nm, df.get_string(2), df.get_string(3), df.get_string(2)], _ans_art(nm)))
 			elif not df and c0[Or].is_empty() and not t.tr and not big_flag:
 				if a != "" and rx("(?i)^(takes it|Trade|Clinch|Step back)").search(a) == null:
 					var why := "does not cover this punch"

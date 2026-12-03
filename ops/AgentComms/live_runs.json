@@ -47,11 +47,12 @@
   "FIGHT4MMA4": {
    "title": "Kicks, wrestling and submissions, round 4 from both critics (the hold a real race, the clinch lasts, no plan bonus)",
    "seat": "claude console (Opus 5.5)",
-   "status": "running",
+   "status": "landed",
    "started": "2026-12-02T22:05",
    "eta": "2026-12-03T00:30",
    "tab": "c14",
-   "brief": "ops/research/TASK_FIGHT4MMA4.md"
+   "brief": "ops/research/TASK_FIGHT4MMA4.md",
+   "note": "fa09d07b2: rev 4 rules in; misses Wrestler 57-59, W v S 61.7, own place; -> GRAPPLEMAP2"
   },
   "WOMENART1": {
    "title": "Draw the women boxers in the card fight and make the fight follow the booked corner colour",
@@ -76,18 +77,19 @@
    "seat": "claude-console",
    "started": "2026-12-03T01:23:34",
    "eta": "3 h",
-   "status": "running",
+   "status": "landed",
    "tab": "c18",
-   "note": "study + 3 looks done; two critics running in tab c23 (claude -p)"
+   "note": "critics A 7/6/6+7/6.3/6, C 7/8/7+5.3/5.3/5.7; his pick Q-S294-373"
   },
   "TIPS1": {
    "id": "TIPS1",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c19)",
    "started": "2026-12-03T02:22",
    "eta": "2-3 h",
-   "title": "Your tooltip asks: a played card reads as used, the feint chip says when it is back, tired / head / stamina hovers explain themselves, the 3-punch limit shows on the slots"
+   "title": "Your tooltip asks: a played card reads as used, the feint chip says when it is back, tired / head / stamina hovers explain themselves, the 3-punch limit shows on the slots",
+   "note": "290abb9d8: own hover panel, used cards, feint chip, state help, punch limit; all checks + regression green; stills checked"
   },
   "FILMANIM1": {
    "id": "FILMANIM1",
@@ -125,6 +127,43 @@
    "started": "2026-12-03T02:42",
    "eta": "3-5 h",
    "title": "Your ask: the fighters look real and keep moving while you think - bounce, paw, breathe, each style its own rhythm"
+  },
+  "CARDFRAME1": {
+   "id": "CARDFRAME1",
+   "status": "landed",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c25)",
+   "started": "2026-12-03T03:00",
+   "eta": "2-3 h",
+   "title": "The painted full-art cards (look B) in the game's hand, slots and answers",
+   "note": "1c61eb03a: look B cards in hand / slots / answers, 21 paintings in assets/fight4/cards_b; tests green; still checked"
+  },
+  "GUARD2": {
+   "id": "GUARD2",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c26)",
+   "started": "2026-12-03T03:10",
+   "eta": "3-5 h",
+   "title": "Your 'a guard with 2 punches at most is so restrictive': the Guard on the lead hand only, probed on both bots"
+  },
+  "PLANWATCH4": {
+   "id": "PLANWATCH4",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c27)",
+   "started": "2026-12-03T03:05",
+   "eta": "3-5 h",
+   "title": "The fight plan against AI corners that scout you over a 15-bout career"
+  },
+  "GRAPPLEMAP2": {
+   "id": "GRAPPLEMAP2",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c28)",
+   "started": "2026-12-03T03:15",
+   "eta": "4-6 h",
+   "title": "Your GrappleMap idea: the clinch and ground as a map of positions, each card a way out of where you are"
   }
  },
  "codex_budget": {

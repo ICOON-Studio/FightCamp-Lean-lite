@@ -1,0 +1,26 @@
+FIGHT4M_SIM n=60 seed=42 level=1 N=36 K=5 tune=gsub.base:56 bouts=120 (24 s)
+STYLES anvil 65.4%, vine 34.6%; ending early 27.5%, draws 0.8%
+PAIRS anvil v vine 65.4%
+HOW (share of stoppages) body shot 48.5%, submission 27.3%, knockout 24.2% | stoppages 33
+PLACES stand 37.2%, clinch 28.6%, ground 34.1%; ground in bouts with a wrestler or submission man 34.1% (bouts over 10% ground: 86.7%)
+PLACES BY PAIRING stand/clinch/ground anvil v vine 37/29/34
+CLINCH runs 553, mean 2.68 exchanges, longest 3; a bout: clinches 3.31, pummels won 1.50, pulls 1.61, referee breaks 1.82
+GROUND runs 243, mean 4.16 exchanges, longest 9; a bout: referee stand-ups 0.02, got up 0.03, sweeps 0.17, frames 0.48, top stood 0.68, holds put on 1.27, escapes 0.75 of 1.53 tries (stacks 0.05 of 0.26, loosened 0.07), let go 0.13, taps 0.07
+CONTROL BY RUNG a bout: Guard exch 2.43 (pts 0.00), Side exch 3.74 (pts 2.33), Mount exch 0.06 (pts 0.04); bottom got up 0.03, recovered guard 0.06, reversed (sweep+stack) 0.22
+WRESTLING a bout: lead shots 0.05 (in 83.3%, sprawled 0.0%), answer shots 0.52 (in 40.3%, stuffed 1.6%), all shots 0.57 (stuffed 1.5%), hips back 0.72, guard up 0.95, trips 0.34 (63.4%), takedowns 0.51 (caught 0.00, spin 0.00), guillotines 0.00 of 0.00, follow-downs 0.07
+KICKS a bout: thrown 1.73 - hit 0.64, crit 0.24, miss 0.52, blocked 0.02, checked 0.25, caught 0.00, jammed 0.03, short 0.03; legs hurt 0.23, checks that hurt the kicker 0.25, leg damage 5.88 (head 103.62, body 39.79)
+OWN PLACE (box stand, kick stand at Mid/Long, wrest clinch or on top, sub ground; bar 40%+ v every other style) anvil>vine 60.0%, vine>anvil 34.1%
+PLANS anvil: takedown tries a round 0.37, holds a bout 0.09, kick share of standing leads 27.1%, wins 65.4% | vine: takedown tries a round 1.77, holds a bout 1.18, kick share of standing leads 30.3%, wins 34.6% [bot.plan=1]
+REV2 a bout: legs hurt in the kicker's bouts 0.0%, knee the shot 0.00 of 0.00, body locks 0.09 (in 0.04), scrambles 0.40 (holds 0.35 of 0.40 tries), get ups 0.03 v referee stand-ups 0.02, holds 1.27, taps 0.07 (27.3% of stoppages)
+WHO TAKES IT DOWN a bout sub pull 1.61, sub_catch pull 0.10, wrest_lock 0.04, wrest_shot 0.04, wrest_trip 0.22, shoot-under takedowns 0.21
+REV4 answer buttons a beat (mean / max): stand 9.2 / 10, clinch 6.0 / 6, top 4.7 / 5, bot 4.9 / 5, hold 3.8 / 4 | all 6.7
+REV4 a bout: hold slips 0.13 (freed by the slip 0.06), Hold and Hit leads 0.14, squeezes 1.94, longest hold 6 exchanges, top stood (Stand Up) 0.68, Frame Off 0.12 (out 0.12), body locks 0.09, Body Shots 2.27, idle control (no point) 1.43, fake shots 0.38, knee the shot 0.00 of 0.00 (offered 0.00)
+a bout: knockdowns 0.17, lead changes 14.62 of 27.70, breaths 0.15
+PICKED/OFFERED LEADS (bar >= 3%) over 0.0% (0/0), bhook 0.0% (0/0), headk 0.0% (0/0), teep 0.0% (0/0), out 1.8% (17/955), bodyk 2.2% (26/1206), tsub 3.3% (8/244), shot 3.3% (17/509), pummel 3.4% (32/930), hhit 6.5% (17/262), trip 6.9% (65/945), esc 7.1% (27/379), pass 12.4% (54/434), pull 26.3% (581/2207), lowk 27.1% (336/1239), jab 27.4% (343/1252), bjab 27.4% (343/1252), frame 28.4% (97/341), hook 34.9% (745/2133), cross 39.3% (477/1213), knee 41.4% (883/2133), gpunch 43.6% (191/438), rise 46.2% (98/212), upper 51.1% (253/495), elbow 58.3% (442/758), sweep 58.5% (24/41), lock 59.1% (13/22), gbody 62.1% (272/438), hknee 69.7% (280/402), squeeze 90.0% (233/259), gsub 90.7% (234/258)
+  leads under 3% of offered: over 0.0%, bhook 0.0%, headk 0.0%, teep 0.0%, out 1.8%, bodyk 2.2%
+PICKED/OFFERED ANSWERS (bar >= 3%) in 3.2% (17/534), back 4.2% (52/1234), shoot 6.0% (66/1091), block:body 9.9% (298/3012), grd 13.4% (417/3108), stack 13.5% (31/229), block:head 14.9% (448/3012), trade 15.0% (431/2873), slip 27.4% (338/1234), pummel 35.9% (342/953), legcatch 39.5% (15/38), clinch 42.7% (509/1192), esc 66.8% (153/229)
+  answers under 3% of offered: NONE
+LEAD CARDS IN THEIR OWN PLACE stand [1238]: cross 38.5%, hook 32.1%, pull 30.7%, bjab 27.7%, jab 27.7%, lowk 27.1%, knee 26.1%, upper 20.4%, bodyk 2.1%, shot 1.4% | clinch [955]: knee 58.6%, hook 36.4%, hknee 29.3%, elbow 28.1%, pull 21.0%, trip 6.8%, pummel 3.4%, out 1.8%, lock 1.4% | top [456]: gbody 59.6%, gpunch 41.9%, elbow 38.2%, rise 21.5%, pass 11.8%, tsub 1.8% | bot [382]: gsub 61.3%, frame 25.4%, esc 7.1%, sweep 6.3% | hold [250]: squeeze 93.2%, hhit 6.8%
+ANSWERS (share) clinch 15.5%, block:head 13.7%, trade 13.1%, grd 12.7%, pummel 10.4%, slip 10.3%, block:body 9.1%, none 5.0%, esc 4.7%, shoot 2.0%, back 1.6%, stack 0.9%, in 0.5%, legcatch 0.5%
+WINDOWS a bout counter_counter 1.61, follow_follow 0.07, hurt_clinch 0.17, hurt_cover 0.20, hurt_fire 1.11, hurt_keep 0.85, press_bank 0.06, press_press 1.38, scramble_sub 0.40, stuffed_knee 0.01
+(24 s)

@@ -38,10 +38,10 @@ func coming(left: Control, title: String, small: String, col: Color) -> void:
 			var od: Dictionary = C.odds(G, 1, id, {})
 			var c: Dictionary = D.CARDS[id]
 			var fk: bool = i == 0 and cur.get("feintDone", 0)
-			node = Kit.slot({"art": id, "n": i + 1, "name": c.n, "col": Kit.HIM, "tip": Hand.parts_tip(od),
+			node = Kit.slot({"art": id, "n": i + 1, "name": c.n, "col": Kit.HIM, "tip": Hand.parts_tip(od, "His %s - punch %d" % [c.n, i + 1], Hand.reach_of(c)) + ("\nFEINT|shown, not thrown|pur" if fk else ""),
 				"sub": "FEINT - not thrown" if fk else "HIT %s%%  DAMAGE %s\nSPEED %d - %s" % [D.num(od.hit), D.num(od.dmg), Kit.speed(c), str(c.zone).to_upper()]}, SLOT)
 		else:
-			node = Kit.slot({"art": "", "name": "hidden", "sub": "turns over when he throws it", "col": Color("#55607a"), "tip": "Not shown yet: it turns over when he throws it."}, SLOT)
+			node = Kit.slot({"art": "", "name": "hidden", "sub": "turns over when he throws it", "col": Color("#55607a"), "tip": "# Hidden - punch %d\nNOT SHOWN YET|it turns over when he throws it" % (i + 1)}, SLOT)
 		node.position = Vector2(12 + i * (SLOT.x + 8), 76)
 		left.add_child(node)
 	var y := 220.0
@@ -89,25 +89,25 @@ func draw_answer(left: Control, hand: Control) -> void:
 	cards.append({"art": "blocklow" if bz == "body" else "blockhigh", "cost": 1, "name": "Block", "kind": "SAFE", "kind_col": Kit.GRN,
 		"big": "%d%%" % bp, "big_col": Kit.GRN, "small": "each punch to that target stopped", "off": blk.is_empty(),
 		"line": "no stamina or no guard" if blk.is_empty() else "guard %s - his %s takes %s" % [D.num(f.gm), first.n, D.num(D.CHIP[first.w])], "line_col": Kit.RED if blk.is_empty() else Kit.DIM,
-		"tip": "%d%%: each punch to the covered target is stopped. Stop them all and you lead. Each block wears your guard (1 light, 2 medium, 4 heavy). The other target comes through." % bp,
+		"tip": "# Block - %d%%\nSTOPS|each punch to the covered target, %d%% each\nSTOP THEM ALL|you lead\nWEARS YOUR GUARD|1 light, 2 medium, 4 heavy\nYOUR GUARD|%s now\nTHE OTHER TARGET|comes through\nCOSTS|1 stamina" % [bp, bp, D.num(f.gm)],
 		"cb": scr.answer_done.bind(bl if bz == "body" else bh),
-		"subs": [["Block high", bz == "head", "His %s goes to the %s." % [first.n, first.zone], scr.answer_done.bind(bh)], ["Block low", bz == "body", "His %s goes to the %s." % [first.n, first.zone], scr.answer_done.bind(bl)]]})
+		"subs": [["Block high", bz == "head", "# Block high\nCOVERS|the head\nHIS %s|goes to the %s" % [first.n.to_upper(), first.zone], scr.answer_done.bind(bh)], ["Block low", bz == "body", "# Block low\nCOVERS|the body\nHIS %s|goes to the %s" % [first.n.to_upper(), first.zone], scr.answer_done.bind(bl)]]})
 	var sl := _has(A, "slip")
 	var sr := "roll" if first.line == "hook" else "slip"
 	cards.append({"art": sr, "cost": sl.get("cost", C.slip_cost(T, f)), "name": "Slip / Roll", "kind": "RISKY - TAKES THE LEAD", "kind_col": Kit.GOLD,
 		"big": "%d%%" % sp, "big_col": Kit.GOLD, "small": "he misses: you lead and counter", "off": sl.is_empty(),
 		"line": "no stamina" if sl.is_empty() else ("- his %s cannot be slipped" % first.n if first.line == "up" else "+ works on his %s" % first.n),
 		"line_col": Kit.RED if sl.is_empty() or first.line == "up" else Kit.GRN,
-		"tip": "A Slip beats straight punches (jab, cross), a Roll beats hooks and the overhand. He misses: his combination is over, you lead and counter (crit +%s). Against the other kind you move into it: +%s damage, his crit +%s. An uppercut cannot be slipped or rolled." % [D.num(T.cCounter), D.num(T.wrongDmg), D.num(T.cWrong)],
+		"tip": "# Slip / Roll - %d%%\nSLIP BEATS|straight punches (jab, cross)\nROLL BEATS|hooks and the overhand\nIF HE MISSES|his combination is over, you lead and counter\n  your counter crit|+%s\nTHE WRONG KIND|you move into it\n  his damage|+%s\n  his crit|+%s\nUPPERCUT|cannot be slipped or rolled|red\nCOSTS|%s stamina" % [sp, D.num(T.cCounter), D.num(T.wrongDmg), D.num(T.cWrong), D.num(sl.get("cost", C.slip_cost(T, f)))],
 		"cb": scr.answer_done.bind({"t": sr}),
-		"subs": [["Slip", sr == "slip", "For straight punches.", scr.answer_done.bind({"t": "slip"})], ["Roll", sr == "roll", "For hooks and the overhand.", scr.answer_done.bind({"t": "roll"})]]})
+		"subs": [["Slip", sr == "slip", "# Slip\nBEATS|straight punches (jab, cross)", scr.answer_done.bind({"t": "slip"})], ["Roll", sr == "roll", "# Roll\nBEATS|hooks and the overhand", scr.answer_done.bind({"t": "roll"})]]})
 	var bk := _has(A, "back")
 	var far := not C.reaches(o, first, d + 1)
 	cards.append({"art": "back", "cost": 1, "name": "Step back", "kind": "RESET", "kind_col": Kit.BLUE, "big": "%s%%" % D.num(C.back_p(T, f)), "big_col": Kit.BLUE,
 		"small": "a tile further, to %s" % D.RANGE_N[mini(4, d + 1)], "off": bk.is_empty(),
 		"line": ("the ropes are behind you" if C.on_ropes(G, 0) else "no stamina") if bk.is_empty() else ("+ his %s falls short" % first.n if far else "- his %s still reaches" % first.n),
 		"line_col": Kit.RED if bk.is_empty() or not far else Kit.GRN, "cb": scr.answer_done.bind({"t": "back"}),
-		"tip": "%s%%: a tile further. If it fails you have no defence. %d tiles to the ropes behind you." % [D.num(C.back_p(T, f)), int(G.x[0])]})
+		"tip": "# Step back - %s%%\nMOVES YOU|a tile further, to %s\nIF IT FAILS|no defence|red\nTHE ROPES|%d tiles behind you\nCOSTS|1 stamina" % [D.num(C.back_p(T, f)), D.RANGE_N[mini(4, d + 1)] if d + 1 < 4 else "out of reach", int(G.x[0])]})
 	var tr: Array = []
 	for a in A:
 		if a.t == "trade":
@@ -117,20 +117,20 @@ func draw_answer(left: Control, hand: Control) -> void:
 	for a in tr:
 		var x: Dictionary = C.odds(G, 0, a.id, {})
 		subs.append(["%s %s%%" % [str(SHORT.get(D.CARDS[a.id].n, D.CARDS[a.id].n)), D.num(x.hit)], a == tr[0],
-			"Your %s: hit %s%%, damage %s, crit %s%% for %s. Costs %s." % [D.CARDS[a.id].n, D.num(x.hit), D.num(x.dmg), D.num(x.crit), D.num(x.critDmg), D.num(a.cost)], scr.answer_done.bind(a)])
+			Hand.parts_tip(x, "Your %s - trade" % D.CARDS[a.id].n) + "\nCOSTS|%s stamina" % D.num(a.cost), scr.answer_done.bind(a)])
 	cards.append({"art": tr[0].id if tr.size() else "cross", "name": "Trade", "kind": "BET YOUR CHIN", "kind_col": Kit.RED, "big": "%s%%" % D.num(od1.hit), "big_col": Kit.RED,
 		"small": "his %s lands on you" % first.n, "off": tr.is_empty(), "subs": subs,
 		"line": ("nothing of yours reaches" if d > 2 else "no stamina") if tr.is_empty() else "+ land yours: he stops", "line_col": Kit.RED if tr.is_empty() else Kit.GRN,
 		"cb": scr.answer_done.bind(tr[0] if tr.size() else {}),
-		"tip": "His %s lands on you %s%% of the time. Land yours: his combination stops. His punches come undefended, crit +%s." % [first.n, D.num(od1.hit), D.num(T.cTrade)]})
+		"tip": "# Trade\nHIS %s LANDS|%s%%|red\nLAND YOURS|his combination stops\nHIS PUNCHES|come undefended\n  his crit|+%s" % [first.n.to_upper(), D.num(od1.hit), D.num(T.cTrade)]})
 	var cl := _has(A, "clinch")
 	cards.append({"art": "clinch", "cost": T.clinchCost, "name": "Clinch", "kind": "BUY TIME", "kind_col": Kit.TXT, "big": "%s%%" % D.num(C.clinch_p(T, f)), "big_col": Kit.TXT,
 		"small": "+%s stamina, +%s head - he keeps the lead" % [D.num(T.clinchBack), D.num(T.clinchHead)], "off": cl.is_empty(),
 		"line": ("too far: Close or Mid only" if d > 2 else "not enough stamina") if cl.is_empty() else _hold_line(f), "line_col": Kit.RED if cl.is_empty() else Kit.DIM,
 		"cb": scr.answer_done.bind({"t": "clinch"}),
-		"tip": "%s%%: you tie him up. The combination ends, you get %s stamina and %s head. %s The referee warns at hold %s of a round and takes a point at hold %s." % [D.num(C.clinch_p(T, f)), D.num(T.clinchBack), D.num(T.clinchHead), "At Close it smothers his first punch too." if d <= 1 else "From Mid his %s comes first, undefended." % first.n, D.num(T.holdWarn - 1), D.num(T.holdWarn)]})
+		"tip": "# Clinch - %s%%\nTIES HIM UP|the combination ends\nYOU GET|+%s stamina, +%s head\n%s\nTHE REFEREE|warns at hold %s of a round, a point at hold %s\nCOSTS|%s stamina" % [D.num(C.clinch_p(T, f)), D.num(T.clinchBack), D.num(T.clinchHead), "AT CLOSE|it smothers his first punch too" if d <= 1 else "FROM MID|his %s comes first, undefended|red" % first.n, D.num(T.holdWarn - 1), D.num(T.holdWarn), D.num(T.clinchCost)]})
 	cards.append({"art": "takeit", "name": "Take it", "kind": "FREE", "big": "0", "big_col": Kit.DIM, "small": "no defence, costs nothing", "line": "",
-		"cb": scr.answer_done.bind({"t": "none"}), "tip": "No defence: his punches come at their plain numbers. Costs nothing."})
+		"cb": scr.answer_done.bind({"t": "none"}), "tip": "# Take it\nNO DEFENCE|his punches at their plain numbers|red\nCOSTS|nothing"})
 	scr.lay_cards(hand, cards)
 
 
@@ -164,7 +164,7 @@ func draw_react(left: Control, hand: Control) -> void:
 		var bl: bool = cur.ans != null and cur.ans.t == "block"
 		cards.append({"art": "blockhigh" if bl else "slip", "name": "Keep blocking" if bl else "Keep slipping", "kind": "STAY COVERED", "big": "0", "big_col": Kit.DIM,
 			"small": "what follows still meets your %s" % ("block" if bl else "slip"), "line": "costs nothing", "line_col": Kit.DIM,
-			"cb": scr.react_done.bind({"t": "stay"}), "tip": "What follows still meets your %s. Stop every punch and you lead anyway. Costs nothing." % ("block" if bl else "slip")})
+			"cb": scr.react_done.bind({"t": "stay"}), "tip": "# Keep %s\nWHAT FOLLOWS|still meets your %s\nSTOP EVERY PUNCH|you lead anyway\nCOSTS|nothing" % ["blocking" if bl else "slipping", "block" if bl else "slip"]})
 	elif w.kind == "hurt":
 		coming(left, "YOU ARE HURT", "%d more coming. Change your pick?" % (cur.combo.size() - cur.i), Kit.RED)
 		Kit.put(hand, "YOU ARE HURT - one click.", 14, Kit.GOLD, Rect2(0, 0, 1400, 22))
@@ -172,16 +172,16 @@ func draw_react(left: Control, hand: Control) -> void:
 			if x.t == "cover":
 				cards.append({"art": "guard", "cost": 1, "name": "Cover up", "kind": "COVER UP", "kind_col": Kit.GRN, "big": "%d%%" % (int(C.block_p(T, f)) - int(T.coverPen)), "big_col": Kit.GRN,
 					"small": "head AND body punches stopped", "line": "- each block wears your guard (%s)" % D.num(f.gm), "line_col": Kit.RED, "cb": scr.react_done.bind(x),
-					"tip": "Head AND body punches are stopped at this chance. Each block wears your guard."})
+					"tip": "# Cover up - %d%%\nSTOPS|head AND body punches\nEACH BLOCK|wears your guard (%s now)\nCOSTS|1 stamina" % [int(C.block_p(T, f)) - int(T.coverPen), D.num(f.gm)]})
 			elif x.t == "clinch":
 				cards.append({"art": "clinch", "cost": T.clinchCost, "name": "Clinch", "kind": "CLINCH", "big": "%s%%" % D.num(C.clinch_p(T, f)), "big_col": Kit.TXT,
 					"small": "ends it now: +%s stamina, +%s head" % [D.num(T.clinchBack), D.num(T.clinchHead)], "line": "- if it fails you have no defence", "line_col": Kit.RED,
-					"cb": scr.react_done.bind(x), "tip": "The combination ends now. If it fails you have no defence."})
+					"cb": scr.react_done.bind(x), "tip": "# Clinch - %s%%\nENDS|his combination, now\nYOU GET|+%s stamina, +%s head\nIF IT FAILS|no defence|red\nCOSTS|%s stamina" % [D.num(C.clinch_p(T, f)), D.num(T.clinchBack), D.num(T.clinchHead), D.num(T.clinchCost)]})
 			elif x.t == "fire":
 				cards.append(_punch(x, {}, "FIRE BACK", int(D.CARDS[x.id].cost), "+ land it and he stops"))
 			else:
 				cards.append({"art": "takeit", "name": "Carry on", "kind": "KEEP YOUR PICK", "big": "0", "big_col": Kit.DIM, "small": "nothing changes", "line": "costs nothing",
-					"line_col": Kit.DIM, "cb": scr.react_done.bind(x), "tip": "Nothing changes. Costs nothing."})
+					"line_col": Kit.DIM, "cb": scr.react_done.bind(x), "tip": "# Carry on\nCHANGES|nothing\nCOSTS|nothing"})
 	else:
 		var kind := "CRITICAL" if cur.get("lastLead", "") == "crit" else ("GUARD BROKEN" if cur.get("broke", 0) else "HE IS HURT")
 		coming(left, kind, "One more punch with no defence for him (crit +%s, costs %s more), or bank it." % [D.num(T.cPress), D.num(T.pressCost)], Kit.ME)
@@ -190,7 +190,7 @@ func draw_react(left: Control, hand: Control) -> void:
 			if x.t == "press":
 				cards.append(_punch(x, {"press": 1}, "PRESS", int(D.CARDS[x.id].cost) + int(T.pressCost), "+ no defence for him"))
 		cards.append({"art": "back", "name": "Bank it", "kind": "BANK IT", "kind_col": Kit.GOLD, "big": "+%s" % D.num(T.bank), "big_col": Kit.GOLD, "small": "stamina back",
-			"line": "the exchange ends here", "line_col": Kit.DIM, "cb": scr.react_done.bind({"t": "bank"}), "tip": "%s stamina back. The exchange ends here." % D.num(T.bank)})
+			"line": "the exchange ends here", "line_col": Kit.DIM, "cb": scr.react_done.bind({"t": "bank"}), "tip": "# Bank it\nSTAMINA BACK|+%s|gold\nTHE EXCHANGE|ends here" % D.num(T.bank)})
 	scr.lay_cards(hand, cards)
 
 
@@ -198,7 +198,7 @@ func _punch(x: Dictionary, ctx: Dictionary, kind: String, cost: int, line: Strin
 	var od: Dictionary = C.odds(scr.G, 0, x.id, ctx)
 	var c: Dictionary = D.CARDS[x.id]
 	return {"art": x.id, "name": c.n, "kind": kind, "kind_col": Kit.GOLD, "cost": cost, "rows": Hand.rows(od), "line": line, "line_col": Kit.GRN,
-		"cb": scr.react_done.bind(x), "tip": Hand.parts_tip(od)}
+		"cb": scr.react_done.bind(x), "tip": Hand.parts_tip(od, "%s - %s" % [c.n, kind.to_lower()]) + "\nCOSTS|%d stamina" % cost}
 
 
 ## THE CORNER between rounds (fight4.html myCorner): one thing, and what each man landed last round
@@ -218,7 +218,7 @@ func draw_corner(left: Control, hand: Control) -> void:
 			["cut", "HEAD", "Ice and the towel", "head", Kit.GOLD, "you have %s of %s" % [D.num(f.head), D.num(f.headMax)]]]:
 		var g = K.corner_gives(T, f, p[0])
 		cards.append({"art": "takeit", "name": p[2], "kind": p[1], "kind_col": p[4], "big": "+%s %s" % [D.num(g), p[3]], "big_col": p[4], "small": p[5],
-			"line": "", "cb": scr.corner_done.bind(p[0]), "tip": "%s: +%s %s." % [p[2], D.num(g), p[3]]})
+			"line": "", "cb": scr.corner_done.bind(p[0]), "tip": "# %s\nGIVES|+%s %s|grn\nNOW|%s" % [p[2], D.num(g), p[3], p[5]]})
 	scr.lay_cards(hand, cards)
 
 

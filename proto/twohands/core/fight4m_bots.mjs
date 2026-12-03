@@ -1,7 +1,7 @@
 // FIGHT4M bots (S594, TASK FIGHT4MMA1): BOTH bots - level 1 (one-step house bot) and level 2 (two-step thinker with trust),
 // plus Critic A's two habits (shoot, grind) and the fixed lines (including headkick and underhook).
 // It never reads the hidden cards: every look-ahead of the defender replaces them with its own guess first.
-import { CARDS, TUNE, RING, rngOf, dist, onRopes, cardsAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, godds, dmgOf, seenKey, canPlay, isG, posOf, distAt, tiesFor, cardCost, maxMoves, hurtHead, hurtBody, hurtLegs, shootP } from './fight4m_rules.mjs';
+import { CARDS, TUNE, RING, rngOf, dist, onRopes, cardsAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, godds, dmgOf, seenKey, canPlay, isG, posOf, distAt, tiesFor, cardCost, maxMoves, hurtHead, hurtBody, hurtLegs, shootP, endsCombo, canFake, kickOpens } from './fight4m_rules.mjs';
 // S596 (B2): plan = each style's bot plays its plan as a MINIMUM (planW added to a plan card whose odds are planFloor+, only while the quota is unmet):
 // wrestler a takedown try a round, submission man a hold a bout and a try to take it down (pull, shot, trip) a round, kicker a kick in kickPlan of his standing leads. trace = count distinct plans tried.
 export const BOT = { N: 36, K: 5, K2: 3, M: 4, noise: 0.1, lead: 4, kd: 12, pts: 2, pos: 1, ropes: 2, prior: 0.45, see: 4, pb: 2, gen: 3, trust: 2, hold: 13, legW: 1.15, gsk: 0.65, tieW: 6.2, frameW: 3.2,
@@ -20,10 +20,18 @@ const ansBonus = (G, o, a) => (BOT.plan && a.t === 'shoot' && ['wrest', 'sub'].i
 const reactBonus = (G, who, c) => (BOT.plan && G.f[who].style === 'sub' && !plOf(G, who).holds && (c.t === 'choke' || (G.win.kind === 'scramble' && c.t === 'sub')) ? BOT.planW : 0);
 // S596 (B4): a shown kick says only KICK - the defender guesses which kick from what this man has thrown first before
 const kickGuess = (G, r) => { const cur = G.cur, k = cur.k, f = G.f[k], h = G.hab[k].follow['^'] || {}, d = distAt(G, 0), left = f.st;
-  const P = f.list.filter((id) => CARDS[id].line === 'kick' && canPlay(G, k, id, d) && cardCost(G, k, id) <= left); if (P.length < 2) return cur.combo[0];
+  const P = f.list.filter((id) => CARDS[id].line === 'kick' && canPlay(G, k, id, d) && cardCost(G, k, id) <= left && (cur.combo.length === 1 || kickOpens(f, id))); if (P.length < 2) return cur.combo[0];
   if (BOT.teepRead && readLevel > 1 && d === 2 && P.includes('teep') && teepHabit(G, k)) { if (!G.sim) G.stats.teepRead = (G.stats.teepRead || 0) + 1; return 'teep'; }
   const w = P.map((id) => (h[id] || 0) + BOT.prior * 3), tot = w.reduce((a, b) => a + b, 0); let x = r() * tot; for (let i = 0; i < P.length; i++) { x -= w[i]; if (x < 0) return P[i]; } return P[P.length - 1]; };
-const seenOf = (G, r) => { const cur = G.cur, s = cur.combo.slice(0, cur.i || 1); if (TUNE.kickHide && !cur.i && posOf(G, cur.k) === 'stand' && CARDS[s[0]].line === 'kick') s[0] = kickGuess(G, r); return s; };
+// S596 rev 4: the caught man sees only HOLD - he guesses Squeeze or Hold and Hit from what this holder did before; a shown GRAPPLE from a man who can fake is a shot or a faked strike
+const wPick = (P, w, r) => { const tot = w.reduce((a, b) => a + b, 0); let x = r() * tot; for (let i = 0; i < P.length; i++) { x -= w[i]; if (x < 0) return P[i]; } return P[P.length - 1]; };
+const holdGuess = (G, r) => { const k = G.cur.k, f = G.f[k], h = G.hab[k].follow['^'] || {}, P = ['squeeze', 'hhit'].filter((id) => canPlay(G, k, id) && cardCost(G, k, id) <= f.st); return P.length < 2 ? G.cur.combo[0] : wPick(P, P.map((id) => (h[id] || 0) + BOT.prior * 3), r); };
+const fakeGuess = (G, r) => { const k = G.cur.k, f = G.f[k], h = G.hab[k].follow['^'] || {}, d = dist(G), left = f.st - (TUNE.fakeCost || 0);
+  if (wPick([0, 1], [(f.shotsLed || 0) + BOT.prior * 3, (f.fakes || 0) + BOT.prior * 3], r) === 0) return 'shot';
+  const S = f.list.filter((id) => !isG(id) && CARDS[id].line !== 'kick' && canPlay(G, k, id, d) && cardCost(G, k, id) <= left); return S.length ? wPick(S, S.map((id) => (h[id] || 0) + BOT.prior), r) : 'shot'; };
+const shownG = (G) => posOf(G, G.cur.k) === 'stand' && G.cur.combo.length === 1 && (G.cur.fake || G.cur.combo[0] === 'shot') && canFake(G.f[G.cur.k]);
+const asSeen = (C, combo, G) => { C.cur.combo = [...combo]; if (shownG(G)) C.cur.fake = isG(combo[0]) ? 0 : 1; };
+const seenOf = (G, r) => { const cur = G.cur, s = cur.combo.slice(0, cur.i || 1); if (!cur.i && TUNE.holdHide && posOf(G, cur.k) === 'hold') { s[0] = holdGuess(G, r); return s; } if (!cur.i && TUNE.fakeShot && shownG(G)) { s[0] = fakeGuess(G, r); return s; } if (TUNE.kickHide && !cur.i && posOf(G, cur.k) === 'stand' && CARDS[s[0]].line === 'kick') s[0] = kickGuess(G, r); return s; };
 const pick = (list, r) => list[Math.floor(r() * list.length)];
 const seedOf = (r) => Math.floor(r() * 1e9) + 1;
 
@@ -106,7 +114,7 @@ export function quick(C) { const w = C.win, f = C.f[w.who], o = w.opts, has = (t
   if (w.kind === 'stuffed') return (f.a.bjj >= 6 && has('choke')) || (f.a.wrestle >= 6 && has('spin')) || has('knee') || o[o.length - 1];
   if (w.kind === 'follow') return f.a.bjj >= 5 || f.a.wrestle >= 6 ? has('follow') : has('letup');
   if (w.kind === 'kneeshot') return has('knee');
-  if (w.kind === 'scramble') return (f.a.bjj >= 6 && has('sub')) || has('let');
+  if (w.kind === 'scramble') return (f.a.bjj >= 6 && has('sub')) || has('let') || o[0];
   return o[0].id && f.st - cardCost(C, w.who, o[0].id) - TUNE.pressCost >= 2 ? o[0] : o[o.length - 1]; }
 const settle = (C) => { let n = 0; while (C.phase === 'react' && n++ < 20) react(C, quick(C)); return C; };
 
@@ -126,18 +134,19 @@ export function plansOf(G) { const k = G.lead, f = G.f[k], out = [], P = posOf(G
         const c2 = [...combo, id], used = sc + c2.length, mv = [pre, ...c2.slice(1).map(() => []), []];
         if (used <= TUNE.seqMax) out.push({ step: pre[0] || 'none', combo: c2, mv });
         if (!isG(id) && d < 4 && sc < M && left - cid >= 1 && used + 1 <= TUNE.seqMax) out.push({ step: pre[0] || 'none', combo: c2, mv: [...mv.slice(0, -1), ['back']] });
-        if (!isG(id) && !(TUNE.kickLast && CARDS[id].line === 'kick') && c2.length < TUNE.comboMax && used < TUNE.seqMax) rec(c2, left - cid); } };
+        if (!endsCombo(f, id, c2.length - 1) && c2.length < TUNE.comboMax && used < TUNE.seqMax) rec(c2, left - cid); } };
     rec([], f.st - sc); }
   const base = out.filter((x) => x.combo.length && (!TUNE.guardP || x.combo.length <= TUNE.guardP) && !x.combo.some(isG));
   if (TUNE.leadGuard && f.gm > 0 && !f.broken) for (const q of base) out.push({ ...q, guard: 1 });
   if (TUNE.hipsBack) for (const q of base) out.push({ ...q, hips: 1 });
+  if (canFake(f)) for (const q of base) if (q.combo.length === 1) out.push({ ...q, fake: 1 });
   return out.filter((p) => planLegal(G, p)); }
 function some(list, n, r) { if (list.length <= n) return list; const a = [...list]; for (let i = 0; i < n; i++) { const j = i + Math.floor(r() * (a.length - i)); [a[i], a[j]] = [a[j], a[i]]; }   /* S596: the swap was a no-op (MMACRIT2-A) - the bot only ever saw the first n plans */  return a.slice(0, n); }
 
 export function pattern(see, sk0) { let bz = 0; for (const sk in see) { if (sk === sk0) continue; const parts = sk.split(':'); if (parts.length === 3 && parts[1] !== 'g') { const z = parts[1] === 'legs' && TUNE.mergeCheck ? 'body' : parts[1]; bz += see[sk]['block:' + z] || 0; } } return bz; }
 export function habitAnswer(C, u) { const o = 1 - C.cur.k, A = answers(C), h = C.hab[o].ans, sk = seenKey(C, C.cur.combo[0]), hs = C.hab[o].see[sk] || {}, c0 = CARDS[C.cur.combo[0]], keys = [...new Set(A.map(ansKey))],
-    sensible = c0.g ? 'grd' : c0.zone === 'legs' ? (TUNE.mergeCheck ? 'block:body' : 'block:legs') : 'block:' + c0.zone,
-    bz = BOT.gen && !c0.g ? pattern(C.hab[o].see, sk) : 0,
+    sensible = C.cur.fake || c0.g ? 'grd' : c0.zone === 'legs' ? (TUNE.mergeCheck ? 'block:body' : 'block:legs') : 'block:' + c0.zone,
+    bz = BOT.gen && !c0.g && !C.cur.fake ? pattern(C.hab[o].see, sk) : 0,
     w = keys.map((kk) => 1.5 * (h[kk] || 0) + BOT.see * (hs[kk] || 0) + (kk === sensible && !c0.g ? BOT.gen * bz : 0) + BOT.prior * (kk === sensible ? BOT.pb : 1)), tot = w.reduce((a, b) => a + b, 0);
   let x = u * tot, key = keys[keys.length - 1]; for (let i = 0; i < keys.length; i++) { x -= w[i]; if (x < 0) { key = keys[i]; break; } }
   const same = A.filter((a) => ansKey(a) === key); return same[Math.floor(u * 997) % same.length]; }
@@ -167,12 +176,12 @@ export function chooseLead(G, r, level = 1) {
   if (!G.sim) edgeCache = new Map();
   const k = G.lead, P = posOf(G, k), raw = plansOf(G);
   const all = P !== 'stand' && P !== 'hold' && raw.some((p) => p.combo.length > 0) ? raw.filter((p) => p.combo.length > 0) : raw;
-  const short = all.filter((p) => p.combo.length <= 1 && !p.guard && !p.hips);
+  const short = all.filter((p) => p.combo.length <= 1 && !p.guard && !p.hips && !p.fake), fakeP = all.filter((p) => p.fake);
   const gEnd = all.filter((p) => p.combo.length > 1 && isG(p.combo[p.combo.length - 1]));
   const guardP = all.filter((p) => p.guard && p.combo.length <= 2 && (!p.mv || p.mv.reduce((t, m) => t + m.length, 0) <= 1));
   const hipsP = all.filter((p) => p.hips && p.combo.length <= 2 && (!p.mv || p.mv.reduce((t, m) => t + m.length, 0) <= 1));
   const combos = all.filter((p) => p.combo.length > 1 && !p.guard && !p.hips && !isG(p.combo[p.combo.length - 1]));
-  const plans = [...some(short, BOT.N, r), ...some(combos, Math.ceil(BOT.N * 0.7), r), ...some(gEnd, 10, r), ...some(guardP, 8, r), ...some(hipsP, 12, r)];
+  const plans = [...some(short, BOT.N, r), ...some(combos, Math.ceil(BOT.N * 0.7), r), ...some(gEnd, 10, r), ...some(guardP, 8, r), ...some(hipsP, 12, r), ...some(fakeP, 8, r)];
   const seeds = [], us = [], memo = new Map(); for (let i = 0; i < BOT.K; i++) { seeds.push(seedOf(r)); us.push(r()); }
   const tr = level > 1 && BOT.trust && !G.sim ? trustOf(G, k) : null, pm = tr ? ((2 / 3) * (tr.hit + BOT.trust)) / (tr.n + BOT.trust) : -1;
   if (BOT.trace && !G.sim) BOT.traceRows.push([P, all.length, plans.length, new Set(plans.map((p) => JSON.stringify(p))).size]);
@@ -180,7 +189,7 @@ export function chooseLead(G, r, level = 1) {
   for (const p of plans) {
     let fixed = null;
     if (level > 1 && p.combo.length) {
-      const key = [p.mv ? p.mv[0].join('.') : p.step, p.combo[0], p.combo.length, p.guard ? 1 : 0, p.hips ? 1 : 0].join('/');
+      const key = [p.mv ? p.mv[0].join('.') : p.step, p.combo[0], p.combo.length, p.guard ? 1 : 0, p.hips ? 1 : 0, p.fake ? 1 : 0].join('/');
       if (!memo.has(key)) { const C = cloneG(G, seedOf(r)); C.hab = G.hab; setLead(C, p); memo.set(key, C.phase === 'answer' ? chooseAnswer(C, r, 1, BOT.K2) : null); }
       fixed = memo.get(key);
     }
@@ -200,7 +209,7 @@ function likelyCombos(G, r) {
   rec(seen, left0);
   if (out.length < 2) return out;
   const seeds = [seedOf(r), seedOf(r)], us = seeds.map(() => r());
-  const rated = out.map((c) => { let v = 0; for (let i = 0; i < seeds.length; i++) { const C = cloneG(G, seeds[i]); C.cur.combo = [...c]; if (C.phase === 'answer') setAnswer(C, habitAnswer(C, us[i])); v += value(G, settle(C), k); } return [v, c]; }).sort((a, b) => b[0] - a[0]);
+  const rated = out.map((c) => { let v = 0; for (let i = 0; i < seeds.length; i++) { const C = cloneG(G, seeds[i]); asSeen(C, c, G); if (C.phase === 'answer') setAnswer(C, habitAnswer(C, us[i])); v += value(G, settle(C), k); } return [v, c]; }).sort((a, b) => b[0] - a[0]);
   return rated.slice(0, 2).map((x) => x[1]);
 }
 
@@ -212,14 +221,14 @@ function scenarios(G, r, level, n) { const sc = [];
 export function chooseAnswer(G, r, level = 1, kScen = BOT.K) {
   if (!G.sim) edgeCache = new Map();
   readLevel = level; const cur = G.cur, o = 1 - cur.k, sc = scenarios(G, r, level, kScen), seeds = sc.map(() => seedOf(r)); let best = { t: 'none' }, bv = -1e9;
-  for (const a of answers(G)) { let v = 0; for (let i = 0; i < sc.length; i++) { const C = cloneG(G, seeds[i]); C.cur.combo = [...sc[i]]; setAnswer(C, a); v += value(G, settle(C), o); }
+  for (const a of answers(G)) { let v = 0; for (let i = 0; i < sc.length; i++) { const C = cloneG(G, seeds[i]); asSeen(C, sc[i], G); setAnswer(C, a); v += value(G, settle(C), o); }
     v = v / sc.length + ansBonus(G, o, a) + (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = a; } }
   return best; }
 
 export function chooseReact(G, r, level = 1) {
   if (!G.sim) edgeCache = new Map();
   const w = G.win, hidden = w.who !== G.cur.k, sc = hidden ? scenarios(G, r, level, BOT.M) : Array(BOT.M).fill(G.cur.combo), seeds = sc.map(() => seedOf(r)); let best = w.opts[w.opts.length - 1], bv = -1e9;
-  for (const c of w.opts) { let v = 0; for (let i = 0; i < sc.length; i++) { const C = cloneG(G, seeds[i]); C.cur.combo = [...sc[i]]; react(C, c); v += value(G, settle(C), w.who); }
+  for (const c of w.opts) { let v = 0; for (let i = 0; i < sc.length; i++) { const C = cloneG(G, seeds[i]); if (hidden) asSeen(C, sc[i], G); else C.cur.combo = [...sc[i]]; react(C, c); v += value(G, settle(C), w.who); }
     v = v / sc.length + reactBonus(G, w.who, c) + (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = c; } }
   return best; }
 
@@ -280,6 +289,11 @@ export const LINES = {
     answer: (G) => { const P = posOf(G, 1 - G.cur.k); if (P === 'stand') return ans(G, dist(G) <= 1 ? [{ t: 'back' }, { t: 'block', zone: 'head' }] : [{ t: 'block', zone: 'head' }, { t: 'back' }]);
       return ans(G, P === 'hold' ? [{ t: 'esc' }, { t: 'stack' }, { t: 'grd' }] : [{ t: 'block', zone: 'head' }]); },
     react: (G) => G.win.opts[0] },
+  // S596 rev 4: Critic B's (MMACRIT3) wrestler line - Shoot under every shown kick and heavy punch; on top Elbow + Ground Punch only; Defend everything underneath
+  toprider: { react: bot1.react,
+    lead: (G, r) => (posOf(G, G.lead) === 'top' && tryPlans(G, [['elbow', 'gpunch'], ['gpunch'], ['elbow']])) || bot1.lead(G, r),
+    answer: (G, r) => { const o = 1 - G.cur.k, P = posOf(G, o), c0 = CARDS[G.cur.combo[0]]; if (P === 'stand' && !G.cur.fake && (c0.line === 'kick' || c0.w === 3)) { const a = answers(G).find((x) => x.t === 'shoot'); if (a) return a; }
+      if (P === 'bot' || P === 'hold') return ans(G, [{ t: 'grd' }]); return bot1.answer(G, r); } },
   // New fixed line 2 (the clinch underhook & knee bully): clinches every standing exchange, pummels for ties, spams knees and trips
   underhook: {
     lead: (G) => { const k = G.lead, P = posOf(G, k);

@@ -36,7 +36,7 @@ static func redraw(scr) -> void:
 			if state == "think":
 				Kit.put(hand, him + " IS CHOOSING . . .", 22, Kit.DIM, Rect2(0, 110, 1408, 40), HORIZONTAL_ALIGNMENT_CENTER)
 			elif state == "continue":
-				var b := Kit.button("CONTINUE", 30, Kit.GOLD, Kit.INK, scr.go_on, "Space or Enter")
+				var b := Kit.button("CONTINUE", 30, Kit.GOLD, Kit.INK, scr.go_on, "# Continue\nKEYS|Space or Enter")
 				b.name = "Continue"
 				b.position = Vector2(524, 86)
 				b.size = Vector2(360, 76)

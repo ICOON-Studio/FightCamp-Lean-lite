@@ -18,6 +18,7 @@ const Show := preload("res://scripts/ui/fight4/Fight4Show.gd")
 const Sound := preload("res://scripts/ui/fight4/Fight4Sound.gd")
 const Panels := preload("res://scripts/ui/fight4/Fight4Panels.gd")
 const Bottom := preload("res://scripts/ui/fight4/Fight4Bottom.gd")
+const Tip := preload("res://scripts/ui/fight4/Fight4Tip.gd")
 const CareerMode := preload("res://scripts/ui/fight4/Fight4CareerMode.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const C := preload("res://scripts/rules/fight4/F4Core.gd")
@@ -58,6 +59,7 @@ var hud: Control
 var left: Control
 var hand: Control
 var over_layer: Control
+var tip   # TIPS1: Fight4Tip, the one hover panel, on top of everything
 var lead_ui
 var ans_ui
 var over_ui
@@ -100,6 +102,9 @@ func build() -> void:
 	left = _area(bottom, Rect2(24, 8, 456, 312))
 	hand = _area(bottom, Rect2(496, 8, 1408, 312))
 	over_layer = _area(stage, Rect2(0, 0, 1920, 1080))
+	tip = Tip.new()
+	stage.add_child(tip)
+	tip.build()
 	lead_ui = Hand.new(self)
 	ans_ui = Answer.new(self)
 	over_ui = Over.new(self)

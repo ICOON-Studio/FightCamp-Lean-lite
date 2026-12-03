@@ -36,7 +36,9 @@ func _initialize() -> void:
 		_check(got == c[1], "a women's bout: '%s' -> '%s'" % [c[0], got])
 	_check(Kit.label("makes him pay", 16).text == "makes her pay", "every label goes through say()")
 	var b: Button = Kit.button("Make him miss", 16, Color.BLACK, Color.WHITE, func(): pass, "his guard")
-	_check(b.text == "Make her miss" and b.tooltip_text == "her guard", "buttons and their tooltips go through say()")
+	# TIPS1: the help is Fight4Tip's (no tooltip_text); it reads through say() when it opens
+	var help := preload("res://scripts/ui/fight4/Fight4Tip.gd").text_of(b)
+	_check(b.text == "Make her miss" and help == "her guard" and b.tooltip_text == "", "buttons and their help go through say()")
 	b.free()
 	Kit.she = false
 	var src := FileAccess.get_file_as_string("res://scripts/ui/fight4/Fight4Screen.gd")

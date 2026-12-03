@@ -1,227 +1,235 @@
-# FIGHT4MMA - the open exchange with kicks, wrestling and submissions: the map (S591, rev. S594, rev. 2 S596)
+# FIGHT4MMA - the open exchange with kicks, wrestling and submissions: the map (S591; revisions S594, S596 x3; rewritten S596 rev. 4)
 
-Owner, 2 Dec 2026: "fight is not that bad , but i want to see it with kicks and wrestle and submisions". This page says HOW,
-in plain words; the greybox that proves it is `proto/twohands/core/fight4m_*.mjs`, the baseline numbers are in
-`docs/FIGHT4MMA0_RESULT.md`, and the Revision 1 numbers are in `docs/FIGHT4MMA1_RESULT.md`. Nothing here is on a page yet.
+Owner, 2 Dec 2026: "fight is not that bad , but i want to see it with kicks and wrestle and submisions". This page says what
+the code does NOW (`proto/twohands/core/fight4m_*.mjs`, revision 4, every rule a `TUNE` switch, defaults = this page).
+Sections 1-9 are the current rules; section 10 is each critic item of the third round (MMACRIT3 A + B) and what was done;
+sections 11-12 are the numbers; the history of revisions 1-3 is the appendix. Nothing here is on a page yet; the boxing fight
+(fight4) is untouched.
 
-**The one idea.** A coach explains a mixed fight as three places - on the feet, in the clinch, on the floor - and the doors
-between them. We keep fight4's ONE way of playing in all three places (one man leads and shows his first card, how many
-follow, and his Guard or Hips back; the other answers what he sees; every option shows hit %, crit % and damage) and change
-only which cards the place allows. The player learns the game once. That is the pattern every card fight we read uses when
-it works: the position gates the cards (CARDREF2 section 1, the tabletop MMA game, MMA Arena, Mixed Martial Cards), and the
-position is ONE marker on one strip (CARDREF2 section 2).
+**The one idea.** Three places - standing, the clinch, the ground (with a fourth state inside it: a hold) - and the doors
+between them. ONE way of playing everywhere: one man leads and shows his first card, how many follow, and his Guard / Hips
+back / a Fake Shot; the other answers what he sees; every option carries hit %, crit % and damage. The place decides which
+cards exist.
 
-**What stays from fight4, unchanged:** the lead / answer / reaction windows, the numbers on every card, movement as a card
-(standing), the leader's Guard, a Slip that works ends the combination, the corner, judges by weight, three rounds of ten
-exchanges, knockdowns. **What is new (after Revision 1, S594):** a LEGS bar, standing kicks + Takedown, **Hips back** beside
-the leader's Guard, the clinch as a place with **inside ties (`0..2`)** and **Pummel**, the ground with three rungs (`0 / 1 / 2`
-control points) and **Frame**, a **3-squeeze hold race** with **Hold and Hit** and **Stack**, and context-gated answers
-(Block low checks kicks, Step in jams kicks, Sprawl and Shoot under it). Every rule is a `TUNE` switch (`kicks`, `grapple`
-and one number per rule).
+**Fighters.** Head bar `30 + 2 x chin + 62`, body `20 + 2 x body + 18`, legs `20 + 2 x legs + 6`, stamina
+`10 + 3 x cardio` (+1 back each exchange, -1 with a hurt body; `2 x cardio` back between rounds). Three rounds of ten
+exchanges; judges score landed strikes by weight (+1 a crit), takedowns 2, passes 1, holds 1, control 1. Three knockdowns end it.
 
 ---
 
-## 1. Kicks (step A)
+## 1. Standing - cards
 
-| card | where | reach | cost | weight | hit | crit | damage | goes to | why it is in |
-|---|---|---|---|---|---|---|---|---|---|
-| Low Kick | standing | Mid only (`lowMid`) | 2 | medium | 78 | 10 | 5 | LEGS | the kick a real fight throws most to the legs (kicks_legs.md: low kick about a quarter of all kicks; 14-18% of landed MMA strikes go to the legs) |
-| Body Kick | standing | Mid, Long | 2 | medium | 70 | 12 | 6 | body | long body attrition that outreaches punches and invites Step in or Shoot under it |
-| Head Kick | standing (the kicker's) | Mid, Long | 3 | heavy | 56 | 22 | 10 | head | the big finisher; high line so Roll ducks under it and Shoot under goes first |
-| Teep | standing | Mid, Long | 1 | light | 86 | 14 | 4 | body | the kicker's jab: cheap, pushes him back one range |
-| Knee | standing at Close, clinch | Close | 2 | medium | 74 | 12 | 6 | body | the clinch weapon; at Close a kick does not fit, a knee does |
-| Knee to the Head | clinch (kicker, submission man) | - | 3 | heavy | 58 | 20 | 9 | head | the clinch finisher, sharpened by inside ties |
-| Elbow | clinch; top man from Side or Mount | - | 2 | medium | 72 | 20 | 6 | head | elbows earn a place only where a punch has no room (clinch, past the guard on top); cut standing at Close |
+| card | who | reach | cost | hit | crit | dmg | notes |
+|---|---|---|---|---|---|---|---|
+| Jab / Body Jab | all | Close, Mid | 1 | 84 | 5 | 3 / 2 | the Jab sets +10 crit on the next punch |
+| Cross | all | Close, Mid | 2 | 74 | 10 | 5 | straights are -10 smothered at Close, +10 crit at full reach |
+| Left Hook | all | Close | 2 | 70 | 15 | 7 | also in the clinch (-8) |
+| Overhand / Uppercut / Left Body Hook | Boxer (Uppercut also Wrestler) | Mid / Close / Close | 3 / 3 / 2 | 62 / 66 / 76 | 20 / 20 / 16 | 9 / 9 / 6 | |
+| Low Kick | all | Mid only | 1 | 78 | 10 | 5 legs | two landed (or one landed + one checked) = hurt legs |
+| Body Kick | all | Mid, Long | 2 | 70 | 12 | 6 | **+10 to hit against Block high** (`bodyKickHigh`) |
+| Head Kick / Teep | Kicker | Mid, Long | 3 / 1 | 56 / 86 | 22 / 14 | 10 / 4 | a landed Teep pushes him back from Mid, drains nothing, keeps no lead |
+| Knee | all | Close (and clinch) | 2 | 74 | 12 | 6 | |
+| Takedown | **wrestling 6+ as a lead** (`wrestGate`) | Close, Mid | 3 | 50 + 5 x wrestling gap | | | ends the combination; a crit lands in Side |
+| Pull Guard | **jiu-jitsu 5+** (`skillGate`) | Close, Mid | 1 | sure for a guard player (jiu-jitsu over wrestling) | | | only a step back out of reach stops it - at Close too (`pullBackAny`) |
 
-- **A kick outreaches a punch.** Body kick, head kick and teep reach Mid and Long; the LOW kick reaches Mid only (`lowMid: 1`:
-  from Long no punch could answer it; real kickboxing throws it at the end of the punches, from punching range). At Close a
-  kick is jammed (he stepped in): **0 damage** (`jamDmg: 0`), no crit, no point, and it counts as stopped.
-- **A kick ends the combination, and no second kick follows in a press** (`kickLast: 1`, `noKickAfterKick: 1`). Punches may
-  come before a kick, nothing after it, and a Head Kick crit cannot chain into a second kick in the press window: the kicking
-  leg must come down first. Slipping a punch also counters with hands, not kicks (`noKickSlipCounter: 1`).
-- **Kick skill** is a fighter number (1-9): every kick gets `+4` hit (`kickSk: 4`) for each point over 5, `-4` under, plus
-  `3 x` the speed gap (`spdHit: 3`). At equal speed, a boxer (`kick 2`) throws a Low Kick at `66%` (`78 - 12`) against a
-  kicker (`kick 8`) at `90%` (`78 + 12`).
-- **The LEGS bar** = `20 + 2 x legs + 6` (`lp: 6`, `34` for the boxer, `40` for the kicker). When it is HALF gone his legs
-  are hurt: his own kicks hit `10` worse (`legHit`), his answering steps (Step back, Step in) are `15` worse (`legStep`) -
-  never under `30%` (`stepFloor`) - **the leader is capped to at most 1 movement card per exchange** (`legSlowLead: 1`),
-  opponent leg crits get `+10`, and **Takedown gets `+10`** against hurt legs. At `0` he cannot stand: the bout is stopped
-  (`legs`).
-- **How kicks are answered:**
-  - **Block low checks low kicks** (`mergeCheck: 1`, 1 stamina): one low-block button blocks body shots (`blockP`) AND
-    checks low kicks at `48 + 5 x kick` (`check0: 48, checkD: 5`); a checked low kick costs the KICKER `3` of his own legs
-    (`checkBack: 3`, shin on shin). Separate standing `Check` and `Catch` buttons are off by default (`mergeCheck: 1`,
-    `catchAns: 0`; when `catchAns: 1` is toggled on for experiments, `Push` shoves the kicker to Long, drains `1` stamina
-    and takes the lead).
-  - **Step in** (1 stamina, gated by `gateAns: 1` to shown kicks, Long range, or hidden follow-ups): moves one range closer;
-    kicks then thrown at Close are jammed (`0` damage) and open the defender's counter window (`jamCounter: 1`).
-  - **Step back** (1 stamina): moves one range further; stepping back from Mid to Long makes a Mid-only Low Kick fall short,
-    and stepping back from Long to Out of reach makes Mid/Long kicks fall short.
-  - **Roll** (1 stamina): ducks hooks AND high `Head Kick` at `slipP + 10` (`rollBonus: 10`), opening a hand counter;
-    rolling into a straight punch is the wrong read.
-- Studies followed: `topics/kicks_legs.md`, `G134_KICKBOXING_LEG_KICK_SHARE.md`, `KICKFIX5_RESULT.md`.
+- **Kicks:** +4 to hit for each point of kicking over 5. A kick at Close is jammed (0 damage, opens the counter). A shown kick
+  says only KICK (`kickHide`). **A kick ends the combination, except that a man with kicking 6+ may OPEN with Low Kick or Teep
+  and punch after it** (`kickOpen: 6`); one kick a combination.
+- **Leader's options beside the cards (1 stamina each, one of them):** Guard (a 1-2 card lead with his guard up),
+  Hips back (Shoot under it -30, a miss is stuffed), **Fake Shot** (`fakeShot`, wrestling 6+: a one-card punch shown as
+  GRAPPLE - a Sprawl or Knee the Shot against it is the wrong read, +10 crit and +2 damage on the punch).
+- **Movement is a card** (Step in / Step back / Circle, 1 stamina, at most 2 a lead, 1 with hurt legs).
 
-## 2. Wrestling & Clinch Ties (step B)
+## 2. Standing - the answers
 
-- **Takedown** (a lead card, 3 stamina, Close or Mid): `50 + 5 x` the wrestling gap (`+10` vs hurt legs, `+10` vs Block high).
-  A crit lands PAST the guard (`Side`). It ends the combination so it can hide behind strikes.
-- **Hips back** (`hipsBack: 1`, 1 stamina, standing leader option beside Guard, shown to the answering man): the leader
-  keeps his hips light behind a 1- or 2-strike lead (`guardP: 2`). **Shoot under it gets `-30` (`hipsPen: 30`)**, and if the
-  shot misses under Hips back, it triggers the **stuffed-shot window** just like a sprawl.
-- **Defend** - the one grappling answer (Sprawl standing, Hold on / Underhook in the clinch, Base / Posture on the ground,
-  Fight the hands in a hold). Standing it costs `2` (`sprawlCost`, gated by `gateAns: 1` to shown grapple or hidden cards);
-  elsewhere `1`. It stops grapple cards at `30 + 5 x his skill - 3 x (attacker's skill over 5)` (`grd0: 30`, `holdGrd0: 28`
-  against Squeeze). Sprawling into a punch is the wrong read (`+10` crit, `+2` damage).
-- **Shoot under it** (`shootAns: 1`, 3 stamina, standing at Close or Mid against a shown strike): base `45 + 5 x` the
-  wrestling gap (`shootAnsBase: 45`), **`+15` under a kick (`shootKick`), `+5` under a heavy punch (`shootHeavy`), `-20`
-  against an uncommitted light/medium punch at Mid (`shootUncommit: 20`), `-30` against Hips back (`hipsPen: 30`)**.
-  - **Under a kick (`shootKickFirst: 1`), the shot resolves FIRST:** if it lands, the kick never comes out (`2` pts, top in
-    Guard or Side on crit); if it misses, he eats the kick on the way in with the wrong-read crit and damage (and if the
-    leader had Hips back, the stuffed-shot window opens).
-  - **Under a punch**, the first punch resolves first, then the shot goes underneath any follow-ups.
-- **A stuffed shot** (by Sprawl or by missing into Hips back) costs the shooter `2` extra stamina (`stuffCost`) and opens the
-  sprawler's window (`G141`): **KNEE** (a **free** knee at `0` stamina, `freeStuffKnee: 1`, `+15` counter crit), **GUILLOTINE**
-  (`2` stamina, a hold from underneath at `42 + 6 x` the jiu-jitsu gap, `guilt: 42`; lose it and the shooter lands on top),
-  **SPIN BEHIND** (`2` stamina, takedown to Side at `35 + 5 x` the wrestling gap) or **LET HIM UP**.
-- **The clinch and inside ties (`clinchTies: 1`):** entered via the standing **Clinch** answer (`2` stamina, `80%`; standing
-  `Tie Up` lead is off by default, `tieLead: 0`). **The man who ties him up leads first** (`clinchWinnerLeads: 1`) and starts
-  with `+1` tie.
-  - **Ties meter (`-2..+2`, `0..2` per fighter):** **Pummel** (`1` stamina) is both a clinch lead (`70 + 5 x` wrestling gap)
-    and a clinch answer (`pummelAns: 1`, `45 + 5 x` wrestling gap before the leader's clinch card; wins `+1` tie and shifts
-    the clinch). Holding ties costs `1` stamina per clinch exchange (`tieHoldCost: 1`; gassing at `0` drops `1` tie).
-  - Each tie gives **`+10` hit to clinch knees** (`tieKnee: 10`) and **`+14` to Trip** (`tieTrip: 14`, base `55`).
-  - **Step Out** (`out`, base `85`): with inside ties (`tiesFor > 0`) it costs **`0` stamina**, gets **`+15`**, and **cannot
-    be stopped by Defend**; at neutral ties, Defend against Step Out is `-25` weaker (`outGrdPen: 25`).
-  - Clinch strikes are clean (`clinchClean: 1`): **Knee**, **Knee to the Head**, **Elbow**, and **Left Hook** (`-8` dirty
-    boxing hit, `dirty: 8`); Body Hook and Uppercut are cut in the clinch. **Trade in the clinch costs `+1` stamina**
-    (`tradeTax: 1`). The referee breaks the clinch after `4` exchanges (`clinchMax: 4`).
-- **Pull Guard (`pullClinch: 1`, `pullLead: 0`):** clinch-only (`1` stamina, base `88 + 5 x` jiu-jitsu gap), and **the puller
-  leads once in Guard** so he gets one immediate look at Triangle, Sweep or Frame before top control takes over.
-
-## 3. The ground (step B)
-
-Three rungs, seen from the top man, with **control points by rung (`ctrlByRung: 1`)** so passing Guard is required to score
-control on the judges' cards:
-
-| rung | control pts / exch | top man's cards | bottom man's cards |
+| answer | cost | when it is offered | what it does |
 |---|---|---|---|
-| **Guard** (`0`) | **0 pts** | Ground Punch (`dmg 4`, `-8` hit, `70%` dmg), Pass (`48`), Stand Up (`95`) | **Frame** (`72`), **Sweep** (`44`), **Triangle** (`46`), Get Up (`45 + 8`, stands up); *Punch from Below as Trade answer only* |
-| **Side** (`1`) | **1 pt** | Ground Punch, **Elbow** (`dmg 6, crit 20`), Pass (to Mount), **Arm Lock** (`48`), Stand Up | **Frame**, Get Up (`45 - 12`, recovers Guard, `max(wrestle, bjj)`); *Punch from Below as Trade answer* |
-| **Mount** (`2`) | **2 pts** (never quiet) | Ground Punch (`+8` hit, `130%` dmg), **Elbow**, **Arm Lock**, Stand Up | **Frame**, Get Up (`45 - 20`, recovers Guard, `max(wrestle, bjj)`); *Punch from Below as Trade answer* |
+| Block high / Block low | 1 | always | block `70 + 3 x defence`; Block low also checks low kicks at `48 + 5 x kicking` (a checked kick costs the kicker 3 legs) |
+| Slip | 1 | always | slips straights at `26 + 4 x defence`, opens the counter, ends the combination |
+| Step back / Step in | 1 | back: off the ropes; in: shown kick, Long or hidden cards | `46 + 3 x speed` (-15 hurt legs, never under 30); in jams kicks |
+| Sprawl (Defend) | 2 | shown GRAPPLE or hidden cards | stops a grapple at `30 + 5 x his skill - 3 x (attacker's skill - 5)`; into a punch it is the wrong read |
+| Trade | its cost | always | **ONE button** (`oneTrade`): the rules pick his best strike for it (expected damage at this range); the others on hover |
+| Clinch | 2 | Close, Mid | 80%: the clinch, he leads first |
+| Shoot under it | 3 | Close / Mid against a shown strike (anyone with the Takedown card) | `40 + 5 x wrestling gap`, +15 under a kick (resolves before it), +5 under a heavy punch, -20 under a light/medium punch at Mid, -30 against Hips back |
+| Knee the Shot | 2 | the Kicker, Close / Mid, against a shown Takedown or Fake Shot (both show GRAPPLE) **or hidden cards** (`kneeHidden`) | `50 + 5 x (kicking - wrestling)`: 8 to the head, 3 for the judges, the lead; a miss = +15 to the shot; against punches the wrong read |
+| Leg catch | 1 | a guard player against a shown KICK at Mid / Long | `60 + 5 x (jiu-jitsu - kicking)`: he sits to his back with the leg; a miss eats the kick |
 
-- **Frame (`botFrame: 1`, `bpunchAnsOnly: 1`):** `1` stamina, base `72 + 5 x` wrestling gap (Defend against Frame gets `-25`,
-  `frameGrdPen: 25`), usable once when unframed. While framed (`1` full turn of both men): bottom's next **Get Up gets
-  `+25`** (`frameEsc: 25`), **Sweep and Triangle get `+19`**, top's **Defend against bottom escapes/sweeps/subs gets `-25`**
-  (`frameStop: 25`), top's **Pass gets `-15`** (`framePass: 15`), and top's **strikes get `-15` hit** (`frameHit: 15`).
-  *Punch from Below* is answer-only (`Trade`, paying `+1` `tradeTax`).
-- **Pass** (`2` stamina): `48 + 5 x` jiu-jitsu gap, one rung (crit: two). `1` point (`passPt`).
-- **Sweep** (Guard only, `2` stamina): `44 + 5 x` jiu-jitsu gap; reversals put him on top in Guard and score `2` points.
-- **Get Up** (`2` stamina): from Guard `45 + 8 + 5 x` wrestling gap -> stands up at Mid (`gotUp`); from Side (`-12`) or
-  Mount (`-20`) uses the better of wrestling or jiu-jitsu (shrimping) -> recovers Guard (`reguard`).
-- **Stand Up** (top man, `1` stamina, `95%`): stands up to Mid and writes `topStood`.
-- **Referee stand-up (`standQ: 3`, `guardQuiet: 1`):** after `3` quiet ground exchanges in a row, the referee stands them up.
-  **Pitter-patter Ground Punches in Guard do NOT reset the quiet count** (`guardQuiet: 1`), and **Mount is never quiet**;
-  passing, landing medium/heavy from Side/Mount, framing into an escape, or putting on a hold keeps the fight on the mat.
-  Holding top costs `1` stamina per exchange (`topCost: 1`), and leading nothing on the ground gives `0` breath (`gBreath: 0`)
-  and `1` stall point (`stallPt: 1`) to the other man.
+Roll is cut (`rollAns: 0`). Windows after the answer: counter (after a slip or a jam), hurt (cover, clinch, fire back),
+press (the leader adds a punch or banks a breath), stuffed shot (free knee, guillotine, spin behind, let up), knockdown
+(follow him down or let up), Knee the Shot (when he Shoots under the kicker's kick).
 
-## 4. Submissions (step B) - a 3-squeeze hold race
+## 3. The clinch
 
-- **Arm Lock** (top, Side or Mount, base `48`) and **Triangle** (bottom, Guard, base `46`), `2` stamina each, `+5 x` jiu-jitsu
-  gap (novices under `bjj 5` take `6 x (bjj - 5)`). When it lands, the hold starts at **lock `1` of `3`** (`lock0: 1`, `1` pt).
-- **Three squeezes to tap (`squeezeOne: 1`):** while the hold is on, the holder leads with either:
-  - **Squeeze** (`2` stamina, base `75 + 5 x` jiu-jitsu gap): **always adds `+1` lock** (lock `1 -> 2 -> 3 = tap`) and drains
-    `1` stamina (`squeezeDrain: 1`); **a CRIT Squeeze drains `+2` extra stamina (`squeezeCritDrain: 2`) instead of skipping a
-    lock**, so every tap is a visible race.
-  - **Hold and Hit** (`hhit`, `holdHit: 1`, `1` stamina, `hit 68, dmg 3`): strikes the caught man while keeping the lock and
-    the lead (punishes a failed Stack with wrong-read crit and damage).
-  - Or leads nothing to let the hold go (`holdLet`).
-- **Three caught-man answers (plus nothing):**
-  - **Defend** (fight the hands, `1` stamina): stops Squeeze at `28 + 5 x his jiu-jitsu - 3 x (holder's over 5)` (`holdGrd0: 28`).
-    **Any stopped or missed Squeeze loosens `1` lock (`failLoosen: 1`)**; loosening lock `1` frees the hold and drops rung.
-  - **Escape** (`2` stamina, jiu-jitsu): resolves before the holder's card at `35 + 5 x jiu-jitsu gap - 5 x lock` (`escHold0: 35,
-    escHoldL: 5`), `+10` with more stamina, `-15` when tired. Frees the hold and reverses/drops position (top holder drops to
-    Guard; bottom holder gets passed to Side).
-  - **Stack** (`stackAns: 1`, `2` stamina, **wrestling v jiu-jitsu**): resolves before the holder's card at
-    `38 + 5 x (his wrestling - holder's jiu-jitsu) - 5 x lock` (`stack0: 38`), `+10` with more stamina, `-15` when tired.
-    Against a bottom hold, stacking smashes (`3` head dmg), clears the hold, and lands on top in **Side** with the lead;
-    against a top hold, rolling clears the hold to Guard. **A failed Stack leaves him stacked in:** Squeeze gets `+10`
-    (`stackFailPen: 10`) and Hold and Hit gets wrong-read crit and damage.
+- In by the Clinch answer (80%, 2 stamina) or the hurt window. **The referee breaks it after 3 exchanges** (`clinchMax: 3`).
+  Both start at 0 ties (`tieStart: 0`; see section 10, A4).
+- **Ties** `-2..+2`: Pummel (lead `70 + 5 x wrestling gap`, or answer `45 + 5 x gap` before his card, 1 stamina) wins a tie.
+  Each tie: +10 to knees, +14 to Trip, +10 to Body Lock. Holding ties costs 1 stamina an exchange (at 0 he loses a tie).
+- Cards: Knee, Knee to the Head (Kicker, Sub man), Elbow (Kicker, Wrestler), Left Hook (-8), Trip (55, to Guard),
+  **Body Lock** (Wrestler, 35 + 10 a tie, **needs 2 ties**, `lockNeed: 2`; to Side), Pull Guard (jiu-jitsu 5+),
+  **Frame Off** (`out`, the exit, 1 stamina, 85; free and undefendable with ties; **-15 for each tie against him**,
+  `outAgainst`). Trade costs +1 here.
 
-## 5. The exchange in each place - what the answering man SEES (`gateAns: 1`)
+## 4. The ground
 
-| place | the leader shows | the answering man sees | his live answers (`5-9` buttons) |
+| rung | control point an exchange | top man | bottom man |
 |---|---|---|---|
-| Standing | his steps, the FIRST card, how many follow, **Guard** OR **Hips back** | target (head / body / legs), line (straight, hook, up, kick, knee) or GRAPPLE, range | none, Block high, **Block low (also Checks)**, Slip, Roll (also ducks Head Kick), Step back, **Step in** *(kick / Long / hidden)*, **Sprawl** *(grapple / hidden)*, Trade, Clinch, **Shoot under it** *(Close/Mid vs strike)* |
-| Clinch | the first card, how many follow; current **ties (`0..2`)** | target & line or GRAPPLE (Pummel / Trip / Step Out / Pull Guard) | none, Block high / low, **Pummel** *(below 2 ties)*, Defend (Hold on), Trade (`+1` st) |
-| Ground | the first card, how many follow (2 at most); **Frame** tag & **rung (`0/1/2`)** | target & line or GRAPPLE (Pass / Sweep / Frame / Arm Lock / Triangle / Get Up / Stand Up) | none, Block high / low, Defend, Trade (`+1` st; bottom uses Punch from Below) |
-| Hold | Squeeze or Hold and Hit | **lock (`1` or `2` of `3`)**, squeeze %, escape %, stack %, both staminas | none, Defend (`-1` lock if stopped), **Escape** (jiu-jitsu), **Stack** (wrestling) |
+| Guard (0) | 0 | Ground Punch (72, 4 x 0.7, 1 point), **Body Shot** (60, 3 to the body), Pass (48), **Stand Up** (95, gives the lead away) | Frame (72), Triangle (51, jiu-jitsu 5+), Reverse (44, after a won Frame, jiu-jitsu 5+), Get Up (55 + 8: stands) |
+| Side (1) | 1 **for work only** | Ground Punch, Body Shot, Elbow (Kicker, Wrestler), Pass, Arm Lock (48) | Frame, Get Up (55 - 12: recovers Guard; framed: stands) |
+| Mount (2) | 1 for work only; never quiet | Ground Punch (+8, x1.3), Body Shot, Elbow, Arm Lock | Frame, Get Up (55 - 20) |
 
-## 6. Styles - what each is good at, and what it costs
+- **Control points only for work** (`ctrlWork`): Side / Mount score the point in an exchange only if the top man landed or
+  won a grapple, or the bottom man's move failed. A fully blocked exchange scores 0.
+- **Two lines on top** (`gBody`): Block high no longer covers every top strike; the Body Shot goes to the body.
+- **Stand Up** (`riseCard`, `riseGuard`, `riseLead`): the top man stands up from GUARD only, and the man underneath leads.
+- Holding top costs 2 stamina an exchange; 5 quiet exchanges = the referee stands them up; a Triangle / Reverse try from the
+  bottom is not quiet and scores 1 even when it fails; a missed Triangle keeps his Guard.
+- Frame (once, 1 stamina, 72): for one turn Get Up +35, Triangle / Reverse +26, the top man's Defend -35 against them,
+  Pass -15, top strikes -15.
+- **Scramble**: a failed Pass / unframed Get Up opens ONE hold try for the other man if he has jiu-jitsu 5+ (`scrLet: 0`:
+  no "Let it go"; Arm Lock / Triangle base + 30, starts at lock 0).
 
-| style (greybox name) | good at | style cards | the cost | can do badly but still do |
+## 5. The hold - a race to lock 4
+
+- Arm Lock (top) or Triangle (bottom), or the scramble / guillotine: the hold starts at lock 1 (scramble: 0). **Tap at lock 4**
+  (`tapAt: 4`): three won Squeezes.
+- The holder leads, one card: **Squeeze** (2 stamina, `60 + 5 x jiu-jitsu gap`, +1 lock, drains 1 stamina; a crit drains 2
+  more), **Hold and Hit** (1 stamina, 3 damage), or nothing (lets go). **The hold slips one lock every exchange he does not
+  Squeeze** (`holdSlip`); at 0 the caught man is free and leads. Hold and Hit cashes the lock in for damage.
+- **The caught man sees only HOLD** (`holdHide`) and answers: **Defend** (1 stamina: stops the Squeeze at
+  `50 + 5 x his jiu-jitsu - 3 x (holder's - 5)`; **never frees**, `defNoFree`), **Escape** (2 stamina, before the holder's
+  card: `60 + 3 x jiu-jitsu gap - 5 x lock`, +10 with more stamina, -15 tired), **Stack** (2 stamina, wrestling v jiu-jitsu,
+  `30 + 5 x gap - 5 x lock`; out of a bottom hold he lands on top in Side), or nothing. A failed Squeeze never takes the hold
+  under lock 1.
+
+## 6. What the answering man sees, and the answer row
+
+| place | he sees | answers (the list the bot and the page use: `answers()`) | buttons a beat (mean / max, section 11) |
+|---|---|---|---|
+| Standing | steps, the first card (KICK / GRAPPLE / target + line), how many follow, Guard / Hips back | none, Block high, Block low, Slip, Step back, Step in, Sprawl, Trade (one), Clinch, Shoot under, Knee the Shot, Leg catch | see 11 |
+| Clinch | first card, how many, ties | none, Block high, Block low, Pummel, Defend, Trade | |
+| Ground (top / bottom) | first card, how many (2 at most), rung, Frame | none, Block high, Block low, Defend, Trade | |
+| Hold | **HOLD** | none, Defend, Escape, Stack | |
+
+## 7. Styles
+
+| style | numbers | own cards | gated in | gated out |
 |---|---|---|---|---|
-| **Boxer** (`Hands`) | punching: power 7, timing 7, defence 7, speed 6, Overhand / Uppercut / Body Hook | `over`, `upper`, `bhook` | kick 2, wrestling 4, jiu-jitsu 3, legs 4 (`34` legs bar) | kick (low kick `66%`), sprawl, frame + get up |
-| **Kicker** (`Blade`) | kicks 8 (`+12` hit on kicks), legs 7 (`40` legs bar), Head Kick, Knee to the Head, Elbow | `headk`, `hknee`, `elbow` | wrestling 4 (kicks can be shot under before impact), jiu-jitsu 4 | punch (6s), sprawl, pummel out |
-| **Wrestler** (`Anvil`) | wrestling 8 (shots, sprawls, clinch ties, Stack), chin 7, body 7, cardio 7, jiu-jitsu 5 | `elbow`, `upper` | speed 5, timing 5, defence 5, kick 3 | kick, punch, pass to Side/Mount |
-| **Submission man** (`Vine`) | jiu-jitsu 8 (locks, sweeps, escapes, guillotine), chin 7, cardio 7, defence 6, wrestling 5 | `hknee` | power 4 (light hands), kick 3 | clinch pummel -> Pull Guard -> Triangle / Sweep |
+| Boxer (Hands) | power 7, timing 7, defence 7, speed 6; kick 2, wrestling 4, jiu-jitsu 3 | Overhand, Uppercut, Body Hook | - | Takedown lead, Pull Guard, Triangle, Reverse, scramble hold, kick openers |
+| Kicker (Blade) | kick 8, legs 7; wrestling 4, jiu-jitsu 4 | Head Kick, Teep, Knee to the Head, Elbow, Knee the Shot | Low Kick / Teep openers | Takedown lead, Pull Guard, Triangle, Reverse, scramble hold |
+| Wrestler (Anvil) | wrestling 8, chin 7, body 7, cardio 7, jiu-jitsu 5 | Elbow, Uppercut, Body Lock | Takedown lead, Fake Shot, Body Lock, Triangle / Pull / Reverse (jiu-jitsu 5) | - |
+| Sub man (Vine) | jiu-jitsu 8, chin 7, cardio 7, wrestling 5, power 4 | Knee to the Head | Pull Guard (sure), Triangle, Reverse, scramble hold, leg catch | Takedown lead (Shoot under stays) |
 
-## 7. Feedback loops and their caps (S594)
-
-| loop | what feeds what | the cap (each a `TUNE` switch) | measured in S594 (4 seeds, L1 / L2) |
-|---|---|---|---|
-| **CLINCH TIES** | winning Pummel -> `+10` knee & `+14` trip per tie -> wins exchange & keeps lead | `1` stamina/exch tie-hold tax (`tieHoldCost`); gassing drops a tie; referee break at `4` exch (`clinchMax`); `Step Out` costs `0` and ignores Defend when holding ties | mean run `3.14 / 3.21` exch, **longest `4`**; clinches `1.60 / 1.71`, pummels won `0.15 / 0.20`, pulls `0.46 / 0.45`, ref breaks `0.56 / 0.64` |
-| **HOLD RACE** | tightening hold -> drains stamina -> harder Escape/Stack -> tap | **3 squeezes to tap** (`squeezeOne`, crit drains `+2` st); holder pays `2` st/squeeze; **stopped/missed squeeze loosens `1` lock** (`failLoosen`); `Escape` (`35 - 5L`) & wrestler `Stack` (`38 - 5L`) | holds `0.35 / 0.32` a bout, taps `0.07 / 0.07`, escapes `0.16/0.30` & `0.14/0.28` (`stacks 0.07/0.19` & `0.06/0.17`), loosened `0.09 / 0.08` |
-| **SHOT FIRST UNDER A KICK** | kick outreach -> wrestler shoots under before impact -> top control | leader **Hips back** (`-30` shot, miss = stuffed window); uncommitted Mid punch `-20` (`shootUncommit`); missed shot under kick eats wrong-read crit | all shots `1.78 / 1.70` a bout (lead `0.86 / 0.92`, answer `0.92 / 0.78`), stuffed `5.8% / 5.9%`, Hips back `0.92 / 1.37`; `shoot` habit `25.8% / 29.1%` (max pair `51.7% / 50.0%`) |
-| **CONTROL BY RUNG** | takedown -> top strikes + control pts -> decision snowball | **Guard scores `0` pts** (`ctrlRung [0,1,2]`), Guard punches don't reset `standQ: 3` (`guardQuiet`), top pays `1` st/exch (`topCost`), bottom **Frame** (`+25` Get Up, `-25` top Defend) | Guard `1.92 / 1.81` exch (`0` pts), Side `2.24 / 2.09` (`2.24 / 2.09` pts), Mount `0.99 / 0.92` (`1.98 / 1.83` pts); frames `0.58 / 0.57`, regd `0.13 / 0.11`, rev `0.13 / 0.14`, got up `0.02 / 0.03`; `grind` habit `43.0% / 41.9%` (max pair `55.0% / 60.0%`) |
+Own place (the bar: 40%+ of his exchanges against each other style): Boxer standing; Kicker standing at Mid / Long; Wrestler
+in the clinch or on top; Sub man on the ground.
 
 ## 8. Every screen it appears on, and what each is wired to
 
-| screen | what it shows | wired to (greybox) |
+| screen | what it shows | wired to |
 |---|---|---|
-| The fight (fight4.html, one page) | the PLACE strip (Standing - Clinch + Ties `0..2` - Ground) with the ground ladder (Guard `0` / Side `+1` / Mount `+2`), Frame badge, and who is on top | `G.pos`, `G.ties`, `G.top`, `G.rung`, `G.framed` |
-| The fight: bars | head, body, LEGS, stamina, guard; legs drawn on the body view | `f.legs`, `f.legsMax`, `hurtLegs` |
-| The fight: hand | the cards the place allows + **Guard / Hips back** toggles standing; grey with reason when gated | `canPlay`, `odds`, `godds`, `planLegal` |
-| The fight: answer row | the `5-9` context-gated answers that can matter against the shown card | `answers`, `odds(...).stop`, `godds(...).stop` |
-| The fight: windows | Stuffed shot (Free Knee / Guillotine / Spin / Let up), Knockdown (Follow / Let up) *(plus Caught kick when `catchAns: 1`)* | `G.win.kind` `'stuffed'` / `'follow'` / `'caught'` |
-| The fight: the hold | lock track `1 - 2 - TAP`, Squeeze / Hold and Hit, and Defend / Escape / Stack chances | `G.hold`, `escP`, `stackP`, `godds(squeeze)`, `odds(hhit)` |
-| Round card & Result | landed strikes, takedowns, passes, holds, rung control points; ending: KO, body, LEGS, SUBMISSION, 3KD, judges | `G.roundDealt`, `G.stats`, `G.how` |
+| The fight: place strip | STANDING > CLINCH (ties as pips) > GUARD / SIDE / MOUNT ladder lit in the top man's colour; HE HOLDS | `G.pos`, `G.ties`, `G.top`, `G.rung`, `G.framed`, `G.hold` |
+| The fight: bars | head, body, LEGS, stamina, guard | `f.head/body/legs/st/gm`, `hurtLegs` |
+| The fight: hand | the cards the place and his skills allow; Guard / Hips back / Fake Shot toggles; a grey card says why | `canPlay`, `gated`, `planLegal`, `odds`, `godds` |
+| The fight: answer row | **five buttons + "more"**: none and the four answers with the best odds shown first; ONE Trade button (the rules' pick, the others on hover) | `answers()` (the same list the bot uses) |
+| The fight: the hold panel | the race: lock blocks 1-2-3-TAP, the next one pulsing, "slips if he does not squeeze"; both staminas with this answer's cost striped; HOLD as the only thing shown | `G.hold`, `escP`, `stackP`, `godds(squeeze)` |
+| Windows | counter, hurt, press, stuffed shot, knockdown, Knee the Shot, scramble (one button: the hold try) | `G.win.kind` |
+| Round card / result | strikes, takedowns, passes, holds, control points (work only); KO, body, legs, submission, 3 KD, judges | `G.roundDealt`, `G.stats`, `G.how` |
 
-**Revision 2 page requirements (S596; page work, not built here - MMACRIT2 A7, B8, B9):**
-- **The hold is its own panel, drawn as a race** (A7, B section 5): three lock blocks and TAP, the next one pulsing; the
-  caught man's Defend / Escape / Stack with their odds; both staminas as one race with this squeeze's cost striped. A
-  scramble hold starts at lock 0 (an empty first block). Nothing on or beside the fighters.
-- **The place strip** under the score: STANDING > CLINCH (ties as pips under the plate) > a GUARD / SIDE / MOUNT ladder lit
-  in the top man's colour with its points; the camera says the place.
-- **A shown kick says only KICK** (B4, `kickHide`): one word and the kick icon, never which kick.
-- **Two new windows**: the SCRAMBLE (after a failed Pass / Get Up / Reverse: Hold or Let it go, with the hold's odds) and
-  KNEE THE SHOT (the kicker's reply when the other man Shoots under his kick: Knee or not, with its odds). Body Lock and Knee
-  the Shot are cards with the same face as the others; Reverse replaces Sweep; Step Out and Stand Up are gone.
-- **First five minutes** (B8): the first bout of a career is standing only; the clinch opens in bout 2, the ground in bout 3,
-  each with one coach line. Never more than five answer buttons on screen; the rest behind "more" (sorted by the odds shown).
-- **Speed** (B9): the answer defaults to the last one used in that place; one click repeats it. Target 6 seconds a beat.
+**Page requirements (not built here):** answer row five + more (A1, B10); a hold shows only HOLD (B1); first five minutes:
+the first career bout standing only, the clinch from bout 2, the ground from bout 3, at most four answers + none on the
+ground (B10); speed: the answer defaults to the last one used in that place (one click), target 6-8 s a beat. Nothing on or
+beside the fighters.
 
 ## 9. Cut on purpose
 
-- Half guard, back control, the turtle, leg locks, spinning kicks, standing elbows, cage / rope wrestling: each a rung or
-  a card with no decision the kept ones do not already give.
-- Separate standing **Catch** (`catchAns: 0`), separate **Check** (`mergeCheck: 1` folds it into Block low), standing
-  **Tie Up** (`tieLead: 0`), standing **Pull Guard** (`pullClinch: 1`), and clinch **Body Hook / Uppercut** (`clinchClean: 1`):
-  cut in S594 after both critics showed they were either dominated or cluttered the first five minutes.
-- Head and body bars calibrated to `hp: 70, bp: 18, lp: 6` (S594 R9) so early endings sit inside `25-40%` (`30.7%` in both
-  L1 and L2) while knockouts stay near half of stoppages (`52-55%`) beside submissions (`21-22%`), body (`20-21%`), and legs (`3-5%`).
+Roll (rev. 4), the scramble's Let it go (rev. 4), Teep for non-kickers (rev. 2), standing Tie Up, separate Check and Catch,
+Step Out as a free exit (now Frame Off with a price), clinch Body Hook / Uppercut, half guard, back control, the turtle, leg
+locks, spinning kicks, cage wrestling. The holder's chain (B7 of round 2): not built.
+
+## 10. Revision 4 (S596) - MMACRIT3 A and B, item by item
+
+Where A and B agree (the hold a race, the clinch lasts, fewer answer buttons, the top / guard game moves) it is taken. Every
+change is a `TUNE` switch; `fight4m_check.mjs` has a forced-dice line for each (190+ lines).
+
+### Critic A section 5
+1. **One Trade button + "five + more" - TAKEN.** `oneTrade`: `answers()` has one Trade, his best strike by expected damage;
+   the page row is five + more (section 8). Standing buttons a beat 14.1 -> see section 11.
+2. **The hold slips a lock each exchange it is not squeezed - TAKEN** (`holdSlip`). Hold and Hit now spends the lock.
+3. **plan:0 as the control arm - TAKEN.** Every table runs plan on and off (section 11). The two levers named: a failed Pass
+   ALREADY gives the man underneath the lead (`finish`: the grapple failed -> the other man), so it is not a new rule;
+   Triangle +5 (46 -> 51) TAKEN; +10 (56) and a Triangle try worth 2 were probed and did not move his place (seed 41, plan
+   off: v Wrestler 31.7 -> 33.8 / 31.5) - his place is decided by getting the fight down, not by what he does there.
+4. **Clinch 3 exchanges, the entry's winner +1 tie, Body Lock needs 2 - TAKEN except the +1 tie.** `clinchMax: 3`,
+   `lockNeed: 2`. The +1 tie (`tieStart: 1`) was probed again: Wrestler v Sub man 63-67% and the Boxer's place v the
+   Wrestler 36%; at 0 (revision 3) the pairings sit 45-57 (`p_r4a` v `p_r4c`). Left at 0: the tie is earned by Pummel.
+5. **Stand Up from Guard only, giving up the lead - TAKEN** (`riseCard`, `riseGuard`, `riseLead`).
+6. **Body Kick +10 against Block high - TAKEN** (`bodyKickHigh: 10`).
+7. **Knee the Shot also against hidden cards at Close / Mid - TAKEN** (`kneeHidden`); kept rather than cut.
+8. **Sections 1-7 as one current page - DONE** (sections 1-9 above; history in the appendix).
+9. **Re-measure 4 seeds, both bots, A's two lines, Boxer v Kicker per seed - DONE** (section 11).
+
+### Critic B section 4
+1. **The hold a race: Defend stops but never frees; only Escape / Stack free; the holder's card shows only HOLD - TAKEN**
+   (`defNoFree`, `holdHide`). With Defend no longer freeing, the first build tapped in 51% of stoppages (the skill gap
+   decided it: Squeeze 95% for the Sub man v the Boxer, Escape 20%). The race was rebuilt: tap at lock 4 (three won
+   Squeezes), Squeeze 75 -> 60, Escape `60 + 3 x gap` (was `50 + 5 x gap`).
+2. **Control points only for work - TAKEN** (`ctrlWork`).
+3. **Two lines on the ground - SIMPLER:** one new top card, Body Shot (`gBody`, hit 60, damage 3); Elbow stays a head shot.
+   First built at hit 72 / damage 4 it carried the Wrestler on top: Wrestler v Sub man 65.7 (55.8 without it; 59.1 at 60 / 3).
+4. **Style cards by skill - SIMPLER:** Pull Guard / Triangle / Reverse / the scramble hold need jiu-jitsu **5+** (B said 6:
+   at 6 the Wrestler, jiu-jitsu 5, lost his Triangle and holds fell to 0.54 a bout; at 5 the strikers still lose them);
+   Takedown as a LEAD, Body Lock and the Fake Shot need wrestling 6+. Shoot under stays an answer for everyone.
+5. **The Kicker's own plan: Low Kick / Teep may open a combination - TAKEN** for kicking 6+ (`kickOpen: 6`).
+6. **A clinch that lasts, Frame Off (1 stamina) as the exit, the referee at 4 - TAKEN at 3** (A's number): Frame Off is the
+   old Step Out card back as a lead, 1 stamina, -15 for each tie against him.
+7. **Step back v a shown Pull Guard - TAKEN as the existing Step back** (`46 + 3 x speed`, 61-64%), now also at Close
+   (`pullBackAny`). B asked 50; the one Step back number is kept so the answer reads the same everywhere.
+8. **Fake shot - SIMPLER:** not a card but a leader's option like Hips back (wrestling 6+, 1 stamina, a one-card punch shown
+   as GRAPPLE). A card would leak (a GRAPPLE with cards after it can only be a fake, since a grapple ends a combination).
+9. **Cut the dead - TAKEN:** Roll standing (`rollAns: 0`), the scramble's Let it go (`scrLet: 0`); Teep was already the
+   Kicker's only.
+10. **First five minutes, at most four answers on the ground, speed - PAGE WORK**, written into section 8.
+
+### Also from A section 3
+Reverse never opens a scramble (framed failures open none) - now written in section 4. The hold no longer freezes the ground
+in effect: it slips. Down is no longer "down": Stand Up from Guard.
+
+## 11. Revision 4 numbers (4 seeds 41-44, n = 60 a pairing a seed; full tables in `docs/FIGHT4MMA4_RESULT.md`)
+
+| table | Boxer | Kicker | Wrestler | Sub man | early | worst pairing | holds / taps % of stoppages | own-place cells under 40 |
+|---|---|---|---|---|---|---|---|---|
+| L1 | 47.8 | 46.3 | 57.1 | 48.8 | 31.0 | W v S 59.8 | 0.8 / 27.2 | 6 |
+| L1 plan off | 52.1 | 43.7 | 58.9 | 45.3 | 34.0 | W v S 61.7 | 0.7 / 21.1 | 5 |
+| L2 | 51.6 | 45.6 | 54.4 | 48.4 | 31.9 | W v S 61.7 | 0.8 / 27.5 | 7 |
+| L2 plan off (first run, Body Shot 72/4) | 54.1 | 47.7 | 52.4 | 45.8 | 35.2 | W v S 64.6 | 0.7 / 18.9 | - |
+
+Answer buttons a beat, standing: mean 9.2, max 11 (revision 3: 14.1, max 17); all places 6.9-7.0. Critic A's lines: pullsub
+40.2 / 44.8 (plan off) / 45.6 (L2); holdhit 45.4 / 48.8 / 46.8. Critic B's toprider line 29.9%.
+**Versus revision 3**: the rules the critics asked for are in, but the balance regressed. Wrestler v Sub man 52 -> 60-62,
+own-place cells under 40: 1 -> 5-7, holds 1.3 -> 0.7-0.8 a bout, taps 23 -> 27% (plan on). Causes and next levers:
+the result page, "What is still not right".
+
+## 12. Feedback loops and their caps (revision 4)
+
+| loop | what feeds what | the cap | measured (L1) |
+|---|---|---|---|
+| THE SLIPPING HOLD | an unsqueezed hold loosens -> the holder must Squeeze (2 stamina) -> a tired holder loses the race | slip 1 lock a beat; tap at 4; Escape `60 + 3 x gap - 5 x lock` | taps 27.2% of stoppages (plan off 21.1), longest hold 6, slips 0.06 a bout |
+| NO PLAN BONUS | the bot plays the odds -> the Sub man shoots less -> his place falls | no lever that makes the ground a trap | longest ground stint 9; Get Ups 0.27 v referee 0.06; his place v W 25.5 |
+| STAND UP FROM GUARD | a striker on top stands -> the guard player pulls again | Stand Up gives up the lead | 0.39 a bout |
+| THE CLINCH AT 3 | more clinch exchanges -> more Pummels / Body Locks | the referee at 3; Body Lock needs 2 ties | Body Locks 0.05 a bout, longest clinch 3, Wrestler 57.1% |
 
 ## Prior research named in the brief, and what each gave
 
-`topics/kicks_legs.md`, `G134`, `J57` - leg bar size and low-kick check backlash. `topics/takedowns_throws.md` (`J20 / J33 / G139`) -
-shot, sprawl and Hips back numbers. `topics/ground.md` (`G138 / Q75 / G141 / G143`) - ground share (`22-23%`), stuffed-shot
-front headlock window, and three rungs. `CARDREF2_MARTIAL_ARTS.md` - position gates cards, one marker on one strip, hold as
-a visible race. `DESIGN_CARDGAME_SCOPE.md`, `Q58_THE_GRAPPLE_BEAT.md`, `GRAPPLEFLOWS_MOVES_S379.md`, `KICKFIX5_RESULT.md`,
-and `clips_sources.md` (`Q157_DIGEST.md`, `ANIMO_PACK_S570.md` - single-actor poses per rung and hold).
+S587 (a lever moves a style only when it changes what a stamina point buys): the Escape / Squeeze numbers and the Body Shot
+were the levers that moved; Triangle base and a scoring Triangle try did not. S589 (before a rule, ask whether the bot already
+does it): "a failed Pass gives him the lead" was already the code. S590 (fixed lines beside every round): kicklow, locker,
+toprider, pullsub, holdhit. S596 (15-bout cells lie; plan:0 is the control arm): hn=30 and both plan arms on every table.
+Earlier studies (kicks_legs, takedowns_throws, ground, CARDREF2) are listed in the appendix.
 
 ---
 
-## 10. Revision 1 (S594) - Critic A (`MMACRIT1_A`) and Critic B (`MMACRIT1_B`), item by item
+## Appendix - revisions 1-3 (history; sections 1-9 above replace their "current" text)
+
+### A1. Revision 1 (S594) - Critic A (`MMACRIT1_A`) and Critic B (`MMACRIT1_B`), item by item
 
 ### Critic A §3 - Map v code gaps (all 11 fixed and unit-tested)
 1. **A3.1 (`Defend` vs `Squeeze` 30 vs 40):** **Taken (calibrated)** - split `TUNE.holdGrd0` (`28`) from `TUNE.grd0` (`30`) so Squeeze defence has its own switch and matches this map.
@@ -260,7 +268,7 @@ and `clips_sources.md` (`Q157_DIGEST.md`, `ANIMO_PACK_S570.md` - single-actor po
 
 ---
 
-## 11. Revision 2 (S596) - Critic A (`MMACRIT2_A`) and Critic B (`MMACRIT2_B`), item by item
+### A2. Revision 2 (S596) - Critic A (`MMACRIT2_A`) and Critic B (`MMACRIT2_B`), item by item
 
 Both critics scored revision 1 at 5 on balance risk and 6 / 6-6.5 on the whole, and said the same thing in two ways: the
 bout is boxing with a few kicks, the hold race is met once every two or three fights, the man underneath has no way out but
@@ -366,7 +374,7 @@ an exchange). Changes, each measured on two seeds before it stayed (`q_*.txt`, `
 B7 (the holder's chain) stays **left**: holds are 0.87 / 0.80 a bout, short of the 1.0 the brief set as its
 condition, and taps are already inside their bar - a chain would add taps, not meetings.
 
-## 12. Revision 3 (S596) - FIGHT4MMA3: the four bars revision 2 missed, lever by lever
+### A3. Revision 3 (S596) - FIGHT4MMA3: the four bars revision 2 missed, lever by lever
 
 Brief: `ops/research/TASK_FIGHT4MMA3.md`. Result and full tables: `docs/FIGHT4MMA3_RESULT.md`. Probe tables (one seed, L1,
 n=30 unless named): `ops/research/s596_fight4m3/p_*.txt`. Every lever is a `TUNE` switch (revision-2 value in brackets);

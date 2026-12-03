@@ -63,4 +63,15 @@ same BRIEF.md), then render their tenten.html with tools/render_mockup.py. No cr
 - Open in all three: the (b) frame still says "What it means" in words; the owner's "little text" rule may want it cut to the
   one line + the button.
 
-HUDFX1 BLOCKED: the two fresh critics were not run (headless launch refused by the permission classifier); study, nine frames, motion notes, functions list and the sheet are done; critic folders + run_critics.ps1 are ready for the main session
+
+
+## Critic scores (S596 02:55, two fresh claude -p critics run by the main session; reviews in ops/research/hudfx1/critic*_review.md)
+| | readability | hierarchy | polish |
+|---|---|---|---|
+| critic 1 (fighting-game / TV art director) A / B / C | 7 / 6 / 7 | 6 / 6 / 8 | 6 / 7 / 7 |
+| critic 2 (card-game UX lead) A / B / C | 7 / 5.7 / 5.3 | 6.3 / 5 / 5.3 | 6 / 7 / 5.7 |
+Both: the after-exchange (b) frame's five beat tiles are the best idea; cut the (b) stop (play the exchange live, deal the next
+hand in: -30 clicks a bout, Space = THROW, 1-9 = card); effects at the contact point and on the number that moved, not word
+slabs; names only in the score bug (you / he elsewhere); HIT % the biggest number on a card; card hover pulses his head / body
+holo with a damage ghost. Their 10/10 pictures were NOT drawn (the run wrote only review.md) - HUDFX2 draws the merged one.
+HUDFX1 DONE

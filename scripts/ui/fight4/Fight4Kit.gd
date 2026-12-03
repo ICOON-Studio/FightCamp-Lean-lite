@@ -22,6 +22,21 @@ const ORG := Color("#ff9a3c")
 const PUR := Color("#c58cff")
 const INK := Color("#1a1a1a")
 const CLEAR := Color(0, 0, 0, 0)
+## TIPS1: a thing already used (FEINT USED, a card in the combination): grey, never the colour of READY
+const OFF := Color("#3a3f4a")
+const OFF_INK := Color("#a3aab8")
+## TIPS1: the hover panel (Fight4Tip) - its size, sizes and timing live here so HUDFX2 restyles it in one place
+const TIP_W := 300.0
+const TIP_R := 10
+const TIP_PAD := Vector2(14, 10)
+const TIP_TITLE := 17
+const TIP_BIG := 17
+const TIP_TXT := 15
+const TIP_GAP := 10.0
+const TIP_DELAY := 0.3
+const TIP_SHADOW := Color(0, 0, 0, 0.55)
+## the ring between the two plates, above the beat row (stage coords): no hover panel goes there - the men are in it
+const TIP_KEEP_OUT := Rect2(560, 0, 800, 622)
 const MIN_TEXT := 14
 ## S596 (Lucy v Maria said "makes him pay", "his weapon"): a women's bout says she / her. Fight4Screen.start_bout sets `she`
 ## from the career boxer's sex (both boxers are women: women only box women); every word on the screen goes through say().
@@ -56,6 +71,11 @@ static func tex(id: String) -> Texture2D:
 ## speed by weight (fight4.html spdOf): light 3, medium 2, heavy 1
 static func speed(c: Dictionary) -> int:
 	return 4 - int(c.w)
+
+
+## TIPS1: every hover on the fight screen goes through Fight4Tip (never tooltip_text). side / anchor: Fight4Tip.attach
+static func help(c: Control, spec: Variant, side: String = "up", anchor: Control = null) -> void:
+	load("res://scripts/ui/fight4/Fight4Tip.gd").attach(c, spec, side, anchor)
 
 
 ## the words as this bout says them (she / her in a women's bout)
@@ -165,7 +185,7 @@ static func chip(parent: Control, pos: Vector2, text: String, bg: Color, ink: Co
 	var w := 18.0 + text.length() * 9.5
 	var p := box(parent, Rect2(pos, Vector2(w, 26)), bg, CLEAR, 5)
 	p.mouse_filter = Control.MOUSE_FILTER_PASS
-	p.tooltip_text = say(tip)
+	help(p, tip)
 	put(p, text, 14, ink, Rect2(0, 0, w, 26), HORIZONTAL_ALIGNMENT_CENTER)
 	return w
 
@@ -175,7 +195,7 @@ static func button(text: String, size: int, bg: Color, ink: Color, cb: Callable,
 	var b := Button.new()
 	b.text = say(text)
 	b.focus_mode = Control.FOCUS_NONE
-	b.tooltip_text = say(tip)
+	help(b, tip)
 	b.add_theme_font_override("font", UI.font("bold"))
 	b.add_theme_font_size_override("font_size", maxi(size, MIN_TEXT))
 	for s in ["normal", "focus"]:
@@ -191,110 +211,27 @@ static func button(text: String, size: int, bg: Color, ink: Color, cb: Callable,
 	return b
 
 
-## A PICTURE CARD (fight4_hud.js pcard). o: {art, name, kind, kind_col, cost, num, num_col, rows: [[word, value, colour]],
-## big, big_col, small, subs: [[label, on, tip, Callable]], line, line_col, tip, off, pick, cb}. A card that cannot be played
-## is grey and its bottom line (red) says why; the tooltip says it too.
+## A PICTURE CARD (fight4_hud.js pcard). o: {id, art, name, kind, kind_col, cost, num, num_col, rows: [[word, value, colour]],
+## big, big_col, big_word, small, subs: [[label, on, tip, Callable]], line, line_col, tip, off, pick, used, cb}. A card that cannot
+## be played is grey and its bottom line (red) says why; the tooltip says it too. CARDFRAME1: drawn in look B (Fight4CardArt).
 static func card(o: Dictionary, sz: Vector2) -> Button:
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_NONE
-	b.size = sz
-	b.custom_minimum_size = sz
-	var pick: bool = o.get("pick", false)
-	var off: bool = o.get("off", false)
-	var edge := GOLD if pick else EDGE
-	b.add_theme_stylebox_override("normal", style(PAN2, edge, 12, 3))
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	b.add_theme_stylebox_override("hover", style(Color("#26304a"), GOLD if pick else Color("#8aa2d6"), 12, 3))
-	b.add_theme_stylebox_override("pressed", style(Color("#26304a"), GOLD, 12, 3))
-	b.add_theme_stylebox_override("disabled", style(Color("#15192a"), Color("#262d40"), 12, 3))
-	b.tooltip_text = str(o.get("tip", ""))
-	b.disabled = off
-	if o.has("cb") and not off:
-		b.pressed.connect(o.cb)
-		b.pressed.connect(click)
-	var w := sz.x
-	var ah := 100.0
-	var t: Texture2D = tex(str(o.get("art", "")))
-	var body := Control.new()   # everything but the reason line, greyed when the card is off
-	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	body.size = sz
-	b.add_child(body)
-	if t:
-		picture(body, Rect2(3, 3, w - 6, ah), t)
-	else:
-		box(body, Rect2(3, 3, w - 6, ah), Color("#2e2147"), CLEAR, 10)
-		put(body, str(o.get("glyph", "")), 40, PUR, Rect2(14, 40, w * 0.5, 56), HORIZONTAL_ALIGNMENT_LEFT)
-	if str(o.get("num", "")) != "":
-		token(body, Vector2(22, 22), 15, str(o.num), o.get("num_col", GOLD))
-	if o.get("cost", null) != null:
-		token(body, Vector2(w - 26, 24), 17, str(o.cost), GOLD)
-		var sp := box(body, Rect2(w - 78, 45, 72, 20), Color(0, 0, 0, 0.72), CLEAR, 4)
-		put(sp, "STAMINA", 14, GOLD, Rect2(0, -1, 72, 22), HORIZONTAL_ALIGNMENT_CENTER)
-	put(body, str(o.get("name", "")), 19, TXT, Rect2(10, ah + 6, w - 20, 26))
-	put(body, str(o.get("kind", "")), 14, o.get("kind_col", DIM), Rect2(10, ah + 31, w - 20, 20))
-	var y := ah + 54
-	var rows: Array = o.get("rows", [])
-	for r in rows:
-		box(body, Rect2(8, y, w - 16, 23), SUNK, CLEAR, 5)
-		put(body, str(r[0]), 14, DIM, Rect2(14, y, w - 28, 23), HORIZONTAL_ALIGNMENT_LEFT, "semi")
-		put(body, str(r[1]), 18, r[2], Rect2(14, y - 1, w - 28, 25), HORIZONTAL_ALIGNMENT_RIGHT)
-		y += 25
-	if o.has("big"):
-		put(body, str(o.big), 30, o.get("big_col", TXT), Rect2(10, y - 2, w - 20, 36))
-		var subs0: Array = o.get("subs", [])
-		wrap_text(body, str(o.get("small", "")), 14, DIM, Rect2(10, y + 34, w - 20, 22 if subs0.size() else 40))
-	var subs: Array = o.get("subs", [])
-	if subs.size():
-		var sx := 8.0
-		var sw := (w - 16 - 4 * (subs.size() - 1)) / subs.size()
-		for s in subs:
-			var sb := button(str(s[0]), 14, Color("#3a3320") if s[1] else Color("#232b3f"), TXT, s[3], str(s[2]))
-			sb.position = Vector2(sx, sz.y - 70)
-			sb.size = Vector2(sw, 30)
-			sb.clip_text = true
-			sb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-			sb.disabled = off
-			b.add_child(sb)
-			sx += sw + 4
-	if off:
-		body.modulate = Color(0.5, 0.5, 0.55, 0.8)
-	var ln := str(o.get("line", ""))
-	if ln != "":
-		put(b, ln, 14, o.get("line_col", GRN), Rect2(10, sz.y - 27, w - 20, 24), HORIZONTAL_ALIGNMENT_LEFT, "semi")
-	return b
+	return load("res://scripts/ui/fight4/Fight4CardArt.gd").card(o, sz)
 
 
 ## A SMALL CARD (fight4_hud.js slot): a slot of your combination, one of his shown cards. o: {art, n, name, sub, col, tip, cb}
+## CARDFRAME1: drawn in look B (Fight4CardArt) - the painting, the frame in the slot's colour, the name on a dark strip.
 static func slot(o: Dictionary, sz: Vector2) -> Control:
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_NONE
-	b.size = sz
-	var col: Color = o.get("col", BLUE)
-	for s in ["normal", "hover", "pressed", "disabled"]:
-		b.add_theme_stylebox_override(s, style(PAN2.lightened(0.06) if s == "hover" else PAN2, col, 10, 3))
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	b.tooltip_text = str(o.get("tip", ""))
-	if o.has("cb"):
-		b.pressed.connect(o.cb)
-		b.pressed.connect(click)
-	var t: Texture2D = tex(str(o.get("art", "")))
-	if t:
-		picture(b, Rect2(3, 3, sz.x - 6, 54), t)
-	else:
-		box(b, Rect2(3, 3, sz.x - 6, 54), Color("#262f46"), CLEAR, 8)
-		put(b, "?", 30, Color("#55607a"), Rect2(3, 3, sz.x - 6, 54), HORIZONTAL_ALIGNMENT_CENTER)
-	if str(o.get("n", "")) != "":
-		token(b, Vector2(19, 19), 12, str(o.n), GOLD)
-	put(b, str(o.get("name", "")), 15, TXT, Rect2(7, 59, sz.x - 12, 22))
-	wrap_text(b, str(o.get("sub", "")), 14, o.get("sub_col", DIM), Rect2(7, 80, sz.x - 12, sz.y - 82), "semi")
-	return b
+	return load("res://scripts/ui/fight4/Fight4CardArt.gd").slot(o, sz)
 
 
-static func empty_slot(n: int, sz: Vector2) -> Control:
+static func empty_slot(n: int, sz: Vector2, sub: String = "") -> Control:
 	var p := Panel.new()
 	var s := style(CLEAR, Color("#3a4766"), 10, 2)
 	p.add_theme_stylebox_override("panel", s)
 	p.size = sz
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	put(p, str(n), 40, Color("#3a4766"), Rect2(Vector2.ZERO, sz), HORIZONTAL_ALIGNMENT_CENTER)
+	put(p, str(n), 40, Color("#3a4766"), Rect2(Vector2.ZERO, sz - Vector2(0, 30 if sub != "" else 0)), HORIZONTAL_ALIGNMENT_CENTER)
+	if sub != "":   # TIPS1: the punches are full - what this slot can still take
+		p.set_meta("sub", sub)
+		wrap_text(p, sub, 14, DIM, Rect2(6, sz.y - 46, sz.x - 12, 42), "semi").horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	return p

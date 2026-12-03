@@ -10,9 +10,10 @@ const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const C := preload("res://scripts/rules/fight4/F4Core.gd")
 
 const MV_N := {"in": "Step in", "back": "Step back", "circle": "Circle out"}
-const MV_T := {"in": "One tile closer. Costs 1 stamina. Put it before a punch, between two punches or after the last one.",
-	"back": "One tile further. Costs 1 stamina. After your last punch it takes you out of his reach.",
-	"circle": "Circle out: you come off the ropes and he has them behind him. Costs 1 stamina. Only as your first card."}
+## TIPS1: the help as rows (Fight4Tip), never a paragraph
+const MV_T := {"in": "# Step in\nMOVES YOU|one tile closer\nCOSTS|1 stamina\nPUT IT|before a punch, between two, or after the last",
+	"back": "# Step back\nMOVES YOU|one tile further\nCOSTS|1 stamina\nAFTER YOUR LAST PUNCH|takes you out of his reach",
+	"circle": "# Circle out\nYOU|come off the ropes\nHE|gets the ropes behind him\nCOSTS|1 stamina\nONLY|as your first card"}
 const SLOT := Vector2(104, 128)
 
 var scr
@@ -103,15 +104,26 @@ static func rows(o: Dictionary) -> Array:
 	return [["HIT", "%s%%" % D.num(o.hit), Kit.TXT], ["DAMAGE", D.num(o.dmg), Kit.ORG], ["CRIT", crit, Kit.GOLD], ["CRIT DAMAGE", D.num(o.critDmg), Kit.ORG]]
 
 
-static func parts_tip(o: Dictionary) -> String:
-	var s := "Hit %s%%" % D.num(o.hit)
+## TIPS1: a punch's odds for Fight4Tip - the totals big (HIT, CRIT, DAMAGE, REACH), each total's parts small under it
+static func parts_tip(o: Dictionary, title: String = "", reach: String = "") -> String:
+	var s := ("# %s\n" % title) if title != "" else ""
+	s += "HIT|%s%%" % D.num(o.hit)
 	for p in o.parts.hit:
-		s += "\n  %s%s %s" % ["+" if p[1] > 0 else "", D.num(p[1]), p[0]]
-	s += "\nCrit %s%%" % D.num(o.crit)
+		s += "\n  %s|%s%s" % [p[0], "+" if p[1] > 0 else "", D.num(p[1])]
+	s += "\nCRIT|%s%%|gold" % D.num(o.crit)
 	for p in o.parts.crit:
-		s += "\n  %s%s %s" % ["+" if p[1] > 0 else "", D.num(p[1]), p[0]]
-	s += "\nDamage %s, a crit %s" % [D.num(o.dmg), D.num(o.critDmg)]
+		s += "\n  %s|%s%s" % [p[0], "+" if p[1] > 0 else "", D.num(p[1])]
+	s += "\nDAMAGE|%s, a crit %s|org" % [D.num(o.dmg), D.num(o.critDmg)]
+	if reach != "":
+		s += "\nREACH|" + reach
 	return s
+
+
+static func reach_of(c: Dictionary) -> String:
+	var w: Array = []
+	for r in c.reach:
+		w.append(D.RANGE_N[r])
+	return ", ".join(w)
 
 
 # ---- the buttons (and the test) ----
@@ -168,8 +180,10 @@ func draw(left: Control, hand: Control) -> void:
 	var f: Dictionary = G.f[0]
 	var d0: int = C.dist(G)
 	var cost: int = st.cost
-	Kit.put(left, "YOUR COMBINATION", 14, Kit.DIM, Rect2(12, 0, 300, 22))
-	Kit.put(left, "from %s" % rn(d0), 14, Kit.DIM, Rect2(200, 0, 236, 22), HORIZONTAL_ALIGNMENT_RIGHT, "semi")
+	Kit.put(left, "YOUR COMBINATION", 14, Kit.DIM, Rect2(12, 0, 160, 22))
+	var full: bool = st.combo.size() >= int(T.comboMax)
+	Kit.put(left, "PUNCHES %d of %s" % [st.combo.size(), D.num(T.comboMax)], 14, Kit.RED if full else Kit.GOLD, Rect2(176, 0, 140, 22))   # TIPS1
+	Kit.put(left, "from %s" % rn(d0), 14, Kit.DIM, Rect2(316, 0, 120, 22), HORIZONTAL_ALIGNMENT_RIGHT, "semi")
 	# the slots
 	var combo_ids: Array = []
 	for i in int(T.seqMax):
@@ -179,7 +193,7 @@ func draw(left: Control, hand: Control) -> void:
 			var it: Dictionary = seq[i]
 			if it.has("m"):
 				node = Kit.slot({"art": it.m, "n": i + 1, "name": MV_N[it.m], "sub": ("he gets the ropes" if it.m == "circle" else "to " + rn(st.at[i])) + "\ncosts 1", "col": Kit.GRN,
-					"tip": "Click to take it out.", "cb": remove.bind(i)}, SLOT)
+					"tip": MV_T[it.m] + "\nSLOT|%d\n- Click: takes it out, the slots close up." % (i + 1), "cb": remove.bind(i)}, SLOT)
 			else:
 				var c: Dictionary = D.CARDS[it.id]
 				var ch := chain(combo_ids, it.id)
@@ -192,14 +206,21 @@ func draw(left: Control, hand: Control) -> void:
 				var sub := "does not reach from " + rn(st.at[i])
 				if ok:
 					sub = "shown, not thrown" if fk else "HIT %s%%\nDAMAGE %s" % [D.num(o1.hit), D.num(o1.dmg)]
-				var tip := ("A FEINT: shown to him, not thrown. " if fk else "") + ("COMBO: %s crit, if it lands. " % " and ".join(ch[1]) if ch[1].size() else "") + parts_tip(o1) + "\nClick to take it out."
+				var tip := "# %s - slot %d\n" % [c.n + (" (feint)" if fk else ""), i + 1]
+				if fk:
+					tip += "FEINT|shown to him, not thrown|pur\n"
+				if ch[1].size():
+					tip += "COMBO|crit, if it lands|gold\n"
+					for w in ch[1]:
+						tip += "  %s\n" % _part(str(w))
+				tip += parts_tip(o1) + "\n- Click: takes it out, the slots close up."
 				node = Kit.slot({"art": it.id, "n": i + 1, "name": c.n + (" FEINT" if fk else ""), "sub": sub, "sub_col": Kit.TXT if ok else Kit.RED,
 					"col": (Kit.PUR if fk else (Kit.GOLD if ch[1].size() else Kit.ME)) if ok else Kit.RED, "tip": tip, "cb": remove.bind(i)}, SLOT)
 				combo_ids.append(it.id)
 		elif guard and i == seq.size():
-			node = Kit.slot({"art": "guard", "n": i + 1, "name": "Guard", "sub": "stops his Trade %d%%\ncosts 1" % _gp(), "col": Kit.GRN, "tip": "Click to take it out.", "cb": remove.bind(i)}, SLOT)
+			node = Kit.slot({"art": "guard", "n": i + 1, "name": "Guard", "sub": "stops his Trade %d%%\ncosts 1" % _gp(), "col": Kit.GRN, "tip": _guard_tip() + "\n- Click: takes it out.", "cb": remove.bind(i)}, SLOT)
 		else:
-			node = Kit.empty_slot(i + 1, SLOT)
+			node = Kit.empty_slot(i + 1, SLOT, "move or Guard" if full else "")
 		node.position = pos
 		left.add_child(node)
 	# the movement cards: a row of tiles under the slots
@@ -223,7 +244,7 @@ func draw(left: Control, hand: Control) -> void:
 				why = "undoes your last step"
 			var d2: int = d + (-1 if x == "in" else (1 if x == "back" else 0))
 			var where: String = "off the ropes" if x == "circle" else ("out of reach" if d2 >= 4 else "to " + D.RANGE_N[d2])
-			var b := Kit.button("", 14, Color("#1d3328") if why == "" else Color("#20242e"), Kit.TXT, click_move.bind(x), MV_T[x] + ("\nNot now: " + why if why != "" else ""))
+			var b := Kit.button("", 14, Color("#1d3328") if why == "" else Color("#20242e"), Kit.TXT, click_move.bind(x), MV_T[x] + ("\nNOT NOW|%s|red" % why if why != "" else ""))
 			b.disabled = why != ""
 			b.position = Vector2(mx, 164)
 			b.size = Vector2(140, 48)
@@ -246,7 +267,7 @@ func draw(left: Control, hand: Control) -> void:
 	var why_not := ""
 	if not st.legal:
 		why_not = "This costs %d stamina, you have %s." % [cost, D.num(f.st)] if cost > f.st else "Not a legal combination."
-	var tb := Kit.button("", 14, Kit.GOLD, Kit.INK, throw, why_not)
+	var tb := Kit.button("", 14, Kit.GOLD, Kit.INK, throw, ("# %s\nNOT NOW|%s|red" % [label, why_not.trim_suffix(".")]) if why_not != "" else "")
 	tb.name = "Throw"
 	tb.disabled = not st.legal
 	tb.position = Vector2(12, 222)
@@ -257,6 +278,22 @@ func draw(left: Control, hand: Control) -> void:
 	if why_not != "":
 		Kit.put(left, why_not, 14, Kit.RED, Rect2(12, 288, 440, 22), HORIZONTAL_ALIGNMENT_LEFT, "semi")
 	_hand(hand)
+
+
+## "behind the Jab +8" -> "behind the Jab|+8" (a part row)
+static func _part(s: String) -> String:
+	var j := s.rfind(" ")
+	return (s.substr(0, j) + "|" + s.substr(j + 1)) if j > 0 else s
+
+
+func _guard_tip() -> String:
+	var T: Dictionary = scr.G.T
+	return "# Guard - %d%%\nSTOPS|his Trade, or his fire-back when hurt\nDOES NOT STOP|his counter after he slips or rolls your punch\nGOES WITH|%s punches at most\nCOSTS|%s stamina" % [_gp(), D.num(T.guardP), D.num(T.guardCost)]
+
+
+## the slot a thing sits in (1-based), for the USED band
+func _slot_of(i: int) -> int:
+	return i + 1
 
 
 func _gp() -> int:
@@ -285,18 +322,23 @@ func _hand(hand: Control) -> void:
 		var reach := C.reaches(f, c, d)
 		var pay: bool = cost + (int(c.cost) if n < 0 else 0) <= f.st
 		var reason := ""
+		var why_long := ""   # the hover's NOT NOW: the card's line is too short for all of it
 		if n < 0:
-			if not reach:
+			if st.combo.size() >= int(T.comboMax):   # TIPS1: the limit first - it is why every punch is grey
+				reason = "%s punches already" % D.num(T.comboMax)
+				why_long = reason + (" - the feint counts" if T.feint else "")
+			elif not reach:
 				reason = "too far from " + rn(d)
 			elif not pay:
 				reason = "costs %s: not enough stamina" % D.num(c.cost)
-			elif st.combo.size() >= int(T.comboMax):
-				reason = "%s punches at most" % D.num(T.comboMax)
 			elif st.full:
 				reason = "%s cards at most" % D.num(T.seqMax)
 		var line := ""
 		var lc := Kit.GRN
-		if reason != "":
+		if n >= 0:
+			line = "once an exchange"   # the band says IN SLOT n; the hover says the rest
+			lc = Kit.DIM
+		elif reason != "":
 			line = reason
 			lc = Kit.RED
 		elif ch[1].size():
@@ -313,12 +355,19 @@ func _hand(hand: Control) -> void:
 		elif c.w == 3:
 			line = "- miss it and he leads"
 			lc = Kit.RED
-		var reach_w: Array = []
-		for r in c.reach:
-			reach_w.append(D.RANGE_N[r])
-		var tip := parts_tip(odc if odc != null else od) + "\nReaches " + ", ".join(reach_w) + ("\nNot now: " + reason if reason != "" else "")
-		cards.append({"art": id, "name": c.n, "kind": "SPEED %d - %s" % [Kit.speed(c), str(c.zone).to_upper()], "cost": c.cost, "num": str(n + 1) if n >= 0 else "",
-			"rows": rows(odc if odc != null else od), "line": line, "line_col": lc, "tip": tip, "off": reason != "", "pick": n >= 0, "cb": click_card.bind(id)})
+		var tip := ""
+		if n >= 0:
+			tip = "# %s - in slot %d\nIN SLOT|%d|gold\n- Each punch once an exchange.\n- Click: takes it out, the slots close up.\n" % [c.n, _slot_of(n), _slot_of(n)]
+		else:
+			tip = "# %s - from %s\n" % [c.n, rn(d)]
+			if ch[1].size():
+				tip += "COMBO|crit, if it lands|gold\n"
+				for w in ch[1]:
+					tip += "  %s\n" % _part(str(w))
+		tip += parts_tip(odc if odc != null else od, "", reach_of(c)) + ("\nNOT NOW|%s|red" % (why_long if why_long != "" else reason) if reason != "" else "")
+		cards.append({"id": id, "art": id, "name": c.n, "kind": "SPEED %d - %s" % [Kit.speed(c), str(c.zone).to_upper()], "cost": c.cost, "num": "",
+			"rows": rows(odc if odc != null else od), "line": line, "line_col": lc, "tip": tip, "off": reason != "", "pick": false, "cb": click_card.bind(id),
+			"used": ("IN SLOT %d" % _slot_of(n)) if n >= 0 else "", "used_n": str(_slot_of(n)), "used_col": Kit.ME})
 	if T.feint:
 		var used: bool = T.feintCap and int(f.get("feintR", 0)) >= int(T.feintCap)
 		var why := ""
@@ -329,10 +378,15 @@ func _hand(hand: Control) -> void:
 				why = "needs 2 punches"
 			elif cost - int(D.CARDS[st.combo[0]].cost) + int(C.feint_price(T, st.combo[0])) > f.st:
 				why = "not enough stamina"
-		cards.append({"glyph": "?!", "name": "Feint", "kind": "TRICK", "kind_col": Kit.PUR, "cost": C.feint_price(T, "jab"), "pick": feint == 1,
-			"big": "-%s%%" % D.num(T.feintPen), "big_col": Kit.PUR, "small": "his slip / roll, if he bites", "line": why if why != "" else "shows the first punch",
-			"line_col": Kit.RED if why != "" else Kit.DIM, "off": why != "", "cb": toggle_feint,
-			"tip": "Your FIRST punch is shown to him and not thrown: it costs %s instead of the punch. If he slips or rolls it, his slip and roll are -%s%% against your next punches. If he BLOCKS it, he may counter. Once a round." % [D.num(T.feintCost), D.num(T.feintPen)]})
+		var ftip := "# Feint\nFAKES|your 1st punch|pur\nCOSTS|%s stamina, not the punch's\nIF HE SLIPS OR ROLLS|his slip and roll -%s%% v your next punches\nIF HE BLOCKS|he may counter\nLIMIT|%s" % [D.num(T.feintCost), D.num(T.feintPen), "once a round" if int(T.feintCap) == 1 else "%s a round" % D.num(T.feintCap)]
+		if feint:
+			ftip += "\n- Click: takes the feint off your 1st punch."
+		elif why != "":
+			ftip += "\nNOT NOW|%s|red" % why
+		cards.append({"id": "feint", "glyph": "?!", "name": "Feint", "kind": "TRICK", "kind_col": Kit.PUR, "cost": C.feint_price(T, "jab"), "pick": false,
+			"big": "-%s%%" % D.num(T.feintPen), "big_col": Kit.PUR, "big_word": "HIS SLIP", "small": "his slip / roll, if he bites", "line": ("on slot 1 - click to take it off" if feint else (why if why != "" else "shows the first punch")),
+			"line_col": Kit.RED if why != "" else Kit.DIM, "off": why != "", "cb": toggle_feint, "tip": ftip,
+			"used": "ON SLOT 1" if feint else "", "used_n": "1", "used_col": Kit.PUR})
 	if T.leadGuard:
 		var why := ""
 		if not guard:
@@ -346,8 +400,9 @@ func _hand(hand: Control) -> void:
 				why = "costs 1: not enough stamina"
 			elif f.broken or f.gm <= 0:
 				why = "your guard is broken"
-		cards.append({"art": "guard", "name": "Guard", "kind": "DEFENCE", "kind_col": Kit.GRN, "cost": T.guardCost, "pick": guard == 1,
-			"big": "%d%%" % _gp(), "big_col": Kit.GRN, "small": "stops his Trade", "line": why if why != "" else "- not his counter",
-			"line_col": Kit.RED if why != "" else Kit.DIM, "off": why != "", "cb": toggle_guard,
-			"tip": "Your defence while you lead: his Trade, or his fire-back when hurt, has to get through your guard. It does NOT stop the counter after he slips or rolls your punch. Goes with %s punches at most." % D.num(T.guardP)})
+		var gtip := _guard_tip() + ("\n- Click: takes it out." if guard else ("\nNOT NOW|%s|red" % why if why != "" else ""))
+		cards.append({"id": "guard", "art": "guard", "name": "Guard", "kind": "DEFENCE", "kind_col": Kit.GRN, "cost": T.guardCost, "pick": false,
+			"big": "%d%%" % _gp(), "big_col": Kit.GRN, "big_word": "STOPS", "small": "stops his Trade", "line": ("in slot %d - click to take it out" % (seq.size() + 1)) if guard else (why if why != "" else "- not his counter"),
+			"line_col": Kit.RED if why != "" else Kit.DIM, "off": why != "", "cb": toggle_guard, "tip": gtip,
+			"used": ("IN SLOT %d" % (seq.size() + 1)) if guard else "", "used_n": str(seq.size() + 1), "used_col": Kit.GRN})
 	scr.lay_cards(hand, cards)

@@ -33,11 +33,18 @@ func _initialize() -> void:
 	if scr.state != "pick":
 		_fail("the screen opens on the pick, not " + scr.state)
 	_bounds("pick")
+	await _tips("pick")
 	var res: Dictionary = await _bout(true)
 	var steps: int = res.steps
 	var seen_states: Dictionary = res.seen
 	var lead_with_two: bool = res.two
 	_bounds("end")
+	await _tips("end")
+	_feint_chip()
+	_state_help()
+	print("TIPS builtin=%d overlap=%d outside=%d ring=%d hovers=%d" % [tip_builtin, tip_overlap, tip_outside, tip_ring, tip_hovers])
+	if tip_builtin or tip_overlap or tip_outside or tip_ring or tip_hovers < 20:
+		_fail("hover help: %d built-in tooltips, %d card panels over another card, %d panels outside the window, %d hovers" % [tip_builtin, tip_overlap, tip_outside, tip_hovers])
 	if scr.state != "end":
 		_fail("the bout did not reach the end screen (state %s after %d steps)" % [scr.state, steps])
 	if not scr.G.get("over", false):
@@ -165,6 +172,10 @@ func _bout(sound_on: bool) -> Dictionary:
 		match st:
 			"lead":
 				_bounds_once("lead")
+				if sound_on and not _checked.has("tips_lead"):
+					_checked["tips_lead"] = 1
+					await _lead_checks()
+					await _tips("lead")
 				if sound_on and not late and scr.exchanges >= 12:   # GODOTFIGHT3: mid-bout, both panels full
 					late = true
 					_bounds("lead_late")
@@ -186,6 +197,9 @@ func _bout(sound_on: bool) -> Dictionary:
 				h.throw()
 			"answer":
 				_bounds_once("answer")
+				if sound_on and not _checked.has("tips_answer"):
+					_checked["tips_answer"] = 1
+					await _tips("answer")
 				var A: Array = C.answers(scr.G)
 				var pick: Dictionary = A[0]
 				for a in A:
@@ -199,9 +213,15 @@ func _bout(sound_on: bool) -> Dictionary:
 				scr.answer_done(pick)
 			"react":
 				_bounds_once("react")
+				if sound_on and not _checked.has("tips_react"):
+					_checked["tips_react"] = 1
+					await _tips("react")
 				scr.react_done(scr.G.win.opts[0])
 			"corner":
 				_bounds_once("corner")
+				if sound_on and not _checked.has("tips_corner"):
+					_checked["tips_corner"] = 1
+					await _tips("corner")
 				scr.corner_done("legs")
 			"continue":
 				scr.go_on()
@@ -244,7 +264,200 @@ func _women(n_log: int, n_ex: int) -> void:
 		_fail("the women's set changed the bout (log %d v %d)" % [scr.G.log.size(), n_log])
 
 
+# ---- TIPS1: the hover panel, the used card, the limits, the feint chip, the state help ----
+const Tip := preload("res://scripts/ui/fight4/Fight4Tip.gd")
+const D := preload("res://scripts/rules/fight4/F4Data.gd")
+var tip_builtin := 0
+var tip_overlap := 0
+var tip_outside := 0
+var tip_hovers := 0
+var tip_ring := 0
+
+
+## every visible control: no built-in tooltip; every control with help opens Fight4Tip inside the window (1080 and his 945),
+## and a card's panel covers no other card
+func _tips(tag: String) -> void:
+	for size in [Vector2i(1920, 1080), Vector2i(1920, 945)]:
+		root.size = size
+		await process_frame
+		var frame := Rect2(Vector2.ZERO, root.get_visible_rect().size)
+		var cards: Array = []
+		for n in scr.hand.get_children():
+			if n is Control and str(n.name).begins_with("Card"):
+				cards.append(n)
+		for n in scr.find_children("*", "Control", true, false):
+			var c: Control = n
+			if not c.is_visible_in_tree():
+				continue
+			if c.tooltip_text != "":
+				tip_builtin += 1
+				if tip_builtin <= 5:
+					print("TIPS builtin %s %s: %s" % [tag, c.get_path(), c.tooltip_text.left(60)])
+			if Tip.text_of(c) == "" or c.size == Vector2.ZERO:
+				continue
+			scr.tip.show_for(c)
+			tip_hovers += 1
+			var pr: Rect2 = scr.tip.panel.get_global_rect()
+			if pr.intersects(scr.tip.keep_out()):
+				tip_ring += 1
+				if tip_ring <= 5:
+					print("TIPS ring %s %s %s" % [tag, c.get_path(), pr])
+			if not frame.grow(0.5).encloses(pr):
+				tip_outside += 1
+				if tip_outside <= 5:
+					print("TIPS outside %s %s %s in %s" % [tag, c.get_path(), pr, frame])
+			var own: Control = null
+			for cd in cards:
+				if cd == c or (cd as Control).is_ancestor_of(c):
+					own = cd
+			if own != null:
+				for cd in cards:
+					if cd != own and pr.intersects((cd as Control).get_global_rect()):
+						tip_overlap += 1
+						if tip_overlap <= 5:
+							print("TIPS overlap %s %s over %s" % [tag, c.get_path(), cd.name])
+			scr.tip.hide_tip()
+	root.size = Vector2i(1920, 1080)
+	await process_frame
+	if tag == "lead":   # the delay: nothing before 0.3 s, the panel after, gone at once on exit
+		var c0: Control = null
+		for n in scr.hand.get_children():
+			if Tip.text_of(n) != "":
+				c0 = n
+				break
+		if c0 != null:
+			scr.tip.enter(c0)
+			var early: bool = scr.tip.panel.visible
+			await create_timer(0.45).timeout
+			var shown: bool = scr.tip.panel.visible
+			scr.tip.leave(c0)
+			print("TIPDELAY early=%d shown=%d hidden=%d" % [int(early), int(shown), int(not scr.tip.panel.visible)])
+			if early or not shown or scr.tip.panel.visible:
+				_fail("the hover panel does not wait 0.3 s, open, then close on exit")
+
+
+func _hand_card(id: String) -> Control:
+	for n in scr.hand.get_children():
+		if n is Control and n.has_meta("card_id") and str(n.get_meta("card_id")) == id:
+			return n
+	return null
+
+
+func _count(seq: Array, id: String) -> int:
+	var k := 0
+	for it in seq:
+		if str(it.get("id", "")) == id:
+			k += 1
+	return k
+
+
+## a card put in a slot reads USED in the hand and a click takes it out; with the punches full every punch card is grey and says why
+func _lead_checks() -> void:
+	var h = scr.lead_ui
+	var f: Dictionary = scr.G.f[0]
+	var st0 = f.st
+	f.st = 99
+	h.reset()
+	scr.redraw()
+	h.calc()
+	var reach: Array = []
+	for id in f.list:
+		if C.reaches(f, D.CARDS[id], h.st.d):
+			reach.append(id)
+	var shown := 0
+	var twice := 0
+	var undo := 0
+	if reach.size():
+		var id: String = reach[0]
+		h.click_card(id)
+		var cd := _hand_card(id)
+		shown = 1 if cd != null and cd.get_meta("used", false) and not (cd as Button).disabled and Tip.text_of(cd).contains("IN SLOT") else 0
+		if cd != null:
+			(cd as Button).pressed.emit()   # the player clicks the used card
+		twice = 1 if _count(h.seq, id) > 1 else 0
+		undo = 1 if _count(h.seq, id) == 0 else 0
+	print("USED shown=%d twice=%d undo=%d" % [shown, twice, undo])
+	if shown != 1 or twice != 0 or undo != 1:
+		_fail("a card in the combination does not read USED, or a click does not take it out")
+	h.reset()
+	scr.redraw()
+	for id in reach:
+		if h.st.combo.size() >= int(scr.G.T.comboMax):
+			break
+		h.click_card(id)
+	var full := 1 if h.st.combo.size() >= int(scr.G.T.comboMax) else 0
+	var grey := 0
+	var free := 0
+	var reason := 0
+	for n in scr.hand.get_children():
+		if not n.has_meta("card_id") or not D.CARDS.has(str(n.get_meta("card_id"))) or n.get_meta("used", false):
+			continue
+		free += 1
+		if (n as Button).disabled:
+			grey += 1
+			if Tip.text_of(n).contains("punches already"):
+				reason = 1
+	var slot := 0
+	for n in scr.left.find_children("*", "Control", true, false):
+		if n.has_meta("sub") and str(n.get_meta("sub")) == "move or Guard":
+			slot = 1
+	print("LIMITS punches_full=%d grey=%d of %d reason=%d slot=%d" % [full, grey, free, reason, slot])
+	if full != 1 or grey != free or reason != 1 or slot != 1:
+		_fail("with the punches full the punch cards are not all grey with the reason, or the empty slot does not say what it takes")
+	_cards_b()   # CARDFRAME1: the hand and the slots in look B (the punches full: used, grey and free cards all on screen)
+	f.st = st0
+	h.reset()
+	scr.redraw()
+
+
+## the feint chip: READY bright, USED grey (a different colour) with the round it comes back
+func _feint_chip() -> void:
+	var states := {}
+	for spent in [false, true]:
+		scr.HS.feint = {0: scr.V.r} if spent else {}
+		scr.hud.refresh(scr)
+		for n in scr.hud.plates[0].find_children("*", "Control", true, false):
+			if n.has_meta("feint_state"):
+				states[str(n.get_meta("feint_state"))] = n.get_meta("bg")
+	var ready := 1 if states.has("ready") else 0
+	var used := 1 if states.has("used") and states.get("ready", null) != states.used else 0
+	print("FEINTCHIP ready=%d used=%d" % [ready, used])
+	if ready != 1 or used != 1:
+		_fail("the feint chip does not read READY / USED in two colours")
+	scr.HS.feint = {}
+
+
+## TIRED is not HURT: his TIRED chip and HEAD bar say what each lets him do, in rows
+func _state_help() -> void:
+	var keep: Array = scr.S[1].duplicate()
+	scr.S[1][2] = 1
+	scr.hud.refresh(scr)
+	var tired := 0
+	var head := 0
+	var kd := 0
+	for n in scr.hud.plates[1].find_children("*", "Control", true, false):
+		var t := Tip.text_of(n)
+		if str(n.get_meta("chip", "")) == "TIRED":
+			tired = 1 if t.contains("HIS PUNCHES|") and t.contains("EVERY ANSWER|") and t.contains("CAN THROW|") and t.contains("BACK|") else 0
+			kd = 1 if t.contains("CANNOT|knock you down") else 0
+			print("STATEHELP tired tip: ", t.replace("\n", " / "))
+		if str(n.get_meta("bar", "")) == "HEAD":
+			head = 1 if t.contains("HURT AT|") and t.contains("THEN|") and t.contains("KO AT|") else 0
+	print("STATEHELP tired=%d head=%d cannot_kd=%d" % [tired, head, kd])
+	if tired != 1 or head != 1:
+		_fail("the TIRED chip or the HEAD bar does not say what the state lets him do")
+	scr.S[1] = keep
+	scr.hud.refresh(scr)
+
+
 func _done(ex: int, rounds: int) -> void:
 	print("FIGHT4_SCREEN failures=%d exchanges=%d rounds=%d" % [failures, ex, rounds])
 	if failures and not is_instance_valid(scr):
 		quit(1)
+
+
+## CARDFRAME1 (S596): look B (tests/fight4_cards_b_check.gd) - prints CARDS painted=N missing=0 corners_bad=0 ...
+func _cards_b() -> void:
+	var why: String = preload("res://tests/fight4_cards_b_check.gd").run(scr)
+	if why != "":
+		_fail(why)

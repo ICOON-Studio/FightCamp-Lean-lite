@@ -8,6 +8,7 @@ const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const UI := preload("res://scripts/ui/UI.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const C := preload("res://scripts/rules/fight4/F4Core.gd")
+const Help := preload("res://scripts/ui/fight4/Fight4StateHelp.gd")
 
 const STYLE_N := {"out": "Out-fighter", "press": "Pressure fighter", "counter": "Counter-puncher"}
 const RING_H := 620.0
@@ -66,8 +67,7 @@ func _bug(G: Dictionary, V: Dictionary) -> void:
 		var sx := 130.0 if k == 0 else 12.0
 		Kit.put(bx, D.num(sc[k]), 44, Kit.TXT, Rect2(sx, 0, 62, 56), HORIZONTAL_ALIGNMENT_CENTER)
 		Kit.put(bx, "JUDGES", 14, Kit.DIM, Rect2(sx - 6, 52, 74, 22), HORIZONTAL_ALIGNMENT_CENTER)
-		bx.mouse_filter = Control.MOUSE_FILTER_PASS
-		bx.tooltip_text = "The judges' cards: 10 to the winner of a round. This round so far: you %s, %s %s." % [D.num(V.rd[0]), G.f[1].n, D.num(V.rd[1])]
+		Kit.help(bx, "# The judges\nA ROUND|10 to its winner\nTHIS ROUND SO FAR|\n  you|%s\n  %s|%s" % [D.num(V.rd[0]), G.f[1].n, D.num(V.rd[1])], "down")
 	var mid := Kit.box(bug, Rect2(858, 12, 204, 80), Kit.GOLD, Kit.CLEAR, 2)
 	Kit.put(mid, "ROUND %s OF %s" % [D.num(V.r), D.num(T.rounds)], 14, Kit.INK, Rect2(0, 4, 204, 20), HORIZONTAL_ALIGNMENT_CENTER)
 	Kit.put(mid, D.num(V.r), 34, Kit.INK, Rect2(0, 18, 204, 40), HORIZONTAL_ALIGNMENT_CENTER)
@@ -114,14 +114,13 @@ func _plate(k: int, scr) -> void:
 	Kit.box(p, Rect2(0, 0, 560, 4), col, Kit.CLEAR, 0)
 	var al := HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT
 	var nm := Kit.put(p, str(f.n).to_upper(), 40, col, Rect2(18, 8, 524, 50), al)
-	nm.mouse_filter = Control.MOUSE_FILTER_PASS
 	var a: Dictionary = f.a
-	nm.tooltip_text = "%s\nPower %s  Speed %s  Timing %s  Defence %s  Chin %s  Cardio %s" % [STYLE_N[f.style], a.power, a.speed, a.timing, a.defence, a.chin, a.cardio]
+	Kit.help(nm, "# %s - %s\nPOWER|%s\nSPEED|%s\nTIMING|%s\nDEFENCE|%s\nCHIN|%s\nCARDIO|%s" % [f.n, STYLE_N[f.style], a.power, a.speed, a.timing, a.defence, a.chin, a.cardio], "up", p)
 	var nw: float = UI.font("bold").get_string_size(str(f.n).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 40).x
 	var sty: String = STYLE_N[f.style] + (" - you" if k == 0 else "")
 	Kit.put(p, sty, 16, Kit.DIM, Rect2(18 if right else 30 + nw, 22, 524 - nw - 16, 30), al, "semi")
-	_bar(p, 64, "HEAD", s[0], f.headMax, Kit.RED, right, "At 0: knocked out. Under half: HURT - punches at the head crit +%s." % T.cHurt)
-	_bar(p, 98, "BODY", s[1], f.bodyMax, Kit.ORG, right, "At 0: stopped by a body shot. Under half: HURT - no stamina back between exchanges.")
+	_bar(p, 64, "HEAD", s[0], f.headMax, Kit.RED, right, head_tip(T, f, s[0], k))
+	_bar(p, 98, "BODY", s[1], f.bodyMax, Kit.ORG, right, "# Body - %s of %s\nHURT AT|%s (now %s)\nTHEN|no stamina back between exchanges\n  body punches crit|+%s\nSTOPPED AT|0" % [D.num(maxi(0, int(s[1]))), D.num(f.bodyMax), D.num(floori(f.bodyMax * T.hurt)), D.num(maxi(0, int(s[1]))), T.cHurt])
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	row.alignment = BoxContainer.ALIGNMENT_END if right else BoxContainer.ALIGNMENT_BEGIN
@@ -130,28 +129,39 @@ func _plate(k: int, scr) -> void:
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_child(row)
 	var items: Array = []
-	items.append(_stat("STAMINA", D.num(s[2]), "of " + D.num(f.stMax), Kit.GOLD, "Pays for punches, steps and answers. +%s back each exchange, %s between rounds." % [T.stBack, D.num(T.stRoundC * a.cardio)]))
-	items.append(_stat("GUARD", D.num(s[3]), "of " + D.num(T.gmax), Kit.GRN, "Each blocked punch takes 1 (light), 2 (medium) or 4 (heavy). At 0 the guard is BROKEN. +%s back each exchange." % T.regen))
+	var hs := Help.stamina_tip(G, k, s)
+	items.append(_stat("STAMINA", D.num(s[2]), "of " + D.num(f.stMax), Kit.GOLD, hs))
+	items.append(_stat("GUARD", D.num(s[3]), "of " + D.num(T.gmax), Kit.GRN, "# Guard - %s of %s\nEACH BLOCKED PUNCH|takes 1 light, 2 medium, 4 heavy\nAT 0|the guard is BROKEN|red\nBACK|+%s each exchange" % [D.num(s[3]), D.num(T.gmax), T.regen]))
 	var V: Dictionary = scr.V
 	if s[0] <= f.headMax * T.hurt:
-		items.append(_chip("HEAD HURT", Color("#e23b4a"), Kit.TXT, "Under half: punches at the head crit +%s; a medium or heavy crit there is a KNOCKDOWN unless the chin holds." % T.cHurt))
+		items.append(_chip("HEAD HURT", Color("#e23b4a"), Kit.TXT, head_tip(T, f, s[0], k)))
 	if s[1] <= f.bodyMax * T.hurt:
-		items.append(_chip("BODY HURT", Color("#e23b4a"), Kit.TXT, "Under half: no stamina back between exchanges; body punches crit +%s." % T.cHurt))
+		items.append(_chip("BODY HURT", Color("#e23b4a"), Kit.TXT, "# Body hurt\nSTAMINA BACK|none between exchanges|red\n  body punches crit|+%s" % T.cHurt))
 	if s[2] <= T.tired:
-		items.append(_chip("TIRED", Kit.GOLD, Kit.INK, "Stamina %s or less: his punches lose %s hit %%." % [T.tired, T.tiredHit]))
-	if T.feint:
+		var tc := _chip("TIRED", Kit.GOLD, Kit.INK, Help.tired_tip(G, k, s))
+		tc.set_meta("chip", "TIRED")
+		items.append(tc)
+	if T.feint:   # TIPS1: READY bright purple; USED grey, with the round it comes back
 		var spent: bool = int(scr.HS.feint.get(k, -1)) == int(V.r)
-		items.append(_chip("FEINT SPENT" if spent else "FEINT READY", Color("#2a2440") if spent else Color("#3a2a5a"), Color("#8d7fb0") if spent else Kit.PUR,
-			"The feint is spent this round." if spent else "A feint this round: the first punch shown and not thrown."))
+		var last: bool = int(V.r) >= int(T.rounds)
+		var back: String = "" if last else "back in round %s" % D.num(int(V.r) + 1)
+		var ftip: String = "# Feint ready\nTHIS ROUND|one feint: the 1st punch shown, not thrown|pur"
+		if spent:
+			ftip = "# Feint used\nTHIS ROUND|used|dim\nBACK|%s" % ("not in this bout: the last round" if last else back.trim_prefix("back "))
+		var fc := _chip("FEINT USED" if spent else "FEINT READY", Kit.OFF if spent else Color("#3a2a5a"), Kit.OFF_INK if spent else Kit.PUR, ftip, back if spent else "")
+		fc.set_meta("chip", "FEINT")
+		fc.set_meta("feint_state", "used" if spent else "ready")
+		items.append(fc)
 	var holds: int = int(scr.HS.hold.get(k, {}).get(V.r, 0))
 	if T.holdWarn and holds:
-		items.append(_chip("HOLDS %d of %s" % [holds, D.num(T.holdWarn)], Kit.GOLD, Kit.INK, "Holds this round: the referee warns at %s and takes a point at %s." % [D.num(T.holdWarn - 1), D.num(T.holdWarn)]))
+		items.append(_chip("HOLDS %d of %s" % [holds, D.num(T.holdWarn)], Kit.GOLD, Kit.INK, "# Holds this round - %d\nTHE REFEREE WARNS AT|%s\nTAKES A POINT AT|%s|red" % [holds, D.num(T.holdWarn - 1), D.num(T.holdWarn)]))
 	if V.kds[1 - k]:
-		items.append(_chip("DOWN %s of %s" % [D.num(V.kds[1 - k]), D.num(T.kdWin)], Color("#e23b4a"), Kit.TXT, "%s knockdowns end the bout." % D.num(T.kdWin)))
+		items.append(_chip("DOWN %s of %s" % [D.num(V.kds[1 - k]), D.num(T.kdWin)], Color("#e23b4a"), Kit.TXT, "# Knockdowns - %s\nTHE BOUT ENDS AT|%s|red" % [D.num(V.kds[1 - k]), D.num(T.kdWin)]))
 	if right:
 		items.reverse()
 	for it in items:
 		row.add_child(it)
+		Kit.help(it, it.get_meta("f4tip", ""), "up", p)   # TIPS1: a chip's help opens above its own plate, never on the men
 	# GODOTFIGHT4: five chips (DOWN, FEINT, HEAD HURT, GUARD, STAMINA) ran past the screen's right edge on his plate - the
 	# row grows toward the ring instead, never off the screen
 	var need: float = row.get_combined_minimum_size().x
@@ -161,8 +171,8 @@ func _plate(k: int, scr) -> void:
 
 func _bar(p: Control, y: float, word: String, v, m, col: Color, right: bool, tip: String) -> void:
 	var tr := Kit.box(p, Rect2(18, y, 524, 28), Color("#0b0f18"), Color("#273250"), 4, 1)
-	tr.mouse_filter = Control.MOUSE_FILTER_PASS
-	tr.tooltip_text = Kit.say(tip)
+	tr.set_meta("bar", word)
+	Kit.help(tr, tip, "up", p)
 	var w := 522.0 * clampf(float(maxf(0, v)) / maxf(1, m), 0.0, 1.0)
 	var fill := Kit.box(tr, Rect2(523 - w if right else 1, 1, w, 26), col, Kit.CLEAR, 4)
 	fill.modulate.a = 0.95
@@ -176,8 +186,8 @@ func _stat(word: String, val: String, of: String, col: Color, tip: String) -> Co
 	st.content_margin_left = 10
 	st.content_margin_right = 10
 	pc.add_theme_stylebox_override("panel", st)
-	pc.tooltip_text = Kit.say(tip)
-	pc.mouse_filter = Control.MOUSE_FILTER_PASS
+	pc.set_meta("chip", word)
+	Kit.help(pc, tip)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 6)
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -190,25 +200,40 @@ func _stat(word: String, val: String, of: String, col: Color, tip: String) -> Co
 	return pc
 
 
-func _chip(text: String, bg: Color, ink: Color, tip: String) -> Control:
+func _chip(text: String, bg: Color, ink: Color, tip: String, under: String = "") -> Control:
 	var pc := PanelContainer.new()
 	var st := Kit.style(bg, Kit.CLEAR, 5)
 	st.content_margin_left = 9
 	st.content_margin_right = 9
 	pc.add_theme_stylebox_override("panel", st)
-	pc.tooltip_text = Kit.say(tip)
-	pc.mouse_filter = Control.MOUSE_FILTER_PASS
+	pc.set_meta("bg", bg)
+	Kit.help(pc, tip)
 	var l := Kit.label(text, 14, ink)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	pc.add_child(l)
+	if under == "":
+		pc.add_child(l)
+		return pc
+	var v := VBoxContainer.new()   # TIPS1: FEINT USED / back in round N
+	v.add_theme_constant_override("separation", -4)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(l)
+	v.add_child(Kit.label(under, 14, ink, "semi"))
+	pc.add_child(v)
 	return pc
+
+
+## HEAD: when he is hurt, what a hurt head lets the other man do, and the knockout (numbers from TUNE)
+static func head_tip(T: Dictionary, f: Dictionary, now, k: int) -> String:
+	var hurt_at := floori(f.headMax * T.hurt)
+	var who := "him" if k == 1 else "you"
+	var kd: String = "any crit to the head can knock %s down" % who if T.kdLight else "a MEDIUM or HEAVY crit to the head (Cross or heavier) can knock %s down" % who
+	return "# Head - %s of %s\nHURT AT|%s (now %s)\nTHEN|%s\n  head punches crit|+%s\nKO AT|0|red" % [D.num(maxi(0, int(now))), D.num(f.headMax), D.num(hurt_at), D.num(maxi(0, int(now))), kd, T.cHurt]
 
 
 func _range(d: int) -> void:
 	_clear(range_box)
 	var p := Kit.box(range_box, Rect2(770, 572, 380, 42), Color(0.07, 0.09, 0.14, 0.92), Kit.LINE, 8, 1)
-	p.mouse_filter = Control.MOUSE_FILTER_PASS
-	p.tooltip_text = "Out of reach: nothing lands from here." if d >= 4 else "%d tile%s apart." % [d, "s" if d > 1 else ""]
+	Kit.help(p, "# Range - out of reach\nNOTHING|lands from here" if d >= 4 else "# Range - %s\nAPART|%d tile%s" % [D.RANGE_N[d], d, "s" if d > 1 else ""], "down")
 	Kit.put(p, "RANGE", 14, Kit.DIM, Rect2(12, 0, 70, 42))
 	for i in 3:
 		var on := mini(3, d) == i + 1 and d < 4
@@ -293,8 +318,7 @@ func _cell(p: Control, r: Rect2, c: Dictionary) -> void:
 	cell.position = r.position
 	cell.size = r.size
 	cell.clip_contents = true
-	cell.tooltip_text = Kit.say(str(c.tip))
-	cell.mouse_filter = Control.MOUSE_FILTER_PASS
+	Kit.help(cell, str(c.tip), "down")   # TIPS1: the beat row's help opens under it, never over the ring
 	p.add_child(cell)
 	if cls.contains(" gh"):
 		cell.modulate = Color(1, 1, 1, 0.55)
@@ -344,7 +368,6 @@ func _end(p: Control, r: Rect2, e: Dictionary) -> void:
 	var col := Kit.ME if side == "me" else (Kit.HIM if side == "he" else (Kit.GOLD if side == "kd" else Kit.TXT))
 	var cell := Kit.box(p, r, Kit.PAN2, Kit.LINE if side == "now" else col, 8, 0, 5)
 	cell.clip_contents = true
-	cell.mouse_filter = Control.MOUSE_FILTER_PASS
-	cell.tooltip_text = Kit.say(str(e.tip))
+	Kit.help(cell, str(e.tip), "down")
 	Kit.put(cell, str(e.title), 16, col, Rect2(12, 2, r.size.x - 18, 24))
 	Kit.put(cell, str(e.sub), 14, Kit.DIM, Rect2(12, 24, r.size.x - 18, 22), HORIZONTAL_ALIGNMENT_LEFT, "semi")

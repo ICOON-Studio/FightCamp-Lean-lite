@@ -208,7 +208,8 @@ func _picks(G: Dictionary, extra: String) -> void:
 
 
 ## the panel ends under its last line (never past HB_RECT, so never over the plates)
-func _fit(rt: RichTextLabel) -> void:
-	if is_instance_valid(rt) and rt.get_parent() == hb:
+func _fit(o: Variant) -> void:   # TIPS1: untyped - a label freed by a second redraw the same frame reached here as a dead Object
+	if is_instance_valid(o) and (o as RichTextLabel).get_parent() == hb:
+		var rt := o as RichTextLabel
 		var h: float = rt.position.y + rt.get_content_height() + 12.0
 		hb.size.y = clampf(h, 90.0, HB_RECT.size.y)
