@@ -374,6 +374,12 @@
    "started": "2026-12-03T13:39",
    "eta": "1.5 h",
    "tab": "c51"
+  },
+  "CARDS2": {
+   "title": "Your chat's close-round rule (ring control + aggression): measure it, then into the game",
+   "seat": "claude-console",
+   "status": "queued",
+   "note": "starts after IRON1 (same rules file)"
   }
  },
  "codex_budget": {

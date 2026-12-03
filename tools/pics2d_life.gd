@@ -117,6 +117,7 @@ const LIFT_BAR := 0.005   # m over the cap the gate allows (the solve's own slac
 
 
 const LifeRig := preload("res://tools/pics2d_life_rig.gd")
+const Travel := preload("res://tools/pics2d_life_travel.gd")   # THINKLIFE5: feet that travel (hop2 shuffle, stalk2 creep, marks)
 
 var lifes: Array = []
 
@@ -156,8 +157,13 @@ func _run() -> void:
 	for key in LOOPS:
 		if _want("life_" + str(key)):
 			await _loop_run(str(key), "life_" + str(key), BASE_JITTER.get(key, []))
-		if JITTER.has(key) and _want("life_" + str(key) + "2"):
+		if JITTER.has(key) and _want("life_" + str(key) + "2") and not Travel.TRAVEL.has(str(key) + "2"):
 			await _loop_run(str(key), "life_" + str(key) + "2", JITTER[key])
+	for key in Travel.TRAVEL:
+		if _want("life_" + str(key)):
+			var tv: Array = Travel.TRAVEL[key]
+			var jk := str(tv[1])
+			await _loop_run(str(tv[0]), "life_" + str(key), JITTER.get(tv[0], []) if jk == "2" else BASE_JITTER.get(tv[0], []) if jk == "1" else [], tv[2])
 	for key in TAKES:
 		if _want("life_" + str(key)):
 			await _take_run(str(key), "life_" + str(key))
@@ -177,7 +183,7 @@ func _life_off() -> void:
 
 ## one rhythm picture at time t: each man the same wave (each is cut into his own layer; the ring sets the phases).
 ## jit: [hips forward, hips down, head turn deg, lead drop, rear drop] at the top of the loop's envelope.
-func _life_at(L: Dictionary, t: float, jit: Array = []) -> void:
+func _life_at(L: Dictionary, t: float, jit: Array = [], spec: Array = []) -> void:
 	var P := TAU * t / float(L.cycle)
 	var nb := int(L.get("beats", 1))
 	var amps: Array = L.get("amp", [1.0])
@@ -194,6 +200,7 @@ func _life_at(L: Dictionary, t: float, jit: Array = []) -> void:
 	var u := t / float(L.cycle)
 	var ease := smoothstep(0.0, HEEL_EASE, u) * smoothstep(1.0, 1.0 - HEEL_EASE, u)   # the standing heel lift, 0 at the seam
 	var hp: Array = L.get("heel", [0.0, 0.0])
+	var tf: Array = Travel.feet(spec, u)   # THINKLIFE5: [lead, rear along, lead, rear lift]; the hips over the stance centre
 	for i in 2:
 		var b = lifes[i]
 		b.fwd = (_node(i).global_transform.basis.z * Vector3(1, 0, 1)).normalized()
@@ -222,7 +229,8 @@ func _life_at(L: Dictionary, t: float, jit: Array = []) -> void:
 			fw += float(jit[0]) * env
 			hips_dn += float(jit[1]) * env
 		b.dip = hips_dn
-		b.sway = b.fwd * fw
+		b.sway = b.fwd * (fw + 0.5 * (float(tf[0]) + float(tf[1])))
+		b.feet = [b.fwd * float(tf[0]) + Vector3.UP * float(tf[2]), b.fwd * float(tf[1]) + Vector3.UP * float(tf[3])]
 		b.heels = heels
 		b.roll = deg_to_rad(float(L.roll)) * sin(p - LAG) * A
 		b.nod = deg_to_rad(float(L.nod)) * (sin(p - LAG) if float(L.nod) > 0.0 else 0.5 * (1.0 - cos(p - LAG))) * A
@@ -231,7 +239,7 @@ func _life_at(L: Dictionary, t: float, jit: Array = []) -> void:
 		b.drop = [dr + (float(jit[3]) * env if jit.size() >= 5 else 0.0), float(jit[4]) * env if jit.size() >= 5 else 0.0]
 
 
-func _loop_run(key: String, name: String, jit: Array = []) -> void:
+func _loop_run(key: String, name: String, jit: Array = [], spec: Array = []) -> void:
 	var L: Dictionary = LOOPS[key]
 	var times: Array = []
 	for k in int(L.n):
@@ -248,13 +256,15 @@ func _loop_run(key: String, name: String, jit: Array = []) -> void:
 	var worst := [[0.0, 0.0], [0.0, 0.0]]
 	var files: Array = []
 	for t in times:
-		_life_at(L, float(t), jit)
+		_life_at(L, float(t), jit, spec)
 		for _k in 2:
 			await process_frame
 		var now := _bob_read_life()
-		for i in 2:
-			worst[i][0] = maxf(worst[i][0], (now[i][0] as Vector3).distance_to(ref[i][0]))
-			worst[i][1] = maxf(worst[i][1], maxf((now[i][1] as Vector3).distance_to(ref[i][1]), (now[i][2] as Vector3).distance_to(ref[i][2])))
+		for i in 2:   # THINKLIFE5: a travelling foot is held to where the spec puts it (the toe off by the foot's own carry)
+			var sc: float = _node(i).scale.x
+			var fl: Array = lifes[i].feet
+			worst[i][0] = maxf(worst[i][0], (now[i][0] as Vector3).distance_to((ref[i][0] as Vector3) + 0.5 * ((fl[0] as Vector3) + (fl[1] as Vector3)) / sc))
+			worst[i][1] = maxf(worst[i][1], maxf((now[i][1] as Vector3).distance_to((ref[i][1] as Vector3) + (fl[0] as Vector3) / sc), (now[i][2] as Vector3).distance_to((ref[i][2] as Vector3) + (fl[1] as Vector3) / sc)))
 		var f := "%s_%d" % [name, files.size()]
 		if not await _frame(f):
 			refused += 1

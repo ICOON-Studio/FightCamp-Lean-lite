@@ -32,6 +32,7 @@ var home_a: Array = []         # skeleton space ankles at the guard
 var home_q: Array = []         # global foot turns at the guard
 var home_arm := {}             # bone -> local turn at the guard
 var lift_seen := [0.0, 0.0]
+var feet := [Vector3.ZERO, Vector3.ZERO]   # THINKLIFE5: world m each foot (lead, rear) is carried off its place (tools/pics2d_life_travel.gd)
 
 
 func _process_modification() -> void:
@@ -52,7 +53,7 @@ func _process_modification() -> void:
 	if arm_lock and not home_arm.is_empty():
 		for b in home_arm:
 			skel.set_bone_pose_rotation(b, home_arm[b])
-	var heel_on: bool = float(heels[0]) != 0.0 or float(heels[1]) != 0.0
+	var heel_on: bool = float(heels[0]) != 0.0 or float(heels[1]) != 0.0 or feet[0] != Vector3.ZERO or feet[1] != Vector3.ZERO
 	var pinned := pin and home_a.size() == legs.size()
 	if dip != 0.0 or sway != Vector3.ZERO or heel_on or pinned:
 		var targets: Array = []
@@ -72,6 +73,10 @@ func _process_modification() -> void:
 						a -= up_s * (h - cap)
 						fq = fq.slerp(home_q[i], clampf((h - cap) / 0.03, 0.0, 1.0))
 				ball = a + (fq * was.inverse()) * (ball - ag.origin)
+			if feet[i] != Vector3.ZERO:   # THINKLIFE5: the foot travels (and lifts a little) with its ball
+				var off: Vector3 = xf.basis.inverse() * (feet[i] as Vector3)
+				a += off
+				ball += off
 			var hl: float = float(heels[i])
 			if hl > 0.0:   # the heel rolls up about the ball of the foot: the toe stays where it stood
 				var v := a - ball
@@ -165,5 +170,6 @@ func off() -> void:
 	turn = 0.0
 	drop = [0.0, 0.0]
 	pin = false
+	feet = [Vector3.ZERO, Vector3.ZERO]
 	plant_rear = false
 	arm_lock = false

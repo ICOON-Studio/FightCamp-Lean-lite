@@ -46,6 +46,12 @@ The browser pages are prototypes: turnap.html is his TURN IDEA's test bench, not
    (156 tool files, scheduled tasks, worktrees, memory path). TODO with the next export: the .exe FILE name (tools/export.sh,
    make_shortcuts.ps1, build_playable.py, godot_desktop/hidden.ps1, register_play_tasks.ps1, TestJump.gd, StrikeBrowser.gd, grapple/*.gd).
 
+9. CARDS2 (his chat delivered at ~13:20 on our real rules): a level / one-point round goes to ring generalship, then effective
+   aggression (holds subtract), then who held less. Its file is in ops/research/cards2/from_chat/ (CARDS2.patch rebuilt against
+   1b125b98c; Chrome blocked the other 3 downloads - the summary is ops/research/cards2/CHAT_CARDS2_SUMMARY.md). TASK_CARDS2.md:
+   launch AFTER IRON1 lands. PLAYTEST1 was restarted at ~14:15 (round 1 hung: Playwright's Chromium is not installed - it now drives the
+   installed Chrome, channel="chrome").
+
 ## OLDER: S596 day-1 handover (2 Dec ~19:10) - kept for its notes; the 3 Dec block above wins
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then `ops/research/S596_DIGEST.md` (every number).

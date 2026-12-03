@@ -13,7 +13,11 @@ at the screen sees what the page teaches, hides or gets wrong.
 
 ## How (ON HIS SCREEN - his word, overriding the no-window rule for this task only)
 Owner S596: "i wnat it on the browser so i can watch it play and see the flow". So:
-- Playwright (Python, installed) with a HEADED Chromium window: `headless=False`, `slow_mo` about 400 ms, viewport 1600x900, ONE window
+- BROWSER: Playwright's own Chromium is NOT installed (no %LOCALAPPDATA%\ms-playwright; do not download it). Drive the installed Chrome:
+  `p.chromium.launch(channel="chrome", headless=False, slow_mo=400)` - checked 3 Dec, Chrome 158 starts. launch() gives a fresh temporary
+  profile, never his own. Start the browser in the MAIN thread (or catch and print a launch error): round 1 started it in a worker
+  thread, the launch failed silently and every request hung for 10 minutes. Test the loop with one goto + one screenshot within a minute.
+- Playwright (Python, installed) with a HEADED window: `headless=False`, `slow_mo` about 400 ms, viewport 1600x900, ONE window
   for the whole run (never open and close windows per bout; never his own Chrome profile, never the app's browser pane).
 - Pace it for a watcher: about 1.5-2 s between actions, 3 s after a knockdown / round end, so he can follow each card and answer.
 - THOUGHT BANNER: inject a small fixed box at the top-right of the page (position fixed, semi-transparent, does not cover the ring or

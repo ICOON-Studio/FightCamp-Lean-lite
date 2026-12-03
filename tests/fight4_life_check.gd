@@ -32,16 +32,23 @@ static func run(tree: SceneTree, scr) -> String:
 		var rows: Array = ring.life_rows.keys()
 		var both: bool = rows.any(func(r): return str(r).ends_with("_blue")) and rows.any(func(r): return str(r).ends_with("_red"))
 		var shadows: int = 1 if int(ring.shadows.drawn) > 0 else 0
+		await ring._settle()   # THINKLIFE5: as the beat's scene does (Fight4RingPlay) - a man on a mark walks home first
 		ring.show_frame("blue_guard_bob", 0, 0.0)   # the first beat's picture
 		var stopped: bool = not ring.life_on and ring.life_stops > stops0
 		var clean: bool = stopped and ring.life_off_m < 0.05
 		await tree.create_timer(0.2).timeout
 		var plan := _plan(women)
-		print("LIFE%s frames=%d lands=%d rows=%d both=%d started=%d stopped=%d off=%.3f clean=%d steps=%d reacts=%d shadows=%d drift=%.3f first_step=%.1f tired=%d settles=%d settle_end=%.3f circles=%d follows=%d %s" % [
+		print("LIFE%s frames=%d lands=%d rows=%d both=%d started=%d stopped=%d off=%.3f clean=%d steps=%d reacts=%d shadows=%d drift=%.3f first_step=%.1f tired=%d settles=%d settle_end=%.3f circles=%d follows=%d marks=%d answers=%d seen=%d abab=%d same_end=%d settle_apart=%.2f lone=%d hands=%d first_move=%.1f %s" % [
 			" women" if women else "", frames, ring.life_lands, rows.size(), int(both), int(on), int(stopped), ring.life_off_m, int(clean),
-			plan.steps, plan.reacts, shadows, plan.drift, plan.first, int(plan.tired), plan.settles, plan.settle, plan.circles, plan.follows, ",".join(PackedStringArray(rows))])
+			plan.steps, plan.reacts, shadows, plan.drift, plan.first, int(plan.tired), plan.settles, plan.settle, plan.circles, plan.follows,
+			plan.marks, plan.answers, plan.seen, plan.abab, plan.same_end, plan.apart, plan.lone, plan.hands, plan.first_move, ",".join(PackedStringArray(rows))])
+		print("LIFE_MARKS%s %s" % [" women" if women else "", plan.get("seen_all", "")])
 		if frames <= 1 or ring.life_lands > 0 or not both or not clean or shadows == 0:
 			fails.append("think loop (%s): frames=%d lands=%d both=%s clean=%s shadows=%d" % ["women" if women else "men", frames, ring.life_lands, both, clean, shadows])
+		# THINKLIFE5: at least 4 marks each man, never A-B-A-B, no two returns inside APART_END, the click's walks apart, a
+		# paw or feint at least 1 in 3 lone moves, the feet off their first mark inside 3 s
+		if plan.marks < 6 or plan.answers < 1 or plan.seen < 3 or plan.abab > 0 or plan.same_end > 0 or plan.apart < Life.Marks.APART_END - 0.02 or plan.lone < 3 or plan.hands * 3 < plan.lone or plan.first_move > 3.0:
+			fails.append("think marks (%s): marks=%d answers=%d seen=%d abab=%d same_end=%d settle_apart=%.2f lone=%d hands=%d first_move=%.1f" % ["women" if women else "men", plan.marks, plan.answers, plan.seen, plan.abab, plan.same_end, plan.apart, plan.lone, plan.hands, plan.first_move])
 		if plan.steps < 2 or plan.reacts < 2 or plan.drift > 0.001 or plan.first < Life.STEP_FIRST or not plan.tired or plan.settles == 0 or plan.settle > 0.02 or plan.circles > 0 or plan.follows == 0:
 			fails.append("think plan (%s): steps=%d reacts=%d drift=%.3f first_step=%.1f tired=%s settles=%d settle_end=%.3f circles=%d follows=%d" % ["women" if women else "men", plan.steps, plan.reacts, plan.drift, plan.first, plan.tired, plan.settles, plan.settle, plan.circles, plan.follows])
 	S.women = w0
@@ -96,7 +103,8 @@ static func _crit_burst(scr) -> String:
 ## the plan alone: 60 s of an out-fighter v a pressure fighter at Long and at Mid, then two tired men
 static func _plan(women: bool) -> Dictionary:
 	var data: Dictionary = LifeData.rows(women)
-	var out := {"steps": 0, "reacts": 0, "drift": 0.0, "first": 99.0, "tired": false, "settles": 0, "settle": 0.0, "circles": 0, "follows": 0}
+	var out := {"steps": 0, "reacts": 0, "drift": 0.0, "first": 99.0, "tired": false, "settles": 0, "settle": 0.0, "circles": 0, "follows": 0,
+		"marks": 0, "answers": 0, "seen": 99, "abab": 0, "same_end": 0, "apart": 9.0, "lone": 0, "hands": 0, "first_move": 99.0}
 	for d in [3, 2]:
 		var L := Life.new()
 		L.setup(data, d, ["out", "press"], ["", ""], 11 + d)
@@ -107,8 +115,16 @@ static func _plan(women: bool) -> Dictionary:
 				var f: Array = L.frame_at(i, t)
 				if str(f[0]).contains("_in") or str(f[0]).contains("_out"):
 					out.first = minf(float(out.first), t)
+				if ["_hopf", "_hopb", "_hop2", "_stalk2", "_stalkb", "_in", "_out"].any(func(k): return str(f[0]).contains(k)):
+					out.first_move = minf(float(out.first_move), t)
 				if L.away(i, t):   # THINKLIFE3: a click mid-step - the way home ends on the spot
 					var p: Array = L.settle_path(i, t)
+					if i == 1 and not p.is_empty() and L.away(0, t) and not L.settle_path(0, t).is_empty():   # THINKLIFE5: the second walk starts later
+						var held := 0
+						while held < p.size() and p[held] == p[0]:
+							held += 1
+						var n: int = maxi(L.settle_path(0, t).size(), p.size())
+						out.apart = minf(float(out.apart), float(held) * minf(0.12, Life.Marks.SETTLE_S / float(n)))
 					var g: Array = p[-1] if not p.is_empty() else f
 					var rr: Array = data[str(g[0])][1]
 					var e: float = float(g[2]) + float(rr[int(g[1])]) - float(rr[0])
@@ -119,8 +135,30 @@ static func _plan(women: bool) -> Dictionary:
 		out.reacts = int(out.reacts) + L.reacts
 		out.circles = int(out.circles) + L.circles
 		out.follows = int(out.follows) + L.follows
-		for m in L.men:   # every queue ends with the man back on his spot
-			out.drift = maxf(float(out.drift), absf(float(m.o)))
+		out.marks = int(out.marks) + L.marks
+		out.answers = int(out.answers) + L.mark_answers
+		out.lone = int(out.lone) + L.lone
+		out.hands = int(out.hands) + L.lone_hands
+		var ends: Array = [[], []]
+		for i in 2:   # every mark inside the band (THINKLIFE5: was every queue ending on the spot); marks seen; A-B-A-B
+			var m: Dictionary = L.men[i]
+			var row: String = "life_%s_%s" % [Life.Marks.DRIFT[m.style][0], m.side]
+			var rr: Array = data[row][1]
+			var step_m: float = absf(float(rr[-1]) - float(rr[0]))
+			out.drift = maxf(float(out.drift), maxf(0.0, absf(float(m.o)) - Life.Marks.MARKS * step_m * 1.05))
+			var h: Array = m.hist
+			var uniq := {}
+			for x in h:
+				uniq[x] = 1
+			out.seen = mini(int(out.seen), uniq.size())
+			out["seen_all"] = str(out.get("seen_all", "")) + "%s%d:%s " % [m.style, d, ",".join(PackedStringArray(uniq.keys().map(func(x): return "far" if int(x) == 99 else str(x))))]
+			for j in range(3, h.size()):
+				if int(h[j]) == int(h[j - 2]) and int(h[j - 1]) == int(h[j - 3]) and int(h[j]) != int(h[j - 1]):
+					out.abab = int(out.abab) + 1
+			ends[i] = m.ends
+		for a in ends[0]:
+			for b in ends[1]:
+				out.same_end = int(out.same_end) + int(absf(float(a) - float(b)) < Life.Marks.APART_END - 0.01)
 	var T := Life.new()
 	T.setup(data, 3, ["out", "press"], ["tired", "tired"], 5)
 	T.fill(4.0)
