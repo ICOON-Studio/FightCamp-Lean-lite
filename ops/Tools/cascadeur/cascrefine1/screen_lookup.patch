@@ -1,0 +1,41 @@
+diff --git a/scripts/ui/fight4/Fight4RingRuns.gd b/scripts/ui/fight4/Fight4RingRuns.gd
+index e5899b320..173cbca0d 100644
+--- a/scripts/ui/fight4/Fight4RingRuns.gd
++++ b/scripts/ui/fight4/Fight4RingRuns.gd
+@@ -6,7 +6,7 @@ const Set := preload("res://scripts/ui/fight4/Fight4Set.gd")
+ 
+ const FAM := {"stiff": "jab", "jab": "jab", "cross": "cross", "bjab": "body_jab", "hook": "lead_hook", "check": "lead_hook", "rhook": "rear_hook",
+ 	"bhook": "body_hook", "upper": "rear_uppercut", "over": "overhand", "bcross": "body_cross"}
+-const ALT := {"slipped": "missed", "rolled": "missed", "short": "missed", "ko": "landed"}
++const ALT := {"slipped": "missed", "rolled": "missed", "short": "missed", "ko": "landed", "landed_heavy": "landed", "landed_crit": "landed_heavy"}
+ const RANGE_M := {3: 0.0, 2: 0.355, 1: 0.55}
+ 
+ 
+diff --git a/scripts/ui/fight4/Fight4Show.gd b/scripts/ui/fight4/Fight4Show.gd
+index dbed51aab..794e75cdb 100644
+--- a/scripts/ui/fight4/Fight4Show.gd
++++ b/scripts/ui/fight4/Fight4Show.gd
+@@ -48,6 +48,14 @@ static func out_of(e: Dictionary, nx: Dictionary) -> String:
+ 	return str(e.res)
+ 
+ 
++## CASCREFINE1 (S596, owner: "more punch on the hits and reactions"): the reaction picture by the damage - a crit plays the
++## stagger run, a shot of BIG or more the heavy run, the rest the light one (Fight4RingRuns.ALT falls back crit -> heavy -> landed)
++static func tier(e: Dictionary, out: String) -> String:
++	if out != "landed":
++		return out
++	return "landed_crit" if e.res == "crit" else "landed_heavy" if int(e.get("dmg", 0)) >= BIG else "landed"
++
++
+ ## a trade in the log: his punch, then the punch of the man who answered "Trade" (fight4.html isTrade)
+ static func is_trade(L: Array, i: int) -> bool:
+ 	var e: Dictionary = L[i]
+@@ -135,7 +143,7 @@ func punch(e: Dictionary, nx: Dictionary, L: Array, i: int) -> void:
+ 		await _knockdown(e, d, not (Beats.has(nx, "end") or (i + 2 < L.size() and Beats.has(L[i + 2], "end"))), cin)
+ 	if not done:
+ 		ring.cues.append(cue(e, out))   # GODOTFIGHT3: the punch sounds at its contact frame
+-		await ring.play_scene([{"r": Ring.run_for(col(e.k), Ring.FAM[e.id], out, d)}], cin, cout)
++		await ring.play_scene([{"r": Ring.run_for(col(e.k), Ring.FAM[e.id], tier(e, out), d)}], cin, cout)
+ 	crit_shown = e.res == "crit" and out != "ko"
+ 	if (e.res == "hit" or e.res == "crit") and (e.res == "crit" or int(e.get("dmg", 0)) >= BIG):
+ 		ring.hurt_now[1 - int(e.k)] = true   # EXCHFLOW2: the man hit by a big shot waits hurt

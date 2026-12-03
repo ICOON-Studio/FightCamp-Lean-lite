@@ -9,7 +9,9 @@ extends "res://tools/owned_mocap_bake.gd"
 ## OUTSIDE the repo by default (E:/FightCamp/wt_tmp/animo_baked/animo_<take>.res): anything baked from the paid pack
 ## stays out of git and out of FightClips' auto-loaded folder.
 ##   <godot> --headless --audio-driver Dummy --path . --script res://tools/animo_bake.gd -- takes=Basic_Guard,Lay_Back
-##       [dir=<abs dir>] [glb=mh_boxer_10] [amount=<0..1>] [upright=<m>] [list]
+##       [dir=<abs dir>] [glb=mh_boxer_10] [amount=<0..1>] [upright=<m>] [fbx=<abs path>] [list]
+## fbx=<abs path> (CASCREFINE1, S596): read that FBX instead of the pack - a take cleaned in Cascadeur and exported on its
+## own (E:/FightCamp/wt_tmp/cascrefine1/, never git). Its one take is used whatever its name; takes=<stem> names the output.
 ## amount=0.5: the take's move at half size - every bone's turn and every tracked point eased from the take's FIRST pose
 ## toward each key by that share (a crouch half as deep, the stance kept); saved as animo_<take>_a<percent>.res.
 ## upright=<m> (ANIMOCLOSE1, S594): THE PHILLY LEAN TAKEN OUT. The whole take's trunk is tilted back about the hips'
@@ -22,6 +24,7 @@ extends "res://tools/owned_mocap_bake.gd"
 ## the Philly shell guard (Basic_Guard is the other). Prints ANIMO_BAKE <take> -> <file> and ANIMO_BAKE DONE errors=<n>.
 
 const FBX_PATH := "res://assets/anim/animo_boxing/AA_Boxing_Additional_Motion.fbx"
+var _fbx := FBX_PATH
 const OUT_DEF := "E:/FightCamp/wt_tmp/animo_baked"
 ## Biped -> our names (LAYERS1_RESULT.md item 2). Four Biped spines on our three: the top one carries the chest, so
 ## UpperChest = Spine3 and Chest = Spine2 (the retarget reads each mapped bone's WORLD turn, so the in-between spine
@@ -60,6 +63,7 @@ func _initialize() -> void:
 	_pin = str(args.get("pin", "1")) != "0"
 	_smooth = str(args.get("smooth", "1")) != "0"
 	_amount = clampf(float(args.get("amount", "1")), 0.0, 1.0)
+	_fbx = str(args.get("fbx", FBX_PATH))
 	if not _load_pack():
 		quit(1)
 		return
@@ -78,7 +82,7 @@ func _initialize() -> void:
 			print("ANIMO_BAKE FAIL no take ends with %s" % take)
 			errors += 1
 			continue
-		var src := _from_fbx(FBX_PATH, 0.0, -1.0)
+		var src := _from_fbx(_fbx, 0.0, -1.0)
 		if src.is_empty():
 			errors += 1
 			continue
@@ -98,8 +102,8 @@ func _initialize() -> void:
 func _load_pack() -> bool:
 	var doc := FBXDocument.new()
 	var st := FBXState.new()
-	if doc.append_from_file(ProjectSettings.globalize_path(FBX_PATH), st) != OK:
-		print("ANIMO_BAKE FAIL cannot read ", FBX_PATH)
+	if doc.append_from_file(ProjectSettings.globalize_path(_fbx), st) != OK:
+		print("ANIMO_BAKE FAIL cannot read ", _fbx)
 		return false
 	_scene = doc.generate_scene(st)
 	root.add_child(_scene)
@@ -109,7 +113,10 @@ func _load_pack() -> bool:
 ## Guard = the Philly shell guard; any other name = the one take whose name ends with "_<name>".
 static func _resolve(ap: AnimationPlayer, take: String) -> String:
 	var hits: Array = []
-	for nm in ap.get_animation_list():
+	var all := ap.get_animation_list()
+	if all.size() == 1:   # fbx=<one cleaned take>: its own name, whatever it is
+		return str(all[0])
+	for nm in all:
 		if str(nm).ends_with("_" + take):
 			hits.append(str(nm))
 	if hits.size() > 1:

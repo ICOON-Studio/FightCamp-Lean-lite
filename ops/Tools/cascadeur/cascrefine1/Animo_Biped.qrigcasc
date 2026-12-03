@@ -1,0 +1,246 @@
+{
+	"Document": [
+		{
+			"Title": "Body",
+			"Sections": [
+				{
+					"Section": "Body",
+					"Names": [
+						{
+							"Bone name": "pelvis",
+							"Joint name": "Robot:Bip01 Pelvis",
+							"Joint path": []
+						},
+						{
+							"Bone name": "stomach",
+							"Joint name": "Robot:Bip01 Spine",
+							"Joint path": [
+								"Robot:Bip01 Pelvis"
+							]
+						},
+						{
+							"Bone name": "chest",
+							"Joint name": "Robot:Bip01 Spine2",
+							"Joint path": [
+								"Robot:Bip01 Pelvis",
+								"Robot:Bip01 Spine",
+								"Robot:Bip01 Spine1"
+							]
+						},
+						{
+							"Bone name": "neck",
+							"Joint name": "Robot:Bip01 Neck",
+							"Joint path": [
+								"Robot:Bip01 Pelvis",
+								"Robot:Bip01 Spine",
+								"Robot:Bip01 Spine1",
+								"Robot:Bip01 Spine2",
+								"Robot:Bip01 Spine3"
+							]
+						},
+						{
+							"Bone name": "head",
+							"Joint name": "Robot:Bip01 Head",
+							"Joint path": [
+								"Robot:Bip01 Pelvis",
+								"Robot:Bip01 Spine",
+								"Robot:Bip01 Spine1",
+								"Robot:Bip01 Spine2",
+								"Robot:Bip01 Spine3",
+								"Robot:Bip01 Neck"
+							]
+						}
+					]
+				},
+				{
+					"Section": "Left arm",
+					"Names": [
+						{
+							"Bone name": "clavicle_l",
+							"Joint name": "Robot:Bip01 L Clavicle",
+							"Joint path": [
+								"Robot:Bip01 Pelvis",
+								"Robot:Bip01 Spine",
+								"Robot:Bip01 Spine1",
+								"Robot:Bip01 Spine2",
+								"Robot:Bip01 Spine3"
+							]
+						},
+						{
+							"Bone name": "arm_l",
+							"Joint name": "Robot:Bip01 L UpperArm",
+							"Joint path": [
+								"Robot:Bip01 Pelvis",
+								"Robot:Bip01 Spine",
+								"Robot:Bip01 Spine1",
+								"Robot:Bip01 Spine2",
+								"Robot:Bip01 Spine3",
+								"Robot:Bip01 L Clavicle"
+							]
+						},
+						{
+							"Bone name": "forearm_l",
+							"Joint name": "Robot:Bip01 L Forearm",
+							"Joint path": [
+								"Robot:Bip01 Pelvis",
+								"Robot:Bip01 Spine",
+								"Robot:Bip01 Spine1",
+								"Robot:Bip01 Spine2",
+								"Robot:Bip01 Spine3",
+								"Robot:Bip01 L Clavicle",
+								"Robot:Bip01 L UpperArm"
+							]
+						},
+						{
+							"Bone name": "hand_l",
+							"Joint name": "Robot:Bip01 L Hand",
+							"Joint path": [
+								"Robot:Bip01 Pelvis",
+								"Robot:Bip01 Spine",
+								"Robot:Bip01 Spine1",
+								"Robot:Bip01 Spine2",
+								"Robot:Bip01 Spine3",
+								"Robot:Bip01 L Clavicle",
+								"Robot:Bip01 L UpperArm",
+								"Robot:Bip01 L Forearm"
+							]
+						}
+					]
+				},
+				{
+					"Section": "Right arm",
+					"Names": [
+						{
+							"Bone name": "clavicle_r",
+							"Joint name": "Robot:Bip01 R Clavicle",
+							"Joint path": [
+								"Robot:Bip01 Pelvis",
+								"Robot:Bip01 Spine",
+								"Robot:Bip01 Spine1",
+								"Robot:Bip01 Spine2",
+								"Robot:Bip01 Spine3"
+							]
+						},
+						{
+							"Bone name": "arm_r",
+							"Joint name": "Robot:Bip01 R UpperArm",
+							"Joint path": [
+								"Robot:Bip01 Pelvis",
+								"Robot:Bip01 Spine",
+								"Robot:Bip01 Spine1",
+								"Robot:Bip01 Spine2",
+								"Robot:Bip01 Spine3",
+								"Robot:Bip01 R Clavicle"
+							]
+						},
+						{
+							"Bone name": "forearm_r",
+							"Joint name": "Robot:Bip01 R Forearm",
+							"Joint path": [
+								"Robot:Bip01 Pelvis",
+								"Robot:Bip01 Spine",
+								"Robot:Bip01 Spine1",
+								"Robot:Bip01 Spine2",
+								"Robot:Bip01 Spine3",
+								"Robot:Bip01 R Clavicle",
+								"Robot:Bip01 R UpperArm"
+							]
+						},
+						{
+							"Bone name": "hand_r",
+							"Joint name": "Robot:Bip01 R Hand",
+							"Joint path": [
+								"Robot:Bip01 Pelvis",
+								"Robot:Bip01 Spine",
+								"Robot:Bip01 Spine1",
+								"Robot:Bip01 Spine2",
+								"Robot:Bip01 Spine3",
+								"Robot:Bip01 R Clavicle",
+								"Robot:Bip01 R UpperArm",
+								"Robot:Bip01 R Forearm"
+							]
+						}
+					]
+				},
+				{
+					"Section": "Left leg",
+					"Names": [
+						{
+							"Bone name": "thigh_l",
+							"Joint name": "Robot:Bip01 L Thigh",
+							"Joint path": [
+								"Robot:Bip01 Pelvis"
+							]
+						},
+						{
+							"Bone name": "calf_l",
+							"Joint name": "Robot:Bip01 L Calf",
+							"Joint path": [
+								"Robot:Bip01 Pelvis",
+								"Robot:Bip01 L Thigh"
+							]
+						},
+						{
+							"Bone name": "foot_l",
+							"Joint name": "Robot:Bip01 L Foot",
+							"Joint path": [
+								"Robot:Bip01 Pelvis",
+								"Robot:Bip01 L Thigh",
+								"Robot:Bip01 L Calf"
+							]
+						},
+						{
+							"Bone name": "toe_l",
+							"Joint name": "Robot:Bip01 L Toe0",
+							"Joint path": [
+								"Robot:Bip01 Pelvis",
+								"Robot:Bip01 L Thigh",
+								"Robot:Bip01 L Calf",
+								"Robot:Bip01 L Foot"
+							]
+						}
+					]
+				},
+				{
+					"Section": "Right leg",
+					"Names": [
+						{
+							"Bone name": "thigh_r",
+							"Joint name": "Robot:Bip01 R Thigh",
+							"Joint path": [
+								"Robot:Bip01 Pelvis"
+							]
+						},
+						{
+							"Bone name": "calf_r",
+							"Joint name": "Robot:Bip01 R Calf",
+							"Joint path": [
+								"Robot:Bip01 Pelvis",
+								"Robot:Bip01 R Thigh"
+							]
+						},
+						{
+							"Bone name": "foot_r",
+							"Joint name": "Robot:Bip01 R Foot",
+							"Joint path": [
+								"Robot:Bip01 Pelvis",
+								"Robot:Bip01 R Thigh",
+								"Robot:Bip01 R Calf"
+							]
+						},
+						{
+							"Bone name": "toe_r",
+							"Joint name": "Robot:Bip01 R Toe0",
+							"Joint path": [
+								"Robot:Bip01 Pelvis",
+								"Robot:Bip01 R Thigh",
+								"Robot:Bip01 R Calf",
+								"Robot:Bip01 R Foot"
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

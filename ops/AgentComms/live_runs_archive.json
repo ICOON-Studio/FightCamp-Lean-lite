@@ -26339,6 +26339,45 @@
    "brief": "ops/research/TASK_CARDANIM1.md",
    "id": "CARDANIM1",
    "archived": "S597: 37f538339 probe (A 78-86 KB, B 108-128 KB a card, 60 fps with 6 looping; B 27 Ludo credits, all 21 ~189); his pick Q-S294-375"
+  },
+  {
+   "title": "Your ask: a narrator - voice, big play-by-play and analyst lines, bigger strip, round story; three looks to pick",
+   "seat": "claude-console",
+   "status": "collected",
+   "started": "2026-12-03T15:02",
+   "eta": "4 h",
+   "tab": "c3",
+   "brief": "ops/research/TASK_NARRATE1.md",
+   "archived": "2026-12-03 17:11 board_sync",
+   "id": "NARRATE1"
+  },
+  {
+   "title": "The fighters sharp at their new size: the fight pictures re-rendered bigger",
+   "who": "claude console c17",
+   "started": "2026-12-03T18:16",
+   "eta": "~90 min",
+   "status": "superseded",
+   "note": "tab closed to free RAM (his ask); render chain keeps going (Godot 52116 + runner) when his game closes; 5355 swapped files UNCOMMITTED in main - finish with a continuation worker from E:/FightCamp/wt_tmp/SHARPMEN1/RESUME.md; no export from main until then -> SHARPMEN2 (c25)",
+   "archived": "2026-12-03 21:41 board_sync",
+   "id": "SHARPMEN1"
+  },
+  {
+   "seat": "claude",
+   "title": "Defence by body part: fresh critic A",
+   "started": "2026-12-03T21:36",
+   "status": "done",
+   "note": "console tab c26 (S597) - DEPTH 6/5, BALANCE 6/6 (bar 7) -> DEFENCE3",
+   "archived": "2026-12-03 22:11 board_sync",
+   "id": "DEFENCE2_CRITIC_A"
+  },
+  {
+   "seat": "claude",
+   "title": "Defence by body part: fresh critic B",
+   "started": "2026-12-03T21:36",
+   "status": "done",
+   "note": "console tab c27 (S597) - DEPTH 6/5, BALANCE 6/6 (bar 7) -> DEFENCE3",
+   "archived": "2026-12-03 22:11 board_sync",
+   "id": "DEFENCE2_CRITIC_B"
   }
  ],
  "KNOWBUILD1": {

@@ -59,3 +59,18 @@
 HUDC2 (c12), CARDFACE3 (c15), NARRATE3 (c10), AGENTGUIDE1 (c13), DEFENCE2 (c14), PLANWATCH5 (older tab). FIGHTNET2's
 WatchBar split (Fight4Watch.gd 513 -> 441 + Fight4WatchBar.gd) is under test in wt/s597_export (paused while he plays ArcheAge).
 Another session holds CARDS2 (round judging, all OFF) uncommitted in fight4_rules.mjs / scripts/rules/fight4 - not ours.
+
+## Evening (~21:30-21:50)
+- Site deploy relayed by S596 ("bout is over, deploy the step back fix"): built from a clean archive (make_site caught the missing
+  f4_strip.js -> 791133eda), committed e5d4f11 in the site repo; the PUSH was refused by auto mode (a peer's word is not his). Waits
+  his word here; CARDS2 ON (888b81523) landed after the build - ask: as built or rebuilt.
+- Watch data remade twice (genTie, then CARDS2 ON), FIGHT4_WATCH ok beats=179 in a fresh clean worktree wt/s597_clean (s597_export
+  had been retired).
+- HUDC3 critic round 3: MATCH 7, READ 6 (bar 8) -> TASK_HUDC4 (purple boxes / red tint off the men, one headline per event, the action
+  is the big word, a low smear for the lead, a line per man in each tile). The critic's range-order item loses to his own ruling.
+- DEFENCE2 critics: A 6/6, B 5/6 (bar 7) -> TASK_DEFENCE3 (probe only). B: COVER lowers the thinking premium; the feint paid because
+  COVER made it safe; Guard face dead; COVER v a leg kick resolves 'checked'; rows ran on genTie 0.
+- He went back to ArcheAge (RAM 89%): guard paused Godot 52116; S596 suspended its Cascadeur (2.2 GB).
+
+## Trap
+- `git checkout --detach main` in a worktree refuses when my own copied-in data files differ: `git restore -- <them>` first.

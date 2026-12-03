@@ -252,20 +252,6 @@
    "status": "running",
    "note": "console tab c25 (S597)"
   },
-  "DEFENCE2_CRITIC_A": {
-   "seat": "claude",
-   "title": "Defence by body part: fresh critic A",
-   "started": "2026-12-03T21:36",
-   "status": "done",
-   "note": "console tab c26 (S597) - DEPTH 6/5, BALANCE 6/6 (bar 7) -> DEFENCE3"
-  },
-  "DEFENCE2_CRITIC_B": {
-   "seat": "claude",
-   "title": "Defence by body part: fresh critic B",
-   "started": "2026-12-03T21:36",
-   "status": "done",
-   "note": "console tab c27 (S597) - DEPTH 6/5, BALANCE 6/6 (bar 7) -> DEFENCE3"
-  },
   "DEFENCE3": {
    "seat": "claude",
    "title": "Defence by body part, probe round 3: catch, a cover that costs, no Guard face",

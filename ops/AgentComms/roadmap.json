@@ -5582,7 +5582,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-03 20:41 board_sync",
+  "updated": "2026-12-03 22:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5933,18 +5933,6 @@
     "state": "LANDED - Claude collects"
    },
    {
-    "title": "The fighters sharp at their new size: the fight pictures re-rendered bigger",
-    "who": "",
-    "started": "2026-12-03T18:16",
-    "run": "SHARPMEN1"
-   },
-   {
-    "title": "Your idea: replay a card fight in our 3D ring (phase 1: the bout file, TITLE > REPLAY A FIGHT, the 3D playback)",
-    "who": "",
-    "started": "2026-12-03T18:58",
-    "run": "REPLAY3D1"
-   },
-   {
     "title": "Fresh critic: does the ink figure belong to the painted card?",
     "who": "",
     "started": "2026-12-03T19:21",
@@ -5952,36 +5940,55 @@
     "state": "LANDED - Claude collects"
    },
    {
-    "title": "Look C .exe round 3: both men in every exchange tile (your note), the thrown-glove lead, the critic's list to 10",
-    "who": "",
-    "started": "2026-12-03T19:21",
-    "run": "HUDC3"
-   },
-   {
     "title": "Web fight page tidy: the holo at the .exe size, both men in the strip, \"Iron attacks\" once, no freeze, the thrown-glove lead",
     "who": "",
     "started": "2026-12-03T19:21",
-    "run": "NARRATE4"
+    "run": "NARRATE4",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "Game plans, round 6: a coach plan matters a lot to a novice, little to a veteran (tilt probe), then two critics",
     "who": "",
     "started": "2026-12-03T20:10",
     "run": "PLANWATCH6"
+   },
+   {
+    "title": "More punch on the hits: the bought animations cleaned in Cascadeur, reactions by damage, before/after film",
+    "who": "",
+    "started": "2026-12-03T21:36",
+    "run": "CASCREFINE1"
+   },
+   {
+    "title": "Card frame: one thin frame, art edge to edge, medallion, glow on the hit",
+    "who": "",
+    "started": "2026-12-03T21:36",
+    "run": "CARDFACE4"
+   },
+   {
+    "title": "Narrator booth words: one subject, whole chain, NEXT says what decided it",
+    "who": "",
+    "started": "2026-12-03T21:36",
+    "run": "NARRATE5"
+   },
+   {
+    "title": "Sharper fighters: finish the 1024 render chain and ship it",
+    "who": "",
+    "started": "2026-12-03T21:36",
+    "run": "SHARPMEN2"
+   },
+   {
+    "title": "Defence by body part, probe round 3: catch, a cover that costs, no Guard face",
+    "who": "",
+    "started": "2026-12-03T21:43",
+    "run": "DEFENCE3"
    }
   ],
   "next": [
    {
-    "id": "CARDFACE4",
+    "id": "HUDC4",
     "who": "console worker",
-    "title": "Cards v3 (critic 6 / 5 / 5 on v2): the target figure in a gold medallion at the card edge, the hit glowing in the painting, a shape per defence, speed as white streaks",
-    "after": "HUDC3, NARRATE4, your Q-378"
-   },
-   {
-    "id": "NARRATE5",
-    "who": "console worker",
-    "title": "The narrator booth's words (critic 6.5): one subject a headline, every defence you picked in the chain, \"NEXT: THE BELL\" on the last exchange, bigger lines",
-    "after": "his game closed"
+    "title": "The .exe fight screen round 4 (critic MATCH 7 / READ 6): nothing on the men, one headline per event, the action is the big word, a low smear for the lead",
+    "after": "CARDFACE4"
    },
    {
     "id": "REPLAY3D2",
@@ -5990,28 +5997,10 @@
     "after": "HUDC3, NARRATE4"
    },
    {
-    "id": "DEFENCE2C",
-    "who": "two fresh critics",
-    "title": "Your defence idea, measured: Cover as an answer (weaker), a feint that catches a wrong block, Check for leg kicks - two critics on depth and balance before anything is built",
-    "after": "your game closed (RAM)"
-   },
-   {
-    "id": "HUDC3",
-    "who": "console worker",
-    "title": "Look C in the .exe, round 3: the critic's list to 10 - the lead becomes a thrown glove above the heads (your mark 06), the crit moment clears the bottom, readable captions",
-    "after": "CARDFACE3"
-   },
-   {
     "id": "CARDANIM1",
     "who": "console worker",
     "title": "Your idea: animated cards - a small looping clip of the fighter on each card; 3 cards two ways (our fighter frames / the painting moves) for you to pick",
     "after": ""
-   },
-   {
-    "id": "SHARPMEN1",
-    "who": "console worker",
-    "title": "The fighters sharp at look C's size: the fight pictures re-rendered at 1024 px (today 480 px drawn 2.5x, slightly soft)",
-    "after": "HUDC1"
    },
    {
     "id": "HUDFX1",
@@ -6733,6 +6722,21 @@
   },
   "done_recently": [
    {
+    "title": "Defence by body part: fresh critic B",
+    "who": "",
+    "when": "2026-12-03"
+   },
+   {
+    "title": "Defence by body part: fresh critic A",
+    "who": "",
+    "when": "2026-12-03"
+   },
+   {
+    "title": "The fighters sharp at their new size: the fight pictures re-rendered bigger",
+    "who": "",
+    "when": "2026-12-03"
+   },
+   {
     "id": "NARRATE2",
     "who": "console worker",
     "title": "NARRATE2: narrator look A with your marks (critic 6.5)"
@@ -6776,36 +6780,6 @@
     "title": "Your turn idea tested: 5 points a turn is the only fair pace; a plain page to play it (board button)",
     "who": "",
     "when": "2026-12-03"
-   },
-   {
-    "title": "Career card fight finished: the versus page first, one set of cards, a result page that reads the card fight",
-    "who": "",
-    "when": "2026-12-02"
-   },
-   {
-    "title": "Your gym's booked bouts are fought in the card fight (fight night opens it with your boxer)",
-    "who": "",
-    "when": "2026-12-02"
-   },
-   {
-    "title": "Critic B (design and play) on kicks, wrestling and submissions, round 3",
-    "who": "",
-    "when": "2026-12-02"
-   },
-   {
-    "title": "Critic A (reads the code) on kicks, wrestling and submissions, round 3",
-    "who": "",
-    "when": "2026-12-02"
-   },
-   {
-    "title": "Kicks, wrestling and submissions, round 3: close the teep and grind holes, get the submission fighter to the ground, holds 1.0",
-    "who": "",
-    "when": "2026-12-02"
-   },
-   {
-    "title": "The .exe fight gets its sounds and the ringside + habits panels",
-    "who": "",
-    "when": "2026-12-02"
    }
   ],
   "scope_note": "S294: lean restart (E:\\FightCamp\\Lean\\docs\\RESTART_PLAN.md). Old roadmap items are parked until the weekly builds reach them.",

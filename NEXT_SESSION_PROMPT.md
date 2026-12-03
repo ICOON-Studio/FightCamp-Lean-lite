@@ -11,18 +11,21 @@ His BROTHER and FRIEND play the WEB page: https://punchers-chance-test.onrender.
 live push 60ea4a8 = v0.597.6; agent4.html = their Claude explains every move). Codes: proto/twohands/site/data/tester_codes.json labels
 owner / brother / friend (all three hashes checked against the live site). Rebuild ONLY from `git archive HEAD proto/twohands`
 (+ tester_codes.json) and make_site.py; a push restarts the server and CUTS a bout in progress - ASK HIM FIRST when he is playing.
-WAITING TO DEPLOY (his word): v0.597.7 (NARRATE4: no freeze, glove lead, full holo, both men in the strip) + the punch-then-step-back
-quick leads on agent4 (84c14ded4; his "why am not able to punch then step back").
+WAITING TO DEPLOY (his word IN THIS SESSION - a relay from another session was refused by auto mode, ~21:35): site commit e5d4f11 in
+E:/FightCamp/tmp/punchers-chance-test is built + committed, NOT pushed: v0.597.7 (NARRATE4) + the punch-then-step-back quick leads
+(84c14ded4) + f4_strip.js (make_site now copies it, 791133eda). It predates CARDS2 ON (888b81523, close rounds to generalship then
+aggression): ask him whether to push it as built or rebuild from HEAD with CARDS2.
 
 ## RUNNING / QUEUED (one worker on each fight screen at a time; he plays ArcheAge in the evening - RAM guard pauses Godot >85%)
-- RUNNING: HUDC3 (c20, .exe round 3, committed e704228c3, its critic round 3 pending), SHARPMEN1 (c17, ~3 h GPU render chain),
-  REPLAY3D1 (c18, phase 1 in 0823699 / 892c4531c / 7029de181; 3 stills wait for the GPU; its test re-run was stopped on low RAM).
-- QUEUED: CARDFACE4 (cards v3: his "card frame needs optimizing" FIRST + the critic's medallion / glow / white speed streaks) after HUDC3;
-  NARRATE5 (the booth's words, critic 6.5); REPLAY3D2 (end-panel buttons, after HUDC3); DEFENCE2C (two critics on DEFENCE2's map:
-  ops/research/defence2/CRITIC_BRIEF_A.md / _B.md, output CRITIC_A.md / CRITIC_B.md).
-- The watch data (tests/data/fightnet1_*.json) is REMADE but uncommitted until fight4_watch_test passes (queued to run when his game
-  closes). CARDS2 (the S596 session) may switch its round rule ON: then remake again (f4_two_bots base=spawn seed=4242 save=tests/data),
-  re-run fight4_watch_test, redeploy.
+- RUNNING (~21:45): CARDFACE4 (c23, his card-frame note + critic's 1-8), NARRATE5 (c24, booth words), SHARPMEN2 (c25, waits for the
+  SHARPMEN1 render chain - Godot 52116 + runner, PAUSED by the guard while he plays - then ships the 1024 pictures; until then main holds
+  5355 uncommitted files: NO export from main), DEFENCE3 (c28, node probe round 3: cut the Guard face, CATCH, COVER costs, genTie 1
+  baseline; DEFENCE2 critics 6/6 and 5/6).
+- QUEUED: HUDC4 (.exe round 4, TASK_HUDC4.md; HUDC3 critic MATCH 7 / READ 6; range order stays HIS: LONG left, CLOSE right) after
+  CARDFACE4; REPLAY3D2 (end-panel buttons, the replay test re-run + 3 stills); then export from a clean worktree (E:/FightCamp/wt/
+  s597_clean exists, seeded) once SHARPMEN2 has shipped.
+- Watch data committed twice (76279c6f8 genTie, 14bb58212 CARDS2 ON): FIGHT4_WATCH ok beats=179 same_result=true. Any rules / TUNE change
+  -> remake from a clean archive (f4_two_bots base=spawn seed=4242 save=tests/data), test in the clean worktree.
 - Board questions open: Q-S294-375 animated cards, Q-376 (answered: needs changes -> done in CARDFACE3), Q-377 narrator hold,
   Q-378 cards v2.
 
