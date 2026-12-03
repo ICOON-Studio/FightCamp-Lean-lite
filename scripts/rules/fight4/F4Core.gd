@@ -237,7 +237,7 @@ static func odds(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> Dic
 	var stop = 0
 	var how: String = ""
 	if a and not o.broken and ((a.t == "block" and a.get("zone", "") == c.zone) or a.t == "cover"):
-		stop = D.clampv(block_p(T, o) - (T.coverPen if a.t == "cover" else 0) - T.blockW * (c.w - 1) - (T.guardW * (c.w - 1) if a.get("lead", 0) else 0), 5, 95)
+		stop = D.clampv(block_p(T, o) - (T.coverPen if a.t == "cover" else 0) - T.blockW * (c.w - 1) - (T.guardW * (c.w - 1) + T.guardFade * max(0, (cur.combo.size() if cur else 1) - 1) if a.get("lead", 0) else 0), 5, 95)
 		how = "blocked"
 	elif a and ((a.t == "slip" and c.line == "straight") or (a.t == "roll" and c.line == "hook")):
 		var fp = cur.get("feintPen", 0) if cur and k == cur.k else 0
@@ -328,6 +328,13 @@ static func dist_at(G: Dictionary, j: int) -> int:
 	return d
 
 
+static func _any_rear(c: Array) -> bool:   # GUARD2: guardLead - a rear-hand punch in the combination
+	for id in c:
+		if D.CARDS[id].get("hand", "") == "rear":
+			return true
+	return false
+
+
 static func plan_legal(G: Dictionary, plan: Dictionary) -> bool:
 	var T: Dictionary = G.T
 	var k: int = G.lead
@@ -347,7 +354,7 @@ static func plan_legal(G: Dictionary, plan: Dictionary) -> bool:
 	if mv.size() != c.size() + 1 or c.size() > T.comboMax or uniq.size() != c.size() - fa:
 		return false
 	var g: int = 1 if plan.get("guard", 0) else 0
-	if g and (not T.leadGuard or c.is_empty() or f.broken or f.gm <= 0 or (T.guardP and c.size() > T.guardP)):
+	if g and (not T.leadGuard or c.is_empty() or f.broken or f.gm <= 0 or (T.guardP and c.size() > T.guardP) or (T.guardLead and _any_rear(c))):
 		return false
 	if feint and (not T.feint or c.size() < 2 or (T.feintCap and f.get("feintR", 0) >= T.feintCap)):
 		return false

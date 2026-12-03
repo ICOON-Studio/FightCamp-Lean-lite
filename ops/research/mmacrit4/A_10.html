@@ -1,0 +1,148 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>MMACRIT4 A - 10/10 ground screen</title>
+<style>
+:root{--bg:#0f1218;--pan:#161c2b;--line:#2d3a57;--txt:#e9edf5;--dim:#8d99b3;--gold:#ffc83a;--red:#ff5d5d;--blue:#5aa0ff;--grn:#3ccf7a;--org:#ff9a3c;--pur:#c58cff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;background:var(--bg);color:var(--txt);font:16px/1.3 "Segoe UI",Arial,sans-serif;overflow:hidden;position:relative}
+.top{position:absolute;left:0;top:0;width:1920px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#121726;border-bottom:1px solid var(--line)}
+.who{display:flex;gap:18px;align-items:center;width:640px}
+.who.r{justify-content:flex-end}
+.nm{font-size:26px;font-weight:700}
+.nm.b{color:var(--blue)}.nm.rd{color:var(--red)}
+.bars{display:flex;flex-direction:column;gap:5px;width:300px}
+.bar{height:10px;background:#252d42;border-radius:5px;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.bl{font-size:12px;color:var(--dim);display:flex;justify-content:space-between}
+.mid{text-align:center}
+.mid .rd2{font-size:15px;color:var(--dim)}
+.mid .sc{font-size:30px;font-weight:700;letter-spacing:2px}
+.left{position:absolute;left:24px;top:104px;width:430px;height:560px;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:18px}
+.right{position:absolute;right:24px;top:104px;width:430px;height:560px;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:18px}
+h3{font-size:14px;letter-spacing:2px;color:var(--dim);margin-bottom:10px;font-weight:600}
+.ring{position:absolute;left:478px;top:104px;width:964px;height:560px;border-radius:12px;background:radial-gradient(ellipse at 50% 60%,#2a3350 0%,#151a28 70%);border:1px solid var(--line);overflow:hidden}
+.mat{position:absolute;left:60px;right:60px;top:300px;height:200px;background:linear-gradient(#3b4466,#262d45);transform:perspective(600px) rotateX(55deg);border-radius:10px}
+.place{position:absolute;left:0;right:0;top:20px;text-align:center}
+.place b{font-size:34px;color:var(--gold);letter-spacing:1px}
+.place span{display:block;color:var(--dim);font-size:15px;margin-top:4px}
+.node{position:absolute;width:118px;height:46px;border-radius:10px;border:2px solid var(--line);background:#1d2438;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:var(--dim)}
+.node.here{border-color:var(--gold);color:#111;background:var(--gold)}
+.node.go{border-color:var(--grn);color:var(--txt)}
+.node.dng{border-color:var(--red);color:var(--txt)}
+.node.seen{border-style:dashed}
+.node small{position:absolute;bottom:-18px;font-size:11px;color:var(--dim);font-weight:400}
+.chain{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px}
+.chip{padding:3px 8px;border-radius:6px;background:#232b42;border:1px solid var(--line)}
+.chip.on{border-color:var(--gold);color:var(--gold)}
+.kv{display:flex;justify-content:space-between;font-size:15px;padding:6px 0;border-bottom:1px solid #222a40}
+.kv b{color:var(--txt)} .kv span{color:var(--dim)}
+.clock{display:flex;gap:6px;margin-top:6px}.clock i{width:40px;height:10px;border-radius:4px;background:#2a3350}.clock i.on{background:var(--org)}
+.hand{position:absolute;left:24px;right:24px;bottom:22px;height:372px;display:flex;gap:16px}
+.card{flex:1;background:var(--pan);border:2px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;position:relative}
+.card.sel{border-color:var(--gold);box-shadow:0 0 22px rgba(255,200,58,.35)}
+.card .t{font-size:22px;font-weight:700}
+.card .to{font-size:15px;color:var(--grn);margin-top:2px}
+.card .to.hold{color:var(--pur)}.card .to.up{color:var(--blue)}
+.pict{height:96px;margin:10px 0;border-radius:8px;background:#11172a;display:flex;align-items:center;justify-content:center}
+.nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center}
+.nums div{background:#1d2438;border-radius:8px;padding:6px 0}
+.nums b{display:block;font-size:22px}.nums span{font-size:11px;color:var(--dim)}
+.foot{margin-top:auto;font-size:13px;color:var(--dim);display:flex;justify-content:space-between;padding-top:8px}
+.tag{position:absolute;top:12px;right:12px;font-size:12px;padding:2px 7px;border-radius:5px;background:#2a2238;color:var(--pur)}
+.tag.pt{background:#1f3326;color:var(--grn)}
+.ctr{margin-top:8px;font-size:13px;color:#ffb3b3;background:#2a1a20;border-radius:6px;padding:5px 8px}
+.ans{display:flex;flex-direction:column;gap:8px}
+.ar{display:flex;justify-content:space-between;align-items:center;background:#1d2438;border-radius:8px;padding:9px 12px;border-left:4px solid var(--red)}
+.ar b{font-size:16px}.ar span{font-size:13px;color:var(--dim)}.ar em{font-style:normal;font-size:20px;font-weight:700;color:var(--red)}
+.note{font-size:13px;color:var(--dim);margin-top:12px}
+</style></head><body>
+<div class="top">
+  <div class="who"><div class="nm b">YOU</div><div class="bars">
+    <div class="bl"><span>HEAD 71</span><span>BODY 44</span></div><div class="bar"><i style="width:78%;background:var(--blue)"></i></div>
+    <div class="bl"><span>STAMINA 19 / 31</span><span>LEGS 40</span></div><div class="bar"><i style="width:61%;background:var(--grn)"></i></div></div></div>
+  <div class="mid"><div class="rd2">ROUND 2 &middot; EXCHANGE 6 of 10 &middot; YOU LEAD</div><div class="sc">10 - 9 &nbsp;|&nbsp; 7 : 4</div></div>
+  <div class="who r"><div class="bars">
+    <div class="bl"><span>HEAD 58</span><span>BODY 39</span></div><div class="bar"><i style="width:63%;background:var(--red)"></i></div>
+    <div class="bl"><span>STAMINA 14 / 31</span><span>LEGS 44</span></div><div class="bar"><i style="width:45%;background:var(--grn)"></i></div></div><div class="nm rd">HIM</div></div>
+</div>
+
+<div class="left">
+  <h3>THE MAP &middot; YOU ARE ON TOP</h3>
+  <div style="position:relative;height:300px">
+    <svg width="394" height="300" style="position:absolute;left:0;top:0">
+      <defs><marker id="g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#3ccf7a"/></marker>
+      <marker id="r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#ff5d5d"/></marker></defs>
+      <line x1="197" y1="150" x2="197" y2="58" stroke="#3ccf7a" stroke-width="3" marker-end="url(#g)"/>
+      <line x1="240" y1="150" x2="320" y2="70" stroke="#3ccf7a" stroke-width="3" marker-end="url(#g)"/>
+      <line x1="160" y1="165" x2="90" y2="225" stroke="#ff5d5d" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#r)"/>
+      <line x1="230" y1="170" x2="310" y2="230" stroke="#ff5d5d" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#r)"/>
+      <line x1="80" y1="140" x2="140" y2="150" stroke="#55607a" stroke-width="2"/>
+    </svg>
+    <div class="node go" style="left:138px;top:10px">Mount</div>
+    <div class="node go" style="left:270px;top:24px">Back</div>
+    <div class="node here" style="left:138px;top:128px">Side Control</div>
+    <div class="node seen" style="left:4px;top:116px">Guard<small>been here: +1</small></div>
+    <div class="node dng" style="left:20px;top:226px">Half Guard</div>
+    <div class="node dng" style="left:270px;top:226px">Turtle</div>
+  </div>
+  <div class="note" style="margin-top:0">Green: where your ways go. Red, dashed: where his ways take it.</div>
+  <h3 style="margin-top:16px">THIS TIME DOWN</h3>
+  <div class="chain"><span class="chip">Takedown &middot; Guard</span>&rarr;<span class="chip">Pass &middot; Half</span>&rarr;<span class="chip on">Pass &middot; Side</span></div>
+  <div class="kv" style="margin-top:12px"><span>Your strikes from here</span><b>1 a lead &middot; hit +0 &middot; dmg x0.9</b></div>
+  <div class="kv"><span>Referee stands you up</span><b>2 quiet of 5</b></div>
+  <div class="clock"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+</div>
+
+<div class="ring">
+  <div class="place"><b>SIDE CONTROL</b><span>you on top</span></div>
+  <div class="mat"></div>
+  <svg width="964" height="560" style="position:absolute;left:0;top:0">
+    <g fill="#c7d0e6" opacity=".9">
+      <ellipse cx="420" cy="430" rx="150" ry="26" fill="#2b3555"/>
+      <ellipse cx="560" cy="398" rx="130" ry="28" fill="#5aa0ff" opacity=".55"/>
+      <circle cx="680" cy="392" r="22" fill="#5aa0ff" opacity=".8"/>
+      <circle cx="285" cy="425" r="21" fill="#ff5d5d" opacity=".75"/>
+    </g>
+  </svg>
+</div>
+
+<div class="right">
+  <h3>HIS WAYS AGAINST YOU (WHEN HE LEADS)</h3>
+  <div class="ans">
+    <div class="ar"><div><b>Recover Guard</b><br><span>&rarr; Half Guard &middot; crit: Guard</span></div><em>46%</em></div>
+    <div class="ar"><div><b>Turtle Up</b><br><span>&rarr; Turtle &middot; he has wrestling 5+</span></div><em>60%</em></div>
+    <div class="ar"><div><b>Frame</b><br><span>next turn his exits +35, your ways -15</span></div><em>72%</em></div>
+  </div>
+  <h3 style="margin-top:22px">HE ANSWERS YOUR WAY WITH</h3>
+  <div class="ans">
+    <div class="ar" style="border-left-color:var(--org)"><div><b>Knee In</b><br><span>against Mount &rarr; he gets Half Guard</span></div><em style="color:var(--org)">38%</em></div>
+    <div class="ar" style="border-left-color:var(--org)"><div><b>Defend</b><br><span>stops it, he takes the lead</span></div><em style="color:var(--org)">35%</em></div>
+  </div>
+</div>
+
+<div class="hand">
+  <div class="card sel"><span class="tag pt">+2 pts</span><div class="t">Mount</div><div class="to">&rarr; Mount &middot; then 1 strike (x1.35)</div>
+    <div class="pict"><svg width="150" height="80"><line x1="20" y1="60" x2="130" y2="60" stroke="#8d99b3" stroke-width="4"/><circle cx="125" cy="55" r="7" fill="#ff5d5d"/><line x1="60" y1="60" x2="80" y2="30" stroke="#5aa0ff" stroke-width="4"/><line x1="80" y1="30" x2="100" y2="60" stroke="#5aa0ff" stroke-width="4"/><circle cx="80" cy="22" r="7" fill="#5aa0ff"/></svg></div>
+    <div class="nums"><div><b>50%</b><span>WORKS</span></div><div><b>15%</b><span>CRIT</span></div><div><b>2</b><span>STAMINA</span></div></div>
+    <div class="ctr">his Defend stops it 35% &middot; Knee In 38%</div>
+    <div class="foot"><span>fail: you keep the lead</span><span>Mount is new: no +1</span></div></div>
+  <div class="card"><span class="tag">HOLD</span><div class="t">Arm Lock</div><div class="to hold">&rarr; a hold, lock 1 of 4</div>
+    <div class="pict"><svg width="150" height="80"><line x1="20" y1="60" x2="130" y2="60" stroke="#8d99b3" stroke-width="4"/><circle cx="40" cy="55" r="7" fill="#ff5d5d"/><line x1="45" y1="55" x2="90" y2="30" stroke="#ff5d5d" stroke-width="4"/><line x1="70" y1="45" x2="110" y2="58" stroke="#5aa0ff" stroke-width="4"/><circle cx="112" cy="50" r="7" fill="#5aa0ff"/></svg></div>
+    <div class="nums"><div><b>56%</b><span>WORKS</span></div><div><b>16%</b><span>CRIT</span></div><div><b>2</b><span>STAMINA</span></div></div>
+    <div class="ctr">fail: you drop to Half Guard</div>
+    <div class="foot"><span>he escapes ~45% at lock 1</span><span>+1 pt</span></div></div>
+  <div class="card"><span class="tag pt">+2 pts</span><div class="t">Take the Back</div><div class="to">&rarr; Back &middot; crit: lock on a choke</div>
+    <div class="pict"><svg width="150" height="80"><line x1="20" y1="60" x2="130" y2="60" stroke="#8d99b3" stroke-width="4"/><line x1="55" y1="58" x2="95" y2="40" stroke="#ff5d5d" stroke-width="5"/><circle cx="100" cy="36" r="7" fill="#ff5d5d"/><line x1="50" y1="48" x2="92" y2="28" stroke="#5aa0ff" stroke-width="4"/><circle cx="96" cy="22" r="7" fill="#5aa0ff"/></svg></div>
+    <div class="nums"><div><b>38%</b><span>WORKS</span></div><div><b>16%</b><span>CRIT</span></div><div><b>2</b><span>STAMINA</span></div></div>
+    <div class="ctr">his Defend stops it 35%</div>
+    <div class="foot"><span>jiu-jitsu 6+ card</span><span>Back is new: no +1</span></div></div>
+  <div class="card"><div class="t">Elbow</div><div class="to" style="color:var(--org)">strike &middot; stays in Side</div>
+    <div class="pict"><svg width="150" height="80"><line x1="20" y1="60" x2="130" y2="60" stroke="#8d99b3" stroke-width="4"/><circle cx="50" cy="55" r="7" fill="#ff5d5d"/><line x1="70" y1="25" x2="58" y2="50" stroke="#ffc83a" stroke-width="5"/><circle cx="78" cy="20" r="7" fill="#5aa0ff"/></svg></div>
+    <div class="nums"><div><b>70%</b><span>HIT</span></div><div><b>14%</b><span>CRIT</span></div><div><b>5</b><span>DAMAGE</span></div></div>
+    <div class="ctr">Block high stops it 85%</div>
+    <div class="foot"><span>scores the control point</span><span>1 stamina</span></div></div>
+  <div class="card" style="opacity:.55"><div class="t">Pass</div><div class="to" style="color:var(--dim)">not from here</div>
+    <div class="pict"></div>
+    <div class="nums"><div><b>-</b><span>WORKS</span></div><div><b>-</b><span>CRIT</span></div><div><b>-</b><span>STAMINA</span></div></div>
+    <div class="foot"><span>you are past his legs</span><span></span></div></div>
+</div>
+</body></html>

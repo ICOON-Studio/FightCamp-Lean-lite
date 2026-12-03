@@ -1,0 +1,18 @@
+# node proto/grapplemap/graph_stats.mjs (S596 GRAPPLEMAP2) - counts only; the full tag list and position names stay out of the repo
+GRAPPLEMAP WHOLE DATABASE (sha256 734c5af03958f7384af1c09b18bf06500748a8c505573e5be9a48174ddcfb74e)
+named positions 601, unnamed nodes (transition ends with no named pose) 1056, nodes 1657
+transitions 1485 (frames 7722), with an unnamed end 1065
+transitions marked bidirectional 38; properties seen: top, bottom, detailed, bidirectional, sweep, transitive
+tags 161 distinct, 2312 uses
+WAYS OUT a node: mean 0.92, median 0, max 14; dead ends (0 ways out) 854
+  histogram 0:854 1:425 2:218 3:80 4:35 5:22 6:13 7:3 8:2 9:1 10+:4
+CONNECTED PARTS (either direction) 212: largest 250 nodes (15.1%), next 249, 176, 68, 59, 40
+STRONGLY CONNECTED (you can get back where you were) 1603 parts: largest 7 nodes (0.4%)
+
+CUT RULE (our position <- GrappleMap tags that exist in the file): back <- back/seatbelt/lower_back_control/crab_ride/rear_naked_choke | mount <- mount/s_mount/three_quarter_mount | side <- side_control/north_south/knee_on_belly/twister_side/judo_side/crucifix/side_ctrl | half <- half_guard/deep_half/z_guard/lockdown/quarter_guard/dogfight/knee_shield/reverse_half | turtle <- turtle/all_fours/bottom_kneeling | guard <- full_guard/closed_guard/butterfly/rubber_guard/x_guard/spider_guard/slx/50_50/octopus/inverted_guard/engaged_butterfly/leg_over_shoulder/bottom_supine/bottom_seated | shot <- single_leg_takedown/double_leg_takedown/ankle_pick/knee_pick/sprawl | clinch <- collar_tie/underhook/overhook/top_underhook/bottom_underhook/whizzer/two_on_one/body_lock/top_double_unders/bottom_double_unders/arm_drag/headlock/irish_collar | stand <- standing/footsies
+GrappleMap named positions per our position: guard 213, half 86, side 71, (no tag of ours) 53, back 42, clinch 34, shot 28, stand 27, mount 24, turtle 23
+ways from a position of ours (followed through unnamed nodes): 460; inside one of our positions 304, to a position with no tag of ours 18, submissions 32
+BETWEEN OUR POSITIONS (ways) guard -> half 9, half -> guard 9, guard -> side 8, clinch -> stand 6, side -> guard 5, turtle -> back 5, half -> side 4, guard -> clinch 4, guard -> mount 4, side -> back 3, half -> shot 3, stand -> clinch 3, guard -> back 3, side -> half 3, clinch -> guard 3, half -> turtle 2, guard -> stand 2, stand -> shot 2, clinch -> shot 2, side -> mount 2, mount -> guard 2, stand -> guard 2, back -> guard 2, side -> turtle 1, half -> clinch 1, shot -> side 1, clinch -> side 1, clinch -> back 1, shot -> turtle 1, mount -> stand 1, turtle -> shot 1, back -> turtle 1, side -> stand 1, side -> shot 1, guard -> turtle 1, turtle -> guard 1, turtle -> side 1, stand -> side 1, clinch -> turtle 1, back -> clinch 1, half -> mount 1
+OUR POSITIONS: where each leads in GrappleMap side -> back/guard/turtle/mount/half/stand/shot | clinch -> stand/side/shot/back/turtle/guard | half -> side/turtle/guard/clinch/shot/mount | guard -> half/stand/side/clinch/back/mount/turtle | stand -> shot/clinch/guard/side | shot -> side/turtle | mount -> stand/guard | turtle -> shot/back/guard/side | back -> turtle/guard/clinch
+SUBMISSIONS BY WHERE THEY START (ways) guard omoplata 6, back rear_naked_choke 4, side darce 3, guard triangle 3, side kimura 2, guard armbar 2, turtle darce 1, half kimura 1, side knee_bar 1, half guillotine 1, half knee_bar 1, side arm_triangle 1, turtle kimura 1, shot guillotine 1, back kimura 1, guard arm_triangle 1, clinch kimura 1, shot kimura 1
+strikes in the file: transitions tagged with a strike 0 (the tag "kick" is used 3 times: a leg push in guard work, not a strike)

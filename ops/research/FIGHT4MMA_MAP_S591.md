@@ -217,6 +217,25 @@ the result page, "What is still not right".
 | STAND UP FROM GUARD | a striker on top stands -> the guard player pulls again | Stand Up gives up the lead | 0.39 a bout |
 | THE CLINCH AT 3 | more clinch exchanges -> more Pummels / Body Locks | the referee at 3; Body Lock needs 2 ties | Body Locks 0.05 a bout, longest clinch 3, Wrestler 57.1% |
 
+
+## 13. Map of positions (S596, GRAPPLEMAP2 - switch `TUNE.map`, preset `MAP_TUNE` in `proto/twohands/core/fight4m_map.mjs`)
+The owner, 3 Dec: "maybe this can help for structuring card moves https://eel.is/GrappleMap/index.html", "maybe if they are
+interact". The ground is no longer three rungs: it is six places, each with a top man and a bottom man, and the cards in your
+hand are the ways out of the place you are in. The full cut, the 35 ways with their odds and skill gates, and what GrappleMap
+gave: `ops/research/s596_grapplemap/CUT_GRAPH.md`. Measured: `docs/GRAPPLEMAP2_RESULT.md`.
+- Places: Guard, Half Guard, Side Control, Mount, Back, Turtle (old rungs: Guard 0, Side 1, Mount 2; Half sits at 0, Turtle
+  at 1, Back at 2 for the rules that still read a rung). Each place sets the ground strike numbers (Guard -8 to hit, x0.7
+  damage ... Mount +10, x1.35) and how many strikes a combination (1 in Guard / Half / Side, 2 in Mount / Back / Turtle).
+- The hand: the ways of your place and role, dealt by skill (jiu-jitsu 6+: Take the Back from Side, Mount from Half;
+  wrestling 5+: Turtle Up; wrestling 6+: Get Up from under Side / Half / the Back). Every man has 2+ ways everywhere.
+- New cards (map only): Mount, Take the Back, Recover Guard, Bridge, Turtle Up, Turn In, Sit to Guard, Rear Choke, Front Choke.
+  Get Up now only stands up (back to Guard is Recover Guard).
+- A way that works moves you and may be followed by one strike from the new place; it scores for the judges (pass 1, Mount /
+  Back / reversal 2, Turn In 1). A way that fails on its own dice keeps the lead; one stopped by his Defend gives him the lead.
+- Stand Up from Guard: 25 harder, his Defend can stop it, a failed one opens his scramble.
+- Caps: stamina on every way, the referee's stand-up, the bell, +1 cost to go back to a place already visited this time down.
+- Standing, the clinch and the hold race: unchanged from revision 4.
+
 ## Prior research named in the brief, and what each gave
 
 S587 (a lever moves a style only when it changes what a stamina point buys): the Escape / Squeeze numbers and the Body Shot

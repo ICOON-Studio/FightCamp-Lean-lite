@@ -9,6 +9,7 @@ export const RUNG_N = ['Guard', 'Side', 'Mount'];
 export const CRIT_MUL = [0, 1.5, 1.75, 2], CHIP = [0, 1, 2, 4];
 // the cards, kits, TUNE and fighters live in fight4m_data.mjs (S596 split); re-exported here
 import { CARDS, BASICS, STYLES, TUNE, POOL } from './fight4m_data.mjs';
+import { mapAllows, mapMove, wayMod, revisit, nodeOf, enter, NODE_OF_RUNG, NODES, chainWay, chainWayAny } from './fight4m_map.mjs'; // S596 GRAPPLEMAP2
 export { CARDS, BASICS, STYLES, TUNE, POOL };
 export function rngOf(seed) { let s = Math.imul((seed >>> 0) ^ 0x9e3779b9, 2654435761) >>> 0 || 1; s ^= s >>> 15; s = Math.imul(s, 0x85ebca6b) >>> 0 || 1;
   return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
@@ -28,7 +29,7 @@ export const canFake = (f) => !!TUNE.fakeShot && f.a.wrestle >= (TUNE.wrestGate 
 export const posOf = (G, k) => (G.hold ? 'hold' : G.pos === 'ground' ? (G.top === k ? 'top' : 'bot') : G.pos);
 export const tiesFor = (G, k) => (G.pos === 'clinch' && TUNE.clinchTies ? (k === 0 ? G.ties : -G.ties) : 0);
 const shiftTies = (G, k, delta) => { G.ties = clamp((G.ties || 0) + (k === 0 ? delta : -delta), -2, 2); };
-export const cardCost = (G, k, id) => (id === 'out' && tiesFor(G, k) > 0 ? 0 : CARDS[id].cost);
+export const cardCost = (G, k, id) => (id === 'out' && tiesFor(G, k) > 0 ? 0 : CARDS[id].cost + (TUNE.map && G.pos === 'ground' && CARDS[id].g ? revisit(G, k, id) : 0));
 export const blockP = (f) => clamp(TUNE.block0 + TUNE.blockD * f.a.defence, 5, 95);
 export const checkP = (f) => clamp(TUNE.check0 + TUNE.checkD * f.a.kick, 5, 95);
 export const catchP = (f) => clamp(TUNE.catch0 + TUNE.catchD * f.a.wrestle, 5, 95);
@@ -54,6 +55,7 @@ export function newGame(a, b, seed = 1) { const r = rngOf(seed), f = [mkF(a), mk
 export function canPlay(G, k, id, d = dist(G), asAns = false) { const c = CARDS[id], f = G.f[k], P = posOf(G, k);
   if (!f.list.includes(id) || (c.sw && !TUNE[c.sw]) || !c.at.includes(P)) return false;
   if (c.ans || (id === 'tie' && !TUNE.tieLead) || (id === 'out' && !TUNE.outLead) || (id === 'rise' && !TUNE.riseCard) || (id === 'lock' && (!TUNE.bodyLock || tiesFor(G, k) < (TUNE.lockNeed || 1)))) return false;
+  if (TUNE.map && (P === 'top' || P === 'bot')) return !(gated(f, id) && !asAns) && !(id === 'gbody' && !TUNE.gBody) && mapAllows(G, k, id, asAns);
   if ((gated(f, id) && !asAns) || (id === 'gbody' && !TUNE.gBody) || (id === 'rise' && TUNE.riseGuard && G.rung !== 0)) return false;
   if (id === 'sweep' && TUNE.sweepFramed) { if (!(G.framed > 0)) return false; if (P === 'bot') return true; }
   if (id === 'pummel' && (!TUNE.clinchTies || tiesFor(G, k) >= 2)) return false;
@@ -77,7 +79,7 @@ export function odds(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c =
   if (c.line === 'kick') { add(hp, 'Kicking', T.kickSk * ((f.a.kick ?? 5) - 5)); add(hp, 'his legs are hurt', hurtLegs(f) ? -T.legHit : 0); }
   if (P === 'clinch' && (c.line === 'hook' || c.line === 'up')) add(hp, 'in the clinch', -T.dirty);
   if (P === 'clinch' && c.line === 'knee' && T.clinchTies) add(hp, 'the ties', T.tieKnee * tiesFor(G, k));
-  if (P === 'top') { add(hp, RUNG_N[G.rung], T.rungHit[G.rung]); if (G.framed > 0) add(hp, 'his frame', -T.frameHit); }
+  if (P === 'top') { if (T.map) add(hp, NODES[nodeOf(G)].n, NODES[nodeOf(G)].hit); else add(hp, RUNG_N[G.rung], T.rungHit[G.rung]); if (G.framed > 0) add(hp, 'his frame', -T.frameHit); }
   add(cp, c.n, c.crit); add(cp, 'Timing', T.timCrit * (f.a.timing - 5)); add(cp, 'his Chin', c.zone === 'head' ? -T.chinCrit * (o.a.chin - 5) : 0);
   add(cp, 'at full reach', P === 'stand' && c.line === 'straight' && d === fullReach(f, c) ? T.sweet : 0); add(cp, 'behind the jab', ctx.prevJab ? T.cJab : 0); add(cp, 'after the body shot', ctx.bodyHit && c.zone === 'head' ? T.cBody : 0);
   add(cp, 'counter', ctx.counter ? T.cCounter : 0);
@@ -88,7 +90,7 @@ export function odds(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c =
   add(cp, 'he moved into it', wrong ? T.cWrong : 0); add(cp, 'the press', ctx.press ? T.cPress : 0); add(cp, 'he holds the kick', ctx.caught ? T.cCounter : 0);
   const jam = P === 'stand' && c.line === 'kick' && d < Math.min(...c.reach);
   const hit = clamp(hp.reduce((t, p) => t + p[1], 0), 5, 95), crit = jam ? 0 : clamp(cp.reduce((t, p) => t + p[1], 0), 0, Math.min(60, hit));
-  let dmg = dmgOf(f, c) + (wrong ? T.wrongDmg : 0); if (P === 'top') dmg = Math.round(dmg * T.rungDmg[G.rung]); if (jam) dmg = T.jamDmg;
+  let dmg = dmgOf(f, c) + (wrong ? T.wrongDmg : 0); if (P === 'top') dmg = Math.round(dmg * (T.map ? NODES[nodeOf(G)].dmg : T.rungDmg[G.rung])); if (jam) dmg = T.jamDmg;
   const critDmg = Math.round(dmg * (CRIT_MUL[c.w] + 0.05 * (f.a.power - 5)));
   let stop = 0, how = '';
   const blocksZone = a && !o.broken && ((a.t === 'block' && (a.zone === c.zone || (T.mergeCheck && a.zone === 'body' && c.zone === 'legs'))) || a.t === 'cover');
@@ -98,7 +100,7 @@ export function odds(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c =
   return { hit, crit, dmg, critDmg, stop, how, wrong, jam, reach: P !== 'stand' || reaches(f, c, d) || jam, parts: { hit: hp, crit: cp } }; }
 // THE NUMBERS ON A GRAPPLE CARD: p = it works, crit = it works better, stop = his Defend
 export function godds(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c = CARDS[id], T = TUNE, a = ctx.def, pp = [], d = ctx.d ?? dist(G);
-  const shrimp = c.g === 'esc' && G.rung > 0;
+  const shrimp = (c.g === 'esc' && G.rung > 0) || !!c.mx;
   const add = (label, v) => { if (v) pp.push([label, v]); }, me = shrimp ? Math.max(f.a.wrestle, f.a.bjj) : skillOf(f, c), him = shrimp ? Math.max(o.a.wrestle, o.a.bjj) : skillOf(o, c);
   add(c.n, c.base); if (c.g !== 'rise' && c.g !== 'out') add(c.sk === 'bjj' || (shrimp && f.a.bjj > f.a.wrestle) ? 'Jiu-jitsu' : 'Wrestling', T.gSk * (me - him));
   if (c.g === 'sub' && me < 5) add('novice sub', 6 * (me - 5));
@@ -107,14 +109,15 @@ export function godds(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c 
   if (c.g === 'trip' && T.clinchTies) add('the ties', T.tieTrip * tiesFor(G, k));
   if (c.g === 'lock') add('the ties', T.lockTie * tiesFor(G, k)); if (c.g === 'shot' && a && a.t === 'kneeshot' && a.missed) add('he is on one leg', T.kneeShotMiss);
   if (c.g === 'out' && tiesFor(G, k) > 0) add('the ties', 15); if (c.g === 'out' && tiesFor(G, k) < 0) add('his ties', T.outAgainst ? T.outAgainst * tiesFor(G, k) : 0);
-  if (c.g === 'esc') { add('from ' + RUNG_N[G.rung], [8, -12, -20][G.rung]); if (G.framed > 0) add('framed', T.frameEsc); }
+  if (T.map && G.pos === 'ground') add('from ' + nodeOf(G), wayMod(G, k, id)); else if (c.g === 'esc') add('from ' + RUNG_N[G.rung], [8, -12, -20][G.rung]);
+  if ((c.g === 'esc' || (T.map && ['rguard', 'turnin', 'bridge', 'turtle', 'sitg'].includes(id))) && G.framed > 0) add('framed', T.frameEsc);
   if ((c.g === 'sweep' || id === 'gsub') && G.framed > 0) add('framed', Math.round(T.frameEsc * 0.75));
   if (c.g === 'pass' && G.framed > 0) add('his frame', -T.framePass);
   if (c.g === 'squeeze' && G.cur && G.cur.stackFailed) add('stacked in', T.stackFailPen);
   if (c.g === 'pull' && sureP(f)) add('he sits to his back', 100);
   const p = clamp(pp.reduce((t, x) => t + x[1], 0), 5, 95), crit = c.g === 'pull' && sureP(f) ? 0 : clamp(10 + 3 * (me - 5), 0, p);
   let stop = 0; const g0 = c.g === 'squeeze' ? T.holdGrd0 : T.grd0;
-  if (a && a.t === 'grd' && c.g !== 'rise' && !(c.g === 'out' && tiesFor(G, k) > 0)) {
+  if (a && a.t === 'grd' && (c.g !== 'rise' || (T.map && T.riseDef)) && !(c.g === 'out' && tiesFor(G, k) > 0)) {
     const pen = (c.g === 'out' ? T.outGrdPen : 0) + (c.g === 'esc' ? T.escGrdPen : 0) + (c.g === 'frame' ? T.frameGrdPen : 0) + (G.pos === 'ground' && posOf(G, k) === 'bot' && G.framed > 0 ? T.frameStop : 0);
     stop = clamp(g0 + T.grdD * him - T.grdA * (me - 5) - pen, 5, 90);
   }
@@ -130,8 +133,10 @@ export const maxMoves = (f) => (TUNE.legSlowLead && hurtLegs(f) ? Math.min(1, TU
 export function planLegal(G, plan) { const k = G.lead, f = G.f[k]; if (G.phase !== 'lead') return false; const c = plan.combo, mv = mvOf(plan), nm = mv.reduce((t, x) => t + x.length, 0), P = posOf(G, k);
   if (mv.length !== c.length + 1 || new Set(c).size !== c.length) return false;
   if (c.length > (P === 'stand' ? TUNE.comboMax : P === 'hold' ? 1 : TUNE.gComboMax)) return false;
-  if (c.some((id, i) => endsCombo(f, id, i) && i !== c.length - 1) || (TUNE.kickOpen && c.filter((id) => CARDS[id].line === 'kick').length > 1)) return false;
+  if (c.some((id, i) => endsCombo(f, id, i) && i !== c.length - 1 && !(chainWay(G, k, id) && !isG(c[i + 1]))) || (TUNE.kickOpen && c.filter((id) => CARDS[id].line === 'kick').length > 1)) return false;
   if (P !== 'stand' && nm) return false;
+  if (TUNE.map && TUNE.gStrikeMax && G.pos === 'ground' && c.filter((id) => !isG(id)).length > (NODES[nodeOf(G)].sx || TUNE.gStrikeMax)) return false;
+  if (TUNE.map && TUNE.cStrikeMax && G.pos === 'clinch' && c.filter((id) => !isG(id)).length > TUNE.cStrikeMax) return false;
   const g = plan.guard ? 1 : 0, h = plan.hips ? 1 : 0, fk = plan.fake ? 1 : 0; if (g + h + fk > 1) return false;
   if (fk && (P !== 'stand' || !canFake(f) || c.length !== 1 || isG(c[0]) || CARDS[c[0]].line === 'kick')) return false;
   if (g && (P !== 'stand' || !TUNE.leadGuard || !c.length || f.broken || f.gm <= 0 || (TUNE.guardP && c.length > TUNE.guardP) || c.some(isG))) return false;
@@ -148,7 +153,7 @@ function move(G, k, step) { const s = k === 0 ? 1 : -1; if (step === 'in') G.x[k
 export const setRange = (G, d) => { const m = Math.floor((RING - d) / 2); G.x = [m, m + d]; };
 function countLeadOffers(G, k) {
   const f = G.f[k], P = posOf(G, k), st0 = f.st, d0 = dist(G);
-  if (P !== 'stand') { for (const id of f.list) if (canPlay(G, k, id, d0) && cardCost(G, k, id) <= st0) stat(G, 'offer_' + id); return; }
+  if (P !== 'stand') { for (const id of f.list) if (canPlay(G, k, id, d0) && cardCost(G, k, id) <= st0) { stat(G, 'offer_' + id); if (TUNE.map && G.pos === 'ground' && CARDS[id].g) stat(G, 'mo_' + nodeOf(G) + '_' + (G.top === k ? 'T' : 'B') + '_' + id); } return; }
   const M = maxMoves(f), room0 = k === 0 ? G.x[0] : RING - 1 - G.x[1], minC = new Map([[d0, 0]]);
   const addD = (d, c) => { if (c <= M && (!minC.has(d) || c < minC.get(d))) minC.set(d, c); };
   if (M >= 1) { if (d0 > 1) addD(d0 - 1, 1); if (room0 > 0 && d0 < 4) addD(d0 + 1, 1); }
@@ -209,8 +214,8 @@ export function setAnswer(G, ans) { const cur = G.cur, o = 1 - cur.k, f = G.f[o]
 function knockdown(G, k) { const o = G.f[1 - k], cur = G.cur; G.kds[k]++; G.kdR[k]++; o.covered = 1; cur.kd = k; cur.ended = 'kd'; stat(G, 'kd'); say(G, 'KNOCKDOWN: ' + o.n + ' is down', { kd: 1, k });
   if (G.kds[k] >= TUNE.kdWin) { end(G, k, TUNE.kdWin + ' knockdowns'); return; }
   if (TUNE.grapple && TUNE.kdFollow && G.pos === 'stand') openWindow(G, k, 'follow', [{ t: 'follow' }, { t: 'letup' }]); }
-function end(G, k, how) { G.over = true; G.winner = k; G.how = how; if (G.cur) G.cur.ended = 'ko'; say(G, G.f[k].n + ' wins by ' + how, { end: 1 }); }
-function score(G, k, pt) { G.roundDealt[k] += pt; G.pts[k] += pt; }
+function end(G, k, how) { stat(G, 'endAt_' + (G.cur ? G.cur.pos0 : G.pos) + '_' + G.f[k].style); G.over = true; G.winner = k; G.how = how; if (G.cur) G.cur.ended = 'ko'; say(G, G.f[k].n + ' wins by ' + how, { end: 1 }); }
+function score(G, k, pt) { G.roundDealt[k] += pt; G.pts[k] += pt; stat(G, 'pts_' + G.f[k].style + '_' + posOf(G, k), pt); }
 // one strike, dice in view
 function punch(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c = CARDS[id], cur = G.cur, me = k === cur.k ? 'L' : 'D';
   const od = odds(G, k, id, { ...ctx, ...(k !== cur.k && cur.guard && !ctx.counter && !ctx.def ? { def: { t: 'cover', lead: 1 } } : {}), prevJab: cur.prevJab[k], bodyHit: cur.bodyHit[k] });
@@ -242,7 +247,7 @@ function punch(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c = CARDS
   if (res === 'hit' || res === 'crit' || (res === 'jammed' && dealt > 0)) { if (o.head <= 0 || o.body <= 0 || o.legs <= 0) end(G, k, o.head <= 0 ? 'knockout' : o.body <= 0 ? 'body shot' : 'legs');
     else if (res === 'crit' && c.zone === 'head' && hurtHead(o) && c.w > 1) { const hold = TUNE.kdChin * o.a.chin, r = roll(G); if (r <= hold) stat(G, 'chinHeld'); else knockdown(G, k); } }
   return res; }
-const toGround = (G, top, rung) => { if (G.pos === 'clinch') endClinchRun(G); G.pos = 'ground'; G.top = top; G.rung = rung; G.ties = 0; G.framed = 0; G.gRun = 0; G.quiet = 0; G.clEx = 0; G.clRun = 0; setRange(G, 1); };
+const toGround = (G, top, rung) => { if (G.pos === 'clinch') endClinchRun(G); G.pos = 'ground'; G.top = top; G.rung = rung; G.ties = 0; G.framed = 0; G.gRun = 0; G.quiet = 0; G.clEx = 0; G.clRun = 0; setRange(G, 1); if (TUNE.map) { G.visit = ''; G.gChain = 0; enter(G, NODE_OF_RUNG[rung], top); } };
 // one grapple card, dice in view
 function kneeTheShot(G, k) { const cur = G.cur, o = 1 - k, f = G.f[o], fk = G.f[k], ans = cur.k === k ? cur.ans : (cur.kneeR = {}), p = clamp(TUNE.kneeShot0 + TUNE.gSk * ((f.a.kick ?? 5) - fk.a.wrestle) - (f.st <= TUNE.tired ? TUNE.tiredHit : 0), 5, 95), r = roll(G); stat(G, 'kneeShotTry');
   if (r > p) { ans.missed = 1; stat(G, 'kneeShotMiss'); say(G, f.n + ' throws the knee and misses: he is on one leg', { note: 1, k: o }); return false; }
@@ -253,10 +258,11 @@ function grapple(G, k, id) { const f = G.f[k], o = 1 - k, c = CARDS[id], cur = G
   const od = godds(G, k, id, { def: cur.ans });
   let res; if (!od.reach) res = 'short'; else if (c.g === 'pull' && sureP(f) > 1) res = 'won'; else if (od.stop === 100 && cur.ans && cur.ans.stepped) res = 'stopped'; else if (c.g === 'pull' && sureP(f)) res = 'won';
   else { const r = od.stop ? roll(G) : 0; if (od.stop && r <= od.stop) res = 'stopped'; else { const r2 = roll(G); res = r2 <= od.crit ? 'crit' : r2 <= od.p ? 'won' : 'failed'; } }
-  stat(G, 'g_' + c.g + '_' + res); cur.thrown.push({ k, id, res }); cur.lastLead = res;
+  stat(G, 'g_' + c.g + '_' + res); cur.thrown.push({ k, id, res }); cur.lastLead = res; if (TUNE.map && G.pos === 'ground') stat(G, 'mw_' + nodeOf(G) + '_' + (G.top === k ? 'T' : 'B') + '_' + id + '_' + (res === 'crit' ? 'won' : res));
   say(G, f.n + "'s " + c.n + ': ' + res.toUpperCase(), { g: 1, k, id, res });
   if (res === 'won' || res === 'crit') { const cr = res === 'crit'; cur.gwin = k;
-    if (c.g === 'shot' || c.g === 'trip' || c.g === 'lock') { toGround(G, k, cr || c.g === 'lock' ? 1 : 0); score(G, k, TUNE.tdPt); stat(G, 'td'); stat(G, 'tdBy_' + f.style + '_' + c.g); if (c.g === 'lock') stat(G, 'lockTd'); }
+    if (TUNE.map && G.pos === 'ground' && mapMove(G, k, id, cr, { stat, score, setRange })) { cur.mapMoved = 1; }
+    else if (c.g === 'shot' || c.g === 'trip' || c.g === 'lock') { toGround(G, k, cr || c.g === 'lock' ? 1 : 0); score(G, k, TUNE.tdPt); stat(G, 'td'); stat(G, 'tdBy_' + f.style + '_' + c.g); if (c.g === 'lock') stat(G, 'lockTd'); }
     else if (c.g === 'tie') { G.pos = 'clinch'; G.clEx = 0; G.clRun = 0; G.ties = 0; if (TUNE.clinchTies) shiftTies(G, k, cr ? 2 : 1); setRange(G, 1); stat(G, 'clinchIn'); }
     else if (c.g === 'pummel') { if (tiesFor(G, k) <= 0) score(G, k, 1); shiftTies(G, k, cr ? 2 : 1); stat(G, 'pummeled'); }
     else if (c.g === 'out') { endClinchRun(G); G.pos = 'stand'; G.ties = 0; setRange(G, 2); }
@@ -264,20 +270,20 @@ function grapple(G, k, id) { const f = G.f[k], o = 1 - k, c = CARDS[id], cur = G
     else if (c.g === 'pass') { G.rung = Math.min(2, G.rung + (cr ? 2 : 1)); G.framed = 0; score(G, k, TUNE.passPt); }
     else if (c.g === 'frame') { G.framed = 2; cur.framedOnly = 1; stat(G, 'framed'); if (cr && G.rung > 0) G.rung = Math.max(0, G.rung - 1); }
     else if (c.g === 'sweep') { G.top = k; G.rung = cr ? 1 : 0; G.framed = 0; score(G, k, TUNE.tdPt); stat(G, 'swept'); }
-    else if (c.g === 'sub') { const startLock = TUNE.lock0 + (!TUNE.squeezeOne && cr ? 1 : 0); G.hold = { k, lock: startLock, from: posOf(G, k) }; G.framed = 0; if (TUNE.squeezeOne && cr) G.f[o].st = Math.max(0, G.f[o].st - TUNE.squeezeCritDrain);
+    else if (c.g === 'sub') { const startLock = TUNE.lock0 + (!TUNE.squeezeOne && cr ? 1 : 0); G.hold = { k, lock: startLock, from: posOf(G, k), id }; G.framed = 0; stat(G, 'holdOn_' + id); if (TUNE.map) G.gHolds = (G.gHolds || 0) + 1; if (TUNE.squeezeOne && cr) G.f[o].st = Math.max(0, G.f[o].st - TUNE.squeezeCritDrain);
       score(G, k, TUNE.holdPt); stat(G, 'holdOn'); stat(G, 'holdBy' + k); say(G, f.n + ' has a hold: lock ' + G.hold.lock + ' of ' + TUNE.tapAt, { hold: 1, k }); }
     else if (c.g === 'esc') { const fr = G.framed > 0 && TUNE.frameUp; G.framed = 0; if (G.rung > 0 && !fr) { G.rung = 0; stat(G, 'reguard'); } else { G.pos = 'stand'; setRange(G, 2); stat(G, 'gotUp'); } }
     else if (c.g === 'rise') { G.pos = 'stand'; G.framed = 0; setRange(G, 2); stat(G, 'topStood'); if (TUNE.riseLead) cur.gwin = o; }
-    else if (c.g === 'squeeze') { const h = G.hold, oo = G.f[o]; h.lock += TUNE.squeezeOne ? 1 : (cr ? 2 : 1); oo.st = Math.max(0, oo.st - TUNE.squeezeDrain - (TUNE.squeezeOne && cr ? TUNE.squeezeCritDrain : 0));
-      if (h.lock >= TUNE.tapAt) { stat(G, 'tap'); end(G, k, 'submission'); } } }
-  else { cur.gfail = k; if (TUNE.botTry && (c.g === 'sub' || c.g === 'sweep') && posOf(G, k) === 'bot') { score(G, k, TUNE.botTry); stat(G, 'botTryPt'); }
+    else if (c.g === 'squeeze') { const h = G.hold, oo = G.f[o]; h.lock += TUNE.squeezeOne ? 1 : (cr ? 2 : 1); if (TUNE.squeezePt) score(G, k, TUNE.squeezePt); oo.st = Math.max(0, oo.st - TUNE.squeezeDrain - (TUNE.squeezeOne && cr ? TUNE.squeezeCritDrain : 0));
+      if (h.lock >= TUNE.tapAt) { stat(G, 'tap'); stat(G, 'tap_' + (h.id || 'other')); end(G, k, 'submission'); } } }
+  else { cur.gfail = TUNE.mapKeep && res === 'failed' && chainWayAny(G, k, id) ? -1 : k; if (TUNE.botTry && (c.g === 'sub' || c.g === 'sweep') && posOf(G, k) === 'bot') { score(G, k, TUNE.botTry); stat(G, 'botTryPt'); }
     if (res === 'stopped' && c.g === 'shot') { f.st = Math.max(0, f.st - TUNE.stuffCost); stat(G, 'stuffed'); setRange(G, 1); const fo = G.f[o], opts = [{ t: 'knee' }, { t: 'up' }]; if (fo.st >= 2) opts.unshift({ t: 'choke' }, { t: 'spin' }); openWindow(G, o, 'stuffed', opts); return res; }
     if (c.g === 'sub' && G.pos === 'ground') { const wasFramed = G.framed > 0; G.framed = 0; if (posOf(G, k) === 'top') G.rung = Math.max(0, G.rung - 1); else if (!wasFramed && TUNE.triMiss) G.rung = 1; stat(G, 'subLost'); }
     if (c.g === 'squeeze' && G.hold && TUNE.failLoosen && !(TUNE.defNoFree && (res === 'stopped' || G.hold.lock <= 1))) { G.hold.lock -= TUNE.failLoosen; stat(G, 'lockLoosened');
       if (G.hold.lock <= 0) { const from = G.hold.from; G.hold = null; cur.gwin = o; G.rung = from === 'top' ? 0 : 1; stat(G, 'escaped'); say(G, G.f[o].n + ' works free of the hold', { note: 1 }); }
       else say(G, 'The hold loosens to lock ' + G.hold.lock, { note: 1 }); }
     if (c.g === 'lock' && TUNE.clinchTies && G.pos === 'clinch') shiftTies(G, o, 1);
-    if (TUNE.scramble && G.pos === 'ground' && !G.hold && !G.over && ['pass', 'esc', 'sweep'].includes(c.g) && G.f[o].st >= 2 && !gated(G.f[o], 'gsub') && (TUNE.scrFramed || !(posOf(G, k) === 'bot' && cur.framedAt))) { stat(G, 'scrOpen'); say(G, f.n + ' fails the ' + c.n + ': a scramble', { note: 1 }); openWindow(G, o, 'scramble', (TUNE.scrLet ?? 1) ? [{ t: 'sub' }, { t: 'let' }] : [{ t: 'sub' }]); } }
+    if (TUNE.scramble && G.pos === 'ground' && !G.hold && !G.over && (['pass', 'esc', 'sweep'].includes(c.g) || (TUNE.map && TUNE.riseDef && c.g === 'rise')) && G.f[o].st >= 2 && !gated(G.f[o], 'gsub') && (TUNE.scrFramed || !(posOf(G, k) === 'bot' && cur.framedAt))) { stat(G, 'scrOpen'); say(G, f.n + ' fails the ' + c.n + ': a scramble', { note: 1 }); openWindow(G, o, 'scramble', (TUNE.scrLet ?? 1) ? [{ t: 'sub' }, { t: 'let' }] : [{ t: 'sub' }]); } }
   return res; }
 function tryClinch(G) { const cur = G.cur, o = 1 - cur.k, f = G.f[o], r = roll(G); cur.clinchDone = 1;
   if (r <= TUNE.clinch) { cur.ended = 'clinch'; stat(G, 'clinch'); if (TUNE.grapple) { G.pos = 'clinch'; G.clEx = 0; G.clRun = 0; G.ties = 0; if (TUNE.clinchTies && TUNE.tieStart) shiftTies(G, o, TUNE.tieStart); setRange(G, 1); say(G, f.n + ' ties him up: the clinch', { clinch: 1, k: o }); }
@@ -306,7 +312,7 @@ export function advance(G) { const cur = G.cur, k = cur.k, o = 1 - k;
     if (G.pos !== cur.pos0) { cur.ended = 'moved'; break; }
     if (G.pos !== 'stand' && !canPlay(G, k, id)) { cur.ended = 'moved'; break; }
     cur.i++;
-    if (isG(id)) { grapple(G, k, id); if (!G.over && G.phase !== 'react') cur.ended = cur.ended || 'grapple'; continue; }
+    if (isG(id)) { grapple(G, k, id); if (!G.over && G.phase !== 'react' && !(cur.mapMoved && G.pos === 'ground' && TUNE.mapChain)) cur.ended = cur.ended || 'grapple'; cur.mapMoved = 0; continue; }
     const res = punch(G, k, id, { def: a, first: cur.i === 1 }); if (G.over || cur.ended || cur.win || G.phase === 'react') continue;
     const more = cur.i < cur.combo.length, fo = G.f[o];
     if (res === 'caught') { const opts = [{ t: 'hit' }, { t: 'push' }]; if (TUNE.grapple) opts.unshift({ t: 'dump' }); return openWindow(G, o, 'caught', opts); }
@@ -396,7 +402,8 @@ function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.l
       if (G.quiet >= TUNE.standQ) { G.pos = 'stand'; G.framed = 0; setRange(G, 2); stat(G, 'refStand'); say(G, 'The referee stands them up', { note: 1 }); } } }
   if (P0 === 'ground' && G.pos !== 'ground') endRun(G);
   if (P0 === 'clinch' && G.pos !== 'clinch') endClinchRun(G);
-  if (G.pos !== 'ground') { G.gRun = 0; G.quiet = 0; G.top = -1; G.rung = 0; G.hold = null; G.framed = 0; }
+  if (G.pos === 'ground' && TUNE.map) { stat(G, 'node_' + nodeOf(G) + (G.hold ? '_hold' : '')); G.visit = (G.visit || '') + '|' + nodeOf(G) + ':' + G.top; }
+  if (G.pos !== 'ground') { G.gRun = 0; G.quiet = 0; G.top = -1; G.rung = 0; G.hold = null; G.framed = 0; G.node = ''; }
   if (G.pos !== 'clinch') { G.clEx = 0; G.clRun = 0; G.ties = 0; }
   for (const f of F) { f.st = Math.max(0, Math.min(f.stMax, f.st + TUNE.stBack - (hurtBody(f) ? 1 : 0))); if (f.broken) { f.broken--; if (!f.broken) f.gm = TUNE.breakBack; } else f.gm = Math.min(TUNE.gmax, f.gm + TUNE.regen); }
   G.lead = nl; if (nl !== was) stat(G, 'leadChange'); stat(G, 'exch'); say(G, F[nl].n + ' has the lead (' + why + ')', { lead: nl, why }); G.ex++; G.cur = null; G.phase = 'lead'; G.newEx = 1;
@@ -411,7 +418,7 @@ function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.l
     for (const f of F) { f.gm = TUNE.gmax; f.broken = 0; f.covered = 0; f.st = Math.min(f.stMax, f.st + TUNE.stRoundC * f.a.cardio); if (TUNE.corner) doCorner(G, f); } }
   return G; }
 const ownPlace = (st, P0, d0, top) => (st === 'box' ? P0 === 'stand' : st === 'kick' ? P0 === 'stand' && d0 >= 2 : st === 'wrest' ? P0 === 'clinch' || (P0 === 'ground' && top) : P0 === 'ground');
-function endRun(G) { if (G.sim || !G.gRun) return; G.stats.gRuns = (G.stats.gRuns || 0) + 1; G.stats.gRunSum = (G.stats.gRunSum || 0) + G.gRun; }
+function endRun(G) { if (G.sim || !G.gRun) return; G.stats.gRuns = (G.stats.gRuns || 0) + 1; G.stats.gRunSum = (G.stats.gRunSum || 0) + G.gRun; if (TUNE.map) { G.stats.chainN = (G.stats.chainN || 0) + 1; G.stats.chainSum = (G.stats.chainSum || 0) + (G.gChain || 0); G.stats['chain_' + Math.min(6, G.gChain || 0)] = (G.stats['chain_' + Math.min(6, G.gChain || 0)] || 0) + 1; G.stats.chainFull = (G.stats.chainFull || 0) + 1 + (G.gChain || 0) + (G.gHolds || 0); } G.gChain = 0; G.gHolds = 0; }
 function endClinchRun(G) { if (G.sim || !G.clRun) return; G.stats.clRuns = (G.stats.clRuns || 0) + 1; G.stats.clRunSum = (G.stats.clRunSum || 0) + G.clRun; }
 function doCorner(G, f) { const lack = [['cut', (f.headMax - f.head) / f.headMax, TUNE.cornerHead, 'head'], ['body', (f.bodyMax - f.body) / f.bodyMax, TUNE.cornerBody, 'body'], ['leg', (f.legsMax - f.legs) / f.legsMax, TUNE.cornerBody, 'legs']].sort((a, b) => b[1] - a[1])[0];
   if (f.st <= 0.6 * f.stMax && lack[1] < 0.3) { f.st = Math.min(f.stMax, f.st + TUNE.cornerSt); stat(G, 'corner_st'); return; }

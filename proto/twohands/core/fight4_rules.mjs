@@ -7,17 +7,17 @@ export const RING = 9, START_X = [3, 6];   /* three tiles behind each man at the
 export const RANGE_N = ['', 'Close', 'Mid', 'Long', 'Out of reach'];
 export const CRIT_MUL = [0, 1.5, 1.75, 2], CHIP = [0, 1, 2, 4];   /* by weight: 1 light, 2 medium, 3 heavy */
 export const CARDS = {
-  jab:    { n: 'Jab', cost: 1, w: 1, reach: [1, 2], dmg: 3, hit: 84, crit: 5, line: 'straight', zone: 'head', jab: 1 },
-  bjab:   { n: 'Body Jab', cost: 1, w: 1, reach: [1, 2], dmg: 2, hit: 84, crit: 5, line: 'straight', zone: 'body' },
-  cross:  { n: 'Cross', cost: 2, w: 2, reach: [1, 2], dmg: 5, hit: 74, crit: 10, line: 'straight', zone: 'head' },
-  hook:   { n: 'Left Hook', cost: 2, w: 2, reach: [1], dmg: 7, hit: 70, crit: 15, line: 'hook', zone: 'head' },
-  stiff:  { n: 'Stiff Jab', cost: 1, w: 1, reach: [1, 2], dmg: 3, hit: 80, crit: 5, line: 'straight', zone: 'head', jab: 1, push: 1 },
-  check:  { n: 'Check Hook', cost: 2, w: 2, reach: [1, 2], dmg: 6, hit: 70, crit: 15, line: 'hook', zone: 'head' },   /* the out-fighter's hook at Mid: the answer to a man who slips his straight punches (OUTBOX1_SEARCH_S585) */
-  over:   { n: 'Overhand', cost: 3, w: 3, reach: [1, 2], dmg: 9, hit: 62, crit: 20, line: 'hook', zone: 'head' },
-  upper:  { n: 'Uppercut', cost: 3, w: 3, reach: [1], dmg: 9, hit: 66, crit: 20, line: 'up', zone: 'head' },
-  bhook:  { n: 'Left Body Hook', cost: 2, w: 2, reach: [1], dmg: 5, hit: 72, crit: 15, line: 'hook', zone: 'body' },
-  rhook:  { n: 'Right Hook', cost: 2, w: 2, reach: [1], dmg: 7, hit: 70, crit: 15, line: 'hook', zone: 'head' },
-  bcross: { n: 'Body Cross', cost: 2, w: 2, reach: [1, 2], dmg: 4, hit: 74, crit: 10, line: 'straight', zone: 'body' },   /* only with TUNE.outBody: the out-fighter's second punch under a high block */
+  jab:    { n: 'Jab', cost: 1, w: 1, reach: [1, 2], dmg: 3, hit: 84, crit: 5, line: 'straight', zone: 'head', hand: 'lead', jab: 1 },
+  bjab:   { n: 'Body Jab', cost: 1, w: 1, reach: [1, 2], dmg: 2, hit: 84, crit: 5, line: 'straight', zone: 'body', hand: 'lead' },
+  cross:  { n: 'Cross', cost: 2, w: 2, reach: [1, 2], dmg: 5, hit: 74, crit: 10, line: 'straight', zone: 'head', hand: 'rear' },
+  hook:   { n: 'Left Hook', cost: 2, w: 2, reach: [1], dmg: 7, hit: 70, crit: 15, line: 'hook', zone: 'head', hand: 'lead' },
+  stiff:  { n: 'Stiff Jab', cost: 1, w: 1, reach: [1, 2], dmg: 3, hit: 80, crit: 5, line: 'straight', zone: 'head', hand: 'lead', jab: 1, push: 1 },
+  check:  { n: 'Check Hook', cost: 2, w: 2, reach: [1, 2], dmg: 6, hit: 70, crit: 15, line: 'hook', zone: 'head', hand: 'lead' },   /* the out-fighter's hook at Mid: the answer to a man who slips his straight punches (OUTBOX1_SEARCH_S585) */
+  over:   { n: 'Overhand', cost: 3, w: 3, reach: [1, 2], dmg: 9, hit: 62, crit: 20, line: 'hook', zone: 'head', hand: 'rear' },
+  upper:  { n: 'Uppercut', cost: 3, w: 3, reach: [1], dmg: 9, hit: 66, crit: 20, line: 'up', zone: 'head', hand: 'rear' },
+  bhook:  { n: 'Left Body Hook', cost: 2, w: 2, reach: [1], dmg: 5, hit: 72, crit: 15, line: 'hook', zone: 'body', hand: 'lead' },
+  rhook:  { n: 'Right Hook', cost: 2, w: 2, reach: [1], dmg: 7, hit: 70, crit: 15, line: 'hook', zone: 'head', hand: 'rear' },
+  bcross: { n: 'Body Cross', cost: 2, w: 2, reach: [1, 2], dmg: 4, hit: 74, crit: 10, line: 'straight', zone: 'body', hand: 'rear' },   /* only with TUNE.outBody: the out-fighter's second punch under a high block */
 };
 export const BASICS = ['jab', 'bjab', 'cross', 'hook'];
 export const STYLES = { out: ['stiff', 'check'], press: ['over', 'upper', 'bhook'], counter: ['rhook', 'bhook'] };
@@ -67,7 +67,7 @@ export const TUNE = {
   /* A DEFENCE CARD FOR THE LEADER (S589, owner: 'why i do not have any defense cards ?'): leadGuard 1 = the man who leads may play GUARD - one of his cards, 1 stamina.
      For that exchange the other man's Trade / fire-back punch has to get through his guard (his block % - coverPen, head or body; it wears his guard). It does not stop the counter after a punch of his was slipped.
      The other man sees it. 0 = the leader has no defence (S587). */
-  leadGuard: 1, guardW: 0, guardCost: 1, guardHit: 0, guardP: 2,   /* guardP 2 ON since S590 (measured, ops/research/FIGHT4_S590.md): the Guard goes with two punches at most - Silk v Iron 62.5 -> 55.0 / 55.5, styles 52.0 / 48.0 / 50.2 and 54.2 / 45.8 / 50.2 with seeing red. S590 tune switches: guardCost N = the Guard card costs N stamina; guardHit N = with his guard up the leader's own punches are N points less likely to hit (one hand stays home); guardP N = the Guard goes with N punches at most (0 = any) */     /* leadGuard ON since S589 ON THE OWNER'S WORD, with one pairing OUT on the one-step bot: styles 55.5 / 46.0 / 49.2 (Silk v Iron 62.5, bar 60) and 52.8 / 48.0 / 49.5; guardW 10 did not move it (61.2). Tune first in S590. */   /* guardW N: the leader's guard is N points worse for each weight above light (a medium trade -N, a heavy one -2N: a big punch crashes through hands that are busy punching) */
+  leadGuard: 1, guardW: 0, guardCost: 1, guardHit: 0, guardP: 0, guardLead: 0, guardFade: 10,   /* GUARD2 ON (S596, docs/GUARD2_RESULT.md): no punch limit; the Guard fades 10 a punch after the first (guardP 2 -> 0) */   /* guardP 2 ON since S590 (measured, ops/research/FIGHT4_S590.md): the Guard goes with two punches at most - Silk v Iron 62.5 -> 55.0 / 55.5, styles 52.0 / 48.0 / 50.2 and 54.2 / 45.8 / 50.2 with seeing red. S590 tune switches: guardCost N = the Guard card costs N stamina; guardHit N = with his guard up the leader's own punches are N points less likely to hit (one hand stays home); guardP N = the Guard goes with N punches at most (0 = any). GUARD2 (S596): guardLead 1 = with the Guard up only LEAD-hand punches (card field hand), any number; guardFade N = the Guard stops N points less for each punch of the combination after the first */     /* leadGuard ON since S589 ON THE OWNER'S WORD, with one pairing OUT on the one-step bot: styles 55.5 / 46.0 / 49.2 (Silk v Iron 62.5, bar 60) and 52.8 / 48.0 / 49.5; guardW 10 did not move it (61.2). Tune first in S590. */   /* guardW N: the leader's guard is N points worse for each weight above light (a medium trade -N, a heavy one -2N: a big punch crashes through hands that are busy punching) */
   /* FEINT1 (S593, owner: 'where is the feint card ?'; OFF): feint 1 = a plan may open with a FEINT - its first card is SHOWN as that punch but not thrown (costs feintCost, not the punch's cost; at least one real punch follows).
      A Slip or Roll BITES: feintOpen 1 = the next punches meet no defence; feintOpen 2 = his slip / roll at -feintPen against them. A Block holds, a Trade or Clinch goes on as usual. feintCap N = N feints a round for each man (0 = any). */
   feint: 1, feintCost: 1, feintOpen: 2, feintPen: 15, feintCap: 1,
@@ -135,7 +135,7 @@ export function odds(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c =
   const hit = clamp(hp.reduce((t, p) => t + p[1], 0), 5, 95), crit = clamp(cp.reduce((t, p) => t + p[1], 0), 0, Math.min(60, hit));
   const dmg = (red && T.redDmg ? Math.round(dmgOf(f, c) * (1 + T.redDmg / 100)) : dmgOf(f, c)) + (wrong ? T.wrongDmg : 0), critDmg = Math.round(dmg * (CRIT_MUL[c.w] + 0.05 * (f.a.power - 5)));
   let stop = 0, how = '';
-  if (a && !o.broken && ((a.t === 'block' && a.zone === c.zone) || a.t === 'cover')) { stop = clamp(blockP(o) - (a.t === 'cover' ? T.coverPen : 0) - T.blockW * (c.w - 1) - (a.lead ? T.guardW * (c.w - 1) : 0), 5, 95); how = 'blocked'; }
+  if (a && !o.broken && ((a.t === 'block' && a.zone === c.zone) || a.t === 'cover')) { stop = clamp(blockP(o) - (a.t === 'cover' ? T.coverPen : 0) - T.blockW * (c.w - 1) - (a.lead ? T.guardW * (c.w - 1) + T.guardFade * Math.max(0, ((G.cur && G.cur.combo.length) || 1) - 1) : 0), 5, 95); how = 'blocked'; }
   else if (a && ((a.t === 'slip' && c.line === 'straight') || (a.t === 'roll' && c.line === 'hook'))) { stop = clamp(slipP(o) - T.slipSpd * (f.a.speed - o.a.speed) - (ctx.first ? T.slipFirst : 0) - (G.cur && G.cur.feintPen && k === G.cur.k ? G.cur.feintPen : 0), 5, 95); how = 'slipped'; }   /* slipSpd: a faster puncher is harder to slip */
   return { hit, crit, dmg, critDmg, stop, how, wrong, reach: reaches(f, c, d), parts: { hit: hp, crit: cp } }; }
 
@@ -152,7 +152,7 @@ export const mvOf = (plan) => (plan.mv ? plan.mv.map((x) => [...x]) : [plan.step
 export const distAt = (G, j) => { const cur = G.cur; let d = dist(G); if (cur && cur.mv) for (let g = cur.mvDone; g <= j && g < cur.mv.length; g++) for (const st of cur.mv[g]) d = clamp(d + dOf(st), 1, 4); return d; };
 export function planLegal(G, plan) { const k = G.lead, f = G.f[k]; if (G.phase !== 'lead') return false; const c = plan.combo, mv = mvOf(plan), nm = mv.reduce((t, x) => t + x.length, 0);
   const fa = plan.feint && TUNE.feintAgain ? 1 : 0, fi = fiOf(plan); if (mv.length !== c.length + 1 || c.length > TUNE.comboMax || new Set(fa ? c.filter((_, j) => j !== fi) : c).size !== c.length - fa) return false;   /* feintAgain: the feinted card may come again */
-  const g = plan.guard ? 1 : 0; if (g && (!TUNE.leadGuard || !c.length || f.broken || f.gm <= 0 || (TUNE.guardP && c.length > TUNE.guardP))) return false;
+  const g = plan.guard ? 1 : 0; if (g && (!TUNE.leadGuard || !c.length || f.broken || f.gm <= 0 || (TUNE.guardP && c.length > TUNE.guardP) || (TUNE.guardLead && c.some((id) => CARDS[id].hand === 'rear')))) return false;   /* GUARD2: guardLead 1 = with the Guard up only lead-hand punches (the rear hand stays home) */
   if (plan.feint && (!TUNE.feint || c.length < 2 || (TUNE.feintCap && (f.feintR || 0) >= TUNE.feintCap) || (fi > 0 && !TUNE.feintAny) || fi > c.length - 2 || fi < 0 || fi !== Math.floor(fi))) return false;   /* FEINTANY1: any card but the last */
   if (TUNE.moves ? nm > TUNE.moves || nm + c.length + g > TUNE.seqMax : nm > (mv[0].length ? 1 : 0) || nm > 1) return false;
   let d = dist(G), room = k === 0 ? G.x[0] : RING - 1 - G.x[1], cost = nm + g * TUNE.guardCost;   /* room: tiles behind him */

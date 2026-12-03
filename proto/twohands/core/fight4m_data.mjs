@@ -40,9 +40,19 @@ export const CARDS = {
   // THE HOLD: the holder squeezes or hits while holding (or leads nothing to let go); the caught man answers
   squeeze:{ n: 'Squeeze', cost: 2, g: 'squeeze', base: 60, at: ['hold'], sw: 'grapple', sk: 'bjj' },
   gbody:  { n: 'Body Shot', cost: 2, w: 2, dmg: 3, hit: 60, crit: 12, line: 'gnp', zone: 'body', at: ['top'], sw: 'grapple' }, // S596 rev 4 (B3): the top man's body line - Block high no longer covers every top strike
+  // S596 GRAPPLEMAP2: the ways of the map of positions (fight4m_map.mjs) that no older card covers; sw 'map' = only with TUNE.map
+  mnt:    { n: 'Mount', cost: 2, g: 'move', base: 50, at: ['top'], sw: 'map', sk: 'bjj' },
+  tback:  { n: 'Take the Back', cost: 2, g: 'move', base: 46, at: ['top'], sw: 'map', sk: 'bjj' },
+  rguard: { n: 'Recover Guard', cost: 2, g: 'move', base: 52, at: ['bot'], sw: 'map', sk: 'bjj', mx: 1 },
+  bridge: { n: 'Bridge', cost: 2, g: 'move', base: 40, at: ['bot'], sw: 'map', sk: 'wrestle', mx: 1 },
+  turtle: { n: 'Turtle Up', cost: 1, g: 'move', base: 60, at: ['bot'], sw: 'map', sk: 'wrestle' },
+  turnin: { n: 'Turn In', cost: 2, g: 'move', base: 48, at: ['bot'], sw: 'map', sk: 'bjj', mx: 1 },
+  sitg:   { n: 'Sit to Guard', cost: 1, g: 'move', base: 62, at: ['bot'], sw: 'map', sk: 'bjj', mx: 1 },
+  rnc:    { n: 'Rear Choke', cost: 2, g: 'sub', base: 52, at: ['top'], sw: 'map', sk: 'bjj' },
+  fchoke: { n: 'Front Choke', cost: 2, g: 'sub', base: 44, at: ['top'], sw: 'map', sk: 'bjj' },
   hhit:   { n: 'Hold and Hit', cost: 1, w: 1, dmg: 3, hit: 68, crit: 8, line: 'gnp', zone: 'head', at: ['hold'], sw: 'grapple' },
 };
-export const BASICS = ['jab', 'bjab', 'cross', 'hook', 'lowk', 'bodyk', 'knee', 'shot', 'tie', 'pummel', 'trip', 'out', 'pull', 'gpunch', 'gbody', 'pass', 'tsub', 'rise', 'bpunch', 'frame', 'sweep', 'gsub', 'esc', 'squeeze', 'hhit'];
+export const BASICS = ['jab', 'bjab', 'cross', 'hook', 'lowk', 'bodyk', 'knee', 'shot', 'tie', 'pummel', 'trip', 'out', 'pull', 'gpunch', 'gbody', 'pass', 'tsub', 'rise', 'bpunch', 'frame', 'sweep', 'gsub', 'esc', 'squeeze', 'hhit', 'mnt', 'tback', 'rguard', 'bridge', 'turtle', 'turnin', 'sitg', 'rnc', 'fchoke'];
 export const STYLES = { box: ['over', 'upper', 'bhook'], kick: ['headk', 'teep', 'hknee', 'elbow', 'kneeshot'], wrest: ['elbow', 'upper', 'lock'], sub: ['hknee'] };
 export const TUNE = {
   rounds: 3, exch: 10, comboMax: 3, gComboMax: 2,
@@ -127,6 +137,14 @@ export const TUNE = {
   scrLet: 0,     // B9: the scramble's "Let it go" cut (the window is his one hold try)
   pullBackAny: 1,// B7: a man who steps back (Close or Mid) makes even a sure Pull Guard short
   fakeShot: 1, fakeCost: 1, // B8: Fake Shot - a one-card strike shown as GRAPPLE (wrestling 6+): Sprawl and Shoot under cost a read
+  mapPts: 1,    // S596 GRAPPLEMAP2: points by way (fight4m_map.mjs PTS) instead of tdPt / passPt
+  mapChain: 1,  // S596 GRAPPLEMAP2: a way that works may be followed by a strike from the new place (Mount, then Elbow)
+  mapKeep: 1,   // S596 GRAPPLEMAP2: a way that FAILS on its own dice (not stopped by his answer) keeps the lead; stopped = the lead goes to him
+  gStrikeMax: 1, // S596 GRAPPLEMAP2: on the ground one strike a combination - the second card is a way
+  cStrikeMax: 0, // S596 GRAPPLEMAP2 probe: in the clinch at most this many strikes a combination (0 = no cap)
+  squeezePt: 0, // S596 GRAPPLEMAP2 probe: a won Squeeze scores this for the judges (a near submission)
+  riseDef: 0,   // S596 GRAPPLEMAP2: Stand Up meets his Defend, and a failed Stand Up opens his scramble (he attacks as you posture up)
+  map: 0,       // S596 GRAPPLEMAP2: the ground as a map of positions (fight4m_map.mjs); 0 = revision 4's Guard / Side / Mount rungs
   pullSure: 1, pullTop: 0, botTry: 1, pullPunch: 0, // pullPunch: when a pull lands, the top man throws one free Ground Punch. pullTop and pullPunch were probed and DROPPED (the bot stopped pulling: his place fell to 18-32%)
   /* revision 3 numbers (FIGHT4MMA3 probes, ops/research/s596_fight4m3/p_*.txt): tieStart 1 -> 0 and clinchMax 3 -> 2 (the tie costs a Pummel, the referee breaks sooner),
      shootAnsBase 45 -> 40 (the shoot under was the wrestler's free road down), Escape 45 -> 50 and Defend v Squeeze 35 -> 50 (taps back under 25% of stoppages),

@@ -1,11 +1,12 @@
 // FIGHT4M bots (S594, TASK FIGHT4MMA1): BOTH bots - level 1 (one-step house bot) and level 2 (two-step thinker with trust),
 // plus Critic A's two habits (shoot, grind) and the fixed lines (including headkick and underhook).
 // It never reads the hidden cards: every look-ahead of the defender replaces them with its own guess first.
+import { NODES, nodeOf, wayOf, PTS as MAP_PTS, chainWay } from './fight4m_map.mjs'; // S596 GRAPPLEMAP2
 import { CARDS, TUNE, RING, rngOf, dist, onRopes, cardsAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, godds, dmgOf, seenKey, canPlay, isG, posOf, distAt, tiesFor, cardCost, maxMoves, hurtHead, hurtBody, hurtLegs, shootP, endsCombo, canFake, kickOpens } from './fight4m_rules.mjs';
 // S596 (B2): plan = each style's bot plays its plan as a MINIMUM (planW added to a plan card whose odds are planFloor+, only while the quota is unmet):
 // wrestler a takedown try a round, submission man a hold a bout and a try to take it down (pull, shot, trip) a round, kicker a kick in kickPlan of his standing leads. trace = count distinct plans tried.
 export const BOT = { N: 36, K: 5, K2: 3, M: 4, noise: 0.1, lead: 4, kd: 12, pts: 2, pos: 1, ropes: 2, prior: 0.45, see: 4, pb: 2, gen: 3, trust: 2, hold: 13, legW: 1.15, gsk: 0.65, tieW: 6.2, frameW: 3.2,
-  lowW: 8, plan: 1, planW: 5, planFloor: 30, kickPlan: 0.35, trace: 0, traceRows: [], teepRead: 0 };
+  lowW: 8, mapV: 1, plan: 1, planW: 5, planFloor: 30, kickPlan: 0.35, trace: 0, traceRows: [], teepRead: 0 };
 // S596 (FIGHT4MMA3) the teep read: a level-2 defender who sees KICK at Mid from a man who led Teep in 2+ of his last 4 standing leads reads it as the Teep
 // (and so weighs Step in / Block body against it); the read looks at his last 4 leads only, so it fades when he stops teeping.
 let readLevel = 1;
@@ -42,7 +43,7 @@ const sThreat = (G, k) => { const P = posOf(G, k); if (P !== 'stand') return dTh
   return 0.5 * v0 + 0.2 * v2 + 0.3 * Math.max(v1, v2, v3); };
 
 export function placeEdge(G, k, place) {
-  const keep = { pos: G.pos, top: G.top, rung: G.rung, hold: G.hold, ties: G.ties, framed: G.framed, x: G.x };
+  const keep = { pos: G.pos, top: G.top, rung: G.rung, hold: G.hold, ties: G.ties, framed: G.framed, x: G.x, node: G.node };
   if (place) { Object.assign(G, place); G.hold = null; if (place.pos !== 'stand') G.x = [4, 5]; else if (keep.pos !== 'stand') G.x = [3, 5]; }
   const f = G.f[k], o = G.f[1 - k];
   let v = sThreat(G, k) - sThreat(G, 1 - k);
@@ -50,7 +51,7 @@ export function placeEdge(G, k, place) {
     const cp = TUNE.ctrlByRung ? TUNE.ctrlRung[G.rung] : TUNE.ctrlPt;
     const subEdge = G.rung === 0 ? BOT.gsk * (f.a.bjj - o.a.bjj) : BOT.gsk * ((G.top === k ? 1.4 : -1.4) + (f.a.bjj - o.a.bjj));
     const frEdge = G.framed > 0 ? (G.top === k ? -BOT.frameW : BOT.frameW) : 0;
-    const topBase = (G.top === k ? 1 : -1) * (cp * BOT.pts + 1.2 + 1.2 * G.rung);
+    const topBase = (G.top === k ? 1 : -1) * (cp * BOT.pts + 1.2 + (TUNE.map ? BOT.mapV * NODES[nodeOf(G)].v : 1.2 * G.rung));
     v += topBase + subEdge + frEdge;
   } else if (G.pos === 'clinch') {
     v += BOT.tieW * tiesFor(G, k) + BOT.gsk * 0.9 * (f.a.wrestle - o.a.wrestle) + BOT.gsk * 0.8 * (f.a.bjj - o.a.bjj);
@@ -58,8 +59,11 @@ export function placeEdge(G, k, place) {
   Object.assign(G, keep); return v;
 }
 const PTS = { shot: 'tdPt', trip: 'tdPt', lock: 'tdPt', sweep: 'tdPt', pass: 'passPt', sub: 'holdPt' };
-const gainOf = (G, k, c) => {
-  const here = placeEdge(G, k), o = 1 - k, pts = PTS[c.g] ? TUNE[PTS[c.g]] * BOT.pts : 0;
+const gainOf = (G, k, c, id) => {
+  const here = placeEdge(G, k), o = 1 - k, w = TUNE.map && G.pos === 'ground' && id ? wayOf(G, k, id) : null;
+  if (w && w[3] !== 'hold' && id !== 'frame') { const to = w[3] === 'stand' ? { pos: 'stand', ties: 0, framed: 0 } : { pos: 'ground', top: w[4] ? k : G.top, rung: NODES[w[3]].rung, node: w[3], framed: 0 };
+    return Math.max(0, placeEdge(G, k, to) - here) + (TUNE.mapPts ? MAP_PTS[id] || 0 : w[4] ? TUNE.tdPt : w[2] === 'T' && w[3] !== 'stand' ? TUNE.passPt : 0) * BOT.pts; }
+  const pts = PTS[c.g] ? TUNE[PTS[c.g]] * BOT.pts : 0;
   if (c.g === 'sub') return BOT.hold * 1.15 + pts;
   if (c.g === 'squeeze') return BOT.hold * 1.5;
   const nt = Math.max(-2, Math.min(2, (G.ties || 0) + (k === 0 ? 1 : -1)));
@@ -74,11 +78,11 @@ const gainOf = (G, k, c) => {
     : c.g === 'tie' ? { pos: 'clinch', ties: nt } : null;
   return Math.max(0, (to ? placeEdge(G, k, to) - here : 0)) + pts + (c.g === 'pummel' && tiesFor(G, k) <= 0 ? BOT.pts : 0);
 };
-export const threat = (G, k) => cardsAt(G, k, dist(G)).map((id) => { const c = CARDS[id]; if (c.g) return (gainOf(G, k, c) * godds(G, k, id).p) / 100; const o = odds(G, k, id); return ((o.hit - o.crit) * o.dmg + o.crit * o.critDmg) / 100; }).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
+export const threat = (G, k) => cardsAt(G, k, dist(G)).map((id) => { const c = CARDS[id]; if (c.g) return (gainOf(G, k, c, id) * godds(G, k, id).p) / 100; const o = odds(G, k, id); return ((o.hit - o.crit) * o.dmg + o.crit * o.critDmg) / 100; }).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
 
 function stateKey(G) {
   const a = G.f[0], b = G.f[1];
-  return [G.pos, G.top, G.rung, G.ties || 0, G.framed > 0 ? 1 : 0, G.hold ? G.hold.k + ':' + G.hold.lock : '-', dist(G), +onRopes(G, 0), +onRopes(G, 1),
+  return [G.pos, G.top, G.rung, G.node || '', G.ties || 0, G.framed > 0 ? 1 : 0, G.hold ? G.hold.k + ':' + G.hold.lock : '-', dist(G), +onRopes(G, 0), +onRopes(G, 1),
     +(a.st <= TUNE.tired), +(b.st <= TUNE.tired), +(a.st <= 0), +(b.st <= 0), +hurtHead(a), +hurtBody(a), +hurtLegs(a), +!!a.broken, +!!a.covered,
     +hurtHead(b), +hurtBody(b), +hurtLegs(b), +!!b.broken, +!!b.covered].join('/');
 }
@@ -89,7 +93,7 @@ const edge = (G, k) => {
     const cp = TUNE.ctrlByRung ? TUNE.ctrlRung[G.rung] : TUNE.ctrlPt;
     const gSub = G.pos === 'ground' && !G.hold ? BOT.gsk * (G.f[0].a.bjj - G.f[1].a.bjj) : 0;
     v0 = threat(G, 0) - threat(G, 1)
-      + (G.pos === 'ground' && !G.hold ? (G.top === 0 ? 1 : -1) * (2.5 + 2 * cp * BOT.pts + 1.5 * G.rung) + gSub + (G.framed > 0 ? (G.top === 0 ? -BOT.frameW : BOT.frameW) : 0) : 0)
+      + (G.pos === 'ground' && !G.hold ? (G.top === 0 ? 1 : -1) * (2.5 + 2 * cp * BOT.pts + (TUNE.map ? 1.25 * BOT.mapV * NODES[nodeOf(G)].v : 1.5 * G.rung)) + gSub + (G.framed > 0 ? (G.top === 0 ? -BOT.frameW : BOT.frameW) : 0) : 0)
       + (G.pos === 'clinch' ? BOT.tieW * tiesFor(G, 0) + BOT.gsk * 0.8 * (G.f[0].a.wrestle - G.f[1].a.wrestle) + BOT.gsk * 0.7 * (G.f[0].a.bjj - G.f[1].a.bjj) : 0);
     if (edgeCache) { if (edgeCache.size > 8000) edgeCache.clear(); edgeCache.set(key, v0); }
   }
@@ -122,7 +126,7 @@ const settle = (C) => { let n = 0; while (C.phase === 'react' && n++ < 20) react
 export function plansOf(G) { const k = G.lead, f = G.f[k], out = [], P = posOf(G, k);
   if (P !== 'stand') { out.push({ step: 'none', combo: [] }); const L = cardsAt(G, k, dist(G)), max = P === 'hold' ? 1 : TUNE.gComboMax;
     for (const a of L) { const ca = cardCost(G, k, a); if (ca > f.st) continue; out.push({ step: 'none', combo: [a] });
-      if (max > 1 && !isG(a) && !(TUNE.kickLast && CARDS[a].line === 'kick')) for (const b of L) if (b !== a && ca + cardCost(G, k, b) <= f.st) out.push({ step: 'none', combo: [a, b] }); }
+      if (max > 1 && (!isG(a) || chainWay(G, k, a)) && !(TUNE.kickLast && CARDS[a].line === 'kick')) for (const b of L) if (b !== a && !(isG(a) && isG(b)) && ca + cardCost(G, k, b) <= f.st) out.push({ step: 'none', combo: [a, b] }); }
     return out.filter((p) => planLegal(G, p)); }
   const d0 = dist(G), room = k === 0 ? G.x[0] : RING - 1 - G.x[1], M = maxMoves(f), pres = [[]];
   if (f.st >= 1 && M >= 1) { if (d0 > 1) pres.push(['in']); if (room > 0 && d0 < 4) pres.push(['back']); if (room === 0) pres.push(['circle']); if (M >= 2 && d0 > 2 && f.st >= 2) pres.push(['in', 'in']); }

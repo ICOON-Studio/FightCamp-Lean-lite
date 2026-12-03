@@ -12,17 +12,17 @@ const RANGE_N := ["", "Close", "Mid", "Long", "Out of reach"]
 const CRIT_MUL := [0, 1.5, 1.75, 2]
 const CHIP := [0, 1, 2, 4]
 const CARDS := {
-	"jab": {"n": "Jab", "cost": 1, "w": 1, "reach": [1, 2], "dmg": 3, "hit": 84, "crit": 5, "line": "straight", "zone": "head", "jab": 1},
-	"bjab": {"n": "Body Jab", "cost": 1, "w": 1, "reach": [1, 2], "dmg": 2, "hit": 84, "crit": 5, "line": "straight", "zone": "body"},
-	"cross": {"n": "Cross", "cost": 2, "w": 2, "reach": [1, 2], "dmg": 5, "hit": 74, "crit": 10, "line": "straight", "zone": "head"},
-	"hook": {"n": "Left Hook", "cost": 2, "w": 2, "reach": [1], "dmg": 7, "hit": 70, "crit": 15, "line": "hook", "zone": "head"},
-	"stiff": {"n": "Stiff Jab", "cost": 1, "w": 1, "reach": [1, 2], "dmg": 3, "hit": 80, "crit": 5, "line": "straight", "zone": "head", "jab": 1, "push": 1},
-	"check": {"n": "Check Hook", "cost": 2, "w": 2, "reach": [1, 2], "dmg": 6, "hit": 70, "crit": 15, "line": "hook", "zone": "head"},
-	"over": {"n": "Overhand", "cost": 3, "w": 3, "reach": [1, 2], "dmg": 9, "hit": 62, "crit": 20, "line": "hook", "zone": "head"},
-	"upper": {"n": "Uppercut", "cost": 3, "w": 3, "reach": [1], "dmg": 9, "hit": 66, "crit": 20, "line": "up", "zone": "head"},
-	"bhook": {"n": "Left Body Hook", "cost": 2, "w": 2, "reach": [1], "dmg": 5, "hit": 72, "crit": 15, "line": "hook", "zone": "body"},
-	"rhook": {"n": "Right Hook", "cost": 2, "w": 2, "reach": [1], "dmg": 7, "hit": 70, "crit": 15, "line": "hook", "zone": "head"},
-	"bcross": {"n": "Body Cross", "cost": 2, "w": 2, "reach": [1, 2], "dmg": 4, "hit": 74, "crit": 10, "line": "straight", "zone": "body"},
+	"jab": {"n": "Jab", "cost": 1, "w": 1, "reach": [1, 2], "dmg": 3, "hit": 84, "crit": 5, "line": "straight", "zone": "head", "hand": "lead", "jab": 1},
+	"bjab": {"n": "Body Jab", "cost": 1, "w": 1, "reach": [1, 2], "dmg": 2, "hit": 84, "crit": 5, "line": "straight", "zone": "body", "hand": "lead"},
+	"cross": {"n": "Cross", "cost": 2, "w": 2, "reach": [1, 2], "dmg": 5, "hit": 74, "crit": 10, "line": "straight", "zone": "head", "hand": "rear"},
+	"hook": {"n": "Left Hook", "cost": 2, "w": 2, "reach": [1], "dmg": 7, "hit": 70, "crit": 15, "line": "hook", "zone": "head", "hand": "lead"},
+	"stiff": {"n": "Stiff Jab", "cost": 1, "w": 1, "reach": [1, 2], "dmg": 3, "hit": 80, "crit": 5, "line": "straight", "zone": "head", "hand": "lead", "jab": 1, "push": 1},
+	"check": {"n": "Check Hook", "cost": 2, "w": 2, "reach": [1, 2], "dmg": 6, "hit": 70, "crit": 15, "line": "hook", "zone": "head", "hand": "lead"},
+	"over": {"n": "Overhand", "cost": 3, "w": 3, "reach": [1, 2], "dmg": 9, "hit": 62, "crit": 20, "line": "hook", "zone": "head", "hand": "rear"},
+	"upper": {"n": "Uppercut", "cost": 3, "w": 3, "reach": [1], "dmg": 9, "hit": 66, "crit": 20, "line": "up", "zone": "head", "hand": "rear"},
+	"bhook": {"n": "Left Body Hook", "cost": 2, "w": 2, "reach": [1], "dmg": 5, "hit": 72, "crit": 15, "line": "hook", "zone": "body", "hand": "lead"},
+	"rhook": {"n": "Right Hook", "cost": 2, "w": 2, "reach": [1], "dmg": 7, "hit": 70, "crit": 15, "line": "hook", "zone": "head", "hand": "rear"},
+	"bcross": {"n": "Body Cross", "cost": 2, "w": 2, "reach": [1, 2], "dmg": 4, "hit": 74, "crit": 10, "line": "straight", "zone": "body", "hand": "rear"},
 }
 const BASICS := ["jab", "bjab", "cross", "hook"]
 const STYLES := {"out": ["stiff", "check"], "press": ["over", "upper", "bhook"], "counter": ["rhook", "bhook"]}
@@ -45,7 +45,7 @@ const TUNE := {
 	"cd": 0, "cdL": 0, "cdM": 1, "cdH": 2, "cdStyle": 0, "cdAns": 0,
 	"backCounter": 0, "backCrit": 1,
 	"sweet": 10, "smother": 10,
-	"leadGuard": 1, "guardW": 0, "guardCost": 1, "guardHit": 0, "guardP": 2,
+	"leadGuard": 1, "guardW": 0, "guardCost": 1, "guardHit": 0, "guardP": 0, "guardLead": 0, "guardFade": 10,  # GUARD2 (S596): no punch limit, the Guard fades 10 a punch after the first
 	"feint": 1, "feintCost": 1, "feintOpen": 2, "feintPen": 15, "feintCap": 1,
 	"feintPunish": 1, "feintHalf": 0, "feintAgain": 0, "feintSee": 1, "feintRefund": 1, "holdAfterWarn": 60,
 	"feintAny": 0, "feintLatePen": 0,  # FEINTANY1 (S596): OFF in the JS, not ported - the probe failed its slot bar (docs/FEINTANY1_RESULT.md)

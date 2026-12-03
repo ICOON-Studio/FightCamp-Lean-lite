@@ -166,8 +166,12 @@ func _bout(sound_on: bool) -> Dictionary:
 	var lead_with_two := false
 	var answers := 0
 	var late := false
-	while scr.state != "end" and steps < 4000:
-		steps += 1
+	var t_start := Time.get_ticks_msec()
+	# S596: a bot decision takes ~0.3 s = 20,000+ headless frames (500 frames run in 5 ms); frames spent while the bot
+	# thinks do not count toward the cap - a wall clock (10 min) stops a bot that truly never returns.
+	while scr.state != "end" and steps < 4000 and Time.get_ticks_msec() - t_start < 600000:
+		if scr.state != "think":
+			steps += 1
 		await process_frame
 		var st: String = scr.state
 		seen_states[st] = 1

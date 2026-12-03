@@ -56,7 +56,7 @@ func calc() -> Dictionary:
 			combo.append(it.id)
 			mv.append([])
 		at.append(d)
-	if guard and (combo.is_empty() or (T.guardP and combo.size() > T.guardP)):
+	if guard and (combo.is_empty() or (T.guardP and combo.size() > T.guardP) or (T.guardLead and C._any_rear(combo))):
 		guard = 0
 	if feint and combo.size() < 2:
 		feint = 0
@@ -288,7 +288,7 @@ static func _part(s: String) -> String:
 
 func _guard_tip() -> String:
 	var T: Dictionary = scr.G.T
-	return "# Guard - %d%%\nSTOPS|his Trade, or his fire-back when hurt\nDOES NOT STOP|his counter after he slips or rolls your punch\nGOES WITH|%s punches at most\nCOSTS|%s stamina" % [_gp(), D.num(T.guardP), D.num(T.guardCost)]
+	return "# Guard - %d%%\nSTOPS|his Trade, or his fire-back when hurt\nDOES NOT STOP|his counter after he slips or rolls your punch\n%s\nCOSTS|%s stamina" % [_gp(), ("GOES WITH|%s punches at most" % D.num(T.guardP)) if T.guardP else ("EACH PUNCH AFTER THE 1ST|-%s%% to it" % D.num(T.guardFade)) if T.guardFade else "GOES WITH|any punches", D.num(T.guardCost)]
 
 
 ## the slot a thing sits in (1-based), for the USED band
@@ -298,7 +298,7 @@ func _slot_of(i: int) -> int:
 
 func _gp() -> int:
 	var G: Dictionary = scr.G
-	return maxi(5, int(C.block_p(G.T, G.f[0])) - int(G.T.coverPen))
+	return maxi(5, int(C.block_p(G.T, G.f[0])) - int(G.T.coverPen) - int(G.T.get("guardFade", 0)) * maxi(0, st.get("combo", []).size() - 1))   # GUARD2: it fades with each punch after the first
 
 
 func _hand(hand: Control) -> void:
@@ -394,6 +394,8 @@ func _hand(hand: Control) -> void:
 				why = "needs a punch"
 			elif T.guardP and st.combo.size() > T.guardP:
 				why = "with %s punches at most" % D.num(T.guardP)
+			elif T.guardLead and C._any_rear(st.combo):
+				why = "Guard up: lead hand only - no %s" % D.CARDS[st.combo.filter(func(x): return D.CARDS[x].get("hand", "") == "rear")[0]].n
 			elif st.full:
 				why = "%s cards at most" % D.num(T.seqMax)
 			elif cost + 1 > f.st:

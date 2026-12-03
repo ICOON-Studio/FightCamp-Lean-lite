@@ -1,3 +1,19 @@
+S596 build (3 Dec, ~05:30) - THE FIGHT LOOKS AND READS BETTER (no rule changes)
+
+IN THE .EXE (TITLE > NEW FIGHT, or any booked career bout):
+J. PAINTED CARDS: every fight card is a painting of the move (look B, your pick). A card in your combination says
+   IN SLOT n; click it to take it out.
+K. HOVER HELP IS OUR OWN PANEL: numbers first, never over the cards or the men. PUNCHES n of 3, grey cards say why,
+   FEINT USED says when it comes back, TIRED / HEAD / STAMINA say what each one lets him do.
+L. THE MEN ARE ALIVE WHILE YOU THINK: each bounces on his own rhythm and style (hop, stalk, sit), half-steps in and
+   back, paws and feints; the other covers up or pulls away. A soft shadow under every boot. Tired men slow down
+   and drop the lead hand.
+M. PUNCHES LAND: a landed head shot snaps the head back, a hook turns it, a body shot folds him (men's set; the
+   women's set is being redone now).
+N. THE HOLO FIGHTER (your Q-367): the HEAD / BODY bars are gone - each side shows the boxer's muscle holo, the head
+   number on his head and the body number on his ribs. The part glows by what is left and blinks when hit.
+TELL ME: do the men look alive now while you think? Is the holo easier to read than the bars?
+
 S596 build (2026-12-02) - THE NEW FIGHT IS IN THE GAME (until now it lived only on the browser test page)
 
 IN THE .EXE:

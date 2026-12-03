@@ -74,6 +74,7 @@ const EDGE = [
   [{}, [0, 5], [63], null, [1, 1], { coast: 2, shell: 1 }],
   [{ stCap: 6, cornerBreath: 0, cornerBreathN: 0, cd: 1, cdStyle: 2, cdAns: 2, backCounter: 2, backCrit: 0, hurtWin: 1, kdLight: 1 }, [2, 4], [51, 52]],
   [{ stCap: 4, guardP: 0, guardCost: 2, redDmg: 0, redHit: 20, feintHalf: 1, feintSee: 0, feintRefund: 0, feintPunish: 0 }, [1, 5], [53]],
+  [{ guardLead: 1, guardFade: 25, guardP: 0 }, [0, 2], [64, 65]],   /* GUARD2: lead hand only with the Guard, a steep fade */
   [{}, [0, 1], [54], [5, 1, 77]],
   [{}, [2, 3], [55], [9, 100, 0]],
 ];
