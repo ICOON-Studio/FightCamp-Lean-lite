@@ -441,9 +441,9 @@ func _range(d: int) -> void:
 	range_box.add_child(p)
 	Kit.help(p, "# Range - out of reach\nNOTHING|lands from here" if d >= 4 else "# Range - %s\nAPART|%d tile%s" % [D.RANGE_N[d], d, "s" if d > 1 else ""], "up")
 	for i in 3:
-		var on := mini(3, d) == i + 1 and d < 4
+		var on := mini(3, d) == 3 - i and d < 4
 		var tab := Kit.slab(p, Rect2(i * 128, 0, 122, 38), Kit.GOLD if on else Color(0.05, 0.06, 0.10, 0.92))
-		Kit.put(tab, ["CLOSE", "MID", "LONG"][i], 28, Kit.INK if on else Kit.DIM, Rect2(0, 0, 122, 38), HORIZONTAL_ALIGNMENT_CENTER, "arcade")
+		Kit.put(tab, ["LONG", "MID", "CLOSE"][i], 28, Kit.INK if on else Kit.DIM, Rect2(0, 0, 122, 38), HORIZONTAL_ALIGNMENT_CENTER, "arcade")
 
 
 ## THE EXCHANGE: data from Fight4Beats.lanes, drawn as picture tiles (Fight4Tiles); title "LAST EXCHANGE" / "THIS EXCHANGE"

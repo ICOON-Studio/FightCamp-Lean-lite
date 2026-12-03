@@ -119,7 +119,7 @@ button.b{background:#111827cc;color:var(--txt);border:2px solid var(--line);font
 <div class="plate me" id="pme"></div><div id="hudmid"></div><div class="plate him" id="phim"></div>
 <div id="ringside"><div class="rh">RINGSIDE</div><div class="rs"></div><div id="acap"></div></div>
 <div id="habits"></div>
-<div id="range"><span>CLOSE</span><span>MID</span><span>LONG</span></div>
+<div id="range"><span>LONG</span><span>MID</span><span>CLOSE</span></div>
 <div id="coming"></div>
 <div id="last"><div id="lt">THE EXCHANGE</div><div id="beats"></div><div id="gobox"></div></div>
 <div id="ans"><div id="q"></div><div class="row" id="cards"></div><div id="cdpile"></div></div>
@@ -250,7 +250,7 @@ function labels() { plate(ME); plate(HE); const d = V.d, x = Math.min(TUNE.exch,
   const dr = busy && !holding && DOER != null ? DOER : V.lead, lt = holding ? (V.lead === ME ? 'NEXT: YOU ATTACK' : `NEXT: ${nm} ATTACKS`) : busy ? (DOER == null ? (V.lead === ME ? 'YOUR LEAD' : `${nm} ATTACKS`) : DOER === ME ? 'YOU THROW' : `${nm} THROWS`) : V.lead === ME ? 'YOUR LEAD' : `${nm} ATTACKS`;
   const sc = `The judges' cards (10 to the winner of a round). This round, ${TUNE.judge > 1 ? 'points' : 'clean punches'}: you ${V.rd[ME]}, ${G.f[HE].n} ${V.rd[HE]}.`;
   $('hudmid').innerHTML = `<div class="jd" style="left:770px" data-tip="${sc}">${V.score[ME]}</div><div class="hex" data-tip="Round ${V.r} of ${TUNE.rounds}, exchange ${x} of ${TUNE.exch}."><b>R${V.r}</b><i>EXCH ${x} / ${TUNE.exch}</i></div><div class="jd" style="left:1090px" data-tip="${sc}">${V.score[HE]}</div><div id="lead" style="background:${dr === ME ? '#2f7bff' : '#d8323a'}">${lt}</div>`;
-  [...$('range').children].forEach((el, i) => { el.className = Math.min(3, d) === i + 1 ? 'on' : ''; el.dataset.tip = d >= 4 ? 'Out of reach: nothing lands from here.' : `${d} tile${d > 1 ? 's' : ''} apart.`; }); }
+  [...$('range').children].forEach((el, i) => { el.className = Math.min(3, d) === 3 - i ? 'on' : ''; el.dataset.tip = d >= 4 ? 'Out of reach: nothing lands from here.' : `${d} tile${d > 1 ? 's' : ''} apart.`; }); }
 const live = () => { V = { d: dist(G), lead: G.lead, r: G.round, x: G.ex + 1, score: G.score, rd: G.roundDealt, kds: G.kds }; S = G.f.map((f) => [f.head, f.body, f.st, f.gm]); };
 
 // ---- cards ----

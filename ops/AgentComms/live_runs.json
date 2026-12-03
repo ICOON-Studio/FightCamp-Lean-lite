@@ -189,6 +189,13 @@
    "started": "2026-12-03T18:16",
    "eta": "~90 min",
    "status": "running"
+  },
+  "REPLAY3D1": {
+   "title": "Your idea: replay a card fight in our 3D ring (phase 1: the bout file, TITLE > REPLAY A FIGHT, the 3D playback)",
+   "who": "claude console c18",
+   "started": "2026-12-03T18:58",
+   "eta": "~90 min",
+   "status": "running"
   }
  },
  "codex_budget": {

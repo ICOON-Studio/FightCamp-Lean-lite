@@ -8,6 +8,20 @@ PARTLY - the streak ends in a starburst ON the other man's head, against his rul
 Read first: ops/research/WORKER_S566.md, this brief, docs/hudc2/exe_critic2_review.md (THE LIST TO 10/10 - your spec),
 docs/HUDC2_RESULT.md, the C mocks (ops/previews/s596_hudfx/mock/C_arcade_*.png), memory feedback_nothing_near_fighters_s562.
 
+## FIRST: HIS NOTE ON THE EXCHANGE TILES (3 Dec evening, a still of "THE EXCHANGE - ROUND 1, EXCHANGE 2 OF 10")
+"this is not clean at all need to show action reaction from both fighters". On his still: YOU-1 Left Hook BLOCKED and YOU-2 Check
+Hook BLOCKED each show a one-man card painting with "I, Block high STOPS IT"; YOU-3 Step back / Mid and IRON-4 Walks through it /
+Close are two separate one-man tiles; Iron's tile has NO picture and a gold-bordered tooltip ("Iron walks through it - Close")
+stays open over it. Decided (Claude, designer):
+a. ONE TILE = ONE BEAT WITH BOTH MEN: the picture is the pair at contact, cut from the same pair frames the ring plays for that
+   beat (EXCHFLOW2 layers / the pair runs: the hook landing on Iron's high guard) - never a one-man card painting.
+b. Two short lines under it, one per man in his colour: "YOU  Left Hook" / "IRON  Block high - STOPS IT" (or "LANDS -3 HEAD").
+c. A move and its answer share a tile: "YOU step back -> IRON walks through to Close" with the pair after the step.
+d. The "I," glyph is a broken icon (a missing font glyph): find it (Fight4Tiles / Fight4Beats) and draw the real icon or none.
+e. Every tile has its picture; no tooltip stays open after the mouse leaves (hide on exit and on every redraw).
+Owned: scripts/ui/fight4/Fight4Tiles.gd, Fight4Beats.gd (+ what feeds them the pair frame). Check on stills of 3 exchanges: a
+blocked combination, a landed crit, a step + walk-through. The web strip gets the same in NARRATE4.
+
 ## Do (the critic's list, in its order; all ten)
 1. The lead effect = a THROWN GLOVE behind the men: a painted glove in the leader's colour (~90 px), flying from the leader's
    side toward the other along the top-rope line ABOVE both heads, 3 speed lines, 0.4 s, behind the men and in front of nothing
