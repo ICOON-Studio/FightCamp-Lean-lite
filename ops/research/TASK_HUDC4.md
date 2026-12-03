@@ -28,7 +28,8 @@ docs/HUDC3_RESULT.md, the C mocks (ops/previews/s596_hudfx/mock/C_arcade_*.png),
 8. Label the holo rings: tiny "HEAD" / "BODY" (10-11 px, grey).
 9. RANGE PILLS STAY LONG - MID - CLOSE left to right (HIS ruling, 3 Dec: "close should be right side and long left side" -
    the critic's "mock order" loses to him). Only add "FROM MID" (the range) to the combination label.
-10. Narrator line on one line (cap ~660 px; if longer, the reaction half only).
+10. Narrator line on one line (cap ~660 px; if longer, the reaction half only). The whole web narrator booth comes to the .exe
+    after you (NARREXE1 Part B, his "put the narrator in the exe too"): keep the one-liner simple, leave room for a side booth.
 11. The bottom band is one shape on every screen: the result panel from the first beat ("THE EXCHANGE SO FAR - ...").
 12. Combination slots with the card picture: that is CARDFACE4's item e (the slot card is the hand card) - do not redo it; check
    it landed and say so.

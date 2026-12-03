@@ -74,8 +74,8 @@
   "CARDS2": {
    "title": "Your chat's close-round rule (ring control + aggression): measure it, then into the game",
    "seat": "claude-console",
-   "status": "running",
-   "note": "starts after IRON1 (same rules file)",
+   "status": "landed",
+   "note": "888b81523: close rounds -> ring generalship, then aggression; ON both homes, styles 47-53, worst pairing 59.7; 10-8 wide stays off (60.2)",
    "started": "2026-12-03T17:45",
    "eta": "2 h",
    "tab": "c55"
@@ -101,8 +101,11 @@
   "FIGHT4FIX1": {
    "title": "Tired men defend worse; a block alone does not win the lead",
    "seat": "claude-console",
-   "status": "queued",
-   "note": "after CARDS2 (same rules file)"
+   "status": "running",
+   "note": "",
+   "who": "claude console c58",
+   "started": "2026-12-03T23:51",
+   "eta": "~3 h"
   },
   "NARRATE2": {
    "title": "The narrator, round 2: your pick A, the slab on the acting man's side, no frozen pose at the bell + the critic's list",
@@ -235,15 +238,8 @@
    "seat": "claude",
    "title": "Card frame: one thin frame, art edge to edge, medallion, glow on the hit",
    "started": "2026-12-03T21:36",
-   "status": "running",
-   "note": "console tab c23 (S597)"
-  },
-  "NARRATE5": {
-   "seat": "claude",
-   "title": "Narrator booth words: one subject, whole chain, NEXT says what decided it",
-   "started": "2026-12-03T21:36",
-   "status": "running",
-   "note": "console tab c24 (S597)"
+   "status": "superseded",
+   "note": "console tab c23 (S597); paused itself on low RAM at 22:32 (his game) - card faces both homes + seat test done, uncommitted; needs screen test, stills, 945 bouts, sheet, commit -> CARDFACE4B (c30) in the same worktree"
   },
   "SHARPMEN2": {
    "seat": "claude",
@@ -258,6 +254,41 @@
    "started": "2026-12-03T21:43",
    "status": "running",
    "note": "console tab c28 (S597)"
+  },
+  "NARRATE6": {
+   "seat": "claude",
+   "title": "Narrator booth round 6: sofa sizes, cause before dice, NEXT with its rule, nothing clipped",
+   "started": "2026-12-03T23:11",
+   "status": "running",
+   "note": "console tab c29 (S597); bouts + film wait for his game to close"
+  },
+  "CARDFACE4B": {
+   "seat": "claude",
+   "title": "Cards v3 finish: screen test, stills, 945 bouts, sheet, commit",
+   "started": "2026-12-03T23:50",
+   "status": "running",
+   "note": "console tab c30 (S597), worktree wt/cardface4"
+  },
+  "REPLAY3D2": {
+   "seat": "claude",
+   "title": "3D replay part 2: test on today's rules, 3 stills, then the end-panel buttons",
+   "started": "2026-12-03T23:50",
+   "status": "blocked",
+   "note": "tab c31 closed for DECKS1 (6-tab cap) while it waited on SHARPMEN2; part A test in docs/REPLAY3D2_RESULT.md; relaunch for the stills once SHARPMEN2 ships"
+  },
+  "NARREXE1": {
+   "seat": "claude",
+   "title": "The narrator booth in the .exe (his ask): port the words, then the booth after HUDC4",
+   "started": "2026-12-03T23:55",
+   "status": "running",
+   "note": "console tab c32 (S597)"
+  },
+  "DECKS1": {
+   "seat": "claude",
+   "title": "The DECKS page (his ask): a panel per discipline deck with our art, web then .exe",
+   "started": "2026-12-03T23:59",
+   "status": "running",
+   "note": "console tab c33 (S597)"
   }
  },
  "codex_budget": {
