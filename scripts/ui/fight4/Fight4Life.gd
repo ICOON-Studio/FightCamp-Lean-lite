@@ -18,8 +18,8 @@ extends RefCounted
 ## Pure: no node, no picture; Fight4Ring draws what frame_at() says.
 
 const STYLE := {
-	"out": {"base": "hop", "every": Vector2(1.2, 2.6), "mix": {"paw": 3, "jabfeint": 2, "crossfeint": 2, "bodyfeint": 1, "level": 1, "fidget2": 1}},
-	"press": {"base": "stalk", "every": Vector2(1.6, 3.0), "mix": {"bodyfeint": 3, "crossfeint": 3, "paw": 2, "level": 1, "fidget2": 1}},
+	"out": {"base": "hop", "every": Vector2(1.0, 3.2), "mix": {"paw": 3, "jabfeint": 2, "crossfeint": 2, "bodyfeint": 1, "level": 1, "fidget2": 1}},
+	"press": {"base": "stalk", "every": Vector2(1.4, 3.8), "mix": {"bodyfeint": 3, "crossfeint": 3, "paw": 2, "level": 1, "fidget2": 1}},
 	"counter": {"base": "sit", "every": Vector2(2.2, 4.0), "mix": {"crossfeint": 3, "jabfeint": 2, "paw": 1, "level": 1, "fidget3": 1}},
 }
 ## S596 video critic on the first film: "the exact same lead-glove flick twice in 1.2 s", "the same guard-lift 3 times",
@@ -30,7 +30,7 @@ const COOLDOWN_S := 6.0
 const FAMILY := {"paw": "lead", "jabfeint": "lead"}
 const FAMILY_S := 3.0
 const APART_S := 0.6
-const TEMPO := [0.93, 1.08]            # GuardLife.TEMPO: each man his own rate (blue, red)
+const TEMPO := [0.9, 1.1]              # GuardLife.TEMPO 0.93 / 1.08, wider (THINKLIFE3 critic: "the sways look in phase")
 ## the closest range (3 Long, 2 Mid, 1 Close) a hand move is shown at. S596 critic, second film: the body feint's lunge at Mid
 ## "drives his lead glove right into the other man's face" - Long only.
 const NEAREST := {"paw": 3, "jabfeint": 2, "crossfeint": 2, "bodyfeint": 3}
@@ -45,15 +45,36 @@ const BASE := ["life_hop", "life_stalk", "life_sit"]
 ## range's spot - the pressure fighter stalks in and back, the out-fighter drifts out and back, the counter-puncher now and
 ## then. Rows by the range he stands at: "in" = [step in, step back out], "out" = [step out, step back in]. Never in the
 ## first STEP_FIRST s of a wait (the beat most often starts from the spot), never while tired or hurt.
-const STEP := {"press": {"kind": "in", "every": Vector2(4.5, 8.0)}, "out": {"kind": "out", "every": Vector2(4.0, 7.5)},
+const STEP := {"press": {"kind": "in", "every": Vector2(4.5, 8.0)}, "out": {"kind": "out", "every": Vector2(3.0, 6.0)},
 	"counter": {"kind": "out", "every": Vector2(7.0, 12.0)}}
 ## A step in only from Long: from Mid the one-man step put his glove in the other man's face on the first film (THINKLIFE2).
 const STEP_ROWS := {"in": {3: ["in2", "out3"]}, "out": {3: ["out4", "in3"], 2: ["out3", "in2"], 1: ["out2", "in1"]}}
 const STEP_FIRST := 3.5
+## THINKLIFE3 (the frame critic on THINKLIFE2's film: "a step-and-return in half a second reads as a twitch", "nobody
+## circles"): a man STAYS where his step put him STAY s (his rhythm there) before the step home; the out-fighter circles (a
+## side step and back, SIDE: tools/pics2d_life.gd SIDERUNS) as often as he steps out, the others now and then.
+const STAY := Vector2(0.8, 1.8)
+const SIDE := ["sidel", "sider"]
+## round 3: OFF. From the fight's side-on camera a side step moves the man up or down the picture - the critic read it as a
+## hop, rising tall, a boot floating over its shadow ("the pressure fighter hops onto his toes", "rear boot drops below his
+## foot line") in two rounds. The rows stay rendered (sidel / sider), never picked, as fidget7 and the weaves.
+const SIDE_P := {"out": 0.0, "press": 0.0, "counter": 0.0}
+## round 2 critic: "Blue backs off and Red does not follow" - the pressure fighter FOLLOWS the other man's step out: a step in
+## FOLLOW_AFTER s later, held while the other is away, and back out as he steps home (the gap stays; the pair drifts)
+const FOLLOW_AFTER := 0.25
+const FOLLOW_BACK := 0.35   # s before the other man's step home the follower steps back out
 ## REACTIONS: a lone paw or feint makes the other man cover (flinch) or pull his head back, 0.1 s after it starts
-const REACT := {"paw": "flinch", "jabfeint": "flinch", "crossfeint": "pull", "bodyfeint": "flinch"}
-const REACT_P := 0.7
-const REACT_AFTER := 0.1
+## round 2 critic: the pull "gloves flung above the head, leaning back" read as a startled flinch - out; the cover only
+## round 3: the cover (pro_idle_to_block) read as "both gloves forward plus a front knee lift", a copy of the paw: the answer
+## is the head dip (the level change, the shadow exchange's own answer)
+const REACT := {"paw": "level", "jabfeint": "level", "crossfeint": "level", "bodyfeint": "level"}
+const REACT_P := 0.85
+## THINKLIFE3 (critic: "Red always copies Blue 0.25 s later with the same two-glove pose"): the answer by his style - the
+## out-fighter takes a step out (his feet answer), the counter-puncher answers smallest (the pull or nothing), the pressure
+## fighter covers or holds his ground. [answer, weight]; "" = he does not answer.
+const ANSWER := {"out": [["step", 3], ["", 1], ["react", 2]], "counter": [["", 3], ["react", 2]],
+	"press": [["react", 3], ["", 2]]}
+const REACT_AFTER := Vector2(0.18, 0.32)   # round 2 critic: at 0.1 s "both lead hands come up at the same moment, mirroring"
 
 var rows: Dictionary = {}              # row -> [offs, root] (Fight4LifeData)
 var d := 3
@@ -63,6 +84,8 @@ var shadow_at := 0.0
 var shadows := 0
 var steps := 0                         # tests: step pairs planned
 var reacts := 0                        # tests: reactions planned
+var circles := 0                       # tests: side-step pairs planned (THINKLIFE3)
+var follows := 0                       # tests: the pressure fighter followed a step out (THINKLIFE3)
 var _in_shadow := false
 
 
@@ -78,7 +101,7 @@ func setup(data: Dictionary, dist: int, styles: Array, tired: Array, seed_v: int
 		var stt: String = ("hurt" if tired[i] else "") if tired[i] is bool else str(tired[i])
 		var m := {"side": side, "style": st, "tired": stt != "", "state": stt, "q": [], "end": 0.0, "last": "", "used": {},
 			"starts": [], "o": 0.0}
-		m.next_move = _r(STYLE[st].every) * (0.5 if i == 0 else 0.8)
+		m.next_move = _r(STYLE[st].every) * rng.randf_range(0.3, 1.0)   # THINKLIFE3: either man may start (was blue first)
 		m.step_at = STEP_FIRST + rng.randf_range(0.0, 3.0) + 1.5 * i
 		_hold(m, rng.randf_range(0.0, 0.12) + 0.07 * i)   # never in step: each starts his rhythm at his own moment
 		men.append(m)
@@ -172,13 +195,31 @@ func _do(m: Dictionary, mv: String) -> void:
 	var t0 := float(m.end)
 	_push(m, "life_%s_%s" % [mv, m.side], float(SPEED.get(mv, 1.0)) * (0.85 if m.tired else 1.0), "move")
 	if REACT.has(mv) and not _in_shadow and rng.randf() < REACT_P:
-		_react(men[1 - men.find(m)], t0 + REACT_AFTER, str(REACT[mv]))
+		var B: Dictionary = men[1 - men.find(m)]
+		var a := _answer(str(B.style))
+		if a != "":
+			_react(B, t0 + _r(REACT_AFTER), str(REACT[mv]) if a == "react" else a)
+
+
+func _answer(style: String) -> String:
+	var opts: Array = ANSWER.get(style, [["react", 1]])
+	var tot := 0.0
+	for o in opts:
+		tot += float(o[1])
+	var x := rng.randf() * tot
+	for o in opts:
+		x -= float(o[1])
+		if x <= 0.0:
+			return str(o[0])
+	return ""
 
 
 ## the other man answers a paw or a feint: his queue is cut at t (only rhythm there, on his spot) and the reaction goes in
 func _react(B: Dictionary, t: float, kind: String) -> void:
+	if kind == "step" and t < STEP_FIRST:   # no step in a wait's first STEP_FIRST s (the beat most often starts from the spot)
+		kind = "level"
 	var row := "life_%s_%s" % [kind, B.side]
-	if B.tired or not rows.has(row):
+	if B.tired or (kind != "step" and not rows.has(row)):
 		return
 	while float(B.end) < t:   # his queue does not reach t yet: his rhythm on to there first
 		_push(B, _base_row(B), float(TEMPO[0 if B.side == "blue" else 1]))
@@ -188,27 +229,70 @@ func _react(B: Dictionary, t: float, kind: String) -> void:
 	while (B.q as Array).size() > 1 and float(B.q[-1].t0) >= t:
 		B.q.pop_back()
 	B.end = t
-	_push(B, row, 1.0, "move")
-	_hold(B, rng.randf_range(0.05, 0.15))
+	if kind == "step":   # THINKLIFE3: the out-fighter's feet answer - a step out (and home later)
+		if not _step(B, ["out4", "in3"] if d >= 3 else ["out3", "in2"] if d == 2 else ["out2", "in1"]):
+			_push(B, _base_row(B), float(TEMPO[0 if B.side == "blue" else 1]))
+			return
+		B.step_at = float(B.end) + _r(STEP[B.style].every)
+	else:
+		_push(B, row, 1.0, "move")
+		_hold(B, rng.randf_range(0.05, 0.15))
 	B.next_move = maxf(float(B.next_move), float(B.end) + 0.8)
 	reacts += 1
 
 
-## a step and the step back (STEP_ROWS): the man ends on his spot
-func _step(m: Dictionary) -> bool:
-	var k: String = STEP[m.style].kind
-	if not (STEP_ROWS[k] as Dictionary).has(d):
-		return false   # the pressure fighter does not step back to wait: he holds his ground
-	var pr: Array = STEP_ROWS[k][d]
+## a step and the step back (STEP_ROWS, or the side steps SIDE; pr given = that pair): the man ends on his spot.
+## THINKLIFE3: he stays where the step put him STAY s, his rhythm there, before the step home.
+func _step(m: Dictionary, pr: Array = []) -> bool:
+	if pr.is_empty():
+		var k: String = STEP[m.style].kind
+		var side_ok := rows.has("life_%s_%s" % [SIDE[0], m.side]) and rows.has("life_%s_%s" % [SIDE[1], m.side])
+		if side_ok and rng.randf() < float(SIDE_P.get(m.style, 0.0)):
+			pr = SIDE
+		elif (STEP_ROWS[k] as Dictionary).has(d):
+			pr = STEP_ROWS[k][d]
+		else:   # the pressure fighter does not step back to wait: at Mid and Close he holds his ground (and follows)
+			return false
 	for n in pr:
 		if not rows.has("life_%s_%s" % [n, m.side]):
 			return false
+	var t_step: float = float(m.end)
 	_push(m, "life_%s_%s" % [pr[0], m.side], 1.0, "step")
-	_push(m, _base_row(m), float(TEMPO[0 if m.side == "blue" else 1]), "")   # one rhythm cycle where the step put him
-	_hold(m, rng.randf_range(0.0, 0.25))
+	var stay_to: float = float(m.end) + _r(STAY)
+	while float(m.end) < stay_to:   # his rhythm where the step put him
+		_push(m, _base_row(m), float(TEMPO[0 if m.side == "blue" else 1]), "")
+	_hold(m, rng.randf_range(0.0, 0.2))
 	_push(m, "life_%s_%s" % [pr[1], m.side], 1.0, "home")
 	steps += 1
+	if pr == SIDE:
+		circles += 1
+	elif str(pr[0]).begins_with("out"):
+		_follow(men[1 - men.find(m)], t_step + FOLLOW_AFTER, float(m.q[-1].t0))
 	return true
+
+
+## the pressure fighter F follows the other man's step out: in at t, held, back out at t_home (as the other steps home)
+func _follow(F: Dictionary, t: float, t_home: float) -> void:
+	if F.tired or str(F.style) != "press" or t_home - t < 1.3:   # room for his step in (0.86 s) and FOLLOW_BACK
+		return
+	for n in ["in2", "out3"]:
+		if not rows.has("life_%s_%s" % [n, F.side]):
+			return
+	while float(F.end) < t:
+		_push(F, _base_row(F), float(TEMPO[0 if F.side == "blue" else 1]))
+	for s in F.q:
+		if float(s.t0) + float((s.offs as Array)[-1]) + float(s.get("hold", 0.0)) > t and (str(s.kind) != "" or float(s.o) != 0.0):
+			return   # he is in a move or a step then
+	while (F.q as Array).size() > 1 and float(F.q[-1].t0) >= t:
+		F.q.pop_back()
+	F.end = t
+	_push(F, "life_in2_" + str(F.side), 1.0, "step")
+	while float(F.end) < t_home - FOLLOW_BACK:   # round 5: he gives the ground back first (the two lead feet crossed when both moved at once)
+		_push(F, _base_row(F), float(TEMPO[0 if F.side == "blue" else 1]))
+	_push(F, "life_out3_" + str(F.side), 1.0, "home")
+	F.step_at = float(F.end) + _r(STEP[F.style].every)
+	F.next_move = maxf(float(F.next_move), float(F.end) + 0.6)
+	follows += 1
 
 
 ## fills both men's queues to time t
@@ -305,8 +389,48 @@ func frame_at(i: int, t: float) -> Array:
 	for j in n:
 		if float(seg.offs[j]) <= t - float(seg.t0) + 1e-6:
 			k = j
-	var dx: float = float(seg.get("o", 0.0)) + float(seg.get("fix", 0.0)) * (float(k) / float(maxi(1, n - 1)))
-	return [str(seg.row), k, dx]
+	return [str(seg.row), k, _dx(seg, k)]
+
+
+func _dx(seg: Dictionary, k: int) -> float:
+	var n: int = (seg.offs as Array).size()
+	return float(seg.get("o", 0.0)) + float(seg.get("fix", 0.0)) * (float(k) / float(maxi(1, n - 1)))
+
+
+## THINKLIFE3: man i is inside a step pair at t (stepping out, standing where it put him, or stepping home)
+func away(i: int, t: float) -> bool:
+	var seg: Dictionary = {}
+	for s in men[i].q:
+		if float(s.t0) <= t:
+			seg = s
+	return not seg.is_empty() and (str(seg.kind) in ["step", "home"] or absf(float(seg.o)) > 1e-6)
+
+
+## THINKLIFE3 (the step's cut): the pictures that take man i home to his spot from where he is at t, [[row, frame, dx]...]:
+## inside a step out, that step backwards; inside the step home, the rest of it; between the two, the whole step home.
+## Empty when he stands on his spot. The ring plays them in SETTLE_S before the beat's first picture.
+func settle_path(i: int, t: float) -> Array:
+	var q: Array = men[i].q
+	var si := 0
+	for j in q.size():
+		if float(q[j].t0) <= t:
+			si = j
+	var seg: Dictionary = q[si]
+	var k: int = int(frame_at(i, t)[1])
+	var out: Array = []
+	if str(seg.kind) == "step":
+		for j in range(k - 1, -1, -1):
+			out.append([str(seg.row), j, float(seg.o)])
+	elif str(seg.kind) == "home":
+		for j in range(k + 1, (seg.offs as Array).size()):
+			out.append([str(seg.row), j, _dx(seg, j)])
+	elif absf(float(seg.o)) > 1e-6:
+		for s in q.slice(si + 1):
+			if str(s.kind) == "home":
+				for j in (s.offs as Array).size():
+					out.append([str(s.row), j, _dx(s, j)])
+				break
+	return out
 
 
 ## true when man i stands on his plain guard at t (between two things)

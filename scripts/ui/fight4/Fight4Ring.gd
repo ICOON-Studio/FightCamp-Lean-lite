@@ -15,9 +15,9 @@ const LifeData := preload("res://scripts/ui/fight4/Fight4LifeData.gd")
 const C4 := preload("res://scripts/rules/fight4/F4Core.gd")   # THINKLIFE1: the range now, when the loop comes back after a scene
 const Shadows := preload("res://scripts/ui/fight4/Fight4Shadows.gd")   # THINKLIFE2: a soft shadow under each boot
 
-const FAM := {"stiff": "jab", "jab": "jab", "cross": "cross", "bjab": "body_jab", "hook": "lead_hook", "check": "lead_hook", "rhook": "rear_hook",
-	"bhook": "body_hook", "upper": "rear_uppercut", "over": "overhand", "bcross": "body_cross"}
-const ALT := {"slipped": "missed", "rolled": "missed", "short": "missed", "ko": "landed"}
+const Runs := preload("res://scripts/ui/fight4/Fight4RingRuns.gd")   # THINKLIFE3: the "which run" statics
+const FAM := Runs.FAM
+const ALT := Runs.ALT
 const RANGE_M := {3: 0.0, 2: 0.355, 1: 0.55}
 const MEN := 700.0          # a frame is drawn 700 px square (a wide one 1400 x 700)
 const MEN_TOP := 6.0
@@ -50,6 +50,10 @@ var life_rows: Dictionary = {}   # tests: rows the loop drew
 var life_stops := 0
 var life_off_m := 0.0        # tests: at the last stop, how far a man stood from his guard spot (m)
 var life_pos := {}           # where the men stood when the loop stopped (the next plan carries in from there)
+var life_t := 0.0            # THINKLIFE3: the loop's clock (where a step is when the ring cuts in)
+var life_settles := 0        # tests: times a man finished his step home before a beat
+const SETTLE_S := 0.4        # THINKLIFE3: a click mid-step: the step home at its own pace (at most this long) before the beat
+                             # (0.15 s read as "a snap back to the mark, 75 px in one quarter second" to the frame critic)
 ## the loop's own dice: the bout seeds the global ones, and every wait replayed the first one move for move (S596 critic)
 var _life_rng := RandomNumberGenerator.new()
 
@@ -114,65 +118,17 @@ func _rect() -> TextureRect:
 	return t
 
 
-# ---- which run (fight4.html runFor / koRuns / the steps) ----
-## the run's name for this colour, punch family, outcome and distance, or ""
+# ---- which run: Fight4RingRuns.gd ----
 static func run_for(color: String, fam: String, out: String, d: int) -> String:
-	for o in [out, ALT.get(out, ""), "landed"]:
-		if o == "":
-			continue
-		var n := "%s_%s_%s" % [color, fam, o]
-		if out != "short" and d <= 2 and Set.runs().has("%s_r%d" % [n, d]):
-			return "%s_r%d" % [n, d]
-		if Set.runs().has(n):
-			return n
-	return ""
-
-
-## the knockdown: his landed run to the contact, the fall, then the get-up of the man down when the bout goes on
+	return Runs.run_for(color, fam, out, d)
 static func ko_runs(color: String, fam: String, d: int, up: bool) -> Array:
-	var ko := run_for(color, fam, "ko", d)
-	var m := RegEx.create_from_string("_ko(_r\\d)?$").search(ko)
-	if m == null:
-		return [{"r": ko}]
-	var rg := m.get_string(1)
-	var out: Array = []
-	var ld := "%s_%s_landed%s" % [color, fam, rg]
-	if Set.runs().has(ld) and int(Set.runs()[ld][1]) > 0:
-		out.append({"r": ld, "to": int(Set.runs()[ld][1])})
-	out.append({"r": ko})
-	if up:
-		var gc := "blue" if color == "red" else "red"
-		for g in ([gc + "_getup" + rg] if rg != "" else [gc + "_getup_" + fam, gc + "_getup"]):
-			if Set.runs().has(g):
-				out.append({"r": g, "up": 1})
-				break
-	return out
-
-
+	return Runs.ko_runs(color, fam, d, up)
 static func step_run(color: String, step: String, d: int) -> String:
-	var n := color + "_" + ("step_in" if step == "in" else "back_off" if step == "back" else "circle_out")
-	for x in ["%s_r%d" % [n, mini(3, d)], n]:
-		if Set.runs().has(x):
-			return x
-	return ""
-
-
-## the slide of a pair picture, metres (slideM): blue runs are drawn from a camera on their own man
+	return Runs.step_run(color, step, d)
 static func slide_m(r: String, t: float) -> float:
-	if r.begins_with("red_") == r.contains("_getup"):
-		return 0.0
-	var m := RegEx.create_from_string("_r(\\d)$").search(r)
-	var rg := int(m.get_string(1)) if m else 3
-	var st := RegEx.create_from_string("^red_(step_in|back_off)").search(r)
-	if st == null:
-		return -float(RANGE_M[rg])
-	var to := rg if m else (2 if st.get_string(1) == "step_in" else 3)
-	var from := mini(3, to + 1) if st.get_string(1) == "step_in" else maxi(1, to - 1)
-	return -(float(RANGE_M[from]) + (float(RANGE_M[to]) - float(RANGE_M[from])) * t)
-
-
+	return Runs.slide_m(r, t)
 static func is_wide(r: String) -> bool:
-	return RegEx.create_from_string("_ko(_r\\d)?$|_getup|_knockdown$").search(r) != null
+	return Runs.is_wide(r)
 
 
 ## every frame of the run on disk (pace 0 checks instead of drawing)
@@ -232,6 +188,9 @@ func show_frame(run: String, k: int, m: float) -> void:
 
 func idle(d: int) -> void:
 	var dd := clampi(d, 1, 3)
+	if life_on and life != null and int(life.d) == dd and pace > 0.0:
+		return   # THINKLIFE3: already waiting at this range - the men carry on (the screen calls idle again when he picks his
+		# lead; the restart drew both men on their spots mid-step: the frame critic's "teleports 70 px at the cut")
 	for n in ["blue_guard_bob_r%d" % dd if dd <= 2 else "blue_guard_bob", "blue_guard_bob", "blue_guard"]:
 		if Set.runs().has(n):
 			if pace > 0.0:
@@ -242,6 +201,7 @@ func idle(d: int) -> void:
 
 ## the runs one after another, each frame at the page's pace (playScene): [{r, to?, up?}]
 func play_scene(list: Array) -> void:
+	await _settle()
 	life_stop()
 	var todo: Array = []
 	for x in list:
@@ -273,6 +233,7 @@ func play_scene(list: Array) -> void:
 
 ## a trade or an answer: the two layers step by step (drawPlan); top = who is in front first; follow = the take's own order
 func play_plan(P: Dictionary, top: String, follow: bool) -> void:
+	await _settle()
 	life_stop()
 	life_pos = {}
 	if not check_plan(P):
@@ -339,7 +300,7 @@ func _front(side: String) -> void:
 ## where the men stood in the last pair picture (posIn), for a plan's carry-in
 func last_pos() -> Dictionary:
 	if not life_pos.is_empty() and pace > 0.0:   # THINKLIFE1: the loop drew last
-		return life_pos
+		return _spots() if _off_spot() else life_pos   # THINKLIFE3: mid-step, the plan starts from the spot _settle ends on
 	if last_pic.is_empty() or pace <= 0.0:
 		return {}
 	return Lay.pos_in(last_pic.run, last_pic.k, last_pic.m)
@@ -443,32 +404,65 @@ func _life_loop(id: int, d: int, data: Dictionary) -> void:
 	var step := 1.0 / 30.0
 	while id == life_id and is_inside_tree():
 		life.fill(t)
+		life_t = t
 		var pos := {}
 		for i in 2:
-			var side: String = ["blue", "red"][i]
-			var f: Array = life.frame_at(i, t)
-			var row: String = f[0]
-			var r: Array = data[row]
-			var spot: float = float(sp.get(side, r[1][0])) + float(f[2])   # THINKLIFE2: + where his steps put him
-			pos[side] = spot + float(r[1][int(f[1])]) - float(r[1][0])
-			var key := "%s_%d" % [row, int(f[1])]
-			if key == shown[i]:
-				continue
-			shown[i] = key
-			var tr: TextureRect = lb if i == 0 else lr
-			tr.texture = load(LifeData.dir(Set.women) + key + ".webp")
-			_kit(tr)
-			tr.position = Vector2(960 - MEN / 2 - (spot - float(r[1][0])) * PXM, MEN_TOP)
-			shadows.put("lb" if i == 0 else "lr", LifeData.dir(Set.women) + key + ".webp", tr.position, tr.size)
-			tr.visible = true
-			men.visible = false
-			life_frames += 1
-			life_rows[row] = 1
-			if row.contains("_landed"):
-				life_lands += 1
+			pos[["blue", "red"][i]] = _life_draw(i, life.frame_at(i, t), sp, data, shown)
 		life_pos = pos
 		await get_tree().create_timer(step * pace).timeout
 		t += step
+
+
+## man i in picture f = [row, frame, dx] (Fight4Life); returns where he stands (m). shown: the last key a man drew
+func _life_draw(i: int, f: Array, sp: Dictionary, data: Dictionary, shown: Array) -> float:
+	var side: String = ["blue", "red"][i]
+	var row: String = f[0]
+	var r: Array = data[row]
+	var spot: float = float(sp.get(side, r[1][0])) + float(f[2])   # THINKLIFE2: + where his steps put him
+	var key := "%s_%d" % [row, int(f[1])]
+	if key != shown[i]:
+		shown[i] = key
+		var tr: TextureRect = lb if i == 0 else lr
+		tr.texture = load(LifeData.dir(Set.women) + key + ".webp")
+		_kit(tr)
+		tr.position = Vector2(960 - MEN / 2 - (spot - float(r[1][0])) * PXM, MEN_TOP)
+		shadows.put("lb" if i == 0 else "lr", LifeData.dir(Set.women) + key + ".webp", tr.position, tr.size)
+		tr.visible = true
+		men.visible = false
+		life_frames += 1
+		life_rows[row] = 1
+		life_lands += int(row.contains("_landed"))
+	return spot + float(r[1][int(f[1])]) - float(r[1][0])
+
+
+func _spots() -> Dictionary:
+	var sp := Lay.spots(clampi(int(life.d), 1, 3)) if life != null else {}
+	return {"blue": sp.get("blue", 0.0), "red": sp.get("red", 0.0)}
+
+
+func _off_spot() -> bool:   # a man inside a step pair (a feint's lunge is not: it ends on the guard by itself)
+	return life_on and life != null and (life.away(0, life_t) or life.away(1, life_t))
+
+
+## THINKLIFE3 (the step's cut, THINKLIFE2 "a pair run draws both men on their spots - up to a 0.35 m jump"): a man caught in a
+## step finishes it home (Fight4Life.settle_path) in SETTLE_S before the beat's first picture; the loop stops drawing first
+func _settle() -> void:
+	if pace <= 0.0 or not _off_spot():
+		return
+	life_id += 1
+	var data: Dictionary = LifeData.rows(Set.women)
+	var sp := Lay.spots(clampi(int(life.d), 1, 3))
+	var paths := [life.settle_path(0, life_t), life.settle_path(1, life_t)]
+	var n := maxi(1, maxi((paths[0] as Array).size(), (paths[1] as Array).size()))
+	var dt := minf(0.12, SETTLE_S / n)   # the step takes' own 0.12 s a picture, faster only to stay inside SETTLE_S
+	var shown := ["", ""]
+	life_settles += 1
+	for j in n:
+		for i in 2:
+			var p: Array = paths[i]
+			if not p.is_empty():
+				life_pos[["blue", "red"][i]] = _life_draw(i, p[mini(p.size() - 1, int(floor(float(j) * p.size() / n + 0.999)))], sp, data, shown)
+		await _wait(dt * 1000.0)
 
 
 ## the loop stops the instant the ring plays anything: a hard cut (a cross-fade of two poses read as a double exposure to the
@@ -480,6 +474,8 @@ func life_stop() -> void:
 	life_on = false
 	life_stops += 1
 	var sp := Lay.spots(clampi(int(life.d), 1, 3)) if life != null else {}
-	life_off_m = 0.0
-	for side in life_pos:
-		life_off_m = maxf(life_off_m, absf(float(life_pos[side]) - float(sp.get(side, life_pos[side]))))
+	life_off_m = 0.0   # THINKLIFE3: a man caught inside a step pair (a feint's own lunge ends on the guard and the plan carries it)
+	for i in 2:
+		var side: String = ["blue", "red"][i]
+		if life_pos.has(side) and life != null and life.away(i, life_t):
+			life_off_m = maxf(life_off_m, absf(float(life_pos[side]) - float(sp.get(side, life_pos[side]))))

@@ -41,15 +41,17 @@ Next .exe: when GODOTFIGHT2 lands (the men move, effects, knockdown count) - say
    re-render each; wait for CARDART / HUDFX picks before spending it. Hand cards + beat-strip pictures still show men (CARDART4).
    GEMINI 4 NEON VIDEO CRITIC works through Antigravity (`agy -p ... --model gemini-4-neon-high`; the API key has no credit):
    ops/research/VIDEOCRITIC_FIGHT4_S596.md, 2.5/10; its bar-desync note was FALSE on frames - check its numbers.
-   S596 03:05: TIPS1 + CARDFRAME1 + CARDART4 + HUDFX1 landed (look pick = Q-S294-373). DEBT: tests/fight4_screen_test.gd is
-   ~534 lines (over 500) from three workers' checks - split it (checks into tests/fight4_screen_checks_*.gd) after THINKLIFE1
-   lands. Card text cut with '...' ('in slot 1 - each punch o...') and answer cards say CHANCE - HUDFX2's.
-   S596 04:05 STATE: weekly 84% (reset 16:00 local; pace ~1.3%/h with 6 workers = on track). RUNNING (tabs): GRAPPLEMAP2 c28,
-   GUARD2 c26, FILMANIM1 c20, SETUP2 c29, THINKLIFE2 c30, PLANWATCH5 c31. LANDED tonight: TIPS1, CARDART4, CARDFRAME1, HUDFX1
-   (+critics; his pick Q-S294-373), THINKLIFE1 (Gemini 4/10), SETUP1 (THE MARK), PLANWATCH4 (bar A pass, B fail), FIGHT4MMA4
-   (rev 4 misses). EXPORT the .exe once FILMANIM1 lands (its renders are mid-way in the checkout). NEXT for a free tab:
-   WOMENART2, MMACRIT4 (after GRAPPLEMAP2), FEINTANY2 (after GUARD2), BODYDRAIN1 (after MECHMINE1 seats), fight4 balance:
-   Silk's body jab (PLANWATCH4 q3), split tests/fight4_screen_test.gd (>500 lines). Close a tab only at its idle prompt.
+   S596 08:30 STATE: weekly 88% (reset 16:00 local). LAST .EXE 05:25 (Builds/, built from the clean worktree
+   E:\FightCamp\wt\s596_export - see memory reference_s596_clean_build_and_frame_caps): TIPS1, CARDFRAME1, THINKLIFE1+2,
+   FILMANIM1 (men), HOLOHUD1. NOT YET IN AN .EXE: HOLOHUD2 (holo fix), GUARD2 (guardFade ON), THINKLIFE3 (5/10, step cut fixed,
+   women's pre-bout frame). Next export once WOMENART2 lands (the women's red_clinch picture - the screen test's one failure).
+   RUNNING (tabs, each writes docs/<ID>_RESULT.md ending "<ID> DONE"; close a tab only at its idle prompt): PLANWATCH5 c31,
+   WOMENART2 c33, FEINTANY2 c36, FIGHT4BAL1 c37 (scratch, ports after FEINTANY2), GRAPPLEMAP4 c40 (+ MMACRIT5 critics),
+   THINKLIFE4 c41. LANDED this morning: FILMANIM1, THINKLIFE2, THINKLIFE3 (our frame critic tools/video_critic_frames.py),
+   HOLOHUD1+2, GUARD2, GRAPPLEMAP2+3, MMACRIT4 (A 6 / B 5), SETUP2 (MARK stays OFF; waits on FIGHT4BAL1, then crit 20 / pen 15).
+   NEXT for a free tab: SETUP3 (after FIGHT4BAL1), BODYDRAIN1 (MECHMINE1 seats), the exchange's gloves through heads + snap
+   back to stance (THINKLIFE3 sec 6.5), commit the untracked scripts/**/*.gd.uid files. Video critic: agy gone, Gemini 402 -
+   use tools/video_critic_frames.py.
    HIS IDEA (3 Dec, unanswered): a REAL-TIME fight on a timeline, cards played any time with energy that refills. Claude: yes
    with wind-ups shown on the timeline, slow-down while his wind-up shows, a pause key; test page first. Asked him.
 3g. Q-S294-367 'Needs changes': "remove the bars and put the holo gfighter and link the numbers to head and body" ->
@@ -116,6 +118,7 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, the
 and what each became, the traps). The METHOD lines of the S595 / S594 / S593 / S592 / S591 pages below still hold.
 FABLE'S WEEKLY LIMIT WAS AT 93% (resets Thu 3 Dec 16:00): console workers and critics on Opus (`--model claude-opus-5-5`).
 
+## METHOD (S596, THINKLIFE3): THE WAITING FIGHTERS ARE FIXED IN THE TAKES, NOT THE SCHEDULE. Three rounds of when-to-step / react / settle moved idle life 4 -> 3 -> 5/10 (our frame critic tools/video_critic_frames.py); feet and ground stayed 3/10: feet planted for seconds, only the hips sway, boots float over shadows, every beat starts on one home pose. No new beat / timer / offset layer in Fight4Life / Fight4Ring before THINKLIFE4 (re-authored loop takes: IK-pinned feet, knee bend, heel lift, toe bounce) is scored.
 ## METHOD (S596, MMACRIT4 on GRAPPLEMAP2): A GROUND ANSWER MUST BE A WAY ON THE MAP, NOT A LOOKUP. Critic A depth 6 (subs 4), critic B depth 5: Defend / Block answers make the ground a table; both put "one named counter-way per way" first (Mount <- Bridge / Knee In, Arm Lock <- Hide the arm, Recover Guard <- Crossface). No number tuning of the map before the counter-ways are built (GRAPPLEMAP3 redirected, TASK_GRAPPLEMAP3.md REDIRECT).
 ## METHOD (S596 HUD + effects): owner "your visual effects are not so good , what are we missing ?", "i dont like this" (the
 after-exchange screen), "the hud needs to be slicker" -> ops/research/HUDFX_SCOPE_S596.md. No new visual layer in scripts/ui/fight4

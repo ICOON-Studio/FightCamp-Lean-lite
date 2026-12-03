@@ -37,13 +37,13 @@ static func run(tree: SceneTree, scr) -> String:
 		var clean: bool = stopped and ring.life_off_m < 0.05
 		await tree.create_timer(0.2).timeout
 		var plan := _plan(women)
-		print("LIFE%s frames=%d lands=%d rows=%d both=%d started=%d stopped=%d off=%.3f clean=%d steps=%d reacts=%d shadows=%d drift=%.3f first_step=%.1f tired=%d %s" % [
+		print("LIFE%s frames=%d lands=%d rows=%d both=%d started=%d stopped=%d off=%.3f clean=%d steps=%d reacts=%d shadows=%d drift=%.3f first_step=%.1f tired=%d settles=%d settle_end=%.3f circles=%d follows=%d %s" % [
 			" women" if women else "", frames, ring.life_lands, rows.size(), int(both), int(on), int(stopped), ring.life_off_m, int(clean),
-			plan.steps, plan.reacts, shadows, plan.drift, plan.first, int(plan.tired), ",".join(PackedStringArray(rows))])
+			plan.steps, plan.reacts, shadows, plan.drift, plan.first, int(plan.tired), plan.settles, plan.settle, plan.circles, plan.follows, ",".join(PackedStringArray(rows))])
 		if frames <= 1 or ring.life_lands > 0 or not both or not clean or shadows == 0:
 			fails.append("think loop (%s): frames=%d lands=%d both=%s clean=%s shadows=%d" % ["women" if women else "men", frames, ring.life_lands, both, clean, shadows])
-		if plan.steps < 2 or plan.reacts < 2 or plan.drift > 0.001 or plan.first < Life.STEP_FIRST or not plan.tired:
-			fails.append("think plan (%s): steps=%d reacts=%d drift=%.3f first_step=%.1f tired=%s" % ["women" if women else "men", plan.steps, plan.reacts, plan.drift, plan.first, plan.tired])
+		if plan.steps < 2 or plan.reacts < 2 or plan.drift > 0.001 or plan.first < Life.STEP_FIRST or not plan.tired or plan.settles == 0 or plan.settle > 0.02 or plan.circles > 0 or plan.follows == 0:
+			fails.append("think plan (%s): steps=%d reacts=%d drift=%.3f first_step=%.1f tired=%s settles=%d settle_end=%.3f circles=%d follows=%d" % ["women" if women else "men", plan.steps, plan.reacts, plan.drift, plan.first, plan.tired, plan.settles, plan.settle, plan.circles, plan.follows])
 	S.women = w0
 	ring.pace = pace0
 	return "; ".join(PackedStringArray(fails))
@@ -52,7 +52,7 @@ static func run(tree: SceneTree, scr) -> String:
 ## the plan alone: 60 s of an out-fighter v a pressure fighter at Long and at Mid, then two tired men
 static func _plan(women: bool) -> Dictionary:
 	var data: Dictionary = LifeData.rows(women)
-	var out := {"steps": 0, "reacts": 0, "drift": 0.0, "first": 99.0, "tired": false}
+	var out := {"steps": 0, "reacts": 0, "drift": 0.0, "first": 99.0, "tired": false, "settles": 0, "settle": 0.0, "circles": 0, "follows": 0}
 	for d in [3, 2]:
 		var L := Life.new()
 		L.setup(data, d, ["out", "press"], ["", ""], 11 + d)
@@ -63,9 +63,18 @@ static func _plan(women: bool) -> Dictionary:
 				var f: Array = L.frame_at(i, t)
 				if str(f[0]).contains("_in") or str(f[0]).contains("_out"):
 					out.first = minf(float(out.first), t)
+				if L.away(i, t):   # THINKLIFE3: a click mid-step - the way home ends on the spot
+					var p: Array = L.settle_path(i, t)
+					var g: Array = p[-1] if not p.is_empty() else f
+					var rr: Array = data[str(g[0])][1]
+					var e: float = float(g[2]) + float(rr[int(g[1])]) - float(rr[0])
+					out.settles = int(out.settles) + 1
+					out.settle = maxf(float(out.settle), absf(e))
 			t += 1.0 / 30.0
 		out.steps = int(out.steps) + L.steps
 		out.reacts = int(out.reacts) + L.reacts
+		out.circles = int(out.circles) + L.circles
+		out.follows = int(out.follows) + L.follows
 		for m in L.men:   # every queue ends with the man back on his spot
 			out.drift = maxf(float(out.drift), absf(float(m.o)))
 	var T := Life.new()

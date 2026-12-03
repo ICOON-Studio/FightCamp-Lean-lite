@@ -124,6 +124,7 @@ const settle = (C) => { let n = 0; while (C.phase === 'react' && n++ < 20) react
 
 // every plan worth trying from here (pruned by stamina inside recursion for speed)
 export function plansOf(G) { const k = G.lead, f = G.f[k], out = [], P = posOf(G, k);
+  if (P === 'hold' && BOT.sqz3 && G.hold.k === k && G.hold.lock >= TUNE.tapAt - 1) { const q = { step: 'none', combo: ['squeeze'] }; if (planLegal(G, q)) return [q]; } // GRAPPLEMAP3 (B7): one lock from the tap he squeezes
   if (P !== 'stand') { out.push({ step: 'none', combo: [] }); const L = cardsAt(G, k, dist(G)), max = P === 'hold' ? 1 : TUNE.gComboMax;
     for (const a of L) { const ca = cardCost(G, k, a); if (ca > f.st) continue; out.push({ step: 'none', combo: [a] });
       if (max > 1 && (!isG(a) || chainWay(G, k, a)) && !(TUNE.kickLast && CARDS[a].line === 'kick')) for (const b of L) if (b !== a && !(isG(a) && isG(b)) && ca + cardCost(G, k, b) <= f.st) out.push({ step: 'none', combo: [a, b] }); }
@@ -144,7 +145,8 @@ export function plansOf(G) { const k = G.lead, f = G.f[k], out = [], P = posOf(G
   if (TUNE.leadGuard && f.gm > 0 && !f.broken) for (const q of base) out.push({ ...q, guard: 1 });
   if (TUNE.hipsBack) for (const q of base) out.push({ ...q, hips: 1 });
   if (canFake(f)) for (const q of base) if (q.combo.length === 1) out.push({ ...q, fake: 1 });
-  return out.filter((p) => planLegal(G, p)); }
+  const noPull = BOT.noPullWr && f.style === 'wrest' && ['box', 'kick'].includes(G.f[1 - k].style); // GRAPPLEMAP3 (B7): a wrestler never pulls guard on a striker
+  return out.filter((p) => planLegal(G, p) && !(noPull && p.combo.includes('pull'))); }
 function some(list, n, r) { if (list.length <= n) return list; const a = [...list]; for (let i = 0; i < n; i++) { const j = i + Math.floor(r() * (a.length - i)); [a[i], a[j]] = [a[j], a[i]]; }   /* S596: the swap was a no-op (MMACRIT2-A) - the bot only ever saw the first n plans */  return a.slice(0, n); }
 
 export function pattern(see, sk0) { let bz = 0; for (const sk in see) { if (sk === sk0) continue; const parts = sk.split(':'); if (parts.length === 3 && parts[1] !== 'g') { const z = parts[1] === 'legs' && TUNE.mergeCheck ? 'body' : parts[1]; bz += see[sk]['block:' + z] || 0; } } return bz; }
@@ -242,7 +244,7 @@ export const randomBot = { lead: (G, r) => pick(plansOf(G), r), answer: (G, r) =
 // FIXED LINES & CRITIC HABITS
 const tryPlans = (G, combos) => { for (const combo of combos) for (const pre of [[], ['in'], ['back'], ['in', 'in']]) { const p = { step: pre[0] || 'none', combo, mv: [pre, ...combo.map(() => [])] }; if (planLegal(G, p)) return p; } return null; };
 const breath = { step: 'none', combo: [] };
-const ans = (G, want) => answers(G).find((a) => want.some((w) => a.t === w.t && (!w.zone || a.zone === w.zone))) || { t: 'none' };
+const ans = (G, want) => answers(G).find((a) => want.some((w) => (a.t === w.t || (w.t === 'grd' && a.t === 'cw')) && (!w.zone || a.zone === w.zone))) || { t: 'none' }; // GRAPPLEMAP3: Defend = the counter-way when one is shown
 const off = (G, P) => P === 'top' ? tryPlans(G, [['pass'], ['gpunch']]) : P === 'bot' ? tryPlans(G, [['frame'], ['esc']]) : P === 'hold' ? tryPlans(G, [['squeeze']]) : tryPlans(G, [['out'], ['knee']]);
 const line = (standCombos, standAns, ground) => ({
   lead: (G) => { const P = posOf(G, G.lead); return (P === 'stand' ? tryPlans(G, standCombos) : (ground && ground(G, P)) || off(G, P)) || breath; },

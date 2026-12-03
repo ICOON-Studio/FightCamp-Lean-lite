@@ -56,10 +56,13 @@ def boots(path: Path) -> list:
     return out
 
 
-def run_rows(files: list) -> list:
-    """[[x, w, ground, lift], ...] per frame; ground and lift from the run's first picture"""
+def run_rows(files: list, drift: bool = False) -> list:
+    """[[x, w, ground, lift], ...] per frame; ground and lift from the run's first picture.
+    drift (THINKLIFE3, the side steps): the man moves across the ring line - toward or away from the camera, up or down the
+    picture - so each boot finds its canvas line in the first OR the last picture (where he stands before and after the
+    step; the frame critic: "the boots float above shadows left on the canvas" in the side steps)"""
     per = [boots(f) for f in files]
-    ref = per[0] if per else []
+    ref = (per[0] if per else []) + (per[-1] if drift and len(per) > 1 else [])
     res = []
     for bt in per:
         fr = []
@@ -89,7 +92,8 @@ def table(dirs: list) -> dict:
             if WIDE.search(run):
                 continue
             fs.sort()
-            out[pre + run] = [";".join("%d,%d,%d,%d" % tuple(b) for b in fr) for fr in run_rows([f for _, f in fs])]
+            rows = run_rows([f for _, f in fs], "_side" in run)
+            out[pre + run] = [";".join("%d,%d,%d,%d" % tuple(b) for b in fr) for fr in rows]
     return out
 
 
@@ -102,7 +106,7 @@ def debug(out_dir: Path, pattern: str) -> None:
         groups.setdefault(m.group(1), []).append((int(m.group(2)), f))
     for run, fs in groups.items():
         fs.sort()
-        rows = run_rows([f for _, f in fs])
+        rows = run_rows([f for _, f in fs], "_side" in run)
         sheet = Image.new("RGBA", (240 * len(fs), 240), (90, 90, 90, 255))
         for k, ((_, f), fr) in enumerate(zip(fs, rows)):
             im = Image.open(f).convert("RGBA")

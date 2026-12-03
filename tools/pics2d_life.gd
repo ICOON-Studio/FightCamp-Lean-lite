@@ -42,14 +42,23 @@ const STEPRUNS := {
 	"out3": ["back_off", RANGE_LONG_M, true],   # Mid -> Long
 	"out2": ["back_off", RANGE_MID_M, true],    # Close -> Mid
 }
+## THINKLIFE3 (THINKLIFE2's "circling: the out-fighter circles"; the S596 frame critic: "nobody circles"): the v2 side-step
+## takes on our rig (scripts/fight3d/v2/StepClips.gd REFIT st_l_m / st_r_m: Mixamo Medium_Left / Medium_Right_Boxing_Side_Step,
+## refitted onto the guard's stance, ~0.34 m each) done by BOTH men at once and cut one man a layer, as STEPRUNS. The body is
+## carried across the ring line (toward or away from the camera) by the share of the take's own hip travel; sider starts
+## where sidel ended, so the pair brings him home. row -> [take, starts where this take ended (or "")]
+const SIDERUNS := {"sidel": ["st_l_m", ""], "sider": ["st_r_m", "st_l_m"]}
 ## the rhythm loops: cycle s, pictures, and the wave of each part over one cycle p = 0..TAU (metres / degrees):
 ## up = the hips rise onto the toes, dip = the knees bend, heel = the heels lift (the toes stay), sway = forward (+) / back,
 ## roll = the shoulders turn, nod = the head tips forward. Numbers: a bounce on the toes ~2 a second (the brief; GuardLife
 ## TEMPO 0.93-1.08 of a 2 s guard loop), 2-4 cm of height (BOB_DIP 2.6 cm read as "barely moving" on the first strips).
 const LOOPS := {
-	"hop": {"cycle": 0.46, "n": 10, "up": 0.03, "dip": 0.03, "heel": 0.035, "sway": 0.015, "roll": 3.0, "nod": 2.0},
-	"stalk": {"cycle": 1.0, "n": 16, "up": 0.0, "dip": 0.018, "heel": 0.0, "sway": 0.05, "roll": 4.5, "nod": 3.0},
-	"sit": {"cycle": 1.5, "n": 12, "up": 0.0, "dip": 0.015, "heel": 0.0, "sway": -0.015, "roll": 2.0, "nod": -2.5},
+	# THINKLIFE3 (the frame critic on THINKLIFE2's film: "no bounce, rocking or breathing can be seen", "a few pixels of torso
+	# sway"): at the ring's scale (~150 px a metre on a 1920 screen) 3 cm is 4-5 px. Bigger where the gate allows: the hop's
+	# hips 4.5 cm, the stalk's rock 7 cm, the breath deeper; the toes stay inside TOE_M, the head inside HEAD_M.
+	"hop": {"cycle": 0.46, "n": 10, "up": 0.045, "dip": 0.035, "heel": 0.035, "sway": 0.02, "roll": 4.0, "nod": 2.5},
+	"stalk": {"cycle": 1.0, "n": 16, "up": 0.0, "dip": 0.025, "heel": 0.0, "sway": 0.07, "roll": 6.0, "nod": 3.5},
+	"sit": {"cycle": 1.5, "n": 12, "up": 0.0, "dip": 0.022, "heel": 0.0, "sway": -0.02, "roll": 3.0, "nod": -3.5},
 	# THINKLIFE2 (the brief: "tired men slow to ~1.2 bounces a second and drop the lead hand a little"): drop = rad the lead
 	# upper arm hangs lower (~0.2 rad = the glove ~9 cm down), breathing deeper
 	"hopt": {"cycle": 0.83, "n": 14, "up": 0.018, "dip": 0.028, "heel": 0.02, "sway": 0.012, "roll": 2.5, "nod": 2.0, "drop": 0.28},
@@ -197,6 +206,9 @@ func _run() -> void:
 	for key in STEPRUNS:
 		if _want("life_" + str(key)):
 			await _step_both(str(key), "life_" + str(key))
+	for key in SIDERUNS:
+		if _want("life_" + str(key)):
+			await _side_both(str(key), "life_" + str(key))
 	_finish()
 
 
@@ -363,3 +375,56 @@ func _step_both(key: String, name: String) -> void:
 			_node(who).global_position = (froms[who] as Vector3) + (toward[who] as Vector3) * way * travel * frac
 	await _solo(name, clip, times, build, each)
 	print("LIFE_STEP %s: %s carried %.3f m each" % [name, clip, travel])
+
+
+## THINKLIFE3: where man who's body goes over the whole of a side-step take (world, on the canvas): the take's hip travel
+## (RootPath, the skeleton's space) turned into the world by the skeleton's transform
+func _side_way(who: int, clip: String) -> Vector3:
+	var ap: AnimationPlayer = stage.boxers[0]["ap"]   # the take's path is kept on one man's copy only (the other read 0): his body's own way
+	var path := RootPath.of(ap.get_animation(clip))
+	if path.is_empty():
+		return Vector3.ZERO
+	var skel: Skeleton3D = stage.boxers[who]["skel"]
+	return RootPath.world(skel.global_transform.basis, RootPath.at(path, 99.0) - RootPath.at(path, 0.0))
+
+
+## THINKLIFE3: a side-step take by both men at once, each carried across the ring line by the share of its hip travel
+func _side_both(key: String, name: String) -> void:
+	var S: Array = SIDERUNS[key]
+	var clip := str(S[0])
+	if not _has(0, clip) or not _has(1, clip):
+		print("LIFE_SIDE %s: no take %s" % [name, clip])
+		return
+	var ap: AnimationPlayer = stage.boxers[0]["ap"]
+	var len := ap.get_animation(clip).length
+	var times: Array = []
+	for k in 9:
+		times.append(snappedf(len * k / 8.0, 0.001))
+	var path := RootPath.of(ap.get_animation(clip))
+	var froms: Array = []
+	var ways: Array = []
+	for who in 2:
+		froms.append(home_t[who].origin + (_side_way(who, str(S[1])) if str(S[1]) != "" else Vector3.ZERO))
+		ways.append(_side_way(who, clip))
+	var build := func() -> Array:
+		_life_off()
+		await _home_guard()
+		for who in 2:
+			_node(who).global_position = froms[who]
+		for f in 20:
+			await process_frame
+		return [[0.0, func() -> void:
+			for who in 2:
+				stage.v2._play(who, clip, 0.0, "step", false)]]
+	var each := func(_t: float) -> void:
+		var pos := ap.current_animation_position if str(ap.current_animation) == clip else len
+		var frac := smoothstep(0.1 * len, 0.9 * len, pos)
+		if not path.is_empty():
+			var whole := RootPath.at(path, 99.0) - RootPath.at(path, 0.0)
+			if whole.length() > 0.01:
+				frac = clampf((RootPath.at(path, pos) - RootPath.at(path, 0.0)).dot(whole) / whole.length_squared(), 0.0, 1.0)
+		for who in 2:
+			_node(who).global_position = (froms[who] as Vector3) + (ways[who] as Vector3) * frac
+	await _solo(name, clip, times, build, each)
+	print("LIFE_SIDE %s: %s carried blue %.3f red %.3f m, along the ring line %.3f / %.3f" % [name, clip, (ways[1] as Vector3).length(),
+		(ways[0] as Vector3).length(), absf((ways[1] as Vector3).dot(axis)), absf((ways[0] as Vector3).dot(axis))])

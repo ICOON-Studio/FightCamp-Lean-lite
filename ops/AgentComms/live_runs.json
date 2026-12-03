@@ -15,25 +15,25 @@
   },
   "OUTBOX1": {
    "id": "OUTBOX1",
-   "status": "running",
+   "status": "lost",
    "seat": "john",
    "agent": "John (Grok chat, seat queue)",
    "started": "2026-11-30T07:55",
    "eta": "next 30-min drain",
    "title": "Research: what a real out-boxer has against pressure, with numbers and fights",
    "brief": "ops/research/TASK_OUTBOX1.md",
-   "note": "Grok bots out of quota until 2026-12-03 (owner). S588 04:31: still 0 characters after 1,222 min (Kalli SQ351 the same, 1,281 min) - their accounts are the owner's"
+   "note": "john seat was out of quota until 2026-12-03; no answer landed (S596)"
   },
   "GENRE1": {
    "id": "GENRE1",
-   "status": "running",
+   "status": "lost",
    "seat": "john",
    "agent": "John (Grok chat, seat queue SQ354); Dola's half is in",
    "started": "2026-11-30T20:40",
    "eta": "next 30-min drain (Dola: when her app is open)",
    "title": "Study: how the best duel games turn a hidden pick into a read, and what the best run games put between fights",
    "brief": "ops/research/TASK_GENRE1.md",
-   "note": "Grok bots out of quota until 2026-12-03 (owner). S588 04:31: Dola answered (ops/research/GENRE1_DOLA.md, no source links - checked note on top); John SQ354 still queued "
+   "note": "john seat was out of quota until 2026-12-03; no answer landed (S596)"
   },
   "PLANWATCH3": {
    "title": "Plan the fight: does the plan weigh more for a fighter who does not yet think for himself",
@@ -222,16 +222,18 @@
    "seat": "claude console c34",
    "started": "2026-12-03T05:11",
    "eta": "~1 h",
-   "status": "running",
-   "brief": "ops/research/TASK_HOLOHUD2.md"
+   "status": "landed",
+   "brief": "ops/research/TASK_HOLOHUD2.md",
+   "landed": "2026-12-03T05:53"
   },
   "GRAPPLEMAP3": {
    "title": "MMA ground map round 3: every move gets a named counter (both critics), then the balance bars",
    "seat": "claude console",
    "started": "2026-12-03T05:39",
    "eta": "~2 h",
-   "status": "running",
-   "brief": "ops/research/TASK_GRAPPLEMAP3.md"
+   "status": "landed",
+   "brief": "ops/research/TASK_GRAPPLEMAP3.md",
+   "landed": "2026-12-03T08:14"
   },
   "FEINTANY2": {
    "title": "Fake any punch, round 2: the fake does not count against the 3-punch limit",
@@ -257,6 +259,31 @@
    "eta": "~2 h",
    "status": "running",
    "brief": "ops/research/TASK_FIGHT4BAL1.md"
+  },
+  "THINKLIFE3": {
+   "title": "Fighters alive while you think, round 3: our own video critic, then 7/10 (step cut, circling)",
+   "seat": "claude console",
+   "started": "2026-12-03T05:54",
+   "eta": "~2 h",
+   "status": "landed",
+   "brief": "ops/research/TASK_THINKLIFE3.md",
+   "landed": "2026-12-03T08:29"
+  },
+  "GRAPPLEMAP4": {
+   "title": "MMA ground map round 4: cut the Turtle, a third way where one climbs, wrestler v sub man in the clinch, fresh critics",
+   "seat": "claude console",
+   "started": "2026-12-03T08:14",
+   "eta": "~3 h",
+   "status": "running",
+   "brief": "ops/research/TASK_GRAPPLEMAP4.md"
+  },
+  "THINKLIFE4": {
+   "title": "Fighters alive while you think, round 4: re-made loop takes (feet that work, shadows under the boots)",
+   "seat": "claude console",
+   "started": "2026-12-03T08:29",
+   "eta": "~2.5 h",
+   "status": "running",
+   "brief": "ops/research/TASK_THINKLIFE4.md"
   }
  },
  "codex_budget": {

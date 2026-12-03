@@ -119,3 +119,26 @@ Board: Q-S294-369 (how the .exe fight plays), Q-S294-367 (the page). Weekly limi
   cards had sat unstarted -> CARDART4 (c21); "make it look real, hop while the player thinks" -> THINKLIFE1 bar (next tab).
 - USAGE: weekly 82% at 02:25, reset 16:00; his "we have 18% to consume until 1600 pm, manage it properly" -> 6 workers
   (the tab limit): FIGHT4MMA4 c14, HUDFX1 c18, TIPS1 c19, FILMANIM1 c20, CARDART4 c21, SETUP1 c22.
+
+## 3 DEC EARLY MORNING (04:30-06:30)
+- BUILT .exe 05:25 from a CLEAN WORKTREE (E:\FightCamp\wt\s596_export, sparse: no ops/proto/docs) so no worker's half-done edits
+  ship: TIPS1 hover panel, CARDFRAME1 painted cards, THINKLIFE1+2 men alive while you think, FILMANIM1 hit reactions (men),
+  HOLOHUD1 holo in place of the bars. WHAT_TO_TRY J-N. export.sh's shortcut + telegram steps need ops/ - ran them from main.
+- fight4_screen_test "stuck in think" (exit 139) was the TEST: headless frames run 500 in 5 ms, a bot lead takes ~260 ms
+  (20,000+ frames) and the loop capped at 4000 frames. Fix 4761239e6: think frames do not count, 10-min wall clock.
+  Bot decisions=33 worst_ms=311. (Diagnosed in the clean worktree with DBG prints, reverted.)
+- FILMANIM1 landed (critic 2 -> 2.5); Higgsfield c04 trailer clip is the strongest picture; films sent + on /review.
+  layerdata_roots --write applied (99d021e33).
+- THINKLIFE2 landed: steps / reactions / boot shadows / tired tempo; video critic BLOCKED (agy.exe gone, Gemini 402) ->
+  THINKLIFE3 builds tools/video_critic_frames.py (claude -p reads frames) and goes for 7/10.
+- HOLOHUD1 landed, my zoom found: hurt head barely lit, lines on chest / hip, a chip past the plate -> HOLOHUD2 fixed all
+  (hurt_lit=1 lines_on_part=2 chips_inside=1). Sent before / after.
+- GUARD2 ON: guardP 2 -> 0, guardFade 10 (the Guard fades 10 per punch after the first). Not in the 05:25 build.
+- SETUP2: THE MARK stays OFF (Reset works 0.7-0.9 a bout; payoff 2.5%; depth 6.5). It found a fight4 baseline leak: the
+  counter-puncher's always-light-opener wins ~56% with the mark OFF -> FIGHT4BAL1 (scratch first, port after FEINTANY2).
+- MMACRIT4 (two claude -p critics): A depth 6 (subs 4), B depth 5 - both "answers are a lookup, give every way a named counter"
+  -> METHOD line, GRAPPLEMAP3 redirected mid-run; it built counter-ways + every ending through enter() + Kimura + Knee on Belly:
+  early endings 27 (pass), holds 1.3, chain 2.4; fails wrestler v sub 68-70 (clinch/standing), Turtle/Back ~1%, 5 ways >70%
+  -> GRAPPLEMAP4 (cut Turtle, third ways, clinch fix, MMACRIT5).
+- John's OUTBOX1 / GENRE1 (30 Nov) marked lost: the seat was out until today.
+- Running at 06:30: PLANWATCH5, WOMENART2, FEINTANY2, FIGHT4BAL1, THINKLIFE3, GRAPPLEMAP4.

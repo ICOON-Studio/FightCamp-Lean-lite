@@ -1,0 +1,50 @@
+FILES 4
+style hands: 51.6  [54.2 / 46.4 / 50.0 / 55.8]
+style blade: 45.6  [48.3 / 45.8 / 43.1 / 45.3]
+style anvil: 54.4  [47.2 / 59.4 / 58.1 / 52.8]
+style vine: 48.4  [50.3 / 48.3 / 48.9 / 46.1]
+early: 31.9  [29.7 / 32.8 / 32.5 / 32.5]
+pair hands v blade: 58.5  [63.3 / 48.3 / 58.3 / 64.2]
+pair hands v anvil: 52.1  [58.3 / 48.3 / 46.7 / 55.0]
+pair hands v vine: 44.2  [40.8 / 42.5 / 45.0 / 48.3]
+pair blade v anvil: 46.5  [51.7 / 38.3 / 49.2 / 46.7]
+pair blade v vine: 49.0  [56.7 / 47.5 / 38.3 / 53.3]
+pair anvil v vine: 61.7  [51.7 / 65.0 / 70.0 / 60.0]
+taps share: 27.5  [28.0 / 26.3 / 26.5 / 29.1]
+holds a bout: 0.7  [0.8 / 0.8 / 0.7 / 0.7]
+own hands>blade: 54.7  [55.4 / 54.1 / 53.3 / 55.8]
+own blade>hands: 44.1  [44.1 / 43.0 / 44.2 / 44.9]
+own hands>anvil: 39.6  [39.7 / 39.3 / 37.5 / 41.8]
+own anvil>hands: 57.4  [55.9 / 58.3 / 59.7 / 55.8]
+own hands>vine: 39.0  [43.7 / 36.0 / 38.3 / 38.1]
+own vine>hands: 36.7  [31.4 / 40.5 / 37.7 / 37.2]
+own blade>anvil: 38.3  [38.3 / 38.5 / 37.6 / 38.8]
+own anvil>blade: 51.0  [51.1 / 50.2 / 52.3 / 50.4]
+own blade>vine: 35.9  [35.9 / 34.4 / 35.0 / 38.1]
+own vine>blade: 35.3  [34.3 / 40.7 / 34.4 / 31.9]
+own anvil>vine: 61.3  [62.3 / 63.0 / 58.3 / 61.7]
+own vine>anvil: 35.6  [36.3 / 37.5 / 31.2 / 37.5]
+habit shoot: 21.0  [18.9 / 19.4 / 26.4 / 19.2]
+habit shoot max: 48.3  [46.7 / 33.3 / 60.0 / 53.3]
+maxpair shoot: anvil>blade / anvil>hands / hands>anvil / anvil>blade
+habit teep: 50.3  [50.0 / 52.8 / 50.6 / 47.8]
+habit teep max: 75.8  [73.3 / 80.0 / 70.0 / 80.0]
+maxpair teep: anvil>blade / hands>blade / hands>blade / hands>anvil
+habit grind: 43.8  [48.9 / 45.6 / 37.2 / 43.3]
+habit grind max: 73.4  [86.7 / 66.7 / 66.7 / 73.3]
+maxpair grind: hands>blade / hands>blade / hands>anvil / hands>blade
+lead<3 pummel: 2.8  [3.0 / 3.0 / 2.8 / 2.2]
+ans<3 kneeshot: 0.3  [0.0 / 0.6 / 0.3 / 0.2]
+
+BARS
+PASS styles 42-58: 51.6 / 45.6 / 54.4 / 48.4
+MISS pairings 40-60: anvil v vine 61.7
+MISS own place 40+: hands>anvil 39.6, hands>vine 39.0, vine>hands 36.7, blade>anvil 38.3, blade>vine 35.9, vine>blade 35.3, vine>anvil 35.6
+PASS early endings 25-40: 31.9
+MISS taps 15-25% of stoppages: 27.5
+MISS holds 1.0+ a bout: 0.7
+MISS no habit or line over 60 in a pairing (4-seed mean of the worst cell): habit shoot 48.3, habit teep 75.8, habit grind 73.4
+PASS no dead place, read 1: no way takes over 60% of the ways tried in its place: none
+PASS no dead place, read 2 (the bar): no way out WORKS over 60% of the time (Frame not counted: it stays in the place; ways under 5% of the tries not counted): none
+PASS 2+ live ways in every place reached (picked 3%+, works 15%+): all
+MISS ground chain 2-5 (the way down + ways won + holds put on): 0.0 (ways won inside a run 0.0)

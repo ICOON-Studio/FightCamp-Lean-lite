@@ -149,6 +149,10 @@ func show_pick() -> void:
 	sound.stop()
 	state = "pick"
 	G = R.new_game(pick_ids[0], pick_ids[1], 1)
+	# THINKLIFE3 (THINKLIFE1 item 4): the pick is the house bout's - the ring drew the LAST bout's set (a women's career bout's
+	# pictures) until start_bout set it; set it here, as start_bout does for a house bout
+	Kit.she = false
+	preload("res://scripts/ui/fight4/Fight4Set.gd").career(false, false)
 	_reset_show()
 	_clear(left)
 	_clear(hand)

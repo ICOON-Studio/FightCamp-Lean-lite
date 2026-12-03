@@ -236,6 +236,46 @@ gave: `ops/research/s596_grapplemap/CUT_GRAPH.md`. Measured: `docs/GRAPPLEMAP2_R
 - Caps: stamina on every way, the referee's stand-up, the bell, +1 cost to go back to a place already visited this time down.
 - Standing, the clinch and the hold race: unchanged from revision 4.
 
+
+### 13.1 Round 3 (S596, GRAPPLEMAP3, after MMACRIT4 A + B): counter-ways, the measured map, the ground screen
+Measured on the final `MAP_TUNE` (n=30 a pairing a seed, 4 seeds, both bot levels; `ops/research/s596_grapplemap/r3/final2_*`).
+What changed: every way has one named **counter-way** for the other man (his Defend with a name and a place); a stopped way
+moves the man who countered when he is underneath (the top man's counter holds him where he is, except Stack, which passes to
+Side). Defend stays only against a way he cannot see (a strike shown first, a card hidden). Every hold ending, failed hold and
+Frame crit lands on a named place through `enter()`. New: Knee on Belly (from Side), the Kimura (second hold from Guard, Half,
+Side, jiu-jitsu 6+ / 7+ from Side), a second strike from the same place -10 to hit (not from Mount or Knee on Belly), Stand Up
+costs 2, Turtle Up for everyone, a failed Get Up leaves you turtled, Get Up from the Turtle +12, Escape base 64.
+
+| place (role) | ways: share of tries, works % | its counter-ways (the other man), where a counter lands |
+|---|---|---|
+| Guard (bottom) | Triangle 32 / 58, Frame 28 / 63, Kimura 24 / 49, Get Up 11 / 70, Reverse 5 / 58 | Stack -> Side, Flatten, Hide the Arm, Drag Down, Base Out (top: stays) |
+| Guard (top) | Pass 64 / 43, Stand Up 36 / 59 | Knee Shield, Up Kick (stays Guard) |
+| Half (bottom) | Recover Guard 44 / 33, Kimura 26 / 53, Frame 19 / 64, Reverse 11 / 50 | Crossface, Hide the Arm, Flatten, Whizzer (top: stays) |
+| Half (top) | Pass 77 / 39, Stand Up 12 / 55, Mount 10 / 60 | Underhook -> Guard, Up Kick, Knee In -> Guard |
+| Side (bottom) | Recover Guard 35 / 42, Kimura 32 / 50, Turtle Up 24 / 35, Frame 8 / 77 | Crossface, Hide the Arm, Flatten, Flatten (top: stays) |
+| Side (top) | Knee on Belly 70 / 37, Mount 27 / 39, Arm Lock 2 / 41, Take the Back 1 / 45 | Shrimp Out -> Half, Knee In -> Half, Hide the Arm -> Half, Face Him -> Guard |
+| Knee on Belly (bottom) | Recover Guard 60 / 46, Turtle Up 27 / 29, Frame 13 / 74 | Crossface, Flatten (top: stays) |
+| Knee on Belly (top) | Mount 73 / 31, Arm Lock 27 / 33 | Knee In -> Half, Hide the Arm -> Side |
+| Mount (bottom) | Frame 43 / 43, Bridge 40 / 28, Recover Guard 17 / 30 | Flatten, Post, Crossface (top: stays) |
+| Mount (top) | Take the Back 66 / 43, Arm Lock 34 / 51 | Elbow Escape -> Half, Hide the Arm |
+| Back (bottom) | Turn In 68 / 17, Frame 32 / 71 | Hooks In, Flatten (top: stays) |
+| Back (top) | Mount 65 / 52, Rear Choke 35 / 51 | Turn In -> Guard, Hand Fight |
+| Turtle (bottom) | Sit to Guard 71 / 32, Get Up 29 / 59 | Spin Behind -> Back, Flatten -> Side (top: stays) |
+| Turtle (top) | Take the Back 77 / 60, Front Choke 23 / 50 (26 tries in 2,880 bouts) | Roll Through -> Guard, Hand Fight |
+
+Places (share of ground exchanges, L1 / L2): Guard 33 / 36, Side 21 / 21, Half 14 / 12, Knee on Belly 6 / 6, Mount 4.5 / 4.1,
+Turtle 1.2 / 1.1, Back 1.1 / 1.0, in a hold ~17. Counters are picked 45-95% of the times they are offered and stop the way
+26-75% of the times picked: a choice, not a reflex. Holds 1.2-1.3 a bout (Kimura 176, Triangle 169 of 371 in one seed), taps
+0.09-0.13 a bout.
+
+**The ground screen (for the later page; both critics drew it, `ops/research/mmacrit4/A_10.png`, `B_10.png`).** On the ground
+the range strip becomes the map: the six places plus Knee on Belly as nodes, the place they are in lit, the places visited this
+time down marked +1. My ways from here are blue arrows to where each leads, with the odds on the arrow and the points it scores;
+his ways from his role are red dashed arrows, each carrying the name of MY counter-way and where it would put me ("Knee In ->
+Half Guard"). When he leads, the answer row is the named counter of the way he shows (with its stop odds and its landing place),
+Block high, Block low, Trade, or nothing; Defend appears only when his first card is a strike with a card hidden behind it. A hold
+sits on its node as 1-2-3-TAP. No rung numbers anywhere; the chain of this ground run reads left to right as pills under the map.
+
 ## Prior research named in the brief, and what each gave
 
 S587 (a lever moves a style only when it changes what a stamina point buys): the Escape / Squeeze numbers and the Body Shot
