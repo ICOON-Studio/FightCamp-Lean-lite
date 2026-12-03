@@ -4,6 +4,11 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.1', date: '2026-12-03', items: [
+    'fight4.html in your pick C "bold arcade": the ring fills the whole screen and the men stand about half its height (they were a small window). Black slanted badges at the top with the holo fighter in each corner (head and body numbers on the body; the hurt part lights up red; a white chunk shows what the last punches took, with a red -N), stamina pips, guard, the tags as chips; the round in the middle hexagon with the judges\' cards either side and the lead ribbon under it.',
+    'Your hand is FULL-ART cards (the look-B paintings of the game): the painting is the whole card, cost top left, HIT top right, DAMAGE / CRIT / CRIT DMG along the bottom, the frame coloured by kind (punch orange, trick purple, defence blue). Step in / Step back are now the green lines under your combination; the big yellow THROW button sits under them.',
+    'While an exchange plays, the bottom shows one picture tile a beat (who, the card, what happened, the roll), and after it a big line with the reason and a big yellow YOUR LEAD / IRON LEADS button. A landed punch counts up at the edge of the man who threw it (2 HITS -19 HEAD), and a crit slams a CRIT! slab in from his edge with a shake. The effect words now sit at the screen edge of the man they are about, behind the men, never over them.'
+  ] },
   { v: '0.596.turnap2', date: '2026-12-03', items: [
     'turnap.html: his hit-back after a read is harder to stop (-15 on your block or slip: you are still turning from your own punch), each card you add to a turn takes 5 off his block or slip, and his turn plays at 1.5x speed. The face-down card is there to try with turnap.html?fd=1 (not on by default: it made the out-fighter too strong).'
   ] },
