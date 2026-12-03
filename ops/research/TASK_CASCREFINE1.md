@@ -61,3 +61,13 @@ these frames; the critic reads frames to judge, nothing is generated from them. 
 ## End
 docs/CASCREFINE1_RESULT.md (each defect before / after with its number, the film, the critic, what still needs a new take, a plain paragraph
 for the owner). Last line `CASCREFINE1 DONE`. `git pull --rebase` (never --autostash), commit by pathspec, push, stop.
+
+## Added (S596, 21:45) - OWNER, on this task: HUMAN, NOT ROBOTS
+"better reactions more natural movements hoping sidestiping pushing try to make it like human-like" / "not robots"
+So beyond step 0 (reactions by damage), in this round:
+- REACTIONS: the whole body answers a hit - head, then spine, then a step to keep balance (a back foot or a stagger step on a heavy hit /
+  crit), not a head lean on a planted statue. Look for a stagger / step-back take in the pack.
+- MOVEMENT: the bounce (small hops on the balls of the feet), side steps / pivots, and the push (a forearm or two-hand shove off the
+  clinch / at Close) from the pack's footwork and clinch takes, cleaned in Cascadeur the same way (feet planted on landing, knees soft).
+  List what the pack has for each before choosing; if a move is not in the pack, say so - do not fake it with a timer.
+- The critic's question stays: "does it look like people or like robots / props? name what makes it look robotic." Fix the top named item.

@@ -4,6 +4,11 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.8', date: '2026-12-03', items: [
+    'fight4.html commentator: the punch list now shows every defence each man picked (Slip, Roll, Block high, Clinch, Trade, Guard up, a failed tie-up, a step back), so the WHY never names a defence you cannot see; the headline has one subject ("YOUR CHECK HOOK STOPS IRON\'S COMBINATION", never "IRON WINS IT 16-6 - ..."); under the list: "Damage: you took 16 - Iron took 6".',
+    'fight4.html commentator: NEXT says the punch that decided it ("Iron\'s Left Hook crit", "you slipped Iron\'s Jab and countered", "only your Check Hook landed") and on the last exchange of a round it says NEXT: THE BELL.',
+    'fight4.html commentator: the moment a new exchange starts the booth clears to one LAST line and who attacks (no lag), and the round story leaves when the next round starts; when the booth changes sides it slides in from its own edge in 0.15 s and its edge is the colour of the man who acts; every booth line is 24 px or bigger (his picks too).',
+  ] },
   { v: '0.597.7', date: '2026-12-03', items: [
     'fight4.html: the fighters never stand frozen any more - between punches and while you pick (a counter, your answer, your lead) both men bob in their guard; before, the ring held one still picture up to 7 s.',
     'fight4.html: "Iron attacks" is said once, by the commentator\'s NEXT line. The ribbon under the round is now only a colour and a glove pointing at the man who gets hit (hover it for the words), the big button says ATTACK or DEFEND, and the lead change is a glove in the leader\'s colour thrown over both heads along the top rope - no words on the ring.',

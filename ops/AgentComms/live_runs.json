@@ -186,14 +186,6 @@
    "status": "landed",
    "note": "MATCH 7 READ 7, mark 06 partly -> HUDC3"
   },
-  "SHARPMEN1": {
-   "title": "The fighters sharp at their new size: the fight pictures re-rendered bigger",
-   "who": "claude console c17",
-   "started": "2026-12-03T18:16",
-   "eta": "~90 min",
-   "status": "superseded",
-   "note": "tab closed to free RAM (his ask); render chain keeps going (Godot 52116 + runner) when his game closes; 5355 swapped files UNCOMMITTED in main - finish with a continuation worker from E:/FightCamp/wt_tmp/SHARPMEN1/RESUME.md; no export from main until then -> SHARPMEN2 (c25)"
-  },
   "REPLAY3D1": {
    "title": "Your idea: replay a card fight in our 3D ring (phase 1: the bout file, TITLE > REPLAY A FIGHT, the 3D playback)",
    "who": "claude console c18",
@@ -264,15 +256,22 @@
    "seat": "claude",
    "title": "Defence by body part: fresh critic A",
    "started": "2026-12-03T21:36",
-   "status": "running",
-   "note": "console tab c26 (S597)"
+   "status": "done",
+   "note": "console tab c26 (S597) - DEPTH 6/5, BALANCE 6/6 (bar 7) -> DEFENCE3"
   },
   "DEFENCE2_CRITIC_B": {
    "seat": "claude",
    "title": "Defence by body part: fresh critic B",
    "started": "2026-12-03T21:36",
+   "status": "done",
+   "note": "console tab c27 (S597) - DEPTH 6/5, BALANCE 6/6 (bar 7) -> DEFENCE3"
+  },
+  "DEFENCE3": {
+   "seat": "claude",
+   "title": "Defence by body part, probe round 3: catch, a cover that costs, no Guard face",
+   "started": "2026-12-03T21:43",
    "status": "running",
-   "note": "console tab c27 (S597)"
+   "note": "console tab c28 (S597)"
   }
  },
  "codex_budget": {

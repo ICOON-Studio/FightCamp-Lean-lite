@@ -65,7 +65,7 @@ export const BANK = {
   nm_win_silk: ['Silk wins it!'], nm_win_iron: ['Iron wins it!'], nm_win_ghost: ['Ghost wins it!'],
 };
 export const voiceFile = (key, i) => `snd/voice/${key}_${i + 1}.ogg`;
-export const plain = (s) => String(s || '').replace(/\[\[[\dg]\|([^\]]*)\]\]/g, '$1');
+export const plain = (s) => String(s || '').replace(/\[\[[\dgd]\|([^\]]*)\]\]/g, '$1');
 
 const PN = (id, CARDS) => (CARDS[id] ? CARDS[id].n : id);
 const lc = (s) => s.charAt(0).toLowerCase() + s.slice(1), cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -83,13 +83,18 @@ const resWord = (N, l) => (l.res === 'blocked' && /HIS GUARD BREAKS/.test(l.t ||
    strip"): every punch with its result, a feint (bit / no bite), a step, a tie-up and the punches that never came (STOPPED / NOT
    THROWN), in order, both men; an owner chip (YOU / IRON) where the owner changes. A unit never breaks across lines. */
 const MVW = { in: 'Step in', back: 'Step back', circle: 'Circle out' };
+const DEFN = /^\S+ (is caught stepping back|cannot tie him up|covers up)\b/;
+const ANSW = (a) => (/^Trade/.test(a) ? 'Trade' : /^takes it/.test(a) ? 'No defence' : a);
 const clinchK = (N, l) => { const k = N.names.indexOf(String(l.t || '').split(' ')[0]); return k >= 0 ? k : l.k != null ? l.k : 0; };
 const TAGS = [[/ counters$/, 'Counter'], [/ presses$/, 'Press'], [/ fires back$/, 'Fires back']];   /* critic round 1 (NARRATE3): say a counter / press when it comes (two Uppercuts read as a copy error) */
 export const unitsOf = (N, L) => { const u = [], C = N.CARDS, ld = L.find((l) => l.lead != null), tg = {};
   for (const l of L) {
     if (!l.p && !l.feint && !l.step && l.t) for (const [re, w] of TAGS) if (re.test(l.t)) { const k = l.k != null ? l.k : N.names.indexOf(l.t.split(' ')[0]); if (k >= 0) tg[k] = w; }
     if (l.p) { u.push([l.k, `${tg[l.k] ? tg[l.k] + ': ' : ''}${PN(l.id, C)} ${resWord(N, l)}`]); delete tg[l.k]; }
-    else if (l.feint && l.id && l.k != null) { const o = 1 - l.k, bit = l.bit || /empty air/.test(l.t || ''); u.push([l.k, `fake ${PN(l.id, C)} - ${o === N.me ? 'you' : N.names[o]} ${bit ? (o === N.me ? 'fell for it' : 'fell for it') : 'did not fall for it'}`]); }   /* critic: "FEINT bit" is jargon */
+    else if (l.feint && l.id && l.k != null) { const o = 1 - l.k, bit = l.bit || /empty air/.test(l.t || ''); u.push([l.k, `fake ${PN(l.id, C)} - ${o === N.me ? 'you' : N.names[o]} ${bit ? 'bit' : 'did not bite'}`]); }   /* critic: "FEINT bit" is jargon */
+    else if (l.note && ANS.test(l.t || '')) { const m = ANS.exec(l.t), k = N.names.indexOf(m[1]); if (k >= 0) u.push([k, `[[d|${ANSW(m[2])}]]`]); }   /* NARRATE5 (critic: the WHY named a slip the chain never showed): every defence picked, in its place */
+    else if (l.combo && / his guard up$/.test(l.t || '') && l.lk != null) u.push([l.lk, '[[d|Guard up]]']);   /* NARRATE5: the leader's GUARD card is a defence too */
+    else if (l.note && DEFN.test(l.t || '')) { const k = N.names.indexOf(l.t.split(' ')[0]), m = DEFN.exec(l.t); if (k >= 0) u.push([k, `[[d|${m[1] === 'is caught stepping back' ? 'Step back - caught' : m[1] === 'cannot tie him up' ? 'Tie-up failed' : 'Cover up'}]]`]); }
     else if (l.clinch) u.push([clinchK(N, l), 'Tie-up']);
     else if (l.step && l.k != null) u.push([l.k, l.step === 'circle' ? 'Circle out' : `${MVW[l.step] || 'Move'} to ${RANGE[Math.min(4, l.d)] || '?'}`]); }
   if (ld && ld.left && ld.left.length && ld.lk != null) for (const id of ld.left) u.push([ld.lk, `[[g|${PN(id, C)} ${ld.ended === 'stopped' ? 'STOPPED' : 'NOT THROWN'}]]`]);   /* the punches that never came: dim */
@@ -97,31 +102,35 @@ export const unitsOf = (N, L) => { const u = [], C = N.CARDS, ld = L.find((l) =>
 const chainOf = (N, L) => unitsOf(N, L).map(([k, s], i, U) => (i && U[i - 1][0] === k ? ' · ' : (i ? '\n' : '') + tk(k, Who(N, k).toUpperCase()) + '\xa0') + s.replace(/ /g, '\xa0')).join('');   /* one owner a line, the chip glued to its first punch (critic: a chip ending a line read as the next phrase) */
 /* NEXT with its reason in a few words (NARRATE3): the rules' own why (core finish()), said from the player's side.
    A = the man who attacked this exchange, L = the man who attacks next. */
-export function leadReason(N, ld) {
-  if (!ld || ld.lead == null) return ''; const L = ld.lead, A = ld.lk != null ? ld.lk : ld.was != null ? ld.was : 1 - L, me = N.me;
-  const Wo = (k) => (k === me ? 'you' : N.names[k]), Ws = (k) => (k === me ? 'your' : N.names[k] + "'s"), v = (k, a, b) => (k === me ? a : b);
+export function leadReason(N, ld, P = []) {
+  if (!ld || ld.lead == null) return ''; const L = ld.lead, A = ld.lk != null ? ld.lk : ld.was != null ? ld.was : 1 - L, me = N.me, C = N.CARDS;
+  const Wo = (k) => (k === me ? 'you' : N.names[k]), Ws = (k) => (k === me ? 'your' : N.names[k] + "'s"), v = (k, a, b) => (k === me ? a : b), pn = (l) => PN(l.id, C);
+  const by = (k) => P.filter((l) => l.k === k && land(l)), f = by(L)[0], g = by(1 - L)[0];
+  /* NARRATE5 (critic: "IRON LANDED CLEAN" after you stopped him): the reason names the punch that decided it, read from the result */
   const R = {
-    'he made him miss': () => `${Wo(L)} made ${Wo(A)} miss`,
-    'made him miss and countered': () => `${Wo(L)} made ${Wo(A)} miss and countered`,
+    'he made him miss': () => { const s = P.filter((l) => l.k === A && l.res === 'slipped').at(-1); return s ? `${Wo(L)} ${C[s.id] && C[s.id].line === 'hook' ? 'rolled under' : 'slipped'} ${Ws(A)} ${pn(s)}` : `${Wo(L)} made ${Wo(A)} miss`; },
+    'made him miss and countered': () => { const s = P.filter((l) => l.k === A && l.res !== 'hit' && l.res !== 'crit').at(-1); return (s ? `${Wo(L)} ${s.res === 'blocked' ? 'blocked' : C[s.id] && C[s.id].line === 'hook' ? 'rolled under' : 'slipped'} ${Ws(A)} ${pn(s)}` : `${Wo(L)} made ${Wo(A)} miss`) + (f ? ' and countered' : ''); },
     'every punch was stopped': () => (A === me ? 'every punch of yours was stopped' : `every punch ${N.names[A]} threw was stopped`),
-    'a clean punch landed': () => `${Wo(L)} landed clean`,
+    'a clean punch landed': () => (!f ? `${Wo(L)} landed clean` : g && P.indexOf(g) < P.indexOf(f) ? `${Wo(L)} still landed the ${pn(f)}` : g ? `${Ws(L)} ${pn(f)} landed first` : `${Ws(L)} ${pn(f)} landed`),
     'his jab won it': () => `${Ws(L)} jab won the trade`,
-    'the critical hit': () => `${Ws(L)} crit`,
+    'the critical hit': () => { const c = P.filter((l) => l.k === L && l.res === 'crit').at(-1); return c ? `${Ws(L)} ${pn(c)} crit` : `${Ws(L)} crit`; },
     'the knockdown': () => `${Ws(L)} knockdown`,
-    'the trade landed': () => `${Ws(L)} trade punch landed first`,
-    'a missed heavy punch': () => `${Wo(A)} missed a heavy punch`,
-    'he hit air': () => `${Wo(A)} hit air`,
+    'the trade landed': () => (f ? `only ${Ws(L)} ${pn(f)} landed` : `${Ws(L)} trade punch landed`),
+    'a missed heavy punch': () => { const h = P.filter((l) => l.k === A && !land(l) && l.res !== 'blocked').sort((x, y) => ((C[y.id] || {}).w || 0) - ((C[x.id] || {}).w || 0))[0]; return h ? `${Wo(A)} missed the heavy ${pn(h)}` : `${Wo(A)} missed a heavy punch`; },
+    'he hit air': () => `${Ws(A)} punches all fell short`,
     'he threw nothing': () => `${Wo(A)} threw nothing`,
-    'he keeps it': () => `${Wo(L)} ${v(L, 'keep', 'keeps')} the lead`,
-    'he landed more': () => `${Wo(L)} landed more`,
+    'he keeps it': () => (ld.ended === 'clinch' ? 'the tie-up ended it, ' : '') + `${Wo(L)} ${ld.was === L ? v(L, 'keep', 'keeps') : v(L, 'take', 'takes')} the lead${!P.some(land) && ld.ended !== 'clinch' ? ', nothing landed' : ''}`,
+    'he landed more': () => `${Wo(L)} landed ${by(L).length}, ${Wo(1 - L)} ${by(1 - L).length}`,
     'more of his punches landed than were stopped': () => `more of ${Ws(L)} punches landed than were stopped`,
     'more were stopped than landed': () => `more of ${Ws(A)} punches were stopped than landed`,
     'level: it changes hands': () => 'level, so the lead changes hands',
     'the faster man after the break': () => `${Wo(L)} ${v(L, 'are', 'is')} faster out of the clinch`,
+    'he broke the guard': () => `${Wo(L)} broke ${Ws(1 - L)} guard`,
   }[ld.why];
   return R ? R() : String(ld.why || ''); }
-const nextOf = (N, ld, P) => { if (!ld || ld.lead == null) return ''; let r = leadReason(N, ld);
-  if (P && / and countered$/.test(r) && !P.some((l) => l.k === ld.lead && land(l))) r = r.replace(/ and countered$/, '');   /* critic: "countered" while his counter missed */ return (ld.lead === N.me ? 'Next: you attack' : `Next: ${N.names[ld.lead]} attacks`) + (r ? ' - ' + r : ''); };
+/* NARRATE5: on the round's last exchange the next thing is the bell, never an attack that will not come */
+const nextOf = (N, ld, P) => { if (!ld || ld.lead == null) return ''; if (N.TUNE && N.TUNE.exch && ld.x >= N.TUNE.exch) return 'Next: the bell'; const r = leadReason(N, ld, P || []);
+  return (ld.lead === N.me ? 'Next: you attack' : `Next: ${N.names[ld.lead]} attacks`) + (r ? ' - ' + r : ''); };
 const tookOf = (P) => { const t = [0, 0]; for (const l of P) if (land(l)) t[1 - l.k] += l.dmg || 0; return t; };
 const an = (n) => (/^(8|11|18)(\D|$)/.test(String(n)) ? 'an' : 'a');
 const freshRound = () => ({ mine: { slipped: 0, rolled: 0, blocked: 0, short: 0, landed: {} }, ans: {}, ansHit: {}, cnt: [0, 0] });
@@ -193,7 +202,7 @@ export function onExchange(N, L) {
   else if (gb) { kl = gb; kind = byA.length || byB.length ? 'land' : 'block'; p = mk(gb.k, `${head(N, gb)} breaks ${whose(N, 1 - gb.k)} guard!`, 'pbp_guardbreak', 'shield'); if (kind === 'land') kl = byA[0] || byB[0]; }
   else if (feintBit && byA.length) { kl = byA[0]; kind = 'feint'; p = mk(A, `${tk(A, (Whose(N, A) + ' feint').toUpperCase())} works - ${hp(N, byA[0])} lands!`, 'pbp_feint_bit', 'feint'); }
   else if (stop && byB.length) { kl = byB[0]; kind = 'stop'; p = mk(B, `${head(N, byB[0])} stops ${whose(N, A)} combination!`, 'pbp_stopped', 'counter'); }
-  else if (byA.length && byB.length) { kl = byA[0]; kind = 'trade'; p = mk(A, `${head(N, byA[0])} and ${head(N, byB[0])} both land!`, 'pbp_trade', 'trade'); }
+  else if (byA.length && byB.length) { kl = byA[0]; kind = 'trade'; const f1 = P.filter(land)[0]; p = mk(f1.k, `${head(N, f1)} lands first in the trade!`, 'pbp_trade', 'trade'); }   /* NARRATE5: one subject a headline */
   else if (cl) { const ck = Math.max(0, nm.indexOf(cl.t.split(' ')[0])); kind = 'clinch'; p = mk(ck, `${tk(ck, Who(N, ck).toUpperCase())} ${vb(N, ck, 'tie', 'ties')} ${who(N, 1 - ck)} up.`, 'pbp_clinch', 'clinch'); }
   else if (byA.length || byB.length) { const by = byA.length ? byA : byB, k = by[0].k; kl = by[0]; kind = 'land'; const body = by.every((l) => C[l.id] && C[l.id].zone === 'body'), jab = by.every((l) => C[l.id] && C[l.id].jab);
     p = mk(k, `${head(N, by[0])}${by.length > 1 ? ' + ' + by.slice(1).map((l) => hp(N, l)).join(' + ') + ' land!' : ' lands' + (body && !/^Body/.test(PN(by[0].id, C)) ? ' to the body.' : '.')}`, body ? 'pbp_body' : jab ? 'pbp_jab' : 'pbp_land', 'hit'); }
@@ -205,8 +214,8 @@ export function onExchange(N, L) {
   else if (P.length) { kl = P.find((l) => l.k === A) || P[0]; kind = 'miss'; p = mk(kl.k, `${head(N, kl)} misses.`, 'pbp_miss', 'miss'); }
   else { kind = 'breath'; p = mk(A, `${tk(A, Who(N, A).toUpperCase())} ${vb(N, A, 'take', 'takes')} a breath.`, 'pbp_breath', 'breath'); }
   p.chain = chainOf(N, L); const took = tookOf(P);
-  if (took[p.k] > took[1 - p.k] + 3 && took[1 - p.k] > 0) p.text = `${tk(1 - p.k, `${Who(N, 1 - p.k).toUpperCase()} ${1 - p.k === N.me ? 'WIN' : 'WINS'} IT ${took[p.k]}-${took[1 - p.k]}`)} - ${p.text}`;   /* critic rounds 1+2: the result first, never a win-style headline on a lost exchange */   /* critic round 1: never spin a lost exchange */
-  p.side = A; p.total = took[0] || took[1] ? `${Who(N, N.me)} ${took[N.me] ? '−' + took[N.me] : 'untouched'} · ${N.names[1 - N.me]} ${took[1 - N.me] ? '−' + took[1 - N.me] : 'untouched'}` : '';
+  /* NARRATE5 (critic: "IRON WINS IT 16-6 - YOUR CHECK HOOK..." had two subjects and read as a score): one subject a headline; who took more is the damage line */
+  p.side = A; p.total = took[0] || took[1] ? `Damage: you took ${took[N.me]} - ${N.names[1 - N.me]} took ${took[1 - N.me]}` : '';
   const next = nextOf(N, ld, P);
   const X = { kind, kl, A, B, L, P, ans, ld, byA, kd, feintBit, stop, gb }, why = fresh1(N, analyst(N, X)), tag = statusTag(N, X);
   const big = !!(kd || crit || hurt);
@@ -238,6 +247,7 @@ const CRITWHY = {
 const critParts = (t) => { const m = /crit \d+% \(([^)]*)\)/.exec(t || ''); return m ? m[1].split(', ').map((s) => { const x = /^([+-]?\d+) (.*)$/.exec(s); return x ? [x[2], +x[1]] : null; }).filter(Boolean) : []; };
 const pctOf = (t, re) => { const m = re.exec(t || ''); return m ? +m[1] : null; };
 /* the answer that did not fit the punch: a slip beats straight punches, a roll beats hooks, a block covers one zone */
+const caught = (N, L, o) => L.some((l) => l.note && (l.t || '').startsWith(N.names[o] + ' is caught stepping back'));
 const misfit = (N, c, a, o) => (/^Slip/.test(a) && c.line !== 'straight' ? [`${Who(N, o)} slipped - a slip only beats straight punches, and the ${c.n} is ${c.line === 'hook' ? 'a hook' : 'an uppercut'}.`, 'an_wrong_slip']
   : /^Roll/.test(a) && c.line === 'straight' ? [`${Who(N, o)} rolled - a roll only beats hooks, and the ${c.n} came straight.`, 'an_wrong_roll']
   : /^Block high/i.test(a) && c.zone === 'body' ? [`${Who(N, o)} blocked high - the ${c.n} went to the body.`, 'an_wrong_block']
@@ -253,7 +263,8 @@ function analyst(N, X) {
     if (mis) return R(mis[0], mis[1], ctip);
     const cp = pctOf(kl.t, /crit (\d+)%/);   /* NARRATE4 (critic: "some whys only blame the dice"): first why it got through, then the roll */
     const df = /(?:his|your) (block|slip|roll) (\d+)%: rolled \d+, it comes through/.exec(kl.t || '');   /* round 2: read the failed defence from the punch's own line, never from the answer list (it said "You traded" after a tie-up) */
-    const thru = df ? `${Whose(N, o)} ${df[1]} was the right answer but lost its roll (it works ${df[2]}%) - the ${c.n} came through` : !a || /^takes it/.test(a) ? `${Who(N, o)} picked no defence - the ${c.n} came in clean` : `The ${c.n} got through`;
+    const sbk = L.find((l) => l.step === 'back' && l.k === o);
+    const thru = df && df[1] === 'block' && o === A ? `${Whose(N, o)} raised guard failed (it stops ${df[2]}%) - the ${c.n} came through` : !df && !a && sbk ? `${Who(N, o)} stepped back to ${RANGE[Math.min(4, sbk.d)]} - the ${c.n} still reached` : df ? `${Whose(N, o)} ${df[1]} was the right answer but failed (it works ${df[2]}%) - the ${c.n} came through` : o === A ? `${Who(N, o)} ${vb(N, o, 'were', 'was')} punching - nothing covered the ${c.n}` : caught(N, L, o) ? `${Who(N, o)} ${vb(N, o, 'were', 'was')} caught stepping back - the ${c.n} came in clean` : !a || /^takes it/.test(a) ? `${Who(N, o)} picked no defence - the ${c.n} came in clean` : `The ${c.n} got through`;   /* NARRATE5: the attacker never "picked no defence" - he was punching */
     return R(`${thru}, and its ${cp}% crit chance came up.`, null, ctip); }
   if (kind === 'feint') return R(`${Whose(N, A)} feint pulled ${whose(N, B)} defence - the real punch was free.`, 'an_feint', (X.feintBit || {}).t);
   if (kind === 'stop') { const cut = ld.left && ld.left[0] && C[ld.left[0]];
@@ -268,10 +279,14 @@ function analyst(N, X) {
   if (kind === 'land' || kind === 'trade') {
     const mis = misfit(N, c, a, o); if (mis) return R(mis[0], mis[1]);
     const h = N.ans[o], run = h.length >= 3 && h.slice(-3).every((x) => x === h.at(-1)) ? h.at(-1) : '';
-    if (run && !/^(takes it|Trade)$/.test(run)) { N.bout.punished[o][run] = (N.bout.punished[o][run] || 0) + 1; return R(`${Who(N, o)} picked ${lc(run)} ${h.filter((x) => x === run).length} times - ${who(N, k)} ${vb(N, k, 'have', 'has')} read it.`, 'an_read', `${Whose(N, o)} answers so far: ${h.join(', ')}`); }
+    if (run && run === a && !/^(takes it|Trade)$/.test(run)) { N.bout.punished[o][run] = (N.bout.punished[o][run] || 0) + 1; return R(`${Who(N, o)} picked ${lc(run)} ${h.filter((x) => x === run).length} times - ${who(N, k)} ${vb(N, k, 'have', 'has')} read it.`, 'an_read', `${Whose(N, o)} answers so far: ${h.join(', ')}`); }
     const st = /his (block|slip|roll) (\d+)%: rolled (\d+), it comes through/.exec(kl.t || '');
+    if (st && st[1] === 'block' && o === A) return R(`${Whose(N, k)} ${c.n} beat ${whose(N, o)} raised guard - it stops ${st[2]}% of them.`);
     if (st) return R(st[1] === 'block' ? `${Whose(N, k)} ${c.n} beat the block - it was in the right place and stops ${st[2]}% of them.` : `${Whose(N, k)} ${c.n} beat the odds - ${whose(N, o)} ${st[1]} was the right answer and stops it ${st[2]}% of the time.`);   /* critic round 2: open with the result, not the defender's right choice */
     if (kind === 'trade' || a === 'Trade') return R(`Both threw at once - the faster punch lands first.`, 'an_trade');
+    if (caught(N, L, o)) return R(`${Who(N, o)} ${vb(N, o, 'were', 'was')} caught stepping back - the ${c.n} came in clean.`);
+    { const sb = L.find((l) => l.step === 'back' && l.k === o); if (sb && !a) return R(`${Who(N, o)} stepped back to ${RANGE[Math.min(4, sb.d)]} - the ${c.n} still reached.`); }
+    if (o === A && !a) return R(`${Who(N, o)} ${vb(N, o, 'were', 'was')} punching - nothing covered the ${c.n}.`);
     if (!a || /^takes it/.test(a)) return R(`${Who(N, o)} picked no defence - it came in clean.`);
     return R(`${cap(whose(N, o))} ${lc(a)} does not cover the ${c.n} - it had ${pctOf(kl.t, /under (\d+)%/) || '?'}% to land.`); }
   if (kind === 'slip') { const roll = c.line === 'hook', p = pctOf(kl.t, /his (?:slip|roll) (\d+)%/);
@@ -372,12 +387,16 @@ export const BOOTH_CSS = `
 #narr .nay ol{margin:6px 0 0;padding:0;list-style:none}#narr .nay li{font:700 22px/1.25 Bahnschrift;color:#fff;margin-top:5px}#narr .nay li.tr{color:#ffd200}
 #narr .pop{animation:npop .22s ease-out}@keyframes npop{0%{transform:translateX(var(--px,-24px))}100%{transform:none}}   /* never an opacity fade: critic round 1 read it ghosted at the result */
 /* look a: booth slabs on the side of the man who acts (L = you, R = him) */
-#narr.na{left:0;top:244px;width:600px;max-height:500px;overflow:hidden;display:flex;flex-direction:column;gap:0}#narr.na .npb,#narr.na .nay{display:block}
-#narr.na .who{font-size:22px}#narr.na .npb b{font-size:36px;line-height:1.12}#narr.na .nay p{font-size:30px;line-height:1.18;color:#ffe08a}#narr.na .nx{font-size:26px;line-height:1.2}   /* NARRATE3: the booth starts at y 244 (his picks moved to the other edge) and may run to y 744, so the NEXT line with its reason is never cut */
-#narr.na .ls{font:700 24px Bahnschrift;color:#5a4a00;margin:2px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:520px}
-#narr.na .chs{background:#05070cf2;padding:7px 26px 8px;font:700 26px/1.25 Bahnschrift;color:#fff;width:574px}#narr.na .chs .k0,#narr.na .chs .k1{color:#fff;padding:0 6px;border-radius:3px;font-size:20px;letter-spacing:1px;vertical-align:2px}#narr.na .chs .k0{background:#1d5fd6}#narr.na .chs .k1{background:#c8202c}
+#narr.na{left:0;top:244px;width:600px;max-height:556px;overflow:hidden;display:flex;flex-direction:column;gap:0}#narr.na .npb,#narr.na .nay{display:block}
+#narr.na .who{font-size:24px}#narr.na .npb b{font-size:36px;line-height:1.12}#narr.na .nay p{font-size:30px;line-height:1.18;color:#ffe08a}#narr.na .nx{font-size:26px;line-height:1.2}   /* NARRATE3: the booth starts at y 244 (his picks moved to the other edge) and may run to y 744, so the NEXT line with its reason is never cut */
+#narr.na .ls{font:700 24px/1.15 Bahnschrift;color:#2e2600;margin:2px 0 4px;max-width:530px}   /* NARRATE5: wraps, never an ellipsis */
+#narr.na .chs{background:#05070cf2;padding:7px 26px 8px;font:700 26px/1.25 Bahnschrift;color:#fff;width:574px}#narr.na .chs .k0,#narr.na .chs .k1{color:#fff;padding:0 6px;border-radius:3px;font-size:24px;letter-spacing:1px;vertical-align:0}#narr.na .chs .k0{background:#1d5fd6}#narr.na .chs .k1{background:#c8202c}
 #narr.na .chs i{display:block;font-style:normal;color:#cfd6e6;font-size:24px;margin-top:2px}
-#narr.na .npb,#narr.na .nay{flex:none}#narr.na .chs{flex:0 1 auto;min-height:0;overflow:hidden}#narr.na.t1 .chs{font-size:21px}#narr.na.t1 .chs i{font-size:20px}#narr.na.t1 .npb b{font-size:31px}#narr.na.t1 .nay p{font-size:27px}#narr.na.t2 .chs{font-size:18px}#narr.na.t2 .chs i{font-size:18px}#narr.na.t2 .nay p{font-size:24px}#narr.na.t2 .nx{font-size:23px}   /* NARRATE4: t1 / t2 = the booth stepped down to fit; the chain gives way first */
+#narr.na .npb,#narr.na .nay{flex:none}#narr.na .chs{flex:0 1 auto;min-height:0;overflow:hidden}#narr.na.t1 .chs{font-size:24px}#narr.na.t1 .npb b{font-size:31px}#narr.na.t1 .nay p{font-size:27px}#narr.na.t2 .chs{font-size:24px}#narr.na.t2 .npb b{font-size:28px}#narr.na.t2 .nay p{font-size:24px}#narr.na.t2 .nx{font-size:24px}#narr.na.t2 .ls,#narr.na.t2 .st{display:none}   /* NARRATE5: a 24 px floor - a long booth steps the headline and WHY down, never the chain under 24 */
+#narr.na .chs .kd,#narr .kd{color:#8fe9ff;font-style:italic}
+#narr.na.L .npb,#narr.na.L .chs{box-shadow:inset 8px 0 0 #2f7bff}#narr.na.R .npb,#narr.na.R .chs{box-shadow:inset -8px 0 0 #ff3b4a}#narr.na.L .nay{border-left-color:#2f7bff}#narr.na.R .nay{border-right-color:#ff3b4a}
+#narr.na.mv{animation:nslide .15s ease-out}#narr.na.R{--sx:90px}@keyframes nslide{0%{transform:translateX(var(--sx,-90px));opacity:.35}100%{transform:none;opacity:1}}
+#stage.narr-a #habits,#stage.narr-a #habits .hx,#stage.narr-a #habits .ph small{font-size:24px}   /* NARRATE4: t1 / t2 = the booth stepped down to fit; the chain gives way first */
 #narr.na .st{display:flex;gap:8px;align-items:center;margin-top:8px;background:#b3121d;color:#fff;font:700 24px Bahnschrift;padding:4px 12px;border-radius:4px;text-transform:uppercase}#narr.na .st.am{background:#a86a00}
 #narr.na .npb{background:linear-gradient(100deg,#ffd200,#ffb000);color:#111;clip-path:polygon(0 0,100% 0,95% 100%,0 100%);padding:8px 44px 10px 26px}#narr.na .npb .who{background:#111;color:#ffd200;margin-bottom:5px}
 
@@ -415,7 +434,7 @@ const RICO = { kd: ['down', '#ff4d5a'], crit: ['hit', '#ffd200'], hurt: ['hit', 
 const wave = '<span class="wv">' + [0, 1, 2, 3, 4].map((i) => `<i style="animation-delay:${i * 0.09}s"></i>`).join('') + '</span>';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
-const mark = (s) => esc(s).replace(/\[\[([\dg])\|([^\]]*)\]\]/g, (_, k, t) => `<span class="k${k}">${t}</span>`);
+const mark = (s) => esc(s).replace(/\[\[([\dgd])\|([^\]]*)\]\]/g, (_, k, t) => `<span class="k${k}">${t}</span>`);
 
 /* the booth on a page. root: the 1920x1080 stage; o: { look: 'a'|'b'|'c'|'0', artOf(id) -> picture url, me: the player (0) } */
 export function booth(root, o) {
@@ -438,11 +457,12 @@ export function booth(root, o) {
     : `<div class="nr${top ? ' top' : ' old'}" style="--c:${r.k === 0 ? '#3d8bff' : '#ff3b4a'}"${r.tip ? ` data-tip="${esc(r.tip)}"` : ''}><span class="n">${r.n}</span><span class="th">${thumbs(r.cards || [])}</span><span class="t">${mark(r.text)}</span><span class="ri">${ico(...(RICO[r.res] || RICO.hit))}</span>${top && r.chain ? `<div class="ch">${mark(r.chain)}</div>` : ''}${r.why && top ? `<div class="an">${ico('eye')}<span>${mark(r.why)}</span></div>` : ''}${top ? nx(r) : ''}</div>`;
   /* d: what to show now - { k (whose side), n, text, chain, why, next, tag, tip } or a bell { bell, k, text, story } */
   const stRow = (t) => (t ? `<div class="st${/TIRED|IN A ROW/.test(t) ? ' am' : ''}">${ico('hit')}<span>${esc(t)}</span></div>` : '');
-  const draw = (d, popIt) => { if (!el || !d) return; const moved = d.k !== side; side = d.k; const pop = popIt || moved ? ' pop' : '';
+  const draw = (d, popIt) => { if (!el || !d) return; const moved = d.k !== side; side = d.k; const pop = popIt ? ' pop' : '';   /* NARRATE5 (critic: the booth jumps sides every exchange): a side change slides the whole booth in 150 ms from its own edge; the edge colour says who acts */
+    if (look === 'a' && moved) { el.classList.remove('mv'); void el.offsetWidth; el.classList.add('mv'); }
     if (look === 'a') { el.classList.toggle('L', side === me); el.classList.toggle('R', side !== me); el.classList.toggle('bell', !!d.bell); }
     const hd = `<div class="nhd"><span>${ico('mic')} RINGSIDE · ROUND ${N ? Math.min(N.round, (G && G.round) || N.round) : 1}</span>${wave}</div>`;
     const P = `<div class="npb${pop}"><span class="who">${ico(d.bell ? 'bell' : 'mic')}<span>${d.bell ? 'BELL' : look === 'b' ? 'LIVE' : 'PLAY-BY-PLAY'}${d.n && !d.bell ? ' · EXCHANGE ' + d.n : ''}</span></span>${look === 'b' ? wave : ''}${d.last && look === 'a' ? `<div class="ls">LAST: ${esc(d.last)}</div>` : ''}<b>${mark(d.text)}</b>${d.chain && look !== 'a' ? `<div class="ch">${mark(d.chain)}</div>` : ''}</div>`
-      + (look === 'a' && (d.chain || d.total) ? `<div class="chs${pop}">${mark(d.chain || '')}${d.total ? `<i>TOTAL  ${esc(d.total)}</i>` : ''}</div>` : '');
+      + (look === 'a' && (d.chain || d.total) ? `<div class="chs${pop}">${mark(d.chain || '')}${d.total ? `<i>${esc(d.total)}</i>` : ''}</div>` : '');
     const A = d.bell ? `<div class="nay${pop}"><span class="who">${ico('eye')}<span>ROUND STORY</span></span>${storyHTML(d)}</div>`
       : d.why ? `<div class="nay on${pop}"${d.tip ? ` data-tip="${esc(d.tip)}"` : ''}><span class="who">${ico('eye')}<span>WHY</span></span><p>${mark(d.why)}</p>${look === 'a' ? (d.next ? `<div class="nx">${esc(d.next)}</div>` : '') + stRow(d.tag) : nx(d)}</div>` : '<div class="nay none"></div>';
     const R = look === 'c' ? [live, ...rows].filter(Boolean).slice(0, 5).map((r, i) => rowHTML(r, i === 0)).join('') : '';
@@ -464,8 +484,11 @@ export function booth(root, o) {
       const fresh = !acc.length; acc.push(e); const b = onLine(N, e);
       /* NARRATE3 (critic round 1: the WHY and the round story were gone in 1.5 s): his opening step / answer does not redraw the booth - the last result or the round story stays while you choose, until the first punch (or a big beat) of the new exchange */
       if (b) speak([b.voice], b.big);
-      if (e.p || b || e.feint) { const x = onPartial(N, acc); live = { n: e.x, k: x.k, last: x.last, cards: acc.filter((l) => l.p).map((l) => l.id), res: x.icon, text: x.text, chain: x.chain }; draw(live, !!b); }
+      if (e.lead == null) { const x = onPartial(N, acc);   /* NARRATE5: every line of the exchange (steps and answers too) - the chain grows as it plays */ live = { n: e.x, k: x.k, last: x.last, cards: acc.filter((l) => l.p).map((l) => l.id), res: x.icon, text: x.text, chain: x.chain }; draw(live, !!b); }
       if (e.lead != null) { const x = onExchange(N, acc); acc = []; live = { ...x.row, tip: x.an && x.an.tip ? x.an.tip : '' }; draw(live, 1); speak([x.pbp.voice, x.an && x.an.voice], 0); rows.unshift(live); live = null; while (rows.length > 6) rows.pop(); } },
+    /* NARRATE5 (critic: the booth lagged 0.5-1 s into a new exchange, the round story stayed 13 s into round 2): the moment an exchange starts, before its first picture, the booth clears to a one-line LAST and who attacks */
+    begin(e) { if (!N || !el || !e) return; const k = e.lk != null ? e.lk : e.v && e.v.lead != null ? e.v.lead : e.k != null ? e.k : side;
+      draw({ n: e.x, k, last: N.last || '', text: `${tk(k, Who(N, k).toUpperCase())} ${vb(N, k, 'attack', 'attacks')}`, chain: '' }); },
     /* the end panel's story (fight4.html shows it under the result) */
     storyHTML() { return story ? `<div id="nstory">${story.lines.map((l, i) => (i === 0 ? `<b>${esc(l)}</b>` : esc(l))).join('<br>')}</div>` : ''; },
     stop() { q = []; if (cur) cur.pause(); cur = null; },

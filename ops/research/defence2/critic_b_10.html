@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}body{width:1920px;height:1080px;background:#11151c;color:#e8edf3;font-family:Segoe UI,Arial,sans-serif;overflow:hidden}
+.top{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:#1a2029;border-bottom:2px solid #2a3340}
+.top h1{font-size:26px;letter-spacing:1px}.top .v{color:#8a96a8;font-size:16px}
+.ring{position:absolute;left:40px;top:100px;width:1180px;height:520px;border-radius:14px;background:linear-gradient(#2b3a4f,#1b2433);border:2px solid #34445a;display:flex;align-items:center;justify-content:center;color:#6d7d93;font-size:22px}
+.shown{position:absolute;left:60px;top:120px;background:#2a1d1d;border:2px solid #d0533f;border-radius:10px;padding:12px 18px;font-size:18px}
+.shown b{color:#ff8a70}
+.holo{position:absolute;left:1250px;top:100px;width:630px;height:520px;border-radius:14px;background:#0d1a22;border:2px solid #1f6f88;padding:20px}
+.holo h2{font-size:18px;color:#7fd6ee;margin-bottom:10px}
+.body{position:absolute;left:150px;top:70px;width:170px;height:420px}
+.head{position:absolute;left:50px;top:0;width:70px;height:80px;border-radius:40px;border:3px solid #7fd6ee;background:rgba(255,120,90,.35)}
+.torso{position:absolute;left:25px;top:90px;width:120px;height:170px;border-radius:20px;border:3px solid #7fd6ee}
+.legs{position:absolute;left:35px;top:270px;width:100px;height:150px;border-radius:12px;border:3px dashed #3f7f92}
+.tgt{position:absolute;left:115px;top:20px;width:30px;height:30px;border-radius:15px;border:3px solid #ff6b4a}
+.leg{position:absolute;left:340px;top:70px;width:270px;font-size:15px;line-height:24px}
+.leg span{display:inline-block;width:16px;height:16px;border-radius:3px;margin-right:8px;vertical-align:-2px}
+.ans{position:absolute;left:40px;top:650px;width:1840px;height:400px;display:flex;gap:16px}
+.card{flex:1;background:#1b222c;border:2px solid #2f3a48;border-radius:12px;padding:14px;position:relative}
+.card.hl{border-color:#4fc38a;box-shadow:0 0 18px rgba(79,195,138,.35)}
+.card h3{font-size:22px;margin-bottom:4px}.card .k{font-size:13px;color:#8a96a8;margin-bottom:10px;letter-spacing:1px}
+.row{display:flex;align-items:center;font-size:15px;margin:5px 0}.row i{width:56px;font-style:normal;color:#9fb0c4}
+.bar{flex:1;height:14px;background:#2a3340;border-radius:7px;margin:0 8px;overflow:hidden}.bar b{display:block;height:100%;background:#4fc38a}
+.bar b.o{background:#e0a640}.bar b.z{background:#3a4452}
+.row em{width:44px;text-align:right;font-style:normal;font-weight:600}
+.if{margin-top:10px;font-size:14px;padding:6px 8px;border-radius:6px;background:#231c12;color:#f0c27a}
+.if.g{background:#12231a;color:#7fe0a8}
+.cost{position:absolute;right:12px;top:14px;font-size:15px;color:#7fd6ee}
+.note{position:absolute;left:40px;top:625px;font-size:14px;color:#8a96a8}
+</style></head><body>
+<div class="top"><h1>CRITIC B - the answer row at 10/10 (DEFENCE2)</h1><div class="v">his boxer answers: Jab -&gt; ? (2 more hidden) | his Guard card: CUT (or meets the counter) | numbers on every option</div></div>
+<div class="ring">ring picture (nothing drawn near the fighters)</div>
+<div class="shown">SHOWN: <b>JAB to the HEAD</b> + 2 hidden &nbsp; | &nbsp; he faked 1 of his last 4 leads</div>
+<div class="holo"><h2>HOLO - what each answer covers</h2>
+<div class="body"><div class="head"></div><div class="tgt"></div><div class="torso"></div><div class="legs"></div></div>
+<div class="leg"><span style="background:#ff6b4a"></span>shown punch: head<br><span style="background:rgba(255,120,90,.6)"></span>hovered answer: HIGH (head lit)<br><span style="border:2px dashed #3f7f92"></span>legs: only CHECK hurts his shin<br><br>
+<b>If it is a feint</b><br>HIGH: off rhythm -15 rest of exchange<br>LOW: holds + your counter window<br>COVER: holds, no counter<br>SLIP/ROLL: off rhythm -15<br><br>
+<b>Covering gives him the round</b><br>each COVER = +1 ring generalship to him<br>(genTie tiebreak)</div></div>
+<div class="note">Each card: stop % per zone for THIS punch, what it costs, what it gives back, what a feint does to it. Hover = holo lights the zone.</div>
+<div class="ans">
+<div class="card hl"><div class="cost">1 st</div><h3>HIGH</h3><div class="k">BLOCK THE HEAD</div>
+<div class="row"><i>head</i><div class="bar"><b style="width:82%"></b></div><em>82%</em></div>
+<div class="row"><i>body</i><div class="bar"><b class="z" style="width:0%"></b></div><em>0%</em></div>
+<div class="row"><i>legs</i><div class="bar"><b class="z" style="width:0%"></b></div><em>0%</em></div>
+<div class="if">feint: -15 off rhythm</div><div class="if g">held: counter window</div></div>
+<div class="card"><div class="cost">1 st</div><h3>LOW</h3><div class="k">BLOCK THE BODY</div>
+<div class="row"><i>head</i><div class="bar"><b class="z" style="width:0"></b></div><em>0%</em></div>
+<div class="row"><i>body</i><div class="bar"><b style="width:82%"></b></div><em>82%</em></div>
+<div class="row"><i>legs</i><div class="bar"><b class="z" style="width:0"></b></div><em>0%</em></div>
+<div class="if g">feint on head: holds + counter</div></div>
+<div class="card"><div class="cost">1 st</div><h3>COVER</h3><div class="k">SHELL UP</div>
+<div class="row"><i>head</i><div class="bar"><b class="o" style="width:62%"></b></div><em>62%</em></div>
+<div class="row"><i>body</i><div class="bar"><b class="o" style="width:62%"></b></div><em>62%</em></div>
+<div class="row"><i>legs</i><div class="bar"><b class="o" style="width:43%"></b></div><em>43%</em></div>
+<div class="if">+1 generalship to him; no counter</div><div class="if">3rd cover in a row: -10 more</div></div>
+<div class="card"><div class="cost">1 st</div><h3>CHECK</h3><div class="k">LIFT THE SHIN (kick deck)</div>
+<div class="row"><i>legs</i><div class="bar"><b style="width:63%"></b></div><em>63%</em></div>
+<div class="row"><i>head</i><div class="bar"><b class="z" style="width:0"></b></div><em>0%</em></div>
+<div class="if g">checked: his shin -legs, his next kick -10</div></div>
+<div class="card"><div class="cost">1 st</div><h3>SLIP / ROLL</h3><div class="k">MOVE THE HEAD</div>
+<div class="row"><i>straight</i><div class="bar"><b style="width:46%"></b></div><em>46%</em></div>
+<div class="row"><i>hook</i><div class="bar"><b class="z" style="width:0"></b></div><em>0%</em></div>
+<div class="if">feint: -15 off rhythm</div><div class="if g">made him miss: counter</div></div>
+<div class="card"><div class="cost">1 st</div><h3>STEP BACK</h3><div class="k">OUT OF RANGE</div>
+<div class="row"><i>all</i><div class="bar"><b style="width:49%"></b></div><em>49%</em></div>
+<div class="if g">feint: no bite</div><div class="if">-1 generalship</div></div>
+<div class="card"><div class="cost">2-3 st</div><h3>TRADE</h3><div class="k">FIRE BACK</div>
+<div class="row"><i>hit</i><div class="bar"><b style="width:58%"></b></div><em>58%</em></div>
+<div class="row"><i>his guard</i><div class="bar"><b class="z" style="width:0"></b></div><em>-</em></div>
+<div class="if">eat the shot first</div></div>
+</div></body></html>

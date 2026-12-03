@@ -1,0 +1,69 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;background:#14110f;font-family:"Segoe UI",Arial,sans-serif;color:#efe6d8;overflow:hidden;position:relative}
+.ring{position:absolute;left:40px;top:40px;width:1180px;height:600px;border-radius:14px;background:radial-gradient(ellipse at 50% 70%,#3a2c22,#1c1612 70%);border:2px solid #3b2f25}
+.rope{position:absolute;left:40px;right:40px;height:4px;background:#b0362f;border-radius:2px}
+.f{position:absolute;bottom:70px;width:150px;height:330px;border-radius:70px 70px 20px 20px}
+.f.red{left:330px;background:linear-gradient(#7a2a24,#4a1a16)} .f.blue{left:680px;background:linear-gradient(#24507a,#16304a)}
+.corner{position:absolute;right:20px;top:18px;font-size:22px;color:#cbb79a;text-align:right;line-height:1.5}
+.corner b{color:#fff}
+.tag{position:absolute;left:24px;top:18px;font-size:26px;font-weight:700;letter-spacing:1px}
+.holo{position:absolute;left:1250px;top:40px;width:630px;height:600px;border-radius:14px;background:#0f1a1e;border:2px solid #23414a;padding:22px}
+.holo h3{font-size:22px;color:#7fd3e6;letter-spacing:2px;margin-bottom:12px}
+.body{position:absolute;left:60px;top:80px;width:200px;height:470px}
+.head{position:absolute;left:60px;top:0;width:80px;height:90px;border-radius:50%;border:3px solid #7fd3e6;box-shadow:0 0 24px #7fd3e6}
+.torso{position:absolute;left:30px;top:100px;width:140px;height:190px;border-radius:30px;border:3px solid #2f5d68}
+.legs{position:absolute;left:40px;top:300px;width:120px;height:170px;border-radius:20px;border:3px dashed #2f5d68}
+.tgt{position:absolute;width:34px;height:34px;border:4px solid #ffb43a;border-radius:50%}
+.combo{position:absolute;left:300px;top:80px;width:300px}
+.slot{display:flex;align-items:center;gap:12px;background:#132830;border:2px solid #23414a;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:20px}
+.slot .n{width:30px;height:30px;border-radius:50%;background:#23414a;text-align:center;line-height:30px;font-weight:700}
+.slot.q{border-style:dashed;color:#8aa}
+.slot .z{margin-left:auto;font-weight:700}
+.read{margin-top:16px;font-size:19px;color:#cfe;line-height:1.6}
+.bar{height:12px;background:#203a42;border-radius:6px;overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;background:#ffb43a}
+.row{position:absolute;left:40px;right:40px;top:670px;height:370px;display:flex;gap:18px}
+.btn{flex:1;background:#221b16;border:2px solid #4a3a2c;border-radius:14px;padding:18px 16px;position:relative}
+.btn h4{font-size:28px;letter-spacing:1px;margin-bottom:10px}
+.btn .pct{font-size:22px;line-height:1.55}
+.btn .pct b{font-size:30px}
+.btn .eff{position:absolute;left:16px;right:16px;bottom:16px;font-size:18px;color:#d9c7a8;border-top:1px solid #4a3a2c;padding-top:10px;line-height:1.45}
+.btn.hi{border-color:#7fd3e6;box-shadow:0 0 22px rgba(127,211,230,.35)}
+.cnt{display:inline-block;background:#ffb43a;color:#1a1208;font-weight:800;font-size:16px;padding:3px 9px;border-radius:6px;margin-top:8px}
+.leak{color:#ff8a6a}
+.mini{font-size:17px;color:#a99}
+.note{position:absolute;left:40px;bottom:6px;font-size:15px;color:#6e6257}
+</style></head><body>
+<div class="ring"><div class="rope" style="top:120px"></div><div class="rope" style="top:200px"></div><div class="rope" style="top:280px"></div>
+<div class="tag">ROUND 3 &middot; HIS LEAD</div>
+<div class="corner">Mid range<br>Your stamina <b>9</b> / 14 &middot; Guard <b>6</b> / 10</div>
+<div class="f red"></div><div class="f blue"></div></div>
+
+<div class="holo"><h3>HIS COMBINATION</h3>
+<div class="body"><div class="head"></div><div class="torso"></div><div class="legs"></div>
+<div class="tgt" style="left:83px;top:28px"></div></div>
+<div class="combo">
+<div class="slot"><span class="n">1</span>Jab<span class="z">HEAD</span></div>
+<div class="slot q"><span class="n">2</span>? medium<span class="z">?</span></div>
+<div class="slot q"><span class="n">3</span>? heavy<span class="z">?</span></div>
+<div class="read">Fakes his first punch<div class="bar"><i style="width:34%"></i></div>
+Head : body after a jab<div class="bar"><i style="width:62%"></i></div>
+<span class="mini">from what he showed this fight</span></div></div></div>
+
+<div class="row">
+<div class="btn hi"><h4>HIGH</h4><div class="pct">head <b>88%</b><br>body 0%</div><span class="cnt">CATCH: counter if the last punch is stopped</span>
+<div class="eff">Feint on the jab: block <span class="leak">-15</span> rest of the exchange</div></div>
+<div class="btn"><h4>LOW</h4><div class="pct">head 0%<br>body <b>88%</b></div><span class="cnt">CATCH: counter if the last punch is stopped</span>
+<div class="eff">Not bitten by a head feint</div></div>
+<div class="btn"><h4>COVER</h4><div class="pct">punch 1 <b>70%</b><br>2 <span class="leak">60%</span> &middot; 3 <span class="leak">50%</span></div>
+<div class="eff">Every zone, leaks 10 a punch. No counter. Never bitten.</div></div>
+<div class="btn"><h4>SLIP</h4><div class="pct">straights <b>58%</b><br>hooks 0%</div><span class="cnt">counter window</span>
+<div class="eff">Feint on the jab: <span class="leak">-15</span></div></div>
+<div class="btn"><h4>ROLL</h4><div class="pct">hooks <b>58%</b><br>straights 0%</div><span class="cnt">counter window</span>
+<div class="eff">Not bitten by a jab feint</div></div>
+<div class="btn"><h4>STEP BACK</h4><div class="pct">out of range <b>67%</b></div><div class="eff">Gives up the centre</div></div>
+<div class="btn"><h4>TRADE</h4><div class="pct">your cross<br>hit <b>61%</b> &middot; crit 14%</div><div class="eff">Meets his guard if he brought one</div></div>
+</div>
+<div class="note">Critic A 10/10 sketch (DEFENCE2): one answer row, stop % per punch slot, a CATCH counter only for the exact read, a cover that leaks by length, his feint habit read shown. No Guard face on the lead card.</div>
+</body></html>
