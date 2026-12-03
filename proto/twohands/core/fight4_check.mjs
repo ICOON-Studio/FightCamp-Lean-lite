@@ -228,4 +228,30 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
 { const G = newGame('iron', 'silk', 1), part = (k, id) => (odds(G, k, id, { d: 1 }).parts.crit.find((p) => p[0] === 'body work') || [0, 0])[1];
   t('pBodyCrit 30 is the default', TUNE.pBodyCrit === 30, String(TUNE.pBodyCrit));
   t('body work: Iron\'s Body Hook and Body Jab crit +30, his Hook nothing, Silk\'s Body Jab nothing', part(0, 'bhook') === 30 && part(0, 'bjab') === 30 && part(0, 'hook') === 0 && part(1, 'bjab') === 0, [part(0, 'bhook'), part(0, 'bjab'), part(0, 'hook'), part(1, 'bjab')].join('/')); }
+// CARDS2 (S597): what wins a close round - level on clean punches (or within genClose) goes to ring generalship, then effective
+// aggression (less aggrHold a hold), then the closer work; never above clean punching or a knockdown (ON: genTie 1, genClose 1)
+{ const withT = (o, fn) => { const was = {}; for (const k in o) { was[k] = TUNE[k]; TUNE[k] = o[k]; } try { return fn(); } finally { Object.assign(TUNE, was); } };
+  const endR = (setup, over = {}) => withT({ ...TUNE, ...over }, () => { const G = at(2); G.ex = TUNE.exch - 1; setup(G); setLead(G, { step: 'none', combo: [] }); return { G, l: G.log.find((x) => x.round) }; });
+  t('genTie 1, genClose 1 are the defaults', TUNE.genTie === 1 && TUNE.genClose === 1, TUNE.genTie + '/' + TUNE.genClose);
+  let { G, l } = endR((G) => { G.roundDealt = [5, 5]; G.f[0].genR = 2; });
+  t('a level round goes to ring generalship, and the line says so', G.score[0] === 10 && G.score[1] === 9 && /10-9 on ring generalship/.test(l.t) && /ring 2-0/.test(l.t), l && l.t);
+  ({ G, l } = endR((G) => { G.roundDealt = [5, 6]; G.f[0].aggR = 3; }));
+  t('one point down, generalship level: effective aggression takes it', G.score[0] === 10 && /on effective aggression/.test(l.t), l && l.t);
+  ({ G, l } = endR((G) => { G.roundDealt = [5, 6]; G.f[0].aggR = 3; G.f[1].aggR = 1; G.f[0].clR = 2; }));
+  t('his holds take aggrHold each off his aggression (3 - 4 < 1)', G.score[1] === 10 && /on effective aggression/.test(l.t), l && l.t);
+  ({ G, l } = endR((G) => { G.roundDealt = [5, 6]; }));
+  t('all else level: the man with more points (the closer work)', G.score[1] === 10 && /on the closer work/.test(l.t), l && l.t);
+  ({ G, l } = endR((G) => { G.roundDealt = [5, 7]; G.f[0].genR = 5; G.f[0].aggR = 5; }));
+  t('two points clear: clean punching wins whatever the ring says', G.score[1] === 10 && /on points/.test(l.t), l && l.t);
+  ({ G, l } = endR((G) => { G.roundDealt = [5, 5]; G.kdR = [0, 1]; G.f[0].genR = 5; }));
+  t('a knockdown outranks generalship', G.score[1] === 10 && G.score[0] === 8 && /on the knockdown/.test(l.t), l && l.t);
+  ({ G, l } = endR((G) => { G.roundDealt = [5, 5]; G.f[0].genR = 5; }, { genTie: 0 }));
+  t('genTie 0: a level round is 10-10, the old line', G.score[0] === 10 && G.score[1] === 10 && !/ring/.test(l.t), l && l.t);
+  ({ G, l } = endR((G) => { G.roundDealt = [20, 3]; }, { wide: 16, wideRatio: 40 }));
+  t('wideRatio: 20 v 3 is 10-8 by margin', G.score[0] === 10 && G.score[1] === 8, l && l.t);
+  ({ G, l } = endR((G) => { G.roundDealt = [30, 13]; }, { wide: 16, wideRatio: 40 }));
+  t('wideRatio: 30 v 13 is 10-9 (13 is not under 40% of 30)', G.score[1] === 9, l && l.t);
+  { const H = at(3); H.f[0].st = 10; dice(H, [99]); setLead(H, { step: 'in', combo: [] }); t('closing the distance is generalship (genPush)', (H.f[0].genR || 0) === TUNE.genPush, String(H.f[0].genR)); }
+  { const H = newGame('iron', 'silk', 5); H.lead = 0; H.x = [RING - 3, RING - 1]; dice(H, [50]); setLead(H, { step: 'none', combo: ['cross'] }); setAnswer(H, { t: 'none' });
+    t('landing while leading with him on the ropes: aggrLead + aggrRopes', (H.f[0].aggR || 0) === TUNE.aggrLead + TUNE.aggrRopes && (H.f[0].genR || 0) >= TUNE.genRopes, (H.f[0].aggR || 0) + '/' + (H.f[0].genR || 0)); } }
 console.log(`FIGHT4_CHECK ok=${ok} bad=${bad}`); process.exit(bad ? 1 : 0);

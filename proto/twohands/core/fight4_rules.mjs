@@ -89,7 +89,7 @@ export const TUNE = {
      and a hold costs a point only at the 3rd. So a man who circles out, ties up and lands 3 points beats a man who walks him
      down and lands 0. These switches add the other three judging criteria UNDER clean punching - they never outrank it.
      All OFF (genTie 0, wideRatio 0) = today's card, exactly. */
-  genTie: 0,      /* OFF until measured on our harness (CARDS2, S597; the chat's own 540 bouts: styles 51.9 / 46.1 / 51.9, early 34.3%). */ /* genTie 1 = a round LEVEL on clean punches (or inside genClose) is decided by ring generalship, then effective aggression, then the man who held less. 0 = level is 10-10 and any margin at all wins the round (today). */
+  genTie: 1,      /* ON since CARDS2 (S597, our harness: 4 seeds x 30, both bots - styles 50.5 / 47.0 / 52.8 and 48.5 / 49.3 / 52.5, worst pairing 59.7, early 27 / 33, every bar held; docs/CARDS2_RESULT.md). */ /* genTie 1 = a round LEVEL on clean punches (or inside genClose) is decided by ring generalship, then effective aggression, then the man who held less. 0 = level is 10-10 and any margin at all wins the round (today). */
   genClose: 1,    /* genClose N = a clean-punch margin of N or less counts as level and goes to the tiebreakers. 0 = only a dead-level round does. 1 = a one-point round (one light punch) cannot take a round on its own. */
   genRopes: 1,    /* genRopes N = N points of generalship for each exchange that ENDS with the other man on the ropes. */
   genPush: 1,     /* genPush N = N points of generalship for each exchange the leader ends NEARER than he started it (he closed the distance). */

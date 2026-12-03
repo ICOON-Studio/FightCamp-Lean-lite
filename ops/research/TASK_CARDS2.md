@@ -48,3 +48,16 @@ after CARDS2's keys). After the fixtures re-dump, also remake them from a clean 
 `node proto/twohands/tools/f4_two_bots.mjs base=spawn seed=4242 save=tests/data` (tests/data/fightnet1_bout.json, fightnet1_live.json),
 then `TESTS="fight4_watch_test" JOBS=1` via godot_slot, and commit them with your rules change. The public site's server
 (proto/twohands/site/f4_server.mjs) reads the same rules: the S597 session redeploys it - say in your result that it needs a redeploy.
+
+## Added (S596 main session, 21:30): your ON run's two Godot tests hung
+Your gd_on run (run_tests tmp.U4lQ1sqrIn, 20:19): fight4_bot_match_test and fight4_screen_test wrote nothing for 70 minutes and their
+runner was gone, so the main session ended them (owner: "free ram"). They are NOT a plain FAIL: with CARDS2 ON they hung. Find why
+(a loop in F4Finish's level-round path? a test waiting on a state that never comes?) and rerun them one at a time via godot_slot with a
+`timeout 900` before any ON verdict.
+
+## Added (S596, 21:40): run the Godot tests in a CLEAN copy, never in E:/FightCamp/Lean
+Main's working tree holds 5,355 uncommitted half-swapped fight pictures (S597 SHARPMEN1, assets/fight4/men, proto/twohands/img), so a
+screen / bot-match test there sees mixed picture sets and can hang. Make a clean copy: `git worktree add --detach E:/FightCamp/wt/<ID>_t
+HEAD`, `powershell -NoProfile -ExecutionPolicy Bypass -File ops/Tools/seed_godot_cache.ps1 -Worktree E:\FightCamp\wt\<ID>_t`, apply
+your diff there, run the regression via godot_slot with `timeout 900`, then `git worktree remove --force` it. Never commit or touch
+assets/fight4/men or proto/twohands/img.

@@ -25,6 +25,9 @@ ops/previews/s597_narrate3/critic_brief_a.md, ops/previews/s597_narrate3/narrate
 proto/twohands/narrate4.js, the booth's CSS in fight4.html (only the narrator rules), version.js, ops/previews/s597_narrate3/
 narrate4_check.mjs (new bars), docs/NARRATE5_RESULT.md, ops/previews/s597_narrate5/. Not f4_strip.js / fx.js / cardface.js /
 fight4_hud.js beyond the booth (CARDFACE4 may run beside you on the cards: do not touch card files), no rules change.
+MAIN HOLDS SHARPMEN1's UNCOMMITTED 1024-px PICTURES (assets/fight4/men, proto/twohands/img) until it ships: work, test and
+film in your own clean worktree off main (git worktree add --detach E:/FightCamp/wt/<you> main, then
+ops/Tools/seed_godot_cache.ps1 -Worktree <it>), never commit those paths.
 Commit by pathspec (git commit -- <files>).
 
 ## Then

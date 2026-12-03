@@ -39,6 +39,9 @@ e. The same card in the combination slots and the hand (the slot card is the han
 proto/twohands/cardface.js, cardface.html, the card art tables (one flare x,y per painting), scripts/ui/fight4/Fight4CardFace.gd,
 Fight4CardArt.gd, tests/fight4_cardface_test.gd, docs/CARDFACE4_RESULT.md, docs/cardface4/, ops/previews/s597_cardface4/.
 Not fight4.html / fight4_hud.js layout (NARRATE4), not the .exe screen layout (HUDC3), no rules change.
+MAIN HOLDS SHARPMEN1's UNCOMMITTED 1024-px PICTURES (assets/fight4/men, proto/twohands/img) until it ships: work, test and
+film in your own clean worktree off main (git worktree add --detach E:/FightCamp/wt/<you> main, then
+ops/Tools/seed_godot_cache.ps1 -Worktree <it>), never commit those paths.
 Godot only through `python ops/Tools/godot_slot.py run --who cardface4 -- <cmd>` (never with timeout). Commit by pathspec.
 
 ## Then

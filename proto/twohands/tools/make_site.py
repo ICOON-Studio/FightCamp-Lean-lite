@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 GAME = HERE.parent
 SALT = "punchers-chance-test"
 PAGES = ["fight4.html", "agent4.html", "watch4.html", "order.html", "online.html", "head.html", "kick.html", "punch.html", "wait.html", "scene.html", "changelog.html"]
-SCRIPTS = ["ring_ui.js", "body_ui.js", "strip_ui.js", "version.js", "online_ui.js", "scenes.js", "scene_ui.js", "clock_ui.js", "hand_ui.js", "vtable.json", "vtable_wait.json", "fx.js", "fight4_hud.js", "cardface.js", "fight4_layers.js", "narrate4.js", "layers_ui.js"]
+SCRIPTS = ["ring_ui.js", "body_ui.js", "strip_ui.js", "version.js", "online_ui.js", "scenes.js", "scene_ui.js", "clock_ui.js", "hand_ui.js", "vtable.json", "vtable_wait.json", "fx.js", "fight4_hud.js", "cardface.js", "fight4_layers.js", "narrate4.js", "f4_strip.js", "layers_ui.js"]
 CORE = ["fight4_rules.mjs", "fight4_bots.mjs"]   # S597: the card fight's rules + house bot (ES modules)
 
 

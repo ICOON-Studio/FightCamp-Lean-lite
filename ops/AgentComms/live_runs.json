@@ -191,15 +191,16 @@
    "who": "claude console c17",
    "started": "2026-12-03T18:16",
    "eta": "~90 min",
-   "status": "running"
+   "status": "superseded",
+   "note": "tab closed to free RAM (his ask); render chain keeps going (Godot 52116 + runner) when his game closes; 5355 swapped files UNCOMMITTED in main - finish with a continuation worker from E:/FightCamp/wt_tmp/SHARPMEN1/RESUME.md; no export from main until then -> SHARPMEN2 (c25)"
   },
   "REPLAY3D1": {
    "title": "Your idea: replay a card fight in our 3D ring (phase 1: the bout file, TITLE > REPLAY A FIGHT, the 3D playback)",
    "who": "claude console c18",
    "started": "2026-12-03T18:58",
    "eta": "~90 min",
-   "status": "running",
-   "note": "phase 1 0823699 + 892c4531c tested; 3 stills wait for the GPU behind SHARPMEN1 (waiter in c18)"
+   "status": "blocked",
+   "note": "tab closed to free RAM; phase 1 pushed; left: re-run tests/fight4_replay3d_test.gd + 3 stills -> REPLAY3D2"
   },
   "CARDFACE3CRIT": {
    "title": "Fresh critic: does the ink figure belong to the painted card?",
@@ -230,6 +231,48 @@
    "started": "2026-12-03T20:10",
    "eta": "~4 h",
    "status": "running"
+  },
+  "CASCREFINE1": {
+   "title": "More punch on the hits: the bought animations cleaned in Cascadeur, reactions by damage, before/after film",
+   "who": "claude console c57",
+   "started": "2026-12-03T21:36",
+   "eta": "~3 h",
+   "status": "running"
+  },
+  "CARDFACE4": {
+   "seat": "claude",
+   "title": "Card frame: one thin frame, art edge to edge, medallion, glow on the hit",
+   "started": "2026-12-03T21:36",
+   "status": "running",
+   "note": "console tab c23 (S597)"
+  },
+  "NARRATE5": {
+   "seat": "claude",
+   "title": "Narrator booth words: one subject, whole chain, NEXT says what decided it",
+   "started": "2026-12-03T21:36",
+   "status": "running",
+   "note": "console tab c24 (S597)"
+  },
+  "SHARPMEN2": {
+   "seat": "claude",
+   "title": "Sharper fighters: finish the 1024 render chain and ship it",
+   "started": "2026-12-03T21:36",
+   "status": "running",
+   "note": "console tab c25 (S597)"
+  },
+  "DEFENCE2_CRITIC_A": {
+   "seat": "claude",
+   "title": "Defence by body part: fresh critic A",
+   "started": "2026-12-03T21:36",
+   "status": "running",
+   "note": "console tab c26 (S597)"
+  },
+  "DEFENCE2_CRITIC_B": {
+   "seat": "claude",
+   "title": "Defence by body part: fresh critic B",
+   "started": "2026-12-03T21:36",
+   "status": "running",
+   "note": "console tab c27 (S597)"
   }
  },
  "codex_budget": {
