@@ -5582,7 +5582,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-03 18:11 board_sync",
+  "updated": "2026-12-03 19:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5886,7 +5886,8 @@
     "title": "Narrator round 3: whole exchange in the chain, reason on NEXT, owner on CRIT!",
     "who": "",
     "started": "2026-12-03T16:59",
-    "run": "NARRATE3"
+    "run": "NARRATE3",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "Your card marks: a small body holo on each card (where it hits / what it covers, power by colour) + game fonts",
@@ -5899,13 +5900,15 @@
     "title": "Look C .exe round 2: holo numbers beside the figure, men in the ring, step buttons, critic list",
     "who": "",
     "started": "2026-12-03T17:26",
-    "run": "HUDC2"
+    "run": "HUDC2",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "His Claude explains every move on the page + a guide line each turn (friend learns by watching)",
     "who": "",
     "started": "2026-12-03T17:33",
-    "run": "AGENTGUIDE1"
+    "run": "AGENTGUIDE1",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "His idea: defence by body part + target on the holo + feint costs rhythm (probe + critics)",
@@ -5918,9 +5921,34 @@
     "who": "",
     "started": "2026-12-03T17:53",
     "run": "CARDFACE3"
+   },
+   {
+    "title": "Fresh critic: the .exe fight screen round 2 vs your look C",
+    "who": "",
+    "started": "2026-12-03T18:16",
+    "run": "HUDC2CRIT2",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "The fighters sharp at their new size: the fight pictures re-rendered bigger",
+    "who": "",
+    "started": "2026-12-03T18:16",
+    "run": "SHARPMEN1"
+   },
+   {
+    "title": "Your idea: replay a card fight in our 3D ring (phase 1: the bout file, TITLE > REPLAY A FIGHT, the 3D playback)",
+    "who": "",
+    "started": "2026-12-03T18:58",
+    "run": "REPLAY3D1"
    }
   ],
   "next": [
+   {
+    "id": "CARDFACE4",
+    "who": "console worker",
+    "title": "Cards v3 (critic 6 / 5 / 5 on v2): the target figure in a gold medallion at the card edge, the hit glowing in the painting, a shape per defence, speed as white streaks",
+    "after": "HUDC3, NARRATE4, your Q-378"
+   },
    {
     "id": "HUDC3",
     "who": "console worker",
@@ -6994,6 +7022,10 @@
     {
      "text": "HUDC2 look C .exe round 2",
      "who": "agent"
+    },
+    {
+     "text": "CARDFACE3 cards v2 (ink figure)",
+     "who": "agent"
     }
    ],
    "now": [
@@ -7011,6 +7043,10 @@
     },
     {
      "text": "SHARPMEN1 sharper fighters",
+     "who": "agent"
+    },
+    {
+     "text": "HUDC3 + NARRATE4 screen rounds",
      "who": "agent"
     }
    ],

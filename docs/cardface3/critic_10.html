@@ -1,0 +1,276 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bebas;src:local('Bebas Neue'),local('Oswald')}
+body{margin:0;width:1920px;height:1080px;background:radial-gradient(ellipse at 50% 20%,#2a2f3a,#07080b 70%);font-family:'Oswald','Bebas Neue','Arial Narrow',sans-serif;color:#eee;overflow:hidden}
+h1{margin:22px 40px 4px;font-size:34px;letter-spacing:1px;color:#ffd23f;font-style:italic}
+.sub{margin:0 40px 14px;font-size:17px;color:#c9c3b2;max-width:1820px}
+.legend{margin:0 40px 18px;display:flex;gap:34px;font-size:18px;color:#ddd;align-items:center}
+.legend .spd i{width:18px}
+.zoom{display:flex;gap:26px;margin:0 40px 26px}
+.zoom .card{transform-origin:top left}
+.hand{display:flex;gap:14px;margin:0 40px;position:absolute;bottom:40px}
+.card{position:relative;width:150px;height:236px;border-radius:9px;overflow:hidden;border:2px solid #d9a441;box-shadow:0 0 0 2px #2a1d07,0 6px 16px #000a;flex:none}
+.card.def{border-color:#8fc6ef}
+.big .card{width:300px;height:472px;border-radius:16px;border-width:3px}
+.art{position:absolute;inset:0;background-size:cover;background-position:center 30%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#000c 72%,#000 100%)}
+.flare{position:absolute;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--pc) 0,color-mix(in srgb,var(--pc) 55%,transparent) 25%,transparent 70%);mix-blend-mode:screen;filter:blur(1px)}
+.coin{position:absolute;left:6%;top:4%;width:20%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#d9a441 60%,#7a5410);color:#2a1a00;font-weight:800;display:grid;place-items:center;font-size:1.25em;box-shadow:0 2px 4px #000}
+.big .coin{font-size:2.6em}
+.hit{position:absolute;right:5%;top:4%;background:#000c;border:1.5px solid #d9a441;padding:1px 6px;text-align:right;font-size:1.3em;font-weight:800;font-style:italic;line-height:1}
+.def .hit{border-color:#8fc6ef;color:#9fe0a8}
+.hit small{display:block;font-size:.45em;font-style:normal;color:#ccc;letter-spacing:1px}
+.big .hit{font-size:2.6em}
+.medal{position:absolute;right:5%;top:37%;width:27%;aspect-ratio:.66;border-radius:40% 40% 10px 10px;background:radial-gradient(ellipse at 50% 35%,#3b2c12,#0d0a05 75%);border:1.5px solid #e8c36a;box-shadow:0 0 0 1.5px #2a1d07,0 3px 8px #000c;display:grid;place-items:center}
+.fig{width:84%;height:auto}
+.name{position:absolute;left:0;right:0;bottom:31%;text-align:center;font-size:1.25em;font-style:italic;font-weight:800;text-shadow:0 2px 3px #000;display:flex;flex-direction:column;align-items:center;gap:2px}
+.def .name{bottom:22%}
+.big .name{font-size:2.6em}
+.spd{display:flex;gap:2px}
+.spd i{display:block;width:9px;height:3px;border-radius:2px;background:#ffffff33;transform:skewX(-30deg)}
+.spd i.on{background:#f4f1e6;box-shadow:0 0 4px #fff8}
+.big .spd i{width:20px;height:6px}
+.stats{position:absolute;left:5%;right:5%;bottom:11%;display:flex;justify-content:space-between;font-size:.95em}
+.stats span{display:flex;flex-direction:column;align-items:center;line-height:1}
+.stats small{font-size:.5em;color:#bbb;letter-spacing:.5px}
+.stats em{font-weight:800;font-style:italic}.d{color:#ff8a4a}.c{color:#ffd23f}
+.big .stats{font-size:2em}
+.txt{position:absolute;left:3%;right:3%;bottom:2.5%;text-align:center;font-size:.62em;color:#7de08a;line-height:1.1}
+.def .txt{color:#d8e8f5}
+.big .txt{font-size:1.25em}
+.note{position:absolute;font-size:16px;color:#ffd23f;max-width:300px;line-height:1.25}
+.note:before{content:'\25B8 ';}
+</style></head><body>
+<h1>CARDFACE critic - my 10/10 hand: the mark lives IN the painting, the figure sits in a gold medallion, speed is white motion streaks</h1>
+<div class="sub">Look B kept (the painting is the whole card). Changes: (1) a light flare in the power colour on the spot the punch hits, painted into the scene; (2) the target figure 2x bigger, front-on, in a gold-rimmed medallion cut from the same metal as the cost coin, never over a fighter's legs; (3) hooks and uppercuts carry an arc showing the side / direction; (4) each defence has its own shape (bar high, bar low, dodge arrow, roll arc); (5) speed = white streaks over the name, never gold, so it cannot be read as cost.</div>
+<div class="legend"><span><span class="spd"><i class="on"></i><i class="on"></i><i class="on"></i></span>&nbsp;fast</span><span><span class="spd"><i class="on"></i><i class="on"></i><i class=""></i></span>&nbsp;medium</span><span><span class="spd"><i class="on"></i><i class=""></i><i class=""></i></span>&nbsp;slow</span><span style="color:#ffd23f">● light</span><span style="color:#ff9a2e">● medium</span><span style="color:#ff4b3a">● heavy power</span><span style="color:#6ec3ff">■ what a defence covers</span><span style="color:#aaa">(legend shows on the first 3 fights, then on hover of any streak)</span></div>
+<div class="zoom big"><div class="card pun" style="--pc:#ff9a2e">
+   <div class="art" style="background-image:url(../../proto/twohands/img/cards_b/hook.webp)"></div>
+   <div class="flare" style="left:30%;top:28%"></div>
+   <div class="shade"></div>
+   <div class="coin">2</div>
+   <div class="hit"><small>HIT</small>70%</div>
+   <div class="medal"><svg viewBox="0 0 60 92" class="fig"><defs>
+   <marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#ff9a2e"/></marker>
+   <marker id="ahb" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#6ec3ff"/></marker></defs>
+   <circle cx="30" cy="14" r="9" fill="#ff9a2e" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 H43 L41 58 H19 Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 L19 58 L12 56 L10 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M43 26 L41 58 L48 56 L50 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M20 58 L22 88 H28 L30 62 L32 88 H38 L40 58Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/><path d="M6 20 Q2 8 16 6" fill="none" stroke="#ff9a2e" stroke-width="3" marker-end="url(#ah)"/></svg></div>
+   <div class="name"><span class="spd"><i class="on"></i><i class="on"></i><i class=""></i></span><b>LEFT HOOK</b></div>
+   <div class="stats"><span><small>DAMAGE</small><em class="d">7</em></span><span><small>CRIT</small><em class="c">15%</em></span><span><small>CRIT DMG</small><em class="d">12</em></span></div>
+   <div class="txt">COMBO +10 behind the Jab</div></div><div class="card pun" style="--pc:#ffd23f">
+   <div class="art" style="background-image:url(../../proto/twohands/img/cards_b/bjab.webp)"></div>
+   <div class="flare" style="left:28%;top:58%"></div>
+   <div class="shade"></div>
+   <div class="coin">1</div>
+   <div class="hit"><small>HIT</small>84%</div>
+   <div class="medal"><svg viewBox="0 0 60 92" class="fig"><defs>
+   <marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#ffd23f"/></marker>
+   <marker id="ahb" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#6ec3ff"/></marker></defs>
+   <circle cx="30" cy="14" r="9" fill="#14110c" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 H43 L41 58 H19 Z" fill="#ffd23f" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 L19 58 L12 56 L10 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M43 26 L41 58 L48 56 L50 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M20 58 L22 88 H28 L30 62 L32 88 H38 L40 58Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/></svg></div>
+   <div class="name"><span class="spd"><i class="on"></i><i class="on"></i><i class="on"></i></span><b>BODY JAB</b></div>
+   <div class="stats"><span><small>DAMAGE</small><em class="d">2</em></span><span><small>CRIT</small><em class="c">5%</em></span><span><small>CRIT DMG</small><em class="d">3</em></span></div>
+   <div class="txt">+ head punches crit +5</div></div><div class="card def" style="--pc:#6ec3ff">
+   <div class="art" style="background-image:url(../../proto/twohands/img/cards_b/blockhigh.webp)"></div>
+   
+   <div class="shade"></div>
+   <div class="coin">1</div>
+   <div class="hit"><small>STOPS</small>62%</div>
+   <div class="medal"><svg viewBox="0 0 60 92" class="fig"><defs>
+   <marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#ffb02e"/></marker>
+   <marker id="ahb" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#6ec3ff"/></marker></defs>
+   <circle cx="30" cy="14" r="9" fill="#14110c" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 H43 L41 58 H19 Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 L19 58 L12 56 L10 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M43 26 L41 58 L48 56 L50 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M20 58 L22 88 H28 L30 62 L32 88 H38 L40 58Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/><rect x="16" y="22" width="28" height="5" rx="2" fill="#6ec3ff" stroke="#e8c36a"/></svg></div>
+   <div class="name"><b>BLOCK</b></div>
+   
+   <div class="txt">each one stopped · guard 6</div></div><div class="card def" style="--pc:#6ec3ff">
+   <div class="art" style="background-image:url(../../proto/twohands/img/cards_b/slip.webp)"></div>
+   
+   <div class="shade"></div>
+   <div class="coin">1</div>
+   <div class="hit"><small>STOPS</small>48%</div>
+   <div class="medal"><svg viewBox="0 0 60 92" class="fig"><defs>
+   <marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#ffb02e"/></marker>
+   <marker id="ahb" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#6ec3ff"/></marker></defs>
+   <circle cx="30" cy="14" r="9" fill="#6ec3ff" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 H43 L41 58 H19 Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 L19 58 L12 56 L10 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M43 26 L41 58 L48 56 L50 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M20 58 L22 88 H28 L30 62 L32 88 H38 L40 58Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/><circle cx="44" cy="14" r="7" fill="none" stroke="#6ec3ff" stroke-width="2" stroke-dasharray="3 2"/><path d="M34 14 L42 14" stroke="#6ec3ff" stroke-width="2.5" marker-end="url(#ahb)"/></svg></div>
+   <div class="name"><b>SLIP</b></div>
+   
+   <div class="txt">he misses: you lead</div></div></div>
+<div class="note" style="left:1340px;top:268px">2x view. At hand size below each card is 150 x 236 px, the game's size.</div>
+<div class="note" style="left:1340px;top:330px">Left Hook: flare on his jaw in the painting + medallion head lit, arc from his left side.</div>
+<div class="note" style="left:1340px;top:410px">Body Jab: flare on the ribs; medallion body lit.</div>
+<div class="note" style="left:1340px;top:470px">Block vs Slip: a bar in front of the head vs a ghost head moving aside - no two defences share a shape.</div>
+<div class="hand"><div class="card pun" style="--pc:#ffd23f">
+   <div class="art" style="background-image:url(../../proto/twohands/img/cards_b/jab.webp)"></div>
+   <div class="flare" style="left:30%;top:30%"></div>
+   <div class="shade"></div>
+   <div class="coin">1</div>
+   <div class="hit"><small>HIT</small>84%</div>
+   <div class="medal"><svg viewBox="0 0 60 92" class="fig"><defs>
+   <marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#ffd23f"/></marker>
+   <marker id="ahb" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#6ec3ff"/></marker></defs>
+   <circle cx="30" cy="14" r="9" fill="#ffd23f" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 H43 L41 58 H19 Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 L19 58 L12 56 L10 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M43 26 L41 58 L48 56 L50 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M20 58 L22 88 H28 L30 62 L32 88 H38 L40 58Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/></svg></div>
+   <div class="name"><span class="spd"><i class="on"></i><i class="on"></i><i class="on"></i></span><b>JAB</b></div>
+   <div class="stats"><span><small>DAMAGE</small><em class="d">3</em></span><span><small>CRIT</small><em class="c">5%</em></span><span><small>CRIT DMG</small><em class="d">5</em></span></div>
+   <div class="txt">+ next punch crit +5</div></div><div class="card pun" style="--pc:#ffd23f">
+   <div class="art" style="background-image:url(../../proto/twohands/img/cards_b/bjab.webp)"></div>
+   <div class="flare" style="left:28%;top:58%"></div>
+   <div class="shade"></div>
+   <div class="coin">1</div>
+   <div class="hit"><small>HIT</small>84%</div>
+   <div class="medal"><svg viewBox="0 0 60 92" class="fig"><defs>
+   <marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#ffd23f"/></marker>
+   <marker id="ahb" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#6ec3ff"/></marker></defs>
+   <circle cx="30" cy="14" r="9" fill="#14110c" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 H43 L41 58 H19 Z" fill="#ffd23f" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 L19 58 L12 56 L10 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M43 26 L41 58 L48 56 L50 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M20 58 L22 88 H28 L30 62 L32 88 H38 L40 58Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/></svg></div>
+   <div class="name"><span class="spd"><i class="on"></i><i class="on"></i><i class="on"></i></span><b>BODY JAB</b></div>
+   <div class="stats"><span><small>DAMAGE</small><em class="d">2</em></span><span><small>CRIT</small><em class="c">5%</em></span><span><small>CRIT DMG</small><em class="d">3</em></span></div>
+   <div class="txt">+ head punches crit +5</div></div><div class="card pun" style="--pc:#ff9a2e">
+   <div class="art" style="background-image:url(../../proto/twohands/img/cards_b/cross.webp)"></div>
+   <div class="flare" style="left:32%;top:30%"></div>
+   <div class="shade"></div>
+   <div class="coin">2</div>
+   <div class="hit"><small>HIT</small>74%</div>
+   <div class="medal"><svg viewBox="0 0 60 92" class="fig"><defs>
+   <marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#ff9a2e"/></marker>
+   <marker id="ahb" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#6ec3ff"/></marker></defs>
+   <circle cx="30" cy="14" r="9" fill="#ff9a2e" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 H43 L41 58 H19 Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 L19 58 L12 56 L10 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M43 26 L41 58 L48 56 L50 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M20 58 L22 88 H28 L30 62 L32 88 H38 L40 58Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/></svg></div>
+   <div class="name"><span class="spd"><i class="on"></i><i class="on"></i><i class=""></i></span><b>CROSS</b></div>
+   <div class="stats"><span><small>DAMAGE</small><em class="d">5</em></span><span><small>CRIT</small><em class="c">10%</em></span><span><small>CRIT DMG</small><em class="d">9</em></span></div>
+   <div class="txt">COMBO +10 behind the Jab</div></div><div class="card pun" style="--pc:#ff9a2e">
+   <div class="art" style="background-image:url(../../proto/twohands/img/cards_b/hook.webp)"></div>
+   <div class="flare" style="left:30%;top:28%"></div>
+   <div class="shade"></div>
+   <div class="coin">2</div>
+   <div class="hit"><small>HIT</small>70%</div>
+   <div class="medal"><svg viewBox="0 0 60 92" class="fig"><defs>
+   <marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#ff9a2e"/></marker>
+   <marker id="ahb" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#6ec3ff"/></marker></defs>
+   <circle cx="30" cy="14" r="9" fill="#ff9a2e" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 H43 L41 58 H19 Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 L19 58 L12 56 L10 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M43 26 L41 58 L48 56 L50 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M20 58 L22 88 H28 L30 62 L32 88 H38 L40 58Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/><path d="M6 20 Q2 8 16 6" fill="none" stroke="#ff9a2e" stroke-width="3" marker-end="url(#ah)"/></svg></div>
+   <div class="name"><span class="spd"><i class="on"></i><i class="on"></i><i class=""></i></span><b>LEFT HOOK</b></div>
+   <div class="stats"><span><small>DAMAGE</small><em class="d">7</em></span><span><small>CRIT</small><em class="c">15%</em></span><span><small>CRIT DMG</small><em class="d">12</em></span></div>
+   <div class="txt">COMBO +10 behind the Jab</div></div><div class="card pun" style="--pc:#ff9a2e">
+   <div class="art" style="background-image:url(../../proto/twohands/img/cards_b/bhook.webp)"></div>
+   <div class="flare" style="left:30%;top:58%"></div>
+   <div class="shade"></div>
+   <div class="coin">2</div>
+   <div class="hit"><small>HIT</small>72%</div>
+   <div class="medal"><svg viewBox="0 0 60 92" class="fig"><defs>
+   <marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#ff9a2e"/></marker>
+   <marker id="ahb" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#6ec3ff"/></marker></defs>
+   <circle cx="30" cy="14" r="9" fill="#14110c" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 H43 L41 58 H19 Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 L19 58 L12 56 L10 30Z" fill="#ff9a2e" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M43 26 L41 58 L48 56 L50 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M20 58 L22 88 H28 L30 62 L32 88 H38 L40 58Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/><path d="M6 20 Q2 8 16 6" fill="none" stroke="#ff9a2e" stroke-width="3" marker-end="url(#ah)"/></svg></div>
+   <div class="name"><span class="spd"><i class="on"></i><i class="on"></i><i class=""></i></span><b>LEFT BODY HOOK</b></div>
+   <div class="stats"><span><small>DAMAGE</small><em class="d">5</em></span><span><small>CRIT</small><em class="c">15%</em></span><span><small>CRIT DMG</small><em class="d">9</em></span></div>
+   <div class="txt">+ head punches crit +5</div></div><div class="card pun" style="--pc:#ff4b3a">
+   <div class="art" style="background-image:url(../../proto/twohands/img/cards_b/upper.webp)"></div>
+   <div class="flare" style="left:30%;top:32%"></div>
+   <div class="shade"></div>
+   <div class="coin">3</div>
+   <div class="hit"><small>HIT</small>66%</div>
+   <div class="medal"><svg viewBox="0 0 60 92" class="fig"><defs>
+   <marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#ff4b3a"/></marker>
+   <marker id="ahb" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#6ec3ff"/></marker></defs>
+   <circle cx="30" cy="14" r="9" fill="#ff4b3a" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 H43 L41 58 H19 Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 L19 58 L12 56 L10 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M43 26 L41 58 L48 56 L50 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M20 58 L22 88 H28 L30 62 L32 88 H38 L40 58Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/><path d="M30 46 L30 30" stroke="#ff4b3a" stroke-width="3" marker-end="url(#ah)"/></svg></div>
+   <div class="name"><span class="spd"><i class="on"></i><i class=""></i><i class=""></i></span><b>UPPERCUT</b></div>
+   <div class="stats"><span><small>DAMAGE</small><em class="d">9</em></span><span><small>CRIT</small><em class="c">20%</em></span><span><small>CRIT DMG</small><em class="d">18</em></span></div>
+   <div class="txt">+ cannot be slipped</div></div><div class="card def" style="--pc:#6ec3ff">
+   <div class="art" style="background-image:url(../../proto/twohands/img/cards_b/blockhigh.webp)"></div>
+   
+   <div class="shade"></div>
+   <div class="coin">1</div>
+   <div class="hit"><small>STOPS</small>62%</div>
+   <div class="medal"><svg viewBox="0 0 60 92" class="fig"><defs>
+   <marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#ffb02e"/></marker>
+   <marker id="ahb" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#6ec3ff"/></marker></defs>
+   <circle cx="30" cy="14" r="9" fill="#14110c" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 H43 L41 58 H19 Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 L19 58 L12 56 L10 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M43 26 L41 58 L48 56 L50 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M20 58 L22 88 H28 L30 62 L32 88 H38 L40 58Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/><rect x="16" y="22" width="28" height="5" rx="2" fill="#6ec3ff" stroke="#e8c36a"/></svg></div>
+   <div class="name"><b>BLOCK</b></div>
+   
+   <div class="txt">each one stopped · guard 6</div></div><div class="card def" style="--pc:#6ec3ff">
+   <div class="art" style="background-image:url(../../proto/twohands/img/cards_b/blocklow.webp)"></div>
+   
+   <div class="shade"></div>
+   <div class="coin">1</div>
+   <div class="hit"><small>STOPS</small>62%</div>
+   <div class="medal"><svg viewBox="0 0 60 92" class="fig"><defs>
+   <marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#ffb02e"/></marker>
+   <marker id="ahb" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#6ec3ff"/></marker></defs>
+   <circle cx="30" cy="14" r="9" fill="#14110c" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 H43 L41 58 H19 Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 L19 58 L12 56 L10 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M43 26 L41 58 L48 56 L50 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M20 58 L22 88 H28 L30 62 L32 88 H38 L40 58Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/><rect x="14" y="48" width="32" height="5" rx="2" fill="#6ec3ff" stroke="#e8c36a"/></svg></div>
+   <div class="name"><b>BLOCK LOW</b></div>
+   
+   <div class="txt">each one stopped · guard 6</div></div><div class="card def" style="--pc:#6ec3ff">
+   <div class="art" style="background-image:url(../../proto/twohands/img/cards_b/slip.webp)"></div>
+   
+   <div class="shade"></div>
+   <div class="coin">1</div>
+   <div class="hit"><small>STOPS</small>48%</div>
+   <div class="medal"><svg viewBox="0 0 60 92" class="fig"><defs>
+   <marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#ffb02e"/></marker>
+   <marker id="ahb" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#6ec3ff"/></marker></defs>
+   <circle cx="30" cy="14" r="9" fill="#6ec3ff" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 H43 L41 58 H19 Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 L19 58 L12 56 L10 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M43 26 L41 58 L48 56 L50 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M20 58 L22 88 H28 L30 62 L32 88 H38 L40 58Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/><circle cx="44" cy="14" r="7" fill="none" stroke="#6ec3ff" stroke-width="2" stroke-dasharray="3 2"/><path d="M34 14 L42 14" stroke="#6ec3ff" stroke-width="2.5" marker-end="url(#ahb)"/></svg></div>
+   <div class="name"><b>SLIP</b></div>
+   
+   <div class="txt">he misses: you lead</div></div><div class="card def" style="--pc:#6ec3ff">
+   <div class="art" style="background-image:url(../../proto/twohands/img/cards_b/roll.webp)"></div>
+   
+   <div class="shade"></div>
+   <div class="coin">1</div>
+   <div class="hit"><small>STOPS</small>48%</div>
+   <div class="medal"><svg viewBox="0 0 60 92" class="fig"><defs>
+   <marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#ffb02e"/></marker>
+   <marker id="ahb" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#6ec3ff"/></marker></defs>
+   <circle cx="30" cy="14" r="9" fill="#6ec3ff" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 H43 L41 58 H19 Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.6"/>
+   <path d="M17 26 L19 58 L12 56 L10 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M43 26 L41 58 L48 56 L50 30Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/>
+   <path d="M20 58 L22 88 H28 L30 62 L32 88 H38 L40 58Z" fill="#14110c" stroke="#e8c36a" stroke-width="1.2"/><path d="M18 10 Q30 36 44 10" fill="none" stroke="#6ec3ff" stroke-width="2.5" marker-end="url(#ahb)"/></svg></div>
+   <div class="name"><b>ROLL</b></div>
+   
+   <div class="txt">he misses: you lead</div></div></div>
+</body></html>

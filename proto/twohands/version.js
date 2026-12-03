@@ -4,6 +4,9 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.6', date: '2026-12-03', items: [
+    'fight4.html cards: the small figure is redrawn to sit in the painting - a dark ink silhouette with a thin gold rim like the card border, small, in the bottom-right corner of the picture above the name (no cyan outline, no glowing plate). Only the part a punch hits glows, in its power colour (yellow light, orange medium, red heavy); a defence lights what it covers in blue. The FAST / MID / SLOW word is gone (MID was confusing beside the CLOSE / MID / LONG ranges): a punch shows its speed as 1-3 gold chevrons beside the figure (3 = fast), hover them for the word.'
+  ] },
   { v: '0.597.5', date: '2026-12-03', items: [
     'fight4.html cards: the "SPEED 3 - HEAD" line is gone - a small holo body on every card lights where the punch lands (head, chin, the side of the head, the body, the ribs) and its power is the colour (yellow light, orange medium, red heavy), with FAST / MID / SLOW beside it. Guard, Block high / low, Slip, Roll, Clinch light what they cover in blue, the steps light the legs in green, the Feint shows what he looks at, dashed. Card names and the big numbers are in a game font (Bebas Neue, slanted); small labels stay upright. Hover still gives every number.'
   ] },

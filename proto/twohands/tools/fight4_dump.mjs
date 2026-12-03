@@ -2,6 +2,9 @@
 //   node proto/twohands/tools/fight4_dump.mjs [set=default|startlong|switches|corner|edge|all] [out=tests/fixtures/fight4]
 // edge: the random bot (any legal option, its own rng) under switch combos the house bot never reaches, plus forced rolls
 //   (G.flipAt / flipTo / flipSeed); each bout carries its own tune_over and flip (tests/fight4_rules_edge_test.gd).
+// boutfile (REPLAY3D1, S597): ONE bout as a replay file (.fcbout.json, scripts/fight4replay/F4Bout.gd's shape) - the shape the
+//   web page's "Save this bout" will write (phase 2). node proto/twohands/tools/fight4_dump.mjs set=boutfile a=silk b=iron seed=30
+//   [level=1,1] [out=tests/data] -> <out>/<a>_<b>_<seed>.fcbout.json (default rules; the file carries its TUNE).
 // Drives each bout EXACTLY like core/fight4_sim.mjs bout() (same newGame, same bot rngs rngOf(s*7+3) / rngOf(s*11+5),
 // same call order) and records every decision, every log line (all fields) and the end block. The Godot tests
 // (tests/fight4_rules_match_test.gd, tests/fight4_bot_match_test.gd) replay them line for line.
@@ -94,6 +97,19 @@ SETS.edge = () => { const bouts = [], dropped = [];
   const set = { set: 'edge', hands, tune_over: {}, TUNE: { ...TUNE }, BOT: { ...BOT }, dropped, bouts }, txt = JSON.stringify(set);
   fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, 'edge.json'), txt);
   console.log(`edge: ${bouts.length} bouts, ${bouts.reduce((t, b) => t + b.log.length, 0)} lines, ${(txt.length / 1024).toFixed(0)} KB${dropped.length ? ', DROPPED ' + JSON.stringify(dropped) : ''}`); };
+// the shared replay shape: who, the seed, the rules (TUNE), every pick in play order, every log line, the result
+function boutFile() {
+  const a = arg.a || 'silk', b = arg.b || 'iron', s = +(arg.seed || 30), lv = (arg.level || '1,1').split(',').map(Number);
+  for (const k of Object.keys(TUNE)) delete TUNE[k]; Object.assign(TUNE, TUNE0); Object.assign(BOT, BOT0);
+  const x = bout(a, b, s, lv), G0 = newGame(a, b, s);
+  const picks = x.decisions.map((d) => { const { phase, ...rest } = d; return { p: phase, ...rest }; });
+  const file = { fcbout: 1, rules: 'fight4', made: 'dump', names: G0.f.map((f) => f.n), fighters: [a, b], seed: s, tune: { ...TUNE },
+    picks, log: x.log, result: { winner: x.end.winner, how: x.end.how, score: x.end.score, kds: x.end.kds } };
+  const out = path.join(OUT === 'tests/fixtures/fight4' ? 'tests/data' : OUT, `${a}_${b}_${s}.fcbout.json`);
+  fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(file));
+  console.log(`boutfile: ${out} - ${picks.length} picks, ${x.log.length} lines, winner ${x.end.winner} by ${x.end.how}`);
+}
+SETS.boutfile = boutFile;
 const t0 = Date.now();
-for (const n of which === 'all' ? Object.keys(SETS) : which.split(',')) SETS[n]();
+for (const n of which === 'all' ? Object.keys(SETS).filter((k) => k !== 'boutfile') : which.split(',')) SETS[n]();
 console.log(`FIGHT4_DUMP done (${((Date.now() - t0) / 1000).toFixed(1)} s)`);

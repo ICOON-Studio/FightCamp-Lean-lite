@@ -1,23 +1,26 @@
 extends Control
 ## CARDFACE2 (S597, his board marks 2026-12-03-10: "REPLACE THIS WITH A SMALL HUMAN POSE HOLO AND HIGHLIGHT THE ARE THAT IT
-## HITS and power maybe with colour"; on the Guard card: "same here consistent show which part of body it defends"):
-## the small holo body of a card, drawn in place of the "SPEED n - HEAD" line. A punch lights the part it hits in its POWER colour
-## (one scale from the printed damage: light / medium / heavy) with a spark at the impact; a defence lights what it covers in
-## blue; a step lights the legs in green; the feint shows the part he looks at, dashed. Same shapes as the web page's
-## proto/twohands/cardface.js (viewBox 40 x 64, scaled to the control). Metas: cf_id, cf_zone, cf_col.
+## HITS and power maybe with colour"; Guard: "same here consistent show which part of body it defends"), REDRAWN by CARDFACE3 (his
+## evening note: "the holo is terrible looking compared to the background art , one says fast which is speed the other says mid
+## wihch range"): the small figure of a card is drawn like the card itself - a solid dark INK silhouette with a thin GOLD rim like
+## the card border, no cyan, no word. A punch lights the part it hits in its POWER colour (light / medium / heavy from the printed
+## damage); a defence lights what it covers in blue; a step the legs in green; the feint the part he looks at, dashed. A punch's
+## speed is 1-3 gold chevrons (chevrons(), drawn by Fight4CardArt). Same shapes as proto/twohands/cardface.js (viewBox 40 x 64).
+## Metas: cf_id, cf_zone, cf_col.
 
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 
-const HOLO := Color("#5fd8ff")
+const INK := Color("#15110b")
+const RIM := Color("#ffc83a")
 const DEF := Color("#4da3ff")
 const MOVE := Color("#5fe08e")
 const TRICK := Color("#b48cff")
 const NONE := Color("#9aa6bd")
 ## POWER by the card's printed damage (2-3 / 4-7 / 9), the same scale on every card
 const POWER := [[3, "LIGHT", Color("#ffe36e")], [7, "MEDIUM", Color("#ff9a2e")], [99, "HEAVY", Color("#ff3b30")]]
-const SPEED_W := ["", "FAST", "MID", "SLOW"]
-const HIT_AT := {"face": Vector2(20, 9.5), "chin": Vector2(20, 15.6), "templeL": Vector2(14.6, 8.6), "templeR": Vector2(25.4, 8.6),
-	"topR": Vector2(22.6, 4.2), "gut": Vector2(20, 31.5), "ribsL": Vector2(13.6, 31), "ribsR": Vector2(26.4, 31)}
+## a punch's speed by its weight: light = 3 chevrons (fast), medium 2, heavy 1; the word only in the hover help
+const SPEED_N := [0, 3, 2, 1]
+const SPEED_T := ["", "fast", "medium", "slow"]
 const TORSO := [Vector2(11, 21), Vector2(15.5, 19.6), Vector2(20, 19.2), Vector2(24.5, 19.6), Vector2(29, 21), Vector2(27, 40), Vector2(20, 41.4), Vector2(13, 40)]
 const LEG_L := [Vector2(14.6, 40.5), Vector2(19, 41.6), Vector2(16.6, 52), Vector2(15.4, 62), Vector2(11.6, 62), Vector2(12.4, 52)]
 const LEG_R := [Vector2(25.4, 40.5), Vector2(21, 41.6), Vector2(23.4, 52), Vector2(24.6, 62), Vector2(28.4, 62), Vector2(27.6, 52)]
@@ -35,8 +38,7 @@ var ghost := {}              # {"head_only": true} or {"scale": s, "dx": x}
 var fig_scale := 1.0
 var fig_dx := 0.0
 var dim := false
-var spark := ""
-var spark_col := Color.WHITE
+var zone := ""
 
 
 static func power_of(card_id: String) -> Array:
@@ -66,44 +68,57 @@ static func zone_of(card_id: String) -> String:
 	return "face"
 
 
-## the figure and its word for a card or picture id ("" word = no face for that id). Returns [Control, word, word colour]
-static func make(card_id: String, px: Vector2 = Vector2(38, 55)) -> Array:
+## the figure for a card or picture id. Returns [Control, speed chevrons (0 = not a punch), colour]; [null, 0, c] for no figure
+static func make(card_id: String, px: Vector2 = Vector2(34, 50)) -> Array:
 	var f = load("res://scripts/ui/fight4/Fight4CardFace.gd").new()
 	f.id = card_id
 	f.custom_minimum_size = px
 	f.size = px
 	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var word := ""
-	var wc := HOLO
+	var spd := 0
+	var wc := DEF
 	var a := card_id
 	if a == "stepin":
 		a = "in"
 	if D.CARDS.has(a):
 		var p := power_of(a)
-		var z := zone_of(a)
-		f.lit = [[z, p[2], false]]
-		f.spark = z
-		f.spark_col = p[2]
-		word = SPEED_W[int(D.CARDS[a].w)]
+		f.zone = zone_of(a)
+		f.lit = [[f.zone, p[2], false]]
+		spd = SPEED_N[int(D.CARDS[a].w)]
 		wc = p[2]
 	else:
 		match a:
-			"guard": f.lit = [["head", DEF, false], ["torso", DEF, false]]; word = "GUARD"; wc = DEF
-			"blockhigh": f.lit = [["head", DEF, false]]; f.pose = "high"; word = "HIGH"; wc = DEF
-			"blocklow": f.lit = [["torso", DEF, false]]; f.pose = "low"; word = "LOW"; wc = DEF
-			"slip": f.head_off = Vector2(-6, 2.4); f.lit = [["head", DEF, false]]; f.ghost = {"head_only": true}; word = "SLIP"; wc = DEF
-			"roll": f.head_off = Vector2(-3.4, 7.6); f.lit = [["head", DEF, false]]; f.ghost = {"head_only": true}; word = "ROLL"; wc = DEF
-			"clinch": f.lit = [["torso", DEF, false]]; f.pose = "hold"; word = "HOLD"; wc = DEF
-			"takeit": f.dim = true; word = "NONE"; wc = NONE
-			"feint": f.lit = [["head", TRICK, true], ["torso", TRICK, true]]; word = "SHOW"; wc = TRICK
-			"in": f.lit = [["legs", MOVE, false]]; f.fig_scale = 1.06; f.ghost = {"scale": 0.84}; word = "IN"; wc = MOVE
-			"back": f.lit = [["legs", MOVE, false]]; f.fig_scale = 0.84; f.ghost = {"scale": 1.06}; word = "BACK"; wc = MOVE
-			"circle": f.lit = [["legs", MOVE, false]]; f.fig_dx = 4.0; f.ghost = {"dx": -6.0}; word = "OFF"; wc = MOVE
-			_: return [null, "", wc]
+			"guard": f.lit = [["head", DEF, false], ["torso", DEF, false]]
+			"blockhigh": f.lit = [["head", DEF, false]]; f.pose = "high"
+			"blocklow": f.lit = [["torso", DEF, false]]; f.pose = "low"
+			"slip": f.head_off = Vector2(-6, 2.4); f.lit = [["head", DEF, false]]; f.ghost = {"head_only": true}
+			"roll": f.head_off = Vector2(-3.4, 7.6); f.lit = [["head", DEF, false]]; f.ghost = {"head_only": true}
+			"clinch": f.lit = [["torso", DEF, false]]; f.pose = "hold"
+			"takeit": f.dim = true; wc = NONE
+			"feint": f.lit = [["head", TRICK, true], ["torso", TRICK, true]]; wc = TRICK
+			"in": f.lit = [["legs", MOVE, false]]; f.fig_scale = 1.06; f.ghost = {"scale": 0.84}; wc = MOVE
+			"back": f.lit = [["legs", MOVE, false]]; f.fig_scale = 0.84; f.ghost = {"scale": 1.06}; wc = MOVE
+			"circle": f.lit = [["legs", MOVE, false]]; f.fig_dx = 4.0; f.ghost = {"dx": -6.0}; wc = MOVE
+			_: return [null, 0, wc]
 	f.set_meta("cf_id", card_id)
-	f.set_meta("cf_zone", f.spark if f.spark != "" else (str(f.lit[0][0]) if f.lit.size() else ""))
+	f.set_meta("cf_zone", f.zone if f.zone != "" else (str(f.lit[0][0]) if f.lit.size() else ""))
 	f.set_meta("cf_col", wc)
-	return [f, word, wc]
+	return [f, spd, wc]
+
+
+## the speed of a punch: three gold chevrons, n of them lit, the rest dark; a Control of 26 x 12 px (its help says the word)
+static func chevrons(n: int) -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(26, 12)
+	c.size = Vector2(26, 12)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.set_meta("cf_speed", n)
+	c.draw.connect(func() -> void:
+		for i in 3:
+			var x := 1.0 + i * 8.5
+			var pts := PackedVector2Array([Vector2(x, 0), Vector2(x + 3.2, 0), Vector2(x + 7.2, 6), Vector2(x + 3.2, 12), Vector2(x, 12), Vector2(x + 4, 6)])
+			c.draw_colored_polygon(pts, RIM if i < n else Color("#3a2f1a")))
+	return c
 
 
 func _ready() -> void:
@@ -159,36 +174,47 @@ func _outline(pts: PackedVector2Array, col: Color, w: float, dashed: bool) -> vo
 		draw_polyline(closed, col, w, true)
 
 
+## one body: the rim pass (gold, a little wider) under the ink pass, so the gold shows as a thin edge all round. A ghost (where the
+## head / the man was) is a dashed gold outline only.
 func _body(s: float, dx: float, a: float, dashed: bool, head_only: bool = false) -> void:
 	var k := minf(size.x / 44.0, size.y / 64.0)
-	var fill := Color(HOLO, 0.12 * a)
-	var line := Color(HOLO, a)
+	var rim := Color(RIM, a * (0.55 if dashed else 1.0))
+	var ink := Color(INK, a)
 	var hp := _poly(_circle_pts(Vector2(20, 9.5) + (Vector2.ZERO if head_only else head_off), 6.8), s, dx)
-	if not dashed:
-		draw_colored_polygon(hp, fill)
-	_outline(hp, line, 1.3 * k * 0.9, dashed)
-	if head_only:
+	if dashed:
+		_outline(hp, rim, 0.9 * k, true)
+		if head_only:
+			return
+		for part in [TORSO, LEG_L, LEG_R]:
+			_outline(_poly(part, s, dx), rim, 0.9 * k, true)
 		return
+	var parts: Array = [hp]
 	for part in [TORSO, LEG_L, LEG_R]:
-		var pp := _poly(part, s, dx)
-		if not dashed:
-			draw_colored_polygon(pp, fill)
-		_outline(pp, line, 1.3 * k * 0.9, dashed)
+		parts.append(_poly(part, s, dx))
 	var arm: Array = ARMS[pose]
+	var arms: Array = []
 	for side in [1.0, -1.0]:
 		var pts: Array = []
 		for v in arm:
 			pts.append(Vector2(20 + (v.x - 20) * side, v.y))
-		draw_polyline(_poly(pts, s, dx), line, 2.2 * k, true)
-		draw_circle(_p(pts[2], s, dx), 2.7 * k * s, fill if not dashed else Color(0, 0, 0, 0))
-		_outline(_poly(_circle_pts(pts[2], 2.7, 0.0, TAU, 12), s, dx), line, 1.2 * k, dashed)
+		arms.append(pts)
+	for pp in parts:   # the gold rim
+		_outline(pp, rim, 1.7 * k, false)
+	for pts in arms:
+		draw_polyline(_poly(pts, s, dx), rim, 4.6 * k, true)
+		draw_circle(_p(pts[2], s, dx), (2.7 + 0.85) * k * s, rim)
+	for pp in parts:   # the ink
+		draw_colored_polygon(pp, ink)
+	for pts in arms:
+		draw_polyline(_poly(pts, s, dx), ink, 2.8 * k, true)
+		draw_circle(_p(pts[2], s, dx), 2.7 * k * s, ink)
 
 
 func _draw() -> void:
 	var k := minf(size.x / 44.0, size.y / 64.0)
 	if ghost.size():
 		_body(float(ghost.get("scale", 1.0)), float(ghost.get("dx", 0.0)), 0.55, true, bool(ghost.get("head_only", false)))
-	var a := 0.45 if dim else 1.0
+	var a := 0.5 if dim else 1.0
 	_body(fig_scale, fig_dx, a, false)
 	for l in lit:
 		var parts := [l[0]] if l[0] != "legs" else ["legs", "legsR"]
@@ -198,16 +224,9 @@ func _draw() -> void:
 				continue
 			var pp := _poly(pts, fig_scale, fig_dx)
 			var c: Color = l[1]
-			_outline(pp, Color(c, 0.35), 3.2 * k, bool(l[2]))   # the glow
+			_outline(pp, Color(c, 0.35), 2.6 * k, bool(l[2]))   # the glow
 			if not l[2]:
-				draw_colored_polygon(pp, Color(c, 0.9))
+				draw_colored_polygon(pp, Color(c, 0.95))
 			else:
-				draw_colored_polygon(pp, Color(c, 0.18))
+				draw_colored_polygon(pp, Color(c, 0.22))
 			_outline(pp, c, 1.1 * k, bool(l[2]))
-	if spark != "" and HIT_AT.has(spark):
-		var c0 := _p(HIT_AT[spark], fig_scale, fig_dx)
-		var r := 5.2 * k
-		var q := 1.2 * k
-		var star := PackedVector2Array([c0 + Vector2(0, -r), c0 + Vector2(q, -q), c0 + Vector2(r, 0), c0 + Vector2(q, q), c0 + Vector2(0, r), c0 + Vector2(-q, q), c0 + Vector2(-r, 0), c0 + Vector2(-q, -q)])
-		draw_colored_polygon(star, spark_col)
-		draw_circle(c0, 1.5 * k, Color.WHITE)

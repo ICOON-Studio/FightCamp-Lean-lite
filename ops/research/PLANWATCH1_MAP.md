@@ -303,3 +303,53 @@ is his best against two of the three styles, so his "mixer" is a repeater.
 ### R4.3 Feedback loops (caps)
 - Repeat -> scouted -> answered -> change plan: the scout reads at most 3 bouts (memory 1-5 measured: bar B moves 1.1 at most); one
   answer a bout. The loop is weak, not runaway: being found out costs the repeater about as much as the mixer.
+
+
+## Round 5 (S596, PLANWATCH5) - the habit is a bet, the scout prepares an answer
+
+Numbers: `docs/PLANWATCH5_RESULT.md`. Greybox: `ROUND5` in `plan4_rules.mjs` (`bet`, `DEFS5`, `betDef`, `answerPlan`), `plan4_sim.mjs`
+modes `spec`, `atable` (`aw=climb`), `fold=1`, `ans=climb`; `r5=0` = the round-4 rules. Runs: `ops/research/s596_plan5/`.
+
+### R5.1 What a plan's defence is now
+Each range carries a HABIT the fighter is drilled on and commits to before the punch comes: **Block low, Block high, Slip** (right v a
+straight, he moves into a hook), **Roll** (right v a hook, he moves into a straight), Step back, Fire back, Tie him up. "Block where it
+goes" and "slip straights, roll hooks" are gone from the plan: they read the punch, so they were right against every plan and no answer
+could be specific (round 4: specificity 0.2). His own look-ahead still reads the punch for skill x (1 - tilt) of his answers, so the bet
+weighs most for a green fighter and fades as he matures (bets alone: specificity 5.2 at skill 0.5, 1.6 at 0.75, -0.6 at 0.9).
+
+### R5.2 The scout prepares an answer
+A camp that has read a plan **prepares a plan against it**: from its best plan in general (and a first draft where each range's habit
+bets on the read range's opener and each lead opens into the read habit's hole), it works the plan against that one plan only (a short
+climb in the greybox; in the game, the AI corner's camp week). The answer is a bet: strong against the plan read, weaker against the
+player's other plans.
+
+| Skill | Specificity (answer v my plan - his best plan v my plan; bar 8) | The bet's price (my other plans v the answer - v his best plan) |
+|---|---|---|
+| 0.5 | **10.0 PASS** (the plan he plays by style 21.3); bets alone 5.2; round 4 0.2 | 9.1 |
+| 0.75 | -0.4 (two tables, reads about 3 low) | 8.1 |
+| 0.9 | -2.6 (two tables) | 3.9 |
+
+### R5.3 The career (every AI corner scouts and prepares)
+| Skill | Best single plan (bar 60) | Mix by style - repeat (bar 10 at 0.5) | Reads the scout - repeat | Plan premium (21 at 0.5, under 10 at 0.9) |
+|---|---|---|---|---|
+| 0.5 | **45.2 PASS** | **11.3 PASS** (Silk 8.7, Iron 20.1, Ghost 5.2) | 28.9 | 16.7 (unscouted 22.4): below 21 |
+| 0.75 | **55.4 PASS** | 3.9 | 9.6 | 14.1 |
+| 0.9 | 51.2 | 1.5 | -2.1 | 12.4: over 10 |
+
+Without the prepared answer (bets only) at 0.5 a single Silk plan is solved again (63.9) and mixing pays 6.0: the bet needs the answer.
+
+### R5.4 Menus (where it appears, what it is wired to) - changed rows
+| Screen | Shows | Wired to |
+|---|---|---|
+| Plan (pre-fight) | per range: the lead cards + ONE habit chip of 7 (Block low / Block high / Slip / Roll / Step back / Fire back / Tie him up) | plan.rows[*].def (DEFS5) |
+| Scouting (before a bout) | the other camp's last plans AND what they have seen of yours (your last 3); the player guesses the answer they prepared | scoutPick / answerPlan; the reader corner |
+| Fighter profile | how much he leans on his habits (Experience) - the bet's weight | tiltOf(skill) |
+
+### R5.5 Feedback loops (caps)
+- Scout reads -> prepares an answer -> the player changes plan -> scout reads again: memory 3 bouts, one answer a bout; read right 4 in 5.
+  Measured at 0.5: memory 1 / 3 / 5 and strength 0.6 / 0.8 / 1.0 give mixing 9.5-16.2: the loop pays, it does not run away.
+- Experience x bet: specificity 10 at 0.5, gone by 0.75 (the look-ahead answers most punches); reading pays 29 -> 10 -> -2.
+
+### R5.6 Open
+The premium sits low at 0.5 (16.7) and high at 0.9 (12.4); Ghost's plans matter least (premium 8.1 at 0.5) and Ghost's career is the
+weakest (33 by style); Silk's body jab still tops the meta.

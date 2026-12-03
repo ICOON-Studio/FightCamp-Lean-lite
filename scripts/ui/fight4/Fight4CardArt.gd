@@ -6,7 +6,7 @@ extends RefCounted
 ## the facts COST / SPEED / TARGET added under its title). Hovered, the card grows from its bottom edge, inside the stage.
 ## Fight4Kit.card() / slot() call this. Mock-up: ops/previews/s596_cardart3/look_B.png (make_pages.py card_B / CSS_B).
 ## Metas the test reads: card_id, used, fam, painted (the texture path, "" when none), grey, corners [cost, hit, damage, crit].
-## CARDFACE2 (S597, his marks 2026-12-03-10): the "SPEED n - HEAD" kind line is replaced by a SMALL HOLO BODY (Fight4CardFace) over
+## CARDFACE2/3 (S597, his marks 2026-12-03-10 + evening note): the "SPEED n - HEAD" kind line is replaced by a SMALL INK FIGURE (Fight4CardFace) over
 ## the name - a punch lights where it hits in its power colour, a defence what it covers - and the names and numbers are in the
 ## game display type (Kit "display", Bebas Neue). Meta: face (the figure's card id, "" when none).
 
@@ -154,7 +154,7 @@ static func tip_of(o: Dictionary) -> Variant:
 	if not (spec is String) or str(spec) == "" or not D.CARDS.has(id):
 		return spec
 	var c: Dictionary = D.CARDS[id]
-	var facts := "COST|%s stamina|gold\nSPEED|%d - %s\nTARGET|%s" % [D.num(o.get("cost", c.cost)), Kit.speed(c), str(Kit.WEIGHT[int(c.w)]).to_lower(), str(c.zone)]
+	var facts := "COST|%s stamina|gold\nSPEED|%s (%d of 3 chevrons)\nTARGET|%s" % [D.num(o.get("cost", c.cost)), Face.SPEED_T[int(c.w)], Kit.speed(c), str(c.zone)]
 	var t := str(spec)
 	if t.begins_with("# "):
 		var j := t.find("\n")
@@ -180,20 +180,21 @@ static func _grow(b: Control, on: bool) -> void:
 	tw.tween_property(b, "scale", Vector2.ONE * (HOVER_SCALE if on else 1.0), 0.08)
 
 
-## CARDFACE2: the small holo body and its word (FAST / MID / SLOW in the power colour; GUARD, HIGH, LOW ... in blue) on a dark
-## holo plate, centred at top y. false when the card has no figure (corner cards, a picture id the face does not know).
+## CARDFACE3 (his evening note: "the holo is terrible looking compared to the background art , one says fast which is speed the
+## other says mid wihch range"): the small INK figure (card ink, gold rim) in the bottom-right corner of the painting, its bottom at
+## y (just over the name), and a punch's speed as 1-3 gold chevrons left of it - no word. false when the card has no figure.
 static func face_row(parent: Control, id: String, w: float, y: float) -> bool:
-	var r: Array = Face.make(id, Vector2(38, 55))
+	var r: Array = Face.make(id, Vector2(34, 50))
 	if r[0] == null:
 		return false
-	var word := str(r[1])
-	var ww: float = UI_.font("semi").get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 2.0
-	var pw := 38.0 + 6.0 + ww + 18.0
-	var plate := Kit.box(parent, Rect2((w - pw) / 2.0, y, pw, 58), Color(0.012, 0.063, 0.102, 0.82), Color(0.37, 0.85, 1.0, 0.3), 7, 1)
-	plate.set_meta("cf_plate", id)
-	r[0].position = Vector2(7, 1.5)
-	plate.add_child(r[0])
-	Kit.outline(Kit.put(plate, word, 15, r[2], Rect2(51, 0, ww + 4.0, 58), HORIZONTAL_ALIGNMENT_LEFT, "semi"))
+	var fig: Control = r[0]
+	fig.position = Vector2(w - 34.0 - 9.0, y - 50.0)
+	fig.set_meta("cf_plate", id)
+	parent.add_child(fig)
+	if int(r[1]) > 0:
+		var ch: Control = Face.chevrons(int(r[1]))
+		ch.position = Vector2(w - 34.0 - 9.0 - 29.0, y - 15.0)
+		parent.add_child(ch)
 	return true
 
 
@@ -244,7 +245,7 @@ static func card(o: Dictionary, sz: Vector2) -> Button:
 	else:
 		Kit.box(win, Rect2(Vector2.ZERO, win.size), Color("#2e2147"), Kit.CLEAR, 0)
 		Kit.put(win, str(o.get("glyph", "")), 40, Kit.PUR, Rect2(10, 50, w * 0.6, 56))
-	var sh := 206.0 if subs.size() else 184.0   # CARDFACE2: the dark strip reaches up behind the holo body
+	var sh := 176.0 if subs.size() else 150.0   # CARDFACE3: the strip reaches the ink figure's feet (the figure stands on the painting)
 	strip(win, Rect2(0, win.size.y - sh, win.size.x, sh))
 	# top left: the stamina it costs
 	var cost_s := ""
@@ -275,7 +276,7 @@ static func card(o: Dictionary, sz: Vector2) -> Button:
 	# the strip: the name, DAMAGE (left) and CRIT (right), one short line
 	var dmg := ""
 	var crit := ""
-	var has_face := face_row(body, str(o.get("art", o.get("id", ""))), w, h - (184.0 if subs.size() else 162.0))
+	var has_face := face_row(body, str(o.get("art", o.get("id", ""))), w, h - (128.0 if subs.size() else 104.0))
 	b.set_meta("face", str(o.get("art", o.get("id", ""))) if has_face else "")
 	if subs.size():
 		Kit.outline(Kit.put(body, str(o.get("name", "")), 26, Kit.TXT, Rect2(8, h - 130, w - 16, 30), HORIZONTAL_ALIGNMENT_CENTER, "display"))

@@ -173,7 +173,8 @@
    "who": "claude console c15",
    "started": "2026-12-03T17:53",
    "eta": "~60 min",
-   "status": "running"
+   "status": "landed",
+   "note": "9174d266d both homes; Q-S294-378; critic c19"
   },
   "HUDC2CRIT2": {
    "title": "Fresh critic: the .exe fight screen round 2 vs your look C",
@@ -195,6 +196,28 @@
    "who": "claude console c18",
    "started": "2026-12-03T18:58",
    "eta": "~90 min",
+   "status": "running"
+  },
+  "CARDFACE3CRIT": {
+   "title": "Fresh critic: does the ink figure belong to the painted card?",
+   "who": "claude console c19",
+   "started": "2026-12-03T19:21",
+   "eta": "~15 min",
+   "status": "landed",
+   "note": "BELONGS 6 READS 5 SPEED 5 -> CARDFACE4"
+  },
+  "HUDC3": {
+   "title": "Look C .exe round 3: both men in every exchange tile (your note), the thrown-glove lead, the critic's list to 10",
+   "who": "claude console c20",
+   "started": "2026-12-03T19:21",
+   "eta": "~2 h",
+   "status": "running"
+  },
+  "NARRATE4": {
+   "title": "Web fight page tidy: the holo at the .exe size, both men in the strip, \"Iron attacks\" once, no freeze, the thrown-glove lead",
+   "who": "claude console c21",
+   "started": "2026-12-03T19:21",
+   "eta": "~2 h",
    "status": "running"
   }
  },

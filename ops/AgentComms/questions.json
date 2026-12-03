@@ -10054,6 +10054,23 @@
       "note": null,
       "answered_at": null,
       "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-378",
+      "asked": "2026-12-03T17:18:37.657151+00:00",
+      "session": "S294",
+      "text": "Cards v2: ink figure, no speed word - OK?",
+      "options": [
+        "OK",
+        "Needs changes"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-378_0_sheet.webp"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }

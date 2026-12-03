@@ -1,0 +1,42 @@
+META seed=24: start 24 plans; 2 generations of climbs v the population
+  gen 1 silk: trained 79.2% v 24 :: long: bjab-jab-cross [feint] / then jab-stiff | def low; mid: bjab-check [feint] / then stiff-cross-check [feint] | def roll; close: cross-jab-bjab [feint] / then bjab-stiff-hook [feint] | def trade; when -
+  gen 1 iron: trained 66.0% v 25 :: long: jab-cross [feint] / then over-cross-jab | def clinch; mid: bjab-over-cross [feint] / then over-bjab-cross | def low; close: upper-bjab-jab | def trade; when hePresses -> trade
+  gen 1 ghost: trained 78.8% v 26 :: long: jab-cross-bjab / then jab-cross-bjab | def high; mid: wait / then cross-bjab | def slip; close: hook-rhook-bjab [feint] / then cross-jab-hook | def roll; when heHurt -> body
+  gen 2 silk: trained 68.5% v 27 :: long: bjab-cross [feint] / then stiff-jab-bjab | def back; mid: cross-stiff-bjab [feint] / then stiff-cross [feint] | def slip; close: stiff-check-bjab | def clinch; when heHurt -> finish
+  gen 2 iron: trained 71.4% v 28 :: long: cross-jab-bjab [feint] | def trade; mid: cross-over | def high; close: cross-over [feint] / then jab-hook-bhook | def high; when heHurt -> finish
+  gen 2 ghost: trained 77.6% v 29 :: long: jab-bjab-cross / then jab-bjab-cross [feint] | def slip; mid: cross-bjab / then wait | def slip; close: cross-bhook-rhook [feint] / then rhook-bjab-hook [feint] | def trade; when meHurt -> back
+every plan v the other 29 (8 bouts each, fresh seeds):
+  68.1%  iron [iron_all]  (v silk 72.5, iron 72.2, ghost 60.0)
+  59.5%  ghost [gen2 ghost]  (v silk 66.3, iron 47.5, ghost 65.3)
+  58.0%  iron [iron_all_x]  (v silk 62.5, iron 58.3, ghost 53.1)
+  57.8%  ghost [ghost_all_x]  (v silk 55.0, iron 56.3, ghost 62.5)
+  56.5%  iron [gen2 iron]  (v silk 65.0, iron 51.4, ghost 52.5)
+  56.3%  silk [silk_all_x]  (v silk 59.7, iron 58.1, ghost 51.2)
+  55.0%  silk [silk_all]  (v silk 54.2, iron 44.4, ghost 66.3)
+  54.7%  ghost [ghost_all]  (v silk 47.5, iron 58.8, ghost 58.3)
+  54.7%  iron [iron_ghost]  (v silk 57.5, iron 45.8, ghost 60.0)
+  54.7%  ghost [gen1 ghost]  (v silk 40.0, iron 58.8, ghost 66.7)
+  54.7%  silk [gen2 silk]  (v silk 51.4, iron 57.5, ghost 55.0)
+  53.4%  silk [silk_ghost]  (v silk 52.8, iron 45.0, ghost 62.5)
+  53.4%  iron [gen1 iron]  (v silk 53.8, iron 47.2, ghost 58.8)
+  52.8%  ghost [ghost_ghost]  (v silk 51.9, iron 53.8, ghost 52.8)
+  52.2%  silk [sensible Sharp shooter]  (v silk 52.8, iron 50.0, ghost 53.8)
+  51.3%  silk [silk_silk]  (v silk 55.6, iron 43.8, ghost 55.0)
+  50.6%  silk [sensible Body and out]  (v silk 56.9, iron 55.0, ghost 40.6)
+  48.1%  silk [silk_iron]  (v silk 43.8, iron 40.0, ghost 60.0)
+  47.4%  ghost [ghost_iron]  (v silk 45.0, iron 43.8, ghost 54.2)
+  46.1%  ghost [sensible Make him lead]  (v silk 42.5, iron 46.3, ghost 50.0)
+  45.7%  iron [sensible Overhand bomber]  (v silk 45.0, iron 38.9, ghost 52.5)
+  45.5%  ghost [ghost_silk]  (v silk 35.0, iron 45.0, ghost 57.6)
+  45.5%  iron [iron_iron]  (v silk 33.8, iron 56.3, ghost 47.5)
+  45.3%  iron [sensible Walk him down]  (v silk 42.5, iron 47.2, ghost 46.3)
+  44.8%  silk [gen1 silk]  (v silk 43.1, iron 38.8, ghost 52.5)
+  43.5%  iron [sensible Body digger]  (v silk 47.5, iron 41.7, ghost 41.3)
+  38.8%  iron [iron_silk]  (v silk 43.8, iron 37.5, ghost 35.0)
+  38.4%  ghost [sensible Body counter]  (v silk 42.5, iron 35.0, ghost 37.5)
+  36.9%  silk [sensible Jab and move]  (v silk 40.3, iron 33.8, ghost 36.9)
+  31.0%  ghost [sensible Counter and step]  (v silk 22.5, iron 37.5, ghost 33.3)
+BEST silk: 56.3% [silk_all_x] :: long: bjab-jab-cross | def clinch; mid: check-jab-cross / then bjab-check | def slip; close: check-bjab-stiff / then check-stiff-bjab [feint] | def high; when heHurt -> finish
+BEST iron: 68.1% [iron_all] :: long: over-cross-jab | def trade; mid: over-cross-jab / then cross-bjab [guard] | def high; close: bhook-bjab-cross [feint] / then over-bhook-jab | def high; when -
+BEST ghost: 59.5% [gen2 ghost] :: long: jab-bjab-cross / then jab-bjab-cross [feint] | def slip; mid: cross-bjab / then wait | def slip; close: cross-bhook-rhook [feint] / then rhook-bjab-hook [feint] | def trade; when meHurt -> back
+(2105 s)

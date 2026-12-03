@@ -1,0 +1,42 @@
+META seed=24: start 24 plans; 2 generations of climbs v the population
+  gen 1 silk: trained 75.0% v 24 :: long: cross-stiff-bjab [feint] / then jab-stiff | def slip; mid: cross-stiff-bjab / then check | def slip; close: jab-hook-stiff | def low; when heHurt -> finish
+  gen 1 iron: trained 66.0% v 25 :: long: jab-cross / then over-cross-jab | def clinch; mid: over-jab-cross / then over-bjab-cross | def roll; close: bjab-hook-cross [feint] / then upper-bjab-cross [feint] | def back; when heHurt -> finish
+  gen 1 ghost: trained 75.0% v 26 :: long: bjab-jab-cross / then jab-cross-bjab | def low; mid: jab +back / then jab-bjab-cross | def slip; close: bhook-rhook-bjab [feint] / then rhook-jab | def roll; when hePresses -> trade
+  gen 2 silk: trained 78.7% v 27 :: long: bjab-cross / then stiff-jab-bjab | def high; mid: check-stiff-bjab [feint] / then cross-bjab | def slip; close: check-jab-bjab | def roll; when hePresses -> trade
+  gen 2 iron: trained 75.0% v 28 :: long: cross-over-bjab [feint] | def high; mid: bjab-over-jab | def slip; close: hook-upper-jab [feint] | def low; when heHurt -> finish
+  gen 2 ghost: trained 70.7% v 29 :: long: jab-bjab-cross / then jab-bjab-cross [feint] | def slip; mid: cross / then cross | def slip; close: bhook-bjab-jab [feint] / then rhook-bjab-hook [feint] | def read; when heHurt -> finish
+every plan v the other 29 (8 bouts each, fresh seeds):
+  70.5%  silk [silk_all_x]  (v silk 72.2, iron 61.3, ghost 78.1)
+  65.1%  iron [iron_all]  (v silk 70.0, iron 76.4, ghost 50.0)
+  59.9%  silk [gen2 silk]  (v silk 51.4, iron 62.5, ghost 65.0)
+  58.2%  ghost [gen2 ghost]  (v silk 50.0, iron 61.3, ghost 63.9)
+  57.8%  ghost [ghost_all_x]  (v silk 55.0, iron 62.5, ghost 55.6)
+  56.5%  ghost [ghost_silk]  (v silk 48.8, iron 62.5, ghost 58.3)
+  55.6%  silk [silk_ghost]  (v silk 51.4, iron 55.0, ghost 60.0)
+  54.7%  silk [silk_silk]  (v silk 51.4, iron 43.8, ghost 68.8)
+  54.3%  silk [sensible Sharp shooter]  (v silk 55.6, iron 51.2, ghost 56.3)
+  53.0%  ghost [ghost_all]  (v silk 48.8, iron 60.0, ghost 50.0)
+  52.8%  silk [silk_all]  (v silk 49.3, iron 37.5, ghost 71.3)
+  52.4%  iron [iron_ghost]  (v silk 41.3, iron 52.8, ghost 63.1)
+  52.4%  silk [gen1 silk]  (v silk 49.3, iron 50.0, ghost 57.5)
+  52.2%  silk [sensible Body and out]  (v silk 51.4, iron 61.3, ghost 43.8)
+  51.7%  ghost [ghost_iron]  (v silk 33.8, iron 72.5, ghost 48.6)
+  50.9%  iron [iron_all_x]  (v silk 55.0, iron 47.2, ghost 50.0)
+  50.0%  silk [silk_iron]  (v silk 33.3, iron 58.8, ghost 56.3)
+  50.0%  ghost [gen1 ghost]  (v silk 43.8, iron 51.2, ghost 55.6)
+  50.0%  iron [gen2 iron]  (v silk 38.8, iron 50.0, ghost 61.3)
+  48.7%  ghost [sensible Make him lead]  (v silk 47.5, iron 56.3, ghost 41.7)
+  47.4%  iron [sensible Overhand bomber]  (v silk 43.8, iron 48.6, ghost 50.0)
+  46.6%  ghost [ghost_ghost]  (v silk 40.0, iron 47.5, ghost 52.8)
+  45.7%  iron [sensible Body digger]  (v silk 51.2, iron 38.9, ghost 46.3)
+  45.3%  iron [iron_silk]  (v silk 45.0, iron 45.8, ghost 45.0)
+  43.3%  iron [sensible Walk him down]  (v silk 50.6, iron 36.1, ghost 42.5)
+  42.2%  iron [gen1 iron]  (v silk 42.5, iron 52.8, ghost 32.5)
+  41.4%  iron [iron_iron]  (v silk 43.8, iron 54.2, ghost 27.5)
+  39.7%  ghost [sensible Body counter]  (v silk 46.3, iron 36.3, ghost 36.1)
+  37.9%  silk [sensible Jab and move]  (v silk 38.2, iron 37.5, ghost 38.1)
+  35.6%  ghost [sensible Counter and step]  (v silk 28.7, iron 50.6, ghost 26.4)
+BEST silk: 70.5% [silk_all_x] :: long: cross-bjab-stiff / then bjab-stiff | def high; mid: check-jab-cross | def slip; close: check-bjab-cross / then check-stiff-bjab [feint] | def roll; when -
+BEST iron: 65.1% [iron_all] :: long: over-cross [guard] [feint] | def trade; mid: bjab-over-jab / then cross-bjab [guard] | def high; close: bhook-bjab / then bjab-bhook-over [feint] | def high; when -
+BEST ghost: 58.2% [gen2 ghost] :: long: jab-bjab-cross / then jab-bjab-cross [feint] | def slip; mid: cross / then cross | def slip; close: bhook-bjab-jab [feint] / then rhook-bjab-hook [feint] | def read; when heHurt -> finish
+(1736 s)
