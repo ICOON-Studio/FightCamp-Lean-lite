@@ -84,12 +84,12 @@
    "tab": "c53"
   },
   "HUDC1": {
-   "title": "Your pick C bold arcade: big ring, full-art cards, holo fighters - web page first, then the .exe",
+   "title": "Your look C in the .exe + your holo marks (lines beside the body, gauges, no chevron arrows)",
    "seat": "claude-console",
    "status": "running",
-   "started": "2026-12-03T14:58",
+   "started": "2026-12-03T16:36",
    "eta": "3 h",
-   "tab": "c2",
+   "tab": "c7",
    "brief": "ops/research/TASK_HUDC1.md"
   },
   "NARRATE1": {
@@ -106,6 +106,15 @@
    "seat": "claude-console",
    "status": "queued",
    "note": "after CARDS2 (same rules file)"
+  },
+  "NARRATE2": {
+   "title": "The narrator, round 2: your pick A, the slab on the acting man's side, no frozen pose at the bell + the critic's list",
+   "seat": "claude-console",
+   "status": "running",
+   "started": "2026-12-03T16:27",
+   "eta": "2 h",
+   "tab": "c6",
+   "brief": "ops/research/TASK_NARRATE2.md"
   }
  },
  "codex_budget": {

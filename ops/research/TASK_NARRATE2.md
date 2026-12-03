@@ -8,6 +8,16 @@ ops/previews/s597_narrate1/narrate1_film_c.mp4, brief ops/previews/s597_narrate1
 ops/previews/s597_narrate1/narrate1_film_c.critic.md - "How to reach 10/10" is your list, in its order.
 Read first: ops/research/WORKER_S566.md, this brief, the review, docs/NARRATE1_RESULT.md, TASK_NARRATE1.md (his rules).
 
+
+## HIS PICK AND MARKS (board Q-S294-374, 3 Dec 13:56: "a with my comments"; ops/Feedback/2026-12-03-04 and -05, open marked.png)
+- LOOK A (booth slabs) is the default now, not C. Every item below applies to A; keep ?narr=c/b working.
+- Mark 1 KEEP + mark 2 MOVE: "can you make it so this appear on either side depending on the action", "also on this side
+  depending on action" - the play-by-play slab + analyst card sit on the side of the man who acts (your action: left by Silk;
+  his: right by Iron), never over a fighter (S562), never over the 2 HITS edge words (move those to the other edge if needed).
+- Mark 3 WRONG "wtf is this ?" on the blue man at the bell: he is frozen in a bent hit-reaction lean while the round story
+  shows. At the bell both men go back to guard (or walk to their corners) - never hold a reaction frame. Check every bell
+  and every result screen of the film for a held reaction pose.
+
 ## OWNED FILES
 proto/twohands/narrate4.js, proto/twohands/fight4.html (narration hooks + the banners' placement only), fight4_hud.js (only
 where the review's items need it), version.js, proto/twohands/snd/voice/, docs/NARRATE2_RESULT.md, ops/previews/s597_narrate2/.

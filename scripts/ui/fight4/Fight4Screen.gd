@@ -386,6 +386,7 @@ func _play_new(id: int) -> void:
 		if Beats.has(e, "start") and not Beats.has(e, "round"):   # the rules flag END OF ROUND as a start: it closes the old row instead
 			fresh = {"r": e.r, "x": e.x}
 			exchanges += 1
+			ring.hurt_now = [false, false]   # EXCHFLOW2: a new exchange - who was hurt is read again from the bars
 		if e.has("combo"):
 			EXI = {"combo": e.combo, "feint": e.get("fk", 0), "k": e.lk}
 		if Beats.has(e, "feint") and Beats.has(e, "note"):

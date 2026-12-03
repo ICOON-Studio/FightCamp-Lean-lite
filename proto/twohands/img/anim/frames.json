@@ -19798,6 +19798,150 @@
     "red_ans_roll_r1_21_mask.png",
     "red_ans_roll_r1_22_mask.png"
    ]
+  },
+  "blue_body_jab_missed_r1": {
+   "files": [
+    "blue_body_jab_missed_r1_0.webp",
+    "blue_body_jab_missed_r1_1.webp",
+    "blue_body_jab_missed_r1_2.webp",
+    "blue_body_jab_missed_r1_3.webp",
+    "blue_body_jab_missed_r1_4.webp",
+    "blue_body_jab_missed_r1_5.webp",
+    "blue_body_jab_missed_r1_6.webp",
+    "blue_body_jab_missed_r1_7.webp",
+    "blue_body_jab_missed_r1_8.webp",
+    "blue_body_jab_missed_r1_9.webp",
+    "blue_body_jab_missed_r1_10.webp"
+   ],
+   "offs": [
+    -0.42,
+    -0.3,
+    -0.2,
+    -0.13,
+    -0.08,
+    -0.04,
+    0.0,
+    0.06,
+    0.12,
+    0.2,
+    0.3
+   ],
+   "contact": 6,
+   "clip": "pro_body_jab",
+   "masks": [
+    "blue_body_jab_missed_r1_0_mask.png",
+    "blue_body_jab_missed_r1_1_mask.png",
+    "blue_body_jab_missed_r1_2_mask.png",
+    "blue_body_jab_missed_r1_3_mask.png",
+    "blue_body_jab_missed_r1_4_mask.png",
+    "blue_body_jab_missed_r1_5_mask.png",
+    "blue_body_jab_missed_r1_6_mask.png",
+    "blue_body_jab_missed_r1_7_mask.png",
+    "blue_body_jab_missed_r1_8_mask.png",
+    "blue_body_jab_missed_r1_9_mask.png",
+    "blue_body_jab_missed_r1_10_mask.png"
+   ],
+   "range": 1,
+   "hit": [
+    0.409,
+    0.33
+   ]
+  },
+  "blue_jab_missed_r1": {
+   "files": [
+    "blue_jab_missed_r1_0.webp",
+    "blue_jab_missed_r1_1.webp",
+    "blue_jab_missed_r1_2.webp",
+    "blue_jab_missed_r1_3.webp",
+    "blue_jab_missed_r1_4.webp",
+    "blue_jab_missed_r1_5.webp",
+    "blue_jab_missed_r1_6.webp",
+    "blue_jab_missed_r1_7.webp",
+    "blue_jab_missed_r1_8.webp",
+    "blue_jab_missed_r1_9.webp",
+    "blue_jab_missed_r1_10.webp"
+   ],
+   "offs": [
+    -0.42,
+    -0.3,
+    -0.2,
+    -0.13,
+    -0.08,
+    -0.04,
+    0.0,
+    0.06,
+    0.12,
+    0.2,
+    0.3
+   ],
+   "contact": 6,
+   "clip": "pro_left_jab",
+   "masks": [
+    "blue_jab_missed_r1_0_mask.png",
+    "blue_jab_missed_r1_1_mask.png",
+    "blue_jab_missed_r1_2_mask.png",
+    "blue_jab_missed_r1_3_mask.png",
+    "blue_jab_missed_r1_4_mask.png",
+    "blue_jab_missed_r1_5_mask.png",
+    "blue_jab_missed_r1_6_mask.png",
+    "blue_jab_missed_r1_7_mask.png",
+    "blue_jab_missed_r1_8_mask.png",
+    "blue_jab_missed_r1_9_mask.png",
+    "blue_jab_missed_r1_10_mask.png"
+   ],
+   "range": 1,
+   "hit": [
+    0.392,
+    0.272
+   ]
+  },
+  "red_body_jab_missed_r1": {
+   "files": [
+    "red_body_jab_missed_r1_0.webp",
+    "red_body_jab_missed_r1_1.webp",
+    "red_body_jab_missed_r1_2.webp",
+    "red_body_jab_missed_r1_3.webp",
+    "red_body_jab_missed_r1_4.webp",
+    "red_body_jab_missed_r1_5.webp",
+    "red_body_jab_missed_r1_6.webp",
+    "red_body_jab_missed_r1_7.webp",
+    "red_body_jab_missed_r1_8.webp",
+    "red_body_jab_missed_r1_9.webp",
+    "red_body_jab_missed_r1_10.webp"
+   ],
+   "offs": [
+    -0.42,
+    -0.3,
+    -0.2,
+    -0.13,
+    -0.08,
+    -0.04,
+    0.0,
+    0.06,
+    0.12,
+    0.2,
+    0.3
+   ],
+   "contact": 6,
+   "clip": "pro_body_jab",
+   "masks": [
+    "red_body_jab_missed_r1_0_mask.png",
+    "red_body_jab_missed_r1_1_mask.png",
+    "red_body_jab_missed_r1_2_mask.png",
+    "red_body_jab_missed_r1_3_mask.png",
+    "red_body_jab_missed_r1_4_mask.png",
+    "red_body_jab_missed_r1_5_mask.png",
+    "red_body_jab_missed_r1_6_mask.png",
+    "red_body_jab_missed_r1_7_mask.png",
+    "red_body_jab_missed_r1_8_mask.png",
+    "red_body_jab_missed_r1_9_mask.png",
+    "red_body_jab_missed_r1_10_mask.png"
+   ],
+   "range": 1,
+   "hit": [
+    0.703,
+    0.344
+   ]
   }
  },
  "camera": {

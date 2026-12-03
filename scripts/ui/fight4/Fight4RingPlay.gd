@@ -12,6 +12,7 @@ const Tail := preload("res://scripts/ui/fight4/Fight4RingTail.gd")
 const Set := preload("res://scripts/ui/fight4/Fight4Set.gd")
 
 var ring
+var last_step := {}   # EXCHFLOW2: the last picture drawn as a plan step {blue, red, pos, hit?} (Tail.carry_in)
 
 
 func _init(r) -> void:
@@ -41,21 +42,55 @@ func scene(list: Array, cin: bool, cout: bool) -> void:
 		var last: bool = x == todo[-1]
 		if cout and last and sp == 0.0 and not x.has("to"):
 			n = Tail.cut_pair(r, int(Set.runs()[r][1]), n, ring.dist)
-		for i in range(1 if cin and x == todo[0] and n > 2 and sp == 0.0 else 0, n):
-			ring.show_frame(r, i, ring.slide_m(r, (float(offs[i]) - float(offs[0])) / (span if span != 0.0 else 1.0)))
+		var slide := func(i: int) -> float: return ring.slide_m(r, (float(offs[i]) - float(offs[0])) / (span if span != 0.0 else 1.0))
+		var a0 := 1 if cin and x == todo[0] and n > 2 and sp == 0.0 else 0
+		var C: Array = []
+		if a0 == 1:
+			C = await _carried(r, a0, n, slide)
+		for i in (range(a0, n) if C.is_empty() else []):
+			ring.show_frame(r, i, slide.call(i))
 			if i == int(Set.runs()[r][1]):
 				ring._cue()
 			await ring._wait(maxf(60.0, (float(offs[i + 1]) - float(offs[i])) * sp) if sp > 0.0 and i + 1 < n else 75.0)
+		var lp: Dictionary = ring.last_pic
+		last_step = C[-1] if not C.is_empty() else Tail.from_pair(str(lp.run), int(lp.k), float(lp.m)) if sp == 0.0 and not lp.is_empty() else {}
 		if not x.has("to") and not (cout and last):
-			var lp: Dictionary = ring.last_pic
-			var st: Dictionary = Tail.from_pair(str(lp.run), int(lp.k), float(lp.m)) if last and sp == 0.0 and not lp.is_empty() else {}
+			var st: Dictionary = last_step if last and sp == 0.0 and not lp.is_empty() else {}
 			if st.is_empty() and last and sp == 0.0 and not lp.is_empty():
 				await pair_home(r, n - 1)   # a run without one-man layers (missed, blocked, short): the pair guard, nearest first
 			else:
 				await home(st)
 	ring.flush_cues()
-	if not cout:
-		ring._life_later()
+	if not cout:   # EXCHFLOW2: the loop on the next frame (after a fall / get-up: when the screen waits, as before)
+		if ring.is_wide(str(todo[-1].r)):
+			ring._life_later()
+		else:
+			ring.life_now()
+
+
+## EXCHFLOW2: the next punch of a combination drawn from its one-man layers (frames a..n-1) with the man hit by the punch
+## before carrying his reaction on into it (Tail.carry_in); [] (nothing drawn) when a layer is missing or nobody was hit
+func _carried(r: String, a: int, n: int, slide: Callable) -> Array:
+	if last_step.is_empty() or str(last_step.get("hit", "")) == "":
+		return []
+	var real := Tail.Lay.real(r)
+	var S := Tail.pair_steps(r, real, a, n, slide)
+	if S.is_empty() or not ring.check_plan({"files": Tail.files(S)}):
+		return []
+	var c := 0
+	for k in S.size():
+		if S[k].has("contact"):
+			c = k
+	Tail.carry_in(last_step, S, c, ring.dist)
+	for s in S:
+		if Tail.front(s) != "":
+			ring._front(Tail.front(s))
+		ring.draw_step(s)
+		ring.last_pic = {"run": real, "k": int(s.k), "m": float(slide.call(int(s.k)))}
+		if s.has("contact"):
+			ring._cue()
+		await ring._wait(float(s.get("hold", 75.0)))
+	return S
 
 
 ## the walk home after the exchange's last picture (was: the last picture held 380 ms, then the guard in one frame)
@@ -99,6 +134,15 @@ func plan(P: Dictionary, top: String, follow: bool, cin: bool, cout: bool) -> vo
 		S = S.slice(1)
 	if cout:
 		S = S.slice(0, Tail.cut_plan(S, ring.dist))
+	if cin:   # EXCHFLOW2: the man hit by the punch before carries his reaction into the plan
+		var c := 0
+		for k in S.size():   # a trade marks no contact: its first step at or after the contact time (Tail.cut_plan's rule)
+			if S[k].has("contact") or (S[k].has("t") and float(S[k].t) >= 0.0):
+				c = k
+				break
+		S = S.map(func(s): return s.duplicate(true))
+		Tail.carry_in(last_step, S, c, ring.dist)
+	last_step = {}
 	for s in S:
 		if follow and Tail.front(s) != "":
 			ring._front(Tail.front(s))
@@ -107,7 +151,8 @@ func plan(P: Dictionary, top: String, follow: bool, cin: bool, cout: bool) -> vo
 			ring._cue()
 		await ring._wait(75.0 if s == S[-1] else float(s.get("hold", 75)))
 	ring.flush_cues()
+	last_step = S[-1] if not S.is_empty() else {}
 	if cout:
 		return
 	await home(S[-1])
-	ring._life_later()
+	ring.life_now()

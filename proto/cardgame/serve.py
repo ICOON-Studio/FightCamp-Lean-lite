@@ -24,4 +24,7 @@ if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
     os.chdir(os.path.join(here, '..', sys.argv[2]) if len(sys.argv) > 2 else here)   # [port] [sibling folder, e.g. boxcards]
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8799
-    http.server.ThreadingHTTPServer(("127.0.0.1", port), NoCache).serve_forever()
+    # S597 (HUDC1): the look-C page asks for many pictures at once; the default listen queue (5) refused some -> missing art.
+    class Server(http.server.ThreadingHTTPServer):
+        request_queue_size = 128
+    Server(("127.0.0.1", port), NoCache).serve_forever()

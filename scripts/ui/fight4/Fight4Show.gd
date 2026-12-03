@@ -8,6 +8,7 @@ const Ring := preload("res://scripts/ui/fight4/Fight4Ring.gd")
 const Lay := preload("res://scripts/ui/fight4/Fight4Layers.gd")
 const Fx := preload("res://scripts/ui/fight4/Fight4Fx.gd")
 const Beats := preload("res://scripts/ui/fight4/Fight4Beats.gd")
+const Apart := preload("res://scripts/ui/fight4/Fight4RingApart.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 
 var scr
@@ -16,6 +17,7 @@ var fx
 var skip_pic := -1
 var crit_shown := false   # the punch's CRITICAL has played: the reaction window that follows does not play it again
 var stats := {"trades": 0, "answers": 0, "fallbacks": 0, "knockdowns": 0, "runs": 0}
+const BIG := 10   # EXCHFLOW2: a shot this hard (or a crit) leaves him hurt in the wait (the critic's "heavy >= 10")
 var why: Array = []   # why a scene fell back to the run alone (the page's window.f4Trades / f4Answers fallback)
 
 
@@ -109,7 +111,9 @@ func punch(e: Dictionary, nx: Dictionary, L: Array, i: int) -> void:
 	var d := mini(3, int(e.d))
 	var out := out_of(e, nx)
 	stats.runs += 1
-	var cin := chained(L, i)   # EXCHFLOW1: one combination plays as one flowing action
+	var cin: bool = chained(L, i) and not bool(ring.life_on)   # EXCHFLOW1: one combination plays as one flowing action
+	# EXCHFLOW2: ... unless a reaction window split it (the next punch was not in the log yet): the punch before walked home
+	# and the men are in their wait, so this one starts from their guard like any first punch
 	var cout := chain_next(L, i)
 	ring.dist = d
 	if ring.trace != null:
@@ -133,19 +137,32 @@ func punch(e: Dictionary, nx: Dictionary, L: Array, i: int) -> void:
 		ring.cues.append(cue(e, out))   # GODOTFIGHT3: the punch sounds at its contact frame
 		await ring.play_scene([{"r": Ring.run_for(col(e.k), Ring.FAM[e.id], out, d)}], cin, cout)
 	crit_shown = e.res == "crit" and out != "ko"
+	if (e.res == "hit" or e.res == "crit") and (e.res == "crit" or int(e.get("dmg", 0)) >= BIG):
+		ring.hurt_now[1 - int(e.k)] = true   # EXCHFLOW2: the man hit by a big shot waits hurt
 
 
 ## THINKLIFE4 (the frame critic, THINKLIFE3 films: "a hit burst at ~17.0 s ... a second after the last punch while both stand
 ## still in guard"): the CRITICAL moment played after the scene had ended, over the men already back in their wait. It now
 ## goes with the punch's own sound, on the frame the punch lands (Fight4Ring.cues).
-func cue(e: Dictionary, out: String) -> Callable:
+func cue(e: Dictionary, out: String, tr := false) -> Callable:
 	var cb: Callable = scr.sound.punch_cb(e, out)
-	if e.res != "crit" or out == "ko":
-		return cb
+	var crit: bool = e.res == "crit" and out != "ko"
 	return func() -> void:
 		cb.call()
-		fx.moment("crit")
-		scr.sound.crit()
+		_row_now(e, tr)
+		if crit:
+			fx.moment("crit")
+			scr.sound.crit()
+
+
+## EXCHFLOW2 (critic: "the HUD says -4 at 00:13.25, no still shows it" - the punch had played at 00:12.25): the exchange
+## row turns from "..." to LANDS / STOPPED on the contact frame, not after the walk home. tr: a trade's second punch
+func _row_now(e: Dictionary, tr: bool) -> void:
+	if tr:
+		scr._ex_add(e, true)
+	elif scr.ex_on is Dictionary and is_same(scr.ex_on, e):
+		scr.ex_on = null
+	scr._draw_lanes()
 
 
 func _trade(e: Dictionary, nx: Dictionary, d: int, nn: Dictionary, cin := false, cout := false) -> bool:
@@ -158,13 +175,16 @@ func _trade(e: Dictionary, nx: Dictionary, d: int, nn: Dictionary, cin := false,
 	if out_b == "landed":
 		A.react = Ring.run_for(B.side, Ring.FAM[nx.id], "landed", d)
 	var P := Lay.trade_plan([A, B], d, ring.last_pos())
+	if not P.has("miss"):   # EXCHFLOW2: the two men never walk into each other (Fight4RingTail.keep_apart)
+		Apart.keep_apart(P, maxf(Apart.gap_of(str(A.run)), Apart.gap_of(str(B.run))))
+		Apart.give_ground(P, {A.side: A.run, B.side: B.run})
 	if P.has("miss"):
 		stats.fallbacks += 1
 		why.append("trade %s + %s: %s" % [A.run, B.run, P.miss])
 		return false
 	stats.trades += 1
 	ring.cues.append(cue(e, out_a))
-	ring.cues.append(cue(nx, out_b))
+	ring.cues.append(cue(nx, out_b, true))
 	await ring.play_plan(P, str(B.side if (A.has("react") and not B.has("react")) else A.side), true, cin, cout)   # who landed is in front
 	return true
 
@@ -204,6 +224,7 @@ func _knockdown(e: Dictionary, d: int, up: bool, cin := false) -> void:
 
 func step(e: Dictionary) -> void:
 	scr.sound.step()
+	ring.dist = clampi(int(e.get("d", ring.dist)), 1, 3)
 	await ring.play_scene([{"r": Ring.step_run(col(e.k), str(e.step), int(e.d))}])
 
 

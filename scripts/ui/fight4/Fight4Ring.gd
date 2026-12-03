@@ -55,6 +55,7 @@ var life_t := 0.0            # THINKLIFE3: the loop's clock (where a step is whe
 var life_settles := 0        # tests: times a man finished his step home before a beat
 var player = Play.new(self)   # EXCHFLOW1
 var dist := 2                # EXCHFLOW1: the range the men wait at after this scene (Fight4Show sets it)
+var hurt_now := [false, false]   # EXCHFLOW2: took a big shot this exchange (a crit or 10+): he waits hurt
 var trace = null             # EXCHFLOW1 (tests/fight4_flow_check.gd): every picture drawn and every wait, in order
 const SETTLE_S := 0.4        # THINKLIFE3: a click mid-step: the step home at its own pace (at most this long) before the beat
                              # (0.15 s read as "a snap back to the mark, 75 px in one quarter second" to the frame critic)
@@ -331,6 +332,18 @@ func _life_later() -> void:
 			return
 
 
+## EXCHFLOW2 (THINKLIFE5 critic, every round: "both men freeze before the exchange ... during IRON IS CHOOSING"; "Run the
+## idle from the first frame after an exchange ends. No hold."): the loop starts on the frame after a scene's last picture,
+## whatever the screen does next (the bot choosing, a note, the answer) - it runs until the next scene's first picture
+func life_now() -> void:
+	if pace <= 0.0 or not is_inside_tree() or corner.visible:
+		return
+	var s := _screen()
+	if s == null or not (s.get("G") is Dictionary) or bool((s.get("G") as Dictionary).get("over", false)) or str(s.get("state")) == "end":
+		return
+	_life_start(clampi(dist, 1, 3))
+
+
 func _life_start(d: int) -> void:
 	life_stop()
 	var data: Dictionary = LifeData.rows(Set.women)
@@ -339,11 +352,13 @@ func _life_start(d: int) -> void:
 	var styles := ["out", "press"]
 	var tired := ["", ""]   # THINKLIFE2: "hurt" (head low: he only breathes) | "tired" (stamina low: slow, the lead hand down)
 	var G = _game()
+	var Sv = _screen().get("S") if _screen() != null else null   # EXCHFLOW2: the bars as the screen shows them now, not the end of the exchange
 	if G is Dictionary and G.has("f"):
 		for i in 2:
 			var f: Dictionary = G.f[i]
 			styles[i] = str(f.get("style", styles[i]))
-			if float(f.get("head", 1.0)) < Life.HURT * maxf(1.0, float(f.get("headMax", 1.0))):
+			var head: float = float((Sv[i] as Array)[0]) if Sv is Array and (Sv as Array).size() == 2 else float(f.get("head", 1.0))
+			if bool(hurt_now[i]) or head < Life.HURT * maxf(1.0, float(f.get("headMax", 1.0))):
 				tired[i] = "hurt"
 			elif float(f.get("st", 1.0)) < Life.TIRED * maxf(1.0, float(f.get("stMax", 1.0))):
 				tired[i] = "tired"

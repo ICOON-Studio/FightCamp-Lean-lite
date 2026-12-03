@@ -18,6 +18,19 @@ cards (look B, his pick Q-S294-371: the painting is the whole card, family-colou
 After an exchange: the exchange's cards as a row of pictures + a BIG slanted line ("HE MISSED A HEAVY PUNCH", "2 HITS -19
 HEAD"). A crit: "CRIT!" slab. Effects stay BEHIND the men (S596 rule); nothing written on the fighters (S562).
 
+
+## HIS MARKS ON THE HOLO + THE LEAD ARROWS (S597, ops/Feedback/2026-12-03-01..03 and -06, open each marked.png) - phase 2 must answer each
+1. "move the pointer and line next to the body not inside" (the BODY line ends inside the torso) and 2. "same here not in his
+   face" (the HEAD line ends in the face): in look C the numbers sit on the figure as in his C mock; if any pointer line stays,
+   it ends BESIDE the body part, never on it.
+3. "some better gauges here maybe instead of text" (STAMINA 30 of 31 / GUARD 6 of 6): gauges as in the C mock (pips / bars that
+   tween, S-rule animated meters), the number small beside.
+4. (-06, the .exe lead chevrons across the ring) "arrow colour matches fighters ? can the arrows be replaced with like a punch
+   thrown to the direction ? it looks cheap effects": no chevron arrows; the lead is shown by a short punch-thrust effect in
+   the leading fighter's colour toward the other man, BEHIND the men (S596 rule), plus the YOUR LEAD ribbon of look C.
+The web page (phase 1) already has numbers on the figure and stamina pips; check it against 1-4 too and fix what remains
+in fight4_hud.js only AFTER NARRATE2 has committed (it owns the file now).
+
 ## OWNED FILES
 Phase 1 (web, now): proto/twohands/fight4.html, fight4_hud.js, fight4_layers.js (layout numbers only), version.js,
 proto/twohands/img/cards_b/ (new: the look-B paintings copied from assets/fight4/cards_b as .webp), proto/twohands/img/holo/

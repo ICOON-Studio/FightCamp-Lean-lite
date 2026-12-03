@@ -10,6 +10,10 @@
       A bout as the ring drew it (tests/fight4_flow_check.gd writes the trace): guard frames and waits between two
       punches of one combination, and the biggest jump between two drawn pictures (px on the 1920x1080 screen): the
       silhouette of the men, robust Hausdorff (99.5th percentile) between consecutive drawn states.
+  python tools/exchflow_frames.py trades <trades.json> [--set men|women|both] [--json out.json]
+      EXCHFLOW2: the same glove check on the COMPOSED trade scenes (tools/exchflow_trades.gd dumps every one the screen can
+      make): each step's two layers placed at their dx, each man's pixels over the other man's head; a step after his own
+      punch's contact that covers more than at the contact by MARGIN px (and MIN_PX) is an offender. Prints TRADES_HEADS.
 """
 import argparse
 import json
@@ -95,9 +99,46 @@ def heads(sets):
     return res
 
 
+PXM_IMG = 243.88 / 768.0   # px a metre per px of picture width (the ring's AXIS_PX / 768)
+
+
+def placed(p, dx):
+    a = alpha(p)
+    sh = int(round(dx * PXM_IMG * a.shape[1]))   # the ring flips the picture: +dx moves the man toward the picture's right
+    out = np.zeros_like(a)
+    if sh >= 0:
+        out[:, sh:] = a[:, :a.shape[1] - sh]
+    else:
+        out[:, :sh] = a[:, -sh:]
+    return out
+
+
+def trades(path, sets):
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    res = []
+    for s in sets:
+        L = SETS[s] / "layers"
+        for P in data.get(s, []):
+            st = [x for x in P["steps"] if not x[5]]
+            for me, t_c in (("blue", P["ta"]), ("red", P["tb"])):
+                cov, ts = [], []
+                for fb, db, fr, dr, t, _tail in st:
+                    b, r = placed(L / fb, db), placed(L / fr, dr)
+                    cov.append(cover(b, r) if me == "blue" else cover(r, b))
+                    ts.append(t)
+                if not cov:
+                    continue
+                k = min(range(len(ts)), key=lambda i: abs(ts[i] - t_c))
+                c = cov[k]
+                bad = [i for i, v in enumerate(cov) if i > k and v >= MIN_PX and v > c + MARGIN]
+                res.append({"set": s, "plan": "%s + %s d%d" % (P["a"], P["b"], P["d"]), "me": me, "contact": k, "at_contact": c,
+                            "cover": cov, "bad": bad})
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["heads", "trace"])
+    ap.add_argument("mode", choices=["heads", "trace", "trades"])
     ap.add_argument("path", nargs="?")
     ap.add_argument("--set", default="both")
     ap.add_argument("--json")
@@ -110,6 +151,17 @@ def main():
             print("OFFENDER %s %s contact=%d at_contact=%d bad=%s cover=%s" % (x["set"], x["run"], x["contact"], x["at_contact"],
                   ",".join("%d:%d" % (k, x["cover"][k]) for k in x["bad"]), x["cover"]))
         print("HEADS set=%s runs=%d offenders=%d" % (a.set, len(res), len(off)))
+        if a.json:
+            Path(a.json).write_text(json.dumps(res, indent=1), encoding="utf-8")
+        return 0
+    if a.mode == "trades":
+        sets = ["men", "women"] if a.set == "both" else [a.set]
+        res = trades(a.path, sets)
+        off = [x for x in res if x["bad"]]
+        for x in off:
+            print("OFFENDER %s %s %s contact=%d at_contact=%d bad=%s" % (x["set"], x["plan"], x["me"], x["contact"], x["at_contact"],
+                  ",".join("%d:%d" % (k, x["cover"][k]) for k in x["bad"])))
+        print("TRADES_HEADS set=%s takes=%d offenders=%d" % (a.set, len(res), len(off)))
         if a.json:
             Path(a.json).write_text(json.dumps(res, indent=1), encoding="utf-8")
         return 0

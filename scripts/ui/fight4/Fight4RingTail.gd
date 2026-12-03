@@ -65,44 +65,29 @@ static func gap(path: String, side: String, d: int) -> int:
 	return best
 
 
-## cout: a pair run is played up to the frame (two or more after its contact) nearest the guard of both men - the next punch
-## of the combination starts from there; returns the frame count to play
+## cout: the next punch of a combination starts while this one is still coming back (EXCHFLOW2, critic: "the thrower goes
+## all the way back to his guard pose before the next punch starts"): a pair run is played up to the frame RETRACT of the
+## way from its contact back to its last frame (at least two after the contact); returns the frame count to play
+const RETRACT := 0.55
+
+
 static func cut_pair(run: String, contact: int, n: int, d: int) -> int:
-	var key := "cut|%s|%d|%d" % [run, n, d]
-	if _masks.has(key):
-		return _masks[key]
-	var g := "blue_guard_bob" + Lay.sfx(d)
-	var gs: Array = Set.frames(g) if Set.runs().has(g) else []
-	var fs: Array = Set.frames(run)
-	var best := n
-	var bd := 1 << 20
-	for j in range(maxi(1, contact + 2), mini(n, fs.size())):
-		var dj := 1 << 20
-		for f in gs:
-			dj = mini(dj, diff(mask(Set.dir() + str(fs[j]), true), mask(Set.dir() + str(f), true)))
-		if dj <= bd:   # ties: the later frame (more of the reaction)
-			bd = dj
-			best = j + 1
-	_masks[key] = best
-	return best
+	var last := mini(n, Set.frames(run).size()) - 1
+	if contact < 0 or last <= contact + 2:
+		return n
+	return mini(n, contact + maxi(2, int(round(RETRACT * float(last - contact)))) + 1)
 
 
-## cout: the same for a plan - the step count to play (the steps after the contact, nearest the guard)
+## cout: the same for a plan - the step count to play
 static func cut_plan(S: Array, d: int) -> int:
 	var c := -1
 	for k in S.size():
 		if S[k].has("contact") or (c < 0 and S[k].has("t") and float(S[k].t) >= 0.0):
 			c = k
-	if c < 0:
+	var last := S.size() - 1
+	if c < 0 or last <= c + 2:
 		return S.size()
-	var best := S.size()
-	var bd := 1 << 20
-	for k in range(c + 2, S.size()):
-		var dk := gap(Set.ld_dir() + str(S[k].blue.file), "blue", d) + gap(Set.ld_dir() + str(S[k].red.file), "red", d)
-		if dk <= bd:
-			bd = dk
-			best = k + 1
-	return best
+	return mini(S.size(), c + maxi(2, int(round(RETRACT * float(last - c)))) + 1)
 
 
 ## the man hit walks back through his own reaction, played backward to his contact pose while it brings him no farther from
@@ -118,11 +103,17 @@ static func back_path(file: String, side: String, d: int) -> Array:
 	var out: Array = []
 	var g := gap(Set.ld_dir() + file, side, d)
 	var j := k - 1
-	while j >= int(r.contact) and out.size() < 4:   # a frame farther from the guard (the fold's peak) is stepped over
+	var skipped := 0
+	while j >= int(r.contact) and out.size() < 4:   # a frame farther from the guard (the fold's peak) is stepped over ...
 		var gj := gap(Set.ld_dir() + str(r.files[j]), side, d)
 		if gj <= g + 2:
 			out.append([str(r.files[j]), float(r.root[j]) - float(r.root[k])])
 			g = gj
+			skipped = 0
+		else:
+			skipped += 1
+			if skipped > 1:   # EXCHFLOW2: ... one frame at most (9 -> 5 in one picture was a 54 px cut): the guard tail goes on
+				break
 		j -= 1
 	return out
 
@@ -199,6 +190,78 @@ static func _root_of(file: String) -> float:
 	return float(r.root[int(m.get_string(2))]) if not r.is_empty() else 0.0
 
 
+## EXCHFLOW2 (S596, EXCHFLOW1 s2 (a): "the man hit is mid-reaction at the cut and in guard on the next run's frame 1", 55-77 px):
+## the next punch of a combination meets a man STILL RECOILING - before the contact his own reaction plays on backward (back_path,
+## the walk home's own frames) from where the last picture left him, the gap to the new picture's spot carried out x0.5 a step.
+## prev: the last drawn step {blue, red, pos, hit}; S: the new scene's steps (changed in place); c: S's contact step
+static func carry_in(prev: Dictionary, S: Array, c: int, d: int) -> void:
+	var side := str(prev.get("hit", ""))
+	if side == "" or not prev.has(side) or not prev.has("pos") or S.is_empty() or c <= 0 or c >= S.size():
+		return
+	var path := back_path(str(prev[side].file), side, d)
+	var at: float = float(prev.pos[side])
+	# how many pictures of his reaction: the count whose biggest change of pose (the silhouettes, prev -> ... -> the contact
+	# picture) is smallest. More than the wind-up's c steps: the wind-up's pictures are shared out over them, the same time in
+	# all (a short wind-up still meets him coming back, in more pictures). Ties: no extra pictures, then more of his reaction.
+	var best := 0
+	var bd := 1 << 30
+	for s in range(0, path.size() + 1):
+		var seq: Array = [str(prev[side].file)]
+		for j in s:
+			seq.append(str(path[j][0]))
+		for j in range(s, c + 1):
+			seq.append(str(S[j][side].file))
+		if s > c:
+			seq.append(str(S[c][side].file))
+		var worst := 0
+		for j in range(1, seq.size()):
+			worst = maxi(worst, diff(mask(Set.ld_dir() + str(seq[j - 1])), mask(Set.ld_dir() + str(seq[j]))))
+		if worst < bd or (worst == bd and (s <= c or best > c) and not (best <= c and s > c)):
+			bd = worst
+			best = s
+	var m := maxi(c, best)
+	var head: Array = []
+	var off := 0.0
+	for j in m:
+		var s: Dictionary = (S[int(floor(float(j) * c / m))] as Dictionary).duplicate(true)
+		if m > c:
+			s.hold = 75.0 * c / m
+		var want: float
+		var file: String
+		var root: float
+		if j < best:
+			file = str(path[j][0])
+			root = _root_of(file)
+			want = at + float(path[j][1])
+			off = want - float(s.pos[side])
+		else:
+			file = str(s[side].file)
+			root = float(s.pos[side]) - float(s[side].dx)
+			off *= 0.5
+			want = float(s.pos[side]) + off
+		s[side] = {"file": file, "dx": want - root}
+		s.pos[side] = want
+		head.append(s)
+	var rest := S.slice(c)
+	S.clear()
+	S.append_array(head + rest)
+
+
+## a pair run's frames a..b-1 (slid by m(i)) as plan steps from its one-man layers, contact marked; [] when a layer is missing
+static func pair_steps(run: String, real: String, a: int, b: int, slide: Callable) -> Array:
+	var out: Array = []
+	var c := int(Set.runs()[run][1]) if Set.runs().has(run) else -1
+	for i in range(a, b):
+		var st := from_pair(real, i, float(slide.call(i)))
+		if st.is_empty():
+			return []
+		st.k = i
+		if i == c:
+			st.contact = 1
+		out.append(st)
+	return out
+
+
 ## who is in front in a plan step (the take's own order), "" when the two takes disagree or say nothing
 static func front(s: Dictionary) -> String:
 	var fa := Lay.front_of(s.blue.file)
@@ -241,4 +304,6 @@ static func from_pair(run: String, k: int, m: float) -> Dictionary:
 			return {}
 		var i := mini(k, r.files.size() - 1)
 		st[side] = {"file": r.files[i], "dx": float(pos[side]) - float(r.root[i])}
+	if run.contains("_landed") or run.contains("_ko"):   # EXCHFLOW2: the man hit (carry_in plays his reaction on)
+		st.hit = "red" if run.begins_with("blue_") else "blue"
 	return st
