@@ -287,8 +287,9 @@
    "seat": "claude console",
    "started": "2026-12-03T08:29",
    "eta": "~2.5 h",
-   "status": "running",
-   "brief": "ops/research/TASK_THINKLIFE4.md"
+   "status": "landed",
+   "brief": "ops/research/TASK_THINKLIFE4.md",
+   "note": "idle 5 / feet 4 (bar 7 / 6): takes credited, travel + scheduling left -> THINKLIFE5 after EXCHFLOW1"
   },
   "SETUP3": {
    "title": "Setting up moves (the mark), round 3: measured against a no-habit control, then a bigger payoff",
@@ -321,6 +322,14 @@
    "started": "2026-12-03T10:15",
    "eta": "2.5 h",
    "tab": "c45"
+  },
+  "TURNAP1": {
+   "title": "Owner's turn idea: one card at a time with action points, bank up to 2 turns, a correct read steals the lead - probe + greybox page",
+   "seat": "claude-console",
+   "status": "running",
+   "started": "2026-12-03T10:54",
+   "eta": "2 h",
+   "tab": "c47"
   }
  },
  "codex_budget": {

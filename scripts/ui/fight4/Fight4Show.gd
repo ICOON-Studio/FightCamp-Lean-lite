@@ -99,10 +99,20 @@ func punch(e: Dictionary, nx: Dictionary, L: Array, i: int) -> void:
 		done = true
 		await _knockdown(e, d, not (Beats.has(nx, "end") or (i + 2 < L.size() and Beats.has(L[i + 2], "end"))))
 	if not done:
-		ring.cues.append(scr.sound.punch_cb(e, out))   # GODOTFIGHT3: the punch sounds at its contact frame
+		ring.cues.append(cue(e, out))   # GODOTFIGHT3: the punch sounds at its contact frame
 		await ring.play_scene([{"r": Ring.run_for(col(e.k), Ring.FAM[e.id], out, d)}])
 	crit_shown = e.res == "crit" and out != "ko"
-	if crit_shown:
+
+
+## THINKLIFE4 (the frame critic, THINKLIFE3 films: "a hit burst at ~17.0 s ... a second after the last punch while both stand
+## still in guard"): the CRITICAL moment played after the scene had ended, over the men already back in their wait. It now
+## goes with the punch's own sound, on the frame the punch lands (Fight4Ring.cues).
+func cue(e: Dictionary, out: String) -> Callable:
+	var cb: Callable = scr.sound.punch_cb(e, out)
+	if e.res != "crit" or out == "ko":
+		return cb
+	return func() -> void:
+		cb.call()
 		fx.moment("crit")
 		scr.sound.crit()
 
@@ -122,8 +132,8 @@ func _trade(e: Dictionary, nx: Dictionary, d: int, nn: Dictionary) -> bool:
 		why.append("trade %s + %s: %s" % [A.run, B.run, P.miss])
 		return false
 	stats.trades += 1
-	ring.cues.append(scr.sound.punch_cb(e, out_a))
-	ring.cues.append(scr.sound.punch_cb(nx, out_b))
+	ring.cues.append(cue(e, out_a))
+	ring.cues.append(cue(nx, out_b))
 	await ring.play_plan(P, str(B.side if (A.has("react") and not B.has("react")) else A.side), true)   # the man whose punch landed is in front
 	return true
 
@@ -137,7 +147,7 @@ func _answer(e: Dictionary, d: int, out: String) -> bool:
 		why.append("%s v %s: %s" % [att.run, ans, P.miss])
 		return false
 	stats.answers += 1
-	ring.cues.append(scr.sound.punch_cb(e, out))
+	ring.cues.append(cue(e, out))
 	await ring.play_plan(P, str(att.side), false)
 	return true
 

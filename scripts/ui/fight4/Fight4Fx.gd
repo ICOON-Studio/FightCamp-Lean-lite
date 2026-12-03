@@ -26,6 +26,7 @@ var ring: Control
 var hud
 var pace := 1.0
 var played := {}
+var played_at := {}   # THINKLIFE4: kind -> the process frame it last played (tests/fight4_life_check.gd: no burst after a scene)
 var _tab_pos = null
 var _tab_tw: Tween
 
@@ -49,6 +50,7 @@ func moment(kind: String, opt: Dictionary = {}) -> void:
 	if not M.has(kind):
 		return
 	played[kind] = int(played.get(kind, 0)) + 1
+	played_at[kind] = Engine.get_process_frames()
 	if pace <= 0.0:
 		return
 	var m: Dictionary = M[kind]

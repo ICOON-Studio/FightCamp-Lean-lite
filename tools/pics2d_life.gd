@@ -21,7 +21,10 @@ const TAKES := {
 	"jabfeint": ["pro_left_jab_b", 0.12, "feint", [0.0, 0.06, 0.12, 0.19, 0.27, 0.37]],
 	"crossfeint": ["pro_right_cross", 0.15, "feint", [0.0, 0.07, 0.15, 0.22, 0.30, 0.40]],
 	"bodyfeint": ["pro_body_shot", 0.24, "feint", [0.0, 0.08, 0.16, 0.24, 0.32, 0.42, 0.52]],
-	"level": ["pro_quick_weave", 0.22, "feint", [0.0, 0.08, 0.16, 0.22, 0.30, 0.40, 0.50]],
+	# THINKLIFE4 round 3 (critic, r2: the pressure fighter "leans back with both gloves high, as if slipping a punch nobody threw
+	# ... a stalker should sink and come forward"): the level change is now the rig's own - the guard held, the knees bend and
+	# the chin tucks, out and home (LEVEL_RIG); the weave clip is no longer used for it
+	"level": ["", 0.0, "rig", [0.0, 0.07, 0.14, 0.21, 0.28, 0.36, 0.44, 0.52]],
 	"fidget2": ["pro_idle_fidget_v2", 0.0, "fidget", [0.0, 0.08, 0.16, 0.24, 0.32, 0.40, 0.48, 0.56, 0.64, 0.72, 0.84, 0.96]],
 	"fidget7": ["pro_idle_fidget_v7", 0.0, "fidget", [0.0, 0.09, 0.18, 0.27, 0.36, 0.45, 0.54, 0.63, 0.72, 0.81, 0.90, 0.99, 1.08, 1.2, 1.32]],
 	"fidget3": ["pro_idle_fidget_v3", 0.0, "fidget", [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.92, 2.04]],
@@ -48,120 +51,72 @@ const STEPRUNS := {
 ## carried across the ring line (toward or away from the camera) by the share of the take's own hip travel; sider starts
 ## where sidel ended, so the pair brings him home. row -> [take, starts where this take ended (or "")]
 const SIDERUNS := {"sidel": ["st_l_m", ""], "sider": ["st_r_m", "st_l_m"]}
-## the rhythm loops: cycle s, pictures, and the wave of each part over one cycle p = 0..TAU (metres / degrees):
-## up = the hips rise onto the toes, dip = the knees bend, heel = the heels lift (the toes stay), sway = forward (+) / back,
-## roll = the shoulders turn, nod = the head tips forward. Numbers: a bounce on the toes ~2 a second (the brief; GuardLife
-## TEMPO 0.93-1.08 of a 2 s guard loop), 2-4 cm of height (BOB_DIP 2.6 cm read as "barely moving" on the first strips).
+## THINKLIFE4 (S596, the frame critic on THINKLIFE3's six rounds, feet and ground 3/10 every round: "feet planted for seconds
+## with only the hips swaying", "no heel ever lifts", "the out-fighter is never on his toes", "every move returns to the same
+## key pose"): each loop is now SEVERAL beats long, its waves on the whole loop's phase P (0..TAU over the loop, so it closes),
+## the feet worked by tools/pics2d_life_rig.gd (heels rolled about the ball, each foot its own):
+##   hop - the out-fighter ON HIS TOES the whole time: both heels up (lead 4, rear 5 cm; the body rises with them) and 2.5 cm more, ~2.2 bounces
+##     a second, the knees giving on each landing, the weight drifting front to back once a loop (the light foot's heel
+##     higher), each bounce its own size (the critic: "a toe bounce at 1.6-2.2 Hz, heels off the canvas most of the time").
+##   stalk - the pressure fighter flat-footed, the weight ROCKING front to back 7 cm: the rear heel peels up 5 cm as the
+##     weight goes forward (the toe stays), the lead heel 1.5 cm as it comes back, the knees bending more at each end; two
+##     rocks a loop, the second smaller ("a front-to-back rock of 1.2-1.8 s ... the knee bend changing a few pixels").
+##   sit - the counter-puncher sitting on his back foot, the lead heel light (1.5 cm), breathing; two breaths a loop.
+## Each base loop has a second take (row + "2", JITTER): the guard a little higher or lower, the head turned, the hips off -
+## the offset rises from nothing at the loop's first picture and goes back to nothing at its end (no pop), so no two
+## cycles look the same and the plain guard shows only at the seams ("no two beats start on the same picture").
+## (THINKLIFE4 round 2: see the note under LOOPS - the loops are short again.)
+## keys: cycle s (the whole loop), n pictures, beats (bounces / rocks / breaths in it), up = hips rise on the toes,
+## dip = knees give, heel = [lead, rear] heels up all the time, bounce = heel lift on each bounce, sway = the rock forward (+)
+## or sit back (-), shift = the weight's slow drift front to back once a loop, rear_up / lead_up = a heel lifting with the rock,
+## roll = shoulders turn, nod = head tips, drop = the lead hand hangs (tired), amp = each beat's own size.
 const LOOPS := {
-	# THINKLIFE3 (the frame critic on THINKLIFE2's film: "no bounce, rocking or breathing can be seen", "a few pixels of torso
-	# sway"): at the ring's scale (~150 px a metre on a 1920 screen) 3 cm is 4-5 px. Bigger where the gate allows: the hop's
-	# hips 4.5 cm, the stalk's rock 7 cm, the breath deeper; the toes stay inside TOE_M, the head inside HEAD_M.
-	"hop": {"cycle": 0.46, "n": 10, "up": 0.045, "dip": 0.035, "heel": 0.035, "sway": 0.02, "roll": 4.0, "nod": 2.5},
-	"stalk": {"cycle": 1.0, "n": 16, "up": 0.0, "dip": 0.025, "heel": 0.0, "sway": 0.07, "roll": 6.0, "nod": 3.5},
-	"sit": {"cycle": 1.5, "n": 12, "up": 0.0, "dip": 0.022, "heel": 0.0, "sway": -0.02, "roll": 3.0, "nod": -3.5},
+	"hop": {"cycle": 0.92, "n": 20, "beats": 2, "up": 0.026, "dip": 0.038, "heel": [0.022, 0.05], "bounce": 0.02, "sway": 0.015,
+		"shift": 0.03, "roll": 4.0, "nod": 2.5, "amp": [1.0, 0.8]},
+	"stalk": {"cycle": 1.0, "n": 16, "beats": 1, "dip": 0.02, "knee": 0.015, "sway": 0.07, "rear_up": 0.05, "lead_up": 0.018,
+		"roll": 6.0, "nod": 3.5},
+	"sit": {"cycle": 1.5, "n": 12, "beats": 1, "dip": 0.022, "sway": -0.02, "heel": [0.015, 0.0], "bounce": 0.006,
+		"roll": 3.0, "nod": -3.5},
 	# THINKLIFE2 (the brief: "tired men slow to ~1.2 bounces a second and drop the lead hand a little"): drop = rad the lead
 	# upper arm hangs lower (~0.2 rad = the glove ~9 cm down), breathing deeper
-	"hopt": {"cycle": 0.83, "n": 14, "up": 0.018, "dip": 0.028, "heel": 0.02, "sway": 0.012, "roll": 2.5, "nod": 2.0, "drop": 0.28},
-	"stalkt": {"cycle": 1.4, "n": 16, "up": 0.0, "dip": 0.022, "heel": 0.0, "sway": 0.035, "roll": 3.5, "nod": 2.5, "drop": 0.28},
-	"sitt": {"cycle": 1.9, "n": 14, "up": 0.0, "dip": 0.024, "heel": 0.0, "sway": -0.015, "roll": 2.0, "nod": -3.0, "drop": 0.28},
+	"hopt": {"cycle": 0.83, "n": 14, "beats": 1, "up": 0.012, "dip": 0.028, "heel": [0.015, 0.025], "bounce": 0.012,
+		"sway": 0.012, "roll": 2.5, "nod": 2.0, "drop": 0.28},
+	"stalkt": {"cycle": 1.4, "n": 16, "beats": 1, "dip": 0.022, "knee": 0.01, "sway": 0.035, "rear_up": 0.025, "lead_up": 0.0,
+		"roll": 3.5, "nod": 2.5, "drop": 0.28},
+	"sitt": {"cycle": 1.9, "n": 14, "beats": 1, "dip": 0.024, "sway": -0.015, "heel": [0.01, 0.0], "bounce": 0.004,
+		"roll": 2.0, "nod": -3.0, "drop": 0.28},
 }
-## S596 video critic on the first loops (6 / 8 / 8 pictures, hop 2.2 cm): "a 3-pose ping-pong bounce", "~7 updates a second read
-## as stutter", "head, torso, hips and gloves move as one rigid brick", "no heel lift": more pictures a cycle (10 / 16 / 12, 20-24
-## a second at the page's pace), a bigger hop with the heels up 3.5 cm, and the chest and head a little behind the hips (LAG).
-const LAG := 0.6   # rad of the cycle the shoulders and head trail the hips
-const TOE_M := 0.025     # bar: a toe this near where the guard has it (the feet are pinned; a heel lift rolls the ball of the foot
-                         # about the ankle: 1.8 cm at a 3 cm lift, 2.4 cm at the 3.5 cm the critic's "no heel lift" asked for -
-                         # ~5 px at the ring's scale)
-const HEAD_M := 0.09     # bar: the head inside this of the guard's (a rhythm, not a duck)
+## the loops stay about as long as THINKLIFE1-3's cycles (hop 2 bounces 0.92 s, stalk one rock 1.0 s, sit one breath 1.5 s):
+## the plan (Fight4Life) changes over between two loops, so its timing (stays, follows, answers) is the one the critics
+## scored. Round 1 tried 3-bounce / 2-rock loops (1.4-3 s): a man staying or following then held whole long loops and the
+## lone moves fell to 3 a minute, the answers to 1 (tests/fight4_life_check.gd reacts) - so the variety comes from the
+## second takes, not from long loops. The heels' standing lift eases in and out at the seam (HEEL_EASE of the loop), so the
+## guard picture a move starts from meets the loop with no heel pop.
+const HEEL_EASE := 0.18
+## the second take of each base loop: [hips forward m, hips down m, head turn deg, lead drop rad, rear drop rad, size] at the
+## top of the envelope (0.5 (1 - cos P)); the first take gets the BASE_JITTER the other way round
+const JITTER := {"hop": [0.02, 0.012, 5.0, 0.10, -0.06, 0.8], "stalk": [-0.025, -0.008, -4.0, -0.08, 0.06, 0.7], "sit": [0.015, 0.015, 6.0, 0.12, -0.05, 1.2]}
+const BASE_JITTER := {"hop": [-0.012, -0.006, -3.0, -0.06, 0.04, 1.0], "stalk": [0.015, 0.01, 3.0, 0.06, -0.04, 1.0], "sit": [-0.01, -0.008, -4.0, -0.07, 0.04, 1.0]}
+const LAG := 0.6   # rad of a beat the shoulders and head trail the hips
+const TOE_M := 0.02      # bar: a toe this near where the guard has it (the heels roll about the ball now: the toe stays)
+const HEAD_M := 0.10     # bar: the head inside this of the guard's (a rhythm, not a duck)
+## THINKLIFE4: the boots held on the canvas in the takes and steps (tools/pics2d_life_rig.gd pin). The critic: "lift <= 6-10 px
+## for <= 0.15 s, then plant", "a boot never floats 30-50 px over its shadow". At the ring's scale (152 px a metre in the 480 px
+## pictures, ~200 px a metre on the 960 px stills) 1.2 cm is 2 px, 3 cm 6 px. [cap m, plant the rear foot, rear glove at the
+## chin, knees bent m]. Feints and the paw: the front foot slides, the rear one stays, one hand works ("a real paw moves only
+## the lead hand while the rear glove stays at the chin"). Steps: a low glide, the knees bent ("the rear leg locked straight
+## reads as a lunge").
+const PIN := {"paw": [0.012, true, true, 0.012], "jabfeint": [0.012, true, true, 0.012], "level": [0.012, true, true, 0.0],
+	"crossfeint": [0.015, false, false, 0.01], "bodyfeint": [0.015, true, true, 0.01], "fidget2": [0.015, false, false, 0.0],
+	"fidget3": [0.015, false, false, 0.0], "fidget7": [0.015, false, false, 0.0], "weave_l": [0.015, false, false, 0.0],
+	"weave_r": [0.015, false, false, 0.0], "flinch": [0.015, true, false, 0.0], "pull": [0.015, true, false, 0.0]}
+const STEP_PIN := [0.03, false, false, 0.018]
+## the rig's level change: at the bottom (t = half of 0.52 s) hips down m, chin tucked deg, shoulders turned deg
+const LEVEL_RIG := [0.07, 9.0, 5.0]
+const LIFT_BAR := 0.005   # m over the cap the gate allows (the solve's own slack)
 
 
-class Life extends Bob:
-	var heel := 0.0          # m the heels lift (the toes stay)
-	var roll := 0.0          # rad the chest turns about the up axis
-	var nod := 0.0           # rad the neck tips forward
-	var fwd := Vector3.ZERO  # world, his forward
-	var chest := -1
-	var neck := -1
-	var toes: Array = []     # [left, right] toe bones (-1 none)
-	var drop := 0.0          # THINKLIFE2: rad the lead upper arm hangs lower (tired)
-	var arm := [-1, -1]      # [LeftUpperArm, LeftLowerArm]
-
-	func _process_modification() -> void:
-		var skel := get_skeleton()
-		if skel == null or hips < 0:
-			return
-		var xf := skel.global_transform
-		if dip != 0.0 or sway != Vector3.ZERO or heel != 0.0:
-			var ankles: Array = legs.map(func(ids): return skel.get_bone_global_pose(ids[2]).origin)
-			var up_s := (xf.basis.inverse() * Vector3.UP)
-			var move := xf.basis.inverse() * (Vector3(0.0, -dip, 0.0) + sway)
-			var parent := skel.get_bone_parent(hips)
-			var pb := skel.get_bone_global_pose(parent).basis if parent >= 0 else Basis.IDENTITY
-			skel.set_bone_pose_position(hips, skel.get_bone_pose_position(hips) + pb.inverse() * move)
-			for i in legs.size():
-				var lift := Quaternion.IDENTITY
-				if heel > 0.0 and int(toes[i]) >= 0:   # the foot turns about its ankle so the toe stays where it stood
-					var was: Vector3 = skel.get_bone_global_pose(toes[i]).origin - (ankles[i] as Vector3)
-					var want: Vector3 = was - up_s * heel
-					lift = Quaternion(was.normalized(), want.normalized())
-				_reach2(skel, legs[i], (ankles[i] as Vector3) + up_s * heel, lift)
-		var fwd_s := (xf.basis.inverse() * fwd).normalized() if fwd != Vector3.ZERO else Vector3.ZERO
-		var up_n := (xf.basis.inverse() * Vector3.UP).normalized()
-		if roll != 0.0 and chest >= 0:
-			_turn(skel, chest, up_n, roll)
-		if nod != 0.0 and neck >= 0 and fwd_s != Vector3.ZERO:
-			_turn(skel, neck, fwd_s.cross(up_n).normalized(), -nod)
-		if drop != 0.0 and int(arm[0]) >= 0 and int(arm[1]) >= 0:   # the upper arm turned toward straight down
-			var dir := (skel.get_bone_global_pose(arm[1]).origin - skel.get_bone_global_pose(arm[0]).origin).normalized()
-			var ax := dir.cross(-up_n)
-			if ax.length() > 1e-4:
-				_turn(skel, arm[0], ax.normalized(), drop)
-		seen = [xf * skel.get_bone_global_pose(head).origin, xf * skel.get_bone_global_pose(toes[0] if int(toes[0]) >= 0 else legs[0][2]).origin,
-			xf * skel.get_bone_global_pose(toes[1] if int(toes[1]) >= 0 else legs[1][2]).origin]
-
-	## Bob._reach with the foot's global turn changed by `lift` (computed here: the skeleton's global poses read stale
-	## between two sets inside a modifier, so nothing is read back after a set)
-	func _reach2(skel: Skeleton3D, ids: Array, target: Vector3, lift: Quaternion) -> void:
-		var hg := skel.get_bone_global_pose(ids[0])
-		var kg := skel.get_bone_global_pose(ids[1])
-		var ag := skel.get_bone_global_pose(ids[2])
-		var h := hg.origin
-		var k := kg.origin
-		var a := ag.origin
-		var l1 := (k - h).length()
-		var l2 := (a - k).length()
-		var to := target - h
-		if l1 < 1e-5 or l2 < 1e-5 or to.length() < 1e-5:
-			return
-		var d := clampf(to.length(), absf(l1 - l2) + 1e-3, (l1 + l2) * 0.999)
-		var dir := to.normalized()
-		var n := (k - h).cross(a - h)
-		if n.length() < 1e-6:
-			n = hg.basis.x
-		n = n.normalized()
-		var perp := n.cross(dir).normalized()
-		if (k - h).dot(perp) < 0.0:
-			perp = -perp
-		var ca := clampf((l1 * l1 + d * d - l2 * l2) / (2.0 * l1 * d), -1.0, 1.0)
-		var k2 := h + (dir * ca + perp * sqrt(1.0 - ca * ca)) * l1
-		var t2 := h + dir * d
-		var foot := lift * ag.basis.get_rotation_quaternion()
-		var turn := Quaternion((k - h).normalized(), (k2 - h).normalized())
-		var q1 := turn * hg.basis.get_rotation_quaternion()
-		var shin := (turn * (a - k)).normalized()
-		var q2 := Quaternion(shin, (t2 - k2).normalized()) * turn * kg.basis.get_rotation_quaternion()
-		var parent := skel.get_bone_parent(ids[0])
-		var qp := skel.get_bone_global_pose(parent).basis.get_rotation_quaternion() if parent >= 0 else Quaternion.IDENTITY
-		skel.set_bone_pose_rotation(ids[0], (qp.inverse() * q1).normalized())
-		skel.set_bone_pose_rotation(ids[1], (q1.inverse() * q2).normalized())
-		skel.set_bone_pose_rotation(ids[2], (q2.inverse() * foot).normalized())
-
-	func _turn(skel: Skeleton3D, bone: int, axis: Vector3, ang: float) -> void:
-		var g := skel.get_bone_global_pose(bone).basis.get_rotation_quaternion()
-		var parent := skel.get_bone_parent(bone)
-		var qp := skel.get_bone_global_pose(parent).basis.get_rotation_quaternion() if parent >= 0 else Quaternion.IDENTITY
-		skel.set_bone_pose_rotation(bone, (qp.inverse() * Quaternion(axis, ang) * g).normalized())
-
+const LifeRig := preload("res://tools/pics2d_life_rig.gd")
 
 var lifes: Array = []
 
@@ -185,21 +140,24 @@ func _run() -> void:
 				solo_sv.append([v, c])
 	for i in 2:
 		var skel: Skeleton3D = stage.boxers[i]["skel"]
-		var b := Life.new()
+		var b = LifeRig.new()
 		b.name = "ThinkLife"
 		b.hips = skel.find_bone("Hips")
 		b.head = skel.find_bone("Head")
 		b.chest = skel.find_bone("Chest")
 		b.neck = skel.find_bone("Neck")
 		b.toes = [skel.find_bone("LeftToes"), skel.find_bone("RightToes")]
-		b.arm = [skel.find_bone("LeftUpperArm"), skel.find_bone("LeftLowerArm")]
+		b.arms = [[skel.find_bone("LeftUpperArm"), skel.find_bone("LeftLowerArm")], [skel.find_bone("RightUpperArm"), skel.find_bone("RightLowerArm")]]
+		b.rear_arm = ["RightShoulder", "RightUpperArm", "RightLowerArm", "RightHand"].map(func(n): return skel.find_bone(n))
 		for leg in [["LeftUpperLeg", "LeftLowerLeg", "LeftFoot"], ["RightUpperLeg", "RightLowerLeg", "RightFoot"]]:
 			b.legs.append((leg as Array).map(func(n): return skel.find_bone(str(n))))
 		skel.add_child(b)
 		lifes.append(b)
 	for key in LOOPS:
 		if _want("life_" + str(key)):
-			await _loop_run(str(key), "life_" + str(key))
+			await _loop_run(str(key), "life_" + str(key), BASE_JITTER.get(key, []))
+		if JITTER.has(key) and _want("life_" + str(key) + "2"):
+			await _loop_run(str(key), "life_" + str(key) + "2", JITTER[key])
 	for key in TAKES:
 		if _want("life_" + str(key)):
 			await _take_run(str(key), "life_" + str(key))
@@ -214,35 +172,66 @@ func _run() -> void:
 
 func _life_off() -> void:
 	for b in lifes:
-		b.dip = 0.0
-		b.sway = Vector3.ZERO
-		b.heel = 0.0
-		b.roll = 0.0
-		b.nod = 0.0
-		b.drop = 0.0
+		b.off()
 
 
-## one rhythm picture at time t: each man the same wave (each is cut into his own layer; the ring sets the phases)
-func _life_at(L: Dictionary, t: float) -> void:
-	var p := TAU * t / float(L.cycle)
+## one rhythm picture at time t: each man the same wave (each is cut into his own layer; the ring sets the phases).
+## jit: [hips forward, hips down, head turn deg, lead drop, rear drop] at the top of the loop's envelope.
+func _life_at(L: Dictionary, t: float, jit: Array = []) -> void:
+	var P := TAU * t / float(L.cycle)
+	var nb := int(L.get("beats", 1))
+	var amps: Array = L.get("amp", [1.0])
+	var k := clampi(int(floor(t / float(L.cycle) * nb)), 0, nb - 1)
+	var p := P * nb                      # the beat's own phase
+	var sz: float = float(jit[5]) if jit.size() >= 6 else 1.0
+	var A: float = float(amps[k % amps.size()]) * sz
+	var A2: float = float(amps[(k + 1) % amps.size()]) * sz
+	var bt := fposmod(p, TAU) / TAU      # how far into this beat: its size eases to the next beat's
+	A = lerpf(A, A2, smoothstep(0.7, 1.0, bt))
+	var s := sin(p)
+	var c := 0.5 * (1.0 - cos(p))
+	var env := 0.5 * (1.0 - cos(P))      # 0 at the loop's seam, 1 half way: the jitter
+	var u := t / float(L.cycle)
+	var ease := smoothstep(0.0, HEEL_EASE, u) * smoothstep(1.0, 1.0 - HEEL_EASE, u)   # the standing heel lift, 0 at the seam
+	var hp: Array = L.get("heel", [0.0, 0.0])
 	for i in 2:
-		var b: Life = lifes[i]
+		var b = lifes[i]
 		b.fwd = (_node(i).global_transform.basis.z * Vector3(1, 0, 1)).normalized()
-		var s := sin(p)
-		var c := 0.5 * (1.0 - cos(p))
-		if float(L.up) > 0.0:   # on the toes: up while the heels lift, the knees give on the way down
-			b.dip = -float(L.up) * maxf(0.0, s) + float(L.dip) * maxf(0.0, -s)
-			b.heel = float(L.heel) * maxf(0.0, s)
-		else:
-			b.dip = float(L.dip) * c
-			b.heel = 0.0
-		b.sway = b.fwd * float(L.sway) * (s if float(L.sway) > 0.0 else c)
-		b.roll = deg_to_rad(float(L.roll)) * sin(p - LAG)
-		b.nod = deg_to_rad(float(L.nod)) * (sin(p - LAG) if float(L.nod) > 0.0 else 0.5 * (1.0 - cos(p - LAG)))
-		b.drop = float(L.get("drop", 0.0)) * (0.85 + 0.15 * c)   # the hand sags a little more as he breathes in
+		var hips_dn := 0.0
+		var fw := 0.0
+		var heels := [0.0, 0.0]
+		if float(L.get("up", 0.0)) > 0.0:   # on the toes: up while the heels lift, the knees give on the way down
+			hips_dn = (-float(L.up) * maxf(0.0, s) + float(L.dip) * maxf(0.0, -s)) * A
+			var shift := float(L.get("shift", 0.0)) * sin(P)          # + = the weight forward: the rear heel goes higher
+			fw = float(L.sway) * s * A + shift
+			var bo := float(L.get("bounce", 0.0)) * maxf(0.0, s) * A
+			heels = [(float(hp[0]) + maxf(0.0, -sin(P)) * 0.012) * ease + bo, (float(hp[1]) + maxf(0.0, sin(P)) * 0.012) * ease + bo]
+			hips_dn -= 0.3 * 0.5 * (float(heels[0]) + float(heels[1]))   # up on his toes: the body rises a little with the heels (more straightens the legs past their reach: the toes left the canvas, 3.9 cm)
+		elif float(L.sway) > 0.0:           # the rock: forward, back; the knees bend more at either end; a heel peels up
+			# round 2 (critic, r1: "his alternate pose leans back ... a pressure fighter should stalk low and forward"): the rock
+			# goes well forward and only a little back
+			fw = float(L.sway) * (0.65 * s + 0.45 * c) * A
+			hips_dn = float(L.dip) * c * 0.5 + float(L.get("knee", 0.0)) * absf(s) * A
+			heels = [float(L.get("lead_up", 0.0)) * maxf(0.0, -s) * A, float(L.get("rear_up", 0.0)) * maxf(0.0, s) * A]
+		else:                               # sitting back and breathing
+			fw = float(L.sway) * c * A
+			hips_dn = float(L.dip) * c * A
+			var bo := float(L.get("bounce", 0.0)) * c * A
+			heels = [float(hp[0]) * ease + bo, float(hp[1]) * ease]
+		if jit.size() >= 5:
+			fw += float(jit[0]) * env
+			hips_dn += float(jit[1]) * env
+		b.dip = hips_dn
+		b.sway = b.fwd * fw
+		b.heels = heels
+		b.roll = deg_to_rad(float(L.roll)) * sin(p - LAG) * A
+		b.nod = deg_to_rad(float(L.nod)) * (sin(p - LAG) if float(L.nod) > 0.0 else 0.5 * (1.0 - cos(p - LAG))) * A
+		b.turn = deg_to_rad(float(jit[2])) * env if jit.size() >= 5 else 0.0
+		var dr := float(L.get("drop", 0.0)) * (0.85 + 0.15 * c)   # the hand sags a little more as he breathes in
+		b.drop = [dr + (float(jit[3]) * env if jit.size() >= 5 else 0.0), float(jit[4]) * env if jit.size() >= 5 else 0.0]
 
 
-func _loop_run(key: String, name: String) -> void:
+func _loop_run(key: String, name: String, jit: Array = []) -> void:
 	var L: Dictionary = LOOPS[key]
 	var times: Array = []
 	for k in int(L.n):
@@ -259,7 +248,7 @@ func _loop_run(key: String, name: String) -> void:
 	var worst := [[0.0, 0.0], [0.0, 0.0]]
 	var files: Array = []
 	for t in times:
-		_life_at(L, float(t))
+		_life_at(L, float(t), jit)
 		for _k in 2:
 			await process_frame
 		var now := _bob_read_life()
@@ -300,6 +289,9 @@ func _bob_read_life() -> Array:
 func _take_run(key: String, name: String) -> void:
 	var T: Array = TAKES[key]
 	var clip := str(T[0])
+	if str(T[2]) == "rig":
+		await _rig_take(key, name)
+		return
 	if not _has(0, clip) or not _has(1, clip):
 		return
 	var ap: AnimationPlayer = stage.boxers[0]["ap"]
@@ -307,6 +299,7 @@ func _take_run(key: String, name: String) -> void:
 	var build := func() -> Array:
 		_life_off()
 		await _home_guard()
+		await _pin_on(PIN.get(key, [0.015, false, false, 0.0]))
 		var ev: Array = []
 		for i in 2:
 			var who: int = i
@@ -316,6 +309,7 @@ func _take_run(key: String, name: String) -> void:
 				stage.v2.guard(who)])
 		return ev
 	await _solo(name, clip, T[3], build)
+	_pin_gate(name, float(PIN.get(key, [0.015])[0]))
 
 
 ## THINKLIFE2: a step take by both men at once (pics2d_anim_more._step_run's carry, for each man): the take played on the
@@ -360,6 +354,7 @@ func _step_both(key: String, name: String) -> void:
 			_node(who).global_position = froms[who]
 		for f in 20:
 			await process_frame
+		await _pin_on(STEP_PIN)
 		return [[0.0, func() -> void:
 			for who in 2:
 				stage.v2._play(who, clip, 0.0, "step", false)]]
@@ -374,6 +369,7 @@ func _step_both(key: String, name: String) -> void:
 		for who in 2:
 			_node(who).global_position = (froms[who] as Vector3) + (toward[who] as Vector3) * way * travel * frac
 	await _solo(name, clip, times, build, each)
+	_pin_gate(name, float(STEP_PIN[0]))
 	print("LIFE_STEP %s: %s carried %.3f m each" % [name, clip, travel])
 
 
@@ -413,6 +409,7 @@ func _side_both(key: String, name: String) -> void:
 			_node(who).global_position = froms[who]
 		for f in 20:
 			await process_frame
+		await _pin_on(STEP_PIN)
 		return [[0.0, func() -> void:
 			for who in 2:
 				stage.v2._play(who, clip, 0.0, "step", false)]]
@@ -426,5 +423,57 @@ func _side_both(key: String, name: String) -> void:
 		for who in 2:
 			_node(who).global_position = (froms[who] as Vector3) + (ways[who] as Vector3) * frac
 	await _solo(name, clip, times, build, each)
+	_pin_gate(name, float(STEP_PIN[0]))
 	print("LIFE_SIDE %s: %s carried blue %.3f red %.3f m, along the ring line %.3f / %.3f" % [name, clip, (ways[1] as Vector3).length(),
 		(ways[0] as Vector3).length(), absf((ways[1] as Vector3).dot(axis)), absf((ways[0] as Vector3).dot(axis))])
+
+
+## THINKLIFE4: the guard stored (ankles, soles, the rear arm) and the boots held on the canvas for the take that follows.
+## cfg = [cap m, plant the rear foot, the rear glove at the chin, knees bent m]
+func _pin_on(cfg: Array) -> void:
+	for b in lifes:
+		b.capture = true
+	await process_frame
+	await process_frame
+	for b in lifes:
+		b.pin = true
+		b.cap = float(cfg[0])
+		b.plant_rear = bool(cfg[1])
+		b.arm_lock = bool(cfg[2])
+		b.dip = float(cfg[3])
+
+
+## LIFE_PIN <run>: the highest each boot stood over its guard height in the take (bar: the cap + LIFT_BAR)
+func _pin_gate(name: String, cap_m: float) -> void:
+	var worst := 0.0
+	var each: Array = []
+	for b in lifes:
+		each.append("%.3f/%.3f" % [float(b.lift_seen[0]), float(b.lift_seen[1])])
+		worst = maxf(worst, maxf(float(b.lift_seen[0]), float(b.lift_seen[1])))
+	var ok := worst <= cap_m + LIFT_BAR
+	print("LIFE_PIN %s: lift red %s blue %s m (lead/rear), bar %.3f %s" % [name, each[0], each[1], cap_m + LIFT_BAR, "PASS" if ok else "FAIL"])
+	if not ok:
+		failed.append(name)
+	_life_off()
+
+
+## THINKLIFE4 round 3: a take made by the rig alone on the held guard (the level change: knees bend, chin tucks, out and home)
+func _rig_take(key: String, name: String) -> void:
+	var T: Array = TAKES[key]
+	var times: Array = T[3]
+	var span: float = float(times[-1])
+	var build := func() -> Array:
+		_life_off()
+		await _home_guard()
+		await _pin_on(PIN.get(key, [0.012, true, true, 0.0]))
+		return []
+	var each := func(t: float) -> void:
+		var w := sin(PI * clampf(t / span, 0.0, 1.0))
+		for i in 2:
+			var b = lifes[i]
+			b.fwd = (_node(i).global_transform.basis.z * Vector3(1, 0, 1)).normalized()
+			b.dip = float(LEVEL_RIG[0]) * w
+			b.nod = deg_to_rad(float(LEVEL_RIG[1])) * w
+			b.roll = deg_to_rad(float(LEVEL_RIG[2])) * w
+	await _solo(name, "guard+level", times, build, each)
+	_pin_gate(name, float(PIN.get(key, [0.012])[0]))

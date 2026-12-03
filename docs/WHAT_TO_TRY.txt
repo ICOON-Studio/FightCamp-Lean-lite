@@ -1,3 +1,16 @@
+S596 build (3 Dec, midday) - RULES YOU ASKED FOR, THE HOLO FIXED, THE WOMEN'S FIGHTS REDRAWN
+
+IN THE .EXE (TITLE > NEW FIGHT, or any booked career bout):
+O. FAKE ANY PUNCH: a feint is now a 4th slot in your combination - pick which punch to fake (jab, cross, hook, body).
+   He reacts to what he thinks is coming; the real punch behind it is the one that pays.
+P. THE GUARD FADES: each punch he blocks costs his guard more, so a long combination opens him up at the end.
+Q. THE OUT-FIGHTER HAS A BODY CROSS: from long range he can dig to the body, not only the head.
+R. THE HOLO IS FIXED: the head and body numbers sit on the boxer's head and ribs, sharper, and the hurt part glows.
+S. THE WOMEN'S FIGHTS: landed punches now snap, turn or fold her like the men; the clinch, her slipped cross and the
+   four Close answers are drawn (no more frames borrowed from the men). Her pre-bout picture is right too.
+T. NO JUMP when you click while the men are mid-step.
+TELL ME: does faking a punch feel worth a slot? Can you see his guard going down late in a combination?
+
 S596 build (3 Dec, ~05:30) - THE FIGHT LOOKS AND READS BETTER (no rule changes)
 
 IN THE .EXE (TITLE > NEW FIGHT, or any booked career bout):

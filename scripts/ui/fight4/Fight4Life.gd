@@ -129,6 +129,15 @@ func _base_row(m: Dictionary) -> String:
 	return b + "_" + str(m.side)
 
 
+## THINKLIFE4 (data hook, no new beat): a rhythm cycle plays the base loop or its second take (tools/pics2d_life.gd JITTER:
+## the guard, head and hips a little off between the seams) - the frame critic's "every move returns to the same key pose",
+## "no pose should repeat on a 12 s cycle". Both takes start and end on the same guard picture.
+func _rhythm_row(m: Dictionary) -> String:
+	var b := _base_row(m)
+	var alt := b.trim_suffix("_" + str(m.side)) + "2_" + str(m.side)
+	return alt if rows.has(alt) and rng.randf() < 0.5 else b
+
+
 func _push(m: Dictionary, row: String, speed: float, kind := "") -> void:
 	var offs: Array = []
 	for t in rows[row][0]:
@@ -222,16 +231,17 @@ func _react(B: Dictionary, t: float, kind: String) -> void:
 	if B.tired or (kind != "step" and not rows.has(row)):
 		return
 	while float(B.end) < t:   # his queue does not reach t yet: his rhythm on to there first
-		_push(B, _base_row(B), float(TEMPO[0 if B.side == "blue" else 1]))
+		_push(B, _rhythm_row(B), float(TEMPO[0 if B.side == "blue" else 1]))
 	for s in B.q:
-		if float(s.t0) + float((s.offs as Array)[-1]) + float(s.get("hold", 0.0)) > t and (str(s.kind) != "" or float(s.o) != 0.0):
+		# THINKLIFE4: only what has STARTED by t (the longer loops queue further ahead; a step queued after t is cut below)
+		if float(s.t0) <= t and float(s.t0) + float((s.offs as Array)[-1]) + float(s.get("hold", 0.0)) > t and (str(s.kind) != "" or float(s.o) != 0.0):
 			return   # he is in a move or a step then: no reaction
 	while (B.q as Array).size() > 1 and float(B.q[-1].t0) >= t:
 		B.q.pop_back()
 	B.end = t
 	if kind == "step":   # THINKLIFE3: the out-fighter's feet answer - a step out (and home later)
 		if not _step(B, ["out4", "in3"] if d >= 3 else ["out3", "in2"] if d == 2 else ["out2", "in1"]):
-			_push(B, _base_row(B), float(TEMPO[0 if B.side == "blue" else 1]))
+			_push(B, _rhythm_row(B), float(TEMPO[0 if B.side == "blue" else 1]))
 			return
 		B.step_at = float(B.end) + _r(STEP[B.style].every)
 	else:
@@ -260,7 +270,7 @@ func _step(m: Dictionary, pr: Array = []) -> bool:
 	_push(m, "life_%s_%s" % [pr[0], m.side], 1.0, "step")
 	var stay_to: float = float(m.end) + _r(STAY)
 	while float(m.end) < stay_to:   # his rhythm where the step put him
-		_push(m, _base_row(m), float(TEMPO[0 if m.side == "blue" else 1]), "")
+		_push(m, _rhythm_row(m), float(TEMPO[0 if m.side == "blue" else 1]), "")
 	_hold(m, rng.randf_range(0.0, 0.2))
 	_push(m, "life_%s_%s" % [pr[1], m.side], 1.0, "home")
 	steps += 1
@@ -279,16 +289,17 @@ func _follow(F: Dictionary, t: float, t_home: float) -> void:
 		if not rows.has("life_%s_%s" % [n, F.side]):
 			return
 	while float(F.end) < t:
-		_push(F, _base_row(F), float(TEMPO[0 if F.side == "blue" else 1]))
+		_push(F, _rhythm_row(F), float(TEMPO[0 if F.side == "blue" else 1]))
 	for s in F.q:
-		if float(s.t0) + float((s.offs as Array)[-1]) + float(s.get("hold", 0.0)) > t and (str(s.kind) != "" or float(s.o) != 0.0):
+		# THINKLIFE4: only what has STARTED by t (the longer loops queue further ahead; a step queued after t is cut below)
+		if float(s.t0) <= t and float(s.t0) + float((s.offs as Array)[-1]) + float(s.get("hold", 0.0)) > t and (str(s.kind) != "" or float(s.o) != 0.0):
 			return   # he is in a move or a step then
 	while (F.q as Array).size() > 1 and float(F.q[-1].t0) >= t:
 		F.q.pop_back()
 	F.end = t
 	_push(F, "life_in2_" + str(F.side), 1.0, "step")
 	while float(F.end) < t_home - FOLLOW_BACK:   # round 5: he gives the ground back first (the two lead feet crossed when both moved at once)
-		_push(F, _base_row(F), float(TEMPO[0 if F.side == "blue" else 1]))
+		_push(F, _rhythm_row(F), float(TEMPO[0 if F.side == "blue" else 1]))
 	_push(F, "life_out3_" + str(F.side), 1.0, "home")
 	F.step_at = float(F.end) + _r(STEP[F.style].every)
 	F.next_move = maxf(float(F.next_move), float(F.end) + 0.6)
@@ -323,7 +334,7 @@ func fill(t: float) -> void:
 				m.next_move = float(m.end) + _r(STYLE[m.style].every) * (1.6 if m.tired else 1.0)
 			else:
 				var tempo: float = float(TEMPO[0 if m.side == "blue" else 1]) * (0.8 if m.state == "hurt" else 1.0)
-				_push(m, _base_row(m), tempo)
+				_push(m, _rhythm_row(m), tempo)
 	# drop what is long past
 	for m in men:
 		while (m.q as Array).size() > 2 and float(m.q[1].t0) < t - 2.0:

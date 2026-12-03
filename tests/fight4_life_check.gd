@@ -45,8 +45,52 @@ static func run(tree: SceneTree, scr) -> String:
 		if plan.steps < 2 or plan.reacts < 2 or plan.drift > 0.001 or plan.first < Life.STEP_FIRST or not plan.tired or plan.settles == 0 or plan.settle > 0.02 or plan.circles > 0 or plan.follows == 0:
 			fails.append("think plan (%s): steps=%d reacts=%d drift=%.3f first_step=%.1f tired=%s settles=%d settle_end=%.3f circles=%d follows=%d" % ["women" if women else "men", plan.steps, plan.reacts, plan.drift, plan.first, plan.tired, plan.settles, plan.settle, plan.circles, plan.follows])
 	S.women = w0
+	var burst := await _crit_burst(scr)
+	if burst != "":
+		fails.append(burst)
 	ring.pace = pace0
 	return "; ".join(PackedStringArray(fails))
+
+
+## THINKLIFE4 (the frame critic: "a hit burst at ~17.0 s ... a second after the last punch while both stand still in guard"):
+## a CRITICAL punch at the page's pace - its burst plays on the punch's contact frame, inside the scene, never after the scene
+## has ended (the men already back in their wait). CRIT_BURST before_end = how many frames before the scene ended it played
+## (frames, not ms: the tests run at --fixed-fps 60, faster than the wall clock).
+static func _crit_burst(scr) -> String:
+	var ring = scr.ring
+	var R := preload("res://scripts/ui/fight4/Fight4Ring.gd")
+	var id := ""
+	var run := ""
+	for k in R.FAM:   # a card whose landed run at Long has a contact frame
+		if not preload("res://scripts/rules/fight4/F4Data.gd").CARDS.has(k):
+			continue
+		var r: String = R.run_for("blue", R.FAM[k], "landed", 3)
+		if S.runs().has(r) and int(S.runs()[r][1]) > 0:
+			id = str(k)
+			run = r
+			break
+	if id == "":
+		return "crit burst: no card with a landed run"
+	var e := {"k": 0, "d": 3, "id": id, "res": "crit", "r": 1, "x": 1}
+	# the bout's own counts stay as they were (the screen test checks a sound per punch played)
+	var st0: Dictionary = scr.show.stats.duplicate()
+	var snd0: Dictionary = scr.sound.played.duplicate()
+	var cues0: Array = ring.cues.duplicate()
+	ring.cues.clear()
+	ring.pace = 1.0
+	scr.show.fx.played_at.erase("crit")
+	await scr.show.punch(e, {}, [e], 0)
+	var end_f := Engine.get_process_frames()
+	scr.show.crit_shown = false
+	scr.show.stats = st0
+	scr.sound.played = snd0
+	ring.cues = cues0
+	var at: int = int(scr.show.fx.played_at.get("crit", -1))
+	var before := end_f - at if at >= 0 else -1
+	print("CRIT_BURST card=%s run=%s contact=%d played=%d before_end=%d frames" % [id, run, int(S.runs()[run][1]), int(at >= 0), before])
+	if at < 0 or before < 6:
+		return "crit burst: the CRITICAL moment played %s (after the scene = over the wait)" % ("never" if at < 0 else "%d frames before the scene ended" % before)
+	return ""
 
 
 ## the plan alone: 60 s of an out-fighter v a pressure fighter at Long and at Mid, then two tired men
