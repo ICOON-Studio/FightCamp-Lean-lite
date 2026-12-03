@@ -6,9 +6,14 @@ extends RefCounted
 ## the facts COST / SPEED / TARGET added under its title). Hovered, the card grows from its bottom edge, inside the stage.
 ## Fight4Kit.card() / slot() call this. Mock-up: ops/previews/s596_cardart3/look_B.png (make_pages.py card_B / CSS_B).
 ## Metas the test reads: card_id, used, fam, painted (the texture path, "" when none), grey, corners [cost, hit, damage, crit].
+## CARDFACE2 (S597, his marks 2026-12-03-10): the "SPEED n - HEAD" kind line is replaced by a SMALL HOLO BODY (Fight4CardFace) over
+## the name - a punch lights where it hits in its power colour, a defence what it covers - and the names and numbers are in the
+## game display type (Kit "display", Bebas Neue). Meta: face (the figure's card id, "" when none).
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
+const Face := preload("res://scripts/ui/fight4/Fight4CardFace.gd")
+const UI_ := preload("res://scripts/ui/UI.gd")
 
 const DIR := "res://assets/fight4/cards_b/"
 const FAM_COL := {"punch": Color("#e2562b"), "trick": Color("#8d55dc"), "defence": Color("#2f86e8"), "move": Color("#36b46a")}
@@ -135,7 +140,7 @@ static func value(parent: Control, rect: Rect2, word: String, v: String, col: Co
 	var inset := 5.0 if badge else 0.0
 	var r := Rect2(rect.position + Vector2(inset, 1), Vector2(rect.size.x - 2 * inset, 18))
 	Kit.outline(Kit.put(parent, word, 14, Kit.DIM if badge else Color("#c9d2e6"), r, align, "semi"))
-	Kit.outline(Kit.put(parent, v, 20, col, Rect2(rect.position + Vector2(inset, 17), Vector2(rect.size.x - 2 * inset, 26)), align))
+	Kit.outline(Kit.put(parent, v, 25, col, Rect2(rect.position + Vector2(inset, 15), Vector2(rect.size.x - 2 * inset, 30)), align, "display"))
 
 
 static func _w(t: String, size: int) -> float:
@@ -173,6 +178,23 @@ static func _grow(b: Control, on: bool) -> void:
 	b.z_index = 10 if on else 0
 	var tw := b.create_tween()
 	tw.tween_property(b, "scale", Vector2.ONE * (HOVER_SCALE if on else 1.0), 0.08)
+
+
+## CARDFACE2: the small holo body and its word (FAST / MID / SLOW in the power colour; GUARD, HIGH, LOW ... in blue) on a dark
+## holo plate, centred at top y. false when the card has no figure (corner cards, a picture id the face does not know).
+static func face_row(parent: Control, id: String, w: float, y: float) -> bool:
+	var r: Array = Face.make(id, Vector2(38, 55))
+	if r[0] == null:
+		return false
+	var word := str(r[1])
+	var ww: float = UI_.font("semi").get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 2.0
+	var pw := 38.0 + 6.0 + ww + 18.0
+	var plate := Kit.box(parent, Rect2((w - pw) / 2.0, y, pw, 58), Color(0.012, 0.063, 0.102, 0.82), Color(0.37, 0.85, 1.0, 0.3), 7, 1)
+	plate.set_meta("cf_plate", id)
+	r[0].position = Vector2(7, 1.5)
+	plate.add_child(r[0])
+	Kit.outline(Kit.put(plate, word, 15, r[2], Rect2(51, 0, ww + 4.0, 58), HORIZONTAL_ALIGNMENT_LEFT, "semi"))
+	return true
 
 
 ## A PICTURE CARD in look B. o: {id, art, name, kind, cost, rows: [[word, value, colour]] (HIT, DAMAGE, CRIT, ...), big, big_col,
@@ -222,7 +244,7 @@ static func card(o: Dictionary, sz: Vector2) -> Button:
 	else:
 		Kit.box(win, Rect2(Vector2.ZERO, win.size), Color("#2e2147"), Kit.CLEAR, 0)
 		Kit.put(win, str(o.get("glyph", "")), 40, Kit.PUR, Rect2(10, 50, w * 0.6, 56))
-	var sh := 150.0 if subs.size() else 124.0
+	var sh := 206.0 if subs.size() else 184.0   # CARDFACE2: the dark strip reaches up behind the holo body
 	strip(win, Rect2(0, win.size.y - sh, win.size.x, sh))
 	# top left: the stamina it costs
 	var cost_s := ""
@@ -253,11 +275,13 @@ static func card(o: Dictionary, sz: Vector2) -> Button:
 	# the strip: the name, DAMAGE (left) and CRIT (right), one short line
 	var dmg := ""
 	var crit := ""
+	var has_face := face_row(body, str(o.get("art", o.get("id", ""))), w, h - (184.0 if subs.size() else 162.0))
+	b.set_meta("face", str(o.get("art", o.get("id", ""))) if has_face else "")
 	if subs.size():
-		Kit.outline(Kit.put(body, str(o.get("name", "")), 19, Kit.TXT, Rect2(8, h - 128, w - 16, 26), HORIZONTAL_ALIGNMENT_CENTER))
+		Kit.outline(Kit.put(body, str(o.get("name", "")), 26, Kit.TXT, Rect2(8, h - 130, w - 16, 30), HORIZONTAL_ALIGNMENT_CENTER, "display"))
 		Kit.put(body, str(o.get("small", "")), 14, Color("#c9d2e6"), Rect2(8, h - 103, w - 16, 22), HORIZONTAL_ALIGNMENT_CENTER, "semi")
 	else:
-		Kit.outline(Kit.put(body, str(o.get("name", "")), 19, Kit.TXT, Rect2(8, h - 104, w - 16, 26), HORIZONTAL_ALIGNMENT_CENTER))
+		Kit.outline(Kit.put(body, str(o.get("name", "")), 26, Kit.TXT, Rect2(8, h - 106, w - 16, 30), HORIZONTAL_ALIGNMENT_CENTER, "display"))
 		if rows.size() >= 3:
 			dmg = str(rows[1][1])
 			crit = str(rows[2][1])
@@ -289,7 +313,7 @@ static func card(o: Dictionary, sz: Vector2) -> Button:
 		Kit.token(band, Vector2(22, 18), 13, str(o.get("used_n", "")), Kit.GOLD)
 		Kit.put(band, str(o.used), 18, Kit.INK, Rect2(42, 0, w - 54, 36), HORIZONTAL_ALIGNMENT_LEFT)
 	var ln := str(o.get("line", ""))
-	if ln == "":   # no line of its own: its kind (SPEED 3 - HEAD, SAFE, RISKY - TAKES THE LEAD)
+	if ln == "" and not has_face:   # no line of its own: its kind (SAFE, RISKY - TAKES THE LEAD); the holo body says it when shown
 		ln = str(o.get("kind", ""))
 	if ln != "":
 		var lc: Color = o.get("line_col", Kit.GRN) if str(o.get("line", "")) != "" else o.get("kind_col", Kit.DIM)
@@ -324,7 +348,7 @@ static func slot(o: Dictionary, sz: Vector2) -> Control:
 		Kit.put(win, "?", 30, Color("#55607a"), Rect2(0, 6, win.size.x, 48), HORIZONTAL_ALIGNMENT_CENTER)
 	if str(o.get("n", "")) != "":
 		Kit.token(b, Vector2(19, 19), 12, str(o.n), Kit.GOLD)
-	Kit.outline(Kit.put(b, str(o.get("name", "")), 15, Kit.TXT, Rect2(7, sz.y - 74, sz.x - 12, 22)))
+	Kit.outline(Kit.put(b, str(o.get("name", "")), 20, Kit.TXT, Rect2(7, sz.y - 76, sz.x - 12, 24), HORIZONTAL_ALIGNMENT_LEFT, "display"))
 	var sub := str(o.get("sub", ""))
 	var sl := Kit.wrap_text(b, sub, 14, o.get("sub_col", Color("#c9d2e6")), Rect2(7, sz.y - 53, sz.x - 12, 50), "semi")
 	Kit.outline(sl)

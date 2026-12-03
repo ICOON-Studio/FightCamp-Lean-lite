@@ -1,0 +1,51 @@
+# S597 digest (3 Dec 2026, Opus 5.5) - his brother's link, look C in both homes, the narrator, agent play
+
+## His asks this session (verbatim)
+- "If i want to test this with my brother how can you set up a link so it opens to his browser (i want version with full art
+  and best animation effects etc ) so he can open it with his claude chrome extension and play it vs you"
+- "also and option to replay fight in our 3d engine would be nice" -> TASK_REPLAY3D1 (queued, needs a free tab + the end panels)
+- "make the best version we can have visually(full-art) ... or ... an exe with agent multiplayer ability ... we can watch it
+  happen in the hud"
+- "improve the narration ... the strip is too small and yo do not have narrator"
+- "i wan tthe best hud version we have" (= his unbuilt pick C, Q-S294-373)
+- "would animated art be possible on the cards ?" -> CARDANIM1 probe, Q-S294-375 open
+- board marks 2026-12-03-01..10 (holo pointer lines, gauges, lead chevrons "cheap effects", narrator look A + sides + held pose,
+  "waiting the holos", fonts, mini body holo on cards)
+- "they are not alligned properly with the ring they seem to step outside"; step moves "not displayed well for the player to notice it"
+- "can i use the same friend code for another of my friends with different email ?" -> yes (code not bound to an email)
+- "can you make it so when his claude plays ... also explain what he is doing every step as a guide" -> AGENTGUIDE1
+
+## What landed (commit, evidence)
+| Item | Commit | Evidence |
+|---|---|---|
+| Public link lands on the card fight (Render, private repo punchers-chance-test) | c3675171b, pushes 6efb8a1 / 97601ff / 304aefa / 6493320 | local gate test 8899 (sign-in page, files 200), live site 200 |
+| FIGHTNET1 card fight online: f4_server, agent4.html, watch4.html, Tempo | c21f6b35f | F4_SERVER ok bouts=20 replays=20 (5/5 after the race fix 57dcc5f73) |
+| HUDC1 web look C (full-art cards, holo plates) | da6058d0c, f82531c41, 709a0d455 | critic MATCH 8 (bar 8) |
+| HUDC1 .exe look C | b72d8e6ed | fight4_screen_test failures=0; critic 1 match 7 / read 7 (mark 02 open -> HUDC2) |
+| NARRATE1 narrator (3 looks, 106 voice lines) | d4efd17b8 | critic 5 -> NARRATE2 |
+| NARRATE2 his look A + marks | 9c0bb5a19 | critic 6 / 6.5 (bar 7) -> NARRATE3 |
+| CARDANIM1 animated cards probe | 37f538339 | Q-S294-375 on the board |
+| Web lead effect = punch-thrust (no chevrons) | bc1e4126a | fx_demo still |
+| Web: men in the ring (x2.3, feet y 785) + step buttons | 2f7dd56a6 | 1920x945 stills, 0 console errors |
+| .exe build 2 (look C) | export from E:\FightCamp\wt\s597_export | shipped pack fight4_screen_test failures=0 exchanges=12 |
+| TURNAP3 his turn rules round 3 | 21b757164 | bank 5 in; trade-costs-AP and breath-by-range rejected on 480-bout rows |
+| FIGHTNET2 .exe TITLE > WATCH A FIGHT | 57f04d629, 696966912 | its own export + result page |
+| CARDFACE2 mini body holo on cards (web + .exe) | 3daa56229, bb8bfd3e6, 39be296db | running at digest time |
+
+## Decided by Claude (why)
+- Public copy built ONLY from `git archive HEAD proto/twohands` (other workers' uncommitted edits leaked into the first copy);
+  make_site.py asserts every script a page loads is copied (two missing scripts caught).
+- A punch-thrust lead effect replaces the chevrons in both homes; HUDC2 makes it land on the man (critic: it hit empty air).
+- His step-outside note: the ring picture stays full-screen, the men shrink 11% and stand forward on the canvas.
+- Trade-costs-AP rejected on numbers (pressure fighter lost 2 of 3, early endings ~1%); told him in plain words.
+- One worker on the .exe fight screen at a time: FIGHTNET2 -> HUDC2 (+ CARDFACE2 on the card files only) -> SHARPMEN1 -> REPLAY3D1.
+- A commit beside a worker editing the same file: apply only my hunk with `git apply --cached` (2f7dd56a6).
+
+## Traps
+- A retired worktree: `cd <wt>; git checkout --detach main` ran in the MAIN checkout and detached it (fixed by fast-forward).
+- godot_slot + `timeout` resolves to Windows TIMEOUT.exe: the test never ran.
+- Claude-in-Chrome tab groups open in his MAIN window: for "a new window" run chrome.exe --new-window <url> (memory).
+- The export's telegram ping lives in ops/ (not in the sparse worktree): ping from main.
+
+## Running at digest time
+HUDC2 (c12), CARDFACE2 (c11), NARRATE3 (c10), AGENTGUIDE1 (c13), FIGHTNET2 (c8, finishing), IRON1, PLANWATCH5 (older tabs).

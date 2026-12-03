@@ -53,6 +53,11 @@ const HAND_R := Rect2(472, 800, 1436, 278)  # the hand of full-art cards
 const TILE_R := Rect2(24, 808, 1226, 262)   # while an exchange plays: one picture tile a beat
 const BIG_R := Rect2(1270, 836, 630, 234)   # the big slanted line + the big yellow button
 static var _slant: FontVariation = null
+## CARDFACE2 (S597, his marks "better fonts please and headers", "something more glamorous game-like"): THE game display
+## family - Bebas Neue (OFL, assets/fonts/BebasNeue-OFL.txt), heavy condensed, leaning like look C - for card names, the HIT /
+## big numbers and plate headers. Small labels stay upright Barlow ("semi"). font_of("display") / display_font().
+const DISPLAY_FONT := "res://assets/fonts/BebasNeue-Regular.ttf"
+static var _display: FontVariation = null
 static var _lean: FontVariation = null
 const MIN_TEXT := 14
 ## S596 (Lucy v Maria said "makes him pay", "his weapon"): a women's bout says she / her. Fight4Screen.start_bout sets `she`
@@ -128,7 +133,19 @@ static func lean_font() -> Font:
 	return _lean
 
 
+## CARDFACE2: the game display family, leaning (names and big numbers; never under 20 px)
+static func display_font() -> Font:
+	if _display == null:
+		_display = FontVariation.new()
+		_display.base_font = load(DISPLAY_FONT)
+		_display.variation_embolden = 0.15
+		_display.variation_transform = Transform2D(Vector2(1, 0), Vector2(-SLANT, 1), Vector2.ZERO)
+	return _display
+
+
 static func font_of(kind: String) -> Font:
+	if kind == "display":
+		return display_font()
 	return slant_font() if kind == "slant" else (lean_font() if kind == "lean" else UI.font(kind))
 
 
@@ -186,7 +203,7 @@ static func _big_words(b: Button) -> void:
 static func label(text: String, size: int, color: Color = TXT, kind: String = "bold") -> Label:
 	var l := Label.new()
 	l.text = say(text)
-	l.add_theme_font_override("font", font_of("bold" if kind in ["slant", "lean"] and size < 22 else kind))   # skewed glyphs blur under 22 px
+	l.add_theme_font_override("font", font_of("bold" if (kind in ["slant", "lean"] and size < 22) or (kind == "display" and size < 20) else kind))   # skewed glyphs blur under 22 px (the condensed display type: 20)
 	l.add_theme_font_size_override("font_size", maxi(size, MIN_TEXT))
 	l.add_theme_color_override("font_color", color)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE

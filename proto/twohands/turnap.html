@@ -1,54 +1,91 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>TURNAP2 greybox - one card at a time</title>
+<html lang="en"><head><meta charset="utf-8"><title>TURNAP3 greybox - one card at a time</title>
 <style>
  body{font:15px/1.35 system-ui,Segoe UI,Arial;background:#1d1f24;color:#e8e8e8;margin:0;padding:14px}
- h1{font-size:18px;margin:0 0 6px} .sub{color:#9aa;font-size:13px;margin-bottom:10px}
+ h1{font-size:18px;margin:0 0 6px} .sub{color:#aab;font-size:13px;margin-bottom:10px} .sub ul{margin:4px 0 0 18px;padding:0} .sub li{margin:1px 0}
  .row{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap} .box{background:#2a2d34;border:1px solid #3b3f48;border-radius:6px;padding:10px}
  .man{flex:1;min-width:300px} .man.you{border-color:#3d6bd6} .man.bot{border-color:#c4473f} .man.turn{box-shadow:0 0 0 2px #e0c04a}
  .num{font-variant-numeric:tabular-nums} .pips{letter-spacing:2px;font-size:18px} .ap{color:#e0c04a} .bank{color:#7fc4ff} .hold{color:#c79bff}
- .mid{min-width:220px;text-align:center} .big{font-size:22px;font-weight:600}
- #opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0} button.o{background:#343844;color:#eee;border:1px solid #555c6b;border-radius:6px;padding:8px 10px;cursor:pointer;text-align:left;min-width:150px}
+ .mid{min-width:300px;max-width:380px} .big{font-size:22px;font-weight:600} .tell{display:inline-block;background:#5a2a24;color:#ffcfb8;border-radius:4px;padding:1px 6px;margin:3px 4px 0 0;font-size:13px;font-weight:600}
+ .rule{color:#9aa;font-size:12px;margin-top:6px} .card{font-size:13px} .card b{color:#ffcf6b}
+ .grp{margin:10px 0 2px;font-size:12px;letter-spacing:1px;color:#9aa;text-transform:uppercase} .opts{display:flex;flex-wrap:wrap;gap:8px}
+ button.o{position:relative;background:#343844;color:#eee;border:1px solid #555c6b;border-radius:6px;padding:8px 10px;cursor:pointer;text-align:left;min-width:150px;max-width:300px}
  button.o:hover{background:#3f4554} button.o .c{color:#e0c04a;float:right;margin-left:8px} button.o small{display:block;color:#aab;font-size:12px}
  button.o.fd{border-color:#c79bff;background:#2e2838} button.o.end{border-color:#e0c04a} button.o.guard{border-color:#7fc4ff} button.o.feint{border-style:dashed}
- #shown{font-size:16px;margin:8px 0;color:#ffcf6b;min-height:22px} #log{height:330px;overflow:auto;font:13px/1.35 Consolas,monospace;background:#16181c;padding:8px;border-radius:6px;white-space:pre-wrap}
+ button.o.ctr{border-color:#d9734a} .gain{display:inline-block;background:#4d4520;color:#ffe48a;border-radius:3px;padding:0 5px;margin:3px 3px 0 0;font-size:11px}
+ .stack{display:none;position:absolute;left:0;top:100%;margin-top:4px;z-index:5;background:#101216;border:1px solid #e0c04a;border-radius:6px;padding:8px 10px;width:330px;font-size:12px;line-height:1.45;color:#ddd;white-space:normal}
+ button.o:hover .stack{display:block}
+ #shown{font-size:16px;margin:8px 0;color:#ffcf6b;min-height:22px} #notes{color:#ffb36b;font-size:13px;min-height:16px}
+ #log{height:330px;overflow:auto;font:13px/1.4 Consolas,monospace;background:#16181c;padding:8px;border-radius:6px;margin-top:12px}
+ #log .t{color:#8fa0b8;margin-top:6px} #log .l1{padding-left:18px;color:#bbb} #log .l0{color:#eee} #log .ans{color:#9fd0ff} .fl{display:inline-block;min-width:58px;font-weight:700}
+ .fl.CRIT{color:#ffcf6b} .fl.DOWN{color:#ff6b6b} .fl.READ{color:#8fe388} .fl.WARNING,.fl.POINT{color:#ffb36b} .fl.BELL{color:#c79bff}
  select,button.n{background:#343844;color:#eee;border:1px solid #555c6b;border-radius:4px;padding:4px 8px} .warn{color:#ffb36b}
 </style></head><body>
-<h1>Turn test (greybox): play one card at a time</h1>
-<div class="sub">A prototype for trying out the turn, not the game. On your turn: play a card, see what happens, then play another or END TURN (the AP you keep goes to your bank, at most 2 turns' worth). GUARD UP ends your turn with your guard up. If he reads you right (blocks a heavy punch, or slips or rolls a medium or heavy one), your turn ends and he hits back first - and his hit-back is hard to stop (-15 on your block / slip: you are still turning from your own punch). Each card you add to a turn takes 5 off his block / slip. A tired man gets fewer AP. His turn plays at 1.5x speed. Pace: 5 AP a turn, 10 turns a round, 3 rounds. <span id="ver">v0.596.turnap2</span></div>
-<div class="row" style="margin-bottom:10px"><span>You: <select id="you"></select></span><span>Him: <select id="him"></select></span><button class="n" id="new">New bout</button><span id="status" class="warn"></span></div>
+<h1>Turn test (greybox): play one card at a time <span id="ver" style="color:#9aa;font-size:13px;font-weight:400">v0.596.turnap3</span></h1>
+<div class="sub" id="help"></div>
+<div class="row" style="margin-bottom:10px"><span>You: <select id="you"></select></span><span>Him: <select id="him"></select></span><button class="n" id="new">New bout</button><span id="seed" style="color:#9aa"></span><span id="status" class="warn"></span></div>
 <div class="row">
  <div class="box man you" id="m0"></div>
- <div class="box mid"><div>Round <span id="rd" class="big"></span> &middot; turn <span id="tn"></span></div><div>Range <span id="rg" class="big"></span></div><div>Cards <span id="sc"></span></div><div>This round's points <span id="pt"></span></div></div>
+ <div class="box mid"><div>Round <span id="rd" class="big"></span> &middot; turn <span id="tn"></span> &middot; Range <span id="rg" class="big"></span></div><div class="card" id="card"></div><div class="rule" id="rule"></div></div>
  <div class="box man bot" id="m1"></div>
 </div>
 <div id="shown"></div>
+<div id="notes"></div>
 <div id="opts"></div>
 <div id="log"></div>
 <script type="module">
-import { start, options, play, botStep, view, POOL, TUNE, CARDS } from './turnap_page.mjs';
+import { start, options, notes, play, botStep, view, scorecard, scoringRule, logGroups, POOL, TUNE, CARDS } from './turnap_page.mjs';
 const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 for (const s of ['you', 'him']) for (const id of Object.keys(POOL)) { const o = document.createElement('option'); o.value = id; o.textContent = POOL[id].n + ' (' + POOL[id].style + ')'; $(s).appendChild(o); }
 $('him').value = 'iron';
 let G = null, busy = false;
+const qs = new URLSearchParams(location.search), over = qs.get('fd') === '1' ? { faceDown: 1 } : {};
+if (qs.get('you') && POOL[qs.get('you')]) $('you').value = qs.get('you'); if (qs.get('him') && POOL[qs.get('him')]) $('him').value = qs.get('him');
+function help() { start('silk', 'iron', 1, over); const T = TUNE, L = [];   /* every number below is read from the rules */
+  L.push('YOUR TURN: ' + T.apTurn + ' AP (a tired man gets fewer: his stamina caps it), plus the AP you kept. Play ONE card, see it land, then play another, END TURN or GUARD UP. A punch costs its AP and the same in stamina.');
+  L.push('KEEPING AP: END TURN keeps what is left, at most ' + T.apBank + ' (never more than 2 turns of AP in one turn). ' + (T.tradeAP ? 'The AP you keep is also your COUNTER money on his turn.' : ''));
+  L.push('HIS TURN: you answer each card he plays. DEFEND (take it, block, slip, roll, step back, clinch) costs STAMINA.' + (T.tradeAP ? ' COUNTER (a trade' + (T.stepAns ? ', or Step in at Long' : '') + ') costs the AP you kept, plus stamina - no AP kept, no trade.' : ' A trade (hitting back) costs its stamina too.') + (T.stepAns && !T.tradeAP ? ' At Long you can also Step in as your answer: 1 stamina and 1 AP you kept - you take his punch, then walk in to Mid.' : ''));
+  L.push('A READ: if you block his heavy punch, or slip / roll his medium or heavy one, his turn ends and you hit back first - a COUNTER (+' + T.cCounter + ' crit), and his answer to it is ' + T.ctrDef + ' worse (he is still turning) and paid from the AP he had left.');
+  L.push('Each card you add to a turn takes ' + T.chainPen + ' off his block / slip. ' + (T.rangeBreath ? 'BREATH: every turn both men get ' + T.rangeBreath + ' stamina back at Long, ' + Math.floor(T.rangeBreath / 2) + ' at Mid, none at Close.' : (T.turnBreath ? 'END TURN with no card played: a breath +' + T.breathe + '.' : '')) + (T.walkAP ? ' The presser walking through your blocked punch costs him 1 AP kept.' : ''));
+  L.push('Hover a card to see every number behind it. His turn plays at 1.5x. Pace: ' + T.exch + ' turns a round, ' + T.rounds + ' rounds. ?seed=N replays a bout, ?fd=1 tries the face-down card.');
+  $('help').innerHTML = 'A prototype for trying out the turn, not the game.<ul>' + L.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>'; }
 const pips = (n, cls, ch = '●') => '<span class="pips ' + cls + '">' + ch.repeat(Math.max(0, n)) + '</span>';
-function man(m, k, v) { const turn = v.lead === k && !v.over;
-  return '<div class="big">' + (k ? 'Him: ' : 'You: ') + m.n + '</div>' +
+function man(m, k, v) { const turn = v.lead === k && !v.over, you = k === 0;
+  return '<div class="big">' + (you ? 'You: ' : 'Him: ') + esc(m.n) + '</div>' +
     '<div class="num">Head ' + m.head + '/' + m.headMax + ' &middot; Body ' + m.body + '/' + m.bodyMax + ' &middot; Stamina ' + m.st + '/' + m.stMax + ' &middot; Guard ' + m.gm + '</div>' +
-    '<div>AP this turn ' + pips(m.ap, 'ap') + (turn ? '' : ' -') + '</div>' +
-    '<div>Bank ' + pips(m.bank, 'bank') + ' <span class="num">' + m.bank + '/' + TUNE.apBank + '</span></div>' +
-    (m.apHold ? '<div>Kept for his counter ' + pips(m.apHold, 'hold') + '</div>' : '') + (m.guardUp ? '<div class="bank">GUARD UP</div>' : '') + (turn ? '<div class="ap">his turn' + (v.ctr === k ? ' - he counters first' : '') + '</div>' : ''); }
+    '<div>' + m.tells.map((t) => '<span class="tell" title="">' + esc(t[0]) + '</span><span style="font-size:12px;color:#d9b">' + esc(t[1]) + '</span> ').join('<br>') + '</div>' +
+    '<div>AP now ' + (turn ? pips(m.ap, 'ap') + ' <span class="num">' + m.ap + '</span>' : '-') + ' &middot; next turn ' + m.apNext + '</div>' +
+    '<div>Kept ' + pips(m.bank, 'bank') + ' <span class="num">' + m.bank + '/' + TUNE.apBank + '</span>' + (TUNE.tradeAP ? ' <span style="font-size:12px;color:#9aa">(counter money on ' + (you ? 'his' : 'your') + ' turn)</span>' : '') + '</div>' +
+    (m.apHold ? '<div>Left for the counter ' + pips(m.apHold, 'hold') + '</div>' : '') + (m.guardUp ? '<div class="bank">GUARD UP</div>' : '') +
+    (turn ? '<div class="ap">' + (you ? 'YOUR TURN' + (v.ctr === 0 ? ' - you counter first' : '') : 'HIS TURN' + (v.ctr === 1 ? ' - he counters first' : '')) + '</div>' : ''); }
+function drawCard(v) { const s = scorecard(G), n = v.men.map((m) => m.n);
+  $('card').innerHTML = '<div>Cards after ' + (v.round - 1) + ' round' + (v.round === 2 ? '' : 's') + ': <b>' + s.cards[0] + ' - ' + s.cards[1] + '</b></div>' +
+    '<div>This round: points <b>' + s.pts[0] + ' v ' + s.pts[1] + '</b>' + (s.kd[0] + s.kd[1] ? ', knockdowns ' + s.kd.join(' v ') : '') + '</div>' +
+    '<div>If the bell went now: <b>' + s.now[0] + ' - ' + s.now[1] + '</b> (' + s.why + ')' + (s.ded[0] + s.ded[1] ? ', points off for holding ' + s.ded.join(' v ') : '') + '</div>' +
+    (TUNE.tbM ? '<div style="color:#9aa">Tiebreak: landed while stepping in ' + s.ea.join(' v ') + ', turns he ended on the ropes ' + s.rope.join(' v ') + '</div>' : '') +
+    (TUNE.shut ? '<div style="color:#9aa">Turns caught empty: ' + n[0] + ' ' + s.empty[0] + ', ' + n[1] + ' ' + s.empty[1] + ' (10-8 at ' + TUNE.shut + ')</div>' : '') +
+    '<div style="color:#9aa">Holds this round: ' + s.holds.join(' v ') + (v.breath ? ' &middot; breath here +' + v.breath + ' a turn' : '') + '</div>';
+  $('rule').innerHTML = '<b style="color:#bbb">The judges:</b> ' + esc(scoringRule().join(' ')); }
+function btn(x) { const b = document.createElement('button'); b.className = 'o ' + x.kind + (x.group === 'counter' ? ' ctr' : '');
+  const cost = x.unit === 'st' ? (x.ap ? x.ap + ' AP kept + ' : '') + (x.cost ? x.cost + ' st' : (x.ap ? '' : 'free')) : x.cost ? x.cost + ' ' + x.unit : '';
+  b.innerHTML = esc(x.label) + '<span class="c">' + esc(cost) + '</span><small>' + esc(x.info) + '</small>' + (x.gains && x.gains.length ? x.gains.map((g) => '<span class="gain">' + esc(g) + '</span>').join('') : '') + (x.stack ? '<div class="stack">' + x.stack.map(esc).join('<br>') + '</div>' : '');
+  b.onclick = () => { play(G, x); after(); }; return b; }
+const GROUPS = [['attack', 'Punch'], ['move', 'Move'], ['end', 'End the turn'], ['defend', 'Defend (costs stamina)'], ['counter', TUNE.tradeAP ? 'Counter (costs the AP you kept)' : 'Hit back or walk in'], ['react', 'React']];
 function draw() { const v = view(G);
-  $('m0').innerHTML = man(v.men[0], 0, v).replace('his turn', 'your turn').replace('he counters', 'you counter'); $('m1').innerHTML = man(v.men[1], 1, v);
+  $('m0').innerHTML = man(v.men[0], 0, v); $('m1').innerHTML = man(v.men[1], 1, v);
   $('m0').classList.toggle('turn', v.lead === 0 && !v.over); $('m1').classList.toggle('turn', v.lead === 1 && !v.over);
-  $('rd').textContent = v.round + '/' + TUNE.rounds; $('tn').textContent = v.turn + '/' + v.turns; $('rg').textContent = v.range; $('sc').textContent = v.score.join(' - '); $('pt').textContent = v.pts.join(' v ');
-  $('shown').textContent = G.phase === 'answer' && G.cur && G.cur.k === 1 ? (G.cur.fd ? 'He plays a punch FACE DOWN - you answer blind' : 'He shows: ' + CARDS[G.cur.combo[0]].n) + (G.cur.ctr ? ' (a COUNTER: answer it from the AP you kept)' : '') + ' - how do you answer?' : '';
+  $('rd').textContent = v.round + '/' + TUNE.rounds; $('tn').textContent = v.turn + '/' + v.turns; $('rg').textContent = v.range; drawCard(v);
+  $('shown').textContent = G.phase === 'answer' && G.cur && G.cur.k === 1 ? (G.cur.fd ? 'He plays a punch FACE DOWN - you answer blind' : 'He plays: ' + CARDS[G.cur.combo[0]].n + (G.cur.ctr ? ' - a COUNTER' : '')) + ' - how do you answer?' : '';
+  $('notes').textContent = busy ? '' : notes(G).join(' / ');
   const o = busy ? [] : options(G); $('opts').innerHTML = '';
-  for (const x of o) { const b = document.createElement('button'); b.className = 'o ' + x.kind; b.innerHTML = x.label + '<span class="c">' + (x.cost ? x.cost + ' AP' : '') + '</span><small>' + x.info + '</small>';
-    if (x.kind === 'answer' || x.kind === 'react') b.querySelector('.c').textContent = x.cost ? x.cost + ' st' : '';
-    b.onclick = () => { play(G, x); after(); }; $('opts').appendChild(b); }
-  $('log').textContent = G.log.map((l) => 'R' + l.r + '.' + l.x + '  ' + l.t).slice(-60).reverse().join('\n');
+  for (const [g, name] of GROUPS) { const xs = o.filter((x) => x.group === g); if (!xs.length) continue; const h = document.createElement('div'); h.className = 'grp'; h.textContent = name; $('opts').appendChild(h); const r = document.createElement('div'); r.className = 'opts'; for (const x of xs) r.appendChild(btn(x)); $('opts').appendChild(r); }
+  const lg = $('log'), atEnd = lg.scrollTop + lg.clientHeight >= lg.scrollHeight - 30;
+  lg.innerHTML = logGroups(G).slice(-40).map((g) => '<div class="t">Round ' + g.r + ', turn ' + g.x + '</div>' + g.lines.map((l) => '<div class="l' + l.ind + (l.ans ? ' ans' : '') + '"><span class="fl ' + l.flag + '">' + (l.flag || '') + '</span>' + (l.ans ? '&#8627; ' : '') + esc(l.t) + '</div>').join('')).join('');
+  if (atEnd) lg.scrollTop = lg.scrollHeight;
   $('status').textContent = v.over ? (v.winner < 0 ? 'A draw' : (v.winner === 0 ? 'You win' : 'He wins') + ' by ' + v.how) : ''; }
-function after() { draw(); if (G.over) return; busy = true; setTimeout(function tick() { if (botStep(G)) { draw(); setTimeout(tick, G.lead === 1 ? 300 : 450); return; }   /* TURNAP2: his turn plays at 1.5x */ busy = false; draw(); }, 450); }
-$('new').onclick = () => { G = start($('you').value, $('him').value, 1 + Math.floor(Math.random() * 1e6), /[?&]fd=1/.test(location.search) ? { faceDown: 1 } : {}); busy = false; after(); };
-$('new').onclick();
+function after() { draw(); if (G.over) return; busy = true; setTimeout(function tick() { if (botStep(G)) { draw(); setTimeout(tick, G.lead === 1 ? 300 : 450); return; }   /* his turn plays at 1.5x */ busy = false; draw(); }, 450); }
+let firstSeed = qs.get('seed') ? +qs.get('seed') : 0;
+$('new').onclick = () => { const seed = firstSeed || 1 + Math.floor(Math.random() * 1e6); firstSeed = 0; G = start($('you').value, $('him').value, seed, over); $('seed').textContent = 'seed ' + seed; busy = false; after(); };
+help(); $('new').onclick();
 </script></body></html>

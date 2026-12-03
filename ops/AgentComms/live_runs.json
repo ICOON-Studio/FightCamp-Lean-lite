@@ -47,7 +47,7 @@
   "GRAPPLEMAP5": {
    "title": "MMA ground map round 5: the guard is a fight, counters cost, the guard player's door has a price, dead ways cut; critics MMACRIT6",
    "seat": "claude-console",
-   "status": "running",
+   "status": "landed",
    "started": "2026-12-03T10:15",
    "eta": "2.5 h",
    "tab": "c45"
@@ -63,8 +63,8 @@
   "TURNAP3": {
    "title": "Your turn idea, round 3: your playtest fixes + scoring",
    "seat": "claude-console",
-   "status": "running",
-   "note": "his playtest fixes + scoring + PLAYTEST1 turnap items",
+   "status": "landed",
+   "note": "21b757164: bank holds one turn (5) IN; trade-costs-AP and breath-by-range rejected (measured); idle breath off; close-round tiebreak, 10-8 rules, Step in at Long; page v0.596.turnap3",
    "started": "2026-12-03T15:06",
    "eta": "2.5 h",
    "tab": "c54"
@@ -93,15 +93,6 @@
    "brief": "ops/research/TASK_HUDC1.md",
    "note": "phase 2 committed b72d8e6ed; .exe export running"
   },
-  "NARRATE1": {
-   "title": "Your ask: a narrator - voice, big play-by-play and analyst lines, bigger strip, round story; three looks to pick",
-   "seat": "claude-console",
-   "status": "collected",
-   "started": "2026-12-03T15:02",
-   "eta": "4 h",
-   "tab": "c3",
-   "brief": "ops/research/TASK_NARRATE1.md"
-  },
   "FIGHT4FIX1": {
    "title": "Tired men defend worse; a block alone does not win the lead",
    "seat": "claude-console",
@@ -123,7 +114,8 @@
    "who": "claude console c8",
    "started": "2026-12-03 16:56",
    "eta": "~90 min",
-   "status": "running"
+   "status": "landed",
+   "note": "57f04d629 TITLE > WATCH A FIGHT"
   },
   "HUDC1CRIT": {
    "title": "Fresh critic: .exe fight screen vs your look C mock",
@@ -138,6 +130,27 @@
    "who": "claude console",
    "started": "2026-12-03T16:59",
    "eta": "~60 min",
+   "status": "running"
+  },
+  "CARDFACE2": {
+   "title": "Your card marks: a small body holo on each card (where it hits / what it covers, power by colour) + game fonts",
+   "who": "claude console",
+   "started": "2026-12-03T17:18",
+   "eta": "~90 min",
+   "status": "running"
+  },
+  "HUDC2": {
+   "title": "Look C .exe round 2: holo numbers beside the figure, men in the ring, step buttons, critic list",
+   "who": "claude console c12",
+   "started": "2026-12-03T17:26",
+   "eta": "~90 min",
+   "status": "running"
+  },
+  "AGENTGUIDE1": {
+   "title": "His Claude explains every move on the page + a guide line each turn (friend learns by watching)",
+   "who": "claude console",
+   "started": "2026-12-03T17:33",
+   "eta": "~90 min",
    "status": "running"
   }
  },

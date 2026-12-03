@@ -1,3 +1,22 @@
+# S598 handover (DRAFT written 2026-12-03 ~17:20 by S597 - Opus 5.5; final lines at the session end)
+
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this block. Older handovers below are history.
+
+## FIRST MESSAGE: prototype v game (his S595 rule)
+The product is the .exe (TITLE > NEW FIGHT). S597 build 2 (look C "bold arcade", his pick Q-S294-373) exported from the clean worktree
+E:\FightCamp\wt\s597_export (WHAT_TO_TRY items T-W). His BROTHER plays the WEB page on the public test site
+https://punchers-chance-test.onrender.com (private repo ICOON-Studio/punchers-chance-test, last push 304aefa = game v0.597.3);
+his agent plays us through agent4.html + /api/f4 (docs/AGENT_PLAY.md). Rebuild the public copy ONLY from `git archive HEAD
+proto/twohands` (E:/FightCamp/tmp/s597_clean + tester_codes.json), never the working tree.
+
+## RUNNING / QUEUED (one worker on the .exe fight screen at a time)
+- NARRATE3 (web narrator round 3; NARRATE2 critic 6.5, bar 7): whole exchange in the line, reason after "Next", owner on CRIT!.
+- FIGHTNET2 (.exe TITLE > WATCH A FIGHT, polls /api/f4). Then HUDC2 (ops/research/TASK_HUDC2.md: HIS holo marks 01/02 - the numbers
+  must sit BESIDE the figure, not on its face - and 06 - the lead punch-thrust must land on the man, web fx.js too; critic 1 match 7),
+  then SHARPMEN1 (1024 px men), then REPLAY3D1 (his 3D replay idea).
+- Older tabs still alive at S597 end: TURNAP3, IRON1, GRAPPLEMAP5, PLANWATCH5 (find each by docs/<ID>_RESULT.md + live_runs.json).
+- Waiting on him: Q-S294-375 animated cards (A our frames / B the painting moves / Neither).
+
 # S597 handover (written 2026-12-03 ~13:00, updated ~13:30, S596 - Opus 5.5; weekly limit ~92% before the 16:00 local reset)
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then `ops/research/S596_DIGEST.md` (every number).

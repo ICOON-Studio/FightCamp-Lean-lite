@@ -82,12 +82,12 @@ static func _after(scr, big: Control) -> void:
 		small = "CONTINUE"
 	elif last.get("round", 0):
 		word = "NEXT ROUND"
-	elif int(V.lead) == 0:
+	elif int(V.lead) == 0 and scr.wm == null:   # FIGHTNET2: a watched bout names both leaders
 		word = "YOUR LEAD"
 		small = "PICK YOUR PUNCHES"
 	else:
-		word = Kit.say(him + " LEADS")
-		small = "CONTINUE"
+		word = Kit.say(str(G.f[int(V.lead)].n).to_upper() + " LEADS")
+		small = "NEXT EXCHANGE" if scr.wm != null else "CONTINUE"
 	var b := Kit.big_button(word, small, scr.go_on, "# Continue\nKEYS|Space or Enter")
 	b.name = "Continue"
 	b.position = Vector2(10, 96)

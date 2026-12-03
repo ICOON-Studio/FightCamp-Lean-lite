@@ -117,10 +117,10 @@ func _bug(G: Dictionary, V: Dictionary) -> void:
 	Kit.put(mid, "R" + D.num(V.r), 50, Kit.GOLD, Rect2(0, 4, 200, 62), HORIZONTAL_ALIGNMENT_CENTER, "slant")
 	Kit.put(mid, "EXCH %s / %s" % [D.num(mini(int(T.exch), int(V.x))), D.num(T.exch)], 16, Kit.TXT, Rect2(0, 68, 200, 26), HORIZONTAL_ALIGNMENT_CENTER)
 	var me_lead: bool = V.lead == 0
-	var tab_txt := "YOUR LEAD" if me_lead else str(G.f[1].n).to_upper() + " LEADS"
+	var tab_txt := preload("res://scripts/ui/fight4/Fight4Watch.gd").lead_word(G, int(V.lead))   # FIGHTNET2: names when watched
 	var tab_col: Color = Kit.ME if me_lead else Kit.HIM
 	if G.over:   # S596: the end screen says who won, not whose lead it was
-		tab_txt = "DRAW" if G.winner < 0 else ("YOU WIN" if G.winner == 0 else str(G.f[1].n).to_upper() + " WINS")
+		tab_txt = "DRAW" if G.winner < 0 else preload("res://scripts/ui/fight4/Fight4Watch.gd").win_word(G, int(G.winner))
 		tab_col = Kit.GOLD if G.winner < 0 else (Kit.ME if G.winner == 0 else Kit.HIM)
 	var tab := Kit.slab(bug, Rect2(808, 136, 304, 42), tab_col)
 	tab.name = "Lead"
@@ -197,7 +197,7 @@ func _plate(k: int, scr) -> void:
 	nm.mouse_filter = Control.MOUSE_FILTER_PASS
 	var a: Dictionary = f.a
 	Kit.help(nm, "# %s - %s\nPOWER|%s\nSPEED|%s\nTIMING|%s\nDEFENCE|%s\nCHIN|%s\nCARDIO|%s" % [f.n, STYLE_N[f.style], a.power, a.speed, a.timing, a.defence, a.chin, a.cardio], "down", p)
-	Kit.put(p, (STYLE_N[f.style] + (" - you" if k == 0 else "")).to_upper(), 14, Kit.DIM, Rect2(tx + (0.0 if right else 4.0), 58, tw - 4.0, 20), al)
+	Kit.put(p, (STYLE_N[f.style] + (" - you" if k == 0 and not preload("res://scripts/ui/fight4/Fight4Watch.gd").on else "")).to_upper(), 14, Kit.DIM, Rect2(tx + (0.0 if right else 4.0), 58, tw - 4.0, 20), al)
 	# HOLOHUD1 (owner Q-S294-367): no bars - the numbers sit on the holo's head and body, the parts glow by what is left
 	holos[k].show_numbers(s[0], f.headMax, s[1], f.bodyMax, float(T.hurt), head_tip(T, f, s[0], k), body_tip(T, f, s[1]))
 	gauges[k][0].show_value(float(s[2]), float(f.stMax), float(T.tired), Help.stamina_tip(G, k, s))

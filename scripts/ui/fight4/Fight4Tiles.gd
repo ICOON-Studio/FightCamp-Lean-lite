@@ -67,7 +67,7 @@ static func _tile(parent: Control, r: Rect2, n: int, c: Dictionary, side: String
 	if cls.contains(" gh"):
 		t.modulate = Color(1, 1, 1, 0.55)
 	var strip := Kit.slab(t, Rect2(-8, 0, r.size.x * 0.62, HEAD_H), Kit.PUR if cls.contains(" fe") else col)
-	Kit.put(strip, "%s - %d" % ["YOU" if side == "me" else him.to_upper(), n], 14, Color.WHITE, Rect2(16, 0, r.size.x * 0.6 - 16, HEAD_H), HORIZONTAL_ALIGNMENT_LEFT, "slant")
+	Kit.put(strip, "%s - %d" % [preload("res://scripts/ui/fight4/Fight4Watch.gd").side_word(side, him), n], 14, Color.WHITE, Rect2(16, 0, r.size.x * 0.6 - 16, HEAD_H), HORIZONTAL_ALIGNMENT_LEFT, "slant")
 	if on:
 		var now := Kit.slab(t, Rect2(r.size.x - 62, 2, 56, 20), Kit.GOLD)
 		Kit.put(now, "NOW", 14, Kit.INK, Rect2(0, 0, 56, 20), HORIZONTAL_ALIGNMENT_CENTER, "slant")

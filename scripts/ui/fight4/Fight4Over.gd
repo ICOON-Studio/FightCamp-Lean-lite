@@ -82,7 +82,7 @@ func end(parent: Control) -> void:
 	var G: Dictionary = scr.G
 	var p := _panel(parent, 470, 590.0)   # under the ring: the last picture (a knockout) stays in view
 	var w: int = G.winner
-	var head := "A DRAW" if w < 0 else ("YOU WIN" if w == 0 else str(G.f[1].n).to_upper() + " WINS")
+	var head := "A DRAW" if w < 0 else preload("res://scripts/ui/fight4/Fight4Watch.gd").win_word(G, w)
 	var how := str(G.how) if str(G.how) != "" else "level on the cards"
 	if scr.cm != null:   # GODOTFIGHT4: his boxer by name; GODOTFIGHT5: the verdict the career books (one verdict everywhere)
 		var ew: Array = scr.cm.end_words()
@@ -99,6 +99,9 @@ func end(parent: Control) -> void:
 		Kit.put(b, fc[0], 14, Kit.DIM, Rect2(0, 8, 200, 24), HORIZONTAL_ALIGNMENT_CENTER)
 		Kit.put(b, fc[1], 30, Kit.TXT, Rect2(0, 34, 200, 50), HORIZONTAL_ALIGNMENT_CENTER)
 		x += 212
+	if scr.wm != null:   # FIGHTNET2: a watched bout - WATCH AGAIN and BACK
+		scr.wm.end_buttons(p)
+		return
 	if scr.cm != null:
 		Kit.put(p, scr.cm.night_words(), 16, Kit.DIM, Rect2(40, 290, 880, 28), HORIZONTAL_ALIGNMENT_CENTER, "semi")
 		var go := Kit.button("CONTINUE", 30, Kit.GOLD, Kit.INK, scr.cm.finish, "The result goes on the record (Space or Enter).")

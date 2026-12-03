@@ -103,7 +103,7 @@ func line_fx(e: Dictionary) -> void:
 
 
 func lead_fx(e: Dictionary) -> void:
-	fx.moment("leadme" if e.lead == 0 else "leadhe", {"word": "YOUR LEAD" if e.lead == 0 else str(scr.G.f[1].n).to_upper() + " LEADS"})
+	fx.moment("leadme" if e.lead == 0 else "leadhe", {"word": preload("res://scripts/ui/fight4/Fight4Watch.gd").lead_word(scr.G, int(e.lead))})
 
 
 ## the picture of a punch line, then its moment

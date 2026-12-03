@@ -119,9 +119,11 @@
 /* ghost - FEINT: the punch that was never thrown */
 .fx-fist{width:300px;height:300px;margin:-150px 0 0 -150px;animation:fxFade 1s ease-out both}
 .fx-fist svg{width:100%;height:100%;overflow:visible}
-.fx-gh{animation:fxGhost .65s cubic-bezier(.2,.8,.3,1) both}
-.fx-gh b{color:transparent;-webkit-text-stroke:3px var(--fxc);text-shadow:none}
-.fx-t-ghost b{animation:fxFlick .8s steps(1) both}
+/* NARRATE3 (critic: the slide-in rendered as "NTFEINT!EINTI" - two outline copies slid in from +-260 px and were cut by the edge,
+   and the word flickered): ONE word slides in from its own edge, blurred, and settles; no copies, no flicker */
+.fx-t-ghost{--gdir:1;animation:fxGhIn .42s cubic-bezier(.2,1.2,.4,1) both}.fxr .fx-t-ghost{--gdir:-1}
+.fx-t-ghost b{-webkit-text-stroke:5px #0a0d17}
+@keyframes fxGhIn{0%{transform:translateX(calc(var(--gdir) * -160px));opacity:0;filter:blur(10px)}55%{opacity:1;filter:blur(2px)}100%{transform:none;opacity:1;filter:none}}
 @keyframes fxFade{0%{transform:translateX(-260px) scale(.7);opacity:0}25%{opacity:.95}100%{transform:translateX(110px) scale(1.25);opacity:0}}
 @keyframes fxGhost{0%{transform:translateX(var(--gx));opacity:0}20%{opacity:.75}100%{transform:translateX(calc(var(--gx) * .1));opacity:.3}}
 @keyframes fxFlick{0%{opacity:0}12%{opacity:1}20%{opacity:.2}28%{opacity:1}40%{opacity:.4}48%,100%{opacity:1}}
@@ -196,7 +198,7 @@
         + `<g class="fi"><ellipse cx="880" cy="200" rx="75" ry="65" fill="url(#${id}f)"/></g>`
         + `<g class="hit">${rays}<ellipse cx="870" cy="200" rx="30" ry="26" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="9"/><ellipse cx="870" cy="200" rx="30" ry="26" fill="none" stroke="${m.c}" stroke-width="4"/></g></svg></div>`; },
     card: (m) => `<div class="fx-tape" style="top:172px;--tx:-100%"></div><div class="fx-tape" style="top:366px;--tx:100%"></div><div class="fx-c fx-ref" style="left:calc(50% - 470px);top:calc(var(--cy) + 4px)">${m.mark}</div>${m.minus ? '<div class="fx-c fx-minus" style="left:calc(50% + 470px)">-1</div>' : ''}`,
-    ghost: (m, ttl) => `<div class="fx-c fx-fist"><svg viewBox="0 0 32 32"><rect x="5" y="9" width="20" height="15" rx="7" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M24 14c4 0 5 5 1 6" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/><rect x="9" y="22" width="12" height="7" rx="2" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/></svg></div><div class="fx-title fx-gh" style="--gx:-260px"><b>${ttl}</b></div><div class="fx-title fx-gh" style="--gx:260px"><b>${ttl}</b></div>`,
+    ghost: (m, ttl) => `<div class="fx-c fx-fist"><svg viewBox="0 0 32 32"><rect x="5" y="9" width="20" height="15" rx="7" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M24 14c4 0 5 5 1 6" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/><rect x="9" y="22" width="12" height="7" rx="2" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/></svg></div>`,
   };
   const SOFT = { lock: 1, pulse: 1, drop: 1, ghost: 1 };   // looks with no band: a soft dark cloud keeps the word readable over the men
   function moment(stage, kind, o = {}) {

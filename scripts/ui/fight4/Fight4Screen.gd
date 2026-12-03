@@ -69,6 +69,7 @@ var panels # Fight4Panels: RINGSIDE + his picks (GODOTFIGHT3)
 var stage: Control
 var cm = null              # GODOTFIGHT4: Fight4CareerMode when the career's booked bout is fought here
 var auto_me := false       # the house bot plays your corner too (tests, the trial)
+var wm = null              # FIGHTNET2: Fight4Watch when an online bout is watched (no inputs; set before add_child)
 
 
 func _ready() -> void:
@@ -110,6 +111,8 @@ func build() -> void:
 	over_ui = Over.new(self)
 	if cm != null:
 		start_bout()   # career mode: no pick, the booked bout starts at once
+	elif wm != null:
+		wm.begin()
 	else:
 		show_pick()
 

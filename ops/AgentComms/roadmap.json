@@ -5582,7 +5582,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-03 16:41 board_sync",
+  "updated": "2026-12-03 17:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5842,28 +5842,50 @@
     "title": "Punches flow, round 2: combos as one scene, no freeze before and after an exchange",
     "who": "",
     "started": "2026-12-03T14:23",
-    "run": "EXCHFLOW2"
+    "run": "EXCHFLOW2",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "Your look C in the .exe + your holo marks (lines beside the body, gauges, no chevron arrows)",
     "who": "",
     "started": "2026-12-03T16:36",
-    "run": "HUDC1"
-   },
-   {
-    "title": "Your ask: a narrator - voice, big play-by-play and analyst lines, bigger strip, round story; three looks to pick",
-    "who": "",
-    "started": "2026-12-03T15:02",
-    "run": "NARRATE1"
+    "run": "HUDC1",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "The narrator, round 2: your pick A, the slab on the acting man's side, no frozen pose at the bell + the critic's list",
     "who": "",
     "started": "2026-12-03T16:27",
-    "run": "NARRATE2"
+    "run": "NARRATE2",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Watch an online card fight in the .exe (look C screen)",
+    "who": "",
+    "started": "2026-12-03 16:56",
+    "run": "FIGHTNET2"
+   },
+   {
+    "title": "Fresh critic: .exe fight screen vs your look C mock",
+    "who": "",
+    "started": "2026-12-03 16:56",
+    "run": "HUDC1CRIT",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Narrator round 3: whole exchange in the chain, reason on NEXT, owner on CRIT!",
+    "who": "",
+    "started": "2026-12-03T16:59",
+    "run": "NARRATE3"
    }
   ],
   "next": [
+   {
+    "id": "AGENTGUIDE1",
+    "who": "console worker",
+    "title": "Your ask: his Claude explains every move on the page (what it sees, options, why) + a guide line each turn, so your friend learns by watching",
+    "after": "a free tab"
+   },
    {
     "id": "NARRATE3",
     "who": "console worker",
@@ -5871,9 +5893,9 @@
     "after": "NARRATE2"
    },
    {
-    "id": "HUDC1",
+    "id": "CARDFACE2",
     "who": "console worker",
-    "title": "Your pick C 'bold arcade': the ring fills the screen, full-art cards, holo fighters at the top - on the web page first (your brother's link), then the .exe",
+    "title": "Your card marks: a small body holo shows where a punch hits (power by colour) / what a guard covers; game fonts on cards and headers",
     "after": ""
    },
    {
@@ -5895,34 +5917,10 @@
     "after": "HUDC1"
    },
    {
-    "id": "FIGHTNET1",
-    "who": "console worker",
-    "title": "Your ask: his agent sets up a fighter and corner and fights Claude's fighter online (agent page + server on the test site), and a watch link to see it in the fight's look",
-    "after": ""
-   },
-   {
-    "id": "NARRATE1",
-    "who": "console worker",
-    "title": "Your ask: a narrator - a spoken commentator, a big play-by-play line and an analyst line that says why, a bigger strip, the story of each round; three looks to pick",
-    "after": "HUDC1"
-   },
-   {
     "id": "FIGHTNET2",
     "who": "console worker",
     "title": "Watch an online fight in the .exe's full-art fight screen (TITLE > WATCH A FIGHT)",
     "after": "EXCHFLOW2, FIGHTNET1"
-   },
-   {
-    "id": "TURNAP3",
-    "who": "console worker",
-    "title": "Your turn idea, round 3 from your playtest: the bank never holds more than your 2 turns, his hit-backs cost the points he kept, rest at long range not for doing nothing, and the page shows what the game is doing (live crit, his tiredness in words, Defend / Counter rows)",
-    "after": "TURNAP2"
-   },
-   {
-    "id": "EXCHFLOW2",
-    "who": "console worker",
-    "title": "Punch flow round 2: two landed punches in a row drawn as one scene, the missed jab drawn at close range, no glove through a head in trades",
-    "after": "THINKLIFE5"
    },
    {
     "id": "REPLAY3D1",
@@ -6650,6 +6648,26 @@
   },
   "done_recently": [
    {
+    "id": "NARRATE2",
+    "who": "console worker",
+    "title": "NARRATE2: narrator look A with your marks (critic 6.5)"
+   },
+   {
+    "id": "HUDC1",
+    "who": "console worker",
+    "title": "HUDC1: your look C in web + .exe"
+   },
+   {
+    "id": "TURNAP3",
+    "who": "console worker",
+    "title": "TURNAP3: your turn rules round 3 - bank max 5, no free breath, new 10-8 rules (page turnap.html)"
+   },
+   {
+    "title": "Your ask: a narrator - voice, big play-by-play and analyst lines, bigger strip, round story; three looks to pick",
+    "who": "",
+    "when": "2026-12-03"
+   },
+   {
     "title": "The women's fights redrawn: their own hit reactions, clinch, slipped cross and close-range answers",
     "who": "",
     "when": "2026-12-03"
@@ -6702,36 +6720,6 @@
    {
     "title": "The .exe fight gets its sounds and the ringside + habits panels",
     "who": "",
-    "when": "2026-12-02"
-   },
-   {
-    "title": "The fight in the .exe, second pass: the men play their runs, effects, the knockdown count",
-    "who": "",
-    "when": "2026-12-02"
-   },
-   {
-    "title": "Kicks, wrestling and submissions - revision 2 from the second critics (hold window, teep wall, style plans)",
-    "who": "",
-    "when": "2026-12-02"
-   },
-   {
-    "title": "The new fight as a playable Godot screen on the HUD he picked",
-    "who": "",
-    "when": "2026-12-02"
-   },
-   {
-    "title": "Fresh critic B on the revised fight with kicks, wrestling and submissions (8 depth / 8 play needed)",
-    "who": "Opus console worker (terminal tab MMACRIT2-B critic)",
-    "when": "2026-12-02"
-   },
-   {
-    "title": "Fresh critic A on the revised fight with kicks, wrestling and submissions (8 depth / 8 play needed)",
-    "who": "Opus console worker (terminal tab MMACRIT2-A critic)",
-    "when": "2026-12-02"
-   },
-   {
-    "title": "One mock-up of the HUD you picked: A as the base with the beat-by-beat row of C",
-    "who": "Opus console worker (terminal tab HUDMOCK2 worker)",
     "when": "2026-12-02"
    }
   ],
@@ -6961,13 +6949,13 @@
     {
      "text": "Punch flow round 2 (EXCHFLOW2)",
      "who": "agent"
-    }
-   ],
-   "now": [
+    },
     {
      "text": "Watch online fight in .exe",
      "who": "agent"
-    },
+    }
+   ],
+   "now": [
     {
      "text": "Narrator round 2 (look A)",
      "who": "agent"
@@ -6975,6 +6963,10 @@
     {
      "text": "Fresh .exe with look C",
      "who": "claude"
+    },
+    {
+     "text": "Look C .exe round 2 (HUDC2)",
+     "who": "agent"
     }
    ],
    "next": [
