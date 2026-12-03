@@ -1,3 +1,4 @@
+/* TWO HOMES OF ONE THING (NARREXE1, S597): this file and scripts/rules/fight4/F4Narrate*.gd (the .exe) say the same words - change both the same day, re-dump (node proto/twohands/tools/narrate4_dump.mjs) and run tests/fight4_narrate_test.gd (0 differences). */
 /* narrate4.js (NARRATE1 + NARRATE2 + NARRATE3, S597) - the fight's narrator: a play-by-play line (what happened, the thrower named
    first in his colour, YOU / YOUR for the player), the whole exchange as one chain of punches in order, exactly one WHY (from
    the top factor of the roll the rules already computed - never a line that restates the result), "Next: X attacks", a round

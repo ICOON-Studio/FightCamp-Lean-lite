@@ -1,0 +1,4 @@
+The narrator's voice lines (NARRATE1, S597): ours. Generated with Ludo.ai speech (studio account, project FightCamp) from
+the words in proto/twohands/narrate4.js BANK, two cast voices (play-by-play "Eric", analyst "George" - Ludo presets, no real
+commentator), made by ops/previews/s597_narrate1/make_voice.mjs. Copied unchanged from proto/twohands/snd/voice/ (the web page's
+home) for the .exe (NARREXE1, S597). voice.json "have" = the keys that have files; F4Narrate says only those.

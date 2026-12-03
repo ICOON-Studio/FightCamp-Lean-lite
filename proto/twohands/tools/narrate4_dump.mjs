@@ -22,7 +22,7 @@ export function run(o, log) {
     if (e.lead == null) { const x = onPartial(N, acc); rec.part = { k: x.k, last: x.last, text: x.text, chain: x.chain, icon: x.icon }; }
     else { const x = onExchange(N, acc); acc = [];
       rec.ex = { pbp: { k: x.pbp.k, text: x.pbp.text, key: x.pbp.key, icon: x.pbp.icon, chain: x.pbp.chain, side: x.pbp.side, total: x.pbp.total, voice: pv(x.pbp.voice) },
-        an: { text: x.an.text, key: x.an.key, tip: x.an.tip || '', voice: pv(x.an.voice) }, next: x.next, tag: x.tag, row: x.row, last: N.last }; }
+        an: { text: x.an.text, key: x.an.key, tip: x.an.tip || '', sub: x.an.sub || '', voice: pv(x.an.voice) }, next: x.next, rule: x.rule, tag: x.tag, row: x.row, last: N.last }; }
     out.push(rec); }
   return { out, spoke: N.spoke };
 }

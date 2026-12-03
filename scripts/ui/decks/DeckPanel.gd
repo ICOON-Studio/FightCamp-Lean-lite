@@ -1,0 +1,119 @@
+extends Control
+## DECKS1 (S597): ONE PANEL of the DECKS screen (decks.html .deck): the deck's colour band with its name, our painting of the
+## discipline (assets/decks/<id>.webp), a fan of three of its real cards (the fight's own face, Fight4CardArt) over a BROWSE
+## plate, and the status bar: "<n> CARDS" + READY / IN TESTING / COMING SOON + PLAY (grey with the plain reason on hover).
+## DecksScreen builds seven; signals carry the clicks. Metas the test reads: deck_id, st, n_cards.
+
+signal play(deck_id: String)
+signal browse(deck_id: String)
+
+const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
+const Cards := preload("res://scripts/ui/decks/DeckCards.gd")
+const Pics := preload("res://scripts/ui/decks/DeckPics.gd")
+
+const BAND_H := 50.0
+const PIC_H := 270.0
+const BAR_H := 58.0
+const FAN_CARD := Vector2(170, 236)
+const FAN_SCALE := 0.62
+
+var deck: Dictionary = {}
+var play_btn: Button
+var fan: Control
+
+
+func setup(d: Dictionary, status: Dictionary, noplay: Dictionary, w: float) -> void:
+	deck = d
+	name = "Deck_" + str(d.id)
+	size = Vector2(w, BAND_H + PIC_H + BAR_H)
+	custom_minimum_size = size
+	var col := Color(str(d.col))
+	var st := str(d.st)
+	var cards: Array = d.cards
+	set_meta("deck_id", str(d.id))
+	set_meta("st", st)
+	set_meta("n_cards", cards.size())
+	Kit.box(self, Rect2(Vector2(-3, -3), size + Vector2(6, 6)), Color(0, 0, 0, 0.6), Kit.CLEAR, 4)
+	Kit.box(self, Rect2(0, 0, w, BAND_H), col, Kit.CLEAR, 0)
+	Kit.outline(Kit.put(self, str(d.n), 36, Color.WHITE, Rect2(16, 0, w - 32, BAND_H), HORIZONTAL_ALIGNMENT_LEFT, "display"))
+	var pic := Kit.picture(self, Rect2(0, BAND_H, w, PIC_H), Pics.tex("res://assets/decks/%s.webp" % str(d.id)))
+	pic.name = "Painting"
+	pic.get_parent().name = "PicClip"
+	pic.get_parent().mouse_filter = Control.MOUSE_FILTER_PASS
+	Kit.help(pic.get_parent(), "# %s\n%s" % [str(d.n), str(d.tip)], "up")
+	_fan(cards, st, noplay)
+	var bar := Kit.box(self, Rect2(0, BAND_H + PIC_H, w, BAR_H), Color("#1b2234"), Kit.CLEAR, 0)
+	var x := 16.0
+	if cards.size():
+		var nl := Kit.put(bar, str(cards.size()), 30, Kit.GOLD, Rect2(x, 0, 60, BAR_H), HORIZONTAL_ALIGNMENT_LEFT, "display")
+		x += nl.get_theme_font("font").get_string_size(nl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x + 8.0
+		Kit.put(bar, "CARDS", 26, Kit.TXT, Rect2(x, 0, 80, BAR_H), HORIZONTAL_ALIGNMENT_LEFT, "display")
+		x += 70.0
+	var st_col: Color = {"ready": Kit.GRN, "test": Color("#ffb547"), "soon": Kit.DIM}[st]
+	Kit.put(bar, str(status[st]), 24, st_col, Rect2(x, 0, 190, BAR_H), HORIZONTAL_ALIGNMENT_LEFT, "display").name = "Status"
+	var ok := st == "ready"
+	play_btn = Kit.big_button("PLAY", "", func(): play.emit(str(d.id)), "# Play\nFight with this deck." if ok else "# Not yet\n" + str(noplay.get(st, "")), Kit.GRN if ok else Color("#3a4560"))
+	play_btn.name = "Play"
+	play_btn.position = Vector2(w - 170, BAND_H + PIC_H + 7)
+	play_btn.size = Vector2(156, BAR_H - 14)
+	play_btn.disabled = not ok
+	if not ok:   # a grey PLAY still says why on hover: a disabled button gets no mouse, so a plate over it carries the help
+		var why := Control.new()
+		why.name = "PlayWhy"
+		why.position = play_btn.position
+		why.size = play_btn.size
+		why.mouse_filter = Control.MOUSE_FILTER_PASS
+		Kit.help(why, "# Not yet\n" + str(noplay.get(st, "")), "up")
+		add_child(play_btn)
+		add_child(why)
+	else:
+		add_child(play_btn)
+
+
+## the fan: three cards of the deck, the middle one on top, over a green BROWSE plate (a deck with no cards: three backs)
+func _fan(cards: Array, st: String, noplay: Dictionary) -> void:
+	var w := size.x
+	fan = Button.new()
+	fan.name = "Fan"
+	fan.focus_mode = Control.FOCUS_NONE
+	for s in ["normal", "hover", "pressed", "focus", "disabled"]:
+		fan.add_theme_stylebox_override(s, StyleBoxEmpty.new())
+	fan.size = Vector2(200, 176)
+	fan.position = Vector2(w - fan.size.x - 14, BAND_H + PIC_H - fan.size.y - 12)
+	add_child(fan)
+	var ids: Array = deck.fan
+	var cw := FAN_CARD * FAN_SCALE
+	for i in 3:
+		var c: Control
+		if ids.size() > i:
+			c = Cards.card(_find(cards, str(ids[i])), FAN_CARD)
+			c.scale = Vector2.ONE * FAN_SCALE
+			Cards.quiet(c)
+		else:
+			c = Cards.back(FAN_CARD)
+			c.scale = Vector2.ONE * FAN_SCALE
+		c.pivot_offset = Vector2(FAN_CARD.x / 2.0, FAN_CARD.y * 1.15)
+		c.position = Vector2(fan.size.x / 2.0 - FAN_CARD.x / 2.0, fan.size.y - FAN_CARD.y - 6)
+		c.rotation_degrees = [-14.0, 0.0, 14.0][i]
+		c.position.x += [-30.0, 0.0, 30.0][i] * 1.0
+		c.position.y += [0.0, -8.0, 0.0][i]
+		c.z_index = 2 if i == 1 else 1
+		c.name = "FanCard%d" % i
+		fan.add_child(c)
+	var has := cards.size() > 0
+	var lbl := Kit.box(fan, Rect2(fan.size.x / 2.0 - 70, fan.size.y - 26, 140, 32), Kit.GRN if has else Color("#3a4560"), Kit.CLEAR, 3)
+	lbl.z_index = 3
+	Kit.put(lbl, ("BROWSE %d" % cards.size()) if has else "NO CARDS YET", 22, Kit.INK if has else Color("#aeb8cc"), Rect2(0, 0, 140, 32), HORIZONTAL_ALIGNMENT_CENTER, "display")
+	if has:
+		fan.pressed.connect(func(): browse.emit(str(deck.id)))
+		fan.pressed.connect(Kit.click)
+		Kit.help(fan, "# Browse\nEvery card of the %s deck." % str(deck.n).to_lower(), "up")
+	else:
+		Kit.help(fan, "# No cards yet\n" + str(noplay.get(st, "")), "up")
+
+
+static func _find(cards: Array, id: String) -> Dictionary:
+	for c in cards:
+		if str(c.id) == id:
+			return c
+	return {"id": id, "n": id, "kind": "punch", "art": ""}

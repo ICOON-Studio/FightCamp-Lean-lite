@@ -1,0 +1,82 @@
+extends RefCounted
+## DECKS1 (S597): a deck card in the fight's own face (Fight4CardArt, look B): the painting, the frame in its family colour, the
+## stamina gem, HIT (or a grapple's chance), the name with DAMAGE and CRIT. The fight's paintings live in assets/fight4/cards_b;
+## the kick / knee / elbow / grapple ones DECKS1 painted (our rig, repainted) in assets/decks/cards - put in the card's window here.
+## c: one card of DecksData ({id, n, cost, kind, art, hit, dmg, crit, base, where}).
+
+const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
+const Art := preload("res://scripts/ui/fight4/Fight4CardArt.gd")
+const Pics := preload("res://scripts/ui/decks/DeckPics.gd")
+const OWN := "res://assets/decks/cards/"
+const FAM := {"punch": "punch", "kick": "punch", "knee": "punch", "elbow": "punch", "trick": "trick", "defence": "defence",
+	"answer": "defence", "move": "move", "grapple": "move", "submission": "trick"}
+const KIND := {"punch": "PUNCH", "kick": "KICK", "knee": "KNEE", "elbow": "ELBOW", "trick": "TRICK", "defence": "DEFENCE",
+	"move": "MOVE", "grapple": "GRAPPLE", "submission": "SUBMISSION", "answer": "ANSWER"}
+
+
+static func card(c: Dictionary, sz: Vector2) -> Button:
+	var kind := str(c.get("kind", "punch"))
+	var art := str(c.get("art", ""))
+	var fight_art := str(c.id) if Art.key(str(c.id)) != "" else ""   # the fight paints it (Fight4Kit.ART by card id)
+	var o := {"id": str(c.id), "art": fight_art if fight_art != "" else "~", "name": str(c.n), "kind": KIND.get(kind, kind.to_upper()),
+		"fam": FAM.get(kind, "defence"), "tip": tip(c)}
+	if c.has("cost"):
+		o.cost = int(c.cost)
+	if c.has("hit"):
+		o.rows = [["HIT", "%d%%" % int(c.hit), Kit.TXT], ["DAMAGE", str(int(c.dmg)), Kit.ORG], ["CRIT", "%d%%" % int(c.crit), Kit.GOLD]]
+	elif c.has("base"):
+		o.big = "%d%%" % int(c.base)
+		o.big_word = "CHANCE"
+		o.big_col = Kit.GOLD
+	var b: Button = Art.card(o, sz)
+	b.name = "Card_" + str(c.id)
+	var own: Texture2D = Pics.tex(OWN + art + ".webp") if fight_art == "" and art != "" else null
+	if own != null:
+		_own_painting(b, own, art)
+	return b
+
+
+## our own painting into the card's window, under the name strip (the fight's painter left its empty plate there)
+static func _own_painting(b: Button, t: Texture2D, art: String) -> void:
+	var body: Control = b.get_child(0)
+	var win: Control = body.get_child(0)
+	for i in 2:   # the empty plate and its glyph (Fight4CardArt.card, no painting)
+		var ch := win.get_child(0)
+		win.remove_child(ch)
+		ch.free()
+	var tr: TextureRect = Art.paint(win, win.size, t, art, false)
+	win.move_child(tr, 0)
+	b.set_meta("painted", t.resource_path)
+
+
+## a card in a fan: no hover of its own (the fan is the button)
+static func quiet(c: Control) -> void:
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if c is Button:
+		(c as Button).disabled = false
+	for ch in c.find_children("*", "Control", true, false):
+		(ch as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+## a card back: a deck with no cards yet
+static func back(sz: Vector2) -> Control:
+	var p := Panel.new()
+	p.add_theme_stylebox_override("panel", Kit.style(Color("#1a2238"), Color("#3a4560"), 12, 3))
+	p.size = sz
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Kit.put(p, "?", 72, Color("#3a4560"), Rect2(Vector2.ZERO, sz), HORIZONTAL_ALIGNMENT_CENTER, "display")
+	return p
+
+
+static func tip(c: Dictionary) -> String:
+	var k := str(c.get("kind", ""))
+	var t := "# %s\nKIND|%s" % [str(c.n), KIND.get(k, k).to_lower()]
+	if c.has("cost"):
+		t += "\nSTAMINA|%d" % int(c.cost)
+	if c.has("hit"):
+		t += "\nHIT|%d%%\nDAMAGE|%d\nCRIT|%d%%" % [int(c.hit), int(c.dmg), int(c.crit)]
+	elif c.has("base"):
+		t += "\nWORKS|%d%% before skills" % int(c.base)
+	if str(c.get("where", "")) != "":
+		t += "\nPlayed " + str(c.where)
+	return t

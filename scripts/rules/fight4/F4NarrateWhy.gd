@@ -12,6 +12,8 @@ const ALT := [
 	["^(\\S+) picked no defence - it came in clean\\.$", "nodef"],
 	["^(\\S+) (?:was|were) punching too - a punch into a punch crits more\\.$", "into"],
 ]
+## NARRATE6: what answers a defence picked again and again
+const ANSWERS_IT := [["^Trade", "a feint or a body shot answers it"], ["^Slip", "hooks and uppercuts beat it"], ["^Roll", "straight punches and uppercuts beat it"], ["(?i)^Block high", "body punches go under it"], ["(?i)^Block low", "head punches go over it"]]
 const CRIT_RE := "crit \\d+% \\(([^)]*)\\)"
 
 
@@ -44,6 +46,33 @@ static func fresh1(N: Dictionary, w: Dictionary) -> Dictionary:
 	return w
 
 
+## NARRATE6: the biggest punch (by damage, the first of equals), or null
+static func big1(a: Array):
+	var s: Array = W.D.stable_sort(a, func(x, y): return int(y.get("dmg", 0)) - int(x.get("dmg", 0)))
+	return s[0] if not s.is_empty() else null
+
+
+## " -12" after a headline (NARRATE6: the headline freezes on the biggest punch, with its number)
+static func dm(l) -> String:
+	return " %s%s" % [W.MINUS, W.js(l.dmg)] if l != null and W.jt(l.get("dmg")) else ""
+
+
+## NARRATE6: when his picks explain it, the read and its answer
+static func read_of(N: Dictionary, o: int, a) -> String:
+	if o == N.me or not W.jt(a):
+		return ""
+	var h: Array = N.ans[o].filter(func(x): return not W.t("^takes it", x))
+	var n: int = h.filter(func(x): return x == a).size()
+	for w in ANSWERS_IT:
+		if W.t(w[0], a):
+			return "%s has picked %s %d of %d - %s." % [N.names[o], W.lc(a), n, h.size(), w[1]] if h.size() >= 4 and n * 2 >= h.size() else ""
+	return ""
+
+
+static func how(d: String) -> String:
+	return "rolled" if d == "roll" else "slipped" if d == "slip" else "blocked"
+
+
 ## PLAY-BY-PLAY: the biggest thing first, the thrower named first. { p: { k, text, key, icon }, kind, kl }
 static func headline(N: Dictionary, h: Dictionary) -> Dictionary:
 	var nm: Array = N.names
@@ -73,7 +102,7 @@ static func headline(N: Dictionary, h: Dictionary) -> Dictionary:
 		kl = h.crit
 		kind = "crit"
 		k = int(kl.k)
-		text = "%s lands flush!" % W.head(N, kl)
+		text = "%s lands flush!%s" % [W.head(N, kl), dm(kl)]
 		key = "pbp_crit"
 		icon = "crit"
 	elif h.warn != null:
@@ -86,14 +115,14 @@ static func headline(N: Dictionary, h: Dictionary) -> Dictionary:
 		kl = h.hurt
 		kind = "land"
 		k = int(kl.k)
-		text = "%s hurts %s!" % [W.head(N, kl), W.who(N, 1 - k)]
+		text = "%s hurts %s!%s" % [W.head(N, kl), W.who(N, 1 - k), dm(kl)]
 		key = "pbp_hurt"
 		icon = "hurt"
 	elif h.ctr != null and not byB.is_empty():
-		kl = byB[0]
+		kl = big1(byB)
 		kind = "counter"
 		k = B
-		text = "%s lands on the counter!" % W.head(N, kl)
+		text = "%s lands on the counter!%s" % [W.head(N, kl), dm(kl)]
 		key = "pbp_counter"
 		icon = "counter"
 	elif h.gb != null:
@@ -105,27 +134,28 @@ static func headline(N: Dictionary, h: Dictionary) -> Dictionary:
 		key = "pbp_guardbreak"
 		icon = "shield"
 		if kind == "land":
-			kl = byA[0] if not byA.is_empty() else byB[0]
+			kl = big1(byA if not byA.is_empty() else byB)
+			text = "%s breaks the guard - %s lands!%s" % [W.head(N, gb), W.hp(N, kl), dm(kl)]
 	elif h.feintBit != null and not byA.is_empty():
-		kl = byA[0]
+		kl = big1(byA)
 		kind = "feint"
 		k = A
-		text = "%s works - %s lands!" % [W.tk(A, (W.Whose(N, A) + " feint").to_upper()), W.hp(N, kl)]
+		text = "%s works - %s lands!%s" % [W.tk(A, (W.Whose(N, A) + " feint").to_upper()), W.hp(N, kl), dm(kl)]
 		key = "pbp_feint_bit"
 		icon = "feint"
 	elif h.stop != null and not byB.is_empty():
 		kl = byB[0]
 		kind = "stop"
 		k = B
-		text = "%s stops %s combination!" % [W.head(N, kl), W.whose(N, A)]
+		text = "%s stops %s combination!%s" % [W.head(N, kl), W.whose(N, A), dm(kl)]
 		key = "pbp_stopped"
 		icon = "counter"
 	elif not byA.is_empty() and not byB.is_empty():
-		kl = byA[0]
 		kind = "trade"
 		var f1: Dictionary = W.first(P, func(l): return W.land(l))
+		kl = f1
 		k = int(f1.k)
-		text = "%s lands first in the trade!" % W.head(N, f1)
+		text = "%s lands first in the trade!%s" % [W.head(N, f1), dm(f1)]
 		key = "pbp_trade"
 		icon = "trade"
 	elif h.cl != null:
@@ -138,14 +168,11 @@ static func headline(N: Dictionary, h: Dictionary) -> Dictionary:
 	elif not byA.is_empty() or not byB.is_empty():
 		var by: Array = byA if not byA.is_empty() else byB
 		k = int(by[0].k)
-		kl = by[0]
+		kl = big1(by)
 		kind = "land"
 		var body: bool = by.all(func(l): return W.card(N, l.id).get("zone") == "body")
 		var jab: bool = by.all(func(l): return W.jt(W.card(N, l.id).get("jab")))
-		if by.size() > 1:
-			text = W.head(N, by[0]) + " + " + " + ".join(by.slice(1).map(func(l): return W.hp(N, l))) + " land!"
-		else:
-			text = W.head(N, by[0]) + " lands" + (" to the body." if body and not W.t("^Body", W.pn(by[0].id, C)) else ".")
+		text = W.head(N, kl) + " lands" + (" to the body" if body and not W.t("^Body", W.pn(kl.id, C)) else "") + "!" + dm(kl) + (" (+%d more)" % (by.size() - 1) if by.size() > 1 else "")
 		key = "pbp_body" if body else "pbp_jab" if jab else "pbp_land"
 		icon = "hit"
 	elif P.any(func(l): return l.k == A and l.res == "slipped"):
@@ -196,7 +223,8 @@ static func headline(N: Dictionary, h: Dictionary) -> Dictionary:
 	return {"p": {"k": k, "text": text, "key": key, "icon": icon}, "kind": kind, "kl": kl}
 
 
-static func _critwhy(N: Dictionary, id: String, k: int, o: int) -> Array:
+static func _critwhy(N: Dictionary, id: String, k: int, o: int, c: Dictionary) -> Array:
+	var cn: String = str(c.n) if not c.is_empty() else "punch"
 	match id:
 		"counter":
 			return ["%s made %s miss, then countered - a counter crits more." % [W.Who(N, k), W.who(N, o)], "an_counter"]
@@ -219,11 +247,11 @@ static func _critwhy(N: Dictionary, id: String, k: int, o: int) -> Array:
 		"the press":
 			return ["%s walked in behind it - the press adds power." % W.Who(N, k), null]
 		"at full reach":
-			return ["Thrown at full reach - a straight punch is best at the end of its range.", null]
+			return ["%s %s was thrown at full reach - a straight punch is best at the end of its range." % [W.Whose(N, k), cn], null]
 		"behind the jab":
-			return ["The jab set it up - a punch behind the jab crits more.", null]
+			return ["The jab set up %s %s - a punch behind the jab crits more." % [W.whose(N, k), cn], null]
 		"after the body punch":
-			return ["The body punch brought %s guard down - then upstairs." % W.whose(N, o), null]
+			return ["The body punch brought %s guard down - then %s %s went upstairs." % [W.whose(N, o), W.whose(N, k), cn], null]
 	return []
 
 
@@ -261,8 +289,8 @@ static func misfit(N: Dictionary, c: Dictionary, a: String, o: int) -> Array:
 	return []
 
 
-static func _r(text: String, key = null, tip = "") -> Dictionary:
-	return {"text": text, "key": key, "tip": tip}
+static func _r(text: String, key = null, tip = "", sub := "") -> Dictionary:
+	return {"text": text, "key": key, "tip": tip, "sub": sub}
 
 
 ## THE WHY: exactly one a row, about the punch the headline names. tip = the numbers for the hover
@@ -293,23 +321,24 @@ static func analyst(N: Dictionary, X: Dictionary) -> Dictionary:
 		parts = W.D.stable_sort(parts, func(x, y): return y[1] - x[1])
 		var cm: Array = W.ex(CRIT_RE, kl.get("t"))
 		var ctip: String = "crit: %s" % (cm[1] if not cm.is_empty() and W.jt(cm[1]) else "")
+		var cp = pct_of(kl.get("t"), "crit (\\d+)%")
+		var csub: String = "Its crit chance was %d%%." % cp if cp != null else ""
 		var mis: Array = misfit(N, c, a, o)
 		if not parts.is_empty():
-			var cw: Array = _critwhy(N, parts[0][0], k, o)
+			var cw: Array = _critwhy(N, parts[0][0], k, o, c)
 			if not cw.is_empty():
-				return _r(cw[0], cw[1], ctip)
+				return _r(cw[0], cw[1], ctip, csub)
 		if not mis.is_empty():
-			return _r(mis[0], mis[1], ctip)
-		var cp = pct_of(kl.get("t"), "crit (\\d+)%")
+			return _r(mis[0], mis[1], ctip, csub)
 		var df: Array = W.ex("(?:his|your) (block|slip|roll) (\\d+)%: rolled \\d+, it comes through", W.tx(kl))
 		var sbk = W.first(L, func(l): return l.get("step") == "back" and l.get("k") == o)
 		var thru: String
 		if not df.is_empty() and df[1] == "block" and o == A:
-			thru = "%s raised guard failed (it stops %s%%) - the %s came through" % [W.Whose(N, o), df[2], c.n]
+			thru = "The %s got past %s raised guard - it stops %s%%, this one came through" % [c.n, W.whose(N, o), df[2]]
 		elif df.is_empty() and a == "" and sbk != null:
 			thru = "%s stepped back to %s - the %s still reached" % [W.Who(N, o), W.rng(sbk.get("d")), c.n]
 		elif not df.is_empty():
-			thru = "%s %s was the right answer but failed (it works %s%%) - the %s came through" % [W.Whose(N, o), df[1], df[2], c.n]
+			thru = "%s %s - the right answer, it works %s%% of the time; this time the %s got through" % [W.Who(N, o), how(df[1]), df[2], c.n]
 		elif o == A:
 			thru = "%s %s punching - nothing covered the %s" % [W.Who(N, o), W.vb(N, o, "were", "was"), c.n]
 		elif caught(N, L, o):
@@ -318,29 +347,32 @@ static func analyst(N: Dictionary, X: Dictionary) -> Dictionary:
 			thru = "%s picked no defence - the %s came in clean" % [W.Who(N, o), c.n]
 		else:
 			thru = "The %s got through" % c.n
-		return _r("%s, and its %s%% crit chance came up." % [thru, W.n(cp)], null, ctip)
+		return _r("%s, and it crit." % thru, null, ctip, csub)
 	if kind == "feint":
 		return _r("%s feint pulled %s defence - the real punch was free." % [W.Whose(N, A), W.whose(N, B)], "an_feint", W.tx(X.feintBit) if X.feintBit != null and W.has(X.feintBit, "t") else "")
 	if kind == "stop":
 		var cut: Dictionary = W.card(N, ld.left[0]) if ld.get("left") is Array and not ld.left.is_empty() else {}
+		var rd: String = read_of(N, B, X.ans.get(B))
 		var ikl: int = P.find(kl)
 		var first_in: bool = not P.any(func(l): return l.k == A and W.land(l) and P.find(l) < ikl)
 		if not cut.is_empty() and first_in and W.spd(c) > W.spd(cut):
-			return _r("%s %s (speed %d) beat %s %s (speed %d) - the faster punch goes first." % [W.Whose(N, B), c.n, W.spd(c), W.whose(N, A), cut.n, W.spd(cut)], "an_trade", tip)
+			return _r("%s %s beat %s %s - the faster punch goes first." % [W.Whose(N, B), c.n, W.whose(N, A), cut.n], "an_trade", tip, rd if rd != "" else "Speed %d against %d." % [W.spd(c), W.spd(cut)])
 		if not cut.is_empty() and first_in and W.spd(c) == W.spd(cut):
-			return _r("Same speed (%d) - a tie goes to the man who traded, and %s did." % [W.spd(c), W.who(N, B)], "an_trade", tip)
-		return _r("%s traded and landed - that ends the combination%s." % [W.Who(N, B), " (the %s never came)" % cut.n if not cut.is_empty() else ""], "an_trade", tip)
+			return _r("Same speed - a tie goes to the man who traded, and %s did." % W.who(N, B), "an_trade", tip, rd if rd != "" else "Both speed %d." % W.spd(c))
+		return _r("%s traded and %s %s landed - that ends the combination%s." % [W.Who(N, B), W.whose(N, B), c.n, " (the %s never came)" % cut.n if not cut.is_empty() else ""], "an_trade", tip, rd)
 	if kind == "counter":
 		var m = W.first(P, func(l): return l.k == A and (l.res == "slipped" or l.res == "short"))
 		var bl = W.first(P, func(l): return l.k == A and l.res == "blocked")
 		var fh = W.first(L, func(l): return W.f(l, "feint") and W.t("did not bite", l.get("t")))
+		var rd: String = read_of(N, B, X.ans.get(B))
+		var cn: String = "%s %s" % [W.whose(N, B), c.n]
 		if m == null and fh != null:
-			return _r("%s did not bite on %s feint - and the counter was free." % [W.Who(N, B), W.whose(N, A)], "an_counter", tip)
+			return _r("%s did not bite on %s feint - %s was a free counter." % [W.Who(N, B), W.whose(N, A), cn], "an_counter", tip, rd)
 		if m != null:
-			return _r("%s %s %s %s - the counter was free." % [W.Who(N, B), "stepped back from" if m.res == "short" else "rolled under" if W.card(N, m.id).get("line") == "hook" else "slipped", W.whose(N, A), W.pn(m.id, C)], "an_counter", tip)
+			return _r("%s %s %s %s - %s was a free counter." % [W.Who(N, B), "stepped back from" if m.res == "short" else "rolled under" if W.card(N, m.id).get("line") == "hook" else "slipped", W.whose(N, A), W.pn(m.id, C), cn], "an_counter", tip, rd)
 		if bl != null:
-			return _r("%s blocked %s %s, then countered." % [W.Who(N, B), W.whose(N, A), W.pn(bl.id, C)], "an_counter", tip)
-		return _r("%s countered into the opening." % W.Who(N, B), "an_counter", tip)
+			return _r("%s blocked %s %s, then countered with %s." % [W.Who(N, B), W.whose(N, A), W.pn(bl.id, C), cn], "an_counter", tip, rd)
+		return _r("%s countered into the opening with %s." % [W.Who(N, B), cn], "an_counter", tip, rd)
 	if kind == "land" or kind == "trade":
 		var mis: Array = misfit(N, c, a, o)
 		if not mis.is_empty():
@@ -354,11 +386,14 @@ static func analyst(N: Dictionary, X: Dictionary) -> Dictionary:
 			return _r("%s picked %s %d times - %s %s read it." % [W.Who(N, o), W.lc(run), h.filter(func(x): return x == run).size(), W.who(N, k), W.vb(N, k, "have", "has")], "an_read", "%s answers so far: %s" % [W.Whose(N, o), ", ".join(h)])
 		var st: Array = W.ex("his (block|slip|roll) (\\d+)%: rolled (\\d+), it comes through", W.tx(kl))
 		if not st.is_empty() and st[1] == "block" and o == A:
-			return _r("%s %s beat %s raised guard - it stops %s%% of them." % [W.Whose(N, k), c.n, W.whose(N, o), st[2]], null, tip)
+			return _r("%s %s got past %s raised guard - it stops %s%%, this one was in the other %d%%." % [W.Whose(N, k), c.n, W.whose(N, o), st[2], 100 - int(st[2])], null, tip)
+		if not st.is_empty() and st[1] == "block":
+			var bz: bool = c.zone == "body"
+			return _r("%s %s got past %s %s block - it stops %s%% of %s punches, this one was in the %d%%." % [W.Whose(N, k), c.n, W.whose(N, o), "low" if bz else "high", st[2], "body" if bz else "head", 100 - int(st[2])], null, tip)
 		if not st.is_empty():
-			return _r("%s %s beat the block - it was in the right place and stops %s%% of them." % [W.Whose(N, k), c.n, st[2]] if st[1] == "block" else "%s %s beat the odds - %s %s was the right answer and stops it %s%% of the time." % [W.Whose(N, k), c.n, W.whose(N, o), st[1], st[2]], null, tip)
+			return _r("%s %s - the right answer, it works %s%% of the time; the %s was in the other %d%%." % [W.Who(N, o), how(st[1]), st[2], c.n, 100 - int(st[2])], null, tip)
 		if kind == "trade" or a == "Trade":
-			return _r("Both threw at once - the faster punch lands first.", "an_trade", tip)
+			return _r("Both threw at once - the faster punch lands first.", "an_trade", tip, read_of(N, o, a))
 		if caught(N, L, o):
 			return _r("%s %s caught stepping back - the %s came in clean." % [W.Who(N, o), W.vb(N, o, "were", "was"), c.n], null, tip)
 		var sb = W.first(L, func(l): return l.get("step") == "back" and l.get("k") == o)
@@ -368,12 +403,13 @@ static func analyst(N: Dictionary, X: Dictionary) -> Dictionary:
 			return _r("%s %s punching - nothing covered the %s." % [W.Who(N, o), W.vb(N, o, "were", "was"), c.n], null, tip)
 		if a == "" or W.t("^takes it", a):
 			return _r("%s picked no defence - it came in clean." % W.Who(N, o), null, tip)
-		var u = pct_of(kl.get("t"), "under (\\d+)%")
-		return _r("%s %s does not cover the %s - it had %s%% to land." % [W.cap(W.whose(N, o)), W.lc(a), c.n, W.n(u) if W.jt(u) else "?"], null, tip)
+		var lp = pct_of(kl.get("t"), "under (\\d+)%")
+		return _r("%s picked %s - it does not cover the %s." % [W.Who(N, o), W.lc(a), c.n], null, tip, "It had %d%% to land." % lp if lp != null else "")
 	if kind == "slip":
 		var roll: bool = c.line == "hook"
 		var p = pct_of(kl.get("t"), "his (?:slip|roll) (\\d+)%")
-		return _r("%s picked the right answer - a %s, and %s %s is %s%s." % [W.Who(N, B), "roll beats hooks" if roll else "slip beats straight punches", W.whose(N, A), c.n, "a hook" if roll else "straight", " (it works %d%% of the time)" % p if W.jt(p) else ""], null, tip)
+		var rd: String = read_of(N, B, X.ans.get(B))
+		return _r("%s %s - a %s, and %s %s is %s." % [W.Who(N, B), "rolled" if roll else "slipped", "roll beats hooks" if roll else "slip beats straight punches", W.whose(N, A), c.n, "a hook" if roll else "straight"], null, tip, rd if rd != "" else ("It works %d%% of the time." % p if W.jt(p) else ""))
 	if kind == "block" and X.gb != null:
 		return _r("%s %s hit the block so hard it broke %s guard - heavy punches into a guard wear it down." % [W.Whose(N, X.gb.k), W.pn(X.gb.id, C), W.whose(N, 1 - int(X.gb.k))], null, tip)
 	if kind == "block":
@@ -383,7 +419,8 @@ static func analyst(N: Dictionary, X: Dictionary) -> Dictionary:
 				zs.append(W.card(N, l.id).zone)
 		var p = pct_of(kl.get("t"), "his block (\\d+)%")
 		var went: String = ("to the body" if zs[0] == "body" else "to the head") if zs.size() == 1 else "where the gloves were"
-		return _r("%s blocked %s and %s punches went %s - right into the block%s." % [W.Who(N, B), "low" if zs.size() == 1 and zs[0] == "body" else "high", W.whose(N, A), went, " (it stops %d%% of each)" % p if W.jt(p) else ""], null, tip)
+		var rd: String = read_of(N, B, X.ans.get(B))
+		return _r("%s blocked %s and %s punches went %s - right into the block." % [W.Who(N, B), "low" if zs.size() == 1 and zs[0] == "body" else "high", W.whose(N, A), went], null, tip, rd if rd != "" else ("It stops %d%% of each." % p if W.jt(p) else ""))
 	if kind == "short":
 		var sb = W.first(L, func(l): return l.get("step") == "back" and l.get("k") == o)
 		return _r("%s stepped back to %s - the %s could not reach." % [W.Who(N, o), W.rng(sb.get("d")), c.n] if sb != null else "%s is too far for the %s." % [W.rng(kl.get("d")), c.n], null, tip)
@@ -396,9 +433,18 @@ static func analyst(N: Dictionary, X: Dictionary) -> Dictionary:
 		if c.line == "straight" and kl.get("d") == 1:
 			return _r("Too close for a straight punch - it gets smothered.", null, tip)
 		var hpp = pct_of(kl.get("t"), "over (\\d+)%")
+		var rg: String = W.rng(kl.get("d"))
 		if hpp != null and hpp < 60:
-			return _r("%s is a hard range for the %s - only %d%% to land from there." % [W.rng(kl.get("d")), c.n, hpp], null, tip)
-		return _r("The %s had %s%% to land from %s - a %s%% miss came up. Keep throwing it." % [c.n, str(hpp) if hpp != null else "?", W.rng(kl.get("d")), str(100 - hpp) if hpp != null else "?"], null, tip)
+			return _r("%s is a hard range for the %s." % [rg, c.n], null, tip, "Only %d%% to land from there." % hpp)
+		var cause: String
+		if W.t("^Trade", a):
+			cause = "%s chose to trade - %s stood and punched back, and the %s just missed." % [W.Who(N, o), W.vb(N, o, "you", "he"), c.n]
+		elif a == "" or W.t("^takes it", a):
+			cause = "Nothing stopped it - the %s just missed." % c.n
+		else:
+			cause = "The %s just missed." % c.n
+		var sub: String = ("It lands %d%% from %s: a miss is about 1 in %d." % [hpp, rg, maxi(2, W.D.jround(100.0 / maxi(1, 100 - hpp)))] if hpp != null else "") + (" Keep throwing it." if k == N.me else "")
+		return _r(cause, null, tip, sub.strip_edges())
 	if kind == "feintHeld":
 		return _r("%s held still - a feint only works if he moves." % W.Who(N, B), null, "")
 	if kind == "clinch":

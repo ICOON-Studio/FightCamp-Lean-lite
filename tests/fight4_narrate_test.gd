@@ -69,7 +69,7 @@ static func project(o: Dictionary) -> Dictionary:
 	if o.has("ex"):
 		var x: Dictionary = o.ex
 		r.ex = {"pbp": {"k": x.pbp.k, "text": x.pbp.text, "key": x.pbp.key, "icon": x.pbp.icon, "chain": x.pbp.chain, "side": x.pbp.side, "total": x.pbp.total, "voice": pv(x.pbp.voice)},
-			"an": {"text": x.an.text, "key": x.an.key, "tip": x.an.tip if W.jt(x.an.tip) else "", "voice": pv(x.an.voice)}, "next": x.next, "tag": x.tag, "row": x.row, "last": x.last}
+			"an": {"text": x.an.text, "key": x.an.key, "tip": x.an.tip if W.jt(x.an.tip) else "", "sub": x.an.get("sub", ""), "voice": pv(x.an.voice)}, "next": x.next, "rule": x.rule, "tag": x.tag, "row": x.row, "last": x.last}
 	return r
 
 

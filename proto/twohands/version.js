@@ -4,6 +4,10 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.11', date: '2026-12-04', items: [
+    'decks.html (new): the DECKS page - one panel a discipline (boxing, kickboxing, muay thai, wrestling, BJJ, MMA, karate) with its own painting of our two men, a fan of three of its real cards, the number of cards and whether you can play it. PLAY on boxing opens the fight; the others say IN TESTING (rules built, not on the fight screen yet) and karate COMING SOON. Click a fan to see every card of that deck.',
+    'New card paintings for the kicks, knees, elbow and grappling cards the decks show (Low Kick, Body Kick, Head Kick, Knee, Knee to the Head, Elbow, Takedown, Tie Up, Body Lock, Pull Guard, Triangle, Arm Lock).',
+  ] },
   { v: '0.597.10', date: '2026-12-03', items: [
     'fight4.html commentator, sofa sizes: the headline is 40 px, the punch list and the WHY 30 px, LAST 24 px, nothing under 22; the booth is 640 px wide and sits 32 px off the screen edge; IRON\'S PICKS has a dark panel; the round story is 30 px.',
     'fight4.html commentator: one punch a line, each with its man\'s chip; the defence comes first ("IRON defends: TRADE"); a punch that never came gets a grey line ("Cross: not thrown (combo cut)"); words like Trade, Press, Counter and Crit are explained once a fight in grey.',

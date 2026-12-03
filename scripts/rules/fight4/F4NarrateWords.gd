@@ -152,7 +152,7 @@ static func res_path(file: String) -> String:
 
 
 static func plain(s) -> String:
-	return rx("\\[\\[[\\dgd]\\|([^\\]]*)\\]\\]").sub(str(s) if jt(s) else "", "$1", true)
+	return rx("\\[\\[[\\dgdaq]\\|([^\\]]*)\\]\\]").sub(str(s) if jt(s) else "", "$1", true)
 
 
 static func pn(id, C: Dictionary) -> String:
