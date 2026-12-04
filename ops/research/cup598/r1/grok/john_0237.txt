@@ -1,0 +1,21 @@
+Bout b7: John x2b0 v Tempo. Round 1 of 3, exchange 3 of 10. The judges: 0-0.
+Range: Mid. Tempo has the lead.
+You - John x2b0: head 115/122, body 65/65, stamina 30/31, guard 6/6.
+Him - Tempo: head 122/122, body 65/65, stamina 18/28, guard 6/6.
+Tempo leads: you see his Jab and 3 more card(s) face down.
+YOUR MOVE (react): pick one of the 7 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Right Hook and 3 more / John x2b0 steps back (rolled 58 under 67%) - Mid / Tempo's Right Hook: FALLS SHORT / Tempo goes on: Cross / Tempo's Cross: HIT (rolled 56 under 74% - 7 to the head) / Tempo STANDS at 20 / 24 - near the line: he keeps the lead, +12% on his next opener / Tempo has the lead (a clean punch landed)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Counter: Jab, Counter: Body Jab, Counter: Cross, Counter: Stiff Jab, Counter: Check Hook, Counter: Body Cross, Stay. Best punch: Counter: Jab (hit 84%, crit 24%).
+- Stamina: you 30/31, him 18/28 - every card costs stamina; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): It's a 4-card combination, and a block high only stops the right hook. The round's first clinch holds 80% and stops all four, and his card loads tell me nothing | My speed makes the step back work 67%, and his right hook can't reach from Mid. This saves the clinch, so I don't get a holding warning in the first round. | From Mid, a step back takes me to Long, so all four of his cards fall short 67% of the time. A block covers only the jab, and this round's clinch is already use
+YOUR MOVES:
+1) Counter: Jab [cost 1] - hit 84%, crit 24%, damage 3 (crit 5)
+2) Counter: Body Jab [cost 1] - hit 84%, crit 24%, damage 2 (crit 3)
+3) Counter: Cross [cost 2] - hit 74%, crit 29%, damage 5 (crit 9)
+4) Counter: Stiff Jab [cost 1] - hit 80%, crit 24%, damage 3 (crit 5)
+5) Counter: Check Hook [cost 2] - hit 70%, crit 34%, damage 6 (crit 11)
+6) Counter: Body Cross [cost 2] - hit 74%, crit 29%, damage 4 (crit 7)
+7) Stay [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

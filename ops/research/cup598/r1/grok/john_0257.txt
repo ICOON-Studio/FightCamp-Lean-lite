@@ -1,0 +1,16 @@
+Bout b7: John x2b0 v Tempo. Round 3 of 3, exchange 1 of 10. The judges: 17-20.
+Range: Mid. John x2b0 has the lead.
+You - John x2b0: head 94/122, body 60/65, stamina 31/31, guard 6/6.
+Him - Tempo: head 108/122, body 65/65, stamina 17/28, guard 6/6.
+YOUR MOVE (corner): pick one of the 3 actions.
+What just happened: Tempo's corner: his legs, +4 stamina
+Think about now:
+- Between rounds your corner fixes ONE thing. Your lowest now: head at 77%. Fix what he is aiming at, or what you will need next round.
+- Stamina: you 31/31, him 17/28 - every card costs stamina; the judges have it 17-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): Block low stops the body jab 88% and adds +5 strain, which pushes his near-the-line habit over 24 and into a bust. That's been my best way to get a free counter | It's one jab at 59%, about 3 damage, from a man at 1 stamina. A left hook that lands 70% for 7 is the cheap trade I need to start winning rounds. | It's the same spot again, the last exchange of the round. His single jab lands only 59% from an empty tank, so a left hook that lands 70% for 7 is my best swing
+YOUR MOVES:
+1) Corner: legs [cost 0] - +0 stamina
+2) Corner: body [cost 0] - +5 body, and +1 stamina an exchange for 5 exchanges
+3) Corner: head [cost 0] - +5 head
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

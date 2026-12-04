@@ -1,0 +1,20 @@
+Bout b1: John zdz0 v Tempo. Round 3 of 3, exchange 5 of 10. The judges: 17-20.
+Range: Close. Tempo has the lead.
+You - John zdz0: head 54/122, body 54/65, stamina 24/31, guard 6/6, HEAD HURT.
+Him - Tempo: head 65/122, body 65/65, stamina 11/28, guard 6/6.
+Tempo leads: you see his Body Jab and 2 more card(s) face down.
+YOUR MOVE (react): pick one of the 6 actions.
+What just happened: Tempo leads: Cross and 3 more / John zdz0 answers: Block high / Tempo's Cross: BLOCKED (his block 88%: rolled 25) / Tempo steps in - Close / Tempo's Left Hook was a FEINT: John zdz0 did not bite / John zdz0 counters / John zdz0's Jab: CRIT (rolled 24 under crit 24% (+5 Jab, +6 Timing, -2 his Chin, +15 counter) - 5 to the head) / John zdz0 has the lead (the critical hit) / John zdz0 leads: Left Hook and 1 more / Tempo answers: Block high / John zdz0's Left Hook: CRIT (his block 91%: rolled 100, it comes through; rolled 13 under crit 19% (+15 Left Hook, +6 Timing, -2 his Chin) - 12 to the head) / Tempo fires back / Tempo's Right Hook: HIT (rolled 67 under 70% - 8 to the head - John zdz0's head is HURT) / it stops John zdz0's combination / John zdz0 has the lead (the critical hit) / John zdz0 leads: Left Hook / Tempo answers: Block high / John zdz0's Left Hook: BLOCKED (his block 91%: rolled 41) / John zdz0 steps back - Mid / Tempo has the lead (every punch was stopped)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Cover up, Clinch, Fire back: Left Hook, Fire back: Check Hook, Fire back: Cross, Take it. Best punch: Fire back: Left Hook (hit 70%, crit 19%).
+- Stamina: you 24/31, him 11/28 - every card costs stamina; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 17-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): He slips most of the time, and slips don't stop hooks. Two hooks to the head score big while he's low on stamina and I'm behind. | The hook scores against his slips, and stepping back right after keeps my hurt head away from his fire-back right hook. | My head is hurt and two head punches likely follow his body jab. Clinching holds 80% and stops all three cards, which guards against a second knockdown.
+YOUR MOVES:
+1) Cover up [cost 1]
+2) Clinch [cost 2]
+3) Fire back: Left Hook [cost 2] - hit 70%, crit 19%, damage 7 (crit 12)
+4) Fire back: Check Hook [cost 2] - hit 70%, crit 19%, damage 6 (crit 11)
+5) Fire back: Cross [cost 2] - hit 64%, crit 14%, damage 5 (crit 9)
+6) Take it [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

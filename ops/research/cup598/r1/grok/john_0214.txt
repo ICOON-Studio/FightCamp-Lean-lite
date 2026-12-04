@@ -1,0 +1,21 @@
+Bout b6: John x2a0 v Tempo. Round 2 of 3, exchange 4 of 10. The judges: 9-10.
+Range: Close. John x2a0 has the lead.
+You - John x2a0: head 96/124, body 58/67, stamina 18/28, guard 6/6.
+Him - Tempo: head 93/122, body 65/65, stamina 21/28, guard 4/6.
+YOUR MOVE (react): pick one of the 7 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Body Jab and 2 more / John x2a0 answers: Slip / Tempo's Body Jab: SLIPPED (his slip 54%: rolled 5) / John x2a0 counters / John x2a0's Left Hook: MISS (rolled 91 over 64%) / John x2a0 has the lead (made him miss and countered) / John x2a0 leads: Jab and 1 more / Tempo answers: Slip / John x2a0's Jab: HIT (his slip 58%: rolled 77, it comes through; rolled 64 under 68% - 4 to the head) / John x2a0's Uppercut: HIT (rolled 35 under 60% - 13 to the head) / John x2a0 goes on: Cross / John x2a0's Cross: MISS (his slip 58%: rolled 64, it comes through; rolled 85 over 58%) / John x2a0 STANDS at 24 / 24 - near the line: he keeps the lead, +12% on his next opener / John x2a0 has the lead (a clean punch landed)
+Think about now:
+- A window is open: something just went wrong for one man. Options: go, go, go, go, go, go, stand. Best punch: go (hit 68%, crit 6%).
+- Stamina: you 18/28, him 21/28 - every card costs stamina; the judges have it 9-10 against you.
+Your load this combination: 8 planned + 5 strain = 13 / line 24.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): The cross can't bust: it puts me at 19 if it lands or 24 if it misses, and I keep the lead either way. It's free damage while he's at 93. | I'm exactly at 24, so anything more busts. Standing keeps the lead and adds +12% to my next opener. | His favourite answer is the slip, which only stops straights. Opening with the left hook carries my +12% bonus, and the uppercut behind it brings the load to a 
+YOUR MOVES:
+1) GO ON: Uppercut (load 8, BUST 95%) [cost 3] - hit 60%, crit 21%, damage 12 (crit 26)
+2) SWAP to Jab (load 4, BUST 0%) [cost 1] - hit 68%, crit 6%, damage 4 (crit 7)
+3) SWAP to Body Jab (load 5, BUST 0%) [cost 1] - hit 68%, crit 36%, damage 3 (crit 5)
+4) SWAP to Cross (load 7, BUST 95%) [cost 2] - hit 58%, crit 11%, damage 7 (crit 13)
+5) SWAP to Overhand (load 9, BUST 95%) [cost 3] - hit 56%, crit 21%, damage 12 (crit 26)
+6) SWAP to Left Body Hook (load 9, BUST 34%) [cost 2] - hit 66%, crit 46%, damage 7 (crit 13)
+7) STAND [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

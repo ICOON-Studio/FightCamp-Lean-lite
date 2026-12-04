@@ -1,0 +1,27 @@
+{
+ "fun": 6,
+ "mechanics": 5,
+ "depth": 5,
+ "clarity": 7,
+ "fifth_axis": "meaningful answer choices",
+ "fifth": 5,
+ "lowest": "depth",
+ "changes": [
+  "Make a block cost the blocker's guard and stop only one area. Today block high at 88-91% beats most head combinations, so slipping at 54-58% or rolling is rarely worth it.",
+  "Give a broken guard to the blocker as a counter, not to the attacker as a press. Blocking well shouldn't hand the attacker a free crit chance (h3 #5-7, #12-15).",
+  "Settle level cards on knockdowns before damage, and show the holding warning's real penalty. That way clinch and knockdown choices have a known price."
+ ],
+ "moment": {
+  "bout": "r1_M31A_john_h1",
+  "lines": "#186-#196",
+  "what": "I scored the only knockdown, won R3 10-8 and leveled the cards at 28-28, but Tempo won on more damage done. The tiebreak ignores the knockdown, the game's biggest event, so it undercuts the comeback the rules build toward."
+ },
+ "summary": "The crit breakdowns and hurt-head chin rolls give real puncher's-chance tension, and matching the card makes openers a small puzzle. But block high wins most answers, the guard-break press punishes good defence, and the tiebreak and holding rules leave the biggest decisions murky.",
+ "seat": "john",
+ "v": "M31A",
+ "bouts": [
+  "r1_M31A_john_h1",
+  "r1_M31A_john_h2",
+  "r1_M31A_john_h3"
+ ]
+}

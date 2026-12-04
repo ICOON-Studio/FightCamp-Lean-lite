@@ -1,0 +1,16 @@
+Bout b2: John ze00 v Tempo. Round 3 of 3, exchange 1 of 10. The judges: 18-20.
+Range: Mid. Tempo has the lead.
+You - John ze00: head 83/122, body 56/65, stamina 27/28, guard 6/6.
+Him - Tempo: head 71/122, body 51/65, stamina 17/28, guard 6/6.
+YOUR MOVE (corner): pick one of the 3 actions.
+What just happened: Tempo's corner: his legs, +4 stamina
+Think about now:
+- Between rounds your corner fixes ONE thing. Your lowest now: head at 68%. Fix what he is aiming at, or what you will need next round.
+- Stamina: you 27/28, him 17/28 - every card costs stamina; the judges have it 18-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): He keeps rolling, and a roll can't stop a jab. The jab sets up a right hook with a 32% crit chance while he's at 5 stamina. | Block high stops his right hook 88% for one stamina, and his last right hook lead was a feint. He's at 5 stamina, so I'll defend cheaply and counter. | It's the last exchange and he's at 1 stamina. The body hook into right hook just crit him for 15, and I need head points to take this round.
+YOUR MOVES:
+1) Corner: legs [cost 0] - +1 stamina
+2) Corner: body [cost 0] - +5 body, and +1 stamina an exchange for 5 exchanges
+3) Corner: head [cost 0] - +5 head
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

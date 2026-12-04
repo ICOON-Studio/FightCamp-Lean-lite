@@ -1,0 +1,27 @@
+{
+ "fun": 4,
+ "mechanics": 3,
+ "depth": 4,
+ "clarity": 7,
+ "fifth_axis": "defender has real agency",
+ "fifth": 3,
+ "lowest": "mechanics",
+ "changes": [
+  "Stop strain from counting toward the 20-24 stand band. Only landed load should keep the lead, so blocked punches stop helping the leader hold it.",
+  "Pass the lead to the defender when every punch is stopped, or at least cancel the +12% bonus on a total whiff. Being blocked should cost something.",
+  "Draw the next punch at random, or hide its load until it is thrown, so GO ON or STAND is a real gamble. Right now it is solved arithmetic: a jab or hook 'can't bust' because it lands at 17-18 or misses into 22-23."
+ ],
+ "moment": {
+  "bout": "r1_M32B2_opus_v_fable",
+  "lines": "#0-#6",
+  "what": "Fable's Jab and Check Hook were both blocked, yet the 5 strain per miss carried him to 22. He stood, kept the lead and gained +12% on his next opener. My blocks pushed him into the safe band and helped him. He repeated this pattern all fight (#40-#53, #78-#84, #153-#157) and led almost every exchange while landing little."
+ },
+ "summary": "The bust-at-the-line idea adds a readable push-your-luck layer, and the logs explain every roll clearly. But strain on blocked punches feeds the 20-24 stand band, so whiffing still keeps the lead. That makes stopping punches nearly worthless, turns the leader's choice into rote arithmetic, and leaves the defender rotating block and clinch while the referee punishes the clinch.",
+ "seat": "opus",
+ "v": "M32B2",
+ "bouts": [
+  "r1_M32B2_opus_h1",
+  "r1_M32B2_opus_h2",
+  "r1_M32B2_opus_v_fable"
+ ]
+}

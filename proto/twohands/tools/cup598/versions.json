@@ -1,0 +1,13 @@
+{
+ "C2": {
+  "dir": "tools/cup598/c2",
+  "tune": {
+   "clinchAfter1": 1,
+   "critMax": 35,
+   "gasBreath": 3
+  },
+  "score": 1,
+  "name": "the current card fight, fix round 1 (C2: clinch after the opener, crit cap 35, gassed men breathe, live round card)",
+  "note": "THIS VERSION: (1) the CLINCH is tried after his FIRST punch, at Close too: the opener lands as if you took it, the hold then smothers the rest of the combination. (2) No crit chance goes over 35%. (3) A man under 3 stamina cannot lead a punch: his lead is a breath (+4 stamina) or a step. (4) Each message shows the judges' card of the round so far."
+ }
+}

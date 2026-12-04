@@ -1,0 +1,18 @@
+Bout b4: John tfz0 v Tempo. Round 2 of 3, exchange 2 of 10. The judges: 9-10.
+Range: Close. Tempo has the lead.
+You - John tfz0: head 80/122, body 59/65, stamina 25/31, guard 6/6.
+Him - Tempo: head 107/122, body 65/65, stamina 14/28, guard 4/6.
+Tempo leads: you see his Left Hook and 2 more card(s) face down.
+YOUR MOVE (react): pick one of the 4 actions.
+What just happened: Tempo's corner: his legs, +4 stamina / John tfz0's corner: his head, +5 / John tfz0 leads: Check Hook and 1 more / Tempo answers: Block high / John tfz0's Check Hook: BLOCKED (his block 91%: rolled 80) / John tfz0's Cross: BLOCKED (his block 91%: rolled 24) / Tempo has the lead (every punch was stopped)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Counter: Jab, Counter: Stiff Jab, Counter: Body Jab, Stay. Best punch: Counter: Jab (hit 74%, crit 24%).
+- Stamina: you 25/31, him 14/28 - every card costs stamina; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): My stamina is already full, so legs does nothing. He hunts my head, which is my lowest at 61%, and five more points keeps me further from being hurt. | His favourite answer is the slip, and he can't slip a hook. The check hook matches his cross to the head at Mid, and the cross follows by area. I'm at full stam | His hooks follow hooks to the head, and block high stopped all three last time and broke his guard. It's 88% for 1 stamina with my guard full.
+YOUR MOVES:
+1) Counter: Jab [cost 1] - hit 74%, crit 24%, damage 3 (crit 5)
+2) Counter: Stiff Jab [cost 1] - hit 70%, crit 24%, damage 3 (crit 5)
+3) Counter: Body Jab [cost 1] - hit 74%, crit 24%, damage 2 (crit 3)
+4) Stay [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

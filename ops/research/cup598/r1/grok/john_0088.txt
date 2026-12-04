@@ -1,0 +1,27 @@
+Bout b3: John tfy0 v Tempo. Round 2 of 3, exchange 1 of 10. The judges: 9-10.
+Range: Mid. Tempo has the lead.
+You - John tfy0: head 91/124, body 64/67, stamina 24/28, guard 6/6.
+Him - Tempo: head 84/122, body 52/65, stamina 17/28, guard 6/6.
+Tempo leads: you see his Jab and 2 more card(s) face down.
+YOUR MOVE (answer): pick one of the 11 actions.
+What just happened: Tempo's corner: his legs, +4 stamina / John tfy0's corner: his head, +5
+Think about now:
+- Tempo leads with a Jab and 2 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block high (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Left Hook 4, Cross 3, Body Jab 2, Jab 2, Right Hook 2 - what usually follows his Jab?
+- Stamina: you 24/28, him 17/28 - every card costs stamina; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): His lone jab only does 4 damage and he's at 1 stamina. The overhand matches it to the head and hits 12, which should win me this round. | The jab matches his jab as a clean counter for +10 to hit. Behind it the uppercut hits 60% with a 31% crit chance for 12, which locks up the round while he's at | My head is lowest at 69%, and his hooks and crosses keep aiming there. My stamina is already 24, so the extra head points matter more.
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Jab; it hits 90%, crit 17%
+2) Block high [cost 1] - stops his Jab 88%; it hits 90%, crit 17%
+3) Block low [cost 1] - does not stop a Jab; it hits 90%, crit 17%
+4) Slip [cost 1] - stops his Jab 54%; it hits 90%, crit 17%
+5) Roll [cost 1] - does not stop a Jab; it hits 90%, crit 27% (you move INTO it: +2 damage)
+6) Step back [cost 1] - gets away 61% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 78%, crit 16%, damage 4 (crit 7); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 78%, crit 46%, damage 3 (crit 5); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 68%, crit 21%, damage 7 (crit 13); his punches meet no defence
+10) Trade: Overhand [cost 3] - your Overhand: hit 56%, crit 21%, damage 12 (crit 26); his punches meet no defence
+11) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

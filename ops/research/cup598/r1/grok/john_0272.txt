@@ -1,0 +1,22 @@
+Bout b8: John x2c0 v Tempo. Round 1 of 3, exchange 2 of 10. The judges: 0-0.
+Range: Close. Tempo has the lead.
+You - John x2c0: head 122/122, body 65/65, stamina 27/28, guard 6/6.
+Him - Tempo: head 122/122, body 65/65, stamina 25/28, guard 6/6.
+Tempo leads: you see his Jab and 2 more card(s) face down, his guard up.
+YOUR MOVE (react): pick one of the 7 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Body Jab and 3 more / John x2c0 answers: Clinch / John x2c0 ties him up (rolled 11 under 80%): the referee breaks them at Mid / Tempo has the lead (he keeps it)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Counter: Left Hook, Counter: Right Hook, Counter: Cross, Counter: Left Body Hook, Counter: Jab, Counter: Body Jab, Stay. Best punch: Counter: Jab (hit 71%, crit 32%).
+- Stamina: you 27/28, him 25/28 - every card costs stamina; the judges have it 0-0.
+His load this combination: 4 planned + 5 strain = 9 / line 24.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): Four cards are coming, and this round's first clinch holds 80% and stops all of them. A block low only stops the body jab and lets the other three through. | Last bout I never took the lead by blocking. A slip that works opens a counter, and this fighter's hooks hit for 8.
+YOUR MOVES:
+1) Counter: Left Hook [cost 2] - hit 67%, crit 42%, damage 8 (crit 15)
+2) Counter: Right Hook [cost 2] - hit 67%, crit 42%, damage 8 (crit 15)
+3) Counter: Cross [cost 2] - hit 61%, crit 37%, damage 6 (crit 11)
+4) Counter: Left Body Hook [cost 2] - hit 69%, crit 42%, damage 6 (crit 11)
+5) Counter: Jab [cost 1] - hit 71%, crit 32%, damage 3 (crit 5)
+6) Counter: Body Jab [cost 1] - hit 71%, crit 32%, damage 2 (crit 3)
+7) Stay [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

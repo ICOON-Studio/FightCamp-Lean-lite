@@ -72,16 +72,6 @@
    "brief": "ops/research/TASK_RESOLVE1.md",
    "note": "part 2 merged to main; critic pending"
   },
-  "MATCH32": {
-   "agent": "claude-console",
-   "title": "Bust at 31, round 2: go on or stand after each punch",
-   "status": "landed",
-   "started": "2026-12-04",
-   "branch": "match32",
-   "worktree": "E:/FightCamp/wt/match32",
-   "brief": "ops/research/TASK_MATCH32.md",
-   "note": "page v0.597.32 on main; goes into the tournament (his Q-385 answer)"
-  },
   "PIVOT2": {
    "agent": "claude-console",
    "title": "Pivot as a reaction to a shown card",
@@ -125,12 +115,12 @@
   "CUP598": {
    "agent": "claude-console",
    "title": "The card-rules cup: Fable, Opus, Ziva, John, Gemma play and rate each version, fix round between, target 7.5-8",
-   "status": "running",
+   "status": "waiting",
    "started": "2026-12-04T17:14+02:00",
    "eta": "round 1 in about 2 hours",
    "brief": "ops/research/TASK_CUP598.md",
    "tab": "c3 (S598)",
-   "note": "round 1 table in (ops/research/cup598/r1/table.md): current fight fun 6.3 / mechanics 6.3 / depth 5.3 / clarity 7.3 (3 players); hidden lead 6.0/6.0/5.0/5.0; match 5.5/5.5/5.0/5.5; bust at 31 4.5/4.0/4.0/7.0 (2 players each)"
+   "note": "PAUSED (its STATUS.md): Claude Code stopped John and the balance lanes on low memory (RAM 88-95% beside New World). Round 1 table in: CUR 6.3/6.3/5.3/7.3 (3 players), H1A 6.0/6.0/5.0/5.0 (2). Gemma not played, Ziva absent. Fix copy C2 raises early endings 29 -> 42% (fails). OWNER S599: M32B2 and M31A dropped - on restart play CUR and H1A only. Restart when memory allows."
   },
   "GROUNDLOCK1": {
    "agent": "claude-console",
@@ -149,16 +139,6 @@
    "brief": "ops/research/defence4/CRITIC_BRIEF_A.md",
    "tab": "c1 (S599)",
    "note": "DEPTH 6 / BALANCE 7 (ops/research/defence4/CRITIC_A.md): depth under 7 -> DEFENCE5 briefed (ceiling row, read panel as bot eyes, COVER wear)"
-  },
-  "MATCH32_CRIT_A": {
-   "agent": "claude-console",
-   "title": "Critic A of bust at 31, round 2 (depth + balance, bar 7)",
-   "status": "landed",
-   "started": "2026-12-04T17:35+02:00",
-   "eta": "about 40 min",
-   "brief": "docs/match32/critic_a_brief.md",
-   "tab": "c2 (S599)",
-   "note": "DEPTH 4 / BALANCE 4 (docs/match32/critic_a_review.md): GO ON v STAND is not a decision while the answer is visible; MATCH33 waits for the cup players ratings"
   },
   "KICKFIGHT3": {
    "agent": "claude-console",

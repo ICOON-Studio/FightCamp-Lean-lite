@@ -1,0 +1,16 @@
+Bout b1: John zdz0 v Tempo. Round 2 of 3, exchange 1 of 10. The judges: 9-10.
+Range: Mid. John zdz0 has the lead.
+You - John zdz0: head 63/122, body 59/65, stamina 31/31, guard 6/6.
+Him - Tempo: head 106/122, body 61/65, stamina 17/28, guard 6/6.
+YOUR MOVE (corner): pick one of the 3 actions.
+What just happened: Tempo's corner: his legs, +4 stamina
+Think about now:
+- Between rounds your corner fixes ONE thing. Your lowest now: head at 52%. Fix what he is aiming at, or what you will need next round.
+- Stamina: you 31/31, him 17/28 - every card costs stamina; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): His jab picked up a crit bonus while I was trading. Blocking high stops it 88% of the time and makes him miss, so the lead comes back to me. | He slips straights, so I'll lead with a body cross his slip can't stop well. Then the check hook comes at 29% crit while he's on 1 stamina. | Last exchange of the round and he's on 1 stamina. He blocked high, so I lead to the body, then two head shots to steal the round.
+YOUR MOVES:
+1) Corner: legs [cost 0] - +0 stamina
+2) Corner: body [cost 0] - +5 body, and +1 stamina an exchange for 5 exchanges
+3) Corner: head [cost 0] - +5 head
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

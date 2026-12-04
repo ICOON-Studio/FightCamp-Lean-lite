@@ -1,0 +1,17 @@
+Bout b5: John tg00 v Tempo. Round 2 of 3, exchange 1 of 10. The judges: 9-10.
+Range: Mid. John tg00 has the lead.
+You - John tg00: head 65/122, body 63/65, stamina 25/28, guard 6/6.
+Him - Tempo: head 73/122, body 63/65, stamina 16/28, guard 6/6.
+YOUR MOVE (react): pick one of the 4 actions.
+What just happened: Tempo's corner: his legs, +4 stamina / John tg00's corner: his head, +5
+Think about now:
+- A window is open: something just went wrong for one man. Options: Press: Cross, Press: Jab, Press: Body Jab, Bank it. Best punch: Press: Jab (hit 81%, crit 32%).
+- Stamina: you 25/28, him 16/28 - every card costs stamina; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): My head is hurt, so his jab's 19% crit could knock me down. Block high stops it 88% for 1 stamina. Survive the round, then fix my head in the corner. | My head is hurt at 49%, and +5 lifts it back over the line, so his crits can't knock me down. My stamina is already full. | He blocked high on my last jab lead. The body jab matches his jab by kind and goes under that guard, then the cross follows at 71% with a 37% crit.
+YOUR MOVES:
+1) Press: Cross [cost 3] - hit 71%, crit 37%, damage 6 (crit 11)
+2) Press: Jab [cost 2] - hit 81%, crit 32%, damage 3 (crit 5)
+3) Press: Body Jab [cost 2] - hit 81%, crit 32%, damage 2 (crit 3)
+4) Bank it [cost 0] - +1 stamina, the exchange ends
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

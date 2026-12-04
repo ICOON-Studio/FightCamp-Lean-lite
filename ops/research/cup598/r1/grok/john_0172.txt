@@ -1,0 +1,27 @@
+Bout b5: John tg00 v Tempo. Round 2 of 3, exchange 8 of 10. The judges: 9-10.
+Range: Close. Tempo has the lead.
+You - John tg00: head 62/122, body 63/65, stamina 23/28, guard 6/6.
+Him - Tempo: head 62/122, body 61/65, stamina 11/28, guard 6/6.
+Tempo leads: you see his Body Jab and 2 more card(s) face down.
+YOUR MOVE (answer): pick one of the 11 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Cross and 2 more / John tg00 answers: Clinch / John tg00 ties him up (rolled 71 under 80%): the referee breaks them at Mid / the referee warns John tg00 for holding / Tempo has the lead (he keeps it)
+Think about now:
+- Tempo leads with a Body Jab and 2 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block low (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Left Hook 6, Cross 4, Jab 4, Right Hook 2, Body Jab 2 - what usually follows his Body Jab?
+- Stamina: you 23/28, him 11/28 - every card costs stamina; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): The body jab opener matches his last punch both ways for a clean counter, and it sets up the +10 crit cross. Any landed cross drops his head into hurt. | His slip let both punches through last time, and the cross only missed on a 98. The body jab still matches both ways and gives the cross its 37% crit. | My head is hurt, so any crit drops me again. A clinch holding at 80% stops all three cards, while block high covers only the cross and leaves two face-down punc
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Body Jab; it hits 77%, crit 9%
+2) Block high [cost 1] - does not stop a Body Jab; it hits 77%, crit 9%
+3) Block low [cost 1] - stops his Body Jab 88%; it hits 77%, crit 9%
+4) Slip [cost 1] - stops his Body Jab 54%; it hits 77%, crit 9%
+5) Roll [cost 1] - does not stop a Body Jab; it hits 77%, crit 19% (you move INTO it: +2 damage)
+6) Step back [cost 1] - gets away 64% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 71%, crit 12%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 71%, crit 12%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 61%, crit 17%, damage 6 (crit 11); his punches meet no defence
+10) Trade: Left Body Hook [cost 2] - your Left Body Hook: hit 69%, crit 22%, damage 6 (crit 11); his punches meet no defence
+11) Clinch [cost 2] - holds 60%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

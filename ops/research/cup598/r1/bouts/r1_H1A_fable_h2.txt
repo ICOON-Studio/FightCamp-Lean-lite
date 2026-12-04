@@ -1,0 +1,221 @@
+fable = Fable ox60 (out) v HOUSE BOT = Tempo (counter)
+#0 Fable ox60 leads: a HEAD punch and 1 more
+#1 Tempo answers: Slip
+#2 Fable ox60's Jab: MISS (his slip 58%: rolled 80, it comes through; rolled 93 over 84%)
+#3 Fable ox60's Check Hook: MISS (rolled 82 over 70%)
+#4 Fable ox60 has the lead (he keeps it)
+      [fable chose Body Jab, Check Hook] He slipped my head jab last time. A body jab opener dodges that slip read, and the check hook behind it is a hook he can't slip, with 29% crit.
+#5 Fable ox60 leads: a BODY punch and 1 more
+#6 Tempo answers: Slip
+#7 Fable ox60's Body Jab: HIT (his slip 58%: rolled 91, it comes through; rolled 27 under 84% - 2 to the body)
+#8 Fable ox60's Check Hook: HIT (rolled 55 under 70% - 8 to the head (he moved into it: +2))
+#9 Fable ox60 has the lead (a clean punch landed)
+      [fable chose Body Jab, Check Hook] He has slipped twice; slip can't stop a hook. Cheap body jab draws the slip again, then the check hook lands with 29% crit as he moves into it.
+#10 Fable ox60 leads: a BODY punch and 1 more
+#11 Tempo answers: Trade, Cross
+#12 Fable ox60's Body Jab: HIT (rolled 72 under 84% - 2 to the body)
+#13 Tempo's Cross: HIT (rolled 73 under 74% - 6 to the head)
+#14 it stops Fable ox60's combination
+#15 Fable ox60 has the lead (a clean punch landed)
+      [fable chose Check Hook, Jab] He slips or trades. Leading with the check hook beats the slip and gets my heaviest punch in before any trade can stop the combination; the jab adds cheap points.
+#16 Fable ox60 leads: a HEAD punch and 1 more
+#17 Tempo answers: Block high
+#18 Fable ox60's Check Hook: BLOCKED (his block 91%: rolled 28)
+#19 Fable ox60's Jab: BLOCKED (his block 91%: rolled 25)
+#20 Tempo has the lead (every punch was stopped)
+#21 Tempo steps in - Close
+#22 Tempo leads: a BODY punch and 2 more
+      [fable chose Trade: Left Hook] His body opener is light damage. A left hook trade is my heaviest shot at 70%, and a landed trade stopped my combination earlier, so it should cut off his two follow-ups.
+#23 Fable ox60 answers: Trade, Left Hook
+#24 Tempo's Left Body Hook: MISS (rolled 87 over 72%)
+#25 Fable ox60's Left Hook: MISS (rolled 88 over 70%)
+#26 Tempo's Cross: HIT (rolled 32 under 64% - 6 to the head)
+#27 Tempo's Right Hook: CRIT (rolled 18 under crit 34% (+15 Right Hook, +6 Timing, -2 his Chin, +15 he is punching) - 14 to the head)
+#28 Tempo presses
+#29 Tempo's Right Hook: MISS (rolled 72 over 70%)
+#30 Tempo has the lead (the critical hit)
+#31 Tempo leads: a HEAD punch and 1 more, his guard up
+      [fable chose Block high] His head shots so far are crosses and right hooks, and a follow-up is likely head too. Block high stops 88% for one stamina and protects my head after that crit.
+#32 Fable ox60 answers: Block high
+#33 Tempo's Left Hook was a FEINT: Fable ox60 did not bite
+      [fable chose Counter: Jab] His pressed right hook missed and left a window. The jab is the best counter at 74% for one stamina, scoring cheaply with a chance of a crit.
+#34 Fable ox60 counters
+#35 Fable ox60's Jab: HIT (rolled 51 under 74% - 3 to the head)
+#36 Fable ox60 has the lead (made him miss and countered)
+      [fable chose Body Jab, Left Hook] He favours slipping and blocking high. A cheap body jab opener goes under a high block, then the left hook follows at 29% crit and can't be slipped.
+#37 Fable ox60 leads: a BODY punch and 1 more
+#38 Tempo answers: Trade, Right Hook
+#39 Fable ox60's Body Jab: MISS (rolled 76 over 74%)
+#40 Tempo's Right Hook: MISS (rolled 79 over 70%)
+#41 Fable ox60's Left Hook: CRIT (rolled 23 under crit 34% (+15 Left Hook, +6 Timing, -2 his Chin, +15 he is punching) - 12 to the head)
+      [fable chose Press: Left Hook] Window open at Close with a stamina edge. The left hook gives the best damage per stamina at 70% to hit and 29% crit, and can't be slipped.
+#42 Fable ox60 presses
+#43 Fable ox60's Left Hook: CRIT (rolled 16 under crit 29% (+15 Left Hook, +6 Timing, -2 his Chin, +10 the press) - 12 to the head)
+#44 Fable ox60 has the lead (the critical hit)
+      [fable chose Body Jab, Left Hook] He slips and blocks high; the body jab opener goes under both, then the left hook follows at 29% crit and can't be slipped. Cheap at 3 stamina.
+#45 Fable ox60 leads: a BODY punch and 1 more
+#46 Tempo answers: Slip
+#47 Fable ox60's Body Jab: SLIPPED (his slip 58%: rolled 1)
+#48 Tempo counters
+#49 Tempo's Right Hook: CRIT (rolled 26 under crit 39% (+15 Right Hook, +6 Timing, -2 his Chin, +20 counter) - 14 to the head)
+#50 Tempo has the lead (the critical hit)
+#51 Tempo leads: a BODY punch and 1 more, his guard up
+      [fable chose Clinch] Block low only stops the body opener; his hidden follow-up is likely the right hook upstairs. Clinch at 80% smothers both cards and wastes his stamina.
+#52 Fable ox60 answers: Clinch
+#53 Fable ox60 ties him up (rolled 7 under 80%): the referee breaks them at Mid
+#54 Tempo has the lead (he keeps it)
+#55 Tempo steps in - Close
+#56 Tempo leads: a HEAD punch and 2 more
+      [fable chose Clinch] Three cards coming, likely right hooks upstairs with a possible body shot mixed in. Clinch at 80% smothers all of them; last exchange, so stamina is spare.
+#57 Fable ox60 answers: Clinch
+#58 Fable ox60 ties him up (rolled 41 under 80%): the referee breaks them at Mid
+#59 the referee warns Fable ox60 for holding
+#60 Tempo has the lead (he keeps it)
+#61 END OF ROUND 1: Tempo 10-9 on ring generalship (points 11 v 10 | ring 0-1 | aggression 5-2) - cards 9-10
+#62 Tempo's corner: his body, +4
+      [fable chose Corner: head] Stamina and body are already full, so legs give nothing. He targets my head with right hooks; +5 head is the only concrete gain against knockdown risk.
+#63 Fable ox60's corner: his head, +5
+#64 Tempo steps in - Close
+#65 Tempo leads: a BODY punch and 2 more, his guard up
+      [fable chose Clinch] Three cards are coming, a body opener with right hooks probably behind it. Block low only stops the first; the clinch at 80% smothers all three and wastes his stamina.
+#66 Fable ox60 answers: Clinch
+#67 Fable ox60 ties him up (rolled 53 under 80%): the referee breaks them at Mid
+#68 Tempo has the lead (he keeps it)
+#69 Tempo steps in - Close
+#70 Tempo leads: a BODY punch and 2 more
+      [fable chose Clinch] Body opener with two more behind it, probably right hooks upstairs. Block low only stops the first; the clinch at 80% smothers all three and drains his stamina.
+#71 Fable ox60 answers: Clinch
+#72 Fable ox60 ties him up (rolled 68 under 80%): the referee breaks them at Mid
+#73 the referee warns Fable ox60 for holding
+#74 Tempo has the lead (he keeps it)
+#75 Tempo steps in - Close
+#76 Tempo leads: a HEAD punch and 2 more
+      [fable chose Block high] He's head-hunting with right hooks and crosses; block high stops 88% and should cover the follow-ups upstairs. Clinch is down to 60% and I've already been warned for holding.
+#77 Fable ox60 answers: Block high
+#78 Tempo's Left Hook: BLOCKED (his block 88%: rolled 31)
+#79 Tempo's Right Hook: BLOCKED (his block 88%: rolled 26)
+#80 Tempo's Jab: MISS (his block 88%: rolled 95, it comes through; rolled 86 over 74%)
+#81 Fable ox60 has the lead (every punch was stopped)
+      [fable chose Left Hook, Body Cross, Check Hook] He slips most, and a slip doesn't stop hooks. Open with the left hook, drop to the body, then come back up with the check hook for the crit bonus.
+#82 Fable ox60 leads: a HEAD punch and 2 more
+#83 Tempo answers: Slip
+#84 Fable ox60's Left Hook: MISS (rolled 87 over 70%)
+#85 Fable ox60's Body Cross: SLIPPED (his slip 58%: rolled 54)
+#86 Tempo counters
+#87 Tempo's Right Hook: HIT (rolled 65 under 70% - 8 to the head)
+#88 Tempo has the lead (made him miss and countered)
+#89 Tempo leads: a HEAD punch and 3 more
+      [fable chose Block high] He's been head-hunting with hooks and crosses; block high stops 88% and should cover the follow-ups upstairs, costs him stamina, and can win me back the lead.
+#90 Fable ox60 answers: Block high
+#91 Tempo's Left Hook: BLOCKED (his block 88%: rolled 47)
+#92 Tempo's Body Jab was a FEINT: Fable ox60 did not bite
+      [fable chose Counter: Jab] Window is open and I have stamina to spare; the jab has the best hit chance (74%) and head damage, and I'm behind on the cards.
+#93 Fable ox60 counters
+#94 Fable ox60's Jab: CRIT (rolled 5 under crit 24% (+5 Jab, +6 Timing, -2 his Chin, +15 counter) - 5 to the head)
+#95 Fable ox60 has the lead (the critical hit)
+      [fable chose Left Hook, Body Jab, Check Hook] He slips most and a slip doesn't stop hooks. Open with the left hook, drop to the body, then return upstairs with the check hook for the crit bonus.
+#96 Fable ox60 leads: a HEAD punch and 2 more
+#97 Tempo answers: Slip
+#98 Fable ox60's Left Hook: MISS (rolled 74 over 70%)
+#99 Fable ox60's Body Jab: HIT (his slip 58%: rolled 73, it comes through; rolled 58 under 74% - 2 to the body)
+#100 Fable ox60's Check Hook: CRIT (rolled 20 under crit 39% (+15 Check Hook, +6 Timing, -2 his Chin, +10 after the body punch, +10 he moved into it) - 14 to the head (he moved into it: +2))
+      [fable chose Press: Left Hook] Window is open, I'm behind on the cards and have stamina to spare. Left hook gives the best damage with 70% hit and 29% crit at Close range.
+#101 Fable ox60 presses
+#102 Fable ox60's Left Hook: CRIT (rolled 19 under crit 39% (+15 Left Hook, +6 Timing, -2 his Chin, +10 after the body punch, +10 the press) - 12 to the head - Tempo's head is HURT)
+#103 Tempo is rocked but his chin holds (rolled 33 under 72%)
+#104 Fable ox60 has the lead (the critical hit)
+      [fable chose Check Hook, Jab, Left Hook] He's hurt, so a head crit is a knockdown. He slips most, which doesn't stop hooks. Three head punches, with the jab setting up the left hook's crit bonus.
+#105 Fable ox60 leads: a HEAD punch and 2 more
+#106 Tempo answers: Roll
+#107 Fable ox60's Check Hook: CRIT (his roll 58%: rolled 95, it comes through; rolled 4 under crit 29% (+15 Check Hook, +6 Timing, -2 his Chin, +10 he is hurt) - 11 to the head)
+#108 Tempo is rocked but his chin holds (rolled 63 under 72%)
+#109 Tempo fires back
+#110 Fable ox60's Jab: HIT (rolled 62 under 74% - 3 to the head)
+#111 Tempo's Left Hook: HIT (rolled 26 under 70% - 8 to the head)
+#112 it stops Fable ox60's combination
+#113 Fable ox60 has the lead (the critical hit)
+      [fable chose Left Hook, Body Jab, Check Hook] He's hurt and mostly slips, which doesn't stop hooks. Left hook first, body jab to set up, then the check hook upstairs with the crit bonus for the knockdown.
+#114 Fable ox60 leads: a HEAD punch and 2 more
+#115 Tempo answers: Trade, Left Hook
+#116 Fable ox60's Left Hook: CRIT (rolled 29 under crit 44% (+15 Left Hook, +6 Timing, -2 his Chin, +10 he is hurt, +15 he is punching) - 12 to the head)
+#117 Tempo is rocked but his chin holds (rolled 27 under 72%)
+#118 Fable ox60's Body Jab: HIT (rolled 47 under 74% - 2 to the body)
+#119 Tempo's Left Hook: HIT (rolled 46 under 70% - 8 to the head)
+#120 it stops Fable ox60's combination
+#121 Fable ox60 has the lead (the critical hit)
+      [fable chose Left Hook, Jab, Check Hook] He's hurt and mostly slips or trades, neither of which stops a hook. Lead with the left hook, then the jab sets up the check hook's crit bonus for the knockdown.
+#122 Fable ox60 leads: a HEAD punch and 2 more
+#123 Tempo answers: Block high
+#124 Fable ox60's Left Hook: BLOCKED (his block 91%: rolled 44)
+#125 Fable ox60's Jab: BLOCKED (his block 91%: rolled 32)
+#126 Fable ox60's Check Hook: BLOCKED (his block 91%: rolled 41)
+#127 Tempo has the lead (every punch was stopped)
+#128 Tempo leads: a BODY punch and 1 more, his guard up
+      [fable chose Trade: Left Hook] His head is hurt and my body is full, so a body shot costs me little. The left hook trade is my best crit chance for a knockdown to close the round.
+#129 Fable ox60 answers: Trade, Left Hook
+#130 Tempo's Left Body Hook: HIT (rolled 66 under 72% - 6 to the body)
+#131 Fable ox60's Left Hook: BLOCKED (his block 71%: rolled 60)
+#132 Tempo's Right Hook: MISS (rolled 87 over 70%)
+#133 Tempo steps back - Mid
+#134 Tempo has the lead (a clean punch landed)
+#135 END OF ROUND 2: Fable ox60 10-9 on points (points 17 v 8 | ring 0-1 | aggression 7-1) - cards 19-19
+#136 Tempo's corner: his head, +5
+      [fable chose Corner: body] Body gives +5 stamina over five exchanges plus body health, beating legs' +4. My head is fine at 79; I need gas to hunt the knockdown.
+#137 Fable ox60's corner: his body, +5
+#138 Tempo leads: a HEAD punch and 3 more
+      [fable chose Trade: Check Hook] His head is hurt at 35 and mine is healthy at 79. The check hook trade has my best crit chance for a knockdown that would settle a 19-19 fight.
+#139 Fable ox60 answers: Trade, Check Hook
+#140 Tempo's Cross: HIT (rolled 63 under 74% - 6 to the head)
+#141 Tempo's Body Jab: CRIT (rolled 6 under crit 34% (+5 Body Jab, +6 Timing, -2 his Chin, +10 at full reach, +15 he is punching) - 3 to the body)
+      [fable chose Clinch] His cross opened a window with three more cards behind it. Clinching should smother the rest of the combo, protect my head lead and waste his stamina in a 19-19 fight.
+#142 Fable ox60 ties him up (rolled 26 under 80%): the referee breaks them at Mid
+#143 Tempo has the lead (the critical hit)
+#144 Tempo steps in - Close
+#145 Tempo leads: a HEAD punch and 2 more
+      [fable chose Trade: Left Hook] His head is hurt at 35, mine healthy at 77. Left Hook trade has my best crit chance (29%) for a knockdown that decides a 19-19 fight; I can absorb his combo.
+#146 Fable ox60 answers: Trade, Left Hook
+#147 Tempo's Right Hook: MISS (rolled 89 over 70%)
+#148 Fable ox60's Left Hook: CRIT (rolled 3 under crit 29% (+15 Left Hook, +6 Timing, -2 his Chin, +10 he is hurt) - 12 to the head)
+#149 Tempo is rocked but his chin holds (rolled 20 under 72%)
+#150 it stops Tempo's combination
+#151 Fable ox60 has the lead (the critical hit)
+      [fable chose Body Jab, Left Hook, Check Hook] He's hurt and favours the slip. A body jab opener dodges the slip, then the level change sets up two head hooks for the knockdown crit.
+#152 Fable ox60 leads: a BODY punch and 2 more
+#153 Tempo answers: Slip
+#154 Fable ox60's Body Jab: HIT (his slip 58%: rolled 72, it comes through; rolled 50 under 74% - 2 to the body)
+#155 Fable ox60's Left Hook: CRIT (rolled 23 under crit 49% (+15 Left Hook, +6 Timing, -2 his Chin, +10 after the body punch, +10 he is hurt, +10 he moved into it) - 16 to the head (he moved into it: +2))
+#156 Tempo is rocked but his chin holds (rolled 70 under 72%)
+#157 Tempo fires back
+#158 Tempo's Cross: HIT (rolled 15 under 64% - 6 to the head)
+#159 it stops Fable ox60's combination
+#160 Fable ox60 has the lead (the critical hit)
+      [fable chose Body Jab, Left Hook, Check Hook] He's hurt at 7 head and loves the slip. Body jab opener hides the level change, then two hooks a slip can't stop hunt the knockdown crit.
+#161 Fable ox60 leads: a BODY punch and 2 more
+#162 Tempo answers: Clinch
+#163 Tempo ties him up (rolled 18 under 80%): the referee breaks them at Mid
+#164 Fable ox60 has the lead (he keeps it)
+      [fable chose Body Jab, Step in, Left Hook, Check Hook] He's hurt at 11 head and favours the slip. Body jab opener beats the slip, then step in for two hooks hunting the knockdown crit or enough damage to finish.
+#165 Fable ox60 leads: a BODY punch and 2 more
+#166 Tempo answers: Roll
+#167 Fable ox60's Body Jab: HIT (rolled 70 under 84% - 4 to the body (he moved into it: +2))
+#168 Fable ox60 steps in - Close
+#169 Fable ox60's Left Hook: SLIPPED (his roll 58%: rolled 46)
+#170 Tempo counters
+#171 Tempo's Right Hook: CRIT (rolled 14 under crit 39% (+15 Right Hook, +6 Timing, -2 his Chin, +20 counter) - 14 to the head - Fable ox60's head is HURT)
+#172 Fable ox60 is rocked but his chin holds (rolled 18 under 72%)
+#173 Tempo has the lead (the critical hit)
+#174 Tempo leads: a HEAD punch and 2 more
+      [fable chose Block high] My head is hurt and he leads with head hooks and crosses. Block high stops 88% and denies the knockdown crit; I'm ahead on damage this round, so defend first.
+#175 Fable ox60 answers: Block high
+#176 Tempo's Cross: BLOCKED (his block 88%: rolled 32)
+#177 Tempo's Left Body Hook: MISS (rolled 92 over 72%)
+#178 Tempo's Left Hook: BLOCKED (his block 88%: rolled 3)
+#179 Fable ox60 has the lead (every punch was stopped)
+      [fable chose Body Jab, Left Hook, Check Hook, Guard up] He's hurt at 11 head and loves the slip. Body jab opener changes level, then two hooks a slip can't stop hunt the knockdown crit or 13 damage.
+#180 Fable ox60 leads: a BODY punch and 2 more, his guard up
+#181 Tempo answers: Roll
+#182 Fable ox60's Body Jab: MISS (rolled 77 over 74%)
+#183 Fable ox60's Left Hook: HIT (his roll 58%: rolled 83, it comes through; rolled 48 under 70% - 7 to the head)
+#184 Fable ox60's Check Hook: HIT (his roll 58%: rolled 80, it comes through; rolled 66 under 70% - 6 to the head)
+#185 Fable ox60 wins by knockout
+RESULT: {"winner":0,"name":"Fable ox60","how":"knockout","score":[19,19],"kds":[0,0]}

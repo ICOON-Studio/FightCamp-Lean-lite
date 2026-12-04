@@ -1,0 +1,16 @@
+Bout b6: John x2a0 v Tempo. Round 3 of 3, exchange 1 of 10. The judges: 18-20.
+Range: Mid. John x2a0 has the lead.
+You - John x2a0: head 55/124, body 56/67, stamina 27/28, guard 6/6, HEAD HURT.
+Him - Tempo: head 93/122, body 50/65, stamina 18/28, guard 6/6.
+YOUR MOVE (corner): pick one of the 3 actions.
+What just happened: Tempo's corner: his body, +5
+Think about now:
+- Between rounds your corner fixes ONE thing. Your lowest now: head at 44%. Fix what he is aiming at, or what you will need next round.
+- Stamina: you 27/28, him 18/28 - every card costs stamina; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 18-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): It's a 5-card combination, and my head is 72, close to hurt. The clinch holds 80% and stops all five punches, while a block stops only the first. | He's down to 4 stamina. The body hook crits 60% and each body crit drains 3 more, which should tire him out. A tired man takes +10 crit for the rest of the roun | My head is 67, right at the edge of hurt. A right hook usually follows his jab, and a block high only stops the jab. The clinch holds 80% and stops both punches
+YOUR MOVES:
+1) Corner: legs [cost 0] - +1 stamina
+2) Corner: body [cost 0] - +5 body, and +1 stamina an exchange for 5 exchanges
+3) Corner: head [cost 0] - +5 head
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

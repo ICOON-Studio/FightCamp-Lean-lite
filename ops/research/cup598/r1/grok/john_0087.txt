@@ -1,0 +1,16 @@
+Bout b3: John tfy0 v Tempo. Round 2 of 3, exchange 1 of 10. The judges: 9-10.
+Range: Mid. Tempo has the lead.
+You - John tfy0: head 86/124, body 64/67, stamina 24/28, guard 6/6.
+Him - Tempo: head 84/122, body 52/65, stamina 17/28, guard 6/6.
+YOUR MOVE (corner): pick one of the 3 actions.
+What just happened: Tempo's corner: his legs, +4 stamina
+Think about now:
+- Between rounds your corner fixes ONE thing. Your lowest now: head at 69%. Fix what he is aiming at, or what you will need next round.
+- Stamina: you 24/28, him 17/28 - every card costs stamina; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): The left hook matches his hook by area and kind, a clean counter he didn't block last time, since he blocked low. Then the uppercut hits 60% for 12 while he's a | His lone jab only does 4 damage and he's at 1 stamina. The overhand matches it to the head and hits 12, which should win me this round. | The jab matches his jab as a clean counter for +10 to hit. Behind it the uppercut hits 60% with a 31% crit chance for 12, which locks up the round while he's at
+YOUR MOVES:
+1) Corner: legs [cost 0] - +4 stamina
+2) Corner: body [cost 0] - +3 body, and +1 stamina an exchange for 5 exchanges
+3) Corner: head [cost 0] - +5 head
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

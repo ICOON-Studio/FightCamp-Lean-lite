@@ -1,0 +1,18 @@
+Bout b5: John tg00 v Tempo. Round 2 of 3, exchange 4 of 10. The judges: 9-10.
+Range: Mid. Tempo has the lead.
+You - John tg00: head 69/122, body 63/65, stamina 24/28, guard 6/6.
+Him - Tempo: head 62/122, body 63/65, stamina 13/28, guard 6/6.
+Tempo leads: you see his Body Jab and 2 more card(s) face down, his guard up.
+YOUR MOVE (react): pick one of the 4 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Body Jab and 2 more / John tg00 answers: Clinch / John tg00 ties him up (rolled 46 under 80%): the referee breaks them at Mid / Tempo has the lead (he keeps it)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Counter: Cross, Counter: Jab, Counter: Body Jab, Stay. Best punch: Counter: Jab (hit 81%, crit 42%).
+- Stamina: you 24/28, him 13/28 - every card costs stamina; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): The same pattern crit twice. The body jab sets up +10 crit on the cross, and his head at 62 is one shot from hurt. | Last round his body jab set up a crit jab to the head, so block low would leave my head open. A clinch is my first this round, holds 80%, and stops all three ca | At Mid his body jab likely chains to straights, like the jab and cross he follows it with. A slip covers every straight and opens a counter, and a second clinch
+YOUR MOVES:
+1) Counter: Cross [cost 2] - hit 71%, crit 47%, damage 6 (crit 11)
+2) Counter: Jab [cost 1] - hit 81%, crit 42%, damage 3 (crit 5)
+3) Counter: Body Jab [cost 1] - hit 81%, crit 42%, damage 2 (crit 3)
+4) Stay [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

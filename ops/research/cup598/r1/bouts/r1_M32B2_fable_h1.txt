@@ -1,0 +1,240 @@
+fable = Fable r1_M32B2_fable (press) v HOUSE BOT = Tempo (counter)
+#0 Tempo steps in - Close
+#1 Tempo leads: Right Hook and 1 more, his guard up
+      [fable chose Block high] A Right Hook is a head shot, and Block high stops it 88% for 1 stamina. It also puts strain on his load, with no pattern yet to justify gambling on a roll.
+#2 Fable r1_M32B2_fable answers: Block high
+#3 Tempo's Right Hook: BLOCKED (his block 88%: rolled 28)
+#4 Tempo goes on: Left Body Hook
+#5 Tempo's Left Body Hook: HIT (rolled 68 under 78% - 7 to the body)
+#6 Tempo has the lead (a clean punch landed)
+#7 Tempo leads: Body Jab and 4 more
+      [fable chose Block low] Body Jab is the only card I can see; Block low stops it 88% for 1 stamina and adds strain to his load, pushing him toward a bust.
+#8 Fable r1_M32B2_fable answers: Block low
+#9 Tempo's Body Jab: BLOCKED (his block 88%: rolled 88)
+#10 Tempo's Left Hook: HIT (rolled 50 under 76% - 9 to the head)
+#11 Tempo's Jab: HIT (rolled 45 under 80% - 3 to the head)
+#12 Tempo STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#13 Tempo has the lead (a clean punch landed)
+#14 Tempo leads: Body Jab and 4 more
+      [fable chose Clinch] Block low only stopped his opener last time and the follow-ups landed. Clinch at 80% smothers the whole combination, and I have stamina to spare.
+#15 Fable r1_M32B2_fable answers: Clinch
+#16 Fable r1_M32B2_fable ties him up (rolled 20 under 80%): the referee breaks them at Mid
+#17 Tempo has the lead (he keeps it)
+#18 Tempo steps in - Close
+#19 Tempo leads: Jab and 3 more
+      [fable chose Clinch] A Jab with three cards hidden means a long combination. Block high only stops the opener; Clinch at 80% smothers all four, and I have stamina to spare.
+#20 Fable r1_M32B2_fable answers: Clinch
+#21 Fable r1_M32B2_fable ties him up (rolled 16 under 80%): the referee breaks them at Mid
+#22 the referee warns Fable r1_M32B2_fable for holding
+#23 Tempo has the lead (he keeps it)
+#24 Tempo steps in - Close
+#25 Tempo leads: Left Body Hook and 3 more
+      [fable chose Block low] Block low stops the Left Body Hook 88% for 1 stamina and adds strain to his load; Clinch is only 60% now and I've already been warned for holding.
+#26 Fable r1_M32B2_fable answers: Block low
+#27 Tempo's Left Body Hook: BLOCKED (his block 88%: rolled 72)
+#28 Tempo goes on: Right Hook
+#29 Tempo's Right Hook: HIT (rolled 36 under 76% - 9 to the head)
+#30 Tempo STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#31 Tempo has the lead (a clean punch landed)
+#32 Tempo leads: Body Jab and 4 more
+      [fable chose Block low] Block low stops the Body Jab 88% for 1 stamina and adds strain to his load; Clinch is only 60% and I've already been warned for holding.
+#33 Fable r1_M32B2_fable answers: Block low
+#34 Tempo's Body Jab: BLOCKED (his block 88%: rolled 49)
+#35 Tempo's Jab: MISS (rolled 81 over 80%)
+#36 Tempo goes on: Right Hook
+#37 Tempo BUSTS: 19 + Right Hook 8 is over 24 - the combination stops, a free counter for him
+      [fable chose Counter: Left Body Hook] Window open and I have stamina to burn. Left Body Hook lands 66% with 60% crit, likely opening another window and draining a tired Tempo's body.
+#38 Fable r1_M32B2_fable counters
+#39 Fable r1_M32B2_fable's Left Body Hook: MISS (rolled 78 over 66%)
+#40 Tempo has the lead (he keeps it)
+#41 Tempo leads: Right Hook and 4 more
+      [fable chose Block high] Block high stops the Right Hook 88% for 1 stamina and puts 5 strain on his load. He's at 12 stamina, so I let him burn out and bust.
+#42 Fable r1_M32B2_fable answers: Block high
+#43 Tempo's Right Hook: BLOCKED (his block 88%: rolled 11)
+#44 Tempo's Left Hook: HIT (his block 88%: rolled 94, it comes through; rolled 50 under 76% - 9 to the head)
+#45 Tempo STANDS at 21 / 24 - near the line: he keeps the lead, +12% on his next opener
+#46 Tempo has the lead (a clean punch landed)
+#47 Tempo leads: Right Hook and 4 more
+      [fable chose Block high] Block high stops the Right Hook 88% for 1 stamina and adds strain to his load; he's at 8 stamina, so let him burn out.
+#48 Fable r1_M32B2_fable answers: Block high
+#49 Tempo's Right Hook: BLOCKED (his block 88%: rolled 4)
+#50 Tempo's Jab: BLOCKED (his block 88%: rolled 7)
+#51 Tempo STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#52 Tempo has the lead (he stood near the line)
+#53 Tempo leads: Left Hook and 1 more
+      [fable chose Block high] Block high stops the Left Hook 88% for 1 stamina and adds strain to his load. He's down to 4 stamina, so I let him empty out and take over.
+#54 Fable r1_M32B2_fable answers: Block high
+#55 Tempo's Left Hook: BLOCKED (his block 88%: rolled 9)
+#56 Tempo goes on: Body Jab
+#57 Tempo's Body Jab: HIT (rolled 15 under 65% - 2 to the body)
+#58 Tempo has the lead (a clean punch landed)
+#59 Tempo leads: Jab
+      [fable chose Trade: Uppercut] Last exchange, he's at 1 stamina throwing a lone Jab that does little. I have a full tank, so I trade the Uppercut for the best expected damage.
+#60 Fable r1_M32B2_fable answers: Trade, Uppercut
+#61 Tempo's Jab: CRIT (rolled 11 under crit 22% (+5 Jab, +6 Timing, -4 his Chin, +15 he is punching) - 5 to the head)
+#62 Fable r1_M32B2_fable's Uppercut: MISS (rolled 94 over 60%)
+#63 Tempo has the lead (the critical hit)
+#64 END OF ROUND 1: Tempo 10-9 on points (points 0 v 12 | ring 0-2 | aggression 0-7) - cards 9-10
+#65 Tempo's corner: his legs, +4 stamina
+      [fable chose Corner: body] Tank is full so legs are wasted; body gives +5 health plus +1 stamina for five exchanges, fueling a higher-output round to win back the scorecards.
+#66 Fable r1_M32B2_fable's corner: his body, +5
+#67 Tempo steps in - Close
+#68 Tempo leads: Body Jab and 3 more
+      [fable chose Block low] Block low stops the Body Jab 88% for 1 stamina and adds strain to his four-card load, pushing him toward a bust while I keep my tank.
+#69 Fable r1_M32B2_fable answers: Block low
+#70 Tempo's Body Jab: BLOCKED (his block 88%: rolled 14)
+#71 Tempo's Right Hook: CRIT (rolled 13 under crit 17% (+15 Right Hook, +6 Timing, -4 his Chin) - 16 to the head)
+#72 Tempo STANDS at 18 / 24
+#73 Tempo has the lead (the critical hit)
+#74 Tempo leads: Cross and 4 more
+      [fable chose Block high] Block high stops the Cross 88% for 1 stamina, covers my damaged head against his follow-up hooks, and each stopped punch adds strain pushing him toward a bust.
+#75 Fable r1_M32B2_fable answers: Block high
+#76 Tempo's Cross: BLOCKED (his block 88%: rolled 32)
+#77 Tempo goes on: Body Jab
+#78 Tempo's Body Jab: HIT (rolled 59 under 80% - 2 to the body)
+#79 Tempo STANDS at 17 / 24
+#80 Tempo has the lead (a clean punch landed)
+#81 Tempo leads: Cross and 2 more
+      [fable chose Block high] Block high stops the Cross 88% for 1 stamina, protects my damaged head, and the stopped punch adds 5 strain to his three-card load, pushing him toward a bust.
+#82 Fable r1_M32B2_fable answers: Block high
+#83 Tempo's Cross: BLOCKED (his block 88%: rolled 76)
+#84 Tempo's Left Body Hook: HIT (rolled 76 under 78% - 7 to the body)
+#85 Tempo STANDS at 21 / 24 - near the line: he keeps the lead, +12% on his next opener
+#86 Tempo has the lead (a clean punch landed)
+#87 Tempo leads: Jab and 1 more, his guard up
+      [fable chose Block high] Block high stops the Jab 88% for 1 stamina and protects my damaged head; he's at 5 stamina, so I make him waste cards and keep my tank full.
+#88 Fable r1_M32B2_fable answers: Block high
+#89 Tempo's Jab: BLOCKED (his block 88%: rolled 31)
+#90 Tempo goes on: Left Body Hook
+#91 Tempo's Left Body Hook: HIT (rolled 36 under 63% - 7 to the body)
+#92 Tempo STANDS at 18 / 24
+#93 Tempo has the lead (a clean punch landed)
+#94 Tempo leads: Right Hook
+      [fable chose Block high] Single Right Hook from a gassed man: Block high stops it 88% for 1 stamina, adds strain, he can't reach 20, so I take the lead with a full tank.
+#95 Fable r1_M32B2_fable answers: Block high
+#96 Tempo's Right Hook: BLOCKED (his block 88%: rolled 67)
+#97 Fable r1_M32B2_fable has the lead (every punch was stopped)
+      [fable chose Left Body Hook, Uppercut, Cross] He's at 1 stamina and I have a full tank, behind on cards. Planned load of exactly 24 for full damage bonus; body hook sets up the uppercut, stand early if strain builds.
+#98 Fable r1_M32B2_fable leads: Left Body Hook and 2 more
+#99 Tempo answers: Roll
+#100 Fable r1_M32B2_fable's Left Body Hook: SLIPPED (his roll 58%: rolled 6)
+#101 Tempo made him miss: the combination is over
+#102 Tempo has the lead (he made him miss)
+#103 Tempo leads: Jab
+      [fable chose Block high] Single Jab from a man on 1 stamina: Block high stops it 88% for 1 stamina, protects my head, and hands me the lead with a full tank.
+#104 Fable r1_M32B2_fable answers: Block high
+#105 Tempo's Jab: BLOCKED (his block 88%: rolled 70)
+#106 Fable r1_M32B2_fable has the lead (every punch was stopped)
+      [fable chose Cross, Left Body Hook, Uppercut] He's on 1 stamina and rolls hooks, so I open with a straight cross. Planned load is exactly 24 for full bonus; alternating head-body-head lifts crit chances on the uppercut.
+#107 Fable r1_M32B2_fable leads: Cross and 2 more
+#108 Tempo answers: Block high
+#109 Fable r1_M32B2_fable's Cross: BLOCKED (his block 91%: rolled 77)
+      [fable chose go] Load is 12 after the stopped cross. Body Jab can't bust: landing makes 17, missing makes 22, so I keep the lead either way, with a 46% crit chance.
+#110 Fable r1_M32B2_fable goes on: Body Jab
+#111 Fable r1_M32B2_fable's Body Jab: CRIT (rolled 40 under crit 46% (+5 Body Jab, +3 Timing, -2 his Chin, +10 he has no stamina, +30 body work) - 5 to the body - it takes 3 stamina)
+      [fable chose stand] Load is 17 and every card shows a 94-100% bust, which hands him a free counter. The body jab landed, so standing keeps my lead against a man on zero stamina.
+#112 Fable r1_M32B2_fable STANDS at 17 / 24
+#113 Fable r1_M32B2_fable has the lead (the critical hit)
+      [fable chose Left Body Hook, Uppercut, Cross] He's on 1 stamina and has blocked high and rolled. A body hook opener goes under the high block with 46% crit; the planned load is exactly 24 for the full bonus.
+#114 Fable r1_M32B2_fable leads: Left Body Hook and 2 more
+#115 Tempo answers: Block low
+#116 Fable r1_M32B2_fable's Left Body Hook: BLOCKED (his block 91%: rolled 33)
+      [fable chose go] I'm behind on damage and he's on zero stamina. A landed uppercut takes my load to 22, which keeps the lead with the bonus, and is worth the 40% bust risk.
+#117 Fable r1_M32B2_fable's Uppercut: MISS (rolled 96 over 60%)
+#118 Fable r1_M32B2_fable BUSTS: 17 + 10 strain = 27, over 24 - the combination stops, a free counter for him
+#119 Tempo has the lead (a missed heavy punch)
+#120 Tempo leads: Jab
+      [fable chose Trade: Uppercut] He throws one jab on 1 stamina, so it's cheap to eat. I'm behind on the cards and need damage; the uppercut trade has the best expected return.
+#121 Fable r1_M32B2_fable answers: Trade, Uppercut
+#122 Tempo's Jab: CRIT (rolled 3 under crit 22% (+5 Jab, +6 Timing, -4 his Chin, +15 he is punching) - 5 to the head)
+#123 Fable r1_M32B2_fable's Uppercut: HIT (rolled 57 under 60% - 12 to the head)
+#124 Tempo has the lead (the critical hit)
+#125 END OF ROUND 2: Tempo 10-9 on points (points 5 v 10 | ring 0-1 | aggression 1-5) - cards 18-20
+#126 Tempo's corner: his legs, +4 stamina
+      [fable chose Corner: body] My stamina is already full, so legs is wasted. Body gives +5 health plus extra stamina for five exchanges, which fuels the volume I need to overturn 18-20.
+#127 Fable r1_M32B2_fable's corner: his body, +5
+#128 Tempo steps in - Close
+#129 Tempo leads: Jab and 3 more
+      [fable chose Block high] Four cards coming, so trading undefended is too costly. Block high stops the jab 88% and adds strain to his load, pushing him toward a bust or losing the lead.
+#130 Fable r1_M32B2_fable answers: Block high
+#131 Tempo's Jab: HIT (his block 88%: rolled 89, it comes through; rolled 74 under 80% - 3 to the head)
+#132 Tempo's Left Body Hook: CRIT (rolled 10 under crit 27% (+15 Left Body Hook, +6 Timing, -4 his Chin, +10 behind the jab) - 13 to the body)
+#133 Tempo STANDS at 13 / 24
+#134 Tempo has the lead (the critical hit)
+#135 Tempo leads: Body Jab and 4 more
+      [fable chose Block low] Body Jab opener with four cards behind it, likely more body work. Block low stops it 88% for 1 stamina and adds strain to his load, protecting my body.
+#136 Fable r1_M32B2_fable answers: Block low
+#137 Tempo's Body Jab: BLOCKED (his block 88%: rolled 78)
+#138 Tempo's Jab: MISS (rolled 99 over 80%)
+#139 Tempo STANDS at 19 / 24
+#140 Fable r1_M32B2_fable has the lead (every punch was stopped)
+      [fable chose Jab, Left Body Hook, Uppercut] Behind on the cards with a big stamina edge, so throw volume. Jab sets up the high-crit body hook and uppercut; load 21 if all land keeps the lead.
+#141 Fable r1_M32B2_fable leads: Jab and 2 more
+#142 Tempo answers: Clinch
+#143 Tempo ties him up (rolled 44 under 80%): the referee breaks them at Mid
+#144 Fable r1_M32B2_fable has the lead (he keeps it)
+      [fable chose Body Jab, Cross, Overhand] Behind on the cards with double his stamina, so I throw volume. Body jab's high crit sets up cross and overhand; load 21 keeps the lead, and I can stand early after a miss.
+#145 Fable r1_M32B2_fable leads: Body Jab and 2 more
+#146 Tempo answers: Slip
+#147 Fable r1_M32B2_fable's Body Jab: CRIT (his slip 58%: rolled 84, it comes through; rolled 45 under crit 46% (+5 Body Jab, +3 Timing, -2 his Chin, +10 at full reach, +30 body work) - 5 to the body - it takes 3 stamina)
+#148 Tempo fires back
+#149 Tempo's Cross: CRIT (rolled 22 under crit 22% (+10 Cross, +6 Timing, -4 his Chin, +10 at full reach) - 11 to the head - Fable r1_M32B2_fable's head is HURT)
+#150 Fable r1_M32B2_fable is rocked but his chin holds (rolled 17 under 84%)
+#151 it stops Fable r1_M32B2_fable's combination
+#152 Tempo has the lead (the critical hit)
+#153 Tempo steps in - Close
+#154 Tempo leads: Left Hook and 3 more
+      [fable chose Block high] Head is hurt, so a crit means a knockdown. Block high stops the Left Hook 88%, covers the head against follow-ups, and adds strain to his load on low stamina.
+#155 Fable r1_M32B2_fable answers: Block high
+#156 Tempo's Left Hook: BLOCKED (his block 88%: rolled 78)
+#157 Tempo's Left Body Hook: HIT (rolled 38 under 78% - 7 to the body - Fable r1_M32B2_fable's body is HURT)
+#158 Tempo STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#159 Tempo has the lead (a clean punch landed)
+#160 Tempo leads: Body Jab and 1 more
+      [fable chose Clinch] Head and body both hurt, and the hidden second card could go upstairs where Block low doesn't cover. Clinch smothers both punches at 80% and should take the lead from him.
+#161 Fable r1_M32B2_fable answers: Clinch
+#162 Fable r1_M32B2_fable cannot tie him up (rolled 94 over 80%)
+#163 Tempo's Body Jab: HIT (rolled 19 under 80% - 2 to the body)
+#164 Tempo goes on: Cross
+#165 Tempo steps back - Mid
+#166 Tempo's Cross: MISS (rolled 78 over 65%)
+#167 Tempo has the lead (a clean punch landed)
+#168 Tempo leads: Body Jab
+      [fable chose Block low] Single Body Jab on his last stamina point; Block low stops it 88%, his strained load stays under 20 with nothing landed, so I take the lead and push with fresh legs.
+#169 Fable r1_M32B2_fable answers: Block low
+#170 Tempo's Body Jab: BLOCKED (his block 88%: rolled 57)
+#171 Fable r1_M32B2_fable walks through it - Close
+#172 Fable r1_M32B2_fable has the lead (every punch was stopped)
+      [fable chose Left Body Hook, Uppercut, Cross] Behind on the cards and he has 1 stamina, so I push. Body hook crits often and sets up the uppercut; planned load of 24 gives the full damage bonus.
+#173 Fable r1_M32B2_fable leads: Left Body Hook and 2 more
+#174 Tempo answers: Block low
+#175 Fable r1_M32B2_fable's Left Body Hook: BLOCKED (his block 91%: rolled 2)
+      [fable chose go] Load is 14, so a Jab cannot bust: landing leaves 18 with a hit, missing leaves 23. Either way I keep the lead to press a gassed Tempo.
+#176 Fable r1_M32B2_fable goes on: Jab
+#177 Fable r1_M32B2_fable's Jab: MISS (rolled 66 over 58%)
+      [fable chose stand] Load is 23 and every card busts for certain. Standing at 20-24 keeps the lead and adds 12% to my next opener against a gassed Tempo.
+#178 Fable r1_M32B2_fable STANDS at 23 / 24 - near the line: he keeps the lead, +12% on his next opener
+#179 Fable r1_M32B2_fable has the lead (he stood near the line)
+      [fable chose Uppercut, Left Hook] Behind on the cards and he's gassed with 1 stamina. He favours blocking low, so I open upstairs with the boosted Uppercut, then hook; I'll swap to Jab if load runs high.
+#180 Fable r1_M32B2_fable leads: Uppercut and 1 more
+#181 Tempo answers: Block high
+#182 Fable r1_M32B2_fable's Uppercut: BLOCKED (his block 91%: rolled 46)
+      [fable chose go] Load 13, so a Jab cannot bust: landing leaves 17 with a hit, missing leaves 22. Either way I keep the lead on a gassed Tempo.
+#183 Fable r1_M32B2_fable goes on: Jab
+#184 Fable r1_M32B2_fable's Jab: BLOCKED (his block 91%: rolled 86)
+      [fable chose stand] Load is 22 and every card busts for certain, handing him a free counter while I'm hurt. Standing keeps the lead and the +12% opener against a gassed Tempo.
+#185 Fable r1_M32B2_fable STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#186 Fable r1_M32B2_fable has the lead (he stood near the line)
+      [fable chose Left Body Hook, Uppercut, Left Hook] Last exchange, behind on the cards, he's gassed. Body hook opener draws his low block, then uppercut and hook go upstairs; I'll stand before any bust.
+#187 Fable r1_M32B2_fable leads: Left Body Hook and 2 more
+#188 Tempo answers: Roll
+#189 Fable r1_M32B2_fable's Left Body Hook: MISS (his roll 58%: rolled 76, it comes through; rolled 97 over 56%)
+      [fable chose go] Last exchange and behind 18-20, so keeping the lead is worthless. Tempo is gassed; the uppercut is my biggest damage and crit chance, worth the 50% bust risk.
+#190 Fable r1_M32B2_fable's Uppercut: MISS (rolled 72 over 50%)
+#191 Fable r1_M32B2_fable BUSTS: 17 + 10 strain = 27, over 24 - the combination stops, a free counter for him
+#192 Tempo counters
+#193 Tempo's Right Hook: MISS (rolled 86 over 61%)
+#194 Fable r1_M32B2_fable has the lead (he keeps it)
+#195 END OF ROUND 3: Tempo 10-9 on points (points 2 v 10 | ring 0-3 | aggression 1-4) - cards 27-30
+#196 Tempo wins by the judges
+RESULT: {"winner":1,"name":"Tempo","how":"the judges","score":[27,30],"kds":[0,0]}

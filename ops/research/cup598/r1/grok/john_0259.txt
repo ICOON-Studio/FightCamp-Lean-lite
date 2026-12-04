@@ -1,0 +1,20 @@
+Bout b7: John x2b0 v Tempo. Round 3 of 3, exchange 1 of 10. The judges: 17-20.
+Range: Mid. John x2b0 has the lead.
+You - John x2b0: head 99/122, body 60/65, stamina 28/31, guard 6/6.
+Him - Tempo: head 108/122, body 65/65, stamina 16/28, guard 4/6.
+YOUR MOVE (react): pick one of the 6 actions.
+What just happened: Tempo's corner: his legs, +4 stamina / John x2b0's corner: his head, +5
+Think about now:
+- A window is open: something just went wrong for one man. Options: go, go, go, go, go, stand. Best punch: go (hit 84%, crit 9%).
+- Stamina: you 28/31, him 16/28 - every card costs stamina; the judges have it 17-20 against you.
+Your load this combination: 8 planned + 5 strain = 13 / line 24.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): It's the same spot again, the last exchange of the round. His single jab lands only 59% from an empty tank, so a left hook that lands 70% for 7 is my best swing | My stamina is already full, so the body option's stamina is wasted again. Head is my lowest at 77%, and at 17-20 down I have to open up, so I need the extra cus | He slipped my jab last time, and a slip can't stop a hook, so the check hook opens. The cross follows for damage at load 15, and I'm down 17-20 so I have to lan
+YOUR MOVES:
+1) GO ON: Cross (load 7, BUST 93%) [cost 2] - hit 74%, crit 14%, damage 5 (crit 9)
+2) SWAP to Jab (load 4, BUST 0%) [cost 1] - hit 84%, crit 9%, damage 3 (crit 5)
+3) SWAP to Body Jab (load 5, BUST 0%) [cost 1] - hit 84%, crit 9%, damage 2 (crit 3)
+4) SWAP to Stiff Jab (load 4, BUST 0%) [cost 1] - hit 80%, crit 9%, damage 3 (crit 5)
+5) SWAP to Body Cross (load 8, BUST 26%) [cost 2] - hit 74%, crit 14%, damage 4 (crit 7)
+6) STAND [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

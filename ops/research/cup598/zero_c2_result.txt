@@ -1,0 +1,1 @@
+ZERO-DIFF c2 (all switches 0) v live core, fight4_sim n=10 seed=30 level=1 lines=0: every result line identical; only the run-time line differs (76 s v 83 s)

@@ -1,0 +1,28 @@
+Bout b6: John x2a0 v Tempo. Round 3 of 3, exchange 2 of 10. The judges: 18-20.
+Range: Mid. Tempo has the lead.
+You - John x2a0: head 49/124, body 61/67, stamina 28/28, guard 6/6, HEAD HURT.
+Him - Tempo: head 93/122, body 50/65, stamina 17/28, guard 6/6.
+Tempo leads: you see his Body Jab and 2 more card(s) face down.
+YOUR MOVE (answer): pick one of the 11 actions.
+What just happened: Tempo's corner: his body, +5 / John x2a0's corner: his body, +5 / John x2a0 leads: Body Jab and 1 more / Tempo answers: Slip / John x2a0's Body Jab: SLIPPED (his slip 58%: rolled 39) / Tempo counters / Tempo's Cross: HIT (rolled 68 under 80% - 6 to the head) / Tempo has the lead (made him miss and countered)
+Think about now:
+- Tempo leads with a Body Jab and 2 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block low (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Right Hook 7, Cross 4, Jab 4, Left Body Hook 3, Body Jab 3, Left Hook 2 - what usually follows his Body Jab?
+- Stamina: you 28/28, him 17/28 - every card costs stamina; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 18-20 against you.
+His load this combination: 0 planned + 0 strain = 0 / line 24.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): My head is 67, right at the edge of hurt. A right hook usually follows his jab, and a block high only stops the jab. The clinch holds 80% and stops both punches | Even with +5 my head would be 60/124, still under 50% and hurt. The body fix gives me 5 body plus 5 stamina for the attack I need, down 18-20. | I'm behind on the cards. The body jab beats his roll and works the body, and it gives the overhand 31% crit for big damage at a safe load of 14.
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Body Jab; it hits 90%, crit 17%
+2) Block high [cost 1] - does not stop a Body Jab; it hits 90%, crit 17%
+3) Block low [cost 1] - stops his Body Jab 88%; it hits 90%, crit 17%
+4) Slip [cost 1] - stops his Body Jab 54%; it hits 90%, crit 17%
+5) Roll [cost 1] - does not stop a Body Jab; it hits 90%, crit 27% (you move INTO it: +2 damage)
+6) Step back [cost 1] - gets away 61% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 68%, crit 16%, damage 5 (crit 8); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 68%, crit 46%, damage 3 (crit 5); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 58%, crit 21%, damage 8 (crit 15); his punches meet no defence
+10) Trade: Overhand [cost 3] - your Overhand: hit 46%, crit 21%, damage 14 (crit 30); his punches meet no defence
+11) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

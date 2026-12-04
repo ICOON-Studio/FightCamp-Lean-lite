@@ -1,0 +1,20 @@
+Bout b6: John x2a0 v Tempo. Round 2 of 3, exchange 8 of 10. The judges: 9-10.
+Range: Close. Tempo has the lead.
+You - John x2a0: head 67/124, body 58/67, stamina 14/28, guard 6/6.
+Him - Tempo: head 93/122, body 45/65, stamina 4/28, guard 6/6.
+Tempo leads: you see his Cross and 4 more card(s) face down.
+YOUR MOVE (react): pick one of the 6 actions.
+What just happened: Tempo leads: Left Body Hook and 1 more / John x2a0 answers: Block low / Tempo's Left Body Hook: BLOCKED (his block 88%: rolled 57) / Tempo goes on: Right Hook / Tempo's Right Hook: CRIT (rolled 3 under crit 17% (+15 Right Hook, +6 Timing, -4 his Chin) - 16 to the head) / Tempo STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener / Tempo has the lead (the critical hit)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Counter: Jab, Counter: Body Jab, Counter: Cross, Counter: Left Hook, Counter: Left Body Hook, Stay. Best punch: Counter: Jab (hit 68%, crit 21%).
+- Stamina: you 14/28, him 4/28 - every card costs stamina; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): His body is down to 45, and each body crit takes 3 of his stamina. The body hook has 46% crit, and it sets up the uppercut at 31% crit for a load of 17, with no | The block low stops his body hook 88% and adds 5 strain to his line, leaving just one card. My head is at 88, so I'd rather not trade and take both his punches  | It's a 5-card combination, and my head is 72, close to hurt. The clinch holds 80% and stops all five punches, while a block stops only the first.
+YOUR MOVES:
+1) Counter: Jab [cost 1] - hit 68%, crit 21%, damage 4 (crit 7)
+2) Counter: Body Jab [cost 1] - hit 68%, crit 51%, damage 3 (crit 5)
+3) Counter: Cross [cost 2] - hit 58%, crit 26%, damage 7 (crit 13)
+4) Counter: Left Hook [cost 2] - hit 64%, crit 31%, damage 9 (crit 17)
+5) Counter: Left Body Hook [cost 2] - hit 66%, crit 60%, damage 7 (crit 13)
+6) Stay [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

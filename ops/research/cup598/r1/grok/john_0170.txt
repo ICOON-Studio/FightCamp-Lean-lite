@@ -1,0 +1,35 @@
+Bout b5: John tg00 v Tempo. Round 2 of 3, exchange 6 of 10. The judges: 9-10.
+Range: Mid. John tg00 has the lead.
+You - John tg00: head 69/122, body 63/65, stamina 21/28, guard 6/6.
+Him - Tempo: head 62/122, body 61/65, stamina 14/28, guard 6/6.
+YOUR MOVE (lead): pick one of the 19 actions.
+What just happened: Tempo leads: Body Jab and 2 more, his guard up / John tg00 answers: Slip / Tempo's Body Jab: SLIPPED (his slip 54%: rolled 42) / John tg00 counters / John tg00's Cross: MISS (rolled 91 over 71%) / John tg00 has the lead (made him miss and countered) / John tg00 leads: Body Jab and 1 more / Tempo answers: Slip / John tg00's Body Jab: HIT (his slip 58%: rolled 64, it comes through; rolled 66 under 91% - 2 to the body) / John tg00's Cross: MISS (his slip 58%: rolled 80, it comes through; rolled 98 over 71%) / John tg00 has the lead (a clean punch landed)
+Think about now:
+- Range Mid. From here you reach with Jab, Body Jab, Cross. Too far from Mid: Left Hook (needs Close), Right Hook (needs Close), Left Body Hook (needs Close) - a step first changes the range.
+- You lead: he sees only your FIRST punch and how many cards follow, then answers. Best single punch now: Cross - hit 71%, crit 27%, damage 6 (crit 11).
+- Tempo has answered 5 times: Slip 3, Roll 1, Block high 1 - open with a punch his favourite answer does not stop.
+- Stamina: you 21/28, him 14/28 - every card costs stamina; the judges have it 9-10 against you.
+Match rule: your opener must match his last punch, Body Jab (BODY or STRAIGHT); a match by both is a clean counter.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): At Mid his body jab likely chains to straights, like the jab and cross he follows it with. A slip covers every straight and opens a counter, and a second clinch | Any cross that lands drops his head under 61 into hurt. It expects about 5.9 damage against 3.1 for the jab, with a 47% crit, and I'm behind on the cards. | The body jab opener matches his last punch both ways for a clean counter, and it sets up the +10 crit cross. Any landed cross drops his head into hurt.
+YOUR MOVES:
+1) Take a breath (+4 stamina) [cost 0]
+2) Step in (no punch) [cost 1]
+3) Step back (no punch) [cost 1]
+4) Jab [cost 1] - Jab@Mid hit 81% crit 22% dmg 3(5)
+5) Body Jab [cost 1] - Body Jab@Mid hit 81% crit 22% dmg 2(3)
+6) Cross [cost 2] - Cross@Mid hit 71% crit 27% dmg 6(11)
+7) Step in, Jab [cost 2] - Jab@Close hit 71% crit 12% dmg 3(5)
+8) Step in, Body Jab [cost 2] - Body Jab@Close hit 71% crit 12% dmg 2(3)
+9) Step in, Cross [cost 3] - Cross@Close hit 61% crit 17% dmg 6(11)
+10) Step in, Left Body Hook [cost 3] - Left Body Hook@Close hit 69% crit 22% dmg 6(11)
+11) Jab, Step back [cost 2] - Jab@Mid hit 81% crit 22% dmg 3(5)
+12) Body Jab, Step back [cost 2] - Body Jab@Mid hit 81% crit 22% dmg 2(3)
+13) Cross, Step back [cost 3] - Cross@Mid hit 71% crit 27% dmg 6(11)
+14) Jab, Body Jab [cost 2] - Jab@Mid hit 81% crit 22% dmg 3(5); Body Jab@Mid hit 81% crit 32% dmg 2(3)
+15) Jab, Cross [cost 3] - Jab@Mid hit 81% crit 22% dmg 3(5); Cross@Mid hit 71% crit 37% dmg 6(11)
+16) Body Jab, Jab [cost 2] - Body Jab@Mid hit 81% crit 22% dmg 2(3); Jab@Mid hit 81% crit 32% dmg 3(5)
+17) Body Jab, Cross [cost 3] - Body Jab@Mid hit 81% crit 22% dmg 2(3); Cross@Mid hit 71% crit 37% dmg 6(11)
+18) Cross, Jab [cost 3] - Cross@Mid hit 71% crit 27% dmg 6(11); Jab@Mid hit 81% crit 22% dmg 3(5)
+19) Cross, Body Jab [cost 3] - Cross@Mid hit 71% crit 27% dmg 6(11); Body Jab@Mid hit 81% crit 22% dmg 2(3)
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

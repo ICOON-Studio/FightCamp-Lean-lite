@@ -1,0 +1,255 @@
+opus = Opus hyw0 (press) v fable = Fable hyw1 (out)
+#0 Fable hyw1 leads: a HEAD punch and 1 more
+      [opus chose Block high] A head punch with one card behind it, and no habits to read yet. Block high stops 88% on average for 1 stamina, the safest answer to open the fight.
+#1 Opus hyw0 answers: Block high
+#2 Fable hyw1's Jab: HIT (his block 88%: rolled 96, it comes through; rolled 24 under 90% - 3 to the head)
+#3 Fable hyw1's Check Hook: BLOCKED (his block 88%: rolled 1)
+#4 Opus hyw0 walks through it - Close
+#5 Fable hyw1 has the lead (a clean punch landed)
+      [fable chose Body Jab, Left Hook] He blocked high last time. A body jab lead shows him "body" and pulls his guard low or lands, then the left hook goes upstairs with boosted crit chance.
+#6 Fable hyw1 leads: a BODY punch and 1 more
+      [opus chose Block low] A body punch with one card behind it. Block low stops 88% for 1 stamina, the best value here. I'll keep my stamina and watch what he throws next.
+#7 Opus hyw0 answers: Block low
+#8 Fable hyw1's Body Jab: BLOCKED (his block 88%: rolled 44)
+#9 Fable hyw1's Left Hook: HIT (rolled 21 under 76% - 7 to the head)
+#10 Fable hyw1 has the lead (a clean punch landed)
+      [fable chose Body Jab, Left Hook, Body Cross] He blocks whichever area I show first. Body jab lead pulls his guard low for the hook upstairs; the body cross punishes him if he switches to blocking high.
+#11 Fable hyw1 leads: a BODY punch and 2 more
+      [opus chose Clinch] Three cards are coming at Close. Last time my block low only stopped his opener and the hook behind it landed. A clinch holds 80% and stops the whole combo for 2 stamina.
+#12 Opus hyw0 answers: Clinch
+#13 Opus hyw0 ties him up (rolled 27 under 80%): the referee breaks them at Mid
+#14 Fable hyw1 has the lead (he keeps it)
+      [fable chose Body Jab, Check Hook] He blocks the area I show first. Body jab draws his guard low, then the check hook goes upstairs with boosted crit; a shorter combo risks less into a clinch.
+#15 Fable hyw1 leads: a BODY punch and 1 more
+      [opus chose Block low] A body punch with one card behind it at Mid. Block low stops 88% for 1 stamina, the best value. A clinch costs 2 and only stops a short two-card combo.
+#16 Opus hyw0 answers: Block low
+#17 Fable hyw1's Body Jab: BLOCKED (his block 88%: rolled 10)
+#18 Fable hyw1's Check Hook: HIT (rolled 36 under 76% - 6 to the head)
+#19 Opus hyw0 walks through it - Close
+#20 Fable hyw1 has the lead (a clean punch landed)
+      [fable chose Body Jab, Left Hook] He keeps blocking the area I show first. Body jab pulls his guard low again, then the left hook goes upstairs at 27% crit for only 3 stamina.
+#21 Fable hyw1 leads: a BODY punch and 1 more
+      [opus chose Clinch] Last time his body punch plus one card was a Body Jab, then a Check Hook that got past my block low. A clinch holds 80%, stops both punches, and I have full stamina.
+#22 Opus hyw0 answers: Clinch
+#23 Opus hyw0 ties him up (rolled 73 under 80%): the referee breaks them at Mid
+#24 the referee warns Opus hyw0 for holding
+#25 Fable hyw1 has the lead (he keeps it)
+      [fable chose Body Jab, Check Hook] He blocks the area I show first and was just warned for holding. Body jab draws his guard low, then the check hook goes upstairs at 27% crit.
+#26 Fable hyw1 leads: a BODY punch and 1 more
+      [opus chose Block low] After the warning, the clinch only holds 60%. Block low stops his body opener 88% of the time for 1 stamina. At Mid his Check Hook follow-up may not even reach.
+#27 Opus hyw0 answers: Block low
+#28 Fable hyw1's Body Jab: HIT (his block 88%: rolled 91, it comes through; rolled 48 under 90% - 2 to the body)
+#29 Fable hyw1's Check Hook: MISS (rolled 77 over 76%)
+#30 Fable hyw1 has the lead (a clean punch landed)
+      [fable chose Body Jab, Cross, Check Hook] He blocks the area I show first. Body jab pulls his guard low, then cross and check hook go upstairs with stamina to spare.
+#31 Fable hyw1 leads: a BODY punch and 2 more
+      [opus chose Block low] His body opener is likely a Body Jab again. Block low stops it 88% of the time for 1 stamina, and his Check Hook follow-up keeps missing at Mid.
+#32 Opus hyw0 answers: Block low
+#33 Fable hyw1's Body Jab: BLOCKED (his block 88%: rolled 73)
+#34 Fable hyw1's Cross: CRIT (rolled 3 under crit 12% (+10 Cross, +6 Timing, -4 his Chin) - 9 to the head)
+      [opus chose Fire back: Cross] He has only 18 stamina and only landed a light body jab. My stamina is nearly full, so I'll trade: the Cross hits 68% for solid damage at a sensible cost.
+#35 Opus hyw0 fires back
+#36 Opus hyw0's Cross: MISS (rolled 78 over 68%)
+#37 Fable hyw1's Check Hook: HIT (rolled 59 under 76% - 6 to the head)
+#38 Opus hyw0 walks through it - Close
+#39 Fable hyw1 has the lead (the critical hit)
+      [fable chose Body Jab, Left Hook, Check Hook] He blocks the area I show first, mostly low. Body jab draws his guard down again, then left hook and check hook go upstairs at boosted crit.
+#40 Fable hyw1 leads: a BODY punch and 2 more
+      [opus chose Block low] His body opener has been the Body Jab every time. Block low stops it 88% for 1 stamina. I'm keeping stamina while he burns his low tank on follow-ups.
+#41 Opus hyw0 answers: Block low
+#42 Fable hyw1's Body Jab: BLOCKED (his block 88%: rolled 12)
+#43 Fable hyw1's Left Hook: HIT (rolled 54 under 76% - 7 to the head)
+#44 Fable hyw1's Check Hook: HIT (rolled 74 under 76% - 6 to the head)
+#45 Fable hyw1 has the lead (a clean punch landed)
+      [fable chose Body Jab, Left Hook, Check Hook] He keeps blocking low when I show body first. Body jab draws the guard down again, then left hook and check hook go upstairs; stamina still covers exchange 10.
+#46 Fable hyw1 leads: a BODY punch and 2 more
+      [opus chose Clinch] His body jab is only the setup; last time the two hooks behind it landed for 13. A clinch at Close smothers all three cards 60% of the time.
+#47 Opus hyw0 answers: Clinch
+#48 Opus hyw0 ties him up (rolled 48 under 60%): the referee breaks them at Mid
+#49 the referee takes a point from Opus hyw0 for holding
+#50 Fable hyw1 has the lead (he keeps it)
+      [fable chose Body Jab, Cross, Check Hook] He mostly blocks low when I show body first. Body jab draws the guard down, then cross and check hook go upstairs; last exchange, so the stamina is affordable.
+#51 Fable hyw1 leads: a BODY punch and 2 more
+      [opus chose Step back] His body jab sets up hooks that need Close range. Stepping back from Mid escapes 61% and makes them fall short. Clinching again risks losing another point for holding.
+#52 Opus hyw0 steps back (rolled 55 under 61%) - Long
+#53 Fable hyw1's Body Jab: CRIT (rolled 16 under crit 17% (+5 Body Jab, +6 Timing, -4 his Chin, +10 at full reach) - 3 to the body)
+      [opus chose Cover up] His body jab leads into two hooks that landed for 13 last time. Covering costs only 1 stamina from a full tank on the last exchange, so I limit the damage.
+#54 Opus hyw0 covers up
+#55 Fable hyw1's Cross: BLOCKED (his block 78%: rolled 45)
+#56 Fable hyw1's Check Hook: FALLS SHORT
+#57 Opus hyw0 walks through it - Mid
+#58 Fable hyw1 has the lead (the critical hit)
+#59 END OF ROUND 1: Fable hyw1 10-9 on points (points 0 v 17 | ring 2-3 | aggression 0-9) - cards 8-10
+      [opus chose Corner: head] My stamina tank is already full, so legs does nothing. My head at 74% is my weak point, and he has been landing hooks upstairs. Healing it guards against knockdowns.
+#60 Opus hyw0's corner: his head, +5
+      [fable chose Corner: body] Head and body are full, so only stamina matters. Body corner gives +1 an exchange for 5 exchanges, 5 total, beating legs' flat +4 and funding my three-punch leads.
+#61 Fable hyw1's corner: his body, +0
+      [fable chose Body Jab, Cross, Check Hook] He blocks low half the time when I show body first. Body jab draws the guard down, then cross and check hook go upstairs; stamina 22 covers the cost.
+#62 Fable hyw1 leads: a BODY punch and 2 more
+      [opus chose Step back] His body jab usually leads into Close-range hooks. Stepping back from Mid escapes 61% and leaves those hooks short. Blocking low would only stop the first punch.
+#63 Opus hyw0 steps back (rolled 44 under 61%) - Long
+#64 Fable hyw1's Body Jab: HIT (rolled 81 under 90% - 2 to the body)
+#65 Fable hyw1's Cross: HIT (rolled 57 under 80% - 5 to the head)
+#66 Fable hyw1's Check Hook: FALLS SHORT
+#67 Fable hyw1 has the lead (a clean punch landed)
+      [fable chose Body Jab, Cross] He blocks low when I show body first, and can't clinch at Long. Body jab draws the guard down, then the cross goes upstairs with boosted crit, cheaply.
+#68 Fable hyw1 leads: a BODY punch and 1 more
+      [opus chose Block low] He leads a body punch and only one card follows. Blocking low stops the body punch 88% for 1 stamina from a full tank. Stepping back last time still let his jab and cross land.
+#69 Opus hyw0 answers: Block low
+#70 Fable hyw1's Body Jab: BLOCKED (his block 88%: rolled 14)
+#71 Fable hyw1's Cross: MISS (rolled 90 over 80%)
+#72 Opus hyw0 walks through it - Mid
+#73 Opus hyw0 has the lead (every punch was stopped)
+      [opus chose Jab, Overhand] I have full stamina and trail 8-10, so I need damage. A jab opener hides the power behind it, and the jab raises the overhand's crit chance to 31% against his tired guard.
+#74 Opus hyw0 leads: a HEAD punch and 1 more
+      [fable chose Block high] He shows a head punch and has thrown a cross before; block high stops it 88% for 1 stamina, protecting my lead and keeping energy for my own leads.
+#75 Fable hyw1 answers: Block high
+#76 Opus hyw0's Jab: BLOCKED (his block 88%: rolled 71)
+#77 Opus hyw0's Overhand: BLOCKED (his block 88%: rolled 60)
+#78 Fable hyw1 has the lead (every punch was stopped)
+      [fable chose Body Jab, Check Hook] He blocks low whenever I show body first. The cheap body jab draws his guard down, then the check hook goes upstairs at 27% crit for only 3 stamina.
+#79 Fable hyw1 leads: a BODY punch and 1 more
+      [opus chose Trade: Overhand] He leads a body jab, and the hidden card is likely a light cross. Blocking low only stops the jab, and I trail 8-10, so I trade my Overhand for real head damage.
+#80 Opus hyw0 answers: Trade, Overhand
+#81 Fable hyw1's Body Jab: CRIT (rolled 19 under crit 22% (+5 Body Jab, +6 Timing, -4 his Chin, +15 he is punching) - 3 to the body)
+      [opus chose Cover up] A window opened against me and he still has a card to come. Covering costs just 1 stamina and cuts the damage. Clinching costs 2, and I need stamina to lead back.
+#82 Opus hyw0 covers up
+#83 Fable hyw1's Check Hook: BLOCKED (his block 78%: rolled 7)
+#84 Opus hyw0 walks through it - Close
+#85 Fable hyw1 has the lead (the critical hit)
+      [fable chose Body Jab, Left Hook] He usually blocks low when I show body. The cheap body jab draws his guard down, then the left hook goes upstairs at 27% crit for 3 stamina.
+#86 Fable hyw1 leads: a BODY punch and 1 more
+      [opus chose Trade: Left Body Hook] He favours a Body Jab then a Check Hook. I trail 8-10 and must score. A Left Body Hook trade has a 46% crit chance, which could open a window and take the lead back.
+#87 Opus hyw0 answers: Trade, Left Body Hook
+#88 Fable hyw1's Body Jab: HIT (rolled 79 under 80% - 2 to the body)
+#89 Opus hyw0's Left Body Hook: MISS (rolled 71 over 66%)
+#90 Fable hyw1's Left Hook: HIT (rolled 46 under 76% - 7 to the head)
+#91 Fable hyw1 has the lead (a clean punch landed)
+      [fable chose Body Jab, Left Hook] He mostly blocks low or trades when I show body. The cheap body jab draws his guard down, then the left hook goes upstairs at 27% crit for 3 stamina.
+#92 Fable hyw1 leads: a BODY punch and 1 more
+      [opus chose Trade: Left Body Hook] His body jab is cheap and likely followed by a hook. I trail 8-10, so I trade the Left Body Hook: a 46% crit chance could open a window and win the lead.
+#93 Opus hyw0 answers: Trade, Left Body Hook
+#94 Fable hyw1's Body Jab: MISS (rolled 94 over 80%)
+#95 Opus hyw0's Left Body Hook: HIT (rolled 54 under 66% - 7 to the body)
+#96 it stops Fable hyw1's combination
+#97 Opus hyw0 has the lead (the trade landed)
+      [opus chose Left Body Hook, Uppercut] He has blocked high, so I open to the body, where the Left Body Hook crits 46%. The Uppercut follows at a boosted 31% crit. I trail 8-10 and need damage, and it costs 5 of my 18 stamina.
+#98 Opus hyw0 leads: a BODY punch and 1 more
+      [fable chose Block low] He has shown a body punch, likely his left body hook again. Block low stops it 88% for 1 stamina, protecting my lead and my body.
+#99 Fable hyw1 answers: Block low
+#100 Opus hyw0's Left Body Hook: CRIT (his block 88%: rolled 98, it comes through; rolled 46 under crit 46% (+15 Left Body Hook, +3 Timing, -2 his Chin, +30 body work) - 13 to the body - it takes 3 stamina)
+      [fable chose Fire back: Left Hook] His left body hook leaves his head open at Close. Left hook is my best counter at 76% and adds to my points lead while my body can absorb it.
+#101 Fable hyw1 fires back
+#102 Fable hyw1's Left Hook: MISS (rolled 81 over 76%)
+#103 Opus hyw0's Uppercut: MISS (rolled 82 over 60%)
+#104 Opus hyw0 has the lead (the critical hit)
+      [opus chose Left Body Hook, Uppercut] His body is worn and the body hook crits 46%. A landed body hook lifts the following uppercut to 31% crit. I trail 8-10 and need damage, and I can afford 5 stamina.
+#105 Opus hyw0 leads: a BODY punch and 1 more
+      [fable chose Block low] His body lead is almost always the left body hook. Block low stops it 88% for 1 stamina, protecting my worn body and points lead; my head can absorb a follow-up.
+#106 Fable hyw1 answers: Block low
+#107 Opus hyw0's Left Body Hook: BLOCKED (his block 88%: rolled 75)
+#108 Opus hyw0's Uppercut: HIT (rolled 37 under 60% - 12 to the head)
+#109 Opus hyw0 has the lead (a clean punch landed)
+      [opus chose Body Jab, Uppercut] He blocks low whenever he sees a body opener. A cheap Body Jab draws that block, and the Uppercut follows at 60% to hit and 31% to crit. It costs 4 and saves stamina.
+#110 Opus hyw0 leads: a BODY punch and 1 more
+      [fable chose Clinch] His body hook then uppercut keeps landing the second shot through my low block. Clinch smothers both punches 80% of the time, protecting my 10-8 lead late in the round.
+#111 Fable hyw1 answers: Clinch
+#112 Fable hyw1 ties him up (rolled 12 under 80%): the referee breaks them at Mid
+#113 Opus hyw0 has the lead (he keeps it)
+      [opus chose Body Jab, Overhand] He blocks low whenever a body punch opens. A cheap Body Jab draws that block, then the Overhand goes to the open head at 31% crit. It's the last exchange, so this is my chance to steal the round.
+#114 Opus hyw0 leads: a BODY punch and 1 more
+      [fable chose Clinch] His body lead then uppercut keeps beating my low block on the second shot. Clinch smothers both 80% of the time; stamina is free to spend on the round's last exchange.
+#115 Fable hyw1 answers: Clinch
+#116 Opus hyw0's Body Jab: MISS (rolled 93 over 78%)
+#117 Fable hyw1 ties him up (rolled 15 under 80%): the referee breaks them at Mid
+#118 the referee warns Fable hyw1 for holding
+#119 Opus hyw0 has the lead (he keeps it)
+#120 END OF ROUND 2: Fable hyw1 10-9 on ring generalship (points 8 v 8 | ring 0-2 | aggression 2-5) - cards 17-20
+      [opus chose Corner: body] I trail on the cards and must press all round. Body gives +5 body and +5 stamina over five exchanges, more than legs' +4. My head at 85 is safe enough.
+#121 Opus hyw0's corner: his body, +5
+      [fable chose Corner: body] Body is my weakest spot and his main target; +5 body plus stamina drip beats +2 legs and my head is near full.
+#122 Fable hyw1's corner: his body, +5
+      [opus chose Body Jab, Overhand] He blocks low whenever a body punch opens. The cheap Body Jab draws that block, and the Overhand then lands on an open head at 31% crit. I'm behind on the cards and must press.
+#123 Opus hyw0 leads: a BODY punch and 1 more
+      [fable chose Clinch] Ahead 20-17; his body lead usually hides a second shot that beats my low block. Clinch smothers both punches 80% and I have stamina to spare.
+#124 Fable hyw1 answers: Clinch
+#125 Opus hyw0's Body Jab: CRIT (rolled 33 under crit 46% (+5 Body Jab, +3 Timing, -2 his Chin, +10 at full reach, +30 body work) - 5 to the body - it takes 3 stamina)
+      [fable chose Fire back: Check Hook] Ahead on cards with body still at 45, so I can afford his hidden second shot. Check Hook has the best damage and crit chance against his worn head.
+#126 Fable hyw1 fires back
+#127 Fable hyw1's Check Hook: MISS (rolled 90 over 76%)
+#128 Opus hyw0's Overhand: HIT (rolled 53 under 56% - 12 to the head)
+#129 Opus hyw0 has the lead (the critical hit)
+      [opus chose Body Jab, Overhand] He answers body leads with Clinch or Block low, and neither stops the head. The cheap Body Jab draws that answer, then the Overhand lands at 31% crit. I'm behind, so I need damage.
+#130 Opus hyw0 leads: a BODY punch and 1 more
+      [fable chose Clinch] His Body Jab at Mid usually hides an Overhand that a low block won't stop. Clinch smothers both 80% of the time; I'm ahead and have stamina to spare.
+#131 Fable hyw1 answers: Clinch
+#132 Opus hyw0's Body Jab: HIT (rolled 75 under 78% - 3 to the body)
+#133 Fable hyw1 ties him up (rolled 21 under 80%): the referee breaks them at Mid
+#134 Opus hyw0 has the lead (he keeps it)
+      [opus chose Body Jab, Overhand] He answers body leads with Clinch or Block low. The Body Jab draws that answer, and the Overhand follows at a 31% crit while I trail and must score.
+#135 Opus hyw0 leads: a BODY punch and 1 more
+      [fable chose Clinch] His Body Jab at Mid usually hides an Overhand that a low block won't stop. Clinch smothers both 80% of the time; I'm ahead with stamina to spare.
+#136 Fable hyw1 answers: Clinch
+#137 Opus hyw0's Body Jab: HIT (rolled 53 under 78% - 3 to the body)
+#138 Fable hyw1 ties him up (rolled 47 under 80%): the referee breaks them at Mid
+#139 the referee warns Fable hyw1 for holding
+#140 Opus hyw0 has the lead (he keeps it)
+      [opus chose Overhand, Body Jab] He has clinched my last body leads, and that clinch smothers the follow-up. Leading with the Overhand puts my heavy shot first, ahead of any tie-up. I'm behind and need head damage.
+#141 Opus hyw0 leads: a HEAD punch and 1 more
+      [fable chose Block high] Head lead; block high stops 88% of his fitting cards. Already warned for holding, so no clinch. I'm ahead on cards with head health to spare; protect cheaply.
+#142 Fable hyw1 answers: Block high
+#143 Opus hyw0's Overhand: MISS (his block 88%: rolled 100, it comes through; rolled 70 over 56%)
+#144 Opus hyw0's Body Jab: CRIT (rolled 8 under crit 46% (+5 Body Jab, +3 Timing, -2 his Chin, +10 at full reach, +30 body work) - 5 to the body - it takes 3 stamina)
+      [opus chose Press: Overhand] I trail 17-20 and need damage. The holding warning opened a free shot, and the Overhand gives the most expected head damage. 18 stamina covers its cost.
+#145 Opus hyw0 presses
+#146 Opus hyw0's Overhand: MISS (rolled 76 over 56%)
+#147 Opus hyw0 has the lead (the critical hit)
+      [opus chose Overhand, Body Jab] He clinches body leads, which smothers my follow-up. Opening with the Overhand puts the heavy shot first. If he blocks high, the Body Jab behind it still has a 46% crit chance on his worn body.
+#148 Opus hyw0 leads: a HEAD punch and 1 more
+      [fable chose Step back] Block high stops the Overhand, but the Body Jab behind it keeps critting and holding his lead. Stepping out of Mid should make both fall short; my head can afford a miss.
+#149 Fable hyw1 steps back (rolled 9 under 67%) - Long
+#150 Opus hyw0's Overhand: FALLS SHORT
+#151 Opus hyw0's Body Jab: FALLS SHORT
+#152 Fable hyw1 has the lead (a missed heavy punch)
+      [fable chose Jab, Cross] He favours blocking low and can't reach me at Long; my reach lets head straights land from here. Jab sets up a higher-crit Cross while I stay safe outside.
+#153 Fable hyw1 leads: a HEAD punch and 1 more
+      [opus chose Block high] His head leads are mostly Check Hook, Left Hook and Cross. Block high stops 88% for 1 stamina, far better than slip or step back, and it saves stamina for counters.
+#154 Opus hyw0 answers: Block high
+#155 Fable hyw1's Jab: BLOCKED (his block 88%: rolled 18)
+#156 Fable hyw1's Cross: BLOCKED (his block 88%: rolled 25)
+#157 Opus hyw0 walks through it - Mid
+#158 Opus hyw0 has the lead (every punch was stopped)
+      [opus chose Overhand, Body Jab] I trail and need damage. The Overhand comes first so his favoured clinch cannot smother the heavy shot. The Body Jab then targets his weakened body (34/65). Cost 4 leaves 11 stamina.
+#159 Opus hyw0 leads: a HEAD punch and 1 more
+      [fable chose Step back] His head lead is usually an Overhand with a Body Jab behind. Stepping out to Long makes both fall short, protects my thinner body, and my reach works from there.
+#160 Fable hyw1 steps back (rolled 14 under 67%) - Long
+#161 Opus hyw0's Overhand: FALLS SHORT
+#162 Opus hyw0's Body Jab: FALLS SHORT
+#163 Fable hyw1 has the lead (a missed heavy punch)
+      [fable chose Body Jab, Cross] He picks his block off my first punch. A Body Jab lead draws his favourite low block, then the Cross goes upstairs at 32% crit while I stay safe at Long.
+#164 Fable hyw1 leads: a BODY punch and 1 more
+      [opus chose Block low] He leads to the body, most likely his Body Jab. Block low stops it 88% for 1 stamina, which protects my body and saves stamina so I can win back the lead.
+#165 Opus hyw0 answers: Block low
+#166 Fable hyw1's Body Jab: BLOCKED (his block 88%: rolled 88)
+#167 Fable hyw1's Cross: MISS (rolled 99 over 80%)
+#168 Opus hyw0 walks through it - Mid
+#169 Opus hyw0 has the lead (every punch was stopped)
+      [opus chose Overhand, Body Jab, Cross] I trail 17-20 with two exchanges left, so I need volume. The heavy Overhand goes first before his favourite clinch can smother it, then I hit his weakened body and follow with the Cross. This still leaves 6 stamina.
+#170 Opus hyw0 leads: a HEAD punch and 2 more
+      [fable chose Step back] His head lead is usually an Overhand with body shots behind. Stepping out to Long makes the whole combo fall short, protects my body and my points lead.
+#171 Fable hyw1 steps back (rolled 51 under 67%) - Long
+#172 Opus hyw0's Overhand: FALLS SHORT
+#173 Opus hyw0's Body Jab: FALLS SHORT
+#174 Opus hyw0's Cross: FALLS SHORT
+#175 Fable hyw1 has the lead (a missed heavy punch)
+      [fable chose Body Jab, Cross, Stiff Jab] Last exchange, ahead on the cards, safe at Long. A Body Jab lead draws his usual low block, then the Cross and Stiff Jab go upstairs.
+#176 Fable hyw1 leads: a BODY punch and 2 more
+      [opus chose Slip] It is the last exchange and I trail 17-20, so I must land something. His body punch is probably the straight Body Jab, and a slip can open a counter.
+#177 Opus hyw0 answers: Slip
+#178 Fable hyw1's Body Jab: HIT (his slip 54%: rolled 70, it comes through; rolled 68 under 90% - 2 to the body)
+#179 Fable hyw1's Cross: HIT (his slip 54%: rolled 90, it comes through; rolled 47 under 80% - 5 to the head)
+#180 Fable hyw1's Stiff Jab: SLIPPED (his slip 54%: rolled 42)
+#181 Opus hyw0 has the lead (he made him miss)
+#182 END OF ROUND 3: Opus hyw0 10-9 on points (points 9 v 3 | ring 2-2 | aggression 5-2) - cards 27-29
+#183 Fable hyw1 wins by the judges
+RESULT: {"winner":1,"name":"Fable hyw1","how":"the judges","score":[27,29],"kds":[0,0]}

@@ -1,0 +1,16 @@
+Bout b2: John ze00 v Tempo. Round 1 of 3, exchange 1 of 10. The judges: 0-0.
+Range: Close. Tempo has the lead.
+You - John ze00: head 114/122, body 65/65, stamina 27/28, guard 4/6.
+Him - Tempo: head 122/122, body 65/65, stamina 21/28, guard 6/6.
+Tempo leads: you see his Left Hook and 3 more card(s) face down.
+YOUR MOVE (react): pick one of the 3 actions.
+Think about now:
+- A window is open: something just went wrong for one man. Options: Counter: Jab, Counter: Body Jab, Stay. Best punch: Counter: Jab (hit 71%, crit 32%).
+- Stamina: you 27/28, him 21/28 - every card costs stamina; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): It's a fresh bout and he opens with a hook plus three cards. Block high stops the hook 88% for one stamina, and I'll learn his pattern before I commit.
+YOUR MOVES:
+1) Counter: Jab [cost 1] - hit 71%, crit 32%, damage 3 (crit 5)
+2) Counter: Body Jab [cost 1] - hit 71%, crit 32%, damage 2 (crit 3)
+3) Stay [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

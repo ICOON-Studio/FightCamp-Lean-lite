@@ -1,0 +1,28 @@
+Bout b5: John tg00 v Tempo. Round 1 of 3, exchange 10 of 10. The judges: 0-0.
+Range: Close. Tempo has the lead.
+You - John tg00: head 60/122, body 63/65, stamina 16/28, guard 6/6, HEAD HURT.
+Him - Tempo: head 84/122, body 65/65, stamina 1/28, guard 6/6.
+Tempo leads: you see his Jab.
+YOUR MOVE (answer): pick one of the 12 actions.
+What just happened: Tempo leads: Jab / John tg00 answers: Trade, Left Hook / Tempo's Jab: HIT (rolled 56 under 62% - 3 to the head - John tg00's head is HURT) / John tg00's Left Hook: MISS (rolled 96 over 67%) / Tempo has the lead (a clean punch landed)
+Think about now:
+- Tempo leads with a Jab, one card only. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block high (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Left Hook 6, Jab 3, Right Hook 2, Cross 2, Body Jab 1 - what usually follows his Jab?
+- Stamina: you 16/28, him 1/28 - every card costs stamina; HE is tired: push now; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): It's a single hook at only 58%, and he's down to 2 stamina. My head can take one hit before it's hurt, and my left hook trades at 67% for 8. | He rolled my last hook, and a roll can't stop a jab. If the jab lands, the left hook follows with a 32% crit, and he has just 1 stamina left. | His lone jab does 3 at 62%, and he has 1 stamina. My left hook trades at 67% for 8 with a 22% crit, so I win the swap clearly and push the round.
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Jab; it hits 62%, crit 19%
+2) Block high [cost 1] - stops his Jab 88%; it hits 62%, crit 19%
+3) Block low [cost 1] - does not stop a Jab; it hits 62%, crit 19%
+4) Slip [cost 1] - stops his Jab 54%; it hits 62%, crit 19%
+5) Roll [cost 1] - does not stop a Jab; it hits 62%, crit 29% (you move INTO it: +2 damage)
+6) Step back [cost 1] - gets away 64% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 71%, crit 12%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 71%, crit 12%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 61%, crit 17%, damage 6 (crit 11); his punches meet no defence
+10) Trade: Left Hook [cost 2] - your Left Hook: hit 67%, crit 22%, damage 8 (crit 15); his punches meet no defence
+11) Trade: Right Hook [cost 2] - your Right Hook: hit 67%, crit 22%, damage 8 (crit 15); his punches meet no defence
+12) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

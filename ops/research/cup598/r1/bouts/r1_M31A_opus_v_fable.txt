@@ -1,0 +1,275 @@
+opus = Opus 8yw0 (press) v fable = Fable 8yw1 (out)
+#0 Fable 8yw1 leads: Jab and 1 more
+      [opus chose Block high] His jab is a low-value opener, and his face-down follow-up likely stays at the head. Block high stops it 88% for one stamina and gives away nothing early.
+#1 Opus 8yw0 answers: Block high
+#2 Fable 8yw1's Jab: BLOCKED (his block 88%: rolled 33)
+#3 Fable 8yw1's Check Hook: HIT (his block 88%: rolled 99, it comes through; rolled 28 under 76% - 6 to the head)
+#4 Opus 8yw0 walks through it - Close
+#5 Fable 8yw1 has the lead (a clean punch landed)
+      [fable chose Body Jab, Cross, Left Hook] He blocked high last time; showing a body jab should draw a low block, opening the cross and left hook upstairs. Hedged either way for 5 stamina.
+#6 Fable 8yw1 leads: Body Jab and 2 more
+      [opus chose Block low] His Body Jab forces his next cards to match by body or by straight, so body shots are likely. Block low stops it 88% for one stamina, without trading cleanly into a three-card combo.
+#7 Opus 8yw0 answers: Block low
+#8 Fable 8yw1's Body Jab: BLOCKED (his block 88%: rolled 64)
+#9 Fable 8yw1's Cross: HIT (rolled 50 under 70% - 5 to the head)
+#10 Fable 8yw1's Left Hook: CRIT (rolled 4 under crit 17% (+15 Left Hook, +6 Timing, -4 his Chin) - 12 to the head)
+      [fable chose Press: Left Hook] Window is open with no block to beat: left hook at 76% with 27% crit is the best damage per stamina available, and it keeps the points lead building.
+#11 Fable 8yw1 presses
+#12 Fable 8yw1's Left Hook: MISS (rolled 78 over 76%)
+#13 Fable 8yw1 pins him: Opus 8yw0 -2 stamina next exchange
+#14 Fable 8yw1 has the lead (the critical hit)
+      [fable chose Body Jab, Cross, Left Hook] He blocks whatever area the first punch shows. Body jab drew the low block last time, so repeat it and send cross and left hook upstairs while he is pinned.
+#15 Fable 8yw1 leads: Body Jab and 2 more
+      [opus chose Clinch] He just ran Body Jab, Cross, Left Hook, and the block low only stopped the jab. A clinch at Close holds 80% and smothers the whole combo for two stamina.
+#16 Opus 8yw0 answers: Clinch
+#17 Opus 8yw0 ties him up (rolled 62 under 80%): the referee breaks them at Mid
+#18 Fable 8yw1 has the lead (he keeps it)
+      [fable chose Body Jab, Cross] He blocks the area my first punch shows. Body jab should pull the low block, cross goes upstairs at 22% crit; only two cards keeps stamina cost low if he clinches.
+#19 Fable 8yw1 leads: Body Jab and 1 more
+      [opus chose Clinch] His Body Jab likely sets up a Cross. A clinch holds 80% and smothers both cards for 2 stamina. My tank is full, so this is cheaper than taking the Cross.
+#20 Opus 8yw0 answers: Clinch
+#21 Fable 8yw1's Body Jab: HIT (rolled 35 under 90% - 2 to the body)
+#22 Opus 8yw0 ties him up (rolled 44 under 80%): the referee breaks them at Mid
+#23 the referee warns Opus 8yw0 for holding
+#24 Fable 8yw1 has the lead (he keeps it)
+      [fable chose Body Jab, Cross] He covers the area my first punch shows or clinches. Body jab lands at 90% and pulls a low block, then the cross goes upstairs at 22% crit, cheaply.
+#25 Fable 8yw1 leads: Body Jab and 1 more
+      [opus chose Trade: Cross] Clinch drops to 60% after the warning, and block low only saves a 2-damage jab. A Cross matches by straight and lands real damage (about 5.6 expected) back.
+#26 Opus 8yw0 answers: Trade, Cross
+#27 Fable 8yw1's Body Jab: HIT (rolled 27 under 90% - 2 to the body)
+#28 Opus 8yw0's Cross: HIT (rolled 22 under 68% - 7 to the head)
+#29 it stops Fable 8yw1's combination
+#30 Fable 8yw1 has the lead (a clean punch landed)
+      [fable chose Jab, Body Cross] He covers the area my first punch shows. Jab upstairs draws the high block, then the body cross goes low at 22% crit for a cheap 3 stamina.
+#31 Fable 8yw1 leads: Jab and 1 more
+      [opus chose Trade: Cross] His Jab is a head straight, so my Cross matches it by area and kind for a clean counter. Last time this traded well and cut his combo. Cost is affordable on a full tank.
+#32 Opus 8yw0 answers: Trade, Cross
+#33 Fable 8yw1's Jab: HIT (rolled 60 under 95% - 3 to the head)
+#34 Opus 8yw0's Cross: HIT (rolled 51 under 78% - 7 to the head)
+#35 it stops Fable 8yw1's combination
+#36 Fable 8yw1 has the lead (a clean punch landed)
+      [fable chose Body Jab, Cross] He tends to cover the area my first punch shows. Body jab should draw the low block, then the cross goes upstairs at 22% crit for only 3 stamina.
+#37 Fable 8yw1 leads: Body Jab and 1 more
+      [opus chose Trade: Cross] His Body Jab is a straight, so my Cross matches by kind. It lands 68% for about 5.6 expected and can cut his second card, as last exchange showed. Stamina is ample.
+#38 Opus 8yw0 answers: Trade, Cross
+#39 Fable 8yw1's Body Jab: HIT (rolled 30 under 90% - 2 to the body)
+#40 Opus 8yw0's Cross: CRIT (rolled 15 under crit 21% (+10 Cross, +3 Timing, -2 his Chin, +10 at full reach) - 13 to the head)
+#41 it stops Fable 8yw1's combination
+#42 Opus 8yw0 has the lead (the critical hit)
+      [opus chose Body Jab, Cross] The Body Jab opener is a clean counter with a 46% crit chance. If he blocks low to cover it, the Cross goes to an open head. Two landing pins him, and it costs only 3.
+#43 Opus 8yw0 leads: Body Jab and 1 more
+      [fable chose Clinch] His body jab likely sets up a cross upstairs, as mine did. Clinch smothers both cards at 80%, better than a low block that leaves my head open.
+#44 Fable 8yw1 answers: Clinch
+#45 Opus 8yw0's Body Jab: CRIT (rolled 8 under crit 46% (+5 Body Jab, +3 Timing, -2 his Chin, +10 at full reach, +30 body work) - 5 to the body - it takes 3 stamina)
+      [fable chose Cover up] He just crit me and his body jab likely sets up another cross upstairs. I'm behind on stamina, so I cover cheaply and deny him a follow-up.
+#46 Fable 8yw1 covers up
+#47 Opus 8yw0's Cross: BLOCKED (his block 78%: rolled 9)
+#48 Opus 8yw0 has the lead (the critical hit)
+      [opus chose Body Jab, Cross, Jab] The Body Jab opener is a clean counter with a 46% crit. The Cross follow has a 31% crit, and the closing Jab can pin him. He's low on stamina late in the round, so I'll press.
+#49 Opus 8yw0 leads: Body Jab and 2 more
+      [fable chose Clinch] Body jab plus two hidden cards, probably a cross upstairs. Clinch smothers the whole combination at 80%, whereas a low block only stops the first punch and leaves my head open.
+#50 Fable 8yw1 answers: Clinch
+#51 Opus 8yw0's Body Jab: HIT (rolled 76 under 88% - 3 to the body)
+#52 Fable 8yw1 ties him up (rolled 52 under 80%): the referee breaks them at Mid
+#53 Opus 8yw0 has the lead (he keeps it)
+      [opus chose Body Jab, Cross, Jab] It's the last exchange and I have stamina to spare. The Body Jab is a clean counter with a 46% crit. The Cross and Jab match as straights, and two landing pins him.
+#54 Opus 8yw0 leads: Body Jab and 2 more
+      [fable chose Clinch] Body jab with two hidden cards, likely a cross upstairs. Clinch concedes the light jab but smothers the heavier follow-ups at 80%; a low block leaves my head open.
+#55 Fable 8yw1 answers: Clinch
+#56 Opus 8yw0's Body Jab: MISS (rolled 100 over 88%)
+#57 Fable 8yw1 cannot tie him up (rolled 97 over 80%)
+#58 Opus 8yw0's Cross: HIT (rolled 52 under 68% - 7 to the head)
+#59 Opus 8yw0's Jab: HIT (rolled 72 under 78% - 4 to the head)
+#60 Opus 8yw0 has the lead (a clean punch landed)
+#61 END OF ROUND 1: Opus 8yw0 10-9 on points (points 13 v 11 | ring 0-1 | aggression 4-7) - cards 10-9
+      [opus chose Corner: head] My stamina is full, so legs adds nothing. My head is lowest at 85%, and head damage leads to knockdowns. Five more head health protects my points lead.
+#62 Opus 8yw0's corner: his head, +5
+      [fable chose Corner: body] Stamina is already full so legs is wasted. Body gives +5 health plus +1 stamina an exchange for five exchanges, which fuels more offence than +5 head would.
+#63 Fable 8yw1's corner: his body, +5
+      [opus chose Body Jab, Cross] Body Jab is a clean counter to his last punch, with a 46% crit. The Cross follows as a straight with a 31% crit. It costs only 3 stamina, so I stay fresh if he clinches again.
+#64 Opus 8yw0 leads: Body Jab and 1 more
+      [fable chose Clinch] Body jab likely sets up a cross upstairs. The clinch smothers both punches at 80%, where a low block only stops the jab and leaves my head open.
+#65 Fable 8yw1 answers: Clinch
+#66 Opus 8yw0's Body Jab: CRIT (rolled 35 under crit 46% (+5 Body Jab, +3 Timing, -2 his Chin, +10 at full reach, +30 body work) - 5 to the body - it takes 3 stamina)
+      [fable chose Fire back: Cross] Behind on the cards with a window open and stamina to spare. The cross has the best expected damage at 80% and the highest crit chance, so I fire back hard.
+#67 Fable 8yw1 fires back
+#68 Fable 8yw1's Cross: CRIT (rolled 8 under crit 12% (+10 Cross, +6 Timing, -4 his Chin) - 9 to the head)
+#69 it stops Opus 8yw0's combination
+#70 Fable 8yw1 has the lead (the critical hit)
+      [fable chose Jab, Check Hook, Cross] Behind on the cards with stamina to spare. The 90% jab sets up the check hook at 27% crit, and the cross keeps matching by head to chase a pin.
+#71 Fable 8yw1 leads: Jab and 2 more
+      [opus chose Clinch] I'm ahead on points with full stamina. His follow-ups could be a Body Jab or a Cross, and Block high covers only the head. A Clinch holds 80% and stops all three cards.
+#72 Opus 8yw0 answers: Clinch
+#73 Fable 8yw1's Jab: MISS (rolled 96 over 90%)
+#74 Opus 8yw0 ties him up (rolled 14 under 80%): the referee breaks them at Mid
+#75 Fable 8yw1 has the lead (he keeps it)
+      [fable chose Jab, Check Hook, Cross] Behind on the cards with stamina to spare. The 90% jab matches by straight, sets up the high-crit check hook, and the cross follows by head to chase a pin.
+#76 Fable 8yw1 leads: Jab and 2 more
+      [opus chose Clinch] His follow-ups must match the Jab, so a head shot or a straight, likely a Cross or Body Jab. Clinch holds 80% and stops all three; I'm ahead with full stamina.
+#77 Opus 8yw0 answers: Clinch
+#78 Fable 8yw1's Jab: HIT (rolled 89 under 90% - 3 to the head)
+#79 Opus 8yw0 ties him up (rolled 42 under 80%): the referee breaks them at Mid
+#80 the referee warns Opus 8yw0 for holding
+#81 Fable 8yw1 has the lead (he keeps it)
+      [fable chose Body Cross, Cross, Check Hook] He clinches or trades, so the first punch must count. Body Cross is a clean counter to his Body Jab, then Cross and Check Hook go upstairs chasing crits and a pin.
+#82 Fable 8yw1 leads: Body Cross and 2 more
+      [opus chose Block low] His follow-ups must match a Body Cross, so a body shot or a straight. Block low stops this one 88% and covers more body shots. The clinch is down to 60% after the warning.
+#83 Opus 8yw0 answers: Block low
+#84 Fable 8yw1's Body Cross: BLOCKED (his block 88%: rolled 51)
+#85 Fable 8yw1's Cross: HIT (rolled 56 under 80% - 5 to the head)
+#86 Fable 8yw1's Check Hook: HIT (rolled 53 under 76% - 6 to the head)
+#87 Opus 8yw0 walks through it - Close
+#88 Fable 8yw1 has the lead (a clean punch landed)
+      [fable chose Jab, Left Hook, Check Hook] Behind on the cards with stamina to spare. The 80% jab matches his Body Jab by straight and sets up the 27%-crit Left Hook, then Check Hook chases a pin.
+#89 Fable 8yw1 leads: Jab and 2 more
+      [opus chose Block high] His Jab's follow-ups must match a head shot or a straight, most likely a Cross or Hook to the head. Block high stops the Jab 88% and covers those head shots.
+#90 Opus 8yw0 answers: Block high
+#91 Fable 8yw1's Jab: BLOCKED (his block 88%: rolled 37)
+#92 Fable 8yw1's Left Hook: BLOCKED (his block 88%: rolled 2)
+#93 Fable 8yw1's Check Hook: BLOCKED (his block 88%: rolled 3)
+#94 Opus 8yw0 has the lead (every punch was stopped)
+      [opus chose Left Hook, Left Body Hook, Overhand] The Left Hook clean-counters his Check Hook. The body hook has a 46% crit chance, and the Overhand follows it. I have full stamina, so landing a string pins him further.
+#95 Opus 8yw0 leads: Left Hook and 2 more
+      [fable chose Block high] Left Hook is a head punch and whatever follows must match by head or hook, so most likely more head shots. Block high stops 88% cheaply and can win back the lead.
+#96 Fable 8yw1 answers: Block high
+#97 Opus 8yw0's Left Hook: BLOCKED (his block 88%: rolled 43)
+#98 Opus 8yw0's Left Body Hook: CRIT (rolled 18 under crit 46% (+15 Left Body Hook, +3 Timing, -2 his Chin, +30 body work) - 13 to the body - it takes 3 stamina)
+      [fable chose Fire back: Left Hook] Behind on the cards with head health to spare. Left Hook is a clean counter to his Left Hook at 76%, the best damage on offer, and I need to score.
+#99 Fable 8yw1 fires back
+#100 Fable 8yw1's Left Hook: HIT (rolled 70 under 86% - 7 to the head)
+#101 it stops Opus 8yw0's combination
+#102 Opus 8yw0 has the lead (the critical hit)
+      [opus chose Left Body Hook, Left Hook, Uppercut] The body hook matches his Left Hook as a hook. His body is weak and the crit chance is 46%. A string of three should pin his low stamina.
+#103 Opus 8yw0 leads: Left Body Hook and 2 more
+      [fable chose Clinch] His body hook crits 46% and the two hidden cards could go head or body. Clinch smothers the whole combination 80% of the time; Block low only covers body shots.
+#104 Fable 8yw1 answers: Clinch
+#105 Fable 8yw1 ties him up (rolled 74 under 80%): the referee breaks them at Mid
+#106 Opus 8yw0 has the lead (he keeps it)
+      [opus chose Jab, Body Jab, Step in, Left Body Hook] The cheap Jab is a head shot, so it matches his hook. It gets past clinches cheaply. Body shots work his weak body, where the Body Jab crit is 56%. Three in a row pins his low stamina.
+#107 Opus 8yw0 leads: Jab and 2 more
+      [fable chose Clinch] His Jab can be followed by body shots that Block high won't cover, and his body hook crit hurt last time. Clinch smothers all three cards 80% of the time.
+#108 Fable 8yw1 answers: Clinch
+#109 Opus 8yw0's Jab: HIT (rolled 31 under 78% - 4 to the head)
+#110 Fable 8yw1 ties him up (rolled 78 under 80%): the referee breaks them at Mid
+#111 the referee warns Fable 8yw1 for holding
+#112 Opus 8yw0 has the lead (he keeps it)
+      [opus chose Overhand, Jab] He clinches 6 of 7 times, so only my opener usually lands. The Overhand is a head shot that matches his Left Hook and hits hardest. The cheap Jab can still pin him if he doesn't clinch.
+#113 Opus 8yw0 leads: Overhand and 1 more
+      [fable chose Block high] Overhand is his big head shot; Block high stops it 88% and covers any head follow-up. Clinch is down to 60% and I've already been warned for holding.
+#114 Fable 8yw1 answers: Block high
+#115 Opus 8yw0's Overhand: BLOCKED (his block 88%: rolled 70)
+#116 Opus 8yw0's Jab: HIT (his block 88%: rolled 97, it comes through; rolled 58 under 78% - 4 to the head)
+#117 Opus 8yw0 has the lead (a clean punch landed)
+      [opus chose Jab, Overhand] It is the last exchange of the round and I have stamina to spend. He clinches most of the time, and the cheap Jab lands through that; the Jab matches his Left Hook at the head. If he doesn't tie me up, the Overhand follows with a 31% crit.
+#118 Opus 8yw0 leads: Jab and 1 more
+      [fable chose Block high] After a Jab his follow-up must be a head punch or a body straight; Block high stops head shots 88%, and a body jab does little damage.
+#119 Fable 8yw1 answers: Block high
+#120 Opus 8yw0's Jab: BLOCKED (his block 88%: rolled 12)
+#121 Opus 8yw0's Overhand: BLOCKED (his block 88%: rolled 42 - HIS GUARD BREAKS)
+      [opus chose Press: Overhand] It's the last exchange of the round and stamina refills between rounds. The Overhand has the best expected damage (about 10) and a 41% crit chance into his broken guard.
+#122 Opus 8yw0 presses
+#123 Opus 8yw0's Overhand: CRIT (rolled 20 under crit 41% (+20 Overhand, +3 Timing, -2 his Chin, +10 guard broken, +10 the press) - 26 to the head)
+#124 Opus 8yw0 has the lead (the critical hit)
+#125 END OF ROUND 2: Fable 8yw1 10-9 on ring generalship (points 11 v 10 | ring 0-1 | aggression 5-3) - cards 19-19
+      [opus chose Corner: body] Stamina 24/28 and body 61/67. The body option gives +5 stamina over five exchanges, more than the legs' +4, and tops up my body as well. My head at 89 is still well ahead of his 62.
+#126 Opus 8yw0's corner: his body, +5
+      [fable chose Corner: body] Stamina is already full so legs is wasted; body gives +5 health plus extra stamina for five exchanges, more total value than a marginal +5 head.
+#127 Fable 8yw1's corner: his body, +5
+      [opus chose Jab, Overhand] The Jab matches his Left Hook by head area and is cheap enough to probe his clinch. The Overhand follows with a 31% crit chance on a hurt head, and landing both pins him.
+#128 Opus 8yw0 leads: Jab and 1 more
+      [fable chose Block high] His Jab is usually followed by a Cross or Overhand to the head; Block high stops head shots 88% and protects my lower head health cheaply.
+#129 Fable 8yw1 answers: Block high
+#130 Opus 8yw0's Jab: HIT (his block 88%: rolled 99, it comes through; rolled 26 under 78% - 4 to the head - Fable 8yw1's head is HURT)
+      [fable chose Cover up] My head is hurt, so a crit means a knockdown. Covering up is the cheap way to ride out his jab and likely head follow-up while keeping my stamina edge.
+#131 Fable 8yw1 covers up
+#132 Opus 8yw0's Overhand: BLOCKED (his block 78%: rolled 43)
+#133 Opus 8yw0 has the lead (a clean punch landed)
+      [opus chose Jab, Overhand] His head is hurt, so a head crit means a knockdown. The cheap Jab matches his Left Hook and probes his clinch habit. The Overhand behind it carries a 41% crit chance, and landing both pins him.
+#134 Opus 8yw0 leads: Jab and 1 more
+      [fable chose Block high] Head is hurt, so a crit means a knockdown. His jab is usually followed by a Cross or Overhand upstairs; Block high stops head shots 88% for 1 stamina.
+#135 Fable 8yw1 answers: Block high
+#136 Opus 8yw0's Jab: BLOCKED (his block 88%: rolled 34)
+#137 Opus 8yw0's Overhand: BLOCKED (his block 88%: rolled 42 - HIS GUARD BREAKS)
+      [opus chose Press: Jab] His head is hurt and his guard is broken, so a head crit is a knockdown. The Jab gives the best knockdown odds (about 36%) for only 2 stamina, which I need to save.
+#138 Opus 8yw0 presses
+#139 Opus 8yw0's Jab: MISS (rolled 88 over 78%)
+#140 Fable 8yw1 has the lead (every punch was stopped)
+      [fable chose Jab, Body Cross, Cross, Guard up] Clean-counter jab opens, body cross goes under a high block, cross finishes upstairs. Guard up because my head is hurt and he likes to trade; I have stamina to spare.
+#141 Fable 8yw1 leads: Jab and 2 more, his guard up
+      [opus chose Trade: Jab] His head is hurt, so a head crit means a knockdown. The Jab trade matches his Jab cleanly and gives about a 20% knockdown chance for just 1 stamina. I can afford taking his punches.
+#142 Opus 8yw0 answers: Trade, Jab
+#143 Fable 8yw1's Jab: HIT (rolled 49 under 95% - 3 to the head)
+#144 Opus 8yw0's Jab: BLOCKED (his block 58%: rolled 40)
+#145 Fable 8yw1's Body Cross: MISS (rolled 82 over 80%)
+#146 Fable 8yw1's Cross: CRIT (rolled 22 under crit 27% (+10 Cross, +6 Timing, -4 his Chin, +15 he is punching) - 9 to the head)
+      [fable chose Press: Check Hook] The window is open and I have a big stamina edge (25 v 13). Check Hook gives the best expected damage and crit chance to bank points in a tied fight.
+#147 Fable 8yw1 presses
+#148 Fable 8yw1's Check Hook: HIT (rolled 57 under 76% - 6 to the head)
+#149 Fable 8yw1 has the lead (the critical hit)
+      [fable chose Jab, Body Cross, Cross, Guard up] Clean-counter jab opens, body cross goes under a high block, cross finishes upstairs. Guard up because my head is hurt and he likes to trade; stamina edge pays for it.
+#150 Fable 8yw1 leads: Jab and 2 more, his guard up
+      [opus chose Trade: Cross] His head is hurt, so a head crit is a knockdown. The Cross trade matches his Jab and gives about a 21% knockdown chance plus 7 damage, for an affordable 2 stamina.
+#151 Opus 8yw0 answers: Trade, Cross
+#152 Fable 8yw1's Jab: HIT (rolled 88 under 95% - 3 to the head)
+#153 Opus 8yw0's Cross: BLOCKED (his block 58%: rolled 21)
+#154 Fable 8yw1's Body Cross: HIT (rolled 52 under 80% - 4 to the body)
+#155 Fable 8yw1's Cross: CRIT (rolled 13 under crit 37% (+10 Cross, +6 Timing, -4 his Chin, +10 after the body punch, +15 he is punching) - 9 to the head - Opus 8yw0's head is HURT)
+#156 Opus 8yw0 is rocked but his chin holds (rolled 34 under 84%)
+      [fable chose Press: Check Hook] His head is hurt and the cards are level at 19-19; Check Hook's 37% crit is the best knockdown chance, and at 18 stamina to his 12 I can afford it.
+#157 Fable 8yw1 presses
+#158 Fable 8yw1's Check Hook: HIT (rolled 51 under 76% - 6 to the head)
+#159 Fable 8yw1 has the lead (the critical hit)
+      [fable chose Jab, Check Hook, Cross, Guard up] His head is hurt, so any head crit is a knockdown. Clean-counter jab sets up a 37% check hook, cross behind it. Guard up because my head is hurt and he trades.
+#160 Fable 8yw1 leads: Jab and 2 more, his guard up
+      [opus chose Clinch] My head is hurt, so any crit knocks me down. Clinch has an 80% chance to stop all three of his punches. Trading last time led to a crit, so I defend first.
+#161 Opus 8yw0 answers: Clinch
+#162 Fable 8yw1's Jab: HIT (rolled 82 under 95% - 3 to the head)
+#163 Opus 8yw0 cannot tie him up (rolled 85 over 80%)
+#164 Fable 8yw1's Check Hook: HIT (rolled 63 under 76% - 6 to the head)
+#165 Fable 8yw1's Cross: HIT (rolled 54 under 80% - 5 to the head)
+#166 Fable 8yw1 has the lead (a clean punch landed)
+      [fable chose Jab, Check Hook, Cross, Guard up] His head is hurt, so any head crit is a knockdown. Clean-counter jab sets up the 37% check hook, cross behind it. Guard up because my own head is hurt.
+#167 Fable 8yw1 leads: Jab and 2 more, his guard up
+      [opus chose Block high] My head is hurt and his Jab usually leads into head shots like the Check Hook and Cross. Block high stops the Jab 88% for 1 stamina and covers those head follow-ups.
+#168 Opus 8yw0 answers: Block high
+#169 Fable 8yw1's Jab: BLOCKED (his block 88%: rolled 77)
+#170 Fable 8yw1's Check Hook: BLOCKED (his block 88%: rolled 87)
+#171 Fable 8yw1's Cross: BLOCKED (his block 88%: rolled 47)
+#172 Opus 8yw0 walks through it - Close
+#173 Opus 8yw0 has the lead (every punch was stopped)
+      [opus chose Body Jab, Cross] The Body Jab matches his Cross as a straight and gets under his favourite Block high. The Cross follow can crit his hurt head for a knockdown. Two landed punches pin his low stamina.
+#174 Opus 8yw0 leads: Body Jab and 1 more
+      [fable chose Clinch] My head is hurt and his hidden second card is likely a head straight. Clinch smothers both punches at 80%, better than Block low covering only the body jab.
+#175 Fable 8yw1 answers: Clinch
+#176 Fable 8yw1 ties him up (rolled 40 under 80%): the referee breaks them at Mid
+#177 Opus 8yw0 has the lead (he keeps it)
+      [opus chose Body Jab, Cross] The Body Jab matches his Cross as a straight and gets under his Block high. The Cross follow-up scores at 31% crit. At 3 stamina I keep reserves to defend my hurt head.
+#178 Opus 8yw0 leads: Body Jab and 1 more
+      [fable chose Trade: Cross] His head is hurt, so a cross crit is a knockdown that decides a 19-19 fight. Trading at 80% hit, 22% crit beats just surviving another clinch.
+#179 Fable 8yw1 answers: Trade, Cross
+#180 Opus 8yw0's Body Jab: MISS (rolled 82 over 68%)
+#181 Fable 8yw1's Cross: MISS (rolled 98 over 80%)
+#182 Opus 8yw0's Cross: CRIT (rolled 27 under crit 36% (+10 Cross, +3 Timing, -2 his Chin, +10 at full reach, +15 he is punching) - 15 to the head - Fable 8yw1's head is HURT)
+#183 Fable 8yw1 is rocked but his chin holds (rolled 69 under 72%)
+      [opus chose Press: Jab] His head is hurt, so a head crit means a knockdown. The Jab gives about 24% knockdown odds, the same as the Cross, for less stamina and a higher hit chance. That keeps reserves for defending my hurt head.
+#184 Opus 8yw0 presses
+#185 Opus 8yw0's Jab: CRIT (rolled 12 under crit 36% (+5 Jab, +3 Timing, -2 his Chin, +10 at full reach, +10 he is hurt, +10 the press) - 8 to the head)
+#186 Opus 8yw0 has the lead (the critical hit)
+      [opus chose Jab, Cross] His head is hurt, so a head crit drops him. The Jab cleanly counters his Cross at 68% and sets up a 41% Cross crit. It costs 3 and leaves stamina to defend.
+#187 Opus 8yw0 leads: Jab and 1 more
+      [fable chose Block high] My head is hurt and his Jab usually brings a Cross behind it. Block high stops each head punch 88% for 1 stamina, and stopping both gives me the last lead.
+#188 Fable 8yw1 answers: Block high
+#189 Opus 8yw0's Jab: BLOCKED (his block 88%: rolled 30)
+#190 Opus 8yw0's Cross: BLOCKED (his block 88%: rolled 22)
+#191 Fable 8yw1 has the lead (every punch was stopped)
+      [fable chose Body Jab, Jab, Check Hook, Guard up] Last exchange at 19-19, his head hurt. Body jab opener draws his answer low, then jab sets up a check hook for knockdown chances; guard up against a trade.
+#192 Fable 8yw1 leads: Body Jab and 2 more, his guard up
+      [opus chose Trade: Jab] This is the last exchange at 19-19, with his head hurt. A Jab trade gives about an 18% knockdown chance for 1 stamina, which beats my roughly 7% risk per head punch.
+#193 Opus 8yw0 answers: Trade, Jab
+#194 Fable 8yw1's Body Jab: CRIT (rolled 11 under crit 22% (+5 Body Jab, +6 Timing, -4 his Chin, +15 he is punching) - 3 to the body)
+      [opus chose Clinch] It's the last exchange at 19-19 with my head hurt. Tying him up at Mid smothers his three-card combination and denies him a knockdown crit, which should keep the draw.
+#195 Opus 8yw0 ties him up (rolled 23 under 80%): the referee breaks them at Mid
+#196 Fable 8yw1 has the lead (the critical hit)
+#197 END OF ROUND 3: Fable 8yw1 10-9 on points (points 6 v 21 | ring 0-1 | aggression 3-11) - cards 28-29
+#198 Fable 8yw1 wins by the judges
+RESULT: {"winner":1,"name":"Fable 8yw1","how":"the judges","score":[28,29],"kds":[0,0]}

@@ -1,0 +1,20 @@
+Bout b5: John tg00 v Tempo. Round 1 of 3, exchange 4 of 10. The judges: 0-0.
+Range: Close. Tempo has the lead.
+You - John tg00: head 97/122, body 63/65, stamina 27/28, guard 5/6.
+Him - Tempo: head 122/122, body 65/65, stamina 4/28, guard 6/6.
+Tempo leads: you see his Body Jab and 2 more card(s) face down.
+YOUR MOVE (react): pick one of the 6 actions.
+What just happened: Tempo leads: Left Body Hook and 2 more / John tg00 answers: Clinch / John tg00 ties him up (rolled 5 under 80%): the referee breaks them at Mid / Tempo has the lead (he keeps it)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Cover up, Clinch, Fire back: Left Hook, Fire back: Right Hook, Fire back: Cross, Take it. Best punch: Fire back: Left Hook (hit 67%, crit 22%).
+- Stamina: you 27/28, him 4/28 - every card costs stamina; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): Last time his three head shots all went into my high guard and broke his own. Block high still stops his left hook 88%, and he's burning stamina fast. | Blocking keeps leaving him a press, and his next cards could mix body and head. A clinch holds 80% with nothing landing, and he's down to 6 stamina. | A body jab opener at 6 stamina likely chains to cheap body shots. Block low stops them 88%, and a second clinch would draw a holding warning.
+YOUR MOVES:
+1) Cover up [cost 1]
+2) Clinch [cost 2]
+3) Fire back: Left Hook [cost 2] - hit 67%, crit 22%, damage 8 (crit 15)
+4) Fire back: Right Hook [cost 2] - hit 67%, crit 22%, damage 8 (crit 15)
+5) Fire back: Cross [cost 2] - hit 61%, crit 17%, damage 6 (crit 11)
+6) Take it [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

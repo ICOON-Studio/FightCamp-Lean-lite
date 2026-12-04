@@ -1,0 +1,20 @@
+Bout b2: John ze00 v Tempo. Round 2 of 3, exchange 7 of 10. The judges: 9-10.
+Range: Close. John ze00 has the lead.
+You - John ze00: head 83/122, body 56/65, stamina 24/28, guard 6/6.
+Him - Tempo: head 71/122, body 57/65, stamina 4/28, guard 6/6.
+YOUR MOVE (react): pick one of the 7 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Right Hook and 3 more / John ze00 answers: Block high / Tempo's Right Hook was a FEINT: John ze00 did not bite / John ze00 counters / John ze00's Jab: MISS (rolled 84 over 71%) / John ze00 has the lead (made him miss and countered)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Press: Left Hook, Press: Right Hook, Press: Cross, Press: Left Body Hook, Press: Jab, Press: Body Jab, Bank it. Best punch: Press: Jab (hit 71%, crit 22%).
+- Stamina: you 24/28, him 4/28 - every card costs stamina; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): Block high stops his right hook 88%. He's at 4 stamina, so his three hidden cards are probably weak or feints, and I keep my guard for the counter. | The window is open, and a cheap jab crits 32% to take the lead. He's at 4 stamina and I'm behind on the cards. | He's at 5 stamina and can barely trade back. A body hook drops his guard, then the right hook crits 32% for 15 to win this round.
+YOUR MOVES:
+1) Press: Left Hook [cost 3] - hit 67%, crit 32%, damage 8 (crit 15)
+2) Press: Right Hook [cost 3] - hit 67%, crit 32%, damage 8 (crit 15)
+3) Press: Cross [cost 3] - hit 61%, crit 27%, damage 6 (crit 11)
+4) Press: Left Body Hook [cost 3] - hit 69%, crit 32%, damage 6 (crit 11)
+5) Press: Jab [cost 2] - hit 71%, crit 22%, damage 3 (crit 5)
+6) Press: Body Jab [cost 2] - hit 71%, crit 22%, damage 2 (crit 3)
+7) Bank it [cost 0] - +1 stamina, the exchange ends
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

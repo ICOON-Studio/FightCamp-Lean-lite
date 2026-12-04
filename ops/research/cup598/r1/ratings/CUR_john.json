@@ -1,0 +1,27 @@
+{
+ "fun": 7,
+ "mechanics": 7,
+ "depth": 5,
+ "clarity": 8,
+ "fifth_axis": "meaningful read-and-bluff decisions",
+ "fifth": 6,
+ "lowest": "depth",
+ "changes": [
+  "Make the house bot manage stamina. Tempo hit 1 stamina in every round of all three bouts, so each round ends as a free-hit phase where trading always beats defending. The AI should bank, breathe, and keep 4 to 6 stamina in reserve.",
+  "Give the answerer a real read on the hidden cards. Show the leader's habit for each opener (for example, 'after a cross he threw a hook 5 of 7 times') or let a successful defence reveal the next card. Then block, roll, slip and clinch become guesses I can earn, not coin flips against an 80% clinch.",
+  "Make guessing wrong cost more and guessing right pay more. Today the 80% clinch blanks every combo for 2 stamina, and blocks 'come through' on rolls of 90 or more. Make the clinch weaker against a single card and stronger against three or four. Make a correct roll or slip against the right punch type a guaranteed counter, not 54%."
+ ],
+ "moment": {
+  "bout": "r1_CUR_john_h3",
+  "lines": "#173-#188",
+  "what": "Tempo was at 1 stamina with a hurt head, so I traded hooks into his lone jab and body jab until a right hook came through his 86% block on a 95 roll and crit for the knockdown. It shows the stamina collapse turns the round's end into a crit lottery against a defenceless man, not a battle of reads."
+ },
+ "summary": "The answer-the-first-punch structure, body-then-head crit bonuses and windows make each exchange tense and easy to follow, and the log explains every roll clearly. But the opponent burns out every round and clinching at 80% shuts down most combos, so the best plays repeat and the result swings on high-roll punches coming through blocks, not on better reads.",
+ "seat": "john",
+ "v": "CUR",
+ "bouts": [
+  "r1_CUR_john_h1",
+  "r1_CUR_john_h2",
+  "r1_CUR_john_h3"
+ ]
+}

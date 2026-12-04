@@ -1,0 +1,28 @@
+Bout b6: John x2a0 v Tempo. Round 3 of 3, exchange 5 of 10. The judges: 18-20.
+Range: Mid. Tempo has the lead.
+You - John x2a0: head 28/124, body 48/67, stamina 27/28, guard 6/6, HEAD HURT.
+Him - Tempo: head 93/122, body 50/65, stamina 11/28, guard 6/6.
+Tempo leads: you see his Cross and 2 more card(s) face down.
+YOUR MOVE (answer): pick one of the 11 actions.
+What just happened: Tempo leads: Cross and 2 more / John x2a0 answers: Clinch / John x2a0 cannot tie him up (rolled 89 over 80%) / Tempo's Cross: HIT (rolled 39 under 70% - 6 to the head) / Tempo goes on: Jab / Tempo's Jab: HIT (rolled 50 under 80% - 3 to the head) / Tempo's Left Hook: MISS (rolled 90 over 76%) / Tempo steps back - Mid / Tempo has the lead (a clean punch landed)
+Think about now:
+- Tempo leads with a Cross and 2 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block high (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Right Hook 8, Cross 5, Jab 5, Left Body Hook 4, Body Jab 4, Left Hook 3 - what usually follows his Cross?
+- Stamina: you 27/28, him 11/28 - every card costs stamina; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 18-20 against you.
+His load this combination: 0 planned + 0 strain = 0 / line 24.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): I'm hurt, and four cards are coming, so a block low would leave three free shots at my head. The clinch still holds 80% and stops all four. | I'm hurt and three cards are still coming, so any crit drops me. Covering up is the cheapest way to protect my head, and a knockdown would cost me more than one | My head is 37 and hurt, so any crit is a knockdown. The clinch still holds 80% and stops all three cards. A block high only covers the cross, and a step back wo
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Cross; it hits 80%, crit 32%
+2) Block high [cost 1] - stops his Cross 88%; it hits 80%, crit 32%
+3) Block low [cost 1] - does not stop a Cross; it hits 80%, crit 32%
+4) Slip [cost 1] - stops his Cross 54%; it hits 80%, crit 32%
+5) Roll [cost 1] - does not stop a Cross; it hits 80%, crit 42% (you move INTO it: +2 damage)
+6) Step back [cost 1] - gets away 61% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 68%, crit 16%, damage 5 (crit 8); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 68%, crit 46%, damage 3 (crit 5); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 58%, crit 21%, damage 8 (crit 15); his punches meet no defence
+10) Trade: Overhand [cost 3] - your Overhand: hit 46%, crit 21%, damage 14 (crit 30); his punches meet no defence
+11) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

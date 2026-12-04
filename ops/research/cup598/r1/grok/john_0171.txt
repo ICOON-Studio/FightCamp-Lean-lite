@@ -1,0 +1,28 @@
+Bout b5: John tg00 v Tempo. Round 2 of 3, exchange 7 of 10. The judges: 9-10.
+Range: Close. Tempo has the lead.
+You - John tg00: head 58/122, body 63/65, stamina 21/28, guard 6/6, HEAD HURT.
+Him - Tempo: head 62/122, body 61/65, stamina 11/28, guard 6/6.
+Tempo leads: you see his Cross and 2 more card(s) face down.
+YOUR MOVE (answer): pick one of the 12 actions.
+What just happened: Tempo leads: Body Jab and 2 more, his guard up / John tg00 answers: Slip / Tempo's Body Jab: SLIPPED (his slip 54%: rolled 42) / John tg00 counters / John tg00's Cross: MISS (rolled 91 over 71%) / John tg00 has the lead (made him miss and countered) / John tg00 leads: Body Jab and 1 more / Tempo answers: Slip / John tg00's Body Jab: HIT (his slip 58%: rolled 64, it comes through; rolled 66 under 91% - 2 to the body) / John tg00's Cross: MISS (his slip 58%: rolled 80, it comes through; rolled 98 over 71%) / John tg00 has the lead (a clean punch landed) / John tg00 leads: Body Jab and 1 more / Tempo answers: Slip / John tg00's Body Jab: SLIPPED (his slip 58%: rolled 55) / Tempo counters / Tempo's Cross: CRIT (rolled 4 under crit 44% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach, +20 counter) - 11 to the head - John tg00's head is HURT) / KNOCKDOWN: a crit on a hurt head - John tg00 is down (his chin 72%: rolled 84) / Tempo has the lead (the knockdown)
+Think about now:
+- Tempo leads with a Cross and 2 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block high (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Left Hook 6, Cross 4, Jab 4, Right Hook 2, Body Jab 2 - what usually follows his Cross?
+- Stamina: you 21/28, him 11/28 - every card costs stamina; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): Any cross that lands drops his head under 61 into hurt. It expects about 5.9 damage against 3.1 for the jab, with a 47% crit, and I'm behind on the cards. | The body jab opener matches his last punch both ways for a clean counter, and it sets up the +10 crit cross. Any landed cross drops his head into hurt. | His slip let both punches through last time, and the cross only missed on a 98. The body jab still matches both ways and gives the cross its 37% crit.
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Cross; it hits 67%, crit 14%
+2) Block high [cost 1] - stops his Cross 88%; it hits 67%, crit 14%
+3) Block low [cost 1] - does not stop a Cross; it hits 67%, crit 14%
+4) Slip [cost 1] - stops his Cross 54%; it hits 67%, crit 14%
+5) Roll [cost 1] - does not stop a Cross; it hits 67%, crit 24% (you move INTO it: +2 damage)
+6) Step back [cost 1] - gets away 64% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 71%, crit 12%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 71%, crit 12%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 61%, crit 17%, damage 6 (crit 11); his punches meet no defence
+10) Trade: Left Hook [cost 2] - your Left Hook: hit 67%, crit 22%, damage 8 (crit 15); his punches meet no defence
+11) Trade: Right Hook [cost 2] - your Right Hook: hit 67%, crit 22%, damage 8 (crit 15); his punches meet no defence
+12) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

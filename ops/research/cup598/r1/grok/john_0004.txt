@@ -1,0 +1,20 @@
+Bout b1: John zdz0 v Tempo. Round 1 of 3, exchange 3 of 10. The judges: 0-0.
+Range: Close. Tempo has the lead.
+You - John zdz0: head 64/122, body 59/65, stamina 29/31, guard 6/6.
+Him - Tempo: head 122/122, body 65/65, stamina 10/28, guard 6/6.
+Tempo leads: you see his Left Body Hook and 2 more card(s) face down.
+YOUR MOVE (react): pick one of the 6 actions.
+What just happened: Tempo leads: Left Hook and 2 more / John zdz0 answers: Roll / Tempo's Left Hook: HIT (his roll 54%: rolled 91, it comes through; rolled 20 under 70% - 8 to the head) / Tempo's Jab: MISS (rolled 90 over 74%) / Tempo's Cross: CRIT (rolled 20 under crit 24% (+10 Cross, +6 Timing, -2 his Chin, +10 he moved into it) - 14 to the head (he moved into it: +2)) / Tempo presses / Tempo's Right Hook: CRIT (rolled 4 under crit 29% (+15 Right Hook, +6 Timing, -2 his Chin, +10 the press) - 14 to the head) / Tempo has the lead (the critical hit)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Cover up, Clinch, Fire back: Left Hook, Fire back: Check Hook, Fire back: Cross, Take it. Best punch: Fire back: Left Hook (hit 70%, crit 19%).
+- Stamina: you 29/31, him 10/28 - every card costs stamina; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): He opens with a body hook. Blocking low stops it 88% of the time for 1 stamina, which is the safest read with no pattern yet. | He leads all hooks. Rolling stops this left hook 54% of the time and can open a counter, and the roll also beats the right hook likely behind it. | He's landing hooks to my head in bunches and I've lost 44 head already. Clinching holds 80% and stops the whole three-card combo.
+YOUR MOVES:
+1) Cover up [cost 1]
+2) Clinch [cost 2]
+3) Fire back: Left Hook [cost 2] - hit 70%, crit 19%, damage 7 (crit 12)
+4) Fire back: Check Hook [cost 2] - hit 70%, crit 19%, damage 6 (crit 11)
+5) Fire back: Cross [cost 2] - hit 64%, crit 14%, damage 5 (crit 9)
+6) Take it [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

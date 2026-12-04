@@ -1,0 +1,27 @@
+{
+ "fun": 6,
+ "mechanics": 6,
+ "depth": 6,
+ "clarity": 5,
+ "fifth_axis": "meaningful reads under uncertainty",
+ "fifth": 5,
+ "lowest": "clarity",
+ "changes": [
+  "Show the defender which of the leader's cards fit the shown area and how many there are, plus the leader's past openers by area, so the 'read his habits' promise gets real information beyond the averaged percentages",
+  "Make the cost of the holding warning and point deduction visible up front (current warnings, how far to the next penalty, clinch % after it) so the clinch-or-not decision is planned, not stumbled into",
+  "Explain on the judges' card why the round went the way it did (points, ring, aggression weights), since rounds were lost 10-9 while the scorer often looked close or even ahead on damage"
+ ],
+ "moment": {
+  "bout": "r1_H1A_opus_v_fable",
+  "lines": "#6-#50",
+  "what": "Fable led with a Body Jab every exchange of round 1 and threw hooks or crosses behind it. My block low stopped the jab, the head shots behind it landed, and my clinch counter drew a warning and then a point deduction. The hidden lead rewards a leader who shows a cheap decoy area. The defender's tools (one area block, a clinch with escalating penalties, a 61% step back) offer no cheap way to cover a decoy plus follow-up, so the read collapses into a stamina-and-penalty budget."
+ },
+ "summary": "The hidden-lead twist creates a real bluffing layer, with the body-jab decoy, clinch budgeting and step-back range play, and late-round fights against gassed opponents produced genuine swings like the check-hook knockdown. Too often the defender's choice feels like picking the least-bad average among percentages, and close decisions hinge on opaque judging factors rather than on the reads you made.",
+ "seat": "opus",
+ "v": "H1A",
+ "bouts": [
+  "r1_H1A_opus_h1",
+  "r1_H1A_opus_h2",
+  "r1_H1A_opus_v_fable"
+ ]
+}

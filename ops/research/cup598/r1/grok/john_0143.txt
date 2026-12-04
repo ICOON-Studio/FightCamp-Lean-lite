@@ -1,0 +1,28 @@
+Bout b4: John tfz0 v Tempo. Round 3 of 3, exchange 3 of 10. The judges: 19-19.
+Range: Close. Tempo has the lead.
+You - John tfz0: head 71/122, body 48/65, stamina 22/31, guard 6/6.
+Him - Tempo: head 53/122, body 65/65, stamina 14/28, guard 6/6, HEAD HURT.
+Tempo leads: you see his Right Hook and 2 more card(s) face down.
+YOUR MOVE (answer): pick one of the 12 actions.
+What just happened: Tempo's corner: his legs, +4 stamina / John tfz0's corner: his head, +5 / John tfz0 leads: Jab and 1 more / Tempo answers: Slip / John tfz0's Jab: HIT (his slip 58%: rolled 82, it comes through; rolled 59 under 94% - 3 to the head) / John tfz0's Check Hook: HIT (rolled 40 under 70% - 8 to the head (he moved into it: +2) - Tempo's head is HURT) / John tfz0 presses / John tfz0's Check Hook: HIT (rolled 44 under 70% - 6 to the head) / John tfz0 has the lead (a clean punch landed) / John tfz0 leads: Jab and 1 more / Tempo answers: Slip / John tfz0's Jab: SLIPPED (his slip 58%: rolled 1) / Tempo counters / Tempo's Cross: CRIT (rolled 7 under crit 44% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach, +20 counter) - 11 to the head) / Tempo has the lead (the critical hit)
+Think about now:
+- Tempo leads with a Right Hook and 2 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block high (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Left Hook 6, Right Hook 5, Cross 5, Left Body Hook 4, Jab 1 - what usually follows his Right Hook?
+- Stamina: you 22/31, him 14/28 - every card costs stamina; his head is HURT: a crit to the head now is a knockdown; the judges have it 19-19.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): The jab matches his jab by both area and kind, a clean counter. He slips jab leads, and the check hook behind it can't be slipped and crits 29%. | His head is hurt, so a crit forces a knockdown roll. The check hook gives the best crit chance of the four, about 27% overall, and I can afford 3 stamina. | Same trap: the jab is a clean counter to his jab and draws his slip. The check hook can't be slipped and crits 39% on his hurt head, so that's a knockdown chanc
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Right Hook; it hits 70%, crit 19%
+2) Block high [cost 1] - stops his Right Hook 88%; it hits 70%, crit 19%
+3) Block low [cost 1] - does not stop a Right Hook; it hits 70%, crit 19%
+4) Slip [cost 1] - does not stop a Right Hook; it hits 70%, crit 29% (you move INTO it: +2 damage)
+5) Roll [cost 1] - stops his Right Hook 54%; it hits 70%, crit 19%
+6) Step back [cost 1] - gets away 67% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 74%, crit 19%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Cross [cost 2] - your Cross: hit 64%, crit 24%, damage 5 (crit 9); his punches meet no defence
+9) Trade: Left Hook [cost 2] - your Left Hook: hit 70%, crit 29%, damage 7 (crit 12); his punches meet no defence
+10) Trade: Stiff Jab [cost 1] - your Stiff Jab: hit 70%, crit 19%, damage 3 (crit 5); his punches meet no defence
+11) Trade: Check Hook [cost 2] - your Check Hook: hit 70%, crit 29%, damage 6 (crit 11); his punches meet no defence
+12) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

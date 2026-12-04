@@ -1,0 +1,16 @@
+Bout b3: John tfy0 v Tempo. Round 3 of 3, exchange 1 of 10. The judges: 18-20.
+Range: Mid. Tempo has the lead.
+You - John tfy0: head 55/124, body 50/67, stamina 26/28, guard 6/6, HEAD HURT.
+Him - Tempo: head 43/122, body 52/65, stamina 13/28, guard 6/6, HEAD HURT.
+YOUR MOVE (corner): pick one of the 3 actions.
+What just happened: Tempo's corner: his head, +5
+Think about now:
+- Between rounds your corner fixes ONE thing. Your lowest now: head at 44%. Fix what he is aiming at, or what you will need next round.
+- Stamina: you 26/28, him 13/28 - every card costs stamina; his head is HURT: a crit to the head now is a knockdown; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 18-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): He's at 1 stamina with a lone jab, so trading costs me only 3 at most. The hook matches it to the head and lands 64% for 9, cheaper than the overhand. | His head is hurt, so a head crit is a knockdown. The jab matches his jab as a clean counter, and the uppercut behind it crits 41%. At 1 stamina he can't clinch. | It's the last exchange and I'm behind. The uppercut crits 31%, and a crit on his hurt head is a knockdown. His lone jab is about a 1-in-9 risk to me.
+YOUR MOVES:
+1) Corner: legs [cost 0] - +2 stamina
+2) Corner: body [cost 0] - +5 body, and +1 stamina an exchange for 5 exchanges
+3) Corner: head [cost 0] - +5 head
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

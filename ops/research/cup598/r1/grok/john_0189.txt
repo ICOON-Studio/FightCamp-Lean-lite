@@ -1,0 +1,17 @@
+Bout b5: John tg00 v Tempo. Round 3 of 3, exchange 10 of 10. The judges: 17-20.
+Range: Close. Tempo has the lead.
+You - John tg00: head 53/122, body 44/65, stamina 11/28, guard 6/6, HEAD HURT.
+Him - Tempo: head 30/122, body 61/65, stamina 1/28, guard 4/6, HEAD HURT.
+Tempo leads: you see his Left Body Hook and 1 more card(s) face down.
+YOUR MOVE (react): pick one of the 3 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Left Body Hook and 1 more / John tg00 answers: Roll / Tempo's Left Body Hook: SLIPPED (his roll 54%: rolled 19) / John tg00 counters / John tg00's Left Hook: MISS (rolled 69 over 67%) / John tg00 has the lead (made him miss and countered) / John tg00 leads: Left Hook and 1 more / Tempo answers: Block high / John tg00's Left Hook: BLOCKED (his block 91%: rolled 89) / John tg00's Right Hook: BLOCKED (his block 91%: rolled 43) / Tempo has the lead (every punch was stopped)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Cover up, Clinch, Take it.
+- Stamina: you 11/28, him 1/28 - every card costs stamina; HE is tired: push now; his head is HURT: a crit to the head now is a knockdown; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 17-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): The left hook gives the best knockdown odds, about 35% to crit his hurt head. It also matches his body hook by kind, and he's tired at 2 stamina. | Two head hooks give two 32% crit chances on his hurt head, about a 38% shot at a knockdown roll. Both punches match by kind, and he's tired at 3 stamina. | It's the last exchange and I'm behind on points, so only a knockdown matters. Trading the left hook gives about 21% to crit his hurt head, slightly more than a 
+YOUR MOVES:
+1) Cover up [cost 1]
+2) Clinch [cost 2]
+3) Take it [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

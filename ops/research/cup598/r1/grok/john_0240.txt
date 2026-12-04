@@ -1,0 +1,22 @@
+Bout b7: John x2b0 v Tempo. Round 1 of 3, exchange 5 of 10. The judges: 0-0.
+Range: Close. Tempo has the lead.
+You - John x2b0: head 106/122, body 65/65, stamina 30/31, guard 2/6.
+Him - Tempo: head 122/122, body 65/65, stamina 8/28, guard 6/6.
+Tempo leads: you see his Cross and 1 more card(s) face down, his guard up.
+YOUR MOVE (react): pick one of the 8 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Right Hook and 2 more / John x2b0 is caught stepping back (rolled 80 over 67%) / Tempo's Right Hook: HIT (rolled 31 under 70% - 9 to the head) / Tempo's Left Hook: MISS (rolled 94 over 70%) / Tempo STANDS at 21 / 24 - near the line: he keeps the lead, +12% on his next opener / Tempo has the lead (a clean punch landed)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Counter: Jab, Counter: Body Jab, Counter: Cross, Counter: Left Hook, Counter: Stiff Jab, Counter: Check Hook, Counter: Body Cross, Stay. Best punch: Counter: Jab (hit 74%, crit 24%).
+- Stamina: you 30/31, him 8/28 - every card costs stamina; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): The check hook gives the best expected damage in this window, about 5.4 against 4.6 for the cross, with a 34% crit chance. I have the stamina to spare and he's  | A step back to Mid makes his right hook miss and adds +5 strain to his load. Last time that pushed him over the line and gave me a counter, and he's tiring at 1 | His cross reaches Mid, so stepping back won't make it fall short. Block high stops it 88% and adds +5 strain to his load. It's only a two-card combination.
+YOUR MOVES:
+1) Counter: Jab [cost 1] - hit 74%, crit 24%, damage 3 (crit 5)
+2) Counter: Body Jab [cost 1] - hit 74%, crit 24%, damage 2 (crit 3)
+3) Counter: Cross [cost 2] - hit 64%, crit 29%, damage 5 (crit 9)
+4) Counter: Left Hook [cost 2] - hit 70%, crit 34%, damage 7 (crit 12)
+5) Counter: Stiff Jab [cost 1] - hit 70%, crit 24%, damage 3 (crit 5)
+6) Counter: Check Hook [cost 2] - hit 70%, crit 34%, damage 6 (crit 11)
+7) Counter: Body Cross [cost 2] - hit 64%, crit 29%, damage 4 (crit 7)
+8) Stay [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

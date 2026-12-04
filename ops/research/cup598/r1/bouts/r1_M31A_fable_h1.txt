@@ -1,0 +1,202 @@
+fable = Fable r1_M31A_fable_ (press) v HOUSE BOT = Tempo (counter)
+#0 Tempo steps in - Close
+#1 Tempo leads: Jab and 3 more
+      [fable chose Block high] Jab opener with more behind it; a high block is the cheapest, most reliable stop and likely covers the head shots that follow.
+#2 Fable r1_M31A_fable_ answers: Block high
+#3 Tempo's Jab: BLOCKED (his block 88%: rolled 83)
+#4 Tempo's Cross was a FEINT: Fable r1_M31A_fable_ did not bite
+      [fable chose Counter: Body Jab] Counter window open; both land at 68%, but the body jab crits 51% and his body pool is smaller, so it does proportionally more and may open another window.
+#5 Fable r1_M31A_fable_ counters
+#6 Fable r1_M31A_fable_'s Body Jab: CRIT (rolled 47 under crit 51% (+5 Body Jab, +3 Timing, -2 his Chin, +15 counter, +30 body work) - 5 to the body - it takes 3 stamina)
+#7 Fable r1_M31A_fable_ has the lead (the critical hit)
+      [fable chose Jab, Body Jab, Left Body Hook] Jab opener is a clean counter and invites a high block; then the body jab and body hook go underneath with high crit chances, draining his stamina.
+#8 Fable r1_M31A_fable_ leads: Jab and 2 more
+#9 Tempo answers: Slip
+#10 Fable r1_M31A_fable_'s Jab: SLIPPED (his slip 58%: rolled 25)
+#11 Tempo counters
+#12 Tempo's Left Hook: HIT (rolled 74 under 76% - 8 to the head)
+#13 Tempo has the lead (made him miss and countered)
+#14 Tempo leads: Jab and 1 more
+      [fable chose Block high] Jab lead with one card behind it. Block high stops it 88% for 1 stamina, likely covers a head follow-up, and last time it opened a counter for me.
+#15 Fable r1_M31A_fable_ answers: Block high
+#16 Tempo's Jab: BLOCKED (his block 88%: rolled 76)
+#17 Tempo's Left Hook: BLOCKED (his block 88%: rolled 74)
+#18 Fable r1_M31A_fable_ has the lead (every punch was stopped)
+      [fable chose Left Body Hook, Left Hook, Uppercut] He likes to slip, which doesn't stop hooks. Body hook opener crits 46%, then hook and uppercut upstairs; my big stamina lead pays for three punches and may pin him.
+#19 Fable r1_M31A_fable_ leads: Left Body Hook and 2 more
+#20 Tempo answers: Roll
+#21 Fable r1_M31A_fable_'s Left Body Hook: CRIT (his roll 58%: rolled 65, it comes through; rolled 3 under crit 46% (+15 Left Body Hook, +3 Timing, -2 his Chin, +30 body work) - 13 to the body - it takes 3 stamina)
+#22 Tempo fires back
+#23 Tempo's Left Hook: MISS (rolled 83 over 76%)
+#24 Fable r1_M31A_fable_'s Left Hook: CRIT (rolled 26 under crit 41% (+15 Left Hook, +3 Timing, -2 his Chin, +10 after the body punch, +15 he is punching) - 17 to the head)
+#25 Fable r1_M31A_fable_'s Uppercut: MISS (rolled 62 over 60%)
+#26 Fable r1_M31A_fable_ pins him: Tempo -2 stamina next exchange
+#27 Fable r1_M31A_fable_ has the lead (the critical hit)
+      [fable chose Left Body Hook, Left Hook] He's at 9 stamina and pinned. Body hook opener crits 46% and drains more stamina; left hook upstairs follows with boosted crit. Affordable with my stamina lead.
+#28 Fable r1_M31A_fable_ leads: Left Body Hook and 1 more
+#29 Tempo answers: Roll
+#30 Fable r1_M31A_fable_'s Left Body Hook: HIT (his roll 58%: rolled 70, it comes through; rolled 58 under 66% - 7 to the body)
+#31 Fable r1_M31A_fable_'s Left Hook: SLIPPED (his roll 58%: rolled 40)
+#32 Tempo counters
+#33 Tempo's Right Hook: CRIT (rolled 22 under crit 37% (+15 Right Hook, +6 Timing, -4 his Chin, +20 counter) - 14 to the head)
+#34 Tempo has the lead (the critical hit)
+#35 Tempo leads: Left Body Hook and 2 more
+      [fable chose Clinch] Three cards coming, likely body then head hooks; no single block covers both. Clinch smothers all at 80% while he burns most of his last 7 stamina.
+#36 Fable r1_M31A_fable_ answers: Clinch
+#37 Fable r1_M31A_fable_ ties him up (rolled 31 under 80%): the referee breaks them at Mid
+#38 Tempo has the lead (he keeps it)
+#39 Tempo leads: Cross and 2 more
+      [fable chose Clinch] Three cards coming and a high block only covers head shots. Clinch smothers all three at 80% while he burns most of his last 8 stamina.
+#40 Fable r1_M31A_fable_ answers: Clinch
+#41 Tempo's Cross: HIT (rolled 79 under 80% - 6 to the head)
+#42 Fable r1_M31A_fable_ ties him up (rolled 65 under 80%): the referee breaks them at Mid
+#43 the referee warns Fable r1_M31A_fable_ for holding
+#44 Tempo has the lead (he keeps it)
+#45 Tempo steps in - Close
+#46 Tempo leads: Cross and 2 more
+      [fable chose Block high] Cross must be followed by a head punch or a straight, so high block likely covers most of it at 88%, cheaply, without risking another holding warning while he burns stamina.
+#47 Fable r1_M31A_fable_ answers: Block high
+#48 Tempo's Cross: BLOCKED (his block 88%: rolled 34)
+#49 Tempo's Body Jab: HIT (rolled 9 under 65% - 2 to the body)
+#50 Tempo's Left Body Hook: MISS (rolled 79 over 63%)
+#51 Tempo has the lead (a clean punch landed)
+#52 Tempo takes a breath (+4 stamina)
+#53 Fable r1_M31A_fable_ has the lead (he threw nothing)
+      [fable chose Body Jab, Cross, Uppercut] He mostly rolls hooks, so I lead with straights that a roll won't stop and finish with an uppercut that a slip won't stop. Last exchange, so stamina is free to spend.
+#54 Fable r1_M31A_fable_ leads: Body Jab and 2 more
+#55 Tempo answers: Trade, Left Body Hook
+#56 Fable r1_M31A_fable_'s Body Jab: MISS (rolled 84 over 68%)
+#57 Tempo's Left Body Hook: HIT (rolled 20 under 78% - 6 to the body)
+#58 it stops Fable r1_M31A_fable_'s combination
+#59 Tempo has the lead (the trade landed)
+#60 END OF ROUND 1: Tempo 10-9 on ring generalship (points 10 v 10 | ring 0-2 | aggression 3-2) - cards 9-10
+#61 Tempo's corner: his body, +5
+      [fable chose Corner: body] Stamina is already full, so legs is wasted. Body gives +5 health plus +1 stamina per exchange for five exchanges, more total value than +5 head.
+#62 Fable r1_M31A_fable_'s corner: his body, +5
+#63 Tempo steps in - Close
+#64 Tempo leads: Cross and 2 more
+      [fable chose Block high] Cross must be followed by head punches or straights, so a high block at 88% covers most of the combo cheaply while he burns his low stamina.
+#65 Fable r1_M31A_fable_ answers: Block high
+#66 Tempo's Cross: HIT (his block 88%: rolled 92, it comes through; rolled 50 under 70% - 6 to the head)
+#67 Tempo's Right Hook: BLOCKED (his block 88%: rolled 28)
+#68 Tempo's Left Hook: BLOCKED (his block 88%: rolled 46)
+#69 Tempo has the lead (a clean punch landed)
+#70 Tempo leads: Body Jab and 2 more
+      [fable chose Clinch] After a Body Jab he can go body or switch to straights upstairs, so a low block may cover only part. Clinch at 80% smothers all three; I have stamina to spare.
+#71 Fable r1_M31A_fable_ answers: Clinch
+#72 Fable r1_M31A_fable_ ties him up (rolled 35 under 80%): the referee breaks them at Mid
+#73 Tempo has the lead (he keeps it)
+#74 Tempo leads: Cross and 2 more
+      [fable chose Block high] Cross must be followed by head punches or straights, and he favours head hooks. High block at 88% covers most of it cheaply while he burns his low stamina.
+#75 Fable r1_M31A_fable_ answers: Block high
+#76 Tempo's Cross: BLOCKED (his block 88%: rolled 23)
+#77 Tempo's Jab: BLOCKED (his block 88%: rolled 8)
+#78 Tempo steps in - Close
+#79 Tempo's Body Jab: CRIT (rolled 1 under crit 7% (+5 Body Jab, +6 Timing, -4 his Chin) - 3 to the body)
+#80 Tempo presses
+#81 Tempo's Cross: HIT (rolled 66 under 70% - 6 to the head)
+#82 Tempo has the lead (the critical hit)
+#83 Tempo leads: Cross and 2 more
+      [fable chose Block high] He has 4 stamina; after the Cross only cheap jabs can follow. High block at 88% stops the head shots for 1 stamina while he empties his tank.
+#84 Fable r1_M31A_fable_ answers: Block high
+#85 Tempo's Cross: BLOCKED (his block 88%: rolled 1)
+#86 Tempo's Body Jab: HIT (rolled 27 under 65% - 2 to the body)
+#87 Tempo is too tired to go on
+#88 Tempo has the lead (a clean punch landed)
+#89 Tempo leads: Cross
+      [fable chose Trade: Uppercut] He has 2 stamina, so the Cross comes alone. I have a full tank and trail on the cards; trading the Uppercut lands heavier damage than his single Cross risks.
+#90 Fable r1_M31A_fable_ answers: Trade, Uppercut
+#91 Tempo's Cross: MISS (rolled 70 over 55%)
+#92 Fable r1_M31A_fable_'s Uppercut: HIT (rolled 49 under 60% - 12 to the head)
+#93 Fable r1_M31A_fable_ has the lead (the trade landed)
+      [fable chose Uppercut, Overhand, Left Hook] He has 2 stamina and I trail on the cards. Uppercut opener avoids his slip and roll, then two more head shots to pile on damage and pin him.
+#94 Fable r1_M31A_fable_ leads: Uppercut and 2 more
+#95 Tempo answers: Clinch
+#96 Tempo ties him up (rolled 69 under 80%): the referee breaks them at Mid
+#97 Fable r1_M31A_fable_ has the lead (he keeps it)
+      [fable chose Step in, Uppercut, Left Hook, Overhand] He has 5 stamina and I trail on the cards. Stepping in for an Uppercut opener beats his slip and roll, then Left Hook and Overhand pile on head damage and pin him.
+#98 Fable r1_M31A_fable_ steps in - Close
+#99 Fable r1_M31A_fable_ leads: Uppercut and 2 more
+#100 Tempo answers: Clinch
+#101 Tempo ties him up (rolled 36 under 80%): the referee breaks them at Mid
+#102 the referee warns Tempo for holding
+#103 Fable r1_M31A_fable_ has the lead (he keeps it)
+      [fable chose Jab, Cross, Overhand] He has 7 stamina and I trail on the cards. A clean-counter Jab opener sets up the Cross and Overhand: three head shots from Mid to pile on damage and pin him.
+#104 Fable r1_M31A_fable_ leads: Jab and 2 more
+#105 Tempo answers: Trade, Cross
+#106 Fable r1_M31A_fable_'s Jab: HIT (rolled 61 under 88% - 4 to the head)
+#107 Tempo's Cross: HIT (rolled 82 under 90% - 6 to the head)
+#108 it stops Fable r1_M31A_fable_'s combination
+#109 Fable r1_M31A_fable_ has the lead (a clean punch landed)
+      [fable chose Body Jab, Cross, Overhand] He has 6 stamina and I trail on the cards. Body Jab opener carries 46% crit to open a window, then Cross and Overhand pile on head damage and pin him.
+#110 Fable r1_M31A_fable_ leads: Body Jab and 2 more
+#111 Tempo answers: Trade, Cross
+#112 Fable r1_M31A_fable_'s Body Jab: CRIT (rolled 33 under crit 60% (+5 Body Jab, +3 Timing, -2 his Chin, +10 at full reach, +15 he is punching, +30 body work) - 5 to the body - it takes 3 stamina)
+#113 Tempo's Cross: MISS (rolled 67 over 65%)
+#114 Fable r1_M31A_fable_'s Cross: CRIT (rolled 3 under crit 46% (+10 Cross, +3 Timing, -2 his Chin, +10 at full reach, +10 after the body punch, +15 he is punching) - 13 to the head)
+#115 Fable r1_M31A_fable_'s Overhand: CRIT (rolled 23 under crit 46% (+20 Overhand, +3 Timing, -2 his Chin, +10 after the body punch, +15 he is punching) - 26 to the head - Tempo's head is HURT)
+#116 Tempo is rocked but his chin holds (rolled 70 under 72%)
+#117 Fable r1_M31A_fable_ has the lead (the critical hit)
+      [fable chose Jab, Cross, Overhand] He is hurt with 2 stamina; a head crit is a knockdown. Clean-counter Jab opener, then Cross and Overhand give three head crit chances from Mid.
+#118 Fable r1_M31A_fable_ leads: Jab and 2 more
+#119 Tempo answers: Slip
+#120 Fable r1_M31A_fable_'s Jab: CRIT (his slip 58%: rolled 62, it comes through; rolled 3 under crit 26% (+5 Jab, +3 Timing, -2 his Chin, +10 at full reach, +10 he is hurt) - 7 to the head)
+#121 Tempo fires back
+#122 Tempo's Jab: CRIT (rolled 13 under crit 17% (+5 Jab, +6 Timing, -4 his Chin, +10 at full reach) - 5 to the head)
+#123 it stops Fable r1_M31A_fable_'s combination
+#124 Tempo has the lead (the critical hit)
+#125 END OF ROUND 2: Fable r1_M31A_fable_ 10-9 on points (points 15 v 11 | ring 0-2 | aggression 5-4) - cards 19-19
+#126 Tempo's corner: his head, +5
+      [fable chose Corner: body] Stamina is already full, so legs adds nothing. The body option restores 5 body and gives +1 stamina an exchange for five exchanges, fuelling three-punch head combos against a hurt man.
+#127 Fable r1_M31A_fable_'s corner: his body, +5
+#128 Tempo leads: Cross and 1 more, his guard up
+      [fable chose Trade: Cross] He is hurt and low on stamina; I have health and stamina to spare. Trade Cross gives the best damage with a real crit chance for a knockdown in a tied fight.
+#129 Fable r1_M31A_fable_ answers: Trade, Cross
+#130 Tempo's Cross: CRIT (rolled 21 under crit 37% (+10 Cross, +6 Timing, -4 his Chin, +10 at full reach, +15 he is punching) - 11 to the head)
+      [fable chose Cover up] He leads Cross plus one more; I have stamina to spare, so covering up costs 1 and blunts the head damage while he burns his own low tank.
+#131 Fable r1_M31A_fable_ covers up
+#132 Tempo's Body Jab: BLOCKED (his block 78%: rolled 9)
+#133 Fable r1_M31A_fable_ walks through it - Close
+#134 Tempo has the lead (the critical hit)
+#135 Tempo leads: Jab and 2 more
+      [fable chose Trade: Uppercut] His head is hurt and he's nearly out of stamina; I have health and stamina to spare. The Uppercut has the best hit-and-crit mix for a knockdown in a tied fight.
+#136 Fable r1_M31A_fable_ answers: Trade, Uppercut
+#137 Tempo's Jab: CRIT (rolled 11 under crit 22% (+5 Jab, +6 Timing, -4 his Chin, +15 he is punching) - 5 to the head)
+      [fable chose Cover up] He has three cards coming on an 8-stamina tank. Covering costs me 1, blunts the damage, and lets him burn himself out while I keep my health.
+#138 Fable r1_M31A_fable_ covers up
+#139 Tempo's Left Hook: CRIT (his block 78%: rolled 85, it comes through; rolled 2 under crit 27% (+15 Left Hook, +6 Timing, -4 his Chin, +10 behind the jab) - 14 to the head - Fable r1_M31A_fable_'s head is HURT)
+#140 Fable r1_M31A_fable_ is rocked but his chin holds (rolled 7 under 84%)
+#141 Tempo's Left Body Hook: BLOCKED (his block 78%: rolled 31)
+#142 Tempo pins him: Fable r1_M31A_fable_ -2 stamina next exchange
+#143 Tempo has the lead (the critical hit)
+#144 Tempo leads: Jab and 1 more, his guard up
+      [fable chose Block high] My head is hurt, so a crit means a knockdown. Block high stops the Jab 88% and covers his usual head follow-up while he burns his last stamina.
+#145 Fable r1_M31A_fable_ answers: Block high
+#146 Tempo's Jab was a FEINT: Fable r1_M31A_fable_ did not bite
+      [fable chose Counter: Jab] His head is hurt and he's on 2 stamina; a jab crit to the head is a knockdown. One stamina is a cheap price for that chance in a tied fight.
+#147 Fable r1_M31A_fable_ counters
+#148 Fable r1_M31A_fable_'s Jab: CRIT (rolled 2 under crit 31% (+5 Jab, +3 Timing, -2 his Chin, +15 counter, +10 he is hurt) - 8 to the head)
+#149 Fable r1_M31A_fable_ has the lead (the critical hit)
+      [fable chose Left Body Hook, Left Hook, Uppercut] He's hurt on 3 stamina. Clean-counter body hook opens, then two head shots chase the knockdown crit while I have stamina to spare.
+#150 Fable r1_M31A_fable_ leads: Left Body Hook and 2 more
+#151 Tempo answers: Roll
+#152 Fable r1_M31A_fable_'s Left Body Hook: CRIT (his roll 58%: rolled 70, it comes through; rolled 24 under crit 46% (+15 Left Body Hook, +3 Timing, -2 his Chin, +30 body work) - 15 to the body - Tempo's body is HURT - it takes 3 stamina)
+#153 Fable r1_M31A_fable_'s Left Hook: SLIPPED (his roll 58%: rolled 34)
+#154 Tempo made him miss: the combination is over
+#155 Fable r1_M31A_fable_ has the lead (the critical hit)
+      [fable chose Body Jab, Cross, Uppercut] He's hurt on 0 stamina and likes to roll; a body jab opener beats the roll, then cross and uppercut chase the head crit for a knockdown.
+#156 Fable r1_M31A_fable_ leads: Body Jab and 2 more
+#157 Tempo answers: takes it
+#158 Fable r1_M31A_fable_'s Body Jab: CRIT (rolled 10 under crit 56% (+5 Body Jab, +3 Timing, -2 his Chin, +10 he is hurt, +10 he has no stamina, +30 body work) - 5 to the body - it takes 3 stamina)
+#159 Fable r1_M31A_fable_'s Cross: HIT (rolled 46 under 48% - 8 to the head)
+#160 Fable r1_M31A_fable_'s Uppercut: MISS (rolled 77 over 50%)
+#161 Fable r1_M31A_fable_ pins him: Tempo -2 stamina next exchange
+#162 Fable r1_M31A_fable_ has the lead (the critical hit)
+      [fable chose Left Hook, Overhand, Uppercut] He's hurt on 0 stamina and took it last time, so he likely can't roll. Three head shots give the best chance of a knockdown crit in a tied fight.
+#163 Fable r1_M31A_fable_ leads: Left Hook and 2 more
+#164 Tempo answers: takes it
+#165 Fable r1_M31A_fable_'s Left Hook: CRIT (rolled 27 under crit 36% (+15 Left Hook, +3 Timing, -2 his Chin, +10 he is hurt, +10 he has no stamina) - 19 to the head)
+#166 Tempo is rocked but his chin holds (rolled 43 under 72%)
+#167 Fable r1_M31A_fable_'s Overhand: CRIT (rolled 9 under crit 41% (+20 Overhand, +3 Timing, -2 his Chin, +10 he is hurt, +10 he has no stamina) - 30 to the head)
+#168 Fable r1_M31A_fable_ wins by knockout
+RESULT: {"winner":0,"name":"Fable r1_M31A_fable_","how":"knockout","score":[19,19],"kds":[0,0]}

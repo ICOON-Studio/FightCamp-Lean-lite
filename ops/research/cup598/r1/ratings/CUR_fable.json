@@ -1,0 +1,27 @@
+{
+ "fun": 6,
+ "mechanics": 6,
+ "depth": 5,
+ "clarity": 7,
+ "fifth_axis": "reads beating dice",
+ "fifth": 4,
+ "lowest": "reads beating dice",
+ "changes": [
+  "Make reads pay more than the dice: give the defender partial information on follow-ups (e.g. the level of the second card) or let a correct block choice cover the whole combo, so answering is a read rather than a guess settled by a roll.",
+  "Break the dominant lines: an 80% clinch is the default answer to any 3-card lead and a Body Jab opener with '+30 body work' crit is the default lead; make the clinch cost more or fall off faster, and trim the body-jab crit stack so openers vary.",
+  "Make stamina and the corner real decisions: the body corner (+5 body plus a stamina drip) always beat legs, and a gassed man throwing lone 1-stamina jabs for half a round is dull; add a low-stamina recovery option and give each corner pick a distinct trade-off."
+ ],
+ "moment": {
+  "bout": "r1_CUR_opus_v_fable",
+  "lines": "#139-#182",
+  "what": "Two pressed Overhand crits left me hurt on 7 head. I survived on step-backs, a failed clinch, a chin roll and an 88% block, then won 29-28 by stepping out and throwing nothing in the last exchange. It was tense and felt like boxing, but my survival hinged on rolls more than reads, and the best closing play was not to play."
+ },
+ "summary": "A flavourful boxing card game with a very readable log, real drama around hurt heads, guard breaks and presses, and a stamina system that shapes rounds. Too many exchanges collapse into the same lines (body-jab lead, clinch answer, body corner), and single percentile rolls decided more than my reads did.",
+ "seat": "fable",
+ "v": "CUR",
+ "bouts": [
+  "r1_CUR_fable_h1",
+  "r1_CUR_fable_h2",
+  "r1_CUR_opus_v_fable"
+ ]
+}

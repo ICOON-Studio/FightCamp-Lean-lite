@@ -1,0 +1,29 @@
+Bout b1: John zdz0 v Tempo. Round 1 of 3, exchange 7 of 10. The judges: 0-0.
+Range: Mid. Tempo has the lead.
+You - John zdz0: head 68/122, body 59/65, stamina 31/31, guard 6/6.
+Him - Tempo: head 122/122, body 65/65, stamina 1/28, guard 6/6.
+Tempo leads: you see his Jab.
+YOUR MOVE (answer): pick one of the 13 actions.
+What just happened: Tempo leads: Body Jab and 2 more / John zdz0 answers: Block low / Tempo's Body Jab: BLOCKED (his block 88%: rolled 35) / Tempo's Cross: MISS (rolled 84 over 59%) / Tempo is too tired to go on / John zdz0 has the lead (every punch was stopped) / John zdz0 leads: Jab and 2 more / Tempo answers: Slip / John zdz0's Jab: SLIPPED (his slip 53%: rolled 9) / Tempo made him miss: the combination is over / Tempo has the lead (he made him miss)
+Think about now:
+- Tempo leads with a Jab, one card only. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block high (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Left Body Hook 3, Right Hook 3, Left Hook 3, Cross 3, Jab 1, Body Jab 1 - what usually follows his Jab?
+- Stamina: you 31/31, him 1/28 - every card costs stamina; HE is tired: push now; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): He's throwing four cards on 10 stamina. Stepping back gets away 67% of the time, his hooks fall short, and he burns himself out. | He's down to 4 stamina and leading a body jab. Blocking low stops it 88% of the time, then he's too tired to keep punching and I take over. | He's at 1 stamina and can barely defend. Jab, cross, check hook is three head shots to bank the round and close the head gap.
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Jab; it hits 69%, crit 19%
+2) Block high [cost 1] - stops his Jab 88%; it hits 69%, crit 19%
+3) Block low [cost 1] - does not stop a Jab; it hits 69%, crit 19%
+4) Slip [cost 1] - stops his Jab 54%; it hits 69%, crit 19%
+5) Roll [cost 1] - does not stop a Jab; it hits 69%, crit 29% (you move INTO it: +2 damage)
+6) Step back [cost 1] - gets away 67% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 84%, crit 9%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 84%, crit 9%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 74%, crit 14%, damage 5 (crit 9); his punches meet no defence
+10) Trade: Stiff Jab [cost 1] - your Stiff Jab: hit 80%, crit 9%, damage 3 (crit 5); his punches meet no defence
+11) Trade: Check Hook [cost 2] - your Check Hook: hit 70%, crit 19%, damage 6 (crit 11); his punches meet no defence
+12) Trade: Body Cross [cost 2] - your Body Cross: hit 74%, crit 14%, damage 4 (crit 7); his punches meet no defence
+13) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

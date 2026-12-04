@@ -1,0 +1,8 @@
+node proto/twohands/tools/cup598/c2/fight4_sim.mjs n=20 seed=41 level=1 lines=1 tune=clinchAfter1:1,critMax:35,gasBreath:3 > ops/research/cup598/balance/on_L1_s41.txt 2>&1
+node proto/twohands/tools/cup598/c2/fight4_sim.mjs n=20 seed=42 level=1 lines=1 tune=clinchAfter1:1,critMax:35,gasBreath:3 > ops/research/cup598/balance/on_L1_s42.txt 2>&1
+node proto/twohands/tools/cup598/c2/fight4_sim.mjs n=20 seed=43 level=1 lines=1 tune=clinchAfter1:1,critMax:35,gasBreath:3 > ops/research/cup598/balance/on_L1_s43.txt 2>&1
+node proto/twohands/tools/cup598/c2/fight4_sim.mjs n=20 seed=44 level=1 lines=1 tune=clinchAfter1:1,critMax:35,gasBreath:3 > ops/research/cup598/balance/on_L1_s44.txt 2>&1
+node proto/twohands/tools/cup598/c2/fight4_sim.mjs n=20 seed=41 level=2 lines=1 tune=clinchAfter1:1,critMax:35,gasBreath:3 > ops/research/cup598/balance/on_L2_s41.txt 2>&1
+node proto/twohands/tools/cup598/c2/fight4_sim.mjs n=20 seed=42 level=2 lines=1 tune=clinchAfter1:1,critMax:35,gasBreath:3 > ops/research/cup598/balance/on_L2_s42.txt 2>&1
+node proto/twohands/tools/cup598/c2/fight4_sim.mjs n=20 seed=43 level=2 lines=1 tune=clinchAfter1:1,critMax:35,gasBreath:3 > ops/research/cup598/balance/on_L2_s43.txt 2>&1
+node proto/twohands/tools/cup598/c2/fight4_sim.mjs n=20 seed=44 level=2 lines=1 tune=clinchAfter1:1,critMax:35,gasBreath:3 > ops/research/cup598/balance/on_L2_s44.txt 2>&1

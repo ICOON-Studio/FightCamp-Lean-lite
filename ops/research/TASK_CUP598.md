@@ -1,5 +1,8 @@
 # CUP598 - the card-rules cup: five players rate each version, we fix it between rounds, until 7.5-8 (S598)
 
+OWNER S599 (4 Dec, 19:50): "drop the 31". BUST AT 31 (M32B2) IS DROPPED: do not play, rate or fix it in any later round; its round 1 row stays in the result as the record.
+OWNER S599 (4 Dec, 19:55): "drop match the last card too". MATCH THE LAST CARD (M31A) IS DROPPED the same way. The cup plays the current fight (CUR) and the hidden lead (H1A) only.
+
 Kind: probe + design rounds (played ratings). Model: claude-opus-5-5. Discipline: boxing. Assigned 2026-12-04 (S598).
 Owner, board Q-S294-385 (4 Dec): "make a short tourname (fable,opus,ziva,john,gemma) and provide feedback after every round
 improve it and play next round and so on until it it until fun,mechanics,dpeth,clarity, whatver plkayers judge these games

@@ -1,0 +1,27 @@
+{
+ "fun": 5,
+ "mechanics": 5,
+ "depth": 4,
+ "clarity": 7,
+ "fifth_axis": "answerer's agency",
+ "fifth": 3,
+ "lowest": "answerer's agency",
+ "changes": [
+  "Standing at 20-24 with nothing landed should not keep the lead: if every punch was stopped, the defender takes it, and the band gives only the +12% opener bonus.",
+  "Give the answerer a second decision mid-combination (re-pick the answer after punch two, or let a block cover every later punch at that level), so reading the leader matters beyond the opener.",
+  "Make go/stand a real gamble: scale strain with the card instead of a flat 5, so 'this card cannot bust' is rarely true, and make a gassed leader bust or lose the lead more easily."
+ ],
+ "moment": {
+  "bout": "r1_M32B2_fable_h1",
+  "lines": "#47-#52",
+  "what": "Tempo, on 8 stamina, had both his Right Hook and his Jab blocked, stood at 22/24, and kept the lead with +12% on his next opener. Two failed punches put him in the reward band, so my perfect defence earned nothing and he led almost the whole round."
+ },
+ "summary": "The load line is a neat idea and the log is readable, but in practice the go/stand choice is usually solved (take the card that cannot bust, then stand at 22), and the strain rule rewards getting blocked. The lead is so sticky that one fighter leads nearly every exchange while the answerer guesses on the opener alone, so all three bouts ended as lopsided decisions with no knockdowns.",
+ "seat": "fable",
+ "v": "M32B2",
+ "bouts": [
+  "r1_M32B2_fable_h1",
+  "r1_M32B2_fable_h2",
+  "r1_M32B2_opus_v_fable"
+ ]
+}

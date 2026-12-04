@@ -1,0 +1,330 @@
+opus = Opus 6s40 (press) v fable = Fable 6s41 (out)
+#0 Fable 6s41 leads: Jab and 3 more
+      [opus chose Block high] Block high stops his Jab 88% for 1 stamina. A stopped jab adds 5 strain to his load, which pushes his four-card combination toward busting over 24.
+#1 Opus 6s40 answers: Block high
+#2 Fable 6s41's Jab: BLOCKED (his block 88%: rolled 71)
+      [fable chose go] Jab missed, load 9. Check hook can't bust: lands leaves 17 with room for the cross, misses leaves 22 where I can stand and keep the lead.
+#3 Fable 6s41's Check Hook: BLOCKED (his block 88%: rolled 11)
+      [fable chose stand] Load is 22, inside the 20-24 band. Any further punch busts for certain; standing keeps the lead and earns +12% on my next opener.
+#4 Fable 6s41 STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#5 Opus 6s40 walks through it - Close
+#6 Fable 6s41 has the lead (he stood near the line)
+      [fable chose Body Jab, Left Hook, Cross, Jab] He blocked high last time, so I open to the body, then go upstairs. Planned load is exactly 24 if all land; after any miss I can stand early.
+#7 Fable 6s41 leads: Body Jab and 3 more
+      [opus chose Block low] Block low stops his Body Jab 88% for 1 stamina. A stopped punch adds 5 strain to its load of 5, putting 10 on his line and pushing his three remaining cards toward a bust.
+#8 Opus 6s40 answers: Block low
+#9 Fable 6s41's Body Jab: BLOCKED (his block 88%: rolled 22)
+      [fable chose go] Load 10, left hook can't bust: lands leaves 18 with a punch landed, misses leaves 23 in the stand band. Best damage at 76%.
+#10 Fable 6s41's Left Hook: CRIT (rolled 13 under crit 17% (+15 Left Hook, +6 Timing, -4 his Chin) - 14 to the head)
+      [fable chose stand] Load 18 with a hook already landed, so standing keeps the lead for free. The stiff jab risks a 24% bust and free counter for just 3 damage.
+#11 Fable 6s41 STANDS at 18 / 24
+#12 Fable 6s41 has the lead (the critical hit)
+      [fable chose Body Jab, Left Hook, Check Hook] Body jab first draws his low block and sets up a 27% crit hook upstairs. Planned load 21 boosts damage; I can stand early after any miss.
+#13 Fable 6s41 leads: Body Jab and 2 more
+      [opus chose Clinch] Last time his Body Jab set up a Left Hook that crit me. A clinch holds 80% and stops the whole three-card combination, not just the opener, for 2 stamina.
+#14 Opus 6s40 answers: Clinch
+#15 Opus 6s40 ties him up (rolled 2 under 80%): the referee breaks them at Mid
+#16 Fable 6s41 has the lead (he keeps it)
+      [fable chose Jab, Check Hook] Jab opens at 90% and sets up the check hook at 27% crit. Load stays at 12, so no bust risk, and any landed punch keeps the lead.
+#17 Fable 6s41 leads: Jab and 1 more
+      [opus chose Block high] It's only a jab with one card behind it. Block high stops it 88% for 1 stamina, and a stopped jab adds 5 strain. A clinch at 2 stamina isn't worth it here.
+#18 Opus 6s40 answers: Block high
+#19 Fable 6s41's Jab: HIT (his block 88%: rolled 95, it comes through; rolled 18 under 90% - 3 to the head)
+      [fable chose go] Check hook is the highest-damage option at 76% with 17% crit and zero bust risk. Load only reaches 12, and the opener already landed.
+#20 Fable 6s41's Check Hook: BLOCKED (his block 88%: rolled 88)
+      [fable chose go] Load sits at 17 with nothing landed. Body jab hits 90% and takes me to 22, keeping the lead with the +12% opener bonus, at only 10% bust risk.
+#21 Fable 6s41 goes on: Body Jab
+#22 Fable 6s41's Body Jab: HIT (rolled 90 under 90% - 2 to the body)
+      [fable chose stand] Load is 22, inside the 20-24 band. Standing keeps the lead with the +12% opener bonus; any added card busts 100% and hands him a free counter.
+#23 Fable 6s41 STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#24 Opus 6s40 walks through it - Close
+#25 Fable 6s41 has the lead (a clean punch landed)
+      [fable chose Body Jab, Left Hook, Cross] He sees the opener and mostly blocks high; a body jab draws his guard low, setting up the 27%-crit left hook. Planned load 20 lets me stand or adjust.
+#26 Fable 6s41 leads: Body Jab and 2 more
+      [opus chose Clinch] Last time his Body Jab set up a Left Hook that crit me. The clinch holds 80% and stops all three cards plus his +12% opener. I have stamina to spare.
+#27 Opus 6s40 answers: Clinch
+#28 Opus 6s40 ties him up (rolled 56 under 80%): the referee breaks them at Mid
+#29 the referee warns Opus 6s40 for holding
+#30 Fable 6s41 has the lead (he keeps it)
+      [fable chose Body Jab, Check Hook, Cross] He blocks high most, so a body jab opener pulls his guard down for the check hook and cross. Planned load 20 lets me stand in the band or adjust after misses.
+#31 Fable 6s41 leads: Body Jab and 2 more
+      [opus chose Block low] Holding warning cut the clinch to 60%. Block low stops the Body Jab 88% for 1 stamina, and the miss adds 5 strain, so his load starts at 10 and his follow-ups risk busting.
+#32 Opus 6s40 answers: Block low
+#33 Fable 6s41's Body Jab: HIT (his block 88%: rolled 91, it comes through; rolled 74 under 90% - 2 to the body)
+      [fable chose go] Load is only 5 with no bust risk; the check hook has the best damage and crit, and leaves room to reach the 20-24 band with a cross or jab.
+#34 Fable 6s41's Check Hook: HIT (rolled 44 under 76% - 7 to the head)
+      [fable chose go] The jab cannot bust: if it lands I keep the lead at 17, if it misses I sit at 22 in the band. Cheaper on stamina than a 20%-bust cross.
+#35 Fable 6s41 goes on: Jab
+#36 Fable 6s41's Jab: HIT (rolled 88 under 90% - 3 to the head)
+      [fable chose go] Stiff jab lands 86% for one stamina and puts my load at 21, inside the band, keeping the lead with the opener bonus. Cross risks more bust and stamina.
+#37 Fable 6s41 goes on: Stiff Jab
+#38 Fable 6s41's Stiff Jab: CRIT (rolled 11 under crit 27% (+5 Stiff Jab, +6 Timing, -4 his Chin, +10 behind the jab, +10 after the body punch) - 6 to the head - pushed back to Long)
+#39 Fable 6s41 has the lead (the critical hit)
+      [fable chose Jab, Cross, Stiff Jab, Body Jab] He can't clinch at Long, so I stay out here. Jab sets up the cross's 32% crit; four cards total load 20, and I can stand early after any miss.
+#40 Fable 6s41 leads: Jab and 3 more
+      [opus chose Block high] A Jab leads with three cards behind it. Block high stops it 88% for 1 stamina, and a stopped jab adds 5 strain. At Long my counters can't reach, so a slip gains nothing.
+#41 Opus 6s40 answers: Block high
+#42 Fable 6s41's Jab: BLOCKED (his block 88%: rolled 43)
+      [fable chose go] The cross cannot bust: a hit puts me at 16 with a landed punch, a miss at 21 inside the band. Either way I keep the lead, and he is open.
+#43 Fable 6s41's Cross: BLOCKED (his block 88%: rolled 14)
+      [fable chose stand] Load is 21, inside the 20-24 band. Any further punch busts for certain and hands him a free counter. Standing keeps the lead, the opener bonus and my stamina.
+#44 Fable 6s41 STANDS at 21 / 24 - near the line: he keeps the lead, +12% on his next opener
+#45 Opus 6s40 walks through it - Mid
+#46 Fable 6s41 has the lead (he stood near the line)
+      [fable chose Jab, Body Cross, Body Jab, Cross] He blocks high when he sees a jab, so the body cross and body jab go under it. Planned load is 24; I can stand at 22 if the jab is stopped.
+#47 Fable 6s41 leads: Jab and 3 more
+      [opus chose Block high] His Jab leads and three cards follow. Block high stops it 88% for 1 stamina, and the stopped Jab adds 5 strain, pushing his tired combination toward busting.
+#48 Opus 6s40 answers: Block high
+#49 Fable 6s41's Jab: BLOCKED (his block 88%: rolled 86)
+      [fable chose go] Jab was blocked high, so the body cross goes under. A hit puts me at 17 with a punch landed, a miss at 22 inside the band; I keep the lead either way.
+#50 Fable 6s41's Body Cross: MISS (rolled 82 over 80%)
+      [fable chose stand] Load is 22, inside the 20-24 band; every further punch busts for certain and gives him a free counter. Standing keeps the lead, the bonus and my low stamina.
+#51 Fable 6s41 STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#52 Opus 6s40 walks through it - Close
+#53 Fable 6s41 has the lead (he stood near the line)
+      [fable chose Body Jab, Left Hook, Cross, Jab] He mostly blocks high on a jab, so I open low and bring the hook up behind it. Planned load 24 for full damage; I can stand at 20.
+#54 Fable 6s41 leads: Body Jab and 3 more
+      [opus chose Block low] Block low stops his Body Jab 88% for 1 stamina. A stopped Body Jab costs him 5+5=10 load, so his tired combination (11 stamina) runs toward busting.
+#55 Opus 6s40 answers: Block low
+#56 Fable 6s41's Body Jab: BLOCKED (his block 88%: rolled 82)
+      [fable chose go] Load is 10; the hook lands for 18 with a punch landed or misses to 23 inside the band. No bust risk, I keep the lead either way.
+#57 Fable 6s41's Left Hook: HIT (rolled 43 under 76% - 8 to the head)
+      [fable chose stand] Load 18 with one strain means a punch already landed, so standing keeps the lead. Stiff jab's 24% bust for 3 damage isn't worth a free counter at 7 stamina.
+#58 Fable 6s41 STANDS at 18 / 24
+#59 Fable 6s41 has the lead (a clean punch landed)
+      [fable chose Body Jab, Left Hook] Opening low drew his low block last time and the hook landed upstairs. Repeat it cheaply at 3 stamina; load 13 carries no bust risk in the final exchange.
+#60 Fable 6s41 leads: Body Jab and 1 more
+      [opus chose Trade: Uppercut] It is the last exchange and I trail on damage. His Body Jab only does about 3. A 60% Uppercut for 12 (21% crit) costs 3 stamina, which I can spare, and could swing the judges.
+#61 Opus 6s40 answers: Trade, Uppercut
+#62 Fable 6s41's Body Jab: CRIT (rolled 16 under crit 22% (+5 Body Jab, +6 Timing, -4 his Chin, +15 he is punching) - 3 to the body)
+      [opus chose Clinch] A window is open and he has a Body Jab plus one more card coming at Close. Clinching smothers both for 2 stamina, which I can spare. It stops further damage before the round scores.
+#63 Opus 6s40 ties him up (rolled 13 under 60%): the referee breaks them at Mid
+#64 the referee takes a point from Opus 6s40 for holding
+#65 Fable 6s41 has the lead (the critical hit)
+#66 END OF ROUND 1: Fable 6s41 10-9 on points (points 0 v 15 | ring 1-4 | aggression 0-9) - cards 8-10
+      [opus chose Corner: head] My stamina is already full, so legs is wasted. Head at 77% is my weak spot, and a crit on a hurt head means a knockdown. +5 head adds the most safety.
+#67 Opus 6s40's corner: his head, +5
+      [fable chose Corner: body] Head and body are full, so stamina is the only need. Body corner gives +5 over five exchanges, beating legs' +4 now, and 22 stamina is enough to start.
+#68 Fable 6s41's corner: his body, +0
+      [fable chose Body Jab, Check Hook, Cross, Jab] Body jab low to draw his block, check hook upstairs at boosted crit. Planned load 24 maximises the damage bonus; I can stand or swap after each punch to avoid busting.
+#69 Fable 6s41 leads: Body Jab and 3 more
+      [opus chose Block low] Block low stops his Body Jab 88% for 1 stamina. A stopped punch adds 5 strain, so he sits at 10/24 with three cards left and a real bust risk.
+#70 Opus 6s40 answers: Block low
+#71 Fable 6s41's Body Jab: BLOCKED (his block 88%: rolled 4)
+      [fable chose go] Body jab missed, so load is 10. Check hook can't bust: a hit takes me to 18, a miss to 23, which still lets me stand and keep the lead.
+#72 Fable 6s41's Check Hook: HIT (rolled 39 under 76% - 7 to the head)
+      [fable chose go] Check hook landed, so the lead is already safe. Stiff jab at 86% takes the load to 22 for the damage bonus; a 14% bust risk is acceptable for one stamina.
+#73 Fable 6s41 goes on: Stiff Jab
+#74 Fable 6s41's Stiff Jab: HIT (rolled 34 under 86% - 3 to the head - pushed back to Long)
+      [fable chose stand] Load is 22, inside 20-24. Any further punch busts for certain. Standing keeps the lead, earns the +12% opener bonus, and saves stamina.
+#75 Fable 6s41 STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#76 Opus 6s40 walks through it - Mid
+#77 Fable 6s41 has the lead (a clean punch landed)
+      [fable chose Jab, Check Hook, Cross, Body Jab] He splits blocks high and low. Jab sets up a 27% crit check hook; planned load of 24 gives full damage bonus, and I can stand early if punches miss.
+#78 Fable 6s41 leads: Jab and 3 more
+      [opus chose Block high] Block high stops his Jab 88% for 1 stamina. A stopped Jab puts him at 9/24 load with three cards still to come, so his bust risk climbs.
+#79 Opus 6s40 answers: Block high
+#80 Fable 6s41's Jab: BLOCKED (his block 88%: rolled 70)
+      [fable chose go] Check hook can't bust: a hit puts me at 17 with a landed punch, a miss puts me at 22. Either way I keep the lead, and it's my best damage.
+#81 Fable 6s41's Check Hook: BLOCKED (his block 88%: rolled 65)
+      [fable chose stand] Load sits at 22, so every further punch busts for certain and hands him a free counter. Standing keeps the lead, banks the +12% opener and saves stamina.
+#82 Fable 6s41 STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#83 Opus 6s40 walks through it - Close
+#84 Fable 6s41 has the lead (he stood near the line)
+      [fable chose Body Jab, Left Hook, Jab] He splits blocks high and low, so I open to the body then go upstairs with the 27% crit hook. Cheap jab finish keeps the load safe; I can stand early.
+#85 Fable 6s41 leads: Body Jab and 2 more
+      [opus chose Block low] Block low stops his Body Jab 88% for 1 stamina. A stopped jab puts him at 10/24 with two cards still to come, so his bust risk rises and my head stays safe.
+#86 Opus 6s40 answers: Block low
+#87 Fable 6s41's Body Jab: BLOCKED (his block 88%: rolled 52)
+      [fable chose go] Load is 10, so the Left Hook can't bust: a hit puts me at 18 with a landed punch, a miss at 23. Either way I keep the lead; best damage.
+#88 Fable 6s41's Left Hook: CRIT (rolled 13 under crit 17% (+15 Left Hook, +6 Timing, -4 his Chin) - 14 to the head)
+      [fable chose stand] Load 18 with only one strain means a punch already landed, so standing keeps the lead. A jab risks a 20% bust and free counter for 3 damage; I save stamina.
+#89 Fable 6s41 STANDS at 18 / 24
+#90 Fable 6s41 has the lead (the critical hit)
+      [fable chose Body Jab, Left Hook, Check Hook] He splits blocks high and low; a cheap body jab opener sets up two hooks with the crit bonus. Planned load 21 lets me stand in the 20-24 zone.
+#91 Fable 6s41 leads: Body Jab and 2 more
+      [opus chose Clinch] Last time his Body Jab set up a Left Hook crit to my head. A clinch holds 80% and stops the whole combination, not just the opener, and burns his thin stamina.
+#92 Opus 6s40 answers: Clinch
+#93 Opus 6s40 cannot tie him up (rolled 95 over 80%)
+#94 Fable 6s41's Body Jab: MISS (rolled 87 over 80%)
+      [fable chose go] The crit opened a window and the Left Hook shows 0% bust, with 76% to hit and my best damage and crit chance. Worth 2 stamina to press.
+#95 Fable 6s41's Left Hook: HIT (rolled 29 under 76% - 8 to the head)
+      [fable chose stand] The crit already secures the lead, so standing is free. A jab risks a 20% bust and free counter for 3 damage, and my stamina is low at 11.
+#96 Fable 6s41 STANDS at 18 / 24
+#97 Fable 6s41 has the lead (a clean punch landed)
+      [fable chose Body Jab, Left Hook] He splits his blocks high and low; a cheap body jab opener can draw the low block and sets up the Left Hook upstairs at 27% crit, for only 3 stamina.
+#98 Fable 6s41 leads: Body Jab and 1 more
+      [opus chose Clinch] Body Jab plus one hidden card, and last time that was a Left Hook. A clinch holds 80% and stops both punches. I can afford the stamina; his is thin.
+#99 Opus 6s40 answers: Clinch
+#100 Opus 6s40 ties him up (rolled 36 under 80%): the referee breaks them at Mid
+#101 Fable 6s41 has the lead (he keeps it)
+      [fable chose Jab, Check Hook, Cross] Jab sets up the Check Hook at 27% crit. The load is 19 if all land and exactly 24 with one miss, so I can stand safely and keep the lead.
+#102 Fable 6s41 leads: Jab and 2 more
+      [opus chose Block high] Block high stops his Jab 88% for 1 stamina. That puts him at 9/24 with two cards left, so two hooks would bust him and give me a free counter.
+#103 Opus 6s40 answers: Block high
+#104 Fable 6s41's Jab: BLOCKED (his block 88%: rolled 3)
+      [fable chose go] Standing at load 9 with nothing landed gives up the lead. The Check Hook can't bust: a hit puts me at 17, a miss at 22, and either way I keep the lead.
+#105 Fable 6s41's Check Hook: HIT (his block 88%: rolled 92, it comes through; rolled 25 under 76% - 7 to the head)
+      [fable chose go] Standing at 17 with nothing landed gives up the lead. Body Jab lands 90% of the time, puts me at 22, keeps the lead and the bonus for just 1 stamina.
+#106 Fable 6s41 goes on: Body Jab
+#107 Fable 6s41's Body Jab: HIT (rolled 55 under 90% - 2 to the body)
+      [fable chose stand] Load is 22, inside the 20-24 zone. Standing keeps the lead and the +12% opener bonus at no stamina cost; any added card busts for certain.
+#108 Fable 6s41 STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#109 Opus 6s40 walks through it - Close
+#110 Fable 6s41 has the lead (a clean punch landed)
+      [fable chose Body Jab, Left Hook, Check Hook] He blocks on the first card; a body jab opener should draw his guard low, opening the head for hooks. Planned load 21; I'll swap or stand if a punch misses.
+#111 Fable 6s41 leads: Body Jab and 2 more
+      [opus chose Clinch] A Body Jab with two hidden cards has set up a head hook before. The clinch holds 80% and stops the whole combination. It also drains his thin stamina (12/31) and protects my damaged head.
+#112 Opus 6s40 answers: Clinch
+#113 Opus 6s40 ties him up (rolled 69 under 80%): the referee breaks them at Mid
+#114 the referee warns Opus 6s40 for holding
+#115 Fable 6s41 has the lead (he keeps it)
+      [fable chose Jab, Check Hook, Cross] Jab opener sets up check hook at 27% crit on his worn head. Load 19 clean, exactly 24 with one miss, so I can stand in the zone either way.
+#116 Fable 6s41 leads: Jab and 2 more
+      [opus chose Block high] Block high stops his Jab 88% for 1 stamina. A stopped Jab puts him at 9/24, so two heavy follow-ups would bust him. The clinch is down to 60% after the warning.
+#117 Opus 6s40 answers: Block high
+#118 Fable 6s41's Jab: BLOCKED (his block 88%: rolled 54)
+      [fable chose go] Standing at 9 with nothing landed gives up the lead. Check hook can't bust: a miss puts me at 22 in the zone, a hit at 17 keeps the lead.
+#119 Fable 6s41's Check Hook: BLOCKED (his block 88%: rolled 71)
+      [fable chose stand] Load is 22, inside the 20-24 zone; every punch busts 100%. Standing keeps the lead, earns the +12% opener bonus, and saves my low stamina.
+#120 Fable 6s41 STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#121 Opus 6s40 walks through it - Close
+#122 Fable 6s41 has the lead (he stood near the line)
+      [fable chose Body Jab, Left Hook, Body Cross] He blocks high most, so a body jab opener gets under it and sets up the hook. I can stand after any punch to protect the lead and stamina.
+#123 Fable 6s41 leads: Body Jab and 2 more
+      [opus chose Block low] Block low stops his Body Jab 88% for 1 stamina. A stopped jab puts him at 10/24 with two cards still to come, so heavy follow-ups risk busting him and giving me a free counter.
+#124 Opus 6s40 answers: Block low
+#125 Fable 6s41's Body Jab: BLOCKED (his block 88%: rolled 45)
+      [fable chose go] Load 10: hook lands at 18 (keeps lead by landing) or misses at 23 (inside the zone). No bust either way, best damage, then I stand to save stamina.
+#126 Fable 6s41's Left Hook: HIT (rolled 69 under 76% - 8 to the head - Opus 6s40's head is HURT)
+      [fable chose go] Load 18 with nothing landed loses the lead if I stand. Jab lands 80% to reach 22, keeps lead, costs 1 stamina, and a crit on his hurt head scores a knockdown.
+#127 Fable 6s41 goes on: Jab
+#128 Fable 6s41's Jab: CRIT (rolled 7 under crit 17% (+5 Jab, +6 Timing, -4 his Chin, +10 he is hurt) - 5 to the head)
+      [fable chose stand] At 22 every extra card busts for certain and hands him a free counter. Standing keeps the lead, the +12% opener bonus, and my last 4 stamina.
+#129 Fable 6s41 STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#130 Fable 6s41 has the lead (the critical hit)
+      [fable chose Body Jab, Left Hook] He's hurt and it's the round's last exchange, so I spend stamina. Body jab draws his low block, then the hook upstairs at 37% crit hunts the knockdown.
+#131 Fable 6s41 leads: Body Jab and 1 more
+      [opus chose Clinch] My head is hurt, and his hidden card is probably a head hook, as after his last Body Jab. Clinch stops the whole combination 60% and drains his 5 stamina.
+#132 Opus 6s40 answers: Clinch
+#133 Opus 6s40 cannot tie him up (rolled 62 over 60%)
+#134 Fable 6s41's Body Jab: CRIT (rolled 6 under crit 7% (+5 Body Jab, +6 Timing, -4 his Chin) - 3 to the body)
+      [opus chose Cover up] My head is hurt, so another crit means a knockdown. This is the round's last exchange, so covering for 1 stamina protects me, and I carry stamina into round 3 while he's drained.
+#135 Opus 6s40 covers up
+      [fable chose go] He's hurt and it's the round's last exchange, so stamina is expendable. Left Hook has the best crit chance (27%) for a knockdown, with zero bust risk.
+#136 Fable 6s41's Left Hook: BLOCKED (his block 78%: rolled 55)
+      [fable chose stand] Adding a jab busts 86% of the time and hands him a free counter. Standing keeps the lead, the +12% opener bonus, and my last point of stamina.
+#137 Fable 6s41 STANDS at 18 / 24
+#138 Fable 6s41 has the lead (the critical hit)
+#139 END OF ROUND 2: Fable 6s41 10-9 on points (points 0 v 17 | ring 0-3 | aggression 0-9) - cards 17-20
+      [opus chose Corner: head] My head is hurt at 56/124 and a crit means a knockdown. My stamina is already full, so legs do nothing, and my body is fine. Shore up the head he'll hunt.
+#140 Opus 6s40's corner: his head, +5
+      [fable chose Corner: body] Head and body are full, so only stamina matters. Body gives +5 over five exchanges against +4 now, and 16 is enough to open on his hurt head.
+#141 Fable 6s41's corner: his body, +0
+      [fable chose Body Jab, Check Hook, Cross, Jab] He's head-hurt and likely blocks by first punch. Body jab draws the low block, then check hook and cross hunt the knockdown crit; I'll stand if the load gets risky.
+#142 Fable 6s41 leads: Body Jab and 3 more
+      [opus chose Clinch] My head is hurt, so one crit means a knockdown. Three hidden cards likely include his usual head hook. Clinch stops the whole combination 80% for just 2 of my 28 stamina.
+#143 Opus 6s40 answers: Clinch
+#144 Fable 6s41's Body Jab: HIT (rolled 25 under 90% - 2 to the body)
+#145 Opus 6s40 ties him up (rolled 71 under 80%): the referee breaks them at Mid
+#146 Fable 6s41 has the lead (he keeps it)
+      [fable chose Body Jab, Check Hook, Cross, Jab] He's head-hurt and blocks high most; body jab opens, then the level change boosts check hook crit. Planned load 24 maxes damage; I'll stand at 20-24 if anything misses.
+#147 Fable 6s41 leads: Body Jab and 3 more
+      [opus chose Clinch] My head is hurt, so one crit means a knockdown. His three hidden cards likely include head hooks. Clinch smothers the whole combination 80% of the time for 2 stamina. Then I lead.
+#148 Opus 6s40 answers: Clinch
+#149 Fable 6s41's Body Jab: HIT (rolled 58 under 90% - 2 to the body)
+#150 Opus 6s40 ties him up (rolled 41 under 80%): the referee breaks them at Mid
+#151 the referee warns Opus 6s40 for holding
+#152 Fable 6s41 has the lead (he keeps it)
+      [fable chose Jab, Check Hook, Cross, Body Jab] He's head-hurt and warned for holding. Jab sets up a 27%-crit check hook and cross for the knockdown; planned load 24 maxes damage, and I'll stand at 20-24.
+#153 Fable 6s41 leads: Jab and 3 more
+      [opus chose Block high] Block high stops his Jab 88% for 1 stamina. A stopped jab adds 5 strain, which pushes him toward busting. The clinch has dropped to 60% after the warning, and my head can't afford wild trades.
+#154 Opus 6s40 answers: Block high
+#155 Fable 6s41's Jab: BLOCKED (his block 88%: rolled 11)
+      [fable chose go] Ahead on the cards with him head-hurt; check hook has zero bust risk and the best crit chance. A miss puts me at 22 to stand and keep the lead.
+#156 Fable 6s41's Check Hook: BLOCKED (his block 88%: rolled 45)
+      [fable chose stand] Load is 22 and every punch busts 100%, handing him a free counter. Standing at 20-24 keeps the lead, saves stamina, and gives +12% on my next opener.
+#157 Fable 6s41 STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#158 Opus 6s40 walks through it - Close
+#159 Fable 6s41 has the lead (he stood near the line)
+      [fable chose Body Jab, Left Hook, Cross, Jab] He mostly blocks high or clinches. A body jab opener draws his guard low, then hook and cross go upstairs with crit bonus. Planned load 24; I'll stand at 20-24.
+#160 Fable 6s41 leads: Body Jab and 3 more
+      [opus chose Clinch] My head is hurt, so one head crit means a knockdown. Block low only covers the Body Jab, leaving his hidden head hooks open. Clinch smothers the whole combination 60%.
+#161 Opus 6s40 answers: Clinch
+#162 Opus 6s40 ties him up (rolled 60 under 60%): the referee breaks them at Mid
+#163 the referee takes a point from Opus 6s40 for holding
+#164 Fable 6s41 has the lead (he keeps it)
+      [fable chose Body Jab, Check Hook, Cross, Jab] Ahead on the cards; he blocks high or clinches. Body jab goes under the high guard, then check hook and cross upstairs. Planned load 24; I'll adjust to stand at 20-24.
+#165 Fable 6s41 leads: Body Jab and 3 more
+      [opus chose Block low] Clinch is only 60% and just cost a point. Block low stops the Body Jab 88%; the miss adds 5 strain, so two hooks would bust him and give me a counter.
+#166 Opus 6s40 answers: Block low
+#167 Fable 6s41's Body Jab: BLOCKED (his block 88%: rolled 32)
+      [fable chose go] Check hook can't bust: if it lands I'm at 18 with a landed punch, if it misses I'm at 23. Either way I can stand and keep the lead.
+#168 Fable 6s41's Check Hook: HIT (rolled 64 under 76% - 7 to the head)
+      [fable chose go] At 18, standing may lose the lead. Stiff jab is cheap, lands 86% and puts me at 22 to stand safely; 14% bust risk is acceptable with full health.
+#169 Fable 6s41 goes on: Stiff Jab
+#170 Fable 6s41's Stiff Jab: HIT (rolled 66 under 86% - 3 to the head - pushed back to Long)
+      [fable chose stand] Load is 22, inside the 20-24 band; every punch busts 100%. Standing keeps the lead, earns the opener bonus, and saves stamina while ahead on the cards.
+#171 Fable 6s41 STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#172 Opus 6s40 walks through it - Mid
+#173 Fable 6s41 has the lead (a clean punch landed)
+      [fable chose Jab, Check Hook, Cross, Stiff Jab] Ahead on the cards with full health; cheap jab opener, planned load 23 for the damage bonus, and I can stand in the 20-24 band to keep the lead.
+#174 Fable 6s41 leads: Jab and 3 more
+      [opus chose Block high] Block high stops his Jab 88% for 1 stamina. My head is hurt, so I can't risk a crit. A stopped jab adds 5 strain, pushing his three hidden cards toward a bust and a free counter.
+#175 Opus 6s40 answers: Block high
+#176 Fable 6s41's Jab: BLOCKED (his block 88%: rolled 58)
+      [fable chose go] Standing at 9 with nothing landed gives up the lead. Check Hook can't bust: a hit puts me at 17 with a landed punch, a miss at 22, inside the band.
+#177 Fable 6s41's Check Hook: BLOCKED (his block 88%: rolled 7)
+      [fable chose stand] Load is 22, so every punch busts and hands him a free counter. Standing keeps the lead, earns the opener bonus and saves stamina while ahead on the cards.
+#178 Fable 6s41 STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#179 Opus 6s40 walks through it - Close
+#180 Fable 6s41 has the lead (he stood near the line)
+      [fable chose Body Jab, Left Hook] He mostly blocks high or clinches; body jab opener draws his guard low, then the hook goes upstairs. Loads stay safe: any miss still lets me stand in the band.
+#181 Fable 6s41 leads: Body Jab and 1 more
+      [opus chose Block low] Block low stops his Body Jab 88% for 1 stamina. A stopped punch adds 5 strain to his load. He is down to 11 stamina, so I save mine to lead late.
+#182 Opus 6s40 answers: Block low
+#183 Fable 6s41's Body Jab: HIT (his block 88%: rolled 92, it comes through; rolled 58 under 80% - 2 to the body)
+      [fable chose go] Body jab landed and drew his guard low; the hook upstairs can't bust, hits 76% with the best crit chance, and I keep the lead either way.
+#184 Fable 6s41's Left Hook: HIT (rolled 59 under 76% - 8 to the head - Opus 6s40's head is HURT)
+      [fable chose go] Jab cannot bust: lands at 17 or misses to 22, and I keep the lead either way. Cheap on stamina, with a 17% crit chance for a knockdown on his hurt head.
+#185 Fable 6s41 goes on: Jab
+#186 Fable 6s41's Jab: HIT (rolled 73 under 80% - 3 to the head)
+      [fable chose go] Stiff jab costs 1 stamina, lands 76% to put me at 21 and keep the lead, with a 17% crit for a knockdown on his hurt head. Bust risk is affordable.
+#187 Fable 6s41 goes on: Stiff Jab
+#188 Fable 6s41's Stiff Jab: HIT (rolled 71 under 76% - 4 to the head - pushed back to Mid)
+#189 Fable 6s41 has the lead (a clean punch landed)
+      [fable chose Body Jab, Check Hook, Jab, Stiff Jab] Body jab pulls his guard low, then the check hook goes upstairs at 37% crit for a knockdown on his hurt head. Load 21 keeps the lead; I can stand early after a miss.
+#190 Fable 6s41 leads: Body Jab and 3 more
+      [opus chose Block low] Block low stops his Body Jab 88% for 1 stamina. A stopped punch adds 5 strain, and his three hidden cards plus 7 stamina push him toward a bust and a free counter.
+#191 Opus 6s40 answers: Block low
+#192 Fable 6s41's Body Jab: BLOCKED (his block 88%: rolled 29)
+      [fable chose go] Check hook cannot bust: lands at 18 or misses to 23, and I keep the lead either way. A 27% crit on his hurt head is a knockdown.
+#193 Fable 6s41's Check Hook: HIT (rolled 52 under 76% - 7 to the head)
+      [fable chose go] Jab costs 1 stamina and lands 75% to reach 22, keeping the lead with the bonus. A crit on his hurt head is a knockdown; a bust barely dents my full health.
+#194 Fable 6s41's Jab: HIT (rolled 34 under 75% - 3 to the head)
+      [fable chose stand] Load 22 sits in the 20-24 zone: standing keeps the lead with the +12% bonus. Every punch busts for certain, and I'm ahead on cards with only 2 stamina.
+#195 Fable 6s41 STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#196 Opus 6s40 walks through it - Close
+#197 Fable 6s41 has the lead (a clean punch landed)
+      [fable chose Body Jab, Left Hook] Ahead on cards with full health, so risk is cheap. Body jab draws his low block, then the left hook goes upstairs at 37% crit for a knockdown on his hurt head.
+#198 Fable 6s41 leads: Body Jab and 1 more
+      [opus chose Trade: Left Body Hook] I'm down 17-20 with two exchanges left, so pure defence loses. He's nearly out of stamina. The body hook lands 56% and crits 46% to score now, and it can't drop me.
+#199 Opus 6s40 answers: Trade, Left Body Hook
+#200 Fable 6s41's Body Jab: HIT (rolled 63 under 65% - 2 to the body)
+#201 Opus 6s40's Left Body Hook: CRIT (rolled 35 under crit 46% (+15 Left Body Hook, +3 Timing, -2 his Chin, +30 body work) - 15 to the body - it takes 3 stamina)
+#202 it stops Fable 6s41's combination
+#203 Opus 6s40 has the lead (the critical hit)
+      [opus chose Left Body Hook, Uppercut, Jab] Last exchange, down 17-20, and he has 1 stamina. The body hook crits 46% to open, then the uppercut. I'll stand before the jab if a miss pushes my load near 24.
+#204 Opus 6s40 leads: Left Body Hook and 2 more
+      [fable chose Block low] Ahead 20-17 on the last exchange with full head health; I only need to survive. Block low stops his body hook 88% for 1 stamina.
+#205 Fable 6s41 answers: Block low
+#206 Opus 6s40's Left Body Hook: MISS (his block 88%: rolled 93, it comes through; rolled 96 over 56%)
+      [opus chose go] Last exchange and my head is hurt, so a bust's free counter could mean a knockdown. Body Jab can't bust, lands 58% and adds body work; then I stand.
+#207 Opus 6s40 goes on: Body Jab
+#208 Opus 6s40's Body Jab: MISS (his block 88%: rolled 92, it comes through; rolled 97 over 58%)
+      [opus chose stand] My load is exactly 24, so every card busts 100% and gives a free counter to my hurt head, which is a knockdown risk. Standing keeps the lead safely.
+#209 Opus 6s40 STANDS at 24 / 24 - near the line: he keeps the lead, +12% on his next opener
+#210 Opus 6s40 has the lead (he keeps it)
+#211 END OF ROUND 3: Fable 6s41 10-9 on points (points 3 v 14 | ring 0-3 | aggression 0-11) - cards 25-30
+#212 Fable 6s41 wins by the judges
+RESULT: {"winner":1,"name":"Fable 6s41","how":"the judges","score":[25,30],"kds":[0,0]}

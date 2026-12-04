@@ -1,0 +1,237 @@
+fable = Fable wna0 (out) v HOUSE BOT = Tempo (counter)
+#0 Tempo steps in - Close
+#1 Tempo leads: Cross and 3 more
+      [fable chose Block high] Block high is the best stop on his Cross at 88% for 1 stamina; a stopped punch adds strain to a four-card combination, pushing him toward a bust.
+#2 Fable wna0 answers: Block high
+#3 Tempo's Cross: BLOCKED (his block 88%: rolled 18)
+#4 Tempo's Left Body Hook: CRIT (rolled 8 under crit 19% (+15 Left Body Hook, +6 Timing, -2 his Chin) - 13 to the body)
+#5 Tempo STANDS at 21 / 24 - near the line: he keeps the lead, +12% on his next opener
+#6 Tempo has the lead (the critical hit)
+#7 Tempo leads: Left Hook and 3 more
+      [fable chose Block high] Block high stops his boosted Left Hook 88% for 1 stamina; a stopped hook puts him at 13 load, making a four-card combination likely to bust.
+#8 Fable wna0 answers: Block high
+#9 Tempo's Left Hook: BLOCKED (his block 88%: rolled 34)
+#10 Tempo's Left Body Hook: MISS (rolled 96 over 72%)
+#11 Tempo BUSTS: 17 + 10 strain = 27, over 24 - the combination stops, a free counter for him
+      [fable chose Counter: Left Hook] Counter window is open and I have stamina to spare; Left Hook gives the best expected damage (70% hit, 34% crit, 7/12) for only 2 stamina.
+#12 Fable wna0 counters
+#13 Fable wna0's Left Hook: CRIT (rolled 10 under crit 34% (+15 Left Hook, +6 Timing, -2 his Chin, +15 counter) - 12 to the head)
+#14 Fable wna0 has the lead (the critical hit)
+      [fable chose Jab, Left Hook, Check Hook] He's low on stamina and untested. Jab sets up the boosted-crit hooks; planned load of 20 adds damage, and I can stand or swap after each punch to avoid busting.
+#15 Fable wna0 leads: Jab and 2 more
+#16 Tempo answers: Slip
+#17 Fable wna0's Jab: MISS (his slip 58%: rolled 100, it comes through; rolled 90 over 74%)
+      [fable chose go] Left Hook cannot bust here (17 if it lands, 22 if it misses) and is the best damage on offer; a miss still leaves me in the 20-24 stand zone.
+#18 Fable wna0's Left Hook: MISS (rolled 99 over 70%)
+      [fable chose stand] My load is 22 and every card busts at 100%. Standing in the 20-24 zone keeps the lead and adds +12% damage to my next opener.
+#19 Fable wna0 STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#20 Fable wna0 has the lead (he keeps it)
+      [fable chose Left Hook, Check Hook, Cross] His only answer so far is a slip, which doesn't stop hooks. Boosted Left Hook opener, planned load 23 for the damage bonus; I can stand after any punch to avoid busting.
+#21 Fable wna0 leads: Left Hook and 2 more
+#22 Tempo answers: Block high
+#23 Fable wna0's Left Hook: BLOCKED (his block 91%: rolled 63)
+      [fable chose go] Load is 13 with nothing landed, so standing loses the lead. Jab can't bust: a hit gives 17 with a landed punch, a miss gives 22, in the stand zone.
+#24 Fable wna0 goes on: Jab
+#25 Fable wna0's Jab: BLOCKED (his block 91%: rolled 68)
+      [fable chose stand] Load is 22 and every card busts at 100%. Standing in the 20-24 zone keeps the lead and gives +12% on my next opener.
+#26 Fable wna0 STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#27 Fable wna0 has the lead (he stood near the line)
+      [fable chose Body Cross, Left Hook, Cross] He blocked high on my hook opener and slipped the jab; a body opener goes under a high block. Planned load 23 for the damage bonus, and I can stand early.
+#28 Fable wna0 leads: Body Cross and 2 more
+#29 Tempo answers: Trade, Left Hook
+#30 Fable wna0's Body Cross: MISS (rolled 92 over 64%)
+#31 Tempo's Left Hook: MISS (rolled 100 over 70%)
+      [fable chose go] Load 13 with nothing landed. Jab cannot bust: a hit puts me at 17 with a landed punch, a miss puts me at 22 in the stand zone. Either keeps the lead.
+#32 Fable wna0 goes on: Jab
+#33 Fable wna0's Jab: HIT (rolled 64 under 74% - 3 to the head)
+      [fable chose stand] Load 17 with only one miss means a punch already landed, so standing keeps the lead. Every go-on card risks a 26-36% bust and a free counter for tiny damage.
+#34 Fable wna0 STANDS at 17 / 24
+#35 Fable wna0 has the lead (a clean punch landed)
+      [fable chose Jab, Left Hook, Check Hook] Jab opener sets up the hook at 29% crit. Planned load 20 lands in the stand zone if all connect, and I can stand early after any miss.
+#36 Fable wna0 leads: Jab and 2 more
+#37 Tempo answers: Trade, Left Hook
+#38 Fable wna0's Jab: HIT (rolled 56 under 74% - 3 to the head)
+#39 Tempo's Left Hook: HIT (rolled 62 under 70% - 8 to the head)
+#40 it stops Fable wna0's combination
+#41 Fable wna0 has the lead (a clean punch landed)
+      [fable chose Jab, Left Hook] The jab is my most accurate opener and lifts the Left Hook to 29% crit. Load stays low at 12, so I can add a card or stand after seeing results.
+#42 Fable wna0 leads: Jab and 1 more
+#43 Tempo answers: Slip
+#44 Fable wna0's Jab: SLIPPED (his slip 58%: rolled 38)
+#45 Tempo counters
+#46 Tempo's Left Hook: CRIT (rolled 33 under crit 39% (+15 Left Hook, +6 Timing, -2 his Chin, +20 counter) - 14 to the head)
+#47 Tempo has the lead (the critical hit)
+#48 Tempo leads: Body Jab and 3 more
+      [fable chose Clinch] Three hidden cards behind the body jab are probably hooks that a low block won't stop. Clinch at 80% smothers the whole combination for 2 stamina, which I can afford.
+#49 Fable wna0 answers: Clinch
+#50 Fable wna0 ties him up (rolled 76 under 80%): the referee breaks them at Mid
+#51 Tempo has the lead (he keeps it)
+#52 Tempo steps in - Close
+#53 Tempo leads: Left Body Hook and 3 more
+      [fable chose Clinch] Three hidden cards behind the body hook are likely head hooks a low block won't stop. Clinch at 80% smothers the whole combination, and I have the stamina to spare.
+#54 Fable wna0 answers: Clinch
+#55 Fable wna0 ties him up (rolled 54 under 80%): the referee breaks them at Mid
+#56 the referee warns Fable wna0 for holding
+#57 Tempo has the lead (he keeps it)
+#58 Tempo steps in - Close
+#59 Tempo leads: Left Hook and 3 more
+      [fable chose Block high] Block high stops his Left Hook 88% for 1 stamina and covers follow-up head shots. Clinch has dropped to 60% and I've already been warned for holding.
+#60 Fable wna0 answers: Block high
+#61 Tempo's Left Hook was a FEINT: Fable wna0 did not bite
+      [fable chose Counter: Jab] Window is open and I have stamina to spare at the end of the round. Jab has the best hit chance (74%) and top damage for 1 stamina.
+#62 Fable wna0 counters
+#63 Fable wna0's Jab: HIT (rolled 54 under 74% - 3 to the head)
+#64 Fable wna0 has the lead (made him miss and countered)
+#65 END OF ROUND 1: Tempo 10-9 on points (points 6 v 8 | ring 0-2 | aggression 2-1) - cards 9-10
+#66 Tempo's corner: his head, +5
+      [fable chose Corner: body] Stamina is already full so legs is wasted; body is my lowest at 80% and he's targeting it, plus the bonus stamina per exchange helps.
+#67 Fable wna0's corner: his body, +5
+      [fable chose Check Hook, Jab, Cross, Body Jab] He likes to slip, which doesn't stop a hook. Check Hook opener, jab sets up cross, total load 24 for full damage bonus; I'll stand early if misses add strain.
+#68 Fable wna0 leads: Check Hook and 3 more
+#69 Tempo answers: Trade, Cross
+#70 Fable wna0's Check Hook: HIT (rolled 50 under 70% - 6 to the head)
+      [fable chose go] Window open and the jab has the best hit chance at 84% for 1 stamina. Load 12 leaves a cross next with no bust risk (19 landed, 24 missed).
+#71 Tempo's Cross: HIT (rolled 39 under 74% - 6 to the head)
+#72 it stops Fable wna0's combination
+#73 Fable wna0 has the lead (a clean punch landed)
+      [fable chose Check Hook, Jab, Cross, Body Jab] He slips and trades; a Check Hook opener beats the slip. Jab sets up the cross, planned load 24 for full damage bonus; I'll stand early if misses add strain.
+#74 Fable wna0 leads: Check Hook and 3 more
+#75 Tempo answers: Roll
+#76 Fable wna0's Check Hook: SLIPPED (his roll 58%: rolled 29)
+#77 Tempo counters
+#78 Tempo's Cross: CRIT (rolled 1 under crit 44% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach, +20 counter) - 11 to the head)
+#79 Tempo has the lead (the critical hit)
+#80 Tempo steps in - Close
+#81 Tempo leads: Body Jab and 3 more
+      [fable chose Block low] Block low stops the Body Jab 88% for 1 stamina; a stopped punch adds 5 strain to his load, pushing his 4-card combo toward a bust.
+#82 Fable wna0 answers: Block low
+#83 Tempo's Body Jab: BLOCKED (his block 88%: rolled 33)
+#84 Tempo goes on: Left Hook
+#85 Tempo's Left Hook: CRIT (rolled 9 under crit 19% (+15 Left Hook, +6 Timing, -2 his Chin) - 16 to the head)
+#86 Tempo STANDS at 18 / 24
+#87 Tempo has the lead (the critical hit)
+#88 Tempo leads: Left Hook and 4 more
+      [fable chose Block high] Block high stops the Left Hook 88% for 1 stamina, protects my damaged head, and the stopped punch adds 5 strain toward busting his long combination.
+#89 Fable wna0 answers: Block high
+#90 Tempo's Left Hook: BLOCKED (his block 88%: rolled 50)
+#91 Tempo goes on: Body Jab
+#92 Tempo's Body Jab: MISS (rolled 91 over 74%)
+#93 Tempo STANDS at 23 / 24 - near the line: he keeps the lead, +12% on his next opener
+#94 Tempo has the lead (he stood near the line)
+#95 Tempo leads: Right Hook and 2 more
+      [fable chose Block high] Block high stops the Right Hook 88% for 1 stamina, protects my damaged head, and adds 5 strain to his load with two more cards coming.
+#96 Fable wna0 answers: Block high
+#97 Tempo's Right Hook: BLOCKED (his block 88%: rolled 5)
+#98 Tempo's Left Body Hook: CRIT (rolled 7 under crit 19% (+15 Left Body Hook, +6 Timing, -2 his Chin) - 13 to the body)
+#99 Tempo STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#100 Tempo has the lead (the critical hit)
+#101 Tempo leads: Right Hook and 4 more
+      [fable chose Block high] Block high stops the Right Hook 88% for 1 stamina and adds 5 strain to his load, pushing a long combination toward the line while he runs low on stamina.
+#102 Fable wna0 answers: Block high
+#103 Tempo's Right Hook: MISS (his block 88%: rolled 97, it comes through; rolled 88 over 70%)
+#104 Tempo's Jab: BLOCKED (his block 88%: rolled 29)
+#105 Tempo STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#106 Tempo has the lead (he stood near the line)
+#107 Tempo leads: Left Body Hook and 3 more
+      [fable chose Block low] Block low stops the Left Body Hook 88% for 1 stamina, protects my body, and adds 5 strain to his load while he is low on stamina.
+#108 Fable wna0 answers: Block low
+#109 Tempo's Left Body Hook: BLOCKED (his block 88%: rolled 1)
+#110 Tempo goes on: Left Hook
+#111 Tempo's Left Hook: HIT (rolled 38 under 70% - 9 to the head)
+#112 Tempo STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#113 Tempo has the lead (a clean punch landed)
+#114 Tempo leads: Cross and 1 more, his guard up
+      [fable chose Block high] Block high stops his Cross 88% for 1 stamina, protects my damaged head, and adds 5 strain to his load while he is nearly out of stamina.
+#115 Fable wna0 answers: Block high
+#116 Tempo's Cross: BLOCKED (his block 88%: rolled 37)
+#117 Tempo goes on: Left Body Hook
+#118 Tempo's Left Body Hook: HIT (rolled 20 under 57% - 7 to the body)
+#119 Tempo has the lead (a clean punch landed)
+#120 Tempo takes a breath (+4 stamina)
+#121 Fable wna0 has the lead (he threw nothing)
+      [fable chose Jab, Left Hook] Last exchange, down on the cards with full stamina against his 6. Jab sets up the Left Hook at 29% crit; low load keeps bust risk away.
+#122 Fable wna0 leads: Jab and 1 more
+#123 Tempo answers: Slip
+#124 Fable wna0's Jab: SLIPPED (his slip 58%: rolled 34)
+#125 Tempo counters
+#126 Tempo's Right Hook: CRIT (rolled 28 under crit 39% (+15 Right Hook, +6 Timing, -2 his Chin, +20 counter) - 14 to the head - Fable wna0's head is HURT)
+#127 Fable wna0 is rocked but his chin holds (rolled 18 under 72%)
+#128 Tempo has the lead (the critical hit)
+#129 END OF ROUND 2: Tempo 10-9 on points (points 2 v 18 | ring 0-1 | aggression 1-4) - cards 18-20
+#130 Tempo's corner: his head, +5
+      [fable chose Corner: body] Stamina is already full, so legs gives nothing, and +5 head won't clear the hurt. Body adds health plus stamina back each exchange, fuelling the volume I need while behind 18-20.
+#131 Fable wna0's corner: his body, +5
+#132 Tempo steps in - Close
+#133 Tempo leads: Body Jab and 2 more
+      [fable chose Clinch] Head is hurt and two hidden cards likely include hooks upstairs. Clinch smothers the whole combination 80% of the time, and I have the stamina to pay for it.
+#134 Fable wna0 answers: Clinch
+#135 Fable wna0 ties him up (rolled 73 under 80%): the referee breaks them at Mid
+#136 Tempo has the lead (he keeps it)
+#137 Tempo steps in - Close
+#138 Tempo leads: Jab and 3 more
+      [fable chose Block high] Head hurt, so defend first. Block high stops the Jab 88% and covers his usual hooks upstairs; each stopped punch adds strain, pushing his four-card combination toward a bust.
+#139 Fable wna0 answers: Block high
+#140 Tempo's Jab: BLOCKED (his block 88%: rolled 21)
+#141 Tempo goes on: Left Body Hook
+#142 Tempo's Left Body Hook: HIT (rolled 35 under 72% - 7 to the body)
+#143 Tempo STANDS at 18 / 24
+#144 Tempo has the lead (a clean punch landed)
+#145 Tempo leads: Body Jab and 4 more
+      [fable chose Clinch] Head is hurt and his hidden cards likely include hooks upstairs. Clinch smothers the whole combination 80% of the time, and I have stamina to spare.
+#146 Fable wna0 answers: Clinch
+#147 Fable wna0 ties him up (rolled 25 under 80%): the referee breaks them at Mid
+#148 the referee warns Fable wna0 for holding
+#149 Tempo has the lead (he keeps it)
+#150 Tempo steps in - Close
+#151 Tempo leads: Body Jab and 3 more
+      [fable chose Step back] Head hurt and already warned for holding. Stepping back works 67%, better than the clinch's 60%, and at Mid his favourite hooks should fall short and strain him.
+#152 Fable wna0 is caught stepping back (rolled 98 over 67%)
+#153 Tempo's Body Jab: CRIT (rolled 7 under crit 9% (+5 Body Jab, +6 Timing, -2 his Chin) - 3 to the body - Fable wna0's body is HURT)
+      [fable chose Cover up] Head and body both hurt, already warned for holding. Covering up is cheap, avoids a knockdown crit, and stopped punches add strain that may bust his four-card combination.
+#154 Fable wna0 covers up
+#155 Tempo's Cross: BLOCKED (his block 78%: rolled 44)
+#156 Tempo STANDS at 17 / 24
+#157 Tempo has the lead (the critical hit)
+#158 Tempo leads: Body Jab and 3 more
+      [fable chose Step back] His follow-ups are mostly hooks upstairs, which block low won't stop. Stepping to Mid makes hooks fall short, piling strain toward a bust, and protects my hurt head.
+#159 Fable wna0 steps back (rolled 8 under 67%) - Mid
+#160 Tempo's Body Jab: CRIT (rolled 9 under crit 29% (+5 Body Jab, +6 Timing, -2 his Chin, +10 at full reach, +10 he is hurt) - 3 to the body)
+      [fable chose Cover up] Head and body both hurt, so a crit means a knockdown. Cover blocked at 78% last time; stopped punches strain him toward a bust and drain his 8 stamina.
+#161 Fable wna0 covers up
+#162 Tempo STANDS at 5 / 24
+#163 Tempo has the lead (the critical hit)
+#164 Tempo steps in - Close
+#165 Tempo leads: Right Hook and 1 more
+      [fable chose Block high] Head hurt, so a crit is a knockdown. Block high stops the Right Hook 88% and covers his usual hook follow-up; stopped punches strain him and drain his 8 stamina.
+#166 Fable wna0 answers: Block high
+#167 Tempo's Right Hook: BLOCKED (his block 88%: rolled 18)
+#168 Tempo's Left Body Hook: HIT (rolled 69 under 72% - 7 to the body)
+#169 Tempo STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#170 Tempo has the lead (a clean punch landed)
+#171 Tempo leads: Body Jab and 1 more
+      [fable chose Block low] Body is hurt at 22; Block low stops the Body Jab 88% and also covers a Left Body Hook follow-up. Stopped punches strain him and drain his last 4 stamina.
+#172 Fable wna0 answers: Block low
+#173 Tempo's Body Jab: BLOCKED (his block 88%: rolled 88)
+#174 Tempo's Right Hook: MISS (rolled 73 over 55%)
+#175 Fable wna0 has the lead (every punch was stopped)
+      [fable chose Left Hook, Check Hook] He's gassed at 1 stamina and likes to slip, which doesn't stop hooks. Two hooks at 70% carry my best damage and crit chance; I need points, trailing 18-20.
+#176 Fable wna0 leads: Left Hook and 1 more
+#177 Tempo answers: Block high
+#178 Fable wna0's Left Hook: BLOCKED (his block 91%: rolled 3)
+      [fable chose go] At load 13, the Jab cannot bust: a hit makes 17 with a punch landed, a miss makes 22 in the stand zone. Either way I keep the lead and score.
+#179 Fable wna0 goes on: Jab
+#180 Fable wna0's Jab: BLOCKED (his block 91%: rolled 2)
+      [fable chose stand] Load is 22, so every extra card busts 100% and hands him a free counter on my hurt head. Standing at 20-24 keeps the lead and adds 12% to my next opener.
+#181 Fable wna0 STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#182 Fable wna0 has the lead (he stood near the line)
+      [fable chose Body Jab, Left Hook, Cross, Jab] He's gassed and blocked high last time. Opening low draws his guard down, then the hook and cross go upstairs. Planned load of 24 maxes the damage bonus; I'll stand before busting.
+#183 Fable wna0 leads: Body Jab and 3 more
+#184 Tempo answers: Slip
+#185 Fable wna0's Body Jab: SLIPPED (his slip 58%: rolled 43)
+#186 Tempo made him miss: the combination is over
+#187 Tempo has the lead (he made him miss)
+#188 Tempo takes a breath (+4 stamina)
+#189 Fable wna0 has the lead (he threw nothing)
+#190 END OF ROUND 3: Tempo 10-9 on points (points 0 v 8 | ring 0-3 | aggression 0-4) - cards 27-30
+#191 Tempo wins by the judges
+RESULT: {"winner":1,"name":"Tempo","how":"the judges","score":[27,30],"kds":[0,0]}

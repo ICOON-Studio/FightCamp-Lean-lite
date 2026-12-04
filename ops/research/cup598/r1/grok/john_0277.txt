@@ -1,0 +1,30 @@
+Bout b8: John x2c0 v Tempo. Round 1 of 3, exchange 7 of 10. The judges: 0-0.
+Range: Close. Tempo has the lead.
+You - John x2c0: head 78/122, body 65/65, stamina 26/28, guard 6/6.
+Him - Tempo: head 107/122, body 65/65, stamina 16/28, guard 6/6.
+Tempo leads: you see his Jab and 3 more card(s) face down.
+YOUR MOVE (answer): pick one of the 13 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Left Hook and 2 more / John x2c0 steps back (rolled 31 under 64%) - Mid / Tempo's Left Hook: FALLS SHORT / Tempo goes on: Jab / Tempo's Jab: HIT (rolled 29 under 87% - 3 to the head) / Tempo's Cross: CRIT (rolled 29 under crit 34% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach, +10 behind the jab) - 13 to the head) / Tempo has the lead (the critical hit)
+Think about now:
+- Tempo leads with a Jab and 3 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block high (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Left Hook 3, Jab 2, Right Hook 1, Cross 1 - what usually follows his Jab?
+- Stamina: you 26/28, him 16/28 - every card costs stamina; the judges have it 0-0.
+His load this combination: 0 planned + 0 strain = 0 / line 24.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): Five cards are coming. The clinch holds 80% and stops all of them, which is worth a holding warning. A block covers only the right hook, and a roll works just 5 | The failed clinch didn't bring a warning, so it still holds 80%. He opens with a hook-heavy combination again, and the clinch stops every card while a block sto | I've been warned for holding, so another clinch costs a point. Three of his four punches thrown were hooks, so stepping back to Mid at 64% makes most of this co
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Jab; it hits 77%, crit 9%
+2) Block high [cost 1] - stops his Jab 88%; it hits 77%, crit 9%
+3) Block low [cost 1] - does not stop a Jab; it hits 77%, crit 9%
+4) Slip [cost 1] - stops his Jab 54%; it hits 77%, crit 9%
+5) Roll [cost 1] - does not stop a Jab; it hits 77%, crit 19% (you move INTO it: +2 damage)
+6) Step back [cost 1] - gets away 64% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 71%, crit 12%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 71%, crit 12%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 61%, crit 17%, damage 6 (crit 11); his punches meet no defence
+10) Trade: Left Hook [cost 2] - your Left Hook: hit 67%, crit 22%, damage 8 (crit 15); his punches meet no defence
+11) Trade: Right Hook [cost 2] - your Right Hook: hit 67%, crit 22%, damage 8 (crit 15); his punches meet no defence
+12) Trade: Left Body Hook [cost 2] - your Left Body Hook: hit 69%, crit 22%, damage 6 (crit 11); his punches meet no defence
+13) Clinch [cost 2] - holds 60%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

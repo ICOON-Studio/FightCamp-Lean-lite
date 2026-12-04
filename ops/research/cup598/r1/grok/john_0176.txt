@@ -1,0 +1,16 @@
+Bout b5: John tg00 v Tempo. Round 3 of 3, exchange 1 of 10. The judges: 17-20.
+Range: Mid. John tg00 has the lead.
+You - John tg00: head 51/122, body 61/65, stamina 28/28, guard 6/6, HEAD HURT.
+Him - Tempo: head 62/122, body 61/65, stamina 17/28, guard 6/6.
+YOUR MOVE (corner): pick one of the 3 actions.
+What just happened: Tempo's corner: his legs, +4 stamina
+Think about now:
+- Between rounds your corner fixes ONE thing. Your lowest now: head at 42%. Fix what he is aiming at, or what you will need next round.
+- Stamina: you 28/28, him 17/28 - every card costs stamina; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 17-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): My head is hurt at 51, so a crit means another knockdown. A third clinch risks a penalty after the warning, so covering up is the cheap, safe choice while he's  | From Mid, a step back takes me to Long, where none of his punches reach. That's 64% against a 54% slip, with my hurt head at stake. | With my head hurt, his cross carries a 24% crit and a knockdown risk. Block high stops it 88%, and at 3 stamina his one follow-up card is weak.
+YOUR MOVES:
+1) Corner: legs [cost 0] - +0 stamina
+2) Corner: body [cost 0] - +4 body, and +1 stamina an exchange for 5 exchanges
+3) Corner: head [cost 0] - +5 head
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

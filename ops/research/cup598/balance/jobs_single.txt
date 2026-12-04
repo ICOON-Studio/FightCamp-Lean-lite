@@ -1,0 +1,6 @@
+node proto/twohands/tools/cup598/c2/fight4_sim.mjs n=20 seed=41 level=1 lines=0 tune=clinchAfter1:1 > ops/research/cup598/balance/onlyA_L1_s41.txt 2>&1
+node proto/twohands/tools/cup598/c2/fight4_sim.mjs n=20 seed=42 level=1 lines=0 tune=clinchAfter1:1 > ops/research/cup598/balance/onlyA_L1_s42.txt 2>&1
+node proto/twohands/tools/cup598/c2/fight4_sim.mjs n=20 seed=41 level=1 lines=0 tune=critMax:35 > ops/research/cup598/balance/onlyB_L1_s41.txt 2>&1
+node proto/twohands/tools/cup598/c2/fight4_sim.mjs n=20 seed=42 level=1 lines=0 tune=critMax:35 > ops/research/cup598/balance/onlyB_L1_s42.txt 2>&1
+node proto/twohands/tools/cup598/c2/fight4_sim.mjs n=20 seed=41 level=1 lines=0 tune=gasBreath:3 > ops/research/cup598/balance/onlyC_L1_s41.txt 2>&1
+node proto/twohands/tools/cup598/c2/fight4_sim.mjs n=20 seed=42 level=1 lines=0 tune=gasBreath:3 > ops/research/cup598/balance/onlyC_L1_s42.txt 2>&1

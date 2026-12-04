@@ -1,0 +1,57 @@
+Bout b3: John tfy0 v Tempo. Round 1 of 3, exchange 8 of 10. The judges: 0-0.
+Range: Close. John tfy0 has the lead.
+You - John tfy0: head 86/124, body 64/67, stamina 20/28, guard 6/6.
+Him - Tempo: head 110/122, body 52/65, stamina 1/28, guard 6/6.
+YOUR MOVE (lead): pick one of the 41 actions.
+What just happened: Tempo leads: Left Hook / John tfy0 answers: Trade, Left Body Hook / Tempo's Left Hook: CRIT (rolled 14 under crit 32% (+15 Left Hook, +6 Timing, -4 his Chin, +15 he is punching) - 14 to the head) / John tfy0's Left Body Hook: CRIT (rolled 22 under crit 46% (+15 Left Body Hook, +3 Timing, -2 his Chin, +30 body work) - 13 to the body - it takes 3 stamina) / John tfy0 has the lead (the critical hit) / John tfy0 leads: Left Body Hook and 1 more / Tempo answers: Block low / John tfy0's Left Body Hook: BLOCKED (his block 91%: rolled 28) / John tfy0's Overhand: HIT (rolled 47 under 56% - 12 to the head) / John tfy0 has the lead (a clean punch landed)
+Think about now:
+- Range Close. From here you reach with Jab, Body Jab, Cross, Left Hook, Overhand, Uppercut, Left Body Hook.
+- You lead: he sees only your FIRST punch and how many cards follow, then answers. Best single punch now: Uppercut - hit 60%, crit 21%, damage 12 (crit 26).
+- Tempo has answered 2 times: Slip 1, Block low 1 - open with a punch his favourite answer does not stop.
+- Stamina: you 20/28, him 1/28 - every card costs stamina; HE is tired: push now; the judges have it 0-0.
+Match rule: your opener must match his last punch, Left Hook (HEAD or HOOK); a match by both is a clean counter.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): His body jab crit me and two cards are still coming. Covering up costs one stamina and blunts them, and I'll save the clinch so I don't get a holding warning. | It's one left hook from a man at 3 stamina. My left body hook matches it as a hook, hits 66% and crits 46%, so it's the time to push. | The body hook matches his hook, he slips rather than rolls, and it crits 46% into a body that's down to 52. The overhand behind it then has a 31% crit chance wh
+YOUR MOVES:
+1) Take a breath (+4 stamina) [cost 0]
+2) Step back (no punch) [cost 1]
+3) Jab [cost 1] - Jab@Close hit 68% crit 6% dmg 4(7)
+4) Cross [cost 2] - Cross@Close hit 58% crit 11% dmg 7(13)
+5) Left Hook [cost 2] - Left Hook@Close hit 64% crit 16% dmg 9(17)
+6) Overhand [cost 3] - Overhand@Close hit 56% crit 21% dmg 12(26)
+7) Uppercut [cost 3] - Uppercut@Close hit 60% crit 21% dmg 12(26)
+8) Left Body Hook [cost 2] - Left Body Hook@Close hit 66% crit 46% dmg 7(13)
+9) Jab, Step back [cost 2] - Jab@Close hit 68% crit 6% dmg 4(7)
+10) Cross, Step back [cost 3] - Cross@Close hit 58% crit 11% dmg 7(13)
+11) Left Hook, Step back [cost 3] - Left Hook@Close hit 64% crit 16% dmg 9(17)
+12) Overhand, Step back [cost 4] - Overhand@Close hit 56% crit 21% dmg 12(26)
+13) Uppercut, Step back [cost 4] - Uppercut@Close hit 60% crit 21% dmg 12(26)
+14) Left Body Hook, Step back [cost 3] - Left Body Hook@Close hit 66% crit 46% dmg 7(13)
+15) Jab, Body Jab [cost 2] - Jab@Close hit 68% crit 6% dmg 4(7); Body Jab@Close hit 68% crit 46% dmg 3(5)
+16) Jab, Cross [cost 3] - Jab@Close hit 68% crit 6% dmg 4(7); Cross@Close hit 58% crit 21% dmg 7(13)
+17) Jab, Left Hook [cost 3] - Jab@Close hit 68% crit 6% dmg 4(7); Left Hook@Close hit 64% crit 26% dmg 9(17)
+18) Jab, Overhand [cost 4] - Jab@Close hit 68% crit 6% dmg 4(7); Overhand@Close hit 56% crit 31% dmg 12(26)
+19) Jab, Uppercut [cost 4] - Jab@Close hit 68% crit 6% dmg 4(7); Uppercut@Close hit 60% crit 31% dmg 12(26)
+20) Cross, Jab [cost 3] - Cross@Close hit 58% crit 11% dmg 7(13); Jab@Close hit 68% crit 6% dmg 4(7)
+21) Cross, Body Jab [cost 3] - Cross@Close hit 58% crit 11% dmg 7(13); Body Jab@Close hit 68% crit 36% dmg 3(5)
+22) Cross, Left Hook [cost 4] - Cross@Close hit 58% crit 11% dmg 7(13); Left Hook@Close hit 64% crit 16% dmg 9(17)
+23) Cross, Overhand [cost 5] - Cross@Close hit 58% crit 11% dmg 7(13); Overhand@Close hit 56% crit 21% dmg 12(26)
+24) Cross, Uppercut [cost 5] - Cross@Close hit 58% crit 11% dmg 7(13); Uppercut@Close hit 60% crit 21% dmg 12(26)
+25) Left Hook, Jab [cost 3] - Left Hook@Close hit 64% crit 16% dmg 9(17); Jab@Close hit 68% crit 6% dmg 4(7)
+26) Left Hook, Cross [cost 4] - Left Hook@Close hit 64% crit 16% dmg 9(17); Cross@Close hit 58% crit 11% dmg 7(13)
+27) Left Hook, Overhand [cost 5] - Left Hook@Close hit 64% crit 16% dmg 9(17); Overhand@Close hit 56% crit 21% dmg 12(26)
+28) Left Hook, Uppercut [cost 5] - Left Hook@Close hit 64% crit 16% dmg 9(17); Uppercut@Close hit 60% crit 21% dmg 12(26)
+29) Left Hook, Left Body Hook [cost 4] - Left Hook@Close hit 64% crit 16% dmg 9(17); Left Body Hook@Close hit 66% crit 46% dmg 7(13)
+30) Overhand, Jab [cost 4] - Overhand@Close hit 56% crit 21% dmg 12(26); Jab@Close hit 68% crit 6% dmg 4(7)
+31) Overhand, Cross [cost 5] - Overhand@Close hit 56% crit 21% dmg 12(26); Cross@Close hit 58% crit 11% dmg 7(13)
+32) Overhand, Left Hook [cost 5] - Overhand@Close hit 56% crit 21% dmg 12(26); Left Hook@Close hit 64% crit 16% dmg 9(17)
+33) Overhand, Uppercut [cost 6] - Overhand@Close hit 56% crit 21% dmg 12(26); Uppercut@Close hit 60% crit 21% dmg 12(26)
+34) Overhand, Left Body Hook [cost 5] - Overhand@Close hit 56% crit 21% dmg 12(26); Left Body Hook@Close hit 66% crit 46% dmg 7(13)
+35) Uppercut, Jab [cost 4] - Uppercut@Close hit 60% crit 21% dmg 12(26); Jab@Close hit 68% crit 6% dmg 4(7)
+36) Uppercut, Cross [cost 5] - Uppercut@Close hit 60% crit 21% dmg 12(26); Cross@Close hit 58% crit 11% dmg 7(13)
+37) Uppercut, Left Hook [cost 5] - Uppercut@Close hit 60% crit 21% dmg 12(26); Left Hook@Close hit 64% crit 16% dmg 9(17)
+38) Uppercut, Overhand [cost 6] - Uppercut@Close hit 60% crit 21% dmg 12(26); Overhand@Close hit 56% crit 21% dmg 12(26)
+39) Left Body Hook, Body Jab [cost 3] - Left Body Hook@Close hit 66% crit 46% dmg 7(13); Body Jab@Close hit 68% crit 36% dmg 3(5)
+40) Left Body Hook, Left Hook [cost 4] - Left Body Hook@Close hit 66% crit 46% dmg 7(13); Left Hook@Close hit 64% crit 26% dmg 9(17)
+41) Left Body Hook, Overhand [cost 5] - Left Body Hook@Close hit 66% crit 46% dmg 7(13); Overhand@Close hit 56% crit 31% dmg 12(26)
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

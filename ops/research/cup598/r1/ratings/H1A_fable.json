@@ -1,0 +1,27 @@
+{
+ "fun": 6,
+ "mechanics": 6,
+ "depth": 4,
+ "clarity": 5,
+ "fifth_axis": "reads beat dice",
+ "fifth": 5,
+ "lowest": "depth",
+ "changes": [
+  "Make the matching block cost more or wear down across a combination. At 88% for 1 stamina, blocking the area shown is automatic, so hiding the first punch creates almost no real guess.",
+  "Let the answerer commit a second answer (or a high/low split) against the follow-up cards. As it stands, body jab then head hook beats a low block every time, and the only counters are clinch or step back.",
+  "Rein in the catch-all escapes: an 80% clinch smothers whole combinations and a step back to Long voids three punches. Make each escape weaker against certain openers so the leader can punish a predictable escape."
+ ],
+ "moment": {
+  "bout": "r1_H1A_opus_v_fable",
+  "lines": "#5-#45",
+  "what": "I led body jab then hook upstairs about eight times running. He kept blocking low at 88%, stopped the 2-damage jab and ate the hook, and I took the round 17-0 on points. Seeing the area solves the first punch but not the punches behind it, so one lead pattern dominated without any reading on my part."
+ },
+ "summary": "The exchanges feel like boxing and the crit windows produce exciting swings, such as the triple-crit knockout in the first bout. But with only the area hidden, the answer reduces to block the area shown, clinch or step back, leads settle into one repeatable pattern, and stacked crit rolls decide more than reads do, with scoring (ring generalship, a +0 corner, knockouts with no knockdowns) hard to follow.",
+ "seat": "fable",
+ "v": "H1A",
+ "bouts": [
+  "r1_H1A_fable_h1",
+  "r1_H1A_fable_h2",
+  "r1_H1A_opus_v_fable"
+ ]
+}

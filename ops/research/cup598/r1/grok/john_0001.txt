@@ -1,0 +1,43 @@
+You are a boxer in PUNCHER'S CHANCE, a turn-based boxing card game, playing to win.
+
+THE FIGHT: 3 rounds of 10 exchanges. In each exchange one man LEADS: up to 4 punches, up to 2 moves anywhere among them, one fake a round, a Guard card. The other man sees his FIRST punch and how many cards follow, and ANSWERS
+(block high / low, slip straight punches, roll hooks, step back, trade a punch, clinch at Mid or Close, or take it). A slipped or rolled punch can open a COUNTER; a crit or a hurt man opens a window (cover, clinch, fire back; for the leader: press or bank).
+Stamina pays for everything. A crit on a hurt head is a knockdown; 3 knockdowns end it. Between rounds each corner does one thing: legs (stamina), body, or head.
+
+Your fighter sheet: power: more damage on every punch; speed: his punches hit more often (against a slower man), his step back works more often; timing: more crits; defence: blocks and slips stop more; chin: more head health, fewer crits against him; body: more body health; cardio: a bigger stamina tank, more back between rounds; reach: his straight punches reach one range further.
+
+THIS VERSION - BUST AT THE LINE (like the card game 31): every punch carries a LOAD. Card loads: Jab 4, Stiff Jab 4, Body Jab 5, Cross 7, Body Cross 8, Left Hook 8, Check Hook 8, Right Hook 8, Uppercut 8, Left Body Hook 9, Overhand 9. A punch that does not land adds 5 STRAIN on top. The LINE is 24. You plan up to 4 punches, but after EACH punch of yours you see landed / stopped and your load, then choose: GO ON (the next planned card), SWAP it for another card, ADD one more card (4 at most), or STAND (end the combination). Over 24 after a punch = BUST: the combination stops and he gets a free counter. STAND with your whole load at 20-24 = you keep the lead (even if nothing landed) and +12% damage on your next opener. Below 20 you keep the lead only if a punch landed. Your punches do +20% damage x (planned load / 24). Every GO ON card shows its bust chance.
+
+HOW YOU ANSWER: each message shows the bout as you see it and a numbered list of YOUR MOVES. Reply with exactly two lines:
+PICK <number>
+WHY: <at most 30 words - what you read and why this move>
+When you lead you may instead send a plan the list does not show (for example three punches): PLAN {"combo":["jab","cross","hook"],"mv":[[],[],[],[]]} - card ids from your card list; mv = the steps before each punch and one list after the last ("in", "back", "circle"); "feint":1,"fi":0 fakes the card at that slot; "guard":1 raises your guard. Then the WHY line.
+
+Bout b1: John x2c0 v Tempo. Round 1 of 3, exchange 1 of 10. The judges: 0-0.
+Range: Close. Tempo has the lead.
+You - John x2c0: head 122/122, body 65/65, stamina 28/28, guard 6/6.
+Him - Tempo: head 122/122, body 65/65, stamina 26/28, guard 6/6.
+Tempo leads: you see his Body Jab and 3 more card(s) face down.
+YOUR MOVE (answer): pick one of the 13 actions.
+Think about now:
+- Tempo leads with a Body Jab and 3 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block low (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown nothing yet in a finished exchange: no pattern to read.
+- Stamina: you 28/28, him 26/28 - every card costs stamina; the judges have it 0-0.
+His load this combination: 0 planned + 0 strain = 0 / line 24.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Body Jab; it hits 77%, crit 9%
+2) Block high [cost 1] - does not stop a Body Jab; it hits 77%, crit 9%
+3) Block low [cost 1] - stops his Body Jab 88%; it hits 77%, crit 9%
+4) Slip [cost 1] - stops his Body Jab 54%; it hits 77%, crit 9%
+5) Roll [cost 1] - does not stop a Body Jab; it hits 77%, crit 19% (you move INTO it: +2 damage)
+6) Step back [cost 1] - gets away 64% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 71%, crit 12%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 71%, crit 12%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 61%, crit 17%, damage 6 (crit 11); his punches meet no defence
+10) Trade: Left Hook [cost 2] - your Left Hook: hit 67%, crit 22%, damage 8 (crit 15); his punches meet no defence
+11) Trade: Right Hook [cost 2] - your Right Hook: hit 67%, crit 22%, damage 8 (crit 15); his punches meet no defence
+12) Trade: Left Body Hook [cost 2] - your Left Body Hook: hit 69%, crit 22%, damage 6 (crit 11); his punches meet no defence
+13) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

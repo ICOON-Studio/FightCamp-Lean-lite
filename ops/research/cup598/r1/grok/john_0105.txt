@@ -1,0 +1,20 @@
+Bout b3: John tfy0 v Tempo. Round 3 of 3, exchange 4 of 10. The judges: 18-20.
+Range: Close. John tfy0 has the lead.
+You - John tfy0: head 54/124, body 50/67, stamina 18/28, guard 6/6, HEAD HURT.
+Him - Tempo: head 35/122, body 52/65, stamina 9/28, guard 0/6, HEAD HURT, GUARD BROKEN.
+YOUR MOVE (react): pick one of the 7 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Jab and 1 more / John tfy0 answers: Block high / Tempo's Jab was a FEINT: John tfy0 did not bite / John tfy0 counters / John tfy0's Jab: CRIT (rolled 23 under crit 31% (+5 Jab, +3 Timing, -2 his Chin, +15 counter, +10 he is hurt) - 8 to the head) / John tfy0 has the lead (the critical hit)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Press: Uppercut, Press: Overhand, Press: Left Hook, Press: Cross, Press: Left Body Hook, Press: Jab, Bank it. Best punch: Press: Jab (hit 58%, crit 36%).
+- Stamina: you 18/28, him 9/28 - every card costs stamina; his head is HURT: a crit to the head now is a knockdown; YOUR head is hurt: a crit on you is a knockdown, so defend first; his guard is broken: blocks do not save him; the judges have it 18-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): I'm hurt and already warned for holding, so the clinch is only 60%. Block high stops his jab 88% with a full guard, and I'll chase the knockdown once I get the  | A free counter on his hurt head that crits 31% is a real knockdown chance for 1 stamina. The body jab crit wouldn't drop him. | That's two head shots that each crit 31% on his hurt head, and either one is a knockdown. Neither can be slipped, which is his favourite answer, and I have 26 s
+YOUR MOVES:
+1) Press: Uppercut [cost 4] - hit 50%, crit 50%, damage 14 (crit 30)
+2) Press: Overhand [cost 4] - hit 46%, crit 46%, damage 14 (crit 30)
+3) Press: Left Hook [cost 3] - hit 54%, crit 46%, damage 10 (crit 19)
+4) Press: Cross [cost 3] - hit 48%, crit 41%, damage 8 (crit 15)
+5) Press: Left Body Hook [cost 3] - hit 56%, crit 56%, damage 8 (crit 15)
+6) Press: Jab [cost 2] - hit 58%, crit 36%, damage 5 (crit 8)
+7) Bank it [cost 0] - +1 stamina, the exchange ends
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

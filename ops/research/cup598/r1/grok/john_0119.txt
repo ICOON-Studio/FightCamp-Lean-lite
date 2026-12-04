@@ -1,0 +1,22 @@
+Bout b4: John tfz0 v Tempo. Round 1 of 3, exchange 5 of 10. The judges: 0-0.
+Range: Close. Tempo has the lead.
+You - John tfz0: head 110/122, body 65/65, stamina 24/31, guard 6/6.
+Him - Tempo: head 115/122, body 65/65, stamina 16/28, guard 5/6.
+Tempo leads: you see his Right Hook and 2 more card(s) face down.
+YOUR MOVE (react): pick one of the 8 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Cross and 2 more / John tfz0 answers: Slip / Tempo's Cross: SLIPPED (his slip 54%: rolled 43) / John tfz0 counters / John tfz0's Left Hook: HIT (rolled 44 under 70% - 7 to the head) / John tfz0 has the lead (made him miss and countered) / John tfz0 leads: Jab and 1 more / Tempo answers: Block high / John tfz0's Jab: BLOCKED (his block 91%: rolled 43) / John tfz0's Left Hook: BLOCKED (his block 91%: rolled 20) / Tempo has the lead (every punch was stopped)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Counter: Left Hook, Counter: Check Hook, Counter: Cross, Counter: Body Cross, Counter: Jab, Counter: Stiff Jab, Counter: Body Jab, Stay. Best punch: Counter: Jab (hit 74%, crit 24%).
+- Stamina: you 24/31, him 16/28 - every card costs stamina; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): The slip worked and the counter needs no match. The left hook lands 70% with a 34% crit chance for the most damage, and a crit could hurt him early. | The jab matches his cross by head and straight as a clean counter. The left hook follows by head, landing 70% with a 29% crit, and two landing pins him. | Rolling the hook mirrors the slip that worked on his cross. It works 54%, and a roll that makes him miss gives me a free counter and the lead back.
+YOUR MOVES:
+1) Counter: Left Hook [cost 2] - hit 70%, crit 34%, damage 7 (crit 12)
+2) Counter: Check Hook [cost 2] - hit 70%, crit 34%, damage 6 (crit 11)
+3) Counter: Cross [cost 2] - hit 64%, crit 29%, damage 5 (crit 9)
+4) Counter: Body Cross [cost 2] - hit 64%, crit 29%, damage 4 (crit 7)
+5) Counter: Jab [cost 1] - hit 74%, crit 24%, damage 3 (crit 5)
+6) Counter: Stiff Jab [cost 1] - hit 70%, crit 24%, damage 3 (crit 5)
+7) Counter: Body Jab [cost 1] - hit 74%, crit 24%, damage 2 (crit 3)
+8) Stay [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

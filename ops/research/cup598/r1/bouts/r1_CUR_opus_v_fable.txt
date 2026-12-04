@@ -1,0 +1,257 @@
+opus = Opus wcw0 (press) v fable = Fable wcw1 (out)
+#0 Fable wcw1 leads: Jab and 1 more
+      [opus chose Block high] It's an opening jab with one card behind it and I have no read on him yet. A high block stops 88% for 1 stamina, the safe, efficient answer.
+#1 Opus wcw0 answers: Block high
+#2 Fable wcw1's Jab: BLOCKED (his block 88%: rolled 16)
+#3 Fable wcw1's Check Hook: BLOCKED (his block 88%: rolled 36)
+#4 Opus wcw0 walks through it - Close
+#5 Opus wcw0 has the lead (every punch was stopped)
+      [opus chose Left Body Hook, Uppercut] At Close, the body hook has a high crit chance and draws a low block. That opens the uppercut upstairs at 31% crit. Five stamina is affordable early.
+#6 Opus wcw0 leads: Left Body Hook and 1 more
+      [fable chose Block low] The body hook lands 66% with a 46% crit chance if unanswered. Block low stops it 88% for 1 stamina, the best stop on offer with no read yet.
+#7 Fable wcw1 answers: Block low
+#8 Opus wcw0's Left Body Hook: BLOCKED (his block 88%: rolled 15)
+#9 Opus wcw0's Uppercut: MISS (rolled 95 over 60%)
+#10 Fable wcw1 has the lead (a missed heavy punch)
+      [fable chose Body Jab, Left Hook] He blocked high against my jab opener. A body jab first draws a low block or lands under a high one, then the left hook goes upstairs at 27% crit.
+#11 Fable wcw1 leads: Body Jab and 1 more
+      [opus chose Block low] His Body Jab aims low, and a low block stops it 88% for 1 stamina. It's early with even scores and I'm behind on stamina, so I won't gamble on trades.
+#12 Opus wcw0 answers: Block low
+#13 Fable wcw1's Body Jab: BLOCKED (his block 88%: rolled 46)
+#14 Fable wcw1's Left Hook: MISS (rolled 97 over 76%)
+#15 Opus wcw0 has the lead (every punch was stopped)
+      [opus chose Jab, Uppercut] His only answer so far is a low block, so I open high with a cheap jab. It sets up a 31% crit uppercut for 4 stamina, which I can afford.
+#16 Opus wcw0 leads: Jab and 1 more
+      [fable chose Block high] The jab is all I can see, and block high stops it 88% for 1 stamina. It likely covers a head follow-up too, and stopping everything wins back the lead.
+#17 Fable wcw1 answers: Block high
+#18 Opus wcw0's Jab: BLOCKED (his block 88%: rolled 33)
+#19 Opus wcw0's Uppercut: BLOCKED (his block 88%: rolled 1)
+#20 Fable wcw1 has the lead (every punch was stopped)
+      [fable chose Body Jab, Left Hook, Check Hook] He blocks to match my first punch. Body jab draws the low block again, then two hooks go upstairs over it; last time the hook only missed on a 97.
+#21 Fable wcw1 leads: Body Jab and 2 more
+      [opus chose Clinch] He shows a Body Jab with two cards behind it, and last time a Left Hook followed. A low block leaves the head open. A clinch stops the whole three-card combo 80% for 2 stamina.
+#22 Opus wcw0 answers: Clinch
+#23 Opus wcw0 ties him up (rolled 2 under 80%): the referee breaks them at Mid
+#24 Fable wcw1 has the lead (he keeps it)
+      [fable chose Body Jab, Check Hook] He blocks to match my first punch and clinched the three-card lead. A body jab plus one should draw the low block, then the check hook goes upstairs at 27% crit.
+#25 Fable wcw1 leads: Body Jab and 1 more
+      [opus chose Block low] It's only a two-card combo now, so a cheap low block stops the Body Jab 88% for 1 stamina. I'll save stamina rather than clinch again while I trail on gas.
+#26 Opus wcw0 answers: Block low
+#27 Fable wcw1's Body Jab: BLOCKED (his block 88%: rolled 16)
+#28 Fable wcw1's Check Hook: MISS (rolled 77 over 76%)
+#29 Opus wcw0 walks through it - Close
+#30 Opus wcw0 has the lead (every punch was stopped)
+      [opus chose Left Body Hook, Uppercut] He has blocked low and high once each. Opening with the body hook (46% crit) invites a low block, which leaves the head open for a 31% crit uppercut. I can afford 5 stamina.
+#31 Opus wcw0 leads: Left Body Hook and 1 more
+      [fable chose Clinch] Body hook first, likely an uppercut upstairs behind it. Block low only covers the first; a clinch smothers both at 80% and kills his close-range work.
+#32 Fable wcw1 answers: Clinch
+#33 Fable wcw1 ties him up (rolled 10 under 80%): the referee breaks them at Mid
+#34 Opus wcw0 has the lead (he keeps it)
+      [opus chose Body Jab, Overhand] He blocks by level. A cheap Body Jab invites a low block, which leaves his head open for the Overhand at a 31% crit chance. Costs 4 of my 21 stamina.
+#35 Opus wcw0 leads: Body Jab and 1 more
+      [fable chose Step back] Body jab hides a second punch, likely upstairs. Block low only covers the first; stepping back at 67% can make both fall short and may win me the lead.
+#36 Fable wcw1 steps back (rolled 54 under 67%) - Long
+#37 Opus wcw0's Body Jab: FALLS SHORT
+#38 Opus wcw0's Overhand: FALLS SHORT
+#39 Fable wcw1 has the lead (a missed heavy punch)
+      [fable chose Body Jab, Cross, Jab] He blocks to match my first punch and can't clinch at Long. Body jab draws the low block, then cross and jab go upstairs with the level-change crit bonus.
+#40 Fable wcw1 leads: Body Jab and 2 more
+      [opus chose Block low] Block low stops the Body Jab 88% for just 1 stamina. I trail on gas, so I take the cheap sure stop and save stamina for leading late in the round.
+#41 Opus wcw0 answers: Block low
+#42 Fable wcw1's Body Jab: BLOCKED (his block 88%: rolled 26)
+#43 Fable wcw1's Cross: HIT (rolled 25 under 80% - 5 to the head)
+#44 Fable wcw1's Jab: HIT (rolled 80 under 90% - 3 to the head)
+#45 Opus wcw0 walks through it - Mid
+#46 Fable wcw1 has the lead (a clean punch landed)
+      [fable chose Body Jab, Check Hook, Cross] He matches his block to my first punch. Body jab draws the low block, then check hook and cross go upstairs with the level-change crit bonus; round ends, stamina recovers.
+#47 Fable wcw1 leads: Body Jab and 2 more
+      [opus chose Clinch] Last time Body Jab led into Cross and Jab, which landed 8 to my head despite the low block. A clinch at Mid holds 80% and stops the whole combo for 2 stamina before the bell.
+#48 Opus wcw0 answers: Clinch
+#49 Fable wcw1's Body Jab: CRIT (rolled 5 under crit 7% (+5 Body Jab, +6 Timing, -4 his Chin) - 3 to the body)
+      [opus chose Fire back: Overhand] It's the last exchange of the round and I trail on damage. The Overhand has the best expected damage and crit chance, and the corner's rest refills the 3 stamina.
+#50 Opus wcw0 fires back
+#51 Fable wcw1's Check Hook: HIT (rolled 73 under 76% - 6 to the head)
+#52 Opus wcw0's Overhand: MISS (rolled 83 over 56%)
+#53 Fable wcw1's Cross: HIT (rolled 65 under 80% - 5 to the head)
+#54 Fable wcw1 has the lead (the critical hit)
+#55 END OF ROUND 1: Fable wcw1 10-9 on points (points 0 v 9 | ring 0-3 | aggression 0-5) - cards 9-10
+      [opus chose Corner: body] My head at 85% is not in danger yet. Body tops off to full, and +5 stamina over five exchanges funds the aggression I need, since I trail 9-10.
+#56 Opus wcw0's corner: his body, +3
+      [fable chose Corner: body] Head and body are full. Body corner gives +1 stamina per exchange for five exchanges, worth more than a single point from legs as I spend on combos.
+#57 Fable wcw1's corner: his body, +0
+      [fable chose Body Jab, Check Hook, Cross] He matches his block to my first punch. Body jab should draw the low block, then check hook and cross go upstairs with the level-change crit bonus.
+#58 Fable wcw1 leads: Body Jab and 2 more
+      [opus chose Clinch] Last time his Body Jab set up Cross and Jab to the head, which beat my low block. A clinch at Mid holds 80% and smothers all three cards for 2 stamina.
+#59 Opus wcw0 answers: Clinch
+#60 Fable wcw1's Body Jab: HIT (rolled 78 under 90% - 2 to the body)
+#61 Opus wcw0 ties him up (rolled 46 under 80%): the referee breaks them at Mid
+#62 Fable wcw1 has the lead (he keeps it)
+      [fable chose Body Jab, Check Hook] He matches his block to my first punch; body jab draws the low block, then the check hook goes upstairs at 27% crit. Two cards limits loss if he clinches.
+#63 Fable wcw1 leads: Body Jab and 1 more
+      [opus chose Trade: Overhand] Only two cards, and his Body Jab is light. I'm behind 9-10 and full on stamina, so trading the Overhand (about 8 expected damage, 21% crit) outscores just defending.
+#64 Opus wcw0 answers: Trade, Overhand
+#65 Fable wcw1's Body Jab: HIT (rolled 58 under 90% - 2 to the body)
+#66 Fable wcw1's Check Hook: HIT (rolled 62 under 76% - 6 to the head)
+#67 Opus wcw0's Overhand: HIT (rolled 24 under 56% - 12 to the head)
+#68 Fable wcw1 has the lead (a clean punch landed)
+      [fable chose Body Jab, Check Hook, Body Cross] He matches his block to my first punch. Body jab draws the low block, then check hook upstairs and body cross downstairs both carry the level-change crit bonus; stamina is plentiful.
+#69 Fable wcw1 leads: Body Jab and 2 more
+      [opus chose Clinch] Three cards this time, so trading leaves his follow-ups (Check Hook, Cross) landing on no defence. The clinch holds 80% and smothers all three for 2 stamina.
+#70 Opus wcw0 answers: Clinch
+#71 Fable wcw1's Body Jab: HIT (rolled 11 under 90% - 2 to the body)
+#72 Opus wcw0 cannot tie him up (rolled 86 over 80%)
+#73 Fable wcw1's Check Hook: HIT (rolled 55 under 76% - 6 to the head)
+#74 Fable wcw1's Body Cross: CRIT (rolled 11 under crit 12% (+10 Body Cross, +6 Timing, -4 his Chin) - 7 to the body)
+      [fable chose Press: Check Hook] Window is open and stamina is healthy at 25. Check hook gives the best damage per stamina and the highest crit chance, building the head lead on the cards.
+#75 Fable wcw1 presses
+#76 Fable wcw1's Check Hook: HIT (rolled 69 under 76% - 6 to the head)
+#77 Fable wcw1 has the lead (the critical hit)
+      [fable chose Body Jab, Check Hook, Body Cross] He blocks low or clinches off the body jab; check hook upstairs then body cross downstairs both get level-change crit bonuses. It just worked, and stamina is fine.
+#78 Fable wcw1 leads: Body Jab and 2 more
+      [opus chose Clinch] Body Jab with two more cards again usually sets up a Check Hook and a Cross. Last clinch failing was the 20% bad luck; holding him still smothers all three for 2 stamina.
+#79 Opus wcw0 answers: Clinch
+#80 Fable wcw1's Body Jab: HIT (rolled 51 under 90% - 2 to the body)
+#81 Opus wcw0 cannot tie him up (rolled 82 over 80%)
+#82 Fable wcw1's Check Hook: HIT (rolled 29 under 76% - 6 to the head)
+#83 Fable wcw1's Body Cross: HIT (rolled 53 under 80% - 4 to the body)
+#84 Fable wcw1 has the lead (a clean punch landed)
+      [fable chose Body Jab, Check Hook, Body Cross] He clinches or blocks low off the body jab; the check hook upstairs and body cross downstairs both get level-change crit bonuses. It just landed, and stamina can afford it.
+#85 Fable wcw1 leads: Body Jab and 2 more
+      [opus chose Clinch] His Body Jab with two cards behind it keeps setting up a Check Hook and a Body Cross. The clinch holds 80% and smothers all three for 2 stamina, which I can afford.
+#86 Opus wcw0 answers: Clinch
+#87 Fable wcw1's Body Jab: HIT (rolled 53 under 90% - 2 to the body)
+#88 Opus wcw0 ties him up (rolled 51 under 80%): the referee breaks them at Mid
+#89 the referee warns Opus wcw0 for holding
+#90 Fable wcw1 has the lead (he keeps it)
+      [fable chose Check Hook, Jab] He clinches most leads, so only the first punch usually counts. Open with the Check Hook for best damage and crit, then a cheap, accurate Jab if he doesn't hold.
+#91 Fable wcw1 leads: Check Hook and 1 more
+      [opus chose Block high] The Check Hook is his favourite follow-up. A high block stops it 88% for 1 stamina. After the holding warning the clinch only holds 60%, so I won't risk it.
+#92 Opus wcw0 answers: Block high
+#93 Fable wcw1's Check Hook: BLOCKED (his block 88%: rolled 79)
+#94 Fable wcw1's Jab: BLOCKED (his block 88%: rolled 7)
+#95 Opus wcw0 walks through it - Close
+#96 Opus wcw0 has the lead (every punch was stopped)
+      [opus chose Left Body Hook, Uppercut, Left Hook] I'm behind 9-10 with full stamina while he's at 19. The body hook opens well with a 46% crit, and lands up to set up the uppercut's 31% crit. The hook adds pressure upstairs.
+#97 Opus wcw0 leads: Left Body Hook and 2 more
+      [fable chose Clinch] Body hook likely sets up his overhand or uppercut upstairs. Block low only stops the first punch; a clinch at 80% smothers all three and protects my lead.
+#98 Fable wcw1 answers: Clinch
+#99 Fable wcw1 ties him up (rolled 44 under 80%): the referee breaks them at Mid
+#100 Opus wcw0 has the lead (he keeps it)
+      [opus chose Body Jab, Cross, Overhand] I'm behind with full stamina and he's at 21. Opening with the body jab (46% crit) builds crit chance for the cross and overhand. His clinches cost him stamina he can't spare.
+#101 Opus wcw0 leads: Body Jab and 2 more
+      [fable chose Clinch] Body Jab likely sets up his overhand or uppercut upstairs. Block low stops only the first punch; an 80% clinch smothers all three and protects my 10-9 lead.
+#102 Fable wcw1 answers: Clinch
+#103 Opus wcw0's Body Jab: MISS (rolled 92 over 78%)
+#104 Fable wcw1 cannot tie him up (rolled 92 over 80%)
+#105 Opus wcw0's Cross: MISS (rolled 96 over 68%)
+#106 Opus wcw0's Overhand: HIT (rolled 25 under 56% - 12 to the head)
+#107 Opus wcw0 has the lead (a clean punch landed)
+      [opus chose Body Jab, Cross, Overhand] He keeps clinching or blocking, and the last clinch failed. A body jab opener builds crit chance for the cross and overhand. I'm behind 9-10 with stamina to spend.
+#108 Opus wcw0 leads: Body Jab and 2 more
+      [fable chose Clinch] Body Jab likely sets up cross and overhand upstairs. Block low stops only the first punch; an 80% clinch smothers all three and protects my 10-9 lead.
+#109 Fable wcw1 answers: Clinch
+#110 Opus wcw0's Body Jab: CRIT (rolled 2 under crit 46% (+5 Body Jab, +3 Timing, -2 his Chin, +10 at full reach, +30 body work) - 5 to the body - it takes 3 stamina)
+      [fable chose Cover up] His Body Jab has been setting up the cross and overhand upstairs; his punches hurt more than my counter would. Covering is cheap, saves stamina and protects my 10-9 lead.
+#111 Fable wcw1 covers up
+#112 Opus wcw0's Cross: BLOCKED (his block 78%: rolled 6)
+#113 Opus wcw0's Overhand: BLOCKED (his block 78%: rolled 33 - HIS GUARD BREAKS)
+#114 Opus wcw0 has the lead (the critical hit)
+      [opus chose Body Jab, Cross, Overhand] Last exchange of the round, his guard just broke and his clinches keep failing. Body Jab's 46% crit sets up the cross and overhand. Stamina refills between rounds.
+#115 Opus wcw0 leads: Body Jab and 2 more
+      [fable chose Clinch] Last exchange of the round; his Body Jab sets up the cross and overhand upstairs. An 80% clinch smothers all three, where Block low only stops the first.
+#116 Fable wcw1 answers: Clinch
+#117 Opus wcw0's Body Jab: CRIT (rolled 29 under crit 46% (+5 Body Jab, +3 Timing, -2 his Chin, +10 at full reach, +30 body work) - 5 to the body - it takes 3 stamina)
+      [fable chose Cover up] His Body Jab keeps setting up the cross and overhand upstairs, which hurt more than my 5-damage counter. Covering is cheap, blocked both last time, and saves stamina.
+#118 Fable wcw1 covers up
+#119 Opus wcw0's Cross: BLOCKED (his block 78%: rolled 48)
+#120 Opus wcw0's Overhand: BLOCKED (his block 78%: rolled 36 - HIS GUARD BREAKS)
+#121 Opus wcw0 has the lead (the critical hit)
+#122 END OF ROUND 2: Fable wcw1 10-9 on points (points 10 v 18 | ring 0-1 | aggression 3-11) - cards 18-20
+      [opus chose Corner: body] Body is my lowest at 69%. Option 2 gives +5 body and +5 stamina over five exchanges, more than legs' +4. I trail 18-20, so I need fuel to push the body-jab pressure all round.
+#123 Opus wcw0's corner: his body, +5
+      [fable chose Corner: body] Body gives +5 body plus about 5 stamina spread over five exchanges, which beats legs' flat +4. He keeps jabbing my body, and I'm ahead on the cards.
+#124 Fable wcw1's corner: his body, +5
+      [opus chose Body Jab, Overhand] I trail 18-20 and need a big round. He mostly clinches. The cheap Body Jab opener makes clinching less tempting, and it raises the Overhand's crit to 31% for real damage.
+#125 Opus wcw0 leads: Body Jab and 1 more
+      [fable chose Clinch] His Body Jab usually sets up a cross or overhand upstairs. Clinch at 80% smothers both punches, where Block low only stops the first. I'm ahead on the cards.
+#126 Fable wcw1 answers: Clinch
+#127 Opus wcw0's Body Jab: HIT (rolled 53 under 78% - 3 to the body)
+#128 Fable wcw1 ties him up (rolled 7 under 80%): the referee breaks them at Mid
+#129 Opus wcw0 has the lead (he keeps it)
+      [opus chose Overhand, Body Jab] He clinches two times in three, which only lets my first punch land. So I open with the Overhand for 12 damage. The cheap Body Jab follow-up scores if he blocks instead.
+#130 Opus wcw0 leads: Overhand and 1 more
+      [fable chose Block high] Overhand is his biggest shot; Block high stops it 88% for 1 stamina and also covers a cross behind it. Last clinch still let his first punch land. Protecting my lead.
+#131 Fable wcw1 answers: Block high
+#132 Opus wcw0's Overhand: MISS (his block 88%: rolled 89, it comes through; rolled 71 over 56%)
+#133 Opus wcw0's Body Jab: CRIT (rolled 15 under crit 46% (+5 Body Jab, +3 Timing, -2 his Chin, +10 at full reach, +30 body work) - 5 to the body - it takes 3 stamina)
+      [opus chose Press: Overhand] I trail 18-20 and need damage. The Overhand gives the best expected damage, about 9 for 4 stamina, which is also the best return per point. At 18 stamina I can afford it.
+#134 Opus wcw0 presses
+#135 Opus wcw0's Overhand: HIT (rolled 44 under 56% - 12 to the head)
+#136 Opus wcw0 has the lead (the critical hit)
+      [opus chose Overhand, Body Jab] He clinches most of the time, so the first punch matters most. The Overhand leads for 12. The Body Jab's 46% crit can let me press again if he blocks high, and it costs only 4 stamina.
+#137 Opus wcw0 leads: Overhand and 1 more
+      [fable chose Block high] Overhand is his biggest shot and Block high stops it 88% for 1 stamina. The follow-up is likely a light Body Jab, which I can absorb while ahead on the cards.
+#138 Fable wcw1 answers: Block high
+#139 Opus wcw0's Overhand: HIT (his block 88%: rolled 95, it comes through; rolled 41 under 56% - 12 to the head)
+#140 Opus wcw0's Body Jab: CRIT (rolled 35 under crit 46% (+5 Body Jab, +3 Timing, -2 his Chin, +10 at full reach, +30 body work) - 5 to the body - it takes 3 stamina)
+      [opus chose Press: Overhand] I'm behind on the cards, so I need damage now. Pressing with the Overhand gives the most expected damage per stamina point (~11 for 4), and a crit could turn the round.
+#141 Opus wcw0 presses
+#142 Opus wcw0's Overhand: CRIT (rolled 19 under crit 41% (+20 Overhand, +3 Timing, -2 his Chin, +10 after the body punch, +10 the press) - 26 to the head - Fable wcw1's head is HURT)
+#143 Fable wcw1 is rocked but his chin holds (rolled 58 under 72%)
+#144 Opus wcw0 has the lead (the critical hit)
+      [opus chose Overhand, Body Jab] He has blocked high on the Overhand lead twice. The Body Jab behind it crits 46%, and pressing with the Overhand makes a head crit, and a knockdown on his hurt head, likely.
+#145 Opus wcw0 leads: Overhand and 1 more
+      [fable chose Step back] Head hurt; Block high leaves his Body Jab crit and the pressed Overhand open. Stepping out to Far (67%) should make both punches fall short and burn his low stamina.
+#146 Fable wcw1 is caught stepping back (rolled 90 over 67%)
+#147 Opus wcw0's Overhand: HIT (rolled 46 under 56% - 12 to the head)
+#148 Opus wcw0's Body Jab: MISS (rolled 96 over 78%)
+#149 Opus wcw0 has the lead (a clean punch landed)
+      [opus chose Overhand, Body Jab] He keeps blocking high or stepping back against the Overhand lead. A Body Jab crit (46%) lets me press with an Overhand for a knockdown on his hurt head. That costs 7 of my 8 stamina.
+#150 Opus wcw0 leads: Overhand and 1 more
+      [fable chose Step back] Head hurt; Block high still leaves his Body Jab crit and the pressed Overhand open. Stepping out at 67% makes both fall short and drains his 8 stamina.
+#151 Fable wcw1 steps back (rolled 20 under 67%) - Long
+#152 Opus wcw0's Overhand: FALLS SHORT
+#153 Opus wcw0's Body Jab: FALLS SHORT
+#154 Fable wcw1 has the lead (a missed heavy punch)
+      [fable chose Jab, Cross, Stiff Jab] At Long my reach lands straights while his Overhand and Body Jab fall short. Three straights score, keep the lead, and he's too gassed at 6 stamina to answer.
+#155 Fable wcw1 leads: Jab and 2 more
+      [opus chose Block high] His Jab leads and I have little stamina, so the 88% high block for 1 is the cheapest safe stop. I'll save stamina to go for the knockdown when I get the lead back.
+#156 Opus wcw0 answers: Block high
+#157 Fable wcw1's Jab: BLOCKED (his block 88%: rolled 20)
+#158 Fable wcw1's Cross: BLOCKED (his block 88%: rolled 82)
+#159 Fable wcw1's Stiff Jab: BLOCKED (his block 88%: rolled 87)
+#160 Opus wcw0 walks through it - Mid
+#161 Opus wcw0 has the lead (every punch was stopped)
+      [opus chose Body Jab, Overhand] He's hurt and I trail on the cards, so I need a knockdown. A Body Jab lead invites a low block, and the Overhand behind it carries a 41% crit.
+#162 Opus wcw0 leads: Body Jab and 1 more
+      [fable chose Clinch] Head hurt and ahead on the cards; his hidden card is likely the Overhand. Clinch holds 80% and smothers both punches, better than a 67% step back.
+#163 Fable wcw1 answers: Clinch
+#164 Opus wcw0's Body Jab: HIT (rolled 75 under 78% - 3 to the body)
+#165 Fable wcw1 cannot tie him up (rolled 96 over 80%)
+#166 Opus wcw0's Overhand: CRIT (rolled 20 under crit 41% (+20 Overhand, +3 Timing, -2 his Chin, +10 after the body punch, +10 he is hurt) - 26 to the head)
+#167 Fable wcw1 is rocked but his chin holds (rolled 10 under 72%)
+      [opus chose Press: Jab] His head is hurt, so a head crit is a knockdown, and I trail 18-20. The Jab has about the same knockdown odds as the Cross, costs less and leaves me 1 stamina.
+#168 Opus wcw0 presses
+#169 Opus wcw0's Jab: CRIT (rolled 18 under crit 46% (+5 Jab, +3 Timing, -2 his Chin, +10 at full reach, +10 after the body punch, +10 he is hurt, +10 the press) - 7 to the head)
+#170 Opus wcw0 has the lead (the critical hit)
+      [opus chose Body Jab, Jab] He's hurt on 11 head, so any head crit is a knockdown. The Body Jab opener sets up a 36% Jab crit, beating the Cross's 31%, for the same 2 stamina.
+#171 Opus wcw0 leads: Body Jab and 1 more
+      [fable chose Block high] Only my head matters now. He has 2 stamina, so the hidden card is likely a cheap head shot; Block high stops it 88%, and he can't afford a press.
+#172 Fable wcw1 answers: Block high
+#173 Opus wcw0's Body Jab: CRIT (rolled 34 under crit 46% (+5 Body Jab, +3 Timing, -2 his Chin, +10 at full reach, +30 body work) - 5 to the body - it takes 3 stamina)
+      [fable chose Cover up] Head at 11 and hurt, ahead on the cards. He's nearly out of stamina; covering up protects the head from his hidden shot more cheaply than a clinch that just failed.
+#174 Fable wcw1 covers up
+#175 Opus wcw0's Jab: HIT (his block 78%: rolled 100, it comes through; rolled 58 under 63% - 4 to the head)
+#176 Opus wcw0 has the lead (the critical hit)
+      [opus chose Jab] His head is hurt and down to 7, so a Jab crit (7 damage) is a knockdown. With 1 stamina this is my one real shot to swing the 18-20 cards.
+#177 Opus wcw0 leads: Jab
+      [fable chose Block high] He has 1 stamina, so it's a lone Jab at my hurt head. Block high stops it 88%, the best odds available, and a full stop hands me the lead.
+#178 Fable wcw1 answers: Block high
+#179 Opus wcw0's Jab: BLOCKED (his block 88%: rolled 59)
+#180 Fable wcw1 has the lead (every punch was stopped)
+      [fable chose Step back (no punch)] Last exchange, ahead 20-18, head at 7 and hurt. Only a knockdown can cost me the fight, so I throw nothing he can trade into and step out of range.
+#181 Fable wcw1 steps back - Long
+#182 Opus wcw0 has the lead (he threw nothing)
+#183 END OF ROUND 3: Opus wcw0 10-9 on points (points 28 v 0 | ring 0-1 | aggression 12-0) - cards 28-29
+#184 Fable wcw1 wins by the judges
+RESULT: {"winner":1,"name":"Fable wcw1","how":"the judges","score":[28,29],"kds":[0,0]}

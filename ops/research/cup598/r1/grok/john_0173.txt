@@ -1,0 +1,20 @@
+Bout b5: John tg00 v Tempo. Round 2 of 3, exchange 8 of 10. The judges: 9-10.
+Range: Mid. Tempo has the lead.
+You - John tg00: head 51/122, body 61/65, stamina 22/28, guard 6/6, HEAD HURT.
+Him - Tempo: head 62/122, body 61/65, stamina 8/28, guard 6/6.
+Tempo leads: you see his Body Jab and 2 more card(s) face down.
+YOUR MOVE (react): pick one of the 6 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Cross and 2 more / John tg00 answers: Clinch / John tg00 ties him up (rolled 71 under 80%): the referee breaks them at Mid / the referee warns John tg00 for holding / Tempo has the lead (he keeps it)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Cover up, Clinch, Fire back: Cross, Fire back: Jab, Fire back: Body Jab, Take it. Best punch: Fire back: Jab (hit 81%, crit 22%).
+- Stamina: you 22/28, him 8/28 - every card costs stamina; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): His slip let both punches through last time, and the cross only missed on a 98. The body jab still matches both ways and gives the cross its 37% crit. | My head is hurt, so any crit drops me again. A clinch holding at 80% stops all three cards, while block high covers only the cross and leaves two face-down punc | I'm one hit from hurt again, and his follow-ups at Close are likely hooks. Stepping back gets away 64%, and his hooks can't reach me at Mid.
+YOUR MOVES:
+1) Cover up [cost 1]
+2) Clinch [cost 2]
+3) Fire back: Cross [cost 2] - hit 71%, crit 27%, damage 6 (crit 11)
+4) Fire back: Jab [cost 1] - hit 81%, crit 22%, damage 3 (crit 5)
+5) Fire back: Body Jab [cost 1] - hit 81%, crit 22%, damage 2 (crit 3)
+6) Take it [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

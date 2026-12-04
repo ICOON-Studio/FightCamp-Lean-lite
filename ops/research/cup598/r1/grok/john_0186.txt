@@ -1,0 +1,21 @@
+Bout b5: John tg00 v Tempo. Round 3 of 3, exchange 8 of 10. The judges: 17-20.
+Range: Close. Tempo has the lead.
+You - John tg00: head 53/122, body 55/65, stamina 19/28, guard 6/6, HEAD HURT.
+Him - Tempo: head 30/122, body 61/65, stamina 2/28, guard 6/6, HEAD HURT.
+Tempo leads: you see his Left Body Hook and 1 more card(s) face down.
+YOUR MOVE (react): pick one of the 7 actions.
+What just happened: Tempo leads: Left Body Hook and 1 more / John tg00 answers: Clinch / John tg00 ties him up (rolled 76 under 80%): the referee breaks them at Mid / the referee warns John tg00 for holding / Tempo has the lead (he keeps it)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Counter: Left Hook, Counter: Right Hook, Counter: Cross, Counter: Left Body Hook, Counter: Jab, Counter: Body Jab, Stay. Best punch: Counter: Jab (hit 71%, crit 42%).
+- Stamina: you 19/28, him 2/28 - every card costs stamina; HE is tired: push now; his head is HURT: a crit to the head now is a knockdown; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 17-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): Block high stopped both head shots last time at 88%. He's at 7 stamina and this combination drains him, so a tired man next exchange gives me +10 crit on his hu | Block low stops only the body hook, and his next head punch would carry +10 crit. The clinch stops both 80% while his stamina runs dry, leaving him tired for my | I'm too far behind to win on points, so I need a knockdown. A roll that works stops the body hook 54% and opens a counter, with big crit odds on his hurt, nearl
+YOUR MOVES:
+1) Counter: Left Hook [cost 2] - hit 67%, crit 52%, damage 8 (crit 15)
+2) Counter: Right Hook [cost 2] - hit 67%, crit 52%, damage 8 (crit 15)
+3) Counter: Cross [cost 2] - hit 61%, crit 47%, damage 6 (crit 11)
+4) Counter: Left Body Hook [cost 2] - hit 69%, crit 42%, damage 6 (crit 11)
+5) Counter: Jab [cost 1] - hit 71%, crit 42%, damage 3 (crit 5)
+6) Counter: Body Jab [cost 1] - hit 71%, crit 32%, damage 2 (crit 3)
+7) Stay [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

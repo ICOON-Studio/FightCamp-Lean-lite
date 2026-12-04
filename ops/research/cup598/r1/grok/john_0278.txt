@@ -1,0 +1,21 @@
+Bout b8: John x2c0 v Tempo. Round 1 of 3, exchange 7 of 10. The judges: 0-0.
+Range: Close. Tempo has the lead.
+You - John x2c0: head 67/122, body 65/65, stamina 25/28, guard 6/6.
+Him - Tempo: head 107/122, body 65/65, stamina 10/28, guard 6/6.
+Tempo leads: you see his Jab and 3 more card(s) face down.
+YOUR MOVE (react): pick one of the 7 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Left Hook and 2 more / John x2c0 steps back (rolled 31 under 64%) - Mid / Tempo's Left Hook: FALLS SHORT / Tempo goes on: Jab / Tempo's Jab: HIT (rolled 29 under 87% - 3 to the head) / Tempo's Cross: CRIT (rolled 29 under crit 34% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach, +10 behind the jab) - 13 to the head) / Tempo has the lead (the critical hit)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Counter: Jab, Counter: Body Jab, Counter: Cross, Counter: Left Hook, Counter: Right Hook, Counter: Left Body Hook, Stay. Best punch: Counter: Jab (hit 71%, crit 32%).
+- Stamina: you 25/28, him 10/28 - every card costs stamina; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): The failed clinch didn't bring a warning, so it still holds 80%. He opens with a hook-heavy combination again, and the clinch stops every card while a block sto | I've been warned for holding, so another clinch costs a point. Three of his four punches thrown were hooks, so stepping back to Mid at 64% makes most of this co | His jab and cross still reach Mid, so stepping back doesn't help. A slip works 54%, adds 5 strain to his load and opens a counter at +20 crit, my way to take th
+YOUR MOVES:
+1) Counter: Jab [cost 1] - hit 71%, crit 32%, damage 3 (crit 5)
+2) Counter: Body Jab [cost 1] - hit 71%, crit 32%, damage 2 (crit 3)
+3) Counter: Cross [cost 2] - hit 61%, crit 37%, damage 6 (crit 11)
+4) Counter: Left Hook [cost 2] - hit 67%, crit 42%, damage 8 (crit 15)
+5) Counter: Right Hook [cost 2] - hit 67%, crit 42%, damage 8 (crit 15)
+6) Counter: Left Body Hook [cost 2] - hit 69%, crit 42%, damage 6 (crit 11)
+7) Stay [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

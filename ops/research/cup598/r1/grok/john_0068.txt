@@ -1,0 +1,17 @@
+Bout b2: John ze00 v Tempo. Round 3 of 3, exchange 4 of 10. The judges: 18-20.
+Range: Close. Tempo has the lead.
+You - John ze00: head 78/122, body 43/65, stamina 25/28, guard 6/6.
+Him - Tempo: head 65/122, body 51/65, stamina 5/28, guard 6/6.
+Tempo leads: you see his Left Hook and 2 more card(s) face down.
+YOUR MOVE (react): pick one of the 3 actions.
+What just happened: Tempo leads: Body Jab and 2 more / John ze00 answers: Trade, Cross / Tempo's Body Jab: HIT (rolled 71 under 87% - 2 to the body) / John ze00's Cross: HIT (rolled 29 under 71% - 6 to the head) / it stops Tempo's combination / Tempo has the lead (a clean punch landed)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Cover up, Clinch, Take it.
+- Stamina: you 25/28, him 5/28 - every card costs stamina; the judges have it 18-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): Three punches are loaded and I need to stop all of them. The last clinch failed on a 98, but it still holds 80% and I have no warning yet. | I'm behind 18-20 and need to land damage. His body jab only does small damage, and my cross trade hits 71% with a 27% crit chance while he's low on stamina. | Last exchange, my trade landed and stopped his combination. A right hook trade hits 67% for 8 damage with a 22% crit chance, and I need damage to catch up.
+YOUR MOVES:
+1) Cover up [cost 1]
+2) Clinch [cost 2]
+3) Take it [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

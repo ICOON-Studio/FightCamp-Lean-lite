@@ -1,0 +1,60 @@
+Bout b8: John x2c0 v Tempo. Round 1 of 3, exchange 3 of 10. The judges: 0-0.
+Range: Close. John x2c0 has the lead.
+You - John x2c0: head 122/122, body 65/65, stamina 26/28, guard 6/6.
+Him - Tempo: head 107/122, body 65/65, stamina 26/28, guard 6/6.
+YOUR MOVE (lead): pick one of the 44 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Jab and 2 more, his guard up / John x2c0 answers: Slip / Tempo's Jab: SLIPPED (his slip 54%: rolled 53) / John x2c0 counters / John x2c0's Left Hook: CRIT (rolled 30 under crit 42% (+15 Left Hook, +9 Timing, -2 his Chin, +20 counter) - 15 to the head) / John x2c0 has the lead (the critical hit)
+Think about now:
+- Range Close. From here you reach with Jab, Body Jab, Cross, Left Hook, Right Hook, Left Body Hook.
+- You lead: he sees only your FIRST punch and how many cards follow, then answers. Best single punch now: Left Hook - hit 67%, crit 22%, damage 8 (crit 15).
+- Tempo has not answered yet: no habit to read, so test him.
+- Stamina: you 26/28, him 26/28 - every card costs stamina; the judges have it 0-0.
+Card loads: Jab 4, Stiff Jab 4, Body Jab 5, Cross 7, Body Cross 8, Left Hook 8, Check Hook 8, Right Hook 8, Uppercut 8, Left Body Hook 9, Overhand 9.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): Four cards are coming, and this round's first clinch holds 80% and stops all of them. A block low only stops the body jab and lets the other three through. | Last bout I never took the lead by blocking. A slip that works opens a counter, and this fighter's hooks hit for 8. | The slip worked. A left hook counter has a 42% crit chance and the best expected damage, about 7.3, so I'll make him pay right away.
+YOUR MOVES:
+1) Take a breath (+4 stamina) [cost 0]
+2) Step back (no punch) [cost 1]
+3) Jab [cost 1] - Jab@Close hit 71% crit 12% dmg 3(5)
+4) Body Jab [cost 1] - Body Jab@Close hit 71% crit 12% dmg 2(3)
+5) Cross [cost 2] - Cross@Close hit 61% crit 17% dmg 6(11)
+6) Left Hook [cost 2] - Left Hook@Close hit 67% crit 22% dmg 8(15)
+7) Right Hook [cost 2] - Right Hook@Close hit 67% crit 22% dmg 8(15)
+8) Left Body Hook [cost 2] - Left Body Hook@Close hit 69% crit 22% dmg 6(11)
+9) Jab, Step back [cost 2] - Jab@Close hit 71% crit 12% dmg 3(5)
+10) Body Jab, Step back [cost 2] - Body Jab@Close hit 71% crit 12% dmg 2(3)
+11) Cross, Step back [cost 3] - Cross@Close hit 61% crit 17% dmg 6(11)
+12) Left Hook, Step back [cost 3] - Left Hook@Close hit 67% crit 22% dmg 8(15)
+13) Right Hook, Step back [cost 3] - Right Hook@Close hit 67% crit 22% dmg 8(15)
+14) Left Body Hook, Step back [cost 3] - Left Body Hook@Close hit 69% crit 22% dmg 6(11)
+15) Jab, Body Jab [cost 2] - Jab@Close hit 71% crit 12% dmg 3(5); Body Jab@Close hit 71% crit 22% dmg 2(3)
+16) Jab, Cross [cost 3] - Jab@Close hit 71% crit 12% dmg 3(5); Cross@Close hit 61% crit 27% dmg 6(11)
+17) Jab, Left Hook [cost 3] - Jab@Close hit 71% crit 12% dmg 3(5); Left Hook@Close hit 67% crit 32% dmg 8(15)
+18) Jab, Right Hook [cost 3] - Jab@Close hit 71% crit 12% dmg 3(5); Right Hook@Close hit 67% crit 32% dmg 8(15)
+19) Jab, Left Body Hook [cost 3] - Jab@Close hit 71% crit 12% dmg 3(5); Left Body Hook@Close hit 69% crit 32% dmg 6(11)
+20) Body Jab, Jab [cost 2] - Body Jab@Close hit 71% crit 12% dmg 2(3); Jab@Close hit 71% crit 22% dmg 3(5)
+21) Body Jab, Cross [cost 3] - Body Jab@Close hit 71% crit 12% dmg 2(3); Cross@Close hit 61% crit 27% dmg 6(11)
+22) Body Jab, Left Hook [cost 3] - Body Jab@Close hit 71% crit 12% dmg 2(3); Left Hook@Close hit 67% crit 32% dmg 8(15)
+23) Body Jab, Right Hook [cost 3] - Body Jab@Close hit 71% crit 12% dmg 2(3); Right Hook@Close hit 67% crit 32% dmg 8(15)
+24) Body Jab, Left Body Hook [cost 3] - Body Jab@Close hit 71% crit 12% dmg 2(3); Left Body Hook@Close hit 69% crit 22% dmg 6(11)
+25) Cross, Jab [cost 3] - Cross@Close hit 61% crit 17% dmg 6(11); Jab@Close hit 71% crit 12% dmg 3(5)
+26) Cross, Body Jab [cost 3] - Cross@Close hit 61% crit 17% dmg 6(11); Body Jab@Close hit 71% crit 12% dmg 2(3)
+27) Cross, Left Hook [cost 4] - Cross@Close hit 61% crit 17% dmg 6(11); Left Hook@Close hit 67% crit 22% dmg 8(15)
+28) Cross, Right Hook [cost 4] - Cross@Close hit 61% crit 17% dmg 6(11); Right Hook@Close hit 67% crit 22% dmg 8(15)
+29) Cross, Left Body Hook [cost 4] - Cross@Close hit 61% crit 17% dmg 6(11); Left Body Hook@Close hit 69% crit 22% dmg 6(11)
+30) Left Hook, Jab [cost 3] - Left Hook@Close hit 67% crit 22% dmg 8(15); Jab@Close hit 71% crit 12% dmg 3(5)
+31) Left Hook, Body Jab [cost 3] - Left Hook@Close hit 67% crit 22% dmg 8(15); Body Jab@Close hit 71% crit 12% dmg 2(3)
+32) Left Hook, Cross [cost 4] - Left Hook@Close hit 67% crit 22% dmg 8(15); Cross@Close hit 61% crit 17% dmg 6(11)
+33) Left Hook, Right Hook [cost 4] - Left Hook@Close hit 67% crit 22% dmg 8(15); Right Hook@Close hit 67% crit 22% dmg 8(15)
+34) Left Hook, Left Body Hook [cost 4] - Left Hook@Close hit 67% crit 22% dmg 8(15); Left Body Hook@Close hit 69% crit 22% dmg 6(11)
+35) Right Hook, Jab [cost 3] - Right Hook@Close hit 67% crit 22% dmg 8(15); Jab@Close hit 71% crit 12% dmg 3(5)
+36) Right Hook, Body Jab [cost 3] - Right Hook@Close hit 67% crit 22% dmg 8(15); Body Jab@Close hit 71% crit 12% dmg 2(3)
+37) Right Hook, Cross [cost 4] - Right Hook@Close hit 67% crit 22% dmg 8(15); Cross@Close hit 61% crit 17% dmg 6(11)
+38) Right Hook, Left Hook [cost 4] - Right Hook@Close hit 67% crit 22% dmg 8(15); Left Hook@Close hit 67% crit 22% dmg 8(15)
+39) Right Hook, Left Body Hook [cost 4] - Right Hook@Close hit 67% crit 22% dmg 8(15); Left Body Hook@Close hit 69% crit 22% dmg 6(11)
+40) Left Body Hook, Jab [cost 3] - Left Body Hook@Close hit 69% crit 22% dmg 6(11); Jab@Close hit 71% crit 22% dmg 3(5)
+41) Left Body Hook, Body Jab [cost 3] - Left Body Hook@Close hit 69% crit 22% dmg 6(11); Body Jab@Close hit 71% crit 12% dmg 2(3)
+42) Left Body Hook, Cross [cost 4] - Left Body Hook@Close hit 69% crit 22% dmg 6(11); Cross@Close hit 61% crit 27% dmg 6(11)
+43) Left Body Hook, Left Hook [cost 4] - Left Body Hook@Close hit 69% crit 22% dmg 6(11); Left Hook@Close hit 67% crit 32% dmg 8(15)
+44) Left Body Hook, Right Hook [cost 4] - Left Body Hook@Close hit 69% crit 22% dmg 6(11); Right Hook@Close hit 67% crit 32% dmg 8(15)
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

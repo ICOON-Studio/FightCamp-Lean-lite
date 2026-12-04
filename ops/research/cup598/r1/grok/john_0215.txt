@@ -1,0 +1,20 @@
+Bout b6: John x2a0 v Tempo. Round 2 of 3, exchange 4 of 10. The judges: 9-10.
+Range: Close. John x2a0 has the lead.
+You - John x2a0: head 96/124, body 58/67, stamina 17/28, guard 6/6.
+Him - Tempo: head 93/122, body 60/65, stamina 18/28, guard 4/6.
+YOUR MOVE (react): pick one of the 6 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Body Jab and 2 more / John x2a0 answers: Slip / Tempo's Body Jab: SLIPPED (his slip 54%: rolled 5) / John x2a0 counters / John x2a0's Left Hook: MISS (rolled 91 over 64%) / John x2a0 has the lead (made him miss and countered) / John x2a0 leads: Jab and 1 more / Tempo answers: Slip / John x2a0's Jab: HIT (his slip 58%: rolled 77, it comes through; rolled 64 under 68% - 4 to the head) / John x2a0's Uppercut: HIT (rolled 35 under 60% - 13 to the head) / John x2a0 goes on: Cross / John x2a0's Cross: MISS (his slip 58%: rolled 64, it comes through; rolled 85 over 58%) / John x2a0 STANDS at 24 / 24 - near the line: he keeps the lead, +12% on his next opener / John x2a0 has the lead (a clean punch landed)
+Think about now:
+- A window is open: something just went wrong for one man. Options: go, go, go, go, go, stand. Best punch: go (hit 68%, crit 6%).
+- Stamina: you 17/28, him 18/28 - every card costs stamina; the judges have it 9-10 against you.
+Your load this combination: 13 planned + 5 strain = 18 / line 24.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): I'm exactly at 24, so anything more busts. Standing keeps the lead and adds +12% to my next opener. | His favourite answer is the slip, which only stops straights. Opening with the left hook carries my +12% bonus, and the uppercut behind it brings the load to a  | The body jab has no bust risk. It puts me at 18 and keeps the lead if it lands, or 23 if it misses. The 36% crit beats the jab, and his guard is down to 4.
+YOUR MOVES:
+1) ADD one more: Jab (load 4, BUST 94%) [cost 1] - hit 68%, crit 6%, damage 4 (crit 7)
+2) ADD one more: Cross (load 7, BUST 100%) [cost 2] - hit 58%, crit 11%, damage 7 (crit 13)
+3) ADD one more: Overhand (load 9, BUST 100%) [cost 3] - hit 56%, crit 21%, damage 12 (crit 26)
+4) ADD one more: Uppercut (load 8, BUST 100%) [cost 3] - hit 60%, crit 21%, damage 12 (crit 26)
+5) ADD one more: Left Body Hook (load 9, BUST 100%) [cost 2] - hit 66%, crit 46%, damage 7 (crit 13)
+6) STAND [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

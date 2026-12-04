@@ -1,0 +1,27 @@
+{
+ "fun": 6,
+ "mechanics": 6,
+ "depth": 6,
+ "clarity": 7,
+ "fifth_axis": "tension of each read",
+ "fifth": 5,
+ "lowest": "tension of each read",
+ "changes": [
+  "Make running out of stamina a real cost: below about 5 stamina, cap the fighter at one card and force a breath or a clinch. Lone 1-stamina jabs that invite free trades should not be the gassed fighter's default, so give the bot a recovery choice.",
+  "Rebalance the defaults. Clinch smothers a whole 3-card combo at 80% for 2 stamina, and block high costs 1 at 88%, so most answers are automatic. Scale clinch odds down with each hidden card, or let follow-up punches land partly, so the reveal of the first card matters more.",
+  "Tone down stacked crit bonuses: +30 body work plus press, hurt and no-stamina bonuses push a Body Jab to 46% and hooks to 59%. Bring hurt-state knockdowns back from crit-fishing toward damage and positioning."
+ ],
+ "moment": {
+  "bout": "r1_CUR_opus_h1",
+  "lines": "#25-#49",
+  "what": "The house bot spent its whole tank in four exchanges. It then spent the rest of the round throwing lone 1-stamina jabs, which I answered with a free trade uppercut each time until a crit turned the fight. The stamina economy and the AI's pacing create a degenerate loop in which the reading game disappears."
+ },
+ "summary": "The structure is clean and the logs are transparent: lead and answer with one visible card, counter windows, and a press-or-bank choice all read well. In practice a few dominant answers (block high, clinch, trade against a gassed man) and stacked crit bonuses flatten the reads, so many exchanges feel decided before they start.",
+ "seat": "opus",
+ "v": "CUR",
+ "bouts": [
+  "r1_CUR_opus_h1",
+  "r1_CUR_opus_h2",
+  "r1_CUR_opus_v_fable"
+ ]
+}

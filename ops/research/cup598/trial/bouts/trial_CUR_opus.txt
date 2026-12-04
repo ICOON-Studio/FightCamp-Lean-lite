@@ -1,0 +1,214 @@
+opus = Opus trial_CUR_opus0 (press) v HOUSE BOT = Tempo (counter)
+#0 Tempo steps in - Close
+#1 Tempo leads: Right Hook and 2 more
+      [opus chose Block high] Right Hook leads at Close. Block high stops it 88% for 1 stamina. It's early and level, so I'll take the cheap high-percentage defence and save stamina.
+#2 Opus trial_CUR_opus0 answers: Block high
+#3 Tempo's Right Hook: BLOCKED (his block 88%: rolled 58)
+#4 Tempo's Cross was a FEINT: Opus trial_CUR_opus0 did not bite
+      [opus chose Counter: Jab] The block opened a counter window. The head jab has the higher expected damage (about 3.1 vs 2.7) for 1 stamina, and head damage builds toward knockdowns.
+#5 Opus trial_CUR_opus0 counters
+#6 Opus trial_CUR_opus0's Jab: HIT (rolled 24 under 68% - 4 to the head)
+#7 Opus trial_CUR_opus0 has the lead (made him miss and countered)
+      [opus chose Left Body Hook, Uppercut] Stamina is nearly full, so I'
+#8 Opus trial_CUR_opus0 leads: Left Body Hook and 1 more
+#9 Tempo answers: Roll
+#10 Opus trial_CUR_opus0's Left Body Hook: CRIT (his roll 58%: rolled 61, it comes through; rolled 38 under crit 46% (+15 Left Body Hook, +3 Timing, -2 his Chin, +30 body work) - 13 to the body - it takes 3 stamina)
+#11 Tempo fires back
+#12 Tempo's Left Hook: HIT (rolled 60 under 76% - 8 to the head)
+#13 it stops Opus trial_CUR_opus0's combination
+#14 Opus trial_CUR_opus0 has the lead (the critical hit)
+      [opus chose Left Body Hook, Uppercut] His body is already worn and the body hook crits 46%. The body work sets up the uppercut at 31% crit, and he can't roll an uppercut. I have stamina to spend.
+#15 Opus trial_CUR_opus0 leads: Left Body Hook and 1 more
+#16 Tempo answers: Roll
+#17 Opus trial_CUR_opus0's Left Body Hook: CRIT (his roll 58%: rolled 78, it comes through; rolled 14 under crit 46% (+15 Left Body Hook, +3 Timing, -2 his Chin, +30 body work) - 13 to the body - it takes 3 stamina)
+#18 Tempo fires back
+#19 Tempo's Right Hook: MISS (rolled 92 over 76%)
+#20 Opus trial_CUR_opus0's Uppercut: MISS (rolled 92 over 60%)
+#21 Opus trial_CUR_opus0 has the lead (the critical hit)
+      [opus chose Left Body Hook, Uppercut] He has rolled my body hook twice and it crit through both times at 46%. His body is down to 39. Following with the uppercut (31% crit) punishes the roll, and he cannot ro
+#22 Opus trial_CUR_opus0 leads: Left Body Hook and 1 more
+#23 Tempo answers: Roll
+#24 Opus trial_CUR_opus0's Left Body Hook: MISS (his roll 58%: rolled 69, it comes through; rolled 85 over 66%)
+#25 Opus trial_CUR_opus0's Uppercut: MISS (rolled 71 over 60%)
+#26 Tempo has the lead (a missed heavy punch)
+#27 Tempo leads: Cross and 2 more
+      [opus chose Block high] His Cross is the visible punch, and Block high stops it 88% for 1 stamina. That keeps my head safe and my stamina for the body attack. Trading would let all three of his punches land.
+#28 Opus trial_CUR_opus0 answers: Block high
+#29 Tempo's Cross: BLOCKED (his block 88%: rolled 14)
+#30 Tempo's Right Hook: BLOCKED (his block 88%: rolled 27)
+#31 Tempo's Left Hook: BLOCKED (his block 88%: rolled 59 - HIS GUARD BREAKS)
+#32 Tempo presses
+#33 Tempo's Left Hook: CRIT (rolled 15 under crit 37% (+15 Left Hook, +6 Timing, -4 his Chin, +10 guard broken, +10 the press) - 14 to the head)
+#34 Tempo has the lead (the critical hit)
+#35 Tempo leads: Body Jab and 1 more
+      [opus chose Trade: Left Body Hook] He has only 3 stamina, so the Body Jab plus one more card is a light combo. His body is worn to 39, and my body hook crits 46%. Trading now pun
+#36 Opus trial_CUR_opus0 answers: Trade, Left Body Hook
+#37 Tempo's Body Jab: HIT (rolled 64 under 65% - 2 to the body)
+#38 Tempo's Jab: MISS (rolled 88 over 65%)
+#39 Opus trial_CUR_opus0's Left Body Hook: MISS (rolled 86 over 66%)
+#40 Tempo steps back - Mid
+#41 Tempo has the lead (a clean punch landed)
+#42 Tempo leads: Body Jab
+      [opus chose Trade: Overhand] 
+#43 Opus trial_CUR_opus0 answers: Trade, Overhand
+#44 Tempo's Body Jab: CRIT (rolled 10 under crit 32% (+5 Body Jab, +6 Timing, -4 his Chin, +10 at full reach, +15 he is punching) - 3 to the body)
+#45 Opus trial_CUR_opus0's Overhand: CRIT (rolled 25 under crit 31% (+20 Overhand, +3 Timing, -2 his Chin, +10 he has no stamina) - 26 to the head)
+#46 Opus trial_CUR_opus0 has the lead (the critical hit)
+      [opus chose Body Jab, Overhand] He has 1 stamina and likes to Roll, which a Body Jab beats. The 46% body crit sets up the Overhand at 31% crit, and his 39 body is cracking.
+#47 Opus trial_CUR_opus0 leads: Body Jab and 1 more
+#48 Tempo answers: Slip
+#49 Opus trial_CUR_opus0's Body Jab: SLIPPED (his slip 53%: rolled 38)
+#50 Tempo made him miss: the combination is over
+#51 Tempo has the lead (he made him miss)
+#52 Tempo steps back - Long
+#53 Opus trial_CUR_opus0 has the lead (he threw nothing)
+      [opus chose Step in, Body Jab] He's down to 1 stamina and his body is worn to 39. A Body Jab beats his favourite Roll and crits 46%, so it's a cheap, safe way to bank the round's last exchange.
+#54 Opus trial_CUR_opus0 steps in - Mid
+#55 Opus trial_CUR_opus0 leads: Body Jab
+#56 Tempo answers: Block low
+#57 Opus trial_CUR_opus0's Body Jab: MISS (his block 86%: rolled 100, it comes through; rolled 89 over 78%)
+#58 Opus trial_CUR_opus0 has the lead (he keeps it)
+#59 END OF ROUND 1: Opus trial_CUR_opus0 10-9 on points (points 11 v 8 | ring 1-1 | aggression 2-3) - cards 10-9
+#60 Tempo's corner: his legs, +4 stamina
+      [opus chose Corner: head] My stamina is nearly full, so legs does little. My head at 82% is the knockdown risk, and he will go upstairs late. +5 head buys the most safety.
+#61 Opus trial_CUR_opus0's corner: his head, +5
+      [opus chose Body Jab, Overhand] He mostly Rolls, and a Body Jab beats that. It crits 46% on his worn 39 body, then sets up the Overhand at 31% crit. I
+#62 Opus trial_CUR_opus0 leads: Body Jab and 1 more
+#63 Tempo answers: Slip
+#64 Opus trial_CUR_opus0's Body Jab: SLIPPED (his slip 58%: rolled 19)
+#65 Tempo counters
+#66 Tempo's Cross: HIT (rolled 45 under 80% - 6 to the head)
+#67 Tempo has the lead (made him miss and countered)
+#68 Tempo leads: Body Jab and 2 more
+      [opus chose Clinch] A Body Jab with two cards behind it probably sets up his favourite hooks. Clinching holds 80% and stops all three punches. With 27 stamina, the cost of 2
+#69 Opus trial_CUR_opus0 answers: Clinch
+#70 Tempo's Body Jab: CRIT (rolled 8 under crit 17% (+5 Body Jab, +6 Timing, -4 his Chin, +10 at full reach) - 3 to the body)
+      [opus chose Fire back: Overhand] I'm fresh at 25 st
+#71 Opus trial_CUR_opus0 fires back
+#72 Tempo steps in - Close
+#73 Tempo's Left Hook: HIT (rolled 50 under 76% - 8 to the head)
+#74 Opus trial_CUR_opus0's Overhand: MISS (rolled 70 over 56%)
+#75 Tempo's Right Hook: HIT (rolled 54 under 76% - 8 to the head)
+#76 Tempo has the lead (the critical hit)
+#77 Tempo leads: Left Hook and 2 more
+      [opus chose Clinch] He has two cards behind the Left Hook, probably more hooks. A clinch holds 80% and stops all three punches. I protect my 85 head while he burns his last stamina.
+#78 Opus trial_CUR_opus0 answers: Clinch
+#79 Opus trial_CUR_opus0 cannot tie him up (rolled 91 over 80%)
+#80 Tempo's Left Hook: HIT (rolled 49 under 76% - 8 to the head)
+#81 Tempo's Left Body Hook: HIT (rolled 21 under 78% - 6 to the body)
+#82 Tempo's Jab: CRIT (rolled 10 under crit 17% (+5 Jab, +6 Timing, -4 his Chin, +10 after the body punch) - 5 to the head)
+#83 Tempo presses
+#84 Tempo's Right Hook: HIT (rolled 68 under 76% - 8 to the head)
+#85 Tempo has the lead (the critical hit)
+#86 Tempo leads: Right Hook and 1 more
+      [opus chose Clinch] He has only 3 stamina, so a cheap card follows the Right Hook.
+#87 Opus trial_CUR_opus0 answers: Clinch
+#88 Opus trial_CUR_opus0 cannot tie him up (rolled 95 over 80%)
+#89 Tempo's Right Hook: MISS (rolled 80 over 61%)
+#90 Tempo's Body Jab: CRIT (rolled 6 under crit 7% (+5 Body Jab, +6 Timing, -4 his Chin) - 3 to the body)
+#91 Tempo has the lead (the critical hit)
+#92 Tempo leads: Jab
+      [opus chose Trade: Left Body Hook] He has 1 stamina, so this lone Jab is all he can throw. I'll accept a light hit and trade the Body
+#93 Opus trial_CUR_opus0 answers: Trade, Left Body Hook
+#94 Tempo's Jab: MISS (rolled 70 over 65%)
+#95 Opus trial_CUR_opus0's Left Body Hook: MISS (rolled 77 over 66%)
+#96 Tempo has the lead (he keeps it)
+#97 Tempo leads: Body Jab
+      [opus chose Trade: Uppercut] He has 1 stamina, so this lone
+#98 Opus trial_CUR_opus0 answers: Trade, Uppercut
+#99 Tempo's Body Jab: HIT (rolled 56 under 65% - 2 to the body)
+#100 Opus trial_CUR_opus0's Uppercut: MISS (rolled 86 over 60%)
+#101 Tempo has the lead (a clean punch landed)
+#102 Tempo leads: Body Jab
+      [opus chose Trade: Uppercut] 
+#103 Opus trial_CUR_opus0 answers: Trade, Uppercut
+#104 Tempo's Body Jab: CRIT (rolled 7 under crit 22% (+5 Body Jab, +6 Timing, -4 his Chin, +15 he is punching) - 3 to the body)
+#105 Opus trial_CUR_opus0's Uppercut: HIT (rolled 47 under 60% - 12 to the head)
+#106 Tempo has the lead (the critical hit)
+#107 Tempo leads: Body Jab
+      [opus chose Trade: Uppercut] He has 1 stamina, so this lone
+#108 Opus trial_CUR_opus0 answers: Trade, Uppercut
+#109 Tempo's Body Jab: MISS (rolled 70 over 65%)
+#110 Opus trial_CUR_opus0's Uppercut: CRIT (rolled 3 under crit 31% (+20 Uppercut, +3 Timing, -2 his Chin, +10 he has no stamina) - 26 to the head - Tempo's head is HURT)
+#111 KNOCKDOWN: a crit on a hurt head - Tempo is down (his chin 72%: rolled 79)
+#112 Opus trial_CUR_opus0 has the lead (the knockdown)
+      [opus chose Body Jab, Uppercut] He's hurt with 1 stamina, so a head crit
+#113 Opus trial_CUR_opus0 leads: Body Jab and 1 more
+#114 Tempo answers: Block low
+#115 Opus trial_CUR_opus0's Body Jab: BLOCKED (his block 86%: rolled 50)
+#116 Opus trial_CUR_opus0's Uppercut: CRIT (rolled 15 under crit 31% (+20 Uppercut, +3 Timing, -2 his Chin, +10 he has no stamina) - 26 to the head)
+#117 Tempo is rocked but his chin holds (rolled 61 under 72%)
+      [opus chose Press: Uppercut] He's hurt and has no stamina, so any head crit is a knockdown. The uppercut has the best crit chance (41%) and the most damage, and costs 4 of my 9 stamina.
+#118 Opus trial_CUR_opus0 presses
+#119 Opus trial_CUR_opus0's Uppercut: HIT (rolled 48 under 60% - 12 to the head)
+#120 Opus trial_CUR_opus0 has the lead (the critical hit)
+      [opus chose Uppercut, Left Hook] FALLBACK (no valid reply)
+#121 Opus trial_CUR_opus0 leads: Uppercut and 1 more
+#122 Tempo answers: Block high
+#123 Opus trial_CUR_opus0's Uppercut: BLOCKED (his block 86%: rolled 47)
+#124 Opus trial_CUR_opus0's Left Hook: BLOCKED (his block 86%: rolled 21 - HIS GUARD BREAKS)
+#125 Tempo has the lead (every punch was stopped)
+#126 END OF ROUND 2: Opus trial_CUR_opus0 10-8 on the knockdown (points 14 v 21 | ring 0-1 | aggression 2-10) - cards 20-17
+#127 Tempo's corner: his head, +5
+      [opus chose Corner: body] Stamina is my weak spot. Body repair adds +5 stamina over five exchanges, more than legs' +4. My 13 now covers his lead, and later stamina funds finishing his hurt head.
+#128 Opus trial_CUR_opus0's corner: his body, +5
+#129 Tempo steps in - Close
+#130 Tempo leads: Left Body Hook and 3 more
+      [opus chose Trade: Uppercut] He's hurt at 21 head, so an uppercut crit (31%) is a knockdown and a clean h
+#131 Opus trial_CUR_opus0 answers: Trade, Uppercut
+#132 Tempo's Left Body Hook: CRIT (rolled 13 under crit 32% (+15 Left Body Hook, +6 Timing, -4 his Chin, +15 he is punching) - 11 to the body)
+      [opus chose Clinch] He's starting a four-card combo inside while I'm ahead 20-17. A clinch at Close smothers the whole sequence and burns his lead. That is worth 2 stamina; I'll save the r
+#133 Opus trial_CUR_opus0 ties him up (rolled 47 under 80%): the referee breaks them at Mid
+#134 Tempo has the lead (the critical hit)
+#135 Tempo leads: Cross and 1 more
+      [opus chose Block high] I'm ahead 20-17 in the last round, so I'll protect the lead. Block high stops his Cross 88% for one stamina and keeps stamina for counters on his hurt head
+#136 Opus trial_CUR_opus0 answers: Block high
+#137 Tempo's Cross: BLOCKED (his block 88%: rolled 66)
+#138 Tempo steps in - Close
+#139 Tempo's Left Body Hook: HIT (rolled 38 under 78% - 6 to the body - Opus trial_CUR_opus0's body is HURT)
+#140 Tempo presses
+#141 Tempo's Left Hook: HIT (rolled 44 under 76% - 8 to the head - Opus trial_CUR_opus0's head is HURT)
+#142 Tempo has the lead (a clean punch landed)
+#143 Tempo leads: Left Hook and 1 more
+      [opus chose Block high] My head is hurt, so his hook crit would be a knockdown. Block high stops it 88% for 1 stamina. He has 3 stamina, so his follow-up can only be a cheap card.
+#144 Opus trial_CUR_opus0 answers: Block high
+#145 Tempo's Left Hook: BLOCKED (his block 88%: rolled 50)
+#146 Tempo is too tired to go on
+#147 Opus trial_CUR_opus0 has the lead (every punch was stopped)
+      [opus chose Jab, Uppercut] He has 1 stamina and a hurt head, so
+#148 Opus trial_CUR_opus0 leads: Jab and 1 more
+#149 Tempo answers: Slip
+#150 Opus trial_CUR_opus0's Jab: HIT (his slip 53%: rolled 63, it comes through; rolled 27 under 58% - 5 to the head)
+#151 Opus trial_CUR_opus0's Uppercut: MISS (rolled 91 over 50%)
+#152 Tempo has the lead (a missed heavy punch)
+#153 Tempo leads: Body Jab
+      [opus chose Trade: Uppercut] He has 1 stamina, so the Body Jab is all he can throw, and it only hits the body. His head is hurt at 16: the Uppercut crit means a knockdown, and 14 damage
+#154 Opus trial_CUR_opus0 answers: Trade, Uppercut
+#155 Tempo's Body Jab: CRIT (rolled 18 under crit 32% (+5 Body Jab, +6 Timing, -4 his Chin, +10 he is hurt, +15 he is punching) - 3 to the body)
+#156 Opus trial_CUR_opus0's Uppercut: MISS (rolled 52 over 50%)
+#157 Tempo has the lead (the critical hit)
+#158 Tempo takes a breath (+4 stamina)
+#159 Opus trial_CUR_opus0 has the lead (he threw nothing)
+      [opus chose Body Jab, Uppercut] His head is hurt at 16. The Body Jab draws
+#160 Opus trial_CUR_opus0 leads: Body Jab and 1 more
+#161 Tempo answers: Trade, Left Hook
+#162 Opus trial_CUR_opus0's Body Jab: CRIT (rolled 12 under crit 51% (+5 Body Jab, +3 Timing, -2 his Chin, +15 he is punching, +30 body work) - 5 to the body - it takes 3 stamina)
+#163 Tempo's Left Hook: CRIT (rolled 17 under crit 27% (+15 Left Hook, +6 Timing, -4 his Chin, +10 he is hurt) - 14 to the head)
+#164 Opus trial_CUR_opus0 is rocked but his chin holds (rolled 67 under 84%)
+#165 it stops Opus trial_CUR_opus0's combination
+#166 Tempo has the lead (the critical hit)
+#167 Tempo leads: Left Hook
+      [opus chose Block high] He has a single Left Hook and only 2 stamina. My head is hurt, so a crit means a knockdown. I'm ahead 20-17, so a cheap 88% high block ke
+#168 Opus trial_CUR_opus0 answers: Block high
+#169 Tempo's Left Hook: BLOCKED (his block 88%: rolled 81)
+#170 Opus trial_CUR_opus0 has the lead (every punch was stopped)
+      [opus chose Uppercut] FALLBACK (no valid reply)
+#171 Opus trial_CUR_opus0 leads: Uppercut
+#172 Tempo is caught stepping back (rolled 97 over 67%)
+#173 Opus trial_CUR_opus0's Uppercut: MISS (rolled 56 over 50%)
+#174 Tempo has the lead (a missed heavy punch)
+#175 Tempo takes a breath (+4 stamina)
+#176 Opus trial_CUR_opus0 has the lead (he threw nothing)
+#177 END OF ROUND 3: Tempo 10-9 on points (points 3 v 12 | ring 0-1 | aggression 2-4) - cards 29-27
+#178 Opus trial_CUR_opus0 wins by the judges
+RESULT: {"winner":0,"name":"Opus trial_CUR_opus0","how":"the judges","score":[29,27],"kds":[1,0]}

@@ -1,0 +1,27 @@
+{
+ "fun": 6,
+ "mechanics": 6,
+ "depth": 5,
+ "clarity": 7,
+ "fifth_axis": "Decisions beat dice",
+ "fifth": 4,
+ "lowest": "Decisions beat dice",
+ "changes": [
+  "Weaken the two catch-all answers: an 88% Block high and an 80% Clinch that smothers a whole combination make them the default almost every exchange. Have the clinch stop only the punches after the first, or make it cost more stamina each time.",
+  "Show more of the combination, such as the area of the second card, or make the match rule bite harder on the leader. Then the answerer reads the chain instead of guessing 'head probably follows'.",
+  "Flatten the crit stacking (+30 body work, +15 he is punching, +10 hurt, +10 no stamina) so strings of crits on low rolls do not decide knockouts and knockdowns. Let correct reads earn the knockdown chances."
+ ],
+ "moment": {
+  "bout": "r1_M31A_fable_h2",
+  "lines": "#159-#166",
+  "what": "I stepped back correctly and made two hooks fall short. The trailing Jab then crit at 19%, the press Cross crit at 44%, and my chin roll failed 76 against 72, so I was knocked down and lost the fight on the cards. A right read was overturned by three dice in a row."
+ },
+ "summary": "The match-the-card rule gives combinations a nice shape, and the stamina war creates real arcs, such as gassing Tempo and then finishing him. But answering collapses into Block high or Clinch, and the big swings come from stacked crit rolls more than from reads, so it feels more like managing odds than outthinking the other man.",
+ "seat": "fable",
+ "v": "M31A",
+ "bouts": [
+  "r1_M31A_fable_h1",
+  "r1_M31A_fable_h2",
+  "r1_M31A_opus_v_fable"
+ ]
+}

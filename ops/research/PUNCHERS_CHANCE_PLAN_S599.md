@@ -21,7 +21,7 @@ card fight: he shows a combination, you answer card by card, with hit %, crit % 
 | Feint, clinch | BUILT, ON | critics: feint 6 / 5-7, hold 4-5 | round 3 queued |
 | Corner between rounds | BUILT, ON | carries most of the skill (+11 coach cards, +7.5 calls) | yes |
 | Kickboxing deck | BUILT, both homes, tests green | probe FAILED: reading his kicks 48.0 v always Step in 50.0 | round 3 running (KICKFIGHT3) |
-| Bust at 31 (your rules idea) | prototype page | critic A S599: depth 4, balance 4 | waits for the cup players |
+| Bust at 31 (your rules idea) | DROPPED (owner S599: "drop the 31") | critic 4 / 4; cup players fun 4.5, depth 4.0 | no |
 | Pivot card (your idea) | prototype, probe 8 of 28 runs | none yet | probe to rerun |
 | MMA / ground | rules design only | critics: depth 5-6 | counter-ways first (GRAPPLEMAP3) |
 | Each beat shown card v card | BUILT on the web | critic S599: what happened 6, why 4, in the way 5 | another round; the .exe is behind the web |

@@ -1,0 +1,26 @@
+Bout b2: John ze00 v Tempo. Round 3 of 3, exchange 3 of 10. The judges: 18-20.
+Range: Mid. Tempo has the lead.
+You - John ze00: head 78/122, body 56/65, stamina 28/28, guard 6/6.
+Him - Tempo: head 71/122, body 51/65, stamina 10/28, guard 6/6.
+Tempo leads: you see his Body Jab and 2 more card(s) face down.
+YOUR MOVE (answer): pick one of the 10 actions.
+What just happened: Tempo leads: Cross and 2 more / John ze00 answers: Clinch / John ze00 ties him up (rolled 6 under 80%): the referee breaks them at Mid / Tempo has the lead (he keeps it)
+Think about now:
+- Tempo leads with a Body Jab and 2 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block low (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Cross 7, Right Hook 6, Left Hook 4, Left Body Hook 4, Body Jab 3, Jab 2 - what usually follows his Body Jab?
+- Stamina: you 28/28, him 10/28 - every card costs stamina; the judges have it 18-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): My head is lowest at 68% and it's where his hooks and crosses land. My stamina is nearly full, so the extra head points matter most while I chase this round. | He has four punches loaded and block high only covers the cross. A clinch holds 80% and stops all four, and the holding warning reset with the new round. | Three punches are loaded and I need to stop all of them. The last clinch failed on a 98, but it still holds 80% and I have no warning yet.
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Body Jab; it hits 87%, crit 19%
+2) Block high [cost 1] - does not stop a Body Jab; it hits 87%, crit 19%
+3) Block low [cost 1] - stops his Body Jab 88%; it hits 87%, crit 19%
+4) Slip [cost 1] - stops his Body Jab 54%; it hits 87%, crit 19%
+5) Roll [cost 1] - does not stop a Body Jab; it hits 87%, crit 29% (you move INTO it: +2 damage)
+6) Step back [cost 1] - gets away 64% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 81%, crit 22%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 81%, crit 22%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 71%, crit 27%, damage 6 (crit 11); his punches meet no defence
+10) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

@@ -1,0 +1,29 @@
+Bout b3: John tfy0 v Tempo. Round 2 of 3, exchange 7 of 10. The judges: 9-10.
+Range: Close. Tempo has the lead.
+You - John tfy0: head 66/124, body 50/67, stamina 20/28, guard 6/6.
+Him - Tempo: head 62/122, body 52/65, stamina 2/28, guard 6/6.
+Tempo leads: you see his Jab and 1 more card(s) face down, his guard up.
+YOUR MOVE (answer): pick one of the 13 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Cross and 2 more / John tfy0 answers: Trade, Uppercut / Tempo's Cross: HIT (rolled 50 under 80% - 6 to the head) / Tempo's Left Hook: HIT (rolled 71 under 76% - 8 to the head) / John tfy0's Uppercut: MISS (rolled 90 over 60%) / Tempo's Left Body Hook: HIT (rolled 58 under 78% - 6 to the body) / Tempo pins him: John tfy0 -2 stamina next exchange / Tempo has the lead (a clean punch landed)
+Think about now:
+- Tempo leads with a Jab and 1 more card(s) face down, guard up. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block high (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Cross 6, Left Hook 6, Jab 4, Body Jab 3, Right Hook 2, Left Body Hook 2 - what usually follows his Jab?
+- Stamina: you 20/28, him 2/28 - every card costs stamina; HE is tired: push now; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): The jab matches his cross as a clean counter and lands 78% at Mid. The overhand behind it hits for 12 with a 31% crit chance, which puts his head back in danger | He's loaded four cards behind the body jab, and the head shots usually follow. A clinch holds 80% and stops all four, and I have no holding warning this round. | I'm behind and have more head left, 80 to his 62. The uppercut matches his cross to the head and hits 60% for 12, with a 21% crit chance. His tired three-card f
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Jab; it hits 65%, crit 7%
+2) Block high [cost 1] - stops his Jab 88%; it hits 65%, crit 7%
+3) Block low [cost 1] - does not stop a Jab; it hits 65%, crit 7%
+4) Slip [cost 1] - stops his Jab 54%; it hits 65%, crit 7%
+5) Roll [cost 1] - does not stop a Jab; it hits 65%, crit 17% (you move INTO it: +2 damage)
+6) Step back [cost 1] - gets away 61% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 68%, crit 6%, damage 4 (crit 7); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 68%, crit 36%, damage 3 (crit 5); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 58%, crit 11%, damage 7 (crit 13); his punches meet no defence
+10) Trade: Left Hook [cost 2] - your Left Hook: hit 64%, crit 16%, damage 9 (crit 17); his punches meet no defence
+11) Trade: Overhand [cost 3] - your Overhand: hit 56%, crit 21%, damage 12 (crit 26); his punches meet no defence
+12) Trade: Uppercut [cost 3] - your Uppercut: hit 60%, crit 21%, damage 12 (crit 26); his punches meet no defence
+13) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

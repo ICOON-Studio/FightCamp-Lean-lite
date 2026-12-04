@@ -1,0 +1,31 @@
+Bout b6: John x2a0 v Tempo. Round 1 of 3, exchange 7 of 10. The judges: 0-0.
+Range: Close. Tempo has the lead.
+You - John x2a0: head 113/124, body 60/67, stamina 21/28, guard 6/6.
+Him - Tempo: head 122/122, body 65/65, stamina 16/28, guard 6/6.
+Tempo leads: you see his Body Jab and 3 more card(s) face down.
+YOUR MOVE (answer): pick one of the 14 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Right Hook and 2 more / John x2a0 answers: Roll / Tempo's Right Hook: SLIPPED (his roll 54%: rolled 32) / John x2a0 counters / John x2a0's Left Hook: MISS (rolled 77 over 64%) / John x2a0 has the lead (made him miss and countered) / John x2a0 leads: Left Body Hook and 2 more / Tempo answers: Block low / John x2a0's Left Body Hook: BLOCKED (his block 91%: rolled 85) / John x2a0 goes on: Body Jab / John x2a0's Body Jab: BLOCKED (his block 91%: rolled 20) / John x2a0 STANDS at 24 / 24 - near the line: he keeps the lead, +12% on his next opener / John x2a0 has the lead (he stood near the line) / John x2a0 leads: Left Hook and 1 more / Tempo answers: Roll / John x2a0's Left Hook: SLIPPED (his roll 58%: rolled 21) / Tempo counters / Tempo's Right Hook: HIT (rolled 62 under 76% - 8 to the head) / Tempo has the lead (made him miss and countered)
+Think about now:
+- Tempo leads with a Body Jab and 3 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block low (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Right Hook 3, Left Body Hook 2, Cross 1 - what usually follows his Body Jab?
+- Stamina: you 21/28, him 16/28 - every card costs stamina; the judges have it 0-0.
+His load this combination: 0 planned + 0 strain = 0 / line 24.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): The uppercut busts 40% from 14. A body jab carries no bust risk and lands me at 19 or 24, so I keep the lead either way, plus a 36% crit. | I'm exactly on the line at 24, and every card busts. Standing at 20-24 keeps my lead and adds +12% to my next opener. | He blocks low, so I'll open high with the left hook, which carries the +12% bonus. The uppercut follows for 16 load, which is safely under the line.
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Body Jab; it hits 80%, crit 7%
+2) Block high [cost 1] - does not stop a Body Jab; it hits 80%, crit 7%
+3) Block low [cost 1] - stops his Body Jab 88%; it hits 80%, crit 7%
+4) Slip [cost 1] - stops his Body Jab 54%; it hits 80%, crit 7%
+5) Roll [cost 1] - does not stop a Body Jab; it hits 80%, crit 17% (you move INTO it: +2 damage)
+6) Step back [cost 1] - gets away 61% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 68%, crit 6%, damage 4 (crit 7); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 68%, crit 36%, damage 3 (crit 5); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 58%, crit 11%, damage 7 (crit 13); his punches meet no defence
+10) Trade: Left Hook [cost 2] - your Left Hook: hit 64%, crit 16%, damage 9 (crit 17); his punches meet no defence
+11) Trade: Overhand [cost 3] - your Overhand: hit 56%, crit 21%, damage 12 (crit 26); his punches meet no defence
+12) Trade: Uppercut [cost 3] - your Uppercut: hit 60%, crit 21%, damage 12 (crit 26); his punches meet no defence
+13) Trade: Left Body Hook [cost 2] - your Left Body Hook: hit 66%, crit 46%, damage 7 (crit 13); his punches meet no defence
+14) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

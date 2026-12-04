@@ -1,0 +1,26 @@
+Bout b3: John tfy0 v Tempo. Round 3 of 3, exchange 8 of 10. The judges: 18-20.
+Range: Mid. Tempo has the lead.
+You - John tfy0: head 18/124, body 45/67, stamina 12/28, guard 6/6, HEAD HURT.
+Him - Tempo: head 20/122, body 52/65, stamina 1/28, guard 6/6, HEAD HURT.
+Tempo leads: you see his Body Jab, his guard up.
+YOUR MOVE (answer): pick one of the 10 actions.
+What just happened: Tempo leads: Body Jab and 2 more / John tfy0 answers: Trade, Cross / Tempo's Body Jab: HIT (rolled 89 under 90% - 2 to the body) / Tempo's Jab: HIT (rolled 72 under 90% - 3 to the head) / John tfy0's Cross: MISS (rolled 72 over 58%) / Tempo's Cross: CRIT (rolled 60 under crit 60% (+10 Cross, +6 Timing, -4 his Chin, +10 at full reach, +10 behind the jab, +10 after the body punch, +10 he is hurt, +15 he is punching) - 11 to the head) / John tfy0 is rocked but his chin holds (rolled 78 under 84%) / Tempo has the lead (the critical hit)
+Think about now:
+- Tempo leads with a Body Jab, one card only, guard up. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block low (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Cross 9, Jab 9, Left Hook 7, Body Jab 6, Right Hook 2, Left Body Hook 2 - what usually follows his Body Jab?
+- Stamina: you 12/28, him 1/28 - every card costs stamina; HE is tired: push now; his head is HURT: a crit to the head now is a knockdown; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 18-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): I'm down two on the cards and need a knockdown. The cross crits 31% on his hurt head at 58% to land, for the same knockdown odds as the jab but more damage. | The jab matches his body jab as a straight, and it raises the overhand's crit to 41% for 30 damage. His head is down to 20, so that could finish it. | I'm down on the cards and his head is at 20, so I have to land. The cross matches his body jab as a straight, hits 58% and crits 31%, which could floor him.
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Body Jab; it hits 75%, crit 17%
+2) Block high [cost 1] - does not stop a Body Jab; it hits 75%, crit 17%
+3) Block low [cost 1] - stops his Body Jab 88%; it hits 75%, crit 17%
+4) Slip [cost 1] - stops his Body Jab 54%; it hits 75%, crit 17%
+5) Roll [cost 1] - does not stop a Body Jab; it hits 75%, crit 27% (you move INTO it: +2 damage)
+6) Step back [cost 1] - gets away 61% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 68%, crit 26%, damage 5 (crit 8); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 68%, crit 46%, damage 3 (crit 5); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 58%, crit 31%, damage 8 (crit 15); his punches meet no defence
+10) Clinch [cost 2] - holds 60%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

@@ -1,0 +1,26 @@
+FIGHT4_SIM n=20 seed=42 level=1 N=60 tune=clinchAfter1:1,critMax:35,gasBreath:3 bouts=120 (207 s)
+win %: silk 47%, iron 56%, ghost 48%; ending early 38%, draws 1%
+how: the judges 54%, knockout 35%, the judges (level on rounds: more damage done) 8%, body shot 3%, 3 knockdowns 1%
+a bout: knockdowns 0.6, crits a man 5.6, lead changes 17.1 of 27.5 exchanges, breaths 2.8, clinches 0.7, guard breaks 0.8, stamina left at the end 19%
+the lead: silk 52%, iron 44%, ghost 54%
+a man a bout: silk damage 108, thrown 35, landed 17, crits 5.5; iron damage 128, thrown 25, landed 11, crits 5.3; ghost damage 114, thrown 31, landed 17, crits 6.1
+punches 7263 (leader 5551): hit 31%, crit 19%, blocked 16%, slipped 13%, missed 21%, short 1%; body damage 17%
+answers: slip 30%, block 27%, trade 20%, roll 20%, back 2%, clinch 1%, none 0%
+windows a bout: counter 7.8, hurt 4.0, press 1.6; chosen: counter 7.8, clinch 0.8, keep 1.1, fire 1.8, press 1.6, cover 0.4, stay 0.0
+leads: 3 punches 14.9, step in 5.9, 4 punches 5.0, 2 punches 4.4, a breath 2.8, step back 2.5, 1 punches 0.5, step only 0.2, step circle 0.0
+the leader's guard a bout: played 3.0, stopped a trade 0.1
+feints a bout: 6.7 (slot 1 3.0, slot 2 1.7, slot 3 2.0), bit 2.1, held 2.7, punished 1.1, in a 3-punch combination slot 1 0.9 slot 2 0.6; an extra fake (3 real + 1) slot 1 1.9 slot 2 1.1 slot 3 2.0; the leader lands by answer: back 28% of 124, block:body 40% of 215, block:head 25% of 1572, clinch 67% of 45, none 53% of 15, roll 46% of 1012, slip 46% of 1595, trade 69% of 973
+the corner a bout: legs 0.7, body 1.4, head 1.7
+moves a bout: before the punches 8.9, between two punches 1.3, after the last 0.6
+punches a bout: cross 12.2, hook 10.8, bjab 10.5, jab 9.5, bhook 6.2, rhook 5.2, check 5.1, bcross 4.6, upper 3.3, stiff 3.3, over 3.3
+where: ghost leads at 1 6.3, ghost leads at 2 3.1, ghost leads at 3 0.5, ghost leads at 4 0.0, iron leads at 1 5.4, iron leads at 2 1.9, iron leads at 3 0.6, silk leads at 1 5.6, silk leads at 2 3.5, silk leads at 3 0.8, silk leads at 4 0.1
+LINE random: wins 5% of 63 v the odds bot
+LINE block: wins 6% of 63 v the odds bot
+LINE slip: wins 2% of 63 v the odds bot
+LINE back: wins 2% of 63 v the odds bot
+LINE trade: wins 0% of 63 v the odds bot
+LINE clinch: wins 3% of 63 v the odds bot
+LINE combo: wins 5% of 63 v the odds bot
+LINE body: wins 0% of 63 v the odds bot
+pairs: silk v iron 56% of 40, silk v ghost 38% of 40, iron v ghost 68% of 40
+(694 s)

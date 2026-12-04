@@ -1,0 +1,20 @@
+Bout b2: John ze00 v Tempo. Round 1 of 3, exchange 8 of 10. The judges: 0-0.
+Range: Close. Tempo has the lead.
+You - John ze00: head 114/122, body 53/65, stamina 21/28, guard 6/6.
+Him - Tempo: head 102/122, body 65/65, stamina 6/28, guard 6/6.
+Tempo leads: you see his Left Body Hook and 2 more card(s) face down.
+YOUR MOVE (react): pick one of the 6 actions.
+What just happened: Tempo leads: Left Body Hook and 2 more / John ze00 answers: Clinch / John ze00 ties him up (rolled 79 under 80%): the referee breaks them at Mid / the referee warns John ze00 for holding / Tempo has the lead (he keeps it)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Cover up, Clinch, Fire back: Left Hook, Fire back: Right Hook, Fire back: Cross, Take it. Best punch: Fire back: Left Hook (hit 67%, crit 22%).
+- Stamina: you 21/28, him 6/28 - every card costs stamina; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): He rolled my hooks last time, and a roll can't stop a jab. The jab sets up a right hook with a 32% crit chance while he's tired. | Last time he followed this body hook with head hooks. Clinching holds 80% and stops all three cards, and it saves my guard while he's at 9 stamina. | The holding warning cut my clinch to 60%. A roll stops the body hook 54% and opens a counter, and my head is full, so I can risk it.
+YOUR MOVES:
+1) Cover up [cost 1]
+2) Clinch [cost 2]
+3) Fire back: Left Hook [cost 2] - hit 67%, crit 22%, damage 8 (crit 15)
+4) Fire back: Right Hook [cost 2] - hit 67%, crit 22%, damage 8 (crit 15)
+5) Fire back: Cross [cost 2] - hit 61%, crit 17%, damage 6 (crit 11)
+6) Take it [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

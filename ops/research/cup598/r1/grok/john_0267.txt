@@ -1,0 +1,30 @@
+Bout b7: John x2b0 v Tempo. Round 3 of 3, exchange 8 of 10. The judges: 17-20.
+Range: Mid. Tempo has the lead.
+You - John x2b0: head 62/122, body 60/65, stamina 29/31, guard 6/6.
+Him - Tempo: head 108/122, body 56/65, stamina 6/28, guard 6/6.
+Tempo leads: you see his Cross and 1 more card(s) face down.
+YOUR MOVE (answer): pick one of the 13 actions.
+What just happened: Tempo leads: Body Jab and 2 more / John x2b0 steps back (rolled 49 under 67%) - Long / Tempo's Body Jab: FALLS SHORT / Tempo goes on: Jab / Tempo steps in - Mid / Tempo's Jab: HIT (rolled 50 under 84% - 3 to the head) / Tempo's Cross: CRIT (rolled 14 under crit 34% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach, +10 behind the jab) - 13 to the head) / Tempo has the lead (the critical hit)
+Think about now:
+- Tempo leads with a Cross and 1 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block high (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Jab 9, Body Jab 8, Right Hook 7, Cross 7, Left Hook 3, Left Body Hook 2 - what usually follows his Cross?
+- Stamina: you 29/31, him 6/28 - every card costs stamina; the judges have it 17-20 against you.
+His load this combination: 0 planned + 0 strain = 0 / line 24.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): My head is at 70, close to hurt territory. Four cards are coming, and this round's first clinch holds 80% and stops all of them, while a block covers only the b | My head is 74 and close to hurt, and three cards are coming. The second clinch still holds 80% and only brings a warning, while a block stops just the body jab. | I've been warned, so a clinch now risks a point. From Mid, a step back to Long makes all three cards fall short 67% of the time, and each miss adds strain towar
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Cross; it hits 74%, crit 24%
+2) Block high [cost 1] - stops his Cross 88%; it hits 74%, crit 24%
+3) Block low [cost 1] - does not stop a Cross; it hits 74%, crit 24%
+4) Slip [cost 1] - stops his Cross 54%; it hits 74%, crit 24%
+5) Roll [cost 1] - does not stop a Cross; it hits 74%, crit 34% (you move INTO it: +2 damage)
+6) Step back [cost 1] - gets away 67% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 84%, crit 9%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 84%, crit 9%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 74%, crit 14%, damage 5 (crit 9); his punches meet no defence
+10) Trade: Stiff Jab [cost 1] - your Stiff Jab: hit 80%, crit 9%, damage 3 (crit 5); his punches meet no defence
+11) Trade: Check Hook [cost 2] - your Check Hook: hit 70%, crit 19%, damage 6 (crit 11); his punches meet no defence
+12) Trade: Body Cross [cost 2] - your Body Cross: hit 74%, crit 14%, damage 4 (crit 7); his punches meet no defence
+13) Clinch [cost 2] - holds 60%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

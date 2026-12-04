@@ -1,0 +1,29 @@
+Bout b3: John tfy0 v Tempo. Round 3 of 3, exchange 1 of 10. The judges: 18-20.
+Range: Close. Tempo has the lead.
+You - John tfy0: head 60/124, body 50/67, stamina 26/28, guard 6/6, HEAD HURT.
+Him - Tempo: head 43/122, body 52/65, stamina 12/28, guard 6/6, HEAD HURT.
+Tempo leads: you see his Cross and 2 more card(s) face down.
+YOUR MOVE (answer): pick one of the 13 actions.
+What just happened: Tempo's corner: his head, +5 / John tfy0's corner: his head, +5
+Think about now:
+- Tempo leads with a Cross and 2 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block high (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Jab 8, Cross 6, Left Hook 6, Body Jab 4, Right Hook 2, Left Body Hook 2 - what usually follows his Cross?
+- Stamina: you 26/28, him 12/28 - every card costs stamina; his head is HURT: a crit to the head now is a knockdown; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 18-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): His head is hurt, so a head crit is a knockdown. The jab matches his jab as a clean counter, and the uppercut behind it crits 41%. At 1 stamina he can't clinch. | It's the last exchange and I'm behind. The uppercut crits 31%, and a crit on his hurt head is a knockdown. His lone jab is about a 1-in-9 risk to me. | My hurt head is what he's hunting, and one crit there knocks me down. Five more head points buys margin while I chase the knockdown I need.
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Cross; it hits 70%, crit 22%
+2) Block high [cost 1] - stops his Cross 88%; it hits 70%, crit 22%
+3) Block low [cost 1] - does not stop a Cross; it hits 70%, crit 22%
+4) Slip [cost 1] - stops his Cross 54%; it hits 70%, crit 22%
+5) Roll [cost 1] - does not stop a Cross; it hits 70%, crit 32% (you move INTO it: +2 damage)
+6) Step back [cost 1] - gets away 61% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 58%, crit 16%, damage 5 (crit 8); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 58%, crit 36%, damage 3 (crit 5); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 48%, crit 21%, damage 8 (crit 15); his punches meet no defence
+10) Trade: Left Hook [cost 2] - your Left Hook: hit 54%, crit 26%, damage 10 (crit 19); his punches meet no defence
+11) Trade: Overhand [cost 3] - your Overhand: hit 46%, crit 31%, damage 14 (crit 30); his punches meet no defence
+12) Trade: Uppercut [cost 3] - your Uppercut: hit 50%, crit 31%, damage 14 (crit 30); his punches meet no defence
+13) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

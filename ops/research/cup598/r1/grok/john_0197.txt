@@ -1,0 +1,20 @@
+Bout b6: John x2a0 v Tempo. Round 1 of 3, exchange 5 of 10. The judges: 0-0.
+Range: Close. John x2a0 has the lead.
+You - John x2a0: head 121/124, body 60/67, stamina 23/28, guard 6/6.
+Him - Tempo: head 122/122, body 65/65, stamina 17/28, guard 4/6.
+YOUR MOVE (react): pick one of the 6 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Right Hook and 2 more / John x2a0 answers: Roll / Tempo's Right Hook: SLIPPED (his roll 54%: rolled 32) / John x2a0 counters / John x2a0's Left Hook: MISS (rolled 77 over 64%) / John x2a0 has the lead (made him miss and countered)
+Think about now:
+- A window is open: something just went wrong for one man. Options: go, go, go, go, go, stand. Best punch: go (hit 68%, crit 6%).
+- Stamina: you 23/28, him 17/28 - every card costs stamina; the judges have it 0-0.
+Your load this combination: 9 planned + 5 strain = 14 / line 24.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): My head is nearly full, so I can risk it. A roll that works stops his right hook, ends the combination and gives me a counter and the lead, which blocking never | The left hook counter expects about 7.3 damage, the best here, edging the body hook's 7.0. Head damage builds toward hurt for later knockdowns. | A planned load of 9+8+7 is exactly 24, so I get the full +20% damage. The body hook sets up +10 crit for the uppercut, and I can stand early if a miss adds stra
+YOUR MOVES:
+1) GO ON: Uppercut (load 8, BUST 40%) [cost 3] - hit 60%, crit 21%, damage 12 (crit 26)
+2) SWAP to Jab (load 4, BUST 0%) [cost 1] - hit 68%, crit 6%, damage 4 (crit 7)
+3) SWAP to Body Jab (load 5, BUST 0%) [cost 1] - hit 68%, crit 36%, damage 3 (crit 5)
+4) SWAP to Left Hook (load 8, BUST 36%) [cost 2] - hit 64%, crit 16%, damage 9 (crit 17)
+5) SWAP to Overhand (load 9, BUST 44%) [cost 3] - hit 56%, crit 21%, damage 12 (crit 26)
+6) STAND [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

@@ -1,0 +1,17 @@
+Bout b2: John ze00 v Tempo. Round 2 of 3, exchange 6 of 10. The judges: 9-10.
+Range: Close. Tempo has the lead.
+You - John ze00: head 83/122, body 56/65, stamina 27/28, guard 6/6.
+Him - Tempo: head 86/122, body 63/65, stamina 4/28, guard 6/6.
+Tempo leads: you see his Right Hook and 3 more card(s) face down.
+YOUR MOVE (react): pick one of the 3 actions.
+What just happened: Tempo leads: Cross and 2 more / John ze00 answers: Slip / Tempo's Cross: SLIPPED (his slip 54%: rolled 25) / John ze00 counters / John ze00's Cross: MISS (rolled 100 over 71%) / John ze00 has the lead (made him miss and countered) / John ze00 leads: Body Jab and 1 more / Tempo answers: Trade, Cross / John ze00's Body Jab: HIT (rolled 75 under 81% - 2 to the body) / Tempo's Cross: CRIT (rolled 1 under crit 24% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach) - 11 to the head) / it stops John ze00's combination / Tempo has the lead (the critical hit)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Counter: Jab, Counter: Body Jab, Stay. Best punch: Counter: Jab (hit 71%, crit 32%).
+- Stamina: you 27/28, him 4/28 - every card costs stamina; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): The slip opened a counter. A counter cross crits 47% for 11 damage, which is the biggest swing here, and I'm behind on the cards. | He answers with rolls and high blocks, and neither stops a body jab. That sets up a cross with a 37% crit chance while he's tired. | Block high stops his right hook 88%. He's at 4 stamina, so his three hidden cards are probably weak or feints, and I keep my guard for the counter.
+YOUR MOVES:
+1) Counter: Jab [cost 1] - hit 71%, crit 32%, damage 3 (crit 5)
+2) Counter: Body Jab [cost 1] - hit 71%, crit 32%, damage 2 (crit 3)
+3) Stay [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

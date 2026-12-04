@@ -1,0 +1,253 @@
+opus = Opus asv0 (out) v HOUSE BOT = Tempo (counter)
+#0 Tempo steps in - Close
+#1 Tempo leads: Right Hook and 3 more
+      [opus chose Block high] Block high stops his Right Hook 88% for one stamina. A stopped hook puts him at 13 load (8 + 5 strain), so his three remaining cards risk busting.
+#2 Opus asv0 answers: Block high
+#3 Tempo's Right Hook: BLOCKED (his block 88%: rolled 27)
+#4 Tempo goes on: Left Body Hook
+#5 Tempo's Left Body Hook: HIT (rolled 57 under 72% - 7 to the body)
+#6 Tempo STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#7 Tempo has the lead (a clean punch landed)
+#8 Tempo leads: Left Body Hook and 4 more
+      [opus chose Block low] He leads with the Left Body Hook. Block low stops it 88% for one stamina, and a stopped hook puts him at 14 load (9 + 5 strain), so his next cards could bust him.
+#9 Opus asv0 answers: Block low
+#10 Tempo's Left Body Hook: BLOCKED (his block 88%: rolled 24)
+#11 Tempo's Left Hook: MISS (rolled 94 over 70%)
+#12 Tempo BUSTS: 17 + 10 strain = 27, over 24 - the combination stops, a free counter for him
+      [opus chose Counter: Left Hook] The window is open and I have stamina to spare (30/31). The Left Hook has the best expected damage, about 6 per throw (70% hit, 34% crit), well above the jab or cross.
+#13 Opus asv0 counters
+#14 Opus asv0's Left Hook: CRIT (rolled 16 under crit 34% (+15 Left Hook, +6 Timing, -2 his Chin, +15 counter) - 12 to the head)
+#15 Opus asv0 has the lead (the critical hit)
+      [opus chose Left Hook, Check Hook] He is tired (19/28) and just ate a crit. Hook then Check Hook is 16 load and only busts if both miss (about 9%). It has the best expected damage.
+#16 Opus asv0 leads: Left Hook and 1 more
+#17 Tempo answers: Roll
+#18 Opus asv0's Left Hook: CRIT (his roll 58%: rolled 97, it comes through; rolled 15 under crit 19% (+15 Left Hook, +6 Timing, -2 his Chin) - 12 to the head)
+#19 Tempo fires back
+#20 Tempo's Left Hook: MISS (rolled 90 over 70%)
+      [opus chose go] My hook crit landed, so the load is 8. The Check Hook takes it to 16 with no bust risk and has the best expected damage, while he is hurt and tired.
+#21 Opus asv0's Check Hook: HIT (rolled 63 under 70% - 7 to the head)
+      [opus chose stand] Both punches landed, so at 16 I keep the lead for free. A jab adds only about 2 expected damage. A 26% bust would hand him a free counter and the lead.
+#22 Opus asv0 STANDS at 16 / 24
+#23 Opus asv0 has the lead (the critical hit)
+      [opus chose Jab, Left Hook] His one answer so far was a Roll. A Jab opener beats it and sets up a 29% crit on the Hook. A 12 load can never bust, and he is hurt and tired.
+#24 Opus asv0 leads: Jab and 1 more
+#25 Tempo answers: Slip
+#26 Opus asv0's Jab: SLIPPED (his slip 58%: rolled 58)
+#27 Tempo counters
+#28 Tempo's Left Hook: HIT (rolled 50 under 70% - 8 to the head)
+#29 Tempo has the lead (made him miss and countered)
+#30 Tempo leads: Left Body Hook and 3 more, his guard up
+      [opus chose Block low] Block low stops the Body Hook 88% of the time. A stopped punch puts 14 strain on his 24 line, and last time that pushed him into a bust and gave me a free counter.
+#31 Opus asv0 answers: Block low
+#32 Tempo's Left Body Hook: BLOCKED (his block 88%: rolled 80)
+#33 Tempo STANDS at 14 / 24
+#34 Opus asv0 has the lead (every punch was stopped)
+      [opus chose Jab, Left Hook] He has answered with one Roll and one Slip. A Jab opener beats the roll and sets up a 29% Hook crit. The worst-case load is 22, so this can't bust while he is tired.
+#35 Opus asv0 leads: Jab and 1 more
+#36 Tempo answers: Slip
+#37 Opus asv0's Jab: SLIPPED (his slip 58%: rolled 1)
+#38 Tempo counters
+#39 Tempo's Right Hook: HIT (rolled 47 under 70% - 8 to the head)
+#40 Tempo has the lead (made him miss and countered)
+#41 Tempo leads: Left Hook and 3 more
+      [opus chose Block high] Block high stops his Left Hook 88% of the time. A stopped hook puts 13 strain on his 24 line, which pushes him toward a bust, and he has only 10 stamina.
+#42 Opus asv0 answers: Block high
+#43 Tempo's Left Hook: BLOCKED (his block 88%: rolled 68)
+#44 Tempo goes on: Body Jab
+#45 Tempo's Body Jab: MISS (rolled 87 over 74%)
+#46 Tempo STANDS at 23 / 24 - near the line: he keeps the lead, +12% on his next opener
+#47 Tempo has the lead (he stood near the line)
+#48 Tempo leads: Jab and 3 more
+      [opus chose Block high] Block high stops his Jab 88% and costs 1. A stopped jab loads 9 onto his line, and with only 7 stamina left his follow-ups risk busting and giving me a free counter.
+#49 Opus asv0 answers: Block high
+#50 Tempo's Jab: BLOCKED (his block 88%: rolled 6)
+#51 Tempo's Cross: BLOCKED (his block 88%: rolled 56)
+#52 Tempo STANDS at 21 / 24 - near the line: he keeps the lead, +12% on his next opener
+#53 Tempo has the lead (he stood near the line)
+#54 Tempo leads: Right Hook and 1 more
+      [opus chose Block high] Block high stops his Right Hook 88%. If it's stopped, that puts 13 on his line, and his next card likely busts him into a free counter. He's at 3 stamina, so it's cheap pressure.
+#55 Opus asv0 answers: Block high
+#56 Tempo's Right Hook: BLOCKED (his block 88%: rolled 64)
+#57 Tempo is too tired to go on
+#58 Opus asv0 has the lead (every punch was stopped)
+      [opus chose Left Hook, Check Hook, Cross] He's at 1 stamina and slips straights, so I open with a hook. A 23 load gets near-full bonus damage. I can stand or swap if a miss pushes me toward busting.
+#59 Opus asv0 leads: Left Hook and 2 more
+#60 Tempo answers: Block high
+#61 Opus asv0's Left Hook: BLOCKED (his block 91%: rolled 19)
+      [opus chose go] My load is 13 and he has no stamina left. A jab carries no bust risk, hits 74%, and leaves room to stand at 20-24 or add another safe card.
+#62 Opus asv0 goes on: Jab
+#63 Opus asv0's Jab: HIT (his block 91%: rolled 93, it comes through; rolled 74 under 74% - 3 to the head)
+      [opus chose go] At 17, a landed Body Jab takes me to 22, in the 20-24 stand zone. Bust risk is only 26%, and he has 0 stamina to punish it. Last exchange, so press.
+#64 Opus asv0 goes on: Body Jab
+#65 Opus asv0's Body Jab: HIT (rolled 53 under 74% - 2 to the body)
+      [opus chose stand] Load is 22, so every added card busts for sure. Standing in the 20-24 zone keeps the lead and banks +12% on my next opener. No reason to risk a free counter.
+#66 Opus asv0 STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#67 Opus asv0 has the lead (a clean punch landed)
+#68 END OF ROUND 1: Opus asv0 10-9 on points (points 10 v 6 | ring 0-1 | aggression 4-1) - cards 10-9
+#69 Tempo's corner: his legs, +4 stamina
+      [opus chose Corner: head] My stamina is already full, so legs adds nothing. Head is my lowest at 87%, and knockdowns come from head damage, so +5 head is the most useful fix.
+#70 Opus asv0's corner: his head, +5
+      [opus chose Body Jab, Check Hook, Cross] He slips most, and a body jab opener can't be slipped. It sets up the Check Hook's higher crit. Planned load 20 sits in the stand zone, and I'll adjust if anything misses.
+#71 Opus asv0 leads: Body Jab and 2 more
+#72 Tempo answers: Slip
+#73 Opus asv0's Body Jab: HIT (his slip 58%: rolled 93, it comes through; rolled 55 under 84% - 2 to the body)
+      [opus chose go] The body jab landed (load 5, no strain), so a window is open. The Check Hook carries the best crit (19%) and damage, with no bust risk. It leaves 13, so I can still build toward 20-24.
+#74 Opus asv0's Check Hook: CRIT (rolled 26 under crit 39% (+15 Check Hook, +6 Timing, -2 his Chin, +10 after the body punch, +10 he moved into it) - 16 to the head (he moved into it: +2))
+      [opus chose go] At load 13 a jab can't bust me: a landed jab puts me at 17, a missed one at 22. The Cross shows a 69% bust chance. The safe jab adds damage and keeps the lead.
+#75 Opus asv0 goes on: Jab
+#76 Opus asv0's Jab: HIT (his slip 58%: rolled 93, it comes through; rolled 32 under 84% - 3 to the head)
+      [opus chose stand] At load 17 every add shows a 66-100% bust chance. My punches landed, so standing keeps the lead safely and avoids giving a free counter. He's low on stamina, so I can press later.
+#77 Opus asv0 STANDS at 17 / 24
+#78 Opus asv0 has the lead (the critical hit)
+      [opus chose Body Jab, Check Hook] He slips most often. The body jab sets up the check hook's +10 crit bonus (29%), and a slip doesn't stop the hook. Load 13 leaves safe room to add a jab.
+#79 Opus asv0 leads: Body Jab and 1 more
+#80 Tempo answers: Trade, Cross
+#81 Opus asv0's Body Jab: MISS (rolled 95 over 84%)
+#82 Tempo's Cross: HIT (rolled 72 under 74% - 6 to the head)
+#83 it stops Opus asv0's combination
+#84 Tempo has the lead (the trade landed)
+#85 Tempo steps in - Close
+#86 Tempo leads: Right Hook and 2 more
+      [opus chose Block high] Block high stops his Right Hook 88% for 1 stamina. A blocked hook puts 13 on his load, which crowds his line and could force a bust or a short combination.
+#87 Opus asv0 answers: Block high
+#88 Tempo's Right Hook: BLOCKED (his block 88%: rolled 71)
+#89 Tempo goes on: Body Jab
+#90 Tempo's Body Jab: HIT (rolled 26 under 74% - 2 to the body)
+#91 Tempo STANDS at 18 / 24
+#92 Tempo has the lead (a clean punch landed)
+#93 Tempo leads: Body Jab and 4 more
+      [opus chose Block low] Body Jab goes to the body, so Block low stops it 88% for 1 stamina. A stopped jab puts 10 on his load early, crowding his line for the four cards behind it.
+#94 Opus asv0 answers: Block low
+#95 Tempo's Body Jab: BLOCKED (his block 88%: rolled 78)
+#96 Tempo goes on: Right Hook
+#97 Tempo's Right Hook: HIT (rolled 41 under 70% - 9 to the head)
+#98 Tempo's Jab: HIT (rolled 34 under 74% - 3 to the head)
+#99 Tempo STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#100 Tempo has the lead (a clean punch landed)
+#101 Tempo leads: Left Body Hook and 4 more
+      [opus chose Block low] Block low stops the Left Body Hook 88% for 1 stamina. A stopped hook puts 14 on his load early, so with four cards behind it he must stand short or bust.
+#102 Opus asv0 answers: Block low
+#103 Tempo's Left Body Hook: BLOCKED (his block 88%: rolled 39)
+#104 Tempo's Right Hook: CRIT (rolled 17 under crit 19% (+15 Right Hook, +6 Timing, -2 his Chin) - 16 to the head)
+#105 Tempo STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#106 Tempo has the lead (the critical hit)
+#107 Tempo leads: Body Jab and 1 more
+      [opus chose Clinch] A Body Jab does little, but his face-down card is likely the Right Hook that crit me. The clinch holds 80% and stops both punches. I can easily afford 2 stamina.
+#108 Opus asv0 answers: Clinch
+#109 Opus asv0 ties him up (rolled 65 under 80%): the referee breaks them at Mid
+#110 Tempo has the lead (he keeps it)
+#111 Tempo leads: Cross and 1 more
+      [opus chose Block high] Block high stops his Cross 88%. A stopped Cross puts 12 on his load, so a following Right Hook that gets stopped busts him and gives me a free counter.
+#112 Opus asv0 answers: Block high
+#113 Tempo's Cross: BLOCKED (his block 88%: rolled 46)
+#114 Tempo's Body Jab: MISS (rolled 86 over 69%)
+#115 Tempo STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener
+#116 Tempo has the lead (he stood near the line)
+#117 Tempo leads: Body Jab and 1 more
+      [opus chose Block low] Block low stops his Body Jab 88% for 1 stamina. A stopped jab puts 10 on his load, so his face-down hook risks a bust. He has 2 stamina left, so he can't keep this up.
+#118 Opus asv0 answers: Block low
+#119 Tempo's Body Jab: MISS (his block 88%: rolled 98, it comes through; rolled 74 over 69%)
+#120 Tempo's Jab: HIT (rolled 36 under 69% - 3 to the head)
+#121 Tempo has the lead (a clean punch landed)
+#122 Tempo leads: Body Jab
+      [opus chose Block low] He has one stamina and throws only this Body Jab. Block low stops it 88%; with nothing landed he loses the lead, and I lead exchange 10 against an empty tank.
+#123 Opus asv0 answers: Block low
+#124 Tempo's Body Jab: BLOCKED (his block 88%: rolled 69)
+#125 Opus asv0 has the lead (every punch was stopped)
+      [opus chose Check Hook, Cross, Jab, Stiff Jab] Last exchange of the round, and he has 1 stamina. A Check Hook opener beats his favourite answer, the slip. Planned load is 23, under the line, and I can stand if a punch is stopped.
+#126 Opus asv0 leads: Check Hook and 3 more
+#127 Tempo answers: Block high
+#128 Opus asv0's Check Hook: BLOCKED (his block 91%: rolled 18)
+      [opus chose go] My load is 13 after the missed Check Hook. A Body Jab can't bust (18 if it lands, 23 if it misses). It's the last exchange of the round, so I take a safe body touch rather than risk a free counter.
+#129 Opus asv0 goes on: Body Jab
+#130 Opus asv0's Body Jab: HIT (rolled 34 under 84% - 2 to the body)
+      [opus chose stand] Load is 18 and my Body Jab landed, so standing keeps the lead. The Jab shows a 92% bust, which hands him a free counter. It's the last exchange and I lead 10-9, so bank it.
+#131 Opus asv0 STANDS at 18 / 24
+#132 Opus asv0 has the lead (a clean punch landed)
+#133 END OF ROUND 2: Tempo 10-9 on points (points 6 v 10 | ring 0-1 | aggression 4-5) - cards 19-19
+#134 Tempo's corner: his legs, +4 stamina
+      [opus chose Corner: head] My stamina is already full at 31/31, so legs gives nothing. Head is my lowest at 64%, and crits to a hurt head are knockdowns, so +5 head protects me through the final round.
+#135 Opus asv0's corner: his head, +5
+      [opus chose Check Hook, Cross, Body Jab] He slips most often, and a slip doesn't stop a hook, so I open with the Check Hook. The planned load of 20 earns bonus damage, and I can stand at 20 to keep the lead.
+#136 Opus asv0 leads: Check Hook and 2 more
+#137 Tempo answers: Block low
+#138 Opus asv0's Check Hook: MISS (rolled 97 over 70%)
+      [opus chose go] My load is 13 after the miss. A Jab can't bust: if it lands I'm at 17, and if it misses I'm at 22, so I keep the lead either way. The Cross busts 26% of the time.
+#139 Opus asv0 goes on: Jab
+#140 Opus asv0's Jab: HIT (rolled 80 under 84% - 3 to the head)
+      [opus chose stand] I'm at 17 and my jab landed, so standing keeps the lead. A Stiff Jab adds only 3 damage against a 20% bust and a free counter. I'll bank the lead and reset.
+#141 Opus asv0 STANDS at 17 / 24
+#142 Opus asv0 has the lead (a clean punch landed)
+      [opus chose Check Hook, Body Jab, Cross] He slips most, and a slip doesn't stop the Check Hook, so I open with it. A planned load of 20 earns the bonus, and I can stand at 20 after each result.
+#143 Opus asv0 leads: Check Hook and 2 more
+#144 Tempo answers: Trade, Cross
+#145 Opus asv0's Check Hook: MISS (rolled 71 over 70%)
+      [opus chose go] I'm at 13 and nothing has landed. A Jab can't bust: landing puts me at 17 with a clean hit, missing puts me at 22, inside the stand zone. Either way I keep the lead.
+#146 Opus asv0 goes on: Jab
+#147 Tempo's Cross: HIT (rolled 42 under 74% - 6 to the head)
+#148 it stops Opus asv0's combination
+#149 Tempo has the lead (the trade landed)
+#150 Tempo steps in - Close
+#151 Tempo leads: Right Hook and 2 more
+      [opus chose Block high] Block high stops his Right Hook 88% for 1 stamina. A stopped hook puts him at 13 load (8 plus 5 strain), so his next cards risk a bust and a free counter for me.
+#152 Opus asv0 answers: Block high
+#153 Tempo's Right Hook: BLOCKED (his block 88%: rolled 86)
+#154 Tempo goes on: Left Body Hook
+#155 Tempo's Left Body Hook: MISS (rolled 100 over 72%)
+#156 Tempo BUSTS: 17 + 10 strain = 27, over 24 - the combination stops, a free counter for him
+      [opus chose Counter: Left Hook] The window is open and I have stamina to spare (27 against his 10). The Left Hook gives the best expected damage, about 6 per throw (70% hit, 34% crit), to chip his 66 head.
+#157 Opus asv0 counters
+#158 Opus asv0's Left Hook: MISS (rolled 84 over 70%)
+#159 Tempo has the lead (he keeps it)
+#160 Tempo leads: Left Body Hook and 3 more
+      [opus chose Block low] Block low stops his Left Body Hook 88% for 1 stamina. A stopped 9-load punch puts him at 14 with strain, so his next cards risk a bust and a free counter for me.
+#161 Opus asv0 answers: Block low
+#162 Tempo's Left Body Hook: CRIT (his block 88%: rolled 90, it comes through; rolled 16 under crit 19% (+15 Left Body Hook, +6 Timing, -2 his Chin) - 11 to the body)
+      [opus chose Fire back: Left Hook] He is down to 9 stamina while I have 27. The window is open, and the Left Hook gives the best expected damage (70% hit). It adds to my head-damage lead on even cards.
+#163 Opus asv0 fires back
+#164 Opus asv0's Left Hook: HIT (rolled 54 under 70% - 7 to the head - Tempo's head is HURT)
+#165 it stops Tempo's combination
+#166 Tempo has the lead (the critical hit)
+#167 Tempo leads: Cross and 3 more
+      [opus chose Block high] Block high stops his Cross 88% for 1 stamina. A stopped Cross puts him at 12 load, and his low stamina plus bust risk could hand me a free counter on his hurt head.
+#168 Opus asv0 answers: Block high
+#169 Tempo's Cross: BLOCKED (his block 88%: rolled 82)
+#170 Tempo's Left Body Hook: HIT (rolled 27 under 72% - 7 to the body)
+#171 Tempo STANDS at 21 / 24 - near the line: he keeps the lead, +12% on his next opener
+#172 Tempo has the lead (a clean punch landed)
+#173 Tempo leads: Left Hook and 3 more
+      [opus chose Trade: Left Hook] His head is hurt, so a crit means a knockdown, and the Left Hook trade has the best crit odds (29%). My head at 77 can absorb his combination.
+#174 Opus asv0 answers: Trade, Left Hook
+#175 Tempo's Left Hook: CRIT (rolled 25 under crit 34% (+15 Left Hook, +6 Timing, -2 his Chin, +15 he is punching) - 18 to the head - Opus asv0's head is HURT)
+#176 KNOCKDOWN: a crit on a hurt head - Opus asv0 is down (his chin 72%: rolled 95)
+#177 Tempo has the lead (the knockdown)
+#178 Tempo leads: Body Jab and 2 more
+      [opus chose Clinch] My head is hurt and his two hidden cards could be head hooks. A clinch holds 80% and stops the whole combination. With him at 5 stamina, I attack once he runs dry.
+#179 Opus asv0 answers: Clinch
+#180 Opus asv0 ties him up (rolled 61 under 80%): the referee breaks them at Mid
+#181 Tempo has the lead (he keeps it)
+#182 Tempo leads: Body Jab and 1 more
+      [opus chose Trade: Check Hook] His head is hurt, so a crit means a knockdown. The Check Hook has the best crit odds (29%), about 20% for a knockdown. His Body Jab is cheap to absorb.
+#183 Opus asv0 answers: Trade, Check Hook
+#184 Tempo's Body Jab: MISS (rolled 97 over 84%)
+#185 Opus asv0's Check Hook: HIT (rolled 58 under 70% - 6 to the head)
+#186 it stops Tempo's combination
+#187 Opus asv0 has the lead (the trade landed)
+      [opus chose Body Jab, Check Hook] His head is hurt, so any head crit is a knockdown. Opening with a cheap Body Jab draws his guard low and lifts the Check Hook's crit chance to 39%. Load 13 is far from bust.
+#188 Opus asv0 leads: Body Jab and 1 more
+#189 Tempo answers: Trade, Cross
+#190 Opus asv0's Body Jab: HIT (rolled 43 under 84% - 2 to the body)
+#191 Tempo's Cross: HIT (rolled 51 under 74% - 6 to the head - Opus asv0's head is HURT)
+#192 it stops Opus asv0's combination
+#193 Opus asv0 has the lead (a clean punch landed)
+      [opus chose Jab, Check Hook, Cross] Last exchange, judges even, and his head is hurt with 5 stamina. The jab sets up a 39% Check Hook crit for a knockdown, and the cross adds more. I can stand if the load gets close to bust.
+#194 Opus asv0 leads: Jab and 2 more
+#195 Tempo answers: Slip
+#196 Opus asv0's Jab: SLIPPED (his slip 58%: rolled 53)
+#197 Tempo counters
+#198 Tempo's Cross: CRIT (rolled 17 under crit 44% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach, +20 counter) - 11 to the head)
+#199 Opus asv0 is rocked but his chin holds (rolled 54 under 72%)
+#200 Tempo has the lead (the critical hit)
+#201 END OF ROUND 3: Tempo 10-8 on the knockdown (points 6 v 15 | ring 0-1 | aggression 2-3) - cards 27-29
+#202 Tempo wins by the judges
+RESULT: {"winner":1,"name":"Tempo","how":"the judges","score":[27,29],"kds":[0,1]}

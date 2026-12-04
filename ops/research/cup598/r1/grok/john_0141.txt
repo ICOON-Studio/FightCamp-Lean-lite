@@ -1,0 +1,18 @@
+Bout b4: John tfz0 v Tempo. Round 3 of 3, exchange 1 of 10. The judges: 19-19.
+Range: Mid. John tfz0 has the lead.
+You - John tfz0: head 82/122, body 48/65, stamina 24/31, guard 6/6.
+Him - Tempo: head 59/122, body 65/65, stamina 16/28, guard 6/6, HEAD HURT.
+YOUR MOVE (react): pick one of the 5 actions.
+What just happened: Tempo's corner: his legs, +4 stamina / John tfz0's corner: his head, +5
+Think about now:
+- A window is open: something just went wrong for one man. Options: Press: Check Hook, Press: Cross, Press: Jab, Press: Stiff Jab, Bank it. Best punch: Press: Jab (hit 84%, crit 29%).
+- Stamina: you 24/31, him 16/28 - every card costs stamina; his head is HURT: a crit to the head now is a knockdown; the judges have it 19-19.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): His single jab lands only 59% for 3. My left hook trades at 70% for 7, crit 19%, and he's out of stamina. It's the last exchange, so I'm chasing the round. | My head is lowest at 63%, and he hunts it with hooks. Stamina is nearly full, so +5 head keeps me further from a hurt-head knockdown in the deciding round. | The jab matches his jab by both area and kind, a clean counter. He slips jab leads, and the check hook behind it can't be slipped and crits 29%.
+YOUR MOVES:
+1) Press: Check Hook [cost 3] - hit 70%, crit 39%, damage 6 (crit 11)
+2) Press: Cross [cost 3] - hit 74%, crit 34%, damage 5 (crit 9)
+3) Press: Jab [cost 2] - hit 84%, crit 29%, damage 3 (crit 5)
+4) Press: Stiff Jab [cost 2] - hit 80%, crit 29%, damage 3 (crit 5)
+5) Bank it [cost 0] - +1 stamina, the exchange ends
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

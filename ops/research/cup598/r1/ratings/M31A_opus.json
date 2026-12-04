@@ -1,0 +1,27 @@
+{
+ "fun": 5,
+ "mechanics": 5,
+ "depth": 5,
+ "clarity": 4,
+ "fifth_axis": "decisions outweigh dice",
+ "fifth": 4,
+ "lowest": "clarity",
+ "changes": [
+  "Show a live running scorecard each exchange: points, ring and aggression per side, and how each landed punch or crit counts, so damage and judging line up visibly.",
+  "Make ring generalship a published, predictable tiebreak (e.g. who held the lead more exchanges) instead of a hidden category that silently decides rounds.",
+  "Reduce swing on single rolls (crit and block-through spikes) so reads like 'he only blocks high' pay off more reliably than a 99 coming through."
+ ],
+ "moment": {
+  "bout": "r1_M31A_opus_v_fable",
+  "lines": "#121-#125",
+  "what": "I broke his guard and pressed a 26-damage Overhand crit to close round 2, yet the round went to Fable on ring generalship (points 11 v 10). The biggest punch of the fight scored like nothing, which shows how opaque the judging is versus the damage model."
+ },
+ "summary": "The match-the-card rule creates real puzzles: openers that dodge a habitual block, clean counters, reading follow-ups from the opener's area and kind. But the outcomes felt dominated by dice spikes and opaque judging, and I lost all three bouts by one point with no clear sense why. Clinch spam, gassed bots trading lone jabs, and rounds decided on hidden ring or aggression tallies undercut the satisfying tactical layer underneath.",
+ "seat": "opus",
+ "v": "M31A",
+ "bouts": [
+  "r1_M31A_opus_h1",
+  "r1_M31A_opus_h2",
+  "r1_M31A_opus_v_fable"
+ ]
+}

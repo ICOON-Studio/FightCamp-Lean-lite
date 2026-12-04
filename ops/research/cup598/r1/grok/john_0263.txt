@@ -1,0 +1,30 @@
+Bout b7: John x2b0 v Tempo. Round 3 of 3, exchange 4 of 10. The judges: 17-20.
+Range: Mid. Tempo has the lead.
+You - John x2b0: head 82/122, body 60/65, stamina 25/31, guard 6/6.
+Him - Tempo: head 108/122, body 56/65, stamina 14/28, guard 6/6.
+Tempo leads: you see his Body Jab and 2 more card(s) face down.
+YOUR MOVE (answer): pick one of the 13 actions.
+What just happened: Tempo's corner: his legs, +4 stamina / John x2b0's corner: his head, +5 / John x2b0 leads: Check Hook and 1 more / Tempo answers: Block high / John x2b0's Check Hook: BLOCKED (his block 91%: rolled 69) / John x2b0 goes on: Jab / John x2b0's Jab: BLOCKED (his block 91%: rolled 9) / John x2b0 STANDS at 22 / 24 - near the line: he keeps the lead, +12% on his next opener / John x2b0 has the lead (he stood near the line) / John x2b0 leads: Body Cross and 1 more / Tempo answers: Trade, Cross / John x2b0's Body Cross: CRIT (rolled 24 under crit 29% (+10 Body Cross, +6 Timing, -2 his Chin, +15 he is punching) - 9 to the body) / Tempo's Cross: HIT (rolled 33 under 74% - 6 to the head) / it stops John x2b0's combination / John x2b0 has the lead (the critical hit) / John x2b0 leads: Body Cross and 1 more / Tempo answers: Slip / John x2b0's Body Cross: SLIPPED (his slip 58%: rolled 56) / Tempo counters / Tempo's Cross: CRIT (rolled 27 under crit 44% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach, +20 counter) - 11 to the head) / Tempo has the lead (the critical hit)
+Think about now:
+- Tempo leads with a Body Jab and 2 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block low (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Right Hook 7, Jab 7, Cross 6, Body Jab 6, Left Hook 2, Left Body Hook 2 - what usually follows his Body Jab?
+- Stamina: you 25/31, him 14/28 - every card costs stamina; the judges have it 17-20 against you.
+His load this combination: 0 planned + 0 strain = 0 / line 24.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): Every add busts at 100%. Standing at 22 is inside the 20-24 band, so I keep the lead and get +12% on my next opener. | He blocked high last time, so I'll open to the body with the +12% bonus. The check hook follows a body shot, so its crit chance goes up to 29%, at a safe load o | The body cross just crit him for 9, and a body opener gets past his high block. A check hook after a body shot crits 29%, at a safe load of 16.
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Body Jab; it hits 84%, crit 19%
+2) Block high [cost 1] - does not stop a Body Jab; it hits 84%, crit 19%
+3) Block low [cost 1] - stops his Body Jab 88%; it hits 84%, crit 19%
+4) Slip [cost 1] - stops his Body Jab 54%; it hits 84%, crit 19%
+5) Roll [cost 1] - does not stop a Body Jab; it hits 84%, crit 29% (you move INTO it: +2 damage)
+6) Step back [cost 1] - gets away 67% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 84%, crit 9%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 84%, crit 9%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 74%, crit 14%, damage 5 (crit 9); his punches meet no defence
+10) Trade: Stiff Jab [cost 1] - your Stiff Jab: hit 80%, crit 9%, damage 3 (crit 5); his punches meet no defence
+11) Trade: Check Hook [cost 2] - your Check Hook: hit 70%, crit 19%, damage 6 (crit 11); his punches meet no defence
+12) Trade: Body Cross [cost 2] - your Body Cross: hit 74%, crit 14%, damage 4 (crit 7); his punches meet no defence
+13) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...
