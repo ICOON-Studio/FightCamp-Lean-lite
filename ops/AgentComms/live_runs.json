@@ -208,14 +208,13 @@
   "WALK4": {
    "agent": "claude-console",
    "title": "Walking round 4: the guard rear knee, the weight before the step, the pivots",
-   "status": "running",
+   "status": "landed",
    "started": "2026-12-04T20:20+02:00",
-   "eta": "about 2 hours",
    "branch": "walk4",
    "worktree": "E:/FightCamp/wt/walk2b",
    "brief": "ops/research/TASK_WALK4.md",
    "tab": "c8 (S599)",
-   "note": "holds Cascadeur; does not merge"
+   "note": "S599 merged (2eef53203): every ruler bar passes (slide max 0.135), knees over the toes (main 15 failures -> 0), weight shift 2.3 cm before the foot leaves; critics side 8/8/7/8, front 8/7/8/8 (bar 7 passed). The 30 fps window over a stop scores 5/5/4: the bounce dwells, a one-frame torso pop at the start of a step out, the shift reads small from the front. Pivot takes made, NOT wired (needs a turn slot). Films sent to him; his OK open. Tab closed."
   },
   "DEFENCE5": {
    "agent": "claude-console",
@@ -230,10 +229,11 @@
   "PROGRESS4": {
    "agent": "claude-console",
    "title": "Progression round 4: an upgrade you can feel - a cheaper card, and a pick between three families",
-   "status": "waiting",
-   "started": "2026-12-04T21:20+02:00",
+   "status": "running",
+   "started": "2026-12-04T22:08+02:00",
    "brief": "ops/research/TASK_PROGRESS4.md",
-   "note": "briefed, NOT launched: three console workers already run (kicks 3, walk 4, defence 5). Launch in the first freed seat; node only, main checkout."
+   "note": "main checkout, node only, 2 processes (DEFENCE5 probes beside it)",
+   "eta": "about 2-3 hours"
   }
  },
  "codex_budget": {

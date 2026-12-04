@@ -29,12 +29,15 @@ ops/research/PUNCHERS_CHANCE_PLAN_S599.md: where each part stands, the fighter s
 PROGRESS4 passes and two critics score 7. The scale-up plan itself: ops/research/PROGRESSION_SCOPE_S597.md (training never reaches the card fight today: W1).
 
 ## RUNS (check each at the source; a run's own status file before calling it running)
-- WALK4 (tab c8 of S599, worktree E:/FightCamp/wt/walk2b, branch walk4; holds Cascadeur): collect docs/WALK4_RESULT.md, OPEN the
-  sheet and the knee close-up, merge only if the ruler still passes. It does not merge itself.
+- WALK4: LANDED AND MERGED (docs/WALK4_RESULT.md): every ruler bar passes, knees over the toes, weight before the foot; critics
+  side 8/8/7/8, front 8/7/8/8. HIS LOOK IS OPEN (films sent + review page). Left: the 30 fps stop window scores 5/5/4 (bounce dwell,
+  a one-frame torso pop at the start of a step out - source unproven, measure with JoinSmoother / FloorStand off; no fix layer), the
+  pivot takes are made but NOT wired (needs a turn slot in FreeBoxer + turn on the body). No WALK5 before his look.
+- PROGRESS4 (tab c10, main checkout, node only): collect docs/PROGRESS4_RESULT.md.
 - KICKFIGHT3 (tab c3, E:/FightCamp/wt/kickfight3, branch kickfight3): probe first (Step in by height); ports only if the bars pass;
   does not merge. Collect docs/KICKFIGHT3_RESULT.md.
 - PROGRESS3: LANDED, FAILED (docs/PROGRESS3_RESULT.md; see METHOD). PROGRESS4 briefed, NOT launched (three workers were running):
-  launch it in the first free seat (main checkout, node only).
+  launched 22:08 (see below).
 - DEFENCE5 (tab c9, main checkout, node at 2 processes; probe only): collect docs/DEFENCE5_RESULT.md.
 - GROUNDLOCK1: held and collected by the S596 session (its tab c59). RESOLVE2 (ops/research/TASK_RESOLVE2.md) waits for it.
 - CUP598: PAUSED by its own low-memory stop (ops/research/cup598/STATUS.md). He said "When I finish" (playing New World): restart
@@ -42,12 +45,12 @@ PROGRESS4 passes and two critics score 7. The scale-up plan itself: ops/research
   dropped versions are out; the note is at the top of TASK_CUP598.md). Its fix copy C2 raises early endings 29 -> 42% (fails).
 - NIGHTRED598: worktree E:/FightCamp/wt/nightred598 seeded, NOT launched (memory). Launch when memory is under 85%; keep it off
   Fight4Show / Fight4RingRuns (GROUNDLOCK1) and Fight4AnswerKick (KICKFIGHT3).
-- BRIEFED, NOT LAUNCHED: PROGRESS4, RESOLVE2 (after GROUNDLOCK1).
+- BRIEFED, NOT LAUNCHED: RESOLVE2 (after GROUNDLOCK1).
 - LANDED THIS SESSION (merged): OVERHAND2 (his OK open on the board), WALK2B, WALK3. Critics: DEFENCE4 A 6/7, MATCH32 A 4/4,
   RESOLVE1 6/4/6/5/5. PIVOT2's probe (8 of 28 runs) was not rerun - parked if Q-391 is Yes.
 
 ## NEXT, IN ORDER
-1. Collect WALK4, KICKFIGHT3, DEFENCE5 as their result pages appear; PROGRESS4 into the first free seat (the Monitor: a loop on those files; agent_events.py does not
+1. Collect KICKFIGHT3, DEFENCE5, PROGRESS4 as their result pages appear (the Monitor: a loop on those files; agent_events.py does not
    see console tabs).
 2. NIGHTRED598 and the cup when his game is closed. 3. RESOLVE2 after GROUNDLOCK1. 5. The v2 fight stage's frame order (WALK3 "For
    Claude" 1: the same one-frame-late order as FREE PLAY had; a red check first, then the one line).
