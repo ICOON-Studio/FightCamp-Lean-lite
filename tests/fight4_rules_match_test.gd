@@ -2,6 +2,7 @@ extends SceneTree
 ## GODOTFIGHT1A (S596): the GDScript fight4 rules play EXACTLY the bouts the JS plays. For every bout of every
 ## fixture (tests/fixtures/fight4/*.json, made by proto/twohands/tools/fight4_dump.mjs) build G with the fixture's
 ## TUNE, replay the recorded decisions, and compare every log line (text, s, v, r, x, d) and the end block.
+## NARRATE7 (S597): also the cause record - every punch line's c and every lead line's cause, field for field.
 ## Also TUNE parity: default.json's TUNE equals F4Data.TUNE key for key (a JS default that moved shows here).
 ## Godot --headless --audio-driver Dummy --path . --script res://tests/fight4_rules_match_test.gd
 
@@ -150,6 +151,10 @@ static func compare(G: Dictionary, b: Dictionary, tag: String) -> String:
 			bad = "v %s v %s" % [str(e.v), str(j.v)]
 		elif e.r != j.r or e.x != j.x or e.d != j.d:
 			bad = "r/x/d %d.%d.%d v %d.%d.%d" % [e.r, e.x, e.d, j.r, j.x, j.d]
+		elif not same_num_tree(e.get("c"), j.get("c")):   # NARRATE7: what the punch's dice met (F4Cause.gd = fight4_rules.mjs factOf)
+			bad = "c %s v %s" % [str(e.get("c")), str(j.get("c"))]
+		elif not same_num_tree(e.get("cause"), j.get("cause")):   # NARRATE7: what decided the exchange (causeOf)
+			bad = "cause %s v %s" % [str(e.get("cause")), str(j.get("cause"))]
 		if bad:
 			return "%s line %d (%s)\n  JS: %s\n  GD: %s" % [tag, i, bad, j.t, e.t]
 	if mine.size() != theirs.size():

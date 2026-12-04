@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;color:#fff;background:#1b1d24}
+.ring{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#4a3f36 0%,#25222a 55%,#141419 100%)}
+.rope{position:absolute;left:0;right:0;height:10px;border-radius:5px}
+.r1{top:300px;background:#c0392b}.r2{top:390px;background:#e8e8e8}.r3{top:480px;background:#2e5fb8}
+.canvas{position:absolute;left:0;right:0;top:560px;height:260px;background:linear-gradient(#d9d3c8,#b9b2a6)}
+.fighter{position:absolute;top:300px;width:150px;height:280px;border-radius:80px 80px 20px 20px}
+.f1{left:790px;background:linear-gradient(#e7b98f 0 45%,#2747a8 45% 72%,#6b2a1a 72%)}
+.f2{left:990px;background:linear-gradient(#7a4a2e 0 45%,#c0262d 45% 72%,#555 72%)}
+.hud{position:absolute;top:18px;height:160px;width:560px;background:#0f1117e6;border-radius:6px;padding:16px 22px}
+.hl{left:18px;border-bottom:6px solid #2f7de1}.hr{right:18px;border-bottom:6px solid #e0333d;text-align:right}
+.name{font-size:44px;font-weight:900;font-style:italic;letter-spacing:1px}
+.hl .name{color:#5aa2ff}.hr .name{color:#ff5a5f}
+.sub{font-size:16px;color:#aeb4c2;letter-spacing:2px}
+.stats{margin-top:10px;font-size:20px;color:#cfd5e0}.stats b{font-size:34px;color:#fff}
+.round{position:absolute;left:810px;top:18px;width:300px;height:110px;background:#0f1117;border-radius:8px;text-align:center;padding-top:8px}
+.round .r{font-size:50px;font-weight:900;color:#ffcf2e;font-style:italic}.round .e{font-size:18px;color:#cfd5e0;letter-spacing:2px}
+.ver{position:absolute;left:18px;top:186px;font-size:14px;color:#ffcf2e;background:#000a;padding:4px 10px;border-radius:4px}
+/* the line meter */
+.meter{position:absolute;left:470px;top:600px;width:980px;height:150px;background:#0f1117ee;border-radius:10px;padding:16px 26px}
+.mt{font-size:18px;letter-spacing:3px;color:#aeb4c2;font-weight:700}
+.mt b{color:#ffcf2e;font-size:24px}
+.track{position:relative;margin-top:14px;height:46px;background:#2a2e3a;border-radius:6px;overflow:hidden}
+.seg{position:absolute;top:0;height:46px;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;border-right:2px solid #0f1117}
+.land{background:#2f7de1}.strain{background:repeating-linear-gradient(45deg,#e0333d 0 10px,#a0222a 10px 20px)}.ghost{background:#ffcf2e55;border:2px dashed #ffcf2e;color:#ffcf2e}
+.zone{position:absolute;top:0;height:46px;background:#3fbf6a44;border-left:2px solid #3fbf6a}
+.linemark{position:absolute;top:-6px;width:4px;height:58px;background:#fff}
+.ticks{position:relative;height:22px;font-size:14px;color:#aeb4c2}.ticks span{position:absolute;top:2px;white-space:nowrap}
+/* strip */
+.strip{position:absolute;left:20px;top:790px;width:430px;height:270px;background:#0f1117ee;border-radius:10px;padding:14px}
+.slot{display:inline-block;width:94px;height:150px;margin-right:6px;border-radius:6px;vertical-align:top;padding:8px;font-size:14px;font-weight:700;position:relative}
+.done{background:#1f3c6e;border:3px solid #2f7de1}.blk{background:#4a1d22;border:3px solid #e0333d}.next{background:#3a3110;border:3px dashed #ffcf2e}.empty{background:#22252e;border:3px solid #333;color:#555;font-size:40px;text-align:center;padding-top:40px}
+.res{position:absolute;bottom:8px;left:8px;right:8px;font-size:13px}
+.strip .t{font-size:14px;letter-spacing:2px;color:#aeb4c2;margin-bottom:8px}
+.strip .his{margin-top:10px;font-size:15px;color:#cfd5e0}
+/* choice cards */
+.choices{position:absolute;left:470px;top:770px;width:1430px;height:290px;display:flex;gap:18px}
+.card{flex:1;background:#151821;border-radius:10px;padding:18px 22px;border:3px solid #3a3f4d;position:relative}
+.card h2{font-size:38px;font-weight:900;font-style:italic;letter-spacing:1px}
+.card .k{font-size:15px;letter-spacing:2px;color:#aeb4c2;margin-bottom:6px}
+.big{font-size:52px;font-weight:900}
+.row{display:flex;gap:26px;margin-top:8px;font-size:19px;color:#cfd5e0}.row b{color:#fff;font-size:26px}
+.go{border-color:#ffcf2e}.go h2{color:#ffcf2e}
+.stand{border-color:#3fbf6a}.stand h2{color:#3fbf6a}
+.alt{border-color:#5aa2ff}.alt h2{color:#5aa2ff}
+.red{color:#ff6b70}.grn{color:#5fdc8a}
+.btn{position:absolute;bottom:16px;left:22px;right:22px;height:46px;border-radius:6px;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;color:#111}
+.go .btn{background:#ffcf2e}.stand .btn{background:#3fbf6a}.alt .btn{background:#5aa2ff}
+.note{position:absolute;right:18px;top:192px;width:420px;font-size:16px;color:#cfd5e0;background:#0f1117cc;padding:12px 16px;border-radius:8px;line-height:1.4}
+.note b{color:#ffcf2e}
+.tag{position:absolute;left:18px;top:222px;font-size:20px;font-style:italic;color:#fff;background:#0f1117cc;padding:8px 14px;border-radius:6px}
+</style></head><body>
+<div class="ring"></div><div class="rope r1"></div><div class="rope r2"></div><div class="rope r3"></div><div class="canvas"></div>
+<div class="fighter f1"></div><div class="fighter f2"></div>
+<div class="hud hl"><div class="name">SILK</div><div class="sub">OUT-FIGHTER · YOU · LINE 23</div><div class="stats">STAMINA <b>21</b>/31 &nbsp; GUARD <b>5</b>/6 &nbsp; HEAD 89</div></div>
+<div class="round"><div class="r">R3</div><div class="e">EXCH 4 / 10 · YOUR LEAD</div></div>
+<div class="hud hr"><div class="name">IRON</div><div class="sub">PRESSURE FIGHTER · LINE 28</div><div class="stats">HEAD 104 &nbsp; GUARD <b>4</b>/6 &nbsp; STAMINA <b>14</b>/22</div></div>
+<div class="ver">CRITIC A 10/10 · BUST AT THE LINE, decided punch by punch</div>
+<div class="tag">▶ Your Cross was blocked: it comes back heavy, +4 load. Go on or stand?</div>
+<div class="note"><b>What is new on this screen</b><br>1. You decide AFTER each punch: go on or stand (31's "one more card").<br>2. Every next card shows its bust chance from HIS answer, as a number.<br>3. Standing in the green band (two under your line or closer) keeps the lead and banks the load as damage on your next opener.<br>4. Each style has its own line (Silk 23, Iron 28).<br>5. He sees your load too: a block near your line can make you bust.</div>
+<div class="meter"><div class="mt">LOAD <b>15 / 23</b> &nbsp;·&nbsp; GREEN BAND 21-23: stand here = keep the lead + <span class="grn">+12% damage on the next opener</span></div>
+<div class="track">
+<div class="seg land" style="left:0;width:170px">JAB 4 ✓</div>
+<div class="seg land" style="left:170px;width:298px">CROSS 7 ✗ blocked</div>
+<div class="seg strain" style="left:468px;width:170px">+4 STRAIN</div>
+<div class="seg ghost" style="left:638px;width:290px">L.HOOK 8 → 23</div>
+<div class="zone" style="left:851px;width:77px"></div>
+<div class="linemark" style="left:926px"></div></div>
+<div class="ticks"><span style="left:0">0</span><span style="left:460px">11</span><span style="left:630px">15 now</span><span style="left:840px">21</span><span style="left:905px">23</span></div></div>
+<div class="strip"><div class="t">COMBINATION · FROM MID</div>
+<div class="slot done">1 JAB<br>load 4<div class="res grn">LANDED<br>3 dmg</div></div><div class="slot blk">2 CROSS<br>load 7<div class="res red">BLOCKED<br>+4 strain</div></div><div class="slot next">3 L.HOOK<br>load 8<div class="res" style="color:#ffcf2e">NEXT?</div></div><div class="slot empty">4</div>
+<div class="his">HIS ANSWER: <b>Block high</b> (stays up)<br>HE SEES: your load 15 / 23</div></div>
+<div class="choices">
+<div class="card go"><div class="k">GO ON · THROW CARD 3</div><h2>LEFT HOOK</h2><div class="row"><div>HIT <b>58%</b></div><div>DMG <b>6-10</b></div><div>CRIT <b>14%</b></div></div><div class="row"><div>Lands: <b class="grn">23 / 23</b>, stand in the green band</div></div><div class="row"><div>Blocked: <b class="red">27 = BUST</b> · <b class="red">42%</b></div></div><div class="btn">THROW · 2 STAMINA</div></div>
+<div class="card alt"><div class="k">GO ON · SWAP CARD 3</div><h2>BODY JAB</h2><div class="row"><div>HIT <b>81%</b></div><div>DMG <b>2-3</b></div><div>CRIT <b>9%</b></div></div><div class="row"><div>Lands: <b>20 / 23</b> (one under the band)</div></div><div class="row"><div>Blocked: <b class="red">24 = BUST</b> · <b>19%</b></div></div><div class="btn">THROW · 1 STAMINA</div></div>
+<div class="card stand"><div class="k">STAND · END THE COMBINATION</div><h2>STAND AT 15</h2><div class="row"><div>KEEP THE LEAD <b>61%</b></div></div><div class="row"><div>Under the band: <b>no</b> damage carried</div></div><div class="row"><div>Stamina back <b class="grn">+1</b></div></div><div class="btn">STAND</div></div>
+</div>
+</body></html>

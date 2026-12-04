@@ -65,10 +65,10 @@ static func project(o: Dictionary) -> Dictionary:
 	var r: Dictionary = {"t": "line", "b": {"k": b.k, "text": b.text, "key": b.key, "icon": b.icon, "big": 1 if W.jt(b.big) else 0, "voice": pv(b.voice)} if b != null else null}
 	if o.has("part"):
 		var x: Dictionary = o.part
-		r.part = {"k": x.k, "last": x.last, "text": x.text, "chain": x.chain, "icon": x.icon}
+		r.part = {"k": x.k, "last": x.last, "why": x.why, "text": x.text, "chain": x.chain, "icon": x.icon}   # NARRATE7: the hurt-choice WHY
 	if o.has("ex"):
 		var x: Dictionary = o.ex
-		r.ex = {"pbp": {"k": x.pbp.k, "text": x.pbp.text, "key": x.pbp.key, "icon": x.pbp.icon, "chain": x.pbp.chain, "side": x.pbp.side, "total": x.pbp.total, "voice": pv(x.pbp.voice)},
+		r.ex = {"pbp": {"k": x.pbp.k, "text": x.pbp.text, "hero": x.pbp.hero, "key": x.pbp.key, "icon": x.pbp.icon, "chain": x.pbp.chain, "side": x.pbp.side, "total": x.pbp.total, "voice": pv(x.pbp.voice)},
 			"an": {"text": x.an.text, "key": x.an.key, "tip": x.an.tip if W.jt(x.an.tip) else "", "sub": x.an.get("sub", ""), "voice": pv(x.an.voice)}, "next": x.next, "rule": x.rule, "tag": x.tag, "row": x.row, "last": x.last}
 	return r
 

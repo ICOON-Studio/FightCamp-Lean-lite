@@ -4,6 +4,11 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.25', date: '2026-12-04', items: [
+    'Decks page: each deck\'s picture now shows its move in the open upper-left; the fan of three cards is smaller, in the lower-right corner, never over the move (your marks on Q-S294-379). Same in the .exe (TITLE > DECKS).',
+    'Deck pictures: the critic\'s 11 wrong moves redrawn from our own poses - a real triangle and armbar (BJJ and MMA), the knee on the face, a real uppercut, the elbow without the stray red glove, open-finger MMA gloves on the cross, the Thai clinch in a Thai ring, the karate kick with one kicking leg.',
+    'No glow on any deck picture or deck card: the soft burst where a hit lands is now a few short sharp strike lines; no glow behind the page or a picked card.',
+  ] },
   { v: '0.597.24', date: '2026-12-04', items: [
     'Sharper fighters: most fight pictures (men and women) are now drawn from 1024 px renders instead of 480, so outlines, faces and gloves stay crisp at the big ring size. Same poses, same places on the canvas.',
   ] },

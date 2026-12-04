@@ -5,6 +5,7 @@ extends RefCounted
 
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const C := preload("res://scripts/rules/fight4/F4Core.gd")
+const Ca := preload("res://scripts/rules/fight4/F4Cause.gd")
 
 
 static func beat(G: Dictionary) -> void:
@@ -19,6 +20,7 @@ static func beat(G: Dictionary) -> void:
 	cur.feintDone = 1
 	if fi:
 		G.f[k].st = max(0, G.f[k].st - C.feint_price(T, id))
+	Ca.ev(G, {"t": "feint", "id": id, "bit": 1 if a and (a.t == "slip" or a.t == "roll") else 0})   # NARRATE7
 	if a and (a.t == "slip" or a.t == "roll"):
 		if T.feintOpen == 2:
 			cur.feintPen = T.feintLatePen if fi and T.feintLatePen else T.feintPen

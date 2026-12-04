@@ -6,6 +6,7 @@ extends RefCounted
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const C := preload("res://scripts/rules/fight4/F4Core.gd")
 const K := preload("res://scripts/rules/fight4/F4Corner.gd")
+const Ca := preload("res://scripts/rules/fight4/F4Cause.gd")
 
 
 static func finish(G: Dictionary) -> Dictionary:
@@ -18,6 +19,7 @@ static func finish(G: Dictionary) -> Dictionary:
 	var nl: int = k
 	var why: String = "he keeps it"
 	var n: int = cur.combo.size()
+	var cz = null if G.sim else Ca.cause_of(G, cur)   # NARRATE7: what decided the exchange, before the stamina ticks
 	if cur.get("feint", 0) and cur.get("fi", 0) and not cur.get("feintDone", 0):   # FEINTANY1: the exchange ended before his fake was shown - not paid, the once-a-round comes back
 		G.f[k].feintR = max(0, G.f[k].get("feintR", 0) - 1)
 	if cur.kd >= 0:
@@ -151,7 +153,10 @@ static func finish(G: Dictionary) -> Dictionary:
 	if nl != was:
 		C.stat(G, "leadChange")
 	C.stat(G, "exch")
-	C.say(G, F[nl].n + " has the lead (" + why + ")", {"lead": nl, "why": why, "was": was, "lk": k, "left": cur.combo.slice(cur.i), "ended": cur.ended})
+	var lm: Dictionary = {"lead": nl, "why": why, "was": was, "lk": k, "left": cur.combo.slice(cur.i), "ended": cur.ended}
+	if cz != null:
+		lm.cause = cz
+	C.say(G, F[nl].n + " has the lead (" + why + ")", lm)
 	G.ex += 1
 	G.cur = null
 	G.phase = "lead"

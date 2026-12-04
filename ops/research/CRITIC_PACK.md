@@ -459,3 +459,28 @@ The gym on Home has people in it: the club's fighters and members, working at eq
 - In the 3D fight a landed body hook bends the hit boxer on the blow (S547). The body cross is not thrown there yet.
 
 SANDBOX (S412): the player runs any gym with any boxers, men or women. Never write about one boxer as the story, and never a fixed he or she in text or mockups.
+
+## Added S597: THE CARD FIGHT ("Puncher's Chance", the fight the player plays at every booked bout)
+Read from the code (proto/twohands/core/fight4_rules.mjs; the .exe twin scripts/rules/fight4/*.gd, kept 0-diff by a match test).
+The owner plays every booked bout of his gym in it (S596 "Yes, I play them"); the old auto fight is only a test tool now.
+- SHAPE: 3 rounds x 10 exchanges. A 9-tile line; the men start each round at Mid. Head 80, body 35, stamina 10 (cardio adds).
+  Range words: Close / Mid / Long / Out of reach; a punch only reaches some ranges (hooks and uppercuts Close only).
+- AN EXCHANGE: one man LEADS and lays out a combination (up to 3 punches, up to 4 cards with steps; each card costs stamina,
+  1 light / 2 medium / 3 heavy). The other man SEES it and ANSWERS: take it, block head or block body, slip, roll, step back,
+  trade (fire a punch of his own), clinch (Close / Mid), on the kickboxing deck also step in under a kick. Every option shows its
+  hit %, crit % and damage; the dice roll in view. A landed slip can open a counter window (a REACT step).
+- THE LEADER'S TOOLS: a Guard while leading (his block % minus 10 against a trade-back, fading 10 a punch), a feint (one card shown
+  and not thrown: a slip / roll / block on that zone bites, -15 for the punches after), steps as cards (the other man sees the feet).
+- THE LEAD changes hands by what happened (a counter, a crit, a broken guard, a combination that fell short); a block alone does not win it.
+- CARDS: boxing basics Jab, Body Jab, Cross, Left Hook; style cards - out-fighter Stiff Jab, Check Hook (+ Body Cross); pressure
+  Overhand, Uppercut, Left Body Hook; counter-puncher Right Hook, Left Body Hook. Kickboxing deck adds Low / Body / Head Kick, Teep, Knee.
+- NUMBERS THAT MOVE: tired (stamina 3 or under) = hit -15 and block / slip -5 (FIGHT4FIX1, ON); a hurt pressure fighter goes wild
+  (+15% damage, -10 hit); full-reach straight punches crit +10, straight punches at Close hit -10; body work drains stamina.
+- SCORING: the judge counts clean punches by weight (light 1, medium 2, heavy 3, a crit +1); a knockdown = 10-8; a round within 1 point
+  goes to ring generalship (ropes, closing the distance) then effective aggression; holding: a warning, then a point off at the 3rd hold.
+- BETWEEN ROUNDS: the corner does one thing (legs, body or cut); the breath can be bought back.
+- WHAT CRITICS MEASURE IT WITH: bot probes (one-step and look-ahead bots, 4 seeds, the styles' win %s, the worst pairing, early endings,
+  fixed-habit rows such as always block high, always cover) and THE THINKING PREMIUM (core3_skill.mjs, S585): how much a reading
+  player beats the best no-read habit. A rule that adds only a filter, not a decision, does not raise depth.
+- OPEN ROUNDS ON IT (S597): DEFENCE (block by body part + COVER, round 4), MATCH31 (Agonia match / 31 bust, critics), HIDDEN1 (show
+  less of his lead), KICKFIGHT1 (kickboxing deck in the career), PROGRESS2 (cards that grow with training, sports that unlock).

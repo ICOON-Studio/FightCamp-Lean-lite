@@ -19,9 +19,9 @@ export function run(o, log) {
     if (e.end) { const s = fightStory(N, e); out.push({ t: 'end', lines: s.lines, voice: s.voice.map(pv) }); continue; }
     if (e.corner != null) { out.push({ t: 'corner' }); continue; }
     acc.push(e); const b = onLine(N, e), rec = { t: 'line', b: b ? { k: b.k, text: b.text, key: b.key, icon: b.icon, big: b.big ? 1 : 0, voice: pv(b.voice) } : null };
-    if (e.lead == null) { const x = onPartial(N, acc); rec.part = { k: x.k, last: x.last, text: x.text, chain: x.chain, icon: x.icon }; }
+    if (e.lead == null) { const x = onPartial(N, acc); rec.part = { k: x.k, last: x.last, why: x.why, text: x.text, chain: x.chain, icon: x.icon };   /* NARRATE7: the hurt-choice WHY */ }
     else { const x = onExchange(N, acc); acc = [];
-      rec.ex = { pbp: { k: x.pbp.k, text: x.pbp.text, key: x.pbp.key, icon: x.pbp.icon, chain: x.pbp.chain, side: x.pbp.side, total: x.pbp.total, voice: pv(x.pbp.voice) },
+      rec.ex = { pbp: { k: x.pbp.k, text: x.pbp.text, hero: x.pbp.hero, key: x.pbp.key, icon: x.pbp.icon, chain: x.pbp.chain, side: x.pbp.side, total: x.pbp.total, voice: pv(x.pbp.voice) },
         an: { text: x.an.text, key: x.an.key, tip: x.an.tip || '', sub: x.an.sub || '', voice: pv(x.an.voice) }, next: x.next, rule: x.rule, tag: x.tag, row: x.row, last: N.last }; }
     out.push(rec); }
   return { out, spoke: N.spoke };

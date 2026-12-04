@@ -15,7 +15,7 @@ const BAND_H := 50.0
 const PIC_H := 270.0
 const BAR_H := 58.0
 const FAN_CARD := Vector2(170, 236)
-const FAN_SCALE := 0.62
+const FAN_SCALE := 0.46   # DECKS3: the fan small in the corner, never over the move (his "cards are hiding the kick")
 
 var deck: Dictionary = {}
 var play_btn: Button
@@ -70,7 +70,8 @@ func setup(d: Dictionary, status: Dictionary, noplay: Dictionary, w: float) -> v
 		add_child(play_btn)
 
 
-## the fan: three cards of the deck, the middle one on top, over a green BROWSE plate (a deck with no cards: three backs)
+## the fan: three cards of the deck, the middle one on top, over a green BROWSE plate (a deck with no cards: three backs).
+## DECKS3: 150 x 132 in the painting's lower-right corner - the paintings keep their move in the open upper-left two thirds.
 func _fan(cards: Array, st: String, noplay: Dictionary) -> void:
 	var w := size.x
 	fan = Button.new()
@@ -78,8 +79,8 @@ func _fan(cards: Array, st: String, noplay: Dictionary) -> void:
 	fan.focus_mode = Control.FOCUS_NONE
 	for s in ["normal", "hover", "pressed", "focus", "disabled"]:
 		fan.add_theme_stylebox_override(s, StyleBoxEmpty.new())
-	fan.size = Vector2(200, 176)
-	fan.position = Vector2(w - fan.size.x - 14, BAND_H + PIC_H - fan.size.y - 12)
+	fan.size = Vector2(150, 132)
+	fan.position = Vector2(w - fan.size.x - 10, BAND_H + PIC_H - fan.size.y - 10)
 	add_child(fan)
 	var ids: Array = deck.fan
 	var cw := FAN_CARD * FAN_SCALE
@@ -95,15 +96,15 @@ func _fan(cards: Array, st: String, noplay: Dictionary) -> void:
 		c.pivot_offset = Vector2(FAN_CARD.x / 2.0, FAN_CARD.y * 1.15)
 		c.position = Vector2(fan.size.x / 2.0 - FAN_CARD.x / 2.0, fan.size.y - FAN_CARD.y - 6)
 		c.rotation_degrees = [-14.0, 0.0, 14.0][i]
-		c.position.x += [-30.0, 0.0, 30.0][i] * 1.0
-		c.position.y += [0.0, -8.0, 0.0][i]
+		c.position.x += [-22.0, 0.0, 22.0][i]
+		c.position.y += [0.0, -6.0, 0.0][i]
 		c.z_index = 2 if i == 1 else 1
 		c.name = "FanCard%d" % i
 		fan.add_child(c)
 	var has := cards.size() > 0
-	var lbl := Kit.box(fan, Rect2(fan.size.x / 2.0 - 70, fan.size.y - 26, 140, 32), Kit.GRN if has else Color("#3a4560"), Kit.CLEAR, 3)
+	var lbl := Kit.box(fan, Rect2(fan.size.x / 2.0 - 56, fan.size.y - 22, 112, 26), Kit.GRN if has else Color("#3a4560"), Kit.CLEAR, 3)
 	lbl.z_index = 3
-	Kit.put(lbl, ("BROWSE %d" % cards.size()) if has else "NO CARDS YET", 22, Kit.INK if has else Color("#aeb8cc"), Rect2(0, 0, 140, 32), HORIZONTAL_ALIGNMENT_CENTER, "display")
+	Kit.put(lbl, ("BROWSE %d" % cards.size()) if has else "NO CARDS YET", 17, Kit.INK if has else Color("#aeb8cc"), Rect2(0, 0, 112, 26), HORIZONTAL_ALIGNMENT_CENTER, "display")
 	if has:
 		fan.pressed.connect(func(): browse.emit(str(deck.id)))
 		fan.pressed.connect(Kit.click)

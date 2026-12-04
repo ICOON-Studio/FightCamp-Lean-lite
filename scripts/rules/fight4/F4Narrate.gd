@@ -8,20 +8,13 @@ extends RefCounted
 const W := preload("res://scripts/rules/fight4/F4NarrateWords.gd")
 const Y := preload("res://scripts/rules/fight4/F4NarrateWhy.gd")
 const Rd := preload("res://scripts/rules/fight4/F4NarrateRound.gd")
+const Nc := preload("res://scripts/rules/fight4/F4NarrateCause.gd")   # NARRATE7: the rules' record, worded
 
 const TAGS := [[" counters$", "Counter"], [" presses$", "Press"], [" fires back$", "Fires back"]]
 ## NARRATE6: each jargon word glossed once a fight, in grey, on the exchange where it first shows
 const GLOSS := {"Trade": "punches back instead of defending", "Slip": "dodges straight punches", "Roll": "ducks under hooks", "Block high": "covers the head", "Block low": "covers the body",
-	"Clinch": "holds to stop the punches", "No defence": "takes it", "Guard up": "the attacker's own block", "Counter": "a free punch after a miss", "Press": "one more punch while he is hurt",
-	"Fires back": "punches back in the middle of the combination", "fake": "a feint: shown, not thrown", "CRIT": "critical hit: extra damage", "GUARD BROKEN": "his block is gone for this combination", "Tie-up": "holds to stop the punches"}
-## NARRATE6: the lead rule the rules applied (core finish() why), in plain words
-const RULE := {"the knockdown": "a knockdown takes the lead", "the critical hit": "a crit takes the lead", "made him miss and countered": "make him miss and counter: the lead is yours",
-	"he made him miss": "make him miss and the lead is yours", "the faster man after the break": "after a tie-up the faster man leads", "he broke the guard": "break his guard and you keep the lead",
-	"he hit air": "punches that only hit air lose the lead", "his jab won it": "a jab that lands in the trade takes the lead", "a missed heavy punch": "miss a heavy punch and you lose the lead",
-	"more of his punches landed than were stopped": "land more than he stops and you keep the lead", "more were stopped than landed": "more stopped than landed: the lead goes over",
-	"he landed more": "the man who lands more leads", "level: it changes hands": "level: the lead changes hands", "a clean punch landed": "land clean and you keep the lead",
-	"he threw nothing": "throw nothing and you lose the lead", "every punch was stopped": "stop every punch and you take the lead", "the trade landed": "land your trade punch and you take the lead",
-	"he keeps it": "nothing decided it: the lead stays"}
+	"Clinch": "grabs him to stop the punches", "No defence": "takes it", "Guard up": "keeps his guard up as he punches", "Counter": "a free punch after a miss", "Press": "one more punch while he is hurt",
+	"Fires back": "punches back in the middle of the combination", "fake": "a feint: shown, not thrown", "CRIT": "critical hit: extra damage", "GUARD BROKEN": "his block is gone for this combination", "Tie-up": "grabs him to stop the punches"}
 const DEFN := "^\\S+ (is caught stepping back|cannot tie him up|covers up)\\b"
 
 
@@ -41,7 +34,7 @@ static func rule_of(N: Dictionary, ld) -> String:
 		return ""
 	if ld.get("why") == "he keeps it" and ld.get("ended") == "clinch":
 		return "a tie-up ends it: the lead stays"
-	return str(RULE.get(str(ld.get("why", "")), ""))
+	return Nc.rule3(N, ld)   # NARRATE7: third person, the winner named
 
 
 static func _answ(a: String) -> String:
@@ -98,9 +91,8 @@ static func units_of(N: Dictionary, L: Array) -> Array:
 		elif W.f(l, "step") and W.has(l, "k"):
 			var rg: String = W.rng(l.get("d"))
 			u.append([int(l.k), "Circle out" if l.step == "circle" else "%s to %s" % [W.MVW.get(l.step, "Move"), rg if rg != "undefined" and rg != "" else "?"]])
-	if ld != null and ld.get("left") is Array and not ld.left.is_empty() and W.has(ld, "lk"):
-		for id in ld.left:
-			u.append([int(ld.lk), "[[g|%s: not thrown (%s)]]" % [W.pn(id, C), "stopped" if ld.get("ended") == "stopped" else "combo cut"]])
+	if ld != null and ld.get("left") is Array and not ld.left.is_empty() and W.has(ld, "lk"):   # NARRATE7: the punches that never came, one dim line
+		u.append([int(ld.lk), "[[g|%s: never thrown]]" % ", ".join(ld.left.map(func(id): return W.pn(id, C)))])
 	# NARRATE6: the defence choice first, labelled ("IRON defends: TRADE")
 	return u.filter(func(x): return x.size() > 2) + u.filter(func(x): return x.size() <= 2)
 
@@ -234,7 +226,7 @@ static func on_partial(N: Dictionary, L: Array) -> Dictionary:
 		text = "%s %s" % [W.tk(lp.k, W.Who(N, lp.k).to_upper()), W.vb(N, lp.k, "counter", "counters") if ct else W.vb(N, lp.k, "fire back", "fires back")]
 	else:
 		text = "%s %s" % [W.tk(A, W.Who(N, A).to_upper()), W.vb(N, A, "attack", "attacks")]
-	return {"k": A, "last": N.last if W.jt(N.last) else "", "text": text, "chain": chain_of(N, L), "icon": b.icon if b != null else "hit"}
+	return {"k": A, "last": N.last if W.jt(N.last) else "", "why": Nc.hurt_why(N, L.back() if not L.is_empty() else null), "text": text, "chain": chain_of(N, L), "icon": b.icon if b != null else "hit"}
 
 
 ## THE EXCHANGE, at its lead line: { pbp: { k, text, key, icon, chain, side, total, voice }, an: { text, key, tip, voice }, next, tag, row }
@@ -283,14 +275,24 @@ static func on_exchange(N: Dictionary, L: Array) -> Dictionary:
 	var kind: String = H.kind
 	p.chain = chain_of(N, L)
 	var took: Array = W.took_of(P)
+	p.hero = ""   # NARRATE7: the headline follows the net result, the hero punch under it
+	var nh: String = Nc.net_head(N, took)
+	if nh != "":
+		p.hero = p.text
+		p.text = nh
 	p.side = A
 	p.total = "Damage: you took %d - %s took %d" % [took[N.me], N.names[1 - N.me], took[1 - N.me]] if took[0] != 0 or took[1] != 0 else ""
 	if N.get("spec", false) and p.total != "":
 		p.total = "Damage: %s took %d - %s took %d" % [N.names[0], took[0], N.names[1], took[1]]
 	var nxt: String = next_of(N, ld, P)
+	if W.has(ld, "lead"):
+		var Ld: int = int(ld.lead)
+		N.streak[Ld] = N.streak[Ld] + 1 if W.has(ld, "was") and int(ld.was) == Ld else 1
+		N.streak[1 - Ld] = 0
 	var X: Dictionary = {"kind": kind, "kl": H.kl, "A": A, "B": B, "L": L, "P": P, "ans": ans, "ld": ld, "byA": byA, "kd": kd, "feintBit": feint_bit, "stop": stop, "gb": gb}
-	var why: Dictionary = Y.fresh1(N, Y.analyst(N, X))
+	var why: Dictionary = Y.fresh1(N, Nc.cause_why(N, ld.cause) if ld.get("cause") is Array else Y.analyst(N, X))   # NARRATE7: an old recording (no cause) keeps the NARRATE6 reading
 	var tag: String = Rd.status_tag(N, X)
+	Nc.book_cause(N, ld.get("cause"))
 	var big: bool = kd != null or crit != null or hurt != null
 	p.voice = null if W.jt(N.beatSpoke) else W.say(N, p.key)
 	why.voice = null
@@ -299,7 +301,7 @@ static func on_exchange(N: Dictionary, L: Array) -> Dictionary:
 		if why.voice != null:
 			N.lastAn = N.ex
 	Rd.round_book(N, X, p)
-	var row: Dictionary = {"n": L[0].get("x") if not L.is_empty() else N.ex + 1, "k": A, "total": p.total, "cards": P.filter(func(l): return l.k == A).map(func(l): return l.id),
+	var row: Dictionary = {"n": L[0].get("x") if not L.is_empty() else N.ex + 1, "k": A, "total": p.total, "hero": p.hero, "cards": P.filter(func(l): return l.k == A).map(func(l): return l.id),
 		"res": p.icon, "text": p.text, "chain": p.chain, "why": why.text, "sub": why.get("sub", ""), "next": nxt, "rule": rule_of(N, ld), "tag": tag}
 	N.rl.append(row)
 	N.ex += 1

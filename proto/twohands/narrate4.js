@@ -65,6 +65,7 @@ export const BANK = {
   nm_round_silk: ['Round to Silk.'], nm_round_iron: ['Round to Iron.'], nm_round_ghost: ['Round to Ghost.'],
   nm_win_silk: ['Silk wins it!'], nm_win_iron: ['Iron wins it!'], nm_win_ghost: ['Ghost wins it!'],
 };
+import { causeWhy, hurtWhy, netHead, rule3, bookCause, pattern, plan } from './narrate7.js';   /* NARRATE7: the WHY is the rules' own record, worded */
 export const voiceFile = (key, i) => `snd/voice/${key}_${i + 1}.ogg`;
 export const plain = (s) => String(s || '').replace(/\[\[[\dgdaq]\|([^\]]*)\]\]/g, '$1');
 
@@ -89,8 +90,8 @@ const ANSW = (a) => (/^Trade/.test(a) ? 'Trade' : /^takes it/.test(a) ? 'No defe
 /* NARRATE6 (critic: "Trade", "Press", "Trade 2nd", "Feint" never explained): each jargon word glossed once a fight, in grey, on
    the exchange where it first shows (the same exchange keeps it while the chain redraws) */
 const GLOSS = { Trade: 'punches back instead of defending', Slip: 'dodges straight punches', Roll: 'ducks under hooks', 'Block high': 'covers the head', 'Block low': 'covers the body',
-  Clinch: 'holds to stop the punches', 'No defence': 'takes it', 'Guard up': "the attacker's own block", Counter: 'a free punch after a miss', Press: 'one more punch while he is hurt',
-  'Fires back': 'punches back in the middle of the combination', fake: 'a feint: shown, not thrown', CRIT: 'critical hit: extra damage', 'GUARD BROKEN': 'his block is gone for this combination', 'Tie-up': 'holds to stop the punches' };
+  Clinch: 'grabs him to stop the punches', 'No defence': 'takes it', 'Guard up': 'keeps his guard up as he punches', Counter: 'a free punch after a miss', Press: 'one more punch while he is hurt',
+  'Fires back': 'punches back in the middle of the combination', fake: 'a feint: shown, not thrown', CRIT: 'critical hit: extra damage', 'GUARD BROKEN': 'his block is gone for this combination', 'Tie-up': 'grabs him to stop the punches' };   /* NARRATE7: the critic's jargon list */
 const gl = (N, w) => { const g = (N.gl = N.gl || {}), x = N.round * 100 + N.ex; if (!GLOSS[w]) return ''; if (g[w] == null) g[w] = x; return g[w] === x ? ` [[q|(${GLOSS[w]})]]` : ''; };
 const clinchK = (N, l) => { const k = N.names.indexOf(String(l.t || '').split(' ')[0]); return k >= 0 ? k : l.k != null ? l.k : 0; };
 const TAGS = [[/ counters$/, 'Counter'], [/ presses$/, 'Press'], [/ fires back$/, 'Fires back']];   /* critic round 1 (NARRATE3): say a counter / press when it comes (two Uppercuts read as a copy error) */
@@ -104,7 +105,7 @@ export const unitsOf = (N, L) => { const u = [], C = N.CARDS, ld = L.find((l) =>
     else if (l.note && DEFN.test(l.t || '')) { const k = N.names.indexOf(l.t.split(' ')[0]), m = DEFN.exec(l.t); if (k >= 0) u.push([k, `[[d|${m[1] === 'is caught stepping back' ? 'Step back - caught' : m[1] === 'cannot tie him up' ? 'Tie-up failed' : 'Cover up'}]]`]); }
     else if (l.clinch) u.push([clinchK(N, l), `Tie-up${gl(N, 'Tie-up')}`]);
     else if (l.step && l.k != null) u.push([l.k, l.step === 'circle' ? 'Circle out' : `${MVW[l.step] || 'Move'} to ${RANGE[Math.min(4, l.d)] || '?'}`]); }
-  if (ld && ld.left && ld.left.length && ld.lk != null) for (const id of ld.left) u.push([ld.lk, `[[g|${PN(id, C)}: not thrown (${ld.ended === 'stopped' ? 'stopped' : 'combo cut'})]]`]);   /* the punches that never came: dim */
+  if (ld && ld.left && ld.left.length && ld.lk != null) u.push([ld.lk, `[[g|${ld.left.map((id) => PN(id, C)).join(', ')}: never thrown]]`]);   /* NARRATE7 (critic: one line, not one a punch): the punches that never came, dim */
   return [...u.filter((x) => x[2]), ...u.filter((x) => !x[2])]; };   /* NARRATE6: the defence choice first, labelled ("IRON defends: TRADE") */
 const chainOf = (N, L) => unitsOf(N, L).map(([k, s]) => tk(k, Who(N, k).toUpperCase()) + '\xa0' + s).join('\n');   /* NARRATE6 (critic: wrapped run-ons lost their owner): one unit a line, each with its man's chip (the booth hangs the wrap under the words) */
 /* NEXT with its reason in a few words (NARRATE3): the rules' own why (core finish()), said from the player's side.
@@ -135,15 +136,8 @@ export function leadReason(N, ld, P = []) {
     'he broke the guard': () => `${Wo(L)} broke ${Ws(1 - L)} guard`,
   }[ld.why];
   return R ? R() : String(ld.why || ''); }
-/* NARRATE6 (critic: "the NEXT line names an event, not the rule"): the lead rule the rules applied (core finish() why), in plain words */
-const RULE = { 'the knockdown': 'a knockdown takes the lead', 'the critical hit': 'a crit takes the lead', 'made him miss and countered': 'make him miss and counter: the lead is yours',
-  'he made him miss': 'make him miss and the lead is yours', 'the faster man after the break': 'after a tie-up the faster man leads', 'he broke the guard': 'break his guard and you keep the lead',
-  'he hit air': 'punches that only hit air lose the lead', 'his jab won it': 'a jab that lands in the trade takes the lead', 'a missed heavy punch': 'miss a heavy punch and you lose the lead',
-  'more of his punches landed than were stopped': 'land more than he stops and you keep the lead', 'more were stopped than landed': 'more stopped than landed: the lead goes over',
-  'he landed more': 'the man who lands more leads', 'level: it changes hands': 'level: the lead changes hands', 'a clean punch landed': 'land clean and you keep the lead',
-  'he threw nothing': 'throw nothing and you lose the lead', 'every punch was stopped': 'stop every punch and you take the lead', 'the trade landed': 'land your trade punch and you take the lead',
-  'he keeps it': 'nothing decided it: the lead stays' };
-export const ruleOf = (N, ld) => (!ld || ld.lead == null || (N.TUNE && N.TUNE.exch && ld.x >= N.TUNE.exch) ? '' : ld.why === 'he keeps it' && ld.ended === 'clinch' ? 'a tie-up ends it: the lead stays' : RULE[ld.why] || '');
+/* NARRATE7: the lead rule is worded by narrate7.js rule3 (third person, the winner named) */
+export const ruleOf = (N, ld) => (!ld || ld.lead == null || (N.TUNE && N.TUNE.exch && ld.x >= N.TUNE.exch) ? '' : ld.why === 'he keeps it' && ld.ended === 'clinch' ? 'a tie-up ends it: the lead stays' : rule3(N, ld));
 /* NARRATE5: on the round's last exchange the next thing is the bell, never an attack that will not come */
 const nextOf = (N, ld, P) => { if (!ld || ld.lead == null) return ''; if (N.TUNE && N.TUNE.exch && ld.x >= N.TUNE.exch) return 'Next: the bell'; const r = leadReason(N, ld, P || []);
   return (ld.lead === N.me ? 'Next: you attack' : `Next: ${N.names[ld.lead]} attacks`) + (r ? ' - ' + r : ''); };
@@ -184,7 +178,7 @@ export function onLine(N, e) {
 export function onPartial(N, L) {
   const P = L.filter((l) => l.p), c = L.find((l) => l.lk != null), A = c ? c.lk : P.length ? P[0].k : (L.find((l) => l.k != null) || { k: 0 }).k, b = N.beat;
   const lp = P.at(-1), ct = L.some((l) => / counters$/.test(l.t || ''));   /* critic: the slab said YOU attack while Iron countered */
-  return { k: A, last: N.last || '', text: b ? b.text : lp && lp.k !== A ? `${tk(lp.k, Who(N, lp.k).toUpperCase())} ${ct ? vb(N, lp.k, 'counter', 'counters') : vb(N, lp.k, 'fire back', 'fires back')}` : `${tk(A, Who(N, A).toUpperCase())} ${vb(N, A, 'attack', 'attacks')}`, chain: chainOf(N, L), icon: b ? b.icon : 'hit' };
+  return { k: A, last: N.last || '', why: hurtWhy(N, L.at(-1)), text: b ? b.text : lp && lp.k !== A ? `${tk(lp.k, Who(N, lp.k).toUpperCase())} ${ct ? vb(N, lp.k, 'counter', 'counters') : vb(N, lp.k, 'fire back', 'fires back')}` : `${tk(A, Who(N, A).toUpperCase())} ${vb(N, A, 'attack', 'attacks')}`, chain: chainOf(N, L), icon: b ? b.icon : 'hit' };
 }
 
 /* never the same WHY twice in a round (critic round 1): a repeat gets a second wording, or says it is the pattern again */
@@ -194,7 +188,7 @@ const ALT = [
   [/^(\S+) picked no defence - it came in clean\.$/, (m) => `${m[1]} took it again with no defence - nothing stood in the way.`],
   [/^(\S+) (?:was|were) punching too - a punch into a punch crits more\.$/, (m) => `${m[1]} walked onto it again - a punch into a punch crits more.`],
 ];
-const fresh1 = (N, w) => { const seen = (N.rs.whys = N.rs.whys || []); if (seen.includes(w.text)) { const a = ALT.find(([re]) => re.test(w.text)); const t2 = a ? a[1](a[0].exec(w.text)) : `Again: ${w.text.charAt(0).toLowerCase()}${w.text.slice(1)}`; w = { ...w, text: seen.includes(t2) ? `Same story: ${w.text.charAt(0).toLowerCase()}${w.text.slice(1)}` : t2 }; } seen.push(w.text); return w; };
+const fresh1 = (N, w) => { const seen = (N.rs.whys = N.rs.whys || []); if (seen.includes(w.text)) { const a = ALT.find(([re]) => re.test(w.text)); const lw = /^Your? /.test(w.text) ? w.text.charAt(0).toLowerCase() + w.text.slice(1) : w.text, t2 = a ? a[1](a[0].exec(w.text)) : `Again: ${lw}`; w = { ...w, text: seen.includes(t2) ? `Same story: ${lw}` : t2 };   /* NARRATE7: a name keeps its capital */ } seen.push(w.text); return w; };
 
 /* THE EXCHANGE, at its lead line: { pbp: { k, text, chain, voice, icon }, an: { text, tip, voice } (always one), next, tag, row } */
 export function onExchange(N, L) {
@@ -231,16 +225,18 @@ export function onExchange(N, L) {
   else if (P.some((l) => l.k === A && l.res === 'short')) { kl = P.find((l) => l.k === A && l.res === 'short'); kind = 'short'; const sh = P.filter((l) => l.k === A); p = mk(A, sh.length > 1 && sh.every((l) => l.res === 'short') ? `${tk(A, (Whose(N, A) + ' ' + sh.length + ' punches').toUpperCase())} all fall short.` : `${head(N, kl)} falls short.`, 'pbp_miss', 'miss'); }
   else if (P.length) { kl = P.find((l) => l.k === A) || P[0]; kind = 'miss'; p = mk(kl.k, `${head(N, kl)} misses.`, 'pbp_miss', 'miss'); }
   else { kind = 'breath'; p = mk(A, `${tk(A, Who(N, A).toUpperCase())} ${vb(N, A, 'take', 'takes')} a breath.`, 'pbp_breath', 'breath'); }
-  p.chain = chainOf(N, L); const took = tookOf(P);
+  p.chain = chainOf(N, L); const took = tookOf(P); p.hero = ''; { const nh = netHead(N, took); if (nh) { p.hero = p.text; p.text = nh; } }   /* NARRATE7: the headline follows the net result, the hero punch under it */
   /* NARRATE5 (critic: "IRON WINS IT 16-6 - YOUR CHECK HOOK..." had two subjects and read as a score): one subject a headline; who took more is the damage line */
   p.side = A; p.total = took[0] || took[1] ? `Damage: you took ${took[N.me]} - ${N.names[1 - N.me]} took ${took[1 - N.me]}` : '';
   const next = nextOf(N, ld, P);
-  const X = { kind, kl, A, B, L, P, ans, ld, byA, kd, feintBit, stop, gb }, why = fresh1(N, analyst(N, X)), tag = statusTag(N, X);
+  if (ld.lead != null) { N.streak[ld.lead] = ld.lead === ld.was ? N.streak[ld.lead] + 1 : 1; N.streak[1 - ld.lead] = 0; }
+  const X = { kind, kl, A, B, L, P, ans, ld, byA, kd, feintBit, stop, gb }, why = fresh1(N, ld.cause ? causeWhy(N, ld.cause) : analyst(N, X)), tag = statusTag(N, X);   /* NARRATE7: the rules' record when the log has it; an old recording (no cause) keeps the NARRATE6 reading */
+  bookCause(N, ld.cause);
   const big = !!(kd || crit || hurt);
   p.voice = N.beatSpoke ? null : say(N, p.key);   /* the knockdown / crit spoke on its own beat already */
   if (why.key && (big || N.ex - N.lastAn >= 2)) { why.voice = say(N, why.key); if (why.voice) N.lastAn = N.ex; }
   roundBook(N, X, p);
-  const row = { n: L[0] ? L[0].x : N.ex + 1, k: A, total: p.total, cards: P.filter((l) => l.k === A).map((l) => l.id), res: p.icon, text: p.text, chain: p.chain, why: why.text, sub: why.sub || '', next, rule: ruleOf(N, ld), tag };
+  const row = { n: L[0] ? L[0].x : N.ex + 1, k: A, total: p.total, hero: p.hero, cards: P.filter((l) => l.k === A).map((l) => l.id), res: p.icon, text: p.text, chain: p.chain, why: why.text, sub: why.sub || '', next, rule: ruleOf(N, ld), tag };
   N.rl.push(row); N.ex++; N.beatSpoke = 0; N.beat = null; N.last = plain(p.text);
   return { pbp: p, an: why, next, rule: row.rule, tag, row };
 }
@@ -279,7 +275,6 @@ const how = (d) => (d === 'roll' ? 'rolled' : d === 'slip' ? 'slipped' : 'blocke
 function analyst(N, X) {
   const nm = N.names, C = N.CARDS, T = N.TUNE, { kind, kl, A, B, L, P, ans, ld, kd } = X, c = kl && C[kl.id], S = (L.at(-1) || {}).s;
   const k = kl ? kl.k : A, o = 1 - k, a = ans[o] || '', tip = kl ? kl.t : '', R = (text, key = null, t = tip, sub = '') => ({ text, key, tip: t, sub });
-  if (ld.lead != null) { N.streak[ld.lead] = ld.lead === ld.was ? N.streak[ld.lead] + 1 : 1; N.streak[1 - ld.lead] = 0; }
   if (kind === 'kd') return R(`${Whose(N, 1 - kd.k)} head was already hurt - a crit there puts a man down.`, 'an_kd_hurt', kd.t);
   if (kind === 'crit') { const top = critParts(kl.t).filter((x) => x[1] > 0 && x[0] !== c.n && !/^(Timing|his Chin)$/.test(x[0])).sort((x, y) => y[1] - x[1])[0];
     const cp = pctOf(kl.t, /crit (\d+)%/), ctip = `crit: ${(/crit \d+% \(([^)]*)\)/.exec(kl.t) || [])[1] || ''}`, csub = cp != null ? `Its crit chance was ${cp}%.` : '', mis = misfit(N, c, a, o);
@@ -379,11 +374,12 @@ export function onRound(N, e) {
   const score = w < 0 ? 'LEVEL 10-10' : `${w === N.me ? 'YOU' : nm[w].toUpperCase()} 10-${m[3]}`;
   const pbp = { k: w < 0 ? N.me : w, text: `Round ${R}: ${tk(w < 0 ? N.me : w, score)}`, voice: say(N, 'pbp_bell') };
   pbp.voice2 = w >= 0 ? say(N, nameKey(N, 'round', w)) : null; why.voice = say(N, why.key);
-  let story = [...(tps.length && /won it on/.test(tps[0]) ? [] : [why.text]), ...tps, ...(adv ? [adv] : [])].slice(0, 3);
-  if (story.length < 2) story.push(`Clean punches this round: ${who(N, N.me)} ${N.rs.cnt[N.me]}, ${nm[1 - N.me]} ${N.rs.cnt[1 - N.me]}.`);
+  const pat = pattern(N, w), pl = plan(N, e, pat, adv, w);   /* NARRATE7 (critic: one pattern, one turning point, one plan) */
+  let story = [pat ? pat.text : '', top ? (tps[0] || '') : '', pl].filter(Boolean);
   if (story.length < 2) story.unshift(why.text);
+  if (story.length < 2) story.push(`Clean punches this round: ${who(N, N.me)} ${N.rs.cnt[N.me]}, ${nm[1 - N.me]} ${N.rs.cnt[1 - N.me]}.`);
   N.round++; N.used = {}; N.rl = []; N.ex = 0; N.lastAn = -9; N.tired = [0, 0]; N.tp = []; N.rs = freshRound(); N.beat = null; N.last = '';   /* a new round: every line is free again */
-  return { pbp, an: why, story, adv };
+  return { pbp, an: why, story, adv: pl || adv };
 }
 
 /* THE END: two or three lines for the end panel - who and how, the turning point, the pattern. e: the end line. */

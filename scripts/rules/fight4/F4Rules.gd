@@ -8,6 +8,7 @@ const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const C := preload("res://scripts/rules/fight4/F4Core.gd")
 const Fin := preload("res://scripts/rules/fight4/F4Finish.gd")
 const Fe := preload("res://scripts/rules/fight4/F4Feint.gd")
+const Ca := preload("res://scripts/rules/fight4/F4Cause.gd")   # NARRATE7: the cause record
 
 
 static func new_game(a, b, seed = 1, tune_over: Dictionary = {}) -> Dictionary:
@@ -34,7 +35,7 @@ static func set_lead(G: Dictionary, plan: Dictionary) -> Dictionary:
 	var fi: int = C.fi_of(plan)
 	G.cur = {"k": k, "step": mv[0][0] if mv[0].size() else "none", "mv": mv, "mvDone": 1, "guard": 1 if plan.get("guard", 0) else 0, "combo": combo, "i": 0, "ans": null,
 		"thrown": [], "landed": [0, 0], "lastCrit": -1, "stopped": 0, "blocked": 0, "dmgX": [0, 0], "win": 0, "ended": "", "tradeDone": 0, "tradeLate": 0, "clinchDone": 0,
-		"heavyMiss": 0, "countered": 0, "jabLead": 0, "tradeLanded": 0, "kd": -1, "broke": 0, "madeHurt": 0, "justHurt": 0, "lastLead": "", "prevJab": [0, 0], "bodyHit": [0, 0]}
+		"heavyMiss": 0, "countered": 0, "jabLead": 0, "tradeLanded": 0, "kd": -1, "broke": 0, "madeHurt": 0, "justHurt": 0, "lastLead": "", "prevJab": [0, 0], "bodyHit": [0, 0], "ev": []}
 	if feint:
 		G.cur.feint = 1
 		G.cur.fi = fi
@@ -132,6 +133,7 @@ static func _knockdown(G: Dictionary, k: int, note: String = "") -> void:
 	cur.kd = k
 	cur.ended = "kd"
 	C.stat(G, "kd")
+	Ca.ev(G, {"t": "kd", "k": k})
 	C.say(G, "KNOCKDOWN: a crit on a hurt head - " + o.n + " is down" + note, {"kd": 1, "k": k})
 	if G.kds[k] >= T.kdWin:
 		G.over = true
@@ -170,6 +172,7 @@ static func punch(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> St
 		cx.def = {"t": "cover", "lead": 1}   # the leader's guard meets a trade or a fire-back, not a counter
 	cx.prevJab = cur.prevJab[k]
 	cx.bodyHit = cur.bodyHit[k]
+	var fx0 = null if G.sim else {"st": f.st, "ost": o.st, "broken": o.broken}   # NARRATE7: the state its dice are rolled in
 	var od: Dictionary = C.odds(G, k, id, cx)
 	if not ctx.get("paid", 0):
 		f.st = max(0, f.st - c.cost - (T.pressCost if ctx.get("press", 0) else 0))
@@ -215,6 +218,7 @@ static func punch(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> St
 			if k == cur.k:
 				cur.broke = 1
 			note += " - HIS GUARD BREAKS"
+			if fx0 != null: fx0.gb = 1
 			C.stat(G, "breaks")
 	elif res == "slipped":
 		cur.stopped += 1
@@ -259,6 +263,7 @@ static func punch(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> St
 				cur.madeHurt = 1
 				cur.justHurt = 1
 			note += " - " + o.n + "'s " + c.zone + " is HURT"
+			if fx0 != null: fx0.hu = 1
 		f.landedN = f.get("landedN", 0) + 1
 		if res == "crit":
 			cur.lastCrit = k
@@ -276,7 +281,8 @@ static func punch(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> St
 		cur.heavyMiss = 1
 	if res == "slipped" and c.w == 3:
 		cur.heavyMiss = 1
-	C.say(G, f.n + "'s " + c.n + ": " + ("FALLS SHORT" if res == "short" else res.to_upper()) + ((" (" + note + ")") if note else ""), {"p": 1, "k": k, "id": id, "res": res, "dmg": dealt})
+	var fc = Ca.punch_fact(G, k, id, c, od, cx.get("def", null), ctx, res, fx0, dealt)
+	C.say(G, f.n + "'s " + c.n + ": " + ("FALLS SHORT" if res == "short" else res.to_upper()) + ((" (" + note + ")") if note else ""), Ca.meta({"p": 1, "k": k, "id": id, "res": res, "dmg": dealt}, fc))
 	cur.thrown.append({"k": k, "id": id, "res": res, "how": "counter"} if ctx.get("counter", 0) else {"k": k, "id": id, "res": res})
 	if k == cur.k:
 		cur.lastLead = res
@@ -312,6 +318,7 @@ static func _try_clinch(G: Dictionary) -> void:
 		L.feintR = max(0, L.get("feintR", 0) - 1)
 		cur.feint = 0
 	var cp = C.clinch_p(T, f)
+	Ca.ev(G, {"t": "tie", "w": o, "held": 1 if r <= cp else 0})
 	if r <= cp:
 		cur.ended = "clinch"
 		f.clR += 1
@@ -390,6 +397,7 @@ static func advance(G: Dictionary) -> Dictionary:
 			continue
 		var id: String = cur.combo[cur.i]
 		if D.CARDS[id].cost > G.f[k].st:
+			Ca.ev(G, {"t": "cut", "k": k})
 			C.say(G, G.f[k].n + " is too tired to go on", {"note": 1})
 			break
 		cur.i += 1

@@ -33,7 +33,8 @@ static func fresh1(N: Dictionary, w: Dictionary) -> Dictionary:
 		N.rs.whys = []
 	var seen: Array = N.rs.whys
 	if seen.has(w.text):
-		var t2: String = "Again: %s" % W.lc(w.text)
+		var lw: String = W.lc(w.text) if w.text.begins_with("You ") or w.text.begins_with("Your ") else w.text   # NARRATE7: a name keeps its capital
+		var t2: String = "Again: %s" % lw
 		for a in ALT:
 			var m: Array = W.ex(a[0], w.text)
 			if not m.is_empty():
@@ -41,7 +42,7 @@ static func fresh1(N: Dictionary, w: Dictionary) -> Dictionary:
 				break
 		var t0: String = w.text
 		w = w.duplicate()
-		w.text = "Same story: %s" % W.lc(t0) if seen.has(t2) else t2
+		w.text = "Same story: %s" % lw if seen.has(t2) else t2
 	seen.append(w.text)
 	return w
 
@@ -324,10 +325,7 @@ static func analyst(N: Dictionary, X: Dictionary) -> Dictionary:
 	var o: int = 1 - k
 	var a: String = str(X.ans.get(o, "")) if W.jt(X.ans.get(o)) else ""
 	var tip: String = str(kl.t) if kl != null and W.has(kl, "t") else ""
-	if W.has(ld, "lead"):
-		var Ld: int = int(ld.lead)
-		N.streak[Ld] = N.streak[Ld] + 1 if W.has(ld, "was") and int(ld.was) == Ld else 1
-		N.streak[1 - Ld] = 0
+	# NARRATE7: the lead streak is counted in F4Narrate.on_exchange (every exchange, whichever WHY speaks)
 	if kind == "kd":
 		return _r("%s head was already hurt - a crit there puts a man down." % W.Whose(N, 1 - int(X.kd.k)), "an_kd_hurt", W.tx(X.kd) if W.has(X.kd, "t") else "")
 	if kind == "crit":

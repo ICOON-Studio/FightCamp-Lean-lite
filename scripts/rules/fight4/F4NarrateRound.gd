@@ -4,6 +4,7 @@ extends RefCounted
 ## 0 differences). Pure: no UI, no audio.
 
 const W := preload("res://scripts/rules/fight4/F4NarrateWords.gd")
+const Nc := preload("res://scripts/rules/fight4/F4NarrateCause.gd")
 
 
 ## a small dim tag beside "Next": the state that matters for what comes (never the why)
@@ -154,17 +155,19 @@ static func on_round(N: Dictionary, e: Dictionary) -> Dictionary:
 	var pbp: Dictionary = {"k": pk, "text": "Round %d: %s" % [R, W.tk(pk, score)], "voice": W.say(N, "pbp_bell")}
 	pbp.voice2 = W.say(N, W.name_key(N, "round", w)) if w >= 0 else null
 	why.voice = W.say(N, why.key)
+	var pat = Nc.pattern(N, w)   # NARRATE7: one pattern, one turning point, one plan
+	var pl: String = Nc.plan(N, e, pat, adv, w)
 	var story: Array = []
-	if not (not tps.is_empty() and W.t("won it on", tps[0])):
-		story.append(why.text)
-	story.append_array(tps)
-	if adv != "":
-		story.append(adv)
-	story = story.slice(0, 3)
-	if story.size() < 2:
-		story.append("Clean punches this round: %s %d, %s %d." % [W.who(N, N.me), N.rs.cnt[N.me], nm[1 - N.me], N.rs.cnt[1 - N.me]])
+	if pat != null:
+		story.append(pat.text)
+	if top != null and not tps.is_empty():
+		story.append(tps[0])
+	if pl != "":
+		story.append(pl)
 	if story.size() < 2:
 		story.push_front(why.text)
+	if story.size() < 2:
+		story.append("Clean punches this round: %s %d, %s %d." % [W.who(N, N.me), N.rs.cnt[N.me], nm[1 - N.me], N.rs.cnt[1 - N.me]])
 	N.round += 1
 	N.used = {}
 	N.rl = []
@@ -175,7 +178,7 @@ static func on_round(N: Dictionary, e: Dictionary) -> Dictionary:
 	N.rs = W.fresh_round()
 	N.beat = null
 	N.last = ""
-	return {"pbp": pbp, "an": why, "story": story, "adv": adv}
+	return {"pbp": pbp, "an": why, "story": story, "adv": pl if pl != "" else adv}
 
 
 ## THE END: two or three lines for the end panel - who and how, the turning point, the pattern

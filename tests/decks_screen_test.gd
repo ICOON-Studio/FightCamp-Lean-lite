@@ -3,6 +3,8 @@ extends SceneTree
 ## three painted cards (karate: three backs), the status and PLAY; no panel is cut by the window (BOUNDS at 1920x1080 and his
 ## 1920x945); PLAY is open only on a ready deck and opens the fight; the fan opens BROWSE with every card of the deck, each card
 ## painted or honestly blank; the boxing deck's count matches the rules (F4Data); no built-in tooltip anywhere.
+## DECKS3: the fan sits small in the painting's lower-right corner (never over the move in the open upper-left two thirds) and
+## each painting has the box's own shape, so the crop that puts the move upper-left is the one shown.
 ## Prints DECKS_SCREEN failures=N and quits 1 on a failure.
 ##   Godot --headless --audio-driver Dummy --path . --script res://tests/decks_screen_test.gd
 
@@ -54,6 +56,7 @@ func _panels(scr: Control, win: Vector2i) -> void:
 		if pic == null or pic.texture == null:
 			_fail("panel %s has no painting" % id)
 		var fan: Control = p.find_child("Fan", true, false)
+		_corner(p, pic, fan, id)
 		var fc := 0
 		var painted := 0
 		for i in 3:
@@ -76,6 +79,25 @@ func _panels(scr: Control, win: Vector2i) -> void:
 			_fail("panel %s grey PLAY says no reason" % id)
 		if win.y == 1080:
 			print("PANEL %s st=%s cards=%d fan=%d painted=%d" % [id, st, int(p.get_meta("n_cards")), fc, painted])
+
+
+## DECKS3 (his marks "this need to highlight the kick", "cards are hiding the kick"): the fan inside the painting's lower-right
+## corner - left edge past 60% of the width, top edge past 45% of the height, at most 36% of the width - and the painting
+## the box's shape (within 4%), so the move painted in the upper-left two thirds is not cropped away or covered.
+func _corner(p: Control, pic: TextureRect, fan: Control, id: String) -> void:
+	if pic == null or fan == null or pic.texture == null:
+		return
+	var box: Rect2 = pic.get_parent().get_global_rect()
+	var f: Rect2 = fan.get_global_rect()
+	var ok := f.position.x >= box.position.x + box.size.x * 0.6 and f.position.y >= box.position.y + box.size.y * 0.45 \
+		and f.size.x <= box.size.x * 0.36 and box.encloses(f.grow(-0.5))
+	var ta := float(pic.texture.get_width()) / float(pic.texture.get_height())
+	var ba := box.size.x / box.size.y
+	print("FAN %s fan=%s pic=%s aspect tex=%.3f box=%.3f %s" % [id, f, box, ta, ba, "ok" if ok else "OVER"])
+	if not ok:
+		_fail("panel %s fan %s is not in the lower-right corner of %s" % [id, f, box])
+	if absf(ta / ba - 1.0) > 0.04:
+		_fail("panel %s painting aspect %.3f vs its box %.3f: the move's crop is lost" % [id, ta, ba])
 
 
 func _browse(scr: Control) -> void:
