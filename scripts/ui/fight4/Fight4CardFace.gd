@@ -1,53 +1,60 @@
 extends Control
-## CARDFACE2 / 3 / 4 / 5 (S597): the target figure of a card. CARDFACE5 (his marks of 4 Dec: "why you dont make our holo smaller ?",
-## "stop using this annoying glow remove it from everywhere"): the figure is OUR HOLO - the fight screen's holo drawing
-## (proto/twohands/fight4_hud.js holo(): the head circle r 27 at 60,34, the body trapezoid, the arms; cyan outline, dark inside) -
-## small (32 x 46 at hand size) in a plain dark seat (Fight4CardSeat.seat). A punch lights the part it hits RED (damage is red)
-## and its mark says HOW in red: a hook an arc from its side, the overhand an arc over the top, the uppercut a rising stroke
-## under the chin, a body hook an arc at the ribs; straights none. One shape per defence (blue): Block a bar in front of the
-## head, Block low a bar at the belly, Guard a shield, Slip a ghost head + side arrow, Roll a U under the head, Clinch two arms
-## round the body, Take it an empty figure. Steps light the legs green; the feint a dashed purple outline. No glow: every stroke
-## is drawn once, sharp. Same numbers as proto/twohands/cardface.js (viewBox -2 -4 124 180). Metas: cf_id, cf_zone, cf_col, cf_mark.
+## The target figure of a card. HOLOFIX1 (S597, owner 4 Dec: "i saw some pictures with our holo few sessions earlier and now it
+## dissapeared form everywhere and you use your stupid tube like holo can you fix the holo everywhere"): the figure is OUR HOLO -
+## the bought ecorche muscle picture (assets/ui/body/holo_m.png / holo_f.png), cropped head to the thighs (CROP), 32 x 46 at hand
+## size in a plain dark seat (Fight4CardSeat.seat) - never a figure drawn from circles and lines. A punch lights the part it hits RED
+## through the part mask (holo_part.gdshader: chin, a temple, the top of the head, the gut, a side of the ribs, the legs) and its
+## mark says HOW in red: a hook an arc from its side, the overhand an arc over the top, the uppercut a rising stroke under the chin,
+## a body hook an arc at the ribs; straights none. A defence lights what it covers WHITE and draws its shape in blue (Block a bar in
+## front of the head, Block low a bar at the belly, Guard a shield, Slip a side arrow, Roll a U under the head, Clinch two arms
+## round the body); Take it a dimmed figure. Steps light the legs green (a faint copy where he was); the feint the head and body
+## purple. No glow: the marks are hard lines with a dark edge under them. Same numbers as proto/twohands/cardface.js (MK, in the
+## card crop's units VIEW 80 x 115). Metas: cf_id, cf_zone, cf_col, cf_mark, cf_holo (the picture's path).
 
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
+const PART_SHADER := preload("res://scripts/ui/fight4/holo_part.gdshader")
 
 const HOLO := Color("#6fd3ff")
-const HOLO_FILL := Color(0.02, 0.027, 0.047, 0.72)
 const HIT := Color("#ff3b30")
 const DEF := Color("#4da3ff")
 const MOVE := Color("#5fe08e")
 const TRICK := Color("#b48cff")
 const NONE := Color("#9aa6bd")
+const EDGE := Color(0, 0, 0, 0.69)
 ## POWER by the card's printed damage (2-3 / 4-7 / 9): the card's FRAME colour; the lit target is always HIT red
 const POWER := [[3, "LIGHT", Color("#ffe36e")], [7, "MEDIUM", Color("#ff9a2e")], [99, "HEAVY", Color("#ff3b30")]]
 ## a punch's speed by its weight: light = 3 notches (fast), medium 2, heavy 1; the word only in the hover help
 const SPEED_N := [0, 3, 2, 1]
 const SPEED_T := ["", "fast", "medium", "slow"]
-const VB := Rect2(-2, -4, 124, 180)
-const HEAD_C := Vector2(60, 34)
-const HEAD_R := 27.0
-const TORSO := [Vector2(24, 72), Vector2(42, 67), Vector2(60, 66), Vector2(78, 67), Vector2(96, 72), Vector2(90, 150), Vector2(75, 153.5), Vector2(60, 154), Vector2(45, 153.5), Vector2(30, 150)]
-const LEG_L := [Vector2(36, 152), Vector2(46, 154), Vector2(42, 174), Vector2(32, 174)]
-const LEG_R := [Vector2(84, 152), Vector2(74, 154), Vector2(78, 174), Vector2(88, 174)]
-const RIBS_L := [Vector2(25, 76), Vector2(43, 72), Vector2(41, 148), Vector2(31, 150)]
-const RIBS_R := [Vector2(95, 76), Vector2(77, 72), Vector2(79, 148), Vector2(89, 150)]
-const ARM_L := [Vector2(24, 74), Vector2(10, 118), Vector2(16, 140)]
-const ARM_R := [Vector2(96, 74), Vector2(110, 118), Vector2(104, 140)]
-## the marks of each punch zone: [from, control, to (quadratic), arrow head at, its angle in degrees]
-const ARC := {"templeL": [Vector2(4, 64), Vector2(6, 8), Vector2(30, 16), Vector2(31, 16.5), 18.0],
-	"templeR": [Vector2(116, 64), Vector2(114, 8), Vector2(90, 16), Vector2(89, 16.5), 162.0],
-	"topR": [Vector2(112, 52), Vector2(102, -8), Vector2(66, 2), Vector2(64, 2.5), 165.0],
-	"chin": [Vector2(60, 104), Vector2(60, 87), Vector2(60, 70), Vector2(60, 66), -90.0],
-	"ribsL": [Vector2(6, 150), Vector2(4, 100), Vector2(22, 104), Vector2(24, 104.5), 12.0],
-	"ribsR": [Vector2(114, 150), Vector2(116, 100), Vector2(98, 104), Vector2(96, 104.5), 168.0]}
-const SHIELD := [Vector2(60, 0), Vector2(96, 12), Vector2(93, 76), Vector2(88, 100), Vector2(76, 116), Vector2(60, 126), Vector2(44, 116), Vector2(32, 100), Vector2(27, 76), Vector2(24, 12)]
+const PIC := "res://assets/ui/body/holo_%s"
+const CROP := Rect2(0.1, 0.0, 0.8, 0.66)       # of the picture (f4_holo.js CROPS.card)
+const VIEW := Vector2(80, 115)                  # the marks' units (f4_holo.js VIEW.card)
+## the shader's part codes (holo_part.gdshader)
+const PART := {"head": 0, "face": 0, "body": 1, "torso": 1, "arms": 2, "legs": 3, "chin": 4, "templeL": 5, "templeR": 6, "topR": 7,
+	"gut": 8, "ribsL": 9, "ribsR": 10}
+## the marks (cardface.js MK): ["arc", from, control, to, arrow at, angle] | ["line", from, to, arrow at, angle] | ["rect", pos, size]
+## | ["poly", points (closed, filled 0.18)] | ["u", ...] (two quadratics + an arrow) | ["arms", two double arcs]
+const MK := {"templeL": ["arc", Vector2(24, 40), Vector2(22, 6), Vector2(31, 9), Vector2(33, 10), 20.0],
+	"templeR": ["arc", Vector2(56, 40), Vector2(58, 6), Vector2(49, 9), Vector2(47, 10), 160.0],
+	"topR": ["arc", Vector2(57, 24), Vector2(56, -2), Vector2(45, 1.5), Vector2(43, 2), 165.0],
+	"chin": ["line", Vector2(40, 38), Vector2(40, 27), Vector2(40, 24), -90.0],
+	"ribsL": ["arc", Vector2(20, 72), Vector2(17, 50), Vector2(26, 51), Vector2(28, 51.5), 10.0],
+	"ribsR": ["arc", Vector2(60, 72), Vector2(63, 50), Vector2(54, 51), Vector2(52, 51.5), 170.0],
+	"bar_high": ["rect", Vector2(28, 12), Vector2(24, 6)],
+	"bar_low": ["rect", Vector2(26, 60), Vector2(28, 6)],
+	"side_arrow": ["line", Vector2(54, 12), Vector2(30, 12), Vector2(27, 12), 180.0]}
+const SHIELD := [Vector2(40, 0), Vector2(54, 4), Vector2(53, 34), Vector2(51.5, 44), Vector2(47, 53), Vector2(40, 60), Vector2(33, 53),
+	Vector2(28.5, 44), Vector2(27, 34), Vector2(26, 4)]
+
+static var _anchors := {}
 
 var id := ""
-var lit: Array = []          # [[part, colour, dashed]]
-var mark := ""               # the shape that says how: an arc / stroke (punch), bar_high, bar_low, shield, side_arrow, u_arc, arms
+var sex := "m"
+var lit: Array = []          # [[part, colour, white]] - at most two
+var mark := ""               # cf_mark: a punch zone, bar_high, bar_low, shield, side_arrow, u_arc, arms, dashed, legs, none
+var draw_mark := ""          # the MK / shape actually drawn ("" = none)
 var mark_col := DEF
-var head_off := Vector2.ZERO
-var ghost := {}              # {"head_only": true} or {"scale": s, "dx": x}
+var ghost := {}              # {"scale": s} | {"dx": x}: a faint copy where he was (steps)
 var fig_scale := 1.0
 var fig_dx := 0.0
 var dim := false
@@ -83,11 +90,20 @@ static func zone_of(card_id: String) -> String:
 	return "face"
 
 
+## the baked head anchor [cx, cy, rx, ry] of a sex's picture (holo_<sex>.json) - the shader's head zones
+static func head_of(s: String) -> Array:
+	if not _anchors.has(s):
+		var j = JSON.parse_string(FileAccess.get_file_as_string((PIC % s) + ".json"))
+		_anchors[s] = (j as Dictionary).get("head", [0.5, 0.0664, 0.0716, 0.0616]) if j is Dictionary else [0.5, 0.0664, 0.0716, 0.0616]
+	return _anchors[s]
+
+
 ## the figure for a card or picture id. Returns [Control, speed notches (0 = not a punch), frame colour, power 1-3 (0 = not a
-## punch)]; [null, 0, c, 0] for no figure
-static func make(card_id: String, px: Vector2 = Vector2(32, 46)) -> Array:
+## punch)]; [null, 0, c, 0] for no figure. who_sex: "f" for a woman's fight (holo_f), else the man's holo.
+static func make(card_id: String, px: Vector2 = Vector2(32, 46), who_sex: String = "m") -> Array:
 	var f = load("res://scripts/ui/fight4/Fight4CardFace.gd").new()
 	f.id = card_id
+	f.sex = "f" if who_sex.begins_with("f") else "m"
 	f.custom_minimum_size = px
 	f.size = px
 	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -100,8 +116,9 @@ static func make(card_id: String, px: Vector2 = Vector2(32, 46)) -> Array:
 	if D.CARDS.has(a):
 		var p := power_of(a)
 		f.zone = zone_of(a)
-		f.lit = [[f.zone, HIT, false]]
+		f.lit = [["head" if f.zone == "face" else f.zone, HIT, false]]
 		f.mark = f.zone
+		f.draw_mark = f.zone if MK.has(f.zone) else ""
 		f.mark_col = HIT
 		spd = SPEED_N[int(D.CARDS[a].w)]
 		wc = p[2]
@@ -109,56 +126,88 @@ static func make(card_id: String, px: Vector2 = Vector2(32, 46)) -> Array:
 	else:
 		match a:
 			"guard": f.mark = "shield"
-			"blockhigh": f.lit = [["head", DEF, false]]; f.mark = "bar_high"
-			"blocklow": f.lit = [["torso", DEF, false]]; f.mark = "bar_low"
-			"slip": f.head_off = Vector2(-26, 6); f.lit = [["head", DEF, false]]; f.ghost = {"head_only": true}; f.mark = "side_arrow"
-			"roll": f.head_off = Vector2(0, 18); f.lit = [["head", DEF, false]]; f.ghost = {"head_only": true}; f.mark = "u_arc"
+			"blockhigh": f.lit = [["head", DEF, true]]; f.mark = "bar_high"
+			"blocklow": f.lit = [["body", DEF, true]]; f.mark = "bar_low"
+			"slip": f.lit = [["head", DEF, true]]; f.mark = "side_arrow"
+			"roll": f.lit = [["head", DEF, true]]; f.mark = "u_arc"
 			"clinch": f.mark = "arms"
 			"takeit": f.dim = true; wc = NONE; f.mark = "none"
-			"feint": f.lit = [["head", TRICK, true], ["torso", TRICK, true]]; wc = TRICK; f.mark = "dashed"
+			"feint": f.lit = [["head", TRICK, false], ["body", TRICK, false]]; wc = TRICK; f.mark = "dashed"
 			"in": f.lit = [["legs", MOVE, false]]; f.fig_scale = 1.04; f.ghost = {"scale": 0.84}; wc = MOVE; f.mark = "legs"
 			"back": f.lit = [["legs", MOVE, false]]; f.fig_scale = 0.84; f.ghost = {"scale": 1.04}; wc = MOVE; f.mark = "legs"
-			"circle": f.lit = [["legs", MOVE, false]]; f.fig_dx = 12.0; f.ghost = {"dx": -18.0}; wc = MOVE; f.mark = "legs"
+			"circle": f.lit = [["legs", MOVE, false]]; f.fig_dx = 5.0; f.ghost = {"dx": -7.0}; wc = MOVE; f.mark = "legs"
 			_: return [null, 0, wc, 0]
+		if f.mark in ["shield", "bar_high", "bar_low", "side_arrow", "u_arc", "arms"]:
+			f.draw_mark = f.mark
 	f.set_meta("cf_id", card_id)
 	f.set_meta("cf_zone", f.zone if f.zone != "" else (str(f.lit[0][0]) if f.lit.size() else ""))
 	f.set_meta("cf_col", wc)
 	f.set_meta("cf_mark", f.mark)
-	f.set_meta("cf_holo", true)
+	f.set_meta("cf_holo", (PIC % f.sex) + ".png")
+	f._build()
 	return [f, spd, wc, pw]
 
 
-func _ready() -> void:
-	queue_redraw()
+## the picture (and a faint copy for a step), lit through the part shader; the marks over it
+func _build() -> void:
+	var tex := load((PIC % sex) + ".png") as Texture2D
+	var at := AtlasTexture.new()
+	at.atlas = tex
+	at.region = Rect2(CROP.position * tex.get_size(), CROP.size * tex.get_size())
+	var box := _pic_rect(at.region.size)
+	if ghost.size():
+		_pic("Ghost", at, box, float(ghost.get("scale", 1.0)), float(ghost.get("dx", 0.0)), Color(1, 1, 1, 0.28), false)
+	_pic("Pic", at, box, fig_scale, fig_dx, Color(1, 1, 1, 0.5 if dim else 1.0), true)
+	var m := Control.new()
+	m.name = "Marks"
+	m.position = box.position
+	m.size = box.size
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	m.draw.connect(_draw_marks.bind(m))
+	add_child(m)
 
 
-func _k() -> float:
-	return minf(size.x / VB.size.x, size.y / VB.size.y)
+## the crop fitted to the figure's box, its height filling it, centred
+func _pic_rect(src: Vector2) -> Rect2:
+	var w := size.y * src.x / src.y
+	return Rect2(Vector2((size.x - w) / 2.0, 0), Vector2(w, size.y))
 
 
-## holo units (viewBox -2 -4 124 180) to the control's pixels, with the figure's own scale about its feet (60, 174)
-func _p(v: Vector2, s: float = 1.0, dx: float = 0.0) -> Vector2:
-	var k := _k()
-	var o := Vector2((size.x - VB.size.x * k) / 2.0, (size.y - VB.size.y * k) / 2.0)
-	return o + (Vector2(60 + (v.x - 60) * s + dx, 174 + (v.y - 174) * s) - VB.position) * k
+func _pic(nm: String, at: AtlasTexture, box: Rect2, s: float, dx: float, mod: Color, lit_it: bool) -> void:
+	var t := TextureRect.new()
+	t.name = nm
+	t.texture = at
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_SCALE
+	t.position = box.position + Vector2(dx, 0)
+	t.size = box.size
+	t.pivot_offset = Vector2(box.size.x / 2.0, box.size.y)   # about his feet (the crop's foot)
+	t.scale = Vector2(s, s)
+	t.modulate = mod
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if lit_it:
+		var mat := ShaderMaterial.new()
+		mat.shader = PART_SHADER
+		mat.set_shader_parameter("part_mask", load((PIC % sex) + "_mask.png"))
+		var h: Array = head_of(sex)
+		mat.set_shader_parameter("head_a", Vector4(h[0], h[1], h[2], h[3]))
+		for i in 2:
+			var key := "a" if i == 0 else "b"
+			var on := i < lit.size()
+			mat.set_shader_parameter("part_" + key, int(PART.get(str(lit[i][0]), -1)) if on else -1)
+			if on:
+				mat.set_shader_parameter("col_" + key, lit[i][1])
+				mat.set_shader_parameter("white_" + key, bool(lit[i][2]))
+		t.material = mat
+	add_child(t)
 
 
-func _poly(pts: Array, s: float = 1.0, dx: float = 0.0) -> PackedVector2Array:
-	var out := PackedVector2Array()
-	for v in pts:
-		out.append(_p(v, s, dx))
-	return out
+## mark units (VIEW) to the Marks control's pixels
+func _u(c: Control, v: Vector2) -> Vector2:
+	return v * c.size / VIEW
 
 
-static func _circle_pts(c: Vector2, r: float, a0: float = 0.0, a1: float = TAU, n: int = 28) -> Array:
-	var out := []
-	for i in n + 1:
-		var a := a0 + (a1 - a0) * i / n
-		out.append(c + Vector2(cos(a), sin(a)) * r)
-	return out
-
-
-static func _quad(a: Vector2, c: Vector2, b: Vector2, n: int = 12) -> Array:
+static func _quad(a: Vector2, c: Vector2, b: Vector2, n: int = 10) -> Array:
 	var out := []
 	for i in n + 1:
 		var t := float(i) / n
@@ -166,106 +215,51 @@ static func _quad(a: Vector2, c: Vector2, b: Vector2, n: int = 12) -> Array:
 	return out
 
 
-func _part(part: String) -> Array:
-	var hc := HEAD_C + head_off
-	match part:
-		"head", "face": return _circle_pts(hc, HEAD_R)
-		"chin": return _circle_pts(HEAD_C, HEAD_R, asin(12.0 / HEAD_R), PI - asin(12.0 / HEAD_R), 14)
-		"templeL": return _circle_pts(HEAD_C, HEAD_R, PI * 0.5, PI * 1.5, 14)
-		"templeR": return _circle_pts(HEAD_C, HEAD_R, -PI * 0.5, PI * 0.5, 14)
-		"topR": return _circle_pts(HEAD_C, HEAD_R, PI + asin(12.0 / HEAD_R), TAU - asin(12.0 / HEAD_R), 14)
-		"torso": return TORSO
-		"gut":
-			var e := []
-			for i in 25:
-				var a := TAU * i / 24.0
-				e.append(Vector2(60, 112) + Vector2(cos(a) * 17.0, sin(a) * 19.0))
-			return e
-		"ribsL": return RIBS_L
-		"ribsR": return RIBS_R
-		"legs": return LEG_L
-	return []
+func _line(c: Control, pts: Array, w: float) -> void:
+	var pp := PackedVector2Array()
+	for v in pts:
+		pp.append(_u(c, v))
+	var k := c.size.x / VIEW.x
+	c.draw_polyline(pp, EDGE, maxf(1.5, 6.5 * k), true)
+	c.draw_polyline(pp, mark_col, maxf(1.0, w * k), true)
 
 
-func _w(units: float) -> float:
-	return maxf(1.0, units * _k())
-
-
-func _outline(pts: PackedVector2Array, col: Color, w: float, dashed: bool) -> void:
-	var closed := pts.duplicate()
-	closed.append(pts[0])
-	if dashed:
-		for i in closed.size() - 1:
-			draw_dashed_line(closed[i], closed[i + 1], col, w, 2.5)
-	else:
-		draw_polyline(closed, col, w, true)
-
-
-func _arrow(at: Vector2, deg: float, col: Color) -> void:
+func _arrow(c: Control, at: Vector2, deg: float) -> void:
 	var r := deg_to_rad(deg)
-	var pts := PackedVector2Array()
-	for v in [Vector2(0, -7), Vector2(10, 0), Vector2(0, 7)]:
-		pts.append(_p(at + v.rotated(r)))
-	draw_colored_polygon(pts, col)
+	var pp := PackedVector2Array()
+	for v in [Vector2(0, -4.5), Vector2(6.5, 0), Vector2(0, 4.5)]:
+		pp.append(_u(c, at + v.rotated(r)))
+	c.draw_colored_polygon(pp, mark_col)
 
 
-## the holo: dark inside, a cyan outline, arms hanging at the sides. A ghost (where the head / the man was) is a dashed outline.
-func _body(s: float, dx: float, a: float, dashed: bool, head_only: bool = false) -> void:
-	var line := Color(HOLO, a * (0.55 if dashed else 1.0))
-	var hp := _poly(_circle_pts(HEAD_C + (Vector2.ZERO if head_only or dashed else head_off), HEAD_R), s, dx)
-	if dashed:
-		_outline(hp, line, _w(2.4), true)
-		if not head_only:
-			for part in [TORSO, LEG_L, LEG_R]:
-				_outline(_poly(part, s, dx), line, _w(2.4), true)
+## the marks: short hard lines over the picture, a dark edge under each (no glow)
+func _draw_marks(c: Control) -> void:
+	if draw_mark == "":
 		return
-	for pp in [hp, _poly(TORSO, s, dx), _poly(LEG_L, s, dx), _poly(LEG_R, s, dx)]:
-		draw_colored_polygon(pp, Color(HOLO_FILL, HOLO_FILL.a * a))
-		_outline(pp, line, _w(3.6), false)
-	for arm in [ARM_L, ARM_R]:
-		draw_polyline(_poly(arm, s, dx), Color(HOLO, 0.6 * a), _w(3.6), true)
-
-
-func _mark() -> void:
-	var c := mark_col
-	if ARC.has(mark):
-		var m: Array = ARC[mark]
-		draw_polyline(_poly(_quad(m[0], m[1], m[2])), c, _w(6.0), true)
-		_arrow(m[3], m[4], c)
+	if MK.has(draw_mark):
+		var m: Array = MK[draw_mark]
+		match str(m[0]):
+			"arc":
+				_line(c, _quad(m[1], m[2], m[3]), 4.0)
+				_arrow(c, m[4], m[5])
+			"line":
+				_line(c, [m[1], m[2]], 4.0)
+				_arrow(c, m[3], m[4])
+			"rect":
+				var r := Rect2(_u(c, m[1]), _u(c, m[2]))
+				c.draw_rect(r.grow(1.0), EDGE)
+				c.draw_rect(r, mark_col)
 		return
-	match mark:
-		"bar_high", "bar_low":
-			var y := 40.0 if mark == "bar_high" else 104.0
-			draw_rect(Rect2(_p(Vector2(22, y)), Vector2(76, 13) * _k()), DEF)
+	match draw_mark:
 		"shield":
-			var sp := _poly(SHIELD)
-			draw_colored_polygon(sp, Color(DEF, 0.18))
-			_outline(sp, DEF, _w(4.0), false)
-		"side_arrow":
-			draw_line(_p(Vector2(100, 40)), _p(Vector2(44, 40)), DEF, _w(6.0), true)
-			_arrow(Vector2(40, 40), 180.0, DEF)
+			var pp := PackedVector2Array()
+			for v in SHIELD:
+				pp.append(_u(c, v))
+			c.draw_colored_polygon(pp, Color(DEF, 0.18))
+			_line(c, SHIELD + [SHIELD[0]], 3.0)
 		"u_arc":
-			draw_polyline(_poly(_quad(Vector2(24, 12), Vector2(24, 80), Vector2(60, 80)) + _quad(Vector2(60, 80), Vector2(96, 80), Vector2(96, 12))), DEF, _w(6.0), true)
-			_arrow(Vector2(96, 8), -90.0, DEF)
+			_line(c, _quad(Vector2(30, 2), Vector2(30, 30), Vector2(40, 30)) + _quad(Vector2(40, 30), Vector2(50, 30), Vector2(50, 2)), 4.0)
+			_arrow(c, Vector2(50, 1), -90.0)
 		"arms":
-			for arc in [[Vector2(6, 82), Vector2(10, 128), Vector2(60, 124), Vector2(110, 128), Vector2(114, 82)], [Vector2(12, 66), Vector2(20, 100), Vector2(60, 96), Vector2(100, 100), Vector2(108, 66)]]:
-				draw_polyline(_poly(_quad(arc[0], arc[1], arc[2]) + _quad(arc[2], arc[3], arc[4])), DEF, _w(7.0), true)
-
-
-func _draw() -> void:
-	if ghost.size():
-		_body(float(ghost.get("scale", 1.0)), float(ghost.get("dx", 0.0)), 1.0, true, bool(ghost.get("head_only", false)))
-	_body(fig_scale, fig_dx, 0.5 if dim else 1.0, false)
-	for l in lit:
-		var parts := [l[0]] if l[0] != "legs" else ["legs", "legsR"]
-		for part in parts:
-			var pts: Array = LEG_R if part == "legsR" else _part(part)
-			if pts.is_empty():
-				continue
-			if str(part) == "head" and head_off != Vector2.ZERO:
-				pts = _circle_pts(HEAD_C + head_off, HEAD_R)
-			var pp := _poly(pts, fig_scale, fig_dx)
-			var c: Color = l[1]
-			draw_colored_polygon(pp, Color(c, 0.2 if l[2] else 0.92))
-			_outline(pp, c, _w(3.0 if l[2] else 1.5), bool(l[2]))
-	_mark()
+			for arc in [[Vector2(12, 52), Vector2(14, 80), Vector2(40, 78), Vector2(66, 80), Vector2(68, 52)], [Vector2(16, 40), Vector2(20, 64), Vector2(40, 62), Vector2(60, 64), Vector2(64, 40)]]:
+				_line(c, _quad(arc[0], arc[1], arc[2]) + _quad(arc[2], arc[3], arc[4]), 4.0)

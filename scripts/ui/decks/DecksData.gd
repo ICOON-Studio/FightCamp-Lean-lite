@@ -35,15 +35,15 @@ const DATA := {
 			{"id":"jab","n":"Jab","cost":1,"art":"kb_jab","where":"standing","kind":"punch","hit":84,"dmg":3,"crit":5},
 			{"id":"bjab","n":"Body Jab","cost":1,"art":"kb_bjab","where":"standing","kind":"punch","hit":84,"dmg":2,"crit":5},
 			{"id":"cross","n":"Cross","cost":2,"art":"kb_cross","where":"standing","kind":"punch","hit":74,"dmg":5,"crit":10},
-			{"id":"hook","n":"Left Hook","cost":2,"art":"kb_hook","where":"standing, in the clinch","kind":"punch","hit":70,"dmg":7,"crit":15},
+			{"id":"hook","n":"Left Hook","cost":2,"art":"kb_hook","where":"standing","kind":"punch","hit":70,"dmg":7,"crit":15},
 			{"id":"over","n":"Overhand","cost":3,"art":"kb_over","where":"standing","kind":"punch","hit":62,"dmg":9,"crit":20},
-			{"id":"upper","n":"Uppercut","cost":3,"art":"kb_upper","where":"standing, in the clinch","kind":"punch","hit":66,"dmg":9,"crit":20},
-			{"id":"bhook","n":"Left Body Hook","cost":2,"art":"kb_bhook","where":"standing, in the clinch","kind":"punch","hit":76,"dmg":6,"crit":16},
+			{"id":"upper","n":"Uppercut","cost":3,"art":"kb_upper","where":"standing","kind":"punch","hit":66,"dmg":9,"crit":20},
+			{"id":"bhook","n":"Left Body Hook","cost":2,"art":"kb_bhook","where":"standing","kind":"punch","hit":72,"dmg":5,"crit":15},
 			{"id":"lowk","n":"Low Kick","cost":1,"art":"kb_lowk","where":"standing","kind":"kick","hit":78,"dmg":5,"crit":10},
-			{"id":"bodyk","n":"Body Kick","cost":2,"art":"kb_bodyk","where":"standing","kind":"kick","hit":70,"dmg":6,"crit":12},
+			{"id":"bodyk","n":"Body Kick","cost":2,"art":"kb_bodyk","where":"standing","kind":"kick","hit":74,"dmg":7,"crit":12},
 			{"id":"headk","n":"Head Kick","cost":3,"art":"kb_headk","where":"standing","kind":"kick","hit":56,"dmg":10,"crit":22},
 			{"id":"teep","n":"Teep","cost":1,"art":"kb_teep","where":"standing","kind":"kick","hit":86,"dmg":4,"crit":14},
-			{"id":"knee","n":"Knee","cost":2,"art":"kb_knee","where":"standing, in the clinch","kind":"knee","hit":74,"dmg":6,"crit":12}
+			{"id":"knee","n":"Knee","cost":2,"art":"kb_knee","where":"standing","kind":"knee","hit":74,"dmg":6,"crit":12}
 		]},
 		{"id": "muaythai", "n": "MUAY THAI", "col": "#b8326e", "st": "test", "tip": "Kickboxing plus the clinch: knees, elbows, the tie-up.", "fan": ["knee","hknee","elbow"], "fan_at": "br", "men": [[0.2,0,0.65,1]], "cards": [
 			{"id":"jab","n":"Jab","cost":1,"art":"kb_jab","where":"standing","kind":"punch","hit":84,"dmg":3,"crit":5},

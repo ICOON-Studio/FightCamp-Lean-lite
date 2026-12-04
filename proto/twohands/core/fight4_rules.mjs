@@ -20,7 +20,7 @@ export const CARDS = {
   bcross: { n: 'Body Cross', cost: 2, w: 2, reach: [1, 2], dmg: 4, hit: 74, crit: 10, line: 'straight', zone: 'body', hand: 'rear' },   /* only with TUNE.outBody: the out-fighter's second punch under a high block */
   /* KICKFIGHT1 (S597): the KICKBOXING deck's cards - fight4m's tuned kick numbers (core/fight4m_data.mjs). kb 1 = only a kickboxing-deck man holds it; a boxing bout never deals one. */
   lowk:   { n: 'Low Kick', cost: 1, w: 2, reach: [2], dmg: 5, hit: 78, crit: 10, line: 'kick', zone: 'legs', hand: 'rear', kb: 1 },
-  bodyk:  { n: 'Body Kick', cost: 2, w: 2, reach: [2, 3], dmg: 6, hit: 70, crit: 12, line: 'kick', zone: 'body', hand: 'rear', kb: 1 },
+  bodyk:  { n: 'Body Kick', cost: 2, w: 2, reach: [2, 3], dmg: 7, hit: 74, crit: 12, line: 'kick', zone: 'body', hand: 'rear', kb: 1 },
   headk:  { n: 'Head Kick', cost: 3, w: 3, reach: [2, 3], dmg: 10, hit: 56, crit: 22, line: 'kick', zone: 'head', hand: 'rear', kb: 1 },
   teep:   { n: 'Teep', cost: 1, w: 1, reach: [2, 3], dmg: 4, hit: 86, crit: 14, line: 'kick', zone: 'body', hand: 'lead', push: 1, kb: 1 },
   knee:   { n: 'Knee', cost: 2, w: 2, reach: [1], dmg: 6, hit: 74, crit: 12, line: 'knee', zone: 'body', hand: 'rear', kb: 1 },

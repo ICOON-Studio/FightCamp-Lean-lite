@@ -34,6 +34,10 @@ add('fightnet1 me0', ['tests/data/fightnet1_bout.json'], fnet.names, ['', ''], 0
 add('fightnet1 me1', ['tests/data/fightnet1_bout.json'], fnet.names, ['', ''], 1, TUNE, fnet.log);
 const rep = JSON.parse(fs.readFileSync('tests/data/silk_iron_30.fcbout.json', 'utf8'));
 add('silk_iron_30', ['tests/data/silk_iron_30.fcbout.json'], rep.names, rep.fighters, 0, { ...TUNE, ...rep.tune }, rep.log);
+/* KICKFIGHT1 (S597): every 5th kickboxing bout - the kick words (CHECKED, JAMMED, his leg) walk the port too */
+{ const fx = JSON.parse(fs.readFileSync('tests/fixtures/fight4/kickboxing.json', 'utf8'));
+  fx.bouts.forEach((b, i) => { if (i % 5) return; const names = newGame(b.a, b.b, b.seed, b.deck).f.map((f) => f.n);
+    add(`kickboxing ${i} ${b.a}-${b.b} s${b.seed}`, ['tests/fixtures/fight4/kickboxing.json', i], names, [b.a, b.b], i % 3 === 2 ? 1 : 0, fx.TUNE, b.log); }); }
 for (const set of ['default', 'edge']) { const fx = JSON.parse(fs.readFileSync(`tests/fixtures/fight4/${set}.json`, 'utf8'));
   fx.bouts.forEach((b, i) => { if (set === 'edge' && i % 2) return;   /* half the edge bouts: the file stays under 3 MB */
     const names = newGame(b.a, b.b, b.seed).f.map((f) => f.n), T = { ...fx.TUNE, ...(b.tune_over || {}) };

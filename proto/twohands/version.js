@@ -4,6 +4,12 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.31', date: '2026-12-04', items: [
+    'Cards: the small figure in the corner of every card is our muscle holo again (the real body picture), not the drawn tube figure. The part a punch hits lights red on it (chin, side of the head, top of the head, body, ribs, legs), a hook or uppercut still shows its short arrow, a block lights what it covers white, steps light the legs green. Same in the .exe.',
+  ] },
+  { v: '0.597.30', date: '2026-12-04', items: [
+    'Kickboxing: the Body Kick hits a little harder and more often (damage 7, hit 74%, was 6 / 70%) - the bots and you now find it worth a card; the DECKS page shows the kickboxing fight\'s own numbers.',
+  ] },
   { v: '0.597.29', date: '2026-12-04', items: [
     'Decks page: the boxing fan shows the real card pictures; fan cards are picture only with the green stamina dot; the hover box opens below the deck, off the fighters, and says stamina.',
     'Deck pictures redone: the BJJ triangle, arm lock and pull guard staged on our own rig and painted with belts; the MMA ground cards show the punch landing; feet read as feet; one strike mark everywhere (three short white lines).',

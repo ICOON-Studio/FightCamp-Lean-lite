@@ -185,6 +185,8 @@ func _counts() -> void:
 	var box: Dictionary = Data.DATA.decks[0]
 	var want := 0
 	for id in D.CARDS:
+		if D.CARDS[id].get("kb", 0):
+			continue   # KICKFIGHT1: the kick cards are only in a kickboxing deck
 		if id != "bcross" or int(D.TUNE.outBody):
 			want += 1
 	want += 10 + (1 if int(D.TUNE.feint) else 0)

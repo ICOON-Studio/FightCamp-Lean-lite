@@ -5,6 +5,7 @@ extends RefCounted
 ## game's TUNE. JS names are kept in snake_case: rngOf -> rng_of, planLegal -> plan_legal, ...
 
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
+const K := preload("res://scripts/rules/fight4/F4Kick.gd")
 
 
 # ---- the state ----
@@ -12,7 +13,7 @@ static func start_x(G: Dictionary) -> Array:
 	return [D.START_X[0], D.START_X[0] + G.T.startD]
 
 
-static func mk_f(T: Dictionary, id) -> Dictionary:
+static func mk_f(T: Dictionary, id, deck: String = "boxing", kb: bool = false) -> Dictionary:
 	var P: Dictionary = D.POOL[id] if typeof(id) == TYPE_STRING else id
 	var a: Dictionary = P.a
 	var fid: String = id if typeof(id) == TYPE_STRING else str(P.get("id", "you"))
@@ -23,8 +24,13 @@ static func mk_f(T: Dictionary, id) -> Dictionary:
 	lst.append_array(P.cards if P.has("cards") else D.STYLES[P.style])
 	if T.outBody and P.style == "out" and not P.has("cards"):
 		lst.append("bcross")
-	return {"id": fid, "n": P.n, "style": P.style, "a": a, "head": hm, "headMax": hm, "body": bm, "bodyMax": bm, "st": sm, "stMax": sm, "stMax0": sm,
+	if deck == "kickboxing":
+		lst.append_array(D.KICKS)
+	var f: Dictionary = {"id": fid, "n": P.n, "style": P.style, "a": a, "head": hm, "headMax": hm, "body": bm, "bodyMax": bm, "st": sm, "stMax": sm, "stMax0": sm,
 		"gm": T.gmax, "broken": 0, "covered": 0, "list": lst, "dealt": 0, "clR": 0, "leadStreak": 0}
+	if kb:
+		f.merge(K.kb_fields(T, a, deck))   # KICKFIGHT1: a kickboxing bout - legs bar, kicking skill
+	return f
 
 
 static func new_hab() -> Dictionary:
@@ -32,12 +38,14 @@ static func new_hab() -> Dictionary:
 
 
 ## newGame(a, b, seed); tune_over: this game's TUNE changes (the page's ?tune=)
-static func new_game(a, b, seed = 1, tune_over: Dictionary = {}) -> Dictionary:
+## deck (KICKFIGHT1): null / "boxing" (today), "kickboxing", or one for each man ["boxing", "kickboxing"]
+static func new_game(a, b, seed = 1, tune_over: Dictionary = {}, deck = null) -> Dictionary:
 	var T: Dictionary = D.TUNE.duplicate()
 	for key in tune_over:
 		T[key] = tune_over[key]
+	var kb: bool = K.deck_of(deck, 0) == "kickboxing" or K.deck_of(deck, 1) == "kickboxing"
 	var r = D.rng_of(seed)
-	var f: Array = [mk_f(T, a), mk_f(T, b)]
+	var f: Array = [mk_f(T, a, K.deck_of(deck, 0), kb), mk_f(T, b, K.deck_of(deck, 1), kb)]
 	var s0 = f[0].a.speed * 100 + f[0].a.timing
 	var s1 = f[1].a.speed * 100 + f[1].a.timing
 	var lead: int = 0
@@ -48,6 +56,8 @@ static func new_game(a, b, seed = 1, tune_over: Dictionary = {}) -> Dictionary:
 	var G: Dictionary = {"T": T, "r": r, "f": f, "x": [], "round": 1, "ex": 0, "score": [0, 0], "kds": [0, 0], "kdR": [0, 0], "roundDealt": [0, 0], "pts": [0, 0],
 		"rl": [[], []], "rlPrev": [[], []], "log": [], "stats": {}, "hab": [new_hab(), new_hab()],
 		"over": false, "winner": -1, "how": "", "rolls": 0, "newEx": 1, "phase": "lead", "lead": lead, "cur": null, "win": null, "sim": 0}
+	if kb:
+		G.kb = 1
 	G.x = start_x(G)
 	return G
 
@@ -84,6 +94,8 @@ static func slip_p(T: Dictionary, f: Dictionary):
 
 
 static func back_p(T: Dictionary, f: Dictionary):
+	if f.get("legsMax", 0):   # KICKFIGHT1: hurt legs step slower (never under stepFloor)
+		return D.clampv(T.back0 + T.backS * f.a.speed - (T.legStep if K.hurt_legs(T, f) else 0), T.stepFloor, 95)
 	return D.clampv(T.back0 + T.backS * f.a.speed, 5, 95)
 
 
@@ -124,6 +136,8 @@ static func feint_price(T: Dictionary, id: String):
 
 
 static func seen_key(id: String) -> String:
+	if D.TUNE.kickHide and D.CARDS[id].line == "kick":   # KICKFIGHT1: a kick shows only KICK
+		return "kick:kick"
 	return D.CARDS[id].zone + ":" + D.CARDS[id].line
 
 
@@ -143,7 +157,7 @@ static func say(G: Dictionary, t: String, meta: Dictionary = {}) -> void:
 		return
 	var s: Array = []
 	for f in G.f:
-		s.append([f.head, f.body, f.st, f.gm])
+		s.append([f.head, f.body, f.st, f.gm, f.legs] if f.get("legsMax", 0) else [f.head, f.body, f.st, f.gm])
 	var e: Dictionary = {"r": G.round, "x": G.ex + 1, "t": t, "d": dist(G), "s": s,
 		"v": {"lead": G.lead, "score": G.score.duplicate(), "rd": G.roundDealt.duplicate(), "kds": G.kds.duplicate()}}
 	for key in meta:
@@ -214,6 +228,11 @@ static func odds(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> Dic
 	_add(hp, "tired", -T.tiredHit if f.st <= T.tired else 0)
 	_add(hp, "smothered at Close", -T.smother if c.line == "straight" and d == 1 else 0)
 	_add(hp, "his guard is up", -T.guardHit if T.guardHit and cur and cur.guard and k == cur.k else 0)
+	if c.line == "kick":   # KICKFIGHT1
+		_add(hp, "Kicking", T.kickSk * (f.ks - 5))
+		_add(hp, "his legs are hurt", -T.legHit if K.hurt_legs(T, f) else 0)
+		if id == "bodyk" and a and a.t == "block" and a.get("zone", "") == "head":
+			_add(hp, "his hands are high", T.bodyKickHigh)
 	var red: bool = bool(T.redDmg or T.redHit) and f.style == "press" and hurt_head(T, f)
 	_add(hp, "seeing red", -T.redHit if red else 0)
 	_add(cp, c.n, c.crit)
@@ -223,7 +242,7 @@ static func odds(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> Dic
 	_add(cp, "behind the jab", T.cJab if ctx.get("prevJab", 0) else 0)
 	_add(cp, "after the body punch", T.cBody if ctx.get("bodyHit", 0) and c.zone == "head" else 0)
 	_add(cp, "counter", T.cCounter + (T.cCounterTrait if f.style == "counter" else 0) if ctx.get("counter", 0) else 0)
-	var hurt_o: bool = (hurt_head(T, o) and not o.covered) if c.zone == "head" else hurt_body(T, o)
+	var hurt_o: bool = (hurt_head(T, o) and not o.covered) if c.zone == "head" else (K.hurt_legs(T, o) if c.zone == "legs" else hurt_body(T, o))
 	_add(cp, "he is hurt", T.cHurt if hurt_o else 0)
 	_add(cp, "he has no stamina", T.cGassed if o.st <= 0 else 0)
 	_add(cp, "the ropes", T.cRopes if on_ropes(G, 1 - k) else 0)
@@ -232,7 +251,7 @@ static func odds(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> Dic
 	_add(cp, "he is punching", T.cTrade if a and a.t == "trade" else 0)
 	_add(cp, "guard broken", T.cBroken if o.broken else 0)
 	var wrong: bool = a != null and ((a.t == "slip" and c.line == "hook") or (a.t == "roll" and c.line == "straight"))
-	_add(cp, "body work", T.pBodyCrit if T.pBodyCrit and f.style == "press" and c.zone == "body" else 0)   # IRON1
+	_add(cp, "body work", T.pBodyCrit if T.pBodyCrit and f.style == "press" and c.zone == "body" and not c.get("kb", 0) else 0)   # IRON1
 	_add(cp, "he moved into it", T.cWrong if wrong else 0)
 	_add(cp, "the press", T.cPress if ctx.get("press", 0) else 0)
 	var hs = 0
@@ -242,19 +261,23 @@ static func odds(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> Dic
 	for p in cp:
 		cs += p[1]
 	var hit = D.clampv(hs, 5, 95)
-	var crit = D.clampv(cs, 0, min(60, hit))
+	var jam: bool = c.line == "kick" and d < K.min_reach(c)   # KICKFIGHT1: a kick inside its range is jammed
+	var crit = 0 if jam else D.clampv(cs, 0, min(60, hit))
 	var dmg = (D.jround(dmg_of(f, c) * (1 + T.redDmg / 100.0)) if red and T.redDmg else dmg_of(f, c)) + (T.wrongDmg if wrong else 0)
 	var crit_dmg: int = D.jround(dmg * (D.CRIT_MUL[c.w] + 0.05 * (f.a.power - 5)))
 	var stop = 0
 	var how: String = ""
-	if a and not o.broken and ((a.t == "block" and a.get("zone", "") == c.zone) or a.t == "cover"):
-		stop = D.clampv(block_p(T, o) - (T.coverPen if a.t == "cover" else 0) - T.blockW * (c.w - 1) - (T.guardW * (c.w - 1) + T.guardFade * max(0, (cur.combo.size() if cur else 1) - 1) if a.get("lead", 0) else 0), 5, 95)
-		how = "blocked"
-	elif a and ((a.t == "slip" and c.line == "straight") or (a.t == "roll" and c.line == "hook")):
+	if a and not o.broken and ((a.t == "block" and (a.get("zone", "") == c.zone or (c.zone == "legs" and a.get("zone", "") == "body"))) or a.t == "cover"):
+		stop = D.clampv((K.check_p(T, o) if c.zone == "legs" else block_p(T, o)) - (T.coverPen if a.t == "cover" else 0) - T.blockW * (c.w - 1) - (T.guardW * (c.w - 1) + T.guardFade * max(0, (cur.combo.size() if cur else 1) - 1) if a.get("lead", 0) else 0), 5, 95)
+		how = "checked" if c.zone == "legs" else "blocked"
+	elif a and ((a.t == "slip" and c.line == "straight") or (a.t == "roll" and (c.line == "hook" or id == "headk"))):
 		var fp = cur.get("feintPen", 0) if cur and k == cur.k else 0
-		stop = D.clampv(slip_p(T, o) - T.slipSpd * (f.a.speed - o.a.speed) - (T.slipFirst if ctx.get("first", false) else 0) - (fp if fp else 0), 5, 95)
+		stop = D.clampv(slip_p(T, o) + (T.rollKick if id == "headk" else 0) - T.slipSpd * (f.a.speed - o.a.speed) - (T.slipFirst if ctx.get("first", false) else 0) - (fp if fp else 0), 5, 95)
 		how = "slipped"
-	return {"hit": hit, "crit": crit, "dmg": dmg, "critDmg": crit_dmg, "stop": stop, "how": how, "wrong": wrong, "reach": reaches(f, c, d), "parts": {"hit": hp, "crit": cp}}
+	var od: Dictionary = {"hit": hit, "crit": crit, "dmg": dmg, "critDmg": crit_dmg, "stop": stop, "how": how, "wrong": wrong, "reach": reaches(f, c, d) or jam, "parts": {"hit": hp, "crit": cp}}
+	if jam:
+		od.jam = 1
+	return od
 
 
 # ---- cooldowns (COOLDOWN1) ----
@@ -377,6 +400,8 @@ static func plan_legal(G: Dictionary, plan: Dictionary) -> bool:
 			return false
 	elif nm > (1 if mv[0].size() else 0) or nm > 1:
 		return false
+	if G.get("kb", 0) and not K.plan_ok(T, f, c, nm):
+		return false
 	var d: int = dist(G)
 	var room: int = G.x[0] if k == 0 else D.RING - 1 - G.x[1]
 	var cost = nm + g * T.guardCost
@@ -425,6 +450,8 @@ static func answers(G: Dictionary) -> Array:
 			A.append({"t": "roll", "cost": sc})
 		if not on_ropes(G, o) and d < 4:
 			A.append({"t": "back", "cost": 1})
+		if G.get("kb", 0) and T.inAns and d > 1 and (K.is_kick(cur.combo[0]) or d > 2):
+			A.append({"t": "in", "cost": 1})   # KICKFIGHT1: step in under a kick (jams it)
 	for id in punches_at(G, o, d):
 		if D.CARDS[id].cost <= f.st:
 			A.append({"t": "trade", "id": id, "cost": D.CARDS[id].cost})
@@ -455,7 +482,7 @@ static func payable(G: Dictionary, k: int, extra = 0) -> Array:
 	var f: Dictionary = G.f[k]
 	var P: Array = []
 	for id in punches_at(G, k, dist(G)):
-		if D.CARDS[id].cost + extra <= f.st:
+		if D.CARDS[id].cost + extra <= f.st and not (G.get("kb", 0) and K.is_kick(id) and K.kicked_already(G.T, G.cur, k)):
 			P.append(id)
 	return D.stable_sort(P, func(x, y): return dmg_of(f, D.CARDS[y]) * D.CARDS[y].hit - dmg_of(f, D.CARDS[x]) * D.CARDS[x].hit)
 

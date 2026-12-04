@@ -2,6 +2,8 @@
 //   node proto/twohands/tools/fight4_dump.mjs [set=default|startlong|switches|corner|edge|all] [out=tests/fixtures/fight4]
 // edge: the random bot (any legal option, its own rng) under switch combos the house bot never reaches, plus forced rolls
 //   (G.flipAt / flipTo / flipSeed); each bout carries its own tune_over and flip (tests/fight4_rules_edge_test.gd).
+// kickboxing (KICKFIGHT1, S597): 50 bouts of the kickboxing deck (newGame's deck): 42 kickboxer v kickboxer, 8 boxer v kickboxer;
+//   each bout carries its deck ([d0, d1]); tests/fight4_rules_match_test.gd replays them with it.
 // boutfile (REPLAY3D1, S597): ONE bout as a replay file (.fcbout.json, scripts/fight4replay/F4Bout.gd's shape) - the shape the
 //   web page's "Save this bout" will write (phase 2). node proto/twohands/tools/fight4_dump.mjs set=boutfile a=silk b=iron seed=30
 //   [level=1,1] [out=tests/data] -> <out>/<a>_<b>_<seed>.fcbout.json (default rules; the file carries its TUNE).
@@ -21,8 +23,8 @@ const TUNE0 = { ...TUNE }, BOT0 = { ...BOT };
 const SWITCHES = 'cd:1,cdStyle:1,cdAns:1,slipTire:1,backCounter:1,stCap:1,fresh:5,leadCrit:5,leadMore:1,blockPay:1,landBack:1,breakLead:1,breakStay:1,blockW:3,shortLead:1,hurtWin:1,wide:6,tie:2,outBody:1,feintHalf:1,feintAgain:1,slipDull:2,clinch2:60,guardHit:5,guardW:5,kdLight:1,bdHit:1,bdPressHit:1,headDrain:1,tradeLead:1,blockKeep:1';   /* BODYDRAIN1: the drain switches walk the port too */
 const parseTune = (s) => Object.fromEntries(s.split(',').filter(Boolean).map((kv) => { const [k, v] = kv.split(':'); return [k, +v]; }));
 
-function bout(a, b, s, levels, askCorner, flip, setup) {
-  const G = newGame(a, b, s), r = [rngOf(s * 7 + 3), rngOf(s * 11 + 5)], bots = levels.map((l) => (typeof l === 'string' ? LINES[l] : oddsBot(l))), decisions = [];
+function bout(a, b, s, levels, askCorner, flip, setup, deck) {
+  const G = newGame(a, b, s, deck), r = [rngOf(s * 7 + 3), rngOf(s * 11 + 5)], bots = levels.map((l) => (typeof l === 'string' ? LINES[l] : oddsBot(l))), decisions = [];
   if (askCorner) G.askCorner = [...askCorner];
   if (flip) { G.flipAt = flip[0]; G.flipTo = flip[1]; G.flipSeed = flip[2]; }
   if (setup) applySetup(G, setup);
@@ -36,7 +38,7 @@ function bout(a, b, s, levels, askCorner, flip, setup) {
   }
   if (!G.over) throw new Error('bout did not end');
   const F = G.f;
-  return { a, b, seed: s, level: [...levels], ...(askCorner ? { askCorner: [...askCorner] } : {}), ...(flip ? { flip: [...flip] } : {}), decisions, log: G.log,
+  return { a, b, seed: s, level: [...levels], ...(deck ? { deck: [...deck] } : {}), ...(askCorner ? { askCorner: [...askCorner] } : {}), ...(flip ? { flip: [...flip] } : {}), decisions, log: G.log,
     end: { winner: G.winner, how: G.how, score: [...G.score], kds: [...G.kds], pts: [...G.pts], dealt: F.map((f) => f.dealt), rolls: G.rolls,
       head: F.map((f) => f.head), body: F.map((f) => f.body), st: F.map((f) => f.st) } };
 }
@@ -62,6 +64,11 @@ const SETS = {
   startlong: () => runSet('startlong', { startD: 3 }, PAIRS.map(([a, b]) => [a, b, 33, [1, 1]])),
   switches: () => runSet('switches', parseTune(arg.switches || SWITCHES), PAIRS.map(([a, b]) => [a, b, 34, [1, 1]])),
   corner: () => runSet('corner', {}, PAIRS.slice(0, 3).map(([a, b]) => [a, b, 35, [1, 1], [1, 1]])),
+  kickboxing: () => { const KK = ['kickboxing', 'kickboxing'];
+    runSet('kickboxing', {}, [...[80, 81, 82, 83, 84, 85].flatMap((s) => PAIRS.map(([a, b]) => [a, b, s, s === 85 ? [2, 1] : [1, 1], null, null, null, KK])),
+      ...PAIRS.slice(0, 6).map(([a, b], i) => [a, b, 86 + i, [1, 1], null, null, null, KK]),
+      ...PAIRS.slice(0, 4).map(([a, b], i) => [a, b, 90 + i, [1, 1], null, null, null, ['boxing', 'kickboxing']]),
+      ...PAIRS.slice(2, 6).map(([a, b], i) => [a, b, 94 + i, [1, 1], null, null, null, ['kickboxing', 'boxing']])]); },
 };
 // edge cases: [tune_over, pairs, seeds, flip]
 const EDGE = [

@@ -3,6 +3,7 @@
    a beat), his picks so far, the cooling-down pile, and the RINGSIDE line. fight4.html imports it; nothing here runs a rule. */
 import { CARDS } from './core/fight4_rules.mjs';
 import { faceRow, injectCardFace, shortLine } from './cardface.js';
+import { holoFig } from './f4_holo.js';   /* HOLOFIX1: our holo picture */
 /* CARDFACE2 (S597, his marks 2026-12-03-10): every picture card shows the small holo body in place of its kind line (a punch: where
    it hits, its power as the colour; a defence: what it covers) and the game fonts (.cf on the page: Bebas Neue names and numbers). */
 if (typeof document !== 'undefined' && document.body) { injectCardFace(); document.body.classList.add('cf'); }
@@ -43,18 +44,11 @@ export const slot = (o) => `<div class="pc ${o.cls || ''}" ${o.attrs || ''} styl
 export const emptySlot = (n) => `<div class="pc slot"><span>${n}</span></div>`;
 export const faceDown = () => '<div class="pc back" data-tip="Not shown yet: it turns over when he throws it."><div class="art fd"><b>?</b></div><h3>hidden</h3><div class="why">not shown yet</div></div>';
 
-/* THE HOLO FIGHTER (HOLOHUD1/2, Fight4Holo.gd as the spec; look C badge): a see-through figure, the HEAD number on the head and
-   the BODY number on the body; each part fills from the bottom with what is left; the part he is HURT in is lit whole in red;
-   a white chunk holds what the last punches took (cH / cB) until the page drains it. k: 0 / 1 (unique svg ids). */
-export function holo(k, col, head, hmax, body, bmax, hurtH, hurtB, cH = 0, cB = 0) {
-  const fill = (frac, top, bot, c, op) => { const y = bot - (bot - top) * Math.max(0, Math.min(1, frac)); return `<rect x="0" y="${y.toFixed(1)}" width="120" height="${(bot - y).toFixed(1)}" fill="${c}" opacity="${op}"/><rect x="0" y="${y.toFixed(1)}" width="120" height="1.6" fill="#fff" opacity=".9"/>`; };
-  const hc = hurtH ? '#ff4d4d' : col, bc = hurtB ? '#ff4d4d' : col, id = 'hl' + k, st = (c) => `stroke="${c}" stroke-width="2.2" fill="none" filter="url(#g${id})"`;
-  const body0 = 'M24 72 Q60 60 96 72 L90 150 Q60 158 30 150 Z';
-  const svg = `<svg viewBox="0 0 120 174" width="110" height="160" style="overflow:visible"><defs><clipPath id="h${id}"><circle cx="60" cy="34" r="27"/></clipPath><clipPath id="b${id}"><path d="${body0}"/></clipPath><filter id="g${id}"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-    <g clip-path="url(#h${id})"><rect x="0" y="0" width="120" height="80" fill="#05070c" opacity=".7"/>${cH ? fill((head + cH) / hmax, 7, 61, '#fff', '.95') : ''}${fill(head / hmax, 7, 61, hc, '.85')}${hurtH ? '<rect x="0" y="0" width="120" height="80" fill="#ff4d4d" opacity=".18"/>' : ''}</g>
-    <g clip-path="url(#b${id})"><rect x="0" y="60" width="120" height="100" fill="#05070c" opacity=".7"/>${cB ? fill((body + cB) / bmax, 62, 156, '#fff', '.95') : ''}${fill(body / bmax, 62, 156, bc, '.85')}${hurtB ? '<rect x="0" y="60" width="120" height="100" fill="#ff4d4d" opacity=".18"/>' : ''}</g>
-    <circle cx="60" cy="34" r="27" ${st(cH ? '#fff' : hc)}/><path d="${body0}" ${st(cB ? '#fff' : bc)}/><path d="M24 74 L10 118 L16 140 M96 74 L110 118 L104 140" ${st(col)} opacity=".55"/><path d="M50 62 L50 66 M70 62 L70 66" ${st(col)}/></svg>`;
-  return `${svg}<div class="n" style="top:14px;font-size:24px">${head}<small>/${hmax}</small></div><div class="n" style="top:80px;font-size:25px">${body}<small>/${bmax}</small></div>`; }
+/* HOLOFIX1 (S597): no page draws this badge any more (the plate is f4_strip.js holoC); kept so the pages' imports load, and it is
+   OUR holo picture now (f4_holo.js), never the old circle-and-trapezoid figure. hurt = the part lit red, cH / cB = a fresh hit flashes */
+export function holo(k, col, head, hmax, body, bmax, hurtH, hurtB, cH = 0, cB = 0, sex = 'm') {
+  return holoFig({ sex, h: 160, lit: { head: hurtH ? 'red' : '', body: hurtB ? 'red' : '' }, flash: cH ? 'head' : cB ? 'body' : '' })
+    + `<div class="n" style="top:14px;font-size:24px">${head}<small>/${hmax}</small></div><div class="n" style="top:80px;font-size:25px">${body}<small>/${bmax}</small></div>`; }
 
 /* HIS PICKS SO FAR (mock right): his defences as short bars with %, from G.hab[HE].ans; extra = the lines under them */
 export function picksPanel(name, hab, names, extra) { const tot = Object.values(hab).reduce((a, b) => a + b, 0), keys = Object.keys(names).filter((k) => hab[k]).sort((a, b) => hab[b] - hab[a]);

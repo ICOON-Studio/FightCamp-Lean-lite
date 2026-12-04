@@ -8,11 +8,13 @@ const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const C := preload("res://scripts/rules/fight4/F4Core.gd")
 const Fin := preload("res://scripts/rules/fight4/F4Finish.gd")
 const Fe := preload("res://scripts/rules/fight4/F4Feint.gd")
+const KB := preload("res://scripts/rules/fight4/F4Kick.gd")
 const Ca := preload("res://scripts/rules/fight4/F4Cause.gd")   # NARRATE7: the cause record
 
 
-static func new_game(a, b, seed = 1, tune_over: Dictionary = {}) -> Dictionary:
-	return C.new_game(a, b, seed, tune_over)
+## deck (KICKFIGHT1): null / "boxing", "kickboxing", or [deck0, deck1]; null takes F4Kick.deck_pick (DECKS > PLAY's deck)
+static func new_game(a, b, seed = 1, tune_over: Dictionary = {}, deck = null) -> Dictionary:
+	return C.new_game(a, b, seed, tune_over, deck if deck != null else KB.deck_pick)
 
 
 static func set_corner(G: Dictionary, k: int, pick: String) -> Dictionary:
@@ -70,7 +72,7 @@ static func set_lead(G: Dictionary, plan: Dictionary) -> Dictionary:
 			if combo.size() > T.comboMax:
 				C.stat(G, "feintX_s%d" % (fi + 1))
 	var more: String = (" and " + D.num(combo.size() - 1) + " more") if combo.size() > 1 else ""
-	C.say(G, f.n + " leads: " + D.CARDS[combo[0]].n + more + (", his guard up" if G.cur.guard else ""), ({"combo": combo.duplicate(), "fk": 1, "fi": fi, "lk": k} if feint and T.feintAny else {"combo": combo.duplicate(), "fk": 1 if feint else 0, "lk": k}))
+	C.say(G, f.n + " leads: " + ("a Kick" if G.get("kb", 0) and T.kickHide and KB.is_kick(combo[0]) else D.CARDS[combo[0]].n) + more + (", his guard up" if G.cur.guard else ""), ({"combo": combo.duplicate(), "fk": 1, "fi": fi, "lk": k} if feint and T.feintAny else {"combo": combo.duplicate(), "fk": 1 if feint else 0, "lk": k}))
 	G.phase = "answer"
 	return G
 
@@ -107,6 +109,15 @@ static func set_answer(G: Dictionary, ans: Dictionary) -> Dictionary:
 		else:
 			cur.ans = {"t": "none", "failed": "back"}
 			C.say(G, f.n + " is caught stepping back (rolled " + D.num(r) + " over " + D.num(p) + "%)", {"note": 1})
+	elif a.t == "in":   # KICKFIGHT1: step in under a kick
+		var p2 = C.back_p(T, f)
+		var r2: int = C.roll(G)
+		if r2 <= p2:
+			C.move(G, o, "in")
+			C.say(G, f.n + " steps in (rolled " + D.num(r2) + " under " + D.num(p2) + "%) - " + D.RANGE_N[C.dist(G)], {"step": "in", "k": o, "note": 1})
+		else:
+			cur.ans = {"t": "none", "failed": "in"}
+			C.say(G, f.n + " is caught stepping in (rolled " + D.num(r2) + " over " + D.num(p2) + "%)", {"note": 1})
 	else:
 		var said: String
 		if a.t == "block":
@@ -142,23 +153,6 @@ static func _knockdown(G: Dictionary, k: int, note: String = "") -> void:
 		C.say(G, f.n + " wins by " + G.how, {"end": 1})
 
 
-static func _stop_word(how: String, c: Dictionary) -> String:
-	return "block" if how == "blocked" else ("roll" if c.line == "hook" else "slip")
-
-
-## BODYDRAIN1 (S596): the stamina a landed punch takes (0 = none); all switches 0 = only the pressure fighter's body crit, bodyDrain
-static func drain_of(T: Dictionary, f: Dictionary, c: Dictionary, res: String):
-	var crit: bool = res == "crit"
-	var press = T.bdPress if f.style == "press" else 0
-	if c.zone == "body":
-		if T.bdHit:
-			return (c.w - 1) * (2 if crit else 1) * T.bdHit + (press if crit else 0) + (T.bdPressHit if press else 0)
-		if T.bdAll:
-			return T.bdAll + press if crit else 0
-		return T.bodyDrain if crit and press else 0
-	return T.headDrain if crit else 0
-
-
 ## one punch, dice in view
 static func punch(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> String:
 	var T: Dictionary = G.T
@@ -185,13 +179,16 @@ static func punch(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> St
 	var dealt = 0
 	if not od.reach:
 		res = "short"
+	elif od.get("jam", 0):   # KICKFIGHT1: no dice - a kick inside its range is smothered
+		res = "jammed"
+		note = "too close for the kick"
 	else:
 		var r: int = C.roll(G) if od.stop else 0
 		if od.stop and r <= od.stop:
 			res = od.how
-			note = "his " + _stop_word(res, c) + " " + D.num(od.stop) + "%: rolled " + D.num(r)
+			note = "his " + KB.stop_word(res, c, id) + " " + D.num(od.stop) + "%: rolled " + D.num(r)
 		else:
-			var pre: String = ("his " + _stop_word(od.how, c) + " " + D.num(od.stop) + "%: rolled " + D.num(r) + ", it comes through; ") if od.stop else ""
+			var pre: String = ("his " + KB.stop_word(od.how, c, id) + " " + D.num(od.stop) + "%: rolled " + D.num(r) + ", it comes through; ") if od.stop else ""
 			r = C.roll(G)
 			res = "crit" if r <= od.crit else ("hit" if r <= od.hit else "miss")
 			if res == "crit":
@@ -202,7 +199,9 @@ static func punch(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> St
 			else:
 				note = pre + "rolled " + D.num(r) + " " + ("under" if res == "hit" else "over") + " " + D.num(od.hit) + "%"
 	C.stat(G, res + me)
-	if res == "blocked":
+	if res == "checked":
+		note += KB.on_checked(G, f)
+	if res == "blocked" or res == "checked":
 		o.gm -= D.CHIP[c.w]
 		f.st = max(0, f.st - T.blockTax)
 		if c.w >= 2 and T.blockPay:
@@ -220,11 +219,13 @@ static func punch(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> St
 			note += " - HIS GUARD BREAKS"
 			if fx0 != null: fx0.gb = 1
 			C.stat(G, "breaks")
-	elif res == "slipped":
+	elif res == "slipped" or res == "jammed":
 		cur.stopped += 1
 	elif res == "hit" or res == "crit":
 		var dmg = od.critDmg if res == "crit" else od.dmg
-		var was: bool = C.hurt_head(T, o) if c.zone == "head" else C.hurt_body(T, o)
+		var was: bool = KB.hurt_z(T, o, c.zone)
+		if c.zone == "legs":
+			o.lowN = o.get("lowN", 0) + 1
 		o[c.zone] -= dmg
 		dealt = dmg
 		f.dealt += dmg
@@ -239,7 +240,10 @@ static func punch(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> St
 			var ag: int = (T.aggrLead if k == cur.k else 0) + (T.aggrRopes if C.on_ropes(G, 1 - k) else 0)
 			if ag:
 				f.aggR = f.get("aggR", 0) + ag
-		cur.landed[k] += 1
+		if c.get("kb", 0) and c.get("push", 0) and T.teepNoLead and k == cur.k and C.dist(G) != 2:
+			cur.teepLanded = 1   # KICKFIGHT1: a teep that does not push keeps no lead
+		else:
+			cur.landed[k] += 1
 		var dx: Array = cur.dmgX.duplicate()   # FIGHT4FIX1: a new array - the look-ahead copies cur shallowly
 		dx[k] += dmg
 		cur.dmgX = dx
@@ -257,7 +261,7 @@ static func punch(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> St
 			cur.prevJab[k] = 1
 		if c.zone == "body":
 			cur.bodyHit[k] = 1
-		var now_hurt: bool = C.hurt_head(T, o) if c.zone == "head" else C.hurt_body(T, o)
+		var now_hurt: bool = KB.hurt_z(T, o, c.zone)
 		if not was and now_hurt:
 			if k == cur.k:
 				cur.madeHurt = 1
@@ -268,13 +272,13 @@ static func punch(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> St
 		if res == "crit":
 			cur.lastCrit = k
 			f.crits = f.get("crits", 0) + 1
-		var dr = drain_of(T, f, c, res)
+		var dr = KB.drain_of(T, f, c, res)
 		if dr > 0:
 			var st_was = o.st
 			o.st = max(0, o.st - dr)
 			C.stat(G, "drain", st_was - o.st)
 			note += " - it takes " + D.num(dr) + " stamina"
-		if c.get("push", 0) and not C.on_ropes(G, 1 - k) and C.dist(G) < 4:
+		if c.get("push", 0) and (not c.get("kb", 0) or C.dist(G) == 2) and not C.on_ropes(G, 1 - k) and C.dist(G) < 4:
 			C.move(G, 1 - k, "back")
 			note += " - pushed back to " + D.RANGE_N[C.dist(G)]
 	elif c.w == 3 and k == cur.k:
@@ -286,11 +290,17 @@ static func punch(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> St
 	cur.thrown.append({"k": k, "id": id, "res": res, "how": "counter"} if ctx.get("counter", 0) else {"k": k, "id": id, "res": res})
 	if k == cur.k:
 		cur.lastLead = res
+	if res == "checked" and f.legs <= 0 and not G.over:
+		G.over = true
+		G.winner = 1 - k
+		G.how = "the legs (he cannot stand)"
+		cur.ended = "ko"
+		C.say(G, o.n + " wins by " + G.how, {"end": 1})
 	if res == "hit" or res == "crit":
-		if o.head <= 0 or o.body <= 0:
+		if o.head <= 0 or o.body <= 0 or (o.get("legsMax", 0) and o.legs <= 0):
 			G.over = true
 			G.winner = k
-			G.how = "knockout" if o.head <= 0 else "body shot"
+			G.how = "knockout" if o.head <= 0 else ("body shot" if o.body <= 0 else "the legs (he cannot stand)")
 			cur.ended = "ko"
 			C.say(G, f.n + " wins by " + G.how, {"end": 1})
 		elif res == "crit" and c.zone == "head" and C.hurt_head(T, o) and (T.kdLight or c.w > 1):
@@ -406,12 +416,12 @@ static func advance(G: Dictionary) -> Dictionary:
 			continue
 		var more: bool = cur.i < cur.combo.size()
 		var fo: Dictionary = G.f[o]
-		if (res == "slipped" and D.CARDS[id].w >= T.counterMinW) or (T.backCounter and res == "short" and cur.ans and cur.ans.t == "back"):
+		if (res == "slipped" and D.CARDS[id].w >= T.counterMinW) or (res == "jammed" and T.jamCounter) or (T.backCounter and res == "short" and cur.ans and cur.ans.t == "back"):
 			var sh: bool = res == "short"
 			var cap = min(T.counterW, T.backCounter) if sh else T.counterW
 			var opts: Array = []
 			for x in C.payable(G, o):
-				if D.CARDS[x].w <= cap:
+				if D.CARDS[x].w <= cap and not (T.noKickSlipCounter and KB.is_kick(x)):
 					opts.append({"t": "counter", "id": x, "short": 1} if sh else {"t": "counter", "id": x})
 			if T.slipEnd and not sh:
 				cur.slipEnded = 1

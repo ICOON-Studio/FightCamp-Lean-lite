@@ -55,7 +55,7 @@ const WHERE = { stand: 'standing', clinch: 'in the clinch', top: 'on top', bot: 
 /* one card as plain data: name, cost, kind, numbers, where it is played */
 export function card(deck, id) {
   if (deck.rules === 'f4' && BOX_DEF[id]) return { id, n: BOX_DEF[id], cost: id === 'takeit' ? 0 : 1, kind: id === 'feint' ? 'trick' : ['in', 'back', 'circle'].includes(id) ? 'move' : 'defence', art: ART[id] || '' };
-  const c = (deck.rules === 'f4' ? F4.CARDS : FM.CARDS)[id];
+  const c = (deck.rules === 'f4' || (deck.id === 'kickboxing' && F4.CARDS[id]) ? F4.CARDS : FM.CARDS)[id];   /* KICKFIGHT1: the kickboxing fight plays fight4's numbers */
   const o = { id, n: c.n, cost: c.cost, art: artOf(deck, id), where: (c.at || ['stand']).map((a) => WHERE[a]).filter(Boolean).join(', ') };
   if (c.dmg != null) Object.assign(o, { kind: c.line === 'kick' ? 'kick' : c.line === 'knee' || c.line === 'elbow' ? c.line : 'punch', hit: c.hit, dmg: c.dmg, crit: c.crit });
   else if (c.ans) o.kind = 'answer';

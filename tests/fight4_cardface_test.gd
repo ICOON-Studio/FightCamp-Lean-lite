@@ -63,6 +63,7 @@ func _figures() -> int:
 		if not (r[1] is int) or int(r[1]) != SPEED[int(D.CARDS[id].w)]:
 			_fail("%s speed %s, expected %d streaks" % [id, r[1], SPEED[int(D.CARDS[id].w)]])
 		root.add_child(r[0])
+		_our_holo(r[0], id)
 		n += 1
 	var seen := {}
 	for id in MARK:
@@ -76,12 +77,30 @@ func _figures() -> int:
 			_fail("%s shares its shape with %s" % [id, seen[MARK[id]]])
 		seen[MARK[id]] = id
 		root.add_child(r[0])
+		_our_holo(r[0], id)
 		n += 1
 	for n_ in [1, 2, 3]:
 		root.add_child(Seat.streaks(n_))
 	if F.make("nothing")[0] != null:
 		_fail("an unknown id got a figure")
 	return n
+
+
+## HOLOFIX1: the figure is OUR holo picture (holo_m / holo_f, lit through the part shader), never a drawn tube figure
+func _our_holo(f: Control, id: String) -> void:
+	var pic := f.get_node_or_null("Pic") as TextureRect
+	var path := str(f.get_meta("cf_holo", ""))
+	if pic == null or not (pic.texture is AtlasTexture) or (pic.texture as AtlasTexture).atlas.resource_path != path or not path.contains("assets/ui/body/holo_"):
+		_fail("%s: the figure is not our holo picture (%s)" % [id, path])
+	elif not (pic.material is ShaderMaterial) or (pic.material as ShaderMaterial).shader.resource_path != "res://scripts/ui/fight4/holo_part.gdshader":
+		_fail("%s: the holo is not lit through the part shader" % id)
+	if f.has_method("_body") or f.has_method("_part"):
+		_fail("%s: the old drawn figure code is still there" % id)
+	var fw: Array = F.make(id, Vector2(32, 46), "f")
+	if fw[0] == null or not str(fw[0].get_meta("cf_holo")).ends_with("holo_f.png"):
+		_fail("%s: a woman's card does not get holo_f" % id)
+	elif fw[0] != null:
+		fw[0].free()
 
 
 func _card_of(id: String, extra: Dictionary) -> Dictionary:

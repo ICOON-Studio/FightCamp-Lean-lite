@@ -81,7 +81,7 @@ static var _she_re: RegEx = null
 const ART := {"jab": "jab", "stiff": "stiff", "cross": "cross", "hook": "hook", "check": "check", "rhook": "rhook", "upper": "upper",
 	"over": "over", "bjab": "bjab", "bhook": "bhook", "bcross": "bjab", "guard": "guard", "in": "stepin", "back": "back",
 	"circle": "circle", "blockhigh": "blockhigh", "blocklow": "blocklow", "slip": "slip", "roll": "roll", "clinch": "clinch",
-	"takeit": "takeit"}
+	"takeit": "takeit", "lowk": "kb_lowk", "bodyk": "kb_bodyk", "headk": "kb_headk", "knee": "kb_knee"}   # KICKFIGHT1: the kick cards (the Teep has no painting yet)
 const WEIGHT := ["", "LIGHT", "MEDIUM", "HEAVY"]
 
 

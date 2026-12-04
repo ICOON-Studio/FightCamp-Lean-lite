@@ -8,7 +8,7 @@ extends SceneTree
 
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const R := preload("res://scripts/rules/fight4/F4Rules.gd")
-const SETS := ["default", "startlong", "switches", "corner"]
+const SETS := ["default", "startlong", "switches", "corner", "kickboxing"]   # kickboxing: KICKFIGHT1 (S597), each bout carries its deck
 
 var failures := 0
 var bouts := 0
@@ -79,7 +79,7 @@ static func replay(T: Dictionary, b: Dictionary) -> Dictionary:
 	var TT: Dictionary = T.duplicate()
 	for key in b.get("tune_over", {}):
 		TT[key] = b.tune_over[key]
-	var G: Dictionary = R.new_game(b.a, b.b, b.seed, TT)
+	var G: Dictionary = R.new_game(b.a, b.b, b.seed, TT, b.get("deck", null))
 	if b.has("askCorner"):
 		G.askCorner = b.askCorner.duplicate()
 	if b.has("flip"):

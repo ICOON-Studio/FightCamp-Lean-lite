@@ -119,12 +119,15 @@ func punch(e: Dictionary, nx: Dictionary, L: Array, i: int) -> void:
 	if ring.trace != null:
 		ring.trace.append(["beat", i, cin, str(e.id)])
 	var done := false
+	if not Ring.FAM.has(str(e.id)):   # KICKFIGHT1: a kick has no ring run yet (TASK_KICKFIGHT1 part C) - its card art over the ring
+		await _stand_in(e, out)
+		return
 	if skip_pic == i:   # the trade's second punch was drawn inside the scene of the punch before it
 		skip_pic = -1
 		done = true
 		if not cout:
 			await ring._wait(120)
-	if not done and out != "ko" and is_trade(L, i):
+	if not done and out != "ko" and is_trade(L, i) and Ring.FAM.has(str(L[i + 1].get("id", ""))):
 		done = await _trade(e, nx, d, L[i + 2] if i + 2 < L.size() else {}, cin, chain_next(L, i + 1))
 		if done:
 			skip_pic = i + 1
@@ -139,6 +142,28 @@ func punch(e: Dictionary, nx: Dictionary, L: Array, i: int) -> void:
 	crit_shown = e.res == "crit" and out != "ko"
 	if (e.res == "hit" or e.res == "crit") and (e.res == "crit" or int(e.get("dmg", 0)) >= BIG):
 		ring.hurt_now[1 - int(e.k)] = true   # EXCHFLOW2: the man hit by a big shot waits hurt
+
+
+## KICKFIGHT1: a kick (no run yet) - when it lands, its painting large over the ring for 0.7 s; always the punch's sound and row
+func _stand_in(e: Dictionary, out: String) -> void:
+	stats.standins = int(stats.get("standins", 0)) + 1
+	cue(e, out).call()
+	var t: Texture2D = preload("res://scripts/ui/fight4/Fight4CardArt.gd").tex(str(e.id))
+	var host: Control = ring.fx_layer if ring.fx_layer != null else ring
+	if t == null or host == null or not (e.res in ["hit", "crit"]):   # the paintings show a kick LANDING: a jammed / checked / blocked / missed kick shows none (part C renders those)
+		await ring._wait(400)
+		return
+	var a := TextureRect.new()
+	a.texture = t
+	a.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	a.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	a.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	a.size = host.size * Vector2(0.4, 0.7)
+	a.position = (host.size - a.size) / 2
+	a.z_index = 100   # over the ring men (the fx layer sits under them)
+	host.add_child(a)
+	await ring._wait(700)
+	a.queue_free()
 
 
 ## THINKLIFE4 (the frame critic, THINKLIFE3 films: "a hit burst at ~17.0 s ... a second after the last punch while both stand

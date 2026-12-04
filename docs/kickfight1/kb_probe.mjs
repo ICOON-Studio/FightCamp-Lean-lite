@@ -1,8 +1,9 @@
-// KICKFIGHT1 (S597) balance probe: node docs/kickfight1/kb_probe.mjs mode=kk|bk seed=1 n=240 [lv=1] [tune=k:v,k:v]
+// KICKFIGHT1 (S597) balance probe: node docs/kickfight1/kb_probe.mjs mode=kk|bk seed=1 n=240 [lv=1] [tune=k:v,k:v] [card=id.field:v,...]
 // kk = kickboxer v kickboxer; bk = a boxing-deck man v a kickboxing-deck man (both orders). House bot (oddsBot), the pairs of POOL, mirror bouts left out.
 import * as R from '../../proto/twohands/core/fight4_rules.mjs'; import * as B from '../../proto/twohands/core/fight4_bots.mjs';
 const A = Object.fromEntries(process.argv.slice(2).map((x) => x.split('='))), mode = A.mode || 'kk', seed = +(A.seed || 1), N = +(A.n || 240), lv = +(A.lv || 1);
 if (A.tune) for (const kv of A.tune.split(',')) { const [k, v] = kv.split(':'); R.TUNE[k] = +v; }
+if (A.card) for (const kv of A.card.split(',')) { const [k, v] = kv.split(':'), [id, f] = k.split('.'); R.CARDS[id][f] = +v; }   /* card=bodyk.dmg:7,bodyk.hit:74 */
 const ids = Object.keys(R.POOL), pairs = []; for (const a of ids) for (const b of ids) if (a !== b) pairs.push([a, b]);
 const out = { mode, seed, n: N, lv, side: [0, 0, 0], styles: {}, boxer: [0, 0, 0], leads: 0, inLead: {}, thrown: {}, thrownAll: 0, how: {}, kicks: {}, legsHurt: 0, limpStops: 0, ex: 0, ans: {} };
 for (let i = 0; i < N; i++) { const [a, b] = pairs[i % pairs.length], s = seed * 100003 + i, bx = mode === 'bk' ? (Math.floor(i / pairs.length) % 2) : -1, deck = mode === 'bk' ? [bx === 0 ? 'boxing' : 'kickboxing', bx === 1 ? 'boxing' : 'kickboxing'] : 'kickboxing';

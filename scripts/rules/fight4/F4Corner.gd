@@ -4,6 +4,7 @@ extends RefCounted
 
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const C := preload("res://scripts/rules/fight4/F4Core.gd")
+const KB := preload("res://scripts/rules/fight4/F4Kick.gd")
 
 
 static func corner_gives(T: Dictionary, f: Dictionary, pick: String):
@@ -25,6 +26,8 @@ static func breath_now(G: Dictionary, f: Dictionary):
 static func corner_auto(G: Dictionary, k: int) -> String:
 	var T: Dictionary = G.T
 	var f: Dictionary = G.f[k]
+	if KB.hurt_legs(T, f) and not C.hurt_head(T, f):   # KICKFIGHT1: his legs first when they are hurt
+		return "legs"
 	if T.cornerSmart and T.cornerBreath:
 		if C.hurt_head(T, f):
 			return "cut"
@@ -55,6 +58,12 @@ static func do_corner(G: Dictionary, k: int, pick: String) -> void:
 	var n = corner_gives(T, f, pick)
 	if pick == "legs":
 		f.st += n
+		if f.get("legsMax", 0) and T.cornerLegs:   # KICKFIGHT1: the legs pick also gives the legs bar back
+			var l = min(T.cornerLegs, f.legsMax - f.legs)
+			f.legs += l
+			f.legsBack = l
+			if f.get("lowN", 0):
+				f.lowN -= 1
 	elif pick == "body":
 		f.body += n
 		if T.cornerBreath:
@@ -65,5 +74,5 @@ static func do_corner(G: Dictionary, k: int, pick: String) -> void:
 	cd[k] = pick
 	G.cornerDone = cd
 	C.stat(G, "corner_" + pick)
-	var what: String = ("his legs, +" + D.num(n) + " stamina") if pick == "legs" else (("his body, +" + D.num(n)) if pick == "body" else ("his head, +" + D.num(n)))
+	var what: String = ("his legs, +" + D.num(n) + " stamina" + ((", legs +" + D.num(f.get("legsBack", 0))) if f.get("legsMax", 0) and T.cornerLegs else "")) if pick == "legs" else (("his body, +" + D.num(n)) if pick == "body" else ("his head, +" + D.num(n)))
 	C.say(G, f.n + "'s corner: " + what, {"corner": k, "pick": pick, "n": n})

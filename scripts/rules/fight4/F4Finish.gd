@@ -71,6 +71,9 @@ static func finish(G: Dictionary) -> Dictionary:
 	elif cur.landed[k] > 0:
 		nl = k
 		why = "a clean punch landed"
+	elif cur.get("teepLanded", 0):   # KICKFIGHT1
+		nl = o
+		why = "a teep does not keep the lead"
 	elif not n:
 		nl = o
 		why = "he threw nothing"

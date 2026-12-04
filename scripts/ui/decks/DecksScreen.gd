@@ -87,6 +87,10 @@ func play_deck(id: String) -> void:
 	if str(deck_of(id).get("st", "")) != "ready":
 		return
 	var f: Node = load(FIGHT).instantiate()
+	# KICKFIGHT1: the house bout is fought with this deck (F4Rules.deck_pick) until that fight screen closes
+	var KB = preload("res://scripts/rules/fight4/F4Kick.gd")
+	KB.deck_pick = null if id == "boxing" else id
+	f.tree_exited.connect(KB.clear_deck_pick)
 	get_parent().add_child(f)
 	queue_free()
 

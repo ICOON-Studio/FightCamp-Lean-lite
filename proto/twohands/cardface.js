@@ -1,14 +1,15 @@
 /* cardface.js (CARDFACE2 / 3 / 4 / 5, S597): the face of a fight card.
    CARDFACE5 (his marks of 4 Dec on cards v2 / v3 - "why you dont make our holo smaller ?", "stop using this annoying glow remove it
    from everywhere and use better effect", "remove the word costs ?", "use different colours for damage and stamina" - then the
-   CARDFACE4C critic's list): the card's figure is OUR HOLO (the fight screen's holo drawing: fight4_hud.js holo(), cyan outline,
-   dark inside), small (32 x 46, in a 34 x 50 seat - smaller than CARDFACE4's 36 x 54 figure) in a plain dark seat bottom-right, the part it hits lit RED, a hook's arc from its side, the
+   CARDFACE4C critic's list): the card's figure is OUR HOLO (HOLOFIX1: the muscle picture, f4_holo.js -
+   never a drawn figure), small (32 x 46, in a 34 x 50 seat - smaller than CARDFACE4's 36 x 54 figure) in a plain dark seat bottom-right, the part it hits lit RED, a hook's arc from its side, the
    uppercut's rising stroke; speed = three short notches on the seat's rim. NO GLOW anywhere: no flare in the painting (a crisp
    impact mark instead - 4 short white strike lines on the spot the punch lands, no blur), no glow filter, no glowing frame or
    streak. Damage RED, stamina GREEN (the cost coin), crit GOLD; every number labelled (DMG / CRIT / x crit damage). One short
    line (18 characters at most, shortLine()), the full sentence in the hover. On PLAY the card flashes 2 frames and shakes 4 px.
    Pure: functions that return HTML/CSS strings; injectCardFace() adds the fonts + styles once. Nothing here runs a rule. */
 import { CARDS } from './core/fight4_rules.mjs';
+import { holoFig, sexOf, VIEW } from './f4_holo.js';   /* HOLOFIX1: the card's figure is OUR HOLO picture */
 
 /* POWER by the card's printed damage, one scale on every card (CARDS dmg 2-3 / 4-7 / 9 = the light / medium / heavy weights):
    the frame's colour. The lit target on the holo is always RED (damage is red). */
@@ -67,65 +68,54 @@ export function zoneOf(id) { const c = CARDS[id]; if (!c) return '';
   if (c.line === 'hook') return id === 'over' ? 'topR' : c.hand === 'lead' ? 'templeL' : 'templeR';
   return 'face'; }
 
-/* OUR HOLO, front-on: the fight screen's holo (fight4_hud.js holo(): head circle r 27 at 60,34, the body trapezoid, the arms), viewBox
-   0 0 120 174, with two short legs so a step / a low kick has somewhere to light. P: part shapes. Same numbers in Fight4CardFace.gd. */
-const P = {
-  head: '<circle cx="60" cy="34" r="27"/>',
-  face: '<circle cx="60" cy="34" r="27"/>',
-  chin: '<path d="M35.8 46 A27 27 0 0 0 84.2 46Z"/>',
-  templeL: '<path d="M60 7 A27 27 0 0 0 60 61Z"/>',
-  templeR: '<path d="M60 7 A27 27 0 0 1 60 61Z"/>',
-  topR: '<path d="M35.8 22 A27 27 0 0 1 84.2 22Z"/>',
-  torso: '<path d="M24 72 Q60 60 96 72 L90 150 Q60 158 30 150Z"/>',
-  gut: '<ellipse cx="60" cy="112" rx="17" ry="19"/>',
-  ribsL: '<path d="M25 76 L43 72 L41 148 L31 150Z"/>',
-  ribsR: '<path d="M95 76 L77 72 L79 148 L89 150Z"/>',
-  legs: '<path d="M36 152 L46 154 L42 174 L32 174Z M84 152 L74 154 L78 174 L88 174Z"/>' };
-const ARMS = '<path d="M24 74 L10 118 L16 140 M96 74 L110 118 L104 140" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
-/* the marks that say HOW (in the lit colour, 6 units thick, no blur): a hook an arc from its side, the overhand an arc over the top,
-   the uppercut a rising stroke under the chin, a body hook an arc at the ribs; straights none */
-const AH = (x, y, a) => '<path d="M0 -7 L10 0 L0 7Z" transform="translate(' + x + ' ' + y + ') rotate(' + a + ')"/>';
+/* OUR HOLO (HOLOFIX1, owner 4 Dec: "fix the holo everywhere"): the bought muscle figure (f4_holo.js holoFig), cropped head to the
+   thighs (CROPS.card) at 32 x 46 - never a figure drawn from circles and lines. The part a punch hits is lit RED through its mask
+   (chin / temple / top of the head / gut / ribs / legs); what a defence covers is lit WHITE; steps light the legs green; the feint
+   the head and body purple. The marks that say HOW stay short hard lines over the picture (a dark edge under each, no blur), in the
+   card crop's units (VIEW.card 80 x 115: x = % of the picture's width - 10, y = % of its width down from the top). Same numbers in
+   scripts/ui/fight4/Fight4CardFace.gd. */
+let SEX = 'm';
+export function setCardSex(s) { SEX = sexOf(s); }
+const AH = (x, y, a) => '<path d="M0 -4.5 L6.5 0 L0 4.5Z" transform="translate(' + x + ' ' + y + ') rotate(' + a + ')"/>';
 const MK = {
-  templeL: '<path d="M4 64 Q6 8 30 16" fill="none"/>' + AH(31, 16.5, 18),
-  templeR: '<path d="M116 64 Q114 8 90 16" fill="none"/>' + AH(89, 16.5, 162),
-  topR: '<path d="M112 52 Q102 -8 66 2" fill="none"/>' + AH(64, 2.5, 165),
-  chin: '<path d="M60 104 L60 70" fill="none"/>' + AH(60, 66, -90),
-  ribsL: '<path d="M6 150 Q4 100 22 104" fill="none"/>' + AH(24, 104.5, 12),
-  ribsR: '<path d="M114 150 Q116 100 98 104" fill="none"/>' + AH(96, 104.5, 168) };
+  templeL: '<path d="M24 40 Q22 6 31 9" fill="none"/>' + AH(33, 10, 20),
+  templeR: '<path d="M56 40 Q58 6 49 9" fill="none"/>' + AH(47, 10, 160),
+  topR: '<path d="M57 24 Q56 -2 45 1.5" fill="none"/>' + AH(43, 2, 165),
+  chin: '<path d="M40 38 L40 27" fill="none"/>' + AH(40, 24, -90),
+  ribsL: '<path d="M20 72 Q17 50 26 51" fill="none"/>' + AH(28, 51.5, 10),
+  ribsR: '<path d="M60 72 Q63 50 54 51" fill="none"/>' + AH(52, 51.5, 170),
+  bar_high: '<rect x="28" y="12" width="24" height="6" rx="2"/>',
+  bar_low: '<rect x="26" y="60" width="28" height="6" rx="2"/>',
+  shield: '<path d="M40 0 L54 4 L53 34 Q50 52 40 60 Q30 52 27 34 L26 4Z" fill-opacity=".18" stroke-width="3"/>',
+  side_arrow: '<path d="M54 12 L30 12" fill="none"/>' + AH(27, 12, 180),
+  u_arc: '<path d="M30 2 Q30 30 40 30 Q50 30 50 2" fill="none"/>' + AH(50, 1, -90),
+  arms: '<path d="M12 52 Q14 80 40 78 Q66 80 68 52 M16 40 Q20 64 40 62 Q60 64 64 40" fill="none"/>' };
+export const MARK_UNITS = VIEW.card;
 export const SPEED_N = ['', 3, 2, 1];                        /* by weight: light = 3 notches (fast), medium 2, heavy 1 */
 export const SPEED_T = ['', 'fast', 'medium', 'slow'];
-/* the holo as SVG (32 x 46 at hand size). lit: [[shapes, colour, dashed?]]; mk: a mark (svg, colour);
-   o: { head:[dx,dy] (the head moved: slip / roll), ghost: 'head' | 'scale:<s>' | 'dx:<x>', scale, dx, dim } */
+/* the holo on a card (32 x 46 at hand size). lit: {part: colour}; mk: a MK key; mkCol: its colour; o: {ghost:{scale|dx}, scale, dx, dim} */
 export function figure(lit, mk = '', mkCol = '', o = {}) {
-  const hd = o.head || [0, 0], line = (c, w, extra = '') => 'fill="#05070c" fill-opacity=".72" stroke="' + c + '" stroke-width="' + w + '" stroke-linejoin="round"' + extra;
-  const body = '<g ' + line(HOLO, 3.6) + '><g transform="translate(' + hd[0] + ' ' + hd[1] + ')">' + P.head + '</g>' + P.torso + P.legs + '</g><g stroke="' + HOLO + '" stroke-width="3.6" stroke-opacity=".6">' + ARMS + '</g>';
-  let ghost = '';
-  if (o.ghost) { const [k, v] = String(o.ghost).split(':'), t = k === 'scale' ? 'translate(60 174) scale(' + v + ') translate(-60 -174)' : k === 'dx' ? 'translate(' + v + ' 0)' : '';
-    ghost = '<g fill="none" stroke="' + HOLO + '" stroke-width="2.4" stroke-dasharray="6 5" opacity=".55" transform="' + t + '">' + (k === 'head' ? P.head : P.head + P.torso + P.legs) + '</g>'; }
-  const tf = 'translate(' + (o.dx || 0) + ' 0) translate(60 174) scale(' + (o.scale || 1) + ') translate(-60 -174)';
-  const L = lit.map(([sh, col, dash]) => '<g fill="' + col + '" stroke="' + col + '" stroke-width="' + (dash ? 3 : 1.5) + '"' + (dash ? ' fill-opacity=".2" stroke-dasharray="7 5"' : ' fill-opacity=".92"') + '>' + sh + '</g>').join('');
-  const M = mk ? '<g class="cfmk" fill="' + mkCol + '" stroke="' + mkCol + '" stroke-width="6" stroke-linecap="round">' + mk + '</g>' : '';
-  return '<svg class="cffig" viewBox="-2 -4 124 180" width="32" height="46" aria-hidden="true">' + ghost + '<g transform="' + tf + '"' + (o.dim ? ' opacity=".5"' : '') + '>' + body + L + '</g>' + M + '</svg>'; }
+  const m = MK[mk] ? ['#000000b0', mkCol].map((c, k) => '<g class="' + (k ? 'cfmk' : 'cfmke') + '" fill="' + c + '" stroke="' + c + '" stroke-width="' + (k ? 4 : 6.5) + '" stroke-linecap="round" stroke-linejoin="round">' + MK[mk] + '</g>').join('') : '';
+  return holoFig({ sex: SEX, h: 46, crop: 'card', lit, marks: m, cls: 'cffig', ghost: o.ghost, scale: o.scale, dx: o.dx, dim: o.dim }); }
 
 /* the face of one card by its picture id: { svg, speed (0-3 notches; 0 = not a punch), col (the frame), pw (1-3; 0 = not a punch), tip, mark } */
 export function face(id) {
   const c = CARDS[id];
-  if (c) { const p = powerOf(id), z = zoneOf(id), sh = P[z] || P.face;
-    return { svg: figure([[sh, HIT_RED]], MK[z] || '', HIT_RED), speed: SPEED_N[c.w], col: p.col, pw: POWER.indexOf(p) + 1, mark: z, tip: 'Lands on the ' + { face: 'head', chin: 'chin, from below', templeL: 'side of the head, from his right', templeR: 'side of the head, from his left', topR: 'top of the head, over his guard', gut: 'body', ribsL: 'ribs, from his right', ribsR: 'ribs, from his left' }[z] + '. ' + p.name.toLowerCase() + ' power.' }; }
-  const head = (dx, dy) => '<g transform="translate(' + dx + ' ' + dy + ')">' + P.head + '</g>';
+  if (c) { const p = powerOf(id), z = zoneOf(id);
+    return { svg: figure({ [z === 'face' ? 'head' : z]: HIT_RED }, MK[z] ? z : '', HIT_RED), speed: SPEED_N[c.w], col: p.col, pw: POWER.indexOf(p) + 1, mark: z, tip: 'Lands on the ' + { face: 'head', chin: 'chin, from below', templeL: 'side of the head, from his right', templeR: 'side of the head, from his left', topR: 'top of the head, over his guard', gut: 'body', ribsL: 'ribs, from his right', ribsR: 'ribs, from his left', legs: 'legs' }[z] + '. ' + p.name.toLowerCase() + ' power.' }; }
   const d = (svg, mark, tip, col = DEF) => ({ svg, speed: 0, col, pw: 0, mark, tip });
   switch (id) {
-    case 'guard': return d(figure([], '<path d="M60 0 L96 12 L93 76 Q88 108 60 126 Q32 108 27 76 L24 12Z" fill-opacity=".18" stroke-width="4"/>', DEF), 'shield', 'Covers the head and the body front.');
-    case 'blockhigh': return d(figure([[P.head, DEF]], '<rect x="22" y="40" width="76" height="13" rx="6" stroke-width="2"/>', DEF), 'bar_high', 'A wall in front of the head.');
-    case 'blocklow': return d(figure([[P.torso, DEF]], '<rect x="22" y="104" width="76" height="13" rx="6" stroke-width="2"/>', DEF), 'bar_low', 'A wall in front of the belly.');
-    case 'slip': return d(figure([[head(-26, 6), DEF]], '<path d="M100 40 L44 40" fill="none"/>' + AH(40, 40, 180), DEF, { head: [-26, 6], ghost: 'head' }), 'side_arrow', 'The head moves off the line of a straight punch.');
-    case 'roll': return d(figure([[head(0, 18), DEF]], '<path d="M24 12 Q24 80 60 80 Q96 80 96 12" fill="none"/>' + AH(96, 8, -90), DEF, { head: [0, 18], ghost: 'head' }), 'u_arc', 'The head dips under a hook.');
-    case 'clinch': return d(figure([], '<path d="M6 82 Q10 128 60 124 Q110 128 114 82" fill="none" stroke-width="7"/><path d="M12 66 Q20 100 60 96 Q100 100 108 66" fill="none" stroke-width="7"/>', DEF), 'arms', 'Ties him up.');
-    case 'takeit': return d(figure([], '', '', { dim: 1 }), 'none', 'Nothing covered.', '#9aa6bd');
-    case 'feint': return d(figure([[P.head, TRICK, 1], [P.torso, TRICK, 1]]), 'dashed', 'He looks at the punch you fake.', TRICK);
-    case 'in': return d(figure([[P.legs, MOVE]], '', '', { scale: 1.04, ghost: 'scale:0.84' }), 'legs', 'A step closer.', MOVE);
-    case 'back': return d(figure([[P.legs, MOVE]], '', '', { scale: 0.84, ghost: 'scale:1.04' }), 'legs', 'A step away.', MOVE);
-    case 'circle': return d(figure([[P.legs, MOVE]], '', '', { dx: 12, ghost: 'dx:-18' }), 'legs', 'Off the ropes.', MOVE);
+    case 'guard': return d(figure({}, 'shield', DEF), 'shield', 'Covers the head and the body front.');
+    case 'blockhigh': return d(figure({ head: 'white' }, 'bar_high', DEF), 'bar_high', 'A wall in front of the head.');
+    case 'blocklow': return d(figure({ body: 'white' }, 'bar_low', DEF), 'bar_low', 'A wall in front of the belly.');
+    case 'slip': return d(figure({ head: 'white' }, 'side_arrow', DEF), 'side_arrow', 'The head moves off the line of a straight punch.');
+    case 'roll': return d(figure({ head: 'white' }, 'u_arc', DEF), 'u_arc', 'The head dips under a hook.');
+    case 'clinch': return d(figure({}, 'arms', DEF), 'arms', 'Ties him up.');
+    case 'takeit': return d(figure({}, '', '', { dim: 1 }), 'none', 'Nothing covered.', '#9aa6bd');
+    case 'feint': return d(figure({ head: TRICK, body: TRICK }), 'dashed', 'He looks at the punch you fake.', TRICK);
+    case 'in': return d(figure({ legs: MOVE }, '', '', { scale: 1.04, ghost: { scale: 0.84 } }), 'legs', 'A step closer.', MOVE);
+    case 'back': return d(figure({ legs: MOVE }, '', '', { scale: 0.84, ghost: { scale: 1.04 } }), 'legs', 'A step away.', MOVE);
+    case 'circle': return d(figure({ legs: MOVE }, '', '', { dx: 5, ghost: { dx: -7 } }), 'legs', 'Off the ropes.', MOVE);
     default: return null; } }
 
 /* SPEED: three short notches on the seat's top rim, n lit (cream), the rest dim (hover: the word) */

@@ -23,7 +23,14 @@ const CARDS := {
 	"bhook": {"n": "Left Body Hook", "cost": 2, "w": 2, "reach": [1], "dmg": 5, "hit": 72, "crit": 15, "line": "hook", "zone": "body", "hand": "lead"},
 	"rhook": {"n": "Right Hook", "cost": 2, "w": 2, "reach": [1], "dmg": 7, "hit": 70, "crit": 15, "line": "hook", "zone": "head", "hand": "rear"},
 	"bcross": {"n": "Body Cross", "cost": 2, "w": 2, "reach": [1, 2], "dmg": 4, "hit": 74, "crit": 10, "line": "straight", "zone": "body", "hand": "rear"},
+	# KICKFIGHT1 (S597): the kickboxing deck's cards (kb 1: only a kickboxing-deck man holds one)
+	"lowk": {"n": "Low Kick", "cost": 1, "w": 2, "reach": [2], "dmg": 5, "hit": 78, "crit": 10, "line": "kick", "zone": "legs", "hand": "rear", "kb": 1},
+	"bodyk": {"n": "Body Kick", "cost": 2, "w": 2, "reach": [2, 3], "dmg": 7, "hit": 74, "crit": 12, "line": "kick", "zone": "body", "hand": "rear", "kb": 1},
+	"headk": {"n": "Head Kick", "cost": 3, "w": 3, "reach": [2, 3], "dmg": 10, "hit": 56, "crit": 22, "line": "kick", "zone": "head", "hand": "rear", "kb": 1},
+	"teep": {"n": "Teep", "cost": 1, "w": 1, "reach": [2, 3], "dmg": 4, "hit": 86, "crit": 14, "line": "kick", "zone": "body", "hand": "lead", "push": 1, "kb": 1},
+	"knee": {"n": "Knee", "cost": 2, "w": 2, "reach": [1], "dmg": 6, "hit": 74, "crit": 12, "line": "knee", "zone": "body", "hand": "rear", "kb": 1},
 }
+const KICKS := ["lowk", "bodyk", "headk", "teep", "knee"]
 const BASICS := ["jab", "bjab", "cross", "hook"]
 const STYLES := {"out": ["stiff", "check"], "press": ["over", "upper", "bhook"], "counter": ["rhook", "bhook"]}
 const TUNE := {
@@ -40,8 +47,7 @@ const TUNE := {
 	"blockPay": 0, "landBack": 0, "clinchNoBack": 2, "clinch2": 0, "slipFirst": 0, "counterLead": 1, "leadMore": 0, "outBody": 1, "hurtWin": 0, "wide": 0,
 	"breakLead": 0, "breakStay": 0, "blockW": 0, "shortLead": 0,
 	"tiredDef": 5, "blockKeep": 0, "tradeLead": 0,   # FIGHT4FIX1 (S597): tired block / slip -N, a block alone keeps the lead with the leader, a harder trade takes it
-	# KICKFIGHT1 part A (S597) put these in the JS for its kickboxing deck (the boxing deck never reads them); copied here so the
-	# key-for-key check holds (FIGHT4FIX1). The GDScript port has no kickboxing deck yet.
+	# KICKFIGHT1 (S597): the kickboxing deck (only read in a kickboxing bout, G.kb) - fight4_rules.mjs TUNE has the meaning of each
 	"kbKick": 6, "bxKick": 3, "kickSk": 4, "lp": 6, "legHit": 10, "legStep": 15, "stepFloor": 30, "legSlowLead": 1, "legCount": 2, "checkBack": 3, "checkCounts": 1,
 	"check0": 48, "checkD": 5, "kickOpen": 6, "inAns": 1, "jamCounter": 1, "noKickSlipCounter": 1, "noKickAfterKick": 1, "teepNoLead": 1, "bodyKickHigh": 10, "rollKick": 10,
 	"kickHide": 1, "cornerLegs": 5,

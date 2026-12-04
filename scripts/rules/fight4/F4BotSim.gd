@@ -7,6 +7,7 @@ extends RefCounted
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const C := preload("res://scripts/rules/fight4/F4Core.gd")
 const R := preload("res://scripts/rules/fight4/F4Rules.gd")
+const KB := preload("res://scripts/rules/fight4/F4Kick.gd")
 
 
 static func seed_of(r) -> int:
@@ -156,20 +157,50 @@ static func habit_answer(X: Dictionary, u: float, B: Dictionary) -> Dictionary:
 	return same[int(floor(u * 997)) % same.size()]
 
 
+## KICKFIGHT1 kickHide: a kick shows only KICK - the defender guesses WHICH kick from what this man opens with
+static func hid_kick(G: Dictionary) -> bool:
+	return bool(G.T.kickHide) and bool(G.get("kb", 0)) and not G.cur.i and D.CARDS[G.cur.combo[0]].line == "kick"
+
+
+static func guess_kick(G: Dictionary, r, B: Dictionary) -> String:
+	var cur: Dictionary = G.cur
+	var f: Dictionary = G.f[cur.k]
+	var n: int = cur.combo.size()
+	var h: Dictionary = G.hab[cur.k].follow.get("^", {})
+	var P: Array = []
+	for id in f.list:
+		if D.CARDS[id].line == "kick" and C.reaches(f, D.CARDS[id], C.dist_at(G, 0)) and D.CARDS[id].cost <= f.st and (n == 1 or KB.kick_opens(G.T, f, id)):
+			P.append(id)
+	if P.is_empty():
+		return cur.combo[0]
+	var w: Array = []
+	var tot = 0
+	for id in P:
+		var wi = h.get(id, 0) + B.prior
+		w.append(wi)
+		tot += wi
+	var x: float = r.next() * tot
+	for i in P.size():
+		x -= w[i]
+		if x < 0:
+			return P[i]
+	return P[P.size() - 1]
+
+
 ## the hidden punches, drawn from his habits (what he threw after what)
 static func guess_combo(G: Dictionary, r, B: Dictionary) -> Array:
 	var cur: Dictionary = G.cur
 	var k: int = cur.k
 	var f: Dictionary = G.f[k]
 	var h: Dictionary = G.hab[k].follow
-	var seen: Array = cur.combo.slice(0, cur.i if cur.i else 1)
+	var seen: Array = [guess_kick(G, r, B)] if hid_kick(G) else cur.combo.slice(0, cur.i if cur.i else 1)
 	var out: Array = seen.duplicate()
 	var left = f.st - (0 if cur.i else D.CARDS[seen[0]].cost)
 	while out.size() < cur.combo.size():
 		var prev: String = out[out.size() - 1]
 		var P: Array = []
 		for id in C.punches_at(G, k, C.dist_at(G, out.size())):
-			if not out.has(id) and D.CARDS[id].cost <= left:
+			if not out.has(id) and D.CARDS[id].cost <= left and not (G.get("kb", 0) and D.CARDS[id].line == "kick"):
 				P.append(id)
 		if P.is_empty():
 			break
@@ -206,6 +237,8 @@ static func _rec_combos(G: Dictionary, k: int, seen: Array, n: int, c: Array, l,
 
 ## every combination that fits what the defender sees, and how a level-1 leader would rate it (against MY habits)
 static func likely_combos(G: Dictionary, r, B: Dictionary) -> Array:
+	if hid_kick(G):
+		return []
 	var cur: Dictionary = G.cur
 	var k: int = cur.k
 	var f: Dictionary = G.f[k]
