@@ -5582,7 +5582,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-03 22:11 board_sync",
+  "updated": "2026-12-04 02:14 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5846,7 +5846,8 @@
     "title": "Your chat's close-round rule (ring control + aggression): measure it, then into the game",
     "who": "",
     "started": "2026-12-03T17:45",
-    "run": "CARDS2"
+    "run": "CARDS2",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "Punches flow, round 2: combos as one scene, no freeze before and after an exchange",
@@ -5861,6 +5862,12 @@
     "started": "2026-12-03T16:36",
     "run": "HUDC1",
     "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Tired men defend worse; a block alone does not win the lead",
+    "who": "",
+    "started": "2026-12-03T23:51",
+    "run": "FIGHT4FIX1"
    },
    {
     "title": "The narrator, round 2: your pick A, the slab on the acting man's side, no frozen pose at the bell + the critic's list",
@@ -5940,6 +5947,12 @@
     "state": "LANDED - Claude collects"
    },
    {
+    "title": "Look C .exe round 3: both men in every exchange tile (your note), the thrown-glove lead, the critic's list to 10",
+    "who": "",
+    "started": "2026-12-03T19:21",
+    "run": "HUDC3"
+   },
+   {
     "title": "Web fight page tidy: the holo at the .exe size, both men in the strip, \"Iron attacks\" once, no freeze, the thrown-glove lead",
     "who": "",
     "started": "2026-12-03T19:21",
@@ -5959,18 +5972,6 @@
     "run": "CASCREFINE1"
    },
    {
-    "title": "Card frame: one thin frame, art edge to edge, medallion, glow on the hit",
-    "who": "",
-    "started": "2026-12-03T21:36",
-    "run": "CARDFACE4"
-   },
-   {
-    "title": "Narrator booth words: one subject, whole chain, NEXT says what decided it",
-    "who": "",
-    "started": "2026-12-03T21:36",
-    "run": "NARRATE5"
-   },
-   {
     "title": "Sharper fighters: finish the 1024 render chain and ship it",
     "who": "",
     "started": "2026-12-03T21:36",
@@ -5981,9 +5982,51 @@
     "who": "",
     "started": "2026-12-03T21:43",
     "run": "DEFENCE3"
+   },
+   {
+    "title": "Narrator booth round 6: sofa sizes, cause before dice, NEXT with its rule, nothing clipped",
+    "who": "",
+    "started": "2026-12-03T23:11",
+    "run": "NARRATE6"
+   },
+   {
+    "title": "Cards v3 finish: screen test, stills, 945 bouts, sheet, commit",
+    "who": "",
+    "started": "2026-12-03T23:50",
+    "run": "CARDFACE4B"
+   },
+   {
+    "title": "The narrator booth in the .exe (his ask): port the words, then the booth after HUDC4",
+    "who": "",
+    "started": "2026-12-03T23:55",
+    "run": "NARREXE1"
+   },
+   {
+    "title": "Decks art in each sport's own gear (his 'wrestelers are wearing gloves'): panels + every card",
+    "who": "",
+    "started": "2026-12-04T01:46",
+    "run": "DECKS2"
    }
   ],
   "next": [
+   {
+    "id": "PROGRESS2",
+    "who": "console worker",
+    "title": "Fix the progression, all three: walk the career to the pro debut, your deck = the moves your boxer learned, sports unlock with a coach of that art (plan + probe + critics, then your OK)",
+    "after": ""
+   },
+   {
+    "id": "KICKFIGHT1",
+    "who": "console worker",
+    "title": "The kickboxing fight: PLAY on the kickboxing deck - kicks join the card fight (web first, then the .exe), boxing unchanged",
+    "after": "FREEPLAY1"
+   },
+   {
+    "id": "FREEPLAY1",
+    "who": "console worker",
+    "title": "Free play: your boxer alone in the ring with a heavy bag - walk with WASD, every punch on a key",
+    "after": ""
+   },
    {
     "id": "HUDC4",
     "who": "console worker",
@@ -6722,6 +6765,21 @@
   },
   "done_recently": [
    {
+    "title": "The DECKS page (his ask): a panel per discipline deck with our art, web then .exe",
+    "who": "",
+    "when": "2026-12-04"
+   },
+   {
+    "title": "Card frame: one thin frame, art edge to edge, medallion, glow on the hit",
+    "who": "",
+    "when": "2026-12-04"
+   },
+   {
+    "title": "Narrator booth words: one subject, whole chain, NEXT says what decided it",
+    "who": "",
+    "when": "2026-12-03"
+   },
+   {
     "title": "Defence by body part: fresh critic B",
     "who": "",
     "when": "2026-12-03"
@@ -6763,21 +6821,6 @@
    },
    {
     "title": "Kicks, wrestling and submissions map, round 4: wrestler v submission man 70 -> 56 (critics 6 / 6.5)",
-    "who": "",
-    "when": "2026-12-03"
-   },
-   {
-    "title": "The waiting men, round 4: no floating boots, shadows under them (5/10 - round 5 running)",
-    "who": "",
-    "when": "2026-12-03"
-   },
-   {
-    "title": "Punches of a combination follow on with no frozen pause; men walk back to guard; no glove through a head",
-    "who": "",
-    "when": "2026-12-03"
-   },
-   {
-    "title": "Your turn idea tested: 5 points a turn is the only fair pace; a plain page to play it (board button)",
     "who": "",
     "when": "2026-12-03"
    }
