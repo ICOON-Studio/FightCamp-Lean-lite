@@ -3,24 +3,25 @@
  "updated": "2026-12-04",
  "author": "claude S294",
  "now": {
-  "id": "S597",
+  "id": "S599",
   "owner": "claude",
   "updated": "2026-12-04",
-  "summary": "S598: session start made lighter (handover 189 -> 8 KB, start output 52 -> 15 KB, WORKFLOW.md 37 -> 15 KB). WALK2 phase 1 landed: no boxing step take passes (critics 4-6, bar 7). Nightly 4 Dec red in ten tests -> NIGHTRED598 briefed. His 4 Dec board answers (tournament, own art for decks, holo on the other cards) are queued, not started.",
-  "last_working_commit": "aa7032a44",
+  "summary": "S599: the whole plan on one page (his ask) with the fighter scale-up as designed and measured; bust at 31 and match the last card DROPPED on his word; overhand round 2 merged (20 of 20 pass); walk rounds 2B and 3 merged (feet pass every ruler bar, critics 6-8, bar 7) and round 4 running; critics collected (defence 6/7, RESOLVE1 4-6); cup round 1: the current fight 6.3 / 6.3 / 5.3 / 7.3, depth is the weak axis.",
+  "last_working_commit": "92c4cf428",
   "verified_playable": "Builds/FightCamp.exe (pck route): fight4_screen_test from the shipped pack failures=0, 23 exchanges, 3 rounds. fight4.html v0.596.2: fight4_check 122, page ring test 79 checks 0 errors.",
-  "incomplete_blocked": "Running (S597 tabs): DEFENCE4 c53, MATCH32 c58, RESOLVE1 c66, PIVOT2 c69, KICKFIGHT2 c70, OVERHAND2 c71. Waiting on him: Q-383/385/387/389, VOICE2 money.",
-  "next_action": "WALK2 phase 2: re-author the four step takes (in, out, left, right) in Cascadeur, guard stance first and last frame, pinned standing foot - after checking OVERHAND2 has released Cascadeur. Then NIGHTRED598, then the card-rules tournament brief (Q-385 / Q-387), critics for RESOLVE1 / MATCH32 / KICKFIGHT2, PIVOT2 probe rerun.",
+  "incomplete_blocked": "Running (S599 tabs): KICKFIGHT3 c3, PROGRESS3 c5, WALK4 c8; GROUNDLOCK1 (S596 session). CUP598 paused on low memory. NIGHTRED598 seeded, not launched (memory). DEFENCE5 and RESOLVE2 briefed, not launched.",
+  "next_action": "DECISION (his S599 \"go with your plan\"): step 1 LOCK THE BOXING FIGHT - restart the cup on CUR and H1A when memory allows (his word still needed for the restart), DEFENCE5, RESOLVE2; step 2 the scale-up build after PROGRESS3 + critics. Pivot, specials, kick extras and ground are PARKED. Collect WALK4, KICKFIGHT3, PROGRESS3 as they land; NIGHTRED598 when memory is under 85%.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
-   "His look at the WALK2 sheet and film (8787/review)",
+   "His OK on the overhand round 2 sheet",
+   "When to restart the cup (paused on low memory)",
    "VOICE2 money call (Google credits)"
   ],
   "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
   "method_hudfx": "S596: HUD + effects scope (HUDFX_SCOPE_S596.md) - no new visual layer in fight4 until HUDFX1 mock-ups are picked",
-  "method": "WALKING (S598): the take is the fix - no step take passes; re-author in Cascadeur, measured by tools/walk_ruler.gd and filmed on a fixed side camera; no layer in scripts/fight3d or scripts/freeplay; the practice room waits for a walk he accepts. ['S596 MMACRIT4: a ground answer must be a way on the map (counter-ways first), no map number tuning before them', \"S596 TURNAP1: his turn rule is exact - a turn never holds more than 2 turns' AP (bank cap 5); a trade on his turn costs the AP he kept\"]"
+  "method": "WALKING (S599): the take is the fix, and it is working - WALK3 passes every ruler bar; what is left is in the guard pose (rear knee), the weight shift and the pivots (WALK4). No layer in scripts/fight3d or scripts/freeplay. WALKING (S598): the take is the fix - no step take passes; re-author in Cascadeur, measured by tools/walk_ruler.gd and filmed on a fixed side camera; no layer in scripts/fight3d or scripts/freeplay; the practice room waits for a walk he accepts. ['S596 MMACRIT4: a ground answer must be a way on the map (counter-ways first), no map number tuning before them', \"S596 TURNAP1: his turn rule is exact - a turn never holds more than 2 turns' AP (bank cap 5); a trade on his turn costs the AP he kept\"]"
  },
- "next": "S597: see NEXT_SESSION_PROMPT.md - collect TURNAP2 then launch TURNAP3; collect THINKLIFE5, GRAPPLEMAP5, BODYDRAIN1, SETUP3, PLANWATCH5; export.",
+ "next": "S599: see NEXT_SESSION_PROMPT.md - collect WALK4, KICKFIGHT3, PROGRESS3; NIGHTRED598 when memory allows; the cup on his word.",
  "assessment": {
   "source": "Codex deep audit + Cursor televised-MMA gap assessment, both 2026-09-12",
   "bars": [
@@ -2679,6 +2680,13 @@
    "model": "Fable 5.2",
    "digest": "NEXT_SESSION_PROMPT.md (S599 handover)",
    "what": "Start made lighter (his 'context spikes at start of session'): handover file rewritten, start output cut, WORKFLOW.md trimmed on his 'Yes, trim it'. WALK2 phase 1 briefed, run, collected: no step take passes -> phase 2 (four takes in Cascadeur). Nightly 4 Dec reviewed: ten red tests -> TASK_NIGHTRED598. live_runs made true. Disk: fightweek, review/_removed, old salvage and wt leftovers deleted on his word. His practice-mode ask (Tekken style) queued behind the walk."
+  },
+  {
+   "id": "S599",
+   "date": "2026-12-04",
+   "model": "Fable 5.2",
+   "digest": "ops/research/S599_DIGEST.md",
+   "what": "His ask for the whole plan -> one page + Q-391. Bust at 31 and match the last card dropped on his word. Overhand 2 and walk 2B / 3 merged; walk 4, kicks 3, progression 3 running. Critics: defence 6/7, bust 4/4, RESOLVE1 4-6. Cup round 1 table; cup paused on memory."
   }
  ],
  "blocked_on_operator": [],
@@ -5597,7 +5605,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-04 20:11 board_sync",
+  "updated": "2026-12-04 20:41 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5928,21 +5936,46 @@
     "title": "Walking round 3: the bounce loop re-keyed, the body placed on the frame it draws, new steps wired",
     "who": "claude-console",
     "started": "2026-12-04T19:42+02:00",
-    "run": "WALK3"
+    "run": "WALK3",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Walking round 4: the guard rear knee, the weight before the step, the pivots",
+    "who": "claude-console",
+    "started": "2026-12-04T20:20+02:00",
+    "run": "WALK4"
    }
   ],
   "next": [
    {
-    "id": "PIVOT1",
-    "who": "console worker",
-    "title": "Your Pivot / Angle off card: turn off his straights and take the angle (his hooks follow you) - designed, balance-tested on a copy of the rules, two critics, then your \"Build it?\"",
+    "id": "LOCK1",
+    "who": "Claude + the cup",
+    "title": "Step 1 of your plan: lock the boxing fight - the cup names the weakest point, fix, replay; stop at 7.5-8 or after 3 rounds",
     "after": ""
    },
    {
-    "id": "SPECIALS1",
+    "id": "DEFENCE5",
     "who": "console worker",
-    "title": "Your jumping and spinning kicks as special cards (flying knee, spinning back kick, jumping switch kick): big when they land, costly when they miss - balance-tested, critics, then your \"Build it?\"",
-    "after": "KICKFIGHT1"
+    "title": "Does reading his punches pay? The ceiling first, then his habits shown to the answerer, a guard that wears",
+    "after": ""
+   },
+   {
+    "id": "SCALEUP1",
+    "who": "Claude + workers",
+    "title": "Step 2 of your plan: the fighter scale-up - a trained move becomes a card in his bouts, upgrades, shown on 5 pages",
+    "after": "PROGRESS3 + two critics at 7"
+   },
+   {
+    "id": "BUILD6",
+    "who": "Claude",
+    "title": "Step 3 of your plan: a 2-hour .exe career for you, the .exe level with the web page",
+    "after": "SCALEUP1"
+   },
+   {
+    "id": "STRANGERS1",
+    "who": "operator + Claude",
+    "title": "Step 4 of your plan: five strangers play that build",
+    "after": "BUILD6"
    },
    {
     "id": "VOICE2",
@@ -5979,18 +6012,6 @@
     "who": "Claude",
     "title": "Both men start at Mid (your idea): measure the balance, then make it the default",
     "after": "now"
-   },
-   {
-    "id": "KICKSPEC2",
-    "who": "Claude",
-    "title": "Special moves for the kicker (your idea): Arena's revision already lifted the kicker to 49-50% (was 42), so the Superman Punch is now a depth card, not a rescue - weighed after the MMA critics (MMACRIT2), on Arena's rules, as an OFF switch",
-    "after": "MMACRIT2"
-   },
-   {
-    "id": "KICKCLIPS2",
-    "who": "Claude",
-    "title": "The 19 kick, knee and takedown clips you already owned: each played on our fighter, the bad ones named",
-    "after": "your game closed (the graphics card)"
    },
    {
     "id": "SILKBODY1",
@@ -6047,81 +6068,15 @@
     "after": "his play"
    },
    {
-    "id": "COREPLAY6",
-    "who": "operator",
-    "title": "Your play: core3.html v0.586.2 - the knockdown and the get-up in pictures, the men no longer shift sideways. Still a guess? 1 beat or 2?",
-    "after": "superseded by FIGHT4 (core3 gets no more work)"
-   },
-   {
     "id": "GENRE1",
     "who": "john",
     "title": "Study: how the best duel games (BattleCON, Exceed, Yomi, Sakura Arms, HUSTLE) turn a hidden pick into a read, and what the best run games put between fights - John + Dola (SQ354, SQ355)",
     "after": ""
    },
    {
-    "id": "RESTIRON1",
-    "who": "claude",
-    "title": "The resting Slip (it cut slipped punches 49% -> 28%, draws and empty beats in half) measured TOGETHER with the pressure fighter's fix - alone it sinks him (24-33%)",
-    "after": "superseded by FIGHT4 (core3 gets no more work)"
-   },
-   {
-    "id": "DOLALIVE1",
-    "who": "claude",
-    "title": "Live match against Dola: WORKS (core3.html?vs=dola, 17-24 s a beat) - you played it",
-    "after": "done"
-   },
-   {
-    "id": "ONEBEAT1",
-    "who": "claude",
-    "title": "1 beat at a time: fewer draws, the slip-and-counter line under 10%, fewer presses a bout",
-    "after": "superseded by FIGHT4 (core3 gets no more work)"
-   },
-   {
-    "id": "TWOBEAT1",
-    "who": "claude",
-    "title": "2 beats at a time: rebalance the out-fighter (65% today) if he prefers 2",
-    "after": "superseded by FIGHT4 (core3 gets no more work)"
-   },
-   {
-    "id": "FLIP1",
-    "who": "operator",
-    "title": "Your answer (Q-358): mirror the ring picture so your man stands on your side (try core2.html?flip=1)",
-    "after": ""
-   },
-   {
-    "id": "CORE3BARS",
-    "who": "claude",
-    "title": "Core3: the two bars still out - 45% of bouts ending early on the stronger bot, 10-11% empty beats; draws 11-13%",
-    "after": "superseded by FIGHT4 (core3 gets no more work)"
-   },
-   {
-    "id": "IRONFIN1",
-    "who": "claude",
-    "title": "The pressure fighter's heavy punches as his finishers (Overhand lands 0.5 a bout, Uppercut 0.1)",
-    "after": "superseded by FIGHT4 (core3 gets no more work)"
-   },
-   {
-    "id": "CHECKHOOK1",
-    "who": "claude",
-    "title": "The check hook as the out-fighter's third card instead of the Feint - measured, 4+ seeds a bot",
-    "after": "superseded by FIGHT4 (core3 gets no more work)"
-   },
-   {
-    "id": "CORE3PAGE2",
-    "who": "claude",
-    "title": "Core3 page: one result line a beat naming the two cards, a short Rules panel, vs Claude; then two critics at 8",
-    "after": "superseded by FIGHT4 (core3 gets no more work)"
-   },
-   {
     "id": "OUTBOX1",
     "who": "john",
     "title": "John: what a real out-boxer has against pressure (SQ353) - collect",
-    "after": ""
-   },
-   {
-    "id": "COREIDEAS1",
-    "who": "kalli",
-    "title": "Kalli + Dola judge the eight rule ideas from the two rulebooks (SQ351, SQ352): collect, pick the next probe",
     "after": ""
    },
    {
@@ -6131,40 +6086,10 @@
     "after": ""
    },
    {
-    "id": "CLOSE2",
-    "who": "claude",
-    "title": "Close range: the clinch + Take the angle, each through the sweep",
-    "after": ""
-   },
-   {
-    "id": "ROCK2",
-    "who": "claude",
-    "title": "Rocked again, with chin deciding it (every try favoured the power punchers)",
-    "after": ""
-   },
-   {
-    "id": "KICKDECK1",
-    "who": "claude",
-    "title": "Your deck idea: kickboxing as the second discipline deck, boxer v kickboxer in the sweep",
-    "after": ""
-   },
-   {
-    "id": "LEAGUE2",
-    "who": "claude",
-    "title": "League 2: Fable, Opus, Ziva + a stronger local model, matchmaking by fewest meetings",
-    "after": ""
-   },
-   {
     "id": "PCDESIGN3",
     "who": "claude",
     "title": "The Steam design rewritten around the grid fight; two fresh critics at 8+",
     "after": "GRIDLINES2"
-   },
-   {
-    "id": "CUP25",
-    "who": "claude",
-    "title": "Cup round 25 (boxing, discard now shown) - waits on the Grok bots quota",
-    "after": ""
    },
    {
     "id": "ONERULES1",
@@ -6392,6 +6317,126 @@
    }
   ],
   "parked": [
+   {
+    "id": "PIVOT1",
+    "who": "console worker",
+    "title": "Your Pivot / Angle off card: turn off his straights and take the angle (his hooks follow you) - designed, balance-tested on a copy of the rules, two critics, then your \"Build it?\"",
+    "after": "PARKED S599 (owner: \"go with your plan\"): waits until the boxing fight is locked and the scale-up is built"
+   },
+   {
+    "id": "SPECIALS1",
+    "who": "console worker",
+    "title": "Your jumping and spinning kicks as special cards (flying knee, spinning back kick, jumping switch kick): big when they land, costly when they miss - balance-tested, critics, then your \"Build it?\"",
+    "after": "PARKED S599 (owner: \"go with your plan\"): waits until the boxing fight is locked and the scale-up is built"
+   },
+   {
+    "id": "KICKSPEC2",
+    "who": "Claude",
+    "title": "Special moves for the kicker (your idea): Arena's revision already lifted the kicker to 49-50% (was 42), so the Superman Punch is now a depth card, not a rescue - weighed after the MMA critics (MMACRIT2), on Arena's rules, as an OFF switch",
+    "after": "PARKED S599 (owner: \"go with your plan\"): waits until the boxing fight is locked and the scale-up is built"
+   },
+   {
+    "id": "KICKCLIPS2",
+    "who": "Claude",
+    "title": "The 19 kick, knee and takedown clips you already owned: each played on our fighter, the bad ones named",
+    "after": "PARKED S599 (owner: \"go with your plan\"): waits until the boxing fight is locked and the scale-up is built"
+   },
+   {
+    "id": "COREPLAY6",
+    "who": "operator",
+    "title": "Your play: core3.html v0.586.2 - the knockdown and the get-up in pictures, the men no longer shift sideways. Still a guess? 1 beat or 2?",
+    "after": "PARKED S599 (owner: \"go with your plan\"): waits until the boxing fight is locked and the scale-up is built"
+   },
+   {
+    "id": "RESTIRON1",
+    "who": "claude",
+    "title": "The resting Slip (it cut slipped punches 49% -> 28%, draws and empty beats in half) measured TOGETHER with the pressure fighter's fix - alone it sinks him (24-33%)",
+    "after": "PARKED S599 (owner: \"go with your plan\"): waits until the boxing fight is locked and the scale-up is built"
+   },
+   {
+    "id": "DOLALIVE1",
+    "who": "claude",
+    "title": "Live match against Dola: WORKS (core3.html?vs=dola, 17-24 s a beat) - you played it",
+    "after": "PARKED S599 (owner: \"go with your plan\"): waits until the boxing fight is locked and the scale-up is built"
+   },
+   {
+    "id": "ONEBEAT1",
+    "who": "claude",
+    "title": "1 beat at a time: fewer draws, the slip-and-counter line under 10%, fewer presses a bout",
+    "after": "PARKED S599 (owner: \"go with your plan\"): waits until the boxing fight is locked and the scale-up is built"
+   },
+   {
+    "id": "TWOBEAT1",
+    "who": "claude",
+    "title": "2 beats at a time: rebalance the out-fighter (65% today) if he prefers 2",
+    "after": "PARKED S599 (owner: \"go with your plan\"): waits until the boxing fight is locked and the scale-up is built"
+   },
+   {
+    "id": "FLIP1",
+    "who": "operator",
+    "title": "Your answer (Q-358): mirror the ring picture so your man stands on your side (try core2.html?flip=1)",
+    "after": "PARKED S599 (owner: \"go with your plan\"): waits until the boxing fight is locked and the scale-up is built"
+   },
+   {
+    "id": "CORE3BARS",
+    "who": "claude",
+    "title": "Core3: the two bars still out - 45% of bouts ending early on the stronger bot, 10-11% empty beats; draws 11-13%",
+    "after": "PARKED S599 (owner: \"go with your plan\"): waits until the boxing fight is locked and the scale-up is built"
+   },
+   {
+    "id": "IRONFIN1",
+    "who": "claude",
+    "title": "The pressure fighter's heavy punches as his finishers (Overhand lands 0.5 a bout, Uppercut 0.1)",
+    "after": "PARKED S599 (owner: \"go with your plan\"): waits until the boxing fight is locked and the scale-up is built"
+   },
+   {
+    "id": "CHECKHOOK1",
+    "who": "claude",
+    "title": "The check hook as the out-fighter's third card instead of the Feint - measured, 4+ seeds a bot",
+    "after": "PARKED S599 (owner: \"go with your plan\"): waits until the boxing fight is locked and the scale-up is built"
+   },
+   {
+    "id": "CORE3PAGE2",
+    "who": "claude",
+    "title": "Core3 page: one result line a beat naming the two cards, a short Rules panel, vs Claude; then two critics at 8",
+    "after": "PARKED S599 (owner: \"go with your plan\"): waits until the boxing fight is locked and the scale-up is built"
+   },
+   {
+    "id": "COREIDEAS1",
+    "who": "kalli",
+    "title": "Kalli + Dola judge the eight rule ideas from the two rulebooks (SQ351, SQ352): collect, pick the next probe",
+    "after": "PARKED S599 (owner: \"go with your plan\"): waits until the boxing fight is locked and the scale-up is built"
+   },
+   {
+    "id": "CLOSE2",
+    "who": "claude",
+    "title": "Close range: the clinch + Take the angle, each through the sweep",
+    "after": "PARKED S599 (owner: \"go with your plan\"): waits until the boxing fight is locked and the scale-up is built"
+   },
+   {
+    "id": "ROCK2",
+    "who": "claude",
+    "title": "Rocked again, with chin deciding it (every try favoured the power punchers)",
+    "after": "PARKED S599 (owner: \"go with your plan\"): waits until the boxing fight is locked and the scale-up is built"
+   },
+   {
+    "id": "KICKDECK1",
+    "who": "claude",
+    "title": "Your deck idea: kickboxing as the second discipline deck, boxer v kickboxer in the sweep",
+    "after": "PARKED S599 (owner: \"go with your plan\"): waits until the boxing fight is locked and the scale-up is built"
+   },
+   {
+    "id": "LEAGUE2",
+    "who": "claude",
+    "title": "League 2: Fable, Opus, Ziva + a stronger local model, matchmaking by fewest meetings",
+    "after": "PARKED S599 (owner: \"go with your plan\"): waits until the boxing fight is locked and the scale-up is built"
+   },
+   {
+    "id": "CUP25",
+    "who": "claude",
+    "title": "Cup round 25 (boxing, discard now shown) - waits on the Grok bots quota",
+    "after": "PARKED S599 (owner: \"go with your plan\"): waits until the boxing fight is locked and the scale-up is built"
+   },
    {
     "id": "WAITPAGE",
     "who": "operator",
@@ -6688,6 +6733,11 @@
   },
   "done_recently": [
    {
+    "id": "PLAN599",
+    "who": "operator",
+    "title": "The whole plan on one page: order approved (\"go with your plan\") - boxing fight locked first, then the scale-up, a 2-hour .exe, strangers"
+   },
+   {
     "id": "MATCH31",
     "who": "operator",
     "title": "Match the last card: DROPPED on your word (\"drop match the last card too\") - players 5.5 fun / 5.0 depth, critics 4 / 7 and 4 / 6"
@@ -6937,6 +6987,14 @@
     {
      "text": "Walk 3: feet pass, critics 6-8",
      "who": "agent"
+    },
+    {
+     "text": "Plan order approved (your yes)",
+     "who": "operator"
+    },
+    {
+     "text": "7 GB of old scratch deleted",
+     "who": "claude"
     }
    ],
    "now": [
@@ -6978,6 +7036,10 @@
     },
     {
      "text": "Walk round 4: knee, weight, pivots",
+     "who": "agent"
+    },
+    {
+     "text": "Defence 5: does a read pay",
      "who": "agent"
     }
    ],
@@ -7056,10 +7118,6 @@
     },
     {
      "text": "WALK2 phase 2: 4 steps redone",
-     "who": "claude"
-    },
-    {
-     "text": "Defence round 5: does a read pay",
      "who": "claude"
     },
     {

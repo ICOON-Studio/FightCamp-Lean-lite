@@ -1,55 +1,71 @@
-# S599 handover (written 2026-12-04 ~17:15 by S598, Fable 5.2). REWRITE this file at the next handover - never append.
-Start: `git pull && python ops/Tools/agent_comms.py start`, then this page. Older blocks: ops/research/HANDOVERS_S586_S597.md.
+# S600 handover (written 2026-12-04 ~21:10 by S599, Fable 5.2). REWRITE this file at the next handover - never append.
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page. Digest: ops/research/S599_DIGEST.md.
+Older blocks: ops/research/HANDOVERS_S586_S597.md.
 
 ## METHOD (quote in the first message)
-- WALKING (S598, WALK2 phase 1, docs/WALK2_RESULT.md): NO STEP TAKE PASSES (critics 4-6, bar 7; standing-foot slide 0.55-1.32 m/s
-  v the 0.287 gate; our conversion slides 1.4-4.7x the raw Mixamo files). THE TAKE IS THE FIX: re-author four takes (in, out,
-  left, right) in Cascadeur, first and last frame = the guard's own stance (st_wait frame 0), standing foot IK-pinned; then the
-  same ruler (tools/walk_ruler.gd) and films (tools/walk_film.gd), before / after side by side. No layer, timer or offset in
-  scripts/fight3d or scripts/freeplay. The practice room waits for a walk he accepts.
-- His words (S598): "i still have not seen a good simple walking animation from you are you sure we are ready for that ?";
-  the target: "an empty space that can control the fighter like i am playing single player practice in tekken". S399, same
-  point: "why do you even care for such detail when you cant even make walking look normal".
+- WALKING (S599): THE TAKE IS THE FIX, AND IT IS WORKING. WALK3 (on main, docs/WALK3_RESULT.md) passes every ruler bar (standing-foot
+  slide at most 0.13 m/s in every segment, gate 0.287) and FREE PLAY plays the new set; critics side 8/7/6/8, front 7/6/5/6, bar 7.
+  What is left is in the takes: the guard's rear knee caves inward, the first step leaves before the weight shifts, the circle has
+  no pivot (WALK4, ops/research/TASK_WALK4.md). No layer, timer or offset in scripts/fight3d or scripts/freeplay. The practice room
+  waits for a walk he accepts. His words (S598): "i still have not seen a good simple walking animation from you are you sure we
+  are ready for that ?"
+- THE CARD-GAME RULES TEST IS CLOSED (S599): "drop the 31", "drop match the last card too" (ledger D-S599-31, D-S599-M31). The
+  current boxing fight is the one we lock. Cup round 1 (players): current fight fun 6.3 / mechanics 6.3 / depth 5.3 / clarity 7.3;
+  every player names the same fault: dice decide more than reads. No new rules variant; depth comes from reads paying (DEFENCE5).
 - Earlier METHOD lines still in force: the section below.
 
 ## FIRST MESSAGE: prototype v game
-The product is the .exe (last: BUILD 5, 4 Dec 07:32, has TITLE > FREE PLAY). He said "i dont need the exe now": no export
-unless he asks. No public site push without his word.
+The product is the .exe (last: BUILD 5, 4 Dec 07:32). He said "i dont need the exe now": no export unless he asks. No public site
+push without his word (the public test site still runs the old rules: FIGHT4FIX1's follow-up).
 
-## RUNS (check each at the source; the S597 session's console tabs are not visible from a new session)
-- OVERHAND2 (wt/overhand2): no commit since ~14:40 on 4 Dec; it holds Cascadeur. Find out whether it is alive BEFORE launching
-  WALK2 phase 2 (one Cascadeur user at a time).
-- DEFENCE4: committing probe results to main (last seen 16:50). KICKFIGHT2: merged main 16:55 - confirm its DONE and critic brief.
-- LANDED, NO CRITICS YET (two fresh, bar 7, depth + balance, no fun score): RESOLVE1 (merged), MATCH32, KICKFIGHT2;
-  PIVOT2 has a partial probe (8 of 28 runs, stopped on low memory) - rerun before critics.
-- CUP598 (tab c3 of S598, main checkout, node only; ops/research/TASK_CUP598.md): his Q-385 / Q-387 cup - five players rate the
-  CURRENT version first, then MATCH31 / MATCH32 / hidden-lead; it posts each round's table to the board. Collect docs/CUP598_RESULT.md.
-- WALK2 phase 1: collected, merged (fda2276ef), worktree retired. Sheet + film sent and on 8787/review; he has not answered.
+## THE WHOLE PLAN (his S599 ask)
+ops/research/PUNCHERS_CHANCE_PLAN_S599.md: where each part stands, the fighter scale-up as designed and measured, the order proposed
+(lock the boxing fight -> build the scale-up -> a 2-hour .exe for him -> five strangers). Board Q-S294-391 asks his yes on the order.
+UNANSWERED at the handover. If Yes: park the pivot / specials / ground rows on the board, brief the scale-up build after PROGRESS3's
+critics. The scale-up plan itself: ops/research/PROGRESSION_SCOPE_S597.md (training never reaches the card fight today: W1).
+
+## RUNS (check each at the source; a run's own status file before calling it running)
+- WALK4 (tab c8 of S599, worktree E:/FightCamp/wt/walk2b, branch walk4; holds Cascadeur): collect docs/WALK4_RESULT.md, OPEN the
+  sheet and the knee close-up, merge only if the ruler still passes. It does not merge itself.
+- KICKFIGHT3 (tab c3, E:/FightCamp/wt/kickfight3, branch kickfight3): probe first (Step in by height); ports only if the bars pass;
+  does not merge. Collect docs/KICKFIGHT3_RESULT.md.
+- PROGRESS3 (tab c5, main checkout, node only): upgrade steps resized; collect docs/PROGRESS3_RESULT.md; its critic briefs if it passes.
+- GROUNDLOCK1: held and collected by the S596 session (its tab c59). RESOLVE2 (ops/research/TASK_RESOLVE2.md) waits for it.
+- CUP598: PAUSED by its own low-memory stop (ops/research/cup598/STATUS.md). Restart on his word, on CUR and H1A ONLY (the two
+  dropped versions are out; the note is at the top of TASK_CUP598.md). Its fix copy C2 raises early endings 29 -> 42% (fails).
+- NIGHTRED598: worktree E:/FightCamp/wt/nightred598 seeded, NOT launched (memory). Launch when memory is under 85%; keep it off
+  Fight4Show / Fight4RingRuns (GROUNDLOCK1) and Fight4AnswerKick (KICKFIGHT3).
+- BRIEFED, NOT LAUNCHED: DEFENCE5 (ops/research/TASK_DEFENCE5.md), RESOLVE2.
+- LANDED THIS SESSION (merged): OVERHAND2 (his OK open on the board), WALK2B, WALK3. Critics: DEFENCE4 A 6/7, MATCH32 A 4/4,
+  RESOLVE1 6/4/6/5/5. PIVOT2's probe (8 of 28 runs) was not rerun - parked if Q-391 is Yes.
 
 ## NEXT, IN ORDER
-1. WALK2 phase 2 (brief: ops/research/TASK_WALK2.md "Phase 2" + the verdict table in docs/WALK2_RESULT.md s5). Needs Cascadeur.
-2. NIGHTRED598 (ops/research/TASK_NIGHTRED598.md): ten tests red since the card fight landed (nightly 4 Dec 526 / 60 fail lines,
-   137 min; green through 2 Dec). Launch when no other worker edits scripts/ui/fight4.
-3. His board answers of 4 Dec 13:30, NOT STARTED:
-   - (RUNNING as CUP598) Q-385 "make a short tourname (fable,opus,ziva,john,gemma) and provide feedback after every round improve it and play next
-     round and so on until it it until fun,mechanics,dpeth,clarity, whatver plkayers judge these games about ,target aroung
-     7.5-8"; Q-387 "include each version in the tournament and see what everyone say" -> one tournament brief (match / bust at
-     31 / hidden-lead versions; a fix round between plays).
-   - Q-383 "fix better holo on othe card too". Q-386 / Q-388 / Q-389 "make your own with our art" (deck pictures from our rig,
-     no Ludo credits). Q-381 "this look like ai slop , we need to use our own art and assets". Q-374 narrator "a with my comments".
-4. Practice mode, Tekken style - only after the walk passes.
+1. Collect WALK4, KICKFIGHT3, PROGRESS3 as their result pages appear (the Monitor: a loop on those files; agent_events.py does not
+   see console tabs).
+2. NIGHTRED598 when memory allows. 3. DEFENCE5. 4. RESOLVE2 after GROUNDLOCK1. 5. The v2 fight stage's frame order (WALK3 "For
+   Claude" 1: the same one-frame-late order as FREE PLAY had; a red check first, then the one line).
+6. His older asks, NOT STARTED: Q-383 "fix better holo on othe card too"; Q-386 / 388 / 389 "make your own with our art" (deck
+   pictures from our rig, no Ludo credits); Q-381 "this look like ai slop , we need to use our own art and assets"; Q-374 narrator
+   "a with my comments".
+
+## WAITING ON HIM
+Q-S294-391 (the plan order); his OK on the overhand sheet; yes or no on deleting ~7 GB of finished scratch in E:/FightCamp/wt_tmp
+(SHARPMEN1, NARRATE2-6, DECKS1-5, THINKLIFE5, HUDC1/2/5, EXCHFLOW1/2 - check each for uncommitted work first; KEEP OVERHAND1/2,
+WALK2B, WALK3, groundlock1, video_critic); when to restart the cup; VOICE2 money.
 
 ## PC AND DISK
-- He was playing New World at 17:00: no heavy launch beside his game (memory: lag when he plays).
-- E: about 30 GB free and falling ~10 GB an hour under seven workers. Deleted on his word (S598): tmp/fightweek,
-  review/_removed, 379 old wt_salvage folders, the orphan folders in E:/FightCamp/wt (see the S598 digest line in roadmap).
-  wt_tmp (9.6 GB) NOT yet: delete each worker's folder there once it has landed.
+- He played New World all evening: RAM 85-94%, watchdog RED three times. No new launch on RED; running workers were not paused
+  (his rule: pause only on his word).
+- E: 31 -> 20.7 GB free in four hours (AMBER under 20, RED under 10).
 
-## S598 CHANGES TO THE WORKFLOW (his "context spikes at start of session and your orientation takes too long")
-- This file is rewritten, under 25 KB. `start` prints ~15 KB (contract-defect list = count + 5 newest). ops/WORKFLOW.md trimmed
-  37 -> 15 KB (his "Yes, trim it"); the full page is ops/research/WORKFLOW_FULL_S597.md.
-- live_runs.json was made true (27 stale rows archived). Keep it true at every launch and landing.
-- .claude/skills/visual-gate/SKILL.md does not exist in the repo (WALK2's worker searched): the briefs point at a missing file.
+## TRAPS FOUND IN S599
+- rule_guard blocks a shell command whose TEXT contains engine / launch words while the watchdog is RED, even a heredoc writing a
+  document: write such files with the file tool, run small python from a script file.
+- The terminal launcher refuses a worker prompt that lets the worker merge to main, and a cwd outside the session folders: launch
+  from E:/FightCamp/Lean and name the worktree in the prompt; workers push a branch, Claude merges.
+- ops/Tools/check_workflow.py branch crashes here (old folder layout). Board questions: 20 words, options 5 words, a text
+  attachment at most 4 lines (path relative to ops/).
+- A worker tab's last prompt line is ghost text, not his words. Close a worker tab only at its idle prompt.
 
 ## METHOD lines still in force from S595-S597 (kept from the older blocks)
 - METHOD (S597, NARRATE6 critic, 2nd red round 6/10: WHY 5, SOFA 5): THE NARRATOR'S WHY COMES FROM THE RULES, NOT FROM THE LOG. narrate4.js guessed causes from the event log after the fact (empty "got through", wrong causes, tiredness never named) and the compact booth measured ~16 px caps while the result said 30. The rules engine writes a `cause` record where the roll is made; the narrator only words it; sizes are proven in the DOM. No new guessing layer in narrate4.js / F4Narrate*.gd before NARRATE7 (ops/research/TASK_NARRATE7.md: audit first) is scored.

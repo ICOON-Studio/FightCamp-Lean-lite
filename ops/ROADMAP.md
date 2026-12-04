@@ -8,13 +8,13 @@ Updated 2026-12-04 by claude S294.
 
 ## Now
 
-**S597 — ?** *(claude)*
+**S599 — ?** *(claude)*
 
-S598: session start made lighter (handover 189 -> 8 KB, start output 52 -> 15 KB, WORKFLOW.md 37 -> 15 KB). WALK2 phase 1 landed: no boxing step take passes (critics 4-6, bar 7). Nightly 4 Dec red in ten tests -> NIGHTRED598 briefed. His 4 Dec board answers (tournament, own art for decks, holo on the other cards) are queued, not started.
+S599: the whole plan on one page (his ask) with the fighter scale-up as designed and measured; bust at 31 and match the last card DROPPED on his word; overhand round 2 merged (20 of 20 pass); walk rounds 2B and 3 merged (feet pass every ruler bar, critics 6-8, bar 7) and round 4 running; critics collected (defence 6/7, RESOLVE1 4-6); cup round 1: the current fight 6.3 / 6.3 / 5.3 / 7.3, depth is the weak axis.
 
 ## Next
 
-S597: see NEXT_SESSION_PROMPT.md - collect TURNAP2 then launch TURNAP3; collect THINKLIFE5, GRAPPLEMAP5, BODYDRAIN1, SETUP3, PLANWATCH5; export.
+S599: see NEXT_SESSION_PROMPT.md - collect WALK4, KICKFIGHT3, PROGRESS3; NIGHTRED598 when memory allows; the cup on his word.
 
 ## Where the game actually is
 
@@ -488,3 +488,4 @@ LATER IN S500 (main 20f803461, after his two notes on the fight): (a) his "can y
 |  |  | **S596b**  |  |  | *none yet* |  |
 |  |  | **S597**  |  |  | *none yet* |  |
 |  |  | **S598**  |  |  | *none yet* |  |
+|  |  | **S599**  |  |  | *none yet* |  |

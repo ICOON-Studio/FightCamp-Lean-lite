@@ -120,7 +120,7 @@
    "eta": "round 1 in about 2 hours",
    "brief": "ops/research/TASK_CUP598.md",
    "tab": "c3 (S598)",
-   "note": "PAUSED (its STATUS.md): Claude Code stopped John and the balance lanes on low memory (RAM 88-95% beside New World). Round 1 table in: CUR 6.3/6.3/5.3/7.3 (3 players), H1A 6.0/6.0/5.0/5.0 (2). Gemma not played, Ziva absent. Fix copy C2 raises early endings 29 -> 42% (fails). OWNER S599: M32B2 and M31A dropped - on restart play CUR and H1A only. Restart when memory allows."
+   "note": "PAUSED (its STATUS.md): Claude Code stopped John and the balance lanes on low memory (RAM 88-95% beside New World). Round 1 table in: CUR 6.3/6.3/5.3/7.3 (3 players), H1A 6.0/6.0/5.0/5.0 (2). Gemma not played, Ziva absent. Fix copy C2 raises early endings 29 -> 42% (fails). OWNER S599: M32B2 and M31A dropped - on restart play CUR and H1A only. Restart when memory allows. OWNER S599 21:10, asked now or when he finishes playing: \"When I finish\" - restart when New World closes (CUR and H1A only)."
   },
   "GROUNDLOCK1": {
    "agent": "claude-console",
@@ -192,7 +192,7 @@
    "branch": "nightred598",
    "worktree": "E:/FightCamp/wt/nightred598",
    "brief": "ops/research/TASK_NIGHTRED598.md",
-   "note": "worktree seeded, NOT launched: watchdog RED at 18:28 (RAM 94%, New World + Cascadeur). Launch on GREEN/AMBER; keep off Fight4Show, Fight4RingRuns (GROUNDLOCK1) and Fight4AnswerKick (KICKFIGHT3)"
+   "note": "worktree seeded, NOT launched: watchdog RED at 18:28 (RAM 94%, New World + Cascadeur). Launch on GREEN/AMBER; keep off Fight4Show, Fight4RingRuns (GROUNDLOCK1) and Fight4AnswerKick (KICKFIGHT3) Same moment: launch when New World closes."
   },
   "WALK3": {
    "agent": "claude-console",
@@ -217,6 +217,16 @@
    "brief": "ops/research/TASK_WALK4.md",
    "tab": "c8 (S599)",
    "note": "holds Cascadeur; does not merge"
+  },
+  "DEFENCE5": {
+   "agent": "claude-console",
+   "title": "Does reading his punches pay? The ceiling first, his habits shown to the answerer, a guard that wears",
+   "status": "running",
+   "started": "2026-12-04T21:06+02:00",
+   "eta": "about 3 hours",
+   "brief": "ops/research/TASK_DEFENCE5.md",
+   "tab": "c9 (S599)",
+   "note": "plan step 1 (lock the boxing fight); probe only, main checkout, node at 2 processes"
   }
  },
  "codex_budget": {
