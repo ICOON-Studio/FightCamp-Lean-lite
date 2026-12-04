@@ -42,6 +42,12 @@ export const HABITS = {
     const q = { step, combo: p.combo.filter((id) => reaches(G.f[k], CARDS[id], d)) }; return planLegal(G, q) ? q : { step: 'none', combo: [] }; } }),
   // not a habit: the two-step bot (for opp=level2 - does the deeper bot punish a habit the one-step bot cannot?)
   level2: oddsBot(2),
+  // FIGHT4FIX1 (S597): the control - the same bot, no habit (on the same dice: the habit's worth is its line minus this one)
+  plain: over({}),
+  // FIGHT4FIX1 (PLAYTEST1): GAS-AND-TURTLE - he leads with ONE light punch (a jab when it reaches) and blocks where every first punch goes
+  gasTurtle: over({ lead: (G, r) => { const p = base.lead(G, r); if (!p.combo.length) return p; const k = G.lead, d = dist(G) + (p.step === 'in' ? -1 : p.step === 'back' ? 1 : 0);
+    for (const id of ['jab', 'stiff', 'bjab']) { if (!G.f[k].list.includes(id) || !reaches(G.f[k], CARDS[id], d)) continue; const q = { step: p.step, combo: [id] }; if (planLegal(G, q)) return q; } return cut(p, 1); },
+    answer: (G, r) => has(G, 'block', CARDS[G.cur.combo[0]].zone) || base.answer(G, r) }),
   // he answers every attack with his best punch (the first trade the rules list is not sorted: take the one the bot's own maths likes, else any)
   trader: over({ answer: (G, r) => { const a = base.answer(G, r); return a.t === 'trade' ? a : has(G, 'trade') || a; } }),
   // the corner (S590, tune=corner:1): the same pick every break, against a man whose corner picks by the rule of thumb (cornerAuto). One far over 50% = that pick is simply the best one

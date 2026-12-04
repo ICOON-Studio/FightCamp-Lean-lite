@@ -6,6 +6,7 @@ let ok = 0, bad = 0;
 const t = (name, cond, extra = '') => { if (cond) ok++; else { bad++; console.log(`FAIL ${name} ${extra}`); } };
 const dice = (G, rolls) => { let i = 0; G.r = () => ((i < rolls.length ? rolls[i++] : 50) - 1) / 100 + 0.001; };
 // a bout set at a range with fighter 0 leading: at(1) Close, at(2) Mid, at(3) Long
+const clampTest = (v) => Math.max(5, Math.min(95, v));
 const at = (d, a = 'silk', b = 'ghost') => { const G = newGame(a, b, 5); G.lead = 0; G.x = [3, 3 + d]; return G; };
 const snap = (G) => JSON.stringify({ ...G, r: 0 });
 
@@ -90,6 +91,13 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
   t('walkThrough 2: he walks in only when every punch was blocked', walked() === 2 && sw({ walkThrough: 2 }, walked) === 3);
   const half = () => { const G = at(2); dice(G, [1, 99, 50]); setLead(G, { step: 'none', combo: ['jab', 'cross'] }); setAnswer(G, { t: 'block', zone: 'head' }); return G.lead; };
   t('leadMore: one landed, one stopped - 1 keeps the lead, 2 hands it over', half() === 0 && sw({ leadMore: 1 }, half) === 0 && sw({ leadMore: 2 }, half) === 1);
+  // FIGHT4FIX1 (S597, PLAYTEST1): tired defence, a block alone, a harder trade
+  const tiredD = () => { const G = at(2), f = G.f[1], b = blockP(f), s = slipP(f); f.st = TUNE.tired; return [b - blockP(f), s - slipP(f)]; };
+  t('tiredDef: a tired man blocks and slips N worse; a fresh man does not (and OFF: no change)', TUNE.tiredDef === 5 && tiredD().join() === '5,5' && sw({ tiredDef: 0 }, () => tiredD().join() === '0,0') && sw({ tiredDef: 15 }, () => tiredD().join() === '15,15' && (() => { const G = at(2), f = G.f[1], b = blockP(f); f.st = TUNE.tired + 1; return blockP(f) === b && b === clampTest(TUNE.block0 + TUNE.blockD * f.a.defence); })()));
+  const allBlocked = () => { const G = at(2); dice(G, [1, 1]); setLead(G, { step: 'none', combo: ['jab', 'cross'] }); setAnswer(G, { t: 'block', zone: 'head' }); return [G.lead, G.log.filter((l) => l.lead !== undefined).pop().why]; };
+  t('blockKeep: a combination stopped only by blocks leaves the lead with the leader', allBlocked()[0] === 1 && sw({ blockKeep: 1 }, () => { const x = allBlocked(); return x[0] === 0 && x[1] === 'a block does not take the lead'; }));
+  const traded = () => { const G = at(2, 'silk', 'iron'); dice(G, [50, 50]); setLead(G, { step: 'none', combo: ['jab'] }); setAnswer(G, { t: 'trade', id: 'cross' }); return [G.lead, G.cur, G.log.filter((l) => l.lead !== undefined).pop().why, G.f[0].dealt, G.f[1].dealt]; };
+  t('tradeLead: both land, the harder trade takes the lead (OFF: the leader keeps it)', (() => { const x = traded(); return x[0] === 0 && x[3] > 0 && x[4] > x[3]; })() && sw({ tradeLead: 1 }, () => { const x = traded(); return x[0] === 1 && x[2] === 'his trade landed harder'; }));
   t('outBody ON (FIGHT4BAL1): only the out-fighter gets the Body Cross; outBody 0 takes it away', newGame('silk', 'iron', 1).f[0].list.includes('bcross') && !newGame('silk', 'iron', 1).f[1].list.includes('bcross') && sw({ outBody: 0 }, () => !newGame('silk', 'iron', 1).f[0].list.includes('bcross')));
   const hurtW = (combo) => { const G = at(2); G.f[1].head = Math.floor(G.f[1].headMax * TUNE.hurt); dice(G, [50]); setLead(G, { step: 'none', combo }); setAnswer(G, { t: 'none' }); return G.phase === 'react' && G.win.kind === 'hurt'; };
   t('hurtWin: a medium punch on a hurt head opens the window, a light one does not', !hurtW(['cross', 'jab']) && sw({ hurtWin: 1 }, () => hurtW(['cross', 'jab']) && !hurtW(['jab', 'cross'])));

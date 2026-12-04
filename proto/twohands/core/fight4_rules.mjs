@@ -52,6 +52,11 @@ export const TUNE = {
      breakStay N: a broken guard stays broken for N more exchanges (no block, his crit +10); blockW N: a block is N points worse for each weight above light (a heavy punch drives through);
      shortLead 1: a combination that fell short entirely hands the lead over (step back's own payoff). */
   breakLead: 0, breakStay: 0, blockW: 0, shortLead: 0,
+  /* FIGHT4FIX1 (S597, PLAYTEST1: Iron at 1/22 stamina still blocked at 88%; a full block won the lead; a trade that landed harder did not):
+     tiredDef N: a tired man (stamina at TUNE.tired or under, as his hit -tiredHit) blocks and slips N points worse - his hands drop;
+     blockKeep 1: a combination stopped only by blocks (nothing of his landed) leaves the lead with the leader - a block alone does not win it;
+     tradeLead 1: when both men landed in the exchange (a trade), the man whose punches did more damage takes the lead (level: the leader keeps it). */
+  tiredDef: 5, blockKeep: 0, tradeLead: 0,   /* tiredDef 5 ON (FIGHT4FIX1, docs/FIGHT4FIX1_RESULT.md: 4 seeds x 30, both bots - styles 48.8 / 48.0 / 53.3 and 49.5 / 48.3 / 52.5, pairings 44-55, early 30.8 / 34.8, thinking premium 59.8 v 61.3; 10 put early at 38 on the two-step bot). blockKeep and tradeLead OFF: Iron fell to 44 / 42 on the one-step bot. */
   /* FIGHT4THINK2 (S589, Arena) switches, all OFF by default - each makes something carry over to the exchanges after the one being planned */
   stCap: 0,   // stCap N: body damage lowers his stamina CEILING for the rest of the bout (never under half the tank).
   fresh: 0,   // fresh N: a man above two thirds of his stamina punches sharper (+N to his crit).
@@ -127,13 +132,14 @@ export const dist = (G) => G.x[1] - G.x[0];
 export const onRopes = (G, k) => (k === 0 ? G.x[0] === 0 : G.x[1] === RING - 1);
 export const hurtHead = (f) => f.head <= f.headMax * TUNE.hurt;
 export const hurtBody = (f) => f.body <= f.bodyMax * TUNE.hurt;
+export const tiredDefOf = (f) => (TUNE.tiredDef && f.st <= TUNE.tired ? TUNE.tiredDef : 0);   /* FIGHT4FIX1: a tired man's hands drop */
 export const hurtLegs = (f) => !!f.legsMax && (f.legs <= f.legsMax * TUNE.hurt || (!!TUNE.legCount && (f.lowN || 0) >= TUNE.legCount));   /* KICKFIGHT1: only a kickboxing bout has a legs bar */
 const hurtZ = (f, z) => (z === 'head' ? hurtHead(f) : z === 'legs' ? hurtLegs(f) : hurtBody(f));
 export const checkP = (f) => clamp(TUNE.check0 + TUNE.checkD * f.ks, 5, 95);
 export const kickOpens = (f, id) => !!TUNE.kickOpen && (id === 'lowk' || id === 'teep') && f.ks >= TUNE.kickOpen;
 const isKick = (id) => CARDS[id].line === 'kick';
-export const blockP = (f) => clamp(TUNE.block0 + TUNE.blockD * f.a.defence, 5, 95);
-export const slipP = (f) => clamp(TUNE.slip0 + TUNE.slipD * f.a.defence - (TUNE.slipDull ? TUNE.slipDull * Math.min(2, f.slipRun || 0) : 0), 5, 95);
+export const blockP = (f) => clamp(TUNE.block0 + TUNE.blockD * f.a.defence - tiredDefOf(f), 5, 95);
+export const slipP = (f) => clamp(TUNE.slip0 + TUNE.slipD * f.a.defence - (TUNE.slipDull ? TUNE.slipDull * Math.min(2, f.slipRun || 0) : 0) - tiredDefOf(f), 5, 95);
 export const backP = (f) => (f.legsMax ? clamp(TUNE.back0 + TUNE.backS * f.a.speed - (hurtLegs(f) ? TUNE.legStep : 0), TUNE.stepFloor, 95) : clamp(TUNE.back0 + TUNE.backS * f.a.speed, 5, 95));
 export const reaches = (f, c, d) => c.reach.includes(d) || (!!f.a.reach && c.line === 'straight' && d === Math.max(...c.reach) + 1);
 export const fullReach = (f, c) => Math.max(...c.reach) + (f.a.reach && c.line === 'straight' ? 1 : 0);   /* the farthest range his punch reaches */
@@ -207,7 +213,7 @@ function move(G, k, step) { const s = k === 0 ? 1 : -1; if (step === 'in') G.x[k
   else if (step === 'circle') { const d = dist(G); G.x = k === 0 ? [RING - 1 - d, RING - 1] : [0, d]; G.turned = (G.turned || 0) + 1; } }   /* he comes off the ropes and the other man has them behind him (the page mirrors the picture) */
 export function setLead(G, plan) { if (!planLegal(G, plan)) throw new Error('illegal plan ' + JSON.stringify(plan)); const k = G.lead, f = G.f[k], o = G.f[1 - k]; G.d0 = dist(G);
   const mv = mvOf(plan);
-  G.cur = { k, step: mv[0][0] || 'none', mv, mvDone: 1, guard: plan.guard ? 1 : 0, combo: [...plan.combo], i: 0, ans: null, thrown: [], landed: [0, 0], lastCrit: -1, stopped: 0, blocked: 0, win: 0, ended: '', tradeDone: 0, tradeLate: 0, clinchDone: 0,
+  G.cur = { k, step: mv[0][0] || 'none', mv, mvDone: 1, guard: plan.guard ? 1 : 0, combo: [...plan.combo], i: 0, ans: null, thrown: [], landed: [0, 0], lastCrit: -1, stopped: 0, blocked: 0, dmgX: [0, 0], win: 0, ended: '', tradeDone: 0, tradeLate: 0, clinchDone: 0,
     heavyMiss: 0, countered: 0, jabLead: 0, tradeLanded: 0, kd: -1, broke: 0, madeHurt: 0, justHurt: 0, lastLead: '', prevJab: [0, 0], bodyHit: [0, 0], ...(plan.feint ? { feint: 1, fi: fiOf(plan) } : {}) };
   for (const st of mv[0]) { f.st -= 1; move(G, k, st); stat(G, 'mv_pre');
     say(G, `${f.n} ${st === 'in' ? 'steps in' : st === 'back' ? 'steps back' : `circles out: ${o.n} has the ropes behind him`} - ${RANGE_N[dist(G)]}`, { step: st, k, note: 1 }); }
@@ -253,7 +259,7 @@ function punch(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c = CARDS
   else if (res === 'slipped' || res === 'jammed') cur.stopped++;
   else if (res === 'hit' || res === 'crit') { const dmg = res === 'crit' ? od.critDmg : od.dmg, was = hurtZ(o, c.zone); if (c.zone === 'legs') o.lowN = (o.lowN || 0) + 1;
     o[c.zone] -= dmg; dealt = dmg; f.dealt += dmg;
-    if (TUNE.stCap && c.zone === 'body' && dealt) { o.stMax = Math.max(o.stMax0 * 0.5, o.stMax - TUNE.stCap * dealt); if (o.st > o.stMax) o.st = o.stMax; }   /* stCap (S589): body damage lowers his stamina ceiling for the rest of the bout */ { const pt = TUNE.judge > 1 ? c.w + (res === 'crit' ? 1 : 0) : TUNE.judge ? (res === 'crit' ? 2 : 1) : dmg;   /* judge 2 (S588): a clean punch scores its weight - light 1, medium 2, heavy 3 - and a crit one more */ G.roundDealt[k] += pt; G.pts[k] += pt; if (TUNE.genTie) { const _lead = k === cur.k ? TUNE.aggrLead : 0, _rp = onRopes(G, 1 - k) ? TUNE.aggrRopes : 0; if (_lead + _rp) f.aggR = (f.aggR || 0) + _lead + _rp; }   /* CARDS2: effective aggression */ }   /* the judges count clean punches (a crit counts two); judge 0 = they add up damage */ if (c.kb && c.push && TUNE.teepNoLead && k === cur.k && dist(G) !== 2) cur.teepLanded = 1; else cur.landed[k]++; if (!G.sim) G.rl = G.rl.map((x, i) => (i === k ? [...x, id + (res === 'crit' ? '!' : '')] : x));   /* the round card (S590): what each man landed this round, a crit marked ! */ stat(G, 'dmg_' + c.zone, dmg); note += ` - ${dmg} to the ${c.zone}${od.wrong ? ` (he moved into it: +${TUNE.wrongDmg})` : ''}`;
+    if (TUNE.stCap && c.zone === 'body' && dealt) { o.stMax = Math.max(o.stMax0 * 0.5, o.stMax - TUNE.stCap * dealt); if (o.st > o.stMax) o.st = o.stMax; }   /* stCap (S589): body damage lowers his stamina ceiling for the rest of the bout */ { const pt = TUNE.judge > 1 ? c.w + (res === 'crit' ? 1 : 0) : TUNE.judge ? (res === 'crit' ? 2 : 1) : dmg;   /* judge 2 (S588): a clean punch scores its weight - light 1, medium 2, heavy 3 - and a crit one more */ G.roundDealt[k] += pt; G.pts[k] += pt; if (TUNE.genTie) { const _lead = k === cur.k ? TUNE.aggrLead : 0, _rp = onRopes(G, 1 - k) ? TUNE.aggrRopes : 0; if (_lead + _rp) f.aggR = (f.aggR || 0) + _lead + _rp; }   /* CARDS2: effective aggression */ }   /* the judges count clean punches (a crit counts two); judge 0 = they add up damage */ if (c.kb && c.push && TUNE.teepNoLead && k === cur.k && dist(G) !== 2) cur.teepLanded = 1; else cur.landed[k]++; cur.dmgX = cur.dmgX.map((v, i) => (i === k ? v + dmg : v)); /* a new array: the look-ahead copies cur shallowly */ if (!G.sim) G.rl = G.rl.map((x, i) => (i === k ? [...x, id + (res === 'crit' ? '!' : '')] : x));   /* the round card (S590): what each man landed this round, a crit marked ! */ stat(G, 'dmg_' + c.zone, dmg); note += ` - ${dmg} to the ${c.zone}${od.wrong ? ` (he moved into it: +${TUNE.wrongDmg})` : ''}`;
     if (c.jab) cur.prevJab[k] = 1; if (c.zone === 'body') cur.bodyHit[k] = 1;
     if (!was && hurtZ(o, c.zone)) { if (k === cur.k) { cur.madeHurt = 1; cur.justHurt = 1; } note += ` - ${o.n}'s ${c.zone} is HURT`; }
     f.landedN = (f.landedN || 0) + 1; if (res === 'crit') { cur.lastCrit = k; f.crits = (f.crits || 0) + 1; }
@@ -321,11 +327,13 @@ function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.l
   else if (cur.countered) { if (TUNE.counterLead) { nl = o; why = 'made him miss and countered'; } }
   else if (cur.slipEnded) { nl = o; why = 'he made him miss'; }
   else if (cur.ended === 'clinch') { if (TUNE.clinchLead) { const s = (i) => F[i].a.speed; nl = s(0) === s(1) ? k : s(0) > s(1) ? 0 : 1; why = 'the faster man after the break'; } }
+  else if (TUNE.tradeLead && cur.landed[k] > 0 && cur.landed[o] > 0) { const a = cur.dmgX[k], b = cur.dmgX[o]; nl = b > a ? o : k; why = b > a ? 'his trade landed harder' : a > b ? 'his punches landed harder' : 'level trade: he keeps it'; }   /* FIGHT4FIX1 */
   else if (TUNE.breakLead && cur.broke) { nl = k; why = 'he broke the guard'; }
   else if (TUNE.shortLead && cur.combo.length && cur.thrown.filter((x) => x.k === k).every((x) => x.res === 'short')) { nl = o; why = 'he hit air'; }
   else if (cur.jabLead) { nl = o; why = 'his jab won it'; } else if (cur.heavyMiss && TUNE.heavyMiss) { nl = o; why = 'a missed heavy punch'; }
   else if (TUNE.leadMore && cur.combo.length) { const a = cur.landed[k], b = TUNE.leadMore > 1 ? cur.stopped + cur.landed[o] : cur.landed[o]; nl = a > b ? k : o; why = a > b ? (TUNE.leadMore > 1 ? 'more of his punches landed than were stopped' : 'he landed more') : a < b ? (TUNE.leadMore > 1 ? 'more were stopped than landed' : 'he landed more') : 'level: it changes hands'; }
   else if (cur.landed[k] > 0) { nl = k; why = 'a clean punch landed'; } else if (cur.teepLanded) { nl = o; why = 'a teep does not keep the lead'; } else if (!cur.combo.length) { nl = o; why = 'he threw nothing'; }
+  else if (TUNE.blockKeep && !cur.landed[o] && cur.stopped > 0 && cur.blocked === cur.stopped) { why = 'a block does not take the lead'; }   /* FIGHT4FIX1 */
   else if (cur.stopped > 0 || cur.landed[o] > 0) { nl = o; why = cur.stopped ? 'every punch was stopped' : 'the trade landed'; }
   if (!G.sim && cur.combo.length) { const h = G.hab[k], th = cur.thrown.filter((t) => t.k === k).map((t) => t.id); h.count[cur.combo.length] = (h.count[cur.combo.length] || 0) + 1;
     th.forEach((id, i) => { const p = i ? th[i - 1] : '^'; h.follow[p] ||= {}; h.follow[p][id] = (h.follow[p][id] || 0) + 1; }); }

@@ -33,7 +33,7 @@ static func set_lead(G: Dictionary, plan: Dictionary) -> Dictionary:
 	var feint: bool = bool(plan.get("feint", 0))
 	var fi: int = C.fi_of(plan)
 	G.cur = {"k": k, "step": mv[0][0] if mv[0].size() else "none", "mv": mv, "mvDone": 1, "guard": 1 if plan.get("guard", 0) else 0, "combo": combo, "i": 0, "ans": null,
-		"thrown": [], "landed": [0, 0], "lastCrit": -1, "stopped": 0, "blocked": 0, "win": 0, "ended": "", "tradeDone": 0, "tradeLate": 0, "clinchDone": 0,
+		"thrown": [], "landed": [0, 0], "lastCrit": -1, "stopped": 0, "blocked": 0, "dmgX": [0, 0], "win": 0, "ended": "", "tradeDone": 0, "tradeLate": 0, "clinchDone": 0,
 		"heavyMiss": 0, "countered": 0, "jabLead": 0, "tradeLanded": 0, "kd": -1, "broke": 0, "madeHurt": 0, "justHurt": 0, "lastLead": "", "prevJab": [0, 0], "bodyHit": [0, 0]}
 	if feint:
 		G.cur.feint = 1
@@ -236,6 +236,9 @@ static func punch(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> St
 			if ag:
 				f.aggR = f.get("aggR", 0) + ag
 		cur.landed[k] += 1
+		var dx: Array = cur.dmgX.duplicate()   # FIGHT4FIX1: a new array - the look-ahead copies cur shallowly
+		dx[k] += dmg
+		cur.dmgX = dx
 		if not G.sim:
 			var rl: Array = []
 			for i in [0, 1]:

@@ -9,6 +9,8 @@ B3. CARDS v4 (your "no glow", "why i still dont see the holo"): no glow anywhere
     the target lit; damage red, crit gold, stamina green. The hand in HEAD / BODY columns (MMA adds CLINCH and GROUND),
     cards he cannot reach folded into one OUT OF RANGE chip.
 B4. THE TITLE fits the screen with a save (it ran off the bottom): shorter rows; LOAD CAREER is gone (RESUME does the same).
+B5. A TIRED MAN DEFENDS WORSE (your playtest: Iron at 1 stamina still blocked 88%): at the tired line his block and slip
+    lose 5 too, as his punches already did. The same on the web page.
 COMING NEXT: the kickboxing fight in the .exe, your overhand, the hidden-lead test and the card-game rules test (Agonia /
     31) as test pages on the board.
 

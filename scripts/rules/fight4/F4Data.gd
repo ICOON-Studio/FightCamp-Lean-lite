@@ -39,6 +39,12 @@ const TUNE := {
 	"judge": 2, "kdWin": 3, "kdChin": 12, "kdLight": 0, "counterW": 2, "counterMinW": 1, "tie": 1, "clinchLead": 0, "jabLead": 1, "walkThrough": 1, "heavyMiss": 1,
 	"blockPay": 0, "landBack": 0, "clinchNoBack": 2, "clinch2": 0, "slipFirst": 0, "counterLead": 1, "leadMore": 0, "outBody": 1, "hurtWin": 0, "wide": 0,
 	"breakLead": 0, "breakStay": 0, "blockW": 0, "shortLead": 0,
+	"tiredDef": 5, "blockKeep": 0, "tradeLead": 0,   # FIGHT4FIX1 (S597): tired block / slip -N, a block alone keeps the lead with the leader, a harder trade takes it
+	# KICKFIGHT1 part A (S597) put these in the JS for its kickboxing deck (the boxing deck never reads them); copied here so the
+	# key-for-key check holds (FIGHT4FIX1). The GDScript port has no kickboxing deck yet.
+	"kbKick": 6, "bxKick": 3, "kickSk": 4, "lp": 6, "legHit": 10, "legStep": 15, "stepFloor": 30, "legSlowLead": 1, "legCount": 2, "checkBack": 3, "checkCounts": 1,
+	"check0": 48, "checkD": 5, "kickOpen": 6, "inAns": 1, "jamCounter": 1, "noKickSlipCounter": 1, "noKickAfterKick": 1, "teepNoLead": 1, "bodyKickHigh": 10, "rollKick": 10,
+	"kickHide": 1, "cornerLegs": 5,
 	"stCap": 0, "fresh": 0, "leadCrit": 0,
 	"redDmg": 15, "redHit": 10,
 	"startD": 2,

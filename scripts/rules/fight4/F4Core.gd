@@ -69,13 +69,18 @@ static func hurt_body(T: Dictionary, f: Dictionary) -> bool:
 	return f.body <= f.bodyMax * T.hurt
 
 
+## FIGHT4FIX1: a tired man's hands drop - his block and slip are tiredDef worse (stamina at T.tired or under, as his hit).
+static func tired_def(T: Dictionary, f: Dictionary):
+	return T.tiredDef if T.tiredDef and f.st <= T.tired else 0
+
+
 static func block_p(T: Dictionary, f: Dictionary):
-	return D.clampv(T.block0 + T.blockD * f.a.defence, 5, 95)
+	return D.clampv(T.block0 + T.blockD * f.a.defence - tired_def(T, f), 5, 95)
 
 
 static func slip_p(T: Dictionary, f: Dictionary):
 	var dull = T.slipDull * min(2, f.get("slipRun", 0)) if T.slipDull else 0
-	return D.clampv(T.slip0 + T.slipD * f.a.defence - dull, 5, 95)
+	return D.clampv(T.slip0 + T.slipD * f.a.defence - dull - tired_def(T, f), 5, 95)
 
 
 static func back_p(T: Dictionary, f: Dictionary):

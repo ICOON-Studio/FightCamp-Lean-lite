@@ -39,6 +39,11 @@ static func finish(G: Dictionary) -> Dictionary:
 			var s1 = F[1].a.speed
 			nl = k if s0 == s1 else (0 if s0 > s1 else 1)
 			why = "the faster man after the break"
+	elif T.tradeLead and cur.landed[k] > 0 and cur.landed[o] > 0:   # FIGHT4FIX1: in a trade the harder punches take the lead
+		var da = cur.dmgX[k]
+		var db = cur.dmgX[o]
+		nl = o if db > da else k
+		why = "his trade landed harder" if db > da else ("his punches landed harder" if da > db else "level trade: he keeps it")
 	elif T.breakLead and cur.broke:
 		nl = k
 		why = "he broke the guard"
@@ -67,6 +72,8 @@ static func finish(G: Dictionary) -> Dictionary:
 	elif not n:
 		nl = o
 		why = "he threw nothing"
+	elif T.blockKeep and not cur.landed[o] and cur.stopped > 0 and cur.blocked == cur.stopped:   # FIGHT4FIX1: a block alone does not take the lead
+		why = "a block does not take the lead"
 	elif cur.stopped > 0 or cur.landed[o] > 0:
 		nl = o
 		why = "every punch was stopped" if cur.stopped else "the trade landed"
