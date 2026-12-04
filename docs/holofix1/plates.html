@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../../proto/twohands/"><title>HOLOFIX1 plates</title>
+<style>body{background:#05070c;color:#e9edf5;font:16px Bahnschrift,sans-serif;margin:0;padding:16px;width:1880px}.row{display:flex;gap:28px;align-items:flex-end;margin:10px 0 24px}
+.holo{position:relative;width:134px;height:136px}.holo .fig{position:absolute;left:0;top:2px}.holo .rg{position:absolute;left:82px;width:50px;height:50px}.holo .rg.rh{top:0}.holo .rg.rb{top:54px}.holo .rg svg{position:absolute;inset:0}
+.holo .rg b{position:absolute;left:0;right:0;top:9px;text-align:center;font:italic 700 20px/1 Bahnschrift;color:#fff}.holo .rg i{position:absolute;left:0;right:0;top:30px;text-align:center;font:700 9px/1 Bahnschrift;letter-spacing:1px;color:#cfd6e6;font-style:normal}.holo .rg.hurt b,.holo .rg.hurt i{color:#ff8a8a}
+.cell{background:#0b0e16;padding:10px;border-radius:6px}.cell p{margin:6px 0 0;font-size:13px;color:#9aa6bd}h2{margin:0}</style></head><body>
+<h2>HOLOFIX1 - the fight page plate (f4_strip.js holoC): our holo, both sexes</h2><div class="row" id="r"></div>
+<script type="module">
+import { holoC } from './f4_strip.js';
+const S = [['m', 'fresh', [122, 122, 65, 65, false, false, 0, 0]], ['m', 'head hurt', [48, 122, 50, 65, true, false, 0, 0]], ['m', 'body hurt', [90, 122, 25, 65, false, true, 0, 0]],
+  ['m', 'fresh head hit (flash)', [100, 122, 65, 65, false, false, 9, 0]], ['f', 'woman fresh', [110, 110, 60, 60, false, false, 0, 0]], ['f', 'woman head hurt', [40, 110, 60, 60, true, false, 0, 0]], ['f', 'woman body hurt', [100, 110, 22, 60, false, true, 0, 0]]];
+document.getElementById('r').innerHTML = S.map(([sx, t, a], k) => '<div class="cell"><div class="holo">' + holoC(k, '#4da3ff', ...a, sx) + '</div><p>' + t + '</p></div>').join('');
+document.body.dataset.ready = '1';
+</script></body></html>

@@ -23,7 +23,8 @@ const Lay := preload("res://scripts/ui/fight4/Fight4HandLay.gd")
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 
 const ZONES := {"jab": "face", "stiff": "face", "cross": "face", "bjab": "gut", "bcross": "gut", "hook": "templeL", "check": "templeL",
-	"rhook": "templeR", "over": "topR", "upper": "chin", "bhook": "ribsL"}
+	"rhook": "templeR", "over": "topR", "upper": "chin", "bhook": "ribsL",
+	"lowk": "legs", "bodyk": "gut", "headk": "face", "teep": "gut", "knee": "gut"}   # KICKFIGHT1's kicks (F4Data.KICKS)
 const MARK := {"guard": "shield", "blockhigh": "bar_high", "blocklow": "bar_low", "slip": "side_arrow", "roll": "u_arc", "clinch": "arms",
 	"takeit": "none", "feint": "dashed", "in": "legs", "stepin": "legs", "back": "legs", "circle": "legs"}
 const SPEED := {1: 3, 2: 2, 3: 1}   # weight -> streaks: light fast 3, medium 2, heavy 1
@@ -158,6 +159,11 @@ func _seat() -> int:
 				if seat.size != Seat.SEAT:
 					_fail("%s: seat %s, expected %s" % [tag, seat.size, Seat.SEAT], true)
 				var key := Seat.paint_key(str(id))
+				if not Seat.MARKS.has(key):   # HOLOFIX1: a kick painting (KICKFIGHT1) has no measured men yet - its seat is checked above
+					if sz == SIZES[0] and extra.is_empty():
+						print("CARDFACE4_SEAT no MARKS for %s (painting %s): the seat-off-the-men check skipped" % [id, key])
+					b.queue_free()
+					continue
 				var mk: Dictionary = Seat.MARKS[key]
 				var r := Rect2(seat.position - win.position, seat.size)
 				var pr: Array = Seat.to_paint(r, win.size)

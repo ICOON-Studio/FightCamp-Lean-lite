@@ -4,6 +4,9 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.34', date: '2026-12-04', items: [
+    'Fight page: the two fighter badges at the top show our muscle holo again (the real body picture) instead of the drawn tube figure; the part he is hurt in lights red, a fresh hit flashes it white, the HEAD and BODY numbers stay in the rings beside him. Same in the .exe: the flat head disc and torso block are gone, our holo figure is back.',
+  ] },
   { v: '0.597.33', date: '2026-12-04', items: [
     'The commentary booth has ONE home now, top right under his picks: the result headline and a Why line, always there. Hover it for the whole play-by-play (the big punch, every punch, NEXT, the tag); H or the HISTORY button for every exchange. It never jumps sides and hides while CRIT! shows.',
     'CRIT! has its own spot on the left edge. The ringside call keeps the words (IRON HITS YOU WITH THE CROSS) but the NUMBER is the biggest thing in it; his call stands under the booth on the right.',

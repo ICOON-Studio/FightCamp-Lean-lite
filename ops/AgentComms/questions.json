@@ -10174,9 +10174,9 @@
         "AgentComms/board_attach/Q-S294-384_0_overhand1_sheet.png"
       ],
       "answer": null,
-      "note": null,
+      "note": "S597: Needs changes + mark 1 (load / over the top / contact wrong) -> TASK_OVERHAND2",
       "answered_at": null,
-      "seen_by_claude": false
+      "seen_by_claude": true
     },
     {
       "id": "Q-S294-385",

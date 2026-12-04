@@ -89,6 +89,9 @@ func _tick() -> void:
 			var h = scr.hud.holos[k]
 			if h != null and is_instance_valid(h) and h.is_visible_in_tree() and h.fig != null and h.fig.get("_tex") != null:
 				sides += 1
+				# HOLOFIX1: our holo is SEEN - never hidden under a stand-in body (HUDC6's flat head disc + torso block)
+				if h.fig.self_modulate.a < 0.99 or h.fig.modulate.a < 0.99 or h.find_child("Flat", true, false) != null:
+					_fail("plate %d hides our holo figure (self_modulate %.2f) or draws a flat stand-in body" % [k, h.fig.self_modulate.a])
 			if h != null:
 				pulses += int(h.pulses)
 		var bars := 0

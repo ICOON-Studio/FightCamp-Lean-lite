@@ -52,7 +52,6 @@ var updates := 0              # tests: numbers shown
 var parts := {}               # "HEAD" / "BODY" -> the part's box in this plate (the baked anchors: head; both rib sides)
 var lines := {}               # "HEAD" / "BODY" -> where its number sits (tests: on its part)
 var pulses := 0               # tests: a part that took damage pulsed
-var flat: Control = null      # HUDC6: the flat two-zone body drawn over the (hidden) holo figure
 
 
 func build(side: int) -> void:
@@ -78,16 +77,8 @@ func build(side: int) -> void:
 	fig.size = Vector2(FIG_W, FIG_H)
 	clip.add_child(fig)
 	fig.mouse_filter = Control.MOUSE_FILTER_IGNORE   # its own tooltips are built-in ones: the zones below carry the help
-	# HUDC6 (critic 5 item 5, his 4 Dec "no glow"): the lit-from-inside holo figure is not drawn any more (it stays as the part
-	# map: anchors, hurt bands, tests) - a FLAT TWO-ZONE BODY stands in its place: a head disc and a torso block filled in his
-	# corner colour; a part under the hurt line turns red with a 3 px white edge; a hit flashes it white once
-	fig.self_modulate = Color(1, 1, 1, 0)
-	flat = FlatBody.new()
-	flat.name = "Flat"
-	flat.col = Kit.HIM if right else Kit.ME
-	flat.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	flat.size = Vector2(FIG_W, CLIP_H)
-	clip.add_child(flat)
+	# HOLOFIX1 (S597, owner: "fix the holo everywhere"): OUR holo figure is drawn again - HUDC6's flat two-zone body was a brief
+	# error (his muscle holo is his ruling since S353)
 	for part in ["HEAD", "BODY"]:
 		var zone := Control.new()   # the part itself on the holo: the same help as its number
 		zone.name = part.capitalize() + "Zone"
@@ -157,10 +148,6 @@ func _part_boxes(baked: Dictionary) -> void:
 	parts.HEAD = box.call("head", Vector2.ONE)
 	var l: Rect2 = box.call("left_ribs", Vector2(1.0, 1.6))
 	parts.BODY = l.merge(box.call("right_ribs", Vector2(1.0, 1.6)))
-	if flat != null:
-		flat.head_r = Rect2((parts.HEAD as Rect2).position - clip.position, (parts.HEAD as Rect2).size)
-		flat.body_r = Rect2((parts.BODY as Rect2).position - clip.position, (parts.BODY as Rect2).size)
-		flat.queue_redraw()
 	for part in parts:
 		(rows[part].zone as Control).position = (parts[part] as Rect2).position
 		(rows[part].zone as Control).size = (parts[part] as Rect2).size
@@ -229,9 +216,6 @@ func _part(part: String, v: float, m: float, hurt: float, tip: String, raw) -> v
 	var final := words(raw, m)
 	num.set_meta("target", final)
 	r.hurt = low
-	if flat != null:
-		flat.hurt[part] = low
-		flat.queue_redraw()
 	if not r.has("tip") or str(r.tip) != tip:
 		r.tip = tip
 		Kit.help(r.row, tip, "down", self)
@@ -246,8 +230,6 @@ func _part(part: String, v: float, m: float, hurt: float, tip: String, raw) -> v
 	pulses += 1
 	for p in (["head"] if part == "HEAD" else ["left_ribs", "right_ribs"]):
 		fig.hit(p, "")
-	if flat != null:
-		flat.flash(part)
 	var tw := num.create_tween()
 	tw.tween_method(func(x: float): num.text = D.num(int(round(maxf(0.0, x)))), was, maxf(0.0, v), TWEEN_S)
 	tw.tween_callback(func(): num.text = shown)
@@ -282,41 +264,3 @@ class HoloFig extends "res://scripts/ui/BodyFigure.gd":
 		var col := Color(K.ORG if b == "hurt" else K.RED, LIT_A)
 		return col.lerp(Color(K.TXT, LIT_A), 0.5 * fl)
 
-
-## HUDC6: the flat two-zone body - head disc + torso block in his colour, the hurt part red with a 3 px white edge; no glow
-class FlatBody extends Control:
-	var col := Color.WHITE
-	var head_r := Rect2()
-	var body_r := Rect2()
-	var hurt := {"HEAD": false, "BODY": false}
-	var _fl := {"HEAD": 0.0, "BODY": 0.0}
-
-	func flash(part: String) -> void:
-		_fl[part] = 0.18
-		queue_redraw()
-
-	func _process(dt: float) -> void:
-		for p in _fl:
-			if _fl[p] > 0.0:
-				_fl[p] = maxf(0.0, _fl[p] - dt)
-				queue_redraw()
-
-	func _draw() -> void:
-		# an opaque backdrop hides the shader figure under it (its glow ignores modulate); then the two flat zones, sized off
-		# the figure box (the part boxes are the shader's small hot spots, too small to read as a body)
-		draw_rect(Rect2(Vector2.ZERO, size), Color(0.03, 0.04, 0.07, 1.0))
-		var w := size.x
-		var hgt := minf(size.y, w * 1.9)
-		var red := Color("#e0202c")
-		var tb := Rect2(w * 0.25, hgt * 0.30, w * 0.5, hgt * 0.42)
-		var hr := Rect2(w * 0.5 - w * 0.15, hgt * 0.04, w * 0.3, w * 0.3)
-		var bc: Color = Color.WHITE if _fl.BODY > 0.0 else (red if hurt.BODY else col)
-		draw_rect(tb, bc)
-		if hurt.BODY:
-			draw_rect(tb, Color.WHITE, false, 3.0)
-		var c := hr.get_center()
-		var rr := hr.size.x * 0.5
-		var hc: Color = Color.WHITE if _fl.HEAD > 0.0 else (red if hurt.HEAD else col)
-		draw_circle(c, rr, hc)
-		if hurt.HEAD:
-			draw_arc(c, rr, 0.0, TAU, 40, Color.WHITE, 3.0)

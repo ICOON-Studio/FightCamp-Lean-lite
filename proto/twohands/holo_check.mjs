@@ -8,6 +8,7 @@ import { CARDS } from './core/fight4_rules.mjs';
 import { face, setCardSex } from './cardface.js';
 import { holoFig, PARTS } from './f4_holo.js';
 import { holo } from './fight4_hud.js';
+import { holoC } from './f4_strip.js';
 const HERE = dirname(fileURLToPath(import.meta.url));
 let ok = 0, bad = 0;
 const fail = (m) => { bad++; console.log('FAIL ' + m); };
@@ -22,7 +23,8 @@ for (const sex of ['m', 'f']) {
   setCardSex(sex);
   for (const id of IDS) { const f = face(id); if (!f) { fail(id + ': no face'); continue; } check(sex + ' card ' + id, f.svg, sex); }
   for (const p of PARTS) check(sex + ' part ' + p, holoFig({ sex, lit: { [p]: 'red' }, flash: p }), sex);
-  check(sex + ' badge', holo(0, '#6fd3ff', 50, 100, 20, 60, true, false, 3, 0, sex), sex); }
+  check(sex + ' badge', holo(0, '#6fd3ff', 50, 100, 20, 60, true, false, 3, 0, sex), sex);
+  check(sex + ' plate', holoC(0, '#4da3ff', 50, 100, 20, 60, false, true, 0, 4, sex), sex); }
 setCardSex('m');
 const punch = face('hook').svg;
 if (!/data-part="templeL"/.test(punch)) fail('the left hook does not light the temple');

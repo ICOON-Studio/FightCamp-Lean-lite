@@ -4333,6 +4333,22 @@
    "text": "MARKUP for Q-S294-375: 5 marks -> Feedback/2026-12-04-15/README.md",
    "at": "2026-12-04T01:21:36Z",
    "seen_by_claude": true
+  },
+  {
+   "id": "C565",
+   "path": "AgentComms/board_attach/Q-S294-384_0_overhand1_sheet.png",
+   "text": "MARKUP for Q-S294-384: 1 marks -> Feedback/2026-12-04-16/README.md",
+   "at": "2026-12-04T10:24:32Z",
+   "seen_by_claude": true,
+   "addressed": "TASK_OVERHAND2 (S597)"
+  },
+  {
+   "id": "C566",
+   "path": "AgentComms/board_attach/Q-S294-384_0_overhand1_sheet.png",
+   "text": "MARKUP for Q-S294-384: 1 marks -> Feedback/2026-12-04-17/README.md",
+   "at": "2026-12-04T10:24:34Z",
+   "seen_by_claude": true,
+   "addressed": "TASK_OVERHAND2 (S597)"
   }
  ]
 }
