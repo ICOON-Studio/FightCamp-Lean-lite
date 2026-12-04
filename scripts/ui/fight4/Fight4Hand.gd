@@ -400,8 +400,8 @@ func _hand(hand: Control) -> void:
 		elif ch[1].size():
 			line = "combo crit +%d" % (int(T.cJab) * int(ch[0].prevJab) + int(T.cBody) * int(ch[0].bodyHit))
 			lc = Kit.GOLD
-		elif c.get("push", 0):
-			line = "+ pushes him back"
+		elif c.get("kb", 0) or c.get("push", 0):   # KICKFIGHT2: a kick-family card's one effect line (Fight4AnswerKick.kick_line)
+			line = preload("res://scripts/ui/fight4/Fight4AnswerKick.gd").kick_line(G, 0, id, d) if c.get("kb", 0) else "+ pushes him back"
 		elif c.get("jab", 0):
 			line = "next +%s crit" % T.cJab
 		elif c.zone == "body":

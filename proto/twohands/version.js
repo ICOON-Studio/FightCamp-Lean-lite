@@ -4,6 +4,9 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.36', date: '2026-12-04', items: [
+    'Kickboxing round 2: when he kicks you see its HEIGHT (KICK - LOW or KICK - HIGH) and the average odds, never which kick; Block low checks LOW, Block high or a Roll answers HIGH; the answer panel shows his kicks from this range by height. A LEGS ring on both fighter badges (HURT, or 1 MORE when one more low kick hurts them); hurt legs make heavy punches weaker. Every kick card has one line on its face (the Low Kick shows his legs going down), the Knee is a kick now (Close only, extra crit on the ropes or from the hold), a Teep that pushes him keeps your lead, a failed Step in walks into the kick. Same in the .exe.',
+  ] },
   { v: '0.597.35', date: '2026-12-04', items: [
     'Each beat of an exchange now plays out card against card: the punch card comes in from the side of the man who threw it, the answer card turns over as it meets it, the result is stamped on them (LANDED, CRIT, BLOCKED, SLIPPED, ROLLED, MISSED, TRADE) and the damage number flies to the hit man. The cards then shrink into a small row of chips.',
     'The narrator says each beat as it happens, where the booth sits: IRON HITS YOU WITH THE JAB FOR 5, with the number biggest. Three lines at most; the older ones step up and fade. The old list of punches under the result is gone. At the end of the exchange the booth shows one headline and one Why line.',

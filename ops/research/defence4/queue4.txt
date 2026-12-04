@@ -1,0 +1,8 @@
+def4_probe.mjs n=20 seed=1 runs=ansCover,coverMulti name=F1 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,shellN:5,bot.genV:1,bot.shellV:1
+def4_probe.mjs n=10 seed=1 runs=base name=F1 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,shellN:5,bot.genV:1,bot.shellV:1
+def4_probe.mjs n=20 seed=1 runs=ansCover,coverMulti name=F2 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1
+def4_probe.mjs n=10 seed=1 runs=base name=F2 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1
+def4_probe.mjs n=20 seed=2 runs=ansCover,coverMulti name=F1 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,shellN:5,bot.genV:1,bot.shellV:1
+def4_probe.mjs n=10 seed=2 runs=base name=F1 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,shellN:5,bot.genV:1,bot.shellV:1
+def4_probe.mjs n=20 seed=2 runs=ansCover,coverMulti name=F2 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1
+def4_probe.mjs n=10 seed=2 runs=base name=F2 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1

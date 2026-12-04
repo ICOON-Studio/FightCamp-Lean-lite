@@ -61,13 +61,16 @@ static func clone_g(G: Dictionary, seed) -> Dictionary:
 	return X
 
 
-static func worth(f: Dictionary) -> float:
-	return f.head + 0.8 * f.body + 0.3 * f.gm + 0.5 * f.st
+static func worth(f: Dictionary, B: Dictionary, T: Dictionary) -> float:
+	var w: float = f.head + 0.8 * f.body + 0.3 * f.gm + 0.5 * f.st
+	if f.get("legsMax", 0):   # KICKFIGHT2: the legs carry his punches
+		w += B.legs * f.legs - (B.legHurt if KB.hurt_legs(T, f) else 0)
+	return w
 
 
 static func value(G: Dictionary, X: Dictionary, k: int, B: Dictionary) -> float:
-	var dk: float = worth(X.f[k]) - worth(G.f[k])
-	var dk1: float = worth(X.f[1 - k]) - worth(G.f[1 - k])
+	var dk: float = worth(X.f[k], B, G.T) - worth(G.f[k], B, G.T)
+	var dk1: float = worth(X.f[1 - k], B, G.T) - worth(G.f[1 - k], B, G.T)
 	var end: float
 	if X.over:
 		end = 100 if X.winner == k else (0 if X.winner < 0 else -100)
@@ -133,16 +136,17 @@ static func habit_answer(X: Dictionary, u: float, B: Dictionary) -> Dictionary:
 			keys.append(kk)
 	var c0: Dictionary = D.CARDS[X.cur.combo[0]]
 	var right: String = right_of(c0.line)
+	var z0: String = (("head" if KB.kick_high(X.cur.combo[0]) else "body") if X.T.kickHeight else c0.zone) if hid_kick(X) else c0.zone   # KICKFIGHT2: a hidden kick's sensible block is by the height he saw
 	var pr: Array = pattern(X.hab[o].see, sk0) if (B.gen or B.genR > 0) else [0, 0]
 	var w: Array = []
 	var tot = 0
 	for kk in keys:
 		var g = 0
-		if kk == "block:" + c0.zone:
+		if kk == "block:" + z0:
 			g = B.gen * pr[0]
 		elif kk == right:
 			g = (B.gen if B.genR < 0 else B.genR) * pr[1]
-		var p = B.pb if kk == "block:" + c0.zone else (B.pr if kk == right else 1)
+		var p = B.pb if kk == "block:" + z0 else (B.pr if kk == right else 1)
 		var wi = h.get(kk, 0) + B.see * hs.get(kk, 0) + g + B.prior * p
 		w.append(wi)
 		tot += wi
@@ -169,7 +173,7 @@ static func guess_kick(G: Dictionary, r, B: Dictionary) -> String:
 	var h: Dictionary = G.hab[cur.k].follow.get("^", {})
 	var P: Array = []
 	for id in f.list:
-		if D.CARDS[id].line == "kick" and C.reaches(f, D.CARDS[id], C.dist_at(G, 0)) and D.CARDS[id].cost <= f.st and (n == 1 or KB.kick_opens(G.T, f, id)):
+		if D.CARDS[id].line == "kick" and C.reaches(f, D.CARDS[id], C.dist_at(G, 0)) and D.CARDS[id].cost <= f.st and (n == 1 or KB.kick_opens(G.T, f, id)) and (not G.T.kickHeight or KB.kick_high(id) == KB.kick_high(cur.combo[0])):   # KICKFIGHT2: he saw the height
 			P.append(id)
 	if P.is_empty():
 		return cur.combo[0]

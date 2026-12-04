@@ -265,6 +265,9 @@ func _plate(k: int, scr) -> void:
 	Kit.put(p, (STYLE_N[f.style] + (" - you" if k == 0 and not preload("res://scripts/ui/fight4/Fight4Watch.gd").on else "")).to_upper(), 15, Kit.CAP, Rect2(tx + (0.0 if right else 4.0), 54, tw - 4.0, 18), al)
 	# HOLOHUD1 (owner Q-S294-367): no bars - the numbers sit on the holo's head and body, the parts glow by what is left
 	holos[k].show_numbers(s[0], f.headMax, s[1], f.bodyMax, float(T.hurt), head_tip(T, f, s[0], k), body_tip(T, f, s[1]))
+	if f.get("legsMax", 0) and s.size() > 4:   # KICKFIGHT2: the LEGS badge in a kickboxing bout (the rules' hurt: under half, or legCount low kicks)
+		var ln: int = int(f.get("lowN", 0))
+		holos[k].show_legs(s[4], f.legsMax, float(s[4]) <= float(f.legsMax) * float(T.hurt) or (T.legCount and ln >= T.legCount), T.legCount and ln == T.legCount - 1, "# Legs - %s / %s\nLOW KICKS|land here; %d taken (HURT at %s)\nHURT|his kicks -%s%%, steps -%s%%, heavy punches -%s damage, -%s%%|red\nAT 0|he cannot stand|red\nHIS CORNER|the legs pick gives %s back" % [D.num(maxi(0, int(s[4]))), D.num(f.legsMax), ln, D.num(T.legCount), D.num(T.legHit), D.num(T.legStep), D.num(T.legPunchDmg), D.num(T.legPunchHit), D.num(T.cornerLegs)])
 	gauges[k][0].show_value(float(s[2]), float(f.stMax), float(T.tired), Help.stamina_tip(G, k, s))
 	gauges[k][1].show_value(float(s[3]), float(T.gmax), 0.0, "# Guard - %s of %s\nEACH BLOCKED PUNCH|takes 1 light, 2 medium, 4 heavy\nAT 0|the guard is BROKEN|red\nBACK|+%s each exchange" % [D.num(s[3]), D.num(T.gmax), T.regen])
 	_took_slab(k, scr, p, s)

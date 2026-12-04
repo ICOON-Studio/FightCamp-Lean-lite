@@ -27,8 +27,8 @@ const CARDS := {
 	"lowk": {"n": "Low Kick", "cost": 1, "w": 2, "reach": [2], "dmg": 5, "hit": 78, "crit": 10, "line": "kick", "zone": "legs", "hand": "rear", "kb": 1},
 	"bodyk": {"n": "Body Kick", "cost": 2, "w": 2, "reach": [2, 3], "dmg": 7, "hit": 74, "crit": 12, "line": "kick", "zone": "body", "hand": "rear", "kb": 1},
 	"headk": {"n": "Head Kick", "cost": 3, "w": 3, "reach": [2, 3], "dmg": 10, "hit": 56, "crit": 22, "line": "kick", "zone": "head", "hand": "rear", "kb": 1},
-	"teep": {"n": "Teep", "cost": 1, "w": 1, "reach": [2, 3], "dmg": 4, "hit": 86, "crit": 14, "line": "kick", "zone": "body", "hand": "lead", "push": 1, "kb": 1},
-	"knee": {"n": "Knee", "cost": 2, "w": 2, "reach": [1], "dmg": 6, "hit": 74, "crit": 12, "line": "knee", "zone": "body", "hand": "rear", "kb": 1},
+	"teep": {"n": "Teep", "cost": 1, "w": 1, "reach": [2, 3], "dmg": 5, "hit": 86, "crit": 5, "line": "kick", "zone": "body", "hand": "lead", "push": 1, "kb": 1},
+	"knee": {"n": "Knee", "cost": 2, "w": 2, "reach": [1], "dmg": 6, "hit": 72, "crit": 8, "line": "knee", "zone": "body", "hand": "rear", "kb": 1},
 }
 const KICKS := ["lowk", "bodyk", "headk", "teep", "knee"]
 const BASICS := ["jab", "bjab", "cross", "hook"]
@@ -49,8 +49,10 @@ const TUNE := {
 	"tiredDef": 5, "blockKeep": 0, "tradeLead": 0,   # FIGHT4FIX1 (S597): tired block / slip -N, a block alone keeps the lead with the leader, a harder trade takes it
 	# KICKFIGHT1 (S597): the kickboxing deck (only read in a kickboxing bout, G.kb) - fight4_rules.mjs TUNE has the meaning of each
 	"kbKick": 6, "bxKick": 3, "kickSk": 4, "lp": 6, "legHit": 10, "legStep": 15, "stepFloor": 30, "legSlowLead": 1, "legCount": 2, "checkBack": 3, "checkCounts": 1,
-	"check0": 48, "checkD": 5, "kickOpen": 6, "inAns": 1, "jamCounter": 1, "noKickSlipCounter": 1, "noKickAfterKick": 1, "teepNoLead": 1, "bodyKickHigh": 10, "rollKick": 10,
+	"check0": 48, "checkD": 5, "kickOpen": 6, "inAns": 1, "jamCounter": 1, "noKickSlipCounter": 1, "noKickAfterKick": 1, "teepNoLead": 1, "bodyKickHigh": 0, "rollKick": 10,
 	"kickHide": 1, "cornerLegs": 5,
+	# KICKFIGHT2 (S597): the height read, the knee as a kick, the step in priced, the teep's lead, hurt legs cost heavy punches (fight4_rules.mjs TUNE says each)
+	"kickHeight": 1, "kneeKick": 1, "kneeCrit": 10, "kneeDmg": 2, "inPrice": 1, "jamCounterW": 1, "teepLead": 1, "legPunchHit": 5, "legPunchDmg": 1, "kickBlock": 10, "kickIn": 1,
 	"stCap": 0, "fresh": 0, "leadCrit": 0,
 	"redDmg": 15, "redHit": 10,
 	"startD": 2,
@@ -77,7 +79,7 @@ const POOL := {
 }
 const CORNER := {"legs": "Legs", "body": "Body", "cut": "Head"}
 ## fight4_bots.mjs BOT (the house bot's weights); a bot holds its own copy
-const BOT := {"coast": 0, "shell": 0, "N": 60, "K": 6, "M": 6, "noise": 0.1, "lead": 4, "kd": 12, "pos": 0.3, "ropes": 2, "pts": 2, "prior": 1, "see": 4, "pb": 1, "pr": 1, "gen": 8, "genR": 0, "trust": 2, "posSample": 0, "posNext": 0, "posTurn": 0, "stVal": 0, "breathVal": 0, "ded": 15}
+const BOT := {"coast": 0, "shell": 0, "N": 60, "K": 6, "M": 6, "noise": 0.1, "lead": 4, "kd": 12, "pos": 0.3, "ropes": 2, "pts": 2, "prior": 1, "see": 4, "pb": 1, "pr": 1, "gen": 8, "genR": 0, "trust": 2, "posSample": 0, "posNext": 0, "posTurn": 0, "stVal": 0, "breathVal": 0, "ded": 15, "legs": 0.5, "legHurt": 4}
 
 
 static func rng_of(seed) -> Rng:

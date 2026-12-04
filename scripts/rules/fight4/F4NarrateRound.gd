@@ -59,7 +59,7 @@ static func round_book(N: Dictionary, X: Dictionary, _p: Dictionary) -> void:
 	elif kind == "counter":
 		tt = "%s counter %s" % [ws, pn]
 	else:
-		tt = "%d punches landed, %s%d" % [P.filter(func(l): return W.land(l)).size(), W.MINUS, dmg]
+		tt = "%d %s landed, %s%d" % [P.filter(func(l): return W.land(l)).size(), "strikes" if P.any(func(l): return W.land(l) and W.card(N, l.id).get("kb", 0)) else "punches", W.MINUS, dmg]   # KICKFIGHT2: kicks are strikes
 	if sc != 0:
 		N.tp.append({"x": x, "s": sc + dmg / 100.0, "k": int(kl.k) if kl != null else X.A, "t": W.cap(tt)})
 	for l in P:

@@ -18,6 +18,21 @@ static func is_kick(id: String) -> bool:
 	return D.CARDS[id].line == "kick"
 
 
+## KICKFIGHT2: the kick family - what ends a combination (the Knee joins it with kneeKick)
+static func is_kick_f(T: Dictionary, id: String) -> bool:
+	return D.CARDS[id].line == "kick" or (bool(T.kneeKick) and D.CARDS[id].line == "knee")
+
+
+## KICKFIGHT2: the height the hip turn shows - LOW = the Low Kick, HIGH = the rest
+static func kick_high(id: String) -> bool:
+	return D.CARDS[id].zone != "legs"
+
+
+## KICKFIGHT2 kickHeight: Block low checks LOW, Block high blocks HIGH
+static func kick_covered(id: String, a: Dictionary) -> bool:
+	return a.get("zone", "") == "body" if D.CARDS[id].zone == "legs" else a.get("zone", "") == "head"
+
+
 ## only a kickboxing bout has a legs bar
 static func hurt_legs(T: Dictionary, f: Dictionary) -> bool:
 	return bool(f.get("legsMax", 0)) and (f.legs <= f.legsMax * T.hurt or (bool(T.legCount) and f.get("lowN", 0) >= T.legCount))
@@ -58,10 +73,10 @@ static func deck_of(deck, i: int) -> String:
 
 
 ## planLegal's kick part: a kick ends the combination (a Low Kick or Teep may open one), one kick a combination, hurt legs = one move
-static func plan_ok(T: Dictionary, f: Dictionary, c: Array, nm: int) -> bool:
+static func plan_ok(T: Dictionary, f: Dictionary, c: Array, nm: int, fk: int = -1) -> bool:
 	var n: int = 0
 	for i in c.size():
-		if is_kick(c[i]):
+		if i != fk and is_kick_f(T, c[i]):   # KICKFIGHT2: a faked kick (fk) is shown, not thrown
 			n += 1
 			if i != c.size() - 1 and not (i == 0 and kick_opens(T, f, c[i])):
 				return false
@@ -100,6 +115,19 @@ static func drain_of(T: Dictionary, f: Dictionary, c: Dictionary, res: String):
 			return T.bdAll + press if crit else 0
 		return T.bodyDrain if crit and press else 0
 	return T.headDrain if crit else 0
+
+
+## KICKFIGHT2: the leader's kick-family card, counted by the range he threw it from (G.hab[k].kk[d][id]) - the answer panel reads it
+static func note_kick(G: Dictionary, k: int, id: String) -> void:
+	if G.sim or not D.CARDS[id].get("kb", 0) or G.cur == null or k != G.cur.k:
+		return
+	var d: String = str(int(G.x[1] - G.x[0]))
+	var h: Dictionary = G.hab[k]
+	if not h.has("kk"):
+		h.kk = {}
+	if not h.kk.has(d):
+		h.kk[d] = {}
+	h.kk[d][id] = h.kk[d].get(id, 0) + 1
 
 
 ## a checked low kick: the kicker's own shin pays (KICKFIX4 F1); returns the note's tail

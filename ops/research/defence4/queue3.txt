@@ -1,0 +1,16 @@
+def4_probe.mjs n=20 seed=1 runs=ansCover,coverMulti name=Y1 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2
+def4_probe.mjs n=10 seed=1 runs=base name=Y1 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2
+def4_probe.mjs n=20 seed=1 runs=ansCover,coverMulti name=Y2 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,shellN:5
+def4_probe.mjs n=10 seed=1 runs=base name=Y2 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,shellN:5
+def4_probe.mjs n=20 seed=1 runs=ansCover,coverMulti name=Y3 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,shellN:5,shellAll:1
+def4_probe.mjs n=10 seed=1 runs=base name=Y3 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,shellN:5,shellAll:1
+def4_probe.mjs n=20 seed=1 runs=ansCover,coverMulti name=Y4 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,shellN:4,shellAll:1
+def4_probe.mjs n=10 seed=1 runs=base name=Y4 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,shellN:4,shellAll:1
+def4_probe.mjs n=20 seed=2 runs=ansCover,coverMulti name=Y1 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2
+def4_probe.mjs n=10 seed=2 runs=base name=Y1 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2
+def4_probe.mjs n=20 seed=2 runs=ansCover,coverMulti name=Y2 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,shellN:5
+def4_probe.mjs n=10 seed=2 runs=base name=Y2 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,shellN:5
+def4_probe.mjs n=20 seed=2 runs=ansCover,coverMulti name=Y3 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,shellN:5,shellAll:1
+def4_probe.mjs n=10 seed=2 runs=base name=Y3 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,shellN:5,shellAll:1
+def4_probe.mjs n=20 seed=2 runs=ansCover,coverMulti name=Y4 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,shellN:4,shellAll:1
+def4_probe.mjs n=10 seed=2 runs=base name=Y4 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,shellN:4,shellAll:1

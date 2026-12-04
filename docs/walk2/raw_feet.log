@@ -1,0 +1,30 @@
+RAWFEET Bouncing_Boxing_Idle.fbx frames=67 fps=30 slide_m=0.329 snaps=0 worst_deg=0.0 knee_jitter=0.454 leg_m=0.889 root_travel_m=0.000
+RAWFEET Bouncing_Fight_Idle_With_Guard_Up.fbx frames=90 fps=30 slide_m=0.039 snaps=0 worst_deg=0.0 knee_jitter=0.220 leg_m=0.889 root_travel_m=0.000
+RAWFEET Boxing_Advancing_Forward.fbx frames=31 fps=30 slide_m=0.402 snaps=1 worst_deg=9.3 knee_jitter=0.943 leg_m=0.889 root_travel_m=0.534
+RAWFEET Boxing_Dodge_Advance.fbx frames=71 fps=30 slide_m=0.824 snaps=3 worst_deg=6.6 knee_jitter=1.210 leg_m=0.889 root_travel_m=0.907
+RAWFEET Boxing_Dodge_Retreat.fbx frames=68 fps=30 slide_m=0.479 snaps=0 worst_deg=0.0 knee_jitter=0.726 leg_m=0.889 root_travel_m=0.514
+RAWFEET Boxing_Idle.fbx frames=67 fps=30 slide_m=0.465 snaps=0 worst_deg=0.0 knee_jitter=0.479 leg_m=0.889 root_travel_m=0.000
+RAWFEET High_Left_Boxing_Pivot.fbx frames=39 fps=30 slide_m=0.282 snaps=0 worst_deg=0.0 knee_jitter=0.956 leg_m=0.889 root_travel_m=0.693
+RAWFEET High_Right_Boxing_Pivot.fbx frames=30 fps=30 slide_m=0.323 snaps=0 worst_deg=0.0 knee_jitter=0.713 leg_m=0.889 root_travel_m=0.549
+RAWFEET Long_Boxing_Step_Backward.fbx frames=26 fps=30 slide_m=0.482 snaps=1 worst_deg=6.6 knee_jitter=0.898 leg_m=0.889 root_travel_m=0.722
+RAWFEET Long_Boxing_Step_Forward.fbx frames=31 fps=30 slide_m=0.396 snaps=11 worst_deg=23.2 knee_jitter=1.635 leg_m=0.889 root_travel_m=1.137
+RAWFEET Long_Left_Boxing_Side_Step.fbx frames=25 fps=30 slide_m=0.412 snaps=1 worst_deg=6.7 knee_jitter=0.834 leg_m=0.889 root_travel_m=0.545
+RAWFEET Long_Right_Boxing_Side_Step.fbx frames=26 fps=30 slide_m=0.137 snaps=4 worst_deg=7.0 knee_jitter=0.823 leg_m=0.889 root_travel_m=0.723
+RAWFEET Low_Left_Boxing_Pivot.fbx frames=39 fps=30 slide_m=0.372 snaps=5 worst_deg=9.0 knee_jitter=0.818 leg_m=0.889 root_travel_m=0.755
+RAWFEET Low_Right_Boxing_Pivot.fbx frames=38 fps=30 slide_m=0.220 snaps=2 worst_deg=11.1 knee_jitter=0.859 leg_m=0.889 root_travel_m=0.725
+RAWFEET Male_Boxing_Idle.fbx frames=110 fps=30 slide_m=0.075 snaps=0 worst_deg=0.0 knee_jitter=0.213 leg_m=0.889 root_travel_m=0.000
+RAWFEET Medium_Boxing_Step_Backward.fbx frames=25 fps=30 slide_m=0.222 snaps=0 worst_deg=0.0 knee_jitter=0.932 leg_m=0.889 root_travel_m=0.624
+RAWFEET Medium_Boxing_Step_Forward.fbx frames=29 fps=30 slide_m=0.108 snaps=4 worst_deg=10.1 knee_jitter=0.974 leg_m=0.889 root_travel_m=0.956
+RAWFEET Medium_Left_Boxing_Side_Step.fbx frames=26 fps=30 slide_m=0.238 snaps=1 worst_deg=6.1 knee_jitter=0.660 leg_m=0.889 root_travel_m=0.387
+RAWFEET Medium_Right_Boxing_Side_Step.fbx frames=26 fps=30 slide_m=0.108 snaps=2 worst_deg=6.4 knee_jitter=0.651 leg_m=0.889 root_travel_m=0.471
+RAWFEET Short_Boxing_Step_Backward.fbx frames=28 fps=30 slide_m=0.141 snaps=0 worst_deg=0.0 knee_jitter=0.907 leg_m=0.889 root_travel_m=0.352
+RAWFEET Short_Boxing_Step_Forward.fbx frames=31 fps=30 slide_m=0.285 snaps=0 worst_deg=0.0 knee_jitter=0.587 leg_m=0.889 root_travel_m=0.570
+RAWFEET Short_Left_Boxing_Side_Step.fbx frames=25 fps=30 slide_m=0.136 snaps=1 worst_deg=6.3 knee_jitter=0.502 leg_m=0.889 root_travel_m=0.223
+RAWFEET Short_Right_Boxing_Side_Step.fbx frames=27 fps=30 slide_m=0.092 snaps=0 worst_deg=0.0 knee_jitter=0.447 leg_m=0.889 root_travel_m=0.272
+RAWFEET Standard Walk.fbx frames=36 fps=30 slide_m=0.123 snaps=3 worst_deg=8.3 knee_jitter=1.565 leg_m=0.889 root_travel_m=1.825
+RAWFEET Walking Forwards.fbx frames=35 fps=30 slide_m=0.110 snaps=7 worst_deg=16.0 knee_jitter=1.448 leg_m=0.889 root_travel_m=1.891
+RAWFEET Walking With A Swagger.fbx frames=32 fps=30 slide_m=0.092 snaps=11 worst_deg=12.5 knee_jitter=1.607 leg_m=0.889 root_travel_m=1.845
+RAWFEET Boxing_Side_Step_Walk.fbx frames=32 fps=30 slide_m=0.115 snaps=1 worst_deg=6.7 knee_jitter=0.464 leg_m=0.889 root_travel_m=0.304
+RAWFEET Boxing_Left_Side_Step_Walk.fbx frames=32 fps=30 slide_m=0.312 snaps=0 worst_deg=0.0 knee_jitter=0.363 leg_m=0.889 root_travel_m=0.190
+RAWFEET Walking Backwards.fbx frames=52 fps=60 slide_m=0.642 snaps=0 worst_deg=0.0 knee_jitter=0.228 leg_m=0.889 root_travel_m=0.597
+RAWFEET wrote 29 clips -> docs/walk2/raw_feet.json

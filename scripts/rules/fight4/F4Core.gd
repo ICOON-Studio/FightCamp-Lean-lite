@@ -93,6 +93,14 @@ static func slip_p(T: Dictionary, f: Dictionary):
 	return D.clampv(T.slip0 + T.slipD * f.a.defence - dull - tired_def(T, f), 5, 95)
 
 
+## KICKFIGHT2 kickIn: the Step in answer's % - under a kick it is a kicking skill (checkD a point of kicking from kbKick)
+static func in_p(G: Dictionary, f: Dictionary):
+	var T: Dictionary = G.T
+	if T.kickIn and G.get("kb", 0) and G.cur and K.is_kick(G.cur.combo[0]):
+		return D.clampv(back_p(T, f) + T.checkD * (f.get("ks", T.kbKick) - T.kbKick), 5, 95)
+	return back_p(T, f)
+
+
 static func back_p(T: Dictionary, f: Dictionary):
 	if f.get("legsMax", 0):   # KICKFIGHT1: hurt legs step slower (never under stepFloor)
 		return D.clampv(T.back0 + T.backS * f.a.speed - (T.legStep if K.hurt_legs(T, f) else 0), T.stepFloor, 95)
@@ -136,7 +144,9 @@ static func feint_price(T: Dictionary, id: String):
 
 
 static func seen_key(id: String) -> String:
-	if D.TUNE.kickHide and D.CARDS[id].line == "kick":   # KICKFIGHT1: a kick shows only KICK
+	if D.TUNE.kickHide and D.CARDS[id].line == "kick":   # KICKFIGHT1: a kick shows only KICK (KICKFIGHT2: and its height)
+		if D.TUNE.kickHeight:
+			return "kick:high" if K.kick_high(id) else "kick:low"
 		return "kick:kick"
 	return D.CARDS[id].zone + ":" + D.CARDS[id].line
 
@@ -233,6 +243,8 @@ static func odds(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> Dic
 		_add(hp, "his legs are hurt", -T.legHit if K.hurt_legs(T, f) else 0)
 		if id == "bodyk" and a and a.t == "block" and a.get("zone", "") == "head":
 			_add(hp, "his hands are high", T.bodyKickHigh)
+	var leg_w: bool = bool(f.get("legsMax", 0)) and c.w == 3 and c.line != "kick" and K.hurt_legs(T, f)   # KICKFIGHT2: hurt legs, no base for a heavy punch
+	_add(hp, "his legs are gone", -T.legPunchHit if leg_w else 0)
 	var red: bool = bool(T.redDmg or T.redHit) and f.style == "press" and hurt_head(T, f)
 	_add(hp, "seeing red", -T.redHit if red else 0)
 	_add(cp, c.n, c.crit)
@@ -250,10 +262,12 @@ static func odds(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> Dic
 	_add(cp, "the lead holds", T.leadCrit * f.leadStreak if T.leadCrit and f.leadStreak else 0)
 	_add(cp, "he is punching", T.cTrade if a and a.t == "trade" else 0)
 	_add(cp, "guard broken", T.cBroken if o.broken else 0)
-	var wrong: bool = a != null and ((a.t == "slip" and c.line == "hook") or (a.t == "roll" and c.line == "straight"))
+	var wrong: bool = a != null and ((a.t == "slip" and c.line == "hook") or (a.t == "roll" and c.line == "straight") or (bool(T.inPrice) and a.get("failed", "") == "in" and c.line == "kick"))   # KICKFIGHT2 inPrice
 	_add(cp, "body work", T.pBodyCrit if T.pBodyCrit and f.style == "press" and c.zone == "body" and not c.get("kb", 0) else 0)   # IRON1
 	_add(cp, "he moved into it", T.cWrong if wrong else 0)
 	_add(cp, "the press", T.cPress if ctx.get("press", 0) else 0)
+	var plum: bool = id == "knee" and bool(T.kneeCrit or T.kneeDmg) and (on_ropes(G, 1 - k) or (a != null and a.get("failed", "") == "clinch"))   # KICKFIGHT2: the knee from the hold or on the ropes
+	_add(cp, "the knee on the ropes" if on_ropes(G, 1 - k) else "the knee from the hold", T.kneeCrit if plum else 0)
 	var hs = 0
 	for p in hp:
 		hs += p[1]
@@ -263,12 +277,12 @@ static func odds(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> Dic
 	var hit = D.clampv(hs, 5, 95)
 	var jam: bool = c.line == "kick" and d < K.min_reach(c)   # KICKFIGHT1: a kick inside its range is jammed
 	var crit = 0 if jam else D.clampv(cs, 0, min(60, hit))
-	var dmg = (D.jround(dmg_of(f, c) * (1 + T.redDmg / 100.0)) if red and T.redDmg else dmg_of(f, c)) + (T.wrongDmg if wrong else 0)
+	var dmg = (D.jround(dmg_of(f, c) * (1 + T.redDmg / 100.0)) if red and T.redDmg else dmg_of(f, c)) + (T.wrongDmg if wrong else 0) - (T.legPunchDmg if leg_w else 0) + (T.kneeDmg if plum else 0)
 	var crit_dmg: int = D.jround(dmg * (D.CRIT_MUL[c.w] + 0.05 * (f.a.power - 5)))
 	var stop = 0
 	var how: String = ""
-	if a and not o.broken and ((a.t == "block" and (a.get("zone", "") == c.zone or (c.zone == "legs" and a.get("zone", "") == "body"))) or a.t == "cover"):
-		stop = D.clampv((K.check_p(T, o) if c.zone == "legs" else block_p(T, o)) - (T.coverPen if a.t == "cover" else 0) - T.blockW * (c.w - 1) - (T.guardW * (c.w - 1) + T.guardFade * max(0, (cur.combo.size() if cur else 1) - 1) if a.get("lead", 0) else 0), 5, 95)
+	if a and not o.broken and ((a.t == "block" and (K.kick_covered(id, a) if T.kickHeight and c.line == "kick" else (a.get("zone", "") == c.zone or (c.zone == "legs" and a.get("zone", "") == "body")))) or a.t == "cover"):
+		stop = D.clampv((K.check_p(T, o) if c.zone == "legs" else block_p(T, o)) - (T.coverPen if a.t == "cover" else 0) - T.blockW * (c.w - 1) - (T.kickBlock + T.checkD * (T.kbKick - o.ks) if T.kickHeight and T.kickBlock and a.t == "block" and c.line == "kick" and c.zone != "legs" else 0) - (T.guardW * (c.w - 1) + T.guardFade * max(0, (cur.combo.size() if cur else 1) - 1) if a.get("lead", 0) else 0), 5, 95)
 		how = "checked" if c.zone == "legs" else "blocked"
 	elif a and ((a.t == "slip" and c.line == "straight") or (a.t == "roll" and (c.line == "hook" or id == "headk"))):
 		var fp = cur.get("feintPen", 0) if cur and k == cur.k else 0
@@ -400,7 +414,7 @@ static func plan_legal(G: Dictionary, plan: Dictionary) -> bool:
 			return false
 	elif nm > (1 if mv[0].size() else 0) or nm > 1:
 		return false
-	if G.get("kb", 0) and not K.plan_ok(T, f, c, nm):
+	if G.get("kb", 0) and not K.plan_ok(T, f, c, nm, fi if feint and T.kickHeight else -1):
 		return false
 	var d: int = dist(G)
 	var room: int = G.x[0] if k == 0 else D.RING - 1 - G.x[1]

@@ -237,7 +237,7 @@ func live() -> void:
 	V = {"d": C.dist(G), "lead": G.lead, "r": G.round, "x": G.ex + 1, "score": G.score.duplicate(), "rd": G.roundDealt.duplicate(), "kds": G.kds.duplicate()}
 	S = []
 	for f in G.f:
-		S.append([f.head, f.body, f.st, f.gm])
+		S.append([f.head, f.body, f.st, f.gm, f.legs] if f.get("legsMax", 0) else [f.head, f.body, f.st, f.gm])   # KICKFIGHT2: the LEGS badge reads s[4], as the log snapshots do
 
 
 # ---- the bout ----

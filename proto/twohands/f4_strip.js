@@ -26,10 +26,12 @@ export function pairTiles(beats, pics, keyOf, names) {
 /* the holo figure: OUR HOLO (HOLOFIX1, owner: "fix the holo everywhere"): the muscle picture (f4_holo.js holoFig, ~132 px), the
    part he is hurt in lit red through its mask, a fresh hit (cH / cB: what this exchange just took) flashes that part white; the
    numbers stay in the two rings beside it. No drawn figure, no blur. sex: 'f' for a woman (holo_f). */
-export function holoC(k, col, head, hmax, body, bmax, hurtH, hurtB, cH = 0, cB = 0, sex = 'm') {
-  const fig = holoFig({ sex, h: 132, cls: 'fig', lit: { head: hurtH ? 'red' : '', body: hurtB ? 'red' : '' }, flash: cH ? 'head' : cB ? 'body' : '' });
+/* KICKFIGHT2 (S597): lg = { v, max, hurt, more } in a kickboxing bout - a third ring, LEGS, under BODY (the legs of our holo lit red when
+   hurt; nothing redrawn), "1 MORE" under it when one more low kick hurts them. */
+export function holoC(k, col, head, hmax, body, bmax, hurtH, hurtB, cH = 0, cB = 0, sex = 'm', lg = null) {
+  const fig = holoFig({ sex, h: 132, cls: 'fig', lit: { head: hurtH ? 'red' : '', body: hurtB ? 'red' : '', legs: lg && lg.hurt ? 'red' : lg && lg.more ? 'amber' : '' }, flash: cH ? 'head' : cB ? 'body' : '' });
   const ring = (cls, v, max, hurt, c, tip) => { const f = Math.max(0, Math.min(1, v / max)), r = 21, L = 2 * Math.PI * r;
     return '<div class="rg ' + cls + (hurt ? ' hurt' : '') + '"><svg viewBox="0 0 50 50" width="50" height="50"><circle cx="25" cy="25" r="' + r + '" fill="#05070cd9" stroke="#ffffff26" stroke-width="5"/>'
       + '<circle cx="25" cy="25" r="' + r + '" fill="none" stroke="' + (hurt ? '#ff4d4d' : c) + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + (L * f).toFixed(1) + ' ' + L.toFixed(1) + '" transform="rotate(-90 25 25)"/></svg><b>' + v + '</b><i>' + tip + '</i></div>'; };
-  return fig + ring('rh', head, hmax, hurtH, col, 'HEAD') + ring('rb', body, bmax, hurtB, col, 'BODY');
+  return fig + ring('rh', head, hmax, hurtH, col, 'HEAD') + ring('rb', body, bmax, hurtB, col, 'BODY') + (lg ? ring('rl' + (lg.more && !lg.hurt ? ' more' : ''), Math.max(0, lg.v), lg.max, lg.hurt, col, lg.hurt ? 'HURT' : lg.more ? '1 MORE' : 'LEGS') : '');
 }

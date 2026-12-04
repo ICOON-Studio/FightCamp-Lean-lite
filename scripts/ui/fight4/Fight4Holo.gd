@@ -80,38 +80,42 @@ func build(side: int) -> void:
 	# HOLOFIX1 (S597, owner: "fix the holo everywhere"): OUR holo figure is drawn again - HUDC6's flat two-zone body was a brief
 	# error (his muscle holo is his ruling since S353)
 	for part in ["HEAD", "BODY"]:
-		var zone := Control.new()   # the part itself on the holo: the same help as its number
-		zone.name = part.capitalize() + "Zone"
-		zone.mouse_filter = Control.MOUSE_FILTER_STOP
-		zone.set_meta("part", part)
-		add_child(zone)
-		var sz := Vector2(HEAD_D, HEAD_D) if part == "HEAD" else BODY_SZ
-		var row := Panel.new()   # the badge ON the part
-		row.name = part.capitalize()
-		row.size = sz
-		row.pivot_offset = Vector2(sz.x * 0.5, 0.0) if part == "HEAD" else sz * 0.5   # the head badge sits at the frame's top edge: it swells downward (IRON1: the swell poked 0.9 px over the top)
-		row.mouse_filter = Control.MOUSE_FILTER_STOP
-		row.set_meta("part", part)
-		add_child(row)
-		var num := Kit.put(row, "", 22, Kit.TXT, Rect2(-4, 3, sz.x + 8, sz.y * 0.58), HORIZONTAL_ALIGNMENT_CENTER, "slant")
-		num.clip_text = false
-		num.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
-		var word := Kit.put(row, "", 14, Kit.CAP, Rect2(0, sz.y * 0.55, sz.x, sz.y * 0.4), HORIZONTAL_ALIGNMENT_CENTER)   # HUDC3 item 6: badges 60 px (from 54), three digits clear of the rim
-		# HUDC4 (critic 3 item 8: "a tiny HEAD over the top ring and BODY over the bottom ring (10-11 px, grey)"; the rings touch, so BODY sits under its
-		# ring, over the plate's stripe): under Kit's
-		# 14 px floor on purpose - a tag, not a sentence
-		var tag := Label.new()
-		tag.name = "Tag"
-		tag.text = part
-		tag.add_theme_font_override("font", Kit.font_of("bold"))
-		tag.add_theme_font_size_override("font_size", TAG_PX)
-		tag.add_theme_color_override("font_color", Kit.DIM)
-		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		tag.position = Vector2(0, -TAG_PX - 2.0) if part == "HEAD" else Vector2(0, sz.y)   # BODY under its ring: the two rings touch
-		tag.size = Vector2(sz.x, TAG_PX + 2.0)
-		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(tag)
-		rows[part] = {"row": row, "word": word, "num": num, "zone": zone, "v": -1.0, "m": 0.0, "hurt": false}
+		_make_row(part, Vector2(HEAD_D, HEAD_D) if part == "HEAD" else BODY_SZ)
+
+
+## one badge and its hover zone (HEAD / BODY at build; LEGS in a kickboxing bout, KICKFIGHT2)
+func _make_row(part: String, sz: Vector2) -> void:
+	var zone := Control.new()   # the part itself on the holo: the same help as its number
+	zone.name = part.capitalize() + "Zone"
+	zone.mouse_filter = Control.MOUSE_FILTER_STOP
+	zone.set_meta("part", part)
+	add_child(zone)
+	var row := Panel.new()   # the badge ON the part
+	row.name = part.capitalize()
+	row.size = sz
+	row.pivot_offset = Vector2(sz.x * 0.5, 0.0) if part == "HEAD" else sz * 0.5   # the head badge sits at the frame's top edge: it swells downward (IRON1: the swell poked 0.9 px over the top)
+	row.mouse_filter = Control.MOUSE_FILTER_STOP
+	row.set_meta("part", part)
+	add_child(row)
+	var num := Kit.put(row, "", 22, Kit.TXT, Rect2(-4, 3, sz.x + 8, sz.y * 0.58), HORIZONTAL_ALIGNMENT_CENTER, "slant")
+	num.clip_text = false
+	num.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	var word := Kit.put(row, "", 14, Kit.CAP, Rect2(0, sz.y * 0.55, sz.x, sz.y * 0.4), HORIZONTAL_ALIGNMENT_CENTER)   # HUDC3 item 6: badges 60 px (from 54), three digits clear of the rim
+	# HUDC4 (critic 3 item 8: "a tiny HEAD over the top ring and BODY over the bottom ring (10-11 px, grey)"; the rings touch, so BODY sits under its
+	# ring, over the plate's stripe): under Kit's
+	# 14 px floor on purpose - a tag, not a sentence
+	var tag := Label.new()
+	tag.name = "Tag"
+	tag.text = part
+	tag.add_theme_font_override("font", Kit.font_of("bold"))
+	tag.add_theme_font_size_override("font_size", TAG_PX)
+	tag.add_theme_color_override("font_color", Kit.DIM)
+	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tag.position = Vector2(0, -TAG_PX - 2.0) if part == "HEAD" else Vector2(0, sz.y)   # BODY under its ring: the two rings touch
+	tag.size = Vector2(sz.x, TAG_PX + 2.0)
+	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(tag)
+	rows[part] = {"row": row, "word": word, "num": num, "zone": zone, "v": -1.0, "m": 0.0, "hurt": false}
 
 
 ## the holo for this bout's boxers: the women's figure in a women's bout (Fight4Set.women), the men's otherwise
@@ -163,6 +167,8 @@ func _part_boxes(baked: Dictionary) -> void:
 	if br.position.y < hr.position.y + hr.size.y + 4.0:
 		br.position.y = minf(hr.position.y + hr.size.y + 4.0, PLATE.size.y - 4.0 - br.size.y)
 		lines.BODY = br.position + br.size * 0.5
+	if kb3:
+		_kb3_layout()
 
 
 ## the figure's top left in this plate's coordinates
@@ -190,6 +196,53 @@ func show_numbers(head, head_max, body, body_max, hurt: float, head_tip: String,
 	fig.set_track({"core": 100.0 * (1.0 - clampf(maxf(0.0, float(body)) / maxf(1.0, float(body_max)), 0.0, 1.0))})
 
 
+## KICKFIGHT2 (S597, critics A 5 / B 1 of KICKFIGHT1: "a LEGS ring on both HUDs"): in a kickboxing bout a third badge, LEGS, under
+## BODY - the three at KB_D each (the plate is 150 high), the part's name inside the badge in place of "/ max" (the max is on the
+## hover), HURT or 1 MORE when one more low kick hurts them. Our holo's own legs mask carries what is gone (set_track "legs");
+## nothing is redrawn. A boxing bout never calls it: the two 60 px badges stay as they were.
+const KB_D := 44.0
+var kb3 := false
+
+
+func show_legs(v, m, hurt_now: bool, more: bool, tip: String) -> void:
+	if not kb3:
+		kb3 = true
+		_make_row("LEGS", Vector2(KB_D, KB_D))
+		for part in ["HEAD", "BODY", "LEGS"]:
+			var row: Control = rows[part].row
+			row.size = Vector2(KB_D, KB_D)
+			row.pivot_offset = row.size * 0.5
+			(rows[part].num as Label).add_theme_font_size_override("font_size", 17)
+			(rows[part].num as Label).size = Vector2(KB_D + 8, KB_D * 0.56)
+			(rows[part].word as Label).position = Vector2(0, KB_D * 0.56)
+			(rows[part].word as Label).size = Vector2(KB_D, KB_D * 0.4)
+			(rows[part].word as Label).add_theme_font_size_override("font_size", 10)
+			row.get_node("Tag").visible = false
+		_kb3_layout()
+	_part("LEGS", float(v), float(m), 0.5, tip, v)
+	var r: Dictionary = rows.LEGS
+	r.hurt = hurt_now
+	(r.row as Panel).add_theme_stylebox_override("panel", Kit.style(Color("#d8323f") if hurt_now else (Color("#5a3a10") if more else BADGE), Color.WHITE, 3, 2))
+	for part in ["HEAD", "BODY", "LEGS"]:
+		(rows[part].word as Label).text = part
+	(r.word as Label).text = "HURT" if hurt_now else ("1 MORE" if more else "LEGS")
+	(r.word as Label).add_theme_color_override("font_color", Color.WHITE if hurt_now or more else Kit.DIM)
+	fig.set_track({"core": float(fig.get("_track").get("core", 0.0)) if fig.get("_track") is Dictionary else 0.0, "legs": 100.0 if hurt_now else 100.0 * (1.0 - clampf(maxf(0.0, float(v)) / maxf(1.0, float(m)), 0.0, 1.0))})
+
+
+func _kb3_layout() -> void:
+	var bx := clip.position.x - BADGE_GAP - KB_D if right else clip.position.x + FIG_W + BADGE_GAP
+	var y := 4.0
+	for part in ["HEAD", "BODY", "LEGS"]:
+		var row: Control = rows[part].row
+		row.position = Vector2(bx, y)
+		lines[part] = row.position + row.size * 0.5
+		y += KB_D + 4.0
+	var lz: Control = rows.LEGS.zone
+	lz.position = Vector2(clip.position.x, clip.position.y + CLIP_H * 0.62)
+	lz.size = Vector2(FIG_W, CLIP_H * 0.38)
+
+
 ## what is left -> the BodyFigure 0..100 place value: the HURT band (BodyMap.HURT) starts where the rules' hurt line is
 static func glow(v: float, m: float, hurt: float) -> float:
 	var p := clampf(maxf(0.0, v) / maxf(1.0, m), 0.0, 1.0)
@@ -211,7 +264,7 @@ func _part(part: String, v: float, m: float, hurt: float, tip: String, raw) -> v
 	var row: Panel = r.row
 	var st := Kit.style(Color("#d8323f") if low else (Color("#5a3a10") if worn else BADGE), Color.WHITE, 3, 2)   # HUDC6 item 10: flat white-edged boxes, not rings
 	row.add_theme_stylebox_override("panel", st)
-	(r.word as Label).text = "/ " + D.num(m)
+	(r.word as Label).text = part if kb3 else "/ " + D.num(m)
 	(r.word as Label).add_theme_color_override("font_color", Color.WHITE if low else Kit.DIM)
 	var final := words(raw, m)
 	num.set_meta("target", final)
@@ -228,7 +281,7 @@ func _part(part: String, v: float, m: float, hurt: float, tip: String, raw) -> v
 		return
 	# damage: the number runs down, the part flashes, the badge swells once
 	pulses += 1
-	for p in (["head"] if part == "HEAD" else ["left_ribs", "right_ribs"]):
+	for p in (["head"] if part == "HEAD" else ([] if part == "LEGS" else ["left_ribs", "right_ribs"])):
 		fig.hit(p, "")
 	var tw := num.create_tween()
 	tw.tween_method(func(x: float): num.text = D.num(int(round(maxf(0.0, x)))), was, maxf(0.0, v), TWEEN_S)

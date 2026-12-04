@@ -10,6 +10,7 @@ const Hand := preload("res://scripts/ui/fight4/Fight4Hand.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const C := preload("res://scripts/rules/fight4/F4Core.gd")
 const K := preload("res://scripts/rules/fight4/F4Corner.gd")
+const AK := preload("res://scripts/ui/fight4/Fight4AnswerKick.gd")   # KICKFIGHT2: the hidden kick, masked
 
 const SLOT := Vector2(118, 136)
 const SHORT := {"Left Hook": "Hook", "Right Hook": "R. Hook", "Check Hook": "Check", "Left Body Hook": "Body Hook", "Stiff Jab": "Stiff", "Body Cross": "B. Cross"}
@@ -38,7 +39,9 @@ func coming(left: Control, title: String, small: String, col: Color) -> void:
 	for i in cur.combo.size():
 		var id: String = cur.combo[i]
 		var node: Control
-		if i < shown:
+		if i == 0 and AK.hidden(G):   # KICKFIGHT2 (critic A 1): never the kick's name or its true odds - its height and the average
+			node = Kit.slot({"art": "", "n": 1, "name": "KICK - " + AK.mask(G).word, "sub": AK.sub(G, C.dist_at(G, 0)), "col": Kit.HIM, "tip": AK.tip(G, C.dist_at(G, 0))}, sz)
+		elif i < shown:
 			var od: Dictionary = C.odds(G, 1, id, {})
 			var c: Dictionary = D.CARDS[id]
 			var fk: bool = i == 0 and cur.get("feintDone", 0)
@@ -56,6 +59,9 @@ func coming(left: Control, title: String, small: String, col: Color) -> void:
 			feet.append("steps %s after punch %d" % ["in" if x == "in" else "back", g])
 	if feet.size():
 		Kit.put(left, "HIS FEET: " + ", ".join(feet), 14, Kit.GRN, Rect2(12, y, 440, 22))
+		y += 26
+	if AK.hidden(G):   # KICKFIGHT2: his kick habits from this range - the read
+		Kit.put(left, AK.habits(G, C.dist_at(G, 0)), 14, Kit.GOLD, Rect2(12, y, 440, 22))
 		y += 26
 	if cur.get("guard", 0):
 		Kit.put(left, "GUARD UP: your Trade is stopped %d%%" % maxi(5, int(C.block_p(G.T, G.f[1])) - int(G.T.coverPen)), 14, Kit.GRN, Rect2(12, y, 440, 22))
@@ -76,42 +82,56 @@ func draw_answer(left: Control, hand: Control) -> void:
 	var f: Dictionary = G.f[0]
 	var o: Dictionary = G.f[1]
 	var A: Array = C.answers(G)
-	var first: Dictionary = D.CARDS[cur.combo[0]]
+	var hk: bool = AK.hidden(G)   # KICKFIGHT2: a hidden kick - the mask, never CARDS[combo[0]]
+	var first: Dictionary = AK.mask(G) if hk else D.CARDS[cur.combo[0]]
 	var n: int = cur.combo.size()
 	var d: int = C.dist(G)
-	var od1: Dictionary = C.odds(G, 1, cur.combo[0], {})
+	var od1: Dictionary = AK.avg(G, C.dist_at(G, 0)) if hk else C.odds(G, 1, cur.combo[0], {})
 	var more := (" and that %d more follow%s" % [n - 1, "" if n > 2 else "s"]) if n > 1 else ". It is the only one"
 	coming(left, str(o.n).to_upper() + " THROWS", "You see his first punch%s." % more, Kit.HIM)
 	Kit.put(hand, "YOUR MOVE - pick one card. Every number is against this combination, from where you stand (%s)." % D.RANGE_N[mini(4, d)], 20, Color.WHITE, Rect2(0, 0, 1400, 26))   # HUDC6 item 8: 20 px white
 	var cards: Array = []
-	var bp: int = int(C.block_p(T, f))
+	var bp: int = AK.block_pct(G) if hk else int(C.block_p(T, f))
 	var sp: int = int(C.slip_p(T, f))
-	var bz := "body" if first.zone == "body" else "head"
+	var bz := "body" if first.zone == "body" or (hk and not first.high) else "head"
 	var blk := _has(A, "block")
 	var bh := {"t": "block", "zone": "head"}
 	var bl := {"t": "block", "zone": "body"}
 	cards.append({"art": "blocklow" if bz == "body" else "blockhigh", "cost": 1, "name": "Block", "kind": "SAFE", "kind_col": Kit.GRN,
-		"big": "%d%%" % bp, "big_col": Kit.GRN, "small": "each punch to that target stopped", "off": blk.is_empty(),
-		"line": "no stamina or no guard" if blk.is_empty() else "guard %s - his %s takes %s" % [D.num(f.gm), first.n, D.num(D.CHIP[first.w])], "line_col": Kit.RED if blk.is_empty() else Kit.DIM,
-		"tip": "# Block - %d%%\nSTOPS|each punch to the covered target, %d%% each\nSTOP THEM ALL|you lead\nWEARS YOUR GUARD|1 light, 2 medium, 4 heavy\nYOUR GUARD|%s now\nTHE OTHER TARGET|comes through\nCOSTS|1 stamina" % [bp, bp, D.num(f.gm)],
+		"big": "%d%%" % bp, "big_col": Kit.GRN, "small": ("checks a LOW kick - his shin pays %s" % D.num(T.checkBack) if not first.high else "blocks a HIGH kick") if hk else "each punch to that target stopped", "off": blk.is_empty(),
+		"line": "no stamina or no guard" if blk.is_empty() else ("+ BLOCK %s answers a %s kick" % ["HIGH" if first.high else "LOW", first.word] if hk else "guard %s - his %s takes %s" % [D.num(f.gm), first.n, D.num(D.CHIP[first.w])]), "line_col": Kit.RED if blk.is_empty() else (Kit.GRN if hk else Kit.DIM),
+		"tip": "# Block - %d%%\nSTOPS|each punch to the covered target, %d%% each\nSTOP THEM ALL|you lead\nWEARS YOUR GUARD|1 light, 2 medium, 4 heavy\nYOUR GUARD|%s now\nTHE OTHER TARGET|comes through\nCOSTS|1 stamina" % [bp, bp, D.num(f.gm)] + ("\n" + AK.rows(G) if G.get("kb", 0) else ""),
 		"cb": scr.answer_done.bind(bl if bz == "body" else bh),
 		"subs": [["Block high", bz == "head", "# Block high\nCOVERS|the head\nHIS %s|goes to the %s" % [first.n.to_upper(), first.zone], scr.answer_done.bind(bh)], ["Block low", bz == "body", "# Block low\nCOVERS|the body\nHIS %s|goes to the %s" % [first.n.to_upper(), first.zone], scr.answer_done.bind(bl)]]})
 	var sl := _has(A, "slip")
-	var sr := "roll" if first.line == "hook" else "slip"
+	var sr := "roll" if first.line == "hook" or (hk and first.high) else "slip"
 	cards.append({"art": sr, "cost": sl.get("cost", C.slip_cost(T, f)), "name": "Slip / Roll", "kind": "RISKY - TAKES THE LEAD", "kind_col": Kit.GOLD,
 		"big": "%d%%" % sp, "big_col": Kit.GOLD, "small": "he misses: you lead and counter", "off": sl.is_empty(),
-		"line": "no stamina" if sl.is_empty() else ("- his %s cannot be slipped" % first.n if first.line == "up" else "+ works on his %s" % first.n),
-		"line_col": Kit.RED if sl.is_empty() or first.line == "up" else Kit.GRN,
+		"line": "no stamina" if sl.is_empty() else ("- a kick: only a Roll ducks the Head Kick" if first.line == "kick" else ("- his %s cannot be slipped" % first.n if first.line == "up" else "+ works on his %s" % first.n)),   # KICKFIGHT2 (critic A): never "+ works" on a kick
+		"line_col": Kit.RED if sl.is_empty() or first.line == "up" or first.line == "kick" else Kit.GRN,
 		"tip": "# Slip / Roll - %d%%\nSLIP BEATS|straight punches (jab, cross)\nROLL BEATS|hooks and the overhand\nIF HE MISSES|his combination is over, you lead and counter\n  your counter crit|+%s\nTHE WRONG KIND|you move into it\n  his damage|+%s\n  his crit|+%s\nUPPERCUT|cannot be slipped or rolled|red\nCOSTS|%s stamina" % [sp, D.num(T.cCounter), D.num(T.wrongDmg), D.num(T.cWrong), D.num(sl.get("cost", C.slip_cost(T, f)))],
 		"cb": scr.answer_done.bind({"t": sr}),
 		"subs": [["Slip", sr == "slip", "# Slip\nBEATS|straight punches (jab, cross)", scr.answer_done.bind({"t": "slip"})], ["Roll", sr == "roll", "# Roll\nBEATS|hooks and the overhand", scr.answer_done.bind({"t": "roll"})]]})
 	var bk := _has(A, "back")
-	var far := not C.reaches(o, first, d + 1)
+	var far: bool = (not bool(first.high)) if hk else not C.reaches(o, first, d + 1)
+	var sin := _has(A, "in")   # KICKFIGHT2 (critic A 2): the Step in card the web has
 	cards.append({"art": "back", "cost": 1, "name": "Step back", "kind": "RESET", "kind_col": Kit.BLUE, "big": "%s%%" % D.num(C.back_p(T, f)), "big_col": Kit.BLUE,
 		"small": "a tile further, to %s" % D.RANGE_N[mini(4, d + 1)], "off": bk.is_empty(),
 		"line": ("the ropes are behind you" if C.on_ropes(G, 0) else "no stamina") if bk.is_empty() else ("+ his %s falls short" % first.n if far else "- his %s still reaches" % first.n),
 		"line_col": Kit.RED if bk.is_empty() or not far else Kit.GRN, "cb": scr.answer_done.bind({"t": "back"}),
 		"tip": "# Step back - %s%%\nMOVES YOU|a tile further, to %s\nIF IT FAILS|no defence|red\nTHE ROPES|%d tiles behind you\nCOSTS|1 stamina" % [D.num(C.back_p(T, f)), D.RANGE_N[mini(4, d + 1)] if d + 1 < 4 else "out of reach", int(G.x[0])]})
+	if sin.size() and first.line == "kick":   # one card, two moves (fight4.html "Step back / in"): Step in first against a kick
+		var c0: Dictionary = cards[cards.size() - 1]
+		c0.name = "Step in / back"
+		c0.big = "%s%%" % D.num(C.in_p(G, f))
+		c0.small = "IN: jams any kick at Mid, light counter"
+		c0.line = "- caught stepping in: it lands clean"
+		c0.line_col = Kit.RED
+		c0.cb = scr.answer_done.bind({"t": "in"})
+		c0.tip = "# Step in - %s%%\nA KICK INSIDE ITS RANGE|JAMMED: no damage, you may counter (a light punch)\nCAUGHT STEPPING IN|he moved into it: crit +%s, damage +%s|red\nCOSTS|1 stamina" % [D.num(C.in_p(G, f)), D.num(T.cWrong), D.num(T.wrongDmg)] + "\n" + AK.rows(G)
+		c0.subs = [["Step in", true, "# Step in\nJAMS|any kick at Mid\nCAUGHT|it lands clean, +crit +damage", scr.answer_done.bind({"t": "in"})]]
+		if bk.size():
+			c0.subs.append(["Step back", false, "# Step back\n%s" % ("THE LOW KICK|falls short" if hk else "MOVES YOU|a tile further"), scr.answer_done.bind({"t": "back"})])
 	var tr: Array = []
 	for a in A:
 		if a.t == "trade":

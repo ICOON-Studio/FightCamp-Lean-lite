@@ -316,8 +316,8 @@ function analyst(N, X) {
   if (kind === 'slip') { const roll = c.line === 'hook', p = pctOf(kl.t, /his (?:slip|roll) (\d+)%/);
     return R(`${Who(N, B)} ${roll ? 'rolled' : 'slipped'} - a ${roll ? 'roll beats hooks' : 'slip beats straight punches'}, and ${whose(N, A)} ${c.n} is ${roll ? 'a hook' : 'straight'}.`, null, tip, readOf(N, B, ans[B]) || (p ? `It works ${p}% of the time.` : '')); }
   if (kind === 'block' && X.gb) return R(`${Whose(N, X.gb.k)} ${PN(X.gb.id, C)} hit the block so hard it broke ${whose(N, 1 - X.gb.k)} guard - heavy punches into a guard wear it down.`);
-  if (kind === 'block') { const zs = [...new Set(P.filter((l) => l.k === A).map((l) => C[l.id].zone))], p = pctOf(kl.t, /his block (\d+)%/);
-    return R(`${Who(N, B)} blocked ${zs.length === 1 && zs[0] === 'body' ? 'low' : 'high'} and ${whose(N, A)} punches went ${zs.length === 1 ? (zs[0] === 'body' ? 'to the body' : 'to the head') : 'where the gloves were'} - right into the block.`, null, tip, readOf(N, B, ans[B]) || (p ? `It stops ${p}% of each.` : '')); }
+  if (kind === 'block') { const zs = [...new Set(P.filter((l) => l.k === A).map((l) => C[l.id].zone))], p = pctOf(kl.t, /his block (\d+)%/), sw = P.some((l) => l.k === A && C[l.id].kb) ? 'strikes' : 'punches';   /* KICKFIGHT2 (critic A 11): a kick or a knee is a strike */
+    return R(`${Who(N, B)} blocked ${zs.length === 1 && zs[0] !== 'head' ? 'low' : 'high'} and ${whose(N, A)} ${sw} went ${zs.length === 1 ? (zs[0] === 'body' ? 'to the body' : zs[0] === 'legs' ? 'to the legs' : 'to the head') : 'where the gloves were'} - right into the block.`, null, tip, readOf(N, B, ans[B]) || (p ? `It stops ${p}% of each.` : '')); }
   if (kind === 'short') { const sb = L.find((l) => l.step === 'back' && l.k === o);
     return R(sb ? `${Who(N, o)} stepped back to ${RANGE[Math.min(4, sb.d)]} - the ${c.n} could not reach.` : `${RANGE[Math.min(4, kl.d)]} is too far for the ${c.n}.`); }
   if (kind === 'miss') { const sb = L.find((l) => l.step === 'back' && l.k === o); if (sb) return R(`${Who(N, o)} stepped back to ${RANGE[Math.min(4, sb.d)]} - the ${c.n} lost its reach and missed.`);
@@ -346,7 +346,7 @@ function roundBook(N, X, p) {
   const sc = kd ? 10 : kind === 'crit' ? 6 : P.some((l) => / is HURT/.test(l.t)) ? 5 : kind === 'feint' ? 4 : kind === 'stop' || kind === 'counter' ? 3 : dmg >= 15 ? 2 : 0;
   const kl = X.kl, pn = kl ? PN(kl.id, N.CARDS) : '', ws = kl ? whose(N, kl.k) : '', tw = kl ? who(N, 1 - kl.k) : '';
   const tt = kd ? `${ws} ${pn} put ${tw} down` : kind === 'crit' ? `${ws} ${pn} crit, −${kl.dmg}` : P.some((l) => / is HURT/.test(l.t)) && kl ? `${ws} ${pn} hurt ${tw}` : kind === 'feint' ? `${ws} feint opened up the ${pn}`
-    : kind === 'stop' ? `${ws} ${pn} stopped the combination` : kind === 'counter' ? `${ws} counter ${pn}` : `${P.filter(land).length} punches landed, −${dmg}`;
+    : kind === 'stop' ? `${ws} ${pn} stopped the combination` : kind === 'counter' ? `${ws} counter ${pn}` : `${P.filter(land).length} ${P.some((l) => land(l) && N.CARDS[l.id] && N.CARDS[l.id].kb) ? 'strikes' : 'punches'} landed, −${dmg}`;
   if (sc) N.tp.push({ x, s: sc + dmg / 100, k: kl ? kl.k : X.A, t: cap(tt) });
   for (const l of P) if (land(l)) R.cnt[l.k]++;
   for (const l of P) if (l.k === me) { if (land(l)) R.mine.landed[l.id] = (R.mine.landed[l.id] || 0) + 1; else if (l.res === 'slipped') R.mine[N.CARDS[l.id].line === 'hook' ? 'rolled' : 'slipped']++; else if (l.res === 'blocked') R.mine.blocked++; else if (l.res === 'short') R.mine.short++; }

@@ -444,9 +444,10 @@ static func analyst(N: Dictionary, X: Dictionary) -> Dictionary:
 			if l.k == A and not zs.has(W.card(N, l.id).zone):
 				zs.append(W.card(N, l.id).zone)
 		var p = pct_of(kl.get("t"), "his block (\\d+)%")
-		var went: String = ("to the body" if zs[0] == "body" else "to the head") if zs.size() == 1 else "where the gloves were"
+		var went: String = ("to the body" if zs[0] == "body" else ("to the legs" if zs[0] == "legs" else "to the head")) if zs.size() == 1 else "where the gloves were"
 		var rd: String = read_of(N, B, X.ans.get(B))
-		return _r("%s blocked %s and %s punches went %s - right into the block." % [W.Who(N, B), "low" if zs.size() == 1 and zs[0] == "body" else "high", W.whose(N, A), went], null, tip, rd if rd != "" else ("It stops %d%% of each." % p if W.jt(p) else ""))
+		var sw := "strikes" if P.any(func(l): return l.k == A and W.card(N, l.id).get("kb", 0)) else "punches"   # KICKFIGHT2 (critic A 11): a kick or a knee is a strike
+		return _r("%s blocked %s and %s %s went %s - right into the block." % [W.Who(N, B), "low" if zs.size() == 1 and zs[0] != "head" else "high", W.whose(N, A), sw, went], null, tip, rd if rd != "" else ("It stops %d%% of each." % p if W.jt(p) else ""))
 	if kind == "short":
 		var sb = W.first(L, func(l): return l.get("step") == "back" and l.get("k") == o)
 		return _r("%s stepped back to %s - the %s could not reach." % [W.Who(N, o), W.rng(sb.get("d")), c.n] if sb != null else "%s is too far for the %s." % [W.rng(kl.get("d")), c.n], null, tip)

@@ -72,7 +72,7 @@ static func set_lead(G: Dictionary, plan: Dictionary) -> Dictionary:
 			if combo.size() > T.comboMax:
 				C.stat(G, "feintX_s%d" % (fi + 1))
 	var more: String = (" and " + D.num(combo.size() - 1) + " more") if combo.size() > 1 else ""
-	C.say(G, f.n + " leads: " + ("a Kick" if G.get("kb", 0) and T.kickHide and KB.is_kick(combo[0]) else D.CARDS[combo[0]].n) + more + (", his guard up" if G.cur.guard else ""), ({"combo": combo.duplicate(), "fk": 1, "fi": fi, "lk": k} if feint and T.feintAny else {"combo": combo.duplicate(), "fk": 1 if feint else 0, "lk": k}))
+	C.say(G, f.n + " leads: " + ((("a Kick (high)" if KB.kick_high(combo[0]) else "a Kick (low)") if T.kickHeight else "a Kick") if G.get("kb", 0) and T.kickHide and KB.is_kick(combo[0]) else D.CARDS[combo[0]].n) + more + (", his guard up" if G.cur.guard else ""), ({"combo": combo.duplicate(), "fk": 1, "fi": fi, "lk": k} if feint and T.feintAny else {"combo": combo.duplicate(), "fk": 1 if feint else 0, "lk": k}))
 	G.phase = "answer"
 	return G
 
@@ -110,7 +110,7 @@ static func set_answer(G: Dictionary, ans: Dictionary) -> Dictionary:
 			cur.ans = {"t": "none", "failed": "back"}
 			C.say(G, f.n + " is caught stepping back (rolled " + D.num(r) + " over " + D.num(p) + "%)", {"note": 1})
 	elif a.t == "in":   # KICKFIGHT1: step in under a kick
-		var p2 = C.back_p(T, f)
+		var p2 = C.in_p(G, f)   # KICKFIGHT2 kickIn
 		var r2: int = C.roll(G)
 		if r2 <= p2:
 			C.move(G, o, "in")
@@ -173,7 +173,7 @@ static func punch(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> St
 	cur.prevJab[k] = 0
 	cur.justHurt = 0
 	C.stat(G, "thrown" + me)
-	f.thrownN = f.get("thrownN", 0) + 1
+	f.thrownN = f.get("thrownN", 0) + 1; KB.note_kick(G, k, id)   # KICKFIGHT2: his kicks by range, for the answer panel
 	var res: String
 	var note: String = ""
 	var dealt = 0
@@ -240,7 +240,7 @@ static func punch(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> St
 			var ag: int = (T.aggrLead if k == cur.k else 0) + (T.aggrRopes if C.on_ropes(G, 1 - k) else 0)
 			if ag:
 				f.aggR = f.get("aggR", 0) + ag
-		if c.get("kb", 0) and c.get("push", 0) and T.teepNoLead and k == cur.k and C.dist(G) != 2:
+		if c.get("kb", 0) and c.get("push", 0) and T.teepNoLead and k == cur.k and (C.dist(G) != 2 or (bool(T.teepLead) and C.on_ropes(G, 1 - k))):   # KICKFIGHT2 teepLead: only a teep that pushes keeps the lead
 			cur.teepLanded = 1   # KICKFIGHT1: a teep that does not push keeps no lead
 		else:
 			cur.landed[k] += 1
@@ -418,7 +418,7 @@ static func advance(G: Dictionary) -> Dictionary:
 		var fo: Dictionary = G.f[o]
 		if (res == "slipped" and D.CARDS[id].w >= T.counterMinW) or (res == "jammed" and T.jamCounter) or (T.backCounter and res == "short" and cur.ans and cur.ans.t == "back"):
 			var sh: bool = res == "short"
-			var cap = min(T.counterW, T.backCounter) if sh else T.counterW
+			var cap = min(T.counterW, T.backCounter) if sh else (min(T.counterW, T.jamCounterW) if res == "jammed" and T.jamCounterW else T.counterW)   # KICKFIGHT2: a jammed kick's counter is light
 			var opts: Array = []
 			for x in C.payable(G, o):
 				if D.CARDS[x].w <= cap and not (T.noKickSlipCounter and KB.is_kick(x)):

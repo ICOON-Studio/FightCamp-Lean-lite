@@ -1,0 +1,758 @@
+[
+ {
+  "deck": "box",
+  "cfg": "F2",
+  "name": "ansCover",
+  "seeds": "12345678",
+  "N": 960,
+  "win": 46.458333333333336,
+  "wci": 3.1549916243762453,
+  "early": 7.1875,
+  "eci": 1.6338516430221717,
+  "styles": {
+   "silk": [
+    54.6875,
+    3.85672907148783
+   ],
+   "iron": [
+    38.90625,
+    3.7772363690140374
+   ],
+   "ghost": [
+    56.40625,
+    3.8418624605166882
+   ]
+  },
+  "worst": [
+   "ghost v iron",
+   61.875,
+   5.321616993158659
+  ],
+  "bout": {
+   "catch_open": 0.77,
+   "shell_break": 0,
+   "win_counter": 2.66,
+   "re_counter": 2.65,
+   "coverGen": 11.04,
+   "feint": 6.78,
+   "feint_bit": 1.65,
+   "feint_bitB": 0.59,
+   "feint_held": 4.11,
+   "feint_punish": 0.27,
+   "kd": 0.22,
+   "breaks": 1.71,
+   "clinch": 0.55,
+   "guardL": 1.8,
+   "guardStop": 0.03,
+   "exch": 29.49
+  },
+  "ans": {
+   "block": 26.2,
+   "cover": 39.1,
+   "slip": 11.4,
+   "roll": 5.3,
+   "trade": 12.5,
+   "clinch": 1.3,
+   "back": 0.6,
+   "none": 3.5
+  },
+  "st": null,
+  "used": 10331,
+  "fell": 2827,
+  "ew": 48,
+  "el": 21
+ },
+ {
+  "deck": "box",
+  "cfg": "F2",
+  "name": "ansHigh",
+  "seeds": "1234",
+  "N": 480,
+  "win": 27.291666666666668,
+  "wci": 3.9851307652867782,
+  "early": 30,
+  "eci": 4.09963413001697,
+  "styles": {
+   "silk": [
+    53.125,
+    5.46765614060312
+   ],
+   "iron": [
+    54.0625,
+    5.460253712554826
+   ],
+   "ghost": [
+    42.8125,
+    5.421468419553761
+   ]
+  },
+  "worst": [
+   "silk v ghost",
+   60,
+   7.591047358566537
+  ],
+  "bout": {
+   "catch_open": 3.37,
+   "shell_break": 0,
+   "win_counter": 6.37,
+   "re_counter": 6.35,
+   "coverGen": 0.43,
+   "feint": 6.62,
+   "feint_bit": 3.23,
+   "feint_bitB": 2.41,
+   "feint_held": 2.06,
+   "feint_punish": 1.04,
+   "kd": 0.15,
+   "breaks": 0.81,
+   "clinch": 0.8,
+   "guardL": 1.61,
+   "guardStop": 0.04,
+   "exch": 27.22
+  },
+  "ans": {
+   "block": 69.6,
+   "slip": 9.8,
+   "roll": 5.7,
+   "none": 5.2,
+   "clinch": 1.7,
+   "trade": 6.4,
+   "cover": 1.1,
+   "back": 0.5
+  },
+  "st": null,
+  "used": 7044,
+  "fell": 547,
+  "ew": 27,
+  "el": 117
+ },
+ {
+  "deck": "box",
+  "cfg": "F2",
+  "name": "ansLow",
+  "seeds": "1234",
+  "N": 480,
+  "win": 7.916666666666667,
+  "wci": 2.415444973767007,
+  "early": 80.20833333333333,
+  "eci": 3.564399570722749,
+  "styles": {
+   "silk": [
+    52.1875,
+    5.473121065646067
+   ],
+   "iron": [
+    42.5,
+    5.416384287511365
+   ],
+   "ghost": [
+    55.3125,
+    5.447355965210898
+   ]
+  },
+  "worst": [
+   "ghost v iron",
+   59.375,
+   7.610173854370871
+  ],
+  "bout": {
+   "catch_open": 1.06,
+   "shell_break": 0,
+   "win_counter": 3.13,
+   "re_counter": 3.13,
+   "coverGen": 0.38,
+   "feint": 5.18,
+   "feint_bit": 2.66,
+   "feint_bitB": 2.09,
+   "feint_held": 1.58,
+   "feint_punish": 0.7,
+   "kd": 0.5,
+   "breaks": 0.16,
+   "clinch": 0.6,
+   "guardL": 1.28,
+   "guardStop": 0.05,
+   "exch": 21.47
+  },
+  "ans": {
+   "block": 79,
+   "trade": 5.4,
+   "slip": 8.1,
+   "cover": 0.7,
+   "clinch": 1.1,
+   "roll": 4.5,
+   "back": 0.3,
+   "none": 0.7
+  },
+  "st": null,
+  "used": 7193,
+  "fell": 11,
+  "ew": 4,
+  "el": 381
+ },
+ {
+  "deck": "box",
+  "cfg": "F2",
+  "name": "base",
+  "seeds": "1234",
+  "N": 1512,
+  "win": 50.06613756613756,
+  "wci": 2.5202858445423364,
+  "early": 29.894179894179896,
+  "eci": 2.307546889327749,
+  "styles": {
+   "silk": [
+    50.3968253968254,
+    3.0866126482932006
+   ],
+   "iron": [
+    48.80952380952381,
+    3.085834821115653
+   ],
+   "ghost": [
+    50.79365079365079,
+    3.086320986074024
+   ]
+  },
+  "worst": [
+   "silk v iron",
+   54.166666666666664,
+   4.350083368010546
+  ],
+  "bout": {
+   "catch_open": 2.86,
+   "shell_break": 0,
+   "win_counter": 9.06,
+   "re_counter": 9.04,
+   "coverGen": 0.94,
+   "feint": 8.03,
+   "feint_bit": 3.08,
+   "feint_bitB": 1.02,
+   "feint_held": 2.52,
+   "feint_punish": 0.66,
+   "kd": 0.58,
+   "breaks": 0.46,
+   "clinch": 1.51,
+   "guardL": 2.27,
+   "guardStop": 0.05,
+   "exch": 27.77
+  },
+  "ans": {
+   "block": 32.6,
+   "slip": 25.7,
+   "trade": 17.7,
+   "roll": 13,
+   "cover": 3,
+   "clinch": 4,
+   "none": 3.3,
+   "back": 0.7
+  },
+  "st": null,
+  "used": 0,
+  "fell": 0,
+  "ew": 216,
+  "el": 236
+ },
+ {
+  "deck": "box",
+  "cfg": "F2",
+  "name": "blockFirst",
+  "seeds": "1234",
+  "N": 480,
+  "win": 31.5625,
+  "wci": 4.157844266601685,
+  "early": 30.208333333333332,
+  "eci": 4.107717989047726,
+  "styles": {
+   "silk": [
+    52.65625,
+    5.470630379849262
+   ],
+   "iron": [
+    38.90625,
+    5.341818901348556
+   ],
+   "ghost": [
+    58.4375,
+    5.399800660021511
+   ]
+  },
+  "worst": [
+   "ghost v iron",
+   63.74999999999999,
+   7.448866314748842
+  ],
+  "bout": {
+   "catch_open": 2.71,
+   "shell_break": 0,
+   "win_counter": 5.35,
+   "re_counter": 5.34,
+   "coverGen": 0.48,
+   "feint": 6.94,
+   "feint_bit": 4.11,
+   "feint_bitB": 3.12,
+   "feint_held": 1.6,
+   "feint_punish": 0.51,
+   "kd": 0.53,
+   "breaks": 0.64,
+   "clinch": 0.73,
+   "guardL": 1.74,
+   "guardStop": 0.07,
+   "exch": 27.95
+  },
+  "ans": {
+   "block": 66,
+   "slip": 12.3,
+   "roll": 6.2,
+   "trade": 9.7,
+   "none": 2.2,
+   "cover": 1.2,
+   "clinch": 1.6,
+   "back": 0.6
+  },
+  "st": null,
+  "used": 6044,
+  "fell": 143,
+  "ew": 29,
+  "el": 116
+ },
+ {
+  "deck": "box",
+  "cfg": "F2",
+  "name": "coverMulti",
+  "seeds": "12345678",
+  "N": 960,
+  "win": 50.416666666666664,
+  "wci": 3.1628265733154532,
+  "early": 8.333333333333334,
+  "eci": 1.7483788787627537,
+  "styles": {
+   "silk": [
+    53.90625,
+    3.8619501703999686
+   ],
+   "iron": [
+    37.34375,
+    3.7476346625524806
+   ],
+   "ghost": [
+    58.75,
+    3.814011483169656
+   ]
+  },
+  "worst": [
+   "silk v iron",
+   65,
+   5.226028606886877
+  ],
+  "bout": {
+   "catch_open": 2.88,
+   "shell_break": 0,
+   "win_counter": 5.08,
+   "re_counter": 5.07,
+   "coverGen": 8.17,
+   "feint": 6.89,
+   "feint_bit": 1.65,
+   "feint_bitB": 0.55,
+   "feint_held": 4.17,
+   "feint_punish": 0.3,
+   "kd": 0.28,
+   "breaks": 1.64,
+   "clinch": 0.64,
+   "guardL": 1.79,
+   "guardStop": 0.04,
+   "exch": 29.37
+  },
+  "ans": {
+   "block": 36.2,
+   "cover": 29.6,
+   "slip": 12.7,
+   "roll": 5.9,
+   "trade": 10.9,
+   "back": 0.6,
+   "none": 2.5,
+   "clinch": 1.6
+  },
+  "st": null,
+  "used": 11369,
+  "fell": 788,
+  "ew": 43,
+  "el": 37
+ },
+ {
+  "deck": "box",
+  "cfg": "F2",
+  "name": "cross",
+  "seeds": "1234",
+  "N": 480,
+  "win": 51.458333333333336,
+  "wci": 4.471164541293921,
+  "early": 30.833333333333332,
+  "eci": 4.131370221537572,
+  "styles": {
+   "silk": [
+    52.5,
+    5.471514301361187
+   ],
+   "iron": [
+    49.0625,
+    5.477403466102233
+   ],
+   "ghost": [
+    48.4375,
+    5.475690907818734
+   ]
+  },
+  "worst": [
+   "silk v iron",
+   56.25,
+   7.6868139937818185
+  ],
+  "bout": {
+   "catch_open": 2.8,
+   "shell_break": 0,
+   "win_counter": 8.93,
+   "re_counter": 8.91,
+   "coverGen": 0.9,
+   "feint": 7.62,
+   "feint_bit": 3.08,
+   "feint_bitB": 1.06,
+   "feint_held": 2.55,
+   "feint_punish": 0.73,
+   "kd": 0.55,
+   "breaks": 0.44,
+   "clinch": 1.54,
+   "guardL": 2.13,
+   "guardStop": 0.08,
+   "exch": 27.72
+  },
+  "ans": {
+   "block": 33.8,
+   "cover": 2.8,
+   "roll": 13.8,
+   "trade": 17.1,
+   "slip": 24.9,
+   "none": 2.9,
+   "clinch": 4,
+   "back": 0.7
+  },
+  "st": null,
+  "used": 0,
+  "fell": 0,
+  "ew": 82,
+  "el": 66
+ },
+ {
+  "deck": "box",
+  "cfg": "F2",
+  "name": "feinter",
+  "seeds": "1234",
+  "N": 480,
+  "win": 51.458333333333336,
+  "wci": 4.471164541293921,
+  "early": 29.791666666666668,
+  "eci": 4.091449399498594,
+  "styles": {
+   "silk": [
+    47.1875,
+    5.46969273124357
+   ],
+   "iron": [
+    50.3125,
+    5.478259544482969
+   ],
+   "ghost": [
+    52.5,
+    5.471514301361187
+   ]
+  },
+  "worst": [
+   "ghost v silk",
+   53.75,
+   7.725759469139587
+  ],
+  "bout": {
+   "catch_open": 2.81,
+   "shell_break": 0,
+   "win_counter": 8.86,
+   "re_counter": 8.84,
+   "coverGen": 0.98,
+   "feint": 7.85,
+   "feint_bit": 3.12,
+   "feint_bitB": 0.99,
+   "feint_held": 2.52,
+   "feint_punish": 0.72,
+   "kd": 0.57,
+   "breaks": 0.45,
+   "clinch": 1.54,
+   "guardL": 2.3,
+   "guardStop": 0.07,
+   "exch": 27.69
+  },
+  "ans": {
+   "block": 32.6,
+   "slip": 24.4,
+   "trade": 17.5,
+   "roll": 13.3,
+   "cover": 3,
+   "clinch": 4.1,
+   "none": 4.4,
+   "back": 0.7
+  },
+  "st": null,
+  "used": 0,
+  "fell": 0,
+  "ew": 74,
+  "el": 69
+ },
+ {
+  "deck": "box",
+  "cfg": "F2",
+  "name": "guess",
+  "seeds": "1234",
+  "N": 480,
+  "win": 28.75,
+  "wci": 4.04899100085441,
+  "early": 29.166666666666668,
+  "eci": 4.06628385037885,
+  "styles": {
+   "silk": [
+    51.25,
+    5.47665428774722
+   ],
+   "iron": [
+    48.75,
+    5.476654287747219
+   ],
+   "ghost": [
+    50,
+    5.4783665448744845
+   ]
+  },
+  "worst": [
+   "silk v iron",
+   52.5,
+   7.737889731703341
+  ],
+  "bout": {
+   "catch_open": 2.27,
+   "shell_break": 0,
+   "win_counter": 7.08,
+   "re_counter": 7.06,
+   "coverGen": 2.87,
+   "feint": 7.04,
+   "feint_bit": 2.57,
+   "feint_bitB": 1.12,
+   "feint_held": 2.97,
+   "feint_punish": 0.84,
+   "kd": 0.57,
+   "breaks": 0.66,
+   "clinch": 0.78,
+   "guardL": 1.77,
+   "guardStop": 0.04,
+   "exch": 27.56
+  },
+  "ans": {
+   "block": 37.9,
+   "cover": 10,
+   "slip": 22,
+   "trade": 8.4,
+   "clinch": 1.6,
+   "roll": 17.1,
+   "back": 0.5,
+   "none": 2.6
+  },
+  "st": null,
+  "used": 6806,
+  "fell": 202,
+  "ew": 32,
+  "el": 108
+ },
+ {
+  "deck": "box",
+  "cfg": "F2",
+  "name": "guessAll",
+  "seeds": "1234",
+  "N": 480,
+  "win": 21.041666666666668,
+  "wci": 3.6464856360903117,
+  "early": 47.708333333333336,
+  "eci": 4.468366808875185,
+  "styles": {
+   "silk": [
+    48.125,
+    5.474513213234123
+   ],
+   "iron": [
+    50.625,
+    5.4779385307682125
+   ],
+   "ghost": [
+    51.25,
+    5.47665428774722
+   ]
+  },
+  "worst": [
+   "ghost v silk",
+   53.125,
+   7.732433468433466
+  ],
+  "bout": {
+   "catch_open": 1.34,
+   "shell_break": 0,
+   "win_counter": 4.61,
+   "re_counter": 4.61,
+   "coverGen": 1.83,
+   "feint": 7.19,
+   "feint_bit": 1.64,
+   "feint_bitB": 0.67,
+   "feint_held": 3.52,
+   "feint_punish": 0.52,
+   "kd": 0.64,
+   "breaks": 0.37,
+   "clinch": 1.9,
+   "guardL": 2.45,
+   "guardStop": 0.33,
+   "exch": 25.86
+  },
+  "ans": {
+   "block": 22.2,
+   "cover": 5.6,
+   "trade": 28.6,
+   "back": 5.7,
+   "clinch": 5.4,
+   "slip": 14.9,
+   "roll": 10.6,
+   "none": 7.1
+  },
+  "st": null,
+  "used": 7506,
+  "fell": 0,
+  "ew": 42,
+  "el": 187
+ },
+ {
+  "deck": "box",
+  "cfg": "F2",
+  "name": "noFeint",
+  "seeds": "1234",
+  "N": 480,
+  "win": 44.895833333333336,
+  "wci": 4.449699580052558,
+  "early": 26.041666666666668,
+  "eci": 3.9261184527882076,
+  "styles": {
+   "silk": [
+    53.125,
+    5.46765614060312
+   ],
+   "iron": [
+    46.09375,
+    5.46162230818872
+   ],
+   "ghost": [
+    50.78125,
+    5.477697758136368
+   ]
+  },
+  "worst": [
+   "silk v iron",
+   62.5,
+   7.501562337273482
+  ],
+  "bout": {
+   "catch_open": 3.3,
+   "shell_break": 0,
+   "win_counter": 9.96,
+   "re_counter": 9.96,
+   "coverGen": 0.86,
+   "feint": 4.03,
+   "feint_bit": 1.55,
+   "feint_bitB": 0.51,
+   "feint_held": 1.21,
+   "feint_punish": 0.37,
+   "kd": 0.59,
+   "breaks": 0.46,
+   "clinch": 1.43,
+   "guardL": 2.15,
+   "guardStop": 0.04,
+   "exch": 27.97
+  },
+  "ans": {
+   "block": 32,
+   "slip": 26.9,
+   "clinch": 3.8,
+   "back": 0.8,
+   "roll": 14.2,
+   "cover": 2.8,
+   "trade": 15.4,
+   "none": 4.1
+  },
+  "st": null,
+  "used": 0,
+  "fell": 0,
+  "ew": 54,
+  "el": 71
+ },
+ {
+  "deck": "box",
+  "cfg": "F2",
+  "name": "readDef",
+  "seeds": "1234",
+  "N": 480,
+  "win": 51.458333333333336,
+  "wci": 4.471164541293921,
+  "early": 26.875,
+  "eci": 3.96590793907902,
+  "styles": {
+   "silk": [
+    48.75,
+    5.476654287747219
+   ],
+   "iron": [
+    48.125,
+    5.474513213234123
+   ],
+   "ghost": [
+    53.125,
+    5.46765614060312
+   ]
+  },
+  "worst": [
+   "ghost v silk",
+   56.875,
+   7.673991943164261
+  ],
+  "bout": {
+   "catch_open": 2.93,
+   "shell_break": 0,
+   "win_counter": 9.3,
+   "re_counter": 9.27,
+   "coverGen": 0.99,
+   "feint": 7.86,
+   "feint_bit": 3,
+   "feint_bitB": 1.02,
+   "feint_held": 2.62,
+   "feint_punish": 0.77,
+   "kd": 0.55,
+   "breaks": 0.49,
+   "clinch": 1.41,
+   "guardL": 2.19,
+   "guardStop": 0.08,
+   "exch": 27.93
+  },
+  "ans": {
+   "block": 33.3,
+   "slip": 25.6,
+   "roll": 13.2,
+   "trade": 16.9,
+   "clinch": 3.7,
+   "cover": 3,
+   "none": 3.5,
+   "back": 0.8
+  },
+  "st": null,
+  "used": 0,
+  "fell": 0,
+  "ew": 60,
+  "el": 69
+ }
+]
