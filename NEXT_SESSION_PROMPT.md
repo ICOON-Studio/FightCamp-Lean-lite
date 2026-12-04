@@ -12,6 +12,10 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
 - THE CARD-GAME RULES TEST IS CLOSED (S599): "drop the 31", "drop match the last card too" (ledger D-S599-31, D-S599-M31). The
   current boxing fight is the one we lock. Cup round 1 (players): current fight fun 6.3 / mechanics 6.3 / depth 5.3 / clarity 7.3;
   every player names the same fault: dice decide more than reads. No new rules variant; depth comes from reads paying (DEFENCE5).
+- PROGRESSION (S599): A STAT STEP ON ONE CARD IS A DEAD LEVER. PROGRESS2 and PROGRESS3 both failed: +10 hit, +1 damage, +5 crit on
+  one card all read 48.3-51.5 v the plain card (bar 52-58) - the card is thrown 4-5 times a bout. A cheaper card is felt (57.5-57.9);
+  the Overhand / Right Hook pick holds (51.2). No third resize: an upgrade is stamina, or it moves a family of cards (PROGRESS4,
+  ops/research/TASK_PROGRESS4.md). The scale-up build waits for a step that passes + two critics at 7.
 - Earlier METHOD lines still in force: the section below.
 
 ## FIRST MESSAGE: prototype v game
@@ -20,29 +24,32 @@ push without his word (the public test site still runs the old rules: FIGHT4FIX1
 
 ## THE WHOLE PLAN (his S599 ask)
 ops/research/PUNCHERS_CHANCE_PLAN_S599.md: where each part stands, the fighter scale-up as designed and measured, the order proposed
-(lock the boxing fight -> build the scale-up -> a 2-hour .exe for him -> five strangers). Board Q-S294-391 asks his yes on the order.
-UNANSWERED at the handover. If Yes: park the pivot / specials / ground rows on the board, brief the scale-up build after PROGRESS3's
-critics. The scale-up plan itself: ops/research/PROGRESSION_SCOPE_S597.md (training never reaches the card fight today: W1).
+(lock the boxing fight -> build the scale-up -> a 2-hour .exe for him -> five strangers). APPROVED: "go with your plan" (Q-S294-391
+"Yes, that order"); pivot / specials / kick extras / ground rows are parked on the board. The scale-up build is briefed after
+PROGRESS4 passes and two critics score 7. The scale-up plan itself: ops/research/PROGRESSION_SCOPE_S597.md (training never reaches the card fight today: W1).
 
 ## RUNS (check each at the source; a run's own status file before calling it running)
 - WALK4 (tab c8 of S599, worktree E:/FightCamp/wt/walk2b, branch walk4; holds Cascadeur): collect docs/WALK4_RESULT.md, OPEN the
   sheet and the knee close-up, merge only if the ruler still passes. It does not merge itself.
 - KICKFIGHT3 (tab c3, E:/FightCamp/wt/kickfight3, branch kickfight3): probe first (Step in by height); ports only if the bars pass;
   does not merge. Collect docs/KICKFIGHT3_RESULT.md.
-- PROGRESS3 (tab c5, main checkout, node only): upgrade steps resized; collect docs/PROGRESS3_RESULT.md; its critic briefs if it passes.
+- PROGRESS3: LANDED, FAILED (docs/PROGRESS3_RESULT.md; see METHOD). PROGRESS4 briefed, NOT launched (three workers were running):
+  launch it in the first free seat (main checkout, node only).
+- DEFENCE5 (tab c9, main checkout, node at 2 processes; probe only): collect docs/DEFENCE5_RESULT.md.
 - GROUNDLOCK1: held and collected by the S596 session (its tab c59). RESOLVE2 (ops/research/TASK_RESOLVE2.md) waits for it.
-- CUP598: PAUSED by its own low-memory stop (ops/research/cup598/STATUS.md). Restart on his word, on CUR and H1A ONLY (the two
+- CUP598: PAUSED by its own low-memory stop (ops/research/cup598/STATUS.md). He said "When I finish" (playing New World): restart
+  it when NewWorld.exe is closed, on CUR and H1A ONLY (the two
   dropped versions are out; the note is at the top of TASK_CUP598.md). Its fix copy C2 raises early endings 29 -> 42% (fails).
 - NIGHTRED598: worktree E:/FightCamp/wt/nightred598 seeded, NOT launched (memory). Launch when memory is under 85%; keep it off
   Fight4Show / Fight4RingRuns (GROUNDLOCK1) and Fight4AnswerKick (KICKFIGHT3).
-- BRIEFED, NOT LAUNCHED: DEFENCE5 (ops/research/TASK_DEFENCE5.md), RESOLVE2.
+- BRIEFED, NOT LAUNCHED: PROGRESS4, RESOLVE2 (after GROUNDLOCK1).
 - LANDED THIS SESSION (merged): OVERHAND2 (his OK open on the board), WALK2B, WALK3. Critics: DEFENCE4 A 6/7, MATCH32 A 4/4,
   RESOLVE1 6/4/6/5/5. PIVOT2's probe (8 of 28 runs) was not rerun - parked if Q-391 is Yes.
 
 ## NEXT, IN ORDER
-1. Collect WALK4, KICKFIGHT3, PROGRESS3 as their result pages appear (the Monitor: a loop on those files; agent_events.py does not
+1. Collect WALK4, KICKFIGHT3, DEFENCE5 as their result pages appear; PROGRESS4 into the first free seat (the Monitor: a loop on those files; agent_events.py does not
    see console tabs).
-2. NIGHTRED598 when memory allows. 3. DEFENCE5. 4. RESOLVE2 after GROUNDLOCK1. 5. The v2 fight stage's frame order (WALK3 "For
+2. NIGHTRED598 and the cup when his game is closed. 3. RESOLVE2 after GROUNDLOCK1. 5. The v2 fight stage's frame order (WALK3 "For
    Claude" 1: the same one-frame-late order as FREE PLAY had; a red check first, then the one line).
 6. His older asks, NOT STARTED: Q-383 "fix better holo on othe card too"; Q-386 / 388 / 389 "make your own with our art" (deck
    pictures from our rig, no Ludo credits); Q-381 "this look like ai slop , we need to use our own art and assets"; Q-374 narrator

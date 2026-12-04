@@ -165,12 +165,11 @@
   "PROGRESS3": {
    "agent": "claude-console",
    "title": "Progression round 3: upgrade steps you can feel, a pick with no right answer",
-   "status": "running",
+   "status": "landed",
    "started": "2026-12-04T17:50+02:00",
-   "eta": "about 2 hours",
    "brief": "ops/research/TASK_PROGRESS3.md",
    "tab": "c5 (S599)",
-   "note": "main checkout, node only; the kick re-run is skipped until KICKFIGHT3 lands"
+   "note": "S599 collected (099dcc1f9): FAILED - +10 hit / +1 damage / +5 crit on one card all read 48.3-51.5 v the plain card (bar 52-58); the -1 stamina overhand beats each sharper one 57.5-57.9 (bar 45-55); Overhand / Right Hook pick passes 51.2. METHOD: a stat step on one card is a dead lever -> PROGRESS4 (stamina step, family pick). Tab closed."
   },
   "WALK2B": {
    "agent": "claude-console",
@@ -227,6 +226,14 @@
    "brief": "ops/research/TASK_DEFENCE5.md",
    "tab": "c9 (S599)",
    "note": "plan step 1 (lock the boxing fight); probe only, main checkout, node at 2 processes"
+  },
+  "PROGRESS4": {
+   "agent": "claude-console",
+   "title": "Progression round 4: an upgrade you can feel - a cheaper card, and a pick between three families",
+   "status": "waiting",
+   "started": "2026-12-04T21:20+02:00",
+   "brief": "ops/research/TASK_PROGRESS4.md",
+   "note": "briefed, NOT launched: three console workers already run (kicks 3, walk 4, defence 5). Launch in the first freed seat; node only, main checkout."
   }
  },
  "codex_budget": {

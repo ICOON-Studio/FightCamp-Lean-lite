@@ -64,6 +64,10 @@ fight does not do). One golden-path test walks walk-in -> pro debut and checks e
 - **Sharp (60)**: a plain step, +5 hit on that card ("Jab - Sharp, 89%"), said so - PROGP2/4 found no cheaper/faster pair
   that holds on two seeds except the overhand, and the card fight's cards have no speed. The one real choice is Sharp Cross
   (Overhand or Right Hook). Signature (85) stays out of this build (one per fighter, an effect of its own, its own probe later).
+  MEASURED (PROGRESS3, S599, docs/PROGRESS3_RESULT.md): no one-card stat step shows - +10 hit 51.5, +1 damage 48.3, +5 crit
+  50.4 v Usable (bar 52-58; cross the same), and the -1 stamina card beats each 57.5-57.9. The step size is NOT settled: next
+  probe a stamina step, or a Sharp that moves a family of cards (every straight / every hook). The pick (Overhand or Right
+  Hook) holds at 51.2.
 - **His opponent's deck** comes from his data the same way (RoundStyle.from_opponent's moves; PunchStart grows them with his
   bouts), so a seasoned opponent holds more cards - the ladder gets harder in a way the player can read.
 - **After the bout**: the result page shows was -> now on the cards that grew ("Uppercut 26 -> 28 (+2 from the fight)"; NEW on a
@@ -108,7 +112,8 @@ fight does not do). One golden-path test walks walk-in -> pro debut and checks e
    season, from the decided numbers: a sessional kickboxing coach costs $450 x 52 = $23,400; one kickboxer's 8 amateur bouts
    bring $450 x 8 = $3,600 in ticket cuts, an evening class +$350 x 52 = $18,200 - $21,800 in all, under the wage: the sport is
    a choice of identity, not a money engine (no runaway loop). The harness print with and without the coach is a phase 4 test.
-4. Sharp -> more use of that card -> more mastery on it: only Sharp Cross is a pick; the rest is a plain +5 hit step, and
+4. Sharp -> more use of that card -> more mastery on it (PROGRESS3: a bigger step did not raise use - overhand 4.8-5.0 throws a
+   3-round bout - and the cheaper card 5.8, still under the +2 cap): only Sharp Cross is a pick; the rest is a plain +5 hit step, and
    mastery above 60 adds nothing more until Signature (not in this build).
 
 ## 4. For the main session / the owner
