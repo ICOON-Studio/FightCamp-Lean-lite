@@ -5213,9 +5213,11 @@
    "seat": "kalli",
    "brief": "research/MECHMINE1_BRIEF.md",
    "stem": "MECHMINE1_BRIEF_KALLI",
-   "status": "queued",
+   "status": "failed",
    "queued_at": "2026-12-03 01:07",
-   "tries": 0
+   "tries": 0,
+   "sent_at": "2026-12-03 01:10",
+   "sent_ms": 1796253021790
   },
   {
    "id": "SQ358",
@@ -5224,6 +5226,87 @@
    "stem": "MECHMINE1_BRIEF_DOLA",
    "status": "queued",
    "queued_at": "2026-12-03 01:07",
+   "tries": 0,
+   "skips": 93,
+   "last_error": "2026-12-04 23:30 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)"
+  },
+  {
+   "id": "SQ359",
+   "seat": "kalli",
+   "brief": "research/SETUP1_BRIEF.md",
+   "stem": "SETUP1_BRIEF_KALLI",
+   "status": "answered",
+   "queued_at": "2026-12-03 02:21",
+   "tries": 0,
+   "sent_at": "2026-12-04 01:40",
+   "sent_ms": 1796341227355,
+   "answered_at": "2026-12-04 02:10",
+   "answer": "research/SETUP1_BRIEF_KALLI.md",
+   "chars": 50714,
+   "seen_by_claude": true
+  },
+  {
+   "id": "SQ360",
+   "seat": "john",
+   "brief": "research/SETUP1_BRIEF.md",
+   "stem": "SETUP1_BRIEF_JOHN",
+   "status": "failed",
+   "queued_at": "2026-12-03 02:21",
+   "tries": 0,
+   "sent_at": "2026-12-03 02:40",
+   "sent_ms": 1796258424495
+  },
+  {
+   "id": "SQ361",
+   "seat": "dola",
+   "brief": "research/SETUP1_BRIEF.md",
+   "stem": "SETUP1_BRIEF_DOLA",
+   "status": "queued",
+   "queued_at": "2026-12-03 02:21",
+   "tries": 0
+  },
+  {
+   "id": "SQ362",
+   "seat": "dola",
+   "brief": "research/setup1/CRITIC_A.md",
+   "stem": "SETUP1_CRITIC_A_DOLA",
+   "status": "queued",
+   "queued_at": "2026-12-03 03:23",
+   "tries": 0
+  },
+  {
+   "id": "SQ363",
+   "seat": "john",
+   "brief": "research/setup1/CRITIC_B.md",
+   "stem": "SETUP1_CRITIC_B_JOHN",
+   "status": "answered",
+   "queued_at": "2026-12-03 03:23",
+   "tries": 0,
+   "sent_at": "2026-12-04 03:10",
+   "sent_ms": 1796346624936,
+   "answered_at": "2026-12-04 03:40",
+   "answer": "research/SETUP1_CRITIC_B_JOHN.md",
+   "chars": 43107,
+   "seen_by_claude": true
+  },
+  {
+   "id": "SQ364",
+   "seat": "john",
+   "brief": "research/RTFIGHT1_CRITIC_BRIEF.md",
+   "stem": "RTFIGHT1_CRITIC_BRIEF_JOHN",
+   "status": "sent",
+   "queued_at": "2026-12-04 23:30",
+   "tries": 0,
+   "sent_at": "2026-12-04 23:30",
+   "sent_ms": 1796419840081
+  },
+  {
+   "id": "SQ365",
+   "seat": "dola",
+   "brief": "research/RTFIGHT1_CRITIC_BRIEF.md",
+   "stem": "RTFIGHT1_CRITIC_BRIEF_DOLA",
+   "status": "queued",
+   "queued_at": "2026-12-04 23:30",
    "tries": 0
   }
  ]

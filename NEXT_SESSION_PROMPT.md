@@ -18,6 +18,11 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   ops/research/TASK_PROGRESS4.md). The scale-up build waits for a step that passes + two critics at 7.
 - Earlier METHOD lines still in force: the section below.
 
+## HIS REAL-TIME IDEA (S599, open)
+He raised a real-time fight with a skill bar, stamina and cooldowns ("like project azoth does the skills or war craft"). Draft rules:
+ops/research/REALTIME_FIGHT_RULES_S599.md; drawing docs/mockups/s599/realtime_fight.png. NOT decided by him: replace the card fight or
+try beside (my default: beside, a greybox he plays first; no card-fight worker stopped). Icons: clear drawn symbols, no Ludo art.
+
 ## FIRST MESSAGE: prototype v game
 The product is the .exe (last: BUILD 5, 4 Dec 07:32). He said "i dont need the exe now": no export unless he asks. No public site
 push without his word (the public test site still runs the old rules: FIGHT4FIX1's follow-up).

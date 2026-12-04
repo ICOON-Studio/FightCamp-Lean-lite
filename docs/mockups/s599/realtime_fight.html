@@ -1,0 +1,123 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Real-time fight - skill bar (S599 drawing)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#0b0d12;font-family:"Segoe UI",Arial,sans-serif;color:#eef0f4;position:relative}
+.ring{position:absolute;inset:0;background:url(../../../assets/fight4/ring_bg.webp) center/cover}
+.shade{position:absolute;inset:0;background:linear-gradient(#0b0d12cc 0,#0b0d1200 16%,#0b0d1200 62%,#0b0d12f2 86%)}
+.man{position:absolute;bottom:250px;height:640px}
+.blue{left:440px;height:1040px;bottom:60px}
+/* top frames */
+.frame{position:absolute;top:22px;width:560px}
+.frame.me{left:40px}.frame.him{right:40px;text-align:right}
+.name{font-size:26px;font-weight:700;letter-spacing:.5px}
+.sub{font-size:15px;color:#aab1bf;margin-top:2px}
+.bar{height:18px;background:#1c2029;border:1px solid #333a48;margin-top:8px;position:relative}
+.bar i{position:absolute;top:0;bottom:0;left:0;display:block}
+.him .bar i{left:auto;right:0}
+.hp i{background:#c8343a}.body i{background:#a8522c}.st i{background:#3fae5a}
+.bar b{position:absolute;top:-1px;font-size:13px;font-weight:600;line-height:18px;left:8px}
+.him .bar b{left:auto;right:8px}
+.clock{position:absolute;top:18px;left:50%;transform:translateX(-50%);text-align:center}
+.clock .r{font-size:15px;color:#aab1bf;letter-spacing:2px}.clock .t{font-size:44px;font-weight:700}
+/* his wind-up bar: what you react to */
+.cast{position:absolute;top:176px;right:40px;width:420px;background:#151920;border:1px solid #3a4150;padding:8px 10px;display:flex;gap:10px;align-items:center}
+.cast svg{border:1px solid #4a5263;background:#0f1218}.cast .nm2{display:none}
+.cast .w{flex:1}.cast .n{font-size:17px;font-weight:700}.cast .a{font-size:13px;color:#aab1bf}
+.cast .p{height:8px;background:#262b36;margin-top:6px}.cast .p i{display:block;height:100%;width:62%;background:#e0b23c}
+/* bottom */
+.dock{position:absolute;left:0;right:0;bottom:0;height:238px}
+.stam{position:absolute;left:560px;bottom:204px;width:800px}
+.stam .bar{height:22px;margin:0}.stam .bar b{line-height:22px;font-size:14px}
+.stam .ghost{position:absolute;top:0;bottom:0;left:54%;width:8%;background:#1c2029;border-left:2px solid #fff;opacity:.85}
+.rows{position:absolute;left:560px;bottom:22px;width:800px}
+.row{display:flex;gap:8px;margin-top:8px}
+.sk{width:93px;height:78px;position:relative;border:2px solid #4a5263;background:#151920;overflow:hidden}
+.sk svg{display:block;margin-top:-2px}.nm2{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:11.5px;font-weight:600;color:#dfe3ea}
+.sk .k{position:absolute;left:4px;top:2px;font-size:15px;font-weight:700;text-shadow:0 1px 2px #000,0 0 3px #000}
+.sk .c{position:absolute;right:5px;top:2px;font-size:14px;font-weight:700;color:#7fe39a;text-shadow:0 1px 2px #000,0 0 3px #000}
+.sk .nm{position:absolute;left:4px;bottom:2px;font-size:12px;font-weight:600;text-shadow:0 1px 2px #000,0 0 3px #000}
+.sk.cd svg,.sk.cd .nm2{opacity:.25}
+.sk.cd .sw{position:absolute;inset:0;background:conic-gradient(#000a 0 var(--p),#0000 var(--p))}
+.sk.cd .s{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700}
+.sk.no .c{color:#ff6b6b}
+.sk.far svg{opacity:.3}.sk.far .rg{position:absolute;inset:0 0 14px 0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#ffd27a;text-shadow:0 1px 2px #000}
+.sk.hot{border-color:#fff}
+.lab{font-size:12px;color:#8e96a6;letter-spacing:2px;margin-top:6px}
+/* movement pad */
+.move{position:absolute;left:40px;bottom:22px;width:460px}
+.pad{display:grid;grid-template-columns:repeat(3,96px);grid-template-rows:54px 54px;gap:6px}
+.key{background:#151920;border:2px solid #4a5263;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;color:#c9cfdb}
+.key b{font-size:18px;color:#fff}
+.key.x{visibility:hidden}
+.range{margin-top:12px;display:flex;gap:4px}
+.range div{flex:1;text-align:center;font-size:13px;padding:6px 0;background:#151920;border:1px solid #333a48;color:#8e96a6}
+.range .on{background:#e9ecf2;color:#111;font-weight:700}
+/* tooltip */
+.tip{position:absolute;left:870px;bottom:236px;width:300px;background:#10141b;border:1px solid #6b7486;padding:12px 14px}
+.tip h4{font-size:18px;margin-bottom:6px}.tip p{font-size:15px;line-height:1.5}
+.tip .d{color:#ff8a8a;font-weight:700}.tip .g{color:#7fe39a;font-weight:700}.tip small{color:#aab1bf;font-size:13px}
+/* right: combo + corner */
+.side{position:absolute;right:40px;bottom:22px;width:460px}
+.box{background:#151920;border:1px solid #333a48;padding:10px 12px;margin-top:8px;font-size:15px}
+.box h5{font-size:12px;color:#8e96a6;letter-spacing:2px;margin-bottom:4px;font-weight:600}
+.chain span{display:inline-block;padding:2px 8px;border:1px solid #4a5263;margin-right:4px}
+.chain .dn{background:#e9ecf2;color:#111;font-weight:700}
+.note{position:absolute;left:50%;transform:translateX(-50%);top:104px;font-size:13px;color:#8e96a6;letter-spacing:1px}
+</style></head><body>
+<div class="ring"></div>
+<img class="man blue" src="../../../assets/fight4/men/blue_guard_0.webp">
+<div class="shade"></div>
+
+<div class="frame me"><div class="name">MARCUS "SILK" REYES</div><div class="sub">You - Welter - 4-1</div>
+ <div class="bar hp"><i style="width:78%"></i><b>HEAD 78</b></div>
+ <div class="bar body"><i style="width:91%"></i><b>BODY 91</b></div></div>
+<div class="clock"><div class="r">ROUND 2 OF 3</div><div class="t">1:42</div></div>
+<div class="note">DRAWING - not a screenshot of the game</div>
+<div class="frame him"><div class="name">DANNY "IRON" KOVAC</div><div class="sub">Welter - 6-2 - presses forward</div>
+ <div class="bar hp"><i style="width:64%"></i><b>HEAD 64</b></div>
+ <div class="bar body"><i style="width:70%"></i><b>BODY 70</b></div>
+ <div class="bar st"><i style="width:41%"></i><b>STAMINA 41</b></div></div>
+
+<div class="cast"><svg viewBox="0 0 93 66" width="93" height="62"><circle cx="72" cy="20" r="9" fill="none" stroke="#7d8697" stroke-width="2.5"/><rect x="62" y="32" width="20" height="26" rx="5" fill="none" stroke="#7d8697" stroke-width="2.5"/><path d="M10 50 C10 14 40 6 56 16" fill="none" stroke="#f2b544" stroke-width="6" stroke-linecap="round"/><polygon points="52,7 66,20 50,24" fill="#f2b544"/></svg><span class="nm2">Left Hook</span><div class="w"><div class="n">Left Hook coming</div><div class="a">to your head - Block high, Slip or Roll</div><div class="p"><i></i></div></div></div>
+
+<div class="dock">
+ <div class="move"><div class="lab">MOVE (he always faces the other man)</div>
+  <div class="pad" style="margin-top:6px">
+   <div class="key x"></div><div class="key"><b>W</b>step in</div><div class="key x"></div>
+   <div class="key"><b>A</b>circle left</div><div class="key"><b>S</b>step out</div><div class="key"><b>D</b>circle right</div>
+  </div>
+  <div class="range"><div>LONG</div><div class="on">MID</div><div>CLOSE</div></div>
+ </div>
+
+ <div class="stam"><div class="bar st"><i style="width:62%"></i><div class="ghost"></div><b>STAMINA 62 &nbsp; (Left Hook takes 8)</b></div></div>
+ <div class="tip"><h4>Left Hook</h4><p><span class="d">14 damage</span> to the head &nbsp; <span class="g">8 stamina</span><br>Ready again in 3.0 s &nbsp; Mid or Close<br><small>Sharp: 1 less stamina. After a Cross: crit chance 12% -> 30%.</small></p></div>
+
+ <div class="rows">
+  <div class="row">
+   <div class="sk"><svg viewBox="0 0 93 66" width="93" height="62"><circle cx="72" cy="20" r="9" fill="none" stroke="#7d8697" stroke-width="2.5"/><rect x="62" y="32" width="20" height="26" rx="5" fill="none" stroke="#7d8697" stroke-width="2.5"/><path d="M8 20 H54" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><polygon points="54,13 66,20 54,27" fill="#ffffff"/></svg><span class="nm2">Jab</span><span class="k">1</span><span class="c">3</span></div>
+   <div class="sk"><svg viewBox="0 0 93 66" width="93" height="62"><circle cx="72" cy="20" r="9" fill="none" stroke="#7d8697" stroke-width="2.5"/><rect x="62" y="32" width="20" height="26" rx="5" fill="none" stroke="#7d8697" stroke-width="2.5"/><path d="M8 30 L52 43" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><polygon points="50,36 64,46 49,50" fill="#ffffff"/></svg><span class="nm2">Body Jab</span><span class="k">2</span><span class="c">3</span></div>
+   <div class="sk cd" style="--p:55%"><svg viewBox="0 0 93 66" width="93" height="62"><circle cx="72" cy="20" r="9" fill="none" stroke="#7d8697" stroke-width="2.5"/><rect x="62" y="32" width="20" height="26" rx="5" fill="none" stroke="#7d8697" stroke-width="2.5"/><path d="M8 20 H52" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/><polygon points="52,10 68,20 52,30" fill="#ffffff"/></svg><span class="nm2">Cross</span><div class="sw"></div><div class="s">1.4</div><span class="k">3</span></div>
+   <div class="sk hot"><svg viewBox="0 0 93 66" width="93" height="62"><circle cx="72" cy="20" r="9" fill="none" stroke="#7d8697" stroke-width="2.5"/><rect x="62" y="32" width="20" height="26" rx="5" fill="none" stroke="#7d8697" stroke-width="2.5"/><path d="M10 50 C10 14 40 6 56 16" fill="none" stroke="#f2b544" stroke-width="6" stroke-linecap="round"/><polygon points="52,7 66,20 50,24" fill="#f2b544"/></svg><span class="nm2">Left Hook</span><span class="k">4</span><span class="c">8</span></div>
+   <div class="sk far"><svg viewBox="0 0 93 66" width="93" height="62"><circle cx="72" cy="20" r="9" fill="none" stroke="#7d8697" stroke-width="2.5"/><rect x="62" y="32" width="20" height="26" rx="5" fill="none" stroke="#7d8697" stroke-width="2.5"/><path d="M22 62 C24 44 44 40 60 32" fill="none" stroke="#ff7a6b" stroke-width="6" stroke-linecap="round"/><polygon points="54,26 69,27 60,39" fill="#ff7a6b"/></svg><span class="nm2">Uppercut</span><div class="rg">CLOSE ONLY</div><span class="k">5</span></div>
+   <div class="sk"><svg viewBox="0 0 93 66" width="93" height="62"><circle cx="72" cy="20" r="9" fill="none" stroke="#7d8697" stroke-width="2.5"/><rect x="62" y="32" width="20" height="26" rx="5" fill="none" stroke="#7d8697" stroke-width="2.5"/><path d="M10 20 C10 52 40 58 54 48" fill="none" stroke="#f2b544" stroke-width="6" stroke-linecap="round"/><polygon points="50,40 64,45 52,56" fill="#f2b544"/></svg><span class="nm2">Body Hook</span><span class="k">6</span><span class="c">7</span></div>
+   <div class="sk cd" style="--p:80%"><svg viewBox="0 0 93 66" width="93" height="62"><circle cx="72" cy="20" r="9" fill="none" stroke="#7d8697" stroke-width="2.5"/><rect x="62" y="32" width="20" height="26" rx="5" fill="none" stroke="#7d8697" stroke-width="2.5"/><path d="M8 34 C20 0 52 0 62 10" fill="none" stroke="#ff7a6b" stroke-width="7" stroke-linecap="round"/><polygon points="56,2 70,14 55,18" fill="#ff7a6b"/></svg><span class="nm2">Overhand</span><div class="sw"></div><div class="s">6.2</div><span class="k">7</span></div>
+   <div class="sk"><svg viewBox="0 0 93 66" width="93" height="62"><circle cx="72" cy="20" r="9" fill="none" stroke="#7d8697" stroke-width="2.5"/><rect x="62" y="32" width="20" height="26" rx="5" fill="none" stroke="#7d8697" stroke-width="2.5"/><path d="M8 20 H50" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/><polygon points="50,11 64,20 50,29" fill="#ffffff"/><path d="M6 12 V28" stroke="#fff" stroke-width="4"/></svg><span class="nm2">Stiff Jab</span><span class="k">8</span><span class="c">5</span></div>
+  </div>
+  <div class="row">
+   <div class="sk"><svg viewBox="0 0 93 66" width="93" height="62"><circle cx="72" cy="20" r="9" fill="none" stroke="#7d8697" stroke-width="2.5"/><rect x="62" y="32" width="20" height="26" rx="5" fill="none" stroke="#7d8697" stroke-width="2.5"/><path d="M40 8 H58 V24 Q49 34 40 24 Z" fill="#7fd0ff"/></svg><span class="nm2">Block high</span><span class="k">Q</span><span class="c" style="color:#aab1bf;font-size:11px">hold</span></div>
+   <div class="sk"><svg viewBox="0 0 93 66" width="93" height="62"><circle cx="72" cy="20" r="9" fill="none" stroke="#7d8697" stroke-width="2.5"/><rect x="62" y="32" width="20" height="26" rx="5" fill="none" stroke="#7d8697" stroke-width="2.5"/><path d="M40 32 H58 V48 Q49 58 40 48 Z" fill="#7fd0ff"/></svg><span class="nm2">Block low</span><span class="k">E</span><span class="c" style="color:#aab1bf;font-size:11px">hold</span></div>
+   <div class="sk"><svg viewBox="0 0 93 66" width="93" height="62"><circle cx="72" cy="20" r="9" fill="none" stroke="#7d8697" stroke-width="2.5"/><rect x="62" y="32" width="20" height="26" rx="5" fill="none" stroke="#7d8697" stroke-width="2.5"/><circle cx="56" cy="20" r="9" fill="none" stroke="#7fd0ff" stroke-width="3" stroke-dasharray="3 3"/><path d="M8 20 H36" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><polygon points="36,13 48,20 36,27" fill="#ffffff"/></svg><span class="nm2">Slip</span><span class="k">R</span><span class="c">4</span></div>
+   <div class="sk cd" style="--p:30%"><svg viewBox="0 0 93 66" width="93" height="62"><circle cx="72" cy="20" r="9" fill="none" stroke="#7d8697" stroke-width="2.5"/><rect x="62" y="32" width="20" height="26" rx="5" fill="none" stroke="#7d8697" stroke-width="2.5"/><path d="M48 14 Q56 40 80 22" fill="none" stroke="#7fd0ff" stroke-width="4" stroke-dasharray="4 3"/></svg><span class="nm2">Roll</span><div class="sw"></div><div class="s">0.8</div><span class="k">F</span></div>
+   <div class="sk"><svg viewBox="0 0 93 66" width="93" height="62"><circle cx="72" cy="20" r="9" fill="none" stroke="#7d8697" stroke-width="2.5"/><rect x="62" y="32" width="20" height="26" rx="5" fill="none" stroke="#7d8697" stroke-width="2.5"/><path d="M84 58 C40 60 30 40 58 22" fill="none" stroke="#7fe39a" stroke-width="5" stroke-linecap="round"/><polygon points="50,18 66,16 60,30" fill="#7fe39a"/></svg><span class="nm2">Counter</span><span class="k">C</span><span class="c">6</span></div>
+   <div class="sk"><svg viewBox="0 0 93 66" width="93" height="62"><circle cx="34" cy="22" r="10" fill="none" stroke="#fff" stroke-width="3"/><path d="M24 36 H44 V58 H24 Z M40 40 H60" fill="none" stroke="#fff" stroke-width="3"/></svg><span class="nm2">Clinch</span><span class="k">V</span><span class="c">5</span></div>
+   <div class="sk"><svg viewBox="0 0 93 66" width="93" height="62"><path d="M14 26 q8 -10 16 0 t16 0 t16 0 M14 44 q8 -10 16 0 t16 0 t16 0" fill="none" stroke="#7fe39a" stroke-width="4" stroke-linecap="round"/></svg><span class="nm2">Breathe</span><span class="k">SPACE</span></div>
+   <div class="sk" style="border-style:dashed;background:#0f1218"><span class="nm" style="color:#8e96a6;left:8px;bottom:26px">train a move<br>to fill this</span></div>
+  </div>
+ </div>
+
+ <div class="side"><div class="lab">THIS EXCHANGE</div>
+  <div class="box chain"><h5>YOUR COMBINATION</h5><span class="dn">Jab</span><span class="dn">Cross</span><span>Left Hook +18% crit</span></div>
+  <div class="box"><h5>LAST</h5>Your Cross landed: <b style="color:#ff8a8a">-11 head</b>. He is winding up a hook.</div>
+ </div>
+</div>
+</body></html>
