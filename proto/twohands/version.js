@@ -4,6 +4,10 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.29', date: '2026-12-04', items: [
+    'Decks page: the boxing fan shows the real card pictures; fan cards are picture only with the green stamina dot; the hover box opens below the deck, off the fighters, and says stamina.',
+    'Deck pictures redone: the BJJ triangle, arm lock and pull guard staged on our own rig and painted with belts; the MMA ground cards show the punch landing; feet read as feet; one strike mark everywhere (three short white lines).',
+  ] },
   { v: '0.597.28', date: '2026-12-04', items: [
     'Commentary: the WHY now comes from the rules themselves - the defence that beat the punch, the counter after a miss, the feint, the range, a tired man (by name and stamina), a hurt, the crit odds - not a guess from the log.',
     'The booth headline says who won the exchange and by how much ("IRON WINS IT 16-6", "EVEN TRADE 7-7"), the big punch under it; NEXT reads "NEXT: IRON ATTACKS - Iron made you miss, so the lead is his"; the punches never thrown share one line; at most 5 lines.',

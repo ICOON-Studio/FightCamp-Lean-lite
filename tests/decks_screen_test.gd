@@ -5,6 +5,7 @@ extends SceneTree
 ## painted or honestly blank; the boxing deck's count matches the rules (F4Data); no built-in tooltip anywhere.
 ## DECKS3/4: the fan sits small (<= 24% of the width) in the corner each painting leaves empty and covers no man (DecksData
 ## fan_at / men); each painting has the box's own shape, so the crop shown is the one the men boxes describe.
+## DECKS5: a fan card is art only with the green stamina dot (one label at most).
 ## Prints DECKS_SCREEN failures=N and quits 1 on a failure.
 ##   Godot --headless --audio-driver Dummy --path . --script res://tests/decks_screen_test.gd
 
@@ -65,6 +66,9 @@ func _panels(scr: Control, win: Vector2i) -> void:
 				fc += 1
 				if str(c.get_meta("painted", "")) != "":
 					painted += 1
+				var words := c.find_children("*", "Label", true, false).size()
+				if words > 1:   # DECKS5 (critic DECKS4C S4): a fan card is the painting + the stamina dot, no 6 px HUD text
+					_fail("panel %s fan card %d carries %d labels (art only + the stamina dot)" % [id, i, words])
 		var st := str(p.get_meta("st"))
 		if fc != 3:
 			_fail("panel %s fan has %d cards" % [id, fc])

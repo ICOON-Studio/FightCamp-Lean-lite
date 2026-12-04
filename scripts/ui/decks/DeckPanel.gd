@@ -92,9 +92,8 @@ func _fan(cards: Array, st: String, noplay: Dictionary) -> void:
 	for i in 3:
 		var c: Control
 		if ids.size() > i:
-			c = Cards.card(_find(cards, str(ids[i])), FAN_CARD)
+			c = Cards.fan_face(_find(cards, str(ids[i])), FAN_CARD)   # DECKS5: art-only, the green stamina dot (critic S4)
 			c.scale = Vector2.ONE * FAN_SCALE
-			Cards.quiet(c)
 		else:
 			c = Cards.back(FAN_CARD)
 			c.scale = Vector2.ONE * FAN_SCALE

@@ -51,6 +51,33 @@ static func _own_painting(b: Button, t: Texture2D, art: String) -> void:
 	b.set_meta("painted", t.resource_path)
 
 
+## DECKS5 (critic DECKS4C S4: "the fan cards carry their full HUD text at ~6 px - unreadable noise"): a FAN card is the painting
+## alone in its family frame with the green stamina dot; the numbers belong in the browse. Meta painted as card() sets it.
+static func fan_face(c: Dictionary, sz: Vector2) -> Control:
+	var kind := str(c.get("kind", "punch"))
+	var art := str(c.get("art", ""))
+	var t: Texture2D = null
+	if art.contains("_"):
+		t = Pics.tex(OWN + art + ".webp")
+	elif Art.key(str(c.id)) != "":
+		t = Art.tex(str(c.id))
+	var p := Control.new()
+	p.size = sz
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.name = "Card_" + str(c.id)
+	var win := Art.mask(p, Rect2(Vector2.ZERO, sz), 12)
+	win.add_theme_stylebox_override("panel", Kit.style(Art.CARD_BG, Kit.CLEAR, 12, 0))
+	if t != null:
+		Art.paint(win, sz, t, art if art != "" else str(c.id), false)
+		p.set_meta("painted", t.resource_path)
+	Kit.box(p, Rect2(Vector2.ZERO, sz), Kit.CLEAR, Art.FAM_COL.get(FAM.get(kind, "defence"), Kit.GOLD), 12, 7)
+	if c.has("cost"):
+		var dot := Kit.box(p, Rect2(10, 10, 66, 66), Kit.GRN, Color(0, 0, 0, 0.75), 33, 4)
+		Kit.put(dot, str(int(c.cost)), 50, Kit.INK, Rect2(0, 2, 66, 66), HORIZONTAL_ALIGNMENT_CENTER, "display")
+	quiet(p)
+	return p
+
+
 ## a card in a fan: no hover of its own (the fan is the button)
 static func quiet(c: Control) -> void:
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -7,7 +7,7 @@ $('ver').textContent = window.RS_CHANGES ? 'v' + window.RS_CHANGES[0].v : '';
 const FAMC = { punch: '#ff7a45', kick: '#ff7a45', knee: '#ff7a45', elbow: '#ff7a45', trick: '#b48cff', defence: '#5fa8ff', move: '#5fe08e', grapple: '#ffb547', submission: '#ff4d5a', answer: '#5fa8ff' };
 const KIND = { punch: 'PUNCH', kick: 'KICK', knee: 'KNEE', elbow: 'ELBOW', trick: 'TRICK', defence: 'DEFENCE', move: 'MOVE', grapple: 'GRAPPLE', submission: 'SUBMISSION', answer: 'ANSWER' };
 const artH = (c) => (c.art ? '<div class="art"><img src="img/cards_b/' + c.art + '.webp" alt="" draggable="false"></div>' : '<div class="art none"></div>');
-const tipOf = (c) => '<b>' + c.n + '</b> - ' + KIND[c.kind].toLowerCase() + (c.cost ? ', costs ' + c.cost : ', free')
+const tipOf = (c) => '<b>' + c.n + '</b> - ' + KIND[c.kind].toLowerCase() + (c.cost ? ', ' + c.cost + ' stamina' : ', free')
   + (c.hit != null ? '<br>Hit ' + c.hit + '% - damage ' + c.dmg + ' - crit ' + c.crit + '%' : c.base != null ? '<br>Works ' + c.base + '% before skills' : '')
   + (c.where ? '<br>Played ' + c.where : '') + (c.art ? '' : '<br><i>No painting yet.</i>');
 /* one card in the fight's face: the numbers of a strike in boxes, a grapple's chance as one big number */
@@ -36,10 +36,16 @@ function browse(id) { const d = DECKS.find((x) => x.id === id); if (!d) return;
 const close = () => $('browse').classList.remove('on');
 document.addEventListener('click', (e) => { const f = e.target.closest('.fan[data-deck]'); if (f) { browse(f.dataset.deck); return; } if (e.target.id === 'bx') close(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-/* our styled hover panel (never a default tooltip): beside the thing, kept on the screen */
+/* our styled hover panel (never a default tooltip): beside the thing, kept on the screen. DECKS5 (critic DECKS4C S3: the box lay on the
+   next panel's fighter): inside a deck panel it opens UNDER that panel (over the gap and the next title band), or above it when there
+   is no room below - never over a painting. */
 const tp = $('tip');
 document.addEventListener('mouseover', (e) => { const t = e.target.closest('[data-tip]'); if (!t) { tp.style.display = 'none'; return; }
   tp.innerHTML = t.dataset.tip; tp.style.display = 'block'; const r = t.getBoundingClientRect(), w = tp.offsetWidth, h = tp.offsetHeight;
+  const dk = t.closest('.deck');
+  if (dk) { const b = dk.getBoundingClientRect();
+    tp.style.left = Math.max(8, Math.min(innerWidth - w - 8, b.right - w)) + 'px';   /* right-aligned: the next title's name stays seen */
+    tp.style.top = (b.bottom + 4 + h < innerHeight - 4 ? b.bottom + 4 : Math.max(8, b.top - h - 4)) + 'px'; return; }
   tp.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right + 10 + w < innerWidth ? r.right + 10 : r.left - w - 10)) + 'px';
   tp.style.top = Math.max(8, Math.min(innerHeight - h - 8, r.top)) + 'px'; });
 window.DECKS_PAGE = { decks: DECKS.map((d) => d.id), browse, close };

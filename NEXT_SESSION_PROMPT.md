@@ -27,6 +27,10 @@ AFTER NARRATE7 LANDS (it owns these files): the narrator still says "Iron attack
   re-posed from our rig first; ~10 Ludo credits left). Main .godot cache: 329 OVERHAND1 imports copied in from wt_tmp/HUDC5/imp (S597).
 HUDC5 landed (b959847ef); its fresh critic 5: MATCH 7 / READ 6 (docs/hudc5/exe_critic5_review.md, 12-point list) -> HUDC6 AFTER
   NARRATE7 lands (booth one fixed home top right, one place for what happened, flat punch lead + ring under his feet, one-row hand).
+NARRATE7 landed (112122705): on main fight4_watch_test ok (179 beats, BOUNDS 0) + fight4_replay3d_test ok (76 beats, diff 0). Its film
+  critic still to run (a tab: python tools/video_critic_frames.py ops/previews/s597_narrate7/narrate7_film_a.mp4 --brief
+  ops/previews/s597_narrate3/critic_brief_a.md --fps 2 --model claude-opus-5-5 --out ops/previews/s597_narrate7/narrate7_film_a.mp4.critic.md).
+  HUDC6 (c61) carries NARRATE7 item 3 (the .exe booth) + the booth one home top right in both homes.
 STILL OPEN: the boxing deck's own fight cards keep the old star spark (outside DECKS4's brief). VOICE2 waits on his money call
 (Google credits depleted: top up / AI Studio free page in a NEW Chrome window / Ludo).
 
