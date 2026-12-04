@@ -4,6 +4,9 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.22', date: '2026-12-04', items: [
+    'The hit words at the ring edge now read like a ringside call: YOU HIT HIM WITH / THE LEFT HOOK / FOR 12 TO THE HEAD (a crit: YOU ROCK HIM WITH; Iron: IRON HITS YOU WITH). The same words in the game.'
+  ] },
   { v: '0.597.21', date: '2026-12-04', items: [
     'Cards by AREA: click HIS figure (top right: head, torso or legs) and only the cards for that area stay (his head = punches and kicks to the head); click again or ALL for every card. A throw resets it.',
     'Your defence by area: on his attack, click YOUR figure (top left) - your head shows Block high, Slip / Roll, Step back, Clinch; your torso Block low; your legs Block low (it checks a low kick) and Step back; the matching Block button is marked. Nothing is picked for you.',

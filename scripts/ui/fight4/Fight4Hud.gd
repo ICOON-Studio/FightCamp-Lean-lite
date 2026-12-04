@@ -17,6 +17,7 @@ const Help := preload("res://scripts/ui/fight4/Fight4StateHelp.gd")
 const Holo := preload("res://scripts/ui/fight4/Fight4Holo.gd")
 const Gauge := preload("res://scripts/ui/fight4/Fight4Gauge.gd")
 const Tiles := preload("res://scripts/ui/fight4/Fight4Tiles.gd")
+const Call := preload("res://scripts/ui/fight4/Fight4Call.gd")
 
 const STYLE_N := {"out": "Out-fighter", "press": "Pressure fighter", "counter": "Counter-puncher"}
 const PW := 560.0                 # a plate's width (Kit.PLATE_L)
@@ -204,11 +205,15 @@ func replay(scr) -> void:
 	for k in [0, 1]:
 		var took: Array = _tk[1 - k]   # what k's punches took from the other man
 		var hits := 0
+		var names: Array = []   # S597: the landed punches, for the ringside call
+		var crit := false
 		for c in lane_data.get("cols", []):
 			for x in (c as Dictionary).get("me" if k == 0 else "he", []):
 				var t := "%s %s %s" % [str(x.get("stamp", "")), str(x.get("flag", "")), str(x.get("sub", ""))]
 				if _dmg_re.search(t) != null and not str(x.get("cls", "")).contains(" df"):
 					hits += 1
+					names.append(str(x.get("title", "")))
+					crit = crit or t.contains("CRIT")
 		var dmg := int(took[0]) + int(took[1])
 		if dmg <= 0:
 			continue
@@ -246,12 +251,11 @@ func replay(scr) -> void:
 		back.position = Vector2(-20.0 if right else -50.0, -4)
 		back.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		box.add_child(back)
-		var lands := "YOU LAND" if str(who[k]) == "YOU" else str(who[k]) + " LANDS"
-		Kit.outline(Kit.put(box, Kit.say(lands), 34, col, Rect2(0, 0, REPLAY_W, 40), al, "arcade")).add_theme_constant_override("outline_size", 8)
-		var big := Kit.put(box, "%d HIT%s" % [hits, "" if hits == 1 else "S"], 120, col, Rect2(0, 30, REPLAY_W, 120), al, "arcade")
-		Kit.outline(big).add_theme_constant_override("outline_size", 12)
-		var dl := Kit.put(box, "  ".join(parts), 62, Color.WHITE, Rect2(0, 146, REPLAY_W, 70), al, "arcade")
-		Kit.outline(dl).add_theme_constant_override("outline_size", 10)
+		var cr: Array = Call.rows(str(who[k]), names, int(took[0]), int(took[1]), crit)   # S597 owner: "like a speaker would say it"
+		Kit.outline(Kit.put(box, Kit.say(cr[0]), 40, col, Rect2(0, 0, REPLAY_W, 46), al, "arcade")).add_theme_constant_override("outline_size", 8)
+		var fs := Call.fit(cr[1], REPLAY_W, 96, 46)
+		Kit.outline(Kit.put(box, cr[1], fs, col, Rect2(0, 44, REPLAY_W, 104), al, "arcade")).add_theme_constant_override("outline_size", 12)
+		Kit.outline(Kit.put(box, cr[2], Call.fit(cr[2], REPLAY_W, 62, 40), Color.WHITE, Rect2(0, 146, REPLAY_W, 70), al, "arcade")).add_theme_constant_override("outline_size", 10)
 		for l in box.get_children():
 			if l is Label:
 				(l as Label).clip_text = false   # the lean overhangs the box
