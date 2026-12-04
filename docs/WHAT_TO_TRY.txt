@@ -1,3 +1,18 @@
+S597 build 3 (4 Dec, after midnight) - BOTH MEN IN EVERY EXCHANGE TILE, THE NEW ROUND RULE, REPLAY A FIGHT
+
+IN THE .EXE (TITLE > NEW FIGHT, or any booked career bout):
+Z1. EXCHANGE TILES SHOW BOTH MEN (your note "need to show action reaction from both fighters"): one tile a beat with the
+    punch and his answer, one line per man in his colour; no tooltip left open.
+Z2. THE LEAD = a glove thrown along the top rope in the leader's colour (your mark 06; round 4 makes it a low smear - next build).
+Z3. RANGE TABS: LONG on the left, CLOSE on the right (your note).
+Z4. CARDS v2: the ink figure on each card shows where the punch lands (your card-frame note is being built for the next build).
+Z5. A CLOSE ROUND goes to whoever controls the middle, then whoever pushes more (your rule "whoever control middle and pushes
+    more should be rewarded") - the same on the online page.
+Z6. TITLE > REPLAY A FIGHT: a finished card fight replayed in our 3D ring (first version: the sample bout; a "Replay in 3D"
+    button on the fight's end screen comes next).
+COMING NEXT: the narrator booth in the .exe (your "put the narrator in the exe too"), your card frame, the decks page,
+    TITLE > FREE PLAY (move your boxer and hit a bag), sharper fighters.
+
 S597 build 2 (3 Dec, evening) - YOUR LOOK C IN THE .EXE
 
 IN THE .EXE (TITLE > NEW FIGHT, or any booked career bout):

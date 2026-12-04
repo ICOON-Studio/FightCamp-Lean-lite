@@ -74,3 +74,13 @@ Another session holds CARDS2 (round judging, all OFF) uncommitted in fight4_rule
 
 ## Trap
 - `git checkout --detach main` in a worktree refuses when my own copied-in data files differ: `git restore -- <them>` first.
+
+## Night (~23:50-01:15)
+- His "Yes, rebuild and push": site 1e2bfea = v0.597.8 + step-back leads + CARDS2 round rule live (PUBLIC_SERVER_TEST 12 passed,
+  F4_SERVER ok); all pages are behind the sign-in, so the version is read only after signing in (/healthz ok).
+- .exe build 3 exported from wt/s597_clean at 9ced150ff (HUDC3, cards v2, LONG/MID/CLOSE, CARDS2, REPLAY A FIGHT): shipped-pack
+  fight4_screen_test failures=0 exchanges=16 rounds=2; took 70 min under the heat governor (6 workers + S596's Cascadeur + SHARPMEN).
+- His asks: "put the narrator in the exe too" -> NARREXE1 (c32); a decks page like a staff screen of a mobile manager (layout
+  only) -> DECKS1 (c33); free control in an empty ring ("Yes, build it") -> TASK_FREEPLAY1, queued for the next free tab (6-tab cap
+  enforced by a hook: close a waiting worker or wait).
+- NARRATE5 critic 6 (sofa 5: sizes guessed off 960 px frames) -> NARRATE6 films at 1920.

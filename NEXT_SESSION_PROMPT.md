@@ -11,19 +11,18 @@ His BROTHER and FRIEND play the WEB page: https://punchers-chance-test.onrender.
 live push 60ea4a8 = v0.597.6; agent4.html = their Claude explains every move). Codes: proto/twohands/site/data/tester_codes.json labels
 owner / brother / friend (all three hashes checked against the live site). Rebuild ONLY from `git archive HEAD proto/twohands`
 (+ tester_codes.json) and make_site.py; a push restarts the server and CUTS a bout in progress - ASK HIM FIRST when he is playing.
-WAITING TO DEPLOY (his word IN THIS SESSION - a relay from another session was refused by auto mode, ~21:35): site commit e5d4f11 in
-E:/FightCamp/tmp/punchers-chance-test is built + committed, NOT pushed: v0.597.7 (NARRATE4) + the punch-then-step-back quick leads
-(84c14ded4) + f4_strip.js (make_site now copies it, 791133eda). It predates CARDS2 ON (888b81523, close rounds to generalship then
-aggression): ask him whether to push it as built or rebuild from HEAD with CARDS2.
+SITE LIVE (his "Yes, rebuild and push", ~23:55): 1e2bfea = v0.597.8 (NARRATE5 words) + step-back leads + CARDS2 round rule;
+PUBLIC_SERVER_TEST 12 passed, F4_SERVER ok bouts=20 (public_server_test needs the built copy folder as its argument).
 
 ## RUNNING / QUEUED (one worker on each fight screen at a time; he plays ArcheAge in the evening - RAM guard pauses Godot >85%)
-- RUNNING (~21:45): CARDFACE4 (c23, his card-frame note + critic's 1-8), NARRATE5 (c24, booth words), SHARPMEN2 (c25, waits for the
-  SHARPMEN1 render chain - Godot 52116 + runner, PAUSED by the guard while he plays - then ships the 1024 pictures; until then main holds
-  5355 uncommitted files: NO export from main), DEFENCE3 (c28, node probe round 3: cut the Guard face, CATCH, COVER costs, genTie 1
-  baseline; DEFENCE2 critics 6/6 and 5/6).
-- QUEUED: HUDC4 (.exe round 4, TASK_HUDC4.md; HUDC3 critic MATCH 7 / READ 6; range order stays HIS: LONG left, CLOSE right) after
-  CARDFACE4; REPLAY3D2 (end-panel buttons, the replay test re-run + 3 stills); then export from a clean worktree (E:/FightCamp/wt/
-  s597_clean exists, seeded) once SHARPMEN2 has shipped.
+- RUNNING (~00:40): SHARPMEN2 (c25, waits for the render chain; then ships 1024 pictures - NO export from main until then),
+  DEFENCE3 (c28, probe), NARRATE6 (c29, booth words round 6: sofa sizes; critic 6 on NARRATE5), CARDFACE4B (c30, finishes CARDFACE4
+  in wt/cardface4), NARREXE1 (c32, his "put the narrator in the exe too": A = F4Narrate.gd port + match test, B = booth after HUDC4),
+  DECKS1 (c33, his decks page: a panel per discipline deck, our art, web then .exe).
+- .EXE BUILD 3 DONE 01:05 (9ced150ff, shipped-pack screen test failures=0); WHAT_TO_TRY build 3 in Builds/
+- QUEUED: FREEPLAY1 (his "Yes, build it": TITLE > FREE PLAY, WASD + punch keys, a bag; raw clips the FIGHTPLAYER2 way) at the next
+  free tab (6-tab cap); HUDC4 after CARDFACE4B; REPLAY3D2 relaunch (part A1 done 717f54bfb; stills after SHARPMEN2, buttons after
+  HUDC4 + NARRATE6); NARREXE1 part B after HUDC4.
 - Watch data committed twice (76279c6f8 genTie, 14bb58212 CARDS2 ON): FIGHT4_WATCH ok beats=179 same_result=true. Any rules / TUNE change
   -> remake from a clean archive (f4_two_bots base=spawn seed=4242 save=tests/data), test in the clean worktree.
 - Board questions open: Q-S294-375 animated cards, Q-376 (answered: needs changes -> done in CARDFACE3), Q-377 narrator hold,

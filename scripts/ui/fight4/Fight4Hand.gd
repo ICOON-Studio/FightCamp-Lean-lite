@@ -8,6 +8,7 @@ extends RefCounted
 ## the last; with feintFree the fake is on top of the 3 punches (a 5th slot opens).
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
+const Seat := preload("res://scripts/ui/fight4/Fight4CardSeat.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const C := preload("res://scripts/rules/fight4/F4Core.gd")
 
@@ -340,6 +341,8 @@ func _hand(hand: Control) -> void:
 	cpl.name = "HandCaption"
 	var hl := Kit.put(cpl, cap, 16, Kit.CAP, Rect2(10, 0, cpl.size.x - 12, 24), HORIZONTAL_ALIGNMENT_LEFT, "bold")
 	hl.mouse_filter = Control.MOUSE_FILTER_PASS
+	if Seat.legend_on():   # CARDFACE4 item 7: the card legend over the hand for the first three fights, then only on hover
+		Seat.legend(hand, Vector2(cpl.size.x + 10.0, -1))
 	Kit.help(hl, "# Your hand\nUP TO|%s cards, in click order\nPUNCHES|%s at most\nMOVES|%s at most\nAND|a Guard\nNUMBERS|from %s" % [D.num(T.seqMax), D.num(T.comboMax), D.num(T.moves), rn(d)], "up")
 	var cards: Array = []
 	for id in f.list:

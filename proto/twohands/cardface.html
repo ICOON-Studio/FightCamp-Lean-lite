@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>CARDFACE3 - the card faces, before / after</title>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>CARDFACE4 - the card faces</title>
 <style>html,body{overflow:auto!important;height:auto!important}body{background:#05070c;color:#e9edf5;font:16px/1.25 Bahnschrift,"Segoe UI",sans-serif;margin:0;padding:18px 24px;width:1872px}
 h1{font:400 40px 'CF Display',sans-serif;font-style:italic;letter-spacing:1px;margin:0 0 4px}h2{font:400 26px 'CF Display',sans-serif;letter-spacing:1px;margin:14px 0 6px;color:#9aa6bd}
-.row{display:flex;gap:8px;margin:0 0 22px;padding-top:16px}.row .ac{flex:0 0 160px;max-width:160px}
+.row{display:flex;gap:8px;margin:0 0 22px;padding-top:16px}.row .ac{flex:0 0 150px;max-width:150px}.row.z2{zoom:2;gap:6px}
 .legend{display:flex;gap:22px;align-items:center;font:600 14px 'CF Label',sans-serif;color:#cfd6e6;margin:4px 0}.legend i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border-radius:3px}</style></head>
-<body><h1>CARDS - THE INK FIGURE, SPEED CHEVRONS, NO SPEED WORD (CARDFACE3)</h1>
-<div class="legend"><span><i style="background:#ffe36e"></i>LIGHT power</span><span><i style="background:#ff9a2e"></i>MEDIUM power</span><span><i style="background:#ff3b30"></i>HEAVY power</span><span><i style="background:#4da3ff"></i>what a defence covers</span><span><i style="background:#5fe08e"></i>a step</span><span><i style="border:1.5px dashed #b48cff"></i>a feint: what he looks at</span><span><i style="background:#15110b;border:1.5px solid #ffc83a"></i>the figure: card ink, gold rim</span><span style="display:flex;align-items:center;gap:6px"><span class="cfsp" style="margin:0"><i class="on"></i><i class="on"></i><i class="on"></i></span>fast &nbsp;<span class="cfsp" style="margin:0"><i class="on"></i><i class="on"></i><i></i></span>medium &nbsp;<span class="cfsp" style="margin:0"><i class="on"></i><i></i><i></i></span>slow</span></div>
+<body><h1>CARDS v3 - THE MEDALLION SEAT, THE HIT IN THE PAINTING, SPEED STREAKS (CARDFACE4)</h1>
+<div id="leg"></div>
 <div id="out"></div>
 <script type="module">
 import { CARDS, CRIT_MUL } from './core/fight4_rules.mjs';
 import { pcard, boxes, loadArt } from './fight4_hud.js';
-import { injectCardFace } from './cardface.js';
+import { injectCardFace, legend } from './cardface.js';
 const css = (await (await fetch('fight4.html')).text()).match(/<style>([\s\S]*?)<\/style>/)[1];
 const st = document.createElement('style'); st.textContent = css; document.head.prepend(st);
-injectCardFace(); document.body.classList.remove('cf');   /* fight4_hud.js turns the fonts on for the whole page; here only the AFTER rows */ await loadArt(); await document.fonts.load("26px 'CF Display'"); await document.fonts.load("12px 'CF Label'");
+injectCardFace(); document.getElementById('leg').innerHTML = legend(); await loadArt(); await document.fonts.load("26px 'CF Display'"); await document.fonts.load("12px 'CF Label'");
 const SPD = (c) => '<span class="spd">SPEED ' + (4 - c.w) + '</span>';
 const P = ['jab', 'stiff', 'bjab', 'cross', 'bcross', 'check', 'hook', 'rhook', 'bhook', 'over', 'upper'];
 const punch = (id, after) => { const c = CARDS[id], o = { hit: c.hit, dmg: c.dmg, crit: c.crit, critDmg: Math.round(c.dmg * CRIT_MUL[c.w]) }; const line = c.push ? '+ pushes him back' : c.jab ? '+ next punch crit +5' : c.zone === 'body' ? '+ head punches crit +5' : c.line === 'up' ? '+ cannot be slipped' : c.w === 3 ? '- miss it and he leads' : '';
@@ -31,9 +31,10 @@ const O = [ // [id, name, kind (before), big, big colour, small, line, cost]
   ['back', 'Step back', '<span style="color:var(--grn)">MOVE</span>', 'LONG', 'grn', 'one range away', 'costs 1', 1],
   ['circle', 'Circle out', '<span style="color:var(--grn)">MOVE</span>', 'OFF', 'grn', 'he gets the ropes', 'costs 1', 1]];
 const other = ([id, name, kind, big, bc, sm, line, cost], after) => pcard({ cls: 'click', art: id, noFace: !after, cost, name, kind, body: '<div class="big"' + (bc ? ' style="color:var(--' + bc + ')"' : '') + '>' + big + '</div><div class="sm">' + sm + '</div>', line, lineCls: 'd' });
-const sec = (t, cards, after) => '<h2>' + t + '</h2><div class="row' + (after ? ' cf' : '') + '">' + cards.join('') + '</div>';
+const sec = (t, cards, after) => '<h2>' + t + '</h2><div class="row cf">' + cards.join('') + '</div>';
+const ZP = ['hook', 'bjab', 'upper', 'rhook', 'over', 'cross'], ZO = ['blockhigh', 'blocklow', 'guard', 'slip', 'roll', 'clinch'];
 document.getElementById('out').innerHTML =
-  sec('PUNCHES - BEFORE (today)', P.map((id) => punch(id, 0))) + sec('PUNCHES - AFTER', P.map((id) => punch(id, 1)), 1) +
-  sec('DEFENCE, TRICK, STEPS - BEFORE (today)', O.map((o) => other(o, 0))) + sec('DEFENCE, TRICK, STEPS - AFTER', O.map((o) => other(o, 1)), 1);
+  sec('PUNCHES (hand size, 150 x 236)', P.map((id) => punch(id, 1)), 1) + sec('DEFENCE, TRICK, STEPS', O.map((o) => other(o, 1)), 1) +
+  '<h2>2x ZOOM</h2><div class="row z2 cf">' + ZP.map((id) => punch(id, 1)).join('') + '</div><div class="row z2 cf">' + O.filter((o) => ZO.includes(o[0])).map((o) => other(o, 1)).join('') + '</div>';
 document.body.dataset.ready = '1';
 </script></body></html>

@@ -234,13 +234,6 @@
    "eta": "~3 h",
    "status": "running"
   },
-  "CARDFACE4": {
-   "seat": "claude",
-   "title": "Card frame: one thin frame, art edge to edge, medallion, glow on the hit",
-   "started": "2026-12-03T21:36",
-   "status": "superseded",
-   "note": "console tab c23 (S597); paused itself on low RAM at 22:32 (his game) - card faces both homes + seat test done, uncommitted; needs screen test, stills, 945 bouts, sheet, commit -> CARDFACE4B (c30) in the same worktree"
-  },
   "SHARPMEN2": {
    "seat": "claude",
    "title": "Sharper fighters: finish the 1024 render chain and ship it",
@@ -287,8 +280,15 @@
    "seat": "claude",
    "title": "The DECKS page (his ask): a panel per discipline deck with our art, web then .exe",
    "started": "2026-12-03T23:59",
+   "status": "done",
+   "note": "c0cee56c4 on main (web decks.html v0.597.11 + .exe TITLE > DECKS); art in boxer kit for every sport -> DECKS2"
+  },
+  "DECKS2": {
+   "seat": "claude",
+   "title": "Decks art in each sport's own gear (his 'wrestelers are wearing gloves'): panels + every card",
+   "started": "2026-12-04T01:46",
    "status": "running",
-   "note": "console tab c33 (S597)"
+   "note": "console tab c34 (S597)"
   }
  },
  "codex_budget": {

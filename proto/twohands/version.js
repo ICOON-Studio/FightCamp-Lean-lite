@@ -4,6 +4,8 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.12', date: '2026-12-04', items: [
+    'fight4.html cards (CARDFACE4, your note "card frame needs optimizing" + the critic\'s list): one thin frame in the punch\'s power colour with the painting edge to edge; the cost coin inside the corner; HIT / STOPS a big plain number on a soft dark corner (no box); the punch glows IN the painting where it lands; the target figure sits in a gold medallion at the right edge, below the fighters; hooks show an arc from their side, the uppercut an up arrow, each defence its own shape (bar, low bar, shield, ghost head, U, arms); speed is 3 cream streaks over the name (gold is only cost now); the numbers are icons + numbers (hover for the word); a one-line legend over the hand for your first three fights.'] },
   { v: '0.597.11', date: '2026-12-04', items: [
     'decks.html (new): the DECKS page - one panel a discipline (boxing, kickboxing, muay thai, wrestling, BJJ, MMA, karate) with its own painting of our two men, a fan of three of its real cards, the number of cards and whether you can play it. PLAY on boxing opens the fight; the others say IN TESTING (rules built, not on the fight screen yet) and karate COMING SOON. Click a fan to see every card of that deck.',
     'New card paintings for the kicks, knees, elbow and grappling cards the decks show (Low Kick, Body Kick, Head Kick, Knee, Knee to the Head, Elbow, Takedown, Tie Up, Body Lock, Pull Guard, Triangle, Arm Lock).',
