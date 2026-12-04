@@ -84,3 +84,18 @@ Another session holds CARDS2 (round judging, all OFF) uncommitted in fight4_rule
   only) -> DECKS1 (c33); free control in an empty ring ("Yes, build it") -> TASK_FREEPLAY1, queued for the next free tab (6-tab cap
   enforced by a hook: close a waiting worker or wait).
 - NARRATE5 critic 6 (sofa 5: sizes guessed off 960 px frames) -> NARRATE6 films at 1920.
+
+## Late night (S597, after build 3)
+- His "how do we add kickboxing fight next and fix the progression ?" + "all of them" -> TASK_KICKFIGHT1 (one engine, two decks:
+  the kick cards of fight4m come into fight4_rules / F4Rules as a deck, boxing 0-diff; web, then .exe, then kick renders) and
+  TASK_PROGRESS2 (walk the career to the pro debut; the dealt deck = the moves his boxer knows at Usable 30 - F4Career reads stats
+  only today, MoveMastery / MoveTree never reach the card fight; decks lock until a coach of that art is hired; scope + probe +
+  two critics, then his "Build it").
+- His "are we missing animations we need to buy ?" -> no purchase: the gaps are the overhand (no pack has one), the clinch shove
+  (Mixamo pool first) and a referee (not on any screen yet). His "do it your self , make the fighter leaning his body in and the
+  punch coming from out and above behind him" -> TASK_OVERHAND1 (Cascadeur on the CASCREFINE1 route, shared one at a time).
+- NARRATE6 critic (video_critic_frames): WHAT 7 / WHY 5 / SOFA 5 / IN THE WAY 7 = 6, second red round -> METHOD line (the WHY
+  from a cause record in the rules, sizes proven in the DOM) and TASK_NARRATE7 (audit first). Critic file docs/narrate6/.
+- CARDFACE4 done (2b49ed854, cards v3), board Q-S294-380; its fresh critic CARDFACE4C waits for a tab (Agent tool refused).
+- Launched: FREEPLAY1 (c35; first commit 562d2e0ac in its worktree), HUDC4 (c36). Queue at the next free tab: KICKFIGHT1,
+  OVERHAND1, NARRATE7, CARDFACE4C, PROGRESS2.

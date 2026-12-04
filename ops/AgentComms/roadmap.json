@@ -5582,7 +5582,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-04 02:14 board_sync",
+  "updated": "2026-12-04 02:45 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5947,12 +5947,6 @@
     "state": "LANDED - Claude collects"
    },
    {
-    "title": "Look C .exe round 3: both men in every exchange tile (your note), the thrown-glove lead, the critic's list to 10",
-    "who": "",
-    "started": "2026-12-03T19:21",
-    "run": "HUDC3"
-   },
-   {
     "title": "Web fight page tidy: the holo at the .exe size, both men in the strip, \"Iron attacks\" once, no freeze, the thrown-glove lead",
     "who": "",
     "started": "2026-12-03T19:21",
@@ -5984,18 +5978,6 @@
     "run": "DEFENCE3"
    },
    {
-    "title": "Narrator booth round 6: sofa sizes, cause before dice, NEXT with its rule, nothing clipped",
-    "who": "",
-    "started": "2026-12-03T23:11",
-    "run": "NARRATE6"
-   },
-   {
-    "title": "Cards v3 finish: screen test, stills, 945 bouts, sheet, commit",
-    "who": "",
-    "started": "2026-12-03T23:50",
-    "run": "CARDFACE4B"
-   },
-   {
     "title": "The narrator booth in the .exe (his ask): port the words, then the booth after HUDC4",
     "who": "",
     "started": "2026-12-03T23:55",
@@ -6006,20 +5988,44 @@
     "who": "",
     "started": "2026-12-04T01:46",
     "run": "DECKS2"
+   },
+   {
+    "title": "Free play: your boxer alone in the ring with a heavy bag",
+    "who": "",
+    "started": "2026-12-04 02:40",
+    "run": "FREEPLAY1"
+   },
+   {
+    "title": "The .exe fight screen round 4: nothing on the men, one headline per event",
+    "who": "",
+    "started": "2026-12-04 02:40",
+    "run": "HUDC4"
    }
   ],
   "next": [
+   {
+    "id": "KICKFIGHT1",
+    "who": "console worker",
+    "title": "The kickboxing fight: PLAY on the kickboxing deck - kicks join the card fight (web first, then the .exe), boxing unchanged",
+    "after": ""
+   },
+   {
+    "id": "OVERHAND1",
+    "who": "console worker",
+    "title": "The overhand, made by us in Cascadeur: he leans his body in, the glove comes from out and above behind him (your words)",
+    "after": "KICKFIGHT1"
+   },
+   {
+    "id": "NARRATE7",
+    "who": "console worker",
+    "title": "The narrator says WHY from what really decided the exchange (the rules record it), sofa-size text in every mode - two critic rounds were 6, audit first",
+    "after": ""
+   },
    {
     "id": "PROGRESS2",
     "who": "console worker",
     "title": "Fix the progression, all three: walk the career to the pro debut, your deck = the moves your boxer learned, sports unlock with a coach of that art (plan + probe + critics, then your OK)",
     "after": ""
-   },
-   {
-    "id": "KICKFIGHT1",
-    "who": "console worker",
-    "title": "The kickboxing fight: PLAY on the kickboxing deck - kicks join the card fight (web first, then the .exe), boxing unchanged",
-    "after": "FREEPLAY1"
    },
    {
     "id": "FREEPLAY1",
@@ -6765,6 +6771,21 @@
   },
   "done_recently": [
    {
+    "title": "Cards v3 finish: screen test, stills, 945 bouts, sheet, commit",
+    "who": "",
+    "when": "2026-12-04"
+   },
+   {
+    "title": "Narrator booth round 6: sofa sizes, cause before dice, NEXT with its rule, nothing clipped",
+    "who": "",
+    "when": "2026-12-04"
+   },
+   {
+    "title": "Look C .exe round 3: both men in every exchange tile (your note), the thrown-glove lead, the critic's list to 10",
+    "who": "",
+    "when": "2026-12-04"
+   },
+   {
     "title": "The DECKS page (his ask): a panel per discipline deck with our art, web then .exe",
     "who": "",
     "when": "2026-12-04"
@@ -6808,21 +6829,6 @@
     "id": "TURNAP3",
     "who": "console worker",
     "title": "TURNAP3: your turn rules round 3 - bank max 5, no free breath, new 10-8 rules (page turnap.html)"
-   },
-   {
-    "title": "Your ask: a narrator - voice, big play-by-play and analyst lines, bigger strip, round story; three looks to pick",
-    "who": "",
-    "when": "2026-12-03"
-   },
-   {
-    "title": "The women's fights redrawn: their own hit reactions, clinch, slipped cross and close-range answers",
-    "who": "",
-    "when": "2026-12-03"
-   },
-   {
-    "title": "Kicks, wrestling and submissions map, round 4: wrestler v submission man 70 -> 56 (critics 6 / 6.5)",
-    "who": "",
-    "when": "2026-12-03"
    }
   ],
   "scope_note": "S294: lean restart (E:\\FightCamp\\Lean\\docs\\RESTART_PLAN.md). Old roadmap items are parked until the weekly builds reach them.",

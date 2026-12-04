@@ -210,7 +210,7 @@
    "who": "claude console c20",
    "started": "2026-12-03T19:21",
    "eta": "~2 h",
-   "status": "running"
+   "status": "done"
   },
   "NARRATE4": {
    "title": "Web fight page tidy: the holo at the .exe size, both men in the strip, \"Iron attacks\" once, no freeze, the thrown-glove lead",
@@ -252,14 +252,14 @@
    "seat": "claude",
    "title": "Narrator booth round 6: sofa sizes, cause before dice, NEXT with its rule, nothing clipped",
    "started": "2026-12-03T23:11",
-   "status": "running",
+   "status": "done",
    "note": "console tab c29 (S597); bouts + film wait for his game to close"
   },
   "CARDFACE4B": {
    "seat": "claude",
    "title": "Cards v3 finish: screen test, stills, 945 bouts, sheet, commit",
    "started": "2026-12-03T23:50",
-   "status": "running",
+   "status": "done",
    "note": "console tab c30 (S597), worktree wt/cardface4"
   },
   "REPLAY3D2": {
@@ -276,19 +276,26 @@
    "status": "running",
    "note": "console tab c32 (S597)"
   },
-  "DECKS1": {
-   "seat": "claude",
-   "title": "The DECKS page (his ask): a panel per discipline deck with our art, web then .exe",
-   "started": "2026-12-03T23:59",
-   "status": "done",
-   "note": "c0cee56c4 on main (web decks.html v0.597.11 + .exe TITLE > DECKS); art in boxer kit for every sport -> DECKS2"
-  },
   "DECKS2": {
    "seat": "claude",
    "title": "Decks art in each sport's own gear (his 'wrestelers are wearing gloves'): panels + every card",
    "started": "2026-12-04T01:46",
    "status": "running",
    "note": "console tab c34 (S597)"
+  },
+  "FREEPLAY1": {
+   "title": "Free play: your boxer alone in the ring with a heavy bag",
+   "seat": "console c35",
+   "started": "2026-12-04 02:40",
+   "status": "running",
+   "eta": "3-4 h"
+  },
+  "HUDC4": {
+   "title": "The .exe fight screen round 4: nothing on the men, one headline per event",
+   "seat": "console c36",
+   "started": "2026-12-04 02:40",
+   "status": "running",
+   "eta": "3 h"
   }
  },
  "codex_budget": {

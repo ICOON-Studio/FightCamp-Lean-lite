@@ -10071,6 +10071,40 @@
       "note": null,
       "answered_at": null,
       "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-379",
+      "asked": "2026-12-03T23:22:13.672230+00:00",
+      "session": "S294",
+      "text": "Decks page: OK?",
+      "options": [
+        "OK",
+        "Needs changes"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-379_0_decks1_sheet.png"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-380",
+      "asked": "2026-12-04T00:03:45.849730+00:00",
+      "session": "S294",
+      "text": "Cards v3: medallion + glow on the hit - OK?",
+      "options": [
+        "OK",
+        "Needs changes"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-380_0_sheet.webp"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }

@@ -45,6 +45,7 @@ func build(main: Node) -> void:
 	items.append(_item("NewCareer", "NEW CAREER", "your past, then your gym", saved == "", main.act.bind("newcareer", "")))
 	items.append(_item("QuickStart", "QUICK START", "a ready gym in London", false, main.act.bind("quick", "")))
 	items.append(_item("NewFight", "NEW FIGHT", "against the house bot", false, func(): main.add_child(load("res://scenes/fight4/Fight4.tscn").instantiate())))   # GODOTFIGHT1B: BACK frees it
+	items.append(_item("FreePlay", "FREE PLAY", "your boxer, the bag, every punch on a key", false, func(): load("res://scripts/freeplay/FreePlay.gd").open(main)))   # FREEPLAY1: ESC frees it
 	items.append(_item("Decks", "DECKS", "every deck: boxing to MMA", false, func(): main.add_child(load("res://scripts/ui/decks/DecksScreen.gd").new())))   # DECKS1
 	items.append(_item("WatchFight", "WATCH A FIGHT", "a bout played online", false, func(): main.add_child(load("res://scripts/ui/fight4/Fight4WatchPick.gd").new())))   # FIGHTNET2
 	items.append(_item("ReplayFight", "REPLAY A FIGHT", "a card fight in the 3D ring", false, func(): main.add_child(load("res://scripts/fight4replay/ReplayPick.gd").new())))   # REPLAY3D1
