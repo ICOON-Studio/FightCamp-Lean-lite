@@ -220,13 +220,6 @@
    "eta": "~4 h",
    "status": "running"
   },
-  "SHARPMEN2": {
-   "seat": "claude",
-   "title": "Sharper fighters: finish the 1024 render chain and ship it",
-   "started": "2026-12-03T21:36",
-   "status": "running",
-   "note": "console tab c25 (S597)"
-  },
   "DEFENCE3": {
    "seat": "claude",
    "title": "Defence by body part, probe round 3: catch, a cover that costs, no Guard face",
@@ -268,6 +261,24 @@
    "started": "2026-12-04 03:34",
    "status": "running",
    "eta": "3-5 h"
+  },
+  "GROUNDLOCK1": {
+   "title": "Boots stay on the floor in the fight pictures, then the 3 reaction strengths at 1024 px + before/after film",
+   "who": "claude console c59",
+   "started": "2026-12-04T10:52",
+   "eta": "~6 h",
+   "status": "running"
+  },
+  "WALK2": {
+   "agent": "claude-console",
+   "title": "Walking: every step clip measured raw v on our fighter, filmed side-on (phase 1)",
+   "status": "running",
+   "started": "2026-12-04T16:14+02:00",
+   "eta": "about 3 hours",
+   "branch": "walk2",
+   "worktree": "E:/FightCamp/wt/walk2",
+   "brief": "ops/research/TASK_WALK2.md",
+   "tab": "c2 (S598)"
   }
  },
  "codex_budget": {

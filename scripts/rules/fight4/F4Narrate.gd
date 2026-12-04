@@ -9,6 +9,7 @@ const W := preload("res://scripts/rules/fight4/F4NarrateWords.gd")
 const Y := preload("res://scripts/rules/fight4/F4NarrateWhy.gd")
 const Rd := preload("res://scripts/rules/fight4/F4NarrateRound.gd")
 const Nc := preload("res://scripts/rules/fight4/F4NarrateCause.gd")   # NARRATE7: the rules' record, worded
+const Bt := preload("res://scripts/rules/fight4/F4NarrateBeat.gd")    # RESOLVE1: one beat, one line
 
 const TAGS := [[" counters$", "Counter"], [" presses$", "Press"], [" fires back$", "Fires back"]]
 ## NARRATE6: each jargon word glossed once a fight, in grey, on the exchange where it first shows
@@ -290,7 +291,7 @@ static func on_exchange(N: Dictionary, L: Array) -> Dictionary:
 		N.streak[Ld] = N.streak[Ld] + 1 if W.has(ld, "was") and int(ld.was) == Ld else 1
 		N.streak[1 - Ld] = 0
 	var X: Dictionary = {"kind": kind, "kl": H.kl, "A": A, "B": B, "L": L, "P": P, "ans": ans, "ld": ld, "byA": byA, "kd": kd, "feintBit": feint_bit, "stop": stop, "gb": gb}
-	var why: Dictionary = Y.fresh1(N, Nc.cause_why(N, ld.cause) if ld.get("cause") is Array else Y.analyst(N, X))   # NARRATE7: an old recording (no cause) keeps the NARRATE6 reading
+	var why: Dictionary = Y.fresh1(N, Y.even_why(took, Nc.cause_why(N, ld.cause) if ld.get("cause") is Array else Y.analyst(N, X)))   # NARRATE7: an old recording (no cause) keeps the NARRATE6 reading
 	var tag: String = Rd.status_tag(N, X)
 	Nc.book_cause(N, ld.get("cause"))
 	var big: bool = kd != null or crit != null or hurt != null
@@ -329,7 +330,7 @@ static func feed(S: Dictionary, e: Dictionary) -> Dictionary:
 	if W.has(e, "corner"):
 		return {"t": "corner"}
 	S.acc.append(e)
-	var out: Dictionary = {"t": "line", "b": on_line(N, e)}
+	var out: Dictionary = {"t": "line", "beat": Bt.beat_of(N, e, S.acc), "b": on_line(N, e)}
 	if not W.has(e, "lead"):
 		out.part = on_partial(N, S.acc)
 	else:

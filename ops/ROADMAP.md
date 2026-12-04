@@ -10,7 +10,7 @@ Updated 2026-12-02 by claude S294.
 
 **S597 — ?** *(claude)*
 
-S597 day: build 5 .exe (narrator, ringside call 'YOU HIT HIM WITH / THE JAB / FOR 3', cards v4, title fits, tiredDef ON); collected CARDFACE5, NARREXE1 B, OVERHAND1, SHARPMEN1, FIGHT4FIX1, DEFENCE3 (critics 6/7, 6/6 -> DEFENCE4), MATCH31 (critics none stays -> MATCH32), DECKS3 (critic 59 faults -> DECKS4), CASCREFINE1 (peer, critics 4). CRITIC_PACK gained the card fight.
+S597 late: HOLOFIX1 (our holo everywhere), HUDC6 merged; KICKFIGHT2, PIVOT2, RESOLVE1 (beat-by-beat), OVERHAND2, DEFENCE4, MATCH32 running; PROGRESS3 next. Q-390 Keep the card fight (Free Play exists as a sandbox).
 
 ## Next
 

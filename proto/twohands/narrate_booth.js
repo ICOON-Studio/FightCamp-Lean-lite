@@ -54,7 +54,7 @@ export function booth(root, o) {
     el.classList.remove('t1', 't2', 't3', 't4', 't5'); const mx = Math.max(240, lim - 244); for (const c of ['t1', 't2', 't3', 't4', 't5']) if (need() > mx) el.classList.add(c); };   /* NARRATE7 (SOFA): each step drops content (tag, total, second WHY line, chain to 3, chain to 2 + the hero line), never the type size */
   let fitQ = 0; const refit = () => { if (fitQ) return; fitQ = requestAnimationFrame(() => { fitQ = 0; fit(); setTimeout(fit, 320); }); };   /* the hand is drawn after the stage class changes, and its cards slide in */
   if (look === 'a') { const mo = new MutationObserver(() => { fit(); refit(); });   /* at once (before the frame is drawn), then again after the cards slide in */ mo.observe(root, { attributes: true, attributeFilter: ['class'] }); for (const id of ['ans', 'coming']) { const x = document.getElementById(id); if (x) mo.observe(x, { childList: true, subtree: true }); } }
-  let pendB = false, take = '';   /* pendB: an exchange began on a corner / bell line - the booth waits for its first real line; take: the round's one takeaway */
+  let pendB = false, take = '', pb = [];   /* pb: RESOLVE1 - the beat lines of the exchange that just ended (HISTORY keeps every line) */   /* pendB: an exchange began on a corner / bell line - the booth waits for its first real line; take: the round's one takeaway */
   /* d: what to show now - { k (whose side), n, text, chain, why, next, tag, tip } or a bell { bell, k, text, story } */
   /* NARRATE6: NEXT = who attacks + the lead rule; the punch that decided it in grey under it */
   const nxA = (d) => { if (!d.next) return ''; const i = d.next.indexOf(' - '), who0 = (i < 0 ? d.next : d.next.slice(0, i)).replace(/^NEXT:\s*/i, '');   /* NARRATE7: NEXT: IRON ATTACKS - the rule, third person; the grey punch line is gone (it is in HISTORY) */
@@ -94,11 +94,13 @@ export function booth(root, o) {
       /* NARRATE3 (critic round 1: the WHY and the round story were gone in 1.5 s): his opening step / answer does not redraw the booth - the last result or the round story stays while you choose, until the first punch (or a big beat) of the new exchange */
       if (b) speak([b.voice], b.big);
       if (e.lead == null) { const x = onPartial(N, acc);   /* NARRATE5: every line of the exchange (steps and answers too) - the chain grows as it plays */ live = { n: e.x, k: x.k, last: x.last, cards: acc.filter((l) => l.p).map((l) => l.id), res: x.icon, text: x.text, chain: x.chain, why: x.why || '' }; draw(live, !!b); }   /* NARRATE7: a crit / a new hurt says why before the hurt choice */
-      if (e.lead != null) { const x = onExchange(N, acc); acc = []; live = { ...x.row, tip: x.an && x.an.tip ? x.an.tip : '' }; hist.unshift({ r: N.round, n: live.n, k: live.k, text: live.text, hero: live.hero, why: live.why, sub: live.sub, total: live.total, chain: live.chain }); draw(live, 1); speak([x.pbp.voice, x.an && x.an.voice], 0); rows.unshift(live); live = null; while (rows.length > 6) rows.pop(); } },
+      if (e.lead != null) { const x = onExchange(N, acc); acc = []; live = { ...x.row, tip: x.an && x.an.tip ? x.an.tip : '' }; hist.unshift({ r: N.round, n: live.n, k: live.k, text: live.text, hero: live.hero, why: live.why, sub: live.sub, total: live.total, chain: live.chain, beats: pb }); pb = []; draw(live, 1); speak([x.pbp.voice, x.an && x.an.voice], 0); rows.unshift(live); live = null; while (rows.length > 6) rows.pop(); } },
     /* NARRATE5 (critic: the booth lagged 0.5-1 s into a new exchange, the round story stayed 13 s into round 2): the moment an exchange starts, before its first picture, the booth clears to a one-line LAST and who attacks */
     begin(e) { if (!N || !el || !e) return; if (e.corner != null || e.round || e.end) { pendB = true; return; }   /* NARRATE6 (critic: a round-2 slab over the corner stool, the round story gone in 4.5 s): a corner line never opens the next exchange's booth */
       const k = e.lk != null ? e.lk : e.v && e.v.lead != null ? e.v.lead : e.k != null ? e.k : side;
       draw({ n: e.x, k, last: N.last || '', text: `${tk(k, Who(N, k).toUpperCase())} ${vb(N, k, 'lead', 'leads')}`, chain: '' }); },
+    /* RESOLVE1: the beat lines f4_resolve.js said during the exchange, given just before its verdict line */
+    beats(l) { pb = (l || []).slice(); },
     /* NARRATE6: the round's one takeaway for the corner screen (its Try / Keep line, or why the round went that way) */
     takeaway() { return take; },
     /* the end panel's story (fight4.html shows it under the result) */

@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import { BANK, CAST, newNarrator, onLine, onPartial, onExchange, onRound, fightStory, plain } from '../narrate4.js';
 import { newGame, CARDS, TUNE } from '../core/fight4_rules.mjs';
+import { beatOf } from '../narrate_beat.js';   /* RESOLVE1: one beat, one line - the .exe's F4NarrateBeat says the same */
 
 const arg = Object.fromEntries(process.argv.slice(2).map((x) => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1)]; }));
 const OUT = arg.out || 'tests/fixtures/fight4/narrate.json';
@@ -18,7 +19,7 @@ export function run(o, log) {
     if (e.round) { const r = onRound(N, e); out.push({ t: 'round', pbp: { k: r.pbp.k, text: r.pbp.text, voice: pv(r.pbp.voice), voice2: pv(r.pbp.voice2) }, an: { key: r.an.key, text: r.an.text, voice: pv(r.an.voice) }, story: r.story, adv: r.adv }); acc = []; continue; }
     if (e.end) { const s = fightStory(N, e); out.push({ t: 'end', lines: s.lines, voice: s.voice.map(pv) }); continue; }
     if (e.corner != null) { out.push({ t: 'corner' }); continue; }
-    acc.push(e); const b = onLine(N, e), rec = { t: 'line', b: b ? { k: b.k, text: b.text, key: b.key, icon: b.icon, big: b.big ? 1 : 0, voice: pv(b.voice) } : null };
+    acc.push(e); const bt = beatOf(N, e, acc), b = onLine(N, e), rec = { t: 'line', beat: bt, b: b ? { k: b.k, text: b.text, key: b.key, icon: b.icon, big: b.big ? 1 : 0, voice: pv(b.voice) } : null };
     if (e.lead == null) { const x = onPartial(N, acc); rec.part = { k: x.k, last: x.last, why: x.why, text: x.text, chain: x.chain, icon: x.icon };   /* NARRATE7: the hurt-choice WHY */ }
     else { const x = onExchange(N, acc); acc = [];
       rec.ex = { pbp: { k: x.pbp.k, text: x.pbp.text, hero: x.pbp.hero, key: x.pbp.key, icon: x.pbp.icon, chain: x.pbp.chain, side: x.pbp.side, total: x.pbp.total, voice: pv(x.pbp.voice) },

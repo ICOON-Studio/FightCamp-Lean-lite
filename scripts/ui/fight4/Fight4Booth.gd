@@ -13,6 +13,7 @@ const NR := preload("res://scripts/rules/fight4/F4Narrate.gd")
 const W := preload("res://scripts/rules/fight4/F4NarrateWords.gd")
 const Hist := preload("res://scripts/ui/fight4/Fight4BoothHist.gd")
 const BK := preload("res://scripts/ui/fight4/Fight4BoothKit.gd")
+const RSV := preload("res://scripts/ui/fight4/Fight4Resolve.gd")   # RESOLVE1: the beats, card against card (a sibling)
 
 const TOP := 300.0                 # under IRON'S PICKS (Fight4Panels.HB_RECT, clipped to y 196-292)
 const X_HOME := 1346.0
@@ -72,6 +73,7 @@ var tag_l: Label
 var hist_ui: Node
 var player: AudioStreamPlayer
 var _dim_t := 0.0
+var rs   # RESOLVE1: Fight4Resolve - each beat resolves with its line as it happens; its lines go into HISTORY
 static var _have = null
 
 
@@ -101,10 +103,8 @@ func build() -> void:
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hrow.add_child(gap)
-	hbtn = Button.new()
-	hbtn.name = "History"
-	hbtn.text = "HISTORY  H"
-	hbtn.focus_mode = Control.FOCUS_NONE
+	hbtn = Button.new(); hbtn.name = "History"
+	hbtn.text = "HISTORY  H"; hbtn.focus_mode = Control.FOCUS_NONE
 	hbtn.add_theme_font_override("font", Kit.font_of("bold"))
 	hbtn.add_theme_font_size_override("font_size", 22)
 	hbtn.add_theme_color_override("font_color", GOLD)
@@ -152,6 +152,7 @@ func build() -> void:
 	player.finished.connect(_said)
 	add_child(player)
 	visible = false
+	rs = RSV.new(); get_parent().add_child(rs); rs.build(self)
 
 
 func reset(G: Dictionary, spec: bool = false) -> void:
@@ -235,7 +236,7 @@ func line(e: Dictionary, G: Dictionary, spec: bool = false) -> void:
 		var x: Dictionary = o.ex
 		var d: Dictionary = x.row.duplicate()
 		d.k = int(d.k)
-		d.r = int(S.get("round", 1))
+		d.r = int(S.get("round", 1)); d.beats = rs.taken.duplicate() if rs != null else []
 		hist.push_front(d)
 		_paint(d, true)
 		_speak([x.pbp.voice, x.an.voice], false)

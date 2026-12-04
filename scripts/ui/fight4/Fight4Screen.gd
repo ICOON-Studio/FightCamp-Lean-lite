@@ -382,8 +382,7 @@ func _play_new(id: int) -> void:
 	redraw()
 	var L: Array = G.log
 	while seen < L.size():
-		if id != run_id:
-			return
+		if id != run_id: return
 		var e: Dictionary = L[seen]
 		var nx: Dictionary = L[seen + 1] if seen + 1 < L.size() else {}
 		if Beats.has(e, "start") and not Beats.has(e, "round"):   # the rules flag END OF ROUND as a start: it closes the old row instead
@@ -397,6 +396,7 @@ func _play_new(id: int) -> void:
 		show.line_fx(e)
 		sound.line(e)
 		panels.line(e, G)
+		panels.booth.rs.feed(e, S, G)   # RESOLVE1: the beat starts with its picture
 		if Beats.has(e, "clinch"):
 			if not HS.hold.has(e.k):
 				HS.hold[e.k] = {}
@@ -417,8 +417,8 @@ func _play_new(id: int) -> void:
 			await _wait(0.0)
 		else:
 			await _wait(beat_s * (1.0 if (e.has("lead") or Beats.has(e, "round")) else 0.4))
-		if id != run_id:
-			return
+		await panels.booth.rs.held()   # RESOLVE1: the beat ends before the bars move
+		if id != run_id: return
 		panels.after(e, G)   # NARREXE1: the booth speaks after the picture (the web booth's line())
 		if e.has("s"):
 			S = e.s

@@ -1,0 +1,192 @@
+  R1.1 [2] Silk leads: Stiff Jab and 3 more
+  R1.1 [2] Iron answers: Slip
+  R1.1 [2] Silk's Stiff Jab: SLIPPED (his slip 54%: rolled 40)
+  R1.1 [2] Iron counters
+  R1.1 [2] Iron's Cross: CRIT (rolled 30 under crit 33% (+10 Cross, -2 his Chin, +10 at full reach, +15 counter) - 13 to the head)
+  R1.1 [2] Iron has the lead (the critical hit)
+  R1.2 [1] Iron steps in - Close
+  R1.2 [1] Iron leads: Overhand and 3 more
+  R1.2 [1] Silk answers: Roll
+  R1.2 [1] Iron's Overhand: HIT (his roll 54%: rolled 79, it comes through; rolled 48 under 56% - 12 to the head)
+  R1.2 [1] Iron's Uppercut was a FEINT: Silk's roll goes on empty air
+  R1.2 [1] Iron's Jab: HIT (rolled 35 under 68% - 6 to the head (he moved into it: +2))
+  R1.2 [1] Iron's Body Jab: CRIT (rolled 9 under crit 53% (+5 Body Jab, -2 his Chin, +10 behind the jab, +30 body work, +10 he moved into it) - 8 to the body (he moved into it: +2) - it takes 3 stamina)
+  R1.2 [1] Iron presses
+  R1.2 [1] Iron's Overhand: MISS (rolled 76 over 56%)
+  R1.2 [1] Iron has the lead (the critical hit)
+  R1.3 [1] Iron leads: Left Body Hook and 2 more
+  R1.3 [1] Silk answers: Block low
+  R1.3 [1] Iron's Left Body Hook: CRIT (his block 88%: rolled 92, it comes through; rolled 32 under crit 43% (+15 Left Body Hook, -2 his Chin, +30 body work) - 13 to the body - it takes 3 stamina)
+  R1.3 [2] Silk ties him up (rolled 50 under 80%): the referee breaks them at Mid
+  R1.3 [2] Iron has the lead (the critical hit)
+  R1.4 [1] Iron steps in - Close
+  R1.4 [1] Iron leads: Jab and 2 more
+  R1.4 [1] Silk answers: Trade, Stiff Jab
+  R1.4 [1] Iron's Jab: HIT (rolled 56 under 68% - 4 to the head)
+  R1.4 [2] Silk's Stiff Jab: HIT (rolled 11 under 76% - 3 to the head - pushed back to Mid)
+  R1.4 [2] it stops Iron's combination
+  R1.4 [2] Silk has the lead (his jab won it)
+  R1.5 [2] Silk leads: Stiff Jab and 3 more
+  R1.5 [2] Iron answers: Block high
+  R1.5 [2] Silk's Stiff Jab: BLOCKED (his block 88%: rolled 4)
+  R1.5 [2] Iron pivots off the Body Jab - it is a feint
+  R1.5 [1] Silk steps in - Close
+  R1.5 [1] Silk's Body Jab was a FEINT: Iron's pivot goes on empty air
+  R1.5 [1] Silk's Check Hook: BLOCKED (his block 88%: rolled 15)
+  R1.5 [1] Silk's Left Hook: BLOCKED (his block 88%: rolled 10)
+  R1.5 [1] Iron has the lead (every punch was stopped)
+  R1.6 [1] Iron leads: Uppercut and 2 more
+  R1.6 [1] Silk answers: Trade, Check Hook
+  R1.6 [1] Iron's Uppercut: HIT (rolled 55 under 60% - 12 to the head)
+  R1.6 [1] Iron's Jab: HIT (rolled 42 under 68% - 4 to the head)
+  R1.6 [1] Silk's Check Hook: CRIT (rolled 15 under crit 17% (+15 Check Hook, +6 Timing, -4 his Chin) - 11 to the head)
+  R1.6 [1] it stops Iron's combination
+  R1.6 [1] Silk has the lead (the critical hit)
+  R1.7 [1] Silk leads: Check Hook and 2 more, his guard up
+  R1.7 [1] Iron answers: Roll
+  R1.7 [1] Silk's Check Hook: HIT (his roll 49%: rolled 83, it comes through; rolled 74 under 76% - 6 to the head)
+  R1.7 [1] Silk's Jab: MISS (rolled 95 over 80%)
+  R1.7 [1] Silk's Cross: MISS (rolled 71 over 70%)
+  R1.7 [1] Silk has the lead (a clean punch landed)
+  R1.8 [1] Silk leads: Left Hook and 2 more
+  R1.8 [1] Iron answers: Block high
+  R1.8 [1] Silk's Left Hook: BLOCKED (his block 83%: rolled 12)
+  R1.8 [1] Silk's Check Hook: HIT (his block 83%: rolled 84, it comes through; rolled 45 under 76% - 6 to the head)
+  R1.8 [2] Silk steps back - Mid
+  R1.8 [2] Silk's Body Cross: HIT (rolled 22 under 80% - 4 to the body)
+  R1.8 [1] Iron walks through it - Close
+  R1.8 [1] Silk has the lead (a clean punch landed)
+  R1.9 [1] Silk leads: Left Hook and 2 more
+  R1.9 [1] Iron answers: Roll
+  R1.9 [1] Silk's Left Hook: SLIPPED (his roll 49%: rolled 24)
+  R1.9 [1] Iron counters
+  R1.9 [1] Iron's Left Body Hook: CRIT (rolled 48 under crit 51% (+15 Left Body Hook, -2 his Chin, +15 counter, +30 body work) - 13 to the body - Silk's body is HURT - it takes 3 stamina)
+  R1.9 [1] Iron has the lead (the critical hit)
+  R1.10 [1] Iron leads: Left Hook
+  R1.10 [1] Silk answers: takes it
+  R1.10 [1] Iron's Left Hook: CRIT (rolled 11 under crit 23% (+15 Left Hook, -2 his Chin, +10 he has no stamina) - 17 to the head - Silk's head is HURT)
+  R1.10 [1] Silk is rocked but his chin holds (rolled 27 under 72%)
+  R1.10 [1] Iron has the lead (the critical hit)
+  R1.10 [1] END OF ROUND 1: Iron 10-9 on points (points 10 v 23 | ring 1-1 | aggression 3-8) - cards 9-10
+  R2.1 [2] Silk's corner: his head, +5
+  R2.1 [2] Iron's corner: his legs, +4 stamina
+  R2.1 [2] Iron leads: Body Jab and 2 more
+  R2.1 [2] Silk answers: Block low
+  R2.1 [2] Iron's Body Jab: CRIT (his block 88%: rolled 97, it comes through; rolled 26 under crit 53% (+5 Body Jab, -2 his Chin, +10 at full reach, +10 he is hurt, +30 body work) - 5 to the body - it takes 3 stamina)
+  R2.1 [2] Silk fires back
+  R2.1 [2] Silk's Cross: HIT (rolled 53 under 80% - 5 to the head)
+  R2.1 [2] it stops Iron's combination
+  R2.1 [2] Iron has the lead (the critical hit)
+  R2.2 [1] Iron steps in - Close
+  R2.2 [1] Iron leads: Body Jab and 3 more
+  R2.2 [1] Silk answers: Trade, Left Hook
+  R2.2 [1] Iron's Body Jab: CRIT (rolled 31 under crit 58% (+5 Body Jab, -2 his Chin, +10 he is hurt, +15 he is punching, +30 body work) - 5 to the body - it takes 3 stamina)
+  R2.2 [2] Silk ties him up (rolled 1 under 80%): the referee breaks them at Mid
+  R2.2 [2] Iron has the lead (the critical hit)
+  R2.3 [2] Iron leads: Overhand and 3 more
+  R2.3 [2] Silk answers: Roll
+  R2.3 [2] Iron's Overhand: HIT (his roll 49%: rolled 81, it comes through; rolled 24 under 56% - 12 to the head - Silk's head is HURT)
+  R2.3 [2] Silk covers up
+  R2.3 [1] Iron steps in - Close
+  R2.3 [1] Iron's Left Body Hook: BLOCKED (his block 73%: rolled 67)
+  R2.3 [1] Iron's Uppercut was a FEINT: Silk did not bite
+  R2.3 [1] Iron's Body Jab: BLOCKED (his block 73%: rolled 39)
+  R2.3 [1] Iron has the lead (a clean punch landed)
+  R2.4 [1] Iron leads: Left Hook and 1 more
+  R2.4 [1] Silk answers: Block high
+  R2.4 [1] Iron's Left Hook: BLOCKED (his block 83%: rolled 11)
+  R2.4 [1] Iron is too tired to go on
+  R2.4 [1] Silk has the lead (every punch was stopped)
+  R2.5 [1] Silk leads: Body Jab
+  R2.5 [1] Iron answers: Trade, Body Jab
+  R2.5 [1] Silk's Body Jab: CRIT (rolled 26 under crit 32% (+5 Body Jab, +6 Timing, -4 his Chin, +10 he has no stamina, +15 he is punching) - 3 to the body)
+  R2.5 [1] Iron's Body Jab: CRIT (rolled 53 under crit 53% (+5 Body Jab, -2 his Chin, +10 he is hurt, +10 he has no stamina, +30 body work) - 5 to the body - it takes 3 stamina)
+  R2.5 [1] Iron has the lead (the critical hit)
+  R2.6 [1] Iron leads: Jab
+  R2.6 [1] Silk answers: takes it
+  R2.6 [1] Iron's Jab: MISS (rolled 68 over 53%)
+  R2.6 [1] Iron has the lead (he keeps it)
+  R2.7 [1] Iron leads: Jab
+  R2.7 [1] Silk answers: takes it
+  R2.7 [1] Iron's Jab: MISS (rolled 58 over 53%)
+  R2.7 [1] Iron has the lead (he keeps it)
+  R2.8 [1] Iron leads: Jab
+  R2.8 [1] Silk answers: takes it
+  R2.8 [1] Iron's Jab: MISS (rolled 80 over 53%)
+  R2.8 [1] Iron has the lead (he keeps it)
+  R2.9 [1] Iron leads: Jab
+  R2.9 [1] Silk answers: takes it
+  R2.9 [1] Iron's Jab: MISS (rolled 77 over 53%)
+  R2.9 [1] Iron has the lead (he keeps it)
+  R2.10 [1] Iron leads: Jab
+  R2.10 [1] Silk answers: takes it
+  R2.10 [1] Iron's Jab: CRIT (rolled 15 under crit 23% (+5 Jab, -2 his Chin, +10 he is hurt, +10 he has no stamina) - 7 to the head)
+  R2.10 [1] Iron has the lead (the critical hit)
+  R2.10 [1] END OF ROUND 2: Iron 10-9 on points (points 4 v 11 | ring 0-1 | aggression 1-4) - cards 18-20
+  R3.1 [2] Silk's corner: his head, +5
+  R3.1 [2] Iron's corner: his legs, +4 stamina
+  R3.1 [1] Iron steps in - Close
+  R3.1 [1] Iron leads: Left Body Hook and 3 more
+  R3.1 [1] Silk answers: Roll
+  R3.1 [1] Iron's Left Body Hook: SLIPPED (his roll 54%: rolled 4)
+  R3.1 [1] Silk counters
+  R3.1 [1] Silk's Check Hook: MISS (rolled 93 over 76%)
+  R3.1 [1] Silk has the lead (made him miss and countered)
+  R3.2 [1] Silk leads: Stiff Jab and 3 more
+  R3.2 [1] Iron answers: Clinch
+  R3.2 [2] Iron ties him up (rolled 24 under 80%): the referee breaks them at Mid
+  R3.2 [2] Silk has the lead (he keeps it)
+  R3.3 [2] Silk leads: Jab and 3 more
+  R3.3 [2] Iron answers: Slip
+  R3.3 [2] Silk's Jab: SLIPPED (his slip 54%: rolled 5)
+  R3.3 [2] Iron counters
+  R3.3 [2] Iron's Cross: CRIT (rolled 41 under crit 43% (+10 Cross, -2 his Chin, +10 at full reach, +15 counter, +10 he is hurt) - 13 to the head)
+  R3.3 [2] Silk is rocked but his chin holds (rolled 21 under 72%)
+  R3.3 [2] Iron has the lead (the critical hit)
+  R3.4 [1] Iron steps in - Close
+  R3.4 [1] Iron leads: Left Body Hook and 3 more
+  R3.4 [1] Silk answers: Clinch
+  R3.4 [2] Silk ties him up (rolled 62 under 80%): the referee breaks them at Mid
+  R3.4 [2] Iron has the lead (he keeps it)
+  R3.5 [1] Iron steps in - Close
+  R3.5 [1] Iron leads: Left Hook and 3 more
+  R3.5 [1] Silk answers: Clinch
+  R3.5 [2] Silk ties him up (rolled 72 under 80%): the referee breaks them at Mid
+  R3.5 [2] the referee warns Silk for holding
+  R3.5 [2] Iron has the lead (he keeps it)
+  R3.6 [1] Iron steps in - Close
+  R3.6 [1] Iron leads: Left Body Hook, his guard up
+  R3.6 [1] Silk answers: Roll
+  R3.6 [1] Iron's Left Body Hook: SLIPPED (his roll 54%: rolled 12)
+  R3.6 [1] Silk counters
+  R3.6 [1] Silk's Left Hook: CRIT (rolled 17 under crit 32% (+15 Left Hook, +6 Timing, -4 his Chin, +15 counter) - 12 to the head)
+  R3.6 [1] Silk has the lead (the critical hit)
+  R3.7 [2] Silk steps back - Mid
+  R3.7 [2] Silk leads: Cross and 2 more
+  R3.7 [2] Iron answers: Block high
+  R3.7 [2] Silk's Cross: BLOCKED (his block 88%: rolled 42)
+  R3.7 [2] Silk's Check Hook: MISS (his block 88%: rolled 96, it comes through; rolled 77 over 76%)
+  R3.7 [2] Silk's Body Jab: CRIT (rolled 6 under crit 7% (+5 Body Jab, +6 Timing, -4 his Chin) - 3 to the body)
+  R3.7 [1] Iron walks through it - Close
+  R3.7 [1] Silk has the lead (the critical hit)
+  R3.8 [1] Silk leads: Left Hook and 1 more
+  R3.8 [1] Iron answers: Clinch
+  R3.8 [2] Iron ties him up (rolled 64 under 80%): the referee breaks them at Mid
+  R3.8 [2] the referee warns Iron for holding
+  R3.8 [2] Silk has the lead (he keeps it)
+  R3.9 [2] Silk leads: Check Hook
+  R3.9 [2] Iron answers: Block high
+  R3.9 [2] Silk's Check Hook: BLOCKED (his block 88%: rolled 41)
+  R3.9 [1] Iron walks through it - Close
+  R3.9 [1] Iron has the lead (every punch was stopped)
+  R3.10 [1] Iron leads: Left Hook and 3 more
+  R3.10 [1] Silk answers: takes it
+  R3.10 [1] Iron's Left Hook was a FEINT: Silk did not bite
+  R3.10 [1] Iron's Left Body Hook: CRIT (rolled 42 under crit 60% (+15 Left Body Hook, -2 his Chin, +10 he is hurt, +10 he has no stamina, +10 the ropes, +30 body work) - 13 to the body - it takes 3 stamina)
+  R3.10 [1] Iron's Uppercut: CRIT (rolled 19 under crit 58% (+20 Uppercut, -2 his Chin, +10 after the body punch, +10 he is hurt, +10 he has no stamina, +10 the ropes) - 26 to the head)
+  R3.10 [1] Silk is rocked but his chin holds (rolled 5 under 72%)
+  R3.10 [1] Iron's Cross: MISS (rolled 65 over 58%)
+  R3.10 [1] Iron has the lead (the critical hit)
+  R3.10 [1] END OF ROUND 3: Iron 10-9 on points (points 5 v 10 | ring 1-5 | aggression 1-4) - cards 27-30
+  R3.10 [1] Iron wins by the judges
+PIVOT2_PROBE {"mode":"on","seed":1,"n":1,"q":0.5,"lead":1,"tune":"","bouts":1,"hw":0,"early":0,"style":{"silk":[0,1],"iron":[1,1]},"st":{"feint":12,"feint_s2":6,"feintX_s2":6,"ans_slip":2,"thrownL":42,"pv_FT":25,"slippedL":5,"lt_slip":2,"win_counter":5,"re_counter":5,"thrownD":9,"critD":6,"dmg_head":169,"leadChange":11,"exch":30,"mv_pre":8,"ans_roll":6,"pv_FL":11,"hitL":9,"lt_roll":13,"ll_roll":5,"feint_bit":2,"critL":10,"dmg_body":72,"drain":14,"win_press":1,"re_press":1,"missL":9,"ans_block":7,"lt_block:body":2,"ll_block:body":2,"win_hurt":4,"re_clinch":2,"clinch":6,"ans_trade":4,"lt_trade":5,"ll_trade":5,"hitD":2,"blockedL":9,"lt_block:head":11,"win_pivot":2,"re_pivot":1,"pv_n":1,"pv_feint":1,"mv_mid":3,"guardL":2,"ll_block:head":3,"ans_none":7,"lt_none":9,"ll_none":4,"chinHeld":3,"corner_cut":2,"corner_legs":2,"re_fire":1,"feint_s3":4,"feintX_s3":4,"re_cover":1,"feint_held":2,"missD":1,"ans_clinch":4,"re_stay":1,"feint_s1":2,"feintX_s1":1},"hookAt":[19,49],"second":[3,3],"habAns":19,"habWin":0,"habPv":0,"habOff":0,"habInto":0,"habFeint":0,"habShowS":0,"habPvS":0,"ms":2667}

@@ -188,7 +188,9 @@ const ALT = [
   [/^(\S+) picked no defence - it came in clean\.$/, (m) => `${m[1]} took it again with no defence - nothing stood in the way.`],
   [/^(\S+) (?:was|were) punching too - a punch into a punch crits more\.$/, (m) => `${m[1]} walked onto it again - a punch into a punch crits more.`],
 ];
-const fresh1 = (N, w) => { const seen = (N.rs.whys = N.rs.whys || []); if (seen.includes(w.text)) { const a = ALT.find(([re]) => re.test(w.text)); const lw = /^Your? /.test(w.text) ? w.text.charAt(0).toLowerCase() + w.text.slice(1) : w.text, t2 = a ? a[1](a[0].exec(w.text)) : `Again: ${lw}`; w = { ...w, text: seen.includes(t2) ? `Same story: ${lw}` : t2 };   /* NARRATE7: a name keeps its capital */ } seen.push(w.text); return w; };
+/* RESOLVE1 (NARRATE8 item 2): an EVEN TRADE never reads as one man's clean punch alone */
+const evenWhy = (t, w) => (t[0] && t[0] === t[1] && / came in clean\.$/.test(w.text || '') ? { ...w, text: w.text.replace(/ came in clean\.$/, ' came in clean - and the same came back.') } : w);
+const fresh1 = (N, w) => { const seen = (N.rs.whys = N.rs.whys || []); if (seen.includes(w.text)) { const a = ALT.find(([re]) => re.test(w.text)); const lw = /^Your? /.test(w.text) ? w.text.charAt(0).toLowerCase() + w.text.slice(1) : w.text, t2 = a ? a[1](a[0].exec(w.text)) : `Again: ${lw}`; let t3 = seen.includes(t2) ? `Same story: ${lw}` : t2; for (let n = 4; seen.includes(t3); n++) t3 = `${n}th time: ${lw}`; w = { ...w, text: t3 };   /* RESOLVE1 (NARRATE8 item 2): a fourth time never repeats the third */   /* NARRATE7: a name keeps its capital */ } seen.push(w.text); return w; };
 
 /* THE EXCHANGE, at its lead line: { pbp: { k, text, chain, voice, icon }, an: { text, tip, voice } (always one), next, tag, row } */
 export function onExchange(N, L) {
@@ -230,7 +232,7 @@ export function onExchange(N, L) {
   p.side = A; p.total = took[0] || took[1] ? `Damage: you took ${took[N.me]} - ${N.names[1 - N.me]} took ${took[1 - N.me]}` : '';
   const next = nextOf(N, ld, P);
   if (ld.lead != null) { N.streak[ld.lead] = ld.lead === ld.was ? N.streak[ld.lead] + 1 : 1; N.streak[1 - ld.lead] = 0; }
-  const X = { kind, kl, A, B, L, P, ans, ld, byA, kd, feintBit, stop, gb }, why = fresh1(N, ld.cause ? causeWhy(N, ld.cause) : analyst(N, X)), tag = statusTag(N, X);   /* NARRATE7: the rules' record when the log has it; an old recording (no cause) keeps the NARRATE6 reading */
+  const X = { kind, kl, A, B, L, P, ans, ld, byA, kd, feintBit, stop, gb }, why = fresh1(N, evenWhy(took, ld.cause ? causeWhy(N, ld.cause) : analyst(N, X))), tag = statusTag(N, X);   /* NARRATE7: the rules' record when the log has it; an old recording (no cause) keeps the NARRATE6 reading */
   bookCause(N, ld.cause);
   const big = !!(kd || crit || hurt);
   p.voice = N.beatSpoke ? null : say(N, p.key);   /* the knockdown / crit spoke on its own beat already */

@@ -207,9 +207,9 @@ static func net_head(N: Dictionary, took: Array) -> String:
 	if took[0] == 0 and took[1] == 0:
 		return ""
 	if took[0] == took[1]:
-		return "EVEN TRADE %d-%d" % [took[0], took[1]]
+		return "EVEN TRADE - %d TO %d DAMAGE" % [took[0], took[1]]   # RESOLVE1 (NARRATE8 item 3): damage, never points
 	var w: int = 0 if took[0] < took[1] else 1
-	return "[[%d|%s]] %d-%d" % [w, "YOU WIN IT" if W.me(N, w) else str(N.names[w]).to_upper() + " WINS IT", took[1 - w], took[w]]
+	return "[[%d|%s]] - %d TO %d DAMAGE" % [w, "YOU WIN IT" if W.me(N, w) else str(N.names[w]).to_upper() + " WINS IT", took[1 - w], took[w]]
 
 
 ## NEXT: the lead rule the rules applied, in the third person with the winner's name

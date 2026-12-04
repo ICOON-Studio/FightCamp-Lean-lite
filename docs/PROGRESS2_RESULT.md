@@ -36,3 +36,20 @@ rows are queued in E:/FightCamp/wt_tmp/PROGRESS2/queue.txt (run: `sh E:/FightCam
   bar failed and one did not run. Critic briefs are ready: docs/progress2/CRITIC_BRIEF_A.md / _B.md.
 
 PROGRESS2 BLOCKED: P3 fails (hybrid 50.6% v bar 25-45%: the kick deck gives no edge - KICKFIGHT1's numbers first); P4 not run (stopped for low memory, rerun on request).
+
+## Phase 2 completed (main session, S597 afternoon)
+The remaining 22 rows ran (runner.sh from the main session; 7 rows lost to the low-memory stop re-ran one by one). docs/progress2/probe.jsonl
+now holds all 28 rows; `node proto/twohands/tools/progress2_agg.mjs docs/progress2/probe.jsonl`.
+
+| Probe | Bar | Result | Verdict |
+|---|---|---|---|
+| P4 Sharp pick: Overhand or Right Hook | no pick by 80%+ | 51.2% +/- 4.5 (n=480) | **PASS** - a real choice |
+| P4 the Sharp step (+5 hit) v Usable | 52-58% | cross 50.0 +/- 4.5, overhand 47.1 +/- 4.5 (n=480 each) | **FAIL** - +5 hit is invisible |
+| P4 cheaper overhand v the +hit overhand | neither dominant (45-55) | cheaper wins 58.1 +/- 4.4 (n=480) | **FAIL** - the cheaper upgrade is simply better |
+| P3 control: pure boxer v kickboxer | - | 47.5 +/- 8.9 (n=120) | kicks give no edge either way (KICKFIGHT1's 45.5 on its own probe) |
+| P1b 6 cards v the 4 row-1 | - | 62.9 +/- 6.1 (n=240) | the step from 4 to 6 cards is most of the 10-card gain |
+| 12-round 10 v 10 mirror (control) | ~50 | 51.7 +/- 12.6 (n=60) | sound |
+
+Verdict: track b (cards grow with training) holds on P1 and the pick, but its STEP SIZES fail: the Sharp step is too small and the cheaper
+upgrade beats it. Track c waits on KICKFIGHT2 (kicks you can read, the legs count). -> TASK_PROGRESS3 (resize the steps, re-probe P3
+after KICKFIGHT2, then the two critics). No critics now (DEPTH_SCOPE_S534: the probe first).

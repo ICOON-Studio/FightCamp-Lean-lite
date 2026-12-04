@@ -140,3 +140,6 @@ Another session holds CARDS2 (round judging, all OFF) uncommitted in fight4_rule
 - E: fell 29 -> 10.6 GB from ~10 worker worktrees (~5 GB each); retire each the moment its run lands.
 - Board ask: <= 20 words, options <= 5 words, a text attachment <= 4 lines (agent_comms refuses otherwise).
 - A critic running in main pulled + merged main while I pulled: "unfinished merge" - wait for the worker's merge, never touch it.
+
+## S597 late (afternoon)
+HOLOFIX1 + HUDC6 landed; KICKFIGHT1 -> KICKFIGHT2, PIVOT1 -> PIVOT2, PROGRESS2 -> PROGRESS3, OVERHAND1 -> OVERHAND2 (his marks), RESOLVE1 (his Hearthstone ask) running. Q-390 Keep the card fight; my wrong "nothing exists" answer corrected (Free Play is built). Six runs handed to S598 (NEXT_SESSION_PROMPT top block).

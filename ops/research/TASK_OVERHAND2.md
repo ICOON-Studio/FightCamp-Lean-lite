@@ -40,6 +40,13 @@ still hides it) - never paint the picture.
    film; open both at full size. Post the sheet on the board: python ops/Tools/agent_comms.py ask "Overhand round 2: glove over the
    top, coming down onto the head - OK?" --options "OK|Needs changes" --attach <the sheet>. Version line + changelog.
 
+## Notes from the S596 session (GROUNDLOCK1 owner), added after launch - follow them
+1. The shipped overhand runs were ground-locked in ef66b15bf (tools/ground_lock_shipped.py): run tools/ground_lock.py on your new frames
+   the same way so the boots do not float.
+2. Hit tiers, named so the one lookup finds them: <colour>_overhand_landed[_rN] = light, _landed_heavy = heavy, _landed_crit = crit
+   (Fight4RingRuns.ALT falls back crit -> heavy -> light: a missing tier is safe).
+3. GROUNDLOCK1 is paused for RAM and restarts at 8 GB free: one windowed render at a time between you (check tasklist first).
+
 ## OWNED FILES
 ops/Tools/cascadeur/overhand2/ (new; copy from overhand1), tools/overhand_read.py (new), tools/pics2d_anim_overhand.gd, the overhand runs
 only in proto/twohands/img and assets/fight4/men (red_*overhand* / blue_*overhand* - nothing else there), the run tables' overhand rows,

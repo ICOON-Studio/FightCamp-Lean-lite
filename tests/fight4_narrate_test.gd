@@ -62,7 +62,7 @@ static func project(o: Dictionary) -> Dictionary:
 		"corner":
 			return {"t": "corner"}
 	var b = o.b
-	var r: Dictionary = {"t": "line", "b": {"k": b.k, "text": b.text, "key": b.key, "icon": b.icon, "big": 1 if W.jt(b.big) else 0, "voice": pv(b.voice)} if b != null else null}
+	var r: Dictionary = {"t": "line", "beat": o.get("beat"), "b": {"k": b.k, "text": b.text, "key": b.key, "icon": b.icon, "big": 1 if W.jt(b.big) else 0, "voice": pv(b.voice)} if b != null else null}
 	if o.has("part"):
 		var x: Dictionary = o.part
 		r.part = {"k": x.k, "last": x.last, "why": x.why, "text": x.text, "chain": x.chain, "icon": x.icon}   # NARRATE7: the hurt-choice WHY

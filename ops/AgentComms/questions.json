@@ -10270,6 +10270,22 @@
       "note": null,
       "answered_at": null,
       "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-390",
+      "asked": "2026-12-04T13:00:18.324383+00:00",
+      "session": "S294",
+      "text": "Fight control: stay with the card fight, add timed reactions to it, or plan a real-time action mode?",
+      "options": [
+        "Keep the card fight",
+        "Add timed reactions",
+        "Plan action mode later"
+      ],
+      "attach": [],
+      "answer": "Keep the card fight",
+      "note": "answered in chat S597",
+      "answered_at": "2026-12-04T13:01:21Z",
+      "seen_by_claude": true
     }
   ]
 }

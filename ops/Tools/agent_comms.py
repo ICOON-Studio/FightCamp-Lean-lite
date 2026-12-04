@@ -1534,17 +1534,49 @@ HUMAN_RULE_FROM_SESSION = 73
 _DONE_STATUS_RE = re.compile(r"^Status:\s*(CANCELLED|DONE|SUPERSEDED)", re.I | re.M)
 
 
+## S598 (owner: "your orientation takes too long"): each brief check globbed research/ (6,860 files) once per brief and
+## re-read every brief - ~2,000 directory listings and ~2,500 file reads a `start`, minutes on a cold, busy E:. One
+## listing and one read per brief now, shared by all the checks.
+_ANSWER_PREFIXES = None
+_BRIEF_TEXTS: dict = {}
+
+
+def _brief_text(path) -> str:
+    if path not in _BRIEF_TEXTS:
+        _BRIEF_TEXTS[path] = path.read_text(encoding="utf-8", errors="replace")
+    return _BRIEF_TEXTS[path]
+
+
+def _answer_prefixes() -> set:
+    """Every '<prefix>' such that research/<prefix>_<something>.md exists."""
+    global _ANSWER_PREFIXES
+    if _ANSWER_PREFIXES is None:
+        out = set()
+        try:
+            names = os.listdir(RESEARCH)
+        except OSError:
+            names = []
+        for name in names:
+            if name.endswith(".md"):
+                stem = name[:-3]
+                for i, ch in enumerate(stem):
+                    if ch == "_" and i:
+                        out.add(stem[:i])
+        _ANSWER_PREFIXES = out
+    return _ANSWER_PREFIXES
+
+
 def _brief_done(path, text: str) -> bool:
     if _DONE_STATUS_RE.search(text):
         return True
     stem = path.stem[5:] if path.stem.startswith("TASK_") else ""
-    return bool(stem) and any(RESEARCH.glob(stem + "_*.md"))
+    return bool(stem) and stem in _answer_prefixes()
 
 
 def missing_human_question() -> list:
     out = []
     for path in sorted(list(RESEARCH.glob("TASK_*.md")) + list(RESEARCH.glob("*_BRIEF.md"))):
-        text = path.read_text(encoding="utf-8", errors="replace")
+        text = _brief_text(path)
         m = _ASSIGNED_RE.search(text)
         if not m or int(m.group(1)) < HUMAN_RULE_FROM_SESSION:
             continue
@@ -1582,7 +1614,7 @@ PREFAB_RULE_FROM_SESSION = 101
 def missing_prefab_check() -> list:
     out = []
     for path in sorted(list(RESEARCH.glob("TASK_*.md")) + list(RESEARCH.glob("*_BRIEF.md"))):
-        text = path.read_text(encoding="utf-8", errors="replace")
+        text = _brief_text(path)
         m = _ASSIGNED_RE.search(text)
         if not m or int(m.group(1)) < PREFAB_RULE_FROM_SESSION:
             continue
@@ -1617,7 +1649,7 @@ VISUAL_GATE_FROM_SESSION = 218
 def missing_visual_gate() -> list:
     out = []
     for path in sorted(RESEARCH.glob("TASK_*.md")):
-        text = path.read_text(encoding="utf-8", errors="replace")
+        text = _brief_text(path)
         m = _BRIEF_SESSION_RE.search(text)
         if not m or int(m.group(1) or m.group(2)) < VISUAL_GATE_FROM_SESSION:
             continue
@@ -1889,7 +1921,7 @@ PRIOR_RULE_FROM_SESSION = 114
 def prior_research_defects() -> list:
     out = []
     for path in sorted(list(RESEARCH.glob("TASK_*.md")) + list(RESEARCH.glob("*_BRIEF.md"))):
-        text = path.read_text(encoding="utf-8", errors="replace")
+        text = _brief_text(path)
         m = _ASSIGNED_RE.search(text)
         if not m or int(m.group(1)) < PRIOR_RULE_FROM_SESSION:
             continue
@@ -1928,7 +1960,7 @@ def _warn_prior_research():
 ## S249 (operator asked how to stop Claude being the bottleneck on agent PRs): review moves to BRIEF time. Every brief written from
 ## 2026-10-18 on carries a `## Contract` block (OWNS / RED_TEST / REGRESSION / VISUAL) - Tools/code_gate.py merges a code PR only
 ## against it, so a brief without one can never merge unattended. Checker: Tools/brief_contract.py.
-def _warn_brief_contract():
+def _warn_brief_contract(full: bool = False):
     try:
         sys.path.insert(0, str(ROOT / "Tools"))
         import brief_contract
@@ -1938,11 +1970,21 @@ def _warn_brief_contract():
         return
     if not bad:
         return
+    ## S598 (owner: "context spikes at start of session"): the list had grown to 311 briefs = 33 KB of every `start`
+    ## (console-worker briefs never merge unattended, so nobody acted on it). Compact: the count + the 5 newest briefs.
+    shown = bad
+    if not full and len(bad) > 5:
+        def _age(row: str) -> float:
+            try:
+                return (ROOT / "research" / row.split(" ", 1)[0]).stat().st_mtime
+            except OSError:
+                return 0.0
+        shown = sorted(bad, key=_age, reverse=True)[:5]
     print()
     print(_wrap(
         "!! CONTRACT DEFECT - %d brief(s) from S249 on have no valid '## Contract' block (OWNS / RED_TEST / REGRESSION / VISUAL; "
-        "without it the PR cannot merge unattended - Tools/code_gate.py): %s. Fix: `python Tools/brief_contract.py check <id>`."
-        % (len(bad), "; ".join(bad)), indent="  "))
+        "without it the PR cannot merge unattended - Tools/code_gate.py)%s: %s. Fix: `python Tools/brief_contract.py check <id>`."
+        % (len(bad), "" if shown is bad else "; the 5 newest (all: `start --full`)", "; ".join(shown)), indent="  "))
 
 ## OPERATOR 2026-09-27 (S114): "we agreed on a procedure, what does it mean to drop, who dropped it and why". The
 ## colour-suit route was marked "parked" in S73/S75 and then vanished from every handover - Claude dropped it with no
@@ -2295,11 +2337,13 @@ def live_agent_runs() -> list[tuple[str, str, float, int]]:
         try:
             newest = float(subprocess.run(["git", "-C", path, "log", "-1", "--format=%ct"], capture_output=True,
                                           text=True, timeout=60).stdout.strip() or 0)
-            changed = subprocess.run(["git", "-C", path, "status", "--porcelain", "-uall"], capture_output=True,
+            ## S598: -uall listed every untracked file (cascrefine1: 16,381) and each got a getmtime. Untracked folders
+            ## are one row now (the folder's own mtime), and at most 400 rows are stat'ed.
+            changed = subprocess.run(["git", "-C", path, "status", "--porcelain", "-unormal"], capture_output=True,
                                      text=True, timeout=120).stdout
         except (subprocess.TimeoutExpired, ValueError, OSError):
             changed = ""
-        for line in changed.splitlines():
+        for line in changed.splitlines()[:400]:
             rel = line[3:].split(" -> ")[-1].strip().strip('"')
             if not rel or ".godot" in rel:
                 continue
@@ -2538,7 +2582,7 @@ def start(args: argparse.Namespace) -> int:
         _warn_missing_visual_gate()
         _warn_board_reconcile()
         _warn_prior_research()
-        _warn_brief_contract()
+        _warn_brief_contract(full)
         _warn_dropped_routes()
         if now.get("gate"):
             print("\n  GATE")

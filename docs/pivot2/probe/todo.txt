@@ -1,0 +1,16 @@
+mode=reader seed=1
+mode=reader seed=2
+mode=reader seed=3
+mode=reader seed=4
+mode=all seed=1
+mode=all seed=2
+mode=all seed=3
+mode=all seed=4
+mode=never seed=1
+mode=never seed=2
+mode=never seed=3
+mode=never seed=4
+mode=on seed=1 lead=0
+mode=on seed=2 lead=0
+mode=on seed=3 lead=0
+mode=on seed=4 lead=0

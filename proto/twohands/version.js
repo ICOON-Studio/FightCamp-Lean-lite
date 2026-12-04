@@ -4,6 +4,12 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.35', date: '2026-12-04', items: [
+    'Each beat of an exchange now plays out card against card: the punch card comes in from the side of the man who threw it, the answer card turns over as it meets it, the result is stamped on them (LANDED, CRIT, BLOCKED, SLIPPED, ROLLED, MISSED, TRADE) and the damage number flies to the hit man. The cards then shrink into a small row of chips.',
+    'The narrator says each beat as it happens, where the booth sits: IRON HITS YOU WITH THE JAB FOR 5, with the number biggest. Three lines at most; the older ones step up and fade. The old list of punches under the result is gone. At the end of the exchange the booth shows one headline and one Why line.',
+    'The headline reads as damage: IRON WINS IT - 16 TO 6 DAMAGE. The beats always add up to it, and a Why line never repeats word for word inside a round.',
+    'SPEED 1x / 2x button beside COMMENTARY; Space skips to the end of the exchange. HISTORY (H) keeps every beat line.',
+  ] },
   { v: '0.597.34', date: '2026-12-04', items: [
     'Fight page: the two fighter badges at the top show our muscle holo again (the real body picture) instead of the drawn tube figure; the part he is hurt in lights red, a fresh hit flashes it white, the HEAD and BODY numbers stay in the rings beside him. Same in the .exe: the flat head disc and torso block are gone, our holo figure is back.',
   ] },

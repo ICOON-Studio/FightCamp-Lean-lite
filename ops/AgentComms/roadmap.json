@@ -5,12 +5,12 @@
   "now": {
     "id": "S597",
     "owner": "claude",
-    "updated": "2026-12-04 10:35 S597",
-    "summary": "S597 day: build 5 .exe (narrator, ringside call 'YOU HIT HIM WITH / THE JAB / FOR 3', cards v4, title fits, tiredDef ON); collected CARDFACE5, NARREXE1 B, OVERHAND1, SHARPMEN1, FIGHT4FIX1, DEFENCE3 (critics 6/7, 6/6 -> DEFENCE4), MATCH31 (critics none stays -> MATCH32), DECKS3 (critic 59 faults -> DECKS4), CASCREFINE1 (peer, critics 4). CRITIC_PACK gained the card fight.",
+    "updated": "2026-12-04 late S597",
+    "summary": "S597 late: HOLOFIX1 (our holo everywhere), HUDC6 merged; KICKFIGHT2, PIVOT2, RESOLVE1 (beat-by-beat), OVERHAND2, DEFENCE4, MATCH32 running; PROGRESS3 next. Q-390 Keep the card fight (Free Play exists as a sandbox).",
     "last_working_commit": "78543dfc4 (the .exe export + verification)",
     "verified_playable": "Builds/FightCamp.exe (pck route): fight4_screen_test from the shipped pack failures=0, 23 exchanges, 3 rounds. fight4.html v0.596.2: fight4_check 122, page ring test 79 checks 0 errors.",
-    "incomplete_blocked": "Running: KICKFIGHT1 b (c44), NARRATE7 (c47), HUDC5 (c48), PROGRESS2 (c51), DEFENCE4 (c53), DECKS4 (c56), HIDDEN1 probe (background). VOICE2 waits on his money call (Gemini credits depleted).",
-    "next_action": "Collect the six tabs as they land; launch MATCH32, then PIVOT1, SPECIALS1 at free tabs; HIDDEN1's finishing worker when its probe ends; critics for each landed design (two fresh, bar 7).",
+    "incomplete_blocked": "Running (S597 tabs): DEFENCE4 c53, MATCH32 c58, RESOLVE1 c66, PIVOT2 c69, KICKFIGHT2 c70, OVERHAND2 c71. Waiting on him: Q-383/385/387/389, VOICE2 money.",
+    "next_action": "Collect the six runs as they land (critics for each: two fresh, bar 7, depth + balance); then PROGRESS3, SPECIALS1 at free tabs.",
     "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
     "awaiting_operator": "VOICE2 money (top up Google / AI Studio free page in a new Chrome window / Ludo); Q-383 cards v4; Q-384 overhand; Q-385 card-game rules (critics: none stays yet); Q-386 decks (critic: 59 faults, DECKS4 running); Q-381 superseded.",
     "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
@@ -5590,7 +5590,7 @@
   },
   "plan": {
     "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-    "updated": "2026-12-04 03:41 board_sync",
+    "updated": "2026-12-04 14:13 board_sync",
     "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
     "titles": {
       "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5823,53 +5823,185 @@
     },
     "working_now": [
       {
-        "title": "Kicks in the card fight: the kickboxing deck in the career (round b)",
-        "who": "Opus console worker (tab c44)",
-        "started": "2026-12-04T07:30",
-        "run": "KICKFIGHT1",
-        "state": "running"
+        "title": "Game plans, round 5: an answer plan is a bet - strong against one plan, weak against the others",
+        "who": "Opus 5.5 console worker (PC, tab c31)",
+        "started": "2026-12-03T04:02",
+        "run": "PLANWATCH5",
+        "state": "LANDED - Claude collects"
       },
       {
-        "title": "The commentator says WHY, read from the rules (cause record), both homes",
-        "who": "Opus console worker (tab c47)",
-        "started": "2026-12-04T09:00",
-        "run": "NARRATE7",
-        "state": "running"
+        "title": "MMA ground map round 5: the guard is a fight, counters cost, the guard player's door has a price, dead ways cut; critics MMACRIT6",
+        "who": "",
+        "started": "2026-12-03T10:15",
+        "run": "GRAPPLEMAP5",
+        "state": "LANDED - Claude collects"
       },
       {
-        "title": "Fight screen round 5: the critics' list + nothing cut at 945 / 1080",
-        "who": "Opus console worker (tab c48)",
-        "started": "2026-12-04T09:10",
-        "run": "HUDC5",
-        "state": "running"
+        "title": "Lift the pressure fighter to 45+ on the simpler bot, then turn on gentle body drain",
+        "who": "",
+        "started": "2026-12-03T13:01",
+        "run": "IRON1",
+        "state": "LANDED - Claude collects"
       },
       {
-        "title": "Progression, all three: career path, cards that grow with training, sports that unlock",
-        "who": "Opus console worker (tab c51)",
-        "started": "2026-12-04T09:50",
-        "run": "PROGRESS2",
-        "state": "running"
+        "title": "Your turn idea, round 3: your playtest fixes + scoring",
+        "who": "",
+        "started": "2026-12-03T15:06",
+        "run": "TURNAP3",
+        "state": "LANDED - Claude collects"
       },
       {
-        "title": "Defence by body part, round 4: the shell break, the bots see the price",
-        "who": "Opus console worker (tab c53)",
-        "started": "2026-12-04T10:05",
-        "run": "DEFENCE4",
-        "state": "running"
+        "title": "Your chat's close-round rule (ring control + aggression): measure it, then into the game",
+        "who": "",
+        "started": "2026-12-03T17:45",
+        "run": "CARDS2",
+        "state": "LANDED - Claude collects"
       },
       {
-        "title": "Deck pictures round 4: no star bursts, the fan off the fighters, whole men (59 critic faults)",
-        "who": "Opus console worker (tab c56)",
-        "started": "2026-12-04T10:20",
-        "run": "DECKS4",
-        "state": "running"
+        "title": "Punches flow, round 2: combos as one scene, no freeze before and after an exchange",
+        "who": "",
+        "started": "2026-12-03T14:23",
+        "run": "EXCHFLOW2",
+        "state": "LANDED - Claude collects"
       },
       {
-        "title": "Your hidden-punch test: the probe",
-        "who": "background probe (main session)",
-        "started": "2026-12-04T06:30",
-        "run": "HIDDEN1",
-        "state": "running"
+        "title": "Your look C in the .exe + your holo marks (lines beside the body, gauges, no chevron arrows)",
+        "who": "",
+        "started": "2026-12-03T16:36",
+        "run": "HUDC1",
+        "state": "LANDED - Claude collects"
+      },
+      {
+        "title": "Tired men defend worse; a block alone does not win the lead",
+        "who": "",
+        "started": "2026-12-03T23:51",
+        "run": "FIGHT4FIX1"
+      },
+      {
+        "title": "The narrator, round 2: your pick A, the slab on the acting man's side, no frozen pose at the bell + the critic's list",
+        "who": "",
+        "started": "2026-12-03T16:27",
+        "run": "NARRATE2",
+        "state": "LANDED - Claude collects"
+      },
+      {
+        "title": "Watch an online card fight in the .exe (look C screen)",
+        "who": "",
+        "started": "2026-12-03 16:56",
+        "run": "FIGHTNET2",
+        "state": "LANDED - Claude collects"
+      },
+      {
+        "title": "Fresh critic: .exe fight screen vs your look C mock",
+        "who": "",
+        "started": "2026-12-03 16:56",
+        "run": "HUDC1CRIT",
+        "state": "LANDED - Claude collects"
+      },
+      {
+        "title": "Narrator round 3: whole exchange in the chain, reason on NEXT, owner on CRIT!",
+        "who": "",
+        "started": "2026-12-03T16:59",
+        "run": "NARRATE3",
+        "state": "LANDED - Claude collects"
+      },
+      {
+        "title": "Your card marks: a small body holo on each card (where it hits / what it covers, power by colour) + game fonts",
+        "who": "",
+        "started": "2026-12-03T17:18",
+        "run": "CARDFACE2",
+        "state": "LANDED - Claude collects"
+      },
+      {
+        "title": "Look C .exe round 2: holo numbers beside the figure, men in the ring, step buttons, critic list",
+        "who": "",
+        "started": "2026-12-03T17:26",
+        "run": "HUDC2",
+        "state": "LANDED - Claude collects"
+      },
+      {
+        "title": "His Claude explains every move on the page + a guide line each turn (friend learns by watching)",
+        "who": "",
+        "started": "2026-12-03T17:33",
+        "run": "AGENTGUIDE1",
+        "state": "LANDED - Claude collects"
+      },
+      {
+        "title": "His idea: defence by body part + target on the holo + feint costs rhythm (probe + critics)",
+        "who": "",
+        "started": "2026-12-03T17:49",
+        "run": "DEFENCE2",
+        "state": "LANDED - Claude collects"
+      },
+      {
+        "title": "Cards v2 to your note: no speed word (gold pips), the figure as a dark ink silhouette with a gold rim",
+        "who": "",
+        "started": "2026-12-03T17:53",
+        "run": "CARDFACE3",
+        "state": "LANDED - Claude collects"
+      },
+      {
+        "title": "Fresh critic: the .exe fight screen round 2 vs your look C",
+        "who": "",
+        "started": "2026-12-03T18:16",
+        "run": "HUDC2CRIT2",
+        "state": "LANDED - Claude collects"
+      },
+      {
+        "title": "Fresh critic: does the ink figure belong to the painted card?",
+        "who": "",
+        "started": "2026-12-03T19:21",
+        "run": "CARDFACE3CRIT",
+        "state": "LANDED - Claude collects"
+      },
+      {
+        "title": "Web fight page tidy: the holo at the .exe size, both men in the strip, \"Iron attacks\" once, no freeze, the thrown-glove lead",
+        "who": "",
+        "started": "2026-12-03T19:21",
+        "run": "NARRATE4",
+        "state": "LANDED - Claude collects"
+      },
+      {
+        "title": "Game plans, round 6: a coach plan matters a lot to a novice, little to a veteran (tilt probe), then two critics",
+        "who": "",
+        "started": "2026-12-03T20:10",
+        "run": "PLANWATCH6"
+      },
+      {
+        "title": "Defence by body part, probe round 3: catch, a cover that costs, no Guard face",
+        "who": "",
+        "started": "2026-12-03T21:43",
+        "run": "DEFENCE3"
+      },
+      {
+        "title": "The narrator booth in the .exe (his ask): port the words, then the booth after HUDC4",
+        "who": "",
+        "started": "2026-12-03T23:55",
+        "run": "NARREXE1"
+      },
+      {
+        "title": "Free play: your boxer alone in the ring with a heavy bag",
+        "who": "",
+        "started": "2026-12-04 02:40",
+        "run": "FREEPLAY1"
+      },
+      {
+        "title": "The kickboxing fight: PLAY on the kickboxing deck (web first, then the .exe)",
+        "who": "",
+        "started": "2026-12-04 03:18",
+        "run": "KICKFIGHT1"
+      },
+      {
+        "title": "The overhand, made by us in Cascadeur: lean in, the glove from out and above behind (his words)",
+        "who": "",
+        "started": "2026-12-04 03:34",
+        "run": "OVERHAND1"
+      },
+      {
+        "title": "Boots stay on the floor in the fight pictures, then the 3 reaction strengths at 1024 px + before/after film",
+        "who": "",
+        "started": "2026-12-04T10:52",
+        "run": "GROUNDLOCK1"
       }
     ],
     "next": [
@@ -6635,6 +6767,16 @@
     },
     "done_recently": [
       {
+        "title": "Sharper fighters: finish the 1024 render chain and ship it",
+        "who": "",
+        "when": "2026-12-04"
+      },
+      {
+        "title": "More punch on the hits: the bought animations cleaned in Cascadeur, reactions by damage, before/after film",
+        "who": "",
+        "when": "2026-12-04"
+      },
+      {
         "id": "MATCH31",
         "who": "Claude + workers",
         "title": "Your card-game rules test: none stays yet (critics 4-6); round 2 = bust at 31 decided punch by punch (MATCH32)",
@@ -6690,32 +6832,6 @@
       },
       {
         "title": "Three fresh critics: fight screen round 4, cards v3, deck gear",
-        "who": "",
-        "when": "2026-12-04"
-      },
-      {
-        "title": "The .exe fight screen round 4: nothing on the men, one headline per event",
-        "who": "",
-        "when": "2026-12-04"
-      },
-      {
-        "title": "Decks art in each sport's own gear (his 'wrestelers are wearing gloves'): panels + every card",
-        "who": "",
-        "when": "2026-12-04"
-      },
-      {
-        "id": "HUDC4",
-        "who": "console worker",
-        "title": ".exe fight screen round 4: nothing on the men, one headline per event, the low lead smear - critic round 4 next",
-        "after": ""
-      },
-      {
-        "title": "Cards v3 finish: screen test, stills, 945 bouts, sheet, commit",
-        "who": "",
-        "when": "2026-12-04"
-      },
-      {
-        "title": "Narrator booth round 6: sofa sizes, cause before dice, NEXT with its rule, nothing clipped",
         "who": "",
         "when": "2026-12-04"
       }

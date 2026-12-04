@@ -28,6 +28,15 @@ static func _alt(kind: String, m: Array) -> String:
 	return "%s walked onto it again - a punch into a punch crits more." % m[1]
 
 
+## RESOLVE1 (NARRATE8 item 2): an EVEN TRADE never reads as one man's clean punch alone
+static func even_why(took: Array, w: Dictionary) -> Dictionary:
+	var t: String = str(w.get("text", ""))
+	if int(took[0]) != 0 and int(took[0]) == int(took[1]) and t.ends_with(" came in clean."):
+		w = w.duplicate()
+		w.text = t.substr(0, t.length() - " came in clean.".length()) + " came in clean - and the same came back."
+	return w
+
+
 static func fresh1(N: Dictionary, w: Dictionary) -> Dictionary:
 	if not N.rs.has("whys"):
 		N.rs.whys = []
@@ -42,7 +51,12 @@ static func fresh1(N: Dictionary, w: Dictionary) -> Dictionary:
 				break
 		var t0: String = w.text
 		w = w.duplicate()
-		w.text = "Same story: %s" % lw if seen.has(t2) else t2
+		var t3: String = "Same story: %s" % lw if seen.has(t2) else t2
+		var n4: int = 4
+		while seen.has(t3):   # RESOLVE1 (NARRATE8 item 2): a fourth time never repeats the third
+			t3 = "%dth time: %s" % [n4, lw]
+			n4 += 1
+		w.text = t3
 	seen.append(w.text)
 	return w
 

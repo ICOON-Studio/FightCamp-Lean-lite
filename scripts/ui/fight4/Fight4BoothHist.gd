@@ -83,6 +83,8 @@ static func _row(list: Control, d: Dictionary) -> void:
 	else:
 		if str(d.get("hero", "")) != "":
 			rows.append([BK.bb(str(d.hero), "card"), 24, Color("#d8deea")])
+		for l in d.get("beats", []):   # RESOLVE1: every beat line, as the narrator said it
+			rows.append([BK.esc(str(l)), 22, Color("#e6ebf5")])
 		if str(d.get("why", "")) != "":
 			rows.append([BK.bb(str(d.why), "dark"), 26, Color("#ffe08a")])
 		if str(d.get("sub", "")) != "":
