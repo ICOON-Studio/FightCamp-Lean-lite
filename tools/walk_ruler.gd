@@ -10,6 +10,7 @@ extends RefCounted
 
 const FreeRing := preload("res://scripts/freeplay/FreeRing.gd")
 const FightClips := preload("res://scripts/fight3d/FightClips.gd")
+const Split := preload("res://tools/walk_split.gd")
 const DT := 1.0 / 30.0
 const PLANT_M := 0.03
 const MOVE_MPS := 0.25
@@ -51,6 +52,7 @@ var _last_frame := -1
 func _init(tree: SceneTree, picture: bool = false) -> void:
 	ring = FreeRing.new()
 	ring.with_picture = picture
+	if OS.get_cmdline_user_args().has("inorder"): ring.process_priority = 10   # WALK2B diagnostic: tick after the animation
 	tree.root.add_child(ring)
 	ring.setup()
 	skel = ring.boxers[0]["skel"]
@@ -278,7 +280,7 @@ static func measure(r: Array, key: int) -> Dictionary:
 	var st0 := stance(r, 0, key)
 	var st1 := stance(r, r.size() - 10, r.size())
 	var stl := stance(r, last_i + 1, last_i + 5)
-	return {
+	return Split.all(r, key).merged({   # WALK2B: + the slide split by where it happens (tools/walk_split.gd)
 		"frames": r.size(), "slide_m": snappedf(sl["m"] + sr["m"], 0.001),
 		"slide_p95_mps": snappedf(maxf(sl["p95"], sr["p95"]), 0.001), "slide_max_mps": snappedf(maxf(sl["max"], sr["max"]), 0.001),
 		"slide_after_join_m": snappedf(bl["m"] + br["m"], 0.001), "slide_after_join_p95": snappedf(maxf(bl["p95"], br["p95"]), 0.001),
@@ -293,4 +295,5 @@ static func measure(r: Array, key: int) -> Dictionary:
 		"head_bob_m": snappedf(head.y - head.x, 0.001) if head.x < INF else 0.0,
 		"hip_drift_m": [snappedf(drift.x, 0.001), snappedf(drift.y, 0.001)] if drift.x < INF else [0.0, 0.0],
 		"join_pop_cm": pops, "calm_p95_cm": snappedf(_p(calm, 0.95) * 100.0, 0.01), "snaps": snaps, "worst_snap_deg": snappedf(worst, 0.1),
-	}
+	})
+

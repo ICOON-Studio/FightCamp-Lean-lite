@@ -130,7 +130,7 @@
    "eta": "round 1 in about 2 hours",
    "brief": "ops/research/TASK_CUP598.md",
    "tab": "c3 (S598)",
-   "note": "S599 17:26: trial round - Opus rated the current version fun 6 / mechanics 5 / depth 4 / clarity 6; other seats still to play"
+   "note": "round 1 table in (ops/research/cup598/r1/table.md): current fight fun 6.3 / mechanics 6.3 / depth 5.3 / clarity 7.3 (3 players); hidden lead 6.0/6.0/5.0/5.0; match 5.5/5.5/5.0/5.5; bust at 31 4.5/4.0/4.0/7.0 (2 players each)"
   },
   "GROUNDLOCK1": {
    "agent": "claude-console",
@@ -195,14 +195,14 @@
   "WALK2B": {
    "agent": "claude-console",
    "title": "Walking phase 2: the four steps redone in Cascadeur, standing foot pinned",
-   "status": "running",
+   "status": "landed",
    "started": "2026-12-04T18:06+02:00",
    "eta": "about 3-4 hours",
    "branch": "walk2b",
    "worktree": "E:/FightCamp/wt/walk2b",
    "brief": "ops/research/TASK_WALK2.md (Phase 2) + docs/WALK2_RESULT.md s5",
    "tab": "c6 (S599)",
-   "note": "holds Cascadeur; does not merge"
+   "note": "S599 merged (14f56c383): slide inside the steps 0.26 m/s on all four (gate 0.287), critics side 6/6/5/6 front 6/7/6/6 - under 7; causes left: the st_wait bounce loop and FREE PLAY placing the body one frame late -> WALK3"
   },
   "NIGHTRED598": {
    "agent": "claude-console",
@@ -213,6 +213,18 @@
    "worktree": "E:/FightCamp/wt/nightred598",
    "brief": "ops/research/TASK_NIGHTRED598.md",
    "note": "worktree seeded, NOT launched: watchdog RED at 18:28 (RAM 94%, New World + Cascadeur). Launch on GREEN/AMBER; keep off Fight4Show, Fight4RingRuns (GROUNDLOCK1) and Fight4AnswerKick (KICKFIGHT3)"
+  },
+  "WALK3": {
+   "agent": "claude-console",
+   "title": "Walking round 3: the bounce loop re-keyed, the body placed on the frame it draws, new steps wired",
+   "status": "running",
+   "started": "2026-12-04T19:42+02:00",
+   "eta": "about 2-3 hours",
+   "branch": "walk3",
+   "worktree": "E:/FightCamp/wt/walk2b",
+   "brief": "ops/research/TASK_WALK3.md",
+   "tab": "c7 (S599)",
+   "note": "holds Cascadeur; does not merge"
   }
  },
  "codex_budget": {

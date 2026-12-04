@@ -5597,7 +5597,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-04 17:41 board_sync",
+  "updated": "2026-12-04 18:43 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5875,7 +5875,8 @@
     "title": "The overhand must read from the ring camera",
     "who": "claude-console",
     "started": "2026-12-04",
-    "run": "OVERHAND2"
+    "run": "OVERHAND2",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "The card-rules cup: Fable, Opus, Ziva, John, Gemma play and rate each version, fix round between, target 7.5-8",
@@ -5913,7 +5914,27 @@
     "title": "Critic of the card-against-card beats (what happened, why, reading)",
     "who": "claude-console",
     "started": "2026-12-04T17:40+02:00",
-    "run": "RESOLVE1_CRIT"
+    "run": "RESOLVE1_CRIT",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Progression round 3: upgrade steps you can feel, a pick with no right answer",
+    "who": "claude-console",
+    "started": "2026-12-04T17:50+02:00",
+    "run": "PROGRESS3"
+   },
+   {
+    "title": "Walking phase 2: the four steps redone in Cascadeur, standing foot pinned",
+    "who": "claude-console",
+    "started": "2026-12-04T18:06+02:00",
+    "run": "WALK2B"
+   },
+   {
+    "title": "The ten tests the card fight turned red",
+    "who": "claude-console",
+    "started": "2026-12-04T18:30+02:00",
+    "run": "NIGHTRED598",
+    "state": "waiting"
    }
   ],
   "next": [
@@ -6902,6 +6923,10 @@
     {
      "text": "Whole plan on one page",
      "who": "claude"
+    },
+    {
+     "text": "Walk steps redone: critics ~6",
+     "who": "agent"
     }
    ],
    "now": [
@@ -6942,7 +6967,7 @@
      "who": "agent"
     },
     {
-     "text": "Walk: 4 steps redone (worker)",
+     "text": "Walk round 3: stops, frame order",
      "who": "agent"
     }
    ],
