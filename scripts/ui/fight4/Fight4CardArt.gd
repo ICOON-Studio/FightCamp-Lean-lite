@@ -13,6 +13,11 @@ extends RefCounted
 ## the family colour else) with the painting edge to edge (cover, the web crop); the cost coin inside the top-left corner; HIT /
 ## STOPS a big plain number on a soft corner fade; the hit glows IN the painting; the target figure sits in a gold medallion at
 ## the right edge in the name band's shade (Fight4CardSeat); speed = cream streaks over the name; the stats three icons + numbers.
+## CARDFACE5 (S597, his marks of 4 Dec + the CARDFACE4C critic): our holo small in a plain seat (no medallion), white strike
+## lines where the punch lands (no glow anywhere), the cost coin GREEN (stamina), damage RED / crit GOLD with their labels
+## (DMG 7  x 12 / CRIT 27%), the name whole on one or two lines (never "..."), one short line (18 characters, the hover keeps the
+## sentence), IN SLOT n a blue coin beside the cost coin with the card dimmed 30% (nothing across the painting), the choice
+## buttons full-width halves on their own row, and compact() - the two-row face of a big hand (Fight4HandLay).
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
@@ -176,11 +181,13 @@ static func _grow(b: Control, on: bool) -> void:
 	tw.tween_property(b, "scale", Vector2.ONE * (HOVER_SCALE if on else 1.0), 0.08)
 
 
-## A PICTURE CARD in look B. o: {id, art, name, kind, cost, rows: [[word, value, colour]] (HIT, DAMAGE, CRIT, CRIT DMG), big,
-## big_col, big_word, small, subs: [[label, on, tip, Callable]], line, line_col, tip, off, pick, used, used_n, used_col, cb, fam, num}
-## CARDFACE4 layout (at 150 x 236; every other size keeps the edges): the cost coin and the click-order coin inside the top-left,
-## HIT top right on its corner fade, then from the bottom: the medallion right (44 x 60), left of it the stats row and the line
-## (two lines at most); the name over the full width above them; the speed streaks over the name.
+## A PICTURE CARD. o: {id, art, name, kind, cost, rows: [[word, value, colour]] (HIT, DAMAGE, CRIT, CRIT DMG), big, big_col,
+## big_word, small, subs: [[label, on, tip, Callable]], line, line_col, tip, off, pick, used, used_n, used_col, cb, fam, num}
+## CARDFACE5 layout (at 150 x 236; every other size keeps the edges): the green cost coin and the blue slot coin inside the
+## top-left, HIT top right on its corner fade, then from the bottom: the one short line over the full width, the holo seat
+## right (34 x 50) above it, left of the seat the labelled stats in two rows (DMG 7  x 12 / CRIT 27%); the name above them over
+## the full width (two lines when it needs them). A card with choice buttons: the buttons as two full-width halves over the
+## line, no seat (the buttons name what each covers).
 static func card(o: Dictionary, sz: Vector2) -> Button:
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
@@ -210,42 +217,48 @@ static func card(o: Dictionary, sz: Vector2) -> Button:
 	if o.has("cb") and not off:
 		b.pressed.connect(o.cb)
 		b.pressed.connect(Kit.click)
+		b.pressed.connect(jolt.bind(b))
 	b.mouse_entered.connect(_grow.bind(b, true))
 	b.mouse_exited.connect(_grow.bind(b, false))
 	var w := sz.x
 	var h := sz.y
 	var subs: Array = o.get("subs", [])
 	var rows: Array = o.get("rows", [])
-	var body := Control.new()   # everything but the medallion and the reason line, greyed when the card is off
+	var body := Control.new()   # everything but the seat and the coins, dimmed when the card is off or in a slot
 	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	body.size = sz
+	body.name = "Body"
 	b.add_child(body)
 	# the painting edge to edge inside the thin frame
 	var win := mask(body, Rect2(2, 2, w - 4, h - 4), 8)
 	win.name = "Painting"
 	var t: Texture2D = tex(art)
 	b.set_meta("painted", t.resource_path if t else "")
-	var has_face := Face.make(art)[0] != null
+	var small := subs.size() > 0
+	var has_face := Face.make(art)[0] != null and not small
 	if t:
-		paint(win, win.size, t, art, off or used)
-		if has_face:
-			var fl := Seat.flare(win, art, fc if D.CARDS.has(art) else Face.DEF)
-			if fl and (off or used):
-				fl.modulate.a = 0.45
+		paint(win, win.size, t, art, off)
+		if Face.D.CARDS.has(art):
+			var sk := Seat.strike(win, art)
+			if sk and off:
+				sk.modulate.a = 0.4
 		Seat.corner_fade(win)
 	else:
 		Kit.box(win, Rect2(Vector2.ZERO, win.size), Color("#2e2147"), Kit.CLEAR, 0)
 		Kit.put(win, str(o.get("glyph", "")), 40, Kit.PUR, Rect2(10, 50, w * 0.6, 56))
-	var sh := h * 0.46 if not subs.size() else h * 0.6
+	var sh := h * 0.48 if not small else h * 0.62
 	strip(win, Rect2(0, win.size.y - sh, win.size.x, sh))
-	# top left: the stamina it costs (a coin inside the corner), the click order beside it
+	# top left: the stamina it costs (a GREEN coin), the slot it sits in beside it (a blue coin) - on b, never dimmed
 	var cost_s := ""
 	if o.get("cost", null) != null:
 		cost_s = D.num(o.cost) if (o.cost is int or o.cost is float) else str(o.cost)
-		Kit.token(body, Vector2(21, 21), 15, cost_s, Kit.GOLD)
-	if str(o.get("num", "")) != "":
-		Kit.token(body, Vector2(50, 21), 12, str(o.num), o.get("num_col", Kit.BLUE), Kit.TXT)
-	# top right: HIT (a punch) or the card's big number with its word - bare, on the corner fade
+		Kit.token(b, Vector2(21, 21), 15, cost_s, Seat.STAM, Seat.STAM_INK)
+	if used:
+		Kit.token(b, Vector2(54, 21), 14, str(o.get("used_n", "")), o.get("used_col", Kit.ME), Kit.TXT)
+		b.set_meta("slot_coin", str(o.get("used_n", "")))
+	elif str(o.get("num", "")) != "":
+		Kit.token(b, Vector2(54, 21), 14, str(o.num), o.get("num_col", Kit.BLUE), Kit.TXT)
+	# top right: HIT (a punch) or the card's big number with its word - on the corner fade, a hard dark edge (no glow)
 	var tr_word := ""
 	var tr_val := ""
 	var tr_col: Color = Kit.TXT
@@ -263,77 +276,161 @@ static func card(o: Dictionary, sz: Vector2) -> Button:
 		var bw := minf(w * 0.6, 96.0)
 		Kit.outline(Kit.put(body, tr_word, 12, Kit.TXT, Rect2(w - bw - 9, 6, bw, 14), HORIZONTAL_ALIGNMENT_RIGHT, "semi"))
 		Kit.outline(Kit.put(body, tr_val, 32, tr_col, Rect2(w - bw - 9, 17, bw, 36), HORIZONTAL_ALIGNMENT_RIGHT, "display"))
-	# the bottom: the medallion (on b: a dimmed card never dims it), the stats and the line left of it, the name above
-	var small := subs.size() > 0
+	# the bottom, from the foot up: the line, the seat (on b: a dimmed card never dims it), the stats, the name
+	var ln := short_of(o)
+	var has_line := ln != ""
 	if has_face:
-		Seat.medallion(b, art, sz, small)
+		Seat.seat(b, art, sz, has_line)
 	b.set_meta("face", art if has_face else "")
-	var lw := w - (Seat.MED_SMALL.x if small else Seat.MED.x) - Seat.MED_INSET.x - 12.0 if has_face else w - 16.0
-	var ln := str(o.get("line", ""))
-	if ln == "" and not has_face:
-		ln = str(o.get("kind", ""))
-	var name_y := h - 92.0
+	var foot := h - (20.0 if has_line else 6.0)       # the top of the line row
+	var lw := w - Seat.SEAT.x - Seat.SEAT_INSET.x - 12.0 if has_face else w - 16.0
+	var top := foot
 	var dmg := ""
 	var crit := ""
 	if small:
-		name_y = h - 132.0
-		Kit.put(body, str(o.get("small", "")), 14, Color("#c9d2e6"), Rect2(9, h - 104, w - 16, 22), HORIZONTAL_ALIGNMENT_LEFT, "semi")
-		var sx := 8.0
-		var sw := (lw - 4 * (subs.size() - 1)) / subs.size()
+		var bh := 34.0
+		var sx := 6.0
+		var sw := (w - 12.0 - 4.0 * (subs.size() - 1)) / subs.size()
 		for s in subs:
-			var sb := Kit.button(str(s[0]), 14, Color("#3a3320") if s[1] else Color("#232b3f"), Kit.TXT, s[3])
+			# the words in a wrapping label (a Button never shrinks under its text, and a half is ~65 px at 150 wide)
+			var sb := Kit.button("", 14, Color("#3a3320") if s[1] else Color("#232b3f"), Kit.TXT, s[3])
 			Kit.help(sb, s[2], "up", b)   # its help opens above its card, never over the next card
-			sb.position = Vector2(sx, h - 78)
-			sb.size = Vector2(sw, 30)
-			sb.clip_text = true
-			sb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			sb.custom_minimum_size = Vector2(0, bh)
+			sb.position = Vector2(sx, foot - bh - 2)
+			sb.size = Vector2(sw, bh)
 			sb.disabled = off
+			sb.set_meta("choice", true)
+			sb.set_meta("choice_text", str(s[0]))
 			b.add_child(sb)
+			var sl := Kit.wrap_text(sb, str(s[0]), 13, Kit.TXT, Rect2(2, 0, sw - 4, bh), "bold")
+			sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			sl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			sl.add_theme_constant_override("line_spacing", -3)
+			sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			sx += sw + 4
+		top = foot - bh - 6
+		if str(o.get("small", "")) != "":
+			var sl := Kit.wrap_text(body, str(o.small), 14, Color("#c9d2e6"), Rect2(9, top - 36, w - 16, 36))
+			sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			sl.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+			top -= 38
 	elif rows.size() >= 3:
+		# DMG 7  x 12 on the first row, CRIT 27% on the second: labelled, damage red, crit gold
+		var px := 20
+		var d_s := str(rows[1][1])
+		var c_s := str(rows[2][1])
+		var x_s := str(rows[3][1]) if rows.size() > 3 else ""
+		while px > 15 and Seat.stat_w("DMG", d_s, px) + (Seat.stat_w("x", x_s, px) + 7.0 if x_s != "" else 0.0) > lw:
+			px -= 1
+		var y1 := foot - 2 * (px + 4)
 		var x := 9.0
-		var kinds := ["d", "c", "x"]
-		var vals: Array = []
-		for i in range(1, mini(rows.size(), 4)):
-			vals.append(str(rows[i][1]))
-		var px := Seat.stat_px(vals, lw - 2.0)
-		for i in range(1, mini(rows.size(), 4)):
-			x += Seat.stat(body, Vector2(x, h - 64), kinds[i - 1], str(rows[i][1]), rows[i][2], str(rows[i][0]), b, px) + 5.0
-		dmg = str(rows[1][1])
-		crit = str(rows[2][1])
+		x += Seat.stat(body, Vector2(x, y1), "DMG", d_s, Seat.DMG, "damage", b, px) + 7.0
+		if x_s != "":
+			Seat.stat(body, Vector2(x, y1), "x", x_s, Seat.DMG, "crit damage", b, px)
+		Seat.stat(body, Vector2(9, y1 + px + 4), "CRIT", c_s, Seat.CRIT, "crit chance", b, px)
+		dmg = d_s
+		crit = c_s
+		top = y1 - 2
 	elif str(o.get("small", "")) != "":
-		var sl := Kit.wrap_text(body, str(o.small), 13, Color("#c9d2e6"), Rect2(9, h - 66, lw, 34))
+		var sl := Kit.wrap_text(body, str(o.small), 14, Color("#c9d2e6"), Rect2(9, foot - 40, lw, 38))
 		sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	if ln == "" and rows.size() < 3 and not small:
-		name_y += 4.0
-	Kit.outline(Kit.put(body, str(o.get("name", "")), 26, Kit.TXT, Rect2(8, name_y, w - 14, 30), HORIZONTAL_ALIGNMENT_LEFT, "display"))
-	if has_face and D.CARDS.has(art):
-		var spd := Seat.streaks(Face.SPEED_N[int(D.CARDS[art].w)], b)
-		spd.position = Vector2(8, name_y - 7)
-		body.add_child(spd)
+		sl.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		top = foot - 42
+	# the name: whole, one line or two (never "..."), bottom-aligned just above what is under it
+	var nm := Kit.outline(Kit.put(body, str(o.get("name", "")), 26, Kit.TXT, Rect2(8, top - 56, w - 14, 56), HORIZONTAL_ALIGNMENT_LEFT, "display"))
+	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nm.clip_text = false
+	nm.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	nm.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	nm.add_theme_constant_override("line_spacing", -6)
+	nm.name = "Name"
 	b.set_meta("corners", [cost_s, tr_val if rows.size() else "", dmg, crit])
 	if off:
 		body.modulate = Color(0.7, 0.7, 0.74, 0.92)
-	if used:   # TIPS1: in the combination already - dimmed, a band across the picture, the slot's number
-		body.modulate = Color(0.55, 0.57, 0.62, 0.9)
-		var band := Kit.box(b, Rect2(2, 74, w - 4, 36), o.get("used_col", Kit.ME), Kit.CLEAR, 0)
-		Kit.token(band, Vector2(22, 18), 13, str(o.get("used_n", "")), Kit.GOLD)
-		Kit.put(band, str(o.used), 18, Kit.INK, Rect2(42, 0, w - 54, 36), HORIZONTAL_ALIGNMENT_LEFT)
-	if ln != "":
+	if used:   # 7: in the combination already - the blue slot coin says where, the card dimmed 30%, nothing across the painting
+		body.modulate = Color(0.7, 0.7, 0.72, 1.0)
+	if has_line:
 		var lc: Color = o.get("line_col", Kit.GRN) if str(o.get("line", "")) != "" else o.get("kind_col", Kit.DIM)
-		# his note d: ONE short line, 14 px, cut with "..." (the card's hover has it whole) - two lines never fit under the stats
-		var ll := Kit.put(b, ln, 14, lc, Rect2(11, h - (36.0 if not small else 40.0), lw, 24), HORIZONTAL_ALIGNMENT_LEFT, "semi")
-		ll.clip_text = true
-		ll.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		ll.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-		Kit.outline(ll)
+		# its own label: Kit.put's 14 px floor + outline asks 23 px, and the line's row is 19 (it must end on the card's edge)
+		var ll := Seat.tag(b, ln, Vector2(9, h - 20), 13, lc)
+		ll.add_theme_font_override("font", Kit.font_of("semi"))
+		ll.size = Vector2(w - 14, 0)
+		ll.position.y = h - 1.0 - ll.size.y   # its box (outline included) ends on the card's edge; the words sit centred in it
+		ll.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		ll.name = "Line"
+	return b
+
+
+## the card's one line (the short form; the hover keeps the sentence); a card with no line and no figure says its kind
+static func short_of(o: Dictionary) -> String:
+	var ln := str(o.get("line", ""))
+	if ln == "" and Face.make(str(o.get("art", o.get("id", ""))))[0] == null:
+		ln = str(o.get("kind", ""))
+	return Seat.short_line(ln)
+
+
+## ON PLAY (no glow, "a crisp impact"): the card flashes white for 2 frames and shakes 4 px
+static func jolt(b: Control) -> void:
+	if not is_instance_valid(b) or not b.is_inside_tree():
+		return
+	var fl := ColorRect.new()
+	fl.color = Color(1, 1, 1, 0.8)
+	fl.size = b.size
+	fl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(fl)
+	var x0 := b.position.x
+	var tw := b.create_tween()
+	for dx in [4.0, -4.0, 3.0, -2.0, 0.0]:
+		tw.tween_property(b, "position:x", x0 + dx, 0.033)
+	var tf := fl.create_tween()
+	tf.tween_interval(0.033)
+	tf.tween_property(fl, "color:a", 0.4, 0.0)
+	tf.tween_interval(0.033)
+	tf.tween_callback(fl.queue_free)
+
+
+## THE COMPACT FACE of a big hand (Fight4HandLay, his note: "two rows a column: name, HIT, DAMAGE, CRIT"): 150 x 106, the
+## painting behind, the green cost coin, the name whole, HIT big top right, DMG / CRIT labelled; the line, the holo and the speed
+## go to the hover panel (the card's tip has them).
+static func compact(o: Dictionary, sz: Vector2) -> Button:
+	var o2 := {"id": o.get("id", ""), "art": o.get("art", ""), "fam": fam(o), "cost": o.get("cost", null), "tip": o.get("tip", ""),
+		"off": o.get("off", false), "pick": o.get("pick", false), "name": "", "rows": [], "used": o.get("used", ""),
+		"used_n": o.get("used_n", ""), "used_col": o.get("used_col", Kit.ME)}
+	if o.has("cb"):
+		o2.cb = o.cb
+	var b := card(o2, sz)
+	for n in ["Seat", "Line"]:
+		var c := b.get_node_or_null(n)
+		if c:
+			c.queue_free()
+	var body: Control = b.get_node("Body")
+	var w := sz.x
+	var h := sz.y
+	var rows: Array = o.get("rows", [])
+	if rows.size():
+		Kit.outline(Kit.put(body, str(rows[0][1]), 28, rows[0][2], Rect2(w - 90, 4, 82, 30), HORIZONTAL_ALIGNMENT_RIGHT, "display"))
+	elif o.has("big"):
+		Kit.outline(Kit.put(body, str(o.big), 28, o.get("big_col", Kit.TXT), Rect2(w - 90, 4, 82, 30), HORIZONTAL_ALIGNMENT_RIGHT, "display"))
+	var px := 21
+	var f: Font = Kit.font_of("display")
+	while px > 15 and f.get_string_size(str(o.get("name", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > w - 14.0:
+		px -= 1
+	var nm := Kit.outline(Kit.put(body, str(o.get("name", "")), px, Kit.TXT, Rect2(8, h - 52, w - 12, 26), HORIZONTAL_ALIGNMENT_LEFT, "display"))
+	nm.clip_text = false
+	nm.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	nm.name = "Name"
+	if rows.size() >= 3:
+		var x := 9.0
+		x += Seat.stat(body, Vector2(x, h - 26), "DMG", str(rows[1][1]), Seat.DMG, "damage", b, 18) + 8.0
+		Seat.stat(body, Vector2(x, h - 26), "CRIT", str(rows[2][1]), Seat.CRIT, "crit chance", b, 18)
+	b.set_meta("compact", true)
 	return b
 
 
 ## A SMALL CARD (a slot of your combination, his shown punches) - CARDFACE4 (his note, e: "the slot card is the hand card,
 ## smaller"): the same face as the hand card - the thin frame (in the slot's state colour: yours, combo gold, feint purple, red =
-## does not reach), the painting cropped the same way with its hit glowing, the number coin inside the corner, the name and its
-## line on the shade; nothing stacked on the art.
+## does not reach), the painting cropped the same way with its hit marked, the number coin inside the corner, the name and its
+## line on the shade; nothing stacked on the art. CARDFACE5: the hit is the white strike lines (no glow).
 static func slot(o: Dictionary, sz: Vector2) -> Control:
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
@@ -353,7 +450,7 @@ static func slot(o: Dictionary, sz: Vector2) -> Control:
 	var win := mask(b, Rect2(2, 2, sz.x - 4, sz.y - 4), 6)
 	if t:
 		paint(win, win.size, t, art, false)
-		Seat.flare(win, art, Face.power_of(art)[2] if D.CARDS.has(art) else Face.DEF)
+		Seat.strike(win, art)
 		strip(win, Rect2(0, win.size.y - 72, win.size.x, 72))
 	else:
 		Kit.box(win, Rect2(Vector2.ZERO, win.size), Color("#262f46"), Kit.CLEAR, 0)

@@ -4,6 +4,13 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.23', date: '2026-12-04', items: [
+    'Cards v4 (your marks on cards v2 / v3): OUR HOLO, small, in a plain dark seat at the bottom right of each card - the part a punch hits lit red, a hook\'s arc from its side, the uppercut\'s rising stroke; speed is three short notches on the seat\'s rim. No gold medallion, no plate across the painting.',
+    'No glow anywhere on a card: the soft glow on the painting is gone - where the punch lands now has 4 short sharp white strike lines; the picked card is a plain gold frame. Click a card: it flashes and shakes once.',
+    'Colours: the stamina coin is GREEN, damage RED, crit GOLD, each number labelled (DMG 7  x 12 / CRIT 27%). "Costs" is gone from the cards and slots ("1 stamina", "free").',
+    'One short line per card (18 letters at most, the hover keeps the sentence); a card in your combination shows a blue slot coin beside the cost and dims - nothing across the picture. Block high / low and Slip / Roll are two full halves of their own row.',
+    'The hand for big decks: MMA\'s grappling cards get their own CLINCH and GROUND columns; a fanned column no longer pushes its first lower card out to the left.',
+  ] },
   { v: '0.597.22', date: '2026-12-04', items: [
     'The hit words at the ring edge now read like a ringside call: YOU HIT HIM WITH / THE LEFT HOOK / FOR 12 TO THE HEAD (a crit: YOU ROCK HIM WITH; Iron: IRON HITS YOU WITH). The same words in the game.'
   ] },

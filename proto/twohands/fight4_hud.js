@@ -2,7 +2,7 @@
    that return HTML - the picture cards (hand, combination slots, his cards), the beat box (two rows, a man each, a column
    a beat), his picks so far, the cooling-down pile, and the RINGSIDE line. fight4.html imports it; nothing here runs a rule. */
 import { CARDS } from './core/fight4_rules.mjs';
-import { faceRow, injectCardFace } from './cardface.js';
+import { faceRow, injectCardFace, shortLine } from './cardface.js';
 /* CARDFACE2 (S597, his marks 2026-12-03-10): every picture card shows the small holo body in place of its kind line (a punch: where
    it hits, its power as the colour; a defence: what it covers) and the game fonts (.cf on the page: Bebas Neue names and numbers). */
 if (typeof document !== 'undefined' && document.body) { injectCardFace(); document.body.classList.add('cf'); }
@@ -27,15 +27,16 @@ export const famOf = (id) => (CARDS[id] ? 'punch' : id === 'feint' ? 'trick' : i
 export const art = (id) => (artOf(id) ? `<div class="art"><img src="${artOf(id)}" alt="" draggable="false"></div>` : '<div class="art none"></div>');
 
 /* the four numbers of a punch in boxes. c: the same punch with its combo - the crit shows the plain number struck through */
-export const boxes = (o, c) => `<div class="nb"><span><i>HIT</i><b>${o.hit}%</b></span><span class="d"><i>DAMAGE</i><b>${o.dmg}</b></span><span class="c"><i>CRIT</i>${c && c.crit !== o.crit ? `<b class="up" title="was ${o.crit}%: the combo raised it">${c.crit}%</b>` : `<b>${o.crit}%</b>`}</span><span class="d"><i>CRIT DMG</i><b>${o.critDmg}</b></span></div>`;
+/* CARDFACE5 (critic item 1: "label the three numbers ... never three bare glyphs"): DMG (red), x crit damage (red) beside it, CRIT (gold) */
+export const boxes = (o, c) => `<div class="nb"><span><i>HIT</i><b>${o.hit}%</b></span><span class="d" data-tip="Damage when it lands: ${o.dmg}"><i>DMG</i><b>${o.dmg}</b></span><span class="x" data-tip="A crit does ${o.critDmg}"><i>&times;</i><b>${o.critDmg}</b></span><span class="c" data-tip="Crit chance: ${c ? c.crit : o.crit}%"><i>CRIT</i>${c && c.crit !== o.crit ? `<b class="up" title="was ${o.crit}%: the combo raised it">${c.crit}%</b>` : `<b>${o.crit}%</b>`}</span></div>`;
 
 /* A PICTURE CARD of the hand: picture on top, the cost gem top right, the order number top left, the name, one kind line,
    the body (number boxes or one big number), ONE effect line at the bottom; the rule's words live in the tooltip.
    o: { cls, attrs, tip, art (card id) | artHTML, cost, costStyle, num, numCol, name, kind, body, line, lineCls, pk } */
 export function pcard(o) {
-  const fr = o.art && !o.noFace ? faceRow(o.art) : '', rest = fr && CARDS[o.art] ? kindRest(o.kind) : '';
+  const fr = o.art && !o.noFace ? faceRow(o.art, !o.artHTML) : '', rest = fr && CARDS[o.art] ? kindRest(o.kind) : '';
   const kindH = fr ? fr + (rest.replace(/<[^>]+>/g, '').trim() ? `<div class="k">${rest}</div>` : '') : o.kind ? `<div class="k">${o.kind}</div>` : '';
-  return `<div class="ac ${o.cls || ''}${o.pk ? ' haspk' : ''}" ${o.attrs || ''} style="--f:${o.art ? FAMC[famOf(o.art)] : '#ffd200'}"${o.tip ? ` data-tip="${o.tip}"` : ''}>${o.artHTML || art(o.art)}${o.num ? `<div class="num"${o.numCol ? ` style="background:${o.numCol}"` : ''}>${o.num}${typeof o.num === 'number' ? `<small>${['ST', 'ND', 'RD'][o.num - 1] || 'TH'}</small>` : ''}</div>` : ''}${o.cost != null ? `<div class="cost"${o.costStyle || ''}>${o.cost}</div>` : ''}<h3>${o.name}</h3>${kindH}${o.body || ''}${o.pk ? `<div class="pk">${o.pk}</div>` : ''}${o.line ? `<div class="fx1 ${o.lineCls || ''}">${o.line}</div>` : ''}</div>`;
+  return `<div class="ac ${o.cls || ''}${o.pk ? ' haspk' : ''}" ${o.attrs || ''} style="--f:${o.art ? FAMC[famOf(o.art)] : '#ffd200'}"${o.tip ? ` data-tip="${o.tip}"` : ''}>${o.artHTML || art(o.art)}${o.num ? `<div class="num"${o.numCol ? ` style="background:${o.numCol}"` : ''}>${o.num}${typeof o.num === 'number' ? `<small>${['ST', 'ND', 'RD'][o.num - 1] || 'TH'}</small>` : ''}</div>` : ''}${o.cost != null ? `<div class="cost"${o.costStyle || ''}>${o.cost}</div>` : ''}<h3>${o.name}</h3>${kindH}${o.body || ''}${o.pk ? `<div class="pk">${o.pk}</div>` : ''}${o.line ? `<div class="fx1 ${o.lineCls || ''}">${shortLine(o.line)}</div>` : ''}</div>`;   /* CARDFACE5 item 5: one short line, 18 characters at most; the hover keeps the sentence */
 }
 /* a SMALL picture card: a slot of your combination, or one of his cards when he leads. o: { cls, attrs, tip, art, n, name, sub, col } */
 export const slot = (o) => `<div class="pc ${o.cls || ''}" ${o.attrs || ''} style="--c:var(--${o.col || 'blue'})"${o.tip ? ` data-tip="${o.tip}"` : ''}>${art(o.art)}${o.n ? `<div class="sn">${o.n}</div>` : ''}<h3>${o.name}</h3><div class="why">${o.sub || ''}</div></div>`;

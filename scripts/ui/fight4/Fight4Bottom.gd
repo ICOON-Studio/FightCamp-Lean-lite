@@ -125,10 +125,16 @@ static func _after(scr, big: Control) -> void:
 
 
 ## cards along the bottom: look B full-art cards, up to CARD_W wide, as many as fit in one row
+## CARDFACE5: the lead hand (cards with a target column) is laid out by Fight4HandLay - HEAD / BODY / LEGS columns, never squeezed
 static func lay_cards(h: Control, cards: Array) -> void:
 	var n := cards.size()
 	if n == 0:
 		return
+	for o in cards:
+		if o.has("zone"):
+			preload("res://scripts/ui/fight4/Fight4HandLay.gd").lay(h, cards)
+			return
+	h.set_meta("hand_mode", "row")
 	var w := minf(CARD_W, (h.size.x - 10.0 * (n - 1)) / n)
 	for i in n:
 		var c := Kit.card(cards[i], Vector2(w, CARD_H))

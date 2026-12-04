@@ -131,7 +131,7 @@ func draw_answer(left: Control, hand: Control) -> void:
 		"line": ("too far: Close or Mid only" if d > 2 else "not enough stamina") if cl.is_empty() else _hold_line(f), "line_col": Kit.RED if cl.is_empty() else Kit.DIM,
 		"cb": scr.answer_done.bind({"t": "clinch"}),
 		"tip": "# Clinch - %s%%\nTIES HIM UP|the combination ends\nYOU GET|+%s stamina, +%s head\n%s\nTHE REFEREE|warns at hold %s of a round, a point at hold %s\nCOSTS|%s stamina" % [D.num(C.clinch_p(T, f)), D.num(T.clinchBack), D.num(T.clinchHead), "AT CLOSE|it smothers his first punch too" if d <= 1 else "FROM MID|his %s comes first, undefended|red" % first.n, D.num(T.holdWarn - 1), D.num(T.holdWarn), D.num(T.clinchCost)]})
-	cards.append({"art": "takeit", "name": "Take it", "kind": "FREE", "big": "0", "big_col": Kit.DIM, "small": "no defence, costs nothing", "line": "",
+	cards.append({"art": "takeit", "name": "Take it", "kind": "FREE", "big": "0", "big_col": Kit.DIM, "small": "no defence, free", "line": "",
 		"cb": scr.answer_done.bind({"t": "none"}), "tip": "# Take it\nNO DEFENCE|his punches at their plain numbers|red\nCOSTS|nothing"})
 	scr.lay_cards(hand, cards)
 

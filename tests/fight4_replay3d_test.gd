@@ -177,8 +177,8 @@ func _title() -> void:
 	var item: Control = ts.find_child("ReplayFight", true, false)
 	var menu: Control = ts.find_child("TitleMenu", true, false)
 	var r: Rect2 = menu.get_global_rect() if menu != null else Rect2()
-	# with a save the menu has two more lines (RESUME, LOAD CAREER): each line is 66 px + 10 apart
-	var worst := r.size.y + 2.0 * 76.0
+	# with a save the menu has one more line (RESUME; S597 dropped LOAD CAREER, the same action): one row + 6 apart
+	var worst := r.size.y + (item.size.y + 6.0 if item != null else 60.0)
 	print("TITLE replay_item=%s menu=%s worst_case_h=%.0f" % [item != null, str(r), worst])
 	if item == null:
 		_fail("REPLAY A FIGHT is not on the title menu")

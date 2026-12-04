@@ -11,6 +11,7 @@ const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const Seat := preload("res://scripts/ui/fight4/Fight4CardSeat.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const C := preload("res://scripts/rules/fight4/F4Core.gd")
+const Lay := preload("res://scripts/ui/fight4/Fight4HandLay.gd")
 
 const MV_N := {"in": "Step in", "back": "Step back", "circle": "Circle out"}
 ## TIPS1: the help as rows (Fight4Tip), never a paragraph
@@ -182,6 +183,7 @@ func remove(i: int) -> void:
 
 func throw() -> void:
 	calc()
+	Lay.lit = ""   # CARDFACE5: a new exchange opens on every card
 	if st.legal:
 		scr.lead_done(st.plan.duplicate(true))
 
@@ -216,7 +218,7 @@ func draw(left: Control, hand: Control) -> void:
 		if i < seq.size():
 			var it: Dictionary = seq[i]
 			if it.has("m"):
-				node = Kit.slot({"art": it.m, "n": i + 1, "name": MV_N[it.m], "sub": ("he gets the ropes" if it.m == "circle" else "to " + rn(st.at[i])) + "\ncosts 1", "col": Kit.GRN,
+				node = Kit.slot({"art": it.m, "n": i + 1, "name": MV_N[it.m], "sub": ("he gets the ropes" if it.m == "circle" else "to " + rn(st.at[i])) + "\n1 stamina", "col": Kit.GRN,
 					"tip": MV_T[it.m] + "\nSLOT|%d\n- Click: takes it out, the slots close up." % (i + 1), "cb": remove.bind(i)}, sz)
 			else:
 				var c: Dictionary = D.CARDS[it.id]
@@ -244,7 +246,7 @@ func draw(left: Control, hand: Control) -> void:
 					"col": (Kit.PUR if fk or st.picking else (Kit.GOLD if ch[1].size() else Kit.ME)) if ok else Kit.RED, "tip": tip, "cb": remove.bind(i)}, sz)
 				combo_ids.append(it.id)
 		elif guard and i == seq.size():
-			node = Kit.slot({"art": "guard", "n": i + 1, "name": "Guard", "sub": "stops his Trade %d%%\ncosts 1" % _gp(), "col": Kit.GRN, "tip": _guard_tip() + "\n- Click: takes it out.", "cb": remove.bind(i)}, sz)
+			node = Kit.slot({"art": "guard", "n": i + 1, "name": "Guard", "sub": "stops his Trade %d%%\n1 stamina" % _gp(), "col": Kit.GRN, "tip": _guard_tip() + "\n- Click: takes it out.", "cb": remove.bind(i)}, sz)
 		else:
 			node = Kit.empty_slot(i + 1, sz, "the fake" if st.picking else ("move or Guard" if full else ""))
 		node.position = pos
@@ -270,7 +272,7 @@ func draw(left: Control, hand: Control) -> void:
 			elif st.nm >= int(T.moves):
 				why = "%s moves at most" % D.num(T.moves)
 			elif cost + 1 > f.st:
-				why = "costs 1: not enough stamina"
+				why = "needs 1 stamina"
 			elif (x == "in" and last.get("m", "") == "back") or (x == "back" and last.get("m", "") == "in"):
 				why = "undoes your last step"
 			var d2: int = d + (-1 if x == "in" else (1 if x == "back" else 0))
@@ -289,7 +291,7 @@ func draw(left: Control, hand: Control) -> void:
 		small = "take it out, or step in first"
 	elif st.combo.size():
 		label = "THROW"
-		small = "costs %d stamina" % cost
+		small = "%d stamina" % cost   # CARDFACE5 (his mark 1 on THROW: "remove the word costs ?")
 	elif st.nm:
 		label = "ONLY MOVE"
 		small = "he leads"
@@ -308,6 +310,15 @@ func draw(left: Control, hand: Control) -> void:
 	if why_not != "":
 		Kit.outline(Kit.put(left, why_not, 14, Kit.RED, Rect2(12, 280, 440, 20), HORIZONTAL_ALIGNMENT_LEFT, "semi"))
 	_hand(hand)
+
+
+## the red reason (CARDFACE5 0g; the web page's words): "does not reach from Mid - it needs Close", "needs 2 stamina, you have 1"
+func _cannot(c: Dictionary, reason: String, why_long: String, cost: int, f: Dictionary) -> String:
+	if reason.begins_with("too far"):
+		return "does not reach from %s - it needs %s" % [rn(st.d), reach_of(c).replace(", ", " or ")]
+	if reason.begins_with("needs "):
+		return "needs %s stamina, you have %s" % [D.num(c.cost), D.num(maxi(0, int(f.st) - cost))]
+	return why_long if why_long != "" else reason
 
 
 ## "behind the Jab +8" -> "behind the Jab|+8" (a part row)
@@ -346,6 +357,8 @@ func _hand(hand: Control) -> void:
 	if Seat.legend_on():   # CARDFACE4 item 7: the card legend over the hand for the first three fights, then only on hover
 		Seat.legend(hand, Vector2(cpl.size.x + 10.0, -1))
 	Kit.help(hl, "# Your hand\nUP TO|%s cards, in click order\nPUNCHES|%s at most\nMOVES|%s at most\nAND|a Guard\nNUMBERS|from %s" % [D.num(T.seqMax), D.num(T.comboMax), D.num(T.moves), rn(d)], "up")
+	Lay.redraw = scr.redraw   # CARDFACE5: a column header (or his head / body on his holo) shows only that column
+	Lay.wire_holo(scr)
 	var cards: Array = []
 	for id in f.list:
 		var c: Dictionary = D.CARDS[id]
@@ -368,7 +381,7 @@ func _hand(hand: Control) -> void:
 			elif not reach:
 				reason = "too far from " + rn(d)
 			elif not pay:
-				reason = "costs %s: not enough stamina" % D.num(c.cost)
+				reason = "needs %s stamina" % D.num(c.cost)
 			elif not st.can_add:
 				reason = "%s cards at most" % D.num(T.seqMax)
 		var line := ""
@@ -380,21 +393,21 @@ func _hand(hand: Control) -> void:
 			line = reason
 			lc = Kit.RED
 		elif st.picking:
-			line = "click: put it in as the FAKE"
+			line = "click: the FAKE"
 			lc = Kit.PUR
 		elif ch[1].size():
-			line = "COMBO: crit +%d" % (int(T.cJab) * int(ch[0].prevJab) + int(T.cBody) * int(ch[0].bodyHit))
+			line = "combo crit +%d" % (int(T.cJab) * int(ch[0].prevJab) + int(T.cBody) * int(ch[0].bodyHit))
 			lc = Kit.GOLD
 		elif c.get("push", 0):
 			line = "+ pushes him back"
 		elif c.get("jab", 0):
-			line = "+ next punch crit +%s" % T.cJab
+			line = "next +%s crit" % T.cJab
 		elif c.zone == "body":
-			line = "+ head punches crit +%s" % T.cBody
+			line = "+ head crit +%s" % T.cBody
 		elif c.line == "up":
-			line = "+ cannot be slipped"
+			line = "+ can't be slipped"
 		elif c.w == 3:
-			line = "- miss it and he leads"
+			line = "- miss: he leads"
 			lc = Kit.RED
 		var tip := ""
 		if n >= 0:
@@ -405,8 +418,12 @@ func _hand(hand: Control) -> void:
 				tip += "COMBO|crit, if it lands|gold\n"
 				for w in ch[1]:
 					tip += "  %s\n" % _part(str(w))
-		tip += parts_tip(odc if odc != null else od, "", reach_of(c)) + ("\nNOT NOW|%s|red" % (why_long if why_long != "" else reason) if reason != "" else "")
+		if reason != "":   # CARDFACE5 item 0g (his "the tool need to say in red why it is not usable"): the reason first, in red
+			var j := tip.find("\n")
+			tip = tip.substr(0, j + 1) + "CANNOT USE IT|%s|red\n" % _cannot(c, reason, why_long, cost, f) + tip.substr(j + 1)
+		tip += parts_tip(odc if odc != null else od, "", reach_of(c))
 		cards.append({"id": id, "art": id, "name": c.n, "kind": "SPEED %d - %s" % [Kit.speed(c), str(c.zone).to_upper()], "cost": c.cost, "num": "",
+			"zone": Lay.zone_key(c), "far": not reach, "needs": reach_of(c),
 			"rows": rows(odc if odc != null else od), "line": line, "line_col": lc, "tip": tip, "off": reason != "", "pick": false, "cb": click_card.bind(id),
 			"used": ("IN SLOT %d" % _slot_of(n)) if n >= 0 else "", "used_n": str(_slot_of(n)), "used_col": Kit.ME})
 	if T.feint:

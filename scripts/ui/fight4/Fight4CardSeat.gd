@@ -1,15 +1,17 @@
 extends RefCounted
-## CARDFACE4 (S597; the CARDFACE3 critic's list to 10/10 + his note "card frame needs optimizing"): what sits ON a painted card
-## besides its words - the same pieces as proto/twohands/cardface.js:
-## - MARKS: per painting (0..1 of the 384 x 576 picture) where the punch lands (the flare) and the two painted fighters head to
-##   knee (the medallion must never sit on them; tests/fight4_cardface_test.gd checks both homes against these numbers)
+## CARDFACE4 / 5 (S597): what sits ON a painted card besides its words - the same pieces as proto/twohands/cardface.js.
+## CARDFACE5 (his marks of 4 Dec: "why you dont make our holo smaller ?", "stop using this annoying glow remove it from everywhere
+## and use better effect", "use different colours for damage and stamina"; then the CARDFACE4C critic's list):
+## - MARKS: per painting (0..1 of the 384 x 576 picture) where the punch lands and the two painted fighters head to knee (the
+##   seat must never sit on them; tests/fight4_cardface_test.gd checks both homes against these numbers)
 ## - the crop: cover, centred across, 35% down (CSS object-fit cover / object-position 50% 35%: the web card and this one match)
-## - flare(): a soft additive glow in the power colour on the spot the punch lands, inside the painting
-## - medallion(): the target figure's seat - the cost coin's gold as a rim, dark warm inside - at the card's right edge in the
-##   name band's shade; it is added to the card button itself, so a dimmed (used / off) card never dims it
-## - streaks(): speed as 3 cream motion streaks, n lit (gold stays for cost only)
-## - stat(): a small icon (damage fist, crit star, crit-damage burst) + its number; the word on hover
-## - legend(): one line over the hand for the first LEGEND_FIGHTS fights (then the hover of a streak or the medallion says it)
+## - strike(): THE IMPACT MARK - 4 short sharp white strike lines on the spot the punch lands, a dark edge under them; no blur,
+##   no glow, no blend (the CARDFACE4 flare is gone)
+## - seat(): our holo (Fight4CardFace, 32 x 46) in a plain dark seat bottom-right, under the painted men's knees; added to the card
+##   button itself, so a dimmed (used / off) card never dims it. Speed = three short notches on its top rim (notches()).
+## - stat(): a labelled number - "DMG 7", "x 12", "CRIT 27%" - the label in small caps, the number in its colour
+## - short_line(): the card's one line, 18 characters at most (the hover keeps the sentence)
+## - legend(): one line over the hand for the first LEGEND_FIGHTS fights
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const Face := preload("res://scripts/ui/fight4/Fight4CardFace.gd")
@@ -38,19 +40,39 @@ const MARKS := {
 	"takeit": {"hit": null, "men": [[0.08, 0.20, 0.50, 0.66], [0.50, 0.18, 0.95, 0.66]]}}
 const PW := 384.0
 const PH := 576.0
-const MED := Vector2(44, 60)          # the medallion (the figure 36 x 54 inside); MED_SMALL on a card with answer buttons
-const MED_SMALL := Vector2(38, 52)
-const MED_INSET := Vector2(4, 6)      # from the card's right and bottom edges
+const SEAT := Vector2(34, 50)          # the holo's seat (the figure 32 x 46 inside); the same rect as cardface.js SEAT.seat at 150 x 236
+const SEAT_INSET := Vector2(6, 18)     # from the card's right and bottom edges (the one short line runs under it)
+const SEAT_INSET_NOLINE := Vector2(6, 8)
+const SEAT_BG := Color(0.02, 0.027, 0.047, 0.77)
 const CREAM := Color("#fff2d6")
-const COIN := Color("#f2b81f")
-const COIN_HI := Color("#fff3b0")
-const WARM := Color("#24180b")
+const DMG := Color("#ff5a4f")          # damage RED
+const STAM := Color("#2fd677")         # stamina GREEN (the cost coin)
+const STAM_INK := Color("#06210f")
+const CRIT := Color("#ffc83a")         # crit GOLD
+const LABEL := Color("#d7deeb")
+const LINE_MAX := 18
 const LEGEND_FIGHTS := 3
 const LEGEND_FILE := "user://cardface_legend.cfg"
+## the strike lines: [angle in degrees, from r, to r] round the landing spot (cardface.js STRIKE)
+const STRIKE := [[-150.0, 7.0, 17.0], [-95.0, 8.0, 19.0], [-35.0, 7.0, 17.0], [25.0, 8.0, 16.0]]
+## THE SHORT LINE (critic 2: "one line, at most 18 characters, written for the space") - the same table as cardface.js SHORT
+const SHORT := [["^COMBO \\+(\\d+) behind the .*", "combo crit +$1"], ["^\\+ next punch crit \\+(\\d+)", "next +$1 crit"],
+	["^\\+ head crit \\+(\\d+) after", "+ head crit +$1"], ["^\\+ head punches crit \\+(\\d+)", "+ head crit +$1"],
+	["^\\+ cannot be slipped", "+ can't be slipped"], ["^- miss it and he leads", "- miss: he leads"], ["^does not reach from \\w+", "too far from here"],
+	["^costs (\\d+): not enough stamina", "needs $1 stamina"], ["^no stamina or no guard", "no stamina / guard"], ["^\\+ works on his .*", "+ beats his punch"],
+	["^- his .* cannot be slipped", "- can't slip it"], ["^the ropes are behind you", "ropes behind you"], ["^\\+ his .* falls short", "+ he falls short"],
+	["^- his .* still reaches", "- still reaches"], ["^\\+ land yours: he stops", "+ land: he stops"], ["^nothing of yours reaches", "nothing reaches"],
+	["^too far: Close or Mid only", "Close or Mid only"], ["^- the referee takes a POINT", "- loses a POINT"], ["^- the referee warns you", "- ref warns you"],
+	["^\\+ his combination ends, you lead", "+ you lead"], ["^costs nothing", "free"], ["^the exchange ends here", "ends the exchange"],
+	["^- each block wears your guard \\((\\d+)\\)", "- wears guard ($1)"], ["^- if it fails you have no defence", "- fail: no defence"],
+	["^\\+ land it and he stops", "+ land: he stops"], ["^\\+ no defence for him", "+ he can't defend"], ["^shows the first punch", "shows 1st punch"],
+	["^with (\\d+) punches at most", "$1 punches at most"], ["^your guard is broken", "guard broken"], ["^costs (\\d+)$", "$1 stamina"],
+	["^COMBO: crit \\+(\\d+)", "combo crit +$1"], ["^click: put it in as the FAKE", "click: the FAKE"], ["^click a punch to fake it", "click a punch"],
+	["^then click the punch to fake", "then pick a punch"], ["^on slot (\\d+) - click to take it off", "on slot $1"], ["^in slot (\\d+) - click to take it out", "in slot $1"],
+	["^Guard up: lead hand only.*", "lead hand only"], ["^a kick ends the combination", "kick ends it"], ["^one kick a combination", "one kick only"]]
 
-static var _flare_tex: GradientTexture2D = null
-static var _fade_tex: GradientTexture2D = null
 static var _counted := false
+static var _short_re: Array = []
 
 
 ## the painting's file name for a card id (Kit.ART, and the Feint's own painting)
@@ -74,52 +96,41 @@ static func overlaps(a: Array, b: Array) -> bool:
 	return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
 
-## the medallion's rect in a card of size sz
-static func med_rect(sz: Vector2, small: bool = false) -> Rect2:
-	var m := MED_SMALL if small else MED
-	return Rect2(sz - MED_INSET - m, m)
+## the seat's rect in a card of size sz (line: the card has its one short line under the seat)
+static func seat_rect(sz: Vector2, line: bool = true) -> Rect2:
+	return Rect2(sz - (SEAT_INSET if line else SEAT_INSET_NOLINE) - SEAT, SEAT)
 
 
-## the flare: one soft additive glow in the power colour on the spot the punch lands (a defence: where the cover meets his punch,
-## in defence blue). win: the painting's box. null when the painting has no spot.
-static func flare(win: Control, id: String, col: Color) -> TextureRect:
+## THE IMPACT MARK: 4 short white strike lines on the spot the punch lands (a punch only; a defence draws nothing). win: the
+## painting's box. null when the painting has no spot.
+static func strike(win: Control, id: String) -> Control:
 	var m: Dictionary = MARKS.get(paint_key(id), {})
-	if m.is_empty() or m.hit == null:
+	if m.is_empty() or m.hit == null or not Face.D.CARDS.has(id):
 		return null
-	if _flare_tex == null:
-		var g := Gradient.new()
-		g.offsets = PackedFloat32Array([0.0, 0.2, 0.5, 1.0])
-		g.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.8), Color(1, 1, 1, 0.3), Color(1, 1, 1, 0)])
-		_flare_tex = GradientTexture2D.new()
-		_flare_tex.gradient = g
-		_flare_tex.fill = GradientTexture2D.FILL_RADIAL
-		_flare_tex.fill_from = Vector2(0.5, 0.5)
-		_flare_tex.fill_to = Vector2(1.0, 0.5)
-		_flare_tex.width = 64
-		_flare_tex.height = 64
 	var c := crop(win.size)
 	var at := Vector2(c[0] + float(m.hit[0]) * PW * c[2], c[1] + float(m.hit[1]) * PH * c[2])
-	var t := TextureRect.new()
-	t.texture = _flare_tex
-	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	t.size = Vector2(54, 54)
+	var t := Control.new()
+	t.name = "Strike"
+	t.size = Vector2(40, 40)
 	t.position = at - t.size / 2.0
-	t.modulate = col.lerp(Color.WHITE, 0.15)
-	var mat := CanvasItemMaterial.new()
-	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	t.material = mat
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	t.set_meta("cf_flare", at)
+	t.set_meta("cf_strike", at)
+	t.draw.connect(func() -> void:
+		for pass_ in [[Color(0, 0, 0, 0.67), 4.4], [Color.WHITE, 2.4]]:
+			for s in STRIKE:
+				var d := Vector2.from_angle(deg_to_rad(float(s[0])))
+				t.draw_line(Vector2(20, 20) + d * float(s[1]), Vector2(20, 20) + d * float(s[2]), pass_[0], pass_[1], true))
 	win.add_child(t)
 	return t
 
 
-## the soft dark corner under HIT / STOPS (top right of the painting)
+## the soft dark corner under HIT / STOPS (top right of the painting) - a shadow, never a glow
+static var _fade_tex: GradientTexture2D = null
 static func corner_fade(win: Control) -> void:
 	if _fade_tex == null:
 		var g := Gradient.new()
 		g.offsets = PackedFloat32Array([0.0, 0.4, 1.0])
-		g.colors = PackedColorArray([Color(0, 0, 0, 0.85), Color(0, 0, 0, 0.6), Color(0, 0, 0, 0)])
+		g.colors = PackedColorArray([Color(0, 0, 0, 0.88), Color(0, 0, 0, 0.66), Color(0, 0, 0, 0)])
 		_fade_tex = GradientTexture2D.new()
 		_fade_tex.gradient = g
 		_fade_tex.fill = GradientTexture2D.FILL_RADIAL
@@ -130,124 +141,108 @@ static func corner_fade(win: Control) -> void:
 	var t := TextureRect.new()
 	t.texture = _fade_tex
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	t.size = Vector2(minf(100.0, win.size.x * 0.66), 74)
+	t.size = Vector2(minf(104.0, win.size.x * 0.68), 78)
 	t.position = Vector2(win.size.x - t.size.x, 0)
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	win.add_child(t)
 
 
-## the medallion with the card's figure, on the card button b (never inside the dimmed body). false when the id has no figure.
-static func medallion(b: Control, id: String, sz: Vector2, small: bool = false) -> bool:
-	var r: Array = Face.make(id, Vector2(31, 46) if small else Vector2(36, 54))
+## the seat with the card's holo, on the card button b (never inside the dimmed body); speed notches on its rim for a punch.
+## false when the id has no figure.
+static func seat(b: Control, id: String, sz: Vector2, line: bool = true) -> bool:
+	var r: Array = Face.make(id)
 	if r[0] == null:
 		return false
-	var rect := med_rect(sz, small)
-	var rad := int(rect.size.x / 2.0)
-	var m := Kit.box(b, rect, WARM, COIN, rad, 3)
-	var st: StyleBoxFlat = m.get_theme_stylebox("panel")
-	st.shadow_color = Color(0, 0, 0, 0.8)
-	st.shadow_size = 4
-	st.shadow_offset = Vector2(0, 2)
-	st.anti_aliasing = true
-	var hi := Kit.box(m, Rect2(Vector2(2.5, 2.5), rect.size - Vector2(5, 5)), Color(0, 0, 0, 0), Color(COIN_HI, 0.55), rad - 2, 1)
-	hi.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var fig: Control = r[0]
-	fig.position = (rect.size - fig.size) / 2.0 + Vector2(0, 1)
-	m.add_child(fig)
+	var rect := seat_rect(sz, line)
+	var m := Kit.box(b, rect, SEAT_BG, Color(Face.HOLO, 0.33), 7, 1)
 	m.mouse_filter = Control.MOUSE_FILTER_PASS
-	m.set_meta("cf_med", id)
+	m.name = "Seat"
+	var fig: Control = r[0]
+	fig.position = Vector2((rect.size.x - fig.size.x) / 2.0, rect.size.y - fig.size.y - 2.0)
+	m.add_child(fig)
+	m.set_meta("cf_seat", id)
 	m.set_meta("cf_mark", fig.get_meta("cf_mark"))
-	m.name = "Medallion"
-	var ft := str(fig.get_meta("cf_zone"))
-	Kit.help(m, "# The target\n%s" % _tip_of(id, str(ft)), "up", b)
+	if int(r[1]) > 0:
+		var n := notches(int(r[1]), b)
+		n.position = Vector2(3, -4)
+		m.add_child(n)
+	Kit.help(m, "# The target\n%s" % _tip_of(id, str(fig.get_meta("cf_zone"))), "up", b)
 	return true
 
 
 static func _tip_of(id: String, zone: String) -> String:
 	var t := {"face": "the head, straight down the middle", "chin": "the chin, from below", "templeL": "the side of the head, from his right",
 		"templeR": "the side of the head, from his left", "topR": "the top of the head, over his guard", "gut": "the body",
-		"ribsL": "the ribs, from his right", "ribsR": "the ribs, from his left"}
+		"ribsL": "the ribs, from his right", "ribsR": "the ribs, from his left", "legs": "the legs"}
 	if t.has(zone) and Face.D.CARDS.has(id):
-		return "LANDS ON|" + str(t[zone]) + "\nCOLOUR|its power: yellow light, orange medium, red heavy"
+		return "LANDS ON|" + str(t[zone]) + "|red"
 	var d := {"guard": "the head and the body front", "blockhigh": "a wall in front of the head", "blocklow": "a wall in front of the belly",
 		"slip": "the head moves off the line", "roll": "the head dips under a hook", "clinch": "ties him up", "takeit": "nothing",
-		"feint": "he looks at your first punch", "in": "a step closer", "stepin": "a step closer", "back": "a step away", "circle": "off the ropes"}
+		"feint": "he looks at the punch you fake", "in": "a step closer", "stepin": "a step closer", "back": "a step away", "circle": "off the ropes"}
 	return "COVERS|" + str(d.get(id, ""))
 
 
-## speed: 3 cream streaks, n lit (the rest at 20%); 48 x 6 px
-static func streaks(n: int, anchor: Control = null) -> Control:
+## speed: three short slanted notches, n lit cream, the rest dim; 27 x 5 px (on the seat's top rim)
+static func notches(n: int, anchor: Control = null) -> Control:
 	var c := Control.new()
-	c.custom_minimum_size = Vector2(52, 7)
-	c.size = Vector2(52, 7)
+	c.name = "Speed"
+	c.custom_minimum_size = Vector2(28, 6)
+	c.size = Vector2(28, 6)
 	c.mouse_filter = Control.MOUSE_FILTER_PASS
 	c.set_meta("cf_speed", n)
 	c.draw.connect(func() -> void:
 		for i in 3:
-			var x := 2.0 + i * 17.0
-			var pts := PackedVector2Array([Vector2(x + 2.5, 1), Vector2(x + 16.5, 1), Vector2(x + 14, 5), Vector2(x, 5)])
-			if i < n:
-				c.draw_colored_polygon(PackedVector2Array([pts[0] - Vector2(0, 1), pts[1] - Vector2(0, 1), pts[2] + Vector2(0, 1), pts[3] + Vector2(0, 1)]), Color(CREAM, 0.3))
-			c.draw_colored_polygon(pts, Color(CREAM, 1.0 if i < n else 0.2)))
-	Kit.help(c, "# Speed\nSPEED|%s (%d of 3 streaks)\nFASTER|goes first when two punches meet" % [Face.SPEED_T[4 - n] if n > 0 else "", n], "up", anchor)   # above its card
+			var x := 1.0 + i * 9.0
+			var pts := PackedVector2Array([Vector2(x + 3, 0), Vector2(x + 10, 0), Vector2(x + 7, 5), Vector2(x, 5)])
+			c.draw_colored_polygon(pts, Color(CREAM, 1.0 if i < n else 0.22))
+			c.draw_polyline(pts + PackedVector2Array([pts[0]]), Color(0, 0, 0, 0.65), 1.0, true))
+	Kit.help(c, "# Speed\nSPEED|%s (%d of 3 notches)\nFASTER|goes first when two punches meet" % [Face.SPEED_T[4 - n] if n > 0 else "", n], "up", anchor)
 	return c
 
 
-## a small icon: "d" damage (a fist), "c" crit chance (a star), "x" crit damage (a burst)
-static func icon(kind: String, col: Color, px: float = 12.0) -> Control:
-	var c := Control.new()
-	c.custom_minimum_size = Vector2(px, px)
-	c.size = Vector2(px, px)
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c.draw.connect(func() -> void:
-		var k := px / 20.0
-		var pts := PackedVector2Array()
-		match kind:
-			"c", "x":
-				var n := 5 if kind == "c" else 8
-				for i in n * 2:
-					var a := -PI / 2.0 + PI * i / n
-					var r := 9.2 if i % 2 == 0 else (3.9 if kind == "c" else 4.6)
-					pts.append((Vector2(10, 10.4) + Vector2(cos(a), sin(a)) * r) * k)
-			_:
-				for v in [Vector2(3, 7), Vector2(5, 3.4), Vector2(13, 3), Vector2(15, 5), Vector2(17, 6.4), Vector2(17, 12), Vector2(14, 17), Vector2(7, 17), Vector2(3, 13)]:
-					pts.append(v * k)
-		c.draw_colored_polygon(pts, col)
-		c.draw_polyline(pts + PackedVector2Array([pts[0]]), Color(0, 0, 0, 0.6), 1.0, true))
-	return c
+## the old name (CARDFACE4)
+static func streaks(n: int, anchor: Control = null) -> Control:
+	return notches(n, anchor)
 
 
-## one stat: icon + number (display type), its word on hover. Returns its width.
-static func stat(parent: Control, pos: Vector2, kind: String, v: String, col: Color, word: String, anchor: Control = null, px: int = 21) -> float:
-	var ip := roundf(px * 0.57)
-	var ic := icon(kind, col.lightened(0.1) if kind != "c" else Kit.GOLD, ip)
-	ic.position = pos + Vector2(0, 6 + (21 - px) * 0.5)
-	parent.add_child(ic)
+## a small-caps label (under Kit's 14 px floor on purpose: a tag, not a sentence - like the holo's HEAD / BODY tags)
+static func tag(parent: Control, text: String, pos: Vector2, px: int, col: Color) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_override("font", Kit.font_of("bold"))
+	l.add_theme_font_size_override("font_size", px)
+	l.add_theme_color_override("font_color", col)
+	l.add_theme_constant_override("outline_size", 3)
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	l.position = pos
+	l.size = Vector2(l.get_minimum_size().x, px + 4)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(l)
+	return l
+
+
+## one labelled stat: "DMG 7" - its label small caps, its number in the display face. Returns its width.
+static func stat(parent: Control, pos: Vector2, label: String, v: String, col: Color, word: String, anchor: Control = null, px: int = 20) -> float:
+	var t := tag(parent, label, pos + Vector2(0, px - 13), 11, LABEL if label != "x" else Color("#ff9d93"))
+	var tw := t.get_minimum_size().x + 3.0
 	var w := num_w(v, px)
-	var l := Kit.outline(Kit.put(parent, v, px, col, Rect2(pos + Vector2(ip + 1, -2 + (21 - px) * 0.5), Vector2(w, 26)), HORIZONTAL_ALIGNMENT_LEFT, "display"))
+	var l := Kit.outline(Kit.put(parent, v, px, col, Rect2(pos + Vector2(tw, -2), Vector2(w, px + 6)), HORIZONTAL_ALIGNMENT_LEFT, "display"))
 	l.add_theme_font_override("font", num_font())
 	l.add_theme_font_size_override("font_size", px)
-	l.clip_text = false   # measured by its own label: never trimmed to "22..."
+	l.clip_text = false
 	l.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	l.mouse_filter = Control.MOUSE_FILTER_PASS
-	Kit.help(l, "# %s\n%s|%s" % [word.capitalize(), word, v], "up", anchor)   # above its card, never over the next card
-	l.set_meta("cf_stat", kind)
-	return ip + 1.0 + w
+	Kit.help(l, "# %s\n%s|%s" % [word.capitalize(), word, v], "up", anchor)
+	l.set_meta("cf_stat", label)
+	return tw + w
 
 
-## the biggest font (21 down to 14) at which the stats fit in room px (a 5 px gap between them) - never under the medallion
-static func stat_px(vals: Array, room: float) -> int:
-	for px in range(21, 15, -1):
-		var tot := 5.0 * (vals.size() - 1)
-		for v in vals:
-			tot += roundf(px * 0.57) + 1.0 + num_w(str(v), px)
-		if tot <= room:
-			return px
-	return 16
+## the width a stat takes (label + number)
+static func stat_w(label: String, v: String, px: int = 20) -> float:
+	return Kit.font_of("bold").get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 6.0 + num_w(v, px)
 
 
-## the stat numbers' type: the condensed display face UPRIGHT (the slanted one blurs under 20 px and the game swaps it for
-## a wide bold, which pushed the third number under the medallion)
+## the stat numbers' type: the condensed display face upright (the slanted one blurs under 20 px)
 static var _num: FontVariation = null
 static func num_font() -> Font:
 	if _num == null:
@@ -259,7 +254,25 @@ static func num_font() -> Font:
 
 ## a stat number's width as its own label draws it (outline included)
 static func num_w(v: String, px: int) -> float:
-	return num_font().get_string_size(v, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 3.0   # + the 3 px outline (a Label off the tree ignores its size override)
+	return num_font().get_string_size(v, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 3.0
+
+
+## the card's one line as it stands on the card: 18 characters at most (the table, then a cut at a word)
+static func short_line(s: String) -> String:
+	if _short_re.is_empty():
+		for p in SHORT:
+			_short_re.append([RegEx.create_from_string(str(p[0])), str(p[1])])
+	var t := s.strip_edges()
+	for p in _short_re:
+		var re: RegEx = p[0]
+		if re.search(t) != null:
+			t = re.sub(t, str(p[1]))
+			break
+	if t.length() <= LINE_MAX:
+		return t
+	var cut := t.substr(0, LINE_MAX + 1)
+	var j := cut.rfind(" ")
+	return (cut.substr(0, j) if j > 8 else t.substr(0, LINE_MAX)).strip_edges()
 
 
 ## true while the legend shows (the first LEGEND_FIGHTS fights this player opened; counted once per game run)
@@ -274,19 +287,18 @@ static func legend_on() -> bool:
 	return n < LEGEND_FIGHTS
 
 
-## the one-line legend: streaks = speed, glow = where it lands, blue = what it covers, the medallion = the target
+## the one-line legend: notches = speed, red = where it lands / damage, green = stamina
 static func legend(parent: Control, pos: Vector2) -> Control:
-	var p := Kit.box(parent, Rect2(pos, Vector2(470, 24)), Color(0.04, 0.055, 0.086, 0.85), Color(Kit.GOLD, 0.35), 5, 1)
+	var p := Kit.box(parent, Rect2(pos, Vector2(420, 24)), Color(0.04, 0.055, 0.086, 0.85), Color(1, 1, 1, 0.2), 5, 1)
 	p.name = "CardLegend"
 	var x := 8.0
-	var s := streaks(3)
+	var s := notches(3)
 	s.position = Vector2(x, 9)
-	s.scale = Vector2(0.7, 0.9)
 	p.add_child(s)
-	x += 40
-	for it in [["speed", null], ["where it lands", Color("#ff9a2e")], ["what it covers", Face.DEF], ["the target", COIN]]:
+	x += 34
+	for it in [["speed", null], ["where it lands", Face.HIT], ["damage", DMG], ["stamina", STAM]]:
 		if it[1] != null:
-			var dot := Kit.box(p, Rect2(x, 6, 12, 12), it[1], Kit.CLEAR, 6 if str(it[0]) != "what it covers" else 2)
+			var dot := Kit.box(p, Rect2(x, 6, 12, 12), it[1], Kit.CLEAR, 6 if str(it[0]) != "damage" else 2)
 			dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			x += 16
 		var w := Kit.put(p, str(it[0]), 15, Kit.TXT, Rect2(x, 1, 140, 22), HORIZONTAL_ALIGNMENT_LEFT, "semi")

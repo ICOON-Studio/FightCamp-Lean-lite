@@ -1,3 +1,17 @@
+S597 build 5 (4 Dec, morning) - THE NARRATOR IN THE .EXE, CARDS v4, A RINGSIDE CALL, THE TITLE FITS
+
+IN THE .EXE (TITLE > NEW FIGHT, or any booked career bout):
+B1. THE NARRATOR (your "put the narrator in the exe too"): the yellow play-by-play slab, the exchange list and the WHY card on
+    the side of the man who acts; the round story at the bell. Never on the men.
+B2. A RINGSIDE CALL (your "make it like a speaker would say it"): after an exchange the big words read YOU HIT HIM WITH /
+    THE LEFT HOOK / FOR 12 TO THE HEAD (a crit: ROCKS; Iron: IRON HITS YOU WITH).
+B3. CARDS v4 (your "no glow", "why i still dont see the holo"): no glow anywhere; our holo small in the card's corner with
+    the target lit; damage red, crit gold, stamina green. The hand in HEAD / BODY columns (MMA adds CLINCH and GROUND),
+    cards he cannot reach folded into one OUT OF RANGE chip.
+B4. THE TITLE fits the screen with a save (it ran off the bottom): shorter rows; LOAD CAREER is gone (RESUME does the same).
+COMING NEXT: the kickboxing fight in the .exe, your overhand, the hidden-lead test and the card-game rules test (Agonia /
+    31) as test pages on the board.
+
 S597 build 4 (4 Dec, early morning) - FIGHT SCREEN ROUND 4, CARDS v3, FREE PLAY, THE DECKS PAGE
 
 IN THE .EXE:

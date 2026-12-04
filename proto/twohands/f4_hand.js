@@ -12,7 +12,12 @@
    c. still too wide: the columns' cards overlap like a held fan, the one under the mouse lifts;
    d. Feint / Guard (the .mv cards) stay at the right.
    groupHand runs after every render of #cards (fight4.html myLeadSeq); it only moves / shows / hides what is there. */
-const ZONES = [['head', 'HEAD'], ['body', 'BODY'], ['legs', 'LEGS']];
+const ZONES = [['head', 'HEAD'], ['body', 'BODY'], ['legs', 'LEGS'], ['clinch', 'CLINCH'], ['ground', 'GROUND']];
+/* CARDFACE5: MMA's grappling cards have no target - they get their own columns: CLINCH (what starts standing or in the tie-up:
+   takedowns, the tie, pummel, trip, pull guard) and GROUND (what is played on top / underneath: passes, sweeps, submissions,
+   escapes). A strike keeps its target column wherever it is thrown from (a ground punch to the head is HEAD). */
+export const zoneKey = (c) => (c && c.zone && !c.g ? (ZONES.some(([k]) => k === c.zone) ? c.zone : 'head') : c && (c.at || []).some((a) => a === 'stand' || a === 'clinch') ? 'clinch' : c && c.g ? 'ground' : 'head');
+import { jolt } from './cardface.js';
 const W = 150, GAP = 10, CHIP = 78;
 let lastRow = null, lastCards = null, lit = null;
 
@@ -24,11 +29,11 @@ function css() { if (document.getElementById('f4hand-css')) return; const s = do
     + '#cards .zc.lit .zg .ac{outline:3px solid var(--gold,#f5c542);outline-offset:-3px}'
     + '#cards .zg{display:flex;gap:' + GAP + 'px}'
     + '#cards.mini .zg{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,106px);gap:4px ' + GAP + 'px}'
-    + '#cards.mini .zg .ac{height:106px;padding-bottom:3px}#cards.mini .zg .ac .cfmed,#cards.mini .zg .ac .cfsp,#cards.mini .zg .ac .fx1,#cards.mini .zg .ac .cfflare{display:none}'
-    + '#cards.mini .zg .ac h3{font-size:19px;line-height:20px;margin:0 6px 1px}#cards.mini .zg .ac .nb{gap:4px}#cards.mini .zg .ac .nb span:nth-child(4){display:none}'
+    + '#cards.mini .zg .ac{height:106px;padding-bottom:3px}#cards.mini .zg .ac .cfseat,#cards.mini .zg .ac .fx1,#cards.mini .zg .ac .cfhit,#cards.mini .zg .ac .cffade{display:none}#cards.mini .zg .ac .nb{margin-right:8px;min-height:0}'
+    + '#cards.mini .zg .ac h3{font-size:19px;line-height:20px;margin:0 6px 1px}#cards.mini .zg .ac .nb{gap:4px}#cards.mini .zg .ac .nb .x{display:none}'
     + '#cards .farchip{flex:0 0 ' + CHIP + 'px!important;min-width:' + CHIP + 'px!important;max-width:' + CHIP + 'px!important;justify-content:center;align-items:center;text-align:center;background:#0b1020;color:#ff8a80;font-size:15px;font-weight:700;font-style:italic;line-height:1.15;border:2px dashed #ff8a8077;cursor:default}'
     + '#cards .farchip b{display:block;font-size:34px;font-style:normal;color:#ff5a4f}'
-    + '#cards.fan .zg .ac + .ac{margin-left:calc(var(--ov) * -1)}#cards.fan .zg .ac{position:relative}#cards.fan .zg .ac:hover{z-index:4;transform:translateY(-16px)}'
+    + '#cards.fan .zg .ac:nth-child(n+3){margin-left:calc(var(--ov) * -1)}#cards.fan .zg .ac{position:relative}#cards.fan .zg .ac:hover{z-index:4;transform:translateY(-16px)}'
     + '#ans:has(#cards.grp) #q{transform:translateY(-26px)}'
     + '#cards .zh .zall{margin-left:12px;padding:0 8px;background:#111;color:var(--gold,#f5c542);font-size:13px;cursor:pointer}'
     + '.f4zhot{cursor:pointer}.f4zhot:hover{outline:2px solid var(--gold,#f5c542);outline-offset:2px}';
@@ -39,12 +44,12 @@ export function groupHand(row, CARDS) {
   row.querySelector('.farchip')?.remove(); row.classList.remove('fan', 'mini');
   for (const zc of [...row.querySelectorAll('.zc')]) { for (const el of [...zc.querySelectorAll('.ac')]) row.insertBefore(el, zc); zc.remove(); }
   const leads = [...row.querySelectorAll('.ac.lead[data-id]')];
-  row.classList.toggle('grp', leads.length > 0); if (!leads.length) return;
+  row.classList.toggle('grp', leads.length > 0); if (!leads.length) { jolt(row); return; }
   const Z = new Map(), far = [];
   for (const el of leads) { el.style.display = ''; const id = el.dataset.id, c = CARDS[id] || {}, tip = el.dataset.tip || '';
     const m = /does not reach from (\w+) - it needs ([^<]+)/.exec(tip);
     if (m && !el.classList.contains('pick')) { far.push([c.n || id, m[2]]); el.style.display = 'none'; continue; }
-    const z = ZONES.some(([k]) => k === c.zone) ? c.zone : 'head'; if (!Z.has(z)) Z.set(z, []); Z.get(z).push(el); }
+    const z = zoneKey(c); if (!Z.has(z)) Z.set(z, []); Z.get(z).push(el); }
   const anchor = row.querySelector(':scope > .ac.mv') || null;   /* the columns go before Feint / Guard */
   const only = lit && Z.has(lit) ? lit : null;   /* owner S597: "make it so cards are shown by area (headkicks , punches when i click oponent head etc)" */
   if (only) for (const [k, els] of Z) if (k !== only) { for (const el of els) el.style.display = 'none'; Z.delete(k); }
@@ -62,6 +67,7 @@ export function groupHand(row, CARDS) {
   const wide = (per) => nIn.reduce((s, n) => s + Math.ceil(n / per) * W + (Math.ceil(n / per) - 1) * GAP + 14, 0) + rest;
   if (room > 0 && wide(1) > room) { row.classList.add('mini');
     const need = wide(2); if (need > room) { const cards = nIn.reduce((s, n) => s + Math.ceil(n / 2), 0); row.classList.add('fan'); row.style.setProperty('--ov', Math.ceil((need - room) / Math.max(1, cards - cols.length) + 2) + 'px'); } }
+  jolt(row);   /* CARDFACE5: the card just played flashes and shakes */
 }
 
 function light(k) { lit = lit === k ? null : k; if (lastRow) groupHand(lastRow, lastCards); }

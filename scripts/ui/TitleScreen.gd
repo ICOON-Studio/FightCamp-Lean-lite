@@ -8,7 +8,7 @@ const UI := preload("res://scripts/ui/UI.gd")
 const SaveGame := preload("res://scripts/state/SaveGame.gd")
 const MenuFx := preload("res://scripts/ui/MenuFx.gd")
 
-const ITEM := Vector2(520, 66)
+const ITEM := Vector2(520, 54)   # S597: 12 rows with a save were ~1181 px of 1080 (FREEPLAY1) - shorter plates, one row less
 const NAVY := Color(Palette.CARD, 0.86)
 const SLANT := 26.0
 
@@ -18,7 +18,7 @@ func build(main: Node) -> void:
 	add_child(MenuFx.art("res://assets/ui/art/title_ring.jpg"))
 	add_child(MenuFx.rays(0.2))
 	add_child(MenuFx.dust())
-	var col := UI.vbox(10)
+	var col := UI.vbox(6)
 	col.name = "TitleMenu"
 	col.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT)
 	col.offset_left = 96
@@ -49,8 +49,6 @@ func build(main: Node) -> void:
 	items.append(_item("Decks", "DECKS", "every deck: boxing to MMA", false, func(): main.add_child(load("res://scripts/ui/decks/DecksScreen.gd").new())))   # DECKS1
 	items.append(_item("WatchFight", "WATCH A FIGHT", "a bout played online", false, func(): main.add_child(load("res://scripts/ui/fight4/Fight4WatchPick.gd").new())))   # FIGHTNET2
 	items.append(_item("ReplayFight", "REPLAY A FIGHT", "a card fight in the 3D ring", false, func(): main.add_child(load("res://scripts/fight4replay/ReplayPick.gd").new())))   # REPLAY3D1
-	if saved != "":
-		items.append(_item("LoadCareer", "LOAD CAREER", "", false, main.act.bind("load", "")))
 	items.append(_item("Settings", "SETTINGS", "", false, main.act.bind("settings", "")))
 	items.append(_item("Credits", "CREDITS", "", false, main.act.bind("credits", "")))
 	items.append(_item("Quit", "QUIT", "", false, main.act.bind("quit", "")))
@@ -85,8 +83,8 @@ func _item(id: String, big: String, note: String, lead: bool, cb: Callable) -> B
 	hot.color = UI.GOLD if lead else UI.RED
 	hot.scale = Vector2(0.0, 1.0)
 	b.add_child(hot)
-	var words := UI.label(big, 34, Palette.TEXT, "bold")
-	words.position = Vector2(26, 11)
+	var words := UI.label(big, 30, Palette.TEXT, "bold")
+	words.position = Vector2(26, 7)
 	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(words)
 	var small := UI.label(note, 19, Palette.TEXT, "semi")

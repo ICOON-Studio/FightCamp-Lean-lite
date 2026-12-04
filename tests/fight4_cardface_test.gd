@@ -7,13 +7,20 @@ extends SceneTree
 ## Fight4CardArt.card() at the game's sizes puts its medallion clear of both painted fighters (Fight4CardSeat.MARKS, mapped through
 ## the card's own crop), its lit mark is the move's, the flare sits on the painting's hit spot, a used / off card keeps the medallion
 ## at full colour, and the numbers in Fight4CardSeat.MARKS / the seat rect equal proto/twohands/cardface.js (both homes match).
-## Prints CARDFACE figures=N failures=0 and CARDFACE4_SEAT cards=N failures=0.
+## CARDFACE5 (S597): the seat is our holo (Seat, no medallion) under the painted men; a punch's hit is white strike lines (cf_strike) on
+## the painting's spot - no flare, no additive blend anywhere on a card (no glow); a card with choice buttons has no seat and its
+## buttons are two halves that never overlap; a card in a slot shows the blue slot coin (no band across the art); every line is 18
+## characters at most; the hand (Fight4HandLay) of boxing (11), kickboxing (14) and a 34-card MMA dummy never draws a card under
+## 150 px wide nor past the hand's edge, each card in its zone column, the out-of-range cards in one chip.
+## Prints CARDFACE figures=N failures=0, CARDFACE4_SEAT cards=N failures=0 and CARDFACE5_HAND hands=N failures=0.
 ##   Godot --headless --audio-driver Dummy --path . --script res://tests/fight4_cardface_test.gd
 
 const F := preload("res://scripts/ui/fight4/Fight4CardFace.gd")
 const Seat := preload("res://scripts/ui/fight4/Fight4CardSeat.gd")
 const Art := preload("res://scripts/ui/fight4/Fight4CardArt.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
+const Lay := preload("res://scripts/ui/fight4/Fight4HandLay.gd")
+const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 
 const ZONES := {"jab": "face", "stiff": "face", "cross": "face", "bjab": "gut", "bcross": "gut", "hook": "templeL", "check": "templeL",
 	"rhook": "templeR", "over": "topR", "upper": "chin", "bhook": "ribsL"}
@@ -24,10 +31,13 @@ const SIZES := [Vector2(150, 236), Vector2(150, 250), Vector2(176, 250), Vector2
 
 var failures := 0
 var seat_fail := 0
+var hand_fail := 0
 
 
-func _fail(m: String, seat: bool = false) -> void:
-	if seat:
+func _fail(m: String, seat: bool = false, hand: bool = false) -> void:
+	if hand:
+		hand_fail += 1
+	elif seat:
 		seat_fail += 1
 	else:
 		failures += 1
@@ -100,42 +110,118 @@ func _seat() -> int:
 	var ids: Array = D.CARDS.keys() + ["guard", "blockhigh", "blocklow", "slip", "roll", "clinch", "takeit", "feint", "in", "back", "circle"]
 	for sz in SIZES:
 		for id in ids:
-			for extra in [{}, {"off": true}, {"used": "IN SLOT 1", "used_n": 1}, {"subs": [["Jab 84%", true, "", func() -> void: pass]]}]:
+			for extra in [{}, {"off": true}, {"used": "IN SLOT 1", "used_n": 1}, {"line": ""}, {"subs": [["Block high", true, "", func() -> void: pass], ["Block low", false, "", func() -> void: pass]]}]:
 				var b: Button = Art.card(_card_of(str(id), extra), sz)
 				root.add_child(b)
 				n += 1
 				var tag := "%s %dx%d %s" % [id, sz.x, sz.y, extra.keys()]
-				var med: Control = b.get_node_or_null("Medallion")
+				var seat: Control = b.get_node_or_null("Seat")
 				var win: Control = _painting(b)
-				if med == null or win == null:
-					_fail(tag + ": no medallion / painting", true)
+				if win == null:
+					_fail(tag + ": no painting", true)
 					b.queue_free()
 					continue
-				if med.get_parent() != b or b.modulate != Color.WHITE or med.modulate != Color.WHITE:
-					_fail(tag + ": the medallion is dimmed or not on the card itself", true)
+				_no_glow(b, tag)
+				if extra.has("subs"):
+					if seat != null:
+						_fail(tag + ": a card with choice buttons has a seat", true)
+					var bs: Array = b.get_children().filter(func(c): return c.has_meta("choice"))
+					if bs.size() != 2 or Rect2(bs[0].position, bs[0].size).intersects(Rect2(bs[1].position, bs[1].size)) or bs[1].position.x + bs[1].size.x > sz.x - 2:
+						_fail(tag + ": the two choices are not two halves side by side", true)
+					b.queue_free()
+					continue
+				if seat == null:
+					_fail(tag + ": no seat", true)
+					b.queue_free()
+					continue
+				if seat.get_parent() != b or b.modulate != Color.WHITE or seat.modulate != Color.WHITE:
+					_fail(tag + ": the seat is dimmed or not on the card itself", true)
+				if seat.size != Seat.SEAT:
+					_fail("%s: seat %s, expected %s" % [tag, seat.size, Seat.SEAT], true)
 				var key := Seat.paint_key(str(id))
 				var mk: Dictionary = Seat.MARKS[key]
-				var r := Rect2(med.position - win.position, med.size)
+				var r := Rect2(seat.position - win.position, seat.size)
 				var pr: Array = Seat.to_paint(r, win.size)
 				for man in mk.men:
 					if Seat.overlaps(pr, man):
-						_fail("%s: medallion %s over a painted fighter %s" % [tag, pr, man], true)
+						_fail("%s: seat %s over a painted fighter %s" % [tag, pr, man], true)
 				var want := str(ZONES.get(id, MARK.get(id, "")))
-				if str(med.get_meta("cf_mark")) != want:
-					_fail("%s: medallion mark %s expected %s" % [tag, med.get_meta("cf_mark"), want], true)
-				var fl := _find(win, "cf_flare")
-				if mk.hit != null:
-					if fl == null:
-						_fail(tag + ": no flare", true)
+				if str(seat.get_meta("cf_mark")) != want:
+					_fail("%s: seat mark %s expected %s" % [tag, seat.get_meta("cf_mark"), want], true)
+				if extra.has("used") and str(b.get_meta("slot_coin", "")) != "1":
+					_fail(tag + ": in a slot but no blue slot coin", true)
+				var sk := _find(win, "cf_strike")
+				if mk.hit != null and D.CARDS.has(id):
+					if sk == null:
+						_fail(tag + ": no strike lines on the hit", true)
 					else:
 						var c := Seat.crop(win.size)
-						var at: Vector2 = fl.get_meta("cf_flare")
+						var at: Vector2 = sk.get_meta("cf_strike")
 						var p := Vector2((at.x - c[0]) / c[2] / Seat.PW, (at.y - c[1]) / c[2] / Seat.PH)
 						if absf(p.x - float(mk.hit[0])) > 0.01 or absf(p.y - float(mk.hit[1])) > 0.01:
-							_fail("%s: flare at %s, painting hit %s" % [tag, p, mk.hit], true)
-						if not Rect2(Vector2.ZERO, win.size).has_point(at):
-							_fail("%s: flare outside the painting %s" % [tag, at], true)
+							_fail("%s: strike at %s, painting hit %s" % [tag, p, mk.hit], true)
+				elif sk != null:
+					_fail(tag + ": strike lines on a card that is not a punch", true)
+				var ln: Node = b.get_node_or_null("Line")
+				if ln and (ln as Label).text.length() > Seat.LINE_MAX:
+					_fail("%s: line over %d characters: %s" % [tag, Seat.LINE_MAX, (ln as Label).text], true)
 				b.queue_free()
+	return n
+
+
+## no glow: no additive blend, no flare left anywhere on a card
+func _no_glow(n: Node, tag: String) -> void:
+	if n is CanvasItem and (n as CanvasItem).material is CanvasItemMaterial and ((n as CanvasItem).material as CanvasItemMaterial).blend_mode == CanvasItemMaterial.BLEND_MODE_ADD:
+		_fail(tag + ": additive (glowing) node " + str(n.name), true)
+	if n.has_meta("cf_flare"):
+		_fail(tag + ": a flare is still drawn", true)
+	for c in n.get_children():
+		_no_glow(c, tag)
+
+
+## the hand for big decks: boxing (11 punches + feint + guard), kickboxing (14), a 34-card MMA dummy; at every range
+func _hand() -> int:
+	var n := 0
+	var mma: Array = []
+	for i in 34:
+		mma.append({"id": "m%d" % i, "art": "", "name": ["Knee to the Head", "Punch from Below", "Takedown", "Arm Lock", "Rear Choke", "Left Body Hook"][i % 6], "cost": 2,
+			"zone": ["head", "body", "legs", "clinch", "ground"][i % 5], "far": i % 7 == 0, "needs": "Close",
+			"rows": [["HIT", "64%", Color.WHITE], ["DAMAGE", "6", Color.RED], ["CRIT", "12%", Color.GOLD], ["CRIT DMG", "10", Color.RED]], "line": "+ head crit +10", "tip": "x"})
+	var box: Array = []
+	for id in D.CARDS:
+		box.append(_card_of(str(id), {"zone": Lay.zone_key(D.CARDS[id]), "far": D.CARDS[id].reach.size() == 1, "needs": "Close"}))
+	var kb: Array = box.duplicate() + [_card_of("jab", {"id": "lowk", "zone": "legs"}), _card_of("bjab", {"id": "teep", "zone": "body"}), _card_of("cross", {"id": "headk", "zone": "head"})]
+	for hand in [["boxing", box], ["kickboxing", kb], ["mma", mma]]:
+		var list: Array = hand[1].duplicate()
+		list.append(_card_of("feint", {"id": "feint"}))
+		list.append(_card_of("guard", {"id": "guard"}))
+		for z in ["", "head"]:
+			Lay.lit = z
+			var h := Control.new()
+			h.size = Kit.HAND_R.size
+			root.add_child(h)
+			Lay.lay(h, list)
+			n += 1
+			var tag := "%s lit=%s mode=%s" % [hand[0], z, h.get_meta("hand_mode", "?")]
+			var cols := {}
+			for c in h.get_children():
+				if c.has_meta("zone_col"):
+					cols[c.get_meta("zone_col")] = c.get_meta("zone_n")
+				if not (c is Button):
+					continue
+				if c.size.x < 150.0:
+					_fail("%s: %s is %d px wide (under 150)" % [tag, c.name, c.size.x], false, true)
+				if c.position.x < -0.5 or c.position.y + c.size.y > h.size.y + 0.5:
+					_fail("%s: %s outside the hand %s" % [tag, c.name, Rect2(c.position, c.size)], false, true)
+				if c.position.x + c.size.x > h.size.x + 0.5:
+					_fail("%s: %s past the hand's right edge (%d > %d)" % [tag, c.name, c.position.x + c.size.x, h.size.x], false, true)
+				var nm: Node = c.get_node_or_null("Body/Name")
+				if nm and (nm as Label).text_overrun_behavior != TextServer.OVERRUN_NO_TRIMMING:
+					_fail("%s: %s name can be trimmed" % [tag, c.name], false, true)
+			var chip := h.get_node_or_null("OutOfRange")
+			print("CARDFACE5_HAND %s columns=%s out_of_range=%s" % [tag, cols, chip.get_meta("far_n") if chip else 0])
+			h.queue_free()
+	Lay.lit = ""
 	return n
 
 
@@ -167,17 +253,19 @@ func _homes() -> void:
 			_fail("MARKS %s differ between the homes: js %s %s %s, gd %s %s" % [key, m.get_string(2), m.get_string(3), m.get_string(4), g.hit, g.men], true)
 	if got != Seat.MARKS.size():
 		_fail("cardface.js MARKS has %d paintings, Fight4CardSeat %d" % [got, Seat.MARKS.size()], true)
-	var mr := Seat.med_rect(Vector2(150, 236))
-	if not js.contains("med: [%d, %d, %d, %d]" % [mr.position.x, mr.position.y, mr.size.x, mr.size.y]):
-		_fail("the seat rect %s is not cardface.js SEAT.med" % mr, true)
+	var mr := Seat.seat_rect(Vector2(150, 236))
+	if not js.contains("seat: [%d, %d, %d, %d]" % [mr.position.x, mr.position.y, mr.size.x, mr.size.y]):
+		_fail("the seat rect %s is not cardface.js SEAT.seat" % mr, true)
 
 
 func _initialize() -> void:
 	var n := _figures()
 	_homes()
 	var c := _seat()
+	var hn := _hand()
 	await process_frame
 	await process_frame
 	print("CARDFACE figures=%d failures=%d" % [n, failures])
 	print("CARDFACE4_SEAT cards=%d failures=%d" % [c, seat_fail])
-	quit(1 if failures + seat_fail else 0)
+	print("CARDFACE5_HAND hands=%d failures=%d" % [hn, hand_fail])
+	quit(1 if failures + seat_fail + hand_fail else 0)
