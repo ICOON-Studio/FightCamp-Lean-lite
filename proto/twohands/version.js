@@ -4,6 +4,9 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.37', date: '2026-12-04', items: [
+    'The overhand looks like an overhand now (round 2): the glove goes up and back over his own head, then comes over and DOWN onto the top of the other man\'s head, his head dipping forward under it. Both corners, every range, landed, blocked and missed. Same in the .exe.',
+  ] },
   { v: '0.597.36', date: '2026-12-04', items: [
     'Kickboxing round 2: when he kicks you see its HEIGHT (KICK - LOW or KICK - HIGH) and the average odds, never which kick; Block low checks LOW, Block high or a Roll answers HIGH; the answer panel shows his kicks from this range by height. A LEGS ring on both fighter badges (HURT, or 1 MORE when one more low kick hurts them); hurt legs make heavy punches weaker. Every kick card has one line on its face (the Low Kick shows his legs going down), the Knee is a kick now (Close only, extra crit on the ropes or from the hold), a Teep that pushes him keeps your lead, a failed Step in walks into the kick. Same in the .exe.',
   ] },

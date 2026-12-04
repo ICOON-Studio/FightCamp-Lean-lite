@@ -10000,7 +10000,7 @@
       "answer": "a with my comments",
       "note": null,
       "answered_at": "2026-12-03T13:56:56Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": true
     },
     {
@@ -10126,7 +10126,7 @@
       "answer": "this look like ai slop , we need to use our own art and assets",
       "note": null,
       "answered_at": "2026-12-04T03:13:22Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": true
     },
     {
@@ -10139,10 +10139,11 @@
         "No, keep them"
       ],
       "attach": [],
-      "answer": null,
+      "answer": "Yes, delete them",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-04T13:30:23Z",
+      "seen_by_claude": true,
+      "comment_only": false
     },
     {
       "id": "Q-S294-383",
@@ -10156,10 +10157,11 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-383_0_sheet.webp"
       ],
-      "answer": null,
+      "answer": "fix better holo on othe card too",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-04T13:31:23Z",
+      "seen_by_claude": true,
+      "comment_only": true
     },
     {
       "id": "Q-S294-384",
@@ -10173,10 +10175,11 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-384_0_overhand1_sheet.png"
       ],
-      "answer": null,
+      "answer": "S597: Needs changes + mark 1 (load / over the top / contact wrong) -> TASK_OVERHAND2",
       "note": "S597: Needs changes + mark 1 (load / over the top / contact wrong) -> TASK_OVERHAND2",
       "answered_at": null,
-      "seen_by_claude": true
+      "seen_by_claude": true,
+      "comment_only": true
     },
     {
       "id": "Q-S294-385",
@@ -10193,10 +10196,11 @@
         "AgentComms/board_attach/Q-S294-385_0_MATCH31_ASK_S597.md",
         "AgentComms/board_attach/Q-S294-385_1_lead_B.png"
       ],
-      "answer": null,
+      "answer": "make a short tourname (fable,opus,ziva,john,gemma) and provide feedback after every round improve it and play next round and so on until it it until fun,mechanics,dpeth,clarity, whatver plkayers judge these games about ,target aroung 7.5-8",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-04T13:33:56Z",
+      "seen_by_claude": true,
+      "comment_only": true
     },
     {
       "id": "Q-S294-386",
@@ -10213,10 +10217,11 @@
         "AgentComms/board_attach/Q-S294-386_3_cards_before_after_1.jpg",
         "AgentComms/board_attach/Q-S294-386_4_cards_before_after_2.jpg"
       ],
-      "answer": null,
+      "answer": "make your own with our art",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-04T13:34:11Z",
+      "seen_by_claude": true,
+      "comment_only": true
     },
     {
       "id": "Q-S294-387",
@@ -10231,10 +10236,11 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-387_0_ASK.md"
       ],
-      "answer": null,
+      "answer": "include each version in the tournament and see what everyone say",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-04T13:34:47Z",
+      "seen_by_claude": true,
+      "comment_only": true
     },
     {
       "id": "Q-S294-388",
@@ -10248,10 +10254,11 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-388_0_left_to_do.png"
       ],
-      "answer": null,
+      "answer": "make your own",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-04T13:15:02Z",
+      "seen_by_claude": true,
+      "comment_only": true
     },
     {
       "id": "Q-S294-389",
@@ -10266,10 +10273,11 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-389_0_before_after_panels.png"
       ],
-      "answer": null,
+      "answer": "can you make your own with your own art ?",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-04T13:14:41Z",
+      "seen_by_claude": true,
+      "comment_only": true
     },
     {
       "id": "Q-S294-390",
@@ -10286,6 +10294,23 @@
       "note": "answered in chat S597",
       "answered_at": "2026-12-04T13:01:21Z",
       "seen_by_claude": true
+    },
+    {
+      "id": "Q-S294-391",
+      "asked": "2026-12-04T15:49:25.726830+00:00",
+      "session": "S294",
+      "text": "Whole plan on one page: boxing fight locked first, then the fighter scale-up, then strangers play. OK?",
+      "options": [
+        "Yes, that order",
+        "No, change it"
+      ],
+      "attach": [
+        "research/PUNCHERS_CHANCE_PLAN_S599_NOTE.md"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }

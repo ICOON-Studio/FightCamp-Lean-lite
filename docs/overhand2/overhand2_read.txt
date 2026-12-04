@@ -1,0 +1,21 @@
+ok   blue_overhand_blocked {"Hh": 44.0, "rise": 0.75, "down_deg": 26.4, "down3_deg": 20.2, "lean_fwd": 0.62, "lean_down": 0.16, "boot_lift": 0.0, "cross": [-0.49, -9.5], "rear_hook": [-0.55, -60.6]}
+ok   blue_overhand_blocked_r1 {"Hh": 45.0, "rise": 0.73, "down_deg": 27.2, "down3_deg": 21.2, "lean_fwd": 0.52, "lean_down": 0.16, "boot_lift": 0.0, "cross": [-0.49, -9.5], "rear_hook": [-0.57, -60.5]}
+ok   blue_overhand_blocked_r2 {"Hh": 44.0, "rise": 0.7, "down_deg": 28.6, "down3_deg": 21.9, "lean_fwd": 0.51, "lean_down": 0.14, "boot_lift": 0.0, "cross": [-0.49, -9.5], "rear_hook": [-0.57, -60.2]}
+ok   blue_overhand_landed {"Hh": 44.0, "rise": 0.8, "down_deg": 30.3, "down3_deg": 21.4, "hit_at": 0.19, "forearm_deg": 21.1, "lean_fwd": 0.48, "lean_down": 0.16, "boot_lift": 0.0, "cross": [-0.63, 1.6], "rear_hook": [-0.54, -64.9]}
+ok   blue_overhand_landed_r1 {"Hh": 45.0, "rise": 0.8, "down_deg": 30.3, "down3_deg": 21.7, "hit_at": 0.19, "forearm_deg": 21.1, "lean_fwd": 0.56, "lean_down": 0.16, "boot_lift": 0.0, "cross": [-0.63, 1.6], "rear_hook": [-0.57, -64.8]}
+ok   blue_overhand_landed_r2 {"Hh": 45.0, "rise": 0.78, "down_deg": 31.4, "down3_deg": 22.7, "hit_at": 0.19, "forearm_deg": 21.1, "lean_fwd": 0.58, "lean_down": 0.16, "boot_lift": 0.0, "cross": [-0.63, 1.6], "rear_hook": [-0.57, -64.8]}
+ok   blue_overhand_missed {"Hh": 45.0, "rise": 0.82, "down_deg": 32.1, "down3_deg": 21.0, "lean_fwd": 0.39, "lean_down": 0.16, "boot_lift": 0.0, "cross": [-0.49, -0.1], "rear_hook": [-0.55, -58.3]}
+ok   blue_overhand_missed_r1 {"Hh": 45.0, "rise": 0.82, "down_deg": 31.7, "down3_deg": 21.3, "lean_fwd": 0.47, "lean_down": 0.16, "boot_lift": 0.0, "cross": [-0.49, -4.7], "rear_hook": [-0.55, -58.9]}
+ok   blue_overhand_missed_r2 {"Hh": 45.0, "rise": 0.82, "down_deg": 34.1, "down3_deg": 22.9, "lean_fwd": 0.5, "lean_down": 0.16, "boot_lift": 0.02, "cross": [-0.49, -4.6], "rear_hook": [-0.55, -58.2]}
+ok   blue_overhand_short {"Hh": 45.0, "rise": 0.84, "down_deg": 32.6, "down3_deg": 21.7, "lean_fwd": 0.42, "lean_down": 0.18, "boot_lift": 0.0, "cross": "no masks", "rear_hook": [-0.54, -58.0]}
+ok   red_overhand_blocked {"Hh": 34.0, "rise": 1.21, "down_deg": 27.2, "down3_deg": 17.2, "lean_fwd": 0.96, "lean_down": 0.38, "boot_lift": 0.0, "cross": [-0.31, -9.9], "rear_hook": [-0.35, -68.7]}
+ok   red_overhand_blocked_r1 {"Hh": 34.0, "rise": 1.24, "down_deg": 28.8, "down3_deg": 17.8, "lean_fwd": 1.03, "lean_down": 0.38, "boot_lift": 0.0, "cross": [-0.31, -9.9], "rear_hook": [-0.32, -67.8]}
+ok   red_overhand_blocked_r2 {"Hh": 30.0, "rise": 1.4, "down_deg": 26.1, "down3_deg": 16.1, "lean_fwd": 0.88, "lean_down": 0.4, "boot_lift": 0.0, "cross": [-0.31, -9.9], "rear_hook": [-0.35, -68.7]}
+ok   red_overhand_landed {"Hh": 34.0, "rise": 1.38, "down_deg": 39.7, "down3_deg": 24.0, "hit_at": 0.43, "forearm_deg": 44.5, "lean_fwd": 0.96, "lean_down": 0.35, "boot_lift": 0.0, "cross": [-0.27, -9.1], "rear_hook": [-0.35, -70.6]}
+ok   red_overhand_landed_r1 {"Hh": 32.0, "rise": 1.47, "down_deg": 39.9, "down3_deg": 25.4, "hit_at": 0.43, "forearm_deg": 44.5, "lean_fwd": 1.0, "lean_down": 0.38, "boot_lift": 0.0, "cross": [-0.27, -9.1], "rear_hook": [-0.32, -70.6]}
+ok   red_overhand_landed_r2 {"Hh": 33.0, "rise": 1.39, "down_deg": 37.6, "down3_deg": 22.8, "hit_at": 0.43, "forearm_deg": 44.5, "lean_fwd": 1.1, "lean_down": 0.36, "boot_lift": 0.0, "cross": [-0.27, -9.1], "rear_hook": [-0.35, -70.6]}
+ok   red_overhand_missed {"Hh": 34.0, "rise": 1.21, "down_deg": 37.4, "down3_deg": 23.3, "lean_fwd": 1.05, "lean_down": 0.41, "boot_lift": 0.0, "cross": [-0.31, 1.8], "rear_hook": [-0.32, -49.6]}
+ok   red_overhand_missed_r1 {"Hh": 34.0, "rise": 1.21, "down_deg": 37.8, "down3_deg": 25.6, "lean_fwd": 1.13, "lean_down": 0.41, "boot_lift": 0.03, "cross": [-0.31, 1.7], "rear_hook": [-0.32, -49.5]}
+ok   red_overhand_missed_r2 {"Hh": 33.0, "rise": 1.24, "down_deg": 33.6, "down3_deg": 22.2, "lean_fwd": 1.13, "lean_down": 0.42, "boot_lift": 0.0, "cross": [-0.31, 1.7], "rear_hook": [-0.32, -49.6]}
+ok   red_overhand_short {"Hh": 34.0, "rise": 1.18, "down_deg": 36.1, "down3_deg": 23.9, "lean_fwd": 0.97, "lean_down": 0.38, "boot_lift": 0.0, "cross": [-0.29, 4.6], "rear_hook": [-0.35, -58.6]}
+OVERHAND_READ PASS runs=20 fails=0

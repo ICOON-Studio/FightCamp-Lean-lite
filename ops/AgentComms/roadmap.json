@@ -5597,7 +5597,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-04 17:25 board_sync",
+  "updated": "2026-12-04 17:41 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5861,13 +5861,15 @@
     "title": "Defence round 4: the shell break, bots see the price",
     "who": "claude-console",
     "started": "2026-12-04",
-    "run": "DEFENCE4"
+    "run": "DEFENCE4",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "Kicks you can read (LOW / HIGH), LEGS meter, a real knee",
     "who": "claude-console",
     "started": "2026-12-04",
-    "run": "KICKFIGHT2"
+    "run": "KICKFIGHT2",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "The overhand must read from the ring camera",
@@ -5880,6 +5882,38 @@
     "who": "claude-console",
     "started": "2026-12-04T17:14+02:00",
     "run": "CUP598"
+   },
+   {
+    "title": "The boots stay on the floor: picture-space foot lock on the shipped runs",
+    "who": "claude-console",
+    "started": "2026-12-04",
+    "run": "GROUNDLOCK1"
+   },
+   {
+    "title": "Critic A of the defence round 4 candidate (depth + balance, bar 7)",
+    "who": "claude-console",
+    "started": "2026-12-04T17:35+02:00",
+    "run": "DEFENCE4_CRIT_A",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Critic A of bust at 31, round 2 (depth + balance, bar 7)",
+    "who": "claude-console",
+    "started": "2026-12-04T17:35+02:00",
+    "run": "MATCH32_CRIT_A",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Kicks round 3: Step in reads the height, so reading his kicks pays",
+    "who": "claude-console",
+    "started": "2026-12-04T17:33+02:00",
+    "run": "KICKFIGHT3"
+   },
+   {
+    "title": "Critic of the card-against-card beats (what happened, why, reading)",
+    "who": "claude-console",
+    "started": "2026-12-04T17:40+02:00",
+    "run": "RESOLVE1_CRIT"
    }
   ],
   "next": [
@@ -6860,6 +6894,14 @@
     {
      "text": "Critics: defence 6/7, bust 4/4",
      "who": "claude"
+    },
+    {
+     "text": "Overhand round 2: 20 of 20 pass",
+     "who": "agent"
+    },
+    {
+     "text": "Whole plan on one page",
+     "who": "claude"
     }
    ],
    "now": [
@@ -6897,6 +6939,10 @@
     },
     {
      "text": "Kicks round 3 (worker)",
+     "who": "agent"
+    },
+    {
+     "text": "Walk: 4 steps redone (worker)",
      "who": "agent"
     }
    ],
@@ -6979,6 +7025,10 @@
     },
     {
      "text": "Defence round 5: does a read pay",
+     "who": "claude"
+    },
+    {
+     "text": "Beat screen round 2 (briefed)",
      "who": "claude"
     }
    ],

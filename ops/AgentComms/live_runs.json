@@ -115,12 +115,12 @@
   "OVERHAND2": {
    "agent": "claude-console",
    "title": "The overhand must read from the ring camera",
-   "status": "running",
+   "status": "landed",
    "started": "2026-12-04",
    "branch": "overhand2",
    "worktree": "E:/FightCamp/wt/overhand2",
    "brief": "ops/research/TASK_OVERHAND2.md",
-   "note": "S599 17:26: alive (worker + a headless Godot job), 1550 uncommitted files in its worktree, no result page yet; holds Cascadeur - WALK2 phase 2 waits"
+   "note": "S599 collected and merged (dbd83dc89): 20 of 20 runs pass the picture check (OVERHAND1: 0 of 20); sheet opened by Claude; sheet + film on 8787/review; his OK pending (the worker posted the board question)"
   },
   "CUP598": {
    "agent": "claude-console",
@@ -175,11 +175,34 @@
   "RESOLVE1_CRIT": {
    "agent": "claude-console",
    "title": "Critic of the card-against-card beats (what happened, why, reading)",
-   "status": "running",
+   "status": "landed",
    "started": "2026-12-04T17:40+02:00",
    "eta": "about 10 min",
    "brief": "docs/resolve1/critic_brief.md",
-   "tab": "c4 (S599)"
+   "tab": "c4 (S599)",
+   "note": "what happened 6, why 4, read 6, his words 5, not in the way 5 (docs/resolve1/critic_review.md): the Why names the wrong beat, the cards cover the men -> RESOLVE2"
+  },
+  "PROGRESS3": {
+   "agent": "claude-console",
+   "title": "Progression round 3: upgrade steps you can feel, a pick with no right answer",
+   "status": "running",
+   "started": "2026-12-04T17:50+02:00",
+   "eta": "about 2 hours",
+   "brief": "ops/research/TASK_PROGRESS3.md",
+   "tab": "c5 (S599)",
+   "note": "main checkout, node only; the kick re-run is skipped until KICKFIGHT3 lands"
+  },
+  "WALK2B": {
+   "agent": "claude-console",
+   "title": "Walking phase 2: the four steps redone in Cascadeur, standing foot pinned",
+   "status": "running",
+   "started": "2026-12-04T18:06+02:00",
+   "eta": "about 3-4 hours",
+   "branch": "walk2b",
+   "worktree": "E:/FightCamp/wt/walk2b",
+   "brief": "ops/research/TASK_WALK2.md (Phase 2) + docs/WALK2_RESULT.md s5",
+   "tab": "c6 (S599)",
+   "note": "holds Cascadeur; does not merge"
   }
  },
  "codex_budget": {
