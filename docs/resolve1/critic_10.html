@@ -1,0 +1,109 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;background:#000;position:relative;color:#fff}
+.bg{position:absolute;inset:0;background:url(critic_10_bg.jpg) center/cover}
+.band{position:absolute;left:0;right:0;top:770px;bottom:0;background:linear-gradient(to bottom,rgba(6,8,14,0) 0,#06080e 40px,#06080e 100%)}
+.cover-top{position:absolute;left:1240px;top:225px;width:680px;height:220px;background:linear-gradient(to right,rgba(6,8,14,0),rgba(6,8,14,.85) 60px)}
+.i{font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:.5px}
+/* strip */
+.strip{position:absolute;left:28px;top:862px;display:flex;gap:10px}
+.strip .lbl{position:absolute;left:0;top:-30px;font-size:20px;color:#aab;white-space:nowrap}
+.chip{width:160px;height:196px;background:#111a;border:3px solid #333;border-radius:6px;position:relative;overflow:hidden}
+.chip img{width:100%;height:96px;object-fit:cover;display:block}
+.chip .h{position:absolute;top:0;left:0;right:0;font-size:17px;padding:2px 8px}
+.chip .t{font-size:17px;padding:4px 8px 0}
+.chip .r{font-size:22px;padding:0 8px}
+.red .h{background:#d3242c}.blue .h{background:#2a6cf0}
+.chip.now{border-color:#ffd400;box-shadow:0 0 0 2px #ffd400}
+.chip.key{border-color:#ffd400}
+.star{position:absolute;right:6px;top:34px;background:#ffd400;color:#000;font-size:14px;padding:2px 6px;border-radius:3px}
+/* duel */
+.duel{position:absolute;left:720px;top:826px;width:480px;height:236px}
+.card{position:absolute;width:168px;height:228px;border-radius:10px;overflow:hidden;background:#111}
+.card img{width:100%;height:160px;object-fit:cover}
+.card .tag{position:absolute;top:0;left:0;font-size:15px;padding:3px 10px;border-bottom-right-radius:8px}
+.card .nm{font-size:24px;text-align:center;padding-top:6px;line-height:1}
+.card .sub{font-size:14px;text-align:center;color:#ccd;padding-top:4px}
+.thr{left:262px;top:0;border:4px solid #e0303a;transform:rotate(-6deg) translateX(-30px);box-shadow:-18px 0 30px rgba(224,48,58,.5)}
+.thr .tag{background:#e0303a}
+.ans{left:40px;top:8px;border:4px solid #2a6cf0;transform:rotate(4deg);filter:saturate(.4) brightness(.7)}
+.ans .tag{background:#2a6cf0}
+.crack{position:absolute;inset:0;background:linear-gradient(120deg,transparent 46%,#fff 47%,transparent 49%),linear-gradient(60deg,transparent 60%,#fff 61%,transparent 62%);opacity:.75}
+.stamp{position:absolute;left:150px;top:72px;transform:rotate(-8deg);background:#ffd400;color:#111;border:5px solid #111;font-size:46px;padding:4px 18px;white-space:nowrap}
+.stamp b{font-size:56px}
+.trail{position:absolute;left:300px;top:200px;width:6px;height:6px}
+/* flying number trail to plate */
+.fly{position:absolute;left:120px;top:150px;width:860px;height:700px;pointer-events:none}
+/* narrator */
+.narr{position:absolute;left:1290px;top:250px;width:610px}
+.beat{font-size:18px;color:#ffd400;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.dot{width:16px;height:16px;border-radius:50%;background:#444}.dot.on{background:#ffd400}.dot.done{background:#888}
+.line{border-left:8px solid #e0303a;background:rgba(10,12,20,.9);padding:12px 16px;font-size:34px;line-height:1.1}
+.line big{font-size:84px;color:#ffd400;vertical-align:-10px}
+.old{font-size:22px;color:#8a8f9c;border-left:6px solid #2a6cf0;padding:6px 14px;margin-top:8px;background:rgba(10,12,20,.7)}
+/* verdict inset */
+.verd{position:absolute;right:28px;top:880px;width:600px;background:#0c1220;border:3px solid #ffd400;border-radius:8px;padding:12px 16px}
+.verd .cap{font-size:15px;color:#aab;letter-spacing:2px}
+.verd .hd{font-size:34px;margin:4px 0}
+.verd .hd .w{background:#d3242c;padding:0 8px}
+.verd .why{font-size:22px;line-height:1.25}
+.verd .why u{text-decoration:none;background:#ffd400;color:#000;padding:0 5px;font-weight:700}
+/* plate hit */
+.hit{position:absolute;left:96px;top:24px;width:76px;height:76px;border-radius:50%;border:5px solid #ffd400;box-shadow:0 0 0 8px rgba(255,212,0,.25)}
+.hitn{position:absolute;left:180px;top:190px;font-size:46px;color:#ff3b3b;-webkit-text-stroke:2px #000}
+/* callouts */
+.co{position:absolute;width:34px;height:34px;border-radius:50%;background:#ffd400;color:#000;font:900 20px/34px Arial;text-align:center;border:2px solid #000}
+.legend{position:absolute;left:640px;top:4px;display:none}
+.mask{position:absolute;background:#06080e}
+</style></head><body>
+<div class="bg"></div>
+<div class="cover-top"></div>
+<div class="band"></div>
+
+<!-- flying number path from the duel to the hit man's plate -->
+<svg class="fly" viewBox="0 0 860 700"><path d="M760 680 C 600 420, 320 220, 90 60" stroke="#ff3b3b" stroke-width="5" fill="none" stroke-dasharray="4 14" stroke-linecap="round" opacity=".85"/></svg>
+<div class="hit"></div><div class="hitn i">-12</div>
+
+<div class="narr">
+  <div class="beat i">BEAT 1 OF 3 <span class="dot on"></span><span class="dot"></span><span class="dot"></span></div>
+  <div class="line i">IRON HITS YOU WITH THE UPPERCUT FOR <big>12</big> TO THE HEAD</div>
+  <div class="old i">Next: your Left Hook - trade</div>
+</div>
+
+<div class="strip">
+  <div class="lbl i">THE EXCHANGE · ROUND 1 · EXCHANGE 4 OF 10</div>
+  <div class="chip red now key"><div class="h i">IRON · 1 · NOW</div><img src="../../proto/twohands/img/red_rear_uppercut_landed.webp"><div class="star i">DECIDED IT</div><div class="t">Uppercut v no defence</div><div class="r i" style="color:#ff5a5a">LANDS -12</div></div>
+  <div class="chip blue"><div class="h i">YOU · 2</div><img src="../../proto/twohands/img/blue_lead_hook_landed.webp" style="filter:brightness(.45)"><div class="t">Left Hook (trade)</div><div class="r i" style="color:#667">next</div></div>
+  <div class="chip red"><div class="h i">IRON · 3</div><img src="../../proto/twohands/img/cards/over.webp" style="filter:brightness(.45)"><div class="t">Overhand</div><div class="r i" style="color:#667">next</div></div>
+</div>
+
+<div class="duel">
+  <div class="card ans"><div class="tag i">YOU · ANSWER</div><img src="../../proto/twohands/img/cards/takeit.webp"><div class="nm i">NO DEFENCE</div><div class="sub">you were punching</div><div class="crack"></div></div>
+  <div class="card thr"><div class="tag i">IRON · THROWS</div><img src="../../proto/twohands/img/cards/upper.webp"><div class="nm i">UPPERCUT</div><div class="sub">heavy · head</div></div>
+  <div class="stamp i">LANDED <b>12</b></div>
+</div>
+
+<div class="verd">
+  <div class="cap i">END OF EXCHANGE (2 s later, same place)</div>
+  <div class="hd i"><span class="w">IRON WINS IT</span> 12 TO 7</div>
+  <div class="why"><b>Why:</b> his <u>Uppercut (beat 1)</u> came in before your trade - you were open, he hit first.</div>
+</div>
+
+<!-- callouts -->
+<div class="co" style="left:700px;top:820px">1</div>
+<div class="co" style="left:1150px;top:820px">2</div>
+<div class="co" style="left:60px;top:20px">3</div>
+<div class="co" style="left:1255px;top:250px">4</div>
+<div class="co" style="left:540px;top:830px">5</div>
+<div class="co" style="left:1270px;top:880px">6</div>
+
+<div style="position:absolute;left:1240px;top:520px;width:660px;background:rgba(6,8,14,.88);border:2px solid #ffd400;padding:12px 16px;font-size:17px;line-height:1.35;color:#dde">
+<b style="color:#ffd400">CRITIC 10/10 - RESOLVE1</b><br>
+1 The duel lives BELOW the men's feet, never on their bodies.<br>
+2 The thrower's card attacks (big, red, leaning in); the answer card is struck and cracks when it fails.<br>
+3 The number flies to the hit man's plate, not across his face.<br>
+4 One line, the beat counter, what comes next - nothing to read twice.<br>
+5 Every beat has a chip with art; the deciding beat is marked.<br>
+6 The Why names the beat that decided it, in the winner's terms.
+</div>
+</body></html>

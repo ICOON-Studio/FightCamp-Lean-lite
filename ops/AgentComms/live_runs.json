@@ -95,22 +95,22 @@
   "DEFENCE4": {
    "agent": "claude-console",
    "title": "Defence round 4: the shell break, bots see the price",
-   "status": "running",
+   "status": "landed",
    "started": "2026-12-04",
    "branch": "defence4",
    "worktree": "E:/FightCamp/wt/defence4",
    "brief": "ops/research/TASK_DEFENCE4.md",
-   "note": "committing probe results to main (last 16:5x)"
+   "note": "S599 collected: shell break dropped; candidate F2 (COVER costs 2, bots see generalship) styles 50.4/48.8/50.8; critic A launched S599 tab c1, critic B owed"
   },
   "KICKFIGHT2": {
    "agent": "claude-console",
    "title": "Kicks you can read (LOW / HIGH), LEGS meter, a real knee",
-   "status": "running",
+   "status": "landed",
    "started": "2026-12-04",
    "branch": "kickfight2",
    "worktree": "E:/FightCamp/wt/kickfight2",
    "brief": "ops/research/TASK_KICKFIGHT2.md",
-   "note": "2 commits ahead of main, 8 files in work"
+   "note": "S599 collected: merged, tests green, PROBE FAILED - thinking premium -2.0 (bar +6), Cross 37.6% (bar 35), hurt legs 36.3% -> KICKFIGHT3, no critics yet"
   },
   "OVERHAND2": {
    "agent": "claude-console",
@@ -120,7 +120,66 @@
    "branch": "overhand2",
    "worktree": "E:/FightCamp/wt/overhand2",
    "brief": "ops/research/TASK_OVERHAND2.md",
-   "note": "uses Cascadeur; WALK2 phase 2 waits for it"
+   "note": "S599 17:26: alive (worker + a headless Godot job), 1550 uncommitted files in its worktree, no result page yet; holds Cascadeur - WALK2 phase 2 waits"
+  },
+  "CUP598": {
+   "agent": "claude-console",
+   "title": "The card-rules cup: Fable, Opus, Ziva, John, Gemma play and rate each version, fix round between, target 7.5-8",
+   "status": "running",
+   "started": "2026-12-04T17:14+02:00",
+   "eta": "round 1 in about 2 hours",
+   "brief": "ops/research/TASK_CUP598.md",
+   "tab": "c3 (S598)",
+   "note": "S599 17:26: trial round - Opus rated the current version fun 6 / mechanics 5 / depth 4 / clarity 6; other seats still to play"
+  },
+  "GROUNDLOCK1": {
+   "agent": "claude-console",
+   "title": "The boots stay on the floor: picture-space foot lock on the shipped runs",
+   "status": "running",
+   "started": "2026-12-04",
+   "brief": "ops/research/TASK_GROUNDLOCK1.md",
+   "note": "held and collected by the S596 session (its tab c59): 8 of 18 batches locked, last 10 rendering; then tier lookup, tests, film, critic"
+  },
+  "DEFENCE4_CRIT_A": {
+   "agent": "claude-console",
+   "title": "Critic A of the defence round 4 candidate (depth + balance, bar 7)",
+   "status": "landed",
+   "started": "2026-12-04T17:35+02:00",
+   "eta": "about 40 min",
+   "brief": "ops/research/defence4/CRITIC_BRIEF_A.md",
+   "tab": "c1 (S599)",
+   "note": "DEPTH 6 / BALANCE 7 (ops/research/defence4/CRITIC_A.md): depth under 7 -> DEFENCE5 briefed (ceiling row, read panel as bot eyes, COVER wear)"
+  },
+  "MATCH32_CRIT_A": {
+   "agent": "claude-console",
+   "title": "Critic A of bust at 31, round 2 (depth + balance, bar 7)",
+   "status": "landed",
+   "started": "2026-12-04T17:35+02:00",
+   "eta": "about 40 min",
+   "brief": "docs/match32/critic_a_brief.md",
+   "tab": "c2 (S599)",
+   "note": "DEPTH 4 / BALANCE 4 (docs/match32/critic_a_review.md): GO ON v STAND is not a decision while the answer is visible; MATCH33 waits for the cup players ratings"
+  },
+  "KICKFIGHT3": {
+   "agent": "claude-console",
+   "title": "Kicks round 3: Step in reads the height, so reading his kicks pays",
+   "status": "running",
+   "started": "2026-12-04T17:33+02:00",
+   "eta": "about 3 hours",
+   "branch": "kickfight3",
+   "worktree": "E:/FightCamp/wt/kickfight3",
+   "brief": "ops/research/TASK_KICKFIGHT3.md",
+   "tab": "c3 (S599)",
+   "note": "probe first on a scratch copy; ports to both homes only if the bars pass; the worker does not merge - Claude reviews and merges"
+  },
+  "RESOLVE1_CRIT": {
+   "agent": "claude-console",
+   "title": "Critic of the card-against-card beats (what happened, why, reading)",
+   "status": "running",
+   "started": "2026-12-04T17:40+02:00",
+   "eta": "about 10 min",
+   "brief": "docs/resolve1/critic_brief.md",
+   "tab": "c4 (S599)"
   }
  },
  "codex_budget": {

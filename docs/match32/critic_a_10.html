@@ -1,0 +1,103 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;color:#eef;background:
+radial-gradient(ellipse at 50% 30%,#3a3f55 0%,#1a1c26 55%,#0b0c12 100%)}
+.top{position:absolute;top:0;left:0;right:0;height:120px;display:flex;justify-content:space-between;padding:18px 40px;background:linear-gradient(#0b0d16,#0b0d1600)}
+.name{font-size:54px;font-weight:900;font-style:italic;letter-spacing:1px}
+.blue{color:#4aa3ff}.red{color:#ff4a4a;text-align:right}
+.sub{font-size:18px;color:#aab;letter-spacing:2px}
+.clock{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#111;border:2px solid #333;padding:8px 40px;text-align:center}
+.clock b{font-size:46px;color:#ffd23a;font-style:italic}.clock div{font-size:16px;color:#ccc;letter-spacing:3px}
+.ring{position:absolute;top:150px;left:330px;width:1260px;height:520px;border-radius:12px;background:
+linear-gradient(#20263a 0 20%,#2a3148 20% 22%,#20263a 22% 45%,#2a3148 45% 47%,#20263a 47% 70%,#cfd3dc 70% 100%);opacity:.55}
+.fig{position:absolute;bottom:420px;width:150px;height:300px;border-radius:70px 70px 20px 20px}
+.f1{left:760px;background:linear-gradient(#e8c9a8 0 45%,#2456c8 45% 75%,#3a2a20 75%)}
+.f2{left:1000px;background:linear-gradient(#7a4a2c 0 45%,#c82424 45% 75%,#444 75%)}
+.his{position:absolute;right:40px;top:170px;width:330px;background:#151826;border:2px solid #c82424;border-radius:8px;padding:16px}
+.his h3{font-size:16px;letter-spacing:3px;color:#ff7a7a;margin-bottom:10px}
+.ans{display:flex;gap:8px}.ans div{flex:1;background:#22263a;border-radius:6px;padding:10px 4px;text-align:center;font-weight:800;font-size:17px}
+.ans small{display:block;font-weight:400;font-size:12px;color:#99a}
+.his p{margin-top:10px;font-size:15px;color:#bbc}
+.load{position:absolute;right:40px;top:400px;width:330px;background:#151826;border:2px solid #555;border-radius:8px;padding:14px;font-size:15px;color:#bbc}
+.load b{color:#ffd23a;font-size:22px}
+.left{position:absolute;left:40px;top:170px;width:270px;background:#151826;border:2px solid #2456c8;border-radius:8px;padding:16px;font-size:15px;color:#bbc}
+.left h3{font-size:16px;letter-spacing:3px;color:#7ab8ff;margin-bottom:8px}
+.left .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #2a2e44}
+.left .row b{color:#fff}
+.prompt{position:absolute;left:0;right:0;top:672px;text-align:center;font-size:24px;letter-spacing:4px;font-weight:700}
+.prompt span{color:#ffd23a}
+/* load track */
+.track{position:absolute;left:130px;right:130px;top:722px;height:70px}
+.bar{position:absolute;left:0;right:0;top:26px;height:22px;background:#23263a;border-radius:4px;overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;width:58.3%;background:#3b7be0}
+.strain{position:absolute;left:58.3%;top:0;bottom:0;width:0}
+.zone{position:absolute;top:0;bottom:0}
+.z20{left:83.3%;width:8.33%;background:#2f6a3f}.z22{left:91.66%;width:8.0%;background:#3f8a4f}.z24{left:99.6%;width:.4%;background:#ffd23a}
+.tick{position:absolute;top:0;font-size:14px;color:#aab;transform:translateX(-50%)}
+.mark{position:absolute;top:52px;font-size:14px;transform:translateX(-50%);white-space:nowrap}
+.line{position:absolute;top:18px;height:38px;width:4px;background:#ff4a4a}
+.now{position:absolute;top:16px;height:42px;width:3px;background:#fff}
+.nowl{position:absolute;top:-4px;font-size:16px;font-weight:800;transform:translateX(-50%)}
+/* cards */
+.cards{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:22px}
+.card{width:250px;height:262px;background:#1b1e2e;border:3px solid #444;border-radius:10px;padding:12px;position:relative}
+.card h4{font-size:28px;font-style:italic;font-weight:900}
+.card .k{font-size:13px;letter-spacing:2px;color:#ffb347}
+.card .st{display:flex;justify-content:space-between;margin-top:10px;font-size:16px}
+.card .st b{font-size:22px}
+.card .go{position:absolute;left:12px;right:12px;bottom:12px;padding:8px;border-radius:6px;font-weight:800;font-size:17px;text-align:center}
+.safe{background:#1f4a2c;color:#9ef0b0}.risk{background:#4a3a1a;color:#ffd27a}.bad{background:#4a1a1a;color:#ff9a9a}
+.c-plan{border-color:#ffb347}
+.stand{width:300px;border-color:#3f8a4f;background:#16261c}
+.stand h4{color:#9ef0b0}
+.stand ul{list-style:none;margin-top:8px;font-size:16px}
+.stand li{padding:3px 0;color:#99a}.stand li.on{color:#fff;font-weight:700}
+.key{position:absolute;top:-14px;right:12px;background:#333;border-radius:4px;padding:2px 8px;font-size:14px}
+.ver{position:absolute;left:10px;top:4px;font-size:13px;color:#777}
+</style></head><body>
+<div class="ver">MATCH32 critic A - my 10/10 of the GO ON / STAND moment</div>
+<div class="top"><div><div class="name blue">SILK</div><div class="sub">OUT-FIGHTER · YOU LEAD</div></div>
+<div><div class="name red">IRON</div><div class="sub" style="text-align:right">PRESSURE FIGHTER</div></div></div>
+<div class="clock"><b>R2</b><div>EXCH 4 / 10</div></div>
+<div class="ring"></div><div class="fig f1"></div><div class="fig f2"></div>
+
+<div class="left"><h3>THIS COMBINATION</h3>
+<div class="row"><span>1 Jab</span><b style="color:#9ef0b0">LANDED · 3</b></div>
+<div class="row"><span>2 Cross</span><b style="color:#9ef0b0">LANDED · 6</b></div>
+<div class="row"><span>3 Hook (planned)</span><b>next</b></div>
+<div class="row"><span>strain from stopped</span><b>0</b></div>
+<div class="row"><span>load</span><b style="color:#ffd23a">14 / 24</b></div>
+</div>
+
+<div class="his"><h3>HIS LAST 3 ANSWERS</h3>
+<div class="ans"><div>SLIP<small>to a cross</small></div><div>SLIP<small>to a hook</small></div><div>BLOCK<small>to a body jab</small></div></div>
+<p>He saw: Jab, Cross, Hook. A swap or one more he has not seen - he meets it with his habit.</p></div>
+<div class="load">Iron sees on his hand: <b>SILK LOAD 14 / 24</b><br>a slip or step back that makes a punch miss: strain +5 · a block +3</div>
+
+<div class="prompt">GO ON OR STAND · <span>closer to the line, bigger reward</span> · stamina full: line 24</div>
+
+<div class="track">
+<div class="bar"><div class="fill"></div><div class="zone z20"></div><div class="zone z22"></div><div class="zone z24"></div></div>
+<div class="tick" style="left:0">0</div><div class="tick" style="left:33.3%">8</div><div class="tick" style="left:66.6%">16</div><div class="tick" style="left:83.3%">20</div><div class="tick" style="left:91.66%">22</div><div class="tick" style="left:100%">24</div>
+<div class="now" style="left:58.3%"></div><div class="nowl" style="left:58.3%;top:52px">NOW 14</div>
+<div class="line" style="left:calc(100% - 2px)"></div>
+<div class="mark" style="left:75%;color:#99a;top:52px;transform:translateX(-100%)">18: lead if one landed</div>
+<div class="mark" style="left:83.3%;color:#9ef0b0;top:52px">20: the lead</div>
+<div class="mark" style="left:91.66%;color:#9ef0b0;top:-22px">22: lead +10%</div>
+<div class="mark" style="left:100%;color:#ffd23a;top:72px;transform:translateX(-100%)">EXACTLY 24: lead +20% + see his first answer</div>
+</div>
+
+<div class="cards">
+<div class="card c-plan"><span class="key">SPACE</span><div class="k">GO ON · PLANNED · LOAD 8</div><h4>LEFT HOOK</h4>
+<div class="st"><span>hit <b>72%</b></span><span>dmg <b>6-11</b></span></div><div class="st"><span>crit <b>17%</b></span><span>-> <b>22</b></span></div>
+<div class="go risk">BUST 28% · he slips hooks</div></div>
+<div class="card"><div class="k">SWAP IN · UNSEEN · LOAD 6</div><h4>BODY CROSS</h4>
+<div class="st"><span>hit <b>80%</b></span><span>dmg <b>4-7</b></span></div><div class="st"><span>crit <b>12%</b></span><span>-> <b>20</b></span></div>
+<div class="go risk">BUST 15-40% · his habit</div></div>
+<div class="card"><div class="k">SWAP IN · UNSEEN · LOAD 10</div><h4>OVERHAND</h4>
+<div class="st"><span>hit <b>64%</b></span><span>dmg <b>8-14</b></span></div><div class="st"><span>crit <b>22%</b></span><span>-> <b>24</b></span></div>
+<div class="go bad">BUST 35-60% · exactly 24 if it lands</div></div>
+<div class="card stand"><span class="key">S</span><div class="k" style="color:#9ef0b0">STAND NOW · AT 14</div><h4>STAND</h4>
+<ul><li class="on">14: he leads next (two landed: score kept)</li><li>20: you keep the lead</li><li>22: lead +10%</li><li>24: lead +20% + his answer shown</li></ul></div>
+</div>
+</body></html>

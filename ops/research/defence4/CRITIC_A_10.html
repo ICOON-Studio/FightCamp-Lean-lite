@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;background:#15181d;font-family:Segoe UI,Arial,sans-serif;color:#e8e6e1;overflow:hidden;position:relative}
+.top{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;background:#1d2128;border-bottom:2px solid #2c323b}
+.top h1{font-size:24px;font-weight:600;letter-spacing:1px}.top .r{font-size:18px;color:#b9b4a8}
+.ring{position:absolute;left:36px;top:84px;width:1180px;height:470px;background:#2a2f37;border-radius:10px;border:2px solid #3a414c}
+.fig{position:absolute;bottom:30px;width:150px;height:340px;border-radius:75px 75px 18px 18px;background:#3e4652}
+.fa{left:360px}.fb{left:680px;background:#4b3f3f}
+.ring .lbl{position:absolute;top:14px;left:18px;font-size:16px;color:#8f97a3}
+.ring .cn{position:absolute;top:14px;right:18px;font-size:16px;color:#8f97a3}
+.combo{position:absolute;left:36px;top:570px;width:1180px;height:118px;display:flex;gap:16px;align-items:center}
+.combo .t{font-size:18px;color:#b9b4a8;width:200px;line-height:1.35}
+.card{width:180px;height:108px;border-radius:8px;background:#2f3540;border:2px solid #4b5462;padding:10px;font-size:17px}
+.card .z{font-size:14px;color:#9aa3b0;margin-top:6px}
+.card.h{background:repeating-linear-gradient(45deg,#272c35,#272c35 10px,#2c323c 10px,#2c323c 20px);color:#c9cdd4}
+.card.h .p{color:#e0c27a;font-size:15px;margin-top:4px}
+.row{position:absolute;left:36px;top:704px;width:1180px;height:350px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.btn{background:#232831;border:2px solid #3d4552;border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.45}
+.btn b{font-size:20px;display:block;margin-bottom:4px}
+.btn .s{font-size:17px;color:#e8e6e1}.btn .q{color:#e0c27a}.btn .w{color:#e07a6a;font-size:14px}.btn .g{color:#7fc98a}
+.btn .c{position:absolute}
+.badge{display:inline-block;background:#3a3020;border:1px solid #a88b4a;color:#e0c27a;border-radius:4px;padding:1px 6px;font-size:13px;margin-top:4px}
+.cost{float:right;font-size:14px;color:#7fc98a;border:1px solid #4d7a55;border-radius:4px;padding:0 6px}
+.side{position:absolute;left:1236px;top:84px;width:648px;height:970px;display:flex;flex-direction:column;gap:14px}
+.pn{background:#1f242b;border:2px solid #333a45;border-radius:10px;padding:14px 18px}
+.pn h2{font-size:18px;color:#b9b4a8;letter-spacing:1px;margin-bottom:8px;font-weight:600}
+.bar{display:flex;align-items:center;gap:10px;font-size:16px;margin:6px 0}
+.bar .k{width:250px;color:#c9cdd4}.bar .tr{flex:1;height:14px;background:#2c323c;border-radius:7px;position:relative}
+.bar .f{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:#6c8fb8}
+.bar .v{width:64px;text-align:right}
+.mark{position:absolute;top:-4px;bottom:-4px;width:3px;background:#e07a6a}
+.pips{display:flex;gap:8px;margin:6px 0}.pip{width:34px;height:14px;border-radius:3px;background:#2c323c;border:1px solid #4b5462}.pip.on{background:#8a6d3a;border-color:#c9a560}
+.note{font-size:14px;color:#8f97a3;margin-top:6px}
+.tally{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.tally div{background:#262b33;border-radius:6px;padding:8px 0;font-size:14px;color:#9aa3b0}.tally b{display:block;font-size:24px;color:#e8e6e1}
+</style></head><body>
+<div class="top"><h1>PUNCHER'S CHANCE &nbsp;·&nbsp; ROUND 2 &nbsp;·&nbsp; EXCHANGE 6 / 10</h1><div class="r">He leads. You answer. &nbsp; Stamina 6 &nbsp;·&nbsp; Ring: him +1</div></div>
+<div class="ring"><div class="lbl">Mid range</div><div class="cn">score this round: 7 - 6</div><div class="fig fa"></div><div class="fig fb"></div></div>
+<div class="combo"><div class="t">His combination<br>1 shown · 2 hidden</div>
+ <div class="card">Jab<div class="z">head · light</div></div>
+ <div class="card h">? card 2<div class="p">62% head (his habit)</div><div class="z">medium or heavy</div></div>
+ <div class="card h">? card 3<div class="p">71% heavy · 58% body</div><div class="z">his last card</div></div>
+</div>
+<div class="row">
+ <div class="btn"><b>HIGH <span class="cost">1</span></b><span class="s">stops 82 / <span class="q">? 51</span> / <span class="q">? 34</span></span><br><span class="badge">counter, ends his combination</span><br>hidden card read right: medium counter + the lead<br><span class="w">wrong: body open · a faked head bites -15</span></div>
+ <div class="btn"><b>LOW <span class="cost">1</span></b><span class="s">stops 0 / <span class="q">? 31</span> / <span class="q">? 48</span></span><br><span class="badge">counter, ends his combination</span><br>also checks a leg kick (kick deck)<br><span class="w">wrong: head open · a faked body bites -15</span></div>
+ <div class="btn"><b>COVER <span class="cost">2</span></b><span class="s">stops 67 / 57 / 47</span><br>never bitten by a feint, never counters<br><span class="w">each heavy card it stops: -1 stamina</span><br><span class="w">+1 ring to him · he sees your cover share</span></div>
+ <div class="btn"><b>SLIP <span class="cost">1</span></b><span class="s">straights: 78 / <span class="q">? 40</span> / <span class="q">? 22</span></span><br><span class="badge">counter window</span><br><span class="w">wrong: hooks land · a faked straight bites</span></div>
+ <div class="btn"><b>ROLL <span class="cost">1</span></b><span class="s">hooks: 0 / <span class="q">? 38</span> / <span class="q">? 45</span></span><br><span class="badge">counter window</span><br><span class="w">wrong: straights land · a faked hook bites</span></div>
+ <div class="btn"><b>STEP BACK <span class="cost">1</span></b><span class="s">out of reach of 1 / 2 / 3 at Long</span><br><span class="w">+1 ring to him (same price as COVER)</span></div>
+ <div class="btn"><b>TRADE <span class="cost">1-3</span></b><span class="s">your Cross: 58% hit, lands first 44%</span><br>ends his combination if first<br><span class="w">wrong: you eat card 2 open</span></div>
+ <div class="btn"><b>CLINCH · TAKE IT</b><span class="s">clinch 2 · take it 0</span><br>take it saves stamina<br><span class="w">holds: warning 1 of 3</span></div>
+</div>
+<div class="side">
+ <div class="pn"><h2>HIS HABITS - THIS FIGHT (the read panel)</h2>
+  <div class="bar"><span class="k">after his jab: head next</span><span class="tr"><span class="f" style="width:62%"></span></span><span class="v">62%</span></div>
+  <div class="bar"><span class="k">heavy last card</span><span class="tr"><span class="f" style="width:71%"></span></span><span class="v">71%</span></div>
+  <div class="bar"><span class="k">feints on card 1</span><span class="tr"><span class="f" style="width:18%"></span></span><span class="v">18%</span></div>
+  <div class="bar"><span class="k">feints on card 2</span><span class="tr"><span class="f" style="width:9%"></span></span><span class="v">9%</span></div>
+  <div class="note">from 11 of his combinations this fight · feeds the ? numbers on the buttons</div></div>
+ <div class="pn"><h2>HIS READ OF YOU</h2>
+  <div class="bar"><span class="k">you covered his combinations</span><span class="tr"><span class="f" style="width:55%;background:#b8956c"></span><span class="mark" style="left:60%"></span></span><span class="v">55%</span></div>
+  <div class="note">at 60% this round his heavy last card breaks through COVER (+10 crit). One more COVER crosses the line.</div>
+  <div class="pips"><div class="pip on"></div><div class="pip on"></div><div class="pip on"></div><div class="pip"></div><div class="pip"></div></div>
+  <div class="note">COVER wear this round: 3 heavy cards eaten = 3 stamina. Tired at 3: block and slip -5.</div></div>
+ <div class="pn"><h2>RING CONTROL</h2>
+  <div class="bar"><span class="k">him</span><span class="tr"><span class="f" style="width:60%;background:#b07a6a"></span></span><span class="v">+3</span></div>
+  <div class="bar"><span class="k">from your covers</span><span class="tr"><span class="f" style="width:40%;background:#b07a6a"></span></span><span class="v">+2</span></div>
+  <div class="note">a round within 1 point goes to ring control</div></div>
+ <div class="pn"><h2>YOUR READS - CORNER TALLY</h2>
+  <div class="tally"><div><b>4</b>hidden reads right</div><div><b>2</b>counters off them</div><div><b>3</b>covers</div><div><b>1</b>feint bit you</div></div></div>
+ <div class="pn"><h2>THE BARS THIS PAGE IS BUILT TO</h2>
+  <div class="note" style="font-size:15px;color:#c9cdd4;line-height:1.6">perfect read (sees hidden cards) v the best hedge: 70+<br>panel reader v the best hedge: 58+<br>every habit stopped in 15-35% of its losses<br>block-the-shown 35-45 · one-zone habits within 10 pts</div></div>
+</div>
+</body></html>
