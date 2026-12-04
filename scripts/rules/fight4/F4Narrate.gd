@@ -175,7 +175,7 @@ static func next_of(N: Dictionary, ld, P: Array) -> String:
 	if W.jt(N.TUNE.get("exch")) and W.has(ld, "x") and ld.x >= N.TUNE.exch:
 		return "Next: the bell"
 	var r: String = lead_reason(N, ld, P)
-	return ("Next: you attack" if W.me(N, ld.lead) else "Next: %s attacks" % N.names[ld.lead]) + (" - " + r if r != "" else "")
+	return ("Next: you lead" if W.me(N, ld.lead) else "Next: %s leads" % N.names[ld.lead]) + (" - " + r if r != "" else "")
 
 
 ## ONE LINE as it plays: only the big beats (knockdown, crit, guard break, a feint that bit). { k, text, key, icon, big, voice } or null
@@ -225,7 +225,7 @@ static func on_partial(N: Dictionary, L: Array) -> Dictionary:
 	elif lp != null and int(lp.k) != A:
 		text = "%s %s" % [W.tk(lp.k, W.Who(N, lp.k).to_upper()), W.vb(N, lp.k, "counter", "counters") if ct else W.vb(N, lp.k, "fire back", "fires back")]
 	else:
-		text = "%s %s" % [W.tk(A, W.Who(N, A).to_upper()), W.vb(N, A, "attack", "attacks")]
+		text = "%s %s" % [W.tk(A, W.Who(N, A).to_upper()), W.vb(N, A, "lead", "leads")]
 	return {"k": A, "last": N.last if W.jt(N.last) else "", "why": Nc.hurt_why(N, L.back() if not L.is_empty() else null), "text": text, "chain": chain_of(N, L), "icon": b.icon if b != null else "hit"}
 
 
@@ -349,4 +349,4 @@ static func begin(S: Dictionary, e: Dictionary, side: int) -> Dictionary:
 		k = int(e.v.lead)
 	elif W.has(e, "k"):
 		k = int(e.k)
-	return {"n": e.get("x"), "k": k, "last": N.last if W.jt(N.last) else "", "text": "%s %s" % [W.tk(k, W.Who(N, k).to_upper()), W.vb(N, k, "attack", "attacks")], "chain": ""}
+	return {"n": e.get("x"), "k": k, "last": N.last if W.jt(N.last) else "", "text": "%s %s" % [W.tk(k, W.Who(N, k).to_upper()), W.vb(N, k, "lead", "leads")], "chain": ""}

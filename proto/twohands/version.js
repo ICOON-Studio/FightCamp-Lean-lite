@@ -4,6 +4,16 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.33', date: '2026-12-04', items: [
+    'The commentary booth has ONE home now, top right under his picks: the result headline and a Why line, always there. Hover it for the whole play-by-play (the big punch, every punch, NEXT, the tag); H or the HISTORY button for every exchange. It never jumps sides and hides while CRIT! shows.',
+    'CRIT! has its own spot on the left edge. The ringside call keeps the words (IRON HITS YOU WITH THE CROSS) but the NUMBER is the biggest thing in it; his call stands under the booth on the right.',
+    'The lead change is a solid flat punch shape in the leader colour, behind the men; the coloured outline round the leader is gone, a flat ring under his boots marks him. Narrator says LEADS: NEXT: IRON LEADS.',
+    'One-row hand: every card the same size, a small HEAD / BODY tag on each, no second row. Tiles show the result word big. The verdict names the man: IRON MADE YOU MISS AND COUNTERED.',
+    'No glow left: flat top-bar figures, a hard red frame when hurt (no haze), no crit burst near the men, the warning band at the foot of the ring instead of across it.',
+  ] },
+  { v: '0.597.32', date: '2026-12-04', items: [
+    'Card game rules test page (fight4_match.html?v=B2, MATCH32): after each of your punches you choose GO ON or STAND - every card shows its bust chance (BUST 42% - blocked 27), STAND at 20 to 24 keeps the lead and adds 12% to your next opener.',
+  ] },
   { v: '0.597.31', date: '2026-12-04', items: [
     'Cards: the small figure in the corner of every card is our muscle holo again (the real body picture), not the drawn tube figure. The part a punch hits lights red on it (chin, side of the head, top of the head, body, ribs, legs), a hook or uppercut still shows its short arrow, a block lights what it covers white, steps light the legs green. Same in the .exe.',
   ] },

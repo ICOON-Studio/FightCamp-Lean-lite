@@ -67,7 +67,7 @@ func build() -> void:
 			var g = Gauge.new()
 			add_child(g)
 			g.setup(["STAMINA", "GUARD"][i], [Kit.GOLD, Kit.GRN][i])
-			g.position = Vector2(x0 + (_text_x(k) + i * GAUGE_STEP if k == 0 else PW - TEXT_IN - Gauge.W - (1 - i) * GAUGE_STEP), Kit.PLATE_L.position.y + 76.0)
+			g.position = Vector2(x0 + (_text_x(k) + i * GAUGE_STEP if k == 0 else PW - TEXT_IN - Gauge.W - (1 - i) * GAUGE_STEP), Kit.PLATE_L.position.y + 78.0)
 			gauges[k].append(g)
 	range_box = _layer()
 	beats = _layer()
@@ -151,12 +151,12 @@ func crit_slab(k: int, words: String, pace: float = 1.0) -> void:
 	_clear(slam)
 	if pace <= 0.0:
 		return
-	var right := k == 1
+	var right := false   # HUDC6 (critic 5 item 3): its own fixed spot - the left edge, y 300-480, whoever landed it (the strip says who)
 	var box := Control.new()
 	box.name = "Crit"
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.size = Vector2(470, 190)
-	box.position = Vector2(1920.0 - 470.0 if right else 0.0, 300)   # from his edge, never past it
+	box.size = Vector2(470, 180)
+	box.position = Vector2(0.0, 300)
 	box.pivot_offset = Vector2(470.0 if right else 0.0, 95)
 	box.scale = Vector2(0.15, 1.0)
 	slam.add_child(box)
@@ -167,8 +167,8 @@ func crit_slab(k: int, words: String, pace: float = 1.0) -> void:
 	Kit.put(strip, Kit.say(str(who[k]) + " - " + words), 30, Kit.ME if k == 0 else Kit.HIM, Rect2(30, 0, 370, 50), HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT, "arcade")
 	var tw := box.create_tween()
 	tw.tween_property(box, "scale", Vector2.ONE, 0.09).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_interval(0.9 * maxf(pace, 0.4))
-	tw.tween_property(box, "modulate:a", 0.0, 0.3)
+	tw.tween_interval(0.6 * maxf(pace, 0.4))
+	tw.tween_property(box, "modulate:a", 0.0, 0.1)   # 0.7 s in all; the booth hides while it shows
 	tw.tween_callback(box.queue_free)
 
 
@@ -177,95 +177,17 @@ func crit_word(k: int) -> String:
 	return Kit.say("YOUR CRIT" if str(who[k]) == "YOU" else str(who[k]) + "'S CRIT")
 
 
-## HUDC2 (item 1, frame b "2 HITS -19 HEAD"; his S597 "appear on either side"): after an exchange each man who landed gets his
-## replay words big and slanted on HIS side, never over a fighter (REPLAY_KEEP_OUT); the ribbon says what comes next, "NEXT: YOUR
-## LEAD" / "NEXT: IRON LEADS" (HUDC5: LEADS, never ATTACKS). Cleared by the next state.
-const REPLAY_W := 500.0
-const REPLAY_Y := 286.0
+## HUDC2 (item 1, frame b "2 HITS -19 HEAD"): after an exchange each man who landed gets his ringside call on HIS side, never over
+## a fighter (REPLAY_KEEP_OUT); the ribbon says what comes next, "NEXT: YOUR LEAD" / "NEXT: IRON LEADS". HUDC6: drawn by
+## Fight4HudCall (the number is the biggest thing in it; the right one stands under the booth's card).
+const REPLAY_W := 520.0
+const REPLAY_Y := 300.0
+const REPLAY_Y_R := 452.0          # HUDC6: under the booth's card (Fight4Booth y 300-440)
 const REPLAY_KEEP_OUT := Rect2(640, 250, 640, 560)
-static var _dmg_re: RegEx = null
 
 
 func replay(scr) -> void:
-	_clear(rep)
-	replays = []
-	if str(scr.state) != "continue":
-		return
-	var G: Dictionary = scr.G
-	if not G.over and flash != null:
-		var nk := int(scr.V.lead)
-		var nw := "NEXT: YOUR LEAD" if str(who[nk]) == "YOU" else "NEXT: %s LEADS" % str(who[nk])
-		flash.text = Kit.say(nw)
-		var tab: Control = flash.get_parent()
-		tab.add_theme_stylebox_override("panel", Kit.slab_style(Kit.ME if nk == 0 else Kit.HIM))
-		flash.add_theme_color_override("font_color", Color.WHITE)
-	if _dmg_re == null:
-		_dmg_re = RegEx.create_from_string("-\\d+\\s*(HEAD|BODY|head|body)")
-	var bs: int = scr.panels.booth_side() if scr.get("panels") != null and scr.panels.has_method("booth_side") else -1
-	var used := {}   # NARREXE1: the booth holds its edge - a man's replay words on it go to the other edge, under the other man's
-	for k in [0, 1]:
-		var took: Array = _tk[1 - k]   # what k's punches took from the other man
-		var hits := 0
-		var names: Array = []   # S597: the landed punches, for the ringside call
-		var crit := false
-		for c in lane_data.get("cols", []):
-			for x in (c as Dictionary).get("me" if k == 0 else "he", []):
-				var t := "%s %s %s" % [str(x.get("stamp", "")), str(x.get("flag", "")), str(x.get("sub", ""))]
-				if _dmg_re.search(t) != null and not str(x.get("cls", "")).contains(" df"):
-					hits += 1
-					names.append(str(x.get("title", "")))
-					crit = crit or t.contains("CRIT")
-		var dmg := int(took[0]) + int(took[1])
-		if dmg <= 0:
-			continue
-		hits = maxi(1, hits)
-		var parts: Array = []
-		if int(took[0]) > 0:
-			parts.append("-%d HEAD" % int(took[0]))
-		if int(took[1]) > 0:
-			parts.append("-%d BODY" % int(took[1]))
-		var right: bool = (k == 1) != (k == bs)
-		var col: Color = Kit.ME if k == 0 else Kit.HIM
-		var box := Control.new()
-		box.name = "Replay%d" % k
-		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		box.size = Vector2(REPLAY_W, 230)
-		box.position = Vector2(1920.0 - 70.0 - REPLAY_W if right else 36.0, REPLAY_Y + (236.0 if used.has(right) else 0.0))
-		used[right] = true
-		rep.add_child(box)
-		var al := HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT
-		# a dark slanted slab behind, fading out toward the middle: the words read over the corner post and the crowd
-		var g := Gradient.new()
-		g.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
-		g.colors = PackedColorArray([Color(0.02, 0.03, 0.05, 0.82), Color(0.02, 0.03, 0.05, 0.6), Color(0.02, 0.03, 0.05, 0.0)])
-		var gt := GradientTexture2D.new()
-		gt.gradient = g
-		gt.width = 64
-		gt.height = 4
-		gt.fill_from = Vector2(1.0, 0.5) if right else Vector2(0.0, 0.5)
-		gt.fill_to = Vector2(0.0, 0.5) if right else Vector2(1.0, 0.5)
-		var back := TextureRect.new()
-		back.texture = gt
-		back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		back.stretch_mode = TextureRect.STRETCH_SCALE
-		back.size = Vector2(REPLAY_W + (60.0 if right else 46.0), 226)
-		back.position = Vector2(-20.0 if right else -36.0, -4)   # HUDC5 item 10: from the screen's edge (x 0), never past it
-		back.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		box.add_child(back)
-		var cr: Array = Call.rows(str(who[k]), names, int(took[0]), int(took[1]), crit)   # S597 owner: "like a speaker would say it"
-		Kit.outline(Kit.put(box, Kit.say(cr[0]), 40, col, Rect2(0, 0, REPLAY_W, 46), al, "arcade")).add_theme_constant_override("outline_size", 8)
-		var fs := Call.fit(cr[1], REPLAY_W, 96, 46)
-		Kit.outline(Kit.put(box, cr[1], fs, col, Rect2(0, 44, REPLAY_W, 104), al, "arcade")).add_theme_constant_override("outline_size", 12)
-		Kit.outline(Kit.put(box, cr[2], Call.fit(cr[2], REPLAY_W, 62, 40), Color.WHITE, Rect2(0, 146, REPLAY_W, 70), al, "arcade")).add_theme_constant_override("outline_size", 10)
-		for l in box.get_children():
-			if l is Label:
-				(l as Label).clip_text = false   # the lean overhangs the box
-		replays.append([k, hits, "  ".join(parts)])
-		var dx := 60.0 if right else -60.0
-		box.set_meta("at", box.position)   # where it settles (tests)
-		box.position.x += dx
-		var tw := box.create_tween()   # slides in from his edge, readable from the first frame
-		tw.tween_property(box, "position:x", box.position.x - dx, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	preload("res://scripts/ui/fight4/Fight4HudCall.gd").draw(self, scr)
 
 
 ## HUDC4 (critic 3 item 11: "put the result panel there from the first beat ('THE EXCHANGE SO FAR - IRON 1 HIT, -26 HEAD') so
@@ -339,7 +261,8 @@ func _plate(k: int, scr) -> void:
 	nm.mouse_filter = Control.MOUSE_FILTER_PASS
 	var a: Dictionary = f.a
 	Kit.help(nm, "# %s - %s\nPOWER|%s\nSPEED|%s\nTIMING|%s\nDEFENCE|%s\nCHIN|%s\nCARDIO|%s" % [f.n, STYLE_N[f.style], a.power, a.speed, a.timing, a.defence, a.chin, a.cardio], "down", p)
-	Kit.put(p, (STYLE_N[f.style] + (" - you" if k == 0 and not preload("res://scripts/ui/fight4/Fight4Watch.gd").on else "")).to_upper(), 14, Kit.DIM, Rect2(tx + (0.0 if right else 4.0), 58, tw - 4.0, 20), al)
+	# HUDC6 (critic 5 item 10): the role line at 15 px in its own row (y 54-72), the gauges' row starts under it (y 78) - no label touches another
+	Kit.put(p, (STYLE_N[f.style] + (" - you" if k == 0 and not preload("res://scripts/ui/fight4/Fight4Watch.gd").on else "")).to_upper(), 15, Kit.CAP, Rect2(tx + (0.0 if right else 4.0), 54, tw - 4.0, 18), al)
 	# HOLOHUD1 (owner Q-S294-367): no bars - the numbers sit on the holo's head and body, the parts glow by what is left
 	holos[k].show_numbers(s[0], f.headMax, s[1], f.bodyMax, float(T.hurt), head_tip(T, f, s[0], k), body_tip(T, f, s[1]))
 	gauges[k][0].show_value(float(s[2]), float(f.stMax), float(T.tired), Help.stamina_tip(G, k, s))

@@ -1,0 +1,159 @@
+=== variant B2 | line 25, strain +4, band 2, carry +12% / st per 0, bust price 1, bonus 20%
+R1.1 Silk plans: Body Jab 5, Cross 7, Stiff Jab 4
+    after 1 (load 5 + 4 strain / 25): GO Cross bust 0% | swap Jab bust 0% | swap Check Hook bust 0% | swap Body Cross bust 0% | STAND
+      -> GO Check Hook
+    Silk goes on: Check Hook
+    after 2 (load 13 + 4 strain / 25): GO Stiff Jab bust 0% | swap Jab bust 0% | swap Cross bust 20% | swap Body Cross bust 90% | STAND
+      -> GO Stiff Jab
+    Silk has the lead (a clean punch landed)
+R1.2 Silk plans: Body Cross 8, Cross 7, Body Jab 5, Stiff Jab 4
+    after 1 (load 8 + 4 strain / 25): GO Cross bust 0% | swap Jab bust 0% | swap Check Hook bust 0% | STAND
+      -> GO Check Hook
+    Silk goes on: Check Hook
+    after 2 (load 16 + 4 strain / 25): GO Body Jab bust 89% | swap Jab bust 10% | swap Cross bust 100% | STAND
+      -> STAND
+    Silk STANDS at 20 / 25
+    Silk has the lead (a clean punch landed)
+R1.3 Silk plans: Body Jab 5, Cross 7, Jab 4, Check Hook 8
+    Iron counters
+    Iron has the lead (made him miss and countered)
+R1.4 Iron plans: Cross 7, Jab 4, Overhand 9
+    Silk counters
+    Silk has the lead (made him miss and countered)
+R1.5 Silk plans: Body Cross 8, Stiff Jab 4, Cross 7, Jab 4, Left Hook 8
+    after 1 (load 8 / 25): GO Stiff Jab bust 0% | swap Body Jab bust 0% | swap Check Hook bust 0% | STAND
+      -> GO Check Hook
+    Silk goes on: Check Hook
+    Silk has the lead (a clean punch landed)
+R1.6 Silk plans: Body Cross 8, Check Hook 8, Jab 4, Left Hook 8, Cross 7
+    Silk's Body Cross: CRIT (rolled 22 under crit 27% (+10 Body Cross, +6 Timing, -4 his Chin, +15 he is punching) - 7 to the body)
+    after 1 (load 8 / 25): GO Check Hook bust 0% | swap Body Jab bust 0% | swap Stiff Jab bust 0% | STAND
+      -> GO Check Hook
+    after 2 (load 16 / 25): GO Jab bust 0% | swap Body Jab bust 0% | swap Stiff Jab bust 0% | STAND
+      -> GO Stiff Jab
+    Silk goes on: Stiff Jab
+    after 3 (load 20 + 4 strain / 25): GO Left Hook bust 100% | STAND
+      -> STAND
+    Silk STANDS at 24 / 25
+    Silk has the lead (the critical hit)
+R1.7 Silk plans: Body Jab 5, Check Hook 8, Body Cross 8, Left Hook 8
+    after 1 (load 5 / 25): GO Check Hook bust 0% | swap Jab bust 0% | swap Cross bust 0% | swap Stiff Jab bust 0% | STAND
+      -> GO Check Hook
+    Silk has the lead (a clean punch landed)
+R1.8 Silk plans: Check Hook 8, Body Cross 8, Left Hook 8, Jab 4, Cross 7
+    Iron counters
+    Iron has the lead (made him miss and countered)
+R1.9 Iron plans: Overhand 9, Jab 4, Left Hook 8, Left Body Hook 9
+    after 1 (load 9 + 4 strain / 25): GO Jab bust 0% | swap Body Jab bust 0% | swap Cross bust 0% | swap Uppercut bust 0% | STAND
+      -> GO Uppercut
+    Iron goes on: Uppercut
+    after 2 (load 17 + 4 strain / 25): GO Left Hook bust 100% | swap Jab bust 32% | swap Body Jab bust 100% | swap Cross bust 100% | STAND
+      -> GO Left Hook
+    Iron's Left Hook: CRIT (rolled 21 under crit 28% (+15 Left Hook, -2 his Chin, +15 he is punching) - 21 to the head - Silk's head is HURT)
+    Iron BUSTS: 25 + 4 strain = 29, over 25 - the combination stops, he leads and may counter
+    Silk counters
+    Silk has the lead (he went over the line)
+R1.10 Silk plans: Body Jab 5, Check Hook 8, Left Hook 8, Body Cross 8, Jab 4
+    Iron counters
+    Iron has the lead (made him miss and countered)
+    END OF ROUND 1: Silk 10-9 on ring generalship (points 15 v 14 | ring 1-0 | aggression 7-2) - cards 10-9
+R2.1 Iron plans: Left Hook 8, Jab 4, Uppercut 8
+    Iron's Left Hook: CRIT (rolled 11 under crit 38% (+15 Left Hook, -2 his Chin, +10 he is hurt, +15 he is punching) - 19 to the head)
+    after 1 (load 8 / 25): GO Jab bust 0% | STAND
+      -> STAND
+    Iron STANDS at 8 / 25
+    Iron has the lead (the critical hit)
+R2.2 Iron plans: Jab 4, Left Hook 8, Cross 7, Overhand 9
+    after 1 (load 4 + 4 strain / 25): GO Left Hook bust 0% | STAND
+      -> STAND
+    Iron STANDS at 8 / 25
+    Silk has the lead (every punch was stopped)
+R2.3 Silk plans: Stiff Jab 4, Check Hook 8, Body Cross 8, Cross 7
+    after 1 (load 4 + 4 strain / 25): GO Check Hook bust 0% | swap Jab bust 0% | swap Body Jab bust 0% | swap Left Hook bust 0% | STAND
+      -> GO Left Hook
+    Silk goes on: Left Hook
+    after 2 (load 12 + 8 strain / 25): GO Body Cross bust 100% | STAND
+      -> STAND
+    Silk STANDS at 20 / 25
+    Iron has the lead (every punch was stopped)
+R2.4 Iron plans: Uppercut 8, Left Hook 8, Body Jab 5, Overhand 9
+    after 1 (load 8 + 4 strain / 25): GO Left Hook bust 0% | swap Jab bust 0% | swap Cross bust 0% | STAND
+      -> GO Cross
+    Iron goes on: Cross
+    Iron's Cross: CRIT (rolled 24 under crit 28% (+10 Cross, -2 his Chin, +10 at full reach, +10 he is hurt) - 15 to the head)
+    KNOCKDOWN: a crit on a hurt head - Silk is down (his chin 72%: rolled 96)
+    Iron has the lead (the knockdown)
+R2.5 Iron plans: Cross 7, Overhand 9
+    after 1 (load 7 + 4 strain / 25): GO Overhand bust 0% | swap Jab bust 0% | swap Body Jab bust 0% | swap Left Hook bust 0% | swap Uppercut bust 0% | swap Left Body Hook bust 0% | STAND
+      -> GO Overhand
+    Iron has the lead (a clean punch landed)
+R2.6 Iron plans: Body Jab 5
+    Iron's Body Jab: CRIT (rolled 21 under crit 48% (+5 Body Jab, -2 his Chin, +15 he is punching, +30 body work) - 5 to the body - it takes 3 stamina)
+    Silk's Left Hook: CRIT (rolled 20 under crit 27% (+15 Left Hook, +6 Timing, -4 his Chin, +10 he has no stamina) - 12 to the head)
+    Silk has the lead (the critical hit)
+R2.7 Silk plans: Body Cross 8, Left Hook 8, Check Hook 8, Body Jab 5, Stiff Jab 4
+    Silk's Body Cross was a FEINT: Iron's slip goes on empty air
+    Silk's Left Hook: CRIT (rolled 16 under crit 37% (+15 Left Hook, +6 Timing, -4 his Chin, +10 he has no stamina, +10 he moved into it) - 18 to the head (he moved into it: +2))
+    after 1 (load 8 / 25): GO Check Hook bust 0% | swap Jab bust 0% | swap Cross bust 0% | STAND
+      -> GO Check Hook
+    Silk's Check Hook: CRIT (rolled 11 under crit 37% (+15 Check Hook, +6 Timing, -4 his Chin, +10 he has no stamina, +10 he moved into it) - 16 to the head (he moved into it: +2) - Iron's head is HURT)
+    after 2 (load 16 / 25): GO Body Jab bust 0% | swap Jab bust 0% | swap Cross bust 57% | STAND
+      -> GO Jab
+    Silk goes on: Jab
+    after 3 (load 20 / 25): GO Stiff Jab bust 54% | swap Body Jab bust 51% | swap Cross bust 100% | STAND
+      -> STAND
+    Silk STANDS at 20 / 25
+    Silk has the lead (the critical hit)
+R2.8 Silk plans: Cross 7, Left Hook 8, Stiff Jab 4, Body Jab 5
+    after 1 (load 7 + 4 strain / 25): GO Left Hook bust 0% | swap Jab bust 0% | swap Check Hook bust 0% | swap Body Cross bust 0% | STAND
+      -> GO Body Cross
+    Silk goes on: Body Cross
+    after 2 (load 15 + 4 strain / 25): GO Stiff Jab bust 91% | swap Jab bust 90% | swap Left Hook bust 100% | swap Check Hook bust 100% | STAND
+      -> STAND
+    Silk STANDS at 19 / 25
+    Silk has the lead (a clean punch landed)
+R2.9 Silk plans: Left Hook 8, Stiff Jab 4, Body Jab 5
+    after 1 (load 8 + 4 strain / 25): GO Stiff Jab bust 0% | swap Jab bust 0% | swap Cross bust 0% | swap Check Hook bust 0% | swap Body Cross bust 0% | STAND
+      -> GO Body Cross
+    Silk goes on: Body Cross
+    after 2 (load 16 + 8 strain / 25): GO Body Jab bust 100% | swap Jab bust 100% | swap Cross bust 100% | swap Stiff Jab bust 100% | swap Check Hook bust 100% | STAND
+      -> GO Body Jab
+    Silk BUSTS: 21 + 12 strain = 33, over 25 - the combination stops, he leads and may counter
+    Iron has the lead (every punch was stopped)
+R2.10 Iron plans: Body Jab 5
+    Silk's Left Hook: CRIT (rolled 26 under crit 37% (+15 Left Hook, +6 Timing, -4 his Chin, +10 he is hurt, +10 he has no stamina) - 12 to the head)
+    Silk has the lead (the critical hit)
+    END OF ROUND 2: Iron 10-8 on the knockdown (points 15 v 11 | ring 0-2 | aggression 4-4) - cards 18-19
+R3.1 Silk plans: Body Cross 8, Jab 4, Body Jab 5, Stiff Jab 4
+    after 1 (load 4 + 4 strain / 25): GO Body Jab bust 0% | swap Cross bust 0% | STAND
+      -> GO Body Jab
+    after 2 (load 9 + 4 strain / 25): GO Stiff Jab bust 0% | swap Cross bust 0% | STAND
+      -> GO Cross
+    Silk goes on: Cross
+    Silk has the lead (a clean punch landed)
+R3.2 Silk plans: Body Jab 5, Jab 4, Cross 7
+    Silk's Body Jab: CRIT (rolled 12 under crit 22% (+5 Body Jab, +6 Timing, -4 his Chin, +15 he is punching) - 3 to the body)
+    after 1 (load 5 / 25): GO Jab bust 0% | swap Stiff Jab bust 0% | swap Check Hook bust 0% | swap Body Cross bust 0% | STAND
+      -> GO Check Hook
+    Silk goes on: Check Hook
+    Silk's Check Hook: CRIT (rolled 26 under crit 52% (+15 Check Hook, +6 Timing, -4 his Chin, +10 after the body punch, +10 he is hurt, +15 he is punching) - 12 to the head)
+    after 2 (load 13 / 25): GO Cross bust 0% | swap Jab bust 0% | swap Stiff Jab bust 0% | swap Body Cross bust 0% | STAND
+      -> GO Cross
+    Silk has the lead (the critical hit)
+R3.3 Silk plans: Body Jab 5, Stiff Jab 4, Jab 4
+    Iron has the lead (he made him miss)
+R3.4 Iron plans: Uppercut 8, Overhand 9
+    Silk counters
+    Silk's Stiff Jab: CRIT (rolled 19 under crit 32% (+5 Stiff Jab, +6 Timing, -4 his Chin, +15 counter, +10 he is hurt) - 5 to the head - pushed back to Mid)
+    Silk has the lead (the critical hit)
+R3.5 Silk plans: Jab 4, Stiff Jab 4
+    Iron has the lead (every punch was stopped)
+R3.6 Iron plans: Jab 4, Body Jab 5, Cross 7
+    Silk has the lead (his jab won it)
+R3.7 Silk plans: Stiff Jab 4
+    Iron counters
+    Iron's Left Hook: CRIT (rolled 10 under crit 39% (+15 Left Hook, -2 his Chin, +15 counter, +10 he is hurt, +10 he has no stamina) - 19 to the head)
+    Iron wins by knockout
+  -> Iron wins by knockout
+TRIAL 6 bouts: combos 156 | busts 5.8% | stands 32.7% (slot 1 9.0%, 2 17.3%, 3 6.4%, 4 0.0%) | in the band 0.6% | go on 46, swaps 59, adds 0 | kd a bout 0.67 | early 3/6
+MATCH32_TRIAL_DONE

@@ -3,6 +3,7 @@
    a beat), his picks so far, the cooling-down pile, and the RINGSIDE line. fight4.html imports it; nothing here runs a rule. */
 import { CARDS } from './core/fight4_rules.mjs';
 import { faceRow, injectCardFace, shortLine } from './cardface.js';
+import { verdict } from './f4_hudc6.js';   /* HUDC6: the verdict line names the man */
 import { holoFig } from './f4_holo.js';   /* HOLOFIX1: our holo picture */
 /* CARDFACE2 (S597, his marks 2026-12-03-10): every picture card shows the small holo body in place of its kind line (a punch: where
    it hits, its power as the colour; a defence: what it covers) and the game fonts (.cf on the page: Bebas Neue names and numbers). */
@@ -107,7 +108,7 @@ export function lanesHTML(T, X) {
     if (t.fe) { const e = t.fe, L = rowOf(e.k), O = rowOf(1 - e.k), c = CARDS[e.id], c0 = col(), mine = e.k === ME; if (e.bit) bite = 1 - e.k;   /* S594 (FEINTCRIT1-A 3): show the bite where it lands */
       c0[L] = card(`${L} fe`, `<em>FEINT</em>${c.n}`, 'shown, not thrown', 'FEINT', `costs ${TUNE.feintCost}`, 0, `A feint: the ${c.n} was shown and not thrown.`, zt(c.zone), 'feint');
       c0[O] = card(`${O} df ${e.bit ? (mine ? 'good' : 'bad') : mine ? 'bad' : 'good'}`, e.bit ? 'Bit' : 'Held', e.bit ? 'slip / roll on empty air' : 'did not bite', e.bit ? 'BIT' : 'NO BITE', e.bit ? `slip -${TUNE.feintPen}% on the rest` : '', 0, ''); continue; }
-    if (t.nt || t.p) for (const x of t.p ? t.pre : [t.nt]) { const m = / answers: (.*)$/.exec(x.t); if (m && x.k != null) ans[x.k] = m[1].replace(/^Trade, .*/, 'Trade'); }
+    if (t.nt || t.p) for (const x of t.p ? t.pre : [t.nt]) { const m = / answers: (.*)$/.exec(x.t); if (m && x.k != null) ans[x.k] = m[1].replace(/^Trade, .*/, 'Trade'); else if (x.k != null && / covers up$/.test(x.t || '')) ans[x.k] = 'Cover up'; }   /* HUDC6 (critic 5 fault 7): the react card replaces the first pick - the tile says what the booth says */
     if (t.p) { const e = t.p, mine = e.k === ME, on = exOn === e, land = e.res === 'hit' || e.res === 'crit', c = CARDS[e.id], L = mine ? 'me' : 'he', O = mine ? 'he' : 'me', isTr = !!(t.tr || t.pre.some((x) => / answers: Trade/.test(x.t))) && e.k !== lk;   /* only the man who traded carries TRADE */
       let c0; if (isTr && e.k !== lk) { c0 = raceCol && !raceCol[L] ? raceCol : (tradeCol = col()); tradeId = e.id; } else if (e.k === lk && ++lp === 2 && tradeCol && !tradeCol[L]) c0 = tradeCol; else c0 = byN[t.n] && !(byN[t.n][L]) ? byN[t.n] : (byN[t.n] = col()); if (e.k === lk && lp === 2) raceCol = c0;
       const rc = isTr && raced() ? CARDS[raced()] : null, first = rc ? (c.w <= rc.w ? '1ST' : '2ND') : '';
@@ -124,7 +125,7 @@ export function lanesHTML(T, X) {
     else if (t.ld) { const e = t.ld;
       if (e.lead != null && e.left && e.left.length) e.left.forEach((id, i) => { const c = CARDS[id], L = rowOf(e.lk), why = { stopped: i ? 'the combination was stopped' : tradeId ? `${e.lk === ME ? 'his' : 'your'} ${CARDS[tradeId].n} went first` : 'the Trade landed first', clinch: 'tied up', slip: 'the slip ended it', counter: 'countered' }[e.ended] || 'too tired', c0 = col();   /* NARRATE2 (critic: "never rewrite a landed result"): the stopped punch gets its own tile - the trade punch that landed keeps its own */
         c0[L] = card(`${L} gh`, `${c.n}${pips(c)}`, kindOf(c), e.ended === 'stopped' ? 'STOPPED' : 'NOT THROWN', why, 0, `Not thrown: ${why}.`, zt(c.zone), id); });
-      end += e.lead != null ? `<div class="le ${e.lead === ME ? 'me' : 'he'}" data-tip="${esc(e.why)} - ${e.lead === ME ? 'you lead next' : G.f[e.lead].n + ' leads next'}"><b>${e.why.toUpperCase()}</b></div>` : `<div class="le ${e.kd ? 'kd' : ''}" data-tip="${esc(e.t)}"><b>${e.kd ? 'KNOCKDOWN' : e.t.split(': ')[0]}</b><span>${e.kd ? e.t.split(' - ').slice(1).join(' - ') : e.round ? e.t.split(': ').slice(1).join(': ').replace(/ \([^)]*\)/, '').replace(/ - cards .*$/, '').replace(new RegExp('^' + G.f[ME].n + ' '), 'You ') : e.t.split(': ').slice(1).join(': ')}</span></div>`; } }
+      end += e.lead != null ? `<div class="le ${e.lead === ME ? 'me' : 'he'}" data-tip="${esc(e.why)} - ${e.lead === ME ? 'you lead next' : G.f[e.lead].n + ' leads next'}"><b>${verdict(e.why, e.lead === ME ? 'YOU' : G.f[e.lead].n.toUpperCase(), e.lead === ME ? G.f[HE].n.toUpperCase() : 'YOU')}</b></div>` : `<div class="le ${e.kd ? 'kd' : ''}" data-tip="${esc(e.t)}"><b>${e.kd ? 'KNOCKDOWN' : e.t.split(': ')[0]}</b><span>${e.kd ? e.t.split(' - ').slice(1).join(' - ') : e.round ? e.t.split(': ').slice(1).join(': ').replace(/ \([^)]*\)/, '').replace(/ - cards .*$/, '').replace(new RegExp('^' + G.f[ME].n + ' '), 'You ') : e.t.split(': ').slice(1).join(': ')}</span></div>`; } }
   if (!cols.length && !end) return null;
   /* HUDC1 round 2 (critic): under the big line ONE numbers line - what each man took this exchange, then who is hurt or tired */
   if (end && S) { const took = [0, 0], zn = [{}, {}]; for (const t of T) if (t.p && (t.p.res === 'hit' || t.p.res === 'crit')) { took[1 - t.p.k] += t.p.dmg || 0; zn[1 - t.p.k][CARDS[t.p.id].zone] = 1; }

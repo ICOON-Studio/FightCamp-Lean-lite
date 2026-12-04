@@ -123,16 +123,25 @@ export const TUNE = {
    bust 1 (31): each punch carries a LOAD; damage +bustBonus% at the line (scaled by the load carried); a punch that does not land
      adds strain more load; the punch that would cross the line is not thrown - BUST: -bustSt stamina, he gets a free counter, the
      lead goes to him. comboMax becomes seqMax (4). */
-Object.assign(TUNE, { match: 0, cMatch: 10, sevenSt: 2, sevenAt: 1, openHit: 10, bust: 0, line: 28, bustBonus: 20, bustSt: 3, strain: 3, comboMax0: TUNE.comboMax });
+Object.assign(TUNE, { match: 0, cMatch: 10, sevenSt: 2, sevenAt: 1, openHit: 10, bust: 0, line: 28, bustBonus: 20, bustSt: 3, strain: 3, comboMax0: TUNE.comboMax, goon: 0, band: 2, carryDmg: 0, carrySt: 0, bustPrice: 0, flatLead: 0, tradeF: 0 });
+/* MATCH32 (S597, both MATCH31 critics: "decide punch by punch") - goon 1 = after each punch of his the leader sees landed / stopped and the
+   load, then GO ON (the next card, a swap, or one more card up to the cap) or STAND. The line check moves from the plan to the throw: a
+   punch adds its LOAD, a punch that does not land adds strain on top, and a total over the line after the punch = BUST. The damage bonus
+   reads the PLANNED load only (cur.load; the strain sits in cur.strain). band N: a stand with the planned load within N of the line
+   (and the total under it) keeps the lead and carries carryDmg % onto his next opener (or 1 stamina per carrySt planned load).
+   bustPrice: 0 = MATCH31's three prices (bustSt stamina, a FREE counter, the lead); 1 = the lead + a counter window he pays for as
+   normal; 2 = a free counter and no lead change. Controls: flatLead N = the leader's combination punches +N% damage (variant F);
+   tradeF 1 = A's trade filter alone (variant T). */
 export const LOAD = { jab: 4, stiff: 4, bjab: 5, cross: 7, bcross: 8, hook: 8, check: 8, rhook: 8, upper: 8, bhook: 9, over: 9, lowk: 9, teep: 9, bodyk: 10, knee: 10, headk: 11 };
 export const typeOf = (id) => (CARDS[id].line === 'knee' ? 'kick' : CARDS[id].line);
 export const TYPE_N = { straight: 'STRAIGHT', hook: 'HOOK', up: 'UPPERCUT', kick: 'KICK' };
 export const matchOf = (id, ref) => (!ref ? 'free' : CARDS[id].zone === CARDS[ref].zone && typeOf(id) === typeOf(ref) ? 'both' : CARDS[id].zone === CARDS[ref].zone ? 'zone' : typeOf(id) === typeOf(ref) ? 'type' : '');
 export const loadOf = (combo, fi = -1) => combo.reduce((t, id, j) => t + (j === fi ? 0 : LOAD[id] || 0), 0);
 /* the measured numbers of each variant (MATCH31 round 2, ops/research/MATCH31_MAP_S597.md): the 7 at Close too; B line 25, strain 4; C line 26, strain 4, +30% at the line */
-export const VARIANT_TUNE = { 0: {}, A: { sevenAt: 2 }, B: { line: 25, strain: 4, bustBonus: 20 }, C: { sevenAt: 2, line: 26, strain: 4, bustBonus: 30 } };
-const TUNE_BASE = { sevenAt: 1, line: 28, strain: 3, bustBonus: 20 };
-export function setVariant(v) { v = String(v || '0').toUpperCase(); Object.assign(TUNE, TUNE_BASE, VARIANT_TUNE[v] || {}); TUNE.match = /A|C/.test(v) ? 1 : 0; TUNE.bust = /B|C/.test(v) ? 1 : 0; TUNE.comboMax = TUNE.bust ? TUNE.seqMax : TUNE.comboMax0; return v; }
+export const VARIANT_TUNE = { 0: {}, A: { sevenAt: 2 }, B: { line: 25, strain: 4, bustBonus: 20 }, C: { sevenAt: 2, line: 26, strain: 4, bustBonus: 30 },
+  B2: { line: 24, strain: 5, band: 4, bandTot: 1, bustBonus: 20, goon: 1, bustPrice: 2, bustSt: 0, carryDmg: 12 }, F: { flatLead: 15 }, T: { tradeF: 1 } };   /* MATCH32: B2 = go on / stand (three tuning rounds of 16 bouts, docs/MATCH32_RESULT.md); F, T = the control arms */
+const TUNE_BASE = { sevenAt: 1, line: 28, strain: 3, bustBonus: 20, goon: 0, band: 2, carryDmg: 0, carrySt: 0, bustPrice: 0, bustSt: 3, flatLead: 0, tradeF: 0, bandTot: 0 };
+export function setVariant(v) { v = String(v || '0').toUpperCase(); Object.assign(TUNE, TUNE_BASE, VARIANT_TUNE[v] || {}); TUNE.match = v === 'A' || v === 'C' ? 1 : 0; TUNE.bust = v === 'B' || v === 'C' || v === 'B2' ? 1 : 0; TUNE.comboMax = TUNE.bust ? TUNE.seqMax : TUNE.comboMax0; return v; }
 export const openRef = (G, k = G.lead) => (G.lastBy ? G.lastBy[1 - k] : null) || null;   /* the card his opener must match: the other man's last punch (none yet = free) */
 /* why card id cannot come next ('' = it can): prev = the card before it (null = free), named = the zone a fake named */
 export function matchWhy(id, prev, named) { if (!TUNE.match) return ''; if (named) return CARDS[id].zone === named ? '' : 'must match ' + named.toUpperCase(); if (!prev) return ''; return matchOf(id, prev) ? '' : 'must match ' + CARDS[prev].zone.toUpperCase() + ' or ' + TYPE_N[typeOf(prev)]; }
@@ -196,7 +205,7 @@ export function odds(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c =
   add(cp, 'body work', T.pBodyCrit && f.style === 'press' && c.zone === 'body' && !c.kb ? T.pBodyCrit : 0);   /* KICKFIGHT1: his body PUNCHING, not his kicks or knees */ add(cp, 'he moved into it', wrong ? T.cWrong : 0); add(cp, 'the press', ctx.press ? T.cPress : 0);
   const jam = c.line === 'kick' && d < Math.min(...c.reach);   /* KICKFIGHT1: a kick inside its range is jammed */
   const hit = clamp(hp.reduce((t, p) => t + p[1], 0), 5, 95), crit = jam ? 0 : clamp(cp.reduce((t, p) => t + p[1], 0), 0, Math.min(60, hit));
-  const dmg = Math.round(((red && T.redDmg ? Math.round(dmgOf(f, c) * (1 + T.redDmg / 100)) : dmgOf(f, c)) + (wrong ? T.wrongDmg : 0)) * (T.bust && ctx.load ? 1 + (T.bustBonus / 100) * Math.min(1, ctx.load / T.line) : 1)), critDmg = Math.round(dmg * (CRIT_MUL[c.w] + 0.05 * (f.a.power - 5)));
+  const dmg = Math.round(((red && T.redDmg ? Math.round(dmgOf(f, c) * (1 + T.redDmg / 100)) : dmgOf(f, c)) + (wrong ? T.wrongDmg : 0)) * (T.bust && ctx.load ? 1 + (T.bustBonus / 100) * Math.min(1, ctx.load / T.line) : 1) * (ctx.carry ? 1 + ctx.carry / 100 : 1) * (ctx.flat ? 1 + ctx.flat / 100 : 1)), critDmg = Math.round(dmg * (CRIT_MUL[c.w] + 0.05 * (f.a.power - 5)));
   let stop = 0, how = '';
   if (a && !o.broken && ((a.t === 'block' && (a.zone === c.zone || (c.zone === 'legs' && a.zone === 'body'))) || a.t === 'cover')) { stop = clamp((c.zone === 'legs' ? checkP(o) : blockP(o)) - (a.t === 'cover' ? T.coverPen : 0) - T.blockW * (c.w - 1) - (a.lead ? T.guardW * (c.w - 1) + T.guardFade * Math.max(0, ((G.cur && G.cur.combo.length) || 1) - 1) : 0), 5, 95); how = c.zone === 'legs' ? 'checked' : 'blocked'; }
   else if (a && ((a.t === 'slip' && c.line === 'straight') || (a.t === 'roll' && (c.line === 'hook' || id === 'headk')))) { stop = clamp(slipP(o) + (id === 'headk' ? T.rollKick : 0) - T.slipSpd * (f.a.speed - o.a.speed) - (ctx.first ? T.slipFirst : 0) - (G.cur && G.cur.feintPen && k === G.cur.k ? G.cur.feintPen : 0), 5, 95); how = 'slipped'; }   /* slipSpd: a faster puncher is harder to slip */
@@ -225,14 +234,15 @@ export function planLegal(G, plan) { const k = G.lead, f = G.f[k]; if (G.phase !
       else if (st === 'circle') { if (room > 0 || i > 0 || mv[0].length > 1) return false; room = RING - 1 - d; } else return false; last = st; }
     if (i < c.length) { if (!f.list.includes(c[i]) || cdLeft(f, c[i]) || !reaches(f, CARDS[c[i]], d)) return false; cost += i === fi ? feintPrice(c[i]) : CARDS[c[i]].cost; } }
   if (TUNE.match && c.length) { let prev = openRef(G, k), named = ''; for (let i = 0; i < c.length; i++) { if (i === fi) { named = CARDS[c[i]].zone; continue; } if (matchWhy(c[i], prev, named)) return false; prev = c[i]; named = ''; } }   /* MATCH31 A */
-  if (TUNE.bust && loadOf(c, fi) > TUNE.line) return false;   /* MATCH31 B: a plan over the line before a punch is thrown is a certain bust */
+  if (TUNE.bust && !TUNE.goon && loadOf(c, fi) > TUNE.line) return false;   /* MATCH31 B: a plan over the line before a punch is thrown is a certain bust */
   return cost <= f.st; }
 function move(G, k, step) { const s = k === 0 ? 1 : -1; if (step === 'in') G.x[k] += s; else if (step === 'back') G.x[k] -= s;
   else if (step === 'circle') { const d = dist(G); G.x = k === 0 ? [RING - 1 - d, RING - 1] : [0, d]; G.turned = (G.turned || 0) + 1; } }   /* he comes off the ropes and the other man has them behind him (the page mirrors the picture) */
 export function setLead(G, plan) { if (!planLegal(G, plan)) throw new Error('illegal plan ' + JSON.stringify(plan)); const k = G.lead, f = G.f[k], o = G.f[1 - k]; G.d0 = dist(G);
   const mv = mvOf(plan);
-  G.cur = { k, step: mv[0][0] || 'none', mv, mvDone: 1, load: 0, ropesRun: 0, ropesMax: 0, oref: openRef(G, k), guard: plan.guard ? 1 : 0, combo: [...plan.combo], i: 0, ans: null, thrown: [], landed: [0, 0], lastCrit: -1, stopped: 0, blocked: 0, win: 0, ended: '', tradeDone: 0, tradeLate: 0, clinchDone: 0,
+  G.cur = { k, step: mv[0][0] || 'none', mv, mvDone: 1, load: 0, strain: 0, realN: 0, asked: 0, carry: f.carry || 0, ropesRun: 0, ropesMax: 0, oref: openRef(G, k), guard: plan.guard ? 1 : 0, combo: [...plan.combo], i: 0, ans: null, thrown: [], landed: [0, 0], lastCrit: -1, stopped: 0, blocked: 0, win: 0, ended: '', tradeDone: 0, tradeLate: 0, clinchDone: 0,
     heavyMiss: 0, countered: 0, jabLead: 0, tradeLanded: 0, kd: -1, broke: 0, madeHurt: 0, justHurt: 0, lastLead: '', prevJab: [0, 0], bodyHit: [0, 0], ...(plan.feint ? { feint: 1, fi: fiOf(plan) } : {}) };
+  if (f.carry) f.carry = 0;   /* MATCH32: the carry is for ONE opener - this combination's, used or not */
   for (const st of mv[0]) { f.st -= 1; move(G, k, st); stat(G, 'mv_pre');
     say(G, `${f.n} ${st === 'in' ? 'steps in' : st === 'back' ? 'steps back' : `circles out: ${o.n} has the ropes behind him`} - ${RANGE_N[dist(G)]}`, { step: st, k, note: 1 }); }
   if (plan.combo.length) { stat(G, 'combos'); if (TUNE.match && plan.feint) stat(G, 'sp8'); }
@@ -246,7 +256,7 @@ export const slipCost = (f) => 1 + (TUNE.slipTire ? Math.min(2, (f.slipRun || 0)
 export const ansKey = (a) => (a.t === 'block' ? 'block:' + a.zone : a.t === 'trade' ? 'trade' : a.t);
 export function answers(G) { const cur = G.cur, o = 1 - cur.k, f = G.f[o], d = dist(G), A = [{ t: 'none', cost: 0 }];
   if (f.st >= 1) { if (!f.broken && f.gm > 0) A.push({ t: 'block', zone: 'head', cost: 1 }, { t: 'block', zone: 'body', cost: 1 }); { const sc = slipCost(f); if (f.st >= sc) A.push({ t: 'slip', cost: sc }, { t: 'roll', cost: sc }); } if (!onRopes(G, o) && d < 4) A.push({ t: 'back', cost: 1 }); if (G.kb && TUNE.inAns && d > 1 && (isKick(cur.combo[0]) || d > 2)) A.push({ t: 'in', cost: 1 }); }   /* KICKFIGHT1: step in under a kick (jams it) */
-  for (const id of punchesAt(G, o, d)) if (CARDS[id].cost <= f.st && !matchWhy(id, cur.combo[0])) A.push({ t: 'trade', id, cost: CARDS[id].cost });
+  for (const id of punchesAt(G, o, d)) if (CARDS[id].cost <= f.st && !matchWhy(id, cur.combo[0]) && !(TUNE.tradeF && !matchOf(id, cur.combo[0]))) A.push({ t: 'trade', id, cost: CARDS[id].cost });
   if (d <= 2 && f.st >= TUNE.clinchCost) A.push({ t: 'clinch', cost: TUNE.clinchCost });
   return TUNE.cdAns && f.cdA ? A.filter((a) => a.t === 'none' || a.t === 'trade' || !f.cdA[ansKey(a)]) : A; }
 const same = (a, b) => a.t === b.t && (a.zone || '') === (b.zone || '') && (a.id || '') === (b.id || '');
@@ -314,19 +324,33 @@ function openWindow(G, who, kind, opts) { G.cur.win = 1; G.win = { who, kind, op
 // MATCH31: the clean counter (his opener on the other man's card by both) and the open man after a fake that named a zone
 const mctx = (G, id) => { const cur = G.cur, j = cur.i - 1, f0 = cur.feint ? cur.fi || 0 : -1, a = cur.ans;
   return { cm: j === 0 && f0 !== 0 && cur.oref && matchOf(id, cur.oref) === 'both' ? 1 : 0, open: f0 >= 0 && j === f0 + 1 && !(a && a.t === 'block' && a.zone === CARDS[cur.combo[f0]].zone) ? 1 : 0 }; };
-function bust(G, id) { const cur = G.cur, k = cur.k, o = 1 - k, f = G.f[k]; cur.busted = 1; cur.ended = 'bust'; f.st = Math.max(0, f.st - TUNE.bustSt); stat(G, 'bust');
-  say(G, `${f.n} BUSTS: ${cur.load} + ${CARDS[id].n} ${LOAD[id]} is over ${TUNE.line} - the combination stops, -${TUNE.bustSt} stamina`, { note: 1, k, bust: 1, load: cur.load, id });
-  const opts = punchesAt(G, o, dist(G)).filter((x) => CARDS[x].w <= TUNE.counterW).map((x) => ({ t: 'counter', id: x, free: 1 })); if (opts.length) openWindow(G, o, 'counter', [...opts, { t: 'stay' }]); }
+function bust(G, id, after) { const cur = G.cur, k = cur.k, o = 1 - k, f = G.f[k]; cur.busted = 1; cur.ended = 'bust'; if (TUNE.bustSt) f.st = Math.max(0, f.st - TUNE.bustSt); stat(G, 'bust'); if (after) stat(G, 'bust_s' + cur.realN);
+  const tot = cur.load + (cur.strain || 0), price = TUNE.bustPrice === 1 ? 'he leads and may counter' : TUNE.bustPrice === 2 ? 'a free counter for him' : `-${TUNE.bustSt} stamina`;
+  say(G, after ? `${f.n} BUSTS: ${cur.load}${cur.strain ? ` + ${cur.strain} strain` : ''} = ${tot}, over ${TUNE.line} - the combination stops, ${price}` : `${f.n} BUSTS: ${tot} + ${CARDS[id].n} ${LOAD[id]} is over ${TUNE.line} - the combination stops, ${price}`, { note: 1, k, bust: 1, load: cur.load, strain: cur.strain || 0, id });
+  const opts = (TUNE.bustPrice === 1 ? payable(G, o) : punchesAt(G, o, dist(G))).filter((x) => CARDS[x].w <= TUNE.counterW).map((x) => (TUNE.bustPrice === 1 ? { t: 'counter', id: x } : { t: 'counter', id: x, free: 1 })); if (opts.length) openWindow(G, o, 'counter', [...opts, { t: 'stay' }]); }
+/* MATCH32: what the leader may do after a punch of his - the planned next card, a swap for another legal card, one more card past the plan
+   (up to the cap), or STAND. The last option is STAND. */
+export function goCap(G) { const cur = G.cur; return TUNE.moves ? TUNE.seqMax - cur.mv.reduce((t, x) => t + x.length, 0) - (cur.guard ? 1 : 0) : TUNE.comboMax; }
+export function goOpts(G) { const cur = G.cur, k = cur.k, f = G.f[k], nx = cur.combo[cur.i], fake = !!(cur.feint && !cur.feintDone && cur.i === (cur.fi || 0)), out = [], d = distAt(G, cur.i);
+  if (nx && CARDS[nx].cost <= f.st) out.push({ t: 'go', id: nx });
+  if (!fake && (nx || cur.realN < goCap(G))) for (const id of f.list) { if (cur.combo.includes(id) || !reaches(f, CARDS[id], d) || cdLeft(f, id) || CARDS[id].cost > f.st || (G.kb && isKick(id))) continue; out.push(nx ? { t: 'go', id, swap: 1 } : { t: 'go', id, add: 1 }); }
+  return out.length ? [...out, { t: 'stand' }] : []; }
+/* the chance a go-on card BUSTS - the number the page prints and the bot's quick rule reads: 0 when even a stopped punch stays under the
+   line, 100 when it is over even if it lands, else the chance it does not land (his answer is known by now) */
+export function bustOdds(G, id) { const cur = G.cur, k = cur.k, tot = cur.load + (cur.strain || 0), L = LOAD[id] || 0; if (tot + L > TUNE.line) return 100; if (tot + L + TUNE.strain <= TUNE.line) return 0;
+  const od = odds(G, k, id, { def: cur.ans, d: distAt(G, cur.i), prevJab: cur.prevJab[k], bodyHit: cur.bodyHit[k] }); if (!od.reach) return 100; return Math.round(100 - ((100 - od.stop) * od.hit) / 100); }
 export function advance(G) { const cur = G.cur, k = cur.k, o = 1 - k;
   while (!G.over && !cur.ended) { const a = cur.ans;
     if (a.t === 'trade' && !cur.tradeDone && cur.i >= 1) { const next = cur.combo[cur.i]; if (!next || cur.tradeLate || CARDS[a.id].w <= CARDS[next].w) { tradePunch(G); continue; } cur.tradeLate = 1; }
     if (a.t === 'clinch' && !cur.clinchDone && (cur.i >= 1 || dist(G) <= 1)) { tryClinch(G); continue; }
+    if (TUNE.goon && cur.realN >= 1 && cur.asked !== cur.realN) { cur.asked = cur.realN; const go = goOpts(G); if (go.length > 1) return openWindow(G, k, 'goon', go); }   /* MATCH32: GO ON / STAND */
     if (cur.i >= cur.combo.length) break;
     while (cur.mvDone <= cur.i) { for (const st of cur.mv[cur.mvDone]) midMove(G, k, st, 'mv_mid'); cur.mvDone++; }
     if (cur.feint && !cur.feintDone && cur.i === (cur.fi || 0)) { feintBeat(G); if (G.phase === 'react') return G; continue; }   /* FEINTANY1: an earlier window of this exchange leaves cur.win set - return only on the feint's own window;: the moves before the faked card come first (none before card 0) */
-    const id = cur.combo[cur.i]; if (TUNE.bust && cur.load + (LOAD[id] || 0) > TUNE.line) { bust(G, id); if (G.phase === 'react') return G; continue; } if (CARDS[id].cost > G.f[k].st) { say(G, `${G.f[k].n} is too tired to go on`, { note: 1 }); break; }
-    cur.i++; if (TUNE.bust) cur.load += LOAD[id] || 0; const res = punch(G, k, id, { def: a, first: cur.i === 1, ...(TUNE.bust ? { load: cur.load } : {}), ...(TUNE.match ? mctx(G, id) : {}) });
-    if (TUNE.bust && res !== 'hit' && res !== 'crit') cur.load += TUNE.strain;   /* MATCH31 B: a punch that does not land comes back heavy */
+    const id = cur.combo[cur.i]; if (TUNE.bust && cur.load + (cur.strain || 0) + (LOAD[id] || 0) > TUNE.line) { bust(G, id); if (G.phase === 'react') return G; continue; } if (CARDS[id].cost > G.f[k].st) { say(G, `${G.f[k].n} is too tired to go on`, { note: 1 }); break; }
+    cur.i++; cur.realN++; if (TUNE.bust) cur.load += LOAD[id] || 0; const res = punch(G, k, id, { def: a, first: cur.i === 1, ...(TUNE.bust ? { load: cur.load } : {}), ...(cur.carry && cur.realN === 1 ? { carry: cur.carry } : {}), ...(TUNE.flatLead ? { flat: TUNE.flatLead } : {}), ...(TUNE.match ? mctx(G, id) : {}) });
+    if (TUNE.bust && res !== 'hit' && res !== 'crit') { if (TUNE.goon) cur.strain += TUNE.strain; else cur.load += TUNE.strain; }   /* MATCH31 B: a punch that does not land comes back heavy (MATCH32: kept apart - it counts to the line, never to the damage) */
+    if (TUNE.goon && !G.over && !cur.ended && cur.load + cur.strain > TUNE.line) { bust(G, id, 1); if (G.phase === 'react') return G; continue; }   /* MATCH32: the bust comes after the punch */
     if (TUNE.match) { if ((res === 'hit' || res === 'crit') && (onRopes(G, o) || (TUNE.sevenAt > 1 && dist(G) === 1))) { cur.ropesRun++;   /* sevenAt 2: pinned = on the ropes OR at Close */ cur.ropesMax = Math.max(cur.ropesMax, cur.ropesRun); } else cur.ropesRun = 0; } if (G.over || cur.ended || cur.win) continue;
     const more = cur.i < cur.combo.length, fo = G.f[o];
     if ((res === 'slipped' && CARDS[id].w >= TUNE.counterMinW) || (res === 'jammed' && TUNE.jamCounter) || (TUNE.backCounter && res === 'short' && cur.ans && cur.ans.t === 'back')) {   /* backCounter (S590): he stepped back and the punch fell short - the same counter window as after a slip, with the punches that reach from where he now stands */ const sh = res === 'short', opts = payable(G, o).filter((x) => CARDS[x].w <= (sh ? Math.min(TUNE.counterW, TUNE.backCounter) : TUNE.counterW) && !(TUNE.noKickSlipCounter && isKick(x))).map((x) => ({ t: 'counter', id: x, ...(sh ? { short: 1 } : {}) })); if (TUNE.slipEnd && !sh) cur.slipEnded = 1; if (opts.length) return openWindow(G, o, 'counter', [...opts, { t: 'stay' }]); if (cur.slipEnded) { cur.ended = 'slip'; if (more) say(G, `${fo.n} made him miss: the combination is over`, { note: 1 }); } }
@@ -334,13 +358,17 @@ export function advance(G) { const cur = G.cur, k = cur.k, o = 1 - k;
       if (fo.st >= 1 && !fo.broken && fo.gm > 0 && a.t !== 'cover') opts.push({ t: 'cover' }); if (dist(G) <= 2 && fo.st >= TUNE.clinchCost && a.t !== 'clinch') opts.push({ t: 'clinch' });
       if (a.t !== 'trade') for (const x of payable(G, o).filter((x) => !matchWhy(x, G.lastP)).slice(0, 3)) opts.push({ t: 'fire', id: x });
       if (opts.length) return openWindow(G, o, 'hurt', [...opts, { t: 'keep' }]); } }
-  if (!G.over && !cur.ended && !cur.win && cur.combo.length && (cur.broke || cur.madeHurt || cur.lastLead === 'crit')) { const opts = payable(G, k, TUNE.pressCost).filter((x) => !matchWhy(x, G.lastP) && (!TUNE.bust || cur.load + (LOAD[x] || 0) <= TUNE.line)).map((x) => ({ t: 'press', id: x })); if (opts.length) return openWindow(G, k, 'press', [...opts, { t: 'bank' }]); }
+  if (!G.over && !cur.ended && !cur.win && cur.combo.length && (cur.broke || cur.madeHurt || cur.lastLead === 'crit')) { const opts = payable(G, k, TUNE.pressCost).filter((x) => !matchWhy(x, G.lastP) && (!TUNE.bust || cur.load + (cur.strain || 0) + (LOAD[x] || 0) <= TUNE.line)).map((x) => ({ t: 'press', id: x })); if (opts.length) return openWindow(G, k, 'press', [...opts, { t: 'bank' }]); }
   return finish(G); }
 
 export function react(G, ch) { const w = G.win, cur = G.cur, c = w && w.opts.find((x) => same(x, ch)); if (G.phase !== 'react' || !c) throw new Error('illegal reaction ' + JSON.stringify(ch));
   const who = w.who, f = G.f[who]; G.win = null; G.phase = 'run'; if (!G.sim) stat(G, 're_' + c.t);
   if (c.t === 'counter' && TUNE.match && !c.free) stat(G, 'sp9');
   if (c.t === 'counter') { G.f[cur.k].ctrR = (G.f[cur.k].ctrR || 0) + 1; say(G, `${f.n} counters`, { note: 1, k: who }); punch(G, who, c.id, c.short && !TUNE.backCrit ? {} : { counter: 1, ...(c.free ? { paid: 1 } : {}) }); cur.countered = 1; if (!cur.ended) cur.ended = 'counter'; }
+  else if (c.t === 'go') { if (c.swap) cur.combo[cur.i] = c.id; else if (c.add) { cur.combo.push(c.id); cur.mv.splice(cur.combo.length - 1, 0, []); } stat(G, c.swap ? 'goSwap' : c.add ? 'goAdd' : 'goOn'); if (c.swap || c.add) say(G, `${f.n} goes on: ${CARDS[c.id].n}`, { note: 1, k: who, go: 1 }); }   /* MATCH32 */
+  else if (c.t === 'stand') { const a0 = cur.ans; if (a0 && a0.t === 'trade' && !cur.tradeDone && !G.over) tradePunch(G); const tot = cur.load + cur.strain; cur.stood = cur.realN; cur.band = (TUNE.bandTot ? tot : cur.load) >= TUNE.line - TUNE.band && tot <= TUNE.line ? 1 : 0;   /* bandTot 1: the band reads the whole load (strain too) - the line is the 31; the damage still reads the planned load only */ if (!cur.ended) cur.ended = 'stand';
+    stat(G, 'stand'); stat(G, 'stand_s' + cur.realN); if (cur.band) { stat(G, 'standBand'); if (TUNE.carryDmg) f.carry = TUNE.carryDmg; if (TUNE.carrySt) f.st = Math.min(f.stMax, f.st + Math.floor(cur.load / TUNE.carrySt)); }
+    say(G, `${f.n} STANDS at ${tot} / ${TUNE.line}${cur.band ? ` - near the line: he keeps the lead${TUNE.carryDmg ? `, +${TUNE.carryDmg}% on his next opener` : ''}${TUNE.carrySt ? `, +${Math.floor(cur.load / TUNE.carrySt)} stamina` : ''}` : ''}`, { note: 1, k: who, stand: 1, load: cur.load, strain: cur.strain, band: cur.band }); }
   else if (c.t === 'cover') { f.st -= 1; cur.ans = { t: 'cover' }; say(G, `${f.n} covers up`, { note: 1, k: who }); }
   else if (c.t === 'clinch') { f.st -= TUNE.clinchCost; cur.ans = { t: 'clinch' }; tryClinch(G); }
   else if (c.t === 'fire') { f.st -= CARDS[c.id].cost; cur.ans = { t: 'trade', id: c.id }; cur.tradeDone = 0; cur.tradeLate = 0; say(G, `${f.n} fires back`, { note: 1, k: who }); }
@@ -352,7 +380,7 @@ export function react(G, ch) { const w = G.win, cur = G.cur, c = w && w.opts.fin
 function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.lead; let nl = k, why = 'he keeps it';
   if (cur.feint && cur.fi && !cur.feintDone) G.f[k].feintR = Math.max(0, (G.f[k].feintR || 0) - 1);   /* FEINTANY1: the exchange ended before his fake was shown - not paid, the once-a-round comes back */
   if (cur.kd >= 0) { nl = cur.kd; why = 'the knockdown'; } else if (cur.lastCrit >= 0) { nl = cur.lastCrit; why = 'the critical hit'; }
-  else if (cur.countered) { if (TUNE.counterLead) { nl = o; why = 'made him miss and countered'; } }
+  else if (cur.countered) { if (TUNE.counterLead && !(cur.busted && TUNE.bustPrice === 2)) { nl = o; why = cur.busted ? 'he went over the line and was countered' : 'made him miss and countered'; } }
   else if (cur.slipEnded) { nl = o; why = 'he made him miss'; }
   else if (cur.ended === 'clinch') { if (TUNE.clinchLead) { const s = (i) => F[i].a.speed; nl = s(0) === s(1) ? k : s(0) > s(1) ? 0 : 1; why = 'the faster man after the break'; } }
   else if (TUNE.breakLead && cur.broke) { nl = k; why = 'he broke the guard'; }
@@ -363,7 +391,7 @@ function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.l
   else if (cur.stopped > 0 || cur.landed[o] > 0) { nl = o; why = cur.stopped ? 'every punch was stopped' : 'the trade landed'; }
   if (!G.sim && cur.combo.length) { const h = G.hab[k], th = cur.thrown.filter((t) => t.k === k).map((t) => t.id); h.count[cur.combo.length] = (h.count[cur.combo.length] || 0) + 1;
     th.forEach((id, i) => { const p = i ? th[i - 1] : '^'; h.follow[p] ||= {}; h.follow[p][id] = (h.follow[p][id] || 0) + 1; }); }
-  if (cur.combo.length && cur.i >= cur.combo.length && cur.mvDone <= cur.combo.length && !G.over && (!cur.ended || cur.ended === 'press' || cur.ended === 'bank')) { for (const st of cur.mv[cur.combo.length]) midMove(G, k, st, 'mv_exit'); cur.mvDone = cur.combo.length + 1; }   /* the step after the last punch: lost when the combination was stopped, countered or tied up */
+  if (cur.combo.length && cur.i >= cur.combo.length && cur.mvDone <= cur.combo.length && !G.over && (!cur.ended || cur.ended === 'press' || cur.ended === 'bank' || cur.ended === 'stand')) { for (const st of cur.mv[cur.combo.length]) midMove(G, k, st, 'mv_exit'); cur.mvDone = cur.combo.length + 1; }   /* the step after the last punch: lost when the combination was stopped, countered or tied up */
   if (TUNE.landBack && cur.landed[0] !== cur.landed[1] && !G.over) { const w = F[cur.landed[0] > cur.landed[1] ? 0 : 1]; w.st = Math.min(w.stMax, w.st + TUNE.landBack); }
   if (TUNE.walkThrough && F[o].style === 'press' && (TUNE.walkThrough > 1 ? cur.blocked >= cur.combo.length : cur.blocked) && cur.blocked && dist(G) > 1 && cur.ended !== 'clinch' && !G.over) { move(G, o, 'in'); say(G, `${F[o].n} walks through it - ${RANGE_N[dist(G)]}`, { step: 'in', k: o, note: 1 }); }
   if (G.over) { G.phase = 'over'; G.cur = null; return G; }
@@ -375,7 +403,8 @@ function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.l
     f.cd = cd; f.cdA = cdA; }
   for (const f of F) { f.st = Math.max(0, Math.min(f.stMax, f.st + TUNE.stBack + breathNow(G, f) - (hurtBody(f) ? 1 : 0)));   /* floored (S588, found by Arena: stBack 0 + a hurt body took it to -1 and no plan was legal) */ if (f.broken) { f.broken--; if (!f.broken) f.gm = TUNE.breakBack; } else f.gm = Math.min(TUNE.gmax, f.gm + TUNE.regen); }
   if (TUNE.genTie) { for (const i of [0, 1]) { let g = onRopes(G, 1 - i) ? TUNE.genRopes : 0; if (i === k && G.d0 !== undefined && dist(G) < G.d0) g += TUNE.genPush; if (g) F[i].genR = (F[i].genR || 0) + g; } }   /* CARDS2: ring generalship */
-  if (cur.busted && nl === k && cur.kd < 0) { nl = o; why = 'he went over the line'; }   /* MATCH31 B */
+  if (cur.busted && nl === k && cur.kd < 0 && TUNE.bustPrice !== 2) { nl = o; why = 'he went over the line'; }   /* MATCH31 B */
+  if (cur.band && nl !== k && cur.kd < 0 && cur.lastCrit !== o && !cur.countered) { nl = k; why = 'he stood near the line'; }   /* MATCH32: the brave stop keeps the lead */
   if (TUNE.match && cur.ropesMax >= 2) { F[o].st = Math.max(0, F[o].st - TUNE.sevenSt); stat(G, 'sp7'); say(G, `${F[k].n} pins him${TUNE.sevenAt > 1 ? '' : ' on the ropes'}: ${F[o].n} -${TUNE.sevenSt} stamina next exchange`, { note: 1, k, seven: 1 }); }   /* MATCH31 A: the 7 */
   G.lead = nl; F[0].leadStreak = nl === 0 ? F[0].leadStreak + 1 : 0; F[1].leadStreak = nl === 1 ? F[1].leadStreak + 1 : 0;   /* leadCrit (S589): the lead he holds carries into the next exchange */ if (nl !== was) stat(G, 'leadChange'); stat(G, 'exch'); say(G, `${F[nl].n} has the lead (${why})`, { lead: nl, why, was, lk: k, left: cur.combo.slice(cur.i), ended: cur.ended }); G.ex++; G.cur = null; G.phase = 'lead'; G.newEx = 1;
   if (G.ex >= TUNE.exch) { const r = G.roundDealt, q = G.kdR; let w, cw = TUNE.judge > 1 ? 'points' : TUNE.judge ? 'clean punches' : 'damage';
@@ -397,7 +426,7 @@ function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.l
       if (G.winner < 0 && TUNE.tie > 1 && G.pts[0] !== G.pts[1]) { G.winner = G.pts[0] > G.pts[1] ? 0 : 1; G.how = `the judges (level on rounds: more ${TUNE.judge > 1 ? 'points' : 'clean punches'} over the bout)`; }
       if (G.winner < 0 && TUNE.tie && F[0].dealt !== F[1].dealt) { G.winner = F[0].dealt > F[1].dealt ? 0 : 1; G.how = 'the judges (level on rounds: more damage done)'; }
       say(G, G.winner < 0 ? 'A draw' : `${F[G.winner].n} wins by ${G.how}`, { end: 1 }); return G; }
-    G.round++; G.x = startX(); for (const f of F) { if (f.feintR) f.feintR = 0; if (f.ctrR) f.ctrR = 0; if (f.breathR) f.breathR = 0; if (f.cd || f.cdA) { f.cd = {}; f.cdA = {}; } if (f.slipRun) f.slipRun = 0; if (f.genR) f.genR = 0; if (f.aggR) f.aggR = 0; f.gm = TUNE.gmax; f.broken = 0; f.covered = 0; f.clR = 0; f.st = Math.min(f.stMax, f.st + TUNE.stRound + TUNE.stRoundC * f.a.cardio); }
+    G.round++; G.x = startX(); for (const f of F) { if (f.carry) f.carry = 0; if (f.feintR) f.feintR = 0; if (f.ctrR) f.ctrR = 0; if (f.breathR) f.breathR = 0; if (f.cd || f.cdA) { f.cd = {}; f.cdA = {}; } if (f.slipRun) f.slipRun = 0; if (f.genR) f.genR = 0; if (f.aggR) f.aggR = 0; f.gm = TUNE.gmax; f.broken = 0; f.covered = 0; f.clR = 0; f.st = Math.min(f.stMax, f.st + TUNE.stRound + TUNE.stRoundC * f.a.cardio); }
     if (TUNE.corner) { G.cornerDone = [null, null]; for (const k of [0, 1]) if (!(G.askCorner && G.askCorner[k])) doCorner(G, k, (G.cornerOf && G.cornerOf[k] ? G.cornerOf[k] : cornerAuto)(G, k)); if (G.cornerDone.includes(null)) G.phase = 'corner'; } }
   return G; }
 // THE CORNER (S590, switch corner): one thing between rounds. What each pick gives is on its card; the other man's pick is shown when the round starts.

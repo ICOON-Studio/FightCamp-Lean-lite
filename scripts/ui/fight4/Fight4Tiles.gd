@@ -212,22 +212,35 @@ static func _line(t: Control, r: Rect2, side: String, him: String, c: Dictionary
 		rc = Kit.PUR
 	if cls.contains(" crit"):
 		rc = Kit.GOLD
+	# HUDC6 (critic 5 item 7: "the result word big ... no '...' - shorten the name (L HOOK)"): who + what at 18 px, the result
+	# at 26 px in its colour; a long name is shortened (Left -> L, Right -> R, then its last words dropped), never cut with "..."
 	var f: Font = Kit.font_of("arcade")
-	var fs := 22
-	var full := who + "  " + what + ("  " + res if res != "" else "")
-	if f.get_string_size(full, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x + 24.0 > r.size.x and RegEx.create_from_string(" (HEAD|BODY)$").search(res) != null:
-		res = res.substr(0, res.rfind(" "))   # too long even at 20 px: "CRIT -26 HEAD" -> "CRIT -26" (the hover has the rest)
-		full = who + "  " + what + "  " + res
-	while fs > 20 and f.get_string_size(full, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 24.0 > r.size.x:   # a long line steps down to 20 px (under 20 Kit.put swaps to the upright face), then the move name ends in "..."
-		fs -= 1
-	var x := r.position.x
+	var fs := 18
+	var rs := 26
+	if res != "" and f.get_string_size(res, HORIZONTAL_ALIGNMENT_LEFT, -1, rs).x > r.size.x * 0.5 and RegEx.create_from_string(" (HEAD|BODY)$").search(res) != null:
+		res = res.substr(0, res.rfind(" "))   # "CRIT -26 HEAD" -> "CRIT -26" (the hover has the rest)
+	while rs > 20 and res != "" and f.get_string_size(res, HORIZONTAL_ALIGNMENT_LEFT, -1, rs).x > r.size.x * 0.55:
+		rs -= 1
+	var wr := f.get_string_size(res, HORIZONTAL_ALIGNMENT_LEFT, -1, rs).x + 6.0 if res != "" else 0.0
 	var w1 := f.get_string_size(who, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 6.0
-	Kit.outline(Kit.put(t, who, fs, col.lightened(0.15), Rect2(x, r.position.y, w1, r.size.y), HORIZONTAL_ALIGNMENT_LEFT, "arcade"))
+	var room := r.size.x - w1 - 6.0 - (wr + 8.0 if res != "" else 0.0)
+	what = short_name(what, room, f, fs)
+	var x := r.position.x
+	Kit.outline(Kit.put(t, who, fs, col.lightened(0.15), Rect2(x, r.position.y + 4.0, w1, r.size.y), HORIZONTAL_ALIGNMENT_LEFT, "arcade"))
 	x += w1 + 6.0
-	var wr := f.get_string_size(res, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 6.0 if res != "" else 0.0
-	var room := r.end.x - x - (wr + 8.0 if res != "" else 0.0)
-	var ww := minf(f.get_string_size(what, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 6.0, maxf(60.0, room))
-	Kit.put(t, what, fs, Kit.TXT, Rect2(x, r.position.y, ww, r.size.y), HORIZONTAL_ALIGNMENT_LEFT, "arcade")
+	var ww := minf(f.get_string_size(what, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 6.0, maxf(30.0, room))
+	var wl := Kit.put(t, what, fs, Kit.TXT, Rect2(x, r.position.y + 4.0, ww, r.size.y), HORIZONTAL_ALIGNMENT_LEFT, "arcade")
+	wl.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	x += ww + 8.0
 	if res != "":
-		Kit.put(t, res, fs, rc, Rect2(x, r.position.y, maxf(10.0, r.end.x - x), r.size.y), HORIZONTAL_ALIGNMENT_LEFT, "arcade")
+		var rl := Kit.outline(Kit.put(t, res, rs, rc, Rect2(x, r.position.y - 2.0, maxf(10.0, r.end.x - x), r.size.y + 4.0), HORIZONTAL_ALIGNMENT_LEFT, "arcade"))
+		rl.name = "Result"
+		rl.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+
+
+## a move name that fits w px: "Left Body Hook" -> "L Body Hook" -> "L Body" ... never "..."
+static func short_name(what: String, w: float, f: Font, fs: int) -> String:
+	var s := what.replace("Left ", "L ").replace("Right ", "R ") if f.get_string_size(what, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > w else what
+	while f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > w and s.contains(" "):
+		s = s.substr(0, s.rfind(" "))
+	return s

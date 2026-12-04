@@ -69,6 +69,10 @@ static func light(z: String) -> void:
 
 
 ## lay the hand: lead cards carry "zone" (their column) and "far" (does not reach from here)
+## HUDC6 (critic 5 item 6: "the hand changes shape ... one hand layout, always one row"): ONE ROW, every card the same size
+## (W x H, never under 150 wide); head / body shown by a small tag over each card (HEAD red, BODY orange, ...), the cards of a
+## zone side by side; too many for the row: they overlap like a held fan (the one under the mouse rises - Kit.card), never a
+## second row. A tag click (or his head / body on his figure) shows only that zone, again: all.
 static func lay(h: Control, cards: Array) -> void:
 	var groups := {}
 	var far: Array = []
@@ -84,55 +88,34 @@ static func lay(h: Control, cards: Array) -> void:
 			groups[o.zone].append(o)
 	if lit != "" and not groups.has(lit):
 		lit = ""
-	var order: Array = []
+	var row: Array = []   # [card, zone, first of its zone, zone size]
 	for z in ZONES:
 		if groups.has(z[0]) and (lit == "" or lit == z[0]):
-			order.append(z)
+			var list: Array = groups[z[0]]
+			for i in list.size():
+				row.append([list[i], z, i == 0, list.size()])
 	var rest := fixed.size() * (W + COL_GAP) + ((CHIP + COL_GAP) if far.size() else 0.0)
-	var room := h.size.x
-	var wide := func(per: int) -> float:
-		var t := rest
-		for z in order:
-			var cols := ceili(groups[z[0]].size() / float(per))
-			t += cols * W + (cols - 1) * GAP + COL_GAP
-		return t
+	var room := h.size.x - rest
+	var n := row.size()
+	var step := W + GAP
 	var mode := "full"
-	var ov := 0.0
-	if float(wide.call(1)) > room:
-		mode = "mini"
-		var need: float = wide.call(2)
-		if need > room:
-			mode = "fan"
-			var cols := 0
-			for z in order:
-				cols += ceili(groups[z[0]].size() / 2.0)
-			ov = ceilf((need - room) / maxf(1.0, cols - order.size()) + 2.0)
+	if n > 1 and n * W + (n - 1) * GAP > room:
+		mode = "fan"
+		step = floorf((room - W) / float(n - 1))
 	h.set_meta("hand_mode", mode)
-	var x := 0.0
 	var y0 := TOP + HEAD_H + 4.0
-	for z in order:
-		var list: Array = groups[z[0]]
-		var ok := 0
-		for o in list:
-			if not o.get("off", false):
-				ok += 1
-		var cols := list.size() if mode == "full" else ceili(list.size() / 2.0)
-		var step := W + GAP - ov
-		var colw := (cols - 1) * step + W
-		_header(h, Rect2(x, TOP, colw, HEAD_H), str(z[1]), ok, list.size(), str(z[0]))
-		for i in list.size():
-			var o: Dictionary = list[i]
-			var c: Control
-			if mode == "full":
-				c = Kit.card(o, Vector2(W, H))
-				c.position = Vector2(x + i * (W + GAP), y0)
-			else:
-				c = Art.compact(o, Vector2(W, CH))
-				c.position = Vector2(x + floorf(i / 2.0) * step, y0 + (i % 2) * (CH + 4.0))
-			c.name = "Card_" + str(o.get("id", i))
-			c.set_meta("zone", z[0])
-			h.add_child(c)
-		x += colw + COL_GAP
+	var x := 0.0
+	for i in n:
+		var o: Dictionary = row[i][0]
+		var z: Array = row[i][1]
+		var c := Kit.card(o, Vector2(W, H))
+		c.position = Vector2(x, y0)
+		c.name = "Card_" + str(o.get("id", i))
+		c.set_meta("zone", z[0])
+		h.add_child(c)
+		_tag(h, Vector2(x, TOP), str(z[1]), str(z[0]), row[i][2], int(row[i][3]))
+		x += step
+	x = (x - step + W + COL_GAP) if n else 0.0
 	if far.size():
 		_chip(h, Rect2(x, y0, CHIP, H), far)
 		x += CHIP + COL_GAP
@@ -144,22 +127,21 @@ static func lay(h: Control, cards: Array) -> void:
 		x += W + COL_GAP
 
 
-static func _header(h: Control, r: Rect2, word: String, ok: int, n: int, z: String) -> void:
+const TAG_COL := {"head": Color("#ff4a4a"), "body": Color("#ff9a3c"), "legs": Color("#3ccf7a"), "clinch": Color("#c58cff"), "ground": Color("#5aa0ff")}
+
+
+## the small zone tag over a card; the first of its zone carries the zone's metas (tests: zone_col, zone_n) and the help
+static func _tag(h: Control, at: Vector2, word: String, z: String, first: bool, n: int) -> void:
 	var on := lit == z
-	var p := Kit.box(h, r, Kit.GOLD if on else Color(0.043, 0.063, 0.125, 0.85), Kit.CLEAR, 2)
+	var p := Kit.box(h, Rect2(at, Vector2(58, HEAD_H - 2.0)), Kit.GOLD if on else TAG_COL.get(z, Kit.DIM), Kit.CLEAR, 2)
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	p.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	p.name = "Zone_" + z
-	p.set_meta("zone_col", z)
-	p.set_meta("zone_n", n)
-	var ink := Kit.INK if on else Color("#cfd6e6")
-	Kit.put(p, word, 16, ink, Rect2(10, 0, 120, r.size.y), HORIZONTAL_ALIGNMENT_LEFT, "slant")
-	var wd := Kit.font_of("slant").get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 4.0
-	Kit.put(p, str(ok), 14, ink if on else Color("#9fb0d0"), Rect2(10 + wd + 8, 1, 40, r.size.y), HORIZONTAL_ALIGNMENT_LEFT, "bold")
-	if on:
-		var all := Kit.box(p, Rect2(r.size.x - 46, 2, 42, r.size.y - 4), Color("#111111"), Kit.CLEAR, 2)
-		Kit.put(all, "ALL", 14, Kit.GOLD, Rect2(0, 0, 42, r.size.y - 4), HORIZONTAL_ALIGNMENT_CENTER, "bold")
-	Kit.help(p, "# %s\nYOU CAN THROW NOW|%d of %d\n- Click: only these cards (again: all)." % [word.capitalize(), ok, n], "up")
+	Kit.put(p, word, 14, Kit.INK, Rect2(0, 0, 58, HEAD_H - 2.0), HORIZONTAL_ALIGNMENT_CENTER, "bold")
+	if first:
+		p.name = "Zone_" + z
+		p.set_meta("zone_col", z)
+		p.set_meta("zone_n", n)
+	Kit.help(p, "# %s\nCARDS|%d\n- Click: only these cards (again: all)." % [word.capitalize(), n], "up")
 	p.gui_input.connect(func(e: InputEvent) -> void:
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			Kit.click()

@@ -36,6 +36,15 @@ static func rows(who: String, names: Array, head: int, body: int, crit: bool) ->
 	return [r1, r2, r3]
 
 
+## HUDC6: the third row split round its number - "FOR 7 TO THE HEAD" -> ["FOR", "7", "TO THE HEAD"], "FOR 12, HEAD AND BODY" ->
+## ["FOR", "12", "HEAD AND BODY"]: the HUD draws the number biggest (critic 5 item 5, his words kept)
+static func num_row(r3: String) -> Array:
+	var m := RegEx.create_from_string("^FOR (\\d+),? ?(.*)$").search(r3)
+	if m == null:
+		return ["", r3, ""]
+	return ["FOR", m.get_string(1), m.get_string(2)]
+
+
 ## a font size that fits `t` in `w` pixels of the condensed arcade face (about half an em a letter), never above `top`
 static func fit(t: String, w: float, top: int, low: int) -> int:
 	return clampi(int(w / (0.5 * maxf(1.0, float(t.length())))), low, top)

@@ -1,4 +1,5 @@
-/* THE HAND FOR BIG DECKS (S597, CARDFACE5 item 0, built by the main session).
+/* HUDC6 (S597): ONE ROW now - see groupHand (critic 5 item 6); the column / two-row text below is the history.
+   THE HAND FOR BIG DECKS (S597, CARDFACE5 item 0, built by the main session).
    Round 1 (v0.597.18): kind tabs. Owner on the kickboxing hand, 14 cards squeezed to ~70 px: "this looks terrible can read
    anythiing from huds, you need to adjust the hud you need to figure it out because mma will ahve a lot of cards".
    Round 2 (v0.597.20): ZONE COLUMNS, from his idea "the player clicks on opponents head select the kind of card then step in then
@@ -33,7 +34,9 @@ function css() { if (document.getElementById('f4hand-css')) return; const s = do
     + '#cards.mini .zg .ac h3{font-size:19px;line-height:20px;margin:0 6px 1px}#cards.mini .zg .ac .nb{gap:4px}#cards.mini .zg .ac .nb .x{display:none}'
     + '#cards .farchip{flex:0 0 ' + CHIP + 'px!important;min-width:' + CHIP + 'px!important;max-width:' + CHIP + 'px!important;justify-content:center;align-items:center;text-align:center;background:#0b1020;color:#ff8a80;font-size:15px;font-weight:700;font-style:italic;line-height:1.15;border:2px dashed #ff8a8077;cursor:default}'
     + '#cards .farchip b{display:block;font-size:34px;font-style:normal;color:#ff5a4f}'
-    + '#cards.fan .zg .ac:nth-child(n+3){margin-left:calc(var(--ov) * -1)}#cards.fan .zg .ac{position:relative}#cards.fan .zg .ac:hover{z-index:4;transform:translateY(-16px)}'
+    + '#cards.fan .ac[data-zt]~.ac[data-zt]{margin-left:calc(var(--ov) * -1)}#cards.fan .ac[data-zt]{position:relative}#cards.fan .ac[data-zt]:hover{z-index:4;transform:translateY(-16px)}'
+    + '#cards .ac .ztag{position:absolute;left:0;top:-20px;z-index:3;font:700 13px/18px Bahnschrift;font-style:normal;letter-spacing:1px;color:#111;background:#ff9a3c;padding:0 7px;border-radius:2px;pointer-events:none}#cards .ac[data-zk=head] .ztag{background:#ff4a4a}#cards .ac[data-zk=legs] .ztag{background:#3ccf7a}#cards .ac[data-zk=clinch] .ztag{background:#c58cff}#cards .ac[data-zk=ground] .ztag{background:#5aa0ff}'
+    + '#cards .zallc{flex:0 0 ' + CHIP + 'px!important;min-width:' + CHIP + 'px!important;justify-content:center;align-items:center;font:700 17px Bahnschrift;color:#111;background:var(--gold,#f5c542);cursor:pointer}#cards .zallc b{display:block;font-size:14px}'
     + '#ans:has(#cards.grp) #q{transform:translateY(-26px)}'
     + '#cards .zh .zall{margin-left:12px;padding:0 8px;background:#111;color:var(--gold,#f5c542);font-size:13px;cursor:pointer}'
     + '.f4zhot{cursor:pointer}.f4zhot:hover{outline:2px solid var(--gold,#f5c542);outline-offset:2px}';
@@ -41,7 +44,7 @@ function css() { if (document.getElementById('f4hand-css')) return; const s = do
 
 export function groupHand(row, CARDS) {
   css(); lastRow = row; lastCards = CARDS;
-  row.querySelector('.farchip')?.remove(); row.classList.remove('fan', 'mini');
+  row.querySelector('.farchip')?.remove(); row.querySelector('.zallc')?.remove(); row.classList.remove('fan', 'mini');
   for (const zc of [...row.querySelectorAll('.zc')]) { for (const el of [...zc.querySelectorAll('.ac')]) row.insertBefore(el, zc); zc.remove(); }
   const leads = [...row.querySelectorAll('.ac.lead[data-id]')];
   row.classList.toggle('grp', leads.length > 0); if (!leads.length) { jolt(row); return; }
@@ -50,23 +53,23 @@ export function groupHand(row, CARDS) {
     const m = /does not reach from (\w+) - it needs ([^<]+)/.exec(tip);
     if (m && !el.classList.contains('pick')) { far.push([c.n || id, m[2]]); el.style.display = 'none'; continue; }
     const z = zoneKey(c); if (!Z.has(z)) Z.set(z, []); Z.get(z).push(el); }
-  const anchor = row.querySelector(':scope > .ac.mv') || null;   /* the columns go before Feint / Guard */
+  const anchor = row.querySelector(':scope > .ac.mv') || null;   /* the zone cards go before Feint / Guard */
   const only = lit && Z.has(lit) ? lit : null;   /* owner S597: "make it so cards are shown by area (headkicks , punches when i click oponent head etc)" */
   if (only) for (const [k, els] of Z) if (k !== only) { for (const el of els) el.style.display = 'none'; Z.delete(k); }
+  /* HUDC6 (critic 5 item 6: "the hand changes shape ... one hand layout, always one row"): ONE ROW, every card the same size, the
+     cards of a zone side by side with a small zone tag on each (HEAD red, BODY orange ...); too many: they overlap like a held fan */
+  const inRow = [];
   for (const [k, n] of ZONES) { const els = Z.get(k); if (!els || !els.length) continue;
-    const ok = els.filter((e) => !e.classList.contains('off')).length;
-    const zc = document.createElement('div'); zc.className = 'zc' + (lit === k ? ' lit' : ''); zc.dataset.z = k;
-    zc.innerHTML = '<div class="zh" data-zh="' + k + '" data-tip="' + n.toLowerCase() + ': ' + ok + ' you can throw now, of ' + els.length + '">' + n + '<i>' + ok + '</i>' + (only ? '<b class="zall" data-zall="1" data-tip="show every card again">ALL</b>' : '') + '</div><div class="zg"></div>';
-    row.insertBefore(zc, anchor); const g = zc.querySelector('.zg'); for (const el of els) g.appendChild(el); }
+    for (const el of els) { el.dataset.zt = n; el.dataset.zk = k; if (!el.querySelector(':scope > .ztag')) el.insertAdjacentHTML('afterbegin', '<i class="ztag">' + n + '</i>'); row.insertBefore(el, anchor); inRow.push(el); } }
+  if (only) { const all = document.createElement('div'); all.className = 'ac zc zallc'; all.dataset.zall = '1'; all.dataset.tip = 'show every card again'; all.innerHTML = '<b>' + only.toUpperCase() + '</b>ALL'; row.insertBefore(all, inRow[0] || anchor); }
   if (far.length) { const chip = document.createElement('div'); chip.className = 'ac farchip';
     chip.dataset.tip = '<span class=no>OUT OF RANGE FROM HERE</span>' + far.map(([n, r]) => n + ' - needs ' + r).join('<br>');
     chip.innerHTML = '<b>' + far.length + '</b>OUT OF<br>RANGE';
-    row.insertBefore(chip, row.querySelector(':scope > .ac.mv') || null); }
-  const room = row.clientWidth, cols = [...row.querySelectorAll('.zc')], nIn = cols.map((zc) => zc.querySelectorAll('.ac').length);
-  const rest = [...row.children].filter((e) => e.classList.contains('ac') && e.style.display !== 'none').reduce((s, e) => s + (e.classList.contains('farchip') ? CHIP : W) + 14, 0);
-  const wide = (per) => nIn.reduce((s, n) => s + Math.ceil(n / per) * W + (Math.ceil(n / per) - 1) * GAP + 14, 0) + rest;
-  if (room > 0 && wide(1) > room) { row.classList.add('mini');
-    const need = wide(2); if (need > room) { const cards = nIn.reduce((s, n) => s + Math.ceil(n / 2), 0); row.classList.add('fan'); row.style.setProperty('--ov', Math.ceil((need - room) / Math.max(1, cards - cols.length) + 2) + 'px'); } }
+    row.insertBefore(chip, anchor); }
+  const room = row.clientWidth;
+  const rest = [...row.children].filter((e) => e.classList.contains('ac') && e.style.display !== 'none' && !inRow.includes(e)).reduce((s, e) => s + (e.classList.contains('farchip') || e.classList.contains('zallc') ? CHIP : W) + 14, 0);
+  const n = inRow.length, need = n * W + (n - 1) * 14 + rest;
+  if (room > 0 && n > 1 && need > room) { row.classList.add('fan'); row.style.setProperty('--ov', Math.ceil((need - room) / (n - 1) + 2) + 'px'); }
   jolt(row);   /* CARDFACE5: the card just played flashes and shakes */
 }
 

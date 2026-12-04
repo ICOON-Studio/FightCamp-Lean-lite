@@ -140,7 +140,7 @@ export function leadReason(N, ld, P = []) {
 export const ruleOf = (N, ld) => (!ld || ld.lead == null || (N.TUNE && N.TUNE.exch && ld.x >= N.TUNE.exch) ? '' : ld.why === 'he keeps it' && ld.ended === 'clinch' ? 'a tie-up ends it: the lead stays' : rule3(N, ld));
 /* NARRATE5: on the round's last exchange the next thing is the bell, never an attack that will not come */
 const nextOf = (N, ld, P) => { if (!ld || ld.lead == null) return ''; if (N.TUNE && N.TUNE.exch && ld.x >= N.TUNE.exch) return 'Next: the bell'; const r = leadReason(N, ld, P || []);
-  return (ld.lead === N.me ? 'Next: you attack' : `Next: ${N.names[ld.lead]} attacks`) + (r ? ' - ' + r : ''); };
+  return (ld.lead === N.me ? 'Next: you lead' : `Next: ${N.names[ld.lead]} leads`) + (r ? ' - ' + r : ''); };
 const tookOf = (P) => { const t = [0, 0]; for (const l of P) if (land(l)) t[1 - l.k] += l.dmg || 0; return t; };
 const an = (n) => (/^(8|11|18)(\D|$)/.test(String(n)) ? 'an' : 'a');
 const freshRound = () => ({ mine: { slipped: 0, rolled: 0, blocked: 0, short: 0, landed: {} }, ans: {}, ansHit: {}, cnt: [0, 0] });
@@ -178,7 +178,7 @@ export function onLine(N, e) {
 export function onPartial(N, L) {
   const P = L.filter((l) => l.p), c = L.find((l) => l.lk != null), A = c ? c.lk : P.length ? P[0].k : (L.find((l) => l.k != null) || { k: 0 }).k, b = N.beat;
   const lp = P.at(-1), ct = L.some((l) => / counters$/.test(l.t || ''));   /* critic: the slab said YOU attack while Iron countered */
-  return { k: A, last: N.last || '', why: hurtWhy(N, L.at(-1)), text: b ? b.text : lp && lp.k !== A ? `${tk(lp.k, Who(N, lp.k).toUpperCase())} ${ct ? vb(N, lp.k, 'counter', 'counters') : vb(N, lp.k, 'fire back', 'fires back')}` : `${tk(A, Who(N, A).toUpperCase())} ${vb(N, A, 'attack', 'attacks')}`, chain: chainOf(N, L), icon: b ? b.icon : 'hit' };
+  return { k: A, last: N.last || '', why: hurtWhy(N, L.at(-1)), text: b ? b.text : lp && lp.k !== A ? `${tk(lp.k, Who(N, lp.k).toUpperCase())} ${ct ? vb(N, lp.k, 'counter', 'counters') : vb(N, lp.k, 'fire back', 'fires back')}` : `${tk(A, Who(N, A).toUpperCase())} ${vb(N, A, 'lead', 'leads')}`, chain: chainOf(N, L), icon: b ? b.icon : 'hit' };
 }
 
 /* never the same WHY twice in a round (critic round 1): a repeat gets a second wording, or says it is the pattern again */

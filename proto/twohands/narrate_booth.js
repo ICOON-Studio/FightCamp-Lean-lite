@@ -98,7 +98,7 @@ export function booth(root, o) {
     /* NARRATE5 (critic: the booth lagged 0.5-1 s into a new exchange, the round story stayed 13 s into round 2): the moment an exchange starts, before its first picture, the booth clears to a one-line LAST and who attacks */
     begin(e) { if (!N || !el || !e) return; if (e.corner != null || e.round || e.end) { pendB = true; return; }   /* NARRATE6 (critic: a round-2 slab over the corner stool, the round story gone in 4.5 s): a corner line never opens the next exchange's booth */
       const k = e.lk != null ? e.lk : e.v && e.v.lead != null ? e.v.lead : e.k != null ? e.k : side;
-      draw({ n: e.x, k, last: N.last || '', text: `${tk(k, Who(N, k).toUpperCase())} ${vb(N, k, 'attack', 'attacks')}`, chain: '' }); },
+      draw({ n: e.x, k, last: N.last || '', text: `${tk(k, Who(N, k).toUpperCase())} ${vb(N, k, 'lead', 'leads')}`, chain: '' }); },
     /* NARRATE6: the round's one takeaway for the corner screen (its Try / Keep line, or why the round went that way) */
     takeaway() { return take; },
     /* the end panel's story (fight4.html shows it under the result) */

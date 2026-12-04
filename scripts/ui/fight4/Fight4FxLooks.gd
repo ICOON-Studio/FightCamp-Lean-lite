@@ -155,20 +155,9 @@ func _look_star(m: Dictionary, col: Color) -> void:   # CRITICAL: a white flash 
 	# "stop using this annoying glow remove it from everywhere and use better effect"): the soft radial burst is gone - the crit is
 	# 6 short hard strike lines in white over a dark under-stroke where his glove meets the other's head, behind the men (the fx
 	# layer is under them), in 0.08 s, held 0.15 s, gone in 0.2 s; the ring shakes (M.crit.shake).
-	var k := int(m.get("k", -1))
-	var at := C + Vector2((HEAD_DX if k == 0 else -HEAD_DX) if k >= 0 else 0.0, HEAD_Y - C.y)
-	var hit := _node(at)
-	for i in 6:
-		var a := (0.0 if k == 0 else (PI if k == 1 else -PI * 0.5)) + (i - 2.5) * 0.42   # fanned away from the thrower
-		var d := Vector2(cos(a), sin(a))
-		var p := PackedVector2Array([d * 46.0, d * 92.0])
-		_line(hit, p, Color(0.04, 0.05, 0.09, 0.9), 11.0)
-		_line(hit, p, Color.WHITE, 5.0)
-	hit.scale = Vector2(0.5, 0.5)
-	var th := _tw(hit)
-	th.tween_property(hit, "scale", Vector2.ONE, 0.08).set_ease(Tween.EASE_OUT)
-	th.tween_interval(0.15)
-	th.tween_property(hit, "modulate:a", 0.0, 0.2)
+	# HUDC6 (critic 5 item 12: "crit ticks ... above the men's heads ... the owner's rule is nothing near the men"): the strike
+	# lines are gone; the CRIT! slab (its own spot, the left edge) and the number roll carry the crit, the ring shakes.
+	pass
 
 
 func _look_drop(m: Dictionary, col: Color) -> void:   # DOWN: the floor answers - a shock ring, dust, the quake
@@ -252,13 +241,29 @@ func _look_shatter(m: Dictionary, col: Color) -> void:   # GUARD BROKEN: his shi
 
 ## HUDC4 (critic 3 item 4): the red beats in the EDGE band only (the ring centre clear); the heartbeat line runs only along the
 ## hurt man's own top plate (Fight4Fx._heartbeat), never across the ring
-func _look_pulse(m: Dictionary, col: Color) -> void:   # YOU ARE HURT: the screen's edges beat red, a heartbeat on his plate
-	var beat := _edges(Color(0.62, 0.0, 0.0, 0.94))
-	beat.modulate.a = 0.0
+## HUDC6 (critic 5 item 5, his 4 Dec "no glow"): the soft red edge haze is gone - a HARD 8 px red frame line round the screen
+## (under the plates' strip) beats on and off while he is hurt: no gradient, no fade
+const FRAME_PX := 8.0
+
+
+func _look_pulse(m: Dictionary, col: Color) -> void:   # YOU ARE HURT: a hard red frame beats round the screen, a heartbeat on his plate
+	var beat := _stage()
+	beat.name = "HurtFrame"
+	var top := Kit.RING_Y
+	for r in [Rect2(0, top, 1920, FRAME_PX), Rect2(0, 1080 - FRAME_PX, 1920, FRAME_PX), Rect2(0, top, FRAME_PX, 1080 - top), Rect2(1920 - FRAME_PX, top, FRAME_PX, 1080 - top)]:
+		var cr := ColorRect.new()
+		cr.color = Color("#e0202c")
+		cr.position = r.position
+		cr.size = r.size
+		cr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		beat.add_child(cr)
+	beat.visible = false
 	var tw := _tw(beat)
 	var last := 0.0
-	for k in [[0.08, 1.0], [0.2, 0.35], [0.3, 1.0], [0.52, 0.3], [0.6, 0.95], [0.72, 0.3], [0.82, 0.9], [1.0, 0.5]]:
-		tw.tween_property(beat, "modulate:a", k[1], (k[0] - last) * 1.7)
+	for k in [[0.0, true], [0.2, false], [0.3, true], [0.52, false], [0.6, true], [0.72, false], [0.82, true], [1.0, false]]:
+		tw.tween_interval((k[0] - last) * 1.7)
+		var on: bool = k[1]
+		tw.tween_callback(func(): beat.visible = on)
 		last = k[0]
 	if has_method("_heartbeat"):
 		call("_heartbeat", int(m.get("k", 0)), col)
@@ -320,105 +325,102 @@ func _look_lock(m: Dictionary, col: Color) -> void:   # HE IS OPEN: a sight clos
 
 
 ## HUDC1-3 (his mark ops/Feedback/2026-12-03-06 on the chevrons: "can the arrows be replaced with like a punch thrown to the
-## direction ? it looks cheap effects"). HUDC4 put a low smear on the canvas; critic 4 (docs/hudc4/exe_critic4_review.md item 4):
-## "it reads as a floor reflection or a skid mark ... replace the floor streak with the leader's glove thrust". HUDC5: THE LEAD IS
-## A PUNCH THROWN - a hard-edged motion trail in the leader's colour at SHOULDER height, from behind his back through his lead
-## glove toward the other man, 0.3 s, gone in 0.1 s; drawn BEHIND both men (the fx layer is under them), so it shows behind his
-## back and in the gap between the men. Then his rim (Fight4LeadRim) stays while he leads. No blur, no glow (his 4 Dec), no
-## icon, nothing over a man. The web page (proto/twohands/fx.js, look 'chev') uses the same stage numbers: LEAD_Y 425, the head
-## from x 960 -/+ 440 to 960 +/- 40, a tail up to 360 px, 20 px thick with a 6 px white core and two 3 px speed lines 17 px
-## above and below, 0.3 s ease-out, fade 0.1 s.
-const HEAD_Y := 188.0          # the heads on the ring picture (ring px), at the guard (the crit strike lines)
-const HEAD_DX := 78.0          # each head from the middle
+## direction ? it looks cheap effects"). HUDC5's 2-3 px streak read as a stray line on the ropes (critic 5, item 4). HUDC6: THE
+## LEAD IS A FLAT PUNCH SHAPE - a solid 46 px bar in the leader's colour ending in a fist block, from behind his back shoulder to
+## the other man's guard, two short speed lines behind it; hard edges, no glow, no fade: it slides in over 120 ms, holds 400 ms
+## and cuts off. Drawn BEHIND both men (the fx layer is under them). The web page (fx.js look 'chev') uses the same numbers.
 const LEAD_Y := 425.0          # stage px: the men's shoulders (the gloves at guard stand at ~380-450)
 const LEAD_FROM := 440.0       # stage px from the middle on the leader's side: behind his back
-const LEAD_TO := 40.0          # stage px past the middle: into the gap, at the other man
-const LEAD_TAIL := 360.0       # the longest tail, stage px
-const LEAD_H := 20.0
-const LEAD_S := 0.3
-const LEAD_OUT := 0.1
-const LEAD_LINE := 17.0        # the speed lines, above and below the trail
+const LEAD_TO := 40.0          # stage px past the middle: into the gap, at the other man's guard
+const LEAD_H := 46.0
+const FIST := Vector2(70, 66)  # the fist block at the head
+const LEAD_IN := 0.12
+const LEAD_HOLD := 0.4
+const HEAD_Y := 188.0          # the heads on the ring picture (ring px)
+const HEAD_DX := 78.0
 
 
-## the head of the trail at t (0..1), stage px
-static func lead_head(dir: float, t: float) -> Vector2:
-	return Vector2(960.0 + lerpf(-LEAD_FROM, LEAD_TO, t) * dir, LEAD_Y)
+## the head of the shape at t (0 = sliding in, 1 = landed), stage px
+static func lead_head(dir: float, t: float = 1.0) -> Vector2:
+	return Vector2(960.0 + (LEAD_TO - 220.0 * (1.0 - t)) * dir, LEAD_Y)
 
 
-## a comet: full colour at the nose, nothing at the tail (vertex colours, hard edges), h thick at the head
-static func _comet(head: Vector2, tail: float, h: float, dir: float, col: Color) -> Array:
-	var tl := head - Vector2(tail * dir, 0.0)
-	var nose := head + Vector2(h * 0.6 * dir, 0.0)
-	var pts := PackedVector2Array([tl, head + Vector2(0, -h * 0.5), nose, head + Vector2(0, h * 0.5)])
-	var cols := PackedColorArray([Color(col, 0.0), col, col, col])
-	return [pts, cols]
+## the shape's polygons (stage px, at rest): the bar, the fist, two speed lines - [points, colour]
+static func punch_shape(dir: float, col: Color) -> Array:
+	var head := lead_head(dir)
+	var tail := Vector2(960.0 - LEAD_FROM * dir, LEAD_Y)
+	var fx0 := head.x - FIST.x * dir
+	var h := LEAD_H * 0.5
+	var bar := PackedVector2Array([Vector2(tail.x, LEAD_Y - h), Vector2(fx0, LEAD_Y - h), Vector2(fx0, LEAD_Y + h), Vector2(tail.x, LEAD_Y + h)])
+	var fh := FIST.y * 0.5
+	var fist := PackedVector2Array([Vector2(fx0, LEAD_Y - fh), Vector2(head.x - 12.0 * dir, LEAD_Y - fh), Vector2(head.x, LEAD_Y - fh + 12.0),
+		Vector2(head.x, LEAD_Y + fh - 12.0), Vector2(head.x - 12.0 * dir, LEAD_Y + fh), Vector2(fx0, LEAD_Y + fh)])
+	var out: Array = [[bar, col], [fist, col.darkened(0.12)]]
+	for s: float in [-1.0, 1.0]:
+		var y := LEAD_Y + s * (h + 12.0)
+		var x1 := tail.x + 120.0 * dir
+		out.append([PackedVector2Array([Vector2(tail.x, y - 3.0), Vector2(x1, y - 3.0), Vector2(x1, y + 3.0), Vector2(tail.x, y + 3.0)]), col])
+	return out
 
 
 func _look_thrust(m: Dictionary, col: Color) -> void:
 	var dir := float(m.dir)
 	var st := _stage()
 	st.name = "LeadThrust"
-	var layers: Array = []   # [polygon, thickness, colour, y offset, tail share, lag px]: the trail, its white core, two speed lines
-	for spec in [[LEAD_H, col, 0.0, 1.0, 0.0], [LEAD_H * 0.3, Color(1, 1, 1, 0.95), 0.0, 0.7, 4.0], [3.0, col.lightened(0.35), -LEAD_LINE, 0.55, 46.0], [3.0, col.lightened(0.35), LEAD_LINE, 0.55, 46.0]]:
+	var c := Kit.ME if dir > 0.0 else Kit.HIM
+	for s in punch_shape(dir, c):
 		var p := Polygon2D.new()
+		p.polygon = s[0]
+		p.color = s[1]
+		p.antialiased = false
 		st.add_child(p)
-		layers.append([p] + spec)
-	var go := func(t: float) -> void:
-		var head := lead_head(dir, t)
-		var tail := LEAD_TAIL * clampf(t * 2.0, 0.2, 1.0)
-		for l in layers:
-			var c: Array = _comet(head + Vector2(-float(l[5]) * dir, float(l[3])), tail * float(l[4]), float(l[1]), dir, l[2])
-			(l[0] as Polygon2D).polygon = c[0]
-			(l[0] as Polygon2D).vertex_colors = c[1]
-	go.call(0.0)
+	st.position.x = -220.0 * dir
 	var tw := _tw(st)
-	tw.tween_method(go, 0.0, 1.0, LEAD_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tw.tween_property(st, "modulate:a", 0.0, LEAD_OUT)
+	tw.tween_property(st, "position:x", 0.0, LEAD_IN).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(LEAD_HOLD)
+	tw.tween_callback(func(): st.visible = false)   # cut off, no fade
 
 
-func _look_card(m: Dictionary, col: Color) -> void:   # the referee: his card comes up, tape closes the fight
-	for t in [[132.0, -1.0], [396.0, 1.0]]:
-		var tape := Control.new()
-		tape.clip_contents = true
-		tape.position = Vector2(1920 * t[1], t[0])
-		tape.size = Vector2(1920, 24)
-		tape.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		root.add_child(tape)
-		var bg := ColorRect.new()
-		bg.color = INK
-		bg.size = tape.size
-		tape.add_child(bg)
-		for k in 42:
-			_poly(tape, PackedVector2Array([Vector2(k * 48, 24), Vector2(k * 48 + 24, 24), Vector2(k * 48 + 48, 0), Vector2(k * 48 + 24, 0)]), col)
-		_tw(tape).tween_property(tape, "position:x", 0.0, 0.35).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+## HUDC6 (critic 5 item 11: "the warning tape runs right across the ring ... the loudest thing on the screen"): ONE short 44 px
+## hazard band ABOVE the ring, under the ribbon (stage x 600-1320, y 196-240) - clear of the men, the range tabs and the hand;
+## the referee's "!" card at its left end; a point taken shows its "-1" at its right end. fx.js .fx-band is the web twin.
+const BAND := Rect2(600, 196, 720, 44)   # HUDC6: a strip above the ring, under the ribbon - clear of the men, the range tabs and the hand
+
+
+func _look_card(m: Dictionary, col: Color) -> void:   # the referee: one hazard band, his card in it
+	var st := _stage()
+	st.name = "WarnBand"
+	var tape := Control.new()
+	tape.clip_contents = true
+	tape.position = Vector2(BAND.position.x - BAND.size.x, BAND.position.y)
+	tape.size = BAND.size
+	tape.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	st.add_child(tape)
+	var bg := ColorRect.new()
+	bg.color = INK
+	bg.size = tape.size
+	tape.add_child(bg)
+	var bh := BAND.size.y
+	for k in int(BAND.size.x / 48.0) + 2:
+		_poly(tape, PackedVector2Array([Vector2(k * 48, bh), Vector2(k * 48 + 24, bh), Vector2(k * 48 + 24 + bh * 0.5, 0), Vector2(k * 48 + bh * 0.5, 0)]), col)
+	_tw(tape).tween_property(tape, "position:x", BAND.position.x, 0.3).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 	var card := Panel.new()
-	card.add_theme_stylebox_override("panel", Kit.style(col, INK, 12, 5))
-	card.size = Vector2(104, 144)
-	card.pivot_offset = card.size / 2
-	card.position = C + Vector2(-470 - 52, 4 - 72)
+	card.add_theme_stylebox_override("panel", Kit.style(col, INK, 6, 4))
+	card.size = Vector2(56, 74)
+	card.position = Vector2(BAND.position.x - 70, BAND.position.y - 15)
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(card)
+	st.add_child(card)
 	if str(m.mark) != "":
-		Kit.put(card, str(m.mark), 70, INK, Rect2(0, 0, 104, 144), HORIZONTAL_ALIGNMENT_CENTER)
+		Kit.put(card, str(m.mark), 52, INK, Rect2(0, 0, 56, 74), HORIZONTAL_ALIGNMENT_CENTER)
 	card.scale = Vector2(0.0, 1.0)
-	card.rotation = deg_to_rad(-30)
-	card.position.y += 170
-	var tw := _tw(card).set_parallel()
-	tw.tween_property(card, "scale", Vector2.ONE, 0.5).set_delay(0.15).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_property(card, "rotation", deg_to_rad(-12), 0.5).set_delay(0.15).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_property(card, "position:y", card.position.y - 170, 0.5).set_delay(0.15).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	card.pivot_offset = card.size / 2
+	_tw(card).tween_property(card, "scale", Vector2.ONE, 0.3).set_delay(0.15).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	if m.has("minus"):
-		var mi := Kit.put(root, "-1", 150, col, Rect2(C + Vector2(470 - 110, -110), Vector2(220, 200)), HORIZONTAL_ALIGNMENT_CENTER)
-		mi.add_theme_constant_override("outline_size", 16)
+		var mi := Kit.put(st, "-1", 64, col, Rect2(BAND.end.x + 10, BAND.position.y - 20, 160, 84), HORIZONTAL_ALIGNMENT_CENTER)
+		mi.add_theme_constant_override("outline_size", 12)
 		mi.add_theme_color_override("font_outline_color", INK)
 		mi.modulate.a = 0.0
-		mi.position.y -= 240
-		var tm := _tw(mi)
-		tm.tween_interval(0.3)
-		tm.tween_property(mi, "position:y", mi.position.y + 240, 0.39).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		tm.parallel().tween_property(mi, "modulate:a", 1.0, 0.39)
-		tm.tween_interval(0.6)
-		tm.tween_property(mi, "modulate:a", 0.0, 0.3)
+		_tw(mi).tween_property(mi, "modulate:a", 1.0, 0.15).set_delay(0.3)
 
 
 ## HUDC4 (critic 3 item 1: "Delete the purple dashed boxes round the men ... they look like a debug overlay"): the feint draws

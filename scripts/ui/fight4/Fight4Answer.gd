@@ -26,17 +26,19 @@ func coming(left: Control, title: String, small: String, col: Color) -> void:
 	var G: Dictionary = scr.G
 	var cur = G.cur
 	Kit.outline(Kit.put(left, title, 24, col, Rect2(12, 0, 428, 32), HORIZONTAL_ALIGNMENT_LEFT, "slant"))
-	Kit.outline(Kit.wrap_text(left, small, 16, Kit.CAP, Rect2(12, 30, 440, 44)))   # HUDC3 item 4
+	Kit.outline(Kit.wrap_text(left, small, 20, Color.WHITE, Rect2(12, 30, 440, 48)))   # HUDC6 (critic 5 item 8): 20 px white, not 14 px yellow
 	if cur == null or cur.k != 1:
 		return
-	var thrown: Array = scr.his_thrown()
+	# HUDC6 (critic 5 fault 4, "the defence strip says one thing and shows another"): only what the RULES show is named - his
+	# first punch, then each one he has thrown (cur.i). The old "or i < his_thrown().size()" read the beats still on screen from
+	# the LAST exchange, so on the defence frame all three tiles named their punch: a rules leak on screen.
 	var shown: int = maxi(1, int(cur.i))
 	var nn: int = cur.combo.size()   # HUDC1: the slots fit the left box (it ends where the hand starts)
 	var sz := Vector2(minf(SLOT.x, floorf((428.0 - 8.0 * (nn - 1)) / maxf(1, nn))), SLOT.y)
 	for i in cur.combo.size():
 		var id: String = cur.combo[i]
 		var node: Control
-		if i < shown or i < thrown.size():
+		if i < shown:
 			var od: Dictionary = C.odds(G, 1, id, {})
 			var c: Dictionary = D.CARDS[id]
 			var fk: bool = i == 0 and cur.get("feintDone", 0)
@@ -80,7 +82,7 @@ func draw_answer(left: Control, hand: Control) -> void:
 	var od1: Dictionary = C.odds(G, 1, cur.combo[0], {})
 	var more := (" and that %d more follow%s" % [n - 1, "" if n > 2 else "s"]) if n > 1 else ". It is the only one"
 	coming(left, str(o.n).to_upper() + " THROWS", "You see his first punch%s." % more, Kit.HIM)
-	Kit.put(hand, "YOUR MOVE - pick one card. Every number is against this combination, from where you stand (%s)." % D.RANGE_N[mini(4, d)], 14, Kit.GOLD, Rect2(0, 0, 1400, 22))
+	Kit.put(hand, "YOUR MOVE - pick one card. Every number is against this combination, from where you stand (%s)." % D.RANGE_N[mini(4, d)], 20, Color.WHITE, Rect2(0, 0, 1400, 26))   # HUDC6 item 8: 20 px white
 	var cards: Array = []
 	var bp: int = int(C.block_p(T, f))
 	var sp: int = int(C.slip_p(T, f))
@@ -159,7 +161,7 @@ func draw_react(left: Control, hand: Control) -> void:
 	if w.kind == "counter":
 		var mt := "YOU READ THE FEINT" if cur.get("feintPunish", 0) else ("HE FELL SHORT" if cur.get("lastLead", "") == "short" else "HE MISSED")
 		coming(left, mt, "Counter now and his combination ends, or stay covered.", Kit.GOLD)
-		Kit.put(hand, "COUNTER? - one click.", 14, Kit.GOLD, Rect2(0, 0, 1400, 22))
+		Kit.put(hand, "COUNTER? - one click.", 20, Color.WHITE, Rect2(0, 0, 1400, 26))   # HUDC6 item 8: 20 px white
 		for x in w.opts:
 			if x.t == "counter":
 				cards.append(_punch(x, {"counter": 1}, "COUNTER - YOU LEAD", int(D.CARDS[x.id].cost), "+ his combination ends, you lead"))
@@ -169,7 +171,7 @@ func draw_react(left: Control, hand: Control) -> void:
 			"cb": scr.react_done.bind({"t": "stay"}), "tip": "# Keep %s\nWHAT FOLLOWS|still meets your %s\nSTOP EVERY PUNCH|you lead anyway\nCOSTS|nothing" % ["blocking" if bl else "slipping", "block" if bl else "slip"]})
 	elif w.kind == "hurt":
 		coming(left, "YOU ARE HURT", "%d more coming. Change your pick?" % (cur.combo.size() - cur.i), Kit.RED)
-		Kit.put(hand, "YOU ARE HURT - one click.", 14, Kit.GOLD, Rect2(0, 0, 1400, 22))
+		Kit.put(hand, "YOU ARE HURT - one click.", 20, Color.WHITE, Rect2(0, 0, 1400, 26))   # HUDC6 item 8: 20 px white
 		for x in w.opts:
 			if x.t == "cover":
 				cards.append({"art": "guard", "cost": 1, "name": "Cover up", "kind": "COVER UP", "kind_col": Kit.GRN, "big": "%d%%" % (int(C.block_p(T, f)) - int(T.coverPen)), "big_col": Kit.GRN,
@@ -187,7 +189,7 @@ func draw_react(left: Control, hand: Control) -> void:
 	else:
 		var kind := "CRITICAL" if cur.get("lastLead", "") == "crit" else ("GUARD BROKEN" if cur.get("broke", 0) else "HE IS HURT")
 		coming(left, kind, "One more punch with no defence for him (crit +%s, costs %s more), or bank it." % [D.num(T.cPress), D.num(T.pressCost)], Kit.ME)
-		Kit.put(hand, "PRESS? - one click.", 14, Kit.GOLD, Rect2(0, 0, 1400, 22))
+		Kit.put(hand, "PRESS? - one click.", 20, Color.WHITE, Rect2(0, 0, 1400, 26))   # HUDC6 item 8: 20 px white
 		for x in w.opts:
 			if x.t == "press":
 				cards.append(_punch(x, {"press": 1}, "PRESS", int(D.CARDS[x.id].cost) + int(T.pressCost), "+ no defence for him"))

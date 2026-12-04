@@ -13,6 +13,7 @@ func _initialize() -> void:
 	_check(Call.rows("YOU", ["Jab", "Cross", "Hook"], 8, 4, false) == ["YOU HIT HIM WITH", "JAB, CROSS AND HOOK", "FOR 12, HEAD AND BODY"], "three, both zones")
 	_check(Call.rows("YOU", ["Left Uppercut", "Body Cross", "Left Body Hook"], 9, 9, false)[1] == "3 PUNCHES", "long list shortens")
 	_check(Call.fit("THE JAB", 500.0, 96, 46) == 96 and Call.fit("THE LEFT BODY HOOK AND MORE", 500.0, 96, 46) == 46, "fit clamps")
+	_check(Call.num_row("FOR 7 TO THE HEAD") == ["FOR", "7", "TO THE HEAD"] and Call.num_row("FOR 12, HEAD AND BODY") == ["FOR", "12", "HEAD AND BODY"], "HUDC6: the number row")
 	print("FIGHT4_CALL %s fails=%d" % ["PASS" if _fails == 0 else "FAIL", _fails])
 	quit(1 if _fails > 0 else 0)
 

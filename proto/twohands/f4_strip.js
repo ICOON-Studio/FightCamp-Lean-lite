@@ -27,7 +27,7 @@ export function pairTiles(beats, pics, keyOf, names) {
 export function holoC(k, col, head, hmax, body, bmax, hurtH, hurtB, cH = 0, cB = 0) {
   const id = 'hc' + k, HC = hurtH ? '#ff4d4d' : col, BC = hurtB ? '#ff4d4d' : col;
   const fill = (frac, top, bot, c, op) => { const y = bot - (bot - top) * Math.max(0, Math.min(1, frac)); return '<rect x="0" y="' + y.toFixed(1) + '" width="80" height="' + (bot - y).toFixed(1) + '" fill="' + c + '" opacity="' + op + '"/>'; };
-  const torso = 'M21 31 Q39 26 57 31 L54 52 Q52 62 50 72 L28 72 Q26 62 24 52 Z', st = (c, w = 2) => 'stroke="' + c + '" stroke-width="' + w + '" fill="none" filter="url(#g' + id + ')"';
+  const torso = 'M21 31 Q39 26 57 31 L54 52 Q52 62 50 72 L28 72 Q26 62 24 52 Z', st = (c, w = 2) => 'stroke="' + c + '" stroke-width="' + w + '" fill="none"'   /* HUDC6 (no glow): no blur */;
   const fig = '<svg class="fig" viewBox="0 0 78 132" width="78" height="132"><defs><clipPath id="h' + id + '"><circle cx="39" cy="15" r="11"/></clipPath><clipPath id="b' + id + '"><path d="' + torso + '"/></clipPath>'
     + '<filter id="g' + id + '" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
     + '<g clip-path="url(#h' + id + ')"><rect width="80" height="30" fill="#05070c" opacity=".75"/>' + (cH ? fill((head + cH) / hmax, 4, 26, '#fff', '.9') : '') + fill(head / hmax, 4, 26, HC, hurtH ? '.95' : '.6') + '</g>'

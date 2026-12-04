@@ -10,8 +10,8 @@ const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const Answer := preload("res://scripts/ui/fight4/Fight4Answer.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 
-const CARD_W := 176.0
-const CARD_H := 250.0
+const CARD_W := 166.0   # HUDC6 (critic 5 item 6): one card size on every hand - the lead hand's height (Fight4HandLay.H)
+const CARD_H := 226.0
 
 
 static func redraw(scr) -> void:
@@ -91,6 +91,9 @@ static func _after(scr, big: Control) -> void:
 	var nums := ""
 	if end.size():
 		reason = str(end[0].sub) if str(end[0].sub) != "" else str(end[0].title)
+		if str(end[0].side) in ["me", "he"] and str(end[0].sub) != "":   # HUDC6 (critic 5 item 9): the verdict names the man
+			var lk := 0 if str(end[0].side) == "me" else 1
+			reason = verdict(reason, str(scr.hud.who[lk]), str(scr.hud.who[1 - lk]))
 		var rest: Array = []
 		for e in end.slice(1):
 			rest.append((str(e.title) + " " + str(e.sub)).strip_edges())
@@ -129,6 +132,26 @@ static func _after(scr, big: Control) -> void:
 	b.pivot_offset = b.size * 0.5
 	pulse.tween_property(b, "scale", Vector2(1.03, 1.03), 0.5)
 	pulse.tween_property(b, "scale", Vector2.ONE, 0.5)
+
+
+## HUDC6 (critic 5 fault 6: "MADE HIM MISS AND COUNTERED in red ... it is Iron who made you miss, but it reads as if you did"):
+## the rules' why (F4Finish, said of the man who takes the lead) with the men named - "IRON MADE YOU MISS AND COUNTERED",
+## "YOU BROKE IRON'S GUARD", "IRON HIT AIR" (the why that is about the man who lost it names him)
+static func verdict(why: String, lead: String, other: String) -> String:
+	var ls := "YOUR" if lead == "YOU" else lead + "'S"
+	var os := "YOUR" if other == "YOU" else other + "'S"
+	match why:
+		"made him miss and countered": return "%s MADE %s MISS AND COUNTERED" % [lead, other]
+		"he made him miss": return "%s MADE %s MISS" % [lead, other]
+		"his trade landed harder": return "%s TRADE LANDED HARDER" % ls
+		"he broke the guard": return "%s BROKE %s GUARD" % [lead, os]
+		"his jab won it": return "%s JAB WON IT" % ls
+		"he hit air": return "%s HIT AIR" % other
+		"he threw nothing": return "%s THREW NOTHING" % other
+		"the critical hit": return "%s CRITICAL HIT" % ls
+		"the knockdown": return "%s KNOCKDOWN" % ls
+		"the faster man after the break": return "%s - FASTER AFTER THE BREAK" % lead
+	return why.to_upper()
 
 
 ## cards along the bottom: look B full-art cards, up to CARD_W wide, as many as fit in one row

@@ -206,6 +206,8 @@ static func lanes(T: Array, X: Dictionary) -> Dictionary:
 				var m := rx(" answers: (.*)$").search(str(x.t))
 				if m and x.has("k"):
 					ans[x.k] = "Trade" if m.get_string(1).begins_with("Trade, ") else m.get_string(1)
+				elif x.has("k") and str(x.t).ends_with(" covers up"):
+					ans[x.k] = "Cover up"   # HUDC6 (critic 5 fault 7): the react card replaces his first pick - the tile says what the booth says
 		if t.has("p"):
 			var e: Dictionary = t.p
 			var mine: bool = e.k == ME
@@ -386,7 +388,7 @@ static func lanes(T: Array, X: Dictionary) -> Dictionary:
 				w.append("TIRED - STAMINA %s of %s" % [D.num(s[2]), D.num(f.stMax)])
 			if w.size():
 				now.append(("YOU " if k == ME else str(f.n).to_upper() + " ") + ", ".join(w))
-		end.append({"side": "now", "title": "NOW", "sub": "   ".join(now) if now.size() else "nobody hurt or tired", "tip": ""})
+		end.append({"side": "now", "title": "NOW", "sub": "   ".join(now) if now.size() else "both above the hurt line, neither tired", "tip": ""})
 	unique_pics(cols)
 	return {"cols": cols, "end": end}
 

@@ -54,12 +54,12 @@
 @keyframes fxShard{0%{transform:scale(.4);opacity:0}10%,20%{transform:scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.75);opacity:0}}
 @keyframes fxCrack{0%{opacity:0;transform:scale(1.3)}25%{opacity:1;transform:scale(1)}100%{opacity:.7}}
 /* pulse - YOU ARE HURT: a heartbeat, the screen beats red */
-.fx-beat{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#0000 28%,#7a0000f0 100%);animation:fxBeat 1.7s ease-in-out both}
+.fx-beat{position:absolute;left:0;right:0;top:145px;bottom:0;background:none;border:8px solid #e0202c;animation:fxBeat 1.7s steps(1,end) both}   /* HUDC6 (critic 5 item 5, no glow): a hard 8 px red frame, not a haze */
 .fx-ecg{position:absolute;left:0;width:100%;top:calc(var(--cy) + 34px);height:110px}
 .fx-ecg path{fill:none;stroke:var(--fxc);stroke-width:5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:fxDraw 1s .05s linear forwards}
 .fx-t-pulse{animation:fxThump .75s ease-in-out 2}
 .fx-t-pulse b{animation:fxChroma .6s ease-out both}
-@keyframes fxBeat{0%{opacity:0}8%{opacity:1}20%{opacity:.35}30%{opacity:1}52%{opacity:.3}60%{opacity:.95}72%{opacity:.3}82%{opacity:.9}100%{opacity:.5}}
+@keyframes fxBeat{0%{opacity:1}20%{opacity:0}30%{opacity:1}52%{opacity:0}60%{opacity:1}72%{opacity:0}82%{opacity:1}100%{opacity:0}}
 @keyframes fxDraw{to{stroke-dashoffset:0}}
 @keyframes fxThump{0%,100%{transform:scale(1)}18%{transform:scale(1.09)}36%{transform:scale(1)}48%{transform:scale(1.05)}}
 @keyframes fxChroma{0%{text-shadow:-30px 0 #ff2b2b,30px 0 #2bd9ff;opacity:0}25%{opacity:1}60%{text-shadow:-9px 0 #ff2b2b,9px 0 #2bd9ff}100%{text-shadow:-4px 0 #ff2b2b,4px 0 #2bd9ffaa}}
@@ -103,7 +103,18 @@
 @keyframes fxThrust{0%{transform:translateX(-440px)}100%{transform:translateX(40px)}}
 @keyframes fxSmGrow{0%{transform:scaleX(.2)}50%{transform:scaleX(1)}100%{transform:scaleX(1)}}
 @keyframes fxSmOut{to{opacity:0}}
-#ring[data-lead=me] #layb{filter:drop-shadow(-6px 0 0 #5aa0ffe6)}#ring[data-lead=he] #layr{filter:drop-shadow(6px 0 0 #ff5d5de6)}
+/* HUDC6 (critic 5 item 4): THE LEAD IS A FLAT PUNCH SHAPE - a solid 46 px bar in the leader's colour ending in a fist block, from
+   behind his back shoulder (960 -/+ 440) to the other man's guard (960 +/- 40), two short speed lines behind it; hard edges, no
+   glow, no fade: it slides in over 120 ms, holds 400 ms and cuts off. The rim is gone: a flat ellipse lies under the leader's
+   boots (f4_hudc6.js #leadell). The .exe draws the same (Fight4FxLooks.punch_shape, Fight4LeadRim). */
+.fx-pn{position:absolute;left:0;top:0;width:0;height:0;animation:fxPunchIn .12s cubic-bezier(.2,.8,.3,1) both,fxCut 0s .52s forwards}
+.fx-pn i{position:absolute;display:block;background:var(--fxc)}.fx-pb{left:-440px;width:410px;top:-23px;height:46px}
+.fx-pf{left:-30px;width:70px;top:-33px;height:66px;filter:brightness(.88);clip-path:polygon(0 0,58px 0,100% 12px,100% 54px,58px 100%,0 100%)}
+.fx-pl{left:-440px;width:120px;height:6px}.fx-pl.u{top:-38px}.fx-pl.d{top:32px}
+@keyframes fxPunchIn{0%{transform:translateX(-220px)}100%{transform:none}}@keyframes fxCut{to{visibility:hidden}}
+.fx-tape.fx-band{top:196px;left:600px;width:720px;height:44px;box-shadow:none;background:repeating-linear-gradient(-60deg,var(--fxc) 0 24px,#0a0d17 24px 48px)}
+.fx-refb{position:absolute;left:530px;top:181px;width:56px;height:74px;border-radius:6px;background:var(--fxc);border:4px solid #0a0d17;display:flex;align-items:center;justify-content:center;font:900 52px Bahnschrift,"Segoe UI",sans-serif;color:#0a0d17;z-index:2}
+.fx-minb{position:absolute;left:1330px;top:176px;font:900 64px/84px Bahnschrift,"Segoe UI",sans-serif;color:var(--fxc);-webkit-text-stroke:4px #0a0d17;paint-order:stroke fill;z-index:2}
 .fx-t-chev{top:230px;animation:fxFrom .45s cubic-bezier(.2,1.3,.4,1) both}
 .fx-t-chev b{font-size:56px;line-height:1.3;padding:0 52px;background:var(--fxc);color:#0a0d17;-webkit-text-stroke:0;text-shadow:none;clip-path:polygon(22px 0,100% 0,calc(100% - 22px) 100%,0 100%)}
 .fx-t-chev b svg{width:48px;height:48px;vertical-align:-8px;margin-right:12px}
@@ -188,16 +199,13 @@
     shatter: (m) => [['50% 45%,0 0,56% 0', -200, -160, -45], ['50% 45%,56% 0,100% 0,100% 40%', 220, -140, 38], ['50% 45%,100% 40%,100% 100%,58% 100%', 240, 150, 62], ['50% 45%,58% 100%,20% 100%,0 68%', -70, 240, -28], ['50% 45%,0 68%,0 0', -270, 40, -72]]
       .map(([p, dx, dy, r]) => `<div class="fx-c fx-shard" style="clip-path:polygon(${p});--dx:${dx}px;--dy:${dy}px;--r:${r}deg"><svg viewBox="0 0 32 32"><path d="${SHIELD}" fill="${m.c}" stroke="#fff" stroke-width="1.2"/><path d="M16 5v22M7 12h18" stroke="#fff8" stroke-width="1"/></svg></div>`).join('')
       + `<svg class="fx-c fx-crack" viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="none" stroke="#fff" stroke-width=".35" opacity=".75"><path d="M50 50 38 30 33 12M50 50 68 26M50 50 80 53M50 50 62 78M50 50 40 86M50 50 22 60M38 30 26 34M68 26 82 20M62 78 74 74M22 60 18 74"/></g></svg><div class="fx-flash" style="background:#fff;animation-delay:.16s;animation-duration:.3s"></div>`,
-    pulse: () => `<div class="fx-beat"></div><svg class="fx-ecg" viewBox="0 0 1920 110" preserveAspectRatio="none"><path pathLength="1" vector-effect="non-scaling-stroke" d="M0 62H610l28-16 28 16h44l24 34 44-92 44 104 30-46h62l34-20 34 20h60l24 30 40-80 40 92 28-42H1920"/></svg>`,
+    pulse: () => `<div class="fx-beat"></div>`,   /* HUDC6: no heartbeat line across the ring (the .exe keeps it on his plate) */
     whoosh: () => Array.from({ length: 16 }, (_, i) => `<i class="fx-streak" style="--y:${150 + Math.round(rnd(i, 1) * 250)}px;--w:${200 + Math.round(rnd(i, 2) * 480)}px;--h:${3 + Math.round(rnd(i, 3) * 7)}px;--d:${(0.45 + rnd(i, 4) * 0.4).toFixed(2)}s;--dl:${(rnd(i, 5) * 0.55).toFixed(2)}s"></i>`).join(''),
-    star: (m) => { const pts = (k) => Array.from({ length: 28 }, (_, i) => { const a = (i / 28) * Math.PI * 2, r = (i % 2 ? 62 + rnd(i, 7) * 10 : 100 - rnd(i, 8) * 16) * k; return `${(Math.cos(a) * r).toFixed(1)},${(Math.sin(a) * r).toFixed(1)}`; }).join(' ');
-      return `<div class="fx-flash" style="background:#fff"></div><svg class="fx-c fx-burst" viewBox="-100 -100 200 200">${Array.from({ length: 18 }, (_, i) => { const a = (i / 18) * Math.PI * 2, w = 0.09; return `<path d="M0 0 L${Math.cos(a - w) * 100} ${Math.sin(a - w) * 100} L${Math.cos(a + w) * 100} ${Math.sin(a + w) * 100}z" fill="${m.c}" opacity="${i % 2 ? 0.35 : 0.6}"/>`; }).join('')}</svg>`
-        + `<div class="fx-c fx-pow"><svg viewBox="-104 -104 208 208" preserveAspectRatio="none"><polygon points="${pts(1)}" fill="${m.c}" stroke="#0a0d17" stroke-width="5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polygon points="${pts(0.8)}" fill="#ffe27a"/></svg></div>`
-        + Array.from({ length: 26 }, (_, i) => { const a = (i / 26) * Math.PI * 2 + i, d = 300 + (i * 47) % 300; return `<i class="fx-c fx-spark" style="--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d * 0.6}px;animation-delay:${0.05 + (i % 5) * 0.03}s"></i>`; }).join(''); },
+    star: () => '<div class="fx-flash" style="background:#fff"></div>',   /* HUDC6 (critic 5 item 12, no glow): no burst, no star, no sparks near the men - the CRIT! slab and the number carry it */
     drop: (m) => `<div class="fx-flash" style="background:${m.c};animation-delay:.37s"></div><div class="fx-c fx-wave"></div>`
       + Array.from({ length: 12 }, (_, i) => `<i class="fx-c fx-dust" style="--s:${50 + Math.round(rnd(i, 1) * 60)}px;--dx:${Math.round((i - 5.5) * 105)}px;--dy:${-30 - Math.round(rnd(i, 2) * 70)}px;animation-delay:${(0.37 + rnd(i, 3) * 0.12).toFixed(2)}s"></i>`).join(''),
-    chev: (m) => `<div class="fx-gl"><div class="fx-smw"><i class="fx-sm l u"></i><i class="fx-sm l d"></i><i class="fx-sm b"></i><i class="fx-sm c"></i></div></div>`,
-    card: (m) => `<div class="fx-tape" style="top:172px;--tx:-100%"></div><div class="fx-tape" style="top:366px;--tx:100%"></div><div class="fx-c fx-ref" style="left:calc(50% - 470px);top:calc(var(--cy) + 4px)">${m.mark}</div>${m.minus ? '<div class="fx-c fx-minus" style="left:calc(50% + 470px)">-1</div>' : ''}`,
+    chev: () => '<div class="fx-gl"><div class="fx-pn"><i class="fx-pl u"></i><i class="fx-pl d"></i><i class="fx-pb"></i><i class="fx-pf"></i></div></div>',   /* HUDC6: the flat punch shape */
+    card: (m) => `<div class="fx-tape fx-band" style="--tx:-100%"></div><div class="fx-refb">${m.mark}</div>${m.minus ? '<div class="fx-minb">-1</div>' : ''}`,   /* HUDC6 (critic 5 item 11): one short band above the ring, under the ribbon - never across it */
     ghost: (m, ttl) => `<div class="fx-c fx-fist"><svg viewBox="0 0 32 32"><rect x="5" y="9" width="20" height="15" rx="7" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M24 14c4 0 5 5 1 6" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/><rect x="9" y="22" width="12" height="7" rx="2" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/></svg></div>`,
   };
   const SOFT = { lock: 1, pulse: 1, drop: 1, ghost: 1 };   // looks with no band: a soft dark cloud keeps the word readable over the men

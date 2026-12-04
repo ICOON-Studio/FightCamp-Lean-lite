@@ -20,7 +20,7 @@ const MY_READ := ["you block where his first punch goes", "you slip his straight
 ## HUDC1 (S597, look C): no boxes - the ringside line under his plate (a white slanted line with a play mark), his picks under
 ## the opponent's plate, right-aligned (one line of picks, his read and stamina small under it); both outlined over the ring
 const RS_RECT := Rect2(24, 196, 700, 64)
-const HB_RECT := Rect2(1236, 196, 664, 200)
+const HB_RECT := Rect2(1236, 196, 664, 100)   # HUDC6: four rows at most - the booth's card stands under it (y 300)
 const ROW_H := 24.0
 
 var tape_line := ""   # GODOTFIGHT5: "From the tape: ..." (career mode), shown while nothing of his is seen yet
