@@ -15,7 +15,7 @@ extends SceneTree
 ## keeps its name and place; the career draws HIS boxer (the blue spot of the card fight) in the red corner he was booked in.
 ## Prints PICS2D_SET wrote=<n> refused=<n> gate_failed=<n>, writes <out_dir>/contacts.json (pixels + the gate's measures).
 
-const SIZE := 768
+var SIZE := 768   # SHARPMEN1 (S597): px=<n> renders bigger (frames.json camera render_px follows; web units stay 480)
 const Stage := preload("res://scripts/fight3d/FightStage.gd")
 const Player2 := preload("res://scripts/fight3d/v2/Player2.gd")
 const FightClips := preload("res://scripts/fight3d/FightClips.gd")
@@ -88,6 +88,7 @@ func _setup() -> bool:
 	if not args.is_empty():
 		out_dir = args[0]
 	only = _arg("only", "")
+	SIZE = int(_arg("px", "768"))
 	camv = CamPick.read(_arg)
 	yaw_deg = float(camv["yaw"])
 	report = _arg("gate", "on") == "report"

@@ -76,7 +76,7 @@
   const FR = new Map();
   function blueOnly(file, cx, k) { const key = file + '@' + k; if (FR.has(key)) return FR.get(key);
     const cv = document.createElement('canvas'); FR.set(key, cv); const im = new Image();
-    im.onload = () => { const w = Math.round(im.naturalWidth * k), h = Math.round(im.naturalHeight * k); cv.width = w; cv.height = h; const x = cv.getContext('2d'); x.translate(w, 0); x.scale(-1, 1); x.drawImage(im, 0, 0, w, h); x.setTransform(1, 0, 0, 1, 0, 0);   /* drawn mirrored, as the ring shows him */
+    im.onload = () => { const s = k * 480 / (im.naturalHeight || 480), w = Math.round(im.naturalWidth * s), h = Math.round(im.naturalHeight * s);   /* SHARPMEN1: a 1024 px frame is drawn as the 480 one */ cv.width = w; cv.height = h; const x = cv.getContext('2d'); x.translate(w, 0); x.scale(-1, 1); x.drawImage(im, 0, 0, w, h); x.setTransform(1, 0, 0, 1, 0, 0);   /* drawn mirrored, as the ring shows him */
       const d = x.getImageData(0, 0, w, h), p = d.data, cut = w - Math.round(cx * k) + 3;   /* mirrored: the other man is RIGHT of blue */
       for (let yy = 0; yy < h; yy++) for (let xx = Math.max(0, cut); xx < w; xx++) { const o = (yy * w + xx) * 4, r = p[o], g = p[o + 1], b = p[o + 2];
         const keep = (b > r + 30 && b > g) || (r > 165 && g > 120 && b > 85 && r - b < 120 && !(r > 205 && g > 205 && b > 205));   /* white wraps out: at this size they were the red man's specks */

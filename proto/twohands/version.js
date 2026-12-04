@@ -4,6 +4,9 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.24', date: '2026-12-04', items: [
+    'Sharper fighters: most fight pictures (men and women) are now drawn from 1024 px renders instead of 480, so outlines, faces and gloves stay crisp at the big ring size. Same poses, same places on the canvas.',
+  ] },
   { v: '0.597.23', date: '2026-12-04', items: [
     'Cards v4 (your marks on cards v2 / v3): OUR HOLO, small, in a plain dark seat at the bottom right of each card - the part a punch hits lit red, a hook\'s arc from its side, the uppercut\'s rising stroke; speed is three short notches on the seat\'s rim. No gold medallion, no plate across the painting.',
     'No glow anywhere on a card: the soft glow on the painting is gone - where the punch lands now has 4 short sharp white strike lines; the picked card is a plain gold frame. Click a card: it flashes and shakes once.',

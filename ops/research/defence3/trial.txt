@@ -1,0 +1,2 @@
+def3_probe.mjs n=5 seed=7 runs=ansHigh,ansCover,feinter,base name=TRIAL_SET tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1
+def3m_probe.mjs n=3 seed=7 runs=ansCover,ansCheck,base name=TRIAL_K3 tune=mergeCheck:0,ansCover:1,checkOwn:1,checkAll:1,kickRhythm:15,coverStep:10

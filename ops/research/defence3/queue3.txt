@@ -1,0 +1,28 @@
+def3_probe.mjs n=20 seed=1 runs=guess name=T
+def3_probe.mjs n=20 seed=2 runs=guess name=T
+def3_probe.mjs n=20 seed=3 runs=guess name=T
+def3_probe.mjs n=20 seed=4 runs=guess name=T
+def3_probe.mjs n=20 seed=1 runs=guess name=SET tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1
+def3_probe.mjs n=20 seed=2 runs=guess name=SET tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1
+def3_probe.mjs n=20 seed=3 runs=guess name=SET tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1
+def3_probe.mjs n=20 seed=4 runs=guess name=SET tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1
+def3_probe.mjs n=20 seed=1 runs=guess name=D2 tune=ansCover:1,rhythmBlock:1
+def3_probe.mjs n=20 seed=2 runs=guess name=D2 tune=ansCover:1,rhythmBlock:1
+def3_probe.mjs n=20 seed=3 runs=guess name=D2 tune=ansCover:1,rhythmBlock:1
+def3_probe.mjs n=20 seed=4 runs=guess name=D2 tune=ansCover:1,rhythmBlock:1
+def3_probe.mjs n=20 seed=1 runs=ansCover,think name=SETc15 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15
+def3_probe.mjs n=20 seed=2 runs=ansCover,think name=SETc15 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15
+def3_probe.mjs n=20 seed=3 runs=ansCover,think name=SETc15 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15
+def3_probe.mjs n=20 seed=4 runs=ansCover,think name=SETc15 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15
+def3_probe.mjs n=10 seed=1 runs=base name=SETc15 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15
+def3_probe.mjs n=10 seed=2 runs=base name=SETc15 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15
+def3_probe.mjs n=10 seed=3 runs=base name=SETc15 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15
+def3_probe.mjs n=10 seed=4 runs=base name=SETc15 tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15
+def3m_probe.mjs n=5 seed=1 runs=base name=K3cb5 tune=mergeCheck:0,ansCover:1,checkOwn:1,checkAll:1,kickRhythm:15,coverStep:10,checkBack:5
+def3m_probe.mjs n=5 seed=2 runs=base name=K3cb5 tune=mergeCheck:0,ansCover:1,checkOwn:1,checkAll:1,kickRhythm:15,coverStep:10,checkBack:5
+def3m_probe.mjs n=5 seed=3 runs=base name=K3cb5 tune=mergeCheck:0,ansCover:1,checkOwn:1,checkAll:1,kickRhythm:15,coverStep:10,checkBack:5
+def3m_probe.mjs n=5 seed=4 runs=base name=K3cb5 tune=mergeCheck:0,ansCover:1,checkOwn:1,checkAll:1,kickRhythm:15,coverStep:10,checkBack:5
+def3m_probe.mjs n=10 seed=1 runs=ansCheck name=K3cb5 tune=mergeCheck:0,ansCover:1,checkOwn:1,checkAll:1,kickRhythm:15,coverStep:10,checkBack:5
+def3m_probe.mjs n=10 seed=2 runs=ansCheck name=K3cb5 tune=mergeCheck:0,ansCover:1,checkOwn:1,checkAll:1,kickRhythm:15,coverStep:10,checkBack:5
+def3m_probe.mjs n=10 seed=3 runs=ansCheck name=K3cb5 tune=mergeCheck:0,ansCover:1,checkOwn:1,checkAll:1,kickRhythm:15,coverStep:10,checkBack:5
+def3m_probe.mjs n=10 seed=4 runs=ansCheck name=K3cb5 tune=mergeCheck:0,ansCover:1,checkOwn:1,checkAll:1,kickRhythm:15,coverStep:10,checkBack:5

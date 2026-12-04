@@ -34,6 +34,13 @@ Read first: ops/research/WORKER_S566.md, this brief, docs/hudc4/exe_critic4_revi
 9. The corner page: one line a man ("You landed: Body Jab x2, Check Hook (crit)"), no lone wrapped numbers.
 Leave NARREXE1's booth as it lands (its part B); if an item touches the booth, say it to the main session instead.
 
+## Added by the main session (S597, from SHARPMEN2's report)
+10. BOUNDS: ops/previews/s597_hudc1/hudc1_play.py reports card / HUD elements past the stage bottom at 1920x945 and 1920x1080 since
+    CARDFACE5's hand (at the bout start #throw is ~4 px past the bottom; more later in the bout). 0 outside at both sizes, web AND
+    the .exe (tools/jump_snapshot.gd BOUNDS on the hidden desktop). No card cut by the bottom edge.
+11. THE CUT: a 59 px (men) / 57 px (women) jump between red_body_hook_missed_r1 and red_rear_hook_landed_r1 in today's bout path
+    (over the 50 px bar; same on the 480 pictures, so not SHARPMEN's). Find which beat joins them and close it under 50 px.
+
 ## OWNED FILES
 scripts/ui/fight4/* layout files and Fight4Fx.gd (not Fight4CardFace.gd / Fight4CardArt.gd, not NARREXE1's booth file), the fight
 screen's .tscn, tests/fight4_screen_test.gd, proto/twohands/fx.js (the lead effect only), docs/HUDC5_RESULT.md, docs/hudc5/,
@@ -61,5 +68,5 @@ Our own screen.
 None: layout only; the rules never read it.
 
 ## Acceptance
-Items 1-9 in, mark 06 answered (the lead reads as a punch thrown toward the other man, behind the men), screen test green, a fresh
+Items 1-11 in, mark 06 answered (the lead reads as a punch thrown toward the other man, behind the men), screen test green, a fresh
 critic MATCH 8 + READ 8.

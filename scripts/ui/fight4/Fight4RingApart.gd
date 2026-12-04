@@ -35,6 +35,9 @@ static func pic(file: String) -> Dictionary:
 		if img.get_format() != Image.FORMAT_RGBA8:
 			img = img.duplicate()
 			img.convert(Image.FORMAT_RGBA8)
+		if img.get_height() != 480:   # SHARPMEN1: a 1024 px layer is read at the 480 px units every number here is in
+			img = img.duplicate()
+			img.resize(img.get_width() * 480 / img.get_height(), 480, Image.INTERPOLATE_BILINEAR)
 		var w := img.get_width()
 		var raw := img.get_data()
 		var u := img.get_used_rect()
