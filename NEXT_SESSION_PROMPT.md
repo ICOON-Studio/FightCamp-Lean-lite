@@ -18,10 +18,14 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   ops/research/TASK_PROGRESS4.md). The scale-up build waits for a step that passes + two critics at 7.
 - Earlier METHOD lines still in force: the section below.
 
-## HIS REAL-TIME IDEA (S599, open)
-He raised a real-time fight with a skill bar, stamina and cooldowns ("like project azoth does the skills or war craft"). Draft rules:
-ops/research/REALTIME_FIGHT_RULES_S599.md; drawing docs/mockups/s599/realtime_fight.png. NOT decided by him: replace the card fight or
-try beside (my default: beside, a greybox he plays first; no card-fight worker stopped). Icons: clear drawn symbols, no Ludo art.
+## HIS REAL-TIME IDEA -> THE MIX (S599, 5 Dec)
+He raised a real-time fight with a skill bar, stamina and cooldowns ("like project azoth does the skills or war craft"). Draft 1 went
+to five reviewers (John 4/5, Dola 6/6, Ziva 6/6, Arena 5/6 and 4/5: fails the bar). Then he asked "should we mix autobatller with mmo
+cast/controls ? or should player control fully the player . my ideas are not rules to be clear" and, offered both modes: "Only the
+mix". THE MIX = the fighter boxes alone (range, jabs, basic guard), the player casts six power punches, block / evade / feint / clinch
+and three stances. Rules: ops/research/REALTIME_FIGHT_RULES_S599.md section 8. Build brief: ops/research/TASK_RTMIX1.md (greybox page
+proto/twohands/rt.html + bots; contract OK) - launch it in the first free seat if it is not running. The card fight stays as it is
+until he has PLAYED the mix; no card-fight worker is stopped. His ideas are input, not rules. Icons: clear drawn symbols, no Ludo art.
 
 ## FIRST MESSAGE: prototype v game
 The product is the .exe (last: BUILD 5, 4 Dec 07:32). He said "i dont need the exe now": no export unless he asks. No public site

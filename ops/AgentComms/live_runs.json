@@ -246,6 +246,17 @@
    "worktree": "E:/FightCamp/wt/walk2b",
    "brief": "ops/research/TASK_WALK5.md",
    "note": "his \"Fix the stop first\". Briefed, NOT launched: three workers run (kicks 3, defence 5, progression 4). Launch in the first freed seat; holds Cascadeur; does not merge."
+  },
+  "RTMIX1": {
+   "id": "RTMIX1",
+   "status": "waiting",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC), not launched: memory RED 93% and 4 workers alive",
+   "started": "",
+   "eta": "3-5 h once launched",
+   "title": "The mix: a rough playable real-time fight - the fighter boxes alone, you cast the power punches, defence and stance; bots check it first",
+   "brief": "ops/research/TASK_RTMIX1.md",
+   "note": "S599 5 Dec: his \"Only the mix\". Launch in the first free seat on GREEN / AMBER, before WALK5."
   }
  },
  "codex_budget": {

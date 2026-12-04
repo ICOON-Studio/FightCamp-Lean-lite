@@ -5227,8 +5227,8 @@
    "status": "queued",
    "queued_at": "2026-12-03 01:07",
    "tries": 0,
-   "skips": 93,
-   "last_error": "2026-12-04 23:30 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)"
+   "skips": 101,
+   "last_error": "2026-12-04 23:47 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)"
   },
   {
    "id": "SQ359",
@@ -5294,20 +5294,25 @@
    "seat": "john",
    "brief": "research/RTFIGHT1_CRITIC_BRIEF.md",
    "stem": "RTFIGHT1_CRITIC_BRIEF_JOHN",
-   "status": "sent",
+   "status": "answered",
    "queued_at": "2026-12-04 23:30",
    "tries": 0,
    "sent_at": "2026-12-04 23:30",
-   "sent_ms": 1796419840081
+   "sent_ms": 1796419840081,
+   "answered_at": "2026-12-04 23:47",
+   "answer": "research/RTFIGHT1_CRITIC_BRIEF_JOHN.md",
+   "chars": 5465
   },
   {
    "id": "SQ365",
    "seat": "dola",
    "brief": "research/RTFIGHT1_CRITIC_BRIEF.md",
    "stem": "RTFIGHT1_CRITIC_BRIEF_DOLA",
-   "status": "queued",
+   "status": "answered",
    "queued_at": "2026-12-04 23:30",
-   "tries": 0
+   "tries": 0,
+   "note": "sent by hand in his Chrome 23:51; partial answer saved (items 1-8.3)",
+   "out": "research/RTFIGHT1_CRITIC_BRIEF_DOLA.md"
   }
  ]
 }
