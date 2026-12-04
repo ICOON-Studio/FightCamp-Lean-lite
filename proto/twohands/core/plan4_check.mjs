@@ -138,4 +138,12 @@ t('POOL and TUNE unchanged after the bouts', JSON.stringify(POOL) === pool0 && J
     t('r5 answer: the read plan and the base are untouched', base.rows.mid.a.combo[0] === 'cross' && base.rows.long.def === 'trade');
     { let err = ''; for (let i = 0; i < 30; i++) { const r = rngOf(900 + i), a = IDS[i % 3], b = IDS[(i + 1) % 3]; try { playBout(newBout(b, a, 950 + i, [{ plan: P4.answerPlan(randomPlan(b, r), randomPlan(a, r)) }, { plan: randomPlan(a, r) }])); } catch (e) { err = e.message; } } t('r5 answer plans of random plans play legal bouts', !err, err); }
   } catch (e) { t('r5 answer plan exists', false, e.message); } finally { for (const k of Object.keys(PT)) if (!(k in keep)) delete PT[k]; Object.assign(PT, keep); } }
+// r6 (PLANWATCH6): round 5 carries its own tilt line (round 3's), so a later change to ROUND3 or PT cannot move it
+{ const keep = { ...PT }; Object.assign(PT, { tilt: 0.5, tiltK: 0 }, P4.ROUND2, P4.ROUND3, P4.ROUND5 || {});
+  try { const T = (s) => +P4.tiltOf(s).toFixed(3);
+    t('r6 tilt: ROUND5 pins the line (tilt and tiltK)', 'tilt' in P4.ROUND5 && 'tiltK' in P4.ROUND5, JSON.stringify(P4.ROUND5));
+    t('r6 tilt: 0.6 at skill 0.5, 0.35 at 0.75, 0.2 at 0.9 and above', T(0.5) === 0.6 && T(0.75) === 0.35 && T(0.9) === 0.2 && T(1) === 0.2, [0.5, 0.75, 0.9, 1].map(T).join());
+    t('r6 tilt: falls with experience, never over 0.9', [0, 0.2, 0.4, 0.5, 0.6, 0.75, 0.9].every((s, i, a) => i === 0 || T(s) <= T(a[i - 1])) && T(0) <= 0.9, [0, 0.2, 0.4].map(T).join());
+    { const B = () => { const b = newBout('silk', 'iron', 7, [{ plan: FIELD.silk[0], skill: 0.5 }, { plan: FIELD.iron[0], skill: 0.9 }]); playBout(b); return b.G.log.map((l) => l.t).join('|'); }, a = B(); PT.tilt = 0.05; PT.tiltK = 0; const c = B(); t('r6 tilt: the line reaches the bout (a flat 0.05 plays another bout)', a !== c); }
+  } catch (e) { t('r6 tilt line exists', false, e.message); } finally { for (const k of Object.keys(PT)) if (!(k in keep)) delete PT[k]; Object.assign(PT, keep); } }
 console.log('PLAN4_CHECK ok=' + ok + ' bad=' + bad);

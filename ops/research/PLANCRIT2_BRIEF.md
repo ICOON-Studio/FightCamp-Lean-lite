@@ -17,13 +17,18 @@ The plan world was re-measured three more times. The critics now judge the desig
   to the plan it read (its plan with the ranges' habits and leads set against that one plan). So an answer is strong against the plan
   it read and weak against the others, and reading the other camp becomes the player's decision before a bout.
 
+- **Round 6** (`PLANWATCH1_MAP.md` "R5.7" and "R5.8", added by PLANWATCH6): the experience tilt measured under round 5. The line stays
+  round 3's (0.6 at skill 0.5, 0.35 at 0.75, 0.2 at 0.9), now pinned in `ROUND5`: a heavier habit for a novice does not make his plan
+  worth more (the habit is a bet), a lighter one for a veteran makes it worth more. The scouting screen shows both camps' last 3 plans.
+  Judge the tilt as it stands (part of "the experience tilt" below), and say what would make the plan matter more to a novice.
+
 ## Read (in this order)
 1. `ops/research/CRITIC_PACK.md` (the top block) and `ops/research/CRITIC_ACCESS.md`.
-2. `ops/research/PLANWATCH1_MAP.md` WHOLE. Rounds 3, 4 and 5 are the version you judge; where they and the sections above disagree,
+2. `ops/research/PLANWATCH1_MAP.md` WHOLE. Rounds 3, 4 and 5 (with R5.7-R5.8) are the version you judge; where they and the sections above disagree,
    the later round wins.
 3. The greybox: `proto/twohands/core/plan4_rules.mjs` (`ROUND2` .. `ROUND5`, `betDef`, `answerPlan`, `scoutPick`, `careerRun`),
    `plan4_sim.mjs` (modes `ctable`, `atable`, `spec`, `career`, `ctrial`), `plan4_check.mjs`.
-4. Still NOT to open: the author's result pages (`docs/PLANWATCH*_RESULT.md`), the run folders (`ops/research/s59*_plan*/`), any
+4. Still NOT to open: the author's result pages (`docs/PLANWATCH*_RESULT.md`, PLANWATCH6 included), the run folders (`ops/research/s59*_plan*/`), any
    `*CRIT*` page, NEXT_SESSION_PROMPT.md, the digests.
 
 ## Scores: BALANCE and DEPTH only

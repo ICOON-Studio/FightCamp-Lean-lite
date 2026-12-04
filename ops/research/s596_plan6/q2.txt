@@ -1,0 +1,12 @@
+w50l 0.5 0.4 k50 51 silk ctable 8
+w50l 0.5 0.4 k50 51 iron ctable 8
+w50l 0.5 0.4 k50 51 ghost ctable 8
+w50l 0.5 0.4 k50 52 silk ctable 8
+w50l 0.5 0.4 k50 52 iron ctable 8
+w50l 0.5 0.4 k50 52 ghost ctable 8
+w50l 0.5 0.4 k50 51 silk atable 8
+w50l 0.5 0.4 k50 51 iron atable 8
+w50l 0.5 0.4 k50 51 ghost atable 8
+w50l 0.5 0.4 k50 52 silk atable 8
+w50l 0.5 0.4 k50 52 iron atable 8
+w50l 0.5 0.4 k50 52 ghost atable 8

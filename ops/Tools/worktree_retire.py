@@ -244,6 +244,10 @@ def assess(wt: dict, procs: list[str], runs: list[dict], done: list[dict] | None
     idle = newest_write_h(path, [gitdir / "index", gitdir / "logs" / "HEAD", gitdir / "HEAD"])
     row["idle_h"] = round(idle, 1)
     merged = git("merge-base", "--is-ancestor", "HEAD", "refs/remotes/origin/HEAD", cwd=path).returncode == 0
+    # S597: OVERHAND1's worktree had no commits yet (HEAD = main, so "merged") and 11 new files while its console worker waited
+    # an hour for an answer - retired at 05:14 under the 1 h merged rule. New files mean work not yet committed, not merged work.
+    if merged and git("ls-files", "--others", "--exclude-standard", cwd=path).stdout.strip():
+        merged = False
     fin = next((r for r in (done or []) if _norm(str(r.get("worktree") or r.get("wt") or "-")) == key
                 or (row["branch"] and r.get("branch") == row["branch"])), None)
     limit = MERGED_IDLE_H if merged else (FINISHED_IDLE_H if fin else IDLE_H)

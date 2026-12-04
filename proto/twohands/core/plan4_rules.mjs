@@ -253,7 +253,9 @@ export function careerRun({ styles, Ts, Te, pick, r, gen = {}, scout = PT.scout,
 // from the menu, and an old plan's reading row is played as the commonest guess (block -> Block high; read -> Slip, Roll at Close).
 // So a row written against one plan's openers (Block low at Close v a body digger) is wrong against another's (a head hunter): an answer plan
 // is a bet. His own look-ahead (skill x (1 - tilt) of his answers) still reads the punch: the bet weighs most for a green fighter.
-export const ROUND5 = { bet: 1 };
+// PLANWATCH6: the tilt line is pinned here (round 3's: 0.6 at skill 0.5, 0.35 at 0.75, 0.2 at 0.9). Measured under round 5 (docs/PLANWATCH6_RESULT.md):
+// a veteran's tilt under 0.2 lifts his plan premium (0.05: 20 v 6); a novice's tilt 0.4..0.85 moves it less than the instrument's noise.
+export const ROUND5 = { bet: 1, tilt: 0.2, tiltK: 1 };
 PT.bet = 0;
 export const DEFS5 = ['low', 'high', 'slip', 'roll', 'back', 'trade', 'clinch'];
 Object.assign(DEF_N, { low: 'Block low', slip: 'Slip', roll: 'Roll' });

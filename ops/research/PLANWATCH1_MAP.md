@@ -352,4 +352,29 @@ Without the prepared answer (bets only) at 0.5 a single Silk plan is solved agai
 
 ### R5.6 Open
 The premium sits low at 0.5 (16.7) and high at 0.9 (12.4); Ghost's plans matter least (premium 8.1 at 0.5) and Ghost's career is the
-weakest (33 by style); Silk's body jab still tops the meta.
+weakest (33 by style); Silk's body jab still tops the meta. (PLANWATCH6, below: the tilt cannot fix the 0.5 end; the 0.9 end passes on
+today's rules.)
+
+### R5.7 The tilt by experience under round 5 (round 6, PLANWATCH6)
+Numbers: `docs/PLANWATCH6_RESULT.md`; runs `ops/research/s596_plan6/`. **The line stays round 3's, now pinned in `ROUND5`: tilt = 0.2 + (0.9 -
+skill): 0.6 at skill 0.5, 0.35 at 0.75, 0.2 at 0.9 and above** (`tilt: 0.2, tiltK: 1`).
+Measured on round 5's plans and answers, re-played under today's fight rules (CARDS2 on), each arm beside a control at this line:
+| Skill | Tilt | Plan premium (mix by style - random, scouted) | Read |
+|---|---|---|---|
+| 0.5 | 0.4 / **0.6** / 0.85 | 17.5 / **16.1** / 13.0 | inside the measurement's noise (+-2-4): the tilt does not move it |
+| 0.75 | **0.35** | **18.5** | |
+| 0.9 | **0.2** / 0.05 | **6.2** / 20.0 | a lighter habit makes the plan worth MORE to a veteran: the prepared answer stops biting |
+Why: since round 5 the habit is a bet, so leaning on it adds luck to a good and a random plan alike; the novice's plan is worth what his
+LEADS are worth (85% scripted at every skill). More tilt only sharpens the camp's prepared answer (its cost against the player's other
+plans 8 -> 11 -> 16 at tilt 0.4 / 0.6 / 0.85). The novice target (19-23) needs another lever: the follow share by experience, or the
+strength of the AI camp's preparation (the career's difficulty).
+
+### R5.8 The scouting screen (Decided S596: both camps' last 3)
+Before a bout, beside the opponent card, two strips of three plan cards each, newest first:
+- **THEIRS - their last 3 plans** (one card a bout: the opponent's name, the result, the three ranges' lead icons and habit chips).
+- **YOURS AS THEY SAW IT - your last 3 plans** (the same cards for your fighter: what their camp has on you).
+- One line under the strips: how long their camp had (weeks since the booking) and whether it has watched you (a scouted mark on each of
+  your cards they saw). No guess is made for the player: reading which answer they prepared from your last 3 is his decision (worth ~30
+  points over a career for a novice, about nothing for a veteran - R5.3).
+- Wired to: the career history (`careerRun` hist: his plan index and the opponent's per bout), `scoutPick` (what their camp reads: the
+  last 3, right 4 in 5), the plan page (the player picks or writes his plan after this screen). Hover a card: the plan's three rows.

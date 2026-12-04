@@ -1,0 +1,12 @@
+w75c 0.75 0.35 k75 53 silk ctable 8
+w75c 0.75 0.35 k75 53 iron ctable 8
+w75c 0.75 0.35 k75 53 ghost ctable 8
+w75c 0.75 0.35 k75 54 silk ctable 8
+w75c 0.75 0.35 k75 54 iron ctable 8
+w75c 0.75 0.35 k75 54 ghost ctable 8
+w75c 0.75 0.35 k75 53 silk atable 8
+w75c 0.75 0.35 k75 53 iron atable 8
+w75c 0.75 0.35 k75 53 ghost atable 8
+w75c 0.75 0.35 k75 54 silk atable 8
+w75c 0.75 0.35 k75 54 iron atable 8
+w75c 0.75 0.35 k75 54 ghost atable 8
