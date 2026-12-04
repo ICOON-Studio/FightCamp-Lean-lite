@@ -31,6 +31,9 @@ NARRATE7 landed (112122705): on main fight4_watch_test ok (179 beats, BOUNDS 0) 
   critic still to run (a tab: python tools/video_critic_frames.py ops/previews/s597_narrate7/narrate7_film_a.mp4 --brief
   ops/previews/s597_narrate3/critic_brief_a.md --fps 2 --model claude-opus-5-5 --out ops/previews/s597_narrate7/narrate7_film_a.mp4.critic.md).
   HUDC6 (c61) carries NARRATE7 item 3 (the .exe booth) + the booth one home top right in both homes.
+NARRATE7 film critic 6.5 (why 6): the chain drops scoring lines, a WHY repeated 6 of 14 -> NARRATE8 (TASK_NARRATE8.md) AFTER HUDC6.
+DECKS5 landed (v0.597.29; 8.5 credits); its critic 6/10, 35 faults - three rounds stuck at 6 -> Q-S294-389 (buy credits / keep / cut
+  grapple pictures), supersedes Q-386 and Q-388. No DECKS6 before his answer. PIVOT1 running (c64).
 STILL OPEN: the boxing deck's own fight cards keep the old star spark (outside DECKS4's brief). VOICE2 waits on his money call
 (Google credits depleted: top up / AI Studio free page in a NEW Chrome window / Ludo).
 

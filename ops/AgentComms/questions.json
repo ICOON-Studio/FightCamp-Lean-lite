@@ -10202,7 +10202,7 @@
       "id": "Q-S294-386",
       "asked": "2026-12-04T08:01:38.466382+00:00",
       "session": "S294",
-      "text": "Decks: DECKS4 fixed the critic's 59 faults by my own full-size check - short strike lines instead of star bursts, the card fan small in each painting's empty corner (no fighter covered, .exe and web), whole men, hits that land, the five blank MMA cards painted; MMA gloves black like real MMA. OK? DECKS4 critic: 33 faults left (was 59), 6/10 - the grapple cards still do not show the move. DECKS5 next.",
+      "text": "Decks: DECKS4 fixed the critic's 59 faults by my own full-size check - short strike lines instead of star bursts, the card fan small in each painting's empty corner (no fighter covered, .exe and web), whole men, hits that land, the five blank MMA cards painted; MMA gloves black like real MMA. OK? DECKS4 critic: 33 faults left (was 59), 6/10 - the grapple cards still do not show the move. DECKS5 next. (Superseded by Q-S294-389: answer that one.)",
       "options": [
         "OK",
         "Needs changes"
@@ -10230,6 +10230,41 @@
       ],
       "attach": [
         "AgentComms/board_attach/Q-S294-387_0_ASK.md"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-388",
+      "asked": "2026-12-04T10:06:48.866984+00:00",
+      "session": "S294",
+      "text": "Decks: 3 more Ludo credits to finish the pictures? (Superseded by Q-S294-389: answer that one.)",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-388_0_left_to_do.png"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-389",
+      "asked": "2026-12-04T10:17:54.955897+00:00",
+      "session": "S294",
+      "text": "Deck pictures stuck at 6/10 after 3 rounds; Ludo credits used up. What now?",
+      "options": [
+        "Buy more Ludo credits",
+        "Keep them for now",
+        "Cut grapple pictures"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-389_0_before_after_panels.png"
       ],
       "answer": null,
       "note": null,

@@ -1,0 +1,157 @@
+# career_harness.gd n=2 weeks=60 pro=1 news=1 policies=sensible (PROGRESS2, S597; godot_slot lines removed; NEWS is the first 70 own lines of each career)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+HARNESS fire levels ON (FireLevel.GAME_SHARES)
+CAREER sensible #0 habits= closed=false week=61 cash=13673 min=8387 record=8-7 members=71 rep=29 injuries bout=2 training=1 pulled=0
+CAREERJSON {"bouts":11,"cash":13673,"closed":false,"habits":[],"i":0,"inj_bout":2,"inj_train":1,"l":7,"members":71,"min_cash":8387,"money":{"one_offs":{"Coach education and safeguarding renewals":-800,"Gym heating breaks":-3000,"Month-end bill":-114217,"Signing fee":-1000,"Sponsor photoshoot":2000,"Ticket cut":4950,"Upgrade":-5700},"owned":{"premises":0,"staff":3,"upgrades":3},"quarters":{"13":{"cash":10912,"months":1.4},"26":{"cash":13501,"months":1.7},"39":{"cash":17295,"months":2.1},"52":{"cash":13818,"months":1.5}},"weekly":{"in bjj":9571,"in classes":21000,"in dues":29416,"in fitness":25200,"in juniors":6555,"in sponsors":22650,"out bjj":-9010,"out fees":-420,"out fighters":-15000,"out juniors_coach":-9576,"out kit":-360,"out power":-7516,"out rent":-24960,"out staff":-27000,"out staff_roles":-18775,"out upgrades":-1770}},"policy":"sensible","pros":0,"pulled":0,"rep":29,"res":[[true,"win"],[true,"win"],[false,"loss"],[false,"loss"],[false,"loss"],[true,"win"],[false,"loss"],[true,"win"],[false,"loss"],[true,"win"],[false,"loss"]],"roster":1,"stat_sum":498.07203269913,"w":8,"week":61}
+  NEWS d0 Anvil Street Gym opens its doors in London with 30 members on the books.
+  NEWS d0 Lucy Jackson signs for Anvil Street Gym on the gym stipend.
+  NEWS d0 Luke Reid joins as sessional assistant coach.
+  NEWS d0 Fitters are in: fitness class kit: mornings and lunchtimes, ready on Mon 12 Jan.
+  NEWS d0 Second gym coach, 10 hours joins the staff.
+  NEWS d0 Anvil Street Gym signs with Ironclad Supplements: $250 a week.
+  NEWS d7 The club show on Sat 31 Jan has offered Lucy a bout.
+  NEWS d7 6 new members joined this week. 36 on the books.
+  NEWS d7 Booked: Lucy Jackson vs Priya Nair, Sat 31 Jan.
+  NEWS d10 Lion ABC sign the prospect Samira Khan, Thu 15 Jan.
+  NEWS d12 Fisher ABC sign the prospect Kira Mensah, Sat 17 Jan.
+  NEWS d14 6 new members joined this week. 42 on the books.
+  NEWS d14 Lucy has a new weapon: the uppercut (Usable Uppercut (M38)).
+  NEWS d14 Lucy passed the Preliminary award: a medal and a certificate on the gym wall.
+  NEWS d14 Coach's notes on Lucy: "Smells blood and forgets to defend."
+  NEWS d14 Fitters are in: matted floor and new ring canvas, ready on Mon 26 Jan.
+  NEWS d21 5 new members joined this week. 47 on the books.
+  NEWS d21 Coach's notes on Lucy: "First minute, still in the changing room."
+  NEWS d21 Fitters are in: youth section: dbs checks, a welfare course, juniors' nights, ready on Mon 2 Feb.
+  NEWS d26 Lucy Jackson loses to Priya Nair on points (28-29, 28-29, 28-29). 1 members leave the gym.
+  NEWS d26 Coach's notes on Lucy: "Gets hit and comes back harder. Real fighter."
+  NEWS d26 Frank Doyle of Eastside ABC, after Lucy's night: "Brave, for a first night. We'll see Anvil Street Gym again."
+  NEWS d26 Lucy's new goal: Stamina for five rounds.
+  NEWS d28 Month-end bill paid: $6,662 for wages and upkeep.
+  NEWS d28 3 new members joined this week. 49 on the books.
+  NEWS d28 Lucy has a new weapon: the check hook (Usable Check hook (M35)).
+  NEWS d28 Lucy can throw the 1-1 in a fight now. Coach: "Don't pull back between them. Snap, snap."
+  NEWS d28 Danny Osei is at reception and asking for you.
+  NEWS d28 Grant bid sent: a small club grant for the juniors' nights. The answer comes on Mon 16 Mar.
+  NEWS d35 Lucy opens a perk on the road: Stiff jab.
+  NEWS d35 3 new members joined this week. 52 on the books.
+  NEWS d35 Lucy passed the Standard award: a medal and a certificate on the gym wall.
+  NEWS d35 A no-gi grappler has been asking at the desk whether Anvil Street Gym has mat space.
+  NEWS d36 Booked: Lucy Jackson vs Priya Nair, Sat 14 Mar.
+  NEWS d42 2 new members joined this week. 54 on the books.
+  NEWS d49 1 new member joined this week. 55 on the books.
+  NEWS d56 Month-end bill paid: $7,196 for wages and upkeep.
+  NEWS d56 1 new member joined this week. 56 on the books.
+  NEWS d56 Lucy passed the Bronze award: a medal and a certificate on the gym wall.
+  NEWS d56 Ana Ribeiro, a no-gi grappler, asks to train at Anvil Street Gym. The mat is open.
+  NEWS d57 West Ham Boxing Club sign the prospect Tess Reilly, Tue 3 Mar.
+  NEWS d63 1 new member joined this week. 57 on the books.
+  NEWS d63 Lucy can throw the 1-1-2 in a fight now. Coach: "Two jabs to blind, then the right."
+  NEWS d68 Bow Road Physio wants to sponsor Lucy: $150 a week (Office, Finance).
+  NEWS d68 Lucy Jackson beats Priya Nair on points (29-27, 29-27, 29-27). 8 locals sign up.
+  NEWS d68 Coach's notes on Lucy: "Gets hit and gets angry. Then gets sloppy."
+  NEWS d68 Lucy Jackson of Anvil Street Gym has entered the London women's lightweight rankings at number 5.
+  NEWS d68 Lucy is hurt in the fight: Cut (moderate) - heals in 3 weeks, fit on Fri 3 Apr.
+  NEWS d68 Lucy's new goal: Stamina for five rounds.
+  NEWS d69 Anvil Street Gym signs with Bow Road Physio: $150 a week.
+  NEWS d70 The grant bid was turned down this time: more bids than money. Bid again next year.
+  NEWS d84 Month-end bill paid: $7,696 for wages and upkeep.
+  NEWS d84 Lucy can throw the 1-2-3 in a fight now. Coach: "One-two to open up, hook to close it."
+  NEWS d85 Rotunda ABC sign the prospect Danny Osei, Tue 31 Mar.
+  NEWS d88 Lucy is cleared to box again.
+  NEWS d88 Booked: Lucy Jackson vs Maria Ortega, Sat 25 Apr.
+  NEWS d91 Lucy passed the Silver award: a medal and a certificate on the gym wall.
+  NEWS d108 Repton ABC sign the prospect Josh Harper, Thu 23 Apr.
+  NEWS d110 A win lifted Lucy Jackson to number 4 among London's women's lightweights.
+  NEWS d110 Lucy Jackson loses to Maria Ortega inside the distance (KO round 3). 2 members leave the gym.
+  NEWS d110 Lucy is suspended after the stoppage: Suspended 30 days (stopped to the head) - cleared on Mon 25 May.
+  NEWS d110 Lucy's new goal: Stamina for five rounds.
+  NEWS d112 Month-end bill paid: $7,440 for wages and upkeep.
+  NEWS d126 Lucy can throw the 2-3 in a fight now. Coach: "The right hand sets up the hook. Turn through."
+  NEWS d140 Lucy is cleared to box again.
+  NEWS d140 Month-end bill paid: $7,440 for wages and upkeep.
+  NEWS d140 Booked: Lucy Jackson vs Maria Ortega, Sat 20 Jun.
+  NEWS d143 Dale Youth ABC sign the prospect Mia Hughes, Thu 28 May.
+  NEWS d166 A win lifted Lucy Jackson to number 8 among London's women's lightweights.
+  NEWS d166 Lucy Jackson beats Maria Ortega on points (30-26, 30-26, 30-26). 8 locals sign up.
+CAREER sensible #1 habits= closed=false week=61 cash=13649 min=8305 record=9-3 members=60 rep=44 injuries bout=1 training=1 pulled=0
+CAREERJSON {"bouts":8,"cash":13649,"closed":false,"habits":[],"i":1,"inj_bout":1,"inj_train":1,"l":3,"members":60,"min_cash":8305,"money":{"one_offs":{"BBBofC licence and brain scans":-1245,"Club show":3445,"Coach education and safeguarding renewals":-800,"Gym heating breaks":-4200,"Month-end bill":-110627,"Signing fee":-1000,"Sponsor photoshoot":1200,"Ticket cut":3600,"Upgrade":-9300},"owned":{"premises":0,"staff":4,"upgrades":4},"quarters":{"13":{"cash":11150,"months":1.4},"26":{"cash":13443,"months":1.7},"39":{"cash":17602,"months":2.1},"52":{"cash":11157,"months":1.4}},"weekly":{"in bjj":9571,"in classes":21000,"in dues":30700,"in fitness":25200,"in juniors":6555,"in sponsors":22650,"out bjj":-9010,"out fees":-420,"out fighters":-11000,"out juniors_coach":-9576,"out kit":-360,"out power":-7516,"out rent":-24960,"out staff":-27000,"out staff_roles":-19075,"out upgrades":-1880}},"policy":"sensible","pros":1,"pulled":0,"rep":44,"res":[[true,"win"],[true,"win"],[true,"win"],[true,"win"],[false,"loss"],[true,"win"],[true,"win"],[false,"loss"]],"roster":1,"stat_sum":497.490921630619,"w":9,"week":61}
+  NEWS d0 Anvil Street Gym opens its doors in London with 30 members on the books.
+  NEWS d0 Lucy Jackson signs for Anvil Street Gym on the gym stipend.
+  NEWS d0 Luke Reid joins as sessional assistant coach.
+  NEWS d0 Fitters are in: fitness class kit: mornings and lunchtimes, ready on Mon 12 Jan.
+  NEWS d0 Second gym coach, 10 hours joins the staff.
+  NEWS d0 Anvil Street Gym signs with Ironclad Supplements: $250 a week.
+  NEWS d7 The club show on Sat 31 Jan has offered Lucy a bout.
+  NEWS d7 6 new members joined this week. 36 on the books.
+  NEWS d7 Booked: Lucy Jackson vs Maria Ortega, Sat 31 Jan.
+  NEWS d10 Lynn AC sign the prospect Kira Mensah, Thu 15 Jan.
+  NEWS d14 Earlsfield ABC sign the prospect Samira Khan, Mon 19 Jan.
+  NEWS d14 6 new members joined this week. 42 on the books.
+  NEWS d14 Lucy has a new weapon: the uppercut (Usable Uppercut (M38)).
+  NEWS d14 Lucy passed the Preliminary award: a medal and a certificate on the gym wall.
+  NEWS d14 Coach's notes on Lucy: "Smells blood and forgets to defend."
+  NEWS d14 Fitters are in: matted floor and new ring canvas, ready on Mon 26 Jan.
+  NEWS d21 4 new members joined this week. 46 on the books.
+  NEWS d21 Lucy has a new weapon: the body hook (Usable Body hook (M43)).
+  NEWS d21 Coach's notes on Lucy: "First minute, still in the changing room."
+  NEWS d21 Fitters are in: youth section: dbs checks, a welfare course, juniors' nights, ready on Mon 2 Feb.
+  NEWS d26 Lucy Jackson loses to Maria Ortega on points (27-29, 27-29, 27-29). 1 members leave the gym.
+  NEWS d26 Coach's notes on Lucy: "Gets hit and comes back harder. Real fighter."
+  NEWS d26 Frank Doyle of Eastside ABC, after Lucy's night: "Brave, for a first night. We'll see Anvil Street Gym again."
+  NEWS d26 Lucy's new goal: Stamina for five rounds.
+  NEWS d28 Lucy opens a perk on the road: Body snatcher.
+  NEWS d28 Month-end bill paid: $6,662 for wages and upkeep.
+  NEWS d28 3 new members joined this week. 48 on the books.
+  NEWS d28 Lucy can throw the 1-1 in a fight now. Coach: "Don't pull back between them. Snap, snap."
+  NEWS d28 Danny Osei is at reception and asking for you.
+  NEWS d28 Grant bid sent: a small club grant for the juniors' nights. The answer comes on Mon 16 Mar.
+  NEWS d35 2 new members joined this week. 50 on the books.
+  NEWS d35 Lucy has a new weapon: the check hook (Usable Check hook (M35)).
+  NEWS d35 Lucy passed the Standard award: a medal and a certificate on the gym wall.
+  NEWS d35 A no-gi grappler has been asking at the desk whether Anvil Street Gym has mat space.
+  NEWS d36 Booked: Lucy Jackson vs Priya Nair, Sat 14 Mar.
+  NEWS d42 West Ham Boxing Club sign the prospect Tess Reilly, Mon 16 Feb.
+  NEWS d42 2 new members joined this week. 52 on the books.
+  NEWS d49 1 new member joined this week. 53 on the books.
+  NEWS d56 Month-end bill paid: $7,196 for wages and upkeep.
+  NEWS d56 1 new member joined this week. 54 on the books.
+  NEWS d56 Lucy can throw the 1-2 in a fight now. Coach: "Right hand comes straight back to the chin."
+  NEWS d56 Lucy passed the Bronze award: a medal and a certificate on the gym wall.
+  NEWS d56 Ana Ribeiro, a no-gi grappler, asks to train at Anvil Street Gym. The mat is open.
+  NEWS d63 1 new member joined this week. 55 on the books.
+  NEWS d68 Bow Road Physio wants to sponsor Lucy: $150 a week (Office, Finance).
+  NEWS d68 Lucy Jackson beats Priya Nair on points (29-28, 29-28, 29-28). 8 locals sign up.
+  NEWS d68 Coach's notes on Lucy: "Gets hit and gets angry. Then gets sloppy."
+  NEWS d68 Lucy Jackson of Anvil Street Gym has entered the London women's lightweight rankings at number 5.
+  NEWS d68 Lucy's new goal: Stamina for five rounds.
+  NEWS d69 Finchley ABC sign the prospect Danny Osei, Sun 15 Mar.
+  NEWS d69 Anvil Street Gym signs with Bow Road Physio: $150 a week.
+  NEWS d70 The grant bid was turned down this time: more bids than money. Bid again next year.
+  NEWS d70 Belfast Gloves ABC ring for Lucy: Erin Doyle wants the bout at the show on Sat 28 Mar.
+  NEWS d75 Lucy passes on Belfast Gloves ABC's offer: 2 ladder points to the challenger.
+  NEWS d77 Lucy passed the Silver award: a medal and a certificate on the gym wall.
+  NEWS d78 Booked: Lucy Jackson vs Erin Doyle, Sat 18 Apr.
+  NEWS d84 Month-end bill paid: $7,696 for wages and upkeep.
+  NEWS d84 Lucy can throw the 2-3 in a fight now. Coach: "The right hand sets up the hook. Turn through."
+  NEWS d91 Lucy opens a perk on the road: Stiff jab.
+  NEWS d96 Lucy Jackson of Anvil Street Gym moved up to number 5 in the London women's lightweight rankings.
+  NEWS d98 Lucy opens a perk on the road: Second wind.
+  NEWS d103 Lucy Jackson beats Erin Doyle inside the distance (KO round 3). 8 locals sign up.
+  NEWS d103 Anvil Street Gym's Lucy Jackson is now ranked number 3, the highest place so far.
+  NEWS d103 Lucy's new goal: Stamina for five rounds.
+  NEWS d105 Lynn AC ring for Lucy: Holly Price wants the bout at the show on Sat 9 May.
+  NEWS d105 Birtley ABC sign the prospect Josh Harper, Mon 20 Apr.
+  NEWS d110 Lucy passes on Lynn AC's offer: 2 ladder points to the challenger.
+  NEWS d112 Month-end bill paid: $7,440 for wages and upkeep.
+  NEWS d113 Booked: Lucy Jackson vs Maria Ortega, Sat 23 May.
+  NEWS d129 Everton Red Triangle ABC sign the prospect Callum Yates, Thu 14 May.
+HARNESS sensible n=2 weeks=60 closed=0 (0 %) close weeks [] | cash end median 13673 (min 13649, max 13673) | bouts 9.5 wins 8.5 a career
+HARNESS sensible injured at least once 2 (100 %) | bout injuries 3, training 2, pulled out 0
+HARNESS done in 907.3 s
+WARNING: 170 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
+WARNING: 342 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
