@@ -5,7 +5,7 @@
 //    answer a level-1 defender gives to each first punch; as defender it works out the combinations a level-1 leader likes.
 //  random: any legal option. LINES: fixed never-thinking lines (the floor: under 10% or the choices do not matter).
 // It never reads the hidden punches: every look-ahead of the defender replaces them with its own guess first.
-import { CARDS, TUNE, RING, rngOf, dist, onRopes, stepsOf, punchesAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, mvOf, dmgOf, seenKey, reaches, distAt, hurtHead, hurtBody, slipCost } from './fight4_rules.mjs';
+import { CARDS, TUNE, RING, rngOf, dist, onRopes, stepsOf, punchesAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, mvOf, dmgOf, seenKey, reaches, distAt, hurtHead, hurtBody, slipCost, kickOpens } from './fight4_rules.mjs';
 export const BOT = { coast: 0, shell: 0, N: 60, K: 6, M: 6, noise: 0.1, lead: 4, kd: 12, pos: 0.3, ropes: 2, pts: 2, prior: 1, see: 4, pb: 1, pr: 1, gen: 8, genR: 0, trust: 2, posSample: 0, posNext: 0, posTurn: 0, stVal: 0, breathVal: 0, ded: 15 };   /* gen 8, genR 0, trust 2 since S589 (measured, ops/research/FIGHT4HOLE_S589.md): the bot carries 'he blocks where the first punch goes' over to every kind of first punch (gen), not 'he makes the right read' (genR: with it the counter-puncher fell to 41% on the two-step bot), and the two-step bot leans on his habits once its model of him keeps missing (trust). A man who blocks the shown place every time: 65-88% v the pressure fighter before, 46-64% now. see (S588): what he answered to THIS kind of first punch counts `see` times what he answered overall (0 = the S587 bot, which a man who always blocks where the first punch goes beat 80-95% as the pressure fighter's opponent) */
 // where he stands: what his three best punches from here are worth, less what the other man's are (a one-step look-ahead cannot see the next exchange's range)
 const threat = (G, k) => punchesAt(G, k, dist(G)).map((id) => (dmgOf(G.f[k], CARDS[id]) * CARDS[id].hit) / 100).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
@@ -159,8 +159,13 @@ export function habitAnswer(C, u) { const o = 1 - C.cur.k, A = answers(C), h = C
   let x = u * tot, key = keys[keys.length - 1]; for (let i = 0; i < keys.length; i++) { x -= w[i]; if (x < 0) { key = keys[i]; break; } }
   const same = A.filter((a) => ansKey(a) === key); return same[Math.floor(u * 997) % same.length]; }
 // the hidden punches, drawn from his habits (what he threw after what) - first punch and count are what the defender sees
-function guessCombo(G, r) { const cur = G.cur, k = cur.k, f = G.f[k], h = G.hab[k].follow, seen = cur.combo.slice(0, cur.i || 1), out = [...seen]; let left = f.st - (cur.i ? 0 : CARDS[seen[0]].cost);
-  while (out.length < cur.combo.length) { const prev = out[out.length - 1], P = punchesAt(G, k, distAt(G, out.length)).filter((id) => !out.includes(id) && CARDS[id].cost <= left); if (!P.length) break;
+/* KICKFIGHT1 kickHide: a kick shows only KICK - the defender guesses WHICH kick from what this man opens with (his kicks that reach and he can pay) */
+const hidKick = (G) => !!(TUNE.kickHide && G.kb && !G.cur.i && CARDS[G.cur.combo[0]].line === 'kick');
+function guessKick(G, r) { const cur = G.cur, k = cur.k, f = G.f[k], n = cur.combo.length, h = G.hab[k].follow['^'] || {};
+  const P = f.list.filter((id) => CARDS[id].line === 'kick' && reaches(f, CARDS[id], distAt(G, 0)) && CARDS[id].cost <= f.st && (n === 1 || kickOpens(f, id))); if (!P.length) return cur.combo[0];
+  const w = P.map((id) => (h[id] || 0) + BOT.prior), tot = w.reduce((a, b) => a + b, 0); let x = r() * tot; for (let i = 0; i < P.length; i++) { x -= w[i]; if (x < 0) return P[i]; } return P[P.length - 1]; }
+function guessCombo(G, r) { const cur = G.cur, k = cur.k, f = G.f[k], h = G.hab[k].follow, seen = hidKick(G) ? [guessKick(G, r)] : cur.combo.slice(0, cur.i || 1), out = [...seen]; let left = f.st - (cur.i ? 0 : CARDS[seen[0]].cost);
+  while (out.length < cur.combo.length) { const prev = out[out.length - 1], P = punchesAt(G, k, distAt(G, out.length)).filter((id) => !out.includes(id) && CARDS[id].cost <= left && !(G.kb && CARDS[id].line === 'kick')); if (!P.length) break;
     const w = P.map((id) => ((h[prev] || {})[id] || 0) + BOT.prior), tot = w.reduce((a, b) => a + b, 0); let x = r() * tot, id = P[P.length - 1]; for (let i = 0; i < P.length; i++) { x -= w[i]; if (x < 0) { id = P[i]; break; } }
     out.push(id); left -= CARDS[id].cost; }
   return out; }
@@ -190,7 +195,7 @@ export function chooseLead(G, r, level = 1) { if (!G.sim && (BOT.posNext || BOT.
   return best; }
 
 // every combination that fits what the defender sees, and how a level-1 leader would rate it (against MY habits, which he sees)
-function likelyCombos(G, r) { const cur = G.cur, k = cur.k, f = G.f[k], seen = cur.combo.slice(0, cur.i || 1), n = cur.combo.length, out = [];
+function likelyCombos(G, r) { if (hidKick(G)) return []; const cur = G.cur, k = cur.k, f = G.f[k], seen = cur.combo.slice(0, cur.i || 1), n = cur.combo.length, out = [];
   const P = (j) => punchesAt(G, k, distAt(G, j)).filter((id) => !seen.includes(id)), left = f.st - (cur.i ? 0 : CARDS[seen[0]].cost);
   const rec = (c, l) => { if (c.length === n) { out.push(c); return; } for (const id of P(c.length)) if (!c.includes(id) && CARDS[id].cost <= l) rec([...c, id], l - CARDS[id].cost); }; rec(seen, left);
   if (out.length < 2) return out; const seeds = [seedOf(r), seedOf(r), seedOf(r), seedOf(r)], us = seeds.map(() => r());

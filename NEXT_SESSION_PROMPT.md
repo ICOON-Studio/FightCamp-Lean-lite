@@ -1,32 +1,52 @@
-# S598 handover (DRAFT, updated 2026-12-03 ~21:00 by S597 - Opus 5.5; final lines at the session end)
+# S598 handover (written 2026-12-04 ~04:00 by S597 - Opus 5.5). He runs ArcheAge around 6-7 AM but said "no dont pause anything bro m,
+# i will let yo uknow when": NOTHING is paused automatically (the S597 RAM guard monitor is OFF) - pause only on his word.
 
-Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then ops/research/S597_DIGEST.md. Older handovers below are history.
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then ops/research/S597_DIGEST.md (sections "Late
+night"). Older handovers below are history.
+
+## METHOD (quote these in the first message)
+- S597 NARRATE: THE NARRATOR'S WHY COMES FROM THE RULES, NOT FROM THE LOG (NARRATE5 6, NARRATE6 6: WHY 5, SOFA 5). A `cause` record
+  where the roll is made; the narrator words it; sizes proven in the DOM. No new guessing layer in narrate4.js / F4Narrate*.gd
+  before NARRATE7 (audit first) is scored.
+- S596 NATURAL / THINKLIFE: fight pictures are fixed in the takes and renders, not the order / timers. FIGHTPLAYER2: no new
+  correction layer in scripts/fight3d. GRAPPLEMAP: a ground answer is a way on the map. (Full lines further down.)
 
 ## FIRST MESSAGE: prototype v game (his S595 rule)
-The product is the .exe (TITLE > NEW FIGHT). Last .exe: 18:16 export (look C round 2, HUDC2) in Builds/, from the clean worktree
-E:\FightCamp\wt\s597_export (shipped-pack fight4_screen_test failures=0; WHAT_TO_TRY items T-Y). NOT YET IN AN .EXE: HUDC3 (both men in
-every exchange tile, the thrown-glove lead, the critic's ten), CARDFACE3 cards v2, the LONG/MID/CLOSE tabs, REPLAY3D1 phase 1 (TITLE >
-REPLAY A FIGHT). Export again once HUDC3's critic lands; say when.
-His BROTHER and FRIEND play the WEB page: https://punchers-chance-test.onrender.com (private repo ICOON-Studio/punchers-chance-test;
-live push 60ea4a8 = v0.597.6; agent4.html = their Claude explains every move). Codes: proto/twohands/site/data/tester_codes.json labels
-owner / brother / friend (all three hashes checked against the live site). Rebuild ONLY from `git archive HEAD proto/twohands`
-(+ tester_codes.json) and make_site.py; a push restarts the server and CUTS a bout in progress - ASK HIM FIRST when he is playing.
-SITE LIVE (his "Yes, rebuild and push", ~23:55): 1e2bfea = v0.597.8 (NARRATE5 words) + step-back leads + CARDS2 round rule;
-PUBLIC_SERVER_TEST 12 passed, F4_SERVER ok bouts=20 (public_server_test needs the built copy folder as its argument).
+The product is the .exe. Last .exe: BUILD 3 (Builds/, 01:05, 9ced150ff; WHAT_TO_TRY "S597 build 3"). BUILD 4 was started at 03:20
+from wt/s597_export2 and STOPPED on his word ("i dont need the exe now") - Builds/ still holds build 3. docs/WHAT_TO_TRY.txt already
+has the "S597 build 4" block (fight screen round 4, cards v3, FREE PLAY, DECKS): export from a clean worktree off main when the PC
+is free and he is not playing (`git worktree add --detach <wt> origin/main`, seed_godot_cache.ps1, `OUT=/e/FightCamp/Lean/Builds sh
+tools/export.sh` in the worktree, then the shipped-pack fight4_screen_test via godot_slot). CHECK `cd` SUCCEEDED before any git
+command in a worktree (S597: a cd to a retired worktree failed and `git restore` + `checkout --detach` ran in main - repaired, no loss).
+The ops board's buttons open today's files (web v0.597.14). Public site (brother / friend): v0.597.8 (1e2bfea); a push needs HIS word.
 
-## RUNNING / QUEUED (one worker on each fight screen at a time; he plays ArcheAge in the evening - RAM guard pauses Godot >85%)
-- RUNNING (~00:40): SHARPMEN2 (c25, waits for the render chain; then ships 1024 pictures - NO export from main until then),
-  DEFENCE3 (c28, probe), NARRATE6 (c29, booth words round 6: sofa sizes; critic 6 on NARRATE5), CARDFACE4B (c30, finishes CARDFACE4
-  in wt/cardface4), NARREXE1 (c32, his "put the narrator in the exe too": A = F4Narrate.gd port + match test, B = booth after HUDC4),
-  DECKS1 (c33, his decks page: a panel per discipline deck, our art, web then .exe).
-- .EXE BUILD 3 DONE 01:05 (9ced150ff, shipped-pack screen test failures=0); WHAT_TO_TRY build 3 in Builds/
-- QUEUED: FREEPLAY1 (his "Yes, build it": TITLE > FREE PLAY, WASD + punch keys, a bag; raw clips the FIGHTPLAYER2 way) at the next
-  free tab (6-tab cap); HUDC4 after CARDFACE4B; REPLAY3D2 relaunch (part A1 done 717f54bfb; stills after SHARPMEN2, buttons after
-  HUDC4 + NARRATE6); NARREXE1 part B after HUDC4.
-- Watch data committed twice (76279c6f8 genTie, 14bb58212 CARDS2 ON): FIGHT4_WATCH ok beats=179 same_result=true. Any rules / TUNE change
-  -> remake from a clean archive (f4_two_bots base=spawn seed=4242 save=tests/data), test in the clean worktree.
-- Board questions open: Q-S294-375 animated cards, Q-376 (answered: needs changes -> done in CARDFACE3), Q-377 narrator hold,
-  Q-378 cards v2.
+## WHERE EVERY RUN STANDS (4 Dec ~04:00; console tabs, 6-tab cap; one worker on the .exe fight screen at a time)
+RUNNING: SHARPMEN2 (c25, render chain -> ships the 1024 pictures; no export from MAIN until then), DEFENCE3 (c28, probe),
+NARREXE1 part B (c32, the narrator booth on the .exe screen; wt/narrexe1b), FREEPLAY1 (c35, on main 562d2e0ac; film + critic
+command still to come), KICKFIGHT1 (c37, web part first - he wants to PLAY it; then the .exe port), OVERHAND1 (c39, his words: "the
+fighter leaning his body in and the punch coming from out and above behind him"; Cascadeur shared with CASCREFINE1 - one at a time).
+DONE TONIGHT: HUDC4 (a67e1e655; critic HUDC4C MATCH 7 / READ 6 -> HUDC5), CARDFACE4 (2b49ed854; critic 7/6/5 + his marks ->
+CARDFACE5), NARRATE6 (81f524caf; critic 6 -> NARRATE7, METHOD), DECKS2 (9cf966481; critic 11 faults -> DECKS3), CRITICS3.
+QUEUE (briefs in ops/research/TASK_<id>.md), in this order:
+1. DECKS3 - the 11 deck-picture faults + his marks (the kick in front, the cards off it, no glow).
+2. NARRATE7 - audit first; the cause record; his Q-377 answer: a HISTORY modal (button + H).
+3. CARDFACE5 (after NARREXE1 part B) - HIS marks first: our holo small on the card, NO GLOW anywhere, damage red / stamina green,
+   no word "costs"; then the critic's list.
+4. HUDC5 (after CARDFACE5) - the critic's 9 items, the lead as a punch thrown behind the men (his mark 06), no glow on the screen.
+5. PROGRESS2 - his "all of them": the career walk to the pro debut, the deck = the moves his boxer knows, sports unlock with a coach;
+   scope + probe + critics, then his "Build it".
+6. PIVOT1 - his "Yes, design it": Pivot / Angle off (straights lose the line, hooks follow you, the angle = next lead + first punch);
+   probe on a rules COPY, critics, then his "Build it".
+7. SPECIALS1 (after KICKFIGHT1 part A) - his "Yes, design them": flying knee, spinning back kick, jumping switch kick as
+   special cards; probe on a rules copy, critics, then his "Build it". (Tekken 7: not installed - disk; references from videos.)
+Then: REPLAY3D2 relaunch (stills after SHARPMEN2; end-panel buttons after HUDC5 + NARRATE7), NARREXE1 re-sync on NARRATE7, the kick
+ring renders (KICKFIGHT1 part C, after SHARPMEN2), the critics each worker prints (run them in a tab: `claude -p` and the Agent tool
+are refused here; one CRITICS tab can run several fresh critics in a row).
+BOARD: Q-S294-381 "Decks art in each sport's gear - OK?" open (superseded by DECKS3: answer it with DECKS3's sheet). All his 4 Dec
+marks (Q-375..380, ops/Feedback/2026-12-04-01..15) are read and in the briefs above.
+ANIMATION (his S401 rule): OVERHAND1 now; CASCREFINE1 (S596's, paused while he played) next in Cascadeur; a pivot clip after PIVOT1.
+NO PURCHASE NEEDED (his "are we missing animations we need to buy ?"): the gaps are the overhand (ours, now), the clinch shove
+(Mixamo pool in his Downloads first) and a referee (not on any screen yet).
 
 # S597 handover (written 2026-12-03 ~13:00, updated ~13:30, S596 - Opus 5.5; weekly limit ~92% before the 16:00 local reset)
 

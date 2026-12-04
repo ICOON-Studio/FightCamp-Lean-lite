@@ -21,12 +21,12 @@ const artOf = (deck, id) => (deck.rules === 'f4' ? ART[id] || '' : (OWN_X[deck.i
 const PUNCH = ['jab', 'bjab', 'cross', 'hook', 'over', 'upper', 'bhook'];
 const on = (c) => !c.sw || FM.TUNE[c.sw] !== 0;
 const mm = (ids) => ids.filter((id) => FM.CARDS[id] && on(FM.CARDS[id]));
-const boxIds = () => Object.keys(F4.CARDS).filter((id) => id !== 'bcross' || F4.TUNE.outBody).concat(Object.keys(BOX_DEF).filter((id) => id !== 'feint' || F4.TUNE.feint));
+const boxIds = () => Object.keys(F4.CARDS).filter((id) => (id !== 'bcross' || F4.TUNE.outBody) && !F4.CARDS[id].kb).concat(Object.keys(BOX_DEF).filter((id) => id !== 'feint' || F4.TUNE.feint));
 /* status: ready = PLAY opens the fight with it; test = its rules are built and bot-tested, the fight screen does not deal it yet; soon = no rules */
 export const DECKS = [
   { id: 'boxing', n: 'BOXING', col: '#c8202c', st: 'ready', play: 'fight4.html', fan: ['jab', 'cross', 'hook'], rules: 'f4', ids: boxIds(),
     tip: 'Punches, blocks, slips and steps. The fight you play today.' },
-  { id: 'kickboxing', n: 'KICKBOXING', col: '#e0661c', st: 'test', pre: 'kb_', fan: ['lowk', 'headk', 'bodyk'], rules: 'f4m', ids: mm([...PUNCH, 'lowk', 'bodyk', 'headk', 'teep', 'knee']),
+  { id: 'kickboxing', n: 'KICKBOXING', col: '#e0661c', st: 'ready', play: 'fight4.html?deck=kickboxing', pre: 'kb_', fan: ['lowk', 'headk', 'bodyk'], rules: 'f4m', ids: mm([...PUNCH, 'lowk', 'bodyk', 'headk', 'teep', 'knee']),   /* KICKFIGHT1 (S597): READY - the fight screen deals it (fight4_rules deck 'kickboxing') */
     tip: 'The punches plus low, body and head kicks and the teep.' },
   { id: 'muaythai', n: 'MUAY THAI', col: '#b8326e', st: 'test', pre: 'kb_', fan: ['knee', 'hknee', 'elbow'], rules: 'f4m', ids: mm([...PUNCH, 'lowk', 'bodyk', 'headk', 'teep', 'knee', 'hknee', 'elbow', 'tie', 'pummel', 'out', 'kneeshot']),
     tip: 'Kickboxing plus the clinch: knees, elbows, the tie-up.' },

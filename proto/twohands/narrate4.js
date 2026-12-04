@@ -79,7 +79,7 @@ const Whose = (N, k) => (k === N.me ? 'Your' : N.names[k] + "'s"), whose = (N, k
 const vb = (N, k, you, he) => (k === N.me ? you : he);
 const tk = (k, s) => `[[${k}|${s}]]`;
 const head = (N, l) => tk(l.k, `${Whose(N, l.k)} ${PN(l.id, N.CARDS)}`.toUpperCase()), hp = (N, l) => tk(l.k, PN(l.id, N.CARDS).toUpperCase());
-const resWord = (N, l) => (l.res === 'blocked' && /HIS GUARD BREAKS/.test(l.t || '') ? 'blocked, GUARD BROKEN' : land(l) ? `−${l.dmg}${l.res === 'crit' ? ' CRIT' : ''}` : l.res === 'slipped' ? (N.CARDS[l.id] && N.CARDS[l.id].line === 'hook' ? 'rolled' : 'slipped') : l.res === 'miss' ? 'missed' : l.res);
+const resWord = (N, l) => (l.res === 'blocked' && /HIS GUARD BREAKS/.test(l.t || '') ? 'blocked, GUARD BROKEN' : land(l) ? `−${l.dmg}${l.res === 'crit' ? ' CRIT' : ''}` : l.res === 'slipped' ? (N.CARDS[l.id] && N.CARDS[l.id].line === 'hook' ? 'rolled' : 'slipped') : l.res === 'miss' ? 'missed' : l.res === 'checked' ? 'CHECKED' : l.res === 'jammed' ? 'JAMMED' : l.res);
 /* the whole exchange as the strip shows it (NARRATE3, critic round 2: "build the chain from the same event list as the bottom
    strip"): every punch with its result, a feint (bit / no bite), a step, a tie-up and the punches that never came (STOPPED / NOT
    THROWN), in order, both men; an owner chip (YOU / IRON) where the owner changes. A unit never breaks across lines. */
@@ -221,7 +221,9 @@ export function onExchange(N, L) {
   else if (byA.length && byB.length) { kind = 'trade'; const f1 = P.filter(land)[0]; kl = f1; p = mk(f1.k, `${head(N, f1)} lands first in the trade!${dm(f1)}`, 'pbp_trade', 'trade'); }   /* NARRATE5: one subject a headline; NARRATE6: the WHY talks about the same punch */
   else if (cl) { const ck = Math.max(0, nm.indexOf(cl.t.split(' ')[0])); kind = 'clinch'; p = mk(ck, `${tk(ck, Who(N, ck).toUpperCase())} ${vb(N, ck, 'tie', 'ties')} ${who(N, 1 - ck)} up.`, 'pbp_clinch', 'clinch'); }
   else if (byA.length || byB.length) { const by = byA.length ? byA : byB, k = by[0].k; kl = big1(by); kind = 'land'; const body = by.every((l) => C[l.id] && C[l.id].zone === 'body'), jab = by.every((l) => C[l.id] && C[l.id].jab);
-    p = mk(k, `${head(N, kl)} lands${body && !/^Body/.test(PN(kl.id, C)) ? ' to the body' : ''}!${dm(kl)}${by.length > 1 ? ` (+${by.length - 1} more)` : ''}`, body ? 'pbp_body' : jab ? 'pbp_jab' : 'pbp_land', 'hit'); }
+    p = mk(k, `${head(N, kl)} lands${C[kl.id] && C[kl.id].zone === 'legs' ? ' - his leg' : body && !/^Body/.test(PN(kl.id, C)) ? ' to the body' : ''}!${dm(kl)}${by.length > 1 ? ` (+${by.length - 1} more)` : ''}`, body ? 'pbp_body' : jab ? 'pbp_jab' : 'pbp_land', 'hit'); }
+  else if (P.some((l) => l.k === A && l.res === 'checked')) { kl = P.find((l) => l.k === A && l.res === 'checked'); kind = 'block'; p = mk(A, `${head(N, kl)} is CHECKED - the kicker's own leg pays.`, 'pbp_block', 'shield'); }   /* KICKFIGHT1: kick words */
+  else if (P.some((l) => l.k === A && l.res === 'jammed')) { kl = P.find((l) => l.k === A && l.res === 'jammed'); kind = 'miss'; p = mk(A, `${head(N, kl)} is JAMMED - too close to kick.`, 'pbp_miss', 'miss'); }
   else if (P.some((l) => l.k === A && l.res === 'slipped')) { kl = P.find((l) => l.k === A && l.res === 'slipped'); kind = 'slip'; p = mk(A, `${head(N, kl)} is ${C[kl.id] && C[kl.id].line === 'hook' ? 'rolled under' : 'slipped'}.`, 'pbp_slip', 'miss'); }
   else if (P.some((l) => l.k === A) && P.filter((l) => l.k === A).every((l) => l.res === 'blocked')) { const ps = P.filter((l) => l.k === A); kl = ps[0]; kind = 'block';
     p = mk(A, ps.length > 1 ? `${tk(A, (Whose(N, A) + ' ' + ps.length + ' punches').toUpperCase())}: all blocked.` : `${head(N, kl)} is blocked.`, 'pbp_block', 'shield'); }

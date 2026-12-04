@@ -4,6 +4,11 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.15', date: '2026-12-04', items: [
+    'KICKBOXING is playable (THE DECKS > KICKBOXING > PLAY, or fight4.html?deck=kickboxing): the same fight with five kick cards in your hand - Low Kick (to the legs), Body Kick, Head Kick, Teep (pushes him back from Mid) and Knee. A kick ends your combination (a Low Kick or Teep may open one); one kick a combination.',
+    'Defending kicks: he sees only KICK, not which one. Block low CHECKS a low kick and his own leg pays 3; Block high covers the head kick, a Roll ducks it; STEP IN jams a kick (no damage, you may counter). Each man has a LEGS bar: hurt legs = weaker kicks, slower steps, one move a lead; at 0 he cannot stand. The corner\'s legs pick gives legs back too.',
+    'Low Kick and Teep play their ring pictures; Body Kick, Head Kick and Knee show their card painting large in the ring until their pictures are made. The boxing deck is unchanged.',
+  ] },
   { v: '0.597.14', date: '2026-12-04', items: [
     'decks.html: every deck now shows its own sport - wrestlers in singlets and wrestling shoes on a round mat (no gloves), BJJ in gis on tatami, MMA in open-finger gloves in a cage, kickboxing and muay thai barefoot in the ring, karate with bare fists on tatami. New paintings for all six decks and 39 card pictures; the kickboxing, muay thai and MMA decks no longer borrow the boxer\'s punch pictures.',
   ] },

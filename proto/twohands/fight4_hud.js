@@ -11,7 +11,8 @@ const kindRest = (k) => String(k || '').replace(/<span class="spd"[\s\S]*?<\/spa
 
 /* the card pictures by card id. HUDC1 (S597, look C): the look-B full-art paintings (img/cards_b/<file>.webp, 384x576, the
    Godot game's assets/fight4/cards_b) - the painting is the whole card. The Body Cross shows the Body Jab's painting. */
-const ART = { feint: 'feint', jab: 'jab', stiff: 'stiff', cross: 'cross', hook: 'hook', check: 'check', rhook: 'rhook', upper: 'upper', over: 'over', bjab: 'bjab', bhook: 'bhook', bcross: 'bjab',
+const ART = { lowk: 'kb_lowk', bodyk: 'kb_bodyk', headk: 'kb_headk', knee: 'kb_knee',   /* KICKFIGHT1: the kickboxing deck's paintings (DECKS2, our rig); the Teep has none yet */
+  feint: 'feint', jab: 'jab', stiff: 'stiff', cross: 'cross', hook: 'hook', check: 'check', rhook: 'rhook', upper: 'upper', over: 'over', bjab: 'bjab', bhook: 'bhook', bcross: 'bjab',
   guard: 'guard', in: 'stepin', back: 'back', circle: 'circle', blockhigh: 'blockhigh', blocklow: 'blocklow', slip: 'slip', roll: 'roll', clinch: 'clinch', takeit: 'takeit' };
 /* the paintings are fetched ONCE into blob URLs: the hand and the beat tiles are redrawn on every click and every log line, and
    the page server sends no-cache, so each redraw asked for every picture again (bursts the server refused, S597 play test) */
