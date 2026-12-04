@@ -220,13 +220,6 @@
    "eta": "~4 h",
    "status": "running"
   },
-  "CASCREFINE1": {
-   "title": "More punch on the hits: the bought animations cleaned in Cascadeur, reactions by damage, before/after film",
-   "who": "claude console c57",
-   "started": "2026-12-03T21:36",
-   "eta": "~3 h",
-   "status": "running"
-  },
   "SHARPMEN2": {
    "seat": "claude",
    "title": "Sharper fighters: finish the 1024 render chain and ship it",
@@ -255,13 +248,6 @@
    "status": "running",
    "note": "console tab c32 (S597)"
   },
-  "DECKS2": {
-   "seat": "claude",
-   "title": "Decks art in each sport's own gear (his 'wrestelers are wearing gloves'): panels + every card",
-   "started": "2026-12-04T01:46",
-   "status": "done",
-   "note": "console tab c34 (S597)"
-  },
   "FREEPLAY1": {
    "title": "Free play: your boxer alone in the ring with a heavy bag",
    "seat": "console c35",
@@ -269,26 +255,12 @@
    "status": "running",
    "eta": "3-4 h"
   },
-  "HUDC4": {
-   "title": "The .exe fight screen round 4: nothing on the men, one headline per event",
-   "seat": "console c36",
-   "started": "2026-12-04 02:40",
-   "status": "done",
-   "eta": "3 h"
-  },
   "KICKFIGHT1": {
    "title": "The kickboxing fight: PLAY on the kickboxing deck (web first, then the .exe)",
    "seat": "console c37",
    "started": "2026-12-04 03:18",
    "status": "running",
    "eta": "web ~3-4 h, .exe after"
-  },
-  "CRITICS3": {
-   "title": "Three fresh critics: fight screen round 4, cards v3, deck gear",
-   "seat": "console c38",
-   "started": "2026-12-04 03:26",
-   "status": "done",
-   "eta": "1 h"
   },
   "OVERHAND1": {
    "title": "The overhand, made by us in Cascadeur: lean in, the glove from out and above behind (his words)",

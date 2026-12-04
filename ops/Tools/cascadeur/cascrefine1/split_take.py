@@ -38,8 +38,10 @@ root = [b for b in pb if b.name.endswith("Bip01 Pelvis")][0]
 
 def sample(t):
     sc.frame_set(int(t), subframe=t - int(t))
-    return ({b.name: b.rotation_quaternion.copy() for b in pb}, {b.name: b.location.copy() for b in pb},
-            (arm.matrix_world @ head.head))
+    q = {b.name: b.matrix_basis.to_quaternion() for b in pb}
+    l = {b.name: b.matrix_basis.to_translation() for b in pb}
+    q["__obj__"] = arm.matrix_basis.to_quaternion(); l["__obj__"] = arm.matrix_basis.to_translation()   # the root Bip01 node moves too
+    return (q, l, (arm.matrix_world @ head.head))
 
 
 src_frames = [sample(float(f)) for f in range(f0, f1 + 1)]
@@ -88,7 +90,10 @@ new = bpy.data.actions.new(name)
 arm.animation_data.action = new
 for b in pb:
     b.rotation_mode = "QUATERNION"
+arm.rotation_mode = "QUATERNION"
 for u, (Q, Lc) in enumerate(outk):
+    arm.rotation_quaternion = Q["__obj__"]; arm.location = Lc["__obj__"]
+    arm.keyframe_insert("rotation_quaternion", frame=f0 + u); arm.keyframe_insert("location", frame=f0 + u)
     for b in pb:
         b.rotation_quaternion = Q[b.name]; b.location = Lc[b.name]
         b.keyframe_insert("rotation_quaternion", frame=f0 + u); b.keyframe_insert("location", frame=f0 + u)
@@ -100,5 +105,9 @@ bpy.ops.export_scene.fbx(filepath=p, use_selection=True, object_types={"ARMATURE
                          bake_anim=True, bake_anim_use_all_actions=False, bake_anim_use_nla_strips=False,
                          bake_anim_simplify_factor=0.0, armature_nodetype="NULL")
 mx = max(d) if d else 0
-print("SPLIT %s <- %s src=%d out=%d head step max %.1f cm/frame (cap %s) peak f%d hold %d amp %.2f -> %s" % (
-    name, act.name, n, L, mx, cap, peak, hold, amp, p))
+chk = []
+for u in range(f0, f0 + L):
+    sc.frame_set(u); chk.append((arm.matrix_world @ head.head).copy())
+mo = max(((chk[i + 1] - chk[i]).length * 100.0 for i in range(len(chk) - 1)), default=0)
+print("SPLIT %s <- %s src=%d out=%d head step max %.1f -> %.1f cm/frame (cap %s) path %.0f -> %.0f cm peak f%d hold %d amp %.2f -> %s" % (
+    name, act.name, n, L, mx, mo, cap, sum(d), sum((chk[i + 1] - chk[i]).length * 100.0 for i in range(len(chk) - 1)), peak, hold, amp, p))

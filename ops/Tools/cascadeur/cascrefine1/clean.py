@@ -18,7 +18,13 @@ try:
         for side in ('L', 'R'):
             names = [k for k in N if k.startswith('Robot:Bip01 %s ' % side) and (' Foot_' in k or ' Toe0_' in k) and
                      ('Point' in k)]
-            D = {k: did(k) for k in names}
+            D = {}
+            for k in list(names):
+                try:
+                    D[k] = did(k)
+                    dv.get_data_value(D[k], 0)
+                except Exception:
+                    names.remove(k)
             P = {k: np.array([dv.get_data_value(D[k], f) for f in range(n)], dtype=float) for k in names}
             ref = 'Robot:Bip01 %s Foot_MainPoint' % side
             y0 = P[ref][0][1]
@@ -51,6 +57,15 @@ try:
                 max(float(np.linalg.norm(after[f + 1] - after[f])) for f in range(n - 1) if planted[f] and planted[f + 1]) if
                 any(planted[f] and planted[f + 1] for f in range(n - 1)) else 0.0, r))
         print('PLANT', ' | '.join(out))
+    elif STAGE == 'select':   # Snap to Auto Physics works on the selection: every controller, every frame (CASCTEST1 05)
+        lv = ds.layers_viewer()
+        ids = [o for o in mv.get_objects() if mv.get_object_type_name(o) in ('Point', 'Limb Direction', 'Box', 'Center of Mass')]
+        layers = list(lv.all_layer_ids())
+        def sel(*args):
+            s = args[-1]
+            s.take_layers_selector().set_full_selection_by_parts(layers, 0, n - 1)
+            s.take_selector().select(set(ids), ids[0])
+        print('select', ds.modify_with_session('CASCREFINE1 select all', sel), len(ids), 'objects', n, 'frames')
     else:
         ed = app.get_tools_manager().get_tool('AutoPhysicsTool').editor(sc); am = app.get_action_manager()
         if STAGE == 'phys_on':

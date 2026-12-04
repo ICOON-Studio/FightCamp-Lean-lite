@@ -8,9 +8,9 @@ Updated 2026-12-02 by claude S294.
 
 ## Now
 
-**S596 — ?** *(claude)*
+**S597 — ?** *(claude)*
 
-S596 (2-3 Dec): the fight is in the .exe; 3 Dec: his TURN IDEA probed (TURNAP1: one card at a time, 5 AP a turn, bank; greybox proto/twohands/turnap.html, board button) and played by him (his review: ops/research/turnap3/PLAYTEST_REVIEW_S596.md - the turn works, the engine is invisible, trades are a free tax, a 15-AP turn breaks his 2-turn rule). Landed 3 Dec: WOMENART2, GRAPPLEMAP4 (MMACRIT5 6/6.5), THINKLIFE4 (5/10), EXCHFLOW1 (flow 2->3, return 2->5), FEINTANY2 + outBody ON, TURNAP1. Midday .exe: HOLOHUD2, GUARD2, THINKLIFE3, FEINTANY2, outBody, WOMENART2 (4 fight tests PASS in the clean copy).
+S597 day: build 5 .exe (narrator, ringside call 'YOU HIT HIM WITH / THE JAB / FOR 3', cards v4, title fits, tiredDef ON); collected CARDFACE5, NARREXE1 B, OVERHAND1, SHARPMEN1, FIGHT4FIX1, DEFENCE3 (critics 6/7, 6/6 -> DEFENCE4), MATCH31 (critics none stays -> MATCH32), DECKS3 (critic 59 faults -> DECKS4), CASCREFINE1 (peer, critics 4). CRITIC_PACK gained the card fight.
 
 ## Next
 
@@ -486,3 +486,4 @@ LATER IN S500 (main 20f803461, after his two notes on the fight): (a) his "can y
 |  |  | **S595**  |  |  | *none yet* |  |
 |  |  | **S596**  |  |  | *none yet* |  |
 |  |  | **S596b**  |  |  | *none yet* |  |
+|  |  | **S597**  |  |  | *none yet* |  |

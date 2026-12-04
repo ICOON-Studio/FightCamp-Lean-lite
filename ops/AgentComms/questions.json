@@ -10177,6 +10177,43 @@
       "note": null,
       "answered_at": null,
       "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-385",
+      "asked": "2026-12-04T07:45:32.766579+00:00",
+      "session": "S294",
+      "text": "Card game rules test (match the last card / bust at 31): which do you want? Critics (2 fresh, bar 7): none stays yet - match 4/7 and 4/6, bust 6/7 and 5/6, both 6/5 and 5/4 (depth/balance). Both say bust is the one to build on, played punch by punch: after each punch you go on or stand.",
+      "options": [
+        "Agonia match",
+        "31 bust",
+        "Both",
+        "Neither"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-385_0_MATCH31_ASK_S597.md",
+        "AgentComms/board_attach/Q-S294-385_1_lead_B.png"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-386",
+      "asked": "2026-12-04T08:01:38.466382+00:00",
+      "session": "S294",
+      "text": "Decks: the moves fixed, the kick in front, no glow - OK? Critic (fresh, after this was asked): NOT passed, 59 faults - star bursts on 20 strikes, the card fan covers a fighter on 6 of 7 tiles, missing hands/feet. DECKS4 fixes them; you can wait for it.",
+      "options": [
+        "OK",
+        "Needs changes"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-386_0_decks3_screens.jpg"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }
