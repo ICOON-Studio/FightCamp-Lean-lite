@@ -27,7 +27,7 @@ export function wordOf(N, x) { const C = N.CARDS, c = C[x.id] || {};
     if (x.a === 'cover') return [`${Who(N, x.d)} covered up - ${x.n > 1 ? `${x.n} of ${whose(N, x.by)} punches` : ln(N, x)} hit the gloves${x.gb ? `, and ${his(N, x.d)} guard broke` : ''}.`, 'an_guard'];
     return [`${Who(N, x.d)} ${x.a === 'block_body' ? 'blocked low' : 'blocked high'} - ${x.n > 1 ? `${x.n} of ${whose(N, x.by)} punches` : ln(N, x)} went ${c.zone === 'body' ? 'to the body' : 'to the head'}, right into the gloves${x.gb ? `, and ${his(N, x.d)} guard broke` : ''}.`, 'an_guard']; }
   if (x.k === 'wrong') {
-    if (x.a === 'slip') return [`${Who(N, x.d)} slipped, but ${ln(N, x)} is ${c.line === 'up' ? 'an uppercut' : c.line === 'kick' ? 'a kick' : 'a hook'} - a slip only beats straight punches.`, 'an_wrong_slip'];
+    if (x.a === 'slip') return [`${Who(N, x.d)} slipped, but ${ln(N, x)} ${c.line === 'up' ? 'came from below' : c.line === 'kick' ? 'was a kick' : 'came round the side'} - a slip only beats straight punches.`, 'an_wrong_slip'];
     if (x.a === 'roll') return [`${Who(N, x.d)} rolled, but ${ln(N, x)} came ${c.line === 'up' ? 'from below' : 'straight'} - a roll only beats hooks.`, 'an_wrong_roll'];
     if (x.a === 'block_head') return [`${Who(N, x.d)} blocked high - ${ln(N, x)} went ${c.zone === 'legs' ? 'to the legs' : 'to the body'}, under the gloves.`, 'an_wrong_block'];
     if (x.a === 'block_body') return [`${Who(N, x.d)} blocked low - ${ln(N, x)} went upstairs, over the gloves.`, 'an_wrong_low'];

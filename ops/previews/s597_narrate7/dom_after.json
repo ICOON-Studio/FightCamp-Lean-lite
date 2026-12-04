@@ -1,0 +1,254 @@
+{
+ "compact chain": {
+  "px": [
+   28,
+   28
+  ],
+  "cap": [
+   20,
+   20
+  ],
+  "alpha%": 100,
+  "color": "rgb(255, 255, 255)",
+  "n": 260
+ },
+ "compact chip": {
+  "px": [
+   22,
+   22
+  ],
+  "cap": [
+   16,
+   16
+  ],
+  "alpha%": 100,
+  "color": "rgb(255, 255, 255)",
+  "n": 260
+ },
+ "compact gloss": {
+  "px": [
+   22,
+   22
+  ],
+  "cap": [
+   16,
+   16
+  ],
+  "alpha%": 100,
+  "color": "rgb(195, 202, 216)",
+  "n": 87
+ },
+ "compact headline": {
+  "px": [
+   40,
+   40
+  ],
+  "cap": [
+   28,
+   28
+  ],
+  "alpha%": 100,
+  "color": "rgb(17, 17, 17)",
+  "n": 442
+ },
+ "compact hero": {
+  "px": [
+   28,
+   28
+  ],
+  "cap": [
+   20,
+   20
+  ],
+  "alpha%": 100,
+  "color": "rgb(46, 38, 0)",
+  "n": 81
+ },
+ "compact label": {
+  "px": [
+   22,
+   22
+  ],
+  "cap": [
+   16,
+   16
+  ],
+  "alpha%": 100,
+  "color": "rgb(255, 210, 0)",
+  "n": 442
+ },
+ "compact never thrown": {
+  "px": [
+   22,
+   22
+  ],
+  "cap": [
+   16,
+   16
+  ],
+  "alpha%": 100,
+  "color": "rgb(195, 202, 216)",
+  "n": 1
+ },
+ "compact next": {
+  "px": [
+   28,
+   28
+  ],
+  "cap": [
+   20,
+   20
+  ],
+  "alpha%": 100,
+  "color": "rgb(230, 235, 245)",
+  "n": 128
+ },
+ "compact round story": {
+  "px": [
+   28,
+   28
+  ],
+  "cap": [
+   20,
+   20
+  ],
+  "alpha%": 100,
+  "color": "rgb(255, 255, 255)",
+  "n": 37
+ },
+ "compact total": {
+  "px": [
+   24,
+   24
+  ],
+  "cap": [
+   17,
+   17
+  ],
+  "alpha%": 100,
+  "color": "rgb(216, 222, 234)",
+  "n": 5
+ },
+ "compact why": {
+  "px": [
+   28,
+   28
+  ],
+  "cap": [
+   20,
+   20
+  ],
+  "alpha%": 100,
+  "color": "rgb(255, 224, 138)",
+  "n": 169
+ },
+ "enlarged chain": {
+  "px": [
+   28,
+   28
+  ],
+  "cap": [
+   20,
+   20
+  ],
+  "alpha%": 100,
+  "color": "rgb(255, 255, 255)",
+  "n": 18
+ },
+ "enlarged chip": {
+  "px": [
+   22,
+   22
+  ],
+  "cap": [
+   16,
+   16
+  ],
+  "alpha%": 100,
+  "color": "rgb(255, 255, 255)",
+  "n": 18
+ },
+ "enlarged gloss": {
+  "px": [
+   22,
+   22
+  ],
+  "cap": [
+   16,
+   16
+  ],
+  "alpha%": 100,
+  "color": "rgb(195, 202, 216)",
+  "n": 4
+ },
+ "enlarged headline": {
+  "px": [
+   40,
+   40
+  ],
+  "cap": [
+   28,
+   28
+  ],
+  "alpha%": 100,
+  "color": "rgb(17, 17, 17)",
+  "n": 24
+ },
+ "enlarged label": {
+  "px": [
+   22,
+   22
+  ],
+  "cap": [
+   16,
+   16
+  ],
+  "alpha%": 100,
+  "color": "rgb(255, 210, 0)",
+  "n": 24
+ },
+ "enlarged never thrown": {
+  "px": [
+   22,
+   22
+  ],
+  "cap": [
+   16,
+   16
+  ],
+  "alpha%": 100,
+  "color": "rgb(195, 202, 216)",
+  "n": 1
+ },
+ "enlarged round story": {
+  "px": [
+   28,
+   28
+  ],
+  "cap": [
+   20,
+   20
+  ],
+  "alpha%": 100,
+  "color": "rgb(255, 255, 255)",
+  "n": 3
+ },
+ "enlarged why": {
+  "px": [
+   28,
+   28
+  ],
+  "cap": [
+   20,
+   20
+  ],
+  "alpha%": 100,
+  "color": "rgb(255, 224, 138)",
+  "n": 16
+ },
+ "zstep t0": 363,
+ "zstep t1": 4,
+ "zstep t3": 41,
+ "zstep t4": 58,
+ "zstep t5": 21
+}

@@ -1,0 +1,137 @@
+{
+ "nar": "after",
+ "n": 50,
+ "seed0": 4242,
+ "tot": {
+  "n": 1389,
+  "right": 1384,
+  "empty": 5,
+  "wrong": 0
+ },
+ "tab": {
+  "def": {
+   "n": 652,
+   "right": 652,
+   "empty": 0,
+   "wrong": 0
+  },
+  "counter": {
+   "n": 29,
+   "right": 29,
+   "empty": 0,
+   "wrong": 0
+  },
+  "tie": {
+   "n": 65,
+   "right": 65,
+   "empty": 0,
+   "wrong": 0
+  },
+  "wrong": {
+   "n": 179,
+   "right": 179,
+   "empty": 0,
+   "wrong": 0
+  },
+  "trade": {
+   "n": 248,
+   "right": 248,
+   "empty": 0,
+   "wrong": 0
+  },
+  "feint": {
+   "n": 20,
+   "right": 20,
+   "empty": 0,
+   "wrong": 0
+  },
+  "tired": {
+   "n": 96,
+   "right": 96,
+   "empty": 0,
+   "wrong": 0
+  },
+  "open": {
+   "n": 53,
+   "right": 49,
+   "empty": 4,
+   "wrong": 0
+  },
+  "range": {
+   "n": 10,
+   "right": 10,
+   "empty": 0,
+   "wrong": 0
+  },
+  "quiet": {
+   "n": 23,
+   "right": 23,
+   "empty": 0,
+   "wrong": 0
+  },
+  "odds": {
+   "n": 11,
+   "right": 10,
+   "empty": 1,
+   "wrong": 0
+  },
+  "hurt": {
+   "n": 3,
+   "right": 3,
+   "empty": 0,
+   "wrong": 0
+  }
+ },
+ "ex": [
+  {
+   "bout": "silk-iron s4254",
+   "r": 3,
+   "x": 8,
+   "cause": "open > open > tired",
+   "got": "empty",
+   "why": "You tried to step back and were caught - Iron's Body Jab came in clean.",
+   "sub": "You tried to step back and were caught - Iron's Cross came in clean.",
+   "head": "IRON WINS IT 20-0"
+  },
+  {
+   "bout": "ghost-iron s4259",
+   "r": 1,
+   "x": 6,
+   "cause": "open > trade > range",
+   "got": "empty",
+   "why": "You tried to step back and were caught - Iron's Uppercut came in clean.",
+   "sub": "You punched back with your Right Hook and it landed.",
+   "head": "IRON WINS IT 26-7"
+  },
+  {
+   "bout": "silk-iron s4266",
+   "r": 1,
+   "x": 5,
+   "cause": "open > odds",
+   "got": "empty",
+   "why": "You tried to step back and were caught - Iron's Jab came in clean.",
+   "sub": "Iron's Overhand missed - it lands 56% of the time.",
+   "head": "IRON WINS IT 4-0"
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 1,
+   "x": 9,
+   "cause": "odds",
+   "got": "other",
+   "why": "Your Cross missed - it lands 74% of the time.",
+   "sub": "",
+   "head": "YOUR CROSS misses."
+  },
+  {
+   "bout": "ghost-iron s4283",
+   "r": 3,
+   "x": 10,
+   "cause": "open > tired > tired",
+   "got": "empty",
+   "why": "You tried to step back and were caught - Iron's Body Jab came in clean.",
+   "sub": "Iron is tired (stamina 1) - his Jab missed; tired punches land less.",
+   "head": "IRON WINS IT 3-0"
+  }
+ ]
+}

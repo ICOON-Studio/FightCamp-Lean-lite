@@ -203,17 +203,18 @@ func draw(left: Control, hand: Control) -> void:
 	var f: Dictionary = G.f[0]
 	var d0: int = C.dist(G)
 	var cost: int = st.cost
-	# HUDC4 (critic 3 item 9): the combination says where it starts from - "COMBINATION - FROM MID" (the pills keep HIS order,
-	# LONG - MID - CLOSE left to right: "close should be right side and long left side", 3 Dec)
-	Kit.outline(Kit.put(left, "COMBINATION - FROM " + str(D.RANGE_N[mini(3, d0)]).to_upper(), 16, Kit.TXT, Rect2(12, 0, 200, 22), HORIZONTAL_ALIGNMENT_LEFT, "bold"))
+	# HUDC4 (critic 3 item 9): it says where it starts from (the pills keep HIS order LONG - MID - CLOSE, 3 Dec)
+	# HUDC5 (critic 4 item 2, "FROM CLO..." cut): FROM CLOSE on its own line; slots 8 px shorter, steps 6 lower (THROW stays)
+	Kit.outline(Kit.put(left, "COMBINATION", 16, Kit.TXT, Rect2(12, 0, 200, 22), HORIZONTAL_ALIGNMENT_LEFT, "bold"))
 	var full: bool = st.real >= int(T.comboMax)
-	Kit.outline(Kit.put(left, "PUNCHES %d of %s%s" % [st.real, D.num(T.comboMax), " + FAKE" if st.fi >= 0 else ""], 16, Kit.RED if full else Kit.GOLD, Rect2(222, 0, 200, 22)))   # TIPS1
+	Kit.outline(Kit.put(left, "PUNCHES %d of %s%s" % [st.real, D.num(T.comboMax), " + FAKE" if st.fi >= 0 else ""], 16, Kit.RED if full else Kit.GOLD, Rect2(176, 0, 260, 22), HORIZONTAL_ALIGNMENT_RIGHT))   # TIPS1
+	Kit.outline(Kit.put(left, "FROM " + str(D.RANGE_N[mini(3, d0)]).to_upper(), 16, Kit.CAP, Rect2(12, 20, 300, 22), HORIZONTAL_ALIGNMENT_LEFT, "bold")).name = "From"
 	# the slots
 	var combo_ids: Array = []
 	var ns: int = int(T.seqMax) + st.more   # FEINTANY2: a 5th slot for the fake on top
-	var sz := Vector2(minf(SLOT.x, floorf((424.0 - (ns - 1) * 8) / ns)), SLOT.y)   # HUDC3 item 7: 12 px clear before card 1
+	var sz := Vector2(minf(SLOT.x, floorf((424.0 - (ns - 1) * 8) / ns)), SLOT.y - 8.0)   # HUDC3 item 7: 12 px clear before card 1
 	for i in ns:
-		var pos := Vector2(12 + i * (sz.x + 8), 26)
+		var pos := Vector2(12 + i * (sz.x + 8), 44)
 		var node: Control
 		if i < seq.size():
 			var it: Dictionary = seq[i]
@@ -278,14 +279,15 @@ func draw(left: Control, hand: Control) -> void:
 			var d2: int = d + (-1 if x == "in" else (1 if x == "back" else 0))
 			var where: String = "off the ropes" if x == "circle" else ("out of reach" if d2 >= 4 else "to " + D.RANGE_N[d2])
 			var b := step_button(str(MV_N[x]).to_upper(), why if why != "" else where + " · 1 stamina", x, why == "", click_move.bind(x), MV_T[x] + ("\nNOT NOW|%s|red" % why if why != "" else ""))
-			b.position = Vector2(mx, 150)
-			b.size = Vector2(bw, 46)
+			b.position = Vector2(mx, 158)
+			b.size = Vector2(bw, 40)
 			b.name = "Step_" + x
 			left.add_child(b)
 			mx += bw + 10.0
 	# THROW
 	var label := "TAKE A BREATH"
-	var small := "+%s stamina, he leads" % D.num(T.breathe)
+	var nx := Kit.say(str(G.f[1].n).to_upper() + " LEADS")   # HUDC5 (critic 4 item 1): LEADS, one word for whose turn
+	var small := "+%s stamina - %s" % [D.num(T.breathe), nx]
 	if st.short.size():
 		label = "%s does not reach" % D.CARDS[st.short[0]].n
 		small = "take it out, or step in first"
@@ -294,7 +296,7 @@ func draw(left: Control, hand: Control) -> void:
 		small = "%d stamina" % cost   # CARDFACE5 (his mark 1 on THROW: "remove the word costs ?")
 	elif st.nm:
 		label = "ONLY MOVE"
-		small = "he leads"
+		small = "then " + nx
 	var why_not := ""
 	if st.picking:
 		why_not = "Click the punch to fake."
@@ -488,8 +490,8 @@ static func step_button(word: String, small: String, x: String, on: bool, cb: Ca
 	arrow.color = ink
 	arrow.position = Vector2(16, 12)
 	b.add_child(arrow)
-	Kit.put(b, word, 22, ink, Rect2(46, 0, 300, 28), HORIZONTAL_ALIGNMENT_LEFT, "slant")
-	Kit.put(b, small, 14, Kit.RED.darkened(0.1) if not on else ink, Rect2(46, 25, 300, 19), HORIZONTAL_ALIGNMENT_LEFT, "semi")
+	Kit.put(b, word, 22, ink, Rect2(46, -1, 300, 26), HORIZONTAL_ALIGNMENT_LEFT, "slant")
+	Kit.put(b, small, 14, Kit.RED.darkened(0.1) if not on else ink, Rect2(46, 21, 300, 18), HORIZONTAL_ALIGNMENT_LEFT, "semi")   # HUDC5: inside the 40 px button
 	b.set_meta("step", x)
 	b.resized.connect(func():   # the words fit the button (ellipsis, never past its edge)
 		for ch in b.get_children():

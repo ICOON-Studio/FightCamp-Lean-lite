@@ -10202,13 +10202,34 @@
       "id": "Q-S294-386",
       "asked": "2026-12-04T08:01:38.466382+00:00",
       "session": "S294",
-      "text": "Decks: the moves fixed, the kick in front, no glow - OK? Critic (fresh, after this was asked): NOT passed, 59 faults - star bursts on 20 strikes, the card fan covers a fighter on 6 of 7 tiles, missing hands/feet. DECKS4 fixes them; you can wait for it.",
+      "text": "Decks: DECKS4 fixed the critic's 59 faults by my own full-size check - short strike lines instead of star bursts, the card fan small in each painting's empty corner (no fighter covered, .exe and web), whole men, hits that land, the five blank MMA cards painted; MMA gloves black like real MMA. OK? DECKS4 critic: 33 faults left (was 59), 6/10 - the grapple cards still do not show the move. DECKS5 next.",
       "options": [
         "OK",
         "Needs changes"
       ],
       "attach": [
-        "AgentComms/board_attach/Q-S294-386_0_decks3_screens.jpg"
+        "AgentComms/board_attach/Q-S294-386_1_decks4_screens.jpg",
+        "AgentComms/board_attach/Q-S294-386_2_panels_before_after.jpg",
+        "AgentComms/board_attach/Q-S294-386_3_cards_before_after_1.jpg",
+        "AgentComms/board_attach/Q-S294-386_4_cards_before_after_2.jpg"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-387",
+      "asked": "2026-12-04T08:38:30.225397+00:00",
+      "session": "S294",
+      "text": "Hidden lead test (board button HIDDEN LEAD TEST): which feels better to play?",
+      "options": [
+        "Today: see the punch",
+        "A: only head/body",
+        "Neither"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-387_0_ASK.md"
       ],
       "answer": null,
       "note": null,

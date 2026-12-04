@@ -4,8 +4,8 @@ extends "res://scripts/ui/fight4/Fight4FxLooks.gd"
 ## moment's word goes on the lead tab, which moves its own way per moment. Looks:
 ##   crit = a comic impact star + rays + sparks, kd = the floor answers (shock ring, dust, quake), missed = wind streaks,
 ##   broken = a shield flying apart + cracks, hurt = the screen's EDGES beat red + a heartbeat along his own plate (HUDC4), open =
-##   a sight closes on him, leadme / leadhe = a low smear in the leader's colour toward the other man under the men's knees (HUDC4,
-##   his mark -06), warn / point = the referee's card + tape, feint = nothing on the ring (HUDC4: the tile and the chip say it).
+##   a sight closes on him, leadme / leadhe = a punch thrown: a hard trail in the leader's colour at shoulder height from behind
+##   his back toward the other man, behind both men, then his rim while he leads (HUDC5, his mark 06, Fight4LeadRim), warn / point = the referee's card + tape, feint = nothing on the ring (HUDC4: the tile and the chip say it).
 ## HUDC4 (critic 3 item 2, "one headline per event, not five"): the lead ribbon says WHO LEADS and nothing else - only the lead
 ## moments change its word; a crit, a miss, a feint, a hurt play their look and leave the ribbon alone.
 ## pace 0 (tests): nothing is drawn, the moment is only counted (played). freeze(t) stops every tween at t s (stills).
@@ -18,7 +18,7 @@ const M := {
 	"crit": {"word": "CRITICAL", "c": "#ff9a3c", "look": "star", "vig": "#4a1800cc", "shake": 1, "ms": 1500},
 	"kd": {"word": "DOWN!", "c": "#ff5d5d", "look": "drop", "vig": "#000000ee", "shake": 2, "ms": 1900},
 	"leadme": {"word": "YOUR LEAD", "c": "#5aa0ff", "look": "thrust", "dir": 1, "ms": 1150},
-	"leadhe": {"word": "HIS LEAD", "c": "#ff5d5d", "look": "thrust", "dir": -1, "ms": 1150},
+	"leadhe": {"word": "", "c": "#ff5d5d", "look": "thrust", "dir": -1, "ms": 1150},   # HUDC5: the word is "IRON LEADS" (lead_word)
 	"warn": {"word": "WARNING", "c": "#ffc83a", "look": "card", "mark": "!", "ms": 1600},
 	"point": {"word": "POINT TAKEN", "c": "#ff5d5d", "look": "card", "mark": "", "minus": 1, "shake": 1, "ms": 1700},
 	"feint": {"word": "FEINT!", "c": "#c58cff", "look": "ghost", "vig": "#2a0a4aaa", "ms": 1350},
@@ -33,12 +33,28 @@ var played_at := {}   # THINKLIFE4: kind -> the process frame it last played (te
 var _tab_pos = null
 var beat: Control     # HUDC4: the heartbeat on the hurt man's plate (a child of the HUD, freed with the moment)
 var _tab_tw: Tween
+var rim: Control      # HUDC5: the leader's rim (Fight4LeadRim), under the men, kept across moments
 
 
 func _init(ring_ctl: Control, hud_ctl) -> void:
 	ring = ring_ctl
 	layer = ring_ctl.fx_layer
 	hud = hud_ctl
+	rim = preload("res://scripts/ui/fight4/Fight4LeadRim.gd").new(ring_ctl)
+	layer.add_child(rim)
+
+
+## HUDC5 (critic 4 item 1: "one word for whose turn it is"): the ribbon word for a lead - YOUR LEAD / IRON LEADS (both names
+## when a bout is watched: hud.who)
+func lead_word(k: int) -> String:
+	var w: Array = hud.who if hud != null and hud.get("who") != null else ["YOU", "HIM"]
+	return Kit.say("YOUR LEAD" if k == 0 and str(w[0]) == "YOU" else str(w[k]) + " LEADS")
+
+
+## HUDC5: who leads now (the screen's redraw: -1 in the corner and at the end) - the rim follows it
+func lead_rim(k: int) -> void:
+	if rim != null and is_instance_valid(rim):
+		rim.lead(k)
 
 
 func clear() -> void:
@@ -58,6 +74,8 @@ func moment(kind: String, opt: Dictionary = {}) -> void:
 		return
 	played[kind] = int(played.get(kind, 0)) + 1
 	played_at[kind] = Engine.get_process_frames()
+	if kind == "leadme" or kind == "leadhe":
+		lead_rim(0 if kind == "leadme" else 1)
 	if pace <= 0.0:
 		return
 	var m: Dictionary = M[kind]
@@ -80,6 +98,8 @@ func moment(kind: String, opt: Dictionary = {}) -> void:
 	if m.has("shake"):
 		_shake(int(m.shake))
 	var word := str(opt.get("word", m.word))
+	if (kind == "leadme" or kind == "leadhe") and not opt.has("word"):
+		word = lead_word(0 if kind == "leadme" else 1)
 	if kind == "crit" and opt.has("k") and not opt.has("word") and hud != null and hud.get("who") != null:
 		word = hud.crit_word(int(opt.k))   # HUDC2 (critic 1 item 5): the ribbon says whose crit, not CRITICAL
 	if kind == "leadme" or kind == "leadhe":   # HUDC4: the ribbon only ever says who leads
@@ -179,5 +199,5 @@ func _heartbeat(k: int, col: Color) -> void:
 	(hud as Control).add_child(beat)
 	var x0: float = Hd.TEXT_IN if k == 0 else 20.0
 	var w: float = Hd.PW - Hd.TEXT_IN - 20.0
-	_ecg(beat, Vector2(x0, Hd.SLAB_H - 3.0), w, 0.28, Color(col, 0.35), 9.0)   # the glow
+	# HUDC5 (no glow, his 4 Dec): the soft 9 px glow line under it is gone - one crisp line
 	_ecg(beat, Vector2(x0, Hd.SLAB_H - 3.0), w, 0.28, col.lightened(0.2), 3.5)

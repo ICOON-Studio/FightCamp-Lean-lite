@@ -256,7 +256,7 @@ func _picks(G: Dictionary, extra: String) -> void:
 	plate.name = "PicksPlate"
 	if extra != "":
 		head += "  [color=#c8cdd8]- more on hover[/color]"
-	var hl := _rich(head, 18, Vector2(0, y))
+	var hl := _rich(head, 22, Vector2(0, y))   # HUDC5 (critic 4 item 6): his read in the plates' bold italic, 22 px, % in yellow
 	hl.name = "Picks"
 	_plate.call_deferred(hl, plate)
 	y += 32.0
@@ -286,8 +286,8 @@ func _rich(t: String, sz: int, at: Vector2) -> RichTextLabel:
 	rt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rt.clip_contents = true
 	rt.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	rt.add_theme_font_override("normal_font", UI.font("semi"))
-	rt.add_theme_font_override("bold_font", UI.font("bold"))
+	rt.add_theme_font_override("normal_font", Kit.font_of("arcade") if sz >= 20 else UI.font("semi"))
+	rt.add_theme_font_override("bold_font", Kit.font_of("arcade") if sz >= 20 else UI.font("bold"))
 	rt.add_theme_font_size_override("normal_font_size", sz)
 	rt.add_theme_font_size_override("bold_font_size", sz)
 	rt.add_theme_color_override("default_color", Kit.TXT)

@@ -1,3 +1,35 @@
+# S598 handover - S597 DAY BLOCK (written 2026-12-04 ~11:05 by S597, Opus 5.5; UPDATE this block at the very end). The ~04:00 block below is older.
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this block.
+
+## METHOD (quote in the first message)
+- S597 NARRATE: the narrator's WHY comes from the rules (a cause record), not the log - NARRATE7 builds it (both homes).
+- S597 DEPTH: measure the thinking premium against the BEST no-read habit (coverMulti, always-COVER), never a random guesser (DEFENCE3
+  critics). S597 HIDDEN1: hiding the lead LOWERS thinking (T 32.4 > zone 28.7 / line 28.6 > "an attack" 26.4) - show more, not less.
+- S596 NATURAL / THINKLIFE / FIGHTPLAYER2 / GRAPPLEMAP: unchanged (see below).
+
+## FIRST MESSAGE: prototype v game
+The product is the .exe. Last .exe: BUILD 5 (Builds/, 07:32 4 Dec): narrator, ringside call ("YOU HIT HIM WITH / THE JAB / FOR 3 TO THE
+HEAD"), cards v4, title fits 1080, tired defence. HE SAID "i dont need the exe now": no export unless he asks (S597 broke this once).
+
+## RUNS (4 Dec ~11:05; 6 console tabs max; retire each worktree THE MOMENT its run lands - E: fell to 10.6 GB)
+RUNNING: KICKFIGHT1 b (c44; Part C will ADD kick frames to assets/fight4/men - tell the S596 session (GROUNDLOCK1) when it lands or
+Part C is clear), NARRATE7 (c47), HUDC5 (c48; owns the corner bounds failure the S596 session reported), PROGRESS2 (c51),
+DEFENCE4 (c53), DECKS4 critic (c57). Peer: S596 session runs GROUNDLOCK1 (boots on the floor in the render; asks before writing
+assets/fight4/men).
+NEXT AT A FREE TAB: MATCH32 (ops/research/TASK_MATCH32.md: bust at 31 decided punch by punch, GO ON / STAND), then PIVOT1, SPECIALS1.
+Each landed design: two fresh critics (bar 7, depth + balance, no fun score); below 7 = another round, never his board.
+LANDED S597 DAY: build 5; CARDFACE5 (Q-383), OVERHAND1 (Q-384), SHARPMEN1, FIGHT4FIX1 (tiredDef ON), NARREXE1 B, HIDDEN1 (Q-387),
+MATCH31 (critics 4-6, none stays -> MATCH32; Q-385 carries it), DEFENCE3 (critics 6/7, 6/6 -> DEFENCE4), DECKS3 (critic 59 faults)
+-> DECKS4 (22.5 Ludo credits, ~10 left; MMA gloves black decided; Q-386 updated), CASCREFINE1 (peer; critics 4, feet float = render).
+CRITIC_PACK has the card fight section now (MATCH31 critic A said it had none).
+AFTER NARRATE7 LANDS (it owns these files): the narrator still says "Iron attacks" / "Next: Iron attacks" where HUDC5 made the HUD say LEADS -
+  F4Narrate.gd :178 / :228 / :352 + narrate4.js twins -> "leads" (both homes). DECKS4 critic: 33 faults (6/10) -> DECKS5 (grapple cards
+  re-posed from our rig first; ~10 Ludo credits left). Main .godot cache: 329 OVERHAND1 imports copied in from wt_tmp/HUDC5/imp (S597).
+HUDC5 landed (b959847ef); its fresh critic 5: MATCH 7 / READ 6 (docs/hudc5/exe_critic5_review.md, 12-point list) -> HUDC6 AFTER
+  NARRATE7 lands (booth one fixed home top right, one place for what happened, flat punch lead + ring under his feet, one-row hand).
+STILL OPEN: the boxing deck's own fight cards keep the old star spark (outside DECKS4's brief). VOICE2 waits on his money call
+(Google credits depleted: top up / AI Studio free page in a NEW Chrome window / Ludo).
+
 # S598 handover (written 2026-12-04 ~04:00, UPDATED ~05:05 by S597 - Opus 5.5; S597 handed over on context size). He runs ArcheAge around 6-7 AM but said "no dont pause anything bro m,
 # i will let yo uknow when": NOTHING is paused automatically (the S597 RAM guard monitor is OFF) - pause only on his word.
 

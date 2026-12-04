@@ -1,0 +1,13 @@
+NARRATE7_AUDIT nar=before bouts=50 exchanges=1389 right=855 (61.6%) empty=20 (1.4%) wrong=514 (37.0%) roll_diffs=0
+  def      n= 652 right= 420 empty=   8 wrong= 224
+  trade    n= 248 right= 152 empty=  10 wrong=  86
+  wrong    n= 179 right=  89 empty=   2 wrong=  88
+  tired    n=  96 right=  49 empty=   0 wrong=  47
+  tie      n=  65 right=  60 empty=   0 wrong=   5
+  open     n=  53 right=  23 empty=   0 wrong=  30
+  counter  n=  29 right=  15 empty=   0 wrong=  14
+  quiet    n=  23 right=  23 empty=   0 wrong=   0
+  feint    n=  20 right=  10 empty=   0 wrong=  10
+  odds     n=  11 right=  11 empty=   0 wrong=   0
+  range    n=  10 right=   1 empty=   0 wrong=   9
+  hurt     n=   3 right=   2 empty=   0 wrong=   1

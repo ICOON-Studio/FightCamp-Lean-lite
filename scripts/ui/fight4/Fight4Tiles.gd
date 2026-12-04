@@ -36,7 +36,7 @@ static func draw(parent: Control, data: Dictionary, title: String, sub: String, 
 	var r: Rect2 = Kit.TILE_R
 	var cols: Array = data.get("cols", [])
 	var head := "THE EXCHANGE" if title != "LAST EXCHANGE" or sub == "" else "LAST EXCHANGE"
-	var htxt := (head + ("  -  " + sub if sub != "" else "")).to_upper()
+	var htxt := (head + (" - " + sub if sub != "" else "")).to_upper()
 	# HUDC3 (critic 2 item 4): the header readable - #c8cdd8, 16 px, on a dark plate (was 14 px grey on the floor gradient)
 	var hw := minf(r.size.x, Kit.font_of("bold").get_string_size(htxt, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 24.0)
 	var plate := Kit.box(parent, Rect2(r.position + Vector2(0, -2), Vector2(hw, 24)), Color(0, 0, 0, 0.72), Kit.CLEAR, 4)
@@ -180,6 +180,8 @@ static func pair_texture(pic: Dictionary) -> Texture2D:
 	if not ResourceLoader.exists(path):
 		return null
 	var src: Texture2D = load(path)
+	if src == null:   # HUDC5: a frame on disk whose import is missing (OVERHAND1's pairs) - the ring picture alone, no crash
+		return null
 	var sz := src.get_size()
 	var a := AtlasTexture.new()
 	a.atlas = src

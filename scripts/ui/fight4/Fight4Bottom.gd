@@ -23,6 +23,13 @@ static func redraw(scr) -> void:
 	scr._clear(left)
 	scr._clear(hand)
 	var him := str(G.f[1].n).to_upper()
+	# HUDC5 (critic 4 items 1, 4, 5): the corner's ribbon, and the leader's rim (gone in the corner and at the end)
+	var was: String = scr.hud.phase
+	scr.hud.phase = state
+	if (state == "corner") != (was == "corner"):
+		scr.hud._bug(G, scr.V)
+	if scr.get("show") != null and scr.show.get("fx") != null:
+		scr.show.fx.lead_rim(-1 if state in ["corner", "end", "pick"] or G.get("over", false) else int(scr.V.lead))
 	scr.hud.beats.visible = state in ["think", "busy", "continue"]
 	scr.hud.range_box.visible = state != "corner"   # HUDC3 (critic 2 item 9): no range tabs between rounds
 	scr.hud.replay(scr)   # HUDC2: the replay words on the ring + "NEXT: ..." on the ribbon after an exchange
@@ -135,9 +142,9 @@ static func lay_cards(h: Control, cards: Array) -> void:
 			preload("res://scripts/ui/fight4/Fight4HandLay.gd").lay(h, cards)
 			return
 	h.set_meta("hand_mode", "row")
-	var w := minf(CARD_W, (h.size.x - 10.0 * (n - 1)) / n)
+	var w := minf(CARD_W, (h.size.x - 8.0 * (n - 1)) / n)   # HUDC5 (critic 4 item 7): 8 px apart
 	for i in n:
 		var c := Kit.card(cards[i], Vector2(w, CARD_H))
-		c.position = Vector2(i * (w + 10), h.size.y - CARD_H - 2.0)
+		c.position = Vector2(i * (w + 8), h.size.y - CARD_H - 2.0)
 		c.name = "Card%d" % i
 		h.add_child(c)

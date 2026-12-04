@@ -73,7 +73,7 @@ static func word_of(N: Dictionary, x: Dictionary) -> Array:
 			return ["%s %s - %s went %s, right into the gloves%s." % [W.Who(N, x.d), "blocked low" if a == "block_body" else "blocked high", _many(N, x), "to the body" if c.get("zone") == "body" else "to the head", gb], "an_guard"]
 		"wrong":
 			if a == "slip":
-				return ["%s slipped, but %s is %s - a slip only beats straight punches." % [W.Who(N, x.d), _ln(N, x), "an uppercut" if c.get("line") == "up" else "a kick" if c.get("line") == "kick" else "a hook"], "an_wrong_slip"]
+				return ["%s slipped, but %s %s - a slip only beats straight punches." % [W.Who(N, x.d), _ln(N, x), "came from below" if c.get("line") == "up" else "was a kick" if c.get("line") == "kick" else "came round the side"], "an_wrong_slip"]
 			if a == "roll":
 				return ["%s rolled, but %s came %s - a roll only beats hooks." % [W.Who(N, x.d), _ln(N, x), "from below" if c.get("line") == "up" else "straight"], "an_wrong_roll"]
 			if a == "block_head":

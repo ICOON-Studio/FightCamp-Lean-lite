@@ -4,6 +4,19 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.28', date: '2026-12-04', items: [
+    'Commentary: the WHY now comes from the rules themselves - the defence that beat the punch, the counter after a miss, the feint, the range, a tired man (by name and stamina), a hurt, the crit odds - not a guess from the log.',
+    'The booth headline says who won the exchange and by how much ("IRON WINS IT 16-6", "EVEN TRADE 7-7"), the big punch under it; NEXT reads "NEXT: IRON ATTACKS - Iron made you miss, so the lead is his"; the punches never thrown share one line; at most 5 lines.',
+    'Bigger booth text everywhere: headline 40, every line 28, notes 22 in light grey; when space runs short it drops a line, never shrinks. The booth stays on the left; its edge colour shows who acts; his picks and the big words stay on the right.',
+    'HISTORY button on the booth (or the H key): every exchange so far, newest first, with its WHY, the damage both ways and the round story at each bell. ESC closes it.',
+    'A crit or a new hurt says why before you pick the hurt choice. The round story is one pattern, one turning point, one plan. The scoreboard changes at the bell only; the last round\'s cards never come back in the next round; a tooltip never lies on the booth.',
+  ] },
+  { v: '0.597.27', date: '2026-12-04', items: [
+    'The lead changing hands is now a punch thrown: a short sharp trail in the leader\'s colour at shoulder height, from behind his back toward the other man, gone in a third of a second - then a thin rim of his colour on his back while he leads. The streak on the floor is gone.',
+    'One word for whose turn: YOUR LEAD / IRON LEADS (NEXT: IRON LEADS after an exchange). No more HIS LEAD or ATTACKS.',
+    'No glow left on the fight page: the hit is crisp lines and a shake; the titles, buttons, plate edges, picked card and damage chip lost their soft halos (hard dark edges instead).',
+    'Nothing past the bottom of the screen: the THROW button and the corner page text fit at 1920 x 945 and 1080.',
+  ] },
   { v: '0.597.26', date: '2026-12-04', items: [
     'Decks page: the fan of three cards is smaller (about a fifth of the picture) and sits in the corner each painting leaves empty, so it covers no fighter. Same in the .exe.',
     'Deck pictures: every star burst is gone - a hit now shows 3 short strike lines past the contact, like the karate panel. Kicks, hooks, knees and low kicks show the hit man reacting.',

@@ -1,0 +1,111 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1920px;height:1080px;overflow:hidden;background:#05070c;color:#fff;font-family:Bahnschrift,'Segoe UI',sans-serif}
+.abs{position:absolute}.it{font-style:italic;font-weight:700;letter-spacing:.5px}
+.bg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;object-position:50% 30%}
+.floorfade{position:absolute;left:0;right:0;top:800px;height:280px;background:#0a0d16}
+.bar{position:absolute;top:14px;height:150px;width:600px;background:#0b0f1a;clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+.bar.r{right:14px;clip-path:polygon(0 0,100% 0,100% 100%,6% 100%)}
+.name{font-size:52px}.sub{font-size:15px;color:#c8d0e0;letter-spacing:1px}
+.lbl{font-size:14px;color:#c8d0e0;letter-spacing:1px}.big{font-size:34px}
+.seg{position:absolute;height:12px;display:flex;gap:3px}.seg i{display:block;width:12px;height:12px;background:#2a3142}.seg i.y{background:#ffd23f}.seg i.g{background:#38d07a}.seg i.rr{background:#ff4a4a}
+.fig{position:absolute;top:22px;width:64px;height:132px}
+.badge{position:absolute;width:62px;height:40px;border:3px solid #fff;border-radius:6px;text-align:center;font-size:22px;font-weight:700;line-height:34px;background:#0b0f1a}
+.score{position:absolute;top:42px;width:60px;height:60px;background:#000;font-size:40px;text-align:center;line-height:60px}
+.hex{position:absolute;left:840px;top:14px;width:240px;height:116px;background:#05070c;clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%)}
+.lead{position:absolute;left:800px;top:136px;width:320px;height:52px;background:#3f8cff;transform:skewX(-14deg);text-align:center}
+.lead span{display:inline-block;transform:skewX(14deg);font-size:36px;line-height:52px}
+.chip{position:absolute;top:174px;height:28px;padding:0 12px;font-size:16px;line-height:28px;transform:skewX(-14deg)}
+.booth{position:absolute;right:14px;top:212px;width:560px;background:#0b0f1aee;border-left:8px solid #ff4a4a}
+.booth .h{background:#ffd23f;color:#111;padding:6px 14px;font-size:24px;font-weight:700}
+.booth .w{padding:8px 14px 10px;font-size:19px;color:#e9eef8;line-height:1.3}
+.picks{position:absolute;right:14px;top:174px;height:32px;background:#0b0f1a;padding:0 14px;font-size:18px;line-height:32px}
+.thrust{position:absolute;left:560px;top:392px;width:420px;height:46px;background:#3f8cff;clip-path:polygon(0 30%,78% 30%,78% 0,100% 50%,78% 100%,78% 70%,0 70%)}
+.streak{position:absolute;height:6px;background:#3f8cff}
+.disc{position:absolute;left:600px;top:742px;width:250px;height:44px;border-radius:50%;border:5px solid #3f8cff}
+.men{position:absolute;left:520px;top:118px;width:860px;height:860px}.men img{width:100%;height:100%;transform:scaleX(-1)}
+.pill{position:absolute;top:748px;width:122px;height:42px;background:#1a2030;transform:skewX(-14deg);text-align:center}
+.pill span{display:inline-block;transform:skewX(14deg);font-size:24px;line-height:42px}
+.pill.on{background:#ffd23f;color:#111}
+.slot{position:absolute;top:838px;width:104px;height:120px;border:3px dashed #3a4560;border-radius:8px;text-align:center;font-size:44px;color:#3a4560;line-height:114px}
+.slot.f{border:3px solid #ffd23f;background:#141a28;color:#fff;font-size:16px;line-height:1.2;padding-top:16px}
+.step{position:absolute;top:970px;width:206px;height:44px;background:#38d07a;color:#06140b;transform:skewX(-14deg)}
+.step span{display:block;transform:skewX(14deg);font-size:22px;padding:2px 14px 0;line-height:1}.step small{display:block;transform:skewX(14deg);font-size:13px;padding:0 14px;font-style:normal;font-weight:400}
+.throw{position:absolute;left:28px;top:1022px;width:432px;height:50px;background:#ffd23f;color:#111;transform:skewX(-14deg)}
+.throw span{display:inline-block;transform:skewX(14deg);font-size:38px;padding-left:28px;line-height:50px}
+.card{position:absolute;top:836px;width:166px;height:236px;border-radius:10px;overflow:hidden;background:#111}
+.card .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .shade{position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(#0000,#000e 50%,#000)}
+.card .frame{position:absolute;inset:0;border-radius:10px;border:3px solid #e9a23b}
+.card .gem{position:absolute;left:8px;top:8px;width:32px;height:32px;border-radius:50%;background:#ffd23f;color:#111;font-weight:700;font-size:20px;text-align:center;line-height:32px}
+.card .hit{position:absolute;right:8px;top:8px;background:#000;border:2px solid #e9a23b;border-radius:6px;padding:2px 6px;text-align:center;line-height:1}
+.card .hit i{display:block;font-style:normal;font-size:11px;color:#cfd6e6}.card .hit b{font-size:24px}
+.card .tgt{position:absolute;left:8px;top:46px;font-size:12px;padding:2px 6px;border-radius:4px;font-weight:700}
+.card .tgt.head{background:#ff4a4a}.card .tgt.body{background:#ff9a3b;color:#111}
+.card .nm{position:absolute;left:0;right:0;bottom:62px;text-align:center;font-size:21px;font-weight:700}
+.card .bl,.card .br{position:absolute;bottom:24px;line-height:1}.card .bl{left:10px}.card .br{right:10px;text-align:right}
+.card .bl i,.card .br i{display:block;font-style:normal;font-size:11px;color:#cfd6e6}.card .bl b,.card .br b{font-size:20px}
+.card .ln{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:12.5px;color:#d7deeb}
+.def{position:absolute;top:836px;width:166px;height:236px;border-radius:10px;background:#141a28;border:3px solid #9a6bff}
+.def b{position:absolute;right:8px;top:8px;font-size:24px}.def .nm{position:absolute;left:0;right:0;bottom:62px;text-align:center;font-size:21px;font-weight:700}
+.def .ln{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13px;color:#d7deeb}
+.note{position:absolute;left:1240px;top:0;width:0}
+</style></head><body>
+<img class="bg" src="file:///E:/FightCamp/Lean/assets/fight4/ring_bg.webp">
+<div class="floorfade" style="background:linear-gradient(#0a0d1600,#0a0d16 60px)"></div>
+<!-- lead: a flat punch thrust BEHIND the men, in the leader's blue, hard edges, no blur -->
+<div class="streak" style="left:470px;top:402px;width:70px"></div><div class="streak" style="left:500px;top:426px;width:40px"></div>
+<div class="thrust"></div>
+<div class="disc"></div>
+<div class="men"><img src="file:///E:/FightCamp/Lean/assets/fight4/men/blue_guard_0.webp"></div>
+<!-- top bars -->
+<div class="bar"></div><div class="bar r"></div>
+<svg class="fig" style="left:30px" viewBox="0 0 64 132"><circle cx="32" cy="16" r="13" fill="#3f8cff"/><rect x="14" y="32" width="36" height="48" rx="8" fill="#3f8cff"/><rect x="16" y="82" width="13" height="46" rx="5" fill="#2a3142"/><rect x="35" y="82" width="13" height="46" rx="5" fill="#2a3142"/></svg>
+<div class="badge" style="left:104px;top:34px">122</div><div class="badge" style="left:104px;top:92px">65</div>
+<div class="abs lbl" style="left:106px;top:20px">HEAD</div><div class="abs lbl" style="left:106px;top:136px">BODY</div>
+<div class="abs it name" style="left:186px;top:14px;color:#3f8cff">SILK</div><div class="abs sub" style="left:190px;top:74px">OUT-FIGHTER · YOU</div>
+<div class="abs lbl" style="left:350px;top:30px">STAMINA</div><div class="abs it big" style="left:350px;top:46px;color:#ffd23f">31<small style="font-size:16px;color:#c8d0e0"> /31</small></div>
+<div class="seg" style="left:350px;top:92px"><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i></div>
+<div class="abs lbl" style="left:350px;top:112px">GUARD</div><div class="abs it" style="left:430px;top:106px;font-size:26px;color:#38d07a">6<small style="font-size:14px;color:#c8d0e0"> /6</small></div>
+<div class="seg" style="left:470px;top:118px"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i></div>
+<svg class="fig" style="right:30px" viewBox="0 0 64 132"><circle cx="32" cy="16" r="13" fill="#ff4a4a"/><rect x="14" y="32" width="36" height="48" rx="8" fill="#ff4a4a"/><rect x="16" y="82" width="13" height="46" rx="5" fill="#2a3142"/><rect x="35" y="82" width="13" height="46" rx="5" fill="#2a3142"/></svg>
+<div class="badge" style="right:104px;top:34px">124</div><div class="badge" style="right:104px;top:92px">69</div>
+<div class="abs it name" style="right:186px;top:14px;color:#ff4a4a">IRON</div><div class="abs sub" style="right:190px;top:74px">PRESSURE FIGHTER</div>
+
+
+
+
+<div class="score it" style="left:770px">0</div><div class="score it" style="left:1090px">0</div>
+<div class="hex"></div><div class="abs it" style="left:840px;top:22px;width:240px;text-align:center;font-size:52px;color:#ffd23f">R1</div>
+<div class="abs" style="left:840px;top:90px;width:240px;text-align:center;font-size:16px;letter-spacing:2px">EXCH 1 / 10</div>
+<div class="lead it"><span>YOUR LEAD</span></div>
+<div class="chip it" style="left:24px;background:#7b4dff">FEINT READY</div>
+<div class="picks it"><span style="color:#ff4a4a">IRON'S PICKS</span> &nbsp;nothing seen yet</div>
+<!-- the booth: ONE fixed home, top right, two lines; full list on hover -->
+<div class="booth"><div class="h">IRON SLIPS YOUR JAB · CROSS −7</div><div class="w"><b style="color:#ffd23f">Why:</b> a slip beats straight punches. Lead with a hook.</div></div>
+<!-- bottom -->
+<div class="pill it" style="left:34px"><span>LONG</span></div><div class="pill it on" style="left:166px"><span>MID</span></div><div class="pill it" style="left:298px"><span>CLOSE</span></div>
+<div class="abs lbl" style="left:36px;top:806px">COMBINATION · FROM MID</div><div class="abs lbl" style="left:330px;top:806px;color:#ffd23f">PUNCHES 0 OF 3</div>
+<div class="slot" style="left:30px">1</div><div class="slot" style="left:144px">2</div><div class="slot" style="left:258px">3</div><div class="slot" style="left:372px">4</div>
+<div class="step it" style="left:34px"><span>→ STEP IN</span><small>to Close · 1 stamina</small></div>
+<div class="step it" style="left:256px"><span>← STEP BACK</span><small>to Long · 1 stamina</small></div>
+<div class="throw it"><span>TAKE A BREATH</span><span style="font-size:15px;padding-left:24px;line-height:1">+4 STAMINA · IRON LEADS</span></div>
+<div class="abs lbl" style="left:522px;top:810px">YOUR HAND · PICK UP TO 4, CLICK ORDER = THROW ORDER</div>
+<div class="card" style="left:520px"><img class="art" src="file:///E:/FightCamp/Lean/assets/fight4/cards/jab.webp"><div class="shade"></div><div class="frame"></div>
+<div class="gem">1</div><div class="hit"><i>HIT</i><b>90%</b></div><div class="tgt head">HEAD</div>
+<div class="nm">Jab</div><div class="bl"><i>DMG</i><b>3-5</b></div><div class="br"><i>CRIT</i><b>7%</b></div><div class="ln">next +10 crit</div></div><div class="card" style="left:696px"><img class="art" src="file:///E:/FightCamp/Lean/assets/fight4/cards/cross.webp"><div class="shade"></div><div class="frame"></div>
+<div class="gem">2</div><div class="hit"><i>HIT</i><b>80%</b></div><div class="tgt head">HEAD</div>
+<div class="nm">Cross</div><div class="bl"><i>DMG</i><b>5-9</b></div><div class="br"><i>CRIT</i><b>12%</b></div><div class="ln"></div></div><div class="card" style="left:872px"><img class="art" src="file:///E:/FightCamp/Lean/assets/fight4/cards/stiff.webp"><div class="shade"></div><div class="frame"></div>
+<div class="gem">1</div><div class="hit"><i>HIT</i><b>86%</b></div><div class="tgt head">HEAD</div>
+<div class="nm">Stiff Jab</div><div class="bl"><i>DMG</i><b>3-5</b></div><div class="br"><i>CRIT</i><b>7%</b></div><div class="ln">pushes him back</div></div><div class="card" style="left:1048px"><img class="art" src="file:///E:/FightCamp/Lean/assets/fight4/cards/check.webp"><div class="shade"></div><div class="frame"></div>
+<div class="gem">2</div><div class="hit"><i>HIT</i><b>76%</b></div><div class="tgt head">HEAD</div>
+<div class="nm">Check Hook</div><div class="bl"><i>DMG</i><b>6-11</b></div><div class="br"><i>CRIT</i><b>17%</b></div><div class="ln"></div></div><div class="card" style="left:1224px"><img class="art" src="file:///E:/FightCamp/Lean/assets/fight4/cards/bjab.webp"><div class="shade"></div><div class="frame"></div>
+<div class="gem">1</div><div class="hit"><i>HIT</i><b>90%</b></div><div class="tgt body">BODY</div>
+<div class="nm">Body Jab</div><div class="bl"><i>DMG</i><b>2-3</b></div><div class="br"><i>CRIT</i><b>7%</b></div><div class="ln">head crit +10</div></div><div class="card" style="left:1400px"><img class="art" src="file:///E:/FightCamp/Lean/assets/fight4/cards/bhook.webp"><div class="shade"></div><div class="frame"></div>
+<div class="gem">2</div><div class="hit"><i>HIT</i><b>80%</b></div><div class="tgt body">BODY</div>
+<div class="nm">Body Cross</div><div class="bl"><i>DMG</i><b>4-7</b></div><div class="br"><i>CRIT</i><b>12%</b></div><div class="ln">head crit +10</div></div>
+<div class="def" style="left:1576px"><b style="color:#b89bff">−15%</b><div class="nm">Feint</div><div class="ln">his slip / roll, if he bites</div></div>
+<div class="def" style="left:1752px;border-color:#3f8cff"><b style="color:#38d07a">78%</b><div class="nm">Guard</div><div class="ln">stops his Trade</div></div>
+<div class="abs lbl" style="left:1380px;top:30px">STAMINA</div><div class="abs it big" style="left:1380px;top:46px;color:#ffd23f">22<small style="font-size:16px;color:#c8d0e0"> /22</small></div>
+<div class="seg" style="left:1380px;top:92px"><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i></div>
+<div class="abs lbl" style="left:1380px;top:112px">GUARD</div><div class="abs it" style="left:1464px;top:106px;font-size:26px;color:#38d07a">6<small style="font-size:14px;color:#c8d0e0"> /6</small></div>
+<div class="seg" style="left:1504px;top:118px"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i></div></body></html>

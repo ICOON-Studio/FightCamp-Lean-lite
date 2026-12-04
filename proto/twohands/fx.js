@@ -18,7 +18,7 @@
 .fx-c{position:absolute;left:50%;top:var(--cy)}
 .fx-title{position:absolute;left:0;right:0;top:206px;text-align:center;isolation:isolate}
 .fx-title b{display:inline-block;position:relative;font:900 84px/1.25 "Bahnschrift","Segoe UI",sans-serif;letter-spacing:4px;color:#fff;
-  -webkit-text-stroke:5px #0a0d17;paint-order:stroke fill;text-shadow:0 0 30px var(--fxc),0 0 70px var(--fxc),6px 8px 0 #0a0d17;transform:skewX(-8deg)}
+  -webkit-text-stroke:5px #0a0d17;paint-order:stroke fill;text-shadow:6px 8px 0 #0a0d17;transform:skewX(-8deg)}
 .fx-title i{display:table;margin:14px auto 0;font:800 22px "Bahnschrift","Segoe UI",sans-serif;font-style:normal;letter-spacing:6px;color:var(--fxc);text-shadow:0 2px 6px #000;animation:fxSub .9s ease-out both}
 .fx-title b svg{width:70px;height:70px;vertical-align:-6px;margin-right:16px}
 .fx-soft:before{content:"";position:absolute;left:22%;right:22%;top:-14px;height:140px;background:radial-gradient(ellipse,#0a0d17d9 0%,#0a0d1700 70%);z-index:-1}
@@ -28,23 +28,23 @@
 @keyframes fxFlash{0%{opacity:.85}100%{opacity:0}}
 @keyframes fxVig{0%{opacity:0}20%{opacity:1}100%{opacity:.55}}
 @keyframes fxSub{0%,35%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
-@keyframes fxSlam{0%{transform:scale(3.2);opacity:0;filter:blur(12px)}60%{transform:scale(.92);opacity:1;filter:blur(0)}100%{transform:scale(1)}}
+@keyframes fxSlam{0%{transform:scale(3.2);opacity:0}60%{transform:scale(.92);opacity:1}100%{transform:scale(1)}}
 @keyframes fxShake{10%,90%{translate:-2px 1px}20%,80%{translate:5px -3px}30%,50%,70%{translate:-9px 4px}40%,60%{translate:9px -4px}}   /* translate, not transform: the page scales #stage with transform (S594) */
 @keyframes fxQuake{0%{translate:0 0}12%{translate:0 22px}26%{translate:0 -12px}42%{translate:-3px 9px}58%{translate:3px -6px}74%{translate:0 4px}100%{translate:0 0}}
-@keyframes fxHurt{0%,100%{filter:none}50%{filter:drop-shadow(0 0 18px #ff2b2b) saturate(1.6) brightness(1.15)}}
+@keyframes fxHurt{0%,100%{filter:none}50%{filter:saturate(1.6) brightness(1.15)}}
 /* lock - HE IS OPEN: a sight closes on him */
 .fx-ret{width:320px;height:320px;margin:-160px 0 0 -160px;animation:fxLock .5s cubic-bezier(.2,.9,.3,1) both}
 .fx-ret svg{width:100%;height:100%;overflow:visible}.fx-ret .sp{transform-box:fill-box;transform-origin:50% 50%;animation:fxSpin 7s linear infinite}
-.fx-brk{width:64px;height:64px;border:7px solid var(--fxc);filter:drop-shadow(0 0 10px var(--fxc));animation:fxBrk .5s cubic-bezier(.2,.9,.3,1) both}
+.fx-brk{width:64px;height:64px;border:7px solid var(--fxc);filter:drop-shadow(3px 4px 0 #0a0d17);animation:fxBrk .5s cubic-bezier(.2,.9,.3,1) both}
 .fx-t-lock{animation:fxUp .4s .14s cubic-bezier(.2,1.3,.4,1) both}
-.fx-t-lock b:after{content:"";position:absolute;left:0;right:0;bottom:4px;height:6px;background:var(--fxc);box-shadow:0 0 18px var(--fxc);transform:scaleX(0);animation:fxGrow .4s .34s ease-out forwards}
+.fx-t-lock b:after{content:"";position:absolute;left:0;right:0;bottom:4px;height:6px;background:var(--fxc);box-shadow:0 2px 0 #0a0d17;transform:scaleX(0);animation:fxGrow .4s .34s ease-out forwards}
 @keyframes fxLock{0%{transform:scale(3.6) rotate(-70deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
 @keyframes fxSpin{to{transform:rotate(360deg)}}
 @keyframes fxBrk{0%{transform:translate(var(--bx),var(--by));opacity:0}100%{transform:none;opacity:1}}
 @keyframes fxUp{0%{transform:translateY(46px);opacity:0}100%{transform:none;opacity:1}}
 @keyframes fxGrow{to{transform:scaleX(1)}}
 /* shatter - GUARD BROKEN: his shield flies apart */
-.fx-shard{width:250px;height:250px;margin:-125px 0 0 -125px;filter:drop-shadow(0 0 14px var(--fxc));animation:fxShard 1.15s cubic-bezier(.2,.7,.3,1) both}
+.fx-shard{width:250px;height:250px;margin:-125px 0 0 -125px;filter:drop-shadow(3px 4px 0 #0a0d17);animation:fxShard 1.15s cubic-bezier(.2,.7,.3,1) both}
 .fx-shard svg{width:100%;height:100%}
 .fx-crack{width:2400px;height:1300px;margin:-650px 0 0 -1200px;animation:fxCrack 1.2s .12s ease-out both}
 .fx-t-shatter{animation:fxSlam .5s .16s cubic-bezier(.2,1.6,.4,1) both}
@@ -55,25 +55,25 @@
 @keyframes fxCrack{0%{opacity:0;transform:scale(1.3)}25%{opacity:1;transform:scale(1)}100%{opacity:.7}}
 /* pulse - YOU ARE HURT: a heartbeat, the screen beats red */
 .fx-beat{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#0000 28%,#7a0000f0 100%);animation:fxBeat 1.7s ease-in-out both}
-.fx-ecg{position:absolute;left:0;width:100%;top:calc(var(--cy) + 34px);height:110px;filter:drop-shadow(0 0 9px var(--fxc))}
+.fx-ecg{position:absolute;left:0;width:100%;top:calc(var(--cy) + 34px);height:110px}
 .fx-ecg path{fill:none;stroke:var(--fxc);stroke-width:5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:fxDraw 1s .05s linear forwards}
 .fx-t-pulse{animation:fxThump .75s ease-in-out 2}
 .fx-t-pulse b{animation:fxChroma .6s ease-out both}
 @keyframes fxBeat{0%{opacity:0}8%{opacity:1}20%{opacity:.35}30%{opacity:1}52%{opacity:.3}60%{opacity:.95}72%{opacity:.3}82%{opacity:.9}100%{opacity:.5}}
 @keyframes fxDraw{to{stroke-dashoffset:0}}
 @keyframes fxThump{0%,100%{transform:scale(1)}18%{transform:scale(1.09)}36%{transform:scale(1)}48%{transform:scale(1.05)}}
-@keyframes fxChroma{0%{text-shadow:-30px 0 #ff2b2b,30px 0 #2bd9ff;opacity:0}25%{opacity:1}60%{text-shadow:-9px 0 #ff2b2b,9px 0 #2bd9ff}100%{text-shadow:-4px 0 #ff2b2b,4px 0 #2bd9ffaa,0 0 40px var(--fxc)}}
+@keyframes fxChroma{0%{text-shadow:-30px 0 #ff2b2b,30px 0 #2bd9ff;opacity:0}25%{opacity:1}60%{text-shadow:-9px 0 #ff2b2b,9px 0 #2bd9ff}100%{text-shadow:-4px 0 #ff2b2b,4px 0 #2bd9ffaa}}
 /* whoosh - HE MISSED: the punch goes past, wind and no hit */
 .fx-streak{position:absolute;left:0;top:var(--y);width:var(--w);height:var(--h);border-radius:var(--h);background:linear-gradient(90deg,#0000,var(--fxc) 70%,#fff);animation:fxStreak var(--d) cubic-bezier(.3,.1,.2,1) var(--dl) both}
 .fx-t-whoosh{animation:fxSlide .5s .05s cubic-bezier(.2,1.3,.4,1) both}
 .fx-t-whoosh:before{content:"";position:absolute;left:6%;right:24%;top:8px;height:92px;background:linear-gradient(90deg,#0a0d1700,#0a0d17e6 45%);clip-path:polygon(0 0,95% 0,100% 50%,95% 100%,0 100%);z-index:-1}
 @keyframes fxStreak{0%{transform:translateX(-700px);opacity:0}15%{opacity:.9}100%{transform:translateX(2200px);opacity:0}}
-@keyframes fxSlide{0%{transform:translateX(-1100px) skewX(-28deg);opacity:0;filter:blur(8px)}60%{opacity:1;filter:blur(0)}100%{transform:none}}
+@keyframes fxSlide{0%{transform:translateX(-1100px) skewX(-28deg);opacity:0}60%{opacity:1}100%{transform:none}}
 /* star - CRITICAL: a comic impact star */
 .fx-burst{width:1400px;height:1400px;margin:-700px 0 0 -700px;animation:fxBurst 1.1s cubic-bezier(.15,.8,.3,1) both}
 .fx-pow{width:860px;height:330px;margin:-165px 0 0 -430px;animation:fxPow .45s cubic-bezier(.2,1.5,.4,1) both}
 .fx-pow svg{width:100%;height:100%;overflow:visible}
-.fx-spark{width:12px;height:12px;margin:-6px;border-radius:3px;background:var(--fxc);box-shadow:0 0 12px var(--fxc);animation:fxSpark 1s ease-out both}
+.fx-spark{width:12px;height:12px;margin:-6px;border-radius:3px;background:var(--fxc);animation:fxSpark 1s ease-out both}
 .fx-t-star{animation:fxSlam .45s .1s cubic-bezier(.2,1.6,.4,1) both}
 .fx-t-star b{text-shadow:6px 8px 0 #0a0d17;-webkit-text-stroke:7px #0a0d17}
 .fx-t-star i{color:#0a0d17;text-shadow:none;font-weight:900}
@@ -84,24 +84,26 @@
 .fx-t-drop{top:164px;transform-origin:50% 100%;animation:fxDrop .8s cubic-bezier(.45,0,.75,.6) both}
 .fx-t-drop b{font-size:132px;letter-spacing:12px;line-height:1.15}
 .fx-wave{width:70px;height:16px;margin:-8px 0 0 -35px;top:calc(var(--cy) + 62px);border-radius:50%;border:7px solid var(--fxc);animation:fxWave .85s .37s ease-out both}
-.fx-dust{top:calc(var(--cy) + 62px);width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border-radius:50%;background:#d6dcea;filter:blur(6px);animation:fxDust 1s .37s ease-out both}
+.fx-dust{top:calc(var(--cy) + 62px);width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border-radius:50%;background:#d6dcea;animation:fxDust 1s .37s ease-out both}
 @keyframes fxDrop{0%{transform:translateY(-560px) scaleY(1.25);opacity:0}15%{opacity:1}46%{transform:translateY(0) scale(1.14,.78)}62%{transform:translateY(-36px) scale(.97,1.05)}78%{transform:translateY(0) scale(1.05,.93)}89%{transform:translateY(-9px)}100%{transform:none}}
 @keyframes fxWave{0%{transform:scale(1);opacity:0}10%{opacity:1}100%{transform:scale(30,8);opacity:0}}
 @keyframes fxDust{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:.6}100%{transform:translate(var(--dx),var(--dy)) scale(1.9);opacity:0}}
-/* thrust - the lead changes hands. HUDC4 (S597, critic 3 item 7 on the thrown glove: "floating above the top rope ... still
-   reads as a sticker"; his mark 06: "a punch thrown to the direction"): A LOW SMEAR - a blur-streak in the leader's colour
-   shoots from his side toward the other man along the canvas BELOW THE KNEES, behind the men, 0.4 s, then gone in 0.12 s.
-   No icon, nothing above the ropes, nothing on a man. The .exe draws the same (Fight4FxLooks SMEAR_*): stage y 780, the head
-   from x 960 -/+ 430 to 960 +/- 380, a tail up to 420 px, 26 px thick, a 64 px glow at 35 %, a white core. */
-.fx-gl{position:absolute;left:50%;top:calc(var(--cy) + 62px);width:0;height:0;transform:scaleX(var(--dir))}#arena .fx-gl{top:780px}
-.fx-smw{position:absolute;left:0;top:0;width:0;height:0;animation:fxSmear .4s cubic-bezier(.25,.6,.35,1) both,fxSmOut .12s .4s ease-in forwards}
-.fx-sm{position:absolute;right:0;width:420px;transform-origin:100% 50%;animation:fxSmGrow .4s ease-out both;clip-path:polygon(0 50%,100% 0,calc(100% + 16px) 50%,100% 100%)}
-.fx-sm.g{height:64px;top:-32px;background:linear-gradient(90deg,#0000,var(--fxc) 75%);opacity:.35;filter:blur(8px)}
-.fx-sm.b{height:26px;top:-13px;background:linear-gradient(90deg,#0000,var(--fxc) 70%,#fff8 100%);filter:blur(1.5px)}
-.fx-sm.c{height:7px;top:-3.5px;width:336px;background:linear-gradient(90deg,#fff0,#fffd)}
-@keyframes fxSmear{0%{transform:translateX(-430px)}100%{transform:translateX(380px)}}
-@keyframes fxSmGrow{0%{transform:scaleX(.15)}45%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+/* thrust - the lead changes hands. HUDC5 (S597, critic 4 item 4 on HUDC4's low smear: "it reads as a floor reflection or a
+   skid mark"; his mark 06: "a punch thrown to the direction"): THE LEAD IS A PUNCH THROWN - a hard-edged trail in the leader's
+   colour at SHOULDER height, from behind his back through his lead glove toward the other man, 0.3 s, gone in 0.1 s; behind the
+   men (the fx layer is under #ring). Then his rim (#ring[data-lead]) stays while he leads. No blur, no glow (his 4 Dec). The
+   .exe draws the same (Fight4FxLooks LEAD_*, Fight4LeadRim): stage y 425, the head from x 960 -/+ 440 to 960 +/- 40, a tail up
+   to 360 px, 20 px thick with a 6 px white core and two 3 px speed lines 17 px above and below; the rim 6 px at 90 %. */
+.fx-gl{position:absolute;left:50%;top:calc(var(--cy) + 62px);width:0;height:0;transform:scaleX(var(--dir))}#arena .fx-gl{top:425px}
+.fx-smw{position:absolute;left:0;top:0;width:0;height:0;animation:fxThrust .3s cubic-bezier(.25,.6,.35,1) both,fxSmOut .1s .3s ease-in forwards}
+.fx-sm{position:absolute;right:0;width:360px;transform-origin:100% 50%;animation:fxSmGrow .3s ease-out both;clip-path:polygon(0 50%,100% 0,100% 100%)}
+.fx-sm.b{height:20px;top:-10px;background:linear-gradient(90deg,#0000,var(--fxc) 55%)}
+.fx-sm.c{height:6px;top:-3px;width:252px;right:4px;background:linear-gradient(90deg,#fff0,#fff)}
+.fx-sm.l{height:3px;width:198px;right:46px;background:linear-gradient(90deg,#fff0,var(--fxc));clip-path:none}.fx-sm.l.u{top:-18.5px}.fx-sm.l.d{top:15.5px}
+@keyframes fxThrust{0%{transform:translateX(-440px)}100%{transform:translateX(40px)}}
+@keyframes fxSmGrow{0%{transform:scaleX(.2)}50%{transform:scaleX(1)}100%{transform:scaleX(1)}}
 @keyframes fxSmOut{to{opacity:0}}
+#ring[data-lead=me] #layb{filter:drop-shadow(-6px 0 0 #5aa0ffe6)}#ring[data-lead=he] #layr{filter:drop-shadow(6px 0 0 #ff5d5de6)}
 .fx-t-chev{top:230px;animation:fxFrom .45s cubic-bezier(.2,1.3,.4,1) both}
 .fx-t-chev b{font-size:56px;line-height:1.3;padding:0 52px;background:var(--fxc);color:#0a0d17;-webkit-text-stroke:0;text-shadow:none;clip-path:polygon(22px 0,100% 0,calc(100% - 22px) 100%,0 100%)}
 .fx-t-chev b svg{width:48px;height:48px;vertical-align:-8px;margin-right:12px}
@@ -112,7 +114,7 @@
 @keyframes fxFrom{0%{transform:translateX(calc(var(--dir) * -560px));opacity:0}100%{transform:none;opacity:1}}
 /* card - the referee: his card comes up, tape closes the ring */
 .fx-tape{position:absolute;left:-5%;width:110%;height:24px;background:repeating-linear-gradient(-45deg,var(--fxc) 0 24px,#0a0d17 24px 48px);box-shadow:0 3px 10px #000a;animation:fxTape .35s cubic-bezier(.2,.9,.3,1) both}
-.fx-ref{z-index:2;width:104px;height:144px;margin:-72px 0 0 -52px;border-radius:12px;background:var(--fxc);border:5px solid #0a0d17;box-shadow:0 0 34px var(--fxc);display:flex;align-items:center;justify-content:center;font:900 70px "Bahnschrift","Segoe UI",sans-serif;color:#0a0d17;animation:fxFlip .5s .15s cubic-bezier(.2,1.5,.4,1) both}
+.fx-ref{z-index:2;width:104px;height:144px;margin:-72px 0 0 -52px;border-radius:12px;background:var(--fxc);border:5px solid #0a0d17;box-shadow:6px 8px 0 #0a0d17;display:flex;align-items:center;justify-content:center;font:900 70px "Bahnschrift","Segoe UI",sans-serif;color:#0a0d17;animation:fxFlip .5s .15s cubic-bezier(.2,1.5,.4,1) both}
 .fx-minus{z-index:2;margin:-110px 0 0 -90px;width:180px;text-align:center;font:900 170px/1 "Bahnschrift","Segoe UI",sans-serif;color:var(--fxc);-webkit-text-stroke:6px #0a0d17;paint-order:stroke fill;animation:fxMinus 1.3s .3s cubic-bezier(.3,1.4,.5,1) both}
 .fx-t-card{animation:fxUp .35s .2s ease-out both}
 .fx-t-card:before{content:"";position:absolute;left:0;right:0;top:-10px;height:164px;background:#0a0d17d9;z-index:-1}
@@ -126,15 +128,15 @@
    and the word flickered): ONE word slides in from its own edge, blurred, and settles; no copies, no flicker */
 .fx-t-ghost{--gdir:1;animation:fxGhIn .42s cubic-bezier(.2,1.2,.4,1) both}.fxr .fx-t-ghost{--gdir:-1}
 .fx-t-ghost b{-webkit-text-stroke:5px #0a0d17}
-@keyframes fxGhIn{0%{transform:translateX(calc(var(--gdir) * -160px));opacity:0;filter:blur(10px)}55%{opacity:1;filter:blur(2px)}100%{transform:none;opacity:1;filter:none}}
+@keyframes fxGhIn{0%{transform:translateX(calc(var(--gdir) * -160px));opacity:0}55%{opacity:1}100%{transform:none;opacity:1}}
 @keyframes fxFade{0%{transform:translateX(-260px) scale(.7);opacity:0}25%{opacity:.95}100%{transform:translateX(110px) scale(1.25);opacity:0}}
 @keyframes fxGhost{0%{transform:translateX(var(--gx));opacity:0}20%{opacity:.75}100%{transform:translateX(calc(var(--gx) * .1));opacity:.3}}
 @keyframes fxFlick{0%{opacity:0}12%{opacity:1}20%{opacity:.2}28%{opacity:1}40%{opacity:.4}48%,100%{opacity:1}}
 /* cards that carry the rule as icons */
 .fx-card{animation:fxRise .55s cubic-bezier(.2,1.4,.4,1) both}
-.fx-card.go{box-shadow:0 0 0 4px var(--fxc,#ffc83a),0 0 34px var(--fxc,#ffc83a);animation:fxRise .55s cubic-bezier(.2,1.4,.4,1) both,fxPulse 1.3s ease-in-out .6s infinite}
+.fx-card.go{box-shadow:0 0 0 4px var(--fxc,#ffc83a);animation:fxRise .55s cubic-bezier(.2,1.4,.4,1) both,fxPulse 1.3s ease-in-out .6s infinite}
 @keyframes fxRise{0%{transform:translateY(120px) rotate(-6deg) scale(.8);opacity:0}100%{transform:none;opacity:1}}
-@keyframes fxPulse{0%,100%{box-shadow:0 0 0 4px var(--fxc,#ffc83a),0 0 22px var(--fxc,#ffc83a)}50%{box-shadow:0 0 0 6px var(--fxc,#ffc83a),0 0 48px var(--fxc,#ffc83a)}}
+@keyframes fxPulse{0%,100%{box-shadow:0 0 0 4px var(--fxc,#ffc83a)}50%{box-shadow:0 0 0 6px var(--fxc,#ffc83a)}}
 .fx-badges{display:flex;gap:8px;flex-wrap:wrap}
 .fx-b{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;border-radius:22px;background:#0b1020;border:2px solid var(--bc);font:900 19px "Bahnschrift","Segoe UI",sans-serif;color:var(--bc);animation:fxPop .45s cubic-bezier(.2,1.8,.4,1) both}
 .fx-b svg{width:30px;height:30px;flex:none}
@@ -172,7 +174,7 @@
     kd:      { t: 'DOWN!', s: '', c: '#ff5d5d', look: 'drop', vig: 'radial-gradient(ellipse at 50% 45%,#0000 20%,#000e 100%)', shake: 'fx-quake', shakeAt: 370, ms: 1900 },
     /* S594 (FIGHT4CLEAR1): the lead changing hands with its cause as an icon, the referee on holding, a feint */
     leadme:  { t: 'YOUR LEAD', s: '', c: '#5aa0ff', look: 'chev', dir: 1, ms: 1150 },
-    leadhe:  { t: 'HIS LEAD', s: '', c: '#ff5d5d', look: 'chev', dir: -1, ms: 1150 },
+    leadhe:  { t: 'HE LEADS', s: '', c: '#ff5d5d', look: 'chev', dir: -1, ms: 1150 },
     warn:    { t: 'WARNING', s: 'HOLDING', c: '#ffc83a', look: 'card', mark: '!', ms: 1600 },
     point:   { t: 'POINT TAKEN', s: 'HOLDING', c: '#ff5d5d', look: 'card', mark: '', minus: 1, shake: 'fx-shake', ms: 1700 },
     feint:   { t: 'FEINT!', s: '', c: '#c58cff', look: 'ghost', vig: vig('#2a0a4aaa'), ms: 1350 },
@@ -194,7 +196,7 @@
         + Array.from({ length: 26 }, (_, i) => { const a = (i / 26) * Math.PI * 2 + i, d = 300 + (i * 47) % 300; return `<i class="fx-c fx-spark" style="--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d * 0.6}px;animation-delay:${0.05 + (i % 5) * 0.03}s"></i>`; }).join(''); },
     drop: (m) => `<div class="fx-flash" style="background:${m.c};animation-delay:.37s"></div><div class="fx-c fx-wave"></div>`
       + Array.from({ length: 12 }, (_, i) => `<i class="fx-c fx-dust" style="--s:${50 + Math.round(rnd(i, 1) * 60)}px;--dx:${Math.round((i - 5.5) * 105)}px;--dy:${-30 - Math.round(rnd(i, 2) * 70)}px;animation-delay:${(0.37 + rnd(i, 3) * 0.12).toFixed(2)}s"></i>`).join(''),
-    chev: (m) => `<div class="fx-gl"><div class="fx-smw"><i class="fx-sm g"></i><i class="fx-sm b"></i><i class="fx-sm c"></i></div></div>`,
+    chev: (m) => `<div class="fx-gl"><div class="fx-smw"><i class="fx-sm l u"></i><i class="fx-sm l d"></i><i class="fx-sm b"></i><i class="fx-sm c"></i></div></div>`,
     card: (m) => `<div class="fx-tape" style="top:172px;--tx:-100%"></div><div class="fx-tape" style="top:366px;--tx:100%"></div><div class="fx-c fx-ref" style="left:calc(50% - 470px);top:calc(var(--cy) + 4px)">${m.mark}</div>${m.minus ? '<div class="fx-c fx-minus" style="left:calc(50% + 470px)">-1</div>' : ''}`,
     ghost: (m, ttl) => `<div class="fx-c fx-fist"><svg viewBox="0 0 32 32"><rect x="5" y="9" width="20" height="15" rx="7" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M24 14c4 0 5 5 1 6" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/><rect x="9" y="22" width="12" height="7" rx="2" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/></svg></div>`,
   };
@@ -204,6 +206,7 @@
     const ttl = o.title ?? m.t, sub = o.sub ?? m.s, ic = o.icon ? icon(o.icon, m.look === 'chev' ? '#fff' : m.c) : '';
     L.innerHTML = `${m.vig ? `<div class="fx-vig" style="background:${m.vig}"></div>` : ''}${LOOK[m.look](m, ttl)}${ttl ? `<div class="fx-title fx-t-${m.look}${SOFT[m.look] ? ' fx-soft' : ''}"><b>${ic}${ttl}</b>${sub ? `<i>${sub}</i>` : ''}</div>` : ''}`;   /* NARRATE4: title '' = the picture only */
     stage.appendChild(L);
+    if (m.look === 'chev') { const rg = stage.querySelector('#ring'); if (rg) rg.dataset.lead = kind === 'leadme' ? 'me' : 'he'; }   /* HUDC5: the leader's rim */
     if (m.shake) setTimeout(() => { stage.classList.remove('fx-shake', 'fx-quake'); void stage.offsetWidth; stage.classList.add(m.shake); }, m.shakeAt || 0);
     if (o.hurt) o.hurt.classList.add('fx-hurt');
     if (!o.keep) setTimeout(() => { L.style.transition = 'opacity .35s'; L.style.opacity = '0'; setTimeout(() => L.remove(), 400); }, o.ms || m.ms || 1500);

@@ -288,15 +288,17 @@ static func card(o: Dictionary, sz: Vector2) -> Button:
 	var dmg := ""
 	var crit := ""
 	if small:
-		var bh := 34.0
+		# HUDC5 (critic 4 item 3: "Block hi" cut by "Block low"): each choice its own row, 30 px, the card's width less 12, stacked
+		var bh := 30.0
 		var sx := 6.0
-		var sw := (w - 12.0 - 4.0 * (subs.size() - 1)) / subs.size()
+		var sw := w - 12.0
+		var sy := foot - (bh + 4.0) * subs.size() + 2.0
 		for s in subs:
 			# the words in a wrapping label (a Button never shrinks under its text, and a half is ~65 px at 150 wide)
 			var sb := Kit.button("", 14, Color("#3a3320") if s[1] else Color("#232b3f"), Kit.TXT, s[3])
 			Kit.help(sb, s[2], "up", b)   # its help opens above its card, never over the next card
 			sb.custom_minimum_size = Vector2(0, bh)
-			sb.position = Vector2(sx, foot - bh - 2)
+			sb.position = Vector2(sx, sy)
 			sb.size = Vector2(sw, bh)
 			sb.disabled = off
 			sb.set_meta("choice", true)
@@ -307,8 +309,8 @@ static func card(o: Dictionary, sz: Vector2) -> Button:
 			sl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			sl.add_theme_constant_override("line_spacing", -3)
 			sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			sx += sw + 4
-		top = foot - bh - 6
+			sy += bh + 4.0
+		top = foot - (bh + 4.0) * subs.size() - 2.0
 		if str(o.get("small", "")) != "":
 			var sl := Kit.wrap_text(body, str(o.small), 14, Color("#c9d2e6"), Rect2(9, top - 36, w - 16, 36))
 			sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT

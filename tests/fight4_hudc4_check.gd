@@ -8,7 +8,6 @@ extends RefCounted
 ## Counts in N; after() returns "" or why it failed.
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
-const Looks := preload("res://scripts/ui/fight4/Fight4FxLooks.gd")
 
 static var N := {"tiles": 0, "both": 0, "ring": 0, "chip_bad": 0, "button_bad": 0, "narr_bad": 0, "smear_bad": 0}
 
@@ -55,17 +54,13 @@ static func after(scr) -> String:
 	return why
 
 
-## the lead smear stays low (stage y 760-800), behind the men, and never rises over the ropes (mark 06)
+## the lead smear stays low ... HUDC5 replaced the smear with a trail at shoulder height (critic 4 item 4): the check is
+## tests/fight4_hudc5_check.gd trail(); smear_bad counts its failures here
 static func smear() -> String:
-	for t in [0.0, 0.5, 1.0]:
-		for d in [1.0, -1.0]:
-			var p: Vector2 = Looks.smear_head(d, t)
-			if p.y < 760.0 or p.y > 800.0 or p.x < 0.0 or p.x > 1920.0:
-				N.smear_bad += 1
-	var back := Looks.to_ring(Vector2(960, 780)) * Kit.RING_SCALE + Vector2(960.0 - 960.0 * Kit.RING_SCALE, Kit.RING_Y)
-	if back.distance_to(Vector2(960, 780)) > 0.5:
+	var why: String = preload("res://tests/fight4_hudc5_check.gd").trail()
+	if why != "":
 		N.smear_bad += 1
-	return "" if N.smear_bad == 0 else "the lead smear leaves the canvas band y 760-800"
+	return why
 
 
 static func line() -> String:

@@ -466,7 +466,7 @@ func _ex_add(e: Dictionary, tr: bool) -> void:
 		return
 	if fresh != null:
 		ex_title = "THIS EXCHANGE"
-		ex_sub = "round %s - exchange %s of %s" % [D.num(fresh.r), D.num(fresh.x), D.num(G.T.exch)]
+		ex_sub = "round %s, exchange %s" % [D.num(fresh.r), D.num(fresh.x)]   # HUDC5 (critic 4 item 5)
 		EX = held
 		held = []
 		fresh = null
@@ -478,7 +478,8 @@ func _ex_add(e: Dictionary, tr: bool) -> void:
 
 func _draw_lanes() -> void:
 	var data := Beats.lanes(Beats.tiles(EX), {"G": G, "ME": 0, "HE": 1, "EXI": EXI, "exOn": ex_on, "S": S})
-	hud.lanes(data, ex_title, ex_sub, str(G.f[1].n))
+	# HUDC5 (critic 4 item 5: "during a playing exchange the strip header says THE EXCHANGE - ROUND 1, EXCHANGE 2 (not LAST)")
+	hud.lanes(data, "THE EXCHANGE" if state == "busy" and fresh == null else ex_title, ex_sub, str(G.f[1].n))
 
 
 ## his punches thrown so far this exchange (his hidden cards turn over as they are played)

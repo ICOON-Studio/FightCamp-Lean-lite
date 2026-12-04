@@ -20,7 +20,7 @@ export const BOOTH_CSS = `
 #narr.na .ls{font:700 24px/1.15 Bahnschrift;color:#2e2600;margin:2px 0 4px;max-width:530px}   /* NARRATE5: wraps, never an ellipsis */
 #narr.na .chs{background:#05070cf2;padding:7px 26px 8px;font:700 26px/1.25 Bahnschrift;color:#fff;width:574px}#narr.na .chs .k0,#narr.na .chs .k1{color:#fff;padding:0 6px;border-radius:3px;font-size:24px;letter-spacing:1px;vertical-align:0}#narr.na .chs .k0{background:#1d5fd6}#narr.na .chs .k1{background:#c8202c}
 #narr.na .chs i{display:block;font-style:normal;color:#cfd6e6;font-size:24px;margin-top:2px}
-#narr.na .npb,#narr.na .nay{flex:none}#narr.na .chs{flex:0 1 auto;min-height:0;overflow:hidden}#narr.na.t1 .chs{font-size:24px}#narr.na.t1 .npb b{font-size:31px}#narr.na.t1 .nay p{font-size:27px}#narr.na.t2 .chs{font-size:24px}#narr.na.t2 .npb b{font-size:28px}#narr.na.t2 .nay p{font-size:24px}#narr.na.t2 .nx{font-size:24px}#narr.na.t2 .ls,#narr.na.t2 .st{display:none}   /* NARRATE5: a 24 px floor - a long booth steps the headline and WHY down, never the chain under 24 */
+#narr.na .npb,#narr.na .nay{flex:none}#narr.na .chs{flex:0 1 auto;min-height:0;overflow:hidden}   /* NARRATE5: a 24 px floor - a long booth steps the headline and WHY down, never the chain under 24 */
 #narr.na .chs .kd,#narr .kd{color:#8fe9ff;font-style:italic}
 #narr.na.L .npb,#narr.na.L .chs{box-shadow:inset 8px 0 0 #2f7bff}#narr.na.R .npb,#narr.na.R .chs{box-shadow:inset -8px 0 0 #ff3b4a}#narr.na.L .nay{border-left-color:#2f7bff}#narr.na.R .nay{border-right-color:#ff3b4a}
 #narr.na.mv{animation:nslide .15s ease-out}#narr.na.R{--sx:90px}@keyframes nslide{0%{transform:translateX(var(--sx,-90px));opacity:.35}100%{transform:none;opacity:1}}
@@ -68,16 +68,34 @@ export const BOOTH_CSS = `
 #narr.na .nay p{font-size:30px;line-height:1.18}#narr.na .nay .pc{display:block;font:400 24px/1.2 Bahnschrift;color:#b8c1d3;margin-top:4px}
 #narr.na .nx{font-size:26px;line-height:1.2;text-transform:none;letter-spacing:0}#narr.na .nx b{text-transform:uppercase;letter-spacing:1px}#narr.na .nx .nw{display:block;font:400 22px/1.2 Bahnschrift;color:#9aa6bd}
 #narr.na .nay li{font-size:30px;line-height:1.2}#narr.na.bell .npb b{font-size:40px}#narr.na .st{font-size:24px}
-#narr.na.t1 .chs{font-size:26px}#narr.na.t1 .npb b{font-size:36px}#narr.na.t1 .nay .pc{font-size:22px}#narr.na.t1 .nay li{font-size:27px}
-#narr.na.t2 .chs{font-size:24px}#narr.na.t2 .npb b{font-size:32px}#narr.na.t2 .nay p{font-size:27px}#narr.na.t2 .ls{display:none}#narr.na.t2 .nay li{font-size:25px}
-#narr.na.t3 .nay p{font-size:24px}#narr.na.t3 .nx{font-size:24px}#narr.na.t3 .nay .pc,#narr.na.t3 .nx .nw{display:none}#narr.na.t3 .st{display:none}#narr.na.t3 .nay li{font-size:24px}
-#narr.na.t4 .chs{font-size:22px}#narr.na.t4 .chs .k0,#narr.na.t4 .chs .k1{font-size:22px}#narr.na.t4 .npb b{font-size:28px}#narr.na.t4 .chs i{font-size:22px}#narr.na.t4 .nay p{font-size:22px}#narr.na.t4 .nx{font-size:22px}
-#narr.na.t4 .chs .cl{padding-left:80px;text-indent:-80px}#narr.na.t4 .chs .k0,#narr.na.t4 .chs .k1{min-width:68px}
-#narr.na.t5 .kq,#narr.na.t5 .nx .nw{display:none}#narr.na.t5 .chs{line-height:1.12}#narr.na.t5 .npb b{font-size:26px}#narr.na.t5 .nay li{font-size:22px}   /* the last step: the glosses step out before a line is cut */
-#narr.na.hand .nay p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}   /* the hand is up: the WHY keeps 3 lines */
+
+
+
+
+
+   /* the last step: the glosses step out before a line is cut */
 /* the corner screen is up: no new play-by-play over the stool (the round story may stay) */
 #stage:has(#cornerpic[style*="block"]) #narr.na:not(.bell){visibility:hidden}
 /* IRON'S PICKS on a 85% panel (critic: "sits on the white top rope"), each pick kept whole on its line */
 #stage.narr-a:has(#combo[style*="block"]) #habits{visibility:hidden}   /* the HITS count takes that edge while punches land; his picks are back for the choosing */
 #stage.narr-a #habits{background:#05070cd9;padding:10px 16px;border-radius:6px;text-shadow:none;box-sizing:border-box}#stage.narr-a #habits .hb{white-space:nowrap;display:inline-block}
+/* NARRATE7 (critic 12-17, S597 SOFA): one size set in every mode - headline 40, body (chain, WHY, NEXT, story) 28, notes 22-24 in
+   light grey (>= 70%); fit() steps drop content, never size (t1 tag, t2 total, t3 second WHY line, t4 chain to 3, t5 chain to 2 + the hero line).
+   The booth stays on the left; the edge colour (blue you / red him) says who acts. HISTORY button + modal. No glow. */
+#narr.na,#narr.na.R{left:32px;right:auto;align-items:stretch}
+#narr.na .who{font-size:22px}#narr.na .npb b,#narr.na.bell .npb b{font-size:40px;line-height:1.1}#narr.na .hero{font:italic 700 28px/1.15 Bahnschrift;color:#2e2600;margin-top:2px}
+#narr.na .chs{font:700 28px/1.22 Bahnschrift}#narr.na .chs .k0,#narr.na .chs .k1{font-size:22px}#narr.na .chs i{font-size:24px;color:#d8deea}#narr.na .chs .kg,#narr .kq{color:#c3cad8;font-size:22px}
+#narr.na .nay p{font-size:28px;line-height:1.18}#narr.na .nay .pc{font:700 28px/1.18 Bahnschrift;color:#e6ebf5}#narr.na .nx{font-size:28px;line-height:1.2}#narr.na .nay li{font-size:28px}#narr.na .st{font-size:24px}
+#narr.na.L .npb,#narr.na.L .chs{box-shadow:inset 8px 0 0 #2f7bff}#narr.na.L .nay{border-left-color:#2f7bff}#narr.na.kR .npb,#narr.na.kR .chs{box-shadow:inset 8px 0 0 #ff3b4a}#narr.na.kR .nay{border-left-color:#ff3b4a}
+#narr.na.t1 .st,#narr.na.t2 .chs i,#narr.na.t3 .nay .pc,#narr.na.t5 .hero{display:none}#narr.na.t4 .chs .cl:nth-child(n+4),#narr.na.t5 .chs .cl:nth-child(n+3){display:none}
+#nhist{position:absolute;left:32px;top:198px;z-index:7;font:700 18px Bahnschrift;letter-spacing:2px;color:#e6ebf5;background:#05070ccc;padding:5px 14px;border:1px solid #ffffff33;border-radius:6px;cursor:pointer;display:flex;gap:8px;align-items:center}#nhist b{color:#ffd200;border:1px solid #ffd20088;border-radius:3px;padding:0 5px;font-size:15px}#nhist svg{width:18px;height:18px}
+#nhmod{position:absolute;inset:0;z-index:60;background:#000a;display:flex;justify-content:center;align-items:flex-start;padding-top:90px}
+#nhmod .hp{width:1100px;max-height:880px;display:flex;flex-direction:column;background:#0b1020;border:2px solid #ffd200;border-radius:8px;font-family:Bahnschrift,'Segoe UI',sans-serif}
+#nhmod .hhd{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid #ffffff22;font:700 28px Bahnschrift;letter-spacing:3px;color:#ffd200}#nhmod .hhd span{display:flex;gap:10px;align-items:center}#nhmod svg{width:26px;height:26px}
+#nhmod .hx{font:700 20px Bahnschrift;letter-spacing:2px;color:#e6ebf5;background:#1a2238;border:1px solid #ffffff44;border-radius:6px;padding:6px 14px;cursor:pointer}#nhmod .hx b{color:#ffd200}
+#nhmod .hl{overflow:auto;padding:12px 20px 18px}#nhmod .hr{border-left:6px solid var(--c,#ffd200);background:#05070c;padding:10px 16px;margin-bottom:10px;color:#fff}
+#nhmod .hr b{display:block;font:italic 700 32px/1.15 Bahnschrift}#nhmod .hn{float:right;font:700 22px Bahnschrift;color:#c3cad8}#nhmod .hh{font:italic 700 24px Bahnschrift;color:#d8deea}
+#nhmod .hr p{margin:6px 0 0;font:700 26px/1.2 Bahnschrift;color:#ffe08a}#nhmod .hr p.s{color:#e6ebf5}#nhmod .hr i{display:block;font:400 22px Bahnschrift;color:#c3cad8;font-style:normal;margin-top:4px}
+#nhmod details{margin-top:6px}#nhmod summary{font:400 22px Bahnschrift;color:#c3cad8;cursor:pointer}#nhmod .ch{font:700 24px/1.25 Bahnschrift;white-space:pre-line}#nhmod .hr.bell{--c:#ffd200}#nhmod .hr.bell li{font:700 24px/1.25 Bahnschrift;list-style:none;margin-top:4px}#nhmod ol{margin:6px 0 0;padding:0}
+#nhmod .k0,#nhmod .k1{color:#fff;padding:0 6px;border-radius:3px;font-style:normal}#nhmod .k0{background:#1d5fd6}#nhmod .k1{background:#c8202c}#nhmod .kg{color:#c3cad8}
 `;

@@ -1,0 +1,6737 @@
+{
+ "nar": "before",
+ "n": 50,
+ "seed0": 4242,
+ "tot": {
+  "n": 1389,
+  "right": 724,
+  "empty": 101,
+  "wrong": 564
+ },
+ "tab": {
+  "def": {
+   "n": 652,
+   "right": 337,
+   "empty": 65,
+   "wrong": 250
+  },
+  "counter": {
+   "n": 29,
+   "right": 15,
+   "empty": 0,
+   "wrong": 14
+  },
+  "tie": {
+   "n": 65,
+   "right": 60,
+   "empty": 0,
+   "wrong": 5
+  },
+  "wrong": {
+   "n": 179,
+   "right": 41,
+   "empty": 26,
+   "wrong": 112
+  },
+  "trade": {
+   "n": 248,
+   "right": 152,
+   "empty": 10,
+   "wrong": 86
+  },
+  "feint": {
+   "n": 20,
+   "right": 10,
+   "empty": 0,
+   "wrong": 10
+  },
+  "tired": {
+   "n": 96,
+   "right": 49,
+   "empty": 0,
+   "wrong": 47
+  },
+  "open": {
+   "n": 53,
+   "right": 23,
+   "empty": 0,
+   "wrong": 30
+  },
+  "range": {
+   "n": 10,
+   "right": 1,
+   "empty": 0,
+   "wrong": 9
+  },
+  "quiet": {
+   "n": 23,
+   "right": 23,
+   "empty": 0,
+   "wrong": 0
+  },
+  "odds": {
+   "n": 11,
+   "right": 11,
+   "empty": 0,
+   "wrong": 0
+  },
+  "hurt": {
+   "n": 3,
+   "right": 2,
+   "empty": 0,
+   "wrong": 1
+  }
+ },
+ "ex": [
+  {
+   "bout": "silk-iron s4242",
+   "r": 1,
+   "x": 3,
+   "cause": "counter > feint",
+   "got": "range",
+   "why": "Too close for a straight punch - it gets smothered.",
+   "sub": "",
+   "head": "IRON'S BODY JAB misses."
+  },
+  {
+   "bout": "silk-iron s4242",
+   "r": 1,
+   "x": 4,
+   "cause": "def > counter > range",
+   "got": "counter",
+   "why": "You made Iron miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 32%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-iron s4242",
+   "r": 1,
+   "x": 8,
+   "cause": "def > trade > def",
+   "got": "trade",
+   "why": "Iron was punching too - a punch into a punch crits more.",
+   "sub": "Its crit chance was 22%.",
+   "head": "YOUR BODY JAB lands flush! −3"
+  },
+  {
+   "bout": "silk-iron s4242",
+   "r": 1,
+   "x": 9,
+   "cause": "def > counter > crit",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "IRON'S LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "silk-iron s4242",
+   "r": 1,
+   "x": 10,
+   "cause": "wrong > feint > range",
+   "got": "feint",
+   "why": "Iron's feint pulled your defence - the real punch was free.",
+   "sub": "",
+   "head": "IRON'S FEINT works - UPPERCUT lands! −12"
+  },
+  {
+   "bout": "silk-iron s4242",
+   "r": 2,
+   "x": 1,
+   "cause": "def > counter > feint",
+   "got": "counter",
+   "why": "You made Iron miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 22%.",
+   "head": "YOUR STIFF JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-iron s4242",
+   "r": 2,
+   "x": 4,
+   "cause": "def > tired > odds",
+   "got": "odds",
+   "why": "The Jab just missed.",
+   "sub": "",
+   "head": "IRON'S JAB misses."
+  },
+  {
+   "bout": "silk-iron s4242",
+   "r": 2,
+   "x": 5,
+   "cause": "counter > feint > tired",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Body Jab, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-iron s4242",
+   "r": 2,
+   "x": 9,
+   "cause": "def > def > def",
+   "got": "wrong",
+   "why": "Iron picked block high - it does not cover the Left Hook.",
+   "sub": "It had 76% to land.",
+   "head": "YOUR CROSS breaks the guard - LEFT HOOK lands! −7"
+  },
+  {
+   "bout": "silk-iron s4242",
+   "r": 2,
+   "x": 10,
+   "cause": "def > def > open",
+   "got": "crit",
+   "why": "The body punch brought Iron's guard down - then your Left Hook went upstairs.",
+   "sub": "Its crit chance was 57%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-iron s4242",
+   "r": 3,
+   "x": 2,
+   "cause": "def > wrong > wrong",
+   "got": "other",
+   "why": "Iron blocked low - the Left Hook went upstairs.",
+   "sub": "",
+   "head": "YOUR LEFT HOOK lands! −7 (+1 more)"
+  },
+  {
+   "bout": "silk-iron s4242",
+   "r": 3,
+   "x": 3,
+   "cause": "wrong > feint > trade",
+   "got": "crit",
+   "why": "The body punch brought Iron's guard down - then your Check Hook went upstairs.",
+   "sub": "Its crit chance was 37%.",
+   "head": "YOUR CHECK HOOK lands flush! −14"
+  },
+  {
+   "bout": "silk-iron s4242",
+   "r": 3,
+   "x": 4,
+   "cause": "wrong > odds > wrong",
+   "got": "crit",
+   "why": "The jab set up your Check Hook - a punch behind the jab crits more.",
+   "sub": "Its crit chance was 57%.",
+   "head": "YOUR CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "silk-iron s4242",
+   "r": 3,
+   "x": 7,
+   "cause": "def > tired",
+   "got": "tired",
+   "why": "You are tired - tired punches land less.",
+   "sub": "",
+   "head": "YOUR CHECK HOOK misses."
+  },
+  {
+   "bout": "silk-ghost s4243",
+   "r": 1,
+   "x": 1,
+   "cause": "wrong > feint > wrong",
+   "got": "feint",
+   "why": "Your feint pulled Ghost's defence - the real punch was free.",
+   "sub": "",
+   "head": "YOUR FEINT works - LEFT HOOK lands! −9"
+  },
+  {
+   "bout": "silk-ghost s4243",
+   "r": 1,
+   "x": 2,
+   "cause": "def > def > def",
+   "got": "wrong",
+   "why": "Ghost picked block high - it does not cover the Left Hook.",
+   "sub": "It had 70% to land.",
+   "head": "YOUR CHECK HOOK breaks the guard - LEFT HOOK lands! −7"
+  },
+  {
+   "bout": "silk-ghost s4243",
+   "r": 1,
+   "x": 3,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Ghost made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 39%.",
+   "head": "GHOST'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4243",
+   "r": 2,
+   "x": 1,
+   "cause": "wrong > feint > def",
+   "got": "counter",
+   "why": "You made Ghost miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 44%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4243",
+   "r": 2,
+   "x": 3,
+   "cause": "def > counter > feint",
+   "got": "feint",
+   "why": "Ghost did not bite on your feint - Ghost's Jab was a free counter.",
+   "sub": "",
+   "head": "GHOST'S JAB lands on the counter! −3"
+  },
+  {
+   "bout": "silk-ghost s4243",
+   "r": 2,
+   "x": 4,
+   "cause": "wrong > wrong > def",
+   "got": "other",
+   "why": "You blocked high - the Left Body Hook went to the body.",
+   "sub": "",
+   "head": "GHOST'S LEFT BODY HOOK lands to the body! −5 (+1 more)"
+  },
+  {
+   "bout": "silk-ghost s4243",
+   "r": 2,
+   "x": 6,
+   "cause": "def > tired > tie",
+   "got": "hurt",
+   "why": "You were already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 29%.",
+   "head": "GHOST'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4243",
+   "r": 2,
+   "x": 7,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "Another counter - Ghost missed, and you were waiting for it.",
+   "sub": "Its crit chance was 54%.",
+   "head": "YOUR CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "silk-ghost s4243",
+   "r": 2,
+   "x": 8,
+   "cause": "def > def > tired",
+   "got": "tired",
+   "why": "You are tired - tired punches land less.",
+   "sub": "",
+   "head": "YOUR CHECK HOOK misses."
+  },
+  {
+   "bout": "silk-ghost s4243",
+   "r": 3,
+   "x": 4,
+   "cause": "wrong > tired > odds",
+   "got": "crit",
+   "why": "The body punch brought Ghost's guard down - then your Cross went upstairs.",
+   "sub": "Its crit chance was 34%.",
+   "head": "YOUR CROSS lands flush! −9"
+  },
+  {
+   "bout": "iron-silk s4244",
+   "r": 1,
+   "x": 1,
+   "cause": "def > feint > odds",
+   "got": "feint",
+   "why": "Silk's feint pulled your defence - the real punch was free.",
+   "sub": "",
+   "head": "SILK'S FEINT works - STIFF JAB lands! −3"
+  },
+  {
+   "bout": "iron-silk s4244",
+   "r": 1,
+   "x": 3,
+   "cause": "trade > feint > odds",
+   "got": "crit",
+   "why": "The body punch brought Silk's guard down - then your Uppercut went upstairs.",
+   "sub": "Its crit chance was 38%.",
+   "head": "YOUR UPPERCUT lands flush! −26"
+  },
+  {
+   "bout": "iron-silk s4244",
+   "r": 1,
+   "x": 6,
+   "cause": "trade > odds > crit",
+   "got": "odds",
+   "why": "Silk rolled - the right answer, it works 54% of the time; this time the Overhand got through, and it crit.",
+   "sub": "Its crit chance was 18%.",
+   "head": "YOUR OVERHAND lands flush! −26"
+  },
+  {
+   "bout": "iron-silk s4244",
+   "r": 1,
+   "x": 7,
+   "cause": "tired > odds > tie",
+   "got": "odds",
+   "why": "Silk rolled - the right answer, it works 54% of the time; this time the Left Body Hook got through, and it crit.",
+   "sub": "Its crit chance was 43%.",
+   "head": "YOUR LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "iron-silk s4244",
+   "r": 1,
+   "x": 9,
+   "cause": "trade > trade > tired",
+   "got": "tired",
+   "why": "You had no stamina left - you could not cover.",
+   "sub": "Its crit chance was 27%.",
+   "head": "SILK'S CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "iron-silk s4244",
+   "r": 1,
+   "x": 10,
+   "cause": "wrong > range > def",
+   "got": "tired",
+   "why": "Again: you had no stamina left - you could not cover.",
+   "sub": "Its crit chance was 22%.",
+   "head": "SILK'S BODY CROSS lands flush! −7"
+  },
+  {
+   "bout": "iron-silk s4244",
+   "r": 2,
+   "x": 1,
+   "cause": "def > feint > odds",
+   "got": "feint",
+   "why": "Silk's feint pulled your defence - the real punch was free.",
+   "sub": "",
+   "head": "SILK'S FEINT works - BODY JAB lands! −2"
+  },
+  {
+   "bout": "iron-silk s4244",
+   "r": 2,
+   "x": 4,
+   "cause": "wrong > odds",
+   "got": "other",
+   "why": "Silk blocked low - the Cross went upstairs.",
+   "sub": "",
+   "head": "YOUR CROSS lands! −7"
+  },
+  {
+   "bout": "iron-silk s4244",
+   "r": 2,
+   "x": 5,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "You made Silk miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 43%.",
+   "head": "YOUR CROSS lands flush! −13"
+  },
+  {
+   "bout": "iron-silk s4244",
+   "r": 2,
+   "x": 7,
+   "cause": "def > wrong > wrong",
+   "got": "other",
+   "why": "You blocked low - the Cross went upstairs.",
+   "sub": "",
+   "head": "SILK'S CROSS lands! −5 (+1 more)"
+  },
+  {
+   "bout": "iron-silk s4244",
+   "r": 2,
+   "x": 8,
+   "cause": "trade > odds > trade",
+   "got": "crit",
+   "why": "The jab set up Silk's Check Hook - a punch behind the jab crits more.",
+   "sub": "Its crit chance was 47%.",
+   "head": "SILK'S CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "iron-silk s4244",
+   "r": 2,
+   "x": 9,
+   "cause": "def > tired > tired",
+   "got": "odds",
+   "why": "You slipped - the right answer, it works 49% of the time; the Cross was in the other 51%.",
+   "sub": "",
+   "head": "SILK'S CROSS hurts you! −5"
+  },
+  {
+   "bout": "iron-silk s4244",
+   "r": 3,
+   "x": 1,
+   "cause": "open > tie > open",
+   "got": "crit",
+   "why": "The Left Body Hook got through, and it crit.",
+   "sub": "Its crit chance was 43%.",
+   "head": "YOUR LEFT BODY HOOK lands flush! −15"
+  },
+  {
+   "bout": "iron-silk s4244",
+   "r": 3,
+   "x": 2,
+   "cause": "wrong > odds > hurt",
+   "got": "hurt",
+   "why": "Your head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "SILK'S CHECK HOOK puts you down!"
+  },
+  {
+   "bout": "iron-silk s4244",
+   "r": 3,
+   "x": 3,
+   "cause": "trade > range > trade",
+   "got": "crit",
+   "why": "Silk was punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 53%.",
+   "head": "YOUR LEFT BODY HOOK lands flush! −15"
+  },
+  {
+   "bout": "iron-silk s4244",
+   "r": 3,
+   "x": 4,
+   "cause": "open > open > feint",
+   "got": "crit",
+   "why": "The body punch brought Silk's guard down - then your Jab went upstairs.",
+   "sub": "Its crit chance was 33%.",
+   "head": "YOUR JAB lands flush! −8"
+  },
+  {
+   "bout": "iron-silk s4244",
+   "r": 3,
+   "x": 8,
+   "cause": "open > tired > tired",
+   "got": "hurt",
+   "why": "Silk was already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 23%.",
+   "head": "YOUR JAB lands flush! −8"
+  },
+  {
+   "bout": "iron-ghost s4245",
+   "r": 1,
+   "x": 1,
+   "cause": "def > counter > range",
+   "got": "crit",
+   "why": "Ghost was punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "YOUR LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "iron-ghost s4245",
+   "r": 1,
+   "x": 2,
+   "cause": "trade > trade > trade",
+   "got": "crit",
+   "why": "The Left Body Hook got through, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "YOUR LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "iron-ghost s4245",
+   "r": 1,
+   "x": 5,
+   "cause": "def > counter > feint",
+   "got": "counter",
+   "why": "Ghost made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 27%.",
+   "head": "GHOST'S JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-ghost s4245",
+   "r": 1,
+   "x": 8,
+   "cause": "def > wrong > def",
+   "got": "other",
+   "why": "You blocked high - the Body Jab went to the body.",
+   "sub": "",
+   "head": "GHOST'S BODY JAB lands! −2"
+  },
+  {
+   "bout": "iron-ghost s4245",
+   "r": 2,
+   "x": 6,
+   "cause": "wrong > feint > wrong",
+   "got": "crit",
+   "why": "The body punch brought Ghost's guard down - then your Left Hook went upstairs.",
+   "sub": "Its crit chance was 43%.",
+   "head": "YOUR LEFT HOOK lands flush! −21"
+  },
+  {
+   "bout": "iron-ghost s4245",
+   "r": 2,
+   "x": 7,
+   "cause": "open > tired > tired",
+   "got": "hurt",
+   "why": "Ghost was already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 33%.",
+   "head": "YOUR LEFT HOOK lands flush! −17"
+  },
+  {
+   "bout": "iron-ghost s4245",
+   "r": 3,
+   "x": 4,
+   "cause": "wrong > def > wrong",
+   "got": "other",
+   "why": "Ghost blocked high - the Left Body Hook went to the body.",
+   "sub": "",
+   "head": "YOUR LEFT BODY HOOK lands to the body! −7 (+1 more)"
+  },
+  {
+   "bout": "ghost-silk s4246",
+   "r": 1,
+   "x": 1,
+   "cause": "def > counter > odds",
+   "got": "counter",
+   "why": "Silk made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "SILK'S CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "ghost-silk s4246",
+   "r": 1,
+   "x": 2,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "You made Silk miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 39%.",
+   "head": "YOUR RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4246",
+   "r": 1,
+   "x": 5,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Another counter - you missed, and Silk was waiting for it.",
+   "sub": "Its crit chance was 34%.",
+   "head": "SILK'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4246",
+   "r": 1,
+   "x": 6,
+   "cause": "feint > range > odds",
+   "got": "odds",
+   "why": "The Jab just missed.",
+   "sub": "It lands 84% from Mid: a miss is about 1 in 6.",
+   "head": "SILK'S JAB misses."
+  },
+  {
+   "bout": "ghost-silk s4246",
+   "r": 1,
+   "x": 9,
+   "cause": "wrong > odds > def",
+   "got": "def",
+   "why": "You slipped Silk's Stiff Jab - your Cross was a free counter.",
+   "sub": "",
+   "head": "YOUR CROSS lands on the counter! −5"
+  },
+  {
+   "bout": "ghost-silk s4246",
+   "r": 1,
+   "x": 10,
+   "cause": "def > counter > odds",
+   "got": "odds",
+   "why": "Silk slipped - the right answer, it works 54% of the time; the Jab was in the other 46%.",
+   "sub": "",
+   "head": "YOUR JAB lands! −3"
+  },
+  {
+   "bout": "ghost-silk s4246",
+   "r": 2,
+   "x": 2,
+   "cause": "wrong > feint > wrong",
+   "got": "crit",
+   "why": "The body punch brought Silk's guard down - then your Left Hook went upstairs.",
+   "sub": "Its crit chance was 39%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4246",
+   "r": 2,
+   "x": 3,
+   "cause": "def > odds > odds",
+   "got": "odds",
+   "why": "Your Left Hook got past Silk's high block - it stops 88% of head punches, this one was in the 12%.",
+   "sub": "",
+   "head": "YOUR LEFT HOOK lands! −7 (+1 more)"
+  },
+  {
+   "bout": "ghost-silk s4246",
+   "r": 2,
+   "x": 5,
+   "cause": "def > range > tired",
+   "got": "tired",
+   "why": "You are tired - tired punches land less.",
+   "sub": "",
+   "head": "YOUR JAB misses."
+  },
+  {
+   "bout": "ghost-silk s4246",
+   "r": 2,
+   "x": 6,
+   "cause": "def > range > tired",
+   "got": "odds",
+   "why": "Silk's Check Hook got past your high block - it stops 89% of head punches, this one was in the 11%.",
+   "sub": "",
+   "head": "SILK'S CHECK HOOK lands! −6"
+  },
+  {
+   "bout": "ghost-silk s4246",
+   "r": 2,
+   "x": 7,
+   "cause": "range > tired > odds",
+   "got": "tired",
+   "why": "You had no stamina left - you could not cover.",
+   "sub": "Its crit chance was 19%.",
+   "head": "SILK'S BODY JAB lands flush! −3"
+  },
+  {
+   "bout": "ghost-silk s4246",
+   "r": 2,
+   "x": 9,
+   "cause": "tired > odds",
+   "got": "odds",
+   "why": "Silk slipped - the right answer, it works 54% of the time; the Jab was in the other 46%.",
+   "sub": "",
+   "head": "YOUR JAB lands! −3"
+  },
+  {
+   "bout": "ghost-silk s4246",
+   "r": 3,
+   "x": 1,
+   "cause": "def > counter > hurt",
+   "got": "counter",
+   "why": "Silk made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "SILK'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4246",
+   "r": 3,
+   "x": 2,
+   "cause": "counter > feint",
+   "got": "range",
+   "why": "Too close for a straight punch - it gets smothered.",
+   "sub": "",
+   "head": "YOUR JAB misses."
+  },
+  {
+   "bout": "ghost-silk s4246",
+   "r": 3,
+   "x": 4,
+   "cause": "def > def > wrong",
+   "got": "other",
+   "why": "You blocked high - the Body Cross went to the body.",
+   "sub": "",
+   "head": "SILK'S BODY CROSS lands! −4"
+  },
+  {
+   "bout": "ghost-silk s4246",
+   "r": 3,
+   "x": 5,
+   "cause": "def > def > range",
+   "got": "odds",
+   "why": "The Check Hook just missed.",
+   "sub": "",
+   "head": "SILK'S CHECK HOOK misses."
+  },
+  {
+   "bout": "ghost-silk s4246",
+   "r": 3,
+   "x": 7,
+   "cause": "trade > trade > hurt",
+   "got": "hurt",
+   "why": "Silk's head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "YOUR CROSS puts Silk down!"
+  },
+  {
+   "bout": "ghost-iron s4247",
+   "r": 1,
+   "x": 2,
+   "cause": "wrong > def > counter",
+   "got": "counter",
+   "why": "You made Iron miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 37%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-iron s4247",
+   "r": 1,
+   "x": 5,
+   "cause": "def > counter > crit",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "IRON'S LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "ghost-iron s4247",
+   "r": 1,
+   "x": 7,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Iron made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 28%.",
+   "head": "IRON'S LEFT HOOK lands flush! −17"
+  },
+  {
+   "bout": "ghost-iron s4247",
+   "r": 1,
+   "x": 9,
+   "cause": "tired > tie",
+   "got": "tie",
+   "why": "Too many holds this round - the referee counts every one.",
+   "sub": "",
+   "head": "The referee warns Iron for holding."
+  },
+  {
+   "bout": "ghost-iron s4247",
+   "r": 1,
+   "x": 10,
+   "cause": "counter > feint > tired",
+   "got": "tired",
+   "why": "Iron is tired - tired punches land less.",
+   "sub": "",
+   "head": "IRON'S JAB misses."
+  },
+  {
+   "bout": "ghost-iron s4247",
+   "r": 2,
+   "x": 1,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "You made Iron miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 37%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-iron s4247",
+   "r": 2,
+   "x": 2,
+   "cause": "counter > feint",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Body Jab, and it crit.",
+   "sub": "Its crit chance was 48%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-iron s4247",
+   "r": 2,
+   "x": 4,
+   "cause": "wrong > odds > trade",
+   "got": "crit",
+   "why": "The body punch brought Iron's guard down - then your Cross went upstairs.",
+   "sub": "Its crit chance was 32%.",
+   "head": "YOUR CROSS lands flush! −12"
+  },
+  {
+   "bout": "ghost-iron s4247",
+   "r": 2,
+   "x": 5,
+   "cause": "def > wrong > def",
+   "got": "other",
+   "why": "Iron blocked high - the Left Body Hook went to the body.",
+   "sub": "",
+   "head": "YOUR LEFT BODY HOOK lands to the body! −5"
+  },
+  {
+   "bout": "ghost-iron s4247",
+   "r": 2,
+   "x": 7,
+   "cause": "wrong > def > counter",
+   "got": "counter",
+   "why": "Another counter - Iron missed, and you were waiting for it.",
+   "sub": "Its crit chance was 37%.",
+   "head": "YOUR RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-iron s4247",
+   "r": 2,
+   "x": 10,
+   "cause": "def > tired > tired",
+   "got": "tired",
+   "why": "You are tired - tired punches land less.",
+   "sub": "",
+   "head": "YOUR RIGHT HOOK misses."
+  },
+  {
+   "bout": "ghost-iron s4247",
+   "r": 3,
+   "x": 1,
+   "cause": "def > counter > feint",
+   "got": "counter",
+   "why": "You made Iron miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 37%.",
+   "head": "YOUR JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-iron s4247",
+   "r": 3,
+   "x": 2,
+   "cause": "trade > tired > hurt",
+   "got": "hurt",
+   "why": "Iron's head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "YOUR LEFT HOOK puts Iron down!"
+  },
+  {
+   "bout": "ghost-iron s4247",
+   "r": 3,
+   "x": 3,
+   "cause": "tired > tie",
+   "got": "tie",
+   "why": "Holding buys stamina - the referee breaks them at Mid.",
+   "sub": "",
+   "head": "IRON ties you up."
+  },
+  {
+   "bout": "ghost-iron s4247",
+   "r": 3,
+   "x": 4,
+   "cause": "feint > range > tired",
+   "got": "odds",
+   "why": "Iron slipped - the right answer, it works 34% of the time; this time the Cross got through, and it crit.",
+   "sub": "Its crit chance was 12%.",
+   "head": "YOUR CROSS lands flush! −9"
+  },
+  {
+   "bout": "ghost-iron s4247",
+   "r": 3,
+   "x": 5,
+   "cause": "def > wrong > tired",
+   "got": "other",
+   "why": "Iron blocked high - the Left Body Hook went to the body.",
+   "sub": "",
+   "head": "YOUR LEFT BODY HOOK lands to the body! −5"
+  },
+  {
+   "bout": "ghost-iron s4247",
+   "r": 3,
+   "x": 7,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "No punch thrown - you get stamina back.",
+   "sub": "",
+   "head": "YOU take a breath."
+  },
+  {
+   "bout": "ghost-iron s4247",
+   "r": 3,
+   "x": 9,
+   "cause": "def > counter > tired",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 56%.",
+   "head": "IRON'S LEFT BODY HOOK lands flush! −15"
+  },
+  {
+   "bout": "ghost-iron s4247",
+   "r": 3,
+   "x": 10,
+   "cause": "open > tired > tired",
+   "got": "hurt",
+   "why": "Your head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "IRON'S LEFT HOOK puts you down!"
+  },
+  {
+   "bout": "silk-iron s4248",
+   "r": 1,
+   "x": 1,
+   "cause": "def > counter > crit",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "IRON'S LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "silk-iron s4248",
+   "r": 1,
+   "x": 2,
+   "cause": "def > counter > feint",
+   "got": "feint",
+   "why": "You did not bite on Iron's feint - your Stiff Jab was a free counter.",
+   "sub": "",
+   "head": "YOUR STIFF JAB lands on the counter! −3"
+  },
+  {
+   "bout": "silk-iron s4248",
+   "r": 1,
+   "x": 3,
+   "cause": "feint > odds > odds",
+   "got": "odds",
+   "why": "The Stiff Jab just missed.",
+   "sub": "It lands 86% from Mid: a miss is about 1 in 7. Keep throwing it.",
+   "head": "YOUR STIFF JAB misses."
+  },
+  {
+   "bout": "silk-iron s4248",
+   "r": 1,
+   "x": 5,
+   "cause": "def > counter > odds",
+   "got": "crit",
+   "why": "Again: you were punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "IRON'S LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "silk-iron s4248",
+   "r": 1,
+   "x": 6,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "You made Iron miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 32%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-iron s4248",
+   "r": 1,
+   "x": 7,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Iron made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 28%.",
+   "head": "IRON'S JAB lands flush! −7"
+  },
+  {
+   "bout": "silk-iron s4248",
+   "r": 1,
+   "x": 10,
+   "cause": "tired > odds > crit",
+   "got": "odds",
+   "why": "Iron slipped - the right answer, it works 54% of the time; this time the Stiff Jab got through, and it crit.",
+   "sub": "Its crit chance was 7%.",
+   "head": "YOUR STIFF JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-iron s4248",
+   "r": 2,
+   "x": 3,
+   "cause": "def > counter > hurt",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "IRON'S LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "silk-iron s4248",
+   "r": 2,
+   "x": 4,
+   "cause": "def > counter > feint",
+   "got": "feint",
+   "why": "You did not bite on Iron's feint - your Stiff Jab was a free counter.",
+   "sub": "",
+   "head": "YOUR STIFF JAB lands on the counter! −3"
+  },
+  {
+   "bout": "silk-iron s4248",
+   "r": 2,
+   "x": 5,
+   "cause": "def > counter > feint",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Body Jab, and it crit.",
+   "sub": "Its crit chance was 60%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-ghost s4249",
+   "r": 1,
+   "x": 3,
+   "cause": "counter > feint",
+   "got": "range",
+   "why": "Too close for a straight punch - it gets smothered.",
+   "sub": "",
+   "head": "YOUR JAB misses."
+  },
+  {
+   "bout": "silk-ghost s4249",
+   "r": 1,
+   "x": 10,
+   "cause": "wrong > odds > wrong",
+   "got": "crit",
+   "why": "The body punch brought your guard down - then Ghost's Left Hook went upstairs.",
+   "sub": "Its crit chance was 39%.",
+   "head": "GHOST'S LEFT HOOK lands flush! −16"
+  },
+  {
+   "bout": "silk-ghost s4249",
+   "r": 2,
+   "x": 1,
+   "cause": "def > wrong > hurt",
+   "got": "hurt",
+   "why": "Your head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "GHOST'S LEFT HOOK puts you down!"
+  },
+  {
+   "bout": "silk-ghost s4249",
+   "r": 2,
+   "x": 4,
+   "cause": "def > wrong",
+   "got": "other",
+   "why": "You blocked high - the Left Body Hook went to the body.",
+   "sub": "",
+   "head": "GHOST'S LEFT BODY HOOK lands to the body! −5"
+  },
+  {
+   "bout": "silk-ghost s4249",
+   "r": 2,
+   "x": 10,
+   "cause": "tired > odds > odds",
+   "got": "crit",
+   "why": "Ghost's Jab was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 29%.",
+   "head": "GHOST'S JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-ghost s4249",
+   "r": 3,
+   "x": 1,
+   "cause": "def > counter > feint",
+   "got": "counter",
+   "why": "You made Ghost miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4249",
+   "r": 3,
+   "x": 3,
+   "cause": "trade > trade > crit",
+   "got": "hurt",
+   "why": "You were already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 29%.",
+   "head": "GHOST'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4249",
+   "r": 3,
+   "x": 4,
+   "cause": "open > tie > open",
+   "got": "wrong",
+   "why": "You picked clinch - it does not cover the Left Hook.",
+   "sub": "It had 70% to land.",
+   "head": "GHOST'S LEFT HOOK lands! −7 (+2 more)"
+  },
+  {
+   "bout": "silk-ghost s4249",
+   "r": 3,
+   "x": 5,
+   "cause": "trade > range > hurt",
+   "got": "crit",
+   "why": "Ghost was punching - nothing covered the Left Hook, and it crit.",
+   "sub": "Its crit chance was 19%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4249",
+   "r": 3,
+   "x": 6,
+   "cause": "wrong > def > def",
+   "got": "other",
+   "why": "Ghost blocked high - the Body Jab went to the body.",
+   "sub": "",
+   "head": "YOUR BODY JAB lands! −2"
+  },
+  {
+   "bout": "silk-ghost s4249",
+   "r": 3,
+   "x": 7,
+   "cause": "def > wrong",
+   "got": "other",
+   "why": "Again: ghost blocked high - the Body Jab went to the body.",
+   "sub": "",
+   "head": "YOUR BODY JAB lands! −2"
+  },
+  {
+   "bout": "silk-ghost s4249",
+   "r": 3,
+   "x": 8,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Ghost made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 49%.",
+   "head": "GHOST'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "iron-silk s4250",
+   "r": 1,
+   "x": 1,
+   "cause": "def > counter > crit",
+   "got": "crit",
+   "why": "Silk was punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "YOUR LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "iron-silk s4250",
+   "r": 1,
+   "x": 3,
+   "cause": "wrong > feint > range",
+   "got": "feint",
+   "why": "Your feint pulled Silk's defence - the real punch was free.",
+   "sub": "",
+   "head": "YOUR FEINT works - OVERHAND lands! −14"
+  },
+  {
+   "bout": "iron-silk s4250",
+   "r": 1,
+   "x": 4,
+   "cause": "def > counter > odds",
+   "got": "odds",
+   "why": "You slipped - the right answer, it works 54% of the time; the Body Jab was in the other 46%.",
+   "sub": "",
+   "head": "SILK'S BODY JAB lands! −2"
+  },
+  {
+   "bout": "iron-silk s4250",
+   "r": 1,
+   "x": 7,
+   "cause": "def > wrong > tired",
+   "got": "other",
+   "why": "Silk blocked low - the Jab went upstairs.",
+   "sub": "",
+   "head": "YOUR JAB lands! −4"
+  },
+  {
+   "bout": "iron-silk s4250",
+   "r": 1,
+   "x": 8,
+   "cause": "trade > tired > trade",
+   "got": "crit",
+   "why": "The Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 48%.",
+   "head": "YOUR BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-silk s4250",
+   "r": 2,
+   "x": 1,
+   "cause": "def > wrong > feint",
+   "got": "other",
+   "why": "You blocked high - the Body Cross went to the body.",
+   "sub": "",
+   "head": "SILK'S BODY CROSS lands! −4"
+  },
+  {
+   "bout": "iron-silk s4250",
+   "r": 2,
+   "x": 2,
+   "cause": "def > range > odds",
+   "got": "odds",
+   "why": "Silk's Left Hook got past your high block - it stops 88% of head punches, this one was in the 12%.",
+   "sub": "",
+   "head": "SILK'S LEFT HOOK lands! −7"
+  },
+  {
+   "bout": "iron-silk s4250",
+   "r": 2,
+   "x": 3,
+   "cause": "trade > odds > crit",
+   "got": "odds",
+   "why": "You rolled - the right answer, it works 54% of the time; this time the Check Hook got through, and it crit.",
+   "sub": "Its crit chance was 17%.",
+   "head": "SILK'S CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "iron-silk s4250",
+   "r": 2,
+   "x": 4,
+   "cause": "wrong > def > def",
+   "got": "other",
+   "why": "Again: you blocked high - the Body Cross went to the body.",
+   "sub": "",
+   "head": "SILK'S BODY CROSS lands! −4"
+  },
+  {
+   "bout": "iron-silk s4250",
+   "r": 2,
+   "x": 6,
+   "cause": "def > wrong > wrong",
+   "got": "other",
+   "why": "Same story: you blocked high - the Body Cross went to the body.",
+   "sub": "",
+   "head": "SILK'S BODY CROSS lands! −4 (+1 more)"
+  },
+  {
+   "bout": "iron-silk s4250",
+   "r": 2,
+   "x": 7,
+   "cause": "wrong > odds > hurt",
+   "got": "crit",
+   "why": "The body punch brought your guard down - then Silk's Check Hook went upstairs.",
+   "sub": "Its crit chance was 37%.",
+   "head": "SILK'S CHECK HOOK lands flush! −14"
+  },
+  {
+   "bout": "iron-silk s4250",
+   "r": 2,
+   "x": 8,
+   "cause": "wrong > odds > trade",
+   "got": "crit",
+   "why": "Again: the body punch brought your guard down - then Silk's Check Hook went upstairs.",
+   "sub": "Its crit chance was 47%.",
+   "head": "SILK'S CHECK HOOK lands flush! −14"
+  },
+  {
+   "bout": "iron-silk s4250",
+   "r": 2,
+   "x": 9,
+   "cause": "def > counter > def",
+   "got": "counter",
+   "why": "Silk made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 32%.",
+   "head": "SILK'S STIFF JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-silk s4250",
+   "r": 3,
+   "x": 2,
+   "cause": "def > def > wrong",
+   "got": "other",
+   "why": "You blocked high - the Body Cross went to the body.",
+   "sub": "",
+   "head": "SILK'S BODY CROSS hurts you! −4"
+  },
+  {
+   "bout": "iron-silk s4250",
+   "r": 3,
+   "x": 5,
+   "cause": "open > open > open",
+   "got": "crit",
+   "why": "Silk's Cross was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 52%.",
+   "head": "SILK'S CROSS lands flush! −9"
+  },
+  {
+   "bout": "iron-ghost s4251",
+   "r": 1,
+   "x": 1,
+   "cause": "trade > trade > crit",
+   "got": "crit",
+   "why": "Ghost was punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 43%.",
+   "head": "YOUR LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "iron-ghost s4251",
+   "r": 1,
+   "x": 2,
+   "cause": "range > tie > odds",
+   "got": "odds",
+   "why": "The Uppercut just missed.",
+   "sub": "It lands 60% from Close: a miss is about 1 in 3. Keep throwing it.",
+   "head": "YOUR UPPERCUT misses."
+  },
+  {
+   "bout": "iron-ghost s4251",
+   "r": 1,
+   "x": 4,
+   "cause": "trade > odds > trade",
+   "got": "odds",
+   "why": "You rolled - the right answer, it works 54% of the time; this time the Right Hook got through, and it crit.",
+   "sub": "Its crit chance was 17%.",
+   "head": "GHOST'S RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "iron-ghost s4251",
+   "r": 1,
+   "x": 6,
+   "cause": "def > counter > odds",
+   "got": "counter",
+   "why": "You made Ghost miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 28%.",
+   "head": "YOUR LEFT HOOK lands flush! −17"
+  },
+  {
+   "bout": "iron-ghost s4251",
+   "r": 1,
+   "x": 9,
+   "cause": "def > counter > hurt",
+   "got": "hurt",
+   "why": "Your head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "GHOST'S CROSS puts you down!"
+  },
+  {
+   "bout": "iron-ghost s4251",
+   "r": 2,
+   "x": 1,
+   "cause": "open > tie > range",
+   "got": "wrong",
+   "why": "Ghost picked clinch - it does not cover the Left Body Hook.",
+   "sub": "It had 66% to land.",
+   "head": "YOUR LEFT BODY HOOK lands to the body! −7"
+  },
+  {
+   "bout": "iron-ghost s4251",
+   "r": 2,
+   "x": 2,
+   "cause": "counter > feint > tired",
+   "got": "crit",
+   "why": "Ghost was punching - nothing covered the Body Jab, and it crit.",
+   "sub": "Its crit chance was 48%.",
+   "head": "YOUR BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-ghost s4251",
+   "r": 2,
+   "x": 3,
+   "cause": "tired > tie",
+   "got": "tie",
+   "why": "Holding buys stamina - the referee breaks them at Mid.",
+   "sub": "",
+   "head": "GHOST ties you up."
+  },
+  {
+   "bout": "iron-ghost s4251",
+   "r": 2,
+   "x": 4,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "Ghost made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 42%.",
+   "head": "GHOST'S CROSS lands flush! −9"
+  },
+  {
+   "bout": "iron-ghost s4251",
+   "r": 2,
+   "x": 6,
+   "cause": "def > counter > tired",
+   "got": "hurt",
+   "why": "Your head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "GHOST'S LEFT HOOK puts you down!"
+  },
+  {
+   "bout": "iron-ghost s4251",
+   "r": 2,
+   "x": 7,
+   "cause": "wrong > tired > def",
+   "got": "other",
+   "why": "You picked block high 3 times - Ghost has read it.",
+   "sub": "",
+   "head": "GHOST'S CROSS lands! −5 (+1 more)"
+  },
+  {
+   "bout": "iron-ghost s4251",
+   "r": 2,
+   "x": 8,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "No punch thrown - Ghost gets stamina back.",
+   "sub": "",
+   "head": "GHOST takes a breath."
+  },
+  {
+   "bout": "iron-ghost s4251",
+   "r": 2,
+   "x": 9,
+   "cause": "tired > tie",
+   "got": "tie",
+   "why": "Too many holds this round - the referee counts every one.",
+   "sub": "",
+   "head": "The referee warns Ghost for holding."
+  },
+  {
+   "bout": "iron-ghost s4251",
+   "r": 2,
+   "x": 10,
+   "cause": "trade > feint > tired",
+   "got": "crit",
+   "why": "The Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "YOUR BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-ghost s4251",
+   "r": 3,
+   "x": 2,
+   "cause": "wrong > def > wrong",
+   "got": "other",
+   "why": "You blocked high - the Left Body Hook went to the body.",
+   "sub": "Its crit chance was 17%.",
+   "head": "GHOST'S LEFT BODY HOOK lands flush! −9"
+  },
+  {
+   "bout": "ghost-silk s4252",
+   "r": 1,
+   "x": 2,
+   "cause": "wrong > def > counter",
+   "got": "counter",
+   "why": "Silk made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "SILK'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4252",
+   "r": 1,
+   "x": 7,
+   "cause": "def > feint > odds",
+   "got": "feint",
+   "why": "Silk's feint pulled your defence - the real punch was free.",
+   "sub": "",
+   "head": "SILK'S FEINT works - STIFF JAB lands! −3"
+  },
+  {
+   "bout": "ghost-silk s4252",
+   "r": 2,
+   "x": 2,
+   "cause": "wrong > feint > odds",
+   "got": "odds",
+   "why": "You slipped - the right answer, it works 47% of the time; this time the Jab got through, and it crit.",
+   "sub": "Its crit chance was 9%.",
+   "head": "SILK'S JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-silk s4252",
+   "r": 2,
+   "x": 3,
+   "cause": "def > counter > odds",
+   "got": "odds",
+   "why": "You rolled - the right answer, it works 62% of the time; the Left Hook was in the other 38%.",
+   "sub": "",
+   "head": "SILK'S LEFT HOOK lands! −7"
+  },
+  {
+   "bout": "ghost-silk s4252",
+   "r": 2,
+   "x": 4,
+   "cause": "open > trade > trade",
+   "got": "crit",
+   "why": "The body punch brought Silk's guard down - then your Left Hook went upstairs.",
+   "sub": "Its crit chance was 29%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4252",
+   "r": 2,
+   "x": 7,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "You made Silk miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 39%.",
+   "head": "YOUR JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-silk s4252",
+   "r": 2,
+   "x": 9,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "No punch thrown - you get stamina back.",
+   "sub": "",
+   "head": "YOU take a breath."
+  },
+  {
+   "bout": "ghost-silk s4252",
+   "r": 3,
+   "x": 1,
+   "cause": "feint > hurt > odds",
+   "got": "hurt",
+   "why": "Your head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "SILK'S CROSS puts you down!"
+  },
+  {
+   "bout": "ghost-silk s4252",
+   "r": 3,
+   "x": 2,
+   "cause": "def > def > wrong",
+   "got": "other",
+   "why": "You blocked high - the Body Cross went to the body.",
+   "sub": "",
+   "head": "SILK'S BODY CROSS lands! −4"
+  },
+  {
+   "bout": "ghost-silk s4252",
+   "r": 3,
+   "x": 3,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "You made Silk miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 44%.",
+   "head": "YOUR CROSS lands flush! −9"
+  },
+  {
+   "bout": "ghost-silk s4252",
+   "r": 3,
+   "x": 4,
+   "cause": "open > tie > hurt",
+   "got": "crit",
+   "why": "The Right Hook got through, and it crit.",
+   "sub": "Its crit chance was 19%.",
+   "head": "YOUR RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4252",
+   "r": 3,
+   "x": 6,
+   "cause": "def > odds",
+   "got": "odds",
+   "why": "You slipped - the right answer, it works 62% of the time; the Body Jab was in the other 38%.",
+   "sub": "",
+   "head": "SILK'S BODY JAB lands! −2"
+  },
+  {
+   "bout": "ghost-silk s4252",
+   "r": 3,
+   "x": 8,
+   "cause": "def > counter > tired",
+   "got": "other",
+   "why": "You picked slip 9 times - Silk has read it.",
+   "sub": "",
+   "head": "SILK'S BODY CROSS lands! −4"
+  },
+  {
+   "bout": "ghost-silk s4252",
+   "r": 3,
+   "x": 9,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "Silk made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "SILK'S CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "ghost-silk s4252",
+   "r": 3,
+   "x": 10,
+   "cause": "tired > tie",
+   "got": "tie",
+   "why": "Holding buys stamina - the referee breaks them at Mid.",
+   "sub": "",
+   "head": "YOU tie Silk up."
+  },
+  {
+   "bout": "ghost-iron s4253",
+   "r": 1,
+   "x": 1,
+   "cause": "wrong > odds > feint",
+   "got": "feint",
+   "why": "Your feint pulled Iron's defence - the real punch was free.",
+   "sub": "",
+   "head": "YOUR FEINT works - LEFT HOOK lands! −9"
+  },
+  {
+   "bout": "ghost-iron s4253",
+   "r": 1,
+   "x": 3,
+   "cause": "def > counter > feint",
+   "got": "counter",
+   "why": "You made Iron miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 27%.",
+   "head": "YOUR BODY JAB lands flush! −3"
+  },
+  {
+   "bout": "ghost-iron s4253",
+   "r": 1,
+   "x": 6,
+   "cause": "def > def > tired",
+   "got": "crit",
+   "why": "Your guard was broken - nothing to stop it.",
+   "sub": "Its crit chance was 38%.",
+   "head": "IRON'S OVERHAND lands flush! −26"
+  },
+  {
+   "bout": "ghost-iron s4253",
+   "r": 1,
+   "x": 9,
+   "cause": "trade > trade > tired",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Body Jab, and it crit.",
+   "sub": "Its crit chance was 43%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-iron s4253",
+   "r": 1,
+   "x": 10,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "Another counter - Iron missed, and you were waiting for it.",
+   "sub": "Its crit chance was 52%.",
+   "head": "YOUR CROSS lands flush! −9"
+  },
+  {
+   "bout": "ghost-iron s4253",
+   "r": 2,
+   "x": 2,
+   "cause": "def > odds",
+   "got": "odds",
+   "why": "The Right Hook just missed.",
+   "sub": "Keep throwing it.",
+   "head": "YOUR RIGHT HOOK misses."
+  },
+  {
+   "bout": "ghost-iron s4253",
+   "r": 2,
+   "x": 4,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "Iron made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 33%.",
+   "head": "IRON'S CROSS lands flush! −13"
+  },
+  {
+   "bout": "ghost-iron s4253",
+   "r": 2,
+   "x": 8,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "No punch thrown - you get stamina back.",
+   "sub": "",
+   "head": "YOU take a breath."
+  },
+  {
+   "bout": "ghost-iron s4253",
+   "r": 2,
+   "x": 9,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "You made Iron miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 47%.",
+   "head": "YOUR RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-iron s4253",
+   "r": 2,
+   "x": 10,
+   "cause": "def > tired > tired",
+   "got": "tired",
+   "why": "You are tired - tired punches land less.",
+   "sub": "",
+   "head": "YOUR RIGHT HOOK misses."
+  },
+  {
+   "bout": "ghost-iron s4253",
+   "r": 3,
+   "x": 1,
+   "cause": "def > wrong > trade",
+   "got": "other",
+   "why": "You blocked high - the Left Body Hook went to the body.",
+   "sub": "Its crit chance was 43%.",
+   "head": "IRON'S LEFT BODY HOOK lands flush! −15"
+  },
+  {
+   "bout": "ghost-iron s4253",
+   "r": 3,
+   "x": 3,
+   "cause": "trade > trade > tired",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 41%.",
+   "head": "IRON'S LEFT BODY HOOK lands flush! −15"
+  },
+  {
+   "bout": "ghost-iron s4253",
+   "r": 3,
+   "x": 4,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "No punch thrown - Iron gets stamina back.",
+   "sub": "",
+   "head": "IRON takes a breath."
+  },
+  {
+   "bout": "ghost-iron s4253",
+   "r": 3,
+   "x": 7,
+   "cause": "trade > trade > tired",
+   "got": "crit",
+   "why": "The Left Body Hook got through, and it crit.",
+   "sub": "Its crit chance was 56%.",
+   "head": "IRON'S LEFT BODY HOOK lands flush! −15"
+  },
+  {
+   "bout": "ghost-iron s4253",
+   "r": 3,
+   "x": 8,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "Again: no punch thrown - you get stamina back.",
+   "sub": "",
+   "head": "YOU take a breath."
+  },
+  {
+   "bout": "silk-iron s4254",
+   "r": 1,
+   "x": 1,
+   "cause": "def > feint > odds",
+   "got": "feint",
+   "why": "Your feint pulled Iron's defence - the real punch was free.",
+   "sub": "",
+   "head": "YOUR FEINT works - JAB lands! −3"
+  },
+  {
+   "bout": "silk-iron s4254",
+   "r": 1,
+   "x": 3,
+   "cause": "trade > odds > crit",
+   "got": "odds",
+   "why": "Iron rolled - the right answer, it works 54% of the time; this time the Check Hook got through, and it crit.",
+   "sub": "Its crit chance was 17%.",
+   "head": "YOUR CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "silk-iron s4254",
+   "r": 1,
+   "x": 5,
+   "cause": "trade > feint > odds",
+   "got": "crit",
+   "why": "You were on the ropes - nowhere to go.",
+   "sub": "Its crit chance was 28%.",
+   "head": "IRON'S OVERHAND lands flush! −26"
+  },
+  {
+   "bout": "silk-iron s4254",
+   "r": 1,
+   "x": 7,
+   "cause": "trade > range > tired",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Body Jab, and it crit.",
+   "sub": "Its crit chance was 33%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-iron s4254",
+   "r": 1,
+   "x": 8,
+   "cause": "trade > tired",
+   "got": "tired",
+   "why": "Iron had no stamina left - he could not cover.",
+   "sub": "Its crit chance was 37%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-iron s4254",
+   "r": 1,
+   "x": 9,
+   "cause": "wrong > wrong > def",
+   "got": "other",
+   "why": "Iron blocked high - the Body Cross went to the body.",
+   "sub": "",
+   "head": "YOUR BODY CROSS lands! −4 (+1 more)"
+  },
+  {
+   "bout": "silk-iron s4254",
+   "r": 2,
+   "x": 1,
+   "cause": "def > feint > odds",
+   "got": "feint",
+   "why": "Your feint pulled Iron's defence - the real punch was free.",
+   "sub": "",
+   "head": "YOUR FEINT works - JAB lands! −3"
+  },
+  {
+   "bout": "silk-iron s4254",
+   "r": 2,
+   "x": 2,
+   "cause": "trade > tie",
+   "got": "crit",
+   "why": "The Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-iron s4254",
+   "r": 2,
+   "x": 3,
+   "cause": "def > counter > feint",
+   "got": "counter",
+   "why": "You made Iron miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 22%.",
+   "head": "YOUR STIFF JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-iron s4254",
+   "r": 2,
+   "x": 4,
+   "cause": "trade > odds > trade",
+   "got": "odds",
+   "why": "Iron slipped - the right answer, it works 54% of the time; this time the Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 7%.",
+   "head": "YOUR BODY JAB lands flush! −3"
+  },
+  {
+   "bout": "silk-iron s4254",
+   "r": 2,
+   "x": 5,
+   "cause": "def > tired > odds",
+   "got": "other",
+   "why": "Iron picked slip 4 times - you have read it.",
+   "sub": "",
+   "head": "YOUR STIFF JAB lands! −3"
+  },
+  {
+   "bout": "silk-iron s4254",
+   "r": 2,
+   "x": 7,
+   "cause": "trade > trade > tired",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Body Jab, and it crit.",
+   "sub": "Its crit chance was 43%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-iron s4254",
+   "r": 2,
+   "x": 10,
+   "cause": "trade > trade > tired",
+   "got": "crit",
+   "why": "Again: the Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 60%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-iron s4254",
+   "r": 3,
+   "x": 1,
+   "cause": "trade > trade > trade",
+   "got": "crit",
+   "why": "The Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 48%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-iron s4254",
+   "r": 3,
+   "x": 2,
+   "cause": "def > counter > def",
+   "got": "counter",
+   "why": "You made Iron miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 32%.",
+   "head": "YOUR STIFF JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-iron s4254",
+   "r": 3,
+   "x": 3,
+   "cause": "def > wrong > tired",
+   "got": "hurt",
+   "why": "Iron's head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "YOUR CHECK HOOK puts Iron down!"
+  },
+  {
+   "bout": "silk-iron s4254",
+   "r": 3,
+   "x": 6,
+   "cause": "open > tie > open",
+   "got": "wrong",
+   "why": "Iron picked clinch - it does not cover the Left Hook.",
+   "sub": "It had 76% to land.",
+   "head": "YOUR LEFT HOOK lands! −7 (+3 more)"
+  },
+  {
+   "bout": "silk-iron s4254",
+   "r": 3,
+   "x": 8,
+   "cause": "open > open > tired",
+   "got": "hurt",
+   "why": "Your head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "IRON'S CROSS puts you down!"
+  },
+  {
+   "bout": "silk-iron s4254",
+   "r": 3,
+   "x": 10,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "No punch thrown - you get stamina back.",
+   "sub": "",
+   "head": "YOU take a breath."
+  },
+  {
+   "bout": "silk-ghost s4255",
+   "r": 1,
+   "x": 2,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "You made Ghost miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4255",
+   "r": 1,
+   "x": 3,
+   "cause": "wrong > trade > odds",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Left Hook, and it crit.",
+   "sub": "Its crit chance was 19%.",
+   "head": "GHOST'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4255",
+   "r": 1,
+   "x": 5,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Another counter - Ghost missed, and you were waiting for it.",
+   "sub": "Its crit chance was 34%.",
+   "head": "YOUR CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "silk-ghost s4255",
+   "r": 1,
+   "x": 6,
+   "cause": "wrong > def > counter",
+   "got": "feint",
+   "why": "Your feint pulled Ghost's defence - the real punch was free.",
+   "sub": "",
+   "head": "YOUR FEINT works - LEFT HOOK lands! −9"
+  },
+  {
+   "bout": "silk-ghost s4255",
+   "r": 2,
+   "x": 1,
+   "cause": "trade > odds",
+   "got": "crit",
+   "why": "Ghost's Jab was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 19%.",
+   "head": "GHOST'S JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-ghost s4255",
+   "r": 2,
+   "x": 2,
+   "cause": "trade > hurt > hurt",
+   "got": "odds",
+   "why": "You rolled - the right answer, it works 54% of the time; this time the Left Hook got through, and it crit.",
+   "sub": "Its crit chance was 19%.",
+   "head": "GHOST'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4255",
+   "r": 2,
+   "x": 5,
+   "cause": "def > wrong > def",
+   "got": "other",
+   "why": "You blocked high - the Left Body Hook went to the body.",
+   "sub": "",
+   "head": "GHOST'S LEFT BODY HOOK lands to the body! −5"
+  },
+  {
+   "bout": "silk-ghost s4255",
+   "r": 2,
+   "x": 7,
+   "cause": "tired > odds",
+   "got": "odds",
+   "why": "You slipped - the right answer, it works 54% of the time; the Jab was in the other 46%.",
+   "sub": "",
+   "head": "GHOST'S JAB lands! −3"
+  },
+  {
+   "bout": "silk-ghost s4255",
+   "r": 3,
+   "x": 1,
+   "cause": "def > feint > def",
+   "got": "crit",
+   "why": "Your Cross was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 34%.",
+   "head": "YOUR CROSS lands flush! −9"
+  },
+  {
+   "bout": "silk-ghost s4255",
+   "r": 3,
+   "x": 5,
+   "cause": "def > wrong",
+   "got": "other",
+   "why": "You blocked high - the Left Body Hook went to the body.",
+   "sub": "",
+   "head": "GHOST'S LEFT BODY HOOK lands to the body! −5"
+  },
+  {
+   "bout": "silk-ghost s4255",
+   "r": 3,
+   "x": 6,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "You made Ghost miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4255",
+   "r": 3,
+   "x": 7,
+   "cause": "def > wrong > odds",
+   "got": "other",
+   "why": "Ghost blocked low - the Jab went upstairs.",
+   "sub": "",
+   "head": "YOUR JAB lands! −3"
+  },
+  {
+   "bout": "iron-silk s4256",
+   "r": 1,
+   "x": 1,
+   "cause": "def > odds > crit",
+   "got": "crit",
+   "why": "Silk's Cross was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 22%.",
+   "head": "SILK'S CROSS lands flush! −9"
+  },
+  {
+   "bout": "iron-silk s4256",
+   "r": 1,
+   "x": 2,
+   "cause": "counter > feint",
+   "got": "crit",
+   "why": "Silk was punching - nothing covered the Body Jab, and it crit.",
+   "sub": "Its crit chance was 48%.",
+   "head": "YOUR BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-silk s4256",
+   "r": 1,
+   "x": 3,
+   "cause": "def > odds > odds",
+   "got": "odds",
+   "why": "Your Jab got past Silk's high block - it stops 88% of head punches, this one was in the 12%.",
+   "sub": "",
+   "head": "YOUR JAB lands! −4"
+  },
+  {
+   "bout": "iron-silk s4256",
+   "r": 2,
+   "x": 3,
+   "cause": "def > wrong",
+   "got": "other",
+   "why": "Silk blocked high - the Left Body Hook went to the body.",
+   "sub": "",
+   "head": "YOUR LEFT BODY HOOK lands to the body! −7"
+  },
+  {
+   "bout": "iron-silk s4256",
+   "r": 2,
+   "x": 5,
+   "cause": "trade > odds > crit",
+   "got": "odds",
+   "why": "Silk slipped - the right answer, it works 54% of the time; this time the Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 43%.",
+   "head": "YOUR BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-silk s4256",
+   "r": 2,
+   "x": 7,
+   "cause": "wrong > feint > wrong",
+   "got": "tired",
+   "why": "You had no stamina left - you could not cover.",
+   "sub": "Its crit chance was 37%.",
+   "head": "SILK'S CHECK HOOK lands flush! −14"
+  },
+  {
+   "bout": "iron-silk s4256",
+   "r": 3,
+   "x": 1,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "You made Silk miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 33%.",
+   "head": "YOUR CROSS lands flush! −15"
+  },
+  {
+   "bout": "iron-silk s4256",
+   "r": 3,
+   "x": 2,
+   "cause": "trade > trade",
+   "got": "crit",
+   "why": "The Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 48%.",
+   "head": "YOUR BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-silk s4256",
+   "r": 3,
+   "x": 3,
+   "cause": "tired > odds",
+   "got": "odds",
+   "why": "Close is a hard range for the Overhand.",
+   "sub": "Only 46% to land from there.",
+   "head": "YOUR OVERHAND misses."
+  },
+  {
+   "bout": "iron-silk s4256",
+   "r": 3,
+   "x": 4,
+   "cause": "wrong > trade > feint",
+   "got": "hurt",
+   "why": "You were already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 37%.",
+   "head": "SILK'S LEFT HOOK lands flush! −16"
+  },
+  {
+   "bout": "iron-silk s4256",
+   "r": 3,
+   "x": 6,
+   "cause": "trade > trade > tired",
+   "got": "hurt",
+   "why": "Again: you were already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 37%.",
+   "head": "SILK'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "iron-silk s4256",
+   "r": 3,
+   "x": 7,
+   "cause": "def > def > range",
+   "got": "odds",
+   "why": "The Left Hook just missed.",
+   "sub": "",
+   "head": "SILK'S LEFT HOOK misses."
+  },
+  {
+   "bout": "iron-silk s4256",
+   "r": 3,
+   "x": 8,
+   "cause": "trade > tired > tired",
+   "got": "crit",
+   "why": "Again: the Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 43%.",
+   "head": "YOUR BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-silk s4256",
+   "r": 3,
+   "x": 9,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "No punch thrown - you get stamina back.",
+   "sub": "",
+   "head": "YOU take a breath."
+  },
+  {
+   "bout": "iron-silk s4256",
+   "r": 3,
+   "x": 10,
+   "cause": "trade > tired",
+   "got": "crit",
+   "why": "Silk was punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 56%.",
+   "head": "YOUR LEFT BODY HOOK lands flush! −15"
+  },
+  {
+   "bout": "iron-ghost s4257",
+   "r": 1,
+   "x": 1,
+   "cause": "def > counter > odds",
+   "got": "counter",
+   "why": "You made Ghost miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 28%.",
+   "head": "YOUR LEFT HOOK lands flush! −17"
+  },
+  {
+   "bout": "iron-ghost s4257",
+   "r": 1,
+   "x": 3,
+   "cause": "wrong > odds > trade",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Left Hook, and it crit.",
+   "sub": "Its crit chance was 17%.",
+   "head": "GHOST'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "iron-ghost s4257",
+   "r": 1,
+   "x": 6,
+   "cause": "def > counter > feint",
+   "got": "feint",
+   "why": "Ghost's feint pulled your defence - the real punch was free.",
+   "sub": "",
+   "head": "GHOST'S FEINT works - JAB lands! −3"
+  },
+  {
+   "bout": "iron-ghost s4257",
+   "r": 1,
+   "x": 8,
+   "cause": "trade > trade > trade",
+   "got": "crit",
+   "why": "The Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "YOUR BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-ghost s4257",
+   "r": 1,
+   "x": 9,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Another counter - you missed, and Ghost was waiting for it.",
+   "sub": "Its crit chance was 37%.",
+   "head": "GHOST'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "iron-ghost s4257",
+   "r": 1,
+   "x": 10,
+   "cause": "def > wrong > tired",
+   "got": "other",
+   "why": "You blocked high - the Left Body Hook went to the body.",
+   "sub": "",
+   "head": "GHOST'S LEFT BODY HOOK lands to the body! −5"
+  },
+  {
+   "bout": "iron-ghost s4257",
+   "r": 2,
+   "x": 1,
+   "cause": "trade > trade > trade",
+   "got": "empty",
+   "why": "Ghost was punching - nothing covered the Overhand.",
+   "sub": "",
+   "head": "YOUR OVERHAND hurts Ghost! −12"
+  },
+  {
+   "bout": "iron-ghost s4257",
+   "r": 2,
+   "x": 2,
+   "cause": "trade > trade > trade",
+   "got": "hurt",
+   "why": "Ghost was already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 28%.",
+   "head": "YOUR UPPERCUT lands flush! −26"
+  },
+  {
+   "bout": "iron-ghost s4257",
+   "r": 2,
+   "x": 3,
+   "cause": "trade > feint > hurt",
+   "got": "empty",
+   "why": "You were punching - nothing covered the Right Hook.",
+   "sub": "",
+   "head": "GHOST'S RIGHT HOOK hurts you! −7"
+  },
+  {
+   "bout": "iron-ghost s4257",
+   "r": 2,
+   "x": 4,
+   "cause": "wrong > odds > feint",
+   "got": "crit",
+   "why": "The jab set up Ghost's Left Hook - a punch behind the jab crits more.",
+   "sub": "Its crit chance was 57%.",
+   "head": "GHOST'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "iron-ghost s4257",
+   "r": 2,
+   "x": 6,
+   "cause": "tired > odds > crit",
+   "got": "crit",
+   "why": "Ghost's Body Jab was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 17%.",
+   "head": "GHOST'S BODY JAB lands flush! −3"
+  },
+  {
+   "bout": "iron-ghost s4257",
+   "r": 2,
+   "x": 7,
+   "cause": "trade > odds > tired",
+   "got": "crit",
+   "why": "Ghost's Cross was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 32%.",
+   "head": "GHOST'S CROSS lands flush! −9"
+  },
+  {
+   "bout": "iron-ghost s4257",
+   "r": 2,
+   "x": 8,
+   "cause": "trade > tired",
+   "got": "empty",
+   "why": "Again: ghost was punching - nothing covered the Overhand.",
+   "sub": "",
+   "head": "YOUR OVERHAND lands! −14"
+  },
+  {
+   "bout": "iron-ghost s4257",
+   "r": 3,
+   "x": 3,
+   "cause": "def > counter > def",
+   "got": "counter",
+   "why": "Ghost made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 37%.",
+   "head": "GHOST'S JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-ghost s4257",
+   "r": 3,
+   "x": 5,
+   "cause": "wrong > def > wrong",
+   "got": "tired",
+   "why": "You had no stamina left - you could not cover.",
+   "sub": "Its crit chance was 17%.",
+   "head": "GHOST'S BODY JAB lands flush! −3"
+  },
+  {
+   "bout": "ghost-silk s4258",
+   "r": 1,
+   "x": 3,
+   "cause": "def > def > range",
+   "got": "odds",
+   "why": "The Left Hook just missed.",
+   "sub": "Keep throwing it.",
+   "head": "YOUR LEFT HOOK misses."
+  },
+  {
+   "bout": "ghost-silk s4258",
+   "r": 1,
+   "x": 4,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "You made Silk miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 44%.",
+   "head": "YOUR CROSS lands flush! −9"
+  },
+  {
+   "bout": "ghost-silk s4258",
+   "r": 1,
+   "x": 7,
+   "cause": "def > tired",
+   "got": "tired",
+   "why": "You are tired - tired punches land less.",
+   "sub": "",
+   "head": "YOUR LEFT BODY HOOK misses."
+  },
+  {
+   "bout": "ghost-silk s4258",
+   "r": 1,
+   "x": 8,
+   "cause": "def > def > wrong",
+   "got": "tired",
+   "why": "You had no stamina left - you could not cover.",
+   "sub": "Its crit chance was 24%.",
+   "head": "SILK'S BODY CROSS lands flush! −7"
+  },
+  {
+   "bout": "ghost-silk s4258",
+   "r": 2,
+   "x": 1,
+   "cause": "wrong > feint > odds",
+   "got": "crit",
+   "why": "Your Cross was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 34%.",
+   "head": "YOUR CROSS lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4258",
+   "r": 2,
+   "x": 2,
+   "cause": "wrong > odds > tired",
+   "got": "crit",
+   "why": "The body punch brought Silk's guard down - then your Left Hook went upstairs.",
+   "sub": "Its crit chance was 49%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4258",
+   "r": 2,
+   "x": 4,
+   "cause": "wrong > feint > def",
+   "got": "feint",
+   "why": "Silk's feint pulled your defence - the real punch was free.",
+   "sub": "",
+   "head": "SILK'S FEINT works - CHECK HOOK lands! −8"
+  },
+  {
+   "bout": "ghost-silk s4258",
+   "r": 2,
+   "x": 5,
+   "cause": "def > wrong > tired",
+   "got": "crit",
+   "why": "Your Jab was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 29%.",
+   "head": "YOUR JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-silk s4258",
+   "r": 3,
+   "x": 1,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "You made Silk miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 49%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4258",
+   "r": 3,
+   "x": 2,
+   "cause": "wrong > range > odds",
+   "got": "hurt",
+   "why": "Silk was already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 39%.",
+   "head": "YOUR LEFT HOOK lands flush! −16"
+  },
+  {
+   "bout": "ghost-silk s4258",
+   "r": 3,
+   "x": 4,
+   "cause": "wrong > trade",
+   "got": "other",
+   "why": "Silk blocked high - the Body Jab went to the body.",
+   "sub": "Its crit chance was 9%.",
+   "head": "YOUR BODY JAB lands flush! −3"
+  },
+  {
+   "bout": "ghost-silk s4258",
+   "r": 3,
+   "x": 7,
+   "cause": "def > def > wrong",
+   "got": "other",
+   "why": "Silk blocked high - the Left Body Hook went to the body.",
+   "sub": "",
+   "head": "YOUR LEFT BODY HOOK lands to the body! −5"
+  },
+  {
+   "bout": "ghost-iron s4259",
+   "r": 1,
+   "x": 1,
+   "cause": "wrong > odds > wrong",
+   "got": "feint",
+   "why": "Your feint pulled Iron's defence - the real punch was free.",
+   "sub": "",
+   "head": "YOUR FEINT works - LEFT HOOK lands! −9"
+  },
+  {
+   "bout": "ghost-iron s4259",
+   "r": 1,
+   "x": 3,
+   "cause": "def > counter > crit",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "IRON'S LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "ghost-iron s4259",
+   "r": 1,
+   "x": 5,
+   "cause": "def > counter > odds",
+   "got": "odds",
+   "why": "Iron rolled - the right answer, it works 54% of the time; the Right Hook was in the other 46%.",
+   "sub": "",
+   "head": "YOUR RIGHT HOOK lands! −7 (+1 more)"
+  },
+  {
+   "bout": "ghost-iron s4259",
+   "r": 1,
+   "x": 7,
+   "cause": "def > wrong > tired",
+   "got": "other",
+   "why": "You blocked high - the Body Jab went to the body.",
+   "sub": "",
+   "head": "IRON'S BODY JAB lands! −3"
+  },
+  {
+   "bout": "ghost-iron s4259",
+   "r": 1,
+   "x": 8,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "You made Iron miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 37%.",
+   "head": "YOUR RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-iron s4259",
+   "r": 2,
+   "x": 2,
+   "cause": "hurt > tie > odds",
+   "got": "odds",
+   "why": "Iron slipped - the right answer, it works 54% of the time; the Cross was in the other 46%.",
+   "sub": "",
+   "head": "YOUR CROSS hurts Iron! −5"
+  },
+  {
+   "bout": "ghost-iron s4259",
+   "r": 2,
+   "x": 3,
+   "cause": "wrong > feint > def",
+   "got": "feint",
+   "why": "Your feint pulled Iron's defence - the real punch was free.",
+   "sub": "",
+   "head": "YOUR FEINT works - CROSS lands! −7"
+  },
+  {
+   "bout": "ghost-iron s4259",
+   "r": 2,
+   "x": 4,
+   "cause": "counter > feint",
+   "got": "range",
+   "why": "Too close for a straight punch - it gets smothered.",
+   "sub": "",
+   "head": "YOUR JAB misses."
+  },
+  {
+   "bout": "ghost-iron s4259",
+   "r": 2,
+   "x": 6,
+   "cause": "def > wrong > range",
+   "got": "other",
+   "why": "Iron blocked high - the Body Jab went to the body.",
+   "sub": "",
+   "head": "YOUR BODY JAB lands! −2"
+  },
+  {
+   "bout": "ghost-iron s4259",
+   "r": 2,
+   "x": 10,
+   "cause": "def > def > tired",
+   "got": "crit",
+   "why": "Your guard was broken - nothing to stop it.",
+   "sub": "Its crit chance was 38%.",
+   "head": "IRON'S OVERHAND lands flush! −30"
+  },
+  {
+   "bout": "ghost-iron s4259",
+   "r": 3,
+   "x": 4,
+   "cause": "wrong > def > odds",
+   "got": "odds",
+   "why": "Your Cross got past Iron's high block - it stops 88% of head punches, this one was in the 12%.",
+   "sub": "",
+   "head": "YOUR CROSS lands! −5 (+1 more)"
+  },
+  {
+   "bout": "ghost-iron s4259",
+   "r": 3,
+   "x": 5,
+   "cause": "wrong > odds > def",
+   "got": "feint",
+   "why": "Your feint pulled Iron's defence - the real punch was free.",
+   "sub": "",
+   "head": "YOUR FEINT works - LEFT HOOK lands! −9"
+  },
+  {
+   "bout": "ghost-iron s4259",
+   "r": 3,
+   "x": 8,
+   "cause": "trade > tired",
+   "got": "hurt",
+   "why": "Iron was already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 37%.",
+   "head": "YOUR RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-iron s4259",
+   "r": 3,
+   "x": 9,
+   "cause": "trade > trade > trade",
+   "got": "hurt",
+   "why": "Iron's head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "YOUR LEFT HOOK puts Iron down!"
+  },
+  {
+   "bout": "silk-iron s4260",
+   "r": 1,
+   "x": 2,
+   "cause": "wrong > feint > odds",
+   "got": "crit",
+   "why": "The jab set up Iron's Overhand - a punch behind the jab crits more.",
+   "sub": "Its crit chance was 38%.",
+   "head": "IRON'S OVERHAND lands flush! −30"
+  },
+  {
+   "bout": "silk-iron s4260",
+   "r": 1,
+   "x": 3,
+   "cause": "range > odds > range",
+   "got": "odds",
+   "why": "You rolled - the right answer, it works 54% of the time; the Left Body Hook was in the other 46%.",
+   "sub": "",
+   "head": "IRON'S LEFT BODY HOOK lands to the body! −7"
+  },
+  {
+   "bout": "silk-iron s4260",
+   "r": 1,
+   "x": 4,
+   "cause": "def > wrong > trade",
+   "got": "other",
+   "why": "You blocked high - the Left Body Hook went to the body.",
+   "sub": "Its crit chance was 43%.",
+   "head": "IRON'S LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "silk-iron s4260",
+   "r": 1,
+   "x": 5,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "You made Iron miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 42%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-iron s4260",
+   "r": 1,
+   "x": 6,
+   "cause": "wrong > feint > tired",
+   "got": "crit",
+   "why": "The body punch brought Iron's guard down - then your Check Hook went upstairs.",
+   "sub": "Its crit chance was 47%.",
+   "head": "YOUR CHECK HOOK lands flush! −14"
+  },
+  {
+   "bout": "silk-iron s4260",
+   "r": 1,
+   "x": 7,
+   "cause": "def > tired > def",
+   "got": "odds",
+   "why": "Your Left Hook got past Iron's high block - it stops 83% of head punches, this one was in the 17%.",
+   "sub": "",
+   "head": "YOUR LEFT HOOK lands! −7"
+  },
+  {
+   "bout": "silk-iron s4260",
+   "r": 1,
+   "x": 9,
+   "cause": "tired > tired > odds",
+   "got": "odds",
+   "why": "You slipped - the right answer, it works 54% of the time; this time the Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 33%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-iron s4260",
+   "r": 2,
+   "x": 2,
+   "cause": "def > wrong",
+   "got": "other",
+   "why": "Iron blocked high - the Body Jab went to the body.",
+   "sub": "",
+   "head": "YOUR BODY JAB lands! −2"
+  },
+  {
+   "bout": "silk-iron s4260",
+   "r": 2,
+   "x": 3,
+   "cause": "wrong > odds > def",
+   "got": "def",
+   "why": "Iron slipped your Body Jab - Iron's Left Hook was a free counter.",
+   "sub": "Iron has picked slip 4 of 7 - hooks and uppercuts beat it.",
+   "head": "IRON'S LEFT HOOK lands on the counter! −9"
+  },
+  {
+   "bout": "silk-iron s4260",
+   "r": 2,
+   "x": 5,
+   "cause": "trade > feint > trade",
+   "got": "hurt",
+   "why": "Iron's head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "YOUR CHECK HOOK puts Iron down!"
+  },
+  {
+   "bout": "silk-iron s4260",
+   "r": 2,
+   "x": 7,
+   "cause": "def > odds > tired",
+   "got": "odds",
+   "why": "Your Jab got past Iron's high block - it stops 88% of head punches, this one was in the 12%.",
+   "sub": "",
+   "head": "YOUR JAB lands! −3"
+  },
+  {
+   "bout": "silk-iron s4260",
+   "r": 2,
+   "x": 10,
+   "cause": "wrong > trade > trade",
+   "got": "trade",
+   "why": "You were punching too - a punch into a punch crits more.",
+   "sub": "Its crit chance was 50%.",
+   "head": "IRON'S UPPERCUT lands flush! −30"
+  },
+  {
+   "bout": "silk-iron s4260",
+   "r": 3,
+   "x": 2,
+   "cause": "def > counter > wrong",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Body Jab, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-ghost s4261",
+   "r": 1,
+   "x": 2,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Ghost made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 39%.",
+   "head": "GHOST'S RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4261",
+   "r": 1,
+   "x": 3,
+   "cause": "wrong > wrong",
+   "got": "other",
+   "why": "You blocked low - the Cross went upstairs.",
+   "sub": "",
+   "head": "GHOST'S CROSS lands! −5 (+1 more)"
+  },
+  {
+   "bout": "silk-ghost s4261",
+   "r": 1,
+   "x": 6,
+   "cause": "wrong > odds > wrong",
+   "got": "odds",
+   "why": "Ghost rolled - the right answer, it works 62% of the time; the Check Hook was in the other 38%.",
+   "sub": "",
+   "head": "YOUR CHECK HOOK lands! −6 (+2 more)"
+  },
+  {
+   "bout": "silk-ghost s4261",
+   "r": 1,
+   "x": 9,
+   "cause": "def > def > tired",
+   "got": "odds",
+   "why": "Your Cross got past Ghost's high block - it stops 89% of head punches, this one was in the 11%.",
+   "sub": "",
+   "head": "YOUR CROSS lands! −5"
+  },
+  {
+   "bout": "silk-ghost s4261",
+   "r": 2,
+   "x": 1,
+   "cause": "def > counter > odds",
+   "got": "counter",
+   "why": "You made Ghost miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "YOUR CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "silk-ghost s4261",
+   "r": 2,
+   "x": 2,
+   "cause": "def > odds > odds",
+   "got": "crit",
+   "why": "Your Cross was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 34%.",
+   "head": "YOUR CROSS lands flush! −9"
+  },
+  {
+   "bout": "silk-ghost s4261",
+   "r": 2,
+   "x": 4,
+   "cause": "wrong > odds > hurt",
+   "got": "hurt",
+   "why": "Your head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "GHOST'S RIGHT HOOK puts you down!"
+  },
+  {
+   "bout": "silk-ghost s4261",
+   "r": 2,
+   "x": 6,
+   "cause": "wrong > odds > trade",
+   "got": "crit",
+   "why": "The body punch brought Ghost's guard down - then your Left Hook went upstairs.",
+   "sub": "Its crit chance was 39%.",
+   "head": "YOUR LEFT HOOK lands flush! −16"
+  },
+  {
+   "bout": "silk-ghost s4261",
+   "r": 2,
+   "x": 7,
+   "cause": "def > counter > tired",
+   "got": "other",
+   "why": "Ghost picked slip 6 times - you have read it.",
+   "sub": "",
+   "head": "YOUR CROSS lands! −5"
+  },
+  {
+   "bout": "silk-ghost s4261",
+   "r": 2,
+   "x": 9,
+   "cause": "def > def > wrong",
+   "got": "crit",
+   "why": "The body punch brought Ghost's guard down - then your Check Hook went upstairs.",
+   "sub": "Its crit chance was 49%.",
+   "head": "YOUR CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "silk-ghost s4261",
+   "r": 3,
+   "x": 1,
+   "cause": "def > def > def",
+   "got": "hurt",
+   "why": "You were already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 49%.",
+   "head": "GHOST'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4261",
+   "r": 3,
+   "x": 2,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "You made Ghost miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 44%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "iron-silk s4262",
+   "r": 1,
+   "x": 1,
+   "cause": "def > counter > feint",
+   "got": "crit",
+   "why": "Silk was punching - nothing covered the Body Jab, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "YOUR BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-silk s4262",
+   "r": 1,
+   "x": 2,
+   "cause": "feint > range > odds",
+   "got": "range",
+   "why": "Too close for a straight punch - it gets smothered.",
+   "sub": "",
+   "head": "YOUR BODY JAB misses."
+  },
+  {
+   "bout": "iron-silk s4262",
+   "r": 1,
+   "x": 7,
+   "cause": "def > wrong > def",
+   "got": "other",
+   "why": "You blocked high - the Body Cross went to the body.",
+   "sub": "",
+   "head": "SILK'S BODY CROSS lands! −4"
+  },
+  {
+   "bout": "iron-silk s4262",
+   "r": 2,
+   "x": 1,
+   "cause": "wrong > feint > odds",
+   "got": "feint",
+   "why": "Your feint pulled Silk's defence - the real punch was free.",
+   "sub": "",
+   "head": "YOUR FEINT works - LEFT BODY HOOK lands! −9"
+  },
+  {
+   "bout": "iron-silk s4262",
+   "r": 2,
+   "x": 3,
+   "cause": "def > feint > wrong",
+   "got": "other",
+   "why": "You blocked high - the Body Cross went to the body.",
+   "sub": "",
+   "head": "SILK'S BODY CROSS lands! −4"
+  },
+  {
+   "bout": "iron-silk s4262",
+   "r": 2,
+   "x": 4,
+   "cause": "def > def > tired",
+   "got": "odds",
+   "why": "Silk's Left Hook got past your high block - it stops 83% of head punches, this one was in the 17%.",
+   "sub": "",
+   "head": "SILK'S LEFT HOOK lands! −7"
+  },
+  {
+   "bout": "iron-silk s4262",
+   "r": 2,
+   "x": 6,
+   "cause": "def > range > def",
+   "got": "tired",
+   "why": "Silk is tired - tired punches land less.",
+   "sub": "",
+   "head": "SILK'S BODY JAB misses."
+  },
+  {
+   "bout": "iron-silk s4262",
+   "r": 2,
+   "x": 7,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "No punch thrown - you get stamina back.",
+   "sub": "",
+   "head": "YOU take a breath."
+  },
+  {
+   "bout": "iron-silk s4262",
+   "r": 3,
+   "x": 1,
+   "cause": "range > odds > odds",
+   "got": "odds",
+   "why": "You rolled - the right answer, it works 54% of the time; the Left Hook was in the other 46%.",
+   "sub": "",
+   "head": "SILK'S LEFT HOOK lands! −7"
+  },
+  {
+   "bout": "iron-silk s4262",
+   "r": 3,
+   "x": 4,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "Silk made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 42%.",
+   "head": "SILK'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "iron-silk s4262",
+   "r": 3,
+   "x": 5,
+   "cause": "trade > trade > tired",
+   "got": "tired",
+   "why": "Silk had no stamina left - he could not cover.",
+   "sub": "Its crit chance was 28%.",
+   "head": "YOUR OVERHAND lands flush! −30"
+  },
+  {
+   "bout": "iron-silk s4262",
+   "r": 3,
+   "x": 6,
+   "cause": "def > def > range",
+   "got": "range",
+   "why": "Too close for a straight punch - it gets smothered.",
+   "sub": "",
+   "head": "YOUR JAB misses."
+  },
+  {
+   "bout": "iron-silk s4262",
+   "r": 3,
+   "x": 7,
+   "cause": "trade > tired",
+   "got": "hurt",
+   "why": "Silk was already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 33%.",
+   "head": "YOUR LEFT HOOK lands flush! −19"
+  },
+  {
+   "bout": "iron-ghost s4263",
+   "r": 1,
+   "x": 8,
+   "cause": "wrong > tired > wrong",
+   "got": "crit",
+   "why": "The body punch brought your guard down - then Ghost's Right Hook went upstairs.",
+   "sub": "Its crit chance was 47%.",
+   "head": "GHOST'S RIGHT HOOK lands flush! −16"
+  },
+  {
+   "bout": "iron-ghost s4263",
+   "r": 1,
+   "x": 10,
+   "cause": "trade > trade > tired",
+   "got": "crit",
+   "why": "Your Jab was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 33%.",
+   "head": "YOUR JAB lands flush! −8"
+  },
+  {
+   "bout": "iron-ghost s4263",
+   "r": 2,
+   "x": 1,
+   "cause": "def > counter > def",
+   "got": "counter",
+   "why": "Ghost made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 37%.",
+   "head": "GHOST'S JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-ghost s4263",
+   "r": 2,
+   "x": 4,
+   "cause": "def > range > def",
+   "got": "range",
+   "why": "Too close for a straight punch - it gets smothered.",
+   "sub": "",
+   "head": "GHOST'S BODY JAB misses."
+  },
+  {
+   "bout": "iron-ghost s4263",
+   "r": 2,
+   "x": 9,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "No punch thrown - you get stamina back.",
+   "sub": "",
+   "head": "YOU take a breath."
+  },
+  {
+   "bout": "iron-ghost s4263",
+   "r": 2,
+   "x": 10,
+   "cause": "wrong > odds > trade",
+   "got": "crit",
+   "why": "The body punch brought your guard down - then Ghost's Right Hook went upstairs.",
+   "sub": "Its crit chance was 47%.",
+   "head": "GHOST'S RIGHT HOOK lands flush! −16"
+  },
+  {
+   "bout": "iron-ghost s4263",
+   "r": 3,
+   "x": 1,
+   "cause": "def > feint > def",
+   "got": "hurt",
+   "why": "You were already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 27%.",
+   "head": "GHOST'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "iron-ghost s4263",
+   "r": 3,
+   "x": 4,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "You made Ghost miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 48%.",
+   "head": "YOUR LEFT HOOK lands flush! −19"
+  },
+  {
+   "bout": "iron-ghost s4263",
+   "r": 3,
+   "x": 8,
+   "cause": "trade > tired > tired",
+   "got": "crit",
+   "why": "Ghost was punching - nothing covered the Body Jab, and it crit.",
+   "sub": "Its crit chance was 43%.",
+   "head": "YOUR BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-ghost s4263",
+   "r": 3,
+   "x": 9,
+   "cause": "trade > tired > tired",
+   "got": "crit",
+   "why": "The Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 43%.",
+   "head": "YOUR BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-ghost s4263",
+   "r": 3,
+   "x": 10,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "No punch thrown - you get stamina back.",
+   "sub": "",
+   "head": "YOU take a breath."
+  },
+  {
+   "bout": "ghost-silk s4264",
+   "r": 1,
+   "x": 1,
+   "cause": "def > wrong > wrong",
+   "got": "other",
+   "why": "You blocked high - the Body Cross went to the body.",
+   "sub": "",
+   "head": "SILK'S BODY CROSS lands! −4 (+1 more)"
+  },
+  {
+   "bout": "ghost-silk s4264",
+   "r": 1,
+   "x": 3,
+   "cause": "def > def > odds",
+   "got": "odds",
+   "why": "Your Right Hook got past Silk's high block - it stops 88% of head punches, this one was in the 12%.",
+   "sub": "",
+   "head": "YOUR RIGHT HOOK lands! −7"
+  },
+  {
+   "bout": "ghost-silk s4264",
+   "r": 1,
+   "x": 5,
+   "cause": "range > odds > odds",
+   "got": "odds",
+   "why": "Silk slipped - the right answer, it works 54% of the time; the Body Jab was in the other 46%.",
+   "sub": "",
+   "head": "YOUR BODY JAB lands! −2"
+  },
+  {
+   "bout": "ghost-silk s4264",
+   "r": 1,
+   "x": 8,
+   "cause": "def > counter > odds",
+   "got": "counter",
+   "why": "You made Silk miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 44%.",
+   "head": "YOUR CROSS lands flush! −9"
+  },
+  {
+   "bout": "ghost-silk s4264",
+   "r": 1,
+   "x": 10,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Another counter - Silk missed, and you were waiting for it.",
+   "sub": "Its crit chance was 44%.",
+   "head": "YOUR CROSS lands flush! −9"
+  },
+  {
+   "bout": "ghost-silk s4264",
+   "r": 2,
+   "x": 1,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Silk made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "SILK'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4264",
+   "r": 2,
+   "x": 2,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "You made Silk miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 39%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4264",
+   "r": 2,
+   "x": 3,
+   "cause": "wrong > feint > wrong",
+   "got": "feint",
+   "why": "Your feint pulled Silk's defence - the real punch was free.",
+   "sub": "",
+   "head": "YOUR FEINT works - CROSS lands! −7"
+  },
+  {
+   "bout": "ghost-silk s4264",
+   "r": 2,
+   "x": 4,
+   "cause": "wrong > odds > def",
+   "got": "def",
+   "why": "Silk rolled under your Left Hook - Silk's Check Hook was a free counter.",
+   "sub": "",
+   "head": "SILK'S CHECK HOOK lands on the counter! −6"
+  },
+  {
+   "bout": "ghost-silk s4264",
+   "r": 2,
+   "x": 6,
+   "cause": "open > trade > tie",
+   "got": "trade",
+   "why": "You walked onto it again - a punch into a punch crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "SILK'S CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "ghost-silk s4264",
+   "r": 2,
+   "x": 7,
+   "cause": "def > counter > hurt",
+   "got": "counter",
+   "why": "Another counter - Silk missed, and you were waiting for it.",
+   "sub": "Its crit chance was 39%.",
+   "head": "YOUR RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4264",
+   "r": 2,
+   "x": 9,
+   "cause": "trade > trade > tired",
+   "got": "hurt",
+   "why": "Your head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "SILK'S CHECK HOOK puts you down!"
+  },
+  {
+   "bout": "ghost-silk s4264",
+   "r": 3,
+   "x": 3,
+   "cause": "wrong > feint > hurt",
+   "got": "hurt",
+   "why": "Your head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "SILK'S CHECK HOOK puts you down!"
+  },
+  {
+   "bout": "ghost-silk s4264",
+   "r": 3,
+   "x": 6,
+   "cause": "def > counter > hurt",
+   "got": "hurt",
+   "why": "Silk's head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "YOUR RIGHT HOOK puts Silk down!"
+  },
+  {
+   "bout": "ghost-silk s4264",
+   "r": 3,
+   "x": 8,
+   "cause": "wrong > odds > trade",
+   "got": "crit",
+   "why": "The jab set up your Left Hook - a punch behind the jab crits more.",
+   "sub": "Its crit chance was 39%.",
+   "head": "YOUR LEFT HOOK lands flush! −16"
+  },
+  {
+   "bout": "ghost-iron s4265",
+   "r": 1,
+   "x": 1,
+   "cause": "def > counter > crit",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "IRON'S LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "ghost-iron s4265",
+   "r": 1,
+   "x": 4,
+   "cause": "wrong > feint > range",
+   "got": "feint",
+   "why": "Your feint pulled Iron's defence - the real punch was free.",
+   "sub": "",
+   "head": "YOUR FEINT works - RIGHT HOOK lands! −9"
+  },
+  {
+   "bout": "ghost-iron s4265",
+   "r": 1,
+   "x": 5,
+   "cause": "def > counter > odds",
+   "got": "crit",
+   "why": "Again: you were punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "IRON'S LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "ghost-iron s4265",
+   "r": 1,
+   "x": 6,
+   "cause": "feint > odds > range",
+   "got": "odds",
+   "why": "The Uppercut just missed.",
+   "sub": "It lands 60% from Close: a miss is about 1 in 3.",
+   "head": "IRON'S UPPERCUT misses."
+  },
+  {
+   "bout": "ghost-iron s4265",
+   "r": 1,
+   "x": 7,
+   "cause": "def > counter > odds",
+   "got": "odds",
+   "why": "Iron rolled - the right answer, it works 54% of the time; the Right Hook was in the other 46%.",
+   "sub": "",
+   "head": "YOUR RIGHT HOOK lands! −7"
+  },
+  {
+   "bout": "ghost-iron s4265",
+   "r": 1,
+   "x": 8,
+   "cause": "open > tie > open",
+   "got": "wrong",
+   "why": "You picked clinch - it does not cover the Cross.",
+   "sub": "It had 58% to land.",
+   "head": "IRON'S CROSS lands! −7 (+1 more)"
+  },
+  {
+   "bout": "ghost-iron s4265",
+   "r": 2,
+   "x": 1,
+   "cause": "def > wrong",
+   "got": "other",
+   "why": "Iron blocked high - the Body Jab went to the body.",
+   "sub": "",
+   "head": "YOUR BODY JAB lands! −2"
+  },
+  {
+   "bout": "ghost-iron s4265",
+   "r": 2,
+   "x": 2,
+   "cause": "wrong > trade > crit",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Left Hook, and it crit.",
+   "sub": "Its crit chance was 13%.",
+   "head": "IRON'S LEFT HOOK lands flush! −17"
+  },
+  {
+   "bout": "ghost-iron s4265",
+   "r": 2,
+   "x": 3,
+   "cause": "wrong > feint > wrong",
+   "got": "feint",
+   "why": "Iron's feint pulled your defence - the real punch was free.",
+   "sub": "",
+   "head": "IRON'S FEINT works - OVERHAND lands! −14"
+  },
+  {
+   "bout": "ghost-iron s4265",
+   "r": 2,
+   "x": 5,
+   "cause": "wrong > feint > tired",
+   "got": "feint",
+   "why": "Your feint pulled Iron's defence - the real punch was free.",
+   "sub": "",
+   "head": "YOUR FEINT works - RIGHT HOOK lands! −7"
+  },
+  {
+   "bout": "ghost-iron s4265",
+   "r": 2,
+   "x": 6,
+   "cause": "def > wrong > tired",
+   "got": "crit",
+   "why": "The body punch brought Iron's guard down - then your Right Hook went upstairs.",
+   "sub": "Its crit chance was 37%.",
+   "head": "YOUR RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-iron s4265",
+   "r": 2,
+   "x": 7,
+   "cause": "trade > trade > tired",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Body Jab, and it crit.",
+   "sub": "Its crit chance was 43%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-iron s4265",
+   "r": 3,
+   "x": 2,
+   "cause": "trade > trade > trade",
+   "got": "wrong",
+   "why": "You stepped back to Mid - the Overhand still reached, and it crit.",
+   "sub": "Its crit chance was 18%.",
+   "head": "IRON'S OVERHAND lands flush! −26"
+  },
+  {
+   "bout": "ghost-iron s4265",
+   "r": 3,
+   "x": 3,
+   "cause": "wrong > odds",
+   "got": "other",
+   "why": "You blocked high - the Body Jab went to the body.",
+   "sub": "Its crit chance was 60%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-iron s4265",
+   "r": 3,
+   "x": 5,
+   "cause": "open > tired > tired",
+   "got": "crit",
+   "why": "Iron's Jab was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 33%.",
+   "head": "IRON'S JAB lands flush! −7"
+  },
+  {
+   "bout": "silk-iron s4266",
+   "r": 1,
+   "x": 7,
+   "cause": "def > counter > crit",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "IRON'S LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "silk-iron s4266",
+   "r": 1,
+   "x": 9,
+   "cause": "tie > odds > crit",
+   "got": "odds",
+   "why": "Iron blocked - the right answer, it works 88% of the time; this time the Left Hook got through, and it crit.",
+   "sub": "Its crit chance was 17%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-iron s4266",
+   "r": 1,
+   "x": 10,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Iron made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 28%.",
+   "head": "IRON'S LEFT HOOK lands flush! −17"
+  },
+  {
+   "bout": "silk-iron s4266",
+   "r": 2,
+   "x": 1,
+   "cause": "open > hurt > tie",
+   "got": "odds",
+   "why": "You rolled - the right answer, it works 54% of the time; this time the Overhand got through, and it crit.",
+   "sub": "Its crit chance was 18%.",
+   "head": "IRON'S OVERHAND lands flush! −26"
+  },
+  {
+   "bout": "silk-iron s4266",
+   "r": 2,
+   "x": 3,
+   "cause": "def > counter > odds",
+   "got": "odds",
+   "why": "Iron slipped - the right answer, it works 54% of the time; the Body Cross was in the other 46%.",
+   "sub": "",
+   "head": "YOUR BODY CROSS lands! −4 (+1 more)"
+  },
+  {
+   "bout": "silk-iron s4266",
+   "r": 2,
+   "x": 5,
+   "cause": "range > hurt > tired",
+   "got": "odds",
+   "why": "You slipped - the right answer, it works 54% of the time; the Cross was in the other 46%.",
+   "sub": "",
+   "head": "IRON'S CROSS hurts you! −7"
+  },
+  {
+   "bout": "silk-iron s4266",
+   "r": 2,
+   "x": 8,
+   "cause": "wrong > def > def",
+   "got": "other",
+   "why": "Iron blocked high - the Body Jab went to the body.",
+   "sub": "",
+   "head": "YOUR BODY JAB lands! −2"
+  },
+  {
+   "bout": "silk-iron s4266",
+   "r": 2,
+   "x": 9,
+   "cause": "def > tired > odds",
+   "got": "odds",
+   "why": "The Check Hook just missed.",
+   "sub": "Keep throwing it.",
+   "head": "YOUR CHECK HOOK misses."
+  },
+  {
+   "bout": "silk-iron s4266",
+   "r": 3,
+   "x": 1,
+   "cause": "wrong > odds > hurt",
+   "got": "hurt",
+   "why": "Iron was already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 32%.",
+   "head": "YOUR CROSS lands flush! −9"
+  },
+  {
+   "bout": "silk-iron s4266",
+   "r": 3,
+   "x": 2,
+   "cause": "trade > feint > hurt",
+   "got": "empty",
+   "why": "You were punching - nothing covered the Left Hook.",
+   "sub": "",
+   "head": "IRON'S LEFT HOOK hurts you! −10"
+  },
+  {
+   "bout": "silk-iron s4266",
+   "r": 3,
+   "x": 6,
+   "cause": "wrong > def > tired",
+   "got": "other",
+   "why": "Iron blocked high - the Body Jab went to the body.",
+   "sub": "",
+   "head": "YOUR BODY JAB lands! −2"
+  },
+  {
+   "bout": "silk-iron s4266",
+   "r": 3,
+   "x": 7,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "Iron made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 43%.",
+   "head": "IRON'S CROSS lands flush! −15"
+  },
+  {
+   "bout": "silk-iron s4266",
+   "r": 3,
+   "x": 9,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "You made Iron miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 52%.",
+   "head": "YOUR CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "silk-ghost s4267",
+   "r": 1,
+   "x": 1,
+   "cause": "counter > feint",
+   "got": "range",
+   "why": "Too close for a straight punch - it gets smothered.",
+   "sub": "",
+   "head": "YOUR STIFF JAB misses."
+  },
+  {
+   "bout": "silk-ghost s4267",
+   "r": 1,
+   "x": 3,
+   "cause": "def > counter > feint",
+   "got": "counter",
+   "why": "Ghost made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 39%.",
+   "head": "GHOST'S JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-ghost s4267",
+   "r": 1,
+   "x": 4,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "You made Ghost miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4267",
+   "r": 1,
+   "x": 5,
+   "cause": "def > odds > odds",
+   "got": "odds",
+   "why": "Ghost slipped - the right answer, it works 62% of the time; the Stiff Jab was in the other 38%.",
+   "sub": "",
+   "head": "YOUR STIFF JAB lands! −3 (+1 more)"
+  },
+  {
+   "bout": "silk-ghost s4267",
+   "r": 1,
+   "x": 6,
+   "cause": "def > odds",
+   "got": "odds",
+   "why": "The Left Hook just missed.",
+   "sub": "",
+   "head": "GHOST'S LEFT HOOK misses."
+  },
+  {
+   "bout": "silk-ghost s4267",
+   "r": 1,
+   "x": 7,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Another counter - you missed, and Ghost was waiting for it.",
+   "sub": "Its crit chance was 39%.",
+   "head": "GHOST'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4267",
+   "r": 1,
+   "x": 8,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Another counter - Ghost missed, and you were waiting for it.",
+   "sub": "Its crit chance was 34%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4267",
+   "r": 2,
+   "x": 2,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "You made Ghost miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4267",
+   "r": 2,
+   "x": 4,
+   "cause": "wrong > range > odds",
+   "got": "crit",
+   "why": "The body punch brought your guard down - then Ghost's Right Hook went upstairs.",
+   "sub": "Its crit chance was 29%.",
+   "head": "GHOST'S RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4267",
+   "r": 2,
+   "x": 6,
+   "cause": "range > odds > odds",
+   "got": "odds",
+   "why": "You slipped - the right answer, it works 54% of the time; the Cross was in the other 46%.",
+   "sub": "",
+   "head": "GHOST'S CROSS lands! −5"
+  },
+  {
+   "bout": "silk-ghost s4267",
+   "r": 2,
+   "x": 10,
+   "cause": "tired > odds > odds",
+   "got": "crit",
+   "why": "Ghost's Cross was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 54%.",
+   "head": "GHOST'S CROSS lands flush! −9"
+  },
+  {
+   "bout": "silk-ghost s4267",
+   "r": 3,
+   "x": 1,
+   "cause": "wrong > range > trade",
+   "got": "hurt",
+   "why": "Ghost's head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "YOUR CHECK HOOK puts Ghost down!"
+  },
+  {
+   "bout": "silk-ghost s4267",
+   "r": 3,
+   "x": 6,
+   "cause": "trade > range > hurt",
+   "got": "hurt",
+   "why": "Your head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "GHOST'S LEFT HOOK puts you down!"
+  },
+  {
+   "bout": "silk-ghost s4267",
+   "r": 3,
+   "x": 8,
+   "cause": "def > def > tired",
+   "got": "odds",
+   "why": "Ghost's Cross got past your high block - it stops 88% of head punches, this one was in the 12%.",
+   "sub": "",
+   "head": "GHOST'S CROSS lands! −5"
+  },
+  {
+   "bout": "silk-ghost s4267",
+   "r": 3,
+   "x": 9,
+   "cause": "def > wrong > tired",
+   "got": "other",
+   "why": "You blocked high - the Body Jab went to the body.",
+   "sub": "Its crit chance was 9%.",
+   "head": "GHOST'S BODY JAB lands flush! −3"
+  },
+  {
+   "bout": "iron-silk s4268",
+   "r": 1,
+   "x": 2,
+   "cause": "def > wrong > trade",
+   "got": "other",
+   "why": "You blocked high - the Body Cross went to the body.",
+   "sub": "Its crit chance was 12%.",
+   "head": "SILK'S BODY CROSS lands flush! −7"
+  },
+  {
+   "bout": "iron-silk s4268",
+   "r": 1,
+   "x": 3,
+   "cause": "wrong > def > odds",
+   "got": "odds",
+   "why": "Silk's Check Hook got past your high block - it stops 88% of head punches, this one was in the 12%.",
+   "sub": "",
+   "head": "SILK'S CHECK HOOK lands! −6 (+1 more)"
+  },
+  {
+   "bout": "iron-silk s4268",
+   "r": 1,
+   "x": 4,
+   "cause": "def > range",
+   "got": "odds",
+   "why": "The Left Hook just missed.",
+   "sub": "",
+   "head": "SILK'S LEFT HOOK misses."
+  },
+  {
+   "bout": "iron-silk s4268",
+   "r": 1,
+   "x": 9,
+   "cause": "wrong > feint > trade",
+   "got": "crit",
+   "why": "Your Jab was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 13%.",
+   "head": "YOUR JAB lands flush! −7"
+  },
+  {
+   "bout": "iron-silk s4268",
+   "r": 1,
+   "x": 10,
+   "cause": "def > wrong > def",
+   "got": "crit",
+   "why": "The body punch brought Silk's guard down - then your Left Hook went upstairs.",
+   "sub": "Its crit chance was 43%.",
+   "head": "YOUR LEFT HOOK lands flush! −17"
+  },
+  {
+   "bout": "iron-silk s4268",
+   "r": 2,
+   "x": 2,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "You made Silk miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 33%.",
+   "head": "YOUR CROSS lands flush! −13"
+  },
+  {
+   "bout": "iron-silk s4268",
+   "r": 2,
+   "x": 5,
+   "cause": "wrong > tired > odds",
+   "got": "odds",
+   "why": "You rolled - the right answer, it works 49% of the time; the Check Hook was in the other 51%.",
+   "sub": "",
+   "head": "SILK'S CHECK HOOK lands! −6 (+1 more)"
+  },
+  {
+   "bout": "iron-silk s4268",
+   "r": 2,
+   "x": 6,
+   "cause": "def > def > wrong",
+   "got": "other",
+   "why": "You blocked high - the Body Cross went to the body.",
+   "sub": "",
+   "head": "SILK'S BODY CROSS lands! −4"
+  },
+  {
+   "bout": "iron-silk s4268",
+   "r": 2,
+   "x": 7,
+   "cause": "def > counter > tired",
+   "got": "hurt",
+   "why": "Silk's head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "YOUR CROSS puts Silk down!"
+  },
+  {
+   "bout": "iron-silk s4268",
+   "r": 2,
+   "x": 10,
+   "cause": "def > wrong > feint",
+   "got": "other",
+   "why": "Again: you blocked high - the Body Cross went to the body.",
+   "sub": "",
+   "head": "SILK'S BODY CROSS lands! −4"
+  },
+  {
+   "bout": "iron-silk s4268",
+   "r": 3,
+   "x": 2,
+   "cause": "trade > odds > hurt",
+   "got": "empty",
+   "why": "You were punching - nothing covered the Stiff Jab.",
+   "sub": "",
+   "head": "SILK'S STIFF JAB hurts you! −3"
+  },
+  {
+   "bout": "iron-silk s4268",
+   "r": 3,
+   "x": 3,
+   "cause": "def > odds",
+   "got": "odds",
+   "why": "You slipped - the right answer, it works 54% of the time; the Body Cross was in the other 46%.",
+   "sub": "",
+   "head": "SILK'S BODY CROSS lands! −4"
+  },
+  {
+   "bout": "iron-ghost s4269",
+   "r": 1,
+   "x": 6,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Ghost made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 37%.",
+   "head": "GHOST'S RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "iron-ghost s4269",
+   "r": 1,
+   "x": 7,
+   "cause": "wrong > odds > def",
+   "got": "crit",
+   "why": "Ghost was punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "YOUR LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "iron-ghost s4269",
+   "r": 1,
+   "x": 8,
+   "cause": "wrong > def > def",
+   "got": "other",
+   "why": "Ghost blocked high - the Left Body Hook went to the body.",
+   "sub": "Its crit chance was 53%.",
+   "head": "YOUR LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "iron-ghost s4269",
+   "r": 2,
+   "x": 2,
+   "cause": "wrong > counter > feint",
+   "got": "other",
+   "why": "You blocked high - the Left Body Hook went to the body.",
+   "sub": "Its crit chance was 17%.",
+   "head": "GHOST'S LEFT BODY HOOK lands flush! −9"
+  },
+  {
+   "bout": "iron-ghost s4269",
+   "r": 2,
+   "x": 6,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "You made Ghost miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 18%.",
+   "head": "YOUR JAB lands flush! −8"
+  },
+  {
+   "bout": "iron-ghost s4269",
+   "r": 2,
+   "x": 10,
+   "cause": "open > tired > tired",
+   "got": "tired",
+   "why": "Ghost had no stamina left - he could not cover.",
+   "sub": "Its crit chance was 13%.",
+   "head": "YOUR JAB lands flush! −8"
+  },
+  {
+   "bout": "iron-ghost s4269",
+   "r": 3,
+   "x": 2,
+   "cause": "def > counter > def",
+   "got": "crit",
+   "why": "Ghost was punching - nothing covered the Body Jab, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "YOUR BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-silk s4270",
+   "r": 1,
+   "x": 1,
+   "cause": "wrong > trade > feint",
+   "got": "trade",
+   "why": "Silk was punching too - a punch into a punch crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "YOUR LEFT BODY HOOK lands flush! −9"
+  },
+  {
+   "bout": "ghost-silk s4270",
+   "r": 1,
+   "x": 5,
+   "cause": "def > counter > feint",
+   "got": "feint",
+   "why": "You did not bite on Silk's feint - your Jab was a free counter.",
+   "sub": "",
+   "head": "YOUR JAB lands on the counter! −3"
+  },
+  {
+   "bout": "ghost-silk s4270",
+   "r": 1,
+   "x": 6,
+   "cause": "wrong > wrong > wrong",
+   "got": "crit",
+   "why": "The jab set up your Right Hook - a punch behind the jab crits more.",
+   "sub": "Its crit chance was 29%.",
+   "head": "YOUR RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4270",
+   "r": 1,
+   "x": 9,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "You made Silk miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 39%.",
+   "head": "YOUR RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4270",
+   "r": 2,
+   "x": 3,
+   "cause": "def > counter > feint",
+   "got": "counter",
+   "why": "You made Silk miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 39%.",
+   "head": "YOUR RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4270",
+   "r": 2,
+   "x": 4,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Silk made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "SILK'S CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "ghost-silk s4270",
+   "r": 2,
+   "x": 6,
+   "cause": "def > counter > def",
+   "got": "counter",
+   "why": "Another counter - you missed, and Silk was waiting for it.",
+   "sub": "Its crit chance was 24%.",
+   "head": "SILK'S STIFF JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-silk s4270",
+   "r": 2,
+   "x": 8,
+   "cause": "tired > odds",
+   "got": "odds",
+   "why": "Silk rolled - the right answer, it works 54% of the time; the Left Hook was in the other 46%.",
+   "sub": "",
+   "head": "YOUR LEFT HOOK lands! −7"
+  },
+  {
+   "bout": "ghost-silk s4270",
+   "r": 3,
+   "x": 1,
+   "cause": "wrong > feint > trade",
+   "got": "hurt",
+   "why": "Silk was already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 39%.",
+   "head": "YOUR LEFT HOOK lands flush! −16"
+  },
+  {
+   "bout": "ghost-silk s4270",
+   "r": 3,
+   "x": 3,
+   "cause": "def > def > def",
+   "got": "hurt",
+   "why": "Again: silk was already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 39%.",
+   "head": "YOUR JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-silk s4270",
+   "r": 3,
+   "x": 4,
+   "cause": "def > counter > range",
+   "got": "empty",
+   "why": "You were punching - nothing covered the Left Hook.",
+   "sub": "",
+   "head": "SILK'S LEFT HOOK hurts you! −7"
+  },
+  {
+   "bout": "ghost-silk s4270",
+   "r": 3,
+   "x": 8,
+   "cause": "trade > odds > tired",
+   "got": "hurt",
+   "why": "You were already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 19%.",
+   "head": "SILK'S STIFF JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-silk s4270",
+   "r": 3,
+   "x": 9,
+   "cause": "def > wrong > def",
+   "got": "other",
+   "why": "You blocked high - the Body Cross went to the body.",
+   "sub": "",
+   "head": "SILK'S BODY CROSS lands! −4"
+  },
+  {
+   "bout": "ghost-silk s4270",
+   "r": 3,
+   "x": 10,
+   "cause": "wrong > tired > odds",
+   "got": "odds",
+   "why": "You rolled - the right answer, it works 57% of the time; the Check Hook was in the other 43%.",
+   "sub": "",
+   "head": "SILK'S CHECK HOOK lands! −6 (+1 more)"
+  },
+  {
+   "bout": "ghost-iron s4271",
+   "r": 1,
+   "x": 3,
+   "cause": "wrong > range > odds",
+   "got": "crit",
+   "why": "The body punch brought your guard down - then Iron's Uppercut went upstairs.",
+   "sub": "Its crit chance was 38%.",
+   "head": "IRON'S UPPERCUT lands flush! −26"
+  },
+  {
+   "bout": "ghost-iron s4271",
+   "r": 1,
+   "x": 4,
+   "cause": "def > wrong > tired",
+   "got": "wrong",
+   "why": "You stepped back to Mid - the Body Jab still reached, and it crit.",
+   "sub": "Its crit chance was 43%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-iron s4271",
+   "r": 1,
+   "x": 5,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "You made Iron miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 52%.",
+   "head": "YOUR CROSS lands flush! −9"
+  },
+  {
+   "bout": "ghost-iron s4271",
+   "r": 1,
+   "x": 7,
+   "cause": "trade > trade > tired",
+   "got": "tired",
+   "why": "Iron had no stamina left - he could not cover.",
+   "sub": "Its crit chance was 27%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-iron s4271",
+   "r": 1,
+   "x": 8,
+   "cause": "def > def > range",
+   "got": "range",
+   "why": "Too close for a straight punch - it gets smothered.",
+   "sub": "",
+   "head": "YOUR CROSS misses."
+  },
+  {
+   "bout": "ghost-iron s4271",
+   "r": 2,
+   "x": 1,
+   "cause": "wrong > def > def",
+   "got": "other",
+   "why": "Iron blocked high - the Body Jab went to the body.",
+   "sub": "",
+   "head": "YOUR BODY JAB lands! −2"
+  },
+  {
+   "bout": "ghost-iron s4271",
+   "r": 2,
+   "x": 3,
+   "cause": "wrong > odds > def",
+   "got": "def",
+   "why": "Iron rolled under your Right Hook - Iron's Left Hook was a free counter.",
+   "sub": "",
+   "head": "IRON'S LEFT HOOK lands on the counter! −9"
+  },
+  {
+   "bout": "ghost-iron s4271",
+   "r": 2,
+   "x": 4,
+   "cause": "counter > feint",
+   "got": "range",
+   "why": "Too close for a straight punch - it gets smothered.",
+   "sub": "",
+   "head": "YOUR JAB misses."
+  },
+  {
+   "bout": "ghost-iron s4271",
+   "r": 2,
+   "x": 5,
+   "cause": "wrong > odds > trade",
+   "got": "crit",
+   "why": "The body punch brought Iron's guard down - then your Left Hook went upstairs.",
+   "sub": "Its crit chance was 37%.",
+   "head": "YOUR LEFT HOOK lands flush! −16"
+  },
+  {
+   "bout": "ghost-iron s4271",
+   "r": 2,
+   "x": 6,
+   "cause": "def > tired",
+   "got": "tired",
+   "why": "You are tired - tired punches land less.",
+   "sub": "",
+   "head": "YOUR RIGHT HOOK misses."
+  },
+  {
+   "bout": "ghost-iron s4271",
+   "r": 2,
+   "x": 7,
+   "cause": "def > wrong > tired",
+   "got": "other",
+   "why": "You blocked low - the Left Hook went upstairs.",
+   "sub": "Its crit chance was 13%.",
+   "head": "IRON'S LEFT HOOK lands flush! −19"
+  },
+  {
+   "bout": "ghost-iron s4271",
+   "r": 2,
+   "x": 8,
+   "cause": "tired > tired > odds",
+   "got": "odds",
+   "why": "You slipped - the right answer, it works 57% of the time; this time the Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 33%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-iron s4271",
+   "r": 3,
+   "x": 1,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "You made Iron miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 47%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-iron s4271",
+   "r": 3,
+   "x": 3,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Iron made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 38%.",
+   "head": "IRON'S LEFT HOOK lands flush! −19"
+  },
+  {
+   "bout": "ghost-iron s4271",
+   "r": 3,
+   "x": 8,
+   "cause": "trade > trade > tired",
+   "got": "crit",
+   "why": "The Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 43%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-iron s4271",
+   "r": 3,
+   "x": 10,
+   "cause": "open > tired > tired",
+   "got": "hurt",
+   "why": "You were already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 23%.",
+   "head": "IRON'S JAB lands flush! −8"
+  },
+  {
+   "bout": "silk-iron s4272",
+   "r": 1,
+   "x": 3,
+   "cause": "counter > feint",
+   "got": "range",
+   "why": "Too close for a straight punch - it gets smothered.",
+   "sub": "",
+   "head": "YOUR STIFF JAB misses."
+  },
+  {
+   "bout": "silk-iron s4272",
+   "r": 1,
+   "x": 4,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Iron made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 28%.",
+   "head": "IRON'S LEFT HOOK lands flush! −17"
+  },
+  {
+   "bout": "silk-iron s4272",
+   "r": 1,
+   "x": 6,
+   "cause": "trade > odds",
+   "got": "crit",
+   "why": "Iron was punching - nothing covered the Left Hook, and it crit.",
+   "sub": "Its crit chance was 17%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-iron s4272",
+   "r": 1,
+   "x": 7,
+   "cause": "wrong > odds > def",
+   "got": "def",
+   "why": "Iron slipped your Jab - Iron's Jab was a free counter.",
+   "sub": "Iron has picked slip 3 of 4 - hooks and uppercuts beat it.",
+   "head": "IRON'S JAB lands on the counter! −4"
+  },
+  {
+   "bout": "silk-iron s4272",
+   "r": 2,
+   "x": 1,
+   "cause": "wrong > feint > def",
+   "got": "counter",
+   "why": "Iron made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 33%.",
+   "head": "IRON'S CROSS lands flush! −13"
+  },
+  {
+   "bout": "silk-iron s4272",
+   "r": 2,
+   "x": 2,
+   "cause": "open > tie > open",
+   "got": "crit",
+   "why": "The jab set up Iron's Overhand - a punch behind the jab crits more.",
+   "sub": "Its crit chance was 28%.",
+   "head": "IRON'S OVERHAND lands flush! −26"
+  },
+  {
+   "bout": "silk-iron s4272",
+   "r": 2,
+   "x": 3,
+   "cause": "def > counter > def",
+   "got": "counter",
+   "why": "You made Iron miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 22%.",
+   "head": "YOUR STIFF JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-iron s4272",
+   "r": 2,
+   "x": 8,
+   "cause": "tired > odds > crit",
+   "got": "hurt",
+   "why": "Iron was already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 27%.",
+   "head": "YOUR CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "silk-iron s4272",
+   "r": 2,
+   "x": 9,
+   "cause": "tired > tired > odds",
+   "got": "crit",
+   "why": "Your Cross was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 42%.",
+   "head": "YOUR CROSS lands flush! −9"
+  },
+  {
+   "bout": "silk-iron s4272",
+   "r": 2,
+   "x": 10,
+   "cause": "wrong > tired > def",
+   "got": "other",
+   "why": "Iron blocked high - the Body Jab went to the body.",
+   "sub": "",
+   "head": "YOUR BODY JAB lands! −2"
+  },
+  {
+   "bout": "silk-iron s4272",
+   "r": 3,
+   "x": 10,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "No punch thrown - you get stamina back.",
+   "sub": "",
+   "head": "YOU take a breath."
+  },
+  {
+   "bout": "silk-ghost s4273",
+   "r": 1,
+   "x": 3,
+   "cause": "wrong > feint > odds",
+   "got": "feint",
+   "why": "Your feint pulled Ghost's defence - the real punch was free.",
+   "sub": "",
+   "head": "YOUR FEINT works - CHECK HOOK lands! −8"
+  },
+  {
+   "bout": "silk-ghost s4273",
+   "r": 1,
+   "x": 8,
+   "cause": "def > counter > odds",
+   "got": "odds",
+   "why": "Ghost rolled - the right answer, it works 62% of the time; the Check Hook was in the other 38%.",
+   "sub": "",
+   "head": "YOUR CHECK HOOK lands! −6"
+  },
+  {
+   "bout": "silk-ghost s4273",
+   "r": 1,
+   "x": 9,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "You made Ghost miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4273",
+   "r": 2,
+   "x": 2,
+   "cause": "def > def > odds",
+   "got": "odds",
+   "why": "The Left Hook just missed.",
+   "sub": "",
+   "head": "GHOST'S LEFT HOOK misses."
+  },
+  {
+   "bout": "silk-ghost s4273",
+   "r": 2,
+   "x": 4,
+   "cause": "def > tired",
+   "got": "tired",
+   "why": "Ghost is tired - tired punches land less.",
+   "sub": "",
+   "head": "GHOST'S LEFT BODY HOOK misses."
+  },
+  {
+   "bout": "silk-ghost s4273",
+   "r": 3,
+   "x": 1,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Ghost made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 44%.",
+   "head": "GHOST'S CROSS lands flush! −9"
+  },
+  {
+   "bout": "silk-ghost s4273",
+   "r": 3,
+   "x": 2,
+   "cause": "wrong > feint > def",
+   "got": "empty",
+   "why": "Ghost was punching - nothing covered the Stiff Jab.",
+   "sub": "",
+   "head": "YOUR STIFF JAB hurts Ghost! −3"
+  },
+  {
+   "bout": "silk-ghost s4273",
+   "r": 3,
+   "x": 4,
+   "cause": "trade > hurt > trade",
+   "got": "hurt",
+   "why": "Ghost was already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 29%.",
+   "head": "YOUR CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "silk-ghost s4273",
+   "r": 3,
+   "x": 8,
+   "cause": "def > odds",
+   "got": "odds",
+   "why": "The Left Body Hook just missed.",
+   "sub": "It lands 72% from Close: a miss is about 1 in 4.",
+   "head": "GHOST'S LEFT BODY HOOK misses."
+  },
+  {
+   "bout": "silk-ghost s4273",
+   "r": 3,
+   "x": 9,
+   "cause": "wrong > feint > def",
+   "got": "hurt",
+   "why": "Again: ghost was already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 49%.",
+   "head": "YOUR LEFT HOOK lands flush! −16"
+  },
+  {
+   "bout": "silk-ghost s4273",
+   "r": 3,
+   "x": 10,
+   "cause": "def > range > def",
+   "got": "range",
+   "why": "Too close for a straight punch - it gets smothered.",
+   "sub": "",
+   "head": "YOUR BODY CROSS misses."
+  },
+  {
+   "bout": "iron-silk s4274",
+   "r": 1,
+   "x": 1,
+   "cause": "wrong > wrong > def",
+   "got": "other",
+   "why": "You blocked low - the Cross went upstairs.",
+   "sub": "",
+   "head": "SILK'S CROSS lands! −5 (+1 more)"
+  },
+  {
+   "bout": "iron-silk s4274",
+   "r": 1,
+   "x": 2,
+   "cause": "def > def > odds",
+   "got": "odds",
+   "why": "The Cross just missed.",
+   "sub": "",
+   "head": "SILK'S CROSS misses."
+  },
+  {
+   "bout": "iron-silk s4274",
+   "r": 1,
+   "x": 6,
+   "cause": "def > counter > crit",
+   "got": "crit",
+   "why": "Silk was punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "YOUR LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "iron-silk s4274",
+   "r": 1,
+   "x": 9,
+   "cause": "trade > tired",
+   "got": "tired",
+   "why": "Silk had no stamina left - he could not cover.",
+   "sub": "Its crit chance was 28%.",
+   "head": "YOUR UPPERCUT lands flush! −26"
+  },
+  {
+   "bout": "iron-silk s4274",
+   "r": 2,
+   "x": 1,
+   "cause": "def > feint > odds",
+   "got": "crit",
+   "why": "Silk's Body Cross was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 22%.",
+   "head": "SILK'S BODY CROSS lands flush! −7"
+  },
+  {
+   "bout": "iron-silk s4274",
+   "r": 2,
+   "x": 2,
+   "cause": "wrong > odds > def",
+   "got": "counter",
+   "why": "You made Silk miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 33%.",
+   "head": "YOUR CROSS lands flush! −13"
+  },
+  {
+   "bout": "iron-silk s4274",
+   "r": 2,
+   "x": 4,
+   "cause": "def > counter > hurt",
+   "got": "empty",
+   "why": "You were punching - nothing covered the Stiff Jab.",
+   "sub": "",
+   "head": "SILK'S STIFF JAB hurts you! −3"
+  },
+  {
+   "bout": "iron-silk s4274",
+   "r": 2,
+   "x": 5,
+   "cause": "wrong > odds > tired",
+   "got": "odds",
+   "why": "Silk's Cross got past your high block - it stops 88% of head punches, this one was in the 12%.",
+   "sub": "",
+   "head": "SILK'S CROSS lands! −5 (+1 more)"
+  },
+  {
+   "bout": "iron-silk s4274",
+   "r": 3,
+   "x": 4,
+   "cause": "feint > odds > odds",
+   "got": "crit",
+   "why": "Silk's Cross was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 60%.",
+   "head": "SILK'S CROSS lands flush! −9"
+  },
+  {
+   "bout": "iron-silk s4274",
+   "r": 3,
+   "x": 6,
+   "cause": "def > def > tired",
+   "got": "tired",
+   "why": "You are tired - tired punches land less.",
+   "sub": "",
+   "head": "YOUR OVERHAND misses."
+  },
+  {
+   "bout": "iron-silk s4274",
+   "r": 3,
+   "x": 8,
+   "cause": "trade > tired > tired",
+   "got": "hurt",
+   "why": "You were already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 27%.",
+   "head": "SILK'S JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-ghost s4275",
+   "r": 1,
+   "x": 1,
+   "cause": "def > counter > crit",
+   "got": "crit",
+   "why": "Ghost was punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "YOUR LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "iron-ghost s4275",
+   "r": 1,
+   "x": 3,
+   "cause": "wrong > feint > wrong",
+   "got": "feint",
+   "why": "Ghost's feint pulled your defence - the real punch was free.",
+   "sub": "",
+   "head": "GHOST'S FEINT works - RIGHT HOOK lands! −9"
+  },
+  {
+   "bout": "iron-ghost s4275",
+   "r": 1,
+   "x": 6,
+   "cause": "def > wrong",
+   "got": "other",
+   "why": "You blocked low - the Left Hook went upstairs.",
+   "sub": "",
+   "head": "GHOST'S LEFT HOOK lands! −7"
+  },
+  {
+   "bout": "iron-ghost s4275",
+   "r": 1,
+   "x": 8,
+   "cause": "trade > odds",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Left Hook, and it crit.",
+   "sub": "Its crit chance was 17%.",
+   "head": "GHOST'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "iron-ghost s4275",
+   "r": 1,
+   "x": 9,
+   "cause": "wrong > odds > tired",
+   "got": "odds",
+   "why": "You rolled - the right answer, it works 54% of the time; the Right Hook was in the other 46%.",
+   "sub": "",
+   "head": "GHOST'S RIGHT HOOK lands! −7 (+2 more)"
+  },
+  {
+   "bout": "iron-ghost s4275",
+   "r": 2,
+   "x": 2,
+   "cause": "def > counter > hurt",
+   "got": "counter",
+   "why": "Ghost made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 42%.",
+   "head": "GHOST'S CROSS lands flush! −9"
+  },
+  {
+   "bout": "iron-ghost s4275",
+   "r": 2,
+   "x": 3,
+   "cause": "open > range > tie",
+   "got": "hurt",
+   "why": "You were already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 27%.",
+   "head": "GHOST'S RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "iron-ghost s4275",
+   "r": 2,
+   "x": 5,
+   "cause": "open > tie > odds",
+   "got": "crit",
+   "why": "The Uppercut got through, and it crit.",
+   "sub": "Its crit chance was 18%.",
+   "head": "YOUR UPPERCUT lands flush! −30"
+  },
+  {
+   "bout": "iron-ghost s4275",
+   "r": 2,
+   "x": 8,
+   "cause": "wrong > def > tired",
+   "got": "other",
+   "why": "You blocked low - the Cross went upstairs.",
+   "sub": "",
+   "head": "GHOST'S CROSS lands! −5"
+  },
+  {
+   "bout": "iron-ghost s4275",
+   "r": 2,
+   "x": 9,
+   "cause": "trade > trade > tired",
+   "got": "crit",
+   "why": "Ghost was punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 53%.",
+   "head": "YOUR LEFT BODY HOOK lands flush! −15"
+  },
+  {
+   "bout": "iron-ghost s4275",
+   "r": 3,
+   "x": 2,
+   "cause": "open > tie > hurt",
+   "got": "hurt",
+   "why": "Your head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "GHOST'S RIGHT HOOK puts you down!"
+  },
+  {
+   "bout": "iron-ghost s4275",
+   "r": 3,
+   "x": 3,
+   "cause": "def > def > range",
+   "got": "range",
+   "why": "Too close for a straight punch - it gets smothered.",
+   "sub": "",
+   "head": "GHOST'S JAB misses."
+  },
+  {
+   "bout": "iron-ghost s4275",
+   "r": 3,
+   "x": 4,
+   "cause": "wrong > feint > def",
+   "got": "def",
+   "why": "Ghost rolled under your Left Body Hook - Ghost's Left Hook was a free counter.",
+   "sub": "",
+   "head": "GHOST'S LEFT HOOK lands on the counter! −7"
+  },
+  {
+   "bout": "iron-ghost s4275",
+   "r": 3,
+   "x": 5,
+   "cause": "def > counter > odds",
+   "got": "odds",
+   "why": "You slipped - the right answer, it works 54% of the time; the Body Jab was in the other 46%.",
+   "sub": "",
+   "head": "GHOST'S BODY JAB lands! −2"
+  },
+  {
+   "bout": "iron-ghost s4275",
+   "r": 3,
+   "x": 6,
+   "cause": "tired > odds > odds",
+   "got": "odds",
+   "why": "Close is a hard range for the Uppercut.",
+   "sub": "Only 50% to land from there.",
+   "head": "YOUR UPPERCUT misses."
+  },
+  {
+   "bout": "iron-ghost s4275",
+   "r": 3,
+   "x": 8,
+   "cause": "wrong > range > tired",
+   "got": "tired",
+   "why": "Ghost had no stamina left - he could not cover.",
+   "sub": "Its crit chance was 28%.",
+   "head": "YOUR UPPERCUT lands flush! −30"
+  },
+  {
+   "bout": "iron-ghost s4275",
+   "r": 3,
+   "x": 10,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "No punch thrown - Ghost gets stamina back.",
+   "sub": "",
+   "head": "GHOST takes a breath."
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 1,
+   "x": 1,
+   "cause": "def > counter > feint",
+   "got": "counter",
+   "why": "Silk made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "SILK'S CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 1,
+   "x": 4,
+   "cause": "tie > odds > crit",
+   "got": "crit",
+   "why": "Your Body Jab was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 19%.",
+   "head": "YOUR BODY JAB lands flush! −3"
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 1,
+   "x": 6,
+   "cause": "def > counter > odds",
+   "got": "counter",
+   "why": "Another counter - you missed, and Silk was waiting for it.",
+   "sub": "Its crit chance was 34%.",
+   "head": "SILK'S CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 1,
+   "x": 7,
+   "cause": "wrong > feint > range",
+   "got": "feint",
+   "why": "Silk's feint pulled your defence - the real punch was free.",
+   "sub": "",
+   "head": "SILK'S FEINT works - CHECK HOOK lands! −8"
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 1,
+   "x": 8,
+   "cause": "def > odds > odds",
+   "got": "other",
+   "why": "You picked slip 3 times - Silk has read it.",
+   "sub": "",
+   "head": "SILK'S STIFF JAB lands! −3"
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 1,
+   "x": 10,
+   "cause": "wrong > odds",
+   "got": "other",
+   "why": "Silk blocked high - the Body Jab went to the body.",
+   "sub": "",
+   "head": "YOUR BODY JAB lands! −2"
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 2,
+   "x": 2,
+   "cause": "wrong > feint > def",
+   "got": "counter",
+   "why": "You made Silk miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 39%.",
+   "head": "YOUR RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 2,
+   "x": 3,
+   "cause": "def > range > odds",
+   "got": "range",
+   "why": "Too close for a straight punch - it gets smothered.",
+   "sub": "",
+   "head": "YOUR BODY JAB misses."
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 2,
+   "x": 4,
+   "cause": "def > def > wrong",
+   "got": "crit",
+   "why": "The body punch brought your guard down - then Silk's Check Hook went upstairs.",
+   "sub": "Its crit chance was 39%.",
+   "head": "SILK'S CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 2,
+   "x": 7,
+   "cause": "wrong > odds > hurt",
+   "got": "crit",
+   "why": "Again: the body punch brought your guard down - then Silk's Check Hook went upstairs.",
+   "sub": "Its crit chance was 39%.",
+   "head": "SILK'S CHECK HOOK lands flush! −14"
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 2,
+   "x": 8,
+   "cause": "def > wrong > tired",
+   "got": "other",
+   "why": "You blocked low - the Stiff Jab went upstairs.",
+   "sub": "",
+   "head": "SILK'S STIFF JAB lands! −3"
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 2,
+   "x": 9,
+   "cause": "wrong > def > tired",
+   "got": "crit",
+   "why": "Silk's Body Jab was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 19%.",
+   "head": "SILK'S BODY JAB lands flush! −3"
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 3,
+   "x": 1,
+   "cause": "def > wrong > wrong",
+   "got": "other",
+   "why": "Silk blocked low - the Left Hook went upstairs.",
+   "sub": "Its crit chance was 19%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 3,
+   "x": 2,
+   "cause": "def > counter > hurt",
+   "got": "hurt",
+   "why": "Your head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "SILK'S CHECK HOOK puts you down!"
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 3,
+   "x": 3,
+   "cause": "wrong > feint > wrong",
+   "got": "crit",
+   "why": "Silk's Body Cross was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 24%.",
+   "head": "SILK'S BODY CROSS lands flush! −7"
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 3,
+   "x": 5,
+   "cause": "def > tired",
+   "got": "tired",
+   "why": "You are tired - tired punches land less.",
+   "sub": "",
+   "head": "YOUR RIGHT HOOK misses."
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 3,
+   "x": 6,
+   "cause": "def > tired > def",
+   "got": "odds",
+   "why": "Silk's Cross got past your high block - it stops 89% of head punches, this one was in the 11%.",
+   "sub": "",
+   "head": "SILK'S CROSS lands! −5"
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 3,
+   "x": 7,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "No punch thrown - Silk gets stamina back.",
+   "sub": "",
+   "head": "SILK takes a breath."
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 3,
+   "x": 8,
+   "cause": "trade > tired",
+   "got": "wrong",
+   "why": "You stepped back to Mid - the Check Hook still reached.",
+   "sub": "",
+   "head": "SILK'S CHECK HOOK lands! −6"
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 3,
+   "x": 9,
+   "cause": "def > tired > tired",
+   "got": "tired",
+   "why": "Silk is tired - tired punches land less.",
+   "sub": "",
+   "head": "SILK'S BODY JAB misses."
+  },
+  {
+   "bout": "ghost-silk s4276",
+   "r": 3,
+   "x": 10,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "No punch thrown - you get stamina back.",
+   "sub": "",
+   "head": "YOU take a breath."
+  },
+  {
+   "bout": "ghost-iron s4277",
+   "r": 1,
+   "x": 1,
+   "cause": "wrong > odds > def",
+   "got": "counter",
+   "why": "Iron made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 28%.",
+   "head": "IRON'S LEFT HOOK lands flush! −17"
+  },
+  {
+   "bout": "ghost-iron s4277",
+   "r": 1,
+   "x": 2,
+   "cause": "open > trade > open",
+   "got": "trade",
+   "why": "You were punching too - a punch into a punch crits more.",
+   "sub": "Its crit chance was 43%.",
+   "head": "IRON'S UPPERCUT lands flush! −26"
+  },
+  {
+   "bout": "ghost-iron s4277",
+   "r": 1,
+   "x": 3,
+   "cause": "trade > feint > odds",
+   "got": "odds",
+   "why": "You rolled - the right answer, it works 47% of the time; this time the Left Body Hook got through, and it crit.",
+   "sub": "Its crit chance was 43%.",
+   "head": "IRON'S LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "silk-iron s4278",
+   "r": 1,
+   "x": 1,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Iron made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 33%.",
+   "head": "IRON'S CROSS lands flush! −13"
+  },
+  {
+   "bout": "silk-iron s4278",
+   "r": 1,
+   "x": 3,
+   "cause": "wrong > feint > def",
+   "got": "counter",
+   "why": "Another counter - you missed, and Iron was waiting for it.",
+   "sub": "Its crit chance was 33%.",
+   "head": "IRON'S CROSS lands flush! −13"
+  },
+  {
+   "bout": "silk-iron s4278",
+   "r": 1,
+   "x": 7,
+   "cause": "def > wrong > open",
+   "got": "other",
+   "why": "You blocked high - the Body Jab went to the body.",
+   "sub": "Its crit chance was 43%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-iron s4278",
+   "r": 2,
+   "x": 2,
+   "cause": "def > counter > feint",
+   "got": "counter",
+   "why": "You made Iron miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 22%.",
+   "head": "YOUR STIFF JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-iron s4278",
+   "r": 2,
+   "x": 5,
+   "cause": "trade > odds > crit",
+   "got": "odds",
+   "why": "You rolled - the right answer, it works 54% of the time; this time the Left Hook got through, and it crit.",
+   "sub": "Its crit chance was 13%.",
+   "head": "IRON'S LEFT HOOK lands flush! −17"
+  },
+  {
+   "bout": "silk-iron s4278",
+   "r": 2,
+   "x": 7,
+   "cause": "def > counter > feint",
+   "got": "feint",
+   "why": "Iron did not bite on your feint - Iron's Jab was a free counter.",
+   "sub": "",
+   "head": "IRON'S JAB lands on the counter! −4"
+  },
+  {
+   "bout": "silk-iron s4278",
+   "r": 2,
+   "x": 9,
+   "cause": "def > tired",
+   "got": "tired",
+   "why": "Iron is tired - tired punches land less.",
+   "sub": "",
+   "head": "IRON'S BODY JAB misses."
+  },
+  {
+   "bout": "silk-iron s4278",
+   "r": 3,
+   "x": 1,
+   "cause": "trade > odds > odds",
+   "got": "crit",
+   "why": "The Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-iron s4278",
+   "r": 3,
+   "x": 5,
+   "cause": "wrong > feint > trade",
+   "got": "hurt",
+   "why": "Iron was already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 37%.",
+   "head": "YOUR CHECK HOOK lands flush! −14"
+  },
+  {
+   "bout": "silk-iron s4278",
+   "r": 3,
+   "x": 6,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "Iron made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 43%.",
+   "head": "IRON'S CROSS lands flush! −15"
+  },
+  {
+   "bout": "silk-iron s4278",
+   "r": 3,
+   "x": 8,
+   "cause": "tired > tired > odds",
+   "got": "odds",
+   "why": "Your Stiff Jab got past Iron's high block - it stops 83% of head punches, this one was in the 17%.",
+   "sub": "",
+   "head": "YOUR STIFF JAB lands! −3"
+  },
+  {
+   "bout": "silk-ghost s4279",
+   "r": 1,
+   "x": 1,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "You made Ghost miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "YOUR CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "silk-ghost s4279",
+   "r": 1,
+   "x": 2,
+   "cause": "feint > odds > odds",
+   "got": "crit",
+   "why": "Your Cross was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 44%.",
+   "head": "YOUR CROSS lands flush! −9"
+  },
+  {
+   "bout": "silk-ghost s4279",
+   "r": 1,
+   "x": 4,
+   "cause": "def > wrong > wrong",
+   "got": "other",
+   "why": "You blocked high - the Body Jab went to the body.",
+   "sub": "Its crit chance was 9%.",
+   "head": "GHOST'S BODY JAB lands flush! −3"
+  },
+  {
+   "bout": "silk-ghost s4279",
+   "r": 1,
+   "x": 7,
+   "cause": "wrong > def > def",
+   "got": "other",
+   "why": "Ghost blocked high - the Body Cross went to the body.",
+   "sub": "",
+   "head": "YOUR BODY CROSS lands! −4"
+  },
+  {
+   "bout": "silk-ghost s4279",
+   "r": 1,
+   "x": 9,
+   "cause": "wrong > feint > wrong",
+   "got": "def",
+   "why": "You rolled under Ghost's Left Body Hook - your Left Hook was a free counter.",
+   "sub": "",
+   "head": "YOUR LEFT HOOK lands on the counter! −7"
+  },
+  {
+   "bout": "silk-ghost s4279",
+   "r": 2,
+   "x": 2,
+   "cause": "def > odds > odds",
+   "got": "crit",
+   "why": "Your Jab was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 29%.",
+   "head": "YOUR JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-ghost s4279",
+   "r": 2,
+   "x": 3,
+   "cause": "wrong > feint > hurt",
+   "got": "crit",
+   "why": "The jab set up your Check Hook - a punch behind the jab crits more.",
+   "sub": "Its crit chance was 39%.",
+   "head": "YOUR CHECK HOOK lands flush! −14"
+  },
+  {
+   "bout": "silk-ghost s4279",
+   "r": 2,
+   "x": 5,
+   "cause": "open > tie > open",
+   "got": "wrong",
+   "why": "You picked clinch - it does not cover the Left Body Hook.",
+   "sub": "It had 72% to land.",
+   "head": "GHOST'S LEFT BODY HOOK lands to the body! −5 (+1 more)"
+  },
+  {
+   "bout": "silk-ghost s4279",
+   "r": 3,
+   "x": 3,
+   "cause": "def > wrong > def",
+   "got": "other",
+   "why": "You blocked high - the Body Jab went to the body.",
+   "sub": "",
+   "head": "GHOST'S BODY JAB lands! −2"
+  },
+  {
+   "bout": "silk-ghost s4279",
+   "r": 3,
+   "x": 5,
+   "cause": "def > wrong > odds",
+   "got": "odds",
+   "why": "Ghost's Cross got past your high block - it stops 88% of head punches, this one was in the 12%.",
+   "sub": "",
+   "head": "GHOST'S CROSS lands! −5 (+1 more)"
+  },
+  {
+   "bout": "silk-ghost s4279",
+   "r": 3,
+   "x": 6,
+   "cause": "def > wrong > feint",
+   "got": "other",
+   "why": "You blocked high - the Left Body Hook went to the body.",
+   "sub": "Its crit chance was 19%.",
+   "head": "GHOST'S LEFT BODY HOOK lands flush! −9"
+  },
+  {
+   "bout": "silk-ghost s4279",
+   "r": 3,
+   "x": 8,
+   "cause": "def > def > def",
+   "got": "hurt",
+   "why": "Ghost was already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 59%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4279",
+   "r": 3,
+   "x": 10,
+   "cause": "def > wrong > def",
+   "got": "other",
+   "why": "Ghost blocked high - the Body Cross went to the body.",
+   "sub": "",
+   "head": "YOUR BODY CROSS lands! −4"
+  },
+  {
+   "bout": "iron-silk s4280",
+   "r": 1,
+   "x": 1,
+   "cause": "def > odds",
+   "got": "odds",
+   "why": "You slipped - the right answer, it works 54% of the time; the Body Jab was in the other 46%.",
+   "sub": "",
+   "head": "SILK'S BODY JAB lands! −2"
+  },
+  {
+   "bout": "iron-silk s4280",
+   "r": 1,
+   "x": 4,
+   "cause": "wrong > def",
+   "got": "other",
+   "why": "Silk blocked low - the Overhand went upstairs.",
+   "sub": "",
+   "head": "YOUR OVERHAND lands! −12"
+  },
+  {
+   "bout": "iron-silk s4280",
+   "r": 1,
+   "x": 5,
+   "cause": "def > odds",
+   "got": "odds",
+   "why": "The Uppercut just missed.",
+   "sub": "Keep throwing it.",
+   "head": "YOUR UPPERCUT misses."
+  },
+  {
+   "bout": "iron-silk s4280",
+   "r": 1,
+   "x": 7,
+   "cause": "def > counter > feint",
+   "got": "counter",
+   "why": "Silk made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 32%.",
+   "head": "SILK'S JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-silk s4280",
+   "r": 1,
+   "x": 8,
+   "cause": "wrong > feint > tired",
+   "got": "feint",
+   "why": "Silk's feint pulled your defence - the real punch was free.",
+   "sub": "",
+   "head": "SILK'S FEINT works - JAB lands! −5"
+  },
+  {
+   "bout": "iron-silk s4280",
+   "r": 1,
+   "x": 9,
+   "cause": "def > tired > odds",
+   "got": "odds",
+   "why": "Silk's Jab got past your high block - it stops 83% of head punches, this one was in the 17%.",
+   "sub": "",
+   "head": "SILK'S JAB lands! −3"
+  },
+  {
+   "bout": "iron-silk s4280",
+   "r": 2,
+   "x": 1,
+   "cause": "def > def > open",
+   "got": "other",
+   "why": "Silk picked block high 3 times - you have read it.",
+   "sub": "",
+   "head": "YOUR LEFT HOOK breaks the guard - UPPERCUT lands! −12"
+  },
+  {
+   "bout": "iron-silk s4280",
+   "r": 2,
+   "x": 3,
+   "cause": "def > range",
+   "got": "odds",
+   "why": "The Check Hook just missed.",
+   "sub": "",
+   "head": "SILK'S CHECK HOOK misses."
+  },
+  {
+   "bout": "iron-silk s4280",
+   "r": 2,
+   "x": 4,
+   "cause": "range > odds > tired",
+   "got": "odds",
+   "why": "Silk slipped - the right answer, it works 54% of the time; this time the Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 33%.",
+   "head": "YOUR BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-silk s4280",
+   "r": 2,
+   "x": 5,
+   "cause": "tired > odds",
+   "got": "odds",
+   "why": "Silk slipped - the right answer, it works 54% of the time; the Body Jab was in the other 46%.",
+   "sub": "",
+   "head": "YOUR BODY JAB lands! −3"
+  },
+  {
+   "bout": "iron-silk s4280",
+   "r": 2,
+   "x": 9,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "Again: no punch thrown - you get stamina back.",
+   "sub": "",
+   "head": "YOU take a breath."
+  },
+  {
+   "bout": "iron-silk s4280",
+   "r": 2,
+   "x": 10,
+   "cause": "wrong > feint > tired",
+   "got": "crit",
+   "why": "The body punch brought your guard down - then Silk's Left Hook went upstairs.",
+   "sub": "Its crit chance was 47%.",
+   "head": "SILK'S LEFT HOOK lands flush! −16"
+  },
+  {
+   "bout": "iron-silk s4280",
+   "r": 3,
+   "x": 2,
+   "cause": "wrong > feint > tired",
+   "got": "crit",
+   "why": "The body punch brought Silk's guard down - then your Overhand went upstairs.",
+   "sub": "Its crit chance was 38%.",
+   "head": "YOUR OVERHAND lands flush! −26"
+  },
+  {
+   "bout": "iron-silk s4280",
+   "r": 3,
+   "x": 5,
+   "cause": "wrong > feint > tired",
+   "got": "feint",
+   "why": "Silk's feint pulled your defence - the real punch was free.",
+   "sub": "",
+   "head": "SILK'S FEINT works - LEFT HOOK lands! −9"
+  },
+  {
+   "bout": "iron-silk s4280",
+   "r": 3,
+   "x": 6,
+   "cause": "trade > trade > tired",
+   "got": "crit",
+   "why": "Silk was punching - nothing covered the Body Jab, and it crit.",
+   "sub": "Its crit chance was 33%.",
+   "head": "YOUR BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-silk s4280",
+   "r": 3,
+   "x": 9,
+   "cause": "tired > tired > odds",
+   "got": "crit",
+   "why": "Silk's Cross was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 42%.",
+   "head": "SILK'S CROSS lands flush! −9"
+  },
+  {
+   "bout": "iron-ghost s4281",
+   "r": 1,
+   "x": 3,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Ghost made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 37%.",
+   "head": "GHOST'S RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "iron-ghost s4281",
+   "r": 1,
+   "x": 6,
+   "cause": "wrong > odds > tired",
+   "got": "crit",
+   "why": "You walked in behind it - the press adds power.",
+   "sub": "Its crit chance was 28%.",
+   "head": "YOUR OVERHAND lands flush! −26"
+  },
+  {
+   "bout": "iron-ghost s4281",
+   "r": 1,
+   "x": 7,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "Another counter - you missed, and Ghost was waiting for it.",
+   "sub": "Its crit chance was 47%.",
+   "head": "GHOST'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "iron-ghost s4281",
+   "r": 1,
+   "x": 8,
+   "cause": "def > def > tired",
+   "got": "odds",
+   "why": "Ghost's Jab got past your high block - it stops 83% of head punches, this one was in the 17%.",
+   "sub": "",
+   "head": "GHOST'S JAB lands! −3"
+  },
+  {
+   "bout": "iron-ghost s4281",
+   "r": 1,
+   "x": 10,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "No punch thrown - you get stamina back.",
+   "sub": "",
+   "head": "YOU take a breath."
+  },
+  {
+   "bout": "iron-ghost s4281",
+   "r": 2,
+   "x": 2,
+   "cause": "def > counter > feint",
+   "got": "counter",
+   "why": "Ghost made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 37%.",
+   "head": "GHOST'S RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "iron-ghost s4281",
+   "r": 2,
+   "x": 3,
+   "cause": "trade > trade > crit",
+   "got": "crit",
+   "why": "Ghost was punching - nothing covered the Body Jab, and it crit.",
+   "sub": "Its crit chance was 33%.",
+   "head": "YOUR BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-ghost s4281",
+   "r": 2,
+   "x": 5,
+   "cause": "tired > tie",
+   "got": "tie",
+   "why": "Holding buys stamina - the referee breaks them at Mid.",
+   "sub": "",
+   "head": "YOU tie Ghost up."
+  },
+  {
+   "bout": "iron-ghost s4281",
+   "r": 2,
+   "x": 8,
+   "cause": "trade > range > hurt",
+   "got": "empty",
+   "why": "You were punching - nothing covered the Right Hook.",
+   "sub": "",
+   "head": "GHOST'S RIGHT HOOK hurts you! −7"
+  },
+  {
+   "bout": "iron-ghost s4281",
+   "r": 2,
+   "x": 10,
+   "cause": "def > tired > tired",
+   "got": "tired",
+   "why": "You are tired - tired punches land less.",
+   "sub": "",
+   "head": "YOUR BODY JAB misses."
+  },
+  {
+   "bout": "iron-ghost s4281",
+   "r": 3,
+   "x": 1,
+   "cause": "trade > trade > trade",
+   "got": "hurt",
+   "why": "Your head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "GHOST'S RIGHT HOOK puts you down!"
+  },
+  {
+   "bout": "iron-ghost s4281",
+   "r": 3,
+   "x": 4,
+   "cause": "trade > odds > tired",
+   "got": "hurt",
+   "why": "Ghost was already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 28%.",
+   "head": "YOUR OVERHAND lands flush! −30"
+  },
+  {
+   "bout": "iron-ghost s4281",
+   "r": 3,
+   "x": 8,
+   "cause": "trade > trade > trade",
+   "got": "hurt",
+   "why": "Again: your head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "GHOST'S LEFT HOOK puts you down!"
+  },
+  {
+   "bout": "ghost-silk s4282",
+   "r": 1,
+   "x": 1,
+   "cause": "def > wrong > def",
+   "got": "other",
+   "why": "You blocked high - the Body Cross went to the body.",
+   "sub": "Its crit chance was 14%.",
+   "head": "SILK'S BODY CROSS lands flush! −7"
+  },
+  {
+   "bout": "ghost-silk s4282",
+   "r": 1,
+   "x": 3,
+   "cause": "trade > range",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Stiff Jab, and it crit.",
+   "sub": "Its crit chance was 9%.",
+   "head": "SILK'S STIFF JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-silk s4282",
+   "r": 1,
+   "x": 6,
+   "cause": "def > wrong",
+   "got": "other",
+   "why": "Again: you blocked high - the Body Cross went to the body.",
+   "sub": "",
+   "head": "SILK'S BODY CROSS lands! −4"
+  },
+  {
+   "bout": "ghost-silk s4282",
+   "r": 1,
+   "x": 7,
+   "cause": "def > odds > crit",
+   "got": "crit",
+   "why": "Silk's Body Jab was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 19%.",
+   "head": "SILK'S BODY JAB lands flush! −3"
+  },
+  {
+   "bout": "ghost-silk s4282",
+   "r": 1,
+   "x": 9,
+   "cause": "def > trade > tired",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Cross, and it crit.",
+   "sub": "Its crit chance was 14%.",
+   "head": "SILK'S CROSS lands flush! −9"
+  },
+  {
+   "bout": "ghost-silk s4282",
+   "r": 1,
+   "x": 10,
+   "cause": "def > wrong > tired",
+   "got": "other",
+   "why": "You blocked low - the Jab went upstairs.",
+   "sub": "",
+   "head": "SILK'S JAB lands! −3"
+  },
+  {
+   "bout": "ghost-silk s4282",
+   "r": 2,
+   "x": 1,
+   "cause": "feint > odds > crit",
+   "got": "crit",
+   "why": "Silk's Cross was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 24%.",
+   "head": "SILK'S CROSS lands flush! −9"
+  },
+  {
+   "bout": "ghost-silk s4282",
+   "r": 2,
+   "x": 2,
+   "cause": "def > def > wrong",
+   "got": "other",
+   "why": "You blocked high - the Body Cross went to the body.",
+   "sub": "",
+   "head": "SILK'S BODY CROSS lands! −4"
+  },
+  {
+   "bout": "ghost-silk s4282",
+   "r": 2,
+   "x": 5,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "You made Silk miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 44%.",
+   "head": "YOUR CROSS lands flush! −9"
+  },
+  {
+   "bout": "ghost-silk s4282",
+   "r": 2,
+   "x": 6,
+   "cause": "def > wrong > def",
+   "got": "other",
+   "why": "Silk blocked high - the Body Jab went to the body.",
+   "sub": "",
+   "head": "YOUR BODY JAB lands! −2"
+  },
+  {
+   "bout": "ghost-silk s4282",
+   "r": 2,
+   "x": 7,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "Silk made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "SILK'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4282",
+   "r": 3,
+   "x": 1,
+   "cause": "feint > odds > odds",
+   "got": "crit",
+   "why": "Silk's Cross was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 54%.",
+   "head": "SILK'S CROSS lands flush! −9"
+  },
+  {
+   "bout": "ghost-silk s4282",
+   "r": 3,
+   "x": 3,
+   "cause": "def > counter > hurt",
+   "got": "hurt",
+   "why": "Your head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "SILK'S LEFT HOOK puts you down!"
+  },
+  {
+   "bout": "ghost-silk s4282",
+   "r": 3,
+   "x": 4,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "You made Silk miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 39%.",
+   "head": "YOUR RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4282",
+   "r": 3,
+   "x": 5,
+   "cause": "wrong > counter > feint",
+   "got": "counter",
+   "why": "Silk made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 24%.",
+   "head": "SILK'S STIFF JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-silk s4282",
+   "r": 3,
+   "x": 7,
+   "cause": "def > wrong > tired",
+   "got": "other",
+   "why": "You blocked high - the Body Jab went to the body.",
+   "sub": "",
+   "head": "SILK'S BODY JAB lands! −2"
+  },
+  {
+   "bout": "ghost-silk s4282",
+   "r": 3,
+   "x": 9,
+   "cause": "tired > odds > crit",
+   "got": "crit",
+   "why": "Silk's Jab was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 19%.",
+   "head": "SILK'S JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-iron s4283",
+   "r": 1,
+   "x": 1,
+   "cause": "def > wrong",
+   "got": "other",
+   "why": "Iron blocked high - the Body Jab went to the body.",
+   "sub": "",
+   "head": "YOUR BODY JAB lands! −2"
+  },
+  {
+   "bout": "ghost-iron s4283",
+   "r": 1,
+   "x": 6,
+   "cause": "wrong > trade > trade",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Uppercut, and it crit.",
+   "sub": "Its crit chance was 18%.",
+   "head": "IRON'S UPPERCUT lands flush! −26"
+  },
+  {
+   "bout": "ghost-iron s4283",
+   "r": 1,
+   "x": 7,
+   "cause": "wrong > feint > range",
+   "got": "feint",
+   "why": "Iron's feint pulled your defence - the real punch was free.",
+   "sub": "",
+   "head": "IRON'S FEINT works - BODY JAB lands! −5"
+  },
+  {
+   "bout": "ghost-iron s4283",
+   "r": 2,
+   "x": 5,
+   "cause": "wrong > odds > odds",
+   "got": "other",
+   "why": "You blocked low - the Overhand went upstairs.",
+   "sub": "",
+   "head": "IRON'S OVERHAND lands! −12"
+  },
+  {
+   "bout": "ghost-iron s4283",
+   "r": 2,
+   "x": 6,
+   "cause": "tie > odds > crit",
+   "got": "odds",
+   "why": "Iron rolled - the right answer, it works 54% of the time; this time the Left Body Hook got through, and it crit.",
+   "sub": "Its crit chance was 17%.",
+   "head": "YOUR LEFT BODY HOOK lands flush! −9"
+  },
+  {
+   "bout": "ghost-iron s4283",
+   "r": 2,
+   "x": 7,
+   "cause": "def > counter > tired",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "IRON'S LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "ghost-iron s4283",
+   "r": 2,
+   "x": 10,
+   "cause": "tired > tie",
+   "got": "tie",
+   "why": "Too many holds this round - the referee counts every one.",
+   "sub": "",
+   "head": "The referee warns Iron for holding."
+  },
+  {
+   "bout": "ghost-iron s4283",
+   "r": 3,
+   "x": 2,
+   "cause": "def > counter > hurt",
+   "got": "empty",
+   "why": "You were punching - nothing covered the Left Hook.",
+   "sub": "",
+   "head": "IRON'S LEFT HOOK hurts you! −9"
+  },
+  {
+   "bout": "ghost-iron s4283",
+   "r": 3,
+   "x": 3,
+   "cause": "wrong > trade > hurt",
+   "got": "other",
+   "why": "You blocked high - the Body Jab went to the body.",
+   "sub": "Its crit chance was 33%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-iron s4283",
+   "r": 3,
+   "x": 4,
+   "cause": "open > tie > open",
+   "got": "crit",
+   "why": "The body punch brought your guard down - then Iron's Left Hook went upstairs.",
+   "sub": "Its crit chance was 33%.",
+   "head": "IRON'S LEFT HOOK lands flush! −17"
+  },
+  {
+   "bout": "ghost-iron s4283",
+   "r": 3,
+   "x": 5,
+   "cause": "wrong > range > trade",
+   "got": "hurt",
+   "why": "You were already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 38%.",
+   "head": "IRON'S OVERHAND lands flush! −30"
+  },
+  {
+   "bout": "ghost-iron s4283",
+   "r": 3,
+   "x": 6,
+   "cause": "wrong > feint > tired",
+   "got": "hurt",
+   "why": "Again: you were already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 23%.",
+   "head": "IRON'S JAB lands flush! −12"
+  },
+  {
+   "bout": "silk-iron s4284",
+   "r": 1,
+   "x": 1,
+   "cause": "def > counter > feint",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Body Jab, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-iron s4284",
+   "r": 1,
+   "x": 2,
+   "cause": "def > odds > odds",
+   "got": "odds",
+   "why": "The Left Body Hook just missed.",
+   "sub": "",
+   "head": "IRON'S LEFT BODY HOOK misses."
+  },
+  {
+   "bout": "silk-iron s4284",
+   "r": 1,
+   "x": 3,
+   "cause": "wrong > odds > trade",
+   "got": "crit",
+   "why": "The body punch brought Iron's guard down - then your Check Hook went upstairs.",
+   "sub": "Its crit chance was 37%.",
+   "head": "YOUR CHECK HOOK lands flush! −14"
+  },
+  {
+   "bout": "silk-iron s4284",
+   "r": 2,
+   "x": 2,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Iron made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 33%.",
+   "head": "IRON'S CROSS lands flush! −13"
+  },
+  {
+   "bout": "silk-iron s4284",
+   "r": 2,
+   "x": 5,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Another counter - you missed, and Iron was waiting for it.",
+   "sub": "Its crit chance was 33%.",
+   "head": "IRON'S CROSS lands flush! −13"
+  },
+  {
+   "bout": "silk-iron s4284",
+   "r": 2,
+   "x": 8,
+   "cause": "trade > tired",
+   "got": "empty",
+   "why": "Iron was punching - nothing covered the Left Hook.",
+   "sub": "",
+   "head": "YOUR LEFT HOOK lands! −7"
+  },
+  {
+   "bout": "silk-iron s4284",
+   "r": 3,
+   "x": 1,
+   "cause": "def > feint > def",
+   "got": "odds",
+   "why": "Iron slipped - the right answer, it works 54% of the time; this time the Cross got through, and it crit.",
+   "sub": "Its crit chance was 12%.",
+   "head": "YOUR CROSS lands flush! −9"
+  },
+  {
+   "bout": "silk-iron s4284",
+   "r": 3,
+   "x": 3,
+   "cause": "def > trade > odds",
+   "got": "hurt",
+   "why": "Iron was already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 27%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-iron s4284",
+   "r": 3,
+   "x": 4,
+   "cause": "trade > odds > hurt",
+   "got": "odds",
+   "why": "Iron slipped - the right answer, it works 54% of the time; this time the Body Cross got through, and it crit.",
+   "sub": "Its crit chance was 12%.",
+   "head": "YOUR BODY CROSS lands flush! −7"
+  },
+  {
+   "bout": "silk-iron s4284",
+   "r": 3,
+   "x": 8,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "No punch thrown - Iron gets stamina back.",
+   "sub": "",
+   "head": "IRON takes a breath."
+  },
+  {
+   "bout": "silk-iron s4284",
+   "r": 3,
+   "x": 9,
+   "cause": "trade > odds > tired",
+   "got": "crit",
+   "why": "Iron's Cross was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 28%.",
+   "head": "IRON'S CROSS lands flush! −15"
+  },
+  {
+   "bout": "silk-iron s4284",
+   "r": 3,
+   "x": 10,
+   "cause": "trade > trade > tired",
+   "got": "crit",
+   "why": "The Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-ghost s4285",
+   "r": 1,
+   "x": 1,
+   "cause": "wrong > feint > odds",
+   "got": "feint",
+   "why": "Your feint pulled Ghost's defence - the real punch was free.",
+   "sub": "",
+   "head": "YOUR FEINT works - CHECK HOOK lands! −8"
+  },
+  {
+   "bout": "silk-ghost s4285",
+   "r": 1,
+   "x": 3,
+   "cause": "def > odds > odds",
+   "got": "odds",
+   "why": "Ghost slipped - the right answer, it works 62% of the time; the Body Cross was in the other 38%.",
+   "sub": "",
+   "head": "YOUR BODY CROSS lands! −4 (+1 more)"
+  },
+  {
+   "bout": "silk-ghost s4285",
+   "r": 1,
+   "x": 6,
+   "cause": "def > odds",
+   "got": "odds",
+   "why": "Your Left Hook got past Ghost's high block - it stops 94% of head punches, this one was in the 6%.",
+   "sub": "",
+   "head": "YOUR LEFT HOOK lands! −7"
+  },
+  {
+   "bout": "silk-ghost s4285",
+   "r": 1,
+   "x": 7,
+   "cause": "trade > odds > crit",
+   "got": "crit",
+   "why": "Ghost's Cross was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 24%.",
+   "head": "GHOST'S CROSS lands flush! −9"
+  },
+  {
+   "bout": "silk-ghost s4285",
+   "r": 1,
+   "x": 10,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "You made Ghost miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4285",
+   "r": 2,
+   "x": 1,
+   "cause": "trade > trade > crit",
+   "got": "crit",
+   "why": "Ghost's Cross was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 24%.",
+   "head": "GHOST'S CROSS lands flush! −9"
+  },
+  {
+   "bout": "silk-ghost s4285",
+   "r": 2,
+   "x": 2,
+   "cause": "def > counter > feint",
+   "got": "feint",
+   "why": "You did not bite on Ghost's feint - your Jab was a free counter.",
+   "sub": "",
+   "head": "YOUR JAB lands on the counter! −3"
+  },
+  {
+   "bout": "silk-ghost s4285",
+   "r": 2,
+   "x": 5,
+   "cause": "def > counter > wrong",
+   "got": "feint",
+   "why": "Ghost did not bite on your feint - Ghost's Jab was a free counter.",
+   "sub": "",
+   "head": "GHOST'S JAB lands on the counter! −3"
+  },
+  {
+   "bout": "silk-ghost s4285",
+   "r": 2,
+   "x": 6,
+   "cause": "open > tie > open",
+   "got": "wrong",
+   "why": "You picked clinch - it does not cover the Right Hook.",
+   "sub": "It had 70% to land.",
+   "head": "GHOST'S RIGHT HOOK lands! −7 (+1 more)"
+  },
+  {
+   "bout": "silk-ghost s4285",
+   "r": 3,
+   "x": 2,
+   "cause": "def > counter > odds",
+   "got": "counter",
+   "why": "You made Ghost miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4285",
+   "r": 3,
+   "x": 4,
+   "cause": "range > odds > odds",
+   "got": "odds",
+   "why": "The Left Body Hook just missed.",
+   "sub": "It lands 72% from Close: a miss is about 1 in 4.",
+   "head": "GHOST'S LEFT BODY HOOK misses."
+  },
+  {
+   "bout": "silk-ghost s4285",
+   "r": 3,
+   "x": 5,
+   "cause": "trade > hurt > hurt",
+   "got": "hurt",
+   "why": "Your head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "GHOST'S CROSS puts you down!"
+  },
+  {
+   "bout": "silk-ghost s4285",
+   "r": 3,
+   "x": 6,
+   "cause": "wrong > feint > wrong",
+   "got": "hurt",
+   "why": "Again: your head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "GHOST'S LEFT HOOK puts you down!"
+  },
+  {
+   "bout": "silk-ghost s4285",
+   "r": 3,
+   "x": 9,
+   "cause": "def > wrong > hurt",
+   "got": "other",
+   "why": "Ghost blocked low - the Check Hook went upstairs.",
+   "sub": "",
+   "head": "YOUR CHECK HOOK hurts Ghost! −6"
+  },
+  {
+   "bout": "iron-silk s4286",
+   "r": 1,
+   "x": 3,
+   "cause": "wrong > feint > odds",
+   "got": "crit",
+   "why": "Silk's Stiff Jab was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 27%.",
+   "head": "SILK'S STIFF JAB lands flush! −8"
+  },
+  {
+   "bout": "iron-silk s4286",
+   "r": 1,
+   "x": 4,
+   "cause": "def > odds",
+   "got": "odds",
+   "why": "You slipped - the right answer, it works 54% of the time; the Body Jab was in the other 46%.",
+   "sub": "",
+   "head": "SILK'S BODY JAB lands! −2"
+  },
+  {
+   "bout": "iron-silk s4286",
+   "r": 1,
+   "x": 7,
+   "cause": "def > counter > feint",
+   "got": "feint",
+   "why": "Silk did not bite on your feint - Silk's Stiff Jab was a free counter.",
+   "sub": "",
+   "head": "SILK'S STIFF JAB lands on the counter! −3"
+  },
+  {
+   "bout": "iron-silk s4286",
+   "r": 2,
+   "x": 1,
+   "cause": "def > feint > def",
+   "got": "crit",
+   "why": "Silk's Jab was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 17%.",
+   "head": "SILK'S JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-silk s4286",
+   "r": 2,
+   "x": 4,
+   "cause": "wrong > odds > hurt",
+   "got": "crit",
+   "why": "The body punch brought your guard down - then Silk's Check Hook went upstairs.",
+   "sub": "Its crit chance was 37%.",
+   "head": "SILK'S CHECK HOOK lands flush! −14"
+  },
+  {
+   "bout": "iron-silk s4286",
+   "r": 2,
+   "x": 7,
+   "cause": "trade > tired > tired",
+   "got": "empty",
+   "why": "You were punching - nothing covered the Left Hook.",
+   "sub": "",
+   "head": "SILK'S LEFT HOOK lands! −7"
+  },
+  {
+   "bout": "iron-silk s4286",
+   "r": 2,
+   "x": 10,
+   "cause": "trade > tired > tired",
+   "got": "crit",
+   "why": "The Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 43%.",
+   "head": "YOUR BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-silk s4286",
+   "r": 3,
+   "x": 2,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Silk made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 32%.",
+   "head": "SILK'S STIFF JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-silk s4286",
+   "r": 3,
+   "x": 6,
+   "cause": "def > counter > tired",
+   "got": "crit",
+   "why": "Silk was punching - nothing covered the Body Jab, and it crit.",
+   "sub": "Its crit chance was 43%.",
+   "head": "YOUR BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-silk s4286",
+   "r": 3,
+   "x": 7,
+   "cause": "trade > tired > tired",
+   "got": "crit",
+   "why": "The Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 43%.",
+   "head": "YOUR BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "iron-silk s4286",
+   "r": 3,
+   "x": 9,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "Another counter - you missed, and Silk was waiting for it.",
+   "sub": "Its crit chance was 52%.",
+   "head": "SILK'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "iron-silk s4286",
+   "r": 3,
+   "x": 10,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "No punch thrown - Silk gets stamina back.",
+   "sub": "",
+   "head": "SILK takes a breath."
+  },
+  {
+   "bout": "iron-ghost s4287",
+   "r": 1,
+   "x": 1,
+   "cause": "trade > odds > crit",
+   "got": "crit",
+   "why": "Ghost was punching - nothing covered the Left Hook, and it crit.",
+   "sub": "Its crit chance was 13%.",
+   "head": "YOUR LEFT HOOK lands flush! −17"
+  },
+  {
+   "bout": "iron-ghost s4287",
+   "r": 1,
+   "x": 4,
+   "cause": "wrong > range > feint",
+   "got": "crit",
+   "why": "The body punch brought your guard down - then Ghost's Right Hook went upstairs.",
+   "sub": "Its crit chance was 27%.",
+   "head": "GHOST'S RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "iron-ghost s4287",
+   "r": 1,
+   "x": 5,
+   "cause": "trade > trade > trade",
+   "got": "crit",
+   "why": "Ghost was punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 43%.",
+   "head": "YOUR LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "iron-ghost s4287",
+   "r": 1,
+   "x": 7,
+   "cause": "def > counter > crit",
+   "got": "crit",
+   "why": "Again: ghost was punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "YOUR LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "iron-ghost s4287",
+   "r": 1,
+   "x": 9,
+   "cause": "def > counter > tired",
+   "got": "crit",
+   "why": "Same story: ghost was punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "YOUR LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "iron-ghost s4287",
+   "r": 2,
+   "x": 2,
+   "cause": "def > def > open",
+   "got": "other",
+   "why": "Ghost blocked high - the Left Body Hook went to the body.",
+   "sub": "Its crit chance was 60%.",
+   "head": "YOUR LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "iron-ghost s4287",
+   "r": 2,
+   "x": 8,
+   "cause": "def > wrong > tired",
+   "got": "other",
+   "why": "Ghost blocked high - the Body Jab went to the body.",
+   "sub": "Its crit chance was 43%.",
+   "head": "YOUR BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-silk s4288",
+   "r": 1,
+   "x": 1,
+   "cause": "def > counter > feint",
+   "got": "feint",
+   "why": "You did not bite on Silk's feint - your Jab was a free counter.",
+   "sub": "",
+   "head": "YOUR JAB lands on the counter! −3"
+  },
+  {
+   "bout": "ghost-silk s4288",
+   "r": 1,
+   "x": 2,
+   "cause": "def > counter > odds",
+   "got": "counter",
+   "why": "Silk made you miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "SILK'S LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4288",
+   "r": 1,
+   "x": 3,
+   "cause": "def > wrong > crit",
+   "got": "other",
+   "why": "You blocked high - the Body Cross went to the body.",
+   "sub": "Its crit chance was 14%.",
+   "head": "SILK'S BODY CROSS lands flush! −7"
+  },
+  {
+   "bout": "ghost-silk s4288",
+   "r": 1,
+   "x": 6,
+   "cause": "def > odds",
+   "got": "odds",
+   "why": "You slipped - the right answer, it works 62% of the time; the Stiff Jab was in the other 38%.",
+   "sub": "",
+   "head": "SILK'S STIFF JAB lands! −3"
+  },
+  {
+   "bout": "ghost-silk s4288",
+   "r": 1,
+   "x": 7,
+   "cause": "tie > odds > crit",
+   "got": "crit",
+   "why": "Your Jab was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 19%.",
+   "head": "YOUR JAB lands flush! −5"
+  },
+  {
+   "bout": "ghost-silk s4288",
+   "r": 1,
+   "x": 10,
+   "cause": "wrong > def > odds",
+   "got": "crit",
+   "why": "Your Cross was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 34%.",
+   "head": "YOUR CROSS lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4288",
+   "r": 2,
+   "x": 1,
+   "cause": "counter > feint",
+   "got": "odds",
+   "why": "Nothing stopped it - the Stiff Jab just missed.",
+   "sub": "It lands 80% from Mid: a miss is about 1 in 5.",
+   "head": "SILK'S STIFF JAB misses."
+  },
+  {
+   "bout": "ghost-silk s4288",
+   "r": 2,
+   "x": 5,
+   "cause": "def > def > odds",
+   "got": "range",
+   "why": "Too close for a straight punch - it gets smothered.",
+   "sub": "",
+   "head": "YOUR CROSS misses."
+  },
+  {
+   "bout": "ghost-silk s4288",
+   "r": 3,
+   "x": 2,
+   "cause": "def > odds > crit",
+   "got": "crit",
+   "why": "Silk's Cross was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 34%.",
+   "head": "SILK'S CROSS lands flush! −9"
+  },
+  {
+   "bout": "ghost-silk s4288",
+   "r": 3,
+   "x": 3,
+   "cause": "tie > odds > crit",
+   "got": "odds",
+   "why": "You blocked - the right answer, it works 94% of the time; this time the Check Hook got through, and it crit.",
+   "sub": "Its crit chance was 19%.",
+   "head": "SILK'S CHECK HOOK lands flush! −11"
+  },
+  {
+   "bout": "ghost-silk s4288",
+   "r": 3,
+   "x": 4,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "You made Silk miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 39%.",
+   "head": "YOUR RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4288",
+   "r": 3,
+   "x": 7,
+   "cause": "def > counter > crit",
+   "got": "counter",
+   "why": "Another counter - Silk missed, and you were waiting for it.",
+   "sub": "Its crit chance was 39%.",
+   "head": "YOUR RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4288",
+   "r": 3,
+   "x": 8,
+   "cause": "wrong > odds > wrong",
+   "got": "crit",
+   "why": "The body punch brought Silk's guard down - then your Cross went upstairs.",
+   "sub": "Its crit chance was 34%.",
+   "head": "YOUR CROSS lands flush! −12"
+  },
+  {
+   "bout": "ghost-silk s4288",
+   "r": 3,
+   "x": 9,
+   "cause": "def > wrong > tired",
+   "got": "hurt",
+   "why": "Silk was already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 29%.",
+   "head": "YOUR RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-iron s4289",
+   "r": 1,
+   "x": 2,
+   "cause": "trade > trade > crit",
+   "got": "crit",
+   "why": "Iron was punching - nothing covered the Right Hook, and it crit.",
+   "sub": "Its crit chance was 17%.",
+   "head": "YOUR RIGHT HOOK lands flush! −12"
+  },
+  {
+   "bout": "ghost-iron s4289",
+   "r": 1,
+   "x": 3,
+   "cause": "open > tie > open",
+   "got": "wrong",
+   "why": "Iron picked clinch - it does not cover the Cross.",
+   "sub": "It had 70% to land.",
+   "head": "YOUR CROSS lands! −5 (+1 more)"
+  },
+  {
+   "bout": "ghost-iron s4289",
+   "r": 1,
+   "x": 7,
+   "cause": "def > counter > crit",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Left Body Hook, and it crit.",
+   "sub": "Its crit chance was 58%.",
+   "head": "IRON'S LEFT BODY HOOK lands flush! −13"
+  },
+  {
+   "bout": "ghost-iron s4289",
+   "r": 2,
+   "x": 1,
+   "cause": "wrong > feint > wrong",
+   "got": "hurt",
+   "why": "Iron was already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 37%.",
+   "head": "YOUR RIGHT HOOK lands flush! −16"
+  },
+  {
+   "bout": "ghost-iron s4289",
+   "r": 2,
+   "x": 2,
+   "cause": "wrong > range > tired",
+   "got": "hurt",
+   "why": "Iron's head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "YOUR LEFT HOOK puts Iron down!"
+  },
+  {
+   "bout": "ghost-iron s4289",
+   "r": 2,
+   "x": 6,
+   "cause": "trade > tired",
+   "got": "tired",
+   "why": "You had no stamina left - you could not cover.",
+   "sub": "Its crit chance was 28%.",
+   "head": "IRON'S OVERHAND lands flush! −30"
+  },
+  {
+   "bout": "silk-iron s4290",
+   "r": 1,
+   "x": 2,
+   "cause": "wrong > odds > wrong",
+   "got": "crit",
+   "why": "The body punch brought Iron's guard down - then your Check Hook went upstairs.",
+   "sub": "Its crit chance was 37%.",
+   "head": "YOUR CHECK HOOK lands flush! −14"
+  },
+  {
+   "bout": "silk-iron s4290",
+   "r": 1,
+   "x": 3,
+   "cause": "trade > odds",
+   "got": "empty",
+   "why": "You were punching - nothing covered the Left Body Hook.",
+   "sub": "",
+   "head": "IRON'S LEFT BODY HOOK lands to the body! −7"
+  },
+  {
+   "bout": "silk-iron s4290",
+   "r": 1,
+   "x": 4,
+   "cause": "open > range > tie",
+   "got": "wrong",
+   "why": "You picked clinch - it does not cover the Left Body Hook.",
+   "sub": "It had 66% to land.",
+   "head": "IRON'S LEFT BODY HOOK lands to the body! −7"
+  },
+  {
+   "bout": "silk-iron s4290",
+   "r": 1,
+   "x": 5,
+   "cause": "wrong > odds > feint",
+   "got": "feint",
+   "why": "Iron's feint pulled your defence - the real punch was free.",
+   "sub": "",
+   "head": "IRON'S FEINT works - UPPERCUT lands! −12"
+  },
+  {
+   "bout": "silk-iron s4290",
+   "r": 1,
+   "x": 8,
+   "cause": "def > tired > odds",
+   "got": "odds",
+   "why": "Iron slipped - the right answer, it works 49% of the time; the Body Cross was in the other 51%.",
+   "sub": "",
+   "head": "YOUR BODY CROSS lands! −4"
+  },
+  {
+   "bout": "silk-iron s4290",
+   "r": 2,
+   "x": 1,
+   "cause": "open > tie > odds",
+   "got": "wrong",
+   "why": "You picked clinch - it does not cover the Uppercut.",
+   "sub": "It had 60% to land.",
+   "head": "IRON'S UPPERCUT lands! −12"
+  },
+  {
+   "bout": "silk-iron s4290",
+   "r": 2,
+   "x": 2,
+   "cause": "def > counter > def",
+   "got": "crit",
+   "why": "You were punching - nothing covered the Body Jab, and it crit.",
+   "sub": "Its crit chance was 48%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-iron s4290",
+   "r": 2,
+   "x": 3,
+   "cause": "def > tired",
+   "got": "tired",
+   "why": "Iron is tired - tired punches land less.",
+   "sub": "",
+   "head": "IRON'S BODY JAB misses."
+  },
+  {
+   "bout": "silk-iron s4290",
+   "r": 2,
+   "x": 5,
+   "cause": "tired > odds > crit",
+   "got": "odds",
+   "why": "You slipped - the right answer, it works 54% of the time; this time the Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 33%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-iron s4290",
+   "r": 2,
+   "x": 6,
+   "cause": "trade > tired > hurt",
+   "got": "tired",
+   "why": "Iron had no stamina left - he could not cover.",
+   "sub": "Its crit chance was 27%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-iron s4290",
+   "r": 3,
+   "x": 1,
+   "cause": "trade > odds > tired",
+   "got": "crit",
+   "why": "The Left Body Hook got through, and it crit.",
+   "sub": "Its crit chance was 56%.",
+   "head": "IRON'S LEFT BODY HOOK lands flush! −15"
+  },
+  {
+   "bout": "silk-iron s4290",
+   "r": 3,
+   "x": 2,
+   "cause": "trade > tired",
+   "got": "hurt",
+   "why": "Iron was already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 37%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-iron s4290",
+   "r": 3,
+   "x": 5,
+   "cause": "counter > feint",
+   "got": "range",
+   "why": "Too close for a straight punch - it gets smothered.",
+   "sub": "",
+   "head": "IRON'S JAB misses."
+  },
+  {
+   "bout": "silk-iron s4290",
+   "r": 3,
+   "x": 7,
+   "cause": "def > counter > tired",
+   "got": "counter",
+   "why": "You made Iron miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 52%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-iron s4290",
+   "r": 3,
+   "x": 8,
+   "cause": "wrong > def > tired",
+   "got": "other",
+   "why": "Iron blocked high - the Body Jab went to the body.",
+   "sub": "",
+   "head": "YOUR BODY JAB lands! −2"
+  },
+  {
+   "bout": "silk-iron s4290",
+   "r": 3,
+   "x": 9,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "No punch thrown - you get stamina back.",
+   "sub": "",
+   "head": "YOU take a breath."
+  },
+  {
+   "bout": "silk-iron s4290",
+   "r": 3,
+   "x": 10,
+   "cause": "trade > trade > tired",
+   "got": "crit",
+   "why": "The Body Jab got through, and it crit.",
+   "sub": "Its crit chance was 43%.",
+   "head": "IRON'S BODY JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-ghost s4291",
+   "r": 1,
+   "x": 2,
+   "cause": "def > wrong > def",
+   "got": "other",
+   "why": "Ghost blocked high - the Body Jab went to the body.",
+   "sub": "",
+   "head": "YOUR BODY JAB lands! −2"
+  },
+  {
+   "bout": "silk-ghost s4291",
+   "r": 1,
+   "x": 4,
+   "cause": "def > counter > range",
+   "got": "counter",
+   "why": "You made Ghost miss, then countered - a counter crits more.",
+   "sub": "Its crit chance was 34%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4291",
+   "r": 1,
+   "x": 5,
+   "cause": "def > odds > odds",
+   "got": "odds",
+   "why": "Ghost slipped - the right answer, it works 62% of the time; the Body Cross was in the other 38%.",
+   "sub": "",
+   "head": "YOUR BODY CROSS lands! −4 (+1 more)"
+  },
+  {
+   "bout": "silk-ghost s4291",
+   "r": 1,
+   "x": 6,
+   "cause": "def > range",
+   "got": "odds",
+   "why": "The Right Hook just missed.",
+   "sub": "",
+   "head": "GHOST'S RIGHT HOOK misses."
+  },
+  {
+   "bout": "silk-ghost s4291",
+   "r": 1,
+   "x": 10,
+   "cause": "def > wrong",
+   "got": "other",
+   "why": "You blocked high - the Left Body Hook went to the body.",
+   "sub": "",
+   "head": "GHOST'S LEFT BODY HOOK lands to the body! −5"
+  },
+  {
+   "bout": "silk-ghost s4291",
+   "r": 2,
+   "x": 1,
+   "cause": "trade > odds > trade",
+   "got": "crit",
+   "why": "Ghost was punching - nothing covered the Left Hook, and it crit.",
+   "sub": "Its crit chance was 19%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4291",
+   "r": 2,
+   "x": 3,
+   "cause": "wrong > odds > trade",
+   "got": "crit",
+   "why": "The jab set up your Check Hook - a punch behind the jab crits more.",
+   "sub": "Its crit chance was 39%.",
+   "head": "YOUR CHECK HOOK lands flush! −14"
+  },
+  {
+   "bout": "silk-ghost s4291",
+   "r": 2,
+   "x": 4,
+   "cause": "open > open > def",
+   "got": "crit",
+   "why": "Your Body Jab was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 19%.",
+   "head": "YOUR BODY JAB lands flush! −3"
+  },
+  {
+   "bout": "silk-ghost s4291",
+   "r": 2,
+   "x": 8,
+   "cause": "trade > trade > hurt",
+   "got": "empty",
+   "why": "Ghost was punching - nothing covered the Stiff Jab.",
+   "sub": "",
+   "head": "YOUR STIFF JAB hurts Ghost! −3"
+  },
+  {
+   "bout": "silk-ghost s4291",
+   "r": 2,
+   "x": 10,
+   "cause": "def > wrong > trade",
+   "got": "hurt",
+   "why": "Ghost was already hurt there - a hurt man gets hit flush.",
+   "sub": "Its crit chance was 39%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4291",
+   "r": 3,
+   "x": 1,
+   "cause": "def > wrong > feint",
+   "got": "other",
+   "why": "Ghost blocked high - the Body Jab went to the body.",
+   "sub": "",
+   "head": "YOUR BODY JAB lands! −2"
+  },
+  {
+   "bout": "silk-ghost s4291",
+   "r": 3,
+   "x": 2,
+   "cause": "wrong > hurt",
+   "got": "hurt",
+   "why": "Ghost's head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "YOUR LEFT HOOK puts Ghost down!"
+  },
+  {
+   "bout": "silk-ghost s4291",
+   "r": 3,
+   "x": 4,
+   "cause": "def > wrong > crit",
+   "got": "crit",
+   "why": "Ghost's Jab was thrown at full reach - a straight punch is best at the end of its range.",
+   "sub": "Its crit chance was 19%.",
+   "head": "GHOST'S JAB lands flush! −5"
+  },
+  {
+   "bout": "silk-ghost s4291",
+   "r": 3,
+   "x": 5,
+   "cause": "def > counter > tired",
+   "got": "hurt",
+   "why": "Again: ghost's head was already hurt - a crit there puts a man down.",
+   "sub": "",
+   "head": "YOUR CHECK HOOK puts Ghost down!"
+  },
+  {
+   "bout": "silk-ghost s4291",
+   "r": 3,
+   "x": 6,
+   "cause": "def > def > def",
+   "got": "crit",
+   "why": "Ghost's guard was broken - nothing to stop it.",
+   "sub": "Its crit chance was 39%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  },
+  {
+   "bout": "silk-ghost s4291",
+   "r": 3,
+   "x": 7,
+   "cause": "def > wrong > tired",
+   "got": "other",
+   "why": "Again: ghost blocked high - the Body Jab went to the body.",
+   "sub": "",
+   "head": "YOUR BODY JAB lands! −2"
+  },
+  {
+   "bout": "silk-ghost s4291",
+   "r": 3,
+   "x": 8,
+   "cause": "tired > quiet",
+   "got": "quiet",
+   "why": "No punch thrown - you get stamina back.",
+   "sub": "",
+   "head": "YOU take a breath."
+  },
+  {
+   "bout": "silk-ghost s4291",
+   "r": 3,
+   "x": 9,
+   "cause": "trade > tired > tired",
+   "got": "crit",
+   "why": "Ghost was punching - nothing covered the Left Hook, and it crit.",
+   "sub": "Its crit chance was 19%.",
+   "head": "YOUR LEFT HOOK lands flush! −12"
+  }
+ ]
+}

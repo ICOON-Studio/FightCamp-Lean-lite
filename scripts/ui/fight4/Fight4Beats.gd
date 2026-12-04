@@ -135,6 +135,10 @@ static func pic_punch(e: Dictionary) -> Dictionary:
 		return {}
 	var k := int(Set.runs()[r][1])
 	var n := (Set.runs()[r][2] as Array).size()
+	# HUDC5 (critic 4 item 8: "one picture per tile outcome - falls short shows the gap, no defence shows the punch landing"):
+	# a punch that lands or falls short shows its CONTACT frame (the glove on him / the glove stopping short of him)
+	if k >= 0 and out in ["landed", "short"]:
+		return {"run": r, "k": mini(k, n - 1)}
 	# HUDC4 (critic 3 item 6: "Silk stands in the same guard pose in all five tiles, whether he blocked, slipped or held"): the
 	# frame REACT_AFTER past the contact, where the other man's answer shows - the head snapped back, the lean of the slip,
 	# the gloves taking it (tools contact sheets of red_rear_hook_landed / _blocked, red_jab_missed: frame 8 of 11, contact 6)
@@ -383,4 +387,23 @@ static func lanes(T: Array, X: Dictionary) -> Dictionary:
 			if w.size():
 				now.append(("YOU " if k == ME else str(f.n).to_upper() + " ") + ", ".join(w))
 		end.append({"side": "now", "title": "NOW", "sub": "   ".join(now) if now.size() else "nobody hurt or tired", "tip": ""})
+	unique_pics(cols)
 	return {"cols": cols, "end": end}
+
+
+## HUDC5 (critic 4 item 8: "never the same frame on two tiles"): a picture already on an earlier tile of the row steps to an
+## earlier frame of its run (a guard bob, a step's end, the same punch twice) until it is a frame no other tile shows
+static func unique_pics(cols: Array) -> void:
+	var used := {}
+	for c in cols:
+		var p: Dictionary = c.get("pic", {})
+		if p.is_empty() or not Set.runs().has(str(p.run)):
+			continue
+		var n := maxi(1, (Set.runs()[str(p.run)][2] as Array).size())
+		var k := int(p.k)
+		for i in n:
+			if not used.has("%s#%d" % [p.run, k]):
+				break
+			k = (k - 1 + n) % n
+		used["%s#%d" % [p.run, k]] = 1
+		c["pic"] = {"run": p.run, "k": k}

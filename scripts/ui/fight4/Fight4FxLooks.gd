@@ -149,31 +149,26 @@ static func rnd(i: int, k: int) -> float:   # the same picture every time (still
 
 
 # ---- the looks (fx.js LOOK) ----
-func _look_star(m: Dictionary, col: Color) -> void:   # CRITICAL: a white flash and a soft burst behind the struck head
+func _look_star(m: Dictionary, col: Color) -> void:   # CRITICAL: a white flash and crisp strike lines behind the struck head
 	_flash(Color.WHITE, 0.0, 0.4, 0.6)
-	# HUDC3 (owner S562 "nothing near the fighters"; HUDC2's stills showed a red ring framing the struck head and rays over both
-	# men): no rays, no ring - only the soft white-blue glow behind the head, mostly hidden by it, 0.3 s
-	# S596 (main session): no impact star - it sat on both faces and hid the punch landing (owner: nothing on or near the
-	# fighters); the word is on the lead tab. HUDC2 (critic 1 item 5: "replace the scattered orange squares with C's
-	# white-blue burst at the glove contact"): a white flash with the thrower's colour rim where his glove meets the other's
-	# head (behind the men, ~220 px on the stage), 0.3 s - no confetti.
+	# HUDC3 / S596 (owner S562 "nothing near the fighters"): no rays over the men, no impact star on the faces. HUDC5 (his 4 Dec
+	# "stop using this annoying glow remove it from everywhere and use better effect"): the soft radial burst is gone - the crit is
+	# 6 short hard strike lines in white over a dark under-stroke where his glove meets the other's head, behind the men (the fx
+	# layer is under them), in 0.08 s, held 0.15 s, gone in 0.2 s; the ring shakes (M.crit.shake).
 	var k := int(m.get("k", -1))
 	var at := C + Vector2((HEAD_DX if k == 0 else -HEAD_DX) if k >= 0 else 0.0, HEAD_Y - C.y)
-	var core_t := _grad_tex([[0.0, Color(1, 1, 1, 1.0)], [0.35, Color(0.85, 0.93, 1.0, 0.95)], [0.7, Color(col, 0.55)], [1.0, Color(col, 0.0)]], true, 128, 128)
-	core_t.fill_from = Vector2(0.5, 0.5)
-	core_t.fill_to = Vector2(1.0, 0.5)
 	var hit := _node(at)
-	var glow := TextureRect.new()
-	glow.texture = core_t
-	glow.size = Vector2(120, 120)   # HUDC3: smaller - it stays behind the struck head
-	glow.position = -glow.size * 0.5
-	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hit.add_child(glow)
-	hit.scale = Vector2(0.3, 0.3)
+	for i in 6:
+		var a := (0.0 if k == 0 else (PI if k == 1 else -PI * 0.5)) + (i - 2.5) * 0.42   # fanned away from the thrower
+		var d := Vector2(cos(a), sin(a))
+		var p := PackedVector2Array([d * 46.0, d * 92.0])
+		_line(hit, p, Color(0.04, 0.05, 0.09, 0.9), 11.0)
+		_line(hit, p, Color.WHITE, 5.0)
+	hit.scale = Vector2(0.5, 0.5)
 	var th := _tw(hit)
-	th.tween_property(hit, "scale", Vector2.ONE, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	th.tween_interval(0.18)
-	th.tween_property(hit, "modulate:a", 0.0, 0.35)
+	th.tween_property(hit, "scale", Vector2.ONE, 0.08).set_ease(Tween.EASE_OUT)
+	th.tween_interval(0.15)
+	th.tween_property(hit, "modulate:a", 0.0, 0.2)
 
 
 func _look_drop(m: Dictionary, col: Color) -> void:   # DOWN: the floor answers - a shock ring, dust, the quake
@@ -187,13 +182,10 @@ func _look_drop(m: Dictionary, col: Color) -> void:   # DOWN: the floor answers 
 		wave.points = _ellipse(35.0 + v * 1000.0, 8.0 + v * 56.0)
 		wave.modulate.a = 1.0 - v
 	tw.tween_method(grow, 0.0, 1.0, 0.85).set_ease(Tween.EASE_OUT)
-	var puff := _grad_tex([[0.0, Color(0.84, 0.86, 0.92, 0.9)], [1.0, Color(0.84, 0.86, 0.92, 0.0)]], true, 64, 64)
-	puff.fill_from = Vector2(0.5, 0.5)
-	puff.fill_to = Vector2(1.0, 0.5)
-	for i in 12:
+	for i in 12:   # HUDC5 (no glow, his 4 Dec): the dust is hard-edged grey puffs, not soft radial blurs
 		var s: float = 50.0 + round(rnd(i, 1) * 60.0)
-		var d := _tex_rect(puff, Rect2(Vector2(960 - s / 2, FLOOR - s / 2), Vector2(s, s)))
-		d.pivot_offset = Vector2(s, s) / 2
+		var d := _node(Vector2(960, FLOOR))
+		_poly(d, _ellipse(s * 0.5, s * 0.32, 20), Color(0.84, 0.86, 0.92, 0.8))
 		d.scale = Vector2(0.3, 0.3)
 		d.modulate.a = 0.0
 		var dl := 0.37 + rnd(i, 3) * 0.12
@@ -328,55 +320,60 @@ func _look_lock(m: Dictionary, col: Color) -> void:   # HE IS OPEN: a sight clos
 
 
 ## HUDC1-3 (his mark ops/Feedback/2026-12-03-06 on the chevrons: "can the arrows be replaced with like a punch thrown to the
-## direction ? it looks cheap effects"). HUDC4 (critic 3 item 7: HUDC3's thrown glove "floating above the top rope ... still reads
-## as a sticker"): THE LEAD IS A LOW SMEAR - a blur-streak in the leader's colour shoots from his side toward the other man along
-## the canvas BELOW THE KNEES (stage y 760-800), behind the men, 0.4 s, then gone in 0.12 s. No icon, nothing above the ropes,
-## nothing on a man. The web page (proto/twohands/fx.js, look 'chev') uses the same stage numbers: SMEAR_Y 780, from x 960 -/+ 430
-## to 960 +/- 380, a tail up to 420 px, 26 px thick (glow 64 px at 35 %), 0.4 s ease-out, fade 0.12 s.
-const HEAD_Y := 188.0          # the heads on the ring picture (ring px), at the guard (the crit glow)
+## direction ? it looks cheap effects"). HUDC4 put a low smear on the canvas; critic 4 (docs/hudc4/exe_critic4_review.md item 4):
+## "it reads as a floor reflection or a skid mark ... replace the floor streak with the leader's glove thrust". HUDC5: THE LEAD IS
+## A PUNCH THROWN - a hard-edged motion trail in the leader's colour at SHOULDER height, from behind his back through his lead
+## glove toward the other man, 0.3 s, gone in 0.1 s; drawn BEHIND both men (the fx layer is under them), so it shows behind his
+## back and in the gap between the men. Then his rim (Fight4LeadRim) stays while he leads. No blur, no glow (his 4 Dec), no
+## icon, nothing over a man. The web page (proto/twohands/fx.js, look 'chev') uses the same stage numbers: LEAD_Y 425, the head
+## from x 960 -/+ 440 to 960 +/- 40, a tail up to 360 px, 20 px thick with a 6 px white core and two 3 px speed lines 17 px
+## above and below, 0.3 s ease-out, fade 0.1 s.
+const HEAD_Y := 188.0          # the heads on the ring picture (ring px), at the guard (the crit strike lines)
 const HEAD_DX := 78.0          # each head from the middle
-const SMEAR_Y := 780.0         # stage px: the canvas below the men's knees (their boots stand at ~785)
-const SMEAR_FROM := 430.0      # stage px from the middle, the leader's side
-const SMEAR_TO := 380.0        # stage px from the middle, the other side
-const SMEAR_TAIL := 420.0      # the longest tail, stage px
-const SMEAR_H := 26.0
-const SMEAR_S := 0.4
+const LEAD_Y := 425.0          # stage px: the men's shoulders (the gloves at guard stand at ~380-450)
+const LEAD_FROM := 440.0       # stage px from the middle on the leader's side: behind his back
+const LEAD_TO := 40.0          # stage px past the middle: into the gap, at the other man
+const LEAD_TAIL := 360.0       # the longest tail, stage px
+const LEAD_H := 20.0
+const LEAD_S := 0.3
+const LEAD_OUT := 0.1
+const LEAD_LINE := 17.0        # the speed lines, above and below the trail
 
 
-## the head of the smear at t (0..1), stage px
-static func smear_head(dir: float, t: float) -> Vector2:
-	return Vector2(960.0 + lerpf(-SMEAR_FROM, SMEAR_TO, t) * dir, SMEAR_Y)
+## the head of the trail at t (0..1), stage px
+static func lead_head(dir: float, t: float) -> Vector2:
+	return Vector2(960.0 + lerpf(-LEAD_FROM, LEAD_TO, t) * dir, LEAD_Y)
 
 
-## a comet: bright at the head, nothing at the tail (vertex colours), h thick at the head
+## a comet: full colour at the nose, nothing at the tail (vertex colours, hard edges), h thick at the head
 static func _comet(head: Vector2, tail: float, h: float, dir: float, col: Color) -> Array:
 	var tl := head - Vector2(tail * dir, 0.0)
 	var nose := head + Vector2(h * 0.6 * dir, 0.0)
 	var pts := PackedVector2Array([tl, head + Vector2(0, -h * 0.5), nose, head + Vector2(0, h * 0.5)])
-	var cols := PackedColorArray([Color(col, 0.0), col, Color(col, col.a * 0.6), col])
+	var cols := PackedColorArray([Color(col, 0.0), col, col, col])
 	return [pts, cols]
 
 
 func _look_thrust(m: Dictionary, col: Color) -> void:
 	var dir := float(m.dir)
 	var st := _stage()
-	st.name = "LeadSmear"
-	var layers: Array = []   # [polygon, thickness, colour]: the soft glow, the body, the white-hot core
-	for spec in [[SMEAR_H * 2.5, Color(col, 0.35)], [SMEAR_H, Color(col.lightened(0.15), 0.95)], [SMEAR_H * 0.28, Color(1, 1, 1, 0.85)]]:
+	st.name = "LeadThrust"
+	var layers: Array = []   # [polygon, thickness, colour, y offset, tail share, lag px]: the trail, its white core, two speed lines
+	for spec in [[LEAD_H, col, 0.0, 1.0, 0.0], [LEAD_H * 0.3, Color(1, 1, 1, 0.95), 0.0, 0.7, 4.0], [3.0, col.lightened(0.35), -LEAD_LINE, 0.55, 46.0], [3.0, col.lightened(0.35), LEAD_LINE, 0.55, 46.0]]:
 		var p := Polygon2D.new()
 		st.add_child(p)
-		layers.append([p, float(spec[0]), spec[1]])
+		layers.append([p] + spec)
 	var go := func(t: float) -> void:
-		var head := smear_head(dir, t)
-		var tail := SMEAR_TAIL * clampf(t * 2.2, 0.15, 1.0)
+		var head := lead_head(dir, t)
+		var tail := LEAD_TAIL * clampf(t * 2.0, 0.2, 1.0)
 		for l in layers:
-			var c: Array = _comet(head, tail * (0.8 if float(l[1]) < SMEAR_H else 1.0), float(l[1]), dir, l[2])
+			var c: Array = _comet(head + Vector2(-float(l[5]) * dir, float(l[3])), tail * float(l[4]), float(l[1]), dir, l[2])
 			(l[0] as Polygon2D).polygon = c[0]
 			(l[0] as Polygon2D).vertex_colors = c[1]
 	go.call(0.0)
 	var tw := _tw(st)
-	tw.tween_method(go, 0.0, 1.0, SMEAR_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tw.tween_property(st, "modulate:a", 0.0, 0.12)
+	tw.tween_method(go, 0.0, 1.0, LEAD_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(st, "modulate:a", 0.0, LEAD_OUT)
 
 
 func _look_card(m: Dictionary, col: Color) -> void:   # the referee: his card comes up, tape closes the fight

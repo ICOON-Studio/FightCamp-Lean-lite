@@ -13,6 +13,7 @@ const Set := preload("res://scripts/ui/fight4/Fight4Set.gd")
 
 var ring
 var last_step := {}   # EXCHFLOW2: the last picture drawn as a plan step {blue, red, pos, hit?} (Tail.carry_in)
+var last_file := ""   # HUDC5: the last pair picture scene() drew ("" after a plan / layers / the walk home)
 
 
 func _init(r) -> void:
@@ -47,8 +48,12 @@ func scene(list: Array, cin: bool, cout: bool) -> void:
 		var C: Array = []
 		if a0 == 1:
 			C = await _carried(r, a0, n, slide)
+			if C.is_empty():
+				a0 = match_in(last_file, r, n)
+		last_file = ""
 		for i in (range(a0, n) if C.is_empty() else []):
 			ring.show_frame(r, i, slide.call(i))
+			last_file = Set.dir() + str(Set.frames(r)[i])
 			if i == int(Set.runs()[r][1]):
 				ring._cue()
 			await ring._wait(maxf(60.0, (float(offs[i + 1]) - float(offs[i])) * sp) if sp > 0.0 and i + 1 < n else 75.0)
@@ -93,6 +98,25 @@ func _carried(r: String, a: int, n: int, slide: Callable) -> Array:
 	return S
 
 
+## HUDC5 (TASK_HUDC5 item 11, SHARPMEN1's trace: a 59 px cut men / 57 px women at red_body_hook_missed_r1 ->
+## red_rear_hook_landed_r1, over the 50 px bar): the next punch of a combination starts on the wind-up frame (1 .. contact - 1)
+## NEAREST the pair picture on screen (both men compared, Tail.mask / diff), not always on frame 1
+static func match_in(prev: String, r: String, n: int) -> int:
+	var fs: Array = Set.frames(r)
+	var contact := int(Set.runs()[r][1]) if Set.runs().has(r) else -1
+	if prev == "" or fs.size() < 3 or contact < 2:
+		return 1
+	var best := 1
+	var bd := 1 << 30
+	var a := Tail.mask(prev, true)
+	for k in range(1, mini(mini(n, fs.size()) - 1, contact)):
+		var dk := Tail.diff(a, Tail.mask(Set.dir() + str(fs[k]), true))
+		if dk < bd:
+			bd = dk
+			best = k
+	return best
+
+
 ## the walk home after the exchange's last picture (was: the last picture held 380 ms, then the guard in one frame)
 func home(last: Dictionary) -> void:
 	var T: Array = Tail.steps(last, ring.dist) if not last.is_empty() else []
@@ -129,6 +153,7 @@ func plan(P: Dictionary, top: String, follow: bool, cin: bool, cout: bool) -> vo
 		ring.flush_cues()
 		return
 	ring._front(top)
+	last_file = ""
 	var S: Array = P.steps.filter(func(s): return not s.has("tail"))
 	if cin and S.size() > 2 and str(S[0].blue.file).ends_with("_0.webp") and str(S[0].red.file).ends_with("_0.webp"):
 		S = S.slice(1)

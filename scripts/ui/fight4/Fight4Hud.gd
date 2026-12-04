@@ -48,6 +48,7 @@ var who := ["YOU", "HIM"]          # HUDC2: how the screen names each side (YOU 
 var _hb: Array = [[-1, -1], [-1, -1]]   # HUDC2: head, body last shown per side, and what this exchange took of each
 var _tk: Array = [[0, 0], [0, 0]]
 var so_far_lbl: Label              # HUDC4: Fight4Bottom's "so far" line while an exchange plays (kept current here)
+var phase := ""                    # HUDC5: the screen's state (Fight4Bottom.redraw) - the corner's ribbon
 
 
 func build() -> void:
@@ -136,6 +137,8 @@ func _bug(G: Dictionary, V: Dictionary) -> void:
 	if G.over:   # S596: the end screen says who won, not whose lead it was
 		tab_txt = "DRAW" if G.winner < 0 else preload("res://scripts/ui/fight4/Fight4Watch.gd").win_word(G, int(G.winner))
 		tab_col = Kit.GOLD if G.winner < 0 else (Kit.ME if G.winner == 0 else Kit.HIM)
+	elif phase == "corner":   # HUDC5 (critic 4 item 5): between rounds the lead banner gives way to where we are
+		tab_txt = "CORNER - ROUND %s NEXT" % D.num(G.round); tab_col = Kit.GOLD
 	var tab := Kit.slab(bug, Rect2(808, 136, 304, 42), tab_col)
 	tab.name = "Lead"
 	flash = Kit.put(tab, tab_txt, 34, Kit.INK if tab_col == Kit.GOLD else Color.WHITE, Rect2(0, 0, 304, 42), HORIZONTAL_ALIGNMENT_CENTER, "arcade")
@@ -174,11 +177,9 @@ func crit_word(k: int) -> String:
 	return Kit.say("YOUR CRIT" if str(who[k]) == "YOU" else str(who[k]) + "'S CRIT")
 
 
-## HUDC2 (item 1, the C mock's frame b "2 HITS -19 HEAD"; his S597 mark on the web narrator: "appear on either side depending
-## on the action"): after an exchange, each man who landed gets his replay words big and slanted on HIS side of the ring -
-## "IRON LANDS" small, "2 HITS" big in his colour, "-12 HEAD  -7 BODY" white. Never over a fighter (S562: the men stand in
-## REPLAY_KEEP_OUT), behind nothing - the words sit on the ring picture's crowd and posts. Item 2 (NARRATE2 item 3): the lead
-## ribbon says what comes next in plain words, "NEXT: YOU ATTACK" / "NEXT: IRON ATTACKS". Cleared when the next state comes.
+## HUDC2 (item 1, frame b "2 HITS -19 HEAD"; his S597 "appear on either side"): after an exchange each man who landed gets his
+## replay words big and slanted on HIS side, never over a fighter (REPLAY_KEEP_OUT); the ribbon says what comes next, "NEXT: YOUR
+## LEAD" / "NEXT: IRON LEADS" (HUDC5: LEADS, never ATTACKS). Cleared by the next state.
 const REPLAY_W := 500.0
 const REPLAY_Y := 286.0
 const REPLAY_KEEP_OUT := Rect2(640, 250, 640, 560)
@@ -193,7 +194,7 @@ func replay(scr) -> void:
 	var G: Dictionary = scr.G
 	if not G.over and flash != null:
 		var nk := int(scr.V.lead)
-		var nw := "NEXT: YOU ATTACK" if str(who[nk]) == "YOU" else "NEXT: %s ATTACKS" % str(who[nk])
+		var nw := "NEXT: YOUR LEAD" if str(who[nk]) == "YOU" else "NEXT: %s LEADS" % str(who[nk])
 		flash.text = Kit.say(nw)
 		var tab: Control = flash.get_parent()
 		tab.add_theme_stylebox_override("panel", Kit.slab_style(Kit.ME if nk == 0 else Kit.HIM))
@@ -247,8 +248,8 @@ func replay(scr) -> void:
 		back.texture = gt
 		back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		back.stretch_mode = TextureRect.STRETCH_SCALE
-		back.size = Vector2(REPLAY_W + 60.0, 226)
-		back.position = Vector2(-20.0 if right else -50.0, -4)
+		back.size = Vector2(REPLAY_W + (60.0 if right else 46.0), 226)
+		back.position = Vector2(-20.0 if right else -36.0, -4)   # HUDC5 item 10: from the screen's edge (x 0), never past it
 		back.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		box.add_child(back)
 		var cr: Array = Call.rows(str(who[k]), names, int(took[0]), int(took[1]), crit)   # S597 owner: "like a speaker would say it"
@@ -447,7 +448,7 @@ func _chip(text: String, bg: Color, ink: Color, tip: String, under: String = "")
 	pc.add_theme_stylebox_override("panel", st)
 	pc.set_meta("bg", bg)
 	Kit.help(pc, tip)
-	var l := Kit.label(text, 14, ink, "slant")
+	var l := Kit.label(text, 22, ink, "arcade")   # HUDC5 (critic 4 item 6): the tags in the plates' bold italic, 22 px
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	if under == "":
 		pc.add_child(l)

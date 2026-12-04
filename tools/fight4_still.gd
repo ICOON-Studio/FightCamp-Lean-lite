@@ -17,6 +17,8 @@ const Ring := preload("res://scripts/ui/fight4/Fight4Ring.gd")
 const Lay := preload("res://scripts/ui/fight4/Fight4Layers.gd")
 
 var out_dir := "user://fight4_stills"
+var args_clip := false   # HUDC5: "clip" after the out dir - the lead clips too
+var bounds_bad := 0
 var scr
 var got := {}
 
@@ -34,6 +36,7 @@ func _initialize() -> void:
 	for i in 3:
 		await process_frame
 	print("FIGHT4_STILL window ", DisplayServer.window_get_size())
+	args_clip = args.has("clip")
 	if args.size() > 1 and args[1] == "film":   # run with --write-movie <file.avi> --fixed-fps 24: the exchange film only
 		await _film(false)
 		quit(0)
@@ -44,6 +47,7 @@ func _initialize() -> void:
 		await _bout(seed)
 	await _extras()
 	print("FIGHT4_STILL saved=%d %s" % [got.size(), ",".join(got.keys())])
+	print("FIGHT4_STILL bounds_bad=%d" % bounds_bad)
 	quit(0 if got.size() >= 8 else 1)
 
 
@@ -74,6 +78,8 @@ func _bout(seed: int) -> void:
 						h.calc()
 				if not got.has("a") and h.st.combo.size() >= 2 and scr.EX.size() > 2:
 					await _shot("a", "fight4_a_lead")
+				if args_clip and not got.has("clip_me"):
+					await _clip("leadme", "clip_me")
 				if not got.has("l") and h.st.combo.size() >= 2 and scr.exchanges >= 14:
 					await _shot("l", "fight4_l_panels_lead")
 					if DisplayServer.get_name() != "headless":
@@ -94,6 +100,10 @@ func _bout(seed: int) -> void:
 				answers += 1
 				if not got.has("b") and answers >= 2:
 					await _shot("b", "fight4_b_answer")
+				if not got.has("f_leadhe"):   # HUDC5 (critic 4 item 1): his lead shot where he leads - the defence hand under it
+					await _lead_moment("leadhe", "f_leadhe", 0.15)
+				if args_clip and not got.has("clip_he"):
+					await _clip("leadhe", "clip_he")
 				if not got.has("k") and scr.exchanges >= 10:
 					await _shot("k", "fight4_k_panels_answer")
 				var A: Array = C.answers(scr.G)
@@ -158,6 +168,63 @@ func _shot(key: String, name: String) -> void:
 	img.save_png(path)
 	got[key] = path
 	print("FIGHT4_STILL ", path, " ", img.get_size())
+	_bounds(name)
+
+
+## HUDC5 (TASK_HUDC5 item 10): every visible Control of the screen inside the window (what is SEEN of it: cut by any clipping
+## parent) - one BOUNDS line each that is not, as tools/jump_snapshot.gd prints
+func _bounds(name: String) -> void:
+	if scr == null or not is_instance_valid(scr):
+		return
+	var frame := Rect2(Vector2.ZERO, root.get_visible_rect().size)
+	for n in scr.find_children("*", "Control", true, false):
+		var c: Control = n
+		if not c.is_visible_in_tree() or c.size == Vector2.ZERO:
+			continue
+		var r := c.get_global_rect()
+		var p := c.get_parent()
+		while p != null and p != scr.get_parent():
+			if p is Control and (p as Control).clip_contents:
+				r = r.intersection((p as Control).get_global_rect())
+			p = p.get_parent()
+		if r.has_area() and not frame.grow(0.5).encloses(r):
+			bounds_bad += 1
+			print("BOUNDS %s %s ends at x %.0f y %.0f" % [name, c.get_path(), r.end.x, r.end.y])
+
+
+## HUDC5: a lead moment in the state it belongs to, frozen at t, the HUD redrawn after
+func _lead_moment(kind: String, key: String, t: float) -> void:
+	var pace: float = scr.show.fx.pace
+	scr.show.fx.pace = 1.0   # the bout runs fast (beat_s 0.004): the moment is drawn at the game's pace
+	scr.show.fx.moment(kind, {"keep": true})
+	scr.show.fx.freeze(t)
+	await _shot(key, "fight4_" + key)
+	scr.show.fx.clear()
+	scr.show.fx.pace = pace
+	scr.hud.refresh(scr)
+
+
+## HUDC5: the lead as a short film - the moment replayed and frozen every 50 ms from 0 to 0.45 s (frames to clip_*/), then 3
+## frames of the rim alone
+func _clip(kind: String, key: String) -> void:
+	var dir := out_dir.path_join(key)
+	DirAccess.make_dir_recursive_absolute(dir)
+	var i := 0
+	var pace: float = scr.show.fx.pace
+	scr.show.fx.pace = 1.0
+	for t in [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.6, 0.8]:
+		scr.show.fx.moment(kind, {"keep": t < 0.42})
+		scr.show.fx.freeze(t)
+		for w in 2:
+			await process_frame
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png(dir.path_join("f_%02d.png" % i))
+		i += 1
+		scr.show.fx.clear()
+	scr.show.fx.pace = pace
+	scr.hud.refresh(scr)
+	got[key] = dir
+	print("FIGHT4_STILL clip ", dir, " frames=", i)
 
 
 ## a screen at its first lead with the ring drawing at the game's pace, for the set-up stills
@@ -198,13 +265,17 @@ func _extras() -> void:
 	await _shot("p", "fight4_p_crit_slab")
 	fx.clear()
 	# (f) every moment at its peak, over the guard at Mid
-	var peak := {"crit": 0.3, "kd": 0.55, "missed": 0.45, "broken": 0.45, "hurt": 0.35, "open": 0.6, "leadme": 0.25, "leadhe": 0.25, "warn": 0.7, "point": 0.75, "feint": 0.4}
+	# HUDC5: leadme at the trail's middle (0.15 s of 0.3); leadhe is shot in his lead (the bout above); after each moment the
+	# HUD is redrawn from the state, so a moment's ribbon word never stays on the next still (critic 4: f_feint said HIS LEAD)
+	var peak := {"crit": 0.15, "kd": 0.55, "missed": 0.45, "broken": 0.45, "hurt": 0.35, "open": 0.6, "leadme": 0.15, "warn": 0.7, "point": 0.75, "feint": 0.4}
 	for kind in peak:
 		ring.idle(2)
 		fx.moment(kind, {"keep": true})
 		fx.freeze(peak[kind])
 		await _shot("f_" + kind, "fight4_f_" + kind)
 		fx.clear()
+		scr.hud.refresh(scr)
+		scr.redraw()
 	# (h) a slip of his jab at Mid, at the contact (the answer scene)
 	var P: Dictionary = Lay.answer_plan({"side": "red", "run": Ring.run_for("red", "jab", "landed", 2)}, {"side": "blue", "ans": "slip"}, 2, {})
 	if not P.has("miss"):

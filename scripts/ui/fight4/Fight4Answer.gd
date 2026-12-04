@@ -211,21 +211,41 @@ func draw_corner(left: Control, hand: Control) -> void:
 	Kit.put(left, "YOUR CORNER", 22, Kit.ME, Rect2(12, 0, 440, 30))
 	Kit.put(left, "One thing before round %s." % D.num(G.round), 16, Kit.CAP, Rect2(12, 30, 440, 22), HORIZONTAL_ALIGNMENT_LEFT, "semi")
 	Kit.put(left, "ROUND %s" % D.num(G.round - 1), 16, Kit.TXT, Rect2(12, 64, 440, 24))
-	Kit.wrap_text(left, "You landed: " + _landed(G.rlPrev[0]), 16, Kit.CAP, Rect2(12, 92, 440, 60))
-	Kit.wrap_text(left, "%s landed: %s" % [G.f[1].n, _landed(G.rlPrev[1])], 16, Kit.CAP, Rect2(12, 156, 440, 60))
+	# HUDC5 (critic 4 item 9: "one line a man ... no lone wrapped numbers"): each man's round on ONE line, the rest on the hover
+	_one_line(left, "You landed: ", G.rlPrev[0], 96)
+	_one_line(left, "%s landed: " % G.f[1].n, G.rlPrev[1], 124)
 	Kit.outline(Kit.put(hand, "YOUR CORNER - ONE CLICK", 16, Kit.GOLD, Rect2(0, 0, 1400, 22), HORIZONTAL_ALIGNMENT_LEFT, "bold"))
 	var cards: Array = []
-	for p in [["legs", "LEGS", "Catch a breath", "stamina", Kit.GRN, "you have %s of %s" % [D.num(f.st), D.num(f.stMax)]],
-			["body", "BODY", "Rub the ribs", "body", Kit.ME, ("and +%s stamina an exchange next round" % D.num(T.cornerBreath)) if T.cornerBreath else "you have %s of %s" % [D.num(f.body), D.num(f.bodyMax)]],
-			["cut", "HEAD", "Ice and towel", "head", Kit.GOLD, "you have %s of %s" % [D.num(f.head), D.num(f.headMax)]]]:
+	for p in [["legs", "LEGS", "Catch a breath", "stamina", Kit.GRN, "stamina %s of %s" % [D.num(f.st), D.num(f.stMax)]],
+			["body", "BODY", "Rub the ribs", "body", Kit.ME, ("body, +%s stamina an exchange next round" % D.num(T.cornerBreath)) if T.cornerBreath else "body %s of %s" % [D.num(f.body), D.num(f.bodyMax)]],
+			["cut", "HEAD", "Ice and towel", "head", Kit.GOLD, "head %s of %s" % [D.num(f.head), D.num(f.headMax)]]]:
 		var g = K.corner_gives(T, f, p[0])
 		var none: bool = float(g) <= 0.0   # HUDC3 (critic 2 item 9): a "+0" choice is greyed and says why
-		cards.append({"art": "takeit", "name": p[2], "kind": p[1], "kind_col": p[4], "big": "+%s %s" % [D.num(g), p[3]], "big_col": Kit.OFF_INK if none else p[4], "small": "you are full - nothing to gain" if none else p[5],
+		cards.append({"art": "takeit", "name": p[2], "kind": p[1], "kind_col": p[4], "big": "+%s" % D.num(g),   # HUDC5: "+0 STA..." cut "big_col": Kit.OFF_INK if none else p[4], "small": "you are full - nothing to gain" if none else p[5],
 			"line": "", "off": none, "cb": scr.corner_done.bind(p[0]), "tip": ("# %s\nNOTHING TO GAIN|you are full|dim\nNOW|%s" % [p[2], p[5]]) if none else ("# %s\nGIVES|+%s %s|grn\nNOW|%s" % [p[2], D.num(g), p[3], p[5]])})
 	scr.lay_cards(hand, cards)
 	for i in cards.size():
 		if cards[i].off and hand.has_node("Card%d" % i):
 			(hand.get_node("Card%d" % i) as Control).modulate = Color(0.62, 0.62, 0.66, 0.75)
+
+
+## one man's round on one line at 16 px (14 at least): the punches by count, a crit marked; what does not fit goes to "+N more"
+## and the whole list is on the line's hover
+func _one_line(left: Control, pre: String, list: Array, y: float) -> void:
+	var items: Array = _landed(list).split(", ")
+	var font: Font = Kit.font_of("semi")
+	var txt := pre + ", ".join(items)
+	var sz := 16
+	while sz > 14 and font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x > 424.0:
+		sz -= 1
+	var n := items.size()
+	while n > 1 and font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x > 424.0:
+		n -= 1
+		txt = pre + ", ".join(items.slice(0, n)) + " +%d more" % (items.size() - n)
+	var l := Kit.put(left, txt, sz, Kit.CAP, Rect2(12, y, 428, 24), HORIZONTAL_ALIGNMENT_LEFT, "semi")
+	l.mouse_filter = Control.MOUSE_FILTER_PASS
+	Kit.help(l, "# %s
+%s" % [pre.trim_suffix(": "), _landed(list)], "up")
 
 
 func _landed(list: Array) -> String:
@@ -242,5 +262,5 @@ func _landed(list: Array) -> String:
 	order.sort_custom(func(a, b): return c[a][0] > c[b][0])
 	var t: Array = []
 	for id in order:
-		t.append("%s %d%s" % [D.CARDS[id].n, c[id][0], (" (%d crit)" % c[id][1]) if c[id][1] else ""])
+		t.append("%s%s%s" % [D.CARDS[id].n, (" x%d" % c[id][0]) if c[id][0] > 1 else "", (" (crit)" if c[id][1] == 1 else " (%d crit)" % c[id][1]) if c[id][1] else ""])
 	return ", ".join(t) if t.size() else "nothing clean"

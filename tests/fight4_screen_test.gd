@@ -1,11 +1,8 @@
 extends SceneTree
-## GODOTFIGHT1B (S596): the fight screen plays a whole bout headless. A scripted player picks through the SAME functions the
-## buttons call (the first legal lead - or a breath -, the first answer that is open, the first reaction, the first corner,
-## CONTINUE), from the pick to the end screen. Then every Control on screen must lie inside 1920x1080 (BOUNDS lines).
-## Prints FIGHT4_SCREEN failures=N exchanges=E rounds=R and quits 1 on a failure. GODOTFIGHT2: RUNS missing=N (every run a
-## beat asked for has all its frames on disk; N must be 0). GODOTFIGHT3: SOUNDS played=N missing=0 (every sound id it asks for
-## has a kept file), PANELS ringside=<lines> habits=<updates>, BOUNDS at his 1920x945 window, and the same seed with the
-## sound off plays the same bout (SOUND_OFF). WOMENART1: the same bout with the women's set (RUNS women, SET women lines).
+## GODOTFIGHT1B (S596): the fight screen plays a whole bout headless; a scripted player picks through the SAME functions the
+## buttons call, from the pick to the end screen; every Control inside 1920x1080 (BOUNDS). FIGHT4_SCREEN failures=N exchanges=E
+## rounds=R, quits 1 on a failure. RUNS missing=0, SOUNDS missing=0, PANELS, BOUNDS at his 1920x945 window, SOUND_OFF (the same
+## seed, sound off, the same bout), WOMENART1 (RUNS women, SET women), HUDC2-5 lines (the look C rounds' checks).
 ##   Godot --headless --audio-driver Dummy --path . --script res://tests/fight4_screen_test.gd
 
 const SCENE := "res://scenes/fight4/Fight4.tscn"
@@ -62,7 +59,6 @@ func _initialize() -> void:
 	for m in scr.bot_ms:
 		mx = maxi(mx, m)
 	print("FIGHT4_SCREEN bot decisions=%d worst_ms=%d winner=%d how=%s" % [scr.bot_ms.size(), mx, scr.G.winner, scr.G.how])
-	# BACK frees it
 	var fight_again: Node = scr.over_layer.find_child("FightAgain", true, false)
 	if fight_again == null:
 		_fail("no FIGHT AGAIN button")
@@ -176,14 +172,14 @@ func _bout(sound_on: bool) -> Dictionary:
 	var answers := 0
 	var late := false
 	var t_start := Time.get_ticks_msec()
-	# S596: a bot decision takes ~0.3 s = 20,000+ headless frames (500 frames run in 5 ms); frames spent while the bot
-	# thinks do not count toward the cap - a wall clock (10 min) stops a bot that truly never returns.
+	# S596: frames spent while the bot thinks (~0.3 s = 20,000+ headless frames) do not count; a 10 min wall clock stops it
 	while scr.state != "end" and steps < 4000 and Time.get_ticks_msec() - t_start < 600000:
 		if scr.state != "think":
 			steps += 1
 		await process_frame
 		var st: String = scr.state
 		seen_states[st] = 1
+		preload("res://tests/fight4_hudc5_check.gd").gate(self, scr)   # HUDC5: critic 4's list, read on every frame
 		match st:
 			"lead":
 				_bounds_once("lead")
@@ -443,6 +439,7 @@ func _done(ex: int, rounds: int) -> void:
 	if preload("res://tests/fight4_hudc4_check.gd").smear() != "":
 		_fail("HUDC4 lead smear off the canvas band")
 	print(preload("res://tests/fight4_hudc4_check.gd").line())
+	print(preload("res://tests/fight4_hudc5_check.gd").line())
 	print(preload("res://tests/fight4_booth_check.gd").line())
 	print("FIGHT4_SCREEN failures=%d exchanges=%d rounds=%d" % [failures, ex, rounds])
 	if failures and not is_instance_valid(scr):
@@ -462,8 +459,7 @@ func _life_check() -> void:
 		_fail(why)
 
 
-## HUDC2 (S597): after an exchange the replay words stand on the thrower's side, clear of the men and inside the screen; the
-## ribbon says what comes next ("NEXT: YOU ATTACK" / "NEXT: IRON ATTACKS"); the step moves are real buttons
+## HUDC2 (S597): after an exchange the replay words on the thrower's side, the ribbon "NEXT: ..." (HUDC5: LEADS), step buttons
 var _h2 := {"rep": 0, "rep_bad": 0, "next": 0, "next_bad": 0, "steps": 0}
 
 
