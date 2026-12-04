@@ -1,0 +1,37 @@
+// RTMIX1 - every number of the real-time mix in one table (first guesses; the probe tunes them).
+// Spec: ops/research/REALTIME_FIGHT_RULES_S599.md section 8.
+export const D = {
+  tick: 0.05, roundLen: 75, rounds: 3, breakLen: 1.5,
+  hp: { head: 240, body: 220, bodyTop: 1 / 3 },
+  stam: { max: 100, refillLong: 8, refillIn: 5, topFloor: 70, breakStam: 30, breakTop: 25, tiredAt: 25,
+    tiredSlow: 1.15, afterCast: 0.5, boxBlockDrain: 2, kdTop: 15, jabReserve: 30 },
+  // band: 0 close, 1 mid, 2 long
+  stance: { press: { band: 0, jab: 1.2, refill: -2 }, hold: { band: 1, jab: 1.6, refill: 0 }, box: { band: 2, jab: 1.8, refill: 1 } },
+  stanceChange: 1.0, step: 0.57, backRoom: 3, backGain: 4,
+  jab: { dmg: 1.4, cost: 2, through: 0.25, guardOff: 0.75, bodyShare: 0.35, floor: 15 },
+  wait: 1.2,
+  punches: {
+    cross:    { key: '1', name: 'Cross',      h: 'head', wind: 1.1, cost: 10, dmg: 11, bands: [0, 1, 2], straight: true, cd: 0 },
+    bcross:   { key: '2', name: 'Body cross', h: 'body', wind: 1.1, cost: 10, dmg: 9,  bands: [0, 1, 2], straight: true, cd: 0 },
+    hook:     { key: '3', name: 'Lead hook',  h: 'head', wind: 1.3, cost: 12, dmg: 13, bands: [0, 1], cd: 0 },
+    bhook:    { key: '4', name: 'Body hook',  h: 'body', wind: 1.3, cost: 12, dmg: 11, bands: [0, 1], cd: 0 },
+    upper:    { key: '5', name: 'Uppercut',   h: 'head', wind: 1.4, cost: 13, dmg: 15, bands: [0], cd: 4 },
+    overhand: { key: '6', name: 'Overhand',   h: 'head', wind: 1.6, cost: 16, dmg: 19, bands: [0, 1], cd: 8 },
+  },
+  closeLoss: 0.3,
+  block: { off: 0.75, offLate: 0.4, basicPower: 0.2, pay: 0.65, raise: 0.15, breakOpen: 1.5 },
+  evade: { cost: 10, cd: 6, window: 0.4 },
+  feint: { cost: 5, cd: 2, until: 0.7, refund: 0.5 },
+  reveal: 0.25,
+  clinch: { perRound: 2, stam: 10, pause: 2 },
+  open: { max: 3, fade: 5, dmg: 0.10, pierce: 0.15 },
+  hurt: { dmg: 26, win: 3, dur: 3, slow: 1.2 },
+  kd: { count: 4, max: 3, back: 70, safe: 4 },
+  tally: { power: 3, late: 1, evade: 0, jab: 0, kd: 6 },
+};
+// Three opponents: never two identical fighters (numbers, home stance and habits all differ).
+export const FIGHTERS = {
+  boxer:   { name: 'Silk',  jabRate: 1.15, power: 1.0, wind: 0.9, refill: 1.05, home: 'box',   fav: ['cross', 'bcross', 'hook'] },
+  slugger: { name: 'Iron',  jabRate: 0.9,  power: 1.1, wind: 1.08, refill: 0.95, home: 'press', fav: ['overhand', 'hook', 'bhook', 'upper'] },
+  counter: { name: 'Ghost', jabRate: 1.0,  power: 1.02, wind: 1.0,  refill: 1.0,  home: 'hold',  fav: ['cross', 'hook', 'bhook'] },
+};

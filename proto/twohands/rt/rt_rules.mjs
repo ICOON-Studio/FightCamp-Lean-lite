@@ -1,0 +1,141 @@
+// RTMIX1 rules: pure, seeded, fixed tick. The fighter boxes alone (range, jabs, basic guard); inputs cast the rest.
+// inputs per fighter: { stance, cast, block:'head'|'body'|null, evade, feint, clinch }
+import { D, FIGHTERS } from './rt_data.mjs';
+
+function rnd(s) { let t = (s.seed += 0x6D2B79F5); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+function fighter(kind, side) {
+  const p = FIGHTERS[kind];
+  return { kind, side, name: p.name, p, stance: p.home, stanceT: 0, head: D.hp.head, body: D.hp.body, stam: D.stam.max, top: D.stam.max,
+    cast: null, wait: 0, cd: {}, block: null, blockSince: 0, brokenT: 0, evadeAt: -9, evadeT: 0, feintT: 0, clinchLeft: D.clinch.perRound,
+    open: 0, openT: 0, hurtT: 0, recent: [], kd: 0, jabT: 1 + side * 0.4, stepT: 0.3 + side * 0.28, back: D.backRoom, backT: 0, noRefillT: 0,
+    tally: 0, pressTime: 0, n: { cast: 0, clean: 0, blocked: 0, evaded: 0, jab: 0, jabClean: 0, feint: 0, kdGiven: 0, stanceT: { press: 0, hold: 0, box: 0 } } };
+}
+export function newGame(seed, a = 'boxer', b = 'slugger') {
+  return { seed: seed >>> 0, t: 0, round: 1, roundT: 0, phase: 'fight', phaseT: 0, band: 1, f: [fighter(a, 0), fighter(b, 1)], ev: [], over: null };
+}
+export const hurt = (s, f) => s.t < f.hurtT;
+export const blockUp = (s, f) => f.block && s.t - f.blockSince >= D.block.raise;
+export function castInfo(s, f) { // what the OTHER man may see of f's wind-up
+  if (!f.cast) return null; const el = s.t - f.cast.t0;
+  return { el, dur: f.cast.dur, left: f.cast.dur - el, known: el >= D.reveal * f.cast.dur, id: f.cast.id, h: D.punches[f.cast.id].h };
+}
+export function canCast(s, f, id) {
+  const p = D.punches[id]; if (!p) return 'none';
+  if (s.phase !== 'fight') return 'stopped'; if (f.cast) return 'busy'; if (s.t < f.wait) return 'wait';
+  if (s.t < (f.cd[id] || 0)) return 'cooldown'; if (f.stam < p.cost) return 'stamina'; if (!p.bands.includes(s.band)) return 'range';
+  return '';
+}
+function ev(s, type, who, x) { s.ev.push(Object.assign({ t: +s.t.toFixed(2), type, who }, x)); }
+function damage(s, o, h, dmg) {
+  if (h === 'head') { o.head -= dmg; o.recent.push([s.t, dmg]); }
+  else { o.body -= dmg; o.top = Math.max(D.stam.topFloor, o.top - dmg * D.hp.bodyTop); o.stam = Math.min(o.stam, o.top); }
+}
+function payBlock(s, o, cost) {
+  o.stam -= cost * D.block.pay;
+  if (o.stam <= 0) { o.stam = 0; o.block = null; o.brokenT = s.t + D.block.breakOpen; ev(s, 'guardbreak', o.side); }
+}
+function knockdown(s, f, o) {
+  o.kd++; f.tally += D.tally.kd; f.n.kdGiven++;
+  ev(s, 'knockdown', o.side, { n: o.kd });
+  if (o.kd >= D.kd.max) { s.over = { winner: f.side, how: 'stopped' }; s.phase = 'over'; return; }
+  if (o.head <= D.kd.back) o.head = D.kd.back; if (o.body <= D.kd.back) o.body = D.kd.back;
+  o.top = Math.max(D.stam.topFloor - D.stam.kdTop, o.top - D.stam.kdTop); o.stam = Math.min(o.stam, o.top);
+  for (const x of s.f) { x.cast = null; x.open = 0; x.hurtT = 0; x.recent = []; x.block = null; x.back = D.backRoom; }
+  o.safeT = s.t + D.kd.count + D.kd.safe;
+  s.band = 1; s.phase = 'count'; s.phaseT = s.t + D.kd.count;
+}
+function afterHit(s, f, o, h, power) {
+  if (s.phase !== 'fight') return;
+  if (o.head <= 0 || o.body <= 0) return knockdown(s, f, o);
+  if (h === 'head') {
+    if (power && hurt(s, o)) return knockdown(s, f, o);
+    o.recent = o.recent.filter(r => s.t - r[0] <= D.hurt.win);
+    if (!hurt(s, o) && s.t >= (o.safeT || 0) && o.recent.reduce((a, r) => a + r[1], 0) >= D.hurt.dmg) { o.hurtT = s.t + D.hurt.dur; o.recent = []; ev(s, 'hurt', o.side); }
+  }
+}
+function applyInput(s, f, o, inp) {
+  if (inp.stance && D.stance[inp.stance] && inp.stance !== f.stance && s.t >= f.stanceT) { f.stance = inp.stance; f.stanceT = s.t + D.stanceChange; ev(s, 'stance', f.side, { stance: f.stance }); }
+  const wantBlock = (!f.cast && s.t >= f.brokenT && (inp.block === 'head' || inp.block === 'body')) ? inp.block : null;
+  if (wantBlock !== f.block) { f.block = wantBlock; f.blockSince = s.t; }
+  if (inp.feint && f.cast && s.t - f.cast.t0 < D.feint.until * f.cast.dur && s.t >= f.feintT && f.stam >= D.feint.cost) {
+    const p = D.punches[f.cast.id]; f.stam += p.cost * D.feint.refund - D.feint.cost; f.feintT = s.t + D.feint.cd; f.n.feint++;
+    const fooled = blockUp(s, o) || o.evadeAt >= f.cast.t0;
+    f.cast = null; f.wait = s.t + (fooled ? 0 : 0.3);
+    if (fooled) { f.open = Math.min(D.open.max, f.open + 1); f.openT = s.t; }
+    ev(s, 'feint', f.side, { fooled });
+  }
+  if (inp.evade && !f.cast && s.t >= f.evadeT && f.stam >= D.evade.cost) { f.stam -= D.evade.cost; f.evadeT = s.t + D.evade.cd; f.evadeAt = s.t; ev(s, 'evade', f.side); }
+  if (inp.clinch && f.clinchLeft > 0 && s.band <= 1 && s.phase === 'fight') {
+    f.clinchLeft--; for (const x of s.f) { x.cast = null; x.stam = Math.min(x.top, x.stam + D.clinch.stam); x.block = null; }
+    s.band = 1; s.phase = 'clinch'; s.phaseT = s.t + D.clinch.pause; ev(s, 'clinch', f.side); return;
+  }
+  if (inp.cast && canCast(s, f, inp.cast) === '') {
+    const p = D.punches[inp.cast]; f.stam -= p.cost; f.block = null;
+    const dur = p.wind * f.p.wind * (f.stam < D.stam.tiredAt ? D.stam.tiredSlow : 1) * (hurt(s, f) ? D.hurt.slow : 1);
+    f.cast = { id: inp.cast, t0: s.t, dur }; f.n.cast++; ev(s, 'windup', f.side, { id: inp.cast, dur: +dur.toFixed(2) });
+  }
+}
+function resolve(s, f, o) {
+  const c = f.cast, p = D.punches[c.id], n = f.open; f.cast = null; f.open = 0;
+  f.wait = s.t + D.wait; f.cd[c.id] = s.t + p.cd; f.noRefillT = s.t + D.stam.afterCast;
+  let base = p.dmg * f.p.power * (1 + D.open.dmg * n) * (p.straight && s.band === 0 ? 1 - D.closeLoss : 1);
+  if (!p.bands.includes(s.band)) return ev(s, 'short', f.side, { id: c.id });
+  if (o.evadeAt >= c.t0 + (1 - D.evade.window) * c.dur) {
+    o.open = Math.min(D.open.max, o.open + 1); o.openT = s.t; o.wait = s.t; o.n.evaded++; o.tally += D.tally.evade; return ev(s, 'evaded', o.side, { id: c.id });
+  }
+  if (o.block === p.h && blockUp(s, o)) {
+    // a block raised before the punch shows what it is takes the full 75%; one raised after the reveal is LATE (40%)
+    const late = o.blockSince > c.t0 + D.reveal * c.dur + 1e-9;
+    const off = Math.max(0, (late ? D.block.offLate : D.block.off) - D.open.pierce * n); damage(s, o, p.h, base * (1 - off)); o.n.blocked++; if (late) f.tally += D.tally.late;
+    ev(s, 'blocked', o.side, { id: c.id, dmg: +(base * (1 - off)).toFixed(1), spent: n, late }); payBlock(s, o, p.cost); return afterHit(s, f, o, p.h, false);
+  }
+  if (!o.cast && !hurt(s, o) && s.t >= o.brokenT) base *= 1 - D.block.basicPower;    // his own basic guard takes a little off
+  damage(s, o, p.h, base); f.tally += D.tally.power; f.n.clean++;
+  if (p.h === 'body') { f.open = 1; f.openT = s.t; }
+  const cut = !!o.cast; if (cut) o.cast = null;
+  ev(s, 'clean', f.side, { id: c.id, dmg: +base.toFixed(1), spent: n, cut, h: p.h }); afterHit(s, f, o, p.h, true);
+}
+function autoJab(s, f, o) {
+  if (s.t < f.jabT || f.cast || f.stam < D.stam.jabReserve) return;
+  f.jabT = s.t + D.stance[f.stance].jab / f.p.jabRate; f.stam -= D.jab.cost; f.n.jab++;
+  const h = rnd(s) < D.jab.bodyShare ? 'body' : 'head'; let dmg = D.jab.dmg * f.p.power, clean = false;
+  if (o.block === h && blockUp(s, o)) { dmg *= 1 - D.block.off; payBlock(s, o, D.jab.cost); }
+  else { clean = !!o.cast || hurt(s, o) || s.t < o.brokenT || rnd(s) < D.jab.through; if (!clean) dmg *= 1 - D.jab.guardOff; }
+  dmg = Math.max(0, Math.min(dmg, (h === 'head' ? o.head : o.body) - D.jab.floor));   // his own jabs never floor a man
+  damage(s, o, h, dmg);
+  if (clean) { f.open = Math.min(D.open.max, f.open + 1); f.openT = s.t; f.tally += D.tally.jab; f.n.jabClean++; }
+  ev(s, 'jab', f.side, { h, clean }); afterHit(s, f, o, h, false);
+}
+function move(s, f, o) {
+  if (s.t < f.stepT || f.cast || hurt(s, f)) return; f.stepT = s.t + D.step;
+  const want = D.stance[f.stance].band;
+  if (s.band > want) { s.band--; f.back = Math.min(D.backRoom, f.back + 0.5); }
+  else if (s.band < want && f.back > 0) { s.band++; f.back -= 0.5; f.backT = s.t; }
+  else if (s.t - f.backT > D.backGain) { f.back = Math.min(D.backRoom, f.back + 0.5); f.backT = s.t; }
+}
+function refill(s, f) {
+  f.n.stanceT[f.stance] += D.tick; if (f.stance === 'press') f.pressTime += D.tick;
+  if (f.cast || s.t < f.noRefillT) return;
+  let r = ((s.band === 2 ? D.stam.refillLong : D.stam.refillIn) + D.stance[f.stance].refill) * f.p.refill;
+  if (f.block) r *= 0.5; if (f.back <= 0) r *= 0.5; if (f.block && f.stance === 'box') r = -D.stam.boxBlockDrain;
+  f.stam = clamp(f.stam + r * D.tick, 0, f.top);
+}
+function endRound(s) {
+  const [a, b] = s.f;
+  if (s.round >= D.rounds) { const w = a.tally !== b.tally ? (a.tally > b.tally ? 0 : 1) : (a.pressTime >= b.pressTime ? 0 : 1); s.over = { winner: w, how: 'points' }; s.phase = 'over'; return; }
+  for (const x of s.f) { x.top = Math.min(D.stam.max, x.top + D.stam.breakTop); x.stam = Math.min(x.top, x.stam + D.stam.breakStam); x.cast = null; x.block = null; x.open = 0; x.hurtT = 0; x.recent = []; x.back = D.backRoom; x.clinchLeft = D.clinch.perRound; }
+  s.band = 1; s.phase = 'break'; s.phaseT = s.t + D.breakLen; ev(s, 'bell', -1, { round: s.round });
+}
+export function step(s, inputs) {
+  s.ev = []; if (s.over) return s; s.t += D.tick;
+  if (s.phase !== 'fight') { if (s.t >= s.phaseT) { if (s.phase === 'break') { s.round++; s.roundT = 0; } s.phase = 'fight'; } return s; }
+  s.roundT += D.tick;
+  for (let i = 0; i < 2 && s.phase === 'fight'; i++) applyInput(s, s.f[i], s.f[1 - i], inputs[i] || {});
+  const due = s.f.filter(f => f.cast && s.t >= f.cast.t0 + f.cast.dur).sort((x, y) => (x.cast.t0 + x.cast.dur) - (y.cast.t0 + y.cast.dur));
+  for (const f of due) if (f.cast && s.phase === 'fight') resolve(s, f, s.f[1 - f.side]);
+  for (let k = 0; k < 2 && s.phase === 'fight'; k++) { const i = (Math.round(s.t / D.tick) + k) % 2, f = s.f[i], o = s.f[1 - i]; move(s, f, o); autoJab(s, f, o); if (s.phase === 'fight') refill(s, f); if (f.open && s.t - f.openT > D.open.fade) f.open = 0; }
+  if (s.phase === 'fight' && s.roundT >= D.roundLen) endRound(s);
+  return s;
+}

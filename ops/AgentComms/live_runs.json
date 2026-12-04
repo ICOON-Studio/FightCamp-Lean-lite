@@ -249,14 +249,14 @@
   },
   "RTMIX1": {
    "id": "RTMIX1",
-   "status": "waiting",
+   "status": "running",
    "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC), not launched: memory RED 93% and 4 workers alive",
-   "started": "",
+   "agent": "Claude (this session, S599): seats full and memory RED, so built here",
+   "started": "2026-12-05T02:30",
    "eta": "3-5 h once launched",
    "title": "The mix: a rough playable real-time fight - the fighter boxes alone, you cast the power punches, defence and stance; bots check it first",
    "brief": "ops/research/TASK_RTMIX1.md",
-   "note": "S599 5 Dec: his \"Only the mix\". Launch in the first free seat on GREEN / AMBER, before WALK5."
+   "note": "Rules + bots + probe written and tuned 7 rounds (proto/twohands/rt, tools/rt). Passing: corner 50.8, turtle 0, evade-only 39.6, spam 33.8, stance-only 0, reaction 0.35 v 0.60 = 42.5. Failing: fighter spread (Iron 20, Ghost 79; bar 40-60), no stoppages between two reading bots. NEXT: the page rt.html, then fighter balance."
   }
  },
  "codex_budget": {
