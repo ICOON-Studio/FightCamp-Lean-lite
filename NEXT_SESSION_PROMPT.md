@@ -1,4 +1,5 @@
 # S598 handover - S597 DAY BLOCK (written 2026-12-04 ~11:05 by S597, Opus 5.5; UPDATE this block at the very end). The ~04:00 block below is older.
+- HIS 4 DEC ASKS (late): (1) "fix the holo everywhere" - our muscle holo (holo_m/holo_f) only ever shipped on the .exe plate; web plates + cards in both homes drew a tube SVG/polyline figure, and HUDC6 (my brief) hides the .exe one behind a FlatBody -> HOLOFIX1 (c65) phase 1 now, phase 2 after HUDC6. Showed him ops/previews/s596_holohud2/zoom_after_*.png. (2) "text/narration to appear as it happens ... each card resolved like hearthstone" -> TASK_RESOLVE1 (beat by beat, card v card, the line per beat; absorbs NARRATE8, which is superseded) starts after HUDC6. PROGRESS2's remaining probes run in my own shell (wt_tmp/PROGRESS2/runner.sh); then its two critics from docs/progress2/.
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this block.
 
 ## METHOD (quote in the first message)

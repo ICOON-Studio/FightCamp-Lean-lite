@@ -16,7 +16,8 @@ of 7. The 12-point list to 10/10 there is the spec, with the changes below. His 
   big punch, then "Why:"); NARRATE7's other lines (NEXT: <WHO> - rule, the hurt-choice WHY, up to 5 lines) open on hover, and
   HISTORY on the H key - in the .exe too. That is NARRATE7's item 3 for the .exe (docs/NARRATE7_RESULT.md lists it): the words
   underneath already match; build its features into the .exe booth here.
-- NO GLOW (owner S597): critic item 5 (flat two-zone body instead of the holo figures, hard red frame line instead of the haze) is in.
+- NO GLOW (owner S597): the hard red frame line instead of the haze is in. CORRECTED S597: the flat two-zone body is OUT - it replaced his
+  muscle holo (his ruling since S353); HOLOFIX1 removes the FlatBody this run added and puts our holo everywhere.
 
 ## Do
 1. Critic items 1-3: the booth's one fixed home top right (two lines, the full play-by-play on hover / H), one place for "what just

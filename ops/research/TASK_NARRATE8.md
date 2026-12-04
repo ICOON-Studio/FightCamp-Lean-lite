@@ -1,4 +1,5 @@
 # NARRATE8 - the narrator adds up: every punch in the chain, a WHY that is never boilerplate (S597)
+SUPERSEDED S597: folded into TASK_RESOLVE1.md (his 4 Dec ask: beat by beat, card against card). Do not launch.
 
 Kind: narrator words + data, both homes (web first). Model: claude-opus-5-5.
 START ONLY AFTER HUDC6 HAS LANDED ON MAIN (it moves the booth to one home, two lines + hover / H). Rebase onto it.
