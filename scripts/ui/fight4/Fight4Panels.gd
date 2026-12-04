@@ -11,6 +11,7 @@ const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const Beats := preload("res://scripts/ui/fight4/Fight4Beats.gd")
 const Rs := preload("res://scripts/ui/fight4/Fight4Ringside.gd")
 const Sim := preload("res://scripts/rules/fight4/F4BotSim.gd")
+const Booth := preload("res://scripts/ui/fight4/Fight4Booth.gd")
 
 const ANS_N := {"block:head": "Block high", "block:body": "Block low", "slip": "Slip", "roll": "Roll", "back": "Step back",
 	"trade": "Trade", "clinch": "Clinch", "none": "Took it"}
@@ -35,6 +36,7 @@ var said := ""             # the last line said
 var ringside_lines := 0    # how many lines the announcer said this bout (the test reads it)
 var habits_updates := 0
 var last_extra := ""
+var booth   # NARREXE1: the narrator booth (Fight4Booth) - it replaces the one-line ringside line
 
 
 func build() -> void:
@@ -62,6 +64,10 @@ func build() -> void:
 	hb.add_theme_stylebox_override("panel", Kit.slab_style(Kit.CLEAR))
 	hb.mouse_filter = Control.MOUSE_FILTER_PASS
 	hb.name = "Habits"
+	p.visible = false   # NARREXE1 part B: the booth says it now (the line below is still worded for the tests)
+	booth = Booth.new()
+	add_child(booth)
+	booth.build()
 
 
 ## a new bout (or the pick): both panels empty
@@ -74,11 +80,13 @@ func reset(G: Dictionary) -> void:
 	last_extra = ""
 	_say("waiting for the first exchange", false, true)
 	_picks(G, "")
+	booth.reset(G, _watched())
 
 
 ## every log line as it is played back: a new exchange turns the line LAST; the lead line says the new one
 func line(e: Dictionary, G: Dictionary) -> void:
 	if Rs.opens(e, st):
+		booth.begin(e)
 		lines = []
 		if said != "":
 			_say(said, true, false)
@@ -92,6 +100,20 @@ func line(e: Dictionary, G: Dictionary) -> void:
 		said = Rs.react(lines, names)
 		ringside_lines += 1
 		_say(said, false, false)
+
+
+## NARREXE1: every line after its picture has played (Fight4Screen._play_new) - the booth's words
+func after(e: Dictionary, G: Dictionary) -> void:
+	booth.line(e, G, _watched())
+
+
+## where the booth stands (0 left, 1 right, -1 not shown): the replay words take the other edge
+func booth_side() -> int:
+	return booth.side_now() if booth != null else -1
+
+
+static func _watched() -> bool:
+	return bool(load("res://scripts/ui/fight4/Fight4Watch.gd").on)
 
 
 ## HUDC4 (critic 3 item 10: "Narrator line on one line. Cap it at ... about 660 px"): never wraps; a line too long keeps its

@@ -59,7 +59,7 @@ static func dm(l) -> String:
 
 ## NARRATE6: when his picks explain it, the read and its answer
 static func read_of(N: Dictionary, o: int, a) -> String:
-	if o == N.me or not W.jt(a):
+	if W.me(N, o) or not W.jt(a):
 		return ""
 	var h: Array = N.ans[o].filter(func(x): return not W.t("^takes it", x))
 	var n: int = h.filter(func(x): return x == a).size()
@@ -172,9 +172,23 @@ static func headline(N: Dictionary, h: Dictionary) -> Dictionary:
 		kind = "land"
 		var body: bool = by.all(func(l): return W.card(N, l.id).get("zone") == "body")
 		var jab: bool = by.all(func(l): return W.jt(W.card(N, l.id).get("jab")))
-		text = W.head(N, kl) + " lands" + (" to the body" if body and not W.t("^Body", W.pn(kl.id, C)) else "") + "!" + dm(kl) + (" (+%d more)" % (by.size() - 1) if by.size() > 1 else "")
+		text = W.head(N, kl) + " lands" + (" - his leg" if W.card(N, kl.id).get("zone") == "legs" else " to the body" if body and not W.t("^Body", W.pn(kl.id, C)) else "") + "!" + dm(kl) + (" (+%d more)" % (by.size() - 1) if by.size() > 1 else "")
 		key = "pbp_body" if body else "pbp_jab" if jab else "pbp_land"
 		icon = "hit"
+	elif P.any(func(l): return l.k == A and l.res == "checked"):   # KICKFIGHT1: kick words
+		kl = W.first(P, func(l): return l.k == A and l.res == "checked")
+		kind = "block"
+		k = A
+		text = "%s is CHECKED - the kicker's own leg pays." % W.head(N, kl)
+		key = "pbp_block"
+		icon = "shield"
+	elif P.any(func(l): return l.k == A and l.res == "jammed"):
+		kl = W.first(P, func(l): return l.k == A and l.res == "jammed")
+		kind = "miss"
+		k = A
+		text = "%s is JAMMED - too close to kick." % W.head(N, kl)
+		key = "pbp_miss"
+		icon = "miss"
 	elif P.any(func(l): return l.k == A and l.res == "slipped"):
 		kl = W.first(P, func(l): return l.k == A and l.res == "slipped")
 		kind = "slip"
@@ -443,7 +457,7 @@ static func analyst(N: Dictionary, X: Dictionary) -> Dictionary:
 			cause = "Nothing stopped it - the %s just missed." % c.n
 		else:
 			cause = "The %s just missed." % c.n
-		var sub: String = ("It lands %d%% from %s: a miss is about 1 in %d." % [hpp, rg, maxi(2, W.D.jround(100.0 / maxi(1, 100 - hpp)))] if hpp != null else "") + (" Keep throwing it." if k == N.me else "")
+		var sub: String = ("It lands %d%% from %s: a miss is about 1 in %d." % [hpp, rg, maxi(2, W.D.jround(100.0 / maxi(1, 100 - hpp)))] if hpp != null else "") + (" Keep throwing it." if W.me(N, k) else "")
 		return _r(cause, null, tip, sub.strip_edges())
 	if kind == "feintHeld":
 		return _r("%s held still - a feint only works if he moves." % W.Who(N, B), null, "")

@@ -419,6 +419,7 @@ func _play_new(id: int) -> void:
 			await _wait(beat_s * (1.0 if (e.has("lead") or Beats.has(e, "round")) else 0.4))
 		if id != run_id:
 			return
+		panels.after(e, G)   # NARREXE1: the booth speaks after the picture (the web booth's line())
 		if e.has("s"):
 			S = e.s
 			var ld = e.v.lead if (e.has("lead") or Beats.has(e, "round") or Beats.has(e, "end")) else V.lead

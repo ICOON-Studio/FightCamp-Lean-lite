@@ -183,25 +183,29 @@ static func rng(d) -> String:
 	return RANGE[i] if i >= 0 else "undefined"
 
 
-## the player is YOU; k: 0 / 1
+## the player is YOU; k: 0 / 1. N.spec (the .exe's watched bout, not on the web): nobody is "you", both men by name
+static func me(N: Dictionary, k) -> bool:
+	return k == N.me and not N.get("spec", false)
+
+
 static func Who(N: Dictionary, k) -> String:
-	return "You" if k == N.me else str(N.names[k])
+	return "You" if me(N, k) else str(N.names[k])
 
 
 static func who(N: Dictionary, k) -> String:
-	return "you" if k == N.me else str(N.names[k])
+	return "you" if me(N, k) else str(N.names[k])
 
 
 static func Whose(N: Dictionary, k) -> String:
-	return "Your" if k == N.me else str(N.names[k]) + "'s"
+	return "Your" if me(N, k) else str(N.names[k]) + "'s"
 
 
 static func whose(N: Dictionary, k) -> String:
-	return "your" if k == N.me else str(N.names[k]) + "'s"
+	return "your" if me(N, k) else str(N.names[k]) + "'s"
 
 
 static func vb(N: Dictionary, k, you: String, he: String) -> String:
-	return you if k == N.me else he
+	return you if me(N, k) else he
 
 
 static func tk(k, s: String) -> String:
@@ -229,6 +233,10 @@ static func res_word(N: Dictionary, l: Dictionary) -> String:
 		return "rolled" if card(N, l.get("id")).get("line") == "hook" else "slipped"
 	if l.get("res") == "miss":
 		return "missed"
+	if l.get("res") == "checked":
+		return "CHECKED"
+	if l.get("res") == "jammed":
+		return "JAMMED"
 	return js(l.get("res"))
 
 
@@ -269,7 +277,7 @@ static func fresh_round() -> Dictionary:
 static func new_narrator(o: Dictionary) -> Dictionary:
 	return {"ids": o.get("ids") if o.get("ids") != null else ["", ""], "names": o.names, "me": 0 if o.get("me") == null else o.me,
 		"CARDS": o.get("CARDS") if o.get("CARDS") != null else D.CARDS, "TUNE": o.get("TUNE") if o.get("TUNE") != null else {},
-		"have": o.get("have"), "used": {}, "round": 1, "lastAn": -9, "ex": 0, "ans": [[], []], "streak": [0, 0], "tired": [0, 0],
+		"have": o.get("have"), "spec": o.get("spec", false), "used": {}, "round": 1, "lastAn": -9, "ex": 0, "ans": [[], []], "streak": [0, 0], "tired": [0, 0],
 		"beatSpoke": 0, "spoke": [], "beat": null, "tp": [], "rs": fresh_round(), "rl": [], "last": "",
 		"bout": {"kd": [], "crits": [0, 0], "landed": [0, 0], "ans": [{}, {}], "punished": [{}, {}]}}
 

@@ -443,6 +443,7 @@ func _done(ex: int, rounds: int) -> void:
 	if preload("res://tests/fight4_hudc4_check.gd").smear() != "":
 		_fail("HUDC4 lead smear off the canvas band")
 	print(preload("res://tests/fight4_hudc4_check.gd").line())
+	print(preload("res://tests/fight4_booth_check.gd").line())
 	print("FIGHT4_SCREEN failures=%d exchanges=%d rounds=%d" % [failures, ex, rounds])
 	if failures and not is_instance_valid(scr):
 		quit(1)
@@ -473,6 +474,9 @@ func _hudc2_after() -> void:
 	var h4: String = preload("res://tests/fight4_hudc4_check.gd").after(scr)   # HUDC4: a line for each man, the ring behind
 	if h4 != "":
 		_fail(h4)
+	var bk: String = preload("res://tests/fight4_booth_check.gd").after(scr)   # NARREXE1: the narrator booth
+	if bk != "":
+		_fail(bk)
 	var hud = scr.hud
 	for r in hud.replays:
 		_h2.rep += 1
@@ -482,7 +486,8 @@ func _hudc2_after() -> void:
 			continue
 		var br := Rect2(box.get_meta("at", box.position), box.size)   # where its slide-in ends
 		var right_side := br.get_center().x > 960.0
-		if br.intersects(hud.REPLAY_KEEP_OUT) or br.position.x < 0 or br.end.x > 1920 or right_side != (int(r[0]) == 1):
+		var bs: int = scr.panels.booth_side()   # NARREXE1: a man's words go to the other edge when the booth holds his
+		if br.intersects(hud.REPLAY_KEEP_OUT) or br.position.x < 0 or br.end.x > 1920 or right_side != ((int(r[0]) == 1) != (int(r[0]) == bs)):
 			_h2.rep_bad += 1
 			print("HUDC2 replay off: ", r, " ", br)
 	if not scr.G.over and hud.flash != null:

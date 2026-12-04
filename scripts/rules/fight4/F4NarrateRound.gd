@@ -92,6 +92,8 @@ static func _top(d: Dictionary):
 
 
 static func advice(N: Dictionary) -> String:
+	if N.get("spec", false):   # a watched bout: no player to advise
+		return ""
 	var R: Dictionary = N.rs
 	var m: Dictionary = R.mine
 	var he: String = N.names[1 - N.me]
@@ -147,7 +149,7 @@ static func on_round(N: Dictionary, e: Dictionary) -> Dictionary:
 		tps.append("Exchange %s: %s." % [W.js(top.x), top.t])
 	if other != null:
 		tps.append("Exchange %s: %s." % [W.js(other.x), other.t])
-	var score: String = "LEVEL 10-10" if w < 0 else "%s 10-%s" % ["YOU" if w == N.me else str(nm[w]).to_upper(), m[3]]
+	var score: String = "LEVEL 10-10" if w < 0 else "%s 10-%s" % ["YOU" if W.me(N, w) else str(nm[w]).to_upper(), m[3]]
 	var pk: int = N.me if w < 0 else w
 	var pbp: Dictionary = {"k": pk, "text": "Round %d: %s" % [R, W.tk(pk, score)], "voice": W.say(N, "pbp_bell")}
 	pbp.voice2 = W.say(N, W.name_key(N, "round", w)) if w >= 0 else null

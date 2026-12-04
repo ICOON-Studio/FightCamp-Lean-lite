@@ -80,7 +80,7 @@ static func units_of(N: Dictionary, L: Array) -> Array:
 		elif W.f(l, "feint") and W.f(l, "id") and W.has(l, "k"):
 			var o: int = 1 - int(l.k)
 			var bit: bool = W.f(l, "bit") or W.t("empty air", lt)
-			u.append([int(l.k), "fake %s - %s %s" % [W.pn(l.id, C), "you" if o == N.me else str(N.names[o]), "bit" if bit else "did not bite"] + gl(N, "fake")])
+			u.append([int(l.k), "fake %s - %s %s" % [W.pn(l.id, C), "you" if W.me(N, o) else str(N.names[o]), "bit" if bit else "did not bite"] + gl(N, "fake")])
 		elif W.f(l, "note") and W.t(W.ANS, lt):
 			var m: Array = W.ex(W.ANS, lt)
 			var k: int = N.names.find(m[1])
@@ -118,8 +118,8 @@ static func lead_reason(N: Dictionary, ld, P: Array = []) -> String:
 	var A: int = int(ld.lk) if W.has(ld, "lk") else (int(ld.was) if W.has(ld, "was") else 1 - L)
 	var me: int = N.me
 	var C: Dictionary = N.CARDS
-	var Wo := func(k): return "you" if k == me else str(N.names[k])
-	var Ws := func(k): return "your" if k == me else str(N.names[k]) + "'s"
+	var Wo := func(k): return "you" if W.me(N, k) else str(N.names[k])
+	var Ws := func(k): return "your" if W.me(N, k) else str(N.names[k]) + "'s"
 	var pn := func(l): return W.pn(l.id, C)
 	var fL = W.first(P, func(l): return l.k == L and W.land(l))
 	var gL = W.first(P, func(l): return l.k == 1 - L and W.land(l))
@@ -133,7 +133,7 @@ static func lead_reason(N: Dictionary, ld, P: Array = []) -> String:
 			var h: String = "%s %s %s %s" % [Wo.call(L), "blocked" if s.res == "blocked" else "rolled under" if hook.call(s) else "slipped", Ws.call(A), pn.call(s)] if s != null else "%s made %s miss" % [Wo.call(L), Wo.call(A)]
 			return h + (" and countered" if fL != null else "")
 		"every punch was stopped":
-			return "every punch of yours was stopped" if A == me else "every punch %s threw was stopped" % N.names[A]
+			return "every punch of yours was stopped" if W.me(N, A) else "every punch %s threw was stopped" % N.names[A]
 		"a clean punch landed":
 			if fL == null:
 				return "%s landed clean" % Wo.call(L)
@@ -183,7 +183,7 @@ static func next_of(N: Dictionary, ld, P: Array) -> String:
 	if W.jt(N.TUNE.get("exch")) and W.has(ld, "x") and ld.x >= N.TUNE.exch:
 		return "Next: the bell"
 	var r: String = lead_reason(N, ld, P)
-	return ("Next: you attack" if ld.lead == N.me else "Next: %s attacks" % N.names[ld.lead]) + (" - " + r if r != "" else "")
+	return ("Next: you attack" if W.me(N, ld.lead) else "Next: %s attacks" % N.names[ld.lead]) + (" - " + r if r != "" else "")
 
 
 ## ONE LINE as it plays: only the big beats (knockdown, crit, guard break, a feint that bit). { k, text, key, icon, big, voice } or null
@@ -285,6 +285,8 @@ static func on_exchange(N: Dictionary, L: Array) -> Dictionary:
 	var took: Array = W.took_of(P)
 	p.side = A
 	p.total = "Damage: you took %d - %s took %d" % [took[N.me], N.names[1 - N.me], took[1 - N.me]] if took[0] != 0 or took[1] != 0 else ""
+	if N.get("spec", false) and p.total != "":
+		p.total = "Damage: %s took %d - %s took %d" % [N.names[0], took[0], N.names[1], took[1]]
 	var nxt: String = next_of(N, ld, P)
 	var X: Dictionary = {"kind": kind, "kl": H.kl, "A": A, "B": B, "L": L, "P": P, "ans": ans, "ld": ld, "byA": byA, "kd": kd, "feintBit": feint_bit, "stop": stop, "gb": gb}
 	var why: Dictionary = Y.fresh1(N, Y.analyst(N, X))

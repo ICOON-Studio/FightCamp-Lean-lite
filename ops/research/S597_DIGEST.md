@@ -107,3 +107,10 @@ Another session holds CARDS2 (round judging, all OFF) uncommitted in fight4_rule
   TASK_PIVOT1. His "no dont pause anything bro m, i will let yo uknow when" / "jus twork as usual": the RAM guard monitor is off,
   nothing paused on my schedule. Trap: a failed `cd` into a retired worktree ran `git restore` + `checkout --detach` in main
   (repaired at once: back on main, same commit, no loss).
+
+## 04:00-05:05 (handed over on context size)
+- KICKFIGHT1 part A pulled into main after merging FIGHT4FIX1's uncommitted edits (still uncommitted, its session's to commit).
+- Web fight v0.597.16-21 (main session): red reason on unusable cards; picture tiles with see-through text; the hand by TARGET
+  (f4_hand.js: HEAD/BODY/LEGS columns, compact faces, out-of-range chip) and BY AREA (his figure -> attacks, yours -> defences).
+- Briefs: HIDDEN1 (his "yes"), MATCH31 (his "Yes, test both": Agonia + 31), VOICE2 (two original announcers; gemini_tts.py found;
+  Google prepaid credits depleted -> his money call). CARDFACE5 first in the queue, web half of item 0 done.

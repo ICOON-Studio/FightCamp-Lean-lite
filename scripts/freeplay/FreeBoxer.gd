@@ -16,12 +16,14 @@ const K := preload("res://scripts/freeplay/FreeKeys.gd")
 const FreeBag := preload("res://scripts/freeplay/FreeBag.gd")
 
 const DB := "res://assets/data/clip_db.json"
+const FOOT_DB := "res://assets/data/foot_db.json"   # each step take's foot-move window (move_s) and travel
 ## join into each kind of take: [half-life, length] s (Player2.JOIN)
 const JOIN := {"punch": Vector2(0.05, 0.15), "step": Vector2(0.07, 0.22), "guard": Vector2(0.10, 0.30),
 	"block": Vector2(0.05, 0.15), "wait": Vector2(0.10, 0.30)}
 const JOIN_TURN := Vector2(0.08, 0.24)   # a hook or uppercut out of a punch (Player2.JOIN_TURN)
 const CHAIN_AFTER_S := 0.05
 const QUICK_SPEED := 1.25
+const STEP_LEAD_S := 0.05   # a step starts this long before its feet move (foot_db move_s[0])
 const FACE_S := 0.25
 const FACE_MAX_RPS := 3.0
 const LAND_SLACK_M := 0.12   # a glove centre this far outside the leather touches it (the glove's own size)
@@ -38,6 +40,7 @@ var ap: AnimationPlayer
 var skel: Skeleton3D
 var node: Node3D
 var rows: Dictionary = {}
+var steps: Dictionary = {}
 var home := Vector3.ZERO      # where the body stood when the take began
 var take: Dictionary = {}     # {clip, kind, action, path, contact_s, hit_done}
 var held := {}                # action -> true while its key is down
@@ -60,6 +63,8 @@ func _init(r: Node3D, b: Dictionary, the_bag: Node3D) -> void:
 	node = b["node"]
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(DB))
 	rows = (parsed as Dictionary).get("rows", {}) if parsed is Dictionary else {}
+	var fparsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(FOOT_DB))
+	steps = (fparsed as Dictionary).get("steps", {}) if fparsed is Dictionary else {}
 
 
 func has(clip: String) -> bool:
@@ -173,8 +178,11 @@ func _next() -> bool:
 		return true
 	for a in ["fp_forward", "fp_back", "fp_left", "fp_right"]:
 		if bool(held.get(a, false)):
-			_play(str(K.MOVES[a][1 if bool(held.get("fp_quick", false)) else 0]), "step", a, Vector2.ZERO,
-				QUICK_SPEED if bool(held.get("fp_quick", false)) else 1.0)
+			var quick := bool(held.get("fp_quick", false))
+			var clip := str(K.MOVES[a][1 if quick else 0])
+			# a step starts where its feet start to move (the weight shift before it is the take's lead-in)
+			var from := maxf(0.0, float((steps.get(clip, {}).get("move_s", [0.0, 0.0]) as Array)[0]) - STEP_LEAD_S)
+			_play(clip, "step", a, Vector2.ZERO, QUICK_SPEED if quick else 1.0, from)
 			return true
 	return false
 
@@ -190,6 +198,12 @@ func tick(delta: float) -> void:
 				break
 	elif kind == "guard" and bool(held.get("fp_guard", false)):
 		_guard_up()
+	# a step key still down when this step's feet have landed (foot_db move_s[1]): the next step now, not after the settle
+	if kind == "step" and ap.current_animation_position >= float((steps.get(str(take.get("clip", "")), {}).get("move_s", [0.0, 99.0]) as Array)[1]):
+		for a in ["fp_forward", "fp_back", "fp_left", "fp_right"]:
+			if bool(held.get(a, false)) and not bool(held.get("fp_guard", false)):
+				_next()
+				break
 	var path: PackedVector3Array = take.get("path", PackedVector3Array())
 	if not path.is_empty():
 		RootPath.place(node, skel, path, home, float(take.get("from_s", 0.0)), ap.current_animation_position)

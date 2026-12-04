@@ -1,7 +1,13 @@
 # CARDFACE5 - the card face round 5: HIS marks first (our holo smaller, no glow, plain colours), then the critic (S597)
 
 Kind: build (the card face in both homes). Model: claude-opus-5-5. Discipline: boxing (fight4), the same face for every deck.
-START AFTER NARREXE1 PART B HAS COMMITTED; HUDC5 starts after you (one worker films the .exe fight screen at a time).
+FIRST IN THE QUEUE (owner S597 ~04:40, on the kickboxing hand: "this looks terrible can read anythiing from huds, you need to
+adjust the hud you need to figure it out because mma will ahve a lot of cards ... also why i still dont see the holo  ?").
+WEB FIRST, START NOW (he plays the web page); the .exe half (Fight4CardFace.gd / Fight4Hand) waits until NARREXE1 PART B has
+committed. HUDC5 starts after you (one worker films the .exe fight screen at a time).
+His screenshot: the kickboxing hand, 14 cards squeezed to ~70 px: every name cut (LEFT HO..., CHECK ..., BODY KI...), the extra
+line cut ("+ he...", "does no..."), the gold MEDALLION with a tiny figure in place of our holo. MMA has 34 cards
+(decks_data.mjs DECKS mma ids), so shrinking cards can never work.
 Why: his board answers 4 Dec ~01:15, all "Needs changes", with marks (ops/Feedback/2026-12-04-05..10, marked.png + marks.json):
 - Q-378 cards v2 (CARDFACE3): mark 1 on the .exe THROW "COSTS 2 STAMINA": "remove the word costs ?"; marks 2-3 on the old cyan
   plate in the middle of the art: "terrible" / "terrible designin the middle of the art use different colours for damage and
@@ -17,6 +23,34 @@ docs/CARDFACE4_RESULT.md, proto/twohands/cardface.js, scripts/ui/fight4/Fight4Ca
 holo (the cyan body figure the fight uses: find it in fight4_hud.js holo() / the .exe holo node).
 
 ## Do (decided, Claude designer)
+0. THE HAND FOR BIG DECKS (decided, do it first, web then .exe):
+   REPLACED BY ZONE COLUMNS (v0.597.20, owner S597 idea: "the player clicks on opponents head select the kind of card then
+   step in then selects body and the kind of body shot" + the note he pasted: keep the tray, lay it out as HEAD / BODY / LEGS with
+   the live numbers on every face, his figure a shortcut that lights the column). f4_hand.js now: zone columns, full cards when they
+   fit, else the COMPACT face (150 x 106, two rows a column: name, HIT, DAMAGE, CRIT), out-of-range chip, fan past that, his
+   HEAD / BODY rings in #phim light the column. The .exe hand follows THIS layout, not tabs. MMA's grappling cards (no zone) will
+   need their own column (CLINCH / GROUND) - say how you place them.
+   WEB DONE by the main session (v0.597.18, proto/twohands/f4_hand.js groupHand + one call in fight4.html; stills
+   docs/s597_tiles/hand_tabs_*.jpg): a-e built. Left for you: the .exe hand (the same rules), the card's extra line still cut
+   ("a kick ends the...": your ~18-character text rule), item f's MMA 34-card dummy + 1366x768 stills, then items 1-7.
+   a. A card is NEVER drawn narrower than its readable size (150 x 236 at 1920, the THE SEAT size): the full name on one or two
+      lines (no "..." ever), HIT % big, DMG red / STAMINA green labelled, the holo bottom-right. Overflow is solved by grouping,
+      never by squeezing.
+   b. GROUP TABS over the hand, one per kind the deck has: PUNCHES / KICKS / KNEES & ELBOWS / CLINCH / TAKEDOWNS / GROUND (only
+      the groups this deck holds; boxing shows no tabs). Each tab: its name, how many cards, the best HIT % inside, keys 1-6.
+      The open tab's cards are dealt at full size; picks from several tabs go into the same throw strip (click order = throw order).
+   c. RANGE FIRST: a card that does not reach at this range is not in the row; the out-of-range cards sit as ONE thin chip at
+      the row's end "3 out of range" (hover lists them with the range each needs). The tab opens on the group with the most
+      cards that reach.
+   d. More than 8 in one tab (MMA ground): the cards overlap like a held fan (about 40% each), the one under the mouse lifts to
+      full size above the others; never two rows that cover the ring.
+   e. The defence cards (Feint, Guard, the answers) are their own fixed panel at the right, always visible, never in a tab.
+   g. A card he cannot use says WHY IN RED at the top of its hover panel (owner S597: "the tool need to say in red why it is not
+      usable"; the web page has it since v0.597.16: "CANNOT USE IT: does not reach from Mid - it needs Close" / "needs 2 stamina,
+      you have 1" / the cooldown). The .exe hover panel gets the same line; keep it in the web page's new hand.
+   f. Test it on boxing (8), kickboxing (14) and a 34-card MMA dummy hand (the ids from decks_data.mjs, the art keys mma_<id>):
+      stills of all three at 1920x1080 AND 1366x768, every name read in full (a DOM check: no element with text-overflow cut,
+      scrollWidth <= clientWidth for every name / number / line), and say the count per tab.
 1. OUR HOLO, SMALL: the card's figure is the fight's own holo figure (the same drawing and cyan as the fight screen's holo), small
    (about 40 x 56 px at hand size) in the bottom-right seat, the target part lit red (head / body), a hook's arc from its side,
    an uppercut's rising stroke. No ink figure, no medallion relief, no plate across the art.

@@ -4,6 +4,25 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.21', date: '2026-12-04', items: [
+    'Cards by AREA: click HIS figure (top right: head, torso or legs) and only the cards for that area stay (his head = punches and kicks to the head); click again or ALL for every card. A throw resets it.',
+    'Your defence by area: on his attack, click YOUR figure (top left) - your head shows Block high, Slip / Roll, Step back, Clinch; your torso Block low; your legs Block low (it checks a low kick) and Step back; the matching Block button is marked. Nothing is picked for you.',
+  ] },
+  { v: '0.597.20', date: '2026-12-04', items: [
+    'Your idea, the hand by TARGET: the cards sit in HEAD / BODY / LEGS columns (where they land), every card still showing its HIT %, damage and crit, one click a punch. Click his HEAD or BODY ring in his corner panel (top right) to light that column. A big deck (kickboxing) shows compact cards, two rows a column; boxing keeps full cards. The kind tabs from 0.597.18 are gone.',
+  ] },
+  { v: '0.597.19', date: '2026-12-04', items: [
+    'The short line on a card fits now: "kick ends it", "one kick only", "+ head crit +10 after" (the hover panel keeps the full sentence).',
+  ] },
+  { v: '0.597.18', date: '2026-12-04', items: [
+    'THE HAND FOR BIG DECKS: cards keep a size you can read (full names) and are never squeezed. A deck with kicks gets TABS over the hand (PUNCHES / KICKS, later KNEES, CLINCH, TAKEDOWNS, GROUND for MMA) - click one or press 1-6; picks from several tabs go into the same throw. Cards that do not reach from where you stand fold into one OUT OF RANGE chip (hover lists them). Feint and Guard stay at the right. Too many in one tab: the cards fan and the one under the mouse lifts.',
+  ] },
+  { v: '0.597.17', date: '2026-12-04', items: [
+    'The exchange tiles under the ring: the picture of both men now fills the whole tile, and the words (the move, LANDS / SLIPPED, the damage) lie over its lower part on a see-through fade - before, a thin band showed only gloves.',
+  ] },
+  { v: '0.597.16', date: '2026-12-04', items: [
+    'A card you cannot use now says why in RED at the top of its hover panel: "CANNOT USE IT: does not reach from Mid - it needs Close", or "needs 2 stamina, you have 1", or the cooldown.',
+  ] },
   { v: '0.597.15', date: '2026-12-04', items: [
     'KICKBOXING is playable (THE DECKS > KICKBOXING > PLAY, or fight4.html?deck=kickboxing): the same fight with five kick cards in your hand - Low Kick (to the legs), Body Kick, Head Kick, Teep (pushes him back from Mid) and Knee. A kick ends your combination (a Low Kick or Teep may open one); one kick a combination.',
     'Defending kicks: he sees only KICK, not which one. Block low CHECKS a low kick and his own leg pays 3; Block high covers the head kick, a Roll ducks it; STEP IN jams a kick (no damage, you may counter). Each man has a LEGS bar: hurt legs = weaker kicks, slower steps, one move a lead; at 0 he cannot stand. The corner\'s legs pick gives legs back too.',

@@ -1,4 +1,4 @@
-# S598 handover (written 2026-12-04 ~04:00 by S597 - Opus 5.5). He runs ArcheAge around 6-7 AM but said "no dont pause anything bro m,
+# S598 handover (written 2026-12-04 ~04:00, UPDATED ~05:05 by S597 - Opus 5.5; S597 handed over on context size). He runs ArcheAge around 6-7 AM but said "no dont pause anything bro m,
 # i will let yo uknow when": NOTHING is paused automatically (the S597 RAM guard monitor is OFF) - pause only on his word.
 
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this block, then ops/research/S597_DIGEST.md (sections "Late
@@ -18,7 +18,7 @@ has the "S597 build 4" block (fight screen round 4, cards v3, FREE PLAY, DECKS):
 is free and he is not playing (`git worktree add --detach <wt> origin/main`, seed_godot_cache.ps1, `OUT=/e/FightCamp/Lean/Builds sh
 tools/export.sh` in the worktree, then the shipped-pack fight4_screen_test via godot_slot). CHECK `cd` SUCCEEDED before any git
 command in a worktree (S597: a cd to a retired worktree failed and `git restore` + `checkout --detach` ran in main - repaired, no loss).
-The ops board's buttons open today's files (web v0.597.14). Public site (brother / friend): v0.597.8 (1e2bfea); a push needs HIS word.
+The ops board's buttons open today's files (web v0.597.21; KICKBOXING button = fight4.html?deck=kickboxing). Public site (brother / friend): v0.597.8 (1e2bfea); a push needs HIS word.
 
 ## WHERE EVERY RUN STANDS (4 Dec ~04:00; console tabs, 6-tab cap; one worker on the .exe fight screen at a time)
 RUNNING: SHARPMEN2 (c25, render chain -> ships the 1024 pictures; no export from MAIN until then), DEFENCE3 (c28, probe),
@@ -27,18 +27,31 @@ command still to come), KICKFIGHT1 (c37, web part first - he wants to PLAY it; t
 fighter leaning his body in and the punch coming from out and above behind him"; Cascadeur shared with CASCREFINE1 - one at a time).
 DONE TONIGHT: HUDC4 (a67e1e655; critic HUDC4C MATCH 7 / READ 6 -> HUDC5), CARDFACE4 (2b49ed854; critic 7/6/5 + his marks ->
 CARDFACE5), NARRATE6 (81f524caf; critic 6 -> NARRATE7, METHOD), DECKS2 (9cf966481; critic 11 faults -> DECKS3), CRITICS3.
-QUEUE (briefs in ops/research/TASK_<id>.md), in this order:
-1. DECKS3 - the 11 deck-picture faults + his marks (the kick in front, the cards off it, no glow).
-2. NARRATE7 - audit first; the cause record; his Q-377 answer: a HISTORY modal (button + H).
-3. CARDFACE5 (after NARREXE1 part B) - HIS marks first: our holo small on the card, NO GLOW anywhere, damage red / stamina green,
-   no word "costs"; then the critic's list.
-4. HUDC5 (after CARDFACE5) - the critic's 9 items, the lead as a punch thrown behind the men (his mark 06), no glow on the screen.
-5. PROGRESS2 - his "all of them": the career walk to the pro debut, the deck = the moves his boxer knows, sports unlock with a coach;
-   scope + probe + critics, then his "Build it".
-6. PIVOT1 - his "Yes, design it": Pivot / Angle off (straights lose the line, hooks follow you, the angle = next lead + first punch);
-   probe on a rules COPY, critics, then his "Build it".
-7. SPECIALS1 (after KICKFIGHT1 part A) - his "Yes, design them": flying knee, spinning back kick, jumping switch kick as
-   special cards; probe on a rules copy, critics, then his "Build it". (Tekken 7: not installed - disk; references from videos.)
+LATE S597 (04:00-05:05, main session built on the web page, all on main):
+- KICKFIGHT1 part A on main (c060e3fe9) + the board button. Main's working tree had FIGHT4FIX1's (S596 session) UNCOMMITTED edits
+  in fight4_rules.mjs / fight4_check.mjs / fight4_habits.mjs / hand_ui.js (tiredDef, blockKeep, tradeLead, dmgX - all default 0);
+  merged by hand with the kick deck (backup scratchpad merge597/), checks green (KICK 54/0, FIGHT4 156/0). THOSE EDITS ARE STILL
+  UNCOMMITTED IN MAIN: ask the S596 session / its worker to commit them, never discard them.
+- v0.597.16 red "CANNOT USE IT: ... it needs Close" on a card's hover panel (his "the tool need to say in red why it is not usable").
+- v0.597.17 exchange tiles: the pair picture fills the tile, words over it on a see-through fade (his "make text transparent").
+- v0.597.18-.20 THE HAND (his "can read anythiing ... mma will ahve a lot of cards" + his target idea + the note he pasted):
+  proto/twohands/f4_hand.js - HEAD / BODY / LEGS columns with live numbers, compact two-row faces when the row is full, out-of-range
+  chip, fan, his HEAD/BODY rings light a column. v0.597.21 cards BY AREA: click HIS figure (top right) = that area's attacks only;
+  click YOUR figure (top left) on his lead = that area's defences (head: Block high / Slip-Roll / Step back / Clinch; torso: Block
+  low; legs: Block low + Step back), never picks for you. The ring men are one picture: not clickable yet.
+- VOICES: the old 106 lines were Ludo speech line by line (Eric / George) -> inconsistent. His "make 2 annoubncer voices talking one
+  like bispnh and the other like dc ormioer" -> TASK_VOICE2: OUR two characters in that spirit (Ricky Vane, British play-by-play;
+  Marcus "Big Mac" Dell, American analyst) - never a real person's voice / name / catchphrase. The tool he remembered = ops/Tools/
+  gemini_tts.py (S434). Sample script ready (docs/voice2/sample/lines.json); the run FAILED: "prepayment credits are depleted" on
+  Google AI Studio -> HIS MONEY CALL (top up, AI Studio's free page in a NEW Chrome window, or Ludo with one fixed voice). Ask it.
+- His ideas -> briefs: HIDDEN1 (his "yes": show only head/body, only straight/hook, or only "an attack" - thinking premium per
+  version, best on a test page), MATCH31 (his "Yes, test both": Agonia match-the-last-card + 31 bust on a rules copy, test page).
+QUEUE (briefs in ops/research/TASK_<id>.md), in this order - launch at each free tab (6-tab cap):
+1. CARDFACE5 - WEB half of item 0 done by S597 (f4_hand.js); the worker does the .exe hand (zone columns, NOT tabs), our holo small
+   (the gold medallion goes), NO GLOW, damage red / stamina green, no "costs", the red reason line, then the critic's list.
+   Web part can start now; the .exe part after NARREXE1 part B.
+2. HIDDEN1. 3. MATCH31. 4. DECKS3. 5. NARRATE7. 6. HUDC5 (after CARDFACE5). 7. PROGRESS2. 8. PIVOT1. 9. SPECIALS1.
+10. VOICE2 (after his money answer).
 Then: REPLAY3D2 relaunch (stills after SHARPMEN2; end-panel buttons after HUDC5 + NARRATE7), NARREXE1 re-sync on NARRATE7, the kick
 ring renders (KICKFIGHT1 part C, after SHARPMEN2), the critics each worker prints (run them in a tab: `claude -p` and the Agent tool
 are refused here; one CRITICS tab can run several fresh critics in a row).

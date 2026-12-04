@@ -5,12 +5,12 @@
   "now": {
     "id": "S597",
     "owner": "claude",
-    "updated": "2026-12-04T04:00",
+    "updated": "2026-12-04 05:05 S597",
     "summary": "S597 night: build 3 .exe (01:05) + site v0.597.8; HUDC4 / CARDFACE4 / NARRATE6 / DECKS1-2 / FREEPLAY1 landed; critics: HUDC4C 7/6, CARDFACE4C 7/6/5, NARRATE6 6 (METHOD: WHY from the rules), DECKS2C 11 faults; his 4 Dec board marks read into CARDFACE5 / DECKS3 / NARRATE7; his asks -> KICKFIGHT1 (running), PROGRESS2, OVERHAND1 (running), PIVOT1.",
     "last_working_commit": "78543dfc4 (the .exe export + verification)",
     "verified_playable": "Builds/FightCamp.exe (pck route): fight4_screen_test from the shipped pack failures=0, 23 exchanges, 3 rounds. fight4.html v0.596.2: fight4_check 122, page ring test 79 checks 0 errors.",
     "incomplete_blocked": "Running: FIGHT4MMA2 (tab c5), PLANWATCH3 (tab c7). Waiting: his play of the .exe (Q-S294-369) and of the page (Q-S294-367).",
-    "next_action": "Collect the six running workers (SHARPMEN2, DEFENCE3, NARREXE1 B, FREEPLAY1, KICKFIGHT1, OVERHAND1) and run each printed critic in a CRITICS tab; launch the queue in order DECKS3, NARRATE7, CARDFACE5 (after NARREXE1 B), HUDC5 (after CARDFACE5), PROGRESS2, PIVOT1; KICKFIGHT1 WEB READY -> an ops-board button + tell him; export build 4 from a clean worktree when the PC is free and he is not playing. Pause nothing unless he says so.",
+    "next_action": "S598: quote METHOD; ask his money call on VOICE2 (Gemini credits depleted); launch CARDFACE5 (web+exe hand per f4_hand.js zone columns, holo, no glow) at the first free tab, then HIDDEN1, MATCH31, DECKS3, NARRATE7, HUDC5, PROGRESS2, PIVOT1, SPECIALS1; collect SHARPMEN2, DEFENCE3, NARREXE1 B, FREEPLAY1, KICKFIGHT1 B, OVERHAND1; get FIGHT4FIX1's uncommitted main edits committed by its session.",
     "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
     "awaiting_operator": "Q-S294-381 decks gear (superseded by DECKS3's sheet); PROGRESS2 and PIVOT1 go to his board as 'Build it?' after their critics.",
     "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
@@ -2670,7 +2670,8 @@
       "date": "2026-12-04",
       "model": "Opus 5.5",
       "digest": "ops/research/S597_DIGEST.md",
-      "what": "S597 night: build 3 .exe (01:05) + site v0.597.8; HUDC4 / CARDFACE4 / NARRATE6 / DECKS1-2 / FREEPLAY1 landed; critics: HUDC4C 7/6, CARDFACE4C 7/6/5, NARRATE6 6 (METHOD: WHY from the rules), DECKS2C 11 faults; his 4 Dec board marks read into CARDFACE5 / DECKS3 / NARRATE7; his asks -> KICKFIGHT1 (running), PROGRESS2, OVERHAND1 (running), PIVOT1."
+      "what": "S597 night: build 3 .exe (01:05) + site v0.597.8; HUDC4 / CARDFACE4 / NARRATE6 / DECKS1-2 / FREEPLAY1 landed; critics: HUDC4C 7/6, CARDFACE4C 7/6/5, NARRATE6 6 (METHOD: WHY from the rules), DECKS2C 11 faults; his 4 Dec board marks read into CARDFACE5 / DECKS3 / NARRATE7; his asks -> KICKFIGHT1 (running), PROGRESS2, OVERHAND1 (running), PIVOT1.",
+      "late": "04:00-05:05: KICKFIGHT1 A merged with FIGHT4FIX1's uncommitted main edits; v0.597.16-21 hand by target/area; HIDDEN1, MATCH31, VOICE2 briefs; Gemini TTS credits depleted"
     }
   ],
   "blocked_on_operator": [],
@@ -6011,22 +6012,22 @@
     ],
     "next": [
       {
+        "id": "CARDFACE5",
+        "who": "console worker",
+        "title": "Cards round 5 from your marks: our holo small on the card, no glow anywhere, damage red / stamina green, no word \"costs\"",
+        "after": "NARREXE1"
+      },
+      {
         "id": "HIDDEN1",
         "who": "Opus console worker",
         "title": "Your hidden-punch test: show only head/body, only straight/hook, or only 'an attack' - measure reading v guessing, then you play the best",
         "after": ""
       },
       {
-        "id": "OVERHAND1",
-        "who": "console worker",
-        "title": "The overhand, made by us in Cascadeur: he leans his body in, the glove comes from out and above behind him (your words)",
-        "after": "KICKFIGHT1"
-      },
-      {
-        "id": "CARDFACE5",
-        "who": "console worker",
-        "title": "Cards round 5 from your marks: our holo small on the card, no glow anywhere, damage red / stamina green, no word \"costs\"",
-        "after": "NARREXE1"
+        "id": "MATCH31",
+        "who": "Opus console worker",
+        "title": "Your card-game rules test: match the last card (Agonia) and bust at 31 - probe, critics, then a test page you play",
+        "after": "HIDDEN1"
       },
       {
         "id": "DECKS3",
@@ -6035,9 +6036,9 @@
         "after": ""
       },
       {
-        "id": "PIVOT1",
+        "id": "NARRATE7",
         "who": "console worker",
-        "title": "Your Pivot / Angle off card: turn off his straights and take the angle (his hooks follow you) - designed, balance-tested on a copy of the rules, two critics, then your \"Build it?\"",
+        "title": "The narrator says WHY from what really decided the exchange (the rules record it), sofa-size text in every mode - two critic rounds were 6, audit first",
         "after": ""
       },
       {
@@ -6047,16 +6048,34 @@
         "after": "CARDFACE5"
       },
       {
-        "id": "NARRATE7",
-        "who": "console worker",
-        "title": "The narrator says WHY from what really decided the exchange (the rules record it), sofa-size text in every mode - two critic rounds were 6, audit first",
-        "after": ""
-      },
-      {
         "id": "PROGRESS2",
         "who": "console worker",
         "title": "Fix the progression, all three: walk the career to the pro debut, your deck = the moves your boxer learned, sports unlock with a coach of that art (plan + probe + critics, then your OK)",
         "after": ""
+      },
+      {
+        "id": "PIVOT1",
+        "who": "console worker",
+        "title": "Your Pivot / Angle off card: turn off his straights and take the angle (his hooks follow you) - designed, balance-tested on a copy of the rules, two critics, then your \"Build it?\"",
+        "after": ""
+      },
+      {
+        "id": "SPECIALS1",
+        "who": "console worker",
+        "title": "Your jumping and spinning kicks as special cards (flying knee, spinning back kick, jumping switch kick): big when they land, costly when they miss - balance-tested, critics, then your \"Build it?\"",
+        "after": "KICKFIGHT1"
+      },
+      {
+        "id": "VOICE2",
+        "who": "Opus console worker",
+        "title": "Two announcers talking (our own characters), one fixed voice each - sample first; waits for your money call (Google credits ran out)",
+        "after": ""
+      },
+      {
+        "id": "OVERHAND1",
+        "who": "console worker",
+        "title": "The overhand, made by us in Cascadeur: he leans his body in, the glove comes from out and above behind him (your words)",
+        "after": "KICKFIGHT1"
       },
       {
         "id": "FREEPLAY1",
@@ -6483,12 +6502,6 @@
         "who": "operator",
         "title": "Cascadeur 2026.3 by instruction: FIRST the overhand (no take anywhere), then kicks - 2026.3 is installed and our link works on it; waits only for your paid plan (Free cannot export)",
         "after": "KDPIC1"
-      },
-      {
-        "id": "SPECIALS1",
-        "who": "console worker",
-        "title": "Your jumping and spinning kicks as special cards (flying knee, spinning back kick, jumping switch kick): big when they land, costly when they miss - balance-tested, critics, then your \"Build it?\"",
-        "after": "KICKFIGHT1"
       }
     ],
     "waiting_seat": [
@@ -6795,6 +6808,12 @@
       }
     },
     "done_recently": [
+      {
+        "id": "HAND1",
+        "who": "Claude",
+        "title": "Web fight: cards in HEAD/BODY/LEGS columns, click his or your figure for that area, red reason on unusable cards, picture tiles (v0.597.16-21)",
+        "after": ""
+      },
       {
         "title": "Three fresh critics: fight screen round 4, cards v3, deck gear",
         "who": "",

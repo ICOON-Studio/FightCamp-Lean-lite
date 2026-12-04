@@ -199,6 +199,8 @@ func replay(scr) -> void:
 		flash.add_theme_color_override("font_color", Color.WHITE)
 	if _dmg_re == null:
 		_dmg_re = RegEx.create_from_string("-\\d+\\s*(HEAD|BODY|head|body)")
+	var bs: int = scr.panels.booth_side() if scr.get("panels") != null and scr.panels.has_method("booth_side") else -1
+	var used := {}   # NARREXE1: the booth holds its edge - a man's replay words on it go to the other edge, under the other man's
 	for k in [0, 1]:
 		var took: Array = _tk[1 - k]   # what k's punches took from the other man
 		var hits := 0
@@ -216,13 +218,14 @@ func replay(scr) -> void:
 			parts.append("-%d HEAD" % int(took[0]))
 		if int(took[1]) > 0:
 			parts.append("-%d BODY" % int(took[1]))
-		var right: bool = k == 1
+		var right: bool = (k == 1) != (k == bs)
 		var col: Color = Kit.ME if k == 0 else Kit.HIM
 		var box := Control.new()
 		box.name = "Replay%d" % k
 		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		box.size = Vector2(REPLAY_W, 230)
-		box.position = Vector2(1920.0 - 70.0 - REPLAY_W if right else 36.0, REPLAY_Y)
+		box.position = Vector2(1920.0 - 70.0 - REPLAY_W if right else 36.0, REPLAY_Y + (236.0 if used.has(right) else 0.0))
+		used[right] = true
 		rep.add_child(box)
 		var al := HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT
 		# a dark slanted slab behind, fading out toward the middle: the words read over the corner post and the crowd

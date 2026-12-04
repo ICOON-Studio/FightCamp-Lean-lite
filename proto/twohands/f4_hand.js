@@ -1,0 +1,109 @@
+/* THE HAND FOR BIG DECKS (S597, CARDFACE5 item 0, built by the main session).
+   Round 1 (v0.597.18): kind tabs. Owner on the kickboxing hand, 14 cards squeezed to ~70 px: "this looks terrible can read
+   anythiing from huds, you need to adjust the hud you need to figure it out because mma will ahve a lot of cards".
+   Round 2 (v0.597.20): ZONE COLUMNS, from his idea "the player clicks on opponents head select the kind of card then step in then
+   selects body and the kind of body shot" and the note he pasted with it: keep a tray, lay it out as the zones - HEAD / BODY /
+   LEGS columns, each card still showing its live HIT / DAMAGE / CRIT (compare at a glance, one click a punch), and his figure as a
+   shortcut that lights the matching column (here: his head / body / legs readouts in his corner panel - nothing is drawn on the
+   fighters, owner S562). The sim already runs on those three bars, so the columns are the fight's own model.
+   a. a card is never squeezed: full size (150 x 236) when the row has room, else the COMPACT face (150 x 112, two rows a column:
+      name, HIT, DAMAGE, CRIT - the extra line and the holo go to the hover panel);
+   b. a card that does not reach from here leaves its column; ONE chip "N OUT OF RANGE" (hover lists them);
+   c. still too wide: the columns' cards overlap like a held fan, the one under the mouse lifts;
+   d. Feint / Guard (the .mv cards) stay at the right.
+   groupHand runs after every render of #cards (fight4.html myLeadSeq); it only moves / shows / hides what is there. */
+const ZONES = [['head', 'HEAD'], ['body', 'BODY'], ['legs', 'LEGS']];
+const W = 150, GAP = 10, CHIP = 78;
+let lastRow = null, lastCards = null, lit = null;
+
+function css() { if (document.getElementById('f4hand-css')) return; const s = document.createElement('style'); s.id = 'f4hand-css';
+  s.textContent = '#cards.grp{gap:14px;align-items:flex-end}#cards.grp .ac{flex:0 0 ' + W + 'px;min-width:' + W + 'px;max-width:' + W + 'px}'
+    + '#cards .zc{display:flex;flex-direction:column;gap:4px;flex:none}'
+    + '#cards .zh{font-size:16px;font-style:italic;font-weight:700;letter-spacing:2px;color:#cfd6e6;padding:1px 10px;background:#0b1020d9;border-bottom:3px solid #ffffff38;cursor:pointer;white-space:nowrap}'
+    + '#cards .zh i{font-style:normal;color:#9fb0d0;margin-left:8px;font-size:14px}#cards .zc.lit .zh{background:var(--gold,#f5c542);color:#111;border-color:#111}#cards .zc.lit .zh i{color:#111}'
+    + '#cards .zc.lit .zg .ac{outline:3px solid var(--gold,#f5c542);outline-offset:-3px}'
+    + '#cards .zg{display:flex;gap:' + GAP + 'px}'
+    + '#cards.mini .zg{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,106px);gap:4px ' + GAP + 'px}'
+    + '#cards.mini .zg .ac{height:106px;padding-bottom:3px}#cards.mini .zg .ac .cfmed,#cards.mini .zg .ac .cfsp,#cards.mini .zg .ac .fx1,#cards.mini .zg .ac .cfflare{display:none}'
+    + '#cards.mini .zg .ac h3{font-size:19px;line-height:20px;margin:0 6px 1px}#cards.mini .zg .ac .nb{gap:4px}#cards.mini .zg .ac .nb span:nth-child(4){display:none}'
+    + '#cards .farchip{flex:0 0 ' + CHIP + 'px!important;min-width:' + CHIP + 'px!important;max-width:' + CHIP + 'px!important;justify-content:center;align-items:center;text-align:center;background:#0b1020;color:#ff8a80;font-size:15px;font-weight:700;font-style:italic;line-height:1.15;border:2px dashed #ff8a8077;cursor:default}'
+    + '#cards .farchip b{display:block;font-size:34px;font-style:normal;color:#ff5a4f}'
+    + '#cards.fan .zg .ac + .ac{margin-left:calc(var(--ov) * -1)}#cards.fan .zg .ac{position:relative}#cards.fan .zg .ac:hover{z-index:4;transform:translateY(-16px)}'
+    + '#ans:has(#cards.grp) #q{transform:translateY(-26px)}'
+    + '#cards .zh .zall{margin-left:12px;padding:0 8px;background:#111;color:var(--gold,#f5c542);font-size:13px;cursor:pointer}'
+    + '.f4zhot{cursor:pointer}.f4zhot:hover{outline:2px solid var(--gold,#f5c542);outline-offset:2px}';
+  document.head.appendChild(s); }
+
+export function groupHand(row, CARDS) {
+  css(); lastRow = row; lastCards = CARDS;
+  row.querySelector('.farchip')?.remove(); row.classList.remove('fan', 'mini');
+  for (const zc of [...row.querySelectorAll('.zc')]) { for (const el of [...zc.querySelectorAll('.ac')]) row.insertBefore(el, zc); zc.remove(); }
+  const leads = [...row.querySelectorAll('.ac.lead[data-id]')];
+  row.classList.toggle('grp', leads.length > 0); if (!leads.length) return;
+  const Z = new Map(), far = [];
+  for (const el of leads) { el.style.display = ''; const id = el.dataset.id, c = CARDS[id] || {}, tip = el.dataset.tip || '';
+    const m = /does not reach from (\w+) - it needs ([^<]+)/.exec(tip);
+    if (m && !el.classList.contains('pick')) { far.push([c.n || id, m[2]]); el.style.display = 'none'; continue; }
+    const z = ZONES.some(([k]) => k === c.zone) ? c.zone : 'head'; if (!Z.has(z)) Z.set(z, []); Z.get(z).push(el); }
+  const anchor = row.querySelector(':scope > .ac.mv') || null;   /* the columns go before Feint / Guard */
+  const only = lit && Z.has(lit) ? lit : null;   /* owner S597: "make it so cards are shown by area (headkicks , punches when i click oponent head etc)" */
+  if (only) for (const [k, els] of Z) if (k !== only) { for (const el of els) el.style.display = 'none'; Z.delete(k); }
+  for (const [k, n] of ZONES) { const els = Z.get(k); if (!els || !els.length) continue;
+    const ok = els.filter((e) => !e.classList.contains('off')).length;
+    const zc = document.createElement('div'); zc.className = 'zc' + (lit === k ? ' lit' : ''); zc.dataset.z = k;
+    zc.innerHTML = '<div class="zh" data-zh="' + k + '" data-tip="' + n.toLowerCase() + ': ' + ok + ' you can throw now, of ' + els.length + '">' + n + '<i>' + ok + '</i>' + (only ? '<b class="zall" data-zall="1" data-tip="show every card again">ALL</b>' : '') + '</div><div class="zg"></div>';
+    row.insertBefore(zc, anchor); const g = zc.querySelector('.zg'); for (const el of els) g.appendChild(el); }
+  if (far.length) { const chip = document.createElement('div'); chip.className = 'ac farchip';
+    chip.dataset.tip = '<span class=no>OUT OF RANGE FROM HERE</span>' + far.map(([n, r]) => n + ' - needs ' + r).join('<br>');
+    chip.innerHTML = '<b>' + far.length + '</b>OUT OF<br>RANGE';
+    row.insertBefore(chip, row.querySelector(':scope > .ac.mv') || null); }
+  const room = row.clientWidth, cols = [...row.querySelectorAll('.zc')], nIn = cols.map((zc) => zc.querySelectorAll('.ac').length);
+  const rest = [...row.children].filter((e) => e.classList.contains('ac') && e.style.display !== 'none').reduce((s, e) => s + (e.classList.contains('farchip') ? CHIP : W) + 14, 0);
+  const wide = (per) => nIn.reduce((s, n) => s + Math.ceil(n / per) * W + (Math.ceil(n / per) - 1) * GAP + 14, 0) + rest;
+  if (room > 0 && wide(1) > room) { row.classList.add('mini');
+    const need = wide(2); if (need > room) { const cards = nIn.reduce((s, n) => s + Math.ceil(n / 2), 0); row.classList.add('fan'); row.style.setProperty('--ov', Math.ceil((need - room) / Math.max(1, cards - cols.length) + 2) + 'px'); } }
+}
+
+function light(k) { lit = lit === k ? null : k; if (lastRow) groupHand(lastRow, lastCards); }
+/* his figure as the shortcut: his holo figure (head / torso / legs by where you click), his HEAD / BODY rings, his LEGS badge, all in
+   his corner panel: a click shows ONLY that area's cards (again or ALL = every card; a throw resets it) */
+function hotspots() { const P = document.getElementById('phim'); if (!P) return;
+  const fig = P.querySelector('svg.fig'); if (fig && !fig.dataset.f4z) { fig.dataset.f4z = 'fig'; fig.classList.add('f4zhot'); }
+  for (const e of P.querySelectorAll('.rg.rh, .rg.rb, [class*="leg"]')) { if (e.dataset.f4z) continue; e.dataset.f4z = e.classList.contains('rh') ? 'head' : e.classList.contains('rb') ? 'body' : 'legs'; e.classList.add('f4zhot'); } }
+document.addEventListener('click', (e) => { const h = e.target.closest('[data-zh]'); if (h && lastRow) { e.stopPropagation(); light(h.dataset.zh); return; }
+  if (e.target.closest('[data-zall]') && lastRow) { e.stopPropagation(); lit = null; groupHand(lastRow, lastCards); return; }
+  if (e.target.closest('#throw')) lit = null;   /* a new exchange opens on every card */
+  const f = e.target.closest('[data-f4z]'); if (f && lastRow) { e.stopPropagation(); let z = f.dataset.f4z;
+    if (z === 'fig') { const r = f.getBoundingClientRect(), y = (e.clientY - r.top) / r.height; z = y < 0.21 ? 'head' : y < 0.56 ? 'body' : 'legs'; }
+    light(z); } }, true);
+document.addEventListener('mouseover', () => { if (lastRow) hotspots(); }, { passive: true });
+
+/* DEFENCE BY AREA (owner S597: "my head shows hight guardn for example my torso low guard etc"): on his lead, a click on YOUR holo
+   figure (top left: head / torso / legs) or your HEAD / BODY ring shows only the answers that cover that area - head: Block high,
+   Slip / Roll, Step back, Clinch; body: Block low, Step back, Clinch; legs: Block low (it checks a low kick), Step back - and marks
+   the matching Block button. It never picks for you (a Block button commits). Again or ALL = every answer. */
+const COVER = { head: ['block:head', 'slip', 'roll', 'back', 'clinch'], body: ['block:body', 'back', 'clinch'], legs: ['block:body', 'back'] };
+let dlit = null;
+const ansKey = (el) => { try { const a = JSON.parse(el.getAttribute('data-ans') || '{}'); return a.t === 'block' ? 'block:' + (a.zone || 'head') : a.t; } catch (e) { return ''; } };
+function defArea(row) { const cards = [...row.querySelectorAll(':scope > .ac[data-ans]')]; if (!cards.length) return false;
+  row.querySelector('.dall')?.remove();
+  for (const c of cards) { c.style.display = ''; c.classList.remove('dmark'); for (const b of c.querySelectorAll('button[data-ans]')) b.classList.remove('dmark'); }
+  if (!dlit) return true; const keep = COVER[dlit];
+  for (const c of cards) { const ks = [ansKey(c), ...[...c.querySelectorAll('button[data-ans]')].map(ansKey)]; const hit = ks.filter((k) => keep.includes(k));
+    if (!hit.length) { c.style.display = 'none'; continue; } c.classList.add('dmark'); for (const b of c.querySelectorAll('button[data-ans]')) if (keep.includes(ansKey(b))) b.classList.add('dmark'); }
+  const all = document.createElement('div'); all.className = 'dall'; all.dataset.dall = '1'; all.dataset.tip = 'show every answer again'; all.innerHTML = dlit.toUpperCase() + '<b>ALL</b>'; row.insertBefore(all, row.firstChild); return true; }
+(function defCss() { const s = document.createElement('style'); s.textContent = '#cards .ac.dmark{outline:3px solid var(--gold,#f5c542);outline-offset:-3px}#cards button.dmark{outline:3px solid var(--gold,#f5c542)!important}'
+  + '#cards .dall{flex:0 0 78px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;background:#0b1020e6;color:var(--gold,#f5c542);font-size:17px;font-style:italic;font-weight:700;letter-spacing:1px;cursor:pointer;border:2px solid var(--gold,#f5c542)}'
+  + '#cards .dall b{background:var(--gold,#f5c542);color:#111;padding:2px 10px;font-size:14px}'; document.head.appendChild(s); })();
+function meHot() { const P = document.getElementById('pme'); if (!P) return; const fig = P.querySelector('svg.fig'); if (fig && !fig.dataset.f4d) { fig.dataset.f4d = 'fig'; fig.classList.add('f4zhot'); }
+  for (const e of P.querySelectorAll('.rg.rh, .rg.rb')) if (!e.dataset.f4d) { e.dataset.f4d = e.classList.contains('rh') ? 'head' : 'body'; e.classList.add('f4zhot'); } }
+document.addEventListener('mouseover', meHot, { passive: true });
+document.addEventListener('click', (e) => { const row = document.getElementById('cards'); if (!row) return;
+  if (e.target.closest('[data-dall]')) { e.stopPropagation(); dlit = null; defArea(row); return; }
+  const f = e.target.closest('[data-f4d]'); if (!f || !row.querySelector(':scope > .ac[data-ans]')) return; e.stopPropagation();
+  let z = f.dataset.f4d; if (z === 'fig') { const r = f.getBoundingClientRect(), y = (e.clientY - r.top) / r.height; z = y < 0.21 ? 'head' : y < 0.56 ? 'body' : 'legs'; }
+  dlit = dlit === z ? null : z; defArea(row); }, true);
+/* a new answer hand opens on every answer */
+const watchRow = () => { const row = document.getElementById('cards'); if (!row || row.dataset.f4dw) return; row.dataset.f4dw = '1';
+  new MutationObserver(() => { if (!row.querySelector(':scope > .ac[data-ans]')) dlit = null; }).observe(row, { childList: true }); };
+document.addEventListener('mouseover', watchRow, { passive: true, once: false });
