@@ -4770,17 +4770,17 @@
   },
   "blue_overhand_landed": {
    "files": [
-    "blue_rear_hook_landed_0.webp",
-    "blue_rear_hook_landed_1.webp",
-    "blue_rear_hook_landed_2.webp",
-    "blue_rear_hook_landed_3.webp",
-    "blue_rear_hook_landed_4.webp",
-    "blue_rear_hook_landed_5.webp",
-    "blue_rear_hook_landed_6.webp",
-    "blue_rear_hook_landed_7.webp",
-    "blue_rear_hook_landed_8.webp",
-    "blue_rear_hook_landed_9.webp",
-    "blue_rear_hook_landed_10.webp"
+    "blue_overhand_landed_0.webp",
+    "blue_overhand_landed_1.webp",
+    "blue_overhand_landed_2.webp",
+    "blue_overhand_landed_3.webp",
+    "blue_overhand_landed_4.webp",
+    "blue_overhand_landed_5.webp",
+    "blue_overhand_landed_6.webp",
+    "blue_overhand_landed_7.webp",
+    "blue_overhand_landed_8.webp",
+    "blue_overhand_landed_9.webp",
+    "blue_overhand_landed_10.webp"
    ],
    "offs": [
     -0.42,
@@ -4796,26 +4796,39 @@
     0.3
    ],
    "contact": 6,
-   "clip": "pro_right_hook_ft",
-   "hit": [
-    0.393,
-    0.258
+   "clip": "animo_Overhand",
+   "masks": [
+    "blue_overhand_landed_0_mask.png",
+    "blue_overhand_landed_1_mask.png",
+    "blue_overhand_landed_2_mask.png",
+    "blue_overhand_landed_3_mask.png",
+    "blue_overhand_landed_4_mask.png",
+    "blue_overhand_landed_5_mask.png",
+    "blue_overhand_landed_6_mask.png",
+    "blue_overhand_landed_7_mask.png",
+    "blue_overhand_landed_8_mask.png",
+    "blue_overhand_landed_9_mask.png",
+    "blue_overhand_landed_10_mask.png"
    ],
-   "same_as": "blue_rear_hook_landed"
+   "range": 3,
+   "hit": [
+    0.396,
+    0.255
+   ]
   },
   "blue_overhand_blocked": {
    "files": [
-    "blue_rear_hook_blocked_0.webp",
-    "blue_rear_hook_blocked_1.webp",
-    "blue_rear_hook_blocked_2.webp",
-    "blue_rear_hook_blocked_3.webp",
-    "blue_rear_hook_blocked_4.webp",
-    "blue_rear_hook_blocked_5.webp",
-    "blue_rear_hook_blocked_6.webp",
-    "blue_rear_hook_blocked_7.webp",
-    "blue_rear_hook_blocked_8.webp",
-    "blue_rear_hook_blocked_9.webp",
-    "blue_rear_hook_blocked_10.webp"
+    "blue_overhand_blocked_0.webp",
+    "blue_overhand_blocked_1.webp",
+    "blue_overhand_blocked_2.webp",
+    "blue_overhand_blocked_3.webp",
+    "blue_overhand_blocked_4.webp",
+    "blue_overhand_blocked_5.webp",
+    "blue_overhand_blocked_6.webp",
+    "blue_overhand_blocked_7.webp",
+    "blue_overhand_blocked_8.webp",
+    "blue_overhand_blocked_9.webp",
+    "blue_overhand_blocked_10.webp"
    ],
    "offs": [
     -0.42,
@@ -4831,26 +4844,39 @@
     0.3
    ],
    "contact": 6,
-   "clip": "pro_right_hook_ft",
-   "hit": [
-    0.428,
-    0.305
+   "clip": "animo_Overhand",
+   "masks": [
+    "blue_overhand_blocked_0_mask.png",
+    "blue_overhand_blocked_1_mask.png",
+    "blue_overhand_blocked_2_mask.png",
+    "blue_overhand_blocked_3_mask.png",
+    "blue_overhand_blocked_4_mask.png",
+    "blue_overhand_blocked_5_mask.png",
+    "blue_overhand_blocked_6_mask.png",
+    "blue_overhand_blocked_7_mask.png",
+    "blue_overhand_blocked_8_mask.png",
+    "blue_overhand_blocked_9_mask.png",
+    "blue_overhand_blocked_10_mask.png"
    ],
-   "same_as": "blue_rear_hook_blocked"
+   "range": 3,
+   "hit": [
+    0.443,
+    0.256
+   ]
   },
   "blue_overhand_missed": {
    "files": [
-    "blue_rear_hook_missed_0.webp",
-    "blue_rear_hook_missed_1.webp",
-    "blue_rear_hook_missed_2.webp",
-    "blue_rear_hook_missed_3.webp",
-    "blue_rear_hook_missed_4.webp",
-    "blue_rear_hook_missed_5.webp",
-    "blue_rear_hook_missed_6.webp",
-    "blue_rear_hook_missed_7.webp",
-    "blue_rear_hook_missed_8.webp",
-    "blue_rear_hook_missed_9.webp",
-    "blue_rear_hook_missed_10.webp"
+    "blue_overhand_missed_0.webp",
+    "blue_overhand_missed_1.webp",
+    "blue_overhand_missed_2.webp",
+    "blue_overhand_missed_3.webp",
+    "blue_overhand_missed_4.webp",
+    "blue_overhand_missed_5.webp",
+    "blue_overhand_missed_6.webp",
+    "blue_overhand_missed_7.webp",
+    "blue_overhand_missed_8.webp",
+    "blue_overhand_missed_9.webp",
+    "blue_overhand_missed_10.webp"
    ],
    "offs": [
     -0.42,
@@ -4866,12 +4892,25 @@
     0.3
    ],
    "contact": 6,
-   "clip": "pro_right_hook_ft",
-   "hit": [
-    0.4,
-    0.268
+   "clip": "animo_Overhand",
+   "masks": [
+    "blue_overhand_missed_0_mask.png",
+    "blue_overhand_missed_1_mask.png",
+    "blue_overhand_missed_2_mask.png",
+    "blue_overhand_missed_3_mask.png",
+    "blue_overhand_missed_4_mask.png",
+    "blue_overhand_missed_5_mask.png",
+    "blue_overhand_missed_6_mask.png",
+    "blue_overhand_missed_7_mask.png",
+    "blue_overhand_missed_8_mask.png",
+    "blue_overhand_missed_9_mask.png",
+    "blue_overhand_missed_10_mask.png"
    ],
-   "same_as": "blue_rear_hook_missed"
+   "range": 3,
+   "hit": [
+    0.413,
+    0.266
+   ]
   },
   "blue_overhand_ko": {
    "files": [
@@ -4906,17 +4945,17 @@
   },
   "red_overhand_landed": {
    "files": [
-    "red_rear_hook_landed_0.webp",
-    "red_rear_hook_landed_1.webp",
-    "red_rear_hook_landed_2.webp",
-    "red_rear_hook_landed_3.webp",
-    "red_rear_hook_landed_4.webp",
-    "red_rear_hook_landed_5.webp",
-    "red_rear_hook_landed_6.webp",
-    "red_rear_hook_landed_7.webp",
-    "red_rear_hook_landed_8.webp",
-    "red_rear_hook_landed_9.webp",
-    "red_rear_hook_landed_10.webp"
+    "red_overhand_landed_0.webp",
+    "red_overhand_landed_1.webp",
+    "red_overhand_landed_2.webp",
+    "red_overhand_landed_3.webp",
+    "red_overhand_landed_4.webp",
+    "red_overhand_landed_5.webp",
+    "red_overhand_landed_6.webp",
+    "red_overhand_landed_7.webp",
+    "red_overhand_landed_8.webp",
+    "red_overhand_landed_9.webp",
+    "red_overhand_landed_10.webp"
    ],
    "offs": [
     -0.42,
@@ -4932,26 +4971,39 @@
     0.3
    ],
    "contact": 6,
-   "clip": "pro_right_hook_ft",
-   "hit": [
-    0.712,
-    0.244
+   "clip": "animo_Overhand",
+   "masks": [
+    "red_overhand_landed_0_mask.png",
+    "red_overhand_landed_1_mask.png",
+    "red_overhand_landed_2_mask.png",
+    "red_overhand_landed_3_mask.png",
+    "red_overhand_landed_4_mask.png",
+    "red_overhand_landed_5_mask.png",
+    "red_overhand_landed_6_mask.png",
+    "red_overhand_landed_7_mask.png",
+    "red_overhand_landed_8_mask.png",
+    "red_overhand_landed_9_mask.png",
+    "red_overhand_landed_10_mask.png"
    ],
-   "same_as": "red_rear_hook_landed"
+   "range": 3,
+   "hit": [
+    0.709,
+    0.241
+   ]
   },
   "red_overhand_blocked": {
    "files": [
-    "red_rear_hook_blocked_0.webp",
-    "red_rear_hook_blocked_1.webp",
-    "red_rear_hook_blocked_2.webp",
-    "red_rear_hook_blocked_3.webp",
-    "red_rear_hook_blocked_4.webp",
-    "red_rear_hook_blocked_5.webp",
-    "red_rear_hook_blocked_6.webp",
-    "red_rear_hook_blocked_7.webp",
-    "red_rear_hook_blocked_8.webp",
-    "red_rear_hook_blocked_9.webp",
-    "red_rear_hook_blocked_10.webp"
+    "red_overhand_blocked_0.webp",
+    "red_overhand_blocked_1.webp",
+    "red_overhand_blocked_2.webp",
+    "red_overhand_blocked_3.webp",
+    "red_overhand_blocked_4.webp",
+    "red_overhand_blocked_5.webp",
+    "red_overhand_blocked_6.webp",
+    "red_overhand_blocked_7.webp",
+    "red_overhand_blocked_8.webp",
+    "red_overhand_blocked_9.webp",
+    "red_overhand_blocked_10.webp"
    ],
    "offs": [
     -0.42,
@@ -4967,26 +5019,39 @@
     0.3
    ],
    "contact": 6,
-   "clip": "pro_right_hook_ft",
-   "hit": [
-    0.679,
-    0.285
+   "clip": "animo_Overhand",
+   "masks": [
+    "red_overhand_blocked_0_mask.png",
+    "red_overhand_blocked_1_mask.png",
+    "red_overhand_blocked_2_mask.png",
+    "red_overhand_blocked_3_mask.png",
+    "red_overhand_blocked_4_mask.png",
+    "red_overhand_blocked_5_mask.png",
+    "red_overhand_blocked_6_mask.png",
+    "red_overhand_blocked_7_mask.png",
+    "red_overhand_blocked_8_mask.png",
+    "red_overhand_blocked_9_mask.png",
+    "red_overhand_blocked_10_mask.png"
    ],
-   "same_as": "red_rear_hook_blocked"
+   "range": 3,
+   "hit": [
+    0.66,
+    0.247
+   ]
   },
   "red_overhand_missed": {
    "files": [
-    "red_rear_hook_missed_0.webp",
-    "red_rear_hook_missed_1.webp",
-    "red_rear_hook_missed_2.webp",
-    "red_rear_hook_missed_3.webp",
-    "red_rear_hook_missed_4.webp",
-    "red_rear_hook_missed_5.webp",
-    "red_rear_hook_missed_6.webp",
-    "red_rear_hook_missed_7.webp",
-    "red_rear_hook_missed_8.webp",
-    "red_rear_hook_missed_9.webp",
-    "red_rear_hook_missed_10.webp"
+    "red_overhand_missed_0.webp",
+    "red_overhand_missed_1.webp",
+    "red_overhand_missed_2.webp",
+    "red_overhand_missed_3.webp",
+    "red_overhand_missed_4.webp",
+    "red_overhand_missed_5.webp",
+    "red_overhand_missed_6.webp",
+    "red_overhand_missed_7.webp",
+    "red_overhand_missed_8.webp",
+    "red_overhand_missed_9.webp",
+    "red_overhand_missed_10.webp"
    ],
    "offs": [
     -0.42,
@@ -5002,12 +5067,25 @@
     0.3
    ],
    "contact": 6,
-   "clip": "pro_right_hook_ft",
-   "hit": [
-    0.706,
-    0.285
+   "clip": "animo_Overhand",
+   "masks": [
+    "red_overhand_missed_0_mask.png",
+    "red_overhand_missed_1_mask.png",
+    "red_overhand_missed_2_mask.png",
+    "red_overhand_missed_3_mask.png",
+    "red_overhand_missed_4_mask.png",
+    "red_overhand_missed_5_mask.png",
+    "red_overhand_missed_6_mask.png",
+    "red_overhand_missed_7_mask.png",
+    "red_overhand_missed_8_mask.png",
+    "red_overhand_missed_9_mask.png",
+    "red_overhand_missed_10_mask.png"
    ],
-   "same_as": "red_rear_hook_missed"
+   "range": 3,
+   "hit": [
+    0.647,
+    0.283
+   ]
   },
   "red_overhand_ko": {
    "files": [
@@ -8935,17 +9013,17 @@
   },
   "blue_overhand_landed_r2": {
    "files": [
-    "blue_rear_hook_landed_r2_0.webp",
-    "blue_rear_hook_landed_r2_1.webp",
-    "blue_rear_hook_landed_r2_2.webp",
-    "blue_rear_hook_landed_r2_3.webp",
-    "blue_rear_hook_landed_r2_4.webp",
-    "blue_rear_hook_landed_r2_5.webp",
-    "blue_rear_hook_landed_r2_6.webp",
-    "blue_rear_hook_landed_r2_7.webp",
-    "blue_rear_hook_landed_r2_8.webp",
-    "blue_rear_hook_landed_r2_9.webp",
-    "blue_rear_hook_landed_r2_10.webp"
+    "blue_overhand_landed_r2_0.webp",
+    "blue_overhand_landed_r2_1.webp",
+    "blue_overhand_landed_r2_2.webp",
+    "blue_overhand_landed_r2_3.webp",
+    "blue_overhand_landed_r2_4.webp",
+    "blue_overhand_landed_r2_5.webp",
+    "blue_overhand_landed_r2_6.webp",
+    "blue_overhand_landed_r2_7.webp",
+    "blue_overhand_landed_r2_8.webp",
+    "blue_overhand_landed_r2_9.webp",
+    "blue_overhand_landed_r2_10.webp"
    ],
    "offs": [
     -0.42,
@@ -8961,27 +9039,39 @@
     0.3
    ],
    "contact": 6,
-   "clip": "pro_right_hook_ft",
+   "clip": "animo_Overhand",
+   "masks": [
+    "blue_overhand_landed_r2_0_mask.png",
+    "blue_overhand_landed_r2_1_mask.png",
+    "blue_overhand_landed_r2_2_mask.png",
+    "blue_overhand_landed_r2_3_mask.png",
+    "blue_overhand_landed_r2_4_mask.png",
+    "blue_overhand_landed_r2_5_mask.png",
+    "blue_overhand_landed_r2_6_mask.png",
+    "blue_overhand_landed_r2_7_mask.png",
+    "blue_overhand_landed_r2_8_mask.png",
+    "blue_overhand_landed_r2_9_mask.png",
+    "blue_overhand_landed_r2_10_mask.png"
+   ],
    "range": 2,
    "hit": [
-    0.393,
-    0.258
-   ],
-   "same_as": "blue_rear_hook_landed_r2"
+    0.396,
+    0.255
+   ]
   },
   "blue_overhand_blocked_r2": {
    "files": [
-    "blue_rear_hook_blocked_r2_0.webp",
-    "blue_rear_hook_blocked_r2_1.webp",
-    "blue_rear_hook_blocked_r2_2.webp",
-    "blue_rear_hook_blocked_r2_3.webp",
-    "blue_rear_hook_blocked_r2_4.webp",
-    "blue_rear_hook_blocked_r2_5.webp",
-    "blue_rear_hook_blocked_r2_6.webp",
-    "blue_rear_hook_blocked_r2_7.webp",
-    "blue_rear_hook_blocked_r2_8.webp",
-    "blue_rear_hook_blocked_r2_9.webp",
-    "blue_rear_hook_blocked_r2_10.webp"
+    "blue_overhand_blocked_r2_0.webp",
+    "blue_overhand_blocked_r2_1.webp",
+    "blue_overhand_blocked_r2_2.webp",
+    "blue_overhand_blocked_r2_3.webp",
+    "blue_overhand_blocked_r2_4.webp",
+    "blue_overhand_blocked_r2_5.webp",
+    "blue_overhand_blocked_r2_6.webp",
+    "blue_overhand_blocked_r2_7.webp",
+    "blue_overhand_blocked_r2_8.webp",
+    "blue_overhand_blocked_r2_9.webp",
+    "blue_overhand_blocked_r2_10.webp"
    ],
    "offs": [
     -0.42,
@@ -8997,27 +9087,39 @@
     0.3
    ],
    "contact": 6,
-   "clip": "pro_right_hook_ft",
+   "clip": "animo_Overhand",
+   "masks": [
+    "blue_overhand_blocked_r2_0_mask.png",
+    "blue_overhand_blocked_r2_1_mask.png",
+    "blue_overhand_blocked_r2_2_mask.png",
+    "blue_overhand_blocked_r2_3_mask.png",
+    "blue_overhand_blocked_r2_4_mask.png",
+    "blue_overhand_blocked_r2_5_mask.png",
+    "blue_overhand_blocked_r2_6_mask.png",
+    "blue_overhand_blocked_r2_7_mask.png",
+    "blue_overhand_blocked_r2_8_mask.png",
+    "blue_overhand_blocked_r2_9_mask.png",
+    "blue_overhand_blocked_r2_10_mask.png"
+   ],
    "range": 2,
    "hit": [
-    0.428,
-    0.305
-   ],
-   "same_as": "blue_rear_hook_blocked_r2"
+    0.443,
+    0.256
+   ]
   },
   "blue_overhand_missed_r2": {
    "files": [
-    "blue_rear_hook_missed_r2_0.webp",
-    "blue_rear_hook_missed_r2_1.webp",
-    "blue_rear_hook_missed_r2_2.webp",
-    "blue_rear_hook_missed_r2_3.webp",
-    "blue_rear_hook_missed_r2_4.webp",
-    "blue_rear_hook_missed_r2_5.webp",
-    "blue_rear_hook_missed_r2_6.webp",
-    "blue_rear_hook_missed_r2_7.webp",
-    "blue_rear_hook_missed_r2_8.webp",
-    "blue_rear_hook_missed_r2_9.webp",
-    "blue_rear_hook_missed_r2_10.webp"
+    "blue_overhand_missed_r2_0.webp",
+    "blue_overhand_missed_r2_1.webp",
+    "blue_overhand_missed_r2_2.webp",
+    "blue_overhand_missed_r2_3.webp",
+    "blue_overhand_missed_r2_4.webp",
+    "blue_overhand_missed_r2_5.webp",
+    "blue_overhand_missed_r2_6.webp",
+    "blue_overhand_missed_r2_7.webp",
+    "blue_overhand_missed_r2_8.webp",
+    "blue_overhand_missed_r2_9.webp",
+    "blue_overhand_missed_r2_10.webp"
    ],
    "offs": [
     -0.42,
@@ -9033,27 +9135,39 @@
     0.3
    ],
    "contact": 6,
-   "clip": "pro_right_hook_ft",
+   "clip": "animo_Overhand",
+   "masks": [
+    "blue_overhand_missed_r2_0_mask.png",
+    "blue_overhand_missed_r2_1_mask.png",
+    "blue_overhand_missed_r2_2_mask.png",
+    "blue_overhand_missed_r2_3_mask.png",
+    "blue_overhand_missed_r2_4_mask.png",
+    "blue_overhand_missed_r2_5_mask.png",
+    "blue_overhand_missed_r2_6_mask.png",
+    "blue_overhand_missed_r2_7_mask.png",
+    "blue_overhand_missed_r2_8_mask.png",
+    "blue_overhand_missed_r2_9_mask.png",
+    "blue_overhand_missed_r2_10_mask.png"
+   ],
    "range": 2,
    "hit": [
-    0.4,
-    0.268
-   ],
-   "same_as": "blue_rear_hook_missed_r2"
+    0.413,
+    0.266
+   ]
   },
   "red_overhand_landed_r2": {
    "files": [
-    "red_rear_hook_landed_r2_0.webp",
-    "red_rear_hook_landed_r2_1.webp",
-    "red_rear_hook_landed_r2_2.webp",
-    "red_rear_hook_landed_r2_3.webp",
-    "red_rear_hook_landed_r2_4.webp",
-    "red_rear_hook_landed_r2_5.webp",
-    "red_rear_hook_landed_r2_6.webp",
-    "red_rear_hook_landed_r2_7.webp",
-    "red_rear_hook_landed_r2_8.webp",
-    "red_rear_hook_landed_r2_9.webp",
-    "red_rear_hook_landed_r2_10.webp"
+    "red_overhand_landed_r2_0.webp",
+    "red_overhand_landed_r2_1.webp",
+    "red_overhand_landed_r2_2.webp",
+    "red_overhand_landed_r2_3.webp",
+    "red_overhand_landed_r2_4.webp",
+    "red_overhand_landed_r2_5.webp",
+    "red_overhand_landed_r2_6.webp",
+    "red_overhand_landed_r2_7.webp",
+    "red_overhand_landed_r2_8.webp",
+    "red_overhand_landed_r2_9.webp",
+    "red_overhand_landed_r2_10.webp"
    ],
    "offs": [
     -0.42,
@@ -9069,27 +9183,39 @@
     0.3
    ],
    "contact": 6,
-   "clip": "pro_right_hook_ft",
+   "clip": "animo_Overhand",
+   "masks": [
+    "red_overhand_landed_r2_0_mask.png",
+    "red_overhand_landed_r2_1_mask.png",
+    "red_overhand_landed_r2_2_mask.png",
+    "red_overhand_landed_r2_3_mask.png",
+    "red_overhand_landed_r2_4_mask.png",
+    "red_overhand_landed_r2_5_mask.png",
+    "red_overhand_landed_r2_6_mask.png",
+    "red_overhand_landed_r2_7_mask.png",
+    "red_overhand_landed_r2_8_mask.png",
+    "red_overhand_landed_r2_9_mask.png",
+    "red_overhand_landed_r2_10_mask.png"
+   ],
    "range": 2,
    "hit": [
-    0.712,
-    0.244
-   ],
-   "same_as": "red_rear_hook_landed_r2"
+    0.709,
+    0.241
+   ]
   },
   "red_overhand_blocked_r2": {
    "files": [
-    "red_rear_hook_blocked_r2_0.webp",
-    "red_rear_hook_blocked_r2_1.webp",
-    "red_rear_hook_blocked_r2_2.webp",
-    "red_rear_hook_blocked_r2_3.webp",
-    "red_rear_hook_blocked_r2_4.webp",
-    "red_rear_hook_blocked_r2_5.webp",
-    "red_rear_hook_blocked_r2_6.webp",
-    "red_rear_hook_blocked_r2_7.webp",
-    "red_rear_hook_blocked_r2_8.webp",
-    "red_rear_hook_blocked_r2_9.webp",
-    "red_rear_hook_blocked_r2_10.webp"
+    "red_overhand_blocked_r2_0.webp",
+    "red_overhand_blocked_r2_1.webp",
+    "red_overhand_blocked_r2_2.webp",
+    "red_overhand_blocked_r2_3.webp",
+    "red_overhand_blocked_r2_4.webp",
+    "red_overhand_blocked_r2_5.webp",
+    "red_overhand_blocked_r2_6.webp",
+    "red_overhand_blocked_r2_7.webp",
+    "red_overhand_blocked_r2_8.webp",
+    "red_overhand_blocked_r2_9.webp",
+    "red_overhand_blocked_r2_10.webp"
    ],
    "offs": [
     -0.42,
@@ -9105,27 +9231,39 @@
     0.3
    ],
    "contact": 6,
-   "clip": "pro_right_hook_ft",
+   "clip": "animo_Overhand",
+   "masks": [
+    "red_overhand_blocked_r2_0_mask.png",
+    "red_overhand_blocked_r2_1_mask.png",
+    "red_overhand_blocked_r2_2_mask.png",
+    "red_overhand_blocked_r2_3_mask.png",
+    "red_overhand_blocked_r2_4_mask.png",
+    "red_overhand_blocked_r2_5_mask.png",
+    "red_overhand_blocked_r2_6_mask.png",
+    "red_overhand_blocked_r2_7_mask.png",
+    "red_overhand_blocked_r2_8_mask.png",
+    "red_overhand_blocked_r2_9_mask.png",
+    "red_overhand_blocked_r2_10_mask.png"
+   ],
    "range": 2,
    "hit": [
-    0.679,
-    0.285
-   ],
-   "same_as": "red_rear_hook_blocked_r2"
+    0.66,
+    0.247
+   ]
   },
   "red_overhand_missed_r2": {
    "files": [
-    "red_rear_hook_missed_r2_0.webp",
-    "red_rear_hook_missed_r2_1.webp",
-    "red_rear_hook_missed_r2_2.webp",
-    "red_rear_hook_missed_r2_3.webp",
-    "red_rear_hook_missed_r2_4.webp",
-    "red_rear_hook_missed_r2_5.webp",
-    "red_rear_hook_missed_r2_6.webp",
-    "red_rear_hook_missed_r2_7.webp",
-    "red_rear_hook_missed_r2_8.webp",
-    "red_rear_hook_missed_r2_9.webp",
-    "red_rear_hook_missed_r2_10.webp"
+    "red_overhand_missed_r2_0.webp",
+    "red_overhand_missed_r2_1.webp",
+    "red_overhand_missed_r2_2.webp",
+    "red_overhand_missed_r2_3.webp",
+    "red_overhand_missed_r2_4.webp",
+    "red_overhand_missed_r2_5.webp",
+    "red_overhand_missed_r2_6.webp",
+    "red_overhand_missed_r2_7.webp",
+    "red_overhand_missed_r2_8.webp",
+    "red_overhand_missed_r2_9.webp",
+    "red_overhand_missed_r2_10.webp"
    ],
    "offs": [
     -0.42,
@@ -9141,13 +9279,25 @@
     0.3
    ],
    "contact": 6,
-   "clip": "pro_right_hook_ft",
+   "clip": "animo_Overhand",
+   "masks": [
+    "red_overhand_missed_r2_0_mask.png",
+    "red_overhand_missed_r2_1_mask.png",
+    "red_overhand_missed_r2_2_mask.png",
+    "red_overhand_missed_r2_3_mask.png",
+    "red_overhand_missed_r2_4_mask.png",
+    "red_overhand_missed_r2_5_mask.png",
+    "red_overhand_missed_r2_6_mask.png",
+    "red_overhand_missed_r2_7_mask.png",
+    "red_overhand_missed_r2_8_mask.png",
+    "red_overhand_missed_r2_9_mask.png",
+    "red_overhand_missed_r2_10_mask.png"
+   ],
    "range": 2,
    "hit": [
-    0.706,
-    0.285
-   ],
-   "same_as": "red_rear_hook_missed_r2"
+    0.647,
+    0.283
+   ]
   },
   "blue_body_cross_blocked_r1": {
    "files": [
@@ -11053,17 +11203,17 @@
   },
   "blue_overhand_landed_r1": {
    "files": [
-    "blue_rear_hook_landed_r1_0.webp",
-    "blue_rear_hook_landed_r1_1.webp",
-    "blue_rear_hook_landed_r1_2.webp",
-    "blue_rear_hook_landed_r1_3.webp",
-    "blue_rear_hook_landed_r1_4.webp",
-    "blue_rear_hook_landed_r1_5.webp",
-    "blue_rear_hook_landed_r1_6.webp",
-    "blue_rear_hook_landed_r1_7.webp",
-    "blue_rear_hook_landed_r1_8.webp",
-    "blue_rear_hook_landed_r1_9.webp",
-    "blue_rear_hook_landed_r1_10.webp"
+    "blue_overhand_landed_r1_0.webp",
+    "blue_overhand_landed_r1_1.webp",
+    "blue_overhand_landed_r1_2.webp",
+    "blue_overhand_landed_r1_3.webp",
+    "blue_overhand_landed_r1_4.webp",
+    "blue_overhand_landed_r1_5.webp",
+    "blue_overhand_landed_r1_6.webp",
+    "blue_overhand_landed_r1_7.webp",
+    "blue_overhand_landed_r1_8.webp",
+    "blue_overhand_landed_r1_9.webp",
+    "blue_overhand_landed_r1_10.webp"
    ],
    "offs": [
     -0.42,
@@ -11079,27 +11229,39 @@
     0.3
    ],
    "contact": 6,
-   "clip": "pro_right_hook_ft",
+   "clip": "animo_Overhand",
+   "masks": [
+    "blue_overhand_landed_r1_0_mask.png",
+    "blue_overhand_landed_r1_1_mask.png",
+    "blue_overhand_landed_r1_2_mask.png",
+    "blue_overhand_landed_r1_3_mask.png",
+    "blue_overhand_landed_r1_4_mask.png",
+    "blue_overhand_landed_r1_5_mask.png",
+    "blue_overhand_landed_r1_6_mask.png",
+    "blue_overhand_landed_r1_7_mask.png",
+    "blue_overhand_landed_r1_8_mask.png",
+    "blue_overhand_landed_r1_9_mask.png",
+    "blue_overhand_landed_r1_10_mask.png"
+   ],
    "range": 1,
    "hit": [
-    0.393,
-    0.258
-   ],
-   "same_as": "blue_rear_hook_landed_r1"
+    0.396,
+    0.255
+   ]
   },
   "blue_overhand_blocked_r1": {
    "files": [
-    "blue_rear_hook_blocked_r1_0.webp",
-    "blue_rear_hook_blocked_r1_1.webp",
-    "blue_rear_hook_blocked_r1_2.webp",
-    "blue_rear_hook_blocked_r1_3.webp",
-    "blue_rear_hook_blocked_r1_4.webp",
-    "blue_rear_hook_blocked_r1_5.webp",
-    "blue_rear_hook_blocked_r1_6.webp",
-    "blue_rear_hook_blocked_r1_7.webp",
-    "blue_rear_hook_blocked_r1_8.webp",
-    "blue_rear_hook_blocked_r1_9.webp",
-    "blue_rear_hook_blocked_r1_10.webp"
+    "blue_overhand_blocked_r1_0.webp",
+    "blue_overhand_blocked_r1_1.webp",
+    "blue_overhand_blocked_r1_2.webp",
+    "blue_overhand_blocked_r1_3.webp",
+    "blue_overhand_blocked_r1_4.webp",
+    "blue_overhand_blocked_r1_5.webp",
+    "blue_overhand_blocked_r1_6.webp",
+    "blue_overhand_blocked_r1_7.webp",
+    "blue_overhand_blocked_r1_8.webp",
+    "blue_overhand_blocked_r1_9.webp",
+    "blue_overhand_blocked_r1_10.webp"
    ],
    "offs": [
     -0.42,
@@ -11115,27 +11277,39 @@
     0.3
    ],
    "contact": 6,
-   "clip": "pro_right_hook_ft",
+   "clip": "animo_Overhand",
+   "masks": [
+    "blue_overhand_blocked_r1_0_mask.png",
+    "blue_overhand_blocked_r1_1_mask.png",
+    "blue_overhand_blocked_r1_2_mask.png",
+    "blue_overhand_blocked_r1_3_mask.png",
+    "blue_overhand_blocked_r1_4_mask.png",
+    "blue_overhand_blocked_r1_5_mask.png",
+    "blue_overhand_blocked_r1_6_mask.png",
+    "blue_overhand_blocked_r1_7_mask.png",
+    "blue_overhand_blocked_r1_8_mask.png",
+    "blue_overhand_blocked_r1_9_mask.png",
+    "blue_overhand_blocked_r1_10_mask.png"
+   ],
    "range": 1,
    "hit": [
-    0.428,
-    0.305
-   ],
-   "same_as": "blue_rear_hook_blocked_r1"
+    0.443,
+    0.256
+   ]
   },
   "blue_overhand_missed_r1": {
    "files": [
-    "blue_rear_hook_missed_r1_0.webp",
-    "blue_rear_hook_missed_r1_1.webp",
-    "blue_rear_hook_missed_r1_2.webp",
-    "blue_rear_hook_missed_r1_3.webp",
-    "blue_rear_hook_missed_r1_4.webp",
-    "blue_rear_hook_missed_r1_5.webp",
-    "blue_rear_hook_missed_r1_6.webp",
-    "blue_rear_hook_missed_r1_7.webp",
-    "blue_rear_hook_missed_r1_8.webp",
-    "blue_rear_hook_missed_r1_9.webp",
-    "blue_rear_hook_missed_r1_10.webp"
+    "blue_overhand_missed_r1_0.webp",
+    "blue_overhand_missed_r1_1.webp",
+    "blue_overhand_missed_r1_2.webp",
+    "blue_overhand_missed_r1_3.webp",
+    "blue_overhand_missed_r1_4.webp",
+    "blue_overhand_missed_r1_5.webp",
+    "blue_overhand_missed_r1_6.webp",
+    "blue_overhand_missed_r1_7.webp",
+    "blue_overhand_missed_r1_8.webp",
+    "blue_overhand_missed_r1_9.webp",
+    "blue_overhand_missed_r1_10.webp"
    ],
    "offs": [
     -0.42,
@@ -11151,27 +11325,39 @@
     0.3
    ],
    "contact": 6,
-   "clip": "pro_right_hook_ft",
+   "clip": "animo_Overhand",
+   "masks": [
+    "blue_overhand_missed_r1_0_mask.png",
+    "blue_overhand_missed_r1_1_mask.png",
+    "blue_overhand_missed_r1_2_mask.png",
+    "blue_overhand_missed_r1_3_mask.png",
+    "blue_overhand_missed_r1_4_mask.png",
+    "blue_overhand_missed_r1_5_mask.png",
+    "blue_overhand_missed_r1_6_mask.png",
+    "blue_overhand_missed_r1_7_mask.png",
+    "blue_overhand_missed_r1_8_mask.png",
+    "blue_overhand_missed_r1_9_mask.png",
+    "blue_overhand_missed_r1_10_mask.png"
+   ],
    "range": 1,
    "hit": [
-    0.4,
-    0.268
-   ],
-   "same_as": "blue_rear_hook_missed_r1"
+    0.413,
+    0.266
+   ]
   },
   "red_overhand_landed_r1": {
    "files": [
-    "red_rear_hook_landed_r1_0.webp",
-    "red_rear_hook_landed_r1_1.webp",
-    "red_rear_hook_landed_r1_2.webp",
-    "red_rear_hook_landed_r1_3.webp",
-    "red_rear_hook_landed_r1_4.webp",
-    "red_rear_hook_landed_r1_5.webp",
-    "red_rear_hook_landed_r1_6.webp",
-    "red_rear_hook_landed_r1_7.webp",
-    "red_rear_hook_landed_r1_8.webp",
-    "red_rear_hook_landed_r1_9.webp",
-    "red_rear_hook_landed_r1_10.webp"
+    "red_overhand_landed_r1_0.webp",
+    "red_overhand_landed_r1_1.webp",
+    "red_overhand_landed_r1_2.webp",
+    "red_overhand_landed_r1_3.webp",
+    "red_overhand_landed_r1_4.webp",
+    "red_overhand_landed_r1_5.webp",
+    "red_overhand_landed_r1_6.webp",
+    "red_overhand_landed_r1_7.webp",
+    "red_overhand_landed_r1_8.webp",
+    "red_overhand_landed_r1_9.webp",
+    "red_overhand_landed_r1_10.webp"
    ],
    "offs": [
     -0.42,
@@ -11187,27 +11373,39 @@
     0.3
    ],
    "contact": 6,
-   "clip": "pro_right_hook_ft",
+   "clip": "animo_Overhand",
+   "masks": [
+    "red_overhand_landed_r1_0_mask.png",
+    "red_overhand_landed_r1_1_mask.png",
+    "red_overhand_landed_r1_2_mask.png",
+    "red_overhand_landed_r1_3_mask.png",
+    "red_overhand_landed_r1_4_mask.png",
+    "red_overhand_landed_r1_5_mask.png",
+    "red_overhand_landed_r1_6_mask.png",
+    "red_overhand_landed_r1_7_mask.png",
+    "red_overhand_landed_r1_8_mask.png",
+    "red_overhand_landed_r1_9_mask.png",
+    "red_overhand_landed_r1_10_mask.png"
+   ],
    "range": 1,
    "hit": [
-    0.712,
-    0.244
-   ],
-   "same_as": "red_rear_hook_landed_r1"
+    0.709,
+    0.241
+   ]
   },
   "red_overhand_blocked_r1": {
    "files": [
-    "red_rear_hook_blocked_r1_0.webp",
-    "red_rear_hook_blocked_r1_1.webp",
-    "red_rear_hook_blocked_r1_2.webp",
-    "red_rear_hook_blocked_r1_3.webp",
-    "red_rear_hook_blocked_r1_4.webp",
-    "red_rear_hook_blocked_r1_5.webp",
-    "red_rear_hook_blocked_r1_6.webp",
-    "red_rear_hook_blocked_r1_7.webp",
-    "red_rear_hook_blocked_r1_8.webp",
-    "red_rear_hook_blocked_r1_9.webp",
-    "red_rear_hook_blocked_r1_10.webp"
+    "red_overhand_blocked_r1_0.webp",
+    "red_overhand_blocked_r1_1.webp",
+    "red_overhand_blocked_r1_2.webp",
+    "red_overhand_blocked_r1_3.webp",
+    "red_overhand_blocked_r1_4.webp",
+    "red_overhand_blocked_r1_5.webp",
+    "red_overhand_blocked_r1_6.webp",
+    "red_overhand_blocked_r1_7.webp",
+    "red_overhand_blocked_r1_8.webp",
+    "red_overhand_blocked_r1_9.webp",
+    "red_overhand_blocked_r1_10.webp"
    ],
    "offs": [
     -0.42,
@@ -11223,27 +11421,39 @@
     0.3
    ],
    "contact": 6,
-   "clip": "pro_right_hook_ft",
+   "clip": "animo_Overhand",
+   "masks": [
+    "red_overhand_blocked_r1_0_mask.png",
+    "red_overhand_blocked_r1_1_mask.png",
+    "red_overhand_blocked_r1_2_mask.png",
+    "red_overhand_blocked_r1_3_mask.png",
+    "red_overhand_blocked_r1_4_mask.png",
+    "red_overhand_blocked_r1_5_mask.png",
+    "red_overhand_blocked_r1_6_mask.png",
+    "red_overhand_blocked_r1_7_mask.png",
+    "red_overhand_blocked_r1_8_mask.png",
+    "red_overhand_blocked_r1_9_mask.png",
+    "red_overhand_blocked_r1_10_mask.png"
+   ],
    "range": 1,
    "hit": [
-    0.679,
-    0.285
-   ],
-   "same_as": "red_rear_hook_blocked_r1"
+    0.66,
+    0.247
+   ]
   },
   "red_overhand_missed_r1": {
    "files": [
-    "red_rear_hook_missed_r1_0.webp",
-    "red_rear_hook_missed_r1_1.webp",
-    "red_rear_hook_missed_r1_2.webp",
-    "red_rear_hook_missed_r1_3.webp",
-    "red_rear_hook_missed_r1_4.webp",
-    "red_rear_hook_missed_r1_5.webp",
-    "red_rear_hook_missed_r1_6.webp",
-    "red_rear_hook_missed_r1_7.webp",
-    "red_rear_hook_missed_r1_8.webp",
-    "red_rear_hook_missed_r1_9.webp",
-    "red_rear_hook_missed_r1_10.webp"
+    "red_overhand_missed_r1_0.webp",
+    "red_overhand_missed_r1_1.webp",
+    "red_overhand_missed_r1_2.webp",
+    "red_overhand_missed_r1_3.webp",
+    "red_overhand_missed_r1_4.webp",
+    "red_overhand_missed_r1_5.webp",
+    "red_overhand_missed_r1_6.webp",
+    "red_overhand_missed_r1_7.webp",
+    "red_overhand_missed_r1_8.webp",
+    "red_overhand_missed_r1_9.webp",
+    "red_overhand_missed_r1_10.webp"
    ],
    "offs": [
     -0.42,
@@ -11259,13 +11469,25 @@
     0.3
    ],
    "contact": 6,
-   "clip": "pro_right_hook_ft",
+   "clip": "animo_Overhand",
+   "masks": [
+    "red_overhand_missed_r1_0_mask.png",
+    "red_overhand_missed_r1_1_mask.png",
+    "red_overhand_missed_r1_2_mask.png",
+    "red_overhand_missed_r1_3_mask.png",
+    "red_overhand_missed_r1_4_mask.png",
+    "red_overhand_missed_r1_5_mask.png",
+    "red_overhand_missed_r1_6_mask.png",
+    "red_overhand_missed_r1_7_mask.png",
+    "red_overhand_missed_r1_8_mask.png",
+    "red_overhand_missed_r1_9_mask.png",
+    "red_overhand_missed_r1_10_mask.png"
+   ],
    "range": 1,
    "hit": [
-    0.706,
-    0.285
-   ],
-   "same_as": "red_rear_hook_missed_r1"
+    0.647,
+    0.283
+   ]
   },
   "blue_body_cross_short": {
    "files": [
@@ -11917,17 +12139,17 @@
   },
   "blue_overhand_short": {
    "files": [
-    "blue_rear_hook_short_0.webp",
-    "blue_rear_hook_short_1.webp",
-    "blue_rear_hook_short_2.webp",
-    "blue_rear_hook_short_3.webp",
-    "blue_rear_hook_short_4.webp",
-    "blue_rear_hook_short_5.webp",
-    "blue_rear_hook_short_6.webp",
-    "blue_rear_hook_short_7.webp",
-    "blue_rear_hook_short_8.webp",
-    "blue_rear_hook_short_9.webp",
-    "blue_rear_hook_short_10.webp"
+    "blue_overhand_short_0.webp",
+    "blue_overhand_short_1.webp",
+    "blue_overhand_short_2.webp",
+    "blue_overhand_short_3.webp",
+    "blue_overhand_short_4.webp",
+    "blue_overhand_short_5.webp",
+    "blue_overhand_short_6.webp",
+    "blue_overhand_short_7.webp",
+    "blue_overhand_short_8.webp",
+    "blue_overhand_short_9.webp",
+    "blue_overhand_short_10.webp"
    ],
    "offs": [
     -0.42,
@@ -11943,27 +12165,39 @@
     0.3
    ],
    "contact": 6,
-   "clip": "pro_right_hook_ft",
+   "clip": "animo_Overhand",
+   "masks": [
+    "blue_overhand_short_0_mask.png",
+    "blue_overhand_short_1_mask.png",
+    "blue_overhand_short_2_mask.png",
+    "blue_overhand_short_3_mask.png",
+    "blue_overhand_short_4_mask.png",
+    "blue_overhand_short_5_mask.png",
+    "blue_overhand_short_6_mask.png",
+    "blue_overhand_short_7_mask.png",
+    "blue_overhand_short_8_mask.png",
+    "blue_overhand_short_9_mask.png",
+    "blue_overhand_short_10_mask.png"
+   ],
    "range": 3,
    "hit": [
-    0.57,
-    0.268
-   ],
-   "same_as": "blue_rear_hook_short"
+    0.571,
+    0.265
+   ]
   },
   "red_overhand_short": {
    "files": [
-    "red_rear_hook_short_0.webp",
-    "red_rear_hook_short_1.webp",
-    "red_rear_hook_short_2.webp",
-    "red_rear_hook_short_3.webp",
-    "red_rear_hook_short_4.webp",
-    "red_rear_hook_short_5.webp",
-    "red_rear_hook_short_6.webp",
-    "red_rear_hook_short_7.webp",
-    "red_rear_hook_short_8.webp",
-    "red_rear_hook_short_9.webp",
-    "red_rear_hook_short_10.webp"
+    "red_overhand_short_0.webp",
+    "red_overhand_short_1.webp",
+    "red_overhand_short_2.webp",
+    "red_overhand_short_3.webp",
+    "red_overhand_short_4.webp",
+    "red_overhand_short_5.webp",
+    "red_overhand_short_6.webp",
+    "red_overhand_short_7.webp",
+    "red_overhand_short_8.webp",
+    "red_overhand_short_9.webp",
+    "red_overhand_short_10.webp"
    ],
    "offs": [
     -0.42,
@@ -11979,13 +12213,25 @@
     0.3
    ],
    "contact": 6,
-   "clip": "pro_right_hook_ft",
+   "clip": "animo_Overhand",
+   "masks": [
+    "red_overhand_short_0_mask.png",
+    "red_overhand_short_1_mask.png",
+    "red_overhand_short_2_mask.png",
+    "red_overhand_short_3_mask.png",
+    "red_overhand_short_4_mask.png",
+    "red_overhand_short_5_mask.png",
+    "red_overhand_short_6_mask.png",
+    "red_overhand_short_7_mask.png",
+    "red_overhand_short_8_mask.png",
+    "red_overhand_short_9_mask.png",
+    "red_overhand_short_10_mask.png"
+   ],
    "range": 3,
    "hit": [
-    0.525,
-    0.286
-   ],
-   "same_as": "red_rear_hook_short"
+    0.524,
+    0.283
+   ]
   },
   "blue_feint_r1": {
    "files": [
