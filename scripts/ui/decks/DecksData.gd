@@ -7,7 +7,7 @@ const DATA := {
 	"status": {"ready":"READY","test":"IN TESTING","soon":"COMING SOON"},
 	"noplay": {"test":"Its rules are built and played by bots; the fight screen does not deal these cards yet.","soon":"There are no karate rules yet: nothing to play."},
 	"decks": [
-		{"id": "boxing", "n": "BOXING", "col": "#c8202c", "st": "ready", "tip": "Punches, blocks, slips and steps. The fight you play today.", "fan": ["jab","cross","hook"], "cards": [
+		{"id": "boxing", "n": "BOXING", "col": "#c8202c", "st": "ready", "tip": "Punches, blocks, slips and steps. The fight you play today.", "fan": ["jab","cross","hook"], "fan_at": "br", "men": [[0.04,0.1,0.68,1]], "cards": [
 			{"id":"jab","n":"Jab","cost":1,"art":"jab","where":"standing","kind":"punch","hit":84,"dmg":3,"crit":5},
 			{"id":"bjab","n":"Body Jab","cost":1,"art":"bjab","where":"standing","kind":"punch","hit":84,"dmg":2,"crit":5},
 			{"id":"cross","n":"Cross","cost":2,"art":"cross","where":"standing","kind":"punch","hit":74,"dmg":5,"crit":10},
@@ -31,7 +31,7 @@ const DATA := {
 			{"id":"circle","n":"Circle out","cost":1,"kind":"move","art":"circle"},
 			{"id":"feint","n":"Feint","cost":1,"kind":"trick","art":"feint"}
 		]},
-		{"id": "kickboxing", "n": "KICKBOXING", "col": "#e0661c", "st": "test", "tip": "The punches plus low, body and head kicks and the teep.", "fan": ["lowk","headk","bodyk"], "cards": [
+		{"id": "kickboxing", "n": "KICKBOXING", "col": "#e0661c", "st": "ready", "tip": "The punches plus low, body and head kicks and the teep.", "fan": ["lowk","headk","bodyk"], "fan_at": "br", "men": [[0.06,0.08,0.71,1]], "cards": [
 			{"id":"jab","n":"Jab","cost":1,"art":"kb_jab","where":"standing","kind":"punch","hit":84,"dmg":3,"crit":5},
 			{"id":"bjab","n":"Body Jab","cost":1,"art":"kb_bjab","where":"standing","kind":"punch","hit":84,"dmg":2,"crit":5},
 			{"id":"cross","n":"Cross","cost":2,"art":"kb_cross","where":"standing","kind":"punch","hit":74,"dmg":5,"crit":10},
@@ -42,10 +42,10 @@ const DATA := {
 			{"id":"lowk","n":"Low Kick","cost":1,"art":"kb_lowk","where":"standing","kind":"kick","hit":78,"dmg":5,"crit":10},
 			{"id":"bodyk","n":"Body Kick","cost":2,"art":"kb_bodyk","where":"standing","kind":"kick","hit":70,"dmg":6,"crit":12},
 			{"id":"headk","n":"Head Kick","cost":3,"art":"kb_headk","where":"standing","kind":"kick","hit":56,"dmg":10,"crit":22},
-			{"id":"teep","n":"Teep","cost":1,"art":"","where":"standing","kind":"kick","hit":86,"dmg":4,"crit":14},
+			{"id":"teep","n":"Teep","cost":1,"art":"kb_teep","where":"standing","kind":"kick","hit":86,"dmg":4,"crit":14},
 			{"id":"knee","n":"Knee","cost":2,"art":"kb_knee","where":"standing, in the clinch","kind":"knee","hit":74,"dmg":6,"crit":12}
 		]},
-		{"id": "muaythai", "n": "MUAY THAI", "col": "#b8326e", "st": "test", "tip": "Kickboxing plus the clinch: knees, elbows, the tie-up.", "fan": ["knee","hknee","elbow"], "cards": [
+		{"id": "muaythai", "n": "MUAY THAI", "col": "#b8326e", "st": "test", "tip": "Kickboxing plus the clinch: knees, elbows, the tie-up.", "fan": ["knee","hknee","elbow"], "fan_at": "br", "men": [[0.2,0,0.65,1]], "cards": [
 			{"id":"jab","n":"Jab","cost":1,"art":"kb_jab","where":"standing","kind":"punch","hit":84,"dmg":3,"crit":5},
 			{"id":"bjab","n":"Body Jab","cost":1,"art":"kb_bjab","where":"standing","kind":"punch","hit":84,"dmg":2,"crit":5},
 			{"id":"cross","n":"Cross","cost":2,"art":"kb_cross","where":"standing","kind":"punch","hit":74,"dmg":5,"crit":10},
@@ -56,7 +56,7 @@ const DATA := {
 			{"id":"lowk","n":"Low Kick","cost":1,"art":"kb_lowk","where":"standing","kind":"kick","hit":78,"dmg":5,"crit":10},
 			{"id":"bodyk","n":"Body Kick","cost":2,"art":"kb_bodyk","where":"standing","kind":"kick","hit":70,"dmg":6,"crit":12},
 			{"id":"headk","n":"Head Kick","cost":3,"art":"kb_headk","where":"standing","kind":"kick","hit":56,"dmg":10,"crit":22},
-			{"id":"teep","n":"Teep","cost":1,"art":"","where":"standing","kind":"kick","hit":86,"dmg":4,"crit":14},
+			{"id":"teep","n":"Teep","cost":1,"art":"kb_teep","where":"standing","kind":"kick","hit":86,"dmg":4,"crit":14},
 			{"id":"knee","n":"Knee","cost":2,"art":"kb_knee","where":"standing, in the clinch","kind":"knee","hit":74,"dmg":6,"crit":12},
 			{"id":"hknee","n":"Knee to the Head","cost":3,"art":"kb_hknee","where":"in the clinch","kind":"knee","hit":58,"dmg":9,"crit":20},
 			{"id":"elbow","n":"Elbow","cost":2,"art":"kb_elbow","where":"in the clinch, on top","kind":"elbow","hit":72,"dmg":6,"crit":20},
@@ -65,7 +65,7 @@ const DATA := {
 			{"id":"out","n":"Frame Off","cost":1,"art":"","where":"in the clinch","kind":"grapple","base":85},
 			{"id":"kneeshot","n":"Knee the Shot","cost":2,"art":"","where":"","kind":"answer"}
 		]},
-		{"id": "wrestling", "n": "WRESTLING", "col": "#2f7d3a", "st": "test", "tip": "Takedowns, the clinch, holding him down and getting up.", "fan": ["shot","tie","lock"], "cards": [
+		{"id": "wrestling", "n": "WRESTLING", "col": "#2f7d3a", "st": "test", "tip": "Takedowns, the clinch, holding him down and getting up.", "fan": ["shot","tie","lock"], "fan_at": "tr", "men": [[0.1,0,0.72,1],[0.72,0.62,0.9,1]], "cards": [
 			{"id":"shot","n":"Takedown","cost":3,"art":"wr_shot","where":"standing","kind":"grapple","base":50},
 			{"id":"tie","n":"Tie Up","cost":1,"art":"wr_tie","where":"standing","kind":"grapple","base":75},
 			{"id":"pummel","n":"Pummel","cost":1,"art":"","where":"in the clinch","kind":"grapple","base":70},
@@ -76,7 +76,7 @@ const DATA := {
 			{"id":"frame","n":"Frame","cost":1,"art":"","where":"underneath","kind":"grapple","base":72},
 			{"id":"esc","n":"Get Up","cost":2,"art":"","where":"underneath","kind":"grapple","base":55}
 		]},
-		{"id": "bjj", "n": "BJJ", "col": "#5a3fb0", "st": "test", "tip": "Pull guard, pass, sweep and submit.", "fan": ["pull","gsub","tsub"], "cards": [
+		{"id": "bjj", "n": "BJJ", "col": "#5a3fb0", "st": "test", "tip": "Pull guard, pass, sweep and submit.", "fan": ["pull","gsub","tsub"], "fan_at": "br", "men": [[0.05,0,0.71,0.9]], "cards": [
 			{"id":"pull","n":"Pull Guard","cost":1,"art":"bjj_pull","where":"standing, in the clinch","kind":"grapple","base":88},
 			{"id":"pass","n":"Pass","cost":2,"art":"","where":"on top","kind":"grapple","base":48},
 			{"id":"tsub","n":"Arm Lock","cost":2,"art":"bjj_tsub","where":"on top","kind":"submission","base":48},
@@ -84,7 +84,7 @@ const DATA := {
 			{"id":"gsub","n":"Triangle","cost":2,"art":"bjj_gsub","where":"underneath","kind":"submission","base":51},
 			{"id":"squeeze","n":"Squeeze","cost":2,"art":"","where":"in a hold","kind":"grapple","base":60}
 		]},
-		{"id": "mma", "n": "MMA", "col": "#1f5fbf", "st": "test", "tip": "Every card above in one deck: standing, clinch and ground.", "fan": ["shot","headk","tsub"], "cards": [
+		{"id": "mma", "n": "MMA", "col": "#1f5fbf", "st": "test", "tip": "Every card above in one deck: standing, clinch and ground.", "fan": ["shot","headk","tsub"], "fan_at": "tl", "men": [[0.24,0.08,1,1]], "cards": [
 			{"id":"jab","n":"Jab","cost":1,"art":"mma_jab","where":"standing","kind":"punch","hit":84,"dmg":3,"crit":5},
 			{"id":"bjab","n":"Body Jab","cost":1,"art":"mma_bjab","where":"standing","kind":"punch","hit":84,"dmg":2,"crit":5},
 			{"id":"cross","n":"Cross","cost":2,"art":"mma_cross","where":"standing","kind":"punch","hit":74,"dmg":5,"crit":10},
@@ -95,7 +95,7 @@ const DATA := {
 			{"id":"lowk","n":"Low Kick","cost":1,"art":"mma_lowk","where":"standing","kind":"kick","hit":78,"dmg":5,"crit":10},
 			{"id":"bodyk","n":"Body Kick","cost":2,"art":"mma_bodyk","where":"standing","kind":"kick","hit":70,"dmg":6,"crit":12},
 			{"id":"headk","n":"Head Kick","cost":3,"art":"mma_headk","where":"standing","kind":"kick","hit":56,"dmg":10,"crit":22},
-			{"id":"teep","n":"Teep","cost":1,"art":"","where":"standing","kind":"kick","hit":86,"dmg":4,"crit":14},
+			{"id":"teep","n":"Teep","cost":1,"art":"mma_teep","where":"standing","kind":"kick","hit":86,"dmg":4,"crit":14},
 			{"id":"knee","n":"Knee","cost":2,"art":"mma_knee","where":"standing, in the clinch","kind":"knee","hit":74,"dmg":6,"crit":12},
 			{"id":"hknee","n":"Knee to the Head","cost":3,"art":"mma_hknee","where":"in the clinch","kind":"knee","hit":58,"dmg":9,"crit":20},
 			{"id":"elbow","n":"Elbow","cost":2,"art":"mma_elbow","where":"in the clinch, on top","kind":"elbow","hit":72,"dmg":6,"crit":20},
@@ -107,20 +107,20 @@ const DATA := {
 			{"id":"lock","n":"Body Lock","cost":3,"art":"mma_lock","where":"in the clinch","kind":"grapple","base":35},
 			{"id":"kneeshot","n":"Knee the Shot","cost":2,"art":"","where":"","kind":"answer"},
 			{"id":"pull","n":"Pull Guard","cost":1,"art":"mma_pull","where":"standing, in the clinch","kind":"grapple","base":88},
-			{"id":"gpunch","n":"Ground Punch","cost":2,"art":"","where":"on top","kind":"punch","hit":72,"dmg":4,"crit":12},
+			{"id":"gpunch","n":"Ground Punch","cost":2,"art":"mma_gpunch","where":"on top","kind":"punch","hit":72,"dmg":4,"crit":12},
 			{"id":"pass","n":"Pass","cost":2,"art":"","where":"on top","kind":"grapple","base":48},
 			{"id":"tsub","n":"Arm Lock","cost":2,"art":"mma_tsub","where":"on top","kind":"submission","base":48},
 			{"id":"rise","n":"Stand Up","cost":1,"art":"","where":"on top","kind":"grapple","base":95},
-			{"id":"bpunch","n":"Punch from Below","cost":1,"art":"","where":"underneath","kind":"punch","hit":70,"dmg":2,"crit":5},
+			{"id":"bpunch","n":"Punch from Below","cost":1,"art":"mma_bpunch","where":"underneath","kind":"punch","hit":70,"dmg":2,"crit":5},
 			{"id":"frame","n":"Frame","cost":1,"art":"","where":"underneath","kind":"grapple","base":72},
 			{"id":"sweep","n":"Reverse","cost":2,"art":"","where":"underneath","kind":"grapple","base":44},
 			{"id":"gsub","n":"Triangle","cost":2,"art":"mma_gsub","where":"underneath","kind":"submission","base":51},
 			{"id":"esc","n":"Get Up","cost":2,"art":"","where":"underneath","kind":"grapple","base":55},
 			{"id":"squeeze","n":"Squeeze","cost":2,"art":"","where":"in a hold","kind":"grapple","base":60},
-			{"id":"gbody","n":"Body Shot","cost":2,"art":"","where":"on top","kind":"punch","hit":60,"dmg":3,"crit":12},
-			{"id":"hhit","n":"Hold and Hit","cost":1,"art":"","where":"in a hold","kind":"punch","hit":68,"dmg":3,"crit":8}
+			{"id":"gbody","n":"Body Shot","cost":2,"art":"mma_gbody","where":"on top","kind":"punch","hit":60,"dmg":3,"crit":12},
+			{"id":"hhit","n":"Hold and Hit","cost":1,"art":"mma_hhit","where":"in a hold","kind":"punch","hit":68,"dmg":3,"crit":8}
 		]},
-		{"id": "karate", "n": "KARATE", "col": "#6b7488", "st": "soon", "tip": "No karate rules yet.", "fan": [], "cards": [
+		{"id": "karate", "n": "KARATE", "col": "#6b7488", "st": "soon", "tip": "No karate rules yet.", "fan": [], "fan_at": "br", "men": [[0.02,0,0.82,0.62],[0.02,0.62,0.7,1]], "cards": [
 		]}
 	]
 }

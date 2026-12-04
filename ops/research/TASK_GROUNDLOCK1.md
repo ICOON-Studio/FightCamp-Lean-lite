@@ -42,7 +42,10 @@ every run. Root moved in Y -> the heads/glove contact shifts -> heads overlap: c
 
 ## Not allowed
 LANE: S597 (session "Local agent testing with browser link") owns the fight screen and its pictures (KICKFIGHT1 etc.). Step 1 is
-tool work in YOUR OWN worktree (git worktree add --detach E:/FightCamp/wt/groundlock1 origin/main + seed_godot_cache.ps1). Before
+tool work in YOUR OWN worktree. DISK IS TIGHT (E: 14 GB, S597 runs ~10 worktrees): REUSE E:/FightCamp/wt/cascrefine1, do not add a
+new one. First save what it holds: `git -C E:/FightCamp/wt/cascrefine1 diff -- scripts > E:/FightCamp/wt_tmp/groundlock1/cascrefine1_scripts.patch`
+and copy its screen_lookup.patch there too; then `git -C ... checkout --detach -f origin/main` and `git -C ... clean -fd -- assets/fight4
+proto/twohands/img` (its 144 runs at 480 px are superseded: you re-render them at 1024 from the FBXs). Then seed_godot_cache.ps1. Before
 step 2 writes assets/fight4/men|women, the tables or scripts/ui, check with the main session (it asks S597 that no other worker is
 rendering fight pictures - one filmer per screen). Never edit main's working tree (E:/FightCamp/Lean) - push through your worktree.
 No AI image model over the pack's renders (licence). No rules files. Godot only via

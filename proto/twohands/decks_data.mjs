@@ -13,9 +13,18 @@ export const ART = { feint: 'feint', jab: 'jab', stiff: 'stiff', cross: 'cross',
 /* DECKS2 (S597, owner: "wrestlers are wearing gloves, you need to check all of them"): every other deck shows its OWN paintings - its
    sport's gear and place (kickboxing / muay thai: boxing gloves, barefoot, ring; wrestling: singlet, shoes, round mat; bjj: gi, tatami;
    mma: open-finger gloves, cage) - as <pre><card id>, with a few of its own (OWN_X). A card with none shows no painting: never the boxer's. */
-const STRIKES = ['jab', 'bjab', 'cross', 'hook', 'over', 'upper', 'bhook', 'lowk', 'bodyk', 'headk', 'knee', 'hknee', 'elbow'];
+const STRIKES = ['jab', 'bjab', 'cross', 'hook', 'over', 'upper', 'bhook', 'lowk', 'bodyk', 'headk', 'teep', 'knee', 'hknee', 'elbow'];
+/* DECKS4: the ground and hold strikes had no painting (the .exe MMA browser showed five blank cards) */
+const GNP = ['gpunch', 'bpunch', 'gbody', 'hhit'];
 const GRAPPLES = ['shot', 'tie', 'lock', 'pull', 'tsub', 'gsub'];
-export const OWN = { kb_: STRIKES, wr_: ['shot', 'tie', 'lock'], bjj_: ['pull', 'tsub', 'gsub'], mma_: [...STRIKES, ...GRAPPLES] };
+export const OWN = { kb_: STRIKES, wr_: ['shot', 'tie', 'lock'], bjj_: ['pull', 'tsub', 'gsub'], mma_: [...STRIKES, ...GRAPPLES, ...GNP] };
+/* DECKS4 (critic DECKS3C: the fan covered a fighter on 6 of 7 tiles): each painting names the corner it leaves empty (fanAt: tl / tr / bl / br)
+   and where its men are (men: [x0, y0, x1, y1] as parts of the painting box); the fan (about 22% of the tile) sits in that corner and
+   decks_screen_test fails if it touches a man's box. */
+export const FAN_AT = {
+  boxing: ['br', [[0.04, 0.1, 0.68, 1]]], kickboxing: ['br', [[0.06, 0.08, 0.71, 1]]], muaythai: ['br', [[0.2, 0, 0.65, 1]]],
+  wrestling: ['tr', [[0.1, 0, 0.72, 1], [0.72, 0.62, 0.9, 1]]], bjj: ['br', [[0.05, 0, 0.71, 0.9]]], mma: ['tl', [[0.24, 0.08, 1, 1]]],
+  karate: ['br', [[0.02, 0, 0.82, 0.62], [0.02, 0.62, 0.7, 1]]] };
 const OWN_X = { muaythai: { tie: 'mt_tie' } };
 const artOf = (deck, id) => (deck.rules === 'f4' ? ART[id] || '' : (OWN_X[deck.id] || {})[id] || ((OWN[deck.pre] || []).includes(id) ? deck.pre + id : ''));
 const PUNCH = ['jab', 'bjab', 'cross', 'hook', 'over', 'upper', 'bhook'];
@@ -55,10 +64,10 @@ export function card(deck, id) {
 export const deckCards = (d) => d.ids.map((id) => card(d, id));
 /* the .exe's copy, one card a line (the 500-line rule) */
 const gd = (o) => '{\n\t"made": ' + JSON.stringify(o.made) + ',\n\t"status": ' + JSON.stringify(o.status) + ',\n\t"noplay": ' + JSON.stringify(o.noplay) + ',\n\t"decks": [\n'
-  + o.decks.map((d) => '\t\t{"id": ' + JSON.stringify(d.id) + ', "n": ' + JSON.stringify(d.n) + ', "col": ' + JSON.stringify(d.col) + ', "st": ' + JSON.stringify(d.st) + ', "tip": ' + JSON.stringify(d.tip) + ', "fan": ' + JSON.stringify(d.fan) + ', "cards": [\n'
+  + o.decks.map((d) => '\t\t{"id": ' + JSON.stringify(d.id) + ', "n": ' + JSON.stringify(d.n) + ', "col": ' + JSON.stringify(d.col) + ', "st": ' + JSON.stringify(d.st) + ', "tip": ' + JSON.stringify(d.tip) + ', "fan": ' + JSON.stringify(d.fan) + ', "fan_at": ' + JSON.stringify(d.fan_at) + ', "men": ' + JSON.stringify(d.men) + ', "cards": [\n'
     + d.cards.map((c) => '\t\t\t' + JSON.stringify(c)).join(',\n') + (d.cards.length ? '\n' : '') + '\t\t]}').join(',\n') + '\n\t]\n}';
 export const dump = () => ({ made: 'node proto/twohands/decks_data.mjs (DECKS1)', status: STATUS, noplay: NOPLAY,
-  decks: DECKS.map((d) => ({ id: d.id, n: d.n, col: d.col, st: d.st, tip: d.tip, fan: d.fan, cards: deckCards(d) })) });
+  decks: DECKS.map((d) => ({ id: d.id, n: d.n, col: d.col, st: d.st, tip: d.tip, fan: d.fan, fan_at: FAN_AT[d.id][0], men: FAN_AT[d.id][1], cards: deckCards(d) })) });
 if (typeof process !== 'undefined' && process.argv && /decks_data\.mjs$/.test(process.argv[1] || '')) {
   const fs = await import('node:fs'), url = await import('node:url'), path = await import('node:path');
   const out = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '../../scripts/ui/decks/DecksData.gd');

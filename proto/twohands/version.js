@@ -4,6 +4,12 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.26', date: '2026-12-04', items: [
+    'Decks page: the fan of three cards is smaller (about a fifth of the picture) and sits in the corner each painting leaves empty, so it covers no fighter. Same in the .exe.',
+    'Deck pictures: every star burst is gone - a hit now shows 3 short strike lines past the contact, like the karate panel. Kicks, hooks, knees and low kicks show the hit man reacting.',
+    'Deck pictures: whole men - two gloves each, the kicker has his head, feet and shins on the armbars, one skin tone on the wrestler, full gi trousers in BJJ, a real Thai plum.',
+    'MMA deck: the teep and the four ground strikes (ground punch, punch from below, body shot, hold and hit) now have pictures; kickboxing has its teep picture too.',
+  ] },
   { v: '0.597.25', date: '2026-12-04', items: [
     'Decks page: each deck\'s picture now shows its move in the open upper-left; the fan of three cards is smaller, in the lower-right corner, never over the move (your marks on Q-S294-379). Same in the .exe (TITLE > DECKS).',
     'Deck pictures: the critic\'s 11 wrong moves redrawn from our own poses - a real triangle and armbar (BJJ and MMA), the knee on the face, a real uppercut, the elbow without the stray red glove, open-finger MMA gloves on the cross, the Thai clinch in a Thai ring, the karate kick with one kicking leg.',

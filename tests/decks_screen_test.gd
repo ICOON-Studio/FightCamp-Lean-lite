@@ -3,8 +3,8 @@ extends SceneTree
 ## three painted cards (karate: three backs), the status and PLAY; no panel is cut by the window (BOUNDS at 1920x1080 and his
 ## 1920x945); PLAY is open only on a ready deck and opens the fight; the fan opens BROWSE with every card of the deck, each card
 ## painted or honestly blank; the boxing deck's count matches the rules (F4Data); no built-in tooltip anywhere.
-## DECKS3: the fan sits small in the painting's lower-right corner (never over the move in the open upper-left two thirds) and
-## each painting has the box's own shape, so the crop that puts the move upper-left is the one shown.
+## DECKS3/4: the fan sits small (<= 24% of the width) in the corner each painting leaves empty and covers no man (DecksData
+## fan_at / men); each painting has the box's own shape, so the crop shown is the one the men boxes describe.
 ## Prints DECKS_SCREEN failures=N and quits 1 on a failure.
 ##   Godot --headless --audio-driver Dummy --path . --script res://tests/decks_screen_test.gd
 
@@ -81,23 +81,50 @@ func _panels(scr: Control, win: Vector2i) -> void:
 			print("PANEL %s st=%s cards=%d fan=%d painted=%d" % [id, st, int(p.get_meta("n_cards")), fc, painted])
 
 
-## DECKS3 (his marks "this need to highlight the kick", "cards are hiding the kick"): the fan inside the painting's lower-right
-## corner - left edge past 60% of the width, top edge past 45% of the height, at most 36% of the width - and the painting
-## the box's shape (within 4%), so the move painted in the upper-left two thirds is not cropped away or covered.
+## DECKS4 (critic DECKS3C: "the fan covers part of a fighter on 6 of 7 tiles, on every screen"): the fan - its box and every
+## card in it, as drawn - is at most 24% of the painting's width, inside the painting, in the deck's own corner (fan_at), and
+## touches none of the deck's men boxes (DecksData men, parts of the painting box); the painting keeps the box's shape (within 4%).
 func _corner(p: Control, pic: TextureRect, fan: Control, id: String) -> void:
 	if pic == null or fan == null or pic.texture == null:
 		return
 	var box: Rect2 = pic.get_parent().get_global_rect()
 	var f: Rect2 = fan.get_global_rect()
-	var ok := f.position.x >= box.position.x + box.size.x * 0.6 and f.position.y >= box.position.y + box.size.y * 0.45 \
-		and f.size.x <= box.size.x * 0.36 and box.encloses(f.grow(-0.5))
+	for c in fan.get_children():
+		if c is Control and str(c.name).begins_with("FanCard"):
+			f = f.merge(_drawn(c))
+	var d: Dictionary = {}
+	for x in Data.DATA.decks:
+		if str(x.id) == id:
+			d = x
+	var at := str(d.get("fan_at", ""))
+	var ok := f.size.x <= box.size.x * 0.24 and box.encloses(f.grow(-0.5))
+	var cx := f.get_center().x > box.get_center().x
+	var cy := f.get_center().y > box.get_center().y
+	if at != ("b" if cy else "t") + ("r" if cx else "l"):
+		ok = false
+	var hit := ""
+	for m in d.get("men", []):
+		var mr := Rect2(box.position + Vector2(m[0], m[1]) * box.size, Vector2(m[2] - m[0], m[3] - m[1]) * box.size)
+		if mr.intersects(f):
+			hit += " man %s" % [m]
 	var ta := float(pic.texture.get_width()) / float(pic.texture.get_height())
 	var ba := box.size.x / box.size.y
-	print("FAN %s fan=%s pic=%s aspect tex=%.3f box=%.3f %s" % [id, f, box, ta, ba, "ok" if ok else "OVER"])
+	print("FAN %s at=%s fan=%s pic=%s width=%.0f%% aspect tex=%.3f box=%.3f %s%s" % [id, at, f, box, 100.0 * f.size.x / box.size.x, ta, ba, "ok" if ok and hit == "" else "OVER", hit])
 	if not ok:
-		_fail("panel %s fan %s is not in the lower-right corner of %s" % [id, f, box])
+		_fail("panel %s fan %s is not small in its %s corner of %s" % [id, f, at, box])
+	if hit != "":
+		_fail("panel %s fan %s covers%s" % [id, f, hit])
 	if absf(ta / ba - 1.0) > 0.04:
 		_fail("panel %s painting aspect %.3f vs its box %.3f: the move's crop is lost" % [id, ta, ba])
+
+
+## a fan card's rect as drawn (scale and rotation about its pivot)
+func _drawn(c: Control) -> Rect2:
+	var t: Transform2D = c.get_global_transform()
+	var r := Rect2(t * Vector2.ZERO, Vector2.ZERO)
+	for v in [Vector2(c.size.x, 0), c.size, Vector2(0, c.size.y)]:
+		r = r.expand(t * v)
+	return r
 
 
 func _browse(scr: Control) -> void:

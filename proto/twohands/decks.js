@@ -1,7 +1,7 @@
 /* decks.js (DECKS1, S597): the DECKS page - one panel a discipline: the title band, our painting, a fan of three of its cards (the
    fight's own card face, fight4_hud.js pcard), the status in one line and PLAY. The fan opens every card of the deck. Data: decks_data.mjs. */
 import { pcard } from './fight4_hud.js';
-import { DECKS, STATUS, NOPLAY, deckCards, card } from './decks_data.mjs';
+import { DECKS, STATUS, NOPLAY, FAN_AT, deckCards, card } from './decks_data.mjs';
 const $ = (id) => document.getElementById(id);
 $('ver').textContent = window.RS_CHANGES ? 'v' + window.RS_CHANGES[0].v : '';
 const FAMC = { punch: '#ff7a45', kick: '#ff7a45', knee: '#ff7a45', elbow: '#ff7a45', trick: '#b48cff', defence: '#5fa8ff', move: '#5fe08e', grapple: '#ffb547', submission: '#ff4d5a', answer: '#5fa8ff' };
@@ -17,8 +17,9 @@ const face = (c) => { const body = c.hit != null ? '<div class="nb"><span><i>HIT
   return h.replace('style="--f:#ffd200"', 'style="--f:' + FAMC[c.kind] + '"'); };
 function panel(d) {
   const n = d.ids.length, st = d.st;
-  const fan = st === 'soon' ? '<div class="fan soon" data-tip="' + NOPLAY.soon + '"><div class="cback">?</div><div class="cback">?</div><div class="cback">?</div><div class="lbl">NO CARDS YET</div></div>'
-    : '<div class="fan" data-deck="' + d.id + '" data-tip="Every card of the ' + d.n.toLowerCase() + ' deck">' + d.fan.map((id) => face(card(d, id))).join('') + '<div class="lbl">BROWSE ' + n + '</div></div>';
+  const at = ' at-' + FAN_AT[d.id][0];
+  const fan = st === 'soon' ? '<div class="fan soon' + at + '" data-tip="' + NOPLAY.soon + '"><div class="cback">?</div><div class="cback">?</div><div class="cback">?</div><div class="lbl">NO CARDS YET</div></div>'
+    : '<div class="fan' + at + '" data-deck="' + d.id + '" data-tip="Every card of the ' + d.n.toLowerCase() + ' deck">' + d.fan.map((id) => face(card(d, id))).join('') + '<div class="lbl">BROWSE ' + n + '</div></div>';
   const play = st === 'ready' ? '<a class="play" href="' + d.play + '" data-tip="Fight with this deck.">PLAY</a>' : '<span class="play off" data-tip="' + NOPLAY[st] + '">PLAY</span>';
   return '<div class="deck" id="deck_' + d.id + '" style="--dc:' + d.col + '"><div class="band">' + d.n + '</div><div class="pic"><img src="img/decks/' + d.id + '.webp" alt="" data-tip="' + d.tip + '">' + fan + '</div>'
     + '<div class="bar"><span class="st">' + (n ? '<b>' + n + '</b> CARDS' : '') + '<i class="' + st + '">' + STATUS[st] + '</i></span>' + play + '</div></div>'; }

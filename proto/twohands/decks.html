@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><title>Puncher's chance - Decks</title>
 <!-- DECKS1 (S597, owner: "a page with some simple panels like attached picture that will have the decks for boxing, kickbox, karate, bjj,
-     wrestling etc use images from each one with our art"): one panel a discipline (DECKS3: the move in the open upper-left, the fan small in the lower-right corner, no glow anywhere -
+     wrestling etc use images from each one with our art"): one panel a discipline (DECKS3: the move in the open upper-left, no glow anywhere; DECKS4: the fan about 22% of the tile, in the corner each painting leaves empty, decks_data FAN_AT -
      his "cards are hiding the kick", "wtf is glowing ?") - the painting (our rig, repainted in look B), a fan of
      three real cards of that deck (the fight's own card face), the status in one line, PLAY. Click the fan: every card of the deck. -->
 <style>
@@ -35,15 +35,16 @@ body{background:var(--bg)}
 .deck .pic>img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transition:transform .5s ease-out}
 .deck:hover .pic>img{transform:scale(1.04)}
 .deck .pic::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(#0000,#000c);pointer-events:none}
-.fan{position:absolute;right:10px;bottom:12px;width:150px;height:126px;z-index:2;cursor:pointer}
-.fan .ac{position:absolute;left:50%;bottom:0;width:80px;max-width:80px;height:113px;transform-origin:50% 120%;transition:transform .18s ease-out}
-.fan .ac h3,.cf .fan .ac h3{font-size:13px;line-height:1;letter-spacing:0;margin:0 3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}.cf .fan .ac>.cost,.cf .fan .ac .cffade{display:none}.fan .ac::before{height:40%}.fan .ac .nb,.fan .ac .big,.fan .ac .cost,.fan .ac .k{display:none}.fan .ac .cfrow{display:none}
-.fan .ac:nth-child(1){transform:translateX(-50%) rotate(-14deg) translateX(-21px)}.fan .ac:nth-child(2){transform:translateX(-50%) translateY(-5px);z-index:2}.fan .ac:nth-child(3){transform:translateX(-50%) rotate(14deg) translateX(21px)}
-.fan:hover .ac:nth-child(1){transform:translateX(-50%) rotate(-20deg) translateX(-38px)}.fan:hover .ac:nth-child(2){transform:translateX(-50%) translateY(-12px)}.fan:hover .ac:nth-child(3){transform:translateX(-50%) rotate(20deg) translateX(38px)}
-.fan .lbl{position:absolute;left:50%;bottom:-2px;transform:translate(-50%,50%);z-index:5;background:var(--grn);color:#08140c;font-family:'CF Display',sans-serif;font-style:italic;font-size:17px;letter-spacing:1px;padding:2px 12px 1px;box-shadow:0 2px 0 #000;white-space:nowrap}
+.fan{position:absolute;width:96px;height:84px;z-index:2;cursor:pointer}
+.fan.at-br{right:8px;bottom:14px}.fan.at-bl{left:8px;bottom:14px}.fan.at-tr{right:8px;top:6px}.fan.at-tl{left:8px;top:6px}
+.fan .ac{position:absolute;left:50%;bottom:0;width:46px;max-width:46px;height:64px;transform-origin:50% 120%;transition:transform .18s ease-out}
+.fan .ac h3,.cf .fan .ac h3{display:none}.cf .fan .ac>.cost,.cf .fan .ac .cffade{display:none}.fan .ac::before{height:30%}.fan .ac::after{border-width:2px}.fan .ac .nb,.fan .ac .big,.fan .ac .cost,.fan .ac .k,.fan .ac .sm,.fan .ac .fx1{display:none}.fan .ac .cfrow{display:none}
+.fan .ac:nth-child(1){transform:translateX(-50%) rotate(-9deg) translateX(-10px)}.fan .ac:nth-child(2){transform:translateX(-50%) translateY(-4px);z-index:2}.fan .ac:nth-child(3){transform:translateX(-50%) rotate(9deg) translateX(10px)}
+.fan:hover .ac:nth-child(1){transform:translateX(-50%) rotate(-12deg) translateX(-13px)}.fan:hover .ac:nth-child(2){transform:translateX(-50%) translateY(-8px)}.fan:hover .ac:nth-child(3){transform:translateX(-50%) rotate(12deg) translateX(13px)}
+.fan .lbl{position:absolute;left:50%;bottom:-2px;transform:translate(-50%,50%);z-index:5;background:var(--grn);color:#08140c;font-family:'CF Display',sans-serif;font-style:italic;font-size:13px;letter-spacing:1px;padding:1px 8px 0;box-shadow:0 2px 0 #000;white-space:nowrap}
 .fan.soon{cursor:default}.fan.soon .lbl{background:#3a4560;color:#aeb8cc}
-.cback{position:absolute;left:50%;bottom:0;width:80px;height:113px;background:repeating-linear-gradient(45deg,#1a2238,#1a2238 8px,#141b2e 8px,#141b2e 16px);border:3px solid #3a4560;clip-path:polygon(0 0,88% 0,100% 8%,100% 100%,12% 100%,0 92%);display:flex;align-items:center;justify-content:center;font-family:'CF Display',sans-serif;font-size:42px;color:#3a4560;transform-origin:50% 120%}
-.fan .cback:nth-child(1){transform:translateX(-50%) rotate(-14deg) translateX(-25px)}.fan .cback:nth-child(2){transform:translateX(-50%) translateY(-5px)}.fan .cback:nth-child(3){transform:translateX(-50%) rotate(14deg) translateX(25px)}
+.cback{position:absolute;left:50%;bottom:0;width:46px;height:64px;background:repeating-linear-gradient(45deg,#1a2238,#1a2238 6px,#141b2e 6px,#141b2e 12px);border:2px solid #3a4560;clip-path:polygon(0 0,88% 0,100% 8%,100% 100%,12% 100%,0 92%);display:flex;align-items:center;justify-content:center;font-family:'CF Display',sans-serif;font-size:28px;color:#3a4560;transform-origin:50% 120%}
+.fan .cback:nth-child(1){transform:translateX(-50%) rotate(-9deg) translateX(-10px)}.fan .cback:nth-child(2){transform:translateX(-50%) translateY(-4px)}.fan .cback:nth-child(3){transform:translateX(-50%) rotate(9deg) translateX(10px)}
 .deck .bar{display:flex;align-items:center;gap:12px;height:60px;padding:0 10px 0 16px;background:#1b2234;border-top:2px solid #000}
 .deck .st{font-family:'CF Display',sans-serif;font-style:italic;font-size:26px;letter-spacing:1px;color:#dfe5f0}.deck .st b{font-weight:400;color:var(--gold)}.deck .st i{font-style:normal;margin-left:8px;font-size:22px}
 .deck .st i.ready{color:var(--grn)}.deck .st i.test{color:#ffb547}.deck .st i.soon{color:#8f9ab2}
