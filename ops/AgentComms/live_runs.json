@@ -203,6 +203,16 @@
    "brief": "ops/research/TASK_WALK2.md (Phase 2) + docs/WALK2_RESULT.md s5",
    "tab": "c6 (S599)",
    "note": "holds Cascadeur; does not merge"
+  },
+  "NIGHTRED598": {
+   "agent": "claude-console",
+   "title": "The ten tests the card fight turned red",
+   "status": "waiting",
+   "started": "2026-12-04T18:30+02:00",
+   "branch": "nightred598",
+   "worktree": "E:/FightCamp/wt/nightred598",
+   "brief": "ops/research/TASK_NIGHTRED598.md",
+   "note": "worktree seeded, NOT launched: watchdog RED at 18:28 (RAM 94%, New World + Cascadeur). Launch on GREEN/AMBER; keep off Fight4Show, Fight4RingRuns (GROUNDLOCK1) and Fight4AnswerKick (KICKFIGHT3)"
   }
  },
  "codex_budget": {
