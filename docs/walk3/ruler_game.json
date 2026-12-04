@@ -1,0 +1,593 @@
+{
+  "chains": {
+    "candidate": {
+      "fp_back": {
+        "both_down": 0.32,
+        "calm_p95_cm": 3.27,
+        "clip": "st_out_c",
+        "dir": "fp_back",
+        "first_move_s": 0.1,
+        "follow": 1.0,
+        "frames": 107,
+        "head_bob_m": 0.02,
+        "hip_drift_m": [
+          -0.052,
+          0.049
+        ],
+        "join_pop_cm": [
+          0.78,
+          1.07,
+          1.07,
+          1.07,
+          0.04
+        ],
+        "rise_m": 0.063,
+        "slide_after_join_m": 0.148,
+        "slide_after_join_p95": 0.107,
+        "slide_joins": [
+          0.051,
+          0.107
+        ],
+        "slide_m": 0.179,
+        "slide_max_mps": 0.187,
+        "slide_p95_mps": 0.107,
+        "slide_start": [
+          0.028,
+          0.125
+        ],
+        "slide_steps": [
+          0.022,
+          0.083
+        ],
+        "slide_stop": [
+          0.0,
+          0.0
+        ],
+        "slide_wait": [
+          0.049,
+          0.089
+        ],
+        "snaps": 0,
+        "speed_mps": 0.377,
+        "stance_end": [
+          0.438,
+          0.367
+        ],
+        "stance_feet_still": [
+          0.438,
+          0.367
+        ],
+        "stance_start": [
+          0.438,
+          0.367
+        ],
+        "step_s": [
+          0.567,
+          0.567,
+          0.567
+        ],
+        "travel_fwd_side": [
+          -0.805,
+          -0.011
+        ],
+        "travel_m": 0.805,
+        "walk_s": 2.133,
+        "worst_snap_deg": 3.8
+      },
+      "fp_forward": {
+        "both_down": 0.32,
+        "calm_p95_cm": 3.29,
+        "clip": "st_in_c",
+        "dir": "fp_forward",
+        "first_move_s": 0.067,
+        "follow": 1.0,
+        "frames": 107,
+        "head_bob_m": 0.031,
+        "hip_drift_m": [
+          -0.044,
+          0.059
+        ],
+        "join_pop_cm": [
+          0.91,
+          1.86,
+          1.86,
+          1.86,
+          0.38
+        ],
+        "rise_m": 0.062,
+        "slide_after_join_m": 0.192,
+        "slide_after_join_p95": 0.132,
+        "slide_joins": [
+          0.063,
+          0.132
+        ],
+        "slide_m": 0.223,
+        "slide_max_mps": 0.236,
+        "slide_p95_mps": 0.132,
+        "slide_start": [
+          0.021,
+          0.118
+        ],
+        "slide_steps": [
+          0.028,
+          0.1
+        ],
+        "slide_stop": [
+          0.0,
+          0.003
+        ],
+        "slide_wait": [
+          0.049,
+          0.089
+        ],
+        "snaps": 0,
+        "speed_mps": 0.33,
+        "stance_end": [
+          0.438,
+          0.367
+        ],
+        "stance_feet_still": [
+          0.438,
+          0.367
+        ],
+        "stance_start": [
+          0.438,
+          0.367
+        ],
+        "step_s": [
+          0.567,
+          0.567,
+          0.567
+        ],
+        "travel_fwd_side": [
+          0.804,
+          0.012
+        ],
+        "travel_m": 0.804,
+        "walk_s": 2.433,
+        "worst_snap_deg": 3.6
+      },
+      "fp_left": {
+        "both_down": 0.32,
+        "calm_p95_cm": 3.29,
+        "clip": "st_l_c",
+        "dir": "fp_left",
+        "first_move_s": 0.067,
+        "follow": 1.0,
+        "frames": 107,
+        "head_bob_m": 0.031,
+        "hip_drift_m": [
+          -0.011,
+          0.088
+        ],
+        "join_pop_cm": [
+          0.91,
+          1.85,
+          1.85,
+          1.85,
+          0.38
+        ],
+        "rise_m": 0.062,
+        "slide_after_join_m": 0.19,
+        "slide_after_join_p95": 0.113,
+        "slide_joins": [
+          0.059,
+          0.113
+        ],
+        "slide_m": 0.221,
+        "slide_max_mps": 0.237,
+        "slide_p95_mps": 0.113,
+        "slide_start": [
+          0.021,
+          0.117
+        ],
+        "slide_steps": [
+          0.029,
+          0.101
+        ],
+        "slide_stop": [
+          0.001,
+          0.003
+        ],
+        "slide_wait": [
+          0.049,
+          0.089
+        ],
+        "snaps": 0,
+        "speed_mps": 0.33,
+        "stance_end": [
+          0.438,
+          0.367
+        ],
+        "stance_feet_still": [
+          0.438,
+          0.367
+        ],
+        "stance_start": [
+          0.438,
+          0.367
+        ],
+        "step_s": [
+          0.567,
+          0.567,
+          0.567
+        ],
+        "travel_fwd_side": [
+          0.017,
+          0.804
+        ],
+        "travel_m": 0.804,
+        "walk_s": 2.433,
+        "worst_snap_deg": 3.1
+      },
+      "fp_right": {
+        "both_down": 0.32,
+        "calm_p95_cm": 3.27,
+        "clip": "st_r_c",
+        "dir": "fp_right",
+        "first_move_s": 0.1,
+        "follow": 0.99,
+        "frames": 107,
+        "head_bob_m": 0.02,
+        "hip_drift_m": [
+          -0.083,
+          0.02
+        ],
+        "join_pop_cm": [
+          0.78,
+          1.09,
+          1.09,
+          1.09,
+          0.04
+        ],
+        "rise_m": 0.063,
+        "slide_after_join_m": 0.157,
+        "slide_after_join_p95": 0.106,
+        "slide_joins": [
+          0.054,
+          0.108
+        ],
+        "slide_m": 0.188,
+        "slide_max_mps": 0.19,
+        "slide_p95_mps": 0.108,
+        "slide_start": [
+          0.027,
+          0.127
+        ],
+        "slide_steps": [
+          0.027,
+          0.084
+        ],
+        "slide_stop": [
+          0.0,
+          0.001
+        ],
+        "slide_wait": [
+          0.049,
+          0.089
+        ],
+        "snaps": 0,
+        "speed_mps": 0.377,
+        "stance_end": [
+          0.438,
+          0.367
+        ],
+        "stance_feet_still": [
+          0.438,
+          0.367
+        ],
+        "stance_start": [
+          0.438,
+          0.367
+        ],
+        "step_s": [
+          0.567,
+          0.567,
+          0.567
+        ],
+        "travel_fwd_side": [
+          -0.007,
+          -0.803
+        ],
+        "travel_m": 0.803,
+        "walk_s": 2.133,
+        "worst_snap_deg": 3.1
+      }
+    },
+    "current": {
+      "fp_back": {
+        "both_down": 0.16,
+        "calm_p95_cm": 1.86,
+        "clip": "st_out_s",
+        "dir": "fp_back",
+        "first_move_s": 0.067,
+        "follow": 1.0,
+        "frames": 114,
+        "head_bob_m": 0.053,
+        "hip_drift_m": [
+          -0.024,
+          0.051
+        ],
+        "join_pop_cm": [
+          0.9,
+          1.99,
+          1.99,
+          1.99,
+          0.92
+        ],
+        "rise_m": 0.029,
+        "slide_after_join_m": 1.807,
+        "slide_after_join_p95": 1.322,
+        "slide_joins": [
+          0.482,
+          1.322
+        ],
+        "slide_m": 2.019,
+        "slide_max_mps": 1.542,
+        "slide_p95_mps": 1.322,
+        "slide_start": [
+          0.149,
+          0.868
+        ],
+        "slide_steps": [
+          1.062,
+          1.303
+        ],
+        "slide_stop": [
+          0.021,
+          0.078
+        ],
+        "slide_wait": [
+          0.049,
+          0.089
+        ],
+        "snaps": 4,
+        "speed_mps": 0.325,
+        "stance_end": [
+          0.438,
+          0.367
+        ],
+        "stance_feet_still": [
+          0.436,
+          0.368
+        ],
+        "stance_start": [
+          0.438,
+          0.367
+        ],
+        "step_s": [
+          0.6,
+          0.6,
+          0.6
+        ],
+        "travel_fwd_side": [
+          -0.75,
+          -0.252
+        ],
+        "travel_m": 0.791,
+        "walk_s": 2.433,
+        "worst_snap_deg": 6.1
+      },
+      "fp_forward": {
+        "both_down": 0.09,
+        "calm_p95_cm": 1.44,
+        "clip": "st_in_s",
+        "dir": "fp_forward",
+        "first_move_s": 0.033,
+        "follow": 1.0,
+        "frames": 127,
+        "head_bob_m": 0.03,
+        "hip_drift_m": [
+          -0.002,
+          0.048
+        ],
+        "join_pop_cm": [
+          1.1,
+          1.21,
+          1.21,
+          1.21,
+          0.6
+        ],
+        "rise_m": 0.056,
+        "slide_after_join_m": 0.629,
+        "slide_after_join_p95": 0.526,
+        "slide_joins": [
+          0.132,
+          0.526
+        ],
+        "slide_m": 0.683,
+        "slide_max_mps": 0.703,
+        "slide_p95_mps": 0.526,
+        "slide_start": [
+          0.142,
+          0.777
+        ],
+        "slide_steps": [
+          0.408,
+          0.496
+        ],
+        "slide_stop": [
+          0.013,
+          0.051
+        ],
+        "slide_wait": [
+          0.049,
+          0.089
+        ],
+        "snaps": 0,
+        "speed_mps": 0.27,
+        "stance_end": [
+          0.438,
+          0.367
+        ],
+        "stance_feet_still": [
+          0.434,
+          0.366
+        ],
+        "stance_start": [
+          0.438,
+          0.367
+        ],
+        "step_s": [
+          0.7,
+          0.7,
+          0.7
+        ],
+        "travel_fwd_side": [
+          0.761,
+          0.185
+        ],
+        "travel_m": 0.783,
+        "walk_s": 2.9,
+        "worst_snap_deg": 5.3
+      },
+      "fp_left": {
+        "both_down": 0.16,
+        "calm_p95_cm": 2.04,
+        "clip": "st_l_s",
+        "dir": "fp_left",
+        "first_move_s": 0.033,
+        "follow": 1.0,
+        "frames": 100,
+        "head_bob_m": 0.062,
+        "hip_drift_m": [
+          0.03,
+          0.126
+        ],
+        "join_pop_cm": [
+          2.02,
+          3.83,
+          3.83,
+          3.83,
+          1.27
+        ],
+        "rise_m": 0.039,
+        "slide_after_join_m": 1.076,
+        "slide_after_join_p95": 1.328,
+        "slide_joins": [
+          0.608,
+          1.588
+        ],
+        "slide_m": 1.124,
+        "slide_max_mps": 1.588,
+        "slide_p95_mps": 1.328,
+        "slide_start": [
+          0.062,
+          0.296
+        ],
+        "slide_steps": [
+          0.343,
+          0.651
+        ],
+        "slide_stop": [
+          0.035,
+          0.151
+        ],
+        "slide_wait": [
+          0.049,
+          0.089
+        ],
+        "snaps": 4,
+        "speed_mps": 0.333,
+        "stance_end": [
+          0.438,
+          0.367
+        ],
+        "stance_feet_still": [
+          0.44,
+          0.363
+        ],
+        "stance_start": [
+          0.438,
+          0.367
+        ],
+        "step_s": [
+          0.433,
+          0.433,
+          0.433
+        ],
+        "travel_fwd_side": [
+          -0.044,
+          0.686
+        ],
+        "travel_m": 0.688,
+        "walk_s": 2.067,
+        "worst_snap_deg": 7.4
+      },
+      "fp_right": {
+        "both_down": 0.16,
+        "calm_p95_cm": 2.19,
+        "clip": "st_r_s",
+        "dir": "fp_right",
+        "first_move_s": 0.033,
+        "follow": 0.99,
+        "frames": 117,
+        "head_bob_m": 0.051,
+        "hip_drift_m": [
+          -0.055,
+          0.009
+        ],
+        "join_pop_cm": [
+          2.86,
+          2.28,
+          2.28,
+          2.28,
+          0.73
+        ],
+        "rise_m": 0.057,
+        "slide_after_join_m": 0.718,
+        "slide_after_join_p95": 0.667,
+        "slide_joins": [
+          0.309,
+          0.68
+        ],
+        "slide_m": 0.793,
+        "slide_max_mps": 0.68,
+        "slide_p95_mps": 0.667,
+        "slide_start": [
+          0.042,
+          0.204
+        ],
+        "slide_steps": [
+          0.23,
+          0.367
+        ],
+        "slide_stop": [
+          0.03,
+          0.104
+        ],
+        "slide_wait": [
+          0.049,
+          0.089
+        ],
+        "snaps": 4,
+        "speed_mps": 0.298,
+        "stance_end": [
+          0.438,
+          0.367
+        ],
+        "stance_feet_still": [
+          0.439,
+          0.368
+        ],
+        "stance_start": [
+          0.438,
+          0.367
+        ],
+        "step_s": [
+          0.633,
+          0.633,
+          0.633
+        ],
+        "travel_fwd_side": [
+          0.014,
+          -0.755
+        ],
+        "travel_m": 0.755,
+        "walk_s": 2.533,
+        "worst_snap_deg": 6.2
+      }
+    }
+  },
+  "takes": {}
+}

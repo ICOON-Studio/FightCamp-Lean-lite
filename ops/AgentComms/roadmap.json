@@ -5597,7 +5597,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-04 19:43 board_sync",
+  "updated": "2026-12-04 20:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5844,13 +5844,6 @@
     "state": "LANDED - Claude collects"
    },
    {
-    "title": "Bust at 31, round 2: go on or stand after each punch",
-    "who": "claude-console",
-    "started": "2026-12-04",
-    "run": "MATCH32",
-    "state": "LANDED - Claude collects"
-   },
-   {
     "title": "Pivot as a reaction to a shown card",
     "who": "claude-console",
     "started": "2026-12-04",
@@ -5882,7 +5875,8 @@
     "title": "The card-rules cup: Fable, Opus, Ziva, John, Gemma play and rate each version, fix round between, target 7.5-8",
     "who": "claude-console",
     "started": "2026-12-04T17:14+02:00",
-    "run": "CUP598"
+    "run": "CUP598",
+    "state": "waiting"
    },
    {
     "title": "The boots stay on the floor: picture-space foot lock on the shipped runs",
@@ -5895,13 +5889,6 @@
     "who": "claude-console",
     "started": "2026-12-04T17:35+02:00",
     "run": "DEFENCE4_CRIT_A",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Critic A of bust at 31, round 2 (depth + balance, bar 7)",
-    "who": "claude-console",
-    "started": "2026-12-04T17:35+02:00",
-    "run": "MATCH32_CRIT_A",
     "state": "LANDED - Claude collects"
    },
    {
@@ -6946,6 +6933,10 @@
     {
      "text": "Match the last card: dropped",
      "who": "operator"
+    },
+    {
+     "text": "Walk 3: feet pass, critics 6-8",
+     "who": "agent"
     }
    ],
    "now": [
@@ -6986,7 +6977,7 @@
      "who": "agent"
     },
     {
-     "text": "Walk round 3: stops, frame order",
+     "text": "Walk round 4: knee, weight, pivots",
      "who": "agent"
     }
    ],

@@ -6765,6 +6765,23 @@
 			],
 			"turn_deg": 0.0
 		},
+		"st_wait_c": {
+			"hips_y": [
+				0.879,
+				0.904
+			],
+			"length_s": 1.0,
+			"move_s": [
+				0.0,
+				1.0
+			],
+			"slip_m": 0.0,
+			"travel": [
+				0.0,
+				0.0
+			],
+			"turn_deg": 0.0
+		},
 		"st_wait_g": {
 			"hips_y": [
 				0.888,

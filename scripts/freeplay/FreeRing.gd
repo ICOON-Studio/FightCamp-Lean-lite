@@ -70,6 +70,9 @@ func setup(spec: Dictionary = {}) -> void:
 	boxer.home = START_AT
 	boxer.face_bag(0.0)
 	boxer.wait()
+	# WALK3 (S599): the ring ticks AFTER the boxer's AnimationPlayer has advanced, so RootPath.place puts the body by the
+	# pose of the frame that is drawn (it read the frame before: the planted foot slid at the hips' speed). Order only.
+	process_priority = 10
 	camera = RingCamera.new()
 	camera.name = "FreeLens"
 	add_child(camera)

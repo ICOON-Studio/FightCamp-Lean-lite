@@ -197,13 +197,25 @@
   "WALK3": {
    "agent": "claude-console",
    "title": "Walking round 3: the bounce loop re-keyed, the body placed on the frame it draws, new steps wired",
-   "status": "running",
+   "status": "landed",
    "started": "2026-12-04T19:42+02:00",
    "eta": "about 2-3 hours",
    "branch": "walk3",
    "worktree": "E:/FightCamp/wt/walk2b",
    "brief": "ops/research/TASK_WALK3.md",
    "tab": "c7 (S599)",
+   "note": "S599 merged: every ruler bar passes (slide max 0.13 m/s), FREE PLAY plays the new set, frame order fixed; critics side 8/7/6/8 front 7/6/5/6 - under 7 -> WALK4. Open: the v2 fight stage has the same one-frame-late order (read from code, not measured)"
+  },
+  "WALK4": {
+   "agent": "claude-console",
+   "title": "Walking round 4: the guard rear knee, the weight before the step, the pivots",
+   "status": "running",
+   "started": "2026-12-04T20:20+02:00",
+   "eta": "about 2 hours",
+   "branch": "walk4",
+   "worktree": "E:/FightCamp/wt/walk2b",
+   "brief": "ops/research/TASK_WALK4.md",
+   "tab": "c8 (S599)",
    "note": "holds Cascadeur; does not merge"
   }
  },
