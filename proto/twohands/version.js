@@ -4,6 +4,11 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.597.14', date: '2026-12-04', items: [
+    'decks.html: every deck now shows its own sport - wrestlers in singlets and wrestling shoes on a round mat (no gloves), BJJ in gis on tatami, MMA in open-finger gloves in a cage, kickboxing and muay thai barefoot in the ring, karate with bare fists on tatami. New paintings for all six decks and 39 card pictures; the kickboxing, muay thai and MMA decks no longer borrow the boxer\'s punch pictures.',
+  ] },
+  { v: '0.597.13', date: '2026-12-04', items: [
+    'fight4.html (HUDC4, your mark 06 "a punch thrown to the direction"): the lead change is no longer a glove flying over the ropes - a short smear in the leader\'s colour shoots low along the canvas, under the men\'s knees, from his side toward the other man, and is gone in half a second. Nothing over the ropes, nothing on a man.'] },
   { v: '0.597.12', date: '2026-12-04', items: [
     'fight4.html cards (CARDFACE4, your note "card frame needs optimizing" + the critic\'s list): one thin frame in the punch\'s power colour with the painting edge to edge; the cost coin inside the corner; HIT / STOPS a big plain number on a soft dark corner (no box); the punch glows IN the painting where it lands; the target figure sits in a gold medallion at the right edge, below the fighters; hooks show an arc from their side, the uppercut an up arrow, each defence its own shape (bar, low bar, shield, ghost head, U, arms); speed is 3 cream streaks over the name (gold is only cost now); the numbers are icons + numbers (hover for the word); a one-line legend over the hand for your first three fights.'] },
   { v: '0.597.11', date: '2026-12-04', items: [

@@ -1,7 +1,8 @@
 extends RefCounted
 ## DECKS1 (S597): a deck card in the fight's own face (Fight4CardArt, look B): the painting, the frame in its family colour, the
 ## stamina gem, HIT (or a grapple's chance), the name with DAMAGE and CRIT. The fight's paintings live in assets/fight4/cards_b;
-## the kick / knee / elbow / grapple ones DECKS1 painted (our rig, repainted) in assets/decks/cards - put in the card's window here.
+## the other decks' own paintings (DECKS2: each sport's gear and place, kb_ / mt_ / wr_ / bjj_ / mma_<id>, our rig repainted) live in
+## assets/decks/cards - put in the card's window here; they win over the fight's boxer painting of the same card id.
 ## c: one card of DecksData ({id, n, cost, kind, art, hit, dmg, crit, base, where}).
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
@@ -17,7 +18,8 @@ const KIND := {"punch": "PUNCH", "kick": "KICK", "knee": "KNEE", "elbow": "ELBOW
 static func card(c: Dictionary, sz: Vector2) -> Button:
 	var kind := str(c.get("kind", "punch"))
 	var art := str(c.get("art", ""))
-	var fight_art := str(c.id) if Art.key(str(c.id)) != "" else ""   # the fight paints it (Fight4Kit.ART by card id)
+	var own_deck := art.contains("_")   # DECKS2: a deck's own painting (kb_jab) - never the boxer's Jab in a kickboxing deck
+	var fight_art := str(c.id) if not own_deck and Art.key(str(c.id)) != "" else ""   # the fight paints it (Fight4Kit.ART by card id)
 	var o := {"id": str(c.id), "art": fight_art if fight_art != "" else "~", "name": str(c.n), "kind": KIND.get(kind, kind.to_upper()),
 		"fam": FAM.get(kind, "defence"), "tip": tip(c)}
 	if c.has("cost"):

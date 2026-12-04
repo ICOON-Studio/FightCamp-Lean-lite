@@ -440,6 +440,9 @@ func _done(ex: int, rounds: int) -> void:
 	if _h2.rep == 0 or _h2.rep_bad or _h2.next_bad or _h2.steps == 0:
 		_fail("HUDC2 replay words / NEXT ribbon / step buttons: %s" % str(_h2))
 	print(preload("res://tests/fight4_hudc3_check.gd").line())
+	if preload("res://tests/fight4_hudc4_check.gd").smear() != "":
+		_fail("HUDC4 lead smear off the canvas band")
+	print(preload("res://tests/fight4_hudc4_check.gd").line())
 	print("FIGHT4_SCREEN failures=%d exchanges=%d rounds=%d" % [failures, ex, rounds])
 	if failures and not is_instance_valid(scr):
 		quit(1)
@@ -467,6 +470,9 @@ func _hudc2_after() -> void:
 	var hudc3: String = preload("res://tests/fight4_hudc3_check.gd").after(scr)   # HUDC3: both men on every tile
 	if hudc3 != "":
 		_fail(hudc3)
+	var h4: String = preload("res://tests/fight4_hudc4_check.gd").after(scr)   # HUDC4: a line for each man, the ring behind
+	if h4 != "":
+		_fail(h4)
 	var hud = scr.hud
 	for r in hud.replays:
 		_h2.rep += 1

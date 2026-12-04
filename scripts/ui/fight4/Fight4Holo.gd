@@ -30,6 +30,7 @@ const FIG_H := 173.0                     # the whole figure; the column shows it
 const CLIP_H := 140.0
 const HEAD_D := 60.0                     # the head badge (round), beside the head
 const BODY_SZ := Vector2(60, 60)         # the body badge (round), beside the chest
+const TAG_PX := 11                       # HUDC4: the HEAD / BODY tag over each badge
 const BADGE_GAP := 4.0                   # between the figure's column and the badges
 const CALM := Color("#6fd3ff")
 const BADGE := Color(0.04, 0.07, 0.12, 0.9)
@@ -94,6 +95,20 @@ func build(side: int) -> void:
 		num.clip_text = false
 		num.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 		var word := Kit.put(row, "", 14, Kit.CAP, Rect2(0, sz.y * 0.55, sz.x, sz.y * 0.4), HORIZONTAL_ALIGNMENT_CENTER)   # HUDC3 item 6: badges 60 px (from 54), three digits clear of the rim
+		# HUDC4 (critic 3 item 8: "a tiny HEAD over the top ring and BODY over the bottom ring (10-11 px, grey)"; the rings touch, so BODY sits under its
+		# ring, over the plate's stripe): under Kit's
+		# 14 px floor on purpose - a tag, not a sentence
+		var tag := Label.new()
+		tag.name = "Tag"
+		tag.text = part
+		tag.add_theme_font_override("font", Kit.font_of("bold"))
+		tag.add_theme_font_size_override("font_size", TAG_PX)
+		tag.add_theme_color_override("font_color", Kit.DIM)
+		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		tag.position = Vector2(0, -TAG_PX - 2.0) if part == "HEAD" else Vector2(0, sz.y)   # BODY under its ring: the two rings touch
+		tag.size = Vector2(sz.x, TAG_PX + 2.0)
+		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(tag)
 		rows[part] = {"row": row, "word": word, "num": num, "zone": zone, "v": -1.0, "m": 0.0, "hurt": false}
 
 

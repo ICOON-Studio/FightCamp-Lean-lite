@@ -49,9 +49,43 @@ func _tex_rect(t: Texture2D, r: Rect2, parent: Node = null) -> TextureRect:
 	return x
 
 
-func _vig(col: Color, inner: float, dur: float) -> TextureRect:
+## HUDC4 (critic 3 item 4: "keep the tint at the screen edges only (a vignette 120 px deep, the ring centre clear)"): every
+## moment's tint is a band EDGE px deep along the stage's edges, never a wash over the ring; inner is kept for the callers
+const EDGE := 120.0
+
+
+## a Control laid over the ring in STAGE pixels (the ring is scaled RING_SCALE inside Fight4LookC's view)
+func _stage() -> Control:
+	var c := Control.new()
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.size = Vector2(1920, 1080)
+	c.position = to_ring(Vector2.ZERO)
+	c.scale = Vector2.ONE / Kit.RING_SCALE
+	root.add_child(c)
+	return c
+
+
+## stage px -> the ring's own px (Fight4LookC.ring_view: scale RING_SCALE about x 960, lifted RING_Y)
+static func to_ring(p: Vector2) -> Vector2:
+	return (p - Vector2(960.0 - 960.0 * Kit.RING_SCALE, Kit.RING_Y)) / Kit.RING_SCALE
+
+
+## the four edge bands (stage px), clear toward the middle; returns their holder (fade it as one)
+func _edges(col: Color, depth: float = EDGE) -> Control:
+	var st := _stage()
 	var clear_c := Color(col.r, col.g, col.b, 0.0)
-	var v := _tex_rect(_grad_tex([[0.0, clear_c], [inner, clear_c], [1.0, col]], true), Rect2(Vector2.ZERO, root.size))
+	var top := Kit.RING_Y   # the ring starts under the plates' strip
+	for e in [[Rect2(0, top, 1920, depth), Vector2(0.5, 0.0), Vector2(0.5, 1.0)], [Rect2(0, 1080 - depth, 1920, depth), Vector2(0.5, 1.0), Vector2(0.5, 0.0)],
+			[Rect2(0, top, depth, 1080 - top), Vector2(0.0, 0.5), Vector2(1.0, 0.5)], [Rect2(1920 - depth, top, depth, 1080 - top), Vector2(1.0, 0.5), Vector2(0.0, 0.5)]]:
+		var t := _grad_tex([[0.0, col], [1.0, clear_c]], false, 64, 64)
+		t.fill_from = e[1]
+		t.fill_to = e[2]
+		_tex_rect(t, e[0], st)
+	return st
+
+
+func _vig(col: Color, inner: float, dur: float) -> Control:
+	var v := _edges(col)
 	v.modulate.a = 0.0
 	var tw := _tw(v)
 	tw.tween_property(v, "modulate:a", 1.0, dur * 0.2)
@@ -224,23 +258,35 @@ func _look_shatter(m: Dictionary, col: Color) -> void:   # GUARD BROKEN: his shi
 	_flash(Color.WHITE, 0.16, 0.3)
 
 
-func _look_pulse(m: Dictionary, col: Color) -> void:   # YOU ARE HURT: the screen beats red, a heartbeat line
-	var beat := _tex_rect(_grad_tex([[0.0, Color(0.48, 0, 0, 0)], [0.28, Color(0.48, 0, 0, 0)], [1.0, Color(0.48, 0, 0, 0.94)]], true), Rect2(Vector2.ZERO, root.size))
+## HUDC4 (critic 3 item 4): the red beats in the EDGE band only (the ring centre clear); the heartbeat line runs only along the
+## hurt man's own top plate (Fight4Fx._heartbeat), never across the ring
+func _look_pulse(m: Dictionary, col: Color) -> void:   # YOU ARE HURT: the screen's edges beat red, a heartbeat on his plate
+	var beat := _edges(Color(0.62, 0.0, 0.0, 0.94))
 	beat.modulate.a = 0.0
 	var tw := _tw(beat)
 	var last := 0.0
 	for k in [[0.08, 1.0], [0.2, 0.35], [0.3, 1.0], [0.52, 0.3], [0.6, 0.95], [0.72, 0.3], [0.82, 0.9], [1.0, 0.5]]:
 		tw.tween_property(beat, "modulate:a", k[1], (k[0] - last) * 1.7)
 		last = k[0]
-	var src := [[0, 62], [610, 62], [638, 46], [666, 62], [710, 62], [734, 96], [778, 4], [822, 108], [852, 62], [914, 62], [948, 42], [982, 62], [1042, 62], [1066, 92], [1106, 12], [1146, 104], [1174, 62], [1920, 62]]
+	if has_method("_heartbeat"):
+		call("_heartbeat", int(m.get("k", 0)), col)
+
+
+## the heartbeat's shape: x 0..1, y around 0 (- up), the old ring line's beats
+const ECG := [[0.0, 0], [0.32, 0], [0.33, -16], [0.35, 0], [0.37, 0], [0.38, 34], [0.405, -58], [0.43, 46], [0.445, 0], [0.48, 0], [0.49, -20], [0.51, 0],
+	[0.54, 0], [0.555, 30], [0.575, -50], [0.6, 42], [0.615, 0], [1.0, 0]]
+
+
+## the line drawn in from the left, 1 s (into parent, in its px)
+func _ecg(parent: Node, from: Vector2, w: float, amp: float, col: Color, width: float) -> void:
 	var full := PackedVector2Array()
-	for p in src:
-		full.append(Vector2(p[0], C.y + 20 + p[1]))
-	var ecg := _line(root, PackedVector2Array([full[0]]), col, 7.0)
+	for p in ECG:
+		full.append(from + Vector2(float(p[0]) * w, float(p[1]) * amp))
+	var ecg := _line(parent, PackedVector2Array([full[0]]), col, width)
 	var te := _tw(ecg)
 	te.tween_interval(0.05)
 	var draw := func(v: float) -> void:
-		var x := v * 1920.0
+		var x := from.x + v * w
 		var pts := PackedVector2Array()
 		for i in full.size():
 			if full[i].x <= x:
@@ -281,72 +327,56 @@ func _look_lock(m: Dictionary, col: Color) -> void:   # HE IS OPEN: a sight clos
 		tb.tween_property(b, "modulate:a", 1.0, 0.5)
 
 
-## HUDC1 (S597, his mark ops/Feedback/2026-12-03-06 on the chevrons: "arrow colour matches fighters ? can the arrows be
-## replaced with like a punch thrown to the direction ? it looks cheap effects"): the lead = a punch thrown toward the other side.
-## HUDC3 (critic 2 item 1: HUDC2's fist ended in a starburst ON the other man's head - "reads as 'Silk got hit'" and breaks the
-## S562 rule "nothing near the fighters"): A THROWN GLOVE ABOVE BOTH HEADS. A painted glove in the leader's colour (~90 px on
-## the stage) flies from the leader's side toward the other along the top-rope line, three speed lines behind it, 0.4 s, then
-## fades - behind the men (the ring's fx layer), never lower than THRUST_Y + half a glove, so it crosses no head; nothing lands
-## on anyone. The web page (NARRATE4, fx.js) uses the same numbers: y = HEAD_TOP - 72 ring px, x from C -/+ 300 to C +/- 260,
-## glove 66 ring px, 3 lines 70 / 110 / 70 px, 0.4 s ease-out, 0.35 s fade.
-const HEAD_Y := 188.0          # the heads on the ring picture (ring px), at the guard
+## HUDC1-3 (his mark ops/Feedback/2026-12-03-06 on the chevrons: "can the arrows be replaced with like a punch thrown to the
+## direction ? it looks cheap effects"). HUDC4 (critic 3 item 7: HUDC3's thrown glove "floating above the top rope ... still reads
+## as a sticker"): THE LEAD IS A LOW SMEAR - a blur-streak in the leader's colour shoots from his side toward the other man along
+## the canvas BELOW THE KNEES (stage y 760-800), behind the men, 0.4 s, then gone in 0.12 s. No icon, nothing above the ropes,
+## nothing on a man. The web page (proto/twohands/fx.js, look 'chev') uses the same stage numbers: SMEAR_Y 780, from x 960 -/+ 430
+## to 960 +/- 380, a tail up to 420 px, 26 px thick (glow 64 px at 35 %), 0.4 s ease-out, fade 0.12 s.
+const HEAD_Y := 188.0          # the heads on the ring picture (ring px), at the guard (the crit glow)
 const HEAD_DX := 78.0          # each head from the middle
-const HEAD_TOP := 150.0        # the top of a head
-const THRUST_Y := HEAD_TOP - 72.0   # the glove's line: the top rope, its lower edge ~40 ring px above the heads
-const THRUST_FROM := 300.0     # ring px from the middle, the leader's side
-const THRUST_TO := 260.0       # ring px from the middle, the other side
-const THRUST_FIST := 66.0      # ring px (~90 on the stage)
-const THRUST_S := 0.4
+const SMEAR_Y := 780.0         # stage px: the canvas below the men's knees (their boots stand at ~785)
+const SMEAR_FROM := 430.0      # stage px from the middle, the leader's side
+const SMEAR_TO := 380.0        # stage px from the middle, the other side
+const SMEAR_TAIL := 420.0      # the longest tail, stage px
+const SMEAR_H := 26.0
+const SMEAR_S := 0.4
 
 
-static func thrust_path(dir: float, t: float) -> Vector2:   # the glove's flight: straight along the top rope, a 6 px rise
-	return Vector2(C.x + lerpf(-THRUST_FROM, THRUST_TO, t) * dir, THRUST_Y - sin(t * PI) * 6.0)
+## the head of the smear at t (0..1), stage px
+static func smear_head(dir: float, t: float) -> Vector2:
+	return Vector2(960.0 + lerpf(-SMEAR_FROM, SMEAR_TO, t) * dir, SMEAR_Y)
 
 
-## the painted glove (knuckles toward +x; the node's scale.x = dir turns it): the mitt, the thumb, the cuff, a shine, a dark rim
-func _glove(parent: Node, col: Color) -> Node2D:
-	var g := Node2D.new()
-	parent.add_child(g)
-	var ink := Color(0.04, 0.05, 0.08, 0.95)
-	var mitt := _ellipse(27, 23)
-	var thumb := PackedVector2Array()
-	for p in _ellipse(12, 9):
-		thumb.append(p + Vector2(-2, 17))
-	var cuff := PackedVector2Array([Vector2(-36, -17), Vector2(-20, -19), Vector2(-20, 19), Vector2(-36, 17)])
-	for shape in [[cuff, Color(0.93, 0.94, 0.97)], [mitt, col], [thumb, col.darkened(0.15)]]:
-		_poly(g, shape[0], shape[1])
-		_line(g, shape[0], ink, 3.0, true)
-	var shine := PackedVector2Array()
-	for p in _ellipse(11, 6):
-		shine.append(p + Vector2(6, -11))
-	_poly(g, shine, Color(1, 1, 1, 0.55))
-	_line(g, PackedVector2Array([Vector2(-28, -10), Vector2(-28, 10)]), ink, 2.0)   # the lace line on the cuff
-	return g
+## a comet: bright at the head, nothing at the tail (vertex colours), h thick at the head
+static func _comet(head: Vector2, tail: float, h: float, dir: float, col: Color) -> Array:
+	var tl := head - Vector2(tail * dir, 0.0)
+	var nose := head + Vector2(h * 0.6 * dir, 0.0)
+	var pts := PackedVector2Array([tl, head + Vector2(0, -h * 0.5), nose, head + Vector2(0, h * 0.5)])
+	var cols := PackedColorArray([Color(col, 0.0), col, Color(col, col.a * 0.6), col])
+	return [pts, cols]
 
 
 func _look_thrust(m: Dictionary, col: Color) -> void:
 	var dir := float(m.dir)
-	var n := _node(Vector2.ZERO)
-	var lines: Array = []
-	for i in 3:   # the speed lines: behind the glove, in his colour, the middle one longest
-		var l := _line(n, PackedVector2Array([Vector2.ZERO, Vector2.ZERO]), Color(col.lightened(0.45), 0.85), 5.0 if i == 1 else 3.5)
-		lines.append(l)
-	var glove := _glove(n, col)
-	glove.scale = Vector2(dir, 1.0)
-	var fly := func(t: float) -> void:
-		var p := thrust_path(dir, t)
-		glove.position = p
-		glove.rotation = -0.08 * dir * (1.0 - t)
-		for i in 3:
-			var dy := (float(i) - 1.0) * 14.0
-			var ln := (110.0 if i == 1 else 70.0) * clampf(t * 3.0, 0.0, 1.0)
-			var back := Vector2(p.x - 40.0 * dir, p.y + dy)
-			(lines[i] as Line2D).points = PackedVector2Array([back - Vector2(ln * dir, 0), back])
-	fly.call(0.0)
-	var tw := _tw(n)
-	tw.tween_method(fly, 0.0, 1.0, THRUST_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tw.tween_interval(0.15)
-	tw.tween_property(n, "modulate:a", 0.0, 0.35)
+	var st := _stage()
+	st.name = "LeadSmear"
+	var layers: Array = []   # [polygon, thickness, colour]: the soft glow, the body, the white-hot core
+	for spec in [[SMEAR_H * 2.5, Color(col, 0.35)], [SMEAR_H, Color(col.lightened(0.15), 0.95)], [SMEAR_H * 0.28, Color(1, 1, 1, 0.85)]]:
+		var p := Polygon2D.new()
+		st.add_child(p)
+		layers.append([p, float(spec[0]), spec[1]])
+	var go := func(t: float) -> void:
+		var head := smear_head(dir, t)
+		var tail := SMEAR_TAIL * clampf(t * 2.2, 0.15, 1.0)
+		for l in layers:
+			var c: Array = _comet(head, tail * (0.8 if float(l[1]) < SMEAR_H else 1.0), float(l[1]), dir, l[2])
+			(l[0] as Polygon2D).polygon = c[0]
+			(l[0] as Polygon2D).vertex_colors = c[1]
+	go.call(0.0)
+	var tw := _tw(st)
+	tw.tween_method(go, 0.0, 1.0, SMEAR_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(st, "modulate:a", 0.0, 0.12)
 
 
 func _look_card(m: Dictionary, col: Color) -> void:   # the referee: his card comes up, tape closes the fight
@@ -394,20 +424,8 @@ func _look_card(m: Dictionary, col: Color) -> void:   # the referee: his card co
 		tm.tween_property(mi, "modulate:a", 0.0, 0.3)
 
 
-func _look_ghost(m: Dictionary, col: Color) -> void:   # FEINT: the punch that was never thrown - a dashed fist
-	for g in [[-260.0, 1.0, 0.0], [-520.0, 0.75, 0.12], [0.0, 0.75, 0.12]]:
-		var f := _node(C + Vector2(g[0], 0))
-		for part in [[Vector2(-100, -70), Vector2(100, -70), Vector2(100, 50), Vector2(-100, 50)], [Vector2(-60, 50), Vector2(60, 50), Vector2(60, 100), Vector2(-60, 100)]]:
-			var pts := PackedVector2Array(part)
-			for k in 4:   # dashes along each side
-				var a: Vector2 = pts[k]
-				var b: Vector2 = pts[(k + 1) % 4]
-				for s in 6:
-					_line(f, PackedVector2Array([a.lerp(b, s / 6.0), a.lerp(b, (s + 0.6) / 6.0)]), col, 6.0)
-		f.scale = Vector2(0.7, 0.7) * float(g[1])
-		f.modulate.a = 0.0
-		var tw := _tw(f).set_parallel()
-		tw.tween_property(f, "position:x", C.x + g[0] + 370.0, 1.0).set_delay(g[2]).set_ease(Tween.EASE_OUT)
-		tw.tween_property(f, "scale", Vector2(1.25, 1.25) * float(g[1]), 1.0).set_delay(g[2])
-		tw.tween_property(f, "modulate:a", 0.95, 0.25).set_delay(g[2])
-		tw.chain().tween_property(f, "modulate:a", 0.0, 0.75)
+## HUDC4 (critic 3 item 1: "Delete the purple dashed boxes round the men ... they look like a debug overlay"): the feint draws
+## NOTHING on the ring - only its edge tint (M.feint.vig). What it did is read on the beat's tile (the purple strip, "FEINT" /
+## "NO BITE") and the FEINT READY / USED chip under the plates.
+func _look_ghost(m: Dictionary, col: Color) -> void:
+	pass

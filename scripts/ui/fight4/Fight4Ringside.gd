@@ -108,6 +108,68 @@ static func line(lines: Array, names: Array = ["You", "Him"]) -> String:
 	return rx.sub(out, "", true)
 
 
+## HUDC4 (critic 3 item 2: "let the narrator line say the reaction only ... instead of repeating the punch and number"): the
+## same moment as line() said as the OTHER man's answer - never the punch's name, never a number (the slab and the tile say
+## those). Items 10: one short sentence first; the screen adds the second only if both fit one line.
+static func react(lines: Array, names: Array = ["You", "Him"]) -> String:
+	var L: Array = lines.filter(func(l): return l is Dictionary and not l.is_empty())
+	if L.is_empty():
+		return ""
+	var nm := func(k: int) -> String: return str(names[k]) if k >= 0 and k < names.size() else "He"
+	var P: Array = L.filter(func(l): return Beats.has(l, "p"))
+	var ld = null
+	for i in range(L.size() - 1, -1, -1):
+		if L[i].get("lead", null) != null:
+			ld = L[i]
+			break
+	var A: int = int(P[0].k) if not P.is_empty() else 0
+	if ld != null and ld.get("lk", null) != null:
+		A = int(ld.lk)
+	var kd = _first(L, func(l): return Beats.has(l, "kd"))
+	var crit = null
+	for i in range(P.size() - 1, -1, -1):
+		if P[i].res == "crit":
+			crit = P[i]
+			break
+	var hurt = _first(P, func(l): return str(l.get("t", "")).contains(" is HURT"))
+	var fe = _first(L, func(l): return Beats.has(l, "feint") and Beats.has(l, "note"))
+	var cl = _first(L, func(l): return Beats.has(l, "clinch"))
+	var changed: bool = ld != null and ld.get("was", null) != null and ld.lead != ld.was
+	var nl: int = int(ld.lead) if ld != null else A
+	var why: String = str(ld.get("why", "")) if ld != null else ""
+	var s: Array = []
+	if kd != null:
+		s.append("%s goes down!" % nm.call(1 - int(kd.k)))
+	elif crit != null:
+		s.append("%s is rocked%s" % [nm.call(1 - int(crit.k)), " and hurt!" if hurt != null else "!"])
+	elif hurt != null:
+		s.append("%s is hurt!" % nm.call(1 - int(hurt.k)))
+	elif changed and why.contains("made him miss"):
+		s.append("%s slips it and takes over." % nm.call(nl))
+	elif changed and (why.contains("hit air")):
+		s.append("%s hits nothing but air." % nm.call(1 - nl))
+	elif changed and why.contains("every punch was stopped"):
+		s.append("%s covers up - nothing gets through." % nm.call(nl))
+	elif changed and (why.contains("trade landed") or why.contains("jab won")):
+		s.append("%s wins the trade." % nm.call(nl))
+	elif changed and why.contains("heavy"):
+		s.append("%s swings big and finds air." % nm.call(1 - nl))
+	elif fe != null and Beats.has(fe, "bit"):
+		s.append("%s bites on the feint." % nm.call(1 - int(fe.k)))
+	elif cl != null:
+		s.append("%s ties him up to survive." % nm.call(int(cl.k)))
+	elif not _landed(P, A).is_empty():
+		s.append("%s takes it clean." % nm.call(1 - A))
+	elif not P.is_empty():
+		s.append("%s stays clean." % nm.call(1 - A))
+	else:
+		s.append("%s takes a breath." % nm.call(A))
+	if fe != null and not Beats.has(fe, "bit"):
+		s.append("%s does not bite on the feint." % nm.call(1 - int(fe.k)))
+	var rx := RegEx.create_from_string("\\d+")
+	return rx.sub(" ".join(s), "", true)
+
+
 static func _first(a: Array, f: Callable):
 	for x in a:
 		if f.call(x):

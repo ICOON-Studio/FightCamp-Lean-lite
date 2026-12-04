@@ -198,7 +198,7 @@ func _extras() -> void:
 	await _shot("p", "fight4_p_crit_slab")
 	fx.clear()
 	# (f) every moment at its peak, over the guard at Mid
-	var peak := {"crit": 0.3, "kd": 0.55, "missed": 0.45, "broken": 0.45, "hurt": 0.35, "open": 0.6, "leadme": 0.6, "leadhe": 0.6, "warn": 0.7, "point": 0.75, "feint": 0.4}
+	var peak := {"crit": 0.3, "kd": 0.55, "missed": 0.45, "broken": 0.45, "hurt": 0.35, "open": 0.6, "leadme": 0.25, "leadhe": 0.25, "warn": 0.7, "point": 0.75, "feint": 0.4}
 	for kind in peak:
 		ring.idle(2)
 		fx.moment(kind, {"keep": true})

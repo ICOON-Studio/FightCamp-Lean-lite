@@ -83,28 +83,49 @@ func line(e: Dictionary, G: Dictionary) -> void:
 		if said != "":
 			_say(said, true, false)
 	lines.append(e)
-	if Beats.has(e, "p") and str(e.get("res", "")) == "crit":   # HUDC3 (critic 2 item 2): the crit is said as it lands
-		var c: Dictionary = D.CARDS[e.id]
-		var who := "You land" if int(e.k) == 0 else str(G.f[int(e.k)].n) + " lands"
-		_say("%s a CRIT: %s  -%d %s" % [who, str(c.n), int(e.get("dmg", 0)), str(c.zone)], false, false)
+	# HUDC3 (critic 2 item 2): the crit is said as it lands. HUDC4 (critic 3 item 2): as the struck man's reaction only - the
+	# CRIT! slab and the tile already say the punch and the number
+	if Beats.has(e, "p") and str(e.get("res", "")) == "crit":
+		_say("%s rocked!" % ("You are" if int(e.k) == 1 else str(G.f[1 - int(e.k)].n) + " is"), false, false)
 	if e.get("lead", null) != null:
 		var names: Array = G.f.map(func(f): return str(f.n))
-		said = Rs.line(lines, names)
+		said = Rs.react(lines, names)
 		ringside_lines += 1
 		_say(said, false, false)
 
 
+## HUDC4 (critic 3 item 10: "Narrator line on one line. Cap it at ... about 660 px"): never wraps; a line too long keeps its
+## first sentence (the reaction), then steps down to 18 px. The rest of the left top stays free for the narrator's side booth
+## (NARREXE1 part B).
+const LINE_W := 660.0
+
+
 func _say(t: String, old: bool, waiting: bool) -> void:
-	rs_text.text = Kit.say(t)
+	rs_text.autowrap_mode = TextServer.AUTOWRAP_OFF
 	rs_text.position.x = 88.0 if old else 28.0   # LAST sits before an old line
-	rs_text.size.x = RS_RECT.size.x - rs_text.position.x - 6.0
+	rs_text.size.x = minf(RS_RECT.size.x - rs_text.position.x - 6.0, LINE_W - rs_text.position.x)
+	var fs := 18 if (old or waiting) else 23
+	var f: Font = Kit.font_of("semi" if (old or waiting) else "bold")
+	var line := Kit.say(t)
+	if f.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > rs_text.size.x:
+		var cut := line.find(". ")
+		var cut2 := line.find("! ")
+		if cut2 >= 0 and (cut < 0 or cut2 < cut):
+			cut = cut2
+		if cut > 0:
+			line = line.substr(0, cut + 1)
+	while fs > 18 and f.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > rs_text.size.x:
+		fs -= 1
+	rs_text.text = line
+	rs_text.clip_text = true
+	rs_text.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	rs_tag.visible = old
 	rs_text.add_theme_color_override("font_color", Kit.CAP if (old or waiting) else Kit.TXT)   # HUDC3 item 4: #c8cdd8, not grey
 	rs_plate.visible = old or waiting
 	if rs_plate.visible:
 		_plate_rs.call_deferred()
-	rs_text.add_theme_font_size_override("font_size", 18 if (old or waiting) else 23)   # HUDC2 (critic 1 item 11): what just happened, louder
-	rs_text.add_theme_font_override("font", Kit.font_of("semi" if (old or waiting) else "bold"))
+	rs_text.add_theme_font_size_override("font_size", fs)   # HUDC2 (critic 1 item 11): what just happened, louder
+	rs_text.add_theme_font_override("font", f)
 
 
 

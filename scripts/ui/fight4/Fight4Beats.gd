@@ -115,6 +115,9 @@ static func _ans_art(a: String) -> String:
 ## HUDC3 (owner 3 Dec on the tiles: "need to show action reaction from both fighters"): a beat's picture is BOTH men at its
 ## moment, one frame of the pair run the ring plays for it: {run, k} (Fight4Tiles crops and draws it) or {}.
 ## A punch: its run for the colour / family / outcome / range at its contact frame; a step or a clinch: the last frame.
+const REACT_AFTER := 2
+
+
 static func pic_punch(e: Dictionary) -> Dictionary:
 	var fam := str(Runs.FAM.get(str(e.id), ""))
 	if fam == "":
@@ -131,7 +134,11 @@ static func pic_punch(e: Dictionary) -> Dictionary:
 	if r == "":
 		return {}
 	var k := int(Set.runs()[r][1])
-	return {"run": r, "k": k if k >= 0 else (Set.runs()[r][2] as Array).size() - 1}
+	var n := (Set.runs()[r][2] as Array).size()
+	# HUDC4 (critic 3 item 6: "Silk stands in the same guard pose in all five tiles, whether he blocked, slipped or held"): the
+	# frame REACT_AFTER past the contact, where the other man's answer shows - the head snapped back, the lean of the slip,
+	# the gloves taking it (tools contact sheets of red_rear_hook_landed / _blocked, red_jab_missed: frame 8 of 11, contact 6)
+	return {"run": r, "k": mini(k + REACT_AFTER, n - 1) if k >= 0 else n - 1}
 
 
 static func pic_move(e: Dictionary) -> Dictionary:

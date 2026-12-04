@@ -3,9 +3,11 @@ extends "res://scripts/ui/fight4/Fight4FxLooks.gd"
 ## effects look similar" -> each moment its own look). Over the ring (fx_layer of Fight4Ring), never a word on the men: the
 ## moment's word goes on the lead tab, which moves its own way per moment. Looks:
 ##   crit = a comic impact star + rays + sparks, kd = the floor answers (shock ring, dust, quake), missed = wind streaks,
-##   broken = a shield flying apart + cracks, hurt = the screen beats red + a heartbeat line, open = a sight closes on him,
-##   leadme / leadhe = a punch thrust in the leader's colour toward the other man, behind the men (HUDC1, his mark -06: "can
-##   the arrows be replaced with like a punch thrown to the direction ? it looks cheap effects"), warn / point = the referee's card + tape, feint = a ghost fist.
+##   broken = a shield flying apart + cracks, hurt = the screen's EDGES beat red + a heartbeat along his own plate (HUDC4), open =
+##   a sight closes on him, leadme / leadhe = a low smear in the leader's colour toward the other man under the men's knees (HUDC4,
+##   his mark -06), warn / point = the referee's card + tape, feint = nothing on the ring (HUDC4: the tile and the chip say it).
+## HUDC4 (critic 3 item 2, "one headline per event, not five"): the lead ribbon says WHO LEADS and nothing else - only the lead
+## moments change its word; a crit, a miss, a feint, a hurt play their look and leave the ribbon alone.
 ## pace 0 (tests): nothing is drawn, the moment is only counted (played). freeze(t) stops every tween at t s (stills).
 
 const M := {
@@ -29,6 +31,7 @@ var pace := 1.0
 var played := {}
 var played_at := {}   # THINKLIFE4: kind -> the process frame it last played (tests/fight4_life_check.gd: no burst after a scene)
 var _tab_pos = null
+var beat: Control     # HUDC4: the heartbeat on the hurt man's plate (a child of the HUD, freed with the moment)
 var _tab_tw: Tween
 
 
@@ -40,6 +43,9 @@ func _init(ring_ctl: Control, hud_ctl) -> void:
 
 func clear() -> void:
 	tws = []
+	if beat != null and is_instance_valid(beat):
+		beat.queue_free()
+	beat = null
 	if root != null and is_instance_valid(root):
 		root.queue_free()
 	root = null
@@ -76,7 +82,8 @@ func moment(kind: String, opt: Dictionary = {}) -> void:
 	var word := str(opt.get("word", m.word))
 	if kind == "crit" and opt.has("k") and not opt.has("word") and hud != null and hud.get("who") != null:
 		word = hud.crit_word(int(opt.k))   # HUDC2 (critic 1 item 5): the ribbon says whose crit, not CRITICAL
-	_tab(kind, word, col, m)
+	if kind == "leadme" or kind == "leadhe":   # HUDC4: the ribbon only ever says who leads
+		_tab(kind, word, col, m)
 	if opt.has("slab") and hud != null and hud.has_method("crit_slab"):   # HUDC1: the CRIT! slab (Fight4Hud)
 		hud.crit_slab(int(opt.get("k", 0)), str(opt.slab), pace)
 	if not opt.get("keep", false):
@@ -85,6 +92,12 @@ func moment(kind: String, opt: Dictionary = {}) -> void:
 		tw.tween_interval(float(m.ms) / 1000.0 * maxf(pace, 0.4))
 		tw.tween_property(r, "modulate:a", 0.0, 0.35)
 		tw.tween_callback(r.queue_free)
+		if beat != null:
+			var bt := beat
+			var tb := bt.create_tween()
+			tb.tween_interval(float(m.ms) / 1000.0 * maxf(pace, 0.4))
+			tb.tween_property(bt, "modulate:a", 0.0, 0.35)
+			tb.tween_callback(bt.queue_free)
 
 
 ## every running tween of the moment stopped t seconds in (the still tool)
@@ -150,3 +163,21 @@ func _tab(kind: String, word: String, col: Color, m: Dictionary) -> void:
 		"ghost":
 			for a in [0.0, 1.0, 0.2, 1.0, 0.4, 1.0]:
 				tw.tween_property(tab, "modulate:a", a, 0.07)
+
+
+## HUDC4 (critic 3 item 4: "run the heartbeat line only inside the hurt man's top panel, never across the ring"): the line runs
+## along the bottom edge of his plate (the colour stripe), from the words' side to the plate's end, and is gone with the moment
+func _heartbeat(k: int, col: Color) -> void:
+	if hud == null or not (hud is Control):
+		return
+	var Hd := preload("res://scripts/ui/fight4/Fight4Hud.gd")
+	beat = Control.new()
+	beat.name = "Heartbeat"
+	beat.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	beat.position = Vector2(Hd._x0(k), Kit.PLATE_L.position.y)
+	beat.size = Vector2(Hd.PW, Hd.SLAB_H)
+	(hud as Control).add_child(beat)
+	var x0: float = Hd.TEXT_IN if k == 0 else 20.0
+	var w: float = Hd.PW - Hd.TEXT_IN - 20.0
+	_ecg(beat, Vector2(x0, Hd.SLAB_H - 3.0), w, 0.28, Color(col, 0.35), 9.0)   # the glow
+	_ecg(beat, Vector2(x0, Hd.SLAB_H - 3.0), w, 0.28, col.lightened(0.2), 3.5)

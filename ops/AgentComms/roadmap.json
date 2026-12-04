@@ -5815,6 +5815,12 @@
   },
   "working_now": [
    {
+    "id": "KICKFIGHT1",
+    "who": "console worker",
+    "title": "The kickboxing fight: PLAY on the kickboxing deck - kicks join the card fight (web first, then the .exe), boxing unchanged",
+    "after": ""
+   },
+   {
     "title": "Game plans, round 5: an answer plan is a bet - strong against one plan, weak against the others",
     "who": "Opus 5.5 console worker (PC, tab c31)",
     "started": "2026-12-03T04:02",
@@ -6004,16 +6010,28 @@
   ],
   "next": [
    {
-    "id": "KICKFIGHT1",
-    "who": "console worker",
-    "title": "The kickboxing fight: PLAY on the kickboxing deck - kicks join the card fight (web first, then the .exe), boxing unchanged",
-    "after": ""
-   },
-   {
     "id": "OVERHAND1",
     "who": "console worker",
     "title": "The overhand, made by us in Cascadeur: he leans his body in, the glove comes from out and above behind him (your words)",
     "after": "KICKFIGHT1"
+   },
+   {
+    "id": "CARDFACE5",
+    "who": "console worker",
+    "title": "Cards round 5 from your marks: our holo small on the card, no glow anywhere, damage red / stamina green, no word \"costs\"",
+    "after": "NARREXE1"
+   },
+   {
+    "id": "DECKS3",
+    "who": "console worker",
+    "title": "Deck pictures: the critic's 11 faults (triangle, armbar, knee to the head, uppercut, karate leg, gloves, floor) + your marks: the kick in front, the cards off it, no glow",
+    "after": ""
+   },
+   {
+    "id": "HUDC5",
+    "who": "console worker",
+    "title": "The .exe fight screen round 5 (critic MATCH 7 / READ 6): one word for whose turn, no \"...\" on cards, the lead as a punch thrown behind the men (your mark 06)",
+    "after": "CARDFACE5"
    },
    {
     "id": "NARRATE7",
@@ -6034,22 +6052,10 @@
     "after": ""
    },
    {
-    "id": "HUDC4",
-    "who": "console worker",
-    "title": "The .exe fight screen round 4 (critic MATCH 7 / READ 6): nothing on the men, one headline per event, the action is the big word, a low smear for the lead",
-    "after": "CARDFACE4"
-   },
-   {
     "id": "REPLAY3D2",
     "who": "console worker",
     "title": "3D replay, part 2: a \"Replay in 3D\" button at the end of every fight (.exe) and \"Save this bout\" on the web page; the body jab clip first",
     "after": "HUDC3, NARRATE4"
-   },
-   {
-    "id": "CARDANIM1",
-    "who": "console worker",
-    "title": "Your idea: animated cards - a small looping clip of the fighter on each card; 3 cards two ways (our fighter frames / the painting moves) for you to pick",
-    "after": ""
    },
    {
     "id": "HUDFX1",
@@ -6770,6 +6776,12 @@
    }
   },
   "done_recently": [
+   {
+    "id": "HUDC4",
+    "who": "console worker",
+    "title": ".exe fight screen round 4: nothing on the men, one headline per event, the low lead smear - critic round 4 next",
+    "after": ""
+   },
    {
     "title": "Cards v3 finish: screen test, stills, 945 bouts, sheet, commit",
     "who": "",

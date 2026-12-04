@@ -4,7 +4,7 @@ extends RefCounted
 ## HUDC1 (S597, look C): the hand of full-art cards along the foot (Kit.HAND_R), the combination and the big yellow THROW on
 ## the left (Kit.LEFT_R). While an exchange plays the hand gives way to the exchange's picture tiles (Fight4Tiles, the HUD's
 ## beats layer); after it the big slanted line says what happened (the C mock's "HE MISSED A HEAVY PUNCH") with one numbers
-## line under it, and the big yellow button says who leads next (YOUR LEAD - PICK YOUR PUNCHES / IRON LEADS / NEXT ROUND).
+## line under it, and the big yellow button says what the click does (HUDC4: PICK YOUR PUNCHES > / DEFEND >, who leads small).
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const Answer := preload("res://scripts/ui/fight4/Fight4Answer.gd")
@@ -36,11 +36,12 @@ static func redraw(scr) -> void:
 		"corner":
 			scr.ans_ui.draw_corner(left, hand)
 		"think", "busy", "continue":
-			var big: Control = _big_area(hand, preload("res://scripts/ui/fight4/Fight4Tiles.gd").count(scr.hud.beats))
-			if state == "think":
-				Kit.outline(Kit.put(big, Kit.say(him + " IS CHOOSING . . ."), 30, Kit.DIM, Rect2(0, 80, Kit.BIG_R.size.x, 50), HORIZONTAL_ALIGNMENT_RIGHT, "slant"))
-			elif state == "continue":
+			# HUDC4: while the exchange plays the panel stands at BIG_R (the tiles still grow under it); after it, 40 px past them
+			var big: Control = _big_area(hand, preload("res://scripts/ui/fight4/Fight4Tiles.gd").count(scr.hud.beats) if state == "continue" else 0)
+			if state == "continue":
 				_after(scr, big)
+			else:
+				_so_far(scr, big, him)
 
 
 ## the big line's box, in the hand's coordinates (the hand area lies under the tiles and the big line)
@@ -54,6 +55,25 @@ static func _big_area(hand: Control, tiles: int = 0) -> Control:
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hand.add_child(c)
 	return c
+
+
+## HUDC4 (critic 3 item 11: "Mid-exchange bottom right is empty ... put the result panel there from the first beat"): while
+## the exchange plays (and while he chooses) the same panel stands where the result will: THE EXCHANGE SO FAR and the hits
+## landed, the button's place keeping who is choosing - one shape on every screen
+static func _so_far(scr, big: Control, him: String) -> void:
+	var cap := "THE EXCHANGE SO FAR"
+	var hw: float = Kit.font_of("bold").get_string_size(cap, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 24.0
+	var plate := Kit.box(big, Rect2(0, -2, hw, 24), Kit.CAP_PLATE, Kit.CLEAR, 4)
+	plate.name = "SoFar"
+	Kit.put(plate, cap, 16, Kit.CAP, Rect2(12, 0, hw - 16, 24), HORIZONTAL_ALIGNMENT_LEFT, "bold")
+	var got: String = scr.hud.so_far()
+	var l := Kit.outline(Kit.put(big, got if got != "" else "NOTHING CLEAN YET", 32, Kit.TXT if got != "" else Kit.CAP, Rect2(0, 30, Kit.BIG_R.size.x, 44), HORIZONTAL_ALIGNMENT_LEFT, "arcade"))
+	l.name = "SoFarLine"
+	scr.hud.so_far_lbl = l
+	var wait := Kit.box(big, Rect2(10, 96, Kit.BIG_R.size.x - 20, 86), Color(0.02, 0.03, 0.05, 0.6), Color(1, 1, 1, 0.10), 4, 1)
+	wait.name = "Waiting"
+	var w := (him + " IS CHOOSING . . .") if str(scr.state) == "think" else "THE EXCHANGE PLAYS . . ."
+	Kit.put(wait, Kit.say(w), 30, Kit.DIM, Rect2(24, 0, wait.size.x - 48, 86), HORIZONTAL_ALIGNMENT_LEFT, "arcade")
 
 
 ## after an exchange: the reason big and slanted, one numbers line, and the button that says who leads next
@@ -72,26 +92,27 @@ static func _after(scr, big: Control) -> void:
 	if end.size():
 		var side := str(end[0].side)
 		col = Kit.ME if side == "me" else (Kit.HIM if side == "he" else Kit.GOLD)
-	var line := Kit.outline(Kit.put(big, Kit.say(reason).to_upper(), 42, col, Rect2(0, -4, Kit.BIG_R.size.x, 48), HORIZONTAL_ALIGNMENT_LEFT, "arcade"))
+	var line := Kit.outline(Kit.put(big, Kit.say(reason).to_upper(), 32, col, Rect2(0, -4, Kit.BIG_R.size.x, 48), HORIZONTAL_ALIGNMENT_LEFT, "arcade"))
 	line.name = "Reason"
 	if nums != "":
 		Kit.outline(Kit.put(big, Kit.say(nums), 16, Kit.TXT, Rect2(0, 44, Kit.BIG_R.size.x, 26), HORIZONTAL_ALIGNMENT_LEFT, "slant"))
-	var word := "CONTINUE"
-	var small := "SPACE OR ENTER"
+	# HUDC4 (critic 3 item 3: "big text = what the click does ... the who-leads word small beside it, 28-32 px minimum"):
+	# the action is the big word - PICK YOUR PUNCHES > / DEFEND > / NEXT ROUND > / THE RESULT >; who leads is the small one
+	var word := "CONTINUE >"
+	var small := ""
 	var V: Dictionary = scr.V
 	var last: Dictionary = G.log[scr.seen - 1] if scr.seen and scr.seen <= G.log.size() else {}
-	var him := str(G.f[1].n).to_upper()
 	if G.over:
-		word = "THE RESULT"
-		small = "CONTINUE"
+		word = "THE RESULT >"
 	elif last.get("round", 0):
-		word = "NEXT ROUND"
+		word = "NEXT ROUND >"
+		small = "TO THE CORNER"
 	elif int(V.lead) == 0 and scr.wm == null:   # FIGHTNET2: a watched bout names both leaders
-		word = "YOUR LEAD"
-		small = "PICK YOUR PUNCHES"
+		word = "PICK YOUR PUNCHES >"
+		small = "YOUR LEAD"
 	else:
-		word = Kit.say(str(G.f[int(V.lead)].n).to_upper() + " LEADS")
-		small = "NEXT EXCHANGE" if scr.wm != null else "CONTINUE"
+		word = "NEXT EXCHANGE >" if scr.wm != null else "DEFEND >"
+		small = Kit.say(str(G.f[int(V.lead)].n).to_upper() + " LEADS")
 	var b := Kit.big_button(word, small, scr.go_on, "# Continue\nKEYS|Space or Enter")
 	b.name = "Continue"
 	b.position = Vector2(10, 96)

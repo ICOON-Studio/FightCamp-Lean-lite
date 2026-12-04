@@ -32,7 +32,12 @@ Read first: ops/research/WORKER_S566.md, this brief, docs/narrate6/NARRATE6_CRIT
 5. IN THE WAY: the big moment words in a reserved zone, clamped 48 px inside the screen; hover panels above the booth or hidden
    while it is up; the booth in one place; the old strip cleared on a new exchange / round; the scoreboard waits for the bell.
    Moment words and the slab belong to HUDC4's files on the .exe: on the web only fx.js / fight4.html lines you need; say each.
-6. Re-run the audit table after: right >= 90%, empty 0, wrong <= 5%.
+7. HIS ANSWER (Q-S294-377, 4 Dec, asked "keep the last result on screen while you pick your next move?"): "find a way to popup
+   a modal for full history or bigger context at least". A HISTORY button on the booth (and the H key) opens our styled modal over
+   the fight: every exchange of the bout so far, newest first, each its headline + the WHY (the cause record) + the damage both
+   ways, the round story at each bell; ESC / the button closes it; it never opens by itself. Web first; the .exe copy is
+   NARREXE1's (say what it must add).
+8. Re-run the audit table after: right >= 90%, empty 0, wrong <= 5%.
 
 ## OWNED FILES
 proto/twohands/narrate4.js, narrate_css.js, core/fight4_rules.mjs (the cause record only), scripts/rules/fight4/F4Rules.gd (the

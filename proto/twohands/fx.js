@@ -5,7 +5,7 @@
 // FX2 (S595) - owner on the FX1 sheet: "more variety maybe ? all effects look similar" (every moment was the same ribbon,
 // burst and sparks in another colour). Each moment now has its OWN look (M[kind].look): lock = a sight closing on him,
 // shatter = a shield flying apart, pulse = a heartbeat, whoosh = wind streaks, star = a comic impact star, drop = the word
-// falls and bounces on the floor, chev = a glove thrown from the leader over both heads toward the other man (NARRATE4, S597), card = the referee's card and tape,
+// falls and bounces on the floor, chev = a low smear from the leader along the canvas toward the other man (HUDC4, S597), card = the referee's card and tape,
 // ghost = the punch that was never thrown. The API did not change.
 // One file, no page edits: FX.moment(stage, kind, opts) plays a moment over the ring; FX.icon(name) and FX.badges([...])
 // put the rule on a card as icons + numbers (the words go to the tooltip). FX.freeze(t) stops every animation at t seconds
@@ -88,18 +88,20 @@
 @keyframes fxDrop{0%{transform:translateY(-560px) scaleY(1.25);opacity:0}15%{opacity:1}46%{transform:translateY(0) scale(1.14,.78)}62%{transform:translateY(-36px) scale(.97,1.05)}78%{transform:translateY(0) scale(1.05,.93)}89%{transform:translateY(-9px)}100%{transform:none}}
 @keyframes fxWave{0%{transform:scale(1);opacity:0}10%{opacity:1}100%{transform:scale(30,8);opacity:0}}
 @keyframes fxDust{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:.6}100%{transform:translate(var(--dx),var(--dy)) scale(1.9);opacity:0}}
-/* thrust - the lead changes hands. NARRATE4 (S597, his mark 06 on HUDC2's comet: it flew at head height and its painted
-   "YOUR LEAD" hid behind the men): a THROWN GLOVE in the leader's colour (~90 px) flies from the leader's side toward the
-   other man along the top-rope line ABOVE both heads, 3 speed lines behind it, 0.4 s; no ring, no burst on anyone; behind
-   the men. HUDC3 builds the same in the .exe (same numbers). Fight page: the stage is 1920 wide, the men's heads at y ~330,
-   the top rope at y ~250 - the glove's centre runs at y 262, from x 600 to x 1240 (mirrored for him). */
-.fx-gl{position:absolute;left:50%;top:calc(var(--cy) - 40px);width:0;height:0;transform:scaleX(var(--dir))}#arena .fx-gl{top:262px}
-.fx-glv{position:absolute;left:-48px;top:-36px;width:96px;height:72px;animation:fxGlove .4s cubic-bezier(.25,.6,.35,1) both,fxGlOut .3s .6s ease-in forwards}
-.fx-glv svg{position:absolute;left:0;top:0;width:96px;height:72px;filter:drop-shadow(0 0 10px var(--fxc)) drop-shadow(0 3px 2px #000a)}
-.fx-glv i{position:absolute;right:84px;height:6px;border-radius:6px;background:linear-gradient(90deg,#0000,var(--fxc) 60%,#fff);animation:fxLines .4s ease-out both}
-@keyframes fxGlove{0%{transform:translateX(-360px) scale(.7);opacity:0}15%{opacity:1}100%{transform:translateX(280px) scale(1);opacity:1}}
-@keyframes fxGlOut{to{opacity:0;transform:translateX(300px)}}
-@keyframes fxLines{0%{opacity:0;transform:scaleX(.3);transform-origin:100% 50%}30%{opacity:1}100%{opacity:.85;transform:none}}
+/* thrust - the lead changes hands. HUDC4 (S597, critic 3 item 7 on the thrown glove: "floating above the top rope ... still
+   reads as a sticker"; his mark 06: "a punch thrown to the direction"): A LOW SMEAR - a blur-streak in the leader's colour
+   shoots from his side toward the other man along the canvas BELOW THE KNEES, behind the men, 0.4 s, then gone in 0.12 s.
+   No icon, nothing above the ropes, nothing on a man. The .exe draws the same (Fight4FxLooks SMEAR_*): stage y 780, the head
+   from x 960 -/+ 430 to 960 +/- 380, a tail up to 420 px, 26 px thick, a 64 px glow at 35 %, a white core. */
+.fx-gl{position:absolute;left:50%;top:calc(var(--cy) + 62px);width:0;height:0;transform:scaleX(var(--dir))}#arena .fx-gl{top:780px}
+.fx-smw{position:absolute;left:0;top:0;width:0;height:0;animation:fxSmear .4s cubic-bezier(.25,.6,.35,1) both,fxSmOut .12s .4s ease-in forwards}
+.fx-sm{position:absolute;right:0;width:420px;transform-origin:100% 50%;animation:fxSmGrow .4s ease-out both;clip-path:polygon(0 50%,100% 0,calc(100% + 16px) 50%,100% 100%)}
+.fx-sm.g{height:64px;top:-32px;background:linear-gradient(90deg,#0000,var(--fxc) 75%);opacity:.35;filter:blur(8px)}
+.fx-sm.b{height:26px;top:-13px;background:linear-gradient(90deg,#0000,var(--fxc) 70%,#fff8 100%);filter:blur(1.5px)}
+.fx-sm.c{height:7px;top:-3.5px;width:336px;background:linear-gradient(90deg,#fff0,#fffd)}
+@keyframes fxSmear{0%{transform:translateX(-430px)}100%{transform:translateX(380px)}}
+@keyframes fxSmGrow{0%{transform:scaleX(.15)}45%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+@keyframes fxSmOut{to{opacity:0}}
 .fx-t-chev{top:230px;animation:fxFrom .45s cubic-bezier(.2,1.3,.4,1) both}
 .fx-t-chev b{font-size:56px;line-height:1.3;padding:0 52px;background:var(--fxc);color:#0a0d17;-webkit-text-stroke:0;text-shadow:none;clip-path:polygon(22px 0,100% 0,calc(100% - 22px) 100%,0 100%)}
 .fx-t-chev b svg{width:48px;height:48px;vertical-align:-8px;margin-right:12px}
@@ -192,7 +194,7 @@
         + Array.from({ length: 26 }, (_, i) => { const a = (i / 26) * Math.PI * 2 + i, d = 300 + (i * 47) % 300; return `<i class="fx-c fx-spark" style="--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d * 0.6}px;animation-delay:${0.05 + (i % 5) * 0.03}s"></i>`; }).join(''); },
     drop: (m) => `<div class="fx-flash" style="background:${m.c};animation-delay:.37s"></div><div class="fx-c fx-wave"></div>`
       + Array.from({ length: 12 }, (_, i) => `<i class="fx-c fx-dust" style="--s:${50 + Math.round(rnd(i, 1) * 60)}px;--dx:${Math.round((i - 5.5) * 105)}px;--dy:${-30 - Math.round(rnd(i, 2) * 70)}px;animation-delay:${(0.37 + rnd(i, 3) * 0.12).toFixed(2)}s"></i>`).join(''),
-    chev: (m) => `<div class="fx-gl"><div class="fx-glv"><i style="top:16px;width:80px"></i><i style="top:33px;width:120px"></i><i style="top:50px;width:80px"></i><svg viewBox="0 0 96 72"><path d="M14 22 Q14 8 30 8 L62 8 Q90 8 90 36 Q90 64 62 64 L30 64 Q22 64 20 56 L14 56 Z" fill="${m.c}" stroke="#0a0d17" stroke-width="4" stroke-linejoin="round"/><path d="M40 64 Q34 46 50 42 Q66 40 66 54" fill="none" stroke="#0a0d17" stroke-width="3.5" stroke-linecap="round"/><path d="M62 14 Q82 16 84 34" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/><rect x="2" y="22" width="16" height="34" rx="4" fill="#fff" stroke="#0a0d17" stroke-width="4"/></svg></div></div>`,
+    chev: (m) => `<div class="fx-gl"><div class="fx-smw"><i class="fx-sm g"></i><i class="fx-sm b"></i><i class="fx-sm c"></i></div></div>`,
     card: (m) => `<div class="fx-tape" style="top:172px;--tx:-100%"></div><div class="fx-tape" style="top:366px;--tx:100%"></div><div class="fx-c fx-ref" style="left:calc(50% - 470px);top:calc(var(--cy) + 4px)">${m.mark}</div>${m.minus ? '<div class="fx-c fx-minus" style="left:calc(50% + 470px)">-1</div>' : ''}`,
     ghost: (m, ttl) => `<div class="fx-c fx-fist"><svg viewBox="0 0 32 32"><rect x="5" y="9" width="20" height="15" rx="7" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M24 14c4 0 5 5 1 6" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/><rect x="9" y="22" width="12" height="7" rx="2" fill="none" stroke="${m.c}" stroke-width="1.4" stroke-dasharray="3 2"/></svg></div>`,
   };

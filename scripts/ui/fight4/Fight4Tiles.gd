@@ -53,6 +53,8 @@ static func draw(parent: Control, data: Dictionary, title: String, sub: String, 
 		if main.is_empty():
 			continue
 		var other: Dictionary = _answer(c["he" if main.side == "me" else "me"])
+		if other.is_empty():   # HUDC4 (critic 3 item 5): a line for each man, always - the other man did nothing this beat
+			other = no_answer(main.cell)
 		_tile(parent, Rect2(r.position.x + i * (w + GAP), r.position.y + 28.0, w, h), i + 1, main.cell, main.side, other, him, c.get("pic", {}))
 
 
@@ -74,6 +76,18 @@ static func _main(c: Dictionary) -> Dictionary:
 static func _answer(list: Array) -> Dictionary:
 	var f := _first(list)
 	return f if not f.is_empty() or list.is_empty() else list[0]
+
+
+## HUDC4: the other man's line when he did nothing: OUT OF REACH under a punch that fell short, STAYS PUT under a step or a
+## clinch, NO ANSWER under a punch or a feint
+static func no_answer(main_cell: Dictionary) -> Dictionary:
+	var said := ("%s %s %s" % [str(main_cell.get("stamp", "")), str(main_cell.get("flag", "")), str(main_cell.get("title", ""))]).to_upper()
+	var w := "No answer"
+	if said.contains("SHORT") or said.contains("OUT OF REACH"):
+		w = "Out of reach"
+	elif said.contains("STEP") or said.contains("CLINCH") or said.contains("CIRCLE"):
+		w = "Stays put"
+	return {"cls": "none", "flag": "", "title": w, "kind": "", "stamp": "", "sub": "", "tip": "", "art": ""}
 
 
 static func _first(list: Array) -> Dictionary:
@@ -112,6 +126,14 @@ static func _tile(parent: Control, r: Rect2, n: int, c: Dictionary, side: String
 	var ph := r.size.y - LINE_H * 2 - 8.0
 	var well := Kit.box(t, Rect2(3, 3, r.size.x - 6, ph - 3), Color(0.10, 0.12, 0.18, 1.0), Kit.CLEAR, 3)
 	well.name = "Pic"
+	well.clip_contents = true
+	# HUDC4 (critic 3 item 6: "put the ring picture behind the two men (the mock's dim ring with lights, darkened 50 %) instead
+	# of flat black"): the ring's own picture, its middle band (ropes, crowd, lights), at half brightness
+	var ring_t := ring_texture()
+	if ring_t != null:
+		var bg := Kit.picture(well, Rect2(0, 0, well.size.x, well.size.y), ring_t)
+		bg.name = "Ring"
+		bg.modulate = Color(0.5, 0.5, 0.5, 1.0)
 	var at := pair_texture(pic)
 	if at != null:
 		var tr := Kit.picture(well, Rect2(0, 0, well.size.x, well.size.y), at, true)   # the frames have blue on the right: flipped, as the ring
@@ -130,6 +152,20 @@ static func _tile(parent: Control, r: Rect2, n: int, c: Dictionary, side: String
 	_line(t, Rect2(8, y, r.size.x - 16, LINE_H), side, him, c)
 	if not other.is_empty():
 		_line(t, Rect2(8, y + LINE_H, r.size.x - 16, LINE_H), "he" if side == "me" else "me", him, other)
+
+
+## the ring picture cropped to the band behind the men (ropes, crowd, lights), cached
+static var _ring_t: AtlasTexture = null
+
+
+static func ring_texture() -> Texture2D:
+	if _ring_t == null and ResourceLoader.exists("res://assets/fight4/ring_bg.webp"):
+		var src: Texture2D = load("res://assets/fight4/ring_bg.webp")
+		var sz := src.get_size()
+		_ring_t = AtlasTexture.new()
+		_ring_t.atlas = src
+		_ring_t.region = Rect2(sz.x * 0.22, sz.y * 0.14, sz.x * 0.56, sz.y * 0.40)
+	return _ring_t
 
 
 ## the beat's picture: the pair frame cropped to the two men (head to knee), or null

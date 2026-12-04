@@ -201,9 +201,11 @@ func draw(left: Control, hand: Control) -> void:
 	var f: Dictionary = G.f[0]
 	var d0: int = C.dist(G)
 	var cost: int = st.cost
-	Kit.outline(Kit.put(left, "COMBINATION", 16, Kit.TXT, Rect2(12, 0, 160, 22), HORIZONTAL_ALIGNMENT_LEFT, "bold"))
+	# HUDC4 (critic 3 item 9): the combination says where it starts from - "COMBINATION - FROM MID" (the pills keep HIS order,
+	# LONG - MID - CLOSE left to right: "close should be right side and long left side", 3 Dec)
+	Kit.outline(Kit.put(left, "COMBINATION - FROM " + str(D.RANGE_N[mini(3, d0)]).to_upper(), 16, Kit.TXT, Rect2(12, 0, 200, 22), HORIZONTAL_ALIGNMENT_LEFT, "bold"))
 	var full: bool = st.real >= int(T.comboMax)
-	Kit.outline(Kit.put(left, "PUNCHES %d of %s%s" % [st.real, D.num(T.comboMax), " + FAKE" if st.fi >= 0 else ""], 16, Kit.RED if full else Kit.GOLD, Rect2(150, 0, 190, 22)))   # TIPS1
+	Kit.outline(Kit.put(left, "PUNCHES %d of %s%s" % [st.real, D.num(T.comboMax), " + FAKE" if st.fi >= 0 else ""], 16, Kit.RED if full else Kit.GOLD, Rect2(222, 0, 200, 22)))   # TIPS1
 	# the slots
 	var combo_ids: Array = []
 	var ns: int = int(T.seqMax) + st.more   # FEINTANY2: a 5th slot for the fake on top

@@ -24,6 +24,7 @@ const SLAB_H := 150.0
 const TEXT_IN := 206.0            # the words start this far in from the plate's outer edge (the holo + its badges, HUDC2)
 const GAUGE_STEP := 172.0         # STAMINA to GUARD
 const CHIP_GAP := 6.0
+const TOOK_W := Vector2(64, 34)   # HUDC4: the "-26" chip (the C mock's)
 ## the weight of a chip: the first ones that fit are shown, the rest go in "+N MORE" (web v0.597.2: "at most 3 by weight")
 const ORDER := ["DOWN", "HEAD HURT", "BODY HURT", "TIRED", "HOLDS", "FEINT"]
 
@@ -45,6 +46,7 @@ var replays := []                  # tests: the replay words shown last ([side, 
 var who := ["YOU", "HIM"]          # HUDC2: how the screen names each side (YOU / IRON; both names when watched)
 var _hb: Array = [[-1, -1], [-1, -1]]   # HUDC2: head, body last shown per side, and what this exchange took of each
 var _tk: Array = [[0, 0], [0, 0]]
+var so_far_lbl: Label              # HUDC4: Fight4Bottom's "so far" line while an exchange plays (kept current here)
 
 
 func build() -> void:
@@ -103,6 +105,7 @@ func refresh(scr) -> void:
 	for k in [0, 1]:
 		_plate(k, scr)
 	_range(scr.V.d)
+	_so_far_now()
 
 
 func _bug(G: Dictionary, V: Dictionary) -> void:
@@ -257,6 +260,33 @@ func replay(scr) -> void:
 		tw.tween_property(box, "position:x", box.position.x - dx, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
+## HUDC4 (critic 3 item 11: "put the result panel there from the first beat ('THE EXCHANGE SO FAR - IRON 1 HIT, -26 HEAD') so
+## the band is one shape on every screen"): what each man has landed in this exchange so far, from the tiles shown and what
+## the plates have lost - "IRON 1 HIT -26 HEAD", both men when both landed, "" when nothing clean has landed yet
+func so_far() -> String:
+	var re := RegEx.create_from_string("-(\\d+)\\s*(HEAD|BODY|head|body)")
+	var out: Array = []
+	for k in [0, 1]:   # what k's punches took, read off the beats shown (the tiles are the truth while the plates catch up)
+		var hits := 0
+		var took := [0, 0]
+		for c in lane_data.get("cols", []):
+			for x in (c as Dictionary).get("me" if k == 0 else "he", []):
+				if str(x.get("cls", "")).contains(" df"):
+					continue
+				var m := re.search("%s %s %s" % [str(x.get("stamp", "")), str(x.get("flag", "")), str(x.get("sub", ""))])
+				if m != null:
+					hits += 1
+					took[0 if m.get_string(2).to_upper() == "HEAD" else 1] += int(m.get_string(1))
+		if hits == 0:
+			continue
+		var w := "%s %d HIT%s" % [str(who[k]), hits, "" if hits == 1 else "S"]
+		for i in 2:
+			if int(took[i]) > 0:
+				w += "  -%d %s" % [int(took[i]), ["HEAD", "BODY"][i]]
+		out.append(w)
+	return Kit.say("   ".join(out))
+
+
 ## a fight moment as a word on the lead ribbon (fx.js): CRITICAL, KNOCKDOWN, HE MISSED, YOUR LEAD ... then it settles back
 func moment(word: String, col: Color) -> void:
 	if flash == null:
@@ -362,10 +392,11 @@ func _took_slab(k: int, scr, p: Control, s: Array) -> void:
 	if _took[k] <= 0:
 		return
 	var right := k == 1
-	# HUDC2 (critic 1 item 11): 1.5x the size, held until the next exchange starts
-	var tk := Kit.slab(p, Rect2(PW - 150.0 if not right else 40.0, 20, 110, 52), Color("#e23b4a"))
+	# HUDC4 (critic 3 item 2: "shrink the header '-26' slab to the mock's chip (about 60 x 34 px, red, at the right end of the
+	# hurt man's panel)"): a small chip at the plate's inner end - the side slab and the tile carry the headline
+	var tk := Kit.slab(p, Rect2(PW - TOOK_W.x - 44.0 if not right else 44.0, 24, TOOK_W.x, TOOK_W.y), Color("#e23b4a"))
 	tk.name = "Took"
-	Kit.put(tk, "-%d" % _took[k], 46, Color.WHITE, Rect2(0, 0, 106, 52), HORIZONTAL_ALIGNMENT_CENTER, "arcade")
+	Kit.put(tk, "-%d" % _took[k], 28, Color.WHITE, Rect2(0, 0, TOOK_W.x, TOOK_W.y), HORIZONTAL_ALIGNMENT_CENTER, "arcade")
 
 
 ## HUDC1: the chips in one row under the slab from the plate's outer edge, the weightiest first; what does not fit goes in
@@ -451,3 +482,11 @@ func lanes(data: Dictionary, title: String, sub: String, him: String) -> void:
 	_clear(beats)
 	lane_data = data
 	Tiles.draw(beats, data, title, sub, him)
+	_so_far_now()
+
+
+func _so_far_now() -> void:
+	if so_far_lbl != null and is_instance_valid(so_far_lbl):
+		var t := so_far()
+		so_far_lbl.text = t if t != "" else "NOTHING CLEAN YET"
+		so_far_lbl.add_theme_color_override("font_color", Kit.TXT if t != "" else Kit.CAP)

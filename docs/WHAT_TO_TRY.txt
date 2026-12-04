@@ -1,3 +1,18 @@
+S597 build 4 (4 Dec, early morning) - FIGHT SCREEN ROUND 4, CARDS v3, FREE PLAY, THE DECKS PAGE
+
+IN THE .EXE:
+A1. FIGHT SCREEN ROUND 4 (critic round 3's list + your mark 06): nothing on or around the men (the purple dashed boxes are gone);
+    one headline per event; after an exchange the button says the action big ("CONTINUE >", "DEFEND >"); the hurt tint is only
+    at the screen edges; every tile has a line for each man over a dim ring picture; the lead is a low smear in the leader's
+    colour behind the men, no glove over the ropes; HEAD / BODY labels on the holo; your range order kept (LONG left).
+A2. CARDS v3 (your card frame): one thin power-colour frame, the art edge to edge, a medallion, a glow on the hit.
+A3. TITLE > FREE PLAY (your "free control of the fighter in an empty ring"): your boxer and a heavy bag. W A S D move,
+    SHIFT a quick step, J jab, K cross, U lead hook, I rear hook, O uppercut, L body shot (hold S + a punch = to the body),
+    SPACE guard, H shows the keys, ESC back. The bag swings, a counter in the corner.
+A4. TITLE > DECKS: a panel per sport (boxing, kickboxing, muay thai, karate, wrestling, BJJ, MMA) with three of its cards.
+COMING NEXT: the kickboxing fight (PLAY on the kickboxing panel - being built now), the deck pictures in each sport's own gear
+    (no gloves on wrestlers), the narrator booth in the .exe, your overhand (lean in, the glove from out and above behind).
+
 S597 build 3 (4 Dec, after midnight) - BOTH MEN IN EVERY EXCHANGE TILE, THE NEW ROUND RULE, REPLAY A FIGHT
 
 IN THE .EXE (TITLE > NEW FIGHT, or any booked career bout):

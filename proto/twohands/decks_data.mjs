@@ -6,10 +6,18 @@ import * as FM from './core/fight4m_data.mjs';
 
 /* the boxing deck's defences and moves (the fight's own answer and step cards; their names as the fight says them) */
 export const BOX_DEF = { guard: 'Guard', blockhigh: 'Block high', blocklow: 'Block low', slip: 'Slip', roll: 'Roll', clinch: 'Clinch', takeit: 'Take it', in: 'Step in', back: 'Step back', circle: 'Circle out', feint: 'Feint' };
-/* the paintings: the fight's look-B cards (img/cards_b) by card id; DECKS1 painted the kick / knee / elbow / grapple ones it shows */
+/* the paintings: the fight's look-B cards (img/cards_b) by card id - the boxing deck's */
 export const ART = { feint: 'feint', jab: 'jab', stiff: 'stiff', cross: 'cross', hook: 'hook', check: 'check', rhook: 'rhook', upper: 'upper', over: 'over', bjab: 'bjab', bhook: 'bhook', bcross: 'bjab',
   guard: 'guard', in: 'stepin', back: 'back', circle: 'circle', blockhigh: 'blockhigh', blocklow: 'blocklow', slip: 'slip', roll: 'roll', clinch: 'clinch', takeit: 'takeit',
-  lowk: 'lowk', bodyk: 'bodyk', headk: 'headk', knee: 'knee', hknee: 'hknee', elbow: 'elbow', shot: 'shot', tie: 'tie', lock: 'lock', pull: 'pull', gsub: 'gsub', tsub: 'tsub' };
+  };
+/* DECKS2 (S597, owner: "wrestlers are wearing gloves, you need to check all of them"): every other deck shows its OWN paintings - its
+   sport's gear and place (kickboxing / muay thai: boxing gloves, barefoot, ring; wrestling: singlet, shoes, round mat; bjj: gi, tatami;
+   mma: open-finger gloves, cage) - as <pre><card id>, with a few of its own (OWN_X). A card with none shows no painting: never the boxer's. */
+const STRIKES = ['jab', 'bjab', 'cross', 'hook', 'over', 'upper', 'bhook', 'lowk', 'bodyk', 'headk', 'knee', 'hknee', 'elbow'];
+const GRAPPLES = ['shot', 'tie', 'lock', 'pull', 'tsub', 'gsub'];
+export const OWN = { kb_: STRIKES, wr_: ['shot', 'tie', 'lock'], bjj_: ['pull', 'tsub', 'gsub'], mma_: [...STRIKES, ...GRAPPLES] };
+const OWN_X = { muaythai: { tie: 'mt_tie' } };
+const artOf = (deck, id) => (deck.rules === 'f4' ? ART[id] || '' : (OWN_X[deck.id] || {})[id] || ((OWN[deck.pre] || []).includes(id) ? deck.pre + id : ''));
 const PUNCH = ['jab', 'bjab', 'cross', 'hook', 'over', 'upper', 'bhook'];
 const on = (c) => !c.sw || FM.TUNE[c.sw] !== 0;
 const mm = (ids) => ids.filter((id) => FM.CARDS[id] && on(FM.CARDS[id]));
@@ -18,15 +26,15 @@ const boxIds = () => Object.keys(F4.CARDS).filter((id) => id !== 'bcross' || F4.
 export const DECKS = [
   { id: 'boxing', n: 'BOXING', col: '#c8202c', st: 'ready', play: 'fight4.html', fan: ['jab', 'cross', 'hook'], rules: 'f4', ids: boxIds(),
     tip: 'Punches, blocks, slips and steps. The fight you play today.' },
-  { id: 'kickboxing', n: 'KICKBOXING', col: '#e0661c', st: 'test', fan: ['lowk', 'headk', 'bodyk'], rules: 'f4m', ids: mm([...PUNCH, 'lowk', 'bodyk', 'headk', 'teep', 'knee']),
+  { id: 'kickboxing', n: 'KICKBOXING', col: '#e0661c', st: 'test', pre: 'kb_', fan: ['lowk', 'headk', 'bodyk'], rules: 'f4m', ids: mm([...PUNCH, 'lowk', 'bodyk', 'headk', 'teep', 'knee']),
     tip: 'The punches plus low, body and head kicks and the teep.' },
-  { id: 'muaythai', n: 'MUAY THAI', col: '#b8326e', st: 'test', fan: ['knee', 'hknee', 'elbow'], rules: 'f4m', ids: mm([...PUNCH, 'lowk', 'bodyk', 'headk', 'teep', 'knee', 'hknee', 'elbow', 'tie', 'pummel', 'out', 'kneeshot']),
+  { id: 'muaythai', n: 'MUAY THAI', col: '#b8326e', st: 'test', pre: 'kb_', fan: ['knee', 'hknee', 'elbow'], rules: 'f4m', ids: mm([...PUNCH, 'lowk', 'bodyk', 'headk', 'teep', 'knee', 'hknee', 'elbow', 'tie', 'pummel', 'out', 'kneeshot']),
     tip: 'Kickboxing plus the clinch: knees, elbows, the tie-up.' },
-  { id: 'wrestling', n: 'WRESTLING', col: '#2f7d3a', st: 'test', fan: ['shot', 'tie', 'lock'], rules: 'f4m', ids: mm(Object.keys(FM.CARDS).filter((id) => FM.CARDS[id].sk === 'wrestle')),
+  { id: 'wrestling', n: 'WRESTLING', col: '#2f7d3a', st: 'test', pre: 'wr_', fan: ['shot', 'tie', 'lock'], rules: 'f4m', ids: mm(Object.keys(FM.CARDS).filter((id) => FM.CARDS[id].sk === 'wrestle')),
     tip: 'Takedowns, the clinch, holding him down and getting up.' },
-  { id: 'bjj', n: 'BJJ', col: '#5a3fb0', st: 'test', fan: ['pull', 'gsub', 'tsub'], rules: 'f4m', ids: mm(Object.keys(FM.CARDS).filter((id) => FM.CARDS[id].sk === 'bjj')),
+  { id: 'bjj', n: 'BJJ', col: '#5a3fb0', st: 'test', pre: 'bjj_', fan: ['pull', 'gsub', 'tsub'], rules: 'f4m', ids: mm(Object.keys(FM.CARDS).filter((id) => FM.CARDS[id].sk === 'bjj')),
     tip: 'Pull guard, pass, sweep and submit.' },
-  { id: 'mma', n: 'MMA', col: '#1f5fbf', st: 'test', fan: ['shot', 'headk', 'tsub'], rules: 'f4m', ids: mm(Object.keys(FM.CARDS)),
+  { id: 'mma', n: 'MMA', col: '#1f5fbf', st: 'test', pre: 'mma_', fan: ['shot', 'headk', 'tsub'], rules: 'f4m', ids: mm(Object.keys(FM.CARDS)),
     tip: 'Every card above in one deck: standing, clinch and ground.' },
   { id: 'karate', n: 'KARATE', col: '#6b7488', st: 'soon', fan: [], rules: '', ids: [],
     tip: 'No karate rules yet.' },
@@ -39,7 +47,7 @@ const WHERE = { stand: 'standing', clinch: 'in the clinch', top: 'on top', bot: 
 export function card(deck, id) {
   if (deck.rules === 'f4' && BOX_DEF[id]) return { id, n: BOX_DEF[id], cost: id === 'takeit' ? 0 : 1, kind: id === 'feint' ? 'trick' : ['in', 'back', 'circle'].includes(id) ? 'move' : 'defence', art: ART[id] || '' };
   const c = (deck.rules === 'f4' ? F4.CARDS : FM.CARDS)[id];
-  const o = { id, n: c.n, cost: c.cost, art: ART[id] || '', where: (c.at || ['stand']).map((a) => WHERE[a]).filter(Boolean).join(', ') };
+  const o = { id, n: c.n, cost: c.cost, art: artOf(deck, id), where: (c.at || ['stand']).map((a) => WHERE[a]).filter(Boolean).join(', ') };
   if (c.dmg != null) Object.assign(o, { kind: c.line === 'kick' ? 'kick' : c.line === 'knee' || c.line === 'elbow' ? c.line : 'punch', hit: c.hit, dmg: c.dmg, crit: c.crit });
   else if (c.ans) o.kind = 'answer';
   else Object.assign(o, { kind: c.g === 'sub' ? 'submission' : 'grapple', base: c.base });

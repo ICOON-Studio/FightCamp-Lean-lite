@@ -205,13 +205,6 @@
    "status": "landed",
    "note": "BELONGS 6 READS 5 SPEED 5 -> CARDFACE4"
   },
-  "HUDC3": {
-   "title": "Look C .exe round 3: both men in every exchange tile (your note), the thrown-glove lead, the critic's list to 10",
-   "who": "claude console c20",
-   "started": "2026-12-03T19:21",
-   "eta": "~2 h",
-   "status": "done"
-  },
   "NARRATE4": {
    "title": "Web fight page tidy: the holo at the .exe size, both men in the strip, \"Iron attacks\" once, no freeze, the thrown-glove lead",
    "who": "claude console c21",
@@ -248,20 +241,6 @@
    "status": "running",
    "note": "console tab c28 (S597)"
   },
-  "NARRATE6": {
-   "seat": "claude",
-   "title": "Narrator booth round 6: sofa sizes, cause before dice, NEXT with its rule, nothing clipped",
-   "started": "2026-12-03T23:11",
-   "status": "done",
-   "note": "console tab c29 (S597); bouts + film wait for his game to close"
-  },
-  "CARDFACE4B": {
-   "seat": "claude",
-   "title": "Cards v3 finish: screen test, stills, 945 bouts, sheet, commit",
-   "started": "2026-12-03T23:50",
-   "status": "done",
-   "note": "console tab c30 (S597), worktree wt/cardface4"
-  },
   "REPLAY3D2": {
    "seat": "claude",
    "title": "3D replay part 2: test on today's rules, 3 stills, then the end-panel buttons",
@@ -280,7 +259,7 @@
    "seat": "claude",
    "title": "Decks art in each sport's own gear (his 'wrestelers are wearing gloves'): panels + every card",
    "started": "2026-12-04T01:46",
-   "status": "running",
+   "status": "done",
    "note": "console tab c34 (S597)"
   },
   "FREEPLAY1": {
@@ -294,8 +273,29 @@
    "title": "The .exe fight screen round 4: nothing on the men, one headline per event",
    "seat": "console c36",
    "started": "2026-12-04 02:40",
-   "status": "running",
+   "status": "done",
    "eta": "3 h"
+  },
+  "KICKFIGHT1": {
+   "title": "The kickboxing fight: PLAY on the kickboxing deck (web first, then the .exe)",
+   "seat": "console c37",
+   "started": "2026-12-04 03:18",
+   "status": "running",
+   "eta": "web ~3-4 h, .exe after"
+  },
+  "CRITICS3": {
+   "title": "Three fresh critics: fight screen round 4, cards v3, deck gear",
+   "seat": "console c38",
+   "started": "2026-12-04 03:26",
+   "status": "done",
+   "eta": "1 h"
+  },
+  "OVERHAND1": {
+   "title": "The overhand, made by us in Cascadeur: lean in, the glove from out and above behind (his words)",
+   "seat": "console c39",
+   "started": "2026-12-04 03:34",
+   "status": "running",
+   "eta": "3-5 h"
   }
  },
  "codex_budget": {

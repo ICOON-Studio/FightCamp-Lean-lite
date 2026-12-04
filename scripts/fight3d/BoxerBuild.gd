@@ -51,7 +51,7 @@ static func build(stage: Node3D, spec: Dictionary, index: int) -> Dictionary:
 	MH.colour_trunks(body, stage.TRUNKS[corner], stage.CLOTH_ROUGHNESS)
 	FighterKit.colour_vest(body, stage.VESTS[corner], stage.CLOTH_ROUGHNESS)
 	FighterKit.cloth_normals(body)
-	FighterKit.dress(body, str(spec["glb"]), "boxing")
+	FighterKit.dress(body, str(spec["glb"]), str(spec.get("discipline", "boxing")))   # DECKS2: a barefoot discipline (kickboxing / muay thai / mma) wears no boots
 	# FIGHTERLOOK1: her own look from her data (`who`, else her body's name): skin, hair, trim, boots, scars, eyes.
 	var look := {} if FighterFace.off() else FighterLook.look(spec.get("who", {"name": str(spec["glb"]).get_file().get_basename()}))
 	var face := FighterFace.apply(body, skel, look, str(spec["glb"])) if not look.is_empty() else {"eyes": []}
