@@ -234,6 +234,16 @@
    "brief": "ops/research/TASK_PROGRESS4.md",
    "note": "main checkout, node only, 2 processes (DEFENCE5 probes beside it)",
    "eta": "about 2-3 hours"
+  },
+  "WALK5": {
+   "agent": "claude-console",
+   "title": "Walking round 5: fix the stop - a bounce that never freezes, weight you can see from the front, the one-frame twitch",
+   "status": "waiting",
+   "started": "2026-12-04T22:25+02:00",
+   "branch": "walk5",
+   "worktree": "E:/FightCamp/wt/walk2b",
+   "brief": "ops/research/TASK_WALK5.md",
+   "note": "his \"Fix the stop first\". Briefed, NOT launched: three workers run (kicks 3, defence 5, progression 4). Launch in the first freed seat; holds Cascadeur; does not merge."
   }
  },
  "codex_budget": {

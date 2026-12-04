@@ -30,9 +30,9 @@ PROGRESS4 passes and two critics score 7. The scale-up plan itself: ops/research
 
 ## RUNS (check each at the source; a run's own status file before calling it running)
 - WALK4: LANDED AND MERGED (docs/WALK4_RESULT.md): every ruler bar passes, knees over the toes, weight before the foot; critics
-  side 8/8/7/8, front 8/7/8/8. HIS LOOK IS OPEN (films sent + review page). Left: the 30 fps stop window scores 5/5/4 (bounce dwell,
+  side 8/8/7/8, front 8/7/8/8. HIS RULING: "Fix the stop first" -> WALK5 (ops/research/TASK_WALK5.md), briefed, launch in the first free seat. Left: the 30 fps stop window scores 5/5/4 (bounce dwell,
   a one-frame torso pop at the start of a step out - source unproven, measure with JoinSmoother / FloorStand off; no fix layer), the
-  pivot takes are made but NOT wired (needs a turn slot in FreeBoxer + turn on the body). No WALK5 before his look.
+  pivot takes are made but NOT wired (needs a turn slot in FreeBoxer + turn on the body).
 - PROGRESS4 (tab c10, main checkout, node only): collect docs/PROGRESS4_RESULT.md.
 - KICKFIGHT3 (tab c3, E:/FightCamp/wt/kickfight3, branch kickfight3): probe first (Step in by height); ports only if the bars pass;
   does not merge. Collect docs/KICKFIGHT3_RESULT.md.

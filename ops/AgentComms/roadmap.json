@@ -15,8 +15,7 @@
   "awaiting_operator": [
    "His OK on the overhand round 2 sheet",
    "When to restart the cup (paused on low memory)",
-   "VOICE2 money call (Google credits)",
-   "WALK4: his look at the new walk (films sent, review page) - good enough to build the practice room on?"
+   "VOICE2 money call (Google credits)"
   ],
   "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
   "method_hudfx": "S596: HUD + effects scope (HUDFX_SCOPE_S596.md) - no new visual layer in fight4 until HUDFX1 mock-ups are picked",
@@ -5607,7 +5606,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-04 21:41 board_sync",
+  "updated": "2026-12-04 22:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5946,7 +5945,8 @@
     "title": "Walking round 4: the guard rear knee, the weight before the step, the pivots",
     "who": "claude-console",
     "started": "2026-12-04T20:20+02:00",
-    "run": "WALK4"
+    "run": "WALK4",
+    "state": "LANDED - Claude collects"
    },
    {
     "title": "Does reading his punches pay? The ceiling first, his habits shown to the answerer, a guard that wears",
@@ -5957,12 +5957,17 @@
    {
     "title": "Progression round 4: an upgrade you can feel - a cheaper card, and a pick between three families",
     "who": "claude-console",
-    "started": "2026-12-04T21:20+02:00",
-    "run": "PROGRESS4",
-    "state": "waiting"
+    "started": "2026-12-04T22:08+02:00",
+    "run": "PROGRESS4"
    }
   ],
   "next": [
+   {
+    "id": "WALK5",
+    "who": "console worker",
+    "title": "Walking: fix the stop first (your words) - a bounce that never freezes, weight you can see, the one-frame twitch found",
+    "after": "a free seat"
+   },
    {
     "id": "LOCK1",
     "who": "Claude + the cup",
@@ -7170,6 +7175,10 @@
     },
     {
      "text": "Upgrades: cheaper card, families",
+     "who": "claude"
+    },
+    {
+     "text": "Walk 5: fix the stop first",
      "who": "claude"
     }
    ],
