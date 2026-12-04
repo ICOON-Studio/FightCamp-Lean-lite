@@ -128,7 +128,9 @@
    "status": "running",
    "started": "2026-12-04",
    "brief": "ops/research/TASK_GROUNDLOCK1.md",
-   "note": "held and collected by the S596 session (its tab c59): 8 of 18 batches locked, last 10 rendering; then tier lookup, tests, film, critic"
+   "note": "TAKEN OVER BY S599 (owner \"Yes, take it over\"). The worker had waited since 20:00 for a go the S596 session never sent: all 18 reaction batches rendered and locked, 144 runs installed at 1024 px, 42 runs need the heads fix (stopped twice by the low-memory reaper, 6 runs half-moved, nothing committed). Go sent 23:02 for fix_resume.py -> heads check -> jump check -> regression -> film -> critic; it pushes branch groundlock1, does not merge. S599 reviews and merges.",
+   "worktree": "E:/FightCamp/wt/cascrefine1",
+   "tab": "lean-e1 (S596 tab c59)"
   },
   "DEFENCE4_CRIT_A": {
    "agent": "claude-console",

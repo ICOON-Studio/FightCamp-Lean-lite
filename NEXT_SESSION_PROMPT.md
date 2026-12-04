@@ -39,7 +39,9 @@ PROGRESS4 passes and two critics score 7. The scale-up plan itself: ops/research
 - PROGRESS3: LANDED, FAILED (docs/PROGRESS3_RESULT.md; see METHOD). PROGRESS4 briefed, NOT launched (three workers were running):
   launched 22:08 (see below).
 - DEFENCE5 (tab c9, main checkout, node at 2 processes; probe only): collect docs/DEFENCE5_RESULT.md.
-- GROUNDLOCK1: held and collected by the S596 session (its tab c59). RESOLVE2 (ops/research/TASK_RESOLVE2.md) waits for it.
+- GROUNDLOCK1 (worker lean-e1, worktree E:/FightCamp/wt/cascrefine1): COLLECTED BY THIS SESSION since S599 (owner "Yes, take it
+  over"). Go sent 23:02 for its heads fix; it pushes branch groundlock1 and does not merge. Read its diff and stills, then merge.
+  RESOLVE2 (ops/research/TASK_RESOLVE2.md) waits for it.
 - CUP598: PAUSED by its own low-memory stop (ops/research/cup598/STATUS.md). He said "When I finish" (playing New World): restart
   it when NewWorld.exe is closed, on CUR and H1A ONLY (the two
   dropped versions are out; the note is at the top of TASK_CUP598.md). Its fix copy C2 raises early endings 29 -> 42% (fails).
