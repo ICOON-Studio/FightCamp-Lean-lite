@@ -30,7 +30,7 @@ ops/research/HANDOVERS_S586_S597.md.
 ## RUNS (check each at the source before calling it running; live_runs.json has every id)
 | Run | Seat | Where | Collect |
 |---|---|---|---|
-| RINGMOVE1 | Claude tab c10, wt/walk2b, branch ringmove1 | the 3D movement film, three cameras | prints RINGMOVE1 FILM READY; open the sheets, send him the films + review_add; his eye decides real time |
+| RINGMOVE1 | LANDED 00:10 on 6 Dec (tab c10 was still committing: check it is idle, close it), wt/walk2b, branch ringmove1 | WORKER'S VERDICT: DOES NOT HOLD - (1) the only turn is a spin about the root (FreeBoxer.face_bag) that drags planted feet 30-120 mm a step, whoever circles is over the 12 mm bar on 83-100% of steps; (2) the walking takes hold on mh_boxer_01 (5.6 mm) and slide on the smaller mh_boxer_03 (median 11.5, worst 62 mm). Fix named: turning-step takes (10-15 deg about the planted ball) + the takes fitted to the second body | films sent to him and on /review (ops/previews/s601_ringmove1); NOT merged: check_workflow branch origin/ringmove1 RINGMOVE1, merge by diff. HIS EYE DECIDES: ask nothing again - his answer on the films is the ruling (real time with pause waits for turning steps, or stays turn by turn) |
 | KICKBAL1 | Claude worker (no tab in the panel; process alive 23:50), wt/kickfight2 | kick balance probes | docs/KICKBAL1_RESULT.md in that worktree |
 | RING2D1 | Arena chat 01a24820-79e4-7175-b4dc-1deddbf81334, branch arena/dbf81334-fightcamp-lean-lite | the ring rules probe | a PR on the mirror -> `lite_mirror.py relay`; read the CI log (it deletes tests); check_workflow, merge by diff |
 | SYNERGY1B | Arena chat 01a24804-b125-74be-83fd-8ed9c5d61393, branch arena/c5d61393-fightcamp-lean-lite | first synergy set as switches | same |
