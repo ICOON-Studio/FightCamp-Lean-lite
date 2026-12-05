@@ -16,7 +16,7 @@
    "His eye on the overhand round 3 poses (Q-S294-393)",
    "Boots on the floor: before / after films (Q-S294-394)",
    "Card holo mock-up (Q-S294-395)",
-   "His play of the mix v0.600.2 (rt.html): blocks now pay for a read, a wrong-height guard is stuck 1 s, the feint works",
+   "His play of the mix v0.600.3 (rt.html): the clinch costs 6 stamina and no longer wipes a punch already showing; the opponent clinches and feints too",
    "VOICE2 money call (Google credits)",
    "Q-S294-396: the mix critic's 10/10 screen (jab, counter, switch-feint, circle keys, a his-habits panel) - build toward it? (docs/rtmix1/critic_a_10.png)"
   ],
@@ -25,7 +25,7 @@
   "method": "WALKING (S599): the take is the fix, and it is working - WALK3 passes every ruler bar; what is left is in the guard pose (rear knee), the weight shift and the pivots (WALK4). No layer in scripts/fight3d or scripts/freeplay. WALKING (S598): the take is the fix - no step take passes; re-author in Cascadeur, measured by tools/walk_ruler.gd and filmed on a fixed side camera; no layer in scripts/fight3d or scripts/freeplay; the practice room waits for a walk he accepts. ['S596 MMACRIT4: a ground answer must be a way on the map (counter-ways first), no map number tuning before them', \"S596 TURNAP1: his turn rule is exact - a turn never holds more than 2 turns' AP (bank cap 5); a trade on his turn costs the AP he kept\"]",
   "method_progression": "## METHOD (S599, progression; S600 after PROGRESS4): a stat step on ONE card is a dead lever (PROGRESS2 + PROGRESS3 failed); an upgrade is stamina or moves a family of cards - no third resize. PROGRESS4: the stamina step, Heavy +1 and Engine +2 PASS; Sharp hands as +hit does NOT show (52.3) - NO BIGGER HIT STEP, another lever or dropped (ops/research/TASK_PROGRESS5.md). A by-style share is read only as a delta against a per-man baseline row.",
   "method_overhand": "METHOD (S600, his marks on Q-S294-392 \"Needs changes\": \"the elbow needs to extend to the outside not like your angle\", \"wtf is that\", \"lmao wtf\"): THE OVERHAND'S SHAPE COMES FROM A REAL OVERHAND AND THE ELBOW IS KEYED, NOT A RULER OF MINE. Rounds 1 and 2 passed invented rulers (3D lean; glove above his own head) and keyed only the glove. Round 3 (ops/research/TASK_OVERHAND3.md): elbow out and over, bent ~120 at contact (REFERENCE_PUNCH_TARGETS_S439), three poses to his eye before any run is drawn or installed.",
-  "method_mix": "METHOD (S600, the mix; critic A BALANCE 4 / DEPTH 4 on v0.600.2): THE BARS MUST SEARCH FOR THE WINNING LINE, NOT TEST A LIST I WROTE. v0.600.2 passes all 26 project bars and a fixed line (Press, Cross / Body cross, clinch every shown punch of 11+, late-block the rest) beats the reading bot 81.1%. A build passes only when a GRID of fixed lines, re-searched on that build, finds none over 58% v the page's opponent, and that opponent uses every tool the player has (ops/research/TASK_RTMIX4.md, running). New keys and panels (jab, counter, switch feint, circle, his-habits, corner) are HIS call: Q-S294-396. His play notes come first.",
+  "method_mix": "METHOD (S600, the mix; RTMIX4 landed): THE BARS MUST SEARCH FOR THE WINNING LINE, NOT TEST A LIST I WROTE. v0.600.3 IS LIVE (RTMIX4 set 01, put live by Claude: clinch costs 6 and smothers a shown punch at half, the page's opponent clinches and feints smart): all 26 project bars pass and `probe=grid` finds no fixed line over 45.6% (was 83.3%). RTMIX4 itself FAILED its full bar set: forced Press 78.9 / Hold 60.3 / Box 31.1 v the page's opponent (bar 42-58), the situation reader 48.3 (bar 60+), the 70% guess 52.8 (bar 60-65). NUMBERS ALONE CANNOT HOLD THE RANGE (three rounds): Press v Box needs a range rule the player drives (a Circle key = HIS call, Q-S294-396). The read cannot pay while the judges give 10-9 on a tiny tally gap, the knockdown heals a man to 50 and the habit tables are uneven: that is RTMIX5 (ops/research/TASK_RTMIX5.md: judges' margin, the heal, even habits; rules only). No new numbers round on the range until he answers Q-396. His play notes come first.",
   "method_defence": "METHOD (S600, defence / the read; DEFENCE5): THE RULES PAY A READ, THE OPPONENT GIVES NOTHING TO READ - seeing the hidden cards beats the hedge 71.0, reading the panel 50.2. No more panel rounds, no more COVER prices. The next round gives the house fighters habits a person can learn and measures the read against them (ops/research/DEFENCE_SCOPE_S600.md); hidRead 2 is a candidate, not ON. LOCK1A first.",
   "method_walk": "METHOD (S600, walking; WALK5 failed its critics): THE TAKE IS THE FIX - AND THE GAME MUST PLAY THE TAKE. FREE PLAY holds a wait take's hips (FightClips.hold_root_xz) and bends the lead foot at a chain cut; where the player alters a take, fix the player so the take shows as authored, measured per foot first. Still no correction layer in scripts/fight3d or scripts/freeplay. WALK5 is NOT merged (branch walk5); WALK6 (ops/research/TASK_WALK6.md) carries it."
  },
@@ -5860,7 +5860,8 @@
    "RTMIX3": "The mix: what a block does and what beats it (the feint is a dead button) - the last red bar of 22",
    "DEFENCE6": "Defence round 6: the house fighters get habits you can learn - a read needs something to read",
    "RTMIX4": "The mix: kill the winning fixed plan (a priced clinch, Press pays, Box can hold range) - the bars now search for it",
-   "WALK6": "Walking round 6: the game plays the take - his weight rocks while he stands, the foot no longer pops when steps chain"
+   "WALK6": "Walking round 6: the game plays the take - his weight rocks while he stands, the foot no longer pops when steps chain",
+   "NIGHTRED598": "The ten tests the card fight turned red in the nightly run: fix each cause, keep every guard"
   },
   "working_now": [
    {
@@ -5868,13 +5869,6 @@
     "who": "claude-console",
     "started": "2026-12-04T17:14+02:00",
     "run": "CUP598"
-   },
-   {
-    "title": "The ten tests the card fight turned red",
-    "who": "claude-console",
-    "started": "2026-12-04T18:30+02:00",
-    "run": "NIGHTRED598",
-    "state": "waiting"
    },
    {
     "title": "OVERHAND3",
@@ -5896,16 +5890,16 @@
     "run": "LOCK1A"
    },
    {
-    "title": "The mix: kill the winning fixed plan (a priced clinch, Press pays, Box can hold range) - the bars now search for it",
-    "who": "claude-console",
-    "started": "2026-12-05T05:20+02:00",
-    "run": "RTMIX4"
-   },
-   {
     "title": "Walking round 6: the game plays the take - his weight rocks while he stands, the foot no longer pops when steps chain",
     "who": "claude-console",
     "started": "2026-12-05T05:28+02:00",
     "run": "WALK6"
+   },
+   {
+    "title": "The ten tests the card fight turned red in the nightly run: fix each cause, keep every guard",
+    "who": "claude-console",
+    "started": "2026-12-05T06:06+02:00",
+    "run": "NIGHTRED598"
    }
   ],
   "next": [
@@ -6702,6 +6696,11 @@
   },
   "done_recently": [
    {
+    "title": "The mix v0.600.3: the clinch has a price and the opponent clinches and feints too - the no-reading plan that won 83 of 100 now wins 46",
+    "who": "claude",
+    "when": "2026-12-05"
+   },
+   {
     "title": "Walking round 5: the stop no longer freezes and the twitch is gone, but critics give 5-6 (bar 7) - not merged; round 6 running",
     "who": "claude-console",
     "when": "2026-12-05"
@@ -7007,12 +7006,20 @@
     {
      "text": "Walk 5: critics 5-6, not merged",
      "who": "agent"
+    },
+    {
+     "text": "Mix v0.600.3: clinch has a price",
+     "who": "claude"
     }
    ],
    "now": [
     {
      "text": "CUP598: five players rate it",
      "who": "claude"
+    },
+    {
+     "text": "Red nightly tests: fix causes",
+     "who": "agent"
     }
    ],
    "next": [
@@ -7118,6 +7125,10 @@
     },
     {
      "text": "Defence 6: fighters with habits",
+     "who": "agent"
+    },
+    {
+     "text": "Mix 5: make a read pay",
      "who": "agent"
     }
    ],

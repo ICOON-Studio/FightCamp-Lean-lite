@@ -1,0 +1,47 @@
+SET tune=clinch.smother!:0.5,clinch.cost!:6,stance.press.refill:-2,press.stepOpen!:1,card.level!:draw bot=- n=360
+  {"row":"reader v page","n":360,"win":41.4,"stopped":31.9,"len":238,"clinches":1.1,"kdPerStop":4.8,"cells":{"Silk v Iron":68.3,"Silk v Ghost":40.8,"Iron v Silk":19.2,"Iron v Ghost":23.3,"Ghost v Silk":41.7,"Ghost v Iron":55}}
+SET FAIL reader v page: 41.4 (bar 42-58)
+  {"row":"forced Box v page","n":360,"win":75.3,"stopped":45.6,"len":236,"clinches":1,"kdPerStop":4.54,"cells":{"Silk v Iron":70.8,"Silk v Ghost":65,"Iron v Silk":85,"Iron v Ghost":67.5,"Ghost v Silk":81.7,"Ghost v Iron":81.7}}
+SET FAIL forced Box v page: 75.3 (bar 42-58)
+  {"row":"oracle 0.7 v never guesses","n":360,"win":66.9,"stopped":55.8,"len":224,"clinches":0,"kdPerStop":4.01,"cells":{"Silk v Iron":71.7,"Silk v Ghost":40.8,"Iron v Silk":20,"Iron v Ghost":75.8,"Ghost v Silk":93.3,"Ghost v Iron":100}}
+SET FAIL oracle 0.7 v never guesses: 66.9 (bar 60-65)
+  {"row":"habit reader v never guesses","n":360,"win":61.4,"stopped":58.6,"len":223,"clinches":0,"kdPerStop":4.24,"cells":{"Silk v Iron":55,"Silk v Ghost":46.7,"Iron v Silk":10,"Iron v Ghost":78.3,"Ghost v Silk":83.3,"Ghost v Iron":95}}
+SET PASS habit reader v never guesses: 61.4 (bar 0-100)
+  {"row":"forced Press v page","n":360,"win":51.4,"stopped":0,"len":232,"clinches":1.1,"kdPerStop":0,"cells":{"Silk v Iron":87.5,"Silk v Ghost":50.8,"Iron v Silk":55,"Iron v Ghost":25.8,"Ghost v Silk":25.8,"Ghost v Iron":63.3}}
+SET PASS forced Press v page: 51.4 (bar 42-58)
+  {"row":"clinch on a seen heavy (13+) punch v page","n":360,"win":33.9,"stopped":36.7,"len":241,"clinches":3,"kdPerStop":4.8,"cells":{"Silk v Iron":70,"Silk v Ghost":41.7,"Iron v Silk":11.7,"Iron v Ghost":35,"Ghost v Silk":10,"Ghost v Iron":35}}
+SET FAIL clinch on a seen heavy (13+) punch v page: 33.9 (bar 50-56)
+  {"row":"oracle 0.6 v never guesses","n":360,"win":62.6,"stopped":63.6,"len":221,"clinches":0,"kdPerStop":4.09,"cells":{"Silk v Iron":48.3,"Silk v Ghost":34.2,"Iron v Silk":26.7,"Iron v Ghost":78.3,"Ghost v Silk":88.3,"Ghost v Iron":100}}
+SET PASS oracle 0.6 v never guesses: 62.6 (bar 0-100)
+  {"row":"reader v reader (early endings)","n":360,"win":50.4,"stopped":30.3,"len":237,"clinches":0,"kdPerStop":4.74,"cells":{"Silk v Iron":80.8,"Silk v Ghost":42.5,"Iron v Silk":20,"Iron v Ghost":36.7,"Ghost v Silk":51.7,"Ghost v Iron":70.8}}
+SET PASS reader v reader (early endings): 50.4 (bar 42-58)
+SET FAIL reader v reader (early endings) stopped: 30.3 (bar 8-25)
+  {"row":"forced Hold v page","n":360,"win":41.9,"stopped":80.3,"len":223,"clinches":1.1,"kdPerStop":4.79,"cells":{"Silk v Iron":45,"Silk v Ghost":38.3,"Iron v Silk":53.3,"Iron v Ghost":21.7,"Ghost v Silk":58.3,"Ghost v Iron":35}}
+SET FAIL forced Hold v page: 41.9 (bar 42-58)
+  {"row":"situation reader v never guesses","n":360,"win":60,"stopped":57.5,"len":223,"clinches":0,"kdPerStop":4.22,"cells":{"Silk v Iron":53.3,"Silk v Ghost":35,"Iron v Silk":9.2,"Iron v Ghost":76.7,"Ghost v Silk":89.2,"Ghost v Iron":96.7}}
+SET PASS situation reader v never guesses: 60 (bar 60-100)
+  {"row":"oracle 0.5 v never guesses","n":360,"win":56.7,"stopped":65.3,"len":219,"clinches":0,"kdPerStop":4.17,"cells":{"Silk v Iron":30.8,"Silk v Ghost":24.2,"Iron v Silk":25,"Iron v Ghost":71.7,"Ghost v Silk":91.7,"Ghost v Iron":96.7}}
+SET PASS oracle 0.5 v never guesses: 56.7 (bar 0-100)
+  in-time share by round [36.9,37,37.9] (reader v reader, n=180, len 237.4 s)
+GRID screen n=120, 189 lines v the page opponent {"react":0.5,"clinchAt":13,"pressAhead":3,"guessAt":0.15,"mix":0.4,"guessSoft":2,"evWrongOnly":true,"evPerson":0.1,"followWind":1.2,"feinterSmart":true}
+  {"row":"press/cb/clinch11","win":93.3,"stopped":0,"clinches":5.6}
+  {"row":"press/cb/evclinch","win":90.8,"stopped":0,"clinches":1.6}
+  {"row":"press/cb/evheavy","win":90.4,"stopped":0,"clinches":0}
+  {"row":"press/cb/clinch15","win":89.2,"stopped":0,"clinches":1.6}
+  {"row":"press/cb/clinch13","win":89.2,"stopped":0,"clinches":1.6}
+  grid means by defence {"clinch11":20,"evclinch":28.4,"evheavy":18.4,"clinch15":16.8,"clinch13":17,"evade":26.6,"late":6.5,"none":0.6,"head":0} by stance {"press":23.3,"hold":14.9,"box":6.6}
+  confirm n=360 {"row":"press/cb/clinch11","n":360,"win":90.8,"stopped":0,"len":240,"clinches":5.7,"kdPerStop":0,"cells":{"Silk v Iron":100,"Silk v Ghost":90,"Iron v Silk":98.3,"Iron v Ghost":97.5,"Ghost v Silk":95.8,"Ghost v Iron":63.3}}
+  confirm n=360 {"row":"press/cb/evclinch","n":360,"win":90.8,"stopped":0,"len":231,"clinches":1.6,"kdPerStop":0,"cells":{"Silk v Iron":100,"Silk v Ghost":71.7,"Iron v Silk":96.7,"Iron v Ghost":91.7,"Ghost v Silk":88.3,"Ghost v Iron":96.7}}
+  confirm n=360 {"row":"press/cb/clinch15","n":360,"win":89.3,"stopped":0,"len":232,"clinches":1.6,"kdPerStop":0,"cells":{"Silk v Iron":96.7,"Silk v Ghost":90.8,"Iron v Silk":100,"Iron v Ghost":93.3,"Ghost v Silk":90.8,"Ghost v Iron":64.2}}
+  confirm n=360 {"row":"press/cb/clinch13","n":360,"win":89.3,"stopped":0,"len":232,"clinches":1.6,"kdPerStop":0,"cells":{"Silk v Iron":96.7,"Silk v Ghost":90.8,"Iron v Silk":100,"Iron v Ghost":93.3,"Ghost v Silk":90.8,"Ghost v Iron":64.2}}
+  confirm n=360 {"row":"press/cb/evheavy","n":360,"win":88.6,"stopped":0,"len":229,"clinches":0,"kdPerStop":0,"cells":{"Silk v Iron":99.2,"Silk v Ghost":79.2,"Iron v Silk":100,"Iron v Ghost":93.3,"Ghost v Silk":92.5,"Ghost v Iron":67.5}}
+RTMIX4 GRID best=press/cb/clinch11 90.8% (stopped 0%, bar 58 or less)
+SET FAIL grid best fixed line press/cb/clinch11 v page: 90.8 (bar 0-58)
+SET FAIL best line as Silk v Iron: 100 (bar 40-60)
+SET FAIL best line as Silk v Ghost: 90 (bar 40-60)
+SET FAIL best line as Iron v Silk: 98.3 (bar 40-60)
+SET FAIL best line as Iron v Ghost: 97.5 (bar 40-60)
+SET FAIL best line as Ghost v Silk: 95.8 (bar 40-60)
+SET FAIL best line as Ghost v Iron: 63.3 (bar 40-60)
+RTMIX4 SET fails=13 [reader v page 41.4; forced Box v page 75.3; oracle 0.7 v never guesses 66.9; clinch on a seen heavy (13+) punch v page 33.9; reader v reader (early endings) stopped 30.3; forced Hold v page 41.9; grid best fixed line press/cb/clinch11 v page 90.8; best line as Silk v Iron 100; best line as Silk v Ghost 90; best line as Iron v Silk 98.3; best line as Iron v Ghost 97.5; best line as Ghost v Silk 95.8; best line as Ghost v Iron 63.3]
+RTMIX4 SET DONE

@@ -5,12 +5,12 @@ import { D, FIGHTERS } from '../../rt/rt_data.mjs';
 import { newGame, step } from '../../rt/rt_rules.mjs';
 import { makeBot, BOT } from '../../rt/rt_bots.mjs';
 import { read, bars3 } from './rt_probe3.mjs';
+import { applyArgs, grid } from './rt_grid.mjs';
+import { evalSet } from './rt_eval.mjs';
 const arg = Object.fromEntries(process.argv.slice(2).map(a => a.split('=')));
-// RTMIX2: tune=hurt.dmg:30,F.slugger.power:1.08 overrides numbers for this run only (D.<path> or F.<fighter>.<key>); the data file is untouched.
-if (arg.tune) for (const kv of arg.tune.split(',')) { const [path, v] = kv.split(':'), ks = path.split('.'); let o = ks[0] === 'F' ? (ks.shift(), FIGHTERS) : D;
-  while (ks.length > 1) o = o[ks.shift()]; const key = ks[0].replace(/!$/, '');   // a trailing ! makes a number the data file does not hold yet (a rule's ?? default)
-  if (!(key in o) && key === ks[0]) throw new Error('tune: no such number ' + path); o[key] = +v; }
-if (arg.bot) Object.assign(BOT, JSON.parse(arg.bot));   // RTMIX3: bot={json} sets every bot's default options for this run
+// RTMIX2: tune=hurt.dmg:30,F.slugger.power:1.08 overrides numbers for this run only (D.<path> or F.<fighter>.<key>); bot={json} sets every
+// bot's default options (RTMIX3). RTMIX4: the code moved to rt_grid.mjs applyArgs (the grid's worker threads apply the same run).
+applyArgs(arg);
 const KINDS = Object.keys(FIGHTERS), PAIRS = []; for (const a of KINDS) for (const b of KINDS) if (a !== b) PAIRS.push([a, b]);
 
 export function play(seed, ka, ba, kb, bb, log) {
@@ -23,7 +23,7 @@ function row(name, mk, mkOther, n) {     // win % of bot "mk" against "mkOther"
   for (let k = 0; k < n; k++) {
     const [ka, kb] = PAIRS[k % PAIRS.length], seed = 1000 + k * 7919, me = Math.floor(k / PAIRS.length) % 2;   // corner swapped every other bout
     const A = me === 0 ? mk(seed) : mkOther(seed), B = me === 0 ? mkOther(seed) : mk(seed);
-    const s = play(seed, ka, A, kb, B); g++; if (s.over.winner === me) w++; if (s.over.how === 'stopped') stop++;
+    const s = play(seed, ka, A, kb, B); g++; if (s.over.winner === me) w++; else if (s.over.winner < 0) w += 0.5; if (s.over.how === 'stopped') stop++;
     const rd = s.f[1 - me]; casts += rd.n.cast + rd.n.evaded + rd.n.blocked + rd.n.feint; secs += s.t; gap += Math.abs(s.f[0].card - s.f[1].card);
     for (const x in st) st[x] += rd.n.stanceT[x];
   }
@@ -65,7 +65,7 @@ if (arg.probe === 'trial') {
   for (const k of KINDS) { let w = 0, g = 0, st = 0; const cell = {};
     for (const other of KINDS.filter(x => x !== k)) for (const me of [0, 1]) { let cw = 0; const m = Math.ceil(n / 4);
       for (let i = 0; i < m; i++) { const sd = 50000 + i * 104729 + me * 17;
-        const s = play(sd, me ? other : k, makeBot('reader', { seed: sd }), me ? k : other, makeBot('reader', { seed: sd + 1 })); g++; if (s.over.winner === me) { w++; cw++; } if (s.over.how === 'stopped') st++; }
+        const s = play(sd, me ? other : k, makeBot('reader', { seed: sd }), me ? k : other, makeBot('reader', { seed: sd + 1 })); g++; if (s.over.winner === me) { w++; cw++; } else if (s.over.winner < 0) { w += 0.5; cw += 0.5; } if (s.over.how === 'stopped') st++; }
       cell[FIGHTERS[other].name + (me ? ' (red corner)' : ' (blue corner)')] = +(100 * cw / m).toFixed(0); }
     const out = { row: `fighter ${FIGHTERS[k].name} v the other two, both reading (bar 40-60)`, n: g, win: +(100 * w / g).toFixed(1), stopped: +(100 * st / g).toFixed(1), cell };
     console.log(JSON.stringify(out)); if (arg.out) fs.appendFileSync(arg.out, JSON.stringify(out) + String.fromCharCode(10));
@@ -117,4 +117,8 @@ if (arg.probe === 'trial') {
   console.log('RTMIX2 WHY DONE');
 } else if (arg.probe === 'read') {   // RTMIX3: x={json} v y={json}: blocks in time / late, feints, bout length (rt_probe3.mjs read)
   console.log(JSON.stringify(read(+(arg.n || 360), JSON.parse(arg.x || '{}'), JSON.parse(arg.y || '{}')))); console.log('RTMIX3 READ DONE');
-} else console.log('usage: probe=trial | probe=bars [n=300] [bars=2] [tune=path:v,...] | probe=react [n=360] | probe=why [x={json}] [y={json}] [n=360]');
+} else if (arg.probe === 'set') {   // RTMIX4: every bar of the task on one rule set (rt_eval.mjs); grid=0 skips the line search
+  await evalSet(arg); console.log('RTMIX4 SET DONE');
+} else if (arg.probe === 'grid') {   // RTMIX4: the line search (rt_grid.mjs): gn=120 screen, n=360 confirm, top=5, jobs=4, opp={json}
+  await grid(arg); console.log('RTMIX4 GRID DONE');
+} else console.log('usage: probe=grid [gn=120] [n=360] [top=5] [jobs=4] [opp={json}] | probe=trial | probe=bars [n=300] [bars=2] [tune=path:v,...] | probe=react [n=360] | probe=why [x={json}] [y={json}] [n=360]');

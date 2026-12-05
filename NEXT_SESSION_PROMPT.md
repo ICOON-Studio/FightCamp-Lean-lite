@@ -9,18 +9,18 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   EL_C) and went to him as THREE POSES first: **Q-S294-393 is open**. No overhand run is rendered, installed or filmed before his
   "Right shape". A pose sheet of an arm shape carries a FRONT view (the ring camera looks at the puncher's side: an elbow going out
   points at the camera) - ops/Tools/cascadeur/overhand3/front.py.
-- THE MIX (S600): IT IS MEASURED AGAINST BARS A FAILED PLAN CANNOT PASS (Kalli scored RTMIX1 BALANCE 4 / DEPTH 4: "The bars are
-  too loose"). `node proto/twohands/tools/rt/rt_probe.mjs probe=bars bars=3 n=360` (22 strict + 4 RTMIX3 bars): v0.599.5 failed 12,
-  **v0.600.2 is LIVE and fails 0** at n=360 and n=1080 (docs/RTMIX3_RESULT.md; rerun by S600: fails=0, page loads clean).
-  What changed for a player: a guard at the right height BEFORE his punch shows stops 75% and he scores nothing (36.5% of blocks
-  between two readers; was 0); a reaction block stops 40%; a wrong-height guard is stuck 1 s and takes it 20% harder; a fooled
-  feint opens him 1.6 s (smart feinter 56.0; was 0). Head 190, Ghost power 1.05. The in-time block is a READ, never a reflex
-  (react 0.35 v 0.60 = 54). Two rows sit on a bar edge (combos 55.1, the 70% read 55.2). History: ops/research/RTMIX2_SCOPE_S600.md.
-  CRITIC A (docs/rtmix1/CRITIC_A.md, code-checked): BALANCE 4 / DEPTH 4 ON v0.600.2. A FIXED line (Press, Cross / Body cross, clinch
-  every shown punch of 11+, late-block the rest) beats the reading bot 81.1%; always Press 75.8; Box 26.1; reading habits pays +1.4.
-  METHOD NOW: THE BARS MUST SEARCH FOR THE WINNING LINE, NOT TEST A LIST I WROTE - a build passes only when a GRID of fixed lines,
-  re-searched on it, finds none over 58% and the page's opponent uses every tool the player has (ops/research/TASK_RTMIX4.md,
-  RUNNING; a pass = v0.600.3). New keys and panels (jab, counter, switch feint, circle, his-habits, corner) are HIS call: Q-396.
+- THE MIX (S600, RTMIX4 landed): THE BARS MUST SEARCH FOR THE WINNING LINE, NOT TEST A LIST I WROTE. Twice in one night my bars
+  passed a build a critic broke in ten minutes (Kalli 4 / 4 on v0.599.5; critic A 4 / 4 on v0.600.2: a fixed line with no read won
+  81-83%). **v0.600.3 IS LIVE** (RTMIX4 set 01, reran and put live by S600, 8e96079f9): the clinch costs 6 stamina and only
+  smothers a punch already showing (it lands at half); the page's opponent clinches and feints smart; the tooltips say the block /
+  feint / clinch / scoring rules. `node proto/twohands/tools/rt/rt_probe.mjs probe=bars bars=3 n=360` = 26 of 26;
+  `probe=grid` (189 fixed lines v the page's opponent) = best 45.6% (was 83.3; bar 58). A build passes only with BOTH.
+  RTMIX4 itself FAILED its full bar set (docs/RTMIX4_RESULT.md): forced Press 78.9 / Hold 60.3 / Box 31.1 (bar 42-58), the
+  situation reader 48.3 (bar 60+), a 70%-right guess 52.8 (bar 60-65). Two verdicts: (1) NUMBERS ALONE CANNOT HOLD THE RANGE -
+  Press v Box needs a range rule the player drives; a Circle key is HIS call (Q-396): no new numbers round on the range until he
+  answers. (2) A READ CANNOT PAY WHILE THE CARD HAS NO MARGIN (10-9 on any tally gap: one number moved the guess from 53 to 96),
+  the knockdown heals a man to 50 and the habit tables are uneven -> RTMIX5 (ops/research/TASK_RTMIX5.md, briefed, next free
+  seat; rules only). History: ops/research/RTMIX2_SCOPE_S600.md, docs/RTMIX3_RESULT.md, docs/rtmix1/CRITIC_A.md.
 - DEFENCE / THE READ (S600, DEFENCE5 landed): THE RULES PAY A READ, THE OPPONENT GIVES NOTHING TO READ. Seeing the hidden cards beats
   the hedge 71.0 (hidRead 2: a candidate, NOT ON); reading the panel 50.2. No more panel rounds, no more COVER prices (wear cut).
   Next = DEFENCE6: the house fighters get habits a person can learn (ops/research/DEFENCE_SCOPE_S600.md), AFTER LOCK1A.
@@ -52,7 +52,7 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   sits close to a leaning cross.
 - Q-S294-396 "Mix critic's 10/10 screen: jab, counter, switch-feint and circle keys, a his-habits panel. Build toward it?"
   (docs/rtmix1/critic_a_10.png; Yes, toward this / Habits panel first / I play first).
-- His play of THE MIX v0.600.2 (S600: blocks pay for a read, the feint works; http://127.0.0.1:8797/rt.html, board button THE MIX): combos in, screen fits any window. His first
+- His play of THE MIX v0.600.3 (S600: blocks pay for a read, the feint works, the clinch has a price and the opponent clinches too; http://127.0.0.1:8797/rt.html, board button THE MIX): combos in, screen fits any window. His first
   play: "cant see anything", "and they fly", "why all punches go to cooldown , how you do ccombos ?" - all three fixed in .5.
 - Q-S294-394 "Boots stay on the floor when a punch lands (before / after films on the review page) - OK?".
 - Q-S294-395 "Holo on every card: small faces get it, defence shows the covered part in blue - OK?" (docs/cardface6/sheet.png,
@@ -70,7 +70,9 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
 - RTMIX3: LANDED in 25 min, v0.600.2 live (see THE MIX above).
 - LOCK1A: LAUNCHED 05:08, S600 terminal tab c3 (main checkout). Collect docs/LOCK1A_RESULT.md; a pass is ported to BOTH homes.
 - RTMIX_CRIT_A: LANDED (4 / 4, see THE MIX above).
-- RTMIX4: LAUNCHED 05:20, S600 terminal tab c5 (main checkout, node only). Collect docs/RTMIX4_RESULT.md; rerun probe=grid yourself.
+- RTMIX4: LANDED 05:57, FAILED its full bar set; its set 01 is live as v0.600.3 (see THE MIX above). Tab closed.
+- NIGHTRED598: LAUNCHED 06:06, S600 terminal tab c7 (worktree E:/FightCamp/wt/nightred598, branch nightred598, merges origin/main
+  first; does not merge to main). Collect docs/NIGHTRED598_RESULT.md there: read the diff, check no colour value changed, merge by diff.
 - PROGRESS4: LANDED and collected (522377b6d; see the PROGRESSION line above) -> PROGRESS5 briefed.
 - WALK5: LANDED, FAILED on its critics, not merged (see WALKING above); its before / after film is on the review page.
 - WALK6: LAUNCHED 05:28, S600 terminal tab c6 (worktree E:/FightCamp/wt/walk2b, branch walk6 off walk5; holds Cascadeur; does not
@@ -84,15 +86,11 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   the frozen upper-body guard next.
 - CUP598: round 1 done and read (ops/research/cup598/r1/table.md + ratings). Round 2 = after LOCK1A's fix is ported.
 - BRIEFED, NOT LAUNCHED (the three PC seats were full all S600, PC RED beside his game) - in this order as seats free:
-  1. NIGHTRED598 - NEXT free seat (the critic's seat went to RTMIX4).
-     (WALK5 is running, see above.)
-  2. (LOCK1A is running, see above.) Then DEFENCE6 (brief it from ops/research/DEFENCE_SCOPE_S600.md once LOCK1A's numbers are ported).
-  3. NIGHTRED598 (worktree E:/FightCamp/wt/nightred598 seeded): ten red nightly files; keep it off Fight4Show / Fight4RingRuns and
-     Fight4AnswerKick. ALSO: scripts/ui/fight4/Fight4LayerData.gd is 933 lines after GROUNDLOCK1 (limit 500) - add it to that task.
-  4. RTMIX_CRIT_A (docs/rtmix1/CRITIC_BRIEF_A.md): the mix's code-checked critic - AFTER the block / feint step reaches bars=2 fails 0.
+  1. RTMIX5 (ops/research/TASK_RTMIX5.md): node only, main checkout - the judges' margin, the heal, even habits.
+  2. PROGRESS5 (ops/research/TASK_PROGRESS5.md): node only, main checkout.
+  3. DEFENCE6: brief it from ops/research/DEFENCE_SCOPE_S600.md once LOCK1A's numbers are ported.
   5. CARDFACE6: the mock-up is on the board (Q-395); the build (step 4 of the brief) only after his OK.
   6. RESOLVE2 (ops/research/TASK_RESOLVE2.md): one worker on the fight screen at a time (not beside CARDFACE6's web half).
-  7. PROGRESS5 (ops/research/TASK_PROGRESS5.md): node only, main checkout - may go before 3 if only a light seat is free.
   Launch line (from E:/FightCamp/Lean, a terminal tab): `powershell -NoProfile -ExecutionPolicy Bypass -File ops\Tools\claude_cm.ps1
   --model claude-opus-5-5 --permission-mode auto "<prompt naming the TASK file and its worktree>"`; watchdog first; live_runs.json.
 

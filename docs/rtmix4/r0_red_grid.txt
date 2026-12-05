@@ -1,0 +1,14 @@
+GRID screen n=120, 189 lines v the page opponent {"react":0.5,"guessAt":0.15,"mix":0.4,"guessSoft":2,"evWrongOnly":true,"evPerson":0.1,"followWind":1.2,"feinterSmart":true}
+  {"row":"hold/cb/evclinch","win":81.7,"stopped":0,"clinches":2.2}
+  {"row":"press/cb/evclinch","win":81.7,"stopped":0,"clinches":2.3}
+  {"row":"press/cb/clinch15","win":80.8,"stopped":0,"clinches":2.3}
+  {"row":"press/cb/clinch13","win":80,"stopped":0,"clinches":2.4}
+  {"row":"press/cb/clinch11","win":73.3,"stopped":0,"clinches":6}
+  grid means by defence {"evclinch":25,"clinch15":10.2,"clinch13":10.3,"clinch11":11.3,"evade":14.9,"evheavy":6.3,"late":1.2,"none":0,"head":0} by stance {"hold":9.1,"press":16.5,"box":0.9}
+  confirm n=360 {"row":"hold/cb/evclinch","n":360,"win":83.3,"stopped":0.3,"len":237,"clinches":2.3,"cells":{"Silk v Iron":60,"Silk v Ghost":86.7,"Iron v Silk":81.7,"Iron v Ghost":93.3,"Ghost v Silk":90,"Ghost v Iron":88.3}}
+  confirm n=360 {"row":"press/cb/evclinch","n":360,"win":78.6,"stopped":0,"len":233,"clinches":2.3,"cells":{"Silk v Iron":90,"Silk v Ghost":63.3,"Iron v Silk":83.3,"Iron v Ghost":81.7,"Ghost v Silk":91.7,"Ghost v Iron":61.7}}
+  confirm n=360 {"row":"press/cb/clinch11","n":360,"win":78.3,"stopped":0,"len":243,"clinches":6,"cells":{"Silk v Iron":75,"Silk v Ghost":40,"Iron v Silk":86.7,"Iron v Ghost":86.7,"Ghost v Silk":93.3,"Ghost v Iron":88.3}}
+  confirm n=360 {"row":"press/cb/clinch15","n":360,"win":75.3,"stopped":0,"len":235,"clinches":2.4,"cells":{"Silk v Iron":83.3,"Silk v Ghost":51.7,"Iron v Silk":83.3,"Iron v Ghost":56.7,"Ghost v Silk":91.7,"Ghost v Iron":85}}
+  confirm n=360 {"row":"press/cb/clinch13","n":360,"win":74.4,"stopped":0,"len":235,"clinches":2.4,"cells":{"Silk v Iron":83.3,"Silk v Ghost":51.7,"Iron v Silk":80,"Iron v Ghost":56.7,"Ghost v Silk":90,"Ghost v Iron":85}}
+RTMIX4 GRID best=hold/cb/evclinch 83.3% (stopped 0.3%, bar 58 or less)
+RTMIX4 GRID DONE

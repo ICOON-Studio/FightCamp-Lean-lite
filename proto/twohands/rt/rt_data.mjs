@@ -32,7 +32,9 @@ export const D = {
   // open s and locks him (no evade, no guard) for lock s - the next punch finds the gap
   feint: { cost: 5, cd: 2, until: 0.7, refund: 0.5, refundFooled: 1, open: 1.6, lock: 1.6 },
   reveal: 0.25,
-  clinch: { perRound: 2, stam: 10, pause: 2 },
+  // RTMIX4 set 01 (S600, live v0.600.3): a clinch started after his punch has shown smothers it (it lands at half), the man who
+  // clinches pays cost stamina and nobody gets the old +stam refill (stam is read only when cost is not set)
+  clinch: { perRound: 2, stam: 10, pause: 2, smother: 0.5, cost: 6 },
   open: { max: 3, fade: 5, dmg: 0.10, pierce: 0.15 },
   hurt: { dmg: 26, win: 3, dur: 3, slow: 1.2 },
   kd: { count: 4, max: 3, back: 50, safe: 4, at: 6 },   // RTMIX3: back 70 -> 50
@@ -42,8 +44,13 @@ export const D = {
   tally: { power: 3, late: 0.27, evade: 0, jab: 0, kd: 6 },   // RTMIX3: a late-blocked punch scores 0.27 (was 1), one blocked in time 0
 };
 // Three opponents: never two identical fighters (numbers, home stance and habits all differ).
+// RTMIX4 habits: in a situation (rt_bots sitOf: 'blocked' his last punch was blocked, 'body' a body shot just landed on him, 'ropes' the
+// other man is on his ropes) he goes to that height that share of the time - read only by bots with opt.habits.
 export const FIGHTERS = {
-  boxer:   { name: 'Silk',  jabRate: 1.15, power: 0.96, wind: 0.92, refill: 1.05, combo: 1, home: 'box',   fav: ['cross', 'bcross', 'hook'] },
-  slugger: { name: 'Iron',  jabRate: 0.9,  power: 1.08, wind: 1.0, refill: 1.0, home: 'press', fav: ['overhand', 'hook', 'bhook', 'upper'] },
-  counter: { name: 'Ghost', jabRate: 1.0,  power: 1.05, wind: 1.0, refill: 1.0, combo: 0.6,  home: 'hold',  fav: ['cross', 'hook', 'bhook'] },
+  boxer:   { name: 'Silk',  jabRate: 1.15, power: 0.96, wind: 0.92, refill: 1.05, combo: 1, home: 'box',   fav: ['cross', 'bcross', 'hook'],
+    habits: { blocked: ['body', 0.75], body: ['head', 0.75], ropes: ['head', 0.65] } },
+  slugger: { name: 'Iron',  jabRate: 0.9,  power: 1.08, wind: 1.0, refill: 1.0, home: 'press', fav: ['overhand', 'hook', 'bhook', 'upper'],
+    habits: { blocked: ['head', 0.75], body: ['head', 0.8], ropes: ['body', 0.7] } },
+  counter: { name: 'Ghost', jabRate: 1.0,  power: 1.05, wind: 1.0, refill: 1.0, combo: 0.6,  home: 'hold',  fav: ['cross', 'hook', 'bhook'],
+    habits: { blocked: ['body', 0.7], body: ['body', 0.7], ropes: ['head', 0.7] } },
 };

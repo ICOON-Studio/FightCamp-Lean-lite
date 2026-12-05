@@ -1,0 +1,29 @@
+SET tune=clinch.smother!:0.5,clinch.cost!:6,stance.press.refill:-2,block.offLate:0.34,tally.late:0.35,block.wrongLock:0.9,card.level!:draw,stam.kdFloor!:70,range.contest!:1 bot={"habits":true} n=360
+  {"row":"reader v page (info)","n":360,"win":10.7,"stopped":43.6,"len":230,"clinches":0.8,"kdPerStop":4.34,"cells":{"Silk v Iron":34.2,"Silk v Ghost":15.8,"Iron v Silk":0,"Iron v Ghost":5,"Ghost v Silk":0.8,"Ghost v Iron":8.3}}
+SET PASS reader v page (info): 10.7 (bar 0-100)
+  {"row":"forced Hold v page","n":360,"win":30.8,"stopped":60.8,"len":222,"clinches":2.2,"kdPerStop":4.07,"cells":{"Silk v Iron":31.7,"Silk v Ghost":7.5,"Iron v Silk":26.7,"Iron v Ghost":0,"Ghost v Silk":60.8,"Ghost v Iron":58.3}}
+SET FAIL forced Hold v page: 30.8 (bar 42-58)
+  {"row":"clinch on every seen heavy (13+) punch v page","n":360,"win":39.9,"stopped":74.2,"len":221,"clinches":3,"kdPerStop":4.42,"cells":{"Silk v Iron":27.5,"Silk v Ghost":22.5,"Iron v Silk":43.3,"Iron v Ghost":26.7,"Ghost v Silk":72.5,"Ghost v Iron":46.7}}
+SET FAIL clinch on every seen heavy (13+) punch v page: 39.9 (bar 50-56)
+  {"row":"situation reader v never guesses","n":360,"win":78.5,"stopped":47.8,"len":231,"clinches":0,"kdPerStop":4.18,"cells":{"Silk v Iron":100,"Silk v Ghost":95.8,"Iron v Silk":26.7,"Iron v Ghost":73.3,"Ghost v Silk":80,"Ghost v Iron":95}}
+SET PASS situation reader v never guesses: 78.5 (bar 60-100)
+  {"row":"oracle 0.6 v never guesses","n":360,"win":89.2,"stopped":46.7,"len":227,"clinches":0,"kdPerStop":3.3,"cells":{"Silk v Iron":100,"Silk v Ghost":96.7,"Iron v Silk":71.7,"Iron v Ghost":85.8,"Ghost v Silk":80.8,"Ghost v Iron":100}}
+SET PASS oracle 0.6 v never guesses: 89.2 (bar 0-100)
+  {"row":"habit reader v never guesses","n":360,"win":77.8,"stopped":46.9,"len":232,"clinches":0,"kdPerStop":4.21,"cells":{"Silk v Iron":100,"Silk v Ghost":95.8,"Iron v Silk":25.8,"Iron v Ghost":73.3,"Ghost v Silk":76.7,"Ghost v Iron":95}}
+SET PASS habit reader v never guesses: 77.8 (bar 0-100)
+  {"row":"forced Press v page","n":360,"win":13.5,"stopped":9.4,"len":237,"clinches":2.1,"kdPerStop":3.32,"cells":{"Silk v Iron":0,"Silk v Ghost":0,"Iron v Silk":15.8,"Iron v Ghost":1.7,"Ghost v Silk":24.2,"Ghost v Iron":39.2}}
+SET FAIL forced Press v page: 13.5 (bar 42-58)
+  {"row":"forced Box v page","n":360,"win":65.1,"stopped":84.2,"len":210,"clinches":0.5,"kdPerStop":4.53,"cells":{"Silk v Iron":60,"Silk v Ghost":37.5,"Iron v Silk":73.3,"Iron v Ghost":40,"Ghost v Silk":90,"Ghost v Iron":90}}
+SET FAIL forced Box v page: 65.1 (bar 42-58)
+  {"row":"forced Press, plain reader v page (info)","n":360,"win":0.3,"stopped":7.8,"len":235,"clinches":0.9,"kdPerStop":3.21,"cells":{"Silk v Iron":1.7,"Silk v Ghost":0,"Iron v Silk":0,"Iron v Ghost":0,"Ghost v Silk":0,"Ghost v Iron":0}}
+SET PASS forced Press, plain reader v page (info): 0.3 (bar 0-100)
+  {"row":"oracle 0.7 v never guesses","n":360,"win":94.9,"stopped":48.9,"len":227,"clinches":0,"kdPerStop":3.22,"cells":{"Silk v Iron":100,"Silk v Ghost":99.2,"Iron v Silk":78.3,"Iron v Ghost":96.7,"Ghost v Silk":95,"Ghost v Iron":100}}
+SET FAIL oracle 0.7 v never guesses: 94.9 (bar 60-65)
+  {"row":"oracle 0.5 v never guesses","n":360,"win":87.6,"stopped":50.6,"len":227,"clinches":0,"kdPerStop":3.29,"cells":{"Silk v Iron":100,"Silk v Ghost":95,"Iron v Silk":65,"Iron v Ghost":88.3,"Ghost v Silk":78.3,"Ghost v Iron":99.2}}
+SET PASS oracle 0.5 v never guesses: 87.6 (bar 0-100)
+  {"row":"reader v reader (early endings)","n":360,"win":47.9,"stopped":4.2,"len":239,"clinches":0,"kdPerStop":4.47,"cells":{"Silk v Iron":88.3,"Silk v Ghost":85.8,"Iron v Silk":9.2,"Iron v Ghost":34.2,"Ghost v Silk":4.2,"Ghost v Iron":65.8}}
+SET PASS reader v reader (early endings): 47.9 (bar 42-58)
+SET FAIL reader v reader (early endings) stopped: 4.2 (bar 8-25)
+  in-time share by round [39.2,38.8,36.8] (reader v reader, n=180, len 237.1 s)
+RTMIX4 SET fails=6 [forced Hold v page 30.8; clinch on every seen heavy (13+) punch v page 39.9; forced Press v page 13.5; forced Box v page 65.1; oracle 0.7 v never guesses 94.9; reader v reader (early endings) stopped 4.2]
+RTMIX4 SET DONE

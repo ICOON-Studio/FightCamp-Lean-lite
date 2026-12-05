@@ -62,13 +62,14 @@
   },
   "NIGHTRED598": {
    "agent": "claude-console",
-   "title": "The ten tests the card fight turned red",
-   "status": "waiting",
-   "started": "2026-12-04T18:30+02:00",
+   "title": "The ten tests the card fight turned red in the nightly run: fix each cause, keep every guard",
+   "status": "running",
+   "started": "2026-12-05T06:06+02:00",
    "branch": "nightred598",
    "worktree": "E:/FightCamp/wt/nightred598",
    "brief": "ops/research/TASK_NIGHTRED598.md",
-   "note": "worktree seeded, NOT launched: watchdog RED at 18:28 (RAM 94%, New World + Cascadeur). Launch on GREEN/AMBER; keep off Fight4Show, Fight4RingRuns (GROUNDLOCK1) and Fight4AnswerKick (KICKFIGHT3) Same moment: launch when New World closes."
+   "note": "LAUNCHED S600 06:06 in this session's terminal tab c7 (Opus 5.5, auto); merges origin/main into its branch first; does not merge to main - Claude reads the diff and merges.",
+   "eta": "about 2 hours"
   },
   "OVERHAND3": {
    "status": "running",
@@ -95,15 +96,6 @@
    "eta": "about 3 hours",
    "note": "LAUNCHED S600 05:08 in this session's terminal tab c3 (Opus 5.5, auto); main checkout, node probes; reads DEFENCE5 + DEFENCE_SCOPE_S600."
   },
-  "RTMIX4": {
-   "agent": "claude-console",
-   "title": "The mix: kill the winning fixed plan (a priced clinch, Press pays, Box can hold range) - the bars now search for it",
-   "status": "running",
-   "started": "2026-12-05T05:20+02:00",
-   "brief": "ops/research/TASK_RTMIX4.md",
-   "eta": "about 2 hours",
-   "note": "LAUNCHED S600 05:20 in this session's terminal tab c5 (Opus 5.5, auto); node only, main checkout; a pass goes live as v0.600.3. NIGHTRED598 takes the NEXT free seat."
-  },
   "WALK6": {
    "agent": "claude-console",
    "title": "Walking round 6: the game plays the take - his weight rocks while he stands, the foot no longer pops when steps chain",
@@ -114,6 +106,13 @@
    "brief": "ops/research/TASK_WALK6.md",
    "eta": "about 2 hours",
    "note": "LAUNCHED S600 05:28 in this session's terminal tab c6 (Opus 5.5, auto); off origin/walk5; holds Cascadeur; does not merge - Claude opens the films and strips and merges."
+  },
+  "RTMIX5": {
+   "agent": "claude-console",
+   "title": "The mix round 5: the judges' margin, the knockdown heal, even habits - so a read pays",
+   "status": "waiting",
+   "brief": "ops/research/TASK_RTMIX5.md",
+   "note": "BRIEFED S600 06:15, not launched (three seats full). Node only, main checkout. Next free seat with PROGRESS5."
   }
  },
  "codex_budget": {

@@ -27061,6 +27061,19 @@
    "state": "landed",
    "landed": "2026-12-05T05:25+02:00",
    "result": "FAILED on the critic bar after 3 rounds (dense stop 6/5/5, dense lr 7/8/5, 6 fps weight 6): every test passes (walk_stop_test red on main 9 -> 0; torso 54 -> 10.6 mm a frame; no still frame). NOT merged (branch walk5, ed11fb284). The player holds the wait take's hips and bends the foot at the chain cut -> TASK_WALK6.md"
+  },
+  {
+   "agent": "claude-console",
+   "title": "The mix: kill the winning fixed plan (a priced clinch, Press pays, Box can hold range) - the bars now search for it",
+   "status": "landed",
+   "started": "2026-12-05T05:20+02:00",
+   "brief": "ops/research/TASK_RTMIX4.md",
+   "eta": "about 2 hours",
+   "note": "LAUNCHED S600 05:20 in this session's terminal tab c5 (Opus 5.5, auto); node only, main checkout; a pass goes live as v0.600.3. NIGHTRED598 takes the NEXT free seat.",
+   "id": "RTMIX4",
+   "state": "landed",
+   "landed": "2026-12-05T05:57+02:00",
+   "result": "FAILED its full bar set (forced Press 78.9, bar 42-58) after 3 rounds, 842dab4ec. Its set 01 (clinch.smother 0.5, clinch.cost 6, the page opponent clinchAt 13 + feintSmart) keeps all 26 project bars and drops the best fixed line 83.3 -> 45.6: rerun by Claude (fails=0, grid 45.6) and put LIVE as v0.600.3 (8e96079f9) with the true tooltip sentences. Open: the range (Circle key, his call), the judges' cliff, the heal, uneven habit tables -> TASK_RTMIX5.md"
   }
  ],
  "KNOWBUILD1": {

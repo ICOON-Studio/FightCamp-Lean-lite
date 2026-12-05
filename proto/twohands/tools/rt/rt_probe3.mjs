@@ -18,7 +18,8 @@ export function read(n, ox = {}, oy = {}) {
         if (e.type === 'windup') m.windup++; else if (e.type === 'clean') { who(e.who).clean++; who(e.who).dmgClean += e.dmg; }
         else if (e.type === 'blocked') { m.rBlk[r]++; if (e.late) { m.late++; m.dmgLate += e.dmg; } else { m.onTime++; m.rOn[r]++; m.dmgOn += e.dmg; } }   // who = the blocker
         else if (e.type === 'evaded') m.evaded++; else if (e.type === 'feint') { m.feint++; if (e.fooled) m.fooled++; } } }
-    who(s.over.winner).win++; len += s.t; if (s.over.how === 'stopped') stop++; }
+    if (s.over.winner < 0) { T[0].win += 0.5; T[1].win += 0.5; } else who(s.over.winner).win++;   // RTMIX4: a draw is half a win
+    len += s.t; if (s.over.how === 'stopped') stop++; }
   const f1 = v => +v.toFixed(1), per = (m, key) => f1(m[key] / g);
   const side = m => ({ win: f1(100 * m.win / g), windups: per(m, 'windup'), clean: per(m, 'clean'), cleanDmg: per(m, 'dmgClean'), blockedInTime: per(m, 'onTime'), blockedLate: per(m, 'late'),
     inTimeShare: f1(100 * m.onTime / Math.max(1, m.onTime + m.late)), inTimeByRound: m.rOn.map((v, i) => f1(100 * v / Math.max(1, m.rBlk[i]))), evaded: per(m, 'evaded'),

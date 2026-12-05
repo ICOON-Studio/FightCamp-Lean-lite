@@ -97,3 +97,17 @@
 - METHOD refined: the take is the fix AND the game must play the take - FREE PLAY holds a wait take's hips and bends the lead
   foot at a chain cut. ops/research/TASK_WALK6.md launched 05:28 (tab c6, branch walk6 off walk5). PC AMBER (CPU 67%).
 - Seats: LOCK1A, RTMIX4, WALK6. NIGHTRED598 and PROGRESS5 wait for the next free seats.
+
+## Stage 8 (06:10, RTMIX4 landed)
+- RTMIX4 (38 min, 842dab4ec): FAILED its full bar set - forced Press 78.9 v the page's opponent (bar 42-58), Hold 60.3, Box 31.1,
+  the situation reader 48.3 (bar 60+), a 70%-right guess 52.8 (bar 60-65). RED first as asked: `probe=grid` on v0.600.2 found a
+  fixed line at 83.3%.
+- Its set 01 (the clinch costs 6 and smothers a shown punch at half; the page's opponent clinches a big punch it cannot evade and
+  feints only when it fools) keeps all 26 project bars and drops the best fixed line to 45.6%. Decided by Claude: it is better
+  than v0.600.2 on every bar the old build passed and the faults it still has are v0.600.2's too, so it is LIVE as v0.600.3
+  (8e96079f9) with the worker's true tooltip sentences. Rerun by me on the live defaults: bars=3 fails=0 (the same 26 numbers),
+  grid best 45.6%; the page loads with no console error; 40 node bouts v the page's opponent: 30 clinches, all smothers.
+- METHOD (CLAUDE.md 8): numbers alone cannot hold the range (three rounds) - the Circle key is his call, already in Q-S294-396;
+  and a read cannot pay while the card has no margin. ops/research/TASK_RTMIX5.md (the judges' margin, the heal as a share, even
+  habit tables; rules only) briefed for the next free seat.
+- NIGHTRED598 launched 06:06 (tab c7; PC GREEN, CPU 15%, 48 C). Seats: LOCK1A, WALK6, NIGHTRED598. RTMIX5 and PROGRESS5 wait.

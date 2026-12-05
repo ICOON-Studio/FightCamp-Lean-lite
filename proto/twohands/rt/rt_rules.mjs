@@ -47,8 +47,10 @@ function knockdown(s, f, o) {
   o.kd++; o.kdR++; f.tally += D.tally.kd; f.n.kdGiven++;
   ev(s, 'knockdown', o.side, { n: o.kd });
   if (o.kd >= D.kd.max) { s.over = { winner: f.side, how: 'stopped' }; s.phase = 'over'; return; }
-  if (o.head <= D.kd.back) o.head = D.kd.back; if (o.body <= D.kd.back) o.body = D.kd.back;
-  o.top = Math.max(D.stam.topFloor - D.stam.kdTop, o.top - D.stam.kdTop); o.stam = Math.min(o.stam, o.top);
+  // RTMIX4 option kd.heal false: the count no longer lifts him back to kd.back; it gives him kd.countRefill stamina a second of the count instead
+  if (D.kd.heal ?? true) { if (o.head <= D.kd.back) o.head = D.kd.back; if (o.body <= D.kd.back) o.body = D.kd.back; }
+  // RTMIX4 option stam.kdFloor: the floor of his top after knockdowns (today topFloor - kdTop = 55, below the 70 the page shows)
+  o.top = Math.max(D.stam.kdFloor ?? D.stam.topFloor - D.stam.kdTop, o.top - D.stam.kdTop); o.stam = Math.min(o.stam + (D.kd.countRefill || 0) * D.kd.count, o.top);
   for (const x of s.f) { x.cast = null; x.open = 0; x.hurtT = 0; x.recent = []; x.block = null; x.back = D.backRoom; }
   o.safeT = s.t + D.kd.count + D.kd.safe;
   s.band = 1; s.phase = 'count'; s.phaseT = s.t + D.kd.count;
@@ -92,7 +94,13 @@ function applyInput(s, f, o, inp) {
   }
   if (inp.evade && !f.cast && s.t >= f.evadeT && f.stam >= D.evade.cost && !(s.t < (f.lockT || 0))) { f.stam -= D.evade.cost; f.evadeT = s.t + D.evade.cd; f.evadeAt = s.t; ev(s, 'evade', f.side); }
   if (inp.clinch && f.clinchLeft > 0 && s.band <= 1 && s.phase === 'fight') {
-    f.clinchLeft--; for (const x of s.f) { x.cast = null; x.stam = Math.min(x.top, x.stam + D.clinch.stam); x.block = null; }
+    f.clinchLeft--; f.n.clinch = (f.n.clinch || 0) + 1;
+    // RTMIX4 option clinch.smother: a clinch started after his punch has shown smothers it, not cancels it - it lands at smother x (scored as a late block)
+    const ci = castInfo(s, o); if (D.clinch.smother != null && ci && ci.known) { const id = o.cast.id, p = D.punches[id], dmg = p.dmg * o.p.power * D.clinch.smother;
+      o.cast = null; damage(s, f, p.h, dmg); o.tally += D.tally.late; ev(s, 'smother', f.side, { id, dmg: +dmg.toFixed(1) }); afterHit(s, o, f, p.h, false); if (s.phase !== 'fight') return; }
+    // RTMIX4 option clinch.cost: the clincher pays cost stamina and nobody gets the clinch refill
+    for (const x of s.f) { x.cast = null; if (D.clinch.cost == null) x.stam = Math.min(x.top, x.stam + D.clinch.stam); x.block = null; }
+    if (D.clinch.cost != null) f.stam = Math.max(0, f.stam - D.clinch.cost);
     s.band = 1; s.phase = 'clinch'; s.phaseT = s.t + D.clinch.pause; ev(s, 'clinch', f.side); return;
   }
   if (inp.cast && canCast(s, f, inp.cast) === '') {
@@ -116,12 +124,13 @@ function resolve(s, f, o) {
     // RTMIX3 option block.inTime: the share of the wind-up by which a block must be up to count in time (default: the reveal)
     const late = o.blockSince > c.t0 + (D.block.inTime ?? D.reveal) * c.dur + 1e-9;
     const off = Math.max(0, (late ? D.block.offLate : D.block.off) - D.open.pierce * n); damage(s, o, p.h, base * (1 - off)); o.n.blocked++; if (late) f.tally += D.tally.late;
-    ev(s, 'blocked', o.side, { id: c.id, dmg: +(base * (1 - off)).toFixed(1), spent: n, late, k: c.k }); if (D.tally.dmg) f.tally += D.tally.dmg * base * (1 - off) - (late ? D.tally.late : 0); payBlock(s, o, p.cost); afterHit(s, f, o, p.h, false); return chain();
+    ev(s, 'blocked', o.side, { id: c.id, dmg: +(base * (1 - off)).toFixed(1), spent: n, late, k: c.k }); if (D.tally.dmg) f.tally += D.tally.dmg * base * (1 - off) - (late ? D.tally.late : 0); payBlock(s, o, p.cost); f.blkT = s.t; afterHit(s, f, o, p.h, false); return chain();
   }
   if (D.block.wrong && o.block && o.block !== p.h && blockUp(s, o)) base *= 1 + D.block.wrong;   // RTMIX3 option: a guard at the wrong height leaves the other open
   if (!o.cast && !hurt(s, o) && s.t >= o.brokenT) base *= 1 - D.block.basicPower;    // his own basic guard takes a little off
   damage(s, o, p.h, base); f.tally += D.tally.dmg ? D.tally.dmg * base : D.tally.power; f.n.clean++;   // RTMIX3 option tally.dmg: the judges score a power punch by the damage it did (any tier)
   if (p.h === 'body' && !c.auto) { f.open = 1; f.openT = s.t; }
+  if (p.h === 'body') o.bodyT = s.t;   // RTMIX4: the situation tables (FIGHTERS.habits) read when a body shot last landed on him
   const cut = !!o.cast && s.t < o.cast.t0 + o.cast.dur; if (cut) o.cast = null;   // two punches due on the same tick both land (no corner wins the trade)
   ev(s, 'clean', f.side, { id: c.id, dmg: +base.toFixed(1), spent: n, cut, h: p.h, k: c.k }); afterHit(s, f, o, p.h, !c.auto); chain();
 }
@@ -136,10 +145,15 @@ function autoJab(s, f, o) {
   if (clean) { f.open = Math.min(D.open.max, f.open + 1); f.openT = s.t; f.tally += D.tally.jab; f.n.jabClean++; }
   ev(s, 'jab', f.side, { h, clean }); afterHit(s, f, o, h, false);
 }
+// RTMIX4 options: stance[x].stepX scales his step time (fighter feet too); range.contest: a step OUT spends room only when the other man
+// wants it closer AND steps at least as fast (he is pressed); press.stepOpen: a step IN while the other man has a straight ready gives him +1 opening
+const stepOf = f => D.step * (D.stance[f.stance].stepX ?? 1) * (f.p.feet ?? 1);
 function move(s, f, o) {
-  if (s.t < f.stepT || f.cast || hurt(s, f)) return; f.stepT = s.t + D.step;
+  if (s.t < f.stepT || f.cast || hurt(s, f)) return; f.stepT = s.t + stepOf(f);
   const want = D.stance[f.stance].band;
-  if (s.band > want) { s.band--; f.back = Math.min(D.backRoom, f.back + 0.5); }
+  if (s.band > want) { s.band--; f.back = Math.min(D.backRoom, f.back + 0.5);
+    if (D.press?.stepOpen && (canCast(s, o, 'cross') === '' || canCast(s, o, 'bcross') === '')) { o.open = Math.min(D.open.max, o.open + D.press.stepOpen); o.openT = s.t; } }
+  else if (s.band < want && D.range?.contest && !(D.stance[o.stance].band < s.band && stepOf(o) <= stepOf(f))) { s.band++; f.backT = s.t; }
   else if (s.band < want && f.back > 0) { s.band++; f.back -= 0.5; f.backT = s.t; }
   else if (s.t - f.backT > D.backGain) { f.back = Math.min(D.backRoom, f.back + 0.5); f.backT = s.t; }
 }
@@ -157,7 +171,9 @@ function endRound(s) {
   const [a, b] = s.f; let A = a.tally >= b.tally ? 10 : 9, B = b.tally >= a.tally ? 10 : 9; A = Math.max(7, A - a.kdR); B = Math.max(7, B - b.kdR);
   s.cards.push([A, B, a.tally, b.tally]); a.card += A; b.card += B; ev(s, 'bell', -1, { round: s.round, card: [A, B] });
   for (const x of s.f) { x.tally = 0; x.kdR = 0; }
-  if (s.round >= D.rounds) { const w = a.card !== b.card ? (a.card > b.card ? 0 : 1) : (a.pressTime >= b.pressTime ? 0 : 1); s.over = { winner: w, how: a.card === b.card ? 'a split card' : 'points' }; s.phase = 'over'; return; }
+  if (s.round >= D.rounds) { const lv = D.card?.level, lr = s.cards[s.cards.length - 1];   // RTMIX4 option card.level: 'draw' (winner -1) | 'last' (the last round's better man) | today: Press time
+    const w = a.card !== b.card ? (a.card > b.card ? 0 : 1) : lv === 'draw' ? -1 : lv === 'last' && lr[2] !== lr[3] ? (lr[2] > lr[3] ? 0 : 1) : lv === 'last' ? -1 : (a.pressTime >= b.pressTime ? 0 : 1);
+    s.over = { winner: w, how: a.card === b.card ? (w < 0 ? 'a draw' : 'a split card') : 'points' }; s.phase = 'over'; return; }
   for (const x of s.f) { x.top = Math.min(D.stam.max, x.top + D.stam.breakTop); x.stam = Math.min(x.top, x.stam + D.stam.breakStam); x.cast = null; x.block = null; x.open = 0; x.hurtT = 0; x.recent = []; x.back = D.backRoom; x.clinchLeft = D.clinch.perRound; }
   s.band = 1; s.phase = 'break'; s.phaseT = s.t + D.breakLen;
 }

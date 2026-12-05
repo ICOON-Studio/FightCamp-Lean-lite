@@ -1,12 +1,12 @@
 // RTMIX1 page: greybox figures on a canvas, the skill bar, the wind-up box. Rules live in rt_rules.mjs (never here).
 import { D, FIGHTERS } from './rt_data.mjs';
 import { newGame, step, canCast, castInfo, hurt, comboNext } from './rt_rules.mjs';
-import { makeBot } from './rt_bots.mjs';
+import { makeBot, PAGE } from './rt_bots.mjs';
 import { holoFig } from '../f4_holo.js';   // OUR HOLO shows head and body damage (owner S599: "like the holos instead of bars")
 const $ = id => document.getElementById(id), q = new URLSearchParams(location.search);
 const BANDS = ['CLOSE', 'MID', 'LONG'];
 const DEF = [{ id: 'bh', key: 'Q', name: 'Block high' }, { id: 'bl', key: 'E', name: 'Block low' }, { id: 'ev', key: 'R', name: 'Evade', cost: D.evade.cost },
-  { id: 'ft', key: 'F', name: 'Feint', cost: D.feint.cost }, { id: 'cl', key: 'C', name: 'Clinch' }];
+  { id: 'ft', key: 'F', name: 'Feint', cost: D.feint.cost }, { id: 'cl', key: 'C', name: 'Clinch', cost: D.clinch.cost }];
 const STA = [{ id: 'press', key: 'Z', name: 'Press' }, { id: 'hold', key: 'X', name: 'Hold' }, { id: 'box', key: 'V', name: 'Box' }];
 const ABOUT = { boxer: 'Stays long. Quick straight punches.', slugger: 'Walks you down. Overhand and hooks, slow hands.', counter: 'Holds the middle. Cross and hooks.' };
 let S = null, bot = null, auto = null, paused = false, acc = 0, last = 0, once = {}, held = null, hover = null, gap = 0, callT = 0, queue = null;   // queue: a punch key pressed a moment early (during his own wind-up) is kept for 1.2 s, so a combo can be typed ahead
@@ -56,7 +56,7 @@ addEventListener('keyup', e => { const k = e.key.toLowerCase(); if (KEYS[k]) pre
 
 function start(b) {
   const a = q.get('a') || (b === 'boxer' ? 'counter' : 'boxer');
-  S = newGame(+(q.get('seed') || (Date.now() % 100000)), a, b); bot = makeBot('reader', { seed: S.seed + 1, react: 0.5 });
+  S = newGame(+(q.get('seed') || (Date.now() % 100000)), a, b); bot = makeBot('reader', { seed: S.seed + 1, ...PAGE });
   auto = q.get('auto') ? makeBot('reader', { seed: S.seed + 2 }) : null; paused = false; acc = 0; once = {}; held = null; anim = null; ex[0] = ex[1] = null; $('actL').innerHTML = $('actR').innerHTML = ''; $('menu').style.display = 'none';
   $('n0').textContent = S.f[0].name; $('n1').textContent = S.f[1].name; $('s1').textContent = ABOUT[b].toUpperCase();
 }
@@ -87,6 +87,7 @@ function onEv(e) {
   else if (e.type === 'hurt') call(e.who === 1 ? 'HE IS HURT' : 'YOU ARE HURT');
   else if (e.type === 'knockdown') { call(e.who === 1 ? 'HE IS DOWN' : 'YOU ARE DOWN'); close(0); close(1); }
   else if (e.type === 'guardbreak') call(e.who === 1 ? 'HIS GUARD BROKE' : 'YOUR GUARD BROKE');
+  else if (e.type === 'smother' && ex[1 - e.who]) { const r = answer(1 - e.who); setC(r, 'cl', 'Smothered  -' + Math.round((1 - D.clinch.smother) * 100) + '%'); res(r, '-' + Math.round(e.dmg), 'd'); }
   else if (e.type === 'clinch') { call('CLINCH'); close(0); close(1); }
   else if (e.type === 'bell') call('ROUND ' + e.round + ':  ' + e.card[0] + ' - ' + e.card[1]);
   else if (e.type === 'stance' && e.who === 0) call(STA.find(o => o.id === e.stance).name.toUpperCase() + ': HE WALKS TO ' + BANDS[D.stance[e.stance].band]);
@@ -140,10 +141,10 @@ function hud(now) {
 function tip() {
   const T = $('tip'); if (!hover || !S) { T.style.display = 'none'; return; } const p = D.punches[hover], [r, x] = reason(hover); let h = '';
   if (p) h = `<h4>${p.name}</h4><p><span class="d">${p.dmg} ${p.h}</span> &nbsp; <span class="g">${p.cost} stamina</span> &nbsp; ${(p.wind / SPEED).toFixed(1)} s wind-up<br>${p.bands.map(b => BANDS[b]).join(' / ')}${p.cd ? ' &nbsp; waits ' + Math.round(p.cd / SPEED) + ' s' : ''}<br>each opening: +${D.open.dmg * 100}% and through ${D.open.pierce * 100}% of a block<br><span style="color:#e0b23c">combo:</span> right after another punch lands, ${(p.wind * D.combo.wind / SPEED).toFixed(1)} s wind-up, ${Math.round(p.cost * D.combo.cost)} stamina</p>`;
-  else if (hover === 'bh' || hover === 'bl') h = `<h4>${hover === 'bh' ? 'Block high' : 'Block low'} (hold)</h4><p>raised before his punch shows what it is: <span class="g">-${D.block.off * 100}%</span> &nbsp; after: <span class="g">-${D.block.offLate * 100}%</span><br>you pay <span class="d">${D.block.pay * 100}%</span> of his punch in stamina; refill halved<br>at 0 stamina the guard breaks</p>`;
+  else if (hover === 'bh' || hover === 'bl') h = `<h4>${hover === 'bh' ? 'Block high' : 'Block low'} (hold)</h4><p>up before his punch shows what it is: <span class="g">-${D.block.off * 100}%</span>, he scores nothing &nbsp; after: <span class="g">-${D.block.offLate * 100}%</span>, he scores a quarter point<br>at the wrong height when it shows: the guard is stuck ${D.block.wrongLock} s and the punch lands <span class="d">${Math.round(D.block.wrong * 100)}% harder</span>; switching height takes ${D.block.switch} s<br>you pay <span class="d">${D.block.pay * 100}%</span> of his punch in stamina; refill halved while held, except while his punch is coming<br>at 0 stamina the guard breaks</p>`;
   else if (hover === 'ev') h = `<h4>Evade</h4><p><span class="g">${D.evade.cost} stamina</span> &nbsp; ${Math.round(D.evade.cd / SPEED)} s wait<br>press inside the green end of his bar: he misses, +1 opening, your next punch has no wait<br>too early: wasted</p>`;
-  else if (hover === 'ft') h = `<h4>Feint</h4><p><span class="g">${D.feint.cost} stamina</span> &nbsp; ${(D.feint.cd / SPEED).toFixed(1)} s wait<br>cancels your own wind-up (half its stamina back)<br>if he had already blocked or evaded: +1 opening</p>`;
-  else if (hover === 'cl') h = `<h4>Clinch</h4><p>both +${D.clinch.stam} stamina, ${D.clinch.pause} s, back to MID<br>${D.clinch.perRound} a round</p>`;
+  else if (hover === 'ft') h = `<h4>Feint</h4><p><span class="g">${D.feint.cost} stamina</span> &nbsp; ${(D.feint.cd / SPEED).toFixed(1)} s wait<br>cancels your own wind-up before ${Math.round(D.feint.until * 100)}% of it, half its stamina back<br>if his guard was up or he had evaded: all of it back, his guard opens and is locked for ${D.feint.lock} s, +1 opening</p>`;
+  else if (hover === 'cl') h = `<h4>Clinch</h4><p><span class="g">${D.clinch.cost} stamina</span> &nbsp; ${D.clinch.pause} s, back to MID<br>before his punch shows what it is: both wind-ups are cancelled<br>after: his punch still lands at <span class="d">${Math.round(D.clinch.smother * 100)}%</span> and scores him a quarter point<br>${D.clinch.perRound} a round, CLOSE or MID only</p>`;
   else { const s = D.stance[hover]; h = `<h4>${STA.find(o => o.id === hover).name}</h4><p>he walks to ${BANDS[s.band]} &nbsp; a jab every ${(s.jab / SPEED).toFixed(1)} s<br>stamina refill ${s.refill >= 0 ? '+' : ''}${s.refill} a second${hover === 'box' ? '<br>backing up with a block held <span class="d">drains ' + D.stam.boxBlockDrain + '</span> a second' : ''}</p>`; }
   const why = { stamina: 'not enough stamina', busy: 'he is punching', stopped: '' }[r] || (typeof x === 'string' ? x : r === 'wait' || r === 'cooldown' ? 'ready in ' + (x / SPEED).toFixed(1) + ' s' : '');
   T.innerHTML = h + (r && why ? `<small>${why}</small>` : ''); T.style.display = 'block';

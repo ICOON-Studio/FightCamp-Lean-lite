@@ -1,0 +1,29 @@
+SET tune=clinch.smother!:0.5,clinch.cost!:6,stance.press.refill:-2,block.offLate:0.34,tally.late:0.35,block.wrongLock:0.9,card.level!:draw,stam.kdFloor!:70,kd.heal!:0,kd.countRefill!:8,hp.head:300 bot={"habits":true} n=360
+  {"row":"reader v page (info)","n":360,"win":11.7,"stopped":4.2,"len":230,"clinches":0.9,"kdPerStop":3,"cells":{"Silk v Iron":40.8,"Silk v Ghost":22.5,"Iron v Silk":0,"Iron v Ghost":0,"Ghost v Silk":0,"Ghost v Iron":6.7}}
+SET PASS reader v page (info): 11.7 (bar 0-100)
+  {"row":"forced Hold v page","n":360,"win":71.5,"stopped":27.8,"len":230,"clinches":2.2,"kdPerStop":3.05,"cells":{"Silk v Iron":82.5,"Silk v Ghost":55,"Iron v Silk":70,"Iron v Ghost":36.7,"Ghost v Silk":88.3,"Ghost v Iron":96.7}}
+SET FAIL forced Hold v page: 71.5 (bar 42-58)
+  {"row":"clinch on every seen heavy (13+) punch v page","n":360,"win":45.1,"stopped":46.7,"len":226,"clinches":3.1,"kdPerStop":3.12,"cells":{"Silk v Iron":39.2,"Silk v Ghost":20,"Iron v Silk":61.7,"Iron v Ghost":27.5,"Ghost v Silk":75.8,"Ghost v Iron":46.7}}
+SET FAIL clinch on every seen heavy (13+) punch v page: 45.1 (bar 50-56)
+  {"row":"situation reader v never guesses","n":360,"win":61,"stopped":15,"len":227,"clinches":0,"kdPerStop":3.02,"cells":{"Silk v Iron":97.5,"Silk v Ghost":85.8,"Iron v Silk":10,"Iron v Ghost":41.7,"Ghost v Silk":33.3,"Ghost v Iron":97.5}}
+SET PASS situation reader v never guesses: 61 (bar 60-100)
+  {"row":"oracle 0.6 v never guesses","n":360,"win":50.6,"stopped":13.9,"len":228,"clinches":0,"kdPerStop":3,"cells":{"Silk v Iron":93.3,"Silk v Ghost":48.3,"Iron v Silk":10,"Iron v Ghost":38.3,"Ghost v Silk":20,"Ghost v Iron":93.3}}
+SET PASS oracle 0.6 v never guesses: 50.6 (bar 0-100)
+  {"row":"habit reader v never guesses","n":360,"win":60,"stopped":15.3,"len":227,"clinches":0,"kdPerStop":3.02,"cells":{"Silk v Iron":97.5,"Silk v Ghost":75.8,"Iron v Silk":10.8,"Iron v Ghost":41.7,"Ghost v Silk":35,"Ghost v Iron":99.2}}
+SET PASS habit reader v never guesses: 60 (bar 0-100)
+  {"row":"forced Press v page","n":360,"win":42.9,"stopped":0,"len":232,"clinches":2.1,"kdPerStop":0,"cells":{"Silk v Iron":39.2,"Silk v Ghost":21.7,"Iron v Silk":43.3,"Iron v Ghost":10,"Ghost v Silk":56.7,"Ghost v Iron":86.7}}
+SET PASS forced Press v page: 42.9 (bar 42-58)
+  {"row":"forced Box v page","n":360,"win":35,"stopped":69.4,"len":217,"clinches":0.9,"kdPerStop":3.05,"cells":{"Silk v Iron":25.8,"Silk v Ghost":18.3,"Iron v Silk":51.7,"Iron v Ghost":10,"Ghost v Silk":66.7,"Ghost v Iron":37.5}}
+SET FAIL forced Box v page: 35 (bar 42-58)
+  {"row":"forced Press, plain reader v page (info)","n":360,"win":3.3,"stopped":0,"len":230,"clinches":1,"kdPerStop":0,"cells":{"Silk v Iron":16.7,"Silk v Ghost":1.7,"Iron v Silk":0,"Iron v Ghost":0,"Ghost v Silk":0,"Ghost v Iron":1.7}}
+SET PASS forced Press, plain reader v page (info): 3.3 (bar 0-100)
+  {"row":"oracle 0.7 v never guesses","n":360,"win":66.5,"stopped":14.7,"len":227,"clinches":0,"kdPerStop":3,"cells":{"Silk v Iron":96.7,"Silk v Ghost":80,"Iron v Silk":21.7,"Iron v Ghost":55,"Ghost v Silk":47.5,"Ghost v Iron":98.3}}
+SET FAIL oracle 0.7 v never guesses: 66.5 (bar 60-65)
+  {"row":"oracle 0.5 v never guesses","n":360,"win":38.9,"stopped":11.4,"len":228,"clinches":0,"kdPerStop":3,"cells":{"Silk v Iron":80,"Silk v Ghost":14.2,"Iron v Silk":11.7,"Iron v Ghost":31.7,"Ghost v Silk":11.7,"Ghost v Iron":84.2}}
+SET PASS oracle 0.5 v never guesses: 38.9 (bar 0-100)
+  {"row":"reader v reader (early endings)","n":360,"win":53.3,"stopped":0,"len":228,"clinches":0,"kdPerStop":0,"cells":{"Silk v Iron":97.5,"Silk v Ghost":90.8,"Iron v Silk":10,"Iron v Ghost":42.5,"Ghost v Silk":10,"Ghost v Iron":69.2}}
+SET PASS reader v reader (early endings): 53.3 (bar 42-58)
+SET FAIL reader v reader (early endings) stopped: 0 (bar 8-25)
+  in-time share by round [38.2,33.3,33.7] (reader v reader, n=180, len 228.2 s)
+RTMIX4 SET fails=5 [forced Hold v page 71.5; clinch on every seen heavy (13+) punch v page 45.1; forced Box v page 35; oracle 0.7 v never guesses 66.5; reader v reader (early endings) stopped 0]
+RTMIX4 SET DONE
