@@ -1,6 +1,12 @@
-# S601 handover (written 2026-12-05 ~12:55 by S600, Fable 5.2). REWRITE this file at the next handover - never append.
+# S601 handover (written 2026-12-05 ~14:55 by S601, Fable 5.2; the S600 page with one S601 block). REWRITE this file at the next handover - never append.
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this page. Digest: ops/research/S600_DIGEST.md.
 Older blocks: ops/research/HANDOVERS_S586_S597.md.
+
+## S601 SO FAR (digest ops/research/S601_DIGEST.md)
+- CONTEXT: the window is 400k on Fable (1M = Opus 1M, his pick in the model menu). Connectors Higgsfield / Figma / Miro / Whimsical
+  are OFF for his account: turn Higgsfield on per task (set_session_connector_enabled, works from the next turn).
+- ops/research/TASK_DEFENCE6.md is written (contract OK). Launch order as seats free: RESOLVE3C, PROGRESS5, DEFENCE6.
+- MOVEPUNCH1, KICKBAL1, KICKUI1 still running at 14:50. Nightly 12-05: nothing new.
 
 ## METHOD (quote in the first message)
 - OVERHAND (S600): THE SHAPE COMES FROM A REAL OVERHAND AND THE ELBOW IS KEYED, NOT A RULER OF MINE. Rounds 1 and 2 passed rulers I

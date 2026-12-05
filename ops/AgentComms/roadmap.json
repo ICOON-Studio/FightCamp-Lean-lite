@@ -3,14 +3,14 @@
  "updated": "2026-12-04",
  "author": "claude S294",
  "now": {
-  "id": "S600",
+  "id": "S601",
   "owner": "claude",
-  "updated": "2026-12-05T14:00+02:00",
-  "summary": "S600: his marks on the overhand (\"the elbow needs to extend to the outside not like your angle\") -> a new method (the elbow is keyed, poses to his eye first) and round 3 as THREE POSES on the board (Q-393), nothing installed. Cup round 1 read: three shared faults -> LOCK1A briefed. The mix: two critic briefs, Kalli asked. The seats were full all session (kicks 3, defence 5, upgrades 4) beside his game.",
-  "last_working_commit": "92c4cf428",
+  "updated": "2026-12-05T14:55+02:00",
+  "summary": "S601: his ask on the context window (400k on Fable; four unused connectors off, memory index cut). Nightly read: nothing new. DEFENCE6 briefed. Arena mirror tool repaired. Three workers still running (MOVEPUNCH1, KICKBAL1, KICKUI1).",
+  "last_working_commit": "3bc037e3a",
   "verified_playable": "Builds/FightCamp.exe (pck route): fight4_screen_test from the shipped pack failures=0, 23 exchanges, 3 rounds. fight4.html v0.596.2: fight4_check 122, page ring test 79 checks 0 errors.",
-  "incomplete_blocked": "Running: KICKFIGHT3, DEFENCE5, PROGRESS4 (console workers of the S599 session, alive), Kalli on the mix. Briefed, not launched (seat cap, PC RED beside his game): WALK5, NIGHTRED598, RTMIX_CRIT_A, LOCK1A, CARDFACE6, RESOLVE2. The ground pictures: import + three tests on main.",
-  "next_action": "Collect MOVEPUNCH1 (open every sheet, poses to him), KICKBAL1 and KICKUI1 when they land; launch the critic RESOLVE3C on the first free seat; cup round 2 on the merged clinch rules.",
+  "incomplete_blocked": "Running: MOVEPUNCH1, KICKBAL1, KICKUI1 (console workers, alive at 14:50). Briefed, not launched (three PC seats full): RESOLVE3C, PROGRESS5, DEFENCE6.",
+  "next_action": "Collect MOVEPUNCH1 (open every sheet, poses to him), KICKBAL1 and KICKUI1 when they land; launch RESOLVE3C, then PROGRESS5, then DEFENCE6 as seats free; cup round 2 on the merged clinch rules.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
    "His eye on the overhand round 3 poses (Q-S294-393)",
@@ -2704,6 +2704,13 @@
    "model": "Fable 5.2",
    "digest": "ops/research/S600_DIGEST.md",
    "what": "His marks on the overhand -> the elbow keyed, round 3 as three poses on the board (Q-393), nothing installed. Cup round 1 read -> LOCK1A briefed. Mix critic briefs (Kalli asked). CARDFACE6 briefed. Seats full all session beside his game."
+  },
+  {
+   "id": "S601",
+   "date": "2026-12-05",
+   "model": "Fable 5.2",
+   "digest": "ops/research/S601_DIGEST.md",
+   "what": "Context window ask: four unused connectors off, memory index cut. Nightly read (nothing new). DEFENCE6 briefed. Arena mirror tool repaired. Three workers still running."
   }
  ],
  "blocked_on_operator": [],
@@ -5883,7 +5890,9 @@
    "MOVEPUNCH": "Match the reference video, step 2: the man hit moves before contact, punches use the whole body (then 3 camera mock-ups, then the knockout)",
    "IRONREAD1": "Ironbound: its rules files are open now - read how it builds card synergies and set them beside our eight ideas",
    "MOVEPUNCH1": "The man who gets hit, matched to real film: he moves before the punch lands, jab and right hand at film size, a real uppercut reaction (proof for your eye, nothing in the game yet)",
-   "RESOLVE3C": "A fresh critic on the beat screen after round 3 (clarity + depth, the list to 10, a drawn 10/10)"
+   "RESOLVE3C": "A fresh critic on the beat screen after round 3 (clarity + depth, the list to 10, a drawn 10/10)",
+   "CARDBATTLER1": "Research you asked for: the top card battlers' rules and synergies, every martial art as a deck, fighters shaped by where they come from",
+   "ARTSSCOPE1": "One page from that research: what to take, the arts as decks, the progression, origins - for your pick"
   },
   "working_now": [
    {
@@ -5922,6 +5931,12 @@
     "who": "claude-console",
     "started": "2026-12-05T13:55+02:00",
     "run": "KICKUI1"
+   },
+   {
+    "title": "Research you asked for: the top card battlers' rules and synergies, every martial art as a deck, fighters shaped by where they come from",
+    "who": "john, kalli, dola, maria",
+    "started": "2026-12-05T15:20+02:00",
+    "run": "CARDBATTLER1"
    }
   ],
   "next": [
@@ -5930,6 +5945,12 @@
     "who": "claude-console",
     "title": "A fresh critic on the beat screen after round 3 (clarity + depth, the list to 10, a drawn 10/10)",
     "after": "a free seat (MOVEPUNCH1 or KICKBAL1 lands)"
+   },
+   {
+    "id": "ARTSSCOPE1",
+    "who": "Claude",
+    "title": "One page from that research: what to take, the arts as decks, the progression, origins - for your pick",
+    "after": "the seats answer CARDBATTLER1"
    },
    {
     "id": "LOCK1",
@@ -6668,7 +6689,9 @@
    "GYM4-PACING": "career",
    "GYM4D": "career",
    "OPSBOARD1": "build",
-   "OVERHAND3": "animation"
+   "OVERHAND3": "animation",
+   "CARDBATTLER1": "design",
+   "ARTSSCOPE1": "design"
   },
   "parts": {
    "punch": {
@@ -7103,7 +7126,16 @@
      "who": "agent"
     }
    ],
-   "done_session": [],
+   "done_session": [
+    {
+     "text": "Context: 4 connectors off",
+     "who": "claude"
+    },
+    {
+     "text": "Defence 6 briefed",
+     "who": "claude"
+    }
+   ],
    "now": [
     {
      "text": "CUP598: five players rate it",
@@ -7860,8 +7892,8 @@
  },
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
- "last_working_commit": "c22983254",
- "next_action": "FIRST (S594): collect ANSWERPICS1 (it owns fight4.html + version.js), MMACRIT1-B, RUNDESIGN2. THEN on fight4.html in one pass: FIGHT4CLEAR1 (ops/research/FIGHT4CLEAR1_S593.md - speed pips, punches not thrown, the trade as one beat, the lead cause, no 'answer' word, the press cause) + FX1 wiring (fx.js) + turn ON feint:1,feintOpen:2,feintCap:1 and clinchLead:0,clinchNoBack:2,clinchBack:3,clinchHead:4,holdWarn:3 (docs/FEINT1_RESULT.md), with a Feint card and the referee's warning as effects; then two fresh critics on feint + clinch. Card art: lead hook / uppercut / overhand need our animation's pose (lead hook arm ~140 deg, uppercut leans back) - not another repaint.",
+ "last_working_commit": "3bc037e3a",
+ "next_action": "Collect MOVEPUNCH1 (open every sheet, poses to him), KICKBAL1 and KICKUI1 when they land; launch RESOLVE3C, then PROGRESS5, then DEFENCE6 as seats free; cup round 2 on the merged clinch rules.",
  "next_acceptance": "The card pictures as he likes them and on the page; the pack's slips and blocks in play; both design maps at 8 / 8 from two fresh critics or revised.",
  "superseded_archive": [
   {

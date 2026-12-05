@@ -8,9 +8,9 @@ Updated 2026-12-04 by claude S294.
 
 ## Now
 
-**S600 — ?** *(claude)*
+**S601 — ?** *(claude)*
 
-S600: his marks on the overhand ("the elbow needs to extend to the outside not like your angle") -> a new method (the elbow is keyed, poses to his eye first) and round 3 as THREE POSES on the board (Q-393), nothing installed. Cup round 1 read: three shared faults -> LOCK1A briefed. The mix: two critic briefs, Kalli asked. The seats were full all session (kicks 3, defence 5, upgrades 4) beside his game.
+S601: his ask on the context window (400k on Fable; four unused connectors off, memory index cut). Nightly read: nothing new. DEFENCE6 briefed. Arena mirror tool repaired. Three workers still running (MOVEPUNCH1, KICKBAL1, KICKUI1).
 
 ## Next
 
@@ -490,3 +490,4 @@ LATER IN S500 (main 20f803461, after his two notes on the fight): (a) his "can y
 |  |  | **S598**  |  |  | *none yet* |  |
 |  |  | **S599**  |  |  | *none yet* |  |
 |  |  | **S600**  |  |  | *none yet* |  |
+|  |  | **S601**  |  |  | *none yet* |  |
