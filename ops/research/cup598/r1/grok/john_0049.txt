@@ -1,16 +1,16 @@
-Bout b2: John ze00 v Tempo. Round 2 of 3, exchange 1 of 10. The judges: 9-10.
-Range: Mid. Tempo has the lead.
-You - John ze00: head 97/122, body 53/65, stamina 28/28, guard 6/6.
-Him - Tempo: head 86/122, body 65/65, stamina 17/28, guard 6/6.
+Bout b2: John d6n0 v Tempo. Round 2 of 3, exchange 1 of 10. The judges: 9-10.
+Range: Mid. John d6n0 has the lead.
+You - John d6n0: head 103/122, body 51/65, stamina 29/31, guard 6/6.
+Him - Tempo: head 90/122, body 65/65, stamina 17/28, guard 6/6.
 YOUR MOVE (corner): pick one of the 3 actions.
 What just happened: Tempo's corner: his legs, +4 stamina
 Think about now:
-- Between rounds your corner fixes ONE thing. Your lowest now: head at 80%. Fix what he is aiming at, or what you will need next round.
-- Stamina: you 28/28, him 17/28 - every card costs stamina; the judges have it 9-10 against you.
-Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
-Your own notes so far this bout (newest last): He crit my body, but my head is healthy and he's down to 6 stamina. Firing back a left hook scores 8 and could take the lead. | He keeps leading with body hooks into body follow-ups, and block low stops this one 88%. My body is at 53, so I need to protect it. | It's a lone jab, worth only 3 damage, and he's at 1 stamina. Trading a left hook scores 8 to swing the round.
+- Between rounds your corner fixes ONE thing. Your lowest now: body at 78%. Fix what he is aiming at, or what you will need next round.
+- Stamina: you 29/31, him 17/28 - every card costs stamina; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): He's empty at 1 stamina and I have 27. The body cross opener adds crit to the check hook and cross behind it, three solid shots to win the round. | He's at zero stamina and I have 21 to spend. The check hook is my biggest press at 39% crit, and more head damage puts the round in my column. | It's the last exchange and he's empty. The body cross raises the check hook's crit to 29%, and the check hook is my hardest shot at Mid.
 YOUR MOVES:
-1) Corner: legs [cost 0] - +0 stamina
+1) Corner: legs [cost 0] - +2 stamina
 2) Corner: body [cost 0] - +5 body, and +1 stamina an exchange for 5 exchanges
 3) Corner: head [cost 0] - +5 head
 Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

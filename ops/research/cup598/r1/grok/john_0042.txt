@@ -1,21 +1,27 @@
-Bout b2: John ze00 v Tempo. Round 1 of 3, exchange 5 of 10. The judges: 0-0.
-Range: Close. Tempo has the lead.
-You - John ze00: head 110/122, body 65/65, stamina 25/28, guard 5/6.
-Him - Tempo: head 117/122, body 65/65, stamina 8/28, guard 6/6.
-Tempo leads: you see his Jab and 2 more card(s) face down.
-YOUR MOVE (react): pick one of the 7 actions.
-What just happened: Tempo leads: Left Body Hook and 2 more / John ze00 answers: Clinch / John ze00 ties him up (rolled 52 under 80%): the referee breaks them at Mid / Tempo has the lead (he keeps it)
+Bout b2: John d6n0 v Tempo. Round 1 of 3, exchange 7 of 10. The judges: 0-0.
+Range: Mid. Tempo has the lead.
+You - John d6n0: head 103/122, body 51/65, stamina 29/31, guard 6/6, ON THE ROPES.
+Him - Tempo: head 122/122, body 65/65, stamina 2/28, guard 6/6.
+Tempo leads: you see his a HEAD punch.
+YOUR MOVE (answer): pick one of the 12 actions.
+What just happened: Tempo steps in - Close / Tempo leads: a BODY punch and 2 more / John d6n0 steps back (rolled 48 under 67%) - Mid / Tempo's Body Jab: CRIT (rolled 18 under crit 29% (+5 Body Jab, +6 Timing, -2 his Chin, +10 at full reach, +10 the ropes) - 3 to the body) / John d6n0 fires back / John d6n0's Check Hook: MISS (rolled 96 over 70%) / Tempo's Right Hook: FALLS SHORT / Tempo's Jab: MISS (rolled 70 over 69%) / Tempo has the lead (the critical hit)
 Think about now:
-- A window is open: something just went wrong for one man. Options: Counter: Left Hook, Counter: Right Hook, Counter: Cross, Counter: Left Body Hook, Counter: Jab, Counter: Body Jab, Stay. Best punch: Counter: Jab (hit 71%, crit 32%).
-- Stamina: you 25/28, him 8/28 - every card costs stamina; the judges have it 0-0.
-Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
-Your own notes so far this bout (newest last): He's leading with hooks to the head, and block high stops this right hook 88% for one stamina. It's cheap and safe while I read what follows. | My guard is down to 3 and blocks are breaking it. Clinching holds 80% and stops all three cards, while he's tired at 9 stamina. | A jab is a straight, so a slip stops it 54% and a successful slip opens a counter. He's tired at 9 stamina, so I want the lead back.
+- Tempo leads with a a HEAD punch, one card only. The first punch is all you see: answer it, and the rest comes after.
+- Tempo has thrown: Right Hook 4, Left Hook 3, Cross 2, Jab 2, Left Body Hook 1, Body Jab 1 - what usually follows his a HEAD punch?
+- Stamina: you 29/31, him 2/28 - every card costs stamina; HE is tired: push now; you are on the ropes: circle off before stepping back; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): He's hook-heavy, and his hooks fell short at Mid last time. Stepping back works 67% and beats a high block against the body hook he slips in. | He's at 5 stamina and leans on hooks, and his hooks keep falling short at Mid. Stepping back has worked twice now and leaves only his jabs able to reach me. | He's nearly empty at 4 stamina and I'm at 30, so I can afford to fire back. The check hook hits hardest and has the best crit chance, and the judges are level, 
 YOUR MOVES:
-1) Counter: Left Hook [cost 2] - hit 67%, crit 42%, damage 8 (crit 15)
-2) Counter: Right Hook [cost 2] - hit 67%, crit 42%, damage 8 (crit 15)
-3) Counter: Cross [cost 2] - hit 61%, crit 37%, damage 6 (crit 11)
-4) Counter: Left Body Hook [cost 2] - hit 69%, crit 42%, damage 6 (crit 11)
-5) Counter: Jab [cost 1] - hit 71%, crit 32%, damage 3 (crit 5)
-6) Counter: Body Jab [cost 1] - hit 71%, crit 32%, damage 2 (crit 3)
-7) Stay [cost 0]
+1) Take it [cost 0] - against a HEAD punch (his 2 fitting cards): stops it 0% on average; it hits 64%, crit 32%
+2) Block high [cost 1] - against a HEAD punch (his 2 fitting cards): stops it 88% on average; it hits 64%, crit 32%
+3) Block low [cost 1] - against a HEAD punch (his 2 fitting cards): stops it 0% on average; it hits 64%, crit 32%
+4) Slip [cost 1] - against a HEAD punch (his 2 fitting cards): stops it 54% on average; it hits 64%, crit 32%
+5) Roll [cost 1] - against a HEAD punch (his 2 fitting cards): stops it 0% on average; it hits 64%, crit 42%
+6) Trade: Jab [cost 1] - your Jab: hit 84%, crit 9%, damage 3 (crit 5); his punches meet no defence
+7) Trade: Body Jab [cost 1] - your Body Jab: hit 84%, crit 9%, damage 2 (crit 3); his punches meet no defence
+8) Trade: Cross [cost 2] - your Cross: hit 74%, crit 14%, damage 5 (crit 9); his punches meet no defence
+9) Trade: Stiff Jab [cost 1] - your Stiff Jab: hit 80%, crit 9%, damage 3 (crit 5); his punches meet no defence
+10) Trade: Check Hook [cost 2] - your Check Hook: hit 70%, crit 19%, damage 6 (crit 11); his punches meet no defence
+11) Trade: Body Cross [cost 2] - your Body Cross: hit 74%, crit 14%, damage 4 (crit 7); his punches meet no defence
+12) Clinch [cost 2] - holds 60%: no punch lands
 Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

@@ -1,0 +1,213 @@
+john = John d6m0 (press) v HOUSE BOT = Tempo (counter)
+#0 Tempo steps in - Close
+#1 Tempo leads: a BODY punch and 3 more
+      [john chose Clinch] Four cards are coming, and a low block stops only the first. My first clinch of the round holds 80% with no warning, so it stops the whole combination.
+#2 John d6m0 answers: Clinch
+#3 John d6m0 ties him up (rolled 15 under 80%): the referee breaks them at Mid
+#4 Tempo has the lead (he keeps it)
+#5 Tempo steps in - Close
+#6 Tempo leads: a HEAD punch and 3 more
+      [john chose Block high] Slip and roll are only 27% without knowing the punch. A high block stops the head punch 88%, and I save my second clinch for later this round.
+#7 John d6m0 answers: Block high
+#8 Tempo's Left Hook: BLOCKED (his block 88%: rolled 74)
+#9 Tempo's Left Body Hook was a FEINT: John d6m0 did not bite
+      [john chose Counter: Body Jab] The body jab counter carries a 51% crit chance, and a crit takes the lead. The body shot also adds crit to my next punch.
+#10 John d6m0 counters
+#11 John d6m0's Body Jab: CRIT (rolled 29 under crit 51% (+5 Body Jab, +3 Timing, -2 his Chin, +15 counter, +30 body work) - 5 to the body - it takes 3 stamina)
+#12 John d6m0 has the lead (the critical hit)
+      [john chose Left Body Hook, Uppercut, Left Hook] The body hook opens with 46% crit and adds crit to the uppercut behind it. He has 21 stamina against my 27, and his body is already down to 60.
+#13 John d6m0 leads: a BODY punch and 2 more
+#14 Tempo answers: Roll
+#15 John d6m0's Left Body Hook: SLIPPED (his roll 58%: rolled 49)
+#16 Tempo counters
+#17 Tempo's Right Hook: MISS (rolled 81 over 76%)
+#18 Tempo has the lead (made him miss and countered)
+#19 Tempo leads: a HEAD punch and 2 more
+      [john chose Block high] His head punches so far have all been hooks. A high block stops 88% and last time opened a counter, while slip and roll are only 27% blind.
+#20 John d6m0 answers: Block high
+#21 Tempo's Jab: BLOCKED (his block 88%: rolled 86)
+#22 Tempo's Cross: HIT (his block 88%: rolled 97, it comes through; rolled 15 under 70% - 6 to the head)
+#23 Tempo's Right Hook: BLOCKED (his block 88%: rolled 66)
+#24 Tempo has the lead (a clean punch landed)
+#25 Tempo leads: a HEAD punch and 2 more
+      [john chose Block high] Last exchange the high block checked all three of his head punches, so it covers the whole combination. He's down to 13 stamina, so I wait and let him tire.
+#26 John d6m0 answers: Block high
+#27 Tempo's Left Hook: BLOCKED (his block 88%: rolled 62)
+#28 Tempo's Right Hook: BLOCKED (his block 88%: rolled 2)
+#29 Tempo's Left Body Hook: HIT (rolled 59 under 78% - 6 to the body)
+#30 Tempo has the lead (a clean punch landed)
+#31 Tempo leads: a HEAD punch and 2 more
+      [john chose Block high] He's almost gassed at 6 stamina, and the high block keeps stopping his head hooks. A clinch would only let him rest, so I block and let him run dry.
+#32 John d6m0 answers: Block high
+#33 Tempo's Right Hook: BLOCKED (his block 88%: rolled 50)
+#34 Tempo's Body Jab: MISS (rolled 95 over 65%)
+#35 Tempo's Left Body Hook: HIT (rolled 35 under 63% - 6 to the body)
+#36 Tempo has the lead (a clean punch landed)
+#37 Tempo leads: a HEAD punch
+      [john chose Trade: Left Body Hook] He has one card and 1 stamina left. My body hook trade has a 46% crit chance, the best shot at a crit that takes the lead, and it drains his body further.
+#38 John d6m0 answers: Trade, Left Body Hook
+#39 Tempo's Jab: MISS (rolled 83 over 65%)
+#40 John d6m0's Left Body Hook: MISS (rolled 78 over 66%)
+#41 Tempo has the lead (he keeps it)
+#42 Tempo leads: a HEAD punch
+      [john chose Trade: Left Body Hook] He's still on 1 stamina with a single jab. The body hook trade gives me the best crit chance, 46%, to take the lead and keep working his body.
+#43 John d6m0 answers: Trade, Left Body Hook
+#44 Tempo's Jab: HIT (rolled 26 under 65% - 3 to the head)
+#45 John d6m0's Left Body Hook: CRIT (rolled 26 under crit 56% (+15 Left Body Hook, +3 Timing, -2 his Chin, +10 he has no stamina, +30 body work) - 13 to the body - it takes 3 stamina)
+#46 John d6m0 has the lead (the critical hit)
+      [john chose Body Jab, Uppercut, Left Body Hook] His only answer so far was a roll, which stops hooks, so I open with a straight body jab. The body work adds crit to the uppercut, and he's gassed.
+#47 John d6m0 leads: a BODY punch and 2 more
+#48 Tempo answers: Trade, Jab
+#49 John d6m0's Body Jab: MISS (rolled 84 over 68%)
+#50 Tempo's Jab: HIT (rolled 35 under 65% - 3 to the head)
+#51 it stops John d6m0's combination
+#52 Tempo has the lead (the trade landed)
+#53 Tempo takes a breath (+4 stamina)
+#54 John d6m0 has the lead (he threw nothing)
+#55 END OF ROUND 1: Tempo 10-9 on points (points 5 v 8 | ring 0-1 | aggression 0-4) - cards 9-10
+#56 Tempo's corner: his body, +5
+      [john chose Corner: body] My stamina is full, so legs add nothing. My body is my lowest at 82% and he keeps landing body hooks. The body pick also gives +1 stamina an exchange.
+#57 John d6m0's corner: his body, +5
+      [john chose Body Jab, Cross, Overhand] Straight punches at Mid get past his roll. The body jab hits 78% with 46% crit and adds crit to the cross and overhand behind it, and I have 10 more stamina than him.
+#58 John d6m0 leads: a BODY punch and 2 more
+#59 Tempo answers: Slip
+#60 John d6m0's Body Jab: SLIPPED (his slip 58%: rolled 6)
+#61 Tempo counters
+#62 Tempo's Cross: HIT (rolled 70 under 80% - 6 to the head)
+#63 Tempo has the lead (made him miss and countered)
+#64 Tempo steps in - Close
+#65 Tempo leads: a BODY punch and 1 more
+      [john chose Block low] A body punch leads only two cards. The low block stops 88%, and like the high block it seems to check every punch at that height. I'm saving the clinch.
+#66 John d6m0 answers: Block low
+#67 Tempo's Left Body Hook: BLOCKED (his block 88%: rolled 16)
+#68 Tempo's Left Hook: CRIT (rolled 1 under crit 17% (+15 Left Hook, +6 Timing, -4 his Chin) - 14 to the head)
+#69 Tempo presses
+#70 Tempo's Left Hook: HIT (rolled 47 under 76% - 8 to the head)
+#71 Tempo has the lead (the critical hit)
+#72 Tempo leads: a BODY punch and 2 more
+      [john chose Clinch] He doubles from a body punch up to head hooks, and the low block left my head open for 22. My first clinch this round holds 80% and stops all three cards.
+#73 John d6m0 answers: Clinch
+#74 John d6m0 ties him up (rolled 31 under 80%): the referee breaks them at Mid
+#75 Tempo has the lead (he keeps it)
+#76 Tempo steps in - Close
+#77 Tempo leads: a BODY punch and 1 more
+      [john chose Step back] His body punch is usually a body hook, followed by a head hook. A step back to Mid works 61% and makes both hooks fall short, where a low block leaves my head open.
+#78 John d6m0 steps back (rolled 48 under 61%) - Mid
+#79 Tempo's Body Jab: MISS (rolled 96 over 90%)
+#80 Tempo's Left Hook: FALLS SHORT
+#81 Tempo has the lead (he keeps it)
+#82 Tempo leads: a BODY punch and 2 more
+      [john chose Slip] At Mid his only body punch is the body jab, a straight. A slip works 54% and opens a counter that can take the lead, and he's down to 10 stamina.
+#83 John d6m0 answers: Slip
+#84 Tempo's Body Jab: HIT (his slip 54%: rolled 81, it comes through; rolled 75 under 90% - 2 to the body)
+#85 Tempo's Jab: HIT (his slip 54%: rolled 70, it comes through; rolled 48 under 90% - 3 to the head)
+#86 Tempo steps in - Close
+#87 Tempo's Left Hook: HIT (rolled 76 under 76% - 10 to the head (he moved into it: +2))
+#88 Tempo has the lead (a clean punch landed)
+#89 Tempo leads: a HEAD punch and 2 more
+      [john chose Block high] The high block checked each of his head punches in round 1, and his head shots are mostly hooks and jabs. At 88% it's my best defence, and I keep the second clinch for later.
+#90 John d6m0 answers: Block high
+#91 Tempo's Left Hook: BLOCKED (his block 88%: rolled 77)
+#92 Tempo's Left Body Hook: MISS (rolled 88 over 78%)
+#93 Tempo's Body Jab: CRIT (rolled 5 under crit 7% (+5 Body Jab, +6 Timing, -4 his Chin) - 3 to the body)
+#94 Tempo has the lead (the critical hit)
+#95 Tempo leads: a BODY punch and 1 more
+      [john chose Trade: Left Body Hook] He's gassed at 3 stamina and only hitting 64%. My body hook trade has 46% crit or more against a tired man, and a crit takes the lead, as it did in round 1.
+#96 John d6m0 answers: Trade, Left Body Hook
+#97 Tempo's Body Jab: HIT (rolled 50 under 65% - 2 to the body)
+#98 Tempo's Jab: HIT (rolled 37 under 65% - 3 to the head)
+#99 John d6m0's Left Body Hook: MISS (rolled 100 over 66%)
+#100 Tempo steps back - Mid
+#101 Tempo has the lead (a clean punch landed)
+#102 Tempo steps back - Long
+#103 John d6m0 has the lead (he threw nothing)
+      [john chose Step in, Body Jab, Cross, Overhand] He's gassed at 1 stamina and I'm full. I step in to Mid and open with a straight body jab his roll can't stop, which adds crit to the cross and overhand. I need damage.
+#104 John d6m0 steps in - Mid
+#105 John d6m0 leads: a BODY punch and 2 more
+#106 Tempo answers: Slip
+#107 John d6m0's Body Jab: SLIPPED (his slip 58%: rolled 45)
+#108 Tempo made him miss: the combination is over
+#109 Tempo has the lead (he made him miss)
+#110 Tempo takes a breath (+4 stamina)
+#111 John d6m0 has the lead (he threw nothing)
+#112 END OF ROUND 2: Tempo 10-9 on points (points 0 v 15 | ring 1-2 | aggression 0-8) - cards 18-20
+#113 Tempo's corner: his body, +5
+      [john chose Corner: head] My head is my lowest at 58%, and a crit on a hurt head is a knockdown. My stamina is full, so the head is the fix that matters.
+#114 John d6m0's corner: his head, +5
+      [john chose Step in, Left Body Hook, Uppercut, Left Hook] His favourite answer is the slip, which can't stop hooks. I step in and open with a body hook at 46% crit, which adds crit to the uppercut and hook behind it.
+#115 John d6m0 steps in - Close
+#116 John d6m0 leads: a BODY punch and 2 more
+#117 Tempo answers: Block low
+#118 John d6m0's Left Body Hook: BLOCKED (his block 91%: rolled 10)
+#119 John d6m0's Uppercut: MISS (rolled 82 over 60%)
+#120 John d6m0's Left Hook: MISS (rolled 92 over 64%)
+#121 Tempo has the lead (a missed heavy punch)
+#122 Tempo steps back - Mid
+#123 Tempo leads: a BODY punch and 1 more
+      [john chose Trade: Body Jab] I'm behind on points and need the lead. At Mid his only body card is a light body jab. My body jab trade hits 78% with 46% crit, and a crit takes the lead back.
+#124 John d6m0 answers: Trade, Body Jab
+#125 Tempo's Body Jab: CRIT (rolled 3 under crit 32% (+5 Body Jab, +6 Timing, -4 his Chin, +10 at full reach, +15 he is punching) - 3 to the body)
+      [john chose Clinch] He has a window to press. My first clinch of round 3 holds 80% and stops the flurry, while covering up still lets punches through to my hurt head.
+#126 John d6m0 ties him up (rolled 65 under 80%): the referee breaks them at Mid
+#127 Tempo has the lead (the critical hit)
+#128 Tempo steps in - Close
+#129 Tempo leads: a HEAD punch and 3 more
+      [john chose Clinch] Four cards are coming at my hurt head. A second clinch still holds 80%, and only the third would cost a point. A warning is worth risking to avoid a knockdown.
+#130 John d6m0 answers: Clinch
+#131 John d6m0 ties him up (rolled 70 under 80%): the referee breaks them at Mid
+#132 the referee warns John d6m0 for holding
+#133 Tempo has the lead (he keeps it)
+#134 Tempo steps in - Close
+#135 Tempo leads: a HEAD punch and 1 more, his guard up
+      [john chose Block high] I've had my holding warning, so another clinch costs a point. A high block stops his head punch 88% and has checked his follow-up head hooks before.
+#136 John d6m0 answers: Block high
+#137 Tempo's Cross: BLOCKED (his block 88%: rolled 87)
+#138 Tempo's Left Body Hook: HIT (rolled 74 under 78% - 6 to the body)
+#139 Tempo has the lead (a clean punch landed)
+#140 Tempo leads: a HEAD punch and 2 more
+      [john chose Step back] Most of his punches are hooks and he keeps following up to the body. A step back to Mid works 61% and makes every hook fall short, where a high block leaves my body open.
+#141 John d6m0 is caught stepping back (rolled 88 over 61%)
+#142 Tempo's Right Hook: CRIT (rolled 6 under crit 17% (+15 Right Hook, +6 Timing, -4 his Chin) - 14 to the head)
+      [john chose Cover up] My head is hurt at 71, so a crit means a knockdown. Another clinch costs a point. Covering up is the safest way through his right hook and the two cards behind it.
+#143 John d6m0 covers up
+#144 Tempo's Left Hook: BLOCKED (his block 78%: rolled 63)
+#145 Tempo's Left Body Hook: BLOCKED (his block 78%: rolled 18)
+#146 Tempo has the lead (the critical hit)
+#147 Tempo leads: a BODY punch and 1 more
+      [john chose Block low] The low block stops his body punch 88% and is the surest answer here. A failed step back would leave both punches landing clean on my hurt head. He's tiring at 9 stamina.
+#148 John d6m0 answers: Block low
+#149 Tempo's Left Body Hook: BLOCKED (his block 88%: rolled 33)
+#150 Tempo's Right Hook: MISS (rolled 77 over 76%)
+#151 John d6m0 has the lead (every punch was stopped)
+      [john chose Left Hook, Uppercut, Overhand] He blocked my last body opener low, so I go to the head this time. A hook beats his favourite slip, and he's tiring at 6 stamina. I need big shots.
+#152 John d6m0 leads: a HEAD punch and 2 more
+#153 Tempo answers: Trade, Right Hook
+#154 John d6m0's Left Hook: HIT (rolled 32 under 64% - 9 to the head)
+#155 Tempo's Right Hook: HIT (rolled 69 under 76% - 8 to the head)
+#156 it stops John d6m0's combination
+#157 John d6m0 has the lead (a clean punch landed)
+      [john chose Left Body Hook, Uppercut, Overhand] He's gassed at 5 stamina and keeps trading. The body hook has 46% crit and adds crit to the uppercut and overhand behind it. I need big damage to close the gap.
+#158 John d6m0 leads: a BODY punch and 2 more
+#159 Tempo answers: Trade, Jab
+#160 John d6m0's Left Body Hook: CRIT (rolled 45 under crit 60% (+15 Left Body Hook, +3 Timing, -2 his Chin, +15 he is punching, +30 body work) - 13 to the body - it takes 3 stamina)
+#161 Tempo's Jab: MISS (rolled 75 over 65%)
+#162 John d6m0's Uppercut: MISS (rolled 81 over 60%)
+#163 John d6m0's Overhand: MISS (rolled 74 over 56%)
+#164 John d6m0 has the lead (the critical hit)
+      [john chose Left Body Hook, Uppercut] He's at 2 stamina and keeps trading. The body hook crit at 46% sets up the uppercut at 31% crit, the biggest damage swing I have to close the gap.
+#165 John d6m0 leads: a BODY punch and 1 more
+#166 Tempo answers: Roll
+#167 John d6m0's Left Body Hook: MISS (his roll 58%: rolled 70, it comes through; rolled 72 over 66%)
+#168 John d6m0's Uppercut: CRIT (rolled 12 under crit 21% (+20 Uppercut, +3 Timing, -2 his Chin) - 26 to the head)
+      [john chose Press: Uppercut] The uppercut just crit for 26 and he's empty at 1 stamina. Pressing it again gives the highest expected damage, and I still need big head shots to close the gap.
+#169 John d6m0 presses
+#170 John d6m0's Uppercut: HIT (rolled 58 under 60% - 12 to the head)
+#171 John d6m0 has the lead (the critical hit)
+      [john chose Left Body Hook, Uppercut] It's the last exchange, so I spend everything. The body hook opener sets up a 31% crit uppercut, and that combination just landed 38 to the head.
+#172 John d6m0 leads: a BODY punch and 1 more
+#173 Tempo answers: Clinch
+#174 Tempo ties him up (rolled 68 under 80%): the referee breaks them at Mid
+#175 John d6m0 has the lead (he keeps it)
+#176 END OF ROUND 3: John d6m0 10-9 on points (points 12 v 9 | ring 1-1 | aggression 4-3) - cards 28-29
+#177 Tempo wins by the judges
+RESULT: {"winner":1,"name":"Tempo","how":"the judges","score":[28,29],"kds":[0,0]}

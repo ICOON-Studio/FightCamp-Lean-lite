@@ -10,6 +10,9 @@ export const D = {
   stanceChange: 1.0, step: 0.57, backRoom: 3, backGain: 4,
   jab: { dmg: 1.4, cost: 2, through: 0.25, guardOff: 0.75, bodyShare: 0.35, floor: 15 },
   wait: 1.2,
+  // COMBO: after one of YOUR power punches lands (clean or on his block) a short window opens: a DIFFERENT punch skips the wait,
+  // winds up faster and costs more; the chain ends after `max` punches or when one is evaded; each chained punch adds to the wait after.
+  combo: { window: 0.8, wind: 0.6, cost: 1.2, max: 3, waitPer: 0.4 },
   punches: {
     cross:    { key: '1', name: 'Cross',      h: 'head', wind: 1.1, cost: 10, dmg: 11, bands: [0, 1, 2], straight: true, cd: 0 },
     bcross:   { key: '2', name: 'Body cross', h: 'body', wind: 1.1, cost: 10, dmg: 9,  bands: [0, 1, 2], straight: true, cd: 0 },
@@ -34,7 +37,7 @@ export const D = {
 };
 // Three opponents: never two identical fighters (numbers, home stance and habits all differ).
 export const FIGHTERS = {
-  boxer:   { name: 'Silk',  jabRate: 1.15, power: 0.96, wind: 0.92, refill: 1.05, home: 'box',   fav: ['cross', 'bcross', 'hook'] },
+  boxer:   { name: 'Silk',  jabRate: 1.15, power: 0.96, wind: 0.92, refill: 1.05, combo: 1, home: 'box',   fav: ['cross', 'bcross', 'hook'] },
   slugger: { name: 'Iron',  jabRate: 0.9,  power: 1.12, wind: 1.0, refill: 1.0, home: 'press', fav: ['overhand', 'hook', 'bhook', 'upper'] },
-  counter: { name: 'Ghost', jabRate: 1.0,  power: 1.02, wind: 1.0, refill: 1.0,  home: 'hold',  fav: ['cross', 'hook', 'bhook'] },
+  counter: { name: 'Ghost', jabRate: 1.0,  power: 1.02, wind: 1.0, refill: 1.0, combo: 0.6,  home: 'hold',  fav: ['cross', 'hook', 'bhook'] },
 };

@@ -1,20 +1,20 @@
-Bout b2: John ze00 v Tempo. Round 1 of 3, exchange 8 of 10. The judges: 0-0.
-Range: Close. Tempo has the lead.
-You - John ze00: head 114/122, body 53/65, stamina 21/28, guard 6/6.
-Him - Tempo: head 102/122, body 65/65, stamina 6/28, guard 6/6.
-Tempo leads: you see his Left Body Hook and 2 more card(s) face down.
-YOUR MOVE (react): pick one of the 6 actions.
-What just happened: Tempo leads: Left Body Hook and 2 more / John ze00 answers: Clinch / John ze00 ties him up (rolled 79 under 80%): the referee breaks them at Mid / the referee warns John ze00 for holding / Tempo has the lead (he keeps it)
+Bout b2: John d6n0 v Tempo. Round 1 of 3, exchange 9 of 10. The judges: 0-0.
+Range: Mid. John d6n0 has the lead.
+You - John d6n0: head 103/122, body 51/65, stamina 21/31, guard 6/6, ON THE ROPES.
+Him - Tempo: head 96/122, body 65/65, stamina 0/28, guard 6/6.
+YOUR MOVE (react): pick one of the 7 actions.
+What just happened: Tempo leads: a HEAD punch / John d6n0 answers: Slip / Tempo's Jab: SLIPPED (his slip 54%: rolled 39) / John d6n0 counters / John d6n0's Check Hook: HIT (rolled 67 under 70% - 6 to the head) / John d6n0 has the lead (made him miss and countered)
 Think about now:
-- A window is open: something just went wrong for one man. Options: Cover up, Clinch, Fire back: Left Hook, Fire back: Right Hook, Fire back: Cross, Take it. Best punch: Fire back: Left Hook (hit 67%, crit 22%).
-- Stamina: you 21/28, him 6/28 - every card costs stamina; the judges have it 0-0.
-Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
-Your own notes so far this bout (newest last): He rolled my hooks last time, and a roll can't stop a jab. The jab sets up a right hook with a 32% crit chance while he's tired. | Last time he followed this body hook with head hooks. Clinching holds 80% and stops all three cards, and it saves my guard while he's at 9 stamina. | The holding warning cut my clinch to 60%. A roll stops the body hook 54% and opens a counter, and my head is full, so I can risk it.
+- A window is open: something just went wrong for one man. Options: Press: Check Hook, Press: Cross, Press: Body Cross, Press: Jab, Press: Stiff Jab, Press: Body Jab, Bank it. Best punch: Press: Jab (hit 84%, crit 29%).
+- Stamina: you 21/31, him 0/28 - every card costs stamina; HE is tired: push now; you are on the ropes: circle off before stepping back; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): With 1 stamina it must be a jab, and a jab does little damage. A slip stops it 54% and can open a counter that takes the lead while he's empty. | My slip opened a counter. The check hook hits for the most damage with 44% crit, and a crit takes the lead from a man at zero stamina. | He's empty at 1 stamina and I have 27. The body cross opener adds crit to the check hook and cross behind it, three solid shots to win the round.
 YOUR MOVES:
-1) Cover up [cost 1]
-2) Clinch [cost 2]
-3) Fire back: Left Hook [cost 2] - hit 67%, crit 22%, damage 8 (crit 15)
-4) Fire back: Right Hook [cost 2] - hit 67%, crit 22%, damage 8 (crit 15)
-5) Fire back: Cross [cost 2] - hit 61%, crit 17%, damage 6 (crit 11)
-6) Take it [cost 0]
+1) Press: Check Hook [cost 3] - hit 70%, crit 39%, damage 6 (crit 11)
+2) Press: Cross [cost 3] - hit 74%, crit 34%, damage 5 (crit 9)
+3) Press: Body Cross [cost 3] - hit 74%, crit 34%, damage 4 (crit 7)
+4) Press: Jab [cost 2] - hit 84%, crit 29%, damage 3 (crit 5)
+5) Press: Stiff Jab [cost 2] - hit 80%, crit 29%, damage 3 (crit 5)
+6) Press: Body Jab [cost 2] - hit 84%, crit 29%, damage 2 (crit 3)
+7) Bank it [cost 0] - +1 stamina, the exchange ends
 Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

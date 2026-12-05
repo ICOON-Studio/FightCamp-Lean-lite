@@ -48,6 +48,7 @@ if (arg.probe === 'trial') {
   row('spam heaviest (bar < 40)', s => makeBot('spam', { seed: s }), reader(), n);
   row('stance only (bar < 40)', s => makeBot('stance', { seed: s }), reader(), n);
   row('react 0.35 v react 0.60 (bar < 60)', reader({ react: 0.35 }), reader({ react: 0.6 }), n);
+  row('combos v no combos (bar 55-70: combos must be worth using, not the whole fight)', reader(), reader({ combo: false }), n);
   }
   // every fighter v each of the other two, from both corners, the same number of bouts a cell (both men reading)
   for (const k of KINDS) { let w = 0, g = 0, st = 0; const cell = {};

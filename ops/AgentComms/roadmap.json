@@ -20,7 +20,8 @@
   "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
   "method_hudfx": "S596: HUD + effects scope (HUDFX_SCOPE_S596.md) - no new visual layer in fight4 until HUDFX1 mock-ups are picked",
   "method": "WALKING (S599): the take is the fix, and it is working - WALK3 passes every ruler bar; what is left is in the guard pose (rear knee), the weight shift and the pivots (WALK4). No layer in scripts/fight3d or scripts/freeplay. WALKING (S598): the take is the fix - no step take passes; re-author in Cascadeur, measured by tools/walk_ruler.gd and filmed on a fixed side camera; no layer in scripts/fight3d or scripts/freeplay; the practice room waits for a walk he accepts. ['S596 MMACRIT4: a ground answer must be a way on the map (counter-ways first), no map number tuning before them', \"S596 TURNAP1: his turn rule is exact - a turn never holds more than 2 turns' AP (bank cap 5); a trade on his turn costs the AP he kept\"]",
-  "method_progression": "## METHOD (S599, progression): a stat step on ONE card is a dead lever (PROGRESS2 + PROGRESS3 both failed); an upgrade is stamina or moves a family of cards - no third resize."
+  "method_progression": "## METHOD (S599, progression): a stat step on ONE card is a dead lever (PROGRESS2 + PROGRESS3 both failed); an upgrade is stamina or moves a family of cards - no third resize.",
+  "method_overhand": "METHOD (S600, his marks on Q-S294-392 \"Needs changes\": \"the elbow needs to extend to the outside not like your angle\", \"wtf is that\", \"lmao wtf\"): THE OVERHAND'S SHAPE COMES FROM A REAL OVERHAND AND THE ELBOW IS KEYED, NOT A RULER OF MINE. Rounds 1 and 2 passed invented rulers (3D lean; glove above his own head) and keyed only the glove. Round 3 (ops/research/TASK_OVERHAND3.md): elbow out and over, bent ~120 at contact (REFERENCE_PUNCH_TARGETS_S439), three poses to his eye before any run is drawn or installed."
  },
  "next": "S599: see NEXT_SESSION_PROMPT.md - collect WALK4, KICKFIGHT3, PROGRESS3; NIGHTRED598 when memory allows; the cup on his word.",
  "assessment": {
@@ -5606,7 +5607,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-05 01:41 board_sync",
+  "updated": "2026-12-05",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5835,57 +5836,15 @@
    "FIGHT4CLEAR1": "Fight page explains itself: speed on every card, punches that were not thrown, a trade as one beat, the lead's cause, effects instead of sentences - after the picture worker hands the page back",
    "FEINTON": "Turn ON the Feint (once a round) and the new clinch (survival move, referee warns then takes a point) with the page - both measured in balance",
    "FEINTCRIT": "Two fresh critics on the feint and the new clinch (8 depth / 8 play)",
-   "CARDPOSE2": "Card pictures for the lead hook, uppercut and overhand from a better pose of our fighter (the lead hook arm is too open, the uppercut leans back)"
+   "CARDPOSE2": "Card pictures for the lead hook, uppercut and overhand from a better pose of our fighter (the lead hook arm is too open, the uppercut leans back)",
+   "OVERHAND3": "The overhand, round 3: the elbow goes out and over - three poses for your eye first"
   },
   "working_now": [
-   {
-    "title": "Walking: every step clip measured raw v on our fighter, filmed side-on (phase 1)",
-    "who": "claude-console",
-    "started": "2026-12-04T16:14+02:00",
-    "run": "WALK2",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Each beat resolves card against card, the line typed as it happens",
-    "who": "claude-console",
-    "started": "2026-12-04",
-    "run": "RESOLVE1",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Pivot as a reaction to a shown card",
-    "who": "claude-console",
-    "started": "2026-12-04",
-    "run": "PIVOT2",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Defence round 4: the shell break, bots see the price",
-    "who": "claude-console",
-    "started": "2026-12-04",
-    "run": "DEFENCE4",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Kicks you can read (LOW / HIGH), LEGS meter, a real knee",
-    "who": "claude-console",
-    "started": "2026-12-04",
-    "run": "KICKFIGHT2",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "The overhand must read from the ring camera",
-    "who": "claude-console",
-    "started": "2026-12-04",
-    "run": "OVERHAND2",
-    "state": "LANDED - Claude collects"
-   },
    {
     "title": "The card-rules cup: Fable, Opus, Ziva, John, Gemma play and rate each version, fix round between, target 7.5-8",
     "who": "claude-console",
     "started": "2026-12-04T17:14+02:00",
-    "run": "CUP598",
-    "state": "waiting"
+    "run": "CUP598"
    },
    {
     "title": "The boots stay on the floor: picture-space foot lock on the shipped runs",
@@ -5894,38 +5853,10 @@
     "run": "GROUNDLOCK1"
    },
    {
-    "title": "Critic A of the defence round 4 candidate (depth + balance, bar 7)",
-    "who": "claude-console",
-    "started": "2026-12-04T17:35+02:00",
-    "run": "DEFENCE4_CRIT_A",
-    "state": "LANDED - Claude collects"
-   },
-   {
     "title": "Kicks round 3: Step in reads the height, so reading his kicks pays",
     "who": "claude-console",
     "started": "2026-12-04T17:33+02:00",
     "run": "KICKFIGHT3"
-   },
-   {
-    "title": "Critic of the card-against-card beats (what happened, why, reading)",
-    "who": "claude-console",
-    "started": "2026-12-04T17:40+02:00",
-    "run": "RESOLVE1_CRIT",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Progression round 3: upgrade steps you can feel, a pick with no right answer",
-    "who": "claude-console",
-    "started": "2026-12-04T17:50+02:00",
-    "run": "PROGRESS3",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Walking phase 2: the four steps redone in Cascadeur, standing foot pinned",
-    "who": "claude-console",
-    "started": "2026-12-04T18:06+02:00",
-    "run": "WALK2B",
-    "state": "LANDED - Claude collects"
    },
    {
     "title": "The ten tests the card fight turned red",
@@ -5933,20 +5864,6 @@
     "started": "2026-12-04T18:30+02:00",
     "run": "NIGHTRED598",
     "state": "waiting"
-   },
-   {
-    "title": "Walking round 3: the bounce loop re-keyed, the body placed on the frame it draws, new steps wired",
-    "who": "claude-console",
-    "started": "2026-12-04T19:42+02:00",
-    "run": "WALK3",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Walking round 4: the guard rear knee, the weight before the step, the pivots",
-    "who": "claude-console",
-    "started": "2026-12-04T20:20+02:00",
-    "run": "WALK4",
-    "state": "LANDED - Claude collects"
    },
    {
     "title": "Does reading his punches pay? The ceiling first, his habits shown to the answerer, a guard that wears",
@@ -5966,15 +5883,15 @@
     "started": "2026-12-04T22:25+02:00",
     "run": "WALK5",
     "state": "waiting"
-   },
-   {
-    "title": "The mix: a rough playable real-time fight - the fighter boxes alone, you cast the power punches, defence and stance; bots check it first",
-    "who": "Claude (this session, S599): seats full and memory RED, so built here",
-    "started": "2026-12-05T02:30",
-    "run": "RTMIX1"
    }
   ],
   "next": [
+   {
+    "id": "OVERHAND3",
+    "who": "console worker",
+    "title": "The overhand, round 3: the elbow goes out and over (your marks) - three poses for your eye before anything is drawn",
+    "after": "memory (the PC is RED)"
+   },
    {
     "id": "WALK5",
     "who": "console worker",
@@ -6022,12 +5939,6 @@
     "who": "Opus console worker",
     "title": "Two announcers talking (our own characters), one fixed voice each - sample first; waits for your money call (Google credits ran out)",
     "after": ""
-   },
-   {
-    "id": "OVERHAND1",
-    "who": "console worker",
-    "title": "The overhand, made by us in Cascadeur: he leans his body in, the glove comes from out and above behind him (your words)",
-    "after": "KICKFIGHT1"
    },
    {
     "id": "FREEPLAY1",
@@ -6717,7 +6628,8 @@
    "GYM4-VIDEO": "rooms",
    "GYM4-PACING": "career",
    "GYM4D": "career",
-   "OPSBOARD1": "build"
+   "OPSBOARD1": "build",
+   "OVERHAND3": "animation"
   },
   "parts": {
    "punch": {
@@ -6953,64 +6865,6 @@
   "map": {
    "done_earlier": [
     {
-     "text": "Session start: 15 KB, 24 s",
-     "who": "claude"
-    },
-    {
-     "text": "Steps measured: none passes",
-     "who": "claude"
-    },
-    {
-     "text": "MMA rules revised: collected",
-     "who": "agent"
-    },
-    {
-     "text": "Kick clips on our boxer: 11 kept",
-     "who": "claude"
-    },
-    {
-     "text": "Rules + bot in Godot: 0 diffs",
-     "who": "agent"
-    },
-    {
-     "text": "HUD mock-up: A + beat row",
-     "who": "agent"
-    },
-    {
-     "text": "Mid start is the default",
-     "who": "claude"
-    },
-    {
-     "text": "MMA critics r2: 6-7, bot bug",
-     "who": "agent"
-    },
-    {
-     "text": "Wrestling pairs meet on our rig",
-     "who": "claude"
-    },
-    {
-     "text": "The .exe: the new fight in game",
-     "who": "claude"
-    },
-    {
-     "text": "The .exe: the men move + effects",
-     "who": "agent"
-    },
-    {
-     "text": "MMA rev 2: closer, 4 bars fail",
-     "who": "agent"
-    },
-    {
-     "text": "Fight sounds + panels in .exe",
-     "who": "claude"
-    },
-    {
-     "text": "MMA round 3: bars pass",
-     "who": "claude"
-    }
-   ],
-   "done_session": [
-    {
      "text": "Critics: defence 6/7, bust 4/4",
      "who": "claude"
     },
@@ -7057,37 +6911,23 @@
     {
      "text": "The mix: real-time fight playable",
      "who": "claude"
+    },
+    {
+     "text": "Session start: 15 KB, 24 s",
+     "who": "claude"
+    },
+    {
+     "text": "Steps measured: none passes",
+     "who": "claude"
+    }
+   ],
+   "done_session": [
+    {
+     "text": "13 collected runs off the board",
+     "who": "claude"
     }
    ],
    "now": [
-    {
-     "text": "Narrator round 2 (look A)",
-     "who": "agent"
-    },
-    {
-     "text": "Fresh .exe with look C",
-     "who": "claude"
-    },
-    {
-     "text": "Look C .exe round 2 (HUDC2)",
-     "who": "agent"
-    },
-    {
-     "text": "SHARPMEN1 sharper fighters",
-     "who": "agent"
-    },
-    {
-     "text": "HUDC3 + NARRATE4 screen rounds",
-     "who": "agent"
-    },
-    {
-     "text": "Faster, lighter session start",
-     "who": "claude"
-    },
-    {
-     "text": "WALK1: steps measured + filmed",
-     "who": "claude"
-    },
     {
      "text": "CUP598: five players rate it",
      "who": "claude"
@@ -7097,15 +6937,15 @@
      "who": "agent"
     },
     {
-     "text": "Walk round 4: knee, weight, pivots",
-     "who": "agent"
-    },
-    {
      "text": "Defence 5: does a read pay",
      "who": "agent"
     },
     {
      "text": "Upgrades: cheaper card, families",
+     "who": "claude"
+    },
+    {
+     "text": "Overhand 3: elbow out, poses",
      "who": "claude"
     }
    ],
@@ -7205,9 +7045,13 @@
     {
      "text": "The mix: his play, then critics",
      "who": "claude"
+    },
+    {
+     "text": "GROUNDLOCK1 merge (needs memory)",
+     "who": "claude"
     }
    ],
-   "session": "S599",
+   "session": "S600",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [

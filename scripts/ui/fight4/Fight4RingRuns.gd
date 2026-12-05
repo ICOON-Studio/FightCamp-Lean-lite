@@ -6,7 +6,7 @@ const Set := preload("res://scripts/ui/fight4/Fight4Set.gd")
 
 const FAM := {"stiff": "jab", "jab": "jab", "cross": "cross", "bjab": "body_jab", "hook": "lead_hook", "check": "lead_hook", "rhook": "rear_hook",
 	"bhook": "body_hook", "upper": "rear_uppercut", "over": "overhand", "bcross": "body_cross"}
-const ALT := {"slipped": "missed", "rolled": "missed", "short": "missed", "ko": "landed"}
+const ALT := {"slipped": "missed", "rolled": "missed", "short": "missed", "ko": "landed", "landed_heavy": "landed", "landed_crit": "landed_heavy"}
 const RANGE_M := {3: 0.0, 2: 0.355, 1: 0.55}
 
 

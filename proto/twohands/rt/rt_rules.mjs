@@ -23,10 +23,13 @@ export function castInfo(s, f) { // what the OTHER man may see of f's wind-up
   if (!f.cast) return null; const el = s.t - f.cast.t0;
   return { el, dur: f.cast.dur, left: f.cast.dur - el, known: el >= D.reveal * f.cast.dur, id: f.cast.id, h: D.punches[f.cast.id].h };
 }
+// the place this punch would take in a combo (2 or 3), or 0: the window is open and it is not the punch that just landed
+export function comboNext(s, f, id) { return s.band <= 1 && s.t < (f.chainT || 0) && id !== f.chainLast ? f.chainK + 1 : 0; }
 export function canCast(s, f, id) {
   const p = D.punches[id]; if (!p) return 'none';
-  if (s.phase !== 'fight') return 'stopped'; if (f.cast) return 'busy'; if (s.t < f.wait) return 'wait';
-  if (s.t < (f.cd[id] || 0)) return 'cooldown'; if (f.stam < p.cost) return 'stamina'; if (!p.bands.includes(s.band)) return 'range';
+  const k = comboNext(s, f, id);
+  if (s.phase !== 'fight') return 'stopped'; if (f.cast) return 'busy'; if (s.t < f.wait && !k) return 'wait';
+  if (s.t < (f.cd[id] || 0)) return 'cooldown'; if (f.stam < p.cost * (k ? D.combo.cost : 1)) return 'stamina'; if (!p.bands.includes(s.band)) return 'range';
   return '';
 }
 function ev(s, type, who, x) { s.ev.push(Object.assign({ t: +s.t.toFixed(2), type, who }, x)); }
@@ -83,15 +86,16 @@ function applyInput(s, f, o, inp) {
     s.band = 1; s.phase = 'clinch'; s.phaseT = s.t + D.clinch.pause; ev(s, 'clinch', f.side); return;
   }
   if (inp.cast && canCast(s, f, inp.cast) === '') {
-    const p = D.punches[inp.cast]; f.stam -= p.cost; f.block = null;
-    const dur = p.wind * f.p.wind * (f.stam < D.stam.tiredAt ? D.stam.tiredSlow : 1) * (hurt(s, f) ? D.hurt.slow : 1);
-    f.cast = { id: inp.cast, t0: s.t, dur, auto: !!inp.auto }; f.n.cast++; ev(s, 'windup', f.side, { id: inp.cast, dur: +dur.toFixed(2) });
+    const p = D.punches[inp.cast], k = inp.auto ? 0 : comboNext(s, f, inp.cast); f.stam -= p.cost * (k ? D.combo.cost : 1); f.block = null; f.chainT = 0;
+    const dur = p.wind * f.p.wind * (k ? D.combo.wind * (f.p.combo || 1) : 1) * (f.stam < D.stam.tiredAt ? D.stam.tiredSlow : 1) * (hurt(s, f) ? D.hurt.slow : 1);
+    f.cast = { id: inp.cast, t0: s.t, dur, auto: !!inp.auto, k: k || 1 }; f.n.cast++; if (k) f.n.combo = (f.n.combo || 0) + 1; ev(s, 'windup', f.side, { id: inp.cast, dur: +dur.toFixed(2), k: k || 1 });
   }
 }
 function resolve(s, f, o) {
   // a punch he throws by himself (c.auto) spends no openings and cannot put a hurt man down: those need the player's key
   const c = f.cast, p = D.punches[c.id], n = c.auto ? 0 : f.open; f.cast = null; if (!c.auto) f.open = 0;
-  f.wait = s.t + D.wait; f.cd[c.id] = s.t + p.cd; f.noRefillT = s.t + D.stam.afterCast;
+  f.wait = s.t + D.wait + D.combo.waitPer * (c.k - 1); f.cd[c.id] = s.t + p.cd; f.noRefillT = s.t + D.stam.afterCast; f.chainT = 0;
+  const chain = () => { if (!c.auto && c.k < D.combo.max && s.phase === 'fight') { f.chainT = s.t + D.combo.window; f.chainK = c.k; f.chainLast = c.id; } };
   let base = p.dmg * f.p.power * (1 + D.open.dmg * n) * (p.straight && s.band === 0 ? 1 - D.closeLoss : 1);
   if (!p.bands.includes(s.band)) return ev(s, 'short', f.side, { id: c.id });
   if (o.evadeAt >= c.t0 + (1 - D.evade.window) * c.dur) {
@@ -101,13 +105,13 @@ function resolve(s, f, o) {
     // a block raised before the punch shows what it is takes the full 75%; one raised after the reveal is LATE (40%)
     const late = o.blockSince > c.t0 + D.reveal * c.dur + 1e-9;
     const off = Math.max(0, (late ? D.block.offLate : D.block.off) - D.open.pierce * n); damage(s, o, p.h, base * (1 - off)); o.n.blocked++; if (late) f.tally += D.tally.late;
-    ev(s, 'blocked', o.side, { id: c.id, dmg: +(base * (1 - off)).toFixed(1), spent: n, late }); payBlock(s, o, p.cost); return afterHit(s, f, o, p.h, false);
+    ev(s, 'blocked', o.side, { id: c.id, dmg: +(base * (1 - off)).toFixed(1), spent: n, late, k: c.k }); payBlock(s, o, p.cost); afterHit(s, f, o, p.h, false); return chain();
   }
   if (!o.cast && !hurt(s, o) && s.t >= o.brokenT) base *= 1 - D.block.basicPower;    // his own basic guard takes a little off
   damage(s, o, p.h, base); f.tally += D.tally.power; f.n.clean++;
   if (p.h === 'body' && !c.auto) { f.open = 1; f.openT = s.t; }
   const cut = !!o.cast && s.t < o.cast.t0 + o.cast.dur; if (cut) o.cast = null;   // two punches due on the same tick both land (no corner wins the trade)
-  ev(s, 'clean', f.side, { id: c.id, dmg: +base.toFixed(1), spent: n, cut, h: p.h }); afterHit(s, f, o, p.h, !c.auto);
+  ev(s, 'clean', f.side, { id: c.id, dmg: +base.toFixed(1), spent: n, cut, h: p.h, k: c.k }); afterHit(s, f, o, p.h, !c.auto); chain();
 }
 function autoJab(s, f, o) {
   if (s.t < f.jabT || f.cast || f.stam < D.stam.jabReserve) return;

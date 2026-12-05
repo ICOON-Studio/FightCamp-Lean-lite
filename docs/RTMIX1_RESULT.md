@@ -5,7 +5,7 @@ cooldowns are way too fast ... replace the fighters with real models , i want th
 left then the reaction and resolution the same way from the opponent side on the ride anfade away"; "fix the opponent balance
 and the hands off fighter ... like th holos instead of bars"; "fix the stance being too strong".
 
-PLAY IT: http://127.0.0.1:8797/rt.html (the ops board button THE MIX). v0.599.3 (the screen shrinks to fit a small window; owner: "cant see anything"). HE HAS NOT SAID HOW IT PLAYS YET.
+PLAY IT: http://127.0.0.1:8797/rt.html (the ops board button THE MIX). v0.599.5. HE HAS NOT SAID HOW IT PLAYS YET.
 A reviewer's pasted notes (eight points) were all acted on (below).
 
 ## What it is
@@ -22,7 +22,22 @@ A reviewer's pasted notes (eight points) were all acted on (below).
 - The page runs the rules' clock at 60% (SPEED in rt_ui.js; ?speed= to try another): a cross winds up in 1.8 s, the wait after a
   punch is 2 s. Pictures: the card fight's one-man layers (img/layers), our ring, our holo for head / body.
 
-## Bars (probe round 14, 360 bouts a row, docs/rtmix1/probe_round14.jsonl) - ALL PASS
+## After his first play (5 Dec, v0.599.3 - .5)
+- "cant see anything" (the top panels covered the heads in his smaller window) -> the whole screen is laid out for 1920 x 1080
+  and shrinks to fit any window (rt_ui.js `fit`).
+- "and they fly , you are not doing serious work" (the feet stood in the crowd) -> the ring picture is placed under the feet in
+  every window shape (stills at 1366x700, 1920x1080, 1100x900, 2560x1000 opened).
+- "why all punches go to cooldown , how you do ccombos ?" -> COMBOS (rt_data.mjs `combo`): when one of YOUR power punches lands
+  (clean or on his block), close or mid, a 0.8 s window opens; a DIFFERENT punch thrown then skips the wait, winds up at 60% and
+  costs 20% more; up to three; each chained punch adds 0.4 s to the wait after; an evade or a miss ends it. On the page the
+  punches that can follow turn gold, a gold bar shows the window closing, the card says COMBO 2 OF 3, and a punch key pressed up
+  to 1.2 s early is kept (typed ahead). Ghost chains faster (combo 0.6): his counter-man identity.
+- Round 15 (360 bouts a row, docs/rtmix1/probe_round15.jsonl), ALL PASS: corners 48.3; hands off 16.7; turtle 0.6; evade only
+  34.4; spam 1.1; stance only 29.2; react 0.35 v 0.60 36.7; combos v no combos 57.5 (bar 55-70); Silk 44.2 / Iron 55.0 / Ghost
+  43.6. The pairs are rock-paper-scissors now (Iron beats Ghost 74, Ghost beats Silk 61, Silk beats Iron 56): totals pass, the
+  Iron v Ghost pair is steep. Combos at long range were tried first and broke it (Silk 67, Ghost 23).
+
+## Bars (probe round 14 - BEFORE combos, 360 bouts a row, docs/rtmix1/probe_round14.jsonl) - ALL PASS
 Population: Silk (out-boxer), Iron (slugger), Ghost (counter man): different numbers, home stance and favourites; every ordered
 pair of two different fighters, corners swapped.
 | Row | Result | Bar |

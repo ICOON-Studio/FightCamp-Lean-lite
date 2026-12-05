@@ -54,6 +54,8 @@ body{overflow:hidden;background:#0b0d12;font-family:"Segoe UI",Arial,sans-serif;
 .sk .s{position:absolute;inset:0 0 14px 0;display:none;align-items:center;justify-content:center;font-size:22px;font-weight:700;text-shadow:0 1px 3px #000}
 .sk.off .s{display:flex}.sk .s.txt{font-size:12px;color:#ffd27a;letter-spacing:1px}
 .sk.hot{border-color:#fff;background:#222834}
+.sk.combo{border-color:#e0b23c;background:#3a2f12}.sk.combo .c{color:#e0b23c}.sk.queued{border-style:dashed;border-color:#fff}
+#mycast.combo i{background:#e0b23c}#combol{position:absolute;left:0;right:0;top:-24px;text-align:center;font-size:15px;font-weight:800;letter-spacing:2px;color:#e0b23c}
 .lab{font-size:11px;color:#8e96a6;letter-spacing:2px;margin-top:4px}
 .left{position:absolute;left:2%;bottom:14px;width:24%}
 .right{position:absolute;right:2%;bottom:16px;width:24%}
@@ -74,7 +76,7 @@ body{overflow:hidden;background:#0b0d12;font-family:"Segoe UI",Arial,sans-serif;
 </style></head><body>
 <div id="arena"><div id="ringbox"><img id="m1" alt=""><img id="m0" alt=""></div></div>
 <div class="acts" id="actL"></div><div class="acts" id="actR"></div>
-<div class="ver">the mix - rough playable v0.599.4</div><div class="help">P pause - Esc menu</div>
+<div class="ver">the mix - rough playable v0.599.5</div><div class="help">P pause - Esc menu</div>
 <div class="frame me"><div class="name" id="n0"></div><div class="sub">YOU</div>
   <div class="hrow"><span id="holo0"></span><div class="nums"><div class="num" id="hp0"></div><div class="num" id="bd0"></div></div></div>
   <div class="pips"><span>OPENINGS ON HIM</span><span class="pip" id="o00"></span><span class="pip" id="o01"></span><span class="pip" id="o02"></span><span class="tag" id="h0">HURT</span><span class="tag" id="k0">DOWNS 0</span></div></div>
@@ -85,12 +87,12 @@ body{overflow:hidden;background:#0b0d12;font-family:"Segoe UI",Arial,sans-serif;
 <div class="dock">
   <div class="left"><div class="st3" id="stances"></div><div class="lab">HOW HE BOXES ON HIS OWN</div>
     <div class="range" id="range"><div>CLOSE</div><div>MID</div><div>LONG</div></div><div class="ropes"><i id="ropes"></i></div><div class="lab" id="ropel">ROOM BEHIND YOU</div></div>
-  <div class="stam"><div class="bar st" id="st0"><i></i><em></em><span id="ghost"></span><b></b></div><div id="mycast"><i></i></div><div class="lab" style="margin-top:2px">THE DARK END IS LOST TO BODY SHOTS - THE BREAK GIVES 25 BACK</div></div>
+  <div class="stam"><div id="combol"></div><div class="bar st" id="st0"><i></i><em></em><span id="ghost"></span><b></b></div><div id="mycast"><i></i></div><div class="lab" style="margin-top:2px">THE DARK END IS LOST TO BODY SHOTS - THE BREAK GIVES 25 BACK</div></div>
   <div class="rows"><div class="row" id="punches"></div><div class="row" id="defence"></div></div>
 </div>
 <div id="tip"></div>
 <div id="menu"><h1>The mix</h1>
-  <p>He boxes on his own: he keeps his range, jabs and holds a basic guard. You pick how he boxes (Z X V), throw the power punches (1-6) and answer the other man's big punches: hold Q or E to block, R to evade late, F to cancel your own punch, C to clinch.</p>
+  <p>He boxes on his own: he keeps his range, jabs and holds a basic guard. You pick how he boxes (Z X V), throw the power punches (1-6) and answer the other man's big punches: hold Q or E to block, R to evade late, F to cancel your own punch, C to clinch. COMBOS: when one of your punches lands, close or mid, the other punches light up gold for a moment - a different punch thrown then comes out faster, up to three in a row. The longer the combo, the longer you wait after it.</p>
   <div class="opp" id="opp"></div><p id="result"></p></div>
 <script type="module" src="rt/rt_ui.js"></script>
 </body></html>

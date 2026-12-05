@@ -3,6 +3,12 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page. Dige
 Older blocks: ops/research/HANDOVERS_S586_S597.md.
 
 ## METHOD (quote in the first message)
+- OVERHAND (S600): THE SHAPE COMES FROM A REAL OVERHAND AND THE ELBOW IS KEYED, NOT A RULER OF MINE. Rounds 1 and 2 passed rulers I
+  invented (3D lean numbers; "glove above his own head" 20 of 20) and he rejected both (Q-S294-392 "Needs changes": "tewrriblethe
+  elbow needs to extend to the outside not like your angle", "wtf is that", "lmao wtf"). Both takes keyed only the glove and left
+  the elbow to the IK. Round 3 (ops/research/TASK_OVERHAND3.md): the elbow goes out to the side and over, bent ~120 at contact
+  (REFERENCE_PUNCH_TARGETS_S439), THREE POSES to his eye before any run is rendered or installed. overhand_read.py's TOP check is
+  retired. No overhand run re-render before his OK on the poses.
 - WALKING (S599): THE TAKE IS THE FIX, AND IT IS WORKING. WALK3 (on main, docs/WALK3_RESULT.md) passes every ruler bar (standing-foot
   slide at most 0.13 m/s in every segment, gate 0.287) and FREE PLAY plays the new set; critics side 8/7/6/8, front 7/6/5/6, bar 7.
   What is left is in the takes: the guard's rear knee caves inward, the first step leaves before the weight shifts, the circle has
@@ -19,6 +25,9 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
 - Earlier METHOD lines still in force: the section below.
 
 ## THE MIX (S599, 5 Dec) - BUILT, PLAYABLE, WAITING FOR HIS PLAY
+- LATE S599 (after the handover text): he played it - "cant see anything", "and they fly", "why all punches go to cooldown , how you do ccombos ?" -> v0.599.5: the screen fits any window, feet on the canvas, COMBOS in (rules, bots, page; round 15 all bars pass). See docs/RTMIX1_RESULT.md "After his first play". He has not played v0.599.5 yet.
+- CUP598 round 1: John finished CUR / H1A / M31A (ratings in ops/research/cup598/r1/ratings; depth 5 on all three; hidden-lead version H1A scored lowest: fun 6, clarity 5). John has no M32B2 rating; Gemma and the balance lanes were not restarted. Not yet read against Fable's and Opus's ratings.
+- GROUNDLOCK1 MERGED to main (f725d4eff): heads offenders 0, feet locked. FIRST when his game is closed and memory is under 80%: import the pictures (headless Godot through godot_slot.py) and run TESTS="fight4_screen_test fight4_she_test" - not run on main yet (the branch ran both PASS); then film it for his OK. Its critic (3/4/4/4/3, unchanged) names the frozen upper-body guard as the next thing.
 His real-time idea ("like project azoth does the skills or war craft") failed five reviews as draft 1 (5.0 / 5.6). He then asked
 "should we mix autobatller with mmo cast/controls ? or should player control fully the player . my ideas are not rules to be clear";
 offered both: "Only the mix". Built by S599 itself: http://127.0.0.1:8797/rt.html (board button THE MIX), v0.599.2. Read

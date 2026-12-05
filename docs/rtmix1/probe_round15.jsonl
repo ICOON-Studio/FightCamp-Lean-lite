@@ -1,0 +1,12 @@
+{"row":"reader v reader (corner check, bar 45-55)","n":360,"win":48.3,"stopped":40.8,"otherActsPerSec":0.41,"tallyGap":1.7,"otherStance":{"press":30,"hold":5,"box":65}}
+{"row":"hands off (bar 10-30)","n":360,"win":16.7,"stopped":32.5,"otherActsPerSec":0.32,"tallyGap":3.2,"otherStance":{"press":18,"hold":10,"box":73}}
+{"row":"turtle (bar < 45)","n":360,"win":0.6,"stopped":49.4,"otherActsPerSec":0.27,"tallyGap":3.2,"otherStance":{"press":24,"hold":9,"box":66}}
+{"row":"evade only (bar < 55)","n":360,"win":34.4,"stopped":0.3,"otherActsPerSec":0.31,"tallyGap":2.2,"otherStance":{"press":22,"hold":5,"box":73}}
+{"row":"evade only v feinter (info: a feint only catches an EARLY evade)","n":360,"win":74.4,"stopped":1.7,"otherActsPerSec":0.44,"tallyGap":2.6,"otherStance":{"press":27,"hold":5,"box":67}}
+{"row":"spam heaviest (bar < 40)","n":360,"win":1.1,"stopped":68.1,"otherActsPerSec":0.36,"tallyGap":3.3,"otherStance":{"press":40,"hold":1,"box":59}}
+{"row":"stance only (bar < 40)","n":360,"win":29.2,"stopped":0,"otherActsPerSec":0.29,"tallyGap":2.2,"otherStance":{"press":19,"hold":9,"box":72}}
+{"row":"react 0.35 v react 0.60 (bar < 60)","n":360,"win":36.7,"stopped":40.3,"otherActsPerSec":0.41,"tallyGap":1.7,"otherStance":{"press":30,"hold":6,"box":64}}
+{"row":"combos v no combos (bar 55-70: combos must be worth using, not the whole fight)","n":360,"win":57.5,"stopped":37.5,"otherActsPerSec":0.41,"tallyGap":1.6,"otherStance":{"press":30,"hold":6,"box":64}}
+{"row":"fighter Silk v the other two, both reading (bar 40-60)","n":360,"win":44.2,"stopped":22.2,"cell":{"Iron (blue corner)":63,"Iron (red corner)":49,"Ghost (blue corner)":38,"Ghost (red corner)":27}}
+{"row":"fighter Iron v the other two, both reading (bar 40-60)","n":360,"win":55,"stopped":58.1,"cell":{"Silk (blue corner)":34,"Silk (red corner)":38,"Ghost (blue corner)":76,"Ghost (red corner)":72}}
+{"row":"fighter Ghost v the other two, both reading (bar 40-60)","n":360,"win":43.6,"stopped":48.9,"cell":{"Silk (blue corner)":64,"Silk (red corner)":58,"Iron (blue corner)":27,"Iron (red corner)":26}}

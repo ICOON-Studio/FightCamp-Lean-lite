@@ -1,6 +1,6 @@
 // RTMIX1 page: greybox figures on a canvas, the skill bar, the wind-up box. Rules live in rt_rules.mjs (never here).
 import { D, FIGHTERS } from './rt_data.mjs';
-import { newGame, step, canCast, castInfo, hurt } from './rt_rules.mjs';
+import { newGame, step, canCast, castInfo, hurt, comboNext } from './rt_rules.mjs';
 import { makeBot } from './rt_bots.mjs';
 import { holoFig } from '../f4_holo.js';   // OUR HOLO shows head and body damage (owner S599: "like the holos instead of bars")
 const $ = id => document.getElementById(id), q = new URLSearchParams(location.search);
@@ -9,7 +9,7 @@ const DEF = [{ id: 'bh', key: 'Q', name: 'Block high' }, { id: 'bl', key: 'E', n
   { id: 'ft', key: 'F', name: 'Feint', cost: D.feint.cost }, { id: 'cl', key: 'C', name: 'Clinch' }];
 const STA = [{ id: 'press', key: 'Z', name: 'Press' }, { id: 'hold', key: 'X', name: 'Hold' }, { id: 'box', key: 'V', name: 'Box' }];
 const ABOUT = { boxer: 'Stays long. Quick straight punches.', slugger: 'Walks you down. Overhand and hooks, slow hands.', counter: 'Holds the middle. Cross and hooks.' };
-let S = null, bot = null, auto = null, paused = false, acc = 0, last = 0, once = {}, held = null, hover = null, gap = 0, callT = 0;
+let S = null, bot = null, auto = null, paused = false, acc = 0, last = 0, once = {}, held = null, hover = null, gap = 0, callT = 0, queue = null;   // queue: a punch key pressed a moment early (during his own wind-up) is kept for 1.2 s, so a combo can be typed ahead
 const SPEED = +q.get('speed') || 0.6;   // the pace: the whole fight runs at 60% of the rules' clock (owner S599: "i want this lowd down")
 const fl = [{ h: '', t: 0 }, { h: '', t: 0 }], hkey = ['', ''];   // a fresh hit flashes that part of the holo
 const lvl = v => (v > 0.66 ? '' : v > 0.33 ? 'amber' : 'red');
@@ -48,7 +48,7 @@ for (const k of Object.keys(FIGHTERS)) { const d = document.createElement('div')
 function press(id, down) {
   if (id === 'bh' || id === 'bl') { const h = id === 'bh' ? 'head' : 'body'; if (down) held = h; else if (held === h) held = null; return; }
   if (!down) return;
-  if (D.punches[id]) once.cast = id; else if (id === 'ev') once.evade = true; else if (id === 'ft') once.feint = true; else if (id === 'cl') once.clinch = true; else if (D.stance[id]) once.stance = id;
+  if (D.punches[id]) queue = { id, t: performance.now() }; else if (id === 'ev') once.evade = true; else if (id === 'ft') once.feint = true; else if (id === 'cl') once.clinch = true; else if (D.stance[id]) once.stance = id;
 }
 const KEYS = { q: 'bh', e: 'bl', r: 'ev', f: 'ft', c: 'cl', z: 'press', x: 'hold', v: 'box' }; for (const [id, p] of Object.entries(D.punches)) KEYS[p.key] = id;
 addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (k === 'p') paused = !paused; else if (k === 'escape') { paused = true; $('menu').style.display = 'flex'; } else if (KEYS[k] && !e.repeat) press(KEYS[k], true); });
@@ -77,7 +77,7 @@ function play(att, id, out) { const m = MOVE[id]; let run = `${att ? 'red' : 'bl
 function onEv(e) {
   const p = e.id ? D.punches[e.id] : null, nm = p ? p.name : '';
   if (e.type === 'jab' || e.type === 'clean') fl[1 - e.who] = { h: e.h, t: performance.now() }; else if (e.type === 'blocked') fl[e.who] = { h: p.h, t: performance.now() };
-  if (e.type === 'windup') { close(e.who); ex[e.who] = { a: card(e.who, e.who === 0 ? e.id : '?', e.who === 0 ? nm + ' - ' + p.h.toUpperCase() : 'PUNCH COMING', e.who === 0 ? 'YOU THROW' : 'HE THROWS'), r: null }; }
+  if (e.type === 'windup') { close(e.who); ex[e.who] = { a: card(e.who, e.who === 0 ? e.id : '?', e.who === 0 ? nm + ' - ' + p.h.toUpperCase() : 'PUNCH COMING', e.k > 1 ? 'COMBO  ' + e.k + ' OF ' + D.combo.max : e.who === 0 ? 'YOU THROW' : 'HE THROWS'), k: e.k, r: null }; }
   else if (e.type === 'jab') { if (!anim && !S.f[0].cast && !S.f[1].cast) { const run = `${e.who ? 'red' : 'blue'}_${e.h === 'body' ? 'body_jab' : 'jab'}_${e.clean ? 'landed' : 'blocked'}`; if (rowOf(run, 0)) anim = { run, k0: 0, t0: performance.now(), ms: 70, jab: 1 }; } }
   else if (e.type === 'clean' && ex[e.who]) { const r = answer(e.who); setC(r, 'none', r.kind ? 'Wrong ' + r.kind : 'No answer'); res(r, '-' + Math.round(e.dmg), 'd'); if (e.cut && ex[1 - e.who]) { res(ex[1 - e.who].a, 'stopped', 'x'); close(1 - e.who); } play(e.who, e.id, 'landed'); close(e.who); }
   else if (e.type === 'blocked' && ex[1 - e.who]) { const r = answer(1 - e.who); setC(r, p.h === 'head' ? 'bh' : 'bl', e.late ? 'Late block  -' + D.block.offLate * 100 + '%' : 'CLEAN BLOCK  -' + D.block.off * 100 + '%'); res(r, '-' + Math.round(e.dmg), 'd'); play(1 - e.who, e.id, 'blocked'); close(1 - e.who); }
@@ -94,7 +94,7 @@ function onEv(e) {
 function cards() {   // live: the wind-up bars, his punch showing itself, the answer as it is given
   for (const att of [0, 1]) { const x = ex[att], f = S.f[att], d = S.f[1 - att]; if (!x || !f.cast) continue; const ci = castInfo(S, f);
     W(x.a.querySelector('.p i'), 100 * ci.el / ci.dur);
-    if (att === 1) { if (ci.known && !x.shown) { x.shown = 1; setC(x.a, ci.id, D.punches[ci.id].name + ' - ' + ci.h.toUpperCase()); } x.a.querySelector('.a').textContent = 'HE THROWS   ' + (ci.left / SPEED).toFixed(1) + ' s';
+    if (att === 1) { if (ci.known && !x.shown) { x.shown = 1; setC(x.a, ci.id, D.punches[ci.id].name + ' - ' + ci.h.toUpperCase()); } x.a.querySelector('.a').textContent = (x.k > 1 ? 'HIS COMBO ' + x.k + '   ' : 'HE THROWS   ') + (ci.left / SPEED).toFixed(1) + ' s';
       x.a.querySelector('.p u').style.width = 100 * D.evade.window + '%'; x.a.querySelector('.p s').style.left = 100 * D.reveal + '%'; }
     const kind = d.evadeAt >= f.cast.t0 ? 'evade' : d.block ? 'block' : '';
     if (kind) { const r = answer(att); if (r.kind !== kind + d.block) { r.kind = kind + d.block; r.kind = kind; setC(r, kind === 'evade' ? 'ev' : d.block === 'head' ? 'bh' : 'bl', kind === 'evade' ? 'Evade' : d.block === 'head' ? 'Block high' : 'Block low'); } } }
@@ -127,8 +127,11 @@ function hud(now) {
   $('sc').innerHTML = a.card + ' - ' + b.card + '<small>JUDGES: 10 A ROUND TO THE BETTER MAN, 9 TO THE OTHER, 1 OFF A KNOCKDOWN</small><small>THIS ROUND ' + (a.tally === b.tally ? 'LEVEL' : a.tally > b.tally ? 'YOURS' : 'HIS') + '  ' + a.tally + ' - ' + b.tally + '</small>'; if (now > callT) $('call').textContent = S.phase === 'count' ? 'COUNT ' + Math.max(1, Math.ceil(S.phaseT - S.t)) : paused ? 'PAUSED' : '';
   cards();
   for (const d of document.querySelectorAll('.sk')) { const id = d.dataset.id, [r, x] = reason(id), hot = (a.cast && a.cast.id === id) || (id === 'bh' && a.block === 'head') || (id === 'bl' && a.block === 'body') || a.stance === id;
+    const cb = D.punches[id] && !r && comboNext(S, a, id); d.classList.toggle('combo', !!cb); d.classList.toggle('queued', !!queue && queue.id === id);
+    if (D.punches[id]) d.querySelector('.c').textContent = Math.round(D.punches[id].cost * (cb ? D.combo.cost : 1));
     setBtn(d, r && !hot, typeof x === 'number' ? (x / SPEED).toFixed(1) : x, typeof x !== 'number', hot, r === 'stamina'); if (id === 'cl') d.querySelector('.c').textContent = 'x' + a.clinchLeft; }
-  W($('mycast').firstChild, a.cast ? 100 * (S.t - a.cast.t0) / a.cast.dur : 0);
+  const open = !a.cast && S.band <= 1 && S.t < (a.chainT || 0); $('mycast').classList.toggle('combo', open); $('combol').textContent = open ? 'COMBO OPEN: THROW A DIFFERENT PUNCH' : '';
+  W($('mycast').firstChild, a.cast ? 100 * (S.t - a.cast.t0) / a.cast.dur : open ? 100 * (a.chainT - S.t) / D.combo.window : 0);
   [...$('range').children].forEach((d, i) => { d.classList.toggle('on', i === S.band); d.classList.toggle('to', i === D.stance[a.stance].band && i !== S.band); }); W($('ropes'), 100 * a.back / D.backRoom); $('ropel').textContent = 'ROOM BEHIND YOU: ' + Math.round(a.back * 2) + ' OF ' + D.backRoom * 2 + ' STEPS' + (a.back <= 0 ? '  -  ON THE ROPES, REFILL HALVED' : '');
   const cost = hover && (D.punches[hover] ? D.punches[hover].cost : (DEF.find(o => o.id === hover) || {}).cost), gh = $('ghost');
   gh.style.display = cost ? 'block' : 'none'; if (cost) { gh.style.left = Math.max(0, a.stam - cost) + '%'; gh.style.width = Math.min(cost, a.stam) + '%'; }
@@ -136,7 +139,7 @@ function hud(now) {
 }
 function tip() {
   const T = $('tip'); if (!hover || !S) { T.style.display = 'none'; return; } const p = D.punches[hover], [r, x] = reason(hover); let h = '';
-  if (p) h = `<h4>${p.name}</h4><p><span class="d">${p.dmg} ${p.h}</span> &nbsp; <span class="g">${p.cost} stamina</span> &nbsp; ${(p.wind / SPEED).toFixed(1)} s wind-up<br>${p.bands.map(b => BANDS[b]).join(' / ')}${p.cd ? ' &nbsp; waits ' + Math.round(p.cd / SPEED) + ' s' : ''}<br>each opening: +${D.open.dmg * 100}% and through ${D.open.pierce * 100}% of a block</p>`;
+  if (p) h = `<h4>${p.name}</h4><p><span class="d">${p.dmg} ${p.h}</span> &nbsp; <span class="g">${p.cost} stamina</span> &nbsp; ${(p.wind / SPEED).toFixed(1)} s wind-up<br>${p.bands.map(b => BANDS[b]).join(' / ')}${p.cd ? ' &nbsp; waits ' + Math.round(p.cd / SPEED) + ' s' : ''}<br>each opening: +${D.open.dmg * 100}% and through ${D.open.pierce * 100}% of a block<br><span style="color:#e0b23c">combo:</span> right after another punch lands, ${(p.wind * D.combo.wind / SPEED).toFixed(1)} s wind-up, ${Math.round(p.cost * D.combo.cost)} stamina</p>`;
   else if (hover === 'bh' || hover === 'bl') h = `<h4>${hover === 'bh' ? 'Block high' : 'Block low'} (hold)</h4><p>raised before his punch shows what it is: <span class="g">-${D.block.off * 100}%</span> &nbsp; after: <span class="g">-${D.block.offLate * 100}%</span><br>you pay <span class="d">${D.block.pay * 100}%</span> of his punch in stamina; refill halved<br>at 0 stamina the guard breaks</p>`;
   else if (hover === 'ev') h = `<h4>Evade</h4><p><span class="g">${D.evade.cost} stamina</span> &nbsp; ${Math.round(D.evade.cd / SPEED)} s wait<br>press inside the green end of his bar: he misses, +1 opening, your next punch has no wait<br>too early: wasted</p>`;
   else if (hover === 'ft') h = `<h4>Feint</h4><p><span class="g">${D.feint.cost} stamina</span> &nbsp; ${(D.feint.cd / SPEED).toFixed(1)} s wait<br>cancels your own wind-up (half its stamina back)<br>if he had already blocked or evaded: +1 opening</p>`;
@@ -182,7 +185,8 @@ function finish() {
 }
 function frame(ts) {
   const dt = Math.min(0.1, (ts - last) / 1000) * (+q.get('fast') || 1) * SPEED; last = ts;
-  if (S && !paused && !S.over) { acc += dt; while (acc >= D.tick && !S.over) { acc -= D.tick; const inp = auto ? auto(S, 0) : Object.assign({ block: held }, once); once = {}; step(S, [inp, bot(S, 1)]); for (const e of S.ev) onEv(e); } if (S.over) finish(); }
+  if (S && !paused && !S.over) { acc += dt; while (acc >= D.tick && !S.over) { acc -= D.tick; if (queue && (performance.now() - queue.t > 1200 || canCast(S, S.f[0], queue.id) === '')) { if (performance.now() - queue.t <= 1200) once.cast = queue.id; queue = null; }
+      const inp = auto ? auto(S, 0) : Object.assign({ block: held }, once); once = {}; step(S, [inp, bot(S, 1)]); for (const e of S.ev) onEv(e); } if (S.over) finish(); }
   draw(ts); hud(ts); requestAnimationFrame(frame);
 }
 if (q.get('b')) start(q.get('b')); requestAnimationFrame(frame);

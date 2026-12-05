@@ -1,17 +1,28 @@
-Bout b3: John tfy0 v Tempo. Round 3 of 3, exchange 2 of 10. The judges: 18-20.
+Bout b3: John d6o0 v Tempo. Round 3 of 3, exchange 5 of 10. The judges: 18-20.
 Range: Close. Tempo has the lead.
-You - John tfy0: head 50/124, body 50/67, stamina 25/28, guard 6/6, HEAD HURT.
-Him - Tempo: head 43/122, body 52/65, stamina 10/28, guard 6/6, HEAD HURT.
-Tempo leads: you see his Left Hook and 2 more card(s) face down.
-YOUR MOVE (react): pick one of the 3 actions.
-What just happened: Tempo's corner: his head, +5 / John tfy0's corner: his head, +5 / Tempo steps in - Close / Tempo leads: Cross and 2 more / John tfy0 answers: Clinch / John tfy0 ties him up (rolled 5 under 80%): the referee breaks them at Mid / Tempo has the lead (he keeps it)
+You - John d6o0: head 41/122, body 46/65, stamina 28/28, guard 6/6, HEAD HURT.
+Him - Tempo: head 78/122, body 48/65, stamina 3/28, guard 6/6.
+Tempo leads: you see his a BODY punch and 1 more card(s) face down.
+YOUR MOVE (answer): pick one of the 13 actions.
+What just happened: Tempo leads: a BODY punch and 3 more / John d6o0 is caught stepping back (rolled 89 over 64%) / Tempo's Body Jab: HIT (rolled 39 under 77% - 2 to the body) / Tempo's Left Hook: MISS (rolled 83 over 73%) / Tempo's Cross was a FEINT: John d6o0 did not bite / Tempo's Right Hook: HIT (rolled 46 under 58% - 8 to the head) / Tempo has the lead (a clean punch landed)
 Think about now:
-- A window is open: something just went wrong for one man. Options: Cover up, Clinch, Take it.
-- Stamina: you 25/28, him 10/28 - every card costs stamina; his head is HURT: a crit to the head now is a knockdown; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 18-20 against you.
-Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
-Your own notes so far this bout (newest last): My hurt head is what he's hunting, and one crit there knocks me down. Five more head points buys margin while I chase the knockdown I need. | Trading lets all three of his punches land free, and each crit is a knockdown on my hurt head. The clinch holds 80% and smothers all three, and the round's fres | My head isn't hurt anymore, so his crits won't drop me, but his still will. The uppercut matches his hook to the head, hits 60% and crits 31%, which would be th
+- Tempo leads with a a BODY punch and 1 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
+- Tempo has thrown: Right Hook 8, Left Hook 7, Cross 5, Body Jab 4, Left Body Hook 4, Jab 3 - what usually follows his a BODY punch?
+- Stamina: you 28/28, him 3/28 - every card costs stamina; HE is tired: push now; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 18-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): Four cards at Close will likely end in head hooks on my hurt head. My second clinch still holds 80%, better than the 64% step back. | A head opener with two more coming, likely hooks. A high block stops 88% of every head punch in the combination and saves my clinch. | Four cards likely mix body and head hooks. A third clinch costs a point, so stepping back at 64% can make all his hooks fall short.
 YOUR MOVES:
-1) Cover up [cost 1]
-2) Clinch [cost 2]
-3) Take it [cost 0]
+1) Take it [cost 0] - against a BODY punch (his 2 fitting cards): stops it 0% on average; it hits 61%, crit 14%
+2) Block high [cost 1] - against a BODY punch (his 2 fitting cards): stops it 0% on average; it hits 61%, crit 14%
+3) Block low [cost 1] - against a BODY punch (his 2 fitting cards): stops it 88% on average; it hits 61%, crit 14%
+4) Slip [cost 1] - against a BODY punch (his 2 fitting cards): stops it 27% on average; it hits 61%, crit 19%
+5) Roll [cost 1] - against a BODY punch (his 2 fitting cards): stops it 27% on average; it hits 61%, crit 19%
+6) Step back [cost 1] - gets away 64% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 71%, crit 12%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 71%, crit 12%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 61%, crit 17%, damage 6 (crit 11); his punches meet no defence
+10) Trade: Left Hook [cost 2] - your Left Hook: hit 67%, crit 22%, damage 8 (crit 15); his punches meet no defence
+11) Trade: Right Hook [cost 2] - your Right Hook: hit 67%, crit 22%, damage 8 (crit 15); his punches meet no defence
+12) Trade: Left Body Hook [cost 2] - your Left Body Hook: hit 69%, crit 22%, damage 6 (crit 11); his punches meet no defence
+13) Clinch [cost 2] - holds 80%: no punch lands
 Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

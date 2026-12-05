@@ -1,0 +1,27 @@
+{
+ "fun": 6,
+ "mechanics": 6,
+ "depth": 5,
+ "clarity": 5,
+ "fifth_axis": "reads beat dice",
+ "fifth": 4,
+ "lowest": "fifth: reads beat dice",
+ "changes": [
+  "Cut the late-round swing of the dice: let a read that matches his last three habits add hit chance, so a correct three-punch read at 67% can't whiff entirely, and show me a 'read bonus' line in the log.",
+  "Make the hidden lead readable: after his first card, show a hint tied to his stamina and range (e.g. 'at Close with 3 stamina: likely one 2-cost hook'), so blind slip and roll at 27% stop being traps and more than block high, clinch and step back stay live.",
+  "Explain every round score in game words: when ring generalship or aggression outweighs damage (b3 R2 lost on ring 0-2 at 8 v 9 points), show the swing that decided it during the round, not only at the bell."
+ ],
+ "moment": {
+  "bout": "r1_H1A_john_h3",
+  "lines": "#176-#198",
+  "what": "I broke his body, hurt his head, crit him four times and won R3 18 v 8 on points, but the last combination missed all three punches at 67-71% and no knockdown came. I lost 28-29 on a round taken earlier on ring generalship. The right plan and dominant play lost to three dice rolls and an opaque scoring line, so a correct read doesn't feel rewarded."
+ },
+ "summary": "The hidden lead adds real tension: reading his body-then-right-hook habit and running him out of stamina is satisfying, and the body-opener-into-hooks recipe paid off well. But blind answers collapse into block high, clinch or step back, and close bouts are decided by dice streaks and unexplained ring and aggression scores more than by reads.",
+ "seat": "john",
+ "v": "H1A",
+ "bouts": [
+  "r1_H1A_john_h1",
+  "r1_H1A_john_h2",
+  "r1_H1A_john_h3"
+ ]
+}

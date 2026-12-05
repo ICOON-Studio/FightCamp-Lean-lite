@@ -1,30 +1,29 @@
-Bout b1: John zdz0 v Tempo. Round 2 of 3, exchange 2 of 10. The judges: 9-10.
+Bout b1: John d6m0 v Tempo. Round 2 of 3, exchange 3 of 10. The judges: 9-10.
 Range: Close. Tempo has the lead.
-You - John zdz0: head 68/122, body 59/65, stamina 30/31, guard 6/6.
-Him - Tempo: head 106/122, body 61/65, stamina 14/28, guard 6/6.
-Tempo leads: you see his Left Body Hook and 3 more card(s) face down.
+You - John d6m0: head 84/124, body 60/67, stamina 28/28, guard 6/6.
+Him - Tempo: head 122/122, body 52/65, stamina 10/28, guard 6/6.
+Tempo leads: you see his a BODY punch and 2 more card(s) face down.
 YOUR MOVE (answer): pick one of the 14 actions.
-What just happened: Tempo's corner: his legs, +4 stamina / John zdz0's corner: his head, +5 / John zdz0 leads: Body Cross and 1 more / Tempo answers: Slip / John zdz0's Body Cross: SLIPPED (his slip 58%: rolled 33) / Tempo counters / Tempo's Cross: MISS (rolled 92 over 74%) / Tempo has the lead (made him miss and countered)
+What just happened: Tempo steps in - Close / Tempo leads: a BODY punch and 1 more / John d6m0 answers: Block low / Tempo's Left Body Hook: BLOCKED (his block 88%: rolled 16) / Tempo's Left Hook: CRIT (rolled 1 under crit 17% (+15 Left Hook, +6 Timing, -4 his Chin) - 14 to the head) / Tempo presses / Tempo's Left Hook: HIT (rolled 47 under 76% - 8 to the head) / Tempo has the lead (the critical hit)
 Think about now:
-- Tempo leads with a Left Body Hook and 3 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
-- Best stop on paper: Block low (88%, costs 1 stamina). A slip or roll that works can open a counter.
-- Tempo has thrown: Cross 4, Left Body Hook 3, Right Hook 3, Left Hook 3, Jab 3, Body Jab 1 - what usually follows his Left Body Hook?
-- Stamina: you 30/31, him 14/28 - every card costs stamina; the judges have it 9-10 against you.
-Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
-Your own notes so far this bout (newest last): Last exchange of the round and he's on 1 stamina. He blocked high, so I lead to the body, then two head shots to steal the round. | My head is at 52% and he hunts it with hooks. +5 head is the biggest fix, and my stamina is already full. | He slips straights to the head. A body cross lead gets past that, then the check hook comes at 29% crit while my stamina is full.
+- Tempo leads with a a BODY punch and 2 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
+- Tempo has thrown: Left Hook 4, Right Hook 4, Jab 4, Left Body Hook 3, Cross 2, Body Jab 1 - what usually follows his a BODY punch?
+- Stamina: you 28/28, him 10/28 - every card costs stamina; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): My stamina is full, so legs add nothing. My body is my lowest at 82% and he keeps landing body hooks. The body pick also gives +1 stamina an exchange. | Straight punches at Mid get past his roll. The body jab hits 78% with 46% crit and adds crit to the cross and overhand behind it, and I have 10 more stamina tha | A body punch leads only two cards. The low block stops 88%, and like the high block it seems to check every punch at that height. I'm saving the clinch.
 YOUR MOVES:
-1) Take it [cost 0] - does not stop a Left Body Hook; it hits 72%, crit 19%
-2) Block high [cost 1] - does not stop a Left Body Hook; it hits 72%, crit 19%
-3) Block low [cost 1] - stops his Left Body Hook 88%; it hits 72%, crit 19%
-4) Slip [cost 1] - does not stop a Left Body Hook; it hits 72%, crit 29% (you move INTO it: +2 damage)
-5) Roll [cost 1] - stops his Left Body Hook 54%; it hits 72%, crit 19%
-6) Step back [cost 1] - gets away 67% (then his punches may fall short)
-7) Trade: Jab [cost 1] - your Jab: hit 74%, crit 9%, damage 3 (crit 5); his punches meet no defence
-8) Trade: Body Jab [cost 1] - your Body Jab: hit 74%, crit 9%, damage 2 (crit 3); his punches meet no defence
-9) Trade: Cross [cost 2] - your Cross: hit 64%, crit 14%, damage 5 (crit 9); his punches meet no defence
-10) Trade: Left Hook [cost 2] - your Left Hook: hit 70%, crit 19%, damage 7 (crit 12); his punches meet no defence
-11) Trade: Stiff Jab [cost 1] - your Stiff Jab: hit 70%, crit 9%, damage 3 (crit 5); his punches meet no defence
-12) Trade: Check Hook [cost 2] - your Check Hook: hit 70%, crit 19%, damage 6 (crit 11); his punches meet no defence
-13) Trade: Body Cross [cost 2] - your Body Cross: hit 64%, crit 14%, damage 4 (crit 7); his punches meet no defence
+1) Take it [cost 0] - against a BODY punch (his 2 fitting cards): stops it 0% on average; it hits 79%, crit 12%
+2) Block high [cost 1] - against a BODY punch (his 2 fitting cards): stops it 0% on average; it hits 79%, crit 12%
+3) Block low [cost 1] - against a BODY punch (his 2 fitting cards): stops it 88% on average; it hits 79%, crit 12%
+4) Slip [cost 1] - against a BODY punch (his 2 fitting cards): stops it 27% on average; it hits 79%, crit 17%
+5) Roll [cost 1] - against a BODY punch (his 2 fitting cards): stops it 27% on average; it hits 79%, crit 17%
+6) Step back [cost 1] - gets away 61% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 68%, crit 6%, damage 4 (crit 7); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 68%, crit 36%, damage 3 (crit 5); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 58%, crit 11%, damage 7 (crit 13); his punches meet no defence
+10) Trade: Left Hook [cost 2] - your Left Hook: hit 64%, crit 16%, damage 9 (crit 17); his punches meet no defence
+11) Trade: Overhand [cost 3] - your Overhand: hit 56%, crit 21%, damage 12 (crit 26); his punches meet no defence
+12) Trade: Uppercut [cost 3] - your Uppercut: hit 60%, crit 21%, damage 12 (crit 26); his punches meet no defence
+13) Trade: Left Body Hook [cost 2] - your Left Body Hook: hit 66%, crit 46%, damage 7 (crit 13); his punches meet no defence
 14) Clinch [cost 2] - holds 80%: no punch lands
 Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

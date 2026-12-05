@@ -1,29 +1,75 @@
-Bout b1: John zdz0 v Tempo. Round 3 of 3, exchange 7 of 10. The judges: 17-20.
-Range: Mid. Tempo has the lead.
-You - John zdz0: head 41/122, body 54/65, stamina 26/31, guard 6/6, HEAD HURT.
-Him - Tempo: head 65/122, body 65/65, stamina 5/28, guard 6/6.
-Tempo leads: you see his Body Jab and 2 more card(s) face down.
-YOUR MOVE (answer): pick one of the 13 actions.
-What just happened: Tempo steps in - Close / Tempo leads: Left Body Hook and 2 more / John zdz0 steps back (rolled 23 under 67%) - Mid / Tempo's Left Body Hook: FALLS SHORT / Tempo's Left Hook: FALLS SHORT / Tempo's Cross: CRIT (rolled 31 under crit 34% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach, +10 he is hurt) - 11 to the head) / John zdz0 is rocked but his chin holds (rolled 29 under 72%) / Tempo presses / Tempo's Cross: HIT (rolled 55 under 74% - 6 to the head) / Tempo has the lead (the critical hit)
+Your last reply was refused: you are at Close: no step in. Start your reply with the line PICK <number>.
+
+Bout b1: John d6m0 v Tempo. Round 3 of 3, exchange 9 of 10. The judges: 18-20.
+Range: Close. John d6m0 has the lead.
+You - John d6m0: head 63/124, body 44/67, stamina 14/28, guard 6/6.
+Him - Tempo: head 113/122, body 44/65, stamina 2/28, guard 6/6.
+YOUR MOVE (lead): pick one of the 58 actions.
+What just happened: Tempo leads: a BODY punch and 1 more / John d6m0 answers: Block low / Tempo's Left Body Hook: BLOCKED (his block 88%: rolled 33) / Tempo's Right Hook: MISS (rolled 77 over 76%) / John d6m0 has the lead (every punch was stopped) / John d6m0 leads: a HEAD punch and 2 more / Tempo answers: Trade, Right Hook / John d6m0's Left Hook: HIT (rolled 32 under 64% - 9 to the head) / Tempo's Right Hook: HIT (rolled 69 under 76% - 8 to the head) / it stops John d6m0's combination / John d6m0 has the lead (a clean punch landed) / John d6m0 leads: a BODY punch and 2 more / Tempo answers: Trade, Jab / John d6m0's Left Body Hook: CRIT (rolled 45 under crit 60% (+15 Left Body Hook, +3 Timing, -2 his Chin, +15 he is punching, +30 body work) - 13 to the body - it takes 3 stamina) / Tempo's Jab: MISS (rolled 75 over 65%) / John d6m0's Uppercut: MISS (rolled 81 over 60%) / John d6m0's Overhand: MISS (rolled 74 over 56%) / John d6m0 has the lead (the critical hit)
 Think about now:
-- Tempo leads with a Body Jab and 2 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
-- Best stop on paper: Block low (88%, costs 1 stamina). A slip or roll that works can open a counter.
-- Tempo has thrown: Cross 8, Left Hook 7, Left Body Hook 6, Right Hook 5, Jab 5, Body Jab 3 - what usually follows his Body Jab?
-- Stamina: you 26/31, him 5/28 - every card costs stamina; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 17-20 against you.
-Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
-Your own notes so far this bout (newest last): My head is hurt and two head punches likely follow his body jab. Clinching holds 80% and stops all three cards, which guards against a second knockdown. | The body jab landed and two more cards are coming at my hurt head. Clinching ties him up and stops the follow-ups, so I don't get knocked down again. | The holding warning drops my clinch to 60%. Stepping back works 67% of the time, and his body-hook combos have fallen short before, which keeps my hurt head saf
+- Range Close. From here you reach with Jab, Body Jab, Cross, Left Hook, Overhand, Uppercut, Left Body Hook.
+- You lead: he sees only your FIRST punch and how many cards follow, then answers. Best single punch now: Uppercut - hit 60%, crit 21%, damage 12 (crit 26).
+- Tempo has answered 7 times: Trade a punch 3, Slip 2, Roll 1, Block low 1 - open with a punch his favourite answer does not stop.
+- Stamina: you 14/28, him 2/28 - every card costs stamina; HE is tired: push now; the judges have it 18-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): The low block stops his body punch 88% and is the surest answer here. A failed step back would leave both punches landing clean on my hurt head. He's tiring at  | He blocked my last body opener low, so I go to the head this time. A hook beats his favourite slip, and he's tiring at 6 stamina. I need big shots. | He's gassed at 5 stamina and keeps trading. The body hook has 46% crit and adds crit to the uppercut and overhand behind it. I need big damage to close the gap.
 YOUR MOVES:
-1) Take it [cost 0] - does not stop a Body Jab; it hits 84%, crit 19%
-2) Block high [cost 1] - does not stop a Body Jab; it hits 84%, crit 19%
-3) Block low [cost 1] - stops his Body Jab 88%; it hits 84%, crit 19%
-4) Slip [cost 1] - stops his Body Jab 54%; it hits 84%, crit 19%
-5) Roll [cost 1] - does not stop a Body Jab; it hits 84%, crit 29% (you move INTO it: +2 damage)
-6) Step back [cost 1] - gets away 67% (then his punches may fall short)
-7) Trade: Jab [cost 1] - your Jab: hit 84%, crit 9%, damage 3 (crit 5); his punches meet no defence
-8) Trade: Body Jab [cost 1] - your Body Jab: hit 84%, crit 9%, damage 2 (crit 3); his punches meet no defence
-9) Trade: Cross [cost 2] - your Cross: hit 74%, crit 14%, damage 5 (crit 9); his punches meet no defence
-10) Trade: Stiff Jab [cost 1] - your Stiff Jab: hit 80%, crit 9%, damage 3 (crit 5); his punches meet no defence
-11) Trade: Check Hook [cost 2] - your Check Hook: hit 70%, crit 19%, damage 6 (crit 11); his punches meet no defence
-12) Trade: Body Cross [cost 2] - your Body Cross: hit 74%, crit 14%, damage 4 (crit 7); his punches meet no defence
-13) Clinch [cost 2] - holds 60%: no punch lands
+1) Take a breath (+4 stamina) [cost 0]
+2) Step back (no punch) [cost 1]
+3) Jab [cost 1] - Jab@Close hit 68% crit 6% dmg 4(7)
+4) Body Jab [cost 1] - Body Jab@Close hit 68% crit 36% dmg 3(5)
+5) Cross [cost 2] - Cross@Close hit 58% crit 11% dmg 7(13)
+6) Left Hook [cost 2] - Left Hook@Close hit 64% crit 16% dmg 9(17)
+7) Overhand [cost 3] - Overhand@Close hit 56% crit 21% dmg 12(26)
+8) Uppercut [cost 3] - Uppercut@Close hit 60% crit 21% dmg 12(26)
+9) Left Body Hook [cost 2] - Left Body Hook@Close hit 66% crit 46% dmg 7(13)
+10) Jab, Step back [cost 2] - Jab@Close hit 68% crit 6% dmg 4(7)
+11) Body Jab, Step back [cost 2] - Body Jab@Close hit 68% crit 36% dmg 3(5)
+12) Cross, Step back [cost 3] - Cross@Close hit 58% crit 11% dmg 7(13)
+13) Left Hook, Step back [cost 3] - Left Hook@Close hit 64% crit 16% dmg 9(17)
+14) Overhand, Step back [cost 4] - Overhand@Close hit 56% crit 21% dmg 12(26)
+15) Uppercut, Step back [cost 4] - Uppercut@Close hit 60% crit 21% dmg 12(26)
+16) Left Body Hook, Step back [cost 3] - Left Body Hook@Close hit 66% crit 46% dmg 7(13)
+17) Jab, Body Jab [cost 2] - Jab@Close hit 68% crit 6% dmg 4(7); Body Jab@Close hit 68% crit 46% dmg 3(5)
+18) Jab, Cross [cost 3] - Jab@Close hit 68% crit 6% dmg 4(7); Cross@Close hit 58% crit 21% dmg 7(13)
+19) Jab, Left Hook [cost 3] - Jab@Close hit 68% crit 6% dmg 4(7); Left Hook@Close hit 64% crit 26% dmg 9(17)
+20) Jab, Overhand [cost 4] - Jab@Close hit 68% crit 6% dmg 4(7); Overhand@Close hit 56% crit 31% dmg 12(26)
+21) Jab, Uppercut [cost 4] - Jab@Close hit 68% crit 6% dmg 4(7); Uppercut@Close hit 60% crit 31% dmg 12(26)
+22) Jab, Left Body Hook [cost 3] - Jab@Close hit 68% crit 6% dmg 4(7); Left Body Hook@Close hit 66% crit 56% dmg 7(13)
+23) Body Jab, Jab [cost 2] - Body Jab@Close hit 68% crit 36% dmg 3(5); Jab@Close hit 68% crit 16% dmg 4(7)
+24) Body Jab, Cross [cost 3] - Body Jab@Close hit 68% crit 36% dmg 3(5); Cross@Close hit 58% crit 21% dmg 7(13)
+25) Body Jab, Left Hook [cost 3] - Body Jab@Close hit 68% crit 36% dmg 3(5); Left Hook@Close hit 64% crit 26% dmg 9(17)
+26) Body Jab, Overhand [cost 4] - Body Jab@Close hit 68% crit 36% dmg 3(5); Overhand@Close hit 56% crit 31% dmg 12(26)
+27) Body Jab, Uppercut [cost 4] - Body Jab@Close hit 68% crit 36% dmg 3(5); Uppercut@Close hit 60% crit 31% dmg 12(26)
+28) Body Jab, Left Body Hook [cost 3] - Body Jab@Close hit 68% crit 36% dmg 3(5); Left Body Hook@Close hit 66% crit 46% dmg 7(13)
+29) Cross, Jab [cost 3] - Cross@Close hit 58% crit 11% dmg 7(13); Jab@Close hit 68% crit 6% dmg 4(7)
+30) Cross, Body Jab [cost 3] - Cross@Close hit 58% crit 11% dmg 7(13); Body Jab@Close hit 68% crit 36% dmg 3(5)
+31) Cross, Left Hook [cost 4] - Cross@Close hit 58% crit 11% dmg 7(13); Left Hook@Close hit 64% crit 16% dmg 9(17)
+32) Cross, Overhand [cost 5] - Cross@Close hit 58% crit 11% dmg 7(13); Overhand@Close hit 56% crit 21% dmg 12(26)
+33) Cross, Uppercut [cost 5] - Cross@Close hit 58% crit 11% dmg 7(13); Uppercut@Close hit 60% crit 21% dmg 12(26)
+34) Cross, Left Body Hook [cost 4] - Cross@Close hit 58% crit 11% dmg 7(13); Left Body Hook@Close hit 66% crit 46% dmg 7(13)
+35) Left Hook, Jab [cost 3] - Left Hook@Close hit 64% crit 16% dmg 9(17); Jab@Close hit 68% crit 6% dmg 4(7)
+36) Left Hook, Body Jab [cost 3] - Left Hook@Close hit 64% crit 16% dmg 9(17); Body Jab@Close hit 68% crit 36% dmg 3(5)
+37) Left Hook, Cross [cost 4] - Left Hook@Close hit 64% crit 16% dmg 9(17); Cross@Close hit 58% crit 11% dmg 7(13)
+38) Left Hook, Overhand [cost 5] - Left Hook@Close hit 64% crit 16% dmg 9(17); Overhand@Close hit 56% crit 21% dmg 12(26)
+39) Left Hook, Uppercut [cost 5] - Left Hook@Close hit 64% crit 16% dmg 9(17); Uppercut@Close hit 60% crit 21% dmg 12(26)
+40) Left Hook, Left Body Hook [cost 4] - Left Hook@Close hit 64% crit 16% dmg 9(17); Left Body Hook@Close hit 66% crit 46% dmg 7(13)
+41) Overhand, Jab [cost 4] - Overhand@Close hit 56% crit 21% dmg 12(26); Jab@Close hit 68% crit 6% dmg 4(7)
+42) Overhand, Body Jab [cost 4] - Overhand@Close hit 56% crit 21% dmg 12(26); Body Jab@Close hit 68% crit 36% dmg 3(5)
+43) Overhand, Cross [cost 5] - Overhand@Close hit 56% crit 21% dmg 12(26); Cross@Close hit 58% crit 11% dmg 7(13)
+44) Overhand, Left Hook [cost 5] - Overhand@Close hit 56% crit 21% dmg 12(26); Left Hook@Close hit 64% crit 16% dmg 9(17)
+45) Overhand, Uppercut [cost 6] - Overhand@Close hit 56% crit 21% dmg 12(26); Uppercut@Close hit 60% crit 21% dmg 12(26)
+46) Overhand, Left Body Hook [cost 5] - Overhand@Close hit 56% crit 21% dmg 12(26); Left Body Hook@Close hit 66% crit 46% dmg 7(13)
+47) Uppercut, Jab [cost 4] - Uppercut@Close hit 60% crit 21% dmg 12(26); Jab@Close hit 68% crit 6% dmg 4(7)
+48) Uppercut, Body Jab [cost 4] - Uppercut@Close hit 60% crit 21% dmg 12(26); Body Jab@Close hit 68% crit 36% dmg 3(5)
+49) Uppercut, Cross [cost 5] - Uppercut@Close hit 60% crit 21% dmg 12(26); Cross@Close hit 58% crit 11% dmg 7(13)
+50) Uppercut, Left Hook [cost 5] - Uppercut@Close hit 60% crit 21% dmg 12(26); Left Hook@Close hit 64% crit 16% dmg 9(17)
+51) Uppercut, Overhand [cost 6] - Uppercut@Close hit 60% crit 21% dmg 12(26); Overhand@Close hit 56% crit 21% dmg 12(26)
+52) Uppercut, Left Body Hook [cost 5] - Uppercut@Close hit 60% crit 21% dmg 12(26); Left Body Hook@Close hit 66% crit 46% dmg 7(13)
+53) Left Body Hook, Jab [cost 3] - Left Body Hook@Close hit 66% crit 46% dmg 7(13); Jab@Close hit 68% crit 16% dmg 4(7)
+54) Left Body Hook, Body Jab [cost 3] - Left Body Hook@Close hit 66% crit 46% dmg 7(13); Body Jab@Close hit 68% crit 36% dmg 3(5)
+55) Left Body Hook, Cross [cost 4] - Left Body Hook@Close hit 66% crit 46% dmg 7(13); Cross@Close hit 58% crit 21% dmg 7(13)
+56) Left Body Hook, Left Hook [cost 4] - Left Body Hook@Close hit 66% crit 46% dmg 7(13); Left Hook@Close hit 64% crit 26% dmg 9(17)
+57) Left Body Hook, Overhand [cost 5] - Left Body Hook@Close hit 66% crit 46% dmg 7(13); Overhand@Close hit 56% crit 31% dmg 12(26)
+58) Left Body Hook, Uppercut [cost 5] - Left Body Hook@Close hit 66% crit 46% dmg 7(13); Uppercut@Close hit 60% crit 31% dmg 12(26)
 Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

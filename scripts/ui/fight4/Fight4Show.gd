@@ -48,6 +48,14 @@ static func out_of(e: Dictionary, nx: Dictionary) -> String:
 	return str(e.res)
 
 
+## GROUNDLOCK1 (S596; CASCREFINE1's lookup): the reaction picture by the damage - a crit plays the stagger run, a shot of BIG
+## or more the heavy run, the rest the light one (Fight4RingRuns.ALT falls back crit -> heavy -> landed)
+static func tier(e: Dictionary, out: String) -> String:
+	if out != "landed":
+		return out
+	return "landed_crit" if e.res == "crit" else "landed_heavy" if int(e.get("dmg", 0)) >= BIG else "landed"
+
+
 ## a trade in the log: his punch, then the punch of the man who answered "Trade" (fight4.html isTrade)
 static func is_trade(L: Array, i: int) -> bool:
 	var e: Dictionary = L[i]
@@ -138,7 +146,7 @@ func punch(e: Dictionary, nx: Dictionary, L: Array, i: int) -> void:
 		await _knockdown(e, d, not (Beats.has(nx, "end") or (i + 2 < L.size() and Beats.has(L[i + 2], "end"))), cin)
 	if not done:
 		ring.cues.append(cue(e, out))   # GODOTFIGHT3: the punch sounds at its contact frame
-		await ring.play_scene([{"r": Ring.run_for(col(e.k), Ring.FAM[e.id], out, d)}], cin, cout)
+		await ring.play_scene([{"r": Ring.run_for(col(e.k), Ring.FAM[e.id], tier(e, out), d)}], cin, cout)
 	crit_shown = e.res == "crit" and out != "ko"
 	if (e.res == "hit" or e.res == "crit") and (e.res == "crit" or int(e.get("dmg", 0)) >= BIG):
 		ring.hurt_now[1 - int(e.k)] = true   # EXCHFLOW2: the man hit by a big shot waits hurt

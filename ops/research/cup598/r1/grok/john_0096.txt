@@ -1,57 +1,25 @@
-Bout b3: John tfy0 v Tempo. Round 2 of 3, exchange 9 of 10. The judges: 9-10.
-Range: Close. John tfy0 has the lead.
-You - John tfy0: head 60/124, body 50/67, stamina 16/28, guard 6/6, HEAD HURT.
-Him - Tempo: head 43/122, body 52/65, stamina 1/28, guard 6/6, HEAD HURT.
-YOUR MOVE (lead): pick one of the 41 actions.
-What just happened: Tempo leads: Jab / John tfy0 answers: Trade, Left Hook / Tempo's Jab: HIT (rolled 37 under 65% - 3 to the head - John tfy0's head is HURT) / John tfy0's Left Hook: CRIT (rolled 4 under crit 26% (+15 Left Hook, +3 Timing, -2 his Chin, +10 he has no stamina) - 19 to the head - Tempo's head is HURT) / Tempo is rocked but his chin holds (rolled 53 under 72%) / John tfy0 has the lead (the critical hit)
+Bout b3: John d6o0 v Tempo. Round 3 of 3, exchange 1 of 10. The judges: 18-20.
+Range: Mid. Tempo has the lead.
+You - John d6o0: head 53/122, body 51/65, stamina 28/28, guard 6/6, HEAD HURT.
+Him - Tempo: head 78/122, body 48/65, stamina 16/28, guard 6/6.
+Tempo leads: you see his a BODY punch and 2 more card(s) face down.
+YOUR MOVE (answer): pick one of the 10 actions.
+What just happened: Tempo's corner: his body, +5 / John d6o0's corner: his head, +5
 Think about now:
-- Range Close. From here you reach with Jab, Body Jab, Cross, Left Hook, Overhand, Uppercut, Left Body Hook.
-- You lead: he sees only your FIRST punch and how many cards follow, then answers. Best single punch now: Uppercut - hit 50%, crit 31%, damage 14 (crit 30).
-- Tempo has answered 6 times: Slip 2, Block low 1, Roll 1, Block high 1, Clinch 1 - open with a punch his favourite answer does not stop.
-- Stamina: you 16/28, him 1/28 - every card costs stamina; HE is tired: push now; his head is HURT: a crit to the head now is a knockdown; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 9-10 against you.
-Match rule: your opener must match his last punch, Jab (HEAD or STRAIGHT); a match by both is a clean counter.
-Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
-Your own notes so far this bout (newest last): I'm behind and have more head left, 80 to his 62. The uppercut matches his cross to the head and hits 60% for 12, with a 21% crit chance. His tired three-card f | He's at 2 stamina and only throwing a jab and one more, so his return fire is small. The uppercut matches his jab to the head and hits 60% for 12, with a 21% cr | He's at 1 stamina with a lone jab, so trading costs me only 3 at most. The hook matches it to the head and lands 64% for 9, cheaper than the overhand.
+- Tempo leads with a a BODY punch and 2 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
+- Tempo has thrown: Right Hook 6, Left Hook 5, Cross 4, Jab 3, Body Jab 2, Left Body Hook 2 - what usually follows his a BODY punch?
+- Stamina: you 28/28, him 16/28 - every card costs stamina; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 18-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): He throws one tired punch that hits 58%, and I'm behind 9-10. Trading the left hook gets the punching crit bonus, so I'm swapping blows on good terms. | The body jab beats his roll and slip and lifts the hook to 32% crit. My head is hurt, so I step back after to avoid a counter knockdown. | My head is my weakest spot at 39% and hurt, so any crit on me is a knockdown. My stamina is already full, so the head fix helps most.
 YOUR MOVES:
-1) Take a breath (+4 stamina) [cost 0]
-2) Step back (no punch) [cost 1]
-3) Jab [cost 1] - Jab@Close hit 58% crit 16% dmg 5(8)
-4) Body Jab [cost 1] - Body Jab@Close hit 58% crit 36% dmg 3(5)
-5) Cross [cost 2] - Cross@Close hit 48% crit 21% dmg 8(15)
-6) Left Hook [cost 2] - Left Hook@Close hit 54% crit 26% dmg 10(19)
-7) Overhand [cost 3] - Overhand@Close hit 46% crit 31% dmg 14(30)
-8) Uppercut [cost 3] - Uppercut@Close hit 50% crit 31% dmg 14(30)
-9) Jab, Step back [cost 2] - Jab@Close hit 58% crit 16% dmg 5(8)
-10) Body Jab, Step back [cost 2] - Body Jab@Close hit 58% crit 36% dmg 3(5)
-11) Cross, Step back [cost 3] - Cross@Close hit 48% crit 21% dmg 8(15)
-12) Left Hook, Step back [cost 3] - Left Hook@Close hit 54% crit 26% dmg 10(19)
-13) Overhand, Step back [cost 4] - Overhand@Close hit 46% crit 31% dmg 14(30)
-14) Uppercut, Step back [cost 4] - Uppercut@Close hit 50% crit 31% dmg 14(30)
-15) Jab, Body Jab [cost 2] - Jab@Close hit 58% crit 16% dmg 5(8); Body Jab@Close hit 58% crit 46% dmg 3(5)
-16) Jab, Cross [cost 3] - Jab@Close hit 58% crit 16% dmg 5(8); Cross@Close hit 48% crit 31% dmg 8(15)
-17) Jab, Left Hook [cost 3] - Jab@Close hit 58% crit 16% dmg 5(8); Left Hook@Close hit 54% crit 36% dmg 10(19)
-18) Jab, Overhand [cost 4] - Jab@Close hit 58% crit 16% dmg 5(8); Overhand@Close hit 46% crit 41% dmg 14(30)
-19) Jab, Uppercut [cost 4] - Jab@Close hit 58% crit 16% dmg 5(8); Uppercut@Close hit 50% crit 41% dmg 14(30)
-20) Body Jab, Jab [cost 2] - Body Jab@Close hit 58% crit 36% dmg 3(5); Jab@Close hit 58% crit 26% dmg 5(8)
-21) Body Jab, Cross [cost 3] - Body Jab@Close hit 58% crit 36% dmg 3(5); Cross@Close hit 48% crit 31% dmg 8(15)
-22) Body Jab, Left Body Hook [cost 3] - Body Jab@Close hit 58% crit 36% dmg 3(5); Left Body Hook@Close hit 56% crit 46% dmg 8(15)
-23) Cross, Jab [cost 3] - Cross@Close hit 48% crit 21% dmg 8(15); Jab@Close hit 58% crit 16% dmg 5(8)
-24) Cross, Body Jab [cost 3] - Cross@Close hit 48% crit 21% dmg 8(15); Body Jab@Close hit 58% crit 36% dmg 3(5)
-25) Cross, Left Hook [cost 4] - Cross@Close hit 48% crit 21% dmg 8(15); Left Hook@Close hit 54% crit 26% dmg 10(19)
-26) Cross, Overhand [cost 5] - Cross@Close hit 48% crit 21% dmg 8(15); Overhand@Close hit 46% crit 31% dmg 14(30)
-27) Cross, Uppercut [cost 5] - Cross@Close hit 48% crit 21% dmg 8(15); Uppercut@Close hit 50% crit 31% dmg 14(30)
-28) Left Hook, Jab [cost 3] - Left Hook@Close hit 54% crit 26% dmg 10(19); Jab@Close hit 58% crit 16% dmg 5(8)
-29) Left Hook, Cross [cost 4] - Left Hook@Close hit 54% crit 26% dmg 10(19); Cross@Close hit 48% crit 21% dmg 8(15)
-30) Left Hook, Overhand [cost 5] - Left Hook@Close hit 54% crit 26% dmg 10(19); Overhand@Close hit 46% crit 31% dmg 14(30)
-31) Left Hook, Uppercut [cost 5] - Left Hook@Close hit 54% crit 26% dmg 10(19); Uppercut@Close hit 50% crit 31% dmg 14(30)
-32) Left Hook, Left Body Hook [cost 4] - Left Hook@Close hit 54% crit 26% dmg 10(19); Left Body Hook@Close hit 56% crit 46% dmg 8(15)
-33) Overhand, Jab [cost 4] - Overhand@Close hit 46% crit 31% dmg 14(30); Jab@Close hit 58% crit 16% dmg 5(8)
-34) Overhand, Cross [cost 5] - Overhand@Close hit 46% crit 31% dmg 14(30); Cross@Close hit 48% crit 21% dmg 8(15)
-35) Overhand, Left Hook [cost 5] - Overhand@Close hit 46% crit 31% dmg 14(30); Left Hook@Close hit 54% crit 26% dmg 10(19)
-36) Overhand, Uppercut [cost 6] - Overhand@Close hit 46% crit 31% dmg 14(30); Uppercut@Close hit 50% crit 31% dmg 14(30)
-37) Overhand, Left Body Hook [cost 5] - Overhand@Close hit 46% crit 31% dmg 14(30); Left Body Hook@Close hit 56% crit 46% dmg 8(15)
-38) Uppercut, Jab [cost 4] - Uppercut@Close hit 50% crit 31% dmg 14(30); Jab@Close hit 58% crit 16% dmg 5(8)
-39) Uppercut, Cross [cost 5] - Uppercut@Close hit 50% crit 31% dmg 14(30); Cross@Close hit 48% crit 21% dmg 8(15)
-40) Uppercut, Left Hook [cost 5] - Uppercut@Close hit 50% crit 31% dmg 14(30); Left Hook@Close hit 54% crit 26% dmg 10(19)
-41) Uppercut, Overhand [cost 6] - Uppercut@Close hit 50% crit 31% dmg 14(30); Overhand@Close hit 46% crit 31% dmg 14(30)
+1) Take it [cost 0] - against a BODY punch (his 1 fitting cards): stops it 0% on average; it hits 87%, crit 19%
+2) Block high [cost 1] - against a BODY punch (his 1 fitting cards): stops it 0% on average; it hits 87%, crit 19%
+3) Block low [cost 1] - against a BODY punch (his 1 fitting cards): stops it 88% on average; it hits 87%, crit 19%
+4) Slip [cost 1] - against a BODY punch (his 1 fitting cards): stops it 54% on average; it hits 87%, crit 19%
+5) Roll [cost 1] - against a BODY punch (his 1 fitting cards): stops it 0% on average; it hits 87%, crit 29%
+6) Step back [cost 1] - gets away 64% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 81%, crit 22%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 81%, crit 22%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 71%, crit 27%, damage 6 (crit 11); his punches meet no defence
+10) Clinch [cost 2] - holds 80%: no punch lands
 Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

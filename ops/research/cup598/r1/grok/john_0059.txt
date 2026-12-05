@@ -1,20 +1,73 @@
-Bout b2: John ze00 v Tempo. Round 2 of 3, exchange 7 of 10. The judges: 9-10.
-Range: Close. John ze00 has the lead.
-You - John ze00: head 83/122, body 56/65, stamina 24/28, guard 6/6.
-Him - Tempo: head 71/122, body 57/65, stamina 4/28, guard 6/6.
-YOUR MOVE (react): pick one of the 7 actions.
-What just happened: Tempo steps in - Close / Tempo leads: Right Hook and 3 more / John ze00 answers: Block high / Tempo's Right Hook was a FEINT: John ze00 did not bite / John ze00 counters / John ze00's Jab: MISS (rolled 84 over 71%) / John ze00 has the lead (made him miss and countered)
+Bout b2: John d6n0 v Tempo. Round 2 of 3, exchange 9 of 10. The judges: 9-10.
+Range: Close. John d6n0 has the lead.
+You - John d6n0: head 95/122, body 52/65, stamina 20/31, guard 6/6.
+Him - Tempo: head 47/122, body 65/65, stamina 1/28, guard 4/6, HEAD HURT.
+YOUR MOVE (lead): pick one of the 58 actions.
+What just happened: Tempo leads: a BODY punch / John d6n0 answers: Trade, Left Hook / Tempo's Body Jab: MISS (rolled 94 over 59%) / John d6n0's Left Hook: CRIT (rolled 2 under crit 29% (+15 Left Hook, +6 Timing, -2 his Chin, +10 he has no stamina) - 12 to the head) / John d6n0 has the lead (the critical hit) / John d6n0 leads: a HEAD punch and 2 more / Tempo answers: Block high / John d6n0's Left Hook: CRIT (his block 91%: rolled 93, it comes through; rolled 2 under crit 29% (+15 Left Hook, +6 Timing, -2 his Chin, +10 he has no stamina) - 12 to the head - Tempo's head is HURT) / Tempo is rocked but his chin holds (rolled 71 under 72%) / John d6n0's Check Hook: BLOCKED (his block 91%: rolled 72) / John d6n0's Cross: BLOCKED (his block 91%: rolled 13) / John d6n0 presses / John d6n0's Left Hook: CRIT (rolled 49 under crit 49% (+15 Left Hook, +6 Timing, -2 his Chin, +10 he is hurt, +10 he has no stamina, +10 the press) - 12 to the head) / KNOCKDOWN: a crit on a hurt head - Tempo is down (his chin 72%: rolled 95) / John d6n0 has the lead (the knockdown)
 Think about now:
-- A window is open: something just went wrong for one man. Options: Press: Left Hook, Press: Right Hook, Press: Cross, Press: Left Body Hook, Press: Jab, Press: Body Jab, Bank it. Best punch: Press: Jab (hit 71%, crit 22%).
-- Stamina: you 24/28, him 4/28 - every card costs stamina; the judges have it 9-10 against you.
-Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
-Your own notes so far this bout (newest last): Block high stops his right hook 88%. He's at 4 stamina, so his three hidden cards are probably weak or feints, and I keep my guard for the counter. | The window is open, and a cheap jab crits 32% to take the lead. He's at 4 stamina and I'm behind on the cards. | He's at 5 stamina and can barely trade back. A body hook drops his guard, then the right hook crits 32% for 15 to win this round.
+- Range Close. From here you reach with Jab, Body Jab, Cross, Left Hook, Stiff Jab, Check Hook, Body Cross.
+- You lead: he sees only your FIRST punch and how many cards follow, then answers. Best single punch now: Left Hook - hit 70%, crit 19%, damage 7 (crit 12).
+- Tempo has answered 4 times: Trade a punch 1, Block low 1, Slip 1, Block high 1 - open with a punch his favourite answer does not stop.
+- Stamina: you 20/31, him 1/28 - every card costs stamina; HE is tired: push now; his head is HURT: a crit to the head now is a knockdown; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): Same read as last time: at 1 stamina it's a 2-damage body jab. My left hook trade just landed for 7, so I take the same good deal again. | He's empty at 1 stamina and I'm full. The left hook beats his slip, and the check hook and cross follow with no-stamina crit bonuses to win the round. | His head is hurt, so a head crit drops him. The left hook has the best crit chance at 49% and hits hardest, and he has nothing left to answer with.
 YOUR MOVES:
-1) Press: Left Hook [cost 3] - hit 67%, crit 32%, damage 8 (crit 15)
-2) Press: Right Hook [cost 3] - hit 67%, crit 32%, damage 8 (crit 15)
-3) Press: Cross [cost 3] - hit 61%, crit 27%, damage 6 (crit 11)
-4) Press: Left Body Hook [cost 3] - hit 69%, crit 32%, damage 6 (crit 11)
-5) Press: Jab [cost 2] - hit 71%, crit 22%, damage 3 (crit 5)
-6) Press: Body Jab [cost 2] - hit 71%, crit 22%, damage 2 (crit 3)
-7) Bank it [cost 0] - +1 stamina, the exchange ends
+1) Take a breath (+4 stamina) [cost 0]
+2) Step back (no punch) [cost 1]
+3) Jab [cost 1] - Jab@Close hit 74% crit 9% dmg 3(5)
+4) Body Jab [cost 1] - Body Jab@Close hit 74% crit 9% dmg 2(3)
+5) Cross [cost 2] - Cross@Close hit 64% crit 14% dmg 5(9)
+6) Left Hook [cost 2] - Left Hook@Close hit 70% crit 19% dmg 7(12)
+7) Stiff Jab [cost 1] - Stiff Jab@Close hit 70% crit 9% dmg 3(5)
+8) Check Hook [cost 2] - Check Hook@Close hit 70% crit 19% dmg 6(11)
+9) Body Cross [cost 2] - Body Cross@Close hit 64% crit 14% dmg 4(7)
+10) Jab, Step back [cost 2] - Jab@Close hit 74% crit 9% dmg 3(5)
+11) Body Jab, Step back [cost 2] - Body Jab@Close hit 74% crit 9% dmg 2(3)
+12) Cross, Step back [cost 3] - Cross@Close hit 64% crit 14% dmg 5(9)
+13) Left Hook, Step back [cost 3] - Left Hook@Close hit 70% crit 19% dmg 7(12)
+14) Stiff Jab, Step back [cost 2] - Stiff Jab@Close hit 70% crit 9% dmg 3(5)
+15) Check Hook, Step back [cost 3] - Check Hook@Close hit 70% crit 19% dmg 6(11)
+16) Body Cross, Step back [cost 3] - Body Cross@Close hit 64% crit 14% dmg 4(7)
+17) Jab, Body Jab [cost 2] - Jab@Close hit 74% crit 9% dmg 3(5); Body Jab@Close hit 74% crit 19% dmg 2(3)
+18) Jab, Cross [cost 3] - Jab@Close hit 74% crit 9% dmg 3(5); Cross@Close hit 64% crit 24% dmg 5(9)
+19) Jab, Left Hook [cost 3] - Jab@Close hit 74% crit 9% dmg 3(5); Left Hook@Close hit 70% crit 29% dmg 7(12)
+20) Jab, Stiff Jab [cost 2] - Jab@Close hit 74% crit 9% dmg 3(5); Stiff Jab@Close hit 70% crit 19% dmg 3(5)
+21) Jab, Check Hook [cost 3] - Jab@Close hit 74% crit 9% dmg 3(5); Check Hook@Close hit 70% crit 29% dmg 6(11)
+22) Jab, Body Cross [cost 3] - Jab@Close hit 74% crit 9% dmg 3(5); Body Cross@Close hit 64% crit 24% dmg 4(7)
+23) Body Jab, Jab [cost 2] - Body Jab@Close hit 74% crit 9% dmg 2(3); Jab@Close hit 74% crit 19% dmg 3(5)
+24) Body Jab, Cross [cost 3] - Body Jab@Close hit 74% crit 9% dmg 2(3); Cross@Close hit 64% crit 24% dmg 5(9)
+25) Body Jab, Left Hook [cost 3] - Body Jab@Close hit 74% crit 9% dmg 2(3); Left Hook@Close hit 70% crit 29% dmg 7(12)
+26) Body Jab, Stiff Jab [cost 2] - Body Jab@Close hit 74% crit 9% dmg 2(3); Stiff Jab@Close hit 70% crit 19% dmg 3(5)
+27) Body Jab, Check Hook [cost 3] - Body Jab@Close hit 74% crit 9% dmg 2(3); Check Hook@Close hit 70% crit 29% dmg 6(11)
+28) Body Jab, Body Cross [cost 3] - Body Jab@Close hit 74% crit 9% dmg 2(3); Body Cross@Close hit 64% crit 14% dmg 4(7)
+29) Cross, Jab [cost 3] - Cross@Close hit 64% crit 14% dmg 5(9); Jab@Close hit 74% crit 9% dmg 3(5)
+30) Cross, Body Jab [cost 3] - Cross@Close hit 64% crit 14% dmg 5(9); Body Jab@Close hit 74% crit 9% dmg 2(3)
+31) Cross, Left Hook [cost 4] - Cross@Close hit 64% crit 14% dmg 5(9); Left Hook@Close hit 70% crit 19% dmg 7(12)
+32) Cross, Stiff Jab [cost 3] - Cross@Close hit 64% crit 14% dmg 5(9); Stiff Jab@Close hit 70% crit 9% dmg 3(5)
+33) Cross, Check Hook [cost 4] - Cross@Close hit 64% crit 14% dmg 5(9); Check Hook@Close hit 70% crit 19% dmg 6(11)
+34) Cross, Body Cross [cost 4] - Cross@Close hit 64% crit 14% dmg 5(9); Body Cross@Close hit 64% crit 14% dmg 4(7)
+35) Left Hook, Jab [cost 3] - Left Hook@Close hit 70% crit 19% dmg 7(12); Jab@Close hit 74% crit 9% dmg 3(5)
+36) Left Hook, Body Jab [cost 3] - Left Hook@Close hit 70% crit 19% dmg 7(12); Body Jab@Close hit 74% crit 9% dmg 2(3)
+37) Left Hook, Cross [cost 4] - Left Hook@Close hit 70% crit 19% dmg 7(12); Cross@Close hit 64% crit 14% dmg 5(9)
+38) Left Hook, Stiff Jab [cost 3] - Left Hook@Close hit 70% crit 19% dmg 7(12); Stiff Jab@Close hit 70% crit 9% dmg 3(5)
+39) Left Hook, Check Hook [cost 4] - Left Hook@Close hit 70% crit 19% dmg 7(12); Check Hook@Close hit 70% crit 19% dmg 6(11)
+40) Left Hook, Body Cross [cost 4] - Left Hook@Close hit 70% crit 19% dmg 7(12); Body Cross@Close hit 64% crit 14% dmg 4(7)
+41) Stiff Jab, Jab [cost 2] - Stiff Jab@Close hit 70% crit 9% dmg 3(5); Jab@Close hit 74% crit 19% dmg 3(5)
+42) Stiff Jab, Body Jab [cost 2] - Stiff Jab@Close hit 70% crit 9% dmg 3(5); Body Jab@Close hit 74% crit 19% dmg 2(3)
+43) Stiff Jab, Cross [cost 3] - Stiff Jab@Close hit 70% crit 9% dmg 3(5); Cross@Close hit 64% crit 24% dmg 5(9)
+44) Stiff Jab, Left Hook [cost 3] - Stiff Jab@Close hit 70% crit 9% dmg 3(5); Left Hook@Close hit 70% crit 29% dmg 7(12)
+45) Stiff Jab, Check Hook [cost 3] - Stiff Jab@Close hit 70% crit 9% dmg 3(5); Check Hook@Close hit 70% crit 29% dmg 6(11)
+46) Stiff Jab, Body Cross [cost 3] - Stiff Jab@Close hit 70% crit 9% dmg 3(5); Body Cross@Close hit 64% crit 24% dmg 4(7)
+47) Check Hook, Jab [cost 3] - Check Hook@Close hit 70% crit 19% dmg 6(11); Jab@Close hit 74% crit 9% dmg 3(5)
+48) Check Hook, Body Jab [cost 3] - Check Hook@Close hit 70% crit 19% dmg 6(11); Body Jab@Close hit 74% crit 9% dmg 2(3)
+49) Check Hook, Cross [cost 4] - Check Hook@Close hit 70% crit 19% dmg 6(11); Cross@Close hit 64% crit 14% dmg 5(9)
+50) Check Hook, Left Hook [cost 4] - Check Hook@Close hit 70% crit 19% dmg 6(11); Left Hook@Close hit 70% crit 19% dmg 7(12)
+51) Check Hook, Stiff Jab [cost 3] - Check Hook@Close hit 70% crit 19% dmg 6(11); Stiff Jab@Close hit 70% crit 9% dmg 3(5)
+52) Check Hook, Body Cross [cost 4] - Check Hook@Close hit 70% crit 19% dmg 6(11); Body Cross@Close hit 64% crit 14% dmg 4(7)
+53) Body Cross, Jab [cost 3] - Body Cross@Close hit 64% crit 14% dmg 4(7); Jab@Close hit 74% crit 19% dmg 3(5)
+54) Body Cross, Body Jab [cost 3] - Body Cross@Close hit 64% crit 14% dmg 4(7); Body Jab@Close hit 74% crit 9% dmg 2(3)
+55) Body Cross, Cross [cost 4] - Body Cross@Close hit 64% crit 14% dmg 4(7); Cross@Close hit 64% crit 24% dmg 5(9)
+56) Body Cross, Left Hook [cost 4] - Body Cross@Close hit 64% crit 14% dmg 4(7); Left Hook@Close hit 70% crit 29% dmg 7(12)
+57) Body Cross, Stiff Jab [cost 3] - Body Cross@Close hit 64% crit 14% dmg 4(7); Stiff Jab@Close hit 70% crit 19% dmg 3(5)
+58) Body Cross, Check Hook [cost 4] - Body Cross@Close hit 64% crit 14% dmg 4(7); Check Hook@Close hit 70% crit 29% dmg 6(11)
 Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...
