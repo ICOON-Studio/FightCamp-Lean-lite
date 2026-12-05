@@ -300,9 +300,11 @@ def _use_lean() -> None:
 
 
 def main() -> int:
+    ## S601: this file lives in the Lean repo (the only repo since S366). Without --lean it fetched the old repo's
+    ## master and failed; the Lean setup is now the only one, the flag is still accepted.
     if "--lean" in sys.argv:
         sys.argv.remove("--lean")
-        _use_lean()
+    _use_lean()
     cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
     if cmd == "push":
         print(push(force="--force" in sys.argv))
