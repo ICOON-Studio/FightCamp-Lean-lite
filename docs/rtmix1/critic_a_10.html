@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8"><title>RTMIX critic A - the 10/10 fight screen</title><style>
+*{box-sizing:border-box;margin:0;padding:0}body{width:1920px;height:1080px;overflow:hidden;background:#0b0d12;font-family:"Segoe UI",Arial,sans-serif;color:#eef0f4;position:relative}
+#arena{position:absolute;inset:0;background:#05070c url(../../proto/twohands/img/ring_bg_c.webp) 50% 38%/cover}
+#ringbox{position:absolute;width:880px;height:880px;left:572px;top:70px;transform:scaleX(-1)}#ringbox img{position:absolute;inset:0;width:100%;height:100%}
+.panel{position:absolute;background:#0b0d12e6;border:1px solid #2c3240;padding:10px 14px}
+.lab{font-size:12px;color:#8e96a6;letter-spacing:2px}
+.name{font-size:26px;font-weight:700}.sub{font-size:13px;color:#aab1bf;letter-spacing:1px}
+.num{font-size:22px;font-weight:700;line-height:1.35}.num small{font-size:12px;color:#aab1bf;letter-spacing:2px;font-weight:400;margin:0 6px}.amber{color:#ff9a3c}.red{color:#ff5a50}
+.bar{height:16px;background:#1c2029;border:1px solid #333a48;position:relative;margin-top:6px}.bar i{position:absolute;left:0;top:0;bottom:0;background:#3fae5a}.bar em{position:absolute;right:0;top:0;bottom:0;background:#05070c;border-left:2px solid #6b7486}
+.bar b{position:absolute;left:8px;font-size:11px;line-height:16px}
+.pip{display:inline-block;width:13px;height:13px;border:2px solid #6b7486;transform:rotate(45deg);margin:0 3px}.pip.on{background:#e0b23c;border-color:#e0b23c}
+.tag{font-size:12px;font-weight:700;padding:2px 7px;border:1px solid #4a5263;color:#8e96a6;margin-left:6px}
+.clock{left:50%;transform:translateX(-50%);top:12px;text-align:center;min-width:470px}
+.clock .t{font-size:42px;font-weight:700;line-height:1}.clock .sc{font-size:22px;font-weight:700;margin-top:4px}
+.pts{display:flex;justify-content:center;gap:14px;font-size:12px;color:#aab1bf;margin-top:4px;letter-spacing:1px}.pts b{color:#eef0f4}
+.hb{display:inline-block;font-size:11px;font-weight:700;width:46px;text-align:center;padding:3px 0;margin:2px;border:1px solid #4a5263}.hb.h{background:#3a1d20;color:#ff8a8a}.hb.b{background:#3a2a17;color:#ffb070}
+.sit{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;border-top:1px solid #222836}.sit b{font-size:16px}
+.meter{height:10px;background:#1c2029;margin:4px 0 2px;position:relative}.meter i{position:absolute;top:0;bottom:0;left:0;background:#c8343a}.meter s{position:absolute;top:-3px;bottom:-3px;left:50%;border-left:2px dashed #aab1bf}
+.ac{background:#10141bee;border:1px solid #3a4150;border-right:5px solid #c8343a;padding:10px 12px;margin-bottom:8px}
+.ac .n{font-size:20px;font-weight:700}.ac .a{font-size:12px;color:#aab1bf;letter-spacing:2px}
+.wb{height:16px;background:#262b36;margin-top:8px;position:relative}.wb i{position:absolute;left:0;top:0;bottom:0;width:41%;background:#e0b23c}
+.wb .rv{position:absolute;top:-4px;bottom:-4px;left:25%;border-left:2px dashed #aab1bf}.wb .ev{position:absolute;top:0;bottom:0;left:60%;right:0;background:#7fe39a33;border-left:2px solid #7fe39a}
+.wb .fs{position:absolute;top:0;bottom:0;left:70%;width:16%;background:#6fa8ff33;border-left:2px solid #6fa8ff}
+.key3{display:flex;gap:10px;font-size:11px;color:#aab1bf;margin-top:5px;letter-spacing:1px}.key3 span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px;background:var(--c)}
+.odds{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px;margin-top:8px}.odds b{text-align:right}
+.dock{position:absolute;left:0;right:0;bottom:0;height:250px;background:linear-gradient(#0b0d1200,#0b0d12f5 28%)}
+.rows{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;width:780px}
+.row{display:flex;gap:8px;margin-top:8px}
+.sk{width:104px;height:80px;flex:none;position:relative;border:2px solid #4a5263;background:#151920;padding-top:20px}
+.sk .k{position:absolute;left:5px;top:2px;font-size:15px;font-weight:700}.sk .nm{text-align:center;font-size:13px;font-weight:700}
+.nums3{display:flex;justify-content:space-around;font-size:12px;font-weight:700;margin-top:10px;white-space:nowrap}.nums3 .d{color:#ff8a8a}.nums3 .g{color:#7fe39a}.nums3 .w{color:#aab1bf}
+.sk.best{border-color:#e0b23c}.sk.off{opacity:.4}.sk.new{border-style:dashed}
+.stam{position:absolute;left:50%;transform:translateX(-50%);bottom:222px;width:780px}
+.left{position:absolute;left:26px;bottom:16px;width:430px}.right{position:absolute;right:26px;bottom:16px;width:430px}
+.st3{display:flex;gap:6px}.st3 .sk{flex:1;width:auto;height:74px}
+.range{display:flex;gap:4px;margin-top:8px}.range div{flex:1;text-align:center;font-size:13px;padding:5px 0;background:#151920;border:1px solid #333a48;color:#8e96a6}.range .on{background:#e9ecf2;color:#111;font-weight:700}
+.note{position:absolute;left:24px;top:1050px;font-size:11px;color:#6b7486}
+</style></head><body>
+<div id="arena"><div id="ringbox"><img src="../../proto/twohands/img/layers/blue_guard_bob_red_2.webp"><img src="../../proto/twohands/img/layers/blue_guard_bob_blue_0.webp"></div></div>
+
+<div class="panel" style="left:22px;top:12px;width:540px">
+ <div style="display:flex;gap:14px"><div><svg width="64" height="110" viewBox="0 0 64 110"><circle cx="32" cy="16" r="12" fill="none" stroke="#aab1bf" stroke-width="2"/><rect x="16" y="32" width="32" height="40" rx="6" fill="#a8522c55" stroke="#aab1bf" stroke-width="2"/><rect x="18" y="74" width="12" height="34" fill="none" stroke="#6b7486" stroke-width="2"/><rect x="34" y="74" width="12" height="34" fill="none" stroke="#6b7486" stroke-width="2"/></svg></div><div style="flex:1"><div class="name">Silk</div><div class="sub">YOU - BOXER - HANDS 0.92 s - CHIN 26</div>
+ <div class="num">164<small>HEAD</small><span style="margin-left:24px">201</span><small>BODY</small></div>
+ <div class="bar"><i style="width:62%"></i><em style="width:9%"></em><b>STAMINA 62 OF 91</b></div>
+ <div style="margin-top:8px;font-size:12px;color:#aab1bf;letter-spacing:1px">OPENINGS ON HIM <span class="pip on"></span><span class="pip on"></span><span class="pip"></span> <span class="tag">DOWNS 0</span></div></div></div></div>
+
+<div class="panel" style="right:22px;top:12px;width:540px;text-align:right">
+ <div style="display:flex;gap:14px;flex-direction:row-reverse"><div><svg width="64" height="110" viewBox="0 0 64 110"><circle cx="32" cy="16" r="12" fill="#c8343a66" stroke="#aab1bf" stroke-width="2"/><rect x="16" y="32" width="32" height="40" rx="6" fill="none" stroke="#aab1bf" stroke-width="2"/><rect x="18" y="74" width="12" height="34" fill="none" stroke="#6b7486" stroke-width="2"/><rect x="34" y="74" width="12" height="34" fill="none" stroke="#6b7486" stroke-width="2"/></svg></div><div style="flex:1"><div class="name">Iron</div><div class="sub">SLUGGER - HANDS 1.00 s - CHIN 24</div>
+ <div class="num"><span class="amber">97</span><small>HEAD</small><span style="margin-left:24px">188</span><small>BODY</small></div>
+ <div class="bar"><i style="width:48%;left:auto;right:0"></i><em style="width:4%;right:auto;left:0"></em><b style="left:auto;right:8px">STAMINA 48 OF 96</b></div>
+ <div style="margin-top:8px;font-size:12px;color:#aab1bf;letter-spacing:1px"><span class="tag">DOWNS 1</span> <span class="tag" style="color:#111;background:#e9ecf2">EVADE IN 2.4</span> <span class="tag">CLINCH 1 LEFT</span></div></div></div></div>
+
+<div class="panel clock"><div class="lab">ROUND 2 OF 3</div><div class="t">0:48</div><div class="sc">20 - 18 <span style="font-size:14px;color:#aab1bf">THIS ROUND 7.3 - 4.5 YOURS</span></div>
+ <div class="pts"><span>CLEAN <b>3</b></span><span>LATE BLOCK <b>0.3</b></span><span>BLOCK IN TIME <b>0</b></span><span>COUNTER <b>+1</b></span><span>DOWN <b>6</b></span></div></div>
+
+<div class="panel" style="left:22px;top:250px;width:430px">
+ <div class="lab">HIS HABITS - LAST 8 BIG PUNCHES</div><div style="margin:6px 0"><span class="hb h">HEAD</span><span class="hb h">HEAD</span><span class="hb b">BODY</span><span class="hb h">HEAD</span><span class="hb h">HEAD</span><span class="hb b">BODY</span><span class="hb h">HEAD</span><span class="hb h">HEAD</span></div>
+ <div class="sit"><span>after you BLOCK</span><b class="red">HEAD 80%</b></div>
+ <div class="sit"><span>when you are on the ROPES</span><b style="color:#ffb070">BODY 67%</b></div>
+ <div class="sit"><span>after HE is hit to the body</span><b class="red">HEAD 75%</b></div>
+ <div class="sit"><span>first punch of a round</span><b style="color:#aab1bf">EVEN</b></div>
+ <div class="lab" style="margin-top:12px">HE READS YOU - YOUR LAST 10</div>
+ <div class="meter"><i style="width:70%"></i><s></s></div><div style="font-size:13px;color:#ff9a3c">You went HEAD 7 of 10: he guards high 70% before your punch shows</div>
+</div>
+
+<div style="position:absolute;right:22px;top:250px;width:430px">
+ <div class="ac"><div class="a">HE THROWS - 0.6 s LEFT</div><div class="n">Lead hook - HEAD - 13</div>
+  <div class="wb"><i></i><span class="rv"></span><span class="fs"></span><span class="ev"></span></div>
+  <div class="key3"><span style="--c:#aab1bf">SHOWS AT 25%</span><span style="--c:#7fe39a">EVADE</span><span style="--c:#6fa8ff">CAN'T BE FEINTED</span></div>
+  <div class="odds"><span>Block high now (late)</span><b>-40% / you +0.3 pt to him</b><span>Evade (ready)</span><b class="d" style="color:#7fe39a">miss + 1 opening</b><span>Counter: Cross</span><b style="color:#e0b23c">lands 0.2 s first, 11 x1.2</b><span>Clinch (1 left)</span><b>smother: 50% lands</b></div></div>
+ <div class="ac" style="border-right-color:#3d7be0;opacity:.75"><div class="a">YOUR LAST</div><div class="n">Body cross - blocked in time</div><div style="font-size:14px;color:#aab1bf;margin-top:4px">he guessed low: his guard was down from 0.15 s</div></div>
+</div>
+
+<div class="dock">
+ <div class="left"><div class="lab" style="margin-bottom:5px">HOW HE BOXES ON HIS OWN</div><div class="st3">
+  <div class="sk "><span class="k">Z</span><div class="nm">Press</div><div class="nums3"><span class="d">jab</span><span class="g">-2/s</span><span class="w">CLOSE</span></div></div><div class="sk "><span class="k">X</span><div class="nm">Hold</div><div class="nums3"><span class="d"></span><span class="g">0/s</span><span class="w">MID</span></div></div><div class="sk best"><span class="k">V</span><div class="nm">Box</div><div class="nums3"><span class="d"></span><span class="g">+1/s</span><span class="w">LONG</span></div></div><div class="sk new"><span class="k">B</span><div class="nm">Circle</div><div class="nums3"><span class="d">+1</span><span class="g">4</span><span class="w">ROPES</span></div></div></div>
+  <div class="range"><div>CLOSE</div><div class="on">MID</div><div>LONG</div></div>
+  <div class="lab" style="margin-top:6px">ROOM BEHIND YOU 4 OF 6 STEPS - CIRCLE OFF THE ROPES FOR 4 STAMINA</div></div>
+ <div class="stam"><div class="bar" style="height:20px"><i style="width:62%"></i><em style="width:9%"></em><b style="line-height:20px">STAMINA 62 OF 91</b></div></div>
+ <div class="rows"><div class="row">
+  <div class="sk new"><span class="k">J</span><div class="nm">Jab</div><div class="nums3"><span class="d">2</span><span class="g">2</span><span class="w">0.5 s</span></div></div><div class="sk best"><span class="k">1</span><div class="nm">Cross</div><div class="nums3"><span class="d">11</span><span class="g">10</span><span class="w">1.0 s</span></div></div><div class="sk "><span class="k">2</span><div class="nm">Body cross</div><div class="nums3"><span class="d">9</span><span class="g">10</span><span class="w">1.0 s</span></div></div><div class="sk "><span class="k">3</span><div class="nm">Lead hook</div><div class="nums3"><span class="d">13</span><span class="g">12</span><span class="w">1.2 s</span></div></div><div class="sk "><span class="k">4</span><div class="nm">Body hook</div><div class="nums3"><span class="d">11</span><span class="g">12</span><span class="w">1.2 s</span></div></div><div class="sk off"><span class="k">5</span><div class="nm">Uppercut</div><div class="nums3"><span class="d">15</span><span class="g">13</span><span class="w">1.3 s</span></div></div><div class="sk "><span class="k">6</span><div class="nm">Overhand</div><div class="nums3"><span class="d">19</span><span class="g">16</span><span class="w">1.5 s</span></div></div>
+  </div><div class="row">
+  <div class="sk "><span class="k">Q</span><div class="nm">Block high</div><div class="nums3"><span class="d">-75%</span><span class="g">40%</span><span class="w">&lt;25%</span></div></div><div class="sk "><span class="k">E</span><div class="nm">Block low</div><div class="nums3"><span class="d">-75%</span><span class="g">40%</span><span class="w">&lt;25%</span></div></div><div class="sk "><span class="k">R</span><div class="nm">Evade</div><div class="nums3"><span class="d">miss</span><span class="g">10</span><span class="w">60-100%</span></div></div><div class="sk "><span class="k">F</span><div class="nm">Feint</div><div class="nums3"><span class="d">+open</span><span class="g">5</span><span class="w">&lt;70%</span></div></div><div class="sk new"><span class="k">G</span><div class="nm">Switch</div><div class="nums3"><span class="d">H/B</span><span class="g">3</span><span class="w">&lt;50%</span></div></div><div class="sk "><span class="k">C</span><div class="nm">Clinch</div><div class="nums3"><span class="d">50%</span><span class="g">6</span><span class="w">1 left</span></div></div><div class="sk new"><span class="k">T</span><div class="nm">Counter</div><div class="nums3"><span class="d">x1.2</span><span class="g">0</span><span class="w">+1 pt</span></div></div>
+ </div><div class="key3" style="justify-content:center;margin-top:6px"><span style="--c:#ff8a8a">DAMAGE / EFFECT</span><span style="--c:#7fe39a">STAMINA</span><span style="--c:#aab1bf">TIME / WHEN</span><span style="--c:#e0b23c">GOLD = BEST ODDS NOW</span></div></div>
+ <div class="right"><div class="lab">CORNER, LAST BREAK</div><div style="font-size:15px;line-height:1.5;margin-top:4px">"He drops the right after a body shot. Body cross, then hook."</div>
+  <div class="lab" style="margin-top:8px">TRAINING FELT HERE</div><div style="font-size:13px;color:#aab1bf;line-height:1.5">Hand speed 0.92 s - shows his punch at 25% (tell 30% when trained) - chin 26 - gas 1.05</div></div>
+</div>
+</body></html>

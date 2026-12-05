@@ -16,10 +16,19 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   between two readers; was 0); a reaction block stops 40%; a wrong-height guard is stuck 1 s and takes it 20% harder; a fooled
   feint opens him 1.6 s (smart feinter 56.0; was 0). Head 190, Ghost power 1.05. The in-time block is a READ, never a reflex
   (react 0.35 v 0.60 = 54). Two rows sit on a bar edge (combos 55.1, the 70% read 55.2). History: ops/research/RTMIX2_SCOPE_S600.md.
-  NEXT: critic A's scores (running), then HIS PLAY NOTES decide; no new button or page layer before both.
+  CRITIC A (docs/rtmix1/CRITIC_A.md, code-checked): BALANCE 4 / DEPTH 4 ON v0.600.2. A FIXED line (Press, Cross / Body cross, clinch
+  every shown punch of 11+, late-block the rest) beats the reading bot 81.1%; always Press 75.8; Box 26.1; reading habits pays +1.4.
+  METHOD NOW: THE BARS MUST SEARCH FOR THE WINNING LINE, NOT TEST A LIST I WROTE - a build passes only when a GRID of fixed lines,
+  re-searched on it, finds none over 58% and the page's opponent uses every tool the player has (ops/research/TASK_RTMIX4.md,
+  RUNNING; a pass = v0.600.3). New keys and panels (jab, counter, switch feint, circle, his-habits, corner) are HIS call: Q-396.
 - DEFENCE / THE READ (S600, DEFENCE5 landed): THE RULES PAY A READ, THE OPPONENT GIVES NOTHING TO READ. Seeing the hidden cards beats
   the hedge 71.0 (hidRead 2: a candidate, NOT ON); reading the panel 50.2. No more panel rounds, no more COVER prices (wear cut).
   Next = DEFENCE6: the house fighters get habits a person can learn (ops/research/DEFENCE_SCOPE_S600.md), AFTER LOCK1A.
+- WALKING (S600, WALK5 landed): THE TAKE IS THE FIX - AND THE GAME MUST PLAY THE TAKE. WALK5 passed every test (no still frame, the
+  twitch gone: torso 54 -> 10.6 mm a frame) and FAILED its critics (dense stop 6 / 5 / 5, weight 5-6; 6 fps scores fell under
+  WALK4's): NOT merged (branch walk5). Cause named three rounds running: FREE PLAY holds a wait take's hips (the weight cannot
+  move while he stands) and bends the lead foot at a chain cut. WALK6 (ops/research/TASK_WALK6.md, RUNNING) fixes the PLAYER so
+  the take shows as authored, measured per foot first; still no correction layer. Older line:
 - WALKING (S599): THE TAKE IS THE FIX, AND IT IS WORKING. WALK4 is merged (every ruler bar passes; critics side 8/8/7/8, front
   8/7/8/8). HIS RULING: "Fix the stop first" -> WALK5 (ops/research/TASK_WALK5.md). No layer, timer or offset in scripts/fight3d or
   scripts/freeplay. The practice room waits for a walk he accepts ("i still have not seen a good simple walking animation from you").
@@ -41,6 +50,8 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   install, TESTS="fight4_overhand_runs_test", film on the fixed side camera, web first then the .exe. "Still wrong" -> the elbow
   ABOVE the glove at contact (a hump seen from the side), poses again. My own read: no raised hand any more, but from the side it
   sits close to a leaning cross.
+- Q-S294-396 "Mix critic's 10/10 screen: jab, counter, switch-feint and circle keys, a his-habits panel. Build toward it?"
+  (docs/rtmix1/critic_a_10.png; Yes, toward this / Habits panel first / I play first).
 - His play of THE MIX v0.600.2 (S600: blocks pay for a read, the feint works; http://127.0.0.1:8797/rt.html, board button THE MIX): combos in, screen fits any window. His first
   play: "cant see anything", "and they fly", "why all punches go to cooldown , how you do ccombos ?" - all three fixed in .5.
 - Q-S294-394 "Boots stay on the floor when a punch lands (before / after films on the review page) - OK?".
@@ -58,10 +69,12 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   (ops/research/defence5/CRITIC_BRIEF_A.md / _B.md) are NOT run: the round failed its own bars, DEFENCE6 comes first.
 - RTMIX3: LANDED in 25 min, v0.600.2 live (see THE MIX above).
 - LOCK1A: LAUNCHED 05:08, S600 terminal tab c3 (main checkout). Collect docs/LOCK1A_RESULT.md; a pass is ported to BOTH homes.
-- RTMIX_CRIT_A: LAUNCHED 05:08, S600 terminal tab c4, on v0.600.2. Collect docs/rtmix1/CRITIC_A.md (BALANCE + DEPTH, bar 7).
+- RTMIX_CRIT_A: LANDED (4 / 4, see THE MIX above).
+- RTMIX4: LAUNCHED 05:20, S600 terminal tab c5 (main checkout, node only). Collect docs/RTMIX4_RESULT.md; rerun probe=grid yourself.
 - PROGRESS4: LANDED and collected (522377b6d; see the PROGRESSION line above) -> PROGRESS5 briefed.
-- WALK5: LAUNCHED 04:07 in the S600 session's terminal tab c1 (worktree E:/FightCamp/wt/walk2b, branch walk5; holds Cascadeur;
-  does not merge). Collect docs/WALK5_RESULT.md there: open the sheets and films yourself, then merge by diff.
+- WALK5: LANDED, FAILED on its critics, not merged (see WALKING above); its before / after film is on the review page.
+- WALK6: LAUNCHED 05:28, S600 terminal tab c6 (worktree E:/FightCamp/wt/walk2b, branch walk6 off walk5; holds Cascadeur; does not
+  merge). Collect docs/WALK6_RESULT.md there: open the films and the leg-crop strips yourself, then merge by diff.
   The S599 session's old worker tabs are all finished (this session cannot close them).
 - RTMIX_CRIT_B: LANDED (Kalli 4 / 4, ops/research/RTMIX1_CRITIC_BRIEF_B_KALLI.md) -> RTMIX2 (see METHOD). RTMIX2 is node-only
   (20 s a bars run): the session does it itself when the seats are full. RTMIX_CRIT_A waits for RTMIX2.
@@ -71,7 +84,7 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   the frozen upper-body guard next.
 - CUP598: round 1 done and read (ops/research/cup598/r1/table.md + ratings). Round 2 = after LOCK1A's fix is ported.
 - BRIEFED, NOT LAUNCHED (the three PC seats were full all S600, PC RED beside his game) - in this order as seats free:
-  1. NIGHTRED598 - NEXT free seat (the critic's seat).
+  1. NIGHTRED598 - NEXT free seat (the critic's seat went to RTMIX4).
      (WALK5 is running, see above.)
   2. (LOCK1A is running, see above.) Then DEFENCE6 (brief it from ops/research/DEFENCE_SCOPE_S600.md once LOCK1A's numbers are ported).
   3. NIGHTRED598 (worktree E:/FightCamp/wt/nightred598 seeded): ten red nightly files; keep it off Fight4Show / Fight4RingRuns and

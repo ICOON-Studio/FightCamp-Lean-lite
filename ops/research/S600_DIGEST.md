@@ -80,3 +80,20 @@
 - KICKFIGHT3: FAILED narrowly after 3 rounds (premium +5.4, bar +6; ended by legs 1.9%; hurt legs 40%). Nothing ported; result
   and probe cherry-picked to main (4c57df03e). Kicks stay parked: no round 4 without his word.
 - Launched 05:08: LOCK1A (tab c3) and RTMIX_CRIT_A on v0.600.2 (tab c4; its brief now hides the fix rounds' pages). WALK5 runs.
+
+## Stage 6 (05:20, the mix's critic A landed in 10 minutes)
+- CRITIC A on v0.600.2 (f88fea08a, docs/rtmix1/CRITIC_A.md): BALANCE 4 / DEPTH 4. Every project bar passes AND a fixed line
+  (Press, Cross / Body cross, clinch every shown punch of 11+, late-block the rest) beats the reading bot 81.1%. Always Press 75.8,
+  Box 26.1, the clinch a free full defence, reading habits +1.4, a guess pays only above about 75% right.
+- METHOD (CLAUDE.md 8, second time my own bars passed a broken build): the bars must SEARCH for the winning line (a grid of fixed
+  lines re-run on every build), and the page's opponent uses every tool the player has. ops/research/TASK_RTMIX4.md, launched
+  05:20 (tab c5): the critic's balance list 1-6 + 8, depth list 2 and the rules half of 1; no new key or panel.
+- His call, on the board with the critic's drawing: Q-S294-396 (jab / counter / switch-feint / circle keys, a his-habits panel).
+
+## Stage 7 (05:25, WALK5 landed)
+- WALK5 (branch walk5, ed11fb284; 78 min): every test passes (walk_stop_test 9 failures on main -> 0, no still frame, torso 54 ->
+  10.6 mm a frame) and the critics FAIL it (dense stop 6 / 5 / 5, dense lr 7 / 8 / 5, 6 fps weight 6 - under WALK4 on the 6 fps
+  films). NOT merged. Its before / after film is on the review page (no question asked: under the bar).
+- METHOD refined: the take is the fix AND the game must play the take - FREE PLAY holds a wait take's hips and bends the lead
+  foot at a chain cut. ops/research/TASK_WALK6.md launched 05:28 (tab c6, branch walk6 off walk5). PC AMBER (CPU 67%).
+- Seats: LOCK1A, RTMIX4, WALK6. NIGHTRED598 and PROGRESS5 wait for the next free seats.

@@ -10377,6 +10377,25 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-395_0_sheet.png"
       ],
+      "answer": "OK",
+      "note": null,
+      "answered_at": "2026-12-05T01:45:03Z",
+      "seen_by_claude": false,
+      "comment_only": false
+    },
+    {
+      "id": "Q-S294-396",
+      "asked": "2026-12-05T03:20:02.077955+00:00",
+      "session": "S294",
+      "text": "Mix critic's 10/10 screen: jab, counter, switch-feint and circle keys, a his-habits panel. Build toward it?",
+      "options": [
+        "Yes, toward this",
+        "Habits panel first",
+        "I play first"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-396_0_critic_a_10.png"
+      ],
       "answer": null,
       "note": null,
       "answered_at": null,

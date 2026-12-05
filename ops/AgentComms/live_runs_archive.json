@@ -27032,6 +27032,35 @@
    "state": "landed",
    "landed": "2026-12-05T05:05+02:00",
    "result": "FAILED after 3 rounds: thinking premium +5.4 (bar +6), ended by legs 1.9% (2-5), hurt legs 40% on the two-step bot (25-35). Nothing ported; rules kept as docs/kickfight3/rules_round3.patch (3 switches OFF). Cherry-picked to main (4c57df03e). Kicks stay PARKED."
+  },
+  {
+   "status": "landed",
+   "seat": "claude-console",
+   "note": "LAUNCHED S600 05:08 in this session's terminal tab c4 on v0.600.2; writes docs/rtmix1/CRITIC_A.md; changes no game file. Its seat goes to NIGHTRED598 next.",
+   "agent": "claude-console",
+   "title": "The mix v0.600.2: a critic who reads the code, plays his own bots against it, scores balance and depth",
+   "started": "2026-12-05T05:08+02:00",
+   "brief": "docs/rtmix1/CRITIC_BRIEF_A.md",
+   "eta": "about 1 hour",
+   "id": "RTMIX_CRIT_A",
+   "state": "landed",
+   "landed": "2026-12-05T05:18+02:00",
+   "result": "BALANCE 4 / DEPTH 4 on v0.600.2 (f88fea08a, docs/rtmix1/CRITIC_A.md + critic_a_10.png): a fixed line beats the reader 81.1%; always Press 75.8; Box 26.1; the clinch is a free full defence; reading habits pays +1.4. -> TASK_RTMIX4.md, Q-S294-396"
+  },
+  {
+   "agent": "claude-console",
+   "title": "Walking round 5: fix the stop - a bounce that never freezes, weight you can see from the front, the one-frame twitch",
+   "status": "landed",
+   "started": "2026-12-05T04:07+02:00",
+   "branch": "walk5",
+   "worktree": "E:/FightCamp/wt/walk2b",
+   "brief": "ops/research/TASK_WALK5.md",
+   "note": "his \"Fix the stop first\". LAUNCHED S600 04:07 in this session's terminal tab c1 (Opus 5.5, auto); worktree E:/FightCamp/wt/walk2b, branch walk5 off main; holds Cascadeur; does not merge - Claude opens the sheets and merges.",
+   "eta": "about 3-4 hours",
+   "id": "WALK5",
+   "state": "landed",
+   "landed": "2026-12-05T05:25+02:00",
+   "result": "FAILED on the critic bar after 3 rounds (dense stop 6/5/5, dense lr 7/8/5, 6 fps weight 6): every test passes (walk_stop_test red on main 9 -> 0; torso 54 -> 10.6 mm a frame; no still frame). NOT merged (branch walk5, ed11fb284). The player holds the wait take's hips and bends the foot at the chain cut -> TASK_WALK6.md"
   }
  ],
  "KNOWBUILD1": {
