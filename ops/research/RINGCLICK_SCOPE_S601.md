@@ -13,6 +13,7 @@ guard high and move back and plays the turn." Then "interview me":
 | The card hand | "try both with hidden and opens with a small icon and we decide" |
 | What the view shows of the ring | "all of those [distance between the men, where they are in the ring, steps as clicks on the floor, a small ring map] , check rpgs use distance and it changes the values of the attacks etc make an invisible grid with a  step of 10cm maybe i do not know you decide" |
 | Click targets | Head and body (legs for kicks) |
+| What a click on the head offers | "clciking opponent on head should also show available kicks(maybe knees,elbows too)  too right ?" - Claude: yes; a click on a zone offers EVERY strike the bout's rules allow that reaches that zone from where you stand (boxing: punches; kickboxing: + head kick, knee; MMA: + elbows); the first shown is the most likely to land |
 | Defence when he leads | Click your own man (head = high guard, body = low guard, floor behind = step back; slip, roll, clinch as buttons) |
 | Where first | Web page first |
 | Movement | Whole ring, side steps too |
