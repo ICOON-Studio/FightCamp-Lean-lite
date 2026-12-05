@@ -27246,6 +27246,19 @@
    "landed": "2026-12-05T12:03+02:00",
    "brief": "ops/research/TASK_REFVIDEO1.md",
    "result": "DONE in 5 min (docs/REFVIDEO1_RESULT.md + 8 frames in docs/refvideo1): a 3D showcase reel by Overhand Interactive; 9 gaps, most visible first = the guard never stands still, the hit man moves before contact, whole-body punches, reactions that return into motion, a low close camera, footwork, the KO crumple, contact, the lit 3D look. 6 of 9 can be closed in the takes and renders of a card fight; a drifting camera and free movement need a continuous 3D fight (parked by him). Proposal: LIVEGUARD1 first."
+  },
+  {
+   "agent": "claude-console",
+   "title": "Card synergies: every seat's ideas merged into one page for you to tick",
+   "status": "done",
+   "started": "2026-12-05T12:07+02:00",
+   "brief": "ops/research/TASK_SYNERGY1M.md",
+   "eta": "about 1 hour",
+   "note": "LAUNCHED S600 12:05, terminal tab (Opus 5.5, auto), main checkout read-only: merges ops/research/SYNERGY1_{ARENA,CHATGPT,KALLI,JOHN,MARIA}.md + Claude's seven into docs/SYNERGY1_SHORTLIST.md and docs/synergy1/shortlist.png. Then: the page on the board for HIS approval (ask + attach); nothing probed before he picks. Goose issue 482 (docs/SYNERGY1_GOOSE.md by PR) and Dola SQ369 not answered; Ludo needs his sign-in; Ziva's editor is not running.",
+   "id": "SYNERGY1M",
+   "state": "done",
+   "landed": "2026-12-05T12:12+02:00",
+   "result": "DONE in 8 min (368e751b0): docs/SYNERGY1_SHORTLIST.md (8 ideas, 3 sets, loops and caps, probe plans, touched functions) + docs/synergy1/shortlist.png (opened: nothing cut). FOUND: cooldowns are OFF in the game today (TUNE cd 0 in both homes; COOLDOWN1 measured cd 1 inside every bar but the bot does not price a resting card) - the brief told the seats they were on. Board Q-S294-399 asks him."
   }
  ],
  "KNOWBUILD1": {

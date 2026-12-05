@@ -201,3 +201,13 @@
 - CARDFACE6B merged (cf869ae05). REFVIDEO1 landed (the never-still guard first -> LIVEGUARD1 next). SYNERGY1: Arena, ChatGPT, Kalli,
   John, Maria saved; SYNERGY1D had never run (launcher refusal unread) -> SYNERGY1M merges. RESOLVE3 launched (his "what does that mean").
 - Seats: LOCK1AP, SYNERGY1M, RESOLVE3.
+
+## Stage 20 (12:15: the synergy shortlist to him, LIVEGUARD1 launched)
+- SYNERGY1M landed: 8 ideas in 3 sets, Q-S294-399 open; found cooldowns are OFF today (the brief was wrong on that).
+- LIVEGUARD1 phase A launched (loops and proof only). Seats: LOCK1AP, RESOLVE3, LIVEGUARD1.
+
+## Stage 21 (12:55: his four replies recorded, three briefs, LOCK1AP landed)
+- His go-ahead on the four gaps to the reference video + "compare your animations with the videos": program LIVEGUARD1 -> REFHIT1 -> MOVEPUNCH -> camera -> KO; TASK_REFHIT1 briefed.
+- His kickboxing review saved (KICKREVIEW_S600.md): TASK_KICKUI1 briefed (9 bugs), KICKBAL1 to brief after the LOCK1AP merge.
+- Ironbound: packs are scrambled; IRONREAD1 (REA static read) queued, not started. Synergy page: the cooldown label removed (not his ask).
+- LOCK1AP landed and passed (clinch 35.6, thinking 56.0), not merged yet.

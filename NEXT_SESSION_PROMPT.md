@@ -1,4 +1,4 @@
-# S601 handover (written 2026-12-05 ~03:40 by S600, Fable 5.2). REWRITE this file at the next handover - never append.
+# S601 handover (written 2026-12-05 ~12:55 by S600, Fable 5.2). REWRITE this file at the next handover - never append.
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this page. Digest: ops/research/S600_DIGEST.md.
 Older blocks: ops/research/HANDOVERS_S586_S597.md.
 
@@ -29,10 +29,7 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   LANDED 10:47 and FAILED its bars, NOT merged (branch walk8 425212488, docs/WALK8_RESULT.md there): blind critics 99 v 100 with a
   measured noise of 4 (level); the catch-up after the first plant is gone and the stop lands, but one ruler got jerkier (walk5_pop
   20 mm v 5.5). The critics cannot tell the rounds apart any more: NO WALK9 until his eye answers Q-S294-397. If he keeps the new
-  walk and wants more: WALK8's own next step (a lead-first lift at about 0.3 weight, solved together with the pop turn). Older line:
-- WALKING (S599): THE TAKE IS THE FIX, AND IT IS WORKING. WALK4 is merged (every ruler bar passes; critics side 8/8/7/8, front
-  8/7/8/8). HIS RULING: "Fix the stop first" -> WALK5 (ops/research/TASK_WALK5.md). No layer, timer or offset in scripts/fight3d or
-  scripts/freeplay. The practice room waits for a walk he accepts ("i still have not seen a good simple walking animation from you").
+  walk and wants more: WALK8's own next step (a lead-first lift at about 0.3 weight, solved together with the pop turn).
 - THE CARD-GAME RULES TEST IS CLOSED (S599): "drop the 31", "drop match the last card too". The current boxing fight is the one we
   lock. CUP ROUND 1, READ (S600): fun 6.3 / mechanics 6.3 / depth 5.3 / clarity 7.3; Fable, John and Opus name the SAME three faults:
   the 80% clinch answers everything, the tired house bot throws lone jabs that are free to trade into, stacked crit bonuses decide
@@ -44,6 +41,27 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   ops/research/TASK_PROGRESS5.md (briefed). The scale-up build waits for PROGRESS5 + two critics at 7.
 - Earlier METHOD lines still in force: the section at the bottom.
 
+## HIS LAST MESSAGE (S600 12:30) - RECORDED, BRIEFED, NOT BUILT
+- FIGHT ANIMATION LEVEL (METHOD, quote it): on the four gaps to his reference video (guard never still, the hit man moves before
+  contact, whole-body punches, low close camera) "fix all those to match their level you have footage to compare and reference
+  now"; on the twisted hit pictures "i thought we bought animations to cover these...try to find real footqage from
+  youtube,pinterest or whaver source (check research too for footage) and compare your animations with the videos". PROGRAM:
+  LIVEGUARD1 (phase A running; phase B on his eye) -> REFHIT1 (ops/research/TASK_REFHIT1.md, BRIEFED, launch on the next free
+  seat: real film beside our frames, keep / re-pick / re-author per family) -> MOVEPUNCH (brief it from REFHIT1's numbers) -> 3
+  camera mock-ups for his eye -> KO crumple. Poses / contact sheets to his eye before anything is installed. Fact for him: the
+  bought Animo hit takes ARE what the game shows again since the rollback; the twisted batch was those takes reworked by us.
+- HIS KICKBOXING REVIEW (his Claude Doc, saved ops/research/KICKREVIEW_S600.md): 9 screen bugs -> ops/research/TASK_KICKUI1.md
+  (BRIEFED; launch after RESOLVE3 merges: one fight-screen worker); balance (Teep overtuned, leg bar has no middle + no legs
+  corner card, Rub the ribs, the press, Head Kick a trap) -> KICKBAL1, TO BRIEF after LOCK1AP merges (probe first, grid search);
+  kick art + kickboxing house fighters queued. His three first: one combination rule and message at the click; nerf the Teep
+  or a missed one costs the lead; a real leg slide + a legs corner card.
+- IRONBOUND: "the game is installed on e ? what is the problem ?" It is (E:/SteamLibrary/steamapps/common/Ironbound); its six
+  data/*.pak are SCRAMBLED (entropy 8.0, shared header bytes c3 78 25 4d 0c 78 at 2-7) and an earlier session stopped there. His
+  REA rule says do it: IRONREAD1 = static read of ironbound.exe with the rea tools (how it opens a pak: key / stream), read-only,
+  no hooking, nothing copied; then card rules into ops/research/CARDREF1_REFERENCE_GAMES.md section 5. NOT STARTED.
+- SYNERGY PAGE: "i dont htink i said that for the card game , maybe it was meant for other version" (the label "your ask:
+  shorter cooldown"): label removed, png re-rendered; the Jab Clock is NOT his ask. Q-S294-399 stands as posted.
+
 ## WAITING ON HIM
 - Q-S294-393 "Overhand round 3, poses only: the elbow out and over - right shape?" (docs/overhand3/overhand3_poses.png,
   docs/OVERHAND3_RESULT.md). "Right shape" -> start the hidden Cascadeur only if the take must change; else render the 20 runs with
@@ -51,11 +69,9 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   install, TESTS="fight4_overhand_runs_test", film on the fixed side camera, web first then the .exe. "Still wrong" -> the elbow
   ABOVE the glove at contact (a hump seen from the side), poses again. My own read: no raised hand any more, but from the side it
   sits close to a leaning cross.
-- His play of THE MIX v0.600.4 (S600: blocks pay for a read, the feint works, the clinch has a price and the opponent clinches too; http://127.0.0.1:8797/rt.html, board button THE MIX): combos in, screen fits any window. His first
-  play: "cant see anything", "and they fly", "why all punches go to cooldown , how you do ccombos ?" - all three fixed in .5.
 - Q-S294-397 "New walk beside the old one (13 s film, side camera). Is the new one better?" (Yes, keep it / No, old one back /
   Both still wrong). "No" = revert 039e20f9c's FreeKeys take names to st_*_d / st_wait_d and stop WALK8; "Both" = his marks first.
-- Q-S294-394 "Boots stay on the floor when a punch lands (before / after films on the review page) - OK?".
+- Q-S294-394 (boots films) is STALE: its pictures were rolled back (HITBACK1). Never re-ask it.
 - Q-S294-395 ANSWERED "OK" (holo on every card): CARDFACE6's build (step 4 of ops/research/TASK_CARDFACE6.md) is cleared; next free fight-screen seat.
 - VOICE2 money call (Google credits). He said "i dont need the exe now": no export unless he asks. No public site push without his
   word.
@@ -68,9 +84,11 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   (ops/research/defence5/CRITIC_BRIEF_A.md / _B.md) are NOT run: the round failed its own bars, DEFENCE6 comes first.
 - RTMIX3: LANDED in 25 min, v0.600.2 live (see THE MIX above).
 - LOCK1A: LANDED 11:08 DONE (probe passed: clinch2 60 + clinchUp 25 + BOT.reserve 6; the crit cap fails and stays off; docs/LOCK1A_RESULT.md).
-- LOCK1AP: LAUNCHED 11:20, S600 terminal tab (worktree E:/FightCamp/wt/match32 reused, branch lock1ap): the port to BOTH homes
-  (ops/research/TASK_LOCK1AP.md). Collect docs/LOCK1AP_RESULT.md there: read the re-measured row, gate, merge; then cup round 2,
-  PROGRESS5, DEFENCE6's brief. The public site then runs OLDER rules than main: a push of them needs his word.
+- LOCK1AP: LANDED 12:50, PASSED, NOT MERGED (branch lock1ap 1fb34736b, worktree E:/FightCamp/wt/match32, tab c16 may still be
+  open): clinch2 60 + clinchUp 25 + BOT.reserve 6 ON in both homes; ported row = LOCK1A's (clinch 35.6, bot empty 8.6%, thinking
+  56.0). FIRST JOB: `python ops/Tools/check_workflow.py branch origin/lock1ap LOCK1AP`, merge by diff (its version.js line says
+  0.600.8 - renumber 0.600.10), rules-match + screen + fightnet tests, then cup round 2, PROGRESS5, DEFENCE6's brief, KICKBAL1's
+  brief. The public site then runs OLDER rules than main: a push needs his word.
 - RTMIX_CRIT_A: LANDED (4 / 4, see THE MIX above).
 - RTMIX4: LANDED 05:57, FAILED its full bar set; its set 01 is live as v0.600.3 (see THE MIX above). Tab closed.
 - NIGHTRED598: LANDED 07:11, DONE and MERGED (fc35df7e9): the ten red nightly tests are green on main (run by S600). Colours
@@ -98,8 +116,12 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   his four. Arena adds a gap: the man who is losing has no way back. NOT ANSWERED: Goose (issue 482 -> docs/SYNERGY1_GOOSE.md by PR),
   Dola (SQ369, app closed), Ludo (app.ludo.ai shows a login in the pane: his sign-in), Ziva (its Godot editor is not running; not
   started while he is at the PC). SYNERGY1D NEVER RAN (the launcher refused it: no Feedback loops section; read the tab after a launch).
-  SYNERGY1M: LAUNCHED 12:05, S600 terminal tab, main checkout read-only -> docs/SYNERGY1_SHORTLIST.md + docs/synergy1/shortlist.png.
-  When it lands: open the png, put it on the board for HIS approval (ask + --attach full path) and SendUserFile. NOTHING is probed or
+  SYNERGY1M LANDED 12:12 (368e751b0): docs/SYNERGY1_SHORTLIST.md + docs/synergy1/shortlist.png = 8 ideas in 3 sets. FIRST (one
+  resource, marks on him): A The Opening (3 set-ups = a sure crit; replaces the six +10 crit links), B Make Him Pay (a slip / roll
+  that makes him miss = a mark + your matching punch back), C The Jab Clock (cooldowns ON, a landed jab brings a resting punch back
+  sooner). NEXT: Flow, the Held Shot, Body Tax. LATER: One Big Shot, the Corner's Card. **Q-S294-399 OPEN** (build the first set /
+  swap one / not now); the page was sent to him. FACT: COOLDOWNS ARE OFF IN THE GAME TODAY (TUNE cd 0, both homes) - never tell him
+  or a seat that punches cool down; C switches them on and needs a house bot that prices a resting card. NOTHING is probed or
   built before he picks. ChatGPT chat https://chatgpt.com/c/6b13db21-61c0-83ed-b090-38bb996b60a2, Arena chat
   https://arena.ai/agent/01a24591-6ef6-7439-9149-7108479aabb1 (never its Create PR). ops/Tools/lite_mirror.py is BROKEN on this repo
   (it fetches the old repo's master): fix before the next Arena code task.
@@ -122,8 +144,10 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   LIVEGUARD1 (3-4 guard loops a man, every run starts and ends inside a loop, reactions end in motion) -> both men move at the punch
   (defender's take starts 3-5 frames before contact, whole-body punch takes) -> 3 camera mock-ups for HIS eye (lower, closer) -> the
   KO crumple. A drifting camera and free movement need the continuous 3D fight HE parked: his call, never listed as pending.
-  LIVEGUARD1 = THE NEXT ANIMATION ITEM: write its brief from the study's proposal 1 (poses to his eye before any run is installed)
-  and launch it when RESOLVE3 is merged.
+  LIVEGUARD1: LAUNCHED 12:14, S600 terminal tab (worktree E:/FightCamp/wt/walk2b reused, branch liveguard1): PHASE A of
+  ops/research/TASK_LIVEGUARD1.md - 4 guard loops a man, contact sheets, before / after film, join numbers, NOTHING installed.
+  Collect docs/LIVEGUARD1_RESULT.md there: OPEN every sheet, then the film to him (SendUserFile + review_add + a board question).
+  Phase B (re-render the runs onto the loops) only on his word.
 - THE PLAIN LINK (his, 5 Dec: "http://127.0.0.1:8797/fight4.html shouldnt this have the kicks ?"): fight4.html is the boxing bout;
   kicks are fight4.html?deck=kickboxing. Told him; a switch on the page is not built (his call was not asked twice).
 - PROGRESS4: LANDED and collected (522377b6d; see the PROGRESSION line above) -> PROGRESS5 briefed.

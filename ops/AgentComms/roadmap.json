@@ -5,18 +5,18 @@
  "now": {
   "id": "S600",
   "owner": "claude",
-  "updated": "2026-12-05",
+  "updated": "2026-12-05T12:55+02:00",
   "summary": "S600: his marks on the overhand (\"the elbow needs to extend to the outside not like your angle\") -> a new method (the elbow is keyed, poses to his eye first) and round 3 as THREE POSES on the board (Q-393), nothing installed. Cup round 1 read: three shared faults -> LOCK1A briefed. The mix: two critic briefs, Kalli asked. The seats were full all session (kicks 3, defence 5, upgrades 4) beside his game.",
   "last_working_commit": "92c4cf428",
   "verified_playable": "Builds/FightCamp.exe (pck route): fight4_screen_test from the shipped pack failures=0, 23 exchanges, 3 rounds. fight4.html v0.596.2: fight4_check 122, page ring test 79 checks 0 errors.",
   "incomplete_blocked": "Running: KICKFIGHT3, DEFENCE5, PROGRESS4 (console workers of the S599 session, alive), Kalli on the mix. Briefed, not launched (seat cap, PC RED beside his game): WALK5, NIGHTRED598, RTMIX_CRIT_A, LOCK1A, CARDFACE6, RESOLVE2. The ground pictures: import + three tests on main.",
-  "next_action": "DECISION: THE OVERHAND WAITS FOR HIS EYE (Q-S294-393). \"Right shape\" -> render the 20 runs from the round 3 take, install, test, film. \"Still wrong\" -> the elbow above the glove at contact, poses again; no run is drawn before his OK. Beside it: collect KICKFIGHT3, DEFENCE5, PROGRESS4 and Kalli's critic as they land; then into the free seats, in this order: WALK5 (his \"Fix the stop first\"), LOCK1A (after DEFENCE5), NIGHTRED598, RTMIX_CRIT_A, CARDFACE6, RESOLVE2. The mix waits for his play of v0.599.5 and both critics (bar 7).",
+  "next_action": "Merge LOCK1AP (passed, branch lock1ap), collect RESOLVE3 and LIVEGUARD1, launch REFHIT1 then KICKUI1; IRONREAD1 by REA.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
    "His eye on the overhand round 3 poses (Q-S294-393)",
    "VOICE2 money call (Google credits)",
    "Q-S294-397: new walk beside the old one (13 s film, side camera) - is the new one better? (Yes, keep it / No, old one back / Both still wrong)",
-   "Card synergies: his approval of which ideas to invest in (Claude's list given in chat S600; the seats' lists follow)"
+   "Q-S294-399: card synergies - build the first set (The Opening, Make Him Pay, The Jab Clock)? Page docs/synergy1/shortlist.png"
   ],
   "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
   "method_hudfx": "S596: HUD + effects scope (HUDFX_SCOPE_S596.md) - no new visual layer in fight4 until HUDFX1 mock-ups are picked",
@@ -27,7 +27,8 @@
   "method_defence": "METHOD (S600, defence / the read; DEFENCE5): THE RULES PAY A READ, THE OPPONENT GIVES NOTHING TO READ - seeing the hidden cards beats the hedge 71.0, reading the panel 50.2. No more panel rounds, no more COVER prices. The next round gives the house fighters habits a person can learn and measures the read against them (ops/research/DEFENCE_SCOPE_S600.md); hidRead 2 is a candidate, not ON. LOCK1A first.",
   "method_walk": "METHOD (S600, walking; WALK7 landed and MERGED 039e20f9c): THE TAKE IS THE FIX, THE GAME MUST PLAY THE TAKE, THE FILM MUST SHOW THE GAME - AND A SET IS JUDGED BLIND ON ONE TOOL. The 10 cm skate the critics punished was the old film tool placing him on a filmed frame (tools/walk7_trace.gd); on tools/walk7_film.gd, blind: old main 88, walk6 94, round 7 (st_*_g) 100 of 140 (side 8/7/7/7, front 8/8/8/7, dense 1 7/6/6, dense 2 8/7/6; bar 7 on every axis, so WALK7 itself printed FAILED). Merged by Claude: better than what he had on 13 of 14 axes, every walk test passes on main. His eye decides: Q-S294-397 with the side-by-side film. WALK8 (ops/research/TASK_WALK8.md) takes the three named faults, each measured in the game first, scored blind against V. No correction layer in scripts/fight3d or scripts/freeplay. The walk tests run at --fixed-fps 30 (not in the nightly list).",
   "method_rtview": "PARKED BY THE OWNER (S600, 5 Dec, asked \"Should I run the 3-day test inside the game, or park the real-time fight?\": \"Park it\"): THE REAL-TIME FIGHT (THE MIX) IS PARKED. The card fight is the game's fight; the approved order stands (lock the boxing fight -> fighter scale-up -> 2-hour .exe -> strangers). No worker, probe, critic or page round on proto/twohands/rt* or rt.html until he reopens it. If he does: the method is ops/research/RTVIEW_SCOPE_S600.md way A (ready-made clips played whole in the .exe, one distance), never the card-fight pictures; the rules state is v0.600.4 numbers + ops/research/RTMIX6_SCOPE_S600.md. rt.html (v0.600.5) and rt_old.html stay up as they are.",
-  "method_synergy": "HIS ASK (S600, 5 Dec): \"we need some more synergies like shorten the cooldown of next card , bring back a card from discard pile,draw a card from the draw pile, next shot guarantee crit ... you can propose you ideas here to approve for investing in them or no , and you can also ask other agents to do the same without restrictions, they should be able to link mechanics,alter,remove,add etc\". Brief ops/research/TASK_SYNERGY1.md (self-contained). Sent to Kalli + John (seat queue SQ367 / SQ368) and an Opus console designer who reads the code (SYNERGY1D -> docs/SYNERGY1_OPUS.md). Claude's own list was given in chat. NOTHING is built or probed before he approves which ideas to invest in; then each goes probe first (greybox, grid search for the best fixed plan), two critics at 7 on depth, both homes."
+  "method_synergy": "HIS ASK (S600, 5 Dec): \"we need some more synergies like shorten the cooldown of next card , bring back a card from discard pile,draw a card from the draw pile, next shot guarantee crit ... you can propose you ideas here to approve for investing in them or no , and you can also ask other agents to do the same without restrictions, they should be able to link mechanics,alter,remove,add etc\". Brief ops/research/TASK_SYNERGY1.md (self-contained). Sent to Kalli + John (seat queue SQ367 / SQ368) and an Opus console designer who reads the code (SYNERGY1D -> docs/SYNERGY1_OPUS.md). Claude's own list was given in chat. NOTHING is built or probed before he approves which ideas to invest in; then each goes probe first (greybox, grid search for the best fixed plan), two critics at 7 on depth, both homes. S600 12:30 on the page label \"your ask: shorter cooldown\": \"i dont htink i said that for the card game , maybe it was meant for other version\" - label removed; the Jab Clock (cooldowns ON) is NOT his ask, build it only if he picks it.",
+  "method_anim_level": "S600 12:30, on the four gaps to his reference video (guard never still, the hit man moves before contact, whole-body punches, low close camera): \"fix all those to match their level you have footage to compare and reference now\"; on the twisted hit pictures: \"try to find real footqage from youtube,pinterest or whaver source (check research too for footage) and compare your animations with the videos\". PROGRAM: LIVEGUARD1 -> REFHIT1 (real film beside ours) -> MOVEPUNCH -> 3 camera mock-ups for his eye -> KO crumple. Poses / contact sheets to his eye before anything is installed."
  },
  "next": "S600: see NEXT_SESSION_PROMPT.md - his answer on the overhand poses; collect KICKFIGHT3, DEFENCE5, PROGRESS4, Kalli; WALK5 and LOCK1A in the first free seats.",
  "assessment": {
@@ -5872,7 +5873,14 @@
    "SYNERGY1D": "Card synergies: ideas from an Opus designer who reads the rules code (his ask: cooldowns, cards back, draw, a sure crit)",
    "LOCK1AP": "Lock the fight, the port: the clinch fix and the house fighter's breath go into the game (page + .exe)",
    "SYNERGY1M": "Card synergies: every seat's ideas merged into one page for you to tick",
-   "RESOLVE3": "The beat screen, round 3: plain words for who did more damage, nothing cut, cards that hit each other"
+   "RESOLVE3": "The beat screen, round 3: plain words for who did more damage, nothing cut, cards that hit each other",
+   "LIVEGUARD1": "Fighters that never stand still, part 1: four guard loops a man, on film for your eye (nothing goes into the game yet)",
+   "LOCK1AP_MERGE": "Merge the three clinch / tired-bot fixes (they passed), then cup round 2",
+   "REFHIT1": "Our hit, guard and punch pictures beside real boxing film: what to keep, re-pick or redo",
+   "KICKUI1": "Kickboxing page: your nine screen bugs (one combination rule and message, at the click)",
+   "KICKBAL1": "Kickboxing balance from your review: the Teep, a real leg slide + a legs corner card, Rub the ribs, the press, the Head Kick",
+   "MOVEPUNCH": "Match the reference video, step 2: the man hit moves before contact, punches use the whole body (then 3 camera mock-ups, then the knockout)",
+   "IRONREAD1": "Ironbound: work out how its scrambled data packs are read, then note its card rules"
   },
   "working_now": [
    {
@@ -5895,30 +5903,54 @@
     "state": "waiting"
    },
    {
-    "title": "Lock the fight, the port: the clinch fix and the house fighter's breath go into the game (page + .exe)",
-    "who": "claude-console",
-    "started": "2026-12-05T11:20+02:00",
-    "run": "LOCK1AP"
-   },
-   {
-    "title": "Card synergies: every seat's ideas merged into one page for you to tick",
-    "who": "claude-console",
-    "started": "2026-12-05T12:07+02:00",
-    "run": "SYNERGY1M"
-   },
-   {
     "title": "The beat screen, round 3: plain words for who did more damage, nothing cut, cards that hit each other",
     "who": "claude-console",
     "started": "2026-12-05T12:07+02:00",
     "run": "RESOLVE3"
+   },
+   {
+    "title": "Fighters that never stand still, part 1: four guard loops a man, on film for your eye (nothing goes into the game yet)",
+    "who": "claude-console",
+    "started": "2026-12-05T12:14+02:00",
+    "run": "LIVEGUARD1"
    }
   ],
   "next": [
    {
-    "id": "LIVEGUARD1",
-    "who": "claude-console",
-    "title": "Fighters that never stand still: 3-4 guard loops a man, every punch picture starts and ends inside one (from your reference video)",
-    "after": "the beat screen round 3 (one worker films the fight screen at a time)"
+    "id": "LOCK1AP_MERGE",
+    "who": "Claude",
+    "after": "",
+    "title": "Merge the three clinch / tired-bot fixes (they passed), then cup round 2"
+   },
+   {
+    "id": "REFHIT1",
+    "who": "console worker",
+    "after": "",
+    "title": "Our hit, guard and punch pictures beside real boxing film: what to keep, re-pick or redo"
+   },
+   {
+    "id": "KICKUI1",
+    "who": "console worker",
+    "after": "RESOLVE3",
+    "title": "Kickboxing page: your nine screen bugs (one combination rule and message, at the click)"
+   },
+   {
+    "id": "KICKBAL1",
+    "who": "console worker",
+    "after": "LOCK1AP_MERGE",
+    "title": "Kickboxing balance from your review: the Teep, a real leg slide + a legs corner card, Rub the ribs, the press, the Head Kick"
+   },
+   {
+    "id": "MOVEPUNCH",
+    "who": "console worker",
+    "after": "LIVEGUARD1",
+    "title": "Match the reference video, step 2: the man hit moves before contact, punches use the whole body (then 3 camera mock-ups, then the knockout)"
+   },
+   {
+    "id": "IRONREAD1",
+    "who": "Claude (REA)",
+    "after": "",
+    "title": "Ironbound: work out how its scrambled data packs are read, then note its card rules"
    },
    {
     "id": "LOCK1",
@@ -6712,6 +6744,16 @@
    }
   },
   "done_recently": [
+   {
+    "title": "The three clinch / tired-bot fixes are ported to the page and the .exe rules and pass their bars again (clinch 35.6, thinking 56.0) - waiting to be merged",
+    "who": "claude-console",
+    "when": "2026-12-05"
+   },
+   {
+    "title": "Card synergies: one page of eight ideas in three sets (first: marks on him then a sure crit, a slip that pays, the jab clock) - waiting for your pick, Q-S294-399",
+    "who": "claude-console",
+    "when": "2026-12-05"
+   },
    {
     "title": "Card synergies: Arena, ChatGPT, Kalli, John and Maria answered - all five put \"set him up, then a sure crit\" first and call a draw pile the weakest idea",
     "who": "claude",
