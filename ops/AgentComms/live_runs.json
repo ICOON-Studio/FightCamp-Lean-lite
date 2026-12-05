@@ -71,6 +71,17 @@
    "brief": "ops/research/TASK_DEFENCE6.md",
    "eta": "3-4 hours",
    "note": "LAUNCHED S601 16:45, this session's terminal tab c5 (Opus 5.5, auto). JS probe, scratch in wt_tmp/defence6, nothing ON. Collect docs/DEFENCE6_RESULT.md: bars (reader who learns the tells 55+ v the hedge, fixed-plan search <= 56), then its two critic briefs."
+  },
+  "GROUNDFIX1": {
+   "id": "GROUNDFIX1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c9, wt/kickfight3)",
+   "started": "2026-12-05T22:57",
+   "eta": "2-4 h",
+   "title": "One ground move (the shrimp escape) cleaned by hand on our men, with the hours it took - sizes the whole ground job",
+   "brief": "ops/research/TASK_GROUNDFIX1.md",
+   "note": "his OK on the top-down view: 'yes it looks fine'"
   }
  },
  "codex_budget": {

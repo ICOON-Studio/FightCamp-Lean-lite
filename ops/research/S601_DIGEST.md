@@ -133,3 +133,9 @@ slots keep the bars) + a mock-up of the strip, after DEFENCE6 lands (its habits 
   body in 182 (forearms in 84). From ABOVE that shows - I had told him a top view would hide much of it: CORRECTED to him.
 - Hours per move NOT measured (no fix was allowed this round): GROUNDFIX1 = author ONE move (989) and time it.
 - READSTRIP_SCOPE_S601.md: John + Kalli combined; three pattern keys to probe after DEFENCE6.
+- BGGMECH2 (Kalli, 40 KB, ops/research/BGGMECH2_KALLI.md; all numbers GUESS, nothing simulated): all 200 mechanics ruled for the
+  gym; her five first: COACH SLOTS (coaches have 3 session slots a week; uncoached = half gain), LEARN OR MASTER under an 11-card
+  deck cap, SCOUTING REPORT (a coach slot uncovers one of his openers before the bell), HARD SPARRING (wear pips, injury % on the
+  button), TRAITS FROM FIGHTS (max 3 earned, each fires once a round or a fight). Also: drill board, camp plan (build / sharpen /
+  taper), coach signature traits, injury scars with a choice, rivals. To do when BGGMECH1 (John) lands: ONE scope page sorting
+  both into the approved plan steps (scale-up / 2-hour .exe / after), then his scope questions on the board.
