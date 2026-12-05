@@ -58,18 +58,7 @@
    "eta": "round 1 in about 2 hours",
    "brief": "ops/research/TASK_CUP598.md",
    "tab": "c3 (S598)",
-   "note": "S599 5 Dec 02:00: New World closed -> John resumed on CUR and H1A (node proto/twohands/tools/cup598/cup.mjs mode=round r=1 vers=CUR,H1A seats=john out=ops/research/cup598/r1, log r1/john_resume.log; a background job of the S599 session - if that session is closed, run the same line again, finished bouts are skipped). Gemma (8 GB) and the balance lanes NOT restarted."
-  },
-  "GROUNDLOCK1": {
-   "agent": "claude-console",
-   "title": "The boots stay on the floor: picture-space foot lock on the shipped runs",
-   "status": "done",
-   "started": "2026-12-04",
-   "brief": "ops/research/TASK_GROUNDLOCK1.md",
-   "note": "S600: branch origin/groundlock1 read (result page, 4 scripts, before / after sheets: feet stay down). MERGE WAITS for a parse check + fight4_screen_test, blocked while the watchdog is RED. TAKEN OVER BY S599 (owner \"Yes, take it over\"). The worker had waited since 20:00 for a go the S596 session never sent: all 18 reaction batches rendered and locked, 144 runs installed at 1024 px, 42 runs need the heads fix (stopped twice by the low-memory reaper, 6 runs half-moved, nothing committed",
-   "worktree": "E:/FightCamp/wt/cascrefine1",
-   "tab": "lean-e1 (S596 tab c59)",
-   "result": "MERGED to main f725d4eff (5 Dec): 144 reaction runs at 1024 px, feet locked, heads offenders 0. NOT YET RUN on main: the Godot picture import + fight4_screen_test / fight4_she_test (PC at 90% memory while he plays; the branch ran both PASS). Critic 3/4/4/4/3 unchanged: names the frozen upper-body guard next."
+   "note": "S600: John finished round 1 (CUR / H1A / M31A rated; H1A fun 6 mechanics 6 depth 5 clarity 5; log ends CUP598_ROUND_DONE). Not yet read against Fable and Opus. Gemma and the balance lanes not restarted. S599 5 Dec 02:00: New World closed -> John resumed on CUR and H1A (node proto/twohands/tools/cup598/cup.mjs mode=round r=1 vers=CUR,H1A seats=john out=ops/research/cup598/r1, log r1/john_resume.log; a"
   },
   "KICKFIGHT3": {
    "agent": "claude-console",
@@ -123,10 +112,23 @@
    "note": "his \"Fix the stop first\". Briefed, NOT launched: three workers run (kicks 3, defence 5, progression 4). Launch in the first freed seat; holds Cascadeur; does not merge."
   },
   "OVERHAND3": {
+   "status": "running",
+   "seat": "claude",
+   "started": "2026-12-05T03:05+02:00",
+   "note": "Poses posted for his eye: Q-S294-393, docs/overhand3/overhand3_poses.png (round 2 / round 3 / front view). NOTHING installed. On \"Right shape\": render the 20 runs from E:/FightCamp/wt_tmp/OVERHAND3/baked, install, test, film. On \"Still wrong\": elbow higher than the glove at contact. docs/OVERHAND3_RESULT.md",
+   "brief": "ops/research/TASK_OVERHAND3.md",
+   "state": "waiting"
+  },
+  "RTMIX_CRIT_B": {
+   "status": "running",
+   "seat": "kalli",
+   "started": "2026-12-05T03:10+02:00",
+   "note": "Seat queue SQ366: BALANCE + DEPTH critic of the mix (text only, rules + our bot rows), ops/research/RTMIX1_CRITIC_BRIEF_B.md -> ops/research/RTMIX1_CRITIC_BRIEF_B_KALLI.md. start prints it under SEAT ANSWERS."
+  },
+  "RTMIX_CRIT_A": {
    "status": "waiting",
    "seat": "claude-console",
-   "note": "S600: his marks on Q-392 (\"the elbow needs to extend to the outside\", \"wtf is that\"). Brief ops/research/TASK_OVERHAND3.md: elbow keyed out and over, THREE POSES to him before any run. NOT launched: watchdog RED at 02:44 (RAM 93%, ArcheAge). Launch on GREEN / AMBER in worktree E:/FightCamp/wt/overhand3.",
-   "brief": "ops/research/TASK_OVERHAND3.md"
+   "note": "Code-checked critic of the mix (reads rt/, writes its own policies, draws its 10/10): brief docs/rtmix1/CRITIC_BRIEF_A.md. NOT launched: three worker seats full. Launch in the first free seat (node only)."
   }
  },
  "codex_budget": {

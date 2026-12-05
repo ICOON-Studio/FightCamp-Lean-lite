@@ -10330,6 +10330,40 @@
       "answered_at": "2026-12-04T21:27:53Z",
       "seen_by_claude": true,
       "comment_only": false
+    },
+    {
+      "id": "Q-S294-393",
+      "asked": "2026-12-05T01:24:40.769438+00:00",
+      "session": "S294",
+      "text": "Overhand round 3, poses only: the elbow out and over - right shape?",
+      "options": [
+        "Right shape",
+        "Still wrong"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-393_0_overhand3_poses.png"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-394",
+      "asked": "2026-12-05T01:33:26.149086+00:00",
+      "session": "S294",
+      "text": "Boots stay on the floor when a punch lands (before / after films on the review page) - OK?",
+      "options": [
+        "OK",
+        "Needs changes"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-394_0_contact.jpg"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }
