@@ -76,3 +76,11 @@ and make it so there is some sequence of right moves to revers or escape and oth
 - critic's drawing: "Looks fine". Kickboxing page: "way to many cards need to use toggle-button-like filters for the cards like
   head,body,kick or something like that" -> KICKFILTER1.
 - Board next list: LIVEGUARD2, SYNERGY1, OVERHAND4, KICKFILTER1 added (briefs for the last three still to write).
+
+## Stage 5b - PROGRESS5 collected (docs/PROGRESS5_RESULT.md, on main 6d3ea05d1): FAILED, honestly
+- Sharp hands PASSES as "a clean straight gives 1 stamina back, once a round" (54.6, n=960). Keep it.
+- Heavy hands fails at the smallest size: +1 on hooks = early endings +13.3 (bar +5). Not a matter of which cards.
+- Engine +2 no longer passes on today's rules (51.4; was 56.5 before LOCK1AP / KICKUI1). EVERY edge now adds 10-16 points of
+  early endings; the worker's untested reading: BOT.reserve 6 turns any edge into finishing power.
+- Decision (Claude): PROGRESS6 = control-only BOT.reserve 0 v 6 on early endings, re-set the early-ending bar against the -1
+  stamina step, re-size Engine (+3). No scope page change until then. On the board's next list; brief to write at launch.

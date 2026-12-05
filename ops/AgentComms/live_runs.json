@@ -68,17 +68,6 @@
    "brief": "ops/research/TASK_OVERHAND3.md",
    "state": "waiting"
   },
-  "PROGRESS5": {
-   "agent": "claude-console",
-   "title": "What an upgrade is, round 5: straight hands that show, heavy hands that do not end bouts early, an honest read",
-   "status": "running",
-   "started": "2026-12-05T15:45+02:00",
-   "branch": "main",
-   "worktree": "E:/FightCamp/Lean",
-   "brief": "ops/research/TASK_PROGRESS5.md",
-   "eta": "2-3 hours",
-   "note": "LAUNCHED S601 15:45, this session's terminal tab c3 (Opus 5.5, auto). Node probe on main's rules (LOCK1AP + KICKUI1's kickOpen 0). Collect docs/PROGRESS5_RESULT.md; a pass -> two critics at 7, then the scale-up build."
-  },
   "KICKBAL1": {
    "agent": "claude-console",
    "title": "Kickboxing balance from your review: the Teep, a real leg slide + a legs corner card, Rub the ribs, the press, the Head Kick",

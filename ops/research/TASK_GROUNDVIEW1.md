@@ -54,6 +54,24 @@ the bottom man's own attack) all three starts give THREE steps with all three ki
    what happens to him. Read each card's title and frames and fix the picks by hand where the rule cannot tell.
 Every card stays a real recording. If a step lacks a kind, say which and leave that card out - never invent a move.
 
+## His second note on the tree (5 Dec, late; his words as typed)
+"show oppoenents  attack timimng or possible counter windowand feint s att? and modify the outcomes and the options for player
+linking resuilts wi some attributes maybe add read bonus to long attacks". Claude's reading (say so in the result; he corrects):
+1. THE TOP MAN IS SHOWN, not hidden: at each step the page shows what he is setting up (the card he will play: a pass, a mount
+   attempt, a submission entry, or a FEINT of one), how many beats until it lands (a timing strip of 1-3 beats), and the COUNTER
+   WINDOW - the beats in which an escape card beats it. A feint shows as an attack; it is told apart only by a read.
+2. OUTCOMES ARE ODDS, NOT FIXED: right / half / wrong become the three likeliest RESULTS of a card, each with its % on the card
+   (numbers first, as on the boxing cards). The % is linked to attributes, one or two a card, named on it: bridge and roll =
+   strength v his weight; hip escape and guard recovery = flexibility / technique; a stand-up = cardio (stamina left); seeing a
+   feint = ring IQ / the read. Use the attributes the fighter sheet already has (read scripts/rules/fight4 and Career; no new
+   attribute this round).
+3. THE READ BONUS ON LONG ATTACKS: the longer his attack takes to land (3 beats: a mount attempt, a deep submission entry), the
+   bigger the defender's read bonus (he sees it coming: +hit % on the escape, +% to tell a feint), and the more it pays when it
+   lands. Fast attacks (1 beat) give no read bonus and pay less. Put the sizes on the page as data to be probed later - this
+   round is a look proof, so they are first numbers, labelled as such.
+The page shows one step with all of it: his card + timing strip + window, the three escape cards with % and the attribute, and
+what the same step looks like for a strong / flexible / tired bottom man (three attribute sets side by side).
+
 ## OWNED FILES
 tools/groundview1_film.gd, tools/groundview1_tree.py, docs/GROUNDVIEW1_RESULT.md, docs/groundview1/ (the page tree.html, the
 tree JSON, contact sheets under 300 KB each), ops/previews/s601_groundview1/ (films, not in git). NOT yours: scripts/grapple

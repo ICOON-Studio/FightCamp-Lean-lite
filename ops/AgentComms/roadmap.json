@@ -5902,7 +5902,8 @@
    "LIVEGUARD2": "Guard loops round 2: hands that move (reach, drop, balance), not a fixed guard - your \"More movement first\"",
    "SYNERGY1": "Card synergies, the first set (The Opening, Make Him Pay, The Jab Clock): probe, then both homes - your \"Yes, build the first set\"",
    "OVERHAND4": "Overhand poses round 4, each beside the real film frame - your \"Still wrong\"",
-   "KICKFILTER1": "Kickboxing hand: filter buttons (head, body, kick) instead of every card at once - your comment"
+   "KICKFILTER1": "Kickboxing hand: filter buttons (head, body, kick) instead of every card at once - your comment",
+   "PROGRESS6": "Progression round 6: why every upgrade now ends fights early (the bot keeping stamina back?), then re-size the stamina upgrade"
   },
   "working_now": [
    {
@@ -5943,6 +5944,12 @@
    }
   ],
   "next": [
+   {
+    "id": "PROGRESS6",
+    "who": "console worker",
+    "after": "a free PC seat",
+    "title": "Progression round 6: why every upgrade now ends fights early (the bot keeping stamina back?), then re-size the stamina upgrade"
+   },
    {
     "id": "GROUNDVIEW1",
     "who": "console worker",
@@ -6771,6 +6778,11 @@
    }
   },
   "done_recently": [
+   {
+    "id": "PROGRESS5",
+    "who": "console worker",
+    "title": "Progression round 5: FAILED its bar - sharp hands works as \"the jab pays once a round\" (54.6); heavy hands ends fights early at any size; the stamina upgrade no longer passes on today's rules"
+   },
    {
     "text": "Your research on one page: arts, schools, what we take (Q-403 to 406)",
     "who": "agent"
