@@ -31,7 +31,15 @@ for (const b of fx.bouts) {
     const c1 = even && /came in clean\.$|\blanded clean\b/.test(why);
     const c2 = loser >= 0 && d[1 - loser] === 0;   /* a winner who dealt nothing: the headline itself would be wrong */
     if (c1 || c2) { contra++; if (bad.length < 12) bad.push(`CONTRA ${b.name} r${e.r} x${e.x}: "${plain(x.pbp.text)}" / "${why}"`); } } }
+/* RESOLVE4: ONE WORDS TABLE in both homes - the .exe's Fight4Verdict.VW must equal the page's f4_verdict.js VW (drift = FAIL);
+   the verdict's Why never over 10 words over every exchange of every bout */
+const { VW, verdictOf } = await import('../f4_verdict.js');
+const gdv = fs.readFileSync('scripts/ui/fight4/Fight4Verdict.gd', 'utf8').match(/^const VW := (\{.*\})$/m);
+const vwSame = !!gdv && JSON.stringify(JSON.parse(gdv[1])) === JSON.stringify(VW); if (!vwSame) bad.push('WORDS DRIFT: Fight4Verdict.gd VW differs from f4_verdict.js VW');
+let longWhy = 0; for (const b of fx.bouts) { const log = logOf(b.src), N = newNarrator({ names: b.names, ids: b.ids, me: b.me, CARDS, TUNE: b.TUNE }); let acc = [];
+  for (const e of log) { if (e.round) { acc = []; continue; } if (e.end || e.corner != null) continue; if (e.lead == null) { acc.push(e); continue; }
+    const v = verdictOf(N, acc, e.lead); acc = []; if (v.why.split(' ').length > 10) { longWhy++; if (bad.length < 12) bad.push(`LONG WHY ${b.name}: "${v.why}"`); } } }
 for (const l of bad) console.log(l);
-const ok = sumBad === 0 && rep === 0 && contra === 0 && seeded >= 50;
-console.log(`NARRATE_CHECK ${ok ? 'PASS' : 'FAIL'} bouts=${bouts} seeded=${seeded} verdicts=${verdicts} sum_bad=${sumBad} why_repeats=${rep} contradictions=${contra}`);
+const ok = sumBad === 0 && rep === 0 && contra === 0 && seeded >= 50 && vwSame && longWhy === 0;
+console.log(`NARRATE_CHECK ${ok ? 'PASS' : 'FAIL'} bouts=${bouts} seeded=${seeded} verdicts=${verdicts} sum_bad=${sumBad} why_repeats=${rep} contradictions=${contra} words_same=${vwSame} why_over_10=${longWhy}`);
 process.exitCode = ok ? 0 : 1;

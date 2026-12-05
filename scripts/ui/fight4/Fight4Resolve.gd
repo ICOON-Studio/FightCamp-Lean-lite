@@ -31,14 +31,17 @@ const TONE_C := {"land": Palette.F4_FF7A45, "crit": Palette.F4_BOOTH_GOLD, "trad
 	"miss": Palette.F4_9AA6BD, "feint": Palette.F4_B98CFF, "kd": Palette.F4_FF4D5A}
 const SIDE_C := [Palette.F4_3D8BFF, Palette.F4_FF3B4A]
 const CARD := Vector2(166, 226)
-const Y := 852.0                 # THE DUEL LANE: below the boots (the men's box ends at y 850)
+const Y := 878.0                 # THE DUEL LANE: below the boots - RESOLVE4: under GROUND1's FLOOR 872 (the lowest shadow is y 870)
+const LS := 0.84                 # RESOLVE4: the lane drawn 0.84 x about (960, Y) so its 226 px cards end at 1068 (fly numbers in "top", unscaled)
+const V := preload("res://scripts/ui/fight4/Fight4Verdict.gd")       # RESOLVE4: the verdict, one card (pure; the web's f4_verdict.js)
+const VC := preload("res://scripts/ui/fight4/Fight4VerdictCard.gd")  # RESOLVE4: the card itself
 const X_L := 772.0
 const X_R := 982.0
 const STAMP_C := Vector2(960, 930)
 const FLY_Y := 958.0
 const EDGE_X := [118.0, 1802.0]
 ## every box a meeting draws in: the two card places, the stamp, the number's path (lane leg, the two ring-edge legs)
-const MEET_BOXES := [Rect2(X_L, Y, 166, 226), Rect2(X_R, Y, 166, 226), Rect2(810, 897, 300, 66), Rect2(78, 918, 1832, 80), Rect2(48, 40, 150, 958), Rect2(1722, 40, 150, 958)]
+const MEET_BOXES := [Rect2(802, Y, 140, 190), Rect2(978, Y, 140, 190), Rect2(810, 897, 300, 66), Rect2(78, 918, 1832, 80), Rect2(48, 40, 150, 958), Rect2(1722, 40, 150, 958)]
 const TICK := Rect2(1346, 300, 560, 290)     # the booth's home (Fight4Booth X_HOME / TOP)
 const SPD_R := Rect2(1124, 136, 124, 34)   # RESOLVE3 (critic item 8): beside the lead ribbon, never over his picks
 
@@ -69,6 +72,9 @@ var dec_box: Control
 var spd_btn: Button
 var big: Node = null          # the bottom's result box (Fight4Bottom "Big")
 var st_last: Control          # the last beat's stamp (a knockdown's DOWN! replaces it over the same pair)
+var top: Control              # RESOLVE4: the flying numbers and the marks on the plates (unscaled, over the lane)
+var vcard                     # RESOLVE4: Fight4VerdictCard - the one verdict card
+var verdict := {}             # RESOLVE4: the last exchange's verdict (Fight4Verdict.verdict_of)
 
 
 func build(b) -> void:
@@ -78,6 +84,11 @@ func build(b) -> void:
 	size = Vector2(1920, 1080)
 	dec_box = RK.ctl(self, Rect2(0, 0, 1920, 1080))
 	layer = RK.ctl(self, Rect2(0, 0, 1920, 1080))
+	layer.pivot_offset = Vector2(960, Y)
+	layer.scale = Vector2(LS, LS)
+	top = RK.ctl(self, Rect2(0, 0, 1920, 1080))
+	vcard = VC.new()
+	add_child(vcard)
 	tick = VBoxContainer.new()
 	tick.position = TICK.position
 	tick.size = TICK.size
@@ -114,7 +125,10 @@ func feed(e: Dictionary, bars: Array, G: Dictionary) -> void:
 	if W.f(e, "start"):
 		_begin()
 	if e.get("lead") != null:
+		var was := playing
 		_end()
+		if was and booth != null and booth.S.has("N"):   # RESOLVE4: the verdict card's words (the web's verdictOf)
+			verdict = V.verdict_of(booth.S.N, acc, int(e.lead))
 		return
 	var N: Dictionary = booth.S.N if booth != null and booth.S.has("N") else W.new_narrator({"names": G.f.map(func(f): return str(f.n)), "me": 0})
 	_count(e, G, N)
@@ -178,8 +192,9 @@ func _begin() -> void:
 	playing = true
 	busy = false
 	dec = {}
+	verdict = {}
 	Tiles.dec = {}
-	for n in [layer, tick, dec_box]:
+	for n in [layer, tick, dec_box, top]:
 		for c in n.get_children():
 			c.queue_free()
 	_pace_now()
@@ -196,7 +211,7 @@ func _end() -> void:
 	playing = false
 	skip = false
 	busy = false
-	for n in [layer, tick]:
+	for n in [layer, tick, top]:
 		for c in n.get_children():
 			c.queue_free()
 	_pace_now()
@@ -259,8 +274,7 @@ func _process(_dt: float) -> void:
 	spd_btn.visible = on
 	Tiles.end_x = X_L - 24.0 if on else 0.0
 	dec_box.visible = s != null and str(s.state) in ["busy", "continue"]   # never over the open hand
-	if booth != null:
-		booth.modulate.a = 0.0 if on else 1.0   # the verdict takes the booth's spot back
+	vcard.tick(s, self, on)   # RESOLVE4: the verdict card; the booth, the old exchange box and the strip's end follow it
 
 
 ## RESOLVE3 (critic item 9: one screen in two homes): while the beats play, the bottom's THE EXCHANGE SO FAR / PLAYS box steps
@@ -291,8 +305,8 @@ func _play(b: Dictionary, N: Dictionary) -> void:
 	if b.kind == "kd":   # DOWN! lands over the pair that put him down
 		if is_instance_valid(st_last):
 			st_last.queue_free()
-		st_last = RK.stamp(layer, "DOWN!", TONE_C.kd, STAMP_C)
-		RK.mark(layer, _part_at(int(b.d), "body"), TONE_C.kd, "DOWN")   # RESOLVE3 (critic item 10): on the fallen man's figure
+		st_last = RK.stamp(layer, V.stamp_word(b), SIDE_C[int(b.k)], STAMP_C)
+		VC.down(self, top, int(b.d))   # RESOLVE4 (critic item 14): DOWN inside his head ring, which turns red
 		_say(b)
 		await _sleep(ms * 0.85)
 		_done(my)
@@ -355,15 +369,14 @@ func _play(b: Dictionary, N: Dictionary) -> void:
 			RK.held(Dc, tc)
 	if not land and b.kind == "punch":
 		RK.spent(A)
-	if land:
-		_shake()
-	if b.kind != "step":
-		_lines(Vector2(960, Y + 90), tc)
+	if b.kind != "step":   # RESOLVE4 (critic item 12): no effect on the fighters - the ring no longer shakes
+		RK.lines(layer, Vector2(960, Y + 90), tc)
 	_say(b)
 	await _sleep(ms * (T.stamp - T.hit))
 	if my != tok:
 		return
-	st_last = RK.stamp(layer, str(b.stamp), tc, STAMP_C)
+	var gs: int = V.good_side(b)   # RESOLVE4 (critic items 3, 4, 11): one word per outcome, in the colour of whose good news it is
+	st_last = RK.stamp(layer, V.stamp_word(b), SIDE_C[gs] if gs >= 0 else TONE_C.miss, STAMP_C)
 	if str(b.num) != "":
 		_fly("-" + str(b.num), int(b.d), str(b.zone), N, ms * (T.fly1 - T.fly0), ms * (T.fly0 - T.stamp))
 	await _sleep(ms * (1.0 - T.stamp))   # the pair and the stamp hold; the next beat clears them
@@ -380,39 +393,9 @@ func _sleep(s: float) -> void:
 	await get_tree().create_timer(maxf(0.001, s)).timeout
 
 
-func _lines(at: Vector2, col: Color) -> void:
-	var i := 0
-	for r in [-60, -25, 15, 50, 160, 200]:
-		var bar := ColorRect.new()
-		bar.color = Palette.F4_WHITE if i % 2 == 0 else col
-		bar.size = Vector2(70, 6)
-		bar.pivot_offset = Vector2(0, 3)
-		bar.position = at + Vector2(14, 0).rotated(deg_to_rad(r)) - Vector2(0, 3)
-		bar.rotation_degrees = r
-		bar.scale = Vector2(0.3, 1)
-		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		layer.add_child(bar)
-		var tw := create_tween()
-		tw.tween_property(bar, "scale:x", 1.1, 0.11)
-		tw.tween_property(bar, "modulate:a", 0.0, 0.11)
-		tw.tween_callback(bar.queue_free)
-		i += 1
-
-
-func _shake() -> void:
-	var s = _scr()
-	if s == null or s.ring == null:
-		return
-	var r: Control = s.ring
-	var home: Vector2 = r.position
-	var tw := create_tween()
-	for p in [Vector2(6, -3), Vector2(-6, 3), Vector2(4, -2), Vector2.ZERO]:
-		tw.tween_property(r, "position", home + p, 0.03)
-
-
 ## the number: out of the stamp, along the lane to the ring's edge on the hit man's side, up the edge to his plate - never on the men
 func _fly(text: String, k: int, zone: String, N: Dictionary, dur: float, delay: float) -> void:
-	var l := RK.label(layer, text, 64, Palette.F4_FF4D5A, Rect2(Vector2(930, FLY_Y - 32), Vector2(110, 80)), HORIZONTAL_ALIGNMENT_LEFT)
+	var l := RK.label(top, text, 64, Palette.F4_FF4D5A, Rect2(Vector2(930, FLY_Y - 32), Vector2(110, 80)), HORIZONTAL_ALIGNMENT_LEFT)
 	l.add_theme_constant_override("outline_size", 8)
 	l.add_theme_color_override("font_outline_color", Palette.F4_FXLOOKS_INK)
 	l.scale = Vector2(0.4, 0.4)
@@ -430,7 +413,7 @@ func _fly(text: String, k: int, zone: String, N: Dictionary, dur: float, delay: 
 
 
 func _mark_at(to: Vector2) -> void:
-	RK.mark(layer, to, Palette.F4_FF4D5A, "")
+	RK.mark(top, to, Palette.F4_FF4D5A, "")
 
 
 ## where a man's holo part sits, in stage pixels

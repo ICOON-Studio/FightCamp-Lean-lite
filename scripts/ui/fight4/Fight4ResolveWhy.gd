@@ -54,7 +54,7 @@ static func beats_with(N: Dictionary, L: Array) -> Array:
 
 ## why the deciding punch got in: the rules' record of what it met (e.c), as a clause after "because" (RESOLVE3 item 2: one
 ## sentence, no colon chains; a counter after his feint says the feint, never "after a miss")
-static func _reason(N: Dictionary, e: Dictionary, L: Array) -> String:
+static func _reason(N: Dictionary, e: Dictionary, L: Array, short: bool = false) -> String:
 	var c: Dictionary = e.get("c", {}) if e.get("c") is Dictionary else {}
 	var d: int = 1 - int(e.k)
 	var a: String = "broken" if W.jt(c.get("bk")) else (str(c.get("a")) if W.jt(c.get("a")) else "none")
@@ -76,6 +76,8 @@ static func _reason(N: Dictionary, e: Dictionary, L: Array) -> String:
 			return "%s %s open after %s miss" % [who, wd, _his(N, d)]
 		return "it was a free counter"
 	if W.jt(c.get("p")):
+		if short:   # RESOLVE4 (critic: the chance was for the choice, not the result): the verdict card's Why has no %
+			return "%s %s could not stop it" % [_whose(N, d).to_lower() if _me(N, d) else _whose(N, d), DEFN.get(a, "defence")]
 		return "%s %s only stops %s%%" % [_whose(N, d).to_lower() if _me(N, d) else _whose(N, d), DEFN.get(a, "defence"), W.js(c.p)]
 	if a == "trade":
 		return "%s punched back into it" % who
@@ -99,6 +101,12 @@ static func _reason(N: Dictionary, e: Dictionary, L: Array) -> String:
 		if W.f(l, "p") and int(l.k) == d:
 			return "%s %s punching too" % [who, wd]
 	return "%s had no defence" % who
+
+
+## RESOLVE4: the verdict card's Why - the same reason, short (no %), as its own sentence: "You were punching too."
+static func why_short(N: Dictionary, e: Dictionary, L: Array) -> String:
+	var s := _reason(N, e, L, true)
+	return s.substr(0, 1).to_upper() + s.substr(1) + "."
 
 
 ## "you" or his name, mid-sentence

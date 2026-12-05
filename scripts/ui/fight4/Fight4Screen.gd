@@ -102,6 +102,7 @@ func build() -> void:
 	show = Show.new(self)
 	left = _area(stage, Kit.LEFT_R)
 	hand = _area(stage, Kit.HAND_R)
+	preload("res://scripts/ui/fight4/Fight4Shadows.gd").ground_hud(hand)   # GROUND1: the hand below the boots (FLOOR)
 	over_layer = _area(stage, Rect2(0, 0, 1920, 1080))
 	tip = Tip.new()
 	stage.add_child(tip)

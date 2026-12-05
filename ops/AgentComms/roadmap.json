@@ -5629,7 +5629,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-05 18:41 board_sync",
+  "updated": "2026-12-05 19:41 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5903,7 +5903,8 @@
    "SYNERGY1": "Card synergies, the first set (The Opening, Make Him Pay, The Jab Clock): probe, then both homes - your \"Yes, build the first set\"",
    "OVERHAND4": "Overhand poses round 4, each beside the real film frame - your \"Still wrong\"",
    "KICKFILTER1": "Kickboxing hand: filter buttons (head, body, kick) instead of every card at once - your comment",
-   "PROGRESS6": "Progression round 6: why every upgrade now ends fights early (the bot keeping stamina back?), then re-size the stamina upgrade"
+   "PROGRESS6": "Progression round 6: why every upgrade now ends fights early (the bot keeping stamina back?), then re-size the stamina upgrade",
+   "RESOLVE4B": "Beat screen, the rest: live round count in the score boxes, damage chips on the ring in the .exe, his answers as counts; then a fresh critic"
   },
   "working_now": [
    {
@@ -5917,12 +5918,6 @@
     "who": "",
     "started": "2026-12-05T03:05+02:00",
     "run": "OVERHAND3"
-   },
-   {
-    "title": "What an upgrade is, round 5: straight hands that show, heavy hands that do not end bouts early, an honest read",
-    "who": "claude-console",
-    "started": "2026-12-05T15:45+02:00",
-    "run": "PROGRESS5"
    },
    {
     "title": "Kickboxing balance from your review: the Teep, a real leg slide + a legs corner card, Rub the ribs, the press, the Head Kick",
@@ -5941,9 +5936,21 @@
     "who": "claude-console",
     "started": "2026-12-05T18:30+02:00",
     "run": "GROUND1"
+   },
+   {
+    "id": "LIVEGUARD2",
+    "who": "console worker",
+    "after": "running (tab c7, wt/walk2b)",
+    "title": "Guard loops round 2: hands that move (reach, drop, balance), not a fixed guard - your \"More movement first\""
    }
   ],
   "next": [
+   {
+    "id": "RESOLVE4B",
+    "who": "console worker",
+    "after": "the fight-screen seat (free now)",
+    "title": "Beat screen, the rest: live round count in the score boxes, damage chips on the ring in the .exe, his answers as counts; then a fresh critic"
+   },
    {
     "id": "PROGRESS6",
     "who": "console worker",
@@ -5955,12 +5962,6 @@
     "who": "console worker",
     "after": "a free PC seat (4 running)",
     "title": "Ground look proof: single and double leg to the mat, camera to top-down, one escape as right and wrong steps"
-   },
-   {
-    "id": "LIVEGUARD2",
-    "who": "console worker",
-    "after": "the fight-screen seat (after RESOLVE4)",
-    "title": "Guard loops round 2: hands that move (reach, drop, balance), not a fixed guard - your \"More movement first\""
    },
    {
     "id": "SYNERGY1",
@@ -6778,6 +6779,16 @@
    }
   },
   "done_recently": [
+   {
+    "id": "GROUND1",
+    "who": "console worker",
+    "title": "Boots on the floor: the shadow starts at the sole in both versions"
+   },
+   {
+    "id": "RESOLVE4",
+    "who": "console worker",
+    "title": "Beat screen rebuilt (partial): one verdict card, same words in both versions, nothing over the fighters"
+   },
    {
     "id": "PROGRESS5",
     "who": "console worker",

@@ -100,6 +100,14 @@
    "brief": "ops/research/TASK_GROUND1.md then ops/research/TASK_RESOLVE4.md",
    "eta": "GROUND1 2 hours, RESOLVE4 3-4 hours",
    "note": "LAUNCHED S601 18:30, this session's terminal tab c6 (Opus 5.5, auto): ONE worker, two tasks in a row, the only fight-screen worker; a 4th PC agent beside three node probes (watchdog GREEN, RAM 76% after closing three finished tabs). His words: 'i see fighters shadow form their feet they are still look like they float'; 'Yes, build it'. Collect ground1 when GROUND1 DONE prints (open the feet crops in both homes, merge, tests), then resolve4 (stills beside the drawing, a fresh critic at 7 before it reaches him)."
+  },
+  "LIVEGUARD2": {
+   "seat": "claude-console",
+   "tab": "c7",
+   "worktree": "E:/FightCamp/wt/walk2b",
+   "branch": "liveguard2",
+   "brief": "ops/research/TASK_LIVEGUARD2.md",
+   "started": "2026-12-05 20:55"
   }
  },
  "codex_budget": {

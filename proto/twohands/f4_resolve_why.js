@@ -16,12 +16,12 @@ export function stepOf(N, e) { if (!e || !e.step || e.p) return null; const s = 
 export function beatsWith(N, L) { const out = [], acc = []; for (const e of L) { acc.push(e); const b = beatOf(N, e, acc) || stepOf(N, e); if (b) out.push({ b, e }); } return out; }
 /* why the deciding punch got in: the rules' record of what it met (e.c), as a clause after "because" (RESOLVE3 item 2: one sentence,
    no colon chains; a counter after his feint says the feint, never "after a miss") */
-function reason(N, e, L) { const c = e.c || {}, d = 1 - e.k, a = c.bk ? 'broken' : c.a || 'none', wd = me(N, d) ? 'were' : 'was';
+function reason(N, e, L, short) { const c = e.c || {}, d = 1 - e.k, a = c.bk ? 'broken' : c.a || 'none', wd = me(N, d) ? 'were' : 'was';
   if (a === 'counter') { const before = L.slice(0, Math.max(0, L.indexOf(e)));
     if (before.some((l) => l.feint && l.k === d)) return `${who(N, d)} ${wd} open after ${his(N, d)} feint`;
     if (before.some((l) => l.p && l.k === d && l.res !== 'hit' && l.res !== 'crit')) return `${who(N, d)} ${wd} open after ${his(N, d)} miss`;
     return 'it was a free counter'; }
-  if (c.p) return `${whose(N, d)} ${DEFN[a] || 'defence'} only stops ${c.p}%`;
+  if (c.p) return short ? `${whose(N, d)} ${DEFN[a] || 'defence'} could not stop it` : `${whose(N, d)} ${DEFN[a] || 'defence'} only stops ${c.p}%`;   /* RESOLVE4 (critic: the chance was for the choice, not the result): the verdict card's Why has no % */
   if (a === 'trade') return `${who(N, d)} punched back into it`;
   if (a === 'in') return `${who(N, d)} stepped in right onto it`;
   if (a === 'back') return `it still reached when ${who(N, d)} stepped back`;
@@ -32,6 +32,8 @@ function reason(N, e, L) { const c = e.c || {}, d = 1 - e.k, a = c.bk ? 'broken'
   if (a === 'bit') return `${who(N, d)} bit on the feint`;
   if (a === 'caught_back' || a === 'caught_in') return `${who(N, d)} ${wd} caught stepping ${a === 'caught_in' ? 'in' : 'back'}`;
   return L.some((l) => l.p && l.k === d) ? `${who(N, d)} ${wd} punching too` : `${who(N, d)} had no defence`; }
+/* RESOLVE4: the verdict card's Why - the same reason, short (no %), as its own sentence: "You were punching too." */
+export function whyShort(N, e, L) { const s = reason(N, e, L, true); return s.charAt(0).toUpperCase() + s.slice(1) + '.'; }
 /* the beat that decided the exchange: { i (1-based beat number), b, e, w (the winner, -1 even), text (the Why) } or null (no damage).
    The Why is ONE sentence with the beat's number as a tag [n] (the booth paints it yellow): "Iron's Cross [1] landed 7 to the head
    because you were punching too." */

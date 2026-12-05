@@ -1,0 +1,282 @@
+[
+ {
+  "home": "exe",
+  "set": "guard",
+  "frames": 6,
+  "boots": 30,
+  "planted": 30,
+  "lifted": 0,
+  "no_shadow": 0,
+  "frames_no_row": 0,
+  "gap_max": [
+   0.0,
+   0.0
+  ],
+  "gap_p95": 0.0,
+  "off_max": [
+   7.291666666666666,
+   6.380208333333333
+  ],
+  "when": "before"
+ },
+ {
+  "home": "exe",
+  "set": "hit run",
+  "frames": 554,
+  "boots": 2733,
+  "planted": 1232,
+  "lifted": 1138,
+  "no_shadow": 363,
+  "frames_no_row": 66,
+  "gap_max": [
+   102.75999999999999,
+   89.91499999999999
+  ],
+  "gap_p95": 0.0,
+  "off_max": [
+   39.375,
+   34.453125
+  ],
+  "when": "before"
+ },
+ {
+  "home": "exe",
+  "set": "knockdown",
+  "frames": 498,
+  "boots": 2332,
+  "planted": 0,
+  "lifted": 0,
+  "no_shadow": 2332,
+  "frames_no_row": 498,
+  "gap_max": [
+   null,
+   null
+  ],
+  "gap_p95": null,
+  "off_max": [
+   null,
+   null
+  ],
+  "when": "before"
+ },
+ {
+  "home": "exe",
+  "set": "one-man layer",
+  "frames": 3022,
+  "boots": 7872,
+  "planted": 2944,
+  "lifted": 3511,
+  "no_shadow": 1417,
+  "frames_no_row": 506,
+  "gap_max": [
+   105.70670833333332,
+   92.49336979166665
+  ],
+  "gap_p95": 3.6233750000000002,
+  "off_max": [
+   35.0,
+   30.625
+  ],
+  "when": "before"
+ },
+ {
+  "home": "exe",
+  "set": "pair run",
+  "frames": 1613,
+  "boots": 8578,
+  "planted": 3815,
+  "lifted": 3698,
+  "no_shadow": 1065,
+  "frames_no_row": 189,
+  "gap_max": [
+   101.76774999999996,
+   89.04678124999997
+  ],
+  "gap_p95": 12.20799999999998,
+  "off_max": [
+   42.291666666666664,
+   37.00520833333333
+  ],
+  "when": "before"
+ },
+ {
+  "home": "exe",
+  "set": "step",
+  "frames": 90,
+  "boots": 513,
+  "planted": 377,
+  "lifted": 136,
+  "no_shadow": 0,
+  "frames_no_row": 0,
+  "gap_max": [
+   99.70799999999997,
+   87.24449999999997
+  ],
+  "gap_p95": 16.387583333333293,
+  "off_max": [
+   43.75,
+   38.28125
+  ],
+  "when": "before"
+ },
+ {
+  "home": "exe",
+  "set": "think loop",
+  "frames": 814,
+  "boots": 2753,
+  "planted": 1552,
+  "lifted": 1201,
+  "no_shadow": 0,
+  "frames_no_row": 0,
+  "gap_max": [
+   0.0,
+   0.0
+  ],
+  "gap_p95": 0.0,
+  "off_max": [
+   0.0,
+   0.0
+  ],
+  "when": "before"
+ },
+ {
+  "home": "web",
+  "set": "guard",
+  "frames": 1026,
+  "boots": 3760,
+  "planted": 0,
+  "lifted": 0,
+  "no_shadow": 3760,
+  "frames_no_row": 1026,
+  "gap_max": [
+   null,
+   null
+  ],
+  "gap_p95": null,
+  "off_max": [
+   null,
+   null
+  ],
+  "when": "before"
+ },
+ {
+  "home": "web",
+  "set": "hit run",
+  "frames": 686,
+  "boots": 3303,
+  "planted": 0,
+  "lifted": 0,
+  "no_shadow": 3303,
+  "frames_no_row": 686,
+  "gap_max": [
+   null,
+   null
+  ],
+  "gap_p95": null,
+  "off_max": [
+   null,
+   null
+  ],
+  "when": "before"
+ },
+ {
+  "home": "web",
+  "set": "knockdown",
+  "frames": 552,
+  "boots": 2619,
+  "planted": 0,
+  "lifted": 0,
+  "no_shadow": 2619,
+  "frames_no_row": 552,
+  "gap_max": [
+   null,
+   null
+  ],
+  "gap_p95": null,
+  "off_max": [
+   null,
+   null
+  ],
+  "when": "before"
+ },
+ {
+  "home": "web",
+  "set": "one-man layer",
+  "frames": 5972,
+  "boots": 15826,
+  "planted": 0,
+  "lifted": 0,
+  "no_shadow": 15826,
+  "frames_no_row": 5972,
+  "gap_max": [
+   null,
+   null
+  ],
+  "gap_p95": null,
+  "off_max": [
+   null,
+   null
+  ],
+  "when": "before"
+ },
+ {
+  "home": "web",
+  "set": "pair run",
+  "frames": 2734,
+  "boots": 13946,
+  "planted": 0,
+  "lifted": 0,
+  "no_shadow": 13946,
+  "frames_no_row": 2734,
+  "gap_max": [
+   null,
+   null
+  ],
+  "gap_p95": null,
+  "off_max": [
+   null,
+   null
+  ],
+  "when": "before"
+ },
+ {
+  "home": "web",
+  "set": "step",
+  "frames": 414,
+  "boots": 1553,
+  "planted": 0,
+  "lifted": 0,
+  "no_shadow": 1553,
+  "frames_no_row": 414,
+  "gap_max": [
+   null,
+   null
+  ],
+  "gap_p95": null,
+  "off_max": [
+   null,
+   null
+  ],
+  "when": "before"
+ },
+ {
+  "home": "web",
+  "set": "think loop",
+  "frames": 810,
+  "boots": 3228,
+  "planted": 0,
+  "lifted": 0,
+  "no_shadow": 3228,
+  "frames_no_row": 810,
+  "gap_max": [
+   null,
+   null
+  ],
+  "gap_p95": null,
+  "off_max": [
+   null,
+   null
+  ],
+  "when": "before"
+ }
+]

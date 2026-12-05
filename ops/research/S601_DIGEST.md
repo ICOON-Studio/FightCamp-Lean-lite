@@ -84,3 +84,28 @@ and make it so there is some sequence of right moves to revers or escape and oth
   early endings; the worker's untested reading: BOT.reserve 6 turns any edge into finishing power.
 - Decision (Claude): PROGRESS6 = control-only BOT.reserve 0 v 6 on early endings, re-set the early-ending bar against the -1
   stamina step, re-size Engine (+3). No scope page change until then. On the board's next list; brief to write at launch.
+
+## Stage 6 - GROUND1 collected and merged (f12d544d2)
+Root cause: the .exe drew its shadows from a stale feet table (pictures re-rendered at 1024 px, rows from the 480 px renders):
+up to 105 px from the sole, 5,000+ boots with no shadow; the web drew none; the hand covered the boots. After: gap 0 px in both
+homes, the hand moved below the boots (drawn at 0.817 size in the .exe - HIS EYE on that), page v0.601.1. Tests on main: PASS
+fight4_ground_test, fight4_screen_test, fight4_resolve_fit_test, file_limits_test; GROUND1_CHECK ok=15. check_workflow flagged
+files outside the list (the regenerated feet tables, Fight4Screen 1 line, Fight4LookC, fight4_hudc5_check): read and accepted.
+Open: a lifted boot keeps a smaller shadow where it stood - if he still reads "float", that is the next thing to look at.
+The same worker (tab c6) is now on RESOLVE4 (branch resolve4).
+
+## Stage 7 - RESOLVE4 collected and merged, PARTIAL (b2d28793b)
+Built: one verdict card (f4_verdict.js / Fight4Verdict.gd, one words table VW, drift test), stamps one word per outcome, the
+pulsing next action, DECIDED IT ribbon, "?" back, no ring shake, the duel lane BELOW the floor (his mark asked for ABOVE the
+heads: told him, his call). v0.601.2. NOT built: item 2 (live round count), 5 (damage chips in the .exe), 7 (his answers as
+counts), the History's repeated line - they need Fight4Hud.gd / fight4_hud.js -> RESOLVE4B (brief to write; it owns the HUD).
+Seen on the stills, for RESOLVE4B: the flying "-3" crosses "THE EXCHANGE PLAYS" text; tiles still say LANDED in green.
+Tests on main: fight4_verdict_card_test failed with words_same=false - the main checkout has CRLF files and the test's regex
+ended on `;$`; fixed with `\r?` (TRAP: a test that reads a text file by regex must allow \r). Then PASS; the other six PASS.
+The critic (docs/resolve4/critic_brief.md) runs after RESOLVE4B, not on a partial.
+
+## Stage 8 - his "?-?-?-?" strip idea (5 Dec, night); LIVEGUARD2 launched (tab c7, wt/walk2b)
+His words in memory project_question_strip_idea_s601.md. Claude's answer: a good idea, it is the missing "something to read";
+three conditions (feint reads as Attack at step one; uncovering earned per move and capped a turn - the all-seeing defender won
+71% in DEFENCE5; slow moves uncover easier, his "read bonus to long attacks"). Next: READSTRIP1 = a probe (how many uncovered
+slots keep the bars) + a mock-up of the strip, after DEFENCE6 lands (its habits are what an uncovered slot would show). Not briefed yet.

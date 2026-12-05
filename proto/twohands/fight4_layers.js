@@ -7,6 +7,7 @@
    Placement (layers_ui.js's rule, copied, not imported): each man stands on the spot the page's idle picture gives that
    range (blue_guard_bob[_r<d>], the picture fight4 shows between exchanges) plus his own movement root[k] - root[0]; the
    gap to the last picture shown is carried over and eased out (x0.45 a frame), as layers_ui blends a run boundary. */
+import './f4_shadows.js';   /* GROUND1 (S601): the boots' contact shadows on the ring (the page imports this file, so the layer rides with it) */
 let L = null;
 export const layersReady = fetch('img/layers/frames.json').then((r) => r.json()).then((j) => { L = j; return j; }).catch(() => null);
 const real = (RUNS, run) => (run && RUNS[run] && RUNS[run].same_as ? RUNS[run].same_as : run);   /* the overhand plays the rear hook's frames: its layers are the rear hook's */

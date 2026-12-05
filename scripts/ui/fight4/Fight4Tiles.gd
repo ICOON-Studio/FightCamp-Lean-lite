@@ -10,6 +10,8 @@ const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const TILE_W := 300.0   # HUDC2 (critic 1 item 12): the row fills its band - a short exchange gets wider tiles
 const GAP := 8.0
 const HEAD_H := 24.0
+const BAND_Y := 874.0     # RESOLVE4: the strip's band under GROUND1's FLOOR 872 (836 put tiles over the boots' core shadows, y 852-869: fight4_ground_test)
+const OUT := {"LANDS": "LANDED", "CRIT": "CRIT", "BLOCKED": "BLOCKED", "SLIPPED": "SLIPPED", "ROLLED UNDER": "SLIPPED", "MISSES": "MISSED", "FALLS SHORT": "MISSED", "FEINT": "FEINT USED"}   # RESOLVE4 items 3 / 11: Fight4Verdict.VW.out's words
 const PIC_H := 104.0
 static var dec := {}       # RESOLVE3: the deciding punch {side, name, nth} (Fight4Resolve._end) - its tile says DECIDED IT
 static var end_x := 0.0   # RESOLVE2: while the beats play, the row ends here (Fight4Resolve sets it) - the duel lane takes the middle
@@ -35,6 +37,7 @@ static func row_end(n: int) -> float:
 
 static func _r() -> Rect2:
 	var r: Rect2 = Kit.TILE_R
+	r = Rect2(r.position.x, BAND_Y, r.size.x, r.end.y - BAND_Y)   # RESOLVE4 (GROUND1 hand-off): the band starts under the men's boots
 	if end_x > r.position.x:
 		r.size.x = minf(r.size.x, end_x - r.position.x)
 	return r
@@ -64,12 +67,11 @@ static func draw(parent: Control, data: Dictionary, title: String, sub: String, 
 		if main.is_empty():
 			continue
 		var other: Dictionary = _answer(c["he" if main.side == "me" else "me"])
-		if other.is_empty():   # HUDC4 (critic 3 item 5): a line for each man, always - the other man did nothing this beat
-			other = no_answer(main.cell)
+		# RESOLVE4 (critic item 11): no non-answer line - the other man did nothing this beat, the tile says only what happened
 		var tr := Rect2(r.position.x + i * (w + GAP), r.position.y + 28.0, w, h)
 		if str(main.cell.cls).contains(" gh") and real > 0:
 			main.cell = main.cell.duplicate()
-			main.cell.stamp = "NOT THROWN"
+			main.cell.stamp = preload("res://scripts/ui/fight4/Fight4Verdict.gd").VW.out.none
 			main.cell.tip = "Not thrown - the combination was broken at beat %d: %s." % [real, str(main.cell.get("sub", ""))]
 		elif not str(main.cell.cls).contains(" gh"):
 			real = i + 1
@@ -85,10 +87,11 @@ static func _dec_tag(parent: Control, r: Rect2) -> void:
 	var f := Kit.box(parent, r, Color(0, 0, 0, 0), Kit.GOLD, 4, 4)
 	f.name = "Decided"
 	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var tw: float = Kit.font_of("bold").get_string_size("DECIDED IT", HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 16.0
-	var tag := Kit.box(parent, Rect2(r.end.x - tw - 8.0, r.position.y + 30.0, tw, 26), Kit.GOLD, Kit.CLEAR, 2)
+	# RESOLVE4 (critic item 6): DECIDED IT as a gold ribbon across the tile's top (no extra row)
+	var tw: float = r.size.x
+	var tag := Kit.slab(parent, Rect2(r.position.x, r.position.y - 4.0, tw, 26), Kit.GOLD)
 	tag.name = "DecidedTag"
-	_whole(Kit.put(tag, "DECIDED IT", 18, Kit.INK, Rect2(8, 0, tw - 12, 26), HORIZONTAL_ALIGNMENT_LEFT, "bold"))
+	_whole(Kit.put(tag, "DECIDED IT", 18, Kit.INK, Rect2(0, 0, tw, 26), HORIZONTAL_ALIGNMENT_CENTER, "bold"))
 
 
 ## the beat's main cell: the man who did something (a punch, a feint, a step), else the first cell there is
@@ -240,6 +243,11 @@ static func _line(t: Control, r: Rect2, side: String, him: String, c: Dictionary
 		res = flag
 	if res == ". . .":
 		res = ""
+	for w in OUT:   # RESOLVE4 (critic items 3, 11): one word per outcome, the stamp's ("LANDS -12 HEAD" -> "LANDED -12 HEAD")
+		if res.begins_with(w + " ") or res == w:
+			res = OUT[w] + res.substr(w.length())
+			break
+	res = res.replace("  ", " ")
 	var rc := Kit.TXT
 	if cls.contains("good"):
 		rc = Kit.GRN

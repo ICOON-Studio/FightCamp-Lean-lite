@@ -53,6 +53,9 @@ static func card(layer: Control, k: int, art: String, word: String, tag: String,
 	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	back.add_theme_stylebox_override("panel", box(Palette.F4_1C2436, Palette.F4_55607A, 4))
 	c.add_child(back)
+	# RESOLVE4 (critic item 13): his card's back while he picks shows "?" - a card is coming, not an empty slot
+	var qm := label(back, "?", 96, Palette.F4_55607A, Rect2(0, 40, CARD.x, 140), HORIZONTAL_ALIGNMENT_CENTER)
+	qm.name = "Q"
 	face.visible = face_up
 	back.visible = not face_up
 	return c
@@ -226,3 +229,23 @@ static func mark(layer: Control, at: Vector2, col: Color, word: String) -> Contr
 		t.parallel().tween_property(p, "modulate:a", 0.0, 0.25)
 		t.tween_callback(p.queue_free)
 	return p
+
+
+## the strike lines in the lane (hard bars, no glow) - moved out of Fight4Resolve (its 500-line room)
+static func lines(layer: Control, at: Vector2, col: Color) -> void:
+	var i := 0
+	for r in [-60, -25, 15, 50, 160, 200]:
+		var bar := ColorRect.new()
+		bar.color = Palette.F4_WHITE if i % 2 == 0 else col
+		bar.size = Vector2(70, 6)
+		bar.pivot_offset = Vector2(0, 3)
+		bar.position = at + Vector2(14, 0).rotated(deg_to_rad(r)) - Vector2(0, 3)
+		bar.rotation_degrees = r
+		bar.scale = Vector2(0.3, 1)
+		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(bar)
+		var tw := layer.create_tween()
+		tw.tween_property(bar, "scale:x", 1.1, 0.11)
+		tw.tween_property(bar, "modulate:a", 0.0, 0.11)
+		tw.tween_callback(bar.queue_free)
+		i += 1

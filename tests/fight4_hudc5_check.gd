@@ -35,7 +35,8 @@ static func state(scr) -> String:
 			if (b as Control).has_meta("choice") and (b as Control).is_visible_in_tree():
 				rects.append((b as Control).get_global_rect())
 		for i in rects.size():
-			if (rects[i] as Rect2).size.y < 28.0:
+			# GROUND1 (S601): the hand is drawn 0.817 x below the boots (Fight4Shadows.ground_hud) - the 30 px row is the hand's own
+			if (rects[i] as Rect2).size.y / maxf(scr.hand.scale.y, 0.01) < 28.0:
 				N.choice_bad += 1
 				why = "a defence choice button is %s high" % (rects[i] as Rect2).size.y
 			for j in range(i + 1, rects.size()):

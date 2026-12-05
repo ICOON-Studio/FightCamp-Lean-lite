@@ -1,0 +1,282 @@
+[
+ {
+  "home": "exe",
+  "set": "guard",
+  "frames": 6,
+  "boots": 30,
+  "planted": 30,
+  "lifted": 0,
+  "no_shadow": 0,
+  "frames_no_row": 0,
+  "gap_max": [
+   0.0,
+   0.0
+  ],
+  "gap_p95": 0.0,
+  "off_max": [
+   0.0,
+   0.0
+  ],
+  "when": "after"
+ },
+ {
+  "home": "exe",
+  "set": "hit run",
+  "frames": 554,
+  "boots": 2733,
+  "planted": 1454,
+  "lifted": 1279,
+  "no_shadow": 0,
+  "frames_no_row": 0,
+  "gap_max": [
+   0.0,
+   0.0
+  ],
+  "gap_p95": 0.0,
+  "off_max": [
+   0.0,
+   0.0
+  ],
+  "when": "after"
+ },
+ {
+  "home": "exe",
+  "set": "knockdown",
+  "frames": 498,
+  "boots": 2332,
+  "planted": 947,
+  "lifted": 1385,
+  "no_shadow": 0,
+  "frames_no_row": 0,
+  "gap_max": [
+   0.0,
+   0.0
+  ],
+  "gap_p95": 0.0,
+  "off_max": [
+   0.0,
+   0.0
+  ],
+  "when": "after"
+ },
+ {
+  "home": "exe",
+  "set": "one-man layer",
+  "frames": 3022,
+  "boots": 7872,
+  "planted": 3668,
+  "lifted": 4204,
+  "no_shadow": 0,
+  "frames_no_row": 0,
+  "gap_max": [
+   0.0,
+   0.0
+  ],
+  "gap_p95": 0.0,
+  "off_max": [
+   0.0,
+   0.0
+  ],
+  "when": "after"
+ },
+ {
+  "home": "exe",
+  "set": "pair run",
+  "frames": 1613,
+  "boots": 8578,
+  "planted": 3976,
+  "lifted": 4602,
+  "no_shadow": 0,
+  "frames_no_row": 0,
+  "gap_max": [
+   0.0,
+   0.0
+  ],
+  "gap_p95": 0.0,
+  "off_max": [
+   0.0,
+   0.0
+  ],
+  "when": "after"
+ },
+ {
+  "home": "exe",
+  "set": "step",
+  "frames": 90,
+  "boots": 513,
+  "planted": 379,
+  "lifted": 134,
+  "no_shadow": 0,
+  "frames_no_row": 0,
+  "gap_max": [
+   0.0,
+   0.0
+  ],
+  "gap_p95": 0.0,
+  "off_max": [
+   0.0,
+   0.0
+  ],
+  "when": "after"
+ },
+ {
+  "home": "exe",
+  "set": "think loop",
+  "frames": 814,
+  "boots": 2753,
+  "planted": 1552,
+  "lifted": 1201,
+  "no_shadow": 0,
+  "frames_no_row": 0,
+  "gap_max": [
+   0.0,
+   0.0
+  ],
+  "gap_p95": 0.0,
+  "off_max": [
+   0.0,
+   0.0
+  ],
+  "when": "after"
+ },
+ {
+  "home": "web",
+  "set": "guard",
+  "frames": 1026,
+  "boots": 3760,
+  "planted": 2592,
+  "lifted": 1168,
+  "no_shadow": 0,
+  "frames_no_row": 0,
+  "gap_max": [
+   0.0,
+   0.0
+  ],
+  "gap_p95": 0.0,
+  "off_max": [
+   0.0,
+   0.0
+  ],
+  "when": "after"
+ },
+ {
+  "home": "web",
+  "set": "hit run",
+  "frames": 686,
+  "boots": 3303,
+  "planted": 1742,
+  "lifted": 1561,
+  "no_shadow": 0,
+  "frames_no_row": 0,
+  "gap_max": [
+   0.0,
+   0.0
+  ],
+  "gap_p95": 0.0,
+  "off_max": [
+   0.0,
+   0.0
+  ],
+  "when": "after"
+ },
+ {
+  "home": "web",
+  "set": "knockdown",
+  "frames": 552,
+  "boots": 2619,
+  "planted": 1127,
+  "lifted": 1492,
+  "no_shadow": 0,
+  "frames_no_row": 0,
+  "gap_max": [
+   0.0,
+   0.0
+  ],
+  "gap_p95": 0.0,
+  "off_max": [
+   0.0,
+   0.0
+  ],
+  "when": "after"
+ },
+ {
+  "home": "web",
+  "set": "one-man layer",
+  "frames": 5972,
+  "boots": 15826,
+  "planted": 8123,
+  "lifted": 7703,
+  "no_shadow": 0,
+  "frames_no_row": 0,
+  "gap_max": [
+   0.0,
+   0.0
+  ],
+  "gap_p95": 0.0,
+  "off_max": [
+   0.0,
+   0.0
+  ],
+  "when": "after"
+ },
+ {
+  "home": "web",
+  "set": "pair run",
+  "frames": 2734,
+  "boots": 13946,
+  "planted": 7157,
+  "lifted": 6789,
+  "no_shadow": 0,
+  "frames_no_row": 0,
+  "gap_max": [
+   0.0,
+   0.0
+  ],
+  "gap_p95": 0.0,
+  "off_max": [
+   0.0,
+   0.0
+  ],
+  "when": "after"
+ },
+ {
+  "home": "web",
+  "set": "step",
+  "frames": 414,
+  "boots": 1553,
+  "planted": 1095,
+  "lifted": 458,
+  "no_shadow": 0,
+  "frames_no_row": 0,
+  "gap_max": [
+   0.0,
+   0.0
+  ],
+  "gap_p95": 0.0,
+  "off_max": [
+   0.0,
+   0.0
+  ],
+  "when": "after"
+ },
+ {
+  "home": "web",
+  "set": "think loop",
+  "frames": 810,
+  "boots": 3228,
+  "planted": 2668,
+  "lifted": 560,
+  "no_shadow": 0,
+  "frames_no_row": 0,
+  "gap_max": [
+   0.0,
+   0.0
+  ],
+  "gap_p95": 0.0,
+  "off_max": [
+   0.0,
+   0.0
+  ],
+  "when": "after"
+ }
+]

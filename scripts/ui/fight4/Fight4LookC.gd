@@ -57,8 +57,8 @@ static func ring_view(stage: Control) -> Control:
 	foot.texture = t
 	foot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	foot.stretch_mode = TextureRect.STRETCH_SCALE
-	foot.position = Vector2(0, 760)
-	foot.size = Vector2(1920, 320)
+	foot.position = Vector2(0, preload("res://scripts/ui/fight4/Fight4Shadows.gd").FLOOR)   # GROUND1: below the boots (was 760: over them)
+	foot.size = Vector2(1920, 1080.0 - foot.position.y)
 	foot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.add_child(foot)
 	var top := TextureRect.new()   # and a little at the top, under the plates
