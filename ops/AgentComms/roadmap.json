@@ -5629,7 +5629,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-05 19:41 board_sync",
+  "updated": "2026-12-05 21:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5904,7 +5904,8 @@
    "OVERHAND4": "Overhand poses round 4, each beside the real film frame - your \"Still wrong\"",
    "KICKFILTER1": "Kickboxing hand: filter buttons (head, body, kick) instead of every card at once - your comment",
    "PROGRESS6": "Progression round 6: why every upgrade now ends fights early (the bot keeping stamina back?), then re-size the stamina upgrade",
-   "RESOLVE4B": "Beat screen, the rest: live round count in the score boxes, damage chips on the ring in the .exe, his answers as counts; then a fresh critic"
+   "RESOLVE4B": "Beat screen, the rest: live round count in the score boxes, damage chips on the ring in the .exe, his answers as counts; then a fresh critic",
+   "READSTRIP1": "The \"?\" strip: research on how reading the opponent stays a puzzle (John), three designs with numbers (Kalli); then a probe and a mock-up"
   },
   "working_now": [
    {
@@ -5938,10 +5939,10 @@
     "run": "GROUND1"
    },
    {
-    "id": "LIVEGUARD2",
-    "who": "console worker",
-    "after": "running (tab c7, wt/walk2b)",
-    "title": "Guard loops round 2: hands that move (reach, drop, balance), not a fixed guard - your \"More movement first\""
+    "id": "READSTRIP1",
+    "who": "John + Kalli",
+    "after": "their answers",
+    "title": "The \"?\" strip: research on how reading the opponent stays a puzzle (John), three designs with numbers (Kalli); then a probe and a mock-up"
    }
   ],
   "next": [

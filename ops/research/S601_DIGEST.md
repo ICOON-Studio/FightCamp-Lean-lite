@@ -109,3 +109,6 @@ His words in memory project_question_strip_idea_s601.md. Claude's answer: a good
 three conditions (feint reads as Attack at step one; uncovering earned per move and capped a turn - the all-seeing defender won
 71% in DEFENCE5; slow moves uncover easier, his "read bonus to long attacks"). Next: READSTRIP1 = a probe (how many uncovered
 slots keep the bars) + a mock-up of the strip, after DEFENCE6 lands (its habits are what an uncovered slot would show). Not briefed yet.
+- Refined by him: uncovering by PATTERN seen (1st ?-?-?-?, 2nd attack-stepin-attack-stepback, 3rd all; a changed pattern reads
+  stepin-?-?-?). Claude's reading: movement known per move once seen, punches / guards per pattern. READSTRIP1 must give each
+  house style a book of 3-4 favourite sequences and a rule for when he leaves one (after it was punished).

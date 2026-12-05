@@ -5227,8 +5227,8 @@
    "status": "queued",
    "queued_at": "2026-12-03 01:07",
    "tries": 0,
-   "skips": 139,
-   "last_error": "2026-12-05 16:10 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)"
+   "skips": 150,
+   "last_error": "2026-12-05 21:39 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)"
   },
   {
    "id": "SQ359",
@@ -5438,6 +5438,28 @@
    "answer": "research/CARDBATTLER1_JOHN_FULL.md",
    "chars": 48420,
    "seen_by_claude": true
+  },
+  {
+   "id": "SQ375",
+   "seat": "john",
+   "brief": "research/TASK_READSTRIP1_JOHN.md",
+   "stem": "READSTRIP1_JOHN",
+   "status": "sent",
+   "queued_at": "2026-12-05 21:39",
+   "tries": 0,
+   "sent_at": "2026-12-05 21:39",
+   "sent_ms": 1796499553364
+  },
+  {
+   "id": "SQ376",
+   "seat": "kalli",
+   "brief": "research/TASK_READSTRIP1_KALLI.md",
+   "stem": "READSTRIP1_KALLI",
+   "status": "sent",
+   "queued_at": "2026-12-05 21:39",
+   "tries": 0,
+   "sent_at": "2026-12-05 21:39",
+   "sent_ms": 1796499554932
   }
  ]
 }
