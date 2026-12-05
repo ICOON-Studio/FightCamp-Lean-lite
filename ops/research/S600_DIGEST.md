@@ -157,3 +157,9 @@
   main at --fixed-fps 30: all failures=0. PC went RED for 30 s on the merge's writes (E: 1296 ms), GREEN after.
 - To him: the side-by-side film (SendUserFile, review page) and Q-S294-397. WALK8 (ops/research/TASK_WALK8.md) launched 07:58.
 - Seats: LOCK1A, CHECKWF1, WALK8. PROGRESS5 waits for LOCK1A; RESOLVE2 for the next free seat.
+
+## Stage 13 (08:20, CHECKWF1 landed and merged)
+- CHECKWF1 (25 min): the branch gate works on this repo (9288b1af8). Checked by Claude: run on its own branch (a verdict; its
+  tool-test file reads as outside because the brief gave it in prose), the 20 tool tests pass, the plain check prints the same
+  defects=0 on the branch and on main, and from main on walk7 it prints a verdict with no crash.
+- Seat -> RESOLVE2 (ops/research/TASK_RESOLVE2.md, 08:20; the resolve1 worktree reused). Seats: LOCK1A, WALK8, RESOLVE2.

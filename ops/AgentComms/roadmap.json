@@ -5866,7 +5866,8 @@
    "WALK7": "Walking round 7: one camera tool, today's walk v the new one scored blind, then the hips arrive with the back foot",
    "RTMIX5": "The mix round 5: the judges' margin, the knockdown heal, even habits - so a read pays",
    "CHECKWF1": "The branch check before a merge works on this repo again (it crashed on the red-tests branch)",
-   "WALK8": "Walking round 8: the three things blind critics still name - the lift out of a stop, the landing after two steps, the weight shift seen from the front"
+   "WALK8": "Walking round 8: the three things blind critics still name - the lift out of a stop, the landing after two steps, the weight shift seen from the front",
+   "RESOLVE2": "The beat screen round 2: the Why line names the beat that decided the exchange, the duel moves off the two men"
   },
   "working_now": [
    {
@@ -5895,16 +5896,16 @@
     "run": "LOCK1A"
    },
    {
-    "title": "The branch check before a merge works on this repo again (it crashed on the red-tests branch)",
-    "who": "claude-console",
-    "started": "2026-12-05T07:52+02:00",
-    "run": "CHECKWF1"
-   },
-   {
     "title": "Walking round 8: the three things blind critics still name - the lift out of a stop, the landing after two steps, the weight shift seen from the front",
     "who": "claude-console",
     "started": "2026-12-05T07:58+02:00",
     "run": "WALK8"
+   },
+   {
+    "title": "The beat screen round 2: the Why line names the beat that decided the exchange, the duel moves off the two men",
+    "who": "claude-console",
+    "started": "2026-12-05T08:20+02:00",
+    "run": "RESOLVE2"
    }
   ],
   "next": [
@@ -6701,6 +6702,11 @@
   },
   "done_recently": [
    {
+    "title": "The branch check before a merge works on this repo again (it crashed twice on 5 Dec): one layout block, a crash is a loud defect, 20 tool tests",
+    "who": "claude-console",
+    "when": "2026-12-05"
+   },
+   {
     "title": "Walking rounds 5-7 are in the game: filmed with one camera tool and scored blind, the new walk has 100 of 140 against the old 88 - three close-up scores still 6 (bar 7); his film is on the board",
     "who": "claude-console",
     "when": "2026-12-05"
@@ -7047,6 +7053,10 @@
     {
      "text": "Walk rounds 5-7 in the game",
      "who": "agent"
+    },
+    {
+     "text": "Branch check tool repaired",
+     "who": "agent"
     }
    ],
    "now": [
@@ -7055,11 +7065,11 @@
      "who": "claude"
     },
     {
-     "text": "Branch check tool repaired",
+     "text": "Walk 8: three named faults",
      "who": "agent"
     },
     {
-     "text": "Walk 8: three named faults",
+     "text": "Beat screen round 2",
      "who": "agent"
     }
    ],

@@ -37,9 +37,10 @@ GAME = ROOT.parent  # S366 one repo: the game (and git's paths) start at the rep
 sys.path.insert(0, str(ROOT / "Tools"))
 import brief_contract  # noqa: E402
 import ci_arena  # noqa: E402
+from check_workflow import BASE_BRANCH, SCRIPTS_DIR, TESTS_DIR  # noqa: E402  CHECKWF1: the one layout block
 
 REPO = "ICOON-Studio/FightCamp-Lean"
-ALLOWED = ("scripts/rules/", "tests/", "ops/research/")
+ALLOWED = (SCRIPTS_DIR + "/rules/", TESTS_DIR + "/", "ops/research/")
 TRAILER = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 
@@ -65,9 +66,9 @@ def eligibility(info: dict, any_state: bool = False) -> list[str]:
         why.append("no files")
     head = info["headRefOid"]
     ## S249: fetch the PR's own ref - an agent branch deleted after the PR (Arena, Grok Dev) still has refs/pull/<n>/head
-    _run("git", "fetch", "--no-write-fetch-head", "-q", "origin", "main", f"refs/pull/{info['number']}/head")
+    _run("git", "fetch", "--no-write-fetch-head", "-q", "origin", BASE_BRANCH, f"refs/pull/{info['number']}/head")
     statuses = {}
-    for line in _run("git", "diff", "--name-status", f"origin/main...{head}").splitlines():
+    for line in _run("git", "diff", "--name-status", f"origin/{BASE_BRANCH}...{head}").splitlines():
         parts = line.split("\t")
         statuses[parts[-1]] = parts[0]
     why.extend(files_why(statuses))
@@ -79,7 +80,7 @@ def eligibility(info: dict, any_state: bool = False) -> list[str]:
         ## S380: a job skipped by its `if:` (fight-stills' stills, off unless asked) passes, as it does for GitHub's own checks
         if state.upper() not in PASSING:
             why.append(f"CI check {c.get('name') or c.get('context')}: {state or c.get('status')}")
-    base = _run("git", "merge-base", "origin/main", head).strip()
+    base = _run("git", "merge-base", f"origin/{BASE_BRANCH}", head, check=False).strip()  # empty -> the guard says so
     if ci_arena.guard_for(base, head, prefix="GUARD ") != 0:
         why.append("ci_arena guard failed (deleted or gutted test)")
     why.extend(result_lines_proven(info))
@@ -95,8 +96,8 @@ def files_why(statuses: dict[str, str]) -> list[str]:
             why.append(f"{path}: {status} (only ADDED files are collectable here)")
         elif not path.startswith(ALLOWED):
             why.append(f"{path}: outside {', '.join(ALLOWED)}")
-    if not any(p.startswith("tests/") and p.endswith("_test.gd") for p, s in statuses.items() if s == "A"):
-        why.append("no new tests/*_test.gd")
+    if not any(p.startswith(TESTS_DIR + "/") and p.endswith("_test.gd") for p, s in statuses.items() if s == "A"):
+        why.append(f"no new {TESTS_DIR}/*_test.gd")
     return why
 
 
@@ -221,7 +222,7 @@ def collect(info: dict) -> None:
            f"{', '.join(info['_added'])}\n\n{TRAILER}\n")
     ## S249: commit ONLY these paths - the checkout is shared and another session may have its own work staged
     subprocess.run(["git", "commit", "-q", "-F", "-", "--", *info["_added"]], cwd=GAME, check=True, input=msg, text=True, encoding="utf-8")
-    _run("git", "push", "-q", "origin", "main")
+    _run("git", "push", "-q", "origin", BASE_BRANCH)
     _run("gh", "pr", "close", str(info["number"]), "--repo", REPO, "--comment",
          f"Collected onto main by ops/Tools/auto_collect.py ({_run('git', 'rev-parse', '--short', 'HEAD').strip()}): new files only, CI + guard green.")
 
@@ -232,6 +233,9 @@ def main(argv: list[str]) -> int:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if argv[1:2] == ["selftest"]:
         return selftest()
+    if argv[1:2] in (["--help"], ["-h"], ["help"]):
+        print(__doc__)
+        return 0
     if len(argv) < 2 or not argv[1].isdigit():
         print(__doc__)
         return 2

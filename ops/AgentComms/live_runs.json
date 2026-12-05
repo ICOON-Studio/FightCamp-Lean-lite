@@ -85,17 +85,6 @@
    "eta": "about 3 hours",
    "note": "LAUNCHED S600 05:08 in this session's terminal tab c3 (Opus 5.5, auto); main checkout, node probes; reads DEFENCE5 + DEFENCE_SCOPE_S600."
   },
-  "CHECKWF1": {
-   "agent": "claude-console",
-   "title": "The branch check before a merge works on this repo again (it crashed on the red-tests branch)",
-   "status": "running",
-   "started": "2026-12-05T07:52+02:00",
-   "branch": "checkwf1",
-   "worktree": "E:/FightCamp/wt/nightred598",
-   "brief": "ops/research/TASK_CHECKWF1.md",
-   "eta": "about 1 hour",
-   "note": "LAUNCHED S600 07:52 in this session's terminal tab (Opus 5.5, auto); reuses the nightred598 worktree (E: 22 GB free); python only; does not merge - Claude reads the diff, runs it on a branch, merges."
-  },
   "WALK8": {
    "agent": "claude-console",
    "title": "Walking round 8: the three things blind critics still name - the lift out of a stop, the landing after two steps, the weight shift seen from the front",
@@ -106,6 +95,17 @@
    "brief": "ops/research/TASK_WALK8.md",
    "eta": "about 2 hours",
    "note": "LAUNCHED S600 07:58 in this session's terminal tab (Opus 5.5, auto); off origin/main; holds Cascadeur; HELD if Q-S294-397 is answered anything but \"Yes, keep it\"; does not merge - Claude opens the films and strips and merges (SQUASH if frames got into its history)."
+  },
+  "RESOLVE2": {
+   "agent": "claude-console",
+   "title": "The beat screen round 2: the Why line names the beat that decided the exchange, the duel moves off the two men",
+   "status": "running",
+   "started": "2026-12-05T08:20+02:00",
+   "branch": "resolve2",
+   "worktree": "E:/FightCamp/wt/resolve1",
+   "brief": "ops/research/TASK_RESOLVE2.md",
+   "eta": "about 2 hours",
+   "note": "LAUNCHED S600 08:20 in this session's terminal tab (Opus 5.5, auto); reuses the seeded resolve1 worktree (E: 22 GB free: no new worktree), branch resolve2 off origin/main; the only worker on the fight screen; does not merge - Claude opens the stills and merges."
   }
  },
  "codex_budget": {

@@ -79,11 +79,13 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   moved to Palette.gd with the same values; nine scripts split under 500 lines - Fight4LayerData* / Fight4FeetData* are now PAIRS
   read and written through tools/layerdata_io.py (never edit one half by hand). Kept, his to overturn: she / her in women's bouts
   (Fight4Kit only); three tests still open the old 3D fight view the player no longer reaches. The crit frames' .import files are
-  not in git: a fresh checkout or an export from a clean worktree needs a headless import first. ops/Tools/check_workflow.py
-  `branch` is BROKEN on this repo (it looks for Godot/tests and an empty base): fix it before the next merge leans on it.
+  not in git: a fresh checkout or an export from a clean worktree needs a headless import first.
 - RTMIX5: LANDED 07:45, FAILED; its candidate is live as v0.600.4 (see THE MIX above). Tab closed. The mix has NO worker now.
-- CHECKWF1: LAUNCHED 07:52, S600 terminal tab (worktree E:/FightCamp/wt/nightred598, branch checkwf1; python only; does not merge).
-  Collect docs/CHECKWF1_RESULT.md there: run its gate on a real branch yourself, merge by diff.
+- CHECKWF1: LANDED 08:16, DONE and MERGED (9288b1af8): `python ops/Tools/check_workflow.py branch <name|origin/name|sha> <TASK>
+  [--no-tests]` works here again (exit 0 MERGEABLE, 1 NOT, 2 the gate crashed). It reads OWNED FILES + Contract OWNS only: files a
+  brief gives in prose ("their tests") print as outside - write them into OWNS. A branch stacked on an unmerged one lists that one's files.
+- RESOLVE2: LAUNCHED 08:20, S600 terminal tab (worktree E:/FightCamp/wt/resolve1 reused, branch resolve2 off main; the ONLY worker
+  on the fight screen; does not merge). Collect docs/RESOLVE2_RESULT.md there: open the stills, run the gate, merge.
 - PROGRESS4: LANDED and collected (522377b6d; see the PROGRESSION line above) -> PROGRESS5 briefed.
 - WALK5: LANDED, FAILED on its critics, not merged (see WALKING above); its before / after film is on the review page.
 - WALK6 / WALK7: LANDED and MERGED together (see WALKING above). Tabs closed.

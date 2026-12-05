@@ -27132,6 +27132,21 @@
    "state": "merged",
    "landed": "2026-12-05T07:52+02:00",
    "result": "Printed FAILED on its own bar (side stance 7 v main 8; dense 1 joins 6, weight 6; dense 2 weight 6) and MERGED by Claude as a squash (039e20f9c; 46 MB of frame pictures kept out of history): the skate at 3.33 s was the film tool (trace: root 101.7 mm placed on a filmed frame); blind on one tool main 88, walk6 94, round 7 100 of 140; the hips now arrive with the trailing foot (worst speed drop 0.34 -> 0.51). All seven walk tests pass on main at --fixed-fps 30 (run by Claude). Film to him: Q-S294-397. Next: TASK_WALK8.md"
+  },
+  {
+   "agent": "claude-console",
+   "title": "The branch check before a merge works on this repo again (it crashed on the red-tests branch)",
+   "status": "merged",
+   "started": "2026-12-05T07:52+02:00",
+   "branch": "checkwf1",
+   "worktree": "E:/FightCamp/wt/nightred598",
+   "brief": "ops/research/TASK_CHECKWF1.md",
+   "eta": "about 1 hour",
+   "note": "LAUNCHED S600 07:52 in this session's terminal tab (Opus 5.5, auto); reuses the nightred598 worktree (E: 22 GB free); python only; does not merge - Claude reads the diff, runs it on a branch, merges.",
+   "id": "CHECKWF1",
+   "state": "merged",
+   "landed": "2026-12-05T08:16+02:00",
+   "result": "DONE in 25 min and MERGED (9288b1af8): check_workflow.py branch / ci_arena.py / auto_collect.py read one layout block (main, the game at the root, tests/); a branch name, origin/<name> or a sha all work; a merged branch is compared with its fork point; the parse check runs Godot --check-only per changed .gd in a light tree (the old 2.8 GB / 7 min archive is gone); any crash prints DEFECT: gate crashed and exits 2. Proven on nightred598, walk6, a delete mutant and a gutted-test mutant; 20 tool tests pass. Run by Claude from main on walk7: a verdict, no crash. A brief's prose ownership (\"their tests\", \"the scripts the tests name\") reads as outside: put such files in OWNS."
   }
  ],
  "KNOWBUILD1": {
