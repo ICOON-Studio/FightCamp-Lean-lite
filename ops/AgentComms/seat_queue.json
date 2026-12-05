@@ -5227,8 +5227,8 @@
    "status": "queued",
    "queued_at": "2026-12-03 01:07",
    "tries": 0,
-   "skips": 138,
-   "last_error": "2026-12-05 15:44 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)"
+   "skips": 139,
+   "last_error": "2026-12-05 16:10 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)"
   },
   {
    "id": "SQ359",
@@ -5382,7 +5382,8 @@
    "sent_ms": 1796475667753,
    "answered_at": "2026-12-05 15:40",
    "answer": "research/CARDBATTLER1_JOHN.md",
-   "chars": 3959
+   "chars": 3959,
+   "seen_by_claude": true
   },
   {
    "id": "SQ371",
@@ -5396,7 +5397,8 @@
    "sent_ms": 1796475669411,
    "answered_at": "2026-12-05 15:40",
    "answer": "research/CARDBATTLER1_KALLI.md",
-   "chars": 46383
+   "chars": 46383,
+   "seen_by_claude": true
   },
   {
    "id": "SQ372",
@@ -5419,18 +5421,23 @@
    "sent_ms": 1796475671130,
    "answered_at": "2026-12-05 15:40",
    "answer": "research/CARDBATTLER1_MARIA.md",
-   "chars": 20852
+   "chars": 20852,
+   "seen_by_claude": true
   },
   {
    "id": "SQ374",
    "seat": "john",
    "brief": "research/TASK_CARDBATTLER1_JOHN_FULL.md",
    "stem": "CARDBATTLER1_JOHN_FULL",
-   "status": "sent",
+   "status": "answered",
    "queued_at": "2026-12-05 15:43",
    "tries": 0,
    "sent_at": "2026-12-05 15:44",
-   "sent_ms": 1796478280444
+   "sent_ms": 1796478280444,
+   "answered_at": "2026-12-05 16:10",
+   "answer": "research/CARDBATTLER1_JOHN_FULL.md",
+   "chars": 48420,
+   "seen_by_claude": true
   }
  ]
 }

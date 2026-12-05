@@ -90,16 +90,16 @@
    "eta": "2-3 hours",
    "note": "LAUNCHED S600 13:49, terminal tab c24 (Opus 5.5, auto), read after launch: working. JS probe only, nothing ON. Collect docs/KICKBAL1_RESULT.md in the worktree: read the fixed-plan search and the bars on both bot levels, its two critics, then the port list becomes the next task."
   },
-  "ARTSSCOPE1": {
+  "ARTSSCOPE1B": {
    "agent": "claude-console",
-   "title": "One page from the card-battler research: what to take, the arts as decks, the progression, origins - for your pick",
+   "title": "The research page checked against John's full report",
    "status": "running",
-   "started": "2026-12-05T15:45+02:00",
+   "started": "2026-12-05T16:15+02:00",
    "branch": "main",
    "worktree": "E:/FightCamp/Lean",
    "brief": "ops/research/TASK_ARTSSCOPE1.md",
-   "eta": "1-2 hours",
-   "note": "LAUNCHED S601 15:45, this session's terminal tab c2 (Opus 5.5, auto), read after launch: reading the answers. Documents only, pushes to main. Collect docs/ARTS_SCOPE_S601.md + docs/artsscope1/shortlist.png: open the PNG, send it to him, post its questions (taste / scope) on the board. John's full report was asked for (SQ374)."
+   "eta": "40 min",
+   "note": "ARTSSCOPE1 LANDED 16:05 (2bd1157bf: docs/ARTS_SCOPE_S601.md + shortlist.png, opened by S601, sent to him, Q-403..406). ARTSSCOPE1B LAUNCHED 16:15 (tab c4): folds ops/research/CARDBATTLER1_JOHN_FULL.md in; the picture changes only if a top card changes."
   }
  },
  "codex_budget": {
