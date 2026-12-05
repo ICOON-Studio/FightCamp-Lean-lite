@@ -1,0 +1,61 @@
+# SYNERGY1 - card synergies for the card fight: your own ideas, a free hand (S600)
+
+Kind: game design ideas (no code). Discipline: deckbuilder / card-battler systems designer who knows boxing.
+This page is self-contained: you need nothing else from us. Do not ask what we think; we want YOUR ideas.
+
+## The owner's words (5 Dec 2026)
+"we need some more synergies like shorten the cooldown of next card , bring back a card from discard pile, draw a card from the
+draw pile, next shot guarantee crit ... there are so many mechanics deckbuilding card games use you should be able to come up
+with some ideas to improve and cover gaps on any points that the current design lacks ... you can also ask other agents to do
+the same without restrictions, they should be able to link mechanics, alter, remove, add etc"
+
+You have that free hand: link two existing mechanics, change one, remove one, add one from scratch.
+
+## The game today ("Puncher's Chance", a boxing card fight inside a gym management game)
+- SHAPE: 3 rounds x 10 exchanges. Two boxers on a 9-tile line (Close / Mid / Long / out of reach). Head 80, body 35, stamina 10.
+- AN EXCHANGE: one man LEADS: he lays out a combination (up to 3 punches, up to 4 cards with steps; a card costs stamina: 1 light,
+  2 medium, 3 heavy). The other man SEES it and ANSWERS with one of: take it, block high, block low, slip, roll, step back,
+  trade (throw a punch of his own), clinch. Every option shows hit %, crit % and damage before he picks. Dice then decide.
+- THE LEAD: landing a clean punch keeps it; having every punch stopped, being made to miss, missing a heavy punch or throwing
+  nothing hands it over; a crit or a knockdown gives it to whoever landed it.
+- THE HAND: there is NO draw pile and NO discard pile. A boxer holds his whole deck every exchange (about 7 to 11 cards: four
+  basics + his style's cards). After use a medium punch cools down 1 exchange and a heavy punch 2; light punches never cool down.
+- CARDS (stamina / damage / hit % / crit % / ranges):
+  Jab 1 / 3 / 84 / 5 / Mid-Long; Body Jab 1 / 2 / 84 / 5; Stiff Jab 1 / 3 / 80 / 5 (pushes him back a tile);
+  Cross 2 / 5 / 74 / 10; Body Cross 2 / 4 / 74 / 10; Left Hook 2 / 7 / 70 / 15 Close; Right Hook 2 / 7 / 70 / 15 Close;
+  Check Hook 2 / 6 / 70 / 15; Left Body Hook 2 / 5 / 72 / 15 Close; Overhand 3 / 9 / 62 / 20; Uppercut 3 / 9 / 66 / 20 Close
+  (cannot be slipped or rolled). Kickboxing deck adds Low Kick, Body Kick, Head Kick, Teep, Knee.
+- LINKS THAT EXIST TODAY (all small and all the same shape: "A lands, the next thing gets +10"):
+  a landed Jab = the next punch crit +10; a landed body punch = head punches after it crit +10 and it drains his stamina;
+  a counter after a slip crit +15; hitting a hurt, tired, cornered or guard-broken man crit +10 each; a Feint (one card shown, not
+  thrown) costs him -15 if he bites; a Guard while leading; low kicks hurt the legs (slower steps, weaker heavy punches).
+- OTHER STATE: a guard meter (6, blocks chip it, broken = open), tired at stamina 3 or less (hit -15), knockdowns, three boxer
+  styles (out-fighter, pressure, counter-puncher), the corner does ONE thing between rounds (legs, body or cut) and can buy breath
+  back, the house fighter has habits a player can learn, the judges score clean punches by weight.
+- GROWTH OUTSIDE THE FIGHT: boxers train moves in the gym (a move's mastery grows over weeks), so a card can get better over a career.
+
+## Gaps we already see (add your own, disagree freely)
+1. Cooldown is a fixed tax: nothing a player does shortens, lengthens or plays around it.
+2. The hand never changes during a bout: no draw, no return of a spent card, no surprise.
+3. Crit is only small % nudges: nothing to BUILD toward and cash in (no charge, no guaranteed payoff).
+4. Cards are stat lines: almost no card changes what ANOTHER card does, and the ORDER inside a combination barely matters.
+5. Defence only prevents: a good block or slip does not feed the next attack (beyond the counter window).
+6. Nothing builds across exchanges inside a round except damage and tiredness.
+7. No one-shot, costly, memorable decisions (a card you can only use once a bout).
+
+## What we want back
+8 to 12 ideas, your best first. For EACH idea, in this order:
+1. NAME and one line in plain words: what the player does and what he gets.
+2. THE GAP it covers (from the list above or your own) and the deckbuilder mechanic it comes from (name the game).
+3. WHAT IT TOUCHES: which existing cards / rules it links, changes or removes. Exact numbers where you can.
+4. THE BOXING TRUTH: what real ringcraft it stands for (a double jab, working the body to bring the hands down ...). An idea
+   with no boxing meaning is weaker for us.
+5. THE DECISION it adds: what does a thinking player now choose that he did not before, and what can the OTHER man do about it?
+6. THE LOOP AND ITS CAP: what it feeds, whether that feeds back (a snowball), and the cap that stops it.
+7. HOW IT SHOWS: one icon or effect on the card or the body figure - never a sentence on screen.
+Then: the 3 ideas you would build first as ONE set that works together, and which existing mechanic you would cut or change to
+make room. Then: the one idea of the owner's four (shorter cooldown, card back, draw, guaranteed crit) you think is the
+weakest for THIS game, and why.
+
+Rules for your answer: rate nothing for "fun" (nobody has played these); judge DEPTH (new real decisions) and BALANCE risk only.
+Keep each idea short. Plain words. No code.

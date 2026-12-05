@@ -142,6 +142,8 @@ func _bug(G: Dictionary, V: Dictionary) -> void:
 		tab_txt = "CORNER - ROUND %s NEXT" % D.num(G.round); tab_col = Kit.GOLD
 	var tab := Kit.slab(bug, Rect2(808, 136, 304, 42), tab_col)
 	tab.name = "Lead"
+	if not G.over and phase != "corner":   # S600: what the lead does, how it is kept and taken
+		Kit.help(tab, preload("res://scripts/ui/fight4/Fight4Watch.gd").lead_help(G, int(V.lead)), "down")
 	flash = Kit.put(tab, tab_txt, 34, Kit.INK if tab_col == Kit.GOLD else Palette.F4_WHITE, Rect2(0, 0, 304, 42), HORIZONTAL_ALIGNMENT_CENTER, "arcade")
 
 

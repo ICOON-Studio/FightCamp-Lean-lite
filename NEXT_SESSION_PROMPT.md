@@ -26,8 +26,10 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   7/6/6, dense 2 8/7/6; bar 7 everywhere, so WALK7 printed FAILED). Merged by S600 as a SQUASH (its branch history held 46 MB of
   frame pictures): better than what he had on 13 of 14 axes; the seven walk tests pass on main at `--fixed-fps 30` (they are not
   in the nightly list). HIS EYE DECIDES: Q-S294-397 with the side-by-side film (ops/previews/s600_walk7/, review page). WALK8
-  (ops/research/TASK_WALK8.md, RUNNING): the lift out of a stop, the landing after a chain, the load seen from the front - each
-  measured in the game first, blind against V. Still no correction layer in scripts/fight3d or scripts/freeplay. Older line:
+  LANDED 10:47 and FAILED its bars, NOT merged (branch walk8 425212488, docs/WALK8_RESULT.md there): blind critics 99 v 100 with a
+  measured noise of 4 (level); the catch-up after the first plant is gone and the stop lands, but one ruler got jerkier (walk5_pop
+  20 mm v 5.5). The critics cannot tell the rounds apart any more: NO WALK9 until his eye answers Q-S294-397. If he keeps the new
+  walk and wants more: WALK8's own next step (a lead-first lift at about 0.3 weight, solved together with the pop turn). Older line:
 - WALKING (S599): THE TAKE IS THE FIX, AND IT IS WORKING. WALK4 is merged (every ruler bar passes; critics side 8/8/7/8, front
   8/7/8/8). HIS RULING: "Fix the stop first" -> WALK5 (ops/research/TASK_WALK5.md). No layer, timer or offset in scripts/fight3d or
   scripts/freeplay. The practice room waits for a walk he accepts ("i still have not seen a good simple walking animation from you").
@@ -77,16 +79,29 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
 - CHECKWF1: LANDED 08:16, DONE and MERGED (9288b1af8): `python ops/Tools/check_workflow.py branch <name|origin/name|sha> <TASK>
   [--no-tests]` works here again (exit 0 MERGEABLE, 1 NOT, 2 the gate crashed). It reads OWNED FILES + Contract OWNS only: files a
   brief gives in prose ("their tests") print as outside - write them into OWNS. A branch stacked on an unmerged one lists that one's files.
-- RESOLVE2: LANDED 09:06 DONE, branch resolve2 pushed (9c55acf96), tab closed, NOT MERGED: result page + two stills read by S600 (fine);
-  the gate and its checks wait for a GREEN PC (RED on memory at 09:31: his ArcheAge + workers). On GREEN: check_workflow.py `branch
-  origin/resolve2 RESOLVE2`, fight4_resolve_why + fight4_resolve on the merged tree, merge, then its critic brief
-  (docs/resolve2/critic_brief.md, not run). After the merge CARDFACE6's build may take the fight-screen seat.
+- RESOLVE2: MERGED 10:52 as a squash (9fe34f19c, page v0.600.7 + the .exe; its stills live in ops/previews/resolve2/stills, not in git).
+  Gate note: 12 helper files read as outside OWNS (prose ownership again) - read and accepted by Claude; 7 checks pass on the merged tree.
+- RESOLVE2C: LANDED 10:57, 6 of 10 (bar 7): docs/resolve2/critic_review.md + critic_10.png. RESOLVE3 = its list (never an empty lane,
+  a one-sentence Why from the deciding beat, nothing cut, the thrower card strikes the answer card, damage flies to the body figure,
+  a feint said once, the .exe laid out like the web): WRITE THE BRIEF and launch it when CARDFACE6B lands (one fight-screen worker).
+- SYNERGY1 (HIS ASK, 5 Dec: "we need some more synergies like shorten the cooldown of next card , bring back a card from discard pile,
+  draw a card from the draw pile, next shot guarantee crit ... you can propose you ideas here to approve for investing in them or no ,
+  and you can also ask other agents to do the same without restrictions, they should be able to link mechanics,alter,remove,add etc"):
+  brief ops/research/TASK_SYNERGY1.md; Kalli + John queued (SQ367 / SQ368: `start` prints SEAT ANSWERS), Opus console designer
+  SYNERGY1D LAUNCHED 11:05 -> docs/SYNERGY1_OPUS.md. Claude's own seven ideas were given in chat (rhythm = jab shortens cooldowns,
+  double up = a landed punch thrown again, the opening = body work arms one sure crit, named combinations, the corner's card,
+  defence feeds the attack, one big shot a bout). NOTHING is probed or built before HE says which to invest in. When the seats
+  answer: merge the lists into ONE shortlist (one page, a picture a card) and put it on the board for his approval.
+- THE BROTHER'S SERVER (asked by him 5 Dec: "isnt it better than the current server version that my brother can play ?"): the public
+  site runs v0.597.8 (3 Dec, no kickboxing); the page here is v0.600.7. Asked in chat whether to update it: a push needs HIS word,
+  restarts the server (cuts a bout in progress, signs everyone out) and needs tests/data/fightnet1_*.json remade (new TUNE keys).
+- CARDFACE6B: LAUNCHED 10:55, S600 terminal tab (worktree E:/FightCamp/wt/kickfight3 reused, branch cardface6b off main; the ONLY worker
+  editing the fight screen): the web half then the .exe half of ops/research/TASK_CARDFACE6.md (his "OK" on Q-395). Collect
+  docs/CARDFACE6B_RESULT.md there: open the hand stills at 1080 and 945, gate, merge, version line.
 - PROGRESS4: LANDED and collected (522377b6d; see the PROGRESSION line above) -> PROGRESS5 briefed.
 - WALK5: LANDED, FAILED on its critics, not merged (see WALKING above); its before / after film is on the review page.
 - WALK6 / WALK7: LANDED and MERGED together (see WALKING above). Tabs closed.
-- WALK8: LAUNCHED 07:58, S600 terminal tab (worktree E:/FightCamp/wt/walk2b, branch walk8 off main; holds Cascadeur; does not
-  merge; prints WALK8 HELD if Q-397 is answered anything but "Yes, keep it"). Collect docs/WALK8_RESULT.md there: open the
-  strips and pull frames from the films yourself (ffmpeg), merge as a squash if frame pictures got into its history.
+- WALK8: LANDED 10:47 FAILED, not merged, tab closed (see WALKING above).
   The S599 session's old worker tabs are all finished (this session cannot close them).
 - RTMIX_CRIT_B: LANDED (Kalli 4 / 4, ops/research/RTMIX1_CRITIC_BRIEF_B_KALLI.md) -> RTMIX2 (see METHOD). RTMIX2 is node-only
   (20 s a bars run): the session does it itself when the seats are full. RTMIX_CRIT_A waits for RTMIX2.
@@ -99,8 +114,6 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   1. PROGRESS5 (ops/research/TASK_PROGRESS5.md): node only, main checkout - AFTER LOCK1A lands (both touch the card fight's
      rule files in proto/twohands/core).
   3. DEFENCE6: brief it from ops/research/DEFENCE_SCOPE_S600.md once LOCK1A's numbers are ported.
-  5. CARDFACE6: the mock-up is on the board (Q-395); the build (step 4 of the brief) only after his OK.
-  6. RESOLVE2 (ops/research/TASK_RESOLVE2.md): one worker on the fight screen at a time (not beside CARDFACE6's web half).
   Launch line (from E:/FightCamp/Lean, a terminal tab): `powershell -NoProfile -ExecutionPolicy Bypass -File ops\Tools\claude_cm.ps1
   --model claude-opus-5-5 --permission-mode auto "<prompt naming the TASK file and its worktree>"`; watchdog first; live_runs.json.
 

@@ -175,3 +175,18 @@
 ## Stage 15 (his answer: "Park it")
 - The real-time fight (the mix) is parked on his word. Q-S294-398 closed with it; Q-S294-396 closed by Claude as moot (reopens with the mix).
 - Handover + roadmap METHOD rewritten: no work on proto/twohands/rt*; way A of RTVIEW_SCOPE_S600 if he reopens it.
+
+## Stage 16 (10:55: the lead hover, WALK8 failed, RESOLVE2 merged, two seats relaunched)
+- His words on the lead ribbon's hover (it only said "Your lead"): "the tooltip describes what it is but not how it is earned and what it
+  does". Now: what the lead does, keep it, lose it / take it, the crit / knockdown line; the Teep line in a kick bout. Web v0.600.6
+  (fight4_hud.js leadTip) + .exe (Fight4Watch.lead_help, on the Lead tab), tests/fight4_lead_help_test.gd, 9a3852d67.
+- He asked whether fight4.html?deck=kickboxing is the best version so far: yes (answered; the scope question - lock kickboxing or boxing
+  first - was asked once and passed over: not asked again).
+- WALK8 landed FAILED (99 v 100, noise 4; pop ruler worse): not merged; no WALK9 before his eye on Q-397.
+- RESOLVE2 merged as a squash (9fe34f19c, v0.600.7). Seats: LOCK1A (since 05:08), CARDFACE6B (build), RESOLVE2C (critic).
+
+## Stage 17 (11:05: his synergy ask, the critic's 6, the brother's server)
+- His ask for card synergies (quoted in the handover): brief TASK_SYNERGY1 -> Kalli, John (queue), Opus designer SYNERGY1D; my own
+  seven ideas given in chat for his approval. Nothing built or probed before he picks.
+- RESOLVE2C: 6 of 10 on the merged beat screen -> RESOLVE3 after CARDFACE6B.
+- He asked whether the local kickboxing page beats his brother's server: yes (server v0.597.8, local v0.600.7); asked whether to push.

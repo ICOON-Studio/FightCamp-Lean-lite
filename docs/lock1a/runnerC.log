@@ -1,0 +1,127 @@
+05:58:01 80 jobs (150 rows already in probe.jsonl), 2 at once
+05:59:50 ok D_one_s1 98 s (2/80)
+06:01:54 ok D_two_s1 211 s (3/80)
+06:02:37 ok D_two-at-one_s1 158 s (4/80)
+06:03:46 ok D_clSmart-at-one_s1 102 s (5/80)
+06:04:31 ok D_upRead-at-clSmart_s1 103 s (6/80)
+06:05:37 ok D_upRead1-at-clSmart_s1 100 s (7/80)
+06:06:12 ok D_trTired-at-one_s1 91 s (8/80)
+06:07:23 ok D_clAll-at-one_s1 96 s (9/80)
+06:07:56 ok D_one_s2 94 s (10/80)
+06:10:39 ok D_two-at-one_s2 153 s (11/80)
+06:11:09 ok D_two_s2 216 s (12/80)
+06:12:39 ok D_clSmart-at-one_s2 106 s (13/80)
+06:13:07 ok D_upRead-at-clSmart_s2 106 s (14/80)
+06:14:31 ok D_upRead1-at-clSmart_s2 102 s (15/80)
+06:14:50 ok D_trTired-at-one_s2 93 s (16/80)
+06:16:14 ok D_clAll-at-one_s2 92 s (17/80)
+06:16:37 ok D_one_s3 97 s (18/80)
+06:19:27 ok D_two-at-one_s3 159 s (19/80)
+06:20:04 ok D_two_s3 220 s (20/80)
+06:21:24 ok D_clSmart-at-one_s3 106 s (21/80)
+06:22:02 ok D_upRead-at-clSmart_s3 107 s (22/80)
+06:23:17 ok D_upRead1-at-clSmart_s3 102 s (23/80)
+06:23:46 ok D_trTired-at-one_s3 93 s (24/80)
+06:24:59 ok D_clAll-at-one_s3 91 s (25/80)
+06:25:31 ok D_one_s4 95 s (26/80)
+06:28:11 ok D_two-at-one_s4 149 s (27/80)
+06:28:34 ok D_two_s4 206 s (28/80)
+06:30:36 ok D_clSmart-at-one_s4 135 s (29/80)
+06:31:13 ok D_upRead-at-clSmart_s4 148 s (30/80)
+06:33:19 ok D_upRead1-at-clSmart_s4 152 s (31/80)
+06:33:47 ok D_trTired-at-one_s4 144 s (32/80)
+06:35:54 ok D_clAll-at-one_s4 145 s (33/80)
+06:36:18 ok cl2_60_one_s3 141 s (34/80)
+06:38:26 ok cl2_60_one_s4 141 s (35/80)
+06:38:44 ok clPair_one_s1 136 s (36/80)
+06:40:58 ok clPair_clSmart-at-one_s1 142 s (37/80)
+06:41:22 ok clPair_upRead-at-clSmart_s1 147 s (38/80)
+06:43:36 ok clPair_upRead1-at-clSmart_s1 147 s (39/80)
+06:43:52 ok clPair_one_s2 140 s (40/80)
+06:46:15 ok clPair_clSmart-at-one_s2 149 s (41/80)
+06:46:31 ok clPair_upRead-at-clSmart_s2 149 s (42/80)
+06:48:57 ok clPair_upRead1-at-clSmart_s2 152 s (43/80)
+06:49:07 ok clPair_one_s3 146 s (44/80)
+06:51:30 ok clPair_clSmart-at-one_s3 143 s (45/80)
+06:51:48 ok clPair_upRead-at-clSmart_s3 151 s (46/80)
+06:54:09 ok clPair_upRead1-at-clSmart_s3 148 s (47/80)
+06:54:19 ok clPair_one_s4 140 s (48/80)
+06:56:51 ok clPair_clSmart-at-one_s4 152 s (49/80)
+06:57:02 ok clPair_upRead-at-clSmart_s4 152 s (50/80)
+06:59:33 ok ctl_fxHigh-at-one_s1 141 s (51/80)
+06:59:44 ok clPair_upRead1-at-clSmart_s4 162 s (52/80)
+07:01:31 ok ctl_fxLow-at-one_s1 107 s (53/80)
+07:02:10 ok ctl_fxFirst-at-one_s1 135 s (54/80)
+07:03:20 ok ctl_fxRead-at-one_s1 98 s (55/80)
+07:03:46 ok ctl_fxBack-at-one_s1 85 s (56/80)
+07:04:40 ok ctl_fxNone-at-one_s1 69 s (57/80)
+07:05:41 ok ctl_fxHigh-at-one_s2 104 s (58/80)
+07:06:25 ok ctl_fxLow-at-one_s2 95 s (59/80)
+07:07:53 ok ctl_fxFirst-at-one_s2 122 s (60/80)
+07:08:25 ok ctl_fxRead-at-one_s2 109 s (61/80)
+07:10:05 ok ctl_fxBack-at-one_s2 121 s (62/80)
+07:10:16 WATCHDOG RED: 2026-12-05 09:10:16 RED C_free=28.3GB E_free=21.4GB E_pct=4.8% E_write=0ms RAM=97% COMMIT_free=6.4GB CPU=60% TEMP=51C(LHM)[peak 52] top: claude=10826MB ArcheAgeChronicles=7108MB chrome=1382MB powershell=1339MB
+  AMBER Commit memory low: 6.4 GB free (RAM + pagefile, with its room to grow).
+  RED   Me
+07:10:16 ok ctl_fxNone-at-one_s2 100 s (62/80)
+07:10:27 WATCHDOG RED: 2026-12-05 09:10:27 RED C_free=28.3GB E_free=21.4GB E_pct=4.8% E_write=0ms RAM=95% COMMIT_free=6.8GB CPU=60% TEMP=50C(LHM) top: claude=10822MB ArcheAgeChronicles=7070MB chrome=1404MB powershell=1345MB
+  AMBER Commit memory low: 6.8 GB free (RAM + pagefile, with its room to grow).
+  RED   Memory 95% 
+07:15:27 WATCHDOG RED: 2026-12-05 09:15:27 RED C_free=28.1GB E_free=21.4GB E_pct=4.8% E_write=0ms RAM=96% COMMIT_free=6.9GB CPU=49% TEMP=57C(LHM)[peak 58] top: claude=10645MB ArcheAgeChronicles=7104MB powershell=1429MB chrome=1299MB
+  AMBER Commit memory low: 6.9 GB free (RAM + pagefile, with its room to grow).
+  RED   Me
+07:15:38 WATCHDOG RED: 2026-12-05 09:15:38 RED C_free=28.1GB E_free=21.4GB E_pct=4.8% E_write=0ms RAM=96% COMMIT_free=7GB CPU=46% TEMP=57C(LHM) top: claude=10650MB ArcheAgeChronicles=7107MB powershell=1283MB chrome=1282MB
+  AMBER Commit memory low: 7 GB free (RAM + pagefile, with its room to grow).
+  RED   Memory 96% used
+07:20:39 WATCHDOG RED: 2026-12-05 09:20:39 RED C_free=28.2GB E_free=21.4GB E_pct=4.8% E_write=0ms RAM=96% COMMIT_free=6GB CPU=65% TEMP=55C(LHM) top: claude=10064MB ArcheAgeChronicles=5733MB Memory Compression=2371MB chrome=1809MB
+  AMBER Commit memory low: 6 GB free (RAM + pagefile, with its room to grow).
+  RED   Memory 
+07:20:51 WATCHDOG RED: 2026-12-05 09:20:51 RED C_free=28.2GB E_free=21.4GB E_pct=4.8% E_write=0ms RAM=94% COMMIT_free=7.3GB CPU=46% TEMP=54C(LHM)[peak 55] top: claude=10074MB ArcheAgeChronicles=4875MB Memory Compression=2371MB chrome=1814MB
+  AMBER Commit memory low: 7.3 GB free (RAM + pagefile, with its room to grow).
+  
+07:28:22 ok D_fxLow-at-one_s1 139 s (64/80)
+07:28:34 WATCHDOG RED: 2026-12-05 09:28:34 RED C_free=28.2GB E_free=21.4GB E_pct=4.8% E_write=0ms RAM=97% COMMIT_free=3.7GB CPU=72% TEMP=60C(LHM)[peak 61] top: claude=9051MB ArcheAgeChronicles=7988MB chrome=1370MB Memory Compression=1291MB
+  RED   Commit memory nearly full: 3.7 GB free (RAM + pagefile, with its room to gr
+07:28:44 ok D_fxHigh-at-one_s1 173 s (64/80)
+07:28:56 WATCHDOG RED: 2026-12-05 09:28:55 RED C_free=28.2GB E_free=21.4GB E_pct=4.8% E_write=0ms RAM=95% COMMIT_free=5.1GB CPU=70% TEMP=59C(LHM)[peak 60] top: claude=9033MB ArcheAgeChronicles=8067MB chrome=1505MB Memory Compression=1274MB
+  AMBER Commit memory low: 5.1 GB free (RAM + pagefile, with its room to grow).
+  R
+07:33:57 WATCHDOG RED: 2026-12-05 09:33:57 RED C_free=28.2GB E_free=21.4GB E_pct=4.8% E_write=0ms RAM=93% COMMIT_free=4.5GB CPU=68% TEMP=61C(LHM) top: claude=7754MB ArcheAgeChronicles=7408MB Memory Compression=1818MB chrome=1509MB
+  AMBER Commit memory low: 4.5 GB free (RAM + pagefile, with its room to grow).
+  RED   Memo
+07:34:09 WATCHDOG RED: 2026-12-05 09:34:09 RED C_free=28.2GB E_free=21.4GB E_pct=4.8% E_write=0ms RAM=93% COMMIT_free=4.8GB CPU=71% TEMP=61C(LHM) top: claude=7761MB ArcheAgeChronicles=7450MB Memory Compression=1804MB chrome=1495MB
+  AMBER Commit memory low: 4.8 GB free (RAM + pagefile, with its room to grow).
+  RED   Memo
+07:36:20 ok D_fxFirst-at-one_s1 155 s (65/80)
+07:36:43 WATCHDOG RED: 2026-12-05 09:36:43 RED C_free=28.2GB E_free=21.4GB E_pct=4.8% E_write=0ms RAM=93% COMMIT_free=4.9GB CPU=60% TEMP=61C(LHM) top: claude=8142MB ArcheAgeChronicles=7592MB Memory Compression=1980MB chrome=923MB
+  AMBER Commit memory low: 4.9 GB free (RAM + pagefile, with its room to grow).
+  RED   Memor
+07:38:51 ok D_fxRead-at-one_s1 139 s (66/80)
+07:39:02 WATCHDOG RED: 2026-12-05 09:39:02 RED C_free=28.1GB E_free=21.4GB E_pct=4.8% E_write=0ms RAM=93% COMMIT_free=5.2GB CPU=52% TEMP=59C(LHM)[peak 60] top: claude=8092MB ArcheAgeChronicles=7552MB Memory Compression=1783MB chrome=1464MB
+  AMBER Commit memory low: 5.2 GB free (RAM + pagefile, with its room to grow).
+  R
+07:39:13 WATCHDOG RED: 2026-12-05 09:39:13 RED C_free=28.1GB E_free=21.4GB E_pct=4.8% E_write=0ms RAM=93% COMMIT_free=5.3GB CPU=50% TEMP=58C(LHM) top: claude=8089MB ArcheAgeChronicles=7579MB Memory Compression=1783MB chrome=1445MB
+  AMBER Commit memory low: 5.3 GB free (RAM + pagefile, with its room to grow).
+  RED   Memo
+07:39:24 WATCHDOG RED: 2026-12-05 09:39:24 RED C_free=28.1GB E_free=21.4GB E_pct=4.8% E_write=0ms RAM=93% COMMIT_free=5.3GB CPU=58% TEMP=58C(LHM)[peak 60] top: claude=8040MB ArcheAgeChronicles=7529MB Memory Compression=1776MB chrome=1567MB
+  AMBER Commit memory low: 5.3 GB free (RAM + pagefile, with its room to grow).
+  R
+07:43:52 ok D_fxNone-at-one_s1 106 s (68/80)
+07:44:20 ok D_fxBack-at-one_s1 145 s (69/80)
+07:46:40 ok D_fxLow-at-one_s2 129 s (70/80)
+07:46:51 ok D_fxHigh-at-one_s2 167 s (71/80)
+07:49:40 ok D_fxFirst-at-one_s2 169 s (72/80)
+07:49:51 ok D_fxRead-at-one_s2 168 s (73/80)
+07:50:03 WATCHDOG RED: 2026-12-05 09:50:02 RED C_free=28.2GB E_free=21.3GB E_pct=4.8% E_write=1ms RAM=91% COMMIT_free=3.6GB CPU=56% TEMP=64C(LHM)[peak 65] top: claude=7242MB ArcheAgeChronicles=5502MB Memory Compression=2614MB Godot_v4.7.2-stable_win64=1186MB
+  RED   Commit memory nearly full: 3.6 GB free (RAM + pagefile, 
+07:51:53 ok D_fxBack-at-one_s2 122 s (73/80)
+07:52:04 WATCHDOG RED: 2026-12-05 09:52:04 RED C_free=28.1GB E_free=21.2GB E_pct=4.7% E_write=0ms RAM=91% COMMIT_free=3.8GB CPU=58% TEMP=64C(LHM) top: claude=7329MB ArcheAgeChronicles=5557MB Memory Compression=2452MB Godot_v4.7.2-stable_win64=1202MB
+  RED   Commit memory nearly full: 3.8 GB free (RAM + pagefile, with its 
+07:56:52 ok D_fxNone-at-one_s2 98 s (75/80)
+07:58:08 ok Dc_one_s1 163 s (76/80)
+08:02:52 ok Dc_two-at-one_s1 272 s (77/80)
+08:03:08 ok Dc_two_s1 365 s (78/80)
+08:05:46 ok Dc_one_s2 162 s (79/80)
+08:09:34 ok Dc_two_s2 374 s (80/80)
+08:10:31 ok Dc_two-at-one_s2 273 s (80/80)
+08:10:31 RUNNER DONE docs/lock1a/queueC.txt (0 failed)

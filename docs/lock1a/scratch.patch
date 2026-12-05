@@ -1,0 +1,108 @@
+--- a/proto/twohands/core/fight4_rules.mjs
++++ b/proto/twohands/core/fight4_rules.mjs
+@@ -123,6 +123,9 @@
+      inPrice 1 = a Step in that fails under a kick takes it as "he moved into it" (+cWrong crit, +wrongDmg); jamCounterW N = a jammed kick's counter is weight N at most.
+      teepLead 1 = a Teep keeps the lead only when it PUSHED him (to Long); legPunchHit / legPunchDmg = hurt legs also cost his heavy (weight 3) punches. */
+   kickHeight: 1, kneeKick: 1, kneeCrit: 10, kneeDmg: 2, inPrice: 1, jamCounterW: 1, teepLead: 1, legPunchHit: 5, legPunchDmg: 1, kickBlock: 10, kickIn: 1,   /* kickIn 1: a Step in under a KICK is a kicking skill too - his step % moved by checkD a point of kicking from kbKick (a boxer 15 worse). */   /* kickBlock N: Block high against a HIGH kick is N worse, moved by his kicking like the check (checkD a point from kbKick): a boxer 63%, a kickboxer 78% */
++  /* LOCK1A (S600, probe; all 0 = today): clinchRise N = each hold after his first held one of a round costs N more stamina; clinchUp N = against a lead whose FIRST card is an Uppercut or a Left Body Hook the clinch holds at N less;
++     gasOne N = a leader under 3 stamina who leads one light punch: a trade into it costs the trader N more; critCap N = the situational crit bonuses (every + over the punch's own crit, Timing and his Chin) add at most N; critCapBW 1 = body work stays outside the cap. */
++  clinchRise: 0, clinchUp: 0, gasOne: 0, critCap: 0, critCapBW: 0,
+   moves: 2, seqMax: 4,   /* ON since S589: 4 seeds, both bots - styles 50.5 / 46.8 / 53.2 and 49.0 / 48.0 / 53.2, every pairing 44-56 (ops/research/FIGHT4HOLE_S589.md) */
+ };
+ export const POOL = {
+@@ -163,7 +166,10 @@
+   const hm = 30 + 2 * a.chin + TUNE.hp, bm = 20 + 2 * a.body + TUNE.bp, sm = TUNE.st0 + TUNE.stCardio * a.cardio;
+   return { id, n: P.n, style: P.style, a, head: hm, headMax: hm, body: bm, bodyMax: bm, st: sm, stMax: sm, stMax0: sm, gm: TUNE.gmax, broken: 0, covered: 0, list: [...BASICS, ...(P.cards || STYLES[P.style]), ...(TUNE.outBody && P.style === 'out' && !P.cards ? ['bcross'] : []), ...(deck === 'kickboxing' ? KICKS : [])], dealt: 0, clR: 0, leadStreak: 0,
+     ...(kb ? (() => { const lm = 20 + 2 * (a.legs ?? 5) + TUNE.lp; return { deck: deck || 'boxing', ks: a.kick ?? (deck === 'kickboxing' ? TUNE.kbKick : TUNE.bxKick), legs: lm, legsMax: lm, lowN: 0 }; })() : {}) }; }
+-export const clinchP = (f) => (TUNE.holdAfterWarn && TUNE.holdWarn && f.clR >= TUNE.holdWarn - 1 ? TUNE.holdAfterWarn : TUNE.clinch2 && f.clR >= 1 ? TUNE.clinch2 : TUNE.clinch);
++export const clinchUpHit = (G) => !!(TUNE.clinchUp && G && G.cur && G.cur.combo && ['upper', 'bhook'].includes(G.cur.combo[0]));   /* LOCK1A: he steps in to hold and walks onto the inside punch */
++export const clinchP = (f, G) => Math.max(5, (TUNE.holdAfterWarn && TUNE.holdWarn && f.clR >= TUNE.holdWarn - 1 ? TUNE.holdAfterWarn : TUNE.clinch2 && f.clR >= 1 ? TUNE.clinch2 : TUNE.clinch) - (clinchUpHit(G) ? TUNE.clinchUp : 0));
++export const clinchCostOf = (f) => TUNE.clinchCost + (TUNE.clinchRise ? TUNE.clinchRise * (f.clR || 0) : 0);   /* LOCK1A clinchRise */
++export const gasExtra = (G) => { const cur = G.cur; return TUNE.gasOne && cur && G.f[cur.k].st < 3 && cur.combo.length === 1 && CARDS[cur.combo[0]].w === 1 ? TUNE.gasOne : 0; };   /* LOCK1A gasOne */
+ export const fiOf = (plan) => (plan.feint ? plan.fi || 0 : -1);   /* FEINTANY1: the faked card's index, -1 = no feint */
+ export const feintPrice = (id) => (TUNE.feintHalf ? Math.ceil(CARDS[id].cost / 2) : TUNE.feintCost);   /* clR = his clinches that held this round */
+ const newHab = () => ({ ans: {}, n: 0, follow: {}, count: {}, see: {} });
+@@ -191,6 +197,7 @@
+   const wrong = !!a && ((a.t === 'slip' && c.line === 'hook') || (a.t === 'roll' && c.line === 'straight') || (!!T.inPrice && a.failed === 'in' && c.line === 'kick'));   /* KICKFIGHT2 inPrice: caught stepping in, he walks into the kick */
+   add(cp, 'body work', T.pBodyCrit && f.style === 'press' && c.zone === 'body' && !c.kb ? T.pBodyCrit : 0);   /* KICKFIGHT1: his body PUNCHING, not his kicks or knees */ add(cp, 'he moved into it', wrong ? T.cWrong : 0); add(cp, 'the press', ctx.press ? T.cPress : 0);
+   const plum = id === 'knee' && kneePlum(G, k, a); add(cp, onRopes(G, 1 - k) ? 'the knee on the ropes' : 'the knee from the hold', plum ? T.kneeCrit : 0);   /* KICKFIGHT2 */
++  if (T.critCap) { const S = cp.reduce((t, p) => t + (p[1] > 0 && p[0] !== c.n && p[0] !== 'Timing' && p[0] !== 'his Chin' && !(T.critCapBW && p[0] === 'body work') ? p[1] : 0), 0); if (S > T.critCap) cp.push(['the cap', T.critCap - S]); }   /* LOCK1A critCap */
+   const jam = c.line === 'kick' && d < Math.min(...c.reach);   /* KICKFIGHT1: a kick inside its range is jammed */
+   const hit = clamp(hp.reduce((t, p) => t + p[1], 0), 5, 95), crit = jam ? 0 : clamp(cp.reduce((t, p) => t + p[1], 0), 0, Math.min(60, hit));
+   const dmg = (red && T.redDmg ? Math.round(dmgOf(f, c) * (1 + T.redDmg / 100)) : dmgOf(f, c)) + (wrong ? T.wrongDmg : 0) - (legW ? T.legPunchDmg : 0) + (plum ? T.kneeDmg : 0), critDmg = Math.round(dmg * (CRIT_MUL[c.w] + 0.05 * (f.a.power - 5)));
+@@ -241,8 +248,8 @@
+ export const ansKey = (a) => (a.t === 'block' ? 'block:' + a.zone : a.t === 'trade' ? 'trade' : a.t);
+ export function answers(G) { const cur = G.cur, o = 1 - cur.k, f = G.f[o], d = dist(G), A = [{ t: 'none', cost: 0 }];
+   if (f.st >= 1) { if (!f.broken && f.gm > 0) A.push({ t: 'block', zone: 'head', cost: 1 }, { t: 'block', zone: 'body', cost: 1 }); { const sc = slipCost(f); if (f.st >= sc) A.push({ t: 'slip', cost: sc }, { t: 'roll', cost: sc }); } if (!onRopes(G, o) && d < 4) A.push({ t: 'back', cost: 1 }); if (G.kb && TUNE.inAns && d > 1 && (isKick(cur.combo[0]) || d > 2)) A.push({ t: 'in', cost: 1 }); }   /* KICKFIGHT1: step in under a kick (jams it) */
+-  for (const id of punchesAt(G, o, d)) if (CARDS[id].cost <= f.st) A.push({ t: 'trade', id, cost: CARDS[id].cost });
+-  if (d <= 2 && f.st >= TUNE.clinchCost) A.push({ t: 'clinch', cost: TUNE.clinchCost });
++  { const gx = gasExtra(G); for (const id of punchesAt(G, o, d)) if (CARDS[id].cost + gx <= f.st) A.push({ t: 'trade', id, cost: CARDS[id].cost + gx }); }
++  { const cc = clinchCostOf(f); if (d <= 2 && f.st >= cc) A.push({ t: 'clinch', cost: cc }); }
+   return TUNE.cdAns && f.cdA ? A.filter((a) => a.t === 'none' || a.t === 'trade' || !f.cdA[ansKey(a)]) : A; }
+ const same = (a, b) => a.t === b.t && (a.zone || '') === (b.zone || '') && (a.id || '') === (b.id || '');
+ export function setAnswer(G, ans) { const cur = G.cur, o = 1 - cur.k, f = G.f[o], a = answers(G).find((x) => same(x, ans)); if (G.phase !== 'answer' || !a) throw new Error('illegal answer ' + JSON.stringify(ans));
+@@ -338,7 +345,7 @@
+   say(G, `${f.n} ${st === 'in' ? 'steps in' : 'steps back'} - ${RANGE_N[dist(G)]}`, { step: st, k, note: 1 }); }
+ function tryClinch(G) { const cur = G.cur, o = 1 - cur.k, f = G.f[o], r = roll(G); cur.clinchDone = 1;
+   if (TUNE.feintRefund && cur.feint && !cur.feintDone) { const L = G.f[cur.k]; if (!cur.fi) L.st = Math.min(L.stMax, L.st + feintPrice(cur.combo[0])); L.feintR = Math.max(0, (L.feintR || 0) - 1); cur.feint = 0; }   /* FEINT2: the hold swallowed the feint */
+-  const cp = clinchP(f);
++  const cp = clinchP(f, G); if (!G.sim && clinchUpHit(G)) stat(G, 'clinch_up');
+   if (!G.sim) cur.ev = [...(cur.ev || []), { t: 'tie', w: o, held: r <= cp ? 1 : 0 }];   /* NARRATE7 */
+   if (r <= cp) { cur.ended = 'clinch'; f.clR++; if (TUNE.clinchHead) f.head = Math.min(f.headMax, f.head + TUNE.clinchHead); for (const x of G.f) if (!(TUNE.clinchNoBack === 1 && x === f) && !(TUNE.clinchNoBack === 2 && x !== f)) x.st   /* clinchNoBack 2: only the man who clinched gets the stamina (the clinch's own payoff) */ = Math.min(x.stMax, x.st + TUNE.clinchBack); while (dist(G) < 2) { if (!onRopes(G, cur.k)) move(G, cur.k, 'back'); else move(G, o, 'back'); } stat(G, 'clinch'); say(G, `${f.n} ties him up (rolled ${r} under ${cp}%): the referee breaks them at Mid`, { clinch: 1, k: o, note: 1 }); if (TUNE.holdWarn) { if (f.clR >= TUNE.holdWarn) { G.dedR ||= [0, 0]; G.dedR[o]++; G.dedT ||= [0, 0]; G.dedT[o]++; stat(G, 'holdPoint'); say(G, `the referee takes a point from ${f.n} for holding`, { note: 1, k: o, warn: 2 }); } else if (f.clR === TUNE.holdWarn - 1) say(G, `the referee warns ${f.n} for holding`, { note: 1, k: o, warn: 1 }); } }
+   else { cur.ans = { t: 'none', failed: 'clinch' }; say(G, `${f.n} cannot tie him up (rolled ${r} over ${cp}%)`, { note: 1 }); } }
+@@ -367,7 +374,7 @@
+     const more = cur.i < cur.combo.length, fo = G.f[o];
+     if ((res === 'slipped' && CARDS[id].w >= TUNE.counterMinW) || (res === 'jammed' && TUNE.jamCounter) || (TUNE.backCounter && res === 'short' && cur.ans && cur.ans.t === 'back')) {   /* backCounter (S590): he stepped back and the punch fell short - the same counter window as after a slip, with the punches that reach from where he now stands */ const sh = res === 'short', opts = payable(G, o).filter((x) => CARDS[x].w <= (sh ? Math.min(TUNE.counterW, TUNE.backCounter) : res === 'jammed' && TUNE.jamCounterW ? Math.min(TUNE.counterW, TUNE.jamCounterW) : TUNE.counterW) && !(TUNE.noKickSlipCounter && isKick(x))).map((x) => ({ t: 'counter', id: x, ...(sh ? { short: 1 } : {}) })); if (TUNE.slipEnd && !sh) cur.slipEnded = 1; if (opts.length) return openWindow(G, o, 'counter', [...opts, { t: 'stay' }]); if (cur.slipEnded) { cur.ended = 'slip'; if (more) say(G, `${fo.n} made him miss: the combination is over`, { note: 1 }); } }
+     else if ((TUNE.hurtWin ? (res === 'hit' || res === 'crit') && CARDS[id].w >= 2 && (CARDS[id].zone === 'head' ? hurtHead(fo) : hurtBody(fo)) : res === 'crit' || cur.justHurt) && more) { const opts = [];
+-      if (fo.st >= 1 && !fo.broken && fo.gm > 0 && a.t !== 'cover') opts.push({ t: 'cover' }); if (dist(G) <= 2 && fo.st >= TUNE.clinchCost && a.t !== 'clinch') opts.push({ t: 'clinch' });
++      if (fo.st >= 1 && !fo.broken && fo.gm > 0 && a.t !== 'cover') opts.push({ t: 'cover' }); if (dist(G) <= 2 && fo.st >= clinchCostOf(fo) && a.t !== 'clinch') opts.push({ t: 'clinch' });
+       if (a.t !== 'trade') for (const x of payable(G, o).slice(0, 3)) opts.push({ t: 'fire', id: x });
+       if (opts.length) return openWindow(G, o, 'hurt', [...opts, { t: 'keep' }]); } }
+   if (!G.over && !cur.ended && !cur.win && cur.combo.length && (cur.broke || cur.madeHurt || cur.lastLead === 'crit')) { const opts = payable(G, k, TUNE.pressCost).map((x) => ({ t: 'press', id: x })); if (opts.length) return openWindow(G, k, 'press', [...opts, { t: 'bank' }]); }
+@@ -377,7 +384,7 @@
+   const who = w.who, f = G.f[who]; G.win = null; G.phase = 'run'; if (!G.sim) stat(G, 're_' + c.t);
+   if (c.t === 'counter') { G.f[cur.k].ctrR = (G.f[cur.k].ctrR || 0) + 1; say(G, `${f.n} counters`, { note: 1, k: who }); punch(G, who, c.id, c.short && !TUNE.backCrit ? {} : { counter: 1 }); cur.countered = 1; if (!cur.ended) cur.ended = 'counter'; }
+   else if (c.t === 'cover') { f.st -= 1; cur.ans = { t: 'cover' }; say(G, `${f.n} covers up`, { note: 1, k: who }); }
+-  else if (c.t === 'clinch') { f.st -= TUNE.clinchCost; cur.ans = { t: 'clinch' }; tryClinch(G); }
++  else if (c.t === 'clinch') { f.st -= clinchCostOf(f); cur.ans = { t: 'clinch' }; tryClinch(G); }
+   else if (c.t === 'fire') { f.st -= CARDS[c.id].cost; cur.ans = { t: 'trade', id: c.id }; cur.tradeDone = 0; cur.tradeLate = 0; say(G, `${f.n} fires back`, { note: 1, k: who }); }
+   else if (c.t === 'press') { say(G, `${f.n} presses`, { note: 1, k: who }); punch(G, who, c.id, { press: 1 }); if (!cur.ended) cur.ended = 'press'; }
+   else if (c.t === 'bank') { f.st = Math.min(f.stMax, f.st + TUNE.bank); cur.ended = 'bank'; }
+--- a/proto/twohands/core/fight4_bots.mjs
++++ b/proto/twohands/core/fight4_bots.mjs
+@@ -6,7 +6,10 @@
+ //  random: any legal option. LINES: fixed never-thinking lines (the floor: under 10% or the choices do not matter).
+ // It never reads the hidden punches: every look-ahead of the defender replaces them with its own guess first.
+ import { CARDS, TUNE, RING, rngOf, dist, onRopes, stepsOf, punchesAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, mvOf, dmgOf, seenKey, reaches, distAt, hurtHead, hurtBody, hurtLegs, slipCost, kickOpens, kickHigh } from './fight4_rules.mjs';
+-export const BOT = { coast: 0, shell: 0, N: 60, K: 6, M: 6, noise: 0.1, lead: 4, kd: 12, pos: 0.3, ropes: 2, pts: 2, prior: 1, see: 4, pb: 1, pr: 1, gen: 8, genR: 0, trust: 2, posSample: 0, posNext: 0, posTurn: 0, stVal: 0, breathVal: 0, ded: 15, legs: 0.5, legHurt: 4 };   /* KICKFIGHT2 (S597): legs / legHurt = what a point of his legs bar and hurt legs are worth to the bot (a boxing bout has no legs bar: nothing changes there) */   /* gen 8, genR 0, trust 2 since S589 (measured, ops/research/FIGHT4HOLE_S589.md): the bot carries 'he blocks where the first punch goes' over to every kind of first punch (gen), not 'he makes the right read' (genR: with it the counter-puncher fell to 41% on the two-step bot), and the two-step bot leans on his habits once its model of him keeps missing (trust). A man who blocks the shown place every time: 65-88% v the pressure fighter before, 46-64% now. see (S588): what he answered to THIS kind of first punch counts `see` times what he answered overall (0 = the S587 bot, which a man who always blocks where the first punch goes beat 80-95% as the pressure fighter's opponent) */
++export const BOT = { coast: 0, shell: 0, N: 60, K: 6, M: 6, noise: 0.1, lead: 4, kd: 12, pos: 0.3, ropes: 2, pts: 2, prior: 1, see: 4, pb: 1, pr: 1, gen: 8, genR: 0, trust: 2, posSample: 0, posNext: 0, posTurn: 0, stVal: 0, breathVal: 0, ded: 15, legs: 0.5, legHurt: 4, reserve: 0 };   /* LOCK1A reserve N: the bot does not lead a combination that leaves him under N stamina (unless the other man is hurt or 2 exchanges are left); under N with the lead he takes the breath; a press under N -> bank */
++export const LOCK = { leadFilter: null, log: null };   /* LOCK1A probe hooks: leadFilter(plan) restricts the plans of the next chooseLead; log(kind, data) sees each reserve decision */
++export const planCost = (p) => { const mv = mvOf(p); let c = mv.reduce((t, x) => t + x.length, 0) + (p.guard ? TUNE.guardCost : 0); const fi = p.feint ? p.fi || 0 : -1; p.combo.forEach((id, i) => { c += i === fi ? (TUNE.feintHalf ? Math.ceil(CARDS[id].cost / 2) : TUNE.feintCost) : CARDS[id].cost; }); return c; };
++const reserveFree = (G, k) => { const o = G.f[1 - k]; return hurtHead(o) || hurtBody(o) || TUNE.exch - G.ex <= 2; };   /* KICKFIGHT2 (S597): legs / legHurt = what a point of his legs bar and hurt legs are worth to the bot (a boxing bout has no legs bar: nothing changes there) */   /* gen 8, genR 0, trust 2 since S589 (measured, ops/research/FIGHT4HOLE_S589.md): the bot carries 'he blocks where the first punch goes' over to every kind of first punch (gen), not 'he makes the right read' (genR: with it the counter-puncher fell to 41% on the two-step bot), and the two-step bot leans on his habits once its model of him keeps missing (trust). A man who blocks the shown place every time: 65-88% v the pressure fighter before, 46-64% now. see (S588): what he answered to THIS kind of first punch counts `see` times what he answered overall (0 = the S587 bot, which a man who always blocks where the first punch goes beat 80-95% as the pressure fighter's opponent) */
+ // where he stands: what his three best punches from here are worth, less what the other man's are (a one-step look-ahead cannot see the next exchange's range)
+ const threat = (G, k) => punchesAt(G, k, dist(G)).map((id) => (dmgOf(G.f[k], CARDS[id]) * CARDS[id].hit) / 100).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
+ const pos = (G, k) => threat(G, k) - threat(G, 1 - k);
+@@ -183,7 +186,12 @@
+    throws one punch at a time; shell N = the counter-puncher, countered N times this round, stops slipping, rolling and trading. Both are tells a reader can punish. */
+ const personaLead = (G, k, all) => { if (!BOT.coast || G.f[k].style !== 'out' || G.roundDealt[k] - G.roundDealt[1 - k] < BOT.coast) return all; const one = all.filter((p) => p.combo.length <= 1); return one.length ? one : all; };
+ const personaAns = (G, o, all) => { if (!BOT.shell || G.f[o].style !== 'counter' || (G.f[o].ctrR || 0) < BOT.shell) return all; const safe = all.filter((a) => !['slip', 'roll', 'trade'].includes(a.t)); return safe.length ? safe : all; };
+-export function chooseLead(G, r, level = 1) { if (!G.sim && (BOT.posNext || BOT.posTurn || BOT.stVal || BOT.breathVal)) { positionCache = new Map(); buyCache = new Map(); } const k = G.lead, all = personaLead(G, G.lead, plansOf(G)), plans = BOT.posSample && TUNE.moves ? positionCandidates(G, all, r) : TUNE.moves ? [...some(all.filter(plain), BOT.N, r), ...some(all.filter((p) => !plain(p)), BOT.N >> 1, r)] : some(all, BOT.N, r), seeds = [], us = [], memo = new Map(); for (let i = 0; i < BOT.K; i++) { seeds.push(seedOf(r)); us.push(r()); }
++function lockPlans(G, k, all) { let out = all; if (LOCK.leadFilter && !G.sim) { const q = out.filter(LOCK.leadFilter); if (q.length) out = q; }
++  if (BOT.reserve && !G.sim && !reserveFree(G, k)) { const f = G.f[k], breath = out.filter((p) => !p.combo.length && !(p.mv && p.mv.some((x) => x.length)) && !p.guard);
++    if (f.st < BOT.reserve) { if (breath.length) { if (LOCK.log) LOCK.log('breath', { st: f.st }); return breath; } }
++    else { const q = out.filter((p) => f.st - planCost(p) >= BOT.reserve); if (q.length) { if (LOCK.log) LOCK.log('keep', { st: f.st, cut: out.length - q.length, of: out.length }); return q; } } }
++  return out; }
++export function chooseLead(G, r, level = 1) { if (!G.sim && (BOT.posNext || BOT.posTurn || BOT.stVal || BOT.breathVal)) { positionCache = new Map(); buyCache = new Map(); } const k = G.lead, all = lockPlans(G, k, personaLead(G, G.lead, plansOf(G))), plans = BOT.posSample && TUNE.moves ? positionCandidates(G, all, r) : TUNE.moves ? [...some(all.filter(plain), BOT.N, r), ...some(all.filter((p) => !plain(p)), BOT.N >> 1, r)] : some(all, BOT.N, r), seeds = [], us = [], memo = new Map(); for (let i = 0; i < BOT.K; i++) { seeds.push(seedOf(r)); us.push(r()); }
+   const tr = level > 1 && BOT.trust && !G.sim ? trustOf(G, k) : null, pm = tr ? ((2 / 3) * (tr.hit + BOT.trust)) / (tr.n + BOT.trust) : -1;
+   let best = { step: 'none', combo: [] }, bv = -1e9, bf = null;
+   for (const p of plans) { let fixed = null;
+@@ -213,7 +221,8 @@
+   for (const a of personaAns(G, o, answers(G))) { let v = 0; for (let i = 0; i < sc.length; i++) { const C = cloneG(G, seeds[i]); C.cur.combo = [...sc[i]]; if (fg) { C.cur.feint = fg[i]; if (fs) C.cur.fi = fs[i]; } setAnswer(C, a); v += value(G, settle(C), o); }
+     v = v / sc.length + (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = a; } }
+   return best; }
+-export function chooseReact(G, r, level = 1) { if (!G.sim && (BOT.posNext || BOT.posTurn || BOT.stVal || BOT.breathVal)) { positionCache = new Map(); buyCache = new Map(); } const w = G.win, hidden = w.who !== G.cur.k, sc = hidden ? scenarios(G, r, level, BOT.M) : Array(BOT.M).fill(G.cur.combo), seeds = sc.map(() => seedOf(r)); let best = w.opts[w.opts.length - 1], bv = -1e9;
++export function chooseReact(G, r, level = 1) { if (BOT.reserve && !G.sim && G.win.kind === 'press' && !reserveFree(G, G.win.who)) { const f = G.f[G.win.who], bank = G.win.opts.find((x) => x.t === 'bank'), ok = G.win.opts.filter((x) => x.t === 'bank' || f.st - CARDS[x.id].cost - TUNE.pressCost >= BOT.reserve); if (bank && ok.length === 1) { if (LOCK.log) LOCK.log('bank', { st: f.st }); return bank; } if (ok.length < G.win.opts.length) G = { ...G, win: { ...G.win, opts: ok } }; } return chooseReact0(G, r, level); }
++function chooseReact0(G, r, level = 1) { if (!G.sim && (BOT.posNext || BOT.posTurn || BOT.stVal || BOT.breathVal)) { positionCache = new Map(); buyCache = new Map(); } const w = G.win, hidden = w.who !== G.cur.k, sc = hidden ? scenarios(G, r, level, BOT.M) : Array(BOT.M).fill(G.cur.combo), seeds = sc.map(() => seedOf(r)); let best = w.opts[w.opts.length - 1], bv = -1e9;
+   for (const c of w.opts) { let v = 0; for (let i = 0; i < sc.length; i++) { const C = cloneG(G, seeds[i]); C.cur.combo = [...sc[i]]; react(C, c); v += value(G, settle(C), w.who); }
+     v = v / sc.length + (r() - 0.5) * 20 * BOT.noise; if (v > bv) { bv = v; best = c; } }
+   return best; }

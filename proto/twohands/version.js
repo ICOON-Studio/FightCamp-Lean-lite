@@ -4,6 +4,10 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.600.7', date: '2026-12-05', items: ['Each beat now meets in a lane below the boots, never on the men: the thrower card lunges in, the answer card cracks when it fails or holds as a shield; one narrator line with BEAT 1 OF 3; the Why names the beat that decided it, marked DECIDED IT in the strip; HISTORY shows every beat with its two small cards; SPEED is kept, else 2x after round 1.'] },
+  { v: '0.600.6', date: '2026-12-05', items: [
+    'The lead ribbon under the round number: its hover now says what the lead DOES (you attack, he can only answer), how you keep it (land one clean punch), how you lose it and how you take it from him. Same in the .exe.',
+  ] },
   { v: '0.597.37', date: '2026-12-04', items: [
     'The overhand looks like an overhand now (round 2): the glove goes up and back over his own head, then comes over and DOWN onto the top of the other man\'s head, his head dipping forward under it. Both corners, every range, landed, blocked and missed. Same in the .exe.',
   ] },

@@ -1,14 +1,16 @@
 extends RefCounted
-## RESOLVE1 (S597): the pieces Fight4Resolve draws - a card (face and back), a label, a flat box. Split out for the 500-line rule.
-## Our look: the hand's cut-corner card, flat colours, hard edges, no glow.
+## RESOLVE1 (S597) / RESOLVE2 (S600): the pieces Fight4Resolve draws - a meeting card (face and back, its THROWS / ANSWER tag, the
+## answer's sub-line), the crack of a failed answer, the shield of one that held, a stamp, a label, a flat box. Split out for the
+## 500-line rule. Our look: the hand's cut-corner card, flat colours, hard edges, no glow (the web: f4_resolve.js .rc / .ck / .held).
 const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
-const CARD := Vector2(150, 222)
+const CARD := Vector2(166, 226)
 const SIDE_C := [Palette.F4_3D8BFF, Palette.F4_FF3B4A]
 
 
-static func card(layer: Control, k: int, art: String, word: String, who: String, face_up: bool) -> Control:
+## k: whose card (its colour); tag: "YOU - THROWS" / "IRON - ANSWER"; sub: the answer's small line ("you were punching")
+static func card(layer: Control, k: int, art: String, word: String, tag: String, sub: String, ans: bool, face_up: bool) -> Control:
 	var c := ctl(layer, Rect2(Vector2.ZERO, CARD))
 	c.pivot_offset = CARD / 2.0
 	var face := Panel.new()
@@ -21,6 +23,7 @@ static func card(layer: Control, k: int, art: String, word: String, who: String,
 	var t := tex(art)
 	if t != null:
 		var tr := TextureRect.new()
+		tr.name = "Art"
 		tr.texture = t
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -28,20 +31,22 @@ static func card(layer: Control, k: int, art: String, word: String, who: String,
 		tr.size = CARD - Vector2(8, 8)
 		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		face.add_child(tr)
+	var sh: float = 78.0 if sub != "" else 60.0
 	var shade := ColorRect.new()
 	shade.color = Palette.F4_RGBA_0_0_0_82
-	shade.position = Vector2(4, CARD.y - 62)
-	shade.size = Vector2(CARD.x - 8, 58)
+	shade.position = Vector2(4, CARD.y - sh - 4)
+	shade.size = Vector2(CARD.x - 8, sh)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	face.add_child(shade)
-	label(face, word.to_upper(), 19, Palette.F4_WHITE, Rect2(4, CARD.y - 52, CARD.x - 8, 44), HORIZONTAL_ALIGNMENT_CENTER)
+	label(face, word.to_upper(), 19, Palette.F4_WHITE, Rect2(4, CARD.y - sh, CARD.x - 8, 44), HORIZONTAL_ALIGNMENT_CENTER)
+	if sub != "":
+		label(face, sub, 15, Palette.F4_FFD9A8, Rect2(4, CARD.y - 34, CARD.x - 8, 26), HORIZONTAL_ALIGNMENT_CENTER)
 	var chip := ColorRect.new()
-	chip.color = SIDE_C[k]
-	chip.position = Vector2(0, 0)
-	chip.size = Vector2(Kit.font_of("bold").get_string_size(who, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 20, 20)
+	chip.color = Palette.F4_2A3348 if ans else SIDE_C[k]
+	chip.size = Vector2(Kit.font_of("bold").get_string_size(tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 20, 22)
 	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	face.add_child(chip)
-	label(chip, who, 13, Palette.F4_WHITE, Rect2(10, 0, chip.size.x, 20), HORIZONTAL_ALIGNMENT_LEFT)
+	label(chip, tag, 15, Palette.F4_WHITE, Rect2(10, 0, chip.size.x, 22), HORIZONTAL_ALIGNMENT_LEFT)
 	var back := Panel.new()
 	back.name = "Back"
 	back.size = CARD
@@ -59,13 +64,69 @@ static func up(c: Control) -> void:
 		c.get_node("Back").visible = false
 
 
+## the answer failed: its art goes dark and grey, three hard cracks across it (white and the result's colour)
+static func broke(c: Control, col: Color) -> void:
+	if not is_instance_valid(c):
+		return
+	var f: Control = c.get_node("Face")
+	if f.has_node("Art"):
+		(f.get_node("Art") as CanvasItem).modulate = Palette.F4_RGBA_0_0_0_82.lerp(Palette.F4_9AA6BD, 0.45)
+	var i := 0
+	for r in [14.0, -22.0, 38.0]:
+		var bar := ColorRect.new()
+		bar.color = col if i == 1 else Palette.F4_WHITE
+		bar.size = Vector2(5, CARD.y * (0.6 if i == 1 else 1.0))
+		bar.position = Vector2(CARD.x / 2.0, CARD.y * (0.38 if i == 1 else 0.0))
+		bar.rotation_degrees = r
+		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		f.add_child(bar)
+		i += 1
+
+
+## the answer held: a white edge and an inner frame in the result's colour (a shield, no glow)
+static func held(c: Control, col: Color) -> void:
+	if not is_instance_valid(c):
+		return
+	var f: Panel = c.get_node("Face")
+	var sb := (f.get_theme_stylebox("panel") as StyleBoxFlat).duplicate() as StyleBoxFlat
+	sb.border_color = Palette.F4_WHITE
+	f.add_theme_stylebox_override("panel", sb)
+	var fr := Panel.new()
+	fr.position = Vector2(6, 6)
+	fr.size = CARD - Vector2(12, 12)
+	fr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fr.add_theme_stylebox_override("panel", box(Palette.F4_RESOLVE_CLEAR, col, 4))
+	f.add_child(fr)
+
+
+## a punch that met nothing: the thrower's art dims
+static func spent(c: Control) -> void:
+	if is_instance_valid(c) and c.get_node("Face").has_node("Art"):
+		(c.get_node("Face/Art") as CanvasItem).modulate = Palette.F4_9AA6BD
+
+
+## the result word, stamped: dark plate, its colour, tilted, it lands from 1.7x
+static func stamp(layer: Control, word: String, col: Color, centre: Vector2) -> Control:
+	var w: float = Kit.font_of("bold").get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, 42).x + 36.0
+	var p := Panel.new()
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.add_theme_stylebox_override("panel", box(Palette.F4_RGBA_2_3_5_94_2, col, 5))
+	p.size = Vector2(w, 58)
+	p.position = centre - p.size / 2.0
+	p.pivot_offset = p.size / 2.0
+	p.rotation_degrees = -6.0
+	layer.add_child(p)
+	label(p, word, 42, col, Rect2(0, 2, w, 54), HORIZONTAL_ALIGNMENT_CENTER)
+	p.scale = Vector2(1.7, 1.7)
+	layer.create_tween().tween_property(p, "scale", Vector2.ONE, 0.12)
+	return p
+
+
 static func tex(id: String) -> Texture2D:
 	var t: Texture2D = Kit.tex(id)
 	if t == null and ResourceLoader.exists("res://assets/fight4/cards_b/%s.webp" % id):
 		t = load("res://assets/fight4/cards_b/%s.webp" % id)
 	return t
-
-
 
 
 static func ctl(parent: Control, r: Rect2) -> Control:

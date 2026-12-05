@@ -11,6 +11,7 @@ const TILE_W := 300.0   # HUDC2 (critic 1 item 12): the row fills its band - a s
 const GAP := 8.0
 const HEAD_H := 24.0
 const PIC_H := 104.0
+static var end_x := 0.0   # RESOLVE2: while the beats play, the row ends here (Fight4Resolve sets it) - the duel lane takes the middle
 
 
 ## HUDC3: how many tiles the layer shows now (named Tile1..TileN)
@@ -24,16 +25,23 @@ static func count(layer: Node) -> int:
 
 ## HUDC3: where a row of n tiles ends on the stage (the big line sits 40 px after it)
 static func row_end(n: int) -> float:
-	var r: Rect2 = Kit.TILE_R
+	var r: Rect2 = _r()
 	if n <= 0:
 		return r.position.x
 	var w := minf(TILE_W, (r.size.x - GAP * (n - 1)) / n)
 	return r.position.x + n * w + (n - 1) * GAP
 
 
+static func _r() -> Rect2:
+	var r: Rect2 = Kit.TILE_R
+	if end_x > r.position.x:
+		r.size.x = minf(r.size.x, end_x - r.position.x)
+	return r
+
+
 ## the tiles into parent (a full-stage layer); r = Kit.TILE_R
 static func draw(parent: Control, data: Dictionary, title: String, sub: String, him: String) -> void:
-	var r: Rect2 = Kit.TILE_R
+	var r: Rect2 = _r()
 	var cols: Array = data.get("cols", [])
 	var head := "THE EXCHANGE" if title != "LAST EXCHANGE" or sub == "" else "LAST EXCHANGE"
 	var htxt := (head + (" - " + sub if sub != "" else "")).to_upper()

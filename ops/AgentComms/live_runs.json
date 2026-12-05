@@ -85,28 +85,27 @@
    "eta": "about 3 hours",
    "note": "LAUNCHED S600 05:08 in this session's terminal tab c3 (Opus 5.5, auto); main checkout, node probes; reads DEFENCE5 + DEFENCE_SCOPE_S600."
   },
-  "WALK8": {
+  "CARDFACE6B": {
    "agent": "claude-console",
-   "title": "Walking round 8: the three things blind critics still name - the lift out of a stop, the landing after two steps, the weight shift seen from the front",
+   "title": "The holo on every card, the build: small faces get it, a defence lights blue what it covers (his OK on the sheet)",
    "status": "running",
-   "started": "2026-12-05T07:58+02:00",
-   "branch": "walk8",
-   "worktree": "E:/FightCamp/wt/walk2b",
-   "brief": "ops/research/TASK_WALK8.md",
+   "started": "2026-12-05T10:55+02:00",
+   "branch": "cardface6b",
+   "worktree": "E:/FightCamp/wt/kickfight3",
+   "brief": "ops/research/TASK_CARDFACE6B.md",
    "eta": "about 2 hours",
-   "note": "LAUNCHED S600 07:58 in this session's terminal tab (Opus 5.5, auto); off origin/main; holds Cascadeur; HELD if Q-S294-397 is answered anything but \"Yes, keep it\"; does not merge - Claude opens the films and strips and merges (SQUASH if frames got into its history)."
+   "note": "LAUNCHED S600 10:55 in this session's terminal tab (Opus 5.5, auto): step 4 of the brief + the .exe half (his \"OK\" on Q-S294-395 covers both). Reuses the finished kickfight3 worktree, branch cardface6b off origin/main. The ONLY worker editing the fight screen. Does not merge: Claude opens the stills and merges."
   },
-  "RESOLVE2": {
+  "SYNERGY1D": {
    "agent": "claude-console",
-   "title": "The beat screen round 2: the Why line names the beat that decided the exchange, the duel moves off the two men",
-   "status": "landed",
-   "started": "2026-12-05T08:20+02:00",
-   "branch": "resolve2",
-   "worktree": "E:/FightCamp/wt/resolve1",
-   "brief": "ops/research/TASK_RESOLVE2.md",
-   "eta": "about 2 hours",
-   "note": "LANDED 09:06, RESOLVE2 DONE, branch resolve2 pushed (9c55acf96), tab closed. NOT MERGED YET: read by S600 (result page, web_landed + exe_verdict stills: the meeting cards sit below the boots, the Why names the deciding beat); the branch gate and the red check could not run - the PC was RED on memory at 09:31 (94%, his ArcheAge + the workers). Next, on GREEN: the branch gate on origin/resolve2 for RESOLVE2, the two resolve checks on the merged tree, merge, then its critic brief (docs/resolve2/critic_brief.md, not run). The screen check has the same 3 failures as main (6 crit runs without frames).",
-   "landed": "2026-12-05T09:06+02:00"
+   "title": "Card synergies: ideas from an Opus designer who reads the rules code (his ask: cooldowns, cards back, draw, a sure crit)",
+   "status": "running",
+   "started": "2026-12-05T11:05+02:00",
+   "branch": "main (writes docs/SYNERGY1_OPUS.md only)",
+   "worktree": "E:/FightCamp/Lean",
+   "brief": "ops/research/TASK_SYNERGY1.md",
+   "eta": "about 30 minutes",
+   "note": "LAUNCHED S600 11:05 in this session's terminal tab (Opus 5.5, auto): read-only on the game, grounds each idea in fight4_rules.mjs, adds the keys it would touch and a probe plan. Same brief also queued for Kalli (SQ367) and John (SQ368); Dola's app is closed."
   }
  },
  "codex_budget": {

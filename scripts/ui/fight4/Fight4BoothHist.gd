@@ -77,6 +77,7 @@ static func _row(list: Control, d: Dictionary) -> void:
 	var n := "" if bell else "[color=#c3cad8]R%s - %s[/color]   " % [str(d.get("r", "")), str(d.get("n", ""))]
 	hd.text = n + BK.bb(str(d.get("text", "")), "card")
 	BK.fs(hd, 32)
+	_beat_rows(v, w, d.get("cards", []))   # RESOLVE2: one row per beat with its two small cards
 	var rows: Array = []
 	if bell:
 		for l in d.get("story", []):
@@ -84,7 +85,7 @@ static func _row(list: Control, d: Dictionary) -> void:
 	else:
 		if str(d.get("hero", "")) != "":
 			rows.append([BK.bb(str(d.hero), "card"), 24, Palette.F4_D8DEEA])
-		for l in d.get("beats", []):   # RESOLVE1: every beat line, as the narrator said it
+		for l in (d.get("beats", []) if (d.get("cards", []) as Array).is_empty() else []):   # RESOLVE1: every beat line, as the narrator said it
 			rows.append([BK.esc(str(l)), 22, Palette.F4_E6EBF5])
 		if str(d.get("why", "")) != "":
 			rows.append([BK.bb(str(d.why), "dark"), 26, Palette.F4_BOOTH_WARM])
@@ -99,3 +100,44 @@ static func _row(list: Control, d: Dictionary) -> void:
 		rt.custom_minimum_size = Vector2(w, 0)
 		rt.text = r[0]
 		BK.fs(rt, r[1])
+
+## RESOLVE2: the verdict row takes the beat that decided it (Fight4ResolveWhy.decided): the Why names it, the hero line is that
+## beat; the beats come as small cards {k, a, b, t}
+static func decide(d: Dictionary, rs) -> void:
+	if rs == null:
+		return
+	d.cards = rs.taken_c.duplicate()
+	if not rs.dec.is_empty():
+		d.why = str(rs.dec.text)
+		d.sub = ""
+		d.hero = str(rs.dec.b.text)
+
+
+static func _beat_rows(v: Control, w: float, cards: Array) -> void:
+	var RK = load("res://scripts/ui/fight4/Fight4ResolveKit.gd")
+	var i := 0
+	for c in cards:
+		i += 1
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 10)
+		h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.add_child(h)
+		var n := BK.rich(h, Palette.F4_BOOTH_GOLD)
+		n.custom_minimum_size = Vector2(28, 0)
+		n.text = str(i)
+		BK.fs(n, 22)
+		for a in [str(c.get("a", "")), str(c.get("b", ""))]:
+			var t: Texture2D = RK.tex(a) if a != "" else null
+			if t == null:
+				continue
+			var tr := TextureRect.new()
+			tr.texture = t
+			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			tr.custom_minimum_size = Vector2(44, 60)
+			tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			h.add_child(tr)
+		var rt := BK.rich(h, Palette.F4_3D8BFF if int(c.get("k", 0)) == 0 else Palette.F4_FF3B4A)
+		rt.custom_minimum_size = Vector2(w - 160, 0)
+		rt.text = BK.esc(str(c.get("t", "")))
+		BK.fs(rt, 22)

@@ -27147,6 +27147,51 @@
    "state": "merged",
    "landed": "2026-12-05T08:16+02:00",
    "result": "DONE in 25 min and MERGED (9288b1af8): check_workflow.py branch / ci_arena.py / auto_collect.py read one layout block (main, the game at the root, tests/); a branch name, origin/<name> or a sha all work; a merged branch is compared with its fork point; the parse check runs Godot --check-only per changed .gd in a light tree (the old 2.8 GB / 7 min archive is gone); any crash prints DEFECT: gate crashed and exits 2. Proven on nightred598, walk6, a delete mutant and a gutted-test mutant; 20 tool tests pass. Run by Claude from main on walk7: a verdict, no crash. A brief's prose ownership (\"their tests\", \"the scripts the tests name\") reads as outside: put such files in OWNS."
+  },
+  {
+   "agent": "claude-console",
+   "title": "Walking round 8: the three things blind critics still name - the lift out of a stop, the landing after two steps, the weight shift seen from the front",
+   "status": "failed",
+   "started": "2026-12-05T07:58+02:00",
+   "branch": "walk8",
+   "worktree": "E:/FightCamp/wt/walk2b",
+   "brief": "ops/research/TASK_WALK8.md",
+   "eta": "about 2 hours",
+   "note": "LAUNCHED S600 07:58 in this session's terminal tab (Opus 5.5, auto); off origin/main; holds Cascadeur; HELD if Q-S294-397 is answered anything but \"Yes, keep it\"; does not merge - Claude opens the films and strips and merges (SQUASH if frames got into its history).",
+   "id": "WALK8",
+   "state": "failed",
+   "landed": "2026-12-05T10:47+02:00",
+   "result": "FAILED its bars after two rounds, NOT MERGED (branch walk8 425212488 pushed, worktree walk2b kept). Blind critics on one film tool: W 99 v V 100 with a measured noise of 4 - level. Gains: the catch-up after the first plant is gone (2.68 -> 1.56), the stop lands. Losses: walk5_pop acceleration 20 mm v 5.5, hips 14.3 v 11.8; front weight 6, front joins 6, dense 2 weight 5. Its own next step: a lead-first lift with about 0.3 of the weight on the lifting foot, solved TOGETHER with the pop turn. Read by S600: the critics cannot tell the rounds apart any more, so the next walk round waits for his eye on Q-S294-397."
+  },
+  {
+   "agent": "claude-console",
+   "title": "The beat screen round 2: the Why line names the beat that decided the exchange, the duel moves off the two men",
+   "status": "merged",
+   "started": "2026-12-05T08:20+02:00",
+   "branch": "resolve2",
+   "worktree": "E:/FightCamp/wt/resolve1",
+   "brief": "ops/research/TASK_RESOLVE2.md",
+   "eta": "about 2 hours",
+   "note": "LANDED 09:06, RESOLVE2 DONE, branch resolve2 pushed (9c55acf96), tab closed. NOT MERGED YET: read by S600 (result page, web_landed + exe_verdict stills: the meeting cards sit below the boots, the Why names the deciding beat); the branch gate and the red check could not run - the PC was RED on memory at 09:31 (94%, his ArcheAge + the workers). Next, on GREEN: the branch gate on origin/resolve2 for RESOLVE2, the two resolve checks on the merged tree, merge, then its critic brief (docs/resolve2/critic_brief.md, not run). The screen check has the same 3 failures as main (6 crit runs without frames).",
+   "landed": "2026-12-05T09:06+02:00",
+   "id": "RESOLVE2",
+   "state": "merged",
+   "result": "DONE and MERGED 10:52 as a squash (9fe34f19c; 7 MB of stills left out of history, kept in ops/previews/resolve2/stills). Gate: parse + its tests PASS, CI guard 0; 12 files read as outside the brief's OWNS - all the fight screen's own helpers (the Why split, the booth history, Palette constants, the fixture dump), read by Claude and accepted. On the merged tree: fight4_resolve_why, fight4_resolve, fight4_screen (failures=0), fight4_narrate, fight4_call, palette_guard, file_limits PASS. Page v0.600.7. Critic round = RESOLVE2C."
+  },
+  {
+   "agent": "claude-console",
+   "title": "Fresh critic on the new beat screen (cards meet below the boots, the Why names the deciding beat)",
+   "status": "done",
+   "started": "2026-12-05T10:55+02:00",
+   "branch": "main (writes docs/resolve2/critic_* only)",
+   "worktree": "E:/FightCamp/Lean",
+   "brief": "docs/resolve2/critic_brief.md",
+   "eta": "about 40 minutes",
+   "note": "LAUNCHED S600 10:55: one fresh critic, read-only on the game; stills at ops/previews/resolve2/stills (left out of git), film ops/previews/s600_resolve2/resolve2_film.mp4. Writes docs/resolve2/critic_review.md + critic_10.html/png. Bar 7, no fun score, list to 10, drawn.",
+   "id": "RESOLVE2C",
+   "state": "done",
+   "landed": "2026-12-05T10:57+02:00",
+   "result": "DONE in 3 min (a919b84): OVERALL 6 of 10, under the bar of 7 (understand what happened 6, why 5, read 6, match 6, not in the way 6). Top of its list to 10: never an empty lane (blank on a block / slip beat at 34 s and 44 s of the film), a one-sentence Why built from the deciding beat (it said \"after a miss\" on a feint), nothing cut (.exe line clipped mid-word, chips \"STOPPE...\"), the thrower card strikes the answer card, the damage flies to the body figure, say a feint once. docs/resolve2/critic_review.md + critic_10.png. -> RESOLVE3 after CARDFACE6B (one worker on the fight screen)."
   }
  ],
  "KNOWBUILD1": {

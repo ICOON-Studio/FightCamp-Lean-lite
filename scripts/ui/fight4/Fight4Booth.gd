@@ -238,6 +238,7 @@ func line(e: Dictionary, G: Dictionary, spec: bool = false) -> void:
 		var d: Dictionary = x.row.duplicate()
 		d.k = int(d.k)
 		d.r = int(S.get("round", 1)); d.beats = rs.taken.duplicate() if rs != null else []
+		Hist.decide(d, rs)   # RESOLVE2: the Why names the beat that decided it; HISTORY gets the beats as small cards
 		hist.push_front(d)
 		_paint(d, true)
 		_speak([x.pbp.voice, x.an.voice], false)
@@ -303,16 +304,14 @@ func _paint(d: Dictionary, pop: bool) -> void:
 		modulate.a = 1.0
 
 
-## the Why: line keeps two rows: a longer one ends on its last whole word that fits
+## the Why: line keeps two rows - RESOLVE2 (critic: "never cut it with ..."): a longer one steps its size down, never its words
 func _two_rows(rt: RichTextLabel, why0: String) -> void:
 	var f: Font = Kit.font_of("bold")
 	var t := W.plain(why0)
-	var cut := t
-	while cut.length() > 8 and f.get_multiline_string_size("Why: " + cut, HORIZONTAL_ALIGNMENT_LEFT, INNER, CARD_SZ.why).y > 2.2 * CARD_SZ.why * 1.25:
-		var sp := cut.rfind(" ")
-		cut = cut.substr(0, sp if sp > 0 else cut.length() - 1)
-	if cut != t:
-		rt.text = "[b]Why:[/b] " + BK.esc(cut.rstrip(" ,;-")) + " [color=#c3cad8](hover)[/color]"
+	var s: int = CARD_SZ.why
+	while s > 16 and f.get_multiline_string_size("Why: " + t, HORIZONTAL_ALIGNMENT_LEFT, INNER, s).y > 2.2 * s * 1.25:
+		s -= 1
+	_fs(rt, s)
 
 
 ## the hover panel's steps (NARRATE7): drop content, never size, until it ends above the hand

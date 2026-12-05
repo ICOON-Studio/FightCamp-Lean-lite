@@ -208,6 +208,29 @@ static func lead_word(G: Dictionary, k: int) -> String:
 	return "YOUR LEAD" if k == 0 and not on else str(G.f[k].n).to_upper() + " LEADS"
 
 
+## the lead ribbon's hover (owner S600: "the tooltip describes what it is but not how it is earned and what it does"): what the
+## lead DOES first, then how it is kept, lost or taken (the live switches of F4Rules finish). The web twin: fight4_hud.js leadTip().
+static func lead_help(G: Dictionary, k: int) -> String:
+	var kb := "; a landed Teep hands it over" if int(G.f[k].get("legsMax", 0)) > 0 else ""
+	var tail := "%s.
+A crit or a knockdown gives the lead to the man who landed it." % kb
+	if k == 0 and not on:
+		return "# YOUR LEAD
+You attack: you pick the punches, he can only answer.
+Keep it: land one clean punch.
+Lose it: every punch stopped, he makes you miss, a heavy punch misses, or you throw nothing" + tail
+	var nm := str(G.f[k].n)
+	if on:
+		return "# %s LEADS
+%s attacks: he picks the punches, the other man can only answer.
+Keeps it: one clean punch of his lands.
+Loses it: every punch stopped, he is made to miss, a heavy punch misses, or he throws nothing" % [nm.to_upper(), nm] + tail
+	return "# %s LEADS
+%s attacks: he picks the punches, you can only answer.
+He keeps it: one clean punch of his lands.
+Take it: stop every punch, make him miss, land your trade, or he misses a heavy punch" % [nm.to_upper(), nm] + tail
+
+
 ## a tile's head ("YOU - 1" in a bout he plays, the man's name when watched)
 static func side_word(side: String, him: String) -> String:
 	return (str(names[0]).to_upper() if on else "YOU") if side == "me" else him.to_upper()

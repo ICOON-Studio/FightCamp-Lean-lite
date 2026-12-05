@@ -5227,8 +5227,8 @@
    "status": "queued",
    "queued_at": "2026-12-03 01:07",
    "tries": 0,
-   "skips": 110,
-   "last_error": "2026-12-05 03:40 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)"
+   "skips": 125,
+   "last_error": "2026-12-05 10:57 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)"
   },
   {
    "id": "SQ359",
@@ -5328,7 +5328,30 @@
    "sent_ms": 1796432773109,
    "answered_at": "2026-12-05 03:40",
    "answer": "research/RTMIX1_CRITIC_BRIEF_B_KALLI.md",
-   "chars": 15434
+   "chars": 15434,
+   "seen_by_claude": true
+  },
+  {
+   "id": "SQ367",
+   "seat": "kalli",
+   "brief": "research/TASK_SYNERGY1.md",
+   "stem": "SYNERGY1",
+   "status": "sent",
+   "queued_at": "2026-12-05 10:57",
+   "tries": 0,
+   "sent_at": "2026-12-05 10:57",
+   "sent_ms": 1796461073628
+  },
+  {
+   "id": "SQ368",
+   "seat": "john",
+   "brief": "research/TASK_SYNERGY1.md",
+   "stem": "SYNERGY1",
+   "status": "sent",
+   "queued_at": "2026-12-05 10:57",
+   "tries": 0,
+   "sent_at": "2026-12-05 10:58",
+   "sent_ms": 1796461075229
   }
  ]
 }
