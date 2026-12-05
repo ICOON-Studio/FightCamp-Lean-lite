@@ -1,0 +1,3 @@
+c1_box_S1|n=10 seed=1 rows=base deck=boxing tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3
+v_S1_bodykAll_s2|n=20 seed=2 rows=bodykAll tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3
+v_S1b_bodykAll|n=20 seed=1 rows=bodykAll tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:66,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3

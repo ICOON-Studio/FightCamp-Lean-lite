@@ -1,0 +1,8 @@
+g1_lowHead|n=20 seed=1 rows=lowHead
+g1_lowkAll|n=20 seed=1 rows=lowkAll
+g1_bodykAll|n=20 seed=1 rows=bodykAll
+g1_headkAll|n=20 seed=1 rows=headkAll
+p1_body|n=20 seed=1 rows=ans_body
+p1_roll|n=20 seed=1 rows=ans_roll
+p1_trade|n=20 seed=1 rows=ans_trade
+c0_box|n=10 seed=1 rows=base deck=boxing

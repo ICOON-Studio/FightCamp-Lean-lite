@@ -303,6 +303,15 @@
      "globs": [
       "ops/previews/s596_hud/hud_ac_1080.png"
      ]
+    },
+    {
+     "id": "CLICKMOCK1",
+     "title": "Click the men: fight screen mock-up",
+     "kind": "gallery",
+     "globs": [
+      "docs/mockups/s602_clickflow/clickflow_A_hand_hidden.png",
+      "docs/mockups/s602_clickflow/clickflow_B_hand_open.png"
+     ]
     }
    ]
   },

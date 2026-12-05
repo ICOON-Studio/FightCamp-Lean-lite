@@ -1,0 +1,3 @@
+k_S1r_base|n=20 seed=1 rows=base tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15
+k_S1r_lowkAll|n=20 seed=1 rows=lowkAll tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15
+chk2_base|n=20 seed=1 rows=base pairs=1

@@ -1,0 +1,11 @@
+f_lowHead|n=20 seed=1 rows=lowHead tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15
+f_bodykAll_s2|n=20 seed=2 rows=bodykAll tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15
+f_teepAll_s2|n=20 seed=2 rows=teepAll tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15
+fx_F|n=10 seed=1 fix=1 tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15
+f2_teepAll|n=10 seed=1 lv=2 rows=teepAll tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15
+f2_lowkAll|n=10 seed=1 lv=2 rows=lowkAll tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15
+b2_base|n=10 seed=1 lv=2 rows=base
+b2_bodykAll|n=10 seed=1 lv=2 rows=bodykAll
+fp_trade|n=20 seed=1 rows=ans_trade tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15
+fp_head|n=20 seed=1 rows=ans_head tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15
+fp_roll|n=20 seed=1 rows=ans_roll tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15

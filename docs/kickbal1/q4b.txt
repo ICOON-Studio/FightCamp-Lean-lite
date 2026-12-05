@@ -1,0 +1,4 @@
+l_r3_base|n=20 seed=1 rows=base tune=inHeight:1,wrongHeight:1,kickBackNoCtr:1,checkD:6
+l_r3_ans_trade|n=20 seed=1 rows=ans_trade tune=inHeight:1,wrongHeight:1,kickBackNoCtr:1,checkD:6
+l_r3_ans_head|n=20 seed=1 rows=ans_head tune=inHeight:1,wrongHeight:1,kickBackNoCtr:1,checkD:6
+l_r3_ans_body|n=20 seed=1 rows=ans_body tune=inHeight:1,wrongHeight:1,kickBackNoCtr:1,checkD:6

@@ -1,0 +1,138 @@
+14:04:49 g1_lowHead rc=0
+14:10:17 b1_base rc=0
+14:10:51 g1_lowkAll rc=0
+14:17:11 g1_teepAll rc=0
+14:17:12 g1_bodykAll rc=0
+14:26:28 g1_headkAll rc=0
+14:32:18 g1_pressAll rc=0
+14:40:23 p1_body rc=0
+14:46:35 g1_bankAll rc=0
+14:54:14 p1_roll rc=0
+15:00:31 p1_read rc=0
+15:05:45 p1_trade rc=0
+15:06:45 c0_box rc=0
+15:09:50 p1_back rc=0
+15:19:44 p1_head rc=0
+15:29:01 p1_in rc=0
+15:29:01 LANES DONE docs/kickbal1/q1a.txt docs/kickbal1/q1b.txt
+15:33:11 l_t78_teepAll rc=0
+15:37:27 l_t72_teepAll rc=0
+15:38:17 l_t78_base rc=0
+15:41:38 l_tMiss_teepAll rc=0
+15:46:22 l_tMid_teepAll rc=0
+15:47:59 l_t72_base rc=0
+15:50:50 l_tCost_teepAll rc=0
+15:56:20 l_slideA_lowHead rc=0
+15:58:11 l_tMiss_base rc=0
+16:06:36 l_shin8_base rc=0
+16:08:23 l_tMid_base rc=0
+16:17:01 l_brx4_base rc=0
+16:18:54 l_tCost_base rc=0
+16:27:38 l_pCover_pressAll rc=0
+16:29:19 l_slideA_base rc=0
+16:37:49 l_pCost_pressAll rc=0
+16:39:41 l_slideB_base rc=0
+16:43:52 l_hSet15_lowHead rc=0
+16:50:02 l_rub3_base rc=0
+17:00:12 l_pCover_base rc=0
+17:11:23 l_pCost_base rc=0
+17:22:48 l_hSet15_base rc=0
+17:22:48 LANES DONE docs/kickbal1/q2a.txt docs/kickbal1/q2b.txt
+17:28:33 l_bBody12_teepAll rc=0
+17:34:17 l_bBody12_base rc=0
+17:38:48 l_bBody16_base rc=0
+17:39:30 l_bBody12_bodykAll rc=0
+17:43:41 l_bBody16_bodykAll rc=0
+17:44:40 l_bBody16_teepAll rc=0
+17:49:36 l_bLegs_lowkAll rc=0
+17:55:01 l_bk6_bodykAll rc=0
+17:56:38 l_bLegs_base rc=0
+18:08:58 l_bk6_base rc=0
+18:08:58 LANES DONE docs/kickbal1/q3a.txt docs/kickbal1/q3b.txt
+18:12:54 chk_base rc=0
+18:22:27 l_r3_base rc=0
+18:24:57 l_r3_ans_read rc=0
+18:33:09 l_r3_ans_trade rc=0
+18:35:39 l_r3_ans_back rc=0
+18:45:25 l_r3_ans_head rc=0
+18:48:31 l_r3_ans_in rc=0
+18:58:34 l_r3_ans_body rc=0
+18:58:34 LANES DONE docs/kickbal1/q4a.txt docs/kickbal1/q4b.txt
+19:04:38 l_slideA_lowkAll rc=0
+19:10:32 l_slideC_lowkAll rc=0
+19:13:25 l_slideC_base rc=0
+19:25:31 l_hk62_base rc=0
+19:27:12 l_slideD_base rc=0
+19:27:22 l_hk62_headkAll waits: watchdog RED
+19:28:32 l_hk62_headkAll waits: watchdog RED
+19:29:43 l_hk62_headkAll waits: watchdog RED
+19:30:53 l_hk62_headkAll waits: watchdog RED
+19:32:03 l_hk62_headkAll waits: watchdog RED
+19:33:14 l_hk62_headkAll waits: watchdog RED
+19:34:24 l_hk62_headkAll waits: watchdog RED
+19:35:34 l_hk62_headkAll waits: watchdog RED
+19:36:45 l_hk62_headkAll waits: watchdog RED
+19:43:07 l_hk62_headkAll rc=0
+19:43:07 LANES DONE docs/kickbal1/q5a.txt docs/kickbal1/q5b.txt
+19:53:05 s1_base rc=0
+19:53:42 s2_base rc=0
+19:57:29 s1_teepAll rc=0
+19:59:01 s2_teepAll rc=0
+20:02:38 s1_bodykAll rc=0
+20:04:57 s2_bodykAll rc=0
+20:09:22 s1_lowkAll rc=0
+20:11:45 s2_lowkAll rc=0
+20:17:15 s1_lowHead rc=0
+20:18:57 s2_lowHead rc=0
+20:23:10 s1_headkAll rc=0
+20:25:23 s2_headkAll rc=0
+20:37:13 s1_pressAll rc=0
+20:39:25 s2_pressAll rc=0
+20:39:25 LANES DONE docs/kickbal1/q6a.txt docs/kickbal1/q6b.txt
+20:41:27 c1_box_S1 rc=0
+20:47:34 v_S1_bodykAll_s2 rc=0
+20:52:43 v_S1b_bodykAll rc=0
+20:52:55 v_S1_base_s2 rc=0
+21:02:51 v_S1b_base rc=0
+21:10:50 fx_base rc=0
+21:10:50 LANES DONE docs/kickbal1/q7a.txt docs/kickbal1/q7b.txt
+21:19:17 k_S1r_bodykAll rc=0
+21:25:14 k_S1r_base rc=0
+21:25:20 k_S1r_teepAll rc=0
+21:29:43 k_S1nr_bodykAll rc=0
+21:31:01 k_S1r_lowkAll rc=0
+21:33:08 chk2_base rc=0
+21:33:08 LANES DONE docs/kickbal1/q8a.txt docs/kickbal1/q8b.txt
+21:39:30 f_headkAll rc=0
+21:39:53 f_lowHead rc=0
+21:45:06 f_bodykAll_s2 rc=0
+21:49:54 f_pressAll rc=0
+21:50:38 f_teepAll_s2 rc=0
+21:59:50 fx_F rc=0
+22:01:24 f_base_s2 rc=0
+22:02:24 c2_box_F rc=0
+22:02:52 f2_teepAll rc=0
+22:07:28 f2_lowkAll rc=0
+22:09:38 f2_base rc=0
+22:15:08 f2_bodykAll rc=0
+22:16:27 b2_base rc=0
+22:20:38 b2_bodykAll rc=0
+22:25:15 f2_pressAll rc=0
+22:29:31 b2_teepAll rc=0
+22:35:21 fp_trade rc=0
+22:42:59 fp_read rc=0
+22:46:40 fp_head rc=0
+22:53:18 fp_back rc=0
+22:57:16 fp_roll rc=0
+23:03:19 fp_in rc=0
+23:13:07 fp_body rc=0
+23:13:07 LANES DONE docs/kickbal1/q9a.txt docs/kickbal1/q9b.txt
+23:24:45 fr_in rc=0
+23:25:18 fr_read rc=0
+23:34:13 fr_back rc=0
+23:34:27 fr_head rc=0
+23:44:09 fr_base rc=0
+23:44:23 fr_trade rc=0
+23:53:39 f2_bankAll rc=0
+23:53:42 f2_pressAll_s2 rc=0
+23:53:42 LANES DONE docs/kickbal1/q10a.txt docs/kickbal1/q10b.txt

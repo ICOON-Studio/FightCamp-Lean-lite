@@ -1,0 +1,5 @@
+l_bBody12_teepAll|n=20 seed=1 rows=teepAll tune=bot.bodyKb:1.2
+l_bBody16_base|n=20 seed=1 rows=base tune=bot.bodyKb:1.6
+l_bBody16_bodykAll|n=20 seed=1 rows=bodykAll tune=bot.bodyKb:1.6
+l_bLegs_lowkAll|n=20 seed=1 rows=lowkAll tune=bot.legs:1,bot.legHurt:6
+l_bk6_bodykAll|n=20 seed=1 rows=bodykAll tune=card.bodyk.dmg:6

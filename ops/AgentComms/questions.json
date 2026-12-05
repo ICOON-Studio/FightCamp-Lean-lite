@@ -10416,10 +10416,11 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-397_0_walk_today_v_new_side.mp4"
       ],
-      "answer": null,
+      "answer": "Yes, keep it",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-05T22:08:45Z",
+      "seen_by_claude": true,
+      "comment_only": false
     },
     {
       "id": "Q-S294-398",
@@ -10603,10 +10604,11 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-407_0_liveguard2_film.mp4"
       ],
-      "answer": null,
+      "answer": "Still robots",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-05T22:09:22Z",
+      "seen_by_claude": true,
+      "comment_only": false
     },
     {
       "id": "Q-S294-408",
@@ -10620,6 +10622,25 @@
       ],
       "attach": [
         "research/notes/effects_q_s601.md"
+      ],
+      "answer": "Yes, those four",
+      "note": null,
+      "answered_at": "2026-12-05T22:09:45Z",
+      "seen_by_claude": true,
+      "comment_only": false
+    },
+    {
+      "id": "Q-S294-409",
+      "asked": "2026-12-05T23:30:46.692153+00:00",
+      "session": "S294",
+      "text": "Click-the-men fight screen drawn. Card hand hidden behind an icon, or always open?",
+      "options": [
+        "Hidden, icon opens",
+        "Always open",
+        "Neither, redo"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-409_0_clickflow_B_hand_open.png"
       ],
       "answer": null,
       "note": null,

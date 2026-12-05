@@ -1,0 +1,8 @@
+b1_base|n=20 seed=1 rows=base
+g1_teepAll|n=20 seed=1 rows=teepAll
+g1_pressAll|n=20 seed=1 rows=pressAll
+g1_bankAll|n=20 seed=1 rows=bankAll
+p1_read|n=20 seed=1 rows=ans_read
+p1_back|n=20 seed=1 rows=ans_back
+p1_head|n=20 seed=1 rows=ans_head
+p1_in|n=20 seed=1 rows=ans_in

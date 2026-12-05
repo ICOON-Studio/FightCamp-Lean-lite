@@ -1,0 +1,12 @@
+f_headkAll|n=20 seed=1 rows=headkAll tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15
+f_pressAll|n=20 seed=1 rows=pressAll tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15
+f_base_s2|n=20 seed=2 rows=base tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15
+c2_box_F|n=10 seed=1 rows=base deck=boxing tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15
+f2_base|n=10 seed=1 lv=2 rows=base tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15
+f2_bodykAll|n=10 seed=1 lv=2 rows=bodykAll tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15
+f2_pressAll|n=10 seed=1 lv=2 rows=pressAll tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15
+b2_teepAll|n=10 seed=1 lv=2 rows=teepAll
+fp_read|n=20 seed=1 rows=ans_read tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15
+fp_back|n=20 seed=1 rows=ans_back tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15
+fp_in|n=20 seed=1 rows=ans_in tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15
+fp_body|n=20 seed=1 rows=ans_body tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3,kickRep:15

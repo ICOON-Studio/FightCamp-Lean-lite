@@ -1,0 +1,3 @@
+v_S1_base_s2|n=20 seed=2 rows=base tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:70,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3
+v_S1b_base|n=20 seed=1 rows=base tune=card.teep.hit:72,card.bodyk.dmg:6,card.bodyk.hit:66,legSlide:1,legStepS:5,legPunchS:3,legHitS:3,bot.legs:1,bot.legHurt:6,kbPressCost:2,cornerShin:8,rubKb:3
+fx_base|n=10 seed=1 fix=1

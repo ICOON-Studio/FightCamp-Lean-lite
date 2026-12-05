@@ -1,0 +1,4 @@
+chk_base|n=20 seed=1 rows=base pairs=1
+l_r3_ans_read|n=20 seed=1 rows=ans_read tune=inHeight:1,wrongHeight:1,kickBackNoCtr:1,checkD:6
+l_r3_ans_back|n=20 seed=1 rows=ans_back tune=inHeight:1,wrongHeight:1,kickBackNoCtr:1,checkD:6
+l_r3_ans_in|n=20 seed=1 rows=ans_in tune=inHeight:1,wrongHeight:1,kickBackNoCtr:1,checkD:6

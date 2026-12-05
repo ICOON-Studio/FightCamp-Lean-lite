@@ -27334,6 +27334,54 @@
    "state": "done",
    "landed": "2026-12-05T14:00+02:00",
    "result": "MERGED 13:54 (3d4c476dc, pushed), page v0.600.11 + the .exe: plain headline, held beats, one-sentence Why, nothing cut (new fight4_resolve_fit_test), card strike, number to the body figure, feint once, NOT THROWN names the beat, DECIDED IT, DOWN. Gate: tests pass, six web helper files outside the shorthand list (read, accepted). narrate.json + resolve_why.json re-dumped on the merged clinch rules. Stills opened by S600 at 1080 and 945 in both homes; two sent to him + review page. Seen, for the critic: web strip tile words wrap (IRON Block / high), the DOWN stamp sits on the STAMINA label, the ring still shows both men standing on YOU ARE DOWN. NOT REACHED: the web strip header can show the previous exchange; the rest of the .exe layout."
+  },
+  {
+   "id": "GROUNDFIX1",
+   "status": "done",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c9, wt/kickfight3)",
+   "started": "2026-12-05T22:57",
+   "eta": "2-4 h",
+   "title": "One ground move (the shrimp escape) cleaned by hand on our men, with the hours it took - sizes the whole ground job",
+   "brief": "ops/research/TASK_GROUNDFIX1.md",
+   "note": "merged 7f8d84cde: 989 clean (8.3 -> 1.3 cm), 7 min a move with the tool; positions must be authored first; next = one HARD move",
+   "archived": "2026-12-05 23:40 board_sync"
+  },
+  {
+   "id": "RINGMOVE1",
+   "status": "landed",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c10, wt/walk2b)",
+   "started": "2026-12-05T23:42",
+   "eta": "2-4 h",
+   "title": "Film: two men moving on the ring between exchanges in 3D, from three cameras - does it slide? (his 'Yes, film first')",
+   "brief": "ops/research/TASK_RINGMOVE1.md",
+   "note": "merged 38ba13895 (S602): movement does not hold - root spin turn, small body slides",
+   "landed": "2026-12-06T01:26"
+  },
+  {
+   "agent": "claude-console",
+   "title": "Kickboxing balance from your review: the Teep, a real leg slide + a legs corner card, Rub the ribs, the press, the Head Kick",
+   "status": "landed",
+   "started": "2026-12-05T13:49+02:00",
+   "branch": "kickbal1",
+   "worktree": "E:/FightCamp/wt/kickfight2",
+   "brief": "ops/research/TASK_KICKBAL1.md",
+   "eta": "2-3 hours",
+   "note": "merged (S602): best set F, read premium +5.9 of +6; port list ready",
+   "landed": "2026-12-06T01:26"
+  },
+  {
+   "id": "READSTRIP1D",
+   "status": "landed",
+   "seat": "dola",
+   "agent": "Dola (chat app, seat queue SQ379)",
+   "started": "2026-12-05T23:05",
+   "eta": "next 30-min drain after SQ358",
+   "title": "The '?' strip as a pure JavaScript module with tests (three keys, reveal levels)",
+   "brief": "ops/research/TASK_READSTRIP1D.md",
+   "note": "collected d2715f842 (S602): fixed, 45-check test",
+   "landed": "2026-12-06T01:26"
   }
  ],
  "KNOWBUILD1": {
