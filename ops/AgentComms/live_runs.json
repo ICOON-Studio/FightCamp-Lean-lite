@@ -82,6 +82,39 @@
    "title": "One ground move (the shrimp escape) cleaned by hand on our men, with the hours it took - sizes the whole ground job",
    "brief": "ops/research/TASK_GROUNDFIX1.md",
    "note": "his OK on the top-down view: 'yes it looks fine'"
+  },
+  "SYNERGY1B": {
+   "id": "SYNERGY1B",
+   "status": "running",
+   "seat": "arena",
+   "agent": "Arena agent (cloud, chat 01a24804-b125-74be-83fd-8ed9c5d61393, branch arena/c5d61393-fightcamp-lean-lite)",
+   "started": "2026-12-05T23:05",
+   "eta": "1-3 h, then a PR on the mirror",
+   "title": "The first synergy set (The Opening, Make Him Pay, The Jab Clock) as rule switches with tests and a probe",
+   "brief": "ops/research/TASK_SYNERGY1B.md",
+   "note": "his word: 'assign big tasks to arena,dola for code to save your tokens'; read the CI log, it deletes tests"
+  },
+  "READSTRIP1D": {
+   "id": "READSTRIP1D",
+   "status": "waiting",
+   "seat": "dola",
+   "agent": "Dola (chat app, seat queue SQ379)",
+   "started": "2026-12-05T23:05",
+   "eta": "next 30-min drain after SQ358",
+   "title": "The '?' strip as a pure JavaScript module with tests (three keys, reveal levels)",
+   "brief": "ops/research/TASK_READSTRIP1D.md",
+   "note": "her first CODE task: JavaScript so lost indentation does not matter; run her test before trusting it"
+  },
+  "RESOLVE4B": {
+   "id": "RESOLVE4B",
+   "status": "waiting",
+   "seat": "ziva",
+   "agent": "Ziva (Godot editor, wt/ZIVA_LEAN) - NOT STARTED",
+   "started": "2026-12-05T23:05",
+   "eta": "when a PC seat frees (3 workers run; memory AMBER 85%)",
+   "title": "The four items the verdict screen left unbuilt: live round count, damage chips in the .exe, his answers as counts, History",
+   "brief": "ops/research/TASK_RESOLVE4B.md",
+   "note": "his word: 'ziva too'. wt/ZIVA_LEAN is at S501: untracked .uid files block the checkout to origin/main - sort that first; prompt Ziva in the pane at 127.0.0.1:7012 once its editor runs hidden"
   }
  },
  "codex_budget": {

@@ -5224,11 +5224,14 @@
    "seat": "dola",
    "brief": "research/MECHMINE1_BRIEF.md",
    "stem": "MECHMINE1_BRIEF_DOLA",
-   "status": "queued",
+   "status": "sent",
    "queued_at": "2026-12-03 01:07",
    "tries": 0,
    "skips": 155,
-   "last_error": "2026-12-05 22:40 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)"
+   "last_error": "2026-12-05 22:40 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)",
+   "sent_at": "2026-12-05 23:03",
+   "pid": 60448,
+   "transcript": "AgentComms/seat_logs/SQ358_dola.txt"
   },
   {
    "id": "SQ359",
@@ -5261,18 +5264,20 @@
    "seat": "dola",
    "brief": "research/SETUP1_BRIEF.md",
    "stem": "SETUP1_BRIEF_DOLA",
-   "status": "queued",
+   "status": "cancelled",
    "queued_at": "2026-12-03 02:21",
-   "tries": 0
+   "tries": 0,
+   "note": "S601: stale (the round it served is closed); Dola now takes code tasks by his word"
   },
   {
    "id": "SQ362",
    "seat": "dola",
    "brief": "research/setup1/CRITIC_A.md",
    "stem": "SETUP1_CRITIC_A_DOLA",
-   "status": "queued",
+   "status": "cancelled",
    "queued_at": "2026-12-03 03:23",
-   "tries": 0
+   "tries": 0,
+   "note": "S601: stale (the round it served is closed); Dola now takes code tasks by his word"
   },
   {
    "id": "SQ363",
@@ -5366,9 +5371,10 @@
    "seat": "dola",
    "brief": "research/TASK_SYNERGY1.md",
    "stem": "SYNERGY1",
-   "status": "queued",
+   "status": "cancelled",
    "queued_at": "2026-12-05 11:31",
-   "tries": 0
+   "tries": 0,
+   "note": "S601: stale (the round it served is closed); Dola now takes code tasks by his word"
   },
   {
    "id": "SQ370",
@@ -5405,9 +5411,10 @@
    "seat": "dola",
    "brief": "research/TASK_CARDBATTLER1_DOLA.md",
    "stem": "CARDBATTLER1_DOLA",
-   "status": "queued",
+   "status": "cancelled",
    "queued_at": "2026-12-05 15:01",
-   "tries": 0
+   "tries": 0,
+   "note": "S601: stale (the round it served is closed); Dola now takes code tasks by his word"
   },
   {
    "id": "SQ373",
@@ -5493,6 +5500,15 @@
    "answered_at": "2026-12-05 22:40",
    "answer": "research/BGGMECH2_KALLI.md",
    "chars": 39385
+  },
+  {
+   "id": "SQ379",
+   "seat": "dola",
+   "brief": "research/TASK_READSTRIP1D.md",
+   "stem": "READSTRIP1D_DOLA",
+   "status": "queued",
+   "queued_at": "2026-12-05 23:03",
+   "tries": 0
   }
  ]
 }

@@ -58,7 +58,7 @@
   "in_rotation": true,
   "note": "S154 OPERATOR: Dola joins the working rotation from the NEXT session (research/art tasks; a brief must name the gap prior_research shows). S146: D68 + D69 COLLECTED (research/D68_ONE_MORE_TURN.md, D69_FIRST_HOUR_FRESH_EYES.md, 8/10 applied). D70 WITHDRAWN (research already held it). Idle - next brief must name the gap prior_research shows.",
   "changed": "2026-10-03T16:10:00Z",
-  "role": "S299 LEAN: PARKED - 7 runs, 1 collected, frequent 502s."
+  "role": "S601 (owner: \"assign big tasks to arena,dola for code to save your tokens\"): CODE tasks too - self-contained JavaScript modules + node tests pasted whole (GDScript loses its indentation in her chat). Was: S299 LEAN PARKED."
  },
  "kimi": {
   "in_rotation": false,

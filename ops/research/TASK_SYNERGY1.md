@@ -101,3 +101,17 @@ His correction (same night): "that may was a poor example , but you can try disa
 two of his cards (the leader's pick among those he threw) cannot be played next exchange; GUARD LOW - his guard value -2 for one
 round. The list is being read for us by John (ops/research/TASK_BGGMECH1_JOHN.md -> BGGMECH1_JOHN.md): fold his eight effects in
 before the second set is probed.
+
+## STANCES - added to the second set (owner 5 Dec, late)
+His words: "make stances patter like a southpaw get knocked down more easy when hit by a left  or something olike that ? what do
+you think ??"; asked "Should I add stances to the second set to be probed?": "Yes, add stances".
+Claude's reading (told to him): a MATCH-UP rule for both men, not a weakness on one. Source: RINGSWITCH_SOUTHPAW_BRIEF_JOHN.md
+(orthodox jabs landed about 10-12% v southpaws against 17-22%; the rear straight is thrown more, its land rate barely moves; lead
+foot outside + rear hook = the commonest finish between opposite stances in a UFC count; the southpaw's liver is on the near side;
+southpaws win 52.4% across 10,445 pros). Probe arms, each a TUNE switch, first sizes are guesses:
+- OPEN STANCE: stances differ -> jab / body jab hit -N for both, rear straights +N for both (a shift between cards, no added damage).
+- OUTSIDE FOOT: a step card; whoever holds it gets the bonus on his rear hand next beat; the other man can take it back.
+- LIVER SIDE: body punches from the correct side crit more against a southpaw (and the mirror, harder, for the southpaw).
+- SPARRED IT: a boxer who has sparred southpaws loses the jab penalty (the gym / scouting link; BGGMECH2's scouting report).
+Bars: the early-ending bar and a fixed-plan search (PROGRESS5: every edge ends fights early 10-16 points more often); a southpaw
+is one fighter in four at most in the population; same-stance bouts must be byte-identical to today.
