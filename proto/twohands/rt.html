@@ -1,11 +1,13 @@
 <!doctype html><html><head><meta charset="utf-8"><title>Puncher's Chance - the mix (real-time greybox)</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
+html{height:100%;overflow:hidden;background:#0b0d12}
 body{overflow:hidden;background:#0b0d12;font-family:"Segoe UI",Arial,sans-serif;color:#eef0f4;position:relative;user-select:none}
-#ring{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-.frame{position:absolute;top:18px;width:29%}
-.frame.me{left:2%}.frame.him{right:2%;text-align:right}
+#arena{position:absolute;inset:0;overflow:hidden;background:#05070c url(img/ring_bg_c.webp) 50% 30%/cover}
+#ringbox{position:absolute;transform:scaleX(-1)}#ringbox img{position:absolute;left:0;top:0;width:100%;height:100%;transition:opacity .3s}
+#ringbox img.down{transform-origin:50% 73%;transform:rotate(78deg) translateY(4%)}
+.frame{position:absolute;top:14px;width:29%;background:#0b0d12d9;padding:8px 14px 10px}
+.frame.me{left:1.2%}.frame.him{right:1.2%;text-align:right}
 .name{font-size:24px;font-weight:700}.sub{font-size:13px;color:#aab1bf;margin-top:2px;letter-spacing:1px}
 .bar{height:18px;background:#1c2029;border:1px solid #333a48;margin-top:7px;position:relative}
 .bar i{position:absolute;top:0;bottom:0;left:0;display:block;transition:width .25s}
@@ -21,19 +23,23 @@ body{overflow:hidden;background:#0b0d12;font-family:"Segoe UI",Arial,sans-serif;
 .him .pips{justify-content:flex-end}
 .pip{width:14px;height:14px;border:2px solid #6b7486;transform:rotate(45deg)}.pip.on{background:#e0b23c;border-color:#e0b23c}
 .tag{font-size:12px;font-weight:700;padding:2px 7px;border:1px solid #4a5263;color:#8e96a6}.tag.on{color:#111;background:#e9ecf2;border-color:#e9ecf2}.tag.bad{color:#fff;background:#c8343a;border-color:#c8343a}
-.clock{position:absolute;top:14px;left:50%;transform:translateX(-50%);text-align:center}
+.clock{position:absolute;top:14px;left:50%;transform:translateX(-50%);text-align:center;background:#0b0d12d9;padding:6px 18px 8px;min-width:420px}
 .clock .r{font-size:14px;color:#aab1bf;letter-spacing:2px}.clock .t{font-size:40px;font-weight:700;line-height:1.05}
-.clock .sc{font-size:22px;font-weight:700}.clock .sc small{font-size:12px;color:#aab1bf;letter-spacing:2px;display:block;font-weight:400}
+.clock .sc{font-size:22px;font-weight:700}.clock .sc small{font-size:11px;color:#aab1bf;letter-spacing:1.5px;display:block;font-weight:400;white-space:nowrap}
 #call{margin-top:6px;font-size:26px;font-weight:800;letter-spacing:2px;min-height:34px;color:#ffd27a}
-.cast{position:absolute;top:250px;right:2%;width:25%;min-width:380px;background:#151920;border:1px solid #3a4150;padding:8px 10px;display:flex;gap:10px;align-items:center;visibility:hidden}
-.cast.on{visibility:visible}
-.cast svg{border:1px solid #4a5263;background:#0f1218;flex:none}
-.cast .w{flex:1}.cast .n{font-size:18px;font-weight:700}.cast .a{font-size:13px;color:#aab1bf}
-.cast .p{height:12px;background:#262b36;margin-top:6px;position:relative}.cast .p i{display:block;height:100%;background:#e0b23c}
-.cast .p u{position:absolute;top:-3px;bottom:-3px;right:0;border-left:2px solid #7fe39a;background:#7fe39a22}
-.cast .p s{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed #aab1bf}
+.acts{position:absolute;top:300px;width:360px;display:flex;flex-direction:column;gap:8px;z-index:2}#actL{left:2%}#actR{right:2%}
+.ac{background:#10141bee;border:1px solid #3a4150;border-left:5px solid #3d7be0;padding:8px 10px;display:flex;gap:10px;align-items:center;transition:opacity .7s,transform .7s}
+#actR .ac{border-left:1px solid #3a4150;border-right:5px solid #c8343a;flex-direction:row-reverse;text-align:right}
+.ac.out{opacity:0;transform:translateY(-14px)}.ac.re{border-color:#6b7486}
+.ac svg{border:1px solid #4a5263;background:#0f1218;flex:none}
+.ac .w{flex:1;min-width:0}.ac .n{font-size:18px;font-weight:700}.ac .a{font-size:12px;color:#aab1bf;letter-spacing:2px}
+.ac .p{height:10px;background:#262b36;margin-top:6px;position:relative}.ac .p i{display:block;height:100%;width:0;background:#e0b23c}
+.ac .p u{position:absolute;top:-3px;bottom:-3px;right:0;width:0;border-left:2px solid #7fe39a;background:#7fe39a22}
+.ac .p s{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed #aab1bf}
+#actR .ac .p{transform:scaleX(-1)}
+.ac .res{font-size:26px;font-weight:800;white-space:nowrap}.ac .res.d{color:#ff5a50}.ac .res.o{color:#e0b23c;font-size:17px}.ac .res.x{color:#aab1bf;font-size:15px}
 .dock{position:absolute;left:0;right:0;bottom:0;height:236px;background:linear-gradient(#0b0d1200,#0b0d12f2 30%)}
-.stam{position:absolute;left:50%;transform:translateX(-50%);bottom:200px;width:800px}
+.stam{position:absolute;left:50%;transform:translateX(-50%);bottom:186px;width:800px}
 .stam .bar{height:22px;margin:0}.stam .bar b{line-height:22px;font-size:13px}
 #ghost{position:absolute;top:0;bottom:0;background:#0b0d12cc;border-left:2px solid #fff;display:none}
 #mycast{height:5px;background:#262b36;margin-top:3px}#mycast i{display:block;height:100%;width:0;background:#e9ecf2}
@@ -49,17 +55,14 @@ body{overflow:hidden;background:#0b0d12;font-family:"Segoe UI",Arial,sans-serif;
 .sk.off .s{display:flex}.sk .s.txt{font-size:12px;color:#ffd27a;letter-spacing:1px}
 .sk.hot{border-color:#fff;background:#222834}
 .lab{font-size:11px;color:#8e96a6;letter-spacing:2px;margin-top:4px}
-.left{position:absolute;left:2%;bottom:16px;width:24%}
+.left{position:absolute;left:2%;bottom:14px;width:24%}
 .right{position:absolute;right:2%;bottom:16px;width:24%}
 .st3{display:flex;gap:6px}.st3 .sk{width:auto;flex:1;height:70px}
 .range{margin-top:8px;display:flex;gap:4px}
 .range div{flex:1;text-align:center;font-size:13px;padding:5px 0;background:#151920;border:1px solid #333a48;color:#8e96a6}
-.range .on{background:#e9ecf2;color:#111;font-weight:700}
-.ropes{margin-top:6px;height:8px;background:#1c2029;border:1px solid #333a48}.ropes i{display:block;height:100%;background:#7c8698}
-#log{height:146px;overflow:hidden;display:flex;flex-direction:column-reverse;gap:3px}
-.ln{display:flex;gap:8px;align-items:center;font-size:14px;background:#151920;border-left:4px solid #4a5263;padding:3px 8px}
-.ln.me{border-color:#3d7be0}.ln.him{border-color:#c8343a}.ln b{font-weight:700}.ln .d{color:#ff8a8a;font-weight:700;margin-left:auto}.ln .g{color:#7fe39a;font-weight:700;margin-left:auto}
-#tip{position:absolute;left:2%;bottom:206px;width:340px;z-index:3;background:#10141b;border:1px solid #6b7486;padding:10px 14px;display:none;pointer-events:none}
+.range .on{background:#e9ecf2;color:#111;font-weight:700}.range .to{border-color:#e0b23c;color:#e0b23c}
+.ropes{margin-top:6px;height:10px;background:#1c2029;border:1px solid #333a48}.ropes i{display:block;height:100%;background:#e9ecf2}
+#tip{position:absolute;right:2%;bottom:16px;width:340px;z-index:3;background:#10141b;border:1px solid #6b7486;padding:10px 14px;display:none;pointer-events:none}
 #tip h4{font-size:17px;margin-bottom:5px}#tip p{font-size:14px;line-height:1.55}
 #tip .d{color:#ff8a8a;font-weight:700}#tip .g{color:#7fe39a;font-weight:700}#tip small{color:#ffd27a;font-size:13px}
 #menu{position:absolute;inset:0;background:#0b0d12ee;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;z-index:5}
@@ -69,8 +72,9 @@ body{overflow:hidden;background:#0b0d12;font-family:"Segoe UI",Arial,sans-serif;
 .ver{position:absolute;left:8px;top:4px;font-size:11px;color:#6b7486;z-index:6}
 .help{position:absolute;right:8px;top:4px;font-size:11px;color:#6b7486;z-index:6}
 </style></head><body>
-<canvas id="ring"></canvas>
-<div class="ver">the mix - greybox v0.599.1 (plain figures, no art yet)</div><div class="help">P pause - Esc menu</div>
+<div id="arena"><div id="ringbox"><img id="m1" alt=""><img id="m0" alt=""></div></div>
+<div class="acts" id="actL"></div><div class="acts" id="actR"></div>
+<div class="ver">the mix - rough playable v0.599.4</div><div class="help">P pause - Esc menu</div>
 <div class="frame me"><div class="name" id="n0"></div><div class="sub">YOU</div>
   <div class="hrow"><span id="holo0"></span><div class="nums"><div class="num" id="hp0"></div><div class="num" id="bd0"></div></div></div>
   <div class="pips"><span>OPENINGS ON HIM</span><span class="pip" id="o00"></span><span class="pip" id="o01"></span><span class="pip" id="o02"></span><span class="tag" id="h0">HURT</span><span class="tag" id="k0">DOWNS 0</span></div></div>
@@ -78,13 +82,11 @@ body{overflow:hidden;background:#0b0d12;font-family:"Segoe UI",Arial,sans-serif;
   <div class="hrow"><div class="nums"><div class="num" id="hp1"></div><div class="num" id="bd1"></div><div class="bar st" id="st1"><i></i><em></em><b></b></div></div><span id="holo1"></span></div>
   <div class="pips"><span class="tag" id="k1">DOWNS 0</span><span class="tag" id="h1">HURT</span><span class="tag" id="e1">EVADE READY</span><span class="pip" id="o10"></span><span class="pip" id="o11"></span><span class="pip" id="o12"></span><span>ON YOU</span></div></div>
 <div class="clock"><div class="r" id="rd"></div><div class="t" id="ck"></div><div class="sc" id="sc"></div><div id="call"></div></div>
-<div class="cast" id="cast"><svg id="casti" width="64" height="64" viewBox="0 0 64 64"></svg><div class="w"><div class="n" id="castn"></div><div class="a" id="casta"></div><div class="p"><i id="castp"></i><u id="castw"></u><s id="castf"></s></div></div></div>
 <div class="dock">
   <div class="left"><div class="st3" id="stances"></div><div class="lab">HOW HE BOXES ON HIS OWN</div>
-    <div class="range" id="range"><div>CLOSE</div><div>MID</div><div>LONG</div></div><div class="ropes"><i id="ropes"></i></div><div class="lab">ROOM BEHIND YOU</div></div>
-  <div class="stam"><div class="bar st" id="st0"><i></i><em></em><span id="ghost"></span><b></b></div><div id="mycast"><i></i></div></div>
+    <div class="range" id="range"><div>CLOSE</div><div>MID</div><div>LONG</div></div><div class="ropes"><i id="ropes"></i></div><div class="lab" id="ropel">ROOM BEHIND YOU</div></div>
+  <div class="stam"><div class="bar st" id="st0"><i></i><em></em><span id="ghost"></span><b></b></div><div id="mycast"><i></i></div><div class="lab" style="margin-top:2px">THE DARK END IS LOST TO BODY SHOTS - THE BREAK GIVES 25 BACK</div></div>
   <div class="rows"><div class="row" id="punches"></div><div class="row" id="defence"></div></div>
-  <div class="right"><div id="log"></div><div class="lab">LAST EXCHANGES</div></div>
 </div>
 <div id="tip"></div>
 <div id="menu"><h1>The mix</h1>

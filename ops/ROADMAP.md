@@ -10,7 +10,7 @@ Updated 2026-12-04 by claude S294.
 
 **S599 — ?** *(claude)*
 
-S599: the whole plan on one page (his ask) with the fighter scale-up as designed and measured; bust at 31 and match the last card DROPPED on his word; overhand round 2 merged (20 of 20 pass); walk rounds 2B and 3 merged (feet pass every ruler bar, critics 6-8, bar 7) and round 4 running; critics collected (defence 6/7, RESOLVE1 4-6); cup round 1: the current fight 6.3 / 6.3 / 5.3 / 7.3, depth is the weak axis.
+S599: the plan order approved; walk rounds merged; five reviews failed the real-time draft (5.0 / 5.6); on his "Only the mix" THE MIX was built and is playable (rt.html v0.599.2: he boxes alone, the player casts; real fighter pictures, 60% clock, action cards left / right, ten-point card, holo). Bot bars all pass at round 14.
 
 ## Next
 

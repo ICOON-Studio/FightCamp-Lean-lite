@@ -18,7 +18,7 @@ function row(name, mk, mkOther, n) {     // win % of bot "mk" against "mkOther"
     const [ka, kb] = PAIRS[k % PAIRS.length], seed = 1000 + k * 7919, me = Math.floor(k / PAIRS.length) % 2;   // corner swapped every other bout
     const A = me === 0 ? mk(seed) : mkOther(seed), B = me === 0 ? mkOther(seed) : mk(seed);
     const s = play(seed, ka, A, kb, B); g++; if (s.over.winner === me) w++; if (s.over.how === 'stopped') stop++;
-    const rd = s.f[1 - me]; casts += rd.n.cast + rd.n.evaded + rd.n.blocked + rd.n.feint; secs += s.t; gap += Math.abs(s.f[0].tally - s.f[1].tally);
+    const rd = s.f[1 - me]; casts += rd.n.cast + rd.n.evaded + rd.n.blocked + rd.n.feint; secs += s.t; gap += Math.abs(s.f[0].card - s.f[1].card);
     for (const x in st) st[x] += rd.n.stanceT[x];
   }
   const tot = st.press + st.hold + st.box;
@@ -33,7 +33,7 @@ if (arg.probe === 'trial') {
     let lines = 0; const s = play(42, 'boxer', makeBot(kind, { seed: 1 }), 'slugger', makeBot('reader', { seed: 2 }),
       kind === 'reader' ? (e) => { if (e.type !== 'jab' && e.type !== 'stance' && lines++ < 30) console.log('  ', JSON.stringify(e)); } : null);
     const [a, b] = s.f;
-    console.log(`${kind} (Silk) v reader (Iron): ${s.over.how}, winner ${s.f[s.over.winner].name}, tally ${a.tally}-${b.tally}, t=${s.t.toFixed(0)}s, ` +
+    console.log(`${kind} (Silk) v reader (Iron): ${s.over.how}, winner ${s.f[s.over.winner].name}, card ${a.card}-${b.card}, t=${s.t.toFixed(0)}s, ` +
       `casts ${a.n.cast}/${b.n.cast} clean ${a.n.clean}/${b.n.clean} blocked ${a.n.blocked}/${b.n.blocked} evaded ${a.n.evaded}/${b.n.evaded} kd ${b.n.kdGiven}/${a.n.kdGiven} head ${a.head.toFixed(0)}/${b.head.toFixed(0)} top ${a.top.toFixed(0)}/${b.top.toFixed(0)}`);
   }
   console.log('RTMIX1 TRIAL DONE');

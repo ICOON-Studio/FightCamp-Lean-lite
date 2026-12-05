@@ -9,10 +9,10 @@ const DEF = [{ id: 'bh', key: 'Q', name: 'Block high' }, { id: 'bl', key: 'E', n
   { id: 'ft', key: 'F', name: 'Feint', cost: D.feint.cost }, { id: 'cl', key: 'C', name: 'Clinch' }];
 const STA = [{ id: 'press', key: 'Z', name: 'Press' }, { id: 'hold', key: 'X', name: 'Hold' }, { id: 'box', key: 'V', name: 'Box' }];
 const ABOUT = { boxer: 'Stays long. Quick straight punches.', slugger: 'Walks you down. Overhand and hooks, slow hands.', counter: 'Holds the middle. Cross and hooks.' };
-let S = null, bot = null, auto = null, paused = false, acc = 0, last = 0, once = {}, held = null, hover = null, gap = 250, callT = 0;
+let S = null, bot = null, auto = null, paused = false, acc = 0, last = 0, once = {}, held = null, hover = null, gap = 0, callT = 0;
+const SPEED = +q.get('speed') || 0.6;   // the pace: the whole fight runs at 60% of the rules' clock (owner S599: "i want this lowd down")
 const fl = [{ h: '', t: 0 }, { h: '', t: 0 }], hkey = ['', ''];   // a fresh hit flashes that part of the holo
 const lvl = v => (v > 0.66 ? '' : v > 0.33 ? 'amber' : 'red');
-const an = [{ jab: -9, hit: -9, hh: 'head' }, { jab: -9, hit: -9, hh: 'head' }];
 
 // ---- icons: one drawn symbol a move, our own (a plain figure, the glove's path, the target lit red) ----
 const MAN = (hd, bd) => `<circle cx="46" cy="15" r="7" fill="${hd ? '#c8343a' : 'none'}" stroke="#aab1bf" stroke-width="2"/><rect x="39" y="25" width="14" height="24" rx="3" fill="${bd ? '#c8343a' : 'none'}" stroke="#aab1bf" stroke-width="2"/>`;
@@ -29,6 +29,7 @@ function icon(id) {
   if (id === 'press') return g('M14 14 L30 28 L14 42') + g('M32 14 L48 28 L32 42');
   if (id === 'hold') return `<rect x="20" y="16" width="24" height="24" fill="none" stroke="#eef0f4" stroke-width="4"/>`;
   if (id === 'box') return g('M48 14 L32 28 L48 42') + g('M30 14 L14 28 L30 42');
+  if (id === 'none') return MAN();
   return `<text x="32" y="44" text-anchor="middle" font-size="40" font-weight="700" fill="#eef0f4">?</text>`;
 }
 const svg = (id, w, h) => `<svg width="${w}" height="${h}" viewBox="0 0 64 60">${icon(id)}</svg>`;
@@ -56,27 +57,47 @@ addEventListener('keyup', e => { const k = e.key.toLowerCase(); if (KEYS[k]) pre
 function start(b) {
   const a = q.get('a') || (b === 'boxer' ? 'counter' : 'boxer');
   S = newGame(+(q.get('seed') || (Date.now() % 100000)), a, b); bot = makeBot('reader', { seed: S.seed + 1, react: 0.5 });
-  auto = q.get('auto') ? makeBot('reader', { seed: S.seed + 2 }) : null; paused = false; acc = 0; once = {}; held = null; $('log').innerHTML = ''; $('menu').style.display = 'none';
+  auto = q.get('auto') ? makeBot('reader', { seed: S.seed + 2 }) : null; paused = false; acc = 0; once = {}; held = null; anim = null; ex[0] = ex[1] = null; $('actL').innerHTML = $('actR').innerHTML = ''; $('menu').style.display = 'none';
   $('n0').textContent = S.f[0].name; $('n1').textContent = S.f[1].name; $('s1').textContent = ABOUT[b].toUpperCase();
 }
-// ---- events -> the log, the call line, the figures ----
-const who = i => (i === 0 ? 'You' : S.f[1].name);
-function line(i, text, num, good) { const d = document.createElement('div'); d.className = 'ln ' + (i === 0 ? 'me' : 'him'); d.innerHTML = `<b>${who(i)}</b>${text}` + (num ? `<span class="${good ? 'g' : 'd'}">${num}</span>` : ''); const L = $('log'); L.prepend(d); while (L.children.length > 5) L.lastChild.remove(); }
-function call(t) { $('call').textContent = t; callT = performance.now() + 1700; }
+// ---- the exchange cards: your action on the LEFT, his on the RIGHT; the other man's answer and the result on his own side; they fade ----
+const who = i => (i === 0 ? 'You' : S.f[1].name), ex = [null, null];
+function card(side, id, title, sub, re) {
+  const d = document.createElement('div'); d.className = 'ac' + (re ? ' re' : '');
+  d.innerHTML = `<svg width="56" height="52" viewBox="0 0 64 60">${icon(id)}</svg><div class="w"><div class="a">${sub}</div><div class="n">${title}</div>${re ? '' : '<div class="p"><i></i><u></u><s></s></div>'}</div><div class="res"></div>`;
+  const box = $(side === 0 ? 'actL' : 'actR'); box.appendChild(d); while (box.children.length > 3) box.firstChild.remove(); return d;
+}
+const setC = (d, id, title) => { d.querySelector('svg').innerHTML = icon(id); d.querySelector('.n').textContent = title; };
+const res = (d, text, cls) => { const r = d.querySelector('.res'); r.textContent = text; r.className = 'res ' + (cls || ''); };
+function fade(d) { if (!d || d.fading) return; d.fading = 1; setTimeout(() => d.classList.add('out'), 2600 / SPEED * 0.6); setTimeout(() => d.remove(), 2600 / SPEED * 0.6 + 800); }
+function answer(att) { const x = ex[att]; if (!x.r) x.r = card(1 - att, 'none', 'No answer', att === 0 ? 'HIS ANSWER' : 'YOUR ANSWER', true); return x.r; }
+function close(att) { const x = ex[att]; if (x) { fade(x.a); fade(x.r); ex[att] = null; } }
+function call(t) { $('call').textContent = t; callT = performance.now() + 2200; }
+function play(att, id, out) { const m = MOVE[id]; let run = `${att ? 'red' : 'blue'}_${m}_${out}`; if (!rowOf(run, 0)) run = `${att ? 'red' : 'blue'}_${m}_${out === 'short' ? 'missed' : 'landed'}`; const r = rowOf(run, att); if (r) anim = { run, k0: r.contact > 0 ? r.contact : Math.floor(r.files.length / 2), t0: performance.now(), ms: 95 }; }
 function onEv(e) {
-  const nm = e.id ? D.punches[e.id].name : '';
-  if (e.type === 'jab' || e.type === 'clean') fl[1 - e.who] = { h: e.h, t: performance.now() }; else if (e.type === 'blocked') fl[e.who] = { h: D.punches[e.id].h, t: performance.now() };
-  if (e.type === 'jab') { an[e.who].jab = S.t; an[e.who].jh = e.h; }
-  else if (e.type === 'clean') { an[e.who].hit = S.t; an[e.who].hh = e.h; line(e.who, nm, '-' + Math.round(e.dmg), e.who === 0); if (e.cut) call(e.who === 0 ? 'YOU STOPPED HIS PUNCH' : 'HE BEAT YOU TO IT'); }
-  else if (e.type === 'blocked') { an[1 - e.who].hit = S.t; an[1 - e.who].hh = D.punches[e.id].h; line(e.who, e.late ? 'late block' : 'block', '-' + Math.round(e.dmg), e.who === 1); }
-  else if (e.type === 'evaded') { an[1 - e.who].hit = S.t; an[1 - e.who].hh = D.punches[e.id].h; line(e.who, 'evaded ' + nm, '+1 opening', e.who === 0); }
-  else if (e.type === 'short') line(e.who, nm + ' fell short');
-  else if (e.type === 'feint') line(e.who, 'feint', e.fooled ? '+1 opening' : '', e.who === 0);
+  const p = e.id ? D.punches[e.id] : null, nm = p ? p.name : '';
+  if (e.type === 'jab' || e.type === 'clean') fl[1 - e.who] = { h: e.h, t: performance.now() }; else if (e.type === 'blocked') fl[e.who] = { h: p.h, t: performance.now() };
+  if (e.type === 'windup') { close(e.who); ex[e.who] = { a: card(e.who, e.who === 0 ? e.id : '?', e.who === 0 ? nm + ' - ' + p.h.toUpperCase() : 'PUNCH COMING', e.who === 0 ? 'YOU THROW' : 'HE THROWS'), r: null }; }
+  else if (e.type === 'jab') { if (!anim && !S.f[0].cast && !S.f[1].cast) { const run = `${e.who ? 'red' : 'blue'}_${e.h === 'body' ? 'body_jab' : 'jab'}_${e.clean ? 'landed' : 'blocked'}`; if (rowOf(run, 0)) anim = { run, k0: 0, t0: performance.now(), ms: 70, jab: 1 }; } }
+  else if (e.type === 'clean' && ex[e.who]) { const r = answer(e.who); setC(r, 'none', r.kind ? 'Wrong ' + r.kind : 'No answer'); res(r, '-' + Math.round(e.dmg), 'd'); if (e.cut && ex[1 - e.who]) { res(ex[1 - e.who].a, 'stopped', 'x'); close(1 - e.who); } play(e.who, e.id, 'landed'); close(e.who); }
+  else if (e.type === 'blocked' && ex[1 - e.who]) { const r = answer(1 - e.who); setC(r, p.h === 'head' ? 'bh' : 'bl', e.late ? 'Late block  -' + D.block.offLate * 100 + '%' : 'CLEAN BLOCK  -' + D.block.off * 100 + '%'); res(r, '-' + Math.round(e.dmg), 'd'); play(1 - e.who, e.id, 'blocked'); close(1 - e.who); }
+  else if (e.type === 'evaded' && ex[1 - e.who]) { const r = answer(1 - e.who); setC(r, 'ev', 'Evaded'); res(r, '+1 opening', 'o'); play(1 - e.who, e.id, e.id === 'cross' ? 'slipped' : e.id === 'hook' || e.id === 'overhand' ? 'rolled' : 'missed'); close(1 - e.who); }
+  else if (e.type === 'short' && ex[e.who]) { res(ex[e.who].a, 'fell short', 'x'); play(e.who, e.id, 'short'); close(e.who); }
+  else if (e.type === 'feint' && ex[e.who]) { setC(ex[e.who].a, 'ft', 'Feint'); res(ex[e.who].a, e.fooled ? '+1 opening' : '', 'o'); close(e.who); }
   else if (e.type === 'hurt') call(e.who === 1 ? 'HE IS HURT' : 'YOU ARE HURT');
-  else if (e.type === 'knockdown') call(e.who === 1 ? 'HE IS DOWN' : 'YOU ARE DOWN');
+  else if (e.type === 'knockdown') { call(e.who === 1 ? 'HE IS DOWN' : 'YOU ARE DOWN'); close(0); close(1); }
   else if (e.type === 'guardbreak') call(e.who === 1 ? 'HIS GUARD BROKE' : 'YOUR GUARD BROKE');
-  else if (e.type === 'clinch') call('CLINCH');
-  else if (e.type === 'bell') call('END OF ROUND ' + e.round);
+  else if (e.type === 'clinch') { call('CLINCH'); close(0); close(1); }
+  else if (e.type === 'bell') call('ROUND ' + e.round + ':  ' + e.card[0] + ' - ' + e.card[1]);
+  else if (e.type === 'stance' && e.who === 0) call(STA.find(o => o.id === e.stance).name.toUpperCase() + ': HE WALKS TO ' + BANDS[D.stance[e.stance].band]);
+}
+function cards() {   // live: the wind-up bars, his punch showing itself, the answer as it is given
+  for (const att of [0, 1]) { const x = ex[att], f = S.f[att], d = S.f[1 - att]; if (!x || !f.cast) continue; const ci = castInfo(S, f);
+    W(x.a.querySelector('.p i'), 100 * ci.el / ci.dur);
+    if (att === 1) { if (ci.known && !x.shown) { x.shown = 1; setC(x.a, ci.id, D.punches[ci.id].name + ' - ' + ci.h.toUpperCase()); } x.a.querySelector('.a').textContent = 'HE THROWS   ' + (ci.left / SPEED).toFixed(1) + ' s';
+      x.a.querySelector('.p u').style.width = 100 * D.evade.window + '%'; x.a.querySelector('.p s').style.left = 100 * D.reveal + '%'; }
+    const kind = d.evadeAt >= f.cast.t0 ? 'evade' : d.block ? 'block' : '';
+    if (kind) { const r = answer(att); if (r.kind !== kind + d.block) { r.kind = kind + d.block; r.kind = kind; setC(r, kind === 'evade' ? 'ev' : d.block === 'head' ? 'bh' : 'bl', kind === 'evade' ? 'Evade' : d.block === 'head' ? 'Block high' : 'Block low'); } } }
 }
 // ---- the panels ----
 const W = (el, v) => { el.style.width = Math.max(0, Math.min(100, v)) + '%'; };
@@ -95,72 +116,74 @@ function hud(now) {
   [a, b].forEach((f, i) => {
     const lh = hurt(S, f) ? 'red' : lvl(f.head / D.hp.head), lb = lvl(f.body / D.hp.body), flash = now - fl[i].t < 260 ? fl[i].h : '', key = lh + '|' + lb + '|' + flash;
     if (key !== hkey[i]) { hkey[i] = key; $('holo' + i).innerHTML = holoFig({ sex: 'm', h: 150, lit: { head: lh, body: lb }, flash }); }
-    $('hp' + i).className = 'num ' + lh; $('hp' + i).innerHTML = i ? Math.max(0, Math.round(f.head)) + '<small>HEAD</small>' : '<small>HEAD</small>' + Math.max(0, Math.round(f.head));
-    $('bd' + i).className = 'num ' + lb; $('bd' + i).innerHTML = i ? Math.max(0, Math.round(f.body)) + '<small>BODY</small>' : '<small>BODY</small>' + Math.max(0, Math.round(f.body));
+    $('hp' + i).className = 'num ' + lh; $('hp' + i).innerHTML = i ? Math.max(0, Math.ceil(f.head)) + '<small>HEAD</small>' : '<small>HEAD</small>' + Math.max(0, Math.ceil(f.head));
+    $('bd' + i).className = 'num ' + lb; $('bd' + i).innerHTML = i ? Math.max(0, Math.ceil(f.body)) + '<small>BODY</small>' : '<small>BODY</small>' + Math.max(0, Math.ceil(f.body));
     const st = $('st' + i); W(st.children[0], f.stam); W(st.children[1], 100 - f.top); st.lastChild.textContent = 'STAMINA ' + Math.round(f.stam) + ' of ' + Math.round(f.top);
     for (let k = 0; k < 3; k++) $('o' + i + k).classList.toggle('on', f.open > k);
     $('h' + i).classList.toggle('bad', hurt(S, f)); $('k' + i).textContent = 'DOWNS ' + f.kd;
   });
-  $('e1').classList.toggle('on', S.t >= b.evadeT); $('e1').textContent = S.t >= b.evadeT ? 'EVADE READY' : 'EVADE ' + (b.evadeT - S.t).toFixed(1);
-  $('rd').textContent = 'ROUND ' + S.round + ' OF ' + D.rounds; const left = Math.max(0, D.roundLen - S.roundT); $('ck').textContent = Math.floor(left / 60) + ':' + String(Math.floor(left % 60)).padStart(2, '0');
-  $('sc').innerHTML = a.tally + ' - ' + b.tally + '<small>JUDGES</small>'; if (now > callT) $('call').textContent = S.phase === 'count' ? 'COUNT ' + Math.max(1, Math.ceil(S.phaseT - S.t)) : paused ? 'PAUSED' : '';
-  const ci = castInfo(S, b), box = $('cast'); box.classList.toggle('on', !!ci);
-  if (ci) { $('casti').innerHTML = icon(ci.known ? ci.id : '?'); $('castn').textContent = ci.known ? D.punches[ci.id].name + ' - ' + ci.h.toUpperCase() : 'PUNCH COMING';
-    $('casta').textContent = ci.left.toFixed(1) + ' s'; W($('castp'), 100 * ci.el / ci.dur); W($('castw'), 100 * D.evade.window); $('castf').style.left = 100 * D.feint.until + '%'; }
+  $('e1').classList.toggle('on', S.t >= b.evadeT); $('e1').textContent = S.t >= b.evadeT ? 'EVADE READY' : 'EVADE ' + ((b.evadeT - S.t) / SPEED).toFixed(1);
+  $('rd').textContent = 'ROUND ' + S.round + ' OF ' + D.rounds; const left = Math.max(0, D.roundLen - S.roundT) / SPEED; $('ck').textContent = Math.floor(left / 60) + ':' + String(Math.floor(left % 60)).padStart(2, '0');
+  $('sc').innerHTML = a.card + ' - ' + b.card + '<small>JUDGES: 10 A ROUND TO THE BETTER MAN, 9 TO THE OTHER, 1 OFF A KNOCKDOWN</small><small>THIS ROUND ' + (a.tally === b.tally ? 'LEVEL' : a.tally > b.tally ? 'YOURS' : 'HIS') + '  ' + a.tally + ' - ' + b.tally + '</small>'; if (now > callT) $('call').textContent = S.phase === 'count' ? 'COUNT ' + Math.max(1, Math.ceil(S.phaseT - S.t)) : paused ? 'PAUSED' : '';
+  cards();
   for (const d of document.querySelectorAll('.sk')) { const id = d.dataset.id, [r, x] = reason(id), hot = (a.cast && a.cast.id === id) || (id === 'bh' && a.block === 'head') || (id === 'bl' && a.block === 'body') || a.stance === id;
-    setBtn(d, r && !hot, typeof x === 'number' ? x.toFixed(1) : x, typeof x !== 'number', hot, r === 'stamina'); if (id === 'cl') d.querySelector('.c').textContent = 'x' + a.clinchLeft; }
+    setBtn(d, r && !hot, typeof x === 'number' ? (x / SPEED).toFixed(1) : x, typeof x !== 'number', hot, r === 'stamina'); if (id === 'cl') d.querySelector('.c').textContent = 'x' + a.clinchLeft; }
   W($('mycast').firstChild, a.cast ? 100 * (S.t - a.cast.t0) / a.cast.dur : 0);
-  [...$('range').children].forEach((d, i) => d.classList.toggle('on', i === S.band)); W($('ropes'), 100 * a.back / D.backRoom);
+  [...$('range').children].forEach((d, i) => { d.classList.toggle('on', i === S.band); d.classList.toggle('to', i === D.stance[a.stance].band && i !== S.band); }); W($('ropes'), 100 * a.back / D.backRoom); $('ropel').textContent = 'ROOM BEHIND YOU: ' + Math.round(a.back * 2) + ' OF ' + D.backRoom * 2 + ' STEPS' + (a.back <= 0 ? '  -  ON THE ROPES, REFILL HALVED' : '');
   const cost = hover && (D.punches[hover] ? D.punches[hover].cost : (DEF.find(o => o.id === hover) || {}).cost), gh = $('ghost');
   gh.style.display = cost ? 'block' : 'none'; if (cost) { gh.style.left = Math.max(0, a.stam - cost) + '%'; gh.style.width = Math.min(cost, a.stam) + '%'; }
   tip();
 }
 function tip() {
   const T = $('tip'); if (!hover || !S) { T.style.display = 'none'; return; } const p = D.punches[hover], [r, x] = reason(hover); let h = '';
-  if (p) h = `<h4>${p.name}</h4><p><span class="d">${p.dmg} ${p.h}</span> &nbsp; <span class="g">${p.cost} stamina</span> &nbsp; ${p.wind.toFixed(1)} s wind-up<br>${p.bands.map(b => BANDS[b]).join(' / ')}${p.cd ? ' &nbsp; waits ' + p.cd + ' s' : ''}<br>each opening: +${D.open.dmg * 100}% and through ${D.open.pierce * 100}% of a block</p>`;
-  else if (hover === 'bh' || hover === 'bl') h = `<h4>${hover === 'bh' ? 'Block high' : 'Block low'} (hold)</h4><p>before it shows: <span class="g">-${D.block.off * 100}%</span> &nbsp; after: <span class="g">-${D.block.offLate * 100}%</span><br>you pay <span class="d">${D.block.pay * 100}%</span> of his punch in stamina; refill halved<br>at 0 stamina the guard breaks</p>`;
-  else if (hover === 'ev') h = `<h4>Evade</h4><p><span class="g">${D.evade.cost} stamina</span> &nbsp; ${D.evade.cd} s wait<br>press inside the green end of his bar: he misses, +1 opening, your next punch has no wait<br>too early: wasted</p>`;
-  else if (hover === 'ft') h = `<h4>Feint</h4><p><span class="g">${D.feint.cost} stamina</span> &nbsp; ${D.feint.cd} s wait<br>cancels your own wind-up (half its stamina back)<br>if he had already blocked or evaded: +1 opening</p>`;
+  if (p) h = `<h4>${p.name}</h4><p><span class="d">${p.dmg} ${p.h}</span> &nbsp; <span class="g">${p.cost} stamina</span> &nbsp; ${(p.wind / SPEED).toFixed(1)} s wind-up<br>${p.bands.map(b => BANDS[b]).join(' / ')}${p.cd ? ' &nbsp; waits ' + Math.round(p.cd / SPEED) + ' s' : ''}<br>each opening: +${D.open.dmg * 100}% and through ${D.open.pierce * 100}% of a block</p>`;
+  else if (hover === 'bh' || hover === 'bl') h = `<h4>${hover === 'bh' ? 'Block high' : 'Block low'} (hold)</h4><p>raised before his punch shows what it is: <span class="g">-${D.block.off * 100}%</span> &nbsp; after: <span class="g">-${D.block.offLate * 100}%</span><br>you pay <span class="d">${D.block.pay * 100}%</span> of his punch in stamina; refill halved<br>at 0 stamina the guard breaks</p>`;
+  else if (hover === 'ev') h = `<h4>Evade</h4><p><span class="g">${D.evade.cost} stamina</span> &nbsp; ${Math.round(D.evade.cd / SPEED)} s wait<br>press inside the green end of his bar: he misses, +1 opening, your next punch has no wait<br>too early: wasted</p>`;
+  else if (hover === 'ft') h = `<h4>Feint</h4><p><span class="g">${D.feint.cost} stamina</span> &nbsp; ${(D.feint.cd / SPEED).toFixed(1)} s wait<br>cancels your own wind-up (half its stamina back)<br>if he had already blocked or evaded: +1 opening</p>`;
   else if (hover === 'cl') h = `<h4>Clinch</h4><p>both +${D.clinch.stam} stamina, ${D.clinch.pause} s, back to MID<br>${D.clinch.perRound} a round</p>`;
-  else { const s = D.stance[hover]; h = `<h4>${STA.find(o => o.id === hover).name}</h4><p>he walks to ${BANDS[s.band]} &nbsp; a jab every ${s.jab} s<br>stamina refill ${s.refill >= 0 ? '+' : ''}${s.refill} a second${hover === 'box' ? '<br>backing up with a block held <span class="d">drains ' + D.stam.boxBlockDrain + '</span> a second' : ''}</p>`; }
-  const why = { stamina: 'not enough stamina', busy: 'he is punching', stopped: '' }[r] || (typeof x === 'string' ? x : r === 'wait' || r === 'cooldown' ? 'ready in ' + x.toFixed(1) + ' s' : '');
+  else { const s = D.stance[hover]; h = `<h4>${STA.find(o => o.id === hover).name}</h4><p>he walks to ${BANDS[s.band]} &nbsp; a jab every ${(s.jab / SPEED).toFixed(1)} s<br>stamina refill ${s.refill >= 0 ? '+' : ''}${s.refill} a second${hover === 'box' ? '<br>backing up with a block held <span class="d">drains ' + D.stam.boxBlockDrain + '</span> a second' : ''}</p>`; }
+  const why = { stamina: 'not enough stamina', busy: 'he is punching', stopped: '' }[r] || (typeof x === 'string' ? x : r === 'wait' || r === 'cooldown' ? 'ready in ' + (x / SPEED).toFixed(1) + ' s' : '');
   T.innerHTML = h + (r && why ? `<small>${why}</small>` : ''); T.style.display = 'block';
 }
-// ---- the ring: two plain figures (greybox). Nothing is written on or beside them. ----
-const cv = $('ring'), g = cv.getContext('2d');
-function man(x, floor, dir, col, f, o, k, sc) {
-  const t = S.t, down = S.phase === 'count' && f.kd > 0 && f.safeT && t < f.safeT - D.kd.safe, L = (a, b, c, d, w) => { g.lineWidth = w * sc; g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); };
-  g.strokeStyle = col; g.fillStyle = col; g.lineCap = 'round';
-  if (down) { g.fillRect(x - 150 * sc * (dir > 0 ? 1 : 0), floor - 34 * sc, 150 * sc, 30 * sc); g.beginPath(); g.arc(x - dir * 170 * sc, floor - 20 * sc, 22 * sc, 0, 7); g.fill(); return; }
-  let lean = 0; if (t - f.evadeAt < 0.45) lean = -dir * 46 * sc; else if (hurt(S, f)) lean = Math.sin(t * 9) * 14 * sc - dir * 10 * sc;
-  const hipY = floor - 190 * sc, shY = floor - 330 * sc, shX = x + lean, hdY = shY - 34 * sc;
-  L(x, hipY, x - 26 * sc, floor, 16); L(x, hipY, x + 30 * sc, floor, 16); L(x, hipY, shX, shY, 34);
-  g.beginPath(); g.arc(shX + dir * 4 * sc, hdY, 27 * sc, 0, 7); g.fill();
-  const reach = gap * sc - 46 * sc, Y = h => (h === 'head' ? hdY : shY + 70 * sc);
-  let lead = [shX + dir * 52 * sc, hdY + 22 * sc], rear = [shX + dir * 30 * sc, hdY + 34 * sc];
-  if (f.block === 'head') { lead = [shX + dir * 38 * sc, hdY - 4 * sc]; rear = [shX + dir * 30 * sc, hdY + 10 * sc]; }
-  if (f.block === 'body') { lead = [shX + dir * 40 * sc, shY + 62 * sc]; rear = [shX + dir * 30 * sc, shY + 84 * sc]; }
-  if (t - an[k].jab < 0.14) lead = [shX + dir * reach, Y(an[k].jh)];
-  if (f.cast) { const pr = Math.min(1, (t - f.cast.t0) / f.cast.dur); rear = [shX - dir * 44 * sc * pr, hdY + (30 - 26 * pr) * sc]; }
-  if (t - an[k].hit < 0.2) rear = [shX + dir * reach, Y(an[k].hh)];
-  g.strokeStyle = '#e9ecf2'; for (const p of [rear, lead]) { g.strokeStyle = col; L(shX, shY + 6 * sc, p[0], p[1], 13); g.fillStyle = '#e9ecf2'; g.beginPath(); g.arc(p[0], p[1], 15 * sc, 0, 7); g.fill(); g.fillStyle = col; }
+// ---- the ring: OUR fighters (the one-man picture layers of the card fight, img/layers), each man drawn from his own run ----
+const MOVE = { cross: 'cross', bcross: 'body_cross', hook: 'lead_hook', bhook: 'body_hook', upper: 'rear_uppercut', overhand: 'overhand' }, M_PER_W = 152.429 / 480;
+let LAY = null, anim = null; fetch('img/layers/frames.json').then(r => r.json()).then(j => { LAY = j.runs; });
+function rowOf(run, i) { if (!LAY) return null; const sd = i ? 'red' : 'blue'; return (S && S.band === 0 && LAY[`${run}_r1_${sd}`]) || LAY[`${run}_${sd}`] || null; }
+function frameOf(i, now) {   // -> [row, k] for man i
+  const f = S.f[i], o = S.f[1 - i], sp = i ? 'red' : 'blue', op = i ? 'blue' : 'red', pick = (run, k) => { const r = rowOf(run, i); return r ? [r, Math.max(0, Math.min(r.files.length - 1, k))] : null; };
+  if (anim) { const r = rowOf(anim.run, i); if (r) { const k = anim.k0 + Math.floor((now - anim.t0) / (anim.ms / SPEED * 0.6)); if (k < r.files.length) return [r, k]; } }
+  if (S.phase === 'clinch') { const r = pick('blue_clinch', 99); if (r) return r; }
+  if (f.cast) { const r = rowOf(`${sp}_${MOVE[f.cast.id]}_landed`, i); if (r) { const c = r.contact > 0 ? r.contact : Math.floor(r.files.length / 2); return [r, Math.min(c - 1, Math.floor((S.t - f.cast.t0) / f.cast.dur * c))]; } }
+  if (S.t - f.evadeAt < 0.5) { const r = pick(`${sp}_ans_slip`, 3 + Math.floor((S.t - f.evadeAt) / 0.5 * 8)); if (r) return r; }
+  if (f.block) { const r = pick(`${sp}_ans_block${f.block === 'head' ? 'high' : 'low'}`, 5); if (r) return r; }
+  const r = rowOf('blue_guard_bob', i); return r ? [r, Math.floor(now / 170) % r.files.length] : null;
 }
-function draw() {
-  const w = cv.width = innerWidth, h = cv.height = innerHeight, sc = h / 945, floor = h - 262 * sc;
-  g.fillStyle = '#12151c'; g.fillRect(0, 0, w, h); g.fillStyle = '#1a1e27'; g.fillRect(0, floor, w, h - floor);
-  g.strokeStyle = '#2a303c'; g.lineWidth = 3; for (const y of [floor - 150 * sc, floor - 250 * sc, floor - 350 * sc]) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
-  if (!S) return; const tg = [150, 250, 370][S.band]; gap += (tg - gap) * 0.12;
-  const shift = (D.backRoom - S.f[0].back) * -40 * sc + (D.backRoom - S.f[1].back) * 40 * sc, cx = w / 2 + shift;
-  man(cx - gap * sc / 2, floor, 1, '#3d7be0', S.f[0], S.f[1], 0, sc); man(cx + gap * sc / 2, floor, -1, '#c8343a', S.f[1], S.f[0], 1, sc);
+// The screen is laid out for 1920 x 1080; a smaller window shrinks the whole screen instead of squeezing the fighters under the panels.
+let ZOOM = 1;
+function fit() { ZOOM = Math.min(innerWidth / 1920, innerHeight / 1080); const b = document.body.style;
+  b.width = innerWidth / ZOOM + 'px'; b.height = innerHeight / ZOOM + 'px'; b.transformOrigin = '0 0'; b.transform = `scale(${ZOOM})`; }
+addEventListener('resize', fit); fit();
+function draw(now) {
+  const h = innerHeight / ZOOM, w = innerWidth / ZOOM, size = h * 0.86, box = $('ringbox'); if (!S || !LAY) return;
+  if (anim) { const r = rowOf(anim.run, 0) || rowOf(anim.run, 1); if (!r || anim.k0 + Math.floor((now - anim.t0) / (anim.ms / SPEED * 0.6)) >= r.files.length) anim = null; }
+  // the feet stand ON the canvas: the ring picture is placed so its floor (72% down the picture) is under the feet in any window shape
+  const feet = h - 270, bgH = Math.max(h, w * 768 / 1344, feet / 0.72, 270 / 0.28), bgW = bgH * 1344 / 768, ar = $('arena').style;
+  ar.backgroundSize = `${bgW}px ${bgH}px`; ar.backgroundPosition = `${(w - bgW) / 2}px ${feet - 0.72 * bgH}px`;
+  box.style.cssText = `width:${size}px;height:${size}px;left:${w / 2 - size / 2 + 0.06 * size}px;top:${feet - size * 0.76}px`;
+  const spot = [rowOf('blue_guard_bob', 0), rowOf('blue_guard_bob', 1)], far = S.band === 2 ? 0.14 : 0; gap += (far - gap) * 0.1;
+  for (const i of [0, 1]) { const fr = frameOf(i, now), img = $('m' + i); if (!fr || !spot[i]) continue; const [r, k] = fr, src = 'img/layers/' + r.files[k];
+    if (r.files[k] && img.dataset.f !== src) { img.dataset.f = src; img.src = src; }
+    const dx = (spot[i].root[0] - r.root[0] + (i ? -gap : gap)) * M_PER_W * 100, f = S.f[i], down = S.phase === 'count' && f.safeT && S.t < f.safeT - D.kd.safe;
+    img.style.transform = `translateX(${dx.toFixed(2)}%)`; img.classList.toggle('down', !!down); if (down) img.style.transform = ''; }
 }
 function finish() {
-  const me = S.over.winner === 0; $('result').textContent = (me ? 'You win' : S.f[1].name + ' wins') + (S.over.how === 'stopped' ? ' - stopped' : ' on points') + ', judges ' + S.f[0].tally + ' - ' + S.f[1].tally + '. Pick an opponent to go again.';
+  const me = S.over.winner === 0; $('result').textContent = (me ? 'You win' : S.f[1].name + ' wins') + (S.over.how === 'stopped' ? ' - stopped' : ' on ' + S.over.how) + ', judges ' + S.f[0].card + ' - ' + S.f[1].card + ' (' + S.cards.map(c => c[0] + '-' + c[1]).join(', ') + '). Pick an opponent to go again.';
   $('menu').style.display = 'flex';
 }
 function frame(ts) {
-  const dt = Math.min(0.1, (ts - last) / 1000) * (+q.get('fast') || 1); last = ts;
+  const dt = Math.min(0.1, (ts - last) / 1000) * (+q.get('fast') || 1) * SPEED; last = ts;
   if (S && !paused && !S.over) { acc += dt; while (acc >= D.tick && !S.over) { acc -= D.tick; const inp = auto ? auto(S, 0) : Object.assign({ block: held }, once); once = {}; step(S, [inp, bot(S, 1)]); for (const e of S.ev) onEv(e); } if (S.over) finish(); }
-  draw(); hud(ts); requestAnimationFrame(frame);
+  draw(ts); hud(ts); requestAnimationFrame(frame);
 }
 if (q.get('b')) start(q.get('b')); requestAnimationFrame(frame);
 window.RT = { get S() { return S; } };

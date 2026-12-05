@@ -115,12 +115,12 @@
   "CUP598": {
    "agent": "claude-console",
    "title": "The card-rules cup: Fable, Opus, Ziva, John, Gemma play and rate each version, fix round between, target 7.5-8",
-   "status": "waiting",
+   "status": "running",
    "started": "2026-12-04T17:14+02:00",
    "eta": "round 1 in about 2 hours",
    "brief": "ops/research/TASK_CUP598.md",
    "tab": "c3 (S598)",
-   "note": "PAUSED (its STATUS.md): Claude Code stopped John and the balance lanes on low memory (RAM 88-95% beside New World). Round 1 table in: CUR 6.3/6.3/5.3/7.3 (3 players), H1A 6.0/6.0/5.0/5.0 (2). Gemma not played, Ziva absent. Fix copy C2 raises early endings 29 -> 42% (fails). OWNER S599: M32B2 and M31A dropped - on restart play CUR and H1A only. Restart when memory allows. OWNER S599 21:10, asked now or when he finishes playing: \"When I finish\" - restart when New World closes (CUR and H1A only)."
+   "note": "S599 5 Dec 02:00: New World closed -> John resumed on CUR and H1A (node proto/twohands/tools/cup598/cup.mjs mode=round r=1 vers=CUR,H1A seats=john out=ops/research/cup598/r1, log r1/john_resume.log; a background job of the S599 session - if that session is closed, run the same line again, finished bouts are skipped). Gemma (8 GB) and the balance lanes NOT restarted."
   },
   "GROUNDLOCK1": {
    "agent": "claude-console",
@@ -249,14 +249,14 @@
   },
   "RTMIX1": {
    "id": "RTMIX1",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Claude (this session, S599): seats full and memory RED, so built here",
    "started": "2026-12-05T02:30",
    "eta": "3-5 h once launched",
    "title": "The mix: a rough playable real-time fight - the fighter boxes alone, you cast the power punches, defence and stance; bots check it first",
    "brief": "ops/research/TASK_RTMIX1.md",
-   "note": "PLAYABLE: http://127.0.0.1:8797/rt.html (board button). Round 12 bars (docs/rtmix1/probe_round12.jsonl, n=360): corner 50.0, hands off 20.3 (he fights a basic fight alone: D.auto), turtle 0, evade-only 39.2, spam 2.5, reaction 35, fighters Silk 56.7 / Iron 41.7 / Ghost 49.7 (a triangle: Silk > Iron > Ghost > Silk). FAILS: stance-only 41.4 (bar < 40). Corner bias found and fixed (ties, who starts first). HUD: our holo for head / body (his ask). HE HAS NOT PLAYED IT. NEXT: his play; RTMIX1_RESULT.md + two critic briefs; version.js line after the fight4 workers land."
+   "note": "BUILT BY S599 (docs/RTMIX1_RESULT.md): playable at http://127.0.0.1:8797/rt.html v0.599.2 - real fighter pictures, 60% clock, action / answer cards left and right, ten-point card, our holo. Round 14 bars ALL PASS (hands off 16.9, stance only 25.0, fighters 52.5 / 48.3 / 40.6). HIS PLAY IS THE GATE; then two fresh critics (briefs not written)."
   }
  },
  "codex_budget": {

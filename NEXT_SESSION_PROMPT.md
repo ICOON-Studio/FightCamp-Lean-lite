@@ -18,14 +18,19 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   ops/research/TASK_PROGRESS4.md). The scale-up build waits for a step that passes + two critics at 7.
 - Earlier METHOD lines still in force: the section below.
 
-## HIS REAL-TIME IDEA -> THE MIX (S599, 5 Dec)
-He raised a real-time fight with a skill bar, stamina and cooldowns ("like project azoth does the skills or war craft"). Draft 1 went
-to five reviewers (John 4/5, Dola 6/6, Ziva 6/6, Arena 5/6 and 4/5: fails the bar). Then he asked "should we mix autobatller with mmo
-cast/controls ? or should player control fully the player . my ideas are not rules to be clear" and, offered both modes: "Only the
-mix". THE MIX = the fighter boxes alone (range, jabs, basic guard), the player casts six power punches, block / evade / feint / clinch
-and three stances. Rules: ops/research/REALTIME_FIGHT_RULES_S599.md section 8. Build brief: ops/research/TASK_RTMIX1.md (greybox page
-proto/twohands/rt.html + bots; contract OK) - launch it in the first free seat if it is not running. The card fight stays as it is
-until he has PLAYED the mix; no card-fight worker is stopped. His ideas are input, not rules. Icons: clear drawn symbols, no Ludo art.
+## THE MIX (S599, 5 Dec) - BUILT, PLAYABLE, WAITING FOR HIS PLAY
+His real-time idea ("like project azoth does the skills or war craft") failed five reviews as draft 1 (5.0 / 5.6). He then asked
+"should we mix autobatller with mmo cast/controls ? or should player control fully the player . my ideas are not rules to be clear";
+offered both: "Only the mix". Built by S599 itself: http://127.0.0.1:8797/rt.html (board button THE MIX), v0.599.2. Read
+docs/RTMIX1_RESULT.md FIRST (rules, the 14 probe rounds, rough edges). His words on the first page: "i want this lowd down , the
+cooldowns are way too fast ... replace the fighters with real models , i want the action from the player to be displayed on the left
+then the reaction and resolution the same way from the opponent side on the ride anfade away"; "like th holos instead of bars";
+"fix the stance being too strong" - all done (60% clock, img/layers fighters, cards left / right, holo, a knockdown and openings need
+the player's key). Bot bars ALL PASS at round 14. NEXT: his play and notes -> fix -> two fresh critics (DEPTH + BALANCE, bar 7; the
+briefs docs/rtmix1/CRITIC_BRIEF_A/_B.md are NOT written) -> only then talk about it replacing the card fight. No card-fight worker
+is stopped. A rules change: rt/rt_data.mjs, then `node proto/twohands/tools/rt/rt_probe.mjs probe=bars n=360` (20 s). His ideas are
+input, not rules. He asked "is there other game similar to this design" (answered from memory: MOBA auto-attack + skills, Punch-Out's
+tells, Final Fantasy XII; no boxing game known with this mix - a John research brief would settle it if he asks again).
 
 ## FIRST MESSAGE: prototype v game
 The product is the .exe (last: BUILD 5, 4 Dec 07:32). He said "i dont need the exe now": no export unless he asks. No public site
@@ -51,9 +56,9 @@ PROGRESS4 passes and two critics score 7. The scale-up plan itself: ops/research
 - GROUNDLOCK1 (worker lean-e1, worktree E:/FightCamp/wt/cascrefine1): COLLECTED BY THIS SESSION since S599 (owner "Yes, take it
   over"). Go sent 23:02 for its heads fix; it pushes branch groundlock1 and does not merge. Read its diff and stills, then merge.
   RESOLVE2 (ops/research/TASK_RESOLVE2.md) waits for it.
-- CUP598: PAUSED by its own low-memory stop (ops/research/cup598/STATUS.md). He said "When I finish" (playing New World): restart
-  it when NewWorld.exe is closed, on CUR and H1A ONLY (the two
-  dropped versions are out; the note is at the top of TASK_CUP598.md). Its fix copy C2 raises early endings 29 -> 42% (fails).
+- CUP598: New World closed 5 Dec 01:55 -> JOHN RESUMED on CUR and H1A (a background job of the S599 session, log
+  ops/research/cup598/r1/john_resume.log; if it died, run the line in live_runs.json CUP598 again - finished bouts are skipped).
+  Gemma (8 GB) and the balance lanes NOT restarted (the two dropped versions stay out). Its fix copy C2 raises early endings 29 -> 42% (fails).
 - NIGHTRED598: worktree E:/FightCamp/wt/nightred598 seeded, NOT launched (memory). Launch when memory is under 85%; keep it off
   Fight4Show / Fight4RingRuns (GROUNDLOCK1) and Fight4AnswerKick (KICKFIGHT3).
 - BRIEFED, NOT LAUNCHED: RESOLVE2 (after GROUNDLOCK1).
@@ -63,7 +68,7 @@ PROGRESS4 passes and two critics score 7. The scale-up plan itself: ops/research
 ## NEXT, IN ORDER
 1. Collect KICKFIGHT3, DEFENCE5, PROGRESS4 as their result pages appear (the Monitor: a loop on those files; agent_events.py does not
    see console tabs).
-2. NIGHTRED598 and the cup when his game is closed. 3. RESOLVE2 after GROUNDLOCK1. 5. The v2 fight stage's frame order (WALK3 "For
+0. THE MIX: his play notes first (section above). 2. NIGHTRED598 and WALK5 in the first free seats (his game is closed; the cap was full). 3. RESOLVE2 after GROUNDLOCK1. 5. The v2 fight stage's frame order (WALK3 "For
    Claude" 1: the same one-frame-late order as FREE PLAY had; a red check first, then the one line).
 6. His older asks, NOT STARTED: Q-383 "fix better holo on othe card too"; Q-386 / 388 / 389 "make your own with our art" (deck
    pictures from our rig, no Ludo credits); Q-381 "this look like ai slop , we need to use our own art and assets"; Q-374 narrator

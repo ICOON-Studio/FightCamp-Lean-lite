@@ -10,10 +10,10 @@ function fighter(kind, side) {
   return { kind, side, name: p.name, p, stance: p.home, stanceT: 0, head: D.hp.head, body: D.hp.body, stam: D.stam.max, top: D.stam.max,
     cast: null, wait: 0, cd: {}, block: null, blockSince: 0, brokenT: 0, evadeAt: -9, evadeT: 0, feintT: 0, clinchLeft: D.clinch.perRound,
     open: 0, openT: 0, hurtT: 0, recent: [], kd: 0, jabT: 1 + side * 0.4, stepT: 0.3 + side * 0.28, back: D.backRoom, backT: 0, noRefillT: 0,
-    tally: 0, pressTime: 0, n: { cast: 0, clean: 0, blocked: 0, evaded: 0, jab: 0, jabClean: 0, feint: 0, kdGiven: 0, stanceT: { press: 0, hold: 0, box: 0 } } };
+    tally: 0, card: 0, kdR: 0, pressTime: 0, n: { cast: 0, clean: 0, blocked: 0, evaded: 0, jab: 0, jabClean: 0, feint: 0, kdGiven: 0, stanceT: { press: 0, hold: 0, box: 0 } } };
 }
 export function newGame(seed, a = 'boxer', b = 'slugger') {
-  const s = { seed: seed >>> 0, t: 0, round: 1, roundT: 0, phase: 'fight', phaseT: 0, band: 1, f: [fighter(a, 0), fighter(b, 1)], ev: [], over: null };
+  const s = { seed: seed >>> 0, t: 0, round: 1, roundT: 0, phase: 'fight', phaseT: 0, band: 1, f: [fighter(a, 0), fighter(b, 1)], ev: [], over: null, cards: [] };
   for (const f of s.f) { f.jabT = 0.8 + rnd(s) * 0.8; f.stepT = 0.2 + rnd(s) * 0.5; }   // no corner starts its rhythm first
   return s;
 }
@@ -39,7 +39,7 @@ function payBlock(s, o, cost) {
   if (o.stam <= 0) { o.stam = 0; o.block = null; o.brokenT = s.t + D.block.breakOpen; ev(s, 'guardbreak', o.side); }
 }
 function knockdown(s, f, o) {
-  o.kd++; f.tally += D.tally.kd; f.n.kdGiven++;
+  o.kd++; o.kdR++; f.tally += D.tally.kd; f.n.kdGiven++;
   ev(s, 'knockdown', o.side, { n: o.kd });
   if (o.kd >= D.kd.max) { s.over = { winner: f.side, how: 'stopped' }; s.phase = 'over'; return; }
   if (o.head <= D.kd.back) o.head = D.kd.back; if (o.body <= D.kd.back) o.body = D.kd.back;
@@ -50,7 +50,7 @@ function knockdown(s, f, o) {
 }
 function afterHit(s, f, o, h, power) {
   if (s.phase !== 'fight') return;
-  if (o.head <= 0 || o.body <= 0) return knockdown(s, f, o);
+  if (o.head <= D.kd.at || o.body <= D.kd.at) return knockdown(s, f, o);   // nobody stands at zero
   if (h === 'head') {
     if (power && hurt(s, o)) return knockdown(s, f, o);
     o.recent = o.recent.filter(r => s.t - r[0] <= D.hurt.win);
@@ -62,7 +62,7 @@ function alone(s, f, o, inp) {   // nobody at the keys: his own basic fight (D.a
   if (s.t - (f.lastIn || 0) < D.auto.idle) return inp;
   const out = { stance: inp.stance }, ci = castInfo(s, o);
   if (ci && ci.known) { if (f.autoSeen !== o.cast.t0) { f.autoSeen = o.cast.t0; f.autoCover = rnd(s) < D.auto.cover; } if (f.autoCover) out.block = ci.h; }
-  else if (!ci && s.t >= (f.autoNext || D.auto.every)) { const id = f.p.fav.find(x => canCast(s, f, x) === '' && f.stam - D.punches[x].cost >= D.stam.jabReserve); if (id) { out.cast = id; f.autoNext = s.t + D.auto.every; } }
+  else if (!ci && s.t >= (f.autoNext || D.auto.every)) { const id = f.p.fav.find(x => canCast(s, f, x) === '' && f.stam - D.punches[x].cost >= D.stam.jabReserve); if (id) { out.cast = id; out.auto = true; f.autoNext = s.t + D.auto.every; } }
   return out;
 }
 function applyInput(s, f, o, inp) {
@@ -85,11 +85,12 @@ function applyInput(s, f, o, inp) {
   if (inp.cast && canCast(s, f, inp.cast) === '') {
     const p = D.punches[inp.cast]; f.stam -= p.cost; f.block = null;
     const dur = p.wind * f.p.wind * (f.stam < D.stam.tiredAt ? D.stam.tiredSlow : 1) * (hurt(s, f) ? D.hurt.slow : 1);
-    f.cast = { id: inp.cast, t0: s.t, dur }; f.n.cast++; ev(s, 'windup', f.side, { id: inp.cast, dur: +dur.toFixed(2) });
+    f.cast = { id: inp.cast, t0: s.t, dur, auto: !!inp.auto }; f.n.cast++; ev(s, 'windup', f.side, { id: inp.cast, dur: +dur.toFixed(2) });
   }
 }
 function resolve(s, f, o) {
-  const c = f.cast, p = D.punches[c.id], n = f.open; f.cast = null; f.open = 0;
+  // a punch he throws by himself (c.auto) spends no openings and cannot put a hurt man down: those need the player's key
+  const c = f.cast, p = D.punches[c.id], n = c.auto ? 0 : f.open; f.cast = null; if (!c.auto) f.open = 0;
   f.wait = s.t + D.wait; f.cd[c.id] = s.t + p.cd; f.noRefillT = s.t + D.stam.afterCast;
   let base = p.dmg * f.p.power * (1 + D.open.dmg * n) * (p.straight && s.band === 0 ? 1 - D.closeLoss : 1);
   if (!p.bands.includes(s.band)) return ev(s, 'short', f.side, { id: c.id });
@@ -104,9 +105,9 @@ function resolve(s, f, o) {
   }
   if (!o.cast && !hurt(s, o) && s.t >= o.brokenT) base *= 1 - D.block.basicPower;    // his own basic guard takes a little off
   damage(s, o, p.h, base); f.tally += D.tally.power; f.n.clean++;
-  if (p.h === 'body') { f.open = 1; f.openT = s.t; }
+  if (p.h === 'body' && !c.auto) { f.open = 1; f.openT = s.t; }
   const cut = !!o.cast && s.t < o.cast.t0 + o.cast.dur; if (cut) o.cast = null;   // two punches due on the same tick both land (no corner wins the trade)
-  ev(s, 'clean', f.side, { id: c.id, dmg: +base.toFixed(1), spent: n, cut, h: p.h }); afterHit(s, f, o, p.h, true);
+  ev(s, 'clean', f.side, { id: c.id, dmg: +base.toFixed(1), spent: n, cut, h: p.h }); afterHit(s, f, o, p.h, !c.auto);
 }
 function autoJab(s, f, o) {
   if (s.t < f.jabT || f.cast || f.stam < D.stam.jabReserve) return;
@@ -134,10 +135,13 @@ function refill(s, f) {
   f.stam = clamp(f.stam + r * D.tick, 0, f.top);
 }
 function endRound(s) {
-  const [a, b] = s.f;
-  if (s.round >= D.rounds) { const w = a.tally !== b.tally ? (a.tally > b.tally ? 0 : 1) : (a.pressTime >= b.pressTime ? 0 : 1); s.over = { winner: w, how: 'points' }; s.phase = 'over'; return; }
+  // the ten-point must: the round's better man 10, the other 9, a point off for each time he went down (the round's points are s.f[i].tally)
+  const [a, b] = s.f; let A = a.tally >= b.tally ? 10 : 9, B = b.tally >= a.tally ? 10 : 9; A = Math.max(7, A - a.kdR); B = Math.max(7, B - b.kdR);
+  s.cards.push([A, B, a.tally, b.tally]); a.card += A; b.card += B; ev(s, 'bell', -1, { round: s.round, card: [A, B] });
+  for (const x of s.f) { x.tally = 0; x.kdR = 0; }
+  if (s.round >= D.rounds) { const w = a.card !== b.card ? (a.card > b.card ? 0 : 1) : (a.pressTime >= b.pressTime ? 0 : 1); s.over = { winner: w, how: a.card === b.card ? 'a split card' : 'points' }; s.phase = 'over'; return; }
   for (const x of s.f) { x.top = Math.min(D.stam.max, x.top + D.stam.breakTop); x.stam = Math.min(x.top, x.stam + D.stam.breakStam); x.cast = null; x.block = null; x.open = 0; x.hurtT = 0; x.recent = []; x.back = D.backRoom; x.clinchLeft = D.clinch.perRound; }
-  s.band = 1; s.phase = 'break'; s.phaseT = s.t + D.breakLen; ev(s, 'bell', -1, { round: s.round });
+  s.band = 1; s.phase = 'break'; s.phaseT = s.t + D.breakLen;
 }
 export function step(s, inputs) {
   s.ev = []; if (s.over) return s; s.t += D.tick;

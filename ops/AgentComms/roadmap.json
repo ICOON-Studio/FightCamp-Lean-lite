@@ -5,12 +5,12 @@
  "now": {
   "id": "S599",
   "owner": "claude",
-  "updated": "2026-12-04",
-  "summary": "S599: the whole plan on one page (his ask) with the fighter scale-up as designed and measured; bust at 31 and match the last card DROPPED on his word; overhand round 2 merged (20 of 20 pass); walk rounds 2B and 3 merged (feet pass every ruler bar, critics 6-8, bar 7) and round 4 running; critics collected (defence 6/7, RESOLVE1 4-6); cup round 1: the current fight 6.3 / 6.3 / 5.3 / 7.3, depth is the weak axis.",
+  "updated": "2026-12-05",
+  "summary": "S599: the plan order approved; walk rounds merged; five reviews failed the real-time draft (5.0 / 5.6); on his \"Only the mix\" THE MIX was built and is playable (rt.html v0.599.2: he boxes alone, the player casts; real fighter pictures, 60% clock, action cards left / right, ten-point card, holo). Bot bars all pass at round 14.",
   "last_working_commit": "92c4cf428",
   "verified_playable": "Builds/FightCamp.exe (pck route): fight4_screen_test from the shipped pack failures=0, 23 exchanges, 3 rounds. fight4.html v0.596.2: fight4_check 122, page ring test 79 checks 0 errors.",
-  "incomplete_blocked": "Running (S599 tabs): KICKFIGHT3 c3, PROGRESS3 c5, WALK4 c8; GROUNDLOCK1 (S596 session). CUP598 paused on low memory. NIGHTRED598 seeded, not launched (memory). DEFENCE5 and RESOLVE2 briefed, not launched.",
-  "next_action": "DECISION (his S599 \"go with your plan\"): step 1 LOCK THE BOXING FIGHT - restart the cup on CUR and H1A when memory allows (his word still needed for the restart), DEFENCE5, RESOLVE2; step 2 the scale-up build after PROGRESS4 (PROGRESS3 failed: a stat step on one card is a dead lever) + critics. Pivot, specials, kick extras and ground are PARKED. Collect WALK4, KICKFIGHT3, DEFENCE5; launch PROGRESS4 in the first free seat as they land; NIGHTRED598 when memory is under 85%.",
+  "incomplete_blocked": "Running: KICKFIGHT3 c3, DEFENCE5 c9, PROGRESS4 c10, GROUNDLOCK1 (lean-e1), the cup (John). Not started: NIGHTRED598, WALK5 (cap of 3 workers, memory 87-93%). RTMIX1 critic briefs not written (his play first).",
+  "next_action": "DECISION: THE MIX WAITS FOR HIS PLAY (http://127.0.0.1:8797/rt.html). On his notes: fix them, then write the two critic briefs (DEPTH + BALANCE, bar 7) and run them. Beside it, unchanged: collect KICKFIGHT3 (tab c3), DEFENCE5 (c9), PROGRESS4 (c10), GROUNDLOCK1 (branch groundlock1; merge, film, then RESOLVE2); NIGHTRED598 and WALK5 in the first free seats; the cup (John resumed on CUR and H1A; Gemma when memory allows). The card fight stays as it is until he says the mix replaces it.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
    "His OK on the overhand round 2 sheet",
@@ -5606,7 +5606,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-04 22:41 board_sync",
+  "updated": "2026-12-05 01:41 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5966,6 +5966,12 @@
     "started": "2026-12-04T22:25+02:00",
     "run": "WALK5",
     "state": "waiting"
+   },
+   {
+    "title": "The mix: a rough playable real-time fight - the fighter boxes alone, you cast the power punches, defence and stance; bots check it first",
+    "who": "Claude (this session, S599): seats full and memory RED, so built here",
+    "started": "2026-12-05T02:30",
+    "run": "RTMIX1"
    }
   ],
   "next": [
@@ -7047,6 +7053,10 @@
     {
      "text": "Walk round 4 in FREE PLAY",
      "who": "claude"
+    },
+    {
+     "text": "The mix: real-time fight playable",
+     "who": "claude"
     }
    ],
    "now": [
@@ -7190,6 +7200,10 @@
     },
     {
      "text": "RTMIX1: real-time mix, playable",
+     "who": "claude"
+    },
+    {
+     "text": "The mix: his play, then critics",
      "who": "claude"
     }
    ],

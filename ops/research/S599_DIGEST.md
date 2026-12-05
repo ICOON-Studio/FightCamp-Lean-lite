@@ -32,3 +32,11 @@
 RAM 85-94% all evening with New World open; watchdog RED three times. E: 31 -> 20.7 GB free. About 7 GB of finished workers' scratch
 in E:/FightCamp/wt_tmp (SHARPMEN1, NARRATE2-6, DECKS1-5, THINKLIFE5, HUDC1/2/5, EXCHFLOW1/2) waits for his yes; keep OVERHAND1/2,
 WALK2B, WALK3, groundlock1, video_critic.
+
+## Late S599 (4-5 Dec): the real-time idea -> the mix
+- Draft 1 of a real-time skill-bar fight: five reviews (John 4/5, Dola 6/6, Ziva 6/6, Arena 5/6 and 4/5). Fails: reflex pace, the
+  wind-up bar gave the answer away, a stamina spiral.
+- His "Only the mix": the fighter boxes alone, the player casts. Built in the session (seats full): rules + bots + probe + page,
+  docs/RTMIX1_RESULT.md. 14 probe rounds; a corner bias found and fixed; all bars pass. Page v0.599.2 after his notes (slower,
+  real fighter pictures, action cards left / right, holo) and a reviewer's eight points.
+- His play is the gate. Still running at the end: KICKFIGHT3, DEFENCE5, PROGRESS4, GROUNDLOCK1, the cup (John).

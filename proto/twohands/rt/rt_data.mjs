@@ -26,10 +26,10 @@ export const D = {
   clinch: { perRound: 2, stam: 10, pause: 2 },
   open: { max: 3, fade: 5, dmg: 0.10, pierce: 0.15 },
   hurt: { dmg: 26, win: 3, dur: 3, slow: 1.2 },
-  kd: { count: 4, max: 3, back: 70, safe: 4 },
+  kd: { count: 4, max: 3, back: 70, safe: 4, at: 6 },
   // left alone (no key for `idle` seconds) he fights a basic fight by himself: covers up late against some big punches, throws his
   // favourite now and then. Worse than a player, not helpless.
-  auto: { idle: 3, cover: 0.72, every: 4.8 },
+  auto: { idle: 3, cover: 0.8, every: 4 },
   tally: { power: 3, late: 1, evade: 0, jab: 0, kd: 6 },
 };
 // Three opponents: never two identical fighters (numbers, home stance and habits all differ).
