@@ -163,3 +163,15 @@
   tool-test file reads as outside because the brief gave it in prose), the 20 tool tests pass, the plain check prints the same
   defects=0 on the branch and on main, and from main on walk7 it prints a verdict with no crash.
 - Seat -> RESOLVE2 (ops/research/TASK_RESOLVE2.md, 08:20; the resolve1 worktree reused). Seats: LOCK1A, WALK8, RESOLVE2.
+
+## Stage 14 (11:10, his words on the mix page: "there is so much sliding")
+- Filmed rt.html off-screen (playwright, one seed, a shot every 0.15 s) and read rt_ui.js + img/layers/frames.json: a change of
+  range pushed frozen pictures 14 cm, mid and long shared one set, jumps to 35 cm, the step pictures were never played.
+- Built v0.600.5 (2808d91db): own spot per man, the set for the distance, step runs, punches end on the spot. Five tries; the
+  takes themselves walk to each punch's distance (drawn for the card fight), so it is better on frozen slides, not good.
+- METHOD + scope: ops/research/RTVIEW_SCOPE_S600.md (follows FIGHTPLAYER2_SCOPE_S510 section 0). His call asked on the board.
+- Q-S294-395 answered OK: CARDFACE6 build cleared. RESOLVE2 landed (collect next).
+
+## Stage 15 (his answer: "Park it")
+- The real-time fight (the mix) is parked on his word. Q-S294-398 closed with it; Q-S294-396 closed by Claude as moot (reopens with the mix).
+- Handover + roadmap METHOD rewritten: no work on proto/twohands/rt*; way A of RTVIEW_SCOPE_S600 if he reopens it.

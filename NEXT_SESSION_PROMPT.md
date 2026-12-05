@@ -9,17 +9,14 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   EL_C) and went to him as THREE POSES first: **Q-S294-393 is open**. No overhand run is rendered, installed or filmed before his
   "Right shape". A pose sheet of an arm shape carries a FRONT view (the ring camera looks at the puncher's side: an elbow going out
   points at the camera) - ops/Tools/cascadeur/overhand3/front.py.
-- THE MIX (S600, five rounds): THE MIX'S READ IS A STRUCTURE PROBLEM, NOT A NUMBER. **v0.600.4 IS LIVE**: all 26 project bars
-  (`node proto/twohands/tools/rt/rt_probe.mjs probe=bars bars=3 n=360`) AND the line search (`probe=grid`: best fixed line 43.1%,
-  was 83.3; bar 58) - a build passes only with BOTH (twice my own bars passed a build a critic broke in ten minutes). What the
-  night changed for a player: an early block at the right height stops 75% and he scores nothing; a fooled feint opens him; the
-  clinch costs 6 and only smothers a punch already showing; the opponent clinches and feints smart; a wrong guess costs the 1 s
-  lock only. RTMIX4 and RTMIX5 FAILED their full bar sets (docs/RTMIX4_RESULT.md, docs/RTMIX5_RESULT.md): no number makes a read
-  pay on a slope (guess right 50 / 70 / 90% = 50.8 / 59.7 / 93.3; the cliff is in the late block; a card margin only added
-  draws; scoring by damage makes the slope and breaks the bars), holds the range (always Press 79, Box 31) or gives habits that
-  do not cost their owner. NO NEW NUMBERS ROUND ON THE MIX. Next = one of three structural choices in
-  ops/research/RTMIX6_SCOPE_S600.md (score by damage and rebuild the bars; a range tool; habits as a bend, shown), ONLY after his
-  play notes on v0.600.4 and his answer to Q-396 (new keys and panels are his call).
+- THE REAL-TIME FIGHT (THE MIX) IS PARKED BY HIM (S600, asked "Should I run the 3-day test inside the game, or park the real-time
+  fight?": "Park it"; before it, on rt.html: "why the fight looks so bad, there is so much sliding", "what am i missing here, i see
+  other people on youtube they make games with claude and 3-4 days and they are much better"). The card fight is the game's fight; the
+  approved order stands. NO worker, probe, critic or page round on proto/twohands/rt* until he reopens it. If he does: way A of
+  ops/research/RTVIEW_SCOPE_S600.md (ready-made clips played whole in the .exe, one distance), never the card-fight pictures (8-11 a
+  move, each punch walks the man to its own distance and back); rules state = v0.600.4 numbers + ops/research/RTMIX6_SCOPE_S600.md
+  (RTMIX4 / RTMIX5 failed their bars: a structure problem, not a number). rt.html (v0.600.5 feet) and rt_old.html stay up as they are.
+  LESSON: film anything that moves off-screen and go through the frames BEFORE asking him to look (memory, S600).
 - DEFENCE / THE READ (S600, DEFENCE5 landed): THE RULES PAY A READ, THE OPPONENT GIVES NOTHING TO READ. Seeing the hidden cards beats
   the hedge 71.0 (hidRead 2: a candidate, NOT ON); reading the panel 50.2. No more panel rounds, no more COVER prices (wear cut).
   Next = DEFENCE6: the house fighters get habits a person can learn (ops/research/DEFENCE_SCOPE_S600.md), AFTER LOCK1A.
@@ -52,16 +49,12 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   install, TESTS="fight4_overhand_runs_test", film on the fixed side camera, web first then the .exe. "Still wrong" -> the elbow
   ABOVE the glove at contact (a hump seen from the side), poses again. My own read: no raised hand any more, but from the side it
   sits close to a leaning cross.
-- Q-S294-396 "Mix critic's 10/10 screen: jab, counter, switch-feint and circle keys, a his-habits panel. Build toward it?"
-  (docs/rtmix1/critic_a_10.png; Yes, toward this / Habits panel first / I play first).
 - His play of THE MIX v0.600.4 (S600: blocks pay for a read, the feint works, the clinch has a price and the opponent clinches too; http://127.0.0.1:8797/rt.html, board button THE MIX): combos in, screen fits any window. His first
   play: "cant see anything", "and they fly", "why all punches go to cooldown , how you do ccombos ?" - all three fixed in .5.
 - Q-S294-397 "New walk beside the old one (13 s film, side camera). Is the new one better?" (Yes, keep it / No, old one back /
   Both still wrong). "No" = revert 039e20f9c's FreeKeys take names to st_*_d / st_wait_d and stop WALK8; "Both" = his marks first.
 - Q-S294-394 "Boots stay on the floor when a punch lands (before / after films on the review page) - OK?".
-- Q-S294-395 "Holo on every card: small faces get it, defence shows the covered part in blue - OK?" (docs/cardface6/sheet.png,
-  docs/CARDFACE6_RESULT.md; mock-up page proto/twohands/cardface6.html). OK -> build the web half, then the .exe (the result page
-  lists the files); the brief ops/research/TASK_CARDFACE6.md steps 1-3 are DONE by S600.
+- Q-S294-395 ANSWERED "OK" (holo on every card): CARDFACE6's build (step 4 of ops/research/TASK_CARDFACE6.md) is cleared; next free fight-screen seat.
 - VOICE2 money call (Google credits). He said "i dont need the exe now": no export unless he asks. No public site push without his
   word.
 
@@ -84,8 +77,10 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
 - CHECKWF1: LANDED 08:16, DONE and MERGED (9288b1af8): `python ops/Tools/check_workflow.py branch <name|origin/name|sha> <TASK>
   [--no-tests]` works here again (exit 0 MERGEABLE, 1 NOT, 2 the gate crashed). It reads OWNED FILES + Contract OWNS only: files a
   brief gives in prose ("their tests") print as outside - write them into OWNS. A branch stacked on an unmerged one lists that one's files.
-- RESOLVE2: LAUNCHED 08:20, S600 terminal tab (worktree E:/FightCamp/wt/resolve1 reused, branch resolve2 off main; the ONLY worker
-  on the fight screen; does not merge). Collect docs/RESOLVE2_RESULT.md there: open the stills, run the gate, merge.
+- RESOLVE2: LANDED 09:06 DONE, branch resolve2 pushed (9c55acf96), tab closed, NOT MERGED: result page + two stills read by S600 (fine);
+  the gate and its checks wait for a GREEN PC (RED on memory at 09:31: his ArcheAge + workers). On GREEN: check_workflow.py `branch
+  origin/resolve2 RESOLVE2`, fight4_resolve_why + fight4_resolve on the merged tree, merge, then its critic brief
+  (docs/resolve2/critic_brief.md, not run). After the merge CARDFACE6's build may take the fight-screen seat.
 - PROGRESS4: LANDED and collected (522377b6d; see the PROGRESSION line above) -> PROGRESS5 briefed.
 - WALK5: LANDED, FAILED on its critics, not merged (see WALKING above); its before / after film is on the review page.
 - WALK6 / WALK7: LANDED and MERGED together (see WALKING above). Tabs closed.
@@ -109,11 +104,8 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   Launch line (from E:/FightCamp/Lean, a terminal tab): `powershell -NoProfile -ExecutionPolicy Bypass -File ops\Tools\claude_cm.ps1
   --model claude-opus-5-5 --permission-mode auto "<prompt naming the TASK file and its worktree>"`; watchdog first; live_runs.json.
 
-## THE MIX (S599) - BUILT, PLAYABLE
-Read docs/RTMIX1_RESULT.md first. He chose "Only the mix" (the fighter boxes alone, the player casts skills; "my ideas are not
-rules"). Bot bars all pass at round 15. NEXT: his play notes -> fix -> both critics (DEPTH + BALANCE only, bar 7) -> only then talk
-about it replacing the card fight. No card-fight worker is stopped. A rules change: proto/twohands/rt/rt_data.mjs, then
-`node proto/twohands/tools/rt/rt_probe.mjs probe=bars n=360` (20 s).
+## THE MIX (S599) - PARKED S600 (see METHOD)
+Result pages if it is reopened: docs/RTMIX1_RESULT.md ... docs/RTMIX5_RESULT.md.
 
 ## THE WHOLE PLAN (approved S599: "go with your plan", Q-391 "Yes, that order")
 ops/research/PUNCHERS_CHANCE_PLAN_S599.md: lock the boxing fight (cup -> LOCK1A -> cup again, stop at 7.5-8 or three rounds) -> the

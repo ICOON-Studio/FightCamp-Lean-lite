@@ -9,7 +9,7 @@ const DEF = [{ id: 'bh', key: 'Q', name: 'Block high' }, { id: 'bl', key: 'E', n
   { id: 'ft', key: 'F', name: 'Feint', cost: D.feint.cost }, { id: 'cl', key: 'C', name: 'Clinch', cost: D.clinch.cost }];
 const STA = [{ id: 'press', key: 'Z', name: 'Press' }, { id: 'hold', key: 'X', name: 'Hold' }, { id: 'box', key: 'V', name: 'Box' }];
 const ABOUT = { boxer: 'Stays long. Quick straight punches.', slugger: 'Walks you down. Overhand and hooks, slow hands.', counter: 'Holds the middle. Cross and hooks.' };
-let S = null, bot = null, auto = null, paused = false, acc = 0, last = 0, once = {}, held = null, hover = null, gap = 0, callT = 0, queue = null;   // queue: a punch key pressed a moment early (during his own wind-up) is kept for 1.2 s, so a combo can be typed ahead
+let S = null, bot = null, auto = null, paused = false, acc = 0, last = 0, once = {}, held = null, hover = null, callT = 0, queue = null;   // queue: a punch key pressed a moment early (during his own wind-up) is kept for 1.2 s, so a combo can be typed ahead
 const SPEED = +q.get('speed') || 0.6;   // the pace: the whole fight runs at 60% of the rules' clock (owner S599: "i want this lowd down")
 const fl = [{ h: '', t: 0 }, { h: '', t: 0 }], hkey = ['', ''];   // a fresh hit flashes that part of the holo
 const lvl = v => (v > 0.66 ? '' : v > 0.33 ? 'amber' : 'red');
@@ -57,7 +57,7 @@ addEventListener('keyup', e => { const k = e.key.toLowerCase(); if (KEYS[k]) pre
 function start(b) {
   const a = q.get('a') || (b === 'boxer' ? 'counter' : 'boxer');
   S = newGame(+(q.get('seed') || (Date.now() % 100000)), a, b); bot = makeBot('reader', { seed: S.seed + 1, ...PAGE });
-  auto = q.get('auto') ? makeBot('reader', { seed: S.seed + 2 }) : null; paused = false; acc = 0; once = {}; held = null; anim = null; ex[0] = ex[1] = null; $('actL').innerHTML = $('actR').innerHTML = ''; $('menu').style.display = 'none';
+  auto = q.get('auto') ? makeBot('reader', { seed: S.seed + 2 }) : null; paused = false; acc = 0; once = {}; held = null; anim = null; stepA = null; pos = null; ex[0] = ex[1] = null; $('actL').innerHTML = $('actR').innerHTML = ''; $('menu').style.display = 'none';
   $('n0').textContent = S.f[0].name; $('n1').textContent = S.f[1].name; $('s1').textContent = ABOUT[b].toUpperCase();
 }
 // ---- the exchange cards: your action on the LEFT, his on the RIGHT; the other man's answer and the result on his own side; they fade ----
@@ -73,12 +73,12 @@ function fade(d) { if (!d || d.fading) return; d.fading = 1; setTimeout(() => d.
 function answer(att) { const x = ex[att]; if (!x.r) x.r = card(1 - att, 'none', 'No answer', att === 0 ? 'HIS ANSWER' : 'YOUR ANSWER', true); return x.r; }
 function close(att) { const x = ex[att]; if (x) { fade(x.a); fade(x.r); ex[att] = null; } }
 function call(t) { $('call').textContent = t; callT = performance.now() + 2200; }
-function play(att, id, out) { const m = MOVE[id]; let run = `${att ? 'red' : 'blue'}_${m}_${out}`; if (!rowOf(run, 0)) run = `${att ? 'red' : 'blue'}_${m}_${out === 'short' ? 'missed' : 'landed'}`; const r = rowOf(run, att); if (r) anim = { run, k0: r.contact > 0 ? r.contact : Math.floor(r.files.length / 2), t0: performance.now(), ms: 95 }; }
+function play(att, id, out) { const m = MOVE[id], b = lastB[att] ?? near(); let run = `${att ? 'red' : 'blue'}_${m}_${out}`; if (!rowOf(run, 0, b)) run = `${att ? 'red' : 'blue'}_${m}_${out === 'short' ? 'missed' : 'landed'}`; const r = rowOf(run, att, b); if (r) anim = { run, b, k0: r.contact > 0 ? r.contact : Math.floor(r.files.length / 2), t0: performance.now(), ms: 95 }; }
 function onEv(e) {
   const p = e.id ? D.punches[e.id] : null, nm = p ? p.name : '';
   if (e.type === 'jab' || e.type === 'clean') fl[1 - e.who] = { h: e.h, t: performance.now() }; else if (e.type === 'blocked') fl[e.who] = { h: p.h, t: performance.now() };
   if (e.type === 'windup') { close(e.who); ex[e.who] = { a: card(e.who, e.who === 0 ? e.id : '?', e.who === 0 ? nm + ' - ' + p.h.toUpperCase() : 'PUNCH COMING', e.k > 1 ? 'COMBO  ' + e.k + ' OF ' + D.combo.max : e.who === 0 ? 'YOU THROW' : 'HE THROWS'), k: e.k, r: null }; }
-  else if (e.type === 'jab') { if (!anim && !S.f[0].cast && !S.f[1].cast) { const run = `${e.who ? 'red' : 'blue'}_${e.h === 'body' ? 'body_jab' : 'jab'}_${e.clean ? 'landed' : 'blocked'}`; if (rowOf(run, 0)) anim = { run, k0: 0, t0: performance.now(), ms: 70, jab: 1 }; } }
+  else if (e.type === 'jab') { if (!anim && !stepA && !S.f[0].cast && !S.f[1].cast) { const run = `${e.who ? 'red' : 'blue'}_${e.h === 'body' ? 'body_jab' : 'jab'}_${e.clean ? 'landed' : 'blocked'}`; if (rowOf(run, 0)) anim = { run, b: near(), k0: 0, t0: performance.now(), ms: 70, jab: 1 }; } }
   else if (e.type === 'clean' && ex[e.who]) { const r = answer(e.who); setC(r, 'none', r.kind ? 'Wrong ' + r.kind : 'No answer'); res(r, '-' + Math.round(e.dmg), 'd'); if (e.cut && ex[1 - e.who]) { res(ex[1 - e.who].a, 'stopped', 'x'); close(1 - e.who); } play(e.who, e.id, 'landed'); close(e.who); }
   else if (e.type === 'blocked' && ex[1 - e.who]) { const r = answer(1 - e.who); setC(r, p.h === 'head' ? 'bh' : 'bl', e.late ? 'Late block  -' + D.block.offLate * 100 + '%' : 'CLEAN BLOCK  -' + D.block.off * 100 + '%'); res(r, '-' + Math.round(e.dmg), 'd'); play(1 - e.who, e.id, 'blocked'); close(1 - e.who); }
   else if (e.type === 'evaded' && ex[1 - e.who]) { const r = answer(1 - e.who); setC(r, 'ev', 'Evaded'); res(r, '+1 opening', 'o'); play(1 - e.who, e.id, e.id === 'cross' ? 'slipped' : e.id === 'hook' || e.id === 'overhand' ? 'rolled' : 'missed'); close(1 - e.who); }
@@ -150,17 +150,40 @@ function tip() {
   T.innerHTML = h + (r && why ? `<small>${why}</small>` : ''); T.style.display = 'block';
 }
 // ---- the ring: OUR fighters (the one-man picture layers of the card fight, img/layers), each man drawn from his own run ----
-const MOVE = { cross: 'cross', bcross: 'body_cross', hook: 'lead_hook', bhook: 'body_hook', upper: 'rear_uppercut', overhand: 'overhand' }, M_PER_W = 152.429 / 480;
-let LAY = null, anim = null; fetch('img/layers/frames.json').then(r => r.json()).then(j => { LAY = j.runs; });
-function rowOf(run, i) { if (!LAY) return null; const sd = i ? 'red' : 'blue'; return (S && S.band === 0 && LAY[`${run}_r1_${sd}`]) || LAY[`${run}_${sd}`] || null; }
-function frameOf(i, now) {   // -> [row, k] for man i
-  const f = S.f[i], o = S.f[1 - i], sp = i ? 'red' : 'blue', op = i ? 'blue' : 'red', pick = (run, k) => { const r = rowOf(run, i); return r ? [r, Math.max(0, Math.min(r.files.length - 1, k))] : null; };
-  if (anim) { const r = rowOf(anim.run, i); if (r) { const k = anim.k0 + Math.floor((now - anim.t0) / (anim.ms / SPEED * 0.6)); if (k < r.files.length) return [r, k]; } }
-  if (S.phase === 'clinch') { const r = pick('blue_clinch', 99); if (r) return r; }
-  if (f.cast) { const r = rowOf(`${sp}_${MOVE[f.cast.id]}_landed`, i); if (r) { const c = r.contact > 0 ? r.contact : Math.floor(r.files.length / 2); return [r, Math.min(c - 1, Math.floor((S.t - f.cast.t0) / f.cast.dur * c))]; } }
+// A MAN CHANGES PLACE ONLY WHILE HIS LEGS ARE SHOWN MOVING (S600, owner on v0.600.4: "there is so much sliding"). Each man has his own spot on the canvas
+// (pos[i].x, metres). Every run of pictures is pinned to the spot by its first picture and is taken from the set drawn for the distance the men stand at (close _r1,
+// mid _r2, long plain), so a punch reaches as it was drawn. A punch or a hit ends back on the spot (what the take leaves over is taken out across its last pictures,
+// while the feet move). The spot itself moves ONLY in a step-in / back-off run and in the clinch: when the men stand at the wrong distance for the range and nobody is
+// punching, ONE free man steps (the one whose step keeps the pair mid-ring). A punch called off is played backwards to the guard.
+const MOVE = { cross: 'cross', bcross: 'body_cross', hook: 'lead_hook', bhook: 'body_hook', upper: 'rear_uppercut', overhand: 'overhand' }, M_PER_W = 152.429 / 480, CENTRE = 0.185, RNG = ['_r1', '_r2', ''];
+let LAY = null, anim = null, stepA = null, pos = null, clT = 0, clS = 1; const CB = new WeakMap(), lastB = [null, null]; fetch('img/layers/frames.json').then(r => r.json()).then(j => { LAY = j.runs; });
+function rowAt(run, i, b) { if (!LAY) return null; const sd = i ? 'red' : 'blue'; for (let k = b; k < 3; k++) { const r = LAY[`${run}${RNG[k]}_${sd}`]; if (r) return r; } return null; }
+const nominal = b => { const a = rowAt('blue_guard_bob', 0, b), c = rowAt('blue_guard_bob', 1, b); return a && c ? a.root[0] - c.root[0] : [0.67, 0.88, 1.21][b]; };
+function near() { if (!pos) return S ? S.band : 1; const d = pos[0].x - pos[1].x; let b = 0; for (const k of [1, 2]) if (Math.abs(d - nominal(k)) < Math.abs(d - nominal(b))) b = k; return b; }
+function rowOf(run, i, b) { return rowAt(run, i, b ?? near()); }
+const castB = (c, i) => { if (!CB.has(c)) CB.set(c, near()); return (lastB[i] = CB.get(c)); }, fms = ms => ms / SPEED * 0.6, hitAt = r => (r.contact > 0 ? r.contact : Math.floor(r.files.length / 2));
+// where picture k of a run shows the man, from his spot. kind 0 in place, 1 a step (stride s), 2 a punch / a hit (ends on the spot), 3 the clinch (stride s)
+function offOf(r, k, kind, s) { const d = r.root[k] - r.root[0], n = r.root.length - 1, c = hitAt(r);
+  return kind === 2 ? d - (r.root[n] - r.root[0]) * Math.max(0, Math.min(1, (k - c) / Math.max(1, n - c))) : kind ? s * d : d; }
+function frameOf(i, now) {   // -> [row, k, kind, stride, isCast] for man i
+  const f = S.f[i], sp = i ? 'red' : 'blue', pick = (run, k) => { const r = rowOf(run, i); return r ? [r, Math.max(0, Math.min(r.files.length - 1, k)), 0] : null; };
+  if (anim) { const r = rowOf(anim.run, i, anim.b); if (r) { const k = anim.k0 + Math.max(0, Math.floor((now - anim.t0) / fms(anim.ms))); if (k < r.files.length) return [r, k, 2]; } }
+  if (S.phase === 'clinch') { const r = rowAt('blue_clinch', i, 2); if (r) return [r, Math.max(0, Math.min(r.files.length - 1, Math.floor((now - clT) / fms(80)))), 3, clS]; }
+  if (stepA && stepA.i === i) { const k = Math.floor((now - stepA.t0) / fms(stepA.ms)); if (k < stepA.row.files.length) return [stepA.row, k, 1, stepA.s]; }
+  if (f.cast) { const r = rowOf(`${sp}_${MOVE[f.cast.id]}_landed`, i, castB(f.cast, i)); if (r) { const c = hitAt(r); return [r, Math.max(0, Math.min(c - 1, Math.floor((S.t - f.cast.t0) / f.cast.dur * c))), 2, 1, 1]; } }
   if (S.t - f.evadeAt < 0.5) { const r = pick(`${sp}_ans_slip`, 3 + Math.floor((S.t - f.evadeAt) / 0.5 * 8)); if (r) return r; }
   if (f.block) { const r = pick(`${sp}_ans_block${f.block === 'head' ? 'high' : 'low'}`, 5); if (r) return r; }
-  const r = rowOf('blue_guard_bob', i); return r ? [r, Math.floor(now / 170) % r.files.length] : null;
+  const r = rowOf('blue_guard_bob', i); return r ? [r, Math.floor(now / 170) % r.files.length, 0] : null;
+}
+function wantStep(now) {   // the wrong distance for the range: a free man steps - between punches, or early in the other man's wind-up (his punch is then re-drawn for the new distance)
+  if (anim || stepA || !(S.phase === 'fight' || S.phase === 'break') || pos[0].rw || pos[1].rw) return;
+  const err = pos[0].x - pos[1].x - nominal(S.band), mid = (pos[0].x + pos[1].x) / 2, early = c => !c || (S.t - c.t0 + 0.64 * SPEED) / c.dur < 0.7;   // the step is over while his punch is still two pictures from landing if (Math.abs(err) < 0.08) return;
+  const busy = i => S.f[i].cast || S.f[i].block || S.t - S.f[i].evadeAt < 0.5 || !early(S.f[1 - i].cast), after = i => Math.abs(mid + (i ? err : -err) / 2 - CENTRE);
+  let i = after(0) <= after(1) ? 0 : 1; if (busy(i) || (after(i) > 0.45 && after(i) > Math.abs(mid - CENTRE))) i = 1 - i; if (busy(i) || (after(i) > 0.45 && after(i) > Math.abs(mid - CENTRE))) return;
+  const sp = i ? 'red' : 'blue', need = i ? err : -err; let best = null;
+  for (const n of err > 0 ? ['step_in', 'step_in_r2', 'step_in_r1'] : ['back_off', 'back_off_r2', 'back_off_r3']) { const row = LAY[`${sp}_${n}_${sp}`]; if (!row) continue;
+    const s = need / (row.root[row.root.length - 1] - row.root[0]); if (s > 0 && (!best || Math.abs(Math.log(s)) < Math.abs(Math.log(best.s)))) best = { i, row, s }; }
+  if (best) stepA = { ...best, s: Math.max(0.45, Math.min(1.7, best.s)), t0: now, ms: 80 };
 }
 // The screen is laid out for 1920 x 1080; a smaller window shrinks the whole screen instead of squeezing the fighters under the panels.
 let ZOOM = 1;
@@ -169,16 +192,28 @@ function fit() { ZOOM = Math.min(innerWidth / 1920, innerHeight / 1080); const b
 addEventListener('resize', fit); fit();
 function draw(now) {
   const h = innerHeight / ZOOM, w = innerWidth / ZOOM, size = h * 0.86, box = $('ringbox'); if (!S || !LAY) return;
-  if (anim) { const r = rowOf(anim.run, 0) || rowOf(anim.run, 1); if (!r || anim.k0 + Math.floor((now - anim.t0) / (anim.ms / SPEED * 0.6)) >= r.files.length) anim = null; }
+  if (!pos) { const d = nominal(S.band); pos = [0, 1].map(i => ({ x: CENTRE + (i ? -d : d) / 2, row: null, k: 0, kind: 0, s: 1, cast: 0, rw: null, fix: null })); }
+  if (S.phase === 'clinch' && !pos.cl) { clT = now; const a = rowAt('blue_clinch', 0, 2), c = rowAt('blue_clinch', 1, 2), n = a ? a.root.length - 1 : 0, end = a && c ? a.root[n] - c.root[n] : 0, d0 = a && c ? a.root[0] - c.root[0] : 1;
+    clS = Math.max(0, Math.min(1.5, (pos[0].x - pos[1].x - end) / Math.max(0.05, d0 - end))); stepA = null; } pos.cl = S.phase === 'clinch';
+  if (anim) { const r = rowOf(anim.run, 0, anim.b) || rowOf(anim.run, 1, anim.b); if (!r || anim.k0 + Math.floor((now - anim.t0) / fms(anim.ms)) >= r.files.length) anim = null; }
+  if (stepA && (anim || Math.floor((now - stepA.t0) / fms(stepA.ms)) >= stepA.row.files.length)) { pos.relatch = !anim; stepA = null; }
+  wantStep(now);
   // the feet stand ON the canvas: the ring picture is placed so its floor (72% down the picture) is under the feet in any window shape
   const feet = h - 270, bgH = Math.max(h, w * 768 / 1344, feet / 0.72, 270 / 0.28), bgW = bgH * 1344 / 768, ar = $('arena').style;
   ar.backgroundSize = `${bgW}px ${bgH}px`; ar.backgroundPosition = `${(w - bgW) / 2}px ${feet - 0.72 * bgH}px`;
   box.style.cssText = `width:${size}px;height:${size}px;left:${w / 2 - size / 2 + 0.06 * size}px;top:${feet - size * 0.76}px`;
-  const spot = [rowOf('blue_guard_bob', 0), rowOf('blue_guard_bob', 1)], far = S.band === 2 ? 0.14 : 0; gap += (far - gap) * 0.1;
-  for (const i of [0, 1]) { const fr = frameOf(i, now), img = $('m' + i); if (!fr || !spot[i]) continue; const [r, k] = fr, src = 'img/layers/' + r.files[k];
+  for (const i of [0, 1]) { let fr = frameOf(i, now); const img = $('m' + i), p = pos[i]; if (!fr) continue;
+    if (fr[0] !== p.row && p.cast && p.k > 0 && !fr[2] && !p.rw) p.rw = { row: p.row, k: p.k, t0: now };   // a punch called off: back to the guard through its own pictures
+    if (p.rw) { const k = p.rw.k - 1 - Math.floor((now - p.rw.t0) / fms(70)); if (fr[2] || k < 0) p.rw = null; else fr = [p.rw.row, k, 2, 1, 1]; }
+    const [r, k, kind, s = 1, cast = 0] = fr, src = 'img/layers/' + r.files[k];
     if (r.files[k] && img.dataset.f !== src) { img.dataset.f = src; img.src = src; }
-    const dx = (spot[i].root[0] - r.root[0] + (i ? -gap : gap)) * M_PER_W * 100, f = S.f[i], down = S.phase === 'count' && f.safeT && S.t < f.safeT - D.kd.safe;
+    if (r !== p.row) { if (p.row && (p.kind === 1 || p.kind === 3)) p.x += offOf(p.row, p.k, p.kind, p.s); p.row = r; p.kind = kind; p.s = s; p.cast = cast && !p.rw; } p.k = k;
+    const fix = p.fix && cast && S.f[i].cast === p.fix.c ? p.fix.v * Math.max(0, 1 - (k - p.fix.k0) / Math.max(1, hitAt(r) - 1 - p.fix.k0)) : (p.fix = null, 0);
+    const dx = (p.x + offOf(r, k, kind, s) + fix - r.root[k]) * M_PER_W * 100, f = S.f[i], down = S.phase === 'count' && f.safeT && S.t < f.safeT - D.kd.safe;
     img.style.transform = `translateX(${dx.toFixed(2)}%)`; img.classList.toggle('down', !!down); if (down) img.style.transform = ''; }
+  if (pos.relatch) { pos.relatch = false; for (const i of [0, 1]) { const c = S.f[i].cast, p = pos[i], b = near(); if (!c || !p.cast || p.kind !== 2 || b === CB.get(c)) continue;   // the other man stepped during this wind-up:
+      const r1 = rowOf(`${i ? 'red' : 'blue'}_${MOVE[c.id]}_landed`, i, b); if (!r1) continue; const c1 = hitAt(r1), k1 = Math.max(0, Math.min(c1 - 1, Math.floor((S.t - c.t0) / c.dur * c1))); if (c1 - 1 - k1 < 1) continue;
+      p.fix = { c, k0: k1, v: offOf(p.row, p.k, 2, 1) - offOf(r1, k1, 2, 1) }; CB.set(c, (lastB[i] = b)); } }   // the punch is re-drawn for the new distance; the difference goes out picture by picture before it lands
 }
 function finish() {
   const me = S.over.winner === 0; $('result').textContent = (me ? 'You win' : S.f[1].name + ' wins') + (S.over.how === 'stopped' ? ' - stopped' : ' on ' + S.over.how) + ', judges ' + S.f[0].card + ' - ' + S.f[1].card + ' (' + S.cards.map(c => c[0] + '-' + c[1]).join(', ') + '). Pick an opponent to go again.';
@@ -191,4 +226,4 @@ function frame(ts) {
   draw(ts); hud(ts); requestAnimationFrame(frame);
 }
 if (q.get('b')) start(q.get('b')); requestAnimationFrame(frame);
-window.RT = { get S() { return S; } };
+window.RT = { get S() { return S; }, get pos() { return pos; }, get step() { return stepA; } };

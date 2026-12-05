@@ -99,13 +99,14 @@
   "RESOLVE2": {
    "agent": "claude-console",
    "title": "The beat screen round 2: the Why line names the beat that decided the exchange, the duel moves off the two men",
-   "status": "running",
+   "status": "landed",
    "started": "2026-12-05T08:20+02:00",
    "branch": "resolve2",
    "worktree": "E:/FightCamp/wt/resolve1",
    "brief": "ops/research/TASK_RESOLVE2.md",
    "eta": "about 2 hours",
-   "note": "LAUNCHED S600 08:20 in this session's terminal tab (Opus 5.5, auto); reuses the seeded resolve1 worktree (E: 22 GB free: no new worktree), branch resolve2 off origin/main; the only worker on the fight screen; does not merge - Claude opens the stills and merges."
+   "note": "LANDED 09:06, RESOLVE2 DONE, branch resolve2 pushed (9c55acf96), tab closed. NOT MERGED YET: read by S600 (result page, web_landed + exe_verdict stills: the meeting cards sit below the boots, the Why names the deciding beat); the branch gate and the red check could not run - the PC was RED on memory at 09:31 (94%, his ArcheAge + the workers). Next, on GREEN: the branch gate on origin/resolve2 for RESOLVE2, the two resolve checks on the merged tree, merge, then its critic brief (docs/resolve2/critic_brief.md, not run). The screen check has the same 3 failures as main (6 crit runs without frames).",
+   "landed": "2026-12-05T09:06+02:00"
   }
  },
  "codex_budget": {
