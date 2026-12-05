@@ -100,6 +100,17 @@
    "brief": "ops/research/TASK_DEFENCE6.md",
    "eta": "3-4 hours",
    "note": "LAUNCHED S601 16:45, this session's terminal tab c5 (Opus 5.5, auto). JS probe, scratch in wt_tmp/defence6, nothing ON. Collect docs/DEFENCE6_RESULT.md: bars (reader who learns the tells 55+ v the hedge, fixed-plan search <= 56), then its two critic briefs."
+  },
+  "GROUND1": {
+   "agent": "claude-console",
+   "title": "Fighters stand on the canvas (boot shadows in both homes), then the beat screen rebuilt to one verdict card",
+   "status": "running",
+   "started": "2026-12-05T18:30+02:00",
+   "branch": "ground1 then resolve4",
+   "worktree": "E:/FightCamp/wt/kickfight3",
+   "brief": "ops/research/TASK_GROUND1.md then ops/research/TASK_RESOLVE4.md",
+   "eta": "GROUND1 2 hours, RESOLVE4 3-4 hours",
+   "note": "LAUNCHED S601 18:30, this session's terminal tab c6 (Opus 5.5, auto): ONE worker, two tasks in a row, the only fight-screen worker; a 4th PC agent beside three node probes (watchdog GREEN, RAM 76% after closing three finished tabs). His words: 'i see fighters shadow form their feet they are still look like they float'; 'Yes, build it'. Collect ground1 when GROUND1 DONE prints (open the feet crops in both homes, merge, tests), then resolve4 (stills beside the drawing, a fresh critic at 7 before it reaches him)."
   }
  },
  "codex_budget": {

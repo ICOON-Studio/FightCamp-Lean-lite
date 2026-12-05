@@ -33,6 +33,16 @@ marked [seat's word] stays out of the top list unless one of our measurements ca
 
 ---
 
+## HIS ANSWERS (board, 5 Dec 2026) - these are decisions
+- Q-S294-403 "Fighters' schools ... when do they come in?": **"At the fighter scale-up"**.
+- Q-S294-404 "How is a fighter's school named on his profile?": **"Country and flag"** (not the recommended school and city). The
+  six pilot kits are shown by country and flag; the kit text stays about the training tradition of that country's schools.
+- Q-S294-405 "After the 2-hour build, which arts come next?": **"All fourteen arts"** (not the recommended five). Every art of
+  section 3 gets a deck after the 2-hour .exe; the order inside the fourteen is Claude's (the shared skeleton decides it).
+- Q-S294-406 "Belts and grades as real gates ...?": **"Yes, real belts"**.
+The approved order is unchanged: lock the boxing fight -> fighter scale-up (now WITH the six schools) -> 2-hour .exe -> strangers
+-> the fourteen arts, then MMA as their sum.
+
 ## 1. His message, clause by clause
 
 **"assign a research on the rules of these (Steam Peek card battlers)"** - Done (CARDBATTLER1, 5 Dec). John read the 36 app ids

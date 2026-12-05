@@ -10,7 +10,7 @@ Updated 2026-12-04 by claude S294.
 
 **S601 — ?** *(claude)*
 
-S601: his context ask (connectors off, memory cut). His research ask CARDBATTLER1 (card battlers, every art as a deck, fighters by origin): John, Kalli, Maria answered; ARTSSCOPE1 merges them into one page. KICKUI1 merged (nine kickboxing screen bugs). MOVEPUNCH1 phase A merged as proof (Q-401). Beat-screen critic 5 / 5, drawn 10/10 to him (Q-402).
+S601: his context ask (connectors off, memory cut). His research ask CARDBATTLER1 (card battlers, every art as a deck, fighters by origin): John, Kalli, Maria answered; ARTSSCOPE1 merges them into one page. KICKUI1 merged (nine kickboxing screen bugs). MOVEPUNCH1 phase A merged as proof (Q-401). Beat-screen critic 5 / 5, drawn 10/10 to him (Q-402). His board answers: schools "At the fighter scale-up", "Country and flag", "All fourteen arts", "Yes, real belts"; on the beat-screen drawing: "i see fighters shadow form their feet they are still look like they float" -> GROUND1 briefed (the web page has no boot shadows).
 
 ## Next
 

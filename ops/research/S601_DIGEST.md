@@ -34,3 +34,29 @@
   finding is the METHOD: the verdict is said in several places and the two homes disagree; ONE verdict card. His drawn 10/10
   (docs/resolve3/critic_10.png) went to him: Q-S294-402. No RESOLVE4 patch round before his answer.
 - PROGRESS5 launched (tab c3). DEFENCE6 waits for a seat.
+
+## Stage 3 - the research page, his answers
+- ARTSSCOPE1 + 1B landed: docs/ARTS_SCOPE_S601.md + docs/artsscope1/shortlist.png (sent). HIS ANSWERS (board): Q-403 "At the
+  fighter scale-up", Q-404 "Country and flag", Q-405 "All fourteen arts", Q-406 "Yes, real belts" -> written at the top of the scope
+  page and in CLAUDE.md "How we work" 4 (ARTS AND SCHOOLS). Board: SCALEUP1 carries the six schools + belts; ARTS14 after the strangers.
+- Q-402 (beat-screen drawing) got a COMMENT, no pick: "i see fighters shadow form their feet they are still look like they float".
+  Seen on the stills: the WEB page draws no boot shadows at all and the hand's header lies over a boot; the .exe has them
+  (Fight4Shadows). -> ops/research/TASK_GROUND1.md (first free seat). RESOLVE4 (briefed) still needs his yes or no.
+- Briefed for his word: TASK_RESOLVE4.md (Q-402), TASK_RERENDER1.md (Q-400 + Q-401). DEFENCE6 launched 16:45.
+
+## Stage 4 - his ground ask (5 Dec, evening)
+His words: "i want to see how you will use grapplemap for the bjj and grappling moves , also the view when the game goes to
+the ground i think should go to top down with nice camera transition , my recommendation is to break down the escapes and moves
+and make it so there is some sequence of right moves to revers or escape and others with worst results".
+- Read: assets/grapplemap/graph.json (public domain, 601 positions, 1,485 moves, both bodies; single leg 21, double leg 20,
+  sprawl 4, throw 15, stand-up 26, escapes 56, sweeps 64), scripts/grapple (25 files, TheatreDirector has an overhead shot),
+  GRAPPLEFIX1_TABLE (9 of 47 played moves pass the bars), topics/ground, takedowns_throws, paired_holds.
+- Rendered today, no fixes: ops/previews/s601_takedown/sheet.jpg (double leg 1745-1748-1742-1741, single 1579, sprawl); sent to
+  him and on /review. "head outside" and "drive and dump" did not render by title; the first double-leg picture was empty.
+- Decision: a LOOK PROOF only, GROUNDVIEW1 (ops/research/TASK_GROUNDVIEW1.md): three films with the side -> top-down camera
+  move, one escape tree (right / half / wrong steps, every edge a recording), a pass count that sizes the real job, hours per
+  move measured. Nothing enters the game; the approved order is unchanged. On the board's next list; NOT launched (4 workers
+  ran against the cap of 3) - launch it on the first free seat.
+- Told him: hours per move are a guess until the proof measures them; "a skill" = a written procedure + tools, after one chain works.
+- Context: he asked "context already full preapare handoff ? or you compress the context ? i miss the old 1m context" - it
+  compressed itself; 1M is Opus 1M only (his pick in the model picker).

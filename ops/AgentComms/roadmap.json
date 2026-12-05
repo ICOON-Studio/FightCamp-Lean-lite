@@ -5,12 +5,12 @@
  "now": {
   "id": "S601",
   "owner": "claude",
-  "updated": "2026-12-05T15:55+02:00",
-  "summary": "S601: his context ask (connectors off, memory cut). His research ask CARDBATTLER1 (card battlers, every art as a deck, fighters by origin): John, Kalli, Maria answered; ARTSSCOPE1 merges them into one page. KICKUI1 merged (nine kickboxing screen bugs). MOVEPUNCH1 phase A merged as proof (Q-401). Beat-screen critic 5 / 5, drawn 10/10 to him (Q-402).",
+  "updated": "2026-12-05T18:35+02:00",
+  "summary": "S601: his context ask (connectors off, memory cut). His research ask CARDBATTLER1 (card battlers, every art as a deck, fighters by origin): John, Kalli, Maria answered; ARTSSCOPE1 merges them into one page. KICKUI1 merged (nine kickboxing screen bugs). MOVEPUNCH1 phase A merged as proof (Q-401). Beat-screen critic 5 / 5, drawn 10/10 to him (Q-402). His board answers: schools \"At the fighter scale-up\", \"Country and flag\", \"All fourteen arts\", \"Yes, real belts\"; on the beat-screen drawing: \"i see fighters shadow form their feet they are still look like they float\" -> GROUND1 briefed (the web page has no boot shadows).",
   "last_working_commit": "ab833df2c",
   "verified_playable": "Builds/FightCamp.exe (pck route): fight4_screen_test from the shipped pack failures=0, 23 exchanges, 3 rounds. fight4.html v0.596.2: fight4_check 122, page ring test 79 checks 0 errors.",
   "incomplete_blocked": "Running: KICKBAL1 (wt/kickfight2), ARTSSCOPE1 and PROGRESS5 (main checkout, tabs c2 / c3 of S601). Waiting on him: Q-393, 397, 399, 400, 401, 402. Briefed, no seat: DEFENCE6.",
-  "next_action": "Collect PROGRESS5, KICKBAL1, DEFENCE6; on his answers launch the briefed RESOLVE4 (Q-402) and RERENDER1 (Q-400 + Q-401); the synergy first set probe on Q-399; cup round 2.",
+  "next_action": "Collect GROUND1 then RESOLVE4 (tab c6, wt/kickfight3: feet crops in both homes, then stills beside the drawing + a fresh critic), PROGRESS5, KICKBAL1, DEFENCE6; RERENDER1 on Q-400 + Q-401; the synergy first set on Q-399.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
    "His eye on the overhand round 3 poses (Q-S294-393)",
@@ -5894,7 +5894,11 @@
    "CARDBATTLER1": "Research you asked for: the top card battlers' rules and synergies, every martial art as a deck, fighters shaped by where they come from",
    "ARTSSCOPE1": "One page from that research: what to take, the arts as decks, the progression, origins - for your pick",
    "RESOLVE4": "Beat screen rebuilt to the critic's drawing: one verdict card, live round count, the same in both homes",
-   "RERENDER1": "Every landed punch re-rendered: the man hit at real-film size, on the new guard loops (about 7 hours)"
+   "RERENDER1": "Every landed punch re-rendered: the man hit at real-film size, on the new guard loops (about 7 hours)",
+   "GROUND1": "Fighters stand on the canvas: a shadow under every boot on the web page too, nothing drawn over the boots",
+   "ARTS14": "After the 2-hour build: all fourteen arts as decks on one board, then MMA as their sum (your pick)",
+   "SCALEUP1": "Step 2 of your plan: the fighter scale-up - a trained move becomes a card, upgrades, real belts, and six schools shown by country and flag",
+   "GROUNDVIEW1": "Ground look proof: single and double leg to the mat, camera to top-down, one escape as right and wrong steps"
   },
   "working_now": [
    {
@@ -5926,14 +5930,26 @@
     "who": "claude-console",
     "started": "2026-12-05T16:45+02:00",
     "run": "DEFENCE6"
+   },
+   {
+    "title": "Fighters stand on the canvas: a shadow under every boot on the web page too, nothing drawn over the boots",
+    "who": "claude-console",
+    "started": "2026-12-05T18:30+02:00",
+    "run": "GROUND1"
+   },
+   {
+    "title": "Beat screen rebuilt to the critic's drawing: one verdict card, live round count, the same in both homes (after the shadows)",
+    "who": "claude-console",
+    "started": "2026-12-05T18:30+02:00",
+    "run": "RESOLVE4"
    }
   ],
   "next": [
    {
-    "id": "RESOLVE4",
+    "id": "GROUNDVIEW1",
     "who": "console worker",
-    "title": "Beat screen rebuilt to the critic's drawing: one verdict card, live round count, the same in both homes",
-    "after": "your answer to Q-402"
+    "after": "a free PC seat (4 running)",
+    "title": "Ground look proof: single and double leg to the mat, camera to top-down, one escape as right and wrong steps"
    },
    {
     "id": "RERENDER1",
@@ -5950,7 +5966,7 @@
    {
     "id": "SCALEUP1",
     "who": "Claude + workers",
-    "title": "Step 2 of your plan: the fighter scale-up - a trained move becomes a card in his bouts, upgrades, shown on 5 pages",
+    "title": "Step 2 of your plan: the fighter scale-up - a trained move becomes a card, upgrades, real belts, and six schools shown by country and flag",
     "after": "PROGRESS5 + two critics at 7"
    },
    {
@@ -5964,6 +5980,12 @@
     "who": "operator + Claude",
     "title": "Step 4 of your plan: five strangers play that build",
     "after": "BUILD6"
+   },
+   {
+    "id": "ARTS14",
+    "who": "Claude + workers",
+    "title": "After the 2-hour build: all fourteen arts as decks on one board, then MMA as their sum (your pick)",
+    "after": "the 2-hour .exe and the strangers"
    },
    {
     "id": "VOICE2",
@@ -6670,7 +6692,9 @@
    "CARDBATTLER1": "design",
    "ARTSSCOPE1": "design",
    "RESOLVE4": "fight",
-   "RERENDER1": "fight"
+   "RERENDER1": "fight",
+   "GROUND1": "fight",
+   "ARTS14": "design"
   },
   "parts": {
    "punch": {
@@ -7163,6 +7187,10 @@
     {
      "text": "Card battlers, arts, origins study",
      "who": "claude"
+    },
+    {
+     "text": "Boot shadows, then beat screen",
+     "who": "claude"
     }
    ],
    "next": [
@@ -7272,6 +7300,14 @@
     },
     {
      "text": "Critic on the beat screen",
+     "who": "claude"
+    },
+    {
+     "text": "Shadows under the boots (web)",
+     "who": "claude"
+    },
+    {
+     "text": "Ground look proof (takedowns)",
      "who": "claude"
     }
    ],
@@ -7908,7 +7944,7 @@
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
  "last_working_commit": "ab833df2c",
- "next_action": "Collect PROGRESS5, KICKBAL1, DEFENCE6; on his answers launch the briefed RESOLVE4 (Q-402) and RERENDER1 (Q-400 + Q-401); the synergy first set probe on Q-399; cup round 2.",
+ "next_action": "Collect GROUND1 then RESOLVE4 (tab c6, wt/kickfight3: feet crops in both homes, then stills beside the drawing + a fresh critic), PROGRESS5, KICKBAL1, DEFENCE6; RERENDER1 on Q-400 + Q-401; the synergy first set on Q-399.",
  "next_acceptance": "The card pictures as he likes them and on the page; the pack's slips and blocks in play; both design maps at 8 / 8 from two fresh critics or revised.",
  "superseded_archive": [
   {

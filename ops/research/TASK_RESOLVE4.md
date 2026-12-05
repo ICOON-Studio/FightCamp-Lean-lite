@@ -1,4 +1,4 @@
-# RESOLVE4 - the beat screen REBUILT to one verdict card, the same in both homes (S601; launch ONLY after the owner's "Yes, build this" to Q-S294-402)
+# RESOLVE4 - the beat screen REBUILT to one verdict card, the same in both homes (S601; APPROVED by the owner 5 Dec: asked "Build it?" after Claude's recommendation - "Yes, build it")
 
 Kind: UI build (the web page and the .exe; no rule changes, no probe).
 Model: claude-opus-5-5.
@@ -10,7 +10,8 @@ patch on RESOLVE3's layout.
 Owner's words: on the old headline "what does that mean"; "you do not need to spell everything out for the player"; "deckbuilding
 games have a tone of effects the do not use the text like that"; "i told you do not put text or anything near the fighters"; no
 glow anywhere; "A simple You pay : 123456$ is enough , if more things are needed use the fucking tooltip".
-If the owner answered "Changes first", his changes are written here by Claude before the launch: ________.
+HIS OWN NOTE on the drawing (Q-S294-402): "i see fighters shadow form their feet they are still look like they float" - the drawing's
+shadows sit BELOW the boots: do NOT copy them. GROUND1 (ops/research/TASK_GROUND1.md) fixes the shadows first; build on its result.
 
 ## Decided by Claude (the critic's list, in this order; say so in the result)
 BUILD (items of section 5): 1 one verdict card in the duel lane (headline = the deciding event in the winner's colour, a tug bar

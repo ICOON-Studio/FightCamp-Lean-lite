@@ -4,14 +4,14 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
 
 ## S601 SO FAR (digest ops/research/S601_DIGEST.md - read it)
 - CONTEXT: the window is 400k on Fable. Connectors Higgsfield / Figma / Miro / Whimsical are OFF: turn Higgsfield on per task.
-- HIS RESEARCH ASK (card battlers' rules, every art as a deck, progression, fighters by origin): TASK_CARDBATTLER1.md; John (a
-  summary, full file asked SQ374), Kalli, Maria answered; ARTSSCOPE1 RUNNING (tab c2, main checkout) -> docs/ARTS_SCOPE_S601.md +
-  docs/artsscope1/shortlist.png: open the PNG, send it, post its taste / scope questions. Nothing is built before his pick.
-- KICKUI1 MERGED (v0.600.12; kickOpen 0). MOVEPUNCH1 phase A MERGED as proof: **Q-401** (film sent). RESOLVE3C 5 / 5: **Q-402**
-  (his drawn 10/10 sent). PROGRESS5 RUNNING (tab c3). KICKBAL1 RUNNING (wt/kickfight2). DEFENCE6 briefed, no seat.
+- HIS RESEARCH ASK: DONE - docs/ARTS_SCOPE_S601.md with his four answers (schools at the scale-up, country and flag, all
+  fourteen arts after the 2-hour .exe, real belts); CLAUDE.md item 4 carries it. Dola (SQ372) never answered: app closed.
+- KICKUI1 MERGED (v0.600.12; kickOpen 0). MOVEPUNCH1 phase A MERGED as proof: **Q-401**. RUNNING: PROGRESS5 (tab c3), KICKBAL1
+  (wt/kickfight2), DEFENCE6 (tab c5), GROUND1 then RESOLVE4 (tab c6, wt/kickfight3; he said "Yes, build it").
 - BEAT SCREEN METHOD (quote): THREE ROUNDS OF PATCHES SCORED 6 THEN 5 - THE VERDICT IS SAID IN SEVERAL PLACES AND THE TWO HOMES
   DISAGREE. The next round is a REBUILD to one verdict card (docs/resolve3/critic_10.png, list in docs/resolve3/critic_review.md
   section 5), both homes the same, only after his answer to Q-402. No patch round on it.
+- GROUND ASK (his, 5 Dec): GROUNDVIEW1 look proof on the board, NOT launched: first free seat. Digest stage 4.
 
 ## METHOD (quote in the first message)
 - OVERHAND (S600): THE SHAPE COMES FROM A REAL OVERHAND AND THE ELBOW IS KEYED, NOT A RULER OF MINE. Rounds 1 and 2 passed rulers I
