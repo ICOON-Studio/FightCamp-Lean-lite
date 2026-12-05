@@ -10364,6 +10364,23 @@
       "note": null,
       "answered_at": null,
       "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-395",
+      "asked": "2026-12-05T01:39:51.826418+00:00",
+      "session": "S294",
+      "text": "Holo on every card: small faces get it, defence shows the covered part in blue - OK?",
+      "options": [
+        "OK",
+        "Needs changes"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-395_0_sheet.png"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }

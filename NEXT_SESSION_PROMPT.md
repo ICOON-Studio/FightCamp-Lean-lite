@@ -9,6 +9,15 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   EL_C) and went to him as THREE POSES first: **Q-S294-393 is open**. No overhand run is rendered, installed or filmed before his
   "Right shape". A pose sheet of an arm shape carries a FRONT view (the ring camera looks at the puncher's side: an elbow going out
   points at the camera) - ops/Tools/cascadeur/overhand3/front.py.
+- THE MIX (S600): IT IS MEASURED AGAINST BARS A FAILED PLAN CANNOT PASS. Kalli scored RTMIX1 BALANCE 4 / DEPTH 4 and her first
+  point was the instrument: "The bars are too loose" (evade only passed at 34%, stance only at 29%, hands off at 17%). Now
+  `node proto/twohands/tools/rt/rt_probe.mjs probe=bars bars=2 n=360` prints BAR2 PASS / FAIL (12 FAIL on v0.599.5). No new rule,
+  button or page layer in the mix until that list is worked down BY NUMBERS (ops/research/RTMIX2_SCOPE_S600.md, six levers in
+  order); no critic round on a build that fails bars=2; his play notes come first and no critic number overrules them.
+  FIRST ROWS ARE IN THE SCOPE (read them before any lever): early endings are a HEAD-HEALTH cliff (280 = 41%, 305 = 16%, 315 = 9%),
+  not the Hurt bar; a dearer evade makes "evade only" STRONGER (that plan lives off the left-alone fight); between two reading men
+  40 of 42 power punches are blocked LATE - defence is automatic, so the first DEPTH fix is an early block a read can reach.
+  Tools: `tune=<path>:<v>,...` on the probe, `probe=react`. Nothing is live yet: rt_data.mjs is unchanged (v0.599.5).
 - WALKING (S599): THE TAKE IS THE FIX, AND IT IS WORKING. WALK4 is merged (every ruler bar passes; critics side 8/8/7/8, front
   8/7/8/8). HIS RULING: "Fix the stop first" -> WALK5 (ops/research/TASK_WALK5.md). No layer, timer or offset in scripts/fight3d or
   scripts/freeplay. The practice room waits for a walk he accepts ("i still have not seen a good simple walking animation from you").
@@ -16,8 +25,11 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   lock. CUP ROUND 1, READ (S600): fun 6.3 / mechanics 6.3 / depth 5.3 / clarity 7.3; Fable, John and Opus name the SAME three faults:
   the 80% clinch answers everything, the tired house bot throws lone jabs that are free to trade into, stacked crit bonuses decide
   bouts -> LOCK1A (ops/research/TASK_LOCK1A.md, a probe; no rule goes ON before its bars pass on both bot levels).
-- PROGRESSION (S599): A STAT STEP ON ONE CARD IS A DEAD LEVER (PROGRESS2 + 3 failed). An upgrade is stamina, or it moves a family of
-  cards (PROGRESS4 running). The scale-up build waits for a step that passes + two critics at 7.
+- PROGRESSION (S599, S600): A STAT STEP ON ONE CARD IS A DEAD LEVER (PROGRESS2 + 3 failed). An upgrade is stamina, or it moves a
+  family of cards. PROGRESS4 (landed, docs/PROGRESS4_RESULT.md): the -1 stamina step passes (57.0 / 54.8 / 52.7), Heavy hands +1
+  58.0 (early endings +7.9: needs a cap), Engine +2 56.5, pairs 47-55; SHARP HANDS AS +HIT DOES NOT SHOW (52.3): NO BIGGER HIT STEP.
+  Its by-style reading is NOT carried (a per-man share holds the man's own level: control row silk 61.9 / iron 39.1). Next:
+  ops/research/TASK_PROGRESS5.md (briefed). The scale-up build waits for PROGRESS5 + two critics at 7.
 - Earlier METHOD lines still in force: the section at the bottom.
 
 ## WAITING ON HIM
@@ -29,6 +41,10 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   sits close to a leaning cross.
 - His play of THE MIX v0.599.5 (http://127.0.0.1:8797/rt.html, board button THE MIX): combos in, screen fits any window. His first
   play: "cant see anything", "and they fly", "why all punches go to cooldown , how you do ccombos ?" - all three fixed in .5.
+- Q-S294-394 "Boots stay on the floor when a punch lands (before / after films on the review page) - OK?".
+- Q-S294-395 "Holo on every card: small faces get it, defence shows the covered part in blue - OK?" (docs/cardface6/sheet.png,
+  docs/CARDFACE6_RESULT.md; mock-up page proto/twohands/cardface6.html). OK -> build the web half, then the .exe (the result page
+  lists the files); the brief ops/research/TASK_CARDFACE6.md steps 1-3 are DONE by S600.
 - VOICE2 money call (Google credits). He said "i dont need the exe now": no export unless he asks. No public site push without his
   word.
 
@@ -36,22 +52,26 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
 - KICKFIGHT3 (worktree E:/FightCamp/wt/kickfight3, scratch E:/FightCamp/wt_tmp/kickfight3; kicks are a PARKED row): probe first.
   Collect docs/KICKFIGHT3_RESULT.md in its worktree. Alive at 03:25 (two kb_probe node processes).
 - DEFENCE5 (main checkout, probe only; ops/research/defence5/): collect docs/DEFENCE5_RESULT.md. Alive at 03:25.
-- PROGRESS4 (main checkout, node only; docs/progress4/probe.jsonl): collect docs/PROGRESS4_RESULT.md. Alive at 03:25.
-  All three are console workers in the S599 session's tabs (this session cannot see or close those tabs).
-- RTMIX_CRIT_B: Kalli, seat queue SQ366, sent. Answer -> ops/research/RTMIX1_CRITIC_BRIEF_B_KALLI.md (`start` prints SEAT ANSWERS).
-- GROUNDLOCK1: MERGED (f725d4eff). The import of its ~15k pictures on main was started 03:04 (S600) and the
-  tests after it; NO RESULT NOTED HERE YET = not proven: run the import (headless, through ops/Tools/godot_slot.py), then
-  TESTS="fight4_screen_test fight4_she_test fight4_overhand_runs_test" JOBS=2 sh tools/run_tests.sh, then a side-camera film for
-  his OK (visual gate).
+- PROGRESS4: LANDED and collected (522377b6d; see the PROGRESSION line above) -> PROGRESS5 briefed.
+- WALK5: LAUNCHED 04:07 in the S600 session's terminal tab c1 (worktree E:/FightCamp/wt/walk2b, branch walk5; holds Cascadeur;
+  does not merge). Collect docs/WALK5_RESULT.md there: open the sheets and films yourself, then merge by diff.
+  KICKFIGHT3 and DEFENCE5 are console workers in the S599 session's tabs (this session cannot see or close those tabs).
+- RTMIX_CRIT_B: LANDED (Kalli 4 / 4, ops/research/RTMIX1_CRITIC_BRIEF_B_KALLI.md) -> RTMIX2 (see METHOD). RTMIX2 is node-only
+  (20 s a bars run): the session does it itself when the seats are full. RTMIX_CRIT_A waits for RTMIX2.
+- GROUNDLOCK1: MERGED (f725d4eff). S600: its pictures imported on main; fight4_screen_test failures=0 (22 exchanges),
+  fight4_she_test failures=0, fight4_overhand_runs_test PASS 20 runs (each test's own line read). The worker's before / after films
+  (ops/previews/s596_groundlock1/, fixed side camera) are on the review page: **Q-S294-394 open**. Its critic (3/4/4/4/3) names
+  the frozen upper-body guard next.
 - CUP598: round 1 done and read (ops/research/cup598/r1/table.md + ratings). Round 2 = after LOCK1A's fix is ported.
 - BRIEFED, NOT LAUNCHED (the three PC seats were full all S600, PC RED beside his game) - in this order as seats free:
-  1. WALK5 (ops/research/TASK_WALK5.md) - his "Fix the stop first".
+  1. (WALK5 is running, see above.)
   2. LOCK1A (ops/research/TASK_LOCK1A.md) - AFTER DEFENCE5 lands (it reads DEFENCE5's result).
   3. NIGHTRED598 (worktree E:/FightCamp/wt/nightred598 seeded): ten red nightly files; keep it off Fight4Show / Fight4RingRuns and
      Fight4AnswerKick. ALSO: scripts/ui/fight4/Fight4LayerData.gd is 933 lines after GROUNDLOCK1 (limit 500) - add it to that task.
-  4. RTMIX_CRIT_A (docs/rtmix1/CRITIC_BRIEF_A.md): the mix's code-checked critic.
-  5. CARDFACE6 (ops/research/TASK_CARDFACE6.md): his Q-383 "fix better holo on othe card too"; sheet first, then the web half.
+  4. RTMIX_CRIT_A (docs/rtmix1/CRITIC_BRIEF_A.md): the mix's code-checked critic - AFTER RTMIX2 reaches bars=2 fails 0.
+  5. CARDFACE6: the mock-up is on the board (Q-395); the build (step 4 of the brief) only after his OK.
   6. RESOLVE2 (ops/research/TASK_RESOLVE2.md): one worker on the fight screen at a time (not beside CARDFACE6's web half).
+  7. PROGRESS5 (ops/research/TASK_PROGRESS5.md): node only, main checkout - may go before 3 if only a light seat is free.
   Launch line (from E:/FightCamp/Lean, a terminal tab): `powershell -NoProfile -ExecutionPolicy Bypass -File ops\Tools\claude_cm.ps1
   --model claude-opus-5-5 --permission-mode auto "<prompt naming the TASK file and its worktree>"`; watchdog first; live_runs.json.
 
@@ -63,7 +83,7 @@ about it replacing the card fight. No card-fight worker is stopped. A rules chan
 
 ## THE WHOLE PLAN (approved S599: "go with your plan", Q-391 "Yes, that order")
 ops/research/PUNCHERS_CHANCE_PLAN_S599.md: lock the boxing fight (cup -> LOCK1A -> cup again, stop at 7.5-8 or three rounds) -> the
-fighter scale-up (ops/research/PROGRESSION_SCOPE_S597.md, after PROGRESS4 passes + two critics at 7) -> a 2-hour .exe -> five
+fighter scale-up (ops/research/PROGRESSION_SCOPE_S597.md, after PROGRESS5 passes + two critics at 7) -> a 2-hour .exe -> five
 strangers. Pivot / specials / kick extras / ground rows are parked on the board.
 
 ## HIS OLDER ASKS, NOT STARTED

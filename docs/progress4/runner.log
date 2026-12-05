@@ -1,0 +1,103 @@
+2026-12-04T20:09:11.622Z start: set main, 40 jobs, 2 at a time, N=20
+2026-12-04T20:19:15.190Z cheap1_over v usable seed 1 N=20: rc 0 row written
+2026-12-04T20:19:26.793Z cheap1_over v usable seed 2 N=20: rc 0 row written
+2026-12-04T20:29:08.752Z cheap1_over v usable seed 4 N=20: rc 0 row written
+2026-12-04T20:29:19.845Z cheap1_over v usable seed 3 N=20: rc 0 row written
+2026-12-04T20:38:39.119Z cheap1_cross v usable seed 1 N=20: rc 0 row written
+2026-12-04T20:38:50.661Z cheap1_cross v usable seed 2 N=20: rc 0 row written
+2026-12-04T20:48:33.140Z cheap1_cross v usable seed 3 N=20: rc 0 row written
+2026-12-04T20:48:44.099Z cheap1_cross v usable seed 4 N=20: rc 0 row written
+2026-12-04T20:58:53.531Z cheap1_hook v usable seed 1 N=20: rc 0 row written
+2026-12-04T20:59:15.620Z cheap1_hook v usable seed 2 N=20: rc 0 row written
+2026-12-04T21:09:16.674Z cheap1_hook v usable seed 3 N=20: rc 0 row written
+2026-12-04T21:09:28.142Z cheap1_hook v usable seed 4 N=20: rc 0 row written
+2026-12-04T21:19:26.897Z sharp5 v usable seed 2 N=20: rc 0 row written
+2026-12-04T21:19:38.240Z sharp5 v usable seed 1 N=20: rc 0 row written
+2026-12-04T21:29:50.646Z sharp5 v usable seed 3 N=20: rc 0 row written
+2026-12-04T21:30:03.005Z sharp5 v usable seed 4 N=20: rc 0 row written
+2026-12-04T21:39:15.209Z heavy1 v usable seed 1 N=20: rc 0 row written
+2026-12-04T21:39:55.093Z heavy1 v usable seed 2 N=20: rc 0 row written
+2026-12-04T21:49:24.767Z heavy1 v usable seed 3 N=20: rc 0 row written
+2026-12-04T21:49:36.347Z watchdog RED: waiting
+2026-12-04T21:49:53.484Z heavy1 v usable seed 4 N=20: rc 0 row written
+2026-12-04T21:50:04.985Z watchdog RED: waiting
+2026-12-04T21:51:50.281Z watchdog RED: waiting
+2026-12-04T21:52:18.199Z watchdog RED: waiting
+2026-12-04T21:54:29.597Z watchdog RED: waiting
+2026-12-04T22:02:45.447Z engine1 v usable seed 1 N=20: rc 0 row written
+2026-12-04T22:02:56.745Z watchdog RED: waiting
+2026-12-04T22:05:37.755Z engine1 v usable seed 2 N=20: rc 0 row written
+2026-12-04T22:15:51.330Z engine1 v usable seed 3 N=20: rc 0 row written
+2026-12-04T22:16:33.962Z engine1 v usable seed 4 N=20: rc 0 row written
+2026-12-04T22:25:28.621Z sharp5 v heavy1 seed 1 N=20: rc 0 row written
+2026-12-04T22:25:42.975Z sharp5 v heavy1 seed 2 N=20: rc 0 row written
+2026-12-04T22:34:47.436Z sharp5 v heavy1 seed 3 N=20: rc 0 row written
+2026-12-04T22:34:59.140Z watchdog RED: waiting
+2026-12-04T22:35:34.278Z sharp5 v heavy1 seed 4 N=20: rc 0 row written
+2026-12-04T22:37:10.913Z watchdog RED: waiting
+2026-12-04T22:45:44.099Z sharp5 v engine1 seed 1 N=20: rc 0 row written
+2026-12-04T22:49:47.482Z sharp5 v engine1 seed 2 N=20: rc 0 row written
+2026-12-04T22:49:59.807Z watchdog RED: waiting
+2026-12-04T22:55:57.059Z sharp5 v engine1 seed 3 N=20: rc 0 row written
+2026-12-04T22:56:09.011Z watchdog RED: waiting
+2026-12-04T23:01:54.751Z sharp5 v engine1 seed 4 N=20: rc 0 row written
+2026-12-04T23:02:06.982Z watchdog RED: waiting
+2026-12-04T23:04:18.854Z watchdog RED: waiting
+2026-12-04T23:06:31.033Z watchdog RED: waiting
+2026-12-04T23:07:25.581Z heavy1 v engine1 seed 1 N=20: rc 0 row written
+2026-12-04T23:07:39.315Z watchdog RED: waiting
+2026-12-04T23:08:43.377Z watchdog RED: waiting
+2026-12-04T23:10:55.826Z watchdog RED: waiting
+2026-12-04T23:13:07.329Z watchdog RED: waiting
+2026-12-04T23:18:46.875Z heavy1 v engine1 seed 2 N=20: rc 0 row written
+2026-12-04T23:24:49.951Z heavy1 v engine1 seed 3 N=20: rc 0 row written
+2026-12-04T23:28:51.228Z heavy1 v engine1 seed 4 N=20: rc 0 row written
+2026-12-04T23:32:47.473Z pickOver v pickRhook seed 1 N=20: rc 0 row written
+2026-12-04T23:32:58.749Z watchdog RED: waiting
+2026-12-04T23:35:10.140Z watchdog RED: waiting
+2026-12-04T23:36:31.402Z pickOver v pickRhook seed 2 N=20: rc 0 row written
+2026-12-04T23:36:43.072Z watchdog RED: waiting
+2026-12-04T23:37:21.559Z watchdog RED: waiting
+2026-12-04T23:38:59.859Z watchdog RED: waiting
+2026-12-04T23:39:32.692Z watchdog RED: waiting
+2026-12-04T23:41:11.894Z watchdog RED: waiting
+2026-12-04T23:41:44.965Z watchdog RED: waiting
+2026-12-04T23:44:00.815Z watchdog RED: waiting
+2026-12-04T23:51:43.996Z pickOver v pickRhook seed 3 N=20: rc 0 row written
+2026-12-04T23:54:24.888Z pickOver v pickRhook seed 4 N=20: rc 0 row written
+2026-12-04T23:54:24.889Z PROGRESS4 QUEUE DONE (set main, N=20)
+2026-12-04T23:54:30.463Z start: set sharp8:usable,engine2:usable,sharp8:heavy1,sharp8:engine2,heavy1:engine2, 20 jobs, 2 at a time, N=20
+2026-12-05T00:04:50.600Z sharp8 v usable seed 2 N=20: rc 0 row written
+2026-12-05T00:05:01.432Z sharp8 v usable seed 1 N=20: rc 0 row written
+2026-12-05T00:14:10.544Z sharp8 v usable seed 3 N=20: rc 0 row written
+2026-12-05T00:14:36.222Z sharp8 v usable seed 4 N=20: rc 0 row written
+2026-12-05T00:23:48.517Z engine2 v usable seed 1 N=20: rc 0 row written
+2026-12-05T00:23:59.070Z engine2 v usable seed 2 N=20: rc 0 row written
+2026-12-05T00:33:01.373Z engine2 v usable seed 4 N=20: rc 0 row written
+2026-12-05T00:33:11.978Z engine2 v usable seed 3 N=20: rc 0 row written
+2026-12-05T00:42:09.845Z sharp8 v heavy1 seed 1 N=20: rc 0 row written
+2026-12-05T00:42:33.466Z sharp8 v heavy1 seed 2 N=20: rc 0 row written
+2026-12-05T00:52:20.026Z sharp8 v heavy1 seed 3 N=20: rc 0 row written
+2026-12-05T00:52:34.161Z watchdog RED: waiting
+2026-12-05T00:53:19.862Z sharp8 v heavy1 seed 4 N=20: rc 0 row written
+2026-12-05T00:53:33.168Z watchdog RED: waiting
+2026-12-05T00:54:45.270Z watchdog RED: waiting
+2026-12-05T00:55:45.801Z watchdog RED: waiting
+2026-12-05T00:56:56.918Z watchdog RED: waiting
+2026-12-05T00:59:09.934Z watchdog RED: waiting
+2026-12-05T01:01:24.225Z watchdog RED: waiting
+2026-12-05T01:08:52.133Z sharp8 v engine2 seed 1 N=20: rc 0 row written
+2026-12-05T01:14:40.577Z sharp8 v engine2 seed 2 N=20: rc 0 row written
+2026-12-05T01:21:29.059Z sharp8 v engine2 seed 3 N=20: rc 0 row written
+2026-12-05T01:26:46.297Z sharp8 v engine2 seed 4 N=20: rc 0 row written
+2026-12-05T01:30:52.876Z heavy1 v engine2 seed 1 N=20: rc 0 row written
+2026-12-05T01:36:12.189Z heavy1 v engine2 seed 2 N=20: rc 0 row written
+2026-12-05T01:39:26.968Z heavy1 v engine2 seed 3 N=20: rc 0 row written
+2026-12-05T01:44:47.375Z heavy1 v engine2 seed 4 N=20: rc 0 row written
+2026-12-05T01:44:47.375Z PROGRESS4 QUEUE DONE (set sharp8:usable,engine2:usable,sharp8:heavy1,sharp8:engine2,heavy1:engine2, N=20)
+2026-12-05T01:45:00.807Z start: set sharp8:usable, 4 jobs, 2 at a time, N=60
+2026-12-05T01:53:42.302Z sharp8 v usable seed 1 N=60: rc 0 row written
+2026-12-05T01:54:09.172Z sharp8 v usable seed 2 N=60: rc 0 row written
+2026-12-05T02:01:55.265Z sharp8 v usable seed 3 N=60: rc 0 row written
+2026-12-05T02:02:11.931Z sharp8 v usable seed 4 N=60: rc 0 row written
+2026-12-05T02:02:11.931Z PROGRESS4 QUEUE DONE (set sharp8:usable, N=60)

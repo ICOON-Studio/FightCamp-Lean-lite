@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><link rel="stylesheet" href="fight4_combo.css"><title>CARDFACE6 - the holo on the other cards (mock-up)</title>
+<style>html,body{overflow:auto!important;height:auto!important}body{background:#05070c;color:#e9edf5;font:16px/1.25 Bahnschrift,"Segoe UI",sans-serif;margin:0;padding:14px 24px;width:1872px}
+h1{font:400 38px 'CF Display',sans-serif;font-style:italic;letter-spacing:1px;margin:0 0 2px}h2{font:400 24px 'CF Display',sans-serif;letter-spacing:1px;margin:10px 0 4px;color:#f5c542}
+p.n{margin:0 0 6px;color:#aab4c8;font-size:15px;max-width:1800px}.two{display:flex;gap:40px;align-items:flex-start}.two>div>b{display:block;font:600 14px 'CF Label',sans-serif;letter-spacing:1px;color:#9aa6bd;margin:0 0 4px}
+.two>div>b.new{color:#5fe08e}
+.row{display:flex;gap:8px;margin:0 0 10px;padding-top:10px}.row .ac{flex:0 0 150px;max-width:150px}.z2{zoom:1.6}.z15{zoom:1.4}
+/* the compact face of the big hands, as f4_hand.js makes it (#cards.mini .zg) */
+:is(#m6a,#m6b) .zg{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,106px);grid-auto-columns:150px;gap:4px 6px;padding-top:10px}
+:is(#m6a,#m6b) .zg .ac{height:106px;padding-bottom:3px;min-width:150px;max-width:150px}:is(#m6a,#m6b) .zg .ac .cfseat,:is(#m6a,#m6b) .zg .ac .fx1,:is(#m6a,#m6b) .zg .ac .cfhit,:is(#m6a,#m6b) .zg .ac .cffade{display:none}:is(#m6a,#m6b) .zg .ac .nb{margin-right:8px;min-height:0;gap:4px}
+:is(#m6a,#m6b) .zg .ac h3{font-size:19px;line-height:20px;margin:0 6px 1px}:is(#m6a,#m6b) .zg .ac .nb .x{display:none}
+/* PROPOSED: the seat comes back on the compact face, small (22 x 32), right edge, between HIT and the numbers */
+#m6b .zg .ac .cfseat{display:flex!important;zoom:.66;right:7px!important;bottom:6px!important;top:auto}
+#m6b .zg .ac .cfseat>.cfsp{display:none}
+/* PROPOSED: what a defence covers is lit BLUE with a firmer coat (today: white) */
+.blue6 .cfseat .h4i>img{filter:brightness(.7) saturate(.75)}.blue6 .cfseat .h4l{mix-blend-mode:normal;opacity:.5}.blue6 .cfseat .h4l.h4c{mix-blend-mode:screen;opacity:.85}
+</style></head>
+<body><h1>THE HOLO ON THE OTHER CARDS TOO - MOCK-UP (CARDFACE6)</h1>
+<p class="n">Your words on cards v4: "fix better holo on othe card too". My reading: the punch cards carry our holo with the place it lands in red - the other cards should say as much. Two places fall short today: the SMALL faces of a big hand have no holo at all, and on the defence cards the covered part is only whitened. Nothing here is built yet.</p>
+<div id="out"></div>
+<script type="module">
+import { CARDS, CRIT_MUL } from './core/fight4_rules.mjs';
+import { pcard, boxes, loadArt } from './fight4_hud.js';
+import { injectCardFace, figure, notches } from './cardface.js';
+const css = (await (await fetch('fight4.html')).text()).match(/<style>([\s\S]*?)<\/style>/)[1];
+const st = document.createElement('style'); st.textContent = css; document.head.prepend(st);
+injectCardFace(); await loadArt(); await document.fonts.load("26px 'CF Display'"); await document.fonts.load("12px 'CF Label'");
+const SPD = (c) => '<span class="spd">SPEED ' + (4 - c.w) + '</span>';
+const punch = (id) => { const c = CARDS[id], o = { hit: c.hit, dmg: c.dmg, crit: c.crit, critDmg: Math.round(c.dmg * CRIT_MUL[c.w]) };
+  return pcard({ cls: 'click', art: id, cost: c.cost, name: c.n, kind: SPD(c) + ' &middot; <b>' + c.zone.toUpperCase() + '</b>', body: boxes(o), line: '' }); };
+const O = { guard: ['Guard', '+20%', 'grn', 'his Trade stopped'], blockhigh: ['Block', '62%', 'grn', 'each one stopped'], blocklow: ['Block low', '62%', 'grn', 'each one stopped'],
+  slip: ['Slip', '48%', 'gold', 'he misses: you lead'], roll: ['Roll', '48%', 'gold', 'he misses: you lead'], clinch: ['Clinch', '40%', '', 'he keeps the lead'], feint: ['Feint', '-15%', '', 'his slip / roll'] };
+const other = (id) => { const [name, big, bc, sm] = O[id]; return pcard({ cls: 'click', art: id, cost: 1, name, kind: '', body: '<div class="big"' + (bc ? ' style="color:var(--' + bc + ')"' : '') + '>' + big + '</div><div class="sm">' + sm + '</div>', line: '', lineCls: 'd' }); };
+const HEAD = ['jab', 'cross', 'over', 'hook', 'upper', 'check'], BODY = ['bjab', 'bhook'], DEFS = ['blockhigh', 'blocklow', 'guard', 'slip', 'roll', 'clinch'];
+const mini = (cls) => '<div id="m6' + (cls ? 'b' : 'a') + '" class="cf mini6 ' + cls + ' z15"><div class="zg">' + HEAD.concat(BODY).map(punch).join('') + '</div></div>';
+const defs = (cls) => '<div class="row cf z2 ' + cls + '">' + DEFS.map(other).join('') + '</div>';
+document.getElementById('out').innerHTML =
+  '<h2>1. THE SMALL FACES OF A BIG HAND (shown at 1.4x)</h2><p class="n">Kickboxing and MMA hands (and boxing when the hand is wide) fold to two rows of small faces. Today they drop the holo. Proposed: the same holo, smaller, on the right edge - red where the punch lands.</p>'
+  + '<div class="two"><div><b>TODAY - no holo</b>' + mini('') + '</div><div><b class="new">PROPOSED - the holo on every small face</b>' + mini('h') + '</div></div>'
+  + '<h2>2. THE DEFENCE CARDS (shown at 1.6x)</h2><p class="n">Today the covered part is whitened and the mark is blue. Proposed: the figure dimmed and the covered part itself lit BLUE - head for Block / Slip / Roll, body for Block low, head and body for Guard, the arms for Clinch - so red = where a punch lands, blue = what a defence covers.</p>'
+  + '<b style="font:600 14px \'CF Label\',sans-serif;letter-spacing:1px;color:#9aa6bd">TODAY</b>' + defs('') + '<b style="font:600 14px \'CF Label\',sans-serif;letter-spacing:1px;color:#5fe08e">PROPOSED</b>' + defs('blue6 p6');
+/* the proposed defence figures: the covered part blue */
+const BL = '#2f7bff', DEF = '#4da3ff';
+const NEW = { blockhigh: [{ head: BL }, 'bar_high'], blocklow: [{ body: BL }, 'bar_low'], guard: [{ head: BL, body: BL }, 'shield'], slip: [{ head: BL }, 'side_arrow'], roll: [{ head: BL }, 'u_arc'], clinch: [{ arms: BL }, 'arms'] };
+document.querySelectorAll('.p6 .cfseat').forEach((s) => { const n = NEW[s.dataset.cf]; if (n) s.innerHTML = figure(n[0], n[1], DEF); });
+document.body.dataset.ready = '1';
+</script></body></html>

@@ -42,7 +42,7 @@ export function makeBot(kind, opt = {}) {
       if (seen && mem.id !== o.cast.t0) { mem.id = o.cast.t0; mem[ci.h]++; }         // learn his head / body share
       const heavy = seen && D.punches[ci.id].dmg >= 13;
       if (kind === 'evade') { if (seen && canEv && ci.el >= Math.max(D.feint.until, 1 - D.evade.window) * ci.dur + 0.02) inp.evade = true; }
-      else if (seen && canEv && (heavy || f.block !== ci.h || f.stam > 55)) { if (ci.el >= Math.max(D.feint.until, 1 - D.evade.window) * ci.dur + 0.02) inp.evade = true; else if (f.block) inp.block = f.block; }
+      else if (seen && canEv && !opt.noEvade && (opt.evHeavy ? heavy : (heavy || f.block !== ci.h || f.stam > 55))) { if (ci.el >= Math.max(D.feint.until, 1 - D.evade.window) * ci.dur + 0.02) inp.evade = true; else if (f.block) inp.block = f.block; }
       else if (seen) inp.block = ci.h;                                               // right height: early if the guess was right, late if not
       else if (coming) { const tot = mem.head + mem.body, ph = tot < 3 ? 0.6 : mem.head / tot; if (f.block) inp.block = f.block; else if (ph >= 0.62) inp.block = 'head'; else if (ph <= 0.38) inp.block = 'body'; }
     }

@@ -92,24 +92,16 @@
    "tab": "c9 (S599)",
    "note": "plan step 1 (lock the boxing fight); probe only, main checkout, node at 2 processes"
   },
-  "PROGRESS4": {
-   "agent": "claude-console",
-   "title": "Progression round 4: an upgrade you can feel - a cheaper card, and a pick between three families",
-   "status": "running",
-   "started": "2026-12-04T22:08+02:00",
-   "brief": "ops/research/TASK_PROGRESS4.md",
-   "note": "main checkout, node only, 2 processes (DEFENCE5 probes beside it)",
-   "eta": "about 2-3 hours"
-  },
   "WALK5": {
    "agent": "claude-console",
    "title": "Walking round 5: fix the stop - a bounce that never freezes, weight you can see from the front, the one-frame twitch",
-   "status": "waiting",
-   "started": "2026-12-04T22:25+02:00",
+   "status": "running",
+   "started": "2026-12-05T04:07+02:00",
    "branch": "walk5",
    "worktree": "E:/FightCamp/wt/walk2b",
    "brief": "ops/research/TASK_WALK5.md",
-   "note": "his \"Fix the stop first\". Briefed, NOT launched: three workers run (kicks 3, defence 5, progression 4). Launch in the first freed seat; holds Cascadeur; does not merge."
+   "note": "his \"Fix the stop first\". LAUNCHED S600 04:07 in this session's terminal tab c1 (Opus 5.5, auto); worktree E:/FightCamp/wt/walk2b, branch walk5 off main; holds Cascadeur; does not merge - Claude opens the sheets and merges.",
+   "eta": "about 3-4 hours"
   },
   "OVERHAND3": {
    "status": "running",
@@ -119,16 +111,18 @@
    "brief": "ops/research/TASK_OVERHAND3.md",
    "state": "waiting"
   },
-  "RTMIX_CRIT_B": {
-   "status": "running",
-   "seat": "kalli",
-   "started": "2026-12-05T03:10+02:00",
-   "note": "Seat queue SQ366: BALANCE + DEPTH critic of the mix (text only, rules + our bot rows), ops/research/RTMIX1_CRITIC_BRIEF_B.md -> ops/research/RTMIX1_CRITIC_BRIEF_B_KALLI.md. start prints it under SEAT ANSWERS."
-  },
   "RTMIX_CRIT_A": {
    "status": "waiting",
    "seat": "claude-console",
-   "note": "Code-checked critic of the mix (reads rt/, writes its own policies, draws its 10/10): brief docs/rtmix1/CRITIC_BRIEF_A.md. NOT launched: three worker seats full. Launch in the first free seat (node only)."
+   "note": "WAITS for RTMIX2 (ops/research/RTMIX2_SCOPE_S600.md): no critic round on a build that fails bars=2. Code-checked critic of the mix (reads rt/, writes its own policies, draws its 10/10): brief docs/rtmix1/CRITIC_BRIEF_A.md. NOT launched: three worker seats full. Launch in the first free seat (node on"
+  },
+  "PROGRESS5": {
+   "agent": "claude-console",
+   "title": "What an upgrade is, round 5: straight hands that show, heavy hands that do not end bouts early, an honest read by style",
+   "status": "waiting",
+   "started": "",
+   "brief": "ops/research/TASK_PROGRESS5.md",
+   "note": "Briefed S600, NOT launched: seats hold KICKFIGHT3, DEFENCE5, WALK5. Node only, main checkout. Order: after LOCK1A and NIGHTRED598."
   }
  },
  "codex_budget": {

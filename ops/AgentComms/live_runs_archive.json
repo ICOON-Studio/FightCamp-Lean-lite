@@ -26953,6 +26953,42 @@
    "note": "BUILT BY S599 (docs/RTMIX1_RESULT.md): playable at http://127.0.0.1:8797/rt.html v0.599.2 - real fighter pictures, 60% clock, action / answer cards left and right, ten-point card, our holo. Round 14 bars ALL PASS (hands off 16.9, stance only 25.0, fighters 52.5 / 48.3 / 40.6). HIS PLAY IS THE GATE; then two fresh critics (briefs not written).",
    "archived": "2026-12-05T02:48+02:00",
    "archived_by": "S600"
+  },
+  {
+   "agent": "claude-console",
+   "title": "The boots stay on the floor: picture-space foot lock on the shipped runs",
+   "status": "done",
+   "started": "2026-12-04",
+   "brief": "ops/research/TASK_GROUNDLOCK1.md",
+   "note": "S600: branch origin/groundlock1 read (result page, 4 scripts, before / after sheets: feet stay down). MERGE WAITS for a parse check + fight4_screen_test, blocked while the watchdog is RED. TAKEN OVER BY S599 (owner \"Yes, take it over\"). The worker had waited since 20:00 for a go the S596 session never sent: all 18 reaction batches rendered and locked, 144 runs installed at 1024 px, 42 runs need the heads fix (stopped twice by the low-memory reaper, 6 runs half-moved, nothing committed",
+   "worktree": "E:/FightCamp/wt/cascrefine1",
+   "tab": "lean-e1 (S596 tab c59)",
+   "result": "MERGED to main f725d4eff (5 Dec): 144 reaction runs at 1024 px, feet locked, heads offenders 0. NOT YET RUN on main: the Godot picture import + fight4_screen_test / fight4_she_test (PC at 90% memory while he plays; the branch ran both PASS). Critic 3/4/4/4/3 unchanged: names the frozen upper-body guard next.",
+   "archived": "2026-12-05 03:12 board_sync",
+   "id": "GROUNDLOCK1"
+  },
+  {
+   "status": "running",
+   "seat": "kalli",
+   "started": "2026-12-05T03:10+02:00",
+   "note": "Seat queue SQ366: BALANCE + DEPTH critic of the mix (text only, rules + our bot rows), ops/research/RTMIX1_CRITIC_BRIEF_B.md -> ops/research/RTMIX1_CRITIC_BRIEF_B_KALLI.md. start prints it under SEAT ANSWERS.",
+   "id": "RTMIX_CRIT_B",
+   "state": "landed",
+   "landed": "2026-12-05T03:40+02:00",
+   "result": "Kalli: BALANCE 4, DEPTH 4 (ops/research/RTMIX1_CRITIC_BRIEF_B_KALLI.md). Checked in code -> RTMIX2_SCOPE_S600.md"
+  },
+  {
+   "agent": "claude-console",
+   "title": "Progression round 4: an upgrade you can feel - a cheaper card, and a pick between three families",
+   "status": "landed",
+   "started": "2026-12-04T22:08+02:00",
+   "brief": "ops/research/TASK_PROGRESS4.md",
+   "note": "main checkout, node only, 2 processes (DEFENCE5 probes beside it)",
+   "eta": "about 2-3 hours",
+   "id": "PROGRESS4",
+   "state": "landed",
+   "landed": "2026-12-05T04:03+02:00",
+   "result": "FAILED on one row: Sharp hands +8 hit v none 52.3 at N=60 (bar 53-60). Stamina step 57.0 / 54.8 / 52.7, Heavy +1 58.0 (early endings +7.9), Engine +2 56.5, pairs 47.3-54.5, control 51.2. docs/PROGRESS4_RESULT.md (522377b6d). Its by-style reading not carried (per-man shares hold the man's own level) -> TASK_PROGRESS5.md"
   }
  ],
  "KNOWBUILD1": {

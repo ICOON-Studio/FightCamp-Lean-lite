@@ -16,8 +16,17 @@
   jabs; stacked crit bonuses) -> ops/research/TASK_LOCK1A.md (probe first; launch after DEFENCE5).
 - The mix's two critic briefs: docs/rtmix1/CRITIC_BRIEF_A.md (code-checked, console worker, NOT launched) and
   ops/research/RTMIX1_CRITIC_BRIEF_B.md (sent to Kalli, SQ366; answer -> ops/research/RTMIX1_CRITIC_BRIEF_B_KALLI.md).
-- GROUNDLOCK1 was merged by the S599 session (f725d4eff) minutes before this one looked; the import of its ~15k pictures and the
-  three fight-screen tests were started on main (see the handover for the result).
+- GROUNDLOCK1 was merged by the S599 session (f725d4eff) minutes before this one looked; see the next line.
+- GROUNDLOCK1 on main: pictures imported (25 min beside his game), fight4_screen_test failures=0, fight4_she_test failures=0,
+  fight4_overhand_runs_test PASS 20 runs; the before / after films posted -> **Q-S294-394 open**.
+- CARDFACE6 steps 1-3 in-session: HOLOFIX1 had already put our holo on every full card before his answer; what is short is the SMALL
+  faces (no holo) and the defence cards (covered part only whitened). Mock-up from the real card code -> **Q-S294-395 open**
+  (docs/cardface6/sheet.png, docs/CARDFACE6_RESULT.md).
+- THE MIX, critic B (Kalli): BALANCE 4 / DEPTH 4; "the bars are too loose" checked true in the probe -> strict bars (`bars=2`,
+  12 FAIL on v0.599.5), METHOD line, ops/research/RTMIX2_SCOPE_S600.md. First rows run in-session (node, 20 s a row): early endings
+  are a head-health cliff, not the Hurt threshold (her lever 3 was wrong); a dearer evade makes evade-only stronger; her reading of
+  the reaction row was backwards (the FAST man loses) and the control shows defence is automatic (40 of 42 punches blocked late).
+  No number is live yet.
 - Board: 13 collected runs archived; plan, live runs and map cards current.
 - Nightly: 526 pass, the same ten red files NIGHTRED598 covers - nothing new.
 
@@ -31,3 +40,14 @@
 - Eight finished S599 console workers still sit idle in the other session's tabs (~2.4 GB of RAM); this session cannot close them.
 - The ring camera looks at the puncher's side: an elbow going out points at the camera. A pose sheet for an arm shape needs a front
   view beside it (ops/Tools/cascadeur/overhand3/front.py).
+
+## Stage 2 (04:05, after PROGRESS4 landed)
+- PROGRESS4 collected (522377b6d, docs/PROGRESS4_RESULT.md): FAILED on one row. The -1 stamina step passes on three cards (57.0 /
+  54.8 / 52.7), Heavy hands +1 58.0 (early endings +7.9, over the +5 stop bar), Engine +2 56.5, family pairs 47.3-54.5, control
+  51.2. Sharp hands as +hit does not show (52.3 at N=60, bar 53-60).
+- Checked in its probe: the worker's "Sharp hands is the out-fighter's pick, it hurts the pressure fighter" does NOT hold. The
+  per-man share is that man against the whole field (control row: silk 61.9 / iron 39.1 / ghost 51.9) at n=160 (+/- 8). Not carried.
+  Side finding: at 10 cards and the level-1 bot the out-fighter beats the field about 60-40 over the pressure fighter.
+- ops/research/TASK_PROGRESS5.md briefed (a per-man baseline row first; Sharp hands as +1 damage on straights or a landed straight
+  paying 1 stamina back; Heavy capped to the 2-stamina hooks or the hook line; no bigger hit step). Not launched: seats full.
+- WALK5 launched 04:07 in the freed seat (terminal tab c1, worktree walk2b, branch walk5). PC GREEN (RAM 68%, 52 C).
