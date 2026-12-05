@@ -52,39 +52,62 @@ static func beats_with(N: Dictionary, L: Array) -> Array:
 	return out
 
 
-## why the deciding punch got in: the rules' record of what it met (e.c)
+## why the deciding punch got in: the rules' record of what it met (e.c), as a clause after "because" (RESOLVE3 item 2: one
+## sentence, no colon chains; a counter after his feint says the feint, never "after a miss")
 static func _reason(N: Dictionary, e: Dictionary, L: Array) -> String:
 	var c: Dictionary = e.get("c", {}) if e.get("c") is Dictionary else {}
 	var d: int = 1 - int(e.k)
 	var a: String = "broken" if W.jt(c.get("bk")) else (str(c.get("a")) if W.jt(c.get("a")) else "none")
+	var wd: String = "were" if _me(N, d) else "was"
+	var who: String = _wl(N, d)
 	if a == "counter":
-		return "a free counter after a miss"
+		var feint := false
+		var miss := false
+		for l in L:
+			if is_same(l, e):
+				break
+			if W.f(l, "feint") and int(l.get("k", -1)) == d:
+				feint = true
+			if W.f(l, "p") and int(l.k) == d and not (str(l.get("res")) in ["hit", "crit"]):
+				miss = true
+		if feint:
+			return "%s %s open after %s feint" % [who, wd, _his(N, d)]
+		if miss:
+			return "%s %s open after %s miss" % [who, wd, _his(N, d)]
+		return "it was a free counter"
 	if W.jt(c.get("p")):
-		return "%s %s stops %s%%, not this one" % [_whose(N, d), DEFN.get(a, "defence"), W.js(c.p)]
+		return "%s %s only stops %s%%" % [_whose(N, d).to_lower() if _me(N, d) else _whose(N, d), DEFN.get(a, "defence"), W.js(c.p)]
 	if a == "trade":
-		return "%s punched back into it" % _who(N, d)
-	if a == "in" or a == "back":
-		return "%s stepped %s%s" % [_who(N, d), a, ", right onto it" if a == "in" else ", it still reached"]
+		return "%s punched back into it" % who
+	if a == "in":
+		return "%s stepped in right onto it" % who
+	if a == "back":
+		return "it still reached when %s stepped back" % who
 	if DEFN.has(a) and a != "guard" and a != "cover":
 		return "%s %s cannot stop it" % [_his(N, d), DEFN[a]]
 	if a == "broken":
-		return "%s guard was broken" % _whose(N, d)
+		return "%s guard was broken" % (_whose(N, d).to_lower() if _me(N, d) else _whose(N, d))
 	if a == "guard" or a == "cover":
 		return "it beat %s guard" % _his(N, d)
 	if a == "clinch" or a == "caught_clinch":
-		return "%s went for the tie-up" % _who(N, d)
+		return "%s went for the tie-up" % who
 	if a == "bit":
-		return "%s bit on the feint" % _who(N, d)
+		return "%s bit on the feint" % who
 	if a == "caught_back" or a == "caught_in":
-		return "%s %s caught stepping %s" % [_who(N, d), "were" if _me(N, d) else "was", "in" if a == "caught_in" else "back"]
-	var punching := false
+		return "%s %s caught stepping %s" % [who, wd, "in" if a == "caught_in" else "back"]
 	for l in L:
 		if W.f(l, "p") and int(l.k) == d:
-			punching = true
-	return "%s had no defence%s" % [_who(N, d), (" - %s punching" % ("you were" if _me(N, d) else "he was")) if punching else ""]
+			return "%s %s punching too" % [who, wd]
+	return "%s had no defence" % who
 
 
-## the beat that decided the exchange: {i (1-based beat number), n, b, e, w (the winner, -1 even), text (the Why)} or {} (no damage)
+## "you" or his name, mid-sentence
+static func _wl(N: Dictionary, k) -> String:
+	return "you" if _me(N, k) else str(N.names[int(k)])
+
+
+## the beat that decided the exchange: {i (1-based beat number), n, b, e, w (the winner, -1 even), text (the Why)} or {} (no damage).
+## The Why is ONE sentence with the beat's number as a tag [n] (the booth paints it yellow)
 static func decided(N: Dictionary, L: Array) -> Dictionary:
 	var B: Array = beats_with(N, L)
 	var t := [0, 0]
@@ -109,8 +132,13 @@ static func decided(N: Dictionary, L: Array) -> Dictionary:
 	var b: Dictionary = B[best].b
 	var e: Dictionary = B[best].e
 	var nm: String = str(W.card(N, b.id).get("n", b.id))
-	var text: String = "%s %s (beat %d), %d to the %s: %s." % [_whose(N, b.k), nm, best + 1, int(b.dmg), str(b.zone), W.cap(_reason(N, e, L))]
-	return {"i": best + 1, "n": B.size(), "b": b, "e": e, "w": w, "text": ("Even - the biggest: " + text) if w < 0 else text}
+	var why: String = _reason(N, e, L)
+	var text: String
+	if w < 0:
+		text = "The biggest punch was %s %s [%d], %d to the %s, because %s." % [_whose(N, b.k).to_lower() if _me(N, b.k) else _whose(N, b.k), nm, best + 1, int(b.dmg), str(b.zone), why]
+	else:
+		text = "%s %s [%d] landed %d to the %s because %s." % [_whose(N, b.k), nm, best + 1, int(b.dmg), str(b.zone), why]
+	return {"i": best + 1, "n": B.size(), "b": b, "e": e, "w": w, "text": text}
 
 
 ## the verb follows the damage, not the crit flag (critic item 7): a small crit says HITS, a big plain hit says ROCKS

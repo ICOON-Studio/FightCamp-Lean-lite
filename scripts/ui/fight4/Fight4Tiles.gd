@@ -11,6 +11,7 @@ const TILE_W := 300.0   # HUDC2 (critic 1 item 12): the row fills its band - a s
 const GAP := 8.0
 const HEAD_H := 24.0
 const PIC_H := 104.0
+static var dec := {}       # RESOLVE3: the deciding punch {side, name, nth} (Fight4Resolve._end) - its tile says DECIDED IT
 static var end_x := 0.0   # RESOLVE2: while the beats play, the row ends here (Fight4Resolve sets it) - the duel lane takes the middle
 
 
@@ -55,6 +56,8 @@ static func draw(parent: Control, data: Dictionary, title: String, sub: String, 
 	var n := cols.size()
 	var w := minf(TILE_W, (r.size.x - GAP * (n - 1)) / n)
 	var h := r.size.y - 28.0
+	var seen := 0
+	var real := 0   # RESOLVE3 item 7: the last beat that was played (a ghost tile's combination broke there)
 	for i in n:
 		var c: Dictionary = cols[i]
 		var main := _main(c)
@@ -63,7 +66,29 @@ static func draw(parent: Control, data: Dictionary, title: String, sub: String, 
 		var other: Dictionary = _answer(c["he" if main.side == "me" else "me"])
 		if other.is_empty():   # HUDC4 (critic 3 item 5): a line for each man, always - the other man did nothing this beat
 			other = no_answer(main.cell)
-		_tile(parent, Rect2(r.position.x + i * (w + GAP), r.position.y + 28.0, w, h), i + 1, main.cell, main.side, other, him, c.get("pic", {}))
+		var tr := Rect2(r.position.x + i * (w + GAP), r.position.y + 28.0, w, h)
+		if str(main.cell.cls).contains(" gh") and real > 0:
+			main.cell = main.cell.duplicate()
+			main.cell.stamp = "NOT THROWN"
+			main.cell.tip = "Not thrown - the combination was broken at beat %d: %s." % [real, str(main.cell.get("sub", ""))]
+		elif not str(main.cell.cls).contains(" gh"):
+			real = i + 1
+		_tile(parent, tr, i + 1, main.cell, main.side, other, him, c.get("pic", {}))
+		if not dec.is_empty() and main.side == str(dec.side) and str(main.cell.title).trim_prefix("the same ").to_lower() == str(dec.name).to_lower():
+			seen += 1
+			if seen == int(dec.nth):
+				_dec_tag(parent, tr)
+
+
+## RESOLVE3 (critic item 9, the web's mark): the deciding punch's tile - a gold frame and DECIDED IT
+static func _dec_tag(parent: Control, r: Rect2) -> void:
+	var f := Kit.box(parent, r, Color(0, 0, 0, 0), Kit.GOLD, 4, 4)
+	f.name = "Decided"
+	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tw: float = Kit.font_of("bold").get_string_size("DECIDED IT", HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 16.0
+	var tag := Kit.box(parent, Rect2(r.end.x - tw - 8.0, r.position.y + 30.0, tw, 26), Kit.GOLD, Kit.CLEAR, 2)
+	tag.name = "DecidedTag"
+	_whole(Kit.put(tag, "DECIDED IT", 18, Kit.INK, Rect2(8, 0, tw - 12, 26), HORIZONTAL_ALIGNMENT_LEFT, "bold"))
 
 
 ## the beat's main cell: the man who did something (a punch, a feint, a step), else the first cell there is
@@ -110,6 +135,7 @@ static func _first(list: Array) -> Dictionary:
 ## never a one-man card painting), and under it one line a man in his colour: "YOU  Left Hook" / "IRON  Block high  STOPS IT".
 ## A move and its answer share the tile. No arrow glyph (the old "> " came out as a broken "I," in the slanted type).
 const LINE_H := 30.0
+const TWO_ROWS_W := 236.0   # RESOLVE3: under this a man's line takes two rows (who + what, then the result)
 const STRIP_H := 26.0
 ## the pair in a 480 px frame stands in x 105..445, y 78..250 (head to knee): the crop, in frame units
 const CROP := Rect2(105.0 / 480.0, 78.0 / 480.0, 340.0 / 480.0, 172.0 / 480.0)
@@ -131,7 +157,8 @@ static func _tile(parent: Control, r: Rect2, n: int, c: Dictionary, side: String
 	Kit.help(t, tip, "up")
 	if cls.contains(" gh"):
 		t.modulate = Color(1, 1, 1, 0.55)
-	var ph := r.size.y - LINE_H * 2 - 8.0
+	var rows := 2 if r.size.x < TWO_ROWS_W else 1   # RESOLVE3 (critic item 3): a narrow tile gives each man two rows of whole words
+	var ph := r.size.y - LINE_H * 2 * rows - 8.0
 	var well := Kit.box(t, Rect2(3, 3, r.size.x - 6, ph - 3), Color(0.10, 0.12, 0.18, 1.0), Kit.CLEAR, 3)
 	well.name = "Pic"
 	well.clip_contents = true
@@ -151,15 +178,17 @@ static func _tile(parent: Control, r: Rect2, n: int, c: Dictionary, side: String
 				_swap = ShaderMaterial.new()
 				_swap.shader = load("res://scripts/ui/fight4/kit_swap.gdshader")
 			tr.material = _swap
-	var strip := Kit.slab(t, Rect2(-8, 0, minf(150.0, r.size.x * 0.5), STRIP_H), Kit.PUR if cls.contains(" fe") else col)
-	Kit.put(strip, "%s - %d" % [preload("res://scripts/ui/fight4/Fight4Watch.gd").side_word(side, him), n], 16, Color.WHITE, Rect2(14, 0, minf(150.0, r.size.x * 0.5) - 18, STRIP_H), HORIZONTAL_ALIGNMENT_LEFT, "slant")
+	var stxt := "%s - %d" % [preload("res://scripts/ui/fight4/Fight4Watch.gd").side_word(side, him), n]
+	var sw := minf(r.size.x - (66.0 if on else 4.0), maxf(minf(150.0, r.size.x * 0.5), Kit.font_of("bold").get_string_size(stxt, HORIZONTAL_ALIGNMENT_LEFT, -1, maxi(16, Kit.MIN_TEXT)).x + 28.0))   # RESOLVE3: never cut
+	var strip := Kit.slab(t, Rect2(-8, 0, sw, STRIP_H), Kit.PUR if cls.contains(" fe") else col)
+	_whole(Kit.put(strip, stxt, 16, Color.WHITE, Rect2(14, 0, sw - 18, STRIP_H), HORIZONTAL_ALIGNMENT_LEFT, "slant"))
 	if on:
 		var now := Kit.slab(t, Rect2(r.size.x - 62, 3, 56, 22), Kit.GOLD)
 		Kit.put(now, "NOW", 16, Kit.INK, Rect2(0, 0, 56, 22), HORIZONTAL_ALIGNMENT_CENTER, "slant")
 	var y := ph + 2.0
-	_line(t, Rect2(8, y, r.size.x - 16, LINE_H), side, him, c)
+	_line(t, Rect2(8, y, r.size.x - 16, LINE_H * rows), side, him, c)
 	if not other.is_empty():
-		_line(t, Rect2(8, y + LINE_H, r.size.x - 16, LINE_H), "he" if side == "me" else "me", him, other)
+		_line(t, Rect2(8, y + LINE_H * rows, r.size.x - 16, LINE_H * rows), "he" if side == "me" else "me", him, other)
 
 
 ## the ring picture cropped to the band behind the men (ropes, crowd, lights), cached
@@ -222,28 +251,48 @@ static func _line(t: Control, r: Rect2, side: String, him: String, c: Dictionary
 		rc = Kit.GOLD
 	# HUDC6 (critic 5 item 7: "the result word big ... no '...' - shorten the name (L HOOK)"): who + what at 18 px, the result
 	# at 26 px in its colour; a long name is shortened (Left -> L, Right -> R, then its last words dropped), never cut with "..."
-	var f: Font = Kit.font_of("arcade")
+	# RESOLVE3 (critic item 3: "chips: 2 lines of whole words, no ellipsis"): every word whole - sizes step down, a long name drops
+	# whole words; a narrow tile (r taller than one row) puts the result on its own row under who + what
+	var two: bool = r.size.y > LINE_H + 1.0
 	var fs := 18
 	var rs := 26
-	if res != "" and f.get_string_size(res, HORIZONTAL_ALIGNMENT_LEFT, -1, rs).x > r.size.x * 0.5 and RegEx.create_from_string(" (HEAD|BODY)$").search(res) != null:
-		res = res.substr(0, res.rfind(" "))   # "CRIT -26 HEAD" -> "CRIT -26" (the hover has the rest)
-	while rs > 20 and res != "" and f.get_string_size(res, HORIZONTAL_ALIGNMENT_LEFT, -1, rs).x > r.size.x * 0.55:
+	var sz := func(s: String, n: int) -> float: return Kit.font_of("bold" if n < 20 else "arcade").get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, maxi(n, Kit.MIN_TEXT)).x   # Kit.label: arcade under 20 px draws in bold
+	var rw: float = r.size.x if two else r.size.x * 0.55
+	while rs > 16 and res != "" and sz.call(res, rs) > rw:
 		rs -= 1
-	var wr := f.get_string_size(res, HORIZONTAL_ALIGNMENT_LEFT, -1, rs).x + 6.0 if res != "" else 0.0
-	var w1 := f.get_string_size(who, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 6.0
-	var room := r.size.x - w1 - 6.0 - (wr + 8.0 if res != "" else 0.0)
-	what = short_name(what, room, f, fs)
+	if res != "" and sz.call(res, rs) > rw and RegEx.create_from_string(" (HEAD|BODY)$").search(res) != null:
+		res = res.substr(0, res.rfind(" "))   # "CRIT -26 HEAD" -> "CRIT -26" (the hover has the rest)
+	while fs > 14 and sz.call(who, fs) + 6.0 > r.size.x * 0.5:
+		fs -= 1
+	var w1: float = sz.call(who, fs) + 6.0
+	while not two and rs > 14 and res != "" and w1 + 6.0 + sz.call(res, rs) + 6.0 > r.size.x:
+		rs -= 1
+	if not two and res != "" and w1 + 6.0 + sz.call(res, rs) + 6.0 > r.size.x and RegEx.create_from_string(" (HEAD|BODY|LEGS)$").search(res) != null:
+		res = res.substr(0, res.rfind(" "))
+	var wr: float = sz.call(res, rs) + 6.0 if res != "" else 0.0
+	var room: float = r.size.x - w1 - 12.0 - (wr + 8.0 if res != "" and not two else 0.0)
+	what = short_name(what, room, Kit.font_of("bold" if fs < 20 else "arcade"), maxi(fs, Kit.MIN_TEXT))
+	if sz.call(what, fs) > room:
+		what = ""   # not one whole word fits: the hover keeps it
+	var y0 := r.position.y + 4.0
 	var x := r.position.x
-	Kit.outline(Kit.put(t, who, fs, col.lightened(0.15), Rect2(x, r.position.y + 4.0, w1, r.size.y), HORIZONTAL_ALIGNMENT_LEFT, "arcade"))
+	_whole(Kit.outline(Kit.put(t, who, fs, col.lightened(0.15), Rect2(x, y0, w1, LINE_H), HORIZONTAL_ALIGNMENT_LEFT, "arcade")))
 	x += w1 + 6.0
-	var ww := minf(f.get_string_size(what, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 6.0, maxf(30.0, room))
-	var wl := Kit.put(t, what, fs, Kit.TXT, Rect2(x, r.position.y + 4.0, ww, r.size.y), HORIZONTAL_ALIGNMENT_LEFT, "arcade")
-	wl.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
-	x += ww + 8.0
+	if what != "":
+		var ww: float = sz.call(what, fs) + 6.0
+		_whole(Kit.put(t, what, fs, Kit.TXT, Rect2(x, y0, ww, LINE_H), HORIZONTAL_ALIGNMENT_LEFT, "arcade"))
+		x += ww + 8.0
 	if res != "":
-		var rl := Kit.outline(Kit.put(t, res, rs, rc, Rect2(x, r.position.y - 2.0, maxf(10.0, r.end.x - x), r.size.y + 4.0), HORIZONTAL_ALIGNMENT_LEFT, "arcade"))
+		var at := Vector2(r.position.x + 4.0, y0 + LINE_H - 4.0) if two else Vector2(x, r.position.y - 2.0)
+		var rl := _whole(Kit.outline(Kit.put(t, res, rs, rc, Rect2(at, Vector2(wr, LINE_H + 4.0)), HORIZONTAL_ALIGNMENT_LEFT, "arcade")))
 		rl.name = "Result"
-		rl.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+
+
+## RESOLVE3: a label that never clips nor trims (its box is sized to its words)
+static func _whole(l: Label) -> Label:
+	l.clip_text = false
+	l.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	return l
 
 
 ## a move name that fits w px: "Left Body Hook" -> "L Body Hook" -> "L Body" ... never "..."

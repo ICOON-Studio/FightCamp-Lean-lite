@@ -224,3 +224,8 @@
 - REFHIT1: the shipped hit pictures are too big and frozen before contact (jab 1.30 v film 0.3-0.8 head widths, cross 2.01 v 0.5-1.0); verdict per family; sheets to him.
 - IRONREAD1: Ironbound's synergy machinery beside our shortlist; page to him. CARDREF1 table fixed.
 - MOVEPUNCH1 phase A launched (tab c23). LIVEGUARD1's docs + tools cherry-picked to main. LOCK1AP's gate still running the suite.
+
+## Stage 25 (14:00: LOCK1AP + RESOLVE3 merged, KICKBAL1 + KICKUI1 launched)
+- LOCK1AP merged (824b45bd5): the clinch fixes ON in both homes. The new seed-77 bout reached an old picture gap (a chained plan opening on two guard steps); Fight4RingPlay.gd now drops both.
+- RESOLVE3 merged (3d4c476dc): the plain headline and the round-3 beat screen in both homes; narration fixtures re-dumped on the merged rules. Stills to him. Critic brief TASK_RESOLVE3C written, not launched (seats full).
+- KICKBAL1 (tab c24) and KICKUI1 (tab c25) launched. MOVEPUNCH1 still running (tab c23).

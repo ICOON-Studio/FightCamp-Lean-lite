@@ -44,7 +44,7 @@ const TUNE := {
 	"pBodyCrit": 30,
 	"bdAll": 0, "bdHit": 0, "headDrain": 0, "bdPress": 1, "bdPressHit": 0,
 	"judge": 2, "kdWin": 3, "kdChin": 12, "kdLight": 0, "counterW": 2, "counterMinW": 1, "tie": 1, "clinchLead": 0, "jabLead": 1, "walkThrough": 1, "heavyMiss": 1,
-	"blockPay": 0, "landBack": 0, "clinchNoBack": 2, "clinch2": 0, "slipFirst": 0, "counterLead": 1, "leadMore": 0, "outBody": 1, "hurtWin": 0, "wide": 0,
+	"blockPay": 0, "landBack": 0, "clinchNoBack": 2, "clinch2": 60, "slipFirst": 0, "counterLead": 1, "leadMore": 0, "outBody": 1, "hurtWin": 0, "wide": 0,
 	"breakLead": 0, "breakStay": 0, "blockW": 0, "shortLead": 0,
 	"tiredDef": 5, "blockKeep": 0, "tradeLead": 0,   # FIGHT4FIX1 (S597): tired block / slip -N, a block alone keeps the lead with the leader, a harder trade takes it
 	# KICKFIGHT1 (S597): the kickboxing deck (only read in a kickboxing bout, G.kb) - fight4_rules.mjs TUNE has the meaning of each
@@ -70,6 +70,9 @@ const TUNE := {
 	# then the closer work - never above clean punching or a knockdown. ON since CARDS2 (docs/CARDS2_RESULT.md); genTie 0 = the old card. wideRatio: 10-8 by margin also
 	# needs the loser under P% of the winner's points (only with wide). proto/twohands/core/fight4_rules.mjs is the source.
 	"genTie": 1, "genClose": 1, "genRopes": 1, "genPush": 1, "aggrLead": 1, "aggrRopes": 1, "aggrHold": 2, "wideRatio": 0,
+	# LOCK1A (S600) / LOCK1AP: clinchUp N = a hold against a lead that opens with an Uppercut or a Left Body Hook is N lower (ON 25);
+	# clinchRise, gasOne, critCap, critCapBW stay 0 (fight4_rules.mjs TUNE says each)
+	"clinchRise": 0, "clinchUp": 25, "gasOne": 0, "critCap": 0, "critCapBW": 0,
 	"moves": 2, "seqMax": 4,
 }
 const POOL := {
@@ -79,7 +82,7 @@ const POOL := {
 }
 const CORNER := {"legs": "Legs", "body": "Body", "cut": "Head"}
 ## fight4_bots.mjs BOT (the house bot's weights); a bot holds its own copy
-const BOT := {"coast": 0, "shell": 0, "N": 60, "K": 6, "M": 6, "noise": 0.1, "lead": 4, "kd": 12, "pos": 0.3, "ropes": 2, "pts": 2, "prior": 1, "see": 4, "pb": 1, "pr": 1, "gen": 8, "genR": 0, "trust": 2, "posSample": 0, "posNext": 0, "posTurn": 0, "stVal": 0, "breathVal": 0, "ded": 15, "legs": 0.5, "legHurt": 4}
+const BOT := {"coast": 0, "shell": 0, "N": 60, "K": 6, "M": 6, "noise": 0.1, "lead": 4, "kd": 12, "pos": 0.3, "ropes": 2, "pts": 2, "prior": 1, "see": 4, "pb": 1, "pr": 1, "gen": 8, "genR": 0, "trust": 2, "posSample": 0, "posNext": 0, "posTurn": 0, "stVal": 0, "breathVal": 0, "ded": 15, "legs": 0.5, "legHurt": 4, "reserve": 6}
 
 
 static func rng_of(seed) -> Rng:

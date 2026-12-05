@@ -52,9 +52,8 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   not only the rolled-back batch. PROGRAM: LIVEGUARD1 (phase A done, Q-400) -> MOVEPUNCH1 (LAUNCHED 13:09, tab c23, worktree
   E:/FightCamp/wt/walk2b, branch movepunch1, ops/research/TASK_MOVEPUNCH1.md: phase A = lead-in + six reactions at film size,
   proof only) -> ONE re-render for both phase Bs on his word -> hooks with the whole body -> 3 camera mock-ups -> KO crumple.
-- HIS KICKBOXING REVIEW (saved ops/research/KICKREVIEW_S600.md): 9 screen bugs -> ops/research/TASK_KICKUI1.md (launch when
-  RESOLVE3 merges: one fight-screen worker); balance -> ops/research/TASK_KICKBAL1.md (launch when LOCK1AP is merged; JS probe,
-  fixed-plan search first). His three first: one combination rule and message at the click; nerf the Teep or a missed one costs
+- HIS KICKBOXING REVIEW (saved ops/research/KICKREVIEW_S600.md): 9 screen bugs -> ops/research/TASK_KICKUI1.md (RUNNING,
+  tab c25); balance -> ops/research/TASK_KICKBAL1.md (RUNNING, tab c24; JS probe, fixed-plan search first). His three first: one combination rule and message at the click; nerf the Teep or a missed one costs
   the lead; a real leg slide + a legs corner card. Kick art + kickboxing house fighters queued.
 - IRONBOUND: "the game is installed on e ? what is the problem ?" DONE: packs unscrambled statically (memory:
   reference_ironbound_packs_readable_s600), study merged (ops/research/IRONREAD1_IRONBOUND_SYNERGIES.md, docs/synergy1/
@@ -86,11 +85,10 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   (ops/research/defence5/CRITIC_BRIEF_A.md / _B.md) are NOT run: the round failed its own bars, DEFENCE6 comes first.
 - RTMIX3: LANDED in 25 min, v0.600.2 live (see THE MIX above).
 - LOCK1A: LANDED 11:08 DONE (probe passed: clinch2 60 + clinchUp 25 + BOT.reserve 6; the crit cap fails and stays off; docs/LOCK1A_RESULT.md).
-- LOCK1AP: LANDED 12:50, PASSED, NOT MERGED (branch lock1ap 1fb34736b, worktree E:/FightCamp/wt/match32, tab c16 may still be
-  open): clinch2 60 + clinchUp 25 + BOT.reserve 6 ON in both homes; ported row = LOCK1A's (clinch 35.6, bot empty 8.6%, thinking
-  56.0). FIRST JOB: `python ops/Tools/check_workflow.py branch origin/lock1ap LOCK1AP`, merge by diff (its version.js line says
-  0.600.8 - renumber 0.600.10), rules-match + screen + fightnet tests, then cup round 2, PROGRESS5, DEFENCE6's brief, KICKBAL1's
-  brief. The public site then runs OLDER rules than main: a push needs his word.
+- LOCK1AP: MERGED 13:48 (824b45bd5): clinch2 60 + clinchUp 25 + BOT.reserve 6 ON in both homes, page v0.600.10. A rules change
+  moves the seed-77 bout: re-dump narrate.json then resolve_why.json (node proto/twohands/tools/narrate4_dump.mjs, then
+  resolve_why_dump.mjs) and run fight4_screen_test. NEXT on it: cup round 2, PROGRESS5, DEFENCE6. The public site runs OLDER rules
+  than main: a push needs his word.
 - RTMIX_CRIT_A: LANDED (4 / 4, see THE MIX above).
 - RTMIX4: LANDED 05:57, FAILED its full bar set; its set 01 is live as v0.600.3 (see THE MIX above). Tab closed.
 - NIGHTRED598: LANDED 07:11, DONE and MERGED (fc35df7e9): the ten red nightly tests are green on main (run by S600). Colours
@@ -105,10 +103,11 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
 - RESOLVE2: MERGED 10:52 as a squash (9fe34f19c, page v0.600.7 + the .exe; its stills live in ops/previews/resolve2/stills, not in git).
   Gate note: 12 helper files read as outside OWNS (prose ownership again) - read and accepted by Claude; 7 checks pass on the merged tree.
 - RESOLVE2C: LANDED 10:57, 6 of 10 (bar 7): docs/resolve2/critic_review.md + critic_10.png.
-- RESOLVE3: LAUNCHED 12:07, S600 terminal tab (worktree E:/FightCamp/wt/kickfight3 reused, branch resolve3; the ONLY worker on the fight
-  screen): ops/research/TASK_RESOLVE3.md. Item 0 is HIS, 5 Dec, on the headline "IRON WINS IT - 5 TO 3 DAMAGE": "what does that mean"
-  -> new words "IRON DID MORE DAMAGE: 5 TO YOUR 3" in both homes; then the critic's list. Collect docs/RESOLVE3_RESULT.md there: open
-  the stills at 1080 and 945 in both homes, gate, merge, then a fresh critic (bar 7). Then LIVEGUARD1 takes the fight-screen seat.
+- RESOLVE3: MERGED 13:54 (3d4c476dc), page v0.600.11 + the .exe: "IRON DID MORE DAMAGE: 5 TO YOUR 3", held beats, one-line Why,
+  nothing cut; two stills sent to him. CRITIC NOT RUN YET: ops/research/TASK_RESOLVE3C.md (bar 7) on the first free seat. Seen by
+  S600 for the next round: web strip tile words wrap, DOWN stamp on the STAMINA label, both men stand on YOU ARE DOWN.
+- KICKBAL1: LAUNCHED 13:49, tab c24, worktree E:/FightCamp/wt/kickfight2, branch kickbal1 (JS probe, nothing ON).
+- KICKUI1: LAUNCHED 13:55, tab c25, worktree E:/FightCamp/wt/kickfight3, branch kickui1 (the ONLY fight-screen worker; v0.600.12).
 - SYNERGY1 (HIS ASK, 5 Dec: "we need some more synergies like shorten the cooldown of next card , bring back a card from discard pile,
   draw a card from the draw pile, next shot guarantee crit ... you can propose you ideas here to approve for investing in them or no";
   then "some good ideas here, ask dola,arena,goose,ziva,ludo,grokbots,chatgpt for more synergies and mechanics" and "also check your

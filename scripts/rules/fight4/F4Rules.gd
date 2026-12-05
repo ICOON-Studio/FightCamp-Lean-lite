@@ -395,7 +395,7 @@ static func advance(G: Dictionary) -> Dictionary:
 				var opts2: Array = []
 				if fo.st >= 1 and not fo.broken and fo.gm > 0 and a.t != "cover":
 					opts2.append({"t": "cover"})
-				if C.dist(G) <= 2 and fo.st >= T.clinchCost and a.t != "clinch":
+				if C.dist(G) <= 2 and fo.st >= C.P.clinch_cost_of(T, fo) and a.t != "clinch":
 					opts2.append({"t": "clinch"})
 				if a.t != "trade":
 					for x in C.payable(G, o).slice(0, 3):
@@ -439,7 +439,7 @@ static func react(G: Dictionary, ch: Dictionary) -> Dictionary:
 		cur.ans = {"t": "cover"}
 		C.say(G, f.n + " covers up", {"note": 1, "k": who})
 	elif c.t == "clinch":
-		f.st -= T.clinchCost
+		f.st -= C.P.clinch_cost_of(T, f)
 		cur.ans = {"t": "clinch"}
 		Cl.try_clinch(G)
 	elif c.t == "fire":

@@ -45,3 +45,33 @@ static func any_rear(c: Array) -> bool:
 		if D.CARDS[id].get("hand", "") == "rear":
 			return true
 	return false
+
+
+## LOCK1A (S600, ON since LOCK1AP): the clinch roll - his hold %, clinch2 for the second hold of a round, holdAfterWarn after
+## the warning, clinchUp N less against a lead that opens with an Uppercut or a Left Body Hook (never under 5)
+static func clinch_up_hit(T: Dictionary, G) -> bool:
+	if not T.clinchUp or G == null or not G.get("cur", null) or not G.cur.get("combo", null):
+		return false
+	return ["upper", "bhook"].has(G.cur.combo[0])
+
+
+static func clinch_p(T: Dictionary, f: Dictionary, G = null):
+	var p = T.clinch
+	if T.holdAfterWarn and T.holdWarn and f.clR >= T.holdWarn - 1:
+		p = T.holdAfterWarn
+	elif T.clinch2 and f.clR >= 1:
+		p = T.clinch2
+	return max(5, p - (T.clinchUp if clinch_up_hit(T, G) else 0))
+
+
+## LOCK1A clinchRise (0): each hold after his first held one of a round costs N more
+static func clinch_cost_of(T: Dictionary, f: Dictionary):
+	return T.clinchCost + (T.clinchRise * f.get("clR", 0) if T.clinchRise else 0)
+
+
+## LOCK1A gasOne (0): a trade into a lone light punch from a leader under 3 stamina costs N more
+static func gas_extra(T: Dictionary, G: Dictionary):
+	var cur = G.get("cur", null)
+	if T.gasOne and cur and G.f[cur.k].st < 3 and cur.combo.size() == 1 and D.CARDS[cur.combo[0]].w == 1:
+		return T.gasOne
+	return 0

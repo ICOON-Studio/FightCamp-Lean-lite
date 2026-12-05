@@ -27304,6 +27304,36 @@
    "state": "done",
    "landed": "2026-12-05T13:09+02:00",
    "result": "DONE in 7 min (99881ca6d, cherry-picked to main fa77c44b3): ops/research/IRONREAD1_IRONBOUND_SYNERGIES.md (14 levers, the Berserker end to end: 32 damage from 5 cards in the right order v 25, their bot, A-H beside theirs, 3 new LATER ideas), CARDREF1 section 5 + table fixed by S600, docs/synergy1/ironbound.png opened (nothing cut) and sent to him. No shortlist verdict changes; caps to add to A, B, D; our house bot must price a sure crit and a resting card before A or C can be measured."
+  },
+  {
+   "agent": "claude-console",
+   "title": "Lock the fight, the port: the clinch fix and the house fighter's breath go into the game (page + .exe)",
+   "status": "done",
+   "started": "2026-12-05T11:20+02:00",
+   "branch": "lock1ap",
+   "worktree": "E:/FightCamp/wt/match32",
+   "brief": "ops/research/TASK_LOCK1AP.md",
+   "eta": "about 2 hours",
+   "note": "LANDED 12:50 (branch lock1ap 1fb34736b, pushed, NOT merged): clinch2 60 + clinchUp 25 + BOT.reserve 6 ON in both homes; ported row = LOCK1A D2 (budgeted clinch 35.6 PASS, bot at <=1 stamina 8.6% PASS, thinking premium 56.0 PASS). Its version.js line says 0.600.8 (taken on main): renumber to 0.600.10 at the merge. Gate: python ops/Tools/check_workflow.py branch origin/lock1ap LOCK1AP; merge by diff; TESTS fight4_rules_match_test fight4_screen_test fightnet tests. Then close tab c16 at its idle prompt.",
+   "landed": "2026-12-05T14:00+02:00",
+   "id": "LOCK1AP",
+   "state": "done",
+   "result": "MERGED 13:48 (824b45bd5, pushed): clinch2 60 + clinchUp 25 + BOT.reserve 6 ON in both homes, page line v0.600.10. Gate: only its log files read as outside the list. In the merge: Fight4Answer.gd + f4_server.mjs pass the bout to clinch_p; Fight4RingPlay.gd drops BOTH leading guard steps of a chained plan (a body jab into a low block: the new seed-77 bout reached it, screen test red -> green). rules_match / bot_match / rules_edge / screen PASS, FIGHT4_CHECK 157. The public site still runs the older rules: a push needs his word."
+  },
+  {
+   "agent": "claude-console",
+   "title": "The beat screen, round 3: plain words for who did more damage, nothing cut, cards that hit each other",
+   "status": "done",
+   "started": "2026-12-05T12:07+02:00",
+   "branch": "resolve3",
+   "worktree": "E:/FightCamp/wt/kickfight3",
+   "brief": "ops/research/TASK_RESOLVE3.md",
+   "eta": "2-3 hours",
+   "note": "LAUNCHED S600 12:07, terminal tab (Opus 5.5, auto): item 0 = his \"what does that mean\" on \"IRON WINS IT - 5 TO 3 DAMAGE\" (new words: IRON DID MORE DAMAGE: 5 TO YOUR 3), then the critic's list. The ONLY worker on the fight screen. Does not merge. After the merge: a fresh critic (bar 7), then LIVEGUARD1.",
+   "id": "RESOLVE3",
+   "state": "done",
+   "landed": "2026-12-05T14:00+02:00",
+   "result": "MERGED 13:54 (3d4c476dc, pushed), page v0.600.11 + the .exe: plain headline, held beats, one-sentence Why, nothing cut (new fight4_resolve_fit_test), card strike, number to the body figure, feint once, NOT THROWN names the beat, DECIDED IT, DOWN. Gate: tests pass, six web helper files outside the shorthand list (read, accepted). narrate.json + resolve_why.json re-dumped on the merged clinch rules. Stills opened by S600 at 1080 and 945 in both homes; two sent to him + review page. Seen, for the critic: web strip tile words wrap (IRON Block / high), the DOWN stamp sits on the STAMINA label, the ring still shows both men standing on YOU ARE DOWN. NOT REACHED: the web strip header can show the previous exchange; the rest of the .exe layout."
   }
  ],
  "KNOWBUILD1": {

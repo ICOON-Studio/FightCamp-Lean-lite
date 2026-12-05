@@ -149,11 +149,11 @@ func draw_answer(left: Control, hand: Control) -> void:
 		"cb": scr.answer_done.bind(tr[0] if tr.size() else {}),
 		"tip": "# Trade\nHIS %s LANDS|%s%%|red\nLAND YOURS|his combination stops\nHIS PUNCHES|come undefended\n  his crit|+%s" % [first.n.to_upper(), D.num(od1.hit), D.num(T.cTrade)]})
 	var cl := _has(A, "clinch")
-	cards.append({"art": "clinch", "cost": T.clinchCost, "name": "Clinch", "kind": "BUY TIME", "kind_col": Kit.TXT, "big": "%s%%" % D.num(C.clinch_p(T, f)), "big_col": Kit.TXT,
+	cards.append({"art": "clinch", "cost": T.clinchCost, "name": "Clinch", "kind": "BUY TIME", "kind_col": Kit.TXT, "big": "%s%%" % D.num(C.clinch_p(T, f, G)), "big_col": Kit.TXT,
 		"small": "+%s stamina, +%s head - he keeps the lead" % [D.num(T.clinchBack), D.num(T.clinchHead)], "off": cl.is_empty(),
 		"line": ("too far: Close or Mid only" if d > 2 else "not enough stamina") if cl.is_empty() else _hold_line(f), "line_col": Kit.RED if cl.is_empty() else Kit.DIM,
 		"cb": scr.answer_done.bind({"t": "clinch"}),
-		"tip": "# Clinch - %s%%\nTIES HIM UP|the combination ends\nYOU GET|+%s stamina, +%s head\n%s\nTHE REFEREE|warns at hold %s of a round, a point at hold %s\nCOSTS|%s stamina" % [D.num(C.clinch_p(T, f)), D.num(T.clinchBack), D.num(T.clinchHead), "AT CLOSE|it smothers his first punch too" if d <= 1 else "FROM MID|his %s comes first, undefended|red" % first.n, D.num(T.holdWarn - 1), D.num(T.holdWarn), D.num(T.clinchCost)]})
+		"tip": "# Clinch - %s%%\nTIES HIM UP|the combination ends\nYOU GET|+%s stamina, +%s head\n%s\nTHE REFEREE|warns at hold %s of a round, a point at hold %s\nCOSTS|%s stamina" % [D.num(C.clinch_p(T, f, G)), D.num(T.clinchBack), D.num(T.clinchHead), "AT CLOSE|it smothers his first punch too" if d <= 1 else "FROM MID|his %s comes first, undefended|red" % first.n, D.num(T.holdWarn - 1), D.num(T.holdWarn), D.num(T.clinchCost)]})
 	cards.append({"art": "takeit", "name": "Take it", "kind": "FREE", "big": "0", "big_col": Kit.DIM, "small": "no defence, free", "line": "",
 		"cb": scr.answer_done.bind({"t": "none"}), "tip": "# Take it\nNO DEFENCE|his punches at their plain numbers|red\nCOSTS|nothing"})
 	scr.lay_cards(hand, cards)
@@ -199,9 +199,9 @@ func draw_react(left: Control, hand: Control) -> void:
 					"small": "head AND body punches stopped", "line": "- each block wears your guard (%s)" % D.num(f.gm), "line_col": Kit.RED, "cb": scr.react_done.bind(x),
 					"tip": "# Cover up - %d%%\nSTOPS|head AND body punches\nEACH BLOCK|wears your guard (%s now)\nCOSTS|1 stamina" % [int(C.block_p(T, f)) - int(T.coverPen), D.num(f.gm)]})
 			elif x.t == "clinch":
-				cards.append({"art": "clinch", "cost": T.clinchCost, "name": "Clinch", "kind": "CLINCH", "big": "%s%%" % D.num(C.clinch_p(T, f)), "big_col": Kit.TXT,
+				cards.append({"art": "clinch", "cost": T.clinchCost, "name": "Clinch", "kind": "CLINCH", "big": "%s%%" % D.num(C.clinch_p(T, f, G)), "big_col": Kit.TXT,
 					"small": "ends it now: +%s stamina, +%s head" % [D.num(T.clinchBack), D.num(T.clinchHead)], "line": "- if it fails you have no defence", "line_col": Kit.RED,
-					"cb": scr.react_done.bind(x), "tip": "# Clinch - %s%%\nENDS|his combination, now\nYOU GET|+%s stamina, +%s head\nIF IT FAILS|no defence|red\nCOSTS|%s stamina" % [D.num(C.clinch_p(T, f)), D.num(T.clinchBack), D.num(T.clinchHead), D.num(T.clinchCost)]})
+					"cb": scr.react_done.bind(x), "tip": "# Clinch - %s%%\nENDS|his combination, now\nYOU GET|+%s stamina, +%s head\nIF IT FAILS|no defence|red\nCOSTS|%s stamina" % [D.num(C.clinch_p(T, f, G)), D.num(T.clinchBack), D.num(T.clinchHead), D.num(T.clinchCost)]})
 			elif x.t == "fire":
 				cards.append(_punch(x, {}, "FIRE BACK", int(D.CARDS[x.id].cost), "+ land it and he stops"))
 			else:

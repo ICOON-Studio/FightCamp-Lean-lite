@@ -155,8 +155,8 @@ func plan(P: Dictionary, top: String, follow: bool, cin: bool, cout: bool) -> vo
 	ring._front(top)
 	last_file = ""
 	var S: Array = P.steps.filter(func(s): return not s.has("tail"))
-	if cin and S.size() > 2 and str(S[0].blue.file).ends_with("_0.webp") and str(S[0].red.file).ends_with("_0.webp"):
-		S = S.slice(1)
+	while cin and S.size() > 2 and str(S[0].blue.file).ends_with("_0.webp") and str(S[0].red.file).ends_with("_0.webp"):
+		S = S.slice(1)   # S600: a plan can open on TWO guard steps (a body jab into a low block): every one goes, not only the first
 	if cout:
 		S = S.slice(0, Tail.cut_plan(S, ring.dist))
 	if cin:   # EXCHFLOW2: the man hit by the punch before carries his reaction into the plan

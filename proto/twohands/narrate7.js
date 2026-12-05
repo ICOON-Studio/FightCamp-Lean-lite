@@ -76,10 +76,10 @@ export function factCause(e) { const c = e.c || {}, A = e.k, D = 1 - A, b = { by
   if (['slip', 'roll', 'block_head', 'block_body', 'back', 'in', 'cover'].includes(c.a) && !c.bk) return { k: 'wrong', ...b, a: c.a };
   return { k: 'open', ...b, a: c.bk ? 'broken' : c.a || 'none' }; }
 export const hurtWhy = (N, e) => (e && e.p && e.c && (e.res === 'crit' || e.c.hu) ? wordOf(N, factCause(e))[0] : '');
-/* the net headline: who came out ahead, by damage both ways (critic: "IRON WINS IT 16-6", "EVEN TRADE 7-7") */
+/* the net headline: who did more damage, both numbers named (RESOLVE3, owner on "IRON WINS IT - 5 TO 3 DAMAGE": "what does that mean") */
 export function netHead(N, took) { if (!took[0] && !took[1]) return '';
-  if (took[0] === took[1]) return `EVEN TRADE - ${took[0]} TO ${took[1]} DAMAGE`; const w = took[0] < took[1] ? 0 : 1;   /* RESOLVE1 (NARRATE8 item 3): the score reads as damage, never as points */
-  return `[[${w}|${me(N, w) ? 'YOU WIN IT' : N.names[w].toUpperCase() + ' WINS IT'}]] - ${took[1 - w]} TO ${took[w]} DAMAGE`; }
+  if (took[0] === took[1]) return `EVEN: ${took[0]} DAMAGE EACH`; const w = took[0] < took[1] ? 0 : 1, l = 1 - w;
+  return `[[${w}|${me(N, w) ? 'YOU' : N.names[w].toUpperCase()} DID MORE DAMAGE]]: ${took[l]} TO ${me(N, l) ? 'YOUR' : N.names[l].toUpperCase() + "'S"} ${took[w]}`; }
 /* NEXT: the lead rule the rules applied, in the third person with the winner's name (critic: "you" never meant Iron) */
 const RULE3 = { 'the knockdown': 'a knockdown takes the lead', 'the critical hit': 'a crit takes the lead', 'made him miss and countered': '{W} made {o} miss and countered, so the lead is {hs}',
   'he made him miss': '{W} made {o} miss, so the lead is {hs}', 'the faster man after the break': 'after a tie-up the faster man leads', 'he broke the guard': '{W} broke the guard, so {he} {keeps} the lead',

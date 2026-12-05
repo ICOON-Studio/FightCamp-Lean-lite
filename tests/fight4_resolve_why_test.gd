@@ -76,7 +76,7 @@ func _initialize() -> void:
 				if want.w < 0:
 					even_n += 1
 				var nm: String = str(W.card(N, want.b.id).get("n", want.b.id))
-				var ok: bool = why.contains(nm) and why.contains("(beat %d)" % want.i) and why.contains("%d to the" % int(want.b.dmg))
+				var ok: bool = why.contains(nm) and why.contains("[%d]" % want.i) and not why.contains(": ") and why.contains("%d to the" % int(want.b.dmg))
 				if not ok:
 					why_bad += 1
 					_say("WHY %s #%d r%s x%s: wants %s (beat %d, %d) got \"%s\"" % [path.get_file(), bi, W.js(e.r), W.js(e.x), nm, want.i, int(want.b.dmg), why])

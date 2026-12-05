@@ -17,7 +17,7 @@ const RICO = { kd: ['down', '#ff4d5a'], crit: ['hit', '#ffd200'], hurt: ['hit', 
 const wave = '<span class="wv">' + [0, 1, 2, 3, 4].map((i) => `<i style="animation-delay:${i * 0.09}s"></i>`).join('') + '</span>';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
-const mark = (s) => esc(s).replace(/\[\[([\dgdaq])\|([^\]]*)\]\]/g, (_, k, t) => `<span class="k${k}">${t}</span>`);
+const mark = (s) => esc(s).replace(/\[\[([\dgdaq])\|([^\]]*)\]\]/g, (_, k, t) => `<span class="k${k}">${t}</span>`).replace(/\[(\d{1,2})\]/g, '<span class="bnt">$1</span>');   /* RESOLVE3: the deciding beat's number [n] is a yellow tag */
 const lines = (s) => String(s || '').split('\n').map((l) => `<div class="cl">${mark(l)}</div>`).join('');   /* NARRATE6: one chain unit a block, its wrap hung under the words */
 
 /* the booth on a page. root: the 1920x1080 stage; o: { look: 'a'|'b'|'c'|'0', artOf(id) -> picture url, me: the player (0) } */
@@ -71,6 +71,7 @@ export function booth(root, o) {
       : d.why ? `<div class="nay on${pop}"${d.tip ? ` data-tip="${esc(d.tip)}"` : ''}><span class="who">${ico('eye')}<span>WHY</span></span><p>${mark(d.why)}</p>${d.sub && look === 'a' ? `<small class="pc">${esc(d.sub)}</small>` : ''}${look === 'a' ? nxA(d) + stRow(d.tag) : nx(d)}</div>` : '<div class="nay none"></div>';
     const R = look === 'c' ? [live, ...rows].filter(Boolean).slice(0, 5).map((r, i) => rowHTML(r, i === 0)).join('') : '';
     el.innerHTML = (look === 'c' ? hd : '') + (look === 'c' ? '' : P + A) + `<div class="nrows">${R}</div>`;
+    const hb0 = look === 'a' && el.querySelector('.npb > b'); if (hb0) for (let fs = 40; fs > 28 && hb0.scrollHeight > fs * 1.6; ) { fs -= 2; hb0.style.fontSize = fs + 'px'; }   /* RESOLVE3: a long headline steps 40 -> 28 to stay on one line, then wraps (never cut) */
     fit(); };
   const api = {
     look,

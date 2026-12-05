@@ -160,3 +160,69 @@ static func box(bg: Color, border: Color, bw: int) -> StyleBoxFlat:
 	s.border_color = border
 	s.set_border_width_all(bw)
 	return s
+
+
+## RESOLVE3 (critic item 4, "the Hearthstone move"): the thrower's card STRIKES the answer card - it travels into it, the answer
+## turns over on contact, then the result moves them: a block bounces it back, a slip lets it pass behind, a trade has both cards
+## strike, a landed punch drives the answer card back. ts: the strike's time, tf: the flip's (the web's f4_resolve.js, the same)
+static func strike(A: Control, D: Control, tone: String, xA: float, xD: float, dir: float, ts: float, tf: float) -> void:
+	var land: bool = tone in ["land", "crit", "trade"]
+	var stop: bool = tone == "stop"
+	var dodge: bool = tone == "dodge"
+	var reach: float = (absf(xD - xA) - CARD.x + 24.0) if D != null else 34.0
+	var hit_x: float = xA + reach * dir
+	var pass_x: float = xA + (reach + 96.0) * dir
+	var dx: float = xD - 26.0 * dir if tone == "trade" else xD
+	if D != null:
+		(D if dodge else A).get_parent().move_child(D if dodge else A, -1)   # it passes behind a slip, else strikes over the answer
+	if D != null and tone == "trade":
+		D.create_tween().tween_property(D, "position:x", dx, ts)
+	var t := A.create_tween()
+	t.tween_property(A, "position:x", pass_x if dodge else hit_x, ts).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.parallel().tween_property(A, "scale", Vector2(1.04, 1.04), ts)
+	await t.finished
+	if D != null and is_instance_valid(D):
+		var f := D.create_tween()
+		f.tween_property(D, "scale:x", 0.02, tf / 2.0)
+		f.tween_callback(func(): up(D))
+		f.tween_property(D, "scale:x", 0.9, tf / 2.0)
+		await f.finished
+	if not is_instance_valid(A):
+		return
+	var r := A.create_tween()
+	r.tween_property(A, "scale", Vector2.ONE, 0.12)
+	if stop or D == null:
+		r.parallel().tween_property(A, "position:x", xA - 18.0 * dir, 0.12)
+		r.tween_property(A, "position:x", xA, 0.12)
+	else:
+		r.parallel().tween_property(A, "position:x", xA + (18.0 if land else 0.0) * dir, 0.22)
+	if D != null and is_instance_valid(D):
+		var d := D.create_tween()
+		d.tween_property(D, "position:x", xD + (22.0 if land else 6.0 if stop else 0.0) * dir, 0.1)
+		d.tween_property(D, "position:x", xD + (10.0 if land else 0.0) * dir, 0.12)
+
+
+## RESOLVE3 (critic items 5 and 10): where the number lands on his body figure a hard ring lights the spot (no glow); a knockdown
+## puts DOWN on the fallen man's figure - on the plate, never on the men in the ring. Returns the mark (a knockdown's stays)
+static func mark(layer: Control, at: Vector2, col: Color, word: String) -> Control:
+	var p := Panel.new()
+	p.name = "HitMark"
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var s := box(Color(0, 0, 0, 0) if word == "" else Palette.F4_RGBA_2_3_5_95, col, 6 if word == "" else 4)
+	if word == "":
+		s.set_corner_radius_all(30)
+	p.add_theme_stylebox_override("panel", s)
+	p.size = Vector2(60, 60) if word == "" else Vector2(120, 44)
+	p.position = at - p.size / 2.0
+	p.pivot_offset = p.size / 2.0
+	p.scale = Vector2(0.5, 0.5)
+	if word != "":
+		label(p, word, 30, col, Rect2(Vector2.ZERO, p.size), HORIZONTAL_ALIGNMENT_CENTER)
+	layer.add_child(p)
+	var t := p.create_tween()
+	t.tween_property(p, "scale", Vector2(1.25, 1.25), 0.15)
+	t.tween_property(p, "scale", Vector2(1.4 if word == "" else 1.0, 1.4 if word == "" else 1.0), 0.25)
+	if word == "":
+		t.parallel().tween_property(p, "modulate:a", 0.0, 0.25)
+		t.tween_callback(p.queue_free)
+	return p

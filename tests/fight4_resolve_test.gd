@@ -71,21 +71,22 @@ func _initialize() -> void:
 	quit(0 if ok else 1)
 
 
-## the headline's numbers as [dealt by 0, dealt by 1] ("IRON WINS IT - 16 TO 6 DAMAGE": the winner's number first)
+## the headline's numbers as [dealt by 0, dealt by 1] ("IRON DID MORE DAMAGE: 16 TO YOUR 6": the winner's number first)
 static func head_nums(N: Dictionary, t: String) -> Array:
-	var m := W.rx("(?:WINS? IT|EVEN TRADE) - (\\d+) TO (\\d+) DAMAGE").search(t)
+	var ev := W.rx("^EVEN: (\\d+) DAMAGE EACH$").search(t)
+	if ev != null:
+		return [int(ev.get_string(1)), int(ev.get_string(1))]
+	var m := W.rx("DID MORE DAMAGE: (\\d+) TO .+ (\\d+)$").search(t)
 	if m == null:
 		return []
 	var a: int = int(m.get_string(1))
 	var b: int = int(m.get_string(2))
-	if t.begins_with("EVEN TRADE"):
-		return [a, b]
 	var w: int = -1
-	if t.begins_with("YOU WIN IT"):
+	if t.begins_with("YOU DID "):
 		w = int(N.me)
 	else:
 		for i in 2:
-			if t.begins_with(str(N.names[i]).to_upper() + " WINS IT"):
+			if t.begins_with(str(N.names[i]).to_upper() + " DID "):
 				w = i
 	return [a, b] if w == 0 else [b, a]
 

@@ -1,0 +1,2 @@
+LOCK1A {"name":"two@one","cfg":"P","seed":1,"bouts":120,"hw":64,"early":38,"critEnd":27,"kdJudge":31,"W":{"silk":[32,80],"iron":[38,80],"ghost":[50,80]}}
+DONE (158 s)

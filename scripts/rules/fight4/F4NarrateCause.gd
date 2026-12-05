@@ -202,14 +202,15 @@ static func hurt_why(N: Dictionary, e) -> String:
 	return word_of(N, fact_cause(e))[0]
 
 
-## the net headline: who came out ahead, by damage both ways
+## the net headline: who did more damage, both numbers named (RESOLVE3, owner on "IRON WINS IT - 5 TO 3 DAMAGE": "what does that mean")
 static func net_head(N: Dictionary, took: Array) -> String:
 	if took[0] == 0 and took[1] == 0:
 		return ""
 	if took[0] == took[1]:
-		return "EVEN TRADE - %d TO %d DAMAGE" % [took[0], took[1]]   # RESOLVE1 (NARRATE8 item 3): damage, never points
+		return "EVEN: %d DAMAGE EACH" % took[0]
 	var w: int = 0 if took[0] < took[1] else 1
-	return "[[%d|%s]] - %d TO %d DAMAGE" % [w, "YOU WIN IT" if W.me(N, w) else str(N.names[w]).to_upper() + " WINS IT", took[1 - w], took[w]]
+	var l: int = 1 - w
+	return "[[%d|%s DID MORE DAMAGE]]: %d TO %s %d" % [w, "YOU" if W.me(N, w) else str(N.names[w]).to_upper(), took[l], "YOUR" if W.me(N, l) else str(N.names[l]).to_upper() + "'S", took[w]]
 
 
 ## NEXT: the lead rule the rules applied, in the third person with the winner's name

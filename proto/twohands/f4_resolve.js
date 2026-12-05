@@ -12,9 +12,11 @@
    The .exe twin: scripts/ui/fight4/Fight4Resolve.gd (the same places, timings and words). */
 import { decided, beatsWith, stepOf, verbOf } from './f4_resolve_why.js';
 import { beatOf } from './narrate_beat.js';
-export const BEAT_MS = 1400;
-/* each stage of a beat as a share of its time (the .exe's Fight4Resolve.T is the same) */
-export const T = { lift: 0.2, ans: 0.15, arrive: 0.35, flip: 0.42, hit: 0.47, stamp: 0.5, fly0: 0.52, fly1: 0.8, shrink: 0.84 };
+export const BEAT_MS = 1750;   /* RESOLVE3 (critic item 1): RESOLVE2's 1400 + 25%, the cap; the pair + stamp hold 1.05 s at 1x */
+/* each stage of a beat as a share of its time (the .exe's Fight4Resolve.T is the same). RESOLVE3: the pair arrives in the same
+   0.7 s as before, then BOTH cards and the stamp HOLD to the end of the beat and stay in the lane until the next beat replaces them
+   (never an empty lane while the line is up); a knockdown's DOWN! lands over the pair that put him down */
+export const T = { lift: 0.16, ans: 0.12, arrive: 0.28, flip: 0.34, hit: 0.38, stamp: 0.4, fly0: 0.42, fly1: 0.7 };
 export const TONE_C = { land: '#ff7a45', crit: '#ffd200', trade: '#ffb020', stop: '#9fb4d6', dodge: '#3dd9ff', miss: '#9aa6bd', feint: '#b98cff', kd: '#ff4d5a' };
 /* THE DUEL LANE (stage px): two cards 166 x 226 below the boots; the men's box is x 680-1260, y 290-850 (tests/fight4_resolve_why_test.gd) */
 export const LANE = { y: 852, left: 772, right: 982, w: 166, h: 226, stampY: 930, flyY: 958, edgeX: [118, 1802] };
@@ -36,15 +38,18 @@ const CSS = `
 .rst{position:absolute;left:0;top:0;white-space:nowrap;font:italic 900 42px/1 Bahnschrift,"Segoe UI",sans-serif;letter-spacing:3px;padding:6px 18px 4px;color:var(--tc);border:5px solid var(--tc);background:#05070cf2}
 .rnum{position:absolute;left:0;top:0;white-space:nowrap;font:italic 900 64px/1 Bahnschrift,"Segoe UI",sans-serif;color:#ff4d5a;-webkit-text-stroke:4px #0a0d17;paint-order:stroke fill}
 .rsl{position:absolute;left:0;top:0;width:0;height:0}.rsl i{position:absolute;left:0;top:-3px;width:70px;height:6px;background:#fff;transform-origin:0 50%}.rsl i:nth-child(odd){background:var(--tc)}
+.rhit{position:absolute;left:0;top:0;width:60px;height:60px;border:6px solid var(--tc);border-radius:50%;box-sizing:border-box;z-index:9}.rhit.kd{border-radius:0;width:auto;height:auto;border-width:4px;background:#05070cf2;padding:2px 10px}.rhit.kd b{font:italic 900 30px/1 Bahnschrift,"Segoe UI",sans-serif;color:var(--tc);letter-spacing:2px}
+#stage.rs-on.playing .fx-t-ghost{visibility:hidden}   /* RESOLVE3 (critic item 6): a feint is said once - the lane's FEINT stamp and the line, not the big words too */
 #rstk{position:absolute;right:14px;top:300px;width:560px;display:flex;flex-direction:column;gap:6px;z-index:7;pointer-events:none}
 #rstk .bc{font:italic 700 20px Bahnschrift,"Segoe UI",sans-serif;letter-spacing:2px;color:#ffd200;padding:2px 4px}#rstk .bc i{display:inline-block;width:13px;height:13px;margin-left:8px;border:2px solid #ffd200;transform:skewX(-10deg)}#rstk .bc i.on{background:#ffd200}
 #rstk .tl{background:#05070cf2;border-left:8px solid var(--c);padding:6px 14px 8px 16px;font:italic 700 28px/1.12 Bahnschrift,"Segoe UI",sans-serif;color:#fff}
 #rstk .tl big{display:inline-block;font-size:64px;line-height:.85;color:#ffd200;margin:0 8px 0 6px;vertical-align:-10px}#rstk .tl small{font-size:24px;color:#e6ebf5}
 #rsspd{position:absolute;right:560px;top:176px;z-index:9;background:#111827;color:#e9edf5;border:2px solid #2d3a57;font:italic 700 15px Bahnschrift,"Segoe UI",sans-serif;padding:4px 12px;cursor:pointer;transform:skewX(-10deg)}#rsspd b{color:#ffd200}
 #stage.rs-on.playing #narr,#stage.rs-on #combo{opacity:0!important}#stage.rs-on:not(.playing) #rstk{opacity:0}
-#stage.rs-on.playing .tiles{width:700px}
+#stage.rs-on.playing .tiles{width:700px}#stage:not(.playing) #rs{visibility:hidden}   /* RESOLVE3: the held pair never sits over the open hand */
 #stage .bt.on .pic{position:absolute;left:0;right:0;top:28px;bottom:0;height:auto;z-index:0}#stage .bt.on > .lc{position:relative;z-index:1;margin-top:auto}#stage .bt.on{background:#0b1020ee;color:#fff;outline:4px solid #ffd200;outline-offset:-4px}#stage .bt.on .w{background:#ffd200;color:#111}#stage .bt.on .lc .st,#stage .bt.on .lc h4,#stage .bt.on .lc.me h4,#stage .bt.on .lc.he h4{color:#fff}
 #nhmod ol.rb{list-style:none;margin:6px 0 6px;padding:0;width:100%}#nhmod ol.rb li{display:flex;align-items:center;gap:10px;margin:4px 0;padding:4px 8px;border-left:5px solid var(--c);background:#0b1020}#nhmod ol.rb img{width:44px;height:60px;object-fit:cover;border:2px solid var(--c)}#nhmod ol.rb img.an{border-color:#55607a;width:38px;height:52px}#nhmod ol.rb .bn{font:italic 700 22px Bahnschrift;color:#ffd200;width:24px}#nhmod ol.rb .bx{flex:1;font:italic 700 22px/1.2 Bahnschrift;color:#e6ebf5}
+#narr .bnt,#nhmod .bnt{display:inline-block;background:#ffd200;color:#111;font-style:normal;font-weight:900;padding:0 7px;margin:0 3px;line-height:1.1}
 #stage .bt .dec{position:absolute;right:8px;top:32px;z-index:3;background:#ffd200;color:#111;font:italic 900 18px/1 Bahnschrift,"Segoe UI",sans-serif;letter-spacing:1px;padding:4px 8px 3px}#stage .bt.decd{outline:4px solid #ffd200;outline-offset:-4px}
 `;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -75,7 +80,11 @@ export function resolver(root, o) {
   /* the number: out of the stamp, along the lane to the ring's edge on the hit man's side, up the edge to his plate - never over the men */
   async function fly(text, k, zone, ms, delay) { const n = document.createElement('div'); n.className = 'rnum'; n.textContent = text; lay.appendChild(n);
     const ex = LANE.edgeX[k === o.me ? 0 : 1], to = partAt(k, zone), y = LANE.flyY; at(n, 930, y - 32, 0.4);
-    await anim(n, [tf(930, y - 32, 0.4), { ...tf(930, y - 40, 1.2), offset: 0.15 }, { ...tf(ex - 40, y - 32, 1), offset: 0.5 }, tf(to.x - 30, to.y - 30, 0.6)], ms, delay); n.remove(); }
+    await anim(n, [tf(930, y - 32, 0.4), { ...tf(930, y - 40, 1.2), offset: 0.15 }, { ...tf(ex - 40, y - 32, 1), offset: 0.5 }, tf(to.x - 30, to.y - 30, 0.6)], ms, delay); n.remove(); mark(to, '#ff4d5a', ''); }
+  /* RESOLVE3 (critic items 5 and 10): where it lands on his body figure, a hard ring lights the spot (no glow), and a knockdown
+     puts DOWN on the fallen man's figure - on the plate, never on the men in the ring */
+  function mark(to, c, word) { const m = document.createElement('div'); m.className = 'rhit' + (word ? ' kd' : ''); m.style.setProperty('--tc', c); m.innerHTML = word ? `<b>${word}</b>` : ''; lay.appendChild(m);
+    at(m, to.x - 30, to.y - 30, 0.5); return anim(m, [tf(to.x - 30, to.y - 30, 0.5), { ...tf(to.x - 30, to.y - 30, 1.25), opacity: 1, offset: 0.35 }, { ...tf(to.x - 30, to.y - 30, 1.4), opacity: word ? 1 : 0 }], word ? 500 : 420).then(() => { if (!word) m.remove(); }); }
   const api = {
     get on() { return on; }, get skip() { return skip; }, get speed() { return spd; }, get lines() { return all; }, get decided() { return dec; }, get cards() { return saidC.slice(); }, get count() { return [nb, tot, ahead.length, acc.length]; },
     /* how much faster the page's waits run now: Space skips (x40), the speed while an exchange plays */
@@ -97,11 +106,12 @@ export function resolver(root, o) {
       const T0 = [...root.querySelectorAll(`#beats .bt.${row}`)].filter((t) => (t.querySelector('h4') || t).textContent.toLowerCase().includes(nm)); const t = T0[nth - 1] || T0[T0.length - 1];
       if (t && !t.querySelector('.dec')) { t.classList.add('decd'); const m = document.createElement('span'); m.className = 'dec'; m.textContent = 'DECIDED IT'; t.appendChild(m); } },
     /* one beat on screen, in the duel lane */
-    async play(b) { if (!on || !b) return; lay.innerHTML = '';
-      if (skip) { say(b); return; }
+    async play(b) { if (!on || !b) return;
+      if (skip) { lay.innerHTML = ''; say(b); return; }
       const ms = BEAT_MS / spd, L = b.k === o.me ? 0 : 1, Y = LANE.y, sy = LANE.stampY;
       const stamp = (word, tc, x) => { const st = document.createElement('div'); st.className = 'rst'; st.style.setProperty('--tc', tc); st.textContent = word; lay.appendChild(st); const w = word.length * 27 + 46; at(st, x - w / 2, sy - 30, 1.7, -6); anim(st, [tf(x - w / 2, sy - 30, 1.7, -6), tf(x - w / 2, sy - 30, 1, -6)], 120); return st; };
-      if (b.kind === 'kd') { say(b); const st = stamp('DOWN!', TONE_C.kd, 960); await sleep(ms * 0.85); st.remove(); return; }
+      if (b.kind === 'kd') { lay.querySelectorAll('.rst').forEach((x) => x.remove()); say(b); stamp('DOWN!', TONE_C.kd, 960); mark(partAt(b.d, 'body'), TONE_C.kd, 'DOWN'); await sleep(ms * 0.85); return; }
+      lay.innerHTML = '';
       const thrX = L === 0 ? LANE.left : LANE.right, ansX = L === 0 ? LANE.right : LANE.left, dir = L === 0 ? 1 : -1;
       const nm = b.kind === 'feint' ? 'FEINT' : b.kind === 'step' ? b.stamp : (N.CARDS[b.id] || {}).n || b.id;
       const A = card(b.k, b.kind === 'feint' ? 'feint' : b.id, nm, `${who(b.k)} - ${b.kind === 'step' ? 'MOVES' : b.kind === 'feint' ? 'FEINTS' : 'THROWS'}`, '', false);
@@ -116,13 +126,23 @@ export function resolver(root, o) {
       if (D) { at(D, fromD.x, fromD.y, 0.8); await sleep(ms * T.ans); anim(D, [tf(fromD.x, fromD.y, 0.8), tf(ansX, Y, 0.9)], ms * (T.arrive - T.ans)); await sleep(ms * (T.arrive - T.ans)); }
       else await sleep(ms * T.arrive);
       A.classList.add('up');
-      if (D) { await anim(D, [tf(ansX, Y, 0.9), { transform: `translate(${ansX}px,${Y}px) scale(0.02,0.9)` }], ms * (T.flip - T.arrive) / 2); D.classList.add('up'); await anim(D, [{ transform: `translate(${ansX}px,${Y}px) scale(0.02,0.9)` }, tf(ansX, Y, 0.9)], ms * (T.flip - T.arrive) / 2); }
-      await sleep(ms * (T.hit - T.flip));
-      /* contact: the thrower's card lunges in, the answer is struck; strike lines in the lane (hard bars, no glow) */
-      const tc = TONE_C[b.tone] || TONE_C.miss, land = b.tone === 'land' || b.tone === 'crit' || b.tone === 'trade', stop = b.tone === 'stop' || b.tone === 'dodge';
-      anim(A, [tf(thrX, Y, 1), tf(thrX + 34 * dir, Y, 1, 2 * dir), tf(thrX + (land ? 12 : 0) * dir, Y, 1)], 200);
-      if (D) { D.style.setProperty('--tc', tc); anim(D, [tf(ansX, Y, 0.9), tf(ansX + (land ? 16 : -6) * dir, Y + (land ? 6 : 0), land ? 0.86 : 0.95, land ? -5 * dir : 0), tf(ansX, Y, land ? 0.88 : 0.93)], 200); if (land) D.classList.add('broke'); else if (stop) D.classList.add('held'); }
-      if (!land && !stop && b.kind === 'punch') A.classList.add('spent');
+      /* RESOLVE3 (critic item 4, "the Hearthstone move"): the thrower's card STRIKES the answer card - it travels into it, the answer
+         turns over on contact, then the result moves them: a block bounces it back, a slip lets it pass behind, a trade has both
+         cards strike, a landed punch drives the answer card back */
+      const tc = TONE_C[b.tone] || TONE_C.miss, land = b.tone === 'land' || b.tone === 'crit' || b.tone === 'trade', stop = b.tone === 'stop', dodge = b.tone === 'dodge';
+      const reach = D ? Math.abs(ansX - thrX) - LANE.w + 24 : 34, hitX = thrX + reach * dir, passX = thrX + (reach + 96) * dir;
+      if (D) { A.style.zIndex = dodge ? '0' : '2'; D.style.zIndex = '1'; }   /* it passes behind a slip, else strikes over the answer */
+      if (D && b.tone === 'trade') anim(D, [tf(ansX, Y, 0.9), tf(ansX - 26 * dir, Y, 0.92, -2 * dir)], ms * (T.flip - T.arrive));
+      await anim(A, [tf(thrX, Y, 1), tf(dodge ? passX : hitX, Y, 1.04, 3 * dir)], ms * (T.flip - T.arrive));
+      if (D) { const dx = b.tone === 'trade' ? ansX - 26 * dir : ansX; await anim(D, [tf(dx, Y, 0.9), { transform: `translate(${dx}px,${Y}px) scale(0.02,0.9)` }], ms * (T.hit - T.flip) / 2); D.classList.add('up'); anim(D, [{ transform: `translate(${dx}px,${Y}px) scale(0.02,0.9)` }, tf(dx, Y, 0.9)], ms * (T.hit - T.flip) / 2); }
+      else await sleep(ms * (T.hit - T.flip));
+      /* the result moves the cards; strike lines in the lane (hard bars, no glow) */
+      if (stop || !D) anim(A, [tf(hitX, Y, 1.04, 3 * dir), tf(thrX - 18 * dir, Y, 1, -2 * dir), tf(thrX, Y, 1)], 240);
+      else if (dodge) anim(A, [tf(passX, Y, 1.04, 3 * dir), tf(thrX, Y, 1)], 260);
+      else if (land) anim(A, [tf(hitX, Y, 1.04, 3 * dir), tf(thrX + 18 * dir, Y, 1)], 200);
+      else anim(A, [tf(hitX, Y, 1.04, 3 * dir), tf(thrX, Y, 1)], 220);
+      if (D) { D.style.setProperty('--tc', tc); const dx = b.tone === 'trade' ? ansX - 26 * dir : ansX; anim(D, [tf(dx, Y, 0.9), tf(ansX + (land ? 22 : stop ? 6 : 0) * dir, Y + (land ? 6 : 0), land ? 0.86 : 0.9, land ? -5 * dir : 0), tf(ansX + (land ? 10 : 0) * dir, Y, land ? 0.88 : 0.9)], 220); if (land) D.classList.add('broke'); else if (stop || dodge) D.classList.add('held'); }
+      if (!land && b.kind === 'punch') A.classList.add('spent');
       if (land) { const a = document.getElementById('arena'); if (a) { a.classList.remove('shk'); void a.offsetWidth; a.classList.add('shk'); } }
       if (b.kind !== 'step') { const sl = document.createElement('div'); sl.className = 'rsl'; sl.style.setProperty('--tc', tc); sl.innerHTML = [-60, -25, 15, 50, 160, 200].map((r) => `<i style="transform:rotate(${r}deg) translateX(14px)"></i>`).join(''); lay.appendChild(sl);
         anim(sl, [{ opacity: 1, transform: `translate(960px,${Y + 90}px) scale(.3)` }, { opacity: 1, transform: `translate(960px,${Y + 90}px) scale(1.1)` }, { opacity: 0, transform: `translate(960px,${Y + 90}px) scale(1.25)` }], 220).then(() => sl.remove()); }
@@ -130,10 +150,8 @@ export function resolver(root, o) {
       await sleep(ms * (T.stamp - T.hit));
       const st = stamp(b.stamp, tc, 960);
       const fl = b.num ? fly('-' + b.num, b.d, b.zone, ms * (T.fly1 - T.fly0), ms * (T.fly0 - T.stamp)) : null;
-      await sleep(ms * (T.shrink - T.stamp));
-      /* the pair steps out of the lane; the strip holds the beat */
-      await Promise.all([anim(A, [{ opacity: 1 }, { opacity: 0 }], ms * (1 - T.shrink)), D ? anim(D, [{ opacity: 1 }, { opacity: 0 }], ms * (1 - T.shrink)) : null, anim(st, [{ opacity: 1 }, { opacity: 0 }], ms * (1 - T.shrink)), fl]);
-      lay.innerHTML = ''; },
+      await sleep(ms * (1 - T.stamp));   /* the pair and the stamp hold; the next beat clears them */
+      if (fl) await fl; },
   };
   window.f4rs = api;   /* tests and the page's wait() read it */
   return api;

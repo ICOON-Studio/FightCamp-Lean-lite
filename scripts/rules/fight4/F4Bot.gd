@@ -261,7 +261,7 @@ static func _memo_key(p: Dictionary, T: Dictionary) -> String:
 static func choose_lead(G: Dictionary, r, level: int, B: Dictionary) -> Dictionary:
 	var T: Dictionary = G.T
 	var k: int = G.lead
-	var all: Array = persona_lead(G, k, plans_of(G), B)
+	var all: Array = lock_plans(G, k, persona_lead(G, k, plans_of(G), B), B)
 	var plans: Array
 	if T.moves:
 		plans = some(all.filter(func(p): return plain(p)), B.N, r)
@@ -340,7 +340,65 @@ static func choose_answer(G: Dictionary, r, level: int, B: Dictionary) -> Dictio
 	return best
 
 
+## LOCK1A reserve N (ON 6 since LOCK1AP, S600; fight4_bots.mjs lockPlans / chooseReact): the bot does not lead a combination
+## that leaves him under N stamina, under N with the lead he takes the breath, a press under N banks - unless the other man is
+## hurt or 2 exchanges are left
+static func reserve_free(G: Dictionary, k: int) -> bool:
+	var o: Dictionary = G.f[1 - k]
+	return C.hurt_head(G.T, o) or C.hurt_body(G.T, o) or G.T.exch - G.ex <= 2
+
+
+static func plan_cost(T: Dictionary, p: Dictionary) -> int:
+	var c: int = 0
+	for x in C.mv_of(p):
+		c += x.size()
+	if p.get("guard", 0):
+		c += T.guardCost
+	var fi: int = C.fi_of(p)
+	for i in p.combo.size():
+		c += C.feint_price(T, p.combo[i]) if i == fi else D.CARDS[p.combo[i]].cost
+	return c
+
+
+static func lock_plans(G: Dictionary, k: int, all: Array, B: Dictionary) -> Array:
+	if not B.get("reserve", 0) or G.sim or reserve_free(G, k):
+		return all
+	var f: Dictionary = G.f[k]
+	if f.st < B.reserve:
+		var breath: Array = all.filter(func(p): return not p.combo.size() and not _moves(p) and not p.get("guard", 0))
+		return breath if breath.size() else all
+	var q: Array = all.filter(func(p): return f.st - plan_cost(G.T, p) >= B.reserve)
+	return q if q.size() else all
+
+
+static func _moves(p: Dictionary) -> bool:
+	if p.get("mv", null):
+		for x in p.mv:
+			if x.size():
+				return true
+	return false
+
+
 static func choose_react(G: Dictionary, r, level: int, B: Dictionary) -> Dictionary:
+	if B.get("reserve", 0) and not G.sim and G.win.kind == "press" and not reserve_free(G, G.win.who):
+		var f: Dictionary = G.f[G.win.who]
+		var bank = null
+		var ok: Array = []
+		for x in G.win.opts:
+			if x.t == "bank" and bank == null:
+				bank = x
+			if x.t == "bank" or f.st - D.CARDS[x.id].cost - G.T.pressCost >= B.reserve:
+				ok.append(x)
+		if bank != null and ok.size() == 1:
+			return bank
+		if ok.size() < G.win.opts.size():
+			G = G.duplicate(false)
+			G.win = G.win.duplicate(false)
+			G.win.opts = ok
+	return _choose_react0(G, r, level, B)
+
+
+static func _choose_react0(G: Dictionary, r, level: int, B: Dictionary) -> Dictionary:
 	var w: Dictionary = G.win
 	var hidden: bool = w.who != G.cur.k
 	var sc: Array = []

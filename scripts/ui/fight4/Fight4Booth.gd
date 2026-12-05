@@ -269,7 +269,8 @@ func _paint(d: Dictionary, pop: bool) -> void:
 		hs -= 1
 	c_head.text = BK.bb(str(d.get("text", "")), "card")
 	_fs(c_head, hs)
-	c_why.text = ("[b]Why:[/b] " if why0 != "" and not bell else "") + BK.bb(why0, "dark")
+	c_head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if Kit.font_of("bold").get_string_size(htxt, HORIZONTAL_ALIGNMENT_LEFT, -1, hs).x > INNER else TextServer.AUTOWRAP_OFF   # RESOLVE3: never cut
+	c_why.text = ("[b]Why:[/b] " if why0 != "" and not bell else "") + _tagn(BK.bb(why0, "dark"))
 	_fs(c_why, CARD_SZ.why)
 	c_why.visible = why0 != ""
 	_two_rows(c_why, why0)
@@ -288,7 +289,7 @@ func _paint(d: Dictionary, pop: bool) -> void:
 		next_rt.text = ""
 		tag_l.text = ""
 	else:
-		why_rt.text = BK.bb(str(d.get("why", "")), "dark")
+		why_rt.text = _tagn(BK.bb(str(d.get("why", "")), "dark"))
 		sub_l.text = str(d.get("sub", ""))
 		var nx: String = str(d.get("next", ""))
 		var i: int = nx.find(" - ")
@@ -302,6 +303,11 @@ func _paint(d: Dictionary, pop: bool) -> void:
 	position = Vector2(X_HOME, TOP)   # one home: it never moves
 	if pop:
 		modulate.a = 1.0
+
+
+## RESOLVE3: the deciding beat's number [n] as a yellow tag
+static func _tagn(s: String) -> String:
+	return W.rx("\\[lb\\](\\d{1,2})\\]").sub(s, "[bgcolor=#ffd200][color=#111111] $1 [/color][/bgcolor]", true)
 
 
 ## the Why: line keeps two rows - RESOLVE2 (critic: "never cut it with ..."): a longer one steps its size down, never its words

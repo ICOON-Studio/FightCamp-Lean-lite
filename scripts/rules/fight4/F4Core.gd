@@ -124,12 +124,8 @@ static func dmg_of(f: Dictionary, c: Dictionary) -> int:
 	return c.dmg + max(0, int(floor(float((f.a.power - 4) * c.w) / 4.0)))
 
 
-static func clinch_p(T: Dictionary, f: Dictionary):
-	if T.holdAfterWarn and T.holdWarn and f.clR >= T.holdWarn - 1:
-		return T.holdAfterWarn
-	if T.clinch2 and f.clR >= 1:
-		return T.clinch2
-	return T.clinch
+static func clinch_p(T: Dictionary, f: Dictionary, G = null):   # LOCK1AP: G for clinchUp (the shown first card); F4Pure
+	return P.clinch_p(T, f, G)
 
 
 ## FEINTANY1: the faked card's index, -1 = no feint
@@ -260,6 +256,11 @@ static func odds(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> Dic
 	_add(cp, "the press", T.cPress if ctx.get("press", 0) else 0)
 	var plum: bool = id == "knee" and bool(T.kneeCrit or T.kneeDmg) and (on_ropes(G, 1 - k) or (a != null and a.get("failed", "") == "clinch"))   # KICKFIGHT2: the knee from the hold or on the ropes
 	_add(cp, "the knee on the ropes" if on_ropes(G, 1 - k) else "the knee from the hold", T.kneeCrit if plum else 0)
+	var cap_s = 0   # LOCK1A critCap (0): the situational crit bonuses add at most N (critCapBW 1: body work outside)
+	for p in cp:
+		cap_s += p[1] if T.critCap and p[1] > 0 and p[0] != c.n and p[0] != "Timing" and p[0] != "his Chin" and not (T.critCapBW and p[0] == "body work") else 0
+	if T.critCap and cap_s > T.critCap:
+		cp.append(["the cap", T.critCap - cap_s])
 	var hs = 0
 	for p in hp:
 		hs += p[1]
@@ -455,11 +456,13 @@ static func answers(G: Dictionary) -> Array:
 			A.append({"t": "back", "cost": 1})
 		if G.get("kb", 0) and T.inAns and d > 1 and (K.is_kick(cur.combo[0]) or d > 2):
 			A.append({"t": "in", "cost": 1})   # KICKFIGHT1: step in under a kick (jams it)
+	var gx = P.gas_extra(T, G)   # LOCK1A gasOne / clinchRise (0 = as before)
 	for id in punches_at(G, o, d):
-		if D.CARDS[id].cost <= f.st:
-			A.append({"t": "trade", "id": id, "cost": D.CARDS[id].cost})
-	if d <= 2 and f.st >= T.clinchCost:
-		A.append({"t": "clinch", "cost": T.clinchCost})
+		if D.CARDS[id].cost + gx <= f.st:
+			A.append({"t": "trade", "id": id, "cost": D.CARDS[id].cost + gx})
+	var cc = P.clinch_cost_of(T, f)
+	if d <= 2 and f.st >= cc:
+		A.append({"t": "clinch", "cost": cc})
 	if T.cdAns and f.get("cdA", null):
 		var out: Array = []
 		for a in A:

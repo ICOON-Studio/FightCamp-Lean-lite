@@ -122,7 +122,7 @@ export function actions(G, k) { if (!awaiting(G).includes(k)) return []; const o
     return out; }
   if (G.phase === 'answer') { const cur = G.cur, sh = cur.combo[0], d = R.distAt(G, 0);
     for (const a of R.answers(G)) { let w; if (a.t === 'trade') { const o = R.odds(G, k, a.id, {}); w = 'your ' + CARDS[a.id].n + ': ' + oddsW(o) + '; his punches meet no defence'; }
-      else if (a.t === 'back') w = 'gets away ' + R.backP(f) + '% (then his punches may fall short)'; else if (a.t === 'clinch') w = 'holds ' + R.clinchP(f) + '%: no punch lands';
+      else if (a.t === 'back') w = 'gets away ' + R.backP(f) + '% (then his punches may fall short)'; else if (a.t === 'clinch') w = 'holds ' + R.clinchP(f, G) + '%: no punch lands';
       else { const o = R.odds(G, cur.k, sh, { def: a, d }); w = (o.stop ? 'stops his ' + CARDS[sh].n + ' ' + o.stop + '%' : 'does not stop a ' + CARDS[sh].n) + '; it hits ' + o.hit + '%, crit ' + o.crit + '%' + (o.wrong ? ' (you move INTO it: +' + TUNE.wrongDmg + ' damage)' : ''); }
       out.push({ id: 'answer:' + JSON.stringify(a.t === 'block' ? { t: a.t, zone: a.zone } : a.t === 'trade' ? { t: a.t, id: a.id } : { t: a.t }), kind: 'answer', name: ansName(a), cost: a.cost, odds: w }); } return out; }
   if (G.phase === 'react') { for (const c of G.win.opts) { const o = c.id ? R.odds(G, k, c.id, c.t === 'counter' ? { counter: 1 } : c.t === 'press' ? { press: 1 } : {}) : null;

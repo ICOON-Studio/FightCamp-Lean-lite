@@ -25,8 +25,8 @@ const RK := preload("res://scripts/ui/fight4/Fight4ResolveKit.gd")   # the card,
 const RW := preload("res://scripts/ui/fight4/Fight4ResolveWhy.gd")   # the beat that decided it; steps as beats; the verb
 const Tiles := preload("res://scripts/ui/fight4/Fight4Tiles.gd")   # the strip ends before the lane while the beats play
 
-const BEAT_S := 1.4
-const T := {"lift": 0.2, "ans": 0.15, "arrive": 0.35, "flip": 0.42, "hit": 0.47, "stamp": 0.5, "fly0": 0.52, "fly1": 0.8, "shrink": 0.84}
+const BEAT_S := 1.75   # RESOLVE3 (critic item 1): 1.4 + 25% (the cap); the pair + stamp hold 1.05 s at 1x and stay until the next beat
+const T := {"lift": 0.16, "ans": 0.12, "arrive": 0.28, "flip": 0.34, "hit": 0.38, "stamp": 0.4, "fly0": 0.42, "fly1": 0.7}
 const TONE_C := {"land": Palette.F4_FF7A45, "crit": Palette.F4_BOOTH_GOLD, "trade": Palette.F4_FFB020, "stop": Palette.F4_9FB4D6, "dodge": Palette.F4_BOOTH_CYAN,
 	"miss": Palette.F4_9AA6BD, "feint": Palette.F4_B98CFF, "kd": Palette.F4_FF4D5A}
 const SIDE_C := [Palette.F4_3D8BFF, Palette.F4_FF3B4A]
@@ -40,7 +40,7 @@ const EDGE_X := [118.0, 1802.0]
 ## every box a meeting draws in: the two card places, the stamp, the number's path (lane leg, the two ring-edge legs)
 const MEET_BOXES := [Rect2(X_L, Y, 166, 226), Rect2(X_R, Y, 166, 226), Rect2(810, 897, 300, 66), Rect2(78, 918, 1832, 80), Rect2(48, 40, 150, 958), Rect2(1722, 40, 150, 958)]
 const TICK := Rect2(1346, 300, 560, 290)     # the booth's home (Fight4Booth X_HOME / TOP)
-const SPD_R := Rect2(1300, 186, 124, 34)   # left of his picks, off the lines
+const SPD_R := Rect2(1124, 136, 124, 34)   # RESOLVE3 (critic item 8): beside the lead ribbon, never over his picks
 
 static var speed := 1                         # 1x / 2x, kept across bouts
 static var chosen := false                    # he pressed SPEED: his pick stays
@@ -67,6 +67,8 @@ var layer: Control
 var tick: VBoxContainer
 var dec_box: Control
 var spd_btn: Button
+var big: Node = null          # the bottom's result box (Fight4Bottom "Big")
+var st_last: Control          # the last beat's stamp (a knockdown's DOWN! replaces it over the same pair)
 
 
 func build(b) -> void:
@@ -176,6 +178,7 @@ func _begin() -> void:
 	playing = true
 	busy = false
 	dec = {}
+	Tiles.dec = {}
 	for n in [layer, tick, dec_box]:
 		for c in n.get_children():
 			c.queue_free()
@@ -189,8 +192,7 @@ func _end() -> void:
 		taken_c = said_c.duplicate()
 		var N = booth.S.get("N") if booth != null else null
 		dec = RW.decided(N, acc) if N != null and not acc.is_empty() else {}
-		if not dec.is_empty() and _pace() > 0.0:
-			_show_dec(N)
+		Tiles.dec = _dec_tile(N) if not dec.is_empty() else {}   # RESOLVE3 (item 9, as the web): DECIDED IT on its strip tile
 	playing = false
 	skip = false
 	busy = false
@@ -201,19 +203,14 @@ func _end() -> void:
 	beat_done.emit()
 
 
-## the beat that decided it stays small in the lane, marked DECIDED IT, while the verdict reads (gone when the hand opens)
-func _show_dec(N: Dictionary) -> void:
+## the strip tile of the deciding punch: the thrower's side, the card's name, the how-many-th throw of it this exchange
+func _dec_tile(N: Dictionary) -> Dictionary:
 	var b: Dictionary = dec.b
-	var nm: String = str(W.card(N, b.id).get("n", b.id))
-	var L: int = 0 if W.me(N, int(b.k)) else 1
-	var A := RK.card(dec_box, int(b.k), str(b.id), nm, _who(N, int(b.k)) + " - THROWS", "", false, true)
-	var D := RK.card(dec_box, int(b.d), str(b.ansArt), str(b.ans), _who(N, int(b.d)) + " - ANSWER", "", true, true)
-	RK.broke(D, TONE_C.get(b.tone, TONE_C.land))
-	for p in [[A, X_L if L == 0 else X_R], [D, X_R if L == 0 else X_L]]:
-		p[0].scale = Vector2(0.8, 0.8)
-		p[0].position = Vector2(p[1], Y + 22)
-	var tag := RK.stamp(dec_box, "DECIDED IT - BEAT %d" % int(dec.i), Palette.F4_BOOTH_GOLD, STAMP_C)
-	tag.scale = Vector2(0.62, 0.62)
+	var nth := 0
+	for x in RW.beats_with(N, acc).slice(0, int(dec.i)):
+		if x.b.kind == "punch" and int(x.b.k) == int(b.k) and str(x.b.id) == str(b.id):
+			nth += 1
+	return {"side": "me" if W.me(N, int(b.k)) else "he", "name": str(W.card(N, b.id).get("n", b.id)), "nth": nth}
 
 
 func _who(N: Dictionary, k: int) -> String:
@@ -257,11 +254,25 @@ func _process(_dt: float) -> void:
 	var s = _scr()
 	var on: bool = playing and s != null and str(s.state) == "busy" and _pace() > 0.0
 	tick.visible = on
+	layer.visible = on   # RESOLVE3: the held pair never sits over the open hand
+	_so_far(s, on)
 	spd_btn.visible = on
 	Tiles.end_x = X_L - 24.0 if on else 0.0
 	dec_box.visible = s != null and str(s.state) in ["busy", "continue"]   # never over the open hand
 	if booth != null:
 		booth.modulate.a = 0.0 if on else 1.0   # the verdict takes the booth's spot back
+
+
+## RESOLVE3 (critic item 9: one screen in two homes): while the beats play, the bottom's THE EXCHANGE SO FAR / PLAYS box steps
+## aside as on the web (the lane, the line and the verdict say it); it is back while he chooses
+func _so_far(s, on: bool) -> void:
+	if s == null or not (is_instance_valid(big) and big.is_inside_tree()):
+		big = s.find_child("Big", true, false) if s != null and Engine.get_process_frames() % 10 == 0 else null
+	if big != null:
+		for n in ["SoFar", "SoFarLine", "Waiting"]:
+			var c = big.get_node_or_null(n)
+			if c != null:
+				c.visible = not on
 
 
 func _unhandled_key_input(ev: InputEvent) -> void:
@@ -276,18 +287,18 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 # ---- one beat on screen, in the duel lane ----
 func _play(b: Dictionary, N: Dictionary) -> void:
 	var my := tok
-	for c in layer.get_children():   # the last pair is gone before the new line types
-		c.queue_free()
-	var ms: float = BEAT_S * _base() / float(speed)   # the screen's pace: 1.4 s a beat at the page's 0.4 s (tests run it 100x faster)
-	if b.kind == "kd":
-		var st := RK.stamp(layer, "DOWN!", TONE_C.kd, STAMP_C)
+	var ms: float = BEAT_S * _base() / float(speed)   # the screen's pace: 1.75 s a beat at the page's 0.4 s (tests run it 100x faster)
+	if b.kind == "kd":   # DOWN! lands over the pair that put him down
+		if is_instance_valid(st_last):
+			st_last.queue_free()
+		st_last = RK.stamp(layer, "DOWN!", TONE_C.kd, STAMP_C)
+		RK.mark(layer, _part_at(int(b.d), "body"), TONE_C.kd, "DOWN")   # RESOLVE3 (critic item 10): on the fallen man's figure
 		_say(b)
 		await _sleep(ms * 0.85)
-		if my != tok:
-			return
-		st.queue_free()
 		_done(my)
 		return
+	for c in layer.get_children():   # the last pair is gone before the new line
+		c.queue_free()
 	var L: int = 0 if W.me(N, int(b.k)) else 1
 	var nm: String = "FEINT" if b.kind == "feint" else (str(b.stamp) if b.kind == "step" else str(W.card(N, b.id).get("n", b.id)))
 	var verb: String = "MOVES" if b.kind == "step" else ("FEINTS" if b.kind == "feint" else "THROWS")
@@ -330,31 +341,19 @@ func _play(b: Dictionary, N: Dictionary) -> void:
 	if my != tok:
 		return
 	RK.up(A)   # his card turns over as it arrives
-	if Dc != null:
-		var tf := create_tween()
-		tf.tween_property(Dc, "scale:x", 0.02, ms * (T.flip - T.arrive) / 2.0)
-		tf.tween_callback(func(): RK.up(Dc))
-		tf.tween_property(Dc, "scale:x", 0.9, ms * (T.flip - T.arrive) / 2.0)
-	await _sleep(ms * (T.hit - T.arrive))
-	if my != tok:
-		return
-	# contact: the thrower's card lunges in, the answer is struck (cracked when it fails, a shield when it holds)
+	# RESOLVE3: the thrower's card strikes the answer card; the answer turns over on contact (Fight4ResolveKit.strike)
 	var tc: Color = TONE_C.get(b.tone, TONE_C.miss)
 	var land: bool = b.tone in ["land", "crit", "trade"]
 	var stop: bool = b.tone in ["stop", "dodge"]
-	var dir: float = 1.0 if L == 0 else -1.0
-	var tk := create_tween()
-	tk.tween_property(A, "position:x", xA + 34.0 * dir, 0.1)
-	tk.tween_property(A, "position:x", xA + (12.0 if land else 0.0) * dir, 0.1)
+	await RK.strike(A, Dc, str(b.tone), xA, xD, 1.0 if L == 0 else -1.0, ms * (T.flip - T.arrive), ms * (T.hit - T.flip))
+	if my != tok:
+		return
 	if Dc != null:
-		var tdk := create_tween()
-		tdk.tween_property(Dc, "position:x", xD + (16.0 if land else -6.0) * dir, 0.1)
-		tdk.tween_property(Dc, "position:x", xD, 0.1)
 		if land:
 			RK.broke(Dc, tc)
 		elif stop:
 			RK.held(Dc, tc)
-	if not land and not stop and b.kind == "punch":
+	if not land and b.kind == "punch":
 		RK.spent(A)
 	if land:
 		_shake()
@@ -364,22 +363,10 @@ func _play(b: Dictionary, N: Dictionary) -> void:
 	await _sleep(ms * (T.stamp - T.hit))
 	if my != tok:
 		return
-	var st2 := RK.stamp(layer, str(b.stamp), tc, STAMP_C)
+	st_last = RK.stamp(layer, str(b.stamp), tc, STAMP_C)
 	if str(b.num) != "":
 		_fly("-" + str(b.num), int(b.d), str(b.zone), N, ms * (T.fly1 - T.fly0), ms * (T.fly0 - T.stamp))
-	await _sleep(ms * (T.shrink - T.stamp))
-	if my != tok:
-		return
-	var ts := create_tween().set_parallel(true)
-	for c in [A, Dc, st2]:
-		if c != null:
-			ts.tween_property(c, "modulate:a", 0.0, ms * (1.0 - T.shrink))
-	await _sleep(ms * (1.0 - T.shrink) + 0.02)
-	if my != tok:
-		return
-	for c in [A, Dc, st2]:
-		if c != null:
-			c.queue_free()
+	await _sleep(ms * (1.0 - T.stamp))   # the pair and the stamp hold; the next beat clears them
 	_done(my)
 
 
@@ -439,6 +426,11 @@ func _fly(text: String, k: int, zone: String, N: Dictionary, dur: float, delay: 
 	tw.tween_property(l, "position", to - Vector2(30, 30), dur * 0.5)
 	tw.parallel().tween_property(l, "scale", Vector2(0.6, 0.6), dur * 0.5)
 	tw.tween_callback(l.queue_free)
+	tw.tween_callback(_mark_at.bind(to))   # RESOLVE3 item 5: it lands and lights the spot
+
+
+func _mark_at(to: Vector2) -> void:
+	RK.mark(layer, to, Palette.F4_FF4D5A, "")
 
 
 ## where a man's holo part sits, in stage pixels
@@ -446,7 +438,8 @@ func _part_at(k: int, zone: String) -> Vector2:
 	var s = _scr()
 	if s == null or s.hud == null or s.hud.holos[k] == null:
 		return Vector2(80 if k == 0 else 1840, 80)
-	var r: Rect2 = s.hud.holos[k].get_global_rect()
+	var h = s.hud.holos[k]
+	var r: Rect2 = (h.clip if "clip" in h and h.clip != null else h).get_global_rect()   # RESOLVE3: the figure, not the whole plate
 	var f: float = 0.55 if zone == "body" else 0.85 if zone == "legs" else 0.22
 	return get_global_transform().affine_inverse() * (r.position + r.size * Vector2(0.5, f))
 
@@ -493,6 +486,4 @@ func _say(b: Dictionary) -> void:
 	var words: String = RW.verb_of(b)
 	rt.text = "%s FOR [font_size=64][color=#%s] %s [/color][/font_size][font_size=24]%s[/font_size]" % [words, Palette.F4_BOOTH_GOLD.to_html(false), b.num, b.rest] if str(b.num) != "" else words
 	p.add_child(rt)
-	tick.add_child(p)
-	rt.visible_ratio = 0.0   # the line types in with its beat
-	create_tween().tween_property(rt, "visible_ratio", 1.0, 0.3 * _base() / float(speed))
+	tick.add_child(p)   # RESOLVE3: whole at once, like the web (a typed line read as cut: "TO THE H")

@@ -21,7 +21,9 @@ static func try_clinch(G: Dictionary) -> void:
 			L.st = min(L.stMax, L.st + C.feint_price(T, cur.combo[0]))
 		L.feintR = max(0, L.get("feintR", 0) - 1)
 		cur.feint = 0
-	var cp = C.clinch_p(T, f)
+	var cp = C.clinch_p(T, f, G)   # LOCK1AP: clinchUp reads his first card
+	if not G.sim and C.P.clinch_up_hit(T, G):
+		C.stat(G, "clinch_up")
 	Ca.ev(G, {"t": "tie", "w": o, "held": 1 if r <= cp else 0})
 	if r <= cp:
 		cur.ended = "clinch"
