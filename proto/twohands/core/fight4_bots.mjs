@@ -6,6 +6,7 @@
 //  random: any legal option. LINES: fixed never-thinking lines (the floor: under 10% or the choices do not matter).
 // It never reads the hidden punches: every look-ahead of the defender replaces them with its own guess first.
 import { CARDS, TUNE, RING, rngOf, dist, onRopes, stepsOf, punchesAt, planLegal, setLead, answers, setAnswer, react, ansKey, odds, mvOf, dmgOf, seenKey, reaches, distAt, hurtHead, hurtBody, hurtLegs, slipCost, kickOpens, kickHigh } from './fight4_rules.mjs';
+import { syValue } from './fight4_synergy.mjs';   /* SYNERGY1B: the house bot's price of marks and of a card that will sit out (0 when the switches are off) */
 export const BOT = { coast: 0, shell: 0, N: 60, K: 6, M: 6, noise: 0.1, lead: 4, kd: 12, pos: 0.3, ropes: 2, pts: 2, prior: 1, see: 4, pb: 1, pr: 1, gen: 8, genR: 0, trust: 2, posSample: 0, posNext: 0, posTurn: 0, stVal: 0, breathVal: 0, ded: 15, legs: 0.5, legHurt: 4, reserve: 6 };   /* LOCK1A reserve N (ON 6 since LOCK1AP, S600: the bot at <=1 stamina 15.0 -> 8.6% of exchanges, docs/LOCK1A_RESULT.md): the bot does not lead a combination that leaves him under N stamina (unless the other man is hurt or 2 exchanges are left); under N with the lead he takes the breath; a press under N -> bank */
 export const planCost = (p) => { const mv = mvOf(p); let c = mv.reduce((t, x) => t + x.length, 0) + (p.guard ? TUNE.guardCost : 0); const fi = p.feint ? p.fi || 0 : -1; p.combo.forEach((id, i) => { c += i === fi ? (TUNE.feintHalf ? Math.ceil(CARDS[id].cost / 2) : TUNE.feintCost) : CARDS[id].cost; }); return c; };
 const reserveFree = (G, k) => { const o = G.f[1 - k]; return hurtHead(o) || hurtBody(o) || TUNE.exch - G.ex <= 2; };   /* LOCK1A: the reserve is off when the other man is hurt or 2 exchanges are left */
@@ -60,7 +61,7 @@ export function value(G, C, k) { const d = (i) => { const w = worth(C.f[i]) - wo
     + BOT.kd * ((C.kds[k] - G.kds[k]) - (C.kds[1 - k] - G.kds[1 - k])) + BOT.pts * ((C.pts[k] - G.pts[k]) - (C.pts[1 - k] - G.pts[1 - k])) + BOT.pos * (pos(C, k) - pos(G, k)) - BOT.ropes * (onRopes(C, k) ? 1 : 0)
     - (C.dedT ? BOT.ded * ((C.dedT[k] - ((G.dedT || [0, 0])[k])) - (C.dedT[1 - k] - ((G.dedT || [0, 0])[1 - k]))) : 0)   /* CLINCH2: a point taken for holding */
     + (!C.over && BOT.posNext ? BOT.posNext * (nextPosition(C, k) - nextPosition(G, k)) : 0)
-    + (!C.over && BOT.posTurn ? BOT.posTurn * (nextPosition(C, k, true) - nextPosition(G, k, true)) : 0); }
+    + (!C.over && BOT.posTurn ? BOT.posTurn * (nextPosition(C, k, true) - nextPosition(G, k, true)) : 0) + syValue(G, C, k); }
 // S590 OFF switches: posSample reserves movement candidates by final range/opener;
 // posNext prices the next affordable combination with the actual card odds;
 // posTurn adds that next-punch value to the man who owns the next lead.
