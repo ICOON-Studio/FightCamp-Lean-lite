@@ -10,7 +10,7 @@
   "last_working_commit": "ab833df2c",
   "verified_playable": "Builds/FightCamp.exe (pck route): fight4_screen_test from the shipped pack failures=0, 23 exchanges, 3 rounds. fight4.html v0.596.2: fight4_check 122, page ring test 79 checks 0 errors.",
   "incomplete_blocked": "Running: KICKBAL1 (wt/kickfight2), ARTSSCOPE1 and PROGRESS5 (main checkout, tabs c2 / c3 of S601). Waiting on him: Q-393, 397, 399, 400, 401, 402. Briefed, no seat: DEFENCE6.",
-  "next_action": "Collect ARTSSCOPE1 (open the PNG, send it, post its questions), PROGRESS5 and KICKBAL1; on his answers: RESOLVE4 (Q-402), the one re-render (Q-400 + Q-401); DEFENCE6 on the next free seat; cup round 2.",
+  "next_action": "Collect PROGRESS5, KICKBAL1, DEFENCE6; on his answers launch the briefed RESOLVE4 (Q-402) and RERENDER1 (Q-400 + Q-401); the synergy first set probe on Q-399; cup round 2.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
    "His eye on the overhand round 3 poses (Q-S294-393)",
@@ -5629,7 +5629,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-05 16:41 board_sync",
+  "updated": "2026-12-05 17:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5894,7 +5894,7 @@
    "CARDBATTLER1": "Research you asked for: the top card battlers' rules and synergies, every martial art as a deck, fighters shaped by where they come from",
    "ARTSSCOPE1": "One page from that research: what to take, the arts as decks, the progression, origins - for your pick",
    "RESOLVE4": "Beat screen rebuilt to the critic's drawing: one verdict card, live round count, the same in both homes",
-   "MOVEPUNCH1B": "Every landed punch re-rendered: the man hit at real-film size, on the new guard loops (about 7 hours)"
+   "RERENDER1": "Every landed punch re-rendered: the man hit at real-film size, on the new guard loops (about 7 hours)"
   },
   "working_now": [
    {
@@ -5922,12 +5922,6 @@
     "run": "KICKBAL1"
    },
    {
-    "title": "The research page checked against John's full report",
-    "who": "claude-console",
-    "started": "2026-12-05T16:15+02:00",
-    "run": "ARTSSCOPE1B"
-   },
-   {
     "title": "Defence round 6: the house fighters get habits you can learn - a read needs something to read",
     "who": "claude-console",
     "started": "2026-12-05T16:45+02:00",
@@ -5942,7 +5936,7 @@
     "after": "your answer to Q-402"
    },
    {
-    "id": "MOVEPUNCH1B",
+    "id": "RERENDER1",
     "who": "console worker",
     "title": "Every landed punch re-rendered: the man hit at real-film size, on the new guard loops (about 7 hours)",
     "after": "your answers to Q-400 and Q-401"
@@ -6676,7 +6670,7 @@
    "CARDBATTLER1": "design",
    "ARTSSCOPE1": "design",
    "RESOLVE4": "fight",
-   "MOVEPUNCH1B": "fight"
+   "RERENDER1": "fight"
   },
   "parts": {
    "punch": {
@@ -7914,7 +7908,7 @@
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
  "last_working_commit": "ab833df2c",
- "next_action": "Collect ARTSSCOPE1 (open the PNG, send it, post its questions), PROGRESS5 and KICKBAL1; on his answers: RESOLVE4 (Q-402), the one re-render (Q-400 + Q-401); DEFENCE6 on the next free seat; cup round 2.",
+ "next_action": "Collect PROGRESS5, KICKBAL1, DEFENCE6; on his answers launch the briefed RESOLVE4 (Q-402) and RERENDER1 (Q-400 + Q-401); the synergy first set probe on Q-399; cup round 2.",
  "next_acceptance": "The card pictures as he likes them and on the page; the pack's slips and blocks in play; both design maps at 8 / 8 from two fresh critics or revised.",
  "superseded_archive": [
   {
