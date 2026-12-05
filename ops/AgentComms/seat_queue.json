@@ -5227,8 +5227,8 @@
    "status": "queued",
    "queued_at": "2026-12-03 01:07",
    "tries": 0,
-   "skips": 150,
-   "last_error": "2026-12-05 21:39 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)"
+   "skips": 153,
+   "last_error": "2026-12-05 22:07 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)"
   },
   {
    "id": "SQ359",
@@ -5455,11 +5455,34 @@
    "seat": "kalli",
    "brief": "research/TASK_READSTRIP1_KALLI.md",
    "stem": "READSTRIP1_KALLI",
-   "status": "sent",
+   "status": "answered",
    "queued_at": "2026-12-05 21:39",
    "tries": 0,
    "sent_at": "2026-12-05 21:39",
-   "sent_ms": 1796499554932
+   "sent_ms": 1796499554932,
+   "answered_at": "2026-12-05 22:04",
+   "answer": "research/READSTRIP1_KALLI.md",
+   "chars": 23991
+  },
+  {
+   "id": "SQ377",
+   "seat": "john",
+   "brief": "research/TASK_BGGMECH1_JOHN.md",
+   "stem": "BGGMECH1_JOHN",
+   "status": "queued",
+   "queued_at": "2026-12-05 22:04",
+   "tries": 0
+  },
+  {
+   "id": "SQ378",
+   "seat": "kalli",
+   "brief": "research/TASK_BGGMECH2_KALLI.md",
+   "stem": "BGGMECH2_KALLI",
+   "status": "queued",
+   "queued_at": "2026-12-05 22:07",
+   "tries": 0,
+   "skips": 1,
+   "last_error": "2026-12-05 22:08 gbot send rc=143: no output"
   }
  ]
 }

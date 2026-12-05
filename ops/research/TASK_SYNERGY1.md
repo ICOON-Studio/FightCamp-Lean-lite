@@ -81,3 +81,23 @@ weakest for THIS game, and why.
 
 Rules for your answer: rate nothing for "fun" (nobody has played these); judge DEPTH (new real decisions) and BALANCE risk only.
 Keep each idea short. Plain words. No code.
+
+## His follow-up (5 Dec, night) - a SECOND set to probe after the first: effects on what the OPPONENT can do, tied to traits
+His words: "do we need more synergies/mechanism/effects like disable all unused attacks of opponent for x rounds or disable guard
+for second/third beat or shit like thatthings that can also surpirse the opponent build ups for each fighter depending on his
+traits i saw thing sthat can be added like a traits".
+Claude's answer to him: yes, a few, each a named MARK with a printed length (SYNERGY1.md "MARKS"), earned by a build-up, shown
+on the screen before it bites, never longer than one exchange unless a probe says so. Candidates for the probe (first sizes are
+guesses): GUARD BROKEN - three body shots landed in an exchange = his Guard / Cover is off for beats 2-3 of the next one;
+ARM-WEARY - his blocked heavy punches mark the arm: the heavy cards he did NOT throw last exchange cost +1 next exchange (the
+soft form of "disable unused attacks": a lock-out of cards for whole rounds is a no - it takes the player's choices away);
+LEGS GONE - two leg / body marks = no Step Back for an exchange; EYE CLOSING - head marks = one of his "?" stays covered (ties to
+READSTRIP1); SURPRISE - once a round a fighter may play one card face down that the strip shows as something else. ONE signature
+build-up per fighter from his trait / school (pressure: GUARD BROKEN; out-fighter: the jab mark; counter-puncher: SURPRISE), so
+the same deck plays differently by who holds it. PROGRESS5's warning applies: on today's rules every edge ends fights early
+10-16 points more often - each mark is probed against the early-ending bar, with a fixed-plan search, before any is built.
+His correction (same night): "that may was a poor example , but you can try disable 2 attacks for the next turn or lower guard for
+1 round" + the BoardGameGeek mechanics list (https://boardgamegeek.com/browse/boardgamemechanic). So ADD to the probe: LOCKED -
+two of his cards (the leader's pick among those he threw) cannot be played next exchange; GUARD LOW - his guard value -2 for one
+round. The list is being read for us by John (ops/research/TASK_BGGMECH1_JOHN.md -> BGGMECH1_JOHN.md): fold his eight effects in
+before the second set is probed.

@@ -7215,37 +7215,41 @@
     {
      "text": "Research page: arts, schools",
      "who": "claude"
+    },
+    {
+     "text": "Boots on the floor: shadow at sole",
+     "who": "claude"
+    },
+    {
+     "text": "Beat screen: one verdict card",
+     "who": "claude"
+    },
+    {
+     "text": "Upgrades 5: jab pay works, rest no",
+     "who": "agent"
     }
    ],
    "now": [
     {
-     "text": "CUP598: five players rate it",
-     "who": "claude"
-    },
-    {
-     "text": "Walk 8: three named faults",
+     "text": "Guard hands that move (film)",
      "who": "agent"
     },
     {
-     "text": "Beat screen round 2",
+     "text": "Defence 6: habits you can read",
      "who": "agent"
     },
     {
-     "text": "Card battlers, arts, origins study",
-     "who": "claude"
+     "text": "Kick deck balance",
+     "who": "agent"
     },
     {
-     "text": "Boot shadows, then beat screen",
-     "who": "claude"
+     "text": "? strip: research (John, Kalli)",
+     "who": "agent"
     }
    ],
    "next": [
     {
      "text": "Drawn hand + Fatigue cards",
-     "who": "claude"
-    },
-    {
-     "text": "Kickboxing deck: rebalance",
      "who": "claude"
     },
     {
@@ -7305,15 +7309,7 @@
      "who": "claude"
     },
     {
-     "text": "Ten red tests from the card fight",
-     "who": "claude"
-    },
-    {
      "text": "WALK2 phase 2: 4 steps redone",
-     "who": "claude"
-    },
-    {
-     "text": "Beat screen round 2 (briefed)",
      "who": "claude"
     },
     {
@@ -7354,6 +7350,22 @@
     },
     {
      "text": "Ground look proof (takedowns)",
+     "who": "claude"
+    },
+    {
+     "text": "Beat screen: round count, chips",
+     "who": "claude"
+    },
+    {
+     "text": "Card synergies, first set",
+     "who": "claude"
+    },
+    {
+     "text": "Overhand poses round 4",
+     "who": "claude"
+    },
+    {
+     "text": "Kick cards: filter buttons",
      "who": "claude"
     }
    ],

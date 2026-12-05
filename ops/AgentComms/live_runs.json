@@ -50,24 +50,6 @@
    "status": "blocked",
    "note": "tab c31 closed for DECKS1 (6-tab cap) while it waited on SHARPMEN2; part A test in docs/REPLAY3D2_RESULT.md; relaunch for the stills once SHARPMEN2 ships"
   },
-  "CUP598": {
-   "agent": "claude-console",
-   "title": "The card-rules cup: Fable, Opus, Ziva, John, Gemma play and rate each version, fix round between, target 7.5-8",
-   "status": "running",
-   "started": "2026-12-04T17:14+02:00",
-   "eta": "round 1 in about 2 hours",
-   "brief": "ops/research/TASK_CUP598.md",
-   "tab": "c3 (S598)",
-   "note": "S600: John finished round 1 (CUR / H1A / M31A rated; H1A fun 6 mechanics 6 depth 5 clarity 5; log ends CUP598_ROUND_DONE). Not yet read against Fable and Opus. Gemma and the balance lanes not restarted. S599 5 Dec 02:00: New World closed -> John resumed on CUR and H1A (node proto/twohands/tools/cup598/cup.mjs mode=round r=1 vers=CUR,H1A seats=john out=ops/research/cup598/r1, log r1/john_resume.log; a"
-  },
-  "OVERHAND3": {
-   "status": "running",
-   "seat": "claude",
-   "started": "2026-12-05T03:05+02:00",
-   "note": "Poses posted for his eye: Q-S294-393, docs/overhand3/overhand3_poses.png (round 2 / round 3 / front view). NOTHING installed. On \"Right shape\": render the 20 runs from E:/FightCamp/wt_tmp/OVERHAND3/baked, install, test, film. On \"Still wrong\": elbow higher than the glove at contact. docs/OVERHAND3_RESULT.md",
-   "brief": "ops/research/TASK_OVERHAND3.md",
-   "state": "waiting"
-  },
   "KICKBAL1": {
    "agent": "claude-console",
    "title": "Kickboxing balance from your review: the Teep, a real leg slide + a legs corner card, Rub the ribs, the press, the Head Kick",
@@ -89,17 +71,6 @@
    "brief": "ops/research/TASK_DEFENCE6.md",
    "eta": "3-4 hours",
    "note": "LAUNCHED S601 16:45, this session's terminal tab c5 (Opus 5.5, auto). JS probe, scratch in wt_tmp/defence6, nothing ON. Collect docs/DEFENCE6_RESULT.md: bars (reader who learns the tells 55+ v the hedge, fixed-plan search <= 56), then its two critic briefs."
-  },
-  "GROUND1": {
-   "agent": "claude-console",
-   "title": "Fighters stand on the canvas (boot shadows in both homes), then the beat screen rebuilt to one verdict card",
-   "status": "running",
-   "started": "2026-12-05T18:30+02:00",
-   "branch": "ground1 then resolve4",
-   "worktree": "E:/FightCamp/wt/kickfight3",
-   "brief": "ops/research/TASK_GROUND1.md then ops/research/TASK_RESOLVE4.md",
-   "eta": "GROUND1 2 hours, RESOLVE4 3-4 hours",
-   "note": "LAUNCHED S601 18:30, this session's terminal tab c6 (Opus 5.5, auto): ONE worker, two tasks in a row, the only fight-screen worker; a 4th PC agent beside three node probes (watchdog GREEN, RAM 76% after closing three finished tabs). His words: 'i see fighters shadow form their feet they are still look like they float'; 'Yes, build it'. Collect ground1 when GROUND1 DONE prints (open the feet crops in both homes, merge, tests), then resolve4 (stills beside the drawing, a fresh critic at 7 before it reaches him)."
   },
   "LIVEGUARD2": {
    "seat": "claude-console",
