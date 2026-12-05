@@ -4,14 +4,14 @@ Kind: critic round (design + probe). You change NO rule, page or number. Model: 
 Discipline: fight design critic who reads the code and measures before he scores.
 
 You are a fresh critic. Open ops/research/CRITIC_PACK.md and ops/research/CRITIC_ACCESS.md first (the whole game, the screens).
-Do NOT read docs/RTMIX1_RESULT.md, ops/research/RTMIX1_CRITIC_BRIEF_B.md, ops/research/RTFIGHT1_* or any earlier review of this fight
+Do NOT read docs/RTMIX1_RESULT.md, docs/RTMIX3_RESULT.md, docs/rtmix3/, ops/research/RTMIX2_SCOPE_S600.md, ops/research/TASK_RTMIX3.md, ops/research/RTMIX1_CRITIC_BRIEF_B*.md, ops/research/RTFIGHT1_* or any earlier review of this fight
 before your scores are written: you judge the game as built, not our account of it.
 
 ## What you judge
-A second, real-time way to play a bout, playable at http://127.0.0.1:8797/rt.html (v0.599.5): the fighter boxes alone (walks to
+A second, real-time way to play a bout, playable at http://127.0.0.1:8797/rt.html (v0.600.2): the fighter boxes alone (walks to
 his stance's range, jabs), the player picks the stance and casts power punches, blocks, an evade, a feint, a clinch, combos.
 The rules are the code: proto/twohands/rt/rt_data.mjs (every number), rt_rules.mjs (pure, seeded, 50 ms tick), rt_bots.mjs (the
-measuring bots), rt_ui.js + rt.html (the page). The probe: `node proto/twohands/tools/rt/rt_probe.mjs probe=bars n=360` (20 s).
+measuring bots), rt_ui.js + rt.html (the page). The probe: `node proto/twohands/tools/rt/rt_probe.mjs probe=bars bars=3 n=360` (40 s; our own bars - judge them too).
 Owner rules for any fight (CRITIC_PACK has them): it rewards THINKING, not guessing or reflex speed; something visible to react
 to, with several real answers; numbers on every option; nothing on or near the fighters; no glow; training must be felt.
 

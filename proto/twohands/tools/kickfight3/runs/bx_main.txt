@@ -1,0 +1,2 @@
+KBPROBE3 {"mode":"bx","seeds":[1],"n":240,"lv":1,"red":49.2,"redPM":6.3,"kickerPlays":{},"allPlays":{"bjab":43.3,"cross":42.4,"jab":40.8,"hook":35.7,"bhook":23.9},"trueKicks":0,"highShare":0,"legsHurt":0,"legsEnd":0,"checkRate":0,"how":{"the judges":163,"body shot":21,"knockout":53,"3 knockdowns":3},"kicks":{},"ansK":{"low":{},"high":{}},"inK":{}}
+KBDONE

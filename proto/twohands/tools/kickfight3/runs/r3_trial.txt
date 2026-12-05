@@ -1,0 +1,18 @@
+KBTRIAL one bout, every Step in against a kick:
+  STEPIN R3 x4 Silk v Head Kick (HIGH) from Mid: Silk is caught stepping in (rolled 56 over 55%) -> kick miss, now Mid, lead to Silk
+  Silk v Iron: Silk wins by the judges, cards 29-28
+  STEPIN R1 x2 Silk v Low Kick (LOW) from Mid: Silk steps in (rolled 56 under 67%) - Close -> kick jammed, now Close, lead to Ghost
+  STEPIN R1 x4 Silk v Teep (HIGH) from Mid: Silk steps in (rolled 61 under 67%) - onto the foot: Mid -> kick hit 7 dmg, now Mid, lead to Ghost
+  STEPIN R1 x6 Silk v Body Kick (HIGH) from Long: Silk steps in (rolled 41 under 67%) - into the shin: Mid -> kick hit 9 dmg, now Close, lead to Ghost
+  STEPIN R1 x8 Silk v Teep (HIGH) from Mid: Silk steps in (rolled 56 under 67%) - onto the foot: Mid -> kick hit 7 dmg, now Mid, lead to Ghost
+  STEPIN R2 x8 Silk v Teep (HIGH) from Long: Silk steps in (rolled 17 under 67%) - onto the foot: Long -> kick miss, now Long, lead to Ghost
+  STEPIN R2 x9 Silk v Teep (HIGH) from Long: Silk is caught stepping in (rolled 93 over 67%) -> kick hit 7 dmg, now Long, lead to Silk
+  STEPIN R3 x1 Silk v Teep (HIGH) from Mid: Silk is caught stepping in (rolled 93 over 67%) -> kick hit 7 dmg, now Long, lead to Ghost
+  Silk v Ghost: Ghost wins by body shot, cards 19-19
+  Iron v Silk: Silk wins by the judges, cards 28-29
+  STEPIN R2 x5 Iron v Low Kick (LOW) from Mid: Iron steps in (rolled 37 under 49%) - Close -> kick jammed, now Close, lead to Ghost
+  STEPIN R2 x8 Iron v Low Kick (LOW) from Mid: Iron is caught stepping in (rolled 78 over 49%) -> kick hit 7 dmg, now Close, lead to Ghost
+  STEPIN R3 x1 Iron v Low Kick (LOW) from Mid: Iron steps in (rolled 30 under 49%) - Close -> kick jammed, now Mid, lead to Iron
+  Iron v Ghost: Ghost wins by the judges, cards 28-29
+KBPROBE3 {"mode":"trial","seeds":[1],"n":0,"lv":1,"red":100,"redPM":null,"kickerPlays":{"cross":36.7,"jab":33.9,"bjab":33,"headk":17.4,"hook":17.4,"over":15.6,"bhook":14.7,"bcross":11.9,"check":11.9,"teep":10.1,"rhook":8.3,"bodyk":7.3,"stiff":7.3,"knee":7.3,"upper":6.4,"lowk":6.4},"allPlays":{"cross":36.7,"jab":33.9,"bjab":33,"headk":17.4,"hook":17.4},"trueKicks":41.3,"highShare":71.4,"legsHurt":0,"legsEnd":0,"checkRate":0,"how":{"the judges":3,"body shot":1},"kicks":{"teep":{"hit":10,"crit":3,"miss":3},"headk":{"miss":9,"crit":4,"hit":2},"bodyk":{"miss":2,"hit":3},"knee":{"hit":1,"miss":3,"crit":1},"lowk":{"jammed":3,"hit":2}},"ansK":{"low":{"in":4},"high":{"trade":3,"in":7}},"inK":{"high:headk":{"miss":1},"low:lowk":{"jammed":3,"hit":1},"high:teep":{"hit":4,"miss":1},"high:bodyk":{"hit":1}}}
+KBDONE

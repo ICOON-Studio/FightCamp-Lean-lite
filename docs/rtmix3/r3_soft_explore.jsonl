@@ -1,0 +1,6 @@
+{"label":"mix 0.5 soft 2","rrWin":47.5,"inTime":30.3,"byRound":"31.2/30.4/29.4","len":228.3,"stop":0,"clean":2.6,"late":22.9,"onT":9.9,"smart":88.9,"smartFeintPct":20,"smartFooled":11,"oracle":38.6,"oracleInTime":95.2}
+{"label":"mix 0.5 soft 3","rrWin":44.7,"inTime":47.9,"byRound":"48/47.3/48.4","len":228.2,"stop":0,"clean":2.7,"late":15.1,"onT":13.9,"smart":93.1,"smartFeintPct":20.1,"smartFooled":10.8,"oracle":38.6,"oracleInTime":95.2}
+{"label":"mix 0.7 soft 3","rrWin":46.7,"inTime":30.9,"byRound":"36.3/29.6/27.8","len":228.2,"stop":0,"clean":2.7,"late":21.1,"onT":9.5,"smart":91.9,"smartFeintPct":19.2,"smartFooled":9.7,"oracle":44.4,"oracleInTime":95.2}
+{"label":"mix 0.7 soft 5","rrWin":49.4,"inTime":53.8,"byRound":"59.2/52.4/50.9","len":228.2,"stop":0,"clean":3.3,"late":12,"onT":14,"smart":95.3,"smartFeintPct":19.1,"smartFooled":9.5,"oracle":44.4,"oracleInTime":95.2}
+{"label":"mix 0.4 soft 2","rrWin":50.8,"inTime":36.8,"byRound":"37.4/36.5/36.6","len":228.3,"stop":0,"clean":2.8,"late":20.2,"onT":11.7,"smart":90.8,"smartFeintPct":20.5,"smartFooled":11.7,"oracle":45,"oracleInTime":95.1}
+{"label":"mix 0.3 soft 2","rrWin":49.2,"inTime":58.2,"byRound":"53.7/59.6/60.8","len":228.3,"stop":0,"clean":3,"late":13.2,"onT":17.9,"smart":94.2,"smartFeintPct":22,"smartFooled":14,"oracle":56.1,"oracleInTime":95}

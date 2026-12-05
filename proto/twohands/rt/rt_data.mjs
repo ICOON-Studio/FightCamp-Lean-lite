@@ -2,7 +2,7 @@
 // Spec: ops/research/REALTIME_FIGHT_RULES_S599.md section 8.
 export const D = {
   tick: 0.05, roundLen: 75, rounds: 3, breakLen: 1.5,
-  hp: { head: 295, body: 240, bodyTop: 1 / 3 },
+  hp: { head: 190, body: 240, bodyTop: 1 / 3 },   // RTMIX3 (S600): 295 -> 190 (blocks in time take more off, so a man needs less to be stopped)
   stam: { max: 100, refillLong: 8, refillIn: 5, topFloor: 70, breakStam: 30, breakTop: 25, tiredAt: 25,
     tiredSlow: 1.15, afterCast: 0.5, boxBlockDrain: 2, kdTop: 15, jabReserve: 30,
     blockFreeVsCast: 1 },   // RTMIX2 (S600): a held block taxes the refill, but not while his punch is on its way
@@ -23,22 +23,27 @@ export const D = {
     overhand: { key: '6', name: 'Overhand',   h: 'head', wind: 1.6, cost: 16, dmg: 19, bands: [0, 1], cd: 8 },
   },
   closeLoss: 0.3,
-  block: { off: 0.75, offLate: 0.4, basicPower: 0.2, pay: 0.4, raise: 0.15, breakOpen: 1.5 },
+  // RTMIX3 (S600): a block is IN TIME if it is up before the reveal - a guess as he starts (from his habits), never a reaction. A guard caught
+  // at the WRONG height when the punch shows is stuck there for wrongLock s (no evade, no switch) and the punch lands 20% harder; moving
+  // the guard from one height to the other takes switch s to be up.
+  block: { off: 0.75, offLate: 0.4, basicPower: 0.2, pay: 0.4, raise: 0.15, breakOpen: 1.5, switch: 0.5, wrong: 0.2, wrongLock: 1.0 },
   evade: { cost: 10, cd: 6, window: 0.4 },
-  feint: { cost: 5, cd: 2, until: 0.7, refund: 0.5 },
+  // RTMIX3 (S600): a feint that FOOLS him (his guard up at that height, or he evaded it) gives the whole punch back, opens his guard for
+  // open s and locks him (no evade, no guard) for lock s - the next punch finds the gap
+  feint: { cost: 5, cd: 2, until: 0.7, refund: 0.5, refundFooled: 1, open: 1.6, lock: 1.6 },
   reveal: 0.25,
   clinch: { perRound: 2, stam: 10, pause: 2 },
   open: { max: 3, fade: 5, dmg: 0.10, pierce: 0.15 },
   hurt: { dmg: 26, win: 3, dur: 3, slow: 1.2 },
-  kd: { count: 4, max: 3, back: 70, safe: 4, at: 6 },
+  kd: { count: 4, max: 3, back: 50, safe: 4, at: 6 },   // RTMIX3: back 70 -> 50
   // left alone (no key for `idle` seconds) he fights a basic fight by himself: covers up late against some big punches, throws his
   // favourite now and then. Worse than a player, not helpless.
   auto: { idle: 3, cover: 0.6, every: 4 },
-  tally: { power: 3, late: 1, evade: 0, jab: 0, kd: 6 },
+  tally: { power: 3, late: 0.27, evade: 0, jab: 0, kd: 6 },   // RTMIX3: a late-blocked punch scores 0.27 (was 1), one blocked in time 0
 };
 // Three opponents: never two identical fighters (numbers, home stance and habits all differ).
 export const FIGHTERS = {
   boxer:   { name: 'Silk',  jabRate: 1.15, power: 0.96, wind: 0.92, refill: 1.05, combo: 1, home: 'box',   fav: ['cross', 'bcross', 'hook'] },
   slugger: { name: 'Iron',  jabRate: 0.9,  power: 1.08, wind: 1.0, refill: 1.0, home: 'press', fav: ['overhand', 'hook', 'bhook', 'upper'] },
-  counter: { name: 'Ghost', jabRate: 1.0,  power: 1.02, wind: 1.0, refill: 1.0, combo: 0.6,  home: 'hold',  fav: ['cross', 'hook', 'bhook'] },
+  counter: { name: 'Ghost', jabRate: 1.0,  power: 1.05, wind: 1.0, refill: 1.0, combo: 0.6,  home: 'hold',  fav: ['cross', 'hook', 'bhook'] },
 };

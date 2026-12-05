@@ -1,0 +1,135 @@
+### R3j head190 memDecay.85 tune=feint.refundFooled!:1,block.switch!:0.5,tally.late:0.27,kd.back:50,block.wrongLock!:1.2,feint.lock!:1.6,feint.open!:1.6,block.wrong!:0.2,hp.head:190,F.counter.power:1.05 bot={"guessAt":0.15,"mix":0.4,"guessSoft":2,"evWrongOnly":true,"evPerson":0.1,"followWind":1.2,"feinterSmart":true,"memDecay":0.85}
+{"row":"reader v reader (corner check, bar 45-55)","n":360,"win":50.8,"stopped":23.1,"otherActsPerSec":0.38,"tallyGap":1.6,"otherStance":{"press":33,"hold":6,"box":61}}
+BAR2 PASS reader v reader: win 50.8 (bar 45-55)
+BAR2 PASS reader v reader: stopped 23.1 (bar 8-25)
+{"row":"hands off (bar 10-30)","n":360,"win":0,"stopped":44.4,"otherActsPerSec":0.36,"tallyGap":3.6,"otherStance":{"press":21,"hold":9,"box":69}}
+BAR2 PASS hands off: win 0 (bar 0-10)
+{"row":"turtle (bar < 45)","n":360,"win":0,"stopped":41.4,"otherActsPerSec":0.28,"tallyGap":3.8,"otherStance":{"press":26,"hold":9,"box":65}}
+BAR2 PASS turtle: win 0 (bar 0-15)
+{"row":"evade only (bar < 55)","n":360,"win":26.9,"stopped":1.4,"otherActsPerSec":0.33,"tallyGap":2.1,"otherStance":{"press":37,"hold":4,"box":59}}
+BAR2 FAIL evade only: win 26.9 (bar 0-15)
+{"row":"evade only v feinter (info: a feint only catches an EARLY evade)","n":360,"win":0.8,"stopped":28.1,"otherActsPerSec":0.43,"tallyGap":3.5,"otherStance":{"press":20,"hold":5,"box":76}}
+BAR2 PASS evade only v feinter: win 0.8 (bar 0-40)
+{"row":"spam heaviest (bar < 40)","n":360,"win":0,"stopped":73.6,"otherActsPerSec":0.37,"tallyGap":3.5,"otherStance":{"press":46,"hold":1,"box":53}}
+BAR2 PASS spam heaviest: win 0 (bar 0-15)
+{"row":"stance only (bar < 40)","n":360,"win":0,"stopped":0,"otherActsPerSec":0.32,"tallyGap":3.7,"otherStance":{"press":22,"hold":10,"box":68}}
+BAR2 PASS stance only: win 0 (bar 0-15)
+{"row":"react 0.35 v react 0.60 (bar < 60)","n":360,"win":53.9,"stopped":23.1,"otherActsPerSec":0.38,"tallyGap":1.7,"otherStance":{"press":33,"hold":6,"box":61}}
+BAR2 PASS react 0.35 v react 0.60: win 53.9 (bar 45-55)
+{"row":"combos v no combos (bar 55-70: combos must be worth using, not the whole fight)","n":360,"win":55.8,"stopped":22.5,"otherActsPerSec":0.38,"tallyGap":1.8,"otherStance":{"press":33,"hold":6,"box":61}}
+BAR2 PASS combos v no combos: win 55.8 (bar 55-70)
+{"row":"fighter Silk v the other two, both reading (bar 40-60)","n":360,"win":50,"stopped":5.3,"cell":{"Iron (blue corner)":51,"Iron (red corner)":46,"Ghost (blue corner)":57,"Ghost (red corner)":47}}
+BAR2 PASS fighter Silk v the other two, both reading: win 50 (bar 42-58)
+BAR2 PASS fighter Silk v the other two, both reading: stopped 5.3 (bar 0-25)
+BAR2 PASS Silk v Iron: win 48.5 (bar 38-62)
+BAR2 PASS Silk v Ghost: win 52 (bar 38-62)
+{"row":"fighter Iron v the other two, both reading (bar 40-60)","n":360,"win":59.2,"stopped":31.1,"cell":{"Silk (blue corner)":56,"Silk (red corner)":60,"Ghost (blue corner)":68,"Ghost (red corner)":53}}
+BAR2 FAIL fighter Iron v the other two, both reading: win 59.2 (bar 42-58)
+BAR2 FAIL fighter Iron v the other two, both reading: stopped 31.1 (bar 0-25)
+BAR2 PASS Iron v Silk: win 58 (bar 38-62)
+BAR2 PASS Iron v Ghost: win 60.5 (bar 38-62)
+{"row":"fighter Ghost v the other two, both reading (bar 40-60)","n":360,"win":43.3,"stopped":33.9,"cell":{"Silk (blue corner)":57,"Silk (red corner)":48,"Iron (blue corner)":36,"Iron (red corner)":33}}
+BAR2 PASS fighter Ghost v the other two, both reading: win 43.3 (bar 42-58)
+BAR2 FAIL fighter Ghost v the other two, both reading: stopped 33.9 (bar 0-25)
+BAR2 PASS Ghost v Silk: win 52.5 (bar 38-62)
+BAR2 FAIL Ghost v Iron: win 34.5 (bar 38-62)
+{"row":"RTMIX3 reader v reader","n":360,"x":{"win":50.8,"windups":52.7,"clean":13,"cleanDmg":114.6,"blockedInTime":9.6,"blockedLate":23.3,"inTimeShare":29.1,"inTimeByRound":[27.8,30.7,28.7],"evaded":2,"feints":2.6,"fooled":0,"feintPerWindup":4.6},"y":{"win":49.2,"windups":52.9,"clean":13,"cleanDmg":114.1,"blockedInTime":9.6,"blockedLate":23.1,"inTimeShare":29.3,"inTimeByRound":[28.9,30.1,28.8],"evaded":2,"feints":2.7,"fooled":0,"feintPerWindup":4.8},"inTimeShare":29.2,"len":237.2,"stopped":23.1,"inTimeByRound":[28.3,30.4,28.8]}
+BAR2 PASS blocked in time, reader v reader: v 29.2 (bar 15-45)
+BAR2 PASS bout length v v0.600.1 241.4 s: v 98.3 (bar 85-115)
+{"row":"RTMIX3 smart feinter v reader","n":360,"x":{"win":45.6,"windups":60.2,"clean":20.4,"cleanDmg":209,"blockedInTime":10.6,"blockedLate":22.2,"inTimeShare":32.4,"inTimeByRound":[28.5,35.5,32.9],"evaded":2.2,"feints":14.2,"fooled":10.3,"feintPerWindup":19.1},"y":{"win":54.4,"windups":59.9,"clean":14.1,"cleanDmg":129.3,"blockedInTime":0.3,"blockedLate":16.9,"inTimeShare":1.7,"inTimeByRound":[3,1,1.2],"evaded":2.8,"feints":7.6,"fooled":0,"feintPerWindup":11.2},"inTimeShare":21.8,"len":234.7,"stopped":31.9,"inTimeByRound":[20.3,23.8,21.3]}
+BAR2 FAIL smart feinter v plain reader: win 45.6 (bar 52-62)
+{"row":"RTMIX3 oracle 0.7 v no guess","n":360,"x":{"win":54.4,"windups":52.6,"clean":1.9,"cleanDmg":24.4,"blockedInTime":28.3,"blockedLate":1,"inTimeShare":96.6,"inTimeByRound":[94.7,97.4,97.5],"evaded":1.9,"feints":2.6,"fooled":0,"feintPerWindup":4.8},"y":{"win":45.6,"windups":49.8,"clean":14,"cleanDmg":131.7,"blockedInTime":0,"blockedLate":43.4,"inTimeShare":0,"inTimeByRound":[0,0,0],"evaded":1.8,"feints":2.8,"fooled":0,"feintPerWindup":5.3},"inTimeShare":38.9,"len":230.9,"stopped":43.3,"inTimeByRound":[38.4,39.2,39.1]}
+BAR2 FAIL reader right 70% v reader who never guesses: win 54.4 (bar 55-65)
+RTMIX3 BARS fails=2 (of 4)
+RTMIX2 BARS fails=7
+RTMIX1 BARS DONE
+### R3k head190 memDecay.7 tune=feint.refundFooled!:1,block.switch!:0.5,tally.late:0.27,kd.back:50,block.wrongLock!:1.2,feint.lock!:1.6,feint.open!:1.6,block.wrong!:0.2,hp.head:190,F.counter.power:1.05 bot={"guessAt":0.15,"mix":0.4,"guessSoft":2,"evWrongOnly":true,"evPerson":0.1,"followWind":1.2,"feinterSmart":true,"memDecay":0.7}
+{"row":"reader v reader (corner check, bar 45-55)","n":360,"win":48.6,"stopped":36.9,"otherActsPerSec":0.37,"tallyGap":1.6,"otherStance":{"press":33,"hold":6,"box":61}}
+BAR2 PASS reader v reader: win 48.6 (bar 45-55)
+BAR2 FAIL reader v reader: stopped 36.9 (bar 8-25)
+{"row":"hands off (bar 10-30)","n":360,"win":0,"stopped":44.7,"otherActsPerSec":0.36,"tallyGap":3.6,"otherStance":{"press":21,"hold":9,"box":69}}
+BAR2 PASS hands off: win 0 (bar 0-10)
+{"row":"turtle (bar < 45)","n":360,"win":0,"stopped":40.6,"otherActsPerSec":0.28,"tallyGap":3.9,"otherStance":{"press":26,"hold":9,"box":65}}
+BAR2 PASS turtle: win 0 (bar 0-15)
+{"row":"evade only (bar < 55)","n":360,"win":31.7,"stopped":1.1,"otherActsPerSec":0.33,"tallyGap":1.9,"otherStance":{"press":37,"hold":4,"box":59}}
+BAR2 FAIL evade only: win 31.7 (bar 0-15)
+{"row":"evade only v feinter (info: a feint only catches an EARLY evade)","n":360,"win":1.9,"stopped":26.7,"otherActsPerSec":0.42,"tallyGap":3.3,"otherStance":{"press":20,"hold":4,"box":76}}
+BAR2 PASS evade only v feinter: win 1.9 (bar 0-40)
+{"row":"spam heaviest (bar < 40)","n":360,"win":0,"stopped":74.2,"otherActsPerSec":0.37,"tallyGap":3.5,"otherStance":{"press":46,"hold":1,"box":53}}
+BAR2 PASS spam heaviest: win 0 (bar 0-15)
+{"row":"stance only (bar < 40)","n":360,"win":0,"stopped":0,"otherActsPerSec":0.32,"tallyGap":3.6,"otherStance":{"press":22,"hold":10,"box":68}}
+BAR2 PASS stance only: win 0 (bar 0-15)
+{"row":"react 0.35 v react 0.60 (bar < 60)","n":360,"win":53.3,"stopped":37.2,"otherActsPerSec":0.37,"tallyGap":1.7,"otherStance":{"press":33,"hold":6,"box":61}}
+BAR2 PASS react 0.35 v react 0.60: win 53.3 (bar 45-55)
+{"row":"combos v no combos (bar 55-70: combos must be worth using, not the whole fight)","n":360,"win":53.1,"stopped":33.6,"otherActsPerSec":0.37,"tallyGap":1.9,"otherStance":{"press":33,"hold":6,"box":61}}
+BAR2 FAIL combos v no combos: win 53.1 (bar 55-70)
+{"row":"fighter Silk v the other two, both reading (bar 40-60)","n":360,"win":54.2,"stopped":12.5,"cell":{"Iron (blue corner)":40,"Iron (red corner)":39,"Ghost (blue corner)":68,"Ghost (red corner)":70}}
+BAR2 PASS fighter Silk v the other two, both reading: win 54.2 (bar 42-58)
+BAR2 PASS fighter Silk v the other two, both reading: stopped 12.5 (bar 0-25)
+BAR2 PASS Silk v Iron: win 39.5 (bar 38-62)
+BAR2 FAIL Silk v Ghost: win 69 (bar 38-62)
+{"row":"fighter Iron v the other two, both reading (bar 40-60)","n":360,"win":57.8,"stopped":42.8,"cell":{"Silk (blue corner)":52,"Silk (red corner)":53,"Ghost (blue corner)":70,"Ghost (red corner)":56}}
+BAR2 PASS fighter Iron v the other two, both reading: win 57.8 (bar 42-58)
+BAR2 FAIL fighter Iron v the other two, both reading: stopped 42.8 (bar 0-25)
+BAR2 PASS Iron v Silk: win 52.5 (bar 38-62)
+BAR2 FAIL Iron v Ghost: win 63 (bar 38-62)
+{"row":"fighter Ghost v the other two, both reading (bar 40-60)","n":360,"win":33.6,"stopped":50.6,"cell":{"Silk (blue corner)":36,"Silk (red corner)":34,"Iron (blue corner)":34,"Iron (red corner)":30}}
+BAR2 FAIL fighter Ghost v the other two, both reading: win 33.6 (bar 42-58)
+BAR2 FAIL fighter Ghost v the other two, both reading: stopped 50.6 (bar 0-25)
+BAR2 FAIL Ghost v Silk: win 35 (bar 38-62)
+BAR2 FAIL Ghost v Iron: win 32 (bar 38-62)
+{"row":"RTMIX3 reader v reader","n":360,"x":{"win":48.6,"windups":52.7,"clean":15.8,"cleanDmg":140.1,"blockedInTime":7.8,"blockedLate":21.9,"inTimeShare":26.4,"inTimeByRound":[25.3,28.5,25.3],"evaded":2,"feints":2.6,"fooled":0,"feintPerWindup":4.7},"y":{"win":51.4,"windups":52.6,"clean":15.9,"cleanDmg":140.7,"blockedInTime":8,"blockedLate":21.8,"inTimeShare":26.9,"inTimeByRound":[27.1,27.5,26.2],"evaded":2,"feints":2.6,"fooled":0,"feintPerWindup":4.7},"inTimeShare":26.7,"len":235.3,"stopped":36.9,"inTimeByRound":[26.2,28,25.8]}
+BAR2 PASS blocked in time, reader v reader: v 26.7 (bar 15-45)
+BAR2 PASS bout length v v0.600.1 241.4 s: v 97.5 (bar 85-115)
+{"row":"RTMIX3 smart feinter v reader","n":360,"x":{"win":41.9,"windups":59.7,"clean":23,"cleanDmg":236.3,"blockedInTime":9.1,"blockedLate":21,"inTimeShare":30.2,"inTimeByRound":[28.6,30.2,32],"evaded":2.4,"feints":13.7,"fooled":9.7,"feintPerWindup":18.6},"y":{"win":58.1,"windups":59.7,"clean":16.4,"cleanDmg":151.2,"blockedInTime":0.3,"blockedLate":14.1,"inTimeShare":2.3,"inTimeByRound":[2.4,1.6,2.9],"evaded":3,"feints":7.6,"fooled":0,"feintPerWindup":11.3},"inTimeShare":21.1,"len":232.1,"stopped":41.4,"inTimeByRound":[20.4,20.9,22.3]}
+BAR2 FAIL smart feinter v plain reader: win 41.9 (bar 52-62)
+{"row":"RTMIX3 oracle 0.7 v no guess","n":360,"x":{"win":54.4,"windups":52.6,"clean":1.9,"cleanDmg":24.4,"blockedInTime":28.3,"blockedLate":1,"inTimeShare":96.6,"inTimeByRound":[94.7,97.4,97.5],"evaded":1.9,"feints":2.6,"fooled":0,"feintPerWindup":4.8},"y":{"win":45.6,"windups":49.8,"clean":14,"cleanDmg":131.7,"blockedInTime":0,"blockedLate":43.4,"inTimeShare":0,"inTimeByRound":[0,0,0],"evaded":1.8,"feints":2.8,"fooled":0,"feintPerWindup":5.3},"inTimeShare":38.9,"len":230.9,"stopped":43.3,"inTimeByRound":[38.4,39.2,39.1]}
+BAR2 FAIL reader right 70% v reader who never guesses: win 54.4 (bar 55-65)
+RTMIX3 BARS fails=2 (of 4)
+RTMIX2 BARS fails=12
+RTMIX1 BARS DONE
+### R3l head190 wrongLock1.0 tune=feint.refundFooled!:1,block.switch!:0.5,tally.late:0.27,kd.back:50,block.wrongLock!:1.0,feint.lock!:1.6,feint.open!:1.6,block.wrong!:0.2,hp.head:190,F.counter.power:1.05 bot={"guessAt":0.15,"mix":0.4,"guessSoft":2,"evWrongOnly":true,"evPerson":0.1,"followWind":1.2,"feinterSmart":true}
+{"row":"reader v reader (corner check, bar 45-55)","n":360,"win":46.9,"stopped":11.1,"otherActsPerSec":0.39,"tallyGap":1.8,"otherStance":{"press":32,"hold":6,"box":62}}
+BAR2 PASS reader v reader: win 46.9 (bar 45-55)
+BAR2 PASS reader v reader: stopped 11.1 (bar 8-25)
+{"row":"hands off (bar 10-30)","n":360,"win":0,"stopped":43.9,"otherActsPerSec":0.36,"tallyGap":3.6,"otherStance":{"press":21,"hold":9,"box":69}}
+BAR2 PASS hands off: win 0 (bar 0-10)
+{"row":"turtle (bar < 45)","n":360,"win":0,"stopped":41.4,"otherActsPerSec":0.28,"tallyGap":3.8,"otherStance":{"press":26,"hold":9,"box":65}}
+BAR2 PASS turtle: win 0 (bar 0-15)
+{"row":"evade only (bar < 55)","n":360,"win":4.2,"stopped":1.4,"otherActsPerSec":0.33,"tallyGap":2.6,"otherStance":{"press":35,"hold":4,"box":60}}
+BAR2 PASS evade only: win 4.2 (bar 0-15)
+{"row":"evade only v feinter (info: a feint only catches an EARLY evade)","n":360,"win":0.8,"stopped":23.6,"otherActsPerSec":0.43,"tallyGap":3.6,"otherStance":{"press":19,"hold":5,"box":76}}
+BAR2 PASS evade only v feinter: win 0.8 (bar 0-40)
+{"row":"spam heaviest (bar < 40)","n":360,"win":0,"stopped":73.9,"otherActsPerSec":0.37,"tallyGap":3.5,"otherStance":{"press":46,"hold":1,"box":53}}
+BAR2 PASS spam heaviest: win 0 (bar 0-15)
+{"row":"stance only (bar < 40)","n":360,"win":0,"stopped":0,"otherActsPerSec":0.32,"tallyGap":3.7,"otherStance":{"press":22,"hold":10,"box":68}}
+BAR2 PASS stance only: win 0 (bar 0-15)
+{"row":"react 0.35 v react 0.60 (bar < 60)","n":360,"win":53.1,"stopped":9.4,"otherActsPerSec":0.38,"tallyGap":1.7,"otherStance":{"press":32,"hold":6,"box":62}}
+BAR2 PASS react 0.35 v react 0.60: win 53.1 (bar 45-55)
+{"row":"combos v no combos (bar 55-70: combos must be worth using, not the whole fight)","n":360,"win":56.1,"stopped":11.9,"otherActsPerSec":0.39,"tallyGap":1.7,"otherStance":{"press":32,"hold":7,"box":61}}
+BAR2 PASS combos v no combos: win 56.1 (bar 55-70)
+{"row":"fighter Silk v the other two, both reading (bar 40-60)","n":360,"win":50,"stopped":0.6,"cell":{"Iron (blue corner)":40,"Iron (red corner)":46,"Ghost (blue corner)":60,"Ghost (red corner)":54}}
+BAR2 PASS fighter Silk v the other two, both reading: win 50 (bar 42-58)
+BAR2 PASS fighter Silk v the other two, both reading: stopped 0.6 (bar 0-25)
+BAR2 PASS Silk v Iron: win 43 (bar 38-62)
+BAR2 PASS Silk v Ghost: win 57 (bar 38-62)
+{"row":"fighter Iron v the other two, both reading (bar 40-60)","n":360,"win":56.1,"stopped":15.3,"cell":{"Silk (blue corner)":54,"Silk (red corner)":50,"Ghost (blue corner)":60,"Ghost (red corner)":60}}
+BAR2 PASS fighter Iron v the other two, both reading: win 56.1 (bar 42-58)
+BAR2 PASS fighter Iron v the other two, both reading: stopped 15.3 (bar 0-25)
+BAR2 PASS Iron v Silk: win 52 (bar 38-62)
+BAR2 PASS Iron v Ghost: win 60 (bar 38-62)
+{"row":"fighter Ghost v the other two, both reading (bar 40-60)","n":360,"win":47.5,"stopped":14.7,"cell":{"Silk (blue corner)":46,"Silk (red corner)":40,"Iron (blue corner)":51,"Iron (red corner)":53}}
+BAR2 PASS fighter Ghost v the other two, both reading: win 47.5 (bar 42-58)
+BAR2 PASS fighter Ghost v the other two, both reading: stopped 14.7 (bar 0-25)
+BAR2 PASS Ghost v Silk: win 43 (bar 38-62)
+BAR2 PASS Ghost v Iron: win 52 (bar 38-62)
+{"row":"RTMIX3 reader v reader","n":360,"x":{"win":46.9,"windups":53.1,"clean":11.2,"cleanDmg":98.4,"blockedInTime":12.6,"blockedLate":21.9,"inTimeShare":36.6,"inTimeByRound":[36.9,36.3,36.6],"evaded":2.3,"feints":2.8,"fooled":0,"feintPerWindup":5},"y":{"win":53.1,"windups":53.3,"clean":11.4,"cleanDmg":99.5,"blockedInTime":12.8,"blockedLate":21.7,"inTimeShare":37.1,"inTimeByRound":[38.8,36.3,36.4],"evaded":2.2,"feints":2.6,"fooled":0,"feintPerWindup":4.7},"inTimeShare":36.8,"len":238.5,"stopped":11.1,"inTimeByRound":[37.8,36.3,36.5]}
+BAR2 PASS blocked in time, reader v reader: v 36.8 (bar 15-45)
+BAR2 PASS bout length v v0.600.1 241.4 s: v 98.8 (bar 85-115)
+{"row":"RTMIX3 smart feinter v reader","n":360,"x":{"win":54.7,"windups":61.1,"clean":18.5,"cleanDmg":189.6,"blockedInTime":11.9,"blockedLate":22.6,"inTimeShare":34.5,"inTimeByRound":[34.2,34.6,34.7],"evaded":2.4,"feints":15.3,"fooled":11.4,"feintPerWindup":20},"y":{"win":45.3,"windups":59.7,"clean":12.3,"cleanDmg":113.1,"blockedInTime":0.3,"blockedLate":18.1,"inTimeShare":1.6,"inTimeByRound":[2.9,1.1,1.1],"evaded":3.1,"feints":7.5,"fooled":0,"feintPerWindup":11.1},"inTimeShare":23.1,"len":234.8,"stopped":26.4,"inTimeByRound":[24,23,22.3]}
+BAR2 PASS smart feinter v plain reader: win 54.7 (bar 52-62)
+{"row":"RTMIX3 oracle 0.7 v no guess","n":360,"x":{"win":55.8,"windups":53.1,"clean":1.9,"cleanDmg":24.4,"blockedInTime":28.2,"blockedLate":1,"inTimeShare":96.6,"inTimeByRound":[94.9,97.8,97.2],"evaded":1.9,"feints":2.5,"fooled":0,"feintPerWindup":4.4},"y":{"win":44.2,"windups":50.1,"clean":14.3,"cleanDmg":132.9,"blockedInTime":0,"blockedLate":43.8,"inTimeShare":0,"inTimeByRound":[0,0,0],"evaded":1.9,"feints":2.8,"fooled":0,"feintPerWindup":5.3},"inTimeShare":38.6,"len":231.9,"stopped":40.3,"inTimeByRound":[38.3,38.6,38.9]}
+BAR2 PASS reader right 70% v reader who never guesses: win 55.8 (bar 55-65)
+RTMIX3 BARS fails=0 (of 4)
+RTMIX2 BARS fails=0
+RTMIX1 BARS DONE

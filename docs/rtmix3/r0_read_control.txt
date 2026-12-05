@@ -1,0 +1,2 @@
+{"n":360,"x":{"win":51.7,"windups":51.9,"clean":1.7,"cleanDmg":22.8,"blockedInTime":0,"blockedLate":43.2,"inTimeShare":0,"inTimeByRound":[0,0,0],"evaded":2.2,"feints":2.7,"fooled":0,"feintPerWindup":5},"y":{"win":48.3,"windups":51.9,"clean":1.8,"cleanDmg":23.6,"blockedInTime":0,"blockedLate":43.3,"inTimeShare":0,"inTimeByRound":[0,0,0],"evaded":2.2,"feints":2.8,"fooled":0,"feintPerWindup":5.1},"inTimeShare":0,"len":241.4,"stopped":10.6,"inTimeByRound":[0,0,0]}
+RTMIX3 READ DONE

@@ -60,18 +60,6 @@
    "tab": "c3 (S598)",
    "note": "S600: John finished round 1 (CUR / H1A / M31A rated; H1A fun 6 mechanics 6 depth 5 clarity 5; log ends CUP598_ROUND_DONE). Not yet read against Fable and Opus. Gemma and the balance lanes not restarted. S599 5 Dec 02:00: New World closed -> John resumed on CUR and H1A (node proto/twohands/tools/cup598/cup.mjs mode=round r=1 vers=CUR,H1A seats=john out=ops/research/cup598/r1, log r1/john_resume.log; a"
   },
-  "KICKFIGHT3": {
-   "agent": "claude-console",
-   "title": "Kicks round 3: Step in reads the height, so reading his kicks pays",
-   "status": "running",
-   "started": "2026-12-04T17:33+02:00",
-   "eta": "about 3 hours",
-   "branch": "kickfight3",
-   "worktree": "E:/FightCamp/wt/kickfight3",
-   "brief": "ops/research/TASK_KICKFIGHT3.md",
-   "tab": "c3 (S599)",
-   "note": "probe first on a scratch copy; ports to both homes only if the bars pass; the worker does not merge - Claude reviews and merges"
-  },
   "NIGHTRED598": {
    "agent": "claude-console",
    "title": "The ten tests the card fight turned red",
@@ -102,9 +90,14 @@
    "state": "waiting"
   },
   "RTMIX_CRIT_A": {
-   "status": "waiting",
+   "status": "running",
    "seat": "claude-console",
-   "note": "WAITS for RTMIX3 (bars=2 fails 0). /, writes its own policies, draws its 10/10): brief docs/rtmix1/CRITIC_BRIEF_A.md. NOT launched: three worker seats full. Launch in the first free seat (node on"
+   "note": "LAUNCHED S600 05:08 in this session's terminal tab c4 on v0.600.2; writes docs/rtmix1/CRITIC_A.md; changes no game file. Its seat goes to NIGHTRED598 next.",
+   "agent": "claude-console",
+   "title": "The mix v0.600.2: a critic who reads the code, plays his own bots against it, scores balance and depth",
+   "started": "2026-12-05T05:08+02:00",
+   "brief": "docs/rtmix1/CRITIC_BRIEF_A.md",
+   "eta": "about 1 hour"
   },
   "PROGRESS5": {
    "agent": "claude-console",
@@ -114,14 +107,14 @@
    "brief": "ops/research/TASK_PROGRESS5.md",
    "note": "Briefed S600, NOT launched: seats hold KICKFIGHT3, DEFENCE5, WALK5. Node only, main checkout. Order: after LOCK1A and NIGHTRED598."
   },
-  "RTMIX3": {
+  "LOCK1A": {
    "agent": "claude-console",
-   "title": "The mix: what a block does and what beats it (the feint is a dead button) - the last red bar of 22",
+   "title": "Lock the fight, fix round 1: the clinch gets a price, the tired bot keeps a reserve, stacked crit bonuses are capped (what all three cup players named)",
    "status": "running",
-   "started": "2026-12-05T04:40+02:00",
-   "brief": "ops/research/TASK_RTMIX3.md",
-   "note": "LAUNCHED S600 04:40 in this session's terminal tab c2 (Opus 5.5, auto); node only, main checkout; owns proto/twohands/rt/ and the rt probe.",
-   "eta": "about 3 hours"
+   "started": "2026-12-05T05:08+02:00",
+   "brief": "ops/research/TASK_LOCK1A.md",
+   "eta": "about 3 hours",
+   "note": "LAUNCHED S600 05:08 in this session's terminal tab c3 (Opus 5.5, auto); main checkout, node probes; reads DEFENCE5 + DEFENCE_SCOPE_S600."
   }
  },
  "codex_budget": {

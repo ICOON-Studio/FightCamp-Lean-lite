@@ -1,0 +1,11 @@
+{"label":"control","rrWin":51.7,"inTime":0,"byRound":"0/0/0","len":241.4,"stop":10.6,"clean":1.7,"late":43.2,"onT":0,"smart":0,"smartFeintPct":26.9,"smartFooled":15.8,"oracle":11.9,"oracleInTime":0}
+{"label":"inTime 0.4","rrWin":49.7,"inTime":46.7,"byRound":"33.9/35.8/67.8","len":235.3,"stop":1.9,"clean":1.8,"late":22.9,"onT":20.2,"smart":0.3,"smartFeintPct":26.8,"smartFooled":16.7,"oracle":53.6,"oracleInTime":53.4}
+{"label":"inTime 0.5","rrWin":51.7,"inTime":95.8,"byRound":"89.2/97.9/99.5","len":228.6,"stop":0,"clean":1.8,"late":1.7,"onT":41.3,"smart":26.9,"smartFeintPct":26.8,"smartFooled":16.4,"oracle":94.2,"oracleInTime":91.2}
+{"label":"inTime 0.6","rrWin":51.1,"inTime":97.6,"byRound":"92.3/100/100","len":228.5,"stop":0,"clean":1.8,"late":1,"onT":42,"smart":30.6,"smartFeintPct":26.7,"smartFooled":16.4,"oracle":91.7,"oracleInTime":93.3}
+{"label":"guessAt 0.1","rrWin":51.4,"inTime":94.6,"byRound":"87.3/97.5/98.2","len":228.8,"stop":0,"clean":1.9,"late":2.3,"onT":41,"smart":27.8,"smartFeintPct":26,"smartFooled":16.5,"oracle":100,"oracleInTime":85}
+{"label":"guessAt 0.2","rrWin":48.6,"inTime":80.9,"byRound":"67.5/75.2/97.9","len":230.5,"stop":0,"clean":1.9,"late":8.2,"onT":35,"smart":16.9,"smartFeintPct":26.3,"smartFooled":16.3,"oracle":96.4,"oracleInTime":71}
+{"label":"late 0.6 + tally 0","rrWin":50.6,"inTime":0,"byRound":"0/0/0","len":233.4,"stop":0,"clean":1.8,"late":43.2,"onT":0,"smart":0,"smartFeintPct":26.6,"smartFooled":16.7,"oracle":46.1,"oracleInTime":0}
+{"label":"feint.follow 1.0","rrWin":51.7,"inTime":0,"byRound":"0/0/0","len":241.4,"stop":10.6,"clean":1.7,"late":43.2,"onT":0,"smart":0,"smartFeintPct":26.8,"smartFooled":19.2,"oracle":11.9,"oracleInTime":0}
+{"label":"feint.follow 1.5 + refund 1","rrWin":51.7,"inTime":0,"byRound":"0/0/0","len":241.4,"stop":10.6,"clean":1.7,"late":43.2,"onT":0,"smart":0,"smartFeintPct":26.3,"smartFooled":20.1,"oracle":11.9,"oracleInTime":0}
+{"label":"evPerson 0.1","rrWin":50.6,"inTime":0,"byRound":"0/0/0","len":241.5,"stop":13.1,"clean":1.8,"late":43.1,"onT":0,"smart":0,"smartFeintPct":27.5,"smartFooled":16.5,"oracle":9.2,"oracleInTime":0}
+{"label":"block.wrong 0.3","rrWin":51.7,"inTime":0,"byRound":"0/0/0","len":241.4,"stop":10.6,"clean":1.7,"late":43.2,"onT":0,"smart":0,"smartFeintPct":26.9,"smartFooled":15.8,"oracle":11.9,"oracleInTime":0}

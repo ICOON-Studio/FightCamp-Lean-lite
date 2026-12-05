@@ -3,12 +3,14 @@
 import fs from 'node:fs';
 import { D, FIGHTERS } from '../../rt/rt_data.mjs';
 import { newGame, step } from '../../rt/rt_rules.mjs';
-import { makeBot } from '../../rt/rt_bots.mjs';
+import { makeBot, BOT } from '../../rt/rt_bots.mjs';
+import { read, bars3 } from './rt_probe3.mjs';
 const arg = Object.fromEntries(process.argv.slice(2).map(a => a.split('=')));
 // RTMIX2: tune=hurt.dmg:30,F.slugger.power:1.08 overrides numbers for this run only (D.<path> or F.<fighter>.<key>); the data file is untouched.
 if (arg.tune) for (const kv of arg.tune.split(',')) { const [path, v] = kv.split(':'), ks = path.split('.'); let o = ks[0] === 'F' ? (ks.shift(), FIGHTERS) : D;
   while (ks.length > 1) o = o[ks.shift()]; const key = ks[0].replace(/!$/, '');   // a trailing ! makes a number the data file does not hold yet (a rule's ?? default)
   if (!(key in o) && key === ks[0]) throw new Error('tune: no such number ' + path); o[key] = +v; }
+if (arg.bot) Object.assign(BOT, JSON.parse(arg.bot));   // RTMIX3: bot={json} sets every bot's default options for this run
 const KINDS = Object.keys(FIGHTERS), PAIRS = []; for (const a of KINDS) for (const b of KINDS) if (a !== b) PAIRS.push([a, b]);
 
 export function play(seed, ka, ba, kb, bb, log) {
@@ -45,7 +47,7 @@ if (arg.probe === 'trial') {
   const n = +(arg.n || 300);
   // RTMIX2 (S600, Kalli's critic: "the bars are too loose" - evade only passed at 34%, stance only at 29%, hands off at 17%):
   // bars=2 prints a BAR2 PASS / FAIL line a row against bars a failed plan cannot pass (ops/research/RTMIX2_SCOPE_S600.md).
-  const B2 = arg.bars === '2'; let fails = 0;
+  const B2 = arg.bars === '2' || arg.bars === '3'; let fails = 0;
   const chk = (o, lo, hi, what = 'win') => { if (!B2) return o; const v = o[what], ok = v >= lo && v <= hi; if (!ok) fails++;
     console.log('BAR2 ' + (ok ? 'PASS' : 'FAIL') + ' ' + o.row.split(' (')[0] + ': ' + what + ' ' + v + ' (bar ' + lo + '-' + hi + ')'); return o; };
   if (arg.only !== 'fighters') {
@@ -70,7 +72,8 @@ if (arg.probe === 'trial') {
     if (B2) { chk(out, 42, 58); chk(out, 0, 25, 'stopped');
       for (const other of KINDS.filter(x => x !== k)) { const nm = FIGHTERS[other].name, v = (cell[nm + ' (red corner)'] + cell[nm + ' (blue corner)']) / 2;
         chk({ row: FIGHTERS[k].name + ' v ' + nm + ' (', win: v }, 38, 62); } } }
-  if (B2) console.log('RTMIX2 BARS fails=' + fails);
+  if (arg.bars === '3') { const f0 = fails; bars3(n, chk); console.log('RTMIX3 BARS fails=' + (fails - f0) + ' (of 4)'); }
+  if (B2 || arg.bars === '3') console.log('RTMIX2 BARS fails=' + fails);
   console.log('RTMIX1 BARS DONE');
 } else if (arg.probe === 'react') {
   // RTMIX2: is the fast man's loss the evade? reader 0.35 v reader 0.60 under three evade habits (a = any seen punch, the shipped bot;
@@ -112,4 +115,6 @@ if (arg.probe === 'trial') {
       ` | jabs ${per(m, 'jab')} clean ${per(m, 'jabClean')} | evade key ${per(m, 'evadeKey')} clinch ${per(m, 'clinch')} guard broken ${per(m, 'broken')} | hurts given ${per(m, 'hurtGiven')} knockdowns given ${per(m, 'kdGiven')}` +
       ` | stamina mean ${(m.stam / m.ticks).toFixed(1)} block held ${sh(m, 'blockT')}% of the fight, winding up ${sh(m, 'castT')}% | card ${per(m, 'card')} head left ${per(m, 'headLeft')} body left ${per(m, 'bodyLeft')}`); }
   console.log('RTMIX2 WHY DONE');
+} else if (arg.probe === 'read') {   // RTMIX3: x={json} v y={json}: blocks in time / late, feints, bout length (rt_probe3.mjs read)
+  console.log(JSON.stringify(read(+(arg.n || 360), JSON.parse(arg.x || '{}'), JSON.parse(arg.y || '{}')))); console.log('RTMIX3 READ DONE');
 } else console.log('usage: probe=trial | probe=bars [n=300] [bars=2] [tune=path:v,...] | probe=react [n=360] | probe=why [x={json}] [y={json}] [n=360]');

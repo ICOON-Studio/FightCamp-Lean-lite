@@ -10,17 +10,13 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   "Right shape". A pose sheet of an arm shape carries a FRONT view (the ring camera looks at the puncher's side: an elbow going out
   points at the camera) - ops/Tools/cascadeur/overhand3/front.py.
 - THE MIX (S600): IT IS MEASURED AGAINST BARS A FAILED PLAN CANNOT PASS (Kalli scored RTMIX1 BALANCE 4 / DEPTH 4: "The bars are
-  too loose"). `node proto/twohands/tools/rt/rt_probe.mjs probe=bars bars=2 n=360` = 12 FAIL on v0.599.5, **1 FAIL on v0.600.1,
-  which is LIVE** (rt_data.mjs: head 295, Iron power 1.08, left-alone cover 0.6, stam.blockFreeVsCast 1; n=1080: 21 of 22 pass,
-  the three fighters 50 / 48 / 50, early endings 12.8%). Read ops/research/RTMIX2_SCOPE_S600.md "Second rows" before any lever.
-  THE ONE RED BAR IS THE FEINT, AND THE FEINT IS A DEAD BUTTON: a reader who feints only when it is sure to fool him wins 0-4% under
-  seven settings (longer window, full refund, the fooled guard open, a stronger late block). Cause: a late block still lets 60%
-  through and scores, so punching into a block IS the offence and nothing that goes around a block is worth a punch. NEXT = one
-  scoped design step, probe first (BRIEFED: ops/research/TASK_RTMIX3.md, not launched): WHAT A BLOCK DOES AND WHAT BEATS IT (block tiers + the feint
-  + the in-time block a read can reach; a 70% late block alone breaks 8 bars - it needs health and Iron / Silk retuned with it).
-  No new button or page layer before that; no critic on a build that fails bars=2; his play notes come first.
-  Tools: `tune=<path>:<v>` (a trailing ! makes a new number), `probe=why x={json} y={json}` (two bots side by side, by event;
-  bot opts kind / react / feintSmart / noEvade), `probe=react`.
+  too loose"). `node proto/twohands/tools/rt/rt_probe.mjs probe=bars bars=3 n=360` (22 strict + 4 RTMIX3 bars): v0.599.5 failed 12,
+  **v0.600.2 is LIVE and fails 0** at n=360 and n=1080 (docs/RTMIX3_RESULT.md; rerun by S600: fails=0, page loads clean).
+  What changed for a player: a guard at the right height BEFORE his punch shows stops 75% and he scores nothing (36.5% of blocks
+  between two readers; was 0); a reaction block stops 40%; a wrong-height guard is stuck 1 s and takes it 20% harder; a fooled
+  feint opens him 1.6 s (smart feinter 56.0; was 0). Head 190, Ghost power 1.05. The in-time block is a READ, never a reflex
+  (react 0.35 v 0.60 = 54). Two rows sit on a bar edge (combos 55.1, the 70% read 55.2). History: ops/research/RTMIX2_SCOPE_S600.md.
+  NEXT: critic A's scores (running), then HIS PLAY NOTES decide; no new button or page layer before both.
 - DEFENCE / THE READ (S600, DEFENCE5 landed): THE RULES PAY A READ, THE OPPONENT GIVES NOTHING TO READ. Seeing the hidden cards beats
   the hedge 71.0 (hidRead 2: a candidate, NOT ON); reading the panel 50.2. No more panel rounds, no more COVER prices (wear cut).
   Next = DEFENCE6: the house fighters get habits a person can learn (ops/research/DEFENCE_SCOPE_S600.md), AFTER LOCK1A.
@@ -45,7 +41,7 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   install, TESTS="fight4_overhand_runs_test", film on the fixed side camera, web first then the .exe. "Still wrong" -> the elbow
   ABOVE the glove at contact (a hump seen from the side), poses again. My own read: no raised hand any more, but from the side it
   sits close to a leaning cross.
-- His play of THE MIX v0.600.1 (S600 numbers live; http://127.0.0.1:8797/rt.html, board button THE MIX): combos in, screen fits any window. His first
+- His play of THE MIX v0.600.2 (S600: blocks pay for a read, the feint works; http://127.0.0.1:8797/rt.html, board button THE MIX): combos in, screen fits any window. His first
   play: "cant see anything", "and they fly", "why all punches go to cooldown , how you do ccombos ?" - all three fixed in .5.
 - Q-S294-394 "Boots stay on the floor when a punch lands (before / after films on the review page) - OK?".
 - Q-S294-395 "Holo on every card: small faces get it, defence shows the covered part in blue - OK?" (docs/cardface6/sheet.png,
@@ -55,15 +51,18 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   word.
 
 ## RUNS (check each at the source before calling it running)
-- KICKFIGHT3 (worktree E:/FightCamp/wt/kickfight3, scratch E:/FightCamp/wt_tmp/kickfight3; kicks are a PARKED row): probe first.
-  Collect docs/KICKFIGHT3_RESULT.md in its worktree. Alive at 03:25 (two kb_probe node processes).
+- KICKFIGHT3: LANDED, FAILED narrowly after 3 rounds (reading his kicks pays +5.4, bar +6; ended by legs 1.9%, hurt legs 40%).
+  Nothing ported; its rules are docs/kickfight3/rules_round3.patch (3 switches OFF); result on main (4c57df03e). Kicks are a
+  PARKED row: no round 4 without his word. Its critic brief (docs/kickfight3/critic_brief.md) is not run.
 - DEFENCE5: LANDED and collected (FAILED on the reader bar; see the DEFENCE line above). Its two critic briefs
   (ops/research/defence5/CRITIC_BRIEF_A.md / _B.md) are NOT run: the round failed its own bars, DEFENCE6 comes first.
-- RTMIX3: LAUNCHED 04:40 in the S600 session's terminal tab c2 (main checkout, node only). Collect docs/RTMIX3_RESULT.md.
+- RTMIX3: LANDED in 25 min, v0.600.2 live (see THE MIX above).
+- LOCK1A: LAUNCHED 05:08, S600 terminal tab c3 (main checkout). Collect docs/LOCK1A_RESULT.md; a pass is ported to BOTH homes.
+- RTMIX_CRIT_A: LAUNCHED 05:08, S600 terminal tab c4, on v0.600.2. Collect docs/rtmix1/CRITIC_A.md (BALANCE + DEPTH, bar 7).
 - PROGRESS4: LANDED and collected (522377b6d; see the PROGRESSION line above) -> PROGRESS5 briefed.
 - WALK5: LAUNCHED 04:07 in the S600 session's terminal tab c1 (worktree E:/FightCamp/wt/walk2b, branch walk5; holds Cascadeur;
   does not merge). Collect docs/WALK5_RESULT.md there: open the sheets and films yourself, then merge by diff.
-  KICKFIGHT3 is a console worker in the S599 session's tabs (this session cannot see or close those tabs); alive at 04:36.
+  The S599 session's old worker tabs are all finished (this session cannot close them).
 - RTMIX_CRIT_B: LANDED (Kalli 4 / 4, ops/research/RTMIX1_CRITIC_BRIEF_B_KALLI.md) -> RTMIX2 (see METHOD). RTMIX2 is node-only
   (20 s a bars run): the session does it itself when the seats are full. RTMIX_CRIT_A waits for RTMIX2.
 - GROUNDLOCK1: MERGED (f725d4eff). S600: its pictures imported on main; fight4_screen_test failures=0 (22 exchanges),
@@ -72,10 +71,9 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   the frozen upper-body guard next.
 - CUP598: round 1 done and read (ops/research/cup598/r1/table.md + ratings). Round 2 = after LOCK1A's fix is ported.
 - BRIEFED, NOT LAUNCHED (the three PC seats were full all S600, PC RED beside his game) - in this order as seats free:
-  1. (RTMIX3 is running, see above.)
+  1. NIGHTRED598 - NEXT free seat (the critic's seat).
      (WALK5 is running, see above.)
-  2. LOCK1A (ops/research/TASK_LOCK1A.md) - NEXT free seat (DEFENCE5 has landed; it reads that result and DEFENCE_SCOPE_S600.md).
-     Then DEFENCE6 (brief it from ops/research/DEFENCE_SCOPE_S600.md once LOCK1A's numbers are ported).
+  2. (LOCK1A is running, see above.) Then DEFENCE6 (brief it from ops/research/DEFENCE_SCOPE_S600.md once LOCK1A's numbers are ported).
   3. NIGHTRED598 (worktree E:/FightCamp/wt/nightred598 seeded): ten red nightly files; keep it off Fight4Show / Fight4RingRuns and
      Fight4AnswerKick. ALSO: scripts/ui/fight4/Fight4LayerData.gd is 933 lines after GROUNDLOCK1 (limit 500) - add it to that task.
   4. RTMIX_CRIT_A (docs/rtmix1/CRITIC_BRIEF_A.md): the mix's code-checked critic - AFTER the block / feint step reaches bars=2 fails 0.

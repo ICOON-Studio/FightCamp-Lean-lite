@@ -71,3 +71,12 @@
   DEFENCE6 gives the house fighters habits a person can learn (ops/research/DEFENCE_SCOPE_S600.md), after LOCK1A.
   Its two critic briefs are not run: the round failed its own bars.
 - RTMIX3 launched 04:40 in the freed seat (terminal tab c2). Seats: KICKFIGHT3, WALK5, RTMIX3. PC GREEN (RAM 71%, 49 C).
+
+## Stage 5 (05:05, RTMIX3 and KICKFIGHT3 landed together)
+- RTMIX3 (25 min, 13bc86460): THE MIX v0.600.2 IS LIVE, all 26 bars pass at n=360 and n=1080. A guard at the right height before
+  his punch shows = in time (36.5% of blocks between two readers; was 0); a wrong-height guard is stuck 1 s; a fooled feint opens
+  him 1.6 s (smart feinter 56.0; was 0); head 190, Ghost 1.05. Checked by Claude: bars=2 fails=0 on the live data, the page loads
+  with no console error. Two rows on a bar edge (combos 55.1, the 70% read 55.2).
+- KICKFIGHT3: FAILED narrowly after 3 rounds (premium +5.4, bar +6; ended by legs 1.9%; hurt legs 40%). Nothing ported; result
+  and probe cherry-picked to main (4c57df03e). Kicks stay parked: no round 4 without his word.
+- Launched 05:08: LOCK1A (tab c3) and RTMIX_CRIT_A on v0.600.2 (tab c4; its brief now hides the fix rounds' pages). WALK5 runs.

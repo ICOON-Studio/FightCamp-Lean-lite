@@ -27003,6 +27003,35 @@
    "state": "landed",
    "landed": "2026-12-05T04:37+02:00",
    "result": "FAILED: reader v the hedge 50.2 (bar 58+), COVER rows 37.7 / 43.1, coverers stopped in 4.8% of losses. Oracle 71.0 with hidRead 2 (the rules pay a read); the panel does not read; COVER wear cut. docs/DEFENCE5_RESULT.md (f5b353917, 6cb782de6) -> DEFENCE_SCOPE_S600.md"
+  },
+  {
+   "agent": "claude-console",
+   "title": "The mix: what a block does and what beats it (the feint is a dead button) - the last red bar of 22",
+   "status": "landed",
+   "started": "2026-12-05T04:40+02:00",
+   "brief": "ops/research/TASK_RTMIX3.md",
+   "note": "LAUNCHED S600 04:40 in this session's terminal tab c2 (Opus 5.5, auto); node only, main checkout; owns proto/twohands/rt/ and the rt probe.",
+   "eta": "about 3 hours",
+   "id": "RTMIX3",
+   "state": "landed",
+   "landed": "2026-12-05T05:05+02:00",
+   "result": "DONE in 25 min: v0.600.2 LIVE (13bc86460), 26 of 26 bars at n=360 and n=1080; in-time blocks 36.5% between readers, smart feinter 56.0, a 70% read 55.2; head 190, kd.back 50, Ghost 1.05. Rerun by Claude: bars=2 fails=0, page loads clean. docs/RTMIX3_RESULT.md"
+  },
+  {
+   "agent": "claude-console",
+   "title": "Kicks round 3: Step in reads the height, so reading his kicks pays",
+   "status": "landed",
+   "started": "2026-12-04T17:33+02:00",
+   "eta": "about 3 hours",
+   "branch": "kickfight3",
+   "worktree": "E:/FightCamp/wt/kickfight3",
+   "brief": "ops/research/TASK_KICKFIGHT3.md",
+   "tab": "c3 (S599)",
+   "note": "probe first on a scratch copy; ports to both homes only if the bars pass; the worker does not merge - Claude reviews and merges",
+   "id": "KICKFIGHT3",
+   "state": "landed",
+   "landed": "2026-12-05T05:05+02:00",
+   "result": "FAILED after 3 rounds: thinking premium +5.4 (bar +6), ended by legs 1.9% (2-5), hurt legs 40% on the two-step bot (25-35). Nothing ported; rules kept as docs/kickfight3/rules_round3.patch (3 switches OFF). Cherry-picked to main (4c57df03e). Kicks stay PARKED."
   }
  ],
  "KNOWBUILD1": {

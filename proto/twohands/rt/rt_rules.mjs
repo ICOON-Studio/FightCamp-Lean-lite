@@ -18,18 +18,20 @@ export function newGame(seed, a = 'boxer', b = 'slugger') {
   return s;
 }
 export const hurt = (s, f) => s.t < f.hurtT;
-export const blockUp = (s, f) => f.block && s.t - f.blockSince >= D.block.raise;
+export const blockUp = (s, f) => f.block && s.t - f.blockSince >= (f.blockRaise ?? D.block.raise);
 export function castInfo(s, f) { // what the OTHER man may see of f's wind-up
   if (!f.cast) return null; const el = s.t - f.cast.t0;
   return { el, dur: f.cast.dur, left: f.cast.dur - el, known: el >= D.reveal * f.cast.dur, id: f.cast.id, h: D.punches[f.cast.id].h };
 }
 // the place this punch would take in a combo (2 or 3), or 0: the window is open and it is not the punch that just landed
 export function comboNext(s, f, id) { return s.band <= 1 && s.t < (f.chainT || 0) && id !== f.chainLast ? f.chainK + 1 : 0; }
+// RTMIX3 option feint.follow: a feint that fooled him pays the next punch thrown within follow s (it costs nothing)
+const costOf = (s, f, p, k) => s.t < (f.freeT || 0) ? 0 : p.cost * (k ? D.combo.cost : 1);
 export function canCast(s, f, id) {
   const p = D.punches[id]; if (!p) return 'none';
   const k = comboNext(s, f, id);
   if (s.phase !== 'fight') return 'stopped'; if (f.cast) return 'busy'; if (s.t < f.wait && !k) return 'wait';
-  if (s.t < (f.cd[id] || 0)) return 'cooldown'; if (f.stam < p.cost * (k ? D.combo.cost : 1)) return 'stamina'; if (!p.bands.includes(s.band)) return 'range';
+  if (s.t < (f.cd[id] || 0)) return 'cooldown'; if (f.stam < costOf(s, f, p, k)) return 'stamina'; if (!p.bands.includes(s.band)) return 'range';
   return '';
 }
 function ev(s, type, who, x) { s.ev.push(Object.assign({ t: +s.t.toFixed(2), type, who }, x)); }
@@ -71,24 +73,30 @@ function alone(s, f, o, inp) {   // nobody at the keys: his own basic fight (D.a
 function applyInput(s, f, o, inp) {
   inp = alone(s, f, o, inp);
   if (inp.stance && D.stance[inp.stance] && inp.stance !== f.stance && s.t >= f.stanceT) { f.stance = inp.stance; f.stanceT = s.t + D.stanceChange; ev(s, 'stance', f.side, { stance: f.stance }); }
-  const wantBlock = (!f.cast && s.t >= f.brokenT && (inp.block === 'head' || inp.block === 'body')) ? inp.block : null;
-  if (wantBlock !== f.block) { f.block = wantBlock; f.blockSince = s.t; }
+  let wantBlock = (!f.cast && s.t >= f.brokenT && (inp.block === 'head' || inp.block === 'body')) ? inp.block : null;
+  if (s.t < (f.lockT || 0)) wantBlock = f.block;   // RTMIX3 option block.wrongLock: a guard caught at the wrong height when his punch shows stays there
+  if (wantBlock !== f.block) {
+    // RTMIX3 option block.switch: moving the guard from one height to the other (or back up at the other height within 0.3 s) takes switch s to be up
+    const sw = D.block.switch != null && wantBlock && ((f.block && f.block !== wantBlock) || (f.dropH && f.dropH !== wantBlock && s.t - f.dropT < 0.3));
+    if (f.block && !wantBlock) { f.dropH = f.block; f.dropT = s.t; }
+    f.block = wantBlock; f.blockSince = s.t; f.blockRaise = sw ? D.block.switch : undefined; }
   if (inp.feint && f.cast && s.t - f.cast.t0 < D.feint.until * f.cast.dur && s.t >= f.feintT && f.stam >= D.feint.cost) {
     const p = D.punches[f.cast.id], fool = blockUp(s, o) || o.evadeAt >= f.cast.t0;   // RTMIX2 option refundFooled: a feint that fools him gives more of the punch back
     f.stam += p.cost * (fool ? (D.feint.refundFooled ?? D.feint.refund) : D.feint.refund) - D.feint.cost; f.feintT = s.t + D.feint.cd; f.n.feint++;
     const fooled = blockUp(s, o) || o.evadeAt >= f.cast.t0;
     f.cast = null; f.wait = s.t + (fooled ? 0 : 0.3);
-    if (fooled) { f.open = Math.min(D.open.max, f.open + 1); f.openT = s.t;
-      if (D.feint.open) { o.block = null; o.brokenT = Math.max(o.brokenT, s.t + D.feint.open); } }   // RTMIX2 option: the fooled man's guard is open for feint.open s
+    if (fooled) { f.open = Math.min(D.open.max, f.open + 1); f.openT = s.t; if (D.feint.follow) f.freeT = s.t + D.feint.follow;
+      if (D.feint.open) { o.block = null; o.brokenT = Math.max(o.brokenT, s.t + D.feint.open); }
+      if (D.feint.lock) o.lockT = Math.max(o.lockT || 0, s.t + D.feint.lock); }   // RTMIX3 option feint.lock s: the man who bit cannot evade (or move his guard) for lock s   // RTMIX2 option: the fooled man's guard is open for feint.open s
     ev(s, 'feint', f.side, { fooled });
   }
-  if (inp.evade && !f.cast && s.t >= f.evadeT && f.stam >= D.evade.cost) { f.stam -= D.evade.cost; f.evadeT = s.t + D.evade.cd; f.evadeAt = s.t; ev(s, 'evade', f.side); }
+  if (inp.evade && !f.cast && s.t >= f.evadeT && f.stam >= D.evade.cost && !(s.t < (f.lockT || 0))) { f.stam -= D.evade.cost; f.evadeT = s.t + D.evade.cd; f.evadeAt = s.t; ev(s, 'evade', f.side); }
   if (inp.clinch && f.clinchLeft > 0 && s.band <= 1 && s.phase === 'fight') {
     f.clinchLeft--; for (const x of s.f) { x.cast = null; x.stam = Math.min(x.top, x.stam + D.clinch.stam); x.block = null; }
     s.band = 1; s.phase = 'clinch'; s.phaseT = s.t + D.clinch.pause; ev(s, 'clinch', f.side); return;
   }
   if (inp.cast && canCast(s, f, inp.cast) === '') {
-    const p = D.punches[inp.cast], k = inp.auto ? 0 : comboNext(s, f, inp.cast); f.stam -= p.cost * (k ? D.combo.cost : 1); f.block = null; f.chainT = 0;
+    const p = D.punches[inp.cast], k = inp.auto ? 0 : comboNext(s, f, inp.cast); f.stam -= inp.auto ? p.cost : costOf(s, f, p, k); f.freeT = 0; f.block = null; f.chainT = 0;
     const dur = p.wind * f.p.wind * (k ? D.combo.wind * (f.p.combo || 1) : 1) * (f.stam < D.stam.tiredAt ? D.stam.tiredSlow : 1) * (hurt(s, f) ? D.hurt.slow : 1);
     f.cast = { id: inp.cast, t0: s.t, dur, auto: !!inp.auto, k: k || 1 }; f.n.cast++; if (k) f.n.combo = (f.n.combo || 0) + 1; ev(s, 'windup', f.side, { id: inp.cast, dur: +dur.toFixed(2), k: k || 1 });
   }
@@ -105,12 +113,14 @@ function resolve(s, f, o) {
   }
   if (o.block === p.h && blockUp(s, o)) {
     // a block raised before the punch shows what it is takes the full 75%; one raised after the reveal is LATE (40%)
-    const late = o.blockSince > c.t0 + D.reveal * c.dur + 1e-9;
+    // RTMIX3 option block.inTime: the share of the wind-up by which a block must be up to count in time (default: the reveal)
+    const late = o.blockSince > c.t0 + (D.block.inTime ?? D.reveal) * c.dur + 1e-9;
     const off = Math.max(0, (late ? D.block.offLate : D.block.off) - D.open.pierce * n); damage(s, o, p.h, base * (1 - off)); o.n.blocked++; if (late) f.tally += D.tally.late;
-    ev(s, 'blocked', o.side, { id: c.id, dmg: +(base * (1 - off)).toFixed(1), spent: n, late, k: c.k }); payBlock(s, o, p.cost); afterHit(s, f, o, p.h, false); return chain();
+    ev(s, 'blocked', o.side, { id: c.id, dmg: +(base * (1 - off)).toFixed(1), spent: n, late, k: c.k }); if (D.tally.dmg) f.tally += D.tally.dmg * base * (1 - off) - (late ? D.tally.late : 0); payBlock(s, o, p.cost); afterHit(s, f, o, p.h, false); return chain();
   }
+  if (D.block.wrong && o.block && o.block !== p.h && blockUp(s, o)) base *= 1 + D.block.wrong;   // RTMIX3 option: a guard at the wrong height leaves the other open
   if (!o.cast && !hurt(s, o) && s.t >= o.brokenT) base *= 1 - D.block.basicPower;    // his own basic guard takes a little off
-  damage(s, o, p.h, base); f.tally += D.tally.power; f.n.clean++;
+  damage(s, o, p.h, base); f.tally += D.tally.dmg ? D.tally.dmg * base : D.tally.power; f.n.clean++;   // RTMIX3 option tally.dmg: the judges score a power punch by the damage it did (any tier)
   if (p.h === 'body' && !c.auto) { f.open = 1; f.openT = s.t; }
   const cut = !!o.cast && s.t < o.cast.t0 + o.cast.dur; if (cut) o.cast = null;   // two punches due on the same tick both land (no corner wins the trade)
   ev(s, 'clean', f.side, { id: c.id, dmg: +base.toFixed(1), spent: n, cut, h: p.h, k: c.k }); afterHit(s, f, o, p.h, !c.auto); chain();
@@ -158,6 +168,8 @@ export function step(s, inputs) {
   for (let i = 0; i < 2 && s.phase === 'fight'; i++) applyInput(s, s.f[i], s.f[1 - i], inputs[i] || {});
   const due = s.f.filter(f => f.cast && s.t >= f.cast.t0 + f.cast.dur).sort((x, y) => (x.cast.t0 + x.cast.dur) - (y.cast.t0 + y.cast.dur));
   if (due.length === 2 && Math.abs((due[0].cast.t0 + due[0].cast.dur) - (due[1].cast.t0 + due[1].cast.dur)) < 1e-9 && rnd(s) < 0.5) due.reverse();
+  if (D.block.wrongLock) for (const f of s.f) { const o = s.f[1 - f.side];   // RTMIX3 option block.wrongLock s: the reveal catches a guard up at the other height
+    if (f.cast && !f.cast.shown && s.t - f.cast.t0 >= D.reveal * f.cast.dur) { f.cast.shown = true; if (o.block && o.block !== D.punches[f.cast.id].h) o.lockT = s.t + D.block.wrongLock; } }
   for (const f of due) if (f.cast && s.phase === 'fight') resolve(s, f, s.f[1 - f.side]);
   for (let k = 0; k < 2 && s.phase === 'fight'; k++) { const i = (Math.round(s.t / D.tick) + k) % 2, f = s.f[i], o = s.f[1 - i]; move(s, f, o); autoJab(s, f, o); if (s.phase === 'fight') refill(s, f, o); if (f.open && s.t - f.openT > D.open.fade) f.open = 0; }
   if (s.phase === 'fight' && s.roundT >= D.roundLen) endRound(s);
