@@ -24,6 +24,12 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
 - DEFENCE / THE READ (S600, DEFENCE5 landed): THE RULES PAY A READ, THE OPPONENT GIVES NOTHING TO READ. Seeing the hidden cards beats
   the hedge 71.0 (hidRead 2: a candidate, NOT ON); reading the panel 50.2. No more panel rounds, no more COVER prices (wear cut).
   Next = DEFENCE6: the house fighters get habits a person can learn (ops/research/DEFENCE_SCOPE_S600.md), AFTER LOCK1A.
+- WALKING (S600, WALK6 landed): THE TAKE IS THE FIX, THE GAME MUST PLAY THE TAKE - AND THE FILM MUST SHOW THE GAME. WALK6 passed
+  every game measurement (chain-cut slide 7.3 -> 0.4 mm, no frame drawn twice, the wait sways 2.4 cm on planted feet, weight never
+  on a lifted foot) and FAILED its critics (dense 1 8/8/7 passes; dense 2 7/6/6; 6 fps 6/7/6/6 and 7/6/6/6, under WALK4's): NOT
+  merged (branch walk6). But WALK4's films and WALK5/6's came from DIFFERENT film tools and the critics knew which was "after";
+  the side critic's worst note (a 10 cm skate at 3.33 s) may be the film tool. WALK7 (ops/research/TASK_WALK7.md, RUNNING):
+  what moves him there, ONE film tool, MAIN v walk6 scored BLIND, then the hips arrive with the trailing foot. Older line:
 - WALKING (S600, WALK5 landed): THE TAKE IS THE FIX - AND THE GAME MUST PLAY THE TAKE. WALK5 passed every test (no still frame, the
   twitch gone: torso 54 -> 10.6 mm a frame) and FAILED its critics (dense stop 6 / 5 / 5, weight 5-6; 6 fps scores fell under
   WALK4's): NOT merged (branch walk5). Cause named three rounds running: FREE PLAY holds a wait take's hips (the weight cannot
@@ -75,8 +81,10 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   first; does not merge to main). Collect docs/NIGHTRED598_RESULT.md there: read the diff, check no colour value changed, merge by diff.
 - PROGRESS4: LANDED and collected (522377b6d; see the PROGRESSION line above) -> PROGRESS5 briefed.
 - WALK5: LANDED, FAILED on its critics, not merged (see WALKING above); its before / after film is on the review page.
-- WALK6: LAUNCHED 05:28, S600 terminal tab c6 (worktree E:/FightCamp/wt/walk2b, branch walk6 off walk5; holds Cascadeur; does not
-  merge). Collect docs/WALK6_RESULT.md there: open the films and the leg-crop strips yourself, then merge by diff.
+- WALK6: LANDED 06:47, FAILED on its critics, not merged (see WALKING above). Tab closed.
+- WALK7: LAUNCHED 06:50, S600 terminal tab c8 (worktree E:/FightCamp/wt/walk2b, branch walk7 off walk6; films main from the main
+  checkout read only; holds Cascadeur; does not merge). Collect docs/WALK7_RESULT.md there: open the films and leg-crop strips
+  yourself; on a pass merge by diff and put MAIN v the best set (side camera) on the review page with a board question.
   The S599 session's old worker tabs are all finished (this session cannot close them).
 - RTMIX_CRIT_B: LANDED (Kalli 4 / 4, ops/research/RTMIX1_CRITIC_BRIEF_B_KALLI.md) -> RTMIX2 (see METHOD). RTMIX2 is node-only
   (20 s a bars run): the session does it itself when the seats are full. RTMIX_CRIT_A waits for RTMIX2.

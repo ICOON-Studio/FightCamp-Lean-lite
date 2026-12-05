@@ -96,23 +96,23 @@
    "eta": "about 3 hours",
    "note": "LAUNCHED S600 05:08 in this session's terminal tab c3 (Opus 5.5, auto); main checkout, node probes; reads DEFENCE5 + DEFENCE_SCOPE_S600."
   },
-  "WALK6": {
-   "agent": "claude-console",
-   "title": "Walking round 6: the game plays the take - his weight rocks while he stands, the foot no longer pops when steps chain",
-   "status": "running",
-   "started": "2026-12-05T05:28+02:00",
-   "branch": "walk6",
-   "worktree": "E:/FightCamp/wt/walk2b",
-   "brief": "ops/research/TASK_WALK6.md",
-   "eta": "about 2 hours",
-   "note": "LAUNCHED S600 05:28 in this session's terminal tab c6 (Opus 5.5, auto); off origin/walk5; holds Cascadeur; does not merge - Claude opens the films and strips and merges."
-  },
   "RTMIX5": {
    "agent": "claude-console",
    "title": "The mix round 5: the judges' margin, the knockdown heal, even habits - so a read pays",
    "status": "waiting",
    "brief": "ops/research/TASK_RTMIX5.md",
    "note": "BRIEFED S600 06:15, not launched (three seats full). Node only, main checkout. Next free seat with PROGRESS5."
+  },
+  "WALK7": {
+   "agent": "claude-console",
+   "title": "Walking round 7: one camera tool, today's walk v the new one scored blind, then the hips arrive with the back foot",
+   "status": "running",
+   "started": "2026-12-05T06:50+02:00",
+   "branch": "walk7",
+   "worktree": "E:/FightCamp/wt/walk2b",
+   "brief": "ops/research/TASK_WALK7.md",
+   "eta": "about 2 hours",
+   "note": "LAUNCHED S600 06:50 in this session's terminal tab c8 (Opus 5.5, auto); off origin/walk6; films main from the main checkout read only; holds Cascadeur; does not merge - Claude opens the films and strips, merges, and puts MAIN v the best set in front of the owner."
   }
  },
  "codex_budget": {

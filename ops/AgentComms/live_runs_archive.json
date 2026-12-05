@@ -27074,6 +27074,21 @@
    "state": "landed",
    "landed": "2026-12-05T05:57+02:00",
    "result": "FAILED its full bar set (forced Press 78.9, bar 42-58) after 3 rounds, 842dab4ec. Its set 01 (clinch.smother 0.5, clinch.cost 6, the page opponent clinchAt 13 + feintSmart) keeps all 26 project bars and drops the best fixed line 83.3 -> 45.6: rerun by Claude (fails=0, grid 45.6) and put LIVE as v0.600.3 (8e96079f9) with the true tooltip sentences. Open: the range (Circle key, his call), the judges' cliff, the heal, uneven habit tables -> TASK_RTMIX5.md"
+  },
+  {
+   "agent": "claude-console",
+   "title": "Walking round 6: the game plays the take - his weight rocks while he stands, the foot no longer pops when steps chain",
+   "status": "landed",
+   "started": "2026-12-05T05:28+02:00",
+   "branch": "walk6",
+   "worktree": "E:/FightCamp/wt/walk2b",
+   "brief": "ops/research/TASK_WALK6.md",
+   "eta": "about 2 hours",
+   "note": "LAUNCHED S600 05:28 in this session's terminal tab c6 (Opus 5.5, auto); off origin/walk5; holds Cascadeur; does not merge - Claude opens the films and strips and merges.",
+   "id": "WALK6",
+   "state": "landed",
+   "landed": "2026-12-05T06:47+02:00",
+   "result": "FAILED on the critic bar after 3 rounds (dense 1 8/8/7 passes; dense 2 7/6/6; 6 fps side 6/7/6/6, front 7/6/6/6, under WALK4): every test passes (walk_chain_foot_test red on walk5 4 -> 0: cut slide 7.34 -> 0.38 mm, held frames 4 -> 0, wait sway 0 -> 2.43 cm). NOT merged (branch walk6, 085a86038). The films came from a different tool than WALK4's and the critics knew the order -> TASK_WALK7.md"
   }
  ],
  "KNOWBUILD1": {

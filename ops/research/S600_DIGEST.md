@@ -111,3 +111,14 @@
   and a read cannot pay while the card has no margin. ops/research/TASK_RTMIX5.md (the judges' margin, the heal as a share, even
   habit tables; rules only) briefed for the next free seat.
 - NIGHTRED598 launched 06:06 (tab c7; PC GREEN, CPU 15%, 48 C). Seats: LOCK1A, WALK6, NIGHTRED598. RTMIX5 and PROGRESS5 wait.
+
+## Stage 9 (06:50, WALK6 landed)
+- WALK6 (80 min, branch walk6, 085a86038): every test passes (walk_chain_foot_test red on walk5, 4 failures -> 0: chain-cut slide
+  7.34 -> 0.38 mm, held frames 4 -> 0, the wait's hips 0 -> 2.43 cm with feet under 5 mm) and the critics FAIL it after three
+  rounds (dense 1 8/8/7 passes; dense 2 7/6/6; 6 fps side 6/7/6/6, front 7/6/6/6 - under WALK4's). NOT merged. Leg-crop strip
+  opened by Claude: the feet lift and plant, nothing a still can settle.
+- METHOD refined (third critic fail on walking): the films of WALK4 and of WALK5/6 came from different tools and the critics
+  knew the order; the worst 6 fps note (a 10 cm skate at 3.33 s) may be the film tool or WALK6's own `_settle` line. WALK7
+  (ops/research/TASK_WALK7.md, launched 06:50, tab c8): trace what moves him, one film tool, MAIN v walk6 blind as X / Y, then
+  the hips ease out with the trailing foot.
+- Seats: LOCK1A, NIGHTRED598, WALK7. RTMIX5 and PROGRESS5 wait.
