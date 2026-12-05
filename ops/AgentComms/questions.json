@@ -10607,6 +10607,24 @@
       "note": null,
       "answered_at": null,
       "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-408",
+      "asked": "2026-12-05T21:13:57.944972+00:00",
+      "session": "S294",
+      "text": "Second synergy set: probe Picked Apart, Dead Arm, Cut Off the Ring and stances first?",
+      "options": [
+        "Yes, those four",
+        "Swap one",
+        "Not yet"
+      ],
+      "attach": [
+        "research/notes/effects_q_s601.md"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }
