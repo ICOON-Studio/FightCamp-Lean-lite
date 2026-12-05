@@ -2,11 +2,16 @@
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this page. Digest: ops/research/S600_DIGEST.md.
 Older blocks: ops/research/HANDOVERS_S586_S597.md.
 
-## S601 SO FAR (digest ops/research/S601_DIGEST.md)
-- CONTEXT: the window is 400k on Fable (1M = Opus 1M, his pick in the model menu). Connectors Higgsfield / Figma / Miro / Whimsical
-  are OFF for his account: turn Higgsfield on per task (set_session_connector_enabled, works from the next turn).
-- ops/research/TASK_DEFENCE6.md is written (contract OK). Launch order as seats free: RESOLVE3C, PROGRESS5, DEFENCE6.
-- MOVEPUNCH1, KICKBAL1, KICKUI1 still running at 14:50. Nightly 12-05: nothing new.
+## S601 SO FAR (digest ops/research/S601_DIGEST.md - read it)
+- CONTEXT: the window is 400k on Fable. Connectors Higgsfield / Figma / Miro / Whimsical are OFF: turn Higgsfield on per task.
+- HIS RESEARCH ASK (card battlers' rules, every art as a deck, progression, fighters by origin): TASK_CARDBATTLER1.md; John (a
+  summary, full file asked SQ374), Kalli, Maria answered; ARTSSCOPE1 RUNNING (tab c2, main checkout) -> docs/ARTS_SCOPE_S601.md +
+  docs/artsscope1/shortlist.png: open the PNG, send it, post its taste / scope questions. Nothing is built before his pick.
+- KICKUI1 MERGED (v0.600.12; kickOpen 0). MOVEPUNCH1 phase A MERGED as proof: **Q-401** (film sent). RESOLVE3C 5 / 5: **Q-402**
+  (his drawn 10/10 sent). PROGRESS5 RUNNING (tab c3). KICKBAL1 RUNNING (wt/kickfight2). DEFENCE6 briefed, no seat.
+- BEAT SCREEN METHOD (quote): THREE ROUNDS OF PATCHES SCORED 6 THEN 5 - THE VERDICT IS SAID IN SEVERAL PLACES AND THE TWO HOMES
+  DISAGREE. The next round is a REBUILD to one verdict card (docs/resolve3/critic_10.png, list in docs/resolve3/critic_review.md
+  section 5), both homes the same, only after his answer to Q-402. No patch round on it.
 
 ## METHOD (quote in the first message)
 - OVERHAND (S600): THE SHAPE COMES FROM A REAL OVERHAND AND THE ELBOW IS KEYED, NOT A RULER OF MINE. Rounds 1 and 2 passed rulers I
@@ -89,20 +94,16 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   PARKED row: no round 4 without his word. Its critic brief (docs/kickfight3/critic_brief.md) is not run.
 - DEFENCE5: LANDED and collected (FAILED on the reader bar; see the DEFENCE line above). Its two critic briefs
   (ops/research/defence5/CRITIC_BRIEF_A.md / _B.md) are NOT run: the round failed its own bars, DEFENCE6 comes first.
-- RTMIX3: LANDED in 25 min, v0.600.2 live (see THE MIX above).
 - LOCK1A: LANDED 11:08 DONE (probe passed: clinch2 60 + clinchUp 25 + BOT.reserve 6; the crit cap fails and stays off; docs/LOCK1A_RESULT.md).
 - LOCK1AP: MERGED 13:48 (824b45bd5): clinch2 60 + clinchUp 25 + BOT.reserve 6 ON in both homes, page v0.600.10. A rules change
   moves the seed-77 bout: re-dump narrate.json then resolve_why.json (node proto/twohands/tools/narrate4_dump.mjs, then
   resolve_why_dump.mjs) and run fight4_screen_test. NEXT on it: cup round 2, PROGRESS5, DEFENCE6. The public site runs OLDER rules
   than main: a push needs his word.
-- RTMIX_CRIT_A: LANDED (4 / 4, see THE MIX above).
-- RTMIX4: LANDED 05:57, FAILED its full bar set; its set 01 is live as v0.600.3 (see THE MIX above). Tab closed.
 - NIGHTRED598: LANDED 07:11, DONE and MERGED (fc35df7e9): the ten red nightly tests are green on main (run by S600). Colours
   moved to Palette.gd with the same values; nine scripts split under 500 lines - Fight4LayerData* / Fight4FeetData* are now PAIRS
   read and written through tools/layerdata_io.py (never edit one half by hand). Kept, his to overturn: she / her in women's bouts
   (Fight4Kit only); three tests still open the old 3D fight view the player no longer reaches. The crit frames' .import files are
   not in git: a fresh checkout or an export from a clean worktree needs a headless import first.
-- RTMIX5: LANDED 07:45, FAILED; its candidate is live as v0.600.4 (see THE MIX above). Tab closed. The mix has NO worker now.
 - CHECKWF1: LANDED 08:16, DONE and MERGED (9288b1af8): `python ops/Tools/check_workflow.py branch <name|origin/name|sha> <TASK>
   [--no-tests]` works here again (exit 0 MERGEABLE, 1 NOT, 2 the gate crashed). It reads OWNED FILES + Contract OWNS only: files a
   brief gives in prose ("their tests") print as outside - write them into OWNS. A branch stacked on an unmerged one lists that one's files.
@@ -112,8 +113,6 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
 - RESOLVE3: MERGED 13:54 (3d4c476dc), page v0.600.11 + the .exe: "IRON DID MORE DAMAGE: 5 TO YOUR 3", held beats, one-line Why,
   nothing cut; two stills sent to him. CRITIC NOT RUN YET: ops/research/TASK_RESOLVE3C.md (bar 7) on the first free seat. Seen by
   S600 for the next round: web strip tile words wrap, DOWN stamp on the STAMINA label, both men stand on YOU ARE DOWN.
-- KICKBAL1: LAUNCHED 13:49, tab c24, worktree E:/FightCamp/wt/kickfight2, branch kickbal1 (JS probe, nothing ON).
-- KICKUI1: LAUNCHED 13:55, tab c25, worktree E:/FightCamp/wt/kickfight3, branch kickui1 (the ONLY fight-screen worker; v0.600.12).
 - SYNERGY1 (HIS ASK, 5 Dec: "we need some more synergies like shorten the cooldown of next card , bring back a card from discard pile,
   draw a card from the draw pile, next shot guarantee crit ... you can propose you ideas here to approve for investing in them or no";
   then "some good ideas here, ask dola,arena,goose,ziva,ludo,grokbots,chatgpt for more synergies and mechanics" and "also check your

@@ -50,7 +50,7 @@ A - the games' rules, synergies and what we take from each: John (TASK_CARDBATTL
 B - every art as a deck + the progression: Kalli (TASK_CARDBATTLER1_KALLI.md).
 C - fighters shaped by origin: Dola (TASK_CARDBATTLER1_DOLA.md).
 Then Claude merges the three with our own studies (CARDREF1, CARDREF2_MARTIAL_ARTS, IRONREAD1, SYNERGY1 shortlist,
-PROGRESSION_SCOPE_S597) into ops/research/ARTS_SCOPE_S601.md: a shortlist for the owner, nothing probed or built before his pick.
+PROGRESSION_SCOPE_S597) into docs/ARTS_SCOPE_S601.md: a shortlist for the owner, nothing probed or built before his pick.
 
 ## Prior research
 python ops/Tools/prior_research.py deckbuilder synergies card battler origin sambo judo: CARDREF1_REFERENCE_GAMES.md,

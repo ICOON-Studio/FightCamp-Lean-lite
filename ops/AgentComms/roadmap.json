@@ -5,12 +5,12 @@
  "now": {
   "id": "S601",
   "owner": "claude",
-  "updated": "2026-12-05T14:55+02:00",
-  "summary": "S601: his ask on the context window (400k on Fable; four unused connectors off, memory index cut). Nightly read: nothing new. DEFENCE6 briefed. Arena mirror tool repaired. Three workers still running (MOVEPUNCH1, KICKBAL1, KICKUI1).",
-  "last_working_commit": "3bc037e3a",
+  "updated": "2026-12-05T15:55+02:00",
+  "summary": "S601: his context ask (connectors off, memory cut). His research ask CARDBATTLER1 (card battlers, every art as a deck, fighters by origin): John, Kalli, Maria answered; ARTSSCOPE1 merges them into one page. KICKUI1 merged (nine kickboxing screen bugs). MOVEPUNCH1 phase A merged as proof (Q-401). Beat-screen critic 5 / 5, drawn 10/10 to him (Q-402).",
+  "last_working_commit": "ab833df2c",
   "verified_playable": "Builds/FightCamp.exe (pck route): fight4_screen_test from the shipped pack failures=0, 23 exchanges, 3 rounds. fight4.html v0.596.2: fight4_check 122, page ring test 79 checks 0 errors.",
-  "incomplete_blocked": "Running: MOVEPUNCH1, KICKBAL1, KICKUI1 (console workers, alive at 14:50). Briefed, not launched (three PC seats full): RESOLVE3C, PROGRESS5, DEFENCE6.",
-  "next_action": "Collect MOVEPUNCH1 (open every sheet, poses to him), KICKBAL1 and KICKUI1 when they land; launch RESOLVE3C, then PROGRESS5, then DEFENCE6 as seats free; cup round 2 on the merged clinch rules.",
+  "incomplete_blocked": "Running: KICKBAL1 (wt/kickfight2), ARTSSCOPE1 and PROGRESS5 (main checkout, tabs c2 / c3 of S601). Waiting on him: Q-393, 397, 399, 400, 401, 402. Briefed, no seat: DEFENCE6.",
+  "next_action": "Collect ARTSSCOPE1 (open the PNG, send it, post its questions), PROGRESS5 and KICKBAL1; on his answers: RESOLVE4 (Q-402), the one re-render (Q-400 + Q-401); DEFENCE6 on the next free seat; cup round 2.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
    "His eye on the overhand round 3 poses (Q-S294-393)",
@@ -2710,7 +2710,7 @@
    "date": "2026-12-05",
    "model": "Fable 5.2",
    "digest": "ops/research/S601_DIGEST.md",
-   "what": "Context window ask: four unused connectors off, memory index cut. Nightly read (nothing new). DEFENCE6 briefed. Arena mirror tool repaired. Three workers still running."
+   "what": "S601: his context ask (connectors off, memory cut). His research ask CARDBATTLER1 (card battlers, every art as a deck, fighters by origin): John, Kalli, Maria answered; ARTSSCOPE1 merges them into one page. KICKUI1 merged (nine kickboxing screen bugs). MOVEPUNCH1 phase A merged as proof (Q-401). Beat-screen critic 5 / 5, drawn 10/10 to him (Q-402)."
   }
  ],
  "blocked_on_operator": [],
@@ -5629,7 +5629,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-05 14:10 board_sync",
+  "updated": "2026-12-05 15:41 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5892,7 +5892,9 @@
    "MOVEPUNCH1": "The man who gets hit, matched to real film: he moves before the punch lands, jab and right hand at film size, a real uppercut reaction (proof for your eye, nothing in the game yet)",
    "RESOLVE3C": "A fresh critic on the beat screen after round 3 (clarity + depth, the list to 10, a drawn 10/10)",
    "CARDBATTLER1": "Research you asked for: the top card battlers' rules and synergies, every martial art as a deck, fighters shaped by where they come from",
-   "ARTSSCOPE1": "One page from that research: what to take, the arts as decks, the progression, origins - for your pick"
+   "ARTSSCOPE1": "One page from that research: what to take, the arts as decks, the progression, origins - for your pick",
+   "RESOLVE4": "Beat screen rebuilt to the critic's drawing: one verdict card, live round count, the same in both homes",
+   "MOVEPUNCH1B": "Every landed punch re-rendered: the man hit at real-film size, on the new guard loops (about 7 hours)"
   },
   "working_now": [
    {
@@ -5908,67 +5910,54 @@
     "run": "OVERHAND3"
    },
    {
-    "title": "What an upgrade is, round 5: straight hands that show, heavy hands that do not end bouts early, an honest read by style",
-    "who": "claude-console",
-    "started": "",
-    "run": "PROGRESS5",
-    "state": "waiting"
-   },
-   {
-    "title": "The man who gets hit, matched to real film: he moves before the punch lands, jab and right hand at film size, a real uppercut reaction (proof for your eye, nothing in the game yet)",
-    "who": "claude-console",
-    "started": "2026-12-05T13:09+02:00",
-    "run": "MOVEPUNCH1"
-   },
-   {
     "title": "Kickboxing balance from your review: the Teep, a real leg slide + a legs corner card, Rub the ribs, the press, the Head Kick",
     "who": "claude-console",
     "started": "2026-12-05T13:49+02:00",
     "run": "KICKBAL1"
    },
    {
-    "title": "Kickboxing page: your nine screen bugs (one combination rule and message, at the click)",
+    "title": "A fresh critic on the beat screen after round 3 (clarity + depth, the list to 10, a drawn 10/10)",
     "who": "claude-console",
-    "started": "2026-12-05T13:55+02:00",
-    "run": "KICKUI1"
+    "started": "2026-12-05T15:26+02:00",
+    "run": "RESOLVE3C"
    },
    {
-    "title": "Research you asked for: the top card battlers' rules and synergies, every martial art as a deck, fighters shaped by where they come from",
-    "who": "john, kalli, dola, maria",
-    "started": "2026-12-05T15:20+02:00",
-    "run": "CARDBATTLER1"
+    "title": "One page from that research: what to take, the arts as decks, the progression, origins - for your pick",
+    "who": "claude-console",
+    "started": "2026-12-05T15:45+02:00",
+    "run": "ARTSSCOPE1"
+   },
+   {
+    "title": "What an upgrade is, round 5: straight hands that show, heavy hands that do not end bouts early, an honest read",
+    "who": "claude-console",
+    "started": "2026-12-05T15:45+02:00",
+    "run": "PROGRESS5"
    }
   ],
   "next": [
    {
-    "id": "RESOLVE3C",
-    "who": "claude-console",
-    "title": "A fresh critic on the beat screen after round 3 (clarity + depth, the list to 10, a drawn 10/10)",
-    "after": "a free seat (MOVEPUNCH1 or KICKBAL1 lands)"
+    "id": "RESOLVE4",
+    "who": "console worker",
+    "title": "Beat screen rebuilt to the critic's drawing: one verdict card, live round count, the same in both homes",
+    "after": "your answer to Q-402"
    },
    {
-    "id": "ARTSSCOPE1",
-    "who": "Claude",
-    "title": "One page from that research: what to take, the arts as decks, the progression, origins - for your pick",
-    "after": "the seats answer CARDBATTLER1"
+    "id": "MOVEPUNCH1B",
+    "who": "console worker",
+    "title": "Every landed punch re-rendered: the man hit at real-film size, on the new guard loops (about 7 hours)",
+    "after": "your answers to Q-400 and Q-401"
+   },
+   {
+    "id": "DEFENCE6",
+    "who": "console worker",
+    "title": "Defence round 6: the house fighters get habits you can learn - a read needs something to read",
+    "after": "a free seat"
    },
    {
     "id": "LOCK1",
     "who": "Claude + the cup",
     "title": "Step 1 of your plan: lock the boxing fight - the cup names the weakest point, fix, replay; stop at 7.5-8 or after 3 rounds",
     "after": ""
-   },
-   {
-    "id": "DEFENCE6",
-    "who": "console worker",
-    "after": "LOCK1A",
-    "title": "Defence round 6: the house fighters get habits you can learn - a read needs something to read"
-   },
-   {
-    "id": "PROGRESS5",
-    "who": "console worker",
-    "title": "What an upgrade is, round 5: straight hands that show, heavy hands that do not end bouts early, an honest read by style",
-    "after": "a free seat (after the lock round and the red tests)"
    },
    {
     "id": "SCALEUP1",
@@ -6691,7 +6680,9 @@
    "OPSBOARD1": "build",
    "OVERHAND3": "animation",
    "CARDBATTLER1": "design",
-   "ARTSSCOPE1": "design"
+   "ARTSSCOPE1": "design",
+   "RESOLVE4": "fight",
+   "MOVEPUNCH1B": "fight"
   },
   "parts": {
    "punch": {
@@ -6746,6 +6737,18 @@
    }
   },
   "done_recently": [
+   {
+    "text": "Beat screen critic: 5 of 10, his drawn 10/10 to you",
+    "who": "agent"
+   },
+   {
+    "text": "The man who gets hit at real-film size: proof, film to you",
+    "who": "agent"
+   },
+   {
+    "text": "Kickboxing page: your nine screen bugs fixed (v0.600.12)",
+    "who": "agent"
+   },
    {
     "title": "The beat screen, round 3, is in the game (both homes): IRON DID MORE DAMAGE: 5 TO YOUR 3, one line of why, nothing cut",
     "who": "claude-console",
@@ -7134,6 +7137,18 @@
     {
      "text": "Defence 6 briefed",
      "who": "claude"
+    },
+    {
+     "text": "Kickboxing screen: 9 bugs fixed",
+     "who": "claude"
+    },
+    {
+     "text": "Hit reactions at film size: proof",
+     "who": "claude"
+    },
+    {
+     "text": "Beat screen critic 5/5 + drawing",
+     "who": "claude"
     }
    ],
    "now": [
@@ -7148,6 +7163,10 @@
     {
      "text": "Beat screen round 2",
      "who": "agent"
+    },
+    {
+     "text": "Card battlers, arts, origins study",
+     "who": "claude"
     }
    ],
    "next": [
@@ -7892,8 +7911,8 @@
  },
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
- "last_working_commit": "3bc037e3a",
- "next_action": "Collect MOVEPUNCH1 (open every sheet, poses to him), KICKBAL1 and KICKUI1 when they land; launch RESOLVE3C, then PROGRESS5, then DEFENCE6 as seats free; cup round 2 on the merged clinch rules.",
+ "last_working_commit": "ab833df2c",
+ "next_action": "Collect ARTSSCOPE1 (open the PNG, send it, post its questions), PROGRESS5 and KICKBAL1; on his answers: RESOLVE4 (Q-402), the one re-render (Q-400 + Q-401); DEFENCE6 on the next free seat; cup round 2.",
  "next_acceptance": "The card pictures as he likes them and on the page; the pack's slips and blocks in play; both design maps at 8 / 8 from two fresh critics or revised.",
  "superseded_archive": [
   {

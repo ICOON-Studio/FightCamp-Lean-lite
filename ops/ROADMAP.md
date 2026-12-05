@@ -10,7 +10,7 @@ Updated 2026-12-04 by claude S294.
 
 **S601 — ?** *(claude)*
 
-S601: his ask on the context window (400k on Fable; four unused connectors off, memory index cut). Nightly read: nothing new. DEFENCE6 briefed. Arena mirror tool repaired. Three workers still running (MOVEPUNCH1, KICKBAL1, KICKUI1).
+S601: his context ask (connectors off, memory cut). His research ask CARDBATTLER1 (card battlers, every art as a deck, fighters by origin): John, Kalli, Maria answered; ARTSSCOPE1 merges them into one page. KICKUI1 merged (nine kickboxing screen bugs). MOVEPUNCH1 phase A merged as proof (Q-401). Beat-screen critic 5 / 5, drawn 10/10 to him (Q-402).
 
 ## Next
 

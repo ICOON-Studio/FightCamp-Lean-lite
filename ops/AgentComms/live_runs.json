@@ -70,22 +70,14 @@
   },
   "PROGRESS5": {
    "agent": "claude-console",
-   "title": "What an upgrade is, round 5: straight hands that show, heavy hands that do not end bouts early, an honest read by style",
-   "status": "waiting",
-   "started": "",
-   "brief": "ops/research/TASK_PROGRESS5.md",
-   "note": "Briefed S600, NOT launched: seats hold KICKFIGHT3, DEFENCE5, WALK5. Node only, main checkout. Order: after LOCK1A and NIGHTRED598."
-  },
-  "MOVEPUNCH1": {
-   "agent": "claude-console",
-   "title": "The man who gets hit, matched to real film: he moves before the punch lands, jab and right hand at film size, a real uppercut reaction (proof for your eye, nothing in the game yet)",
+   "title": "What an upgrade is, round 5: straight hands that show, heavy hands that do not end bouts early, an honest read",
    "status": "running",
-   "started": "2026-12-05T13:09+02:00",
-   "branch": "movepunch1",
-   "worktree": "E:/FightCamp/wt/walk2b",
-   "brief": "ops/research/TASK_MOVEPUNCH1.md",
-   "eta": "2-4 hours",
-   "note": "LAUNCHED S600 13:09, terminal tab c23 (Opus 5.5, auto), read after launch: working. PHASE A only: lead-in before contact + jab / cross light+heavy, rear uppercut, lead hook reactions at REFHIT1 film numbers, Mid, sheets beside the film rows, 12 s film, gates (trunk turn < 15 deg, no back, no crossed legs); NOTHING installed. Collect docs/MOVEPUNCH1_RESULT.md in the worktree: OPEN every sheet, then poses / film to him + a board question; phase B = ONE re-render together with LIVEGUARD1 phase B, on his word."
+   "started": "2026-12-05T15:45+02:00",
+   "branch": "main",
+   "worktree": "E:/FightCamp/Lean",
+   "brief": "ops/research/TASK_PROGRESS5.md",
+   "eta": "2-3 hours",
+   "note": "LAUNCHED S601 15:45, this session's terminal tab c3 (Opus 5.5, auto). Node probe on main's rules (LOCK1AP + KICKUI1's kickOpen 0). Collect docs/PROGRESS5_RESULT.md; a pass -> two critics at 7, then the scale-up build."
   },
   "KICKBAL1": {
    "agent": "claude-console",
@@ -98,16 +90,16 @@
    "eta": "2-3 hours",
    "note": "LAUNCHED S600 13:49, terminal tab c24 (Opus 5.5, auto), read after launch: working. JS probe only, nothing ON. Collect docs/KICKBAL1_RESULT.md in the worktree: read the fixed-plan search and the bars on both bot levels, its two critics, then the port list becomes the next task."
   },
-  "RESOLVE3C": {
+  "ARTSSCOPE1": {
    "agent": "claude-console",
-   "title": "A fresh critic on the beat screen after round 3 (clarity + depth, the list to 10, a drawn 10/10)",
+   "title": "One page from the card-battler research: what to take, the arts as decks, the progression, origins - for your pick",
    "status": "running",
-   "started": "2026-12-05T15:26+02:00",
-   "branch": "resolve3c",
-   "worktree": "E:/FightCamp/wt/kickfight3",
-   "brief": "ops/research/TASK_RESOLVE3C.md",
-   "eta": "1 hour",
-   "note": "LAUNCHED S601 15:26, this session's terminal tab c1 (Opus 5.5, auto), read after launch: reading the stills. A critic: changes no game file. Collect its review + drawn 10/10 (bar 7), not merged by the worker."
+   "started": "2026-12-05T15:45+02:00",
+   "branch": "main",
+   "worktree": "E:/FightCamp/Lean",
+   "brief": "ops/research/TASK_ARTSSCOPE1.md",
+   "eta": "1-2 hours",
+   "note": "LAUNCHED S601 15:45, this session's terminal tab c2 (Opus 5.5, auto), read after launch: reading the answers. Documents only, pushes to main. Collect docs/ARTS_SCOPE_S601.md + docs/artsscope1/shortlist.png: open the PNG, send it to him, post its questions (taste / scope) on the board. John's full report was asked for (SQ374)."
   }
  },
  "codex_budget": {

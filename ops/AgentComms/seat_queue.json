@@ -5227,8 +5227,8 @@
    "status": "queued",
    "queued_at": "2026-12-03 01:07",
    "tries": 0,
-   "skips": 134,
-   "last_error": "2026-12-05 15:01 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)"
+   "skips": 138,
+   "last_error": "2026-12-05 15:44 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)"
   },
   {
    "id": "SQ359",
@@ -5375,22 +5375,28 @@
    "seat": "john",
    "brief": "research/TASK_CARDBATTLER1_JOHN.md",
    "stem": "CARDBATTLER1_JOHN",
-   "status": "sent",
+   "status": "answered",
    "queued_at": "2026-12-05 15:00",
    "tries": 0,
    "sent_at": "2026-12-05 15:01",
-   "sent_ms": 1796475667753
+   "sent_ms": 1796475667753,
+   "answered_at": "2026-12-05 15:40",
+   "answer": "research/CARDBATTLER1_JOHN.md",
+   "chars": 3959
   },
   {
    "id": "SQ371",
    "seat": "kalli",
    "brief": "research/TASK_CARDBATTLER1_KALLI.md",
    "stem": "CARDBATTLER1_KALLI",
-   "status": "sent",
+   "status": "answered",
    "queued_at": "2026-12-05 15:01",
    "tries": 0,
    "sent_at": "2026-12-05 15:01",
-   "sent_ms": 1796475669411
+   "sent_ms": 1796475669411,
+   "answered_at": "2026-12-05 15:40",
+   "answer": "research/CARDBATTLER1_KALLI.md",
+   "chars": 46383
   },
   {
    "id": "SQ372",
@@ -5406,11 +5412,25 @@
    "seat": "maria",
    "brief": "research/TASK_CARDBATTLER1_MARIA.md",
    "stem": "CARDBATTLER1_MARIA",
-   "status": "sent",
+   "status": "answered",
    "queued_at": "2026-12-05 15:01",
    "tries": 0,
    "sent_at": "2026-12-05 15:01",
-   "sent_ms": 1796475671130
+   "sent_ms": 1796475671130,
+   "answered_at": "2026-12-05 15:40",
+   "answer": "research/CARDBATTLER1_MARIA.md",
+   "chars": 20852
+  },
+  {
+   "id": "SQ374",
+   "seat": "john",
+   "brief": "research/TASK_CARDBATTLER1_JOHN_FULL.md",
+   "stem": "CARDBATTLER1_JOHN_FULL",
+   "status": "sent",
+   "queued_at": "2026-12-05 15:43",
+   "tries": 0,
+   "sent_at": "2026-12-05 15:44",
+   "sent_ms": 1796478280444
   }
  ]
 }

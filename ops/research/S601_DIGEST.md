@@ -14,3 +14,23 @@
 - Running, not landed at 14:50: MOVEPUNCH1 (wt/walk2b), KICKBAL1 (wt/kickfight2), KICKUI1 (wt/kickfight3). CUP598's tab is idle
   (paused since 4 Dec). Old finished worker tabs still hold ~10 GB of RAM (RAM 84%).
 - Launch order as seats free: RESOLVE3C, PROGRESS5, DEFENCE6.
+
+## Stage 2 - his research ask, three landings
+- HIS ASK (5 Dec): research the Steam Peek "Card Battler" list (rules / synergies / what we take, understood?, fits?, balance?,
+  blends with MMA?), all arts (sambo, karate, judo, wrestling, bjj ...), the progression, fighter uniqueness by origin.
+  -> ops/research/TASK_CARDBATTLER1.md in three parts: A games (John), B arts + progression (Kalli), C origins (Maria; Dola queued,
+  app closed). ANSWERED 15:40: CARDBATTLER1_JOHN.md is a SUMMARY (his full file stays on his box: asked to paste it, SQ374 ->
+  CARDBATTLER1_JOHN_FULL.md), _KALLI.md 47 KB, _MARIA.md 21 KB. Sources NOT verified. John's top 5: Hurt line and Rally (a way
+  back), Threat clock and Smother, The Opening halves when hit, Out of gas cover and breathe, Family stamp.
+  ARTSSCOPE1 (tab c2, main checkout) merges them into docs/ARTS_SCOPE_S601.md + docs/artsscope1/shortlist.png for his pick.
+- KICKUI1 MERGED (65a3b6082): his nine kickboxing screen bugs, both homes, v0.600.12. One legality planWhy / plan_why at the click
+  and at THROW. RULE SWITCH with it: TUNE.kickOpen 6 -> 0 (Low Kick / Teep cannot open a combination). Six fight tests PASS on
+  main. Left: a fanned greyed card's red reason is covered by the next card. The public site was not pushed.
+- MOVEPUNCH1 phase A MERGED as proof (07c2f0354; tools + sheets, nothing installed): head travel jab 0.40-0.65, cross 0.54-0.82
+  head widths (film 0.3-1.0; today 1.29 / 2.05), trunk turn <= 13.5 deg, boots planted, lead-in before contact. Sheets opened by
+  S601 (cross, hook): upright, head snaps, no fold. Film + sheets to him, Q-S294-401. Phase B = ONE re-render with LIVEGUARD1
+  phase B (about 270 runs, 6-7 hours) on his word (Q-400 + Q-401).
+- RESOLVE3C MERGED (ab833df2c): clarity 5, depth 5 (bar 7) - the third beat-screen round scored under the second. The critic's
+  finding is the METHOD: the verdict is said in several places and the two homes disagree; ONE verdict card. His drawn 10/10
+  (docs/resolve3/critic_10.png) went to him: Q-S294-402. No RESOLVE4 patch round before his answer.
+- PROGRESS5 launched (tab c3). DEFENCE6 waits for a seat.
