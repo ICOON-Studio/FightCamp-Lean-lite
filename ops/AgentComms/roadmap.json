@@ -5629,7 +5629,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-05 15:41 board_sync",
+  "updated": "2026-12-05 16:41 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5910,28 +5910,28 @@
     "run": "OVERHAND3"
    },
    {
+    "title": "What an upgrade is, round 5: straight hands that show, heavy hands that do not end bouts early, an honest read",
+    "who": "claude-console",
+    "started": "2026-12-05T15:45+02:00",
+    "run": "PROGRESS5"
+   },
+   {
     "title": "Kickboxing balance from your review: the Teep, a real leg slide + a legs corner card, Rub the ribs, the press, the Head Kick",
     "who": "claude-console",
     "started": "2026-12-05T13:49+02:00",
     "run": "KICKBAL1"
    },
    {
-    "title": "A fresh critic on the beat screen after round 3 (clarity + depth, the list to 10, a drawn 10/10)",
+    "title": "The research page checked against John's full report",
     "who": "claude-console",
-    "started": "2026-12-05T15:26+02:00",
-    "run": "RESOLVE3C"
+    "started": "2026-12-05T16:15+02:00",
+    "run": "ARTSSCOPE1B"
    },
    {
-    "title": "One page from that research: what to take, the arts as decks, the progression, origins - for your pick",
+    "title": "Defence round 6: the house fighters get habits you can learn - a read needs something to read",
     "who": "claude-console",
-    "started": "2026-12-05T15:45+02:00",
-    "run": "ARTSSCOPE1"
-   },
-   {
-    "title": "What an upgrade is, round 5: straight hands that show, heavy hands that do not end bouts early, an honest read",
-    "who": "claude-console",
-    "started": "2026-12-05T15:45+02:00",
-    "run": "PROGRESS5"
+    "started": "2026-12-05T16:45+02:00",
+    "run": "DEFENCE6"
    }
   ],
   "next": [
@@ -5946,12 +5946,6 @@
     "who": "console worker",
     "title": "Every landed punch re-rendered: the man hit at real-film size, on the new guard loops (about 7 hours)",
     "after": "your answers to Q-400 and Q-401"
-   },
-   {
-    "id": "DEFENCE6",
-    "who": "console worker",
-    "title": "Defence round 6: the house fighters get habits you can learn - a read needs something to read",
-    "after": "a free seat"
    },
    {
     "id": "LOCK1",
@@ -6738,6 +6732,10 @@
   },
   "done_recently": [
    {
+    "text": "Your research on one page: arts, schools, what we take (Q-403 to 406)",
+    "who": "agent"
+   },
+   {
     "text": "Beat screen critic: 5 of 10, his drawn 10/10 to you",
     "who": "agent"
    },
@@ -7148,6 +7146,10 @@
     },
     {
      "text": "Beat screen critic 5/5 + drawing",
+     "who": "claude"
+    },
+    {
+     "text": "Research page: arts, schools",
      "who": "claude"
     }
    ],
