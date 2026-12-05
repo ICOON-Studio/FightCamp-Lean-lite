@@ -10,7 +10,9 @@
      flash: a part (or true = the whole figure) under a white flash for a fresh hit
      crop: 'card' (head to the thighs, the card seat) or none (the whole figure); h = the box height in px
      ghost / scale / dx: a step card - the figure moved or scaled about its feet, a faint copy where it was
-     marks: SVG markup drawn over the picture in crop units (VIEW[crop]); hard lines, no blur */
+     marks: SVG markup drawn over the picture in crop units (VIEW[crop]); hard lines, no blur
+     cover: a defence card (CARDFACE6B, his OK on Q-S294-395): the picture dimmed a little, the lit part a firm flat coat of its
+       colour (blue = what the defence covers) - the .exe: holo_part.gdshader `cover` */
 export const DIR = 'img/holo/';
 export const SIZE = { m: [172, 300], f: [179, 300] };                 /* the baked pictures (tools/holo_web.py) */
 export const CROPS = { full: [0, 0, 1, 1], card: [0.1, 0, 0.9, 0.66] };  /* x0 y0 x1 y1, fractions of the picture */
@@ -36,7 +38,7 @@ export function holoFig(o = {}) {
   const ghost = o.ghost ? '<span class="h4i h4g" style="' + at + tf(o.ghost.scale, o.ghost.dx) + '">' + img + '</span>' : '';
   const [vw, vh] = VIEW[o.crop] || VIEW.full;
   const mk = o.marks ? '<svg class="h4m" viewBox="0 0 ' + vw + ' ' + vh + '" preserveAspectRatio="none" aria-hidden="true">' + o.marks + '</svg>' : '';
-  return '<span class="h4 ' + (o.cls || '') + '" data-holo="' + sx + '" style="width:' + w + 'px;height:' + h + 'px">' + ghost
+  return '<span class="h4 ' + (o.cls || '') + (o.cover ? ' h4cov' : '') + '" data-holo="' + sx + '" style="width:' + w + 'px;height:' + h + 'px">' + ghost
     + '<span class="h4i' + (o.dim ? ' h4d' : '') + '" style="' + at + tf(o.scale, o.dx) + '">' + img + lit + fl + '</span>' + mk + '</span>'; }
 
 /* the styles, once a page (fight4.html is not ours to edit: the CSS comes from here) */
@@ -47,7 +49,9 @@ export const HOLO_CSS = [
   '.h4l{position:absolute;inset:0;display:block;-webkit-mask-size:100% 100%;mask-size:100% 100%;mix-blend-mode:color;opacity:.95}',
   '.h4l.h4c{mix-blend-mode:normal;opacity:.38}', '.h4l.h4w{mix-blend-mode:screen;opacity:.75}', '.h4l.h4fl{opacity:.9}',
   '.h4f4{position:absolute;inset:0;display:block;background:#fff;-webkit-mask-size:100% 100%;mask-size:100% 100%;opacity:.8}',
-  '.h4m{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}'
+  '.h4m{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}',
+  /* CARDFACE6B: a defence's figure - dimmed a little, the covered part lit firm (a flat coat, then the colour screened over it) */
+  '.h4cov .h4i>img{filter:brightness(.7) saturate(.75)}', '.h4cov .h4l{mix-blend-mode:normal;opacity:.5}', '.h4cov .h4l.h4c{mix-blend-mode:screen;opacity:.85}'
 ].join('\n');
 export function injectHolo(doc = document) { if (doc.getElementById('h4css')) return;
   const s = doc.createElement('style'); s.id = 'h4css'; s.textContent = HOLO_CSS; doc.head.appendChild(s); }

@@ -171,6 +171,29 @@ static func seat(b: Control, id: String, sz: Vector2, line: bool = true) -> bool
 	return true
 
 
+## CARDFACE6B (his OK on Q-S294-395): THE SMALL FACE's seat (Fight4CardArt.compact, 150 x 106) - the same holo at 0.66 (22 x 33)
+## on the right edge under HIT, the landing place red; no speed notches at that size (f4_hand.js #cards.mini .cfseat, zoom .66)
+const SMALL_SEAT := Vector2(22, 33)
+const SMALL_INSET := Vector2(5, 4)
+
+
+static func small_seat(b: Control, id: String, sz: Vector2) -> Control:
+	var r: Array = Face.make(id, Vector2(21, 30))
+	if r[0] == null:
+		return null
+	var rect := Rect2(sz - SMALL_INSET - SMALL_SEAT, SMALL_SEAT)
+	var m := Kit.box(b, rect, SEAT_BG, Color(Face.HOLO, 0.33), 5, 1)
+	m.mouse_filter = Control.MOUSE_FILTER_PASS
+	m.name = "SmallSeat"
+	var fig: Control = r[0]
+	fig.position = Vector2((rect.size.x - fig.size.x) / 2.0, rect.size.y - fig.size.y - 1.0)
+	m.add_child(fig)
+	m.set_meta("cf_seat", id)
+	m.set_meta("cf_mark", fig.get_meta("cf_mark"))
+	Kit.help(m, "# The target\n%s" % _tip_of(id, str(fig.get_meta("cf_zone"))), "up", b)
+	return m
+
+
 static func _tip_of(id: String, zone: String) -> String:
 	var t := {"face": "the head, straight down the middle", "chin": "the chin, from below", "templeL": "the side of the head, from his right",
 		"templeR": "the side of the head, from his left", "topR": "the top of the head, over his guard", "gut": "the body",
@@ -225,7 +248,9 @@ static func tag(parent: Control, text: String, pos: Vector2, px: int, col: Color
 ## one labelled stat: "DMG 7" - its label small caps, its number in the display face. Returns its width.
 static func stat(parent: Control, pos: Vector2, label: String, v: String, col: Color, word: String, anchor: Control = null, px: int = 20) -> float:
 	var t := tag(parent, label, pos + Vector2(0, px - 13), 11, LABEL if label != "x" else Palette.F4_FF9D93)
-	var tw := t.get_minimum_size().x + 3.0
+	# CARDFACE6B: the label measured by its own font (a label not yet in the tree reports the default 16 px font - DMG read 39 px
+	# wide for 21, so every .exe card had a wide gap the web does not have, and the small face's CRIT ran under its holo)
+	var tw := Kit.font_of("bold").get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 4.0
 	var w := num_w(v, px)
 	var l := Kit.outline(Kit.put(parent, v, px, col, Rect2(pos + Vector2(tw, -2), Vector2(w, px + 6)), HORIZONTAL_ALIGNMENT_LEFT, "display"))
 	l.add_theme_font_override("font", num_font())

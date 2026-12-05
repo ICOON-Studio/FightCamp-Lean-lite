@@ -14,7 +14,6 @@
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
    "His eye on the overhand round 3 poses (Q-S294-393)",
-   "Boots on the floor: before / after films (Q-S294-394)",
    "VOICE2 money call (Google credits)",
    "Q-S294-397: new walk beside the old one (13 s film, side camera) - is the new one better? (Yes, keep it / No, old one back / Both still wrong)",
    "Card synergies: his approval of which ideas to invest in (Claude's list given in chat S600; the seats' lists follow)"
@@ -5871,7 +5870,9 @@
    "CARDFACE6B": "The holo on every card, the build: small faces get it, a defence lights blue what it covers (his OK on the sheet)",
    "RESOLVE2C": "Fresh critic on the new beat screen (cards meet below the boots, the Why names the deciding beat)",
    "SYNERGY1D": "Card synergies: ideas from an Opus designer who reads the rules code (his ask: cooldowns, cards back, draw, a sure crit)",
-   "LOCK1AP": "Lock the fight, the port: the clinch fix and the house fighter's breath go into the game (page + .exe)"
+   "LOCK1AP": "Lock the fight, the port: the clinch fix and the house fighter's breath go into the game (page + .exe)",
+   "SYNERGY1M": "Card synergies: every seat's ideas merged into one page for you to tick",
+   "RESOLVE3": "The beat screen, round 3: plain words for who did more damage, nothing cut, cards that hit each other"
   },
   "working_now": [
    {
@@ -5894,25 +5895,31 @@
     "state": "waiting"
    },
    {
-    "title": "The holo on every card, the build: small faces get it, a defence lights blue what it covers (his OK on the sheet)",
-    "who": "claude-console",
-    "started": "2026-12-05T10:55+02:00",
-    "run": "CARDFACE6B"
-   },
-   {
-    "title": "Card synergies: ideas from an Opus designer who reads the rules code (his ask: cooldowns, cards back, draw, a sure crit)",
-    "who": "claude-console",
-    "started": "2026-12-05T11:05+02:00",
-    "run": "SYNERGY1D"
-   },
-   {
     "title": "Lock the fight, the port: the clinch fix and the house fighter's breath go into the game (page + .exe)",
     "who": "claude-console",
     "started": "2026-12-05T11:20+02:00",
     "run": "LOCK1AP"
+   },
+   {
+    "title": "Card synergies: every seat's ideas merged into one page for you to tick",
+    "who": "claude-console",
+    "started": "2026-12-05T12:07+02:00",
+    "run": "SYNERGY1M"
+   },
+   {
+    "title": "The beat screen, round 3: plain words for who did more damage, nothing cut, cards that hit each other",
+    "who": "claude-console",
+    "started": "2026-12-05T12:07+02:00",
+    "run": "RESOLVE3"
    }
   ],
   "next": [
+   {
+    "id": "LIVEGUARD1",
+    "who": "claude-console",
+    "title": "Fighters that never stand still: 3-4 guard loops a man, every punch picture starts and ends inside one (from your reference video)",
+    "after": "the beat screen round 3 (one worker films the fight screen at a time)"
+   },
    {
     "id": "LOCK1",
     "who": "Claude + the cup",
@@ -6705,6 +6712,26 @@
    }
   },
   "done_recently": [
+   {
+    "title": "Card synergies: Arena, ChatGPT, Kalli, John and Maria answered - all five put \"set him up, then a sure crit\" first and call a draw pile the weakest idea",
+    "who": "claude",
+    "when": "2026-12-05"
+   },
+   {
+    "title": "Your reference boxing video studied frame by frame: nine gaps to ours, six of them a card fight can close - the never-still guard first",
+    "who": "claude-console",
+    "when": "2026-12-05"
+   },
+   {
+    "title": "Defence cards light the part they cover in blue on the holo (page v0.600.9 and the game's files)",
+    "who": "claude-console",
+    "when": "2026-12-05"
+   },
+   {
+    "title": "The man who gets hit no longer turns his back and crosses his legs: last night's hit pictures are out, the 4 Dec ones are back (page v0.600.8 and the game's files)",
+    "who": "claude",
+    "when": "2026-12-05"
+   },
    {
     "title": "Lock the fight, fix round 1 passed its test: holding is no longer free (a player leaning on the clinch wins 36 in 100, was 46), the house fighter keeps breath back; the crit cap changed nothing and stays off",
     "who": "claude-console",

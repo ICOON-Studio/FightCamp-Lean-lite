@@ -5227,8 +5227,8 @@
    "status": "queued",
    "queued_at": "2026-12-03 01:07",
    "tries": 0,
-   "skips": 125,
-   "last_error": "2026-12-05 10:57 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)"
+   "skips": 127,
+   "last_error": "2026-12-05 11:40 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)"
   },
   {
    "id": "SQ359",
@@ -5352,6 +5352,15 @@
    "tries": 0,
    "sent_at": "2026-12-05 10:58",
    "sent_ms": 1796461075229
+  },
+  {
+   "id": "SQ369",
+   "seat": "dola",
+   "brief": "research/TASK_SYNERGY1.md",
+   "stem": "SYNERGY1",
+   "status": "queued",
+   "queued_at": "2026-12-05 11:31",
+   "tries": 0
   }
  ]
 }

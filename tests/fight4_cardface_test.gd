@@ -33,6 +33,7 @@ const SIZES := [Vector2(150, 236), Vector2(150, 250), Vector2(176, 250), Vector2
 var failures := 0
 var seat_fail := 0
 var hand_fail := 0
+var cover_fail := 0
 
 
 func _fail(m: String, seat: bool = false, hand: bool = false) -> void:
@@ -250,6 +251,80 @@ func _hand() -> int:
 	return n
 
 
+## CARDFACE6B (his OK on Q-S294-395 "Holo on every card: red where it lands, blue where it covers"): every defence lights the part
+## it covers in COVER blue on a dimmed figure (the shader's cover on), the table equals cardface.js COVERS; punches, steps and the
+## feint never use the cover look; a small face (Fight4CardArt.compact, 150 x 106) keeps our holo in a 22 x 33 seat on its right
+## edge under HIT, the landing place red, clear of the name and the numbers.
+const COVER_WANT := {"blockhigh": ["head"], "blocklow": ["body"], "guard": ["head", "body"], "slip": ["head"], "roll": ["head"], "clinch": ["arms"]}
+
+
+func _cfail(m: String) -> void:
+	cover_fail += 1
+	print("FAIL ", m)
+
+
+func _cover() -> int:
+	var n := 0
+	for id in COVER_WANT:
+		var r: Array = F.make(id)
+		var f: Control = r[0]
+		n += 1
+		if f == null:
+			_cfail(id + ": no figure")
+			continue
+		var parts: Array = []
+		for l in f.lit:
+			parts.append(str(l[0]))
+			if l[1] != F.COVER or bool(l[2]):
+				_cfail("%s: %s lit %s white=%s, expected the cover blue" % [id, l[0], l[1], l[2]])
+		if parts != COVER_WANT[id]:
+			_cfail("%s covers %s, expected %s" % [id, parts, COVER_WANT[id]])
+		var pic := f.get_node_or_null("Pic") as TextureRect
+		if not bool(f.get_meta("cf_cover", false)) or pic == null or not bool((pic.material as ShaderMaterial).get_shader_parameter("cover")):
+			_cfail(id + ": the figure is not in the cover look (dimmed, covered part lit)")
+		f.free()
+	for id in ["jab", "hook", "bhook", "feint", "in", "back", "circle", "takeit"]:
+		var r: Array = F.make(id)
+		if r[0] != null and bool(r[0].get_meta("cf_cover", false)):
+			_cfail(id + ": not a defence but drawn in the cover look")
+		if r[0] != null:
+			r[0].free()
+	if F.COVER != Color("#2f7bff"):
+		_cfail("COVER is %s, cardface.js COVER is #2f7bff" % F.COVER)
+	var js := FileAccess.get_file_as_string("res://proto/twohands/cardface.js")
+	var m := RegEx.create_from_string("export const COVERS = (\\{[^\\n]*\\});").search(js)
+	if m == null:
+		_cfail("cardface.js has no COVERS table")
+	else:
+		var jt: Variant = JSON.parse_string(m.get_string(1).replace("'", "\"").replace("{ ", "{\"").replace(": [", "\": [").replace("], ", "], \""))
+		if not (jt is Dictionary) or str(jt) != str(F.COVERS) or str(F.COVERS) != str(COVER_WANT):
+			_cfail("COVERS differ between the homes: js %s gd %s" % [m.get_string(1), F.COVERS])
+	if not js.contains("export const COVER = '#2f7bff'"):
+		_cfail("cardface.js COVER is not #2f7bff")
+	var ids: Array = D.CARDS.keys()
+	for id in ids:
+		var b: Button = Art.compact(_card_of(str(id), {}), Vector2(150, 106))
+		root.add_child(b)
+		n += 1
+		var s: Control = b.get_node_or_null("SmallSeat")
+		if s == null:
+			_cfail(str(id) + ": the small face has no holo seat")
+			b.queue_free()
+			continue
+		var r := Rect2(s.position, s.size)
+		if s.size != Seat.SMALL_SEAT or r.end.x > 150.0 - 2.0 or r.end.y > 106.0 - 2.0 or r.position.y < 40.0:
+			_cfail("%s: small seat %s not on the right edge under HIT" % [id, r])
+		if str(s.get_meta("cf_mark")) != ZONES[id]:
+			_cfail("%s: small seat lights %s, expected %s" % [id, s.get_meta("cf_mark"), ZONES[id]])
+		if s.get_node_or_null("Speed") != null:
+			_cfail(str(id) + ": speed notches on the small seat")
+		for c in b.get_node("Body").get_children():
+			if c is Label and Rect2(c.position, c.get_minimum_size()).intersects(r.grow(-1.0)):
+				_cfail("%s: the small seat covers the words '%s'" % [id, (c as Label).text])
+		b.queue_free()
+	return n
+
+
 func _painting(b: Node) -> Control:
 	for c in b.get_children():
 		for g in c.get_children():
@@ -288,9 +363,11 @@ func _initialize() -> void:
 	_homes()
 	var c := _seat()
 	var hn := _hand()
+	var cn := _cover()
 	await process_frame
 	await process_frame
 	print("CARDFACE figures=%d failures=%d" % [n, failures])
 	print("CARDFACE4_SEAT cards=%d failures=%d" % [c, seat_fail])
 	print("CARDFACE5_HAND hands=%d failures=%d" % [hn, hand_fail])
-	quit(1 if failures + seat_fail + hand_fail else 0)
+	print("CARDFACE6_COVER checks=%d failures=%d" % [cn, cover_fail])
+	quit(1 if failures + seat_fail + hand_fail + cover_fail else 0)

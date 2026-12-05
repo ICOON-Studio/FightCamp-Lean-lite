@@ -4,6 +4,8 @@
    number: 0.<session>.<n> (n counts up inside the session). The top entry is the version the page shows beside the
    sound button. A measure that changed nothing on a page is not an entry. */
 window.RS_CHANGES = [
+  { v: '0.600.9', date: '2026-12-05', items: ['Every card says where in one picture language: the defence cards (Block, Block low, Guard, Slip, Roll, Clinch) light the part they cover in BLUE on a slightly dimmed holo, as the punch cards light where they land in red; the small two-row card faces of a big hand keep the holo too (red where it lands). Same in the .exe.'] },
+  { v: '0.600.8', date: '2026-12-05', items: ['The man who gets hit no longer turns his back and crosses his legs: the hit pictures from the night of 5 Dec are out, the ones from 4 Dec are back (he rocks with the punch and comes back to his guard). A crit and a heavy shot use the same hit picture as a light one again, until better ones are made.'] },
   { v: '0.600.7', date: '2026-12-05', items: ['Each beat now meets in a lane below the boots, never on the men: the thrower card lunges in, the answer card cracks when it fails or holds as a shield; one narrator line with BEAT 1 OF 3; the Why names the beat that decided it, marked DECIDED IT in the strip; HISTORY shows every beat with its two small cards; SPEED is kept, else 2x after round 1.'] },
   { v: '0.600.6', date: '2026-12-05', items: [
     'The lead ribbon under the round number: its hover now says what the lead DOES (you attack, he can only answer), how you keep it (land one clean punch), how you lose it and how you take it from him. Same in the .exe.',

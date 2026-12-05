@@ -76,28 +76,6 @@
    "brief": "ops/research/TASK_PROGRESS5.md",
    "note": "Briefed S600, NOT launched: seats hold KICKFIGHT3, DEFENCE5, WALK5. Node only, main checkout. Order: after LOCK1A and NIGHTRED598."
   },
-  "CARDFACE6B": {
-   "agent": "claude-console",
-   "title": "The holo on every card, the build: small faces get it, a defence lights blue what it covers (his OK on the sheet)",
-   "status": "running",
-   "started": "2026-12-05T10:55+02:00",
-   "branch": "cardface6b",
-   "worktree": "E:/FightCamp/wt/kickfight3",
-   "brief": "ops/research/TASK_CARDFACE6B.md",
-   "eta": "about 2 hours",
-   "note": "LAUNCHED S600 10:55 in this session's terminal tab (Opus 5.5, auto): step 4 of the brief + the .exe half (his \"OK\" on Q-S294-395 covers both). Reuses the finished kickfight3 worktree, branch cardface6b off origin/main. The ONLY worker editing the fight screen. Does not merge: Claude opens the stills and merges."
-  },
-  "SYNERGY1D": {
-   "agent": "claude-console",
-   "title": "Card synergies: ideas from an Opus designer who reads the rules code (his ask: cooldowns, cards back, draw, a sure crit)",
-   "status": "running",
-   "started": "2026-12-05T11:05+02:00",
-   "branch": "main (writes docs/SYNERGY1_OPUS.md only)",
-   "worktree": "E:/FightCamp/Lean",
-   "brief": "ops/research/TASK_SYNERGY1.md",
-   "eta": "about 30 minutes",
-   "note": "LAUNCHED S600 11:05 in this session's terminal tab (Opus 5.5, auto): read-only on the game, grounds each idea in fight4_rules.mjs, adds the keys it would touch and a probe plan. Same brief also queued for Kalli (SQ367) and John (SQ368); Dola's app is closed."
-  },
   "LOCK1AP": {
    "agent": "claude-console",
    "title": "Lock the fight, the port: the clinch fix and the house fighter's breath go into the game (page + .exe)",
@@ -108,6 +86,26 @@
    "brief": "ops/research/TASK_LOCK1AP.md",
    "eta": "about 2 hours",
    "note": "LAUNCHED S600 11:20 in this session's terminal tab (Opus 5.5, auto): clinch2 60, clinchUp 25, BOT.reserve 6 into JS + scripts/rules/fight4, match test, the D2 row re-measured on the ported files, fightnet data remade. Does not merge. After the merge: cup round 2, PROGRESS5, then DEFENCE6; a site push of the new rules needs HIS word."
+  },
+  "SYNERGY1M": {
+   "agent": "claude-console",
+   "title": "Card synergies: every seat's ideas merged into one page for you to tick",
+   "status": "running",
+   "started": "2026-12-05T12:07+02:00",
+   "brief": "ops/research/TASK_SYNERGY1M.md",
+   "eta": "about 1 hour",
+   "note": "LAUNCHED S600 12:05, terminal tab (Opus 5.5, auto), main checkout read-only: merges ops/research/SYNERGY1_{ARENA,CHATGPT,KALLI,JOHN,MARIA}.md + Claude's seven into docs/SYNERGY1_SHORTLIST.md and docs/synergy1/shortlist.png. Then: the page on the board for HIS approval (ask + attach); nothing probed before he picks. Goose issue 482 (docs/SYNERGY1_GOOSE.md by PR) and Dola SQ369 not answered; Ludo needs his sign-in; Ziva's editor is not running."
+  },
+  "RESOLVE3": {
+   "agent": "claude-console",
+   "title": "The beat screen, round 3: plain words for who did more damage, nothing cut, cards that hit each other",
+   "status": "running",
+   "started": "2026-12-05T12:07+02:00",
+   "branch": "resolve3",
+   "worktree": "E:/FightCamp/wt/kickfight3",
+   "brief": "ops/research/TASK_RESOLVE3.md",
+   "eta": "2-3 hours",
+   "note": "LAUNCHED S600 12:07, terminal tab (Opus 5.5, auto): item 0 = his \"what does that mean\" on \"IRON WINS IT - 5 TO 3 DAMAGE\" (new words: IRON DID MORE DAMAGE: 5 TO YOUR 3), then the critic's list. The ONLY worker on the fight screen. Does not merge. After the merge: a fresh critic (bar 7), then LIVEGUARD1."
   }
  },
  "codex_budget": {

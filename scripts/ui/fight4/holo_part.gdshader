@@ -12,6 +12,9 @@ uniform bool white_a = false;
 uniform int part_b = -1;
 uniform vec4 col_b : source_color = vec4(1.0, 0.23, 0.19, 1.0);
 uniform bool white_b = false;
+// CARDFACE6B (his OK on Q-S294-395): a defence card - the picture dimmed a little (brightness .7, saturation .75), its covered
+// part a firm flat coat (0.5) with the colour screened over it (0.85): f4_holo.js .h4cov, the same numbers
+uniform bool cover = false;
 const float NECK_Y = 0.175;
 const float ZONE_Y = 0.3;
 const float GUT_X = 0.065;
@@ -45,6 +48,10 @@ bool in_part(int p, vec2 uv, int lv) {
 }
 vec3 tint(vec3 c, vec3 t, bool white) {
 	if (white) { return mix(c, vec3(1.0), 0.75); }
+	if (cover) {
+		vec3 f = mix(c, t, 0.5);
+		return mix(f, vec3(1.0) - (vec3(1.0) - f) * (vec3(1.0) - t), 0.85);
+	}
 	vec3 hue = clip_col(t + (lum(c) - lum(t)));
 	return mix(mix(c, hue, 0.95), t, 0.38);
 }
@@ -52,8 +59,13 @@ void fragment() {
 	vec4 c = COLOR;   // Godot 4: the texture already times the vertex colour / modulate
 	int lv = int(floor(texture(part_mask, UV).r * 255.0 / 32.0 + 0.5));
 	if (c.a > 0.0) {
-		if (in_part(part_a, UV, lv)) { c.rgb = tint(c.rgb, col_a.rgb, white_a); }
-		if (in_part(part_b, UV, lv)) { c.rgb = tint(c.rgb, col_b.rgb, white_b); }
+		if (cover) { c.rgb = mix(vec3(lum(c.rgb)), c.rgb, 0.75) * 0.7; }
+		bool la = in_part(part_a, UV, lv);
+		bool lb = in_part(part_b, UV, lv);
+		if (la) { c.rgb = tint(c.rgb, col_a.rgb, white_a); }
+		if (lb) { c.rgb = tint(c.rgb, col_b.rgb, white_b); }
+		// the web's coat is an opaque layer through the part's mask; the picture is see-through (alpha ~0.67): firm it up
+		if (cover && (la || lb)) { c.a = mix(c.a, 1.0, 0.6); }
 	}
 	COLOR = c;
 }

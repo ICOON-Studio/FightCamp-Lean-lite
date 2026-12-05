@@ -84,26 +84,48 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   brief gives in prose ("their tests") print as outside - write them into OWNS. A branch stacked on an unmerged one lists that one's files.
 - RESOLVE2: MERGED 10:52 as a squash (9fe34f19c, page v0.600.7 + the .exe; its stills live in ops/previews/resolve2/stills, not in git).
   Gate note: 12 helper files read as outside OWNS (prose ownership again) - read and accepted by Claude; 7 checks pass on the merged tree.
-- RESOLVE2C: LANDED 10:57, 6 of 10 (bar 7): docs/resolve2/critic_review.md + critic_10.png. RESOLVE3 = its list (never an empty lane,
-  a one-sentence Why from the deciding beat, nothing cut, the thrower card strikes the answer card, damage flies to the body figure,
-  a feint said once, the .exe laid out like the web): WRITE THE BRIEF and launch it when CARDFACE6B lands (one fight-screen worker).
+- RESOLVE2C: LANDED 10:57, 6 of 10 (bar 7): docs/resolve2/critic_review.md + critic_10.png.
+- RESOLVE3: LAUNCHED 12:07, S600 terminal tab (worktree E:/FightCamp/wt/kickfight3 reused, branch resolve3; the ONLY worker on the fight
+  screen): ops/research/TASK_RESOLVE3.md. Item 0 is HIS, 5 Dec, on the headline "IRON WINS IT - 5 TO 3 DAMAGE": "what does that mean"
+  -> new words "IRON DID MORE DAMAGE: 5 TO YOUR 3" in both homes; then the critic's list. Collect docs/RESOLVE3_RESULT.md there: open
+  the stills at 1080 and 945 in both homes, gate, merge, then a fresh critic (bar 7). Then LIVEGUARD1 takes the fight-screen seat.
 - SYNERGY1 (HIS ASK, 5 Dec: "we need some more synergies like shorten the cooldown of next card , bring back a card from discard pile,
-  draw a card from the draw pile, next shot guarantee crit ... you can propose you ideas here to approve for investing in them or no ,
-  and you can also ask other agents to do the same without restrictions, they should be able to link mechanics,alter,remove,add etc"):
-  brief ops/research/TASK_SYNERGY1.md; Kalli + John queued (SQ367 / SQ368: `start` prints SEAT ANSWERS), Opus console designer
-  SYNERGY1D LAUNCHED 11:05 -> docs/SYNERGY1_OPUS.md. Claude's own seven ideas were given in chat (rhythm = jab shortens cooldowns,
-  double up = a landed punch thrown again, the opening = body work arms one sure crit, named combinations, the corner's card,
-  defence feeds the attack, one big shot a bout). NOTHING is probed or built before HE says which to invest in. When the seats
-  answer: merge the lists into ONE shortlist (one page, a picture a card) and put it on the board for his approval.
+  draw a card from the draw pile, next shot guarantee crit ... you can propose you ideas here to approve for investing in them or no";
+  then "some good ideas here, ask dola,arena,goose,ziva,ludo,grokbots,chatgpt for more synergies and mechanics" and "also check your
+  research on games like , breachway,cluthctime,kungfucard,mmc,ironbound how they go deep into the sunergies"). ANSWERED: Arena, ChatGPT,
+  Kalli, John, Maria -> ops/research/SYNERGY1_<SEAT>.md. All five: "marks / pips on him, then a sure crit" first; defence gives a mark
+  or a card back; a landed jab takes 1 off a cooling card; order matters; cut the flat +10 crit links; a draw pile is the weakest of
+  his four. Arena adds a gap: the man who is losing has no way back. NOT ANSWERED: Goose (issue 482 -> docs/SYNERGY1_GOOSE.md by PR),
+  Dola (SQ369, app closed), Ludo (app.ludo.ai shows a login in the pane: his sign-in), Ziva (its Godot editor is not running; not
+  started while he is at the PC). SYNERGY1D NEVER RAN (the launcher refused it: no Feedback loops section; read the tab after a launch).
+  SYNERGY1M: LAUNCHED 12:05, S600 terminal tab, main checkout read-only -> docs/SYNERGY1_SHORTLIST.md + docs/synergy1/shortlist.png.
+  When it lands: open the png, put it on the board for HIS approval (ask + --attach full path) and SendUserFile. NOTHING is probed or
+  built before he picks. ChatGPT chat https://chatgpt.com/c/6b13db21-61c0-83ed-b090-38bb996b60a2, Arena chat
+  https://arena.ai/agent/01a24591-6ef6-7439-9149-7108479aabb1 (never its Create PR). ops/Tools/lite_mirror.py is BROKEN on this repo
+  (it fetches the old repo's master): fix before the next Arena code task.
 - THE BROTHER'S SERVER: UPDATED 11:16 on his word ("Yes, update it"): public repo ededea18 = v0.600.7, built from a clean archive of
   main 4f5d45375+make_site fix (codes unchanged, PUBLIC_SERVER_TEST 12 passed, pages load with 0 missing files, healthz 200). The live
   version sits behind the sign-in: not read from outside. Kickboxing there: /fight4.html?deck=kickboxing (no decks page on the site).
   make_site.py now copies the newer scripts, fight4_combo.css and fonts/. Build recipe: git archive HEAD proto/twohands into a NEW
   tmp folder, copy site/data/tester_codes.json in, run its make_site.py on E:/FightCamp/tmp/punchers-chance-test, stage by folder
   names, commit with -c user.name / user.email of the last commit, push. Another push = his word again.
-- CARDFACE6B: LAUNCHED 10:55, S600 terminal tab (worktree E:/FightCamp/wt/kickfight3 reused, branch cardface6b off main; the ONLY worker
-  editing the fight screen): the web half then the .exe half of ops/research/TASK_CARDFACE6.md (his "OK" on Q-395). Collect
-  docs/CARDFACE6B_RESULT.md there: open the hand stills at 1080 and 945, gate, merge, version line.
+- CARDFACE6B: LANDED 11:35, MERGED as a squash (cf869ae05, v0.600.9), tab closed. Notes: the small faces are not on screen today (the
+  hand is one row since HUDC6); the .exe two-button answer cards (Block, Slip / Roll) have no holo seat (CARDFACE5 rule, small follow-up).
+- HITBACK1 (HIS, 5 Dec: "on this sequence the red fighter has broken animations"; "fix the right hands wtf are this twisting !!!"):
+  GROUNDLOCK1's 144 landed runs (CASCREFINE1's takes) turned the man hit ~90 degrees with crossed legs in every family, range and
+  strength. ROLLED BACK (aab8614e3, v0.600.8): the 4 Dec pictures and tables are back in both homes; crit / heavy fall back to the
+  landed run (Fight4Show.tier + ALT kept). Some restored runs are 480 px again. "no need to build new exe just for this": no export.
+  LESSON: a re-render is merged only after its contact sheets are OPENED (hit man, 6 frames from contact) - a critic score and a
+  green screen test passed this one. Q-S294-394 (boots films) showed the removed pictures: closed as stale, do not re-ask.
+- REFVIDEO1 (HIS, 5 Dec: "https://www.youtube.com/watch?v=dolDGF70kAk we need this quality , the fight and movement and camera is
+  spotless"): studied, docs/REFVIDEO1_RESULT.md + docs/refvideo1/ (8 frames). 9 gaps; 6 live in the takes and renders. ORDER DECIDED:
+  LIVEGUARD1 (3-4 guard loops a man, every run starts and ends inside a loop, reactions end in motion) -> both men move at the punch
+  (defender's take starts 3-5 frames before contact, whole-body punch takes) -> 3 camera mock-ups for HIS eye (lower, closer) -> the
+  KO crumple. A drifting camera and free movement need the continuous 3D fight HE parked: his call, never listed as pending.
+  LIVEGUARD1 = THE NEXT ANIMATION ITEM: write its brief from the study's proposal 1 (poses to his eye before any run is installed)
+  and launch it when RESOLVE3 is merged.
+- THE PLAIN LINK (his, 5 Dec: "http://127.0.0.1:8797/fight4.html shouldnt this have the kicks ?"): fight4.html is the boxing bout;
+  kicks are fight4.html?deck=kickboxing. Told him; a switch on the page is not built (his call was not asked twice).
 - PROGRESS4: LANDED and collected (522377b6d; see the PROGRESSION line above) -> PROGRESS5 briefed.
 - WALK5: LANDED, FAILED on its critics, not merged (see WALKING above); its before / after film is on the review page.
 - WALK6 / WALK7: LANDED and MERGED together (see WALKING above). Tabs closed.

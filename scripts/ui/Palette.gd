@@ -125,6 +125,7 @@ const F4_CARDSEAT_STAM := Color("#2fd677")   # CardSeat, Hand
 const F4_CARDSEAT_STAM_INK := Color("#06210f")   # CardSeat
 const F4_CARDSEAT_CRIT := Color("#ffc83a")   # CardSeat
 const F4_CARDSEAT_LABEL := Color("#d7deeb")   # CardSeat
+const F4_COVER_BLUE := Color("#2f7bff")   # CardFace: what a defence covers (CARDFACE6B; cardface.js COVER)
 const F4_RGBA_0_0_0_67 := Color(0, 0, 0, 0.67)   # CardSeat
 const F4_RGBA_0_0_0_88 := Color(0, 0, 0, 0.88)   # CardSeat
 const F4_RGBA_0_0_0_0 := Color(0, 0, 0, 0)   # CardSeat

@@ -27205,6 +27205,47 @@
    "state": "done",
    "landed": "2026-12-05T11:08+02:00",
    "result": "DONE after 6 h (4f5d45375, probe only, no game file edited): clinch2 60 + clinchUp 25 + BOT.reserve 6 PASS on both bots, 4 seeds x 480 - the budgeted clinch 46.3 -> 35.6 v the house bot, its readers +3.6 / +4.5, the bot gassed 15.0 -> 8.6% of exchanges, thinking premium 50.8 -> 56.0, early endings 29.2. The crit cap fails at every size (crit-decided 45-54 v 52.9) and stays OFF. The bars were re-aimed by the worker at the BUDGETED clinch (always-clinch already wins 1.7%); a fixed-answer search is in round C. Patch docs/lock1a/scratch.patch -> port = LOCK1AP."
+  },
+  {
+   "agent": "claude-console",
+   "title": "The holo on every card, the build: small faces get it, a defence lights blue what it covers (his OK on the sheet)",
+   "status": "done",
+   "started": "2026-12-05T10:55+02:00",
+   "branch": "cardface6b",
+   "worktree": "E:/FightCamp/wt/kickfight3",
+   "brief": "ops/research/TASK_CARDFACE6B.md",
+   "eta": "about 2 hours",
+   "note": "LAUNCHED S600 10:55 in this session's terminal tab (Opus 5.5, auto): step 4 of the brief + the .exe half (his \"OK\" on Q-S294-395 covers both). Reuses the finished kickfight3 worktree, branch cardface6b off origin/main. The ONLY worker editing the fight screen. Does not merge: Claude opens the stills and merges.",
+   "id": "CARDFACE6B",
+   "state": "done",
+   "landed": "2026-12-05T11:35+02:00",
+   "result": "DONE, merged as a squash (cf869ae05, v0.600.9): defence cards light what they cover BLUE, small faces keep the holo with the landing place red, both homes; tests PASS on main. Notes: the small faces are not on screen today (one-row hand since HUDC6); the .exe two-button answer cards have no holo seat (CARDFACE5 rule)."
+  },
+  {
+   "agent": "claude-console",
+   "title": "Card synergies: ideas from an Opus designer who reads the rules code (his ask: cooldowns, cards back, draw, a sure crit)",
+   "status": "failed",
+   "started": "2026-12-05T11:05+02:00",
+   "branch": "main (writes docs/SYNERGY1_OPUS.md only)",
+   "worktree": "E:/FightCamp/Lean",
+   "brief": "ops/research/TASK_SYNERGY1.md",
+   "eta": "about 30 minutes",
+   "note": "LAUNCHED S600 11:05 in this session's terminal tab (Opus 5.5, auto): read-only on the game, grounds each idea in fight4_rules.mjs, adds the keys it would touch and a probe plan. Same brief also queued for Kalli (SQ367) and John (SQ368); Dola's app is closed.",
+   "id": "SYNERGY1D",
+   "state": "failed",
+   "landed": "2026-12-05T11:05+02:00",
+   "result": "NEVER RAN: claude_cm.ps1 REFUSED the launch (the brief had no \"## Feedback loops\" section) and the session did not read the tab - it was listed as running for an hour. Replaced by SYNERGY1M (the merge, with the section). Lesson: read the tab once after every launch."
+  },
+  {
+   "id": "REFVIDEO1",
+   "agent": "claude-console",
+   "title": "His reference boxing video studied (camera, movement, punches, the man hit)",
+   "status": "done",
+   "state": "done",
+   "started": "2026-12-05T11:58+02:00",
+   "landed": "2026-12-05T12:03+02:00",
+   "brief": "ops/research/TASK_REFVIDEO1.md",
+   "result": "DONE in 5 min (docs/REFVIDEO1_RESULT.md + 8 frames in docs/refvideo1): a 3D showcase reel by Overhand Interactive; 9 gaps, most visible first = the guard never stands still, the hit man moves before contact, whole-body punches, reactions that return into motion, a low close camera, footwork, the KO crumple, contact, the lit 3D look. 6 of 9 can be closed in the takes and renders of a card fight; a drifting camera and free movement need a continuous 3D fight (parked by him). Proposal: LIVEGUARD1 first."
   }
  ],
  "KNOWBUILD1": {

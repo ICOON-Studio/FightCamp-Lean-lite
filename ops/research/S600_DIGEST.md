@@ -195,3 +195,9 @@
 - His "Yes, update it": public site pushed (ededea18, v0.600.7); make_site.py fixed first (11 newer files + fonts were missing from
   its list - the build stopped, nothing broken went out). Checks: server test 12 passed, 5 pages off-screen with 0 missing files.
 - LOCK1A landed DONE (probe passed) -> LOCK1AP launched (the port, both homes). Seats: CARDFACE6B, SYNERGY1D, LOCK1AP.
+
+## Stage 19 (12:10: the twisted hit pictures rolled back, his video studied, five seats answered on synergies)
+- HITBACK1: his "red fighter has broken animations" = GROUNDLOCK1's landed runs; rolled back to 4 Dec in both homes (aab8614e3).
+- CARDFACE6B merged (cf869ae05). REFVIDEO1 landed (the never-still guard first -> LIVEGUARD1 next). SYNERGY1: Arena, ChatGPT, Kalli,
+  John, Maria saved; SYNERGY1D had never run (launcher refusal unread) -> SYNERGY1M merges. RESOLVE3 launched (his "what does that mean").
+- Seats: LOCK1AP, SYNERGY1M, RESOLVE3.

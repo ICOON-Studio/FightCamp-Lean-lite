@@ -392,8 +392,8 @@ static func jolt(b: Control) -> void:
 
 
 ## THE COMPACT FACE of a big hand (Fight4HandLay, his note: "two rows a column: name, HIT, DAMAGE, CRIT"): 150 x 106, the
-## painting behind, the green cost coin, the name whole, HIT big top right, DMG / CRIT labelled; the line, the holo and the speed
-## go to the hover panel (the card's tip has them).
+## painting behind, the green cost coin, the name whole, HIT big top right, DMG / CRIT labelled; the line and the speed go to the
+## hover panel (the card's tip has them). CARDFACE6B: our holo stays, small (Seat.small_seat, 22 x 33 on the right edge).
 static func compact(o: Dictionary, sz: Vector2) -> Button:
 	var o2 := {"id": o.get("id", ""), "art": o.get("art", ""), "fam": fam(o), "cost": o.get("cost", null), "tip": o.get("tip", ""),
 		"off": o.get("off", false), "pick": o.get("pick", false), "name": "", "rows": [], "used": o.get("used", ""),
@@ -425,6 +425,7 @@ static func compact(o: Dictionary, sz: Vector2) -> Button:
 		var x := 9.0
 		x += Seat.stat(body, Vector2(x, h - 26), "DMG", str(rows[1][1]), Seat.DMG, "damage", b, 18) + 8.0
 		Seat.stat(body, Vector2(x, h - 26), "CRIT", str(rows[2][1]), Seat.CRIT, "crit chance", b, 18)
+	Seat.small_seat(b, str(o.get("id", "")), sz)
 	b.set_meta("compact", true)
 	return b
 

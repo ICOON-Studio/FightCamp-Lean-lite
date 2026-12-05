@@ -19,6 +19,12 @@ export const POWER = [
   { max: 99, name: 'HEAVY', col: '#ff3b30' }];
 export const powerOf = (id) => POWER.find((p) => CARDS[id].dmg <= p.max);
 const DEF = '#4da3ff', MOVE = '#5fe08e', TRICK = '#b48cff';
+/* CARDFACE6B (his OK on the sheet, Q-S294-395 "Holo on every card: red where it lands, blue where it covers"): a defence lights
+   the part it COVERS in COVER blue on a dimmed figure. COVERS = the parts a card covers (Fight4CardFace.gd COVERS: the same table,
+   tests/fight4_cardface_test.gd compares the homes). */
+export const COVER = '#2f7bff';
+export const COVERS = { blockhigh: ['head'], blocklow: ['body'], guard: ['head', 'body'], slip: ['head'], roll: ['head'], clinch: ['arms'] };
+const cov = (id) => Object.fromEntries(COVERS[id].map((p) => [p, COVER]));
 export const HOLO = '#6fd3ff', HIT_RED = '#ff3b30', STAM = '#2fd677', CRIT_GOLD = '#ffc83a';
 
 /* the painting of each card id (the same files as fight4_hud.js ART / Fight4Kit.ART: img/cards_b/<name>.webp, 384 x 576) */
@@ -96,7 +102,7 @@ export const SPEED_T = ['', 'fast', 'medium', 'slow'];
 /* the holo on a card (32 x 46 at hand size). lit: {part: colour}; mk: a MK key; mkCol: its colour; o: {ghost:{scale|dx}, scale, dx, dim} */
 export function figure(lit, mk = '', mkCol = '', o = {}) {
   const m = MK[mk] ? ['#000000b0', mkCol].map((c, k) => '<g class="' + (k ? 'cfmk' : 'cfmke') + '" fill="' + c + '" stroke="' + c + '" stroke-width="' + (k ? 4 : 6.5) + '" stroke-linecap="round" stroke-linejoin="round">' + MK[mk] + '</g>').join('') : '';
-  return holoFig({ sex: SEX, h: 46, crop: 'card', lit, marks: m, cls: 'cffig', ghost: o.ghost, scale: o.scale, dx: o.dx, dim: o.dim }); }
+  return holoFig({ sex: SEX, h: 46, crop: 'card', lit, marks: m, cls: 'cffig', ghost: o.ghost, scale: o.scale, dx: o.dx, dim: o.dim, cover: o.cover }); }
 
 /* the face of one card by its picture id: { svg, speed (0-3 notches; 0 = not a punch), col (the frame), pw (1-3; 0 = not a punch), tip, mark } */
 export function face(id) {
@@ -105,12 +111,12 @@ export function face(id) {
     return { svg: figure({ [z === 'face' ? 'head' : z]: HIT_RED }, MK[z] ? z : '', HIT_RED), speed: SPEED_N[c.w], col: p.col, pw: POWER.indexOf(p) + 1, mark: z, tip: 'Lands on the ' + { face: 'head', chin: 'chin, from below', templeL: 'side of the head, from his right', templeR: 'side of the head, from his left', topR: 'top of the head, over his guard', gut: 'body', ribsL: 'ribs, from his right', ribsR: 'ribs, from his left', legs: 'legs' }[z] + '. ' + p.name.toLowerCase() + ' power.' }; }
   const d = (svg, mark, tip, col = DEF) => ({ svg, speed: 0, col, pw: 0, mark, tip });
   switch (id) {
-    case 'guard': return d(figure({}, 'shield', DEF), 'shield', 'Covers the head and the body front.');
-    case 'blockhigh': return d(figure({ head: 'white' }, 'bar_high', DEF), 'bar_high', 'A wall in front of the head.');
-    case 'blocklow': return d(figure({ body: 'white' }, 'bar_low', DEF), 'bar_low', 'A wall in front of the belly.');
-    case 'slip': return d(figure({ head: 'white' }, 'side_arrow', DEF), 'side_arrow', 'The head moves off the line of a straight punch.');
-    case 'roll': return d(figure({ head: 'white' }, 'u_arc', DEF), 'u_arc', 'The head dips under a hook.');
-    case 'clinch': return d(figure({}, 'arms', DEF), 'arms', 'Ties him up.');
+    case 'guard': return d(figure(cov(id), 'shield', DEF, { cover: 1 }), 'shield', 'Covers the head and the body front.');
+    case 'blockhigh': return d(figure(cov(id), 'bar_high', DEF, { cover: 1 }), 'bar_high', 'A wall in front of the head.');
+    case 'blocklow': return d(figure(cov(id), 'bar_low', DEF, { cover: 1 }), 'bar_low', 'A wall in front of the belly.');
+    case 'slip': return d(figure(cov(id), 'side_arrow', DEF, { cover: 1 }), 'side_arrow', 'The head moves off the line of a straight punch.');
+    case 'roll': return d(figure(cov(id), 'u_arc', DEF, { cover: 1 }), 'u_arc', 'The head dips under a hook.');
+    case 'clinch': return d(figure(cov(id), 'arms', DEF, { cover: 1 }), 'arms', 'Ties him up.');
     case 'takeit': return d(figure({}, '', '', { dim: 1 }), 'none', 'Nothing covered.', '#9aa6bd');
     case 'feint': return d(figure({ head: TRICK, body: TRICK }), 'dashed', 'He looks at the punch you fake.', TRICK);
     case 'in': return d(figure({ legs: MOVE }, '', '', { scale: 1.04, ghost: { scale: 0.84 } }), 'legs', 'A step closer.', MOVE);

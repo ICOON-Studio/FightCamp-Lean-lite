@@ -8,7 +8,7 @@
    shortcut that lights the matching column (here: his head / body / legs readouts in his corner panel - nothing is drawn on the
    fighters, owner S562). The sim already runs on those three bars, so the columns are the fight's own model.
    a. a card is never squeezed: full size (150 x 236) when the row has room, else the COMPACT face (150 x 112, two rows a column:
-      name, HIT, DAMAGE, CRIT - the extra line and the holo go to the hover panel);
+      name, HIT, DAMAGE, CRIT - the extra line goes to the hover panel; CARDFACE6B: the holo stays, 22 x 33);
    b. a card that does not reach from here leaves its column; ONE chip "N OUT OF RANGE" (hover lists them);
    c. still too wide: the columns' cards overlap like a held fan, the one under the mouse lifts;
    d. Feint / Guard (the .mv cards) stay at the right.
@@ -30,8 +30,10 @@ function css() { if (document.getElementById('f4hand-css')) return; const s = do
     + '#cards .zc.lit .zg .ac{outline:3px solid var(--gold,#f5c542);outline-offset:-3px}'
     + '#cards .zg{display:flex;gap:' + GAP + 'px}'
     + '#cards.mini .zg{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,106px);gap:4px ' + GAP + 'px}'
-    + '#cards.mini .zg .ac{height:106px;padding-bottom:3px}#cards.mini .zg .ac .cfseat,#cards.mini .zg .ac .fx1,#cards.mini .zg .ac .cfhit,#cards.mini .zg .ac .cffade{display:none}#cards.mini .zg .ac .nb{margin-right:8px;min-height:0}'
+    + '#cards.mini .zg .ac{height:106px;padding-bottom:3px}#cards.mini .zg .ac .fx1,#cards.mini .zg .ac .cfhit,#cards.mini .zg .ac .cffade{display:none}#cards.mini .zg .ac .nb{margin-right:8px;min-height:0}'
     + '#cards.mini .zg .ac h3{font-size:19px;line-height:20px;margin:0 6px 1px}#cards.mini .zg .ac .nb{gap:4px}#cards.mini .zg .ac .nb .x{display:none}'
+    /* CARDFACE6B (his OK on Q-S294-395): the small face keeps our holo, 22 x 33 on the right edge under HIT, the landing place red; no notches */
+    + '#cards.mini .zg .ac .cfseat{display:flex!important;zoom:.66;right:7px!important;bottom:6px!important;top:auto}#cards.mini .zg .ac .cfseat>.cfsp{display:none}'
     + '#cards .farchip{flex:0 0 ' + CHIP + 'px!important;min-width:' + CHIP + 'px!important;max-width:' + CHIP + 'px!important;justify-content:center;align-items:center;text-align:center;background:#0b1020;color:#ff8a80;font-size:15px;font-weight:700;font-style:italic;line-height:1.15;border:2px dashed #ff8a8077;cursor:default}'
     + '#cards .farchip b{display:block;font-size:34px;font-style:normal;color:#ff5a4f}'
     + '#cards.fan .ac[data-zt]~.ac[data-zt]{margin-left:calc(var(--ov) * -1)}#cards.fan .ac[data-zt]{position:relative}#cards.fan .ac[data-zt]:hover{z-index:4;transform:translateY(-16px)}'

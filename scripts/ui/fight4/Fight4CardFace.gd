@@ -5,13 +5,15 @@ extends Control
 ## size in a plain dark seat (Fight4CardSeat.seat) - never a figure drawn from circles and lines. A punch lights the part it hits RED
 ## through the part mask (holo_part.gdshader: chin, a temple, the top of the head, the gut, a side of the ribs, the legs) and its
 ## mark says HOW in red: a hook an arc from its side, the overhand an arc over the top, the uppercut a rising stroke under the chin,
-## a body hook an arc at the ribs; straights none. A defence lights what it covers WHITE and draws its shape in blue (Block a bar in
+## a body hook an arc at the ribs; straights none. A defence lights what it covers BLUE on a dimmed figure
+## (CARDFACE6B: COVERS, the shader's cover) and draws its shape in blue (Block a bar in
 ## front of the head, Block low a bar at the belly, Guard a shield, Slip a side arrow, Roll a U under the head, Clinch two arms
 ## round the body); Take it a dimmed figure. Steps light the legs green (a faint copy where he was); the feint the head and body
 ## purple. No glow: the marks are hard lines with a dark edge under them. Same numbers as proto/twohands/cardface.js (MK, in the
 ## card crop's units VIEW 80 x 115). Metas: cf_id, cf_zone, cf_col, cf_mark, cf_holo (the picture's path).
 
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
+const Palette := preload("res://scripts/ui/Palette.gd")
 const PART_SHADER := preload("res://scripts/ui/fight4/holo_part.gdshader")
 
 const HOLO := Color("#6fd3ff")
@@ -20,6 +22,10 @@ const DEF := Color("#4da3ff")
 const MOVE := Color("#5fe08e")
 const TRICK := Color("#b48cff")
 const NONE := Color("#9aa6bd")
+## CARDFACE6B (his OK on the sheet, Q-S294-395 "Holo on every card: red where it lands, blue where it covers"): a defence lights
+## the part it COVERS in COVER blue on a dimmed figure (the shader's `cover`). The same table as cardface.js COVERS (the test compares).
+const COVER := Palette.F4_COVER_BLUE
+const COVERS := {"blockhigh": ["head"], "blocklow": ["body"], "guard": ["head", "body"], "slip": ["head"], "roll": ["head"], "clinch": ["arms"]}
 const EDGE := Color(0, 0, 0, 0.69)
 ## POWER by the card's printed damage (2-3 / 4-7 / 9): the card's FRAME colour; the lit target is always HIT red
 const POWER := [[3, "LIGHT", Color("#ffe36e")], [7, "MEDIUM", Color("#ff9a2e")], [99, "HEAVY", Color("#ff3b30")]]
@@ -58,6 +64,7 @@ var ghost := {}              # {"scale": s} | {"dx": x}: a faint copy where he w
 var fig_scale := 1.0
 var fig_dx := 0.0
 var dim := false
+var cover := false           # a defence: the picture dimmed, the covered part lit firm blue
 var zone := ""
 
 
@@ -124,12 +131,16 @@ static func make(card_id: String, px: Vector2 = Vector2(32, 46), who_sex: String
 		wc = p[2]
 		pw = POWER.find(p) + 1
 	else:
+		if COVERS.has(a):
+			f.cover = true
+			for p in COVERS[a]:
+				f.lit.append([p, COVER, false])
 		match a:
 			"guard": f.mark = "shield"
-			"blockhigh": f.lit = [["head", DEF, true]]; f.mark = "bar_high"
-			"blocklow": f.lit = [["body", DEF, true]]; f.mark = "bar_low"
-			"slip": f.lit = [["head", DEF, true]]; f.mark = "side_arrow"
-			"roll": f.lit = [["head", DEF, true]]; f.mark = "u_arc"
+			"blockhigh": f.mark = "bar_high"
+			"blocklow": f.mark = "bar_low"
+			"slip": f.mark = "side_arrow"
+			"roll": f.mark = "u_arc"
 			"clinch": f.mark = "arms"
 			"takeit": f.dim = true; wc = NONE; f.mark = "none"
 			"feint": f.lit = [["head", TRICK, false], ["body", TRICK, false]]; wc = TRICK; f.mark = "dashed"
@@ -144,6 +155,7 @@ static func make(card_id: String, px: Vector2 = Vector2(32, 46), who_sex: String
 	f.set_meta("cf_col", wc)
 	f.set_meta("cf_mark", f.mark)
 	f.set_meta("cf_holo", (PIC % f.sex) + ".png")
+	f.set_meta("cf_cover", f.cover)
 	f._build()
 	return [f, spd, wc, pw]
 
@@ -191,6 +203,7 @@ func _pic(nm: String, at: AtlasTexture, box: Rect2, s: float, dx: float, mod: Co
 		mat.set_shader_parameter("part_mask", load((PIC % sex) + "_mask.png"))
 		var h: Array = head_of(sex)
 		mat.set_shader_parameter("head_a", Vector4(h[0], h[1], h[2], h[3]))
+		mat.set_shader_parameter("cover", cover)
 		for i in 2:
 			var key := "a" if i == 0 else "b"
 			var on := i < lit.size()
