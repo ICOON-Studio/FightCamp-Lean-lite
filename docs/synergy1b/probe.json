@@ -1,0 +1,958 @@
+{
+ "task": "SYNERGY1B (S601)",
+ "bars": "FAIL if a fixed plan wins over 60%, early endings move more than 5 points from the off arm, or a style leaves 45-55",
+ "arms": {
+  "off": {
+   "kind": "arm",
+   "spec": "off",
+   "set": {},
+   "n": 420,
+   "seed": 1,
+   "N": 20,
+   "population": "silk (out), iron (press), ghost (counter): the 6 ordered pairs of different men, both corners; house odds bot level 1 v 1 and 2 v 2, half each",
+   "styles": {
+    "out": 49.3,
+    "press": 54.3,
+    "counter": 46.4
+   },
+   "styleN": {
+    "out": 280,
+    "press": 280,
+    "counter": 280
+   },
+   "early": 36.4,
+   "earlyByLevel": {
+    "1": 36.7,
+    "2": 36.2
+   },
+   "rounds": 2.91,
+   "marksEarned": 0,
+   "marksFromAttack": 0,
+   "marksFromDefence": 0,
+   "marksSpent": 0,
+   "cashIns": 0,
+   "cashInsStopped": 0,
+   "marksLost": 0,
+   "sureCrits": 0,
+   "sureKds": 0,
+   "decidedBySure": 0,
+   "cuts": 0,
+   "cardsBack": 0,
+   "forced": 0,
+   "kds": 0.638,
+   "exch": 27.19,
+   "pairs": {
+    "silk|iron": {
+     "w": 51.4,
+     "early": 37.1,
+     "n": 70
+    },
+    "silk|ghost": {
+     "w": 57.1,
+     "early": 22.9,
+     "n": 70
+    },
+    "iron|silk": {
+     "w": 50,
+     "early": 30,
+     "n": 70
+    },
+    "iron|ghost": {
+     "w": 65.7,
+     "early": 52.9,
+     "n": 70
+    },
+    "ghost|silk": {
+     "w": 61.4,
+     "early": 20,
+     "n": 70
+    },
+    "ghost|iron": {
+     "w": 47.1,
+     "early": 55.7,
+     "n": 70
+    }
+   },
+   "sec": 1081,
+   "earlyMove": 0,
+   "grid": {
+    "best": {
+     "combo": "jab,hook",
+     "answer": "block high",
+     "w": 11,
+     "n": 48,
+     "pct": 22.9
+    },
+    "top3": [
+     {
+      "combo": "jab,hook",
+      "answer": "block high",
+      "w": 11,
+      "n": 48,
+      "pct": 22.9
+     },
+     {
+      "combo": "jab,hook",
+      "answer": "slip",
+      "w": 7,
+      "n": 48,
+      "pct": 14.6
+     },
+     {
+      "combo": "jab,bjab,cross",
+      "answer": "block low",
+      "w": 3,
+      "n": 48,
+      "pct": 6.3
+     }
+    ],
+    "plans": 42
+   },
+   "pass": true,
+   "fails": []
+  },
+  "A": {
+   "kind": "arm",
+   "spec": "A",
+   "set": {
+    "syMarks": 1
+   },
+   "n": 420,
+   "seed": 1,
+   "N": 20,
+   "population": "silk (out), iron (press), ghost (counter): the 6 ordered pairs of different men, both corners; house odds bot level 1 v 1 and 2 v 2, half each",
+   "styles": {
+    "out": 46.8,
+    "press": 45.7,
+    "counter": 57.5
+   },
+   "styleN": {
+    "out": 280,
+    "press": 280,
+    "counter": 280
+   },
+   "early": 24,
+   "earlyByLevel": {
+    "1": 24.3,
+    "2": 23.8
+   },
+   "rounds": 2.93,
+   "marksEarned": 21.295,
+   "marksFromAttack": 21.295,
+   "marksFromDefence": 0,
+   "marksSpent": 4.676,
+   "cashIns": 3.298,
+   "cashInsStopped": 4.707,
+   "marksLost": 15.438,
+   "sureCrits": 0.298,
+   "sureKds": 0.04,
+   "decidedBySure": 1.9,
+   "cuts": 0,
+   "cardsBack": 0,
+   "forced": 0,
+   "kds": 0.524,
+   "exch": 28.114,
+   "pairs": {
+    "silk|iron": {
+     "w": 51.4,
+     "early": 24.3,
+     "n": 70
+    },
+    "silk|ghost": {
+     "w": 32.9,
+     "early": 14.3,
+     "n": 70
+    },
+    "iron|silk": {
+     "w": 37.1,
+     "early": 20,
+     "n": 70
+    },
+    "iron|ghost": {
+     "w": 51.4,
+     "early": 41.4,
+     "n": 70
+    },
+    "ghost|silk": {
+     "w": 60,
+     "early": 10,
+     "n": 70
+    },
+    "ghost|iron": {
+     "w": 54.3,
+     "early": 34.3,
+     "n": 70
+    }
+   },
+   "sec": 1142,
+   "earlyMove": -12.4,
+   "grid": {
+    "best": {
+     "combo": "jab,STYLE",
+     "answer": "slip",
+     "w": 12,
+     "n": 48,
+     "pct": 25
+    },
+    "top3": [
+     {
+      "combo": "jab,STYLE",
+      "answer": "slip",
+      "w": 12,
+      "n": 48,
+      "pct": 25
+     },
+     {
+      "combo": "jab,hook",
+      "answer": "block high",
+      "w": 10,
+      "n": 48,
+      "pct": 20.8
+     },
+     {
+      "combo": "jab,hook",
+      "answer": "slip",
+      "w": 8,
+      "n": 48,
+      "pct": 16.7
+     }
+    ],
+    "plans": 42
+   },
+   "pass": false,
+   "fails": [
+    "style counter 57.5",
+    "early -12.4"
+   ]
+  },
+  "A@mkCap=2": {
+   "kind": "arm",
+   "spec": "A@mkCap=2",
+   "set": {
+    "syMarks": 1,
+    "mkCap": 2
+   },
+   "n": 420,
+   "seed": 1,
+   "N": 20,
+   "population": "silk (out), iron (press), ghost (counter): the 6 ordered pairs of different men, both corners; house odds bot level 1 v 1 and 2 v 2, half each",
+   "styles": {
+    "out": 44.3,
+    "press": 50,
+    "counter": 55.7
+   },
+   "styleN": {
+    "out": 280,
+    "press": 280,
+    "counter": 280
+   },
+   "early": 24,
+   "earlyByLevel": {
+    "1": 27.6,
+    "2": 20.5
+   },
+   "rounds": 2.94,
+   "marksEarned": 19.752,
+   "marksFromAttack": 19.752,
+   "marksFromDefence": 0,
+   "marksSpent": 4.49,
+   "cashIns": 3.376,
+   "cashInsStopped": 4.795,
+   "marksLost": 14.424,
+   "sureCrits": 1.012,
+   "sureKds": 0.095,
+   "decidedBySure": 1.9,
+   "cuts": 0,
+   "cardsBack": 0,
+   "forced": 0,
+   "kds": 0.557,
+   "exch": 28.06,
+   "pairs": {
+    "silk|iron": {
+     "w": 55.7,
+     "early": 18.6,
+     "n": 70
+    },
+    "silk|ghost": {
+     "w": 34.3,
+     "early": 18.6,
+     "n": 70
+    },
+    "iron|silk": {
+     "w": 47.1,
+     "early": 15.7,
+     "n": 70
+    },
+    "iron|ghost": {
+     "w": 57.1,
+     "early": 42.9,
+     "n": 70
+    },
+    "ghost|silk": {
+     "w": 65.7,
+     "early": 4.3,
+     "n": 70
+    },
+    "ghost|iron": {
+     "w": 48.6,
+     "early": 44.3,
+     "n": 70
+    }
+   },
+   "sec": 1717,
+   "earlyMove": -12.4,
+   "grid": null,
+   "pass": false,
+   "fails": [
+    "style out 44.3, counter 55.7",
+    "early -12.4",
+    "no grid yet"
+   ]
+  },
+  "B": {
+   "kind": "arm",
+   "spec": "B",
+   "set": {
+    "syPay": 1
+   },
+   "n": 420,
+   "seed": 1,
+   "N": 20,
+   "population": "silk (out), iron (press), ghost (counter): the 6 ordered pairs of different men, both corners; house odds bot level 1 v 1 and 2 v 2, half each",
+   "styles": {
+    "out": 50.4,
+    "press": 50.4,
+    "counter": 49.3
+   },
+   "styleN": {
+    "out": 280,
+    "press": 280,
+    "counter": 280
+   },
+   "early": 30,
+   "earlyByLevel": {
+    "1": 28.1,
+    "2": 31.9
+   },
+   "rounds": 2.93,
+   "marksEarned": 8.231,
+   "marksFromAttack": 0,
+   "marksFromDefence": 8.231,
+   "marksSpent": 1.764,
+   "cashIns": 1.757,
+   "cashInsStopped": 3.069,
+   "marksLost": 6.369,
+   "sureCrits": 0,
+   "sureKds": 0,
+   "decidedBySure": 0,
+   "cuts": 0,
+   "cardsBack": 0,
+   "forced": 0,
+   "kds": 0.717,
+   "exch": 27.69,
+   "pairs": {
+    "silk|iron": {
+     "w": 52.9,
+     "early": 32.9,
+     "n": 70
+    },
+    "silk|ghost": {
+     "w": 55.7,
+     "early": 18.6,
+     "n": 70
+    },
+    "iron|silk": {
+     "w": 44.3,
+     "early": 27.1,
+     "n": 70
+    },
+    "iron|ghost": {
+     "w": 58.6,
+     "early": 45.7,
+     "n": 70
+    },
+    "ghost|silk": {
+     "w": 62.9,
+     "early": 11.4,
+     "n": 70
+    },
+    "ghost|iron": {
+     "w": 48.6,
+     "early": 44.3,
+     "n": 70
+    }
+   },
+   "sec": 794,
+   "earlyMove": -6.4,
+   "grid": {
+    "best": {
+     "combo": "jab,hook",
+     "answer": "trade jab",
+     "w": 9,
+     "n": 48,
+     "pct": 18.8
+    },
+    "top3": [
+     {
+      "combo": "jab,hook",
+      "answer": "trade jab",
+      "w": 9,
+      "n": 48,
+      "pct": 18.8
+     },
+     {
+      "combo": "jab,STYLE",
+      "answer": "slip",
+      "w": 8,
+      "n": 48,
+      "pct": 16.7
+     },
+     {
+      "combo": "jab,hook",
+      "answer": "block high",
+      "w": 6,
+      "n": 48,
+      "pct": 12.5
+     }
+    ],
+    "plans": 42
+   },
+   "pass": false,
+   "fails": [
+    "early -6.4"
+   ]
+  },
+  "B@mkCap=2": {
+   "kind": "arm",
+   "spec": "B@mkCap=2",
+   "set": {
+    "syPay": 1,
+    "mkCap": 2
+   },
+   "n": 420,
+   "seed": 1,
+   "N": 20,
+   "population": "silk (out), iron (press), ghost (counter): the 6 ordered pairs of different men, both corners; house odds bot level 1 v 1 and 2 v 2, half each",
+   "styles": {
+    "out": 50,
+    "press": 50.4,
+    "counter": 49.6
+   },
+   "styleN": {
+    "out": 280,
+    "press": 280,
+    "counter": 280
+   },
+   "early": 30,
+   "earlyByLevel": {
+    "1": 28.1,
+    "2": 31.9
+   },
+   "rounds": 2.93,
+   "marksEarned": 8.219,
+   "marksFromAttack": 0,
+   "marksFromDefence": 8.219,
+   "marksSpent": 1.764,
+   "cashIns": 1.755,
+   "cashInsStopped": 3.071,
+   "marksLost": 6.352,
+   "sureCrits": 0.01,
+   "sureKds": 0,
+   "decidedBySure": 0,
+   "cuts": 0,
+   "cardsBack": 0,
+   "forced": 0,
+   "kds": 0.724,
+   "exch": 27.69,
+   "pairs": {
+    "silk|iron": {
+     "w": 52.9,
+     "early": 32.9,
+     "n": 70
+    },
+    "silk|ghost": {
+     "w": 55.7,
+     "early": 18.6,
+     "n": 70
+    },
+    "iron|silk": {
+     "w": 44.3,
+     "early": 27.1,
+     "n": 70
+    },
+    "iron|ghost": {
+     "w": 58.6,
+     "early": 45.7,
+     "n": 70
+    },
+    "ghost|silk": {
+     "w": 64.3,
+     "early": 11.4,
+     "n": 70
+    },
+    "ghost|iron": {
+     "w": 48.6,
+     "early": 44.3,
+     "n": 70
+    }
+   },
+   "sec": 1654,
+   "earlyMove": -6.4,
+   "grid": null,
+   "pass": false,
+   "fails": [
+    "early -6.4",
+    "no grid yet"
+   ]
+  },
+  "C": {
+   "kind": "arm",
+   "spec": "C",
+   "set": {
+    "syClock": 1
+   },
+   "n": 420,
+   "seed": 1,
+   "N": 20,
+   "population": "silk (out), iron (press), ghost (counter): the 6 ordered pairs of different men, both corners; house odds bot level 1 v 1 and 2 v 2, half each",
+   "styles": {
+    "out": 38.2,
+    "press": 54.6,
+    "counter": 57.1
+   },
+   "styleN": {
+    "out": 280,
+    "press": 280,
+    "counter": 280
+   },
+   "early": 16.9,
+   "earlyByLevel": {
+    "1": 15.2,
+    "2": 18.6
+   },
+   "rounds": 2.97,
+   "marksEarned": 0,
+   "marksFromAttack": 0,
+   "marksFromDefence": 0,
+   "marksSpent": 0,
+   "cashIns": 0,
+   "cashInsStopped": 0,
+   "marksLost": 0,
+   "sureCrits": 0,
+   "sureKds": 0,
+   "decidedBySure": 0,
+   "cuts": 6.133,
+   "cardsBack": 0,
+   "forced": 2.462,
+   "kds": 0.329,
+   "exch": 28.912,
+   "pairs": {
+    "silk|iron": {
+     "w": 47.1,
+     "early": 17.1,
+     "n": 70
+    },
+    "silk|ghost": {
+     "w": 30,
+     "early": 0,
+     "n": 70
+    },
+    "iron|silk": {
+     "w": 60,
+     "early": 20,
+     "n": 70
+    },
+    "iron|ghost": {
+     "w": 57.1,
+     "early": 25.7,
+     "n": 70
+    },
+    "ghost|silk": {
+     "w": 64.3,
+     "early": 5.7,
+     "n": 70
+    },
+    "ghost|iron": {
+     "w": 51.4,
+     "early": 32.9,
+     "n": 70
+    }
+   },
+   "sec": 856,
+   "earlyMove": -19.5,
+   "grid": {
+    "best": {
+     "combo": "jab,STYLE",
+     "answer": "slip",
+     "w": 11,
+     "n": 48,
+     "pct": 22.9
+    },
+    "top3": [
+     {
+      "combo": "jab,STYLE",
+      "answer": "slip",
+      "w": 11,
+      "n": 48,
+      "pct": 22.9
+     },
+     {
+      "combo": "jab,hook",
+      "answer": "slip",
+      "w": 10,
+      "n": 48,
+      "pct": 20.8
+     },
+     {
+      "combo": "jab,STYLE",
+      "answer": "block high",
+      "w": 7,
+      "n": 48,
+      "pct": 14.6
+     }
+    ],
+    "plans": 42
+   },
+   "pass": false,
+   "fails": [
+    "style out 38.2, counter 57.1",
+    "early -19.5"
+   ]
+  },
+  "C@cdH=1": {
+   "kind": "arm",
+   "spec": "C@cdH=1",
+   "set": {
+    "syClock": 1,
+    "cdH": 1
+   },
+   "n": 420,
+   "seed": 1,
+   "N": 20,
+   "population": "silk (out), iron (press), ghost (counter): the 6 ordered pairs of different men, both corners; house odds bot level 1 v 1 and 2 v 2, half each",
+   "styles": {
+    "out": 42.1,
+    "press": 55.7,
+    "counter": 52.1
+   },
+   "styleN": {
+    "out": 280,
+    "press": 280,
+    "counter": 280
+   },
+   "early": 18.6,
+   "earlyByLevel": {
+    "1": 15.7,
+    "2": 21.4
+   },
+   "rounds": 2.97,
+   "marksEarned": 0,
+   "marksFromAttack": 0,
+   "marksFromDefence": 0,
+   "marksSpent": 0,
+   "cashIns": 0,
+   "cashInsStopped": 0,
+   "marksLost": 0,
+   "sureCrits": 0,
+   "sureKds": 0,
+   "decidedBySure": 0,
+   "cuts": 5.807,
+   "cardsBack": 0,
+   "forced": 2.4,
+   "kds": 0.355,
+   "exch": 28.648,
+   "pairs": {
+    "silk|iron": {
+     "w": 55.7,
+     "early": 17.1,
+     "n": 70
+    },
+    "silk|ghost": {
+     "w": 30,
+     "early": 0,
+     "n": 70
+    },
+    "iron|silk": {
+     "w": 52.9,
+     "early": 12.9,
+     "n": 70
+    },
+    "iron|ghost": {
+     "w": 57.1,
+     "early": 28.6,
+     "n": 70
+    },
+    "ghost|silk": {
+     "w": 64.3,
+     "early": 5.7,
+     "n": 70
+    },
+    "ghost|iron": {
+     "w": 31.4,
+     "early": 47.1,
+     "n": 70
+    }
+   },
+   "sec": 1770,
+   "earlyMove": -17.8,
+   "grid": null,
+   "pass": false,
+   "fails": [
+    "style out 42.1, press 55.7",
+    "early -17.8",
+    "no grid yet"
+   ]
+  },
+  "C@cdM=0,cdH=1": {
+   "kind": "arm",
+   "spec": "C@cdM=0,cdH=1",
+   "set": {
+    "syClock": 1,
+    "cdM": 0,
+    "cdH": 1
+   },
+   "n": 420,
+   "seed": 1,
+   "N": 20,
+   "population": "silk (out), iron (press), ghost (counter): the 6 ordered pairs of different men, both corners; house odds bot level 1 v 1 and 2 v 2, half each",
+   "styles": {
+    "out": 51.1,
+    "press": 50.4,
+    "counter": 48.6
+   },
+   "styleN": {
+    "out": 280,
+    "press": 280,
+    "counter": 280
+   },
+   "early": 30.7,
+   "earlyByLevel": {
+    "1": 28.1,
+    "2": 33.3
+   },
+   "rounds": 2.93,
+   "marksEarned": 0,
+   "marksFromAttack": 0,
+   "marksFromDefence": 0,
+   "marksSpent": 0,
+   "cashIns": 0,
+   "cashInsStopped": 0,
+   "marksLost": 0,
+   "sureCrits": 0,
+   "sureKds": 0,
+   "decidedBySure": 0,
+   "cuts": 0.376,
+   "cardsBack": 0,
+   "forced": 0.083,
+   "kds": 0.583,
+   "exch": 27.69,
+   "pairs": {
+    "silk|iron": {
+     "w": 57.1,
+     "early": 20,
+     "n": 70
+    },
+    "silk|ghost": {
+     "w": 57.1,
+     "early": 22.9,
+     "n": 70
+    },
+    "iron|silk": {
+     "w": 48.6,
+     "early": 32.9,
+     "n": 70
+    },
+    "iron|ghost": {
+     "w": 54.3,
+     "early": 44.3,
+     "n": 70
+    },
+    "ghost|silk": {
+     "w": 61.4,
+     "early": 20,
+     "n": 70
+    },
+    "ghost|iron": {
+     "w": 44.3,
+     "early": 44.3,
+     "n": 70
+    }
+   },
+   "sec": 1723,
+   "earlyMove": -5.7,
+   "grid": null,
+   "pass": false,
+   "fails": [
+    "early -5.7",
+    "no grid yet"
+   ]
+  },
+  "AB": {
+   "kind": "arm",
+   "spec": "AB",
+   "set": {
+    "syMarks": 1,
+    "syPay": 1
+   },
+   "n": 420,
+   "seed": 1,
+   "N": 20,
+   "population": "silk (out), iron (press), ghost (counter): the 6 ordered pairs of different men, both corners; house odds bot level 1 v 1 and 2 v 2, half each",
+   "styles": {
+    "out": 52.9,
+    "press": 49.6,
+    "counter": 47.5
+   },
+   "styleN": {
+    "out": 280,
+    "press": 280,
+    "counter": 280
+   },
+   "early": 24.5,
+   "earlyByLevel": {
+    "1": 22.9,
+    "2": 26.2
+   },
+   "rounds": 2.94,
+   "marksEarned": 28.6,
+   "marksFromAttack": 20.412,
+   "marksFromDefence": 8.188,
+   "marksSpent": 6.262,
+   "cashIns": 4.202,
+   "cashInsStopped": 6.588,
+   "marksLost": 21.002,
+   "sureCrits": 0.481,
+   "sureKds": 0.052,
+   "decidedBySure": 1.4,
+   "cuts": 0,
+   "cardsBack": 0,
+   "forced": 0,
+   "kds": 0.46,
+   "exch": 28.052,
+   "pairs": {
+    "silk|iron": {
+     "w": 57.1,
+     "early": 20,
+     "n": 70
+    },
+    "silk|ghost": {
+     "w": 47.1,
+     "early": 12.9,
+     "n": 70
+    },
+    "iron|silk": {
+     "w": 41.4,
+     "early": 20,
+     "n": 70
+    },
+    "iron|ghost": {
+     "w": 59.3,
+     "early": 42.9,
+     "n": 70
+    },
+    "ghost|silk": {
+     "w": 51.4,
+     "early": 11.4,
+     "n": 70
+    },
+    "ghost|iron": {
+     "w": 45,
+     "early": 40,
+     "n": 70
+    }
+   },
+   "sec": 1734,
+   "earlyMove": -11.9,
+   "grid": null,
+   "pass": false,
+   "fails": [
+    "early -11.9",
+    "no grid yet"
+   ]
+  },
+  "AC": {
+   "kind": "arm",
+   "spec": "AC",
+   "set": {
+    "syMarks": 1,
+    "syClock": 1
+   },
+   "n": 420,
+   "seed": 1,
+   "N": 20,
+   "population": "silk (out), iron (press), ghost (counter): the 6 ordered pairs of different men, both corners; house odds bot level 1 v 1 and 2 v 2, half each",
+   "styles": {
+    "out": 41.1,
+    "press": 49.6,
+    "counter": 59.3
+   },
+   "styleN": {
+    "out": 280,
+    "press": 280,
+    "counter": 280
+   },
+   "early": 14.5,
+   "earlyByLevel": {
+    "1": 15.2,
+    "2": 13.8
+   },
+   "rounds": 2.96,
+   "marksEarned": 24.405,
+   "marksFromAttack": 24.405,
+   "marksFromDefence": 0,
+   "marksSpent": 4.676,
+   "cashIns": 3.183,
+   "cashInsStopped": 5.405,
+   "marksLost": 18.748,
+   "sureCrits": 0.355,
+   "sureKds": 0.029,
+   "decidedBySure": 1.2,
+   "cuts": 5.983,
+   "cardsBack": 0,
+   "forced": 2.129,
+   "kds": 0.221,
+   "exch": 28.917,
+   "pairs": {
+    "silk|iron": {
+     "w": 42.9,
+     "early": 12.9,
+     "n": 70
+    },
+    "silk|ghost": {
+     "w": 38.6,
+     "early": 1.4,
+     "n": 70
+    },
+    "iron|silk": {
+     "w": 42.9,
+     "early": 10,
+     "n": 70
+    },
+    "iron|ghost": {
+     "w": 48.6,
+     "early": 31.4,
+     "n": 70
+    },
+    "ghost|silk": {
+     "w": 74.3,
+     "early": 1.4,
+     "n": 70
+    },
+    "ghost|iron": {
+     "w": 50,
+     "early": 30,
+     "n": 70
+    }
+   },
+   "sec": 1857,
+   "earlyMove": -21.9,
+   "grid": null,
+   "pass": false,
+   "fails": [
+    "style out 41.1, counter 59.3",
+    "early -21.9",
+    "no grid yet"
+   ]
+  }
+ }
+}
