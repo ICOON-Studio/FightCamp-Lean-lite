@@ -5,18 +5,19 @@
  "now": {
   "id": "S600",
   "owner": "claude",
-  "updated": "2026-12-05T12:55+02:00",
+  "updated": "2026-12-05T13:09+02:00",
   "summary": "S600: his marks on the overhand (\"the elbow needs to extend to the outside not like your angle\") -> a new method (the elbow is keyed, poses to his eye first) and round 3 as THREE POSES on the board (Q-393), nothing installed. Cup round 1 read: three shared faults -> LOCK1A briefed. The mix: two critic briefs, Kalli asked. The seats were full all session (kicks 3, defence 5, upgrades 4) beside his game.",
   "last_working_commit": "92c4cf428",
   "verified_playable": "Builds/FightCamp.exe (pck route): fight4_screen_test from the shipped pack failures=0, 23 exchanges, 3 rounds. fight4.html v0.596.2: fight4_check 122, page ring test 79 checks 0 errors.",
   "incomplete_blocked": "Running: KICKFIGHT3, DEFENCE5, PROGRESS4 (console workers of the S599 session, alive), Kalli on the mix. Briefed, not launched (seat cap, PC RED beside his game): WALK5, NIGHTRED598, RTMIX_CRIT_A, LOCK1A, CARDFACE6, RESOLVE2. The ground pictures: import + three tests on main.",
-  "next_action": "Merge LOCK1AP (passed, branch lock1ap), collect RESOLVE3 and LIVEGUARD1, launch REFHIT1 then KICKUI1; IRONREAD1 by REA.",
+  "next_action": "Merge LOCK1AP when its gate finishes, then launch KICKBAL1; collect RESOLVE3 (then KICKUI1) and MOVEPUNCH1 (poses to him).",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
    "His eye on the overhand round 3 poses (Q-S294-393)",
    "VOICE2 money call (Google credits)",
    "Q-S294-397: new walk beside the old one (13 s film, side camera) - is the new one better? (Yes, keep it / No, old one back / Both still wrong)",
-   "Q-S294-399: card synergies - build the first set (The Opening, Make Him Pay, The Jab Clock)? Page docs/synergy1/shortlist.png"
+   "Q-S294-399: card synergies - build the first set (The Opening, Make Him Pay, The Jab Clock)? Page docs/synergy1/shortlist.png",
+   "Q-S294-400: new guard loops (12 s film on the review page) - re-render every punch onto them (about a day), more movement first, or a closer camera first?"
   ],
   "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
   "method_hudfx": "S596: HUD + effects scope (HUDFX_SCOPE_S596.md) - no new visual layer in fight4 until HUDFX1 mock-ups are picked",
@@ -5621,7 +5622,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-05 09:41 board_sync",
+  "updated": "2026-12-05 12:41 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5880,7 +5881,8 @@
    "KICKUI1": "Kickboxing page: your nine screen bugs (one combination rule and message, at the click)",
    "KICKBAL1": "Kickboxing balance from your review: the Teep, a real leg slide + a legs corner card, Rub the ribs, the press, the Head Kick",
    "MOVEPUNCH": "Match the reference video, step 2: the man hit moves before contact, punches use the whole body (then 3 camera mock-ups, then the knockout)",
-   "IRONREAD1": "Ironbound: work out how its scrambled data packs are read, then note its card rules"
+   "IRONREAD1": "Ironbound: its rules files are open now - read how it builds card synergies and set them beside our eight ideas",
+   "MOVEPUNCH1": "The man who gets hit, matched to real film: he moves before the punch lands, jab and right hand at film size, a real uppercut reaction (proof for your eye, nothing in the game yet)"
   },
   "working_now": [
    {
@@ -5903,16 +5905,23 @@
     "state": "waiting"
    },
    {
+    "title": "Lock the fight, the port: the clinch fix and the house fighter's breath go into the game (page + .exe)",
+    "who": "claude-console",
+    "started": "2026-12-05T11:20+02:00",
+    "run": "LOCK1AP",
+    "state": "LANDED - Claude collects"
+   },
+   {
     "title": "The beat screen, round 3: plain words for who did more damage, nothing cut, cards that hit each other",
     "who": "claude-console",
     "started": "2026-12-05T12:07+02:00",
     "run": "RESOLVE3"
    },
    {
-    "title": "Fighters that never stand still, part 1: four guard loops a man, on film for your eye (nothing goes into the game yet)",
+    "title": "The man who gets hit, matched to real film: he moves before the punch lands, jab and right hand at film size, a real uppercut reaction (proof for your eye, nothing in the game yet)",
     "who": "claude-console",
-    "started": "2026-12-05T12:14+02:00",
-    "run": "LIVEGUARD1"
+    "started": "2026-12-05T13:09+02:00",
+    "run": "MOVEPUNCH1"
    }
   ],
   "next": [
@@ -5921,12 +5930,6 @@
     "who": "Claude",
     "after": "",
     "title": "Merge the three clinch / tired-bot fixes (they passed), then cup round 2"
-   },
-   {
-    "id": "REFHIT1",
-    "who": "console worker",
-    "after": "",
-    "title": "Our hit, guard and punch pictures beside real boxing film: what to keep, re-pick or redo"
    },
    {
     "id": "KICKUI1",
@@ -5939,18 +5942,6 @@
     "who": "console worker",
     "after": "LOCK1AP_MERGE",
     "title": "Kickboxing balance from your review: the Teep, a real leg slide + a legs corner card, Rub the ribs, the press, the Head Kick"
-   },
-   {
-    "id": "MOVEPUNCH",
-    "who": "console worker",
-    "after": "LIVEGUARD1",
-    "title": "Match the reference video, step 2: the man hit moves before contact, punches use the whole body (then 3 camera mock-ups, then the knockout)"
-   },
-   {
-    "id": "IRONREAD1",
-    "who": "Claude (REA)",
-    "after": "",
-    "title": "Ironbound: work out how its scrambled data packs are read, then note its card rules"
    },
    {
     "id": "LOCK1",
@@ -6744,6 +6735,26 @@
    }
   },
   "done_recently": [
+   {
+    "title": "Ironbound read: how its synergies work (the crit is the hub; same kind of buff replaces, every bend is paid, everything expires), set beside our eight ideas + three new ones for later",
+    "who": "claude-console",
+    "when": "2026-12-05"
+   },
+   {
+    "title": "Real boxing film beside our hit pictures (22 clips): jab, right hand, rear uppercut and the knockout must be redone; rear hook and lead uppercut are fine; in every clip the man is already moving when the punch lands",
+    "who": "claude-console",
+    "when": "2026-12-05"
+   },
+   {
+    "title": "Guard loops, part 1: four loops a man from real idle takes (bounce, sway, shell, tired), clean on every frame; the film is with you (Q-S294-400)",
+    "who": "claude-console",
+    "when": "2026-12-05"
+   },
+   {
+    "title": "Ironbound unlocked: the key was in its program; all 37 rules files (classes, items, perks, its bot) now read as plain text",
+    "who": "Claude",
+    "when": "2026-12-05"
+   },
    {
     "title": "The three clinch / tired-bot fixes are ported to the page and the .exe rules and pass their bars again (clinch 35.6, thinking 56.0) - waiting to be merged",
     "who": "claude-console",

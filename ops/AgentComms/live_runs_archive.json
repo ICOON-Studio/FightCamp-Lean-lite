@@ -27259,6 +27259,51 @@
    "state": "done",
    "landed": "2026-12-05T12:12+02:00",
    "result": "DONE in 8 min (368e751b0): docs/SYNERGY1_SHORTLIST.md (8 ideas, 3 sets, loops and caps, probe plans, touched functions) + docs/synergy1/shortlist.png (opened: nothing cut). FOUND: cooldowns are OFF in the game today (TUNE cd 0 in both homes; COOLDOWN1 measured cd 1 inside every bar but the bot does not price a resting card) - the brief told the seats they were on. Board Q-S294-399 asks him."
+  },
+  {
+   "agent": "claude-console",
+   "title": "Fighters that never stand still, part 1: four guard loops a man, on film for your eye (nothing goes into the game yet)",
+   "status": "done",
+   "started": "2026-12-05T12:14+02:00",
+   "branch": "liveguard1",
+   "worktree": "E:/FightCamp/wt/walk2b",
+   "brief": "ops/research/TASK_LIVEGUARD1.md",
+   "eta": "2-4 hours",
+   "note": "LAUNCHED S600 12:14, terminal tab (Opus 5.5, auto): PHASE A only - 4 guard loops a man at 3 ranges, contact sheets, a before / after film, join numbers; NOTHING installed. Collect docs/LIVEGUARD1_RESULT.md in the worktree: OPEN the sheets (no back turned, no crossed legs), send the film to him (SendUserFile + review_add + a board question); phase B only on his word. Branch walk8 (failed, unmerged) left as it was.",
+   "id": "LIVEGUARD1",
+   "state": "done",
+   "landed": "2026-12-05T12:50+02:00",
+   "result": "DONE in 37 min (branch liveguard1 b1e4582bb, pushed, NOT merged; docs + tools only): 4 loops a man from on-rig takes (Mixamo Bouncing_Boxing_Idle; MoCap Online idle fidget v8 / hurt v1 / really tired v2), 0.8-1.4 s, drift <= 0.5 px, seams under a step, boots planted. Sheets opened by S600: nobody turns his back, no crossed legs. Honest size: gloves move 1.5-2x today against the trunk at ~200 px a man. Join test: today's runs would snap 9-26 px out of a loop -> phase B = every run re-rendered to start and end on a loop frame (270 runs + 24 loops, renderer change half a day + 6-7 h). Known: lead boots touch at Close, shell rear leg straightens. Film sent + review page + Q-S294-400."
+  },
+  {
+   "agent": "claude-console",
+   "title": "Our hit, guard and punch pictures beside real boxing film: what to keep, re-pick or redo",
+   "status": "done",
+   "started": "2026-12-05T12:50+02:00",
+   "branch": "refhit1",
+   "worktree": "E:/FightCamp/wt/defence4",
+   "brief": "ops/research/TASK_REFHIT1.md",
+   "eta": "2-4 hours",
+   "note": "LAUNCHED S600 12:50, terminal tab c21 (Opus 5.5, auto), read after launch: working. Real boxing film beside our frames (hit reactions first, then guard and whole-body punch), sheets + numbers + keep / re-pick / re-author per family; footage frames stay in ops/previews/s600_refhit1 (not git). Collect docs/REFHIT1_RESULT.md in the worktree: open the sheets, then brief MOVEPUNCH from its numbers.",
+   "id": "REFHIT1",
+   "state": "done",
+   "landed": "2026-12-05T13:09+02:00",
+   "result": "DONE in 19 min (bde56303e, cherry-picked to main 2b941fe4e: docs/REFHIT1_RESULT.md + tools/refhit_*.py; film frames in ops/previews/s600_refhit1, not git; videos deleted). 22 clips, 16 videos. Every family: the man hit is still before contact (film: always moving). Peak head travel in head widths, film v ours: jab 0.3-0.8 v 1.30; cross 0.5-1.0 v 2.01 (68 deg, curls and turns away); rear uppercut plays the cross take (1.94 down); lead hook 0.75 ok but gloves fly up; rear hook 0.69 and lead uppercut 0.58 KEEP; body thin; KO = a backward plank v knees first. S600 opened fam_cross.jpg and the chart: confirmed. Sent to him + review page. Feeds MOVEPUNCH1."
+  },
+  {
+   "agent": "claude-console",
+   "title": "Ironbound: its rules files are open now - read how it builds card synergies and set them beside our eight ideas",
+   "status": "done",
+   "started": "2026-12-05T12:52+02:00",
+   "branch": "ironread1",
+   "worktree": "E:/FightCamp/wt/kickfight2",
+   "brief": "ops/research/TASK_IRONREAD1.md",
+   "eta": "1-2 hours",
+   "note": "LAUNCHED S600 12:52, terminal tab c22 (Opus 5.5, auto), read after launch: working. Reading study of the unpacked rules files in E:/FightCamp/wt_tmp/ironbound_read/game (nothing of theirs into the repo). Collect docs/IRONREAD1_RESULT.md in the worktree: check the diff holds no copied text, open the half-page, merge the research docs, show him the page.",
+   "id": "IRONREAD1",
+   "state": "done",
+   "landed": "2026-12-05T13:09+02:00",
+   "result": "DONE in 7 min (99881ca6d, cherry-picked to main fa77c44b3): ops/research/IRONREAD1_IRONBOUND_SYNERGIES.md (14 levers, the Berserker end to end: 32 damage from 5 cards in the right order v 25, their bot, A-H beside theirs, 3 new LATER ideas), CARDREF1 section 5 + table fixed by S600, docs/synergy1/ironbound.png opened (nothing cut) and sent to him. No shortlist verdict changes; caps to add to A, B, D; our house bot must price a sure crit and a resting card before A or C can be measured."
   }
  ],
  "KNOWBUILD1": {

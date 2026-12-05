@@ -41,28 +41,31 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   ops/research/TASK_PROGRESS5.md (briefed). The scale-up build waits for PROGRESS5 + two critics at 7.
 - Earlier METHOD lines still in force: the section at the bottom.
 
-## HIS LAST MESSAGE (S600 12:30) - RECORDED, BRIEFED, NOT BUILT
-- FIGHT ANIMATION LEVEL (METHOD, quote it): on the four gaps to his reference video (guard never still, the hit man moves before
-  contact, whole-body punches, low close camera) "fix all those to match their level you have footage to compare and reference
-  now"; on the twisted hit pictures "i thought we bought animations to cover these...try to find real footqage from
-  youtube,pinterest or whaver source (check research too for footage) and compare your animations with the videos". PROGRAM:
-  LIVEGUARD1 (phase A running; phase B on his eye) -> REFHIT1 (ops/research/TASK_REFHIT1.md, BRIEFED, launch on the next free
-  seat: real film beside our frames, keep / re-pick / re-author per family) -> MOVEPUNCH (brief it from REFHIT1's numbers) -> 3
-  camera mock-ups for his eye -> KO crumple. Poses / contact sheets to his eye before anything is installed. Fact for him: the
-  bought Animo hit takes ARE what the game shows again since the rollback; the twisted batch was those takes reworked by us.
-- HIS KICKBOXING REVIEW (his Claude Doc, saved ops/research/KICKREVIEW_S600.md): 9 screen bugs -> ops/research/TASK_KICKUI1.md
-  (BRIEFED; launch after RESOLVE3 merges: one fight-screen worker); balance (Teep overtuned, leg bar has no middle + no legs
-  corner card, Rub the ribs, the press, Head Kick a trap) -> KICKBAL1, TO BRIEF after LOCK1AP merges (probe first, grid search);
-  kick art + kickboxing house fighters queued. His three first: one combination rule and message at the click; nerf the Teep
-  or a missed one costs the lead; a real leg slide + a legs corner card.
-- IRONBOUND: "the game is installed on e ? what is the problem ?" It is (E:/SteamLibrary/steamapps/common/Ironbound); its six
-  data/*.pak are SCRAMBLED (entropy 8.0, shared header bytes c3 78 25 4d 0c 78 at 2-7) and an earlier session stopped there. His
-  REA rule says do it: IRONREAD1 = static read of ironbound.exe with the rea tools (how it opens a pak: key / stream), read-only,
-  no hooking, nothing copied; then card rules into ops/research/CARDREF1_REFERENCE_GAMES.md section 5. NOT STARTED.
+## HIS 12:30 MESSAGE (S600) AND WHAT CAME OF IT
+- FIGHT ANIMATION LEVEL (METHOD, quote it): on the four gaps to his reference video "fix all those to match their level you have
+  footage to compare and reference now"; on the twisted hit pictures "try to find real footqage from youtube,pinterest or whaver
+  source (check research too for footage) and compare your animations with the videos". EVERY ANIMATION TASK IS MEASURED AGAINST
+  REAL FILM (docs/REFHIT1_RESULT.md, tools/refhit_*.py; sheets in ops/previews/s600_refhit1, never in git). REFHIT1 DONE (22
+  clips): in every clip the man hit is already moving before contact, ours is still; head travel film v ours: jab 0.3-0.8 v 1.30
+  head widths, cross 0.5-1.0 v 2.01 (ours curls 68 deg and turns away - seen by S600 on fam_cross.jpg, sent to him), rear uppercut
+  plays the cross take; rear hook + lead uppercut KEEP; KO = a plank v knees first. So the SHIPPED 4 Dec pictures are wrong too,
+  not only the rolled-back batch. PROGRAM: LIVEGUARD1 (phase A done, Q-400) -> MOVEPUNCH1 (LAUNCHED 13:09, tab c23, worktree
+  E:/FightCamp/wt/walk2b, branch movepunch1, ops/research/TASK_MOVEPUNCH1.md: phase A = lead-in + six reactions at film size,
+  proof only) -> ONE re-render for both phase Bs on his word -> hooks with the whole body -> 3 camera mock-ups -> KO crumple.
+- HIS KICKBOXING REVIEW (saved ops/research/KICKREVIEW_S600.md): 9 screen bugs -> ops/research/TASK_KICKUI1.md (launch when
+  RESOLVE3 merges: one fight-screen worker); balance -> ops/research/TASK_KICKBAL1.md (launch when LOCK1AP is merged; JS probe,
+  fixed-plan search first). His three first: one combination rule and message at the click; nerf the Teep or a missed one costs
+  the lead; a real leg slide + a legs corner card. Kick art + kickboxing house fighters queued.
+- IRONBOUND: "the game is installed on e ? what is the problem ?" DONE: packs unscrambled statically (memory:
+  reference_ironbound_packs_readable_s600), study merged (ops/research/IRONREAD1_IRONBOUND_SYNERGIES.md, docs/synergy1/
+  ironbound.png sent to him): the crit is their hub; caps = same kind replaces, every bend is paid, everything expires; their bot
+  has our blind spot. No shortlist verdict changes; caps to add to A, B, D when the first set is built.
 - SYNERGY PAGE: "i dont htink i said that for the card game , maybe it was meant for other version" (the label "your ask:
-  shorter cooldown"): label removed, png re-rendered; the Jab Clock is NOT his ask. Q-S294-399 stands as posted.
+  shorter cooldown"): removed; the Jab Clock is NOT his ask. Q-S294-399 stands as posted.
 
 ## WAITING ON HIM
+- Q-S294-400 "New guard loops (12 s film, today beside new): alive enough to re-render every punch onto them, about a day?"
+  (Yes, re-render / More movement first / Closer camera first). My read: clean, modest at this camera size.
 - Q-S294-393 "Overhand round 3, poses only: the elbow out and over - right shape?" (docs/overhand3/overhand3_poses.png,
   docs/OVERHAND3_RESULT.md). "Right shape" -> start the hidden Cascadeur only if the take must change; else render the 20 runs with
   `oh=E:/FightCamp/wt_tmp/OVERHAND3/baked` (tools/pics2d_anim_overhand.gd; the worktree E:/FightCamp/wt/overhand2 is imported),
@@ -72,7 +75,6 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
 - Q-S294-397 "New walk beside the old one (13 s film, side camera). Is the new one better?" (Yes, keep it / No, old one back /
   Both still wrong). "No" = revert 039e20f9c's FreeKeys take names to st_*_d / st_wait_d and stop WALK8; "Both" = his marks first.
 - Q-S294-394 (boots films) is STALE: its pictures were rolled back (HITBACK1). Never re-ask it.
-- Q-S294-395 ANSWERED "OK" (holo on every card): CARDFACE6's build (step 4 of ops/research/TASK_CARDFACE6.md) is cleared; next free fight-screen seat.
 - VOICE2 money call (Google credits). He said "i dont need the exe now": no export unless he asks. No public site push without his
   word.
 
@@ -144,10 +146,10 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   LIVEGUARD1 (3-4 guard loops a man, every run starts and ends inside a loop, reactions end in motion) -> both men move at the punch
   (defender's take starts 3-5 frames before contact, whole-body punch takes) -> 3 camera mock-ups for HIS eye (lower, closer) -> the
   KO crumple. A drifting camera and free movement need the continuous 3D fight HE parked: his call, never listed as pending.
-  LIVEGUARD1: LAUNCHED 12:14, S600 terminal tab (worktree E:/FightCamp/wt/walk2b reused, branch liveguard1): PHASE A of
-  ops/research/TASK_LIVEGUARD1.md - 4 guard loops a man, contact sheets, before / after film, join numbers, NOTHING installed.
-  Collect docs/LIVEGUARD1_RESULT.md there: OPEN every sheet, then the film to him (SendUserFile + review_add + a board question).
-  Phase B (re-render the runs onto the loops) only on his word.
+  LIVEGUARD1 LANDED 12:50 (branch liveguard1 b1e4582bb, NOT merged, docs + tools; docs/LIVEGUARD1_RESULT.md): bounce / sway /
+  shell / tired from on-rig takes, clean on every frame (sheets opened), gloves move 1.5-2x today at ~200 px a man. Film sent,
+  **Q-S294-400 OPEN** (re-render / more movement / closer camera first). PHASE B only on his word: every run starts and ends on a
+  loop frame (270 runs + 24 loops; renderer from_loop / to_loop half a day, then 6-7 h); gates: boots apart at Close, join <= a step.
 - THE PLAIN LINK (his, 5 Dec: "http://127.0.0.1:8797/fight4.html shouldnt this have the kicks ?"): fight4.html is the boxing bout;
   kicks are fight4.html?deck=kickboxing. Told him; a switch on the page is not built (his call was not asked twice).
 - PROGRESS4: LANDED and collected (522377b6d; see the PROGRESSION line above) -> PROGRESS5 briefed.

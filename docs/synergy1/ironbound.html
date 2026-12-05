@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Ironbound - how its synergies work (IRONREAD1, S600)</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#14161b;color:#eef0f4;font-family:"Segoe UI",Arial,sans-serif}
+header{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;border-bottom:2px solid #262b35}
+h1{font-size:34px;font-weight:800;letter-spacing:.5px}
+.hr{display:flex;gap:14px;font-size:19px;color:#aab2c2}
+.hr span{background:#1f232b;border:1px solid #333a47;border-radius:8px;padding:6px 14px}
+.hr .ok{color:#5ccf7e}
+.row{display:flex;gap:22px;padding:16px 36px 0}
+.col{display:flex;flex-direction:column;gap:12px}
+.lab{font-size:22px;font-weight:800;letter-spacing:3px;padding:2px 0 0 4px;color:#9aa3b5}
+.lab small{font-size:17px;font-weight:600;letter-spacing:0;color:#8f98aa;margin-left:12px}
+.card{background:#1f232b;border:2px solid #333a47;border-radius:14px;padding:14px 18px}
+.g .card{border-color:#3f8f58}.y .card{border-color:#8a6d2c}
+.nm{font-size:25px;font-weight:800;margin-bottom:6px}
+.ln{font-size:19px;line-height:1.35;color:#dfe3ea}
+.ln b{color:#fff}
+.num{display:inline-block;background:#333a47;border-radius:6px;padding:0 8px;margin-right:6px;font-weight:800;color:#e9d27a}
+.loop{display:flex;gap:10px;flex-wrap:wrap}
+.loop div{background:#14161b;border:1px solid #333a47;border-radius:10px;padding:8px 12px;font-size:19px}
+.loop div b{display:block;font-size:26px;color:#e9d27a}
+table{border-collapse:collapse;width:100%;font-size:18px}
+td{padding:6px 8px;border-top:1px solid #2b313c;vertical-align:top;line-height:1.3}
+td:first-child{font-weight:800;width:70px;color:#5ccf7e}
+.new td:first-child{color:#e9b44c}
+.ar{font-size:30px;font-weight:800;color:#5ccf7e}
+.foot{position:absolute;left:36px;bottom:16px;font-size:16px;color:#8f98aa}
+</style></head><body>
+<header><h1>Ironbound - how its card synergies work</h1><div class="hr"><span>read from its own rules files</span><span>our words, nothing copied</span><span class="ok">it is deep: 180 item lines hang on the crit</span></div></header>
+<div class="row">
+ <div class="col" style="width:600px">
+  <div class="lab">THEIR FIGHT<small>alternate turns</small></div>
+  <div class="card"><div class="loop">
+   <div><b>200</b>health each</div><div><b>1 &rarr; 10</b>action points, +1 a turn</div><div><b>30</b>cards, fixed deck</div><div><b>1</b>draw a turn, hand 7</div><div><b>40</b>turns, then health</div>
+  </div>
+  <div class="ln" style="margin-top:12px">Cards are <b>one-shot set-ups</b>. The punches are the <b>weapons</b>: each usable once a turn. Their "cooldown" is that one turn - and every way to swing again is <b>paid</b> (a card, action points).</div></div>
+  <div class="card"><div class="nm">The Berserker's big turn</div>
+   <div class="ln"><span class="num">4</span>sword<br><span class="num">+2</span>two cheap cards, this turn<br><span class="num">+7</span>loaded next swing<br><span class="num">x2</span>the doubler, played LAST<br><span class="num">= 26</span>one swing, + 6 on the axe = <b>32</b></div>
+   <div class="ln" style="margin-top:8px;color:#aab2c2">Same cards, doubler first: 25. It only fits at 10 points and under 30% health - built to be dangerous when losing.</div></div>
+ </div>
+ <div class="col g" style="width:560px">
+  <div class="lab" style="color:#5ccf7e">HOW THEY CAP IT<small>what stops a loop</small></div>
+  <div class="card"><div class="nm">Same kind replaces</div><div class="ln">Two "load the next swing" cards of one kind never add up. Different kinds stack - so the <b>order</b> matters.</div></div>
+  <div class="card"><div class="nm">Every bend is paid</div><div class="ln">Swing again, draw, cost 0: always a card or action points, and once a turn.</div></div>
+  <div class="card"><div class="nm">Everything expires</div><div class="ln">On the next swing, at the turn's end, or after 1-3 turns. Meters reset when used.</div></div>
+  <div class="card"><div class="nm">Their bot's blind spot = ours</div><div class="ln">It tries every order in its own turn; a set-up carried to the next turn is worth <b>a tenth</b>, a sure crit almost nothing.</div></div>
+ </div>
+ <div class="col" style="width:640px">
+  <div class="lab" style="color:#e9b44c">WHAT WE TAKE<small>nothing built</small></div>
+  <div class="card"><table>
+   <tr><td>A</td><td>The Opening keeps its earned marks; adds their caps: marks fade, a second cash-in replaces</td></tr>
+   <tr><td>B</td><td>Make Him Pay: the hand you did not throw defends better (their parry rule)</td></tr>
+   <tr><td>C</td><td>The Jab Clock: their bends are paid - Force It fits, a free cut does not. Stays parked.</td></tr>
+   <tr><td>D</td><td>Flow: the last punch reads what landed before it - the order changes the number</td></tr>
+  </table></div>
+  <div class="card y"><div class="nm" style="color:#e9b44c">Three new ideas, for later</div><table>
+   <tr class="new"><td>I</td><td><b>What the clean shot does</b> - a hook's crit opens his guard, a jab's snaps his head back</td></tr>
+   <tr class="new"><td>II</td><td><b>Hurt and dangerous</b> - under 30% your heavies are cheaper and sharper</td></tr>
+   <tr class="new"><td>III</td><td><b>One big shot or volume</b> - load the next punch, or a little on every punch</td></tr>
+  </table></div>
+ </div>
+</div>
+<div class="foot">IRONREAD1 (S600) - full study: ops/research/IRONREAD1_IRONBOUND_SYNERGIES.md - depth and balance only, nothing played</div>
+</body></html>

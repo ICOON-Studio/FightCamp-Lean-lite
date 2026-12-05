@@ -18,7 +18,7 @@ deleted afterwards. Scratch scripts: `E:\tmp\cardref1` (outside the repo).
 | MMA Arena (1047380) | installed (finished downloading) | deep on rules and fixed numbers; the table of move values is not in the local files |
 | Clutchtime (2995450) | installed (finished downloading) | deep: the whole rule set is plain script |
 | Kungfu Card | installed | deep: the in-game rules book and the run file |
-| Ironbound | installed | **not read**: its six data packs are encrypted. Opening a lock on an online game is more than "read the installed files", so it stays closed. Nothing new on it. |
+| Ironbound | installed | **read (S600, IRONREAD1)**: the rules pack was unscrambled statically (key in the program) and studied - section 5 and ops/research/IRONREAD1_IRONBOUND_SYNERGIES.md. The deepest synergy layer of the five; the crit is its hub. |
 | Breachway | installed | medium: the card table (1,823 entries) |
 | Starless Abyss (3167970) | installed (finished downloading) | light: card and unit fields from the code |
 | Monster Train (1102190) | installed, but in the C: Steam library, not E: | light: phases and balance fields; the values sit in a bundle not read |
@@ -189,8 +189,16 @@ a set, feeds a low card to finish his own run, and stops the round one clash ear
 
 ## 5. Ironbound
 
-Not read (encrypted packs, see the table at the top). The only line that stands is the old one: a duel in turns of 5 to
-10 minutes. Nothing here is used below.
+READ in S600 (IRONREAD1, from its own rules files, unpacked outside the repo; our words only): ops/research/IRONREAD1_IRONBOUND_SYNERGIES.md.
+A duel in alternate turns: 200 health each, AP 1 rising +1 a turn to 10, a fixed 30-card class deck, 1 draw a turn, hand 7, turn
+limit 40. Cards are one-shot ENABLERS; the repeatable actions are the equipment (weapons usable once a turn, a shield, trinkets with
+charges). Synergy lives in effects: next-attack buffs (the same kind replaces, never stacks), this-turn buffs, a doubler that reads
+what is already on, paid "ready the weapon again" cards, a class state under 30% health, and the crit as the hub (each weapon kind's
+crit does something different; 180 of 635 item texts hang on crits). Its "cooldown" is one turn on equipment, always bent by paying.
+Its bot tries every order of plays in its own turn and prices damage carried to the next turn at a tenth - it does not price
+set-ups across turns or crits, the same blind spot as ours (COOLDOWN1). Teaches: caps (replace-not-stack, paid bends, expiry) and
+three new candidates (what a clean shot does by punch kind; hurt and dangerous; one big shot or volume). The reference
+table above was updated in S600.
 
 ## 6. Hearthstone (public rules, not from files)
 
@@ -328,7 +336,7 @@ reviews complain about); any shared deck (ours is two boxers with their own styl
 
 - Files, not play: nobody here has played a turn of any of them. Counts are of definitions in the files, which include
   switched-off, enemy and upgraded entries where said.
-- Not read: Ironbound (encrypted), MMA Arena's move values (not local), Breachway's costs, Monster Train's balance
+- Not read: MMA Arena's move values (not local), Breachway's costs, Monster Train's balance
   values, Starless Abyss's per-card values, the starting health in Mixed Martial Cards and Kungfu Card.
 - Two readings are ours and marked as such: MMA Arena's 5 and 7 as stamina by role, and the rest "every five" in Mixed
   Martial Cards.

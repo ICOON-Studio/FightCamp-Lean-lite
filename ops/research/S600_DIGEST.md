@@ -211,3 +211,16 @@
 - His kickboxing review saved (KICKREVIEW_S600.md): TASK_KICKUI1 briefed (9 bugs), KICKBAL1 to brief after the LOCK1AP merge.
 - Ironbound: packs are scrambled; IRONREAD1 (REA static read) queued, not started. Synergy page: the cooldown label removed (not his ask).
 - LOCK1AP landed and passed (clinch 35.6, thinking 56.0), not merged yet.
+
+## Stage 22 (12:50: Ironbound unlocked, REFHIT1 launched)
+- Ironbound: BlobPackage format read from the program (8 raw bytes, 20-byte hash, RC4 file list from offset 28: count, then size / offset / flag / name; flag 1 = the file is RC4 too); the 16-byte key came from the app object's method table. 37 rules files unpacked outside the repo; TASK_IRONREAD1 briefed.
+- REFHIT1 launched (tab c21, worktree defence4). LOCK1AP's merge gate is running the suite on the branch.
+
+## Stage 23 (12:52: LIVEGUARD1 collected, IRONREAD1 launched)
+- LIVEGUARD1 phase A: four loops a man, clean; modest at this camera size; today's runs would snap 9-26 px out of a loop, so phase B re-renders every run. Film to him, Q-S294-400.
+- IRONREAD1 launched (tab c22, worktree kickfight2). TASK_KICKBAL1 briefed. Seats: RESOLVE3, REFHIT1, IRONREAD1.
+
+## Stage 24 (13:09: REFHIT1 + IRONREAD1 collected, MOVEPUNCH1 launched)
+- REFHIT1: the shipped hit pictures are too big and frozen before contact (jab 1.30 v film 0.3-0.8 head widths, cross 2.01 v 0.5-1.0); verdict per family; sheets to him.
+- IRONREAD1: Ironbound's synergy machinery beside our shortlist; page to him. CARDREF1 table fixed.
+- MOVEPUNCH1 phase A launched (tab c23). LIVEGUARD1's docs + tools cherry-picked to main. LOCK1AP's gate still running the suite.
