@@ -1,0 +1,39 @@
+RTMIX1 trial - population: Silk v Iron (different numbers, stance, favourites); one printed bout a bot kind
+   {"t":1.55,"type":"windup","who":0,"id":"overhand","dur":1.47,"k":1}
+   {"t":1.55,"type":"windup","who":1,"id":"overhand","dur":1.6,"k":1}
+   {"t":2.05,"type":"feint","who":1,"fooled":false}
+   {"t":2.65,"type":"evade","who":1}
+   {"t":3.05,"type":"evaded","who":1,"id":"overhand"}
+   {"t":3.1,"type":"windup","who":1,"id":"overhand","dur":1.6,"k":1}
+   {"t":4.3,"type":"evade","who":0}
+   {"t":4.75,"type":"short","who":1,"id":"overhand"}
+   {"t":4.8,"type":"windup","who":0,"id":"hook","dur":1.2,"k":1}
+   {"t":6,"type":"blocked","who":1,"id":"hook","dmg":8.2,"spent":2,"late":false,"k":1}
+   {"t":6.05,"type":"windup","who":0,"id":"bhook","dur":0.72,"k":2}
+   {"t":6.05,"type":"windup","who":1,"id":"upper","dur":1.4,"k":1}
+   {"t":6.6,"type":"feint","who":1,"fooled":false}
+   {"t":6.8,"type":"clean","who":0,"id":"bhook","dmg":8.4,"spent":0,"cut":false,"h":"body","k":2}
+   {"t":6.85,"type":"windup","who":0,"id":"hook","dur":0.72,"k":3}
+   {"t":7.6,"type":"clean","who":0,"id":"hook","dmg":11,"spent":1,"cut":false,"h":"head","k":3}
+   {"t":7.65,"type":"windup","who":1,"id":"hook","dur":1.3,"k":1}
+   {"t":8.95,"type":"blocked","who":0,"id":"hook","dmg":6.2,"spent":1,"late":false,"k":1}
+   {"t":9,"type":"windup","who":1,"id":"bcross","dur":0.76,"k":2}
+   {"t":9.8,"type":"clean","who":1,"id":"bcross","dmg":6.5,"spent":0,"cut":false,"h":"body","k":2}
+   {"t":9.85,"type":"windup","who":0,"id":"bhook","dur":1.38,"k":1}
+   {"t":11.2,"type":"evade","who":1}
+   {"t":11.25,"type":"short","who":0,"id":"bhook"}
+   {"t":13.1,"type":"windup","who":0,"id":"cross","dur":1.16,"k":1}
+   {"t":14.3,"type":"blocked","who":1,"id":"cross","dmg":6.1,"spent":1,"late":true,"k":1}
+   {"t":14.35,"type":"windup","who":1,"id":"bcross","dur":1.26,"k":1}
+   {"t":15.65,"type":"clean","who":1,"id":"bcross","dmg":11.2,"spent":2,"cut":false,"h":"body","k":1}
+   {"t":18.15,"type":"windup","who":0,"id":"bcross","dur":1.16,"k":1}
+   {"t":18.2,"type":"windup","who":1,"id":"cross","dur":1.26,"k":1}
+   {"t":18.65,"type":"feint","who":1,"fooled":false}
+reader (Silk) v reader (Iron): points, winner Silk, card 29-26, t=236s, casts 48/54 clean 11/6 blocked 39/30 evaded 1/4 kd 1/1 head 9/27 top 70/71
+handsoff (Silk) v reader (Iron): points, winner Iron, card 25-30, t=236s, casts 47/54 clean 0/19 blocked 28/44 evaded 0/1 kd 2/0 head 50/12 top 70/96
+turtle (Silk) v reader (Iron): points, winner Iron, card 25-30, t=236s, casts 2/63 clean 0/2 blocked 56/2 evaded 0/0 kd 2/0 head 28/97 top 70/96
+evade (Silk) v reader (Iron): points, winner Iron, card 28-29, t=228s, casts 43/55 clean 12/13 blocked 15/18 evaded 20/9 kd 0/0 head 74/79 top 88/87
+spam (Silk) v reader (Iron): stopped, winner Iron, card 17-20, t=192s, casts 52/42 clean 2/24 blocked 15/35 evaded 0/2 kd 3/0 head 3/97 top 71/100
+stance (Silk) v reader (Iron): points, winner Iron, card 27-30, t=228s, casts 45/36 clean 0/12 blocked 18/43 evaded 0/1 kd 0/0 head 11/18 top 91/94
+feinter (Silk) v reader (Iron): a split card, winner Iron, card 28-28, t=232s, casts 58/60 clean 12/7 blocked 37/15 evaded 1/4 kd 1/0 head 32/50 top 70/79
+RTMIX1 TRIAL DONE

@@ -1,0 +1,23 @@
+SET5 tune=card.by!:dmg,block.off:0.6,block.offLate:0.45,block.wrong:0 bot=- page=- n=360
+  {"row":"guess 50% right v never guesses","n":360,"win":79.2,"stopped":37.5,"len":233,"clinches":0,"kdPerStop":4.47,"draws":0,"tens":0,"cells":{"Silk v Iron":48.3,"Silk v Ghost":53.3,"Iron v Silk":98.3,"Iron v Ghost":88.3,"Ghost v Silk":91.7,"Ghost v Iron":95}}
+SET5 FAIL guess 50% right v never guesses: 79.2 (bar 46-54)
+  {"row":"guess 90% right v never guesses","n":360,"win":93.3,"stopped":18.9,"len":236,"clinches":0,"kdPerStop":4.18,"draws":0,"tens":0,"cells":{"Silk v Iron":90,"Silk v Ghost":86.7,"Iron v Silk":100,"Iron v Ghost":93.3,"Ghost v Silk":91.7,"Ghost v Iron":98.3}}
+SET5 FAIL guess 90% right v never guesses: 93.3 (bar 0-80)
+  {"row":"CONTROL situation reader v never guesses with NO habits","n":360,"win":71.7,"stopped":29.2,"len":235,"clinches":0,"kdPerStop":4.4,"draws":0,"tens":0,"cells":{"Silk v Iron":35,"Silk v Ghost":55,"Iron v Silk":90,"Iron v Ghost":85,"Ghost v Silk":78.3,"Ghost v Iron":86.7}}
+SET5 FAIL CONTROL situation reader v never guesses with NO habits: 71.7 (bar 48-54)
+  {"row":"guess 70% right v never guesses","n":360,"win":87.2,"stopped":25.6,"len":236,"clinches":0,"kdPerStop":4.39,"draws":0,"tens":0,"cells":{"Silk v Iron":75,"Silk v Ghost":71.7,"Iron v Silk":98.3,"Iron v Ghost":86.7,"Ghost v Silk":96.7,"Ghost v Iron":95}}
+SET5 FAIL guess 70% right v never guesses: 87.2 (bar 60-65)
+  {"row":"situation reader v never guesses (his habits ON)","n":360,"win":77.8,"stopped":27.2,"len":236,"clinches":0,"kdPerStop":4.3,"draws":0,"tens":0,"cells":{"Silk v Iron":66.7,"Silk v Ghost":63.3,"Iron v Silk":88.3,"Iron v Ghost":80,"Ghost v Silk":91.7,"Ghost v Iron":76.7}}
+SET5 PASS situation reader v never guesses (his habits ON): 77.8 (bar 60-100)
+  {"row":"reader v reader (habits as set)","n":360,"win":48.6,"stopped":19.7,"len":238,"clinches":0,"kdPerStop":4.82,"draws":0,"tens":0,"cells":{"Silk v Iron":21.7,"Silk v Ghost":61.7,"Iron v Silk":70,"Iron v Ghost":60,"Ghost v Silk":45,"Ghost v Iron":33.3}}
+SET5 PASS reader v reader (habits as set): 48.6 (bar 42-58)
+SET5 PASS reader v reader (habits as set) stopped: 19.7 (bar 8-25)
+SET5 FAIL reader v reader (habits as set) kdPerStop: 4.82 (bar 2-3.5)
+SET5 PASS reader v reader (habits as set) draws: 0 (bar 0-12)
+SET5 PASS reader v reader (habits as set) tens: 0 (bar 0-35)
+SET5 PASS fighter Silk, reader v reader: 42.1 (bar 42-58)
+SET5 FAIL fighter Iron, reader v reader: 68.8 (bar 42-58)
+SET5 FAIL fighter Ghost, reader v reader: 39.1 (bar 42-58)
+SET5 FAIL Silk v Iron, reader v reader: 25.9 (bar 38-62)
+RTMIX5 SET fails=8 [guess 50% right v never guesses 79.2; guess 90% right v never guesses 93.3; CONTROL situation reader v never guesses with NO habits 71.7; guess 70% right v never guesses 87.2; reader v reader (habits as set) kdPerStop 4.82; fighter Iron, reader v reader 68.8; fighter Ghost, reader v reader 39.1; Silk v Iron, reader v reader 25.9]
+RTMIX5 SET DONE

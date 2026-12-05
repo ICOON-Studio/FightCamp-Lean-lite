@@ -1,0 +1,65 @@
+SET5 tune=card.margin!:1.5,card.level!:draw bot=- page=- n=360
+  {"row":"reader v page (info)","n":360,"win":40.1,"stopped":23.9,"len":236,"clinches":0.8,"kdPerStop":4.74,"draws":16.4,"tens":11.6,"cells":{"Silk v Iron":58.3,"Silk v Ghost":22.5,"Iron v Silk":36.7,"Iron v Ghost":25.8,"Ghost v Silk":54.2,"Ghost v Iron":43.3}}
+  {"row":"clinch on every seen heavy (13+) punch v page","n":360,"win":40.6,"stopped":76.1,"len":222,"clinches":3,"kdPerStop":4.34,"draws":3.3,"tens":9,"cells":{"Silk v Iron":15,"Silk v Ghost":7.5,"Iron v Silk":69.2,"Iron v Ghost":18.3,"Ghost v Silk":76.7,"Ghost v Iron":56.7}}
+SET5 FAIL clinch on every seen heavy (13+) punch v page: 40.6 (bar 45-56)
+  {"row":"situation reader v never guesses (his habits ON)","n":360,"win":50.6,"stopped":38.9,"len":232,"clinches":0,"kdPerStop":4.18,"draws":13.3,"tens":11.6,"cells":{"Silk v Iron":35,"Silk v Ghost":20,"Iron v Silk":29.2,"Iron v Ghost":58.3,"Ghost v Silk":80,"Ghost v Iron":80.8}}
+SET5 FAIL situation reader v never guesses (his habits ON): 50.6 (bar 60-100)
+  {"row":"Silk habits ON v plain reader","n":360,"win":51.1,"stopped":2.8,"len":238,"clinches":0,"kdPerStop":4,"draws":18.3,"tens":19.7,"cells":{"Silk v Iron":54.2,"Silk v Ghost":48.1}}
+  {"row":"Ghost habits ON v plain reader","n":360,"win":51.1,"stopped":16.9,"len":238,"clinches":0,"kdPerStop":4.39,"draws":17.2,"tens":19.2,"cells":{"Ghost v Silk":53.9,"Ghost v Iron":48.3}}
+  {"row":"forced Press v page (printed: waits for the range rule)","n":360,"win":72.6,"stopped":6.9,"len":237,"clinches":2,"kdPerStop":3.32,"draws":9.7,"tens":13,"cells":{"Silk v Iron":86.7,"Silk v Ghost":52.5,"Iron v Silk":81.7,"Iron v Ghost":20.8,"Ghost v Silk":95.8,"Ghost v Iron":98.3}}
+  {"row":"guess 50% right v never guesses","n":360,"win":46.1,"stopped":50.6,"len":227,"clinches":0,"kdPerStop":4.32,"draws":0.6,"tens":1.6,"cells":{"Silk v Iron":2.5,"Silk v Ghost":1.7,"Iron v Silk":29.2,"Iron v Ghost":70,"Ghost v Silk":81.7,"Ghost v Iron":91.7}}
+SET5 PASS guess 50% right v never guesses: 46.1 (bar 46-54)
+  {"row":"CONTROL situation reader v never guesses with NO habits","n":360,"win":46.1,"stopped":38.9,"len":232,"clinches":0,"kdPerStop":4.24,"draws":10,"tens":12.4,"cells":{"Silk v Iron":20,"Silk v Ghost":15.8,"Iron v Silk":20.8,"Iron v Ghost":65,"Ghost v Silk":72.5,"Ghost v Iron":82.5}}
+SET5 FAIL CONTROL situation reader v never guesses with NO habits: 46.1 (bar 48-54)
+  {"row":"Silk habits OFF v plain reader","n":360,"win":55.3,"stopped":1.1,"len":238,"clinches":0,"kdPerStop":3.75,"draws":20,"tens":19.4,"cells":{"Silk v Iron":57.5,"Silk v Ghost":53.1}}
+  {"row":"Ghost habits OFF v plain reader","n":360,"win":51.7,"stopped":16.7,"len":238,"clinches":0,"kdPerStop":4.55,"draws":13.9,"tens":21.8,"cells":{"Ghost v Silk":48.6,"Ghost v Iron":54.7}}
+  {"row":"forced Hold v page (printed)","n":360,"win":62.4,"stopped":48.6,"len":228,"clinches":1.8,"kdPerStop":4.15,"draws":4.7,"tens":11.9,"cells":{"Silk v Iron":63.3,"Silk v Ghost":30,"Iron v Silk":81.7,"Iron v Ghost":8.3,"Ghost v Silk":100,"Ghost v Iron":90.8}}
+  {"row":"guess 70% right v never guesses","n":360,"win":49.3,"stopped":38.6,"len":232,"clinches":0,"kdPerStop":4,"draws":8.6,"tens":9.9,"cells":{"Silk v Iron":19.2,"Silk v Ghost":16.7,"Iron v Silk":35.8,"Iron v Ghost":62.5,"Ghost v Silk":69.2,"Ghost v Iron":92.5}}
+SET5 FAIL guess 70% right v never guesses: 49.3 (bar 60-65)
+  {"row":"reader v reader (habits as set)","n":360,"win":54.2,"stopped":9.4,"len":238,"clinches":0,"kdPerStop":4.56,"draws":17.2,"tens":19.9,"cells":{"Silk v Iron":58.3,"Silk v Ghost":55.8,"Iron v Silk":42.5,"Iron v Ghost":60,"Ghost v Silk":50.8,"Ghost v Iron":57.5}}
+SET5 PASS reader v reader (habits as set): 54.2 (bar 42-58)
+SET5 PASS reader v reader (habits as set) stopped: 9.4 (bar 8-25)
+SET5 FAIL reader v reader (habits as set) kdPerStop: 4.56 (bar 2-3.5)
+SET5 FAIL reader v reader (habits as set) draws: 17.2 (bar 0-12)
+SET5 PASS reader v reader (habits as set) tens: 19.9 (bar 0-35)
+  {"row":"Iron habits ON v plain reader","n":360,"win":39.7,"stopped":15.3,"len":237,"clinches":0,"kdPerStop":4.65,"draws":16.1,"tens":18.9,"cells":{"Iron v Silk":31.9,"Iron v Ghost":47.5}}
+  {"row":"forced Box v page (printed)","n":360,"win":31.5,"stopped":86.1,"len":209,"clinches":0.6,"kdPerStop":4.26,"draws":1.4,"tens":9.1,"cells":{"Silk v Iron":4.2,"Silk v Ghost":0,"Iron v Silk":66.7,"Iron v Ghost":10,"Ghost v Silk":76.7,"Ghost v Iron":31.7}}
+  {"row":"guess 90% right v never guesses","n":360,"win":86.9,"stopped":29.4,"len":232,"clinches":0,"kdPerStop":3.56,"draws":9.4,"tens":19,"cells":{"Silk v Iron":98.3,"Silk v Ghost":68.3,"Iron v Silk":87.5,"Iron v Ghost":74.2,"Ghost v Silk":93.3,"Ghost v Iron":100}}
+SET5 FAIL guess 90% right v never guesses: 86.9 (bar 0-80)
+  {"row":"reader v reader, habits ON","n":360,"win":45.7,"stopped":10.8,"len":238,"clinches":0,"kdPerStop":4.62,"draws":19.2,"tens":18.3,"cells":{"Silk v Iron":64.2,"Silk v Ghost":39.2,"Iron v Silk":35.8,"Iron v Ghost":42.5,"Ghost v Silk":46.7,"Ghost v Iron":45.8}}
+SET5 PASS reader v reader, habits ON: 45.7 (bar 42-58)
+  {"row":"Iron habits OFF v plain reader","n":360,"win":49,"stopped":17.2,"len":238,"clinches":0,"kdPerStop":4.6,"draws":15.8,"tens":18.3,"cells":{"Iron v Silk":41.9,"Iron v Ghost":56.1}}
+SET5 PASS fighter Silk, reader v reader: 55.2 (bar 42-58)
+SET5 PASS fighter Iron, reader v reader: 46.7 (bar 42-58)
+SET5 PASS fighter Ghost, reader v reader: 48.1 (bar 42-58)
+SET5 PASS Silk v Iron, reader v reader: 57.9 (bar 38-62)
+SET5 PASS fighter Silk, reader v reader with habits ON: 55.2 (bar 42-58)
+SET5 PASS fighter Iron, reader v reader with habits ON: 42.1 (bar 42-58)
+SET5 PASS fighter Ghost, reader v reader with habits ON: 52.7 (bar 42-58)
+SET5 FAIL Silk habits ON minus OFF v the plain reader: -4.2 (bar -3-3)
+SET5 FAIL Iron habits ON minus OFF v the plain reader: -9.3 (bar -3-3)
+SET5 PASS Ghost habits ON minus OFF v the plain reader: -0.6 (bar -3-3)
+  in-time share by round [38.6,37,35.7] (reader v reader, n=180, stopped 14.4)
+  situation reader v never-guesser with habits: in-time by round [47.4,42.9,37.8] win 49.7
+GRID screen n=120, 189 lines v the page opponent {"react":0.5,"clinchAt":13,"feintSmart":true,"guessAt":0.15,"mix":0.4,"guessSoft":2,"evWrongOnly":true,"evPerson":0.1,"followWind":1.2,"feinterSmart":true}
+  {"row":"hold/cb/evclinch","win":52.9,"stopped":2.5,"clinches":3.8}
+  {"row":"hold/cb/evade","win":45.4,"stopped":0.8,"clinches":0}
+  {"row":"hold/all/evade","win":44.6,"stopped":0,"clinches":0.9}
+  {"row":"press/cb/evclinch","win":35.8,"stopped":0.8,"clinches":4}
+  {"row":"hold/all/evclinch","win":35,"stopped":1.7,"clinches":4.3}
+  grid means by defence {"evclinch":10.1,"evade":10.4,"clinch11":2.1,"evheavy":2.6,"clinch13":0.5,"late":0.1,"clinch15":0.1,"none":0,"head":0} by stance {"hold":5.7,"press":2.6,"box":0.3}
+  confirm n=360 {"row":"hold/cb/evclinch","n":360,"win":55.6,"stopped":1.4,"len":241,"clinches":3.9,"kdPerStop":3,"draws":11.7,"tens":15.3,"cells":{"Silk v Iron":75,"Silk v Ghost":60.8,"Iron v Silk":45,"Iron v Ghost":33.3,"Ghost v Silk":67.5,"Ghost v Iron":51.7}}
+  confirm n=360 {"row":"hold/cb/evade","n":360,"win":44.9,"stopped":0.8,"len":234,"clinches":0,"kdPerStop":3,"draws":15.3,"tens":16.7,"cells":{"Silk v Iron":60,"Silk v Ghost":36.7,"Iron v Silk":42.5,"Iron v Ghost":27.5,"Ghost v Silk":70,"Ghost v Iron":32.5}}
+  confirm n=360 {"row":"hold/all/evade","n":360,"win":44.4,"stopped":0.3,"len":233,"clinches":0.9,"kdPerStop":3,"draws":16.7,"tens":16.4,"cells":{"Silk v Iron":76.7,"Silk v Ghost":46.7,"Iron v Silk":25,"Iron v Ghost":28.3,"Ghost v Silk":40,"Ghost v Iron":50}}
+  confirm n=360 {"row":"press/cb/evclinch","n":360,"win":37.1,"stopped":1.4,"len":237,"clinches":4.1,"kdPerStop":3,"draws":17.5,"tens":16.2,"cells":{"Silk v Iron":46.7,"Silk v Ghost":35,"Iron v Silk":23.3,"Iron v Ghost":20.8,"Ghost v Silk":41.7,"Ghost v Iron":55}}
+  confirm n=360 {"row":"hold/all/evclinch","n":360,"win":36,"stopped":1.7,"len":240,"clinches":4.1,"kdPerStop":3,"draws":14.2,"tens":14.2,"cells":{"Silk v Iron":56.7,"Silk v Ghost":39.2,"Iron v Silk":17.5,"Iron v Ghost":29.2,"Ghost v Silk":23.3,"Ghost v Iron":50}}
+RTMIX4 GRID best=hold/cb/evclinch 55.6% (stopped 1.4%, bar 58 or less)
+SET5 PASS grid best fixed line hold/cb/evclinch v page: 55.6 (bar 0-58)
+SET5 FAIL best line as Silk v Iron: 75 (bar 40-60)
+SET5 FAIL best line as Silk v Ghost: 60.8 (bar 40-60)
+SET5 PASS best line as Iron v Silk: 45 (bar 40-60)
+SET5 FAIL best line as Iron v Ghost: 33.3 (bar 40-60)
+SET5 FAIL best line as Ghost v Silk: 67.5 (bar 40-60)
+SET5 PASS best line as Ghost v Iron: 51.7 (bar 40-60)
+RTMIX5 SET fails=13 [clinch on every seen heavy (13+) punch v page 40.6; situation reader v never guesses (his habits ON) 50.6; CONTROL situation reader v never guesses with NO habits 46.1; guess 70% right v never guesses 49.3; reader v reader (habits as set) kdPerStop 4.56; reader v reader (habits as set) draws 17.2; guess 90% right v never guesses 86.9; Silk habits ON minus OFF v the plain reader -4.2; Iron habits ON minus OFF v the plain reader -9.3; best line as Silk v Iron 75; best line as Silk v Ghost 60.8; best line as Iron v Ghost 33.3; best line as Ghost v Silk 67.5]
+RTMIX5 SET DONE

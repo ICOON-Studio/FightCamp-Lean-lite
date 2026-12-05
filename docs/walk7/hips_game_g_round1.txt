@@ -1,0 +1,91 @@
+GODOT_SLOT start after 0 s (WALK7)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] front_m (res://scripts/fight3d/Gloves.gd:150)
+       [1] build (res://scripts/fight3d/BoxerBuild.gd:250)
+       [2] setup (res://scripts/freeplay/FreeRing.gd:65)
+       [3] _init (res://tools/walk_ruler.gd:57)
+       [4] _initialize (res://tools/walk7_trace.gd:48)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] front_m (res://scripts/fight3d/Gloves.gd:150)
+       [1] build (res://scripts/fight3d/BoxerBuild.gd:250)
+       [2] setup (res://scripts/freeplay/FreeRing.gd:65)
+       [3] _init (res://tools/walk_ruler.gd:57)
+       [4] _initialize (res://tools/walk7_trace.gd:48)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] _mid (res://scripts/freeplay/FreeRing.gd:119)
+       [1] setup (res://scripts/freeplay/FreeRing.gd:80)
+       [2] _init (res://tools/walk_ruler.gd:57)
+       [3] _initialize (res://tools/walk7_trace.gd:48)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] _side_of (res://scripts/freeplay/FreeRing.gd:126)
+       [1] setup (res://scripts/freeplay/FreeRing.gd:81)
+       [2] _init (res://tools/walk_ruler.gd:57)
+       [3] _initialize (res://tools/walk7_trace.gd:48)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] _mid (res://scripts/freeplay/FreeRing.gd:119)
+       [1] _lens (res://scripts/freeplay/FreeRing.gd:137)
+       [2] setup (res://scripts/freeplay/FreeRing.gd:82)
+       [3] _init (res://tools/walk_ruler.gd:57)
+       [4] _initialize (res://tools/walk7_trace.gd:48)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] _side_of (res://scripts/freeplay/FreeRing.gd:126)
+       [1] _lens (res://scripts/freeplay/FreeRing.gd:138)
+       [2] setup (res://scripts/freeplay/FreeRing.gd:82)
+       [3] _init (res://tools/walk_ruler.gd:57)
+       [4] _initialize (res://tools/walk7_trace.gd:48)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] _place_lens (res://scripts/fight3d/RingCamera.gd:162)
+       [1] film (res://scripts/fight3d/RingCamera.gd:486)
+       [2] _lens (res://scripts/freeplay/FreeRing.gd:144)
+       [3] setup (res://scripts/freeplay/FreeRing.gd:82)
+       [4] _init (res://tools/walk_ruler.gd:57)
+       [5] _initialize (res://tools/walk7_trace.gd:48)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] _settle (res://tools/walk7_trace.gd:25)
+       [1] _play (res://scripts/freeplay/FreeBoxer.gd:125)
+       [2] wait (res://scripts/freeplay/FreeBoxer.gd:163)
+       [3] _initialize (res://tools/walk7_trace.gd:61)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] _settle (res://tools/walk7_trace.gd:27)
+       [1] _play (res://scripts/freeplay/FreeBoxer.gd:125)
+       [2] wait (res://scripts/freeplay/FreeBoxer.gd:163)
+       [3] _initialize (res://tools/walk7_trace.gd:61)
+TRACE tool=game set {"fp_back":"st_out_g","fp_forward":"st_in_g","fp_left":"st_l_g","fp_right":"st_r_g"}
+HIPS st_in_g 0:1 1:2 2:5 3:8 4:9 5:9 6:8 7:5 8:4 9:9 10:14 11:30 12:47 13:50 14:27 15:20 16:16 17:11 worst_drop=0.54
+HIPS st_in_g 0:0 1:2 2:5 3:8 4:9 5:9 6:8 7:5 8:4 9:9 10:14 11:30 12:47 13:50 14:27 15:20 16:16 17:11 18:0 19:2 20:2 21:0 22:1 worst_drop=0.54
+HIPS st_out_g 0:1 1:2 2:5 3:8 4:9 5:9 6:8 7:5 8:4 9:9 10:14 11:38 12:66 13:64 14:34 15:23 16:13 17:29 worst_drop=0.53
+HIPS st_out_g 0:13 1:2 2:5 3:8 4:9 5:9 6:8 7:5 8:4 9:9 10:14 11:38 12:66 13:64 14:34 15:23 16:13 17:29 18:13 19:2 20:2 21:0 22:1 worst_drop=0.53
+HIPS st_l_g 0:1 1:2 2:5 3:8 4:9 5:9 6:8 7:4 8:3 9:9 10:14 11:32 12:51 13:54 14:31 15:22 16:17 17:12 worst_drop=0.58
+HIPS st_l_g 0:0 1:2 2:5 3:8 4:9 5:9 6:8 7:4 8:3 9:9 10:14 11:32 12:51 13:54 14:31 15:22 16:17 17:12 18:0 19:2 20:2 21:0 22:1 worst_drop=0.58
+HIPS st_r_g 0:1 1:2 2:5 3:8 4:9 5:9 6:8 7:4 8:3 9:9 10:14 11:41 12:70 13:69 14:35 15:23 16:13 17:28 worst_drop=0.51
+HIPS st_r_g 0:13 1:2 2:5 3:8 4:9 5:9 6:8 7:4 8:3 9:9 10:14 11:41 12:70 13:69 14:35 15:23 16:13 17:28 18:13 19:2 20:2 21:0 22:1 worst_drop=0.51
+HIPSSUM worst_drop=0.51 (bar >= 0.5) torso_max_mm=9.9 (bar <= 12)
+MOVE pf=9 film=- root=1800.7mm cause=FILM TOOL (Ruler.place + wait at the segment change) clip=st_wait_f kind=wait tf=0 js=true balls L1800.7 R1800.7 row_is_picture=false
+SKATE pf=10 film=0 t=0.00s balls L6.9 R6.5 root=5.0mm cause=take path (RootPath.place) clip=st_wait_f kind=wait tf=2
+MOVE pf=35 film=25 t=0.83s root=5.5mm cause=take path (RootPath.place) clip=st_in_g kind=step tf=2 js=true balls L4.8 R4.9 row_is_picture=true
+MOVE pf=105 film=95 t=3.17s root=399.9mm cause=FILM TOOL (Ruler.place + wait at the segment change) clip=st_wait_f kind=wait tf=0 js=true balls L399.8 R399.8 row_is_picture=false
+MOVE pf=201 film=191 t=6.37s root=400.4mm cause=FILM TOOL (Ruler.place + wait at the segment change) clip=st_wait_f kind=wait tf=0 js=true balls L400.4 R400.4 row_is_picture=false
+MOVE pf=227 film=217 t=7.23s root=5.5mm cause=take path (RootPath.place) clip=st_l_g kind=step tf=2 js=true balls L4.8 R4.9 row_is_picture=true
+MOVE pf=297 film=287 t=9.57s root=389.1mm cause=FILM TOOL (Ruler.place + wait at the segment change) clip=st_wait_f kind=wait tf=0 js=true balls L389.4 R392.2 row_is_picture=false
+FOOTSUM tool=game seg=in planted_slide_mm L=52.9 R=53.3 worst_frame=4.85
+TRACE tool=game frames=393 moves=6 moves_on_filmed=5 film_tool_moves_on_filmed=3 skates=1 skates_on_filmed=1 places_on_shown=0

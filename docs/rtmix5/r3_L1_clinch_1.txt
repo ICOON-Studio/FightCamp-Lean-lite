@@ -1,0 +1,6 @@
+SET5 tune=block.wrong:0,kd.heal!:0.25,kd.countRefill!:5,hp.head:255,clinch.cost:5,clinch.smother:0.45 bot=- page={"habits":true} n=360
+  {"row":"reader v page (info)","n":360,"win":32.2,"stopped":28.9,"len":229,"clinches":0.9,"kdPerStop":3.61,"draws":0,"tens":0.6,"cells":{"Silk v Iron":55,"Silk v Ghost":41.7,"Iron v Silk":28.3,"Iron v Ghost":23.3,"Ghost v Silk":18.3,"Ghost v Iron":26.7}}
+  {"row":"clinch on every seen heavy (13+) punch v page","n":360,"win":41.1,"stopped":70,"len":218,"clinches":3.1,"kdPerStop":3.47,"draws":0,"tens":0.6,"cells":{"Silk v Iron":21.7,"Silk v Ghost":15,"Iron v Silk":68.3,"Iron v Ghost":11.7,"Ghost v Silk":85,"Ghost v Iron":45}}
+SET5 FAIL clinch on every seen heavy (13+) punch v page: 41.1 (bar 45-56)
+RTMIX5 SET fails=1 [clinch on every seen heavy (13+) punch v page 41.1]
+RTMIX5 SET DONE

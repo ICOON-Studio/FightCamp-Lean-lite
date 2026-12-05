@@ -1,0 +1,139 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.315 - Forward+ - Using Device #0: AMD - AMD Radeon RX 6800 XT
+
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] front_m (res://scripts/fight3d/Gloves.gd:150)
+       [1] build (res://scripts/fight3d/BoxerBuild.gd:250)
+       [2] setup (res://scripts/freeplay/FreeRing.gd:65)
+       [3] _init (res://tools/walk_ruler.gd:57)
+       [4] _initialize (E:/FightCamp/wt/walk2b/tools/walk7_film.gd:33)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] front_m (res://scripts/fight3d/Gloves.gd:150)
+       [1] build (res://scripts/fight3d/BoxerBuild.gd:250)
+       [2] setup (res://scripts/freeplay/FreeRing.gd:65)
+       [3] _init (res://tools/walk_ruler.gd:57)
+       [4] _initialize (E:/FightCamp/wt/walk2b/tools/walk7_film.gd:33)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] _mid (res://scripts/freeplay/FreeRing.gd:119)
+       [1] setup (res://scripts/freeplay/FreeRing.gd:80)
+       [2] _init (res://tools/walk_ruler.gd:57)
+       [3] _initialize (E:/FightCamp/wt/walk2b/tools/walk7_film.gd:33)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] _side_of (res://scripts/freeplay/FreeRing.gd:126)
+       [1] setup (res://scripts/freeplay/FreeRing.gd:81)
+       [2] _init (res://tools/walk_ruler.gd:57)
+       [3] _initialize (E:/FightCamp/wt/walk2b/tools/walk7_film.gd:33)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] _mid (res://scripts/freeplay/FreeRing.gd:119)
+       [1] _lens (res://scripts/freeplay/FreeRing.gd:137)
+       [2] setup (res://scripts/freeplay/FreeRing.gd:82)
+       [3] _init (res://tools/walk_ruler.gd:57)
+       [4] _initialize (E:/FightCamp/wt/walk2b/tools/walk7_film.gd:33)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] _side_of (res://scripts/freeplay/FreeRing.gd:126)
+       [1] _lens (res://scripts/freeplay/FreeRing.gd:138)
+       [2] setup (res://scripts/freeplay/FreeRing.gd:82)
+       [3] _init (res://tools/walk_ruler.gd:57)
+       [4] _initialize (E:/FightCamp/wt/walk2b/tools/walk7_film.gd:33)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] _place_lens (res://scripts/fight3d/RingCamera.gd:162)
+       [1] film (res://scripts/fight3d/RingCamera.gd:486)
+       [2] _lens (res://scripts/freeplay/FreeRing.gd:144)
+       [3] setup (res://scripts/freeplay/FreeRing.gd:82)
+       [4] _init (res://tools/walk_ruler.gd:57)
+       [5] _initialize (E:/FightCamp/wt/walk2b/tools/walk7_film.gd:33)
+WALKFILM set {"fp_back":"st_out_d","fp_forward":"st_in_d","fp_left":"st_l_d","fp_right":"st_r_d"} wait st_wait_d project E:/FightCamp/Lean/
+LEAN bones chest=UpperChest head=Head
+SEGMENT in 6
+SEGMENT out 110
+SEGMENT left 214
+SEGMENT right 318
+SEGMENT in_stop_out 422
+SEGMENT circle 550
+LEAN circle f=1 chest=8.0 chin=-14.0 clip=st_l_d t=0.000
+LEAN circle f=4 chest=8.0 chin=-14.0 clip=st_l_d t=0.067
+LEAN circle f=7 chest=8.0 chin=-14.0 clip=st_l_d t=0.167
+LEAN circle f=10 chest=8.0 chin=-14.0 clip=st_l_d t=0.267
+LEAN circle f=13 chest=8.0 chin=-14.0 clip=st_l_d t=0.367
+LEAN circle f=16 chest=8.0 chin=-14.0 clip=st_l_d t=0.467
+LEAN circle f=19 chest=8.0 chin=-14.0 clip=st_l_d t=0.000
+LEAN circle f=22 chest=8.0 chin=-14.0 clip=st_l_d t=0.100
+LEAN circle f=25 chest=8.0 chin=-14.0 clip=st_l_d t=0.200
+LEAN circle f=28 chest=8.0 chin=-14.0 clip=st_l_d t=0.300
+LEAN circle f=31 chest=8.0 chin=-14.0 clip=st_l_d t=0.400
+LEAN circle f=34 chest=8.0 chin=-14.0 clip=st_l_d t=0.500
+LEAN circle f=37 chest=8.0 chin=-14.0 clip=st_l_d t=0.033
+LEAN circle f=40 chest=8.0 chin=-14.0 clip=st_l_d t=0.133
+LEAN circle f=43 chest=8.0 chin=-14.0 clip=st_l_d t=0.233
+LEAN circle f=46 chest=8.0 chin=-14.0 clip=st_l_d t=0.333
+LEAN circle f=49 chest=8.0 chin=-14.0 clip=st_l_d t=0.433
+LEAN circle f=52 chest=8.0 chin=-14.0 clip=st_l_d t=0.000
+LEAN circle f=55 chest=8.0 chin=-14.0 clip=st_l_d t=0.067
+LEAN circle f=58 chest=8.0 chin=-14.0 clip=st_l_d t=0.167
+LEAN circle f=61 chest=8.0 chin=-14.0 clip=st_l_d t=0.267
+LEAN circle f=64 chest=8.0 chin=-14.0 clip=st_l_d t=0.367
+LEAN circle f=67 chest=8.0 chin=-14.0 clip=st_l_d t=0.467
+LEAN circle f=70 chest=8.0 chin=-14.0 clip=st_l_d t=0.000
+LEAN circle f=73 chest=8.0 chin=-14.0 clip=st_l_d t=0.100
+LEAN circle f=76 chest=8.0 chin=-14.0 clip=st_l_d t=0.200
+LEAN circle f=79 chest=8.0 chin=-14.0 clip=st_l_d t=0.300
+LEAN circle f=82 chest=8.0 chin=-14.0 clip=st_l_d t=0.400
+LEAN circle f=85 chest=8.0 chin=-14.0 clip=st_l_d t=0.500
+LEAN circle f=88 chest=8.0 chin=-14.0 clip=st_l_d t=0.033
+LEAN circle f=91 chest=8.0 chin=-14.0 clip=st_l_d t=0.133
+LEAN circle f=94 chest=8.0 chin=-14.0 clip=st_l_d t=0.233
+LEAN circle f=97 chest=8.0 chin=-14.0 clip=st_l_d t=0.333
+LEAN circle f=100 chest=8.0 chin=-14.0 clip=st_l_d t=0.433
+LEAN circle f=103 chest=8.0 chin=-14.0 clip=st_l_d t=0.000
+LEAN circle f=106 chest=8.0 chin=-14.0 clip=st_l_d t=0.067
+LEAN circle f=109 chest=8.0 chin=-14.0 clip=st_l_d t=0.167
+LEAN circle f=112 chest=8.0 chin=-14.0 clip=st_l_d t=0.267
+LEAN circle f=115 chest=8.0 chin=-14.0 clip=st_l_d t=0.367
+LEAN circle f=118 chest=8.0 chin=-14.0 clip=st_l_d t=0.467
+LEAN circle f=121 chest=8.0 chin=-14.0 clip=st_l_d t=0.000
+LEAN circle f=124 chest=8.0 chin=-14.0 clip=st_l_d t=0.100
+LEAN circle f=127 chest=8.0 chin=-14.0 clip=st_l_d t=0.200
+LEAN circle f=130 chest=8.0 chin=-14.0 clip=st_l_d t=0.300
+LEAN circle f=133 chest=8.0 chin=-14.0 clip=st_l_d t=0.400
+LEAN circle f=136 chest=8.0 chin=-14.0 clip=st_l_d t=0.500
+LEAN circle f=139 chest=8.0 chin=-14.0 clip=st_l_d t=0.033
+LEAN circle f=142 chest=8.0 chin=-14.0 clip=st_l_d t=0.133
+LEAN circle f=145 chest=8.0 chin=-14.0 clip=st_l_d t=0.233
+LEAN circle f=148 chest=8.0 chin=-14.0 clip=st_l_d t=0.333
+LEAN circle f=151 chest=8.0 chin=-14.0 clip=st_l_d t=0.433
+LEAN circle f=154 chest=8.0 chin=-14.0 clip=st_l_d t=0.000
+LEAN circle f=157 chest=8.0 chin=-14.0 clip=st_l_d t=0.067
+LEAN circle f=160 chest=8.0 chin=-14.0 clip=st_l_d t=0.167
+LEAN circle f=163 chest=8.0 chin=-14.0 clip=st_l_d t=0.267
+LEAN circle f=166 chest=8.0 chin=-14.0 clip=st_l_d t=0.367
+LEAN circle f=169 chest=8.0 chin=-14.0 clip=st_l_d t=0.467
+LEAN circle f=172 chest=8.0 chin=-14.0 clip=st_l_d t=0.000
+LEAN circle f=175 chest=8.0 chin=-14.0 clip=st_l_d t=0.100
+LEAN circle f=178 chest=8.0 chin=-14.0 clip=st_l_d t=0.200
+LEAN circle f=181 chest=8.0 chin=-14.0 clip=st_l_d t=0.300
+LEAN circle f=184 chest=8.0 chin=-14.0 clip=st_l_d t=0.400
+LEAN circle f=187 chest=8.0 chin=-14.0 clip=st_l_d t=0.500
+LEAN circle f=190 chest=8.0 chin=-14.0 clip=st_l_d t=0.033
+LEAN circle f=193 chest=8.0 chin=-14.0 clip=st_l_d t=0.133
+LEAN circle f=196 chest=8.0 chin=-14.0 clip=st_l_d t=0.233
+LEAN circle f=199 chest=8.0 chin=-14.0 clip=st_l_d t=0.333
+LEAN circle f=202 chest=8.0 chin=-14.0 clip=st_l_d t=0.433
+LEAN circle f=205 chest=8.0 chin=-14.0 clip=st_l_d t=0.533
+LEAN circle f=208 chest=8.0 chin=-14.0 clip=st_l_d t=0.633
+LEANSUM circle stand chest=8.0 chin=-14.0 | stepping chest 8.0..8.0 chin -14.0..-14.0 | back_vs_stand=0.0 deg chin_up_vs_stand=0.0 deg
+SEGMENT stand_left_right 790
+WALKFILM frames=937 places_on_shown=0

@@ -16,18 +16,19 @@
    "His eye on the overhand round 3 poses (Q-S294-393)",
    "Boots on the floor: before / after films (Q-S294-394)",
    "Card holo mock-up (Q-S294-395)",
-   "His play of the mix v0.600.3 (rt.html): the clinch costs 6 stamina and no longer wipes a punch already showing; the opponent clinches and feints too",
+   "His play of the mix v0.600.4 (rt.html): the clinch costs 6 stamina and no longer wipes a punch already showing; the opponent clinches and feints too; a wrong guess costs less. The mix waits for this before its next round.",
    "VOICE2 money call (Google credits)",
-   "Q-S294-396: the mix critic's 10/10 screen (jab, counter, switch-feint, circle keys, a his-habits panel) - build toward it? (docs/rtmix1/critic_a_10.png)"
+   "Q-S294-396: the mix critic's 10/10 screen (jab, counter, switch-feint, circle keys, a his-habits panel) - build toward it? (docs/rtmix1/critic_a_10.png)",
+   "Q-S294-397: new walk beside the old one (13 s film, side camera) - is the new one better? (Yes, keep it / No, old one back / Both still wrong)"
   ],
   "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
   "method_hudfx": "S596: HUD + effects scope (HUDFX_SCOPE_S596.md) - no new visual layer in fight4 until HUDFX1 mock-ups are picked",
   "method": "WALKING (S599): the take is the fix, and it is working - WALK3 passes every ruler bar; what is left is in the guard pose (rear knee), the weight shift and the pivots (WALK4). No layer in scripts/fight3d or scripts/freeplay. WALKING (S598): the take is the fix - no step take passes; re-author in Cascadeur, measured by tools/walk_ruler.gd and filmed on a fixed side camera; no layer in scripts/fight3d or scripts/freeplay; the practice room waits for a walk he accepts. ['S596 MMACRIT4: a ground answer must be a way on the map (counter-ways first), no map number tuning before them', \"S596 TURNAP1: his turn rule is exact - a turn never holds more than 2 turns' AP (bank cap 5); a trade on his turn costs the AP he kept\"]",
   "method_progression": "## METHOD (S599, progression; S600 after PROGRESS4): a stat step on ONE card is a dead lever (PROGRESS2 + PROGRESS3 failed); an upgrade is stamina or moves a family of cards - no third resize. PROGRESS4: the stamina step, Heavy +1 and Engine +2 PASS; Sharp hands as +hit does NOT show (52.3) - NO BIGGER HIT STEP, another lever or dropped (ops/research/TASK_PROGRESS5.md). A by-style share is read only as a delta against a per-man baseline row.",
   "method_overhand": "METHOD (S600, his marks on Q-S294-392 \"Needs changes\": \"the elbow needs to extend to the outside not like your angle\", \"wtf is that\", \"lmao wtf\"): THE OVERHAND'S SHAPE COMES FROM A REAL OVERHAND AND THE ELBOW IS KEYED, NOT A RULER OF MINE. Rounds 1 and 2 passed invented rulers (3D lean; glove above his own head) and keyed only the glove. Round 3 (ops/research/TASK_OVERHAND3.md): elbow out and over, bent ~120 at contact (REFERENCE_PUNCH_TARGETS_S439), three poses to his eye before any run is drawn or installed.",
-  "method_mix": "METHOD (S600, the mix; RTMIX4 landed): THE BARS MUST SEARCH FOR THE WINNING LINE, NOT TEST A LIST I WROTE. v0.600.3 IS LIVE (RTMIX4 set 01, put live by Claude: clinch costs 6 and smothers a shown punch at half, the page's opponent clinches and feints smart): all 26 project bars pass and `probe=grid` finds no fixed line over 45.6% (was 83.3%). RTMIX4 itself FAILED its full bar set: forced Press 78.9 / Hold 60.3 / Box 31.1 v the page's opponent (bar 42-58), the situation reader 48.3 (bar 60+), the 70% guess 52.8 (bar 60-65). NUMBERS ALONE CANNOT HOLD THE RANGE (three rounds): Press v Box needs a range rule the player drives (a Circle key = HIS call, Q-S294-396). The read cannot pay while the judges give 10-9 on a tiny tally gap, the knockdown heals a man to 50 and the habit tables are uneven: that is RTMIX5 (ops/research/TASK_RTMIX5.md: judges' margin, the heal, even habits; rules only). No new numbers round on the range until he answers Q-396. His play notes come first.",
+  "method_mix": "METHOD (S600, the mix; five rounds): THE MIX'S READ IS A STRUCTURE PROBLEM, NOT A NUMBER. v0.600.4 IS LIVE (all 26 project bars, probe=grid best fixed line 43.1%, was 83.3%). RTMIX4 and RTMIX5 FAILED their full bar sets; what went live from them was reran by Claude (clinch price + the opponent's tools; a wrong-height guess costs the 1 s lock only). What no number reached: a read that pays on a slope (the cliff is in the late block, not the card: a margin only added draws; scoring by damage makes the slope and breaks 5 project bars and the line search, 95%), a range the player can hold (always Press 79, Box 31), habits that do not cost their owner (4-13 points). NO NEW NUMBERS ROUND ON THE MIX. Next = one of three structural choices (score by damage and rebuild the bars; a range tool; habits as a bend, shown) in ops/research/RTMIX6_SCOPE_S600.md, only after HIS PLAY NOTES on v0.600.4 and his answer to Q-S294-396.",
   "method_defence": "METHOD (S600, defence / the read; DEFENCE5): THE RULES PAY A READ, THE OPPONENT GIVES NOTHING TO READ - seeing the hidden cards beats the hedge 71.0, reading the panel 50.2. No more panel rounds, no more COVER prices. The next round gives the house fighters habits a person can learn and measures the read against them (ops/research/DEFENCE_SCOPE_S600.md); hidRead 2 is a candidate, not ON. LOCK1A first.",
-  "method_walk": "METHOD (S600, walking; WALK6 failed its critics): THE TAKE IS THE FIX, THE GAME MUST PLAY THE TAKE - AND THE FILM MUST SHOW THE GAME. WALK6 passed every game measurement (chain-cut slide 7.3 -> 0.4 mm, no frame drawn twice, the wait sways 2.4 cm on planted feet) and its 6 fps critic scores sit under WALK4's, on films a DIFFERENT tool made (its worst note, a 10 cm skate at 3.33 s, may be the film tool placing him before its black gap) and from critics who knew which film was \"after\". WALK7 (ops/research/TASK_WALK7.md): find what moves him there, ONE film tool, MAIN v walk6 scored BLIND as X / Y, then the one real fix (the hips arrive with the trailing foot). No correction layer in scripts/fight3d or scripts/freeplay. WALK5 / WALK6 are NOT merged (branches walk5, walk6)."
+  "method_walk": "METHOD (S600, walking; WALK7 landed and MERGED 039e20f9c): THE TAKE IS THE FIX, THE GAME MUST PLAY THE TAKE, THE FILM MUST SHOW THE GAME - AND A SET IS JUDGED BLIND ON ONE TOOL. The 10 cm skate the critics punished was the old film tool placing him on a filmed frame (tools/walk7_trace.gd); on tools/walk7_film.gd, blind: old main 88, walk6 94, round 7 (st_*_g) 100 of 140 (side 8/7/7/7, front 8/8/8/7, dense 1 7/6/6, dense 2 8/7/6; bar 7 on every axis, so WALK7 itself printed FAILED). Merged by Claude: better than what he had on 13 of 14 axes, every walk test passes on main. His eye decides: Q-S294-397 with the side-by-side film. WALK8 (ops/research/TASK_WALK8.md) takes the three named faults, each measured in the game first, scored blind against V. No correction layer in scripts/fight3d or scripts/freeplay. The walk tests run at --fixed-fps 30 (not in the nightly list)."
  },
  "next": "S600: see NEXT_SESSION_PROMPT.md - his answer on the overhand poses; collect KICKFIGHT3, DEFENCE5, PROGRESS4, Kalli; WALK5 and LOCK1A in the first free seats.",
  "assessment": {
@@ -5620,7 +5621,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-05 06:11 board_sync",
+  "updated": "2026-12-05 07:41 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5863,7 +5864,9 @@
    "WALK6": "Walking round 6: the game plays the take - his weight rocks while he stands, the foot no longer pops when steps chain",
    "NIGHTRED598": "The ten tests the card fight turned red in the nightly run: fix each cause, keep every guard",
    "WALK7": "Walking round 7: one camera tool, today's walk v the new one scored blind, then the hips arrive with the back foot",
-   "RTMIX5": "The mix round 5: the judges' margin, the knockdown heal, even habits - so a read pays"
+   "RTMIX5": "The mix round 5: the judges' margin, the knockdown heal, even habits - so a read pays",
+   "CHECKWF1": "The branch check before a merge works on this repo again (it crashed on the red-tests branch)",
+   "WALK8": "Walking round 8: the three things blind critics still name - the lift out of a stop, the landing after two steps, the weight shift seen from the front"
   },
   "working_now": [
    {
@@ -5892,16 +5895,16 @@
     "run": "LOCK1A"
    },
    {
-    "title": "Walking round 7: one camera tool, today's walk v the new one scored blind, then the hips arrive with the back foot",
+    "title": "The branch check before a merge works on this repo again (it crashed on the red-tests branch)",
     "who": "claude-console",
-    "started": "2026-12-05T06:50+02:00",
-    "run": "WALK7"
+    "started": "2026-12-05T07:52+02:00",
+    "run": "CHECKWF1"
    },
    {
-    "title": "The mix round 5: the judges' margin, the knockdown heal, even habits - so a read pays",
+    "title": "Walking round 8: the three things blind critics still name - the lift out of a stop, the landing after two steps, the weight shift seen from the front",
     "who": "claude-console",
-    "started": "2026-12-05T07:15+02:00",
-    "run": "RTMIX5"
+    "started": "2026-12-05T07:58+02:00",
+    "run": "WALK8"
    }
   ],
   "next": [
@@ -6698,6 +6701,16 @@
   },
   "done_recently": [
    {
+    "title": "Walking rounds 5-7 are in the game: filmed with one camera tool and scored blind, the new walk has 100 of 140 against the old 88 - three close-up scores still 6 (bar 7); his film is on the board",
+    "who": "claude-console",
+    "when": "2026-12-05"
+   },
+   {
+    "title": "The mix v0.600.4: a wrong guess costs less, so reading his height pays more (7 right in 10 wins 60, was 53) - round 5 failed its full bars, no more number rounds until he plays",
+    "who": "claude",
+    "when": "2026-12-05"
+   },
+   {
     "title": "The ten nightly tests the card fight turned red are green again: colours in the one palette (same values), big files split, the walk-through plays the card fight",
     "who": "claude-console",
     "when": "2026-12-05"
@@ -7026,6 +7039,14 @@
     {
      "text": "Ten red nightly tests green",
      "who": "agent"
+    },
+    {
+     "text": "Mix v0.600.4: read pays more",
+     "who": "claude"
+    },
+    {
+     "text": "Walk rounds 5-7 in the game",
+     "who": "agent"
     }
    ],
    "now": [
@@ -7034,11 +7055,11 @@
      "who": "claude"
     },
     {
-     "text": "Walk 7: fair film, blind A/B",
+     "text": "Branch check tool repaired",
      "who": "agent"
     },
     {
-     "text": "Mix 5: make a read pay",
+     "text": "Walk 8: three named faults",
      "who": "agent"
     }
    ],

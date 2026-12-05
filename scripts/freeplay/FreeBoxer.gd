@@ -117,24 +117,43 @@ func _punch(action: String, body: bool) -> void:
 func _play(clip: String, kind: String, action: String, join: Vector2 = Vector2.ZERO, speed: float = 1.0, from_s: float = 0.0) -> void:
 	if not has(clip):
 		return
+	# WALK6 (S600): a step or the wait that follows ITSELF where the take is authored to meet itself (a step past its feet's
+	# landing, foot_db move_s[1]; the wait at its loop's end) is the take as authored: no dead blend there (it slid both
+	# planted feet 6-7 mm and back over the cut, tools/walk6_foot.gd; the take meets itself within 1.3 mm).
+	var own := kind in ["step", "wait"] and str(take.get("clip", "")) == clip and str(take.get("kind", "")) == kind \
+			and (_at() if str(ap.current_animation) != "" else 99.0) >= float((steps.get(clip, {}).get("move_s", [0.0, 0.0]) as Array)[1]) - 0.002
 	_settle()
 	if str(ap.current_animation) == clip:
 		ap.stop()
 	var j: Vector2 = join if join != Vector2.ZERO else JOIN.get(kind, JOIN["punch"])
 	var js: Node = bx.get("js")
-	if js != null:
+	if js != null and not own:
 		js.call("join", j.x, j.y)
 		js.call("set_target", ap, clip)
 	ap.speed_scale = speed
 	ap.play(clip, 0.0 if js != null else j.y, 1.0)
 	if from_s > 0.0:
 		ap.seek(from_s, true)
-	var path: PackedVector3Array = RootPath.of(ap.get_animation(clip)) if kind in ["punch", "step"] else PackedVector3Array()
+	if kind in ["step", "wait"]:
+		ap.advance(0.0)   # WALK6: the take's first frame is drawn now and the clock runs from the next (it was drawn twice)
+	# WALK6: the wait's own hip path is played on the body as a step's is (its weight moves from foot to foot, feet planted)
+	var path: PackedVector3Array = RootPath.of(ap.get_animation(clip)) if kind in ["punch", "step", "wait"] else PackedVector3Array()
 	take = {"clip": clip, "kind": kind, "action": action, "path": path, "hit_done": false, "from_s": from_s}
+
+
+func _at() -> float:
+	return ap.current_animation_position
 
 
 ## The body stays where the take that ends has carried it.
 func _settle() -> void:
+	# WALK6: first the take's own path to where the take is now (its end when it finished): re-homing on the last placed
+	# frame lost the path's last frame each time (the wait drifted 2.7 mm a loop, tests/walk_chain_foot_test.gd)
+	var path: PackedVector3Array = take.get("path", PackedVector3Array())
+	if take.has("placed_t") and has(str(take.get("clip", ""))):
+		var clip := str(take["clip"])
+		var t := _at() if str(ap.current_animation) == clip else ap.get_animation(clip).length
+		node.global_position += RootPath.world(skel.global_transform.basis, RootPath.at(path, t) - RootPath.at(path, float(take["placed_t"])))
 	home = Vector3(node.position.x, 0.0, node.position.z)
 	take = {}
 
@@ -207,6 +226,7 @@ func tick(delta: float) -> void:
 	var path: PackedVector3Array = take.get("path", PackedVector3Array())
 	if not path.is_empty():
 		RootPath.place(node, skel, path, home, float(take.get("from_s", 0.0)), ap.current_animation_position)
+		take["placed_t"] = ap.current_animation_position
 	_keep_in_ring()
 	if str(take.get("kind", "")) == "punch" and not bool(take.get("hit_done", false)) and ap.current_animation_position >= float(take.get("contact_s", 0.3)) - TOUCH_PRE_S:
 		_contact(ap.current_animation_position >= float(take.get("contact_s", 0.3)) + TOUCH_POST_S)

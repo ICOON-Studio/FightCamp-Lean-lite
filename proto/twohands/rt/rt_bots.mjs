@@ -10,7 +10,9 @@ function pick(s, f, o, ci, o2, self) {
   let ids = Object.keys(D.punches).filter(id => canCast(s, f, id) === '');
   // RTMIX4 opt habits: in a situation his table names a height and how often he goes there (o2.roll is the bot's dice)
   const hb = o2.habits && f.p.habits && f.p.habits[sitOf(s, f, o)];
-  if (hb) { const h = o2.roll < hb[1] ? hb[0] : (hb[0] === 'head' ? 'body' : 'head'), sub = ids.filter(id => D.punches[id].h === h); if (sub.length) ids = sub; }
+  // RTMIX5 opt habitSoft k: the habit height is not forced, its punches score k times more (he still goes to an open height or his favourite)
+  const hh = hb ? (o2.roll < hb[1] ? hb[0] : (hb[0] === 'head' ? 'body' : 'head')) : null;
+  if (hb && !o2.habitSoft) { const sub = ids.filter(id => D.punches[id].h === hh); if (sub.length) ids = sub; }
   let best = null, bs = -1;
   for (const id of ids) {
     const p = D.punches[id], k = comboNext(s, f, id), wf = k ? D.combo.wind * (f.p.combo || 1) : 1;
@@ -20,9 +22,10 @@ function pick(s, f, o, ci, o2, self) {
     if (o2.maxWind && p.wind * f.p.wind * wf > o2.maxWind) continue;                // RTMIX3: a follow-up must land while his guard is open             // his lands first: do not start a slower one
     let sc = p.dmg * (p.straight && s.band === 0 ? 0.7 : 1);
     if (f.p.fav.includes(id)) sc *= 1.15;
+    if (hh && o2.habitSoft && p.h === hh) sc *= o2.habitSoft;
     if (k && p.h !== D.punches[f.chainLast].h) sc *= 1.3;                 // a combo that changes height beats the guard he just raised
     if (o.block && o.block !== p.h) sc *= 1.6; else if (o.block === p.h) sc *= 0.5;
-    if (o2.mix && self && !hb) { const hs = self.n < 3 ? 0.5 : self.head / self.n, d = 2 * o2.mix * (0.5 - hs); sc *= Math.max(0.1, p.h === 'head' ? 1 + d : 1 - d); }   // RTMIX3 opt mix
+    if (o2.mix && self && !(hb && !o2.habitSoft)) { const hs = self.n < 3 ? 0.5 : self.head / self.n, d = 2 * o2.mix * (0.5 - hs); sc *= Math.max(0.1, p.h === 'head' ? 1 + d : 1 - d); }   // RTMIX3 opt mix
     if (sc > bs) { bs = sc; best = id; }
   }
   return best;
@@ -83,7 +86,7 @@ export function makeBot(kind, opt = {}) {
       ((blockUp(s, o) && o.block === D.punches[f.cast.id].h) || o.evadeAt >= f.cast.t0)) { inp.feint = true; fakeT = s.t + (opt.feintGap ?? 2.5); }   // then he commits: the next punch is thrown
     if (!f.cast && !inp.evade && !inp.block && !inp.feint) {
       const want = kind === 'evade' ? f.open >= 1 : (hurt(s, o) || f.open >= 2 || (f.open >= 1 && s.t >= f.wait && s.t - f.openT < 0.3) || s.t < o.evadeT - 1.2 || s.t >= nextT) || (combo && kind !== 'evade' && s.band <= 1 && s.t < (f.chainT || 0));
-      if (want) { const id = pick(s, f, o, ci, { reserve, all: kind === 'evade' || (fs && f.open >= 1 && s.t - f.openT < 0.4), noCombo: !combo, mix: opt.mix, habits: opt.habits, roll: opt.habits ? r() : 0, maxWind: fs && opt.followWind && f.open >= 1 && s.t - f.openT < 0.4 ? opt.followWind : 0 }, self); if (id) { inp.cast = id; if (opt.mix) { self.head = self.head * 0.85 + (D.punches[id].h === 'head' ? 1 : 0); self.n = self.n * 0.85 + 1; } nextT = s.t + patience * (0.7 + 0.6 * r()); } }
+      if (want) { const id = pick(s, f, o, ci, { reserve, all: kind === 'evade' || (fs && f.open >= 1 && s.t - f.openT < 0.4), noCombo: !combo, mix: opt.mix, habits: opt.habits, habitSoft: opt.habitSoft, roll: opt.habits ? r() : 0, maxWind: fs && opt.followWind && f.open >= 1 && s.t - f.openT < 0.4 ? opt.followWind : 0 }, self); if (id) { inp.cast = id; if (opt.mix) { self.head = self.head * 0.85 + (D.punches[id].h === 'head' ? 1 : 0); self.n = self.n * 0.85 + 1; } nextT = s.t + patience * (0.7 + 0.6 * r()); } }
     }
     return inp;
   };

@@ -23,16 +23,20 @@ const KIND := {"fp_jab": "jab", "fp_cross": "cross", "fp_lead_hook": "lead_hook"
 	"fp_uppercut": "uppercut", "fp_body": "body"}
 ## step action -> [short step take, quick (SHIFT) step take]: the short steps are keyed in Cascadeur on our own body in its own
 ## guard (WALK2B's st_*_c, ops/Tools/cascadeur/walk2b), re-keyed by WALK4 as st_*_d (ops/Tools/cascadeur/walk4: the guard's
-## knees over the toes, the weight shift played before the first foot leaves); the quick ones are still the captured steps refitted on the guard's
+## knees over the toes, the weight shift played before the first foot leaves) and by WALK5 as st_*_e (ops/Tools/cascadeur/walk5:
+## the shift seen from the front, the weight crossing over 8 frames instead of 3 - the pop) and by WALK6 as st_*_f
+## (ops/Tools/cascadeur/walk6: 5 cm onto the foot that stays, never onto a lifted foot, smooth swings) and by WALK7 as st_*_g
+## (ops/Tools/cascadeur/walk7: the hips' travel eased out to arrive with the trailing foot's plant, the absorb on the plant
+## frame); the quick ones are still the captured steps refitted on the guard's
 ## stance (StepClips.REFIT). Their hip travel moves the body (RootPath).
 const MOVES := {
-	"fp_forward": ["st_in_d", "st_in_m"],
-	"fp_back": ["st_out_d", "st_out_m"],
-	"fp_left": ["st_l_d", "st_l_m"],
-	"fp_right": ["st_r_d", "st_r_m"],
+	"fp_forward": ["st_in_g", "st_in_m"],
+	"fp_back": ["st_out_g", "st_out_m"],
+	"fp_left": ["st_l_g", "st_l_m"],
+	"fp_right": ["st_r_g", "st_r_m"],
 }
 const GUARD_TAKES := ["pro_idle_to_block", "pro_block_loop", "pro_block_to_idle"]
-const WAIT := "st_wait_d"   # the bouncing guard between moves, both feet pinned (WALK3's bounce from WALK4's guard; falls back on pro_idle)
+const WAIT := "st_wait_f"   # the bouncing guard between moves, both feet pinned (WALK5: no dwell, gloves a beat late; WALK6: the hips sway 2.5 cm foot to foot, played on the body; falls back on pro_idle)
 const STILL := "pro_idle"
 
 ## action -> [keys], [pad buttons], [pad axis, sign]

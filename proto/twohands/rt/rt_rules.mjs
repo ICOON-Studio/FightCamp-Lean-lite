@@ -36,6 +36,7 @@ export function canCast(s, f, id) {
 }
 function ev(s, type, who, x) { s.ev.push(Object.assign({ t: +s.t.toFixed(2), type, who }, x)); }
 function damage(s, o, h, dmg) {
+  o.takR = (o.takR || 0) + dmg;   // RTMIX5: the damage he took this round (option card.by 'dmg')
   if (h === 'head') { o.head -= dmg; o.recent.push([s.t, dmg]); }
   else { o.body -= dmg; o.top = Math.max(D.stam.topFloor, o.top - dmg * D.hp.bodyTop); o.stam = Math.min(o.stam, o.top); }
 }
@@ -48,7 +49,9 @@ function knockdown(s, f, o) {
   ev(s, 'knockdown', o.side, { n: o.kd });
   if (o.kd >= D.kd.max) { s.over = { winner: f.side, how: 'stopped' }; s.phase = 'over'; return; }
   // RTMIX4 option kd.heal false: the count no longer lifts him back to kd.back; it gives him kd.countRefill stamina a second of the count instead
-  if (D.kd.heal ?? true) { if (o.head <= D.kd.back) o.head = D.kd.back; if (o.body <= D.kd.back) o.body = D.kd.back; }
+  // RTMIX5: kd.heal may be a SHARE - he gets back heal x the way up to kd.back (true / unset = 1, false = 0)
+  const hl = D.kd.heal === false ? 0 : (D.kd.heal == null || D.kd.heal === true) ? 1 : +D.kd.heal;
+  if (o.head < D.kd.back) o.head += hl * (D.kd.back - o.head); if (o.body < D.kd.back) o.body += hl * (D.kd.back - o.body);
   // RTMIX4 option stam.kdFloor: the floor of his top after knockdowns (today topFloor - kdTop = 55, below the 70 the page shows)
   o.top = Math.max(D.stam.kdFloor ?? D.stam.topFloor - D.stam.kdTop, o.top - D.stam.kdTop); o.stam = Math.min(o.stam + (D.kd.countRefill || 0) * D.kd.count, o.top);
   for (const x of s.f) { x.cast = null; x.open = 0; x.hurtT = 0; x.recent = []; x.block = null; x.back = D.backRoom; }
@@ -168,9 +171,14 @@ function refill(s, f, o) {
 }
 function endRound(s) {
   // the ten-point must: the round's better man 10, the other 9, a point off for each time he went down (the round's points are s.f[i].tally)
-  const [a, b] = s.f; let A = a.tally >= b.tally ? 10 : 9, B = b.tally >= a.tally ? 10 : 9; A = Math.max(7, A - a.kdR); B = Math.max(7, B - b.kdR);
-  s.cards.push([A, B, a.tally, b.tally]); a.card += A; b.card += B; ev(s, 'bell', -1, { round: s.round, card: [A, B] });
-  for (const x of s.f) { x.tally = 0; x.kdR = 0; }
+  // RTMIX5 options: card.margin M - the round is 10-10 when the two tallies are within M (a knockdown still takes its point);
+  // card.by 'dmg' - the round goes to the man who dealt more damage in it, the tally only breaks a tie
+  const [a, b] = s.f, M = D.card?.margin || 0, byD = D.card?.by === 'dmg';
+  let ga = a.tally, gb = b.tally; if (byD) { const da = b.takR || 0, db = a.takR || 0; ga = da + (da === db ? a.tally * 1e-6 : 0); gb = db + (da === db ? b.tally * 1e-6 : 0); }
+  const even = M > 0 && Math.abs(ga - gb) <= M + 1e-9;
+  let A = even || ga >= gb ? 10 : 9, B = even || gb >= ga ? 10 : 9; A = Math.max(7, A - a.kdR); B = Math.max(7, B - b.kdR);
+  s.cards.push([A, B, a.tally, b.tally, even || ga === gb ? 1 : 0]); a.card += A; b.card += B; ev(s, 'bell', -1, { round: s.round, card: [A, B] });
+  for (const x of s.f) { x.tally = 0; x.kdR = 0; x.takR = 0; }
   if (s.round >= D.rounds) { const lv = D.card?.level, lr = s.cards[s.cards.length - 1];   // RTMIX4 option card.level: 'draw' (winner -1) | 'last' (the last round's better man) | today: Press time
     const w = a.card !== b.card ? (a.card > b.card ? 0 : 1) : lv === 'draw' ? -1 : lv === 'last' && lr[2] !== lr[3] ? (lr[2] > lr[3] ? 0 : 1) : lv === 'last' ? -1 : (a.pressTime >= b.pressTime ? 0 : 1);
     s.over = { winner: w, how: a.card === b.card ? (w < 0 ? 'a draw' : 'a split card') : 'points' }; s.phase = 'over'; return; }

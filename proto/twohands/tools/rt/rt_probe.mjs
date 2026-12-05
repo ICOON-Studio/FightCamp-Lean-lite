@@ -7,6 +7,7 @@ import { makeBot, BOT } from '../../rt/rt_bots.mjs';
 import { read, bars3 } from './rt_probe3.mjs';
 import { applyArgs, grid } from './rt_grid.mjs';
 import { evalSet } from './rt_eval.mjs';
+import { evalSet5 } from './rt_eval5.mjs';
 const arg = Object.fromEntries(process.argv.slice(2).map(a => a.split('=')));
 // RTMIX2: tune=hurt.dmg:30,F.slugger.power:1.08 overrides numbers for this run only (D.<path> or F.<fighter>.<key>); bot={json} sets every
 // bot's default options (RTMIX3). RTMIX4: the code moved to rt_grid.mjs applyArgs (the grid's worker threads apply the same run).
@@ -119,6 +120,8 @@ if (arg.probe === 'trial') {
   console.log(JSON.stringify(read(+(arg.n || 360), JSON.parse(arg.x || '{}'), JSON.parse(arg.y || '{}')))); console.log('RTMIX3 READ DONE');
 } else if (arg.probe === 'set') {   // RTMIX4: every bar of the task on one rule set (rt_eval.mjs); grid=0 skips the line search
   await evalSet(arg); console.log('RTMIX4 SET DONE');
+} else if (arg.probe === 'set5') {   // RTMIX5: every bar of TASK_RTMIX5 item 6 (rt_eval5.mjs); only=a,b runs the rows whose name holds a or b
+  await evalSet5(arg); console.log('RTMIX5 SET DONE');
 } else if (arg.probe === 'grid') {   // RTMIX4: the line search (rt_grid.mjs): gn=120 screen, n=360 confirm, top=5, jobs=4, opp={json}
   await grid(arg); console.log('RTMIX4 GRID DONE');
 } else console.log('usage: probe=grid [gn=120] [n=360] [top=5] [jobs=4] [opp={json}] | probe=trial | probe=bars [n=300] [bars=2] [tune=path:v,...] | probe=react [n=360] | probe=why [x={json}] [y={json}] [n=360]');

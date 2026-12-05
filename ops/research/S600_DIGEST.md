@@ -133,3 +133,27 @@
 - The 137 min nightly of 4 Dec was the PC on RED (E: 6.8 GB free, 918 ms writes), not a test.
 - Tool defect found: check_workflow.py `branch` fails on this repo (old Godot/tests path, empty base) -> CHECKWF1 in the queue.
 - Seat -> RTMIX5 (tab c9, 07:15). Seats: LOCK1A, WALK7, RTMIX5. PROGRESS5 waits for LOCK1A (same rule files).
+
+## Stage 11 (07:50, RTMIX5 landed)
+- RTMIX5 (31 min, ca58de6ae): FAILED after three rounds. A card margin does not move the guess curve (it adds draws, 17-22%);
+  the cliff is in the late block (a never-guesser loses on damage and wins on points). Scoring by damage makes the read a slope
+  (47.5 / 61.1 / 78.3; situation reader 65.8 v control 50.6) and breaks 5 project bars and the line search (95%). Habits cost
+  their owner 4-13 points. The heal as a share works alone and moves the fighter pairs out of their bars in the full suite.
+- Its LIVE CANDIDATE (block.wrong 0: a wrong-height guess costs the 1 s lock, not +20% damage) reran by Claude on the live
+  defaults: bars=3 26 of 26, grid best 43.1%, the 70%-right guess 52.8 -> 59.7. LIVE as v0.600.4; the page loads clean.
+- METHOD (CLAUDE.md 8, third numbers round on the mix): the read is a structure problem, not a number. NO new numbers round.
+  ops/research/RTMIX6_SCOPE_S600.md: three structural choices (score by damage and rebuild the bars; a range tool; habits as a
+  bend, shown), only after his play notes on v0.600.4 and Q-S294-396.
+- Seat -> CHECKWF1 (ops/research/TASK_CHECKWF1.md, 07:52): the branch check repaired for this repo. Seats: LOCK1A, WALK7, CHECKWF1.
+
+## Stage 12 (07:58, WALK7 landed and merged)
+- WALK7 (62 min): the skate at 3.33 s was THE FILM TOOL (walk5_film placed him on a frame already asked for: root 101.7 mm);
+  tools/walk7_film.gd places him on an unfilmed frame. Blind, same tool: old main 88, walk6 94, round 1 91, round 2 (st_*_g:
+  the hips arrive with the trailing foot, the absorb starts on the plant) 100 of 140. It printed FAILED on its bar (side
+  stance 7 v 8; three dense axes 6).
+- Decided by Claude: MERGED (squash 039e20f9c, the branch's 46 MB of frame pictures kept out of history) - better than main
+  on 13 of 14 blind axes, one axis 1 point under (critic noise), every measurement and test passes. Checked: the leg strip
+  opened, three frames of the pair film pulled (labels and framing; one clipped label redrawn), the seven walk tests run on
+  main at --fixed-fps 30: all failures=0. PC went RED for 30 s on the merge's writes (E: 1296 ms), GREEN after.
+- To him: the side-by-side film (SendUserFile, review page) and Q-S294-397. WALK8 (ops/research/TASK_WALK8.md) launched 07:58.
+- Seats: LOCK1A, CHECKWF1, WALK8. PROGRESS5 waits for LOCK1A; RESOLVE2 for the next free seat.

@@ -9,32 +9,28 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   EL_C) and went to him as THREE POSES first: **Q-S294-393 is open**. No overhand run is rendered, installed or filmed before his
   "Right shape". A pose sheet of an arm shape carries a FRONT view (the ring camera looks at the puncher's side: an elbow going out
   points at the camera) - ops/Tools/cascadeur/overhand3/front.py.
-- THE MIX (S600, RTMIX4 landed): THE BARS MUST SEARCH FOR THE WINNING LINE, NOT TEST A LIST I WROTE. Twice in one night my bars
-  passed a build a critic broke in ten minutes (Kalli 4 / 4 on v0.599.5; critic A 4 / 4 on v0.600.2: a fixed line with no read won
-  81-83%). **v0.600.3 IS LIVE** (RTMIX4 set 01, reran and put live by S600, 8e96079f9): the clinch costs 6 stamina and only
-  smothers a punch already showing (it lands at half); the page's opponent clinches and feints smart; the tooltips say the block /
-  feint / clinch / scoring rules. `node proto/twohands/tools/rt/rt_probe.mjs probe=bars bars=3 n=360` = 26 of 26;
-  `probe=grid` (189 fixed lines v the page's opponent) = best 45.6% (was 83.3; bar 58). A build passes only with BOTH.
-  RTMIX4 itself FAILED its full bar set (docs/RTMIX4_RESULT.md): forced Press 78.9 / Hold 60.3 / Box 31.1 (bar 42-58), the
-  situation reader 48.3 (bar 60+), a 70%-right guess 52.8 (bar 60-65). Two verdicts: (1) NUMBERS ALONE CANNOT HOLD THE RANGE -
-  Press v Box needs a range rule the player drives; a Circle key is HIS call (Q-396): no new numbers round on the range until he
-  answers. (2) A READ CANNOT PAY WHILE THE CARD HAS NO MARGIN (10-9 on any tally gap: one number moved the guess from 53 to 96),
-  the knockdown heals a man to 50 and the habit tables are uneven -> RTMIX5 (ops/research/TASK_RTMIX5.md, briefed, next free
-  seat; rules only). History: ops/research/RTMIX2_SCOPE_S600.md, docs/RTMIX3_RESULT.md, docs/rtmix1/CRITIC_A.md.
+- THE MIX (S600, five rounds): THE MIX'S READ IS A STRUCTURE PROBLEM, NOT A NUMBER. **v0.600.4 IS LIVE**: all 26 project bars
+  (`node proto/twohands/tools/rt/rt_probe.mjs probe=bars bars=3 n=360`) AND the line search (`probe=grid`: best fixed line 43.1%,
+  was 83.3; bar 58) - a build passes only with BOTH (twice my own bars passed a build a critic broke in ten minutes). What the
+  night changed for a player: an early block at the right height stops 75% and he scores nothing; a fooled feint opens him; the
+  clinch costs 6 and only smothers a punch already showing; the opponent clinches and feints smart; a wrong guess costs the 1 s
+  lock only. RTMIX4 and RTMIX5 FAILED their full bar sets (docs/RTMIX4_RESULT.md, docs/RTMIX5_RESULT.md): no number makes a read
+  pay on a slope (guess right 50 / 70 / 90% = 50.8 / 59.7 / 93.3; the cliff is in the late block; a card margin only added
+  draws; scoring by damage makes the slope and breaks the bars), holds the range (always Press 79, Box 31) or gives habits that
+  do not cost their owner. NO NEW NUMBERS ROUND ON THE MIX. Next = one of three structural choices in
+  ops/research/RTMIX6_SCOPE_S600.md (score by damage and rebuild the bars; a range tool; habits as a bend, shown), ONLY after his
+  play notes on v0.600.4 and his answer to Q-396 (new keys and panels are his call).
 - DEFENCE / THE READ (S600, DEFENCE5 landed): THE RULES PAY A READ, THE OPPONENT GIVES NOTHING TO READ. Seeing the hidden cards beats
   the hedge 71.0 (hidRead 2: a candidate, NOT ON); reading the panel 50.2. No more panel rounds, no more COVER prices (wear cut).
   Next = DEFENCE6: the house fighters get habits a person can learn (ops/research/DEFENCE_SCOPE_S600.md), AFTER LOCK1A.
-- WALKING (S600, WALK6 landed): THE TAKE IS THE FIX, THE GAME MUST PLAY THE TAKE - AND THE FILM MUST SHOW THE GAME. WALK6 passed
-  every game measurement (chain-cut slide 7.3 -> 0.4 mm, no frame drawn twice, the wait sways 2.4 cm on planted feet, weight never
-  on a lifted foot) and FAILED its critics (dense 1 8/8/7 passes; dense 2 7/6/6; 6 fps 6/7/6/6 and 7/6/6/6, under WALK4's): NOT
-  merged (branch walk6). But WALK4's films and WALK5/6's came from DIFFERENT film tools and the critics knew which was "after";
-  the side critic's worst note (a 10 cm skate at 3.33 s) may be the film tool. WALK7 (ops/research/TASK_WALK7.md, RUNNING):
-  what moves him there, ONE film tool, MAIN v walk6 scored BLIND, then the hips arrive with the trailing foot. Older line:
-- WALKING (S600, WALK5 landed): THE TAKE IS THE FIX - AND THE GAME MUST PLAY THE TAKE. WALK5 passed every test (no still frame, the
-  twitch gone: torso 54 -> 10.6 mm a frame) and FAILED its critics (dense stop 6 / 5 / 5, weight 5-6; 6 fps scores fell under
-  WALK4's): NOT merged (branch walk5). Cause named three rounds running: FREE PLAY holds a wait take's hips (the weight cannot
-  move while he stands) and bends the lead foot at a chain cut. WALK6 (ops/research/TASK_WALK6.md, RUNNING) fixes the PLAYER so
-  the take shows as authored, measured per foot first; still no correction layer. Older line:
+- WALKING (S600, rounds 5-7 MERGED 039e20f9c): THE TAKE IS THE FIX, THE GAME MUST PLAY THE TAKE, THE FILM MUST SHOW THE GAME - AND A
+  SET IS JUDGED BLIND ON ONE TOOL. The "10 cm skate" that sank two rounds was the old film tool placing him on a filmed frame.
+  On tools/walk7_film.gd, scored blind: old main 88, walk6 94, round 7 (st_*_g) 100 of 140 (side 8/7/7/7, front 8/8/8/7, dense 1
+  7/6/6, dense 2 8/7/6; bar 7 everywhere, so WALK7 printed FAILED). Merged by S600 as a SQUASH (its branch history held 46 MB of
+  frame pictures): better than what he had on 13 of 14 axes; the seven walk tests pass on main at `--fixed-fps 30` (they are not
+  in the nightly list). HIS EYE DECIDES: Q-S294-397 with the side-by-side film (ops/previews/s600_walk7/, review page). WALK8
+  (ops/research/TASK_WALK8.md, RUNNING): the lift out of a stop, the landing after a chain, the load seen from the front - each
+  measured in the game first, blind against V. Still no correction layer in scripts/fight3d or scripts/freeplay. Older line:
 - WALKING (S599): THE TAKE IS THE FIX, AND IT IS WORKING. WALK4 is merged (every ruler bar passes; critics side 8/8/7/8, front
   8/7/8/8). HIS RULING: "Fix the stop first" -> WALK5 (ops/research/TASK_WALK5.md). No layer, timer or offset in scripts/fight3d or
   scripts/freeplay. The practice room waits for a walk he accepts ("i still have not seen a good simple walking animation from you").
@@ -58,8 +54,10 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   sits close to a leaning cross.
 - Q-S294-396 "Mix critic's 10/10 screen: jab, counter, switch-feint and circle keys, a his-habits panel. Build toward it?"
   (docs/rtmix1/critic_a_10.png; Yes, toward this / Habits panel first / I play first).
-- His play of THE MIX v0.600.3 (S600: blocks pay for a read, the feint works, the clinch has a price and the opponent clinches too; http://127.0.0.1:8797/rt.html, board button THE MIX): combos in, screen fits any window. His first
+- His play of THE MIX v0.600.4 (S600: blocks pay for a read, the feint works, the clinch has a price and the opponent clinches too; http://127.0.0.1:8797/rt.html, board button THE MIX): combos in, screen fits any window. His first
   play: "cant see anything", "and they fly", "why all punches go to cooldown , how you do ccombos ?" - all three fixed in .5.
+- Q-S294-397 "New walk beside the old one (13 s film, side camera). Is the new one better?" (Yes, keep it / No, old one back /
+  Both still wrong). "No" = revert 039e20f9c's FreeKeys take names to st_*_d / st_wait_d and stop WALK8; "Both" = his marks first.
 - Q-S294-394 "Boots stay on the floor when a punch lands (before / after films on the review page) - OK?".
 - Q-S294-395 "Holo on every card: small faces get it, defence shows the covered part in blue - OK?" (docs/cardface6/sheet.png,
   docs/CARDFACE6_RESULT.md; mock-up page proto/twohands/cardface6.html). OK -> build the web half, then the .exe (the result page
@@ -83,14 +81,15 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   (Fight4Kit only); three tests still open the old 3D fight view the player no longer reaches. The crit frames' .import files are
   not in git: a fresh checkout or an export from a clean worktree needs a headless import first. ops/Tools/check_workflow.py
   `branch` is BROKEN on this repo (it looks for Godot/tests and an empty base): fix it before the next merge leans on it.
-- RTMIX5: LAUNCHED 07:15, S600 terminal tab c9 (main checkout, node only). Collect docs/RTMIX5_RESULT.md; rerun bars=3 and
-  probe=grid yourself; a fail may name a LIVE CANDIDATE.
+- RTMIX5: LANDED 07:45, FAILED; its candidate is live as v0.600.4 (see THE MIX above). Tab closed. The mix has NO worker now.
+- CHECKWF1: LAUNCHED 07:52, S600 terminal tab (worktree E:/FightCamp/wt/nightred598, branch checkwf1; python only; does not merge).
+  Collect docs/CHECKWF1_RESULT.md there: run its gate on a real branch yourself, merge by diff.
 - PROGRESS4: LANDED and collected (522377b6d; see the PROGRESSION line above) -> PROGRESS5 briefed.
 - WALK5: LANDED, FAILED on its critics, not merged (see WALKING above); its before / after film is on the review page.
-- WALK6: LANDED 06:47, FAILED on its critics, not merged (see WALKING above). Tab closed.
-- WALK7: LAUNCHED 06:50, S600 terminal tab c8 (worktree E:/FightCamp/wt/walk2b, branch walk7 off walk6; films main from the main
-  checkout read only; holds Cascadeur; does not merge). Collect docs/WALK7_RESULT.md there: open the films and leg-crop strips
-  yourself; on a pass merge by diff and put MAIN v the best set (side camera) on the review page with a board question.
+- WALK6 / WALK7: LANDED and MERGED together (see WALKING above). Tabs closed.
+- WALK8: LAUNCHED 07:58, S600 terminal tab (worktree E:/FightCamp/wt/walk2b, branch walk8 off main; holds Cascadeur; does not
+  merge; prints WALK8 HELD if Q-397 is answered anything but "Yes, keep it"). Collect docs/WALK8_RESULT.md there: open the
+  strips and pull frames from the films yourself (ffmpeg), merge as a squash if frame pictures got into its history.
   The S599 session's old worker tabs are all finished (this session cannot close them).
 - RTMIX_CRIT_B: LANDED (Kalli 4 / 4, ops/research/RTMIX1_CRITIC_BRIEF_B_KALLI.md) -> RTMIX2 (see METHOD). RTMIX2 is node-only
   (20 s a bars run): the session does it itself when the seats are full. RTMIX_CRIT_A waits for RTMIX2.
@@ -102,7 +101,6 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
 - BRIEFED, NOT LAUNCHED (the three PC seats were full all S600, PC RED beside his game) - in this order as seats free:
   1. PROGRESS5 (ops/research/TASK_PROGRESS5.md): node only, main checkout - AFTER LOCK1A lands (both touch the card fight's
      rule files in proto/twohands/core).
-  2. CHECKWF1: repair ops/Tools/check_workflow.py `branch` for this repo (tests/, not Godot/tests; a base rev) - the session's own.
   3. DEFENCE6: brief it from ops/research/DEFENCE_SCOPE_S600.md once LOCK1A's numbers are ported.
   5. CARDFACE6: the mock-up is on the board (Q-395); the build (step 4 of the brief) only after his OK.
   6. RESOLVE2 (ops/research/TASK_RESOLVE2.md): one worker on the fight screen at a time (not beside CARDFACE6's web half).

@@ -26,7 +26,7 @@ export const D = {
   // RTMIX3 (S600): a block is IN TIME if it is up before the reveal - a guess as he starts (from his habits), never a reaction. A guard caught
   // at the WRONG height when the punch shows is stuck there for wrongLock s (no evade, no switch) and the punch lands 20% harder; moving
   // the guard from one height to the other takes switch s to be up.
-  block: { off: 0.75, offLate: 0.4, basicPower: 0.2, pay: 0.4, raise: 0.15, breakOpen: 1.5, switch: 0.5, wrong: 0.2, wrongLock: 1.0 },
+  block: { off: 0.75, offLate: 0.4, basicPower: 0.2, pay: 0.4, raise: 0.15, breakOpen: 1.5, switch: 0.5, wrong: 0, wrongLock: 1.0 },   // RTMIX5 (v0.600.4): wrong 0.2 -> 0, a wrong guess costs the 1 s lock only
   evade: { cost: 10, cd: 6, window: 0.4 },
   // RTMIX3 (S600): a feint that FOOLS him (his guard up at that height, or he evaded it) gives the whole punch back, opens his guard for
   // open s and locks him (no evade, no guard) for lock s - the next punch finds the gap

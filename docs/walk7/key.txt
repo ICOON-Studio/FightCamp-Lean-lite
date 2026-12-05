@@ -1,0 +1,5 @@
+WALK7 blind key (the critics never see this file)
+coin: Math.random() = 0.904428 (< 0.5 -> X = main, else X = walk6), thrown 2026-12-05T05:02:02.987Z
+X = walk6  (branch walk6, its FreeBoxer, st_*_f + st_wait_f)
+Y = main  (main checkout E:/FightCamp/Lean, its FreeBoxer, st_*_d + st_wait_d)
+Both filmed by tools/walk7_film.gd (the same cameras, plan, frame clock).

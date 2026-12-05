@@ -1,0 +1,13 @@
+SET5 tune=card.by!:dmg,block.off:0.6,block.offLate:0.5,F.slugger.power:1.02,F.boxer.power:0.97,F.boxer.habits.ropes.0:body,F.slugger.habits.blocked.0:body,kd.heal!:0.25,kd.countRefill!:5,hp.head:190 bot=- page=- n=360
+  {"row":"reader v reader (habits as set)","n":360,"win":49.4,"stopped":85.8,"len":206,"clinches":0,"kdPerStop":3.72,"draws":0,"tens":0,"cells":{"Silk v Iron":43.3,"Silk v Ghost":23.3,"Iron v Silk":61.7,"Iron v Ghost":23.3,"Ghost v Silk":71.7,"Ghost v Iron":73.3}}
+SET5 PASS reader v reader (habits as set): 49.4 (bar 42-58)
+SET5 FAIL reader v reader (habits as set) stopped: 85.8 (bar 8-25)
+SET5 FAIL reader v reader (habits as set) kdPerStop: 3.72 (bar 2-3.5)
+SET5 PASS reader v reader (habits as set) draws: 0 (bar 0-12)
+SET5 PASS reader v reader (habits as set) tens: 0 (bar 0-35)
+SET5 FAIL fighter Silk, reader v reader: 33.3 (bar 42-58)
+SET5 PASS fighter Iron, reader v reader: 42.1 (bar 42-58)
+SET5 FAIL fighter Ghost, reader v reader: 74.6 (bar 42-58)
+SET5 PASS Silk v Iron, reader v reader: 40.8 (bar 38-62)
+RTMIX5 SET fails=4 [reader v reader (habits as set) stopped 85.8; reader v reader (habits as set) kdPerStop 3.72; fighter Silk, reader v reader 33.3; fighter Ghost, reader v reader 74.6]
+RTMIX5 SET DONE

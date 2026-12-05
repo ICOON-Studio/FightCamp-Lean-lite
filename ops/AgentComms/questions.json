@@ -10400,6 +10400,24 @@
       "note": null,
       "answered_at": null,
       "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-397",
+      "asked": "2026-12-05T05:54:48.040105+00:00",
+      "session": "S294",
+      "text": "New walk beside the old one (13 s film, side camera). Is the new one better?",
+      "options": [
+        "Yes, keep it",
+        "No, old one back",
+        "Both still wrong"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-397_0_walk_today_v_new_side.mp4"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }

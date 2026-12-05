@@ -85,25 +85,27 @@
    "eta": "about 3 hours",
    "note": "LAUNCHED S600 05:08 in this session's terminal tab c3 (Opus 5.5, auto); main checkout, node probes; reads DEFENCE5 + DEFENCE_SCOPE_S600."
   },
-  "RTMIX5": {
+  "CHECKWF1": {
    "agent": "claude-console",
-   "title": "The mix round 5: the judges' margin, the knockdown heal, even habits - so a read pays",
+   "title": "The branch check before a merge works on this repo again (it crashed on the red-tests branch)",
    "status": "running",
-   "brief": "ops/research/TASK_RTMIX5.md",
-   "note": "LAUNCHED S600 07:15 in this session's terminal tab c9 (Opus 5.5, auto); main checkout, node only; a pass = v0.600.4, a fail may name a LIVE CANDIDATE for Claude to rerun.",
-   "started": "2026-12-05T07:15+02:00",
-   "eta": "about 1 hour"
+   "started": "2026-12-05T07:52+02:00",
+   "branch": "checkwf1",
+   "worktree": "E:/FightCamp/wt/nightred598",
+   "brief": "ops/research/TASK_CHECKWF1.md",
+   "eta": "about 1 hour",
+   "note": "LAUNCHED S600 07:52 in this session's terminal tab (Opus 5.5, auto); reuses the nightred598 worktree (E: 22 GB free); python only; does not merge - Claude reads the diff, runs it on a branch, merges."
   },
-  "WALK7": {
+  "WALK8": {
    "agent": "claude-console",
-   "title": "Walking round 7: one camera tool, today's walk v the new one scored blind, then the hips arrive with the back foot",
+   "title": "Walking round 8: the three things blind critics still name - the lift out of a stop, the landing after two steps, the weight shift seen from the front",
    "status": "running",
-   "started": "2026-12-05T06:50+02:00",
-   "branch": "walk7",
+   "started": "2026-12-05T07:58+02:00",
+   "branch": "walk8",
    "worktree": "E:/FightCamp/wt/walk2b",
-   "brief": "ops/research/TASK_WALK7.md",
+   "brief": "ops/research/TASK_WALK8.md",
    "eta": "about 2 hours",
-   "note": "LAUNCHED S600 06:50 in this session's terminal tab c8 (Opus 5.5, auto); off origin/walk6; films main from the main checkout read only; holds Cascadeur; does not merge - Claude opens the films and strips, merges, and puts MAIN v the best set in front of the owner."
+   "note": "LAUNCHED S600 07:58 in this session's terminal tab (Opus 5.5, auto); off origin/main; holds Cascadeur; HELD if Q-S294-397 is answered anything but \"Yes, keep it\"; does not merge - Claude opens the films and strips and merges (SQUASH if frames got into its history)."
   }
  },
  "codex_budget": {
