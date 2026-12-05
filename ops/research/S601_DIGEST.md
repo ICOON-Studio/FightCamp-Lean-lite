@@ -112,3 +112,24 @@ slots keep the bars) + a mock-up of the strip, after DEFENCE6 lands (its habits 
 - Refined by him: uncovering by PATTERN seen (1st ?-?-?-?, 2nd attack-stepin-attack-stepback, 3rd all; a changed pattern reads
   stepin-?-?-?). Claude's reading: movement known per move once seen, punches / guards per pattern. READSTRIP1 must give each
   house style a book of 3-4 favourite sequences and a rule for when he leaves one (after it was punished).
+
+## Stage 9 - LIVEGUARD2 collected (merged as proof b43f019b1), GROUNDVIEW1 launched (tab c8), research widened
+- LIVEGUARD2: ROOT CAUSE of "robots" = scripts/fight3d/v2/GuardHold.gd holds BOTH wrists at the face on every "fidget" take.
+  Real film (72 s coded by eye): a glove off the guard 42% of the time, an event every 2.3 s, kinds paw 44 / drop 16 / balance 3.
+  Our mix: 16 events, a start every 2.0 s, glove off 23-24% (old loops 0%). To reach 42%: a held lead-low loop (2-3 s).
+  Film sent + Q-S294-407 ("Yes, re-render|Hands lower, longer|Still robots"). RERENDER1 waits on his answer. GuardHold itself is
+  unchanged in the game: a later task.
+- His asks tonight: effects on the opponent ("disable 2 attacks for the next turn or lower guard for 1 round") -> SYNERGY1 second
+  set; the BoardGameGeek mechanics list -> BGGMECH1 (John, the fight) and, after "expand the research also for th ewhole scope of
+  the game like training and player progression", BGGMECH2 (Kalli, SQ378: the send failed once, the queue retries).
+- READSTRIP1: Kalli answered (pick: OPENER KEY - the first two cards are the pattern's key; only a Feint lies; one paid look;
+  toy 58-60%). John still writing (47 KB so far).
+
+## Stage 10 - GROUNDVIEW1 collected and merged (d6a635abc; tools + docs only), READSTRIP scope written
+- Films (ops/previews/s601_groundview1): double, single, stuffed shot with the camera rising side -> top-down in 1 s; the escape
+  path (shrimp 989, guard 990, hip bump 695 + sweep 736) from above. Page docs/groundview1/tree.html (+ tree.png): his card with
+  a 3-beat timing strip and the counter window, three escape cards with odds for a strong / flexible / tired man. Joins 0.0-0.1 cm.
+- THE COUNT: 13 of 195 takedown / escape / sweep recordings pass the bars pure on our men; a limb sits 5-17 cm inside the other
+  body in 182 (forearms in 84). From ABOVE that shows - I had told him a top view would hide much of it: CORRECTED to him.
+- Hours per move NOT measured (no fix was allowed this round): GROUNDFIX1 = author ONE move (989) and time it.
+- READSTRIP_SCOPE_S601.md: John + Kalli combined; three pattern keys to probe after DEFENCE6.

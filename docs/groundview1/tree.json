@@ -1,0 +1,510 @@
+{
+ "_doc": "GROUNDVIEW1 escape tree, hand-checked (S601): moves = GrappleMap transition ids, played in order; odds = [better, same, worse] % per bottom man - FIRST NUMBERS, to be probed",
+ "rules": {
+  "base": {
+   "right": [
+    55,
+    30,
+    15
+   ],
+   "half": [
+    15,
+    70,
+    15
+   ],
+   "wrong": [
+    5,
+    25,
+    70
+   ]
+  },
+  "attr_pts": 0.3,
+  "read_pts_per_beat": 8,
+  "feint": [
+   30,
+   0.6,
+   12
+  ],
+  "pays": {
+   "1": "loses a little ground",
+   "2": "a position",
+   "3": "a submission door"
+  },
+  "tired_pts": 15,
+  "half_cap": 2,
+  "escape": "two RIGHT results in a row",
+  "reversal": "three",
+  "wrong": "opens his submission door: the tree ends"
+ },
+ "men": {
+  "strong": {
+   "strength": 78,
+   "flexibility": 45,
+   "technique": 55,
+   "explosiveness": 68,
+   "cardio": 60,
+   "fight_iq": 50,
+   "stamina_left": 1.0,
+   "weight_gap_kg": 0
+  },
+  "flexible": {
+   "strength": 48,
+   "flexibility": 82,
+   "technique": 65,
+   "explosiveness": 55,
+   "cardio": 60,
+   "fight_iq": 55,
+   "stamina_left": 1.0,
+   "weight_gap_kg": 0
+  },
+  "tired": {
+   "strength": 60,
+   "flexibility": 60,
+   "technique": 60,
+   "explosiveness": 55,
+   "cardio": 40,
+   "fight_iq": 50,
+   "stamina_left": 0.2,
+   "weight_gap_kg": 0
+  }
+ },
+ "steps": [
+  {
+   "at": 99,
+   "title": "side control elbow level",
+   "reads": "pinned in side control",
+   "top": {
+    "move": [
+     2084
+    ],
+    "title": "steps over to mount",
+    "beats": 3,
+    "window": [
+     1,
+     2
+    ],
+    "feint": false,
+    "lands": "mounted",
+    "read_bonus": 16,
+    "pays": "a submission door",
+    "recording": [
+     {
+      "id": 2084,
+      "title": "step over"
+     }
+    ],
+    "tell_feint": {
+     "strong": 54,
+     "flexible": 57,
+     "tired": 54
+    }
+   },
+   "cards": [
+    {
+     "kind": "right",
+     "moves": [
+      989
+     ],
+     "who": "bottom",
+     "says": "frame, hip out",
+     "attrs": [
+      "flexibility",
+      "technique"
+     ],
+     "titles": [
+      "shrimp escape"
+     ],
+     "start": 99,
+     "land": 62,
+     "land_title": "recovering guard",
+     "land_standing": null,
+     "film": "card_989",
+     "odds": {
+      "strong": [
+       68,
+       29,
+       3
+      ],
+      "flexible": [
+       70,
+       27,
+       3
+      ],
+      "tired": [
+       59,
+       30,
+       11
+      ]
+     }
+    },
+    {
+     "kind": "half",
+     "moves": [
+      1197
+     ],
+     "who": "bottom",
+     "says": "frame with both arms",
+     "attrs": [
+      "strength"
+     ],
+     "titles": [
+      "bottom gets c-cups"
+     ],
+     "start": 99,
+     "land": 26,
+     "land_title": "judo side vs double c-cups",
+     "land_standing": 4,
+     "film": "card_1197",
+     "odds": {
+      "strong": [
+       35,
+       62,
+       3
+      ],
+      "flexible": [
+       29,
+       68,
+       3
+      ],
+      "tired": [
+       19,
+       70,
+       11
+      ]
+     }
+    },
+    {
+     "kind": "wrong",
+     "moves": [
+      866,
+      860
+     ],
+     "who": "bottom, then top",
+     "says": "turns away - he takes the back",
+     "attrs": [
+      "fight_iq"
+     ],
+     "door": "rear naked choke",
+     "titles": [
+      "bottom turns away",
+      "bottom turns away, top gets seatbelt"
+     ],
+     "start": 99,
+     "land": 304,
+     "land_title": "fetal w/ seat belt",
+     "land_standing": 1,
+     "film": "card_866_860",
+     "odds": {
+      "strong": [
+       5,
+       25,
+       70
+      ],
+      "flexible": [
+       6,
+       25,
+       69
+      ],
+      "tired": [
+       3,
+       22,
+       75
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "at": 62,
+   "title": "recovering guard",
+   "reads": "recovering guard",
+   "top": {
+    "move": [
+     816
+    ],
+    "title": "x-pass",
+    "beats": 2,
+    "window": [
+     1,
+     2
+    ],
+    "feint": true,
+    "lands": "knee on belly",
+    "read_bonus": 8,
+    "pays": "a position",
+    "recording": [
+     {
+      "id": 816,
+      "title": "x pass"
+     }
+    ],
+    "tell_feint": {
+     "strong": 42,
+     "flexible": 45,
+     "tired": 42
+    }
+   },
+   "cards": [
+    {
+     "kind": "right",
+     "moves": [
+      990
+     ],
+     "who": "bottom",
+     "says": "knee in, close the guard",
+     "attrs": [
+      "flexibility",
+      "technique"
+     ],
+     "titles": [
+      "to full guard"
+     ],
+     "start": 62,
+     "land": 265,
+     "land_title": "distance closed guard",
+     "land_standing": 7,
+     "film": "card_990",
+     "odds": {
+      "strong": [
+       63,
+       30,
+       7
+      ],
+      "flexible": [
+       68,
+       29,
+       3
+      ],
+      "tired": [
+       51,
+       30,
+       19
+      ]
+     }
+    },
+    {
+     "kind": "half",
+     "moves": [
+      1717
+     ],
+     "who": "top",
+     "says": "he pins knee and hip: half guard",
+     "attrs": [
+      "strength"
+     ],
+     "titles": [
+      "control knee+hip"
+     ],
+     "start": 62,
+     "land": 485,
+     "land_title": "half guard knee+hip control",
+     "land_standing": 6,
+     "film": "card_1717",
+     "odds": {
+      "strong": [
+       30,
+       67,
+       3
+      ],
+      "flexible": [
+       22,
+       70,
+       8
+      ],
+      "tired": [
+       11,
+       70,
+       19
+      ]
+     }
+    },
+    {
+     "kind": "wrong",
+     "moves": [
+      1401,
+      816
+     ],
+     "who": "top",
+     "says": "stays flat - he stands and x-passes",
+     "attrs": [
+      "cardio"
+     ],
+     "door": "knee on belly, then the arm",
+     "titles": [
+      "stand up",
+      "x pass"
+     ],
+     "start": 62,
+     "land": 193,
+     "land_title": "knee on belly center",
+     "land_standing": 3,
+     "film": "card_1401_816",
+     "odds": {
+      "strong": [
+       8,
+       25,
+       67
+      ],
+      "flexible": [
+       8,
+       25,
+       67
+      ],
+      "tired": [
+       3,
+       22,
+       75
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "at": 265,
+   "title": "distance closed guard",
+   "reads": "closed guard",
+   "top": {
+    "move": [
+     718
+    ],
+    "title": "stands to break the guard",
+    "beats": 1,
+    "window": [
+     1
+    ],
+    "feint": false,
+    "lands": "guard broken",
+    "read_bonus": 0,
+    "pays": "loses a little ground",
+    "recording": [
+     {
+      "id": 718,
+      "title": "stand up"
+     }
+    ],
+    "tell_feint": {
+     "strong": 30,
+     "flexible": 33,
+     "tired": 30
+    }
+   },
+   "cards": [
+    {
+     "kind": "right",
+     "moves": [
+      695,
+      736
+     ],
+     "who": "bottom",
+     "says": "hip bump sweep - he is on top",
+     "attrs": [
+      "strength",
+      "explosiveness"
+     ],
+     "reversal": true,
+     "titles": [
+      "hip bump",
+      "sweep finish"
+     ],
+     "start": 265,
+     "land": 150,
+     "land_title": "mount",
+     "land_standing": 2,
+     "film": "card_695_736",
+     "odds": {
+      "strong": [
+       62,
+       30,
+       8
+      ],
+      "flexible": [
+       55,
+       30,
+       15
+      ],
+      "tired": [
+       42,
+       30,
+       28
+      ]
+     }
+    },
+    {
+     "kind": "half",
+     "moves": [
+      1539
+     ],
+     "who": "bottom",
+     "says": "fakes the pendulum, pins a shoulder",
+     "attrs": [
+      "technique"
+     ],
+     "titles": [
+      "fake pendulum sweep to shoulder pin"
+     ],
+     "start": 265,
+     "land": 433,
+     "land_title": "full guard shoulder pin w/ bicep ride",
+     "land_standing": 7,
+     "film": "card_1539",
+     "odds": {
+      "strong": [
+       16,
+       70,
+       14
+      ],
+      "flexible": [
+       20,
+       70,
+       10
+      ],
+      "tired": [
+       3,
+       70,
+       27
+      ]
+     }
+    },
+    {
+     "kind": "wrong",
+     "moves": [
+      718,
+      1191
+     ],
+     "who": "top",
+     "says": "lets him posture - guard broken",
+     "attrs": [
+      "strength"
+     ],
+     "door": "the pass",
+     "titles": [
+      "stand up",
+      "break guard using knee"
+     ],
+     "start": 265,
+     "land": 7,
+     "land_title": "combat base vs freshly broken guard",
+     "land_standing": 7,
+     "film": "card_718_1191",
+     "odds": {
+      "strong": [
+       13,
+       25,
+       62
+      ],
+      "flexible": [
+       4,
+       25,
+       71
+      ],
+      "tired": [
+       3,
+       23,
+       74
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

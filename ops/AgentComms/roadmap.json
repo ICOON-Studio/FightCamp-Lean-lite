@@ -5629,7 +5629,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-05 21:11 board_sync",
+  "updated": "2026-12-05 22:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5905,21 +5905,11 @@
    "KICKFILTER1": "Kickboxing hand: filter buttons (head, body, kick) instead of every card at once - your comment",
    "PROGRESS6": "Progression round 6: why every upgrade now ends fights early (the bot keeping stamina back?), then re-size the stamina upgrade",
    "RESOLVE4B": "Beat screen, the rest: live round count in the score boxes, damage chips on the ring in the .exe, his answers as counts; then a fresh critic",
-   "READSTRIP1": "The \"?\" strip: research on how reading the opponent stays a puzzle (John), three designs with numbers (Kalli); then a probe and a mock-up"
+   "READSTRIP1": "The \"?\" strip: research on how reading the opponent stays a puzzle (John), three designs with numbers (Kalli); then a probe and a mock-up",
+   "BGGMECH": "The mechanics list read for the whole game: training, progression, traits (Kalli) and the fight (John)",
+   "GROUNDFIX1": "Ground, next: clean ONE move by hand (the shrimp escape) and time it - that number sizes the whole job"
   },
   "working_now": [
-   {
-    "title": "The card-rules cup: Fable, Opus, Ziva, John, Gemma play and rate each version, fix round between, target 7.5-8",
-    "who": "claude-console",
-    "started": "2026-12-04T17:14+02:00",
-    "run": "CUP598"
-   },
-   {
-    "title": "OVERHAND3",
-    "who": "",
-    "started": "2026-12-05T03:05+02:00",
-    "run": "OVERHAND3"
-   },
    {
     "title": "Kickboxing balance from your review: the Teep, a real leg slide + a legs corner card, Rub the ribs, the press, the Head Kick",
     "who": "claude-console",
@@ -5931,21 +5921,15 @@
     "who": "claude-console",
     "started": "2026-12-05T16:45+02:00",
     "run": "DEFENCE6"
-   },
-   {
-    "title": "Fighters stand on the canvas (boot shadows in both homes), then the beat screen rebuilt to one verdict card",
-    "who": "claude-console",
-    "started": "2026-12-05T18:30+02:00",
-    "run": "GROUND1"
-   },
-   {
-    "id": "READSTRIP1",
-    "who": "John + Kalli",
-    "after": "their answers",
-    "title": "The \"?\" strip: research on how reading the opponent stays a puzzle (John), three designs with numbers (Kalli); then a probe and a mock-up"
    }
   ],
   "next": [
+   {
+    "id": "GROUNDFIX1",
+    "who": "console worker",
+    "after": "your look at the films",
+    "title": "Ground, next: clean ONE move by hand (the shrimp escape) and time it - that number sizes the whole job"
+   },
    {
     "id": "RESOLVE4B",
     "who": "console worker",
@@ -5957,12 +5941,6 @@
     "who": "console worker",
     "after": "a free PC seat",
     "title": "Progression round 6: why every upgrade now ends fights early (the bot keeping stamina back?), then re-size the stamina upgrade"
-   },
-   {
-    "id": "GROUNDVIEW1",
-    "who": "console worker",
-    "after": "a free PC seat (4 running)",
-    "title": "Ground look proof: single and double leg to the mat, camera to top-down, one escape as right and wrong steps"
    },
    {
     "id": "SYNERGY1",
@@ -6781,6 +6759,16 @@
   },
   "done_recently": [
    {
+    "id": "GROUNDVIEW1",
+    "who": "console worker",
+    "title": "Ground look proof: three takedown films from above, the escape cards page; 13 of 195 recordings are clean on our bodies"
+   },
+   {
+    "id": "LIVEGUARD2",
+    "who": "console worker",
+    "title": "Waiting men with moving hands: film on the board (Q-407); the old hold kept both gloves at the face"
+   },
+   {
     "id": "GROUND1",
     "who": "console worker",
     "title": "Boots on the floor: the shadow starts at the sole in both versions"
@@ -7227,13 +7215,17 @@
     {
      "text": "Upgrades 5: jab pay works, rest no",
      "who": "agent"
+    },
+    {
+     "text": "Guard hands move: film (Q-407)",
+     "who": "agent"
+    },
+    {
+     "text": "Ground from above: films + page",
+     "who": "agent"
     }
    ],
    "now": [
-    {
-     "text": "Guard hands that move (film)",
-     "who": "agent"
-    },
     {
      "text": "Defence 6: habits you can read",
      "who": "agent"
@@ -7244,6 +7236,10 @@
     },
     {
      "text": "? strip: research (John, Kalli)",
+     "who": "agent"
+    },
+    {
+     "text": "Mechanics list: whole game",
      "who": "agent"
     }
    ],
@@ -7346,10 +7342,6 @@
     },
     {
      "text": "Shadows under the boots (web)",
-     "who": "claude"
-    },
-    {
-     "text": "Ground look proof (takedowns)",
      "who": "claude"
     },
     {

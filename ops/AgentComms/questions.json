@@ -10589,6 +10589,24 @@
       "answered_at": "2026-12-05T16:16:29Z",
       "seen_by_claude": true,
       "comment_only": false
+    },
+    {
+      "id": "Q-S294-407",
+      "asked": "2026-12-05T20:09:25.464511+00:00",
+      "session": "S294",
+      "text": "Hands now move while they wait (20 s film: old first, new last). Enough to re-render every punch?",
+      "options": [
+        "Yes, re-render",
+        "Hands lower, longer",
+        "Still robots"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-407_0_liveguard2_film.mp4"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }

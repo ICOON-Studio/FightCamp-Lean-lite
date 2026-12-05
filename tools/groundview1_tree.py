@@ -6,6 +6,7 @@ read from the map's tags; every recorded move out of a position is then RIGHT (s
 The tool finds start positions that offer all three at every step for DEPTH steps and writes the best tree as JSON.
 
     python tools/groundview1_tree.py [--start side_control|mount|back] [--depth 3] [--out docs/groundview1/tree.json]
+    python tools/groundview1_tree.py --picked     # the hand-checked tree the page shows (PICK below)
 
 No game file reads this yet: it is the look proof's data (ops/research/TASK_GROUNDVIEW1.md).
 """
@@ -172,13 +173,122 @@ def right_path_len(node):
     return n
 
 
+# ---- S601 the hand-checked tree (--picked): every card a real recording, the RIGHT path joined position to position ----
+# Read by hand from the cards' titles and frames (the family tree above sorts by tags and cannot tell who moves, and
+# scores a sweep's landing as if the bottom man were still under). A card of two recordings plays them back to back.
+PICK = [
+    {"at": 99, "reads": "pinned in side control", "top": {"move": [2084], "title": "steps over to mount", "beats": 3,
+                                                        "window": [1, 2], "feint": False, "lands": "mounted"},
+     "cards": [
+         {"kind": "right", "moves": [989], "who": "bottom", "says": "frame, hip out", "attrs": ["flexibility", "technique"]},
+         {"kind": "half", "moves": [1197], "who": "bottom", "says": "frame with both arms", "attrs": ["strength"]},
+         {"kind": "wrong", "moves": [866, 860], "who": "bottom, then top", "says": "turns away - he takes the back",
+          "attrs": ["fight_iq"], "door": "rear naked choke"}]},
+    {"at": 62, "reads": "recovering guard", "top": {"move": [816], "title": "x-pass", "beats": 2, "window": [1, 2],
+                                                  "feint": True, "lands": "knee on belly"},
+     "cards": [
+         {"kind": "right", "moves": [990], "who": "bottom", "says": "knee in, close the guard", "attrs": ["flexibility", "technique"]},
+         {"kind": "half", "moves": [1717], "who": "top", "says": "he pins knee and hip: half guard", "attrs": ["strength"]},
+         {"kind": "wrong", "moves": [1401, 816], "who": "top", "says": "stays flat - he stands and x-passes",
+          "attrs": ["cardio"], "door": "knee on belly, then the arm"}]},
+    {"at": 265, "reads": "closed guard", "top": {"move": [718], "title": "stands to break the guard", "beats": 1,
+                                                "window": [1], "feint": False, "lands": "guard broken"},
+     "cards": [
+         {"kind": "right", "moves": [695, 736], "who": "bottom", "says": "hip bump sweep - he is on top",
+          "attrs": ["strength", "explosiveness"], "reversal": True},
+         {"kind": "half", "moves": [1539], "who": "bottom", "says": "fakes the pendulum, pins a shoulder", "attrs": ["technique"]},
+         {"kind": "wrong", "moves": [718, 1191], "who": "top", "says": "lets him posture - guard broken",
+          "attrs": ["strength"], "door": "the pass"}]},
+]
+# FIRST NUMBERS (a look proof, to be probed): each card's three likeliest results, better / same / worse, in points.
+BASE = {"right": (55, 30, 15), "half": (15, 70, 15), "wrong": (5, 25, 70)}
+ATTR_PTS = 0.30         # points of "better" per attribute point over 50 (0-100 scale), taken from "worse"
+READ_PTS = 8            # the defender's read: + better per beat the top man's attack takes over 1, inside the window
+FEINT_BASE, FEINT_IQ, FEINT_BEAT = 30, 0.6, 12   # % to tell a feint: base + per fight-IQ point over 50 + per beat over 1
+PAYS = {1: "loses a little ground", 2: "a position", 3: "a submission door"}   # what his attack wins when it lands
+TIRED_PTS = 15          # a man with his stamina gone loses this much "better" on every card
+# Three bottom men side by side (NoGi stats 0-100; technique / fight_iq from the fighter sheet's 1-10 x 10).
+MEN = {
+    "strong": {"strength": 78, "flexibility": 45, "technique": 55, "explosiveness": 68, "cardio": 60, "fight_iq": 50,
+               "stamina_left": 1.0, "weight_gap_kg": 0},
+    "flexible": {"strength": 48, "flexibility": 82, "technique": 65, "explosiveness": 55, "cardio": 60, "fight_iq": 55,
+                 "stamina_left": 1.0, "weight_gap_kg": 0},
+    "tired": {"strength": 60, "flexibility": 60, "technique": 60, "explosiveness": 55, "cardio": 40, "fight_iq": 50,
+              "stamina_left": 0.2, "weight_gap_kg": 0},
+}
+
+
+def odds(card, man, top):
+    better, same, worse = BASE[card["kind"]]
+    pts = sum(man[a] - 50 for a in card["attrs"]) / len(card["attrs"]) * ATTR_PTS
+    if "strength" in card["attrs"]:
+        pts -= man["weight_gap_kg"] * 0.8   # strength v his weight: each kg he has on you
+    if card["kind"] != "wrong" and top["beats"] > 1:
+        pts += READ_PTS * (top["beats"] - 1)
+    if man["stamina_left"] < 0.4:
+        pts -= TIRED_PTS
+    better = max(3.0, min(90.0, better + pts))
+    worse = max(3.0, worse - pts)
+    tot = better + same + worse
+    return [round(100 * better / tot), round(100 * same / tot), 100 - round(100 * better / tot) - round(100 * same / tot)]
+
+
+def picked():
+    g = json.load(open(GRAPH, encoding="utf-8"))
+    tr = {t["id"]: t for t in g["transitions"]}
+    pos = {p["id"]: p for p in g["positions"]}
+    steps = []
+    for node in PICK:
+        top = dict(node["top"])
+        top["read_bonus"] = READ_PTS * (top["beats"] - 1)
+        top["pays"] = PAYS[top["beats"]]
+        top["recording"] = [{"id": m, "title": _title(tr[m])} for m in top["move"]]
+        top["tell_feint"] = {k: round(FEINT_BASE + FEINT_IQ * (v["fight_iq"] - 50) + FEINT_BEAT * (top["beats"] - 1))
+                             for k, v in MEN.items()}
+        cards = []
+        for c in node["cards"]:
+            first, last = tr[c["moves"][0]], tr[c["moves"][-1]]
+            for a, b in zip(c["moves"], c["moves"][1:]):
+                assert tr[a]["to"] == tr[b]["from"], ("not joined", a, b)
+            assert first["from"] == node["at"], ("card does not start here", c["moves"], node["at"])
+            land = last["to"]
+            cards.append(dict(c, titles=[_title(tr[m]) for m in c["moves"]], start=node["at"], land=land,
+                              land_title=_title(pos[land]) if land is not None else "",
+                              land_standing=standing(pos.get(land)), film="card_" + "_".join(map(str, c["moves"])),
+                              odds={k: odds(c, v, top) for k, v in MEN.items()}))
+        steps.append({"at": node["at"], "title": _title(pos[node["at"]]), "reads": node["reads"], "top": top,
+                      "cards": cards})
+    for a, b in zip(steps, steps[1:]):   # the RIGHT card lands where the next step starts: no hidden link
+        right = next(c for c in a["cards"] if c["kind"] == "right")
+        assert right["land"] == b["at"], ("right path broken", right["moves"], b["at"])
+    return {"_doc": "GROUNDVIEW1 escape tree, hand-checked (S601): moves = GrappleMap transition ids, played in order; "
+                    "odds = [better, same, worse] % per bottom man - FIRST NUMBERS, to be probed",
+            "rules": {"base": BASE, "attr_pts": ATTR_PTS, "read_pts_per_beat": READ_PTS, "feint": [FEINT_BASE, FEINT_IQ, FEINT_BEAT],
+                      "pays": PAYS, "tired_pts": TIRED_PTS, "half_cap": 2,
+                      "escape": "two RIGHT results in a row", "reversal": "three", "wrong": "opens his submission door: the tree ends"},
+            "men": MEN, "steps": steps}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--start", default="side_control")
     ap.add_argument("--depth", type=int, default=3)
     ap.add_argument("--out", default=os.path.join(ROOT, "docs", "groundview1", "tree.json"))
     ap.add_argument("--families", action="store_true", help="one place per standing, not per GrappleMap position")
+    ap.add_argument("--picked", action="store_true", help="the hand-checked tree (PICK) with its odds -> docs/groundview1/tree.json")
     a = ap.parse_args()
+    if a.picked:
+        tree = picked()
+        with open(a.out, "w", encoding="utf-8") as fh:
+            json.dump(tree, fh, indent=1)
+        for s in tree["steps"]:
+            print("[%s] %d '%s' - top: %s (%d beats%s)" % (s["reads"], s["at"], s["title"], s["top"]["title"], s["top"]["beats"],
+                                                       ", feint" if s["top"]["feint"] else ""))
+            for c in s["cards"]:
+                print("  %-5s %s %s -> %s  %s" % (c["kind"].upper(), "+".join(map(str, c["moves"])), " / ".join(c["titles"]),
+                                                 c["land_title"], c["odds"]))
+        print("GROUNDVIEW1_TREE picked wrote", a.out)
+        return 0
     pos, out = load()
     scored = sum(1 for p in pos.values() if standing(p) is not None)
     if a.families:

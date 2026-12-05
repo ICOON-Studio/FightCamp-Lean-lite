@@ -71,14 +71,6 @@
    "brief": "ops/research/TASK_DEFENCE6.md",
    "eta": "3-4 hours",
    "note": "LAUNCHED S601 16:45, this session's terminal tab c5 (Opus 5.5, auto). JS probe, scratch in wt_tmp/defence6, nothing ON. Collect docs/DEFENCE6_RESULT.md: bars (reader who learns the tells 55+ v the hedge, fixed-plan search <= 56), then its two critic briefs."
-  },
-  "LIVEGUARD2": {
-   "seat": "claude-console",
-   "tab": "c7",
-   "worktree": "E:/FightCamp/wt/walk2b",
-   "branch": "liveguard2",
-   "brief": "ops/research/TASK_LIVEGUARD2.md",
-   "started": "2026-12-05 20:55"
   }
  },
  "codex_budget": {
