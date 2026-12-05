@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Puncher's Chance - the mix (real-time greybox)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{overflow:hidden;background:#0b0d12;font-family:"Segoe UI",Arial,sans-serif;color:#eef0f4;position:relative;user-select:none}
+#ring{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.frame{position:absolute;top:18px;width:29%}
+.frame.me{left:2%}.frame.him{right:2%;text-align:right}
+.name{font-size:24px;font-weight:700}.sub{font-size:13px;color:#aab1bf;margin-top:2px;letter-spacing:1px}
+.bar{height:18px;background:#1c2029;border:1px solid #333a48;margin-top:7px;position:relative}
+.bar i{position:absolute;top:0;bottom:0;left:0;display:block;transition:width .25s}
+.bar em{position:absolute;top:0;bottom:0;right:0;background:#0b0d12;border-left:2px solid #6b7486}
+.him .bar i{left:auto;right:0}.him .bar em{right:auto;left:0;border-left:0;border-right:2px solid #6b7486}
+.hp i{background:#c8343a}.bd i{background:#a8522c}.st i{background:#3fae5a}
+.bar b{position:absolute;top:-1px;font-size:12px;font-weight:600;line-height:18px;left:8px;text-shadow:0 1px 2px #000}
+.him .bar b{left:auto;right:8px}
+.bar.flash{border-color:#fff}
+.hrow{display:flex;gap:14px;align-items:center;margin-top:6px}.him .hrow{justify-content:flex-end}.nums{min-width:230px}
+.num{font-size:20px;font-weight:700;line-height:1.5}.num small{font-size:12px;color:#aab1bf;letter-spacing:2px;font-weight:400;margin:0 6px}.num.amber{color:#ff9a3c}.num.red{color:#ff5a50}
+.pips{margin-top:8px;font-size:12px;color:#aab1bf;letter-spacing:1px;display:flex;gap:6px;align-items:center}
+.him .pips{justify-content:flex-end}
+.pip{width:14px;height:14px;border:2px solid #6b7486;transform:rotate(45deg)}.pip.on{background:#e0b23c;border-color:#e0b23c}
+.tag{font-size:12px;font-weight:700;padding:2px 7px;border:1px solid #4a5263;color:#8e96a6}.tag.on{color:#111;background:#e9ecf2;border-color:#e9ecf2}.tag.bad{color:#fff;background:#c8343a;border-color:#c8343a}
+.clock{position:absolute;top:14px;left:50%;transform:translateX(-50%);text-align:center}
+.clock .r{font-size:14px;color:#aab1bf;letter-spacing:2px}.clock .t{font-size:40px;font-weight:700;line-height:1.05}
+.clock .sc{font-size:22px;font-weight:700}.clock .sc small{font-size:12px;color:#aab1bf;letter-spacing:2px;display:block;font-weight:400}
+#call{margin-top:6px;font-size:26px;font-weight:800;letter-spacing:2px;min-height:34px;color:#ffd27a}
+.cast{position:absolute;top:250px;right:2%;width:25%;min-width:380px;background:#151920;border:1px solid #3a4150;padding:8px 10px;display:flex;gap:10px;align-items:center;visibility:hidden}
+.cast.on{visibility:visible}
+.cast svg{border:1px solid #4a5263;background:#0f1218;flex:none}
+.cast .w{flex:1}.cast .n{font-size:18px;font-weight:700}.cast .a{font-size:13px;color:#aab1bf}
+.cast .p{height:12px;background:#262b36;margin-top:6px;position:relative}.cast .p i{display:block;height:100%;background:#e0b23c}
+.cast .p u{position:absolute;top:-3px;bottom:-3px;right:0;border-left:2px solid #7fe39a;background:#7fe39a22}
+.cast .p s{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed #aab1bf}
+.dock{position:absolute;left:0;right:0;bottom:0;height:236px;background:linear-gradient(#0b0d1200,#0b0d12f2 30%)}
+.stam{position:absolute;left:50%;transform:translateX(-50%);bottom:200px;width:800px}
+.stam .bar{height:22px;margin:0}.stam .bar b{line-height:22px;font-size:13px}
+#ghost{position:absolute;top:0;bottom:0;background:#0b0d12cc;border-left:2px solid #fff;display:none}
+#mycast{height:5px;background:#262b36;margin-top:3px}#mycast i{display:block;height:100%;width:0;background:#e9ecf2}
+.rows{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;width:800px}
+.row{display:flex;gap:8px;margin-top:8px}
+.sk{width:93px;height:78px;position:relative;border:2px solid #4a5263;background:#151920;overflow:hidden;cursor:pointer}
+.sk svg{display:block;margin:0 auto}
+.sk .nm{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:11.5px;font-weight:600;color:#dfe3ea}
+.sk .k{position:absolute;left:4px;top:2px;font-size:15px;font-weight:700;text-shadow:0 1px 2px #000}
+.sk .c{position:absolute;right:5px;top:2px;font-size:14px;font-weight:700;color:#7fe39a;text-shadow:0 1px 2px #000}
+.sk.off svg,.sk.off .nm{opacity:.28}.sk.off .c.no{color:#ff6b6b}
+.sk .s{position:absolute;inset:0 0 14px 0;display:none;align-items:center;justify-content:center;font-size:22px;font-weight:700;text-shadow:0 1px 3px #000}
+.sk.off .s{display:flex}.sk .s.txt{font-size:12px;color:#ffd27a;letter-spacing:1px}
+.sk.hot{border-color:#fff;background:#222834}
+.lab{font-size:11px;color:#8e96a6;letter-spacing:2px;margin-top:4px}
+.left{position:absolute;left:2%;bottom:16px;width:24%}
+.right{position:absolute;right:2%;bottom:16px;width:24%}
+.st3{display:flex;gap:6px}.st3 .sk{width:auto;flex:1;height:70px}
+.range{margin-top:8px;display:flex;gap:4px}
+.range div{flex:1;text-align:center;font-size:13px;padding:5px 0;background:#151920;border:1px solid #333a48;color:#8e96a6}
+.range .on{background:#e9ecf2;color:#111;font-weight:700}
+.ropes{margin-top:6px;height:8px;background:#1c2029;border:1px solid #333a48}.ropes i{display:block;height:100%;background:#7c8698}
+#log{height:146px;overflow:hidden;display:flex;flex-direction:column-reverse;gap:3px}
+.ln{display:flex;gap:8px;align-items:center;font-size:14px;background:#151920;border-left:4px solid #4a5263;padding:3px 8px}
+.ln.me{border-color:#3d7be0}.ln.him{border-color:#c8343a}.ln b{font-weight:700}.ln .d{color:#ff8a8a;font-weight:700;margin-left:auto}.ln .g{color:#7fe39a;font-weight:700;margin-left:auto}
+#tip{position:absolute;left:2%;bottom:206px;width:340px;z-index:3;background:#10141b;border:1px solid #6b7486;padding:10px 14px;display:none;pointer-events:none}
+#tip h4{font-size:17px;margin-bottom:5px}#tip p{font-size:14px;line-height:1.55}
+#tip .d{color:#ff8a8a;font-weight:700}#tip .g{color:#7fe39a;font-weight:700}#tip small{color:#ffd27a;font-size:13px}
+#menu{position:absolute;inset:0;background:#0b0d12ee;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;z-index:5}
+#menu h1{font-size:34px}#menu p{font-size:16px;color:#c9cfdb;max-width:760px;text-align:center;line-height:1.5}
+.opp{display:flex;gap:14px}.opp div{width:230px;border:2px solid #4a5263;background:#151920;padding:14px;cursor:pointer}
+.opp div:hover{border-color:#fff}.opp b{font-size:20px;display:block}.opp span{font-size:14px;color:#aab1bf;line-height:1.5;display:block;margin-top:6px}
+.ver{position:absolute;left:8px;top:4px;font-size:11px;color:#6b7486;z-index:6}
+.help{position:absolute;right:8px;top:4px;font-size:11px;color:#6b7486;z-index:6}
+</style></head><body>
+<canvas id="ring"></canvas>
+<div class="ver">the mix - greybox v0.599.1 (plain figures, no art yet)</div><div class="help">P pause - Esc menu</div>
+<div class="frame me"><div class="name" id="n0"></div><div class="sub">YOU</div>
+  <div class="hrow"><span id="holo0"></span><div class="nums"><div class="num" id="hp0"></div><div class="num" id="bd0"></div></div></div>
+  <div class="pips"><span>OPENINGS ON HIM</span><span class="pip" id="o00"></span><span class="pip" id="o01"></span><span class="pip" id="o02"></span><span class="tag" id="h0">HURT</span><span class="tag" id="k0">DOWNS 0</span></div></div>
+<div class="frame him"><div class="name" id="n1"></div><div class="sub" id="s1"></div>
+  <div class="hrow"><div class="nums"><div class="num" id="hp1"></div><div class="num" id="bd1"></div><div class="bar st" id="st1"><i></i><em></em><b></b></div></div><span id="holo1"></span></div>
+  <div class="pips"><span class="tag" id="k1">DOWNS 0</span><span class="tag" id="h1">HURT</span><span class="tag" id="e1">EVADE READY</span><span class="pip" id="o10"></span><span class="pip" id="o11"></span><span class="pip" id="o12"></span><span>ON YOU</span></div></div>
+<div class="clock"><div class="r" id="rd"></div><div class="t" id="ck"></div><div class="sc" id="sc"></div><div id="call"></div></div>
+<div class="cast" id="cast"><svg id="casti" width="64" height="64" viewBox="0 0 64 64"></svg><div class="w"><div class="n" id="castn"></div><div class="a" id="casta"></div><div class="p"><i id="castp"></i><u id="castw"></u><s id="castf"></s></div></div></div>
+<div class="dock">
+  <div class="left"><div class="st3" id="stances"></div><div class="lab">HOW HE BOXES ON HIS OWN</div>
+    <div class="range" id="range"><div>CLOSE</div><div>MID</div><div>LONG</div></div><div class="ropes"><i id="ropes"></i></div><div class="lab">ROOM BEHIND YOU</div></div>
+  <div class="stam"><div class="bar st" id="st0"><i></i><em></em><span id="ghost"></span><b></b></div><div id="mycast"><i></i></div></div>
+  <div class="rows"><div class="row" id="punches"></div><div class="row" id="defence"></div></div>
+  <div class="right"><div id="log"></div><div class="lab">LAST EXCHANGES</div></div>
+</div>
+<div id="tip"></div>
+<div id="menu"><h1>The mix</h1>
+  <p>He boxes on his own: he keeps his range, jabs and holds a basic guard. You pick how he boxes (Z X V), throw the power punches (1-6) and answer the other man's big punches: hold Q or E to block, R to evade late, F to cancel your own punch, C to clinch.</p>
+  <div class="opp" id="opp"></div><p id="result"></p></div>
+<script type="module" src="rt/rt_ui.js"></script>
+</body></html>

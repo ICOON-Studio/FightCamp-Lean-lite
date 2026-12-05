@@ -256,7 +256,7 @@
    "eta": "3-5 h once launched",
    "title": "The mix: a rough playable real-time fight - the fighter boxes alone, you cast the power punches, defence and stance; bots check it first",
    "brief": "ops/research/TASK_RTMIX1.md",
-   "note": "Rules + bots + probe written and tuned 7 rounds (proto/twohands/rt, tools/rt). Passing: corner 50.8, turtle 0, evade-only 39.6, spam 33.8, stance-only 0, reaction 0.35 v 0.60 = 42.5. Failing: fighter spread (Iron 20, Ghost 79; bar 40-60), no stoppages between two reading bots. NEXT: the page rt.html, then fighter balance."
+   "note": "PLAYABLE: http://127.0.0.1:8797/rt.html (board button). Round 12 bars (docs/rtmix1/probe_round12.jsonl, n=360): corner 50.0, hands off 20.3 (he fights a basic fight alone: D.auto), turtle 0, evade-only 39.2, spam 2.5, reaction 35, fighters Silk 56.7 / Iron 41.7 / Ghost 49.7 (a triangle: Silk > Iron > Ghost > Silk). FAILS: stance-only 41.4 (bar < 40). Corner bias found and fixed (ties, who starts first). HUD: our holo for head / body (his ask). HE HAS NOT PLAYED IT. NEXT: his play; RTMIX1_RESULT.md + two critic briefs; version.js line after the fight4 workers land."
   }
  },
  "codex_budget": {

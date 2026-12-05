@@ -39,6 +39,7 @@ if (arg.probe === 'trial') {
   console.log('RTMIX1 TRIAL DONE');
 } else if (arg.probe === 'bars') {
   const n = +(arg.n || 300);
+  if (arg.only !== 'fighters') {
   row('reader v reader (corner check, bar 45-55)', reader(), reader(), n);
   row('hands off (bar 10-30)', s => makeBot('handsoff'), reader(), n);
   row('turtle (bar < 45)', s => makeBot('turtle', { seed: s }), reader(), n);
@@ -47,8 +48,14 @@ if (arg.probe === 'trial') {
   row('spam heaviest (bar < 40)', s => makeBot('spam', { seed: s }), reader(), n);
   row('stance only (bar < 40)', s => makeBot('stance', { seed: s }), reader(), n);
   row('react 0.35 v react 0.60 (bar < 60)', reader({ react: 0.35 }), reader({ react: 0.6 }), n);
-  for (const k of KINDS) { let w = 0, g = 0; for (let i = 0; i < n; i++) { const other = KINDS.filter(x => x !== k)[i % 2], me = i % 2, sd = 50000 + i * 104729;
-      const s = play(sd, me ? other : k, makeBot('reader', { seed: sd }), me ? k : other, makeBot('reader', { seed: sd + 1 })); g++; if (s.over.winner === me) w++; }
-    console.log(JSON.stringify({ row: `fighter ${FIGHTERS[k].name} v the other two, both reading (bar 40-60)`, n: g, win: +(100 * w / g).toFixed(1) })); }
+  }
+  // every fighter v each of the other two, from both corners, the same number of bouts a cell (both men reading)
+  for (const k of KINDS) { let w = 0, g = 0, st = 0; const cell = {};
+    for (const other of KINDS.filter(x => x !== k)) for (const me of [0, 1]) { let cw = 0; const m = Math.ceil(n / 4);
+      for (let i = 0; i < m; i++) { const sd = 50000 + i * 104729 + me * 17;
+        const s = play(sd, me ? other : k, makeBot('reader', { seed: sd }), me ? k : other, makeBot('reader', { seed: sd + 1 })); g++; if (s.over.winner === me) { w++; cw++; } if (s.over.how === 'stopped') st++; }
+      cell[FIGHTERS[other].name + (me ? ' (red corner)' : ' (blue corner)')] = +(100 * cw / m).toFixed(0); }
+    const out = { row: `fighter ${FIGHTERS[k].name} v the other two, both reading (bar 40-60)`, n: g, win: +(100 * w / g).toFixed(1), stopped: +(100 * st / g).toFixed(1), cell };
+    console.log(JSON.stringify(out)); if (arg.out) fs.appendFileSync(arg.out, JSON.stringify(out) + String.fromCharCode(10)); }
   console.log('RTMIX1 BARS DONE');
 } else console.log('usage: probe=trial | probe=bars [n=300] [out=file]');

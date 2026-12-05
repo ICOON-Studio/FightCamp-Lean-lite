@@ -1,0 +1,8 @@
+{"row":"reader v reader (corner check, bar 45-55)","n":360,"win":52.2,"stopped":12.8,"otherActsPerSec":0.41,"tallyGap":7.3,"otherStance":{"press":30,"hold":6,"box":65}}
+{"row":"hands off (bar 10-30)","n":360,"win":3.9,"stopped":35.8,"otherActsPerSec":0.31,"tallyGap":35.9,"otherStance":{"press":19,"hold":10,"box":72}}
+{"row":"turtle (bar < 45)","n":360,"win":0,"stopped":48.3,"otherActsPerSec":0.26,"tallyGap":40.9,"otherStance":{"press":24,"hold":11,"box":65}}
+{"row":"evade only (bar < 55)","n":360,"win":35.6,"stopped":0,"otherActsPerSec":0.31,"tallyGap":12.1,"otherStance":{"press":21,"hold":6,"box":73}}
+{"row":"evade only v feinter (info: a feint only catches an EARLY evade)","n":360,"win":76.9,"stopped":0.6,"otherActsPerSec":0.44,"tallyGap":20.1,"otherStance":{"press":27,"hold":6,"box":67}}
+{"row":"spam heaviest (bar < 40)","n":360,"win":0.3,"stopped":66.9,"otherActsPerSec":0.36,"tallyGap":42,"otherStance":{"press":40,"hold":2,"box":58}}
+{"row":"stance only (bar < 40)","n":360,"win":12.2,"stopped":1.7,"otherActsPerSec":0.3,"tallyGap":19.9,"otherStance":{"press":18,"hold":9,"box":73}}
+{"row":"react 0.35 v react 0.60 (bar < 60)","n":360,"win":36.7,"stopped":14.2,"otherActsPerSec":0.41,"tallyGap":8.6,"otherStance":{"press":30,"hold":7,"box":63}}

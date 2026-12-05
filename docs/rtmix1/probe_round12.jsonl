@@ -1,0 +1,11 @@
+{"row":"reader v reader (corner check, bar 45-55)","n":360,"win":50,"stopped":29.4,"otherActsPerSec":0.41,"tallyGap":7.8,"otherStance":{"press":29,"hold":6,"box":65}}
+{"row":"hands off (bar 10-30)","n":360,"win":20.3,"stopped":51.1,"otherActsPerSec":0.32,"tallyGap":32,"otherStance":{"press":18,"hold":11,"box":71}}
+{"row":"turtle (bar < 45)","n":360,"win":0,"stopped":47.5,"otherActsPerSec":0.26,"tallyGap":39.5,"otherStance":{"press":24,"hold":11,"box":65}}
+{"row":"evade only (bar < 55)","n":360,"win":39.2,"stopped":0,"otherActsPerSec":0.31,"tallyGap":12.4,"otherStance":{"press":22,"hold":6,"box":73}}
+{"row":"evade only v feinter (info: a feint only catches an EARLY evade)","n":360,"win":80,"stopped":1.1,"otherActsPerSec":0.44,"tallyGap":19.8,"otherStance":{"press":27,"hold":6,"box":67}}
+{"row":"spam heaviest (bar < 40)","n":360,"win":2.5,"stopped":66.4,"otherActsPerSec":0.36,"tallyGap":38.6,"otherStance":{"press":41,"hold":2,"box":58}}
+{"row":"stance only (bar < 40)","n":360,"win":41.4,"stopped":16.7,"otherActsPerSec":0.3,"tallyGap":19,"otherStance":{"press":18,"hold":9,"box":73}}
+{"row":"react 0.35 v react 0.60 (bar < 60)","n":360,"win":35,"stopped":30.8,"otherActsPerSec":0.41,"tallyGap":9.1,"otherStance":{"press":30,"hold":6,"box":64}}
+{"row":"fighter Silk v the other two, both reading (bar 40-60)","n":360,"win":56.7,"stopped":1.4,"cell":{"Iron (blue corner)":67,"Iron (red corner)":70,"Ghost (blue corner)":42,"Ghost (red corner)":48}}
+{"row":"fighter Iron v the other two, both reading (bar 40-60)","n":360,"win":41.7,"stopped":41.1,"cell":{"Silk (blue corner)":22,"Silk (red corner)":30,"Ghost (blue corner)":60,"Ghost (red corner)":54}}
+{"row":"fighter Ghost v the other two, both reading (bar 40-60)","n":360,"win":49.7,"stopped":41.7,"cell":{"Silk (blue corner)":54,"Silk (red corner)":59,"Iron (blue corner)":50,"Iron (red corner)":36}}

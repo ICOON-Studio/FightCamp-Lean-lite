@@ -13,7 +13,9 @@ function fighter(kind, side) {
     tally: 0, pressTime: 0, n: { cast: 0, clean: 0, blocked: 0, evaded: 0, jab: 0, jabClean: 0, feint: 0, kdGiven: 0, stanceT: { press: 0, hold: 0, box: 0 } } };
 }
 export function newGame(seed, a = 'boxer', b = 'slugger') {
-  return { seed: seed >>> 0, t: 0, round: 1, roundT: 0, phase: 'fight', phaseT: 0, band: 1, f: [fighter(a, 0), fighter(b, 1)], ev: [], over: null };
+  const s = { seed: seed >>> 0, t: 0, round: 1, roundT: 0, phase: 'fight', phaseT: 0, band: 1, f: [fighter(a, 0), fighter(b, 1)], ev: [], over: null };
+  for (const f of s.f) { f.jabT = 0.8 + rnd(s) * 0.8; f.stepT = 0.2 + rnd(s) * 0.5; }   // no corner starts its rhythm first
+  return s;
 }
 export const hurt = (s, f) => s.t < f.hurtT;
 export const blockUp = (s, f) => f.block && s.t - f.blockSince >= D.block.raise;
@@ -55,7 +57,16 @@ function afterHit(s, f, o, h, power) {
     if (!hurt(s, o) && s.t >= (o.safeT || 0) && o.recent.reduce((a, r) => a + r[1], 0) >= D.hurt.dmg) { o.hurtT = s.t + D.hurt.dur; o.recent = []; ev(s, 'hurt', o.side); }
   }
 }
+function alone(s, f, o, inp) {   // nobody at the keys: his own basic fight (D.auto)
+  if (inp.cast || inp.block || inp.evade || inp.feint || inp.clinch) { f.lastIn = s.t; return inp; }
+  if (s.t - (f.lastIn || 0) < D.auto.idle) return inp;
+  const out = { stance: inp.stance }, ci = castInfo(s, o);
+  if (ci && ci.known) { if (f.autoSeen !== o.cast.t0) { f.autoSeen = o.cast.t0; f.autoCover = rnd(s) < D.auto.cover; } if (f.autoCover) out.block = ci.h; }
+  else if (!ci && s.t >= (f.autoNext || D.auto.every)) { const id = f.p.fav.find(x => canCast(s, f, x) === '' && f.stam - D.punches[x].cost >= D.stam.jabReserve); if (id) { out.cast = id; f.autoNext = s.t + D.auto.every; } }
+  return out;
+}
 function applyInput(s, f, o, inp) {
+  inp = alone(s, f, o, inp);
   if (inp.stance && D.stance[inp.stance] && inp.stance !== f.stance && s.t >= f.stanceT) { f.stance = inp.stance; f.stanceT = s.t + D.stanceChange; ev(s, 'stance', f.side, { stance: f.stance }); }
   const wantBlock = (!f.cast && s.t >= f.brokenT && (inp.block === 'head' || inp.block === 'body')) ? inp.block : null;
   if (wantBlock !== f.block) { f.block = wantBlock; f.blockSince = s.t; }
@@ -94,7 +105,7 @@ function resolve(s, f, o) {
   if (!o.cast && !hurt(s, o) && s.t >= o.brokenT) base *= 1 - D.block.basicPower;    // his own basic guard takes a little off
   damage(s, o, p.h, base); f.tally += D.tally.power; f.n.clean++;
   if (p.h === 'body') { f.open = 1; f.openT = s.t; }
-  const cut = !!o.cast; if (cut) o.cast = null;
+  const cut = !!o.cast && s.t < o.cast.t0 + o.cast.dur; if (cut) o.cast = null;   // two punches due on the same tick both land (no corner wins the trade)
   ev(s, 'clean', f.side, { id: c.id, dmg: +base.toFixed(1), spent: n, cut, h: p.h }); afterHit(s, f, o, p.h, true);
 }
 function autoJab(s, f, o) {
@@ -134,6 +145,7 @@ export function step(s, inputs) {
   s.roundT += D.tick;
   for (let i = 0; i < 2 && s.phase === 'fight'; i++) applyInput(s, s.f[i], s.f[1 - i], inputs[i] || {});
   const due = s.f.filter(f => f.cast && s.t >= f.cast.t0 + f.cast.dur).sort((x, y) => (x.cast.t0 + x.cast.dur) - (y.cast.t0 + y.cast.dur));
+  if (due.length === 2 && Math.abs((due[0].cast.t0 + due[0].cast.dur) - (due[1].cast.t0 + due[1].cast.dur)) < 1e-9 && rnd(s) < 0.5) due.reverse();
   for (const f of due) if (f.cast && s.phase === 'fight') resolve(s, f, s.f[1 - f.side]);
   for (let k = 0; k < 2 && s.phase === 'fight'; k++) { const i = (Math.round(s.t / D.tick) + k) % 2, f = s.f[i], o = s.f[1 - i]; move(s, f, o); autoJab(s, f, o); if (s.phase === 'fight') refill(s, f); if (f.open && s.t - f.openT > D.open.fade) f.open = 0; }
   if (s.phase === 'fight' && s.roundT >= D.roundLen) endRound(s);

@@ -2,11 +2,11 @@
 // Spec: ops/research/REALTIME_FIGHT_RULES_S599.md section 8.
 export const D = {
   tick: 0.05, roundLen: 75, rounds: 3, breakLen: 1.5,
-  hp: { head: 240, body: 220, bodyTop: 1 / 3 },
+  hp: { head: 280, body: 240, bodyTop: 1 / 3 },
   stam: { max: 100, refillLong: 8, refillIn: 5, topFloor: 70, breakStam: 30, breakTop: 25, tiredAt: 25,
     tiredSlow: 1.15, afterCast: 0.5, boxBlockDrain: 2, kdTop: 15, jabReserve: 30 },
   // band: 0 close, 1 mid, 2 long
-  stance: { press: { band: 0, jab: 1.2, refill: -2 }, hold: { band: 1, jab: 1.6, refill: 0 }, box: { band: 2, jab: 1.8, refill: 1 } },
+  stance: { press: { band: 0, jab: 1.2, refill: -1 }, hold: { band: 1, jab: 1.6, refill: 0 }, box: { band: 2, jab: 1.8, refill: 1 } },
   stanceChange: 1.0, step: 0.57, backRoom: 3, backGain: 4,
   jab: { dmg: 1.4, cost: 2, through: 0.25, guardOff: 0.75, bodyShare: 0.35, floor: 15 },
   wait: 1.2,
@@ -19,7 +19,7 @@ export const D = {
     overhand: { key: '6', name: 'Overhand',   h: 'head', wind: 1.6, cost: 16, dmg: 19, bands: [0, 1], cd: 8 },
   },
   closeLoss: 0.3,
-  block: { off: 0.75, offLate: 0.4, basicPower: 0.2, pay: 0.65, raise: 0.15, breakOpen: 1.5 },
+  block: { off: 0.75, offLate: 0.4, basicPower: 0.2, pay: 0.4, raise: 0.15, breakOpen: 1.5 },
   evade: { cost: 10, cd: 6, window: 0.4 },
   feint: { cost: 5, cd: 2, until: 0.7, refund: 0.5 },
   reveal: 0.25,
@@ -27,11 +27,14 @@ export const D = {
   open: { max: 3, fade: 5, dmg: 0.10, pierce: 0.15 },
   hurt: { dmg: 26, win: 3, dur: 3, slow: 1.2 },
   kd: { count: 4, max: 3, back: 70, safe: 4 },
+  // left alone (no key for `idle` seconds) he fights a basic fight by himself: covers up late against some big punches, throws his
+  // favourite now and then. Worse than a player, not helpless.
+  auto: { idle: 3, cover: 0.72, every: 4.8 },
   tally: { power: 3, late: 1, evade: 0, jab: 0, kd: 6 },
 };
 // Three opponents: never two identical fighters (numbers, home stance and habits all differ).
 export const FIGHTERS = {
-  boxer:   { name: 'Silk',  jabRate: 1.15, power: 1.0, wind: 0.9, refill: 1.05, home: 'box',   fav: ['cross', 'bcross', 'hook'] },
-  slugger: { name: 'Iron',  jabRate: 0.9,  power: 1.1, wind: 1.08, refill: 0.95, home: 'press', fav: ['overhand', 'hook', 'bhook', 'upper'] },
-  counter: { name: 'Ghost', jabRate: 1.0,  power: 1.02, wind: 1.0,  refill: 1.0,  home: 'hold',  fav: ['cross', 'hook', 'bhook'] },
+  boxer:   { name: 'Silk',  jabRate: 1.15, power: 0.96, wind: 0.92, refill: 1.05, home: 'box',   fav: ['cross', 'bcross', 'hook'] },
+  slugger: { name: 'Iron',  jabRate: 0.9,  power: 1.12, wind: 1.0, refill: 1.0, home: 'press', fav: ['overhand', 'hook', 'bhook', 'upper'] },
+  counter: { name: 'Ghost', jabRate: 1.0,  power: 1.02, wind: 1.0, refill: 1.0,  home: 'hold',  fav: ['cross', 'hook', 'bhook'] },
 };
