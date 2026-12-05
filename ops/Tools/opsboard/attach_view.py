@@ -13,6 +13,7 @@ from pathlib import Path
 ATTACH_ROOTS = ("research/", "Godot/docs/", "Godot/concepts/", "AgentComms/")
 ATTACH_IMAGES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif"}
 ATTACH_TEXT = (".md", ".txt")
+ATTACH_VIDEO = {".mp4": "video/mp4", ".webm": "video/webm"}   # S601: a film attached to a question said "attachment not found"
 
 PAGE_STYLE = (
     "body{background:#16130f;color:#eee4d6;font:14px/1.5 system-ui,sans-serif;max-width:1100px;margin:16px auto;padding:0 16px}"
@@ -31,7 +32,7 @@ def attach_path(root: Path, rel: str) -> Path | None:
     except ValueError:
         return None
     suffix = full.suffix.lower()
-    if not full.is_file() or (suffix not in ATTACH_IMAGES and suffix not in ATTACH_TEXT):
+    if not full.is_file() or (suffix not in ATTACH_IMAGES and suffix not in ATTACH_TEXT and suffix not in ATTACH_VIDEO):
         return None
     return full
 
@@ -111,6 +112,12 @@ def render(root: Path, rel: str, as_page: bool) -> tuple[int, bytes, str]:
     suffix = full.suffix.lower()
     if suffix in ATTACH_IMAGES:
         return 200, full.read_bytes(), ATTACH_IMAGES[suffix]
+    if suffix in ATTACH_VIDEO:   # the fragment on the roadmap is a player; the full page is the film itself
+        if as_page:
+            return 200, full.read_bytes(), ATTACH_VIDEO[suffix]
+        from urllib.parse import quote
+        tag = '<video controls preload="metadata" style="max-width:100%;max-height:70vh" src="/attach?path=%s"></video>' % quote(rel.strip().replace("\\", "/").lstrip("/"))
+        return 200, tag.encode("utf-8"), "text/html; charset=utf-8"
     body = md_to_html(full.read_text(encoding="utf-8", errors="replace"))
     if not as_page:
         return 200, body.encode("utf-8"), "text/html; charset=utf-8"

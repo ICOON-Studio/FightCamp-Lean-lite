@@ -64,24 +64,13 @@
   "DEFENCE6": {
    "agent": "claude-console",
    "title": "Defence round 6: the house fighters get habits you can learn - a read needs something to read",
-   "status": "running",
+   "status": "blocked",
    "started": "2026-12-05T16:45+02:00",
    "branch": "main",
    "worktree": "E:/FightCamp/Lean",
    "brief": "ops/research/TASK_DEFENCE6.md",
    "eta": "3-4 hours",
-   "note": "LAUNCHED S601 16:45, this session's terminal tab c5 (Opus 5.5, auto). JS probe, scratch in wt_tmp/defence6, nothing ON. Collect docs/DEFENCE6_RESULT.md: bars (reader who learns the tells 55+ v the hedge, fixed-plan search <= 56), then its two critic briefs."
-  },
-  "GROUNDFIX1": {
-   "id": "GROUNDFIX1",
-   "status": "done",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c9, wt/kickfight3)",
-   "started": "2026-12-05T22:57",
-   "eta": "2-4 h",
-   "title": "One ground move (the shrimp escape) cleaned by hand on our men, with the hours it took - sizes the whole ground job",
-   "brief": "ops/research/TASK_GROUNDFIX1.md",
-   "note": "merged 7f8d84cde: 989 clean (8.3 -> 1.3 cm), 7 min a move with the tool; positions must be authored first; next = one HARD move"
+   "note": "S601: the worker stopped itself at 17:57 for memory and waited to be told 'restart'; tab closed 5 Dec night. STATE in ops/research/defence6 (queueA 13 jobs left, queues B and C not run; a possible mislabel of habit rates in the habit rows to check). Resume: node-only, a candidate for Arena."
   },
   "SYNERGY1B": {
    "id": "SYNERGY1B",
@@ -126,6 +115,17 @@
    "title": "His click-the-ring idea, step 1: the fight's rules on a real ring (positions, sweet spots by distance, a turn whose size can change) - a probe",
    "brief": "ops/research/TASK_RING2D1.md",
    "note": "scope ops/research/RINGCLICK_SCOPE_S601.md; nothing replaces fight4 before he has played the page"
+  },
+  "RINGMOVE1": {
+   "id": "RINGMOVE1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c10, wt/walk2b)",
+   "started": "2026-12-05T23:42",
+   "eta": "2-4 h",
+   "title": "Film: two men moving on the ring between exchanges in 3D, from three cameras - does it slide? (his 'Yes, film first')",
+   "brief": "ops/research/TASK_RINGMOVE1.md",
+   "note": "decides whether the fight can run in real time with pauses or stays turn by turn"
   }
  },
  "codex_budget": {

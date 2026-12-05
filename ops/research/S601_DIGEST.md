@@ -139,3 +139,17 @@ slots keep the bars) + a mock-up of the strip, after DEFENCE6 lands (its habits 
   button), TRAITS FROM FIGHTS (max 3 earned, each fires once a round or a fight). Also: drill board, camp plan (build / sharpen /
   taper), coach signature traits, injury scars with a choice, rivals. To do when BGGMECH1 (John) lands: ONE scope page sorting
   both into the approved plan steps (scale-up / 2-hour .exe / after), then his scope questions on the board.
+
+## Stage 11 (5 Dec night) - outside seats, the ground fix, his click-the-ring direction
+- "assign big tasks to arena,dola for code to save your tokens", "ziva too": SYNERGY1B and RING2D1 on Arena (JS, the mirror),
+  READSTRIP1D to Dola (SQ379; her app restarted with its port, four stale rows cancelled), RESOLVE4B on Ziva (wt/ZIVA_LEAN
+  moved from S501 to main: 122 generated .uid files removed by name, 14 re-saved imports restored by path).
+- GROUNDFIX1 merged (7f8d84cde): 989 from 8.3 to 1.3 cm in 7 minutes; positions first; 6 h / 70 h projections; the change is
+  small to the eye (said so to him). The worker's whole run took 12 minutes.
+- BGGMECH1 (John) in: eight effects, each one exchange, earned on a meter both see; "lower guard for 1 round" advised against
+  as written -> Heavy Arms. EFFECTS_SCOPE_S601.md; Q-S294-408. Stances: "Yes, add stances" (a match-up rule, John's numbers).
+- HIS IDEA, interviewed (three rounds of questions): RINGCLICK_SCOPE_S601.md. Then real time with pause: "Yes, film first" ->
+  RINGMOVE1 (tab c10). The standing-order card is his ("press forwrd").
+- DEFENCE6 was found stopped since 17:57 (memory); its tab was closed to give RINGMOVE1 the seat. Not finished.
+- Board: remove / restore on jump buttons; a film attached to a question plays (attach_view.py served no video before).
+- A fresh .exe export was started 23:40 for TITLE > FREE PLAY (his "can i see that now on the exe ?").

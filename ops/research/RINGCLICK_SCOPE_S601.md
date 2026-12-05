@@ -52,3 +52,16 @@ guard high and move back and plays the turn." Then "interview me":
 ## Menus this touches (when built)
 The fight screen (strip, hidden hand behind an icon, ring map, the three cameras), the HUD (time budget where stamina is),
 the tutorial fight, the scouting report (his favourite distance), the fighter sheet (reach, footwork), training (footwork drills).
+
+## Real time with pause (his next step, same night)
+"could this be a realtime fight with fighters diecding the distance on their own when something happens game pauses and players
+play their turn , if cpu does nothing but wiat with guard then player clicks on his body or head etc game pauses and he selects
+his moves"; asked whether to reopen the parked real-time fight in this paused form, starting with a movement film: "Yes, film
+first". His control over movement: "maybe movement card onbce or 2 per round with \"press forwrd\" for example etc to give
+player a bit control on how the fighter moves" - Claude: a STANDING ORDER card (press forward / stay long / circle away / hold),
+playable once or twice a round, his man follows it between turns; steps inside his own turn still exist.
+Order now: RINGMOVE1 (the film: do two men moving between exchanges hold up in 3D?) beside RING2D1 (the rules; its "time" arm
+is this fight's clock). If the film slides, the fight stays turn by turn on the ring. Waiting behind a guard must cost
+something (the judges score the busier man, or the guard wears down): an arm of the next rules probe, not this one.
+He asked "can i see that now on the exe ?": TITLE > FREE PLAY is one boxer with today's walking (W A S D); a fresh build was
+exported for it the same night.

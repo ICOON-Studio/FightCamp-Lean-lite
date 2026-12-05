@@ -2142,6 +2142,18 @@ def pm_replies(pm_dir: Path) -> dict[str, tuple[str, str]]:
     return found
 
 
+_JUMPS_FILE = Path(__file__).resolve().parents[2] / "AgentComms" / "board_jumps_hidden.json"
+
+
+def _jumps_hidden() -> list:
+    """S601: the jump buttons the owner removed from the roadmap page (he can put them back there)."""
+    try:
+        got = json.loads(_JUMPS_FILE.read_text(encoding="utf-8")).get("hidden", [])
+        return [str(k) for k in got] if isinstance(got, list) else []
+    except (OSError, ValueError, AttributeError):
+        return []
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "FightCampOpsBoard/1.0"
 
@@ -2425,6 +2437,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/roadmap":
             self._json(200, load_roadmap())
             return
+        if path == "/api/jumps_hidden":   # S601 owner: "i want to be able to remove jump switches on the board"
+            self._json(200, {"hidden": _jumps_hidden()})
+            return
         if path == "/api/roster":
             self._json(200, load_roster())
             return
@@ -2509,6 +2524,19 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == "/markup/save":
             self._markup_save()
+            return
+        if path == "/api/jump_hide":   # S601: {"key": "<page file>", "hide": true|false} - his own list, AgentComms/board_jumps_hidden.json
+            length = int(self.headers.get("Content-Length", "0") or "0")
+            try:
+                payload = json.loads((self.rfile.read(min(length, 2000)) if length else b"{}").decode("utf-8"))
+                key = str(payload.get("key", ""))[:200]
+                hidden = [k for k in _jumps_hidden() if k != key]
+                if key and payload.get("hide", True):
+                    hidden.append(key)
+                _JUMPS_FILE.write_text(json.dumps({"hidden": hidden}, indent=1), encoding="utf-8")
+                self._json(200, {"ok": True, "hidden": hidden})
+            except (UnicodeDecodeError, json.JSONDecodeError, ValueError, TypeError, OSError) as exc:
+                self._json(400, {"ok": False, "error": f"bad jump_hide: {exc}"})
             return
         if path == "/api/map/note":
             ## S499 the map's sticky notes: the page saves each one here (Tools/opsboard/map_board.py note_op).

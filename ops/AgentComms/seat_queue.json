@@ -5224,14 +5224,16 @@
    "seat": "dola",
    "brief": "research/MECHMINE1_BRIEF.md",
    "stem": "MECHMINE1_BRIEF_DOLA",
-   "status": "sent",
+   "status": "answered",
    "queued_at": "2026-12-03 01:07",
    "tries": 0,
    "skips": 155,
    "last_error": "2026-12-05 22:40 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)",
    "sent_at": "2026-12-05 23:03",
    "pid": 60448,
-   "transcript": "AgentComms/seat_logs/SQ358_dola.txt"
+   "transcript": "AgentComms/seat_logs/SQ358_dola.txt",
+   "answered_at": "2026-12-05 23:10",
+   "answer": "research/MECHMINE1_BRIEF_DOLA.md"
   },
   {
    "id": "SQ359",
@@ -5479,11 +5481,14 @@
    "seat": "john",
    "brief": "research/TASK_BGGMECH1_JOHN.md",
    "stem": "BGGMECH1_JOHN",
-   "status": "sent",
+   "status": "answered",
    "queued_at": "2026-12-05 22:04",
    "tries": 0,
    "sent_at": "2026-12-05 22:40",
-   "sent_ms": 1796503221059
+   "sent_ms": 1796503221059,
+   "answered_at": "2026-12-05 23:10",
+   "answer": "research/BGGMECH1_JOHN.md",
+   "chars": 44674
   },
   {
    "id": "SQ378",
@@ -5506,9 +5511,14 @@
    "seat": "dola",
    "brief": "research/TASK_READSTRIP1D.md",
    "stem": "READSTRIP1D_DOLA",
-   "status": "queued",
+   "status": "answered",
    "queued_at": "2026-12-05 23:03",
-   "tries": 0
+   "tries": 0,
+   "sent_at": "2026-12-05 23:40",
+   "pid": 45436,
+   "transcript": "AgentComms/seat_logs/SQ379_dola.txt",
+   "answered_at": "2026-12-05 23:47",
+   "answer": "research/READSTRIP1D_DOLA.md"
   }
  ]
 }

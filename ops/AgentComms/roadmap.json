@@ -1,23 +1,21 @@
 {
  "_note": "SINGLE SOURCE OF TRUTH for the roadmap. The ops board reads this file directly and ROADMAP.md is GENERATED from it by Tools/render_roadmap.py. Do not hand-maintain a second copy anywhere - that is the defect R136/U62 named and it has cost this project eight times.",
- "updated": "2026-12-04",
+ "updated": "2026-12-06",
  "author": "claude S294",
  "now": {
   "id": "S601",
   "owner": "claude",
-  "updated": "2026-12-05T18:35+02:00",
-  "summary": "S601: his context ask (connectors off, memory cut). His research ask CARDBATTLER1 (card battlers, every art as a deck, fighters by origin): John, Kalli, Maria answered; ARTSSCOPE1 merges them into one page. KICKUI1 merged (nine kickboxing screen bugs). MOVEPUNCH1 phase A merged as proof (Q-401). Beat-screen critic 5 / 5, drawn 10/10 to him (Q-402). His board answers: schools \"At the fighter scale-up\", \"Country and flag\", \"All fourteen arts\", \"Yes, real belts\"; on the beat-screen drawing: \"i see fighters shadow form their feet they are still look like they float\" -> GROUND1 briefed (the web page has no boot shadows).",
+  "updated": "2026-12-06",
+  "summary": "S601 ended: his new direction is on paper and probing - build the turn by clicking the men on a real ring (sweet spots, a turn whose size can change), then real time with pause if the movement film holds. Big code now goes to Arena, Dola and Ziva first.",
   "last_working_commit": "ab833df2c",
   "verified_playable": "Builds/FightCamp.exe (pck route): fight4_screen_test from the shipped pack failures=0, 23 exchanges, 3 rounds. fight4.html v0.596.2: fight4_check 122, page ring test 79 checks 0 errors.",
   "incomplete_blocked": "Running: KICKBAL1 (wt/kickfight2), ARTSSCOPE1 and PROGRESS5 (main checkout, tabs c2 / c3 of S601). Waiting on him: Q-393, 397, 399, 400, 401, 402. Briefed, no seat: DEFENCE6.",
-  "next_action": "Collect GROUND1 then RESOLVE4 (tab c6, wt/kickfight3: feet crops in both homes, then stills beside the drawing + a fresh critic), PROGRESS5, KICKBAL1, DEFENCE6; RERENDER1 on Q-400 + Q-401; the synergy first set on Q-399.",
+  "next_action": "Collect RINGMOVE1 (send him the three-camera movement film: his eye decides real time or turn by turn), KICKBAL1, Arena's RING2D1 and SYNERGY1B pull requests, Ziva's RESOLVE4B, Dola's READSTRIP1D. Then the click-flow mock-up, DEFENCE6's remaining runs on Arena, GROUNDFIX2 (one hard move).",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
-   "His eye on the overhand round 3 poses (Q-S294-393)",
-   "VOICE2 money call (Google credits)",
-   "Q-S294-397: new walk beside the old one (13 s film, side camera) - is the new one better? (Yes, keep it / No, old one back / Both still wrong)",
-   "Q-S294-399: card synergies - build the first set (The Opening, Make Him Pay, The Jab Clock)? Page docs/synergy1/shortlist.png",
-   "Q-S294-400: new guard loops (12 s film on the review page) - re-render every punch onto them (about a day), more movement first, or a closer camera first?"
+   "Q-S294-408 second synergy set (Picked Apart, Dead Arm, Cut Off the Ring, stances)",
+   "Q-S294-407 hands move while they wait: re-render every punch?",
+   "Q-S294-397 new walk beside the old one"
   ],
   "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
   "method_hudfx": "S596: HUD + effects scope (HUDFX_SCOPE_S596.md) - no new visual layer in fight4 until HUDFX1 mock-ups are picked",
@@ -29,9 +27,10 @@
   "method_walk": "METHOD (S600, walking; WALK7 landed and MERGED 039e20f9c): THE TAKE IS THE FIX, THE GAME MUST PLAY THE TAKE, THE FILM MUST SHOW THE GAME - AND A SET IS JUDGED BLIND ON ONE TOOL. The 10 cm skate the critics punished was the old film tool placing him on a filmed frame (tools/walk7_trace.gd); on tools/walk7_film.gd, blind: old main 88, walk6 94, round 7 (st_*_g) 100 of 140 (side 8/7/7/7, front 8/8/8/7, dense 1 7/6/6, dense 2 8/7/6; bar 7 on every axis, so WALK7 itself printed FAILED). Merged by Claude: better than what he had on 13 of 14 axes, every walk test passes on main. His eye decides: Q-S294-397 with the side-by-side film. WALK8 (ops/research/TASK_WALK8.md) takes the three named faults, each measured in the game first, scored blind against V. No correction layer in scripts/fight3d or scripts/freeplay. The walk tests run at --fixed-fps 30 (not in the nightly list).",
   "method_rtview": "PARKED BY THE OWNER (S600, 5 Dec, asked \"Should I run the 3-day test inside the game, or park the real-time fight?\": \"Park it\"): THE REAL-TIME FIGHT (THE MIX) IS PARKED. The card fight is the game's fight; the approved order stands (lock the boxing fight -> fighter scale-up -> 2-hour .exe -> strangers). No worker, probe, critic or page round on proto/twohands/rt* or rt.html until he reopens it. If he does: the method is ops/research/RTVIEW_SCOPE_S600.md way A (ready-made clips played whole in the .exe, one distance), never the card-fight pictures; the rules state is v0.600.4 numbers + ops/research/RTMIX6_SCOPE_S600.md. rt.html (v0.600.5) and rt_old.html stay up as they are.",
   "method_synergy": "HIS ASK (S600, 5 Dec): \"we need some more synergies like shorten the cooldown of next card , bring back a card from discard pile,draw a card from the draw pile, next shot guarantee crit ... you can propose you ideas here to approve for investing in them or no , and you can also ask other agents to do the same without restrictions, they should be able to link mechanics,alter,remove,add etc\". Brief ops/research/TASK_SYNERGY1.md (self-contained). Sent to Kalli + John (seat queue SQ367 / SQ368) and an Opus console designer who reads the code (SYNERGY1D -> docs/SYNERGY1_OPUS.md). Claude's own list was given in chat. NOTHING is built or probed before he approves which ideas to invest in; then each goes probe first (greybox, grid search for the best fixed plan), two critics at 7 on depth, both homes. S600 12:30 on the page label \"your ask: shorter cooldown\": \"i dont htink i said that for the card game , maybe it was meant for other version\" - label removed; the Jab Clock (cooldowns ON) is NOT his ask, build it only if he picks it.",
-  "method_anim_level": "S600 12:30, on the four gaps to his reference video (guard never still, the hit man moves before contact, whole-body punches, low close camera): \"fix all those to match their level you have footage to compare and reference now\"; on the twisted hit pictures: \"try to find real footqage from youtube,pinterest or whaver source (check research too for footage) and compare your animations with the videos\". PROGRAM: LIVEGUARD1 -> REFHIT1 (real film beside ours) -> MOVEPUNCH -> 3 camera mock-ups for his eye -> KO crumple. Poses / contact sheets to his eye before anything is installed."
+  "method_anim_level": "S600 12:30, on the four gaps to his reference video (guard never still, the hit man moves before contact, whole-body punches, low close camera): \"fix all those to match their level you have footage to compare and reference now\"; on the twisted hit pictures: \"try to find real footqage from youtube,pinterest or whaver source (check research too for footage) and compare your animations with the videos\". PROGRAM: LIVEGUARD1 -> REFHIT1 (real film beside ours) -> MOVEPUNCH -> 3 camera mock-ups for his eye -> KO crumple. Poses / contact sheets to his eye before anything is installed.",
+  "method_ringclick": "RINGCLICK (S601): THE CLICK FLOW IS FIGHT4'S LEAD-AND-ANSWER ON A REAL RING, NOT THE S578 GRID (that one failed on commitment). THE RULES ARE PROBED FIRST (RING2D1), THE MOVEMENT IS FILMED FIRST (RINGMOVE1); NOTHING REPLACES FIGHT4 BEFORE HE HAS PLAYED THE PAGE. Scope: ops/research/RINGCLICK_SCOPE_S601.md."
  },
- "next": "S600: see NEXT_SESSION_PROMPT.md - his answer on the overhand poses; collect KICKFIGHT3, DEFENCE5, PROGRESS4, Kalli; WALK5 and LOCK1A in the first free seats.",
+ "next": "S602: see NEXT_SESSION_PROMPT.md - collect RINGMOVE1's film for his eye, the two Arena pull requests, Ziva and Dola; then the click-flow mock-up.",
  "assessment": {
   "source": "Codex deep audit + Cursor televised-MMA gap assessment, both 2026-09-12",
   "bars": [
@@ -2710,7 +2709,7 @@
    "date": "2026-12-05",
    "model": "Fable 5.2",
    "digest": "ops/research/S601_DIGEST.md",
-   "what": "S601: his context ask (connectors off, memory cut). His research ask CARDBATTLER1 (card battlers, every art as a deck, fighters by origin): John, Kalli, Maria answered; ARTSSCOPE1 merges them into one page. KICKUI1 merged (nine kickboxing screen bugs). MOVEPUNCH1 phase A merged as proof (Q-401). Beat-screen critic 5 / 5, drawn 10/10 to him (Q-402)."
+   "what": "S601: his context ask (connectors off, memory cut). His research ask CARDBATTLER1 (card battlers, every art as a deck, fighters by origin): John, Kalli, Maria answered; ARTSSCOPE1 merges them into one page. KICKUI1 merged (nine kickboxing screen bugs). MOVEPUNCH1 phase A merged as proof (Q-401). Beat-screen critic 5 / 5, drawn 10/10 to him (Q-402). Evening: ground look proof and one move cleaned by hand in 7 minutes (GROUNDVIEW1, GROUNDFIX1 merged); LIVEGUARD2, GROUND1, RESOLVE4 (partial) merged; PROGRESS5 failed; the '?' strip and board-game mechanics researched (READSTRIP, EFFECTS scopes); stances added; his click-the-ring idea interviewed and scoped (RINGCLICK), RING2D1 + SYNERGY1B on Arena, RESOLVE4B on Ziva, READSTRIP1D to Dola, RINGMOVE1 filming; board: jump buttons removable, question films play."
   }
  ],
  "blocked_on_operator": [],
@@ -5629,7 +5628,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-05 22:11 board_sync",
+  "updated": "2026-12-06",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5917,13 +5916,50 @@
     "run": "KICKBAL1"
    },
    {
-    "title": "Defence round 6: the house fighters get habits you can learn - a read needs something to read",
-    "who": "claude-console",
-    "started": "2026-12-05T16:45+02:00",
-    "run": "DEFENCE6"
+    "title": "The first synergy set (The Opening, Make Him Pay, The Jab Clock) as rule switches with tests and a probe",
+    "who": "Arena agent (cloud, chat 01a24804-b125-74be-83fd-8ed9c5d61393, branch arena/c5d61393-fightcamp-lean-lite)",
+    "started": "2026-12-05T23:05",
+    "run": "SYNERGY1B"
+   },
+   {
+    "title": "The '?' strip as a pure JavaScript module with tests (three keys, reveal levels)",
+    "who": "Dola (chat app, seat queue SQ379)",
+    "started": "2026-12-05T23:05",
+    "run": "READSTRIP1D",
+    "state": "waiting"
+   },
+   {
+    "title": "The four items the verdict screen left unbuilt: live round count, damage chips in the .exe, his answers as counts, History",
+    "who": "Ziva (Godot editor hidden, wt/ZIVA_LEAN, branch ziva/resolve4b, chat 'Resolve4B Task Execution and Commit' at 127.0.0.1:7012)",
+    "started": "2026-12-05T23:13",
+    "run": "RESOLVE4B"
+   },
+   {
+    "title": "His click-the-ring idea, step 1: the fight's rules on a real ring (positions, sweet spots by distance, a turn whose size can change) - a probe",
+    "who": "Arena agent (cloud, chat 01a24820-79e4-7175-b4dc-1deddbf81334, branch arena/dbf81334-fightcamp-lean-lite)",
+    "started": "2026-12-05T23:33",
+    "run": "RING2D1"
+   },
+   {
+    "id": "RINGMOVE1",
+    "who": "Claude worker",
+    "title": "Film: two men moving on the ring between exchanges in 3D, three cameras - does it slide?",
+    "after": "his 'Yes, film first'"
    }
   ],
   "next": [
+   {
+    "id": "CLICKMOCK1",
+    "who": "Claude",
+    "title": "A drawn mock-up of the click-the-men fight screen (strip, ring map, three cameras)",
+    "after": "a free PC seat"
+   },
+   {
+    "id": "DEFENCE6B",
+    "who": "Arena",
+    "title": "Defence round 6: the runs that were left when memory ran short",
+    "after": "a brief"
+   },
    {
     "id": "GROUNDFIX1",
     "who": "console worker",
@@ -6759,6 +6795,23 @@
   },
   "done_recently": [
    {
+    "id": "BOARDJUMP",
+    "who": "Claude",
+    "title": "Board: jump buttons can be removed and put back; films on questions play",
+    "after": "5 Dec"
+   },
+   {
+    "id": "GROUNDFIX1",
+    "who": "Claude worker",
+    "title": "One ground move cleaned by hand on our men in 7 minutes; the whole ground job sized at about 70 hours",
+    "after": "5 Dec"
+   },
+   {
+    "title": "One ground move (the shrimp escape) cleaned by hand on our men, with the hours it took - sizes the whole ground job",
+    "who": "Opus 5.5 console worker (PC, tab c9, wt/kickfight3)",
+    "when": "2026-12-05"
+   },
+   {
     "id": "GROUNDVIEW1",
     "who": "console worker",
     "title": "Ground look proof: three takedown films from above, the escape cards page; 13 of 195 recordings are clean on our bodies"
@@ -6808,233 +6861,6 @@
     "title": "The clinch fixes are in the game (both homes): your second hold of a round works 60 in 100, the house fighter keeps breath in reserve",
     "who": "claude",
     "when": "2026-12-05"
-   },
-   {
-    "title": "Ironbound read: how its synergies work (the crit is the hub; same kind of buff replaces, every bend is paid, everything expires), set beside our eight ideas + three new ones for later",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "Real boxing film beside our hit pictures (22 clips): jab, right hand, rear uppercut and the knockout must be redone; rear hook and lead uppercut are fine; in every clip the man is already moving when the punch lands",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "Guard loops, part 1: four loops a man from real idle takes (bounce, sway, shell, tired), clean on every frame; the film is with you (Q-S294-400)",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "Ironbound unlocked: the key was in its program; all 37 rules files (classes, items, perks, its bot) now read as plain text",
-    "who": "Claude",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "The three clinch / tired-bot fixes are ported to the page and the .exe rules and pass their bars again (clinch 35.6, thinking 56.0) - waiting to be merged",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "Card synergies: one page of eight ideas in three sets (first: marks on him then a sure crit, a slip that pays, the jab clock) - waiting for your pick, Q-S294-399",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "Card synergies: Arena, ChatGPT, Kalli, John and Maria answered - all five put \"set him up, then a sure crit\" first and call a draw pile the weakest idea",
-    "who": "claude",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "Your reference boxing video studied frame by frame: nine gaps to ours, six of them a card fight can close - the never-still guard first",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "Defence cards light the part they cover in blue on the holo (page v0.600.9 and the game's files)",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "The man who gets hit no longer turns his back and crosses his legs: last night's hit pictures are out, the 4 Dec ones are back (page v0.600.8 and the game's files)",
-    "who": "claude",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "Lock the fight, fix round 1 passed its test: holding is no longer free (a player leaning on the clinch wins 36 in 100, was 46), the house fighter keeps breath back; the crit cap changed nothing and stays off",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "His brother's server is updated to the page he plays here (v0.600.7: kickboxing, holo cards, the new beat screen), on his word \"Yes, update it\"",
-    "who": "claude",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "Fresh critic on the new beat screen: 6 of 10 (bar 7) - the lane goes blank on some beats, the Why sometimes disagrees, text is cut; its list becomes round 3",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "Walking round 8 failed its bars and is NOT merged: level with the walk he has within the critics' noise (99 v 100), and jerkier on one ruler",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "The beat screen round 2 is in the game: each beat's two cards meet below the boots, the Why names the beat that decided it (page v0.600.7 + the .exe)",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "The lead ribbon's hover says what the lead does, how you keep it, lose it and take it (his words: \"describes what it is but not how it is earned and what it does\"); page v0.600.6 + the .exe",
-    "who": "claude",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "The real-time fight is parked on his word (\"Park it\"): the card fight is the game's fight",
-    "who": "operator",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "The mix page: a man changes place only while his legs are shown moving (v0.600.5); the old page is kept beside it to compare",
-    "who": "claude",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "The branch check before a merge works on this repo again (it crashed twice on 5 Dec): one layout block, a crash is a loud defect, 20 tool tests",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "Walking rounds 5-7 are in the game: filmed with one camera tool and scored blind, the new walk has 100 of 140 against the old 88 - three close-up scores still 6 (bar 7); his film is on the board",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "The mix v0.600.4: a wrong guess costs less, so reading his height pays more (7 right in 10 wins 60, was 53) - round 5 failed its full bars, no more number rounds until he plays",
-    "who": "claude",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "The ten nightly tests the card fight turned red are green again: colours in the one palette (same values), big files split, the walk-through plays the card fight",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "Walking round 6: the game now plays the take (no foot slide where steps chain, his weight rocks while he stands) - critics still under the bar, not merged; round 7 running",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "The mix v0.600.3: the clinch has a price and the opponent clinches and feints too - the no-reading plan that won 83 of 100 now wins 46",
-    "who": "claude",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "Walking round 5: the stop no longer freezes and the twitch is gone, but critics give 5-6 (bar 7) - not merged; round 6 running",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "The mix v0.600.2, critic A: balance 4, depth 4 - one fixed plan (Press, cross / body cross, clinch the big ones) beats the reading bot 81%",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "Kicks round 3: reading his kicks pays +5.4 (bar +6) - failed narrowly, nothing ported, kicks stay parked",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "The mix v0.600.2: a block read in advance pays, a wrong guess costs, the feint works - all 26 bars pass",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "Defence round 5: seeing his hidden cards is worth 21 points, reading the panel is worth none - the panel and the cover price are cut",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "The mix v0.600.1: strict bars 12 fails -> 1; early endings 41% -> 13%; the three fighters level; slow hands no longer win",
-    "who": "claude",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "Upgrades round 4: a cheaper card passes (57 / 55 / 53), heavy hands 58 and a bigger engine 56.5 pass; sharper straights do not show (52.3) - round 5 gives them another lever",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "The mix: Kalli scored it 4 for balance and 4 for depth - my pass bars were too loose; strict bars added (12 fail today)",
-    "who": "kalli"
-   },
-   {
-    "title": "The overhand, round 3: the elbow goes out and over - three poses are on the board for your eye (nothing is installed)",
-    "who": "claude"
-   },
-   {
-    "title": "The boots stay on the floor: picture-space foot lock on the shipped runs",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "id": "WALK4",
-    "who": "console worker",
-    "title": "Walking round 4 is in FREE PLAY: knees over the toes, the weight moves before the foot; critics 7 or more on every point. Waiting for your look"
-   },
-   {
-    "id": "PROGRESS3",
-    "who": "console worker",
-    "title": "Upgrade steps resized: FAILED - making one card a little better cannot be felt in a bout; a cheaper card can. The Overhand or Right Hook pick holds"
-   },
-   {
-    "id": "PLAN599",
-    "who": "operator",
-    "title": "The whole plan on one page: order approved (\"go with your plan\") - boxing fight locked first, then the scale-up, a 2-hour .exe, strangers"
-   },
-   {
-    "id": "MATCH31",
-    "who": "operator",
-    "title": "Match the last card: DROPPED on your word (\"drop match the last card too\") - players 5.5 fun / 5.0 depth, critics 4 / 7 and 4 / 6"
-   },
-   {
-    "id": "MATCH32",
-    "who": "operator",
-    "title": "Bust at 31: DROPPED on your word (\"drop the 31\") - players rated it 4.5 fun / 4.0 depth, the critic 4 / 4"
-   },
-   {
-    "title": "Sharper fighters: finish the 1024 render chain and ship it",
-    "who": "",
-    "when": "2026-12-04"
-   },
-   {
-    "title": "More punch on the hits: the bought animations cleaned in Cascadeur, reactions by damage, before/after film",
-    "who": "",
-    "when": "2026-12-04"
-   },
-   {
-    "id": "MATCH31",
-    "who": "Claude + workers",
-    "title": "Your card-game rules test: none stays yet (critics 4-6); round 2 = bust at 31 decided punch by punch (MATCH32)",
-    "when": "2026-12-04"
-   },
-   {
-    "id": "DEFENCE3",
-    "who": "Claude + workers",
-    "title": "Defence by body part round 3: critics 6/7 and 6/6 - round 4 running",
-    "when": "2026-12-04"
-   },
-   {
-    "id": "DECKS3",
-    "who": "Claude + workers",
-    "title": "Deck pictures round 3: DECKS2 faults fixed; fresh critic found 59 more -> DECKS4",
-    "when": "2026-12-04"
-   },
-   {
-    "id": "FIGHT4FIX1",
-    "who": "Claude + workers",
-    "title": "Tired men defend worse (tiredDef 5 ON), both homes",
-    "when": "2026-12-04"
    }
   ],
   "scope_note": "S294: lean restart (E:\\FightCamp\\Lean\\docs\\RESTART_PLAN.md). Old roadmap items are parked until the weekly builds reach them.",
@@ -7241,6 +7067,10 @@
     {
      "text": "Mechanics list: whole game",
      "who": "agent"
+    },
+    {
+     "text": "Ground: one move fixed + timed",
+     "who": "claude"
     }
    ],
    "next": [
@@ -7358,6 +7188,14 @@
     },
     {
      "text": "Kick cards: filter buttons",
+     "who": "claude"
+    },
+    {
+     "text": "Stances in synergy set 2 probe",
+     "who": "claude"
+    },
+    {
+     "text": "Click-the-ring: screen mock-up",
      "who": "claude"
     }
    ],
