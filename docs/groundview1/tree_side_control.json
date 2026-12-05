@@ -1,0 +1,149 @@
+{
+ "_doc": "GROUNDVIEW1 escape tree on position families; move = GrappleMap transition id",
+ "start": "side_control",
+ "depth": 3,
+ "tree": {
+  "standing": 4,
+  "reads": "pinned in side control",
+  "cards": [
+   {
+    "kind": "right",
+    "move": 987,
+    "reverse": false,
+    "title": "bridge escape",
+    "frames": 11,
+    "from": 225,
+    "from_title": "side control w/ head&arm",
+    "to": 154,
+    "to_title": "sprawled front chestlock vs turtle",
+    "to_standing": 5,
+    "to_reads": "turtle",
+    "next": {
+     "standing": 5,
+     "reads": "turtle",
+     "cards": [
+      {
+       "kind": "right",
+       "move": 1167,
+       "reverse": false,
+       "title": "push, pull, lockdown",
+       "frames": 9,
+       "from": 12,
+       "from_title": "mini stomp one",
+       "to": 202,
+       "to_title": "electric underhooks",
+       "to_standing": 6,
+       "to_reads": "half guard",
+       "next": {
+        "standing": 6,
+        "reads": "half guard",
+        "cards": [
+         {
+          "kind": "right",
+          "move": 663,
+          "reverse": false,
+          "title": "to closed guard",
+          "frames": 10,
+          "from": 223,
+          "from_title": "side half w/ lockdown and deep underhook",
+          "to": 220,
+          "to_title": "closed guard w/ double unders",
+          "to_standing": 7,
+          "to_reads": "guard",
+          "next": {
+           "standing": 7,
+           "reads": "guard",
+           "cards": [],
+           "positions": 142
+          }
+         },
+         {
+          "kind": "half",
+          "move": 1110,
+          "reverse": false,
+          "title": "top rises, bottom goes deep",
+          "frames": 9,
+          "from": 36,
+          "from_title": "half guard arm drag",
+          "to": 37,
+          "to_title": "waiter sweep start",
+          "to_standing": 6,
+          "to_reads": "half guard"
+         },
+         {
+          "kind": "wrong",
+          "move": 1565,
+          "reverse": false,
+          "title": "thread the needle properties; bottom",
+          "frames": 9,
+          "from": 177,
+          "from_title": "deep half leaning forward",
+          "to": 321,
+          "to_title": "50/50 heel hook",
+          "to_standing": 0,
+          "to_reads": "caught in a submission"
+         }
+        ],
+        "positions": 56
+       }
+      },
+      {
+       "kind": "half",
+       "move": 1826,
+       "reverse": false,
+       "title": "switch side",
+       "frames": 9,
+       "from": 506,
+       "from_title": "parallel turtle w/ hip and shoulder control",
+       "to": 506,
+       "to_title": "parallel turtle w/ hip and shoulder control",
+       "to_standing": 5,
+       "to_reads": "turtle"
+      },
+      {
+       "kind": "wrong",
+       "move": 1930,
+       "reverse": false,
+       "title": "post leg",
+       "frames": 7,
+       "from": 237,
+       "from_title": "parallel turtle",
+       "to": 495,
+       "to_title": "kneeling body lock vs kimura",
+       "to_standing": 0,
+       "to_reads": "caught in a submission"
+      }
+     ],
+     "positions": 29
+    }
+   },
+   {
+    "kind": "half",
+    "move": 1975,
+    "reverse": false,
+    "title": "bridge escape",
+    "frames": 10,
+    "from": 267,
+    "from_title": "judo side w/ head and near open elbow",
+    "to": 494,
+    "to_title": "double unders side control vs headlock",
+    "to_standing": 4,
+    "to_reads": "pinned in side control"
+   },
+   {
+    "kind": "wrong",
+    "move": 1180,
+    "reverse": false,
+    "title": "darce",
+    "frames": 10,
+    "from": 301,
+    "from_title": "electric cradle w/ open elbow",
+    "to": 303,
+    "to_title": "north/south darce",
+    "to_standing": 0,
+    "to_reads": "caught in a submission"
+   }
+  ],
+  "positions": 49
+ }
+}

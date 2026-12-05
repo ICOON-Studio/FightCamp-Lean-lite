@@ -10343,10 +10343,11 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-393_0_overhand3_poses.png"
       ],
-      "answer": null,
+      "answer": "Still wrong",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-05T16:46:29Z",
+      "seen_by_claude": true,
+      "comment_only": false
     },
     {
       "id": "Q-S294-394",
@@ -10360,10 +10361,11 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-394_0_contact.jpg"
       ],
-      "answer": null,
+      "answer": "check marked",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-05T16:46:23Z",
+      "seen_by_claude": true,
+      "comment_only": true
     },
     {
       "id": "Q-S294-395",
@@ -10449,10 +10451,11 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-399_0_shortlist.png"
       ],
-      "answer": null,
+      "answer": "Yes, build the first set",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-05T16:42:59Z",
+      "seen_by_claude": true,
+      "comment_only": false
     },
     {
       "id": "Q-S294-400",
@@ -10467,10 +10470,125 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-400_0_before_after.mp4"
       ],
-      "answer": null,
+      "answer": "More movement first",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-05T16:47:21Z",
+      "seen_by_claude": true,
+      "comment_only": false
+    },
+    {
+      "id": "Q-S294-401",
+      "asked": "2026-12-05T13:45:25.535919+00:00",
+      "session": "S294",
+      "text": "The man who gets hit, new beside today (12 s film): right size to re-render every punch?",
+      "options": [
+        "Yes, re-render",
+        "Bigger reactions first",
+        "Still wrong"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-401_0_A_cross.jpg",
+        "AgentComms/board_attach/Q-S294-401_1_B_hook.jpg",
+        "AgentComms/board_attach/Q-S294-401_2_film_today_then_new_frames.jpg"
+      ],
+      "answer": "check marked area",
+      "note": null,
+      "answered_at": "2026-12-05T16:42:48Z",
+      "seen_by_claude": true,
+      "comment_only": true
+    },
+    {
+      "id": "Q-S294-402",
+      "asked": "2026-12-05T13:45:58.297050+00:00",
+      "session": "S294",
+      "text": "Beat screen: critic gave today's 5 of 10. Rebuild it like his drawing (one verdict card)?",
+      "options": [
+        "Yes, build this",
+        "Changes first",
+        "Keep today's"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-402_0_critic_10.png"
+      ],
+      "answer": "i see fighters shadow form their feet they are still look like they float",
+      "note": null,
+      "answered_at": "2026-12-05T16:17:09Z",
+      "seen_by_claude": true,
+      "comment_only": true
+    },
+    {
+      "id": "Q-S294-403",
+      "asked": "2026-12-05T14:13:30.263615+00:00",
+      "session": "S294",
+      "text": "Fighters' schools (six, each a starting card, an edge, a gap): when do they come in?",
+      "options": [
+        "At the fighter scale-up",
+        "With the other arts",
+        "Not at all"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-403_0_shortlist.png"
+      ],
+      "answer": "At the fighter scale-up",
+      "note": null,
+      "answered_at": "2026-12-05T16:08:13Z",
+      "seen_by_claude": true,
+      "comment_only": false
+    },
+    {
+      "id": "Q-S294-404",
+      "asked": "2026-12-05T14:13:30.886064+00:00",
+      "session": "S294",
+      "text": "How is a fighter's school named on his profile?",
+      "options": [
+        "School and city",
+        "Country and flag"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-404_0_shortlist.png"
+      ],
+      "answer": "Country and flag",
+      "note": null,
+      "answered_at": "2026-12-05T16:08:27Z",
+      "seen_by_claude": true,
+      "comment_only": false
+    },
+    {
+      "id": "Q-S294-405",
+      "asked": "2026-12-05T14:13:31.480898+00:00",
+      "session": "S294",
+      "text": "After the 2-hour build, which arts come next?",
+      "options": [
+        "Kick, Thai, wrestling, BJJ, MMA",
+        "All fourteen arts",
+        "Boxing and kickboxing only"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-405_0_shortlist.png"
+      ],
+      "answer": "All fourteen arts",
+      "note": null,
+      "answered_at": "2026-12-05T16:08:59Z",
+      "seen_by_claude": true,
+      "comment_only": false
+    },
+    {
+      "id": "Q-S294-406",
+      "asked": "2026-12-05T14:13:33.393280+00:00",
+      "session": "S294",
+      "text": "Belts and grades as real gates (about one a season, a tournament win skips the wait)?",
+      "options": [
+        "Yes, real belts",
+        "No, pad weeks only"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-406_0_shortlist.png"
+      ],
+      "answer": "Yes, real belts",
+      "note": null,
+      "answered_at": "2026-12-05T16:16:29Z",
+      "seen_by_claude": true,
+      "comment_only": false
     }
   ]
 }

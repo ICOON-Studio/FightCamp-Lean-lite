@@ -41,6 +41,19 @@ PROOF he can look at, prepared ahead; it touches no fight4 file.
 5. A COUNT for the plan: of every recording tagged single / double / sprawl / throw / trip / stand_up / bridge and titled
    escape or sweep, how many pass the bars pure on our men. That number sizes the real job.
 
+## The tree as data (Claude, S601 - start here, do not redo)
+tools/groundview1_tree.py scores every position for the bottom man from the map's tags (0 caught .. 8 back on his feet) and
+sorts each recorded move into right / half / wrong. On single positions no three-step tree exists (46 narrow side controls).
+With `--families` (one place per standing; a card = the most complete recording between two places; a hold from a guard is
+the bottom man's own attack) all three starts give THREE steps with all three kinds: docs/groundview1/tree_side_control.json
+(bridge escape 987 -> turtle, 1167 -> half guard, 663 -> closed guard), tree_mount.json, tree_back.json. Still yours:
+1. JOINS: a card's first position is in the same family as the last card's end, not always the same position - find the
+   recorded link or pick another recording; print the join distance (tools/grapple_orbit.gd `_mismatch`).
+2. WHO MOVES: some cards are the TOP man's move scored as the bottom man's choice ("step over" back -> mount, "top gets
+   underhook", "darce"). A RIGHT card must be the bottom man's action; a top man's move belongs on the wrong / half side as
+   what happens to him. Read each card's title and frames and fix the picks by hand where the rule cannot tell.
+Every card stays a real recording. If a step lacks a kind, say which and leave that card out - never invent a move.
+
 ## OWNED FILES
 tools/groundview1_film.gd, tools/groundview1_tree.py, docs/GROUNDVIEW1_RESULT.md, docs/groundview1/ (the page tree.html, the
 tree JSON, contact sheets under 300 KB each), ops/previews/s601_groundview1/ (films, not in git). NOT yours: scripts/grapple

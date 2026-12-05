@@ -60,3 +60,19 @@ and make it so there is some sequence of right moves to revers or escape and oth
 - Told him: hours per move are a guess until the proof measures them; "a skill" = a written procedure + tools, after one chain works.
 - Context: he asked "context already full preapare handoff ? or you compress the context ? i miss the old 1m context" - it
   compressed itself; 1M is Opus 1M only (his pick in the model picker).
+
+## Stage 5 - his board answers and marks of 5 Dec 16:42-16:55 (read at "check board")
+- Q-393 overhand poses: "Still wrong" (no mark) -> OVERHAND4: each pose beside the real film frame.
+- Q-394 marks (ops/Feedback/2026-12-05-02..04): "their feet still not on the ground i see shadow under the foot that is supposed
+  to be on the ground" (.exe frame) -> written into TASK_GROUND1; "it blocks the fighter move it above their heads" (the duel
+  cards over the men) -> written into TASK_RESOLVE4: cards and the verdict card ABOVE the heads, never over a fighter. The
+  running worker (tab c6) started before these: check both at collection, fix before the merge.
+- Q-399 synergies: "Yes, build the first set" -> SYNERGY1 (probe, then both homes).
+- Q-400 guard loops: "More movement first"; on the film "try to make the them do more random things with their hands instead of
+  having them on the guard all the time this make them look like robots , they need move of the hands sto balnce themself etc"
+  -> TASK_LIVEGUARD2.md (hand events from real takes, film numbers first). RERENDER1 now waits on LIVEGUARD2.
+- Q-401 "check marked area" (ops/Feedback/2026-12-05-01, "this looks wrong"): the box is on row 3 of 8 of the today-then-new
+  sheet = TODAY's reaction (the man bent far back), the one the new reactions replace. Told him; confirm at RERENDER1's sheets.
+- critic's drawing: "Looks fine". Kickboxing page: "way to many cards need to use toggle-button-like filters for the cards like
+  head,body,kick or something like that" -> KICKFILTER1.
+- Board next list: LIVEGUARD2, SYNERGY1, OVERHAND4, KICKFILTER1 added (briefs for the last three still to write).

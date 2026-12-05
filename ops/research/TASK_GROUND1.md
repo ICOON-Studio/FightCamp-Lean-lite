@@ -62,3 +62,8 @@ Fight4Shadows.gd (95 lines) and Fight4FeetData.gd are the model and the data; to
 ## Acceptance
 The measured table before / after (both homes); the red test green; the crops opened; nothing over a boot at both sizes; the page
 version bumped with a changelog line. Not merged by you. Print GROUND1 DONE or GROUND1 FAILED: <reason>.
+
+## His marks after the launch (5 Dec, Q-S294-394 markups 2026-12-05-02 and -04, ops/Feedback/)
+"their feet still not on the ground i see shadow under the foot that is supposed to be on the ground" - boxed on the .exe's
+exchange frame (both men's boots, the shadow drawn BELOW the planted boot). So the .exe is wrong too, not only the web page:
+the shadow must START at the sole of the planted boot (gap 0 px), in both homes. Checked at collection on the same frame.

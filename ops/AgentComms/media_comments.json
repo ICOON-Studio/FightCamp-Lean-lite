@@ -4364,6 +4364,56 @@
       "text": "MARKUP for Q-S294-392: 3 marks -> Feedback/2026-12-04-19/README.md",
       "at": "2026-12-04T21:27:38Z",
       "seen_by_claude": true
+    },
+    {
+      "id": "C569",
+      "path": "AgentComms/board_attach/Q-S294-401_2_film_today_then_new_frames.jpg",
+      "text": "MARKUP for Q-S294-401: 1 marks -> Feedback/2026-12-05-01/README.md",
+      "at": "2026-12-05T16:42:24Z",
+      "seen_by_claude": true
+    },
+    {
+      "id": "C570",
+      "path": "AgentComms/board_attach/Q-S294-394_0_contact.jpg",
+      "text": "MARKUP for Q-S294-394: 1 marks -> Feedback/2026-12-05-02/README.md",
+      "at": "2026-12-05T16:44:57Z",
+      "seen_by_claude": true
+    },
+    {
+      "id": "C571",
+      "path": "AgentComms/board_attach/Q-S294-394_0_contact.jpg",
+      "text": "MARKUP for Q-S294-394: 2 marks -> Feedback/2026-12-05-03/README.md",
+      "at": "2026-12-05T16:46:07Z",
+      "seen_by_claude": true
+    },
+    {
+      "id": "C572",
+      "path": "AgentComms/board_attach/Q-S294-394_0_contact.jpg",
+      "text": "MARKUP for Q-S294-394: 1 marks -> Feedback/2026-12-05-04/README.md",
+      "at": "2026-12-05T16:48:04Z",
+      "seen_by_claude": true
+    },
+    {
+      "path": "_sent/2026-12-05_1545_beat_screen_the_critic_s_drawn_10_10_one/critic_10.png",
+      "text": "Looks fine",
+      "at": "2026-12-05T16:53:23Z",
+      "seen_by_claude": true,
+      "id": "C573"
+    },
+    {
+      "path": "_sent/2026-12-05_1545_the_man_who_gets_hit_today_then_new_12_s/today_then_new.mp4",
+      "text": "try to make the them do more random things with their hands instead of having them on the guard all the time this make them look like robots , they need move of the hands sto balnce themself etc",
+      "at": "2026-12-05T16:54:29Z",
+      "seen_by_claude": true,
+      "at_s": 5.6,
+      "id": "C574"
+    },
+    {
+      "path": "_sent/2026-12-05_1526_kickboxing_page_after_your_nine_screen_b/1920x1080_built.jpg",
+      "text": "way to many cards need to use toggle-button-like filters for the cards like head,body,kick or something like that",
+      "at": "2026-12-05T16:55:43Z",
+      "seen_by_claude": true,
+      "id": "C575"
     }
   ]
 }

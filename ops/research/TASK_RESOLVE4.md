@@ -13,6 +13,11 @@ glow anywhere; "A simple You pay : 123456$ is enough , if more things are needed
 HIS OWN NOTE on the drawing (Q-S294-402): "i see fighters shadow form their feet they are still look like they float" - the drawing's
 shadows sit BELOW the boots: do NOT copy them. GROUND1 (ops/research/TASK_GROUND1.md) fixes the shadows first; build on its result.
 
+HIS MARK on the fight screen (Q-S294-394 markup 2026-12-05-03, on the duel cards drawn over the two men): "it blocks the fighter
+move it above their heads". The verdict card and the duel cards NEVER cover a fighter: they sit ABOVE the heads (between the HUD
+and the heads), not in the lane over the bodies - this overrides the critic's drawing where they differ. If the worker's build
+has them over the bodies, that is fixed before the merge.
+
 ## Decided by Claude (the critic's list, in this order; say so in the result)
 BUILD (items of section 5): 1 one verdict card in the duel lane (headline = the deciding event in the winner's colour, a tug bar
 with both damage numbers, a Why of at most 10 words; the rope captions and the top-right box are REMOVED at the verdict; nothing

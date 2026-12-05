@@ -1,0 +1,149 @@
+{
+ "_doc": "GROUNDVIEW1 escape tree on position families; move = GrappleMap transition id",
+ "start": "back",
+ "depth": 3,
+ "tree": {
+  "standing": 1,
+  "reads": "back taken",
+  "cards": [
+   {
+    "kind": "right",
+    "move": 755,
+    "reverse": false,
+    "title": "step over",
+    "frames": 8,
+    "from": 164,
+    "from_title": "coming up on distant single",
+    "to": 165,
+    "to_title": "high mount w/ one arm trapped",
+    "to_standing": 2,
+    "to_reads": "mounted",
+    "next": {
+     "standing": 2,
+     "reads": "mounted",
+     "cards": [
+      {
+       "kind": "right",
+       "move": 974,
+       "reverse": false,
+       "title": "alcatraz",
+       "frames": 6,
+       "from": 150,
+       "from_title": "mount",
+       "to": 260,
+       "to_title": "lockdown w/ double unders",
+       "to_standing": 6,
+       "to_reads": "half guard",
+       "next": {
+        "standing": 6,
+        "reads": "half guard",
+        "cards": [
+         {
+          "kind": "right",
+          "move": 663,
+          "reverse": false,
+          "title": "to closed guard",
+          "frames": 10,
+          "from": 223,
+          "from_title": "side half w/ lockdown and deep underhook",
+          "to": 220,
+          "to_title": "closed guard w/ double unders",
+          "to_standing": 7,
+          "to_reads": "guard",
+          "next": {
+           "standing": 7,
+           "reads": "guard",
+           "cards": [],
+           "positions": 142
+          }
+         },
+         {
+          "kind": "half",
+          "move": 1110,
+          "reverse": false,
+          "title": "top rises, bottom goes deep",
+          "frames": 9,
+          "from": 36,
+          "from_title": "half guard arm drag",
+          "to": 37,
+          "to_title": "waiter sweep start",
+          "to_standing": 6,
+          "to_reads": "half guard"
+         },
+         {
+          "kind": "wrong",
+          "move": 1565,
+          "reverse": false,
+          "title": "thread the needle properties; bottom",
+          "frames": 9,
+          "from": 177,
+          "from_title": "deep half leaning forward",
+          "to": 321,
+          "to_title": "50/50 heel hook",
+          "to_standing": 0,
+          "to_reads": "caught in a submission"
+         }
+        ],
+        "positions": 56
+       }
+      },
+      {
+       "kind": "half",
+       "move": 975,
+       "reverse": false,
+       "title": "top gets underhook",
+       "frames": 7,
+       "from": 150,
+       "from_title": "mount",
+       "to": 204,
+       "to_title": "mount w/ head&arm",
+       "to_standing": 2,
+       "to_reads": "mounted"
+      },
+      {
+       "kind": "wrong",
+       "move": 742,
+       "reverse": false,
+       "title": "slow triangle",
+       "frames": 6,
+       "from": 196,
+       "from_title": "gangsta-lean",
+       "to": 190,
+       "to_title": "mounted triangle",
+       "to_standing": 0,
+       "to_reads": "caught in a submission"
+      }
+     ],
+     "positions": 13
+    }
+   },
+   {
+    "kind": "half",
+    "move": 1457,
+    "reverse": false,
+    "title": "pass",
+    "frames": 13,
+    "from": 312,
+    "from_title": "quarter z",
+    "to": 304,
+    "to_title": "fetal w/ seat belt",
+    "to_standing": 1,
+    "to_reads": "back taken"
+   },
+   {
+    "kind": "wrong",
+    "move": 1924,
+    "reverse": false,
+    "title": "choke",
+    "frames": 13,
+    "from": 527,
+    "from_title": "flattened back mount",
+    "to": 135,
+    "to_title": "prone rnc",
+    "to_standing": 0,
+    "to_reads": "caught in a submission"
+   }
+  ],
+  "positions": 36
+ }
+}

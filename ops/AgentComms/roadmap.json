@@ -5629,7 +5629,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-05 17:11 board_sync",
+  "updated": "2026-12-05 18:41 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5898,7 +5898,11 @@
    "GROUND1": "Fighters stand on the canvas: a shadow under every boot on the web page too, nothing drawn over the boots",
    "ARTS14": "After the 2-hour build: all fourteen arts as decks on one board, then MMA as their sum (your pick)",
    "SCALEUP1": "Step 2 of your plan: the fighter scale-up - a trained move becomes a card, upgrades, real belts, and six schools shown by country and flag",
-   "GROUNDVIEW1": "Ground look proof: single and double leg to the mat, camera to top-down, one escape as right and wrong steps"
+   "GROUNDVIEW1": "Ground look proof: single and double leg to the mat, camera to top-down, one escape as right and wrong steps",
+   "LIVEGUARD2": "Guard loops round 2: hands that move (reach, drop, balance), not a fixed guard - your \"More movement first\"",
+   "SYNERGY1": "Card synergies, the first set (The Opening, Make Him Pay, The Jab Clock): probe, then both homes - your \"Yes, build the first set\"",
+   "OVERHAND4": "Overhand poses round 4, each beside the real film frame - your \"Still wrong\"",
+   "KICKFILTER1": "Kickboxing hand: filter buttons (head, body, kick) instead of every card at once - your comment"
   },
   "working_now": [
    {
@@ -5932,16 +5936,10 @@
     "run": "DEFENCE6"
    },
    {
-    "title": "Fighters stand on the canvas: a shadow under every boot on the web page too, nothing drawn over the boots",
+    "title": "Fighters stand on the canvas (boot shadows in both homes), then the beat screen rebuilt to one verdict card",
     "who": "claude-console",
     "started": "2026-12-05T18:30+02:00",
     "run": "GROUND1"
-   },
-   {
-    "title": "Beat screen rebuilt to the critic's drawing: one verdict card, live round count, the same in both homes (after the shadows)",
-    "who": "claude-console",
-    "started": "2026-12-05T18:30+02:00",
-    "run": "RESOLVE4"
    }
   ],
   "next": [
@@ -5952,10 +5950,34 @@
     "title": "Ground look proof: single and double leg to the mat, camera to top-down, one escape as right and wrong steps"
    },
    {
+    "id": "LIVEGUARD2",
+    "who": "console worker",
+    "after": "the fight-screen seat (after RESOLVE4)",
+    "title": "Guard loops round 2: hands that move (reach, drop, balance), not a fixed guard - your \"More movement first\""
+   },
+   {
+    "id": "SYNERGY1",
+    "who": "console worker",
+    "after": "a free PC seat",
+    "title": "Card synergies, the first set (The Opening, Make Him Pay, The Jab Clock): probe, then both homes - your \"Yes, build the first set\""
+   },
+   {
+    "id": "OVERHAND4",
+    "who": "console worker",
+    "after": "the fight-screen seat",
+    "title": "Overhand poses round 4, each beside the real film frame - your \"Still wrong\""
+   },
+   {
+    "id": "KICKFILTER1",
+    "who": "console worker",
+    "after": "the fight-screen seat",
+    "title": "Kickboxing hand: filter buttons (head, body, kick) instead of every card at once - your comment"
+   },
+   {
     "id": "RERENDER1",
     "who": "console worker",
     "title": "Every landed punch re-rendered: the man hit at real-film size, on the new guard loops (about 7 hours)",
-    "after": "your answers to Q-400 and Q-401"
+    "after": "LIVEGUARD2 (he asked for more movement first)"
    },
    {
     "id": "LOCK1",
