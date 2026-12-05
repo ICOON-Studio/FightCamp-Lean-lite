@@ -51,3 +51,23 @@
 - ops/research/TASK_PROGRESS5.md briefed (a per-man baseline row first; Sharp hands as +1 damage on straights or a landed straight
   paying 1 stamina back; Heavy capped to the 2-stamina hooks or the hook line; no bigger hit step). Not launched: seats full.
 - WALK5 launched 04:07 in the freed seat (terminal tab c1, worktree walk2b, branch walk5). PC GREEN (RAM 68%, 52 C).
+
+## Stage 3 (04:10-04:35, the mix, in-session while the three seats were full)
+- WHY THE FAST MAN LOST (36.7): every block is "late" (0.0 of 43 in time), so reacting sooner buys no defence, and a held block
+  taxed the refill. New rule option stam.blockFreeVsCast (no tax while his punch is on its way).
+- THE MIX v0.600.1 IS LIVE: head 295, Iron power 1.08, left-alone cover 0.6, blockFreeVsCast 1. Strict bars 12 fails -> 1; at
+  n=1080 21 of 22 pass, the fighters 49.9 / 48.2 / 50.0, early endings 12.8%. Page checked: no console error.
+- THE FEINT IS A DEAD BUTTON: a sure-to-fool feinter wins 0-4% under seven settings. A late block lets 60% through and scores,
+  so punching into the block is the offence. -> ops/research/TASK_RTMIX3.md (what a block does and what beats it), briefed.
+- New probe tools: probe=why (two bots by event), tune's trailing !, bot opt feintSmart, rule options feint.refundFooled / feint.open.
+- Decision (Claude): the numbers went live before his play notes because 11 measured faults were fixed by four numbers and the
+  one left is equally dead in the old build; he plays the better build. Nothing was pushed to the public site.
+
+## Stage 4 (04:40, DEFENCE5 landed)
+- DEFENCE5 collected (f5b353917, 6cb782de6; docs/DEFENCE5_RESULT.md): FAILED its reader bar. A defender who SEES the hidden cards
+  beats the hedge 71.0 (with hidRead 2); one who reads the panel's counts 50.2. COVER wear cut after four shapes (coverers are
+  stopped in 3.5-9.5% of their losses whatever it costs). Control reproduces round 4.
+- METHOD line (CLAUDE.md 8): the rules pay a read, the opponent gives nothing to read - no more panel rounds or cover prices;
+  DEFENCE6 gives the house fighters habits a person can learn (ops/research/DEFENCE_SCOPE_S600.md), after LOCK1A.
+  Its two critic briefs are not run: the round failed its own bars.
+- RTMIX3 launched 04:40 in the freed seat (terminal tab c2). Seats: KICKFIGHT3, WALK5, RTMIX3. PC GREEN (RAM 71%, 49 C).

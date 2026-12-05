@@ -1,0 +1,37 @@
+RUN [max 2] def5_probe.mjs n=20 seed=1 runs=coverMulti tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 21:10:40
+RED wait 21:10:56: 2026-12-04 21:10:56 RED C_free=29.6GB E_free=28.2GB E_pct=6.3% E_write=0ms RAM=91% COMMIT_free=3.1GB CPU=70% TEMP=56C(LHM)[peak 57] top: claude=8242MB Memory Compression=3748MB NewWorld=2738MB powershell=1602MB
+RUN [max 2] def5_probe.mjs n=20 seed=2 runs=coverMulti tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 21:16:07
+RUN [max 2] def5_probe.mjs n=20 seed=3 runs=coverMulti tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 21:16:23
+RUN [max 2] def5_probe.mjs n=20 seed=4 runs=coverMulti tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 21:18:45
+RUN [max 2] def5_probe.mjs n=20 seed=1 runs=ansCover tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 21:19:01
+RUN [max 2] def5_probe.mjs n=20 seed=2 runs=ansCover tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 21:21:24
+RUN [max 2] def5_probe.mjs n=20 seed=3 runs=ansCover tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 21:21:40
+RUN [max 2] def5_probe.mjs n=20 seed=4 runs=ansCover tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 21:24:03
+RUN [max 2] def5_probe.mjs n=20 seed=1 runs=oracle@coverMulti tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 21:24:20
+RED wait 21:26:11: 2026-12-04 21:26:11 RED C_free=29.5GB E_free=28.2GB E_pct=6.3% E_write=0ms RAM=92% COMMIT_free=3.8GB CPU=68% TEMP=57C(LHM)[peak 58] top: claude=7635MB NewWorld=3243MB Memory Compression=3216MB chrome=2228MB
+RED wait 21:31:22: 2026-12-04 21:31:22 RED C_free=29.6GB E_free=28.2GB E_pct=6.3% E_write=2ms RAM=95% COMMIT_free=3.8GB CPU=78% TEMP=55C(LHM)[peak 56] top: claude=7688MB Memory Compression=3497MB NewWorld=3226MB firefox=2262MB
+RUN [max 2] def5_probe.mjs n=20 seed=2 runs=oracle@coverMulti tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 21:36:34
+RUN [max 2] def5_probe.mjs n=20 seed=3 runs=oracle@coverMulti tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 21:36:51
+RED wait 21:37:08: 2026-12-04 21:37:08 RED C_free=29.2GB E_free=28.2GB E_pct=6.3% E_write=0ms RAM=89% COMMIT_free=6GB CPU=94% TEMP=57C(LHM) top: claude=7676MB Memory Compression=3629MB NewWorld=3461MB chrome=1469MB
+RUN [max 2] def5_probe.mjs n=20 seed=4 runs=oracle@coverMulti tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 21:42:19
+RUN [max 2] def5_probe.mjs n=20 seed=1 runs=oracle tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 21:42:36
+RED wait 21:44:26: 2026-12-04 21:44:26 RED C_free=29.2GB E_free=28.1GB E_pct=6.3% E_write=0ms RAM=93% COMMIT_free=4.8GB CPU=64% TEMP=57C(LHM) top: claude=8163MB NewWorld=3327MB Memory Compression=2968MB chrome=2882MB
+RUN [max 2] def5_probe.mjs n=20 seed=2 runs=oracle tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 21:49:38
+RED wait 21:49:54: 2026-12-04 21:49:54 RED C_free=29.2GB E_free=28.1GB E_pct=6.3% E_write=0ms RAM=92% COMMIT_free=3.8GB CPU=68% TEMP=56C(LHM) top: claude=7549MB Memory Compression=3431MB NewWorld=3428MB chrome=1939MB
+RUN [max 2] def5_probe.mjs n=20 seed=3 runs=oracle tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 21:55:05
+RUN [max 2] def5_probe.mjs n=20 seed=4 runs=oracle tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 21:55:22
+RUN [max 2] def5_probe.mjs n=20 seed=1 runs=panel@coverMulti tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 21:58:19
+RUN [max 2] def5_probe.mjs n=20 seed=2 runs=panel@coverMulti tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 21:58:35
+RUN [max 2] def5_probe.mjs n=20 seed=3 runs=panel@coverMulti tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 22:00:58
+RED wait 22:01:15: 2026-12-04 22:01:15 RED C_free=29.2GB E_free=28.1GB E_pct=6.3% E_write=0ms RAM=93% COMMIT_free=5GB CPU=58% TEMP=56C(LHM) top: claude=7752MB NewWorld=3264MB Memory Compression=3230MB firefox=2163MB
+RUN [max 2] def5_probe.mjs n=20 seed=4 runs=panel@coverMulti tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 22:06:26
+RUN [max 2] def5_probe.mjs n=20 seed=1 runs=panel tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 22:06:42
+RUN [max 2] def5_probe.mjs n=20 seed=2 runs=panel tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 22:09:06
+RUN [max 2] def5_probe.mjs n=20 seed=3 runs=panel tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 22:09:23
+RED wait 22:10:44: 2026-12-04 22:10:44 RED C_free=29.2GB E_free=28.1GB E_pct=6.3% E_write=0ms RAM=94% COMMIT_free=4.9GB CPU=84% TEMP=57C(LHM) top: claude=7487MB Memory Compression=3676MB NewWorld=3113MB node=2077MB
+RUN [max 2] def5_probe.mjs n=20 seed=4 runs=panel tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 22:15:57
+RUN [max 2] def5_probe.mjs n=20 seed=1 runs=one tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 22:16:15
+RUN [max 2] def5_probe.mjs n=20 seed=2 runs=one tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 22:18:40
+RUN [max 2] def5_probe.mjs n=20 seed=3 runs=one tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 22:18:57
+RUN [max 2] def5_probe.mjs n=20 seed=4 runs=one tune=ansCover:1,rhythmBlock:1,catchBlk:1,coverStep:10,coverGen:1,feintLine:1,coverPen:15,slotFix:1,coverCost:2,bot.genV:1 name=F2 22:21:22
+ALL DONE 22:23:53

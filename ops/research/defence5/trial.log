@@ -1,0 +1,133 @@
+
+=== TRIAL oracle (F2) | silk (oracle) v iron (level-1) | silk by the judges
+  r1 x1 st 28/21 | Iron counters
+  r1 x2 st 28/12 | Iron's Body Jab was a FEINT: Silk did not bite
+  r1 x2 st 28/12 | Silk counters
+  r1 x3 st 25/9 | Silk's Body Cross was a FEINT: Iron did not bite
+  r1 x4 st 24/10 | Silk answers: Cover
+  r1 x7 st 1/1 | Iron counters
+  r2 x1 st 17/11 | Silk's Jab was a FEINT: Iron did not bite
+  r2 x2 st 12/11 | Iron counters
+  r2 x3 st 9/9 | Iron's Left Body Hook was a FEINT: Silk did not bite
+  r2 x3 st 9/9 | Silk counters
+  r2 x4 st 7/9 | Iron counters
+  r2 x5 st 7/1 | Silk counters
+  r2 x8 st 1/0 | Silk counters
+  r3 x1 st 20/14 | Silk's Body Jab was a FEINT: Iron's slip goes on empty air
+  r3 x1 st 17/14 | Iron counters
+  r3 x2 st 17/12 | Iron's Uppercut was a FEINT: Silk did not bite
+  r3 x7 st 7/4 | Silk counters
+  r3 x10 st 1/2 | Silk wins by the judges
+  counts: {"ans_cover":1,"re_cover":0,"cover_wear":0,"catch_open":4,"read_catch":0,"re_counter":10,"feint":7,"feint_bit":1,"kd":0}
+
+=== TRIAL hidRead 1, oracle | silk (oracle) v iron (level-1) | silk by the judges
+  r1 x1 st 28/21 | Iron counters
+  r1 x2 st 28/12 | Iron's Body Jab was a FEINT: Silk did not bite
+  r1 x2 st 28/12 | Silk counters
+  r1 x3 st 25/9 | Silk's Body Cross was a FEINT: Iron did not bite
+  r1 x4 st 24/10 | Silk answers: Cover
+  r1 x7 st 1/1 | Iron counters
+  r2 x1 st 17/12 | Silk's Jab was a FEINT: Iron did not bite
+  r2 x1 st 17/12 | Iron counters
+  r2 x2 st 17/11 | Iron's Body Jab was a FEINT: Silk did not bite
+  r2 x2 st 17/11 | Silk counters
+  r2 x4 st 10/12 | Iron counters
+  r2 x5 st 7/6 | Silk counters
+  r2 x8 st 0/2 | Silk READ the hidden Left Body Hook (CATCH, medium counter, the lead)
+  r2 x8 st 1/3 | Silk has the lead (he read the hidden punch)
+  r2 x9 st 0/2 | Iron counters
+  r3 x1 st 18/12 | Silk's Body Cross was a FEINT: Iron did not bite
+  r3 x1 st 18/12 | Iron counters
+  r3 x3 st 18/0 | Silk counters
+  r3 x7 st 4/0 | Iron READ the hidden Left Hook (CATCH, medium counter, the lead)
+  r3 x9 st 3/0 | Silk counters
+  r3 x10 st 2/1 | Silk wins by the judges
+  counts: {"ans_cover":1,"re_cover":0,"cover_wear":0,"catch_open":4,"read_catch":2,"re_counter":11,"feint":6,"feint_bit":0,"kd":0}
+
+=== TRIAL hidRead 1, level-1 | silk (one) v iron (level-1) | silk by the judges
+  r1 x1 st 28/21 | Iron counters
+  r1 x2 st 28/16 | Silk counters
+  r1 x3 st 26/16 | Silk's Body Cross was a FEINT: Iron did not bite
+  r1 x3 st 24/16 | Iron READ the hidden Stiff Jab (CATCH, medium counter, the lead)
+  r1 x3 st 25/17 | Iron has the lead (he read the hidden punch)
+  r1 x4 st 24/12 | Iron's Jab was a FEINT: Silk did not bite
+  r1 x4 st 24/12 | Silk counters
+  r1 x7 st 17/12 | Iron counters
+  r1 x10 st 8/0 | Iron READ the hidden Left Hook (CATCH, medium counter, the lead)
+  r1 x10 st 9/1 | Iron has the lead (he read the hidden punch)
+  r2 x1 st 22/11 | Iron's Left Hook was a FEINT: Silk blocked the wrong thing - off rhythm
+  r2 x2 st 22/0 | Silk READ the hidden Body Jab (CATCH, medium counter, the lead)
+  r2 x2 st 22/0 | Silk counters
+  r2 x2 st 21/1 | Silk has the lead (he read the hidden punch)
+  r2 x3 st 15/0 | Silk's Body Cross was a FEINT: Iron did not bite
+  r2 x4 st 13/0 | Silk counters
+  r3 x1 st 18/11 | Iron's Jab was a FEINT: Silk's slip goes on empty air
+  r3 x3 st 16/1 | Silk counters
+  r3 x4 st 14/1 | Silk's Body Jab was a FEINT: Iron did not bite
+  r3 x4 st 14/1 | Iron counters
+  r3 x7 st 11/0 | Silk counters
+  r3 x10 st 10/6 | Silk wins by the judges
+  counts: {"ans_cover":0,"re_cover":0,"cover_wear":0,"catch_open":2,"read_catch":3,"re_counter":9,"feint":8,"feint_bit":2,"kd":0}
+
+=== TRIAL panel (F2) | silk (panel) v iron (level-1) | silk by the judges
+  r1 x1 st 28/21 | Iron counters
+  r1 x2 st 28/16 | Silk counters
+  r1 x3 st 26/16 | Silk's Jab was a FEINT: Iron blocked the wrong thing - off rhythm
+  r1 x4 st 19/16 | Iron counters
+  r1 x7 st 23/13 | Iron's Body Jab was a FEINT: Silk's slip goes on empty air
+  r1 x10 st 7/7 | Iron counters
+  r2 x2 st 21/11 | Silk counters
+  r2 x3 st 20/12 | Silk's Body Jab was a FEINT: Iron's slip goes on empty air
+  r2 x4 st 12/13 | Iron counters
+  r2 x5 st 13/12 | Iron's Cross was a FEINT: Silk blocked the wrong thing - off rhythm
+  r2 x8 st 0/1 | Iron counters
+  r3 x1 st 18/5 | Iron's Left Hook was a FEINT: Silk did not bite
+  r3 x3 st 15/0 | Silk counters
+  r3 x4 st 13/0 | Silk's Body Cross was a FEINT: Iron's slip goes on empty air
+  r3 x10 st 1/2 | Silk wins by the judges
+  counts: {"ans_cover":0,"re_cover":0,"cover_wear":0,"catch_open":4,"read_catch":0,"re_counter":8,"feint":12,"feint_bit":5,"kd":0}
+
+=== TRIAL coverWear 1, coverMulti | silk (coverMulti) v iron (level-1) | silk by the judges
+  r1 x1 st 28/21 | Iron counters
+  r1 x2 st 27/20 | Silk answers: Cover
+  r1 x2 st 26/16 | Silk's arms take the Overhand (COVER wear -1 stamina)
+  r1 x2 st 26/12 | Iron's Body Jab was a FEINT: Silk did not bite
+  r1 x3 st 25/6 | Iron counters
+  r1 x4 st 24/4 | Silk answers: Cover
+  r1 x5 st 23/1 | Silk's Cross was a FEINT: Iron blocked the wrong thing - off rhythm
+  r1 x8 st 7/0 | Silk counters
+  r1 x10 st 1/0 | Silk counters
+  r2 x1 st 18/12 | Silk's Body Jab was a FEINT: Iron's slip goes on empty air
+  r2 x1 st 17/12 | Iron counters
+  r2 x2 st 16/9 | Silk answers: Cover
+  r2 x2 st 16/9 | Iron's Left Body Hook was a FEINT: Silk did not bite
+  r2 x6 st 5/0 | Silk counters
+  r3 x1 st 19/13 | Silk answers: Cover
+  r3 x1 st 19/13 | Iron's Body Jab was a FEINT: Silk did not bite
+  r3 x1 st 18/9 | Silk's arms take the Overhand (COVER wear -1 stamina)
+  r3 x4 st 19/6 | Silk's Body Jab was a FEINT: Iron's slip goes on empty air
+  r3 x6 st 11/5 | Iron counters
+  r3 x7 st 11/5 | Silk answers: Cover
+  r3 x8 st 10/2 | Silk answers: Cover
+  r3 x10 st 3/1 | Silk wins by the judges
+  counts: {"ans_cover":6,"re_cover":0,"cover_wear":2,"catch_open":3,"read_catch":0,"re_counter":7,"feint":8,"feint_bit":3,"kd":0}
+
+=== TRIAL coverWear 1, level-1 both | silk (one) v iron (level-1) | silk by the judges
+  r1 x1 st 28/21 | Iron counters
+  r1 x2 st 28/16 | Silk counters
+  r1 x3 st 26/16 | Silk's Jab was a FEINT: Iron blocked the wrong thing - off rhythm
+  r1 x4 st 19/16 | Iron counters
+  r1 x7 st 23/13 | Iron's Body Jab was a FEINT: Silk blocked the wrong thing - off rhythm
+  r1 x10 st 17/2 | Iron counters
+  r2 x1 st 28/9 | Silk counters
+  r2 x2 st 27/9 | Silk's Left Hook was a FEINT: Iron blocked the wrong thing - off rhythm
+  r2 x3 st 23/3 | Silk counters
+  r2 x6 st 17/3 | Iron answers: Cover
+  r2 x8 st 5/0 | Iron covers up
+  r3 x1 st 16/8 | Silk's Stiff Jab was a FEINT: Iron's slip goes on empty air
+  r3 x2 st 14/7 | Silk counters
+  r3 x4 st 13/4 | Silk counters
+  r3 x5 st 10/4 | Iron counters
+  r3 x10 st 6/3 | Silk wins by the judges
+  counts: {"ans_cover":1,"re_cover":1,"cover_wear":0,"catch_open":3,"read_catch":0,"re_counter":9,"feint":10,"feint_bit":4,"kd":0}
+TRIAL DONE (12 s)

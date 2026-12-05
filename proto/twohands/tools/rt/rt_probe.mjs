@@ -7,7 +7,8 @@ import { makeBot } from '../../rt/rt_bots.mjs';
 const arg = Object.fromEntries(process.argv.slice(2).map(a => a.split('=')));
 // RTMIX2: tune=hurt.dmg:30,F.slugger.power:1.08 overrides numbers for this run only (D.<path> or F.<fighter>.<key>); the data file is untouched.
 if (arg.tune) for (const kv of arg.tune.split(',')) { const [path, v] = kv.split(':'), ks = path.split('.'); let o = ks[0] === 'F' ? (ks.shift(), FIGHTERS) : D;
-  while (ks.length > 1) o = o[ks.shift()]; if (!(ks[0] in o)) throw new Error('tune: no such number ' + path); o[ks[0]] = +v; }
+  while (ks.length > 1) o = o[ks.shift()]; const key = ks[0].replace(/!$/, '');   // a trailing ! makes a number the data file does not hold yet (a rule's ?? default)
+  if (!(key in o) && key === ks[0]) throw new Error('tune: no such number ' + path); o[key] = +v; }
 const KINDS = Object.keys(FIGHTERS), PAIRS = []; for (const a of KINDS) for (const b of KINDS) if (a !== b) PAIRS.push([a, b]);
 
 export function play(seed, ka, ba, kb, bb, log) {
@@ -84,4 +85,31 @@ if (arg.probe === 'trial') {
     const m = (x) => (x / g).toFixed(1);
     console.log(`REACT ${lab}: fast 0.35 wins ${(100 * w / g).toFixed(1)}% | a bout - fast evades ${m(t[0].ev)} takes clean ${m(t[0].clean)} blocks ${m(t[0].blk)} | slow evades ${m(t[1].ev)} takes clean ${m(t[1].clean)} blocks ${m(t[1].blk)} | power punches thrown fast ${m(t[0].cast)} slow ${m(t[1].cast)} | cards fast ${m(t[0].card)} slow ${m(t[1].card)}`); }
   console.log('RTMIX2 REACT DONE');
-} else console.log('usage: probe=trial | probe=bars [n=300] [bars=2] [tune=path:v,...] | probe=react [n=360]');
+} else if (arg.probe === 'why') {
+  // RTMIX2: WHY does one reader beat another? x=<opts json> v y=<opts json> (default the reaction row: 0.35 v 0.60), a bout's averages
+  // side by side: what each man threw, what it did (clean / blocked in time / blocked late / evaded), where his points and damage came from,
+  // his stamina and the share of the fight he held a block. Read by event (ev.who is the man the event names: see rt_rules).
+  const n = +(arg.n || 360), ox = JSON.parse(arg.x || '{"react":0.35}'), oy = JSON.parse(arg.y || '{"react":0.6}');
+  const Z = () => ({ win: 0, stopW: 0, ptsW: 0, windup: 0, clean: 0, cleanDmg: 0, onTime: 0, onTimeDmg: 0, late: 0, lateDmg: 0, evadedBy: 0, short: 0, jab: 0, jabClean: 0, feint: 0, evadeKey: 0, clinch: 0, hurtGiven: 0, kdGiven: 0, broken: 0, stam: 0, blockT: 0, castT: 0, ticks: 0, card: 0, headLeft: 0, bodyLeft: 0 });
+  const T = [Z(), Z()]; let g = 0;
+  for (let k = 0; k < n; k++) { const [ka, kb] = PAIRS[k % PAIRS.length], seed = 1000 + k * 7919, me = Math.floor(k / PAIRS.length) % 2;
+    const X = makeBot(ox.kind || 'reader', { seed, ...ox }), Y = makeBot(oy.kind || 'reader', { seed, ...oy }), bots = me === 0 ? [X, Y] : [Y, X];
+    const s = newGame(seed, ka, kb), who = (side) => T[side === me ? 0 : 1]; let guard = 0; g++;
+    while (!s.over && guard++ < 20000) { step(s, [bots[0](s, 0), bots[1](s, 1)]);
+      for (const e of s.ev) { if (e.who < 0) continue; const m = who(e.who), ot = who(1 - e.who);
+        if (e.type === 'windup') m.windup++; else if (e.type === 'clean') { m.clean++; m.cleanDmg += e.dmg; } else if (e.type === 'short') m.short++;
+        else if (e.type === 'blocked') { if (e.late) { ot.late++; ot.lateDmg += e.dmg; } else { ot.onTime++; ot.onTimeDmg += e.dmg; } }   // side = the blocker
+        else if (e.type === 'evaded') ot.evadedBy++; else if (e.type === 'jab') { m.jab++; if (e.clean) m.jabClean++; } else if (e.type === 'feint') m.feint++;
+        else if (e.type === 'evade') m.evadeKey++; else if (e.type === 'clinch') m.clinch++; else if (e.type === 'hurt') ot.hurtGiven++;
+        else if (e.type === 'knockdown') ot.kdGiven++; else if (e.type === 'guardbreak') m.broken++; }
+      if (s.phase === 'fight') for (const f of s.f) { const m = who(f.side); m.stam += f.stam; m.ticks++; if (f.block) m.blockT++; if (f.cast) m.castT++; } }
+    const w = who(s.over.winner); w.win++; if (s.over.how === 'stopped') w.stopW++; else w.ptsW++;
+    for (const f of s.f) { const m = who(f.side); m.card += f.card; m.headLeft += f.head; m.bodyLeft += f.body; } }
+  const lab = [JSON.stringify(ox), JSON.stringify(oy)], per = (m, k) => (m[k] / g).toFixed(1), sh = (m, k) => (100 * m[k] / m.ticks).toFixed(0);
+  console.log(`WHY x=${lab[0]} v y=${lab[1]} (n=${g}, six pairs of different men, corners swapped): x wins ${(100 * T[0].win / g).toFixed(1)}%`);
+  for (const [i, nm] of [[0, 'x'], [1, 'y']]) { const m = T[i];
+    console.log(`  ${nm} ${lab[i]}: wins by stop ${(100 * m.stopW / g).toFixed(1)}% by points ${(100 * m.ptsW / g).toFixed(1)}% | wind-ups ${per(m, 'windup')} -> clean ${per(m, 'clean')} (dmg ${per(m, 'cleanDmg')}) blocked in time ${per(m, 'onTime')} (dmg ${per(m, 'onTimeDmg')}) blocked late ${per(m, 'late')} (dmg ${per(m, 'lateDmg')}) evaded ${per(m, 'evadedBy')} short ${per(m, 'short')} feinted ${per(m, 'feint')}` +
+      ` | jabs ${per(m, 'jab')} clean ${per(m, 'jabClean')} | evade key ${per(m, 'evadeKey')} clinch ${per(m, 'clinch')} guard broken ${per(m, 'broken')} | hurts given ${per(m, 'hurtGiven')} knockdowns given ${per(m, 'kdGiven')}` +
+      ` | stamina mean ${(m.stam / m.ticks).toFixed(1)} block held ${sh(m, 'blockT')}% of the fight, winding up ${sh(m, 'castT')}% | card ${per(m, 'card')} head left ${per(m, 'headLeft')} body left ${per(m, 'bodyLeft')}`); }
+  console.log('RTMIX2 WHY DONE');
+} else console.log('usage: probe=trial | probe=bars [n=300] [bars=2] [tune=path:v,...] | probe=react [n=360] | probe=why [x={json}] [y={json}] [n=360]');

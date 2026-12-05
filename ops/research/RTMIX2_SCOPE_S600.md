@@ -136,3 +136,71 @@ docs/RTMIX2_RESULT.md: the control row, each lever's rows, the final bars=2 list
 be reached by numbers and why), the feedback-loop reads, the numbers turned live with the version line, a short "For the owner"
 paragraph. Then the two critics again (Kalli's brief + docs/rtmix1/CRITIC_BRIEF_A.md, both updated with the new numbers), bar 7.
 Print RTMIX2 DONE.
+
+## Second rows, run by S600 (04:20) - the reaction row explained, 12 fails -> 1
+New probe: `node proto/twohands/tools/rt/rt_probe.mjs probe=why [x={json}] [y={json}] [n=360] [tune=...]` - two bots side by side, a
+bout's averages by event: what each threw, what it did (clean / blocked in time / blocked late / evaded), stamina, block time.
+`kind` in the json picks the bot (reader, evade, feinter ...). `tune=path!:v` makes a number the data file does not hold yet.
+
+7. WHY THE FAST MAN LOSES (36.7): reacting sooner buys NO defence and costs stamina income.
+   - "Blocked in time" is 0.0 of 43 punches for BOTH men. A block is in time only if it is up before the reveal (25% of the
+     wind-up); a reaction (0.35 s or 0.60 s after the reveal) is always late. The 75% tier is dead; every block is the 40% one.
+   - Damage is the late-blocked punches: 295 (fast) v 321 (slow) a bout, clean punches 28 v 20.
+   - The fast man holds a block 18% of the fight, the slow man 13%. A held block halves the refill, and in Box stance it turns
+     the refill into a drain. Both men sit at 28 stamina (the tank is the limit), so less income = fewer punches: jabs 76.6 v 85.7,
+     wind-ups 49.1 v 51.3.
+   - CONTROL: the x0.5 off alone 35.6; the Box drain off alone 38.1; BOTH off (a block refills like no block) 51.7.
+8. THE FIX THAT KEEPS THE TAX ON COVERING UP ALL DAY: new rule option `D.stam.blockFreeVsCast` (rt_rules.mjs refill; undefined =
+   off, the shipped behaviour, control still fails=12): no refill tax while HIS punch is on its way. Alone: fast v slow 55.8,
+   strict fails 12 -> 10, and hands off, evade only, Silk v Ghost, Iron v Silk now pass.
+9. THE CANDIDATE SET (not live; rt_data.mjs unchanged, the page is still v0.599.5):
+   `tune=stam.blockFreeVsCast!:1,hp.head:295,F.slugger.power:1.08,auto.cover:0.6` -> `RTMIX2 BARS fails=1`.
+   | Set | fails | early endings | what still fails |
+   |---|---|---|---|
+   | shipped | 12 | 40.8 | see the red list |
+   | + block free v a punch on its way | 10 | 40.3 | early endings, evade v feinter, stance only 20.3, react 55.8, Iron 63.9 / Ghost 32.2 |
+   | + head 305 | 5 | (pass) | evade v feinter, stance only 16.1, Iron 63.9, Iron v Silk 70, Ghost 41.9 |
+   | + head 305, Iron 1.08 | 4 | 7.2 (too few) | evade v feinter, stance only, react 56.7 |
+   | + head 295, Iron 1.08 | 2 | 11.1 | evade v feinter 66.9, stance only 21.1 |
+   | + head 295, Iron 1.08, left alone he covers 60% (was 80%) | **1** | 10.6 | evade v feinter 66.9 |
+   (auto.every 6 also passes stance only, but the left-alone man then wins 0%: the cover number keeps his own rhythm.)
+   Rows at a bar's edge move 1-2 points between sets at n=360 (react 55.8 / 56.7, Iron v Silk 63): repeat at n=1080 before going live.
+10. THE LAST RED BAR IS TWO BROKEN BOTS, NOT A RULE (probe=why x={"kind":"evade"} y={"kind":"feinter"}):
+   - the feinter bot cancels 28 of its own 51 wind-ups a bout and beats the READER 0.3% of the time: it is not "a man who feints",
+     it is a man who throws half his punches away;
+   - the evade bot (and the reader) waits until the feint window has closed (feint.until 0.7 of the wind-up) before it evades, to
+     the tick: no feint can ever catch an evade. A person cannot time that.
+   So the bar "evade only v feinter 0-40" is not measuring the feint. NEXT (lever e, in this order):
+   a. a selective feinter (reader + feint only when his block is up or his evade is off cooldown) v the plain reader = the feint's
+      own premium. If it is 50 or less the feint is a dead button and needs a rule (a bigger opening, or the fooled man's guard open).
+   b. the evading bots get a person's timing (evade when the punch is seen and the window is open, a spread of +/- 0.1 s), then
+      the bar is re-read; feint.until is the number that makes an early evade catchable.
+11. STILL TRUE FROM FINDING 6: no block is ever "in time", so DEFENCE HAS ONE TIER. The depth lever (Kalli: "nothing to read") is
+    a block that pays for the READ: a block held at the right height BEFORE he winds up (a guess from his habits) is the only
+    in-time block. Probe it after the bars are zero: the reader's guess line (mem share 0.62) never fires in time today.
+
+## Third rows, run by S600 (04:35) - the set is LIVE as v0.600.1; the feint is a dead button
+12. THE CANDIDATE SET HOLDS AT n=1080 AND IS LIVE (rt_data.mjs: hp.head 295, Iron power 1.08, auto.cover 0.6,
+    stam.blockFreeVsCast 1; rt.html v0.600.1, the version line's hover says what changed). 21 of 22 strict bars pass: reader v
+    reader 51.4, early endings 12.8, hands off 0.5, turtle 0, evade only 3.6, spam 0, stance only 12.6, react 0.35 v 0.60 54.5,
+    combos 62.1, Silk 49.9 / Iron 48.2 / Ghost 50.0 (stopped 6.3 / 14.9 / 19.6), every pair 43-54. `probe=bars bars=2` on the
+    shipped data now prints `RTMIX2 BARS fails=1`. The page loads with no console error.
+13. THE FEINT IS A DEAD BUTTON. New bot option `feintSmart` (a reader who feints only when it is sure to fool him: his block is up
+    at this punch's height or he has evaded it; then he commits the next punch) and rule options `feint.refundFooled` (a fooled
+    feint gives the whole punch back) and `feint.open` (the fooled man cannot block for that many seconds), all off by default.
+    Smart feinter v plain reader: as shipped 0.0%; refund 1 -> 0.0; + guard open 1.0 s / 1.3 s -> 0.0 / 0.0 (his clean damage
+    rises 28 -> 72 a bout, the reader's late-blocked damage is about 300); feint cost 2 -> 0.0; with a late block that stops
+    70% and scores nothing -> 2.2 / 4.4.
+    - First cause, stamina: a wind-up is paid in full, a feint gives half back and costs 5; both men sit at 28 stamina, so the
+      feinter cannot afford the follow-up his feint earned.
+    - Second cause, the block: a late block lets 60% through and scores a point, so the plain reader's offence IS punching into
+      the block (40 of 43 punches). Anything that spends a punch to go around a block loses to simply throwing it.
+14. A LATE BLOCK THAT STOPS 70% (and scores nothing) IS NOT A NUMBER CHANGE: on the live set it breaks 8 bars (no early endings
+    at all, Silk v Iron 93.5, combos 87.8, react 61.4). With head 200 / body 180 it breaks 9. It is the right question (what does
+    a block do?) and it needs its own probe round: block tiers, health, Iron's and Silk's numbers and the feint together.
+NEXT (replaces the lever order above): ONE scoped design step, probe first - WHAT A BLOCK DOES AND WHAT BEATS IT. A late block
+must be worth breaking (so feints, height changes and a spent guard matter) without turning the fight into jabs; the in-time
+block must be reachable by a READ (a block held at the right height before he winds up), never by reaction speed. Bars: the 22
+strict bars + smart feinter v reader 52-62 + "a block read right v a block read wrong" worth 55-65. Feedback loops to name in the
+brief: stronger block -> fewer early endings -> longer bouts -> the tank decides more; a cheaper feint -> more feints -> fewer
+punches -> lower tallies for both.

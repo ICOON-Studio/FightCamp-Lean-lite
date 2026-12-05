@@ -5,7 +5,7 @@ cooldowns are way too fast ... replace the fighters with real models , i want th
 left then the reaction and resolution the same way from the opponent side on the ride anfade away"; "fix the opponent balance
 and the hands off fighter ... like th holos instead of bars"; "fix the stance being too strong".
 
-PLAY IT: http://127.0.0.1:8797/rt.html (the ops board button THE MIX). v0.599.5. HE HAS NOT SAID HOW IT PLAYS YET.
+PLAY IT: http://127.0.0.1:8797/rt.html (the ops board button THE MIX). v0.600.1 (S600: head 295, Iron 1.08, left-alone cover 0.6, no refill tax on a block against a punch on its way - strict bars 12 fails -> 1, ops/research/RTMIX2_SCOPE_S600.md). HE HAS NOT SAID HOW IT PLAYS YET.
 A reviewer's pasted notes (eight points) were all acted on (below).
 
 ## What it is

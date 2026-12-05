@@ -26989,6 +26989,20 @@
    "state": "landed",
    "landed": "2026-12-05T04:03+02:00",
    "result": "FAILED on one row: Sharp hands +8 hit v none 52.3 at N=60 (bar 53-60). Stamina step 57.0 / 54.8 / 52.7, Heavy +1 58.0 (early endings +7.9), Engine +2 56.5, pairs 47.3-54.5, control 51.2. docs/PROGRESS4_RESULT.md (522377b6d). Its by-style reading not carried (per-man shares hold the man's own level) -> TASK_PROGRESS5.md"
+  },
+  {
+   "agent": "claude-console",
+   "title": "Does reading his punches pay? The ceiling first, his habits shown to the answerer, a guard that wears",
+   "status": "landed",
+   "started": "2026-12-04T21:06+02:00",
+   "eta": "about 3 hours",
+   "brief": "ops/research/TASK_DEFENCE5.md",
+   "tab": "c9 (S599)",
+   "note": "plan step 1 (lock the boxing fight); probe only, main checkout, node at 2 processes",
+   "id": "DEFENCE5",
+   "state": "landed",
+   "landed": "2026-12-05T04:37+02:00",
+   "result": "FAILED: reader v the hedge 50.2 (bar 58+), COVER rows 37.7 / 43.1, coverers stopped in 4.8% of losses. Oracle 71.0 with hidRead 2 (the rules pay a read); the panel does not read; COVER wear cut. docs/DEFENCE5_RESULT.md (f5b353917, 6cb782de6) -> DEFENCE_SCOPE_S600.md"
   }
  ],
  "KNOWBUILD1": {

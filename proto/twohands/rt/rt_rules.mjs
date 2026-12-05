@@ -74,10 +74,12 @@ function applyInput(s, f, o, inp) {
   const wantBlock = (!f.cast && s.t >= f.brokenT && (inp.block === 'head' || inp.block === 'body')) ? inp.block : null;
   if (wantBlock !== f.block) { f.block = wantBlock; f.blockSince = s.t; }
   if (inp.feint && f.cast && s.t - f.cast.t0 < D.feint.until * f.cast.dur && s.t >= f.feintT && f.stam >= D.feint.cost) {
-    const p = D.punches[f.cast.id]; f.stam += p.cost * D.feint.refund - D.feint.cost; f.feintT = s.t + D.feint.cd; f.n.feint++;
+    const p = D.punches[f.cast.id], fool = blockUp(s, o) || o.evadeAt >= f.cast.t0;   // RTMIX2 option refundFooled: a feint that fools him gives more of the punch back
+    f.stam += p.cost * (fool ? (D.feint.refundFooled ?? D.feint.refund) : D.feint.refund) - D.feint.cost; f.feintT = s.t + D.feint.cd; f.n.feint++;
     const fooled = blockUp(s, o) || o.evadeAt >= f.cast.t0;
     f.cast = null; f.wait = s.t + (fooled ? 0 : 0.3);
-    if (fooled) { f.open = Math.min(D.open.max, f.open + 1); f.openT = s.t; }
+    if (fooled) { f.open = Math.min(D.open.max, f.open + 1); f.openT = s.t;
+      if (D.feint.open) { o.block = null; o.brokenT = Math.max(o.brokenT, s.t + D.feint.open); } }   // RTMIX2 option: the fooled man's guard is open for feint.open s
     ev(s, 'feint', f.side, { fooled });
   }
   if (inp.evade && !f.cast && s.t >= f.evadeT && f.stam >= D.evade.cost) { f.stam -= D.evade.cost; f.evadeT = s.t + D.evade.cd; f.evadeAt = s.t; ev(s, 'evade', f.side); }
@@ -131,11 +133,13 @@ function move(s, f, o) {
   else if (s.band < want && f.back > 0) { s.band++; f.back -= 0.5; f.backT = s.t; }
   else if (s.t - f.backT > D.backGain) { f.back = Math.min(D.backRoom, f.back + 0.5); f.backT = s.t; }
 }
-function refill(s, f) {
+function refill(s, f, o) {
   f.n.stanceT[f.stance] += D.tick; if (f.stance === 'press') f.pressTime += D.tick;
   if (f.cast || s.t < f.noRefillT) return;
   let r = ((s.band === 2 ? D.stam.refillLong : D.stam.refillIn) + D.stance[f.stance].refill) * f.p.refill;
-  if (f.block) r *= 0.5; if (f.back <= 0) r *= 0.5; if (f.block && f.stance === 'box') r = -D.stam.boxBlockDrain;
+  // a held block taxes the refill (the price of covering up all day); RTMIX2 option blockFreeVsCast: not while his punch is on its way
+  const taxed = f.block && !(D.stam.blockFreeVsCast && o && o.cast);
+  if (taxed) r *= D.stam.blockRefill ?? 0.5; if (f.back <= 0) r *= 0.5; if (taxed && f.stance === 'box') r = -D.stam.boxBlockDrain;
   f.stam = clamp(f.stam + r * D.tick, 0, f.top);
 }
 function endRound(s) {
@@ -155,7 +159,7 @@ export function step(s, inputs) {
   const due = s.f.filter(f => f.cast && s.t >= f.cast.t0 + f.cast.dur).sort((x, y) => (x.cast.t0 + x.cast.dur) - (y.cast.t0 + y.cast.dur));
   if (due.length === 2 && Math.abs((due[0].cast.t0 + due[0].cast.dur) - (due[1].cast.t0 + due[1].cast.dur)) < 1e-9 && rnd(s) < 0.5) due.reverse();
   for (const f of due) if (f.cast && s.phase === 'fight') resolve(s, f, s.f[1 - f.side]);
-  for (let k = 0; k < 2 && s.phase === 'fight'; k++) { const i = (Math.round(s.t / D.tick) + k) % 2, f = s.f[i], o = s.f[1 - i]; move(s, f, o); autoJab(s, f, o); if (s.phase === 'fight') refill(s, f); if (f.open && s.t - f.openT > D.open.fade) f.open = 0; }
+  for (let k = 0; k < 2 && s.phase === 'fight'; k++) { const i = (Math.round(s.t / D.tick) + k) % 2, f = s.f[i], o = s.f[1 - i]; move(s, f, o); autoJab(s, f, o); if (s.phase === 'fight') refill(s, f, o); if (f.open && s.t - f.openT > D.open.fade) f.open = 0; }
   if (s.phase === 'fight' && s.roundT >= D.roundLen) endRound(s);
   return s;
 }

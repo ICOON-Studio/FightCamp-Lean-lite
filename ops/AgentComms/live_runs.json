@@ -82,16 +82,6 @@
    "brief": "ops/research/TASK_NIGHTRED598.md",
    "note": "worktree seeded, NOT launched: watchdog RED at 18:28 (RAM 94%, New World + Cascadeur). Launch on GREEN/AMBER; keep off Fight4Show, Fight4RingRuns (GROUNDLOCK1) and Fight4AnswerKick (KICKFIGHT3) Same moment: launch when New World closes."
   },
-  "DEFENCE5": {
-   "agent": "claude-console",
-   "title": "Does reading his punches pay? The ceiling first, his habits shown to the answerer, a guard that wears",
-   "status": "running",
-   "started": "2026-12-04T21:06+02:00",
-   "eta": "about 3 hours",
-   "brief": "ops/research/TASK_DEFENCE5.md",
-   "tab": "c9 (S599)",
-   "note": "plan step 1 (lock the boxing fight); probe only, main checkout, node at 2 processes"
-  },
   "WALK5": {
    "agent": "claude-console",
    "title": "Walking round 5: fix the stop - a bounce that never freezes, weight you can see from the front, the one-frame twitch",
@@ -114,7 +104,7 @@
   "RTMIX_CRIT_A": {
    "status": "waiting",
    "seat": "claude-console",
-   "note": "WAITS for RTMIX2 (ops/research/RTMIX2_SCOPE_S600.md): no critic round on a build that fails bars=2. Code-checked critic of the mix (reads rt/, writes its own policies, draws its 10/10): brief docs/rtmix1/CRITIC_BRIEF_A.md. NOT launched: three worker seats full. Launch in the first free seat (node on"
+   "note": "WAITS for RTMIX3 (bars=2 fails 0). /, writes its own policies, draws its 10/10): brief docs/rtmix1/CRITIC_BRIEF_A.md. NOT launched: three worker seats full. Launch in the first free seat (node on"
   },
   "PROGRESS5": {
    "agent": "claude-console",
@@ -123,6 +113,15 @@
    "started": "",
    "brief": "ops/research/TASK_PROGRESS5.md",
    "note": "Briefed S600, NOT launched: seats hold KICKFIGHT3, DEFENCE5, WALK5. Node only, main checkout. Order: after LOCK1A and NIGHTRED598."
+  },
+  "RTMIX3": {
+   "agent": "claude-console",
+   "title": "The mix: what a block does and what beats it (the feint is a dead button) - the last red bar of 22",
+   "status": "running",
+   "started": "2026-12-05T04:40+02:00",
+   "brief": "ops/research/TASK_RTMIX3.md",
+   "note": "LAUNCHED S600 04:40 in this session's terminal tab c2 (Opus 5.5, auto); node only, main checkout; owns proto/twohands/rt/ and the rt probe.",
+   "eta": "about 3 hours"
   }
  },
  "codex_budget": {

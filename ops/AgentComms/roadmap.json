@@ -16,7 +16,7 @@
    "His eye on the overhand round 3 poses (Q-S294-393)",
    "Boots on the floor: before / after films (Q-S294-394)",
    "Card holo mock-up (Q-S294-395)",
-   "His play of the mix v0.599.5 (rt.html)",
+   "His play of the mix v0.600.1 (rt.html; S600 numbers live: fewer early endings)",
    "VOICE2 money call (Google credits)"
   ],
   "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
@@ -24,7 +24,8 @@
   "method": "WALKING (S599): the take is the fix, and it is working - WALK3 passes every ruler bar; what is left is in the guard pose (rear knee), the weight shift and the pivots (WALK4). No layer in scripts/fight3d or scripts/freeplay. WALKING (S598): the take is the fix - no step take passes; re-author in Cascadeur, measured by tools/walk_ruler.gd and filmed on a fixed side camera; no layer in scripts/fight3d or scripts/freeplay; the practice room waits for a walk he accepts. ['S596 MMACRIT4: a ground answer must be a way on the map (counter-ways first), no map number tuning before them', \"S596 TURNAP1: his turn rule is exact - a turn never holds more than 2 turns' AP (bank cap 5); a trade on his turn costs the AP he kept\"]",
   "method_progression": "## METHOD (S599, progression; S600 after PROGRESS4): a stat step on ONE card is a dead lever (PROGRESS2 + PROGRESS3 failed); an upgrade is stamina or moves a family of cards - no third resize. PROGRESS4: the stamina step, Heavy +1 and Engine +2 PASS; Sharp hands as +hit does NOT show (52.3) - NO BIGGER HIT STEP, another lever or dropped (ops/research/TASK_PROGRESS5.md). A by-style share is read only as a delta against a per-man baseline row.",
   "method_overhand": "METHOD (S600, his marks on Q-S294-392 \"Needs changes\": \"the elbow needs to extend to the outside not like your angle\", \"wtf is that\", \"lmao wtf\"): THE OVERHAND'S SHAPE COMES FROM A REAL OVERHAND AND THE ELBOW IS KEYED, NOT A RULER OF MINE. Rounds 1 and 2 passed invented rulers (3D lean; glove above his own head) and keyed only the glove. Round 3 (ops/research/TASK_OVERHAND3.md): elbow out and over, bent ~120 at contact (REFERENCE_PUNCH_TARGETS_S439), three poses to his eye before any run is drawn or installed.",
-  "method_mix": "METHOD (S600, the mix; Kalli critic BALANCE 4 / DEPTH 4: \"the bars are too loose\"): THE MIX IS MEASURED AGAINST BARS A FAILED PLAN CANNOT PASS - node proto/twohands/tools/rt/rt_probe.mjs probe=bars bars=2 n=360 (12 FAIL today). No new rule, button or page layer in the mix until that list is worked down by numbers (ops/research/RTMIX2_SCOPE_S600.md); no critic round on a build that fails bars=2; his play notes come first."
+  "method_mix": "METHOD (S600, the mix): MEASURED AGAINST BARS A FAILED PLAN CANNOT PASS - node proto/twohands/tools/rt/rt_probe.mjs probe=bars bars=2 n=360: 12 FAIL on v0.599.5, 1 FAIL on v0.600.1 (LIVE: head 295, Iron 1.08, left-alone cover 0.6, no refill tax on a block against a punch on its way). The one red bar is the feint and THE FEINT IS A DEAD BUTTON (a sure-to-fool feinter wins 0-4% under seven settings): a late block lets 60% through and scores, so nothing that goes around a block is worth a punch. NEXT: one scoped design step, probe first - what a block does and what beats it (ops/research/RTMIX2_SCOPE_S600.md, Second rows). No new button or page layer before it; no critic on a build that fails bars=2; his play notes come first.",
+  "method_defence": "METHOD (S600, defence / the read; DEFENCE5): THE RULES PAY A READ, THE OPPONENT GIVES NOTHING TO READ - seeing the hidden cards beats the hedge 71.0, reading the panel 50.2. No more panel rounds, no more COVER prices. The next round gives the house fighters habits a person can learn and measures the read against them (ops/research/DEFENCE_SCOPE_S600.md); hidRead 2 is a candidate, not ON. LOCK1A first."
  },
  "next": "S600: see NEXT_SESSION_PROMPT.md - his answer on the overhand poses; collect KICKFIGHT3, DEFENCE5, PROGRESS4, Kalli; WALK5 and LOCK1A in the first free seats.",
  "assessment": {
@@ -5617,7 +5618,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-05 03:41 board_sync",
+  "updated": "2026-12-05 04:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5852,8 +5853,10 @@
    "RTMIX_CRIT_A": "The mix: a critic who reads the code, plays his own bots against it, scores balance and depth and draws his 10/10",
    "RTMIX_CRIT_B": "The mix: Kalli scores its balance and depth",
    "CARDFACE6": "The holo on the other cards: the mock-up is on the board (small faces get it, defence cover in blue); the build waits for your OK",
-   "RTMIX2": "The mix, fix round by numbers: fewer early endings, stamina that runs out, a dearer evade, slow hands not punished (strict bars to zero fails)",
-   "PROGRESS5": "What an upgrade is, round 5: straight hands that show, heavy hands that do not end bouts early, an honest read by style"
+   "RTMIX2": "The mix: what a block does and what beats it (the feint is a dead button) - the last red bar of 22",
+   "PROGRESS5": "What an upgrade is, round 5: straight hands that show, heavy hands that do not end bouts early, an honest read by style",
+   "RTMIX3": "The mix: what a block does and what beats it (the feint is a dead button) - the last red bar of 22",
+   "DEFENCE6": "Defence round 6: the house fighters get habits you can learn - a read needs something to read"
   },
   "working_now": [
    {
@@ -5876,12 +5879,6 @@
     "state": "waiting"
    },
    {
-    "title": "Does reading his punches pay? The ceiling first, his habits shown to the answerer, a guard that wears",
-    "who": "claude-console",
-    "started": "2026-12-04T21:06+02:00",
-    "run": "DEFENCE5"
-   },
-   {
     "title": "Walking round 5: fix the stop - a bounce that never freezes, weight you can see from the front, the one-frame twitch",
     "who": "claude-console",
     "started": "2026-12-05T04:07+02:00",
@@ -5899,15 +5896,22 @@
     "started": "",
     "run": "RTMIX_CRIT_A",
     "state": "waiting"
+   },
+   {
+    "title": "What an upgrade is, round 5: straight hands that show, heavy hands that do not end bouts early, an honest read by style",
+    "who": "claude-console",
+    "started": "",
+    "run": "PROGRESS5",
+    "state": "waiting"
+   },
+   {
+    "title": "The mix: what a block does and what beats it (the feint is a dead button) - the last red bar of 22",
+    "who": "claude-console",
+    "started": "2026-12-05T04:40+02:00",
+    "run": "RTMIX3"
    }
   ],
   "next": [
-   {
-    "id": "RTMIX2",
-    "who": "claude",
-    "after": "now",
-    "title": "The mix, fix round by numbers: fewer early endings, stamina that runs out, a dearer evade, slow hands not punished (strict bars to zero fails)"
-   },
    {
     "id": "LOCK1",
     "who": "Claude + the cup",
@@ -5917,20 +5921,20 @@
    {
     "id": "LOCK1A",
     "who": "console worker",
-    "after": "a free seat (DEFENCE5 first)",
+    "after": "a free seat (next)",
     "title": "Lock the fight, fix round 1: the clinch gets a price, the tired bot keeps a reserve, stacked crit bonuses are capped (what all three cup players named)"
+   },
+   {
+    "id": "DEFENCE6",
+    "who": "console worker",
+    "after": "LOCK1A",
+    "title": "Defence round 6: the house fighters get habits you can learn - a read needs something to read"
    },
    {
     "id": "RTMIX_CRIT_A",
     "who": "console worker",
-    "after": "RTMIX2 (no critic on a build that fails the strict bars)",
+    "after": "RTMIX3 (no critic on a build that fails the strict bars)",
     "title": "The mix: a critic who reads the code, plays his own bots against it, scores balance and depth and draws his 10/10"
-   },
-   {
-    "id": "DEFENCE5",
-    "who": "console worker",
-    "title": "Does reading his punches pay? The ceiling first, then his habits shown to the answerer, a guard that wears",
-    "after": ""
    },
    {
     "id": "PROGRESS5",
@@ -6713,6 +6717,16 @@
   },
   "done_recently": [
    {
+    "title": "Defence round 5: seeing his hidden cards is worth 21 points, reading the panel is worth none - the panel and the cover price are cut",
+    "who": "claude-console",
+    "when": "2026-12-05"
+   },
+   {
+    "title": "The mix v0.600.1: strict bars 12 fails -> 1; early endings 41% -> 13%; the three fighters level; slow hands no longer win",
+    "who": "claude",
+    "when": "2026-12-05"
+   },
+   {
     "title": "Upgrades round 4: a cheaper card passes (57 / 55 / 53), heavy hands 58 and a bigger engine 56.5 pass; sharper straights do not show (52.3) - round 5 gives them another lever",
     "who": "claude-console",
     "when": "2026-12-05"
@@ -6964,6 +6978,14 @@
     {
      "text": "Upgrades 4: stamina step passes",
      "who": "agent"
+    },
+    {
+     "text": "Mix v0.600.1: bars 12 -> 1",
+     "who": "claude"
+    },
+    {
+     "text": "Defence 5: panel does not read",
+     "who": "agent"
     }
    ],
    "now": [
@@ -6974,14 +6996,6 @@
     {
      "text": "Kicks round 3 (worker)",
      "who": "agent"
-    },
-    {
-     "text": "Defence 5: does a read pay",
-     "who": "agent"
-    },
-    {
-     "text": "Mix fix round: strict bars",
-     "who": "claude"
     }
    ],
    "next": [
@@ -7083,6 +7097,14 @@
     },
     {
      "text": "Upgrades 5: straights, heavy cap",
+     "who": "agent"
+    },
+    {
+     "text": "Mix: block tiers + the feint",
+     "who": "agent"
+    },
+    {
+     "text": "Defence 6: fighters with habits",
      "who": "agent"
     }
    ],

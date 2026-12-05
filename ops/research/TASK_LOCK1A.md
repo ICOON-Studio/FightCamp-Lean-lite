@@ -16,7 +16,7 @@ player's own axis "reads beat dice" 4-6. All three name the same lines:
 3. STACKED CRIT BONUSES DECIDE BOUTS: +30 body work, +15 he is punching, +10 hurt, +10 no stamina push a Body Jab to 46% and hooks
    to 59% (Opus, Fable); "a right hook came through his 86% block on a 95 roll and crit for the knockdown" (John).
 Also named, NOT in this task: block high at 88% for 1 is automatic and the answerer reads only the first card (DEFENCE5 is on it:
-docs/DEFENCE5_RESULT.md when it lands - read it, do not redo it); the judges' card is opaque (a page task, LOCK1B, later).
+docs/DEFENCE5_RESULT.md HAS LANDED (S600) - read it and ops/research/DEFENCE_SCOPE_S600.md, do not redo it; its hidRead 2 is a named candidate, keep it OFF in every row here); the judges' card is opaque (a page task, LOCK1B, later).
 
 ## Decided by Claude (say so in the result)
 A. CLINCH - the leader must be able to punish a clinch he expects, and a second hold must cost. Rows (each alone, then the best pair):
