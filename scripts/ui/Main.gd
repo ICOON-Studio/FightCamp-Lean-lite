@@ -44,8 +44,7 @@ var running := false
 var speed := 2
 var modal: Dictionary = {}
 var save_path := SaveGame.PATH   # the save slot (tests point it elsewhere)
-## S311: a scene can start at a test part without command-line args (Ziva's run_scene passes none): scenes/dev/Jump*.tscn.
-@export var jump_override := ""
+@export var jump_override := ""   # S311: a scene can start at a test part with no command-line args (Ziva's run_scene): scenes/dev/Jump*.tscn
 
 var _screen_holder: Control
 var _fight_layer: Control

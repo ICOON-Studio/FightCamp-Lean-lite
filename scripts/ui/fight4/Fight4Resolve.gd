@@ -12,6 +12,7 @@ extends Control
 ## The booth steps aside while the beats play and comes back with the verdict (its headline + Why); HISTORY keeps every line.
 ## Fight4Booth makes it (a sibling under Fight4Panels); Fight4Screen._play_new feeds each line before its picture and waits on
 ## held() after it. At pace 0 (the tests) nothing is drawn and nothing waits; the lines are still recorded.
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 signal beat_done
 
@@ -22,9 +23,9 @@ const RK := preload("res://scripts/ui/fight4/Fight4ResolveKit.gd")   # the card,
 
 const BEAT_S := 1.4
 const T := {"lift": 0.2, "ans": 0.15, "arrive": 0.35, "flip": 0.42, "hit": 0.45, "stamp": 0.47, "fly0": 0.5, "fly1": 0.8, "shrink": 0.82}
-const TONE_C := {"land": Color("#ff7a45"), "crit": Color("#ffd200"), "trade": Color("#ffb020"), "stop": Color("#9fb4d6"), "dodge": Color("#3dd9ff"),
-	"miss": Color("#9aa6bd"), "feint": Color("#b98cff"), "kd": Color("#ff4d5a")}
-const SIDE_C := [Color("#3d8bff"), Color("#ff3b4a")]
+const TONE_C := {"land": Palette.F4_FF7A45, "crit": Palette.F4_BOOTH_GOLD, "trade": Palette.F4_FFB020, "stop": Palette.F4_9FB4D6, "dodge": Palette.F4_BOOTH_CYAN,
+	"miss": Palette.F4_9AA6BD, "feint": Palette.F4_B98CFF, "kd": Palette.F4_FF4D5A}
+const SIDE_C := [Palette.F4_3D8BFF, Palette.F4_FF3B4A]
 const CARD := Vector2(150, 222)
 const Y := 526.0
 const X_L := 802.0
@@ -80,9 +81,9 @@ func build(b) -> void:
 	spd_btn.size = SPD_R.size
 	spd_btn.add_theme_font_override("font", Kit.font_of("bold"))
 	spd_btn.add_theme_font_size_override("font_size", 18)
-	spd_btn.add_theme_color_override("font_color", Color("#ffd200"))
-	spd_btn.add_theme_stylebox_override("normal", RK.box(Color("#111827"), Color("#2d3a57"), 2))
-	spd_btn.add_theme_stylebox_override("hover", RK.box(Color("#1a2238"), Color("#ffd200"), 2))
+	spd_btn.add_theme_color_override("font_color", Palette.F4_BOOTH_GOLD)
+	spd_btn.add_theme_stylebox_override("normal", RK.box(Palette.F4_111827, Palette.F4_LINE, 2))
+	spd_btn.add_theme_stylebox_override("hover", RK.box(Palette.F4_1A2238, Palette.F4_BOOTH_GOLD, 2))
 	spd_btn.pressed.connect(func(): speed = 2 if speed == 1 else 1; _paint_speed(); _pace_now())
 	spd_btn.visible = false
 	add_child(spd_btn)
@@ -306,7 +307,7 @@ func _stamp(word: String, col: Color, at: Vector2) -> Control:
 	var w: float = Kit.font_of("bold").get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, 40).x + 36.0
 	var p := Panel.new()
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	p.add_theme_stylebox_override("panel", RK.box(Color(0.02, 0.027, 0.047, 0.94), col, 5))
+	p.add_theme_stylebox_override("panel", RK.box(Palette.F4_RGBA_2_3_5_94_2, col, 5))
 	p.position = at
 	p.size = Vector2(w, 56)
 	p.pivot_offset = p.size / 2.0
@@ -319,9 +320,9 @@ func _stamp(word: String, col: Color, at: Vector2) -> Control:
 
 
 func _fly(text: String, sta: bool, from: Vector2, to: Vector2, dur: float, delay: float) -> void:
-	var l := RK.label(layer, text, 44 if sta else 70, Color("#5fe08e") if sta else Color("#ff4d5a"), Rect2(from - Vector2(30, 35), Vector2(160, 80)), HORIZONTAL_ALIGNMENT_LEFT)
+	var l := RK.label(layer, text, 44 if sta else 70, Palette.F4_5FE08E if sta else Palette.F4_FF4D5A, Rect2(from - Vector2(30, 35), Vector2(160, 80)), HORIZONTAL_ALIGNMENT_LEFT)
 	l.add_theme_constant_override("outline_size", 8)
-	l.add_theme_color_override("font_outline_color", Color("#0a0d17"))
+	l.add_theme_color_override("font_outline_color", Palette.F4_FXLOOKS_INK)
 	l.scale = Vector2(0.4, 0.4)
 	var tw := create_tween()
 	tw.tween_interval(maxf(0.0, delay))
@@ -336,7 +337,7 @@ func _lines(at: Vector2, col: Color) -> void:
 	var i := 0
 	for r in [-60, -25, 15, 50, 160, 200]:
 		var bar := ColorRect.new()
-		bar.color = Color.WHITE if i % 2 == 0 else col
+		bar.color = Palette.F4_WHITE if i % 2 == 0 else col
 		bar.size = Vector2(84, 6)
 		bar.pivot_offset = Vector2(0, 3)
 		bar.position = at + Vector2(18, 0).rotated(deg_to_rad(r)) - Vector2(0, 3)
@@ -383,7 +384,7 @@ func _sta_at(k: int) -> Vector2:
 ## the narrator's line for this beat, the number biggest; at most 3 lines, the older step up and fade
 func _say(b: Dictionary) -> void:
 	var p := PanelContainer.new()
-	var sb := RK.box(Color(0.02, 0.027, 0.047, 0.95), SIDE_C[int(b.d) if b.kind == "kd" else int(b.k)], 0)
+	var sb := RK.box(Palette.F4_RGBA_2_3_5_95, SIDE_C[int(b.d) if b.kind == "kd" else int(b.k)], 0)
 	sb.border_width_left = 8
 	sb.content_margin_left = 16
 	sb.content_margin_right = 14
@@ -414,7 +415,7 @@ func _say(b: Dictionary) -> void:
 
 func _chip(b: Dictionary, N: Dictionary) -> void:
 	var p := PanelContainer.new()
-	var sb := RK.box(Color(0.02, 0.027, 0.047, 0.92), SIDE_C[int(b.d) if b.kind == "kd" else int(b.k)], 0)
+	var sb := RK.box(Palette.F4_RGBA_2_3_5_92, SIDE_C[int(b.d) if b.kind == "kd" else int(b.k)], 0)
 	sb.border_width_left = 5
 	sb.content_margin_left = 10
 	sb.content_margin_right = 10

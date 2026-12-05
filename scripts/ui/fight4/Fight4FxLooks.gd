@@ -1,11 +1,12 @@
 extends RefCounted
 ## GODOTFIGHT2 (S596): the drawing half of Fight4Fx.gd - small helpers (gradients, polygons, lines, flashes, vignettes) and
 ## one function per look of proto/twohands/fx.js (LOOK). Every tween goes through _tw so freeze() can stop it for a still.
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const C := Vector2(960, 280)        # the middle of the fight on the ring picture
 const FLOOR := 488.0
-const INK := Color("#0a0d17")
+const INK := Palette.F4_FXLOOKS_INK
 const SHIELD := [Vector2(16, 2), Vector2(4, 7), Vector2(4, 15), Vector2(6, 21), Vector2(10, 26), Vector2(16, 30), Vector2(22, 26), Vector2(26, 21), Vector2(28, 15), Vector2(28, 7)]
 
 var root: Control
@@ -150,7 +151,7 @@ static func rnd(i: int, k: int) -> float:   # the same picture every time (still
 
 # ---- the looks (fx.js LOOK) ----
 func _look_star(m: Dictionary, col: Color) -> void:   # CRITICAL: a white flash and crisp strike lines behind the struck head
-	_flash(Color.WHITE, 0.0, 0.4, 0.6)
+	_flash(Palette.F4_WHITE, 0.0, 0.4, 0.6)
 	# HUDC3 / S596 (owner S562 "nothing near the fighters"): no rays over the men, no impact star on the faces. HUDC5 (his 4 Dec
 	# "stop using this annoying glow remove it from everywhere and use better effect"): the soft radial burst is gone - the crit is
 	# 6 short hard strike lines in white over a dark under-stroke where his glove meets the other's head, behind the men (the fx
@@ -174,7 +175,7 @@ func _look_drop(m: Dictionary, col: Color) -> void:   # DOWN: the floor answers 
 	for i in 12:   # HUDC5 (no glow, his 4 Dec): the dust is hard-edged grey puffs, not soft radial blurs
 		var s: float = 50.0 + round(rnd(i, 1) * 60.0)
 		var d := _node(Vector2(960, FLOOR))
-		_poly(d, _ellipse(s * 0.5, s * 0.32, 20), Color(0.84, 0.86, 0.92, 0.8))
+		_poly(d, _ellipse(s * 0.5, s * 0.32, 20), Palette.F4_RGBA_84_86_92_80)
 		d.scale = Vector2(0.3, 0.3)
 		d.modulate.a = 0.0
 		var dl := 0.37 + rnd(i, 3) * 0.12
@@ -186,7 +187,7 @@ func _look_drop(m: Dictionary, col: Color) -> void:   # DOWN: the floor answers 
 
 
 func _look_whoosh(m: Dictionary, col: Color) -> void:   # HE MISSED: the punch goes past - wind, no hit
-	var g := _grad_tex([[0.0, Color(col.r, col.g, col.b, 0.0)], [0.7, col], [1.0, Color.WHITE]], false, 128, 4)
+	var g := _grad_tex([[0.0, Color(col.r, col.g, col.b, 0.0)], [0.7, col], [1.0, Palette.F4_WHITE]], false, 128, 4)
 	for i in 16:
 		var w: float = 200.0 + round(rnd(i, 2) * 480.0)
 		var h: float = 3.0 + round(rnd(i, 3) * 7.0)
@@ -215,7 +216,7 @@ func _look_shatter(m: Dictionary, col: Color) -> void:   # GUARD BROKEN: his shi
 		var n := _node(C)
 		for part in parts:
 			_poly(n, part, col)
-			_line(n, part, Color.WHITE, 2.0, true)
+			_line(n, part, Palette.F4_WHITE, 2.0, true)
 		n.scale = Vector2(0.4, 0.4)
 		var tw := _tw(n)
 		tw.tween_property(n, "scale", Vector2.ONE, 0.11)
@@ -230,13 +231,13 @@ func _look_shatter(m: Dictionary, col: Color) -> void:   # GUARD BROKEN: his shi
 		var pts := PackedVector2Array()
 		for p in path:
 			pts.append(Vector2((p.x - 50) * 24.0, (p.y - 50) * 13.0))
-		_line(crack, pts, Color(1, 1, 1, 0.75), 4.0)
+		_line(crack, pts, Palette.F4_RGBA_100_100_100_75, 4.0)
 	crack.modulate.a = 0.0
 	var tc := _tw(crack)
 	tc.tween_interval(0.12)
 	tc.tween_property(crack, "modulate:a", 1.0, 0.3)
 	tc.tween_property(crack, "modulate:a", 0.7, 0.9)
-	_flash(Color.WHITE, 0.16, 0.3)
+	_flash(Palette.F4_WHITE, 0.16, 0.3)
 
 
 ## HUDC4 (critic 3 item 4): the red beats in the EDGE band only (the ring centre clear); the heartbeat line runs only along the
@@ -252,7 +253,7 @@ func _look_pulse(m: Dictionary, col: Color) -> void:   # YOU ARE HURT: a hard re
 	var top := Kit.RING_Y
 	for r in [Rect2(0, top, 1920, FRAME_PX), Rect2(0, 1080 - FRAME_PX, 1920, FRAME_PX), Rect2(0, top, FRAME_PX, 1080 - top), Rect2(1920 - FRAME_PX, top, FRAME_PX, 1080 - top)]:
 		var cr := ColorRect.new()
-		cr.color = Color("#e0202c")
+		cr.color = Palette.F4_E0202C
 		cr.position = r.position
 		cr.size = r.size
 		cr.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -305,7 +306,7 @@ func _look_lock(m: Dictionary, col: Color) -> void:   # HE IS OPEN: a sight clos
 		_line(spin, _ellipse(144, 144, 8, a0, a0 + TAU / 12.0 * 0.68), col, 10.0)
 	_line(ret, _ellipse(104, 104, 64), Color(col.r, col.g, col.b, 0.8), 6.0, true)
 	for t in [[Vector2(-160, 0), Vector2(-100, 0)], [Vector2(100, 0), Vector2(160, 0)], [Vector2(0, -160), Vector2(0, -100)], [Vector2(0, 100), Vector2(0, 160)]]:
-		_line(ret, PackedVector2Array(t), Color.WHITE, 10.0)
+		_line(ret, PackedVector2Array(t), Palette.F4_WHITE, 10.0)
 	ret.scale = Vector2(3.6, 3.6)
 	ret.rotation = deg_to_rad(-70)
 	ret.modulate.a = 0.0

@@ -88,7 +88,12 @@ func _case(c: Dictionary) -> String:
 	await _wait(4)
 	if not TestJump.run(main, "men_fight"):
 		return "setup: the men_fight jump did not reach fight night"
-	main.act("fightstep", "start")
+	# NIGHTRED598: since GODOTFIGHT4 (owner Q-S294-370 "Yes, I play them") fight night's Begin opens the card fight, not this
+	# view. The 3D fight view and its HUD are still in the code (the later 3D fight); this test opens it the way Begin did
+	# before (BoutNight.fight_step "start"), so what it measures is still measured.
+	preload("res://scripts/state/Bouts.gd").fight_step(main.career, main.career.fighter_by_id(str(main.modal["fid"])), main.modal, "start")
+	main.redraw_modal()
+	main.render()
 	await _wait(4)
 	if main._fight_layer.get_child_count() == 0:
 		return "setup: no fight view on the fight layer"

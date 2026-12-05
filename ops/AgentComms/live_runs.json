@@ -60,17 +60,6 @@
    "tab": "c3 (S598)",
    "note": "S600: John finished round 1 (CUR / H1A / M31A rated; H1A fun 6 mechanics 6 depth 5 clarity 5; log ends CUP598_ROUND_DONE). Not yet read against Fable and Opus. Gemma and the balance lanes not restarted. S599 5 Dec 02:00: New World closed -> John resumed on CUR and H1A (node proto/twohands/tools/cup598/cup.mjs mode=round r=1 vers=CUR,H1A seats=john out=ops/research/cup598/r1, log r1/john_resume.log; a"
   },
-  "NIGHTRED598": {
-   "agent": "claude-console",
-   "title": "The ten tests the card fight turned red in the nightly run: fix each cause, keep every guard",
-   "status": "running",
-   "started": "2026-12-05T06:06+02:00",
-   "branch": "nightred598",
-   "worktree": "E:/FightCamp/wt/nightred598",
-   "brief": "ops/research/TASK_NIGHTRED598.md",
-   "note": "LAUNCHED S600 06:06 in this session's terminal tab c7 (Opus 5.5, auto); merges origin/main into its branch first; does not merge to main - Claude reads the diff and merges.",
-   "eta": "about 2 hours"
-  },
   "OVERHAND3": {
    "status": "running",
    "seat": "claude",
@@ -99,9 +88,11 @@
   "RTMIX5": {
    "agent": "claude-console",
    "title": "The mix round 5: the judges' margin, the knockdown heal, even habits - so a read pays",
-   "status": "waiting",
+   "status": "running",
    "brief": "ops/research/TASK_RTMIX5.md",
-   "note": "BRIEFED S600 06:15, not launched (three seats full). Node only, main checkout. Next free seat with PROGRESS5."
+   "note": "LAUNCHED S600 07:15 in this session's terminal tab c9 (Opus 5.5, auto); main checkout, node only; a pass = v0.600.4, a fail may name a LIVE CANDIDATE for Claude to rerun.",
+   "started": "2026-12-05T07:15+02:00",
+   "eta": "about 1 hour"
   },
   "WALK7": {
    "agent": "claude-console",

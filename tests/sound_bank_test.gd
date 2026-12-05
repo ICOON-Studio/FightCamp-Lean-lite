@@ -339,8 +339,11 @@ func _test_code() -> void:
 					seen[id] = true
 					# S395: new sounds may be on the board but unheard (no kept files yet); they're in the manifest.
 					_check(SoundBank.has(id), "%s plays '%s': a known event" % [path, id])
+				elif path == F4_SOUND and arg in ["id", "BED"]:
+					continue   # NIGHTRED598: the card fight's own lookup - its ids are checked by _test_f4_sound below
 				else:
 					_check(path.ends_with("FightSfx.gd") and arg.begins_with("resolve_move("), "%s plays a computed id (%s)" % [path, arg])
+	_test_f4_sound(seen)
 	print("SOUND_IDS played by the code: %s" % str(seen.keys()))
 	_check(seen.size() >= 10, "the scan saw the code's calls (%d ids)" % seen.size())
 	var was: int = SfxScript.ensure().played.get("ui_click", 0)
@@ -358,6 +361,30 @@ func _test_code() -> void:
 			_check(src.contains(hook), "%s has %s" % [path, hook])
 	var impact := FileAccess.get_file_as_string("res://scripts/fight3d/HitImpact.gd")
 	_check(impact.find("if was_cut:") < impact.find("FightSfx.landed"), "a punch cut off before contact stays silent")
+
+
+## NIGHTRED598: the card fight (GODOTFIGHT3, S596) plays through its own wrapper, Fight4Sound.play(id), which counts an id
+## with no kept file in `missing` instead of sending it to Sfx. So its Sfx.play(id) / Sfx.loop(BED) are a lookup like
+## FightSfx.resolve_move: every id the wrapper can be handed - each play("...") literal, each id punch_id returns and the
+## crowd bed - must be a known event, the same bar the literal calls above meet.
+const F4_SOUND := "res://scripts/ui/fight4/Fight4Sound.gd"
+
+
+func _test_f4_sound(seen: Dictionary) -> void:
+	var src := FileAccess.get_file_as_string(F4_SOUND)
+	var ids := {}
+	for m in RegEx.create_from_string("\\bplay\\(\"([a-z0-9_]+)\"").search_all(src):
+		ids[m.get_string(1)] = true
+	for m in RegEx.create_from_string("return \"([a-z0-9_]+)\"").search_all(src):
+		ids[m.get_string(1)] = true
+	for m in RegEx.create_from_string(" else \"([a-z0-9_]+)\"").search_all(src):
+		ids[m.get_string(1)] = true
+	for m in RegEx.create_from_string("const BED := \"([a-z0-9_]+)\"").search_all(src):
+		ids[m.get_string(1)] = true
+	_check(ids.size() >= 12, "the card fight's sound ids were read (%d)" % ids.size())
+	for id in ids:
+		seen[id] = true
+		_check(SoundBank.has(id), "%s plays '%s': a known event" % [F4_SOUND, id])
 
 
 func _gd_files(dir: String) -> Array:

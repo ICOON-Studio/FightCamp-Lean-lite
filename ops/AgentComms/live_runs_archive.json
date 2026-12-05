@@ -27089,6 +27089,21 @@
    "state": "landed",
    "landed": "2026-12-05T06:47+02:00",
    "result": "FAILED on the critic bar after 3 rounds (dense 1 8/8/7 passes; dense 2 7/6/6; 6 fps side 6/7/6/6, front 7/6/6/6, under WALK4): every test passes (walk_chain_foot_test red on walk5 4 -> 0: cut slide 7.34 -> 0.38 mm, held frames 4 -> 0, wait sway 0 -> 2.43 cm). NOT merged (branch walk6, 085a86038). The films came from a different tool than WALK4's and the critics knew the order -> TASK_WALK7.md"
+  },
+  {
+   "agent": "claude-console",
+   "title": "The ten tests the card fight turned red in the nightly run: fix each cause, keep every guard",
+   "status": "landed",
+   "started": "2026-12-05T06:06+02:00",
+   "branch": "nightred598",
+   "worktree": "E:/FightCamp/wt/nightred598",
+   "brief": "ops/research/TASK_NIGHTRED598.md",
+   "note": "LAUNCHED S600 06:06 in this session's terminal tab c7 (Opus 5.5, auto); merges origin/main into its branch first; does not merge to main - Claude reads the diff and merges.",
+   "eta": "about 2 hours",
+   "id": "NIGHTRED598",
+   "state": "landed",
+   "landed": "2026-12-05T07:11+02:00",
+   "result": "DONE in 65 min and MERGED (fc35df7e9): all ten green, each run alone, and again on main by Claude. 283 raw colours -> 149 Palette names, same values (checked twice: the worker's and Claude's own put-the-value-back compare); nine scripts split under 500 lines (Fight4LayerData 933 -> 477 + Pos; the generated tables read and written through tools/layerdata_io.py); five tests now follow the card fight (the test side, the game was right). The 137 min nightly of 4 Dec was the PC on RED (E: 6.8 GB free), not a test. Notes: she / her kept for women's bouts in Fight4Kit only; side_panel / corner_bar / ko_continues test the old 3D view the player no longer reaches; crit frame .import files are not in git."
   }
  ],
  "KNOWBUILD1": {

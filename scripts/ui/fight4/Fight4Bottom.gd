@@ -5,6 +5,7 @@ extends RefCounted
 ## the left (Kit.LEFT_R). While an exchange plays the hand gives way to the exchange's picture tiles (Fight4Tiles, the HUD's
 ## beats layer); after it the big slanted line says what happened (the C mock's "HE MISSED A HEAVY PUNCH") with one numbers
 ## line under it, and the big yellow button says what the click does (HUDC4: PICK YOUR PUNCHES > / DEFEND >, who leads small).
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const Answer := preload("res://scripts/ui/fight4/Fight4Answer.gd")
@@ -77,7 +78,7 @@ static func _so_far(scr, big: Control, him: String) -> void:
 	var l := Kit.outline(Kit.put(big, got if got != "" else "NOTHING CLEAN YET", 32, Kit.TXT if got != "" else Kit.CAP, Rect2(0, 30, Kit.BIG_R.size.x, 44), HORIZONTAL_ALIGNMENT_LEFT, "arcade"))
 	l.name = "SoFarLine"
 	scr.hud.so_far_lbl = l
-	var wait := Kit.box(big, Rect2(10, 96, Kit.BIG_R.size.x - 20, 86), Color(0.02, 0.03, 0.05, 0.6), Color(1, 1, 1, 0.10), 4, 1)
+	var wait := Kit.box(big, Rect2(10, 96, Kit.BIG_R.size.x - 20, 86), Palette.F4_RGBA_2_3_5_60, Palette.F4_RGBA_100_100_100_10, 4, 1)
 	wait.name = "Waiting"
 	var w := (him + " IS CHOOSING . . .") if str(scr.state) == "think" else "THE EXCHANGE PLAYS . . ."
 	Kit.put(wait, Kit.say(w), 30, Kit.DIM, Rect2(24, 0, wait.size.x - 48, 86), HORIZONTAL_ALIGNMENT_LEFT, "arcade")

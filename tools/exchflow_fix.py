@@ -27,6 +27,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import layerdata_io   # NIGHTRED598: Fight4LayerData*.gd are two files each, read / written as one text
 import exchflow_frames as F  # noqa: E402
 
 ROOT = F.ROOT
@@ -135,7 +136,7 @@ def heads(sets, write):
     if not write:
         return 0
     for s, js in jobs.items():
-        gd = GD[s].read_text(encoding="utf-8")
+        gd = layerdata_io.read(GD[s])   # NIGHTRED598: the table is two files
         table = None
         if s == "men":
             tp = PROTO / "layers/frames.json"
@@ -159,7 +160,7 @@ def heads(sets, write):
             gd, ok1 = patch_gd_list(gd, "RUNS", row, 2, lambda L: [r + dm[i] for i, r in enumerate(L)])
             gd, ok2 = patch_gd_list(gd, "POS", run, 0 if o == "blue" else 1, lambda L: [r + dm[i] for i, r in enumerate(L)])
             print("WROTE %s %s rows=%s pos=%s" % (s, run, ok1, ok2))
-        GD[s].write_text(gd, encoding="utf-8")
+        layerdata_io.write(GD[s], gd)
         if table is not None:
             tp.write_text(json.dumps(table, indent=1), encoding="utf-8")
     return 0
@@ -167,7 +168,7 @@ def heads(sets, write):
 
 def upper(sets, write):
     for s in sets:
-        gd = GD[s].read_text(encoding="utf-8")
+        gd = layerdata_io.read(GD[s])   # NIGHTRED598: the table is two files
         runs = F.runs_of(s)
         table = json.loads((PROTO / "layers/frames.json").read_text(encoding="utf-8")) if s == "men" else None
         for run, (src, c, times) in sorted(runs.items()):
@@ -197,7 +198,7 @@ def upper(sets, write):
             gd, ok2 = patch_gd_list(gd, "POS", run, 0 if p == "blue" else 1, remap)
             print("WROTE %s %s rows=%s pos=%s" % (s, run, ok1, ok2))
         if write:
-            GD[s].write_text(gd, encoding="utf-8")
+            layerdata_io.write(GD[s], gd)
             if table is not None:
                 (PROTO / "layers/frames.json").write_text(json.dumps(table, indent=1), encoding="utf-8")
     return 0

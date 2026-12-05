@@ -18,6 +18,11 @@ const REACTIONS := ["carries her head high", "squares her hips", "drops her head
 ## Code, not text: the actor slot / words key ("her" vs "opp" / "their") and the reaction display map's argument.
 const CODE := ["her", " her "]
 const DATA_KEYS := ["her"]
+## S596 (main session, "Lucy v Maria read 'makes him pay', 'his weapon'"; tests/fight4_she_test.gd): the card fight's word map
+## for a women's bout - Fight4Kit.SHE swaps he / him / his for these on screen when both boxers are women. Kept in that one
+## file only (NIGHTRED598); a she / her anywhere else still fails. The S354 rule and the S596 map disagree on a women's bout:
+## the main session's later call (the map) is what the game ships, named here so the scan stays strict everywhere else.
+const WOMEN_MAP := {"res://scripts/ui/fight4/Fight4Kit.gd": ["she", "She", "SHE", "her", "Her", "HER", "herself", "Herself"]}
 
 var failures := 0
 var _pron := RegEx.create_from_string(PRONOUN)
@@ -74,6 +79,8 @@ func _bad_literals(text: String, where: String) -> Array:
 		if _pron.search(_ph.sub(s, "", true)) == null:
 			continue
 		if CODE.has(s) and not (s == "her" and _fallback.search(str(l["before"])) != null):
+			continue
+		if (WOMEN_MAP.get(where, []) as Array).has(s):
 			continue
 		if REACTIONS.has(s) or (_tie_id.search(s) != null and REACTIONS.has(s.substr(s.find(":") + 1))):
 			continue

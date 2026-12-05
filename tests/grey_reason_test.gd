@@ -5,6 +5,7 @@ const FirstWeek := preload("res://scripts/rules/FirstWeek.gd")
 const Bouts := preload("res://scripts/state/Bouts.gd")
 const Needs := preload("res://scripts/state/Needs.gd")
 const HoverLabel := preload("res://scripts/ui/HoverLabel.gd")
+const F4Tip := preload("res://scripts/ui/fight4/Fight4Tip.gd")   # NIGHTRED598: the card fight's hover panel
 
 const W := 1920
 const H := 1080
@@ -189,6 +190,12 @@ func _check_moment(name: String) -> void:
 		var reason := str(b.tooltip_text).strip_edges()
 		if reason == "" and b.has_node("HoverTag"):   # S443: a small arrow says its reason in its hover tag (HoverLabel)
 			reason = HoverLabel.word(b as Control)
+		if reason == "" and b.has_meta(F4Tip.META):
+			# NIGHTRED598: the card fight's buttons carry their help in its own hover panel (Fight4Tip - his S596 rule, no engine
+			# tooltips), so tooltip_text is empty by design. Its grey reason is the panel's NOT NOW row: only that row counts.
+			var help := F4Tip.text_of(b as Control)
+			var at := help.find("NOT NOW|")
+			reason = help.substr(at + 8).get_slice("|", 0).strip_edges() if at >= 0 else ""
 		var label := _button_label(b)
 		print("%s | %s | %s" % [name, label, reason])
 		if reason.length() < 12 or reason.to_lower().contains("not available"):

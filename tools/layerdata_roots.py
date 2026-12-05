@@ -18,6 +18,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import layerdata_io   # NIGHTRED598: Fight4LayerData*.gd are two files each, read / written as one text
 TABLE = ROOT / "proto" / "twohands" / "img" / "layers" / "frames.json"
 
 
@@ -36,7 +38,7 @@ def main() -> int:
         if a == "--gd" and i + 1 < len(sys.argv):
             gd = ROOT / sys.argv[i + 1]
     runs = json.loads(TABLE.read_text(encoding="utf-8"))["runs"]
-    text = gd.read_text(encoding="utf-8")
+    text = layerdata_io.read(gd)   # NIGHTRED598: the table is two files (tools/layerdata_io.py)
     pat = re.compile(r'^(\s*"(?P<n>[^"]+)": \[)(?P<c>-?\d+), \[(?P<o>[^\]]*)\], \[(?P<r>[^\]]*)\]\](,?)$', re.M)
     changed, refused = 0, []
 
@@ -63,7 +65,7 @@ def main() -> int:
     if refused:
         print("refused (counts/times differ):", " ".join(refused[:30]))
     if write and changed:
-        gd.write_text(out, encoding="utf-8", newline="\n")
+        layerdata_io.write(gd, out)
     return 0
 
 

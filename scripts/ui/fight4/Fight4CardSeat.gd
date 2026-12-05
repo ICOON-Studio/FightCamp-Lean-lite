@@ -12,6 +12,7 @@ extends RefCounted
 ## - stat(): a labelled number - "DMG 7", "x 12", "CRIT 27%" - the label in small caps, the number in its colour
 ## - short_line(): the card's one line, 18 characters at most (the hover keeps the sentence)
 ## - legend(): one line over the hand for the first LEGEND_FIGHTS fights
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const Face := preload("res://scripts/ui/fight4/Fight4CardFace.gd")
@@ -43,13 +44,13 @@ const PH := 576.0
 const SEAT := Vector2(34, 50)          # the holo's seat (the figure 32 x 46 inside); the same rect as cardface.js SEAT.seat at 150 x 236
 const SEAT_INSET := Vector2(6, 18)     # from the card's right and bottom edges (the one short line runs under it)
 const SEAT_INSET_NOLINE := Vector2(6, 8)
-const SEAT_BG := Color(0.02, 0.027, 0.047, 0.77)
-const CREAM := Color("#fff2d6")
-const DMG := Color("#ff5a4f")          # damage RED
-const STAM := Color("#2fd677")         # stamina GREEN (the cost coin)
-const STAM_INK := Color("#06210f")
-const CRIT := Color("#ffc83a")         # crit GOLD
-const LABEL := Color("#d7deeb")
+const SEAT_BG := Palette.F4_CARDSEAT_SEAT_BG
+const CREAM := Palette.F4_CARDSEAT_CREAM
+const DMG := Palette.F4_CARDSEAT_DMG          # damage RED
+const STAM := Palette.F4_CARDSEAT_STAM         # stamina GREEN (the cost coin)
+const STAM_INK := Palette.F4_CARDSEAT_STAM_INK
+const CRIT := Palette.F4_CARDSEAT_CRIT         # crit GOLD
+const LABEL := Palette.F4_CARDSEAT_LABEL
 const LINE_MAX := 18
 const LEGEND_FIGHTS := 3
 const LEGEND_FILE := "user://cardface_legend.cfg"
@@ -116,7 +117,7 @@ static func strike(win: Control, id: String) -> Control:
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	t.set_meta("cf_strike", at)
 	t.draw.connect(func() -> void:
-		for pass_ in [[Color(0, 0, 0, 0.67), 4.4], [Color.WHITE, 2.4]]:
+		for pass_ in [[Palette.F4_RGBA_0_0_0_67, 4.4], [Palette.F4_WHITE, 2.4]]:
 			for s in STRIKE:
 				var d := Vector2.from_angle(deg_to_rad(float(s[0])))
 				t.draw_line(Vector2(20, 20) + d * float(s[1]), Vector2(20, 20) + d * float(s[2]), pass_[0], pass_[1], true))
@@ -130,7 +131,7 @@ static func corner_fade(win: Control) -> void:
 	if _fade_tex == null:
 		var g := Gradient.new()
 		g.offsets = PackedFloat32Array([0.0, 0.4, 1.0])
-		g.colors = PackedColorArray([Color(0, 0, 0, 0.88), Color(0, 0, 0, 0.66), Color(0, 0, 0, 0)])
+		g.colors = PackedColorArray([Palette.F4_RGBA_0_0_0_88, Palette.F4_RGBA_0_0_0_66, Palette.F4_RGBA_0_0_0_0])
 		_fade_tex = GradientTexture2D.new()
 		_fade_tex.gradient = g
 		_fade_tex.fill = GradientTexture2D.FILL_RADIAL
@@ -195,7 +196,7 @@ static func notches(n: int, anchor: Control = null) -> Control:
 			var x := 1.0 + i * 9.0
 			var pts := PackedVector2Array([Vector2(x + 3, 0), Vector2(x + 10, 0), Vector2(x + 7, 5), Vector2(x, 5)])
 			c.draw_colored_polygon(pts, Color(CREAM, 1.0 if i < n else 0.22))
-			c.draw_polyline(pts + PackedVector2Array([pts[0]]), Color(0, 0, 0, 0.65), 1.0, true))
+			c.draw_polyline(pts + PackedVector2Array([pts[0]]), Palette.F4_RGBA_0_0_0_65, 1.0, true))
 	Kit.help(c, "# Speed\nSPEED|%s (%d of 3 notches)\nFASTER|goes first when two punches meet" % [Face.SPEED_T[4 - n] if n > 0 else "", n], "up", anchor)
 	return c
 
@@ -213,7 +214,7 @@ static func tag(parent: Control, text: String, pos: Vector2, px: int, col: Color
 	l.add_theme_font_size_override("font_size", px)
 	l.add_theme_color_override("font_color", col)
 	l.add_theme_constant_override("outline_size", 3)
-	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	l.add_theme_color_override("font_outline_color", Palette.F4_RGBA_0_0_0_85)
 	l.position = pos
 	l.size = Vector2(l.get_minimum_size().x, px + 4)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -223,7 +224,7 @@ static func tag(parent: Control, text: String, pos: Vector2, px: int, col: Color
 
 ## one labelled stat: "DMG 7" - its label small caps, its number in the display face. Returns its width.
 static func stat(parent: Control, pos: Vector2, label: String, v: String, col: Color, word: String, anchor: Control = null, px: int = 20) -> float:
-	var t := tag(parent, label, pos + Vector2(0, px - 13), 11, LABEL if label != "x" else Color("#ff9d93"))
+	var t := tag(parent, label, pos + Vector2(0, px - 13), 11, LABEL if label != "x" else Palette.F4_FF9D93)
 	var tw := t.get_minimum_size().x + 3.0
 	var w := num_w(v, px)
 	var l := Kit.outline(Kit.put(parent, v, px, col, Rect2(pos + Vector2(tw, -2), Vector2(w, px + 6)), HORIZONTAL_ALIGNMENT_LEFT, "display"))
@@ -289,7 +290,7 @@ static func legend_on() -> bool:
 
 ## the one-line legend: notches = speed, red = where it lands / damage, green = stamina
 static func legend(parent: Control, pos: Vector2) -> Control:
-	var p := Kit.box(parent, Rect2(pos, Vector2(420, 24)), Color(0.04, 0.055, 0.086, 0.85), Color(1, 1, 1, 0.2), 5, 1)
+	var p := Kit.box(parent, Rect2(pos, Vector2(420, 24)), Palette.F4_RGBA_4_6_9_85, Palette.F4_RGBA_100_100_100_20, 5, 1)
 	p.name = "CardLegend"
 	var x := 8.0
 	var s := notches(3)

@@ -6,6 +6,7 @@ extends RefCounted
 
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const K := preload("res://scripts/rules/fight4/F4Kick.gd")
+const P := preload("res://scripts/rules/fight4/F4Pure.gd")   # NIGHTRED598: pure card / answer helpers (500-line rule)
 
 
 # ---- the state ----
@@ -108,10 +109,7 @@ static func back_p(T: Dictionary, f: Dictionary):
 
 
 static func max_reach(c: Dictionary) -> int:
-	var m: int = 0
-	for x in c.reach:
-		m = max(m, x)
-	return m
+	return P.max_reach(c)
 
 
 static func reaches(f: Dictionary, c: Dictionary, d: int) -> bool:
@@ -144,11 +142,7 @@ static func feint_price(T: Dictionary, id: String):
 
 
 static func seen_key(id: String) -> String:
-	if D.TUNE.kickHide and D.CARDS[id].line == "kick":   # KICKFIGHT1: a kick shows only KICK (KICKFIGHT2: and its height)
-		if D.TUNE.kickHeight:
-			return "kick:high" if K.kick_high(id) else "kick:low"
-		return "kick:kick"
-	return D.CARDS[id].zone + ":" + D.CARDS[id].line
+	return P.seen_key(id)
 
 
 static func slip_cost(T: Dictionary, f: Dictionary):
@@ -156,9 +150,7 @@ static func slip_cost(T: Dictionary, f: Dictionary):
 
 
 static func ans_key(a: Dictionary) -> String:
-	if a.t == "block":
-		return "block:" + a.zone
-	return "trade" if a.t == "trade" else a.t
+	return P.ans_key(a)
 
 
 # ---- the log, the stats, the dice ----
@@ -377,10 +369,7 @@ static func dist_at(G: Dictionary, j: int) -> int:
 
 
 static func _any_rear(c: Array) -> bool:   # GUARD2: guardLead - a rear-hand punch in the combination
-	for id in c:
-		if D.CARDS[id].get("hand", "") == "rear":
-			return true
-	return false
+	return P.any_rear(c)
 
 
 static func plan_legal(G: Dictionary, plan: Dictionary) -> bool:
@@ -485,10 +474,7 @@ static func same(a: Dictionary, b: Dictionary) -> bool:
 
 
 static func find_same(list: Array, x: Dictionary):
-	for a in list:
-		if same(a, x):
-			return a
-	return null
+	return P.find_same(list, x)
 
 
 ## his punches that reach from here and he can pay for, best (damage x hit) first; a stable sort as in JS

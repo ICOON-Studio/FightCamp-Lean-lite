@@ -4,6 +4,7 @@ extends RefCounted
 ## C mock frames (ops/previews/s596_hudfx/mock/C_arcade_*.png). Fight4Ring is unchanged: it is built at RING_H in its own
 ## 1920-wide coordinates and scaled as one piece inside a clipping view, so every picture, layer, slide and effect lands as
 ## before (effects stay BEHIND the men - S596). A dark gradient rises behind the hand so the cards read over the canvas.
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 
@@ -44,7 +45,7 @@ static func ring_view(stage: Control) -> Control:
 	view.add_child(sc)
 	var g := Gradient.new()   # the foot of the screen darkens under the hand (look C)
 	g.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
-	g.colors = PackedColorArray([Color(0.02, 0.03, 0.05, 0.0), Color(0.02, 0.03, 0.05, 0.72), Color(0.02, 0.03, 0.05, 0.94)])
+	g.colors = PackedColorArray([Palette.F4_RGBA_2_3_5_0, Palette.F4_RGBA_2_3_5_72, Palette.F4_RGBA_2_3_5_94])
 	var t := GradientTexture2D.new()
 	t.gradient = g
 	t.width = 4
@@ -63,7 +64,7 @@ static func ring_view(stage: Control) -> Control:
 	var top := TextureRect.new()   # and a little at the top, under the plates
 	var g2 := Gradient.new()
 	g2.offsets = PackedFloat32Array([0.0, 1.0])
-	g2.colors = PackedColorArray([Color(0.02, 0.03, 0.05, 0.55), Color(0.02, 0.03, 0.05, 0.0)])
+	g2.colors = PackedColorArray([Palette.F4_RGBA_2_3_5_55, Palette.F4_RGBA_2_3_5_0])
 	var t2 := GradientTexture2D.new()
 	t2.gradient = g2
 	t2.width = 4

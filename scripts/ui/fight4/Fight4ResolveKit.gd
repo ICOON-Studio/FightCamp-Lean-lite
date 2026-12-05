@@ -1,10 +1,11 @@
 extends RefCounted
 ## RESOLVE1 (S597): the pieces Fight4Resolve draws - a card (face and back), a label, a flat box. Split out for the 500-line rule.
 ## Our look: the hand's cut-corner card, flat colours, hard edges, no glow.
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const CARD := Vector2(150, 222)
-const SIDE_C := [Color("#3d8bff"), Color("#ff3b4a")]
+const SIDE_C := [Palette.F4_3D8BFF, Palette.F4_FF3B4A]
 
 
 static func card(layer: Control, k: int, art: String, word: String, who: String, face_up: bool) -> Control:
@@ -15,7 +16,7 @@ static func card(layer: Control, k: int, art: String, word: String, who: String,
 	face.size = CARD
 	face.clip_contents = true
 	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	face.add_theme_stylebox_override("panel", box(Color("#111111"), SIDE_C[k], 4))
+	face.add_theme_stylebox_override("panel", box(Palette.F4_111111, SIDE_C[k], 4))
 	c.add_child(face)
 	var t := tex(art)
 	if t != null:
@@ -28,24 +29,24 @@ static func card(layer: Control, k: int, art: String, word: String, who: String,
 		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		face.add_child(tr)
 	var shade := ColorRect.new()
-	shade.color = Color(0, 0, 0, 0.82)
+	shade.color = Palette.F4_RGBA_0_0_0_82
 	shade.position = Vector2(4, CARD.y - 62)
 	shade.size = Vector2(CARD.x - 8, 58)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	face.add_child(shade)
-	label(face, word.to_upper(), 19, Color.WHITE, Rect2(4, CARD.y - 52, CARD.x - 8, 44), HORIZONTAL_ALIGNMENT_CENTER)
+	label(face, word.to_upper(), 19, Palette.F4_WHITE, Rect2(4, CARD.y - 52, CARD.x - 8, 44), HORIZONTAL_ALIGNMENT_CENTER)
 	var chip := ColorRect.new()
 	chip.color = SIDE_C[k]
 	chip.position = Vector2(0, 0)
 	chip.size = Vector2(Kit.font_of("bold").get_string_size(who, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 20, 20)
 	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	face.add_child(chip)
-	label(chip, who, 13, Color.WHITE, Rect2(10, 0, chip.size.x, 20), HORIZONTAL_ALIGNMENT_LEFT)
+	label(chip, who, 13, Palette.F4_WHITE, Rect2(10, 0, chip.size.x, 20), HORIZONTAL_ALIGNMENT_LEFT)
 	var back := Panel.new()
 	back.name = "Back"
 	back.size = CARD
 	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	back.add_theme_stylebox_override("panel", box(Color("#1c2436"), Color("#55607a"), 4))
+	back.add_theme_stylebox_override("panel", box(Palette.F4_1C2436, Palette.F4_55607A, 4))
 	c.add_child(back)
 	face.visible = face_up
 	back.visible = not face_up

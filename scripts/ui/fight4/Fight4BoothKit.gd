@@ -1,5 +1,6 @@
 extends RefCounted
 ## HUDC6 (S597): the narrator booth's words-to-BBCode and its widgets, out of Fight4Booth.gd (500-line rule). Pure helpers.
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const W := preload("res://scripts/rules/fight4/F4NarrateWords.gd")
@@ -18,9 +19,9 @@ static func bb(s: String, how: String) -> String:
 		match k:
 			"0", "1":
 				if how == "chips":
-					out += "[bgcolor=%s][color=#ffffff] %s [/color][/bgcolor]" % ["#1d5fd6" if k == "0" else "#c8202c", t]
+					out += "[bgcolor=%s][color=#ffffff] %s [/color][/bgcolor]" % [Palette.F4_HEX_1D5FD6 if k == "0" else Palette.DECK_BOXING, t]
 				else:
-					out += "[color=%s]%s[/color]" % [("#0b3fa8" if k == "0" else "#a3101c") if how == "gold" else ("#8ab8ff" if k == "0" else "#ff7a84"), t]
+					out += "[color=%s]%s[/color]" % [(Palette.F4_HEX_0B3FA8 if k == "0" else Palette.F4_HEX_A3101C) if how == "gold" else (Palette.F4_HEX_8AB8FF if k == "0" else Palette.F4_HEX_FF7A84), t]
 			"g":
 				out += "[color=#aab3c5]%s[/color]" % t
 			"d":

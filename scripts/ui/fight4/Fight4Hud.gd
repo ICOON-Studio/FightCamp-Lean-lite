@@ -8,6 +8,7 @@ extends Control
 ##    IRON LEADS; the fight's moments flash on it, Fight4Fx);
 ##  - the range tabs CLOSE / MID / LONG over the combination; the exchange as picture tiles (Fight4Tiles) while it plays.
 ## It draws what the screen hands it: the bars AS THEY WERE at the line being shown (S), never the live rules.
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const UI := preload("res://scripts/ui/UI.gd")
@@ -115,13 +116,13 @@ func _bug(G: Dictionary, V: Dictionary) -> void:
 	var T: Dictionary = G.T
 	var sc: Array = V.score
 	for k in [0, 1]:
-		var bx := Kit.box(bug, Rect2(772.0 if k == 0 else 1088.0, 42, 60, 60), Color(0.02, 0.03, 0.05, 0.94), Kit.CLEAR, 2)
+		var bx := Kit.box(bug, Rect2(772.0 if k == 0 else 1088.0, 42, 60, 60), Palette.F4_RGBA_2_3_5_94, Kit.CLEAR, 2)
 		bx.mouse_filter = Control.MOUSE_FILTER_PASS
 		Kit.put(bx, D.num(sc[k]), 40, Kit.TXT, Rect2(0, 0, 60, 60), HORIZONTAL_ALIGNMENT_CENTER, "slant")
 		Kit.help(bx, "# The judges - %s\nA ROUND|10 to its winner\nTHIS ROUND SO FAR|\n  you|%s\n  %s|%s" % ["you" if k == 0 else str(G.f[1].n), D.num(V.rd[0]), G.f[1].n, D.num(V.rd[1])], "down")
 	var hex := Polygon2D.new()
 	hex.polygon = PackedVector2Array([Vector2(840, 72), Vector2(870, 14), Vector2(1050, 14), Vector2(1080, 72), Vector2(1050, 130), Vector2(870, 130)])
-	hex.color = Color(0.02, 0.03, 0.05, 0.94)
+	hex.color = Palette.F4_RGBA_2_3_5_94
 	bug.add_child(hex)
 	var mid := Control.new()
 	mid.position = Vector2(860, 14)
@@ -141,7 +142,7 @@ func _bug(G: Dictionary, V: Dictionary) -> void:
 		tab_txt = "CORNER - ROUND %s NEXT" % D.num(G.round); tab_col = Kit.GOLD
 	var tab := Kit.slab(bug, Rect2(808, 136, 304, 42), tab_col)
 	tab.name = "Lead"
-	flash = Kit.put(tab, tab_txt, 34, Kit.INK if tab_col == Kit.GOLD else Color.WHITE, Rect2(0, 0, 304, 42), HORIZONTAL_ALIGNMENT_CENTER, "arcade")
+	flash = Kit.put(tab, tab_txt, 34, Kit.INK if tab_col == Kit.GOLD else Palette.F4_WHITE, Rect2(0, 0, 304, 42), HORIZONTAL_ALIGNMENT_CENTER, "arcade")
 
 
 ## HUDC1 (the C mock's frame c): a crit slams a big yellow CRIT! slab in from the puncher's edge at chest height, the punch
@@ -162,7 +163,7 @@ func crit_slab(k: int, words: String, pace: float = 1.0) -> void:
 	slam.add_child(box)
 	var big := Kit.slab(box, Rect2(0, 0, 450, 124), Kit.GOLD)
 	Kit.put(big, "CRIT!", 118, Kit.INK, Rect2(60 if not right else 40, 0, 380, 124), HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT, "arcade")
-	var strip := Kit.slab(box, Rect2(0 if not right else 50, 128, 420, 50), Color(0.02, 0.03, 0.05, 0.94))
+	var strip := Kit.slab(box, Rect2(0 if not right else 50, 128, 420, 50), Palette.F4_RGBA_2_3_5_94)
 	# HUDC2 (critic 1 item 5: "the crit slab never says who landed it"): the thrower first - "YOU - CROSS -15 HEAD"
 	Kit.put(strip, Kit.say(str(who[k]) + " - " + words), 30, Kit.ME if k == 0 else Kit.HIM, Rect2(30, 0, 370, 50), HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT, "arcade")
 	var tw := box.create_tween()
@@ -225,7 +226,7 @@ func moment(word: String, col: Color) -> void:
 	var keep := flash.text
 	flash.text = Kit.say(word)
 	tab.add_theme_stylebox_override("panel", Kit.slab_style(col))
-	flash.add_theme_color_override("font_color", Kit.INK if col.get_luminance() > 0.55 else Color.WHITE)
+	flash.add_theme_color_override("font_color", Kit.INK if col.get_luminance() > 0.55 else Palette.F4_WHITE)
 	tab.pivot_offset = tab.size / 2
 	var tw := tab.create_tween()
 	tw.tween_property(tab, "scale", Vector2(1.25, 1.25), 0.12)
@@ -278,11 +279,11 @@ func _plate(k: int, scr) -> void:
 	var items: Array = []
 	var V: Dictionary = scr.V
 	if V.kds[1 - k]:
-		items.append(_chip("DOWN %s of %s" % [D.num(V.kds[1 - k]), D.num(T.kdWin)], Color("#e23b4a"), Kit.TXT, "# Knockdowns - %s\nTHE BOUT ENDS AT|%s|red" % [D.num(V.kds[1 - k]), D.num(T.kdWin)]))
+		items.append(_chip("DOWN %s of %s" % [D.num(V.kds[1 - k]), D.num(T.kdWin)], Palette.F4_E23B4A, Kit.TXT, "# Knockdowns - %s\nTHE BOUT ENDS AT|%s|red" % [D.num(V.kds[1 - k]), D.num(T.kdWin)]))
 	if s[0] <= f.headMax * T.hurt:
-		items.append(_chip("HEAD HURT", Color("#e23b4a"), Kit.TXT, head_tip(T, f, s[0], k)))
+		items.append(_chip("HEAD HURT", Palette.F4_E23B4A, Kit.TXT, head_tip(T, f, s[0], k)))
 	if s[1] <= f.bodyMax * T.hurt:
-		items.append(_chip("BODY HURT", Color("#e23b4a"), Kit.TXT, "# Body hurt\nSTAMINA BACK|none between exchanges|red\n  body punches crit|+%s" % T.cHurt))
+		items.append(_chip("BODY HURT", Palette.F4_E23B4A, Kit.TXT, "# Body hurt\nSTAMINA BACK|none between exchanges|red\n  body punches crit|+%s" % T.cHurt))
 	if s[2] <= T.tired:
 		var tc := _chip("TIRED", Kit.GOLD, Kit.INK, Help.tired_tip(G, k, s))
 		tc.set_meta("chip", "TIRED")
@@ -297,7 +298,7 @@ func _plate(k: int, scr) -> void:
 		var ftip: String = "# Feint ready\nTHIS ROUND|one feint: the 1st punch shown, not thrown|pur"
 		if spent:
 			ftip = "# Feint used\nTHIS ROUND|used|dim\nBACK|%s" % ("not in this bout: the last round" if last else back.trim_prefix("back "))
-		var fc := _chip("FEINT USED" if spent else "FEINT READY", Kit.OFF if spent else Color("#5b2fa0"), Kit.OFF_INK if spent else Color.WHITE, ftip)
+		var fc := _chip("FEINT USED" if spent else "FEINT READY", Kit.OFF if spent else Palette.F4_5B2FA0, Kit.OFF_INK if spent else Palette.F4_WHITE, ftip)
 		fc.set_meta("chip", "FEINT")
 		fc.set_meta("feint_state", "used" if spent else "ready")
 		items.append(fc)
@@ -328,9 +329,9 @@ func _took_slab(k: int, scr, p: Control, s: Array) -> void:
 	var right := k == 1
 	# HUDC4 (critic 3 item 2: "shrink the header '-26' slab to the mock's chip (about 60 x 34 px, red, at the right end of the
 	# hurt man's panel)"): a small chip at the plate's inner end - the side slab and the tile carry the headline
-	var tk := Kit.slab(p, Rect2(PW - TOOK_W.x - 44.0 if not right else 44.0, 24, TOOK_W.x, TOOK_W.y), Color("#e23b4a"))
+	var tk := Kit.slab(p, Rect2(PW - TOOK_W.x - 44.0 if not right else 44.0, 24, TOOK_W.x, TOOK_W.y), Palette.F4_E23B4A)
 	tk.name = "Took"
-	Kit.put(tk, "-%d" % _took[k], 28, Color.WHITE, Rect2(0, 0, TOOK_W.x, TOOK_W.y), HORIZONTAL_ALIGNMENT_CENTER, "arcade")
+	Kit.put(tk, "-%d" % _took[k], 28, Palette.F4_WHITE, Rect2(0, 0, TOOK_W.x, TOOK_W.y), HORIZONTAL_ALIGNMENT_CENTER, "arcade")
 
 
 ## HUDC1: the chips in one row under the slab from the plate's outer edge, the weightiest first; what does not fit goes in
@@ -353,7 +354,7 @@ func lay_chips(row: Control, items: Array, right: bool) -> void:
 			hid.append(it)
 	if hid.size():
 		var words: Array = hid.map(func(h): return "  " + ((h as Control).get_child(0) as Label).text if (h as Control).get_child(0) is Label else "")
-		var more := _chip("+%d MORE" % hid.size(), Color("#2a3147"), Kit.TXT, "# Also\n" + "\n".join(words))
+		var more := _chip("+%d MORE" % hid.size(), Palette.F4_2A3147, Kit.TXT, "# Also\n" + "\n".join(words))
 		row.add_child(more)
 		Kit.help(more, more.get_meta("f4tip", ""), "down", row.get_parent())
 		var ms := more.get_combined_minimum_size()
@@ -407,7 +408,7 @@ func _range(d: int) -> void:
 	Kit.help(p, "# Range - out of reach\nNOTHING|lands from here" if d >= 4 else "# Range - %s\nAPART|%d tile%s" % [D.RANGE_N[d], d, "s" if d > 1 else ""], "up")
 	for i in 3:
 		var on := mini(3, d) == 3 - i and d < 4
-		var tab := Kit.slab(p, Rect2(i * 128, 0, 122, 38), Kit.GOLD if on else Color(0.05, 0.06, 0.10, 0.92))
+		var tab := Kit.slab(p, Rect2(i * 128, 0, 122, 38), Kit.GOLD if on else Palette.F4_RGBA_5_6_10_92)
 		Kit.put(tab, ["LONG", "MID", "CLOSE"][i], 28, Kit.INK if on else Kit.DIM, Rect2(0, 0, 122, 38), HORIZONTAL_ALIGNMENT_CENTER, "arcade")
 
 

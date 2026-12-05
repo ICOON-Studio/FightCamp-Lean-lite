@@ -3,7 +3,7 @@ extends SceneTree
 ## section 6; design bar docs/STRUCTURE_DESIGN_S395.md section 8: the fight by minute 25, the Why by minute 35).
 ## Title -> New career -> YOU (a coach card) -> YOUR CLUB (a start) -> Home's job card -> the walk-in -> an assistant ->
 ## week 1 (the coach line's change taken: the cut starts now) -> Monday week 2: the show's offer -> Fight prep: the camp ->
-## the Playbook: one line of the player's own -> the weigh-in (made) -> fight night (two corner calls) -> the result and the
+## the Playbook: one line of the player's own -> the weigh-in (made) -> fight night (NIGHTRED598: the card fight since GODOTFIGHT4, the house bot in her corner) -> the result and the
 ## Why ("Your plan") -> Monday: the second walk-in -> sign -> the club tasks.
 ## THE CLOCK (an estimate, not a stranger - Gate 1 times real people): every screen landed on is read at READ_WPM (the
 ## onboarding critic's slower rate), capped at READ_CAP words a screen (nobody reads a whole page on a first look); every
@@ -15,10 +15,10 @@ extends SceneTree
 const Sim := preload("res://scripts/state/Sim.gd")
 const Bouts := preload("res://scripts/state/Bouts.gd")
 const Needs := preload("res://scripts/state/Needs.gd")
-const LiveRound := preload("res://scripts/state/LiveRound.gd")
 const FirstHour := preload("res://scripts/rules/FirstHour.gd")
 const HeadCoach := preload("res://scripts/rules/HeadCoach.gd")
-const FightWhy := preload("res://scripts/rules/FightWhy.gd")
+const F4Read := preload("res://scripts/ui/fight4/F4Read.gd")   # NIGHTRED598: the card fight's Why on the result page
+const Fight4Screen := preload("res://scripts/ui/fight4/Fight4Screen.gd")   # NIGHTRED598: fight night is the card fight
 
 const READ_WPM := 180.0
 const READ_CAP := 250
@@ -36,11 +36,14 @@ var seen := {}
 
 
 func _initialize() -> void:
+	# NIGHTRED598: GODOTFIGHT4 (owner Q-S294-370 "Yes, I play them") - Begin opens the card fight. The walk cannot pick cards,
+	# so the house bot plays her corner at pace 0 (golden_path_test does the same); CONTINUE books it as it does for him.
+	Fight4Screen.test_auto = {"beat_s": 0.0, "auto_me": true, "use_thread": false}
 	main = load("res://scenes/Main.tscn").instantiate()
 	root.add_child(main)
 	await process_frame
 	main.quiet_moments = true
-	_play()
+	await _play()
 	for l in log_lines:
 		print("  " + str(l))
 	print("FIRST_HOUR_WALK failures=%d minutes=%.1f" % [failures, secs / 60.0])
@@ -173,22 +176,29 @@ func _play() -> void:
 	main.act("go_btn")
 	_check(main.modal.get("type", "") == "fight", "fight night")
 	var fight_min := secs / 60.0
-	_press(_button(main.modal_node(), "Begin"), "begin")
-	_round()
-	_press(_button(main.modal_node(), "Corner_long"), "corner call after round 1")
-	_round()
-	_press(_button(main.modal_node(), "Corner_body"), "corner call after round 2")
-	_round()
+	_press(_button(main.modal_node(), "Begin"), "begin: the card fight opens")
+	var scr = main.get_node_or_null("Fight4Career")
+	_check(scr != null, "fight night is the card fight (GODOTFIGHT4)")
+	if scr == null:
+		return
+	var frames := 0
+	while scr.state != "end" and frames < 20000:
+		frames += 1
+		await process_frame
+	_check(scr.state == "end" and bool(scr.G.over), "the card fight reaches its end (%d frames, %s by %s)" % [frames, str(scr.G.winner), str(scr.G.how)])
 	secs += FIGHT_S
 	log_lines.append("%5.1f min  fight night (%.0f s)" % [secs / 60.0, FIGHT_S])
-	_press(_button(main.modal_node(), "Scorecards"), "to the scorecards")
+	var go: Button = scr.over_layer.find_child("CareerContinue", true, false)
+	_press(go, "CONTINUE books the bout")
+	await process_frame
 	_press(_button(main.modal_node(), "HeadlineGo"), "the headline card: see the fight")
 	_screen("the result and the Why", 2)
 	var why_min := secs / 60.0
-	var opp_first := str((lucy["bout"].get("opp", {}) as Dictionary).get("first", ""))
-	var why := FightWhy.read(main.modal.get("rounds", []), str(lucy["first"]), opp_first)
-	print("  the Why's plan line: %s" % str(why.get("plan", "")))
-	_check(str(why.get("plan", "")).begins_with("Your plan"), "the Why credits the player's own plan")
+	# NIGHTRED598: the card fight has no plan lines to credit (GODOTFIGHT5: the result page reads the card fight's own log -
+	# the plan and the clue are hidden), so the Why the player reads is F4Read.why, what decided the card fight.
+	var why: Array = F4Read.why(main.modal)
+	print("  the Why: %s" % str(why))
+	_check(why.size() >= 2 and str((why[0] as Array)[0]) != "" and str((why[1] as Array)[0]) != "", "the result page says why it was won or lost (the card fight's Why)")
 	_check(fight_min <= FIGHT_BY_MIN, "the fight starts by minute %.0f (estimate %.1f)" % [FIGHT_BY_MIN, fight_min])
 	_check(why_min <= WHY_BY_MIN, "the Why by minute %.0f (estimate %.1f)" % [WHY_BY_MIN, why_min])
 	_press(_button(main.modal_node(), "BackHome"), "back home")
@@ -203,20 +213,6 @@ func _play() -> void:
 	_check(c.fighters.size() == 2 and bool(FirstHour.tasks(c)["second"]), "task: a second boxer")
 	_check(c.grapplers.is_empty(), "no grappler in the first hour")
 	log_lines.append("%5.1f min  the first hour's core is done" % (secs / 60.0))
-
-
-func _round() -> void:
-	var i := 0
-	while not LiveRound.live(main.modal).is_empty() and i < 6:
-		var fv: Dictionary = main.career.fighter_by_id(str(main.modal["fid"]))
-		var pv := LiveRound.preview(fv, main.modal)
-		var b := _button(main.modal_node(), "Shout_" + str(pv["coach"]))
-		if b == null:
-			b = _button(main.modal_node(), "SayNothing")
-		if b == null:
-			break
-		b.emit_signal("pressed")
-		i += 1
 
 
 func await_frame() -> void:

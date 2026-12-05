@@ -12,6 +12,7 @@ extends RefCounted
 ## d. still too wide: the columns' cards overlap like a held fan (the one under the mouse grows to the front: Fight4CardArt._grow);
 ## e. Feint / Guard (cards with no zone) stay at the right at full size.
 ## Metas the test reads: zone_col (on a column header), hand_mode ("full" / "mini" / "fan", on the hand), far_n (on the chip).
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const Art := preload("res://scripts/ui/fight4/Fight4CardArt.gd")
@@ -127,7 +128,7 @@ static func lay(h: Control, cards: Array) -> void:
 		x += W + COL_GAP
 
 
-const TAG_COL := {"head": Color("#ff4a4a"), "body": Color("#ff9a3c"), "legs": Color("#3ccf7a"), "clinch": Color("#c58cff"), "ground": Color("#5aa0ff")}
+const TAG_COL := {"head": Palette.F4_FF4A4A, "body": Palette.F4_FF9A3C, "legs": Palette.F4_3CCF7A, "clinch": Palette.F4_C58CFF, "ground": Palette.F4_5AA0FF}
 
 
 ## the small zone tag over a card; the first of its zone carries the zone's metas (tests: zone_col, zone_n) and the help
@@ -149,14 +150,44 @@ static func _tag(h: Control, at: Vector2, word: String, z: String, first: bool, 
 
 
 static func _chip(h: Control, r: Rect2, far: Array) -> void:
-	var p := Kit.box(h, r, Color("#0b1020"), Color(1.0, 0.54, 0.5, 0.47), 4, 2)
+	var p := Kit.box(h, r, Palette.F4_0B1020, Palette.F4_RGBA_100_54_50_47, 4, 2)
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	p.name = "OutOfRange"
 	p.set_meta("far_n", far.size())
-	Kit.put(p, str(far.size()), 34, Color("#ff5a4f"), Rect2(0, r.size.y * 0.5 - 52, r.size.x, 40), HORIZONTAL_ALIGNMENT_CENTER, "display")
-	var l := Kit.wrap_text(p, "OUT OF RANGE", 15, Color("#ff8a80"), Rect2(4, r.size.y * 0.5 - 10, r.size.x - 8, 44), "bold")
+	Kit.put(p, str(far.size()), 34, Palette.F4_CARDSEAT_DMG, Rect2(0, r.size.y * 0.5 - 52, r.size.x, 40), HORIZONTAL_ALIGNMENT_CENTER, "display")
+	var l := Kit.wrap_text(p, "OUT OF RANGE", 15, Palette.F4_FF8A80, Rect2(4, r.size.y * 0.5 - 10, r.size.x - 8, 44), "bold")
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var t := "# Out of range from here\nCANNOT USE THEM|step in first|red"
 	for o in far:
 		t += "\n%s|needs %s" % [str(o.get("name", "")), str(o.get("needs", ""))]
 	Kit.help(p, t, "up")
+
+
+## HUDC2: a step move (moved from Fight4Hand.gd by NIGHTRED598, the 500-line rule) as a real button - a green slanted slab, an arrow (back points back), the name big, where it takes you small
+static func step_button(word: String, small: String, x: String, on: bool, cb: Callable, tip: String) -> Button:
+	var bg := Palette.F4_CARDSEAT_STAM if on else Palette.F4_2A3242
+	var ink := Palette.F4_0B1A10 if on else Palette.F4_8590A8
+	var b := Kit.button("", 14, bg, ink, cb, tip)
+	for sname in ["normal", "focus"]:
+		b.add_theme_stylebox_override(sname, Kit.slab_style(bg))
+	b.add_theme_stylebox_override("hover", Kit.slab_style(bg.lightened(0.18), Palette.F4_WHITE, 2))
+	b.add_theme_stylebox_override("pressed", Kit.slab_style(bg.darkened(0.15)))
+	b.add_theme_stylebox_override("disabled", Kit.slab_style(bg))
+	b.disabled = not on
+	var arrow := Polygon2D.new()   # a block arrow, 22 px
+	var pts := [Vector2(0, 7), Vector2(12, 7), Vector2(12, 0), Vector2(22, 11), Vector2(12, 22), Vector2(12, 15), Vector2(0, 15)]
+	var poly := PackedVector2Array()
+	for p in pts:
+		poly.append(Vector2(22.0 - p.x, p.y) if x == "back" else p)
+	arrow.polygon = poly
+	arrow.color = ink
+	arrow.position = Vector2(16, 12)
+	b.add_child(arrow)
+	Kit.put(b, word, 22, ink, Rect2(46, -1, 300, 26), HORIZONTAL_ALIGNMENT_LEFT, "slant")
+	Kit.put(b, small, 14, Kit.RED.darkened(0.1) if not on else ink, Rect2(46, 21, 300, 18), HORIZONTAL_ALIGNMENT_LEFT, "semi")   # HUDC5: inside the 40 px button
+	b.set_meta("step", x)
+	b.resized.connect(func():   # the words fit the button (ellipsis, never past its edge)
+		for ch in b.get_children():
+			if ch is Label:
+				(ch as Label).size.x = maxf(40.0, b.size.x - 56.0))
+	return b

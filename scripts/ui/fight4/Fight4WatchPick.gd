@@ -3,6 +3,7 @@ extends Control
 ## server lists (/api/f4/live: on now + the last finished), and the fight screen opens in watch mode (Fight4Watch). The public
 ## test site asks once for the tester's email and code (the cookie is kept, the code is not) and once for the test notice.
 ## User args for the hidden-desktop check: watch=<link> opens that bout at once (shots=<dir> takes three stills and quits).
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const Net := preload("res://scripts/ui/fight4/Fight4WatchNet.gd")
@@ -107,7 +108,7 @@ func _edit(r: Rect2, hint: String, parent: Control = null) -> LineEdit:
 	e.placeholder_text = hint
 	e.add_theme_font_size_override("font_size", 20)
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color("#151a26")
+	sb.bg_color = Palette.F4_151A26
 	sb.border_color = Kit.LINE
 	sb.set_border_width_all(2)
 	sb.set_corner_radius_all(6)
@@ -120,7 +121,7 @@ func _edit(r: Rect2, hint: String, parent: Control = null) -> LineEdit:
 	return e
 
 
-func _button(t: String, r: Rect2, cb: Callable, tip: String, bg: Color = Color("#232b3f"), ink: Color = Kit.TXT, parent: Control = null) -> Button:
+func _button(t: String, r: Rect2, cb: Callable, tip: String, bg: Color = Palette.F4_232B3F, ink: Color = Kit.TXT, parent: Control = null) -> Button:
 	var b := Kit.button(t, 20, bg, ink, cb, tip)
 	b.position = r.position
 	b.size = r.size
@@ -129,7 +130,7 @@ func _button(t: String, r: Rect2, cb: Callable, tip: String, bg: Color = Color("
 
 
 func _sign_box() -> Control:
-	var p := Kit.box(col, Rect2(0, 334, W, 180), Color("#10131a"), Kit.GOLD, 12, 2)
+	var p := Kit.box(col, Rect2(0, 334, W, 180), Palette.F4_10131A, Kit.GOLD, 12, 2)
 	p.name = "SignIn"
 	p.visible = false
 	Kit.put(p, "SIGN IN TO THE TEST SITE - ONCE", 28, Kit.GOLD, Rect2(24, 18, W - 48, 40), HORIZONTAL_ALIGNMENT_LEFT, "slant")
@@ -146,7 +147,7 @@ func _sign_box() -> Control:
 
 
 func _agree_box() -> Control:
-	var p := Kit.box(col, Rect2(0, 334, W, 430), Color("#10131a"), Kit.GOLD, 12, 2)
+	var p := Kit.box(col, Rect2(0, 334, W, 430), Palette.F4_10131A, Kit.GOLD, 12, 2)
 	p.name = "Agree"
 	p.visible = false
 	Kit.put(p, "THE TEST NOTICE", 28, Kit.GOLD, Rect2(24, 18, W - 48, 40), HORIZONTAL_ALIGNMENT_LEFT, "slant")
@@ -246,7 +247,7 @@ func _fill(j: Dictionary) -> void:
 				t += "   -   round %d, exchange %d" % [int(b.get("round", 1)), int(b.get("exchange", 1))]
 			elif typeof(b.get("result")) == TYPE_DICTIONARY:
 				t += "   -   %s, %s" % [str(b.result.get("name", "")), str(b.result.get("how", ""))]
-			var btn := _button(t, Rect2(0, y, W, 40), open_bout.bind(str(b.id)), "Watch this bout.", Color("#1a2030"), Kit.TXT, list_box)
+			var btn := _button(t, Rect2(0, y, W, 40), open_bout.bind(str(b.id)), "Watch this bout.", Palette.F4_1A2030, Kit.TXT, list_box)
 			btn.name = "Bout_" + str(b.id)
 			btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			y += 46

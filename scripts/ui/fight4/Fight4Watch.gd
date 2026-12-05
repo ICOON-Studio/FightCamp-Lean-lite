@@ -10,6 +10,7 @@ extends RefCounted
 ##   exchange at a time, polled every 2 s; the moment the bout ends, the whole bout is re-run as above - a log that does not
 ##   re-run stops the screen with the reason.
 ## Fight4WatchNet does the HTTP (sign-in cookie in user://, never the code); Fight4WatchPick is TITLE > WATCH A FIGHT.
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const R := preload("res://scripts/rules/fight4/F4Rules.gd")
@@ -383,7 +384,7 @@ func end_buttons(p: Control) -> void:
 	again.position = Vector2(500, 360)
 	again.size = Vector2(360, 72)
 	p.add_child(again)
-	var bk := Kit.button("BACK", 20, Color("#232b3f"), Kit.TXT, scr.leave, "Back to the title.")
+	var bk := Kit.button("BACK", 20, Palette.F4_232B3F, Kit.TXT, scr.leave, "Back to the title.")
 	bk.name = "Back"
 	bk.position = Vector2(100, 366)
 	bk.size = Vector2(220, 60)

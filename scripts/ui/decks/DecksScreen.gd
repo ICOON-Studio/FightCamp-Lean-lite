@@ -5,6 +5,7 @@ extends Control
 ## deck (BROWSE, the fight's card face); PLAY on a ready deck opens the fight screen (boxing: Fight4, the house bout). The decks
 ## come from DecksData.gd, written from the rules by node proto/twohands/decks_data.mjs - the web page decks.html is the twin.
 ##   Test: tests/decks_screen_test.gd. Still: tools/decks_still.gd on the hidden desktop.
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const Tip := preload("res://scripts/ui/fight4/Fight4Tip.gd")
@@ -39,7 +40,7 @@ func _ready() -> void:
 	stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(stage)
 	Kit.put(stage, "DECKS", 64, Kit.GOLD, Rect2(X0, 18, 400, 84), HORIZONTAL_ALIGNMENT_LEFT, "display")
-	var back := Kit.button("BACK", 20, Color("#232b3f"), Kit.TXT, queue_free, "# Back\nTo the title.")
+	var back := Kit.button("BACK", 20, Palette.F4_232B3F, Kit.TXT, queue_free, "# Back\nTo the title.")
 	back.name = "Back"
 	back.position = Vector2(1920 - X0 - 180, 34)
 	back.size = Vector2(180, 52)
@@ -100,10 +101,10 @@ func open_browse(id: String) -> void:
 	var d := deck_of(id)
 	for ch in browse_layer.get_children():
 		ch.queue_free()
-	Kit.box(browse_layer, Rect2(Vector2.ZERO, browse_layer.size), Color("#05070c"), Kit.CLEAR, 0)
+	Kit.box(browse_layer, Rect2(Vector2.ZERO, browse_layer.size), Palette.F4_05070C, Kit.CLEAR, 0)
 	Kit.box(browse_layer, Rect2(0, 104, 1920, 4), Color(str(d.col)), Kit.CLEAR, 0)
 	Kit.put(browse_layer, "%s - %d CARDS" % [str(d.n), d.cards.size()], 52, Kit.TXT, Rect2(X0, 20, 1200, 76), HORIZONTAL_ALIGNMENT_LEFT, "display").name = "BrowseTitle"
-	var close := Kit.button("CLOSE", 22, Color("#232b3f"), Kit.TXT, close_browse, "# Close\nBack to the decks.")
+	var close := Kit.button("CLOSE", 22, Palette.F4_232B3F, Kit.TXT, close_browse, "# Close\nBack to the decks.")
 	close.name = "Close"
 	close.position = Vector2(1920 - X0 - 180, 34)
 	close.size = Vector2(180, 52)

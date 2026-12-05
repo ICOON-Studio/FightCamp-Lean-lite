@@ -5,6 +5,7 @@ extends Control
 ## Where each boot meets the canvas comes from the pictures (tools/pics2d_life_feet.py -> Fight4FeetData.gd); a boot that
 ## rises (a heel lift on the toes, a foot in the air in a step) keeps its shadow where it stood and the shadow shrinks and
 ## fades. The layer sits under the men (Fight4Ring.build), above the ring and the effects; it never covers a fighter.
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Feet := preload("res://scripts/ui/fight4/Fight4FeetData.gd")
 const Set := preload("res://scripts/ui/fight4/Fight4Set.gd")
@@ -26,9 +27,9 @@ func _ready() -> void:
 	size = p.size if p != null else Vector2(1920, 1080)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var g := Gradient.new()
-	g.set_color(0, Color(1, 1, 1, 1))
-	g.set_color(1, Color(1, 1, 1, 0))
-	g.add_point(0.55, Color(1, 1, 1, 0.75))
+	g.set_color(0, Palette.F4_RGBA_100_100_100_100)
+	g.set_color(1, Palette.F4_RGBA_100_100_100_0)
+	g.add_point(0.55, Palette.F4_RGBA_100_100_100_75)
 	var gt := GradientTexture2D.new()
 	gt.gradient = g
 	gt.fill = GradientTexture2D.FILL_RADIAL
@@ -90,5 +91,5 @@ func _draw() -> void:
 			var c: Vector2 = b[0]
 			var hw: float = b[1]
 			var hh: float = b[2]
-			draw_texture_rect(_tex, Rect2(c.x - hw, c.y - hh * 0.3, hw * 2.0, hh), false, Color(0, 0, 0, float(b[3])))
+			draw_texture_rect(_tex, Rect2(c.x - hw, c.y - hh * 0.3, hw * 2.0, hh), false, Color(Palette.F4_RGBA_0_0_0, float(b[3])))
 			drawn += 1

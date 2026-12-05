@@ -14,6 +14,7 @@ extends Control
 ## HUDC2 (S597, fresh critic 1 on marks 01 / 02: "the BODY number is now a ring badge sitting ON the chest", "the HEAD ring
 ## badge covers the holo figure's whole face"): the two badges stand BESIDE the figure, on the plate's side of it, the head's
 ## level with the head and the body's level with the chest. Nothing is drawn over the figure but the hurt part's glow.
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
@@ -32,8 +33,8 @@ const HEAD_D := 60.0                     # the head badge (round), beside the he
 const BODY_SZ := Vector2(60, 60)         # the body badge (round), beside the chest
 const TAG_PX := 11                       # HUDC4: the HEAD / BODY tag over each badge
 const BADGE_GAP := 4.0                   # between the figure's column and the badges
-const CALM := Color("#6fd3ff")
-const BADGE := Color(0.04, 0.07, 0.12, 0.9)
+const CALM := Palette.F4_HOLO_CALM
+const BADGE := Palette.F4_HOLO_BADGE
 ## HOLOHUD2 (the hurt head read "only a speck of red on the face"): the hurt part is lit WHOLE - the head box takes skull,
 ## face and neck, each rib box half the torso (ribs and belly) - in the shader's SPOTS (x, y, rx, ry of the portrait; the
 ## shader grows each by BodyFigure.SPOT_GROW, so these are given before it). Full colour inside 0.35 of a box, none at its rim.
@@ -222,11 +223,11 @@ func show_legs(v, m, hurt_now: bool, more: bool, tip: String) -> void:
 	_part("LEGS", float(v), float(m), 0.5, tip, v)
 	var r: Dictionary = rows.LEGS
 	r.hurt = hurt_now
-	(r.row as Panel).add_theme_stylebox_override("panel", Kit.style(Color("#d8323f") if hurt_now else (Color("#5a3a10") if more else BADGE), Color.WHITE, 3, 2))
+	(r.row as Panel).add_theme_stylebox_override("panel", Kit.style(Palette.F4_D8323F if hurt_now else (Palette.F4_5A3A10 if more else BADGE), Palette.F4_WHITE, 3, 2))
 	for part in ["HEAD", "BODY", "LEGS"]:
 		(rows[part].word as Label).text = part
 	(r.word as Label).text = "HURT" if hurt_now else ("1 MORE" if more else "LEGS")
-	(r.word as Label).add_theme_color_override("font_color", Color.WHITE if hurt_now or more else Kit.DIM)
+	(r.word as Label).add_theme_color_override("font_color", Palette.F4_WHITE if hurt_now or more else Kit.DIM)
 	fig.set_track({"core": float(fig.get("_track").get("core", 0.0)) if fig.get("_track") is Dictionary else 0.0, "legs": 100.0 if hurt_now else 100.0 * (1.0 - clampf(maxf(0.0, float(v)) / maxf(1.0, float(m)), 0.0, 1.0))})
 
 
@@ -262,10 +263,10 @@ func _part(part: String, v: float, m: float, hurt: float, tip: String, raw) -> v
 	var low := v <= m * hurt
 	var worn := v < m * 0.6
 	var row: Panel = r.row
-	var st := Kit.style(Color("#d8323f") if low else (Color("#5a3a10") if worn else BADGE), Color.WHITE, 3, 2)   # HUDC6 item 10: flat white-edged boxes, not rings
+	var st := Kit.style(Palette.F4_D8323F if low else (Palette.F4_5A3A10 if worn else BADGE), Palette.F4_WHITE, 3, 2)   # HUDC6 item 10: flat white-edged boxes, not rings
 	row.add_theme_stylebox_override("panel", st)
 	(r.word as Label).text = part if kb3 else "/ " + D.num(m)
-	(r.word as Label).add_theme_color_override("font_color", Color.WHITE if low else Kit.DIM)
+	(r.word as Label).add_theme_color_override("font_color", Palette.F4_WHITE if low else Kit.DIM)
 	var final := words(raw, m)
 	num.set_meta("target", final)
 	r.hurt = low

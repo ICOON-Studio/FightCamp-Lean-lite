@@ -46,7 +46,12 @@ func _boot() -> bool:
 	if not TestJump.run(main, "fight"):
 		_fail("boot: the fight jump did not reach fight night")
 		return false
-	main.act("fightstep", "start")
+	# NIGHTRED598: since GODOTFIGHT4 (owner Q-S294-370 "Yes, I play them") fight night's Begin opens the card fight, not this
+	# view. The 3D fight view and its HUD are still in the code (the later 3D fight); this test opens it the way Begin did
+	# before (BoutNight.fight_step "start"), so what it measures is still measured.
+	preload("res://scripts/state/Bouts.gd").fight_step(main.career, main.career.fighter_by_id(str(main.modal["fid"])), main.modal, "start")
+	main.redraw_modal()
+	main.render()
 	await _frames(6)
 	if main._fight_layer.get_child_count() == 0:
 		_fail("boot: no fight view")

@@ -1,6 +1,7 @@
 extends RefCounted
 ## FIGHTNET2 (S597): the watch bar of Fight4Watch (split out to keep that file under 500 lines) - what is watched, both
 ## fighter sheets, PAUSE / NEXT EXCHANGE / BACK - in the blue ring corner; and the three stills of user arg shots=<dir>.
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const STYLE_N := {"out": "out-fighter", "press": "pressure fighter", "counter": "counter-puncher"}
@@ -9,7 +10,7 @@ const BAR_R := Rect2(24, 244, 400, 292)   # in the blue ring corner, clear of th
 
 static func build(wm) -> void:
 	var scr = wm.scr
-	var bar: Panel = Kit.box(scr.stage, BAR_R, Color(0.02, 0.03, 0.05, 0.9), Kit.GOLD, 10, 2)
+	var bar: Panel = Kit.box(scr.stage, BAR_R, Palette.F4_RGBA_2_3_5_90, Kit.GOLD, 10, 2)
 	bar.name = "WatchBar"
 	bar.mouse_filter = Control.MOUSE_FILTER_STOP
 	wm.bar = bar
@@ -27,7 +28,7 @@ static func build(wm) -> void:
 
 
 static func _btn(bar: Control, t: String, r: Rect2, cb: Callable, tip: String) -> Button:
-	var b := Kit.button(t, 16, Color("#232b3f"), Kit.TXT, cb, tip)
+	var b := Kit.button(t, 16, Palette.F4_232B3F, Kit.TXT, cb, tip)
 	b.position = r.position
 	b.size = r.size
 	bar.add_child(b)

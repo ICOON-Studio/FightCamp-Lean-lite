@@ -4,6 +4,7 @@ extends Control
 ## while the next plays, "waiting for the first exchange" before it. HIS PICKS (top right) - fight4.html picksPanel + its two
 ## calls: how he answered your leads (a bar a kind, %), when you lead his read of you, his guard and stamina; when he leads
 ## what he threw after the punch he shows (top 3), his stamina (tired = his hit % down), your own picks ("he sees them too").
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const UI := preload("res://scripts/ui/UI.gd")
@@ -291,7 +292,7 @@ func _rich(t: String, sz: int, at: Vector2) -> RichTextLabel:
 	rt.add_theme_font_size_override("normal_font_size", sz)
 	rt.add_theme_font_size_override("bold_font_size", sz)
 	rt.add_theme_color_override("default_color", Kit.TXT)
-	rt.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	rt.add_theme_color_override("font_outline_color", Palette.F4_RGBA_0_0_0_85)
 	rt.add_theme_constant_override("outline_size", 6)
 	rt.text = "[right]" + t + "[/right]"
 	rt.fit_content = true

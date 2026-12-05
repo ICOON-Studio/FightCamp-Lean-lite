@@ -4,6 +4,7 @@ extends Control
 ## of slanted pips under it that fill and drain (the S-rule animated meters: every change tweens, a change of band pulses).
 ## Persistent across Fight4Hud's refreshes (it rebuilds its plates every line), so a drop runs down instead of jumping.
 ##   setup(word, colour, low_colour)   show_value(v, max, low_at, tip)
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
@@ -13,8 +14,8 @@ const H := 72.0
 const PIPS_MAX := 12
 const PIP_H := 14.0                # HUDC2 (critic 1 item 10): thicker pips, the lost ones shown dark - the drop reads from across the room
 const PIP_GAP := 3.0
-const LOST := Color(0.0, 0.0, 0.0, 0.6)
-const LOST_RIM := Color(1, 1, 1, 0.22)
+const LOST := Palette.F4_GAUGE_LOST
+const LOST_RIM := Palette.F4_GAUGE_LOST_RIM
 const TWEEN_S := 0.35
 
 var word := ""

@@ -5,6 +5,7 @@ extends RefCounted
 ##   IRON HITS YOU WITH THE CROSS          (34 px, his colour, one line)
 ##   FOR [7] TO THE HEAD                    (the 7 at 104 px - the old "-19" size - the words at 34)
 ## Pure layout: the words are Fight4Call's (tests/fight4_call_test.gd); the web page has the same (fight4.html comboHit).
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const Call := preload("res://scripts/ui/fight4/Fight4Call.gd")
@@ -26,7 +27,7 @@ static func draw(hud, scr) -> void:
 		hud.flash.text = Kit.say(nw)
 		var tab: Control = hud.flash.get_parent()
 		tab.add_theme_stylebox_override("panel", Kit.slab_style(Kit.ME if nk == 0 else Kit.HIM))
-		hud.flash.add_theme_color_override("font_color", Color.WHITE)
+		hud.flash.add_theme_color_override("font_color", Palette.F4_WHITE)
 	if _dmg_re == null:
 		_dmg_re = RegEx.create_from_string("-\\d+\\s*(HEAD|BODY|head|body)")
 	for k in [0, 1]:
@@ -84,18 +85,18 @@ static func _number_row(box: Control, nr: Array, right: bool, W: float) -> void:
 	var w2: float = minf(W - w0 - w1, f.get_string_size(nr[2], HORIZONTAL_ALIGNMENT_LEFT, -1, WORD_PX).x + 10.0)
 	var x: float = (W - w0 - w1 - w2) if right else 0.0
 	var y := 40.0
-	Kit.outline(Kit.put(box, nr[0], WORD_PX, Color.WHITE, Rect2(x, y + 50, w0, 46), HORIZONTAL_ALIGNMENT_LEFT, "arcade")).add_theme_constant_override("outline_size", 8)
+	Kit.outline(Kit.put(box, nr[0], WORD_PX, Palette.F4_WHITE, Rect2(x, y + 50, w0, 46), HORIZONTAL_ALIGNMENT_LEFT, "arcade")).add_theme_constant_override("outline_size", 8)
 	var n := Kit.outline(Kit.put(box, nr[1], NUM_PX, Kit.GOLD, Rect2(x + w0, y - 4, w1, 116), HORIZONTAL_ALIGNMENT_LEFT, "arcade"))
 	n.name = "Number"
 	n.add_theme_constant_override("outline_size", 14)
-	Kit.outline(Kit.put(box, nr[2], WORD_PX, Color.WHITE, Rect2(x + w0 + w1, y + 50, w2, 46), HORIZONTAL_ALIGNMENT_LEFT, "arcade")).add_theme_constant_override("outline_size", 8)
+	Kit.outline(Kit.put(box, nr[2], WORD_PX, Palette.F4_WHITE, Rect2(x + w0 + w1, y + 50, w2, 46), HORIZONTAL_ALIGNMENT_LEFT, "arcade")).add_theme_constant_override("outline_size", 8)
 
 
 ## a dark slab behind, fading toward the middle: the words read over the corner post and the crowd
 static func _back(box: Control, right: bool, W: float) -> void:
 	var g := Gradient.new()
 	g.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
-	g.colors = PackedColorArray([Color(0.02, 0.03, 0.05, 0.82), Color(0.02, 0.03, 0.05, 0.6), Color(0.02, 0.03, 0.05, 0.0)])
+	g.colors = PackedColorArray([Palette.F4_RGBA_2_3_5_82, Palette.F4_RGBA_2_3_5_60, Palette.F4_RGBA_2_3_5_0])
 	var gt := GradientTexture2D.new()
 	gt.gradient = g
 	gt.width = 64

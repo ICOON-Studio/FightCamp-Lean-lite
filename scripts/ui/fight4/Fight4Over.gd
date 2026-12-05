@@ -1,6 +1,7 @@
 extends RefCounted
 ## GODOTFIGHT1B (S596): the two panels over the ring - before the bout (your man, his man, how far ahead he thinks) and the
 ## end (who won, how, the cards, damage done, knockdowns; FIGHT AGAIN and BACK).
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
@@ -19,12 +20,12 @@ func _init(screen) -> void:
 
 func _panel(parent: Control, h: float, top: float = -1.0) -> Panel:
 	var dim := ColorRect.new()
-	dim.color = Color(0.03, 0.04, 0.07, 0.72 if top < 0 else 0.45)
+	dim.color = Color(Palette.F4_RGBA_3_4_7, 0.72 if top < 0 else 0.45)
 	dim.size = Vector2(1920, 1080)
 	parent.add_child(dim)
-	var p := Kit.box(parent, Rect2(480, (1080 - h) / 2 if top < 0 else top, 960, h), Color("#10131a"), Kit.GOLD, 14, 2)
+	var p := Kit.box(parent, Rect2(480, (1080 - h) / 2 if top < 0 else top, 960, h), Palette.F4_10131A, Kit.GOLD, 14, 2)
 	if top >= 0:   # HUDC1 (look C): the result is a slanted slab like the plates
-		p.add_theme_stylebox_override("panel", Kit.slab_style(Color(0.03, 0.04, 0.07, 0.96), Kit.GOLD, 3))
+		p.add_theme_stylebox_override("panel", Kit.slab_style(Palette.F4_RGBA_3_4_7_96, Kit.GOLD, 3))
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	return p
 
@@ -41,12 +42,12 @@ func pick(parent: Control) -> void:
 		for id in ["silk", "iron", "ghost"]:
 			var P: Dictionary = D.POOL[id]
 			var on: bool = scr.pick_ids[side[1]] == id
-			var b := Kit.button("", 14, Color("#3a3320") if on else Color("#232b3f"), Kit.TXT, scr.choose_man.bind(side[1], id), "%s - %s\n%s" % [P.n, STYLE_N[P.style], SIG[P.style]])
+			var b := Kit.button("", 14, Palette.F4_3A3320 if on else Palette.F4_232B3F, Kit.TXT, scr.choose_man.bind(side[1], id), "%s - %s\n%s" % [P.n, STYLE_N[P.style], SIG[P.style]])
 			b.name = "%s_%s" % ["You" if side[1] == 0 else "Him", id]
 			b.position = Vector2(x, y)
 			b.size = Vector2(240, 64)
 			if on:
-				b.add_theme_stylebox_override("normal", Kit.style(Color("#3a3320"), Kit.GOLD, 10, 2))
+				b.add_theme_stylebox_override("normal", Kit.style(Palette.F4_3A3320, Kit.GOLD, 10, 2))
 			Kit.put(b, str(P.n).to_upper(), 22, Kit.GOLD if on else Kit.TXT, Rect2(14, 2, 212, 32))
 			Kit.put(b, STYLE_N[P.style], 14, Kit.DIM, Rect2(14, 32, 212, 26), HORIZONTAL_ALIGNMENT_LEFT, "semi")
 			p.add_child(b)
@@ -56,12 +57,12 @@ func pick(parent: Control) -> void:
 	var x2 := 160.0
 	for lv in [[1, "one step ahead", "The house bot weighs each plan one exchange ahead."], [2, "two steps ahead", "It also guesses your answer to each of its plans. Slower to choose."]]:
 		var on2: bool = scr.pick_level == lv[0]
-		var b2 := Kit.button("", 14, Color("#3a3320") if on2 else Color("#232b3f"), Kit.TXT, scr.choose_level.bind(lv[0]), lv[2])
+		var b2 := Kit.button("", 14, Palette.F4_3A3320 if on2 else Palette.F4_232B3F, Kit.TXT, scr.choose_level.bind(lv[0]), lv[2])
 		b2.name = "Level%d" % lv[0]
 		b2.position = Vector2(x2, y)
 		b2.size = Vector2(370, 64)
 		if on2:
-			b2.add_theme_stylebox_override("normal", Kit.style(Color("#3a3320"), Kit.GOLD, 10, 2))
+			b2.add_theme_stylebox_override("normal", Kit.style(Palette.F4_3A3320, Kit.GOLD, 10, 2))
 		Kit.put(b2, str(lv[1]).to_upper(), 20, Kit.GOLD if on2 else Kit.TXT, Rect2(14, 0, 340, 64))
 		p.add_child(b2)
 		x2 += 382
@@ -70,7 +71,7 @@ func pick(parent: Control) -> void:
 	go.position = Vector2(300, 448)
 	go.size = Vector2(360, 72)
 	p.add_child(go)
-	var bk := Kit.button("BACK", 18, Color("#232b3f"), Kit.TXT, scr.back, "Back to the title.")
+	var bk := Kit.button("BACK", 18, Palette.F4_232B3F, Kit.TXT, scr.back, "Back to the title.")
 	bk.name = "Back"
 	bk.position = Vector2(40, 460)
 	bk.size = Vector2(160, 52)
@@ -116,7 +117,7 @@ func end(parent: Control) -> void:
 	again.position = Vector2(500, 360)
 	again.size = Vector2(360, 72)
 	p.add_child(again)
-	var bk := Kit.button("BACK", 20, Color("#232b3f"), Kit.TXT, scr.back, "Back to the title.")
+	var bk := Kit.button("BACK", 20, Palette.F4_232B3F, Kit.TXT, scr.back, "Back to the title.")
 	bk.name = "Back"
 	bk.position = Vector2(100, 366)
 	bk.size = Vector2(220, 60)

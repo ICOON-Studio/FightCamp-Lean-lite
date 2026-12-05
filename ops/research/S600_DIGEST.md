@@ -122,3 +122,14 @@
   (ops/research/TASK_WALK7.md, launched 06:50, tab c8): trace what moves him, one film tool, MAIN v walk6 blind as X / Y, then
   the hips ease out with the trailing foot.
 - Seats: LOCK1A, NIGHTRED598, WALK7. RTMIX5 and PROGRESS5 wait.
+
+## Stage 10 (07:15, NIGHTRED598 landed and merged)
+- NIGHTRED598 (65 min): the ten red nightly tests green, merged to main (fc35df7e9) after Claude's own checks: every moved colour
+  put back by value compares identical to main (22 files identical, the rest are the file splits and three equivalent
+  Color(base, alpha) forms), no test deleted (65 files: 14 added, 51 changed), the ten + six card-fight tests run on main.
+- Game side: 283 raw colours -> 149 Palette names; nine scripts split under 500 lines; the generated layer / feet tables are pairs
+  behind tools/layerdata_io.py. Test side (the game was right): grey_reason reads Fight4Tip, sound_bank reads Fight4Sound's ids,
+  first_hour_walk plays the card fight, four tests open the old 3D view directly, no_pronoun allows the S596 women's-bout map.
+- The 137 min nightly of 4 Dec was the PC on RED (E: 6.8 GB free, 918 ms writes), not a test.
+- Tool defect found: check_workflow.py `branch` fails on this repo (old Godot/tests path, empty base) -> CHECKWF1 in the queue.
+- Seat -> RTMIX5 (tab c9, 07:15). Seats: LOCK1A, WALK7, RTMIX5. PROGRESS5 waits for LOCK1A (same rule files).

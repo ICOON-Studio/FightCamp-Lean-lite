@@ -11,17 +11,17 @@ extends "res://scripts/ui/fight4/Fight4FxLooks.gd"
 ## pace 0 (tests): nothing is drawn, the moment is only counted (played). freeze(t) stops every tween at t s (stills).
 
 const M := {
-	"open": {"word": "HE IS OPEN", "c": "#5aa0ff", "look": "lock", "vig": "#06204acc", "ms": 1500},
-	"broken": {"word": "GUARD BROKEN", "c": "#9fc4ff", "look": "shatter", "vig": "#06204acc", "shake": 1, "ms": 1500},
-	"hurt": {"word": "YOU ARE HURT", "c": "#ff5d5d", "look": "pulse", "shake": 1, "ms": 1700},
-	"missed": {"word": "HE MISSED", "c": "#ffc83a", "look": "whoosh", "vig": "#3a2a0088", "ms": 1250},
-	"crit": {"word": "CRITICAL", "c": "#ff9a3c", "look": "star", "vig": "#4a1800cc", "shake": 1, "ms": 1500},
-	"kd": {"word": "DOWN!", "c": "#ff5d5d", "look": "drop", "vig": "#000000ee", "shake": 2, "ms": 1900},
-	"leadme": {"word": "YOUR LEAD", "c": "#5aa0ff", "look": "thrust", "dir": 1, "ms": 1150},
-	"leadhe": {"word": "", "c": "#ff5d5d", "look": "thrust", "dir": -1, "ms": 1150},   # HUDC5: the word is "IRON LEADS" (lead_word)
-	"warn": {"word": "WARNING", "c": "#ffc83a", "look": "card", "mark": "!", "ms": 1600},
-	"point": {"word": "POINT TAKEN", "c": "#ff5d5d", "look": "card", "mark": "", "minus": 1, "shake": 1, "ms": 1700},
-	"feint": {"word": "FEINT!", "c": "#c58cff", "look": "ghost", "vig": "#2a0a4aaa", "ms": 1350},
+	"open": {"word": "HE IS OPEN", "c": Palette.F4_HEX_5AA0FF, "look": "lock", "vig": Palette.F4_HEX_06204ACC, "ms": 1500},
+	"broken": {"word": "GUARD BROKEN", "c": Palette.F4_HEX_9FC4FF, "look": "shatter", "vig": Palette.F4_HEX_06204ACC, "shake": 1, "ms": 1500},
+	"hurt": {"word": "YOU ARE HURT", "c": Palette.F4_HEX_FF5D5D, "look": "pulse", "shake": 1, "ms": 1700},
+	"missed": {"word": "HE MISSED", "c": Palette.F4_HEX_FFC83A, "look": "whoosh", "vig": Palette.F4_HEX_3A2A0088, "ms": 1250},
+	"crit": {"word": "CRITICAL", "c": Palette.F4_HEX_FF9A3C, "look": "star", "vig": Palette.F4_HEX_4A1800CC, "shake": 1, "ms": 1500},
+	"kd": {"word": "DOWN!", "c": Palette.F4_HEX_FF5D5D, "look": "drop", "vig": Palette.F4_HEX_000000EE, "shake": 2, "ms": 1900},
+	"leadme": {"word": "YOUR LEAD", "c": Palette.F4_HEX_5AA0FF, "look": "thrust", "dir": 1, "ms": 1150},
+	"leadhe": {"word": "", "c": Palette.F4_HEX_FF5D5D, "look": "thrust", "dir": -1, "ms": 1150},   # HUDC5: the word is "IRON LEADS" (lead_word)
+	"warn": {"word": "WARNING", "c": Palette.F4_HEX_FFC83A, "look": "card", "mark": "!", "ms": 1600},
+	"point": {"word": "POINT TAKEN", "c": Palette.F4_HEX_FF5D5D, "look": "card", "mark": "", "minus": 1, "shake": 1, "ms": 1700},
+	"feint": {"word": "FEINT!", "c": Palette.F4_HEX_C58CFF, "look": "ghost", "vig": Palette.F4_HEX_2A0A4AAA, "ms": 1350},
 }
 
 var layer: Control
@@ -152,7 +152,7 @@ func _tab(kind: String, word: String, col: Color, m: Dictionary) -> void:
 		_tab_tw.kill()
 	tab.position = base
 	tab.rotation = 0.0
-	tab.modulate = Color.WHITE
+	tab.modulate = Palette.F4_WHITE
 	var tw := tab.create_tween()
 	_tab_tw = tw
 	match str(m.look):
@@ -170,7 +170,7 @@ func _tab(kind: String, word: String, col: Color, m: Dictionary) -> void:
 				tw.tween_property(tab, "position", base + Vector2(dx, 0), 0.04)
 		"pulse":
 			for a in [0.4, 1.0, 0.4, 1.0]:
-				tw.tween_property(tab, "modulate", Color(1, a, a), 0.12)
+				tw.tween_property(tab, "modulate", Color(Palette.F4_FULL, a, a), 0.12)
 		"lock":
 			for a in [0.5, 1.0, 0.5, 1.0]:
 				tw.tween_property(tab, "modulate:a", a, 0.1)

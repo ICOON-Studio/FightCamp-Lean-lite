@@ -17,6 +17,8 @@ import json, re, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT / "tools"))
+import layerdata_io   # NIGHTRED598: Fight4LayerData*.gd are two files each, read / written as one text
 TW = ROOT / "proto" / "twohands" / "tools"
 UI = ROOT / "scripts" / "ui" / "fight4"
 STAGE = Path("E:/FightCamp/wt_tmp/OVERHAND1/w_stage")
@@ -82,7 +84,7 @@ def main():
     F = json.loads((img / "layers" / "front.json").read_text(encoding="utf-8"))
     out = ROOT / "assets" / "fight4" / ("men" if men else "women")
     pics_p, ld_p = UI / ("Fight4Pics.gd" if men else "Fight4PicsW.gd"), UI / ("Fight4LayerData.gd" if men else "Fight4LayerDataW.gd")
-    pics, ld = pics_p.read_text(encoding="utf-8"), ld_p.read_text(encoding="utf-8")
+    pics, ld = pics_p.read_text(encoding="utf-8"), layerdata_io.read(ld_p)
     prow, lrow, pos, front, nf, nl = {}, {}, {}, {}, 0, 0
     tmpl_a = next(out.glob("*_rear_hook_landed_0.webp.import"))
     tmpl_l = next((out / "layers").glob("*_rear_hook_landed_*_0.webp.import"))
@@ -102,8 +104,9 @@ def main():
             front[n] = '\t"%s": "%s",' % (n, F[n])
     pics = upsert(pics, "RUNS", prow)
     ld = upsert(upsert(upsert(ld, "RUNS", lrow), "POS", pos), "FRONT", front)
-    for p, t in ((pics_p, pics), (ld_p, ld)):   # keep the checkout's line ends
-        p.write_text(t, encoding="utf-8", newline="\r\n" if b"\r\n" in p.read_bytes()[:400] else "\n")
+    nl_of = lambda p: "\r\n" if b"\r\n" in p.read_bytes()[:400] else "\n"   # keep the checkout's line ends
+    pics_p.write_text(pics, encoding="utf-8", newline=nl_of(pics_p))
+    layerdata_io.write(ld_p, ld, nl_of(ld_p))
     print("OVERHAND_INSTALL set=%s runs=%d rows=%d pos=%d front=%d frames=%d layer_frames=%d" % (st, len(prow), len(lrow), len(pos), len(front), nf, nl))
 
 

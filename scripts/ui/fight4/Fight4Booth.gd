@@ -7,6 +7,7 @@ extends Control
 ## a card with the result headline and "Why:" always shown; NARRATE7's other lines (hero, chain capped at 5, second WHY line,
 ## NEXT: <WHO> LEADS - rule, the hurt-choice WHY, the tag) open on HOVER under the card; HISTORY on H (Fight4BoothHist), ESC
 ## closes it. Card 28 / 22, panel 40 / 28 / 22; a long panel drops content, never size. The CRIT! slab hides the booth.
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const NR := preload("res://scripts/rules/fight4/F4Narrate.gd")
@@ -23,13 +24,13 @@ const LIM := [776.0, 776.0]        # the open panel ends 24 px above the hand (y
 const PAD := Vector4(22, 6, 22, 8)   # left, top, right, bottom inside a slab
 const EDGE_W := 8
 const INNER := 560.0 - 22.0 - 22.0 - 8.0
-const SIDE_COL := [Color("#2f7bff"), Color("#ff3b4a")]
-const GOLD := Color("#ffd200")
-const NAVY := Color(0.043, 0.063, 0.125, 0.96)
-const DARK := Color(0.02, 0.027, 0.047, 0.96)
-const CYAN := Color("#3dd9ff")
-const WARM := Color("#ffe08a")
-const GREY := Color("#c3cad8")
+const SIDE_COL := [Palette.F4_2F7BFF, Palette.F4_FF3B4A]
+const GOLD := Palette.F4_BOOTH_GOLD
+const NAVY := Palette.F4_BOOTH_NAVY
+const DARK := Palette.F4_BOOTH_DARK
+const CYAN := Palette.F4_BOOTH_CYAN
+const WARM := Palette.F4_BOOTH_WARM
+const GREY := Palette.F4_BOOTH_GREY
 ## NARRATE7 SOFA: one size set; a step drops content, never size. Steps: 1 tag, 2 total, 3 the second WHY line, 4 chain to 3, 5 chain to 2 + hero
 const SZ := {"head": 40, "hero": 28, "chain": 28, "why": 28, "sub": 28, "next": 28, "tag": 24, "chip": 22, "story": 28, "total": 24}
 const CARD_SZ := {"head": 28, "why": 22, "chip": 22}
@@ -98,7 +99,7 @@ func build() -> void:
 	var hrow := HBoxContainer.new()
 	hrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cv.add_child(hrow)
-	chip_l = _chip(hrow, Color("#05070c"), GOLD)
+	chip_l = _chip(hrow, Palette.F4_05070C, GOLD)
 	var gap := Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -109,11 +110,11 @@ func build() -> void:
 	hbtn.add_theme_font_size_override("font_size", 22)
 	hbtn.add_theme_color_override("font_color", GOLD)
 	for st in ["normal", "hover", "pressed"]:
-		hbtn.add_theme_stylebox_override(st, _style(Color("#1a2238") if st != "normal" else Color("#05070c"), 4, Vector4(10, 0, 10, 0)))
+		hbtn.add_theme_stylebox_override(st, _style(Palette.F4_1A2238 if st != "normal" else Palette.F4_05070C, 4, Vector4(10, 0, 10, 0)))
 	hbtn.pressed.connect(func(): history())
 	hbtn.mouse_entered.connect(func(): set_open(true))
 	hrow.add_child(hbtn)
-	c_head = _rich(cv, Color.WHITE)
+	c_head = _rich(cv, Palette.F4_WHITE)
 	c_head.autowrap_mode = TextServer.AUTOWRAP_OFF
 	c_head.clip_contents = true
 	c_why = _rich(cv, WARM)
@@ -127,23 +128,23 @@ func build() -> void:
 	add_child(more)
 	npb = _slab(GOLD)
 	var nv := _vbox(npb)
-	head_rt = _rich(nv, Color("#111111"))
-	hero_rt = _rich(nv, Color("#2e2600"))
+	head_rt = _rich(nv, Palette.F4_111111)
+	hero_rt = _rich(nv, Palette.F4_2E2600)
 	chs = _slab(DARK)
 	var chv := _vbox(chs)
-	chain_rt = _rich(chv, Color.WHITE)
-	total_l = _label(chv, 24, Color("#d8deea"), "semi")
+	chain_rt = _rich(chv, Palette.F4_WHITE)
+	total_l = _label(chv, 24, Palette.F4_D8DEEA, "semi")
 	nay = _slab(NAVY)
 	var av := _vbox(nay)
-	nay_chip = _chip(av, Color("#05070c"), CYAN)
+	nay_chip = _chip(av, Palette.F4_05070C, CYAN)
 	why_rt = _rich(av, WARM)
-	sub_l = _label(av, 28, Color("#e6ebf5"), "bold")
+	sub_l = _label(av, 28, Palette.F4_E6EBF5, "bold")
 	next_rt = _rich(av, Kit.TXT)
 	tag_p = PanelContainer.new()
-	tag_p.add_theme_stylebox_override("panel", _style(Color("#b3121d"), 4, Vector4(12, 4, 12, 4)))
+	tag_p.add_theme_stylebox_override("panel", _style(Palette.F4_B3121D, 4, Vector4(12, 4, 12, 4)))
 	tag_p.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	av.add_child(tag_p)
-	tag_l = _label(tag_p, 24, Color.WHITE, "bold")
+	tag_l = _label(tag_p, 24, Palette.F4_WHITE, "bold")
 	tag_l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	tag_l.custom_minimum_size = Vector2.ZERO
 	player = AudioStreamPlayer.new()
@@ -265,36 +266,36 @@ func _paint(d: Dictionary, pop: bool) -> void:
 	var hs: int = CARD_SZ.head
 	while hs > 22 and Kit.font_of("bold").get_string_size(htxt, HORIZONTAL_ALIGNMENT_LEFT, -1, hs).x > INNER:
 		hs -= 1
-	c_head.text = bb(str(d.get("text", "")), "card")
+	c_head.text = BK.bb(str(d.get("text", "")), "card")
 	_fs(c_head, hs)
-	c_why.text = ("[b]Why:[/b] " if why0 != "" and not bell else "") + bb(why0, "dark")
+	c_why.text = ("[b]Why:[/b] " if why0 != "" and not bell else "") + BK.bb(why0, "dark")
 	_fs(c_why, CARD_SZ.why)
 	c_why.visible = why0 != ""
 	_two_rows(c_why, why0)
 	# the hover panel: NARRATE7's whole booth
-	head_rt.text = bb(str(d.get("text", "")), "gold")
-	hero_rt.text = bb(str(d.get("hero", "")), "gold")
+	head_rt.text = BK.bb(str(d.get("text", "")), "gold")
+	hero_rt.text = BK.bb(str(d.get("hero", "")), "gold")
 	var chain: String = BK.cap5(str(d.get("chain", "")))
 	chs.visible = not bell and (chain != "" or W.jt(d.get("total")))
-	chain_rt.text = bb(chain, "chips")
+	chain_rt.text = BK.bb(chain, "chips")
 	chain_rt.visible = chain != ""
 	total_l.text = str(d.get("total", ""))
 	nay_chip.text = "ROUND STORY" if bell else "WHY"
 	if bell:
-		why_rt.text = "\n".join((d.get("story", []) as Array).map(func(l): return bb(str(l), "dark")))
+		why_rt.text = "\n".join((d.get("story", []) as Array).map(func(l): return BK.bb(str(l), "dark")))
 		sub_l.text = ""
 		next_rt.text = ""
 		tag_l.text = ""
 	else:
-		why_rt.text = bb(str(d.get("why", "")), "dark")
+		why_rt.text = BK.bb(str(d.get("why", "")), "dark")
 		sub_l.text = str(d.get("sub", ""))
 		var nx: String = str(d.get("next", ""))
 		var i: int = nx.find(" - ")
 		var who0: String = (nx if i < 0 else nx.substr(0, i)).trim_prefix("Next: ").trim_prefix("NEXT: ")
-		next_rt.text = ("[b]NEXT: %s[/b]%s" % [_esc(who0.to_upper()), (" - " + _esc(str(d.rule))) if W.jt(d.get("rule")) else ""]) if nx != "" else ""
+		next_rt.text = ("[b]NEXT: %s[/b]%s" % [BK.esc(who0.to_upper()), (" - " + BK.esc(str(d.rule))) if W.jt(d.get("rule")) else ""]) if nx != "" else ""
 		tag_l.text = str(d.get("tag", ""))
 		var amber: bool = W.t("TIRED|IN A ROW", tag_l.text)
-		tag_p.add_theme_stylebox_override("panel", _style(Color("#a86a00") if amber else Color("#b3121d"), 4, Vector4(12, 4, 12, 4)))
+		tag_p.add_theme_stylebox_override("panel", _style(Palette.F4_A86A00 if amber else Palette.F4_B3121D, 4, Vector4(12, 4, 12, 4)))
 	nay.visible = bell or W.jt(d.get("why")) or next_rt.text != ""
 	_fit()
 	position = Vector2(X_HOME, TOP)   # one home: it never moves
@@ -311,7 +312,7 @@ func _two_rows(rt: RichTextLabel, why0: String) -> void:
 		var sp := cut.rfind(" ")
 		cut = cut.substr(0, sp if sp > 0 else cut.length() - 1)
 	if cut != t:
-		rt.text = "[b]Why:[/b] " + _esc(cut.rstrip(" ,;-")) + " [color=#c3cad8](hover)[/color]"
+		rt.text = "[b]Why:[/b] " + BK.esc(cut.rstrip(" ,;-")) + " [color=#c3cad8](hover)[/color]"
 
 
 ## the hover panel's steps (NARRATE7): drop content, never size, until it ends above the hand
@@ -336,9 +337,9 @@ func _fit() -> void:
 			1: tag_p.visible = false
 			2: total_l.visible = false
 			3: sub_l.visible = false
-			4: chain_rt.text = bb("\n".join(ch.slice(0, 3)), "chips")
+			4: chain_rt.text = BK.bb("\n".join(ch.slice(0, 3)), "chips")
 			5:
-				chain_rt.text = bb("\n".join(ch.slice(0, 2)), "chips")
+				chain_rt.text = BK.bb("\n".join(ch.slice(0, 2)), "chips")
 				hero_rt.visible = false
 	more.visible = open
 	size = Vector2(WIDTH, CARD_H + (6.0 + minf(lim, _need_more()) if open else 0.0))
@@ -490,11 +491,3 @@ func _rich(parent: Control, c: Color) -> RichTextLabel:
 
 func _fs(rt: RichTextLabel, fs: int) -> void:
 	BK.fs(rt, fs)
-
-
-static func bb(s: String, how: String) -> String:
-	return BK.bb(s, how)
-
-
-static func _esc(s: String) -> String:
-	return BK.esc(s)

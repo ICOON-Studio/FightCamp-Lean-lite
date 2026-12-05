@@ -4,6 +4,7 @@ extends RefCounted
 ## high / low, Slip / Roll, Step back, Trade with a punch, Clinch, Take it); the react windows (counter / stay, cover /
 ## clinch / fire back / keep, press / bank); the corner between rounds (Legs / Body / Head and what each gives).
 ## Every button calls scr.answer_done / react_done / corner_done with the rule's own dict - the test calls the same.
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const Hand := preload("res://scripts/ui/fight4/Fight4Hand.gd")
@@ -27,7 +28,7 @@ func coming(left: Control, title: String, small: String, col: Color) -> void:
 	var G: Dictionary = scr.G
 	var cur = G.cur
 	Kit.outline(Kit.put(left, title, 24, col, Rect2(12, 0, 428, 32), HORIZONTAL_ALIGNMENT_LEFT, "slant"))
-	Kit.outline(Kit.wrap_text(left, small, 20, Color.WHITE, Rect2(12, 30, 440, 48)))   # HUDC6 (critic 5 item 8): 20 px white, not 14 px yellow
+	Kit.outline(Kit.wrap_text(left, small, 20, Palette.F4_WHITE, Rect2(12, 30, 440, 48)))   # HUDC6 (critic 5 item 8): 20 px white, not 14 px yellow
 	if cur == null or cur.k != 1:
 		return
 	# HUDC6 (critic 5 fault 4, "the defence strip says one thing and shows another"): only what the RULES show is named - his
@@ -48,7 +49,7 @@ func coming(left: Control, title: String, small: String, col: Color) -> void:
 			node = Kit.slot({"art": id, "n": i + 1, "name": c.n, "col": Kit.HIM, "tip": Hand.parts_tip(od, "His %s - punch %d" % [c.n, i + 1], Hand.reach_of(c)) + ("\nFEINT|shown, not thrown|pur" if fk else ""),
 				"sub": "FEINT - not thrown" if fk else "HIT %s%%  DAMAGE %s\nSPEED %d - %s" % [D.num(od.hit), D.num(od.dmg), Kit.speed(c), str(c.zone).to_upper()]}, sz)
 		else:
-			node = Kit.slot({"art": "", "name": "hidden", "sub": "turns over when he throws it", "col": Color("#55607a"), "tip": "# Hidden - punch %d\nNOT SHOWN YET|it turns over when he throws it" % (i + 1)}, sz)
+			node = Kit.slot({"art": "", "name": "hidden", "sub": "turns over when he throws it", "col": Palette.F4_55607A, "tip": "# Hidden - punch %d\nNOT SHOWN YET|it turns over when he throws it" % (i + 1)}, sz)
 		node.position = Vector2(12 + i * (sz.x + 8), 76)
 		left.add_child(node)
 	var y := 220.0
@@ -89,7 +90,7 @@ func draw_answer(left: Control, hand: Control) -> void:
 	var od1: Dictionary = AK.avg(G, C.dist_at(G, 0)) if hk else C.odds(G, 1, cur.combo[0], {})
 	var more := (" and that %d more follow%s" % [n - 1, "" if n > 2 else "s"]) if n > 1 else ". It is the only one"
 	coming(left, str(o.n).to_upper() + " THROWS", "You see his first punch%s." % more, Kit.HIM)
-	Kit.put(hand, "YOUR MOVE - pick one card. Every number is against this combination, from where you stand (%s)." % D.RANGE_N[mini(4, d)], 20, Color.WHITE, Rect2(0, 0, 1400, 26))   # HUDC6 item 8: 20 px white
+	Kit.put(hand, "YOUR MOVE - pick one card. Every number is against this combination, from where you stand (%s)." % D.RANGE_N[mini(4, d)], 20, Palette.F4_WHITE, Rect2(0, 0, 1400, 26))   # HUDC6 item 8: 20 px white
 	var cards: Array = []
 	var bp: int = AK.block_pct(G) if hk else int(C.block_p(T, f))
 	var sp: int = int(C.slip_p(T, f))
@@ -181,7 +182,7 @@ func draw_react(left: Control, hand: Control) -> void:
 	if w.kind == "counter":
 		var mt := "YOU READ THE FEINT" if cur.get("feintPunish", 0) else ("HE FELL SHORT" if cur.get("lastLead", "") == "short" else "HE MISSED")
 		coming(left, mt, "Counter now and his combination ends, or stay covered.", Kit.GOLD)
-		Kit.put(hand, "COUNTER? - one click.", 20, Color.WHITE, Rect2(0, 0, 1400, 26))   # HUDC6 item 8: 20 px white
+		Kit.put(hand, "COUNTER? - one click.", 20, Palette.F4_WHITE, Rect2(0, 0, 1400, 26))   # HUDC6 item 8: 20 px white
 		for x in w.opts:
 			if x.t == "counter":
 				cards.append(_punch(x, {"counter": 1}, "COUNTER - YOU LEAD", int(D.CARDS[x.id].cost), "+ his combination ends, you lead"))
@@ -191,7 +192,7 @@ func draw_react(left: Control, hand: Control) -> void:
 			"cb": scr.react_done.bind({"t": "stay"}), "tip": "# Keep %s\nWHAT FOLLOWS|still meets your %s\nSTOP EVERY PUNCH|you lead anyway\nCOSTS|nothing" % ["blocking" if bl else "slipping", "block" if bl else "slip"]})
 	elif w.kind == "hurt":
 		coming(left, "YOU ARE HURT", "%d more coming. Change your pick?" % (cur.combo.size() - cur.i), Kit.RED)
-		Kit.put(hand, "YOU ARE HURT - one click.", 20, Color.WHITE, Rect2(0, 0, 1400, 26))   # HUDC6 item 8: 20 px white
+		Kit.put(hand, "YOU ARE HURT - one click.", 20, Palette.F4_WHITE, Rect2(0, 0, 1400, 26))   # HUDC6 item 8: 20 px white
 		for x in w.opts:
 			if x.t == "cover":
 				cards.append({"art": "guard", "cost": 1, "name": "Cover up", "kind": "COVER UP", "kind_col": Kit.GRN, "big": "%d%%" % (int(C.block_p(T, f)) - int(T.coverPen)), "big_col": Kit.GRN,
@@ -209,7 +210,7 @@ func draw_react(left: Control, hand: Control) -> void:
 	else:
 		var kind := "CRITICAL" if cur.get("lastLead", "") == "crit" else ("GUARD BROKEN" if cur.get("broke", 0) else "HE IS HURT")
 		coming(left, kind, "One more punch with no defence for him (crit +%s, costs %s more), or bank it." % [D.num(T.cPress), D.num(T.pressCost)], Kit.ME)
-		Kit.put(hand, "PRESS? - one click.", 20, Color.WHITE, Rect2(0, 0, 1400, 26))   # HUDC6 item 8: 20 px white
+		Kit.put(hand, "PRESS? - one click.", 20, Palette.F4_WHITE, Rect2(0, 0, 1400, 26))   # HUDC6 item 8: 20 px white
 		for x in w.opts:
 			if x.t == "press":
 				cards.append(_punch(x, {"press": 1}, "PRESS", int(D.CARDS[x.id].cost) + int(T.pressCost), "+ no defence for him"))
@@ -248,7 +249,7 @@ func draw_corner(left: Control, hand: Control) -> void:
 	scr.lay_cards(hand, cards)
 	for i in cards.size():
 		if cards[i].off and hand.has_node("Card%d" % i):
-			(hand.get_node("Card%d" % i) as Control).modulate = Color(0.62, 0.62, 0.66, 0.75)
+			(hand.get_node("Card%d" % i) as Control).modulate = Palette.F4_RGBA_62_62_66_75
 
 
 ## one man's round on one line at 16 px (14 at least): the punches by count, a crit marked; what does not fit goes to "+N more"

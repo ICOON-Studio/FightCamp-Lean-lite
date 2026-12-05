@@ -4,6 +4,7 @@ extends RefCounted
 ## the other decks' own paintings (DECKS2: each sport's gear and place, kb_ / mt_ / wr_ / bjj_ / mma_<id>, our rig repainted) live in
 ## assets/decks/cards - put in the card's window here; they win over the fight's boxer painting of the same card id.
 ## c: one card of DecksData ({id, n, cost, kind, art, hit, dmg, crit, base, where}).
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 const Art := preload("res://scripts/ui/fight4/Fight4CardArt.gd")
@@ -72,7 +73,7 @@ static func fan_face(c: Dictionary, sz: Vector2) -> Control:
 		p.set_meta("painted", t.resource_path)
 	Kit.box(p, Rect2(Vector2.ZERO, sz), Kit.CLEAR, Art.FAM_COL.get(FAM.get(kind, "defence"), Kit.GOLD), 12, 7)
 	if c.has("cost"):
-		var dot := Kit.box(p, Rect2(10, 10, 66, 66), Kit.GRN, Color(0, 0, 0, 0.75), 33, 4)
+		var dot := Kit.box(p, Rect2(10, 10, 66, 66), Kit.GRN, Palette.F4_RGBA_0_0_0_75, 33, 4)
 		Kit.put(dot, str(int(c.cost)), 50, Kit.INK, Rect2(0, 2, 66, 66), HORIZONTAL_ALIGNMENT_CENTER, "display")
 	quiet(p)
 	return p
@@ -90,10 +91,10 @@ static func quiet(c: Control) -> void:
 ## a card back: a deck with no cards yet
 static func back(sz: Vector2) -> Control:
 	var p := Panel.new()
-	p.add_theme_stylebox_override("panel", Kit.style(Color("#1a2238"), Color("#3a4560"), 12, 3))
+	p.add_theme_stylebox_override("panel", Kit.style(Palette.F4_1A2238, Palette.F4_3A4560, 12, 3))
 	p.size = sz
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	Kit.put(p, "?", 72, Color("#3a4560"), Rect2(Vector2.ZERO, sz), HORIZONTAL_ALIGNMENT_CENTER, "display")
+	Kit.put(p, "?", 72, Palette.F4_3A4560, Rect2(Vector2.ZERO, sz), HORIZONTAL_ALIGNMENT_CENTER, "display")
 	return p
 
 

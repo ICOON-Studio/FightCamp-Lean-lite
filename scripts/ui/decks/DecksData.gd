@@ -1,13 +1,14 @@
 extends RefCounted
 ## DECKS1: the decks of the DECKS screen, WRITTEN by node proto/twohands/decks_data.mjs from the rules (never edit by hand;
 ## decks_screen_test checks the counts against F4Data).
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const DATA := {
 	"made": "node proto/twohands/decks_data.mjs (DECKS1)",
 	"status": {"ready":"READY","test":"IN TESTING","soon":"COMING SOON"},
 	"noplay": {"test":"Its rules are built and played by bots; the fight screen does not deal these cards yet.","soon":"There are no karate rules yet: nothing to play."},
 	"decks": [
-		{"id": "boxing", "n": "BOXING", "col": "#c8202c", "st": "ready", "tip": "Punches, blocks, slips and steps. The fight you play today.", "fan": ["jab","cross","hook"], "fan_at": "br", "men": [[0.04,0.1,0.68,1]], "cards": [
+		{"id": "boxing", "n": "BOXING", "col": Palette.DECK_BOXING, "st": "ready", "tip": "Punches, blocks, slips and steps. The fight you play today.", "fan": ["jab","cross","hook"], "fan_at": "br", "men": [[0.04,0.1,0.68,1]], "cards": [
 			{"id":"jab","n":"Jab","cost":1,"art":"jab","where":"standing","kind":"punch","hit":84,"dmg":3,"crit":5},
 			{"id":"bjab","n":"Body Jab","cost":1,"art":"bjab","where":"standing","kind":"punch","hit":84,"dmg":2,"crit":5},
 			{"id":"cross","n":"Cross","cost":2,"art":"cross","where":"standing","kind":"punch","hit":74,"dmg":5,"crit":10},
@@ -31,7 +32,7 @@ const DATA := {
 			{"id":"circle","n":"Circle out","cost":1,"kind":"move","art":"circle"},
 			{"id":"feint","n":"Feint","cost":1,"kind":"trick","art":"feint"}
 		]},
-		{"id": "kickboxing", "n": "KICKBOXING", "col": "#e0661c", "st": "ready", "tip": "The punches plus low, body and head kicks and the teep.", "fan": ["lowk","headk","bodyk"], "fan_at": "br", "men": [[0.06,0.08,0.71,1]], "cards": [
+		{"id": "kickboxing", "n": "KICKBOXING", "col": Palette.DECK_KICKBOXING, "st": "ready", "tip": "The punches plus low, body and head kicks and the teep.", "fan": ["lowk","headk","bodyk"], "fan_at": "br", "men": [[0.06,0.08,0.71,1]], "cards": [
 			{"id":"jab","n":"Jab","cost":1,"art":"kb_jab","where":"standing","kind":"punch","hit":84,"dmg":3,"crit":5},
 			{"id":"bjab","n":"Body Jab","cost":1,"art":"kb_bjab","where":"standing","kind":"punch","hit":84,"dmg":2,"crit":5},
 			{"id":"cross","n":"Cross","cost":2,"art":"kb_cross","where":"standing","kind":"punch","hit":74,"dmg":5,"crit":10},
@@ -45,7 +46,7 @@ const DATA := {
 			{"id":"teep","n":"Teep","cost":1,"art":"kb_teep","where":"standing","kind":"kick","hit":86,"dmg":4,"crit":14},
 			{"id":"knee","n":"Knee","cost":2,"art":"kb_knee","where":"standing","kind":"knee","hit":74,"dmg":6,"crit":12}
 		]},
-		{"id": "muaythai", "n": "MUAY THAI", "col": "#b8326e", "st": "test", "tip": "Kickboxing plus the clinch: knees, elbows, the tie-up.", "fan": ["knee","hknee","elbow"], "fan_at": "br", "men": [[0.2,0,0.65,1]], "cards": [
+		{"id": "muaythai", "n": "MUAY THAI", "col": Palette.DECK_MUAYTHAI, "st": "test", "tip": "Kickboxing plus the clinch: knees, elbows, the tie-up.", "fan": ["knee","hknee","elbow"], "fan_at": "br", "men": [[0.2,0,0.65,1]], "cards": [
 			{"id":"jab","n":"Jab","cost":1,"art":"kb_jab","where":"standing","kind":"punch","hit":84,"dmg":3,"crit":5},
 			{"id":"bjab","n":"Body Jab","cost":1,"art":"kb_bjab","where":"standing","kind":"punch","hit":84,"dmg":2,"crit":5},
 			{"id":"cross","n":"Cross","cost":2,"art":"kb_cross","where":"standing","kind":"punch","hit":74,"dmg":5,"crit":10},
@@ -65,7 +66,7 @@ const DATA := {
 			{"id":"out","n":"Frame Off","cost":1,"art":"","where":"in the clinch","kind":"grapple","base":85},
 			{"id":"kneeshot","n":"Knee the Shot","cost":2,"art":"","where":"","kind":"answer"}
 		]},
-		{"id": "wrestling", "n": "WRESTLING", "col": "#2f7d3a", "st": "test", "tip": "Takedowns, the clinch, holding him down and getting up.", "fan": ["shot","tie","lock"], "fan_at": "tr", "men": [[0.1,0,0.72,1],[0.72,0.62,0.9,1]], "cards": [
+		{"id": "wrestling", "n": "WRESTLING", "col": Palette.DECK_WRESTLING, "st": "test", "tip": "Takedowns, the clinch, holding him down and getting up.", "fan": ["shot","tie","lock"], "fan_at": "tr", "men": [[0.1,0,0.72,1],[0.72,0.62,0.9,1]], "cards": [
 			{"id":"shot","n":"Takedown","cost":3,"art":"wr_shot","where":"standing","kind":"grapple","base":50},
 			{"id":"tie","n":"Tie Up","cost":1,"art":"wr_tie","where":"standing","kind":"grapple","base":75},
 			{"id":"pummel","n":"Pummel","cost":1,"art":"","where":"in the clinch","kind":"grapple","base":70},
@@ -76,7 +77,7 @@ const DATA := {
 			{"id":"frame","n":"Frame","cost":1,"art":"","where":"underneath","kind":"grapple","base":72},
 			{"id":"esc","n":"Get Up","cost":2,"art":"","where":"underneath","kind":"grapple","base":55}
 		]},
-		{"id": "bjj", "n": "BJJ", "col": "#5a3fb0", "st": "test", "tip": "Pull guard, pass, sweep and submit.", "fan": ["pull","gsub","tsub"], "fan_at": "br", "men": [[0.05,0,0.71,0.9]], "cards": [
+		{"id": "bjj", "n": "BJJ", "col": Palette.DECK_BJJ, "st": "test", "tip": "Pull guard, pass, sweep and submit.", "fan": ["pull","gsub","tsub"], "fan_at": "br", "men": [[0.05,0,0.71,0.9]], "cards": [
 			{"id":"pull","n":"Pull Guard","cost":1,"art":"bjj_pull","where":"standing, in the clinch","kind":"grapple","base":88},
 			{"id":"pass","n":"Pass","cost":2,"art":"","where":"on top","kind":"grapple","base":48},
 			{"id":"tsub","n":"Arm Lock","cost":2,"art":"bjj_tsub","where":"on top","kind":"submission","base":48},
@@ -84,7 +85,7 @@ const DATA := {
 			{"id":"gsub","n":"Triangle","cost":2,"art":"bjj_gsub","where":"underneath","kind":"submission","base":51},
 			{"id":"squeeze","n":"Squeeze","cost":2,"art":"","where":"in a hold","kind":"grapple","base":60}
 		]},
-		{"id": "mma", "n": "MMA", "col": "#1f5fbf", "st": "test", "tip": "Every card above in one deck: standing, clinch and ground.", "fan": ["shot","headk","tsub"], "fan_at": "tl", "men": [[0.24,0.08,1,1]], "cards": [
+		{"id": "mma", "n": "MMA", "col": Palette.DECK_MMA, "st": "test", "tip": "Every card above in one deck: standing, clinch and ground.", "fan": ["shot","headk","tsub"], "fan_at": "tl", "men": [[0.24,0.08,1,1]], "cards": [
 			{"id":"jab","n":"Jab","cost":1,"art":"mma_jab","where":"standing","kind":"punch","hit":84,"dmg":3,"crit":5},
 			{"id":"bjab","n":"Body Jab","cost":1,"art":"mma_bjab","where":"standing","kind":"punch","hit":84,"dmg":2,"crit":5},
 			{"id":"cross","n":"Cross","cost":2,"art":"mma_cross","where":"standing","kind":"punch","hit":74,"dmg":5,"crit":10},
@@ -120,7 +121,7 @@ const DATA := {
 			{"id":"gbody","n":"Body Shot","cost":2,"art":"mma_gbody","where":"on top","kind":"punch","hit":60,"dmg":3,"crit":12},
 			{"id":"hhit","n":"Hold and Hit","cost":1,"art":"mma_hhit","where":"in a hold","kind":"punch","hit":68,"dmg":3,"crit":8}
 		]},
-		{"id": "karate", "n": "KARATE", "col": "#6b7488", "st": "soon", "tip": "No karate rules yet.", "fan": [], "fan_at": "br", "men": [[0.02,0,0.82,0.62],[0.02,0.62,0.7,1]], "cards": [
+		{"id": "karate", "n": "KARATE", "col": Palette.DECK_KARATE, "st": "soon", "tip": "No karate rules yet.", "fan": [], "fan_at": "br", "men": [[0.02,0,0.82,0.62],[0.02,0.62,0.7,1]], "cards": [
 		]}
 	]
 }

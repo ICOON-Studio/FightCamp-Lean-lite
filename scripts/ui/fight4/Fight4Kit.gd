@@ -2,29 +2,30 @@ extends RefCounted
 ## GODOTFIGHT1B (S596): the fight screen's look - the colours of the mock-up he picked (ops/previews/s596_hud/hud_ac_1080.png)
 ## and the widgets every part builds with: labels (never under 14 px), panels, bars, picture cards, slots, chips.
 ## Pictures load as imported resources (load("res://...")): the .exe packs only those.
+const Palette := preload("res://scripts/ui/Palette.gd")   # NIGHTRED598: the card fight's colours live in the one palette
 
 const UI := preload("res://scripts/ui/UI.gd")
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 
-const BG := Color("#0f1218")
-const PAN := Color("#161c2b")
-const PAN2 := Color("#1c2335")
-const SUNK := Color("#0e1320")
-const LINE := Color("#2d3a57")
-const EDGE := Color("#34405e")
-const TXT := Color("#e9edf5")
-const DIM := Color("#8d99b3")
-const GOLD := Color("#ffc83a")
-const RED := Color("#ff5d5d")
-const BLUE := Color("#5aa0ff")
-const GRN := Color("#3ccf7a")
-const ORG := Color("#ff9a3c")
-const PUR := Color("#c58cff")
-const INK := Color("#1a1a1a")
-const CLEAR := Color(0, 0, 0, 0)
+const BG := Palette.F4_BG
+const PAN := Palette.F4_PAN
+const PAN2 := Palette.F4_PAN2
+const SUNK := Palette.F4_SUNK
+const LINE := Palette.F4_LINE
+const EDGE := Palette.F4_EDGE
+const TXT := Palette.F4_TXT
+const DIM := Palette.F4_DIM
+const GOLD := Palette.F4_GOLD
+const RED := Palette.F4_RED
+const BLUE := Palette.F4_BLUE
+const GRN := Palette.F4_GRN
+const ORG := Palette.F4_ORG
+const PUR := Palette.F4_PUR
+const INK := Palette.F4_INK
+const CLEAR := Palette.F4_CLEAR
 ## TIPS1: a thing already used (FEINT USED, a card in the combination): grey, never the colour of READY
-const OFF := Color("#3a3f4a")
-const OFF_INK := Color("#a3aab8")
+const OFF := Palette.F4_OFF
+const OFF_INK := Palette.F4_OFF_INK
 ## TIPS1: the hover panel (Fight4Tip) - its size, sizes and timing live here so HUDFX2 restyles it in one place
 const TIP_W := 300.0
 const TIP_R := 10
@@ -34,7 +35,7 @@ const TIP_BIG := 17
 const TIP_TXT := 15
 const TIP_GAP := 10.0
 const TIP_DELAY := 0.3
-const TIP_SHADOW := Color(0, 0, 0, 0.55)
+const TIP_SHADOW := Palette.F4_TIP_SHADOW
 ## the men on the ring (stage coords): no hover panel goes there. HUDC1 (look C, S597): the ring fills the screen and the men
 ## stand ~half its height, between the plates' bottom and the hand
 const TIP_KEEP_OUT := Rect2(520, 176, 880, 610)
@@ -49,9 +50,9 @@ const RING_SCALE := 1.248
 const RING_Y := 145.0   # HUDC3 (critic 2 item 8): 10 px higher, no boot sole on the hand caption
 const SKEW := 0.22                 # StyleBoxFlat.skew of the slabs, ribbons and the big buttons
 const SLANT := 0.2                 # the lean of the bold slanted type (FontVariation)
-const SLAB := Color(0.03, 0.04, 0.07, 0.86)
-const CAP := Color("#c8cdd8")       # HUDC3 (critic 2 item 4): every small caption at least this light, on a dark plate, 16 px+
-const CAP_PLATE := Color(0, 0, 0, 0.72)
+const SLAB := Palette.F4_SLAB
+const CAP := Palette.F4_CAP       # HUDC3 (critic 2 item 4): every small caption at least this light, on a dark plate, 16 px+
+const CAP_PLATE := Palette.F4_CAP_PLATE
 const PLATE_L := Rect2(18, 16, 560, 150)    # his plate (the opponent's: mirrored at 1920 - x - w)
 const CHIP_Y := 158.0                       # the chips, under the plate's slab
 const LEFT_R := Rect2(24, 776, 440, 302)    # the combination / his shown punches / the corner words
@@ -198,9 +199,9 @@ static func big_button(word: String, small: String, cb: Callable, tip: String = 
 	var b := button("", 14, bg, INK, cb, tip)
 	for s in ["normal", "focus"]:
 		b.add_theme_stylebox_override(s, slab_style(bg, INK, 3))
-	b.add_theme_stylebox_override("hover", slab_style(bg.lightened(0.15), Color.WHITE, 3))
+	b.add_theme_stylebox_override("hover", slab_style(bg.lightened(0.15), Palette.F4_WHITE, 3))
 	b.add_theme_stylebox_override("pressed", slab_style(bg.darkened(0.15), INK, 3))
-	b.add_theme_stylebox_override("disabled", slab_style(Color("#4a4f5c"), CLEAR, 0))
+	b.add_theme_stylebox_override("disabled", slab_style(Palette.F4_4A4F5C, CLEAR, 0))
 	b.set_meta("word", word)
 	b.set_meta("small", small)
 	b.resized.connect(func(): _big_words(b))
@@ -213,7 +214,7 @@ static func _big_words(b: Button) -> void:
 		if ch is Label:
 			b.remove_child(ch)
 			ch.queue_free()
-	var ink: Color = INK if not b.disabled else Color("#c9ced8")
+	var ink: Color = INK if not b.disabled else Palette.F4_C9CED8
 	var sz := b.size
 	var word := say(str(b.get_meta("word", "")))
 	var small := say(str(b.get_meta("small", "")))
@@ -252,7 +253,7 @@ static func put(parent: Control, text: String, size: int, color: Color, rect: Re
 
 ## a dark rim so words stay readable over a bar's edge
 static func outline(l: Label) -> Label:
-	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	l.add_theme_color_override("font_outline_color", Palette.F4_RGBA_0_0_0_80)
 	l.add_theme_constant_override("outline_size", 3)
 	return l
 
@@ -337,10 +338,10 @@ static func button(text: String, size: int, bg: Color, ink: Color, cb: Callable,
 		b.add_theme_stylebox_override(s, style(bg, CLEAR, 10))
 	b.add_theme_stylebox_override("hover", style(bg.lightened(0.18), CLEAR, 10))
 	b.add_theme_stylebox_override("pressed", style(bg.darkened(0.15), CLEAR, 10))
-	b.add_theme_stylebox_override("disabled", style(Color("#4a4f5c"), CLEAR, 10))
+	b.add_theme_stylebox_override("disabled", style(Palette.F4_4A4F5C, CLEAR, 10))
 	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		b.add_theme_color_override(c, ink)
-	b.add_theme_color_override("font_disabled_color", Color("#b9c0cc"))
+	b.add_theme_color_override("font_disabled_color", Palette.F4_B9C0CC)
 	b.pressed.connect(cb)
 	b.pressed.connect(click)
 	return b
@@ -361,11 +362,11 @@ static func slot(o: Dictionary, sz: Vector2) -> Control:
 
 static func empty_slot(n: int, sz: Vector2, sub: String = "") -> Control:
 	var p := Panel.new()
-	var s := style(CLEAR, Color("#3a4766"), 10, 2)
+	var s := style(CLEAR, Palette.F4_3A4766, 10, 2)
 	p.add_theme_stylebox_override("panel", s)
 	p.size = sz
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	put(p, str(n), 40, Color("#3a4766"), Rect2(Vector2.ZERO, sz - Vector2(0, 30 if sub != "" else 0)), HORIZONTAL_ALIGNMENT_CENTER)
+	put(p, str(n), 40, Palette.F4_3A4766, Rect2(Vector2.ZERO, sz - Vector2(0, 30 if sub != "" else 0)), HORIZONTAL_ALIGNMENT_CENTER)
 	if sub != "":   # TIPS1: the punches are full - what this slot can still take
 		p.set_meta("sub", sub)
 		wrap_text(p, sub, 14, DIM, Rect2(6, sz.y - 46, sz.x - 12, 42), "semi").horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

@@ -5862,7 +5862,8 @@
    "RTMIX4": "The mix: kill the winning fixed plan (a priced clinch, Press pays, Box can hold range) - the bars now search for it",
    "WALK6": "Walking round 6: the game plays the take - his weight rocks while he stands, the foot no longer pops when steps chain",
    "NIGHTRED598": "The ten tests the card fight turned red in the nightly run: fix each cause, keep every guard",
-   "WALK7": "Walking round 7: one camera tool, today's walk v the new one scored blind, then the hips arrive with the back foot"
+   "WALK7": "Walking round 7: one camera tool, today's walk v the new one scored blind, then the hips arrive with the back foot",
+   "RTMIX5": "The mix round 5: the judges' margin, the knockdown heal, even habits - so a read pays"
   },
   "working_now": [
    {
@@ -5870,12 +5871,6 @@
     "who": "claude-console",
     "started": "2026-12-04T17:14+02:00",
     "run": "CUP598"
-   },
-   {
-    "title": "The ten tests the card fight turned red in the nightly run: fix each cause, keep every guard",
-    "who": "claude-console",
-    "started": "2026-12-05T06:06+02:00",
-    "run": "NIGHTRED598"
    },
    {
     "title": "OVERHAND3",
@@ -5897,17 +5892,16 @@
     "run": "LOCK1A"
    },
    {
-    "title": "The mix round 5: the judges' margin, the knockdown heal, even habits - so a read pays",
-    "who": "claude-console",
-    "started": "",
-    "run": "RTMIX5",
-    "state": "waiting"
-   },
-   {
     "title": "Walking round 7: one camera tool, today's walk v the new one scored blind, then the hips arrive with the back foot",
     "who": "claude-console",
     "started": "2026-12-05T06:50+02:00",
     "run": "WALK7"
+   },
+   {
+    "title": "The mix round 5: the judges' margin, the knockdown heal, even habits - so a read pays",
+    "who": "claude-console",
+    "started": "2026-12-05T07:15+02:00",
+    "run": "RTMIX5"
    }
   ],
   "next": [
@@ -6704,6 +6698,11 @@
   },
   "done_recently": [
    {
+    "title": "The ten nightly tests the card fight turned red are green again: colours in the one palette (same values), big files split, the walk-through plays the card fight",
+    "who": "claude-console",
+    "when": "2026-12-05"
+   },
+   {
     "title": "Walking round 6: the game now plays the take (no foot slide where steps chain, his weight rocks while he stands) - critics still under the bar, not merged; round 7 running",
     "who": "claude-console",
     "when": "2026-12-05"
@@ -7023,6 +7022,10 @@
     {
      "text": "Mix v0.600.3: clinch has a price",
      "who": "claude"
+    },
+    {
+     "text": "Ten red nightly tests green",
+     "who": "agent"
     }
    ],
    "now": [
@@ -7031,11 +7034,11 @@
      "who": "claude"
     },
     {
-     "text": "Red nightly tests: fix causes",
+     "text": "Walk 7: fair film, blind A/B",
      "who": "agent"
     },
     {
-     "text": "Walk 7: fair film, blind A/B",
+     "text": "Mix 5: make a read pay",
      "who": "agent"
     }
    ],
@@ -7142,10 +7145,6 @@
     },
     {
      "text": "Defence 6: fighters with habits",
-     "who": "agent"
-    },
-    {
-     "text": "Mix 5: make a read pay",
      "who": "agent"
     }
    ],

@@ -140,10 +140,8 @@ func _area(parent: Control, r: Rect2) -> Control:
 	return c
 
 
-static func _clear(c: Control) -> void:
-	for ch in c.get_children():
-		c.remove_child(ch)
-		ch.queue_free()
+static func _clear(c: Control) -> void:   # the same as the HUD's (NIGHTRED598, the 500-line rule)
+	Hud._clear(c)
 
 
 # ---- before and after the bout ----

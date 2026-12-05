@@ -130,16 +130,26 @@ def main() -> None:
     lines = ["extends RefCounted",
              "## THINKLIFE2 (S596): each boot's canvas point per picture (tools/pics2d_life_feet.py). GENERATED - do not edit.",
              '## set -> "<dir>/<run>" -> one string a frame, "x,w,g,l;..." in 480 px picture units (unflipped).', ""]
-    for key, name in [("men", "M"), ("women", "W")]:
+    # NIGHTRED598: each set's table is its own file (Fight4FeetDataM.gd / W.gd, the 500-line rule); Fight4FeetData.gd
+    # preloads them and keeps rows().
+    out = ROOT / "scripts" / "ui" / "fight4"
+    for key, name, who in [("men", "M", "the men"), ("women", "W", "the women")]:
         base = ROOT / "assets" / "fight4" / key
         t = table([(base, ""), (base / "layers", "layers/"), (base / "life", "life/")])
-        lines.append("const %s := {" % name)
+        part = ["extends RefCounted",
+                "## THINKLIFE2 (S596): Fight4FeetData.%s (%s) - each boot's canvas point per picture (tools/pics2d_life_feet.py). GENERATED - do not edit." % (name, who),
+                "## Split from Fight4FeetData.gd for the 500-line rule (NIGHTRED598); read through Fight4FeetData.rows().", "",
+                "const %s := {" % name]
         for run in sorted(t):
-            lines.append('\t"%s": %s,' % (run, "[" + ", ".join('"%s"' % s for s in t[run]) + "]"))
-        lines.append("}")
+            part.append('\t"%s": %s,' % (run, "[" + ", ".join('"%s"' % s for s in t[run]) + "]"))
+        part += ["}", ""]
+        (out / ("Fight4FeetData%s.gd" % name)).write_text("\n".join(part), encoding="utf-8")
         print("LIFE_FEET %s runs=%d frames=%d" % (key, len(t), sum(len(v) for v in t.values())))
+    lines += ['const _MEN := preload("res://scripts/ui/fight4/Fight4FeetDataM.gd")     # NIGHTRED598: the men\'s and the women\'s tables',
+              'const _WOMEN := preload("res://scripts/ui/fight4/Fight4FeetDataW.gd")   # are two files (500-line rule)',
+              "const M: Dictionary = _MEN.M", "const W: Dictionary = _WOMEN.W"]
     lines += ["", "", "static func rows(women: bool) -> Dictionary:", "\treturn W if women else M", ""]
-    (ROOT / "scripts" / "ui" / "fight4" / "Fight4FeetData.gd").write_text("\n".join(lines), encoding="utf-8")
+    (out / "Fight4FeetData.gd").write_text("\n".join(lines), encoding="utf-8")
 
 
 if __name__ == "__main__":

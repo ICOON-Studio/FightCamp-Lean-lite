@@ -22,6 +22,8 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import layerdata_io   # NIGHTRED598: Fight4LayerData*.gd are two files each, read / written as one text
 UI = ROOT / "scripts" / "ui" / "fight4"
 PICS = {"men": UI / "Fight4Pics.gd", "women": UI / "Fight4PicsW.gd"}
 LD = {"men": UI / "Fight4LayerData.gd", "women": UI / "Fight4LayerDataW.gd"}
@@ -81,7 +83,7 @@ def main():
     write = "--write" in sys.argv
     A = json.loads((img / "anim" / "frames.json").read_text(encoding="utf-8"))["runs"]
     L = json.loads((img / "layers" / "frames.json").read_text(encoding="utf-8"))["runs"]
-    pics, ld = PICS[s].read_text(encoding="utf-8"), LD[s].read_text(encoding="utf-8")
+    pics, ld = PICS[s].read_text(encoding="utf-8"), layerdata_io.read(LD[s])   # NIGHTRED598: the table is two files
     fronts = {}
     for run in runs:
         a, rb, rr = A[run], L[run + "_blue"], L[run + "_red"]
@@ -110,7 +112,7 @@ def main():
         print("CLOSE_ALIAS %s %s plays %s" % (s, new, m.group(1)))
     if write:
         PICS[s].write_text(pics, encoding="utf-8", newline="\n")
-        LD[s].write_text(ld, encoding="utf-8", newline="\n")
+        layerdata_io.write(LD[s], ld)
         fj = img / "layers" / "front.json"
         if fronts and fj.exists():
             F = json.loads(fj.read_text(encoding="utf-8"))

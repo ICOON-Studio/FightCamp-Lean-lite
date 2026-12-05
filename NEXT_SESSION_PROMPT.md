@@ -77,8 +77,14 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
 - LOCK1A: LAUNCHED 05:08, S600 terminal tab c3 (main checkout). Collect docs/LOCK1A_RESULT.md; a pass is ported to BOTH homes.
 - RTMIX_CRIT_A: LANDED (4 / 4, see THE MIX above).
 - RTMIX4: LANDED 05:57, FAILED its full bar set; its set 01 is live as v0.600.3 (see THE MIX above). Tab closed.
-- NIGHTRED598: LAUNCHED 06:06, S600 terminal tab c7 (worktree E:/FightCamp/wt/nightred598, branch nightred598, merges origin/main
-  first; does not merge to main). Collect docs/NIGHTRED598_RESULT.md there: read the diff, check no colour value changed, merge by diff.
+- NIGHTRED598: LANDED 07:11, DONE and MERGED (fc35df7e9): the ten red nightly tests are green on main (run by S600). Colours
+  moved to Palette.gd with the same values; nine scripts split under 500 lines - Fight4LayerData* / Fight4FeetData* are now PAIRS
+  read and written through tools/layerdata_io.py (never edit one half by hand). Kept, his to overturn: she / her in women's bouts
+  (Fight4Kit only); three tests still open the old 3D fight view the player no longer reaches. The crit frames' .import files are
+  not in git: a fresh checkout or an export from a clean worktree needs a headless import first. ops/Tools/check_workflow.py
+  `branch` is BROKEN on this repo (it looks for Godot/tests and an empty base): fix it before the next merge leans on it.
+- RTMIX5: LAUNCHED 07:15, S600 terminal tab c9 (main checkout, node only). Collect docs/RTMIX5_RESULT.md; rerun bars=3 and
+  probe=grid yourself; a fail may name a LIVE CANDIDATE.
 - PROGRESS4: LANDED and collected (522377b6d; see the PROGRESSION line above) -> PROGRESS5 briefed.
 - WALK5: LANDED, FAILED on its critics, not merged (see WALKING above); its before / after film is on the review page.
 - WALK6: LANDED 06:47, FAILED on its critics, not merged (see WALKING above). Tab closed.
@@ -94,8 +100,9 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   the frozen upper-body guard next.
 - CUP598: round 1 done and read (ops/research/cup598/r1/table.md + ratings). Round 2 = after LOCK1A's fix is ported.
 - BRIEFED, NOT LAUNCHED (the three PC seats were full all S600, PC RED beside his game) - in this order as seats free:
-  1. RTMIX5 (ops/research/TASK_RTMIX5.md): node only, main checkout - the judges' margin, the heal, even habits.
-  2. PROGRESS5 (ops/research/TASK_PROGRESS5.md): node only, main checkout.
+  1. PROGRESS5 (ops/research/TASK_PROGRESS5.md): node only, main checkout - AFTER LOCK1A lands (both touch the card fight's
+     rule files in proto/twohands/core).
+  2. CHECKWF1: repair ops/Tools/check_workflow.py `branch` for this repo (tests/, not Godot/tests; a base rev) - the session's own.
   3. DEFENCE6: brief it from ops/research/DEFENCE_SCOPE_S600.md once LOCK1A's numbers are ported.
   5. CARDFACE6: the mock-up is on the board (Q-395); the build (step 4 of the brief) only after his OK.
   6. RESOLVE2 (ops/research/TASK_RESOLVE2.md): one worker on the fight screen at a time (not beside CARDFACE6's web half).
