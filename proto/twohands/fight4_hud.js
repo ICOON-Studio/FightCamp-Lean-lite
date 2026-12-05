@@ -144,3 +144,10 @@ export function lanesHTML(T, X) {
 /* the lead ribbon's hover (owner S600: "the tooltip describes what it is but not how it is earned and what it does"): what the lead DOES first,
    then how it is kept, lost or taken - the live switches of fight4_rules finish(). The .exe twin: Fight4Watch.lead_help(). */
 export const leadTip = (title, mine, nm, kb) => `<b>${title}</b><br>${mine ? 'You attack: you pick the punches, he can only answer.' : `${nm} attacks: he picks the punches, you can only answer.`}<br><b>${mine ? 'Keep it' : 'He keeps it'}:</b> ${mine ? 'land one clean punch.' : 'one clean punch of his lands.'}<br><b>${mine ? 'Lose it' : 'Take it'}:</b> ${mine ? 'every punch stopped, he makes you miss, a heavy punch misses, or you throw nothing' : 'stop every punch, make him miss, land your trade, or he misses a heavy punch'}${kb ? '; a landed Teep hands it over' : ''}.<br>A crit or a knockdown gives the lead to the man who landed it.`;
+
+/* KICKUI1 bug 5 (S600, owner: "Ice and the towel - +0 head, you have 122 of 122"): only the corner picks that give something are
+   offered (the body pick stays while it gives breath); never none. The .exe twin: Fight4Answer corner cards. */
+export const cornerShown = (g, breath) => { const s = ['legs', 'body', 'cut'].filter((p) => g(p) > 0 || (p === 'body' && breath)); return s.length ? s : ['body']; };
+/* KICKUI1 bug 8 (owner: "The range strip stayed CLOSE while the header said FROM MID after a queued step back"): the range tabs show
+   the range the combination is thrown from - after the queued moves, the same range the header says. */
+export function rangeTabs(box, d, moved) { [...box.children].forEach((el, i) => { el.className = Math.min(3, d) === 3 - i ? 'on' : ''; el.dataset.tip = (d >= 4 ? 'Out of reach: nothing lands from here.' : `${d} tile${d > 1 ? 's' : ''} apart.`) + (moved ? ' After your moves.' : ''); }); }

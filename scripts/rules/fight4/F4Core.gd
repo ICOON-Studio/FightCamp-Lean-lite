@@ -6,7 +6,8 @@ extends RefCounted
 
 const D := preload("res://scripts/rules/fight4/F4Data.gd")
 const K := preload("res://scripts/rules/fight4/F4Kick.gd")
-const P := preload("res://scripts/rules/fight4/F4Pure.gd")   # NIGHTRED598: pure card / answer helpers (500-line rule)
+const P := preload("res://scripts/rules/fight4/F4Pure.gd")
+const L := preload("res://scripts/rules/fight4/F4Legal.gd")   # KICKUI1: plan_why = THE legality, "" or the one plain reason (JS planWhy)   # NIGHTRED598: pure card / answer helpers (500-line rule)
 
 
 # ---- the state ----
@@ -369,16 +370,16 @@ static func dist_at(G: Dictionary, j: int) -> int:
 	return d
 
 
-static func _any_rear(c: Array) -> bool:   # GUARD2: guardLead - a rear-hand punch in the combination
-	return P.any_rear(c)
-
-
 static func plan_legal(G: Dictionary, plan: Dictionary) -> bool:
+	return plan_why(G, plan) == ""
+
+
+static func plan_why(G: Dictionary, plan: Dictionary) -> String:
 	var T: Dictionary = G.T
 	var k: int = G.lead
 	var f: Dictionary = G.f[k]
 	if G.phase != "lead":
-		return false
+		return "not your lead"
 	var c: Array = plan.combo
 	var mv: Array = mv_of(plan)
 	var nm: int = 0
@@ -393,19 +394,19 @@ static func plan_legal(G: Dictionary, plan: Dictionary) -> bool:
 		if not (fa and i == fi):
 			uniq[c[i]] = 1
 	if mv.size() != c.size() + 1 or c.size() > T.comboMax + ff or uniq.size() != c.size() - fa:
-		return false
+		return L.count_why(T, mv.size() != c.size() + 1, c.size() > T.comboMax + ff)
 	var g: int = 1 if plan.get("guard", 0) else 0
-	if g and (not T.leadGuard or c.is_empty() or f.broken or f.gm <= 0 or (T.guardP and c.size() > T.guardP) or (T.guardLead and _any_rear(c))):
-		return false
+	if g and (not T.leadGuard or c.is_empty() or f.broken or f.gm <= 0 or (T.guardP and c.size() > T.guardP) or (T.guardLead and P.any_rear(c))):
+		return L.guard_why(T, f, c)
 	if feint and (not T.feint or c.size() < 2 or (T.feintCap and f.get("feintR", 0) >= T.feintCap) or (fi > 0 and not T.feintAny) or fi > c.size() - 2 or fi < 0):   # FEINTANY1: any card but the last
-		return false
+		return L.feint_why(T, f)
 	if T.moves:
 		if nm > T.moves or nm + c.size() - ff + g > T.seqMax:
-			return false
+			return L.moves_why(T, nm)
 	elif nm > (1 if mv[0].size() else 0) or nm > 1:
-		return false
+		return L.moves_why(T, nm)
 	if G.get("kb", 0) and not K.plan_ok(T, f, c, nm, fi if feint and T.kickHeight else -1):
-		return false
+		return L.KICK_END if not K.plan_ok(T, f, c, 0, fi if feint and T.kickHeight else -1) else "hurt legs: one move a lead"
 	var d: int = dist(G)
 	var room: int = G.x[0] if k == 0 else D.RING - 1 - G.x[1]
 	var cost = nm + g * T.guardCost
@@ -414,26 +415,26 @@ static func plan_legal(G: Dictionary, plan: Dictionary) -> bool:
 		for st in mv[i]:
 			if st == "in":
 				if d <= 1 or last == "back":
-					return false
+					return L.step_why(st, room, last)
 				d -= 1
 				room += 1
 			elif st == "back":
 				if room <= 0 or d >= 4 or last == "in":
-					return false
+					return L.step_why(st, room, last)
 				d += 1
 				room -= 1
 			elif st == "circle":
 				if room > 0 or i > 0 or mv[0].size() > 1:
-					return false
+					return L.step_why(st, room, last)
 				room = D.RING - 1 - d
 			else:
-				return false
+				return L.step_why(st, room, last)
 			last = st
 		if i < c.size():
 			if not f.list.has(c[i]) or cd_left(f, c[i]) or not reaches(f, D.CARDS[c[i]], d):
-				return false
+				return L.card_why(f, c[i], cd_left(f, c[i]), d)
 			cost += feint_price(T, c[i]) if i == fi else D.CARDS[c[i]].cost
-	return cost <= f.st
+	return "" if cost <= f.st else "needs %s stamina, you have %s" % [D.num(cost), D.num(maxf(0, f.st))]
 
 
 # ---- the defender's options ----

@@ -20,7 +20,7 @@ const ZONES = [['head', 'HEAD'], ['body', 'BODY'], ['legs', 'LEGS'], ['clinch', 
 export const zoneKey = (c) => (c && c.zone && !c.g ? (ZONES.some(([k]) => k === c.zone) ? c.zone : 'head') : c && (c.at || []).some((a) => a === 'stand' || a === 'clinch') ? 'clinch' : c && c.g ? 'ground' : 'head');
 import { jolt } from './cardface.js';
 const W = 150, GAP = 10, CHIP = 78;
-let lastRow = null, lastCards = null, lit = null;
+let lastRow = null, lastCards = null, lit = null, lastKey, pin = null;   /* KICKUI1 bug 9: pin = the hand's order while one combination is built */
 
 function css() { if (document.getElementById('f4hand-css')) return; const s = document.createElement('style'); s.id = 'f4hand-css';
   s.textContent = '#cards.grp{gap:14px;align-items:flex-end}#cards.grp .ac{flex:0 0 ' + W + 'px;min-width:' + W + 'px;max-width:' + W + 'px}'
@@ -44,24 +44,28 @@ function css() { if (document.getElementById('f4hand-css')) return; const s = do
     + '.f4zhot{cursor:pointer}.f4zhot:hover{outline:2px solid var(--gold,#f5c542);outline-offset:2px}';
   document.head.appendChild(s); }
 
-export function groupHand(row, CARDS) {
-  css(); lastRow = row; lastCards = CARDS;
+export function groupHand(row, CARDS, key = lastKey) {
+  css(); lastRow = row; lastCards = CARDS; lastKey = key;
   row.querySelector('.farchip')?.remove(); row.querySelector('.zallc')?.remove(); row.classList.remove('fan', 'mini');
   for (const zc of [...row.querySelectorAll('.zc')]) { for (const el of [...zc.querySelectorAll('.ac')]) row.insertBefore(el, zc); zc.remove(); }
   const leads = [...row.querySelectorAll('.ac.lead[data-id]')];
   row.classList.toggle('grp', leads.length > 0); if (!leads.length) { jolt(row); return; }
   const Z = new Map(), far = [];
   for (const el of leads) { el.style.display = ''; const id = el.dataset.id, c = CARDS[id] || {}, tip = el.dataset.tip || '';
-    const m = /does not reach from (\w+) - it needs ([^<]+)/.exec(tip);
-    if (m && !el.classList.contains('pick')) { far.push([c.n || id, m[2]]); el.style.display = 'none'; continue; }
+    const m = /does not reach from (\w+) - it needs ([^<]+)/.exec(tip), kept = pin && key != null && pin.key === key && pin.order.includes(id);
+    if (m && !el.classList.contains('pick') && !kept) { far.push([c.n || id, m[2]]); el.style.display = 'none'; continue; }
     const z = zoneKey(c); if (!Z.has(z)) Z.set(z, []); Z.get(z).push(el); }
   const anchor = row.querySelector(':scope > .ac.mv') || null;   /* the zone cards go before Feint / Guard */
   const only = lit && Z.has(lit) ? lit : null;   /* owner S597: "make it so cards are shown by area (headkicks , punches when i click oponent head etc)" */
   if (only) for (const [k, els] of Z) if (k !== only) { for (const el of els) el.style.display = 'none'; Z.delete(k); }
   /* HUDC6 (critic 5 item 6: "the hand changes shape ... one hand layout, always one row"): ONE ROW, every card the same size, the
      cards of a zone side by side with a small zone tag on each (HEAD red, BODY orange ...); too many: they overlap like a held fan */
-  const inRow = [];
-  for (const [k, n] of ZONES) { const els = Z.get(k); if (!els || !els.length) continue;
+  const inRow = [], same = !only && pin && key != null && pin.key === key;
+  /* KICKUI1 bug 9 (owner: "the second click lands on a different card"): while one combination is built (the same key) every card keeps
+     its place - a card a step took out of range stays where it was, greyed with its reason; a card a step brought in comes last */
+  if (same) for (const [, els] of Z) els.sort((a, b) => ((pin.order.indexOf(a.dataset.id) + 1 || 1e3) - (pin.order.indexOf(b.dataset.id) + 1 || 1e3)));
+  const zs = same ? [...ZONES].sort((a, b) => (pin.zones.indexOf(a[0]) + 1 || 1e3) - (pin.zones.indexOf(b[0]) + 1 || 1e3)) : ZONES;
+  for (const [k, n] of zs) { const els = Z.get(k); if (!els || !els.length) continue;
     for (const el of els) { el.dataset.zt = n; el.dataset.zk = k; if (!el.querySelector(':scope > .ztag')) el.insertAdjacentHTML('afterbegin', '<i class="ztag">' + n + '</i>'); row.insertBefore(el, anchor); inRow.push(el); } }
   if (only) { const all = document.createElement('div'); all.className = 'ac zc zallc'; all.dataset.zall = '1'; all.dataset.tip = 'show every card again'; all.innerHTML = '<b>' + only.toUpperCase() + '</b>ALL'; row.insertBefore(all, inRow[0] || anchor); }
   if (far.length) { const chip = document.createElement('div'); chip.className = 'ac farchip';
@@ -71,7 +75,10 @@ export function groupHand(row, CARDS) {
   const room = row.clientWidth;
   const rest = [...row.children].filter((e) => e.classList.contains('ac') && e.style.display !== 'none' && !inRow.includes(e)).reduce((s, e) => s + (e.classList.contains('farchip') || e.classList.contains('zallc') ? CHIP : W) + 14, 0);
   const n = inRow.length, need = n * W + (n - 1) * 14 + rest;
-  if (room > 0 && n > 1 && need > room) { row.classList.add('fan'); row.style.setProperty('--ov', Math.ceil((need - room) / (n - 1) + 2) + 'px'); }
+  if (same && n === pin.n) { if (pin.ov) { row.classList.add('fan'); row.style.setProperty('--ov', pin.ov); } }
+  else if (room > 0 && n > 1 && need > room) { row.classList.add('fan'); row.style.setProperty('--ov', Math.ceil((need - room) / (n - 1) + 2) + 'px'); }
+  if (!only && key != null && !same) pin = { key, order: inRow.map((e) => e.dataset.id), zones: [...new Set(inRow.map((e) => e.dataset.zk))], n, ov: row.classList.contains('fan') ? row.style.getPropertyValue('--ov') : '' };
+  else if (same && n !== pin.n) Object.assign(pin, { order: [...pin.order, ...inRow.map((e) => e.dataset.id).filter((i) => !pin.order.includes(i))], n, ov: row.classList.contains('fan') ? row.style.getPropertyValue('--ov') : '' });
   jolt(row);   /* CARDFACE5: the card just played flashes and shakes */
 }
 

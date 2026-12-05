@@ -98,16 +98,16 @@
    "eta": "2-3 hours",
    "note": "LAUNCHED S600 13:49, terminal tab c24 (Opus 5.5, auto), read after launch: working. JS probe only, nothing ON. Collect docs/KICKBAL1_RESULT.md in the worktree: read the fixed-plan search and the bars on both bot levels, its two critics, then the port list becomes the next task."
   },
-  "KICKUI1": {
+  "RESOLVE3C": {
    "agent": "claude-console",
-   "title": "Kickboxing page: your nine screen bugs (one combination rule and message, at the click)",
+   "title": "A fresh critic on the beat screen after round 3 (clarity + depth, the list to 10, a drawn 10/10)",
    "status": "running",
-   "started": "2026-12-05T13:55+02:00",
-   "branch": "kickui1",
+   "started": "2026-12-05T15:26+02:00",
+   "branch": "resolve3c",
    "worktree": "E:/FightCamp/wt/kickfight3",
-   "brief": "ops/research/TASK_KICKUI1.md",
-   "eta": "2-3 hours",
-   "note": "LAUNCHED S600 13:55, terminal tab c25 (Opus 5.5, auto), read after launch: working. The ONLY worker on the fight screen; its version line is 0.600.12. Collect docs/KICKUI1_RESULT.md in the worktree: open its stills in both homes, gate (check_workflow branch origin/kickui1 KICKUI1), merge by diff, re-dump narrate.json + resolve_why.json if the rules fixtures moved."
+   "brief": "ops/research/TASK_RESOLVE3C.md",
+   "eta": "1 hour",
+   "note": "LAUNCHED S601 15:26, this session's terminal tab c1 (Opus 5.5, auto), read after launch: reading the stills. A critic: changes no game file. Collect its review + drawn 10/10 (bar 7), not merged by the worker."
   }
  },
  "codex_budget": {

@@ -25,6 +25,10 @@ export const HUDC6_CSS = `
 #coming .ttl small{font-size:20px!important;color:#fff!important;font-weight:400!important}#stage #q{font-size:20px!important;color:#fff!important}
 #stage .bt .lc h4{font-size:18px!important;line-height:24px!important}#stage .bt .lc .st,#stage .bt .lc .st u{font-size:26px!important;line-height:30px!important}
 #narr.na .nay small.pc{display:none!important}#narr.na:hover .nay small.pc{display:block!important;width:auto!important;font-size:22px!important}
+/* KICKUI1 bug 6 (owner: "Card text is cut ... Size cards to their text"): the answer cards are 200 px (the row has the room), their lines and
+   the slot lines take two rows, the title's small text is 16 px */
+#cards .ac[data-ans],#cards .ac.haspk{flex:0 0 200px!important;min-width:200px!important;max-width:200px!important}#cards .ac .sm,#cards .ac.haspk .sm{white-space:normal!important;text-overflow:clip!important;max-height:32px!important}
+#cards .ac .pk{gap:3px!important;margin:5px 4px 0!important}#cards .ac .pk button.b{white-space:nowrap;font-size:11px!important;padding:2px 4px!important}#coming .ttl small{font-size:16px!important}#coming .ttl small.w{font-size:15px!important;letter-spacing:0!important}
 #leadell{position:absolute!important;z-index:0!important;border-radius:50%!important;box-sizing:border-box!important;pointer-events:none!important;display:none!important}
 `;
 /* the rules' why (F4Finish / core finish(), said of the man who takes the lead) with the men named - the .exe's Fight4Bottom.verdict */

@@ -69,12 +69,6 @@ static func tip(G: Dictionary, d: int) -> String:
 	return "# His kick - %s\nYOU SEE|the hip turn: %s, not which kick\nIT CAN BE|%s\nTHE NUMBERS|the average of those\n%s" % [m.word, m.word, ", ".join(names) if names.size() else "nothing reaches", rows(G)]
 
 
-## his kicks by the range he threw them from (G.hab[1].kk), the read the panel offers
-static func habits(G: Dictionary, d: int) -> String:
-	var kk: Dictionary = G.hab[1].get("kk", {}).get(str(d), {})
-	var lo: int = int(kk.get("lowk", 0))
-	var hi: int = int(kk.get("bodyk", 0)) + int(kk.get("headk", 0)) + int(kk.get("teep", 0))
-	return "HIS KICKS FROM %s: LOW %d - HIGH %d (Head %d, Body %d, Teep %d)" % [str(D.RANGE_N[mini(4, d)]).to_upper(), lo, hi, int(kk.get("headk", 0)), int(kk.get("bodyk", 0)), int(kk.get("teep", 0))]
 
 
 ## what each answer does to each height (KICKFIGHT2 item 7), the numbers from the rules

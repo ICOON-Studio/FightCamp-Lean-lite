@@ -41,7 +41,7 @@ func coming(left: Control, title: String, small: String, col: Color) -> void:
 		var id: String = cur.combo[i]
 		var node: Control
 		if i == 0 and AK.hidden(G):   # KICKFIGHT2 (critic A 1): never the kick's name or its true odds - its height and the average
-			node = Kit.slot({"art": "", "n": 1, "name": "KICK - " + AK.mask(G).word, "sub": AK.sub(G, C.dist_at(G, 0)), "col": Kit.HIM, "tip": AK.tip(G, C.dist_at(G, 0))}, sz)
+			node = Kit.slot({"art": "", "n": 1, "name": ("High kick" if AK.mask(G).word == "HIGH" else ("Low kick" if AK.mask(G).word == "LOW" else "A kick")), "sub": AK.sub(G, C.dist_at(G, 0)), "col": Kit.HIM, "tip": AK.tip(G, C.dist_at(G, 0))}, sz)
 		elif i < shown:
 			var od: Dictionary = C.odds(G, 1, id, {})
 			var c: Dictionary = D.CARDS[id]
@@ -60,9 +60,6 @@ func coming(left: Control, title: String, small: String, col: Color) -> void:
 			feet.append("steps %s after punch %d" % ["in" if x == "in" else "back", g])
 	if feet.size():
 		Kit.put(left, "HIS FEET: " + ", ".join(feet), 14, Kit.GRN, Rect2(12, y, 440, 22))
-		y += 26
-	if AK.hidden(G):   # KICKFIGHT2: his kick habits from this range - the read
-		Kit.put(left, AK.habits(G, C.dist_at(G, 0)), 14, Kit.GOLD, Rect2(12, y, 440, 22))
 		y += 26
 	if cur.get("guard", 0):
 		Kit.put(left, "GUARD UP: your Trade is stopped %d%%" % maxi(5, int(C.block_p(G.T, G.f[1])) - int(G.T.coverPen)), 14, Kit.GRN, Rect2(12, y, 440, 22))
@@ -139,12 +136,13 @@ func draw_answer(left: Control, hand: Control) -> void:
 			tr.append(a)
 	tr = D.stable_sort(tr, func(x, y): return C.dmg_of(f, D.CARDS[y.id]) * D.CARDS[y.id].hit - C.dmg_of(f, D.CARDS[x.id]) * D.CARDS[x.id].hit).slice(0, 2)
 	var subs: Array = []
-	for a in tr:
-		var x: Dictionary = C.odds(G, 0, a.id, {})
-		subs.append(["%s %s%%" % [str(SHORT.get(D.CARDS[a.id].n, D.CARDS[a.id].n)), D.num(x.hit)], a == tr[0],
-			Hand.parts_tip(x, "Your %s - trade" % D.CARDS[a.id].n) + "\nCOSTS|%s stamina" % D.num(a.cost), scr.answer_done.bind(a)])
-	cards.append({"art": tr[0].id if tr.size() else "cross", "name": "Trade", "kind": "BET YOUR CHIN", "kind_col": Kit.RED, "big": "%s%%" % D.num(od1.hit), "big_col": Kit.RED,
-		"small": "his %s lands on you" % first.n, "off": tr.is_empty(), "subs": subs,
+	for a in tr:   # KICKUI1 bug 4: ONE number - the chance your trade lands, after his guard, as the result line reports it
+		var ld: Array = t_land(G, a.id)
+		var x: Dictionary = ld[1]
+		subs.append(["%s %s%%" % [str(SHORT.get(D.CARDS[a.id].n, D.CARDS[a.id].n)), D.num(ld[0])], a == tr[0],
+			Hand.parts_tip(x, "Your %s - trade" % D.CARDS[a.id].n) + ("\nHIS GUARD|stops %s%% - it lands %s%%|red" % [D.num(x.stop), D.num(ld[0])] if cur.get("guard", 0) else "") + "\nCOSTS|%s stamina" % D.num(a.cost), scr.answer_done.bind(a)])
+	cards.append({"art": tr[0].id if tr.size() else "cross", "name": "Trade", "kind": "BET YOUR CHIN", "kind_col": Kit.RED, "big": "%s%%" % D.num(t_land(G, tr[0].id)[0] if tr.size() else od1.hit), "big_col": Kit.RED,
+		"small": ("your %s lands%s" % [D.CARDS[tr[0].id].n, " through his guard" if cur.get("guard", 0) else ""]) if tr.size() else "his %s lands on you" % first.n, "off": tr.is_empty(), "subs": subs,
 		"line": ("nothing of yours reaches" if d > 2 else "no stamina") if tr.is_empty() else "+ land yours: he stops", "line_col": Kit.RED if tr.is_empty() else Kit.GRN,
 		"cb": scr.answer_done.bind(tr[0] if tr.size() else {}),
 		"tip": "# Trade\nHIS %s LANDS|%s%%|red\nLAND YOURS|his combination stops\nHIS PUNCHES|come undefended\n  his crit|+%s" % [first.n.to_upper(), D.num(od1.hit), D.num(T.cTrade)]})
@@ -243,6 +241,8 @@ func draw_corner(left: Control, hand: Control) -> void:
 			["body", "BODY", "Rub the ribs", "body", Kit.ME, ("body, +%s stamina an exchange next round" % D.num(T.cornerBreath)) if T.cornerBreath else "body %s of %s" % [D.num(f.body), D.num(f.bodyMax)]],
 			["cut", "HEAD", "Ice and towel", "head", Kit.GOLD, "head %s of %s" % [D.num(f.head), D.num(f.headMax)]]]:
 		var g = K.corner_gives(T, f, p[0])
+		if not corner_offered(T, f, p[0]):   # KICKUI1 bug 5 (owner: "Ice and the towel - +0 head"): a pick that gives nothing is not offered
+			continue
 		var none: bool = float(g) <= 0.0   # HUDC3 (critic 2 item 9): a "+0" choice is greyed and says why
 		cards.append({"art": "takeit", "name": p[2], "kind": p[1], "kind_col": p[4], "big": "+%s" % D.num(g),   # HUDC5: "+0 STA..." cut "big_col": Kit.OFF_INK if none else p[4], "small": "you are full - nothing to gain" if none else p[5],
 			"line": "", "off": none, "cb": scr.corner_done.bind(p[0]), "tip": ("# %s\nNOTHING TO GAIN|you are full|dim\nNOW|%s" % [p[2], p[5]]) if none else ("# %s\nGIVES|+%s %s|grn\nNOW|%s" % [p[2], D.num(g), p[3], p[5]])})
@@ -287,3 +287,21 @@ func _landed(list: Array) -> String:
 	for id in order:
 		t.append("%s%s%s" % [D.CARDS[id].n, (" x%d" % c[id][0]) if c[id][0] > 1 else "", (" (crit)" if c[id][1] == 1 else " (%d crit)" % c[id][1]) if c[id][1] else ""])
 	return ", ".join(t) if t.size() else "nothing clean"
+
+
+## KICKUI1 bug 4: [the chance your trade lands after his guard (his lead Guard: odds with cover), the odds]
+static func t_land(G: Dictionary, id: String) -> Array:
+	var cur: Dictionary = G.cur
+	var x: Dictionary = C.odds(G, 0, id, {"def": {"t": "cover", "lead": 1}} if cur.get("guard", 0) else {})
+	return [roundi(float(x.hit) * (100.0 - float(x.get("stop", 0))) / 100.0), x]
+
+
+## KICKUI1 bug 5: a corner pick is offered when it gives something (the body pick while it gives breath); never none (fight4_hud.js cornerShown)
+static func corner_offered(T: Dictionary, f: Dictionary, p: String) -> bool:
+	var any := false
+	for q in ["legs", "body", "cut"]:
+		if float(K.corner_gives(T, f, q)) > 0.0 or (q == "body" and T.cornerBreath):
+			any = true
+	if not any:
+		return p == "body"
+	return float(K.corner_gives(T, f, p)) > 0.0 or (p == "body" and bool(T.cornerBreath))

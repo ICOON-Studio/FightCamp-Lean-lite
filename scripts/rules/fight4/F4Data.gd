@@ -49,7 +49,7 @@ const TUNE := {
 	"tiredDef": 5, "blockKeep": 0, "tradeLead": 0,   # FIGHT4FIX1 (S597): tired block / slip -N, a block alone keeps the lead with the leader, a harder trade takes it
 	# KICKFIGHT1 (S597): the kickboxing deck (only read in a kickboxing bout, G.kb) - fight4_rules.mjs TUNE has the meaning of each
 	"kbKick": 6, "bxKick": 3, "kickSk": 4, "lp": 6, "legHit": 10, "legStep": 15, "stepFloor": 30, "legSlowLead": 1, "legCount": 2, "checkBack": 3, "checkCounts": 1,
-	"check0": 48, "checkD": 5, "kickOpen": 6, "inAns": 1, "jamCounter": 1, "noKickSlipCounter": 1, "noKickAfterKick": 1, "teepNoLead": 1, "bodyKickHigh": 0, "rollKick": 10,
+	"check0": 48, "checkD": 5, "kickOpen": 0, "inAns": 1, "jamCounter": 1, "noKickSlipCounter": 1, "noKickAfterKick": 1, "teepNoLead": 1, "bodyKickHigh": 0, "rollKick": 10,
 	"kickHide": 1, "cornerLegs": 5,
 	# KICKFIGHT2 (S597): the height read, the knee as a kick, the step in priced, the teep's lead, hurt legs cost heavy punches (fight4_rules.mjs TUNE says each)
 	"kickHeight": 1, "kneeKick": 1, "kneeCrit": 10, "kneeDmg": 2, "inPrice": 1, "jamCounterW": 1, "teepLead": 1, "legPunchHit": 5, "legPunchDmg": 1, "kickBlock": 10, "kickIn": 1,

@@ -29,6 +29,8 @@ const HEAD_H := 22.0
 
 static var lit := ""                 # the column shown alone ("" = all)
 static var redraw: Callable = Callable()
+static var key := ""                 # KICKUI1 bug 9: the build this hand belongs to (round.exchange); Fight4Hand sets it
+static var pin := {}                 # {key, order: [ids], zones: [zone keys], n, step} - the hand's places while one combination is built
 
 
 ## the column a card goes in: its target (head / body / legs); a grappling card (no target): CLINCH when it starts standing or in
@@ -78,10 +80,11 @@ static func lay(h: Control, cards: Array) -> void:
 	var groups := {}
 	var far: Array = []
 	var fixed: Array = []
+	var same: bool = lit == "" and key != "" and str(pin.get("key", "")) == key   # KICKUI1 bug 9 (owner: "the second click lands on a different card")
 	for o in cards:
 		if not o.has("zone"):
 			fixed.append(o)
-		elif o.get("far", false) and str(o.get("used", "")) == "":
+		elif o.get("far", false) and str(o.get("used", "")) == "" and not (same and (pin.order as Array).has(str(o.get("id", "")))):
 			far.append(o)
 		else:
 			if not groups.has(o.zone):
@@ -90,7 +93,14 @@ static func lay(h: Control, cards: Array) -> void:
 	if lit != "" and not groups.has(lit):
 		lit = ""
 	var row: Array = []   # [card, zone, first of its zone, zone size]
-	for z in ZONES:
+	var zs: Array = ZONES.duplicate()
+	if same:   # the places of the build's first draw: its zone order, its card order; a card a step brought in comes last
+		var zk = func(z): return (pin.zones as Array).find(z[0]) if (pin.zones as Array).has(z[0]) else 99
+		zs.sort_custom(func(a, b): return zk.call(a) < zk.call(b))
+		for g in groups:
+			var ok = func(o): return (pin.order as Array).find(str(o.get("id", ""))) if (pin.order as Array).has(str(o.get("id", ""))) else 999
+			(groups[g] as Array).sort_custom(func(a, b): return ok.call(a) < ok.call(b))
+	for z in zs:
 		if groups.has(z[0]) and (lit == "" or lit == z[0]):
 			var list: Array = groups[z[0]]
 			for i in list.size():
@@ -103,6 +113,25 @@ static func lay(h: Control, cards: Array) -> void:
 	if n > 1 and n * W + (n - 1) * GAP > room:
 		mode = "fan"
 		step = floorf((room - W) / float(n - 1))
+	if same and int(pin.get("n", -1)) == n:
+		step = float(pin.step)
+		mode = str(pin.mode)
+	elif lit == "" and key != "":
+		var ids: Array = []
+		var zl: Array = []
+		for r in row:
+			ids.append(str(r[0].get("id", "")))
+			if not zl.has(r[1][0]):
+				zl.append(r[1][0])
+		if same:
+			for i in ids:
+				if not (pin.order as Array).has(i):
+					(pin.order as Array).append(i)
+			pin.n = n
+			pin.step = step
+			pin.mode = mode
+		else:
+			pin = {"key": key, "order": ids, "zones": zl, "n": n, "step": step, "mode": mode}
 	h.set_meta("hand_mode", mode)
 	var y0 := TOP + HEAD_H + 4.0
 	var x := 0.0

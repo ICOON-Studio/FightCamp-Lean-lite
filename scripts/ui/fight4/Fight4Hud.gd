@@ -406,6 +406,8 @@ func _range(d: int) -> void:
 	p.position = Vector2(30, 732)
 	p.size = Vector2(384, 38)
 	p.mouse_filter = Control.MOUSE_FILTER_PASS
+	p.name = "RangeTabs"
+	p.set_meta("range_d", d)   # KICKUI1 bug 8: the test reads the range the tabs show
 	range_box.add_child(p)
 	Kit.help(p, "# Range - out of reach\nNOTHING|lands from here" if d >= 4 else "# Range - %s\nAPART|%d tile%s" % [D.RANGE_N[d], d, "s" if d > 1 else ""], "up")
 	for i in 3:

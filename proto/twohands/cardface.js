@@ -154,9 +154,9 @@ const SHORT = [
   [/^the exchange ends here/, 'ends the exchange'], [/^- each block wears your guard \((\d+)\)/, '- wears guard ($1)'], [/^- if it fails you have no defence/, '- fail: no defence'],
   [/^\+ land it and he stops/, '+ land: he stops'], [/^\+ no defence for him/, "+ he can't defend"], [/^shows the first punch/, 'shows 1st punch'],
   [/^with (\d+) punches at most/, '$1 punches at most'], [/^your guard is broken/, 'guard broken'], [/^costs (\d+)$/, '$1 stamina'],
-  [/^- not his counter/, '- not his counter'], [/^a kick ends the combination/, 'kick ends it'], [/^one kick a combination/, 'one kick only']];
+  [/^- not his counter/, '- not his counter'], [/^IN (\d+)%: jams any kick.*/, 'IN $1%: jams the kick']];
 export function shortLine(s) { let t = String(s || '').replace(/<[^>]+>/g, '').trim(); for (const [re, to] of SHORT) if (re.test(t)) { t = t.replace(re, to); break; }
-  if (t.length <= LINE_MAX) return t; const cut = t.slice(0, LINE_MAX + 1), j = cut.lastIndexOf(' '); return (j > 8 ? cut.slice(0, j) : t.slice(0, LINE_MAX)).trim(); }
+  const M = 2 * LINE_MAX; if (t.length <= M) return t; const cut = t.slice(0, M + 1), j = cut.lastIndexOf(' '); return (j > 8 ? cut.slice(0, j) : t.slice(0, M)).trim(); }   /* KICKUI1 bug 6: two lines of 18 - a sentence is never chopped at one line ("IN 67%: jams any") */
 
 /* the legend strip over the hand (the first three fights; then the hover of a notch or the seat says it) */
 export const LEGEND_FIGHTS = 3;
@@ -213,7 +213,7 @@ export const CF_CSS = String.raw`
   /* 3. DAMAGE RED, CRIT GOLD, x crit damage red */
   Y + ' .nb .d b{color:#ff5a4f}', Y + ' .nb .c b{color:#ffc83a}', Y + ' .nb .x b{color:#ff5a4f}', Y + ' .nb .x i{color:#ff9d93}', Y + ' .nb .c b.up{color:#ffc83a}', Y + ' .nb .c b.up::after{content:"\\25B2";font-size:9px;margin-left:1px;color:#5fe08e}',
   /* 5. the one short line: full width at the foot, under the seat, never cut (18 characters fit at 14 px) */
-  X + ' .fx1{margin:3px 8px 0 8px;text-align:left;font-size:14px;line-height:16px;height:16px;white-space:nowrap;overflow:visible;max-height:none;-webkit-line-clamp:unset}',
+  X + ' .fx1{margin:3px 8px 0 8px;text-align:left;font-size:14px;line-height:16px;min-height:16px;height:auto;white-space:normal;overflow:visible;max-height:32px;-webkit-line-clamp:unset}',   /* KICKUI1 bug 6: the line may take two rows */
   X + ' .sm{margin:0 44px 2px 9px;text-align:left;font-size:13px;line-height:1.1}', X + ' .pk{margin:4px 6px 0}',
   X + ':not(:has(.fx1)) .nb,' + X + ':not(:has(.fx1)) .sm{margin-bottom:19px}',
   /* 2. THE IMPACT MARK in the painting: crisp white strike lines on the spot the punch lands (no blur, no blend, no pulse) */

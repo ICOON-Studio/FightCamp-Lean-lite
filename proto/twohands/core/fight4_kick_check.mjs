@@ -1,5 +1,5 @@
 // KICKFIGHT1 (S597): the kickboxing deck's checks. node proto/twohands/core/fight4_kick_check.mjs -> KICK_CHECK ok=N bad=0
-import { newGame, setLead, setAnswer, react, setCorner, cornerAuto, answers, planLegal, odds, rngOf, dist, CARDS, KICKS, TUNE, hurtLegs, checkP } from './fight4_rules.mjs';
+import { planWhy, KICK_END, newGame, setLead, setAnswer, react, setCorner, cornerAuto, answers, planLegal, odds, rngOf, dist, CARDS, KICKS, TUNE, hurtLegs, checkP } from './fight4_rules.mjs';
 import { randomBot, oddsBot } from './fight4_bots.mjs';
 let ok = 0, bad = 0; const t = (name, v) => { if (v) ok++; else { bad++; console.log('FAIL ' + name); } };
 const at = (d, deck = 'kickboxing', a = 'silk', b = 'iron') => { const G = newGame(a, b, 5, deck); G.lead = 0; G.x = [3, 3 + d]; return G; };
@@ -22,7 +22,8 @@ for (const id of KICKS) for (const d of [1, 2, 3, 4]) { const G = at(d), reach =
 { const G = at(2); t('the check chance is the kicking skill: kickboxer 78, a boxer 63', checkP(G.f[1]) === TUNE.check0 + TUNE.checkD * TUNE.kbKick && checkP(newGame('silk', 'iron', 1, ['boxing', 'kickboxing']).f[0]) === TUNE.check0 + TUNE.checkD * TUNE.bxKick); }
 // 4. the combination rules
 t('a kick ends the combination (body kick, then a jab: illegal)', !planLegal(at(2), { step: 'none', combo: ['bodyk', 'jab'] }));
-t('a Low Kick may open one (kicking 6+): low kick, cross', planLegal(at(2), { step: 'none', combo: ['lowk', 'cross'] }));
+{ const ko = TUNE.kickOpen; t('KICKUI1 kickOpen 0: a kick ends the combination - low kick, cross is refused with the one wording', !planLegal(at(2), { step: 'none', combo: ['lowk', 'cross'] }) && planWhy(at(2), { step: 'none', combo: ['lowk', 'cross'] }) === KICK_END);
+  TUNE.kickOpen = 6; t('kickOpen 6 (the switch): a Low Kick may open one (kicking 6+): low kick, cross', planLegal(at(2), { step: 'none', combo: ['lowk', 'cross'] })); TUNE.kickOpen = ko; }
 t('one kick a combination', !planLegal(at(2), { step: 'none', combo: ['lowk', 'bodyk'] }));
 t('a jab then a body kick is legal', planLegal(at(2), { step: 'none', combo: ['jab', 'bodyk'] }));
 // 5. the legs: hurt legs slow him

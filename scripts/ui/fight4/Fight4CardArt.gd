@@ -356,7 +356,10 @@ static func card(o: Dictionary, sz: Vector2) -> Button:
 		# its own label: Kit.put's 14 px floor + outline asks 23 px, and the line's row is 19 (it must end on the card's edge)
 		var ll := Seat.tag(b, ln, Vector2(9, h - 20), 13, lc)
 		ll.add_theme_font_override("font", Kit.font_of("semi"))
+		if ln.length() > Seat.LINE_MAX:   # KICKUI1 bug 6: a longer line takes a second row, never cut
+			ll.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		ll.size = Vector2(w - 14, 0)
+		ll.size.y = ll.get_combined_minimum_size().y
 		ll.position.y = h - 1.0 - ll.size.y   # its box (outline included) ends on the card's edge; the words sit centred in it
 		ll.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		ll.name = "Line"

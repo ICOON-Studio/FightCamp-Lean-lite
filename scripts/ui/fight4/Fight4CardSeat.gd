@@ -70,7 +70,7 @@ const SHORT := [["^COMBO \\+(\\d+) behind the .*", "combo crit +$1"], ["^\\+ nex
 	["^with (\\d+) punches at most", "$1 punches at most"], ["^your guard is broken", "guard broken"], ["^costs (\\d+)$", "$1 stamina"],
 	["^COMBO: crit \\+(\\d+)", "combo crit +$1"], ["^click: put it in as the FAKE", "click: the FAKE"], ["^click a punch to fake it", "click a punch"],
 	["^then click the punch to fake", "then pick a punch"], ["^on slot (\\d+) - click to take it off", "on slot $1"], ["^in slot (\\d+) - click to take it out", "in slot $1"],
-	["^Guard up: lead hand only.*", "lead hand only"], ["^a kick ends the combination", "kick ends it"], ["^one kick a combination", "one kick only"]]
+	["^Guard up: lead hand only.*", "lead hand only"], ["^IN (\\d+)%: jams any kick.*", "IN $1%: jams the kick"]]
 
 static var _counted := false
 static var _short_re: Array = []
@@ -294,11 +294,12 @@ static func short_line(s: String) -> String:
 		if re.search(t) != null:
 			t = re.sub(t, str(p[1]))
 			break
-	if t.length() <= LINE_MAX:
+	var m := 2 * LINE_MAX   # KICKUI1 bug 6: two rows of 18 - a sentence is never chopped at one row ("IN 67%: jams any")
+	if t.length() <= m:
 		return t
-	var cut := t.substr(0, LINE_MAX + 1)
+	var cut := t.substr(0, m + 1)
 	var j := cut.rfind(" ")
-	return (cut.substr(0, j) if j > 8 else t.substr(0, LINE_MAX)).strip_edges()
+	return (cut.substr(0, j) if j > 8 else t.substr(0, m)).strip_edges()
 
 
 ## true while the legend shows (the first LEGEND_FIGHTS fights this player opened; counted once per game run)

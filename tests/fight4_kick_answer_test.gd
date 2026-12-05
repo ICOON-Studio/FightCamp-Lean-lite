@@ -48,14 +48,32 @@ func _initialize() -> void:
 		return _done(0, 0, 0)
 	scr.beat_s = 0.0
 	scr.sound.enabled = false
-	scr.seed_override = 5151
-	scr.choose_level(1)
-	scr.start_bout()
+	var checks := 0
+	var swaps := 0
+	var stepin := 0
+	var t0 := Time.get_ticks_msec()
+	var bout := 0
+	while (checks == 0 or swaps == 0) and bout < 6:   # KICKUI1 (S600): a kick ends the combination (kickOpen 0) - a lone kick lead is rarer; up to 6 bouts, until a hidden kick is answered AND swapped
+		scr.seed_override = 5151 + bout
+		bout += 1
+		scr.choose_level(1)
+		scr.start_bout()
+		var n: Array = await _play(scr, t0)
+		checks += int(n[0])
+		swaps += int(n[1])
+		stepin += int(n[2])
+	if checks == 0:
+		_fail("no hidden kick was answered")
+	scr.queue_free()
+	await process_frame
+	_done(checks, swaps, stepin)
+
+
+func _play(scr: Node, t0: int) -> Array:
 	var checks := 0
 	var swaps := 0
 	var stepin := 0
 	var steps := 0
-	var t0 := Time.get_ticks_msec()
 	while scr.state != "end" and checks < 8 and steps < 4000 and Time.get_ticks_msec() - t0 < 600000:
 		if scr.state != "think":
 			steps += 1
@@ -83,8 +101,9 @@ func _initialize() -> void:
 					_texts(scr, base)
 					var real: String = G.cur.combo[0]
 					var joined: String = "\n".join(base)
-					if not joined.contains("KICK - " + AK.mask(G).word):
-						_fail("the face-down card does not say KICK - %s" % AK.mask(G).word)
+					var kw: String = ("High kick" if AK.mask(G).word == "HIGH" else ("Low kick" if AK.mask(G).word == "LOW" else "A kick"))   # KICKUI1: "KICK - HI..." was cut
+					if not joined.contains(kw):
+						_fail("the face-down card does not say %s" % kw)
 					if C.answers(G).any(func(a): return a.t == "in") and not joined.contains("Step in"):
 						_fail("the rules offer Step in, the screen has no Step in card")
 					elif joined.contains("Step in"):
@@ -116,11 +135,7 @@ func _initialize() -> void:
 				scr.corner_done("legs")
 			"continue":
 				scr.go_on()
-	if checks == 0:
-		_fail("no hidden kick was answered")
-	scr.queue_free()
-	await process_frame
-	_done(checks, swaps, stepin)
+	return [checks, swaps, stepin]
 
 
 func _done(checks: int, swaps: int, stepin: int) -> void:

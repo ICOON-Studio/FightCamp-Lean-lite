@@ -116,7 +116,7 @@ export const TUNE = {
      Step in (inAns) under a kick: a kick inside its range is JAMMED (no damage, his counter); a Teep pushes from Mid only and keeps no lead; Body Kick +bodyKickHigh against Block high; Roll stops a Head Kick (+rollKick);
      kickHide 1 = the defender sees only KICK; cornerLegs = the corner's legs pick also gives the legs bar back. */
   kbKick: 6, bxKick: 3, kickSk: 4, lp: 6, legHit: 10, legStep: 15, stepFloor: 30, legSlowLead: 1, legCount: 2, checkBack: 3, checkCounts: 1, check0: 48, checkD: 5,
-  kickOpen: 6, inAns: 1, jamCounter: 1, noKickSlipCounter: 1, noKickAfterKick: 1, teepNoLead: 1, bodyKickHigh: 0, rollKick: 10, kickHide: 1, cornerLegs: 5,
+  kickOpen: 0, inAns: 1, jamCounter: 1, noKickSlipCounter: 1, noKickAfterKick: 1, teepNoLead: 1, bodyKickHigh: 0, rollKick: 10, kickHide: 1, cornerLegs: 5,
   /* KICKFIGHT2 (S597, critics A + B of KICKFIGHT1): kickHeight 1 = the defender sees the kick's HEIGHT from the hip turn - LOW (Low Kick) or HIGH (Body Kick, Head Kick, Teep); Block low checks LOW,
      Block high blocks every HIGH kick (bodyKickHigh 10 -> 0: the high guard now covers the body kick), a Roll ducks the Head Kick; a feint may show a kick of the wrong height (the faked card does not count as his kick).
      kneeKick 1 = the Knee is of the kick family (ends the combination, one a combination, never opens one); kneeCrit / kneeDmg = its plum: only when he is on the ropes or caught trying to clinch.
@@ -217,19 +217,28 @@ const dOf = (st) => (st === 'in' ? -1 : st === 'back' ? 1 : 0);
 export const mvOf = (plan) => (plan.mv ? plan.mv.map((x) => [...x]) : [plan.step && plan.step !== 'none' ? [plan.step] : [], ...plan.combo.map(() => [])]);   /* the moves before each punch, and after the last */
 // the range a punch of the combination will be thrown from: where they stand now and the steps still to come before it
 export const distAt = (G, j) => { const cur = G.cur; let d = dist(G); if (cur && cur.mv) for (let g = cur.mvDone; g <= j && g < cur.mv.length; g++) for (const st of cur.mv[g]) d = clamp(d + dOf(st), 1, 4); return d; };
-export function planLegal(G, plan) { const k = G.lead, f = G.f[k]; if (G.phase !== 'lead') return false; const c = plan.combo, mv = mvOf(plan), nm = mv.reduce((t, x) => t + x.length, 0);
-  const fa = plan.feint && TUNE.feintAgain ? 1 : 0, fi = fiOf(plan), ff = plan.feint && TUNE.feintFree ? 1 : 0; if (mv.length !== c.length + 1 || c.length > TUNE.comboMax + ff || new Set(fa ? c.filter((_, j) => j !== fi) : c).size !== c.length - fa) return false;   /* feintAgain: the feinted card may come again */
-  const g = plan.guard ? 1 : 0; if (g && (!TUNE.leadGuard || !c.length || f.broken || f.gm <= 0 || (TUNE.guardP && c.length > TUNE.guardP) || (TUNE.guardLead && c.some((id) => CARDS[id].hand === 'rear')))) return false;   /* GUARD2: guardLead 1 = with the Guard up only lead-hand punches (the rear hand stays home) */
-  if (plan.feint && (!TUNE.feint || c.length < 2 || (TUNE.feintCap && (f.feintR || 0) >= TUNE.feintCap) || (fi > 0 && !TUNE.feintAny) || fi > c.length - 2 || fi < 0 || fi !== Math.floor(fi))) return false;   /* FEINTANY1: any card but the last */
-  if (TUNE.moves ? nm > TUNE.moves || nm + c.length - ff + g > TUNE.seqMax : nm > (mv[0].length ? 1 : 0) || nm > 1) return false;
+/* KICKUI1 (S600, owner: "One combination rule, one message, enforced at the click"): planWhy is THE legality - '' when the plan is legal,
+   else the one plain reason the page shows in red. planLegal (the rules, the bots) is planWhy === ''. The page asks it at every click
+   (the card added to the plan) and again at THROW. KICK_END is the one wording of the kick rule, in both homes. */
+export const KICK_END = 'A kick ends the combination';   /* the Knee counts as a kick here (kneeKick) - its card says so */
+export const guardWhy = (f, c) => (!TUNE.leadGuard ? 'no Guard card' : !c.length ? 'the Guard needs a punch' : f.broken || f.gm <= 0 ? 'your guard is broken' : TUNE.guardP && c.length > TUNE.guardP ? `the Guard goes with ${TUNE.guardP} punches at most` : 'Guard up: lead hand only');
+export const feintWhy = (f, c, fi) => (!TUNE.feint ? 'no feint' : TUNE.feintCap && (f.feintR || 0) >= TUNE.feintCap ? 'one feint a round: used' : 'the fake needs a real punch after it');
+export const stepWhy = (st, d, room, last, i) => (st === 'circle' ? 'circle out only first, off the ropes' : (st === 'in' && last === 'back') || (st === 'back' && last === 'in') ? 'undoes your last step' : st === 'in' ? 'already at Close' : st === 'back' ? (room <= 0 ? 'the ropes are behind you' : 'already out of reach') : 'not a move');
+export function planLegal(G, plan) { return planWhy(G, plan) === ''; }
+export function planWhy(G, plan) { const k = G.lead, f = G.f[k]; if (G.phase !== 'lead') return 'not your lead'; const c = plan.combo, mv = mvOf(plan), nm = mv.reduce((t, x) => t + x.length, 0);
+  const fa = plan.feint && TUNE.feintAgain ? 1 : 0, fi = fiOf(plan), ff = plan.feint && TUNE.feintFree ? 1 : 0; if (mv.length !== c.length + 1) return 'not a legal combination'; if (c.length > TUNE.comboMax + ff) return `${TUNE.comboMax} punches at most`; if (new Set(fa ? c.filter((_, j) => j !== fi) : c).size !== c.length - fa) return 'each card once a combination';   /* feintAgain: the feinted card may come again */
+  const g = plan.guard ? 1 : 0; if (g && (!TUNE.leadGuard || !c.length || f.broken || f.gm <= 0 || (TUNE.guardP && c.length > TUNE.guardP) || (TUNE.guardLead && c.some((id) => CARDS[id].hand === 'rear')))) return guardWhy(f, c);   /* GUARD2: guardLead 1 = with the Guard up only lead-hand punches (the rear hand stays home) */
+  if (plan.feint && (!TUNE.feint || c.length < 2 || (TUNE.feintCap && (f.feintR || 0) >= TUNE.feintCap) || (fi > 0 && !TUNE.feintAny) || fi > c.length - 2 || fi < 0 || fi !== Math.floor(fi))) return feintWhy(f, c, fi);   /* FEINTANY1: any card but the last */
+  if (TUNE.moves ? nm > TUNE.moves : nm > (mv[0].length ? 1 : 0) || nm > 1) return `${TUNE.moves || 1} move${(TUNE.moves || 1) > 1 ? 's' : ''} at most`; if (TUNE.moves && nm + c.length - ff + g > TUNE.seqMax) return `${TUNE.seqMax} cards at most`;
   const fk = plan.feint && TUNE.kickHeight ? fi : -1;   /* KICKFIGHT2: a faked kick is shown, not thrown - it is not his kick of the combination */
-  if (G.kb && (c.some((id, i) => i !== fk && isKickF(id) && i !== c.length - 1 && !(i === 0 && kickOpens(f, id))) || c.filter((id, i) => i !== fk && isKickF(id)).length > 1 || (TUNE.legSlowLead && hurtLegs(f) && nm > 1))) return false;   /* KICKFIGHT1: a kick ends the combination, one a combination; hurt legs = one movement card */
+  if (G.kb && (c.some((id, i) => i !== fk && isKickF(id) && i !== c.length - 1 && !(i === 0 && kickOpens(f, id))) || c.filter((id, i) => i !== fk && isKickF(id)).length > 1)) return KICK_END;   /* KICKFIGHT1: a kick ends the combination, one a combination */
+  if (G.kb && TUNE.legSlowLead && hurtLegs(f) && nm > 1) return 'hurt legs: one move a lead';
   let d = dist(G), room = k === 0 ? G.x[0] : RING - 1 - G.x[1], cost = nm + g * TUNE.guardCost;   /* room: tiles behind him */
   for (let i = 0; i <= c.length; i++) { let last = '';
-    for (const st of mv[i]) { if (st === 'in') { if (d <= 1 || last === 'back') return false; d--; room++; } else if (st === 'back') { if (room <= 0 || d >= 4 || last === 'in') return false; d++; room--; }
-      else if (st === 'circle') { if (room > 0 || i > 0 || mv[0].length > 1) return false; room = RING - 1 - d; } else return false; last = st; }
-    if (i < c.length) { if (!f.list.includes(c[i]) || cdLeft(f, c[i]) || !reaches(f, CARDS[c[i]], d)) return false; cost += i === fi ? feintPrice(c[i]) : CARDS[c[i]].cost; } }
-  return cost <= f.st; }
+    for (const st of mv[i]) { if (st === 'in') { if (d <= 1 || last === 'back') return stepWhy(st, d, room, last, i); d--; room++; } else if (st === 'back') { if (room <= 0 || d >= 4 || last === 'in') return stepWhy(st, d, room, last, i); d++; room--; }
+      else if (st === 'circle') { if (room > 0 || i > 0 || mv[0].length > 1) return stepWhy(st, d, room, last, i); room = RING - 1 - d; } else return stepWhy(st, d, room, last, i); last = st; }
+    if (i < c.length) { if (!f.list.includes(c[i])) return 'not in your hand'; if (cdLeft(f, c[i])) return `back in ${cdLeft(f, c[i])}`; if (!reaches(f, CARDS[c[i]], d)) return `${CARDS[c[i]].n} does not reach from ${d >= 4 ? 'that far away' : RANGE_N[d]}`; cost += i === fi ? feintPrice(c[i]) : CARDS[c[i]].cost; } }
+  return cost <= f.st ? '' : `needs ${cost} stamina, you have ${Math.max(0, f.st)}`; }
 function move(G, k, step) { const s = k === 0 ? 1 : -1; if (step === 'in') G.x[k] += s; else if (step === 'back') G.x[k] -= s;
   else if (step === 'circle') { const d = dist(G); G.x = k === 0 ? [RING - 1 - d, RING - 1] : [0, d]; G.turned = (G.turned || 0) + 1; } }   /* he comes off the ropes and the other man has them behind him (the page mirrors the picture) */
 export function setLead(G, plan) { if (!planLegal(G, plan)) throw new Error('illegal plan ' + JSON.stringify(plan)); const k = G.lead, f = G.f[k], o = G.f[1 - k]; G.d0 = dist(G);

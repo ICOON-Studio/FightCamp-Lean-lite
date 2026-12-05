@@ -63,7 +63,7 @@ func calc() -> Dictionary:
 			combo.append(it.id)
 			mv.append([])
 		at.append(d)
-	if guard and (combo.is_empty() or (T.guardP and combo.size() > T.guardP) or (T.guardLead and C._any_rear(combo))):
+	if guard and (combo.is_empty() or (T.guardP and combo.size() > T.guardP) or (T.guardLead and C.P.any_rear(combo))):
 		guard = 0
 	if fake_id != "" and not combo.has(fake_id):
 		fake_id = ""
@@ -93,6 +93,19 @@ func calc() -> Dictionary:
 		"legal": C.plan_legal(G, plan) and not picking, "full": seq.size() + guard - ff >= int(T.seqMax)}
 	st.can_add = seq.size() + guard < int(T.seqMax) + more and (st.real < int(T.comboMax) if fi >= 0 else combo.size() < int(T.comboMax) + more)
 	return st
+
+
+## KICKUI1 (S600, owner: "One combination rule, one message, enforced at the click"): the rules' own reason (F4Core.plan_why) for
+## the plan with this card added - "" when it may go in; asked at the click and shown in red on the card (the guard is left out: calc
+## drops it itself past guardP)
+func add_why(id: String) -> String:
+	if _find(id) >= 0:
+		return ""
+	var p: Dictionary = st.plan.duplicate(true)
+	p.erase("guard")
+	p.combo.append(id)
+	p.mv.append([])
+	return C.plan_why(scr.G, p)
 
 
 ## COMBOS in view: a landed jab gives the next punch crit +cJab; a landed body punch gives later head punches crit +cBody
@@ -145,14 +158,16 @@ static func reach_of(c: Dictionary) -> String:
 func click_card(id: String) -> void:
 	var i := _find(id)
 	if st.get("picking", false):   # FEINTANY2: the punch he clicks is the fake
-		if i < 0 and st.can_add:
+		if i < 0 and st.can_add and add_why(id) == "":
 			seq.append({"id": id})
 		if _find(id) >= 0:
 			fake_id = id
 	elif i >= 0:
 		seq.remove_at(i)
-	elif st.can_add:
+	elif st.can_add and add_why(id) == "":   # KICKUI1: refused at the click - the card's red line says why
 		seq.append({"id": id})
+	else:
+		return   # a refused click changes nothing: the hand is not redrawn, no card moves
 	scr.redraw()
 
 
@@ -185,7 +200,7 @@ func remove(i: int) -> void:
 func throw() -> void:
 	calc()
 	Lay.lit = ""   # CARDFACE5: a new exchange opens on every card
-	if st.legal:
+	if st.legal and C.plan_why(scr.G, st.plan) == "":   # KICKUI1: asked again at THROW
 		scr.lead_done(st.plan.duplicate(true))
 
 
@@ -302,7 +317,7 @@ func draw(left: Control, hand: Control) -> void:
 	if st.picking:
 		why_not = "Click the punch to fake."
 	elif not st.legal:
-		why_not = "This costs %d stamina, you have %s." % [cost, D.num(f.st)] if cost > f.st else ("The fake needs a real punch after it." if st.fi >= 0 and st.fi == st.combo.size() - 1 else "Not a legal combination.")
+		why_not = "This costs %d stamina, you have %s." % [cost, D.num(f.st)] if cost > f.st else ("The fake needs a real punch after it." if st.fi >= 0 and st.fi == st.combo.size() - 1 else C.plan_why(G, st.plan).left(1).to_upper() + C.plan_why(G, st.plan).substr(1) + ".")
 	# HUDC1 (look C): THROW is the big yellow slanted button
 	var tb := Kit.big_button(label.to_upper() if st.short.is_empty() else label, small.to_upper(), throw, ("# %s\nNOT NOW|%s|red" % [label, why_not.trim_suffix(".")]) if why_not != "" else "")
 	tb.name = "Throw"
@@ -361,6 +376,9 @@ func _hand(hand: Control) -> void:
 		Seat.legend(hand, Vector2(cpl.size.x + 10.0, -1))
 	Kit.help(hl, "# Your hand\nUP TO|%s cards, in click order\nPUNCHES|%s at most\nMOVES|%s at most\nAND|a Guard\nNUMBERS|from %s" % [D.num(T.seqMax), D.num(T.comboMax), D.num(T.moves), rn(d)], "up")
 	Lay.redraw = scr.redraw   # CARDFACE5: a column header (or his head / body on his holo) shows only that column
+	Lay.key = "%s.%s" % [G.round, G.ex]   # KICKUI1 bug 9: one combination's build keeps every card in its place
+	if scr.get("hud") != null and scr.hud.has_method("_range"):   # KICKUI1 bug 8: the range tabs show where the combination is thrown from
+		scr.hud._range(d)
 	Lay.wire_holo(scr)
 	var cards: Array = []
 	for id in f.list:
@@ -387,6 +405,8 @@ func _hand(hand: Control) -> void:
 				reason = "needs %s stamina" % D.num(c.cost)
 			elif not st.can_add:
 				reason = "%s cards at most" % D.num(T.seqMax)
+			elif add_why(id) != "":   # KICKUI1: the rules' one reason ("A kick ends the combination")
+				reason = add_why(id)
 		var line := ""
 		var lc := Kit.GRN
 		if n >= 0:
@@ -455,7 +475,7 @@ func _hand(hand: Control) -> void:
 				why = "needs a punch"
 			elif T.guardP and st.combo.size() > T.guardP:
 				why = "with %s punches at most" % D.num(T.guardP)
-			elif T.guardLead and C._any_rear(st.combo):
+			elif T.guardLead and C.P.any_rear(st.combo):
 				why = "Guard up: lead hand only - no %s" % D.CARDS[st.combo.filter(func(x): return D.CARDS[x].get("hand", "") == "rear")[0]].n
 			elif st.full:
 				why = "%s cards at most" % D.num(T.seqMax)
