@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 GAME = HERE.parent
 SALT = "punchers-chance-test"
 PAGES = ["fight4.html", "agent4.html", "watch4.html", "order.html", "online.html", "head.html", "kick.html", "punch.html", "wait.html", "scene.html", "changelog.html"]
-SCRIPTS = ["ring_ui.js", "body_ui.js", "strip_ui.js", "version.js", "online_ui.js", "scenes.js", "scene_ui.js", "clock_ui.js", "hand_ui.js", "vtable.json", "vtable_wait.json", "fx.js", "fight4_hud.js", "cardface.js", "fight4_layers.js", "narrate4.js", "f4_strip.js", "layers_ui.js"]
+SCRIPTS = ["ring_ui.js", "body_ui.js", "strip_ui.js", "version.js", "online_ui.js", "scenes.js", "scene_ui.js", "clock_ui.js", "hand_ui.js", "vtable.json", "vtable_wait.json", "fx.js", "fight4_hud.js", "cardface.js", "fight4_layers.js", "narrate4.js", "f4_strip.js", "layers_ui.js", "f4_hand.js", "f4_holo.js", "f4_hudc6.js", "f4_resolve.js", "f4_resolve_why.js", "fight4_combo.css", "narrate7.js", "narrate_beat.js", "narrate_booth.js", "narrate_css.js", "narrate_hist.js"]
 CORE = ["fight4_rules.mjs", "fight4_bots.mjs"]   # S597: the card fight's rules + house bot (ES modules)
 
 
@@ -39,7 +39,7 @@ def main() -> None:
     extra = [args[i + 1] for i, a in enumerate(args) if a == "--tester" and i + 1 < len(args)]
     assert GAME not in target.parents and target != GAME, "the target is inside the game folder"
     target.mkdir(parents=True, exist_ok=True)
-    for old in ["img", "snd", "tools", "site"]:
+    for old in ["img", "snd", "fonts", "tools", "site"]:
         shutil.rmtree(target / old, ignore_errors=True)
     for f in target.glob("*.html"):
         f.unlink()
@@ -48,9 +48,9 @@ def main() -> None:
         assert src.exists(), f"missing {name}"
         shutil.copy2(src, target / name)
     n = 0
-    for folder in ["img", "snd"]:
+    for folder in ["img", "snd", "fonts"]:   # S600: fonts - the card fight's two typefaces with their OFL licence texts
         for src in (GAME / folder).rglob("*"):
-            if src.is_file() and src.suffix.lower() in (".webp", ".png", ".ogg", ".json"):
+            if src.is_file() and src.suffix.lower() in (".webp", ".png", ".ogg", ".json", ".ttf", ".txt"):
                 dst = target / src.relative_to(GAME)
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(src, dst)
@@ -64,7 +64,7 @@ def main() -> None:
     # AGENTGUIDE1 (S597): and every module a copied script imports (fight4_hud.js -> cardface.js broke watch4 and fight4 once)
     for page in PAGES + [s for s in SCRIPTS if s.endswith(".js")]:
         html = (target / page).read_text(encoding="utf-8")
-        for ref in re.findall(r"(?:from '\./|src=\")([A-Za-z0-9_./-]+\.m?js)", html):
+        for ref in re.findall(r"(?:from '\./|src=\"|href=\")([A-Za-z0-9_./-]+\.(?:m?js|css))", html):
             assert (target / ref).exists(), f"{page} loads {ref}, which the site copy does not have: add it to SCRIPTS / CORE"
     (target / "tools").mkdir(exist_ok=True)
     shutil.copy2(HERE / "rules.mjs", target / "tools" / "rules.mjs")

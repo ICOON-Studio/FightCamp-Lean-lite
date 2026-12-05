@@ -67,7 +67,10 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
 - DEFENCE5: LANDED and collected (FAILED on the reader bar; see the DEFENCE line above). Its two critic briefs
   (ops/research/defence5/CRITIC_BRIEF_A.md / _B.md) are NOT run: the round failed its own bars, DEFENCE6 comes first.
 - RTMIX3: LANDED in 25 min, v0.600.2 live (see THE MIX above).
-- LOCK1A: LAUNCHED 05:08, S600 terminal tab c3 (main checkout). Collect docs/LOCK1A_RESULT.md; a pass is ported to BOTH homes.
+- LOCK1A: LANDED 11:08 DONE (probe passed: clinch2 60 + clinchUp 25 + BOT.reserve 6; the crit cap fails and stays off; docs/LOCK1A_RESULT.md).
+- LOCK1AP: LAUNCHED 11:20, S600 terminal tab (worktree E:/FightCamp/wt/match32 reused, branch lock1ap): the port to BOTH homes
+  (ops/research/TASK_LOCK1AP.md). Collect docs/LOCK1AP_RESULT.md there: read the re-measured row, gate, merge; then cup round 2,
+  PROGRESS5, DEFENCE6's brief. The public site then runs OLDER rules than main: a push of them needs his word.
 - RTMIX_CRIT_A: LANDED (4 / 4, see THE MIX above).
 - RTMIX4: LANDED 05:57, FAILED its full bar set; its set 01 is live as v0.600.3 (see THE MIX above). Tab closed.
 - NIGHTRED598: LANDED 07:11, DONE and MERGED (fc35df7e9): the ten red nightly tests are green on main (run by S600). Colours
@@ -92,9 +95,12 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   double up = a landed punch thrown again, the opening = body work arms one sure crit, named combinations, the corner's card,
   defence feeds the attack, one big shot a bout). NOTHING is probed or built before HE says which to invest in. When the seats
   answer: merge the lists into ONE shortlist (one page, a picture a card) and put it on the board for his approval.
-- THE BROTHER'S SERVER (asked by him 5 Dec: "isnt it better than the current server version that my brother can play ?"): the public
-  site runs v0.597.8 (3 Dec, no kickboxing); the page here is v0.600.7. Asked in chat whether to update it: a push needs HIS word,
-  restarts the server (cuts a bout in progress, signs everyone out) and needs tests/data/fightnet1_*.json remade (new TUNE keys).
+- THE BROTHER'S SERVER: UPDATED 11:16 on his word ("Yes, update it"): public repo ededea18 = v0.600.7, built from a clean archive of
+  main 4f5d45375+make_site fix (codes unchanged, PUBLIC_SERVER_TEST 12 passed, pages load with 0 missing files, healthz 200). The live
+  version sits behind the sign-in: not read from outside. Kickboxing there: /fight4.html?deck=kickboxing (no decks page on the site).
+  make_site.py now copies the newer scripts, fight4_combo.css and fonts/. Build recipe: git archive HEAD proto/twohands into a NEW
+  tmp folder, copy site/data/tester_codes.json in, run its make_site.py on E:/FightCamp/tmp/punchers-chance-test, stage by folder
+  names, commit with -c user.name / user.email of the last commit, push. Another push = his word again.
 - CARDFACE6B: LAUNCHED 10:55, S600 terminal tab (worktree E:/FightCamp/wt/kickfight3 reused, branch cardface6b off main; the ONLY worker
   editing the fight screen): the web half then the .exe half of ops/research/TASK_CARDFACE6.md (his "OK" on Q-395). Collect
   docs/CARDFACE6B_RESULT.md there: open the hand stills at 1080 and 945, gate, merge, version line.
@@ -114,6 +120,9 @@ Older blocks: ops/research/HANDOVERS_S586_S597.md.
   1. PROGRESS5 (ops/research/TASK_PROGRESS5.md): node only, main checkout - AFTER LOCK1A lands (both touch the card fight's
      rule files in proto/twohands/core).
   3. DEFENCE6: brief it from ops/research/DEFENCE_SCOPE_S600.md once LOCK1A's numbers are ported.
+  7. TEEPART1 (seen S600 on the page he likes best): the Teep card has NO painting (fight4_hud.js ART: "the Teep has none yet").
+     Make it the way the other kick cards were made (our own pose repainted, repaint_connect.py, style Cel-shaded; img/cards_b/kb_teep.webp),
+     both homes; then RESOLVE3 and this share the fight-screen seat after CARDFACE6B.
   Launch line (from E:/FightCamp/Lean, a terminal tab): `powershell -NoProfile -ExecutionPolicy Bypass -File ops\Tools\claude_cm.ps1
   --model claude-opus-5-5 --permission-mode auto "<prompt naming the TASK file and its worktree>"`; watchdog first; live_runs.json.
 

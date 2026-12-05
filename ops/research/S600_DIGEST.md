@@ -190,3 +190,8 @@
   seven ideas given in chat for his approval. Nothing built or probed before he picks.
 - RESOLVE2C: 6 of 10 on the merged beat screen -> RESOLVE3 after CARDFACE6B.
 - He asked whether the local kickboxing page beats his brother's server: yes (server v0.597.8, local v0.600.7); asked whether to push.
+
+## Stage 18 (11:20: the brother's server updated, LOCK1A passed -> LOCK1AP)
+- His "Yes, update it": public site pushed (ededea18, v0.600.7); make_site.py fixed first (11 newer files + fonts were missing from
+  its list - the build stopped, nothing broken went out). Checks: server test 12 passed, 5 pages off-screen with 0 missing files.
+- LOCK1A landed DONE (probe passed) -> LOCK1AP launched (the port, both homes). Seats: CARDFACE6B, SYNERGY1D, LOCK1AP.

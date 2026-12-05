@@ -17,8 +17,7 @@
    "Boots on the floor: before / after films (Q-S294-394)",
    "VOICE2 money call (Google credits)",
    "Q-S294-397: new walk beside the old one (13 s film, side camera) - is the new one better? (Yes, keep it / No, old one back / Both still wrong)",
-   "Card synergies: his approval of which ideas to invest in (Claude's list given in chat S600; the seats' lists follow)",
-   "Update his brother's server? It runs v0.597.8 (3 Dec, no kickboxing); the page here is v0.600.7 (asked in chat S600)"
+   "Card synergies: his approval of which ideas to invest in (Claude's list given in chat S600; the seats' lists follow)"
   ],
   "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
   "method_hudfx": "S596: HUD + effects scope (HUDFX_SCOPE_S596.md) - no new visual layer in fight4 until HUDFX1 mock-ups are picked",
@@ -5871,7 +5870,8 @@
    "RESOLVE2": "The beat screen round 2: the Why line names the beat that decided the exchange, the duel moves off the two men",
    "CARDFACE6B": "The holo on every card, the build: small faces get it, a defence lights blue what it covers (his OK on the sheet)",
    "RESOLVE2C": "Fresh critic on the new beat screen (cards meet below the boots, the Why names the deciding beat)",
-   "SYNERGY1D": "Card synergies: ideas from an Opus designer who reads the rules code (his ask: cooldowns, cards back, draw, a sure crit)"
+   "SYNERGY1D": "Card synergies: ideas from an Opus designer who reads the rules code (his ask: cooldowns, cards back, draw, a sure crit)",
+   "LOCK1AP": "Lock the fight, the port: the clinch fix and the house fighter's breath go into the game (page + .exe)"
   },
   "working_now": [
    {
@@ -5894,12 +5894,6 @@
     "state": "waiting"
    },
    {
-    "title": "Lock the fight, fix round 1: the clinch gets a price, the tired bot keeps a reserve, stacked crit bonuses are capped (what all three cup players named)",
-    "who": "claude-console",
-    "started": "2026-12-05T05:08+02:00",
-    "run": "LOCK1A"
-   },
-   {
     "title": "The holo on every card, the build: small faces get it, a defence lights blue what it covers (his OK on the sheet)",
     "who": "claude-console",
     "started": "2026-12-05T10:55+02:00",
@@ -5910,6 +5904,12 @@
     "who": "claude-console",
     "started": "2026-12-05T11:05+02:00",
     "run": "SYNERGY1D"
+   },
+   {
+    "title": "Lock the fight, the port: the clinch fix and the house fighter's breath go into the game (page + .exe)",
+    "who": "claude-console",
+    "started": "2026-12-05T11:20+02:00",
+    "run": "LOCK1AP"
    }
   ],
   "next": [
@@ -6705,6 +6705,16 @@
    }
   },
   "done_recently": [
+   {
+    "title": "Lock the fight, fix round 1 passed its test: holding is no longer free (a player leaning on the clinch wins 36 in 100, was 46), the house fighter keeps breath back; the crit cap changed nothing and stays off",
+    "who": "claude-console",
+    "when": "2026-12-05"
+   },
+   {
+    "title": "His brother's server is updated to the page he plays here (v0.600.7: kickboxing, holo cards, the new beat screen), on his word \"Yes, update it\"",
+    "who": "claude",
+    "when": "2026-12-05"
+   },
    {
     "title": "Fresh critic on the new beat screen: 6 of 10 (bar 7) - the lane goes blank on some beats, the Why sometimes disagrees, text is cut; its list becomes round 3",
     "who": "claude-console",
