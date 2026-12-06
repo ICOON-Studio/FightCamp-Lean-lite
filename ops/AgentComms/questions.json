@@ -10754,7 +10754,7 @@
       "answer": "Closer, still wrong",
       "note": null,
       "answered_at": "2026-12-06T11:41:12Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": false
     },
     {
@@ -10770,7 +10770,7 @@
       "answer": "i want to see proper design for each mechanism first",
       "note": null,
       "answered_at": "2026-12-06T11:43:36Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": true
     },
     {
@@ -10786,7 +10786,7 @@
       "answer": "yes also consider how can we make it so each player options on how train him (train cards , check new star mangers system)  the way he wants and the building up feels like unique builds , and maybe can compete with other player builds",
       "note": null,
       "answered_at": "2026-12-06T09:58:00Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": true
     },
     {
@@ -10805,7 +10805,7 @@
       "answer": "Yes, put it in",
       "note": null,
       "answered_at": "2026-12-06T11:40:56Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": false
     },
     {
@@ -10824,7 +10824,7 @@
       "answer": "World Class lift",
       "note": null,
       "answered_at": null,
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment": "(in chat: \"https://app.getcartwheel.com/comic/batch-comic-01M95RKQBR2WEJXP7JAG88EAKD this one is better\")"
     },
     {
@@ -10843,7 +10843,7 @@
       "answer": "Yes, put it in",
       "note": null,
       "answered_at": null,
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment": "(in chat: \"Ok put it\")"
     },
     {
@@ -10859,6 +10859,25 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-421_0_round4_question.md",
         "AgentComms/board_attach/Q-S294-421_1_trip_1.jpg"
+      ],
+      "answer": "Yes, put round 4 in",
+      "note": null,
+      "answered_at": "2026-12-06T15:24:33Z",
+      "seen_by_claude": true,
+      "comment_only": false
+    },
+    {
+      "id": "Q-S294-422",
+      "asked": "2026-12-06T17:07:36.360696+00:00",
+      "session": "S294",
+      "text": "Cartwheel's trial (gave us the overhand) ends about 13 Dec. Keep it after?",
+      "options": [
+        "Basic, $16 a month",
+        "Pro, $50 a month",
+        "Stop at trial end"
+      ],
+      "attach": [
+        "AgentComms/board_attach/CARTWHEEL_NOTE_S604.md"
       ],
       "answer": null,
       "note": null,

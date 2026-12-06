@@ -1,0 +1,58 @@
+TRIAL pickOver v pickRhook (both corners the odds bot) seed 1 n=120: w 59 early 59 rounds 352 cards 4009 - SAME as PROGRESS6 (59 / 59 / 352 / 4009)
+TRIAL engine3 v usable jab.cross.hook_in_blockH_f seed 1 n=120: w 22 early 23 rounds 355 cards 4033 - SAME as PROGRESS6 LINES.combo (22 / 23 / 355 / 4033)
+S1 lead screen (pooled over the 3 rows, 9 bouts a lead, answer zone, react f): 276 leads; mean 31.5%; leads at 0%: 29
+S1 top 20: jab.bhook.rhook_in 8/9, bjab.bhook.rhook_in 7/9, bjab.hook.upper_in 7/9, cross.hook.bhook_in 7/9, upper.rhook_in 7/9, bhook.check_in 6/9, bjab.bhook.upper_in 6/9, bjab.cross.bhook_in 6/9, bjab.hook.bhook_in 6/9, bjab.rhook.upper_in 6/9, cross.bhook_in 6/9, cross.check.hook_in 6/9, cross.check.rhook_in 6/9, cross.hook.upper_in 6/9, cross.over.bhook_in 6/9, cross.over.hook_in 6/9, jab.bhook.upper_in 6/9, jab.bhook_in 6/9, jab.check.over_back 6/9, jab.check.rhook_in 6/9
+S1B usable (18 bouts a lead): bjab.bhook.rhook_in 77.8, bjab.bhook.upper_in 72.2, bjab.hook.bhook_in 66.7, bjab.hook.upper_in 66.7, cross.bhook_in 66.7, cross.hook.bhook_in 66.7, jab.bhook.upper_in 66.7, bjab.cross.bhook_in 55.6, bjab.rhook.upper_in 55.6, cross.check.hook_in 55.6
+COARSE usable (38 plans x 48 bouts, level 1): best bjab.bhook.rhook_in_zone_l: 75.0% +/- 12.3 (n=48); early 87.5%; rounds a bout 2.63; cards a bout 42.4
+GRID usable bjab.bhook.rhook_in: none 14.6 | blockH 52.1 | blockB 22.9 | slip 20.8 | roll 20.8 | back 22.9 | clinch 12.5 | trade 25.0 | zone 60.4 | sr 35.4
+GRID usable bjab.bhook.upper_in: none 10.4 | blockH 45.8 | blockB 25.0 | slip 18.8 | roll 16.7 | back 20.8 | clinch 4.2 | trade 29.2 | zone 58.3 | sr 37.5
+GRID usable bjab.hook.bhook_in: none 14.6 | blockH 47.9 | blockB 20.8 | slip 12.5 | roll 20.8 | back 16.7 | clinch 6.3 | trade 14.6 | zone 58.3 | sr 33.3
+REACT l usable: bjab.bhook.rhook_in_zone_l 75.0 (f 60.4), bjab.bhook.upper_in_zone_l 75.0 (f 58.3), bjab.hook.bhook_in_zone_l 72.9 (f 58.3), bjab.bhook.upper_in_blockH_l 62.5 (f 45.8), bjab.bhook.rhook_in_blockH_l 56.3 (f 52.1), bjab.hook.bhook_in_blockH_l 56.3 (f 47.9), bjab.bhook.upper_in_sr_l 41.7 (f 37.5), bjab.bhook.rhook_in_sr_l 39.6 (f 35.4)
+TOP usable level 1 (fresh seeds; n=480 for the top 5):
+  1. bjab.bhook.rhook_in_zone_f: 72.2% +/- 4.0 (n=480); early 71.3%; rounds a bout 2.69; cards a bout 40.9
+  2. bjab.bhook.rhook_in_zone_l: 71.0% +/- 4.1 (n=480); early 80.0%; rounds a bout 2.60; cards a bout 39.4
+  3. bjab.bhook.upper_in_zone_l: 70.4% +/- 4.1 (n=480); early 73.3%; rounds a bout 2.70; cards a bout 38.4
+  4. bjab.bhook.upper_in_zone_f: 70.0% +/- 4.1 (n=480); early 59.0%; rounds a bout 2.78; cards a bout 39.5
+  5. bjab.hook.bhook_in_zone_f: 65.9% +/- 4.2 (n=480); early 58.8%; rounds a bout 2.87; cards a bout 43.5
+TOP usable level 2 (fresh seeds; n=480 for the top 1):
+  1. bjab.bhook.rhook_in_zone_f: 76.5% +/- 3.8 (n=480); early 72.9%; rounds a bout 2.70; cards a bout 41.3
+  2. bjab.bhook.rhook_in_zone_l: 69.2% +/- 5.8 (n=240); early 75.4%; rounds a bout 2.64; cards a bout 39.9
+  3. bjab.bhook.upper_in_zone_l: 65.8% +/- 6.0 (n=240); early 66.3%; rounds a bout 2.72; cards a bout 38.6
+S1B engine3 (18 bouts a lead): cross.bhook_in 83.3, bjab.bhook.rhook_in 77.8, bjab.bhook.upper_in 77.8, cross.over.bhook_in 77.8, bjab.hook.upper_in 72.2, cross.hook.bhook_in 72.2, bjab.cross.bhook_in 66.7, bjab.hook.bhook_in 61.1, jab.bhook.upper_in 61.1, upper.rhook_in 58.3
+COARSE engine3 (38 plans x 48 bouts, level 1): best bjab.bhook.rhook_in_zone_l: 75.0% +/- 12.3 (n=48); early 83.3%; rounds a bout 2.58; cards a bout 42.0
+GRID engine3 cross.bhook_in: none 12.5 | blockH 45.8 | blockB 20.8 | slip 20.8 | roll 14.6 | back 14.6 | clinch 2.1 | trade 20.8 | zone 66.7 | sr 41.7
+GRID engine3 bjab.bhook.rhook_in: none 14.6 | blockH 50.0 | blockB 27.1 | slip 25.0 | roll 20.8 | back 25.0 | clinch 12.5 | trade 39.6 | zone 62.5 | sr 39.6
+GRID engine3 bjab.bhook.upper_in: none 10.4 | blockH 47.9 | blockB 25.0 | slip 20.8 | roll 12.5 | back 18.8 | clinch 4.2 | trade 33.3 | zone 58.3 | sr 45.8
+REACT l engine3: bjab.bhook.rhook_in_zone_l 75.0 (f 62.5), bjab.bhook.upper_in_zone_l 75.0 (f 58.3), bjab.bhook.upper_in_blockH_l 62.5 (f 47.9), bjab.bhook.rhook_in_blockH_l 58.3 (f 50.0), cross.bhook_in_zone_l 58.3 (f 66.7), bjab.bhook.upper_in_sr_l 43.8 (f 45.8), cross.bhook_in_blockH_l 41.7 (f 45.8), cross.bhook_in_sr_l 39.6 (f 41.7)
+TOP engine3 level 1 (fresh seeds; n=480 for the top 5):
+  1. bjab.bhook.rhook_in_zone_f: 75.5% +/- 3.8 (n=480); early 75.2%; rounds a bout 2.68; cards a bout 41.3
+  2. bjab.bhook.rhook_in_zone_l: 71.9% +/- 4.0 (n=480); early 80.6%; rounds a bout 2.60; cards a bout 39.5
+  3. bjab.bhook.upper_in_zone_l: 69.8% +/- 4.1 (n=480); early 75.0%; rounds a bout 2.70; cards a bout 38.6
+  4. bjab.bhook.upper_in_zone_f: 69.6% +/- 4.1 (n=480); early 64.8%; rounds a bout 2.76; cards a bout 39.9
+  5. bjab.bhook.rhook_in_blockH_l: 54.2% +/- 4.5 (n=480); early 57.7%; rounds a bout 2.64; cards a bout 34.5
+TOP engine3 level 2 (fresh seeds; n=480 for the top 1):
+  1. bjab.bhook.rhook_in_zone_f: 79.2% +/- 3.6 (n=480); early 77.5%; rounds a bout 2.69; cards a bout 41.6
+  2. bjab.bhook.rhook_in_zone_l: 68.8% +/- 5.9 (n=240); early 74.2%; rounds a bout 2.65; cards a bout 40.3
+  3. bjab.bhook.upper_in_zone_l: 65.4% +/- 6.0 (n=240); early 67.1%; rounds a bout 2.72; cards a bout 39.0
+S1B jabpayR (18 bouts a lead): bjab.bhook.rhook_in 83.3, bjab.bhook.upper_in 77.8, cross.bhook_in 77.8, bjab.hook.upper_in 72.2, cross.hook.bhook_in 72.2, cross.over.bhook_in 72.2, bjab.cross.bhook_in 66.7, bjab.hook.bhook_in 61.1, jab.bhook.rhook_in 61.1, jab.check.rhook_in 61.1
+COARSE jabpayR (38 plans x 48 bouts, level 1): best bjab.bhook.rhook_in_zone_l: 75.0% +/- 12.3 (n=48); early 87.5%; rounds a bout 2.58; cards a bout 42.0
+GRID jabpayR bjab.bhook.rhook_in: none 14.6 | blockH 56.3 | blockB 25.0 | slip 22.9 | roll 20.8 | back 29.2 | clinch 10.4 | trade 39.6 | zone 62.5 | sr 39.6
+GRID jabpayR bjab.bhook.upper_in: none 8.3 | blockH 43.8 | blockB 35.4 | slip 20.8 | roll 14.6 | back 20.8 | clinch 4.2 | trade 29.2 | zone 66.7 | sr 47.9
+GRID jabpayR cross.bhook_in: none 6.3 | blockH 54.2 | blockB 18.8 | slip 10.4 | roll 14.6 | back 16.7 | clinch 0.0 | trade 18.8 | zone 62.5 | sr 39.6
+REACT l jabpayR: bjab.bhook.rhook_in_zone_l 75.0 (f 62.5), bjab.bhook.upper_in_zone_l 75.0 (f 66.7), bjab.bhook.upper_in_blockH_l 62.5 (f 43.8), bjab.bhook.rhook_in_blockH_l 60.4 (f 56.3), cross.bhook_in_zone_l 58.3 (f 62.5), bjab.bhook.upper_in_sr_l 45.8 (f 47.9), cross.bhook_in_blockH_l 45.8 (f 54.2), bjab.bhook.rhook_in_sr_l 39.6 (f 39.6)
+TOP jabpayR level 1 (fresh seeds; n=480 for the top 5):
+  1. bjab.bhook.rhook_in_zone_f: 75.7% +/- 3.8 (n=480); early 73.3%; rounds a bout 2.70; cards a bout 41.3
+  2. bjab.bhook.rhook_in_zone_l: 71.7% +/- 4.0 (n=480); early 80.4%; rounds a bout 2.59; cards a bout 39.4
+  3. bjab.bhook.upper_in_zone_f: 71.0% +/- 4.1 (n=480); early 64.2%; rounds a bout 2.73; cards a bout 39.4
+  4. bjab.bhook.upper_in_zone_l: 68.1% +/- 4.2 (n=480); early 74.6%; rounds a bout 2.69; cards a bout 38.4
+  5. cross.bhook_in_zone_f: 60.4% +/- 4.4 (n=480); early 38.5%; rounds a bout 2.91; cards a bout 30.0
+TOP jabpayR level 2 (fresh seeds; n=480 for the top 1):
+  1. bjab.bhook.rhook_in_zone_f: 79.2% +/- 3.6 (n=480); early 76.0%; rounds a bout 2.67; cards a bout 41.6
+  2. bjab.bhook.rhook_in_zone_l: 68.8% +/- 5.9 (n=240); early 74.2%; rounds a bout 2.65; cards a bout 40.2
+  3. bjab.bhook.upper_in_zone_f: 67.1% +/- 5.9 (n=240); early 71.3%; rounds a bout 2.69; cards a bout 38.9
+VERDICT no upgrade (the control) level 1: best fixed plan bjab.bhook.rhook_in_zone_f 72.2% +/- 4.0 (n=480); FAIL (over 60%)
+VERDICT Engine +3 level 1: best fixed plan bjab.bhook.rhook_in_zone_f 75.5% +/- 3.8 (n=480); v the control's best bjab.bhook.rhook_in_zone_f 72.2: +3.3 against its own edge +6.1; FAIL (over 60%)
+VERDICT Sharp hands level 1: best fixed plan bjab.bhook.rhook_in_zone_f 75.7% +/- 3.8 (n=480); v the control's best bjab.bhook.rhook_in_zone_f 72.2: +3.5 against its own edge +4.6; FAIL (over 60%)
+VERDICT no upgrade (the control) level 2: best fixed plan bjab.bhook.rhook_in_zone_f 76.5% +/- 3.8 (n=480); FAIL (over 60%)
+VERDICT Engine +3 level 2: best fixed plan bjab.bhook.rhook_in_zone_f 79.2% +/- 3.6 (n=480); v the control's best bjab.bhook.rhook_in_zone_f 76.5: +2.7 against its own edge +6.1; FAIL (over 60%)
+VERDICT Sharp hands level 2: best fixed plan bjab.bhook.rhook_in_zone_f 79.2% +/- 3.6 (n=480); v the control's best bjab.bhook.rhook_in_zone_f 76.5: +2.7 against its own edge +4.6; FAIL (over 60%)

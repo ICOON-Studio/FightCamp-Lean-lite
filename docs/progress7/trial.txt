@@ -1,0 +1,15 @@
+TRIAL CONTROL 20 bouts, pickOver v pickRhook, reserve 6, seed 1, L1: x scored 7 of 20 (35.0%), early 11, rounds 58 (57.6 s)
+TRIAL LINES.combo v plan jab.cross.hook_in_blockH_f, seed 1, 2 bouts: w 0/0 early 0/0 rounds 6/6 cards 85/85: SAME
+TRIAL LINES.combo v plan jab.cross.hook_in_blockH_f, seed 2, 2 bouts: w 0/0 early 0/0 rounds 6/6 cards 57/57: SAME
+TRIAL LINES.combo v plan jab.cross.hook_in_blockH_f, seed 3, 2 bouts: w 1/1 early 0/0 rounds 6/6 cards 76/76: SAME
+TRIAL usable plan jab_in_zone_f L1: x scored 0 of 1, early 1, rounds 2, x threw 11 cards {"jab":11} (0.9 s)
+TRIAL engine3 plan over.rhook_in_sr_l L1: x scored 0 of 1, early 1, rounds 2, x threw 12 cards {"over":6,"rhook":6} (1.4 s)
+TRIAL jabpayR plan jab.cross_back_slip_f L1: x scored 0 of 1, early 1, rounds 3, x threw 36 cards {"jab":18,"cross":18} (1.9 s)
+TRIAL usable plan cross.hook.upper_in_trade_f L1: x scored 0 of 1, early 1, rounds 2, x threw 14 cards {"cross":5,"hook":5,"upper":4} (2.1 s)
+TRIAL engine3 plan bjab_back_back_l L1: x scored 0 of 1, early 1, rounds 3, x threw 9 cards {"bjab":9} (2.0 s)
+TRIAL jabpayR plan stiff.check.over_in_clinch_f L1: x scored 0 of 1, early 0, rounds 3, x threw 15 cards {"stiff":7,"check":4,"over":4} (4.3 s)
+TRIAL usable plan hook_in_roll_f L1: x scored 0 of 1, early 1, rounds 3, x threw 6 cards {"hook":6} (2.5 s)
+TRIAL usable plan bhook.rhook_in_blockB_l L1: x scored 0 of 1, early 1, rounds 2, x threw 10 cards {"bhook":5,"rhook":5} (1.2 s)
+TRIAL usable plan check.cross_in_none_f L1: x scored 0 of 1, early 1, rounds 2, x threw 8 cards {"check":4,"cross":4} (0.9 s)
+TRIAL usable plan jab.bjab_in_blockH_f L1: x scored 0 of 1, early 0, rounds 3, x threw 34 cards {"jab":17,"bjab":17} (1.6 s)
+PROGRESS7 trial ok, N=20, L1 (117.2 s)

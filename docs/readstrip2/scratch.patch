@@ -1,0 +1,50 @@
+diff --git "a/E:\\FightCamp\\wt_tmp\\readstrip2\\fight4_bots.main.mjs" "b/E:\\FightCamp\\wt_tmp\\readstrip2\\core\\fight4_bots.mjs"
+index c00af6202..5e692a6bc 100644
+--- "a/E:\\FightCamp\\wt_tmp\\readstrip2\\fight4_bots.main.mjs"
++++ "b/E:\\FightCamp\\wt_tmp\\readstrip2\\core\\fight4_bots.mjs"
+@@ -14,7 +14,7 @@ const reserveFree = (G, k) => { const o = G.f[1 - k]; return hurtHead(o) || hurt
+ const threat = (G, k) => punchesAt(G, k, dist(G)).map((id) => (dmgOf(G.f[k], CARDS[id]) * CARDS[id].hit) / 100).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
+ const pos = (G, k) => threat(G, k) - threat(G, 1 - k);
+ const pick = (list, r) => list[Math.floor(r() * list.length)];
+-const seedOf = (r) => Math.floor(r() * 1e9) + 1;
++export const seedOf = (r) => Math.floor(r() * 1e9) + 1;
+ 
+ export function cloneG(G, seed) { const c = G.cur;
+   return { ...G, r: rngOf(seed), sim: 1, f: G.f.map((f) => ({ ...f })), x: [...G.x], score: [...G.score], kds: [...G.kds], kdR: [...G.kdR], roundDealt: [...G.roundDealt], pts: [...G.pts], flipAt: 0, ...(G.dedR ? { dedR: [...G.dedR], dedT: [...G.dedT] } : {}),
+@@ -125,7 +125,7 @@ function quick(C) { const w = C.win, f = C.f[w.who], o = w.opts;
+   if (w.kind === 'counter') return o[0];
+   if (w.kind === 'hurt') return o.find((x) => x.t === 'cover') || o.find((x) => x.t === 'clinch') || o[o.length - 1];
+   return f.st - CARDS[o[0].id].cost - TUNE.pressCost >= 2 ? o[0] : o[o.length - 1]; }
+-const settle = (C) => { while (C.phase === 'react') react(C, quick(C)); return C; };
++export const settle = (C) => { while (C.phase === 'react') react(C, quick(C)); return C; };
+ 
+ // FEINTANY2: with feintFree the fake is EXTRA - a full combination plus one faked card anywhere but last (moves before it stay before it)
+ const withFake = (G, q, f) => { const out = [], mv = mvOf(q); for (const x of f.list) { if (q.combo.includes(x)) continue; for (let fi = 0; fi < q.combo.length; fi++) { if (fi && !TUNE.feintAny) break;
+@@ -167,7 +167,7 @@ const hidKick = (G) => !!(TUNE.kickHide && G.kb && !G.cur.i && CARDS[G.cur.combo
+ function guessKick(G, r) { const cur = G.cur, k = cur.k, f = G.f[k], n = cur.combo.length, h = G.hab[k].follow['^'] || {};
+   const P = f.list.filter((id) => CARDS[id].line === 'kick' && reaches(f, CARDS[id], distAt(G, 0)) && CARDS[id].cost <= f.st && (n === 1 || kickOpens(f, id)) && (!TUNE.kickHeight || kickHigh(id) === kickHigh(cur.combo[0]))); if (!P.length) return cur.combo[0];   /* KICKFIGHT2: he saw the height */
+   const w = P.map((id) => (h[id] || 0) + BOT.prior), tot = w.reduce((a, b) => a + b, 0); let x = r() * tot; for (let i = 0; i < P.length; i++) { x -= w[i]; if (x < 0) return P[i]; } return P[P.length - 1]; }
+-function guessCombo(G, r) { const cur = G.cur, k = cur.k, f = G.f[k], h = G.hab[k].follow, seen = hidKick(G) ? [guessKick(G, r)] : cur.combo.slice(0, cur.i || 1), out = [...seen]; let left = f.st - (cur.i ? 0 : CARDS[seen[0]].cost);
++export function guessCombo(G, r) { const cur = G.cur, k = cur.k, f = G.f[k], h = G.hab[k].follow, seen = hidKick(G) ? [guessKick(G, r)] : cur.combo.slice(0, cur.i || 1), out = [...seen]; let left = f.st - (cur.i ? 0 : CARDS[seen[0]].cost);
+   while (out.length < cur.combo.length) { const prev = out[out.length - 1], P = punchesAt(G, k, distAt(G, out.length)).filter((id) => !out.includes(id) && CARDS[id].cost <= left && !(G.kb && CARDS[id].line === 'kick')); if (!P.length) break;
+     const w = P.map((id) => ((h[prev] || {})[id] || 0) + BOT.prior), tot = w.reduce((a, b) => a + b, 0); let x = r() * tot, id = P[P.length - 1]; for (let i = 0; i < P.length; i++) { x -= w[i]; if (x < 0) { id = P[i]; break; } }
+     out.push(id); left -= CARDS[id].cost; }
+@@ -186,7 +186,8 @@ export function trustOf(G, k) { const o = 1 - k; let t = TR.get(G); if (!t) TR.s
+    throws one punch at a time; shell N = the counter-puncher, countered N times this round, stops slipping, rolling and trading. Both are tells a reader can punish. */
+ const personaLead = (G, k, all) => { if (!BOT.coast || G.f[k].style !== 'out' || G.roundDealt[k] - G.roundDealt[1 - k] < BOT.coast) return all; const one = all.filter((p) => p.combo.length <= 1); return one.length ? one : all; };
+ const personaAns = (G, o, all) => { if (!BOT.shell || G.f[o].style !== 'counter' || (G.f[o].ctrR || 0) < BOT.shell) return all; const safe = all.filter((a) => !['slip', 'roll', 'trade'].includes(a.t)); return safe.length ? safe : all; };
+-function lockPlans(G, k, all) { const out = all;
++export const RS = { leadFilter: null, scen: null };   /* READSTRIP2 hooks: null = main */
++function lockPlans(G, k, all) { const out = RS.leadFilter && !G.sim ? (all.filter(RS.leadFilter).length ? all.filter(RS.leadFilter) : all) : all;
+   if (BOT.reserve && !G.sim && !reserveFree(G, k)) { const f = G.f[k], breath = out.filter((p) => !p.combo.length && !(p.mv && p.mv.some((x) => x.length)) && !p.guard);
+     if (f.st < BOT.reserve) { if (breath.length) return breath; }
+     else { const q = out.filter((p) => f.st - planCost(p) >= BOT.reserve); if (q.length) return q; } }
+@@ -210,7 +211,7 @@ function likelyCombos(G, r) { if (hidKick(G)) return []; const cur = G.cur, k =
+   const rated = out.map((c) => { let v = 0; for (let i = 0; i < seeds.length; i++) { const C = cloneG(G, seeds[i]); C.cur.combo = [...c]; if (C.phase === 'answer') setAnswer(C, habitAnswer(C, us[i])); v += value(G, settle(C), k); } return [v, c]; })   /* in a reaction window the look-ahead settles the window by the rule of thumb */.sort((a, b) => b[0] - a[0]);
+   return rated.slice(0, 3).map((x) => x[1]); }
+ function scenarios(G, r, level, n) { const sc = []; if (level > 1 && G.cur.combo.length > (G.cur.i || 1)) { const top = likelyCombos(G, r); for (let i = 0; i < n; i++) sc.push((i < n / 2 ? top[0] : i < (5 * n) / 6 ? top[1] : null) || guessCombo(G, r)); }
+-  else for (let i = 0; i < n; i++) sc.push(guessCombo(G, r)); return sc.filter(Boolean); }
++  else for (let i = 0; i < n; i++) sc.push(guessCombo(G, r)); return RS.scen && !G.sim ? RS.scen(G, r, level, n, sc.filter(Boolean)) : sc.filter(Boolean); }
+ // FEINT1: the defender cannot see a feint - his look-ahead guesses it from how often this man has opened with one
+ export const feintRate = (G, k) => { const h = G.hab[k]; return ((h.feints || 0) + 0.5) / ((h.leads2 || 0) + 4); };
+ // FEINTANY1: and WHERE in the combination, from the slots he has faked before (0.5 a slot before he has shown one)

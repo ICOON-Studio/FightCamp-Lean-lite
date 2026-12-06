@@ -1,0 +1,191 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Puncher's Chance - click the men (ring test)</title>
+<style>
+:root{--bg:#0d1118;--pan:#161c27;--line:#2b3447;--txt:#e8e4dc;--mut:#9aa3b5;--red:#e0473c;--grn:#4fc35a;--blu:#4a8df0;--gold:#f0c24a}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:var(--txt);font:16px system-ui,Segoe UI,sans-serif;overflow:hidden}
+#scr{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg)}
+#stage{position:absolute;left:0;top:0;width:1920px;height:800px;overflow:hidden;background:#05070c url(img/ring_bg_c.webp) 50% 30%/cover;cursor:crosshair}
+#stage img.man{position:absolute;pointer-events:none;width:1034px;height:1034px;top:-40px;transition:left .25s ease-out,translate .15s}
+.hb{position:absolute;border-radius:40%;cursor:pointer}.hb:hover{outline:2px dashed rgba(255,255,255,.35)}
+.panel{position:absolute;background:rgba(18,23,33,.94);border:1px solid var(--line);border-radius:10px}
+.top{top:18px;height:92px;width:560px;padding:10px 16px}.top b{font-size:22px}.top .nm{color:var(--mut);margin:0 8px}
+.bars{display:flex;gap:10px;margin-top:8px}.bar{flex:1;height:22px;background:#0a0e15;border-radius:4px;position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;transition:width .4s}.bar span{position:absolute;left:6px;top:2px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000}
+#hud0{left:18px}#hud1{right:18px;text-align:right}#hud1 .bars{flex-direction:row-reverse}
+#mid{left:810px;top:18px;width:300px;height:92px;text-align:center;padding-top:8px}#mid .ph{color:var(--mut);letter-spacing:2px;font-size:14px}#mid .sc{font-size:34px;font-weight:800}
+#help{position:absolute;left:600px;top:118px;width:720px;text-align:center;color:#cfd6e4;font-size:14px;text-shadow:0 1px 3px #000}
+#cams{right:18px;top:128px;display:flex;gap:6px;background:none;border:0}#cams button{width:64px;height:38px;font-size:13px;font-weight:700}
+#map{right:18px;bottom:18px;width:250px;height:280px;padding:8px}#map .t{font-size:13px;color:var(--mut);margin-bottom:4px}
+#pick,#hand,#ansp,#react{left:18px;top:300px;width:600px;padding:12px;display:none}#hand{top:240px}#ansp{top:300px}
+.row{display:grid;grid-template-columns:190px 80px 70px 1fr;align-items:center;padding:7px 10px;border-radius:6px;cursor:pointer}.row:hover{background:#232c3d}
+.row.off{opacity:.45;cursor:not-allowed}.row .p{font-weight:800;font-size:20px}.row .d{color:var(--red);font-weight:700}.row .w{color:var(--mut);font-size:14px}
+.ph2{font-size:14px;color:var(--mut);margin-bottom:6px;font-weight:600}
+#feed{left:18px;top:122px;width:520px;padding:8px 12px;font-size:14px;color:#cfd6e4;max-height:170px;overflow:hidden}#feed:empty{display:none}#feed div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bot{position:absolute;left:0;top:800px;width:1920px;height:280px;background:#111620;border-top:1px solid var(--line)}
+#time{position:absolute;left:300px;top:22px;width:1080px;height:26px;display:flex;gap:4px;align-items:center}#time .lb{position:absolute;left:-54px;color:var(--mut);font-weight:700}
+#time .seg{height:26px;background:#c9d0dd;color:#111;border-radius:3px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;flex:none}
+#time .rest{flex:1;height:26px;background:#232b3a;border-radius:3px;color:var(--mut);font-size:13px;padding:4px 10px;white-space:nowrap;overflow:hidden}
+#handb{position:absolute;left:24px;top:64px;width:250px;height:190px}
+.slot{position:absolute;top:64px;width:256px;height:190px;background:#192030;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer}
+.slot.sel{border:2px dashed #fff}.slot.his{background:#2a1a1c;border-color:#5a2a2e;cursor:default}.slot.done{opacity:.5}
+.slot .n{font-size:13px;color:var(--mut)}.slot img{position:absolute;left:12px;top:30px;width:90px;height:120px;object-fit:cover;border-radius:6px}
+.slot .k{position:absolute;left:112px;top:30px;right:8px}.slot .k b{font-size:21px;display:block}.slot .k .p{font-size:34px;font-weight:800}.slot .k .dm{color:var(--red);font-weight:700}.slot .w{color:var(--mut);font-size:14px}
+.slot .sg{position:absolute;left:12px;bottom:8px;right:8px;font-size:12px;color:var(--gold)}.slot.empty{color:var(--mut);text-align:center;padding-top:62px;font-size:17px;cursor:default}
+.btn{position:absolute;left:1442px;width:190px;height:56px;font-size:20px;font-weight:700}
+button{background:#1b2232;color:var(--txt);border:1px solid #3a4560;border-radius:8px;cursor:pointer;font:inherit}button:hover{background:#26304a}button:disabled{opacity:.4;cursor:not-allowed}button.on{background:#3a4f7a;border-color:#7fa3e6}
+#play{position:absolute;left:1650px;top:64px;width:250px;height:190px;background:#eef0f4;color:#111;font-size:30px;font-weight:900}#play small{display:block;font-size:14px;font-weight:600;margin-top:8px}#play:disabled{background:#4a5060;color:#ccc}
+#msg{position:absolute;left:300px;top:52px;width:1080px;text-align:center;color:#ff8b7f;font-size:14px;height:12px}
+.mark{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:3px solid var(--gold);border-radius:50%;pointer-events:none;animation:mk .6s ease-out forwards}@keyframes mk{to{transform:scale(2);opacity:0}}
+#over{position:absolute;inset:0;background:rgba(5,8,12,.86);display:none;align-items:center;justify-content:center;z-index:50}#over .panel{position:relative;width:760px;padding:30px;text-align:center}
+#over h1{margin:0 0 10px;font-size:46px}#over p{color:#cfd6e4;font-size:18px;line-height:1.5}
+#tip{position:absolute;display:none;pointer-events:none;background:#0b0f16;border:1px solid #445;border-radius:6px;padding:6px 10px;font-size:14px;z-index:60;max-width:360px}
+#top3{position:absolute;left:560px;top:130px;width:800px;height:660px;display:none}
+.flash{animation:fl .35s}@keyframes fl{50%{filter:brightness(2.2) saturate(.3)}}
+</style></head><body><div id="scr">
+<div id="stage"><img class="man" id="m0" alt=""><img class="man" id="m1" alt=""><img class="man" id="aimg" alt="" style="display:none;transition:none">
+ <div class="hb" id="hHead" data-tip="Click his head: add the punch most likely to land"></div><div class="hb" id="hBody" data-tip="Click his body: add a body punch"></div>
+ <div class="hb" id="sHead" data-tip="Your head: guard up while you punch"></div><div class="hb" id="sBody" data-tip="Your body: guard up while you punch"></div>
+ <svg id="top3" viewBox="-20 -20 590 610"></svg>
+ <div class="panel top" id="hud0"></div><div class="panel" id="mid"></div><div class="panel top" id="hud1"></div>
+ <div id="help">Click him to punch, the floor to step, yourself to guard. Ring fights go the distance more often than the card fight.</div>
+ <div class="panel" id="cams"><button id="camSide" class="on" title="Side camera">SIDE</button><button id="camShoulder" disabled title="Over your shoulder: comes with the .exe">BACK</button><button id="camTop" title="Top-down">TOP</button></div>
+ <div class="panel" id="feed"></div>
+ <div class="panel" id="pick"></div><div class="panel" id="hand"></div><div class="panel" id="ansp"></div><div class="panel" id="react"></div>
+ <div class="panel" id="map"><div class="t" id="mapt">RING</div><svg id="ring" viewBox="-20 -20 590 590" width="232" height="232"></svg></div>
+</div>
+<div id="bot"><div id="time"><span class="lb">TIME</span></div><div id="msg"></div>
+ <button id="handb" title="Your hand: every punch, its numbers from where you will stand"><div style="font-size:54px">&#127183;</div><div style="font-size:20px;font-weight:700" id="handn">HAND</div></button>
+ <div id="slots"></div>
+ <button class="btn" id="bSlip" style="top:64px">Slip</button><button class="btn" id="bRoll" style="top:130px">Roll</button><button class="btn" id="bClinch" style="top:196px">Clinch</button>
+ <button id="play">PLAY TURN<small id="plays"></small></button></div>
+<div id="over"><div class="panel"><h1 id="ovh"></h1><p id="ovp"></p><p><select id="foe" style="font-size:18px;padding:6px"></select> <button id="again" style="padding:10px 24px;font-size:20px">Fight again</button></p></div></div>
+<div id="tip"></div></div>
+<script src="version.js"></script>
+<script type="module">
+import * as M from './ringclick_ui.js';
+const $ = (id) => document.getElementById(id), S = M.S, C = M.CARDS, ME = 0, HIM = 1;
+const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); $('scr').style.transform = 'scale(' + s + ')'; }; addEventListener('resize', fit); fit();
+let cam = 'side', busy = false, shown = null, bob = 0, hov = null, hovKey = '';
+const ART = { in: 'stepin', back: 'back', sideL: 'circle', sideR: 'circle', circle: 'circle' }, PIC = (id) => 'img/cards/' + (id === 'bcross' ? 'cross' : id) + '.webp';
+const PPX = 1034 / 480, BLUE_C = { r1: 279.5, r2: 309, '': 361 }, RED_C = 177;   /* the guard layers' centres in their 480 px frame (measured) */
+const gapImg = (d) => d <= 60 ? Math.max(80, 102 - (60 - d) * 0.5) : d >= 180 ? 184.5 + (d - 180) * 0.88 : d <= 120 ? 102 + (d - 60) * 29.5 / 60 : 131.5 + (d - 120) * 53 / 60;
+const pose = (d) => (d < 90 ? 'r1' : d < 150 ? 'r2' : '');
+/* the punch itself: fight4's own two-man run for that punch and result at that range (img/anim), red = you, blue = him */
+let ANIM = null; fetch('img/anim/frames.json').then((r) => r.json()).then((j) => { ANIM = j.runs; }).catch(() => {});
+const MV = { jab: 'jab', stiff: 'jab', bjab: 'body_jab', cross: 'cross', bcross: 'body_cross', hook: 'lead_hook', check: 'lead_hook', rhook: 'rear_hook', upper: 'rear_uppercut', bhook: 'body_hook', over: 'overhand' }, MID = { r1: 228, r2: 243, '': 269 };
+async function punchPic(e) { if (!ANIM || !MV[e.id] || cam !== 'side') return false; const res = e.res === 'hit' || e.res === 'crit' ? 'landed' : e.res === 'blocked' ? 'blocked' : 'missed';
+  const base = (e.k === ME ? 'red' : 'blue') + '_' + MV[e.id] + '_' + res, v = e.tile <= 1 ? 'r1' : e.tile === 2 ? 'r2' : '', run = ANIM[base + (v ? '_' + v : '')] ? base + (v ? '_' + v : '') : ANIM[base] ? base : null; if (!run) return false;
+  let row = ANIM[run]; if (!row.files && row.same_as) row = ANIM[row.same_as]; if (!row || !row.files) return false;
+  const vv = run.endsWith('_r1') ? 'r1' : run.endsWith('_r2') ? 'r2' : '', a = $('aimg'); await Promise.all(row.files.map((f) => { const im = new Image(); im.src = 'img/anim/' + f; return im.decode().catch(() => {}); }));
+  a.style.left = (960 - MID[vv] * PPX) + 'px'; a.style.display = ''; $('m0').style.visibility = $('m1').style.visibility = 'hidden';
+  for (let i = 0; i < row.files.length; i++) { a.src = 'img/anim/' + row.files[i]; await wait(Math.max(45, ((row.offs[i + 1] ?? row.offs[i] + 0.1) - row.offs[i]) * 1300)); }
+  await wait(120); a.style.display = 'none'; $('m0').style.visibility = $('m1').style.visibility = ''; return true; }
+function placeMen(d) { const v = pose(d), sfx = v ? '_' + v : '', gap = gapImg(d) * PPX, cx = 960, k = bob % 5, rc = cx - gap / 2, bc = cx + gap / 2;
+  $('m0').src = 'img/layers/blue_guard_bob' + sfx + '_red_' + k + '.webp'; $('m1').src = 'img/layers/blue_guard_bob' + sfx + '_blue_' + k + '.webp';
+  $('m0').style.left = (rc - RED_C * PPX) + 'px'; $('m1').style.left = (bc - BLUE_C[v] * PPX) + 'px';
+  const box = (el, x, y, w, h) => Object.assign($(el).style, { left: x - w / 2 + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+  box('hHead', bc + 25, 160, 120, 120); box('hBody', bc + 10, 290, 160, 190); box('sHead', rc - 25, 170, 120, 120); box('sBody', rc - 10, 300, 160, 180);
+  shown = { d, rc, bc }; }
+setInterval(() => { bob++; if (shown && !busy) placeMen(shown.d); }, 160);
+const bar = (v, max, col, lab) => '<div class="bar"><i style="width:' + Math.max(0, 100 * v / max) + '%;background:' + col + '"></i><span>' + lab + ' ' + Math.max(0, Math.round(v)) + '</span></div>';
+function hud() { const st = M.state(), G = st.G;
+  for (const k of [0, 1]) { const f = G.f[k]; $('hud' + k).innerHTML = (k ? '<span class="nm">' + f.n + '</span><b>HIM</b>' : '<b>YOU</b><span class="nm">' + f.n + '</span>') +
+    '<div class="bars">' + bar(f.head, f.headMax, '#4fc35a', 'Head') + bar(f.body, f.bodyMax, '#d9a13a', 'Body') + bar(f.st, f.stMax, '#4a8df0', 'Stamina') + '</div>'; }
+  const ph = G.over ? 'THE END' : M.myLead() ? 'YOUR LEAD' : M.hisLead() ? 'HIS LEAD: ANSWER' : M.myReact() ? 'YOUR MOMENT' : 'HIS TURN';
+  $('mid').innerHTML = '<div class="ph">ROUND ' + G.round + ' · ' + ph + '</div><div class="sc">' + G.score[0] + ' – ' + G.score[1] + '</div><div class="ph">exchange ' + Math.min(10, G.ex + 1) + ' of 10</div>';
+  $('mapt').textContent = 'RING · ' + M.fmtD(st.d) + ' apart' + (st.ropes[0] ? ' · you on the ropes' : st.ropes[1] ? ' · he is on the ropes' : ''); }
+function ringMap(svgId, big) { const st = M.state(), [x0, y0, x1, y1] = st.pos, sv = $(svgId), end = M.myLead() && S.strip.length ? M.walk().end.x : null, r = big ? 30 : 26;
+  let h = '<rect x="0" y="0" width="550" height="550" fill="#1a2232" stroke="#8a93a8" stroke-width="6"/>' +
+    '<rect x="-12" y="-12" width="24" height="24" fill="#e0473c"/><rect x="538" y="538" width="24" height="24" fill="#4a8df0"/><rect x="538" y="-12" width="24" height="24" fill="#eee"/><rect x="-12" y="538" width="24" height="24" fill="#eee"/>' +
+    '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y1 + '" stroke="#fff" stroke-dasharray="8 6" stroke-width="3"/>';
+  if (end) h += '<circle cx="' + end[0] + '" cy="' + end[1] + '" r="' + r + '" fill="none" stroke="#e0473c" stroke-width="4" stroke-dasharray="6 5"/>';
+  h += '<circle cx="' + x0 + '" cy="' + y0 + '" r="' + r + '" fill="#e0473c"/><circle cx="' + x1 + '" cy="' + y1 + '" r="' + r + '" fill="#4a8df0" style="cursor:pointer"/>';
+  if (big) h += '<text x="275" y="585" fill="#9aa3b5" font-size="20" text-anchor="middle">top-down: click him to punch, the floor to step</text>';
+  sv.innerHTML = h; }
+const pct = (v) => v + '<span style="font-size:16px">%</span>';
+function slots() { const el = $('slots'), N = M.TUNE.seqMax, X = (i) => 300 + i * 270; let h = '';
+  if (M.hisLead() || (busy && S.G.cur && S.G.cur.k === HIM)) { const his = M.hisStrip();
+    his.slice(0, N).forEach((it, i) => { h += '<div class="slot his' + (it.done ? ' done' : '') + '" style="left:' + X(i) + 'px"><div class="n">HIS ' + (i + 1) + '</div>' + (it.t === 'punch' ?
+      '<img src="' + PIC(it.id) + '" alt=""><div class="k"><b>' + C[it.id].n + '</b><span class="p">' + pct(it.hit) + '</span><div class="dm">' + it.dmg + ' to your ' + it.zone + '</div></div><div class="sg">if you take it</div>' :
+      it.t === 'guard' ? '<img src="img/cards/guard.webp" alt=""><div class="k"><b>Guard up</b><div class="w">while he punches</div></div>' : '<img src="img/cards/' + ART[it.st] + '.webp" alt=""><div class="k"><b>' + M.STEP_N[it.st] + '</b></div>') + '</div>'; });
+    el.innerHTML = h; return; }
+  const w = M.myLead() ? M.walk() : { beats: [] }, pv = hov && M.myLead() ? M.previewStep(hov) : null; let i = 0;
+  const now = (b, j) => { const q = pv && !pv.bad && pv.beats[j]; return q && q.t === 'punch' && q.hit !== b.hit ? b.hit + '<span style="font-size:20px;color:var(--gold)"> → ' + q.hit + '%</span>' : pct(b.hit); };
+  for (; i < Math.min(N, w.beats.length); i++) { const b = w.beats[i];
+    h += '<div class="slot' + (S.pick === i ? ' sel' : '') + '" data-slot="' + i + '" style="left:' + X(i) + 'px"><div class="n">' + (i + 1) + '</div>' + (b.t === 'punch' ?
+      '<img src="' + PIC(b.id) + '" alt=""><div class="k"><b>' + C[b.id].n + '</b><span class="p">' + now(b, i) + '</span><div class="dm">' + b.dmg + ' damage</div></div><div class="sg">' + (b.sug ? 'suggested: ' + b.sug + ' · click to change' : 'click to change') + '</div>' :
+      '<img src="img/cards/' + ART[b.st] + '.webp" alt=""><div class="k"><b>' + M.STEP_N[b.st] + '</b><span class="p" style="font-size:26px">' + M.fmtD(b.d) + '</span><div class="w">apart after it</div></div><div class="sg">click to remove · select a punch first to step before it</div>') + '</div>'; }
+  if (i < N) h += '<div class="slot empty" style="left:' + X(i) + 'px">' + (pv ? (pv.bad ? '<b style="color:#ff8b7f">' + pv.bad + '</b>' : M.STEP_N[hov] + ': ' + M.fmtD(pv.d) + ' apart<br>' + (pv.best ? 'then ' + pv.best.n + ' <b style="color:var(--gold)">' + pv.best.hit + '%</b>' : S.strip.length + 1 >= M.TUNE.seqMax ? 'then the strip is full' : 'no punch reaches from there')) : M.myLead() ? 'Click him to add a punch,<br>or the floor to step' + (S.guard ? '<br><b style="color:var(--gold)">+ guard up</b>' : '') : '') + '</div>';
+  el.innerHTML = h; }
+function timeBar() { const t = $('time'); let items = [];
+  if (M.myLead()) items = M.timeOfStrip(); else if (M.hisLead()) items = M.timeOfStrip(M.hisStrip().filter((x) => x.t !== 'guard'));
+  const tot = items.reduce((s, x) => s + x.ms, 0);
+  t.innerHTML = '<span class="lb">TIME</span>' + items.map((x) => '<div class="seg" style="width:' + Math.round(x.ms * 0.36) + 'px">' + x.n + ' ' + (x.ms / 1000).toFixed(2) + '</div>').join('') + '<div class="rest">' + (items.length ? (tot / 1000).toFixed(2) + ' s for the whole turn · the slow ones give him time to read it' : 'how long the turn takes') + '</div>'; }
+function play() { const b = $('play'), s = $('plays');
+  if (M.myLead()) { const p = M.planOf(), n = p.combo.length + p.mv.flat().length + (S.guard ? 1 : 0), why = M.whyNot();
+    b.firstChild.textContent = p.combo.length ? 'PLAY TURN' : p.mv.flat().length ? 'MOVE' : 'BREATHE'; s.textContent = n + ' of ' + M.TUNE.seqMax + ' cards' + (why && why !== 'not a legal combination' ? ' · ' + why : n ? '' : ' · +' + M.TUNE.breathe + ' stamina'); b.disabled = busy; }
+  else if (M.hisLead()) { const a = S.ans || M.answerOptions()[0]; b.firstChild.textContent = 'ANSWER'; s.textContent = a.label + ' · you take ~' + a.take; b.disabled = busy; }
+  else { b.firstChild.textContent = M.myReact() ? 'PICK ABOVE' : S.G.over ? 'THE END' : 'HIS TURN'; s.textContent = ''; b.disabled = true; }
+  for (const id of ['bSlip', 'bRoll', 'bClinch']) { const t = id.slice(1).toLowerCase(), o = M.hisLead() && M.answerOptions().find((x) => x.t === t); $(id).disabled = busy || !o; $(id).classList.toggle('on', !!(S.ans && S.ans.t === t));
+    $(id).title = o ? M.ansName(o) + ': you take ~' + o.take + (o.stop ? ', stops ' + o.stop + '% of his first' : '') : 'answers his lead'; } }
+const rowsHTML = (list, attr) => list.map((o) => '<div class="row' + (o.off ? ' off' : '') + '" ' + attr(o) + '><span class="p" style="font-size:18px">' + o.name + '</span><span class="p">' + (o.hit != null ? o.hit + '%' : '') + '</span><span class="d">' + (o.dmg != null ? o.dmg : '') + '</span><span class="w">' + (o.why || '') + '</span></div>').join('');
+function panels() { for (const p of ['pick', 'hand', 'ansp', 'react']) $(p).style.display = 'none'; if (busy) return;
+  if (M.myReact()) { const o = M.reactOptions(); $('react').innerHTML = '<div class="ph2">' + ({ counter: 'HE MISSED · counter now?', hurt: 'YOU ARE HURT · what now?', press: 'HE IS HURT · press?' }[S.G.win.kind] || 'YOUR MOMENT') + '</div>' + rowsHTML(o.map((x, i) => ({ name: x.label, hit: x.hit, dmg: x.dmg, why: x.t === 'bank' ? '+' + M.TUNE.bank + ' stamina, the exchange ends' : '', i })), (x) => 'data-react="' + x.i + '"'); $('react').style.display = 'block'; return; }
+  if (M.hisLead()) { const o = M.answerOptions(); $('ansp').innerHTML = '<div class="ph2">YOUR ANSWER · click your head (guard high), body (guard low), the floor behind you (step back), him (trade) - or here</div>' +
+    rowsHTML(o.map((x, i) => ({ name: (S.ans && S.ans.label === x.label ? '▶ ' : '') + x.label, hit: x.stop ? x.stop : null, dmg: x.take, why: (x.stop ? 'stops ' + x.stop + '% of his first · ' : '') + 'you take ~' + x.take, i })), (x) => 'data-ans="' + x.i + '"'); $('ansp').style.display = 'block'; return; }
+  if (!M.myLead()) return;
+  if (S.pick != null && S.strip[S.pick]) { const it = S.strip[S.pick];
+    if (it.t === 'punch') { const o = M.options(it.zone, S.pick); $('pick').innerHTML = '<div class="ph2">SLOT ' + (S.pick + 1) + ' · punches that reach his ' + it.zone + ' from there (the suggestion only suggests)</div>' + rowsHTML(o.map((x) => ({ name: (x.id === it.id ? '▶ ' : '') + x.n, hit: x.hit, dmg: x.dmg, why: x.why, off: !x.legal, id: x.id })), (x) => 'data-swap="' + x.id + '"') + '<div class="row" data-rm="1"><span class="w">remove this slot</span></div>'; }
+    else $('pick').innerHTML = '<div class="ph2">SLOT ' + (S.pick + 1) + ' · ' + M.STEP_N[it.st] + '</div><div class="row" data-rm="1"><span class="w">remove this step</span></div>';
+    $('pick').style.display = 'block'; }
+  else if (S.handOpen) { const o = [...M.options('head'), ...M.options('body')].sort((a, b) => b.legal - a.legal || b.hit - a.hit); $('hand').innerHTML = '<div class="ph2">YOUR HAND · from where you will stand (' + M.fmtD(M.walk().end.d) + ' apart)</div>' + rowsHTML(o.map((x) => ({ name: x.n + ' <span class="w">' + C[x.id].zone + '</span>', hit: x.hit, dmg: x.dmg, why: x.why, off: !x.legal, id: x.id })), (x) => 'data-add="' + x.id + '"'); $('hand').style.display = 'block'; } }
+function render() { hud(); slots(); timeBar(); play(); panels(); ringMap('ring'); if (cam === 'top') ringMap('top3', 1); $('msg').textContent = S.msg || ''; $('handn').textContent = 'HAND ' + S.G.f[ME].list.length; if (!busy) placeMen(M.state().d); }
+const short = (e) => { const who = (k) => (k === ME ? 'You' : 'He');
+  if (e.p) return who(e.k) + ': ' + C[e.id].n + ' — ' + ({ hit: 'LANDS ' + e.dmg, crit: 'CRIT ' + e.dmg, miss: 'misses', blocked: 'blocked', slipped: 'slipped', rolled: 'rolled under', short: 'falls short' }[e.res] || e.res);
+  return e.t.replace(/ ?\(rolled[^)]*\)/g, '').replace(/\(([^)]*)\)$/, '').slice(0, 80); };
+function feed(lines) { $('feed').innerHTML = lines.slice(-7).map((e) => '<div style="color:' + (e.p ? (e.k === ME ? '#ffb3ab' : '#a9c8ff') : '#cfd6e4') + '">' + short(e) + '</div>').join(''); }
+const wait = (ms) => new Promise((r) => setTimeout(r, ms * (window.RC_FAST ? 0 : 1)));
+async function replay(log) { if (!log || !log.length) return; busy = true; render(); const seen = [];
+  for (const e of log) { seen.push(e); feed(seen); if (e.d != null) placeMen(e.d);
+    if (e.p) { if (!(window.RC_FAST || await punchPic(e))) { const a = $(e.k === ME ? 'm0' : 'm1'), v = $(e.k === ME ? 'm1' : 'm0'); a.style.translate = (e.k === ME ? 40 : -40) + 'px 0'; await wait(160); a.style.translate = '';
+      if (e.res === 'hit' || e.res === 'crit') { v.classList.remove('flash'); void v.offsetWidth; v.classList.add('flash'); } } hud(); await wait(200); }
+    else if (e.step || e.clinch) await wait(260); else if (e.round || e.kd) { hud(); await wait(700); } }
+  busy = false; }
+async function flow() { const G = S.G; if (G.over) { render(); return showOver(); }
+  if (G.phase === 'lead' && G.lead === HIM) { busy = true; render(); await wait(450); M.hisTurn(); await replay(S.last); S.last = null; return flow(); }
+  render(); }
+function showOver() { const G = S.G; $('ovh').textContent = G.winner === ME ? 'YOU WIN' : G.winner < 0 ? 'A DRAW' : 'YOU LOSE';
+  $('ovp').innerHTML = (G.winner < 0 ? 'Level on the cards' : (G.winner === ME ? 'You win' : 'He wins') + ' by ' + G.how) + '<br>Cards ' + G.score[0] + ' – ' + G.score[1] + ' · knockdowns ' + G.kds[0] + ' – ' + G.kds[1] + '<br>You landed ' + G.f[0].landedN + ' of ' + G.f[0].thrownN + ', he landed ' + G.f[1].landedN + ' of ' + G.f[1].thrownN + ' · ended in round ' + G.round;
+  $('over').style.display = 'flex'; $('tip').style.display = 'none'; }
+const mark = (ev) => { const r = $('stage').getBoundingClientRect(), s = r.width / 1920, m = document.createElement('div'); m.className = 'mark'; m.style.left = (ev.clientX - r.left) / s + 'px'; m.style.top = (ev.clientY - r.top) / s + 'px'; $('stage').appendChild(m); setTimeout(() => m.remove(), 650); };
+const act = (fn, ev) => { if (busy || S.G.over) return; if (ev) mark(ev); const r = fn(); render(); return r; };
+for (const [id, fn] of [['hHead', () => M.clickHim('head')], ['hBody', () => M.clickHim('body')], ['sHead', () => M.clickSelf('head')], ['sBody', () => M.clickSelf('body')]]) $(id).onclick = (e) => { e.stopPropagation(); act(fn, e); };
+function floorDir(ev) { const r = $('stage').getBoundingClientRect(), s = r.width / 1920, x = (ev.clientX - r.left) / s, y = (ev.clientY - r.top) / s;
+  if (y < 480 || !shown) return null; const dy = y - 690; if (Math.abs(dy) > 50 && x > shown.rc - 260 && x < shown.bc + 160) return dy < 0 ? 'sideL' : 'sideR'; return x < shown.rc ? 'back' : 'in'; }
+$('stage').onclick = (ev) => { if (ev.target.closest('.panel') || ev.target.closest('svg') || cam === 'top') return; const d = floorDir(ev); if (d) { act(() => M.clickFloor(d), ev); hov = null; hovKey = ''; render(); } };
+$('stage').onmouseleave = () => { hov = null; hovKey = ''; if (!busy) slots(); };
+const TIPS = { hHead: 'Trade: punch back at his head', hBody: 'Trade: punch back at his body', sHead: 'Guard high', sBody: 'Guard low' };
+$('stage').onmousemove = (ev) => { const d = !ev.target.closest('.panel') && cam === 'side' && floorDir(ev); hov = d || null; if ((hov || '') !== hovKey) { hovKey = hov || ''; if (!busy) slots(); }
+  tip(ev, d ? M.STEP_N[d] + (d === 'sideL' ? ' (away from the camera)' : d === 'sideR' ? ' (toward the camera)' : '') + (M.hisLead() ? (d === 'back' ? ': your answer' : ': only a step back answers him') : '') : ev.target.dataset.tip ? (M.hisLead() ? TIPS[ev.target.id] : ev.target.dataset.tip) : ''); };
+const tip = (ev, t) => { const el = $('tip'); if (!t) { el.style.display = 'none'; return; } const r = $('scr').getBoundingClientRect(), s = r.width / 1920; el.textContent = t; el.style.display = 'block'; el.style.left = (ev.clientX - r.left) / s + 18 + 'px'; el.style.top = (ev.clientY - r.top) / s + 18 + 'px'; };
+function mapDir(svg, ev) { const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, sc = Math.min(r.width / vb.width, r.height / vb.height), ox = (r.width - vb.width * sc) / 2, oy = (r.height - vb.height * sc) / 2;
+  const x = vb.x + (ev.clientX - r.left - ox) / sc, y = vb.y + (ev.clientY - r.top - oy) / sc, [x0, y0, x1, y1] = M.state().pos;
+  if (Math.hypot(x - x1, y - y1) < 34) return 'him'; const L = Math.hypot(x1 - x0, y1 - y0) || 1, ux = (x1 - x0) / L, uy = (y1 - y0) / L, vx = x - x0, vy = y - y0, h = Math.hypot(vx, vy) || 1, dot = (vx * ux + vy * uy) / h;
+  return dot > 0.7 ? 'in' : dot < -0.7 ? 'back' : (vx * -uy + vy * ux) > 0 ? 'sideL' : 'sideR'; }
+for (const id of ['ring', 'top3']) $(id).onclick = (ev) => { ev.stopPropagation(); const d = mapDir($(id), ev); if (d === 'him') act(() => M.clickHim('head')); else act(() => (M.hisLead() ? M.clickFloor(d) : M.clickFloor(d))); };
+$('slots').onclick = (ev) => { const s = ev.target.closest('[data-slot]'); if (!s || busy || !M.myLead()) return; const i = +s.dataset.slot;
+  if (S.strip[i] && S.strip[i].t === 'step') { M.removeSlot(i); render(); return; } S.pick = S.pick === i ? null : i; S.handOpen = false; render(); };
+$('scr').addEventListener('click', (ev) => { const t = ev.target.closest('[data-swap],[data-rm],[data-add],[data-ans],[data-react]'); if (!t || busy) return;
+  if (t.dataset.swap) act(() => M.swapSlot(S.pick, t.dataset.swap)); else if (t.dataset.rm) act(() => M.removeSlot(S.pick));
+  else if (t.dataset.add) act(() => M.addCard(t.dataset.add)); else if (t.dataset.ans) act(() => M.pickAnswer(M.answerOptions()[+t.dataset.ans]));
+  else if (t.dataset.react) { M.pickReact(M.reactOptions()[+t.dataset.react]); replay(S.last).then(() => { S.last = null; flow(); }); } });
+$('handb').onclick = () => { S.handOpen = !S.handOpen; S.pick = null; render(); };
+$('bSlip').onclick = () => act(() => M.button('slip')); $('bRoll').onclick = () => act(() => M.button('roll')); $('bClinch').onclick = () => act(() => M.button('clinch'));
+$('play').onclick = async () => { if (busy) return; const r = M.myLead() ? M.playTurn() : M.hisLead() ? M.playAnswer() : null; if (!r) return render(); S.handOpen = false; await replay(r); S.last = null; flow(); };
+const setCam = (c) => { cam = c; $('camSide').classList.toggle('on', c === 'side'); $('camTop').classList.toggle('on', c === 'top'); $('top3').style.display = c === 'top' ? 'block' : 'none'; for (const m of ['m0', 'm1']) $(m).style.visibility = c === 'top' ? 'hidden' : ''; render(); };
+$('camSide').onclick = () => setCam('side'); $('camTop').onclick = () => setCam('top');
+$('foe').innerHTML = Object.entries(M.FOES).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('');
+const start = (seed) => { M.newBout($('foe').value || 'outboxer', seed || Date.now() % 1e9); $('over').style.display = 'none'; feed([]); flow(); };
+$('again').onclick = () => start();
+window.RC = { M, S, render, flow, replay, start, setCam, isBusy: () => busy };
+const q = new URLSearchParams(location.search); if (q.get('foe')) $('foe').value = q.get('foe'); start(+(q.get('seed') || 0));
+</script></body></html>

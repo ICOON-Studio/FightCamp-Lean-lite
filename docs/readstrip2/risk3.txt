@@ -1,0 +1,10 @@
+RISK3 the boxing cards today (main 207c92d5a): punches in hand that reach, per range and lane
+RISK3 Silk (out) Close: 7 punches - HIGH 5 [Jab, Cross, Left Hook, Stiff Jab, Check Hook] LOW 2 [Body Jab, Body Cross]
+RISK3 Silk (out) Mid: 6 punches - HIGH 4 [Jab, Cross, Stiff Jab, Check Hook] LOW 2 [Body Jab, Body Cross]
+RISK3 Silk (out) Long: 5 punches - HIGH 3 [Jab, Cross, Stiff Jab] LOW 2 [Body Jab, Body Cross]
+RISK3 Iron (press) Close: 7 punches - HIGH 5 [Jab, Cross, Left Hook, Overhand, Uppercut] LOW 2 [Body Jab, Left Body Hook]
+RISK3 Iron (press) Mid: 4 punches - HIGH 3 [Jab, Cross, Overhand] LOW 1 [Body Jab]  <-- one LOW punch: the lane names it
+RISK3 Iron (press) Long: 0 punches - HIGH 0 [] LOW 0 []  <-- FEWER THAN 3: the movement names the punch  <-- no LOW punch
+RISK3 Ghost (counter) Close: 6 punches - HIGH 4 [Jab, Cross, Left Hook, Right Hook] LOW 2 [Body Jab, Left Body Hook]
+RISK3 Ghost (counter) Mid: 3 punches - HIGH 2 [Jab, Cross] LOW 1 [Body Jab]  <-- one LOW punch: the lane names it
+RISK3 Ghost (counter) Long: 0 punches - HIGH 0 [] LOW 0 []  <-- FEWER THAN 3: the movement names the punch  <-- no LOW punch
