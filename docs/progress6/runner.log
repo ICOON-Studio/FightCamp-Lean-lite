@@ -1,0 +1,84 @@
+2026-12-05T23:47:46.894Z start: set ctl, 14 jobs, 2 at a time, N=20
+2026-12-05T23:56:14.865Z usable v usable seed 2 N=20 res=0: rc 0 row written
+2026-12-05T23:56:18.618Z usable v usable seed 1 N=20 res=0: rc 0 row written
+2026-12-06T00:04:47.741Z usable v usable seed 1 N=20 res=3: rc 0 row written
+2026-12-06T00:04:49.568Z usable v usable seed 2 N=20 res=3: rc 0 row written
+2026-12-06T00:14:02.589Z usable v usable seed 2 N=20 res=6: rc 0 row written
+2026-12-06T00:14:16.410Z usable v usable seed 1 N=20 res=6: rc 0 row written
+2026-12-06T00:24:08.933Z usable v usable seed 3 N=20 res=6: rc 0 row written
+2026-12-06T00:24:29.953Z usable v usable seed 4 N=20 res=6: rc 0 row written
+2026-12-06T00:33:00.121Z usable v usable seed 1 N=20 res=0v6: rc 0 row written
+2026-12-06T00:33:02.622Z usable v usable seed 2 N=20 res=0v6: rc 0 row written
+2026-12-06T00:38:26.987Z pickOver v pickRhook seed 2 N=20 res=6: rc 0 row written
+2026-12-06T00:38:34.584Z pickOver v pickRhook seed 1 N=20 res=6: rc 0 row written
+2026-12-06T00:43:49.522Z pickOver v pickRhook seed 4 N=20 res=6: rc 0 row written
+2026-12-06T00:43:57.124Z pickOver v pickRhook seed 3 N=20 res=6: rc 0 row written
+2026-12-06T00:43:57.124Z PROGRESS6 QUEUE DONE (set ctl, N=20)
+2026-12-06T00:44:46.320Z start: set lever, 4 jobs, 2 at a time, N=20
+2026-12-06T00:52:24.434Z cheap1_over v usable seed 1 N=20 res=6: rc 0 row written
+2026-12-06T00:52:28.630Z cheap1_over v usable seed 2 N=20 res=6: rc 0 row written
+2026-12-06T01:00:15.918Z cheap1_over v usable seed 4 N=20 res=6: rc 0 row written
+2026-12-06T01:00:21.053Z cheap1_over v usable seed 3 N=20 res=6: rc 0 row written
+2026-12-06T01:00:21.053Z PROGRESS6 QUEUE DONE (set lever, N=20)
+2026-12-06T01:00:50.213Z start: set family, 16 jobs, 2 at a time, N=20
+2026-12-06T01:09:02.106Z engine2 v usable seed 1 N=20 res=6: rc 0 row written
+2026-12-06T01:09:10.255Z engine2 v usable seed 2 N=20 res=6: rc 0 row written
+2026-12-06T01:17:05.933Z engine2 v usable seed 3 N=20 res=6: rc 0 row written
+2026-12-06T01:17:06.338Z engine2 v usable seed 4 N=20 res=6: rc 0 row written
+2026-12-06T01:24:48.045Z engine3 v usable seed 2 N=20 res=6: rc 0 row written
+2026-12-06T01:24:48.059Z engine3 v usable seed 1 N=20 res=6: rc 0 row written
+2026-12-06T01:32:22.318Z engine3 v usable seed 4 N=20 res=6: rc 0 row written
+2026-12-06T01:32:29.029Z engine3 v usable seed 3 N=20 res=6: rc 0 row written
+2026-12-06T01:40:02.057Z jabpayR v usable seed 1 N=20 res=6: rc 0 row written
+2026-12-06T01:40:22.585Z jabpayR v usable seed 2 N=20 res=6: rc 0 row written
+2026-12-06T01:49:39.084Z jabpayR v usable seed 3 N=20 res=6: rc 0 row written
+2026-12-06T01:49:48.655Z jabpayR v usable seed 4 N=20 res=6: rc 0 row written
+2026-12-06T01:59:23.713Z heavy2c1 v usable seed 2 N=20 res=6: rc 0 row written
+2026-12-06T01:59:25.123Z heavy2c1 v usable seed 1 N=20 res=6: rc 0 row written
+2026-12-06T02:08:34.644Z heavy2c1 v usable seed 4 N=20 res=6: rc 0 row written
+2026-12-06T02:08:54.762Z heavy2c1 v usable seed 3 N=20 res=6: rc 0 row written
+2026-12-06T02:08:54.762Z PROGRESS6 QUEUE DONE (set family, N=20)
+2026-12-06T02:09:35.000Z start: set engine2:usable:0:6::5 6 7 8,jabpayR:usable:0:6::5 6 7 8,heavy2c1:usable:0:6::5 6 7 8, 12 jobs, 2 at a time, N=20
+2026-12-06T02:19:08.971Z engine2 v usable seed 6 N=20 res=6: rc 0 row written
+2026-12-06T02:19:09.050Z engine2 v usable seed 5 N=20 res=6: rc 0 row written
+2026-12-06T02:28:22.471Z engine2 v usable seed 8 N=20 res=6: rc 0 row written
+2026-12-06T02:28:33.930Z engine2 v usable seed 7 N=20 res=6: rc 0 row written
+2026-12-06T02:36:35.718Z jabpayR v usable seed 5 N=20 res=6: rc 0 row written
+2026-12-06T02:36:51.193Z jabpayR v usable seed 6 N=20 res=6: rc 0 row written
+2026-12-06T02:46:35.204Z jabpayR v usable seed 7 N=20 res=6: rc 0 row written
+2026-12-06T02:46:44.584Z jabpayR v usable seed 8 N=20 res=6: rc 0 row written
+2026-12-06T02:56:37.596Z heavy2c1 v usable seed 6 N=20 res=6: rc 0 row written
+2026-12-06T02:56:50.268Z heavy2c1 v usable seed 5 N=20 res=6: rc 0 row written
+2026-12-06T03:06:12.233Z heavy2c1 v usable seed 8 N=20 res=6: rc 0 row written
+2026-12-06T03:06:43.496Z heavy2c1 v usable seed 7 N=20 res=6: rc 0 row written
+2026-12-06T03:06:43.496Z PROGRESS6 QUEUE DONE (set engine2:usable:0:6::5 6 7 8,jabpayR:usable:0:6::5 6 7 8,heavy2c1:usable:0:6::5 6 7 8, N=20)
+2026-12-06T03:07:10.759Z start: set engine3:usable:0:6:block:1 2 3 4,engine3:usable:0:6:slip:1 2 3 4,engine3:usable:0:6:back:1 2 3 4,engine3:usable:0:6:trade:1 2 3 4,engine3:usable:0:6:clinch:1 2 3 4,engine3:usable:0:6:combo:1 2 3 4,engine3:usable:0:6:body:1 2 3 4, 28 jobs, 2 at a time, N=20
+2026-12-06T03:14:07.257Z engine3 v usable seed 2 N=20 res=6 fp=block: rc 0 row written
+2026-12-06T03:14:27.459Z engine3 v usable seed 1 N=20 res=6 fp=block: rc 0 row written
+2026-12-06T03:21:17.377Z engine3 v usable seed 3 N=20 res=6 fp=block: rc 0 row written
+2026-12-06T03:21:43.302Z engine3 v usable seed 4 N=20 res=6 fp=block: rc 0 row written
+2026-12-06T03:25:32.844Z engine3 v usable seed 1 N=20 res=6 fp=slip: rc 0 row written
+2026-12-06T03:25:56.047Z engine3 v usable seed 2 N=20 res=6 fp=slip: rc 0 row written
+2026-12-06T03:29:58.333Z engine3 v usable seed 3 N=20 res=6 fp=slip: rc 0 row written
+2026-12-06T03:30:10.134Z engine3 v usable seed 4 N=20 res=6 fp=slip: rc 0 row written
+2026-12-06T03:37:14.173Z engine3 v usable seed 2 N=20 res=6 fp=back: rc 0 row written
+2026-12-06T03:37:30.232Z engine3 v usable seed 1 N=20 res=6 fp=back: rc 0 row written
+2026-12-06T03:44:24.522Z engine3 v usable seed 3 N=20 res=6 fp=back: rc 0 row written
+2026-12-06T03:44:51.730Z engine3 v usable seed 4 N=20 res=6 fp=back: rc 0 row written
+2026-12-06T03:49:13.065Z engine3 v usable seed 1 N=20 res=6 fp=trade: rc 0 row written
+2026-12-06T03:49:41.731Z engine3 v usable seed 2 N=20 res=6 fp=trade: rc 0 row written
+2026-12-06T03:53:55.461Z engine3 v usable seed 3 N=20 res=6 fp=trade: rc 0 row written
+2026-12-06T03:54:34.499Z engine3 v usable seed 4 N=20 res=6 fp=trade: rc 0 row written
+2026-12-06T04:01:31.023Z engine3 v usable seed 1 N=20 res=6 fp=clinch: rc 0 row written
+2026-12-06T04:01:46.064Z engine3 v usable seed 2 N=20 res=6 fp=clinch: rc 0 row written
+2026-12-06T04:08:45.185Z engine3 v usable seed 3 N=20 res=6 fp=clinch: rc 0 row written
+2026-12-06T04:09:03.787Z engine3 v usable seed 4 N=20 res=6 fp=clinch: rc 0 row written
+2026-12-06T04:16:08.437Z engine3 v usable seed 1 N=20 res=6 fp=combo: rc 0 row written
+2026-12-06T04:16:11.926Z engine3 v usable seed 2 N=20 res=6 fp=combo: rc 0 row written
+2026-12-06T04:23:18.428Z engine3 v usable seed 3 N=20 res=6 fp=combo: rc 0 row written
+2026-12-06T04:23:21.884Z engine3 v usable seed 4 N=20 res=6 fp=combo: rc 0 row written
+2026-12-06T04:27:49.238Z engine3 v usable seed 2 N=20 res=6 fp=body: rc 0 row written
+2026-12-06T04:27:59.018Z engine3 v usable seed 1 N=20 res=6 fp=body: rc 0 row written
+2026-12-06T04:32:31.813Z engine3 v usable seed 4 N=20 res=6 fp=body: rc 0 row written
+2026-12-06T04:32:35.711Z engine3 v usable seed 3 N=20 res=6 fp=body: rc 0 row written
+2026-12-06T04:32:35.711Z PROGRESS6 QUEUE DONE (set engine3:usable:0:6:block:1 2 3 4,engine3:usable:0:6:slip:1 2 3 4,engine3:usable:0:6:back:1 2 3 4,engine3:usable:0:6:trade:1 2 3 4,engine3:usable:0:6:clinch:1 2 3 4,engine3:usable:0:6:combo:1 2 3 4,engine3:usable:0:6:body:1 2 3 4, N=20)

@@ -38,7 +38,7 @@ None: our own engine.
 - One-rep trial (20 bouts, control, reserve 6) first: it must reproduce PROGRESS5's baseline within the noise.
 
 ## Contract
-OWNS: proto/twohands/tools/progress6/**, docs/PROGRESS6_RESULT.md.
+OWNS: proto/twohands/tools/progress6/**, docs/PROGRESS6_RESULT.md, docs/progress6/**
 RED_TEST: none (a probe); the trial must reproduce PROGRESS5's control 50.8 +/- 4.5 and early 45.8.
 REGRESSION: `node proto/twohands/core/fight4_check.mjs` passes unchanged; `git diff --stat origin/main -- proto/twohands/core` is empty.
 VISUAL: none.

@@ -50,16 +50,6 @@
    "status": "blocked",
    "note": "tab c31 closed for DECKS1 (6-tab cap) while it waited on SHARPMEN2; part A test in docs/REPLAY3D2_RESULT.md; relaunch for the stills once SHARPMEN2 ships"
   },
-  "PROGRESS6": {
-   "id": "PROGRESS6",
-   "status": "running",
-   "seat": "arena",
-   "agent": "Arena agent (cloud, chat 01a2488d-3786-7de1-b6d2-c0eeef254c76)",
-   "started": "2026-12-06T01:42",
-   "eta": "2-4 h",
-   "title": "Why every upgrade ends fights early: the bot's stamina reserve, the bar re-set, Engine re-sized",
-   "brief": "ops/research/TASK_PROGRESS6.md"
-  },
   "SYNERGY2A": {
    "id": "SYNERGY2A",
    "status": "running",
@@ -100,6 +90,16 @@
    "eta": "3-5 h",
    "title": "Defence 7: silk habits that fire, a readable COVER at the right size, the learner at 960 bouts",
    "brief": "ops/research/TASK_DEFENCE7.md"
+  },
+  "GROUNDFIX3": {
+   "id": "GROUNDFIX3",
+   "status": "running",
+   "seat": "ziva",
+   "agent": "Ziva (Godot editor hidden, wt/ZIVA_LEAN, branch ziva/groundfix3, chat at 127.0.0.1:7012)",
+   "started": "2026-12-06T06:57",
+   "eta": "2-4 h",
+   "title": "Ground: the pose code's roll memory (the hard sweep ends 13 cm inside the other man)",
+   "brief": "ops/research/TASK_GROUNDFIX3.md"
   }
  },
  "codex_budget": {

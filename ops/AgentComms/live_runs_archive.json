@@ -27490,6 +27490,18 @@
    "eta": "3-4 hours",
    "note": "finished by Claude S602, docs/DEFENCE6_RESULT.md: knower 71.5 / learner 55.2 v hedge (bars pass), best fixed plan 47.9; iron 57.5 predates; silk habits under-followed -> DEFENCE7",
    "landed": "2026-12-06T05:54"
+  },
+  {
+   "id": "PROGRESS6",
+   "status": "landed",
+   "seat": "arena",
+   "agent": "Arena agent (cloud, chat 01a2488d-3786-7de1-b6d2-c0eeef254c76)",
+   "started": "2026-12-06T01:42",
+   "eta": "2-4 h",
+   "title": "Why every upgrade ends fights early: the bot's stamina reserve, the bar re-set, Engine re-sized",
+   "brief": "ops/research/TASK_PROGRESS6.md",
+   "landed": "2026-12-06T06:42",
+   "note": "merged ef4452b3c: BOT.reserve is the early-ending cause; early bar +14.9 (v the -1 stamina lever); Engine +3 56.1 PASS, Sharp hands 54.6 cleanest, Heavy 53.3 edge, Engine +2 fails. Fixed-plan check used the house LINES only, not a grid search: the scale-up probe must grid-search"
   }
  ],
  "KNOWBUILD1": {
