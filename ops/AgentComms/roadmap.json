@@ -5,12 +5,12 @@
  "now": {
   "id": "S604",
   "owner": "claude",
-  "updated": "2026-12-06 S605",
+  "updated": "2026-12-07 00:25 S605",
   "summary": "S604: merged READSTRIP2 (failed: the strip pays ~5 in 100), PROGRESS7 (the 72% fixed plan), RINGCLICK1 (playable click page), SYNERGY2B (failed: effects too small) -> LEVERS_SCOPE (METHOD). Women's overhand from the HD lift in the game. Feint from the first click (web; the .exe had it). Cut punches say why (tile + verdict, both homes); WON IT FOR YOU/HIM. The ? page as a classic board (his 4 over your 4). RUNSCOPE + RUNDESIGN3 running (his Q-416/417). Q-422 Cartwheel plan, Q-423 fix the core first.",
   "last_working_commit": "804d71078",
   "verified_playable": "Builds/FightCamp.exe 6 Dec 05:44 (RESOLVE4B in): fight4_roundcount / verdict_card / resolve / resolve_fit / resolve_why / screen / rules_match / file_limits PASS on main 8cc5456f4. Web fight page v0.602.2.",
   "incomplete_blocked": "Running: LIVEGUARD5 / SYNERGY2A / PROGRESS7 (PC tabs c8 c6 c7), GROUNDFIX6 (Ziva), RING2D2 / DEFENCE7 (Arena, daily limit until 00:17). Waiting on him: Q-414 overhand route.",
-  "next_action": "Launch QFORMAT1 and HUDQ1 (briefs ready, ops/research/TASK_*.md) the moment the watchdog is not RED (memory: his game was running); collect cup round 3 (ops/research/cup598/r3/table.md, the ? rules); collect LOCK3 and re-measure its passer under the ? view; his pick Q-430 (HUD layout A / B) decides HUDQ1's board; Q-427..429 still open.",
+  "next_action": "FIRST the rename clean-up (E:\\FightCamp -> E:\\PunchersChance, his 'Yes, at session end'; NEXT_SESSION_PROMPT.md top section). Then: collect LOCK3 and brief its next round with the QFORMAT1 finding; launch HUDQ1 (layout A); write ECON_SCOPE from Kalli + Dola + John.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
    "Q-S294-422 Cartwheel",
@@ -31,7 +31,7 @@
   "method_anim_level": "S600 12:30, on the four gaps to his reference video (guard never still, the hit man moves before contact, whole-body punches, low close camera): \"fix all those to match their level you have footage to compare and reference now\"; on the twisted hit pictures: \"try to find real footqage from youtube,pinterest or whaver source (check research too for footage) and compare your animations with the videos\". PROGRAM: LIVEGUARD1 -> REFHIT1 (real film beside ours) -> MOVEPUNCH -> 3 camera mock-ups for his eye -> KO crumple. Poses / contact sheets to his eye before anything is installed.",
   "method_ringclick": "RINGCLICK (S601): THE CLICK FLOW IS FIGHT4'S LEAD-AND-ANSWER ON A REAL RING, NOT THE S578 GRID (that one failed on commitment). THE RULES ARE PROBED FIRST (RING2D1), THE MOVEMENT IS FILMED FIRST (RINGMOVE1); NOTHING REPLACES FIGHT4 BEFORE HE HAS PLAYED THE PAGE. Scope: ops/research/RINGCLICK_SCOPE_S601.md.",
   "method_levers": "## METHOD (S604, the card fight's core; LEVERS_SCOPE_S604.md): ONE ANSWER DOMINATES AND EVERY CHOICE IS TOO SMALL - PROGRESS7 / LOCK2 / SYNERGY2B / READSTRIP2 agree: one fixed plan (body-first lead + block the shown zone) wins 72%, and no read, effect, card or upgrade moves a bout by 5. No new READSTRIP / SYNERGY / PROGRESS / LOCK patch round until the scope's phases are built: LOCK3 (the zone answer), LEVERS1 (bigger exchanges), then re-run what waited. Board Q-423.",
-  "method_format": "THE FINAL FORMAT (S605, FORMAT_SCOPE_S605.md, his 'This is most likely the final format'): the card fight with the ? strip, played by clicking the body, two strips of 4. Every balance number is re-taken UNDER THE ? VIEW and at four fighter tiers (QFORMAT1) before any fix is ported; LEVERS1 is briefed on the ? format with THE EYE as the read lever."
+  "method_format": "S605: the ? strip + click the body + two strips of 4 is the final format. QFORMAT1 (docs/QFORMAT1_RESULT.md): THE BLOCK ITSELF is the dominant answer - blocking a fixed zone blind wins 73-77%, the same as blocking the shown zone; no block 34-43%. Hiding the first punch fixes nothing; a wrong-zone block must become clearly worse than a right one before read / eye / strip work can pay."
  },
  "next": "S602: see NEXT_SESSION_PROMPT.md - collect RINGMOVE1's film for his eye, the two Arena pull requests, Ziva and Dola; then the click-flow mock-up.",
  "assessment": {
@@ -5655,7 +5655,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-06 21:07 board_sync",
+  "updated": "2026-12-06 21:41 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5959,12 +5959,6 @@
     "who": "Opus 5.5 console worker (PC, tab c5 of S604, wt/practice1)",
     "started": "2026-12-06T21:35",
     "run": "PRACTICE1"
-   },
-   {
-    "title": "Cup round 3 on the ? rules: Opus, Fable and John play it and rate it (watch live at 127.0.0.1:8799)",
-    "who": "Claude (node, this PC)",
-    "started": "2026-12-06T21:10",
-    "run": "CUP3"
    }
   ],
   "next": [
@@ -7057,6 +7051,14 @@
     {
      "text": "HUD + 9 menus drawn (mock-ups)",
      "who": "claude"
+    },
+    {
+     "text": "? rules balance: the block wins",
+     "who": "claude"
+    },
+    {
+     "text": "Rename script ready, dry run ok",
+     "who": "claude"
     }
    ],
    "now": [
@@ -7204,6 +7206,10 @@
     },
     {
      "text": "QFORMAT1: balance under ? view",
+     "who": "claude"
+    },
+    {
+     "text": "Clean old folder name from tools",
      "who": "claude"
     }
    ],

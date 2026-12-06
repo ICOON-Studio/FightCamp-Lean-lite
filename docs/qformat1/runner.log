@@ -1,0 +1,33 @@
+2026-12-06T19:38:09.206Z start docs/qformat1/queueA.txt: 24 jobs (0 already done), 1 at a time
+2026-12-06T19:42:34.269Z shown plan=bjab.bhook.rhook_in_zone_f view=shown lv=1 seed=11 n=120: rc 0 row written
+2026-12-06T19:46:58.585Z qH plan=bjab.bhook.rhook_in_zone_f view=q fb=H lv=1 seed=11 n=120: rc 0 row written
+2026-12-06T19:51:58.523Z qM plan=bjab.bhook.rhook_in_zone_f view=q fb=M lv=1 seed=11 n=120: rc 0 row written
+2026-12-06T19:52:10.488Z watchdog RED: waiting
+2026-12-06T19:57:21.638Z watchdog RED: waiting
+2026-12-06T20:02:34.091Z watchdog RED: waiting
+2026-12-06T20:07:45.666Z watchdog RED: waiting
+2026-12-06T20:17:30.722Z qN plan=bjab.bhook.rhook_in_zone_f view=q fb=N lv=1 seed=11 n=120: rc 0 row written
+2026-12-06T20:22:24.579Z shown plan=bjab.bhook.rhook_in_zone_f view=shown lv=1 seed=12 n=120: rc 0 row written
+2026-12-06T20:27:33.491Z qH plan=bjab.bhook.rhook_in_zone_f view=q fb=H lv=1 seed=12 n=120: rc 0 row written
+2026-12-06T20:32:54.055Z qM plan=bjab.bhook.rhook_in_zone_f view=q fb=M lv=1 seed=12 n=120: rc 0 row written
+2026-12-06T20:33:06.153Z watchdog RED: waiting
+2026-12-06T20:43:21.633Z qN plan=bjab.bhook.rhook_in_zone_f view=q fb=N lv=1 seed=12 n=120: rc 0 row written
+2026-12-06T20:50:30.283Z shown plan=bjab.bhook.rhook_in_zone_f view=shown lv=2 seed=11 n=120: rc 0 row written
+2026-12-06T20:58:38.463Z qH plan=bjab.bhook.rhook_in_zone_f view=q fb=H lv=2 seed=11 n=120: rc 0 row written
+2026-12-06T21:05:31.184Z qM plan=bjab.bhook.rhook_in_zone_f view=q fb=M lv=2 seed=11 n=120: rc 0 row written
+2026-12-06T21:05:43.360Z watchdog RED: waiting
+2026-12-06T21:14:34.409Z qN plan=bjab.bhook.rhook_in_zone_f view=q fb=N lv=2 seed=11 n=120: rc 0 row written
+2026-12-06T21:19:23.527Z shown plan=bjab.bhook.rhook_in_zone_f view=shown lv=2 seed=12 n=120: rc 0 row written
+2026-12-06T21:24:19.435Z qH plan=bjab.bhook.rhook_in_zone_f view=q fb=H lv=2 seed=12 n=120: rc 0 row written
+2026-12-06T21:28:15.485Z qM plan=bjab.bhook.rhook_in_zone_f view=q fb=M lv=2 seed=12 n=120: rc 0 row written
+2026-12-06T21:28:26.858Z watchdog RED: waiting
+2026-12-06T21:37:57.150Z qN plan=bjab.bhook.rhook_in_zone_f view=q fb=N lv=2 seed=12 n=120: rc 0 row written
+2026-12-06T21:42:05.760Z qHr1 plan=bjab.bhook.rhook_in_zone_f view=q fb=H read=1 lv=1 seed=11 n=120: rc 0 row written
+2026-12-06T21:46:20.640Z qHr2 plan=bjab.bhook.rhook_in_zone_f view=q fb=H read=2 lv=1 seed=11 n=120: rc 0 row written
+2026-12-06T21:50:05.953Z qHr1 plan=bjab.bhook.rhook_in_zone_f view=q fb=H read=1 lv=1 seed=12 n=120: rc 0 row written
+2026-12-06T21:54:15.077Z qHr2 plan=bjab.bhook.rhook_in_zone_f view=q fb=H read=2 lv=1 seed=12 n=120: rc 0 row written
+2026-12-06T21:59:03.056Z qHr1 plan=bjab.bhook.rhook_in_zone_f view=q fb=H read=1 lv=2 seed=11 n=120: rc 0 row written
+2026-12-06T22:03:46.015Z qHr2 plan=bjab.bhook.rhook_in_zone_f view=q fb=H read=2 lv=2 seed=11 n=120: rc 0 row written
+2026-12-06T22:08:23.984Z qHr1 plan=bjab.bhook.rhook_in_zone_f view=q fb=H read=1 lv=2 seed=12 n=120: rc 0 row written
+2026-12-06T22:12:52.878Z qHr2 plan=bjab.bhook.rhook_in_zone_f view=q fb=H read=2 lv=2 seed=12 n=120: rc 0 row written
+2026-12-06T22:12:52.878Z QUEUE DONE docs/qformat1/queueA.txt
