@@ -40,7 +40,7 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
   G = at(2); dice(G, [1]); setLead(G, { step: 'none', combo: ['cross'] }); setAnswer(G, { t: 'slip' }); react(G, { t: 'stay' }); t('staying covered: all stopped, the lead goes over', G.lead === 1 && G.pts[1] === 0);
   G = at(2, 'iron', 'silk'); dice(G, [99]); setLead(G, { step: 'none', combo: ['over'] }); setAnswer(G, { t: 'none' }); t('a missed heavy punch hands the lead over', G.lead === 1); }
 // 5 the answers
-{ let G = at(1); dice(G, [1]); setLead(G, { step: 'none', combo: ['hook'] }); setAnswer(G, { t: 'back' }); t('step back: he falls short and keeps the lead', dist(G) === 2 && G.lead === 0 && G.pts[0] === 0);
+{ let G = at(1); dice(G, [1]); setLead(G, { step: 'none', combo: ['hook'] }); setAnswer(G, { t: 'back' }); t('step back: he falls short - nothing landed, nothing stopped: level, so the lead changes hands (leadMore 2, LOCK2; it stayed with him before)', dist(G) === 2 && G.lead === 1 && G.pts[0] === 0);
   G = at(1); dice(G, [99, 50]); const h = G.f[1].head; setLead(G, { step: 'none', combo: ['hook'] }); setAnswer(G, { t: 'back' }); t('a failed step back has no defence', G.f[1].head < h);
   G = at(2); dice(G, [50, 1]); const s0 = G.f[0].st, s1 = G.f[1].st; setLead(G, { step: 'none', combo: ['jab', 'cross'] }); setAnswer(G, { t: 'clinch' });
   t('clinch at Mid: the first punch comes, the rest never', G.pts[0] === 1 && G.f[0].st === Math.min(G.f[0].stMax, s0 - 1 + TUNE.clinchBack + TUNE.stBack)); t('the clinch costs him and gives both some back', G.f[1].st === Math.min(G.f[1].stMax, s1 - TUNE.clinchCost + TUNE.clinchBack + TUNE.stBack)); t('the faster man leads after the break', G.lead === 0 && dist(G) === 2);
@@ -89,15 +89,16 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
   t('counterLead 0: a counter that is no crit leaves the lead', countered() === 1 && sw({ counterLead: 0 }, countered) === 0);
   const walked = () => { const G = at(3, 'silk', 'iron'); dice(G, [1, 99, 50]); setLead(G, { step: 'none', combo: ['jab', 'cross'] }); setAnswer(G, { t: 'block', zone: 'head' }); return dist(G); };
   t('walkThrough 2: he walks in only when every punch was blocked', walked() === 2 && sw({ walkThrough: 2 }, walked) === 3);
+  const OLDL = { leadMore: 0, critKeep: 1, heavyStop: 0, leadCap: 0, leadCapK: 0 };   /* LOCK2 turned the lead switches on: the checks of the older lead switches pin the base they were written on */
   const half = () => { const G = at(2); dice(G, [1, 99, 50]); setLead(G, { step: 'none', combo: ['jab', 'cross'] }); setAnswer(G, { t: 'block', zone: 'head' }); return G.lead; };
-  t('leadMore: one landed, one stopped - 1 keeps the lead, 2 hands it over', half() === 0 && sw({ leadMore: 1 }, half) === 0 && sw({ leadMore: 2 }, half) === 1);
+  t('leadMore: one landed, one stopped - 1 keeps the lead, 2 hands it over', sw(OLDL, () => half() === 0 && sw({ leadMore: 1 }, half) === 0 && sw({ leadMore: 2 }, half) === 1));
   // FIGHT4FIX1 (S597, PLAYTEST1): tired defence, a block alone, a harder trade
   const tiredD = () => { const G = at(2), f = G.f[1], b = blockP(f), s = slipP(f); f.st = TUNE.tired; return [b - blockP(f), s - slipP(f)]; };
   t('tiredDef: a tired man blocks and slips N worse; a fresh man does not (and OFF: no change)', TUNE.tiredDef === 5 && tiredD().join() === '5,5' && sw({ tiredDef: 0 }, () => tiredD().join() === '0,0') && sw({ tiredDef: 15 }, () => tiredD().join() === '15,15' && (() => { const G = at(2), f = G.f[1], b = blockP(f); f.st = TUNE.tired + 1; return blockP(f) === b && b === clampTest(TUNE.block0 + TUNE.blockD * f.a.defence); })()));
   const allBlocked = () => { const G = at(2); dice(G, [1, 1]); setLead(G, { step: 'none', combo: ['jab', 'cross'] }); setAnswer(G, { t: 'block', zone: 'head' }); return [G.lead, G.log.filter((l) => l.lead !== undefined).pop().why]; };
-  t('blockKeep: a combination stopped only by blocks leaves the lead with the leader', allBlocked()[0] === 1 && sw({ blockKeep: 1 }, () => { const x = allBlocked(); return x[0] === 0 && x[1] === 'a block does not take the lead'; }));
+  t('blockKeep: a combination stopped only by blocks leaves the lead with the leader', sw(OLDL, () => allBlocked()[0] === 1 && sw({ blockKeep: 1 }, () => { const x = allBlocked(); return x[0] === 0 && x[1] === 'a block does not take the lead'; })));
   const traded = () => { const G = at(2, 'silk', 'iron'); dice(G, [50, 50]); setLead(G, { step: 'none', combo: ['jab'] }); setAnswer(G, { t: 'trade', id: 'cross' }); return [G.lead, G.cur, G.log.filter((l) => l.lead !== undefined).pop().why, G.f[0].dealt, G.f[1].dealt]; };
-  t('tradeLead: both land, the harder trade takes the lead (OFF: the leader keeps it)', (() => { const x = traded(); return x[0] === 0 && x[3] > 0 && x[4] > x[3]; })() && sw({ tradeLead: 1 }, () => { const x = traded(); return x[0] === 1 && x[2] === 'his trade landed harder'; }));
+  t('tradeLead: both land, the harder trade takes the lead (OFF: the leader keeps it)', sw(OLDL, () => (() => { const x = traded(); return x[0] === 0 && x[3] > 0 && x[4] > x[3]; })() && sw({ tradeLead: 1 }, () => { const x = traded(); return x[0] === 1 && x[2] === 'his trade landed harder'; })));
   t('outBody ON (FIGHT4BAL1): only the out-fighter gets the Body Cross; outBody 0 takes it away', newGame('silk', 'iron', 1).f[0].list.includes('bcross') && !newGame('silk', 'iron', 1).f[1].list.includes('bcross') && sw({ outBody: 0 }, () => !newGame('silk', 'iron', 1).f[0].list.includes('bcross')));
   const hurtW = (combo) => { const G = at(2); G.f[1].head = Math.floor(G.f[1].headMax * TUNE.hurt); dice(G, [50]); setLead(G, { step: 'none', combo }); setAnswer(G, { t: 'none' }); return G.phase === 'react' && G.win.kind === 'hurt'; };
   t('hurtWin: a medium punch on a hurt head opens the window, a light one does not', !hurtW(['cross', 'jab']) && sw({ hurtWin: 1 }, () => hurtW(['cross', 'jab']) && !hurtW(['jab', 'cross'])));
@@ -112,7 +113,7 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
   t('a broken guard: back at 3 next exchange and the lead goes over (S587); breakLead keeps the lead, breakStay keeps it broken', broke().join() === `1,0,${TUNE.breakBack}` && sw({ breakLead: 1 }, () => broke()[0]) === 0 && sw({ breakStay: 1 }, () => broke()[1]) === 1);
   t('blockW: a heavy punch is harder to block', sw({ blockW: 10 }, () => { const G = at(2, 'iron', 'silk'); return odds(G, 0, 'over', { def: { t: 'block', zone: 'head' } }).stop === blockP(G.f[1]) - 20 && odds(G, 0, 'jab', { def: { t: 'block', zone: 'head' } }).stop === blockP(G.f[1]); }));
   const air = () => { const G = at(2, 'iron', 'silk'); dice(G, [1]); setLead(G, { step: 'none', combo: ['cross'] }); setAnswer(G, { t: 'back' }); return [G.lead, dist(G)]; };
-  t('shortLead: a combination that only hit air hands the lead over', air().join() === '0,3' && sw({ shortLead: 1 }, air).join() === '1,3');
+  t('shortLead: a combination that only hit air hands the lead over', sw(OLDL, () => air().join() === '0,3' && sw({ shortLead: 1 }, air).join() === '1,3'));
   { const G = at(2); dice(G, [1]); setLead(G, { step: 'none', combo: ['jab'] }); setAnswer(G, { t: 'block', zone: 'head' }); t('his answers are remembered for each kind of first punch', G.hab[1].see['head:straight']['block:head'] === 1 && G.hab[1].ans['block:head'] === 1); } }
 // the bot reads a habit across kinds of first punch (S589): "he blocks where I show", "he makes the right read"
 { const see = { 'head:straight': { 'block:head': 3, slip: 1 }, 'head:hook': { 'block:head': 2, roll: 4 }, 'body:straight': { 'block:body': 5 } }, p = pattern(see, 'body:straight');
@@ -263,4 +264,42 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
   { const H = at(3); H.f[0].st = 10; dice(H, [99]); setLead(H, { step: 'in', combo: [] }); t('closing the distance is generalship (genPush)', (H.f[0].genR || 0) === TUNE.genPush, String(H.f[0].genR)); }
   { const H = newGame('iron', 'silk', 5); H.lead = 0; H.x = [RING - 3, RING - 1]; dice(H, [50]); setLead(H, { step: 'none', combo: ['cross'] }); setAnswer(H, { t: 'none' });
     t('landing while leading with him on the ropes: aggrLead + aggrRopes', (H.f[0].aggR || 0) === TUNE.aggrLead + TUNE.aggrRopes && (H.f[0].genR || 0) >= TUNE.genRopes, (H.f[0].aggR || 0) + '/' + (H.f[0].genR || 0)); } }
+// LOCK2 item E (cup598 r2, John: a rolled punch was logged "SLIPPED (his roll 58%)"): a rolled hook's log line reads ROLLED, a slipped straight one SLIPPED
+{ const H = at(1); dice(H, [1, 1, 1, 1]); setLead(H, { step: 'none', combo: ['hook'] }); setAnswer(H, answers(H).find((a) => a.t === 'roll'));
+  const l = H.log.find((x) => x.p && x.id === 'hook'); t('a rolled hook reads ROLLED in the log', !!l && l.res === 'slipped' && /: ROLLED \(his roll/.test(l.t), l && l.t);
+  const S = at(1); dice(S, [1, 1, 1, 1]); setLead(S, { step: 'none', combo: ['jab'] }); setAnswer(S, answers(S).find((a) => a.t === 'slip'));
+  const m = S.log.find((x) => x.p && x.id === 'jab'); t('a slipped jab still reads SLIPPED', !!m && /: SLIPPED \(his slip/.test(m.t), m && m.t); }
+// LOCK2 the lead (cup598 r2: "the lead is too sticky"): critKeep, heavyStop, leadCap - dice forced
+{ const withT = (o, fn) => { const was = {}; for (const k in o) { was[k] = TUNE[k]; TUNE[k] = o[k]; } try { return fn(); } finally { Object.assign(TUNE, was); } };
+  const lastLead = (G) => G.log.filter((x) => x.lead !== undefined).at(-1) || {};
+  const BASE = { leadMore: 0, critKeep: 1, heavyStop: 0, leadCap: 0, leadCapK: 0 };   /* each line names the switches it turns on, over the old base */
+  const play = (over, combo, ans, rolls, setup) => withT({ ...BASE, ...over }, () => { const G = at(1); if (setup) setup(G); dice(G, rolls); setLead(G, { step: 'none', combo }); setAnswer(G, answers(G).find(ans) || { t: 'none' });
+    for (let i = 0; i < 6 && G.phase === 'react'; i++) react(G, G.win.opts.find((x) => x.t === 'keep' || x.t === 'stay' || x.t === 'bank') || G.win.opts.at(-1)); return G; });
+  const hiB = (a) => a.t === 'block' && a.zone === 'head';
+  let G = play({ heavyStop: 0, leadMore: 0 }, ['bjab', 'hook'], hiB, [50, 1, 99]);
+  t('heavyStop 0: a body jab lands, the hook is blocked - he keeps the lead', G.lead === 0 && /a clean punch landed/.test(lastLead(G).why), lastLead(G).why);
+  G = play({ heavyStop: 1, leadMore: 0 }, ['bjab', 'hook'], hiB, [50, 1, 99]);
+  t('heavyStop 1: the heaviest punch was blocked - the lead goes over', G.lead === 1 && lastLead(G).why === 'his heaviest punch was stopped', lastLead(G).why);
+  G = play({ heavyStop: 1, leadMore: 0 }, ['bjab', 'hook'], hiB, [50, 99, 50]);
+  t('heavyStop 1: both land - he keeps it', G.lead === 0, lastLead(G).why);
+  G = play({ critKeep: 1, leadMore: 2 }, ['jab', 'cross'], hiB, [99, 1, 1, 99]);
+  t('critKeep 1: his jab crits, the cross is blocked - the crit keeps the lead', G.lead === 0 && lastLead(G).why === 'the critical hit', lastLead(G).why);
+  G = play({ critKeep: 0, leadMore: 2 }, ['jab', 'cross'], hiB, [99, 1, 1, 99]);
+  t('critKeep 0: the same exchange is level on landed v stopped - the lead changes hands', G.lead === 1 && /level/.test(lastLead(G).why), lastLead(G).why);
+  G = play({ leadCap: 3 }, ['jab'], (a) => a.t === 'none', [50, 99], (H) => { H.f[0].ledRun = 2; });
+  t('leadCap 3: his third lead in a row, a clean jab - he hands it over', G.lead === 1 && lastLead(G).why === 'he has led long enough', lastLead(G).why);
+  G = play({ leadCap: 3 }, ['jab'], (a) => a.t === 'none', [50, 99], (H) => { H.f[0].ledRun = 1; });
+  t('leadCap 3: his second lead in a row - he keeps it', G.lead === 0 && G.f[0].ledRun === 2, lastLead(G).why + ' ledRun ' + G.f[0].ledRun);
+  G = play({ leadCap: 3 }, ['jab'], (a) => a.t === 'none', [1, 99], (H) => { H.f[0].ledRun = 2; });
+  t('leadCap 3: a crit is exempt (leadCapK 0)', G.lead === 0, lastLead(G).why);
+  G = play({ leadCap: 3, leadCapK: 1, critKeep: 1 }, ['jab'], (a) => a.t === 'none', [1, 99], (H) => { H.f[0].ledRun = 2; });
+  t('leadCap 3 + leadCapK 1: only a knockdown is exempt', G.lead === 1, lastLead(G).why); }
+// LOCK2 round 2 (critic A's code check): the run of leads starts again at the bell; an all-short combination says so; a TUNE without critKeep reads the old rule
+{ const withT = (o, fn) => { const was = {}; for (const k in o) { was[k] = TUNE[k]; TUNE[k] = o[k]; } try { return fn(); } finally { Object.assign(TUNE, was); } };
+  const G = at(2); G.ex = TUNE.exch - 1; G.f[0].ledRun = 2; G.f[1].ledRun = 0; setLead(G, { step: 'none', combo: [] }); t('leadCap: the run of leads starts again at the bell', !G.f[0].ledRun && !G.f[1].ledRun, G.f[0].ledRun + '/' + G.f[1].ledRun);
+  const H = withT({ leadMore: 2 }, () => { const X = at(1); dice(X, [1]); setLead(X, { step: 'none', combo: ['hook'] }); setAnswer(X, { t: 'back' }); return X; });
+  const lw = H.log.filter((x) => x.lead !== undefined).at(-1) || {}; t('leadMore 2: a combination that only fell short reads "he hit air"', H.lead === 1 && lw.why === 'he hit air', lw.why);
+  const K = withT({ critKeep: undefined, leadMore: 2, heavyStop: 0, leadCap: 0 }, () => { const X = at(1); dice(X, [99, 1, 1, 99]); setLead(X, { step: 'none', combo: ['jab', 'cross'] }); setAnswer(X, answers(X).find((a) => a.t === 'block' && a.zone === 'head'));
+    for (let i = 0; i < 6 && X.phase === 'react'; i++) react(X, X.win.opts.find((x) => x.t === 'keep' || x.t === 'stay' || x.t === 'bank') || X.win.opts.at(-1)); return X; });
+  t('critKeep missing from a TUNE (an old saved bout): the old rule - his crit keeps the lead', K.lead === 0, (K.log.filter((x) => x.lead !== undefined).at(-1) || {}).why); }
 console.log(`FIGHT4_CHECK ok=${ok} bad=${bad}`); process.exit(bad ? 1 : 0);

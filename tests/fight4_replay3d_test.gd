@@ -96,6 +96,20 @@ func _initialize() -> void:
 	print("HOUSE picks=%d lines=%d beats=%d winner=%d why='%s'" % [H.picks.size(), H.log.size(), hb.beats.size(), int(H.result.winner), hw])
 	if hw != "" or hb.beats.size() < 20:
 		_fail("the house bout does not re-run or is empty")
+	# LOCK2 item E (cup598 r2, John): a rolled punch's log line reads ROLLED, not SLIPPED - in a GDScript house bout and in the JS file
+	var rolled := 0
+	for sd in range(30, 46):
+		var HR: Dictionary = Bout.house("iron", "ghost", sd) if sd > 30 else H
+		for e in HR.log + B.log:
+			if int(e.get("p", 0)) == 1 and str(e.get("res", "")) == "slipped" and str(e.get("id", "")) in ["hook", "rhook", "check", "over", "bhook", "headk"]:
+				rolled += 1
+				if str(e.get("t", "")).find(": ROLLED (") < 0:
+					_fail("a rolled punch is logged as: " + str(e.get("t", "")))
+		if rolled >= 3:
+			break
+	print("ROLLED lines=%d" % rolled)
+	if rolled == 0:
+		_fail("no rolled punch found in 16 house bouts (the check read nothing)")
 	# 6. the screen, headless
 	var seen: Dictionary = await _screen(B)
 	var bad: Dictionary = await _screen(t1)

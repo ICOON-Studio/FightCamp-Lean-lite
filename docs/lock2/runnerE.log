@@ -1,0 +1,12 @@
+14:06:28 10 jobs (94 rows already in probe.jsonl), 2 at once
+14:09:29 ok ctl_one_s3 169 s (2/10)
+14:09:40 ok ctl_one_s4 169 s (3/10)
+14:12:30 ok E1_one_s1 169 s (4/10)
+14:12:41 ok E2_one_s1 170 s (5/10)
+14:15:27 ok E1_one_s2 166 s (6/10)
+14:15:38 ok E2_one_s2 165 s (7/10)
+14:18:27 ok E1_one_s3 168 s (8/10)
+14:18:39 ok E2_one_s3 170 s (9/10)
+14:21:37 ok E1_one_s4 179 s (10/10)
+14:21:46 ok E2_one_s4 175 s (10/10)
+14:21:46 RUNNER DONE docs/lock2/queueE.txt (0 failed)

@@ -98,7 +98,7 @@ func draw_answer(left: Control, hand: Control) -> void:
 	cards.append({"art": "blocklow" if bz == "body" else "blockhigh", "cost": 1, "name": "Block", "kind": "SAFE", "kind_col": Kit.GRN,
 		"big": "%d%%" % bp, "big_col": Kit.GRN, "small": ("checks a LOW kick - his shin pays %s" % D.num(T.checkBack) if not first.high else "blocks a HIGH kick") if hk else "each punch to that target stopped", "off": blk.is_empty(),
 		"line": "no stamina or no guard" if blk.is_empty() else ("+ BLOCK %s answers a %s kick" % ["HIGH" if first.high else "LOW", first.word] if hk else "guard %s - his %s takes %s" % [D.num(f.gm), first.n, D.num(D.CHIP[first.w])]), "line_col": Kit.RED if blk.is_empty() else (Kit.GRN if hk else Kit.DIM),
-		"tip": "# Block - %d%%\nSTOPS|each punch to the covered target, %d%% each\nSTOP THEM ALL|you lead\nWEARS YOUR GUARD|1 light, 2 medium, 4 heavy\nYOUR GUARD|%s now\nTHE OTHER TARGET|comes through\nCOSTS|1 stamina" % [bp, bp, D.num(f.gm)] + ("\n" + AK.rows(G) if G.get("kb", 0) else ""),
+		"tip": "# Block - %d%%\nSTOPS|each punch to the covered target, %d%% each\n%s|you lead\nWEARS YOUR GUARD|1 light, 2 medium, 4 heavy\nYOUR GUARD|%s now\nTHE OTHER TARGET|comes through\nCOSTS|1 stamina" % [bp, bp, "STOP MORE THAN LAND" if T.leadMore > 1 else "STOP THEM ALL", D.num(f.gm)] + _tired_row(T, f) + ("\n" + AK.rows(G) if G.get("kb", 0) else ""),
 		"cb": scr.answer_done.bind(bl if bz == "body" else bh),
 		"subs": [["Block high", bz == "head", "# Block high\nCOVERS|the head\nHIS %s|goes to the %s" % [first.n.to_upper(), first.zone], scr.answer_done.bind(bh)], ["Block low", bz == "body", "# Block low\nCOVERS|the body\nHIS %s|goes to the %s" % [first.n.to_upper(), first.zone], scr.answer_done.bind(bl)]]})
 	var sl := _has(A, "slip")
@@ -107,7 +107,7 @@ func draw_answer(left: Control, hand: Control) -> void:
 		"big": "%d%%" % sp, "big_col": Kit.GOLD, "small": "he misses: you lead and counter", "off": sl.is_empty(),
 		"line": "no stamina" if sl.is_empty() else ("- a kick: only a Roll ducks the Head Kick" if first.line == "kick" else ("- his %s cannot be slipped" % first.n if first.line == "up" else "+ works on his %s" % first.n)),   # KICKFIGHT2 (critic A): never "+ works" on a kick
 		"line_col": Kit.RED if sl.is_empty() or first.line == "up" or first.line == "kick" else Kit.GRN,
-		"tip": "# Slip / Roll - %d%%\nSLIP BEATS|straight punches (jab, cross)\nROLL BEATS|hooks and the overhand\nIF HE MISSES|his combination is over, you lead and counter\n  your counter crit|+%s\nTHE WRONG KIND|you move into it\n  his damage|+%s\n  his crit|+%s\nUPPERCUT|cannot be slipped or rolled|red\nCOSTS|%s stamina" % [sp, D.num(T.cCounter), D.num(T.wrongDmg), D.num(T.cWrong), D.num(sl.get("cost", C.slip_cost(T, f)))],
+		"tip": "# Slip / Roll - %d%%\nSLIP BEATS|straight punches (jab, cross)\nROLL BEATS|hooks and the overhand\nIF HE MISSES|his combination is over, you lead and counter\n  your counter crit|+%s\nTHE WRONG KIND|you move into it\n  his damage|+%s\n  his crit|+%s\nUPPERCUT|cannot be slipped or rolled|red\nCOSTS|%s stamina" % [sp, D.num(T.cCounter), D.num(T.wrongDmg), D.num(T.cWrong), D.num(sl.get("cost", C.slip_cost(T, f)))] + _tired_row(T, f),
 		"cb": scr.answer_done.bind({"t": sr}),
 		"subs": [["Slip", sr == "slip", "# Slip\nBEATS|straight punches (jab, cross)", scr.answer_done.bind({"t": "slip"})], ["Roll", sr == "roll", "# Roll\nBEATS|hooks and the overhand", scr.answer_done.bind({"t": "roll"})]]})
 	var bk := _has(A, "back")
@@ -305,3 +305,9 @@ static func corner_offered(T: Dictionary, f: Dictionary, p: String) -> bool:
 	if not any:
 		return p == "body"
 	return float(K.corner_gives(T, f, p)) > 0.0 or (p == "body" and bool(T.cornerBreath))
+
+
+## LOCK2 (cup598 r2, John: "show the tired penalty on his answers"): the tip row a tired man's block and slip carry
+static func _tired_row(T: Dictionary, f: Dictionary) -> String:
+	var td: int = int(C.tired_def(T, f))
+	return ("\nTIRED|-%d: at %s stamina or less your hands drop|red" % [td, D.num(T.tired)]) if td > 0 else ""

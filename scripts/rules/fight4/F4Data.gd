@@ -44,7 +44,7 @@ const TUNE := {
 	"pBodyCrit": 30,
 	"bdAll": 0, "bdHit": 0, "headDrain": 0, "bdPress": 1, "bdPressHit": 0,
 	"judge": 2, "kdWin": 3, "kdChin": 12, "kdLight": 0, "counterW": 2, "counterMinW": 1, "tie": 1, "clinchLead": 0, "jabLead": 1, "walkThrough": 1, "heavyMiss": 1,
-	"blockPay": 0, "landBack": 0, "clinchNoBack": 2, "clinch2": 60, "slipFirst": 0, "counterLead": 1, "leadMore": 0, "outBody": 1, "hurtWin": 0, "wide": 0,
+	"blockPay": 0, "landBack": 0, "clinchNoBack": 2, "clinch2": 60, "slipFirst": 0, "counterLead": 1, "leadMore": 2, "outBody": 1, "hurtWin": 0, "wide": 0,
 	"breakLead": 0, "breakStay": 0, "blockW": 0, "shortLead": 0,
 	"tiredDef": 5, "blockKeep": 0, "tradeLead": 0,   # FIGHT4FIX1 (S597): tired block / slip -N, a block alone keeps the lead with the leader, a harder trade takes it
 	# KICKFIGHT1 (S597): the kickboxing deck (only read in a kickboxing bout, G.kb) - fight4_rules.mjs TUNE has the meaning of each
@@ -73,6 +73,11 @@ const TUNE := {
 	# LOCK1A (S600) / LOCK1AP: clinchUp N = a hold against a lead that opens with an Uppercut or a Left Body Hook is N lower (ON 25);
 	# clinchRise, gasOne, critCap, critCapBW stay 0 (fight4_rules.mjs TUNE says each)
 	"clinchRise": 0, "clinchUp": 25, "gasOne": 0, "critCap": 0, "critCapBW": 0,
+	# LOCK2 (S603) the lead: critKeep 0 = the leader's crit alone does not keep it; heavyStop 1 = his heaviest punch stopped passes it; leadCap N (leadCapK)
+	"critKeep": 0, "heavyStop": 1, "leadCap": 3, "leadCapK": 1,   # ON since LOCK2, with leadMore 2
+	# SYNERGY1B (S601) - the JS-only synergy switches, all OFF (syMarks / syPay / syClock 0): listed so this TUNE matches the JS key for key
+	# (LOCK2 re-dumped the fixtures, which now carry them). The GDScript port has no synergy code: turning one on here does nothing.
+	"syMarks": 0, "syPay": 0, "syClock": 0, "mk": 1, "mkCap": 3, "mkCash": 15, "mkSure": 1, "mkDecay": 1, "mkClean": 1, "mkAuto": 1, "mkDef": 1, "mkDefCap": 1, "defBack": 1, "jabClock": 1, "force": 1, "forceCost": 1, "forceHit": 10, "syMkVal": 2, "syCdVal": 0.5,
 	"moves": 2, "seqMax": 4,
 }
 const POOL := {

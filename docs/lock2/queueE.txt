@@ -1,0 +1,11 @@
+# LOCK2 queue E: the control at seeds 3-4 (A stopped after 2), and C2 / C3 + a cap that counts crits (leadCap 3, leadCapK 1); one-step, 4 seeds
+ctl|-|one|3|20
+ctl|-|one|4|20
+E1|leadMore:2,critKeep:0,leadCap:3,leadCapK:1|one|1|20
+E2|leadMore:2,heavyStop:1,critKeep:0,leadCap:3,leadCapK:1|one|1|20
+E1|leadMore:2,critKeep:0,leadCap:3,leadCapK:1|one|2|20
+E2|leadMore:2,heavyStop:1,critKeep:0,leadCap:3,leadCapK:1|one|2|20
+E1|leadMore:2,critKeep:0,leadCap:3,leadCapK:1|one|3|20
+E2|leadMore:2,heavyStop:1,critKeep:0,leadCap:3,leadCapK:1|one|3|20
+E1|leadMore:2,critKeep:0,leadCap:3,leadCapK:1|one|4|20
+E2|leadMore:2,heavyStop:1,critKeep:0,leadCap:3,leadCapK:1|one|4|20

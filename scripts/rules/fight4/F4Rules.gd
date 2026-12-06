@@ -287,7 +287,7 @@ static func punch(G: Dictionary, k: int, id: String, ctx: Dictionary = {}) -> St
 	if res == "slipped" and c.w == 3:
 		cur.heavyMiss = 1
 	var fc = Ca.punch_fact(G, k, id, c, od, cx.get("def", null), ctx, res, fx0, dealt)
-	C.say(G, f.n + "'s " + c.n + ": " + ("FALLS SHORT" if res == "short" else res.to_upper()) + ((" (" + note + ")") if note else ""), Ca.meta({"p": 1, "k": k, "id": id, "res": res, "dmg": dealt}, fc))
+	C.say(G, f.n + "'s " + c.n + ": " + ("FALLS SHORT" if res == "short" else ("ROLLED" if res == "slipped" and (c.line == "hook" or id == "headk") else res.to_upper())) + ((" (" + note + ")") if note else ""), Ca.meta({"p": 1, "k": k, "id": id, "res": res, "dmg": dealt}, fc))
 	cur.thrown.append({"k": k, "id": id, "res": res, "how": "counter"} if ctx.get("counter", 0) else {"k": k, "id": id, "res": res})
 	if k == cur.k:
 		cur.lastLead = res

@@ -1,0 +1,2 @@
+LOCK2 {"name":"one","cfg":"critCap20BW","seed":2,"bouts":120,"hw":56,"early":39,"lc":5.58,"W":{"silk":[32,80],"iron":[43,80],"ghost":[45,80]}}
+DONE (168 s)

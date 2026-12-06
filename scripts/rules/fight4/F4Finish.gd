@@ -9,6 +9,18 @@ const K := preload("res://scripts/rules/fight4/F4Corner.gd")
 const Ca := preload("res://scripts/rules/fight4/F4Cause.gd")
 
 
+## LOCK2 heavyStop: his heaviest punch(es) of a combination of mixed weights were all stopped
+static func _heavy_stopped(cur: Dictionary, k: int) -> bool:
+	var th: Array = cur.thrown.filter(func(t): return t.k == k and str(t.get("how", "")) != "counter")
+	if th.size() < 2:
+		return false
+	var ws: Array = th.map(func(t): return int(D.CARDS[t.id].w))
+	var mw: int = ws.max()
+	if mw <= int(ws.min()):
+		return false
+	return th.filter(func(t): return int(D.CARDS[t.id].w) == mw).all(func(t): return t.res in ["blocked", "slipped", "checked", "jammed", "short"])
+
+
 static func finish(G: Dictionary) -> Dictionary:
 	var T: Dictionary = G.T
 	var cur: Dictionary = G.cur
@@ -25,7 +37,7 @@ static func finish(G: Dictionary) -> Dictionary:
 	if cur.kd >= 0:
 		nl = cur.kd
 		why = "the knockdown"
-	elif cur.lastCrit >= 0:
+	elif cur.lastCrit >= 0 and not (int(T.get("critKeep", 1)) == 0 and cur.lastCrit == k):   # LOCK2 critKeep 0: the leader's crit alone does not keep it
 		nl = cur.lastCrit
 		why = "the critical hit"
 	elif cur.countered:
@@ -58,6 +70,9 @@ static func finish(G: Dictionary) -> Dictionary:
 	elif cur.heavyMiss and T.heavyMiss:
 		nl = o
 		why = "a missed heavy punch"
+	elif T.get("heavyStop", 0) and cur.landed[k] > 0 and _heavy_stopped(cur, k):   # LOCK2
+		nl = o
+		why = "his heaviest punch was stopped"
 	elif T.leadMore and n:
 		var a = cur.landed[k]
 		var b = cur.stopped + cur.landed[o] if T.leadMore > 1 else cur.landed[o]
@@ -66,6 +81,8 @@ static func finish(G: Dictionary) -> Dictionary:
 			why = "more of his punches landed than were stopped" if T.leadMore > 1 else "he landed more"
 		elif a < b:
 			why = "more were stopped than landed" if T.leadMore > 1 else "he landed more"
+		elif not a and cur.thrown.any(func(x): return x.k == k) and cur.thrown.all(func(x): return x.k != k or x.res == "short"):   # LOCK2 critic A: only fell short
+			why = "he hit air"
 		else:
 			why = "level: it changes hands"
 	elif cur.landed[k] > 0:
@@ -82,6 +99,9 @@ static func finish(G: Dictionary) -> Dictionary:
 	elif cur.stopped > 0 or cur.landed[o] > 0:
 		nl = o
 		why = "every punch was stopped" if cur.stopped else "the trade landed"
+	if T.get("leadCap", 0) and nl == k and F[k].get("ledRun", 0) + 1 >= T.leadCap and cur.kd != k and (T.get("leadCapK", 0) or cur.lastCrit != k):   # LOCK2 leadCap
+		nl = o
+		why = "he has led long enough"
 	if not G.sim and n:
 		var h: Dictionary = G.hab[k]
 		var th: Array = []
@@ -150,6 +170,9 @@ static func finish(G: Dictionary) -> Dictionary:
 				g += T.genPush
 			if g:
 				F[i].genR = F[i].get("genR", 0) + g
+	if T.get("leadCap", 0):   # LOCK2: exchanges led in a row
+		F[k].ledRun = F[k].get("ledRun", 0) + 1
+		F[o].ledRun = 0
 	G.lead = nl
 	F[0].leadStreak = F[0].leadStreak + 1 if nl == 0 else 0
 	F[1].leadStreak = F[1].leadStreak + 1 if nl == 1 else 0
@@ -247,6 +270,8 @@ static func _end_round(G: Dictionary) -> void:
 			f.cdA = {}
 		if f.get("slipRun", 0):
 			f.slipRun = 0
+		if f.get("ledRun", 0):   # LOCK2: the run of leads starts again at the bell
+			f.ledRun = 0
 		if f.get("genR", 0):
 			f.genR = 0
 		if f.get("aggR", 0):

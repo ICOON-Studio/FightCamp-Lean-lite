@@ -48,7 +48,8 @@ export const TUNE = {
      counterLead 0: a counter no longer takes the lead (a crit still does); walkThrough 2: only when EVERY punch was blocked; leadMore 1: the lead to the man who landed more, level = it changes hands
      (2: the leader keeps it only when more of his punches landed than were stopped); outBody 1: the out-fighter has a Body Cross; hurtWin 1: the hurt window opens on a medium / heavy punch landing on a hurt target;
      wide N: a round won by N clean punches is 10-8; tie 2: level cards go to clean punches over the bout, then damage. */
-  blockPay: 0, landBack: 0, clinchNoBack: 2, clinch2: 60, slipFirst: 0, counterLead: 1, leadMore: 0, outBody: 1, hurtWin: 0, wide: 0,
+  blockPay: 0, landBack: 0, clinchNoBack: 2, clinch2: 60, slipFirst: 0, counterLead: 1, leadMore: 2,   /* leadMore 2 ON since LOCK2 (S603) */
+  outBody: 1, hurtWin: 0, wide: 0,
   /* the guard as a real cap on blocking (S588: a man who always blocks where the first punch goes beat the pressure fighter 80-95%): breakLead 1: the man who BREAKS a guard keeps the lead;
      breakStay N: a broken guard stays broken for N more exchanges (no block, his crit +10); blockW N: a block is N points worse for each weight above light (a heavy punch drives through);
      shortLead 1: a combination that fell short entirely hands the lead over (step back's own payoff). */
@@ -126,7 +127,12 @@ export const TUNE = {
   kickHeight: 1, kneeKick: 1, kneeCrit: 10, kneeDmg: 2, inPrice: 1, jamCounterW: 1, teepLead: 1, legPunchHit: 5, legPunchDmg: 1, kickBlock: 10, kickIn: 1,   /* kickIn 1: a Step in under a KICK is a kicking skill too - his step % moved by checkD a point of kicking from kbKick (a boxer 15 worse). */   /* kickBlock N: Block high against a HIGH kick is N worse, moved by his kicking like the check (checkD a point from kbKick): a boxer 63%, a kickboxer 78% */
   /* LOCK1A (S600, probe; all 0 = today): clinchRise N = each hold after his first held one of a round costs N more stamina; clinchUp N = against a lead whose FIRST card is an Uppercut or a Left Body Hook the clinch holds at N less;
      gasOne N = a leader under 3 stamina who leads one light punch: a trade into it costs the trader N more; critCap N = the situational crit bonuses (every + over the punch's own crit, Timing and his Chin) add at most N; critCapBW 1 = body work stays outside the cap. */
-  clinchRise: 0, clinchUp: 25, gasOne: 0, critCap: 0, critCapBW: 0,   /* LOCK1AP (S600): clinchUp 25 ON; clinchRise, gasOne, critCap stay 0 (LOCK1A measured them: not needed / no gain) */
+  clinchRise: 0, clinchUp: 25, gasOne: 0, critCap: 0, critCapBW: 0,
+  /* LOCK2 (S603, cup598 round 2: "the lead is too sticky"; docs/LOCK2_RESULT.md): critKeep 0 = a crit of the LEADER no longer keeps the lead by itself (his knockdown still does,
+     the other man's crit still takes it) - the rules below decide; heavyStop 1 = the lead passes when the heaviest punch of his combination was stopped
+     (blocked, slipped, rolled, checked, jammed or short), whatever a lighter one did; leadCap N = a man who has led N exchanges in a row hands it over
+     unless he scored a knockdown or a crit (leadCapK 1: only a knockdown). */
+  critKeep: 0, heavyStop: 1, leadCap: 3, leadCapK: 1,   /* LOCK2 ON (with leadMore 2): lead changes a round 5.59 -> 7.45, styles 47.5 / 52.5 / 50.0 (one-step), 48.6 / 50.9 / 50.5 (two-step) */   /* LOCK1AP (S600): clinchUp 25 ON; clinchRise, gasOne, critCap stay 0 (LOCK1A measured them: not needed / no gain) */
   /* SYNERGY1B (S601, docs/SYNERGY1B_RESULT.md; the code is core/fight4_synergy.mjs). The three switches, ALL 0 = today's rules byte for byte: syMarks = A THE OPENING (marks from set-up punches, cashed in for a sure crit; cJab / cBody / cHurt / cGassed / cRopes / cBroken pay 0), syPay = B MAKE HIM PAY (a clean slip / roll / step back gives the DEFENDER a mark; cCounter pays 0), syClock = C THE JAB CLOCK (cooldowns on as cd 1; a landed light punch cuts one resting card). */
   syMarks: 0, syPay: 0, syClock: 0,
   mk: 1, mkCap: 3, mkCash: 15, mkSure: 1, mkDecay: 1, mkClean: 1, mkAuto: 1,   /* A: mk = marks a source gives (a landed Jab / Stiff Jab, a landed body punch, and each of: he is hurt where it lands, out of stamina, on the ropes, guard-broken); mkCap = the most marks one man has on the other; mkCash = crit a mark for the cash-in (a medium / heavy of his combination); mkSure 1 = mkCap marks make the cash-in a SURE crit (crit = hit, over the 60 cap), one a round; mkDecay = marks lost in an exchange he lands nothing and earns no mark; mkClean = marks the other man's clean punch takes off; mkAuto = with no cash-in named in the plan, the first medium / heavy thrown with this many marks cashes in (0 = only a named cash-in) */
@@ -353,7 +359,7 @@ function punch(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c = CARDS
   else if (c.w === 3 && k === cur.k) cur.heavyMiss = 1;
   if (res === 'slipped' && c.w === 3) cur.heavyMiss = 1;
   const fc = fx0 ? factOf(G, k, c, od, dfx, ctx, res, fx0) : null; if (fc) cur.ev = [...(cur.ev || []), { t: 'p', k, id, res, dmg: dealt, c: fc }];   /* NARRATE7 */
-  say(G, `${f.n}'s ${c.n}: ${res === 'short' ? 'FALLS SHORT' : res.toUpperCase()}${note ? ' (' + note + ')' : ''}`, { p: 1, k, id, res, dmg: dealt, ...(fc ? { c: fc } : {}) }); cur.thrown.push(ctx.counter ? { k, id, res, how: 'counter' } : { k, id, res }); if (k === cur.k) cur.lastLead = res;
+  say(G, `${f.n}'s ${c.n}: ${res === 'short' ? 'FALLS SHORT' : res === 'slipped' && (c.line === 'hook' || id === 'headk') ? 'ROLLED' : res.toUpperCase()}${note ? ' (' + note + ')' : ''}`, { p: 1, k, id, res, dmg: dealt, ...(fc ? { c: fc } : {}) }); cur.thrown.push(ctx.counter ? { k, id, res, how: 'counter' } : { k, id, res }); if (k === cur.k) cur.lastLead = res;
   syAfter(G, k, id, res, sy);   /* SYNERGY1B: marks, the card back, the jab clock - each its own log line */
   if (res === 'checked' && f.legs <= 0 && !G.over) { G.over = true; G.winner = 1 - k; G.how = 'the legs (he cannot stand)'; cur.ended = 'ko'; say(G, `${o.n} wins by ${G.how}`, { end: 1 }); }
   if (res === 'hit' || res === 'crit') { if (o.head <= 0 || o.body <= 0 || (o.legsMax && o.legs <= 0)) { G.over = true; G.winner = k; G.how = o.head <= 0 ? 'knockout' : o.body <= 0 ? 'body shot' : 'the legs (he cannot stand)'; cur.ended = 'ko'; say(G, `${f.n} wins by ${G.how}`, { end: 1 }); }
@@ -410,9 +416,12 @@ export function react(G, ch) { const w = G.win, cur = G.cur, c = w && w.opts.fin
   if (cur.slipEnded && !cur.ended) { cur.ended = 'slip'; if (cur.i < cur.combo.length) say(G, `${f.n} made him miss: the combination is over`, { note: 1 }); }   /* slipEnd: he chose not to counter - it is over all the same */
   return advance(G); }
 
+const STOPPED = new Set(['blocked', 'slipped', 'checked', 'jammed', 'short']);
+/* LOCK2 heavyStop: his heaviest punch(es) of a combination of mixed weights were all stopped */
+const heavyStopped = (cur, k) => { const th = cur.thrown.filter((t) => t.k === k && t.how !== 'counter'); if (th.length < 2) return false; const ws = th.map((t) => CARDS[t.id].w), mw = Math.max(...ws); return mw > Math.min(...ws) && th.filter((t) => CARDS[t.id].w === mw).every((t) => STOPPED.has(t.res)); };
 function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.lead; let nl = k, why = 'he keeps it'; const cz = G.sim ? null : causeOf(G, cur);   /* NARRATE7: what decided the exchange, before the stamina ticks */
   if (cur.feint && cur.fi && !cur.feintDone) G.f[k].feintR = Math.max(0, (G.f[k].feintR || 0) - 1);   /* FEINTANY1: the exchange ended before his fake was shown - not paid, the once-a-round comes back */
-  if (cur.kd >= 0) { nl = cur.kd; why = 'the knockdown'; } else if (cur.lastCrit >= 0) { nl = cur.lastCrit; why = 'the critical hit'; }
+  if (cur.kd >= 0) { nl = cur.kd; why = 'the knockdown'; } else if (cur.lastCrit >= 0 && !(TUNE.critKeep === 0 && cur.lastCrit === k)) { nl = cur.lastCrit; why = 'the critical hit'; }   /* LOCK2 critKeep */
   else if (cur.countered) { if (TUNE.counterLead) { nl = o; why = 'made him miss and countered'; } }
   else if (cur.slipEnded) { nl = o; why = 'he made him miss'; }
   else if (cur.ended === 'clinch') { if (TUNE.clinchLead) { const s = (i) => F[i].a.speed; nl = s(0) === s(1) ? k : s(0) > s(1) ? 0 : 1; why = 'the faster man after the break'; } }
@@ -420,10 +429,12 @@ function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.l
   else if (TUNE.breakLead && cur.broke) { nl = k; why = 'he broke the guard'; }
   else if (TUNE.shortLead && cur.combo.length && cur.thrown.filter((x) => x.k === k).every((x) => x.res === 'short')) { nl = o; why = 'he hit air'; }
   else if (cur.jabLead) { nl = o; why = 'his jab won it'; } else if (cur.heavyMiss && TUNE.heavyMiss) { nl = o; why = 'a missed heavy punch'; }
-  else if (TUNE.leadMore && cur.combo.length) { const a = cur.landed[k], b = TUNE.leadMore > 1 ? cur.stopped + cur.landed[o] : cur.landed[o]; nl = a > b ? k : o; why = a > b ? (TUNE.leadMore > 1 ? 'more of his punches landed than were stopped' : 'he landed more') : a < b ? (TUNE.leadMore > 1 ? 'more were stopped than landed' : 'he landed more') : 'level: it changes hands'; }
+  else if (TUNE.heavyStop && cur.landed[k] > 0 && heavyStopped(cur, k)) { nl = o; why = 'his heaviest punch was stopped'; }   /* LOCK2 */
+  else if (TUNE.leadMore && cur.combo.length) { const a = cur.landed[k], b = TUNE.leadMore > 1 ? cur.stopped + cur.landed[o] : cur.landed[o]; nl = a > b ? k : o; why = a > b ? (TUNE.leadMore > 1 ? 'more of his punches landed than were stopped' : 'he landed more') : a < b ? (TUNE.leadMore > 1 ? 'more were stopped than landed' : 'he landed more') : !a && cur.thrown.some((x) => x.k === k) && cur.thrown.every((x) => x.k !== k || x.res === 'short') ? 'he hit air' : 'level: it changes hands'; }   /* LOCK2 critic A: a combination that only fell short says so */
   else if (cur.landed[k] > 0) { nl = k; why = 'a clean punch landed'; } else if (cur.teepLanded) { nl = o; why = 'a teep does not keep the lead'; } else if (!cur.combo.length) { nl = o; why = 'he threw nothing'; }
   else if (TUNE.blockKeep && !cur.landed[o] && cur.stopped > 0 && cur.blocked === cur.stopped) { why = 'a block does not take the lead'; }   /* FIGHT4FIX1 */
   else if (cur.stopped > 0 || cur.landed[o] > 0) { nl = o; why = cur.stopped ? 'every punch was stopped' : 'the trade landed'; }
+  if (TUNE.leadCap && nl === k && (F[k].ledRun || 0) + 1 >= TUNE.leadCap && cur.kd !== k && (TUNE.leadCapK || cur.lastCrit !== k)) { nl = o; why = 'he has led long enough'; }   /* LOCK2 leadCap */
   if (!G.sim && cur.combo.length) { const h = G.hab[k], th = cur.thrown.filter((t) => t.k === k).map((t) => t.id); h.count[cur.combo.length] = (h.count[cur.combo.length] || 0) + 1;
     th.forEach((id, i) => { const p = i ? th[i - 1] : '^'; h.follow[p] ||= {}; h.follow[p][id] = (h.follow[p][id] || 0) + 1; }); }
   if (cur.combo.length && cur.i >= cur.combo.length && cur.mvDone <= cur.combo.length && !G.over && (!cur.ended || cur.ended === 'press' || cur.ended === 'bank')) { for (const st of cur.mv[cur.combo.length]) midMove(G, k, st, 'mv_exit'); cur.mvDone = cur.combo.length + 1; }   /* the step after the last punch: lost when the combination was stopped, countered or tied up */
@@ -439,6 +450,7 @@ function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.l
     f.cd = cd; f.cdA = cdA; }
   for (const f of F) { f.st = Math.max(0, Math.min(f.stMax, f.st + TUNE.stBack + breathNow(G, f) - (hurtBody(f) ? 1 : 0)));   /* floored (S588, found by Arena: stBack 0 + a hurt body took it to -1 and no plan was legal) */ if (f.broken) { f.broken--; if (!f.broken) f.gm = TUNE.breakBack; } else f.gm = Math.min(TUNE.gmax, f.gm + TUNE.regen); }
   if (TUNE.genTie) { for (const i of [0, 1]) { let g = onRopes(G, 1 - i) ? TUNE.genRopes : 0; if (i === k && G.d0 !== undefined && dist(G) < G.d0) g += TUNE.genPush; if (g) F[i].genR = (F[i].genR || 0) + g; } }   /* CARDS2: ring generalship */
+  if (TUNE.leadCap) { F[k].ledRun = (F[k].ledRun || 0) + 1; F[o].ledRun = 0; }   /* LOCK2: exchanges led in a row */
   G.lead = nl; F[0].leadStreak = nl === 0 ? F[0].leadStreak + 1 : 0; F[1].leadStreak = nl === 1 ? F[1].leadStreak + 1 : 0;   /* leadCrit (S589): the lead he holds carries into the next exchange */ if (nl !== was) stat(G, 'leadChange'); stat(G, 'exch'); say(G, `${F[nl].n} has the lead (${why})`, { lead: nl, why, was, lk: k, left: cur.combo.slice(cur.i), ended: cur.ended, ...(cz ? { cause: cz } : {}) }); G.ex++; G.cur = null; G.phase = 'lead'; G.newEx = 1;
   if (G.ex >= TUNE.exch) { const r = G.roundDealt, q = G.kdR; let w, cw = TUNE.judge > 1 ? 'points' : TUNE.judge ? 'clean punches' : 'damage';
     if (q[0] !== q[1]) { w = q[0] > q[1] ? 0 : 1; cw = 'the knockdown'; }
@@ -459,7 +471,7 @@ function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.l
       if (G.winner < 0 && TUNE.tie > 1 && G.pts[0] !== G.pts[1]) { G.winner = G.pts[0] > G.pts[1] ? 0 : 1; G.how = `the judges (level on rounds: more ${TUNE.judge > 1 ? 'points' : 'clean punches'} over the bout)`; }
       if (G.winner < 0 && TUNE.tie && F[0].dealt !== F[1].dealt) { G.winner = F[0].dealt > F[1].dealt ? 0 : 1; G.how = 'the judges (level on rounds: more damage done)'; }
       say(G, G.winner < 0 ? 'A draw' : `${F[G.winner].n} wins by ${G.how}`, { end: 1 }); return G; }
-    G.round++; G.x = startX(); for (const f of F) { if (f.feintR) f.feintR = 0; if (f.ctrR) f.ctrR = 0; if (f.breathR) f.breathR = 0; if (f.cd || f.cdA) { f.cd = {}; f.cdA = {}; } if (f.slipRun) f.slipRun = 0; if (f.genR) f.genR = 0; if (f.aggR) f.aggR = 0; f.gm = TUNE.gmax; f.broken = 0; f.covered = 0; f.clR = 0; f.st = Math.min(f.stMax, f.st + TUNE.stRound + TUNE.stRoundC * f.a.cardio); }
+    G.round++; G.x = startX(); for (const f of F) { if (f.feintR) f.feintR = 0; if (f.ctrR) f.ctrR = 0; if (f.breathR) f.breathR = 0; if (f.cd || f.cdA) { f.cd = {}; f.cdA = {}; } if (f.slipRun) f.slipRun = 0; if (f.ledRun) f.ledRun = 0; if (f.genR) f.genR = 0; if (f.aggR) f.aggR = 0; f.gm = TUNE.gmax; f.broken = 0; f.covered = 0; f.clR = 0; f.st = Math.min(f.stMax, f.st + TUNE.stRound + TUNE.stRoundC * f.a.cardio); }
     if (TUNE.corner) { G.cornerDone = [null, null]; for (const k of [0, 1]) if (!(G.askCorner && G.askCorner[k])) doCorner(G, k, (G.cornerOf && G.cornerOf[k] ? G.cornerOf[k] : cornerAuto)(G, k)); if (G.cornerDone.includes(null)) G.phase = 'corner'; } }
   return G; }
 // THE CORNER (S590, switch corner): one thing between rounds. What each pick gives is on its card; the other man's pick is shown when the round starts.

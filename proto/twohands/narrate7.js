@@ -87,7 +87,7 @@ const RULE3 = { 'the knockdown': 'a knockdown takes the lead', 'the critical hit
   'more of his punches landed than were stopped': '{W} landed more than {o2} stopped, so {he} {keeps} the lead', 'more were stopped than landed': 'more stopped than landed: the lead goes over',
   'he landed more': 'the man who lands more leads', 'level: it changes hands': 'level: the lead changes hands', 'a clean punch landed': '{W} landed clean, so {he} {keeps} the lead',
   'he threw nothing': 'throwing nothing loses the lead', 'every punch was stopped': '{W} stopped every punch, so {he} {takes} the lead', 'the trade landed': '{W} landed the trade punch, so {he} {takes} the lead',
-  'he keeps it': 'nothing decided it: the lead stays' };
+  'he keeps it': 'nothing decided it: the lead stays', 'his heaviest punch was stopped': 'his heaviest punch was stopped: the lead goes over', 'he has led long enough': 'a long run of leads ends: the lead goes over' };
 export function rule3(N, ld) { const r = RULE3[ld.why]; if (!r) return ''; const L = ld.lead, y = me(N, L);
   return r.split('{W}').join(who(N, L)).split('{o2}').join(who(N, 1 - L)).split('{o}').join(him(N, 1 - L)).split('{hs}').join(y ? 'yours' : 'his').split('{he}').join(y ? 'you' : 'he').split('{keeps}').join(y ? 'keep' : 'keeps').split('{takes}').join(y ? 'take' : 'takes'); }
 /* THE ROUND STORY (critic: "one pattern, one turning point, one plan"): what the round's causes add up to, then what to do next */

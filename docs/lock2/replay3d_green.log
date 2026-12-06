@@ -1,0 +1,15 @@
+GODOT_SLOT start after 0 s (lock2)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+JS lines=196 picks=69 winner=0 how=the judges beats=85 rounds=4 seconds=115.7 stand_in={"bcross":5,"bjab":8,"check":5,"over":3,"stiff":7}
+BEATS js punches=62 counts=0 bells=3 rounds=4 end=end
+NET made=net names=["RoccoFox", "OzzyFox"] why=''
+BEATS net punches=38 counts=2 bells=2 rounds=3 end=end
+TAMPERED seed='pick 8: the rules do not allow that lead ({"combo":["stiff","cross","bcross"],"mv":[["back"],[],[],[]],"step":"back"})' | pick='pick 35: the file played lead while the rules wait for answer' | line='line 13: the file's dmg is 13, the rules' 12'
+HOUSE picks=69 lines=196 beats=85 winner=0 why=''
+ROLLED lines=6
+SCREEN fired=85 of 85 done=true banner='SILK WINS' end_panel=true 3d=false
+SCREEN stopped='Our rules and the file disagree - nothing is played. pick 8: the rules do not allow that lead ({"combo":["stiff","cross","bcross"],"mv":[["back"],[],[],[]],"step":"back"})'
+TITLE replay_item=true menu=[P: (96.0, 539.5), S: (1011.0, 841.0)] worst_case_h=901
+PICK rows=1 first='A HOUSE BOUT - SILK v IRON     made now by two house bots' note='fightnet1_live.json is not a card-fight replay.'
+REPLAY3D ok beats=85 diff=0

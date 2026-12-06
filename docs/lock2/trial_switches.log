@@ -1,0 +1,4 @@
+LOCK2 {"name":"one","cfg":"-","seed":9,"bouts":18,"hw":8,"early":7,"lc":5.5,"W":{"silk":[4,12],"iron":[6,12],"ghost":[8,12]}}
+DONE (28 s)
+LOCK2 {"name":"opBJH@one","cfg":"-","seed":9,"bouts":18,"hw":8,"early":7,"lc":5.19,"W":{"silk":[6,12],"iron":[8,12],"ghost":[4,12]}}
+DONE (26 s)

@@ -1,0 +1,25 @@
+# LOCK2 queue B: the lead combinations (+ the crit / tired candidates) on the one-step bot, 4 seeds. cfg|tune|row|seed|n
+B1|leadMore:2,heavyStop:1|one|1|20
+B2|leadMore:2,leadCap:3|one|1|20
+B3|leadMore:2,heavyStop:1,leadCap:3|one|1|20
+B4|leadMore:2,heavyStop:1,leadCap:3,clinchLead:1|one|1|20
+B5|leadMore:2,heavyStop:1,leadCap:3,pBodyCrit:15,tiredDef:15|one|1|20
+B6|leadMore:2,heavyStop:1,leadCap:2|one|1|20
+B1|leadMore:2,heavyStop:1|one|2|20
+B2|leadMore:2,leadCap:3|one|2|20
+B3|leadMore:2,heavyStop:1,leadCap:3|one|2|20
+B4|leadMore:2,heavyStop:1,leadCap:3,clinchLead:1|one|2|20
+B5|leadMore:2,heavyStop:1,leadCap:3,pBodyCrit:15,tiredDef:15|one|2|20
+B6|leadMore:2,heavyStop:1,leadCap:2|one|2|20
+B1|leadMore:2,heavyStop:1|one|3|20
+B2|leadMore:2,leadCap:3|one|3|20
+B3|leadMore:2,heavyStop:1,leadCap:3|one|3|20
+B4|leadMore:2,heavyStop:1,leadCap:3,clinchLead:1|one|3|20
+B5|leadMore:2,heavyStop:1,leadCap:3,pBodyCrit:15,tiredDef:15|one|3|20
+B6|leadMore:2,heavyStop:1,leadCap:2|one|3|20
+B1|leadMore:2,heavyStop:1|one|4|20
+B2|leadMore:2,leadCap:3|one|4|20
+B3|leadMore:2,heavyStop:1,leadCap:3|one|4|20
+B4|leadMore:2,heavyStop:1,leadCap:3,clinchLead:1|one|4|20
+B5|leadMore:2,heavyStop:1,leadCap:3,pBodyCrit:15,tiredDef:15|one|4|20
+B6|leadMore:2,heavyStop:1,leadCap:2|one|4|20

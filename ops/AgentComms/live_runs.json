@@ -70,35 +70,35 @@
    "title": "Ground: a head / face lever, the last 94 positions, then the moves' own keys",
    "brief": "ops/research/TASK_GROUNDFIX7.md"
   },
-  "LOCK2": {
-   "id": "LOCK2",
+  "LOCK3": {
+   "id": "LOCK3",
    "status": "running",
    "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c3 of S603, wt/lock2)",
-   "started": "2026-12-06T13:20",
+   "agent": "Opus 5.5 console worker (PC, tab c4 of S604, wt/lock3)",
+   "started": "2026-12-06T20:55",
    "eta": "3-5 h",
-   "title": "Lock the fight, round 2: the lead, crit stack, tired defence, judges, the roll log",
-   "brief": "ops/research/TASK_LOCK2.md"
+   "title": "The zone answer: measure, then BLOCKFADE / ZONESWITCH / SHOWNOT (LEVERS phase 1)",
+   "brief": "ops/research/TASK_LOCK3.md"
   },
-  "LIVEGUARD6": {
-   "id": "LIVEGUARD6",
+  "PRACTICE1": {
+   "id": "PRACTICE1",
    "status": "running",
    "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c6 of S603, wt/walk2b)",
-   "started": "2026-12-06T14:58",
+   "agent": "Opus 5.5 console worker (PC, tab c5 of S604, wt/practice1)",
+   "started": "2026-12-06T21:35",
    "eta": "4-6 h",
-   "title": "Waiting men round 4 (hop, side steps, feint in/out) + install in both homes",
-   "brief": "ops/research/TASK_LIVEGUARD6.md"
+   "title": "The practice room: direct control + animation tools (his 'Yes, brief it')",
+   "brief": "ops/research/TASK_PRACTICE1.md"
   },
-  "RUNCRIT1A": {
-   "id": "RUNCRIT1A",
+  "RUNDESIGN4": {
+   "id": "RUNDESIGN4",
    "status": "running",
    "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c2 of S604, wt/runcrit1a)",
-   "started": "2026-12-06T20:05",
-   "eta": "1-2 h",
-   "title": "Fresh critic A (code-checked) of the run design: DEPTH + BALANCE, a 10/10 draft drawn",
-   "brief": "ops/research/TASK_RUNCRIT1.md"
+   "agent": "Opus 5.5 console worker (PC, tab c6 of S604, wt/rundesign4)",
+   "started": "2026-12-06T21:50",
+   "eta": "2-3 h",
+   "title": "The run design round 2: both critics answered item by item",
+   "brief": "ops/research/TASK_RUNDESIGN4.md"
   }
  },
  "codex_budget": {

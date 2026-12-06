@@ -1,0 +1,21 @@
+# LOCK2 queue C: a leader's crit no longer keeps the lead by itself (critKeep 0) / the cap counts crits (leadCapK 1); one-step bot, 4 seeds
+C1|critKeep:0|one|1|20
+C2|leadMore:2,critKeep:0|one|1|20
+C3|leadMore:2,heavyStop:1,critKeep:0|one|1|20
+C4|leadMore:2,heavyStop:1,leadCap:3,leadCapK:1|one|1|20
+C5|leadMore:2,heavyStop:1,leadCap:3,critKeep:0|one|1|20
+C1|critKeep:0|one|2|20
+C2|leadMore:2,critKeep:0|one|2|20
+C3|leadMore:2,heavyStop:1,critKeep:0|one|2|20
+C4|leadMore:2,heavyStop:1,leadCap:3,leadCapK:1|one|2|20
+C5|leadMore:2,heavyStop:1,leadCap:3,critKeep:0|one|2|20
+C1|critKeep:0|one|3|20
+C2|leadMore:2,critKeep:0|one|3|20
+C3|leadMore:2,heavyStop:1,critKeep:0|one|3|20
+C4|leadMore:2,heavyStop:1,leadCap:3,leadCapK:1|one|3|20
+C5|leadMore:2,heavyStop:1,leadCap:3,critKeep:0|one|3|20
+C1|critKeep:0|one|4|20
+C2|leadMore:2,critKeep:0|one|4|20
+C3|leadMore:2,heavyStop:1,critKeep:0|one|4|20
+C4|leadMore:2,heavyStop:1,leadCap:3,leadCapK:1|one|4|20
+C5|leadMore:2,heavyStop:1,leadCap:3,critKeep:0|one|4|20

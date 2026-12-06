@@ -1,0 +1,2 @@
+LOCK2 {"name":"two","cfg":"ctl","seed":4,"bouts":120,"hw":60,"early":47,"lc":5.16,"W":{"silk":[30,80],"iron":[43,80],"ghost":[47,80]}}
+DONE (362 s)

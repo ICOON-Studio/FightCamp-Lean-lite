@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Critic B 10/10 - the lead moment</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;background:#121014;color:#ece4d6;font-family:Segoe UI,Arial,sans-serif;overflow:hidden;position:relative}
+.top{height:64px;background:#0a090b;display:flex;align-items:center;padding:0 32px;gap:28px;border-bottom:2px solid #2a2530}
+.top h1{font-family:'Permanent Marker',Impact,sans-serif;font-size:30px;letter-spacing:1px}
+.top .red{color:#e05a4a}.top .blue{color:#5aa0e0}
+.top .meta{margin-left:auto;font-size:20px;color:#a99}
+.cards{position:absolute;top:84px;left:32px;right:32px;display:flex;gap:20px}
+.score{background:#1d1a20;border:1px solid #332d38;border-radius:10px;padding:14px 20px;font-size:20px}
+.score b{font-size:28px}
+.banner{position:absolute;top:84px;left:560px;width:800px;height:92px;background:#1d1a20;border:2px solid #e05a4a;border-radius:12px;display:flex;align-items:center;padding:0 26px;gap:24px}
+.banner .t{font-size:26px;font-weight:700}
+.pips{display:flex;gap:8px;margin-left:auto;align-items:center;font-size:18px;color:#bbb}
+.pip{width:26px;height:26px;border-radius:50%;border:2px solid #e05a4a}
+.pip.on{background:#e05a4a}
+.lead{position:absolute;top:200px;left:32px;width:1856px;height:210px;background:#1a171c;border-radius:12px;border:1px solid #332d38;padding:18px 26px}
+.lead h2{font-size:22px;color:#a99;font-weight:600;margin-bottom:12px;letter-spacing:1px}
+.combo{display:flex;gap:18px;align-items:center}
+.pc{width:250px;height:130px;background:#f2e9d8;color:#1a171c;border-radius:10px;padding:14px;position:relative;box-shadow:0 4px 0 #000}
+.pc .n{font-size:26px;font-weight:800}
+.pc .z{font-size:18px;margin-top:4px}
+.pc .w{position:absolute;bottom:12px;left:14px;font-size:18px}
+.pc.heavy{outline:5px solid #f0b030}
+.pc .hv{position:absolute;top:-16px;right:10px;background:#f0b030;color:#1a171c;font-weight:800;font-size:16px;padding:3px 10px;border-radius:6px}
+.arrow{font-size:40px;color:#776}
+.press{margin-left:30px;background:#2b1e1e;border:2px dashed #e05a4a;border-radius:10px;padding:14px 18px;width:520px;font-size:19px;line-height:1.4}
+.press b{color:#ff8a70}
+.tally{margin-left:auto;width:380px;font-size:18px}
+.bar{height:22px;background:#2a2530;border-radius:6px;margin:6px 0 12px;display:flex;overflow:hidden}
+.bar span{display:block}
+.ans{position:absolute;top:430px;left:32px;width:1856px;height:520px}
+.ans h2{font-size:22px;color:#a99;letter-spacing:1px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:22px}
+th{text-align:left;color:#8f8696;font-weight:600;padding:8px 14px;border-bottom:2px solid #332d38;font-size:18px}
+td{padding:12px 14px;border-bottom:1px solid #26222a}
+tr.best td{background:#22301f}
+tr.sel td{background:#1f2a38;outline:2px solid #5aa0e0}
+.lp{font-weight:800;font-size:24px}
+.g{color:#7fd06a}.y{color:#e8c25a}.r{color:#e06a5a}
+.mini{display:inline-block;height:12px;background:#5aa0e0;border-radius:3px;vertical-align:middle;margin-left:8px}
+.why{font-size:17px;color:#b8afa0}
+.log{position:absolute;bottom:22px;left:32px;right:32px;height:56px;background:#0a090b;border-radius:10px;border-left:6px solid #5aa0e0;display:flex;align-items:center;padding:0 22px;font-size:21px;gap:18px}
+.log .tag{background:#5aa0e0;color:#0a090b;font-weight:800;padding:4px 10px;border-radius:5px;font-size:16px}
+.btn{position:absolute;bottom:96px;right:32px;display:flex;gap:14px}
+.btn div{padding:14px 30px;border-radius:10px;font-size:22px;font-weight:700}
+.go{background:#5aa0e0;color:#0a090b}.alt{background:#2a2530;color:#ece4d6}
+</style></head><body>
+<div class="top"><h1><span class="red">SILK</span> vs <span class="blue">IRON</span></h1><span style="font-size:20px;color:#a99">Round 2 · exchange 6 of 10 · Close</span><span class="meta">Cards 10-9 · this round 7 v 6 points</span></div>
+<div class="score" style="position:absolute;top:84px;left:32px;width:500px">Your boxer &nbsp; <b>stamina 6</b> / 13 &nbsp; head 54 &nbsp; body 28</div>
+<div class="banner"><div class="t">THE OPPONENT LEADS</div><div class="pips">in a row<div class="pip on"></div><div class="pip on"></div><div class="pip"></div>cap 3: a 3rd lead hands it over unless it is a knockdown</div></div>
+<div class="score" style="position:absolute;top:84px;right:32px;width:500px;text-align:right">Opponent &nbsp; <b>stamina 5</b> / 12 &nbsp; head 61 &nbsp; body 22</div>
+
+<div class="lead"><h2>THE LEAD YOU SEE · weighted count: the opponent keeps it only if the weight landed beats the weight stopped</h2>
+<div class="combo">
+ <div class="pc"><div class="n">Body Jab</div><div class="z">body · light</div><div class="w">weight 1 · reaches Close-Mid</div></div>
+ <div class="arrow">→</div>
+ <div class="pc heavy"><div class="hv">HEAVIEST</div><div class="n">Left Hook</div><div class="z">head · medium</div><div class="w">weight 2 · Close only</div></div>
+ <div class="press"><b>PRESS shown (1 stamina):</b> on a level count the opponent keeps the lead. It does not hold against a working slip or a stopped heaviest punch.</div>
+ <div class="tally">To take the lead you must stop <b>weight 2 or more</b> of 3.<div class="bar"><span style="width:33%;background:#7a6e60"></span><span style="width:67%;background:#f0b030"></span></div>Stopping only the jab (1) against a landed hook (2): the opponent keeps it.</div>
+</div></div>
+
+<div class="ans"><h2>YOUR ANSWER · every card shows what it stops and what it does to the lead</h2>
+<table>
+<tr><th>Answer</th><th>Stops</th><th>You take</th><th>Crit on you</th><th>Stamina</th><th>TAKES THE LEAD</th><th>Why</th></tr>
+<tr class="best sel"><td><b>Block high</b></td><td>hook 74%</td><td>~3 if jab lands</td><td>8%</td><td>-1</td><td class="lp g">74%<span class="mini" style="width:148px"></span></td><td class="why">stops the heaviest punch: weight 2 of 3</td></tr>
+<tr><td><b>Block low</b></td><td>jab 73%</td><td>~9 if hook lands</td><td>14%</td><td>-1</td><td class="lp r">20%<span class="mini" style="width:40px"></span></td><td class="why">only if the hook also misses (its hit 72%)</td></tr>
+<tr><td><b>Roll</b></td><td>hook 58%</td><td>~3 jab, 0 hook</td><td>9%</td><td>-1</td><td class="lp y">58%<span class="mini" style="width:116px"></span></td><td class="why">a working roll ends the combination: counter window</td></tr>
+<tr><td><b>Slip</b></td><td>jab 34%</td><td>0 if it works</td><td>12%</td><td>-1</td><td class="lp y">34%<span class="mini" style="width:68px"></span></td><td class="why">ends it before the hook · tired -5 shown</td></tr>
+<tr><td><b>Trade: Cross</b></td><td>-</td><td>~12 both land</td><td>18%</td><td>-2</td><td class="lp y">41%<span class="mini" style="width:82px"></span></td><td class="why">must out-weigh 3 landed; his guard is down</td></tr>
+<tr><td><b>Clinch</b></td><td>all 55%</td><td>0 if it holds</td><td>6%</td><td>+3 back</td><td class="lp r">0%<span class="mini" style="width:2px"></span></td><td class="why">holding never takes the lead · hold 2 of 3 this round</td></tr>
+<tr><td><b>Reset</b></td><td>-</td><td>~5 both land</td><td>10%</td><td>+1 back</td><td class="lp r">0%<span class="mini" style="width:2px"></span></td><td class="why">let the lead pass, catch your breath; the cap still counts</td></tr>
+</table></div>
+
+<div class="btn"><div class="alt">Hold the card</div><div class="go">Answer: Block high</div></div>
+<div class="log"><span class="tag">LAST</span>Your boxer's Block high stopped the Left Hook (74%: rolled 41) · the Body Jab landed (+1) · the lead passes: <b>the heaviest punch was stopped, 2 v 1</b></div>
+</body></html>

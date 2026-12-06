@@ -1,0 +1,13 @@
+# LOCK2 queue H (after the critics): E2 with the run of leads reset at the bell; the weighted tally (leadMore 3: stopped weight v landed weight), with / without heavyStop; one-step, 4 seeds
+E2R|leadMore:2,heavyStop:1,critKeep:0,leadCap:3,leadCapK:1,ledReset:1|one|1|20
+W1|leadMore:3,critKeep:0,leadCap:3,leadCapK:1,ledReset:1|one|1|20
+W2|leadMore:3,heavyStop:1,critKeep:0,leadCap:3,leadCapK:1,ledReset:1|one|1|20
+E2R|leadMore:2,heavyStop:1,critKeep:0,leadCap:3,leadCapK:1,ledReset:1|one|2|20
+W1|leadMore:3,critKeep:0,leadCap:3,leadCapK:1,ledReset:1|one|2|20
+W2|leadMore:3,heavyStop:1,critKeep:0,leadCap:3,leadCapK:1,ledReset:1|one|2|20
+E2R|leadMore:2,heavyStop:1,critKeep:0,leadCap:3,leadCapK:1,ledReset:1|one|3|20
+W1|leadMore:3,critKeep:0,leadCap:3,leadCapK:1,ledReset:1|one|3|20
+W2|leadMore:3,heavyStop:1,critKeep:0,leadCap:3,leadCapK:1,ledReset:1|one|3|20
+E2R|leadMore:2,heavyStop:1,critKeep:0,leadCap:3,leadCapK:1,ledReset:1|one|4|20
+W1|leadMore:3,critKeep:0,leadCap:3,leadCapK:1,ledReset:1|one|4|20
+W2|leadMore:3,heavyStop:1,critKeep:0,leadCap:3,leadCapK:1,ledReset:1|one|4|20

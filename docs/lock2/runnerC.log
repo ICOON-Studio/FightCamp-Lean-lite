@@ -1,0 +1,38 @@
+12:58:47 20 jobs (58 rows already in probe.jsonl), 2 at once
+13:01:50 ok C1_one_s1 172 s (2/20)
+13:02:02 WATCHDOG RED: 2026-12-06 15:02:02 RED C_free=35.1GB E_free=23.4GB E_pct=5.2% E_write=0ms RAM=81% COMMIT_free=16.4GB CPU=92% TEMP=56C(LHM)[peak 58] top: claude=7558MB chrome=2923MB node=2705MB Memory Compression=2341MB
+  RED   CPU at 92% - pause an agent or a test run.
+13:02:02 ok C2_one_s1 172 s (2/20)
+13:05:40 ok C3_one_s1 205 s (4/20)
+13:05:53 ok C4_one_s1 206 s (5/20)
+13:06:05 WATCHDOG RED: 2026-12-06 15:06:05 RED C_free=35.1GB E_free=23.4GB E_pct=5.2% E_write=1ms RAM=83% COMMIT_free=16.1GB CPU=96% TEMP=58C(LHM) top: claude=7621MB chrome=3606MB node=2783MB Memory Compression=2522MB
+  RED   CPU at 96% - pause an agent or a test run.
+13:09:44 ok C5_one_s1 231 s (6/20)
+13:09:56 WATCHDOG RED: 2026-12-06 15:09:56 RED C_free=35.1GB E_free=23.4GB E_pct=5.2% E_write=0ms RAM=81% COMMIT_free=15.9GB CPU=92% TEMP=58C(LHM) top: claude=7389MB chrome=3084MB Memory Compression=2803MB node=2755MB
+  RED   CPU at 92% - pause an agent or a test run.
+13:11:19 WATCHDOG RED: 2026-12-06 15:11:19 RED C_free=34.9GB E_free=23.4GB E_pct=5.2% E_write=0ms RAM=79% COMMIT_free=15GB CPU=96% TEMP=58C(LHM) top: claude=7417MB chrome=3153MB powershell=2412MB node=1948MB
+  RED   CPU at 96% - pause an agent or a test run.
+13:11:23 ok C1_one_s2 248 s (6/20)
+13:11:35 WATCHDOG RED: 2026-12-06 15:11:35 RED C_free=34.9GB E_free=23.4GB E_pct=5.2% E_write=0ms RAM=76% COMMIT_free=16GB CPU=98% TEMP=58C(LHM) top: claude=7415MB chrome=3154MB powershell=2294MB node=1606MB
+  RED   CPU at 98% - pause an agent or a test run.
+13:15:08 WATCHDOG RED: 2026-12-06 15:15:08 RED C_free=34.9GB E_free=23.4GB E_pct=5.2% E_write=0ms RAM=81% COMMIT_free=14.8GB CPU=94% TEMP=58C(LHM) top: claude=7605MB chrome=3458MB node=2486MB powershell=2051MB
+  RED   CPU at 94% - pause an agent or a test run.
+13:16:44 WATCHDOG RED: 2026-12-06 15:16:44 RED C_free=34.9GB E_free=23.4GB E_pct=5.2% E_write=0ms RAM=82% COMMIT_free=12.2GB CPU=96% TEMP=58C(LHM) top: claude=7606MB node=2570MB Memory Compression=2259MB powershell=2225MB
+  RED   CPU at 96% - pause an agent or a test run.
+13:21:15 ok C2_one_s2 283 s (8/20)
+13:21:30 WATCHDOG RED: 2026-12-06 15:21:29 RED C_free=34.9GB E_free=23.3GB E_pct=5.2% E_write=0ms RAM=80% COMMIT_free=14.4GB CPU=100% TEMP=58C(LHM) top: claude=7669MB chrome=3060MB powershell=2329MB Memory Compression=1929MB
+  RED   CPU at 100% - pause an agent or a test run.
+13:21:44 ok C3_one_s2 287 s (8/20)
+13:24:01 ok C4_one_s2 127 s (10/20)
+13:24:13 ok C5_one_s2 128 s (11/20)
+13:27:09 ok C1_one_s3 177 s (12/20)
+13:27:30 ok C2_one_s3 186 s (13/20)
+13:30:38 ok C3_one_s3 197 s (14/20)
+13:31:02 ok C4_one_s3 200 s (15/20)
+13:34:01 ok C5_one_s3 191 s (16/20)
+13:34:22 ok C1_one_s4 187 s (17/20)
+13:37:17 ok C2_one_s4 185 s (18/20)
+13:37:34 ok C3_one_s4 181 s (19/20)
+13:41:43 ok C4_one_s4 254 s (20/20)
+13:42:01 ok C5_one_s4 256 s (20/20)
+13:42:01 RUNNER DONE docs/lock2/queueC.txt (0 failed)

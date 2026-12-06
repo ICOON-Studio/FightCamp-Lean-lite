@@ -1,0 +1,8 @@
+import { newGame, setLead, setAnswer, react, odds, rngOf, CARDS } from '../../proto/twohands/core/fight4_rules.mjs';
+import { oddsBot } from '../../proto/twohands/core/fight4_bots.mjs';
+export function bout(a, b, s) { const bots = [oddsBot(1), oddsBot(1)], G = newGame(a, b, s), r = [rngOf(s * 7 + 3), rngOf(s * 11 + 5)]; let g = 0;
+  while (!G.over && g++ < 3000) { if (G.phase === 'lead') setLead(G, bots[G.lead].lead(G, r[G.lead])); else if (G.phase === 'answer') { const o = 1 - G.cur.k; setAnswer(G, bots[o].answer(G, r[o])); } else if (G.phase === 'react') react(G, bots[G.win.who].react(G, r[G.win.who])); else throw new Error(G.phase); }
+  return G; }
+const cuba = { n: 'Cuba', id: 'cuba', style: 'out', cards: ['stiff'], a: { power: 5, speed: 6, timing: 6, defence: 6, chin: 6, body: 5, cardio: 6 } };
+if (process.argv[2] === 'one') { const t = Date.now(), G = bout(cuba, 'iron', 7); console.log(G.log.filter((l) => !l.note || l.kd).map((l) => 'R' + l.r + '.' + l.x + ' d' + l.d + ' ' + l.t).join('\n')); console.log('=>', G.winner < 0 ? 'draw' : G.f[G.winner].n, G.how, 'score', G.score, 'ms', Date.now() - t); }
+if (process.argv[2] === 'deck') { const n = +(process.argv[3] || 20); for (const cards of [['stiff'], ['stiff', 'check', 'bcross'], ['stiff', 'check', 'bcross', 'rhook', 'over', 'upper', 'bhook']]) { let w = 0; for (let s = 0; s < n; s++) { const G = bout({ ...cuba, cards }, 'iron', 500 + s); w += G.winner === 0 ? 1 : G.winner < 0 ? 0.5 : 0; const H = bout('iron', { ...cuba, cards }, 900 + s); w += H.winner === 1 ? 1 : H.winner < 0 ? 0.5 : 0; } console.log('DECK', 4 + cards.length, 'cards v iron:', (100 * w / (2 * n)).toFixed(1) + '% of', 2 * n); } }

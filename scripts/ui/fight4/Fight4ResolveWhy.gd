@@ -113,7 +113,7 @@ static func _reason(N: Dictionary, e: Dictionary, L: Array, short: bool = false)
 			nm = ", ".join(nms.slice(0, nms.size() - 1)) + " and " + nms[nms.size() - 1]
 		if short:
 			return ("%s last %d punches never came" % [_his(N, d), nms.size()]) if nms.size() > 2 else ("%s %s never came" % [_his(N, d), nm])
-		return "it landed first, so %s %s never came" % [_his(N, d), nm]
+		return "it landed first"   # the booth keeps it short (the verdict card and the NOT THROWN tiles name the punches)
 	for l in L:
 		if W.f(l, "p") and int(l.k) == d:
 			return "%s %s punching too" % [who, wd]

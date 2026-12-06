@@ -1,0 +1,12 @@
+GODOT_SLOT start after 0 s (lock2)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+RERUN lines=124 picks=51 winner=0 how=knockout why=''
+TAMPERED seed='pick 8: the rules do not allow that lead ({"combo":["bhook","hook"],"mv":[[],[],[]]})' | pick='pick 26: the server played answer while the rules wait for lead' | tune='the server plays other rules (exch differ): update the game'
+PAUSE held=true next_exchange_lines=4
+WATCH mode=replay beats=124 seen=124 of 124 state=end winner=0/0 score=[20, 18]/[20, 18] bar=true inputs_off=true states=["pick", "busy"]
+BOUNDS replay outside=0 
+WATCH mode=live beats=124 seen=124 of 124 state=end winner=0/0 score=[20, 18]/[20, 18] bar=true inputs_off=true states=["busy"]
+BOUNDS live outside=0 
+STOP why='The server's log and our rules disagree - nothing is drawn. pick 8: the rules do not allow that lead ({"combo":["bhook","hook"],"mv":[[],[],[]]})' seen=0
+FIGHT4_WATCH ok beats=124 same_result=true

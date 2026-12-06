@@ -166,6 +166,10 @@ static func lead_reason(N: Dictionary, ld, P: Array = []) -> String:
 			return "%s %s faster out of the clinch" % [Wo.call(L), W.vb(N, L, "are", "is")]
 		"he broke the guard":
 			return "%s broke %s guard" % [Wo.call(L), Ws.call(1 - L)]
+		"his heaviest punch was stopped":   # LOCK2 heavyStop
+			return "%s heaviest punch was stopped" % Ws.call(A)
+		"he has led long enough":   # LOCK2 leadCap
+			return "%s had led long enough" % Wo.call(A)
 	return str(ld.get("why", "")) if W.jt(ld.get("why")) else ""
 
 

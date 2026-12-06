@@ -1,0 +1,7 @@
+# LIVEGUARD6 round-4 take (render command arguments)
+
+takes=chain6b:st_bounce@0.6+1.0;st_out_m@0+0.8;pro_idle_fidget_v8@1.0+1.0;fi_in_m@0+0.45;fi_out_m@0.42+0.38;st_bounce@0.2+1.0;st_l_m@0+0.833;st_bounce@0.2+0.9;st_in_m@0+1.0;pro_idle_fidget_v8@5.0+0.9;fo_out_m@0+0.45;fo_in_m@0.55+0.45;st_bounce@0.2+1.0;pro_idle_fidget_v8@2.6+1.0;fi_in_m@0+0.45;fi_out_m@0.42+0.38;st_bounce@0.2+1.2;st_out_m@0+0.8;st_bounce@0.4+0.9;st_r_m@0+0.833;fi_in_m@0+0.45;fi_out_m@0.42+0.38;pro_idle_fidget_v8@7.0+1.0;st_in_m@0+1.0;st_bounce@0.2+1.6|st_bounce@1.2+0.8;fo_out_m@0+0.45;fo_in_m@0.55+0.45;pro_idle_fidget_v8@3.5+1.0;st_out_m@0+0.8;st_bounce@0.2+1.0;fi_in_m@0+0.45;fi_out_m@0.42+0.38;st_r_m@0+0.833;pro_idle_fidget_v8@7.0+0.9;st_in_m@0+1.0;st_bounce@0.2+1.0;st_bounce@0.4+1.0;fi_in_m@0+0.45;fi_out_m@0.42+0.38;pro_idle_fidget_v8@1.0+1.0;st_out_m@0+0.8;st_bounce@0.2+1.0;st_l_m@0+0.833;fi_in_m@0+0.45;fi_out_m@0.42+0.38;st_bounce@0.2+0.9;st_in_m@0+1.0;pro_idle_fidget_v8@5.0+0.9;fo_out_m@0+0.45;fo_in_m@0.55+0.45;st_bounce@0.2+1.1/242
+
+hop=0.2,0.8,2,3.83,4.43,5.66,9.36,9.96,10.36,10.96,12.19,14.19,16.76,17.36,18.76,19.36|0.2,1.9,2.5,3.7,4.3,6.36,8.26,8.86,9.86,11.09,11.69,12.89,13.49,15.56,17.46,19.26 hop_cm=5 air_cm=2 air=2
+
+art=toon set=m south=blue layers=1 solo=1 px=1024 range=2 lean=10 lean_blue=18 amp=1.25 bounce=1.6 breath=5.5 nod=4 dip=7 lean_takes=st_bounce,pro_idle_fidget_v8,st_in_m,st_out_m,st_l_m,st_r_m,fi_in_m,fi_out_m,fo_out_m,fo_in_m

@@ -1,0 +1,144 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Critic B 10/10 draft</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;color:#2b2118;
+background:linear-gradient(180deg,#d9c3a0 0%,#cfb48c 55%,#8a6a46 56%,#6d5136 100%)}
+.wall{position:absolute;inset:0 0 470px 0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.03) 0 2px,transparent 2px 140px)}
+.top{position:absolute;left:0;right:0;top:0;height:92px;background:#2b2118;color:#f3e6cf;display:flex;align-items:center;padding:0 36px;gap:28px}
+.top h1{font-size:30px;letter-spacing:2px;font-weight:800}
+.road{display:flex;align-items:center;gap:0;margin-left:30px}
+.belt{display:flex;flex-direction:column;align-items:center;width:150px}
+.belt .b{width:46px;height:30px;border-radius:6px;border:3px solid #c9a44c;background:#3d3020}
+.belt.won .b{background:#c9a44c}
+.belt.now .b{border-color:#f3e6cf;background:#7a2b22}
+.belt span{font-size:15px;margin-top:4px}
+.line{width:60px;height:3px;background:#6b5a40}
+.rec{margin-left:auto;font-size:22px}
+.rec b{color:#e0b85a}
+.gl{display:inline-block;width:18px;height:18px;border-radius:50%;background:#b8342a;margin-left:6px;vertical-align:-2px}
+.gl.off{background:#4a3c2c}
+/* left: coach + men */
+.coach{position:absolute;left:36px;top:126px;width:420px;height:470px;border-radius:14px;background:#f6ecd9;border:3px solid #6b5a40;overflow:hidden}
+.coach .pic{height:300px;background:radial-gradient(circle at 50% 38%,#e9c9a0 0 52px,transparent 53px),radial-gradient(ellipse at 50% 100%,#3b5d8a 0 140px,transparent 141px),linear-gradient(#c7a77d,#b48e62)}
+.coach .pads{position:absolute;left:300px;top:150px;width:70px;height:56px;border-radius:30px;background:#b8342a}
+.coach .nm{padding:14px 20px;font-size:30px;font-weight:800}
+.stars{color:#c9a44c;font-size:26px;margin-left:8px}
+.coach .fx{padding:0 20px;font-size:20px;line-height:1.5}
+.men{position:absolute;left:36px;top:618px;width:420px;display:flex;flex-direction:column;gap:14px}
+.man{background:#2b2118;color:#f3e6cf;border-radius:12px;padding:14px 18px;display:flex;gap:14px;align-items:center}
+.man .face{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#8a5a3a 0 22px,#2b2118 23px);border:3px solid #b8342a;flex:none}
+.man.boss .face{border-color:#c9a44c}
+.man .w{font-size:15px;letter-spacing:2px;color:#c9b08a}
+.man .n{font-size:22px;font-weight:700}
+.man .h{font-size:17px;color:#e0b85a}
+/* cards */
+.cards{position:absolute;left:500px;top:126px;display:flex;gap:28px}
+.card{width:350px;height:600px;border-radius:16px;background:#fbf4e6;border:3px solid #2b2118;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.kind{position:absolute;top:12px;left:12px;background:#2b2118;color:#f3e6cf;font-size:15px;letter-spacing:2px;padding:5px 12px;border-radius:6px;font-weight:700}
+.paint{height:250px;position:relative}
+.p1{background:linear-gradient(135deg,#3b5d8a,#21344f)}
+.p2{background:linear-gradient(135deg,#7a2b22,#3d1712)}
+.p3{background:linear-gradient(135deg,#4f6b3a,#26361b)}
+.fig{position:absolute;left:115px;top:60px;width:120px;height:170px}
+.fig i{position:absolute;background:#f0d2ad;border-radius:40px}
+.cname{font-size:32px;font-weight:800;padding:14px 20px 6px}
+.facts{padding:0 20px;display:flex;flex-direction:column;gap:9px;font-size:20px}
+.f{display:flex;justify-content:space-between;border-bottom:1px solid #e2d3b8;padding-bottom:7px}
+.f b{font-weight:800}
+.up{color:#2f7a32}.dn{color:#b8342a}
+.chip{display:inline-block;background:#2b2118;color:#e0b85a;font-size:15px;font-weight:800;letter-spacing:1px;padding:3px 9px;border-radius:5px}
+.take{margin:auto 20px 20px;height:60px;border-radius:10px;background:#2b2118;color:#f3e6cf;font-size:24px;font-weight:800;letter-spacing:3px;display:flex;align-items:center;justify-content:center}
+.fork{display:flex;height:250px}
+.fork div{flex:1;position:relative;color:#f3e6cf;font-size:17px;font-weight:700;padding:12px;display:flex;align-items:flex-end}
+.fork .a{background:linear-gradient(160deg,#7a2b22,#3d1712);border-right:3px solid #fbf4e6}
+.fork .b{background:linear-gradient(200deg,#8a4a22,#3d2012)}
+.two{display:flex;gap:10px;padding:0 20px}
+.two .col{flex:1;border:2px solid #e2d3b8;border-radius:8px;padding:8px;font-size:17px;display:flex;flex-direction:column;gap:6px}
+.two .col b{font-size:18px}
+.bar{height:16px;background:#e2d3b8;border-radius:8px;position:relative;margin-top:4px}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:62%;background:#4f6b3a;border-radius:8px}
+.bar em{position:absolute;left:62%;top:0;bottom:0;width:12%;background:#9fc07f}
+.bar u{position:absolute;left:87%;top:-5px;width:4px;height:26px;background:#2b2118}
+/* skip */
+.skip{position:absolute;left:1640px;top:126px;width:244px;height:600px;border-radius:16px;border:3px dashed #6b5a40;background:rgba(251,244,230,.55);padding:20px;display:flex;flex-direction:column;gap:14px}
+.skip h2{font-size:28px}
+.skip p{font-size:19px;line-height:1.4}
+.skip .take{margin:auto 0 0;background:#6b5a40}
+/* ring */
+.ring{position:absolute;left:500px;right:36px;top:756px;height:296px;background:#2b2118;border-radius:16px;padding:16px 24px;color:#f3e6cf}
+.ring h3{font-size:20px;letter-spacing:3px;display:flex;gap:30px}
+.ring h3 span{color:#c9b08a;font-weight:400;letter-spacing:1px}
+.slots{display:flex;gap:16px;margin-top:14px}
+.slot{width:150px;height:210px;border-radius:10px;background:#4a3c2c;border:2px solid #6b5a40;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:17px;font-weight:700}
+.slot small{font-weight:400;color:#c9b08a;font-size:14px}
+.slot.fk{border-color:#e0b85a}
+.slot.new{border:3px dashed #e0b85a;background:transparent;color:#e0b85a;align-items:center;justify-content:center;text-align:center}
+.slot.out{opacity:.45}
+</style></head><body>
+<div class="wall"></div>
+<div class="top"><h1>FIGHT WEEK · DAY 1 OF 2</h1>
+ <div class="road">
+  <div class="belt won"><div class="b"></div><span>Club</span></div><div class="line"></div>
+  <div class="belt now"><div class="b"></div><span>Regional 1/2</span></div><div class="line"></div>
+  <div class="belt"><div class="b"></div><span>National</span></div><div class="line"></div>
+  <div class="belt"><div class="b"></div><span>Title</span></div>
+ </div>
+ <div class="rec">Record <b>3-1</b> &nbsp; losses <i class="gl"></i><i class="gl off"></i><i class="gl off"></i></div>
+</div>
+
+<div class="coach"><div class="pic"></div><div class="pads"></div>
+ <div class="nm">Pads coach<span class="stars">&#9733;&#9733;</span></div>
+ <div class="fx">Deals: new punches, sharpen punches<br>Next star: Uppercut, Overhand</div>
+</div>
+<div class="men">
+ <div class="man"><div class="face"></div><div><div class="w">NEXT BELL · SAT</div><div class="n">Counter-puncher, 4-2</div><div class="h">Habit: slips the first straight</div></div></div>
+ <div class="man boss"><div class="face"></div><div><div class="w">REGIONAL BOSS · 2 BELLS AWAY</div><div class="n">Out-fighter, 9-1</div><div class="h">Habit: steps back from hooks</div></div></div>
+</div>
+
+<div class="cards">
+ <div class="card"><div class="paint p1"><span class="kind">NEW PUNCH</span>
+   <div class="fig"><i style="left:40px;top:0;width:44px;height:44px"></i><i style="left:30px;top:48px;width:64px;height:110px;background:#3b5d8a"></i><i style="left:84px;top:58px;width:110px;height:22px"></i><i style="left:170px;top:50px;width:38px;height:38px;background:#b8342a"></i></div></div>
+  <div class="cname">Double Jab</div>
+  <div class="facts">
+   <div class="f"><span>Reach · cost</span><b>Long · 2</b></div>
+   <div class="f"><span>Beats</span><span class="chip">THE SLIPPER</span></div>
+   <div class="f"><span>v next man</span><b class="up">54% &rarr; 59%</b></div>
+   <div class="f"><span>v the boss</span><b class="dn">51% &rarr; 50%</b></div>
+  </div><div class="take">TAKE</div></div>
+
+ <div class="card"><div class="fork"><div class="a">Hook into the Slip</div><div class="b">Hook off the Jab</div><span class="kind">SHARPEN · LEFT HOOK</span></div>
+  <div class="cname">Pick a branch</div>
+  <div class="two">
+   <div class="col"><span class="chip">BEATS SLIP</span><span>v next <b class="up">+6</b></span><span>v boss <b class="dn">-2</b></span></div>
+   <div class="col"><span class="chip">BEATS BACK-OFF</span><span>v next <b class="up">+1</b></span><span>v boss <b class="up">+5</b></span></div>
+  </div>
+  <div class="facts" style="margin-top:12px"><div class="f"><span>Swap later</span><b>never</b></div></div>
+  <div class="take">TAKE</div></div>
+
+ <div class="card"><div class="paint p3"><span class="kind">+1 TIMING</span>
+   <div class="fig"><i style="left:40px;top:10px;width:44px;height:44px"></i><i style="left:30px;top:58px;width:64px;height:110px;background:#4f6b3a"></i></div></div>
+  <div class="cname">Timing 5 &rarr; 6</div>
+  <div class="facts">
+   <div class="f" style="display:block"><span>Ceiling 7 · 1 of 3 points left</span><div class="bar"><i></i><em></em><u></u></div></div>
+   <div class="f"><span>Every counter</span><b class="up">+4% hit</b></div>
+   <div class="f"><span>v next man</span><b class="up">54% &rarr; 57%</b></div>
+   <div class="f"><span>v the boss</span><b class="up">51% &rarr; 54%</b></div>
+  </div><div class="take">TAKE</div></div>
+</div>
+
+<div class="skip"><h2>REST THE HANDS</h2>
+ <p>Head full at the bell</p><p>+1 stamina in round 3</p><p>Coach watches tape: the boss's 2nd habit shown</p>
+ <div class="take">SKIP</div></div>
+
+<div class="ring"><h3>THE RING · 6 SLOTS <span>Known 7 · a new card means one sits out · you choose on fight night</span></h3>
+ <div class="slots">
+  <div class="slot">Jab<small>basic</small></div>
+  <div class="slot">Cross<small>basic</small></div>
+  <div class="slot fk">Stopping Jab<small>school · sharpened</small></div>
+  <div class="slot">Check Hook<small>won at Club</small></div>
+  <div class="slot">Left Hook<small>basic</small></div>
+  <div class="slot">Pull Back<small>Defence</small></div>
+  <div class="slot out">Body Jab<small>sitting out</small></div>
+  <div class="slot new">NEW<br>CARD<br>HERE</div>
+ </div></div>
+</body></html>

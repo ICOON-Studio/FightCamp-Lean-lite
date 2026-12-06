@@ -1,0 +1,17 @@
+# LOCK2 queue D: C3 (leadMore 2 + heavyStop + critKeep 0) + body work 15, with a crit-counting cap 3 / 4 and tiredDef 15; one-step, 4 seeds
+D1|leadMore:2,heavyStop:1,critKeep:0,pBodyCrit:15|one|1|20
+D2|leadMore:2,heavyStop:1,critKeep:0,pBodyCrit:15,leadCap:3,leadCapK:1|one|1|20
+D3|leadMore:2,heavyStop:1,critKeep:0,pBodyCrit:15,leadCap:4,leadCapK:1|one|1|20
+D4|leadMore:2,heavyStop:1,critKeep:0,pBodyCrit:15,tiredDef:15|one|1|20
+D1|leadMore:2,heavyStop:1,critKeep:0,pBodyCrit:15|one|2|20
+D2|leadMore:2,heavyStop:1,critKeep:0,pBodyCrit:15,leadCap:3,leadCapK:1|one|2|20
+D3|leadMore:2,heavyStop:1,critKeep:0,pBodyCrit:15,leadCap:4,leadCapK:1|one|2|20
+D4|leadMore:2,heavyStop:1,critKeep:0,pBodyCrit:15,tiredDef:15|one|2|20
+D1|leadMore:2,heavyStop:1,critKeep:0,pBodyCrit:15|one|3|20
+D2|leadMore:2,heavyStop:1,critKeep:0,pBodyCrit:15,leadCap:3,leadCapK:1|one|3|20
+D3|leadMore:2,heavyStop:1,critKeep:0,pBodyCrit:15,leadCap:4,leadCapK:1|one|3|20
+D4|leadMore:2,heavyStop:1,critKeep:0,pBodyCrit:15,tiredDef:15|one|3|20
+D1|leadMore:2,heavyStop:1,critKeep:0,pBodyCrit:15|one|4|20
+D2|leadMore:2,heavyStop:1,critKeep:0,pBodyCrit:15,leadCap:3,leadCapK:1|one|4|20
+D3|leadMore:2,heavyStop:1,critKeep:0,pBodyCrit:15,leadCap:4,leadCapK:1|one|4|20
+D4|leadMore:2,heavyStop:1,critKeep:0,pBodyCrit:15,tiredDef:15|one|4|20

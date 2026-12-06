@@ -18,7 +18,8 @@ const RULE3 := {"the knockdown": "a knockdown takes the lead", "the critical hit
 	"more of his punches landed than were stopped": "{W} landed more than {o2} stopped, so {he} {keeps} the lead", "more were stopped than landed": "more stopped than landed: the lead goes over",
 	"he landed more": "the man who lands more leads", "level: it changes hands": "level: the lead changes hands", "a clean punch landed": "{W} landed clean, so {he} {keeps} the lead",
 	"he threw nothing": "throwing nothing loses the lead", "every punch was stopped": "{W} stopped every punch, so {he} {takes} the lead", "the trade landed": "{W} landed the trade punch, so {he} {takes} the lead",
-	"he keeps it": "nothing decided it: the lead stays"}
+	"he keeps it": "nothing decided it: the lead stays", "his heaviest punch was stopped": "his heaviest punch was stopped: the lead goes over",
+	"he has led long enough": "a long run of leads ends: the lead goes over"}
 const BEATS := {"slip": "hooks and uppercuts - he slips straight punches", "roll": "straight punches - he rolls under hooks", "block_head": "go to the body - his gloves stay high", "block_body": "go upstairs - his gloves stay low",
 	"back": "step in before you punch - he steps back", "guard": "feint first - his guard is up", "cover": "go to the body - he covers up"}
 const DEFS := ["slip", "roll", "block_head", "block_body", "back", "in", "cover"]

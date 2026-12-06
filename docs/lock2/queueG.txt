@@ -1,0 +1,5 @@
+# LOCK2 queue G: the control on the two-step bot and the thinking premium at seeds 3-4 (A stopped after 2)
+ctl|-|two|3|20
+ctl|-|two@one|3|20
+ctl|-|two|4|20
+ctl|-|two@one|4|20

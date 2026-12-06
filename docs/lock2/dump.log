@@ -1,0 +1,12 @@
+default: 18 bouts, 3413 lines, 1238 decisions, 891 KB
+startlong: 6 bouts, 1196 lines, 425 decisions, 312 KB
+switches: 6 bouts, 830 lines, 298 decisions, 225 KB
+corner: 3 bouts, 547 lines, 211 decisions, 144 KB
+kickboxing: 50 bouts, 9149 lines, 3293 decisions, 2432 KB
+edge: 58 bouts, 6517 lines, 1696 KB
+FIGHT4_DUMP done (403.7 s)
+boutfile: tests\data\silk_iron_30.fcbout.json - 69 picks, 196 lines, winner 0 by the judges
+FIGHT4_DUMP done (1.3 s)
+F4_TWO_BOTS started bout=b1
+F4_TWO_BOTS bout=b1 how=knockout lines=124 picks=51
+NARRATE4_DUMP bouts=60 outputs=8958 -> tests/fixtures/fight4/narrate.json (4738 KB)

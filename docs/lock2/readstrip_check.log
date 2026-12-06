@@ -1,0 +1,46 @@
+ok exact seen 0 -> all ?
+ok exact seen 1 -> kind
+ok exact seen 2 -> names
+ok exact seen 3 -> names
+ok owner example: no known start with step_in -> all ?
+ok owner example: step_in - ? - ? - ?
+ok prefix slot named step_in
+ok opener 0
+ok opener 1
+ok opener 2
+ok opener 3
+ok opener: same openers, other third card -> ?
+ok habit 0
+ok habit 1
+ok habit 2
+ok habit 3
+ok habit: slot 1 keyed on range
+ok maxFree 2 caps level
+ok maxFree 2 shows no name
+ok slowBonus: slow +1, fast +0
+ok slowBonus never above 3
+ok read 1 adds to count
+ok read 2
+ok read 3 lifts an unseen slot to 1 only
+ok exact: seen 1 + read 1 -> names
+ok paidLook shows a slot
+ok paidLook names it
+ok movesFirst: moves at least kind
+ok move shown as move
+ok feint level 0
+ok feint never named at 0
+ok feint level 1
+ok feint never named at 1
+ok feint level 2
+ok feint never named at 2
+ok feint level 2
+ok feint never named at 2
+ok feint copies the attack lane
+ok feint paidLook stays 2
+ok empty slots stay empty
+ok countHidden
+ok reveal leaves book unchanged
+ok second opponent book is empty
+ok first opponent book kept
+ok the strip never lies over 500 seeded sequences
+F4_STRIP_TEST PASS n=45

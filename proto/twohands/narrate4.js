@@ -134,6 +134,8 @@ export function leadReason(N, ld, P = []) {
     'level: it changes hands': () => 'level, so the lead changes hands',
     'the faster man after the break': () => `${Wo(L)} ${v(L, 'are', 'is')} faster out of the clinch`,
     'he broke the guard': () => `${Wo(L)} broke ${Ws(1 - L)} guard`,
+    'his heaviest punch was stopped': () => `${Ws(A)} heaviest punch was stopped`,   /* LOCK2 heavyStop */
+    'he has led long enough': () => `${Wo(A)} had led long enough`,   /* LOCK2 leadCap */
   }[ld.why];
   return R ? R() : String(ld.why || ''); }
 /* NARRATE7: the lead rule is worded by narrate7.js rule3 (third person, the winner named) */

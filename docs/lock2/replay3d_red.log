@@ -1,0 +1,21 @@
+GODOT_SLOT start after 0 s (lock2)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+JS lines=85 picks=32 winner=1 how=body shot beats=35 rounds=2 seconds=54.4 stand_in={"bcross":1,"bjab":4,"check":4,"over":4}
+BEATS js punches=28 counts=1 bells=1 rounds=2 end=end
+NET made=net names=["MateoFox", "BrickFox"] why=''
+NET SKIP: the log was made with other rules (syMarks, syPay, syClock, mk differ): node proto/twohands/tools/f4_two_bots.mjs base=spawn seed=4242 save=tests/data
+TAMPERED seed='pick 5: the file played react while the rules wait for lead' | pick='pick 17: the file played lead while the rules wait for react' | line='line 13: the file's dmg is 10, the rules' 9'
+HOUSE picks=32 lines=85 beats=35 winner=1 why=''
+FAIL a rolled punch is logged as: Ghost's Left Body Hook: SLIPPED (his roll 54%: rolled 32)
+FAIL a rolled punch is logged as: Iron's Left Hook: SLIPPED (his roll 62%: rolled 53)
+FAIL a rolled punch is logged as: Ghost's Left Body Hook: SLIPPED (his roll 54%: rolled 46)
+FAIL a rolled punch is logged as: Ghost's Left Hook: SLIPPED (his roll 54%: rolled 48)
+FAIL a rolled punch is logged as: Ghost's Right Hook: SLIPPED (his roll 49%: rolled 8)
+FAIL a rolled punch is logged as: Ghost's Right Hook: SLIPPED (his roll 34%: rolled 19)
+ROLLED lines=6
+SCREEN fired=35 of 35 done=true banner='IRON WINS' end_panel=true 3d=false
+SCREEN stopped='Our rules and the file disagree - nothing is played. pick 5: the file played react while the rules wait for lead'
+TITLE replay_item=true menu=[P: (96.0, 539.5), S: (1011.0, 841.0)] worst_case_h=901
+PICK rows=1 first='A HOUSE BOUT - SILK v IRON     made now by two house bots' note='fightnet1_live.json is not a card-fight replay.'
+REPLAY3D FAIL failures=6 beats=35 diff=0

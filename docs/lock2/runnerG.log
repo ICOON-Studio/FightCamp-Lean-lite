@@ -1,0 +1,6 @@
+15:55:22 4 jobs (152 rows already in probe.jsonl), 2 at once
+15:59:56 ok ctl_two-at-one_s3 250 s (2/4)
+16:01:20 ok ctl_two_s3 346 s (3/4)
+16:05:56 ok ctl_two-at-one_s4 264 s (4/4)
+16:06:08 ok ctl_two_s4 362 s (4/4)
+16:06:08 RUNNER DONE docs/lock2/queueG.txt (0 failed)

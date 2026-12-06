@@ -27671,6 +27671,54 @@
    "brief": "ops/research/TASK_SYNERGY2B.md",
    "landed": "2026-12-06T20:00",
    "note": "merged S604"
+  },
+  {
+   "id": "LOCK2",
+   "status": "landed",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c3 of S603, wt/lock2)",
+   "started": "2026-12-06T13:20",
+   "eta": "3-5 h",
+   "title": "Lock the fight, round 2: the lead, crit stack, tired defence, judges, the roll log",
+   "brief": "ops/research/TASK_LOCK2.md",
+   "landed": "2026-12-06T20:40",
+   "note": "merged S604 83a098773 (FAILED fixed-plan bar; lead set E2 ported)"
+  },
+  {
+   "id": "RUNCRIT1A",
+   "status": "landed",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c2 of S604, wt/runcrit1a)",
+   "started": "2026-12-06T20:05",
+   "eta": "1-2 h",
+   "title": "Fresh critic A (code-checked) of the run design: DEPTH + BALANCE, a 10/10 draft drawn",
+   "brief": "ops/research/TASK_RUNCRIT1.md",
+   "landed": "2026-12-06T20:50",
+   "note": "collected S604: DEPTH 5 / BALANCE 4"
+  },
+  {
+   "id": "LIVEGUARD6",
+   "status": "landed",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c6 of S603, wt/walk2b)",
+   "started": "2026-12-06T14:58",
+   "eta": "4-6 h",
+   "title": "Waiting men round 4 (hop, side steps, feint in/out) + install in both homes",
+   "brief": "ops/research/TASK_LIVEGUARD6.md",
+   "landed": "2026-12-06T21:30",
+   "note": "merged S604 cf457fe4e (round 3 + round 4 in both homes)"
+  },
+  {
+   "id": "RUNCRIT1B",
+   "status": "landed",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c3 of S604, wt/runcrit1b)",
+   "started": "2026-12-06T20:10",
+   "eta": "1 h",
+   "title": "Fresh critic B (player's eye) of the run design",
+   "brief": "ops/research/TASK_RUNCRIT1.md",
+   "landed": "2026-12-06T21:45",
+   "note": "collected S604: DEPTH 6 / BALANCE 5"
   }
  ],
  "KNOWBUILD1": {

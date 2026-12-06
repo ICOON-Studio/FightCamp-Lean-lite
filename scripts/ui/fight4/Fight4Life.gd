@@ -18,8 +18,8 @@ extends RefCounted
 ## Pure: no node, no picture; Fight4Ring draws what frame_at() says.
 
 const STYLE := {
-	"out": {"base": "hop", "every": Vector2(0.8, 2.2), "mix": {"paw": 3, "jabfeint": 2, "crossfeint": 2, "bodyfeint": 1, "level": 1, "fidget2": 1}},
-	"press": {"base": "stalk", "every": Vector2(1.1, 2.8), "mix": {"bodyfeint": 3, "crossfeint": 3, "paw": 2, "level": 1, "fidget2": 1}},
+	"out": {"base": "hop", "wait": "lg", "every": Vector2(0.8, 2.2), "mix": {"paw": 3, "jabfeint": 2, "crossfeint": 2, "bodyfeint": 1, "level": 1, "fidget2": 1}},
+	"press": {"base": "stalk", "wait": "lg", "every": Vector2(1.1, 2.8), "mix": {"bodyfeint": 3, "crossfeint": 3, "paw": 2, "level": 1, "fidget2": 1}},
 	"counter": {"base": "sit", "every": Vector2(1.8, 3.4), "mix": {"crossfeint": 3, "jabfeint": 2, "paw": 1, "level": 1, "fidget3": 1}},
 }
 ## S596 video critic on the first film: "the exact same lead-glove flick twice in 1.2 s", "the same guard-lift 3 times",
@@ -128,7 +128,7 @@ func _r(v: Vector2) -> float:
 
 
 func _base_row(m: Dictionary) -> String:
-	var b: String = "life_" + str(STYLE[m.style].base)
+	var b: String = "life_" + str(STYLE[m.style].get("wait", "") if rows.has("life_%s_%s" % [STYLE[m.style].get("wait", ""), m.side]) else STYLE[m.style].base)   # LIVEGUARD6: round 3's take where rendered
 	if m.state == "hurt":
 		b = "life_sit"
 	elif m.state == "tired":
@@ -142,7 +142,7 @@ func _base_row(m: Dictionary) -> String:
 ## "no pose should repeat on a 12 s cycle". Both takes start and end on the same guard picture.
 func _rhythm_row(m: Dictionary) -> String:
 	var b := _base_row(m)
-	var alt := b.trim_suffix("_" + str(m.side)) + "2_" + str(m.side)
+	var alt := b.trim_suffix("_" + str(m.side)) + str(2 + rng.randi() % 8 if b.begins_with("life_lg_") else 2) + "_" + str(m.side)   # LIVEGUARD6: round 3's cycles
 	var one_way: bool = Marks.DRIFT.values().any(func(p): return alt.begins_with("life_%s_" % p[0]))   # THINKLIFE5: stalk2 creeps (a mark)
 	return alt if rows.has(alt) and not one_way and rng.randf() < 0.5 else b
 
