@@ -1,0 +1,20 @@
+BASELINE usable v usable, reserve 6, different men only (n=480, 4 seeds, N=20): each man v the field silk 57.8 +/- 5.4 (n=320) / iron 42.5 +/- 5.4 (n=320) / ghost 49.7 +/- 5.5 (n=320); early endings 45.8%; rounds a bout 2.89; cards a bout 33.3
+CONTROL reserve 0 (n=240, seeds 2/1): early 55.0% (+9.2 v reserve 6); rounds a bout 2.85; stamina left at each round's end (corner A / B) round 1: 3.5 / 3.5, round 2: 14.8 / 15.9, round 3: 8.7 / 9.4
+CONTROL reserve 3 (n=240, seeds 1/2): early 46.3% (+0.4 v reserve 6); rounds a bout 2.88; stamina left at each round's end (corner A / B) round 1: 1.5 / 3.5, round 2: 15.3 / 16.2, round 3: 8.9 / 9.3
+CONTROL reserve 0v6 (n=240, seeds 1/2): early 48.8% (+2.9 v reserve 6); rounds a bout 2.87; stamina left at each round's end (corner A / B) round 1: 3.0 / 7.0, round 2: 15.2 / 16.4, round 3: 8.6 / 9.9
+CONTROL reserve 6 (n=480, seeds 2/1/3/4): early 45.8% (the baseline); rounds a bout 2.89; stamina left at each round's end (corner A / B) round 1: 3.0 / 7.0, round 2: 16.0 / 16.9, round 3: 9.1 / 9.6
+CONTROL pick Overhand / Right Hook (n=480, seeds 2/1/4/3): 50.8% +/- 4.5; early 46.3% (+0.4); reproduces PROGRESS5 50.8
+LEVER Overhand -1 stamina v usable (n=480, seeds 1/2/4/3): 57.3% +/- 4.4 (PROGRESS4 read 57.0); early 58.8% (+12.9 v baseline); NEW EARLY BAR: no more than +12.9 + 2 = +14.9 early endings over the reserve-6 control (= 60.8% absolute)
+RESULT engine2 v usable: 51.4% +/- 3.2 (n=960, N=20; seeds 54.2 / 56.7 / 49.2 / 49.2 / 45.0 / 52.5 / 50.4 / 54.2); early 56.5% (+10.6 v baseline); early bar +10.6 <= +14.9: PASS; rounds a bout 2.85; x's cards a bout 33.7, a round 11.8; engine gave 3.54 a bout; per man v baseline (different men only) silk 56.7 (-1.1 +/- 8.4, n=224) / iron 42.3 (-0.2 +/- 8.6, n=208) / ghost 53.8 (+4.2 +/- 8.7, n=208); bar 53-60: FAIL; x throws bjab 4.5, over 4.3, upper 3.9, jab 3.8
+RESULT engine3 v usable: 56.1% +/- 4.4 (n=480, N=20; seeds 63.3 / 55.0 / 54.6 / 51.7); early 57.9% (+12.1 v baseline); early bar +12.1 <= +14.9: PASS; rounds a bout 2.81; x's cards a bout 33.9, a round 12.1; engine gave 5.17 a bout; per man v baseline (different men only) silk 58.5 (+0.7 +/- 10.6, n=112) / iron 50.0 (+7.5 +/- 11.0, n=104) / ghost 59.6 (+9.9 +/- 10.9, n=104); bar 53-60: PASS; x throws over 4.4, bjab 4.3, upper 4.1, jab 3.8
+RESULT jabpayR v usable: 54.6% +/- 3.1 (n=960, N=20; seeds 54.6 / 50.4 / 57.5 / 53.8 / 55.0 / 50.8 / 55.0 / 60.0); early 52.0% (+6.1 v baseline); early bar +6.1 <= +14.9: PASS; rounds a bout 2.87; x's cards a bout 33.9, a round 11.8; the jab paid 2.17 a bout; per man v baseline (different men only) silk 61.2 (+3.3 +/- 8.4, n=224) / iron 47.6 (+5.1 +/- 8.7, n=208) / ghost 53.4 (+3.7 +/- 8.7, n=208); bar 53-60: PASS; x throws bjab 4.6, over 4.2, jab 3.9, upper 3.8
+RESULT heavy2c1 v usable: 53.3% +/- 3.2 (n=960, N=20; seeds 60.8 / 48.3 / 53.3 / 57.5 / 46.7 / 48.3 / 54.2 / 57.5); early 57.1% (+11.3 v baseline); early bar +11.3 <= +14.9: PASS; rounds a bout 2.84; x's cards a bout 33.3, a round 11.7; per man v baseline (different men only) silk 52.7 (-5.1 +/- 8.5, n=224) / iron 52.4 (+9.9 +/- 8.7, n=208) / ghost 51.9 (+2.2 +/- 8.7, n=208); bar 53-60: PASS EDGE; x throws bjab 4.6, over 3.9, jab 3.8, upper 3.6
+FIXED-PLAN SEARCH, engine3 v usable (the upgraded side plays the fixed line, the other side the house odds bot, reserve 6):
+  FIXED block: 2.9% +/- 1.5 (n=480, seeds 2/1/3/4); early 15.2%
+  FIXED slip: 2.1% +/- 1.3 (n=480, seeds 1/2/3/4); early 94.0%
+  FIXED back: 2.9% +/- 1.5 (n=480, seeds 2/1/3/4); early 15.2%
+  FIXED trade: 1.5% +/- 1.1 (n=480, seeds 1/2/3/4); early 94.6%
+  FIXED clinch: 2.9% +/- 1.5 (n=480, seeds 1/2/3/4); early 15.2%
+  FIXED combo: 15.8% +/- 3.3 (n=480, seeds 1/2/3/4); early 20.8%
+  FIXED body: 1.5% +/- 1.1 (n=480, seeds 2/1/4/3); early 95.4%
+FIXED-PLAN VERDICT engine3: no fixed plan over 60% - the row holds
