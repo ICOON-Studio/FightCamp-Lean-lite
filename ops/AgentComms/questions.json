@@ -10751,10 +10751,11 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-415_0_overhand5_sheet_305.jpg"
       ],
-      "answer": null,
+      "answer": "Closer, still wrong",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-06T11:41:12Z",
+      "seen_by_claude": false,
+      "comment_only": false
     },
     {
       "id": "Q-S294-416",
@@ -10766,10 +10767,11 @@
         "Wait for the lock"
       ],
       "attach": [],
-      "answer": null,
+      "answer": "i want to see proper design for each mechanism first",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-06T11:43:36Z",
+      "seen_by_claude": false,
+      "comment_only": true
     },
     {
       "id": "Q-S294-417",
@@ -10786,6 +10788,62 @@
       "answered_at": "2026-12-06T09:58:00Z",
       "seen_by_claude": false,
       "comment_only": true
+    },
+    {
+      "id": "Q-S294-418",
+      "asked": "2026-12-06T11:12:02.338571+00:00",
+      "session": "S294",
+      "text": "Waiting men round 3 (they step now): before, after, real fight. Alive enough to put in the game?",
+      "options": [
+        "Yes, put it in",
+        "Better, keep going",
+        "Still stiff"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-418_0_liveguard5_before_after_real.mp4"
+      ],
+      "answer": "Yes, put it in",
+      "note": null,
+      "answered_at": "2026-12-06T11:40:56Z",
+      "seen_by_claude": false,
+      "comment_only": false
+    },
+    {
+      "id": "Q-S294-419",
+      "asked": "2026-12-06T13:39:47.856709+00:00",
+      "session": "S294",
+      "text": "Overhand lifted from HD clips (sheet): which comes closest to the real overhand?",
+      "options": [
+        "Delp demo lift",
+        "World Class lift",
+        "Both still wrong"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-419_0_overhand6_hd_sheet.jpg"
+      ],
+      "answer": "World Class lift",
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false,
+      "comment": "(in chat: \"https://app.getcartwheel.com/comic/batch-comic-01M95RKQBR2WEJXP7JAG88EAKD this one is better\")"
+    },
+    {
+      "id": "Q-S294-420",
+      "asked": "2026-12-06T13:54:29.988571+00:00",
+      "session": "S294",
+      "text": "The World Class lift moving (film: real, ours landed, ours raw). Put it in the game?",
+      "options": [
+        "Yes, put it in",
+        "Closer, keep going",
+        "Still wrong"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-420_0_s603_overhand_wcb2.mp4"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }
