@@ -61,6 +61,14 @@ func _post(src: Dictionary, args: Dictionary, stem: String) -> String:
 	return "%s_l%d" % [stem, int(round(deg))]
 
 
+## speed=<x> (S603, the slow Delp teaching demo): the take played x times faster - x source seconds a real second.
+func _tstep() -> float:
+	for s in OS.get_cmdline_user_args():
+		if str(s).begins_with("speed="):
+			return float(str(s).get_slice("=", 1)) / FPS
+	return 1.0 / FPS
+
+
 func _bone_map() -> Dictionary:
 	return MHR
 

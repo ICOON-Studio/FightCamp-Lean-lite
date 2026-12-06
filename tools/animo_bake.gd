@@ -130,6 +130,11 @@ func _post(_src: Dictionary, _args: Dictionary, stem: String) -> String:
 	return stem
 
 
+## Source seconds between two baked frames (1/FPS = real time); a subclass may speed a slow take up (cartwheel_bake.gd speed=).
+func _tstep() -> float:
+	return 1.0 / FPS
+
+
 ## The source rig's names -> ours, and how a bone name is cleaned before the lookup. A subclass for another rig overrides
 ## both (tools/cartwheel_bake.gd: the MHR rig Cartwheel exports).
 func _bone_map() -> Dictionary:
@@ -208,7 +213,7 @@ func _from_fbx(path: String, t0: float, t1: float) -> Dictionary:
 		for j in TRACKED:
 			P[j] = (sg * (g[idx[j]] as Transform3D)).origin
 		frames.append({"D": D, "P": P})
-		t += 1.0 / FPS
+		t += _tstep()
 	if _amount < 1.0 and frames.size() > 1:
 		var f0: Dictionary = frames[0]
 		for f in frames:

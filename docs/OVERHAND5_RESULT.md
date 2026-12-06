@@ -40,4 +40,14 @@ contact. Head ahead of the hips at the contact 0.25 m -> 0.36 m (12 deg) / 0.44 
 22 deg raw reads closest to the film; 22 deg landed fails the picture gate (heads 0.45 m apart, he leans into the other man:
 the run would start a little further out); 12 deg lands clean.
 
+## The HD lift (his "ok, lift the HD clips", S603)
+John's six side-view clips (ops/research/OVERHANDSRC1_JOHN_JOHN.md). Lifted: Christoph Delp's slow demo (720p50, the biggest loop),
+World Class Boxing (1080p60, full speed, 2 clips; wcb1 lifted, not yet rendered). Cartwheel: 2 actors, Detailed, foot planting OFF.
+- Delp (sped up 3x: cartwheel_bake.gd speed=3, animo_bake.gd _tstep): the load matches the film (rear glove low behind the hip),
+  the body turns and leans in, the head steps ~40 cm in (the old clip: 4-6 cm); the glove peaks 20 cm over his head.
+- WCB2 (real speed): glove 10 cm over the head, the head dips ~10 cm and steps ~30 cm in: a full-speed overhand body.
+- Still short of the film at contact: the coach's elbow over his head and the forearm coming DOWN; ours reaches forward at head
+  height on the ring camera (a 3/4 raised view; the film is side-on).
+Sheet: docs/overhand6_hd_sheet.jpg. Cartwheel credits ~85 left after the three HD clips.
+
 STOP here: nothing installed, no runs rendered for the game, until his eye on the sheets.
