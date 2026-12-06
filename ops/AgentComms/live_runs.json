@@ -119,6 +119,16 @@
    "eta": "2-3 h first playable",
    "title": "The click-the-men fight page on the ring rules that passed",
    "brief": "ops/research/TASK_RINGCLICK1.md"
+  },
+  "LIVEGUARD6": {
+   "id": "LIVEGUARD6",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c6 of S603, wt/walk2b)",
+   "started": "2026-12-06T14:58",
+   "eta": "4-6 h",
+   "title": "Waiting men round 4 (hop, side steps, feint in/out) + install in both homes",
+   "brief": "ops/research/TASK_LIVEGUARD6.md"
   }
  },
  "codex_budget": {
