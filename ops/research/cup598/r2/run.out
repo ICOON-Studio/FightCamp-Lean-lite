@@ -1,0 +1,23 @@
+[10:12:37] ROUND 2: 8 bouts, versions CUR, seats opus,fable,john
+CUP_LIVE watch the cup at http://127.0.0.1:8799/
+[10:12:37] r2_CUR_opus_h1 CUR start opus v house seed 418636979
+[10:12:37] r2_CUR_fable_h1 CUR start fable v house seed 39716832
+[10:12:37] r2_CUR_john_h1 CUR start john v house seed 235301991
+[10:15:37] r2_CUR_fable_h1 CUR done fable wins by knockout in 3 min, fallbacks 0
+[10:15:39] r2_CUR_fable_h2 CUR start fable v house seed 39716833
+[10:16:08] r2_CUR_opus_h1 CUR done house wins by the judges in 3.5 min, fallbacks 0
+[10:16:09] r2_CUR_opus_h2 CUR start opus v house seed 418636980
+[10:19:02] r2_CUR_opus_h2 CUR done opus wins by knockout in 2.9 min, fallbacks 0
+[10:19:24] r2_CUR_fable_h2 CUR done house wins by the judges in 3.8 min, fallbacks 0
+[10:19:26] r2_CUR_opus_v_fable CUR start opus v fable seed 349840751
+[10:24:15] r2_CUR_john_h1 CUR done john wins by knockout in 11.6 min, fallbacks 0
+[10:24:17] r2_CUR_john_h2 CUR start john v house seed 235301992
+[10:26:49] r2_CUR_opus_v_fable CUR done fable wins by the judges in 7.4 min, fallbacks 0
+[10:27:05] RATED CUR opus fun 6 mechanics 5 depth 6 clarity 6 fifth 5
+[10:27:22] RATED CUR fable fun 6 mechanics 5 depth 5 clarity 7 fifth 4
+[10:40:06] r2_CUR_john_h2 CUR done john wins by knockout in 15.8 min, fallbacks 0
+[10:40:06] r2_CUR_john_h3 CUR start john v house seed 235301993
+[10:54:50] r2_CUR_john_h3 CUR done house wins by the judges in 14.7 min, fallbacks 0
+[10:55:29] RATED CUR john fun 6 mechanics 6 depth 6 clarity 5 fifth 6
+[10:55:29] USAGE {"in":531987,"out":83480,"cacheR":133560,"cacheW":1272,"calls":212}
+CUP598_ROUND_DONE

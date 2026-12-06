@@ -1,0 +1,30 @@
+Bout b3: John c6f0 v Tempo. Round 1 of 3, exchange 5 of 10. The judges: 0-0.
+Range: Close. Tempo has the lead.
+You - John c6f0: head 104/124, body 67/67, stamina 26/28, guard 6/6.
+Him - Tempo: head 122/122, body 65/65, stamina 21/28, guard 6/6.
+Tempo leads: you see his Left Hook and 2 more card(s) face down.
+YOUR MOVE (answer): pick one of the 14 actions.
+What just happened: Tempo leads: Jab and 3 more / John c6f0 answers: Block high / Tempo's Jab: BLOCKED (his block 88%: rolled 40) / Tempo's Cross: HIT (his block 88%: rolled 94, it comes through; rolled 41 under 80% - 6 to the head) / Tempo steps in - Close / Tempo's Right Hook was a FEINT: John c6f0 did not bite / John c6f0 counters / John c6f0's Jab: MISS (rolled 98 over 68%) / John c6f0 has the lead (made him miss and countered) / John c6f0 leads: Left Body Hook and 1 more / Tempo answers: Roll / John c6f0's Left Body Hook: SLIPPED (his roll 58%: rolled 51) / Tempo counters / Tempo's Left Hook: CRIT (rolled 33 under crit 37% (+15 Left Hook, +6 Timing, -4 his Chin, +20 counter) - 14 to the head) / Tempo has the lead (the critical hit)
+Think about now:
+- Tempo leads with a Left Hook and 2 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block high (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Jab 1, Cross 1, Left Hook 1 - what usually follows his Left Hook?
+- Stamina: you 26/28, him 21/28 - every card costs stamina; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): I've already been warned for holding, so no more clinches. A Jab at Mid usually sets up straight punches to the head, and blocking high stops it 88% of the time | The window is open and he's down to 22 stamina. The Jab counter averages about 3.1 damage against about 2.7 for the Body Jab, both for 1 stamina, and it puts my | He only sees the body hook, so he'll probably block low. The uppercut then goes upstairs with a 31% crit chance after the body shot. That's about 16 expected da
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Left Hook; it hits 76%, crit 17%
+2) Block high [cost 1] - stops his Left Hook 88%; it hits 76%, crit 17%
+3) Block low [cost 1] - does not stop a Left Hook; it hits 76%, crit 17%
+4) Slip [cost 1] - does not stop a Left Hook; it hits 76%, crit 27% (you move INTO it: +2 damage)
+5) Roll [cost 1] - stops his Left Hook 54%; it hits 76%, crit 17%
+6) Step back [cost 1] - gets away 61% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 68%, crit 6%, damage 4 (crit 7); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 68%, crit 36%, damage 3 (crit 5); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 58%, crit 11%, damage 7 (crit 13); his punches meet no defence
+10) Trade: Left Hook [cost 2] - your Left Hook: hit 64%, crit 16%, damage 9 (crit 17); his punches meet no defence
+11) Trade: Overhand [cost 3] - your Overhand: hit 56%, crit 21%, damage 12 (crit 26); his punches meet no defence
+12) Trade: Uppercut [cost 3] - your Uppercut: hit 60%, crit 21%, damage 12 (crit 26); his punches meet no defence
+13) Trade: Left Body Hook [cost 2] - your Left Body Hook: hit 66%, crit 46%, damage 7 (crit 13); his punches meet no defence
+14) Clinch [cost 2] - holds 60%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

@@ -1,0 +1,17 @@
+Bout b3: John c6f0 v Tempo. Round 1 of 3, exchange 3 of 10. The judges: 0-0.
+Range: Close. Tempo has the lead.
+You - John c6f0: head 118/124, body 67/67, stamina 27/28, guard 5/6.
+Him - Tempo: head 122/122, body 65/65, stamina 22/28, guard 6/6.
+Tempo leads: you see his Jab and 3 more card(s) face down.
+YOUR MOVE (react): pick one of the 3 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Cross and 3 more / John c6f0 answers: Clinch / John c6f0 ties him up (rolled 31 under 60%): the referee breaks them at Mid / the referee warns John c6f0 for holding / Tempo has the lead (he keeps it)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Counter: Jab, Counter: Body Jab, Stay. Best punch: Counter: Jab (hit 68%, crit 21%).
+- Stamina: you 27/28, him 22/28 - every card costs stamina; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): At Close, a Cross leads into two hidden cards that are likely hooks or uppercuts. Blocking high only covers the first punch. Clinching stops the whole three-car | He has four cards, probably three punches. A 60% clinch still stops more expected punches than a block that only covers the first Cross. It's worth paying for o | I've already been warned for holding, so no more clinches. A Jab at Mid usually sets up straight punches to the head, and blocking high stops it 88% of the time
+YOUR MOVES:
+1) Counter: Jab [cost 1] - hit 68%, crit 21%, damage 4 (crit 7)
+2) Counter: Body Jab [cost 1] - hit 68%, crit 51%, damage 3 (crit 5)
+3) Stay [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

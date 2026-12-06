@@ -1,0 +1,27 @@
+{
+ "fun": 6,
+ "mechanics": 6,
+ "depth": 6,
+ "clarity": 5,
+ "fifth_axis": "readable risk-reward choices",
+ "fifth": 6,
+ "lowest": "clarity",
+ "changes": [
+  "Log a rolled punch as ROLLED, not 'SLIPPED (his roll 58%)', and show the counter's source, so I can learn which answer beat me",
+  "Explain each round's judging in plain words: in bout h3 round 3 I landed crits for 15, 15 and 8 to the head, yet points went 9 v 14 against me; show what each point was for",
+  "Make exhaustion visible on defence: Tempo sat at 0-1 stamina for six exchanges but still blocked at 86% and slipped at 53%; show the tired penalty on his answers, or make it bigger"
+ ],
+ "moment": {
+  "bout": "r2_CUR_john_h1",
+  "lines": "#143-#149",
+  "what": "My Overhand and Cross were both blocked, but the Cross broke his guard, the Jab behind it crit with the guard-broken bonus, and a pressed Cross crit for the knockout. It shows the best of the game: blocked punches still build toward a finish, and windows chain into real comebacks."
+ },
+ "summary": "The answer-the-first-punch guessing game and the stacked crit bonuses make leading feel tense, and the press windows produce dramatic swings. But 88% blocks dominate, an empty-tank bot still defends almost as well, rolls are logged as slips, and the judges' points don't explain why a heavy-crit round went to the other man.",
+ "seat": "john",
+ "v": "CUR",
+ "bouts": [
+  "r2_CUR_john_h1",
+  "r2_CUR_john_h2",
+  "r2_CUR_john_h3"
+ ]
+}

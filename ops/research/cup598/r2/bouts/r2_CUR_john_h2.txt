@@ -1,0 +1,227 @@
+john = John c6g0 (out) v HOUSE BOT = Tempo (counter)
+#0 Tempo steps in - Close
+#1 Tempo leads: Cross and 2 more
+      [john chose Block high] A Block high stops the Cross 88% of the time and covers every head punch that follows, for 1 stamina. I'd rather not clinch early and get warned for holding.
+#2 John c6g0 answers: Block high
+#3 Tempo's Cross: BLOCKED (his block 88%: rolled 14)
+#4 Tempo's Left Body Hook: MISS (rolled 83 over 72%)
+#5 Tempo's Left Hook: BLOCKED (his block 88%: rolled 78)
+#6 John c6g0 has the lead (every punch was stopped)
+      [john chose Left Hook, Jab, Cross] Tempo usually trades, which would cut my combo after the first punch, so I'm opening with my best one, the Left Hook. If he blocks instead, the Jab sets up the Cross's crit bonus.
+#7 John c6g0 leads: Left Hook and 2 more
+#8 Tempo answers: Trade, Cross
+#9 John c6g0's Left Hook: MISS (rolled 79 over 70%)
+#10 John c6g0's Jab: CRIT (rolled 4 under crit 24% (+5 Jab, +6 Timing, -2 his Chin, +15 he is punching) - 5 to the head)
+#11 Tempo's Cross: MISS (rolled 93 over 64%)
+#12 John c6g0's Cross: HIT (rolled 48 under 64% - 5 to the head)
+#13 John c6g0 has the lead (the critical hit)
+      [john chose Left Hook, Jab, Check Hook] I'm opening with the Left Hook again in case he trades. The Jab then adds crit to the Check Hook, so I'm not repeating a punch this time.
+#14 John c6g0 leads: Left Hook and 2 more
+#15 Tempo answers: Roll
+#16 John c6g0's Left Hook: SLIPPED (his roll 58%: rolled 26)
+#17 Tempo counters
+#18 Tempo's Right Hook: HIT (rolled 60 under 70% - 8 to the head)
+#19 Tempo has the lead (made him miss and countered)
+#20 Tempo leads: Body Jab and 2 more
+      [john chose Trade: Left Hook] His Body Jab only does about 2 damage. If my Left Hook trade lands (70%), it cuts off the two follow-ups and does 7 to his head. I'm still healthy, so the risk is worth it.
+#21 John c6g0 answers: Trade, Left Hook
+#22 Tempo's Body Jab: HIT (rolled 53 under 74% - 2 to the body)
+#23 Tempo's Jab: HIT (rolled 54 under 74% - 3 to the head)
+#24 John c6g0's Left Hook: HIT (rolled 46 under 70% - 7 to the head)
+#25 it stops Tempo's combination
+#26 Tempo has the lead (a clean punch landed)
+#27 Tempo leads: Left Body Hook and 2 more
+      [john chose Trade: Left Hook] The Left Hook trade worked last time and cut his combo short. His Body Hook only hurts my body, which is fine, and my Hook lands 70% for 7 to his head.
+#28 John c6g0 answers: Trade, Left Hook
+#29 Tempo's Left Body Hook: MISS (rolled 73 over 72%)
+#30 John c6g0's Left Hook: MISS (rolled 88 over 70%)
+#31 Tempo's Right Hook: CRIT (rolled 3 under crit 34% (+15 Right Hook, +6 Timing, -2 his Chin, +15 he is punching) - 14 to the head)
+      [john chose Cover up] He just landed a big shot for 14 to my head. Covering up costs only 1 stamina and saves me from a press, while clinching holds just 55% and risks a holding warning.
+#32 John c6g0 covers up
+#33 Tempo's Left Hook: BLOCKED (his block 78%: rolled 37)
+#34 Tempo has the lead (the critical hit)
+#35 Tempo leads: Body Jab and 2 more
+      [john chose Block high] Trading gives his punches +15 crit, and that just cost me 14. I'll take the 2-damage Body Jab and block the head hooks that likely follow, 88% each.
+#36 John c6g0 answers: Block high
+#37 Tempo's Body Jab: MISS (rolled 98 over 74%)
+#38 Tempo's Jab: HIT (his block 88%: rolled 100, it comes through; rolled 59 under 74% - 3 to the head)
+#39 Tempo's Cross: BLOCKED (his block 88%: rolled 29)
+#40 Tempo has the lead (a clean punch landed)
+#41 Tempo takes a breath (+4 stamina)
+#42 John c6g0 has the lead (he threw nothing)
+      [john chose Cross, Jab, Left Hook] He rolled my last Left Hook, and a roll can't stop a Cross. If he trades, my Cross gets +15 crit. The Jab then sets up the Left Hook's crit bonus.
+#43 John c6g0 leads: Cross and 2 more
+#44 Tempo answers: Slip
+#45 John c6g0's Cross: CRIT (his slip 58%: rolled 85, it comes through; rolled 7 under crit 14% (+10 Cross, +6 Timing, -2 his Chin) - 9 to the head)
+#46 Tempo fires back
+#47 John c6g0's Jab: HIT (rolled 30 under 74% - 3 to the head)
+#48 Tempo's Left Hook: HIT (rolled 55 under 70% - 8 to the head)
+#49 it stops John c6g0's combination
+#50 John c6g0 has the lead (the critical hit)
+      [john chose Body Cross, Jab, Left Hook] He keeps mixing up how he answers, so I'll go to the body for a change. A body punch adds crit to the Jab, and the Jab adds crit to the Left Hook.
+#51 John c6g0 leads: Body Cross and 2 more
+#52 Tempo answers: Slip
+#53 John c6g0's Body Cross: SLIPPED (his slip 58%: rolled 13)
+#54 Tempo counters
+#55 Tempo's Left Hook: CRIT (rolled 3 under crit 39% (+15 Left Hook, +6 Timing, -2 his Chin, +20 counter) - 14 to the head)
+#56 Tempo has the lead (the critical hit)
+#57 Tempo leads: Left Body Hook and 3 more
+      [john chose Step back] He throws mostly hooks, and hooks only reach at Close. Stepping back works 67% of the time and would make the whole four-card combo fall short.
+#58 John c6g0 is caught stepping back (rolled 73 over 67%)
+#59 Tempo's Left Body Hook: HIT (rolled 23 under 72% - 6 to the body)
+#60 Tempo's Right Hook was a FEINT: John c6g0 did not bite
+#61 Tempo's Jab: HIT (rolled 70 under 74% - 3 to the head)
+#62 Tempo's Left Hook: CRIT (rolled 25 under crit 39% (+15 Left Hook, +6 Timing, -2 his Chin, +10 behind the jab, +10 after the body punch) - 14 to the head - John c6g0's head is HURT)
+#63 John c6g0 is rocked but his chin holds (rolled 70 under 72%)
+#64 Tempo has the lead (the critical hit)
+#65 END OF ROUND 1: Tempo 10-9 on points (points 10 v 19 | ring 0-1 | aggression 4-7) - cards 9-10
+#66 Tempo's corner: his legs, +4 stamina
+      [john chose Corner: head] My head is hurt at 55, so it's the place I'm most likely to get knocked down. My stamina is already full, so legs would give me nothing.
+#67 John c6g0's corner: his head, +5
+#68 Tempo leads: Body Jab and 2 more, his guard up
+      [john chose Clinch] My head is hurt, so any crit knocks me down. The clinch holds 80% at the start of a round and stops all three punches, which is safer than blocking just high or just low.
+#69 John c6g0 answers: Clinch
+#70 Tempo's Body Jab: CRIT (rolled 15 under crit 19% (+5 Body Jab, +6 Timing, -2 his Chin, +10 at full reach) - 3 to the body)
+      [john chose Cover up] My head is hurt and he still has two punches to come, so firing back risks a knockdown. Covering up costs 1 stamina and protects my head.
+#71 John c6g0 covers up
+#72 Tempo's Cross: BLOCKED (his block 78%: rolled 64)
+#73 Tempo's Jab: BLOCKED (his block 78%: rolled 32)
+#74 Tempo has the lead (the critical hit)
+#75 Tempo steps in - Close
+#76 Tempo leads: Body Jab and 2 more
+      [john chose Block high] Last time his Body Jab was followed by head shots, a Cross and a Jab. Block high stops each of those 88% of the time, and I'd rather take a 2-damage body hit than risk a holding warning from another clinch.
+#77 John c6g0 answers: Block high
+#78 Tempo's Body Jab: HIT (rolled 17 under 74% - 2 to the body)
+#79 Tempo's Jab: BLOCKED (his block 88%: rolled 76)
+#80 Tempo's Left Hook: BLOCKED (his block 88%: rolled 75)
+#81 Tempo has the lead (a clean punch landed)
+#82 Tempo leads: Left Body Hook and 2 more, his guard up
+      [john chose Block high] A Body Hook can't knock me down, only a head crit can. Block high protects my hurt head from his usual hook and jab follow-ups, 88% each.
+#83 John c6g0 answers: Block high
+#84 Tempo's Left Body Hook: MISS (rolled 90 over 72%)
+#85 Tempo's Right Hook: BLOCKED (his block 88%: rolled 71)
+#86 Tempo is too tired to go on
+#87 John c6g0 has the lead (every punch was stopped)
+      [john chose Left Hook, Jab, Check Hook] He's down to 1 stamina, so he can barely defend and my crits get +10. His favourite answer is the slip, which can't stop a Left Hook. The Jab then adds crit to the Check Hook.
+#88 John c6g0 leads: Left Hook and 2 more
+#89 Tempo answers: Block high
+#90 John c6g0's Left Hook: BLOCKED (his block 86%: rolled 51)
+#91 John c6g0's Jab: BLOCKED (his block 86%: rolled 65)
+#92 John c6g0's Check Hook: BLOCKED (his block 86%: rolled 70)
+#93 Tempo has the lead (every punch was stopped)
+#94 Tempo leads: Jab
+      [john chose Block high] It's a single Jab, and my head is hurt. Block high stops it 88% of the time, which brings my knockdown risk down to about 1%. Trading would give his Jab +15 crit.
+#95 John c6g0 answers: Block high
+#96 Tempo's Jab: BLOCKED (his block 88%: rolled 52)
+#97 John c6g0 has the lead (every punch was stopped)
+      [john chose Body Jab, Left Hook, Cross] He blocked my head shots high last time. If I open with a Body Jab, his best answer is to block low, which leaves my Left Hook and Cross free, and the Hook gets +10 crit after a body punch.
+#98 John c6g0 leads: Body Jab and 2 more
+#99 Tempo answers: Trade, Jab
+#100 John c6g0's Body Jab: CRIT (rolled 13 under crit 34% (+5 Body Jab, +6 Timing, -2 his Chin, +10 he has no stamina, +15 he is punching) - 3 to the body)
+#101 Tempo's Jab: MISS (rolled 90 over 59%)
+#102 John c6g0's Left Hook: CRIT (rolled 47 under crit 54% (+15 Left Hook, +6 Timing, -2 his Chin, +10 after the body punch, +10 he has no stamina, +15 he is punching) - 12 to the head)
+#103 John c6g0's Cross: MISS (rolled 74 over 64%)
+#104 John c6g0 has the lead (the critical hit)
+      [john chose Body Jab, Left Hook, Check Hook] That combo just crit him twice. He has no stamina, so if he trades again my crits get big bonuses. The Body Jab also sets up the Left Hook, and the Check Hook adds more damage.
+#105 John c6g0 leads: Body Jab and 2 more
+#106 Tempo answers: Slip
+#107 John c6g0's Body Jab: HIT (his slip 53%: rolled 100, it comes through; rolled 56 under 74% - 2 to the body)
+#108 John c6g0's Left Hook: HIT (rolled 51 under 70% - 9 to the head (he moved into it: +2))
+#109 John c6g0's Check Hook: MISS (rolled 83 over 70%)
+#110 John c6g0 has the lead (a clean punch landed)
+      [john chose Body Jab, Left Hook, Cross] He keeps slipping, and the slip has failed against my Body Jab twice. The body punch sets up a +10 Left Hook, and his 1 stamina keeps my crit bonus going, so I'll keep pressing.
+#111 John c6g0 leads: Body Jab and 2 more
+#112 Tempo answers: Trade, Jab
+#113 John c6g0's Body Jab: HIT (rolled 68 under 74% - 2 to the body)
+#114 Tempo's Jab: HIT (rolled 32 under 59% - 3 to the head)
+#115 it stops John c6g0's combination
+#116 John c6g0 has the lead (a clean punch landed)
+      [john chose Left Hook, Jab, Cross] His trades keep cutting off my Body Jab openers, so I'll lead with the Left Hook instead. It gets +15 crit if he trades, a slip can't stop it, and the Jab then sets up the Cross.
+#117 John c6g0 leads: Left Hook and 2 more
+#118 Tempo answers: Trade, Jab
+#119 John c6g0's Left Hook: CRIT (rolled 24 under crit 44% (+15 Left Hook, +6 Timing, -2 his Chin, +10 he has no stamina, +15 he is punching) - 12 to the head - Tempo's head is HURT)
+#120 Tempo is rocked but his chin holds (rolled 62 under 72%)
+#121 Tempo's Jab: MISS (rolled 78 over 59%)
+#122 John c6g0's Jab: CRIT (rolled 37 under crit 44% (+5 Jab, +6 Timing, -2 his Chin, +10 he is hurt, +10 he has no stamina, +15 he is punching) - 5 to the head)
+#123 John c6g0's Cross: CRIT (rolled 50 under crit 59% (+10 Cross, +6 Timing, -2 his Chin, +10 behind the jab, +10 he is hurt, +10 he has no stamina, +15 he is punching) - 9 to the head)
+#124 Tempo is rocked but his chin holds (rolled 5 under 72%)
+      [john chose Press: Left Hook] His head is hurt and he has no stamina, so a head crit is a knockdown. The Left Hook gives the best chance of one, about 34% (70% to hit, 49% to crit), against the Jab's 29%.
+#125 John c6g0 presses
+#126 John c6g0's Left Hook: HIT (rolled 55 under 70% - 7 to the head)
+#127 John c6g0 has the lead (the critical hit)
+      [john chose Left Hook, Jab, Cross] This is the last exchange of the round, so I can spend 5 of my 7 stamina and recover in the corner. His head is hurt, and this combo just crit him three times while he traded.
+#128 John c6g0 leads: Left Hook and 2 more
+#129 Tempo answers: Block high
+#130 John c6g0's Left Hook: BLOCKED (his block 86%: rolled 22)
+#131 John c6g0's Jab: HIT (his block 86%: rolled 91, it comes through; rolled 62 under 74% - 3 to the head)
+#132 John c6g0's Cross: BLOCKED (his block 86%: rolled 15)
+#133 John c6g0 has the lead (a clean punch landed)
+#134 END OF ROUND 2: John c6g0 10-9 on points (points 20 v 4 | ring 0-1 | aggression 10-2) - cards 19-19
+#135 Tempo's corner: his head, +5
+      [john chose Corner: body] I'm at 15 stamina and will need to keep pressing. Body gives me +5 stamina over five exchanges plus 5 body, more than legs' +4. Five head won't stop my head being hurt.
+#136 John c6g0's corner: his body, +5
+      [john chose Check Hook, Jab, Cross] His head is hurt, so any head crit is a knockdown. The Check Hook reaches from Mid, his slip can't stop it, and it gets +15 crit if he trades. The Jab then sets up the Cross.
+#137 John c6g0 leads: Check Hook and 2 more
+#138 Tempo answers: Roll
+#139 John c6g0's Check Hook: SLIPPED (his roll 58%: rolled 37)
+#140 Tempo counters
+#141 Tempo's Cross: CRIT (rolled 20 under crit 54% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach, +20 counter, +10 he is hurt) - 11 to the head)
+#142 John c6g0 is rocked but his chin holds (rolled 2 under 72%)
+#143 Tempo has the lead (the critical hit)
+#144 Tempo steps in - Close
+#145 Tempo leads: Left Body Hook and 2 more
+      [john chose Block high] A body crit can't knock me down, but his next two cards are probably head punches on my hurt head. Block high covers every head punch in the combo, so I'll take the Body Hook.
+#146 John c6g0 answers: Block high
+#147 Tempo's Left Body Hook: MISS (rolled 79 over 72%)
+#148 Tempo's Right Hook: BLOCKED (his block 88%: rolled 42)
+#149 Tempo's Cross: BLOCKED (his block 88%: rolled 25)
+#150 John c6g0 has the lead (every punch was stopped)
+      [john chose Left Hook, Jab, Cross] He's down to 3 stamina with a hurt head. His slip can't stop the Left Hook opener, and it gets +15 crit if he trades. The Jab then adds crit to the Cross for a knockdown.
+#151 John c6g0 leads: Left Hook and 2 more
+#152 Tempo answers: Roll
+#153 John c6g0's Left Hook: HIT (his roll 53%: rolled 97, it comes through; rolled 30 under 70% - 7 to the head)
+#154 John c6g0's Jab: MISS (rolled 91 over 74%)
+#155 John c6g0's Cross: HIT (rolled 57 under 64% - 7 to the head (he moved into it: +2))
+#156 John c6g0 has the lead (a clean punch landed)
+      [john chose Jab, Left Hook, Cross] He rolled my last hook, so I'll open with a Jab he can't roll. That lifts the Left Hook to 39% crit, and any crit on his hurt head knocks him down.
+#157 John c6g0 leads: Jab and 2 more
+#158 Tempo answers: Slip
+#159 John c6g0's Jab: MISS (his slip 53%: rolled 96, it comes through; rolled 88 over 74%)
+#160 John c6g0's Left Hook: CRIT (rolled 8 under crit 39% (+15 Left Hook, +6 Timing, -2 his Chin, +10 he is hurt, +10 he moved into it) - 16 to the head (he moved into it: +2))
+#161 Tempo is rocked but his chin holds (rolled 14 under 72%)
+#162 Tempo fires back
+#163 Tempo's Left Hook: CRIT (rolled 17 under crit 29% (+15 Left Hook, +6 Timing, -2 his Chin, +10 he is hurt) - 14 to the head)
+#164 John c6g0 is rocked but his chin holds (rolled 57 under 72%)
+#165 it stops John c6g0's combination
+#166 Tempo has the lead (the critical hit)
+#167 Tempo takes a breath (+4 stamina)
+#168 John c6g0 has the lead (he threw nothing)
+      [john chose Left Hook, Jab, Cross] His head is at 11. His slip, now a joint favourite, can't stop the Left Hook opener, and it gets +15 crit if he trades. Two clean hits or one crit should finish him.
+#169 John c6g0 leads: Left Hook and 2 more
+#170 Tempo answers: Roll
+#171 John c6g0's Left Hook: SLIPPED (his roll 58%: rolled 46)
+#172 Tempo counters
+#173 Tempo's Left Hook: MISS (rolled 91 over 70%)
+#174 Tempo has the lead (made him miss and countered)
+#175 Tempo leads: Jab and 2 more
+      [john chose Block high] My hurt head can't afford to trade into three open punches. Block high stops each head punch 88% of the time, and if every punch is stopped I win the lead back to finish his 11 head.
+#176 John c6g0 answers: Block high
+#177 Tempo's Jab: BLOCKED (his block 88%: rolled 56)
+#178 Tempo's Body Jab: MISS (rolled 68 over 59%)
+#179 Tempo is too tired to go on
+#180 John c6g0 has the lead (every punch was stopped)
+      [john chose Cross, Left Hook, Check Hook] He rolled my last two hooks, so I'll open with a Cross he can't roll. If he slips it, the two hooks still come at his 11 head, and he's almost out of stamina.
+#181 John c6g0 leads: Cross and 2 more
+#182 Tempo answers: Slip
+#183 John c6g0's Cross: CRIT (his slip 53%: rolled 75, it comes through; rolled 6 under crit 24% (+10 Cross, +6 Timing, -2 his Chin, +10 he is hurt) - 9 to the head)
+#184 Tempo is rocked but his chin holds (rolled 6 under 72%)
+#185 Tempo covers up
+#186 John c6g0's Left Hook: BLOCKED (his block 76%: rolled 67)
+#187 John c6g0's Check Hook: BLOCKED (his block 76%: rolled 48)
+#188 John c6g0 has the lead (the critical hit)
+      [john chose Left Hook, Jab, Check Hook] His head is at 2, so any clean head punch ends it. His favourite slip can't stop the Left Hook, and if he rolls, the Jab and Check Hook still give me two more chances.
+#189 John c6g0 leads: Left Hook and 2 more
+#190 Tempo answers: Block high
+#191 John c6g0's Left Hook: CRIT (his block 86%: rolled 98, it comes through; rolled 35 under crit 39% (+15 Left Hook, +6 Timing, -2 his Chin, +10 he is hurt, +10 he has no stamina) - 12 to the head)
+#192 John c6g0 wins by knockout
+RESULT: {"winner":0,"name":"John c6g0","how":"knockout","score":[19,19],"kds":[0,0]}

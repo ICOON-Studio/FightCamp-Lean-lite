@@ -1,0 +1,16 @@
+Bout b7: John c6g0 v Tempo. Round 3 of 3, exchange 1 of 10. The judges: 19-19.
+Range: Mid. John c6g0 has the lead.
+You - John c6g0: head 57/122, body 52/65, stamina 15/31, guard 6/6, HEAD HURT.
+Him - Tempo: head 41/122, body 58/65, stamina 13/28, guard 6/6, HEAD HURT.
+YOUR MOVE (corner): pick one of the 3 actions.
+What just happened: Tempo's corner: his head, +5
+Think about now:
+- Between rounds your corner fixes ONE thing. Your lowest now: head at 47%. Fix what he is aiming at, or what you will need next round.
+- Stamina: you 15/31, him 13/28 - every card costs stamina; his head is HURT: a crit to the head now is a knockdown; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 19-19.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): His trades keep cutting off my Body Jab openers, so I'll lead with the Left Hook instead. It gets +15 crit if he trades, a slip can't stop it, and the Jab then  | His head is hurt and he has no stamina, so a head crit is a knockdown. The Left Hook gives the best chance of one, about 34% (70% to hit, 49% to crit), against  | This is the last exchange of the round, so I can spend 5 of my 7 stamina and recover in the corner. His head is hurt, and this combo just crit him three times w
+YOUR MOVES:
+1) Corner: legs [cost 0] - +4 stamina
+2) Corner: body [cost 0] - +5 body, and +1 stamina an exchange for 5 exchanges
+3) Corner: head [cost 0] - +5 head
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

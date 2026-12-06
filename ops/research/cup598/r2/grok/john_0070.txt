@@ -1,0 +1,29 @@
+Bout b8: John c6h0 v Tempo. Round 1 of 3, exchange 9 of 10. The judges: 0-0.
+Range: Close. Tempo has the lead.
+You - John c6h0: head 89/122, body 59/65, stamina 23/28, guard 6/6.
+Him - Tempo: head 114/122, body 65/65, stamina 6/28, guard 6/6.
+Tempo leads: you see his Right Hook and 1 more card(s) face down, his guard up.
+YOUR MOVE (answer): pick one of the 13 actions.
+What just happened: Tempo leads: Body Jab / John c6h0 answers: Trade, Right Hook / Tempo's Body Jab: HIT (rolled 74 under 77% - 2 to the body) / John c6h0's Right Hook: MISS (rolled 71 over 67%) / Tempo has the lead (a clean punch landed)
+Think about now:
+- Tempo leads with a Right Hook and 1 more card(s) face down, guard up. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block high (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Body Jab 5, Jab 4, Cross 3, Left Body Hook 1, Left Hook 1, Right Hook 1 - what usually follows his Right Hook?
+- Stamina: you 23/28, him 6/28 - every card costs stamina; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): It's a single Jab worth about 3 with a 9% crit, and I'm not hurt. Trading my Right Hook lands 67% of the time for 8, which starts closing the damage gap. | His single Body Jab does about 2 body damage even with +15 crit, so trading is cheap. My Left Hook lands 67% of the time for 8 to the head and keeps closing the | It's the same cheap single Body Jab, 2 to the body. I'll trade my Right Hook, which landed last time, for 67% at 8 to his head while I still have stamina to spe
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Right Hook; it hits 73%, crit 19%
+2) Block high [cost 1] - stops his Right Hook 88%; it hits 73%, crit 19%
+3) Block low [cost 1] - does not stop a Right Hook; it hits 73%, crit 19%
+4) Slip [cost 1] - does not stop a Right Hook; it hits 73%, crit 29% (you move INTO it: +2 damage)
+5) Roll [cost 1] - stops his Right Hook 54%; it hits 73%, crit 19%
+6) Step back [cost 1] - gets away 64% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 71%, crit 12%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 71%, crit 12%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 61%, crit 17%, damage 6 (crit 11); his punches meet no defence
+10) Trade: Left Hook [cost 2] - your Left Hook: hit 67%, crit 22%, damage 8 (crit 15); his punches meet no defence
+11) Trade: Right Hook [cost 2] - your Right Hook: hit 67%, crit 22%, damage 8 (crit 15); his punches meet no defence
+12) Trade: Left Body Hook [cost 2] - your Left Body Hook: hit 69%, crit 22%, damage 6 (crit 11); his punches meet no defence
+13) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

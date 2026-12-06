@@ -1,0 +1,27 @@
+{
+ "fun": 6,
+ "mechanics": 5,
+ "depth": 5,
+ "clarity": 7,
+ "fifth_axis": "answerer's agency",
+ "fifth": 4,
+ "lowest": "answerer's agency",
+ "changes": [
+  "Change who gets the lead: a 2-damage body jab landing should not keep it when the answerer stopped the real punch. Hand it over when most of the combo or its heaviest punch is stopped, or cap consecutive leads.",
+  "Let the answerer do more against hidden cards: a second answer after seeing the first punch, or a split high/low guard at lower odds. Make a repeated opener easier to read each time it is reused.",
+  "Let a man without the lead spend stamina to take the initiative, so a full tank is worth something. Trim the stacked crit bonuses (body work +30, no stamina +10) so fights turn less on crit chains."
+ ],
+ "moment": {
+  "bout": "r2_CUR_opus_v_fable",
+  "lines": "#81-#96",
+  "what": "Opus read my Body Jab then head hook correctly and blocked high three times running, stopping the hook twice. I still kept the lead each time because the 2-damage body jab counted as a clean punch. The right read earned nothing, and one cheap two-card pattern held the lead for most of three rounds."
+ },
+ "summary": "The log is clear and the range, level-change and stamina ideas give real flavour, with moments of good reading such as step-backs making hooks fall short. But the lead is too sticky and the answerer too blind, so one cheap opener loop or a streak of crits decides bouts more than adaptation does.",
+ "seat": "fable",
+ "v": "CUR",
+ "bouts": [
+  "r2_CUR_fable_h1",
+  "r2_CUR_fable_h2",
+  "r2_CUR_opus_v_fable"
+ ]
+}

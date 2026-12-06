@@ -1,0 +1,26 @@
+Bout b8: John c6h0 v Tempo. Round 1 of 3, exchange 2 of 10. The judges: 0-0.
+Range: Mid. Tempo has the lead.
+You - John c6h0: head 113/122, body 65/65, stamina 28/28, guard 6/6.
+Him - Tempo: head 122/122, body 65/65, stamina 22/28, guard 6/6.
+Tempo leads: you see his Cross and 2 more card(s) face down.
+YOUR MOVE (answer): pick one of the 10 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Left Body Hook and 3 more / John c6h0 steps back (rolled 27 under 64%) - Mid / Tempo's Left Body Hook: FALLS SHORT / Tempo's Body Jab was a FEINT: John c6h0 did not bite / Tempo's Jab: HIT (rolled 54 under 87% - 3 to the head) / Tempo's Cross: HIT (rolled 68 under 77% - 6 to the head) / Tempo has the lead (a clean punch landed)
+Think about now:
+- Tempo leads with a Cross and 2 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block high (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Left Body Hook 1, Jab 1, Cross 1 - what usually follows his Cross?
+- Stamina: you 28/28, him 22/28 - every card costs stamina; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): He has three cards behind a Close-only Body Hook, probably more hooks. A step back works 64% of the time, and if it does, every hook falls short. Blocking only 
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Cross; it hits 77%, crit 24%
+2) Block high [cost 1] - stops his Cross 88%; it hits 77%, crit 24%
+3) Block low [cost 1] - does not stop a Cross; it hits 77%, crit 24%
+4) Slip [cost 1] - stops his Cross 54%; it hits 77%, crit 24%
+5) Roll [cost 1] - does not stop a Cross; it hits 77%, crit 34% (you move INTO it: +2 damage)
+6) Step back [cost 1] - gets away 64% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 81%, crit 22%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 81%, crit 22%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 71%, crit 27%, damage 6 (crit 11); his punches meet no defence
+10) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

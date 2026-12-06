@@ -1,0 +1,27 @@
+{
+ "fun": 6,
+ "mechanics": 5,
+ "depth": 6,
+ "clarity": 6,
+ "fifth_axis": "agency over dice variance",
+ "fifth": 5,
+ "lowest": "mechanics",
+ "changes": [
+  "Make the lead change hands more often. A defender who blocks the opener, or lands a clinch, should earn a real chance at the lead. As it stands the leader keeps it after clinches and partial blocks, so one man can lead a whole round.",
+  "Weight the judges' scoring toward clean damage and knockdown threat, not 'aggression' and ring control. Rounds go 10-9 on points 0 v 24 when the loser landed big shots he could rarely attempt.",
+  "Cut the stacking of crit bonuses and add counterplay to the one-opener read. Body Jab into a hidden hook beat every answer: block low, step back at 61%, or a decaying clinch."
+ ],
+ "moment": {
+  "bout": "r2_CUR_opus_v_fable",
+  "lines": "#5-#62",
+  "what": "Fable threw Body Jab plus a hidden hook nearly every exchange of round 1 and never gave up the lead. I could only guess at the second card, and every answer lost: block, step back, clinch. Clinching kept the lead with him, and each warning made the clinch worse. I threw almost nothing all round and lost it 0 v 24. A good one-card read cannot overcome the snowball of holding the lead."
+ },
+ "summary": "There is real tension in the game. Holding warnings that weaken the clinch, hurt-head knockdown threats and stamina management all created memorable swings, like the knockdown that was then undone by a point deduction for holding. But long streaks of defending at the leader's mercy, opaque judging and crits on rolls of 1-2 often made outcomes feel decided by lead retention and dice more than by my reads.",
+ "seat": "opus",
+ "v": "CUR",
+ "bouts": [
+  "r2_CUR_opus_h1",
+  "r2_CUR_opus_h2",
+  "r2_CUR_opus_v_fable"
+ ]
+}

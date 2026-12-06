@@ -1,0 +1,19 @@
+Bout b7: John c6g0 v Tempo. Round 2 of 3, exchange 1 of 10. The judges: 9-10.
+Range: Mid. Tempo has the lead.
+You - John c6g0: head 60/122, body 54/65, stamina 29/31, guard 6/6, HEAD HURT.
+Him - Tempo: head 93/122, body 65/65, stamina 16/28, guard 6/6.
+Tempo leads: you see his Body Jab and 2 more card(s) face down, his guard up.
+YOUR MOVE (react): pick one of the 5 actions.
+What just happened: Tempo's corner: his legs, +4 stamina / John c6g0's corner: his head, +5
+Think about now:
+- A window is open: something just went wrong for one man. Options: Cover up, Fire back: Check Hook, Fire back: Cross, Fire back: Body Cross, Take it. Best punch: Fire back: Cross (hit 74%, crit 14%).
+- Stamina: you 29/31, him 16/28 - every card costs stamina; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): He throws mostly hooks, and hooks only reach at Close. Stepping back works 67% of the time and would make the whole four-card combo fall short. | My head is hurt at 55, so it's the place I'm most likely to get knocked down. My stamina is already full, so legs would give me nothing. | My head is hurt, so any crit knocks me down. The clinch holds 80% at the start of a round and stops all three punches, which is safer than blocking just high or
+YOUR MOVES:
+1) Cover up [cost 1]
+2) Fire back: Check Hook [cost 2] - hit 70%, crit 19%, damage 6 (crit 11)
+3) Fire back: Cross [cost 2] - hit 74%, crit 14%, damage 5 (crit 9)
+4) Fire back: Body Cross [cost 2] - hit 74%, crit 14%, damage 4 (crit 7)
+5) Take it [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

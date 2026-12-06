@@ -1,0 +1,18 @@
+Bout b3: John c6f0 v Tempo. Round 3 of 3, exchange 3 of 10. The judges: 18-20.
+Range: Mid. John c6f0 has the lead.
+You - John c6f0: head 49/124, body 54/67, stamina 11/28, guard 6/6, HEAD HURT.
+Him - Tempo: head 6/122, body 65/65, stamina 5/28, guard 0/6, HEAD HURT, GUARD BROKEN.
+YOUR MOVE (react): pick one of the 5 actions.
+What just happened: Tempo's corner: his head, +5 / John c6f0's corner: his head, +5 / Tempo steps in - Close / Tempo leads: Left Hook and 2 more / John c6f0 answers: Block high / Tempo's Left Hook: BLOCKED (his block 88%: rolled 80) / Tempo's Body Jab: MISS (rolled 90 over 80%) / Tempo's Cross: BLOCKED (his block 88%: rolled 80) / John c6f0 has the lead (every punch was stopped) / John c6f0 leads: Uppercut and 2 more / Tempo steps back (rolled 51 under 67%) - Mid / John c6f0's Uppercut: FALLS SHORT / John c6f0's Left Hook: FALLS SHORT / John c6f0's Overhand: CRIT (rolled 9 under crit 31% (+20 Overhand, +3 Timing, -2 his Chin, +10 he is hurt) - 30 to the head) / Tempo is rocked but his chin holds (rolled 65 under 72%) / John c6f0 presses / John c6f0's Jab: HIT (rolled 61 under 68% - 5 to the head) / John c6f0 has the lead (the critical hit)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Press: Overhand, Press: Cross, Press: Jab, Press: Body Jab, Bank it. Best punch: Press: Jab (hit 68%, crit 46%).
+- Stamina: you 11/28, him 5/28 - every card costs stamina; his head is HURT: a crit to the head now is a knockdown; YOUR head is hurt: a crit on you is a knockdown, so defend first; his guard is broken: blocks do not save him; the judges have it 18-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): I'm down 18-20 with his head hurt, so I need a knockdown. If he trades, the Uppercut lead gets +15 crit. If he blocks, three heavy head shots each have a chance | His head is hurt, so any head crit is a knockdown. The Jab's chance of one is about 24% (68% to hit, 36% to crit). That just edges the Cross at 24% and beats th | His head is at 14, so any Overhand that lands empties it. If he trades, the Overhand also gets +15 crit. If he blocks or rolls, the Cross and Jab follow up, and
+YOUR MOVES:
+1) Press: Overhand [cost 4] - hit 46%, crit 46%, damage 14 (crit 30)
+2) Press: Cross [cost 3] - hit 58%, crit 51%, damage 8 (crit 15)
+3) Press: Jab [cost 2] - hit 68%, crit 46%, damage 5 (crit 8)
+4) Press: Body Jab [cost 2] - hit 68%, crit 60%, damage 3 (crit 5)
+5) Bank it [cost 0] - +1 stamina, the exchange ends
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

@@ -1,0 +1,29 @@
+Bout b8: John c6h0 v Tempo. Round 2 of 3, exchange 2 of 10. The judges: 9-10.
+Range: Close. Tempo has the lead.
+You - John c6h0: head 88/122, body 48/65, stamina 26/28, guard 6/6.
+Him - Tempo: head 114/122, body 65/65, stamina 12/28, guard 6/6.
+Tempo leads: you see his Left Body Hook and 2 more card(s) face down.
+YOUR MOVE (answer): pick one of the 13 actions.
+What just happened: Tempo's corner: his legs, +4 stamina / John c6h0's corner: his head, +5 / Tempo steps in - Close / Tempo leads: Left Body Hook and 2 more / John c6h0 answers: Trade, Left Hook / Tempo's Left Body Hook: CRIT (rolled 17 under crit 34% (+15 Left Body Hook, +6 Timing, -2 his Chin, +15 he is punching) - 11 to the body) / John c6h0 covers up / Tempo's Cross: HIT (his block 78%: rolled 92, it comes through; rolled 30 under 67% - 6 to the head) / Tempo's Jab: MISS (his block 78%: rolled 88, it comes through; rolled 84 over 77%) / Tempo has the lead (the critical hit)
+Think about now:
+- Tempo leads with a Left Body Hook and 2 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block low (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Jab 5, Body Jab 5, Cross 4, Left Body Hook 2, Left Hook 2, Right Hook 2 - what usually follows his Left Body Hook?
+- Stamina: you 26/28, him 12/28 - every card costs stamina; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): My stamina is full, so legs adds nothing. Head is my lowest at 73% and he keeps aiming at it. Five more keeps me further from being hurt and knocked down. | I'm down 9-10 and his opener goes to the body, so his trade crit bonus can't knock me down. A landed Left Hook does 8 to his head and cuts off both cards behind | His Body Hook just crit me for 11 and he still has two cards to come. Covering up costs only 1 stamina and protects me from the follow-up, where the 55% clinch 
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Left Body Hook; it hits 75%, crit 19%
+2) Block high [cost 1] - does not stop a Left Body Hook; it hits 75%, crit 19%
+3) Block low [cost 1] - stops his Left Body Hook 88%; it hits 75%, crit 19%
+4) Slip [cost 1] - does not stop a Left Body Hook; it hits 75%, crit 29% (you move INTO it: +2 damage)
+5) Roll [cost 1] - stops his Left Body Hook 54%; it hits 75%, crit 19%
+6) Step back [cost 1] - gets away 64% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 71%, crit 12%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 71%, crit 12%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 61%, crit 17%, damage 6 (crit 11); his punches meet no defence
+10) Trade: Left Hook [cost 2] - your Left Hook: hit 67%, crit 22%, damage 8 (crit 15); his punches meet no defence
+11) Trade: Right Hook [cost 2] - your Right Hook: hit 67%, crit 22%, damage 8 (crit 15); his punches meet no defence
+12) Trade: Left Body Hook [cost 2] - your Left Body Hook: hit 69%, crit 22%, damage 6 (crit 11); his punches meet no defence
+13) Clinch [cost 2] - holds 55%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

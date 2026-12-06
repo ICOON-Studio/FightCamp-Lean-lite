@@ -1,0 +1,17 @@
+Bout b7: John c6g0 v Tempo. Round 1 of 3, exchange 5 of 10. The judges: 0-0.
+Range: Close. Tempo has the lead.
+You - John c6g0: head 97/122, body 63/65, stamina 23/31, guard 6/6.
+Him - Tempo: head 105/122, body 65/65, stamina 12/28, guard 6/6.
+Tempo leads: you see his Left Body Hook and 2 more card(s) face down.
+YOUR MOVE (react): pick one of the 3 actions.
+What just happened: Tempo leads: Body Jab and 2 more / John c6g0 answers: Trade, Left Hook / Tempo's Body Jab: HIT (rolled 53 under 74% - 2 to the body) / Tempo's Jab: HIT (rolled 54 under 74% - 3 to the head) / John c6g0's Left Hook: HIT (rolled 46 under 70% - 7 to the head) / it stops Tempo's combination / Tempo has the lead (a clean punch landed)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Cover up, Clinch, Take it.
+- Stamina: you 23/31, him 12/28 - every card costs stamina; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): I'm opening with the Left Hook again in case he trades. The Jab then adds crit to the Check Hook, so I'm not repeating a punch this time. | His Body Jab only does about 2 damage. If my Left Hook trade lands (70%), it cuts off the two follow-ups and does 7 to his head. I'm still healthy, so the risk  | The Left Hook trade worked last time and cut his combo short. His Body Hook only hurts my body, which is fine, and my Hook lands 70% for 7 to his head.
+YOUR MOVES:
+1) Cover up [cost 1]
+2) Clinch [cost 2]
+3) Take it [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

@@ -1,0 +1,20 @@
+Bout b8: John c6h0 v Tempo. Round 3 of 3, exchange 2 of 10. The judges: 18-20.
+Range: Close. Tempo has the lead.
+You - John c6h0: head 62/122, body 26/65, stamina 26/28, guard 6/6, BODY HURT.
+Him - Tempo: head 113/122, body 65/65, stamina 13/28, guard 6/6.
+Tempo leads: you see his Left Body Hook and 3 more card(s) face down.
+YOUR MOVE (react): pick one of the 6 actions.
+What just happened: Tempo's corner: his head, +5 / John c6h0's corner: his body, +5 / John c6h0 steps in - Close / John c6h0 leads: Left Hook and 2 more / Tempo answers: Roll / John c6h0's Left Hook: SLIPPED (his roll 58%: rolled 42) / Tempo counters / Tempo's Right Hook: CRIT (rolled 3 under crit 39% (+15 Right Hook, +6 Timing, -2 his Chin, +20 counter) - 14 to the head) / Tempo has the lead (the critical hit)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Cover up, Clinch, Fire back: Left Hook, Fire back: Right Hook, Fire back: Cross, Take it. Best punch: Fire back: Left Hook (hit 67%, crit 22%).
+- Stamina: you 26/28, him 13/28 - every card costs stamina; the judges have it 18-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): My body is the hurt spot at 49% and he keeps hammering it. Plus five body may clear the hurt, and the extra stamina pays for the knockdown hunt I need, since I' | He's slipped three of four times, and slips can't stop hooks. I step in and throw three, using my 28-to-17 stamina lead to claw back from 18-20. | My head is down to 62 after that crit, and he has three cards behind the Body Hook, probably head punches. Block high stops each 88% of the time, and the body c
+YOUR MOVES:
+1) Cover up [cost 1]
+2) Clinch [cost 2]
+3) Fire back: Left Hook [cost 2] - hit 67%, crit 22%, damage 8 (crit 15)
+4) Fire back: Right Hook [cost 2] - hit 67%, crit 22%, damage 8 (crit 15)
+5) Fire back: Cross [cost 2] - hit 61%, crit 17%, damage 6 (crit 11)
+6) Take it [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

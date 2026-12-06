@@ -1,0 +1,16 @@
+Bout b7: John c6g0 v Tempo. Round 2 of 3, exchange 1 of 10. The judges: 9-10.
+Range: Mid. Tempo has the lead.
+You - John c6g0: head 55/122, body 57/65, stamina 31/31, guard 6/6, HEAD HURT.
+Him - Tempo: head 93/122, body 65/65, stamina 18/28, guard 6/6.
+YOUR MOVE (corner): pick one of the 3 actions.
+What just happened: Tempo's corner: his legs, +4 stamina
+Think about now:
+- Between rounds your corner fixes ONE thing. Your lowest now: head at 45%. Fix what he is aiming at, or what you will need next round.
+- Stamina: you 31/31, him 18/28 - every card costs stamina; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): He rolled my last Left Hook, and a roll can't stop a Cross. If he trades, my Cross gets +15 crit. The Jab then sets up the Left Hook's crit bonus. | He keeps mixing up how he answers, so I'll go to the body for a change. A body punch adds crit to the Jab, and the Jab adds crit to the Left Hook. | He throws mostly hooks, and hooks only reach at Close. Stepping back works 67% of the time and would make the whole four-card combo fall short.
+YOUR MOVES:
+1) Corner: legs [cost 0] - +0 stamina
+2) Corner: body [cost 0] - +5 body, and +1 stamina an exchange for 5 exchanges
+3) Corner: head [cost 0] - +5 head
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

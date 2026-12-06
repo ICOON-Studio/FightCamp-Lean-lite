@@ -1,0 +1,21 @@
+Bout b7: John c6g0 v Tempo. Round 2 of 3, exchange 9 of 10. The judges: 9-10.
+Range: Close. John c6g0 has the lead.
+You - John c6g0: head 57/122, body 52/65, stamina 9/31, guard 6/6, HEAD HURT.
+Him - Tempo: head 46/122, body 58/65, stamina 0/28, guard 6/6, HEAD HURT.
+YOUR MOVE (react): pick one of the 8 actions.
+What just happened: Tempo leads: Jab / John c6g0 answers: Block high / Tempo's Jab: BLOCKED (his block 88%: rolled 52) / John c6g0 has the lead (every punch was stopped) / John c6g0 leads: Body Jab and 2 more / Tempo answers: Trade, Jab / John c6g0's Body Jab: CRIT (rolled 13 under crit 34% (+5 Body Jab, +6 Timing, -2 his Chin, +10 he has no stamina, +15 he is punching) - 3 to the body) / Tempo's Jab: MISS (rolled 90 over 59%) / John c6g0's Left Hook: CRIT (rolled 47 under crit 54% (+15 Left Hook, +6 Timing, -2 his Chin, +10 after the body punch, +10 he has no stamina, +15 he is punching) - 12 to the head) / John c6g0's Cross: MISS (rolled 74 over 64%) / John c6g0 has the lead (the critical hit) / John c6g0 leads: Body Jab and 2 more / Tempo answers: Slip / John c6g0's Body Jab: HIT (his slip 53%: rolled 100, it comes through; rolled 56 under 74% - 2 to the body) / John c6g0's Left Hook: HIT (rolled 51 under 70% - 9 to the head (he moved into it: +2)) / John c6g0's Check Hook: MISS (rolled 83 over 70%) / John c6g0 has the lead (a clean punch landed) / John c6g0 leads: Body Jab and 2 more / Tempo answers: Trade, Jab / John c6g0's Body Jab: HIT (rolled 68 under 74% - 2 to the body) / Tempo's Jab: HIT (rolled 32 under 59% - 3 to the head) / it stops John c6g0's combination / John c6g0 has the lead (a clean punch landed)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Press: Left Hook, Press: Check Hook, Press: Cross, Press: Body Cross, Press: Jab, Press: Stiff Jab, Press: Body Jab, Bank it. Best punch: Press: Jab (hit 74%, crit 39%).
+- Stamina: you 9/31, him 0/28 - every card costs stamina; HE is tired: push now; his head is HURT: a crit to the head now is a knockdown; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): That combo just crit him twice. He has no stamina, so if he trades again my crits get big bonuses. The Body Jab also sets up the Left Hook, and the Check Hook a | He keeps slipping, and the slip has failed against my Body Jab twice. The body punch sets up a +10 Left Hook, and his 1 stamina keeps my crit bonus going, so I' | His trades keep cutting off my Body Jab openers, so I'll lead with the Left Hook instead. It gets +15 crit if he trades, a slip can't stop it, and the Jab then 
+YOUR MOVES:
+1) Press: Left Hook [cost 3] - hit 70%, crit 49%, damage 7 (crit 12)
+2) Press: Check Hook [cost 3] - hit 70%, crit 49%, damage 6 (crit 11)
+3) Press: Cross [cost 3] - hit 64%, crit 44%, damage 5 (crit 9)
+4) Press: Body Cross [cost 3] - hit 64%, crit 34%, damage 4 (crit 7)
+5) Press: Jab [cost 2] - hit 74%, crit 39%, damage 3 (crit 5)
+6) Press: Stiff Jab [cost 2] - hit 70%, crit 39%, damage 3 (crit 5)
+7) Press: Body Jab [cost 2] - hit 74%, crit 29%, damage 2 (crit 3)
+8) Bank it [cost 0] - +1 stamina, the exchange ends
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

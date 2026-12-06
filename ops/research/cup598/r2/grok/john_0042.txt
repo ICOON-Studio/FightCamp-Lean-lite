@@ -1,0 +1,30 @@
+Bout b7: John c6g0 v Tempo. Round 2 of 3, exchange 2 of 10. The judges: 9-10.
+Range: Close. Tempo has the lead.
+You - John c6g0: head 60/122, body 54/65, stamina 29/31, guard 5/6, HEAD HURT.
+Him - Tempo: head 93/122, body 65/65, stamina 11/28, guard 6/6.
+Tempo leads: you see his Body Jab and 2 more card(s) face down.
+YOUR MOVE (answer): pick one of the 14 actions.
+What just happened: Tempo's corner: his legs, +4 stamina / John c6g0's corner: his head, +5 / Tempo leads: Body Jab and 2 more, his guard up / John c6g0 answers: Clinch / Tempo's Body Jab: CRIT (rolled 15 under crit 19% (+5 Body Jab, +6 Timing, -2 his Chin, +10 at full reach) - 3 to the body) / John c6g0 covers up / Tempo's Cross: BLOCKED (his block 78%: rolled 64) / Tempo's Jab: BLOCKED (his block 78%: rolled 32) / Tempo has the lead (the critical hit)
+Think about now:
+- Tempo leads with a Body Jab and 2 more card(s) face down. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block low (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Left Hook 5, Cross 4, Jab 4, Left Body Hook 3, Body Jab 3, Right Hook 2 - what usually follows his Body Jab?
+- Stamina: you 29/31, him 11/28 - every card costs stamina; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): My head is hurt at 55, so it's the place I'm most likely to get knocked down. My stamina is already full, so legs would give me nothing. | My head is hurt, so any crit knocks me down. The clinch holds 80% at the start of a round and stops all three punches, which is safer than blocking just high or | My head is hurt and he still has two punches to come, so firing back risks a knockdown. Covering up costs 1 stamina and protects my head.
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Body Jab; it hits 74%, crit 9%
+2) Block high [cost 1] - does not stop a Body Jab; it hits 74%, crit 9%
+3) Block low [cost 1] - stops his Body Jab 88%; it hits 74%, crit 9%
+4) Slip [cost 1] - stops his Body Jab 54%; it hits 74%, crit 9%
+5) Roll [cost 1] - does not stop a Body Jab; it hits 74%, crit 19% (you move INTO it: +2 damage)
+6) Step back [cost 1] - gets away 67% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 74%, crit 9%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 74%, crit 9%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 64%, crit 14%, damage 5 (crit 9); his punches meet no defence
+10) Trade: Left Hook [cost 2] - your Left Hook: hit 70%, crit 19%, damage 7 (crit 12); his punches meet no defence
+11) Trade: Stiff Jab [cost 1] - your Stiff Jab: hit 70%, crit 9%, damage 3 (crit 5); his punches meet no defence
+12) Trade: Check Hook [cost 2] - your Check Hook: hit 70%, crit 19%, damage 6 (crit 11); his punches meet no defence
+13) Trade: Body Cross [cost 2] - your Body Cross: hit 64%, crit 14%, damage 4 (crit 7); his punches meet no defence
+14) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

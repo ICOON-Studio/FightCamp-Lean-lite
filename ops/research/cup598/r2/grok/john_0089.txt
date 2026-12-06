@@ -1,0 +1,20 @@
+Bout b8: John c6h0 v Tempo. Round 3 of 3, exchange 5 of 10. The judges: 18-20.
+Range: Close. John c6h0 has the lead.
+You - John c6h0: head 48/122, body 20/65, stamina 18/28, guard 4/6, HEAD HURT, BODY HURT.
+Him - Tempo: head 98/122, body 65/65, stamina 0/28, guard 4/6.
+YOUR MOVE (react): pick one of the 7 actions.
+What just happened: Tempo leads: Left Body Hook / John c6h0 answers: Block low / Tempo's Left Body Hook: BLOCKED (his block 88%: rolled 82) / John c6h0 has the lead (every punch was stopped)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Press: Left Hook, Press: Right Hook, Press: Cross, Press: Left Body Hook, Press: Jab, Press: Body Jab, Bank it. Best punch: Press: Jab (hit 71%, crit 32%).
+- Stamina: you 18/28, him 0/28 - every card costs stamina; HE is tired: push now; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 18-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): My head is hurt, so a head crit knocks me down. Block high stops each head punch behind the Body Hook 88% of the time, and a body hit can't drop me. | It's a single Body Hook and my body is down to 20. Block low stops it 88% of the time, and then he's at 2 stamina, so I get to lead with full gas. | He's at 1 stamina and has to empty-tank answer. His favourite slip can't stop the Body Hook, which adds +10 crit to the two head hooks behind it. I'm down 18-20
+YOUR MOVES:
+1) Press: Left Hook [cost 3] - hit 67%, crit 42%, damage 8 (crit 15)
+2) Press: Right Hook [cost 3] - hit 67%, crit 42%, damage 8 (crit 15)
+3) Press: Cross [cost 3] - hit 61%, crit 37%, damage 6 (crit 11)
+4) Press: Left Body Hook [cost 3] - hit 69%, crit 42%, damage 6 (crit 11)
+5) Press: Jab [cost 2] - hit 71%, crit 32%, damage 3 (crit 5)
+6) Press: Body Jab [cost 2] - hit 71%, crit 32%, damage 2 (crit 3)
+7) Bank it [cost 0] - +1 stamina, the exchange ends
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

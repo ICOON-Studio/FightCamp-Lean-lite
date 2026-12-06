@@ -1,0 +1,175 @@
+fable = Fable 9pc0 (press) v HOUSE BOT = Tempo (counter)
+#0 Tempo leads: Cross and 2 more
+      [fable chose Block high] Cross is a head shot with two more behind it; block high is the best stop at 88% for 1 stamina, with no pattern yet to justify a riskier slip.
+#1 Fable 9pc0 answers: Block high
+#2 Tempo's Cross: BLOCKED (his block 88%: rolled 87)
+#3 Tempo's Jab: BLOCKED (his block 88%: rolled 10)
+#4 Tempo's Body Jab: HIT (rolled 48 under 90% - 2 to the body)
+#5 Fable 9pc0 walks through it - Close
+#6 Tempo has the lead (a clean punch landed)
+#7 Tempo leads: Cross and 2 more
+      [fable chose Block high] Cross to the head again; block high stops it 88% for 1 stamina. His last combo stayed mostly high, and one body jab cost only 2.
+#8 Fable 9pc0 answers: Block high
+#9 Tempo's Cross: BLOCKED (his block 88%: rolled 19)
+#10 Tempo's Left Hook: BLOCKED (his block 88%: rolled 77)
+#11 Tempo's Left Body Hook: MISS (rolled 84 over 78%)
+#12 Fable 9pc0 has the lead (every punch was stopped)
+      [fable chose Left Body Hook, Uppercut, Left Hook] He's at 16 stamina to my 28. Showing the body hook first should pull his block low, then the uppercut and hook go upstairs with the level-change crit bonus.
+#13 Fable 9pc0 leads: Left Body Hook and 2 more
+#14 Tempo answers: Roll
+#15 Fable 9pc0's Left Body Hook: MISS (his roll 58%: rolled 87, it comes through; rolled 78 over 66%)
+#16 Fable 9pc0's Uppercut: MISS (rolled 68 over 60%)
+#17 Fable 9pc0's Left Hook: HIT (his roll 58%: rolled 91, it comes through; rolled 43 under 64% - 9 to the head)
+#18 Tempo has the lead (a missed heavy punch)
+#19 Tempo leads: Body Jab and 2 more
+      [fable chose Clinch] Body jab likely sets up two punches upstairs; no single block covers both levels. Clinch smothers the whole combo 80% of the time, and I have stamina to spare.
+#20 Fable 9pc0 answers: Clinch
+#21 Fable 9pc0 ties him up (rolled 2 under 80%): the referee breaks them at Mid
+#22 Tempo has the lead (he keeps it)
+#23 Tempo leads: Body Jab and 2 more
+      [fable chose Step back] Body jab likely sets up two shots upstairs, which no single block covers. Step back dodges the whole combo 61% for 1 stamina, better than the weakened 60% clinch.
+#24 Fable 9pc0 is caught stepping back (rolled 89 over 61%)
+#25 Tempo's Body Jab: HIT (rolled 48 under 90% - 2 to the body)
+#26 Tempo's Cross: HIT (rolled 50 under 80% - 6 to the head)
+#27 Tempo steps in - Close
+#28 Tempo's Right Hook: MISS (rolled 78 over 76%)
+#29 Tempo has the lead (a clean punch landed)
+#30 Tempo leads: Left Body Hook and 2 more
+      [fable chose Block low] Block low stops the visible body hook 88% for 1 stamina, the surest answer on the board. He's down to 12 stamina; I let him burn out and keep my tank.
+#31 Fable 9pc0 answers: Block low
+#32 Tempo's Left Body Hook: BLOCKED (his block 88%: rolled 19)
+#33 Tempo's Right Hook: HIT (rolled 45 under 76% - 8 to the head)
+#34 Tempo's Cross: MISS (rolled 77 over 70%)
+#35 Tempo has the lead (a clean punch landed)
+#36 Tempo takes a breath (+4 stamina)
+#37 Fable 9pc0 has the lead (he threw nothing)
+      [fable chose Body Jab, Uppercut, Overhand] He's low on stamina and likes to roll hooks. Body jab opener dodges the roll and draws a low block, then uppercut and overhand go upstairs with my stamina edge.
+#38 Fable 9pc0 leads: Body Jab and 2 more
+#39 Tempo answers: Trade, Left Hook
+#40 Fable 9pc0's Body Jab: MISS (rolled 99 over 68%)
+#41 Tempo's Left Hook: CRIT (rolled 11 under crit 17% (+15 Left Hook, +6 Timing, -4 his Chin) - 14 to the head)
+#42 it stops Fable 9pc0's combination
+#43 Tempo has the lead (the critical hit)
+#44 Tempo leads: Right Hook and 2 more
+      [fable chose Block high] Right hook is visible and block high stops it 88% for 1 stamina. He's at 10 stamina; I stay safe, protect my head, and let him burn out.
+#45 Fable 9pc0 answers: Block high
+#46 Tempo's Right Hook: BLOCKED (his block 88%: rolled 21)
+#47 Tempo's Body Jab: HIT (rolled 63 under 80% - 2 to the body)
+#48 Tempo's Left Body Hook: MISS (rolled 97 over 78%)
+#49 Tempo has the lead (a clean punch landed)
+#50 Tempo leads: Body Jab and 2 more
+      [fable chose Trade: Uppercut] Last exchange and my stamina is nearly full while he's at 5. His body jab only does 2, so I trade the uppercut for heavy head damage instead of wasting stamina.
+#51 Fable 9pc0 answers: Trade, Uppercut
+#52 Tempo's Body Jab: MISS (rolled 88 over 80%)
+#53 Tempo's Cross: HIT (rolled 36 under 70% - 6 to the head)
+#54 Fable 9pc0's Uppercut: HIT (rolled 39 under 60% - 12 to the head)
+#55 it stops Tempo's combination
+#56 Tempo has the lead (a clean punch landed)
+#57 END OF ROUND 1: Tempo 10-9 on points (points 5 v 12 | ring 0-2 | aggression 1-6) - cards 9-10
+#58 Tempo's corner: his head, +5
+      [fable chose Corner: body] My stamina is already full, so legs adds nothing. Body gives +5 body plus +1 stamina for five exchanges, which funds extra power punches to win back the round.
+#59 Fable 9pc0's corner: his body, +5
+#60 Tempo steps in - Close
+#61 Tempo leads: Body Jab and 3 more
+      [fable chose Clinch] Four cards coming and he's at half stamina. A clinch smothers the whole combo 80% for 2, he burns his tank for nothing, and then I lead fresh.
+#62 Fable 9pc0 answers: Clinch
+#63 Fable 9pc0 ties him up (rolled 42 under 80%): the referee breaks them at Mid
+#64 Tempo has the lead (he keeps it)
+#65 Tempo steps in - Close
+#66 Tempo leads: Cross and 2 more
+      [fable chose Block high] Cross is a head shot and block high stops it 88% for 1 stamina. He burns his half-empty tank on three cards while I stay full for my own lead.
+#67 Fable 9pc0 answers: Block high
+#68 Tempo's Cross: BLOCKED (his block 88%: rolled 70)
+#69 Tempo's Left Hook: BLOCKED (his block 88%: rolled 45)
+#70 Tempo's Left Body Hook: CRIT (rolled 9 under crit 17% (+15 Left Body Hook, +6 Timing, -4 his Chin) - 11 to the body)
+#71 Tempo has the lead (the critical hit)
+#72 Tempo leads: Body Jab and 1 more
+      [fable chose Block low] Body Jab is the visible card and block low stops it 88% for 1 stamina. He drains his last 8 stamina while I stay full for my own lead.
+#73 Fable 9pc0 answers: Block low
+#74 Tempo's Body Jab: BLOCKED (his block 88%: rolled 59)
+#75 Tempo's Jab: HIT (rolled 70 under 80% - 3 to the head)
+#76 Tempo has the lead (a clean punch landed)
+#77 Tempo takes a breath (+4 stamina)
+#78 Fable 9pc0 has the lead (he threw nothing)
+      [fable chose Jab, Left Body Hook, Uppercut] Full tank against his 11. A cheap jab shows first, dodging his roll, then the level changes boost crit chance on the body hook and uppercut behind it.
+#79 Fable 9pc0 leads: Jab and 2 more
+#80 Tempo answers: Slip
+#81 Fable 9pc0's Jab: HIT (his slip 58%: rolled 82, it comes through; rolled 35 under 68% - 4 to the head)
+#82 Fable 9pc0's Left Body Hook: CRIT (rolled 25 under crit 60% (+15 Left Body Hook, +3 Timing, -2 his Chin, +10 behind the jab, +30 body work, +10 he moved into it) - 17 to the body (he moved into it: +2) - it takes 3 stamina)
+#83 Tempo fires back
+#84 Tempo's Left Hook: HIT (rolled 73 under 76% - 8 to the head)
+#85 it stops Fable 9pc0's combination
+#86 Fable 9pc0 has the lead (the critical hit)
+      [fable chose Jab, Left Body Hook, Uppercut] Full tank against his 6. A cheap jab shows first, then the body hook gets its crit boost behind it and the uppercut follows the level change on his hurt body.
+#87 Fable 9pc0 leads: Jab and 2 more
+#88 Tempo answers: Slip
+#89 Fable 9pc0's Jab: HIT (his slip 58%: rolled 95, it comes through; rolled 30 under 68% - 4 to the head)
+#90 Fable 9pc0's Left Body Hook: CRIT (rolled 54 under crit 60% (+15 Left Body Hook, +3 Timing, -2 his Chin, +10 behind the jab, +30 body work, +10 he moved into it) - 17 to the body (he moved into it: +2) - Tempo's body is HURT - it takes 3 stamina)
+#91 Tempo ties him up (rolled 10 under 80%): the referee breaks them at Mid
+#92 Fable 9pc0 has the lead (the critical hit)
+      [fable chose Jab, Step in, Left Body Hook, Uppercut] He's at 3 stamina with a hurt body. Same jab-first look has landed twice; step in for the boosted body hook crit, then the uppercut behind the level change.
+#93 Fable 9pc0 leads: Jab and 2 more
+#94 Tempo answers: Trade, Cross
+#95 Fable 9pc0's Jab: MISS (rolled 82 over 78%)
+#96 Tempo's Cross: CRIT (rolled 19 under crit 22% (+10 Cross, +6 Timing, -4 his Chin, +10 at full reach) - 11 to the head)
+#97 it stops Fable 9pc0's combination
+#98 Tempo has the lead (the critical hit)
+#99 Tempo takes a breath (+4 stamina)
+#100 Fable 9pc0 has the lead (he threw nothing)
+      [fable chose Jab, Step in, Left Body Hook, Uppercut] He's at 5 stamina with a hurt body and I'm behind on cards. Cheap jab shows first, then step in for the boosted body hook and uppercut off the level change.
+#101 Fable 9pc0 leads: Jab and 2 more
+#102 Tempo answers: Slip
+#103 Fable 9pc0's Jab: SLIPPED (his slip 58%: rolled 23)
+#104 Tempo counters
+#105 Tempo's Cross: HIT (rolled 49 under 80% - 6 to the head)
+#106 Tempo has the lead (made him miss and countered)
+#107 Tempo leads: Body Jab and 1 more
+      [fable chose Trade: Overhand] He has 2 stamina, so only light punches are coming. I'm down on the cards with a full tank; trade the heaviest shot to take the round on damage.
+#108 Fable 9pc0 answers: Trade, Overhand
+#109 Tempo's Body Jab: HIT (rolled 47 under 75% - 2 to the body)
+#110 Tempo's Jab: CRIT (rolled 4 under crit 42% (+5 Jab, +6 Timing, -4 his Chin, +10 at full reach, +10 after the body punch, +15 he is punching) - 5 to the head - Fable 9pc0's head is HURT)
+#111 Fable 9pc0's Overhand: MISS (rolled 56 over 46%)
+#112 Tempo has the lead (the critical hit)
+#113 END OF ROUND 2: Tempo 10-9 on points (points 8 v 14 | ring 0-1 | aggression 4-4) - cards 18-20
+#114 Tempo's corner: his legs, +4 stamina
+      [fable chose Corner: head] Tank is already full, so legs is wasted. Head sits at 49% and hurt; +5 lifts it above half and may clear the knockdown risk before I press his body.
+#115 Fable 9pc0's corner: his head, +5
+#116 Tempo leads: Body Jab and 2 more
+      [fable chose Clinch] My head sits just above hurt and two hidden punches follow. Clinching smothers the whole combination, burns his thin stamina, and brings me close for body hooks on my lead.
+#117 Fable 9pc0 answers: Clinch
+#118 Tempo's Body Jab: HIT (rolled 66 under 90% - 2 to the body)
+#119 Fable 9pc0 ties him up (rolled 41 under 80%): the referee breaks them at Mid
+#120 Tempo has the lead (he keeps it)
+#121 Tempo leads: Cross and 2 more
+      [fable chose Block high] Cross to my head, which sits near hurt. Block high stops it 88% for one stamina, keeps me safe from a knockdown and my full tank ready to lead next.
+#122 Fable 9pc0 answers: Block high
+#123 Tempo's Cross: BLOCKED (his block 88%: rolled 44)
+#124 Tempo steps in - Close
+#125 Tempo's Jab: BLOCKED (his block 88%: rolled 24)
+#126 Tempo's Left Body Hook: MISS (rolled 96 over 78%)
+#127 Fable 9pc0 has the lead (every punch was stopped)
+      [fable chose Left Body Hook, Uppercut] His body is hurt and he mostly slips, which doesn't stop hooks. Body hook crits 56% and sets up a 31% crit uppercut; my tank is full, his is empty.
+#128 Fable 9pc0 leads: Left Body Hook and 1 more
+#129 Tempo answers: Roll
+#130 Fable 9pc0's Left Body Hook: CRIT (his roll 58%: rolled 78, it comes through; rolled 46 under crit 56% (+15 Left Body Hook, +3 Timing, -2 his Chin, +10 he is hurt, +30 body work) - 13 to the body - it takes 3 stamina)
+#131 Tempo fires back
+#132 Tempo's Left Hook: MISS (rolled 79 over 61%)
+#133 Fable 9pc0's Uppercut: CRIT (rolled 23 under crit 46% (+20 Uppercut, +3 Timing, -2 his Chin, +10 after the body punch, +15 he is punching) - 26 to the head)
+#134 Fable 9pc0 has the lead (the critical hit)
+      [fable chose Left Body Hook, Body Jab, Uppercut] He is at 1 stamina with a hurt body at 18. Two high-crit body shots can break it, the uppercut rides the body-work bonus; I'm behind and must push.
+#135 Fable 9pc0 leads: Left Body Hook and 2 more
+#136 Tempo answers: Block low
+#137 Fable 9pc0's Left Body Hook: BLOCKED (his block 86%: rolled 24)
+#138 Fable 9pc0's Body Jab: BLOCKED (his block 86%: rolled 38)
+#139 Fable 9pc0's Uppercut: CRIT (rolled 1 under crit 31% (+20 Uppercut, +3 Timing, -2 his Chin, +10 he has no stamina) - 26 to the head - Tempo's head is HURT)
+#140 KNOCKDOWN: a crit on a hurt head - Tempo is down (his chin 72%: rolled 85)
+#141 Fable 9pc0 has the lead (the knockdown)
+      [fable chose Left Body Hook, Uppercut, Overhand] He's head-hurt with no stamina and I'm behind on the cards. Body hook draws a low answer, then two 26-damage head shots hunt the crit knockdown.
+#142 Fable 9pc0 leads: Left Body Hook and 2 more
+#143 Tempo answers: takes it
+#144 Fable 9pc0's Left Body Hook: CRIT (rolled 23 under crit 60% (+15 Left Body Hook, +3 Timing, -2 his Chin, +10 he is hurt, +10 he has no stamina, +30 body work) - 13 to the body - it takes 3 stamina)
+#145 Fable 9pc0's Uppercut: CRIT (rolled 37 under crit 41% (+20 Uppercut, +3 Timing, -2 his Chin, +10 after the body punch, +10 he has no stamina) - 26 to the head)
+#146 Tempo is rocked but his chin holds (rolled 25 under 72%)
+#147 Fable 9pc0's Overhand: CRIT (rolled 16 under crit 41% (+20 Overhand, +3 Timing, -2 his Chin, +10 after the body punch, +10 he has no stamina) - 26 to the head)
+#148 Fable 9pc0 wins by knockout
+RESULT: {"winner":0,"name":"Fable 9pc0","how":"knockout","score":[18,20],"kds":[1,0]}
