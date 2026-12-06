@@ -100,6 +100,16 @@
    "eta": "2-4 h",
    "title": "The two passing upgrades (Engine +3, Sharp hands) under a real fixed-plan grid search",
    "brief": "ops/research/TASK_PROGRESS7.md"
+  },
+  "LIVEGUARD5": {
+   "id": "LIVEGUARD5",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c8, wt/walk2b)",
+   "started": "2026-12-06T09:52",
+   "eta": "3-5 h",
+   "title": "Waiting men round 3 (your 'Better, still stiff'): small steps in the wait, head and breath, slip glove",
+   "brief": "ops/research/TASK_LIVEGUARD5.md"
   }
  },
  "codex_budget": {

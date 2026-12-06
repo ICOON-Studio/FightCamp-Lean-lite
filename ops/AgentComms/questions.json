@@ -10697,6 +10697,24 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-412_0_liveguard4_before_after_real.mp4"
       ],
+      "answer": "Better, still stiff",
+      "note": "(in chat, S602)",
+      "answered_at": "2026-12-06T07:52:00Z",
+      "seen_by_claude": true
+    },
+    {
+      "id": "Q-S294-413",
+      "asked": "2026-12-06T08:01:34.715311+00:00",
+      "session": "S294",
+      "text": "ActorCore pack you sent is street-fight stunts. Buy ~12 single boxing moves (~$40) instead?",
+      "options": [
+        "Yes, buy those",
+        "Get the subscription",
+        "Not now"
+      ],
+      "attach": [
+        "research/notes/actorcore_q_s602.md"
+      ],
       "answer": null,
       "note": null,
       "answered_at": null,
