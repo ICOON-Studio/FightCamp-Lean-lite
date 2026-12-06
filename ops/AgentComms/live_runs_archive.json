@@ -27466,6 +27466,18 @@
    "brief": "ops/research/TASK_RESOLVE4B.md",
    "note": "merged 8cc5456f4: round count, .exe damage chips, answers as counts, history repeat gone, no green word; 8 fight screen tests PASS on main. Left: the chip slides over his head number mid-flight",
    "landed": "2026-12-06T04:33"
+  },
+  {
+   "id": "OVERHAND4",
+   "status": "landed",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c4, wt/overhand4) - RESTARTED after the 03:10 crash",
+   "started": "2026-12-06T04:02",
+   "eta": "3-5 h",
+   "title": "Overhand round 4: every pose matched to a real film frame (your 'Still wrong'); poses only",
+   "brief": "ops/research/TASK_OVERHAND4.md",
+   "landed": "2026-12-06T05:04",
+   "note": "merged e2979eea4: 7 real overhands read with RTMPose; round 4b 7 of 30 outside the real spread (round 3 most); sheet to him Q-411; nothing rendered"
   }
  ],
  "KNOWBUILD1": {

@@ -31,7 +31,8 @@ EACH POSE IS MATCHED TO A REAL FILM FRAME, ON THE SAME CAMERA ANGLE, SIDE BY SID
 5. STOP at the sheet. No runs rendered, no install, no film until his "Right shape".
 
 ## Contract
-OWNS: ops/Tools/cascadeur/overhand4/**, tools/overhand4_*.py, docs/OVERHAND4_RESULT.md, docs/overhand4/** (sheet under 2 MB).
+OWNS: ops/Tools/cascadeur/overhand4/**, tools/overhand4_*.py, docs/OVERHAND4_RESULT.md, docs/overhand4/**
+(The sheet stays under 2 MB.)
 RED_TEST: the reader on round 3's render v the real spread prints `OH4_POSE RED <moment> <measure> ours <x> real <lo-hi>`.
 REGRESSION: tools/overhand_read.py (LEAN / feet only), tests/fight4_overhand_runs_test.gd untouched and still passing on main's take.
 VISUAL: the sheet, opened by you at full size, real beside ours at every moment.

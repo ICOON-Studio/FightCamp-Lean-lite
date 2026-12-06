@@ -10665,6 +10665,24 @@
       "note": "(in chat, S602) \"you need to add more leaning of the body , hoping while moving, hands slighting dropingduring fake and slips not still like robot\"",
       "answered_at": "2026-12-06T02:00:23Z",
       "seen_by_claude": true
+    },
+    {
+      "id": "Q-S294-411",
+      "asked": "2026-12-06T03:04:50.734220+00:00",
+      "session": "S294",
+      "text": "Overhand round 4, beside 3 real overhands. Is round 4b (row 6) the right shape?",
+      "options": [
+        "4b is right",
+        "4 is right",
+        "Still wrong"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-411_0_overhand4_poses.jpg"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }

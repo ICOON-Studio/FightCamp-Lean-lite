@@ -71,16 +71,6 @@
    "title": "Why every upgrade ends fights early: the bot's stamina reserve, the bar re-set, Engine re-sized",
    "brief": "ops/research/TASK_PROGRESS6.md"
   },
-  "OVERHAND4": {
-   "id": "OVERHAND4",
-   "status": "running",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c4, wt/overhand4) - RESTARTED after the 03:10 crash",
-   "started": "2026-12-06T04:02",
-   "eta": "3-5 h",
-   "title": "Overhand round 4: every pose matched to a real film frame (your 'Still wrong'); poses only",
-   "brief": "ops/research/TASK_OVERHAND4.md"
-  },
   "SYNERGY2A": {
    "id": "SYNERGY2A",
    "status": "running",
