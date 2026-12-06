@@ -1,0 +1,47 @@
+{
+ "arm": "carryAfj",
+ "opt": {
+  "turnMode": "carry",
+  "angle": 1
+ },
+ "bouts": 288,
+ "seed": 2,
+ "secs": 321,
+ "styles": {
+  "press": 31.3,
+  "out": 52.1,
+  "counter": 55.2
+ },
+ "early": 27.4,
+ "bands": [
+  53.5,
+  41.2,
+  6.3,
+  0.1
+ ],
+ "stepTurn": 53.6,
+ "ropes": 0,
+ "cards": 3.3,
+ "turnUsed": 7,
+ "thrownAR": [
+  10.7,
+  10.8
+ ],
+ "landedAR": [
+  5.1,
+  5.2
+ ],
+ "kdsAR": [
+  0.1,
+  0.1
+ ],
+ "nums": "john",
+ "fixes": {
+  "lunge": 0,
+  "reserve": 6,
+  "def": 0,
+  "backSur": 0.4,
+  "missSlots": 0,
+  "spotTax": 0
+ }
+}

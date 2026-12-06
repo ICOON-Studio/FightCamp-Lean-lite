@@ -50,14 +50,17 @@ export function applyStep(G, k, kind, len, face) { const fit = stepFit(G, k, kin
 export const cornered = (G, k) => roped(G, k) && stepFit(G, k, 'sideL', 1e9) < CELL && stepFit(G, k, 'sideR', 1e9) < CELL;
 // a step's own length (the rules file holds the numbers; these are the sizes the geometry is built on)
 export const LEN_OF = { in: 60, back: 60, sideL: 40, sideR: 40, circle: 60 };
+/* RING2D2: the step length a plan's walk uses. Line mode is fight4's tile world (arm 0 parity): a step card there is
+   ONE TILE, exactly fight4's step, whatever the ring's real step lengths are (RT.stepIn etc. via syncLens). */
+export const stepLenOf = (G, kind) => (G && G.line ? TILE : LEN_OF[kind] || 0);
 // walk a plan's movement list beat by beat on a MINI state (never the real G): where he stands at each punch.
 // step() returns '' when the move was made, else the one reason it is illegal (an in at Close, an undo, a circle off the ropes).
-export function makeWalker(G, k, turnFrac = 0) { const mini = { x: [0, 0, PX(G, 0), PY(G, 0), PX(G, 1), PY(G, 1), PF(G, 0), PF(G, 1)], turned: 0 };
+export function makeWalker(G, k, turnFrac = 0, lenOf = null) { const mini = { x: [0, 0, PX(G, 0), PY(G, 0), PX(G, 1), PY(G, 1), PF(G, 0), PF(G, 1)], turned: 0 };
   let last = '', rode = false; const beats = [];
   const beat = () => { const d = distCM(mini); beats.push({ x: PX(mini, k), y: PY(mini, k), d, tile: tileOf(d), ang: angleOf(mini, k) }); };
   const step = (kind, wantRide) => {
     if (kind === 'circle' && (last || beats.length)) return 'circle out only first, off the ropes';
-    let len = LEN_OF[kind] || 0; const ride = !!wantRide && !rode;
+    let len = (lenOf && lenOf(kind)) || stepLenOf(G, kind); const ride = !!wantRide && !rode;
     if (ride) { len = Math.max(CELL, Math.round(len * (1 - turnFrac))); rode = true; }   /* the turn costs him part of the step that carries it */
     const fit = stepFit(mini, k, kind, len);
     if (kind === 'in' && fit <= 0) return 'already at Close';

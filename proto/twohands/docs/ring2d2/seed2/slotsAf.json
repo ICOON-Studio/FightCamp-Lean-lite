@@ -1,0 +1,47 @@
+{
+ "arm": "slotsAf",
+ "opt": {
+  "turnMode": "slots",
+  "angle": 1
+ },
+ "bouts": 288,
+ "seed": 2,
+ "secs": 91,
+ "styles": {
+  "press": 52.1,
+  "out": 56.3,
+  "counter": 53.1
+ },
+ "early": 28.8,
+ "bands": [
+  45.7,
+  40.8,
+  12.5,
+  2.1
+ ],
+ "stepTurn": 55.9,
+ "ropes": 0.6,
+ "cards": 3,
+ "turnUsed": 6.4,
+ "thrownAR": [
+  10.8,
+  10.7
+ ],
+ "landedAR": [
+  4.9,
+  4.7
+ ],
+ "kdsAR": [
+  0.1,
+  0.1
+ ],
+ "nums": "r2d1",
+ "fixes": {
+  "lunge": 0,
+  "reserve": 6,
+  "def": 0,
+  "backSur": 0.4,
+  "missSlots": 0,
+  "spotTax": 0
+ }
+}

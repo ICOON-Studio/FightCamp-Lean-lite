@@ -1,0 +1,81 @@
+{
+ "arm": "carryAf",
+ "opt": {
+  "turnMode": "carry",
+  "angle": 1
+ },
+ "bouts": 288,
+ "seed": 1,
+ "secs": 98,
+ "styles": {
+  "press": 33.3,
+  "out": 62.5,
+  "counter": 59.4
+ },
+ "early": 29.2,
+ "bands": [
+  39.8,
+  46.5,
+  12.7,
+  2
+ ],
+ "stepTurn": 48.5,
+ "ropes": 0.6,
+ "cards": 3,
+ "turnUsed": 5.9,
+ "thrownAR": [
+  11,
+  11.1
+ ],
+ "landedAR": [
+  5.2,
+  5.2
+ ],
+ "kdsAR": [
+  0.1,
+  0.1
+ ],
+ "premium": 98.1,
+ "grid": [
+  {
+   "cfg": "in jab+cross / block head",
+   "share": 6.9
+  },
+  {
+   "cfg": "in jab / none",
+   "share": 0
+  },
+  {
+   "cfg": "none jab / block head",
+   "share": 0
+  },
+  {
+   "cfg": "none jab+cross / slip",
+   "share": 12.5
+  },
+  {
+   "cfg": "in bjab+cross / block body",
+   "share": 5.6
+  },
+  {
+   "cfg": "none cross / trade cross",
+   "share": 12.5
+  },
+  {
+   "cfg": "in hook+cross / roll",
+   "share": 9.7
+  },
+  {
+   "cfg": "none jab / back",
+   "share": 0
+  }
+ ],
+ "nums": "r2d1",
+ "fixes": {
+  "lunge": 0,
+  "reserve": 6,
+  "def": 0,
+  "backSur": 0.4,
+  "missSlots": 0
+ }
+}
