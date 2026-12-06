@@ -3,19 +3,18 @@
  "updated": "2026-12-06",
  "author": "claude S294",
  "now": {
-  "id": "S602",
+  "id": "S604",
   "owner": "claude",
   "updated": "2026-12-06",
-  "summary": "S603: the overhand lifted from real HD film (Cartwheel, his pick) IS IN THE GAME (page; .exe at the next export); versions on every page + the .exe badge; title = Puncher's Chance (career shelved); the ? strip to play (fight4_q.html); the cup live (8799), round 2 -> LOCK2; GROUNDFIX6, RING2D2, LIVEGUARD5 merged; six agents running (READSTRIP2, LOCK2, RINGCLICK1, SYNERGY2B, LIVEGUARD6, GROUNDFIX7).",
-  "last_working_commit": "d072877e1",
+  "summary": "S604: merged READSTRIP2 (failed: the strip pays ~5 in 100), PROGRESS7 (the 72% fixed plan), RINGCLICK1 (playable click page), SYNERGY2B (failed: effects too small) -> LEVERS_SCOPE (METHOD). Women's overhand from the HD lift in the game. Feint from the first click (web; the .exe had it). Cut punches say why (tile + verdict, both homes); WON IT FOR YOU/HIM. The ? page as a classic board (his 4 over your 4). RUNSCOPE + RUNDESIGN3 running (his Q-416/417). Q-422 Cartwheel plan, Q-423 fix the core first.",
+  "last_working_commit": "804d71078",
   "verified_playable": "Builds/FightCamp.exe 6 Dec 05:44 (RESOLVE4B in): fight4_roundcount / verdict_card / resolve / resolve_fit / resolve_why / screen / rules_match / file_limits PASS on main 8cc5456f4. Web fight page v0.602.2.",
   "incomplete_blocked": "Running: LIVEGUARD5 / SYNERGY2A / PROGRESS7 (PC tabs c8 c6 c7), GROUNDFIX6 (Ziva), RING2D2 / DEFENCE7 (Arena, daily limit until 00:17). Waiting on him: Q-414 overhand route.",
-  "next_action": "Collect READSTRIP2 / LOCK2 / RINGCLICK1 (then the ? strip in it) / SYNERGY2B / LIVEGUARD6 / GROUNDFIX7 / PROGRESS7 as they land. His asks: an animation test platform on FREE PLAY; the Free & Local video's repos (FREELOCAL1); per-mechanism designs + the roguelike run after John SQ382. Overhand: women's runs + one-glove cover. No .exe export until he asks.",
+  "next_action": "Collect LOCK2 (closes FAILED on the fixed plan; merge its passing lead switches by diff), LIVEGUARD6 (round 4 install, his Q-421), RUNDESIGN3 (nine pages -> critics), GROUNDFIX7 (Ziva), DEFENCE7 (Arena). On Q-423 yes: brief LOCK3 (the zone answer: measure, then BLOCKFADE / ZONESWITCH / SHOWNOT). John SQ383 FREELOCAL1 (video tools licences).",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
-   "Q-S294-414 overhand: Cartwheel / Unreal / park",
-   "chat: duel cards above the heads?",
-   "chat: timing note - ground, standing or both?"
+   "Q-S294-422 Cartwheel after the trial",
+   "Q-S294-423 fix the fight core first"
   ],
   "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
   "method_hudfx": "S596: HUD + effects scope (HUDFX_SCOPE_S596.md) - no new visual layer in fight4 until HUDFX1 mock-ups are picked",
@@ -28,7 +27,8 @@
   "method_rtview": "PARKED BY THE OWNER (S600, 5 Dec, asked \"Should I run the 3-day test inside the game, or park the real-time fight?\": \"Park it\"): THE REAL-TIME FIGHT (THE MIX) IS PARKED. The card fight is the game's fight; the approved order stands (lock the boxing fight -> fighter scale-up -> 2-hour .exe -> strangers). No worker, probe, critic or page round on proto/twohands/rt* or rt.html until he reopens it. If he does: the method is ops/research/RTVIEW_SCOPE_S600.md way A (ready-made clips played whole in the .exe, one distance), never the card-fight pictures; the rules state is v0.600.4 numbers + ops/research/RTMIX6_SCOPE_S600.md. rt.html (v0.600.5) and rt_old.html stay up as they are.",
   "method_synergy": "HIS ASK (S600, 5 Dec): \"we need some more synergies like shorten the cooldown of next card , bring back a card from discard pile,draw a card from the draw pile, next shot guarantee crit ... you can propose you ideas here to approve for investing in them or no , and you can also ask other agents to do the same without restrictions, they should be able to link mechanics,alter,remove,add etc\". Brief ops/research/TASK_SYNERGY1.md (self-contained). Sent to Kalli + John (seat queue SQ367 / SQ368) and an Opus console designer who reads the code (SYNERGY1D -> docs/SYNERGY1_OPUS.md). Claude's own list was given in chat. NOTHING is built or probed before he approves which ideas to invest in; then each goes probe first (greybox, grid search for the best fixed plan), two critics at 7 on depth, both homes. S600 12:30 on the page label \"your ask: shorter cooldown\": \"i dont htink i said that for the card game , maybe it was meant for other version\" - label removed; the Jab Clock (cooldowns ON) is NOT his ask, build it only if he picks it.",
   "method_anim_level": "S600 12:30, on the four gaps to his reference video (guard never still, the hit man moves before contact, whole-body punches, low close camera): \"fix all those to match their level you have footage to compare and reference now\"; on the twisted hit pictures: \"try to find real footqage from youtube,pinterest or whaver source (check research too for footage) and compare your animations with the videos\". PROGRAM: LIVEGUARD1 -> REFHIT1 (real film beside ours) -> MOVEPUNCH -> 3 camera mock-ups for his eye -> KO crumple. Poses / contact sheets to his eye before anything is installed.",
-  "method_ringclick": "RINGCLICK (S601): THE CLICK FLOW IS FIGHT4'S LEAD-AND-ANSWER ON A REAL RING, NOT THE S578 GRID (that one failed on commitment). THE RULES ARE PROBED FIRST (RING2D1), THE MOVEMENT IS FILMED FIRST (RINGMOVE1); NOTHING REPLACES FIGHT4 BEFORE HE HAS PLAYED THE PAGE. Scope: ops/research/RINGCLICK_SCOPE_S601.md."
+  "method_ringclick": "RINGCLICK (S601): THE CLICK FLOW IS FIGHT4'S LEAD-AND-ANSWER ON A REAL RING, NOT THE S578 GRID (that one failed on commitment). THE RULES ARE PROBED FIRST (RING2D1), THE MOVEMENT IS FILMED FIRST (RINGMOVE1); NOTHING REPLACES FIGHT4 BEFORE HE HAS PLAYED THE PAGE. Scope: ops/research/RINGCLICK_SCOPE_S601.md.",
+  "method_levers": "## METHOD (S604, the card fight's core; LEVERS_SCOPE_S604.md): ONE ANSWER DOMINATES AND EVERY CHOICE IS TOO SMALL - PROGRESS7 / LOCK2 / SYNERGY2B / READSTRIP2 agree: one fixed plan (body-first lead + block the shown zone) wins 72%, and no read, effect, card or upgrade moves a bout by 5. No new READSTRIP / SYNERGY / PROGRESS / LOCK patch round until the scope's phases are built: LOCK3 (the zone answer), LEVERS1 (bigger exchanges), then re-run what waited. Board Q-423."
  },
  "next": "S602: see NEXT_SESSION_PROMPT.md - collect RINGMOVE1's film for his eye, the two Arena pull requests, Ziva and Dola; then the click-flow mock-up.",
  "assessment": {
@@ -5928,53 +5928,47 @@
     "run": "DEFENCE7"
    },
    {
-    "title": "The two passing upgrades (Engine +3, Sharp hands) under a real fixed-plan grid search",
-    "who": "resumed by Claude S603 (runner stage=auto in wt/progress7; its worker's runner died 11:01 on low memory)",
-    "started": "2026-12-06T08:44",
-    "run": "PROGRESS7"
-   },
-   {
     "title": "Ground: a head / face lever, the last 94 positions, then the moves' own keys",
     "who": "Ziva (Godot editor hidden, wt/ZIVA_LEAN, branch ziva/groundfix7, NEW chat at 127.0.0.1:7012)",
     "started": "2026-12-06T12:10",
     "run": "GROUNDFIX7"
    },
    {
-    "title": "The ? strip's balance probe (his 'did the ?-?-?-? format pass balance')",
-    "who": "Opus 5.5 console worker (PC, tab c2 of S603, wt/readstrip2)",
-    "started": "2026-12-06T12:45",
-    "run": "READSTRIP2"
-   },
-   {
-    "title": "Lock the fight, round 2: the lead, crit stack, tired defence, judges, the roll log",
-    "who": "Opus 5.5 console worker (PC, tab c3 of S603, wt/lock2)",
-    "started": "2026-12-06T13:20",
-    "run": "LOCK2"
-   },
-   {
-    "title": "A real answer for Picked Apart, Dead Arm, Cut Off the Ring (his 'start synergy2b now')",
-    "who": "Opus 5.5 console worker (PC, tab c5 of S603, wt/synergy2b)",
-    "started": "2026-12-06T14:33",
-    "run": "SYNERGY2B"
-   },
-   {
-    "title": "The click-the-men fight page on the ring rules that passed",
-    "who": "Opus 5.5 console worker (PC, tab c4 of S603, wt/ringclick1)",
-    "started": "2026-12-06T13:50",
-    "run": "RINGCLICK1"
-   },
-   {
     "title": "Waiting men round 4 (hop, side steps, feint in/out) + install in both homes",
     "who": "Opus 5.5 console worker (PC, tab c6 of S603, wt/walk2b)",
     "started": "2026-12-06T14:58",
     "run": "LIVEGUARD6"
+   },
+   {
+    "title": "Fresh critic A (code-checked) of the run design",
+    "who": "Opus 5.5 console worker (PC, tab c2 of S604, wt/runcrit1a)",
+    "started": "2026-12-06T20:05",
+    "run": "RUNCRIT1A"
+   },
+   {
+    "title": "Fresh critic B (player's eye) of the run design",
+    "who": "Opus 5.5 console worker (PC, tab c3 of S604, wt/runcrit1b)",
+    "started": "2026-12-06T20:10",
+    "run": "RUNCRIT1B"
    }
   ],
   "next": [
    {
-    "id": "CLICKMOCK1",
-    "who": "Claude",
-    "title": "A drawn mock-up of the click-the-men fight screen (strip, ring map, three cameras)",
+    "id": "LOCK3",
+    "who": "console worker",
+    "title": "The zone answer: why blocking where his first punch goes wins 72%, then three fixes",
+    "after": "a free PC seat (brief ready)"
+   },
+   {
+    "id": "LEVERS1",
+    "who": "console worker",
+    "title": "Bigger levers: fewer, bigger exchanges or effects that bite 3x",
+    "after": "LOCK3"
+   },
+   {
+    "id": "PRACTICE1",
+    "who": "console worker",
+    "title": "The practice room: direct control + animation tools (his 'Yes, brief it')",
     "after": "a free PC seat"
    },
    {
@@ -5996,18 +5990,6 @@
     "title": "Beat screen, the rest: live round count in the score boxes, damage chips on the ring in the .exe, his answers as counts; then a fresh critic"
    },
    {
-    "id": "PROGRESS6",
-    "who": "console worker",
-    "after": "a free PC seat",
-    "title": "Progression round 6: why every upgrade now ends fights early (the bot keeping stamina back?), then re-size the stamina upgrade"
-   },
-   {
-    "id": "SYNERGY1",
-    "who": "console worker",
-    "after": "a free PC seat",
-    "title": "Card synergies, the first set (The Opening, Make Him Pay, The Jab Clock): probe, then both homes - your \"Yes, build the first set\""
-   },
-   {
     "id": "OVERHAND4",
     "who": "console worker",
     "after": "the fight-screen seat",
@@ -6024,12 +6006,6 @@
     "who": "console worker",
     "title": "Every landed punch re-rendered: the man hit at real-film size, on the new guard loops (about 7 hours)",
     "after": "LIVEGUARD2 (he asked for more movement first)"
-   },
-   {
-    "id": "LOCK1",
-    "who": "Claude + the cup",
-    "title": "Step 1 of your plan: lock the boxing fight - the cup names the weakest point, fix, replay; stop at 7.5-8 or after 3 rounds",
-    "after": ""
    },
    {
     "id": "SCALEUP1",
@@ -7080,6 +7056,22 @@
     {
      "text": "RING2D2 + LIVEGUARD5 merged",
      "who": "claude"
+    },
+    {
+     "text": "Feint from first click",
+     "who": "claude"
+    },
+    {
+     "text": "Cut punches say why",
+     "who": "claude"
+    },
+    {
+     "text": "? page as a board (4 v 4)",
+     "who": "claude"
+    },
+    {
+     "text": "SYNERGY2B: effects too small",
+     "who": "claude"
     }
    ],
    "now": [
@@ -7102,6 +7094,14 @@
     {
      "text": "LOCK2 / SYNERGY2B / READSTRIP2",
      "who": "agent"
+    },
+    {
+     "text": "LEVERS scope (Q-423)",
+     "who": "claude"
+    },
+    {
+     "text": "RUNDESIGN3: nine pages",
+     "who": "claude"
     }
    ],
    "next": [
@@ -7187,6 +7187,10 @@
     },
     {
      "text": "Click page + ? strip together",
+     "who": "claude"
+    },
+    {
+     "text": "LOCK3: the zone answer",
      "who": "claude"
     }
    ],

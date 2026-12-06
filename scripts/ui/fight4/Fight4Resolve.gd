@@ -225,7 +225,9 @@ func _dec_tile(N: Dictionary) -> Dictionary:
 	for x in RW.beats_with(N, acc).slice(0, int(dec.i)):
 		if x.b.kind == "punch" and int(x.b.k) == int(b.k) and str(x.b.id) == str(b.id):
 			nth += 1
-	return {"side": "me" if W.me(N, int(b.k)) else "he", "name": str(W.card(N, b.id).get("n", b.id)), "nth": nth}
+	var w: int = int(dec.get("w", -1))   # S604 (owner: "what decided means ?"): the tag says who it won the exchange for
+	var label: String = "BIGGEST PUNCH" if w < 0 else ("WON IT FOR YOU" if W.me(N, w) else "WON IT FOR " + str(N.names[w]).to_upper())
+	return {"side": "me" if W.me(N, int(b.k)) else "he", "name": str(W.card(N, b.id).get("n", b.id)), "nth": nth, "label": label}
 
 
 func _who(N: Dictionary, k: int) -> String:

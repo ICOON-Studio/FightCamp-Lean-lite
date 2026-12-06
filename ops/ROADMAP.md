@@ -8,9 +8,9 @@ Updated 2026-12-06 by claude S294.
 
 ## Now
 
-**S602 — ?** *(claude)*
+**S604 — ?** *(claude)*
 
-S603: the overhand lifted from real HD film (Cartwheel, his pick) IS IN THE GAME (page; .exe at the next export); versions on every page + the .exe badge; title = Puncher's Chance (career shelved); the ? strip to play (fight4_q.html); the cup live (8799), round 2 -> LOCK2; GROUNDFIX6, RING2D2, LIVEGUARD5 merged; six agents running (READSTRIP2, LOCK2, RINGCLICK1, SYNERGY2B, LIVEGUARD6, GROUNDFIX7).
+S604: merged READSTRIP2 (failed: the strip pays ~5 in 100), PROGRESS7 (the 72% fixed plan), RINGCLICK1 (playable click page), SYNERGY2B (failed: effects too small) -> LEVERS_SCOPE (METHOD). Women's overhand from the HD lift in the game. Feint from the first click (web; the .exe had it). Cut punches say why (tile + verdict, both homes); WON IT FOR YOU/HIM. The ? page as a classic board (his 4 over your 4). RUNSCOPE + RUNDESIGN3 running (his Q-416/417). Q-422 Cartwheel plan, Q-423 fix the core first.
 
 ## Next
 

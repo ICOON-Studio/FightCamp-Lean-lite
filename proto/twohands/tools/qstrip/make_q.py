@@ -47,5 +47,31 @@ new MutationObserver(() => { if (!QS.on || !QS.masked || !G || !G.cur || G.cur.k
 // ---- your answer to what he shows ----''')
 sub("</script></body></html>", "</script><div style=\"position:fixed;left:8px;top:6px;z-index:9999;font:12px system-ui;color:#ffd34d;background:#000a;padding:3px 8px;border-radius:4px\">? STRIP TEST (S603) - key: <a style=\"color:#9cf\" href=\"?key=exact\">exact</a> | <a style=\"color:#9cf\" href=\"?key=opener\">opener</a> | <a style=\"color:#9cf\" href=\"?key=habit\">habit</a> | <a style=\"color:#9cf\" href=\"fight4.html\">today's fight</a></div></body></html>")
 sub("<!doctype html><html><head>", "<!doctype html><html><head><!-- QSTRIP1 (S603) TEST COPY of fight4.html, made by tools/qstrip/make_q.py - never edit by hand, never the live game. -->")
+
+# QBOARD1 (S604, owner on this page: "i want a classic deck board 4 slots for player 4 slots for opponent and show the ? in his strip"):
+# a board in the left panel - his four slots on top (the ? strip on his turn, his hidden answer on yours), your four below (your
+# combination on your turn; on his, where your one answer meets each of his punches). The strip under the ring keeps its moves
+# and THROW; only its row of slots moves up onto the board.
+sub("</script><div style=\"position:fixed;left:8px;top:6px", r"""
+// ---- QBOARD1 (S604): the classic board - his 4 slots over your 4 ----
+{ const css = document.createElement('style'); css.textContent = `#qboard{position:absolute;left:30px;top:318px;width:540px;z-index:6}
+#qboard .qlab{font:italic 700 17px/24px system-ui;letter-spacing:2px;color:#ff8a92;height:24px;white-space:nowrap;text-shadow:0 2px 3px #000}#qboard .qlab.me{color:#8fbaff;margin-top:10px}
+#qboard .qlab small{font-weight:400;font-style:normal;letter-spacing:0;color:#ffffffd0;margin-left:8px;font-size:14px}
+#qboard .qrow{display:flex;gap:8px;padding:8px;background:#0b1020c0;border:1px solid #ffffff22}#qboard .qrow.he{border-color:#ff8a9255}#qboard .qrow.me{border-color:#8fbaff55}
+#qboard .pc{flex:0 0 120px;max-width:120px;height:160px}#qboard .pc.slot{border:2px dashed #ffffff30;background:#0b102080;color:#ffffff50;display:flex;align-items:center;justify-content:center;font:700 26px system-ui}
+#qboard .pc.ans{border:2px dashed #8fbaff90;background:#0b1530d0;color:#cfe0ff;display:flex;align-items:center;justify-content:center;text-align:center;font:700 15px/19px system-ui;padding:6px}
+#qboard .pc.back .why{font-size:13px}#coming .slots{display:none}`; document.head.appendChild(css); }
+const QB = document.createElement('div'); QB.id = 'qboard'; $('stage').appendChild(QB);
+const qbPad = (cells) => { const c = cells.slice(0, 5); while (c.length < 4) c.push(emptySlot(c.length + 1)); return c.join(''); };
+function qbDraw() { if (!G || !G.f) return; const sl = document.querySelector('#coming .slots'); if (!sl || !sl.children.length) return;
+  const cells = [...sl.children].map((e) => e.outerHTML), his = !!(G.cur && G.cur.k === HE && G.phase !== 'lead'), HN = G.f[HE].n.toUpperCase();
+  let top, bot, tl, bl;
+  if (his) { const it = QS.items || []; top = qbPad(cells); const lv = QS.lv || []; bot = qbPad(it.map((x, j) => (lv[j] && lv[j].level < 1 && !(x.i != null && x.i < G.cur.i) ? '<div class="pc ans">?</div>' : x.id ? '<div class="pc ans">your answer<br>meets it</div>' : emptySlot(0).replace('<span>0</span>', ''))));
+    tl = `${HN} &middot; HIS TURN<small>? = not read yet &middot; it opens as you see him do it</small>`; bl = `YOU &middot; YOUR ANSWER<small>pick ONE card below: it meets each punch</small>`; }
+  else { top = qbPad(['<div class="pc back" data-tip="His answer to your combination: one card, hidden until it meets your first punch."><div class="art fd"><b>?</b></div><h3>?</h3><div class="why">his answer</div></div>']);
+    bot = qbPad(cells); tl = `${HN} &middot; HIS ANSWER<small>one card, hidden</small>`; bl = `YOU &middot; YOUR TURN<small>pick up to 4 &middot; click order is throw order</small>`; }
+  QB.innerHTML = `<div class="qlab">${tl}</div><div class="qrow he">${top}</div><div class="qlab me">${bl}</div><div class="qrow me">${bot}</div>`; }
+new MutationObserver(qbDraw).observe($('coming'), { childList: true, subtree: true });
+</script><div style=\"position:fixed;left:8px;top:6px""")
 (TW / "fight4_q.html").write_text(src, encoding="utf-8")
 print("QSTRIP made fight4_q.html")

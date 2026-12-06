@@ -136,7 +136,7 @@ export function resolver(root, o) {
     mark() { const d = dec; if (!d || !N) return; const nm = String((N.CARDS[d.b.id] || {}).n || d.b.id).toLowerCase(), row = d.b.k === o.me ? 'me' : 'he';
       const nth = beatsWith(N, acc).slice(0, d.i).filter(({ b }) => b.kind === 'punch' && b.k === d.b.k && b.id === d.b.id).length;
       const T0 = [...root.querySelectorAll(`#beats .bt.${row}`)].filter((t) => (t.querySelector('h4') || t).textContent.toLowerCase().includes(nm)); const t = T0[nth - 1] || T0[T0.length - 1];
-      if (t && !t.querySelector('.dec')) { t.classList.add('decd'); const m = document.createElement('span'); m.className = 'dec'; m.textContent = 'DECIDED IT'; t.appendChild(m); } },
+      if (t && !t.querySelector('.dec')) { t.classList.add('decd'); const m = document.createElement('span'); m.className = 'dec'; m.textContent = d.w < 0 ? 'BIGGEST PUNCH' : d.w === o.me ? 'WON IT FOR YOU' : `WON IT FOR ${String(N.names[d.w]).toUpperCase()}`;   /* S604 (owner: 'what decided means ?'): say who it won the exchange for */ t.appendChild(m); } },
     /* one beat on screen, in the duel lane */
     async play(b) { if (!on || !b) return;
       if (skip) { clear(); say(b); return; }

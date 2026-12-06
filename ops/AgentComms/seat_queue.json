@@ -5576,9 +5576,14 @@
    "seat": "john",
    "brief": "research/TASK_FREELOCAL1_JOHN.md",
    "stem": "FREELOCAL1_JOHN_JOHN",
-   "status": "queued",
+   "status": "answered",
    "queued_at": "2026-12-06 19:00",
-   "tries": 0
+   "tries": 0,
+   "sent_at": "2026-12-06 19:10",
+   "sent_ms": 1796577020072,
+   "answered_at": "2026-12-06 19:40",
+   "answer": "research/FREELOCAL1_JOHN_JOHN.md",
+   "chars": 11705
   }
  ]
 }

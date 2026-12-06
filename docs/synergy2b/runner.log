@@ -1,0 +1,35 @@
+2026-12-06T14:47:58+02:00 start [answer:C@fxCoGap=2,coSide=25:1 answer:C@fxCoGap=2,coSide=25:2 answer:P@pkIn=25:1 answer:P@pkIn=25:2 answer:D@fxDaN=4,daLead=20,daCrit=10,daClinch=20:1 answer:D@fxDaN=4,daLead=20,daCrit=10,daClinch=20:2]
+2026-12-06T15:01:29+02:00 answer:C@fxCoGap=2,coSide=25:1 rc 0 800s written
+2026-12-06T15:15:11+02:00 answer:C@fxCoGap=2,coSide=25:2 rc 0 1622s written
+2026-12-06T15:15:52+02:00 answer:P@pkIn=25:1 rc 0 851s written
+2026-12-06T15:27:10+02:00 answer:D@fxDaN=4,daLead=20,daCrit=10,daClinch=20:1 rc 0 666s written
+2026-12-06T15:27:21+02:00 RED, waiting: answer:D@fxDaN=4,daLead=20,daCrit=10,daClinch=20:2
+2026-12-06T15:40:11+02:00 answer:P@pkIn=25:2 rc 0 1488s written
+2026-12-06T15:45:40+02:00 answer:D@fxDaN=4,daLead=20,daCrit=10,daClinch=20:2 rc 0 1027s written
+2026-12-06T15:45:40+02:00 SYNERGY2B QUEUE DONE [answer:C@fxCoGap=2,coSide=25:1 answer:C@fxCoGap=2,coSide=25:2 answer:P@pkIn=25:1 answer:P@pkIn=25:2 answer:D@fxDaN=4,daLead=20,daCrit=10,daClinch=20:1 answer:D@fxDaN=4,daLead=20,daCrit=10,daClinch=20:2]
+2026-12-06T15:52:11+02:00 start [answer:C@fxCoGap=2,coSide=55:1 answer:C@fxCoGap=2,coSide=55:2 answer:P@pkIn=55:1 answer:P@pkIn=55:2 answer:D@fxDaN=4,daLead=30,daCrit=30,daClinch=20:1 answer:D@fxDaN=4,daLead=30,daCrit=30,daClinch=20:2]
+2026-12-06T16:06:07+02:00 answer:C@fxCoGap=2,coSide=55:1 rc 0 825s written
+2026-12-06T16:16:57+02:00 answer:C@fxCoGap=2,coSide=55:2 rc 0 1476s written
+2026-12-06T16:17:06+02:00 answer:P@pkIn=55:1 rc 0 647s written
+2026-12-06T16:26:29+02:00 answer:D@fxDaN=4,daLead=30,daCrit=30,daClinch=20:1 rc 0 552s written
+2026-12-06T16:44:23+02:00 answer:P@pkIn=55:2 rc 0 1634s written
+2026-12-06T16:46:31+02:00 answer:D@fxDaN=4,daLead=30,daCrit=30,daClinch=20:2 rc 0 1190s written
+2026-12-06T16:46:31+02:00 SYNERGY2B QUEUE DONE [answer:C@fxCoGap=2,coSide=55:1 answer:C@fxCoGap=2,coSide=55:2 answer:P@pkIn=55:1 answer:P@pkIn=55:2 answer:D@fxDaN=4,daLead=30,daCrit=30,daClinch=20:1 answer:D@fxDaN=4,daLead=30,daCrit=30,daClinch=20:2]
+2026-12-06T16:52:16+02:00 start [answer:C@fxCoGap=2,coSide=55,coTurn=1:1 answer:C@fxCoGap=2,coSide=55,coTurn=1:2 answer:P@pkIn=55,pkTurn=1:1 answer:P@pkIn=55,pkTurn=1:2 answer:C@fxCoGap=2,coSide=55,coTurn=1,coCrit=15:1 answer:C@fxCoGap=2,coSide=55,coTurn=1,coCrit=15:2 answer:D@fxDaN=4,daLead=30,daCrit=30,daClinch=20:1 answer:D@fxDaN=4,daLead=30,daCrit=30,daClinch=20:2]
+2026-12-06T17:10:57+02:00 answer:C@fxCoGap=2,coSide=55,coTurn=1:1 rc 0 1110s written
+2026-12-06T17:25:00+02:00 answer:C@fxCoGap=2,coSide=55,coTurn=1:2 rc 0 1953s written
+2026-12-06T17:28:22+02:00 answer:P@pkIn=55,pkTurn=1:1 rc 0 1034s written
+2026-12-06T17:46:24+02:00 answer:C@fxCoGap=2,coSide=55,coTurn=1,coCrit=15:1 rc 0 1070s written
+2026-12-06T17:56:57+02:00 answer:P@pkIn=55,pkTurn=1:2 rc 0 1905s written
+2026-12-06T18:10:28+02:00 answer:D@fxDaN=4,daLead=30,daCrit=30,daClinch=20:1 rc 0 800s written
+2026-12-06T18:17:55+02:00 answer:C@fxCoGap=2,coSide=55,coTurn=1,coCrit=15:2 rc 0 1880s written
+2026-12-06T18:28:47+02:00 answer:D@fxDaN=4,daLead=30,daCrit=30,daClinch=20:2 rc 0 1087s written
+2026-12-06T18:28:47+02:00 SYNERGY2B QUEUE DONE [answer:C@fxCoGap=2,coSide=55,coTurn=1:1 answer:C@fxCoGap=2,coSide=55,coTurn=1:2 answer:P@pkIn=55,pkTurn=1:1 answer:P@pkIn=55,pkTurn=1:2 answer:C@fxCoGap=2,coSide=55,coTurn=1,coCrit=15:1 answer:C@fxCoGap=2,coSide=55,coTurn=1,coCrit=15:2 answer:D@fxDaN=4,daLead=30,daCrit=30,daClinch=20:1 answer:D@fxDaN=4,daLead=30,daCrit=30,daClinch=20:2]
+2026-12-06T18:33:28+02:00 start [answer:C@fxCoGap=2,fxDur=10,coSide=55:1 answer:C@fxCoGap=2,fxDur=10,coSide=55:2 answer:P@fxDur=10,pkIn=55:1 answer:P@fxDur=10,pkIn=55:2 answer:D@fxDaN=4,fxDur=10,daLead=30,daCrit=30,daClinch=20:1 answer:D@fxDaN=4,fxDur=10,daLead=30,daCrit=30,daClinch=20:2]
+2026-12-06T18:48:44+02:00 answer:C@fxCoGap=2,fxDur=10,coSide=55:1 rc 0 905s written
+2026-12-06T18:58:16+02:00 answer:C@fxCoGap=2,fxDur=10,coSide=55:2 rc 0 1477s written
+2026-12-06T19:00:10+02:00 answer:P@fxDur=10,pkIn=55:1 rc 0 675s written
+2026-12-06T19:13:07+02:00 answer:D@fxDaN=4,fxDur=10,daLead=30,daCrit=30,daClinch=20:1 rc 0 766s written
+2026-12-06T19:21:03+02:00 answer:P@fxDur=10,pkIn=55:2 rc 0 1356s written
+2026-12-06T19:30:26+02:00 answer:D@fxDaN=4,fxDur=10,daLead=30,daCrit=30,daClinch=20:2 rc 0 1028s written
+2026-12-06T19:30:26+02:00 SYNERGY2B QUEUE DONE [answer:C@fxCoGap=2,fxDur=10,coSide=55:1 answer:C@fxCoGap=2,fxDur=10,coSide=55:2 answer:P@fxDur=10,pkIn=55:1 answer:P@fxDur=10,pkIn=55:2 answer:D@fxDaN=4,fxDur=10,daLead=30,daCrit=30,daClinch=20:1 answer:D@fxDaN=4,fxDur=10,daLead=30,daCrit=30,daClinch=20:2]

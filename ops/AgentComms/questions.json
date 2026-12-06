@@ -10879,6 +10879,69 @@
       "attach": [
         "AgentComms/board_attach/CARTWHEEL_NOTE_S604.md"
       ],
+      "answer": "Basic, $16 a month",
+      "note": null,
+      "answered_at": "2026-12-06T17:21:18Z",
+      "seen_by_claude": false,
+      "comment_only": false
+    },
+    {
+      "id": "Q-S294-423",
+      "asked": "2026-12-06T17:45:44.388367+00:00",
+      "session": "S294",
+      "text": "One plan wins 72% and choices barely matter. Fix the fight's core before more strip, synergy, upgrade rounds?",
+      "options": [
+        "Yes, fix the core first",
+        "No, keep going"
+      ],
+      "attach": [
+        "AgentComms/board_attach/LEVERS_NOTE_S604.md"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-424",
+      "asked": "2026-12-06T17:49:19.797132+00:00",
+      "session": "S294",
+      "text": "The run design: how many of his cards go into each fight?",
+      "options": [
+        "8, picked before each bout",
+        "Every card he knows"
+      ],
+      "attach": [],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-425",
+      "asked": "2026-12-06T17:49:20.356000+00:00",
+      "session": "S294",
+      "text": "After he wins the title, does the run end there or go on defending?",
+      "options": [
+        "Ends at the title",
+        "Defend until 10 wins"
+      ],
+      "attach": [],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-426",
+      "asked": "2026-12-06T17:49:21.030881+00:00",
+      "session": "S294",
+      "text": "How many trait slots (corner traits) should one fighter get in a run?",
+      "options": [
+        "3, one a belt",
+        "Up to 4"
+      ],
+      "attach": [],
       "answer": null,
       "note": null,
       "answered_at": null,

@@ -91,7 +91,7 @@ static func _dec_tag(parent: Control, r: Rect2) -> void:
 	var tw: float = r.size.x
 	var tag := Kit.slab(parent, Rect2(r.position.x, r.position.y - 4.0, tw, 26), Kit.GOLD)
 	tag.name = "DecidedTag"
-	_whole(Kit.put(tag, "DECIDED IT", 18, Kit.INK, Rect2(0, 0, tw, 26), HORIZONTAL_ALIGNMENT_CENTER, "bold"))
+	_whole(Kit.put(tag, str(dec.get("label", "DECIDED IT")), 18, Kit.INK, Rect2(0, 0, tw, 26), HORIZONTAL_ALIGNMENT_CENTER, "bold"))
 
 
 ## the beat's main cell: the man who did something (a punch, a feint, a step), else the first cell there is
