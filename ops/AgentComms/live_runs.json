@@ -59,7 +59,7 @@
    "worktree": "E:/FightCamp/Lean",
    "brief": "ops/research/TASK_DEFENCE6.md",
    "eta": "3-4 hours",
-   "note": "S601: the worker stopped itself at 17:57 for memory and waited to be told 'restart'; tab closed 5 Dec night. STATE in ops/research/defence6 (queueA 13 jobs left, queues B and C not run; a possible mislabel of habit rates in the habit rows to check). Resume: node-only, a candidate for Arena."
+   "note": "S602: the rest of queues A/B/C running on the PC (wt_tmp/defence6/chain2.sh, rows*.jsonl); Claude aggregates"
   },
   "SYNERGY1B": {
    "id": "SYNERGY1B",
@@ -70,7 +70,7 @@
    "eta": "1-3 h, then a PR on the mirror",
    "title": "The first synergy set (The Opening, Make Him Pay, The Jab Clock) as rule switches with tests and a probe",
    "brief": "ops/research/TASK_SYNERGY1B.md",
-   "note": "his word: 'assign big tasks to arena,dola for code to save your tokens'; read the CI log, it deletes tests"
+   "note": "S602: PR #483 relayed (snapshot, probe still running); switches-off = main on 228 fingerprints (checked on main)"
   },
   "RESOLVE4B": {
    "id": "RESOLVE4B",
@@ -103,6 +103,16 @@
    "eta": "3-5 h",
    "title": "Waiting men 'still robots' (Q-407): audit the whole body against real film, then one fix",
    "brief": "ops/research/TASK_LIVEGUARD3.md"
+  },
+  "PROGRESS6": {
+   "id": "PROGRESS6",
+   "status": "running",
+   "seat": "arena",
+   "agent": "Arena agent (cloud, chat 01a2488d-3786-7de1-b6d2-c0eeef254c76)",
+   "started": "2026-12-06T01:42",
+   "eta": "2-4 h",
+   "title": "Why every upgrade ends fights early: the bot's stamina reserve, the bar re-set, Engine re-sized",
+   "brief": "ops/research/TASK_PROGRESS6.md"
   }
  },
  "codex_budget": {

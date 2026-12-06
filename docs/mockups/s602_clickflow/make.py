@@ -154,3 +154,63 @@ def page(hand_open: bool) -> str:
 for tag, op in (("A_hand_hidden", False), ("B_hand_open", True)):
     (HERE / f"clickflow_{tag}.html").write_text(page(op), encoding="utf-8")
 print("written")
+
+
+# C (S602, his Q-409 "Hidden, icon opens" + "we need the strip"): HIS turn, the ? strip uncovered by what you have seen him do;
+# you answer by clicking your own man or a button. Hand hidden.
+CSS_C = """
+.his{position:absolute;left:300px;top:44px;display:flex;gap:14px}
+.hs{width:258px;height:204px;background:#171b24;border:2px solid #2f3542;border-radius:12px;position:relative;text-align:center;padding-top:26px}
+.hs .n{position:absolute;left:10px;top:8px;font-size:14px;font-weight:800;color:#9aa3b2}
+.hs .lv{position:absolute;right:10px;top:9px;display:flex;gap:3px}.hs .lv i{width:14px;height:6px;border-radius:2px;background:#2f3542}.hs .lv i.on{background:#e9ecf2}
+.hs .q{font-size:84px;font-weight:900;color:#3a4150;line-height:1;margin-top:18px}
+.hs .k{font-size:26px;font-weight:900;letter-spacing:.06em;margin-top:22px}
+.hs .ln{font-size:20px;font-weight:700;color:#9aa3b2;margin-top:6px}
+.hs .art{width:76px;height:76px;margin:0 auto;border-radius:8px;background:#0d0f14 center/cover}
+.hs .nm{font-size:22px;font-weight:800;margin-top:2px}
+.hs .pr{font-size:15px;color:#e06a60;font-weight:700;margin-top:0}
+.hs .seen{position:absolute;left:0;right:0;bottom:10px;font-size:13px;color:#7c8698}
+.hstag{position:absolute;left:300px;top:14px;font-size:15px;font-weight:800;color:#9aa3b2;letter-spacing:.08em}
+.ans{position:absolute;left:1442px;top:44px;width:460px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ab{height:46px;background:#171b24;border:2px solid #2f3542;border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:16px;font-weight:700}
+.ab b{font-size:18px}.ab.on{border-color:#e9ecf2;background:#252b36}
+.ab.go2{grid-column:1 / span 2;height:58px;background:#e9ecf2;color:#0d0f14;justify-content:center;font-size:24px;font-weight:900;letter-spacing:.04em}
+.anstag{position:absolute;left:1442px;top:14px;font-size:15px;font-weight:800;color:#9aa3b2;letter-spacing:.08em}
+.litme{position:absolute;left:444px;top:-6px;width:1032px;height:1032px;background:url(IMG/guard.webp) 0 0/1032px 1032px;
+  clip-path:circle(52px at 380px 250px);filter:brightness(1.45) saturate(1.15)}
+.cursor2{position:absolute;left:842px;top:236px;width:34px;height:40px}
+""".replace("IMG", IMG)
+
+
+def lv(n):
+    return '<div class="lv">' + "".join(f'<i class="{"on" if i < n else ""}"></i>' for i in range(3)) + "</div>"
+
+
+def page_answer() -> str:
+    his = (f'<div class="hs"><div class="n">1</div>{lv(3)}<div class="art" style="background-image:url({IMG}/cards_b/jab.webp)"></div>'
+           '<div class="nm">Jab</div><div class="pr">5 damage</div><div class="seen">seen 3 times</div></div>'
+           f'<div class="hs"><div class="n">2</div>{lv(2)}<div class="k">ATTACK</div><div class="ln">HEAD</div><div class="seen">seen twice</div></div>'
+           f'<div class="hs"><div class="n">3</div>{lv(1)}<div class="k">ATTACK</div><div class="ln">?</div><div class="seen">seen once</div></div>'
+           f'<div class="hs"><div class="n">4</div>{lv(0)}<div class="q">?</div><div class="seen">new</div></div>')
+    ans = ('<div class="ab on">Guard high <b>64%</b></div><div class="ab">Guard low <b>31%</b></div>'
+           '<div class="ab">Slip <b>48%</b></div><div class="ab">Roll <b>35%</b></div>'
+           '<div class="ab">Step back <b>57%</b></div><div class="ab">Clinch <b>40%</b></div>'
+           '<div class="ab go2">ANSWER</div>')
+    hand = ("""<div class="hand"><div class="ic"><i style="left:4px;top:10px;transform:rotate(-10deg)"></i><i style="left:20px;top:6px"></i>
+<i style="left:36px;top:10px;transform:rotate(10deg)"></i></div><div class="k">HAND <b>7</b></div></div>""").replace('class="hand"', 'class="hand" style="top:44px;height:204px"')
+    cur = CURSOR.replace('class="cursor"', 'class="cursor2"')
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Click flow mock-up C</title><style>{CSS}{CSS_C}</style></head><body>
+<div class="stage"></div><div class="men"></div><div class="litme"></div>{cur}
+<div class="panel me"><div class="name">YOU <small>Danny Okafor</small></div>
+<div class="bars"><div class="bar st"><i style="width:72%"></i><b>72</b></div><div class="bar dm"><i style="width:24%"></i><b>24</b></div></div></div>
+<div class="round"><div class="r">ROUND 3 &middot; HIS LEAD</div><div class="s">29<em>&ndash;</em>28</div></div>
+<div class="panel him"><div class="name"><small>Marco Silva</small>HIM</div>
+<div class="bars"><div class="bar st"><i style="width:58%"></i><b>58</b></div><div class="bar dm"><i style="width:41%"></i><b>41</b></div></div></div>
+{CAMS}<div class="note">Mock-up C: his turn, the ? strip &middot; not a build</div>{MAP}
+<div class="bottom">{hand}<div class="hstag">HIS TURN</div><div class="his">{his}</div>
+<div class="anstag">YOUR ANSWER &middot; or click your man</div><div class="ans">{ans}</div></div>
+</body></html>"""
+
+
+(HERE / "clickflow_C_his_strip.html").write_text(page_answer(), encoding="utf-8")
+print("written C")

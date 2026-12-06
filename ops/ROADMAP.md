@@ -8,9 +8,9 @@ Updated 2026-12-06 by claude S294.
 
 ## Now
 
-**S601 — ?** *(claude)*
+**S602 — ?** *(claude)*
 
-S601 ended: his new direction is on paper and probing - build the turn by clicking the men on a real ring (sweet spots, a turn whose size can change), then real time with pause if the movement film holds. Big code now goes to Arena, Dola and Ziva first.
+S602 stage 1 shipped: runs collected (RINGMOVE1 does not hold, KICKBAL1 one bar short, Dola's strip fixed), his three answers acted on (LIVEGUARD3 audit launched, SYNERGY2A briefed), the click-the-men screen drawn for his pick (Q-409), PROGRESS6 on Arena, DEFENCE6 finishing on the PC.
 
 ## Next
 

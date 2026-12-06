@@ -10642,10 +10642,11 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-409_0_clickflow_B_hand_open.png"
       ],
-      "answer": null,
-      "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answer": "Hidden, icon opens",
+      "note": "we need the strip",
+      "answered_at": "2026-12-05T23:48:26Z",
+      "seen_by_claude": true,
+      "comment_only": false
     }
   ]
 }

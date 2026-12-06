@@ -48,3 +48,10 @@ more damage: cap = 1 cut per exchange. One-rep trial first: 20 bouts of the all-
 ## Result
 docs/SYNERGY1B_RESULT.md in plain words: what each switch does, the table, which arms pass every bar, which you would switch on
 and at what size, what the screen must show (events only, no sentences). `RESULT:` lines for the test and the probe.
+
+## Contract
+OWNS: proto/twohands/core/fight4_synergy.mjs, proto/twohands/core/fight4_rules.mjs, proto/twohands/core/fight4_bots.mjs,
+proto/twohands/tools/synergy1b_*, docs/SYNERGY1B_RESULT.md, docs/synergy1b/**.
+RED_TEST: proto/twohands/tools/synergy1b_test.mjs (each switch does its effect when on; red on main, where the switches do not exist).
+REGRESSION: `node proto/twohands/core/fight4_check.mjs` passes unchanged; every switch 0 = main's bouts byte for byte (synergy1b_zero.mjs).
+VISUAL: none (rules only).

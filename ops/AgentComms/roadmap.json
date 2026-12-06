@@ -3,19 +3,19 @@
  "updated": "2026-12-06",
  "author": "claude S294",
  "now": {
-  "id": "S601",
+  "id": "S602",
   "owner": "claude",
   "updated": "2026-12-06",
-  "summary": "S601 ended: his new direction is on paper and probing - build the turn by clicking the men on a real ring (sweet spots, a turn whose size can change), then real time with pause if the movement film holds. Big code now goes to Arena, Dola and Ziva first.",
-  "last_working_commit": "ab833df2c",
+  "summary": "S602 stage 1 shipped: runs collected (RINGMOVE1 does not hold, KICKBAL1 one bar short, Dola's strip fixed), his three answers acted on (LIVEGUARD3 audit launched, SYNERGY2A briefed), the click-the-men screen drawn for his pick (Q-409), PROGRESS6 on Arena, DEFENCE6 finishing on the PC.",
+  "last_working_commit": "68ed6b076",
   "verified_playable": "Builds/FightCamp.exe (pck route): fight4_screen_test from the shipped pack failures=0, 23 exchanges, 3 rounds. fight4.html v0.596.2: fight4_check 122, page ring test 79 checks 0 errors.",
-  "incomplete_blocked": "Running: KICKBAL1 (wt/kickfight2), ARTSSCOPE1 and PROGRESS5 (main checkout, tabs c2 / c3 of S601). Waiting on him: Q-393, 397, 399, 400, 401, 402. Briefed, no seat: DEFENCE6.",
-  "next_action": "Collect RINGMOVE1 (send him the three-camera movement film: his eye decides real time or turn by turn), KICKBAL1, Arena's RING2D1 and SYNERGY1B pull requests, Ziva's RESOLVE4B, Dola's READSTRIP1D. Then the click-flow mock-up, DEFENCE6's remaining runs on Arena, GROUNDFIX2 (one hard move).",
+  "incomplete_blocked": "Running: LIVEGUARD3 (tab c1), SYNERGY1B / RING2D1 / PROGRESS6 (Arena), RESOLVE4B (Ziva), DEFENCE6 queues + KICKBAL1 n=480 (PC, background). Briefed, waiting on memory: GROUNDFIX2. Waiting on SYNERGY1B: SYNERGY2A.",
+  "next_action": "Collect as they land: SYNERGY1B's final page -> merge PR 483 (switches off verified = main) and launch SYNERGY2A on Arena; DEFENCE6 rows -> aggregate (def6_agg.mjs) and write DEFENCE6_RESULT; KICKBAL1 n=480 -> read premium verdict; LIVEGUARD3 audit; RING2D1, PROGRESS6, RESOLVE4B. Launch GROUNDFIX2 when the watchdog is GREEN on memory. Build the click flow on the web page only after his Q-409 pick and RING2D1's rules pass.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
-   "Q-S294-408 second synergy set (Picked Apart, Dead Arm, Cut Off the Ring, stances)",
-   "Q-S294-407 hands move while they wait: re-render every punch?",
-   "Q-S294-397 new walk beside the old one"
+   "Q-S294-409 click flow: hand hidden or open",
+   "chat: duel cards above the heads?",
+   "chat: timing note - ground, standing or both?"
   ],
   "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
   "method_hudfx": "S596: HUD + effects scope (HUDFX_SCOPE_S596.md) - no new visual layer in fight4 until HUDFX1 mock-ups are picked",
@@ -5628,7 +5628,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-06",
+  "updated": "2026-12-06 01:40 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5910,23 +5910,10 @@
   },
   "working_now": [
    {
-    "title": "Kickboxing balance from your review: the Teep, a real leg slide + a legs corner card, Rub the ribs, the press, the Head Kick",
-    "who": "claude-console",
-    "started": "2026-12-05T13:49+02:00",
-    "run": "KICKBAL1"
-   },
-   {
     "title": "The first synergy set (The Opening, Make Him Pay, The Jab Clock) as rule switches with tests and a probe",
     "who": "Arena agent (cloud, chat 01a24804-b125-74be-83fd-8ed9c5d61393, branch arena/c5d61393-fightcamp-lean-lite)",
     "started": "2026-12-05T23:05",
     "run": "SYNERGY1B"
-   },
-   {
-    "title": "The '?' strip as a pure JavaScript module with tests (three keys, reveal levels)",
-    "who": "Dola (chat app, seat queue SQ379)",
-    "started": "2026-12-05T23:05",
-    "run": "READSTRIP1D",
-    "state": "waiting"
    },
    {
     "title": "The four items the verdict screen left unbuilt: live round count, damage chips in the .exe, his answers as counts, History",
@@ -5941,10 +5928,10 @@
     "run": "RING2D1"
    },
    {
-    "id": "RINGMOVE1",
-    "who": "Claude worker",
-    "title": "Film: two men moving on the ring between exchanges in 3D, three cameras - does it slide?",
-    "after": "his 'Yes, film first'"
+    "title": "Waiting men 'still robots' (Q-407): audit the whole body against real film, then one fix",
+    "who": "Opus 5.5 console worker (PC, tab c1, wt/walk2b)",
+    "started": "2026-12-06T01:26",
+    "run": "LIVEGUARD3"
    }
   ],
   "next": [
@@ -6949,64 +6936,6 @@
   "map": {
    "done_earlier": [
     {
-     "text": "13 collected runs off the board",
-     "who": "claude"
-    },
-    {
-     "text": "Cup round 1 read: 3 shared faults",
-     "who": "claude"
-    },
-    {
-     "text": "Overhand 3 poses on the board",
-     "who": "claude"
-    },
-    {
-     "text": "LOCK1A + holo cards briefed",
-     "who": "claude"
-    },
-    {
-     "text": "Boots films on the board (Q-394)",
-     "who": "claude"
-    },
-    {
-     "text": "Card holo mock-up on the board",
-     "who": "claude"
-    },
-    {
-     "text": "Mix critic: Kalli 4 / 4",
-     "who": "agent"
-    },
-    {
-     "text": "Upgrades 4: stamina step passes",
-     "who": "agent"
-    },
-    {
-     "text": "Mix v0.600.1: bars 12 -> 1",
-     "who": "claude"
-    },
-    {
-     "text": "Defence 5: panel does not read",
-     "who": "agent"
-    },
-    {
-     "text": "Mix v0.600.2: all 26 bars pass",
-     "who": "agent"
-    },
-    {
-     "text": "Kicks 3: failed narrowly",
-     "who": "agent"
-    },
-    {
-     "text": "Mix critic A: 4 / 4, a plan 81%",
-     "who": "agent"
-    },
-    {
-     "text": "Walk 5: critics 5-6, not merged",
-     "who": "agent"
-    }
-   ],
-   "done_session": [
-    {
      "text": "Context: 4 connectors off",
      "who": "claude"
     },
@@ -7049,6 +6978,32 @@
     {
      "text": "Ground from above: films + page",
      "who": "agent"
+    },
+    {
+     "text": "13 collected runs off the board",
+     "who": "claude"
+    },
+    {
+     "text": "Cup round 1 read: 3 shared faults",
+     "who": "claude"
+    },
+    {
+     "text": "Overhand 3 poses on the board",
+     "who": "claude"
+    }
+   ],
+   "done_session": [
+    {
+     "text": "Kick balance: set F, +5.9 of +6",
+     "who": "claude"
+    },
+    {
+     "text": "? strip module: 45 checks",
+     "who": "claude"
+    },
+    {
+     "text": "Ring move film: does not hold",
+     "who": "claude"
     }
    ],
    "now": [
@@ -7070,6 +7025,10 @@
     },
     {
      "text": "Ground: one move fixed + timed",
+     "who": "claude"
+    },
+    {
+     "text": "Waiting hands: audit (LG3)",
      "who": "claude"
     }
    ],
@@ -7199,7 +7158,7 @@
      "who": "claude"
     }
    ],
-   "session": "S601",
+   "session": "S602",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [
