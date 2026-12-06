@@ -10,6 +10,14 @@ Asked (Q-S294-408) "Second synergy set: probe Picked Apart, Dead Arm, Cut Off th
 His asks behind it: "disable 2 attacks for the next turn or lower guard for 1 round"; on stances: "make stances patter like a southpaw
 get knocked down more easy when hit by a left". Answered "Yes, add stances".
 
+## SYNERGY1B landed (S602, merged 62eaabb63 - read docs/SYNERGY1B_RESULT.md whole)
+- The marks module exists, all switches OFF. Only syPay (make him pay) passed: `syPay 1, mkCap 2, mkDecay 0, mkClean 0`, two seeds.
+  syMarks and syClock failed at every size: they cut early endings 6-22 points (they remove flat crit / rest heavy punches).
+- mkCap / mkDecay / mkClean are SHARED by syMarks and syPay. Your effects are NOT marks: give them their own TUNE fields.
+- Measure every arm twice: with syPay off (today) and with syPay on at its passing size. The bars are two-sided: early endings
+  must stay within 5 points of the off arm of the SAME seed, falling counts as much as rising. One seed of 420 moves a style share
+  about +-3 (95% +-6): confirm every pass on a second seed, as SYNERGY1B did.
+
 ## Prior research (read first)
 - ops/research/EFFECTS_SCOPE_S601.md - the table of effects (whose, earned by, takes away, his answer) and JOHN'S RULES: one exchange =
   one turn; never more than 2 cards off for one exchange, or the guard off on beats 2-3 of one exchange; the build-up is a meter both

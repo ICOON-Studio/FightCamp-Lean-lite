@@ -1,0 +1,35 @@
+2026-12-05T21:29:40+00:00 start [arm:off arm:A arm:B arm:C grid:off grid:A grid:B grid:C arm:AB arm:AC arm:BC arm:ABC grid:AB grid:AC grid:BC grid:ABC] n=420 N=20
+2026-12-05T21:47:41+00:00 arm off rc 0 1081s written
+2026-12-05T21:48:42+00:00 arm A rc 0 1142s written
+2026-12-05T22:00:54+00:00 arm B rc 0 793s written
+2026-12-05T22:02:58+00:00 arm C rc 0 856s written
+2026-12-05T22:04:47+00:00 start [arm:A@mkCap=2 arm:B@mkCap=2 arm:C@cdH=1 arm:C@cdM=0,cdH=1 arm:A@mkCap=2,mkDecay=0 arm:B@mkCap=2,mkDecay=0 arm:C@cdM=0,cdH=1,forceHit=5 arm:A@mkCap=2,mkDecay=0,mkClean=0 arm:B@mkCap=2,mkDecay=0,mkClean=0] n=420 N=20
+2026-12-05T22:19:25+00:00 grid off rc 0 1111s written
+2026-12-05T22:24:31+00:00 grid A rc 0 1293s written
+2026-12-05T22:32:22+00:00 arm B@mkCap=2 rc 0 1655s written
+2026-12-05T22:33:24+00:00 arm A@mkCap=2 rc 0 1717s written
+2026-12-05T22:42:32+00:00 grid B rc 0 1387s written
+2026-12-05T22:49:01+00:00 grid C rc 0 1470s written
+2026-12-05T23:01:52+00:00 arm C@cdH=1 rc 0 1770s written
+2026-12-05T23:02:07+00:00 arm C@cdM=0,cdH=1 rc 0 1723s written
+2026-12-05T23:11:26+00:00 arm AB rc 0 1734s written
+2026-12-05T23:19:59+00:00 arm AC rc 0 1858s written
+2026-12-05T23:30:04+00:00 arm B@mkCap=2,mkDecay=0 rc 0 1677s written
+2026-12-05T23:30:12+00:00 arm A@mkCap=2,mkDecay=0 rc 0 1700s written
+2026-12-05T23:41:20+00:00 arm BC rc 0 1794s written
+2026-12-05T23:51:38+00:00 arm ABC rc 0 1899s written
+2026-12-05T23:58:15+00:00 arm C@cdM=0,cdH=1,forceHit=5 rc 0 1691s written
+2026-12-05T23:58:27+00:00 arm A@mkCap=2,mkDecay=0,mkClean=0 rc 0 1695s written
+2026-12-05T23:58:53+00:00 start [grid:B@mkCap=2,mkDecay=0] n=420 N=20
+2026-12-06T00:05:14+00:00 grid AB rc 0 1434s written
+2026-12-06T00:19:18+00:00 grid AC rc 0 1660s written
+2026-12-06T00:21:59+00:00 grid B@mkCap=2,mkDecay=0 rc 0 1386s written
+2026-12-06T00:21:59+00:00 SYNERGY1B QUEUE DONE [grid:B@mkCap=2,mkDecay=0]
+2026-12-06T00:24:32+00:00 arm B@mkCap=2,mkDecay=0,mkClean=0 rc 0 1577s written
+2026-12-06T00:24:32+00:00 SYNERGY1B QUEUE DONE [arm:A@mkCap=2 arm:B@mkCap=2 arm:C@cdH=1 arm:C@cdM=0,cdH=1 arm:A@mkCap=2,mkDecay=0 arm:B@mkCap=2,mkDecay=0 arm:C@cdM=0,cdH=1,forceHit=5 arm:A@mkCap=2,mkDecay=0,mkClean=0 arm:B@mkCap=2,mkDecay=0,mkClean=0]
+2026-12-06T00:28:25+00:00 grid BC rc 0 1391s written
+2026-12-06T00:40:03+00:00 grid ABC rc 0 1245s written
+2026-12-06T00:40:03+00:00 SYNERGY1B QUEUE DONE [arm:off arm:A arm:B arm:C grid:off grid:A grid:B grid:C arm:AB arm:AC arm:BC arm:ABC grid:AB grid:AC grid:BC grid:ABC]
+2026-12-06T00:45:06+00:00 start [grid:B@mkCap=2,mkDecay=0,mkClean=0] n=420 N=20
+2026-12-06T00:56:15+00:00 grid B@mkCap=2,mkDecay=0,mkClean=0 rc 0 669s written
+2026-12-06T00:56:15+00:00 SYNERGY1B QUEUE DONE [grid:B@mkCap=2,mkDecay=0,mkClean=0]
