@@ -25,7 +25,7 @@ const SW = { A: 'syMarks', B: 'syPay', C: 'syClock' };
 export function applySpec(spec) { const [arm, over] = spec.split('@'), set = {}; if (arm !== 'off') for (const ch of arm) { if (!SW[ch]) throw new Error('arm ' + spec); set[SW[ch]] = 1; }
   for (const kv of (over || '').split(',').filter(Boolean)) { const [k, v] = kv.split('='); if (!(k in TUNE)) throw new Error('no TUNE.' + k); set[k] = +v; }
   Object.assign(TUNE, set); return set; }
-const fileOf = (kind, spec) => path.join(OUT, `${kind}_${spec.replace(/[@,=.]/g, '_')}.json`);
+const fileOf = (kind, spec, seed = 1) => path.join(OUT, `${kind}_${spec.replace(/[@,=.]/g, '_')}${seed > 1 ? '_seed' + seed : ''}.json`);   /* seed > 1: a confirmation run, reported beside the table */
 
 function bout(a, b, seed, bots) { const G = newGame(a, b, seed), r = [rngOf(seed * 7 + 3), rngOf(seed * 11 + 5)]; let n = 0;
   while (!G.over && n++ < 8000) { if (G.phase === 'lead') setLead(G, bots[G.lead].lead(G, r[G.lead])); else if (G.phase === 'answer') setAnswer(G, bots[1 - G.cur.k].answer(G, r[1 - G.cur.k]));
@@ -70,21 +70,27 @@ function runGrid(spec, seed) { const set = applySpec(spec), t0 = Date.now(), row
     how: 'each plan 12 bouts (fixed man = each style v the other two, both corners, house bot level 1 and 2); the top 3 of the screen 36 more (48)' }; }
 
 function agg() { const files = fs.readdirSync(OUT).filter((f) => /^(arm|grid)_.*\.json$/.test(f)), arms = {}, grids = {};
-  for (const f of files) { const j = JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')); (j.kind === 'arm' ? arms : grids)[j.spec] = j; }
+  const confirm = {}; for (const f of files) { const j = JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')); if (j.seed > 1) { confirm[j.spec + ' seed ' + j.seed] = j; continue; } (j.kind === 'arm' ? arms : grids)[j.spec] = j; }
   const off = arms.off, order = Object.keys(arms).sort((a, b) => (a === 'off' ? -1 : b === 'off' ? 1 : a.split('@')[0].length - b.split('@')[0].length || a.localeCompare(b))), out = {};
   for (const s of order) { const A = arms[s], g = grids[s], why = [];
     const st = Object.entries(A.styles).filter(([, v]) => v < 45 || v > 55); if (st.length) why.push('style ' + st.map(([k, v]) => `${k} ${v}`).join(', '));
     const de = off ? +(A.early - off.early).toFixed(1) : 0; if (off && Math.abs(de) > 5) why.push(`early ${de > 0 ? '+' : ''}${de}`);
-    if (!g) why.push('no grid yet'); else if (g.best.pct > 60) why.push(`fixed plan ${g.best.combo} / ${g.best.answer} ${g.best.pct}%`);
+    if (!g) { if (!why.length || !s.includes('@')) why.push('no grid yet'); else why.push('grid not run (a population bar already fails)'); } else if (g.best.pct > 60) why.push(`fixed plan ${g.best.combo} / ${g.best.answer} ${g.best.pct}%`);
     out[s] = { ...A, earlyMove: de, grid: g ? { best: g.best, top3: g.top3, plans: g.plans } : null, pass: why.length === 0, fails: why }; }
-  const res = { task: 'SYNERGY1B (S601)', bars: 'FAIL if a fixed plan wins over 60%, early endings move more than 5 points from the off arm, or a style leaves 45-55', arms: out };
+  const conf = Object.fromEntries(Object.entries(confirm).map(([k, j]) => { const o2 = confirm['off seed ' + j.seed], de = o2 ? +(j.early - o2.early).toFixed(1) : null; return [k, { styles: j.styles, early: j.early, earlyMove: de, n: j.n, pass: de !== null && Math.abs(de) <= 5 && Object.values(j.styles).every((v) => v >= 45 && v <= 55) }]; }));
+  const res = { task: 'SYNERGY1B (S601)', confirm: conf, bars: 'FAIL if a fixed plan wins over 60%, early endings move more than 5 points from the off arm, or a style leaves 45-55', arms: out };
   fs.writeFileSync(path.join(OUT, 'probe.json'), JSON.stringify(res, null, 1) + '\n');
   const L = ['| arm | out / press / counter % | early % (move) | rounds | marks earned / spent | sure crits | decided by sure % | cuts | best fixed plan | verdict |', '|---|---|---|---|---|---|---|---|---|---|'];
   for (const s of order) { const a = out[s]; L.push(`| ${s} (n=${a.n}) | ${a.styles.out} / ${a.styles.press} / ${a.styles.counter} | ${a.early} (${a.earlyMove > 0 ? '+' : ''}${a.earlyMove}) | ${a.rounds} | ${a.marksEarned} / ${a.marksSpent} | ${a.sureCrits} | ${a.decidedBySure} | ${a.cuts} | ${a.grid ? `${a.grid.best.combo} / ${a.grid.best.answer} ${a.grid.best.pct}% (n=${a.grid.best.n})` : '-'} | ${a.pass ? 'PASS' : 'FAIL: ' + a.fails.join('; ')} |`); }
+  for (const [k, c] of Object.entries(conf)) L.push(`| confirm: ${k} (n=${c.n}) | ${c.styles.out} / ${c.styles.press} / ${c.styles.counter} | ${c.early} (${c.earlyMove === null ? '?' : (c.earlyMove > 0 ? '+' : '') + c.earlyMove} v off of the same seed) | | | | | | | ${k.startsWith('off') ? 'baseline' : c.pass ? 'PASS (population bars)' : 'FAIL'} |`);
+  const pool = (A, B) => ({ styles: Object.fromEntries(Object.keys(A.styles).map((x) => [x, +((A.styles[x] * A.styleN[x] + B.styles[x] * B.styleN[x]) / (A.styleN[x] + B.styleN[x])).toFixed(1)])), early: +((A.early * A.n + B.early * B.n) / (A.n + B.n)).toFixed(1), n: A.n + B.n }), offP = arms.off && confirm['off seed 2'] ? pool(arms.off, confirm['off seed 2']) : null; res.pooled = {};
+  for (const [k, j] of Object.entries(confirm)) { if (!k.endsWith(' seed 2') || !arms[j.spec] || !offP) continue; const P = pool(arms[j.spec], j), de = +(P.early - offP.early).toFixed(1), pass = Math.abs(de) <= 5 && Object.values(P.styles).every((v) => v >= 45 && v <= 55); res.pooled[j.spec] = { ...P, earlyMove: de, pass };
+    L.push(`| pooled seeds 1+2: ${j.spec} (n=${P.n}) | ${P.styles.out} / ${P.styles.press} / ${P.styles.counter} | ${P.early} (${de > 0 ? '+' : ''}${de} v pooled off) | | | | | | | ${j.spec === 'off' ? 'baseline' : pass ? 'PASS (population bars)' : 'FAIL'} |`); }
+  fs.writeFileSync(path.join(OUT, 'probe.json'), JSON.stringify(res, null, 1) + '\n');
   fs.writeFileSync(path.join(OUT, 'table.md'), L.join('\n') + '\n'); console.log(L.join('\n')); }
 
 const P = arg.probe || 'trial'; fs.mkdirSync(OUT, { recursive: true });
-if (P === 'arm') { const r = runArm(arg.arm, +(arg.n || 420), +(arg.seed || 1)); fs.writeFileSync(fileOf('arm', arg.arm), JSON.stringify(r) + '\n'); console.log('ARM ' + JSON.stringify(r)); }
+if (P === 'arm') { const r = runArm(arg.arm, +(arg.n || 420), +(arg.seed || 1)); fs.writeFileSync(fileOf('arm', arg.arm, +(arg.seed || 1)), JSON.stringify(r) + '\n'); console.log('ARM ' + JSON.stringify(r)); }
 if (P === 'grid') { const r = runGrid(arg.arm, +(arg.seed || 1)); if (!arg.plans) fs.writeFileSync(fileOf('grid', arg.arm), JSON.stringify(r) + '\n'); console.log('GRID ' + JSON.stringify(r)); }
 if (P === 'agg') agg();
 if (P === 'trial') { applySpec('ABC'); const t0 = Date.now(), tot = {}; let E = 0, lines = [];
