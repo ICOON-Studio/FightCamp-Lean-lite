@@ -89,16 +89,6 @@
    "eta": "4-6 h",
    "title": "The practice room: direct control + animation tools (his 'Yes, brief it')",
    "brief": "ops/research/TASK_PRACTICE1.md"
-  },
-  "RUNDESIGN4": {
-   "id": "RUNDESIGN4",
-   "status": "running",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c6 of S604, wt/rundesign4)",
-   "started": "2026-12-06T21:50",
-   "eta": "2-3 h",
-   "title": "The run design round 2: both critics answered item by item",
-   "brief": "ops/research/TASK_RUNDESIGN4.md"
   }
  },
  "codex_budget": {

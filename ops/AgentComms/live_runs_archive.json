@@ -27719,6 +27719,18 @@
    "brief": "ops/research/TASK_RUNCRIT1.md",
    "landed": "2026-12-06T21:45",
    "note": "collected S604: DEPTH 6 / BALANCE 5"
+  },
+  {
+   "id": "RUNDESIGN4",
+   "status": "landed",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c6 of S604, wt/rundesign4)",
+   "started": "2026-12-06T21:50",
+   "eta": "2-3 h",
+   "title": "The run design round 2: both critics answered item by item",
+   "brief": "ops/research/TASK_RUNDESIGN4.md",
+   "landed": "2026-12-06T22:00",
+   "note": "merged S604 6c60c250b; round 2 critics after LOCK3"
   }
  ],
  "KNOWBUILD1": {

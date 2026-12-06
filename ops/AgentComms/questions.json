@@ -10897,10 +10897,11 @@
       "attach": [
         "AgentComms/board_attach/LEVERS_NOTE_S604.md"
       ],
-      "answer": null,
+      "answer": "Yes, fix the core first",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-06T17:52:54Z",
+      "seen_by_claude": false,
+      "comment_only": false
     },
     {
       "id": "Q-S294-424",
@@ -10912,10 +10913,11 @@
         "Every card he knows"
       ],
       "attach": [],
-      "answer": null,
+      "answer": "Every card he knows",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-06T17:53:18Z",
+      "seen_by_claude": false,
+      "comment_only": false
     },
     {
       "id": "Q-S294-425",
@@ -10927,10 +10929,11 @@
         "Defend until 10 wins"
       ],
       "attach": [],
-      "answer": null,
+      "answer": "Defend until 10 wins",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-06T17:53:25Z",
+      "seen_by_claude": false,
+      "comment_only": false
     },
     {
       "id": "Q-S294-426",
@@ -10940,6 +10943,52 @@
       "options": [
         "3, one a belt",
         "Up to 4"
+      ],
+      "attach": [],
+      "answer": "Up to 4",
+      "note": null,
+      "answered_at": "2026-12-06T17:53:38Z",
+      "seen_by_claude": false,
+      "comment_only": false
+    },
+    {
+      "id": "Q-S294-427",
+      "asked": "2026-12-06T18:56:40.009252+00:00",
+      "session": "S294",
+      "text": "Run bosses: drawn fresh each run, or four fixed ones you learn?",
+      "options": [
+        "12, drawn each run",
+        "4 fixed, learned"
+      ],
+      "attach": [],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-428",
+      "asked": "2026-12-06T18:56:40.847913+00:00",
+      "session": "S294",
+      "text": "Money inside a run: none, or a small purse for scouting and swaps?",
+      "options": [
+        "No money in a run",
+        "A small purse"
+      ],
+      "attach": [],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-429",
+      "asked": "2026-12-06T18:56:44.810899+00:00",
+      "session": "S294",
+      "text": "Run design: what should doubling up a training day cost?",
+      "options": [
+        "A card sits out",
+        "15% chance starting hurt"
       ],
       "attach": [],
       "answer": null,

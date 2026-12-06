@@ -471,7 +471,7 @@ The owner plays every booked bout of his gym in it (S596 "Yes, I play them"); th
   hit %, crit % and damage; the dice roll in view. A landed slip can open a counter window (a REACT step).
 - THE LEADER'S TOOLS: a Guard while leading (his block % minus 10 against a trade-back, fading 10 a punch), a feint (one card shown
   and not thrown: a slip / roll / block on that zone bites, -15 for the punches after), steps as cards (the other man sees the feet).
-- THE LEAD changes hands by what happened (a counter, a crit, a broken guard, a combination that fell short); a block alone does not win it.
+- THE LEAD changes hands by what happened (a counter, a crit, a broken guard, a combination that fell short); a combination stopped by his blocks alone also hands him the lead (blockKeep is OFF). Since S604 (LOCK2): the leader's own crit no longer keeps the lead by itself, and nobody keeps it more than 3 exchanges in a row (crits count; a knockdown does not).
 - CARDS: boxing basics Jab, Body Jab, Cross, Left Hook; style cards - out-fighter Stiff Jab, Check Hook (+ Body Cross); pressure
   Overhand, Uppercut, Left Body Hook; counter-puncher Right Hook, Left Body Hook. Kickboxing deck adds Low / Body / Head Kick, Teep, Knee.
 - NUMBERS THAT MOVE: tired (stamina 3 or under) = hit -15 and block / slip -5 (FIGHT4FIX1, ON); a hurt pressure fighter goes wild

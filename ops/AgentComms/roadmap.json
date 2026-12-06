@@ -10,11 +10,13 @@
   "last_working_commit": "804d71078",
   "verified_playable": "Builds/FightCamp.exe 6 Dec 05:44 (RESOLVE4B in): fight4_roundcount / verdict_card / resolve / resolve_fit / resolve_why / screen / rules_match / file_limits PASS on main 8cc5456f4. Web fight page v0.602.2.",
   "incomplete_blocked": "Running: LIVEGUARD5 / SYNERGY2A / PROGRESS7 (PC tabs c8 c6 c7), GROUNDFIX6 (Ziva), RING2D2 / DEFENCE7 (Arena, daily limit until 00:17). Waiting on him: Q-414 overhand route.",
-  "next_action": "Collect LOCK2 (closes FAILED on the fixed plan; merge its passing lead switches by diff), LIVEGUARD6 (round 4 install, his Q-421), RUNDESIGN3 (nine pages -> critics), GROUNDFIX7 (Ziva), DEFENCE7 (Arena). On Q-423 yes: brief LOCK3 (the zone answer: measure, then BLOCKFADE / ZONESWITCH / SHOWNOT). John SQ383 FREELOCAL1 (video tools licences).",
+  "next_action": "Collect LOCK3 (port a passer both homes, then brief LEVERS1) and PRACTICE1; RUNCRIT2 after LOCK3; ZONOS3-Mini voice trial; board Q-422..429 waiting on him.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
-   "Q-S294-422 Cartwheel after the trial",
-   "Q-S294-423 fix the fight core first"
+   "Q-S294-422 Cartwheel",
+   "Q-S294-423 fix the core first",
+   "Q-S294-424..426 run: ring cap, after the title, trait slots",
+   "Q-S294-427..429 run: bosses, purse, double day"
   ],
   "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
   "method_hudfx": "S596: HUD + effects scope (HUDFX_SCOPE_S596.md) - no new visual layer in fight4 until HUDFX1 mock-ups are picked",
@@ -2722,6 +2724,13 @@
    "date": "2026-12-06",
    "model": "Opus 5.5",
    "summary": "S603: the overhand lifted from real HD film (Cartwheel, his pick) IS IN THE GAME (page; .exe at the next export); versions on every page + the .exe badge; title = Puncher's Chance (career shelved); the ? strip to play (fight4_q.html); the cup live (8799), round 2 -> LOCK2; GROUNDFIX6, RING2D2, LIVEGUARD5 merged; six agents running (READSTRIP2, LOCK2, RINGCLICK1, SYNERGY2B, LIVEGUARD6, GROUNDFIX7)."
+  },
+  {
+   "id": "S604",
+   "date": "2026-12-06",
+   "model": "Opus 5.5",
+   "summary": "Collected READSTRIP2/PROGRESS7/RINGCLICK1/SYNERGY2B/LOCK2/LIVEGUARD6; METHOD LEVERS (one plan wins 72%); feint first-click, cut-punch reasons, WON IT FOR; ? page as a 4v4 board; women's overhand; run design rounds 1-2 + two critics; FREELOCAL1; LOCK3 + PRACTICE1 running",
+   "commit": "f48a2eef3"
   }
  ],
  "blocked_on_operator": [],
@@ -5640,7 +5649,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-06 15:11 board_sync",
+  "updated": "2026-12-06 20:40 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5934,22 +5943,22 @@
     "run": "GROUNDFIX7"
    },
    {
-    "title": "Waiting men round 4 (hop, side steps, feint in/out) + install in both homes",
-    "who": "Opus 5.5 console worker (PC, tab c6 of S603, wt/walk2b)",
-    "started": "2026-12-06T14:58",
-    "run": "LIVEGUARD6"
+    "title": "The zone answer: measure, then BLOCKFADE / ZONESWITCH / SHOWNOT (LEVERS phase 1)",
+    "who": "Opus 5.5 console worker (PC, tab c4 of S604, wt/lock3)",
+    "started": "2026-12-06T20:55",
+    "run": "LOCK3"
    },
    {
-    "title": "Fresh critic A (code-checked) of the run design",
-    "who": "Opus 5.5 console worker (PC, tab c2 of S604, wt/runcrit1a)",
-    "started": "2026-12-06T20:05",
-    "run": "RUNCRIT1A"
+    "title": "The practice room: direct control + animation tools (his 'Yes, brief it')",
+    "who": "Opus 5.5 console worker (PC, tab c5 of S604, wt/practice1)",
+    "started": "2026-12-06T21:35",
+    "run": "PRACTICE1"
    },
    {
-    "title": "Fresh critic B (player's eye) of the run design",
-    "who": "Opus 5.5 console worker (PC, tab c3 of S604, wt/runcrit1b)",
-    "started": "2026-12-06T20:10",
-    "run": "RUNCRIT1B"
+    "title": "The run design round 2: both critics answered item by item",
+    "who": "Opus 5.5 console worker (PC, tab c6 of S604, wt/rundesign4)",
+    "started": "2026-12-06T21:50",
+    "run": "RUNDESIGN4"
    }
   ],
   "next": [
@@ -5964,6 +5973,12 @@
     "who": "console worker",
     "title": "Bigger levers: fewer, bigger exchanges or effects that bite 3x",
     "after": "LOCK3"
+   },
+   {
+    "id": "RUNCRIT2",
+    "who": "console workers",
+    "title": "Two fresh critics on the run design round 2 (DEPTH 7+), on the fight after LOCK3",
+    "after": "LOCK3 lands"
    },
    {
     "id": "PRACTICE1",
@@ -7072,6 +7087,18 @@
     {
      "text": "SYNERGY2B: effects too small",
      "who": "claude"
+    },
+    {
+     "text": "Waiting men round 4 in game",
+     "who": "claude"
+    },
+    {
+     "text": "LOCK2 merged (lead set E2)",
+     "who": "claude"
+    },
+    {
+     "text": "Run design round 2 merged",
+     "who": "claude"
     }
    ],
    "now": [
@@ -7101,6 +7128,14 @@
     },
     {
      "text": "RUNDESIGN3: nine pages",
+     "who": "claude"
+    },
+    {
+     "text": "LOCK3: the zone answer",
+     "who": "claude"
+    },
+    {
+     "text": "Practice room (PRACTICE1)",
      "who": "claude"
     }
    ],
@@ -7191,6 +7226,14 @@
     },
     {
      "text": "LOCK3: the zone answer",
+     "who": "claude"
+    },
+    {
+     "text": "LEVERS1: bigger exchanges",
+     "who": "claude"
+    },
+    {
+     "text": "RUNCRIT2 after LOCK3",
      "who": "claude"
     }
    ],
