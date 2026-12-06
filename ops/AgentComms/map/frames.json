@@ -312,6 +312,25 @@
       "docs/mockups/s602_clickflow/clickflow_A_hand_hidden.png",
       "docs/mockups/s602_clickflow/clickflow_C_his_strip.png"
      ]
+    },
+    {
+     "id": "format605",
+     "title": "S605: the final fight format - HUD and menus (mock-ups)",
+     "kind": "gallery",
+     "globs": [
+      "docs/format605/hud_answer.png",
+      "docs/format605/hud_lead_a.png",
+      "docs/format605/hud_lead_b.png",
+      "docs/format605/menu_after_bout.png",
+      "docs/format605/menu_belt_night.png",
+      "docs/format605/menu_fighter.png",
+      "docs/format605/menu_gym.png",
+      "docs/format605/menu_new_fighter.png",
+      "docs/format605/menu_next_fight.png",
+      "docs/format605/menu_pick.png",
+      "docs/format605/menu_road.png",
+      "docs/format605/menu_week.png"
+     ]
     }
    ]
   },

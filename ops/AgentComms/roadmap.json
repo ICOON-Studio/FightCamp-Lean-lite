@@ -5,12 +5,12 @@
  "now": {
   "id": "S604",
   "owner": "claude",
-  "updated": "2026-12-06",
+  "updated": "2026-12-06 S605",
   "summary": "S604: merged READSTRIP2 (failed: the strip pays ~5 in 100), PROGRESS7 (the 72% fixed plan), RINGCLICK1 (playable click page), SYNERGY2B (failed: effects too small) -> LEVERS_SCOPE (METHOD). Women's overhand from the HD lift in the game. Feint from the first click (web; the .exe had it). Cut punches say why (tile + verdict, both homes); WON IT FOR YOU/HIM. The ? page as a classic board (his 4 over your 4). RUNSCOPE + RUNDESIGN3 running (his Q-416/417). Q-422 Cartwheel plan, Q-423 fix the core first.",
   "last_working_commit": "804d71078",
   "verified_playable": "Builds/FightCamp.exe 6 Dec 05:44 (RESOLVE4B in): fight4_roundcount / verdict_card / resolve / resolve_fit / resolve_why / screen / rules_match / file_limits PASS on main 8cc5456f4. Web fight page v0.602.2.",
   "incomplete_blocked": "Running: LIVEGUARD5 / SYNERGY2A / PROGRESS7 (PC tabs c8 c6 c7), GROUNDFIX6 (Ziva), RING2D2 / DEFENCE7 (Arena, daily limit until 00:17). Waiting on him: Q-414 overhand route.",
-  "next_action": "Collect LOCK3 (port a passer both homes, then brief LEVERS1) and PRACTICE1; RUNCRIT2 after LOCK3; ZONOS3-Mini voice trial; board Q-422..429 waiting on him.",
+  "next_action": "Launch QFORMAT1 and HUDQ1 (briefs ready, ops/research/TASK_*.md) the moment the watchdog is not RED (memory: his game was running); collect cup round 3 (ops/research/cup598/r3/table.md, the ? rules); collect LOCK3 and re-measure its passer under the ? view; his pick Q-430 (HUD layout A / B) decides HUDQ1's board; Q-427..429 still open.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
    "Q-S294-422 Cartwheel",
@@ -30,7 +30,8 @@
   "method_synergy": "HIS ASK (S600, 5 Dec): \"we need some more synergies like shorten the cooldown of next card , bring back a card from discard pile,draw a card from the draw pile, next shot guarantee crit ... you can propose you ideas here to approve for investing in them or no , and you can also ask other agents to do the same without restrictions, they should be able to link mechanics,alter,remove,add etc\". Brief ops/research/TASK_SYNERGY1.md (self-contained). Sent to Kalli + John (seat queue SQ367 / SQ368) and an Opus console designer who reads the code (SYNERGY1D -> docs/SYNERGY1_OPUS.md). Claude's own list was given in chat. NOTHING is built or probed before he approves which ideas to invest in; then each goes probe first (greybox, grid search for the best fixed plan), two critics at 7 on depth, both homes. S600 12:30 on the page label \"your ask: shorter cooldown\": \"i dont htink i said that for the card game , maybe it was meant for other version\" - label removed; the Jab Clock (cooldowns ON) is NOT his ask, build it only if he picks it.",
   "method_anim_level": "S600 12:30, on the four gaps to his reference video (guard never still, the hit man moves before contact, whole-body punches, low close camera): \"fix all those to match their level you have footage to compare and reference now\"; on the twisted hit pictures: \"try to find real footqage from youtube,pinterest or whaver source (check research too for footage) and compare your animations with the videos\". PROGRAM: LIVEGUARD1 -> REFHIT1 (real film beside ours) -> MOVEPUNCH -> 3 camera mock-ups for his eye -> KO crumple. Poses / contact sheets to his eye before anything is installed.",
   "method_ringclick": "RINGCLICK (S601): THE CLICK FLOW IS FIGHT4'S LEAD-AND-ANSWER ON A REAL RING, NOT THE S578 GRID (that one failed on commitment). THE RULES ARE PROBED FIRST (RING2D1), THE MOVEMENT IS FILMED FIRST (RINGMOVE1); NOTHING REPLACES FIGHT4 BEFORE HE HAS PLAYED THE PAGE. Scope: ops/research/RINGCLICK_SCOPE_S601.md.",
-  "method_levers": "## METHOD (S604, the card fight's core; LEVERS_SCOPE_S604.md): ONE ANSWER DOMINATES AND EVERY CHOICE IS TOO SMALL - PROGRESS7 / LOCK2 / SYNERGY2B / READSTRIP2 agree: one fixed plan (body-first lead + block the shown zone) wins 72%, and no read, effect, card or upgrade moves a bout by 5. No new READSTRIP / SYNERGY / PROGRESS / LOCK patch round until the scope's phases are built: LOCK3 (the zone answer), LEVERS1 (bigger exchanges), then re-run what waited. Board Q-423."
+  "method_levers": "## METHOD (S604, the card fight's core; LEVERS_SCOPE_S604.md): ONE ANSWER DOMINATES AND EVERY CHOICE IS TOO SMALL - PROGRESS7 / LOCK2 / SYNERGY2B / READSTRIP2 agree: one fixed plan (body-first lead + block the shown zone) wins 72%, and no read, effect, card or upgrade moves a bout by 5. No new READSTRIP / SYNERGY / PROGRESS / LOCK patch round until the scope's phases are built: LOCK3 (the zone answer), LEVERS1 (bigger exchanges), then re-run what waited. Board Q-423.",
+  "method_format": "THE FINAL FORMAT (S605, FORMAT_SCOPE_S605.md, his 'This is most likely the final format'): the card fight with the ? strip, played by clicking the body, two strips of 4. Every balance number is re-taken UNDER THE ? VIEW and at four fighter tiers (QFORMAT1) before any fix is ported; LEVERS1 is briefed on the ? format with THE EYE as the read lever."
  },
  "next": "S602: see NEXT_SESSION_PROMPT.md - collect RINGMOVE1's film for his eye, the two Arena pull requests, Ziva and Dola; then the click-flow mock-up.",
  "assessment": {
@@ -2731,6 +2732,11 @@
    "model": "Opus 5.5",
    "summary": "Collected READSTRIP2/PROGRESS7/RINGCLICK1/SYNERGY2B/LOCK2/LIVEGUARD6; METHOD LEVERS (one plan wins 72%); feint first-click, cut-punch reasons, WON IT FOR; ? page as a 4v4 board; women's overhand; run design rounds 1-2 + two critics; FREELOCAL1; LOCK3 + PRACTICE1 running",
    "commit": "f48a2eef3"
+  },
+  {
+   "id": "S605",
+   "date": "2026-12-06",
+   "summary": "His 'fix the balance ... scoping it with the progression ... adjust the hud ... start the trournament with the ???? rules ... designing the menus': FORMAT_SCOPE_S605.md (the ? format, tiers T0-T4, bars under the ? view, THE EYE / THE MASK, the BGG mechanics answer); cup version Q (the ? strip view for seats) + round 3 started (opus, fable, john); mock-ups docs/format605 (HUD A/B, his lead, nine menus); briefs TASK_QFORMAT1 + TASK_HUDQ1 (not launched: watchdog RED on memory all session); Q-430."
   }
  ],
  "blocked_on_operator": [],
@@ -5649,7 +5655,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-06 20:40 board_sync",
+  "updated": "2026-12-06 21:07 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5955,13 +5961,31 @@
     "run": "PRACTICE1"
    },
    {
-    "title": "The run design round 2: both critics answered item by item",
-    "who": "Opus 5.5 console worker (PC, tab c6 of S604, wt/rundesign4)",
-    "started": "2026-12-06T21:50",
-    "run": "RUNDESIGN4"
+    "title": "Cup round 3 on the ? rules: Opus, Fable and John play it and rate it (watch live at 127.0.0.1:8799)",
+    "who": "Claude (node, this PC)",
+    "started": "2026-12-06T21:10",
+    "run": "CUP3"
    }
   ],
   "next": [
+   {
+    "id": "QFORMAT1",
+    "who": "console worker",
+    "title": "The fight's balance measured with the first punch hidden (the ? rules), at four fighter levels",
+    "after": "a free PC seat (brief ready; the PC was short of memory)"
+   },
+   {
+    "id": "HUDQ1",
+    "who": "console worker",
+    "title": "The click board page: click his head or body to punch, his 4 slots and your 4, the hand behind an icon",
+    "after": "your pick of the layout (Q-430) + a free PC seat"
+   },
+   {
+    "id": "MENUS605",
+    "who": "Claude",
+    "title": "The nine menus of the final format, drawn at a basic level - your comments, then the real screens",
+    "after": "your eye on the mock-ups (the map, frame S605)"
+   },
    {
     "id": "LOCK3",
     "who": "console worker",
@@ -6809,6 +6833,12 @@
   },
   "done_recently": [
    {
+    "id": "FORMAT605",
+    "who": "Claude",
+    "title": "The final fight format scoped: balance tied to the fighter's levels, the HUD without the hand, nine menus drawn",
+    "after": "6 Dec"
+   },
+   {
     "id": "BOARDJUMP",
     "who": "Claude",
     "title": "Board: jump buttons can be removed and put back; films on questions play",
@@ -6963,64 +6993,6 @@
   "map": {
    "done_earlier": [
     {
-     "text": "Kick balance: set F, +5.9 of +6",
-     "who": "claude"
-    },
-    {
-     "text": "? strip module: 45 checks",
-     "who": "claude"
-    },
-    {
-     "text": "Ring move film: does not hold",
-     "who": "claude"
-    },
-    {
-     "text": "Click screen drawn: A, B, C",
-     "who": "claude"
-    },
-    {
-     "text": "Kick balance probe: F set",
-     "who": "claude"
-    },
-    {
-     "text": "? strip: research + module",
-     "who": "claude"
-    },
-    {
-     "text": "Kick hand: filter buttons",
-     "who": "claude"
-    },
-    {
-     "text": "Synergy set 1: make him pay",
-     "who": "claude"
-    },
-    {
-     "text": "Ring rules probe 1: engine built",
-     "who": "claude"
-    },
-    {
-     "text": "Beat screen: count + chips",
-     "who": "claude"
-    },
-    {
-     "text": "Defence 6: habits pass bars",
-     "who": "claude"
-    },
-    {
-     "text": "Upgrades 6: Engine +3 passes",
-     "who": "claude"
-    },
-    {
-     "text": "Defence 6 written up",
-     "who": "claude"
-    },
-    {
-     "text": "Ground tool fixed: 9/195 real",
-     "who": "claude"
-    }
-   ],
-   "done_session": [
-    {
      "text": "Overhand body bend 12/22 deg",
      "who": "claude"
     },
@@ -7075,29 +7047,15 @@
     {
      "text": "Feint from first click",
      "who": "claude"
-    },
+    }
+   ],
+   "done_session": [
     {
-     "text": "Cut punches say why",
+     "text": "Final format scope (S605)",
      "who": "claude"
     },
     {
-     "text": "? page as a board (4 v 4)",
-     "who": "claude"
-    },
-    {
-     "text": "SYNERGY2B: effects too small",
-     "who": "claude"
-    },
-    {
-     "text": "Waiting men round 4 in game",
-     "who": "claude"
-    },
-    {
-     "text": "LOCK2 merged (lead set E2)",
-     "who": "claude"
-    },
-    {
-     "text": "Run design round 2 merged",
+     "text": "HUD + 9 menus drawn (mock-ups)",
      "who": "claude"
     }
    ],
@@ -7136,6 +7094,10 @@
     },
     {
      "text": "Practice room (PRACTICE1)",
+     "who": "claude"
+    },
+    {
+     "text": "Cup round 3 on the ? rules",
      "who": "claude"
     }
    ],
@@ -7235,9 +7197,17 @@
     {
      "text": "RUNCRIT2 after LOCK3",
      "who": "claude"
+    },
+    {
+     "text": "HUDQ1: the click board page",
+     "who": "claude"
+    },
+    {
+     "text": "QFORMAT1: balance under ? view",
+     "who": "claude"
     }
    ],
-   "session": "S603",
+   "session": "S605",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [
@@ -7870,7 +7840,7 @@
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
  "last_working_commit": "ab833df2c",
- "next_action": "Collect GROUND1 then RESOLVE4 (tab c6, wt/kickfight3: feet crops in both homes, then stills beside the drawing + a fresh critic), PROGRESS5, KICKBAL1, DEFENCE6; RERENDER1 on Q-400 + Q-401; the synergy first set on Q-399.",
+ "next_action": "Launch QFORMAT1 and HUDQ1 (briefs ready, ops/research/TASK_*.md) the moment the watchdog is not RED (memory: his game was running); collect cup round 3 (ops/research/cup598/r3/table.md, the ? rules); collect LOCK3 and re-measure its passer under the ? view; his pick Q-430 (HUD layout A / B) decides HUDQ1's board; Q-427..429 still open.",
  "next_acceptance": "The card pictures as he likes them and on the page; the pack's slips and blocks in play; both design maps at 8 / 8 from two fresh critics or revised.",
  "superseded_archive": [
   {

@@ -9,5 +9,11 @@
   "score": 1,
   "name": "the current card fight, fix round 1 (C2: clinch after the opener, crit cap 35, gassed men breathe, live round card)",
   "note": "THIS VERSION: (1) the CLINCH is tried after his FIRST punch, at Close too: the opener lands as if you took it, the hold then smothers the rest of the combination. (2) No crit chance goes over 35%. (3) A man under 3 stamina cannot lead a punch: his lead is a breath (+4 stamina) or a step. (4) Each message shows the judges' card of the round so far."
+ },
+ "Q": {
+  "dir": "core",
+  "qs": 1,
+  "name": "the ? strip: his turn is hidden until you have seen it (the ?-?-?-? rules)",
+  "note": "THIS VERSION - THE ? STRIP: when he leads you do NOT see his first punch. His turn (steps, punches, guard: his next 4 things in order) is a strip of 4 slots. A slot starts as ?. Each time you have SEEN him do the same thing from the same range in an earlier exchange, that slot opens one step further: first its KIND (attack / step / guard), then kind and AREA (a HEAD punch / a BODY punch), then its NAME. So early in a bout you answer blind; later you answer what you have learned of him. The numbers on your answers are averages over his cards that fit what the strip shows. He reads YOUR turns the same way: a lead you repeat from the same range is a lead he can name. Vary your leads; remember his."
  }
 }

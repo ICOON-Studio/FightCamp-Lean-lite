@@ -27,6 +27,7 @@ export const VERSIONS = {
 try { Object.assign(VERSIONS, JSON.parse(fs.readFileSync(path.join(HERE, 'versions.json'), 'utf8'))); } catch (e) { /* none yet */ }
 register(new URL('./hooks.mjs', import.meta.url), { data: { dirs: Object.fromEntries(Object.entries(VERSIONS).map(([v, x]) => [v, pathToFileURL(path.join(TW, x.dir)).href])) } });
 const ENG = {};
+const QS_ID = { jab: 'jab', stiff: 'jab', bjab: 'body_jab', cross: 'cross', bcross: 'body_cross', hook: 'left_hook', check: 'left_hook', rhook: 'right_hook', bhook: 'body_hook', over: 'overhand', upper: 'uppercut' };   /* the strip's card names (as fight4_q.html) */
 async function engine(v) { if (ENG[v]) return ENG[v]; const V = VERSIONS[v]; if (!V) throw new Error('no version ' + v);
   const S = await import(pathToFileURL(path.join(TW, 'site', 'f4_server.mjs')).href + '?cupv=' + v), R = await import(pathToFileURL(path.join(TW, V.dir, 'fight4_rules.mjs')).href + '?cupv=' + v);
   if (V.variant) R.setVariant(V.variant); if (V.show != null) R.TUNE.show = V.show; Object.assign(R.TUNE, V.tune || {});
@@ -35,10 +36,27 @@ async function engine(v) { if (ENG[v]) return ENG[v]; const V = VERSIONS[v]; if 
   const help = String(await call('/help')), i = help.indexOf('THE FIGHT:');
   const rules = 'You are a boxer in PUNCHER\'S CHANCE, a turn-based boxing card game, playing to win.\n\n' + help.slice(i) + '\n\nYour fighter sheet: ' + help.split('\n').find((l) => l.includes('power: more damage')).trim() + (V.note ? '\n\n' + V.note : '') +
     '\n\nHOW YOU ANSWER: each message shows the bout as you see it and a numbered list of YOUR MOVES. Reply with exactly two lines:\nPICK <number>\nWHY: <at most 30 words - what you read and why this move>\nWhen you lead you may instead send a plan the list does not show (for example three punches): PLAN {"combo":["jab","cross","hook"],"mv":[[],[],[],[]]} - card ids from your card list; mv = the steps before each punch and one list after the last ("in", "back", "circle"); "feint":1,"fi":0 fakes the card at that slot; "guard":1 raises your guard. Then the WHY line.';
-  return (ENG[v] = { V, S, R, call, rules }); }
+  const RS = V.qs ? await import(pathToFileURL(path.join(TW, 'core', 'fight4_readstrip.mjs')).href) : null;
+  return (ENG[v] = { V, S, R, call, rules, RS }); }
 
 // ---- what a seat reads each move: the server's words + the version's extra facts + the numbered moves ----
 function patch(E, B, k, S) { const { V, R } = E, G = B.G, cur = G.cur, X = [];
+  if (V.qs && S.phase === 'answer' && cur && cur.k !== k) {   /* S605 (owner: "start the trournament with the ???? rules"): his turn as the ? strip, as fight4_q.html shows it */
+    const Qk = ((B.qs = B.qs || [null, null])[k] = B.qs[k] || { book: E.RS.newBook(), last: null, pend: null }), d0 = R.dist(G);
+    if (Qk.last !== cur) { Qk.last = cur; if (Qk.pend) E.RS.observe(Qk.book, Qk.pend.seq, Qk.pend.range); const it = [];
+      cur.combo.forEach((id, i) => { for (const x of (cur.mv && cur.mv[i]) || []) it.push({ s: x === 'in' ? 'step_in' : 'step_back', mv: x }); it.push({ s: QS_ID[id] || 'cross', id, i }); });
+      for (const x of (cur.mv && cur.mv[cur.combo.length]) || []) it.push({ s: x === 'in' ? 'step_in' : 'step_back', mv: x }); if (cur.guard) it.push({ s: 'guard_high', guard: 1 });
+      Qk.items = it.slice(0, 4); Qk.pend = { seq: [0, 1, 2, 3].map((j) => (Qk.items[j] ? Qk.items[j].s : null)), range: ['close', 'close', 'mid', 'long', 'long'][Math.max(0, Math.min(4, d0))] };
+      Qk.lv = E.RS.reveal(Qk.book, Qk.pend.seq, Qk.pend.range, { key: 'exact' }); }
+    const id = cur.combo[0], C = R.CARDS, nm = C[id].n, j0 = Qk.items.findIndex((x) => x.i === 0), L = j0 >= 0 ? Qk.lv[j0].level : 3, f = G.f[cur.k], d = R.distAt(G, 0);
+    const cell = (x, j) => { const l = Qk.lv[j].level; if (l <= 0) return '?'; if (l === 1) return x.mv ? 'a STEP' : x.guard ? 'a GUARD' : 'an ATTACK'; if (x.mv) return x.mv === 'in' ? 'STEP IN' : x.mv === 'back' ? 'STEP BACK' : 'STEP (' + x.mv + ')'; if (x.guard) return 'GUARD UP'; return l === 2 ? 'a ' + C[x.id].zone.toUpperCase() + ' punch' : C[x.id].n + ' (named)'; };
+    X.push('HIS TURN ON THE ? STRIP (his next 4 things in order; a slot opens only as far as you have SEEN him do that same thing from this range before: ? -> its kind -> kind and area -> named): ' + Qk.items.map((x, j) => (j + 1) + ') ' + cell(x, j)).join(' | ') + '.');
+    if (L < 3) { const sn = L >= 2 ? 'a ' + C[id].zone.toUpperCase() + ' punch' : L === 1 ? 'an attack you cannot name' : 'a card you cannot read (?)', fit = f.list.filter((c) => (L < 2 || C[c].zone === C[id].zone) && R.odds(G, cur.k, c, { d }).reach);
+      const rep = (s) => ['leads with a ', 'you see his ', 'follows his ', 'stops his ', 'does not stop a '].reduce((t, w) => t.split(w + nm).join((w === 'leads with a ' ? 'leads with ' : w === 'you see his ' ? 'you see ' : w === 'follows his ' ? 'follows ' : w === 'stops his ' ? 'stops ' : 'does not stop ') + sn), s);
+      S.words = rep(S.words).split('\n').filter((l) => !/Best stop on paper/.test(l)).join('\n').replace('The first punch is all you see', 'The strip below is all you see');
+      for (const a of S.actions) { const ans = JSON.parse(a.id.slice(a.id.indexOf(':') + 1)); if (ans.t === 'trade' || ans.t === 'back' || ans.t === 'clinch') { a.odds = rep(a.odds); continue; }
+        const os = fit.map((c) => R.odds(G, cur.k, c, { def: ans, d })), av = (fn) => Math.round(os.reduce((t, o) => t + fn(o), 0) / Math.max(1, os.length));
+        a.odds = 'against ' + sn + ' (his ' + fit.length + ' cards that fit what you see): stops it ' + av((o) => o.stop || 0) + '% on average; it hits ' + av((o) => o.hit) + '%, crit ' + av((o) => o.crit) + '%'; } } }
   if (V.show && S.phase === 'answer' && cur && cur.k !== k) { const id = cur.combo[0], nm = R.CARDS[id].n, sn = R.shownName(id), f = G.f[cur.k], d = R.distAt(G, 0);
     const fit = f.list.filter((c) => R.fitsShown(c, id) && R.odds(G, cur.k, c, { d }).reach), rep = (s) => ['leads with a ', 'you see his ', 'follows his ', 'stops his ', 'does not stop a '].reduce((t, w) => t.split(w + nm).join(w + sn), s);
     S.words = rep(S.words).split('\n').filter((l) => !/Best stop on paper/.test(l)).join('\n');

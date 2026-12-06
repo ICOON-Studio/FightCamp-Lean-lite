@@ -10882,7 +10882,7 @@
       "answer": "Basic, $16 a month",
       "note": null,
       "answered_at": "2026-12-06T17:21:18Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": false
     },
     {
@@ -10900,7 +10900,7 @@
       "answer": "Yes, fix the core first",
       "note": null,
       "answered_at": "2026-12-06T17:52:54Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": false
     },
     {
@@ -10916,7 +10916,7 @@
       "answer": "Every card he knows",
       "note": null,
       "answered_at": "2026-12-06T17:53:18Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": false
     },
     {
@@ -10932,7 +10932,7 @@
       "answer": "Defend until 10 wins",
       "note": null,
       "answered_at": "2026-12-06T17:53:25Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": false
     },
     {
@@ -10948,7 +10948,7 @@
       "answer": "Up to 4",
       "note": null,
       "answered_at": "2026-12-06T17:53:38Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": false
     },
     {
@@ -10961,10 +10961,11 @@
         "4 fixed, learned"
       ],
       "attach": [],
-      "answer": null,
+      "answer": "4 fixed, learned",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-06T19:31:10Z",
+      "seen_by_claude": false,
+      "comment_only": false
     },
     {
       "id": "Q-S294-428",
@@ -10976,10 +10977,11 @@
         "A small purse"
       ],
       "attach": [],
-      "answer": null,
+      "answer": "make a proper progression and compensation for player system , of the are will money involved to pay training camps coachs etc , the game needs to match games on steam that you would rate at least 8/10 for depth and fun",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-06T19:32:40Z",
+      "seen_by_claude": false,
+      "comment_only": true
     },
     {
       "id": "Q-S294-429",
@@ -10991,10 +10993,29 @@
         "15% chance starting hurt"
       ],
       "attach": [],
-      "answer": null,
+      "answer": "you figure it out ask other agents too",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-06T19:33:15Z",
+      "seen_by_claude": false,
+      "comment_only": true
+    },
+    {
+      "id": "Q-S294-430",
+      "asked": "2026-12-06T19:21:04.154815+00:00",
+      "session": "S294",
+      "text": "Fight HUD: your strip and his side by side (A), or his over yours in the middle (B)?",
+      "options": [
+        "A: side by side",
+        "B: his over yours"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-430_0_hud_lead_b.png"
+      ],
+      "answer": "A: side by side",
+      "note": null,
+      "answered_at": "2026-12-06T19:33:26Z",
+      "seen_by_claude": false,
+      "comment_only": false
     }
   ]
 }

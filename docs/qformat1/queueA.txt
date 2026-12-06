@@ -1,0 +1,25 @@
+# QFORMAT1 queue A: the fixed plan, shown view (control) v the ? view with three fallbacks, then THE EYE (read 1 / 2)
+shown plan=bjab.bhook.rhook_in_zone_f view=shown lv=1 seed=11 n=120
+qH plan=bjab.bhook.rhook_in_zone_f view=q fb=H lv=1 seed=11 n=120
+qM plan=bjab.bhook.rhook_in_zone_f view=q fb=M lv=1 seed=11 n=120
+qN plan=bjab.bhook.rhook_in_zone_f view=q fb=N lv=1 seed=11 n=120
+shown plan=bjab.bhook.rhook_in_zone_f view=shown lv=1 seed=12 n=120
+qH plan=bjab.bhook.rhook_in_zone_f view=q fb=H lv=1 seed=12 n=120
+qM plan=bjab.bhook.rhook_in_zone_f view=q fb=M lv=1 seed=12 n=120
+qN plan=bjab.bhook.rhook_in_zone_f view=q fb=N lv=1 seed=12 n=120
+shown plan=bjab.bhook.rhook_in_zone_f view=shown lv=2 seed=11 n=120
+qH plan=bjab.bhook.rhook_in_zone_f view=q fb=H lv=2 seed=11 n=120
+qM plan=bjab.bhook.rhook_in_zone_f view=q fb=M lv=2 seed=11 n=120
+qN plan=bjab.bhook.rhook_in_zone_f view=q fb=N lv=2 seed=11 n=120
+shown plan=bjab.bhook.rhook_in_zone_f view=shown lv=2 seed=12 n=120
+qH plan=bjab.bhook.rhook_in_zone_f view=q fb=H lv=2 seed=12 n=120
+qM plan=bjab.bhook.rhook_in_zone_f view=q fb=M lv=2 seed=12 n=120
+qN plan=bjab.bhook.rhook_in_zone_f view=q fb=N lv=2 seed=12 n=120
+qHr1 plan=bjab.bhook.rhook_in_zone_f view=q fb=H read=1 lv=1 seed=11 n=120
+qHr2 plan=bjab.bhook.rhook_in_zone_f view=q fb=H read=2 lv=1 seed=11 n=120
+qHr1 plan=bjab.bhook.rhook_in_zone_f view=q fb=H read=1 lv=1 seed=12 n=120
+qHr2 plan=bjab.bhook.rhook_in_zone_f view=q fb=H read=2 lv=1 seed=12 n=120
+qHr1 plan=bjab.bhook.rhook_in_zone_f view=q fb=H read=1 lv=2 seed=11 n=120
+qHr2 plan=bjab.bhook.rhook_in_zone_f view=q fb=H read=2 lv=2 seed=11 n=120
+qHr1 plan=bjab.bhook.rhook_in_zone_f view=q fb=H read=1 lv=2 seed=12 n=120
+qHr2 plan=bjab.bhook.rhook_in_zone_f view=q fb=H read=2 lv=2 seed=12 n=120

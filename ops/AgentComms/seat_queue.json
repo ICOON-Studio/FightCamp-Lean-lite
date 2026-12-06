@@ -5583,7 +5583,26 @@
    "sent_ms": 1796577020072,
    "answered_at": "2026-12-06 19:40",
    "answer": "research/FREELOCAL1_JOHN_JOHN.md",
-   "chars": 11705
+   "chars": 11705,
+   "seen_by_claude": true
+  },
+  {
+   "id": "SQ384",
+   "seat": "kalli",
+   "brief": "research/TASK_RUNECON1_KALLI.md",
+   "stem": "RUNECON1_KALLI_KALLI",
+   "status": "queued",
+   "queued_at": "2026-12-06 21:35",
+   "tries": 0
+  },
+  {
+   "id": "SQ385",
+   "seat": "dola",
+   "brief": "research/TASK_RUNECON1_DOLA.md",
+   "stem": "RUNECON1_DOLA_DOLA",
+   "status": "queued",
+   "queued_at": "2026-12-06 21:35",
+   "tries": 0
   }
  ]
 }
