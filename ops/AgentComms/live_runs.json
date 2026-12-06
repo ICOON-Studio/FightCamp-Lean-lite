@@ -50,17 +50,6 @@
    "status": "blocked",
    "note": "tab c31 closed for DECKS1 (6-tab cap) while it waited on SHARPMEN2; part A test in docs/REPLAY3D2_RESULT.md; relaunch for the stills once SHARPMEN2 ships"
   },
-  "DEFENCE6": {
-   "agent": "claude-console",
-   "title": "Defence round 6: the house fighters get habits you can learn - a read needs something to read",
-   "status": "blocked",
-   "started": "2026-12-05T16:45+02:00",
-   "branch": "main",
-   "worktree": "E:/FightCamp/Lean",
-   "brief": "ops/research/TASK_DEFENCE6.md",
-   "eta": "3-4 hours",
-   "note": "queues A, B done; C: 43 of 56 jobs left after the crash, running (wt_tmp/defence6/chain3.sh)"
-  },
   "PROGRESS6": {
    "id": "PROGRESS6",
    "status": "running",

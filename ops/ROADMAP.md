@@ -10,7 +10,7 @@ Updated 2026-12-06 by claude S294.
 
 **S602 — ?** *(claude)*
 
-S602 stage 1 shipped: runs collected (RINGMOVE1 does not hold, KICKBAL1 one bar short, Dola's strip fixed), his three answers acted on (LIVEGUARD3 audit launched, SYNERGY2A briefed), the click-the-men screen drawn for his pick (Q-409), PROGRESS6 on Arena, DEFENCE6 finishing on the PC.
+S602 stage 2 shipped: seven runs merged (filters on the kick hand, synergy set 1 - make him pay passes, the ring engine, the waiting-men audit, the ground's hard sweep, the round count + damage chips in the .exe, overhand round 4 beside real film), a PC crash recovered with nothing lost, a fresh .exe.
 
 ## Next
 

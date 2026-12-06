@@ -27478,6 +27478,18 @@
    "brief": "ops/research/TASK_OVERHAND4.md",
    "landed": "2026-12-06T05:04",
    "note": "merged e2979eea4: 7 real overhands read with RTMPose; round 4b 7 of 30 outside the real spread (round 3 most); sheet to him Q-411; nothing rendered"
+  },
+  {
+   "agent": "claude-console",
+   "title": "Defence round 6: the house fighters get habits you can learn - a read needs something to read",
+   "status": "landed",
+   "started": "2026-12-05T16:45+02:00",
+   "branch": "main",
+   "worktree": "E:/FightCamp/Lean",
+   "brief": "ops/research/TASK_DEFENCE6.md",
+   "eta": "3-4 hours",
+   "note": "finished by Claude S602, docs/DEFENCE6_RESULT.md: knower 71.5 / learner 55.2 v hedge (bars pass), best fixed plan 47.9; iron 57.5 predates; silk habits under-followed -> DEFENCE7",
+   "landed": "2026-12-06T05:54"
   }
  ],
  "KNOWBUILD1": {

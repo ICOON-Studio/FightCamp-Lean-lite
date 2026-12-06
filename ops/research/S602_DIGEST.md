@@ -22,3 +22,19 @@
 - DEFENCE6: the remaining 83 jobs run on the PC (wt_tmp/defence6/chain2.sh -> rowsA/B/C.jsonl); Claude aggregates when done.
 - GROUNDFIX2 briefed (side control first, then one hard sweep); not launched: memory AMBER (commit 7.1 GB).
 - His context question: S601 ran on Fable 5.2 (400k); this session is Opus 5.5; settings ask opus[1m]; the model menu decides.
+
+## Stage 2 - more seats, memory freed, a PC crash recovered, six runs collected
+- He asked "start more things" and "free up memory": the 7 finished console workers from earlier sessions were closed on his
+  "you do it" (RAM 90 -> 69%). Launched: KICKFILTER1 (Arena), RINGNUM1 (John), GROUNDFIX2, OVERHAND4 (PC), SYNERGY2A, RING2D2 (Arena).
+- Merged: KICKFILTER1 319cf7640 (filters on the web hand, v0.602.1; checked on the page), SYNERGY1B 62eaabb63 (all OFF; syPay passes
+  at mkCap 2 / mkDecay 0 / mkClean 0, two seeds; syMarks / syClock fail at every size), RING2D1 b7eab25b5 (ring engine; early endings
+  25-31 v 52 FAIL; angle the best lever), LIVEGUARD3 46a1269cb (robot = repeating 1 s loop, dead base, both still; the 10 s take puts
+  hips / head / knees in range), GROUNDFIX2 22ad9edd8 (pos 99 clean; the hard sweep fails on GrapplePose's roll memory - yield, not
+  clock, limits the ground), RESOLVE4B 8cc5456f4 (round count, .exe chips, answers as counts; 8 screen tests PASS; v0.602.2),
+  OVERHAND4 e2979eea4 (poses beside 7 real overhands; 4b closest; Q-411).
+- PC CRASH 03:10:38 (power-like: watchdog GREEN 53 C, RAM 69%, no bugcheck). Git refs zeroed -> restored from the reflog (= GitHub
+  a7b19b369), stale commit-graph moved aside, fsck clean. Restarted OVERHAND4, Ziva (RESOLVE4B resumed from its files), DEFENCE6 C.
+- His note on the LIVEGUARD3 film: "you need to add more leaning of the body , hoping while moving, hands slighting dropingduring
+  fake and slips not still like robot" -> LIVEGUARD4 (tab c5).
+- Build exported 05:44 with RESOLVE4B; WHAT_TO_TRY.txt updated (it had not been since S597).
+- Trap: a brief's OWNS must be one line of real paths (3 merges flagged for notes / placeholders); `| tail && git merge` merges on defects.

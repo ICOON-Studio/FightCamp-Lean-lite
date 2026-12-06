@@ -6,14 +6,14 @@
   "id": "S602",
   "owner": "claude",
   "updated": "2026-12-06",
-  "summary": "S602 stage 1 shipped: runs collected (RINGMOVE1 does not hold, KICKBAL1 one bar short, Dola's strip fixed), his three answers acted on (LIVEGUARD3 audit launched, SYNERGY2A briefed), the click-the-men screen drawn for his pick (Q-409), PROGRESS6 on Arena, DEFENCE6 finishing on the PC.",
-  "last_working_commit": "68ed6b076",
-  "verified_playable": "Builds/FightCamp.exe (pck route): fight4_screen_test from the shipped pack failures=0, 23 exchanges, 3 rounds. fight4.html v0.596.2: fight4_check 122, page ring test 79 checks 0 errors.",
-  "incomplete_blocked": "Running: LIVEGUARD3 (tab c1), SYNERGY1B / RING2D1 / PROGRESS6 (Arena), RESOLVE4B (Ziva), DEFENCE6 queues + KICKBAL1 n=480 (PC, background). Briefed, waiting on memory: GROUNDFIX2. Waiting on SYNERGY1B: SYNERGY2A.",
-  "next_action": "Collect as they land: SYNERGY1B's final page -> merge PR 483 (switches off verified = main) and launch SYNERGY2A on Arena; DEFENCE6 rows -> aggregate (def6_agg.mjs) and write DEFENCE6_RESULT; KICKBAL1 n=480 -> read premium verdict; LIVEGUARD3 audit; RING2D1, PROGRESS6, RESOLVE4B. Launch GROUNDFIX2 when the watchdog is GREEN on memory. Build the click flow on the web page only after his Q-409 pick and RING2D1's rules pass.",
+  "summary": "S602 stage 2 shipped: seven runs merged (filters on the kick hand, synergy set 1 - make him pay passes, the ring engine, the waiting-men audit, the ground's hard sweep, the round count + damage chips in the .exe, overhand round 4 beside real film), a PC crash recovered with nothing lost, a fresh .exe.",
+  "last_working_commit": "c389c431f",
+  "verified_playable": "Builds/FightCamp.exe 6 Dec 05:44 (RESOLVE4B in): fight4_roundcount / verdict_card / resolve / resolve_fit / resolve_why / screen / rules_match / file_limits PASS on main 8cc5456f4. Web fight page v0.602.2.",
+  "incomplete_blocked": "Running: LIVEGUARD4 (PC tab c5), PROGRESS6 / SYNERGY2A / RING2D2 (Arena), DEFENCE6 queue C (PC background). Waiting on him: Q-411 overhand shape.",
+  "next_action": "Collect as they land: LIVEGUARD4 (film to him), PROGRESS6 (the bar decision feeds the scale-up), SYNERGY2A (needs syPay on/off rows), RING2D2 (then the click flow on the web page on the passing turn mode), DEFENCE6 C (aggregate def6_agg.mjs, write DEFENCE6_RESULT). Overhand: render the 20 runs only on his Q-411 pick. Ground: the roll-pose fix in scripts/grapple is the next ground task (GROUNDFIX2's tail test is its red).",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
-   "Q-S294-409 click flow: hand hidden or open",
+   "Q-S294-411 overhand round 4: 4b, 4 or still wrong",
    "chat: duel cards above the heads?",
    "chat: timing note - ground, standing or both?"
   ],
@@ -5628,7 +5628,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-06 02:26 board_sync",
+  "updated": "2026-12-06 05:41 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5910,58 +5910,28 @@
   },
   "working_now": [
    {
-    "title": "The first synergy set (The Opening, Make Him Pay, The Jab Clock) as rule switches with tests and a probe",
-    "who": "Arena agent (cloud, chat 01a24804-b125-74be-83fd-8ed9c5d61393, branch arena/c5d61393-fightcamp-lean-lite)",
-    "started": "2026-12-05T23:05",
-    "run": "SYNERGY1B"
-   },
-   {
-    "title": "The four items the verdict screen left unbuilt: live round count, damage chips in the .exe, his answers as counts, History",
-    "who": "Ziva (Godot editor hidden, wt/ZIVA_LEAN, branch ziva/resolve4b, chat 'Resolve4B Task Execution and Commit' at 127.0.0.1:7012)",
-    "started": "2026-12-05T23:13",
-    "run": "RESOLVE4B"
-   },
-   {
-    "title": "His click-the-ring idea, step 1: the fight's rules on a real ring (positions, sweet spots by distance, a turn whose size can change) - a probe",
-    "who": "Arena agent (cloud, chat 01a24820-79e4-7175-b4dc-1deddbf81334, branch arena/dbf81334-fightcamp-lean-lite)",
-    "started": "2026-12-05T23:33",
-    "run": "RING2D1"
-   },
-   {
-    "title": "Waiting men 'still robots' (Q-407): audit the whole body against real film, then one fix",
-    "who": "Opus 5.5 console worker (PC, tab c1, wt/walk2b)",
-    "started": "2026-12-06T01:26",
-    "run": "LIVEGUARD3"
-   },
-   {
     "title": "Why every upgrade ends fights early: the bot's stamina reserve, the bar re-set, Engine re-sized",
     "who": "Arena agent (cloud, chat 01a2488d-3786-7de1-b6d2-c0eeef254c76)",
     "started": "2026-12-06T01:42",
     "run": "PROGRESS6"
    },
    {
-    "title": "Kickboxing hand: Head / Body / Kicks / Moves filter buttons (his comment)",
-    "who": "Arena agent (cloud, chat 01a248a9-578d-7426-8a2b-a7c67f2c46fb)",
-    "started": "2026-12-06T02:03",
-    "run": "KICKFILTER1"
+    "title": "Second synergy set: Picked Apart, Dead Arm, Cut Off the Ring + stances (your 'Yes, those four')",
+    "who": "Arena agent (cloud, chat 01a248ec-d30f-77ab-b2ee-5bc747331dd8)",
+    "started": "2026-12-06T03:17",
+    "run": "SYNERGY2A"
    },
    {
-    "title": "Real punch distances, action times and steps for the click-the-ring rules",
-    "who": "John (chat, seat queue SQ380)",
-    "started": "2026-12-06T02:03",
-    "run": "RINGNUM1"
+    "title": "Waiting men: more body lean, bounce while moving, hands dropping on feints and slips (your note)",
+    "who": "Opus 5.5 console worker (PC, tab c5, wt/walk2b)",
+    "started": "2026-12-06T04:02",
+    "run": "LIVEGUARD4"
    },
    {
-    "title": "Ground: side control cleaned first, then one hard sweep, timed (re-size the 70 h)",
-    "who": "Opus 5.5 console worker (PC, tab c2, wt/kickfight3)",
-    "started": "2026-12-06T02:05",
-    "run": "GROUNDFIX2"
-   },
-   {
-    "title": "Overhand round 4: every pose matched to a real film frame (your 'Still wrong'); poses only",
-    "who": "Opus 5.5 console worker (PC, tab c3, wt/overhand4)",
-    "started": "2026-12-06T02:06",
-    "run": "OVERHAND4"
+    "title": "Ring rules round 2: why ring fights go the distance, pressure fighter in time mode, John's real distances",
+    "who": "Arena agent (cloud, chat 01a2496c-0005-717b-b755-294a02270a8e)",
+    "started": "2026-12-06T05:36",
+    "run": "RING2D2"
    }
   ],
   "next": [
@@ -7046,6 +7016,22 @@
     {
      "text": "? strip: research + module",
      "who": "claude"
+    },
+    {
+     "text": "Kick hand: filter buttons",
+     "who": "claude"
+    },
+    {
+     "text": "Synergy set 1: make him pay",
+     "who": "claude"
+    },
+    {
+     "text": "Ring rules probe 1: engine built",
+     "who": "claude"
+    },
+    {
+     "text": "Beat screen: count + chips",
+     "who": "claude"
     }
    ],
    "now": [
@@ -7116,11 +7102,11 @@
      "who": "claude"
     },
     {
-     "text": "Synergy set 2 + stances (Arena)",
+     "text": "Click flow on the web page",
      "who": "claude"
     },
     {
-     "text": "Click flow on the web page",
+     "text": "Ring rules 2: real distances",
      "who": "claude"
     }
    ],
