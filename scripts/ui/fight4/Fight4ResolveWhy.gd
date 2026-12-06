@@ -97,6 +97,23 @@ static func _reason(N: Dictionary, e: Dictionary, L: Array, short: bool = false)
 		return "%s bit on the feint" % who
 	if a == "caught_back" or a == "caught_in":
 		return "%s %s caught stepping %s" % [who, wd, "in" if a == "caught_in" else "back"]
+	var an: Dictionary = {}   # CUTWHY1 (S604, owner: "so how the player knwos why his punch did nothing ?"): his combination was cut - say which punches never came
+	var done := 0
+	for l in L:
+		if an.is_empty() and l.get("combo") is Array and W.has(l, "lk") and int(l.lk) == d:
+			an = l
+		if int(l.get("k", -1)) == d and (W.f(l, "p") or (W.f(l, "feint") and W.f(l, "note"))):
+			done += 1
+	if not an.is_empty() and an.combo.size() > done:
+		var nms: PackedStringArray = []
+		for id in an.combo.slice(done):
+			nms.append(str(W.card(N, id).get("n", id)))
+		var nm: String = " and ".join(nms)
+		if nms.size() > 2:
+			nm = ", ".join(nms.slice(0, nms.size() - 1)) + " and " + nms[nms.size() - 1]
+		if short:
+			return ("%s last %d punches never came" % [_his(N, d), nms.size()]) if nms.size() > 2 else ("%s %s never came" % [_his(N, d), nm])
+		return "it landed first, so %s %s never came" % [_his(N, d), nm]
 	for l in L:
 		if W.f(l, "p") and int(l.k) == d:
 			return "%s %s punching too" % [who, wd]

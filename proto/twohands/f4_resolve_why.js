@@ -31,6 +31,7 @@ function reason(N, e, L, short) { const c = e.c || {}, d = 1 - e.k, a = c.bk ? '
   if (a === 'clinch' || a === 'caught_clinch') return `${who(N, d)} went for the tie-up`;
   if (a === 'bit') return `${who(N, d)} bit on the feint`;
   if (a === 'caught_back' || a === 'caught_in') return `${who(N, d)} ${wd} caught stepping ${a === 'caught_in' ? 'in' : 'back'}`;
+  { const an = L.find((l) => l.combo && l.lk === d), left = an ? an.combo.slice(L.filter((l) => l.k === d && (l.p || (l.feint && l.note))).length) : []; if (left.length) { const ns = left.map((id) => (N.CARDS[id] || {}).n || id), nm = ns.length > 2 ? `${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}` : ns.join(' and '); return short ? (ns.length > 2 ? `${his(N, d)} last ${ns.length} punches never came` : `${his(N, d)} ${nm} never came`) : `it landed first, so ${his(N, d)} ${nm} never came`; } }   /* CUTWHY1 (S604, owner: 'so how the player knwos why his punch did nothing ?'): his combination was cut - say which punches never came */
   return L.some((l) => l.p && l.k === d) ? `${who(N, d)} ${wd} punching too` : `${who(N, d)} had no defence`; }
 /* RESOLVE4: the verdict card's Why - the same reason, short (no %), as its own sentence: "You were punching too." */
 export function whyShort(N, e, L) { const s = reason(N, e, L, true); return s.charAt(0).toUpperCase() + s.slice(1) + '.'; }
