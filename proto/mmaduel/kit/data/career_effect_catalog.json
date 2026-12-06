@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "career_event_effects": [
+    {
+      "type": "UPGRADE_CARD",
+      "parameters": [
+        "target",
+        "amount"
+      ],
+      "resolution": "Choose a legal card in current run deck and increase its upgrade level, max 2."
+    },
+    {
+      "type": "HEAL_ZONE",
+      "parameters": [
+        "zone",
+        "amount"
+      ],
+      "resolution": "Restore run health in selected zone, capped at its max."
+    },
+    {
+      "type": "OPTIONAL_ELITE_FIGHT",
+      "parameters": [
+        "opponent_pool",
+        "reward_multiplier_percent"
+      ],
+      "resolution": "Insert optional elite combat node and branch to original route or elite reward exit."
+    },
+    {
+      "type": "GAIN_RUN_CURRENCY",
+      "parameters": [
+        "amount"
+      ],
+      "resolution": "Add run-only currency; never persist after run."
+    },
+    {
+      "type": "REMOVE_INJURY",
+      "parameters": [
+        "target"
+      ],
+      "resolution": "Remove selected or most severe current run injury."
+    },
+    {
+      "type": "REVEAL_NEXT_OPPONENT_ARCHETYPE",
+      "parameters": [],
+      "resolution": "Reveal broad opponent style only, never deck order or hidden draws."
+    },
+    {
+      "type": "DRAW_CARD_REWARD_CHOICE",
+      "parameters": [
+        "count"
+      ],
+      "resolution": "Offer card reward choices from valid fighter-legal pool."
+    },
+    {
+      "type": "REDUCE_FATIGUE",
+      "parameters": [
+        "amount"
+      ],
+      "resolution": "Reduce career-run fatigue, minimum zero."
+    },
+    {
+      "type": "ADD_NEXT_FIGHT_MUTATOR",
+      "parameters": [
+        "mutator",
+        "reward_bonus"
+      ],
+      "resolution": "Attach a visible modifier to next fight and increased reward."
+    },
+    {
+      "type": "ADD_CARD_TO_RUN_DECK",
+      "parameters": [
+        "card_pool",
+        "rarity"
+      ],
+      "resolution": "Offer a legal card from requested pool; enforce deck size maximum."
+    }
+  ],
+  "coach_perk_hooks": [
+    {
+      "type": "ROUND_BREAK_STAMINA_RECOVERY",
+      "hook": "ROUND_BREAK",
+      "scope": "each round break"
+    },
+    {
+      "type": "START_FIGHT_DRAW",
+      "hook": "MATCH_SETUP",
+      "scope": "once per fight"
+    },
+    {
+      "type": "FIRST_TAKEDOWN_STAMINA_DISCOUNT",
+      "hook": "COST_CALCULATION",
+      "scope": "first takedown per fight"
+    },
+    {
+      "type": "BETWEEN_FIGHT_HEAL_PERCENT",
+      "hook": "CAREER_RECOVERY",
+      "scope": "after each career fight"
+    },
+    {
+      "type": "FIRST_SUBMISSION_CONTROL_BONUS",
+      "hook": "CONTEST_SCORE",
+      "scope": "first submission contest per fight"
+    },
+    {
+      "type": "FIRST_REACTION_STAMINA_DISCOUNT",
+      "hook": "REACTION_COST",
+      "scope": "first reaction per fight"
+    },
+    {
+      "type": "STARTING_FATIGUE_REDUCTION",
+      "hook": "MATCH_SETUP",
+      "scope": "once per fight"
+    },
+    {
+      "type": "FIRST_KNOCKDOWN_MOMENTUM",
+      "hook": "KNOCKDOWN_EVENT",
+      "scope": "first knockdown scored per fight"
+    }
+  ],
+  "opponent_modifiers": [
+    {
+      "type": "STARTING_MOMENTUM",
+      "parameters": [
+        "fighter",
+        "amount"
+      ],
+      "hook": "MATCH_SETUP",
+      "resolution": "Add configured Momentum to the named fighter, clamped to max."
+    },
+    {
+      "type": "SET_ARENA_EDGE",
+      "parameters": [
+        "fighter"
+      ],
+      "hook": "MATCH_SETUP",
+      "resolution": "Set arena_edge_fighter_id to the named fighter."
+    },
+    {
+      "type": "SIGNATURE_COACH_PERK",
+      "parameters": [
+        "perk_id"
+      ],
+      "hook": "MATCH_SETUP",
+      "resolution": "Apply a listed boss-only perk after verifying the perk ID exists."
+    }
+  ]
+}

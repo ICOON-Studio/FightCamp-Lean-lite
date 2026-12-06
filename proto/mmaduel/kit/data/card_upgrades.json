@@ -1,0 +1,506 @@
+{
+  "schema_version": 1,
+  "description": "Run-only career overlays; base card definitions are immutable.",
+  "upgrades": [
+    {
+      "card_id": "jab",
+      "levels": [
+        {
+          "level": 1,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.0.amount",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.0.attack_accuracy",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "card_id": "cross",
+      "levels": [
+        {
+          "level": 1,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.1.amount",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "stamina_cost",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "card_id": "high_guard",
+      "levels": [
+        {
+          "level": 1,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "reaction.block_value",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "reaction.partial_value",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "card_id": "slip",
+      "levels": [
+        {
+          "level": 1,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "reaction.reaction_strength",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "stamina_cost",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "card_id": "sprawl",
+      "levels": [
+        {
+          "level": 1,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "reaction.reaction_strength",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "stamina_cost",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "card_id": "recover_breath",
+      "levels": [
+        {
+          "level": 1,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.0.amount",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.1.amount",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "card_id": "hook",
+      "levels": [
+        {
+          "level": 1,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.1.amount",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.1.attack_accuracy",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "card_id": "body_jab",
+      "levels": [
+        {
+          "level": 1,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.0.amount",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "stamina_cost",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "card_id": "low_kick",
+      "levels": [
+        {
+          "level": 1,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.0.amount",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.0.attack_accuracy",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "card_id": "roundhouse",
+      "levels": [
+        {
+          "level": 1,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.0.amount",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "stamina_cost",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "card_id": "teep",
+      "levels": [
+        {
+          "level": 1,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.0.amount",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.0.attack_accuracy",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "card_id": "parry",
+      "levels": [
+        {
+          "level": 1,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "reaction.reaction_strength",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "reaction.partial_effect.amount",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "card_id": "clinch_entry",
+      "levels": [
+        {
+          "level": 1,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.0.attack_control",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "stamina_cost",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "card_id": "single_leg",
+      "levels": [
+        {
+          "level": 1,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.0.control",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "stamina_cost",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "card_id": "double_leg",
+      "levels": [
+        {
+          "level": 1,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.0.control",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "ap_cost",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "card_id": "guard_pass",
+      "levels": [
+        {
+          "level": 1,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.0.control",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "stamina_cost",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "card_id": "ground_pound",
+      "levels": [
+        {
+          "level": 1,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.0.amount",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.0.attack_accuracy",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "card_id": "armbar",
+      "levels": [
+        {
+          "level": 1,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.0.attack_control",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "stamina_cost",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "card_id": "rear_naked_choke",
+      "levels": [
+        {
+          "level": 1,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.0.attack_control",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "stamina_cost",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "card_id": "focus",
+      "levels": [
+        {
+          "level": 1,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "effects.0.amount",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "changes": [
+            {
+              "operation": "ADD",
+              "path": "stamina_cost",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/mma-duel/fighter.schema.json",
+  "title": "MMA Duel Fighter Definition",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "archetype",
+    "stats",
+    "primary_style",
+    "secondary_styles",
+    "passive_ability",
+    "signature_card_ids",
+    "core_deck_ids",
+    "recommended_flex_cards"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "archetype": {
+      "type": "string"
+    },
+    "stats": {
+      "type": "object",
+      "required": [
+        "power",
+        "speed",
+        "accuracy",
+        "wrestling",
+        "grappling",
+        "defense",
+        "cardio",
+        "composure"
+      ],
+      "properties": {
+        "power": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "speed": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "accuracy": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "wrestling": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "grappling": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "defense": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "cardio": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "composure": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        }
+      },
+      "additionalProperties": false
+    },
+    "primary_style": {
+      "type": "string"
+    },
+    "secondary_styles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "passive_ability": {
+      "type": "object"
+    },
+    "signature_card_ids": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "string"
+      }
+    },
+    "core_deck_ids": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommended_flex_cards": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

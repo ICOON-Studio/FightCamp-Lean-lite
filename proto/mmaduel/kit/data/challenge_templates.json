@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "daily_templates": [
+    {
+      "id": "daily_clean_boxing",
+      "description": "Land 10 punch attacks.",
+      "event": "DAMAGE_APPLIED",
+      "filter": {
+        "card_tag": "PUNCH"
+      },
+      "count": 10,
+      "reward": {
+        "xp": 150,
+        "fight_credits": 30
+      }
+    },
+    {
+      "id": "daily_sprawl",
+      "description": "Fully defend 3 takedowns.",
+      "event": "REACTION_FULL_SUCCESS",
+      "filter": {
+        "reaction_kind": "SPRAWL"
+      },
+      "count": 3,
+      "reward": {
+        "xp": 150,
+        "fight_credits": 30
+      }
+    },
+    {
+      "id": "daily_ground_escape",
+      "description": "Escape 2 ground-control or submission threats.",
+      "event": "GROUND_ESCAPE_SUCCESS",
+      "count": 2,
+      "reward": {
+        "xp": 150,
+        "fight_credits": 30
+      }
+    }
+  ],
+  "weekly_templates": [
+    {
+      "id": "weekly_wins",
+      "description": "Win 5 bouts.",
+      "event": "MATCH_WON",
+      "count": 5,
+      "reward": {
+        "xp": 400,
+        "fight_credits": 100
+      }
+    },
+    {
+      "id": "weekly_career",
+      "description": "Complete 2 Career Circuits.",
+      "event": "CAREER_CIRCUIT_COMPLETED",
+      "count": 2,
+      "reward": {
+        "xp": 400,
+        "fight_credits": 100
+      }
+    },
+    {
+      "id": "weekly_fighter_variety",
+      "description": "Win with 3 different fighters.",
+      "event": "MATCH_WON",
+      "distinct_filter": "fighter_id",
+      "distinct_count": 3,
+      "reward": {
+        "xp": 400,
+        "fight_credits": 100
+      }
+    }
+  ]
+}

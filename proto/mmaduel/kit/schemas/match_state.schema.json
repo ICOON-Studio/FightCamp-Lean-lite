@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/mma-duel/match-state.schema.json",
+  "title": "MMA Duel Match State",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "rules_version",
+    "match_id",
+    "seed",
+    "round",
+    "activation_index",
+    "active_player_id",
+    "phase",
+    "range",
+    "fighters",
+    "round_scores",
+    "event_log"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "rules_version": {
+      "type": "string"
+    },
+    "match_id": {
+      "type": "string"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "round": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "activation_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "active_player_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "phase": {
+      "enum": [
+        "PRE_MATCH",
+        "SETUP",
+        "START_ACTIVATION",
+        "ACTION",
+        "REACTION",
+        "RESOLUTION",
+        "END_ACTIVATION",
+        "ROUND_BREAK",
+        "MATCH_OVER"
+      ]
+    },
+    "range": {
+      "enum": [
+        "LONG",
+        "MID",
+        "CLOSE"
+      ]
+    },
+    "arena_edge_fighter_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "clinch": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "ground": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "submission_threat": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "fighters": {
+      "type": "object"
+    },
+    "round_scores": {
+      "type": "object"
+    },
+    "effect_queue": {
+      "type": "array"
+    },
+    "event_log": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/mma-duel/player-profile.schema.json",
+  "title": "MMA Duel Persistent Player Profile",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "player_id",
+    "account",
+    "fighter_mastery",
+    "collection",
+    "fight_camp",
+    "achievements",
+    "ranked",
+    "records",
+    "reward_ledger"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "player_id": {
+      "type": "string"
+    },
+    "account": {
+      "type": "object",
+      "required": [
+        "level",
+        "xp",
+        "fight_credits",
+        "mastery_tokens"
+      ]
+    },
+    "fighter_mastery": {
+      "type": "object"
+    },
+    "card_mastery": {
+      "type": "object"
+    },
+    "collection": {
+      "type": "object"
+    },
+    "fight_camp": {
+      "type": "object"
+    },
+    "achievements": {
+      "type": "object"
+    },
+    "ranked": {
+      "type": "object"
+    },
+    "records": {
+      "type": "object"
+    },
+    "reward_ledger": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "coach_perks": [
+    {
+      "id": "corner_breathing",
+      "name": "Breathing Coach",
+      "rarity": "COMMON",
+      "run_only": true,
+      "effects": [
+        {
+          "type": "ROUND_BREAK_STAMINA_RECOVERY",
+          "amount": 1
+        }
+      ],
+      "text": "Recover 1 additional stamina at each round break."
+    },
+    {
+      "id": "film_room",
+      "name": "Film Study",
+      "rarity": "COMMON",
+      "run_only": true,
+      "effects": [
+        {
+          "type": "START_FIGHT_DRAW",
+          "amount": 1,
+          "first_activation_only": true
+        }
+      ],
+      "text": "Draw 1 additional card before the first activation of each fight."
+    },
+    {
+      "id": "wrestling_grips",
+      "name": "Wrestling Coach",
+      "rarity": "UNCOMMON",
+      "run_only": true,
+      "effects": [
+        {
+          "type": "FIRST_TAKEDOWN_STAMINA_DISCOUNT",
+          "amount": 1
+        }
+      ],
+      "text": "The first takedown attempt each fight costs 1 less stamina."
+    },
+    {
+      "id": "cutman",
+      "name": "Expert Cutman",
+      "rarity": "UNCOMMON",
+      "run_only": true,
+      "effects": [
+        {
+          "type": "BETWEEN_FIGHT_HEAL_PERCENT",
+          "zone": "HEAD",
+          "amount": 5
+        }
+      ],
+      "text": "Heal an additional 5% of missing head health after each fight."
+    },
+    {
+      "id": "submission_teacher",
+      "name": "Submission Coach",
+      "rarity": "UNCOMMON",
+      "run_only": true,
+      "effects": [
+        {
+          "type": "FIRST_SUBMISSION_CONTROL_BONUS",
+          "amount": 1
+        }
+      ],
+      "text": "The first submission contest each fight gains +1 control."
+    },
+    {
+      "id": "counter_coach",
+      "name": "Counter Specialist",
+      "rarity": "RARE",
+      "run_only": true,
+      "effects": [
+        {
+          "type": "FIRST_REACTION_STAMINA_DISCOUNT",
+          "amount": 1
+        }
+      ],
+      "text": "Your first reaction each fight costs 1 less stamina."
+    },
+    {
+      "id": "cardio_camp",
+      "name": "Altitude Camp",
+      "rarity": "RARE",
+      "run_only": true,
+      "effects": [
+        {
+          "type": "STARTING_FATIGUE_REDUCTION",
+          "amount": 1
+        }
+      ],
+      "text": "Start each fight with 1 less Fatigue (minimum 0)."
+    },
+    {
+      "id": "champion_corner",
+      "name": "Champion Corner",
+      "rarity": "EPIC",
+      "run_only": true,
+      "effects": [
+        {
+          "type": "FIRST_KNOCKDOWN_MOMENTUM",
+          "amount": 1
+        }
+      ],
+      "text": "After you score your first knockdown in a fight, gain 1 Momentum."
+    }
+  ]
+}

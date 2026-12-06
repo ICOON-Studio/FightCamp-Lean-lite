@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/mma-duel/match-command.schema.json",
+  "title": "MMA Duel Match Command",
+  "type": "object",
+  "required": [
+    "type",
+    "match_id",
+    "command_id",
+    "player_id",
+    "expected_state_version",
+    "client_sequence"
+  ],
+  "properties": {
+    "type": {
+      "enum": [
+        "PLAY_CARD",
+        "PLAY_REACTION",
+        "PASS_REACTION",
+        "END_ACTIVATION",
+        "CONCEDE",
+        "SET_READY",
+        "REQUEST_RECONNECT_STATE"
+      ]
+    },
+    "match_id": {
+      "type": "string"
+    },
+    "command_id": {
+      "type": "string"
+    },
+    "player_id": {
+      "type": "string"
+    },
+    "expected_state_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "client_sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "card_instance_id": {
+      "type": "string"
+    },
+    "target_id": {
+      "type": "string"
+    },
+    "selected_zone": {
+      "enum": [
+        "HEAD",
+        "BODY",
+        "LEGS"
+      ]
+    },
+    "selected_mode": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

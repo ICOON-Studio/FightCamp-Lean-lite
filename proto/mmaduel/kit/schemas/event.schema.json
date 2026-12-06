@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/mma-duel/match-event.schema.json",
+  "title": "MMA Duel Match Event",
+  "type": "object",
+  "required": [
+    "event_id",
+    "type",
+    "match_id",
+    "state_version",
+    "sequence",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "match_id": {
+      "type": "string"
+    },
+    "state_version": {
+      "type": "integer"
+    },
+    "sequence": {
+      "type": "integer"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "created_at_utc": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

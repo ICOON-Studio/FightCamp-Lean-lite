@@ -1,0 +1,3051 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "jab",
+      "name": "Jab",
+      "type": "STRIKE",
+      "rarity": "COMMON",
+      "style_tags": [
+        "BOXING",
+        "MMA",
+        "NEUTRAL"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 1,
+      "stamina_cost": 1,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "MID",
+        "CLOSE"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "FAST",
+        "REACTABLE",
+        "COMBO",
+        "PUNCH"
+      ],
+      "requirements": {
+        "target_zone": [
+          "HEAD"
+        ]
+      },
+      "effects": [
+        {
+          "type": "DEAL_DAMAGE",
+          "target": "OPPONENT",
+          "zone": "HEAD",
+          "amount": 2,
+          "attack_accuracy": 2,
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.jab.rules",
+      "text_default": "Deal 2 head damage. Combo starter.",
+      "upgrade": {
+        "max_level": 2,
+        "stacking": "APPLY_LEVEL_1_THEN_LEVEL_2_TO_BASE",
+        "levels": [
+          {
+            "level": 1,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.0.amount",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.0.attack_accuracy",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cross",
+      "name": "Cross",
+      "type": "STRIKE",
+      "rarity": "COMMON",
+      "style_tags": [
+        "BOXING",
+        "MMA",
+        "NEUTRAL"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 1,
+      "stamina_cost": 2,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "MID",
+        "CLOSE"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "REACTABLE",
+        "COMBO",
+        "PUNCH"
+      ],
+      "requirements": {
+        "target_zone": [
+          "HEAD",
+          "BODY"
+        ]
+      },
+      "effects": [
+        {
+          "type": "CONDITIONAL_DAMAGE_BONUS",
+          "condition": {
+            "combo_count_min": 1
+          },
+          "amount": 1
+        },
+        {
+          "type": "DEAL_DAMAGE",
+          "target": "OPPONENT",
+          "zone": "SELECTED",
+          "amount": 3,
+          "attack_accuracy": 2,
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.cross.rules",
+      "text_default": "Deal 3 damage to head or body. +1 damage if Combo count is at least 1.",
+      "upgrade": {
+        "max_level": 2,
+        "stacking": "APPLY_LEVEL_1_THEN_LEVEL_2_TO_BASE",
+        "levels": [
+          {
+            "level": 1,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.1.amount",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "stamina_cost",
+                "value": -1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "high_guard",
+      "name": "High Guard",
+      "type": "REACTION",
+      "rarity": "COMMON",
+      "style_tags": [
+        "BOXING",
+        "KICKBOXING",
+        "MMA",
+        "NEUTRAL"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 0,
+      "stamina_cost": 1,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [],
+      "timing": [
+        "REACTION"
+      ],
+      "tags": [
+        "REACTION",
+        "BLOCK"
+      ],
+      "requirements": {},
+      "effects": [],
+      "reaction": {
+        "kind": "BLOCK",
+        "valid_attack_tags": [
+          "STRIKE"
+        ],
+        "valid_zones": [
+          "HEAD"
+        ],
+        "block_value": 3,
+        "partial_value": 2
+      },
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.high_guard.rules",
+      "text_default": "Reduce incoming head-strike damage by 3 plus your Defense contribution.",
+      "upgrade": {
+        "max_level": 2,
+        "stacking": "APPLY_LEVEL_1_THEN_LEVEL_2_TO_BASE",
+        "levels": [
+          {
+            "level": 1,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "reaction.block_value",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "reaction.partial_value",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "slip",
+      "name": "Slip",
+      "type": "REACTION",
+      "rarity": "COMMON",
+      "style_tags": [
+        "BOXING",
+        "MMA",
+        "NEUTRAL"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 0,
+      "stamina_cost": 1,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [],
+      "timing": [
+        "REACTION"
+      ],
+      "tags": [
+        "REACTION",
+        "EVADE"
+      ],
+      "requirements": {},
+      "effects": [],
+      "reaction": {
+        "kind": "EVADE",
+        "valid_attack_tags": [
+          "PUNCH"
+        ],
+        "stat": "SPEED",
+        "reaction_strength": 2,
+        "full_success": "NEGATE_ATTACK",
+        "partial_effect": {
+          "type": "REDUCE_DAMAGE",
+          "amount": 1
+        }
+      },
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.slip.rules",
+      "text_default": "Contest an incoming punch. Full success negates it.",
+      "upgrade": {
+        "max_level": 2,
+        "stacking": "APPLY_LEVEL_1_THEN_LEVEL_2_TO_BASE",
+        "levels": [
+          {
+            "level": 1,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "reaction.reaction_strength",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "stamina_cost",
+                "value": -1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "reset_distance",
+      "name": "Reset Distance",
+      "type": "MOVEMENT",
+      "rarity": "COMMON",
+      "style_tags": [
+        "BOXING",
+        "KICKBOXING",
+        "MMA",
+        "NEUTRAL"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 1,
+      "stamina_cost": 0,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "MID",
+        "CLOSE"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "MOVEMENT"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "CHANGE_RANGE",
+          "target": "SHARED",
+          "direction": "AWAY",
+          "steps": 1
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.reset_distance.rules",
+      "text_default": "Move one range step away.",
+      "upgrade": null
+    },
+    {
+      "id": "sprawl",
+      "name": "Sprawl",
+      "type": "REACTION",
+      "rarity": "COMMON",
+      "style_tags": [
+        "WRESTLING",
+        "MMA",
+        "NEUTRAL"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 0,
+      "stamina_cost": 2,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [],
+      "timing": [
+        "REACTION"
+      ],
+      "tags": [
+        "REACTION",
+        "SPRAWL"
+      ],
+      "requirements": {},
+      "effects": [],
+      "reaction": {
+        "kind": "SPRAWL",
+        "valid_attack_tags": [
+          "TAKEDOWN"
+        ],
+        "stat": "WRESTLING",
+        "reaction_strength": 2,
+        "full_success": "KEEP_STANDING",
+        "partial_effect": {
+          "type": "ADD_FATIGUE",
+          "target": "ATTACKER",
+          "amount": 1
+        }
+      },
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.sprawl.rules",
+      "text_default": "Defend a takedown attempt.",
+      "upgrade": {
+        "max_level": 2,
+        "stacking": "APPLY_LEVEL_1_THEN_LEVEL_2_TO_BASE",
+        "levels": [
+          {
+            "level": 1,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "reaction.reaction_strength",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "stamina_cost",
+                "value": -1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "recover_breath",
+      "name": "Recover Breath",
+      "type": "RECOVERY",
+      "rarity": "COMMON",
+      "style_tags": [
+        "NEUTRAL",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 1,
+      "stamina_cost": 0,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "ONCE_PER_ACTIVATION"
+      ],
+      "requirements": {
+        "once_per_activation": true
+      },
+      "effects": [
+        {
+          "type": "RESTORE_STAMINA",
+          "target": "SELF",
+          "amount": 3
+        },
+        {
+          "type": "REMOVE_FATIGUE",
+          "target": "SELF",
+          "amount": 1
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.recover_breath.rules",
+      "text_default": "Restore 3 stamina and remove 1 Fatigue.",
+      "upgrade": {
+        "max_level": 2,
+        "stacking": "APPLY_LEVEL_1_THEN_LEVEL_2_TO_BASE",
+        "levels": [
+          {
+            "level": 1,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.0.amount",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.1.amount",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pivot_in",
+      "name": "Step In",
+      "type": "MOVEMENT",
+      "rarity": "COMMON",
+      "style_tags": [
+        "BOXING",
+        "KICKBOXING",
+        "MMA",
+        "NEUTRAL"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 1,
+      "stamina_cost": 0,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "LONG",
+        "MID"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "MOVEMENT"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "CHANGE_RANGE",
+          "target": "SHARED",
+          "direction": "CLOSER",
+          "steps": 1
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.pivot_in.rules",
+      "text_default": "Move one range step closer.",
+      "upgrade": null
+    },
+    {
+      "id": "hook",
+      "name": "Lead Hook",
+      "type": "STRIKE",
+      "rarity": "COMMON",
+      "style_tags": [
+        "BOXING",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 1,
+      "stamina_cost": 2,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "CLOSE"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "REACTABLE",
+        "COMBO",
+        "PUNCH"
+      ],
+      "requirements": {
+        "target_zone": [
+          "HEAD",
+          "BODY"
+        ]
+      },
+      "effects": [
+        {
+          "type": "CONDITIONAL_DAMAGE_BONUS",
+          "condition": {
+            "target_has_status": "EXPOSED"
+          },
+          "amount": 1
+        },
+        {
+          "type": "DEAL_DAMAGE",
+          "target": "OPPONENT",
+          "zone": "SELECTED",
+          "amount": 3,
+          "attack_accuracy": 1,
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.hook.rules",
+      "text_default": "Deal 3 head or body damage. +1 against an Exposed target.",
+      "upgrade": {
+        "max_level": 2,
+        "stacking": "APPLY_LEVEL_1_THEN_LEVEL_2_TO_BASE",
+        "levels": [
+          {
+            "level": 1,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.1.amount",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.1.attack_accuracy",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "body_jab",
+      "name": "Body Jab",
+      "type": "STRIKE",
+      "rarity": "COMMON",
+      "style_tags": [
+        "BOXING",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 1,
+      "stamina_cost": 1,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "MID",
+        "CLOSE"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "FAST",
+        "REACTABLE",
+        "COMBO",
+        "PUNCH"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "DEAL_DAMAGE",
+          "target": "OPPONENT",
+          "zone": "BODY",
+          "amount": 2,
+          "attack_accuracy": 2,
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.body_jab.rules",
+      "text_default": "Deal 2 body damage.",
+      "upgrade": {
+        "max_level": 2,
+        "stacking": "APPLY_LEVEL_1_THEN_LEVEL_2_TO_BASE",
+        "levels": [
+          {
+            "level": 1,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.0.amount",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "stamina_cost",
+                "value": -1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "low_kick",
+      "name": "Low Kick",
+      "type": "STRIKE",
+      "rarity": "COMMON",
+      "style_tags": [
+        "KICKBOXING",
+        "MUAY_THAI",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 1,
+      "stamina_cost": 2,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "MID",
+        "CLOSE"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "REACTABLE",
+        "KICK"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "DEAL_DAMAGE",
+          "target": "OPPONENT",
+          "zone": "LEGS",
+          "amount": 3,
+          "attack_accuracy": 1,
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.low_kick.rules",
+      "text_default": "Deal 3 leg damage.",
+      "upgrade": {
+        "max_level": 2,
+        "stacking": "APPLY_LEVEL_1_THEN_LEVEL_2_TO_BASE",
+        "levels": [
+          {
+            "level": 1,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.0.amount",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.0.attack_accuracy",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "roundhouse",
+      "name": "Roundhouse Kick",
+      "type": "STRIKE",
+      "rarity": "UNCOMMON",
+      "style_tags": [
+        "KICKBOXING",
+        "MUAY_THAI",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 2,
+      "stamina_cost": 3,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "MID"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "SLOW",
+        "REACTABLE",
+        "KICK"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "DEAL_DAMAGE",
+          "target": "OPPONENT",
+          "zone": "SELECTED_HEAD_OR_BODY",
+          "amount": 5,
+          "attack_accuracy": 1,
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.roundhouse.rules",
+      "text_default": "Deal 5 head or body damage. Slow and reactable.",
+      "upgrade": {
+        "max_level": 2,
+        "stacking": "APPLY_LEVEL_1_THEN_LEVEL_2_TO_BASE",
+        "levels": [
+          {
+            "level": 1,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.0.amount",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "stamina_cost",
+                "value": -1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "teep",
+      "name": "Teep",
+      "type": "STRIKE",
+      "rarity": "COMMON",
+      "style_tags": [
+        "KICKBOXING",
+        "MUAY_THAI",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 1,
+      "stamina_cost": 2,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "LONG",
+        "MID"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "FAST",
+        "REACTABLE",
+        "KICK"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "DEAL_DAMAGE",
+          "target": "OPPONENT",
+          "zone": "BODY",
+          "amount": 2,
+          "attack_accuracy": 2,
+          "reactable": true
+        },
+        {
+          "type": "CHANGE_RANGE",
+          "target": "SHARED",
+          "direction": "AWAY",
+          "steps": 1
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.teep.rules",
+      "text_default": "Deal 2 body damage and push the fight one range step away.",
+      "upgrade": {
+        "max_level": 2,
+        "stacking": "APPLY_LEVEL_1_THEN_LEVEL_2_TO_BASE",
+        "levels": [
+          {
+            "level": 1,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.0.amount",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.0.attack_accuracy",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "spinning_back_kick",
+      "name": "Spinning Back Kick",
+      "type": "STRIKE",
+      "rarity": "RARE",
+      "style_tags": [
+        "KICKBOXING",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 2,
+      "stamina_cost": 4,
+      "momentum_cost": 0,
+      "cooldown": 1,
+      "valid_ranges": [
+        "MID"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "SLOW",
+        "REACTABLE",
+        "KICK"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "DEAL_DAMAGE",
+          "target": "OPPONENT",
+          "zone": "BODY",
+          "amount": 6,
+          "attack_accuracy": 0,
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.spinning_back_kick.rules",
+      "text_default": "Deal 6 body damage. Cooldown 1.",
+      "upgrade": null
+    },
+    {
+      "id": "feint",
+      "name": "Shoulder Feint",
+      "type": "SETUP",
+      "rarity": "COMMON",
+      "style_tags": [
+        "BOXING",
+        "KICKBOXING",
+        "MMA",
+        "NEUTRAL"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 1,
+      "stamina_cost": 1,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "LONG",
+        "MID",
+        "CLOSE"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "FEINT"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "BAIT_REACTION_WINDOW",
+          "target": "OPPONENT",
+          "on_pass": [
+            {
+              "type": "ADD_STATUS",
+              "target": "OPPONENT",
+              "status": "EXPOSED",
+              "duration": "UNTIL_NEXT_ATTACK"
+            }
+          ],
+          "on_play": [
+            {
+              "type": "DRAW_CARDS",
+              "target": "SELF",
+              "amount": 1
+            },
+            {
+              "type": "DISCARD_REACTION_CARD",
+              "target": "OPPONENT"
+            }
+          ]
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.feint.rules",
+      "text_default": "The opponent may spend their Reaction Token and discard a Reaction card to avoid being Exposed. If they pass, apply Exposed; if they react, draw 1 card.",
+      "upgrade": null
+    },
+    {
+      "id": "parry",
+      "name": "Lead-Hand Parry",
+      "type": "REACTION",
+      "rarity": "COMMON",
+      "style_tags": [
+        "BOXING",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 0,
+      "stamina_cost": 1,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [],
+      "timing": [
+        "REACTION"
+      ],
+      "tags": [
+        "REACTION",
+        "PARRY"
+      ],
+      "requirements": {},
+      "effects": [],
+      "reaction": {
+        "kind": "PARRY",
+        "valid_attack_tags": [
+          "PUNCH"
+        ],
+        "stat": "SPEED",
+        "reaction_strength": 2,
+        "full_success": "NEGATE_AND_OFF_BALANCE",
+        "partial_effect": {
+          "type": "REDUCE_DAMAGE",
+          "amount": 1
+        }
+      },
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.parry.rules",
+      "text_default": "Contest a punch. Full success negates it and makes the attacker Off-Balance.",
+      "upgrade": {
+        "max_level": 2,
+        "stacking": "APPLY_LEVEL_1_THEN_LEVEL_2_TO_BASE",
+        "levels": [
+          {
+            "level": 1,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "reaction.reaction_strength",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "reaction.partial_effect.amount",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "check_kick",
+      "name": "Check Kick",
+      "type": "REACTION",
+      "rarity": "COMMON",
+      "style_tags": [
+        "KICKBOXING",
+        "MUAY_THAI",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 0,
+      "stamina_cost": 2,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [],
+      "timing": [
+        "REACTION"
+      ],
+      "tags": [
+        "REACTION",
+        "BLOCK",
+        "COUNTER"
+      ],
+      "requirements": {},
+      "effects": [],
+      "reaction": {
+        "kind": "BLOCK",
+        "valid_attack_tags": [
+          "KICK"
+        ],
+        "valid_zones": [
+          "LEGS"
+        ],
+        "block_value": 3,
+        "on_damage_prevented_effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "target": "ATTACKER",
+            "zone": "LEGS",
+            "amount": 1,
+            "unreactable": true
+          }
+        ]
+      },
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.check_kick.rules",
+      "text_default": "Block a kick to the legs for 3 plus your Defense contribution. If the block prevents all damage, deal 1 unreactable leg damage to the kicker.",
+      "upgrade": null
+    },
+    {
+      "id": "underhook",
+      "name": "Underhook Frame",
+      "type": "REACTION",
+      "rarity": "COMMON",
+      "style_tags": [
+        "WRESTLING",
+        "MUAY_THAI",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 0,
+      "stamina_cost": 2,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [],
+      "timing": [
+        "REACTION"
+      ],
+      "tags": [
+        "REACTION",
+        "CLINCH_DEFENSE"
+      ],
+      "requirements": {},
+      "effects": [],
+      "reaction": {
+        "kind": "CLINCH_DEFENSE",
+        "valid_attack_tags": [
+          "CLINCH_ENTRY",
+          "CLINCH_CONTROL",
+          "CLINCH_ESCAPE"
+        ],
+        "stat": "WRESTLING",
+        "reaction_strength": 2,
+        "full_success": "BREAK_OR_PREVENT_CLINCH",
+        "partial_effect": {
+          "type": "CHANGE_CLINCH_CONTROL",
+          "target": "ATTACKER",
+          "amount": -1
+        }
+      },
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.underhook.rules",
+      "text_default": "Defend a clinch entry or reduce the opponent's clinch control.",
+      "upgrade": null
+    },
+    {
+      "id": "hip_escape",
+      "name": "Hip Escape",
+      "type": "REACTION",
+      "rarity": "COMMON",
+      "style_tags": [
+        "BJJ",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 0,
+      "stamina_cost": 1,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [],
+      "timing": [
+        "REACTION"
+      ],
+      "tags": [
+        "REACTION",
+        "GROUND_ESCAPE"
+      ],
+      "requirements": {},
+      "effects": [],
+      "reaction": {
+        "kind": "GROUND_ESCAPE",
+        "valid_attack_tags": [
+          "SUBMISSION",
+          "GROUND_CONTROL",
+          "GROUND_ESCAPE"
+        ],
+        "stat": "GRAPPLING",
+        "reaction_strength": 2,
+        "full_success": "REDUCE_SUBMISSION_OR_ESCAPE_POSITION",
+        "partial_effect": {
+          "type": "REDUCE_SUBMISSION_PROGRESS",
+          "amount": 1
+        }
+      },
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.hip_escape.rules",
+      "text_default": "Escape a submission threat or improve bottom position.",
+      "upgrade": null
+    },
+    {
+      "id": "clinch_entry",
+      "name": "Clinch Entry",
+      "type": "GRAPPLE",
+      "rarity": "COMMON",
+      "style_tags": [
+        "WRESTLING",
+        "MUAY_THAI",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 1,
+      "stamina_cost": 2,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "CLOSE"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "REACTABLE",
+        "CLINCH_ENTRY"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "ENTER_CLINCH",
+          "target": "SHARED",
+          "clinch_type": "NEUTRAL",
+          "attack_control": 2,
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.clinch_entry.rules",
+      "text_default": "Enter a neutral clinch.",
+      "upgrade": {
+        "max_level": 2,
+        "stacking": "APPLY_LEVEL_1_THEN_LEVEL_2_TO_BASE",
+        "levels": [
+          {
+            "level": 1,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.0.attack_control",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "stamina_cost",
+                "value": -1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "single_leg",
+      "name": "Single-Leg Shot",
+      "type": "GRAPPLE",
+      "rarity": "COMMON",
+      "style_tags": [
+        "WRESTLING",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 2,
+      "stamina_cost": 3,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "MID",
+        "CLOSE"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "REACTABLE",
+        "TAKEDOWN",
+        "SLOW"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "START_TAKEDOWN",
+          "target": "OPPONENT",
+          "takedown_type": "SINGLE_LEG",
+          "control": 2,
+          "reactable": true,
+          "success_position": "OPEN_GUARD",
+          "success_top": "SELF"
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.single_leg.rules",
+      "text_default": "Attempt a single-leg takedown.",
+      "upgrade": {
+        "max_level": 2,
+        "stacking": "APPLY_LEVEL_1_THEN_LEVEL_2_TO_BASE",
+        "levels": [
+          {
+            "level": 1,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.0.control",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "stamina_cost",
+                "value": -1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "double_leg",
+      "name": "Double-Leg Takedown",
+      "type": "GRAPPLE",
+      "rarity": "UNCOMMON",
+      "style_tags": [
+        "WRESTLING",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 2,
+      "stamina_cost": 4,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "MID"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "REACTABLE",
+        "TAKEDOWN",
+        "SLOW"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "START_TAKEDOWN",
+          "target": "OPPONENT",
+          "takedown_type": "DOUBLE_LEG",
+          "control": 3,
+          "reactable": true,
+          "success_position": "OPEN_GUARD",
+          "success_top": "SELF"
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.double_leg.rules",
+      "text_default": "Attempt a powerful double-leg takedown.",
+      "upgrade": {
+        "max_level": 2,
+        "stacking": "APPLY_LEVEL_1_THEN_LEVEL_2_TO_BASE",
+        "levels": [
+          {
+            "level": 1,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.0.control",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "ap_cost",
+                "value": -1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "knee_clinch",
+      "name": "Clinch Knee",
+      "type": "STRIKE",
+      "rarity": "COMMON",
+      "style_tags": [
+        "MUAY_THAI",
+        "WRESTLING",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 1,
+      "stamina_cost": 2,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [
+        "CLINCH"
+      ],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "REACTABLE",
+        "KNEE"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "DEAL_DAMAGE",
+          "target": "OPPONENT",
+          "zone": "BODY",
+          "amount": 3,
+          "attack_accuracy": 1,
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.knee_clinch.rules",
+      "text_default": "Deal 3 body damage from the clinch.",
+      "upgrade": null
+    },
+    {
+      "id": "dirty_boxing",
+      "name": "Dirty Boxing",
+      "type": "STRIKE",
+      "rarity": "COMMON",
+      "style_tags": [
+        "BOXING",
+        "WRESTLING",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 1,
+      "stamina_cost": 2,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [
+        "CLINCH"
+      ],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "REACTABLE",
+        "PUNCH",
+        "COMBO"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "CONDITIONAL_DAMAGE_BONUS",
+          "condition": {
+            "self_is_clinch_controller": true
+          },
+          "amount": 1
+        },
+        {
+          "type": "DEAL_DAMAGE",
+          "target": "OPPONENT",
+          "zone": "HEAD",
+          "amount": 3,
+          "attack_accuracy": 1,
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.dirty_boxing.rules",
+      "text_default": "Deal 3 head damage; +1 if you control the clinch.",
+      "upgrade": null
+    },
+    {
+      "id": "guard_pass",
+      "name": "Guard Pass",
+      "type": "GRAPPLE",
+      "rarity": "COMMON",
+      "style_tags": [
+        "WRESTLING",
+        "BJJ",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 2,
+      "stamina_cost": 2,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [
+        "OPEN_GUARD",
+        "CLOSED_GUARD"
+      ],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "REACTABLE",
+        "GROUND_CONTROL"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "CHANGE_GROUND_POSITION",
+          "target": "SHARED",
+          "contest_stat": "GRAPPLING",
+          "control": 2,
+          "success_position": "HALF_GUARD",
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.guard_pass.rules",
+      "text_default": "Attempt to pass guard into Half Guard.",
+      "upgrade": {
+        "max_level": 2,
+        "stacking": "APPLY_LEVEL_1_THEN_LEVEL_2_TO_BASE",
+        "levels": [
+          {
+            "level": 1,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.0.control",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "stamina_cost",
+                "value": -1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "side_control_advance",
+      "name": "Advance to Mount",
+      "type": "GRAPPLE",
+      "rarity": "UNCOMMON",
+      "style_tags": [
+        "WRESTLING",
+        "BJJ",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 2,
+      "stamina_cost": 3,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [
+        "SIDE_CONTROL"
+      ],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "REACTABLE",
+        "GROUND_CONTROL",
+        "TOP_ONLY"
+      ],
+      "requirements": {
+        "self_must_be_top": true
+      },
+      "effects": [
+        {
+          "type": "CHANGE_GROUND_POSITION",
+          "target": "SHARED",
+          "contest_stat": "GRAPPLING",
+          "control": 2,
+          "success_position": "MOUNT",
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.side_control_advance.rules",
+      "text_default": "Advance from side control to mount.",
+      "upgrade": null
+    },
+    {
+      "id": "ground_pound",
+      "name": "Ground and Pound",
+      "type": "STRIKE",
+      "rarity": "COMMON",
+      "style_tags": [
+        "WRESTLING",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 1,
+      "stamina_cost": 2,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [
+        "SIDE_CONTROL",
+        "MOUNT"
+      ],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "REACTABLE",
+        "TOP_ONLY",
+        "GROUND_STRIKE"
+      ],
+      "requirements": {
+        "self_must_be_top": true
+      },
+      "effects": [
+        {
+          "type": "DEAL_DAMAGE",
+          "target": "OPPONENT",
+          "zone": "HEAD",
+          "amount": 3,
+          "attack_accuracy": 1,
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.ground_pound.rules",
+      "text_default": "Deal 3 head damage from top position.",
+      "upgrade": {
+        "max_level": 2,
+        "stacking": "APPLY_LEVEL_1_THEN_LEVEL_2_TO_BASE",
+        "levels": [
+          {
+            "level": 1,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.0.amount",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.0.attack_accuracy",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "armbar",
+      "name": "Armbar Attempt",
+      "type": "SUBMISSION",
+      "rarity": "UNCOMMON",
+      "style_tags": [
+        "BJJ",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 2,
+      "stamina_cost": 3,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [
+        "CLOSED_GUARD",
+        "MOUNT"
+      ],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "REACTABLE",
+        "SUBMISSION"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "CREATE_SUBMISSION",
+          "target": "OPPONENT",
+          "submission_type": "ARMBAR",
+          "progress": 1,
+          "attack_control": 2,
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.armbar.rules",
+      "text_default": "Create or advance an Armbar threat by 1.",
+      "upgrade": {
+        "max_level": 2,
+        "stacking": "APPLY_LEVEL_1_THEN_LEVEL_2_TO_BASE",
+        "levels": [
+          {
+            "level": 1,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.0.attack_control",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "stamina_cost",
+                "value": -1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rear_naked_choke",
+      "name": "Rear Naked Choke",
+      "type": "SUBMISSION",
+      "rarity": "RARE",
+      "style_tags": [
+        "BJJ",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 2,
+      "stamina_cost": 3,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [
+        "BACK_CONTROL"
+      ],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "REACTABLE",
+        "SUBMISSION",
+        "TOP_ONLY"
+      ],
+      "requirements": {
+        "self_must_be_top": true
+      },
+      "effects": [
+        {
+          "type": "CREATE_SUBMISSION",
+          "target": "OPPONENT",
+          "submission_type": "REAR_NAKED_CHOKE",
+          "progress": 1,
+          "attack_control": 3,
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.rear_naked_choke.rules",
+      "text_default": "Create or advance a Rear Naked Choke threat by 1.",
+      "upgrade": {
+        "max_level": 2,
+        "stacking": "APPLY_LEVEL_1_THEN_LEVEL_2_TO_BASE",
+        "levels": [
+          {
+            "level": 1,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.0.attack_control",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "stamina_cost",
+                "value": -1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridge_escape",
+      "name": "Bridge and Roll",
+      "type": "GRAPPLE",
+      "rarity": "COMMON",
+      "style_tags": [
+        "BJJ",
+        "WRESTLING",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 2,
+      "stamina_cost": 2,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [
+        "MOUNT"
+      ],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "BOTTOM_ONLY",
+        "REACTABLE",
+        "GROUND_ESCAPE"
+      ],
+      "requirements": {
+        "self_must_be_bottom": true
+      },
+      "effects": [
+        {
+          "type": "SWAP_TOP_CONTROL",
+          "target": "SHARED",
+          "contest_stat": "GRAPPLING",
+          "control": 2,
+          "success_position": "HALF_GUARD",
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.bridge_escape.rules",
+      "text_default": "Attempt to reverse mount into Half Guard with you on top.",
+      "upgrade": null
+    },
+    {
+      "id": "technical_standup",
+      "name": "Technical Stand-Up",
+      "type": "MOVEMENT",
+      "rarity": "COMMON",
+      "style_tags": [
+        "BJJ",
+        "MMA",
+        "KICKBOXING"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 2,
+      "stamina_cost": 2,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [
+        "OPEN_GUARD",
+        "CLOSED_GUARD",
+        "HALF_GUARD"
+      ],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "BOTTOM_ONLY",
+        "REACTABLE",
+        "GROUND_ESCAPE"
+      ],
+      "requirements": {
+        "self_must_be_bottom": true
+      },
+      "effects": [
+        {
+          "type": "STAND_UP",
+          "target": "SELF",
+          "contest_stat": "GRAPPLING",
+          "control": 2,
+          "success_range": "CLOSE",
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.technical_standup.rules",
+      "text_default": "Attempt to stand up from bottom position.",
+      "upgrade": null
+    },
+    {
+      "id": "focus",
+      "name": "Focus",
+      "type": "SETUP",
+      "rarity": "COMMON",
+      "style_tags": [
+        "BOXING",
+        "KICKBOXING",
+        "WRESTLING",
+        "BJJ",
+        "MMA",
+        "NEUTRAL"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 1,
+      "stamina_cost": 1,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "ONCE_PER_ACTIVATION"
+      ],
+      "requirements": {
+        "once_per_activation": true
+      },
+      "effects": [
+        {
+          "type": "ADD_TEMP_MODIFIER",
+          "target": "SELF",
+          "stat": "STRIKE_ATTACK_SCORE",
+          "amount": 2,
+          "uses": 1,
+          "expires": "ON_NEXT_STRIKE"
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.focus.rules",
+      "text_default": "Your next strike this activation gains +2 Strike Attack Score.",
+      "upgrade": {
+        "max_level": 2,
+        "stacking": "APPLY_LEVEL_1_THEN_LEVEL_2_TO_BASE",
+        "levels": [
+          {
+            "level": 1,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "effects.0.amount",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "changes": [
+              {
+                "operation": "ADD",
+                "path": "stamina_cost",
+                "value": -1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "combo_flurry",
+      "name": "Combination Flurry",
+      "type": "STRIKE",
+      "rarity": "RARE",
+      "style_tags": [
+        "BOXING",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 2,
+      "stamina_cost": 3,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "CLOSE"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "SLOW",
+        "REACTABLE",
+        "COMBO",
+        "FINISHER"
+      ],
+      "requirements": {
+        "combo_count_min": 1
+      },
+      "effects": [
+        {
+          "type": "DEAL_DAMAGE_SEQUENCE",
+          "target": "OPPONENT",
+          "zone": "HEAD",
+          "hits": [
+            2,
+            2
+          ],
+          "attack_accuracy": 1,
+          "reactable": true
+        },
+        {
+          "type": "CONSUME_COMBO",
+          "target": "SELF"
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.combo_flurry.rules",
+      "text_default": "Requires Combo count 1+. Deal two 2-damage head hits and consume Combo.",
+      "upgrade": null
+    },
+    {
+      "id": "sig_pocket_pressure",
+      "name": "Pocket Pressure",
+      "type": "SETUP",
+      "rarity": "SIGNATURE",
+      "style_tags": [
+        "BOXING",
+        "MMA"
+      ],
+      "allowed_fighters": [
+        "fighter_pressure_boxer"
+      ],
+      "ap_cost": 1,
+      "stamina_cost": 1,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "CLOSE"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "SIGNATURE",
+        "ONCE_PER_ACTIVATION"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "ADD_TEMP_MODIFIER",
+          "target": "SELF",
+          "stat": "STRIKE_DAMAGE",
+          "amount": 1,
+          "uses": 1,
+          "expires": "ON_NEXT_STRIKE"
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER"
+      ],
+      "text_key": "card.sig_pocket_pressure.rules",
+      "text_default": "Your next close-range strike this activation gains +1 damage.",
+      "upgrade": null
+    },
+    {
+      "id": "sig_body_attack",
+      "name": "Dig to the Body",
+      "type": "STRIKE",
+      "rarity": "SIGNATURE",
+      "style_tags": [
+        "BOXING",
+        "MMA"
+      ],
+      "allowed_fighters": [
+        "fighter_pressure_boxer"
+      ],
+      "ap_cost": 1,
+      "stamina_cost": 2,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "MID",
+        "CLOSE"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "SIGNATURE",
+        "REACTABLE",
+        "COMBO",
+        "PUNCH"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "DEAL_DAMAGE",
+          "target": "OPPONENT",
+          "zone": "BODY",
+          "amount": 4,
+          "attack_accuracy": 1,
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER"
+      ],
+      "text_key": "card.sig_body_attack.rules",
+      "text_default": "Deal 4 body damage.",
+      "upgrade": null
+    },
+    {
+      "id": "sig_range_trap",
+      "name": "Range Trap",
+      "type": "SETUP",
+      "rarity": "SIGNATURE",
+      "style_tags": [
+        "KICKBOXING",
+        "MMA"
+      ],
+      "allowed_fighters": [
+        "fighter_kickboxer"
+      ],
+      "ap_cost": 1,
+      "stamina_cost": 1,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "LONG",
+        "MID"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "SIGNATURE",
+        "ONCE_PER_ACTIVATION"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "ADD_TEMP_MODIFIER",
+          "target": "SELF",
+          "stat": "KICK_ATTACK_SCORE",
+          "amount": 2,
+          "uses": 1,
+          "expires": "ON_NEXT_KICK"
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER"
+      ],
+      "text_key": "card.sig_range_trap.rules",
+      "text_default": "Your next kick this activation gains +2 Strike Attack Score.",
+      "upgrade": null
+    },
+    {
+      "id": "sig_spinning_kick",
+      "name": "Switch-Kick Finish",
+      "type": "STRIKE",
+      "rarity": "SIGNATURE",
+      "style_tags": [
+        "KICKBOXING",
+        "MMA"
+      ],
+      "allowed_fighters": [
+        "fighter_kickboxer"
+      ],
+      "ap_cost": 2,
+      "stamina_cost": 4,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "MID"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "SIGNATURE",
+        "SLOW",
+        "REACTABLE",
+        "KICK",
+        "FINISHER"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "CONDITIONAL_DAMAGE_BONUS",
+          "condition": {
+            "combo_count_min": 2
+          },
+          "amount": 1
+        },
+        {
+          "type": "DEAL_DAMAGE",
+          "target": "OPPONENT",
+          "zone": "HEAD",
+          "amount": 5,
+          "attack_accuracy": 1,
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER"
+      ],
+      "text_key": "card.sig_spinning_kick.rules",
+      "text_default": "Deal 5 head damage. +1 if Combo count is at least 2.",
+      "upgrade": null
+    },
+    {
+      "id": "sig_chain_shot",
+      "name": "Chain Shot",
+      "type": "GRAPPLE",
+      "rarity": "SIGNATURE",
+      "style_tags": [
+        "WRESTLING",
+        "MMA"
+      ],
+      "allowed_fighters": [
+        "fighter_chain_wrestler"
+      ],
+      "ap_cost": 2,
+      "stamina_cost": 3,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "MID",
+        "CLOSE"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "SIGNATURE",
+        "REACTABLE",
+        "TAKEDOWN"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "START_TAKEDOWN",
+          "target": "OPPONENT",
+          "takedown_type": "CHAIN_SHOT",
+          "control": 3,
+          "reactable": true,
+          "success_position": "HALF_GUARD",
+          "success_top": "SELF"
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER"
+      ],
+      "text_key": "card.sig_chain_shot.rules",
+      "text_default": "Attempt a chain takedown; success enters Half Guard with you on top.",
+      "upgrade": null
+    },
+    {
+      "id": "sig_top_pressure",
+      "name": "Top Pressure",
+      "type": "GRAPPLE",
+      "rarity": "SIGNATURE",
+      "style_tags": [
+        "WRESTLING",
+        "MMA"
+      ],
+      "allowed_fighters": [
+        "fighter_chain_wrestler"
+      ],
+      "ap_cost": 1,
+      "stamina_cost": 2,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [
+        "OPEN_GUARD",
+        "HALF_GUARD",
+        "SIDE_CONTROL"
+      ],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "SIGNATURE",
+        "TOP_ONLY",
+        "ONCE_PER_ACTIVATION"
+      ],
+      "requirements": {
+        "self_must_be_top": true,
+        "once_per_activation": true
+      },
+      "effects": [
+        {
+          "type": "ADD_TEMP_MODIFIER",
+          "target": "SELF",
+          "stat": "GROUND_CONTROL_SCORE",
+          "amount": 2,
+          "uses": 1,
+          "expires": "ON_NEXT_GROUND_CONTEST"
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER"
+      ],
+      "text_key": "card.sig_top_pressure.rules",
+      "text_default": "Your next ground-control contest this activation gains +2.",
+      "upgrade": null
+    },
+    {
+      "id": "sig_guard_trap",
+      "name": "Guard Trap",
+      "type": "SETUP",
+      "rarity": "SIGNATURE",
+      "style_tags": [
+        "BJJ",
+        "MMA"
+      ],
+      "allowed_fighters": [
+        "fighter_bjj_technician"
+      ],
+      "ap_cost": 1,
+      "stamina_cost": 1,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [
+        "OPEN_GUARD",
+        "CLOSED_GUARD"
+      ],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "SIGNATURE",
+        "BOTTOM_ONLY",
+        "ONCE_PER_ROUND"
+      ],
+      "requirements": {
+        "self_must_be_bottom": true,
+        "once_per_round": true
+      },
+      "effects": [
+        {
+          "type": "ADD_TEMP_MODIFIER",
+          "target": "SELF",
+          "stat": "SUBMISSION_SCORE",
+          "amount": 2,
+          "uses": 1,
+          "expires": "ON_NEXT_SUBMISSION"
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER"
+      ],
+      "text_key": "card.sig_guard_trap.rules",
+      "text_default": "Your next submission attempt gains +2 control score.",
+      "upgrade": null
+    },
+    {
+      "id": "sig_triangle",
+      "name": "Triangle Choke",
+      "type": "SUBMISSION",
+      "rarity": "SIGNATURE",
+      "style_tags": [
+        "BJJ",
+        "MMA"
+      ],
+      "allowed_fighters": [
+        "fighter_bjj_technician"
+      ],
+      "ap_cost": 2,
+      "stamina_cost": 3,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [
+        "CLOSED_GUARD"
+      ],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "SIGNATURE",
+        "BOTTOM_ONLY",
+        "REACTABLE",
+        "SUBMISSION"
+      ],
+      "requirements": {
+        "self_must_be_bottom": true
+      },
+      "effects": [
+        {
+          "type": "CREATE_SUBMISSION",
+          "target": "OPPONENT",
+          "submission_type": "TRIANGLE_CHOKE",
+          "progress": 1,
+          "attack_control": 3,
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER"
+      ],
+      "text_key": "card.sig_triangle.rules",
+      "text_default": "Create or advance a Triangle Choke threat by 1.",
+      "upgrade": null
+    },
+    {
+      "id": "close_guard",
+      "name": "Close Guard",
+      "type": "GRAPPLE",
+      "rarity": "COMMON",
+      "style_tags": [
+        "BJJ",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 1,
+      "stamina_cost": 1,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [
+        "OPEN_GUARD"
+      ],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "BOTTOM_ONLY",
+        "REACTABLE",
+        "GROUND_CONTROL"
+      ],
+      "requirements": {
+        "self_must_be_bottom": true
+      },
+      "effects": [
+        {
+          "type": "CHANGE_GROUND_POSITION",
+          "target": "SHARED",
+          "success_position": "CLOSED_GUARD",
+          "contest_stat": "GRAPPLING",
+          "control": 1,
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.close_guard.rules",
+      "text_default": "From bottom Open Guard, attempt to close your guard.",
+      "upgrade": null
+    },
+    {
+      "id": "half_guard_pass",
+      "name": "Half-Guard Pass",
+      "type": "GRAPPLE",
+      "rarity": "COMMON",
+      "style_tags": [
+        "WRESTLING",
+        "BJJ",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 2,
+      "stamina_cost": 2,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [
+        "HALF_GUARD"
+      ],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "TOP_ONLY",
+        "REACTABLE",
+        "GROUND_CONTROL"
+      ],
+      "requirements": {
+        "self_must_be_top": true
+      },
+      "effects": [
+        {
+          "type": "CHANGE_GROUND_POSITION",
+          "target": "SHARED",
+          "success_position": "SIDE_CONTROL",
+          "contest_stat": "GRAPPLING",
+          "control": 2,
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.half_guard_pass.rules",
+      "text_default": "From top Half Guard, attempt to pass to Side Control.",
+      "upgrade": null
+    },
+    {
+      "id": "back_take",
+      "name": "Take the Back",
+      "type": "GRAPPLE",
+      "rarity": "UNCOMMON",
+      "style_tags": [
+        "WRESTLING",
+        "BJJ",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 2,
+      "stamina_cost": 3,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [
+        "SIDE_CONTROL"
+      ],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "TOP_ONLY",
+        "REACTABLE",
+        "GROUND_CONTROL"
+      ],
+      "requirements": {
+        "self_must_be_top": true
+      },
+      "effects": [
+        {
+          "type": "CHANGE_GROUND_POSITION",
+          "target": "SHARED",
+          "success_position": "BACK_CONTROL",
+          "contest_stat": "GRAPPLING",
+          "control": 3,
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.back_take.rules",
+      "text_default": "From top Side Control, attempt to take the back.",
+      "upgrade": null
+    },
+    {
+      "id": "shrimp_escape",
+      "name": "Shrimp Escape",
+      "type": "GRAPPLE",
+      "rarity": "COMMON",
+      "style_tags": [
+        "BJJ",
+        "WRESTLING",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 2,
+      "stamina_cost": 2,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [
+        "HALF_GUARD",
+        "SIDE_CONTROL",
+        "MOUNT",
+        "BACK_CONTROL"
+      ],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "BOTTOM_ONLY",
+        "REACTABLE",
+        "GROUND_ESCAPE"
+      ],
+      "requirements": {
+        "self_must_be_bottom": true
+      },
+      "effects": [
+        {
+          "type": "GROUND_ESCAPE",
+          "target": "SELF",
+          "contest_stat": "GRAPPLING",
+          "control": 2,
+          "success_position_by_current": {
+            "HALF_GUARD": "OPEN_GUARD",
+            "SIDE_CONTROL": "HALF_GUARD",
+            "MOUNT": "HALF_GUARD",
+            "BACK_CONTROL": "HALF_GUARD"
+          },
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.shrimp_escape.rules",
+      "text_default": "Attempt to recover guard from a disadvantaged bottom position.",
+      "upgrade": null
+    },
+    {
+      "id": "body_lock_takedown",
+      "name": "Body-Lock Takedown",
+      "type": "GRAPPLE",
+      "rarity": "UNCOMMON",
+      "style_tags": [
+        "WRESTLING",
+        "JUDO",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 2,
+      "stamina_cost": 3,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [
+        "CLINCH"
+      ],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "TAKEDOWN",
+        "REACTABLE",
+        "SLOW"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "START_TAKEDOWN",
+          "target": "OPPONENT",
+          "takedown_type": "BODY_LOCK",
+          "control": 3,
+          "reactable": true,
+          "success_position": "HALF_GUARD",
+          "success_top": "SELF"
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.body_lock_takedown.rules",
+      "text_default": "From the clinch, attempt a body-lock takedown.",
+      "upgrade": null
+    },
+    {
+      "id": "pummel",
+      "name": "Pummel for Underhooks",
+      "type": "GRAPPLE",
+      "rarity": "COMMON",
+      "style_tags": [
+        "WRESTLING",
+        "MUAY_THAI",
+        "MMA"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 1,
+      "stamina_cost": 1,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [
+        "CLINCH"
+      ],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "CLINCH_CONTROL"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "CHANGE_CLINCH_CONTROL",
+          "target": "SELF",
+          "amount": 1,
+          "maximum": 2
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.pummel.rules",
+      "text_default": "Increase your clinch advantage by 1, up to 2.",
+      "upgrade": null
+    },
+    {
+      "id": "break_clinch",
+      "name": "Break the Clinch",
+      "type": "MOVEMENT",
+      "rarity": "COMMON",
+      "style_tags": [
+        "BOXING",
+        "KICKBOXING",
+        "WRESTLING",
+        "MMA",
+        "NEUTRAL"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 1,
+      "stamina_cost": 1,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [],
+      "valid_positions": [
+        "CLINCH"
+      ],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "CLINCH_ESCAPE",
+        "REACTABLE"
+      ],
+      "requirements": {},
+      "effects": [
+        {
+          "type": "BREAK_CLINCH",
+          "target": "SHARED",
+          "contest_stat": "WRESTLING",
+          "control": 2,
+          "success_range": "CLOSE",
+          "reactable": true
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.break_clinch.rules",
+      "text_default": "Attempt to break the clinch and return to Close range.",
+      "upgrade": null
+    },
+    {
+      "id": "circle_out",
+      "name": "Circle Out",
+      "type": "MOVEMENT",
+      "rarity": "COMMON",
+      "style_tags": [
+        "BOXING",
+        "KICKBOXING",
+        "MMA",
+        "NEUTRAL"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 1,
+      "stamina_cost": 1,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "LONG",
+        "MID",
+        "CLOSE"
+      ],
+      "valid_positions": [],
+      "timing": [
+        "PLAY"
+      ],
+      "tags": [
+        "MOVEMENT",
+        "WALL"
+      ],
+      "requirements": {
+        "requires_arena_edge_self": true
+      },
+      "effects": [
+        {
+          "type": "SET_ARENA_ZONE",
+          "target": "SELF",
+          "zone": "CENTER"
+        },
+        {
+          "type": "CHANGE_RANGE",
+          "target": "SHARED",
+          "direction": "AWAY",
+          "steps": 1
+        }
+      ],
+      "reaction": null,
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.circle_out.rules",
+      "text_default": "Move off the cage edge and create space.",
+      "upgrade": null
+    },
+    {
+      "id": "counter_hook",
+      "name": "Counter Hook",
+      "type": "REACTION",
+      "rarity": "UNCOMMON",
+      "style_tags": [
+        "BOXING",
+        "MMA",
+        "NEUTRAL"
+      ],
+      "allowed_fighters": "*",
+      "ap_cost": 0,
+      "stamina_cost": 2,
+      "momentum_cost": 0,
+      "cooldown": 0,
+      "valid_ranges": [
+        "MID",
+        "CLOSE"
+      ],
+      "valid_positions": [
+        "STANDING"
+      ],
+      "timing": [
+        "REACTION"
+      ],
+      "tags": [
+        "REACTION",
+        "PARRY",
+        "COUNTER",
+        "PUNCH"
+      ],
+      "requirements": {
+        "requires_reaction_token": true
+      },
+      "effects": [],
+      "reaction": {
+        "kind": "PARRY",
+        "valid_attack_tags": [
+          "PUNCH"
+        ],
+        "stat": "SPEED",
+        "reaction_strength": 2,
+        "full_success": "NEGATE_AND_COUNTER",
+        "on_full_success_effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "target": "ATTACKER",
+            "zone": "HEAD",
+            "amount": 2,
+            "attack_accuracy": 0,
+            "unreactable": true
+          }
+        ],
+        "partial_effect": {
+          "type": "REDUCE_DAMAGE",
+          "amount": 1
+        }
+      },
+      "format_legal": [
+        "STANDARD",
+        "CAREER",
+        "CHALLENGE"
+      ],
+      "text_key": "card.counter_hook",
+      "text_default": "On a full PARRY success, negate the punch and deal 2 unreactable head damage to the attacker.",
+      "upgrade": null
+    }
+  ]
+}

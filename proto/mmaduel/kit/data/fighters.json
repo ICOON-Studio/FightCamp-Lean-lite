@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "fighters": [
+    {
+      "id": "fighter_pressure_boxer",
+      "name": "Pressure Boxer",
+      "archetype": "PRESSURE_BOXER",
+      "stats": {
+        "power": 4,
+        "speed": 4,
+        "accuracy": 4,
+        "wrestling": 2,
+        "grappling": 1,
+        "defense": 3,
+        "cardio": 3,
+        "composure": 3
+      },
+      "primary_style": "BOXING",
+      "secondary_styles": [
+        "MMA",
+        "NEUTRAL"
+      ],
+      "passive_ability": {
+        "id": "pocket_pressure_passive",
+        "name": "Pressure Chain",
+        "trigger": "AFTER_SUCCESSFUL_CLOSE_STRIKE",
+        "conditions": {
+          "damage_dealt_min": 2,
+          "once_per_activation": true
+        },
+        "effects": [
+          {
+            "type": "GAIN_MOMENTUM",
+            "target": "SELF",
+            "amount": 1
+          }
+        ]
+      },
+      "signature_card_ids": [
+        "sig_pocket_pressure",
+        "sig_body_attack"
+      ],
+      "core_deck_ids": [
+        "jab",
+        "jab",
+        "cross",
+        "high_guard",
+        "slip",
+        "reset_distance",
+        "sprawl",
+        "recover_breath"
+      ],
+      "recommended_flex_cards": [
+        "hook",
+        "body_jab",
+        "feint",
+        "parry",
+        "low_kick",
+        "clinch_entry",
+        "dirty_boxing",
+        "focus",
+        "teep",
+        "combo_flurry"
+      ]
+    },
+    {
+      "id": "fighter_kickboxer",
+      "name": "Range Kickboxer",
+      "archetype": "RANGE_KICKBOXER",
+      "stats": {
+        "power": 4,
+        "speed": 4,
+        "accuracy": 3,
+        "wrestling": 2,
+        "grappling": 2,
+        "defense": 3,
+        "cardio": 4,
+        "composure": 3
+      },
+      "primary_style": "KICKBOXING",
+      "secondary_styles": [
+        "MUAY_THAI",
+        "MMA",
+        "NEUTRAL"
+      ],
+      "passive_ability": {
+        "id": "range_trap_passive",
+        "name": "Range Reader",
+        "trigger": "AFTER_RANGE_CHANGE",
+        "conditions": {
+          "new_range_in": [
+            "LONG",
+            "MID"
+          ],
+          "previous_range_in": [
+            "LONG",
+            "MID"
+          ],
+          "once_per_activation": true
+        },
+        "effects": [
+          {
+            "type": "ADD_TEMP_MODIFIER",
+            "target": "SELF",
+            "stat": "KICK_ATTACK_SCORE",
+            "amount": 1,
+            "uses": 1,
+            "expires": "ON_NEXT_KICK"
+          }
+        ]
+      },
+      "signature_card_ids": [
+        "sig_range_trap",
+        "sig_spinning_kick"
+      ],
+      "core_deck_ids": [
+        "jab",
+        "jab",
+        "cross",
+        "high_guard",
+        "slip",
+        "reset_distance",
+        "sprawl",
+        "recover_breath"
+      ],
+      "recommended_flex_cards": [
+        "low_kick",
+        "roundhouse",
+        "teep",
+        "check_kick",
+        "pivot_in",
+        "feint",
+        "focus",
+        "clinch_entry",
+        "single_leg",
+        "body_jab"
+      ]
+    },
+    {
+      "id": "fighter_chain_wrestler",
+      "name": "Chain Wrestler",
+      "archetype": "CHAIN_WRESTLER",
+      "stats": {
+        "power": 3,
+        "speed": 3,
+        "accuracy": 3,
+        "wrestling": 5,
+        "grappling": 3,
+        "defense": 4,
+        "cardio": 4,
+        "composure": 3
+      },
+      "primary_style": "WRESTLING",
+      "secondary_styles": [
+        "MMA",
+        "BJJ",
+        "NEUTRAL"
+      ],
+      "passive_ability": {
+        "id": "chain_wrestling_passive",
+        "name": "Chain Wrestling",
+        "trigger": "AFTER_FAILED_TAKEDOWN",
+        "conditions": {
+          "once_per_activation": true
+        },
+        "effects": [
+          {
+            "type": "ADD_TEMP_COST_MODIFIER",
+            "target": "SELF",
+            "stat": "NEXT_TAKEDOWN_STAMINA_COST",
+            "amount": -1,
+            "uses": 1,
+            "expires": "ON_NEXT_TAKEDOWN"
+          }
+        ]
+      },
+      "signature_card_ids": [
+        "sig_chain_shot",
+        "sig_top_pressure"
+      ],
+      "core_deck_ids": [
+        "jab",
+        "jab",
+        "cross",
+        "high_guard",
+        "slip",
+        "reset_distance",
+        "sprawl",
+        "recover_breath"
+      ],
+      "recommended_flex_cards": [
+        "clinch_entry",
+        "single_leg",
+        "double_leg",
+        "underhook",
+        "guard_pass",
+        "ground_pound",
+        "dirty_boxing",
+        "side_control_advance",
+        "technical_standup",
+        "hip_escape"
+      ]
+    },
+    {
+      "id": "fighter_bjj_technician",
+      "name": "BJJ Technician",
+      "archetype": "BJJ_TECHNICIAN",
+      "stats": {
+        "power": 2,
+        "speed": 3,
+        "accuracy": 3,
+        "wrestling": 3,
+        "grappling": 5,
+        "defense": 4,
+        "cardio": 4,
+        "composure": 4
+      },
+      "primary_style": "BJJ",
+      "secondary_styles": [
+        "WRESTLING",
+        "MMA",
+        "NEUTRAL"
+      ],
+      "passive_ability": {
+        "id": "submission_chain_passive",
+        "name": "Submission Chain",
+        "trigger": "BEFORE_SUBMISSION_PLAY",
+        "conditions": {
+          "self_is_bottom": true,
+          "once_per_round": true
+        },
+        "effects": [
+          {
+            "type": "ADD_TEMP_COST_MODIFIER",
+            "target": "SELF",
+            "stat": "NEXT_SUBMISSION_STAMINA_COST",
+            "amount": -1,
+            "uses": 1,
+            "expires": "ON_NEXT_SUBMISSION"
+          }
+        ]
+      },
+      "signature_card_ids": [
+        "sig_guard_trap",
+        "sig_triangle"
+      ],
+      "core_deck_ids": [
+        "jab",
+        "jab",
+        "cross",
+        "high_guard",
+        "slip",
+        "reset_distance",
+        "sprawl",
+        "recover_breath"
+      ],
+      "recommended_flex_cards": [
+        "clinch_entry",
+        "single_leg",
+        "guard_pass",
+        "armbar",
+        "rear_naked_choke",
+        "hip_escape",
+        "bridge_escape",
+        "technical_standup",
+        "underhook",
+        "focus"
+      ]
+    }
+  ]
+}

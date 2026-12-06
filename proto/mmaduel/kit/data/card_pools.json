@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "pools": [
+    {
+      "id": "GROUND_ESCAPE",
+      "format": "CAREER",
+      "filters": {
+        "tags_any": [
+          "GROUND_ESCAPE"
+        ],
+        "types_any": [
+          "REACTION",
+          "GRAPPLE",
+          "MOVEMENT"
+        ]
+      },
+      "selection": "RANDOM_VALID_CARD"
+    },
+    {
+      "id": "GROUND_CONTROL",
+      "format": "CAREER",
+      "filters": {
+        "tags_any": [
+          "GROUND_CONTROL"
+        ],
+        "types_any": [
+          "GRAPPLE"
+        ]
+      },
+      "selection": "RANDOM_VALID_CARD"
+    },
+    {
+      "id": "STRIKES",
+      "format": "CAREER",
+      "filters": {
+        "types_any": [
+          "STRIKE"
+        ]
+      },
+      "selection": "RANDOM_VALID_CARD"
+    },
+    {
+      "id": "PUNCHES",
+      "format": "CAREER",
+      "filters": {
+        "tags_any": [
+          "PUNCH"
+        ],
+        "types_any": [
+          "STRIKE"
+        ]
+      },
+      "selection": "RANDOM_VALID_CARD"
+    },
+    {
+      "id": "KICKS",
+      "format": "CAREER",
+      "filters": {
+        "tags_any": [
+          "KICK"
+        ],
+        "types_any": [
+          "STRIKE"
+        ]
+      },
+      "selection": "RANDOM_VALID_CARD"
+    },
+    {
+      "id": "SUBMISSIONS",
+      "format": "CAREER",
+      "filters": {
+        "types_any": [
+          "SUBMISSION"
+        ]
+      },
+      "selection": "RANDOM_VALID_CARD"
+    },
+    {
+      "id": "CLINCH",
+      "format": "CAREER",
+      "filters": {
+        "tags_any": [
+          "CLINCH_ENTRY",
+          "CLINCH_CONTROL",
+          "CLINCH_ESCAPE"
+        ]
+      },
+      "selection": "RANDOM_VALID_CARD"
+    },
+    {
+      "id": "CAREER_TECHNIQUE_POOL_1",
+      "format": "CAREER",
+      "unlock": "ACCOUNT_LEVEL_5",
+      "filters": {
+        "tags_any": [
+          "GROUND_CONTROL",
+          "GROUND_ESCAPE",
+          "COUNTER",
+          "CLINCH_CONTROL"
+        ]
+      },
+      "selection": "OFFER_THREE_CHOOSE_ONE"
+    }
+  ]
+}

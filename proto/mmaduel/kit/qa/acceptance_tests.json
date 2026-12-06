@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "test_scenarios": [
+    {
+      "id": "T001",
+      "name": "Damage zone knockout",
+      "given": {
+        "attacker_power": 3,
+        "target_head_health": 2,
+        "card_base_damage": 3,
+        "power_mod": 0
+      },
+      "when": "Resolve unblocked head strike",
+      "expect": [
+        "target_head_health_equals_0",
+        "match_result_KO_attacker_wins"
+      ]
+    },
+    {
+      "id": "T002",
+      "name": "Full evade boundary",
+      "given": {
+        "attack_score": 7,
+        "reaction_score": 9
+      },
+      "when": "Resolve EVADE reaction",
+      "expect": [
+        "reaction_FULL_SUCCESS",
+        "attack_negated",
+        "no_damage_applied"
+      ]
+    },
+    {
+      "id": "T003",
+      "name": "Partial evade boundary",
+      "given": {
+        "attack_score": 7,
+        "reaction_score": 7
+      },
+      "when": "Resolve EVADE reaction",
+      "expect": [
+        "reaction_PARTIAL_SUCCESS",
+        "card_partial_effect_applied"
+      ]
+    },
+    {
+      "id": "T004",
+      "name": "Failed reaction boundary",
+      "given": {
+        "attack_score": 8,
+        "reaction_score": 7
+      },
+      "when": "Resolve EVADE reaction",
+      "expect": [
+        "reaction_FAILURE",
+        "attack_resolves"
+      ]
+    },
+    {
+      "id": "T005",
+      "name": "One reaction per activation",
+      "given": {
+        "defender_reaction_tokens": 1
+      },
+      "when": "Defender plays one reaction then receives a second attack in same activation",
+      "expect": [
+        "second_reaction_unavailable"
+      ]
+    },
+    {
+      "id": "T006",
+      "name": "Counter is not reactable",
+      "given": {
+        "reaction_card_creates_counter": true
+      },
+      "when": "Resolve successful parry counter",
+      "expect": [
+        "counter_resolves_without_new_reaction_window"
+      ]
+    },
+    {
+      "id": "T007",
+      "name": "Cooldown timing",
+      "given": {
+        "card_cooldown_remaining": 1
+      },
+      "when": "Begin owners next activation",
+      "expect": [
+        "card_moves_to_discard_before_draw"
+      ]
+    },
+    {
+      "id": "T008",
+      "name": "Submission tapout",
+      "given": {
+        "submission_progress": 2,
+        "max_progress": 3,
+        "defender_passes_reaction": true
+      },
+      "when": "Resolve another successful submission progress action",
+      "expect": [
+        "progress_3",
+        "match_result_SUBMISSION_attacker_wins"
+      ]
+    },
+    {
+      "id": "T009",
+      "name": "Submission escape",
+      "given": {
+        "submission_progress": 2,
+        "defender_reaction_full_success": true
+      },
+      "when": "Resolve GROUND_ESCAPE reaction reducing progress by 2",
+      "expect": [
+        "submission_threat_cleared",
+        "match_continues"
+      ]
+    },
+    {
+      "id": "T010",
+      "name": "Ground position ownership",
+      "given": {
+        "position": "MOUNT",
+        "top_fighter": "A"
+      },
+      "when": "B succeeds on Bridge and Roll",
+      "expect": [
+        "position_HALF_GUARD",
+        "top_fighter_B"
+      ]
+    },
+    {
+      "id": "T011",
+      "name": "Deterministic replay",
+      "given": {
+        "same_seed": true,
+        "same_commands": true,
+        "same_rules_version": true
+      },
+      "when": "Simulate match twice",
+      "expect": [
+        "event_logs_identical",
+        "final_states_identical"
+      ]
+    },
+    {
+      "id": "T012",
+      "name": "Career upgrades excluded from ranked",
+      "given": {
+        "card_has_career_upgrade": true
+      },
+      "when": "Build ranked match content snapshot",
+      "expect": [
+        "base_standard_card_definition_used"
+      ]
+    },
+    {
+      "id": "T013",
+      "name": "Deck validation",
+      "given": {
+        "deck_size": 20,
+        "core": 8,
+        "signature": 2,
+        "flex": 10
+      },
+      "when": "Validate legal style and category counts",
+      "expect": [
+        "deck_accepted"
+      ]
+    },
+    {
+      "id": "T014",
+      "name": "Invalid deck count",
+      "given": {
+        "deck_size": 19
+      },
+      "when": "Validate deck",
+      "expect": [
+        "deck_rejected_with_specific_count_error"
+      ]
+    },
+    {
+      "id": "T015",
+      "name": "Health threshold status",
+      "given": {
+        "body_health": 10
+      },
+      "when": "Recalculate threshold statuses",
+      "expect": [
+        "WINDED_applied_once",
+        "stamina_recovery_minus_1_once"
+      ]
+    },
+    {
+      "id": "T016",
+      "name": "Round break recovery",
+      "given": {
+        "stamina": 7,
+        "fatigue": 2,
+        "momentum": 2
+      },
+      "when": "Resolve round break",
+      "expect": [
+        "stamina_10",
+        "fatigue_1",
+        "momentum_1"
+      ]
+    },
+    {
+      "id": "T017",
+      "name": "Counter Hook full success",
+      "given": {
+        "attack_tag": "PUNCH",
+        "reaction_score_margin": 2,
+        "counter_hook_in_hand": true,
+        "reaction_token": 1
+      },
+      "when": "Resolve Counter Hook against a punch",
+      "expect": [
+        "punch_sequence_negated",
+        "2_unreactable_head_damage_to_attacker",
+        "no_new_reaction_window"
+      ]
+    },
+    {
+      "id": "T018",
+      "name": "GASSED penalty applies next activation",
+      "given": {
+        "draw_and_discard_empty": true,
+        "gassed_stacks": 0,
+        "active_ap": 3
+      },
+      "when": "Failed draw at activation start creates one GASSED stack",
+      "expect": [
+        "current_activation_ap_remains_3",
+        "next_activation_ap_is_2",
+        "one_stack_consumed_at_end_of_next_activation"
+      ]
+    },
+    {
+      "id": "T019",
+      "name": "Universal style tags do not satisfy fighter affinity",
+      "given": {
+        "flex_cards_tagged_only_mma_or_neutral": 5,
+        "minimum_matching_fighter_style": 5
+      },
+      "when": "Validate deck affinity",
+      "expect": [
+        "deck_rejected_with_style_affinity_error"
+      ]
+    },
+    {
+      "id": "T020",
+      "name": "One shared cage-edge fighter",
+      "given": {
+        "arena_edge_fighter_id": "fighter_b"
+      },
+      "when": "fighter_a plays Circle Out",
+      "expect": [
+        "arena_edge_fighter_id_null",
+        "no_conflicting_per_fighter_arena_zones"
+      ]
+    },
+    {
+      "id": "T021",
+      "name": "Career map determinism and path safety",
+      "given": {
+        "same_run_seed": true,
+        "map_constraints_enabled": true
+      },
+      "when": "Generate career map twice",
+      "expect": [
+        "graphs_identical",
+        "all_routes_reach_boss_8",
+        "boss_at_fights_4_and_8",
+        "medical_or_rest_reachable_before_both_bosses"
+      ]
+    },
+    {
+      "id": "T022",
+      "name": "Reward ledger idempotency",
+      "given": {
+        "reward_id": "reward_001",
+        "already_committed": true
+      },
+      "when": "Process duplicate reward grant",
+      "expect": [
+        "no_duplicate_currency_or_item",
+        "original_ledger_entry_preserved"
+      ]
+    },
+    {
+      "id": "T023",
+      "name": "Fighter mastery is cosmetic-only",
+      "given": {
+        "fighter_mastery_level_up": true
+      },
+      "when": "Apply mastery reward",
+      "expect": [
+        "cosmetic_or_mastery_token_granted",
+        "fighter_combat_stats_unchanged"
+      ]
+    },
+    {
+      "id": "T024",
+      "name": "Career card upgrade excluded from ranked",
+      "given": {
+        "career_card_upgrade_level": 2
+      },
+      "when": "Construct ranked effective card definition",
+      "expect": [
+        "upgrade_level_forced_to_0",
+        "base_card_effects_used"
+      ]
+    },
+    {
+      "id": "T025",
+      "name": "Reaction timer timeout",
+      "given": {
+        "online_reaction_timer_expired": true
+      },
+      "when": "Server processes expired reaction window",
+      "expect": [
+        "reaction_auto_passed",
+        "active_action_resolves",
+        "event_logged"
+      ]
+    },
+    {
+      "id": "T026",
+      "name": "Card instances occupy one zone",
+      "given": {
+        "all_deck_cards_instantiated": true
+      },
+      "when": "Validate match state after setup",
+      "expect": [
+        "every_instance_in_exactly_one_zone",
+        "zone_arrays_match_instance_zone_values"
+      ]
+    },
+    {
+      "id": "T027",
+      "name": "Fight Camp progression is horizontal",
+      "given": {
+        "camp_facility_level_up": true
+      },
+      "when": "Apply facility point",
+      "expect": [
+        "one_pve_option_or_training_unlock_added",
+        "ranked_combat_stats_unchanged"
+      ]
+    },
+    {
+      "id": "T028",
+      "name": "Achievement reward cosmetic references resolve",
+      "given": {
+        "achievement_completed": true
+      },
+      "when": "Grant reward",
+      "expect": [
+        "cosmetic_id_exists_in_catalog",
+        "reward_ledger_entry_created_once"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "steps": [
+    {
+      "id": "move_and_range",
+      "title": "Own the distance",
+      "objective": "Move between LONG, MID and CLOSE using movement cards.",
+      "completion_event": "RANGE_CHANGED",
+      "must_teach": [
+        "range legality",
+        "shared range state"
+      ]
+    },
+    {
+      "id": "strike_and_damage",
+      "title": "Make an opening",
+      "objective": "Play a strike and inspect its damage zone and attack score.",
+      "completion_event": "DAMAGE_APPLIED",
+      "must_teach": [
+        "AP cost",
+        "stamina cost",
+        "attack accuracy",
+        "damage zones"
+      ]
+    },
+    {
+      "id": "defend_react",
+      "title": "Read the attack",
+      "objective": "Spend a Reaction Token on an eligible defense or pass.",
+      "completion_event": "REACTION_RESOLVED",
+      "must_teach": [
+        "one reaction token per defending activation",
+        "block vs contest",
+        "partial/full success"
+      ]
+    },
+    {
+      "id": "clinch_takedown",
+      "title": "Change the level",
+      "objective": "Enter clinch and complete or defend a takedown.",
+      "completion_event": "TAKEDOWN_RESOLVED",
+      "must_teach": [
+        "clinch control",
+        "takedown score",
+        "sprawl"
+      ]
+    },
+    {
+      "id": "ground_and_submission",
+      "title": "Survive on the ground",
+      "objective": "Advance or escape a ground position and resolve a submission threat.",
+      "completion_event": "GROUND_POSITION_CHANGED",
+      "must_teach": [
+        "top/bottom ownership",
+        "position graph",
+        "submission progress and escape"
+      ]
+    },
+    {
+      "id": "build_a_deck",
+      "title": "Build your game plan",
+      "objective": "Edit a legal 20-card deck and finish a full bout.",
+      "completion_event": "DECK_VALIDATED",
+      "must_teach": [
+        "deck composition",
+        "style legality",
+        "cooldown and card zones",
+        "judges and win conditions"
+      ]
+    }
+  ]
+}

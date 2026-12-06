@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "statuses": [
+    {
+      "id": "RATTLED",
+      "stack_limit": 1,
+      "trigger": "HEAD_HEALTH_LTE",
+      "threshold": 6,
+      "effect": {
+        "stat": "STRIKE_ATTACK_SCORE",
+        "amount": -1
+      },
+      "duration": "UNTIL_THRESHOLD_CLEARS"
+    },
+    {
+      "id": "WINDED",
+      "stack_limit": 1,
+      "trigger": "BODY_HEALTH_LTE",
+      "threshold": 10,
+      "effect": {
+        "stat": "STAMINA_RECOVERY",
+        "amount": -1
+      },
+      "duration": "UNTIL_THRESHOLD_CLEARS"
+    },
+    {
+      "id": "LIMPING",
+      "stack_limit": 1,
+      "trigger": "LEG_HEALTH_LTE",
+      "threshold": 8,
+      "effects": [
+        {
+          "stat": "DODGE_SCORE",
+          "amount": -1
+        },
+        {
+          "stat": "MOVEMENT_STAMINA_COST",
+          "amount": 1,
+          "condition": "REQUIRES_EXPLOSIVE_FOOTWORK"
+        }
+      ],
+      "duration": "UNTIL_THRESHOLD_CLEARS"
+    },
+    {
+      "id": "STUNNED",
+      "stack_limit": 1,
+      "trigger": "SINGLE_HEAD_HIT_DAMAGE_GTE",
+      "threshold": 5,
+      "effect": {
+        "stat": "NEXT_ACTIVATION_AP",
+        "amount": -1,
+        "minimum": 1
+      },
+      "duration": "NEXT_ACTIVATION",
+      "max_applications_per_round": 1
+    },
+    {
+      "id": "OFF_BALANCE",
+      "stack_limit": 1,
+      "trigger": "CARD_EFFECT",
+      "effect": {
+        "stat": "NEXT_RELEVANT_DEFENSE_SCORE",
+        "amount": -1
+      },
+      "duration": "UNTIL_USED_OR_NEXT_ACTIVATION_END"
+    },
+    {
+      "id": "EXPOSED",
+      "stack_limit": 1,
+      "trigger": "CARD_EFFECT",
+      "effect": {
+        "stat": "NEXT_QUALIFYING_ATTACK_DAMAGE",
+        "amount": 1
+      },
+      "duration": "UNTIL_USED_OR_NEXT_ACTIVATION_END"
+    },
+    {
+      "id": "GASSED",
+      "stack_limit": 3,
+      "trigger": "EMPTY_DECK_DRAW",
+      "effect": {
+        "stat": "NEXT_ACTIVATION_AP",
+        "amount": -1,
+        "minimum": 1
+      },
+      "duration": "CONSUME_ONE_AT_END_OF_ACTIVATION"
+    },
+    {
+      "id": "KNOCKDOWN",
+      "stack_limit": 1,
+      "trigger": "HEAD_HIT_DAMAGE_GTE",
+      "threshold": 5,
+      "effect": {
+        "event": "KNOCKDOWN_AND_GROUND_TRANSITION"
+      },
+      "duration": "INSTANT_EVENT"
+    }
+  ]
+}

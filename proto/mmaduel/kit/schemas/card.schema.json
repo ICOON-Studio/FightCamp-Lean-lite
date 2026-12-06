@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/mma-duel/card.schema.json",
+  "title": "MMA Duel Card Definition",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "type",
+    "rarity",
+    "style_tags",
+    "allowed_fighters",
+    "ap_cost",
+    "stamina_cost",
+    "momentum_cost",
+    "cooldown",
+    "valid_ranges",
+    "valid_positions",
+    "timing",
+    "tags",
+    "requirements",
+    "effects",
+    "reaction",
+    "format_legal",
+    "text_key",
+    "text_default",
+    "upgrade"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "enum": [
+        "STRIKE",
+        "GRAPPLE",
+        "SUBMISSION",
+        "REACTION",
+        "MOVEMENT",
+        "SETUP",
+        "RECOVERY",
+        "STANCE"
+      ]
+    },
+    "rarity": {
+      "enum": [
+        "COMMON",
+        "UNCOMMON",
+        "RARE",
+        "EPIC",
+        "SIGNATURE"
+      ]
+    },
+    "style_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "allowed_fighters": {
+      "oneOf": [
+        {
+          "const": "*"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      ]
+    },
+    "ap_cost": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "stamina_cost": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "momentum_cost": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "cooldown": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6
+    },
+    "valid_ranges": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "LONG",
+          "MID",
+          "CLOSE"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "valid_positions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "timing": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "PLAY",
+          "REACTION",
+          "TRIGGERED"
+        ]
+      },
+      "minItems": 1
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "requirements": {
+      "type": "object"
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "reaction": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "format_legal": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "text_key": {
+      "type": "string"
+    },
+    "text_default": {
+      "type": "string"
+    },
+    "upgrade": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

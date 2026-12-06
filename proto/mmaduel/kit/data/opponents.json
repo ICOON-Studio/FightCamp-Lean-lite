@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "opponents": [
+    {
+      "id": "opp_rookie_pressure",
+      "name": "Local Prospect",
+      "fighter_id": "fighter_pressure_boxer",
+      "deck_id": "starter_fighter_pressure_boxer",
+      "ai_profile": "ROOKIE",
+      "strategy_profile": "PRESSURE_STRIKER",
+      "encounter_tier": "STANDARD",
+      "career_only_modifiers": [],
+      "reward_tier": "COMMON"
+    },
+    {
+      "id": "opp_range_kicker",
+      "name": "Distance Specialist",
+      "fighter_id": "fighter_kickboxer",
+      "deck_id": "starter_fighter_kickboxer",
+      "ai_profile": "AMATEUR",
+      "strategy_profile": "RANGE_KICKBOXER",
+      "encounter_tier": "STANDARD",
+      "career_only_modifiers": [],
+      "reward_tier": "COMMON"
+    },
+    {
+      "id": "opp_chain_wrestler",
+      "name": "Regional Grappler",
+      "fighter_id": "fighter_chain_wrestler",
+      "deck_id": "starter_fighter_chain_wrestler",
+      "ai_profile": "CONTENDER",
+      "strategy_profile": "CHAIN_WRESTLER",
+      "encounter_tier": "ELITE",
+      "career_only_modifiers": [],
+      "reward_tier": "UNCOMMON"
+    },
+    {
+      "id": "opp_bjj_specialist",
+      "name": "Submission Artist",
+      "fighter_id": "fighter_bjj_technician",
+      "deck_id": "starter_fighter_bjj_technician",
+      "ai_profile": "CONTENDER",
+      "strategy_profile": "SUBMISSION_GRAPPLER",
+      "encounter_tier": "ELITE",
+      "career_only_modifiers": [],
+      "reward_tier": "UNCOMMON"
+    },
+    {
+      "id": "boss_mid_grinder",
+      "name": "The Grinder",
+      "fighter_id": "fighter_chain_wrestler",
+      "deck_id": "starter_fighter_chain_wrestler",
+      "ai_profile": "ELITE",
+      "strategy_profile": "CHAIN_WRESTLER",
+      "encounter_tier": "BOSS",
+      "career_only_modifiers": [
+        {
+          "type": "STARTING_MOMENTUM",
+          "fighter": "OPPONENT",
+          "amount": 1
+        },
+        {
+          "type": "SET_ARENA_EDGE",
+          "fighter": "PLAYER"
+        }
+      ],
+      "reward_tier": "RARE",
+      "telegraph": "A wrestling-heavy boss who starts with pressure and seeks top control."
+    },
+    {
+      "id": "boss_final_technician",
+      "name": "The Technician",
+      "fighter_id": "fighter_bjj_technician",
+      "deck_id": "starter_fighter_bjj_technician",
+      "ai_profile": "CHAMPION",
+      "strategy_profile": "SUBMISSION_GRAPPLER",
+      "encounter_tier": "BOSS",
+      "career_only_modifiers": [
+        {
+          "type": "STARTING_MOMENTUM",
+          "fighter": "OPPONENT",
+          "amount": 1
+        },
+        {
+          "type": "SIGNATURE_COACH_PERK",
+          "perk_id": "submission_teacher"
+        }
+      ],
+      "reward_tier": "EPIC",
+      "telegraph": "The final boss prioritizes guard control, submissions and escapes."
+    }
+  ]
+}

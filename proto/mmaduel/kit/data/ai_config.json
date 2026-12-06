@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "evaluation_weights": {
+    "damage_dealt": 20,
+    "knockdown": 100,
+    "submission_progress": 55,
+    "takedown_success": 45,
+    "position_advance": 18,
+    "dominant_control": 12,
+    "momentum_gain": 8,
+    "card_draw": 7,
+    "stamina_remaining": 3,
+    "momentum_remaining": 6,
+    "ap_remaining": 2,
+    "stamina_cost": -7,
+    "ap_cost": -5,
+    "reaction_token_preserved": 4,
+    "exposure_risk": -18,
+    "counter_risk": -15,
+    "round_score_swing": 30,
+    "finish_probability_bonus": 70,
+    "escape_success": 40,
+    "prevented_damage": 22
+  },
+  "difficulty_profiles": {
+    "ROOKIE": {
+      "lookahead_actions": 0,
+      "score_noise_max": 20,
+      "reaction_use_threshold": 85,
+      "considers_round_score": false,
+      "uses_combo_planning": false,
+      "uses_fatigue_planning": false
+    },
+    "AMATEUR": {
+      "lookahead_actions": 1,
+      "score_noise_max": 10,
+      "reaction_use_threshold": 65,
+      "considers_round_score": true,
+      "uses_combo_planning": true,
+      "uses_fatigue_planning": false
+    },
+    "CONTENDER": {
+      "lookahead_actions": 2,
+      "score_noise_max": 5,
+      "reaction_use_threshold": 45,
+      "considers_round_score": true,
+      "uses_combo_planning": true,
+      "uses_fatigue_planning": true
+    },
+    "ELITE": {
+      "lookahead_actions": 3,
+      "score_noise_max": 2,
+      "reaction_use_threshold": 30,
+      "considers_round_score": true,
+      "uses_combo_planning": true,
+      "uses_fatigue_planning": true
+    },
+    "CHAMPION": {
+      "lookahead_actions": 4,
+      "score_noise_max": 0,
+      "reaction_use_threshold": 20,
+      "considers_round_score": true,
+      "uses_combo_planning": true,
+      "uses_fatigue_planning": true
+    }
+  },
+  "strategy_profiles": [
+    {
+      "id": "PRESSURE_STRIKER",
+      "preferences": [
+        "CLOSE_RANGE",
+        "HEAD_BODY_COMBINATIONS",
+        "LOW_KICK_PRESSURE"
+      ]
+    },
+    {
+      "id": "RANGE_KICKBOXER",
+      "preferences": [
+        "LONG_MID_RANGE",
+        "TEEP",
+        "LOW_KICK",
+        "CIRCLE_OUT"
+      ]
+    },
+    {
+      "id": "CHAIN_WRESTLER",
+      "preferences": [
+        "CLINCH_ENTRY",
+        "TAKEDOWN",
+        "TOP_CONTROL",
+        "GROUND_STRIKE"
+      ]
+    },
+    {
+      "id": "SUBMISSION_GRAPPLER",
+      "preferences": [
+        "GUARD_PULL_OR_TAKEDOWN",
+        "POSITION_ADVANCE",
+        "SUBMISSION_THREATS",
+        "ESCAPE_AWARENESS"
+      ]
+    },
+    {
+      "id": "COUNTER_FIGHTER",
+      "preferences": [
+        "PRESERVE_REACTION_TOKEN",
+        "PARRY",
+        "EVADE",
+        "COUNTERATTACK"
+      ]
+    }
+  ]
+}

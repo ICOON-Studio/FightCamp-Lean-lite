@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "account": {
+    "max_level": 50,
+    "xp_rewards": {
+      "complete_quick_fight": 100,
+      "win_bonus": 40,
+      "complete_career_fight": 120,
+      "complete_circuit_bonus": 500,
+      "daily_challenge": 150,
+      "weekly_challenge": 400
+    },
+    "ranked_power_unlocks": false,
+    "xp_to_next_level_formula": "100 + 25 * (current_level - 1), levels 1-49",
+    "level_milestones": [
+      {
+        "level": 2,
+        "reward": "Profile banner"
+      },
+      {
+        "level": 5,
+        "reward": "Career-only card pool expansion 1"
+      },
+      {
+        "level": 10,
+        "reward": "Card back and Fight Camp facility access"
+      },
+      {
+        "level": 15,
+        "reward": "Career-only coach option set 2"
+      },
+      {
+        "level": 20,
+        "reward": "Fighter portrait frame"
+      },
+      {
+        "level": 25,
+        "reward": "Career-only challenge modifier"
+      },
+      {
+        "level": 30,
+        "reward": "Entrance cosmetic"
+      },
+      {
+        "level": 40,
+        "reward": "Animated profile badge"
+      },
+      {
+        "level": 50,
+        "reward": "Prestige title"
+      }
+    ],
+    "prestige": {
+      "enabled_after_level": 50,
+      "prestige_level_cap": 10,
+      "xp_per_prestige_level": 5000,
+      "rewards_are_cosmetic_only": true,
+      "rewards": {
+        "1": "Prestige frame",
+        "3": "Prestige title",
+        "5": "Animated profile badge",
+        "10": "Legacy banner"
+      }
+    },
+    "currencies_earn_rates": {
+      "quick_fight_complete": 20,
+      "quick_fight_win_bonus": 10,
+      "finish_bonus": 5,
+      "daily_challenge": 30,
+      "weekly_challenge": 100,
+      "career_standard_fight": 20,
+      "career_boss": 50
+    }
+  },
+  "fighter_mastery": {
+    "max_level": 10,
+    "reward_types": [
+      "TITLE",
+      "PORTRAIT_FRAME",
+      "CARD_ART_VARIANT",
+      "ENTRANCE_POSE",
+      "EMOTE",
+      "PROFILE_BADGE"
+    ],
+    "combat_stat_bonuses": false,
+    "xp_to_next_level_formula": "50 + 15 * (current_mastery_level - 1), levels 1-9",
+    "token_milestones": [
+      {
+        "level": 3,
+        "tokens": 1
+      },
+      {
+        "level": 6,
+        "tokens": 1
+      },
+      {
+        "level": 9,
+        "tokens": 2
+      },
+      {
+        "level": 10,
+        "tokens": 2
+      }
+    ],
+    "mastery_token_spend": {
+      "fighter_card_art_variant": 1,
+      "fighter_entrance_pose": 2,
+      "fighter_title_or_badge": 1,
+      "fighter_frame_variant": 2
+    },
+    "level_rewards": [
+      {
+        "level": 2,
+        "reward": "Fighter title"
+      },
+      {
+        "level": 3,
+        "reward": "1 mastery token"
+      },
+      {
+        "level": 4,
+        "reward": "Fighter card-art variant"
+      },
+      {
+        "level": 5,
+        "reward": "Fighter emote"
+      },
+      {
+        "level": 6,
+        "reward": "1 mastery token"
+      },
+      {
+        "level": 7,
+        "reward": "Fighter portrait frame"
+      },
+      {
+        "level": 8,
+        "reward": "Entrance pose"
+      },
+      {
+        "level": 9,
+        "reward": "2 mastery tokens"
+      },
+      {
+        "level": 10,
+        "reward": "Mastery profile badge and signature card cosmetic frame"
+      }
+    ]
+  },
+  "currencies": {
+    "persistent": [
+      "FIGHT_CREDITS",
+      "MASTERY_TOKENS"
+    ],
+    "run_only": [
+      "RUN_CURRENCY"
+    ],
+    "paid_gameplay_power": false,
+    "randomized_paid_card_packs": false
+  },
+  "career": {
+    "fights_per_run": 8,
+    "reward_choices_after_standard_fight": 3,
+    "deck_start_size": 20,
+    "deck_max_size": 24,
+    "deck_min_size": 16,
+    "max_card_upgrade_levels_per_run": 2,
+    "map_node_types": [
+      "BOSS",
+      "CARD_REMOVAL",
+      "COACH",
+      "ELITE",
+      "ELITE_GATE",
+      "EVENT",
+      "FIGHT",
+      "MEDICAL",
+      "REST",
+      "SHOP",
+      "TRAINING"
+    ],
+    "loss_ends_run": true,
+    "persistent_rewards_on_loss": [
+      "ACCOUNT_XP",
+      "FIGHTER_MASTERY_XP",
+      "ACHIEVEMENT_PROGRESS"
+    ]
+  },
+  "shops": {
+    "COMMON_CARD": 40,
+    "UNCOMMON_CARD": 65,
+    "RARE_CARD": 90,
+    "UPGRADE": 70,
+    "REMOVE_NON_CORE_CARD": 80,
+    "MEDICAL_SERVICE": 60,
+    "COACH_PERK": 100
+  },
+  "injuries": [
+    {
+      "id": "HAND_BRUISE",
+      "trigger": "HEAD_STRIKE_DAMAGE_RECEIVED_GTE_12",
+      "effect": "PUNCH_STAMINA_COST_PLUS_1",
+      "duration": "NEXT_FIGHT",
+      "treatment": [
+        "MEDICAL",
+        "EVENT"
+      ]
+    },
+    {
+      "id": "RIB_BRUISE",
+      "trigger": "BODY_HEALTH_BELOW_50_PERCENT_AT_FIGHT_END",
+      "effect": "STAMINA_RECOVERY_MINUS_1",
+      "duration": "NEXT_FIGHT",
+      "treatment": [
+        "MEDICAL",
+        "REST"
+      ]
+    },
+    {
+      "id": "LEG_STRAIN",
+      "trigger": "LEG_HEALTH_BELOW_50_PERCENT_AT_FIGHT_END",
+      "effect": "MOVEMENT_STAMINA_COST_PLUS_1",
+      "duration": "NEXT_FIGHT",
+      "treatment": [
+        "MEDICAL",
+        "REST"
+      ]
+    },
+    {
+      "id": "CONCUSSION",
+      "trigger": "HEAD_HEALTH_BELOW_35_PERCENT_AT_FIGHT_END",
+      "effect": "START_NEXT_FIGHT_WITH_FATIGUE_1",
+      "duration": "NEXT_FIGHT",
+      "treatment": [
+        "MEDICAL"
+      ]
+    }
+  ],
+  "ranked": {
+    "season_target_weeks": 8,
+    "placement_matches": 5,
+    "divisions": [
+      "ROOKIE",
+      "CONTENDER",
+      "PROSPECT",
+      "CHALLENGER",
+      "ELITE",
+      "CHAMPION"
+    ],
+    "rewards_are_cosmetic_only": true,
+    "full_standard_card_pool_available": true,
+    "full_base_roster_available": true
+  },
+  "fight_camp": {
+    "level_cap": 10,
+    "reputation_rewards": {
+      "career_standard_fight": 10,
+      "career_elite_fight": 20,
+      "career_boss": 40,
+      "circuit_completion": 75
+    },
+    "facilities": [
+      {
+        "id": "TRAINING_ROOM",
+        "max_level": 3,
+        "effect": "Adds one additional temporary card-upgrade choice at Training nodes per level."
+      },
+      {
+        "id": "RECOVERY_ROOM",
+        "max_level": 3,
+        "effect": "Adds one additional recovery option at selected Medical/Rest nodes per level."
+      },
+      {
+        "id": "FILM_ROOM",
+        "max_level": 3,
+        "effect": "Reveals broad opponent archetype before selected Career fights."
+      },
+      {
+        "id": "COACHING_CORNER",
+        "max_level": 3,
+        "effect": "Adds one coach-perk choice before a run at levels 2 and 3."
+      },
+      {
+        "id": "SPARRING_AREA",
+        "max_level": 3,
+        "effect": "Unlocks fixed-deck drills and advanced tutorial scenarios."
+      }
+    ],
+    "no_ranked_combat_bonuses": true,
+    "reputation_thresholds": [
+      0,
+      50,
+      125,
+      225,
+      350,
+      500,
+      675,
+      875,
+      1100,
+      1350
+    ],
+    "facility_point_rule": "Each Camp level gained after level 1 grants 1 facility point. Spend one point to raise one facility by one level; maximum facility level is 3. Points are permanent and cannot be refunded in v1."
+  },
+  "challenges": {
+    "daily_reset_hours": 24,
+    "weekly_reset_days": 7,
+    "daily_rewards": {
+      "xp": 150,
+      "fight_credits": 30
+    },
+    "weekly_rewards": {
+      "xp": 400,
+      "fight_credits": 100
+    },
+    "objective_examples": [
+      {
+        "id": "DAILY_LAND_10_STRIKES",
+        "event": "DAMAGE_APPLIED",
+        "filter": {
+          "source_family": "STRIKE"
+        },
+        "count": 10
+      },
+      {
+        "id": "DAILY_DEFEND_3_TAKEDOWNS",
+        "event": "REACTION_FULL_SUCCESS",
+        "filter": {
+          "reaction_kind": "SPRAWL"
+        },
+        "count": 3
+      },
+      {
+        "id": "WEEKLY_WIN_5_BOUTS",
+        "event": "MATCH_WON",
+        "count": 5
+      },
+      {
+        "id": "WEEKLY_COMPLETE_2_CIRCUITS",
+        "event": "CAREER_CIRCUIT_COMPLETED",
+        "count": 2
+      }
+    ]
+  },
+  "card_mastery": {
+    "enabled": true,
+    "progress_event": "CARD_PLAYED",
+    "progress_only_in_completed_matches": true,
+    "milestones": [
+      {
+        "uses": 10,
+        "reward": "Card mastery badge progress"
+      },
+      {
+        "uses": 50,
+        "reward": "Card art variant"
+      },
+      {
+        "uses": 100,
+        "reward": "Animated card frame"
+      }
+    ],
+    "combat_bonuses": false
+  },
+  "season_track": {
+    "season_length_weeks": 8,
+    "season_xp_source": [
+      "ranked_matches",
+      "daily_challenges",
+      "weekly_challenges",
+      "seasonal_events"
+    ],
+    "free_track": true,
+    "optional_paid_track_cosmetics_only": true,
+    "track_levels": 50,
+    "rewards_may_include": [
+      "cosmetics",
+      "titles",
+      "banners",
+      "card_back_variants",
+      "emotes",
+      "currency"
+    ],
+    "no_combat_power_or_cards_as_exclusive_power_rewards": true,
+    "milestone_levels": [
+      1,
+      2,
+      5,
+      8,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50
+    ]
+  },
+  "live_events": {
+    "daily_circuit": {
+      "fixed_seed": true,
+      "attempts_per_day": 1,
+      "leaderboard": "optional"
+    },
+    "weekend_events": [
+      "fixed_deck_challenge",
+      "style_spotlight",
+      "boss_rush"
+    ],
+    "event_rewards_are_cosmetic_or_run_only": true
+  }
+}

@@ -1,0 +1,495 @@
+{
+  "schema_version": 1,
+  "state_version": 1,
+  "rules_version": "1.0.0",
+  "content_version": "content_1.0.0",
+  "match_id": "match_example",
+  "seed": 431120,
+  "rng_state": 431120,
+  "round": 1,
+  "activation_index": 0,
+  "active_player_id": "fighter_a",
+  "first_player_this_round": "fighter_a",
+  "phase": "START_ACTIVATION",
+  "range": "MID",
+  "arena_edge_fighter_id": null,
+  "clinch": null,
+  "ground": null,
+  "submission_threat": null,
+  "current_action_context": null,
+  "pending_reaction": null,
+  "fighters": {
+    "fighter_a": {
+      "fighter_id": "fighter_pressure_boxer",
+      "owner_player_id": "player_a",
+      "head_health": 18,
+      "body_health": 20,
+      "leg_health": 16,
+      "stamina": 8,
+      "max_stamina": 10,
+      "action_points": 0,
+      "momentum": 0,
+      "fatigue": 0,
+      "reaction_tokens": 0,
+      "combo_count": 0,
+      "statuses": [],
+      "card_instances": [
+        {
+          "instance_id": "a_card_01",
+          "card_id": "jab",
+          "owner_id": "player_a",
+          "zone": "HAND",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 0
+        },
+        {
+          "instance_id": "a_card_02",
+          "card_id": "jab",
+          "owner_id": "player_a",
+          "zone": "HAND",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 1
+        },
+        {
+          "instance_id": "a_card_03",
+          "card_id": "cross",
+          "owner_id": "player_a",
+          "zone": "HAND",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 2
+        },
+        {
+          "instance_id": "a_card_04",
+          "card_id": "high_guard",
+          "owner_id": "player_a",
+          "zone": "HAND",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 3
+        },
+        {
+          "instance_id": "a_card_05",
+          "card_id": "slip",
+          "owner_id": "player_a",
+          "zone": "HAND",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 4
+        },
+        {
+          "instance_id": "a_card_06",
+          "card_id": "reset_distance",
+          "owner_id": "player_a",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 5
+        },
+        {
+          "instance_id": "a_card_07",
+          "card_id": "sprawl",
+          "owner_id": "player_a",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 6
+        },
+        {
+          "instance_id": "a_card_08",
+          "card_id": "recover_breath",
+          "owner_id": "player_a",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 7
+        },
+        {
+          "instance_id": "a_card_09",
+          "card_id": "sig_pocket_pressure",
+          "owner_id": "player_a",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 8
+        },
+        {
+          "instance_id": "a_card_10",
+          "card_id": "sig_body_attack",
+          "owner_id": "player_a",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 9
+        },
+        {
+          "instance_id": "a_card_11",
+          "card_id": "hook",
+          "owner_id": "player_a",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 10
+        },
+        {
+          "instance_id": "a_card_12",
+          "card_id": "body_jab",
+          "owner_id": "player_a",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 11
+        },
+        {
+          "instance_id": "a_card_13",
+          "card_id": "feint",
+          "owner_id": "player_a",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 12
+        },
+        {
+          "instance_id": "a_card_14",
+          "card_id": "parry",
+          "owner_id": "player_a",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 13
+        },
+        {
+          "instance_id": "a_card_15",
+          "card_id": "low_kick",
+          "owner_id": "player_a",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 14
+        },
+        {
+          "instance_id": "a_card_16",
+          "card_id": "clinch_entry",
+          "owner_id": "player_a",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 15
+        },
+        {
+          "instance_id": "a_card_17",
+          "card_id": "dirty_boxing",
+          "owner_id": "player_a",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 16
+        },
+        {
+          "instance_id": "a_card_18",
+          "card_id": "focus",
+          "owner_id": "player_a",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 17
+        },
+        {
+          "instance_id": "a_card_19",
+          "card_id": "teep",
+          "owner_id": "player_a",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 18
+        },
+        {
+          "instance_id": "a_card_20",
+          "card_id": "combo_flurry",
+          "owner_id": "player_a",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 19
+        }
+      ],
+      "draw_pile_instance_ids": [
+        "a_card_06",
+        "a_card_07",
+        "a_card_08",
+        "a_card_09",
+        "a_card_10",
+        "a_card_11",
+        "a_card_12",
+        "a_card_13",
+        "a_card_14",
+        "a_card_15",
+        "a_card_16",
+        "a_card_17",
+        "a_card_18",
+        "a_card_19",
+        "a_card_20"
+      ],
+      "hand_instance_ids": [
+        "a_card_01",
+        "a_card_02",
+        "a_card_03",
+        "a_card_04",
+        "a_card_05"
+      ],
+      "discard_pile_instance_ids": [],
+      "cooldown_pile_instance_ids": [],
+      "exhaust_pile_instance_ids": [],
+      "stats_this_round": {},
+      "stats_this_match": {},
+      "once_per_activation_flags": [],
+      "once_per_round_flags": []
+    },
+    "fighter_b": {
+      "fighter_id": "fighter_kickboxer",
+      "owner_player_id": "player_b",
+      "head_health": 18,
+      "body_health": 20,
+      "leg_health": 16,
+      "stamina": 8,
+      "max_stamina": 10,
+      "action_points": 0,
+      "momentum": 0,
+      "fatigue": 0,
+      "reaction_tokens": 0,
+      "combo_count": 0,
+      "statuses": [],
+      "card_instances": [
+        {
+          "instance_id": "b_card_01",
+          "card_id": "jab",
+          "owner_id": "player_b",
+          "zone": "HAND",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 0
+        },
+        {
+          "instance_id": "b_card_02",
+          "card_id": "jab",
+          "owner_id": "player_b",
+          "zone": "HAND",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 1
+        },
+        {
+          "instance_id": "b_card_03",
+          "card_id": "cross",
+          "owner_id": "player_b",
+          "zone": "HAND",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 2
+        },
+        {
+          "instance_id": "b_card_04",
+          "card_id": "high_guard",
+          "owner_id": "player_b",
+          "zone": "HAND",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 3
+        },
+        {
+          "instance_id": "b_card_05",
+          "card_id": "slip",
+          "owner_id": "player_b",
+          "zone": "HAND",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 4
+        },
+        {
+          "instance_id": "b_card_06",
+          "card_id": "reset_distance",
+          "owner_id": "player_b",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 5
+        },
+        {
+          "instance_id": "b_card_07",
+          "card_id": "sprawl",
+          "owner_id": "player_b",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 6
+        },
+        {
+          "instance_id": "b_card_08",
+          "card_id": "recover_breath",
+          "owner_id": "player_b",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 7
+        },
+        {
+          "instance_id": "b_card_09",
+          "card_id": "sig_range_trap",
+          "owner_id": "player_b",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 8
+        },
+        {
+          "instance_id": "b_card_10",
+          "card_id": "sig_spinning_kick",
+          "owner_id": "player_b",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 9
+        },
+        {
+          "instance_id": "b_card_11",
+          "card_id": "low_kick",
+          "owner_id": "player_b",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 10
+        },
+        {
+          "instance_id": "b_card_12",
+          "card_id": "roundhouse",
+          "owner_id": "player_b",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 11
+        },
+        {
+          "instance_id": "b_card_13",
+          "card_id": "teep",
+          "owner_id": "player_b",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 12
+        },
+        {
+          "instance_id": "b_card_14",
+          "card_id": "check_kick",
+          "owner_id": "player_b",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 13
+        },
+        {
+          "instance_id": "b_card_15",
+          "card_id": "pivot_in",
+          "owner_id": "player_b",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 14
+        },
+        {
+          "instance_id": "b_card_16",
+          "card_id": "feint",
+          "owner_id": "player_b",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 15
+        },
+        {
+          "instance_id": "b_card_17",
+          "card_id": "focus",
+          "owner_id": "player_b",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 16
+        },
+        {
+          "instance_id": "b_card_18",
+          "card_id": "clinch_entry",
+          "owner_id": "player_b",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 17
+        },
+        {
+          "instance_id": "b_card_19",
+          "card_id": "single_leg",
+          "owner_id": "player_b",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 18
+        },
+        {
+          "instance_id": "b_card_20",
+          "card_id": "body_jab",
+          "owner_id": "player_b",
+          "zone": "DRAW",
+          "cooldown_remaining": 0,
+          "upgrade_level": 0,
+          "created_order": 19
+        }
+      ],
+      "draw_pile_instance_ids": [
+        "b_card_06",
+        "b_card_07",
+        "b_card_08",
+        "b_card_09",
+        "b_card_10",
+        "b_card_11",
+        "b_card_12",
+        "b_card_13",
+        "b_card_14",
+        "b_card_15",
+        "b_card_16",
+        "b_card_17",
+        "b_card_18",
+        "b_card_19",
+        "b_card_20"
+      ],
+      "hand_instance_ids": [
+        "b_card_01",
+        "b_card_02",
+        "b_card_03",
+        "b_card_04",
+        "b_card_05"
+      ],
+      "discard_pile_instance_ids": [],
+      "cooldown_pile_instance_ids": [],
+      "exhaust_pile_instance_ids": [],
+      "stats_this_round": {},
+      "stats_this_match": {},
+      "once_per_activation_flags": [],
+      "once_per_round_flags": []
+    }
+  },
+  "round_scores": {
+    "JUDGE_STRIKER": {
+      "fighter_a": 0,
+      "fighter_b": 0
+    },
+    "JUDGE_GRAPPLER": {
+      "fighter_a": 0,
+      "fighter_b": 0
+    },
+    "JUDGE_BALANCED": {
+      "fighter_a": 0,
+      "fighter_b": 0
+    }
+  },
+  "effect_queue": [],
+  "event_log": []
+}

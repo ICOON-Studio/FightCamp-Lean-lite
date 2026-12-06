@@ -8,9 +8,9 @@ Updated 2026-12-06 by claude S294.
 
 ## Now
 
-**S604 — ?** *(claude)*
+**S606 — ?** *(claude)*
 
-S604: merged READSTRIP2 (failed: the strip pays ~5 in 100), PROGRESS7 (the 72% fixed plan), RINGCLICK1 (playable click page), SYNERGY2B (failed: effects too small) -> LEVERS_SCOPE (METHOD). Women's overhand from the HD lift in the game. Feint from the first click (web; the .exe had it). Cut punches say why (tile + verdict, both homes); WON IT FOR YOU/HIM. The ? page as a classic board (his 4 over your 4). RUNSCOPE + RUNDESIGN3 running (his Q-416/417). Q-422 Cartwheel plan, Q-423 fix the core first.
+S606: his Q-431 'Yes, test it first' - the MMA Duel v1.0 spec + coding kit (Dola) read as a deckbuilder: 7.5/10 on paper, fixes our block flaw by construction (one Reaction Token a turn); kit in proto/mmaduel/kit; MMACORE1 (test engine + fixed-plan check) running. His ruling: 'we are doing a deckbuilder now' (the gym is not the frame). LOCK3 collected partial (block saves damage, not the exchange: 72 -> 59 L1 / 65 L2). PRACTICE1 landed but turns walk_stop / walk_chain red: PRACTICE1B brief. Asks for the designer: DOLA_MMADUEL_ASKS_S606.md.
 
 ## Next
 
@@ -495,3 +495,4 @@ LATER IN S500 (main 20f803461, after his two notes on the fight): (a) his "can y
 |  |  | **S603**  |  |  | *none yet* | S603: the overhand lifted from real HD film (Cartwheel, his pick) IS IN THE GAME (page; .exe at the next export); versions on every page + the .exe badge; title = Puncher's Chance (career shelved); the ? strip to play (fight4_q.html); the cup live (8799), round 2 -> LOCK2; GROUNDFIX6, RING2D2, LIVEGUARD5 merged; six agents running (READSTRIP2, LOCK2, RINGCLICK1, SYNERGY2B, LIVEGUARD6, GROUNDFIX7). |
 |  |  | **S604**  |  |  | *none yet* | Collected READSTRIP2/PROGRESS7/RINGCLICK1/SYNERGY2B/LOCK2/LIVEGUARD6; METHOD LEVERS (one plan wins 72%); feint first-click, cut-punch reasons, WON IT FOR; ? page as a 4v4 board; women's overhand; run design rounds 1-2 + two critics; FREELOCAL1; LOCK3 + PRACTICE1 running |
 |  |  | **S605**  |  |  | *none yet* | His 'fix the balance ... scoping it with the progression ... adjust the hud ... start the trournament with the ???? rules ... designing the menus': FORMAT_SCOPE_S605.md (the ? format, tiers T0-T4, bars under the ? view, THE EYE / THE MASK, the BGG mechanics answer); cup version Q (the ? strip view for seats) + round 3 started (opus, fable, john); mock-ups docs/format605 (HUD A/B, his lead, nine menus); briefs TASK_QFORMAT1 + TASK_HUDQ1 (not launched: watchdog RED on memory all session); Q-430. |
+|  |  | **S606**  |  |  | *none yet* | S606: his Q-431 'Yes, test it first' - the MMA Duel v1.0 spec + coding kit (Dola) read as a deckbuilder: 7.5/10 on paper, fixes our block flaw by construction (one Reaction Token a turn); kit in proto/mmaduel/kit; MMACORE1 (test engine + fixed-plan check) running. His ruling: 'we are doing a deckbuilder now' (the gym is not the frame). LOCK3 collected partial (block saves damage, not the exchange: 72 -> 59 L1 / 65 L2). PRACTICE1 landed but turns walk_stop / walk_chain red: PRACTICE1B brief. Asks for the designer: DOLA_MMADUEL_ASKS_S606.md. |

@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "enums": {
+    "MatchPhase": [
+      "PRE_MATCH",
+      "SETUP",
+      "START_ACTIVATION",
+      "ACTION",
+      "REACTION",
+      "RESOLUTION",
+      "END_ACTIVATION",
+      "ROUND_BREAK",
+      "MATCH_OVER"
+    ],
+    "CardType": [
+      "STRIKE",
+      "GRAPPLE",
+      "SUBMISSION",
+      "REACTION",
+      "MOVEMENT",
+      "SETUP",
+      "RECOVERY",
+      "STANCE"
+    ],
+    "CardZone": [
+      "DRAW",
+      "HAND",
+      "DISCARD",
+      "COOLDOWN",
+      "EXHAUST",
+      "RESOLVING"
+    ],
+    "Range": [
+      "LONG",
+      "MID",
+      "CLOSE"
+    ],
+    "GroundPosition": [
+      "OPEN_GUARD",
+      "CLOSED_GUARD",
+      "HALF_GUARD",
+      "SIDE_CONTROL",
+      "MOUNT",
+      "BACK_CONTROL"
+    ],
+    "ClinchType": [
+      "NEUTRAL",
+      "UNDERHOOK",
+      "BODY_LOCK",
+      "WALL_CLINCH"
+    ],
+    "ArenaEdgeState": [
+      "NONE",
+      "PINNED_FIGHTER_ID"
+    ],
+    "HealthZone": [
+      "HEAD",
+      "BODY",
+      "LEGS"
+    ],
+    "ReactionKind": [
+      "BLOCK",
+      "EVADE",
+      "PARRY",
+      "SPRAWL",
+      "CLINCH_DEFENSE",
+      "GROUND_ESCAPE"
+    ],
+    "ContestResult": [
+      "FULL_SUCCESS",
+      "PARTIAL_SUCCESS",
+      "FAILURE"
+    ],
+    "Status": [
+      "RATTLED",
+      "WINDED",
+      "LIMPING",
+      "STUNNED",
+      "OFF_BALANCE",
+      "EXPOSED",
+      "GASSED",
+      "KNOCKDOWN"
+    ],
+    "TriggerTiming": [
+      "START_OF_ACTIVATION",
+      "ON_PLAY",
+      "BEFORE_REACTION",
+      "AFTER_REACTION",
+      "ON_HIT",
+      "ON_MISS",
+      "ON_BLOCKED",
+      "ON_DEFENDED",
+      "ON_POSITION_CHANGE",
+      "ON_SUBMISSION_PROGRESS",
+      "END_OF_ACTIVATION",
+      "END_OF_ROUND",
+      "MATCH_END"
+    ],
+    "CommandType": [
+      "PLAY_CARD",
+      "PLAY_REACTION",
+      "PASS_REACTION",
+      "END_ACTIVATION",
+      "CONCEDE",
+      "SET_READY",
+      "REQUEST_RECONNECT_STATE"
+    ],
+    "EventType": [
+      "ACTIVATION_STARTED",
+      "ASCENSION_CLEARED",
+      "ATTACK_RESOLVED",
+      "CARD_DRAWN",
+      "CARD_MOVED",
+      "CARD_PLAYED",
+      "CAREER_CIRCUIT_COMPLETED",
+      "CLINCH_BROKEN",
+      "CLINCH_CONTROL_CHANGED",
+      "CLINCH_ENTERED",
+      "COMBO_COUNT_REACHED",
+      "COOLDOWN_TICKED",
+      "COST_PAID",
+      "DAMAGE_APPLIED",
+      "DECK_VALIDATED",
+      "FIGHTER_MASTERY_LEVEL_REACHED",
+      "FIGHTER_TAPPED_OUT",
+      "FIGHTER_USED_IN_WIN",
+      "GROUND_ESCAPE_SUCCESS",
+      "GROUND_POSITION_CHANGED",
+      "JUDGE_SCORE_RECORDED",
+      "KNOCKDOWN",
+      "MATCH_COMPLETED",
+      "MATCH_DECISION",
+      "MATCH_ENDED",
+      "MATCH_STARTED",
+      "MATCH_WON",
+      "MATCH_WON_BY_KO",
+      "MATCH_WON_BY_SUBMISSION",
+      "MATCH_WON_BY_TKO",
+      "PROGRESSION_UPDATED",
+      "RANGE_CHANGED",
+      "RANKED_PLACEMENTS_COMPLETED",
+      "REACTION_FULL_SUCCESS",
+      "REACTION_PASSED",
+      "REACTION_PLAYED",
+      "REACTION_RESOLVED",
+      "REACTION_WINDOW_OPENED",
+      "REWARD_GRANTED",
+      "ROUND_ENDED",
+      "ROUND_WITH_ZERO_DAMAGE_RECEIVED",
+      "STATUS_ADDED",
+      "STATUS_REMOVED",
+      "SUBMISSION_CREATED",
+      "SUBMISSION_ESCAPED",
+      "SUBMISSION_PROGRESS_CHANGED",
+      "TAKEDOWN_RESOLVED"
+    ],
+    "CardRarity": [
+      "COMMON",
+      "UNCOMMON",
+      "RARE",
+      "EPIC",
+      "SIGNATURE"
+    ],
+    "Style": [
+      "BOXING",
+      "KICKBOXING",
+      "WRESTLING",
+      "BJJ",
+      "MUAY_THAI",
+      "MMA",
+      "NEUTRAL"
+    ],
+    "EffectTarget": [
+      "SELF",
+      "OPPONENT",
+      "SHARED",
+      "ATTACKER",
+      "DEFENDER"
+    ],
+    "CombatPosition": [
+      "STANDING",
+      "CLINCH",
+      "OPEN_GUARD",
+      "CLOSED_GUARD",
+      "HALF_GUARD",
+      "SIDE_CONTROL",
+      "MOUNT",
+      "BACK_CONTROL"
+    ]
+  }
+}

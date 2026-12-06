@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "run_id": "career_example",
+  "rules_version": "1.0.0",
+  "run_seed": 412991,
+  "status": "ACTIVE",
+  "player_id": "player_example",
+  "fighter_id": "fighter_pressure_boxer",
+  "ascension": 0,
+  "fight_index": 1,
+  "current_node_id": "fight_01",
+  "map_graph": {
+    "nodes": [],
+    "edges": []
+  },
+  "run_deck": {
+    "card_instances": [],
+    "max_size": 24,
+    "min_size": 16
+  },
+  "run_upgrades": [],
+  "coach_perk_ids": [],
+  "next_fight_mutators": [],
+  "fighter_condition": {
+    "head_health": 18,
+    "body_health": 20,
+    "leg_health": 16,
+    "stamina": 10,
+    "fatigue": 0,
+    "injuries": []
+  },
+  "run_currency": 0,
+  "node_history": [],
+  "fight_history": [],
+  "pending_reward_choices": [],
+  "result": null,
+  "created_at_utc": "2026-01-01T00:00:00Z",
+  "updated_at_utc": "2026-01-01T00:00:00Z"
+}

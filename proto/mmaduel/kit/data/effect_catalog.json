@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "effect_contracts": [
+    {
+      "type": "DEAL_DAMAGE",
+      "required": [
+        "target",
+        "zone",
+        "amount",
+        "attack_accuracy"
+      ],
+      "optional": [
+        "counts_as_hit_when_blocked",
+        "reactable",
+        "unreactable"
+      ],
+      "resolver": "Create one strike hit; contest if reactable; apply damage to selected zone."
+    },
+    {
+      "type": "DEAL_DAMAGE_SEQUENCE",
+      "required": [
+        "target",
+        "zone",
+        "hits",
+        "attack_accuracy"
+      ],
+      "optional": [
+        "reactable"
+      ],
+      "resolver": "Resolve ordered hits as one card action and one reaction window; a full evade/parry negates all hits; block reduction applies once to total sequence damage unless reaction explicitly says per_hit."
+    },
+    {
+      "type": "CONDITIONAL_DAMAGE_BONUS",
+      "required": [
+        "condition",
+        "amount"
+      ],
+      "optional": [
+        "target"
+      ],
+      "resolver": "If condition is true, add to the next damage payload in the same card effect context only."
+    },
+    {
+      "type": "BAIT_REACTION_WINDOW",
+      "required": [
+        "target",
+        "on_pass",
+        "on_play"
+      ],
+      "optional": [],
+      "resolver": "Special feint response. Defender may spend token and discard a Reaction card; on_play effects resolve. Passing resolves on_pass. Never deals damage."
+    },
+    {
+      "type": "DISCARD_REACTION_CARD",
+      "required": [
+        "target"
+      ],
+      "optional": [
+        "count"
+      ],
+      "resolver": "During feint response, defender chooses one Reaction card from hand; if none exists, choice is unavailable."
+    },
+    {
+      "type": "ADD_STATUS",
+      "required": [
+        "target",
+        "status"
+      ],
+      "optional": [
+        "duration",
+        "stacks"
+      ],
+      "resolver": "Apply a centrally defined status; recalculate any derived penalties immediately."
+    },
+    {
+      "type": "DRAW_CARDS",
+      "required": [
+        "target",
+        "amount"
+      ],
+      "optional": [],
+      "resolver": "Draw up to amount; apply empty deck and GASSED rules for each failed draw."
+    },
+    {
+      "type": "ADD_TEMP_MODIFIER",
+      "required": [
+        "target",
+        "stat",
+        "amount"
+      ],
+      "optional": [
+        "uses",
+        "expires"
+      ],
+      "resolver": "Add a scoped modifier; consume on declared matching event or expire at declared timing."
+    },
+    {
+      "type": "RESTORE_STAMINA",
+      "required": [
+        "target",
+        "amount"
+      ],
+      "optional": [],
+      "resolver": "Restore stamina, clamped to max_stamina."
+    },
+    {
+      "type": "REMOVE_FATIGUE",
+      "required": [
+        "target",
+        "amount"
+      ],
+      "optional": [],
+      "resolver": "Reduce fatigue, minimum zero."
+    },
+    {
+      "type": "CHANGE_RANGE",
+      "required": [
+        "target",
+        "direction",
+        "steps"
+      ],
+      "optional": [],
+      "resolver": "Move shared range one step per step; clamp at LONG/CLOSE."
+    },
+    {
+      "type": "ENTER_CLINCH",
+      "required": [
+        "target",
+        "clinch_type",
+        "attack_control"
+      ],
+      "optional": [
+        "reactable"
+      ],
+      "resolver": "If not defended, create clinch state; set controller null and advantage zero unless card says otherwise."
+    },
+    {
+      "type": "CHANGE_CLINCH_CONTROL",
+      "required": [
+        "target",
+        "amount"
+      ],
+      "optional": [
+        "maximum"
+      ],
+      "resolver": "Apply clinch advantage/control algorithm from core rules."
+    },
+    {
+      "type": "BREAK_CLINCH",
+      "required": [
+        "target",
+        "contest_stat",
+        "control",
+        "success_range"
+      ],
+      "optional": [
+        "reactable"
+      ],
+      "resolver": "Contest to clear clinch and set shared range to success_range."
+    },
+    {
+      "type": "START_TAKEDOWN",
+      "required": [
+        "target",
+        "takedown_type",
+        "control",
+        "success_position",
+        "success_top"
+      ],
+      "optional": [
+        "reactable"
+      ],
+      "resolver": "Resolve takedown contest; on success create ground state with declared position/top fighter."
+    },
+    {
+      "type": "CHANGE_GROUND_POSITION",
+      "required": [
+        "target",
+        "contest_stat",
+        "control",
+        "success_position"
+      ],
+      "optional": [
+        "reactable"
+      ],
+      "resolver": "Resolve positional contest; change position only on success."
+    },
+    {
+      "type": "SWAP_TOP_CONTROL",
+      "required": [
+        "target",
+        "contest_stat",
+        "control",
+        "success_position"
+      ],
+      "optional": [
+        "reactable"
+      ],
+      "resolver": "On success switch top_fighter_id and set destination position."
+    },
+    {
+      "type": "GROUND_ESCAPE",
+      "required": [
+        "target",
+        "contest_stat",
+        "control",
+        "success_position_by_current"
+      ],
+      "optional": [
+        "reactable"
+      ],
+      "resolver": "Resolve escape contest; on full success clear/reduce submission threat or change position as configured."
+    },
+    {
+      "type": "CREATE_SUBMISSION",
+      "required": [
+        "target",
+        "submission_type",
+        "progress",
+        "attack_control"
+      ],
+      "optional": [
+        "reactable"
+      ],
+      "resolver": "Create or add progress to the active submission threat; max one threat; give defender reaction window."
+    },
+    {
+      "type": "STAND_UP",
+      "required": [
+        "target",
+        "contest_stat",
+        "control",
+        "success_range"
+      ],
+      "optional": [
+        "reactable"
+      ],
+      "resolver": "Resolve bottom-player stand-up contest; on success clear ground state and return to standing at declared range."
+    },
+    {
+      "type": "SET_ARENA_ZONE",
+      "required": [
+        "target",
+        "zone"
+      ],
+      "optional": [],
+      "resolver": "Set or clear the single shared cage-edge fighter reference; only one fighter may be pinned at a time."
+    },
+    {
+      "type": "CONSUME_COMBO",
+      "required": [
+        "target"
+      ],
+      "optional": [],
+      "resolver": "Set actor combo_count to zero after all dependent damage bonuses have been evaluated."
+    },
+    {
+      "type": "ADD_FATIGUE",
+      "required": [
+        "target",
+        "amount"
+      ],
+      "optional": [],
+      "resolver": "Increase fatigue, clamped to max_fatigue."
+    },
+    {
+      "type": "REDUCE_DAMAGE",
+      "required": [
+        "amount"
+      ],
+      "optional": [
+        "zone",
+        "per_hit"
+      ],
+      "resolver": "Reduce the current action damage payload by amount; default applies once to the complete card action."
+    },
+    {
+      "type": "REDUCE_SUBMISSION_PROGRESS",
+      "required": [
+        "amount"
+      ],
+      "optional": [],
+      "resolver": "Reduce active threat progress; clear threat at zero."
+    },
+    {
+      "type": "GAIN_MOMENTUM",
+      "required": [
+        "target",
+        "amount"
+      ],
+      "optional": [],
+      "resolver": "Gain Momentum up to configured maximum, subject to once-per-activation gain cap."
+    }
+  ],
+  "effect_processing_rules": [
+    "Effects in a card effects array resolve in listed order.",
+    "An effect that opens a reaction window suspends the effect queue; resume after defender response.",
+    "Unknown effect type is a content validation error; do not silently ignore it.",
+    "Conditional bonus must be consumed by the first eligible damage effect in its action context or cleared at action cleanup.",
+    "All changes emit typed events and are replay deterministic."
+  ]
+}

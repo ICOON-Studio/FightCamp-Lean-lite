@@ -1,0 +1,4 @@
+Its rules fix our big flaw: one answer per enemy turn, so blocking everything is impossible.
+Health per zone (head/body/legs) fits click-the-body; the run, shop, coaches and Fight Camp hub are all in it.
+Untested: every number is a guess. A headless engine + our fixed-plan check takes a worker 2-3 days.
+Full notes: ops/research/DOLA_MMADUEL_S606.md

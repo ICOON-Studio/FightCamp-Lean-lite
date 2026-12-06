@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "generation": {
+    "combat_encounters_per_run": 8,
+    "mid_boss_encounter": 4,
+    "final_boss_encounter": 8,
+    "support_nodes_between_fights_min": 1,
+    "support_nodes_between_fights_max": 3,
+    "support_node_weights": {
+      "TRAINING": 15,
+      "SHOP": 15,
+      "MEDICAL": 12,
+      "COACH": 10,
+      "EVENT": 20,
+      "REST": 12,
+      "ELITE_GATE": 8,
+      "CARD_REMOVAL": 8
+    },
+    "constraints": [
+      "Every path reaches all 8 combat encounter layers.",
+      "Encounter 4 is always the mid-boss and encounter 8 is always the final boss.",
+      "At least one MEDICAL or REST node must be reachable before encounter 4 and before encounter 8.",
+      "No route may contain three identical support node types consecutively.",
+      "All generated nodes and rewards are determined by the run seed.",
+      "Never generate a node with no legal purchase, reward or choice for the current deck/state."
+    ],
+    "elite_fight_probability_before_boss": 0.25,
+    "map_branch_count": 3,
+    "persist_seed": true
+  }
+}

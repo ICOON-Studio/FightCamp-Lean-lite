@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "id": "evt_sparring_partner",
+      "name": "Sparring Partner",
+      "choices": [
+        {
+          "id": "upgrade_attack",
+          "label": "Sharpen your best strike",
+          "cost": 0,
+          "effects": [
+            {
+              "type": "UPGRADE_CARD",
+              "target": "RANDOM_ELIGIBLE_STRIKE",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "recover",
+          "label": "Keep the session light",
+          "cost": 0,
+          "effects": [
+            {
+              "type": "HEAL_ZONE",
+              "zone": "BODY",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evt_old_rival",
+      "name": "Old Rival Appears",
+      "choices": [
+        {
+          "id": "accept_challenge",
+          "label": "Take the exhibition fight",
+          "cost": 0,
+          "effects": [
+            {
+              "type": "OPTIONAL_ELITE_FIGHT",
+              "opponent_pool": "ELITE",
+              "reward_multiplier_percent": 150
+            }
+          ]
+        },
+        {
+          "id": "decline",
+          "label": "Stay on schedule",
+          "cost": 0,
+          "effects": [
+            {
+              "type": "GAIN_RUN_CURRENCY",
+              "amount": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evt_cutman_offer",
+      "name": "Cutman on the Road",
+      "choices": [
+        {
+          "id": "pay_for_treatment",
+          "label": "Pay for treatment",
+          "cost": 30,
+          "effects": [
+            {
+              "type": "REMOVE_INJURY",
+              "target": "MOST_SEVERE"
+            }
+          ]
+        },
+        {
+          "id": "save_money",
+          "label": "Save your credits",
+          "cost": 0,
+          "effects": [
+            {
+              "type": "GAIN_RUN_CURRENCY",
+              "amount": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evt_film_study",
+      "name": "Opponent Film",
+      "choices": [
+        {
+          "id": "study",
+          "label": "Study the next opponent",
+          "cost": 0,
+          "effects": [
+            {
+              "type": "REVEAL_NEXT_OPPONENT_ARCHETYPE"
+            },
+            {
+              "type": "DRAW_CARD_REWARD_CHOICE",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "rest",
+          "label": "Rest instead",
+          "cost": 0,
+          "effects": [
+            {
+              "type": "REDUCE_FATIGUE",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evt_sponsorship",
+      "name": "Local Sponsor",
+      "choices": [
+        {
+          "id": "take_brand_deal",
+          "label": "Accept the challenge",
+          "cost": 0,
+          "effects": [
+            {
+              "type": "ADD_NEXT_FIGHT_MUTATOR",
+              "mutator": "NO_RECOVER_BREATH_CARD",
+              "reward_bonus": 50
+            }
+          ]
+        },
+        {
+          "id": "pass",
+          "label": "Decline",
+          "cost": 0,
+          "effects": [
+            {
+              "type": "GAIN_RUN_CURRENCY",
+              "amount": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evt_grappling_clinic",
+      "name": "Grappling Clinic",
+      "choices": [
+        {
+          "id": "learn_escape",
+          "label": "Practice escapes",
+          "cost": 0,
+          "effects": [
+            {
+              "type": "ADD_CARD_TO_RUN_DECK",
+              "card_pool": "GROUND_ESCAPE",
+              "rarity": "UNCOMMON"
+            }
+          ]
+        },
+        {
+          "id": "learn_top_game",
+          "label": "Practice top control",
+          "cost": 0,
+          "effects": [
+            {
+              "type": "ADD_CARD_TO_RUN_DECK",
+              "card_pool": "GROUND_CONTROL",
+              "rarity": "UNCOMMON"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

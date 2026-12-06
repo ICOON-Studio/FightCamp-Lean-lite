@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/mma-duel/effect.schema.json",
+  "title": "MMA Duel Effect Definition",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "type": {
+      "enum": [
+        "DEAL_DAMAGE",
+        "DEAL_DAMAGE_SEQUENCE",
+        "CONDITIONAL_DAMAGE_BONUS",
+        "BAIT_REACTION_WINDOW",
+        "DISCARD_REACTION_CARD",
+        "ADD_STATUS",
+        "DRAW_CARDS",
+        "ADD_TEMP_MODIFIER",
+        "RESTORE_STAMINA",
+        "REMOVE_FATIGUE",
+        "CHANGE_RANGE",
+        "ENTER_CLINCH",
+        "CHANGE_CLINCH_CONTROL",
+        "BREAK_CLINCH",
+        "START_TAKEDOWN",
+        "CHANGE_GROUND_POSITION",
+        "SWAP_TOP_CONTROL",
+        "GROUND_ESCAPE",
+        "CREATE_SUBMISSION",
+        "STAND_UP",
+        "SET_ARENA_ZONE",
+        "CONSUME_COMBO",
+        "ADD_FATIGUE",
+        "REDUCE_DAMAGE",
+        "REDUCE_SUBMISSION_PROGRESS",
+        "GAIN_MOMENTUM"
+      ]
+    },
+    "target": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "integer"
+    },
+    "duration": {
+      "type": "string"
+    },
+    "conditions": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

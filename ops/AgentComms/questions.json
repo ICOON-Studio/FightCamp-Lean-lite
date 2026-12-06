@@ -10964,7 +10964,7 @@
       "answer": "4 fixed, learned",
       "note": null,
       "answered_at": "2026-12-06T19:31:10Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": false
     },
     {
@@ -10980,7 +10980,7 @@
       "answer": "make a proper progression and compensation for player system , of the are will money involved to pay training camps coachs etc , the game needs to match games on steam that you would rate at least 8/10 for depth and fun",
       "note": null,
       "answered_at": "2026-12-06T19:32:40Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": true
     },
     {
@@ -10996,7 +10996,7 @@
       "answer": "you figure it out ask other agents too",
       "note": null,
       "answered_at": "2026-12-06T19:33:15Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": true
     },
     {
@@ -11014,7 +11014,26 @@
       "answer": "A: side by side",
       "note": null,
       "answered_at": "2026-12-06T19:33:26Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
+      "comment_only": false
+    },
+    {
+      "id": "Q-S294-431",
+      "asked": "2026-12-06T22:41:16.954463+00:00",
+      "session": "S294",
+      "text": "MMA Duel v1.0: test its fight rules in a headless engine first, then decide if it replaces ours?",
+      "options": [
+        "Yes, test it first",
+        "Switch to it now",
+        "No, keep ours"
+      ],
+      "attach": [
+        "AgentComms/attach/mmaduel_s606.txt"
+      ],
+      "answer": "Yes, test it first",
+      "note": "answered in chat S606",
+      "answered_at": "2026-12-07T00:45:31",
+      "seen_by_claude": true,
       "comment_only": false
     }
   ]

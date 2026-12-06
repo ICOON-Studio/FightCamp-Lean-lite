@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "type": "MATCH_COMPLETED",
+      "payload": [
+        "match_id",
+        "mode",
+        "winner_id",
+        "finish_type",
+        "rules_version"
+      ]
+    },
+    {
+      "type": "MATCH_WON",
+      "payload": [
+        "player_id",
+        "fighter_id",
+        "mode"
+      ]
+    },
+    {
+      "type": "MATCH_WON_BY_KO",
+      "payload": [
+        "player_id",
+        "fighter_id"
+      ]
+    },
+    {
+      "type": "MATCH_WON_BY_TKO",
+      "payload": [
+        "player_id",
+        "fighter_id"
+      ]
+    },
+    {
+      "type": "MATCH_WON_BY_SUBMISSION",
+      "payload": [
+        "player_id",
+        "fighter_id"
+      ]
+    },
+    {
+      "type": "MATCH_DECISION",
+      "payload": [
+        "player_id",
+        "scorecards"
+      ]
+    },
+    {
+      "type": "CARD_PLAYED",
+      "payload": [
+        "player_id",
+        "fighter_id",
+        "card_id",
+        "card_instance_id"
+      ]
+    },
+    {
+      "type": "DAMAGE_APPLIED",
+      "payload": [
+        "source_id",
+        "target_id",
+        "card_id",
+        "zone",
+        "amount",
+        "source_tags"
+      ]
+    },
+    {
+      "type": "REACTION_FULL_SUCCESS",
+      "payload": [
+        "player_id",
+        "reaction_kind",
+        "source_card_id"
+      ]
+    },
+    {
+      "type": "GROUND_ESCAPE_SUCCESS",
+      "payload": [
+        "player_id",
+        "from_position",
+        "to_position"
+      ]
+    },
+    {
+      "type": "SUBMISSION_ESCAPED",
+      "payload": [
+        "player_id",
+        "submission_type",
+        "progress_removed"
+      ]
+    },
+    {
+      "type": "COMBO_COUNT_REACHED",
+      "payload": [
+        "player_id",
+        "value"
+      ]
+    },
+    {
+      "type": "CAREER_CIRCUIT_COMPLETED",
+      "payload": [
+        "player_id",
+        "fighter_id",
+        "ascension",
+        "run_seed"
+      ]
+    },
+    {
+      "type": "ASCENSION_CLEARED",
+      "payload": [
+        "player_id",
+        "tier"
+      ]
+    },
+    {
+      "type": "FIGHTER_MASTERY_LEVEL_REACHED",
+      "payload": [
+        "player_id",
+        "fighter_id",
+        "level"
+      ]
+    },
+    {
+      "type": "RANKED_PLACEMENTS_COMPLETED",
+      "payload": [
+        "player_id",
+        "rating",
+        "division"
+      ]
+    },
+    {
+      "type": "ROUND_WITH_ZERO_DAMAGE_RECEIVED",
+      "payload": [
+        "player_id",
+        "round"
+      ]
+    },
+    {
+      "type": "REWARD_GRANTED",
+      "payload": [
+        "player_id",
+        "reward_id",
+        "source",
+        "amount",
+        "ledger_id"
+      ]
+    },
+    {
+      "type": "FIGHTER_USED_IN_WIN",
+      "payload": [
+        "player_id",
+        "context"
+      ]
+    },
+    {
+      "type": "RANGE_CHANGED",
+      "payload": [
+        "player_id",
+        "context"
+      ]
+    },
+    {
+      "type": "REACTION_RESOLVED",
+      "payload": [
+        "player_id",
+        "context"
+      ]
+    },
+    {
+      "type": "TAKEDOWN_RESOLVED",
+      "payload": [
+        "player_id",
+        "context"
+      ]
+    },
+    {
+      "type": "GROUND_POSITION_CHANGED",
+      "payload": [
+        "player_id",
+        "context"
+      ]
+    },
+    {
+      "type": "DECK_VALIDATED",
+      "payload": [
+        "player_id",
+        "context"
+      ]
+    }
+  ]
+}

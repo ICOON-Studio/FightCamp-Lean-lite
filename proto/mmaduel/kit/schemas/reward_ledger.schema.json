@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/mma-duel/reward-ledger.schema.json",
+  "title": "MMA Duel Reward Ledger Entry",
+  "type": "object",
+  "required": [
+    "ledger_id",
+    "player_id",
+    "reward_id",
+    "source",
+    "mode",
+    "rules_version",
+    "created_at_utc"
+  ],
+  "properties": {
+    "ledger_id": {
+      "type": "string"
+    },
+    "player_id": {
+      "type": "string"
+    },
+    "reward_id": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    },
+    "rules_version": {
+      "type": "string"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "integer"
+    },
+    "item_id": {
+      "type": "string"
+    },
+    "created_at_utc": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

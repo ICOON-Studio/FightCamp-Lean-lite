@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "cardback_classic_canvas",
+      "slot": "CARD_BACK",
+      "price_credits": 100,
+      "rarity": "COMMON",
+      "visual_only": true
+    },
+    {
+      "id": "cardback_octagon_gold",
+      "slot": "CARD_BACK",
+      "price_credits": 300,
+      "rarity": "RARE",
+      "visual_only": true
+    },
+    {
+      "id": "profile_banner_rise",
+      "slot": "PROFILE_BANNER",
+      "price_credits": 150,
+      "rarity": "COMMON",
+      "visual_only": true
+    },
+    {
+      "id": "glove_wrap_red",
+      "slot": "GLOVE_STYLE",
+      "price_credits": 200,
+      "rarity": "UNCOMMON",
+      "visual_only": true
+    },
+    {
+      "id": "shorts_black_gold",
+      "slot": "FIGHTER_SHORTS",
+      "price_credits": 250,
+      "rarity": "UNCOMMON",
+      "visual_only": true
+    },
+    {
+      "id": "entrance_walkout_smoke",
+      "slot": "ENTRANCE_EFFECT",
+      "price_credits": 500,
+      "rarity": "EPIC",
+      "visual_only": true
+    },
+    {
+      "id": "arena_underground",
+      "slot": "ARENA_SKIN",
+      "price_credits": 400,
+      "rarity": "RARE",
+      "visual_only": true
+    },
+    {
+      "id": "emote_glove_touch",
+      "slot": "EMOTE",
+      "price_credits": 100,
+      "rarity": "COMMON",
+      "visual_only": true
+    },
+    {
+      "id": "title_the_grinder",
+      "slot": "TITLE",
+      "price_credits": 0,
+      "unlock": "ACHIEVEMENT:career_first_clear",
+      "rarity": "RARE",
+      "visual_only": true
+    },
+    {
+      "id": "portrait_frame_champion",
+      "slot": "PORTRAIT_FRAME",
+      "price_credits": 0,
+      "unlock": "FIGHTER_MASTERY:10",
+      "rarity": "EPIC",
+      "visual_only": true
+    },
+    {
+      "id": "profile_badge_first_bout",
+      "slot": "PROFILE_BADGE",
+      "price_credits": 0,
+      "unlock": "ACHIEVEMENT:first_bout",
+      "rarity": "RARE",
+      "visual_only": true
+    },
+    {
+      "id": "title_knockout",
+      "slot": "TITLE",
+      "price_credits": 0,
+      "unlock": "ACHIEVEMENT:first_ko",
+      "rarity": "RARE",
+      "visual_only": true
+    },
+    {
+      "id": "banner_tko",
+      "slot": "PROFILE_BANNER",
+      "price_credits": 0,
+      "unlock": "ACHIEVEMENT:first_tko",
+      "rarity": "RARE",
+      "visual_only": true
+    },
+    {
+      "id": "title_submission",
+      "slot": "TITLE",
+      "price_credits": 0,
+      "unlock": "ACHIEVEMENT:first_tap",
+      "rarity": "RARE",
+      "visual_only": true
+    },
+    {
+      "id": "cardback_distance",
+      "slot": "CARD_BACK",
+      "price_credits": 0,
+      "unlock": "ACHIEVEMENT:survive_decision",
+      "rarity": "RARE",
+      "visual_only": true
+    },
+    {
+      "id": "title_ascension_five",
+      "slot": "TITLE",
+      "price_credits": 0,
+      "unlock": "ACHIEVEMENT:career_ascension_5",
+      "rarity": "RARE",
+      "visual_only": true
+    },
+    {
+      "id": "entrance_main_event",
+      "slot": "ENTRANCE_EFFECT",
+      "price_credits": 0,
+      "unlock": "ACHIEVEMENT:win_100",
+      "rarity": "RARE",
+      "visual_only": true
+    },
+    {
+      "id": "mastery_frame",
+      "slot": "PORTRAIT_FRAME",
+      "price_credits": 0,
+      "unlock": "ACHIEVEMENT:mastery_10",
+      "rarity": "RARE",
+      "visual_only": true
+    },
+    {
+      "id": "ranked_banner",
+      "slot": "PROFILE_BANNER",
+      "price_credits": 0,
+      "unlock": "ACHIEVEMENT:ranked_placement",
+      "rarity": "RARE",
+      "visual_only": true
+    },
+    {
+      "id": "prestige_frame",
+      "slot": "PORTRAIT_FRAME",
+      "price_credits": 0,
+      "unlock": "PRESTIGE:1",
+      "rarity": "RARE",
+      "visual_only": true
+    },
+    {
+      "id": "prestige_title",
+      "slot": "TITLE",
+      "price_credits": 0,
+      "unlock": "PRESTIGE:3",
+      "rarity": "RARE",
+      "visual_only": true
+    },
+    {
+      "id": "prestige_animated_badge",
+      "slot": "PROFILE_BADGE",
+      "price_credits": 0,
+      "unlock": "PRESTIGE:5",
+      "rarity": "RARE",
+      "visual_only": true
+    },
+    {
+      "id": "legacy_banner",
+      "slot": "PROFILE_BANNER",
+      "price_credits": 0,
+      "unlock": "PRESTIGE:10",
+      "rarity": "RARE",
+      "visual_only": true
+    },
+    {
+      "id": "fighter_art_variant_sample",
+      "slot": "FIGHTER_CARD_ART",
+      "price_credits": 0,
+      "price_mastery_tokens": 1,
+      "rarity": "UNCOMMON",
+      "visual_only": true
+    },
+    {
+      "id": "fighter_entrance_pose_sample",
+      "slot": "FIGHTER_ENTRANCE_POSE",
+      "price_credits": 0,
+      "price_mastery_tokens": 2,
+      "rarity": "RARE",
+      "visual_only": true
+    },
+    {
+      "id": "fighter_title_variant_sample",
+      "slot": "FIGHTER_TITLE",
+      "price_credits": 0,
+      "price_mastery_tokens": 1,
+      "rarity": "UNCOMMON",
+      "visual_only": true
+    }
+  ],
+  "monetization_rules": [
+    "Cosmetics only.",
+    "No stat, stamina, health, AP, card power or ranked deck advantage for sale.",
+    "Show item price and appearance before purchase.",
+    "No paid randomized card packs.",
+    "Season pass paid track, if implemented, contains cosmetics only.",
+    "All competitive gameplay cards and base fighters remain available to every ranked player."
+  ]
+}

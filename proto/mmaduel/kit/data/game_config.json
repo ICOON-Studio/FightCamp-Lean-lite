@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "rules_version": "1.0.0",
+  "match": {
+    "rounds": 3,
+    "activations_per_fighter_per_round": 4,
+    "action_points_per_activation": 3,
+    "opening_hand_size": 5,
+    "cards_drawn_per_activation": 1,
+    "hand_limit": 7,
+    "first_player_selection": "SEEDED_RANDOM",
+    "first_player_alternates_each_round": true
+  },
+  "resources": {
+    "head_health": 18,
+    "body_health": 20,
+    "leg_health": 16,
+    "max_stamina": 10,
+    "starting_stamina": 8,
+    "momentum_max": 3,
+    "fatigue_max": 6,
+    "reaction_tokens_per_defending_activation": 1,
+    "round_break_stamina_recovery": 3,
+    "round_break_fatigue_reduction": 1,
+    "round_break_momentum_reduction": 1
+  },
+  "deck": {
+    "deck_size": 20,
+    "core_card_count": 8,
+    "signature_card_count": 2,
+    "flex_card_count": 10,
+    "max_copies_non_signature": 2,
+    "max_career_deck_size": 24,
+    "min_career_deck_size": 16,
+    "min_flex_cards_matching_fighter_styles": 5,
+    "universal_style_tags_excluded_from_matching": [
+      "MMA",
+      "NEUTRAL"
+    ],
+    "max_copies_signature": 1
+  },
+  "damage_thresholds": {
+    "rattled_head_health_lte": 6,
+    "winded_body_health_lte": 10,
+    "limping_leg_health_lte": 8,
+    "stun_single_head_damage_gte": 5
+  },
+  "contest": {
+    "full_success_margin_gte": 2,
+    "partial_success_margin_gte": 0,
+    "effect_queue_max_operations_per_command": 100
+  },
+  "submission": {
+    "max_progress": 3,
+    "max_active_threats": 1
+  },
+  "judges": {
+    "ten_eight_score_difference_gte": 8,
+    "ten_eight_requires_knockdown_or_two_submission_progress": true,
+    "profiles": {
+      "STRIKER": {
+        "damage": 1,
+        "knockdown": 5,
+        "takedown": 2,
+        "position_advance": 1,
+        "submission_progress": 2,
+        "dominant_control": 1
+      },
+      "GRAPPLER": {
+        "damage": 1,
+        "knockdown": 4,
+        "takedown": 4,
+        "position_advance": 2,
+        "submission_progress": 4,
+        "dominant_control": 2
+      },
+      "BALANCED": {
+        "damage": 1,
+        "knockdown": 5,
+        "takedown": 3,
+        "position_advance": 1,
+        "submission_progress": 3,
+        "dominant_control": 1
+      }
+    }
+  },
+  "online": {
+    "reconnect_grace_seconds": 90,
+    "authoritative_server_required": true,
+    "action_timer_seconds": 45,
+    "reaction_timer_seconds": 12,
+    "timeout_strikes_before_forfeit": 3
+  },
+  "career": {
+    "fights_per_run": 8,
+    "mid_boss_fight_index": 4,
+    "final_boss_fight_index": 8,
+    "post_standard_fight_heal_missing_health_percent": 20,
+    "post_elite_boss_heal_missing_health_percent": 10,
+    "max_injuries": 2,
+    "starting_ascension": 0
+  }
+}

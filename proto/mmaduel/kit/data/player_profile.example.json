@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "player_id": "player_example",
+  "created_at_utc": "2026-01-01T00:00:00Z",
+  "account": {
+    "level": 1,
+    "xp": 0,
+    "prestige_level": 0,
+    "fight_credits": 0,
+    "mastery_tokens": 0
+  },
+  "fighter_mastery": {},
+  "card_mastery": {},
+  "collection": {
+    "seen_card_ids": [],
+    "unlocked_career_card_ids": [],
+    "owned_cosmetic_ids": [],
+    "saved_decks": []
+  },
+  "fight_camp": {
+    "reputation": 0,
+    "level": 1,
+    "facilities": {
+      "TRAINING_ROOM": 0,
+      "RECOVERY_ROOM": 0,
+      "FILM_ROOM": 0,
+      "COACHING_CORNER": 0,
+      "SPARRING_AREA": 0
+    }
+  },
+  "achievements": {},
+  "challenges": {
+    "daily_reset_utc": null,
+    "weekly_reset_utc": null,
+    "active_daily_ids": [],
+    "active_weekly_ids": [],
+    "progress": {}
+  },
+  "ranked": {
+    "rating": 1000,
+    "division": "ROOKIE",
+    "season_id": null,
+    "placement_matches_remaining": 5,
+    "match_history_ids": []
+  },
+  "profile_loadout": {
+    "avatar_id": null,
+    "banner_id": null,
+    "title_id": null,
+    "card_back_id": null,
+    "emote_ids": []
+  },
+  "records": {
+    "matches": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "ko_wins": 0,
+    "tko_wins": 0,
+    "submission_wins": 0,
+    "decision_wins": 0
+  },
+  "reward_ledger": [],
+  "settings": {
+    "privacy": "FRIENDS",
+    "accessibility": {},
+    "audio": {},
+    "controls": {}
+  },
+  "tutorial": {
+    "completed_step_ids": [],
+    "completed": false
+  }
+}

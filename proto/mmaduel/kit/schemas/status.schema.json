@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/mma-duel/status.schema.json",
+  "title": "MMA Duel Status Definition",
+  "type": "object",
+  "required": [
+    "id",
+    "stack_limit",
+    "trigger",
+    "duration"
+  ],
+  "properties": {
+    "id": {
+      "enum": [
+        "RATTLED",
+        "WINDED",
+        "LIMPING",
+        "STUNNED",
+        "OFF_BALANCE",
+        "EXPOSED",
+        "GASSED",
+        "KNOCKDOWN"
+      ]
+    },
+    "stack_limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "trigger": {
+      "type": "string"
+    },
+    "threshold": {
+      "type": "integer"
+    },
+    "effect": {
+      "type": "object"
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "duration": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

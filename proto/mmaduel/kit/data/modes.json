@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "modes": [
+    {
+      "id": "TUTORIAL",
+      "release": "MVP",
+      "players": 1,
+      "progression": "ACCOUNT_XP_AND_TUTORIAL_FLAGS",
+      "rules_format": "STANDARD",
+      "description": "Six guided lessons: movement, strike, reaction, takedown, ground/submission, deckbuilding."
+    },
+    {
+      "id": "TRAINING_LAB",
+      "release": "MVP",
+      "players": 1,
+      "progression": "NO_RANKED_REWARD",
+      "rules_format": "STANDARD",
+      "description": "Sandbox with configurable fighter, deck, opponent behavior, starting state and reset."
+    },
+    {
+      "id": "QUICK_FIGHT_AI",
+      "release": "MVP",
+      "players": 1,
+      "progression": "ACCOUNT_XP_FIGHTER_MASTERY_CREDITS",
+      "rules_format": "STANDARD",
+      "description": "Complete three-round bout against AI."
+    },
+    {
+      "id": "CAREER_CIRCUIT",
+      "release": "MVP",
+      "players": 1,
+      "progression": "RUN_REWARDS_AND_PERSISTENT_META",
+      "rules_format": "CAREER",
+      "description": "Eight-fight branching roguelite circuit with run deck upgrades and boss fights."
+    },
+    {
+      "id": "DAILY_CIRCUIT",
+      "release": "V1_0",
+      "players": 1,
+      "progression": "DAILY_CHALLENGE_REWARDS",
+      "rules_format": "CHALLENGE",
+      "description": "Fixed seed, fixed starting fighter/deck or draft rules; one scored attempt per day."
+    },
+    {
+      "id": "CASUAL_ONLINE",
+      "release": "V1_0",
+      "players": 2,
+      "progression": "ACCOUNT_XP_FIGHTER_MASTERY_CREDITS",
+      "rules_format": "STANDARD",
+      "description": "Unranked online match with rematch and friend invite."
+    },
+    {
+      "id": "RANKED_DUEL",
+      "release": "V1_0",
+      "players": 2,
+      "progression": "RATING_AND_COSMETIC_SEASON_REWARDS",
+      "rules_format": "STANDARD",
+      "description": "Server-authoritative ranked match; full standard pool and base roster available to all."
+    },
+    {
+      "id": "PRIVATE_LOBBY",
+      "release": "V1_0",
+      "players": 2,
+      "progression": "ACCOUNT_XP_FIGHTER_MASTERY_CREDITS",
+      "rules_format": "STANDARD",
+      "description": "Invite-only match with optional house-rule toggles; house rules disable ranked rewards."
+    },
+    {
+      "id": "TOURNAMENT",
+      "release": "LATER",
+      "players": "8+",
+      "progression": "COSMETIC_REWARDS",
+      "rules_format": "STANDARD",
+      "description": "Bracket-based event with server-managed rounds and tournament rules."
+    },
+    {
+      "id": "DRAFT_DUEL",
+      "release": "LATER",
+      "players": 2,
+      "progression": "CHALLENGE_REWARDS",
+      "rules_format": "DRAFT",
+      "description": "Build a temporary deck from a shared or alternating card pool."
+    }
+  ]
+}

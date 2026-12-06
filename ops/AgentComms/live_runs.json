@@ -72,23 +72,35 @@
   },
   "LOCK3": {
    "id": "LOCK3",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c4 of S604, wt/lock3)",
    "started": "2026-12-06T20:55",
    "eta": "3-5 h",
    "title": "The zone answer: measure, then BLOCKFADE / ZONESWITCH / SHOWNOT (LEVERS phase 1)",
-   "brief": "ops/research/TASK_LOCK3.md"
+   "brief": "ops/research/TASK_LOCK3.md",
+   "note": "S606: tab closed; partial collected - blockLead 2 + zs50 + sn1 = 58.8 L1 / 65.4 L2 (docs/LOCK3_RESULT.md, branch lock3). LOCK3B brief ready, HELD until MMACORE1 decides the core."
   },
   "PRACTICE1": {
    "id": "PRACTICE1",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c5 of S604, wt/practice1)",
    "started": "2026-12-06T21:35",
    "eta": "4-6 h",
    "title": "The practice room: direct control + animation tools (his 'Yes, brief it')",
-   "brief": "ops/research/TASK_PRACTICE1.md"
+   "brief": "ops/research/TASK_PRACTICE1.md",
+   "note": "S606: PRACTICE1 DONE on branch practice1 (feet 9.5 / 3.2 mm, jab 0.27 s); merge pending Claude review of films"
+  },
+  "MMACORE1": {
+   "id": "MMACORE1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c1 of S606, wt/mmacore1)",
+   "started": "2026-12-07T01:00",
+   "eta": "2-3 days",
+   "title": "MMA Duel v1.0 fight rules as a test engine: bots, the fixed-plan check, his Q-431 'Yes, test it first'",
+   "brief": "ops/research/TASK_MMACORE1.md"
   }
  },
  "codex_budget": {

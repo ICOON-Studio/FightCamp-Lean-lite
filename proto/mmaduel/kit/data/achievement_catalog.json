@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "achievements": [
+    {
+      "id": "first_bout",
+      "name": "First Bell",
+      "event": "MATCH_COMPLETED",
+      "count": 1,
+      "reward": {
+        "xp": 100,
+        "cosmetic": "profile_badge_first_bout"
+      }
+    },
+    {
+      "id": "first_ko",
+      "name": "Lights Out",
+      "event": "MATCH_WON_BY_KO",
+      "count": 1,
+      "reward": {
+        "xp": 150,
+        "cosmetic": "title_knockout"
+      }
+    },
+    {
+      "id": "first_tko",
+      "name": "Referee Intervention",
+      "event": "MATCH_WON_BY_TKO",
+      "count": 1,
+      "reward": {
+        "xp": 150,
+        "cosmetic": "banner_tko"
+      }
+    },
+    {
+      "id": "first_tap",
+      "name": "No Way Out",
+      "event": "MATCH_WON_BY_SUBMISSION",
+      "count": 1,
+      "reward": {
+        "xp": 150,
+        "cosmetic": "title_submission"
+      }
+    },
+    {
+      "id": "survive_decision",
+      "name": "Go the Distance",
+      "event": "MATCH_DECISION",
+      "count": 1,
+      "reward": {
+        "xp": 100,
+        "cosmetic": "cardback_distance"
+      }
+    },
+    {
+      "id": "deny_takedown_10",
+      "name": "Sprawl and Brawl",
+      "event": "REACTION_FULL_SUCCESS",
+      "filter": {
+        "reaction_kind": "SPRAWL"
+      },
+      "count": 10,
+      "reward": {
+        "xp": 250
+      }
+    },
+    {
+      "id": "escape_sub_5",
+      "name": "Still in the Fight",
+      "event": "SUBMISSION_ESCAPED",
+      "count": 5,
+      "reward": {
+        "xp": 250
+      }
+    },
+    {
+      "id": "combo_chain_3",
+      "name": "Combination Artist",
+      "event": "COMBO_COUNT_REACHED",
+      "filter": {
+        "value": 3
+      },
+      "count": 1,
+      "reward": {
+        "xp": 150
+      }
+    },
+    {
+      "id": "all_fighters",
+      "name": "Complete Roster",
+      "event": "FIGHTER_USED_IN_WIN",
+      "distinct_count": 4,
+      "reward": {
+        "xp": 300
+      }
+    },
+    {
+      "id": "career_first_clear",
+      "name": "Circuit Breaker",
+      "event": "CAREER_CIRCUIT_COMPLETED",
+      "count": 1,
+      "reward": {
+        "xp": 500
+      }
+    },
+    {
+      "id": "career_ascension_5",
+      "name": "Tested at Altitude",
+      "event": "ASCENSION_CLEARED",
+      "filter": {
+        "tier": 5
+      },
+      "count": 1,
+      "reward": {
+        "cosmetic": "title_ascension_five"
+      }
+    },
+    {
+      "id": "win_25",
+      "name": "Contender",
+      "event": "MATCH_WON",
+      "count": 25,
+      "reward": {
+        "xp": 500
+      }
+    },
+    {
+      "id": "win_100",
+      "name": "Main Event",
+      "event": "MATCH_WON",
+      "count": 100,
+      "reward": {
+        "cosmetic": "entrance_main_event"
+      }
+    },
+    {
+      "id": "mastery_10",
+      "name": "Specialist",
+      "event": "FIGHTER_MASTERY_LEVEL_REACHED",
+      "filter": {
+        "level": 10
+      },
+      "distinct_count": 1,
+      "reward": {
+        "cosmetic": "mastery_frame"
+      }
+    },
+    {
+      "id": "ranked_placement",
+      "name": "Take Your Place",
+      "event": "RANKED_PLACEMENTS_COMPLETED",
+      "count": 1,
+      "reward": {
+        "cosmetic": "ranked_banner"
+      }
+    },
+    {
+      "id": "perfect_defense",
+      "name": "Untouchable",
+      "event": "ROUND_WITH_ZERO_DAMAGE_RECEIVED",
+      "count": 1,
+      "reward": {
+        "xp": 200
+      }
+    }
+  ]
+}
