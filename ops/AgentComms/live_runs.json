@@ -113,6 +113,46 @@
    "eta": "2-4 h",
    "title": "Why every upgrade ends fights early: the bot's stamina reserve, the bar re-set, Engine re-sized",
    "brief": "ops/research/TASK_PROGRESS6.md"
+  },
+  "KICKFILTER1": {
+   "id": "KICKFILTER1",
+   "status": "running",
+   "seat": "arena",
+   "agent": "Arena agent (cloud, chat 01a248a9-578d-7426-8a2b-a7c67f2c46fb)",
+   "started": "2026-12-06T02:03",
+   "eta": "1-2 h",
+   "title": "Kickboxing hand: Head / Body / Kicks / Moves filter buttons (his comment)",
+   "brief": "ops/research/TASK_KICKFILTER1.md"
+  },
+  "RINGNUM1": {
+   "id": "RINGNUM1",
+   "status": "running",
+   "seat": "john",
+   "agent": "John (chat, seat queue SQ380)",
+   "started": "2026-12-06T02:03",
+   "eta": "next 30-min send",
+   "title": "Real punch distances, action times and steps for the click-the-ring rules",
+   "brief": "ops/research/TASK_RINGNUM1_JOHN.md"
+  },
+  "GROUNDFIX2": {
+   "id": "GROUNDFIX2",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c2, wt/kickfight3)",
+   "started": "2026-12-06T02:05",
+   "eta": "2-4 h",
+   "title": "Ground: side control cleaned first, then one hard sweep, timed (re-size the 70 h)",
+   "brief": "ops/research/TASK_GROUNDFIX2.md"
+  },
+  "OVERHAND4": {
+   "id": "OVERHAND4",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c3, wt/overhand4)",
+   "started": "2026-12-06T02:06",
+   "eta": "3-5 h",
+   "title": "Overhand round 4: every pose matched to a real film frame (your 'Still wrong'); poses only",
+   "brief": "ops/research/TASK_OVERHAND4.md"
   }
  },
  "codex_budget": {
