@@ -1,0 +1,2425 @@
+{
+ "measured": 195,
+ "failing": 186,
+ "ids": [
+  618,
+  619,
+  622,
+  623,
+  632,
+  640,
+  673,
+  676,
+  681,
+  686,
+  690,
+  692,
+  694,
+  711,
+  718,
+  731,
+  733,
+  734,
+  736,
+  756,
+  758,
+  764,
+  769,
+  771,
+  774,
+  794,
+  827,
+  847,
+  853,
+  894,
+  895,
+  907,
+  910,
+  911,
+  914,
+  915,
+  923,
+  924,
+  927,
+  928,
+  933,
+  934,
+  935,
+  937,
+  938,
+  948,
+  949,
+  971,
+  972,
+  981,
+  982,
+  983,
+  984,
+  987,
+  988,
+  989,
+  991,
+  993,
+  994,
+  998,
+  999,
+  1004,
+  1005,
+  1006,
+  1010,
+  1034,
+  1038,
+  1039,
+  1043,
+  1044,
+  1045,
+  1046,
+  1047,
+  1064,
+  1066,
+  1067,
+  1068,
+  1077,
+  1085,
+  1109,
+  1118,
+  1126,
+  1140,
+  1141,
+  1144,
+  1159,
+  1163,
+  1164,
+  1185,
+  1198,
+  1203,
+  1212,
+  1238,
+  1247,
+  1249,
+  1250,
+  1251,
+  1270,
+  1277,
+  1281,
+  1282,
+  1299,
+  1313,
+  1320,
+  1335,
+  1341,
+  1342,
+  1344,
+  1359,
+  1362,
+  1368,
+  1369,
+  1391,
+  1392,
+  1393,
+  1397,
+  1401,
+  1442,
+  1448,
+  1468,
+  1479,
+  1486,
+  1490,
+  1539,
+  1562,
+  1568,
+  1588,
+  1589,
+  1601,
+  1602,
+  1604,
+  1605,
+  1606,
+  1609,
+  1611,
+  1615,
+  1636,
+  1637,
+  1639,
+  1640,
+  1656,
+  1664,
+  1665,
+  1695,
+  1698,
+  1714,
+  1734,
+  1739,
+  1740,
+  1741,
+  1742,
+  1743,
+  1748,
+  1751,
+  1756,
+  1761,
+  1767,
+  1774,
+  1794,
+  1795,
+  1797,
+  1809,
+  1849,
+  1864,
+  1874,
+  1877,
+  1882,
+  1950,
+  1975,
+  1977,
+  1979,
+  1980,
+  1982,
+  1984,
+  1996,
+  2006,
+  2008,
+  2009,
+  2010,
+  2043,
+  2045,
+  2054,
+  2063,
+  2071,
+  2074,
+  2077
+ ],
+ "positions": [
+  0,
+  1,
+  2,
+  6,
+  21,
+  22,
+  26,
+  27,
+  31,
+  33,
+  34,
+  37,
+  39,
+  41,
+  44,
+  46,
+  47,
+  48,
+  51,
+  52,
+  54,
+  62,
+  63,
+  64,
+  65,
+  67,
+  69,
+  70,
+  73,
+  78,
+  88,
+  89,
+  90,
+  92,
+  94,
+  96,
+  98,
+  99,
+  101,
+  110,
+  114,
+  119,
+  123,
+  125,
+  128,
+  133,
+  135,
+  143,
+  144,
+  147,
+  150,
+  152,
+  153,
+  154,
+  155,
+  161,
+  163,
+  165,
+  169,
+  170,
+  173,
+  174,
+  175,
+  179,
+  181,
+  182,
+  184,
+  187,
+  188,
+  189,
+  192,
+  193,
+  195,
+  197,
+  201,
+  203,
+  204,
+  205,
+  206,
+  213,
+  214,
+  215,
+  217,
+  218,
+  219,
+  222,
+  225,
+  228,
+  229,
+  231,
+  232,
+  233,
+  235,
+  236,
+  237,
+  238,
+  244,
+  245,
+  246,
+  252,
+  253,
+  255,
+  263,
+  264,
+  265,
+  266,
+  267,
+  268,
+  278,
+  280,
+  283,
+  284,
+  287,
+  288,
+  289,
+  290,
+  293,
+  298,
+  300,
+  301,
+  305,
+  310,
+  313,
+  314,
+  325,
+  326,
+  327,
+  334,
+  336,
+  341,
+  342,
+  344,
+  347,
+  348,
+  352,
+  358,
+  359,
+  363,
+  364,
+  368,
+  369,
+  370,
+  376,
+  377,
+  383,
+  384,
+  393,
+  399,
+  402,
+  411,
+  413,
+  415,
+  416,
+  428,
+  433,
+  437,
+  441,
+  442,
+  443,
+  444,
+  450,
+  451,
+  452,
+  453,
+  454,
+  456,
+  460,
+  463,
+  468,
+  469,
+  470,
+  484,
+  488,
+  489,
+  490,
+  491,
+  493,
+  494,
+  495,
+  497,
+  513,
+  514,
+  517,
+  530,
+  532,
+  534,
+  548,
+  556,
+  557,
+  558,
+  561,
+  562,
+  564,
+  574,
+  578,
+  581,
+  582,
+  583,
+  590,
+  591,
+  596,
+  597,
+  598
+ ],
+ "rows": {
+  "618": {
+   "parked": 0.076,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "shinL 0.40s",
+   "title": "Complete Sweep",
+   "tags": [
+    "butterfly_sweep"
+   ],
+   "pass": false
+  },
+  "619": {
+   "parked": 0.106,
+   "torso": 0.084,
+   "pop": 0.0,
+   "at": "head 0.83s",
+   "title": "Sweep Finish",
+   "tags": [],
+   "pass": false
+  },
+  "622": {
+   "parked": 0.08,
+   "torso": 0.053,
+   "pop": 0.0,
+   "at": "forearmL 2.80s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "623": {
+   "parked": 0.078,
+   "torso": 0.04,
+   "pop": 0.0,
+   "at": "thighL 0.43s",
+   "title": "Upa Escape",
+   "tags": [
+    "bridge"
+   ],
+   "pass": false
+  },
+  "632": {
+   "parked": 0.106,
+   "torso": 0.027,
+   "pop": 0.0,
+   "at": "head 2.67s",
+   "title": "Stand Up Escape",
+   "tags": [
+    "stand_up",
+    "stand_up"
+   ],
+   "pass": false
+  },
+  "640": {
+   "parked": 0.154,
+   "torso": 0.066,
+   "pop": 0.0,
+   "at": "footR 5.53s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "673": {
+   "parked": 0.127,
+   "torso": 0.012,
+   "pop": 0.0,
+   "at": "upperarmR 0.27s",
+   "title": "Stack, Escape, And Pass",
+   "tags": [],
+   "pass": false
+  },
+  "676": {
+   "parked": 0.135,
+   "torso": 0.108,
+   "pop": 0.0,
+   "at": "thighL 0.63s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "681": {
+   "parked": 0.135,
+   "torso": 0.068,
+   "pop": 0.0,
+   "at": "thighR 0.00s",
+   "title": "Turn Escape",
+   "tags": [],
+   "pass": false
+  },
+  "686": {
+   "parked": 0.15,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "thighR 0.13s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "690": {
+   "parked": 0.12,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "forearmL 3.10s",
+   "title": "Pendulum Sweep Start",
+   "tags": [],
+   "pass": false
+  },
+  "692": {
+   "parked": 0.142,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "forearmR 3.07s",
+   "title": "Triangle Counter To Arm Escape",
+   "tags": [],
+   "pass": false
+  },
+  "694": {
+   "parked": 0.127,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "thighL 1.83s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "711": {
+   "parked": 0.119,
+   "torso": 0.011,
+   "pop": 0.0,
+   "at": "thighL 0.00s",
+   "title": "Escape Start",
+   "tags": [],
+   "pass": false
+  },
+  "718": {
+   "parked": 0.059,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "forearmR 0.00s",
+   "title": "Stand Up",
+   "tags": [
+    "stand_up"
+   ],
+   "pass": false
+  },
+  "731": {
+   "parked": 0.047,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "shinL 0.33s",
+   "title": "Sweep",
+   "tags": [
+    "sweep"
+   ],
+   "pass": false
+  },
+  "733": {
+   "parked": 0.123,
+   "torso": 0.074,
+   "pop": 0.0,
+   "at": "forearmR 1.70s",
+   "title": "Cop Sweep",
+   "tags": [
+    "sweep"
+   ],
+   "pass": false
+  },
+  "734": {
+   "parked": 0.088,
+   "torso": 0.038,
+   "pop": 0.0,
+   "at": "upperarmL 0.80s",
+   "title": "Upa To Get Arm Back",
+   "tags": [
+    "bridge"
+   ],
+   "pass": false
+  },
+  "736": {
+   "parked": 0.136,
+   "torso": 0.124,
+   "pop": 0.0,
+   "at": "forearmR 0.00s",
+   "title": "Sweep Finish",
+   "tags": [],
+   "pass": false
+  },
+  "756": {
+   "parked": 0.152,
+   "torso": 0.014,
+   "pop": 0.0,
+   "at": "forearmR 1.50s",
+   "title": "Escape Roll",
+   "tags": [
+    "roll"
+   ],
+   "pass": false
+  },
+  "758": {
+   "parked": 0.111,
+   "torso": 0.011,
+   "pop": 0.0,
+   "at": "forearmL 3.10s",
+   "title": "Sweep",
+   "tags": [
+    "butterfly_sweep"
+   ],
+   "pass": false
+  },
+  "764": {
+   "parked": 0.136,
+   "torso": 0.058,
+   "pop": 0.0,
+   "at": "forearmL 0.43s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "769": {
+   "parked": 0.155,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "upperarmR 0.03s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "771": {
+   "parked": 0.097,
+   "torso": 0.009,
+   "pop": 0.0,
+   "at": "forearmL 1.07s",
+   "title": "Grab Arm And Sweep",
+   "tags": [
+    "butterfly_sweep"
+   ],
+   "pass": false
+  },
+  "774": {
+   "parked": 0.107,
+   "torso": 0.034,
+   "pop": 0.0,
+   "at": "forearmR 2.03s",
+   "title": "Trap Arm And Roll Escape",
+   "tags": [
+    "roll"
+   ],
+   "pass": false
+  },
+  "794": {
+   "parked": 0.038,
+   "torso": 0.038,
+   "pop": 0.0,
+   "at": "footL 1.13s",
+   "title": "Arm Escapes",
+   "tags": [],
+   "pass": false
+  },
+  "825": {
+   "parked": 0.0,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "",
+   "title": "Stand Up",
+   "tags": [
+    "stand_up"
+   ],
+   "pass": true
+  },
+  "827": {
+   "parked": 0.157,
+   "torso": 0.038,
+   "pop": 0.0,
+   "at": "forearmR 0.67s",
+   "title": "Turn In Escape Countered With Side Control",
+   "tags": [],
+   "pass": false
+  },
+  "847": {
+   "parked": 0.155,
+   "torso": 0.025,
+   "pop": 0.0,
+   "at": "forearmR 0.33s",
+   "title": "Bridge",
+   "tags": [
+    "bridge",
+    "sweep"
+   ],
+   "pass": false
+  },
+  "853": {
+   "parked": 0.121,
+   "torso": 0.091,
+   "pop": 0.0,
+   "at": "upperarmR 1.63s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "894": {
+   "parked": 0.123,
+   "torso": 0.07,
+   "pop": 0.0,
+   "at": "upperarmL 1.33s",
+   "title": "Hip Bump Sweep",
+   "tags": [
+    "sweep"
+   ],
+   "pass": false
+  },
+  "895": {
+   "parked": 0.101,
+   "torso": 0.049,
+   "pop": 0.0,
+   "at": "upperarmL 0.37s",
+   "title": "Sweep Thwart Countered",
+   "tags": [
+    "rubber_guard"
+   ],
+   "pass": false
+  },
+  "907": {
+   "parked": 0.156,
+   "torso": 0.012,
+   "pop": 0.0,
+   "at": "upperarmR 2.23s",
+   "title": "Escape Roll",
+   "tags": [],
+   "pass": false
+  },
+  "910": {
+   "parked": 0.136,
+   "torso": 0.129,
+   "pop": 0.0,
+   "at": "upperarmR 0.00s",
+   "title": "Successful Escape+sweep",
+   "tags": [],
+   "pass": false
+  },
+  "911": {
+   "parked": 0.117,
+   "torso": 0.088,
+   "pop": 0.0,
+   "at": "shinR 0.00s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "914": {
+   "parked": 0.152,
+   "torso": 0.04,
+   "pop": 0.0,
+   "at": "forearmL 5.37s",
+   "title": "Godfather Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "915": {
+   "parked": 0.128,
+   "torso": 0.122,
+   "pop": 0.0,
+   "at": "upperarmL 1.93s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "923": {
+   "parked": 0.174,
+   "torso": 0.042,
+   "pop": 0.0,
+   "at": "thighL 2.07s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "924": {
+   "parked": 0.149,
+   "torso": 0.035,
+   "pop": 0.0,
+   "at": "head 1.40s",
+   "title": "Bottom Pulls Out Top's Leg",
+   "tags": [
+    "single_leg_takedown"
+   ],
+   "pass": false
+  },
+  "927": {
+   "parked": 0.092,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "shinR 1.50s",
+   "title": "Open Elbow Escape",
+   "tags": [],
+   "pass": false
+  },
+  "928": {
+   "parked": 0.087,
+   "torso": 0.086,
+   "pop": 0.0,
+   "at": "forearmR 1.40s",
+   "title": "Sprawl",
+   "tags": [
+    "sprawl"
+   ],
+   "pass": false
+  },
+  "933": {
+   "parked": 0.178,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "upperarmR 1.10s",
+   "title": "Ankle Pick",
+   "tags": [
+    "trip",
+    "ankle_pick"
+   ],
+   "pass": false
+  },
+  "934": {
+   "parked": 0.126,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "upperarmR 2.43s",
+   "title": "Trip",
+   "tags": [
+    "trip"
+   ],
+   "pass": false
+  },
+  "935": {
+   "parked": 0.094,
+   "torso": 0.076,
+   "pop": 0.0,
+   "at": "forearmR 5.80s",
+   "title": "Hip Throw",
+   "tags": [
+    "throw"
+   ],
+   "pass": false
+  },
+  "937": {
+   "parked": 0.058,
+   "torso": 0.027,
+   "pop": 0.0,
+   "at": "head 2.73s",
+   "title": "Wrist Control To Double No Clue Why The Section Name Has \"leg Trip\" In It. Wonder If That's A Bug In The Book",
+   "tags": [
+    "double_leg_takedown"
+   ],
+   "pass": false
+  },
+  "938": {
+   "parked": 0.072,
+   "torso": 0.089,
+   "pop": 0.0,
+   "at": "head 0.90s",
+   "title": "Drive Through",
+   "tags": [
+    "double_leg_takedown"
+   ],
+   "pass": false
+  },
+  "939": {
+   "parked": 0.0,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "",
+   "title": "Stand Up",
+   "tags": [
+    "stand_up"
+   ],
+   "pass": true
+  },
+  "940": {
+   "parked": 0.0,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "",
+   "title": "Stand Up",
+   "tags": [
+    "stand_up"
+   ],
+   "pass": true
+  },
+  "948": {
+   "parked": 0.194,
+   "torso": 0.014,
+   "pop": 0.0,
+   "at": "thighL 3.30s",
+   "title": "Far Leg Takedown",
+   "tags": [
+    "single_leg_takedown",
+    "arm_drag"
+   ],
+   "pass": false
+  },
+  "949": {
+   "parked": 0.077,
+   "torso": 0.005,
+   "pop": 0.0,
+   "at": "upperarmR 0.30s",
+   "title": "Flank Outside",
+   "tags": [
+    "single_leg_takedown",
+    "arm_drag"
+   ],
+   "pass": false
+  },
+  "971": {
+   "parked": 0.123,
+   "torso": 0.119,
+   "pop": 0.0,
+   "at": "thighR 1.57s",
+   "title": "Sweep Success",
+   "tags": [
+    "sweep"
+   ],
+   "pass": false
+  },
+  "972": {
+   "parked": 0.106,
+   "torso": 0.12,
+   "pop": 0.0,
+   "at": "thighR 0.47s",
+   "title": "To Single Leg",
+   "tags": [
+    "single_leg_takedown"
+   ],
+   "pass": false
+  },
+  "981": {
+   "parked": 0.073,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "forearmL 0.60s",
+   "title": "Stand Up",
+   "tags": [
+    "stand_up"
+   ],
+   "pass": false
+  },
+  "982": {
+   "parked": 0.143,
+   "torso": 0.158,
+   "pop": 0.0,
+   "at": "head 2.17s",
+   "title": "Sprawl",
+   "tags": [
+    "sprawl"
+   ],
+   "pass": false
+  },
+  "983": {
+   "parked": 0.147,
+   "torso": 0.163,
+   "pop": 0.0,
+   "at": "head 1.83s",
+   "title": "Sprawl To Head&arm",
+   "tags": [
+    "sprawl"
+   ],
+   "pass": false
+  },
+  "984": {
+   "parked": 0.118,
+   "torso": 0.156,
+   "pop": 0.0,
+   "at": "neck 1.33s",
+   "title": "Sprawl",
+   "tags": [
+    "sprawl"
+   ],
+   "pass": false
+  },
+  "987": {
+   "parked": 0.111,
+   "torso": 0.099,
+   "pop": 0.0,
+   "at": "forearmR 1.17s",
+   "title": "Bridge Escape",
+   "tags": [
+    "bridge"
+   ],
+   "pass": false
+  },
+  "988": {
+   "parked": 0.159,
+   "torso": 0.008,
+   "pop": 0.0,
+   "at": "thighR 1.10s",
+   "title": "Shrimp Escape",
+   "tags": [],
+   "pass": false
+  },
+  "989": {
+   "parked": 0.108,
+   "torso": 0.007,
+   "pop": 0.0,
+   "at": "forearmR 0.20s",
+   "title": "Shrimp Escape",
+   "tags": [],
+   "pass": false
+  },
+  "991": {
+   "parked": 0.112,
+   "torso": 0.144,
+   "pop": 0.0,
+   "at": "forearmR 0.00s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "993": {
+   "parked": 0.16,
+   "torso": 0.042,
+   "pop": 0.0,
+   "at": "forearmL 0.20s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "994": {
+   "parked": 0.169,
+   "torso": 0.086,
+   "pop": 0.0,
+   "at": "upperarmL 0.10s",
+   "title": "Shrimp Escape",
+   "tags": [],
+   "pass": false
+  },
+  "998": {
+   "parked": 0.172,
+   "torso": 0.13,
+   "pop": 0.0,
+   "at": "upperarmL 3.23s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "999": {
+   "parked": 0.159,
+   "torso": 0.125,
+   "pop": 0.0,
+   "at": "forearmL 0.60s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "1004": {
+   "parked": 0.14,
+   "torso": 0.04,
+   "pop": 0.0,
+   "at": "upperarmR 0.00s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "1005": {
+   "parked": 0.143,
+   "torso": 0.079,
+   "pop": 0.0,
+   "at": "forearmL 4.20s",
+   "title": "Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "1006": {
+   "parked": 0.106,
+   "torso": 0.029,
+   "pop": 0.0,
+   "at": "forearmR 4.17s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "1010": {
+   "parked": 0.091,
+   "torso": 0.046,
+   "pop": 0.0,
+   "at": "upperarmR 0.00s",
+   "title": "To Double",
+   "tags": [
+    "double_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1034": {
+   "parked": 0.089,
+   "torso": 0.062,
+   "pop": 0.0,
+   "at": "forearmR 4.17s",
+   "title": "Push Back Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "1038": {
+   "parked": 0.142,
+   "torso": 0.129,
+   "pop": 0.0,
+   "at": "upperarmL 1.87s",
+   "title": "Takedown Note: Penn Ends Elsewhere And Doesn't Seem To Drop To The Knee",
+   "tags": [
+    "double_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1039": {
+   "parked": 0.161,
+   "torso": 0.085,
+   "pop": 0.0,
+   "at": "upperarmR 1.33s",
+   "title": "Drive Forward",
+   "tags": [
+    "double_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1043": {
+   "parked": 0.079,
+   "torso": 0.089,
+   "pop": 0.0,
+   "at": "upperarmR 0.87s",
+   "title": "To Double",
+   "tags": [
+    "double_leg_takedown",
+    "arm_drag"
+   ],
+   "pass": false
+  },
+  "1044": {
+   "parked": 0.058,
+   "torso": 0.005,
+   "pop": 0.0,
+   "at": "thighR 2.50s",
+   "title": "To Single",
+   "tags": [
+    "single_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1045": {
+   "parked": 0.102,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "thighR 1.40s",
+   "title": "Stand Up",
+   "tags": [
+    "stand_up",
+    "single_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1046": {
+   "parked": 0.08,
+   "torso": 0.007,
+   "pop": 0.0,
+   "at": "thighR 2.77s",
+   "title": "Stand Up And Turn Away",
+   "tags": [
+    "stand_up",
+    "single_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1047": {
+   "parked": 0.157,
+   "torso": 0.018,
+   "pop": 0.0,
+   "at": "thighR 3.57s",
+   "title": "Stand Up And Turn In",
+   "tags": [
+    "single_leg_takedown",
+    "stand_up"
+   ],
+   "pass": false
+  },
+  "1049": {
+   "parked": 0.0,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "",
+   "title": "Stand Up To South Paw",
+   "tags": [
+    "stand_up"
+   ],
+   "pass": true
+  },
+  "1064": {
+   "parked": 0.098,
+   "torso": 0.025,
+   "pop": 0.0,
+   "at": "head 0.23s",
+   "title": "To Single",
+   "tags": [
+    "single_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1066": {
+   "parked": 0.176,
+   "torso": 0.202,
+   "pop": 0.0,
+   "at": "thighL 2.40s",
+   "title": "Dig Under Escape",
+   "tags": [],
+   "pass": false
+  },
+  "1067": {
+   "parked": 0.114,
+   "torso": 0.146,
+   "pop": 0.0,
+   "at": "thighL 0.27s",
+   "title": "Sweep Successful Hm, Eddie Finishes Elsewhere",
+   "tags": [],
+   "pass": false
+  },
+  "1068": {
+   "parked": 0.11,
+   "torso": 0.146,
+   "pop": 0.0,
+   "at": "thighL 0.00s",
+   "title": "Sweep Thwarted",
+   "tags": [],
+   "pass": false
+  },
+  "1077": {
+   "parked": 0.104,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "thighR 0.63s",
+   "title": "Open Elbow Escape",
+   "tags": [],
+   "pass": false
+  },
+  "1085": {
+   "parked": 0.098,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "footL 0.50s",
+   "title": "Stand Up",
+   "tags": [
+    "stand_up"
+   ],
+   "pass": false
+  },
+  "1109": {
+   "parked": 0.136,
+   "torso": 0.104,
+   "pop": 0.0,
+   "at": "forearmL 0.80s",
+   "title": "Stand Up",
+   "tags": [
+    "stand_up"
+   ],
+   "pass": false
+  },
+  "1118": {
+   "parked": 0.16,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "footL 1.73s",
+   "title": "Trip",
+   "tags": [
+    "trip"
+   ],
+   "pass": false
+  },
+  "1126": {
+   "parked": 0.144,
+   "torso": 0.002,
+   "pop": 0.0,
+   "at": "forearmL 0.00s",
+   "title": "Wrist Control Escape",
+   "tags": [],
+   "pass": false
+  },
+  "1140": {
+   "parked": 0.158,
+   "torso": 0.114,
+   "pop": 0.0,
+   "at": "forearmL 3.67s",
+   "title": "Drop Seoi Nage",
+   "tags": [
+    "standing",
+    "throw",
+    "te_waza"
+   ],
+   "pass": false
+  },
+  "1141": {
+   "parked": 0.071,
+   "torso": 0.003,
+   "pop": 0.0,
+   "at": "head 0.37s",
+   "title": "Stand Up Further",
+   "tags": [
+    "stand_up"
+   ],
+   "pass": false
+  },
+  "1144": {
+   "parked": 0.08,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "head 3.13s",
+   "title": "O Soto Gari",
+   "tags": [
+    "trip",
+    "throw",
+    "ashi_waza"
+   ],
+   "pass": false
+  },
+  "1159": {
+   "parked": 0.12,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "thighR 0.43s",
+   "title": "Near Wrist Control Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "1163": {
+   "parked": 0.083,
+   "torso": 0.046,
+   "pop": 0.0,
+   "at": "shinL 0.00s",
+   "title": "Takedown Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "1164": {
+   "parked": 0.178,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "footR 0.17s",
+   "title": "Push Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "1185": {
+   "parked": 0.111,
+   "torso": 0.115,
+   "pop": 0.0,
+   "at": "footR 0.63s",
+   "title": "Sweep",
+   "tags": [
+    "butterfly_sweep"
+   ],
+   "pass": false
+  },
+  "1198": {
+   "parked": 0.165,
+   "torso": 0.234,
+   "pop": 0.0,
+   "at": "thighR 2.53s",
+   "title": "Hail Mary Escape",
+   "tags": [],
+   "pass": false
+  },
+  "1203": {
+   "parked": 0.149,
+   "torso": 0.009,
+   "pop": 0.0,
+   "at": "thighR 2.60s",
+   "title": "Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "1212": {
+   "parked": 0.184,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "thighL 1.77s",
+   "title": "Clubbing Sweep",
+   "tags": [
+    "butterfly_sweep"
+   ],
+   "pass": false
+  },
+  "1238": {
+   "parked": 0.081,
+   "torso": 0.026,
+   "pop": 0.0,
+   "at": "thighR 0.87s",
+   "title": "Attempt Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "1247": {
+   "parked": 0.057,
+   "torso": 0.04,
+   "pop": 0.0,
+   "at": "thighL 4.87s",
+   "title": "Sweep",
+   "tags": [
+    "butterfly_sweep"
+   ],
+   "pass": false
+  },
+  "1249": {
+   "parked": 0.16,
+   "torso": 0.088,
+   "pop": 0.0,
+   "at": "forearmL 0.20s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "1250": {
+   "parked": 0.072,
+   "torso": 0.083,
+   "pop": 0.0,
+   "at": "forearmL 0.00s",
+   "title": "Sweep Finish",
+   "tags": [
+    "butterfly_sweep"
+   ],
+   "pass": false
+  },
+  "1251": {
+   "parked": 0.099,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "forearmR 0.00s",
+   "title": "Clubbing Sweep",
+   "tags": [
+    "butterfly_sweep"
+   ],
+   "pass": false
+  },
+  "1270": {
+   "parked": 0.066,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "forearmL 1.87s",
+   "title": "Backdoor Escape",
+   "tags": [],
+   "pass": false
+  },
+  "1277": {
+   "parked": 0.072,
+   "torso": 0.002,
+   "pop": 0.0,
+   "at": "thighL 0.27s",
+   "title": "Shrimp Escape",
+   "tags": [],
+   "pass": false
+  },
+  "1281": {
+   "parked": 0.16,
+   "torso": 0.111,
+   "pop": 0.0,
+   "at": "forearmL 3.60s",
+   "title": "Stomp And Sweep",
+   "tags": [
+    "butterfly_sweep"
+   ],
+   "pass": false
+  },
+  "1282": {
+   "parked": 0.11,
+   "torso": 0.063,
+   "pop": 0.0,
+   "at": "head 0.00s",
+   "title": "Sweep",
+   "tags": [
+    "wrist_control",
+    "bottom_turned_in",
+    "rubber_guard",
+    "butterfly_sweep",
+    "top_kneeling"
+   ],
+   "pass": false
+  },
+  "1299": {
+   "parked": 0.135,
+   "torso": 0.06,
+   "pop": 0.0,
+   "at": "thighR 1.13s",
+   "title": "Hip Escape",
+   "tags": [],
+   "pass": false
+  },
+  "1313": {
+   "parked": 0.117,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "thighL 0.63s",
+   "title": "Stand Up",
+   "tags": [
+    "stand_up"
+   ],
+   "pass": false
+  },
+  "1320": {
+   "parked": 0.165,
+   "torso": 0.168,
+   "pop": 0.0,
+   "at": "thighL 3.90s",
+   "title": "Stoner Control Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "1335": {
+   "parked": 0.109,
+   "torso": 0.072,
+   "pop": 0.0,
+   "at": "head 0.77s",
+   "title": "Takedown",
+   "tags": [
+    "double_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1341": {
+   "parked": 0.177,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "thighL 0.83s",
+   "title": "Fake Sweep And Take Overhook",
+   "tags": [],
+   "pass": false
+  },
+  "1342": {
+   "parked": 0.098,
+   "torso": 0.079,
+   "pop": 0.0,
+   "at": "forearmL 5.47s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "1344": {
+   "parked": 0.151,
+   "torso": 0.103,
+   "pop": 0.0,
+   "at": "thighR 2.70s",
+   "title": "Escape And Crucify",
+   "tags": [],
+   "pass": false
+  },
+  "1359": {
+   "parked": 0.151,
+   "torso": 0.133,
+   "pop": 0.0,
+   "at": "upperarmR 3.03s",
+   "title": "Sweep",
+   "tags": [
+    "butterfly_sweep"
+   ],
+   "pass": false
+  },
+  "1362": {
+   "parked": 0.134,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "shinR 3.80s",
+   "title": "Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "1368": {
+   "parked": 0.121,
+   "torso": 0.123,
+   "pop": 0.0,
+   "at": "thighR 0.80s",
+   "title": "Leg Hook Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "1369": {
+   "parked": 0.162,
+   "torso": 0.075,
+   "pop": 0.0,
+   "at": "forearmL 1.43s",
+   "title": "Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "1391": {
+   "parked": 0.041,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "thighR 0.07s",
+   "title": "Running Escape",
+   "tags": [],
+   "pass": false
+  },
+  "1392": {
+   "parked": 0.116,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "footR 3.63s",
+   "title": "Recover Guard Note: Biernacki Doesn't Start In Running Escape Posture",
+   "tags": [],
+   "pass": false
+  },
+  "1393": {
+   "parked": 0.134,
+   "torso": 0.101,
+   "pop": 0.0,
+   "at": "head 1.80s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "1397": {
+   "parked": 0.174,
+   "torso": 0.054,
+   "pop": 0.0,
+   "at": "upperarmR 1.97s",
+   "title": "Trap Arm And Roll Escape",
+   "tags": [
+    "roll"
+   ],
+   "pass": false
+  },
+  "1401": {
+   "parked": 0.125,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "footR 0.43s",
+   "title": "Stand Up",
+   "tags": [
+    "stand_up"
+   ],
+   "pass": false
+  },
+  "1442": {
+   "parked": 0.142,
+   "torso": 0.168,
+   "pop": 0.0,
+   "at": "upperarmR 0.00s",
+   "title": "Escape Hip",
+   "tags": [],
+   "pass": false
+  },
+  "1448": {
+   "parked": 0.145,
+   "torso": 0.075,
+   "pop": 0.0,
+   "at": "head 4.63s",
+   "title": "Shoot For Double",
+   "tags": [
+    "double_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1468": {
+   "parked": 0.174,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "footR 4.27s",
+   "title": "Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "1479": {
+   "parked": 0.118,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "forearmR 1.57s",
+   "title": "Get Up",
+   "tags": [
+    "stand_up"
+   ],
+   "pass": false
+  },
+  "1486": {
+   "parked": 0.097,
+   "torso": 0.064,
+   "pop": 0.0,
+   "at": "thighL 0.60s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "1490": {
+   "parked": 0.159,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "head 2.47s",
+   "title": "Double Leg",
+   "tags": [
+    "double_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1539": {
+   "parked": 0.156,
+   "torso": 0.023,
+   "pop": 0.0,
+   "at": "thighR 5.13s",
+   "title": "Fake Pendulum Sweep To Shoulder Pin",
+   "tags": [],
+   "pass": false
+  },
+  "1562": {
+   "parked": 0.079,
+   "torso": 0.01,
+   "pop": 0.0,
+   "at": "thighR 1.97s",
+   "title": "Inside Trip Ouchi Gari",
+   "tags": [
+    "trip",
+    "inside_trip",
+    "throw",
+    "ashi_waza"
+   ],
+   "pass": false
+  },
+  "1568": {
+   "parked": 0.162,
+   "torso": 0.079,
+   "pop": 0.0,
+   "at": "shinR 1.87s",
+   "title": "Escape To Honey",
+   "tags": [],
+   "pass": false
+  },
+  "1579": {
+   "parked": 0.0,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "",
+   "title": "Shoot For High Single",
+   "tags": [
+    "single_leg_takedown"
+   ],
+   "pass": true
+  },
+  "1588": {
+   "parked": 0.142,
+   "torso": 0.052,
+   "pop": 0.0,
+   "at": "upperarmR 5.50s",
+   "title": "Lateral Spin",
+   "tags": [
+    "sacrifice_throw",
+    "throw",
+    "sutemi_waza"
+   ],
+   "pass": false
+  },
+  "1589": {
+   "parked": 0.089,
+   "torso": 0.034,
+   "pop": 0.0,
+   "at": "thighL 2.07s",
+   "title": "Switch Arm And Trip",
+   "tags": [
+    "trip",
+    "throw"
+   ],
+   "pass": false
+  },
+  "1601": {
+   "parked": 0.136,
+   "torso": 0.186,
+   "pop": 0.0,
+   "at": "upperarmR 2.43s",
+   "title": "Drive And Dump",
+   "tags": [
+    "single_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1602": {
+   "parked": 0.155,
+   "torso": 0.016,
+   "pop": 0.0,
+   "at": "thighR 1.73s",
+   "title": "Head To Chest",
+   "tags": [
+    "single_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1604": {
+   "parked": 0.09,
+   "torso": 0.115,
+   "pop": 0.0,
+   "at": "forearmR 1.10s",
+   "title": "Head Outside",
+   "tags": [
+    "single_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1605": {
+   "parked": 0.055,
+   "torso": 0.061,
+   "pop": 0.0,
+   "at": "head 2.23s",
+   "title": "Head Inside",
+   "tags": [
+    "single_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1606": {
+   "parked": 0.124,
+   "torso": 0.103,
+   "pop": 0.0,
+   "at": "forearmL 4.50s",
+   "title": "Head Drive",
+   "tags": [
+    "single_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1609": {
+   "parked": 0.088,
+   "torso": 0.114,
+   "pop": 0.0,
+   "at": "forearmR 0.00s",
+   "title": "Stand Up",
+   "tags": [
+    "stand_up"
+   ],
+   "pass": false
+  },
+  "1611": {
+   "parked": 0.155,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "footR 3.43s",
+   "title": "Switch Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "1615": {
+   "parked": 0.07,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "head 1.40s",
+   "title": "To Sweep Single",
+   "tags": [],
+   "pass": false
+  },
+  "1636": {
+   "parked": 0.093,
+   "torso": 0.056,
+   "pop": 0.0,
+   "at": "forearmR 0.93s",
+   "title": "Hip Escape",
+   "tags": [],
+   "pass": false
+  },
+  "1637": {
+   "parked": 0.134,
+   "torso": 0.052,
+   "pop": 0.0,
+   "at": "forearmR 0.20s",
+   "title": "Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "1639": {
+   "parked": 0.176,
+   "torso": 0.071,
+   "pop": 0.0,
+   "at": "upperarmL 1.10s",
+   "title": "Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "1640": {
+   "parked": 0.149,
+   "torso": 0.037,
+   "pop": 0.0,
+   "at": "forearmL 4.40s",
+   "title": "Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "1656": {
+   "parked": 0.112,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "thighL 2.97s",
+   "title": "Sweep",
+   "tags": [
+    "butterfly_sweep"
+   ],
+   "pass": false
+  },
+  "1664": {
+   "parked": 0.146,
+   "torso": 0.094,
+   "pop": 0.0,
+   "at": "thighL 0.97s",
+   "title": "Whizzer Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "1665": {
+   "parked": 0.073,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "forearmL 0.60s",
+   "title": "Stand Up To Guard Jump",
+   "tags": [
+    "stand_up"
+   ],
+   "pass": false
+  },
+  "1695": {
+   "parked": 0.182,
+   "torso": 0.078,
+   "pop": 0.0,
+   "at": "thighR 3.10s",
+   "title": "Finish",
+   "tags": [
+    "single_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1698": {
+   "parked": 0.206,
+   "torso": 0.128,
+   "pop": 0.0,
+   "at": "head 2.00s",
+   "title": "Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "1714": {
+   "parked": 0.196,
+   "torso": 0.134,
+   "pop": 0.0,
+   "at": "thighR 0.47s",
+   "title": "Kick Over Sweep",
+   "tags": [
+    "sacrifice_throw",
+    "throw",
+    "sutemi_waza"
+   ],
+   "pass": false
+  },
+  "1734": {
+   "parked": 0.122,
+   "torso": 0.101,
+   "pop": 0.0,
+   "at": "thighR 3.60s",
+   "title": "Flank And Takedown",
+   "tags": [
+    "double_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1737": {
+   "parked": 0.014,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "thighL 4.10s",
+   "title": "Double Leg Drill",
+   "tags": [
+    "double_leg_takedown",
+    "drill"
+   ],
+   "pass": true
+  },
+  "1738": {
+   "parked": 0.008,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "thighL 0.00s",
+   "title": "Double Leg Drill (part 2)",
+   "tags": [
+    "double_leg_takedown",
+    "drill"
+   ],
+   "pass": true
+  },
+  "1739": {
+   "parked": 0.072,
+   "torso": 0.089,
+   "pop": 0.0,
+   "at": "upperarmL 1.17s",
+   "title": "To High",
+   "tags": [
+    "double_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1740": {
+   "parked": 0.097,
+   "torso": 0.176,
+   "pop": 0.0,
+   "at": "neck 1.23s",
+   "title": "Pick Up",
+   "tags": [
+    "double_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1741": {
+   "parked": 0.084,
+   "torso": 0.051,
+   "pop": 0.0,
+   "at": "upperarmL 1.90s",
+   "title": "Land",
+   "tags": [
+    "double_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1742": {
+   "parked": 0.069,
+   "torso": 0.065,
+   "pop": 0.0,
+   "at": "upperarmL 0.00s",
+   "title": "Drive Forward",
+   "tags": [
+    "double_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1743": {
+   "parked": 0.129,
+   "torso": 0.064,
+   "pop": 0.0,
+   "at": "thighR 3.00s",
+   "title": "To Double Leg",
+   "tags": [
+    "double_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1745": {
+   "parked": 0.0,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "",
+   "title": "Drop Level Slightly",
+   "tags": [
+    "double_leg_takedown"
+   ],
+   "pass": true
+  },
+  "1748": {
+   "parked": 0.074,
+   "torso": 0.082,
+   "pop": 0.0,
+   "at": "upperarmL 2.60s",
+   "title": "Shoot For High Double",
+   "tags": [
+    "double_leg_takedown"
+   ],
+   "pass": false
+  },
+  "1751": {
+   "parked": 0.125,
+   "torso": 0.073,
+   "pop": 0.0,
+   "at": "thighR 1.90s",
+   "title": "Throw",
+   "tags": [
+    "throw",
+    "body_lock",
+    "sacrifice_throw",
+    "sutemi_waza"
+   ],
+   "pass": false
+  },
+  "1756": {
+   "parked": 0.205,
+   "torso": 0.051,
+   "pop": 0.0,
+   "at": "thighR 1.10s",
+   "title": "Throw",
+   "tags": [
+    "sacrifice_throw",
+    "kimura",
+    "throw",
+    "sutemi_waza"
+   ],
+   "pass": false
+  },
+  "1761": {
+   "parked": 0.175,
+   "torso": 0.025,
+   "pop": 0.0,
+   "at": "upperarmR 4.40s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "1767": {
+   "parked": 0.105,
+   "torso": 0.032,
+   "pop": 0.0,
+   "at": "upperarmR 0.00s",
+   "title": "Bridge",
+   "tags": [
+    "bridge"
+   ],
+   "pass": false
+  },
+  "1774": {
+   "parked": 0.125,
+   "torso": 0.027,
+   "pop": 0.0,
+   "at": "forearmR 0.83s",
+   "title": "Stand Up",
+   "tags": [
+    "kimura",
+    "stand_up"
+   ],
+   "pass": false
+  },
+  "1794": {
+   "parked": 0.052,
+   "torso": 0.022,
+   "pop": 0.0,
+   "at": "upperarmL 1.67s",
+   "title": "Polish Throw",
+   "tags": [
+    "throw",
+    "ashi_waza"
+   ],
+   "pass": false
+  },
+  "1795": {
+   "parked": 0.042,
+   "torso": 0.017,
+   "pop": 0.0,
+   "at": "forearmL 0.67s",
+   "title": "Throw",
+   "tags": [
+    "throw"
+   ],
+   "pass": false
+  },
+  "1797": {
+   "parked": 0.135,
+   "torso": 0.043,
+   "pop": 0.0,
+   "at": "upperarmR 1.47s",
+   "title": "Polish Throw",
+   "tags": [
+    "throw"
+   ],
+   "pass": false
+  },
+  "1809": {
+   "parked": 0.067,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "forearmL 0.00s",
+   "title": "Stand Up",
+   "tags": [
+    "stand_up"
+   ],
+   "pass": false
+  },
+  "1849": {
+   "parked": 0.077,
+   "torso": 0.043,
+   "pop": 0.0,
+   "at": "thighL 1.37s",
+   "title": "Inside Trip Ouchi Gari",
+   "tags": [
+    "trip",
+    "inside_trip",
+    "ashi_waza"
+   ],
+   "pass": false
+  },
+  "1864": {
+   "parked": 0.108,
+   "torso": 0.068,
+   "pop": 0.0,
+   "at": "forearmL 1.43s",
+   "title": "Turn Escape",
+   "tags": [],
+   "pass": false
+  },
+  "1874": {
+   "parked": 0.099,
+   "torso": 0.1,
+   "pop": 0.0,
+   "at": "thighL 2.60s",
+   "title": "Bridge And Clinch",
+   "tags": [
+    "bridge"
+   ],
+   "pass": false
+  },
+  "1877": {
+   "parked": 0.021,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "forearmR 0.00s",
+   "title": "Ankle Pick",
+   "tags": [
+    "trip",
+    "ankle_pick"
+   ],
+   "pass": false
+  },
+  "1882": {
+   "parked": 0.151,
+   "torso": 0.077,
+   "pop": 0.0,
+   "at": "upperarmR 0.10s",
+   "title": "Spladle Throw",
+   "tags": [
+    "throw"
+   ],
+   "pass": false
+  },
+  "1899": {
+   "parked": 0.0,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "",
+   "title": "Stand Up To Arm Drag",
+   "tags": [
+    "arm_drag",
+    "stand_up"
+   ],
+   "pass": true
+  },
+  "1950": {
+   "parked": 0.079,
+   "torso": 0.098,
+   "pop": 0.0,
+   "at": "head 2.20s",
+   "title": "Knee Push Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "1975": {
+   "parked": 0.135,
+   "torso": 0.078,
+   "pop": 0.0,
+   "at": "forearmR 0.90s",
+   "title": "Bridge Escape",
+   "tags": [],
+   "pass": false
+  },
+  "1977": {
+   "parked": 0.094,
+   "torso": 0.053,
+   "pop": 0.0,
+   "at": "upperarmL 1.43s",
+   "title": "Escape",
+   "tags": [],
+   "pass": false
+  },
+  "1979": {
+   "parked": 0.101,
+   "torso": 0.057,
+   "pop": 0.0,
+   "at": "forearmL 0.90s",
+   "title": "Bridge For Underhook",
+   "tags": [
+    "bridge"
+   ],
+   "pass": false
+  },
+  "1980": {
+   "parked": 0.107,
+   "torso": 0.072,
+   "pop": 0.0,
+   "at": "thighR 0.57s",
+   "title": "Bridge For Underhook",
+   "tags": [
+    "bridge"
+   ],
+   "pass": false
+  },
+  "1982": {
+   "parked": 0.17,
+   "torso": 0.127,
+   "pop": 0.0,
+   "at": "upperarmL 5.53s",
+   "title": "Hip Throw Ogoshi",
+   "tags": [
+    "throw",
+    "koshi_waza"
+   ],
+   "pass": false
+  },
+  "1984": {
+   "parked": 0.079,
+   "torso": 0.103,
+   "pop": 0.0,
+   "at": "thighR 1.87s",
+   "title": "Uchi Mata",
+   "tags": [
+    "throw"
+   ],
+   "pass": false
+  },
+  "1996": {
+   "parked": 0.087,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "footL 4.37s",
+   "title": "Trip",
+   "tags": [
+    "trip"
+   ],
+   "pass": false
+  },
+  "2006": {
+   "parked": 0.105,
+   "torso": 0.004,
+   "pop": 0.0,
+   "at": "head 2.73s",
+   "title": "Shoot For Single",
+   "tags": [
+    "single_leg_takedown"
+   ],
+   "pass": false
+  },
+  "2008": {
+   "parked": 0.135,
+   "torso": 0.011,
+   "pop": 0.0,
+   "at": "thighR 0.93s",
+   "title": "Stand Up",
+   "tags": [
+    "single_leg_takedown",
+    "stand_up"
+   ],
+   "pass": false
+  },
+  "2009": {
+   "parked": 0.134,
+   "torso": 0.01,
+   "pop": 0.0,
+   "at": "thighR 0.80s",
+   "title": "Stand Up",
+   "tags": [
+    "single_leg_takedown",
+    "stand_up"
+   ],
+   "pass": false
+  },
+  "2010": {
+   "parked": 0.161,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "thighR 2.30s",
+   "title": "Takedown",
+   "tags": [
+    "single_leg_takedown"
+   ],
+   "pass": false
+  },
+  "2043": {
+   "parked": 0.173,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "footR 0.60s",
+   "title": "Dlr Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "2045": {
+   "parked": 0.063,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "forearmR 0.00s",
+   "title": "Stand Up",
+   "tags": [
+    "stand_up"
+   ],
+   "pass": false
+  },
+  "2054": {
+   "parked": 0.114,
+   "torso": 0.01,
+   "pop": 0.0,
+   "at": "thighR 0.50s",
+   "title": "Drive Down",
+   "tags": [
+    "single_leg_takedown"
+   ],
+   "pass": false
+  },
+  "2063": {
+   "parked": 0.141,
+   "torso": 0.057,
+   "pop": 0.0,
+   "at": "thighL 3.13s",
+   "title": "Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "2071": {
+   "parked": 0.137,
+   "torso": 0.164,
+   "pop": 0.0,
+   "at": "thighR 2.80s",
+   "title": "Sweep",
+   "tags": [],
+   "pass": false
+  },
+  "2074": {
+   "parked": 0.059,
+   "torso": 0.089,
+   "pop": 0.0,
+   "at": "head 0.00s",
+   "title": "Wrist Control To Double No Clue Why The Section Name Has \"leg Trip\" In It. Wonder If That's A Bug In The Book",
+   "tags": [
+    "double_leg_takedown"
+   ],
+   "pass": false
+  },
+  "2077": {
+   "parked": 0.143,
+   "torso": 0.0,
+   "pop": 0.0,
+   "at": "thighR 1.87s",
+   "title": "Stand Up",
+   "tags": [
+    "stand_up",
+    "50_50"
+   ],
+   "pass": false
+  }
+ }
+}

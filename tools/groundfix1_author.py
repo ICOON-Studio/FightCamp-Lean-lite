@@ -18,6 +18,17 @@ Keys (a JSON file, e.g. docs/groundfix1/keys_989.json):
     Hips                                             Core and both hips move, the legs follow by two-bone on fixed feet
   python tools/groundfix1_author.py docs/groundfix1/keys_989.json  -> assets/grapplemap/authored/989.json
 
+GROUNDFIX6 (S602, ops/research/TASK_GROUNDFIX6.md): a LIMB-in-trunk violation is answered with the PAIR'S SEPARATION on top
+  of the limb key - half its depth on each man, along the trace's own normal, and by OWNER: the trace's `n` runs from the
+  closest point on the other man's body to the closest point on this man's limb, so the limb's owner moves along +n and the
+  trunk's owner along -n (the other way round the pair CLOSES by the full offset - GROUNDFIX5 measured 989's 5.2 -> 9.6 that
+  way). The keys are `Body` (the whole man), one per man per blocked u (in a position: one each), stacked on whatever Body keys
+  the base already has. This is the lever GROUNDFIX5 kept for pos_99 (5.4 -> 1.0 cm in ONE pass) and the one the limb-only
+  loop stalls on (7.4 -> 5.4 in four passes: the elbow channel has no radial freedom). No cap on the separation; a passer is
+  decided by the check, not by the suggestion. A TORSO-in-torso violation keeps GROUNDFIX2's own half-each rule, and where
+  both rules land on ONE man at one u the two translations ADD UP into a single Body key (before, the separation silently
+  replaced the torso key of the same man - pos_63's 5.7 cm torso translation was lost that way in the first sweep round).
+
 GROUNDFIX2 (S602, ops/research/TASK_GROUNDFIX2.md):
   POSITIONS: an id 0-600 is a position (ONE keyframe); its keys sit at u 0 and apply whole (no ends to pin) and the copy is
   written as assets/grapplemap/authored/pos_<id>.json.
@@ -231,7 +242,7 @@ def suggest(trace_path, base_path, out_path, position=False):
     import re
     spec = json.load(open(base_path, encoding="utf-8")) if base_path else {"keys": [], "insert": []}
     pat = re.compile(r"GF_TRACE (\d+) ([\d.]+) u([\d.]+) man(\d) (\S+) in (\S+) ([\d.]+)cm along([\d.-]+) n\(([-\d.]+),([-\d.]+),([-\d.]+)\)")
-    best, skipped = {}, {}
+    best, skipped, sep = {}, {}, {}
     u_last = 0.0
     for line in open(trace_path, encoding="utf-8", errors="replace"):
         mu = re.search(r"GF_INFO .*\"keyframes\":(\d+)", line)
@@ -254,13 +265,40 @@ def suggest(trace_path, base_path, out_path, position=False):
             far, near = LIMB_JOINT[kind]
             joint = side + (far if along >= 0.5 else near)
             push = max(depth - CONTACT_M, 0.0)
-        b = (man, joint, 0.0 if position else round(u * 4) / 4.0)   # a position has one keyframe
+        u_blk = 0.0 if position else round(u * 4) / 4.0   # a position has one keyframe
+        if not limb.startswith("TORSO:"):   # GROUNDFIX6: the pair's separation, on top of the limb key (the owner rule)
+            s = sep.get(u_blk)   # ONE separation per blocked u: the deepest violation there (never a sum: a position's 16
+            if s is None or depth > s["depth"]:   # frames repeat the same violation, and a sum walked the pair 70 cm apart)
+                sep[u_blk] = {"depth": depth, "n": n, "half": push * 0.5, "limb": limb, "part": part, "man": man}
+        b = (man, joint, u_blk)
         if b not in best or depth > best[b][0]:
             best[b] = (depth, n * push, limb, part)
     base_keys = list(spec["keys"])   # stack on the keys as they were, never on this run's own
     u_end = u_last or max((b[2] for b in best), default=0.0)
-    added = 0
+    add = []
+    torso_body = {}
     for (man, joint, u), (depth, off, limb, part) in sorted(best.items()):
+        if joint == "Body":   # GROUNDFIX6: this and the separation both translate the WHOLE man at one u: merged below
+            torso_body[(man, u)] = (off, depth, limb, part)
+            continue
+        add.append((man, joint, u, off, depth, "suggested: %s %s in %s %.1f cm, along the trace normal to the surface"
+                    % (["red", "blue"][man], limb, part, depth * 100)))
+    for (man, u), (off, depth, limb, part) in sorted(torso_body.items()):
+        add.append((man, "Body", u, off, depth, "suggested: %s in %s %.1f cm, half the depth on each man "
+                    "(the torso-in-torso rule)" % (limb, part, depth * 100)))
+    for u, s in sorted(sep.items()):   # GROUNDFIX6: one Body key per man per blocked u, on the ONE deepest violation there
+        for who, sgn, w in ((s["man"], 1.0, "the limb's owner"), (1 - s["man"], -1.0, "the trunk's owner")):
+            off = s["n"] * s["half"] * sgn
+            why = ("suggested: the pair's separation (the owner rule): %.1f cm on each man along the deepest "
+                   "limb-in-trunk normal (%s %.1f cm in %s), %s along %s" % (s["half"] * 100, s["limb"],
+                   s["depth"] * 100, s["part"], w, "+n" if sgn > 0 else "-n"))
+            both = torso_body.pop((who, u), None)
+            if both is not None:   # the two translations of one man add up (never one silently replacing the other)
+                off = off + both[0]
+                why += " + the torso-in-torso key (%s in %s %.1f cm, half each)" % (both[2], both[3], both[1] * 100)
+            add.append((who, "Body", u, off, max(s["depth"], both[1] if both else 0.0), why))
+    added = 0
+    for man, joint, u, off, depth, why in add:
         if not position:   # a move's first / last keyframe is its join: a key there moves just inside it
             u = min(max(u, 0.25), max(u_end - 0.25, 0.25)) if (u <= 0.0 or u >= u_end) else u
         have = [k for k in base_keys if int(k["man"]) == man and k["joint"] == joint]
@@ -269,9 +307,7 @@ def suggest(trace_path, base_path, out_path, position=False):
             grid = sorted(set([0.0, u, 1e9] + [float(k["u"]) for k in have]))
             cur = channel(have, [0.0] if position else grid)[0 if position else grid.index(u)] if (u > 0 or position) else np.zeros(3)
             spec["keys"] = [k for k in spec["keys"] if not (int(k["man"]) == man and k["joint"] == joint and float(k["u"]) == u)]
-        spec["keys"].append({"u": u, "man": man, "joint": joint, "off": [round(float(c), 4) for c in cur + off],
-                             "why": "suggested: %s %s in %s %.1f cm, along the trace normal to the surface"
-                             % (["red", "blue"][man], limb, part, depth * 100)})
+        spec["keys"].append({"u": u, "man": man, "joint": joint, "off": [round(float(c), 4) for c in cur + off], "why": why})
         if not float(u).is_integer() and u not in spec.setdefault("insert", []):
             spec["insert"].append(u)
         added += 1
@@ -280,8 +316,10 @@ def suggest(trace_path, base_path, out_path, position=False):
         seen[(int(k["man"]), k["joint"], float(k["u"]))] = k
     spec["keys"] = list(seen.values())
     json.dump(spec, open(out_path, "w", encoding="utf-8"), indent=1)
-    print("GROUNDFIX2_SUGGEST %d keys from %s -> %s (%d keys in all)%s" % (added, trace_path, out_path, len(spec["keys"]),
-          "".join("; NOT KEYED %s man%d %.1f cm" % (lb, mn, d * 100) for (mn, lb), d in skipped.items())))
+    sep_cm = float(max((v["half"] for v in sep.values()), default=0.0)) * 100.0
+    print("GROUNDFIX2_SUGGEST %d keys from %s -> %s (%d keys in all, the pair's separation up to %.1f cm on a man)%s"
+          % (added, trace_path, out_path, len(spec["keys"]), sep_cm,
+             "".join("; NOT KEYED %s man%d %.1f cm" % (lb, mn, d * 100) for (mn, lb), d in skipped.items())))
 
 
 def join(pos_path, move_path, end):

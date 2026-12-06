@@ -1,0 +1,211 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] _setup (res://tools/groundview1_film.gd:133)
+       [1] _initialize (res://tools/groundview1_film.gd:83)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] _setup (res://tools/groundview1_film.gd:133)
+       [1] _initialize (res://tools/groundview1_film.gd:83)
+GV_ARM pure place=OFF limbs=OFF step=0.01667 pose_step=0.03333 contacts=OFF
+GV_COUNT_JSON {"id":618,"limb_park_at":"shinL 0.40s","limb_park_m":0.076,"pass":false,"pop_m":0.0,"tags":["butterfly_sweep"],"title":"Complete Sweep","torso_in_m":0.0}
+GV_COUNT_JSON {"id":619,"limb_park_at":"head 0.83s","limb_park_m":0.106,"pass":false,"pop_m":0.0,"tags":[],"title":"Sweep Finish","torso_in_m":0.084}
+GV_COUNT_JSON {"id":622,"limb_park_at":"forearmL 2.80s","limb_park_m":0.08,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.053}
+GV_COUNT_JSON {"id":623,"limb_park_at":"thighL 0.43s","limb_park_m":0.078,"pass":false,"pop_m":0.0,"tags":["bridge"],"title":"Upa Escape","torso_in_m":0.04}
+GV_COUNT_JSON {"id":632,"limb_park_at":"head 2.67s","limb_park_m":0.106,"pass":false,"pop_m":0.0,"tags":["stand_up","stand_up"],"title":"Stand Up Escape","torso_in_m":0.027}
+GV_COUNT_JSON {"id":640,"limb_park_at":"footR 5.53s","limb_park_m":0.154,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.066}
+GV_COUNT_JSON {"id":673,"limb_park_at":"upperarmR 0.27s","limb_park_m":0.127,"pass":false,"pop_m":0.0,"tags":[],"title":"Stack, Escape, And Pass","torso_in_m":0.012}
+GV_COUNT_JSON {"id":676,"limb_park_at":"thighL 0.63s","limb_park_m":0.135,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.108}
+GV_COUNT_JSON {"id":681,"limb_park_at":"thighR 0.00s","limb_park_m":0.135,"pass":false,"pop_m":0.0,"tags":[],"title":"Turn Escape","torso_in_m":0.068}
+GV_COUNT_JSON {"id":686,"limb_park_at":"thighR 0.13s","limb_park_m":0.15,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.0}
+GV_COUNT_JSON {"id":690,"limb_park_at":"forearmL 3.10s","limb_park_m":0.12,"pass":false,"pop_m":0.0,"tags":[],"title":"Pendulum Sweep Start","torso_in_m":0.0}
+GV_COUNT_JSON {"id":692,"limb_park_at":"forearmR 3.07s","limb_park_m":0.142,"pass":false,"pop_m":0.0,"tags":[],"title":"Triangle Counter To Arm Escape","torso_in_m":0.0}
+GV_COUNT_JSON {"id":694,"limb_park_at":"thighL 1.83s","limb_park_m":0.127,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.0}
+GV_COUNT_JSON {"id":711,"limb_park_at":"thighL 0.00s","limb_park_m":0.119,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape Start","torso_in_m":0.011}
+GV_COUNT_JSON {"id":718,"limb_park_at":"forearmR 0.00s","limb_park_m":0.059,"pass":false,"pop_m":0.0,"tags":["stand_up"],"title":"Stand Up","torso_in_m":0.0}
+GV_COUNT_JSON {"id":731,"limb_park_at":"shinL 0.33s","limb_park_m":0.047,"pass":false,"pop_m":0.0,"tags":["sweep"],"title":"Sweep","torso_in_m":0.0}
+GV_COUNT_JSON {"id":733,"limb_park_at":"forearmR 1.70s","limb_park_m":0.123,"pass":false,"pop_m":0.0,"tags":["sweep"],"title":"Cop Sweep","torso_in_m":0.074}
+GV_COUNT_JSON {"id":734,"limb_park_at":"upperarmL 0.80s","limb_park_m":0.088,"pass":false,"pop_m":0.0,"tags":["bridge"],"title":"Upa To Get Arm Back","torso_in_m":0.038}
+GV_COUNT_JSON {"id":736,"limb_park_at":"forearmR 0.00s","limb_park_m":0.136,"pass":false,"pop_m":0.0,"tags":[],"title":"Sweep Finish","torso_in_m":0.124}
+GV_COUNT_JSON {"id":756,"limb_park_at":"forearmR 1.50s","limb_park_m":0.152,"pass":false,"pop_m":0.0,"tags":["roll"],"title":"Escape Roll","torso_in_m":0.014}
+GV_COUNT_JSON {"id":758,"limb_park_at":"forearmL 3.10s","limb_park_m":0.111,"pass":false,"pop_m":0.0,"tags":["butterfly_sweep"],"title":"Sweep","torso_in_m":0.011}
+GV_COUNT_JSON {"id":764,"limb_park_at":"forearmL 0.43s","limb_park_m":0.136,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.058}
+GV_COUNT_JSON {"id":769,"limb_park_at":"upperarmR 0.03s","limb_park_m":0.155,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.0}
+GV_COUNT_JSON {"id":771,"limb_park_at":"forearmL 1.07s","limb_park_m":0.097,"pass":false,"pop_m":0.0,"tags":["butterfly_sweep"],"title":"Grab Arm And Sweep","torso_in_m":0.009}
+GV_COUNT_JSON {"id":774,"limb_park_at":"forearmR 2.03s","limb_park_m":0.107,"pass":false,"pop_m":0.0,"tags":["roll"],"title":"Trap Arm And Roll Escape","torso_in_m":0.034}
+GV_COUNT_JSON {"id":794,"limb_park_at":"footL 1.13s","limb_park_m":0.038,"pass":false,"pop_m":0.0,"tags":[],"title":"Arm Escapes","torso_in_m":0.038}
+GV_COUNT_JSON {"id":825,"limb_park_at":"","limb_park_m":0.0,"pass":true,"pop_m":0.0,"tags":["stand_up"],"title":"Stand Up","torso_in_m":0.0}
+GV_COUNT_JSON {"id":827,"limb_park_at":"forearmR 0.67s","limb_park_m":0.157,"pass":false,"pop_m":0.0,"tags":[],"title":"Turn In Escape Countered With Side Control","torso_in_m":0.038}
+GV_COUNT_JSON {"id":847,"limb_park_at":"forearmR 0.33s","limb_park_m":0.155,"pass":false,"pop_m":0.0,"tags":["bridge","sweep"],"title":"Bridge","torso_in_m":0.025}
+GV_COUNT_JSON {"id":853,"limb_park_at":"upperarmR 1.63s","limb_park_m":0.121,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.091}
+GV_COUNT_JSON {"id":894,"limb_park_at":"upperarmL 1.33s","limb_park_m":0.123,"pass":false,"pop_m":0.0,"tags":["sweep"],"title":"Hip Bump Sweep","torso_in_m":0.07}
+GV_COUNT_JSON {"id":895,"limb_park_at":"upperarmL 0.37s","limb_park_m":0.101,"pass":false,"pop_m":0.0,"tags":["rubber_guard"],"title":"Sweep Thwart Countered","torso_in_m":0.049}
+GV_COUNT_JSON {"id":907,"limb_park_at":"upperarmR 2.23s","limb_park_m":0.156,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape Roll","torso_in_m":0.012}
+GV_COUNT_JSON {"id":910,"limb_park_at":"upperarmR 0.00s","limb_park_m":0.136,"pass":false,"pop_m":0.0,"tags":[],"title":"Successful Escape+sweep","torso_in_m":0.129}
+GV_COUNT_JSON {"id":911,"limb_park_at":"shinR 0.00s","limb_park_m":0.117,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.088}
+GV_COUNT_JSON {"id":914,"limb_park_at":"forearmL 5.37s","limb_park_m":0.152,"pass":false,"pop_m":0.0,"tags":[],"title":"Godfather Sweep","torso_in_m":0.04}
+GV_COUNT_JSON {"id":915,"limb_park_at":"upperarmL 1.93s","limb_park_m":0.128,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.122}
+GV_COUNT_JSON {"id":923,"limb_park_at":"thighL 2.07s","limb_park_m":0.174,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.042}
+GV_COUNT_JSON {"id":924,"limb_park_at":"head 1.40s","limb_park_m":0.149,"pass":false,"pop_m":0.0,"tags":["single_leg_takedown"],"title":"Bottom Pulls Out Top's Leg","torso_in_m":0.035}
+GV_COUNT_JSON {"id":927,"limb_park_at":"shinR 1.50s","limb_park_m":0.092,"pass":false,"pop_m":0.0,"tags":[],"title":"Open Elbow Escape","torso_in_m":0.0}
+GV_COUNT_JSON {"id":928,"limb_park_at":"forearmR 1.40s","limb_park_m":0.087,"pass":false,"pop_m":0.0,"tags":["sprawl"],"title":"Sprawl","torso_in_m":0.086}
+GV_COUNT_JSON {"id":933,"limb_park_at":"upperarmR 1.10s","limb_park_m":0.178,"pass":false,"pop_m":0.0,"tags":["trip","ankle_pick"],"title":"Ankle Pick","torso_in_m":0.0}
+GV_COUNT_JSON {"id":934,"limb_park_at":"upperarmR 2.43s","limb_park_m":0.126,"pass":false,"pop_m":0.0,"tags":["trip"],"title":"Trip","torso_in_m":0.0}
+GV_COUNT_JSON {"id":935,"limb_park_at":"forearmR 5.80s","limb_park_m":0.094,"pass":false,"pop_m":0.0,"tags":["throw"],"title":"Hip Throw","torso_in_m":0.076}
+GV_COUNT_JSON {"id":937,"limb_park_at":"head 2.73s","limb_park_m":0.058,"pass":false,"pop_m":0.0,"tags":["double_leg_takedown"],"title":"Wrist Control To Double No Clue Why The Section Name Has \"leg Trip\" In It. Wonder If That's A Bug In The Book","torso_in_m":0.027}
+GV_COUNT_JSON {"id":938,"limb_park_at":"head 0.90s","limb_park_m":0.072,"pass":false,"pop_m":0.0,"tags":["double_leg_takedown"],"title":"Drive Through","torso_in_m":0.089}
+GV_COUNT_JSON {"id":939,"limb_park_at":"","limb_park_m":0.0,"pass":true,"pop_m":0.0,"tags":["stand_up"],"title":"Stand Up","torso_in_m":0.0}
+GV_COUNT_JSON {"id":940,"limb_park_at":"","limb_park_m":0.0,"pass":true,"pop_m":0.0,"tags":["stand_up"],"title":"Stand Up","torso_in_m":0.0}
+GV_COUNT_JSON {"id":948,"limb_park_at":"thighL 3.30s","limb_park_m":0.194,"pass":false,"pop_m":0.0,"tags":["single_leg_takedown","arm_drag"],"title":"Far Leg Takedown","torso_in_m":0.014}
+GV_COUNT_JSON {"id":949,"limb_park_at":"upperarmR 0.30s","limb_park_m":0.077,"pass":false,"pop_m":0.0,"tags":["single_leg_takedown","arm_drag"],"title":"Flank Outside","torso_in_m":0.005}
+GV_COUNT_JSON {"id":971,"limb_park_at":"thighR 1.57s","limb_park_m":0.123,"pass":false,"pop_m":0.0,"tags":["sweep"],"title":"Sweep Success","torso_in_m":0.119}
+GV_COUNT_JSON {"id":972,"limb_park_at":"thighR 0.47s","limb_park_m":0.106,"pass":false,"pop_m":0.0,"tags":["single_leg_takedown"],"title":"To Single Leg","torso_in_m":0.12}
+GV_COUNT_JSON {"id":981,"limb_park_at":"forearmL 0.60s","limb_park_m":0.073,"pass":false,"pop_m":0.0,"tags":["stand_up"],"title":"Stand Up","torso_in_m":0.0}
+GV_COUNT_JSON {"id":982,"limb_park_at":"head 2.17s","limb_park_m":0.143,"pass":false,"pop_m":0.0,"tags":["sprawl"],"title":"Sprawl","torso_in_m":0.158}
+GV_COUNT_JSON {"id":983,"limb_park_at":"head 1.83s","limb_park_m":0.147,"pass":false,"pop_m":0.0,"tags":["sprawl"],"title":"Sprawl To Head&arm","torso_in_m":0.163}
+GV_COUNT_JSON {"id":984,"limb_park_at":"neck 1.33s","limb_park_m":0.118,"pass":false,"pop_m":0.0,"tags":["sprawl"],"title":"Sprawl","torso_in_m":0.156}
+GV_COUNT_JSON {"id":987,"limb_park_at":"forearmR 1.17s","limb_park_m":0.111,"pass":false,"pop_m":0.0,"tags":["bridge"],"title":"Bridge Escape","torso_in_m":0.099}
+GV_COUNT_JSON {"id":988,"limb_park_at":"thighR 1.10s","limb_park_m":0.159,"pass":false,"pop_m":0.0,"tags":[],"title":"Shrimp Escape","torso_in_m":0.008}
+GV_COUNT_JSON {"id":989,"limb_park_at":"forearmR 0.20s","limb_park_m":0.108,"pass":false,"pop_m":0.0,"tags":[],"title":"Shrimp Escape","torso_in_m":0.007}
+GV_COUNT_JSON {"id":991,"limb_park_at":"forearmR 0.00s","limb_park_m":0.112,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.144}
+GV_COUNT_JSON {"id":993,"limb_park_at":"forearmL 0.20s","limb_park_m":0.16,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.042}
+GV_COUNT_JSON {"id":994,"limb_park_at":"upperarmL 0.10s","limb_park_m":0.169,"pass":false,"pop_m":0.0,"tags":[],"title":"Shrimp Escape","torso_in_m":0.086}
+GV_COUNT_JSON {"id":998,"limb_park_at":"upperarmL 3.23s","limb_park_m":0.172,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.13}
+GV_COUNT_JSON {"id":999,"limb_park_at":"forearmL 0.60s","limb_park_m":0.159,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.125}
+GV_COUNT_JSON {"id":1004,"limb_park_at":"upperarmR 0.00s","limb_park_m":0.14,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.04}
+GV_COUNT_JSON {"id":1005,"limb_park_at":"forearmL 4.20s","limb_park_m":0.143,"pass":false,"pop_m":0.0,"tags":[],"title":"Sweep","torso_in_m":0.079}
+GV_COUNT_JSON {"id":1006,"limb_park_at":"forearmR 4.17s","limb_park_m":0.106,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.029}
+GV_COUNT_JSON {"id":1010,"limb_park_at":"upperarmR 0.00s","limb_park_m":0.091,"pass":false,"pop_m":0.0,"tags":["double_leg_takedown"],"title":"To Double","torso_in_m":0.046}
+GV_COUNT_JSON {"id":1034,"limb_park_at":"forearmR 4.17s","limb_park_m":0.089,"pass":false,"pop_m":0.0,"tags":[],"title":"Push Back Sweep","torso_in_m":0.062}
+GV_COUNT_JSON {"id":1038,"limb_park_at":"upperarmL 1.87s","limb_park_m":0.142,"pass":false,"pop_m":0.0,"tags":["double_leg_takedown"],"title":"Takedown Note: Penn Ends Elsewhere And Doesn't Seem To Drop To The Knee","torso_in_m":0.129}
+GV_COUNT_JSON {"id":1039,"limb_park_at":"upperarmR 1.33s","limb_park_m":0.161,"pass":false,"pop_m":0.0,"tags":["double_leg_takedown"],"title":"Drive Forward","torso_in_m":0.085}
+GV_COUNT_JSON {"id":1043,"limb_park_at":"upperarmR 0.87s","limb_park_m":0.079,"pass":false,"pop_m":0.0,"tags":["double_leg_takedown","arm_drag"],"title":"To Double","torso_in_m":0.089}
+GV_COUNT_JSON {"id":1044,"limb_park_at":"thighR 2.50s","limb_park_m":0.058,"pass":false,"pop_m":0.0,"tags":["single_leg_takedown"],"title":"To Single","torso_in_m":0.005}
+GV_COUNT_JSON {"id":1045,"limb_park_at":"thighR 1.40s","limb_park_m":0.102,"pass":false,"pop_m":0.0,"tags":["stand_up","single_leg_takedown"],"title":"Stand Up","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1046,"limb_park_at":"thighR 2.77s","limb_park_m":0.08,"pass":false,"pop_m":0.0,"tags":["stand_up","single_leg_takedown"],"title":"Stand Up And Turn Away","torso_in_m":0.007}
+GV_COUNT_JSON {"id":1047,"limb_park_at":"thighR 3.57s","limb_park_m":0.157,"pass":false,"pop_m":0.0,"tags":["single_leg_takedown","stand_up"],"title":"Stand Up And Turn In","torso_in_m":0.018}
+GV_COUNT_JSON {"id":1049,"limb_park_at":"","limb_park_m":0.0,"pass":true,"pop_m":0.0,"tags":["stand_up"],"title":"Stand Up To South Paw","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1064,"limb_park_at":"head 0.23s","limb_park_m":0.098,"pass":false,"pop_m":0.0,"tags":["single_leg_takedown"],"title":"To Single","torso_in_m":0.025}
+GV_COUNT_JSON {"id":1066,"limb_park_at":"thighL 2.40s","limb_park_m":0.176,"pass":false,"pop_m":0.0,"tags":[],"title":"Dig Under Escape","torso_in_m":0.202}
+GV_COUNT_JSON {"id":1067,"limb_park_at":"thighL 0.27s","limb_park_m":0.114,"pass":false,"pop_m":0.0,"tags":[],"title":"Sweep Successful Hm, Eddie Finishes Elsewhere","torso_in_m":0.146}
+GV_COUNT_JSON {"id":1068,"limb_park_at":"thighL 0.00s","limb_park_m":0.11,"pass":false,"pop_m":0.0,"tags":[],"title":"Sweep Thwarted","torso_in_m":0.146}
+GV_COUNT_JSON {"id":1077,"limb_park_at":"thighR 0.63s","limb_park_m":0.104,"pass":false,"pop_m":0.0,"tags":[],"title":"Open Elbow Escape","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1085,"limb_park_at":"footL 0.50s","limb_park_m":0.098,"pass":false,"pop_m":0.0,"tags":["stand_up"],"title":"Stand Up","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1109,"limb_park_at":"forearmL 0.80s","limb_park_m":0.136,"pass":false,"pop_m":0.0,"tags":["stand_up"],"title":"Stand Up","torso_in_m":0.104}
+GV_COUNT_JSON {"id":1118,"limb_park_at":"footL 1.73s","limb_park_m":0.16,"pass":false,"pop_m":0.0,"tags":["trip"],"title":"Trip","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1126,"limb_park_at":"forearmL 0.00s","limb_park_m":0.144,"pass":false,"pop_m":0.0,"tags":[],"title":"Wrist Control Escape","torso_in_m":0.002}
+GV_COUNT_JSON {"id":1140,"limb_park_at":"forearmL 3.67s","limb_park_m":0.158,"pass":false,"pop_m":0.0,"tags":["standing","throw","te_waza"],"title":"Drop Seoi Nage","torso_in_m":0.114}
+GV_COUNT_JSON {"id":1141,"limb_park_at":"head 0.37s","limb_park_m":0.071,"pass":false,"pop_m":0.0,"tags":["stand_up"],"title":"Stand Up Further","torso_in_m":0.003}
+GV_COUNT_JSON {"id":1144,"limb_park_at":"head 3.13s","limb_park_m":0.08,"pass":false,"pop_m":0.0,"tags":["trip","throw","ashi_waza"],"title":"O Soto Gari","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1159,"limb_park_at":"thighR 0.43s","limb_park_m":0.12,"pass":false,"pop_m":0.0,"tags":[],"title":"Near Wrist Control Sweep","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1163,"limb_park_at":"shinL 0.00s","limb_park_m":0.083,"pass":false,"pop_m":0.0,"tags":[],"title":"Takedown Sweep","torso_in_m":0.046}
+GV_COUNT_JSON {"id":1164,"limb_park_at":"footR 0.17s","limb_park_m":0.178,"pass":false,"pop_m":0.0,"tags":[],"title":"Push Sweep","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1185,"limb_park_at":"footR 0.63s","limb_park_m":0.111,"pass":false,"pop_m":0.0,"tags":["butterfly_sweep"],"title":"Sweep","torso_in_m":0.115}
+GV_COUNT_JSON {"id":1198,"limb_park_at":"thighR 2.53s","limb_park_m":0.165,"pass":false,"pop_m":0.0,"tags":[],"title":"Hail Mary Escape","torso_in_m":0.234}
+GV_COUNT_JSON {"id":1203,"limb_park_at":"thighR 2.60s","limb_park_m":0.149,"pass":false,"pop_m":0.0,"tags":[],"title":"Sweep","torso_in_m":0.009}
+GV_COUNT_JSON {"id":1212,"limb_park_at":"thighL 1.77s","limb_park_m":0.184,"pass":false,"pop_m":0.0,"tags":["butterfly_sweep"],"title":"Clubbing Sweep","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1238,"limb_park_at":"thighR 0.87s","limb_park_m":0.081,"pass":false,"pop_m":0.0,"tags":[],"title":"Attempt Sweep","torso_in_m":0.026}
+GV_COUNT_JSON {"id":1247,"limb_park_at":"thighL 4.87s","limb_park_m":0.057,"pass":false,"pop_m":0.0,"tags":["butterfly_sweep"],"title":"Sweep","torso_in_m":0.04}
+GV_COUNT_JSON {"id":1249,"limb_park_at":"forearmL 0.20s","limb_park_m":0.16,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.088}
+GV_COUNT_JSON {"id":1250,"limb_park_at":"forearmL 0.00s","limb_park_m":0.072,"pass":false,"pop_m":0.0,"tags":["butterfly_sweep"],"title":"Sweep Finish","torso_in_m":0.083}
+GV_COUNT_JSON {"id":1251,"limb_park_at":"forearmR 0.00s","limb_park_m":0.099,"pass":false,"pop_m":0.0,"tags":["butterfly_sweep"],"title":"Clubbing Sweep","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1270,"limb_park_at":"forearmL 1.87s","limb_park_m":0.066,"pass":false,"pop_m":0.0,"tags":[],"title":"Backdoor Escape","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1277,"limb_park_at":"thighL 0.27s","limb_park_m":0.072,"pass":false,"pop_m":0.0,"tags":[],"title":"Shrimp Escape","torso_in_m":0.002}
+GV_COUNT_JSON {"id":1281,"limb_park_at":"forearmL 3.60s","limb_park_m":0.16,"pass":false,"pop_m":0.0,"tags":["butterfly_sweep"],"title":"Stomp And Sweep","torso_in_m":0.111}
+GV_COUNT_JSON {"id":1282,"limb_park_at":"head 0.00s","limb_park_m":0.11,"pass":false,"pop_m":0.0,"tags":["wrist_control","bottom_turned_in","rubber_guard","butterfly_sweep","top_kneeling"],"title":"Sweep","torso_in_m":0.063}
+GV_COUNT_JSON {"id":1299,"limb_park_at":"thighR 1.13s","limb_park_m":0.135,"pass":false,"pop_m":0.0,"tags":[],"title":"Hip Escape","torso_in_m":0.06}
+GV_COUNT_JSON {"id":1313,"limb_park_at":"thighL 0.63s","limb_park_m":0.117,"pass":false,"pop_m":0.0,"tags":["stand_up"],"title":"Stand Up","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1320,"limb_park_at":"thighL 3.90s","limb_park_m":0.165,"pass":false,"pop_m":0.0,"tags":[],"title":"Stoner Control Sweep","torso_in_m":0.168}
+GV_COUNT_JSON {"id":1335,"limb_park_at":"head 0.77s","limb_park_m":0.109,"pass":false,"pop_m":0.0,"tags":["double_leg_takedown"],"title":"Takedown","torso_in_m":0.072}
+GV_COUNT_JSON {"id":1341,"limb_park_at":"thighL 0.83s","limb_park_m":0.177,"pass":false,"pop_m":0.0,"tags":[],"title":"Fake Sweep And Take Overhook","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1342,"limb_park_at":"forearmL 5.47s","limb_park_m":0.098,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.079}
+GV_COUNT_JSON {"id":1344,"limb_park_at":"thighR 2.70s","limb_park_m":0.151,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape And Crucify","torso_in_m":0.103}
+GV_COUNT_JSON {"id":1359,"limb_park_at":"upperarmR 3.03s","limb_park_m":0.151,"pass":false,"pop_m":0.0,"tags":["butterfly_sweep"],"title":"Sweep","torso_in_m":0.133}
+GV_COUNT_JSON {"id":1362,"limb_park_at":"shinR 3.80s","limb_park_m":0.134,"pass":false,"pop_m":0.0,"tags":[],"title":"Sweep","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1368,"limb_park_at":"thighR 0.80s","limb_park_m":0.121,"pass":false,"pop_m":0.0,"tags":[],"title":"Leg Hook Sweep","torso_in_m":0.123}
+GV_COUNT_JSON {"id":1369,"limb_park_at":"forearmL 1.43s","limb_park_m":0.162,"pass":false,"pop_m":0.0,"tags":[],"title":"Sweep","torso_in_m":0.075}
+GV_COUNT_JSON {"id":1391,"limb_park_at":"thighR 0.07s","limb_park_m":0.041,"pass":false,"pop_m":0.0,"tags":[],"title":"Running Escape","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1392,"limb_park_at":"footR 3.63s","limb_park_m":0.116,"pass":false,"pop_m":0.0,"tags":[],"title":"Recover Guard Note: Biernacki Doesn't Start In Running Escape Posture","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1393,"limb_park_at":"head 1.80s","limb_park_m":0.134,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.101}
+GV_COUNT_JSON {"id":1397,"limb_park_at":"upperarmR 1.97s","limb_park_m":0.174,"pass":false,"pop_m":0.0,"tags":["roll"],"title":"Trap Arm And Roll Escape","torso_in_m":0.054}
+GV_COUNT_JSON {"id":1401,"limb_park_at":"footR 0.43s","limb_park_m":0.125,"pass":false,"pop_m":0.0,"tags":["stand_up"],"title":"Stand Up","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1442,"limb_park_at":"upperarmR 0.00s","limb_park_m":0.142,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape Hip","torso_in_m":0.168}
+GV_COUNT_JSON {"id":1448,"limb_park_at":"head 4.63s","limb_park_m":0.145,"pass":false,"pop_m":0.0,"tags":["double_leg_takedown"],"title":"Shoot For Double","torso_in_m":0.075}
+GV_COUNT_JSON {"id":1468,"limb_park_at":"footR 4.27s","limb_park_m":0.174,"pass":false,"pop_m":0.0,"tags":[],"title":"Sweep","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1479,"limb_park_at":"forearmR 1.57s","limb_park_m":0.118,"pass":false,"pop_m":0.0,"tags":["stand_up"],"title":"Get Up","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1486,"limb_park_at":"thighL 0.60s","limb_park_m":0.097,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.064}
+GV_COUNT_JSON {"id":1490,"limb_park_at":"head 2.47s","limb_park_m":0.159,"pass":false,"pop_m":0.0,"tags":["double_leg_takedown"],"title":"Double Leg","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1539,"limb_park_at":"thighR 5.13s","limb_park_m":0.156,"pass":false,"pop_m":0.0,"tags":[],"title":"Fake Pendulum Sweep To Shoulder Pin","torso_in_m":0.023}
+GV_COUNT_JSON {"id":1562,"limb_park_at":"thighR 1.97s","limb_park_m":0.079,"pass":false,"pop_m":0.0,"tags":["trip","inside_trip","throw","ashi_waza"],"title":"Inside Trip Ouchi Gari","torso_in_m":0.01}
+GV_COUNT_JSON {"id":1568,"limb_park_at":"shinR 1.87s","limb_park_m":0.162,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape To Honey","torso_in_m":0.079}
+GV_COUNT_JSON {"id":1579,"limb_park_at":"","limb_park_m":0.0,"pass":true,"pop_m":0.0,"tags":["single_leg_takedown"],"title":"Shoot For High Single","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1588,"limb_park_at":"upperarmR 5.50s","limb_park_m":0.142,"pass":false,"pop_m":0.0,"tags":["sacrifice_throw","throw","sutemi_waza"],"title":"Lateral Spin","torso_in_m":0.052}
+GV_COUNT_JSON {"id":1589,"limb_park_at":"thighL 2.07s","limb_park_m":0.089,"pass":false,"pop_m":0.0,"tags":["trip","throw"],"title":"Switch Arm And Trip","torso_in_m":0.034}
+GV_COUNT_JSON {"id":1601,"limb_park_at":"upperarmR 2.43s","limb_park_m":0.136,"pass":false,"pop_m":0.0,"tags":["single_leg_takedown"],"title":"Drive And Dump","torso_in_m":0.186}
+GV_COUNT_JSON {"id":1602,"limb_park_at":"thighR 1.73s","limb_park_m":0.155,"pass":false,"pop_m":0.0,"tags":["single_leg_takedown"],"title":"Head To Chest","torso_in_m":0.016}
+GV_COUNT_JSON {"id":1604,"limb_park_at":"forearmR 1.10s","limb_park_m":0.09,"pass":false,"pop_m":0.0,"tags":["single_leg_takedown"],"title":"Head Outside","torso_in_m":0.115}
+GV_COUNT_JSON {"id":1605,"limb_park_at":"head 2.23s","limb_park_m":0.055,"pass":false,"pop_m":0.0,"tags":["single_leg_takedown"],"title":"Head Inside","torso_in_m":0.061}
+GV_COUNT_JSON {"id":1606,"limb_park_at":"forearmL 4.50s","limb_park_m":0.124,"pass":false,"pop_m":0.0,"tags":["single_leg_takedown"],"title":"Head Drive","torso_in_m":0.103}
+GV_COUNT_JSON {"id":1609,"limb_park_at":"forearmR 0.00s","limb_park_m":0.088,"pass":false,"pop_m":0.0,"tags":["stand_up"],"title":"Stand Up","torso_in_m":0.114}
+GV_COUNT_JSON {"id":1611,"limb_park_at":"footR 3.43s","limb_park_m":0.155,"pass":false,"pop_m":0.0,"tags":[],"title":"Switch Sweep","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1615,"limb_park_at":"head 1.40s","limb_park_m":0.07,"pass":false,"pop_m":0.0,"tags":[],"title":"To Sweep Single","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1636,"limb_park_at":"forearmR 0.93s","limb_park_m":0.093,"pass":false,"pop_m":0.0,"tags":[],"title":"Hip Escape","torso_in_m":0.056}
+GV_COUNT_JSON {"id":1637,"limb_park_at":"forearmR 0.20s","limb_park_m":0.134,"pass":false,"pop_m":0.0,"tags":[],"title":"Sweep","torso_in_m":0.052}
+GV_COUNT_JSON {"id":1639,"limb_park_at":"upperarmL 1.10s","limb_park_m":0.176,"pass":false,"pop_m":0.0,"tags":[],"title":"Sweep","torso_in_m":0.071}
+GV_COUNT_JSON {"id":1640,"limb_park_at":"forearmL 4.40s","limb_park_m":0.149,"pass":false,"pop_m":0.0,"tags":[],"title":"Sweep","torso_in_m":0.037}
+GV_COUNT_JSON {"id":1656,"limb_park_at":"thighL 2.97s","limb_park_m":0.112,"pass":false,"pop_m":0.0,"tags":["butterfly_sweep"],"title":"Sweep","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1664,"limb_park_at":"thighL 0.97s","limb_park_m":0.146,"pass":false,"pop_m":0.0,"tags":[],"title":"Whizzer Sweep","torso_in_m":0.094}
+GV_COUNT_JSON {"id":1665,"limb_park_at":"forearmL 0.60s","limb_park_m":0.073,"pass":false,"pop_m":0.0,"tags":["stand_up"],"title":"Stand Up To Guard Jump","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1695,"limb_park_at":"thighR 3.10s","limb_park_m":0.182,"pass":false,"pop_m":0.0,"tags":["single_leg_takedown"],"title":"Finish","torso_in_m":0.078}
+GV_COUNT_JSON {"id":1698,"limb_park_at":"head 2.00s","limb_park_m":0.206,"pass":false,"pop_m":0.0,"tags":[],"title":"Sweep","torso_in_m":0.128}
+GV_COUNT_JSON {"id":1714,"limb_park_at":"thighR 0.47s","limb_park_m":0.196,"pass":false,"pop_m":0.0,"tags":["sacrifice_throw","throw","sutemi_waza"],"title":"Kick Over Sweep","torso_in_m":0.134}
+GV_COUNT_JSON {"id":1734,"limb_park_at":"thighR 3.60s","limb_park_m":0.122,"pass":false,"pop_m":0.0,"tags":["double_leg_takedown"],"title":"Flank And Takedown","torso_in_m":0.101}
+GV_COUNT_JSON {"id":1737,"limb_park_at":"thighL 4.10s","limb_park_m":0.014,"pass":true,"pop_m":0.0,"tags":["double_leg_takedown","drill"],"title":"Double Leg Drill","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1738,"limb_park_at":"thighL 0.00s","limb_park_m":0.008,"pass":true,"pop_m":0.0,"tags":["double_leg_takedown","drill"],"title":"Double Leg Drill (part 2)","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1739,"limb_park_at":"upperarmL 1.17s","limb_park_m":0.072,"pass":false,"pop_m":0.0,"tags":["double_leg_takedown"],"title":"To High","torso_in_m":0.089}
+GV_COUNT_JSON {"id":1740,"limb_park_at":"neck 1.23s","limb_park_m":0.097,"pass":false,"pop_m":0.0,"tags":["double_leg_takedown"],"title":"Pick Up","torso_in_m":0.176}
+GV_COUNT_JSON {"id":1741,"limb_park_at":"upperarmL 1.90s","limb_park_m":0.084,"pass":false,"pop_m":0.0,"tags":["double_leg_takedown"],"title":"Land","torso_in_m":0.051}
+GV_COUNT_JSON {"id":1742,"limb_park_at":"upperarmL 0.00s","limb_park_m":0.069,"pass":false,"pop_m":0.0,"tags":["double_leg_takedown"],"title":"Drive Forward","torso_in_m":0.065}
+GV_COUNT_JSON {"id":1743,"limb_park_at":"thighR 3.00s","limb_park_m":0.129,"pass":false,"pop_m":0.0,"tags":["double_leg_takedown"],"title":"To Double Leg","torso_in_m":0.064}
+GV_COUNT_JSON {"id":1745,"limb_park_at":"","limb_park_m":0.0,"pass":true,"pop_m":0.0,"tags":["double_leg_takedown"],"title":"Drop Level Slightly","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1748,"limb_park_at":"upperarmL 2.60s","limb_park_m":0.074,"pass":false,"pop_m":0.0,"tags":["double_leg_takedown"],"title":"Shoot For High Double","torso_in_m":0.082}
+GV_COUNT_JSON {"id":1751,"limb_park_at":"thighR 1.90s","limb_park_m":0.125,"pass":false,"pop_m":0.0,"tags":["throw","body_lock","sacrifice_throw","sutemi_waza"],"title":"Throw","torso_in_m":0.073}
+GV_COUNT_JSON {"id":1756,"limb_park_at":"thighR 1.10s","limb_park_m":0.205,"pass":false,"pop_m":0.0,"tags":["sacrifice_throw","kimura","throw","sutemi_waza"],"title":"Throw","torso_in_m":0.051}
+GV_COUNT_JSON {"id":1761,"limb_park_at":"upperarmR 4.40s","limb_park_m":0.175,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.025}
+GV_COUNT_JSON {"id":1767,"limb_park_at":"upperarmR 0.00s","limb_park_m":0.105,"pass":false,"pop_m":0.0,"tags":["bridge"],"title":"Bridge","torso_in_m":0.032}
+GV_COUNT_JSON {"id":1774,"limb_park_at":"forearmR 0.83s","limb_park_m":0.125,"pass":false,"pop_m":0.0,"tags":["kimura","stand_up"],"title":"Stand Up","torso_in_m":0.027}
+GV_COUNT_JSON {"id":1794,"limb_park_at":"upperarmL 1.67s","limb_park_m":0.052,"pass":false,"pop_m":0.0,"tags":["throw","ashi_waza"],"title":"Polish Throw","torso_in_m":0.022}
+GV_COUNT_JSON {"id":1795,"limb_park_at":"forearmL 0.67s","limb_park_m":0.042,"pass":false,"pop_m":0.0,"tags":["throw"],"title":"Throw","torso_in_m":0.017}
+GV_COUNT_JSON {"id":1797,"limb_park_at":"upperarmR 1.47s","limb_park_m":0.135,"pass":false,"pop_m":0.0,"tags":["throw"],"title":"Polish Throw","torso_in_m":0.043}
+GV_COUNT_JSON {"id":1809,"limb_park_at":"forearmL 0.00s","limb_park_m":0.067,"pass":false,"pop_m":0.0,"tags":["stand_up"],"title":"Stand Up","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1849,"limb_park_at":"thighL 1.37s","limb_park_m":0.077,"pass":false,"pop_m":0.0,"tags":["trip","inside_trip","ashi_waza"],"title":"Inside Trip Ouchi Gari","torso_in_m":0.043}
+GV_COUNT_JSON {"id":1864,"limb_park_at":"forearmL 1.43s","limb_park_m":0.108,"pass":false,"pop_m":0.0,"tags":[],"title":"Turn Escape","torso_in_m":0.068}
+GV_COUNT_JSON {"id":1874,"limb_park_at":"thighL 2.60s","limb_park_m":0.099,"pass":false,"pop_m":0.0,"tags":["bridge"],"title":"Bridge And Clinch","torso_in_m":0.1}
+GV_COUNT_JSON {"id":1877,"limb_park_at":"forearmR 0.00s","limb_park_m":0.021,"pass":false,"pop_m":0.0,"tags":["trip","ankle_pick"],"title":"Ankle Pick","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1882,"limb_park_at":"upperarmR 0.10s","limb_park_m":0.151,"pass":false,"pop_m":0.0,"tags":["throw"],"title":"Spladle Throw","torso_in_m":0.077}
+GV_COUNT_JSON {"id":1899,"limb_park_at":"","limb_park_m":0.0,"pass":true,"pop_m":0.0,"tags":["arm_drag","stand_up"],"title":"Stand Up To Arm Drag","torso_in_m":0.0}
+GV_COUNT_JSON {"id":1950,"limb_park_at":"head 2.20s","limb_park_m":0.079,"pass":false,"pop_m":0.0,"tags":[],"title":"Knee Push Sweep","torso_in_m":0.098}
+GV_COUNT_JSON {"id":1975,"limb_park_at":"forearmR 0.90s","limb_park_m":0.135,"pass":false,"pop_m":0.0,"tags":[],"title":"Bridge Escape","torso_in_m":0.078}
+GV_COUNT_JSON {"id":1977,"limb_park_at":"upperarmL 1.43s","limb_park_m":0.094,"pass":false,"pop_m":0.0,"tags":[],"title":"Escape","torso_in_m":0.053}
+GV_COUNT_JSON {"id":1979,"limb_park_at":"forearmL 0.90s","limb_park_m":0.101,"pass":false,"pop_m":0.0,"tags":["bridge"],"title":"Bridge For Underhook","torso_in_m":0.057}
+GV_COUNT_JSON {"id":1980,"limb_park_at":"thighR 0.57s","limb_park_m":0.107,"pass":false,"pop_m":0.0,"tags":["bridge"],"title":"Bridge For Underhook","torso_in_m":0.072}
+GV_COUNT_JSON {"id":1982,"limb_park_at":"upperarmL 5.53s","limb_park_m":0.17,"pass":false,"pop_m":0.0,"tags":["throw","koshi_waza"],"title":"Hip Throw Ogoshi","torso_in_m":0.127}
+GV_COUNT_JSON {"id":1984,"limb_park_at":"thighR 1.87s","limb_park_m":0.079,"pass":false,"pop_m":0.0,"tags":["throw"],"title":"Uchi Mata","torso_in_m":0.103}
+GV_COUNT_JSON {"id":1996,"limb_park_at":"footL 4.37s","limb_park_m":0.087,"pass":false,"pop_m":0.0,"tags":["trip"],"title":"Trip","torso_in_m":0.0}
+GV_COUNT_JSON {"id":2006,"limb_park_at":"head 2.73s","limb_park_m":0.105,"pass":false,"pop_m":0.0,"tags":["single_leg_takedown"],"title":"Shoot For Single","torso_in_m":0.004}
+GV_COUNT_JSON {"id":2008,"limb_park_at":"thighR 0.93s","limb_park_m":0.135,"pass":false,"pop_m":0.0,"tags":["single_leg_takedown","stand_up"],"title":"Stand Up","torso_in_m":0.011}
+GV_COUNT_JSON {"id":2009,"limb_park_at":"thighR 0.80s","limb_park_m":0.134,"pass":false,"pop_m":0.0,"tags":["single_leg_takedown","stand_up"],"title":"Stand Up","torso_in_m":0.01}
+GV_COUNT_JSON {"id":2010,"limb_park_at":"thighR 2.30s","limb_park_m":0.161,"pass":false,"pop_m":0.0,"tags":["single_leg_takedown"],"title":"Takedown","torso_in_m":0.0}
+GV_COUNT_JSON {"id":2043,"limb_park_at":"footR 0.60s","limb_park_m":0.173,"pass":false,"pop_m":0.0,"tags":[],"title":"Dlr Sweep","torso_in_m":0.0}
+GV_COUNT_JSON {"id":2045,"limb_park_at":"forearmR 0.00s","limb_park_m":0.063,"pass":false,"pop_m":0.0,"tags":["stand_up"],"title":"Stand Up","torso_in_m":0.0}
+GV_COUNT_JSON {"id":2054,"limb_park_at":"thighR 0.50s","limb_park_m":0.114,"pass":false,"pop_m":0.0,"tags":["single_leg_takedown"],"title":"Drive Down","torso_in_m":0.01}
+GV_COUNT_JSON {"id":2063,"limb_park_at":"thighL 3.13s","limb_park_m":0.141,"pass":false,"pop_m":0.0,"tags":[],"title":"Sweep","torso_in_m":0.057}
+GV_COUNT_JSON {"id":2071,"limb_park_at":"thighR 2.80s","limb_park_m":0.137,"pass":false,"pop_m":0.0,"tags":[],"title":"Sweep","torso_in_m":0.164}
+GV_COUNT_JSON {"id":2074,"limb_park_at":"head 0.00s","limb_park_m":0.059,"pass":false,"pop_m":0.0,"tags":["double_leg_takedown"],"title":"Wrist Control To Double No Clue Why The Section Name Has \"leg Trip\" In It. Wonder If That's A Bug In The Book","torso_in_m":0.089}
+GV_COUNT_JSON {"id":2077,"limb_park_at":"thighR 1.87s","limb_park_m":0.143,"pass":false,"pop_m":0.0,"tags":["stand_up","50_50"],"title":"Stand Up","torso_in_m":0.0}
+GV_COUNT passed 9 of 195
+GROUNDVIEW1_FILM DONE count 195
+GODOT_SLOT start after 0 s (groundfix6)

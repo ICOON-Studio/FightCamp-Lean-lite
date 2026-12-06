@@ -27550,6 +27550,18 @@
    "brief": "ops/research/TASK_LIVEGUARD4.md",
    "landed": "2026-12-06T08:05",
    "note": "merged: lean forward in range, bounce through steps, glove dips 0.3 s on slips/feints; slip rear drop 10.5 v 11.6-25.7 still short; head travel/chest/stance open; one breach: two windowed renders at once; film Q-412"
+  },
+  {
+   "id": "GROUNDFIX6",
+   "status": "merged",
+   "seat": "ziva",
+   "agent": "Ziva (Godot editor hidden, wt/ZIVA_LEAN, branch ziva/groundfix6, NEW chat at 127.0.0.1:7012)",
+   "started": "2026-12-06T07:46",
+   "eta": "2-4 h",
+   "title": "Ground: the suggester learns to separate the pair, then an automatic sweep cleans the positions",
+   "brief": "ops/research/TASK_GROUNDFIX6.md",
+   "landed": "2026-12-06T12:05",
+   "result": "21 -> 109 of 203 positions; 18 of 195 moves on positions alone; merged 6e943f161"
   }
  ],
  "KNOWBUILD1": {

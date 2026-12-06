@@ -24,7 +24,9 @@ func build(main: Node) -> void:
 	col.offset_left = 96
 	col.grow_vertical = Control.GROW_DIRECTION_BOTH
 	add_child(col)
-	var logo := UI.display("FIGHTCAMP", 138, UI.GOLD)
+	# S603: the game is PUNCHER'S CHANCE (his ruling S565; the window title already said so) and the card fight leads; the old
+	# gym career is shelved (his "we put those on a shelf for now") - it sits below, dimmed, until the redesign (Q-417).
+	var logo := UI.display("PUNCHER'S CHANCE", 104, UI.GOLD)
 	logo.name = "Logo"
 	logo.add_theme_color_override("font_outline_color", Palette.TEXT)
 	logo.add_theme_constant_override("outline_size", 14)
@@ -32,7 +34,7 @@ func build(main: Node) -> void:
 	logo.add_theme_constant_override("shadow_offset_x", 6)
 	logo.add_theme_constant_override("shadow_offset_y", 8)
 	col.add_child(logo)
-	var line := UI.label("RUN A BOXING GYM.  BUILD A FIGHTER.  WIN ON SATURDAY.", 24, UI.FG, "bold")
+	var line := UI.label("PLAY YOUR CARDS.  READ HIS.  WIN THE FIGHT.", 24, UI.FG, "bold")
 	line.name = "Tagline"
 	col.add_child(line)
 	var gap := Control.new()
@@ -40,15 +42,19 @@ func build(main: Node) -> void:
 	col.add_child(gap)
 	var saved := SaveGame.summary(main.save_path)
 	var items: Array = [line]
-	if saved != "":
-		items.append(_item("Resume", "RESUME CAREER", saved, true, main.act.bind("load", "")))
-	items.append(_item("NewCareer", "NEW CAREER", "your past, then your gym", saved == "", main.act.bind("newcareer", "")))
-	items.append(_item("QuickStart", "QUICK START", "a ready gym in London", false, main.act.bind("quick", "")))
-	items.append(_item("NewFight", "NEW FIGHT", "against the house bot", false, func(): main.add_child(load("res://scenes/fight4/Fight4.tscn").instantiate())))   # GODOTFIGHT1B: BACK frees it
+	items.append(_item("NewFight", "NEW FIGHT", "against the house bot", true, func(): main.add_child(load("res://scenes/fight4/Fight4.tscn").instantiate())))   # GODOTFIGHT1B: BACK frees it
 	items.append(_item("FreePlay", "FREE PLAY", "your boxer, the bag, every punch on a key", false, func(): load("res://scripts/freeplay/FreePlay.gd").open(main)))   # FREEPLAY1: ESC frees it
 	items.append(_item("Decks", "DECKS", "every deck: boxing to MMA", false, func(): main.add_child(load("res://scripts/ui/decks/DecksScreen.gd").new())))   # DECKS1
 	items.append(_item("WatchFight", "WATCH A FIGHT", "a bout played online", false, func(): main.add_child(load("res://scripts/ui/fight4/Fight4WatchPick.gd").new())))   # FIGHTNET2
 	items.append(_item("ReplayFight", "REPLAY A FIGHT", "a card fight in the 3D ring", false, func(): main.add_child(load("res://scripts/fight4replay/ReplayPick.gd").new())))   # REPLAY3D1
+	var shelf := UI.label("SHELVED - THE OLD GYM CAREER", 18, UI.FG, "bold")
+	shelf.name = "Shelved"
+	shelf.modulate.a = 0.7
+	items.append(shelf)
+	if saved != "":
+		items.append(_dim(_item("Resume", "RESUME CAREER", saved, false, main.act.bind("load", ""))))
+	items.append(_dim(_item("NewCareer", "NEW CAREER", "your past, then your gym", false, main.act.bind("newcareer", ""))))
+	items.append(_dim(_item("QuickStart", "QUICK START", "a ready gym in London", false, main.act.bind("quick", ""))))
 	items.append(_item("Settings", "SETTINGS", "", false, main.act.bind("settings", "")))
 	items.append(_item("Credits", "CREDITS", "", false, main.act.bind("credits", "")))
 	items.append(_item("Quit", "QUIT", "", false, main.act.bind("quit", "")))
@@ -62,6 +68,17 @@ func build(main: Node) -> void:
 	MenuFx.slam(logo)
 	MenuFx.arrive(items, 0.42, 0.06)
 	load("res://scripts/ui/fight4/Fight4WatchPick.gd").from_args(main)   # FIGHTNET2: watch=<link> on the command line
+
+
+## A shelved line: the same plate, faded (S603).
+func _dim(b: Button) -> Button:
+	# the plate and the words themselves (MenuFx.arrive tweens the button's own modulate back to 1)
+	for c in b.get_children():
+		if c is Polygon2D and (c as Polygon2D).scale.x > 0.5:
+			(c as Polygon2D).color = Color(0.22, 0.22, 0.24, 0.55)
+		elif c is Label:
+			(c as Label).self_modulate = Color(1, 1, 1, 0.6)
+	return b
 
 
 ## One menu line: a slanted plate; under the mouse a red plate sweeps across it, the words step right and the note fades in.

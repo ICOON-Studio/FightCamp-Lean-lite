@@ -81,16 +81,6 @@
    "title": "Defence 7: silk habits that fire, a readable COVER at the right size, the learner at 960 bouts",
    "brief": "ops/research/TASK_DEFENCE7.md"
   },
-  "GROUNDFIX6": {
-   "id": "GROUNDFIX6",
-   "status": "running",
-   "seat": "ziva",
-   "agent": "Ziva (Godot editor hidden, wt/ZIVA_LEAN, branch ziva/groundfix6, NEW chat at 127.0.0.1:7012)",
-   "started": "2026-12-06T07:46",
-   "eta": "2-4 h",
-   "title": "Ground: the suggester learns to separate the pair, then an automatic sweep cleans the positions",
-   "brief": "ops/research/TASK_GROUNDFIX6.md"
-  },
   "PROGRESS7": {
    "id": "PROGRESS7",
    "status": "running",
@@ -110,6 +100,16 @@
    "eta": "3-5 h",
    "title": "Waiting men round 3 (your 'Better, still stiff'): small steps in the wait, head and breath, slip glove",
    "brief": "ops/research/TASK_LIVEGUARD5.md"
+  },
+  "GROUNDFIX7": {
+   "id": "GROUNDFIX7",
+   "status": "running",
+   "seat": "ziva",
+   "agent": "Ziva (Godot editor hidden, wt/ZIVA_LEAN, branch ziva/groundfix7, NEW chat at 127.0.0.1:7012)",
+   "started": "2026-12-06T12:10",
+   "eta": "3-5 h",
+   "title": "Ground: a head / face lever, the last 94 positions, then the moves' own keys",
+   "brief": "ops/research/TASK_GROUNDFIX7.md"
   }
  },
  "codex_budget": {
