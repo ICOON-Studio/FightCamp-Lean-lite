@@ -90,6 +90,16 @@
    "eta": "3-5 h",
    "title": "Ring rules round 2: why ring fights go the distance, pressure fighter in time mode, John's real distances",
    "brief": "ops/research/TASK_RING2D2.md"
+  },
+  "DEFENCE7": {
+   "id": "DEFENCE7",
+   "status": "running",
+   "seat": "arena",
+   "agent": "Arena agent (cloud, chat 01a2497e-8fd0-7d33-907c-1b68471744ea)",
+   "started": "2026-12-06T05:56",
+   "eta": "3-5 h",
+   "title": "Defence 7: silk habits that fire, a readable COVER at the right size, the learner at 960 bouts",
+   "brief": "ops/research/TASK_DEFENCE7.md"
   }
  },
  "codex_budget": {
