@@ -66,3 +66,9 @@
   is position 62 (4.5 alone); positions first; by hand 60+ h, automated ~1.8 h of machine.
 - GROUNDFIX6 on Ziva (new chat): the suggester learns the separation, an automated sweep cleans the positions, then a re-count.
 - Memory: project_ground_instrument_s602.
+
+## Stage 6 - the waiting men, round 2
+- LIVEGUARD4 merged (his note "you need to add more leaning of the body , hoping while moving, hands slighting dropingduring fake
+  and slips"): lean forward 4-9 deg (was 2-5 back; capped so the men never touch), the bounce through steps (hip rhythm 0.3-0.7 s),
+  the rear glove dips ~0.3 s mid-slip / mid-feint (was a 1.3 s low shell). Open: slip drop 10.5 v 11.6-25.7 cm, head travel, chest,
+  stance. One breach: two windowed renders at once (both clean). Film + Q-S294-412.

@@ -10,7 +10,7 @@ Updated 2026-12-06 by claude S294.
 
 **S602 — ?** *(claude)*
 
-S602 stage 5 shipped: the ground's true size measured (9 of 195 clean on the data), one move's real clean-up timed (side control to the bar), and the path that scales - the tool learns to separate the pair - running on Ziva.
+S602 stage 6 shipped: the waiting men round 2 (lean, bounce, gloves that dip on slips and feints) on film for his eye; the ground clean-up path running on Ziva.
 
 ## Next
 
