@@ -99,6 +99,26 @@
    "eta": "3-5 h",
    "title": "Lock the fight, round 2: the lead, crit stack, tired defence, judges, the roll log",
    "brief": "ops/research/TASK_LOCK2.md"
+  },
+  "SYNERGY2B": {
+   "id": "SYNERGY2B",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c5 of S603, wt/synergy2b)",
+   "started": "2026-12-06T14:33",
+   "eta": "3-4 h",
+   "title": "A real answer for Picked Apart, Dead Arm, Cut Off the Ring (his 'start synergy2b now')",
+   "brief": "ops/research/TASK_SYNERGY2B.md"
+  },
+  "RINGCLICK1": {
+   "id": "RINGCLICK1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c4 of S603, wt/ringclick1)",
+   "started": "2026-12-06T13:50",
+   "eta": "2-3 h first playable",
+   "title": "The click-the-men fight page on the ring rules that passed",
+   "brief": "ops/research/TASK_RINGCLICK1.md"
   }
  },
  "codex_budget": {
