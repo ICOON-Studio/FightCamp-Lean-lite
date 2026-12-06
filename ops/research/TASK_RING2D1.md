@@ -65,3 +65,10 @@ One-rep trial first: 20 bouts of ring + time, read one bout's log by eye for pos
 docs/RING2D1_RESULT.md in plain words: what each arm changes, the table, which arms pass every bar, what the owner would feel
 differently (one paragraph, no fun score: nobody has played it), and what a screen needs from the log (positions per beat,
 distance, time left). `RESULT:` lines for the test and the probe.
+
+## Contract
+OWNS: proto/twohands/core/ring2d_rules.mjs, proto/twohands/core/ring2d_geom.mjs, proto/twohands/core/ring2d_bots.mjs,
+proto/twohands/tools/ring2d_*.mjs, proto/twohands/docs/RING2D1_RESULT.md, proto/twohands/docs/ring2d1/**, docs/RING2D1_RESULT.md, docs/ring2d1/**.
+RED_TEST: proto/twohands/tools/ring2d_test.mjs (the ring engine does not exist on main).
+REGRESSION: arm 0 (sweet spots off, slots turn) = fight4 byte-identical on seeded bouts; `node proto/twohands/core/fight4_check.mjs` unchanged.
+VISUAL: none (rules only).

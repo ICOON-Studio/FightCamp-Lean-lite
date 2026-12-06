@@ -1,0 +1,36 @@
+{
+ "arm": "f4",
+ "opt": {},
+ "bouts": 288,
+ "seed": 1,
+ "secs": 409,
+ "styles": {
+  "press": 66.7,
+  "out": 41.7,
+  "counter": 58.3
+ },
+ "early": 52.4,
+ "bands": [
+  59.5,
+  35.1,
+  6.9,
+  0.6
+ ],
+ "stepTurn": 39.2,
+ "ropes": 0.8,
+ "cards": 2.2,
+ "turnUsed": 0,
+ "thrownAR": [
+  10.4,
+  10
+ ],
+ "landedAR": [
+  null,
+  5.1
+ ],
+ "kdsAR": [
+  0.2,
+  0.2
+ ],
+ "premium": 93.5
+}

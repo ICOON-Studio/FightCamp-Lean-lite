@@ -1,0 +1,73 @@
+{
+ "arm": "carryA",
+ "opt": {
+  "turnMode": "carry",
+  "angle": 1
+ },
+ "bouts": 288,
+ "seed": 1,
+ "secs": 94,
+ "styles": {
+  "press": 47.9,
+  "out": 60.4,
+  "counter": 51
+ },
+ "early": 30.6,
+ "bands": [
+  34.1,
+  47.8,
+  16.4,
+  2.8
+ ],
+ "stepTurn": 53.2,
+ "ropes": 0.9,
+ "cards": 3.1,
+ "turnUsed": 5,
+ "thrownAR": [
+  11.1,
+  11.1
+ ],
+ "landedAR": [
+  5.3,
+  5.3
+ ],
+ "kdsAR": [
+  0.1,
+  0.1
+ ],
+ "grid": [
+  {
+   "cfg": "in jab+cross / block head",
+   "share": 9.7
+  },
+  {
+   "cfg": "in jab / none",
+   "share": 0
+  },
+  {
+   "cfg": "none jab / block head",
+   "share": 1.4
+  },
+  {
+   "cfg": "none jab+cross / slip",
+   "share": 12.5
+  },
+  {
+   "cfg": "in bjab+cross / block body",
+   "share": 1.4
+  },
+  {
+   "cfg": "none cross / trade cross",
+   "share": 8.3
+  },
+  {
+   "cfg": "in hook+cross / roll",
+   "share": 1.4
+  },
+  {
+   "cfg": "none jab / back",
+   "share": 0
+  }
+ ],
+ "premium": 97.6
+}

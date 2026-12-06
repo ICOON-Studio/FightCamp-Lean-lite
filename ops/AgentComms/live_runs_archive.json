@@ -27406,6 +27406,18 @@
    "brief": "ops/research/TASK_SYNERGY1B.md",
    "note": "merged 62eaabb63 (PR 483), all OFF: syPay passes at mkCap 2 / mkDecay 0 / mkClean 0 (two seeds); syMarks, syClock fail at every size (early endings fall 6-22)",
    "landed": "2026-12-06T03:17"
+  },
+  {
+   "id": "RING2D1",
+   "status": "landed",
+   "seat": "arena",
+   "agent": "Arena agent (cloud, chat 01a24820-79e4-7175-b4dc-1deddbf81334, branch arena/dbf81334-fightcamp-lean-lite)",
+   "started": "2026-12-05T23:33",
+   "eta": "2-4 h, then a PR on the mirror",
+   "title": "His click-the-ring idea, step 1: the fight's rules on a real ring (positions, sweet spots by distance, a turn whose size can change) - a probe",
+   "brief": "ops/research/TASK_RING2D1.md",
+   "note": "merged b7eab25b5 (PR 485): ring engine, parity 200 bouts; early endings 25-31 v 52 FAIL, time/carry styles FAIL; premium + fixed plans PASS; angle = best lever -> RING2D2 after John RINGNUM1",
+   "landed": "2026-12-06T03:49"
   }
  ],
  "KNOWBUILD1": {

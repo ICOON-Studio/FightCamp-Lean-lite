@@ -72,17 +72,6 @@
    "brief": "ops/research/TASK_RESOLVE4B.md",
    "note": "his word: 'ziva too'. Its page offers 'Restart to apply' v3.4.0: do not click mid-task"
   },
-  "RING2D1": {
-   "id": "RING2D1",
-   "status": "running",
-   "seat": "arena",
-   "agent": "Arena agent (cloud, chat 01a24820-79e4-7175-b4dc-1deddbf81334, branch arena/dbf81334-fightcamp-lean-lite)",
-   "started": "2026-12-05T23:33",
-   "eta": "2-4 h, then a PR on the mirror",
-   "title": "His click-the-ring idea, step 1: the fight's rules on a real ring (positions, sweet spots by distance, a turn whose size can change) - a probe",
-   "brief": "ops/research/TASK_RING2D1.md",
-   "note": "scope ops/research/RINGCLICK_SCOPE_S601.md; nothing replaces fight4 before he has played the page"
-  },
   "LIVEGUARD3": {
    "id": "LIVEGUARD3",
    "status": "running",
