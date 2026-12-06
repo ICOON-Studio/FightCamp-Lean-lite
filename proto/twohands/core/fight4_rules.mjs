@@ -3,7 +3,7 @@
 // One man LEADS and shows his attack, the other ANSWERS what he sees, every option has its numbers, the dice roll in view.
 // Design: docs/superpowers/specs/2026-12-01-fight4-open-exchange-design.md. Pure, seeded; nothing imported from core3.
 // Phases: 'lead' -> setLead(plan) -> 'answer' -> setAnswer(ans) -> [ 'react' -> react(choice) ] -> 'lead' ... until G.over.
-import { syBefore, syOdds, syAfter, syFinish, syBell, cdOn, linkPay, ctrPay, forceOk, forceCostOf, cashWhy } from './fight4_synergy.mjs';   /* SYNERGY1B: the synergy switches' code */
+import { syBefore, syOdds, syAfter, syFinish, syBell, cdOn, linkPay, ctrPay, forceOk, forceCostOf, cashWhy, stanceOdds } from './fight4_synergy.mjs';   /* SYNERGY1B: the synergy switches' code */
 export const RING = 9, START_X = [3, 6];   /* three tiles behind each man at the bell */
 export const RANGE_N = ['', 'Close', 'Mid', 'Long', 'Out of reach'];
 export const CRIT_MUL = [0, 1.5, 1.75, 2], CHIP = [0, 1, 2, 4];   /* by weight: 1 light, 2 medium, 3 heavy */
@@ -129,6 +129,8 @@ export const TUNE = {
   clinchRise: 0, clinchUp: 25, gasOne: 0, critCap: 0, critCapBW: 0,   /* LOCK1AP (S600): clinchUp 25 ON; clinchRise, gasOne, critCap stay 0 (LOCK1A measured them: not needed / no gain) */
   /* SYNERGY1B (S601, docs/SYNERGY1B_RESULT.md; the code is core/fight4_synergy.mjs). The three switches, ALL 0 = today's rules byte for byte: syMarks = A THE OPENING (marks from set-up punches, cashed in for a sure crit; cJab / cBody / cHurt / cGassed / cRopes / cBroken pay 0), syPay = B MAKE HIM PAY (a clean slip / roll / step back gives the DEFENDER a mark; cCounter pays 0), syClock = C THE JAB CLOCK (cooldowns on as cd 1; a landed light punch cuts one resting card). */
   syMarks: 0, syPay: 0, syClock: 0,
+  /* SYNERGY2A partial stance probe: no fighter is assigned a stance by default. */
+  stance: 0, stOpen: 0, stLiver: 0, stSparred: 0,
   mk: 1, mkCap: 3, mkCash: 15, mkSure: 1, mkDecay: 1, mkClean: 1, mkAuto: 1,   /* A: mk = marks a source gives (a landed Jab / Stiff Jab, a landed body punch, and each of: he is hurt where it lands, out of stamina, on the ropes, guard-broken); mkCap = the most marks one man has on the other; mkCash = crit a mark for the cash-in (a medium / heavy of his combination); mkSure 1 = mkCap marks make the cash-in a SURE crit (crit = hit, over the 60 cap), one a round; mkDecay = marks lost in an exchange he lands nothing and earns no mark; mkClean = marks the other man's clean punch takes off; mkAuto = with no cash-in named in the plan, the first medium / heavy thrown with this many marks cashes in (0 = only a named cash-in) */
   mkDef: 1, mkDefCap: 1, defBack: 1,   /* B: mkDef = marks a clean defence gives the defender (a slip / roll that makes the leader's punch miss, a step back that makes a Close punch fall short); mkDefCap = marks from defence an exchange; defBack = with cooldowns on, the cards of his that come off rest when he slips a straight (his medium / heavy straight) or rolls a hook (his hooks / uppercut), never two exchanges running */
   jabClock: 1, force: 1, forceCost: 1, forceHit: 10,   /* C: jabClock = exchanges a landed light punch takes off ONE resting card (the most rest left), once an exchange, never below 0; force 1 = a resting card may be led anyway, for forceCost stamina and -forceHit hit for each exchange it still had to rest */
@@ -204,6 +206,7 @@ export function odds(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c =
   const wrong = !!a && ((a.t === 'slip' && c.line === 'hook') || (a.t === 'roll' && c.line === 'straight') || (!!T.inPrice && a.failed === 'in' && c.line === 'kick'));   /* KICKFIGHT2 inPrice: caught stepping in, he walks into the kick */
   add(cp, 'body work', T.pBodyCrit && f.style === 'press' && c.zone === 'body' && !c.kb ? T.pBodyCrit : 0);   /* KICKFIGHT1: his body PUNCHING, not his kicks or knees */ add(cp, 'he moved into it', wrong ? T.cWrong : 0); add(cp, 'the press', ctx.press ? T.cPress : 0);
   const plum = id === 'knee' && kneePlum(G, k, a); add(cp, onRopes(G, 1 - k) ? 'the knee on the ropes' : 'the knee from the hold', plum ? T.kneeCrit : 0);   /* KICKFIGHT2 */
+  stanceOdds(G, k, id, hp, cp);
   const sure = ctx.syCash || ctx.syForce ? syOdds(ctx, hp, cp) : 0;   /* SYNERGY1B: the cash-in's crit, a forced card's hit */
   if (T.critCap) { const S = cp.reduce((t, p) => t + (p[1] > 0 && p[0] !== c.n && p[0] !== 'Timing' && p[0] !== 'his Chin' && !(T.critCapBW && p[0] === 'body work') ? p[1] : 0), 0); if (S > T.critCap) cp.push(['the cap', T.critCap - S]); }   /* LOCK1A critCap */
   const jam = c.line === 'kick' && d < Math.min(...c.reach);   /* KICKFIGHT1: a kick inside its range is jammed */

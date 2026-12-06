@@ -263,4 +263,37 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
   { const H = at(3); H.f[0].st = 10; dice(H, [99]); setLead(H, { step: 'in', combo: [] }); t('closing the distance is generalship (genPush)', (H.f[0].genR || 0) === TUNE.genPush, String(H.f[0].genR)); }
   { const H = newGame('iron', 'silk', 5); H.lead = 0; H.x = [RING - 3, RING - 1]; dice(H, [50]); setLead(H, { step: 'none', combo: ['cross'] }); setAnswer(H, { t: 'none' });
     t('landing while leading with him on the ropes: aggrLead + aggrRopes', (H.f[0].aggR || 0) === TUNE.aggrLead + TUNE.aggrRopes && (H.f[0].genR || 0) >= TUNE.genRopes, (H.f[0].aggR || 0) + '/' + (H.f[0].genR || 0)); } }
+// SYNERGY2A stances: tests deliberately inspect named odds parts so clamping cannot mask a missing rule.
+{ const save = { stance: TUNE.stance, stOpen: TUNE.stOpen, stLiver: TUNE.stLiver, stSparred: TUNE.stSparred };
+  try {
+    t('SYNERGY2A switches default off', ['fxPicked', 'fxDeadArm', 'fxCutOff', 'stance', 'stOpen', 'stOutside', 'stLiver', 'stSparred'].every((k) => TUNE[k] === 0));
+    const G = at(2), part = (k, id, group, name) => (odds(G, k, id, {}).parts[group].find((p) => p[0] === name) || [0, 0])[1];
+    G.f[1].stance = 'southpaw'; Object.assign(TUNE, { stance: 1, stOpen: 10, stLiver: 10, stSparred: 1 });
+    t('open stance changes jab and rear straight for both men', part(0, 'jab', 'hit', 'open stance jab') === -10 && part(1, 'bjab', 'hit', 'open stance jab') === -10 && part(0, 'cross', 'hit', 'open stance rear straight') === 10 && part(1, 'cross', 'hit', 'open stance rear straight') === 10);
+    t('liver side is mirrored and limited to the correct hand', part(0, 'bhook', 'crit', 'liver side') === 10 && part(1, 'bcross', 'crit', 'liver side') === 10 && part(0, 'bcross', 'crit', 'liver side') === 0 && part(1, 'bhook', 'crit', 'liver side') === 0);
+    G.f[0].sparredSouthpaws = 1;
+    t('sparring removes only the jab penalty', part(0, 'jab', 'hit', 'open stance jab') === 0 && part(1, 'jab', 'hit', 'open stance jab') === -10 && part(0, 'cross', 'hit', 'open stance rear straight') === 10);
+    G.f[1].stance = 'orthodox';
+    t('same stance receives no stance odds parts', ['jab', 'bjab', 'cross', 'bcross', 'bhook'].every((id) => ['hit', 'crit'].every((group) => !odds(G, 0, id, {}).parts[group].some((p) => ['open stance jab', 'open stance rear straight', 'liver side'].includes(p[0])))));
+  } finally { Object.assign(TUNE, save); } }
+// SYNERGY2A red integration checks: effects must emit a distinct fire event on
+// the earned threshold, not before it, and not with their switch off. These run
+// through real leads/answers, including syAfter with every SYNERGY1B switch off.
+{ const switches = ['fxPicked', 'fxDeadArm', 'fxCutOff'], save = Object.fromEntries(switches.map((k) => [k, TUNE[k]]));
+  const seen = (G, kind) => G.log.some((e) => e.fx === kind && e.event === 'fire');
+  const trial = (kind, count, enabled) => {
+    for (const k of switches) TUNE[k] = 0;
+    TUNE[{ picked: 'fxPicked', deadArm: 'fxDeadArm', cutOff: 'fxCutOff' }[kind]] = enabled;
+    const G = kind === 'picked' ? at(2, 'silk', 'ghost') : at(kind === 'deadArm' ? 1 : 2, 'iron', 'ghost');
+    if (kind === 'picked') { dice(G, [50, 50]); setLead(G, { step: 'none', combo: count === 2 ? ['jab', 'stiff'] : ['jab'] }); setAnswer(G, { t: 'none' }); }
+    else if (kind === 'deadArm') { G.f[0].list = [...G.f[0].list, 'bcross']; dice(G, [50, 50, 50]); setLead(G, { step: 'none', combo: ['bjab', 'bhook', 'bcross'].slice(0, count) }); setAnswer(G, { t: 'none' }); }
+    else { G.f[0].list = [...G.f[0].list, 'stiff']; dice(G, [50, 50, 50]); for (let i = 0; i < count; i++) { setLead(G, { step: 'in', combo: ['stiff'] }); setAnswer(G, { t: 'none' }); } }
+    return seen(G, kind);
+  };
+  try {
+    for (const [kind, n] of [['picked', 2], ['deadArm', 3], ['cutOff', 3]]) {
+      const earned = trial(kind, n, 1), short = trial(kind, n - 1, 1), off = trial(kind, n, 0);
+      t(`SYNERGY2A ${kind} fires only at its earned threshold while enabled`, earned && !short && !off);
+    }
+  } finally { for (const k of switches) { if (save[k] === undefined) delete TUNE[k]; else TUNE[k] = save[k]; } } }
 console.log(`FIGHT4_CHECK ok=${ok} bad=${bad}`); process.exit(bad ? 1 : 0);
