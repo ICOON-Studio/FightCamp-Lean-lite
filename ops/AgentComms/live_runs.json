@@ -114,16 +114,6 @@
    "title": "Why every upgrade ends fights early: the bot's stamina reserve, the bar re-set, Engine re-sized",
    "brief": "ops/research/TASK_PROGRESS6.md"
   },
-  "KICKFILTER1": {
-   "id": "KICKFILTER1",
-   "status": "running",
-   "seat": "arena",
-   "agent": "Arena agent (cloud, chat 01a248a9-578d-7426-8a2b-a7c67f2c46fb)",
-   "started": "2026-12-06T02:03",
-   "eta": "1-2 h",
-   "title": "Kickboxing hand: Head / Body / Kicks / Moves filter buttons (his comment)",
-   "brief": "ops/research/TASK_KICKFILTER1.md"
-  },
   "RINGNUM1": {
    "id": "RINGNUM1",
    "status": "running",

@@ -2518,6 +2518,286 @@
       "at": "2026-12-02 23:36",
       "text": "BOARD ANSWER Q-S294-371 - question: Which card look for the fight cards? | answer: B: full art | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
       "status": "waiting"
+    },
+    {
+      "id": "P353",
+      "from": "board",
+      "at": "2026-12-03 02:09",
+      "text": "BOARD ANSWER Q-S294-372 - question: Plan the fight: should the plan matter by opponent style, and less as your fighter matures? | answer: Yes, per opponent | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P354",
+      "from": "board",
+      "at": "2026-12-03 03:03",
+      "text": "BOARD ANSWER Q-S294-373 - question: Fight screen look: which one? Critics split A / C. Sheet attached. | answer: C bold arcade | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P355",
+      "from": "board",
+      "at": "2026-12-03 03:28",
+      "text": "BOARD ANSWER Q-S294-369 - question: The new fight is in the .exe (TITLE > NEW FIGHT). How does it play? | answer: Needs changes | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P356",
+      "from": "board",
+      "at": "2026-12-03 15:56",
+      "text": "BOARD ANSWER Q-S294-374 - question: Narrator: which look? | answer: a with my comments | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P357",
+      "from": "board",
+      "at": "2026-12-04 03:13",
+      "text": "BOARD ANSWER Q-S294-379 - question: Decks page: OK? | answer: Needs changes | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P358",
+      "from": "board",
+      "at": "2026-12-04 03:16",
+      "text": "BOARD ANSWER Q-S294-378 - question: Cards v2: ink figure, no speed word - OK? | answer: Needs changes | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P359",
+      "from": "board",
+      "at": "2026-12-04 03:18",
+      "text": "BOARD ANSWER Q-S294-380 - question: Cards v3: medallion + glow on the hit - OK? | answer: Needs changes | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P360",
+      "from": "board",
+      "at": "2026-12-04 03:22",
+      "text": "BOARD ANSWER Q-S294-375 - question: Animated cards: which way? | answer: Neither | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P361",
+      "from": "board",
+      "at": "2026-12-04 03:23",
+      "text": "BOARD ANSWER Q-S294-377 - question: Narrator: keep the last result on screen while you pick your next move? | answer: find a way to popup a modal for full history or bigger context at least | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P362",
+      "from": "board",
+      "at": "2026-12-04 05:13",
+      "text": "BOARD ANSWER Q-S294-381 - question: Decks art in each sport's gear - OK? | answer: this look like ai slop , we need to use our own art and assets | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P363",
+      "from": "board",
+      "at": "2026-12-04 12:21",
+      "text": "BOARD ANSWER Q-S294-382 - question: Drive E: nearly full. Delete about 20 GB of old test renders from finished tasks? | answer: Yes, delete them | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P364",
+      "from": "board",
+      "at": "2026-12-04 12:24",
+      "text": "BOARD ANSWER Q-S294-383 - question: Cards v4: our holo small, no glow, red damage / green stamina - OK? | answer: still i dont see our holo , only terrible human drawings is see here | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P365",
+      "from": "board",
+      "at": "2026-12-04 12:30",
+      "text": "BOARD ANSWER Q-S294-385 - question: Card game rules test (match the last card / bust at 31): which do you want? Critics (2 fresh, bar 7): none stays yet - match 4/7 and 4/6, bust 6/7 and 5/6, both 6/5 and 5/4 (depth/balance). Both say bust is the one to build on, played punch by punch: after each punch you go on or stand. | answer: what do you think? | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P366",
+      "from": "board",
+      "at": "2026-12-04 12:30",
+      "text": "BOARD ANSWER Q-S294-384 - question: Overhand: lean in, the glove from out and above behind - OK? | answer: Needs changes | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P367",
+      "from": "board",
+      "at": "2026-12-04 12:33",
+      "text": "BOARD ANSWER Q-S294-386 - question: Decks: DECKS4 fixed the critic's 59 faults by my own full-size check - short strike lines instead of star bursts, the card fan small in each painting's empty corner (no fighter covered, .exe and web), whole men, hits that land, the five blank MMA cards painted; MMA gloves black like real MMA. OK? DECKS4 critic: 33 faults left (was 59), 6/10 - the grapple cards still do not show the move. DECKS5 next. (Superseded by Q-S294-389: answer that one.) | answer: this \"realistic\" look is like ai sloop , can you use stylised art ? | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P368",
+      "from": "board",
+      "at": "2026-12-04 12:33",
+      "text": "BOARD ANSWER Q-S294-389 - question: Deck pictures stuck at 6/10 after 3 rounds; Ludo credits used up. What now? | answer: think of something else i do not like pictures anyway | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P369",
+      "from": "board",
+      "at": "2026-12-04 12:34",
+      "text": "BOARD ANSWER Q-S294-388 - question: Decks: 3 more Ludo credits to finish the pictures? (Superseded by Q-S294-389: answer that one.) | answer: No | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P370",
+      "from": "board",
+      "at": "2026-12-04 15:14",
+      "text": "BOARD ANSWER Q-S294-389 - question: Deck pictures stuck at 6/10 after 3 rounds; Ludo credits used up. What now? | answer: can you make your own with your own art ? | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P371",
+      "from": "board",
+      "at": "2026-12-04 15:15",
+      "text": "BOARD ANSWER Q-S294-388 - question: Decks: 3 more Ludo credits to finish the pictures? (Superseded by Q-S294-389: answer that one.) | answer: make your own | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P372",
+      "from": "board",
+      "at": "2026-12-04 15:30",
+      "text": "BOARD ANSWER Q-S294-382 - question: Drive E: nearly full. Delete about 20 GB of old test renders from finished tasks? | answer: Yes, delete them | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P373",
+      "from": "board",
+      "at": "2026-12-04 15:31",
+      "text": "BOARD ANSWER Q-S294-383 - question: Cards v4: our holo small, no glow, red damage / green stamina - OK? | answer: fix better holo on othe card too | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P374",
+      "from": "board",
+      "at": "2026-12-04 15:33",
+      "text": "BOARD ANSWER Q-S294-385 - question: Card game rules test (match the last card / bust at 31): which do you want? Critics (2 fresh, bar 7): none stays yet - match 4/7 and 4/6, bust 6/7 and 5/6, both 6/5 and 5/4 (depth/balance). Both say bust is the one to build on, played punch by punch: after each punch you go on or stand. | answer: make a short tourname (fable,opus,ziva,john,gemma) and provide feedback after every round improve it and play next round and so on until it it until fun,mechanics,dpeth,clarity, whatver plkayers judge these games about ,target aroung 7.5-8 | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P375",
+      "from": "board",
+      "at": "2026-12-04 15:34",
+      "text": "BOARD ANSWER Q-S294-386 - question: Decks: DECKS4 fixed the critic's 59 faults by my own full-size check - short strike lines instead of star bursts, the card fan small in each painting's empty corner (no fighter covered, .exe and web), whole men, hits that land, the five blank MMA cards painted; MMA gloves black like real MMA. OK? DECKS4 critic: 33 faults left (was 59), 6/10 - the grapple cards still do not show the move. DECKS5 next. (Superseded by Q-S294-389: answer that one.) | answer: make your own with our art | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P376",
+      "from": "board",
+      "at": "2026-12-04 15:34",
+      "text": "BOARD ANSWER Q-S294-387 - question: Hidden lead test (board button HIDDEN LEAD TEST): which feels better to play? | answer: include each version in the tournament and see what everyone say | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P377",
+      "from": "board",
+      "at": "2026-12-04 23:27",
+      "text": "BOARD ANSWER Q-S294-392 - question: Overhand round 2: glove over the top, coming down onto the head - OK? | answer: Needs changes | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P378",
+      "from": "board",
+      "at": "2026-12-05 03:45",
+      "text": "BOARD ANSWER Q-S294-395 - question: Holo on every card: small faces get it, defence shows the covered part in blue - OK? | answer: OK | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P379",
+      "from": "board",
+      "at": "2026-12-05 18:08",
+      "text": "BOARD ANSWER Q-S294-403 - question: Fighters' schools (six, each a starting card, an edge, a gap): when do they come in? | answer: At the fighter scale-up | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P380",
+      "from": "board",
+      "at": "2026-12-05 18:08",
+      "text": "BOARD ANSWER Q-S294-404 - question: How is a fighter's school named on his profile? | answer: Country and flag | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P381",
+      "from": "board",
+      "at": "2026-12-05 18:08",
+      "text": "BOARD ANSWER Q-S294-405 - question: After the 2-hour build, which arts come next? | answer: All fourteen arts | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P382",
+      "from": "board",
+      "at": "2026-12-05 18:16",
+      "text": "BOARD ANSWER Q-S294-406 - question: Belts and grades as real gates (about one a season, a tournament win skips the wait)? | answer: Yes, real belts | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P383",
+      "from": "board",
+      "at": "2026-12-05 18:17",
+      "text": "BOARD ANSWER Q-S294-402 - question: Beat screen: critic gave today's 5 of 10. Rebuild it like his drawing (one verdict card)? | answer: i see fighters shadow form their feet they are still look like they float | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P384",
+      "from": "board",
+      "at": "2026-12-05 18:42",
+      "text": "BOARD ANSWER Q-S294-401 - question: The man who gets hit, new beside today (12 s film): right size to re-render every punch? | answer: check marked area | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P385",
+      "from": "board",
+      "at": "2026-12-05 18:42",
+      "text": "BOARD ANSWER Q-S294-399 - question: Card synergies: build the first set (The Opening, Make Him Pay, The Jab Clock), tested first, then yours to play? | answer: Yes, build the first set | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P386",
+      "from": "board",
+      "at": "2026-12-05 18:46",
+      "text": "BOARD ANSWER Q-S294-394 - question: Boots stay on the floor when a punch lands (before / after films on the review page) - OK? | answer: check marked | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P387",
+      "from": "board",
+      "at": "2026-12-05 18:46",
+      "text": "BOARD ANSWER Q-S294-393 - question: Overhand round 3, poses only: the elbow out and over - right shape? | answer: Still wrong | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P388",
+      "from": "board",
+      "at": "2026-12-05 18:47",
+      "text": "BOARD ANSWER Q-S294-400 - question: New guard loops (12 s film, today beside new): alive enough to re-render every punch onto them, about a day? | answer: More movement first | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P389",
+      "from": "board",
+      "at": "2026-12-06 00:08",
+      "text": "BOARD ANSWER Q-S294-397 - question: New walk beside the old one (13 s film, side camera). Is the new one better? | answer: Yes, keep it | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P390",
+      "from": "board",
+      "at": "2026-12-06 00:09",
+      "text": "BOARD ANSWER Q-S294-407 - question: Hands now move while they wait (20 s film: old first, new last). Enough to re-render every punch? | answer: Still robots | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P391",
+      "from": "board",
+      "at": "2026-12-06 00:09",
+      "text": "BOARD ANSWER Q-S294-408 - question: Second synergy set: probe Picked Apart, Dead Arm, Cut Off the Ring and stances first? | answer: Yes, those four | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P392",
+      "from": "board",
+      "at": "2026-12-06 01:48",
+      "text": "BOARD ANSWER Q-S294-409 - question: Click-the-men fight screen drawn. Card hand hidden behind an icon, or always open? | answer: Hidden, icon opens | note: we need the strip | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
     }
   ]
 }

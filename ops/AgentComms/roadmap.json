@@ -5628,7 +5628,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-06 01:40 board_sync",
+  "updated": "2026-12-06 02:26 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5932,6 +5932,36 @@
     "who": "Opus 5.5 console worker (PC, tab c1, wt/walk2b)",
     "started": "2026-12-06T01:26",
     "run": "LIVEGUARD3"
+   },
+   {
+    "title": "Why every upgrade ends fights early: the bot's stamina reserve, the bar re-set, Engine re-sized",
+    "who": "Arena agent (cloud, chat 01a2488d-3786-7de1-b6d2-c0eeef254c76)",
+    "started": "2026-12-06T01:42",
+    "run": "PROGRESS6"
+   },
+   {
+    "title": "Kickboxing hand: Head / Body / Kicks / Moves filter buttons (his comment)",
+    "who": "Arena agent (cloud, chat 01a248a9-578d-7426-8a2b-a7c67f2c46fb)",
+    "started": "2026-12-06T02:03",
+    "run": "KICKFILTER1"
+   },
+   {
+    "title": "Real punch distances, action times and steps for the click-the-ring rules",
+    "who": "John (chat, seat queue SQ380)",
+    "started": "2026-12-06T02:03",
+    "run": "RINGNUM1"
+   },
+   {
+    "title": "Ground: side control cleaned first, then one hard sweep, timed (re-size the 70 h)",
+    "who": "Opus 5.5 console worker (PC, tab c2, wt/kickfight3)",
+    "started": "2026-12-06T02:05",
+    "run": "GROUNDFIX2"
+   },
+   {
+    "title": "Overhand round 4: every pose matched to a real film frame (your 'Still wrong'); poses only",
+    "who": "Opus 5.5 console worker (PC, tab c3, wt/overhand4)",
+    "started": "2026-12-06T02:06",
+    "run": "OVERHAND4"
    }
   ],
   "next": [
@@ -7004,28 +7034,24 @@
     {
      "text": "Ring move film: does not hold",
      "who": "claude"
+    },
+    {
+     "text": "Click screen drawn: A, B, C",
+     "who": "claude"
+    },
+    {
+     "text": "Kick balance probe: F set",
+     "who": "claude"
+    },
+    {
+     "text": "? strip: research + module",
+     "who": "claude"
     }
    ],
    "now": [
     {
      "text": "Defence 6: habits you can read",
      "who": "agent"
-    },
-    {
-     "text": "Kick deck balance",
-     "who": "agent"
-    },
-    {
-     "text": "? strip: research (John, Kalli)",
-     "who": "agent"
-    },
-    {
-     "text": "Mechanics list: whole game",
-     "who": "agent"
-    },
-    {
-     "text": "Ground: one move fixed + timed",
-     "who": "claude"
     },
     {
      "text": "Waiting hands: audit (LG3)",
@@ -7058,10 +7084,6 @@
      "who": "claude"
     },
     {
-     "text": "Road critics after plan r2",
-     "who": "claude"
-    },
-    {
      "text": "Your play: the .exe NEW FIGHT",
      "who": "operator"
     },
@@ -7082,79 +7104,23 @@
      "who": "claude"
     },
     {
-     "text": "Walking that looks right, first",
-     "who": "claude"
-    },
-    {
-     "text": "Card rules tournament, 5 players",
-     "who": "claude"
-    },
-    {
      "text": "Deck pictures from our own art",
      "who": "claude"
-    },
-    {
-     "text": "WALK2 phase 2: 4 steps redone",
-     "who": "claude"
-    },
-    {
-     "text": "Walk 5: fix the stop first",
-     "who": "claude"
-    },
-    {
-     "text": "The mix: his play, then critics",
-     "who": "claude"
-    },
-    {
-     "text": "LOCK1A: clinch, tired bot, crits",
-     "who": "claude"
-    },
-    {
-     "text": "Your eye: overhand 3 poses",
-     "who": "operator"
     },
     {
      "text": "Your eye: boots films, card holo",
      "who": "operator"
     },
     {
-     "text": "Upgrades 5: straights, heavy cap",
-     "who": "agent"
-    },
-    {
-     "text": "Defence 6: fighters with habits",
-     "who": "agent"
-    },
-    {
-     "text": "Critic on the beat screen",
-     "who": "claude"
-    },
-    {
-     "text": "Shadows under the boots (web)",
-     "who": "claude"
-    },
-    {
-     "text": "Beat screen: round count, chips",
-     "who": "claude"
-    },
-    {
-     "text": "Card synergies, first set",
-     "who": "claude"
-    },
-    {
-     "text": "Overhand poses round 4",
-     "who": "claude"
-    },
-    {
-     "text": "Kick cards: filter buttons",
-     "who": "claude"
-    },
-    {
      "text": "Stances in synergy set 2 probe",
      "who": "claude"
     },
     {
-     "text": "Click-the-ring: screen mock-up",
+     "text": "Synergy set 2 + stances (Arena)",
+     "who": "claude"
+    },
+    {
+     "text": "Click flow on the web page",
      "who": "claude"
     }
    ],

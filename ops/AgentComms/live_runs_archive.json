@@ -27382,6 +27382,18 @@
    "brief": "ops/research/TASK_READSTRIP1D.md",
    "note": "collected d2715f842 (S602): fixed, 45-check test",
    "landed": "2026-12-06T01:26"
+  },
+  {
+   "id": "KICKFILTER1",
+   "status": "landed",
+   "seat": "arena",
+   "agent": "Arena agent (cloud, chat 01a248a9-578d-7426-8a2b-a7c67f2c46fb)",
+   "started": "2026-12-06T02:03",
+   "eta": "1-2 h",
+   "title": "Kickboxing hand: Head / Body / Kicks / Moves filter buttons (his comment)",
+   "brief": "ops/research/TASK_KICKFILTER1.md",
+   "landed": "2026-12-06T02:44",
+   "note": "merged 319cf7640 (PR 484): page v0.602.1; tests 14/55/12 pass on main; filters checked on the page (Head+Kicks)"
   }
  ],
  "KNOWBUILD1": {

@@ -4414,6 +4414,42 @@
       "at": "2026-12-05T16:55:43Z",
       "seen_by_claude": true,
       "id": "C575"
+    },
+    {
+      "path": "_sent/2026-12-06_0149_click_flow_c_his_turn_as_the_strip_q_409/clickflow_C_his_strip.png",
+      "text": "this not proper outlining and highlighting",
+      "at": "2026-12-05T23:56:05Z",
+      "seen_by_claude": false,
+      "id": "C576"
+    },
+    {
+      "path": "_sent/2026-12-06_0130_click_flow_b_hand_open/clickflow_B_hand_open.png",
+      "text": "Looks fine",
+      "at": "2026-12-05T23:56:25Z",
+      "seen_by_claude": false,
+      "id": "C577"
+    },
+    {
+      "path": "_sent/2026-12-06_0010_two_men_moving_on_the_ring_in_3d_circlin/ringmove1_press_side.mp4",
+      "text": "movement is so robotic and hopping while moving flow needs to feel natural",
+      "at": "2026-12-05T23:56:58Z",
+      "seen_by_claude": false,
+      "at_s": 29.7,
+      "id": "C578"
+    },
+    {
+      "path": "_sent/2026-12-05_2231_ground_from_above_double_leg_with_the_ca/card_989_990_695_736.mp4",
+      "text": "Looks fine",
+      "at": "2026-12-05T23:57:33Z",
+      "seen_by_claude": false,
+      "id": "C579"
+    },
+    {
+      "path": "_sent/2026-12-05_1837_double_leg_single_leg_and_sprawl_from_gr/sheet.jpg",
+      "text": "Looks fine",
+      "at": "2026-12-05T23:57:56Z",
+      "seen_by_claude": false,
+      "id": "C580"
     }
   ]
 }
