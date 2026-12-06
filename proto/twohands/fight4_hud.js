@@ -5,9 +5,21 @@ import { CARDS } from './core/fight4_rules.mjs';
 import { faceRow, injectCardFace, shortLine } from './cardface.js';
 import { verdict } from './f4_hudc6.js';   /* HUDC6: the verdict line names the man */
 import { holoFig } from './f4_holo.js';   /* HOLOFIX1: our holo picture */
+import { VW } from './f4_verdict.js';   /* RESOLVE4B: the one words table - the round count's caption comes from it (the .exe twin) */
 /* CARDFACE2 (S597, his marks 2026-12-03-10): every picture card shows the small holo body in place of its kind line (a punch: where
    it hits, its power as the colour; a defence: what it covers) and the game fonts (.cf on the page: Bebas Neue names and numbers). */
-if (typeof document !== 'undefined' && document.body) { injectCardFace(); document.body.classList.add('cf'); }
+if (typeof document !== 'undefined' && document.body) { injectCardFace(); document.body.classList.add('cf');
+  /* RESOLVE4B: the round count's caption and HIS ANSWERS row (the two read-outs the RESOLVE3 critic's list left unbuilt). One
+     small style block, owned here, so the .exe twin (scripts/ui/fight4/Fight4HudCount.gd) and this row have the same look. */
+  const st = document.createElement('style'); st.textContent = `
+.hex .jc{display:block;font-style:normal;font-size:13px;letter-spacing:2px;color:#c8cdd8;line-height:16px;margin-top:2px}
+#habits .hbs{display:flex;gap:12px;justify-content:flex-end;align-items:flex-end;margin-top:4px}
+#habits .hbi{display:flex;align-items:center;gap:5px;border:2px solid #55607a;border-radius:4px;padding:0 6px 0 0;background:#0b1020cc}
+#habits .hbi.most{border-color:var(--gold);border-width:3px}
+#habits .hbi img{width:30px;height:40px;object-fit:cover;display:block;border-right:2px solid #55607a}
+#habits .hbi b{font:italic 700 24px Bahnschrift;color:#e6ebf5}
+#habits .hbi .hw{font:700 16px Bahnschrift;color:#e6ebf5;padding:8px 4px}`;
+  document.head.appendChild(st); }
 /* what is left of a kind line once the figure says the speed and the target (a punch's COUNTER - YOU LEAD, FIRE BACK, PRESS) */
 const kindRest = (k) => String(k || '').replace(/<span class="spd"[\s\S]*?<\/span>/, '').replace(/&middot;\s*<b>(HEAD|BODY)<\/b>/, '').replace(/^(\s|&middot;)+|(\s|&middot;)+$/g, '');
 
@@ -51,9 +63,24 @@ export function holo(k, col, head, hmax, body, bmax, hurtH, hurtB, cH = 0, cB = 
   return holoFig({ sex, h: 160, lit: { head: hurtH ? 'red' : '', body: hurtB ? 'red' : '' }, flash: cH ? 'head' : cB ? 'body' : '' })
     + `<div class="n" style="top:14px;font-size:24px">${head}<small>/${hmax}</small></div><div class="n" style="top:80px;font-size:25px">${body}<small>/${bmax}</small></div>`; }
 
-/* HIS PICKS SO FAR (mock right): his defences as short bars with %, from G.hab[HE].ans; extra = the lines under them */
+/* THE JUDGES BESIDE R1 (RESOLVE4B, critic item 2 - "the live round count in the score boxes"): the two boxes hold the judge's OWN
+   count for the round (V.rd: the rules' roundDealt, on every log line) and become the judges' card (V.score) at the bell; the
+   caption inside the hex says which number you are reading, from the one words table (VW). The .exe twin: Fight4HudCount.boxes.
+   V: the page's V (bell 1 at the bell / the end line). TUNE, x: the round's own numbers. You are ME. */
+export function judgeBoxes(V, TUNE, x) {
+  const bell = !!V.bell, rd = V.rd || [0, 0], sc = V.score || [0, 0], n = (k) => (bell ? sc[k] : rd[k]);
+  const tip = `The judges' cards (10 to the winner of a round). ${bell ? 'The card' : 'This round'}, ${TUNE.judge > 1 ? 'points' : 'clean punches'}: you ${rd[0]}, him ${rd[1]}.`;
+  return `<div class="jd" style="left:770px" data-tip="${tip}">${n(0)}</div>`
+    + `<div class="hex" data-tip="Round ${V.r} of ${TUNE.rounds}, exchange ${x} of ${TUNE.exch}."><b>R${V.r}</b><i>EXCH ${x} / ${TUNE.exch}</i><em class="jc">${bell ? VW.the_card : VW.round_so_far}</em></div>`
+    + `<div class="jd" style="left:1090px" data-tip="${tip}">${n(1)}</div>`;
+}
+/* HIS PICKS SO FAR (mock right): RESOLVE4B (critic item 7) - his answers as COUNTS with the answer's own card painting, the one he
+   uses most ringed in gold, and the share only on the hover (never on the row). The .exe twin: Fight4HudCount.answers. */
+const PICK_ART = { 'block:head': 'blockhigh', 'block:body': 'blocklow', slip: 'slip', roll: 'roll', back: 'back', clinch: 'clinch', none: 'takeit' };
 export function picksPanel(name, hab, names, extra) { const tot = Object.values(hab).reduce((a, b) => a + b, 0), keys = Object.keys(names).filter((k) => hab[k]).sort((a, b) => hab[b] - hab[a]);
-  const rows = keys.slice(0, 4).map((k) => { const p = Math.round((100 * hab[k]) / tot); return `<span class="hb">${names[k].toUpperCase()} <b>${p}%</b></span>`; }).join(' &middot; ');   /* HUDC1: one line at the right edge, look C */
+  const one = (k, i) => { const id = PICK_ART[k], p = tot ? Math.round((100 * hab[k]) / tot) : 0, share = `${names[k]}: ${hab[k]} of ${tot} seen${tot ? ` (${p}%)` : ''}`;
+    return `<span class="hbi${i ? '' : ' most'}" data-tip="${share}">${id && artOf(id) ? `<img src="${artOf(id)}" alt="${names[k]}" draggable="false">` : `<span class="hw">${names[k].toUpperCase()}</span>`}<b>${hab[k]}</b></span>`; };
+  const rows = keys.slice(0, 4).map(one).join('');
   return `<div class="ph">${name.toUpperCase()}'S PICKS <small>${tot ? `${tot} seen` : ''}</small></div>${rows ? `<span class="hbs">${rows}</span>` : '<span class="hn">nothing seen yet</span>'}<div class="hx">${extra || ''}</div>`; }
 
 /* COOLING DOWN (only with the cooldown switch on): the cards that sit out, with "back in N" */

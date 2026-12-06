@@ -233,7 +233,7 @@ func _reset_show() -> void:
 
 
 func live() -> void:
-	V = {"d": C.dist(G), "lead": G.lead, "r": G.round, "x": G.ex + 1, "score": G.score.duplicate(), "rd": G.roundDealt.duplicate(), "kds": G.kds.duplicate()}
+	V = {"d": C.dist(G), "lead": G.lead, "r": G.round, "x": G.ex + 1, "score": G.score.duplicate(), "rd": G.roundDealt.duplicate(), "kds": G.kds.duplicate(), "bell": 1 if G.over else 0}   # RESOLVE4B: bell 1 = the boxes show the judges' card, else the round's count
 	S = []
 	for f in G.f:
 		S.append([f.head, f.body, f.st, f.gm, f.legs] if f.get("legsMax", 0) else [f.head, f.body, f.st, f.gm])   # KICKFIGHT2: the LEGS badge reads s[4], as the log snapshots do
@@ -422,7 +422,7 @@ func _play_new(id: int) -> void:
 		if e.has("s"):
 			S = e.s
 			var ld = e.v.lead if (e.has("lead") or Beats.has(e, "round") or Beats.has(e, "end")) else V.lead
-			V = {"d": e.d, "lead": ld, "r": e.r, "x": e.x, "score": e.v.score, "rd": e.v.rd, "kds": e.v.kds}
+			V = {"d": e.d, "lead": ld, "r": e.r, "x": e.x, "score": e.v.score, "rd": e.v.rd, "kds": e.v.kds, "bell": 1 if (Beats.has(e, "round") or Beats.has(e, "end")) else 0}   # RESOLVE4B: the bell and the end line carry the judges' card
 		if e.has("lead") and e.get("was", null) != null and e.lead != e.was:
 			hud.refresh(self)
 			show.lead_fx(e)

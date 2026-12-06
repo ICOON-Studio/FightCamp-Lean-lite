@@ -61,17 +61,6 @@
    "eta": "3-4 hours",
    "note": "queues A, B done; C: 43 of 56 jobs left after the crash, running (wt_tmp/defence6/chain3.sh)"
   },
-  "RESOLVE4B": {
-   "id": "RESOLVE4B",
-   "status": "running",
-   "seat": "ziva",
-   "agent": "Ziva (Godot editor hidden, wt/ZIVA_LEAN, branch ziva/resolve4b, chat 'Resolve4B Task Execution and Commit' at 127.0.0.1:7012)",
-   "started": "2026-12-05T23:13",
-   "eta": "2-5 h",
-   "title": "The four items the verdict screen left unbuilt: live round count, damage chips in the .exe, his answers as counts, History",
-   "brief": "ops/research/TASK_RESOLVE4B.md",
-   "note": "S602 03:10 crash killed the editor; restarted 04:0x, Ziva told to resume from its uncommitted files"
-  },
   "PROGRESS6": {
    "id": "PROGRESS6",
    "status": "running",

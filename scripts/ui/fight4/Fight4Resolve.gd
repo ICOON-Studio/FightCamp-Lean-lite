@@ -3,8 +3,9 @@ extends Control
 ## .exe twin of proto/twohands/f4_resolve.js (the same places, timings and words). The owner (4 Dec): "i want the text/narration to
 ## appear as it happens , how about you you play each beat and each to card are resolved like hearthstone does with animating the
 ## cards". Owner S562: "i told you do not put text or anything near the fighters". RESOLVE2, from the RESOLVE1 critic (5/10):
-##   - the meeting lives in a DUEL LANE below the boots (y 852-1078), never on the men; the damage number flies from the stamp
-##     along the lane, up the ring's edge, to the hit man's plate (MEET_BOXES: tests/fight4_resolve_why_test.gd)
+##   - the meeting lives in a DUEL LANE below the boots (y 852-1078), never on the men; the damage number lands on the hit man's
+##     HEAD or BODY ring as a chip and holds 1.2 s (RESOLVE4B; it used to fly the whole way, through the exchange box at the bottom
+##     right - MEET_BOXES: tests/fight4_resolve_why_test.gd)
 ##   - every beat gets its meeting: punches, trades (both punch cards), feints, steps, knockdowns; the last pair goes first
 ##   - the THROWER's card is bigger, in his colour, tagged THROWS and lunges in; the ANSWER is tagged ANSWER, turns over and is
 ##     struck: cracked and dimmed when it fails, a shield when it holds (Fight4ResolveKit); no stamina numbers on the meeting
@@ -26,7 +27,7 @@ const RW := preload("res://scripts/ui/fight4/Fight4ResolveWhy.gd")   # the beat 
 const Tiles := preload("res://scripts/ui/fight4/Fight4Tiles.gd")   # the strip ends before the lane while the beats play
 
 const BEAT_S := 1.75   # RESOLVE3 (critic item 1): 1.4 + 25% (the cap); the pair + stamp hold 1.05 s at 1x and stay until the next beat
-const T := {"lift": 0.16, "ans": 0.12, "arrive": 0.28, "flip": 0.34, "hit": 0.38, "stamp": 0.4, "fly0": 0.42, "fly1": 0.7}
+const T := {"lift": 0.16, "ans": 0.12, "arrive": 0.28, "flip": 0.34, "hit": 0.38, "stamp": 0.4}
 const TONE_C := {"land": Palette.F4_FF7A45, "crit": Palette.F4_BOOTH_GOLD, "trade": Palette.F4_FFB020, "stop": Palette.F4_9FB4D6, "dodge": Palette.F4_BOOTH_CYAN,
 	"miss": Palette.F4_9AA6BD, "feint": Palette.F4_B98CFF, "kd": Palette.F4_FF4D5A}
 const SIDE_C := [Palette.F4_3D8BFF, Palette.F4_FF3B4A]
@@ -38,10 +39,9 @@ const VC := preload("res://scripts/ui/fight4/Fight4VerdictCard.gd")  # RESOLVE4:
 const X_L := 772.0
 const X_R := 982.0
 const STAMP_C := Vector2(960, 930)
-const FLY_Y := 958.0
-const EDGE_X := [118.0, 1802.0]
-## every box a meeting draws in: the two card places, the stamp, the number's path (lane leg, the two ring-edge legs)
-const MEET_BOXES := [Rect2(802, Y, 140, 190), Rect2(978, Y, 140, 190), Rect2(810, 897, 300, 66), Rect2(78, 918, 1832, 80), Rect2(48, 40, 150, 958), Rect2(1722, 40, 150, 958)]
+## every box a meeting draws in: the two card places, the stamp, and (RESOLVE4B) the damage chip on each man's head or body ring
+## on his own plate - the chip is inside the plate's slab, under GROUND1's floor line and far above the men
+const MEET_BOXES := [Rect2(802, Y, 140, 190), Rect2(978, Y, 140, 190), Rect2(810, 897, 300, 66), Rect2(46, 15, 140, 78), Rect2(1734, 15, 140, 78)]
 const TICK := Rect2(1346, 300, 560, 290)     # the booth's home (Fight4Booth X_HOME / TOP)
 const SPD_R := Rect2(1124, 136, 124, 34)   # RESOLVE3 (critic item 8): beside the lead ribbon, never over his picks
 
@@ -378,7 +378,7 @@ func _play(b: Dictionary, N: Dictionary) -> void:
 	var gs: int = V.good_side(b)   # RESOLVE4 (critic items 3, 4, 11): one word per outcome, in the colour of whose good news it is
 	st_last = RK.stamp(layer, V.stamp_word(b), SIDE_C[gs] if gs >= 0 else TONE_C.miss, STAMP_C)
 	if str(b.num) != "":
-		_fly("-" + str(b.num), int(b.d), str(b.zone), N, ms * (T.fly1 - T.fly0), ms * (T.fly0 - T.stamp))
+		_dmg("-" + str(b.num), int(b.d), str(b.zone), N)
 	await _sleep(ms * (1.0 - T.stamp))   # the pair and the stamp hold; the next beat clears them
 	_done(my)
 
@@ -393,27 +393,13 @@ func _sleep(s: float) -> void:
 	await get_tree().create_timer(maxf(0.001, s)).timeout
 
 
-## the number: out of the stamp, along the lane to the ring's edge on the hit man's side, up the edge to his plate - never on the men
-func _fly(text: String, k: int, zone: String, N: Dictionary, dur: float, delay: float) -> void:
-	var l := RK.label(top, text, 64, Palette.F4_FF4D5A, Rect2(Vector2(930, FLY_Y - 32), Vector2(110, 80)), HORIZONTAL_ALIGNMENT_LEFT)
-	l.add_theme_constant_override("outline_size", 8)
-	l.add_theme_color_override("font_outline_color", Palette.F4_FXLOOKS_INK)
-	l.scale = Vector2(0.4, 0.4)
-	var ex: float = EDGE_X[0 if W.me(N, k) else 1]
+## RESOLVE4B (critic item 5, and the "-3 over a card" defect on RESOLVE4's stills): the damage number lands ON the hit man's HEAD
+## or BODY ring as a red chip and holds 1.2 s (Fight4ResolveKit.chip, the page's size and colour). The long flight along the lane
+## and up the ring's edge is gone: it crossed the exchange box at the bottom right and the lane's own cards.
+func _dmg(text: String, k: int, zone: String, N: Dictionary) -> void:
 	var to: Vector2 = _part_at(k, zone)
-	var tw := create_tween()
-	tw.tween_interval(maxf(0.0, delay))
-	tw.tween_property(l, "scale", Vector2(1.2, 1.2), dur * 0.15)
-	tw.tween_property(l, "position", Vector2(ex - 40, FLY_Y - 32), dur * 0.35)
-	tw.parallel().tween_property(l, "scale", Vector2.ONE, dur * 0.35)
-	tw.tween_property(l, "position", to - Vector2(30, 30), dur * 0.5)
-	tw.parallel().tween_property(l, "scale", Vector2(0.6, 0.6), dur * 0.5)
-	tw.tween_callback(l.queue_free)
-	tw.tween_callback(_mark_at.bind(to))   # RESOLVE3 item 5: it lands and lights the spot
-
-
-func _mark_at(to: Vector2) -> void:
-	RK.mark(top, to, Palette.F4_FF4D5A, "")
+	RK.chip(top, to, text, 1.0 if W.me(N, k) else -1.0)
+	RK.mark(top, to, Palette.F4_FF4D5A, "")   # the ring that lights the spot under it (RESOLVE3 item 5)
 
 
 ## where a man's holo part sits, in stage pixels

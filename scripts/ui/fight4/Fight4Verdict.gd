@@ -7,7 +7,7 @@ extends RefCounted
 const RW := preload("res://scripts/ui/fight4/Fight4ResolveWhy.gd")
 const W := preload("res://scripts/rules/fight4/F4NarrateWords.gd")
 
-const VW := { "through_you": "YOUR %s GOT THROUGH", "through_him": "%s'S %s GOT THROUGH", "even": "EVEN", "blocked": "NOTHING LANDED", "none": "NO PUNCHES", "why_blocked": "Every punch missed or was stopped.", "why_none": "Nobody threw a punch.", "why_even": "Both men did %s damage.", "lead_you": "YOUR LEAD", "lead_you_sub": "PICK PUNCHES", "lead_him": "%s LEADS", "lead_him_sub": "READY", "next_round": "NEXT ROUND", "the_result": "THE RESULT", "go_sub": "CONTINUE", "you": "YOU", "damage": "DAMAGE", "round_so_far": "ROUND SO FAR", "out": { "land": "LANDED", "crit": "CRIT", "trade": "TRADED", "stop": "BLOCKED", "dodge": "SLIPPED", "miss": "MISSED", "feint": "FEINT USED", "kd": "DOWN", "none": "NOT THROWN", "nobite": "DID NOT BITE", "step": "MOVED" } }
+const VW := { "through_you": "YOUR %s GOT THROUGH", "through_him": "%s'S %s GOT THROUGH", "even": "EVEN", "blocked": "NOTHING LANDED", "none": "NO PUNCHES", "why_blocked": "Every punch missed or was stopped.", "why_none": "Nobody threw a punch.", "why_even": "Both men did %s damage.", "lead_you": "YOUR LEAD", "lead_you_sub": "PICK PUNCHES", "lead_him": "%s LEADS", "lead_him_sub": "READY", "next_round": "NEXT ROUND", "the_result": "THE RESULT", "go_sub": "CONTINUE", "you": "YOU", "damage": "DAMAGE", "round_so_far": "ROUND SO FAR", "the_card": "THE CARD", "out": { "land": "LANDED", "crit": "CRIT", "trade": "TRADED", "stop": "BLOCKED", "dodge": "SLIPPED", "miss": "MISSED", "feint": "FEINT USED", "kd": "DOWN", "none": "NOT THROWN", "nobite": "DID NOT BITE", "step": "MOVED" } }
 
 
 static func _fmt(s: String, a: Array) -> String:

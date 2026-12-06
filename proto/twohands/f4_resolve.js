@@ -48,6 +48,7 @@ const CSS = `
 .rc.held .f{border-color:#f3f6fb}.rc.held .f::after{content:'';position:absolute;inset:6px;border:4px solid var(--tc)}.rc.spent .f img{filter:grayscale(.7) brightness(.5)}
 .rst{position:absolute;left:0;top:0;z-index:5;white-space:nowrap;font:italic 900 42px/1 Bahnschrift,"Segoe UI",sans-serif;letter-spacing:3px;padding:6px 18px 4px;color:var(--tc);border:5px solid var(--tc);background:#05070cf2}
 .rnum{position:absolute;left:0;top:0;white-space:nowrap;font:italic 900 64px/1 Bahnschrift,"Segoe UI",sans-serif;color:#ff4d5a;-webkit-text-stroke:4px #0a0d17;paint-order:stroke fill}
+.rnum.hold{animation:rsChip 1.38s ease-out forwards}@keyframes rsChip{0%,86%{opacity:1}100%{opacity:0}}   /* RESOLVE4B: the chip holds 1.2 s where it landed, then goes */
 .rsl{position:absolute;left:0;top:0;width:0;height:0}.rsl i{position:absolute;left:0;top:-3px;width:70px;height:6px;background:#fff;transform-origin:0 50%}.rsl i:nth-child(odd){background:var(--tc)}
 .rhit{position:absolute;left:0;top:0;width:60px;height:60px;border:6px solid var(--tc);border-radius:50%;box-sizing:border-box;z-index:9}.rhit.kd{border-radius:0;width:auto;height:auto;border-width:4px;background:#05070cf2;padding:2px 10px}.rhit.kd b{font:italic 900 30px/1 Bahnschrift,"Segoe UI",sans-serif;color:var(--tc);letter-spacing:2px}
 #stage.rs-on.playing .fx-t-ghost{visibility:hidden}   /* RESOLVE3 (critic item 6): a feint is said once - the lane's FEINT stamp and the line, not the big words too */
@@ -93,10 +94,13 @@ export function resolver(root, o) {
     tk.innerHTML = `<div class="bc">BEAT ${nb} OF ${n}${Array.from({ length: n }, (_, i) => `<i class="${i < nb ? 'on' : ''}"></i>`).join('')}</div><div class="tl" style="--c:${SIDE_C[b.kind === 'kd' ? b.d : b.k]}">${b.num ? `${esc(words)} FOR<big>${b.num}</big><small>${esc(b.rest)}</small>` : esc(words)}</div>`; }
   /* where a man's holo part sits on his plate (stage pixels) */
   const partAt = (k, zone) => { const h = box(k === o.me ? '#pme .holo' : '#phim .holo'); if (!h) return { x: k === o.me ? 80 : 1840, y: 80 }; return { x: h.x + h.w / 2, y: h.y + h.h * (zone === 'body' ? 0.55 : zone === 'legs' ? 0.85 : 0.22) }; };
-  /* the number: out of the stamp, along the lane to the ring's edge on the hit man's side, up the edge to his plate - never over the men */
+  /* the number: out of the stamp, along the lane to the ring's edge on the hit man's side, up the edge to his plate - never over the men.
+     RESOLVE4B (critic item 5): it LANDS on the head or body ring as a chip and stays 1.2 s (it used to go at once, and a still caught
+     it mid-air over the exchange box); the .exe twin (Fight4Resolve._dmg) lands it the same way. */
   async function fly(text, k, zone, ms, delay) { const n = document.createElement('div'); n.className = 'rnum'; n.textContent = text; lay.appendChild(n);
     const ex = LANE.edgeX[k === o.me ? 0 : 1], to = partAt(k, zone), y = LANE.flyY; at(n, 930, y - 32, 0.4);
-    await anim(n, [tf(930, y - 32, 0.4), { ...tf(930, y - 40, 1.2), offset: 0.15 }, { ...tf(ex - 40, y - 32, 1), offset: 0.5 }, tf(to.x - 30, to.y - 30, 0.6)], ms, delay); n.remove(); mark(to, '#ff4d5a', ''); }
+    await anim(n, [tf(930, y - 32, 0.4), { ...tf(930, y - 40, 1.2), offset: 0.15 }, { ...tf(ex - 40, y - 32, 1), offset: 0.5 }, tf(to.x - 30, to.y - 30, 0.6)], ms, delay);
+    n.classList.add('hold'); mark(to, '#ff4d5a', ''); setTimeout(() => n.remove(), 1200); }   /* the chip holds 1.2 s, where it landed */
   /* RESOLVE3 (critic items 5 and 10): where it lands on his body figure, a hard ring lights the spot (no glow), and a knockdown
      puts DOWN on the fallen man's figure - on the plate, never on the men in the ring */
   function mark(to, c, word) { const m = document.createElement('div'); m.className = 'rhit' + (word ? ' kd' : ''); m.style.setProperty('--tc', c); m.innerHTML = word ? `<b>${word}</b>` : ''; lay.appendChild(m);

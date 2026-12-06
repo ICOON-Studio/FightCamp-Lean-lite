@@ -19,6 +19,7 @@ const Holo := preload("res://scripts/ui/fight4/Fight4Holo.gd")
 const Gauge := preload("res://scripts/ui/fight4/Fight4Gauge.gd")
 const Tiles := preload("res://scripts/ui/fight4/Fight4Tiles.gd")
 const Call := preload("res://scripts/ui/fight4/Fight4Call.gd")
+const Cnt := preload("res://scripts/ui/fight4/Fight4HudCount.gd")   # RESOLVE4B: the round count in the boxes + his answers as counts
 
 const STYLE_N := {"out": "Out-fighter", "press": "Pressure fighter", "counter": "Counter-puncher"}
 const PW := 560.0                 # a plate's width (Kit.PLATE_L)
@@ -50,6 +51,14 @@ var _hb: Array = [[-1, -1], [-1, -1]]   # HUDC2: head, body last shown per side,
 var _tk: Array = [[0, 0], [0, 0]]
 var so_far_lbl: Label              # HUDC4: Fight4Bottom's "so far" line while an exchange plays (kept current here)
 var phase := ""                    # HUDC5: the screen's state (Fight4Bottom.redraw) - the corner's ribbon
+## RESOLVE4B (critic item 2): the judges' live round count - the two boxes beside R1 and the words under the hex. boxes 0 / 1
+## are you / him: round_num is the number shown, round_state says which number it is ("rd" the count, "score" the card).
+var round_num: Array = [null, null]
+var round_state: Array = ["rd", "rd"]
+var round_cap: Label = null
+var count_flash: Control           # the "+n" a moved count leaves (its labels free themselves)
+var box_tw: Array = [null, null]   # the running pop of each box's number (the test reads it)
+var _box_shown: Array = [-1, -1]   # the number each box showed last (what moved is what pops)
 
 
 func build() -> void:
@@ -75,6 +84,8 @@ func build() -> void:
 	slam = _layer()
 	rep = _layer()
 	rep.name = "Replay"
+	count_flash = _layer()   # RESOLVE4B: its own layer: a "+n" is not wiped by the next line's rebuild of the bug
+	count_flash.name = "CountFlash"
 
 
 func _layer() -> Control:
@@ -114,12 +125,9 @@ func refresh(scr) -> void:
 func _bug(G: Dictionary, V: Dictionary) -> void:
 	_clear(bug)
 	var T: Dictionary = G.T
-	var sc: Array = V.score
-	for k in [0, 1]:
-		var bx := Kit.box(bug, Rect2(772.0 if k == 0 else 1088.0, 42, 60, 60), Palette.F4_RGBA_2_3_5_94, Kit.CLEAR, 2)
-		bx.mouse_filter = Control.MOUSE_FILTER_PASS
-		Kit.put(bx, D.num(sc[k]), 40, Kit.TXT, Rect2(0, 0, 60, 60), HORIZONTAL_ALIGNMENT_CENTER, "slant")
-		Kit.help(bx, "# The judges - %s\nA ROUND|10 to its winner\nTHIS ROUND SO FAR|\n  you|%s\n  %s|%s" % ["you" if k == 0 else str(G.f[1].n), D.num(V.rd[0]), G.f[1].n, D.num(V.rd[1])], "down")
+	# RESOLVE4B (critic item 2): the boxes hold the judge's OWN count for the round (v.rd: the rules' roundDealt, on every log
+	# line) and become the judges' card (v.score) at the bell; the caption under the hex says which one you are reading
+	Cnt.boxes(self, bug, G, V)
 	var hex := Polygon2D.new()
 	hex.polygon = PackedVector2Array([Vector2(840, 72), Vector2(870, 14), Vector2(1050, 14), Vector2(1080, 72), Vector2(1050, 130), Vector2(870, 130)])
 	hex.color = Palette.F4_RGBA_2_3_5_94
@@ -129,9 +137,11 @@ func _bug(G: Dictionary, V: Dictionary) -> void:
 	mid.size = Vector2(200, 116)
 	mid.mouse_filter = Control.MOUSE_FILTER_PASS
 	bug.add_child(mid)
-	Kit.help(mid, "# Round %s of %s\nEXCHANGE|%s of %s" % [D.num(V.r), D.num(T.rounds), D.num(mini(int(T.exch), int(V.x))), D.num(T.exch)], "down")
+	Kit.help(mid, "# Round %s of %s\nEXCHANGE|%s of %s\nTHE BOXES BESIDE|%s" % [D.num(V.r), D.num(T.rounds), D.num(mini(int(T.exch), int(V.x))), D.num(T.exch), Cnt.cap_word(int(V.get("bell", 0)) == 1).to_lower()], "down")
 	Kit.put(mid, "R" + D.num(V.r), 50, Kit.GOLD, Rect2(0, 4, 200, 62), HORIZONTAL_ALIGNMENT_CENTER, "slant")
 	Kit.put(mid, "EXCH %s / %s" % [D.num(mini(int(T.exch), int(V.x))), D.num(T.exch)], 16, Kit.TXT, Rect2(0, 68, 200, 26), HORIZONTAL_ALIGNMENT_CENTER)
+	round_cap = Kit.put(mid, Cnt.cap_word(int(V.get("bell", 0)) == 1), 14, Kit.CAP, Rect2(0, 94, 200, 18), HORIZONTAL_ALIGNMENT_CENTER)
+	round_cap.name = "RoundCap"
 	var me_lead: bool = V.lead == 0
 	var tab_txt := preload("res://scripts/ui/fight4/Fight4Watch.gd").lead_word(G, int(V.lead))   # FIGHTNET2: names when watched
 	var tab_col: Color = Kit.ME if me_lead else Kit.HIM

@@ -249,10 +249,10 @@ static func _line(t: Control, r: Rect2, side: String, him: String, c: Dictionary
 			break
 	res = res.replace("  ", " ")
 	var rc := Kit.TXT
-	if cls.contains("good"):
-		rc = Kit.GRN
+	if cls.contains("good"):   # RESOLVE4B (critic item 4): colour = whose good news - BLUE when it is good for you, RED when
+		rc = Kit.ME             # it is good for him; never green anywhere on the strip or in a stamp
 	elif cls.contains("bad"):
-		rc = Kit.RED
+		rc = Kit.HIM
 	elif cls.contains(" fe"):
 		rc = Kit.PUR
 	if cls.contains(" crit"):

@@ -244,37 +244,36 @@ func _picks(G: Dictionary, extra: String) -> void:
 		tot += int(h[k])
 	var keys: Array = ANS_N.keys().filter(func(k): return int(h.get(k, 0)) > 0)
 	keys.sort_custom(func(a, b): return int(h[a]) > int(h[b]))
-	# HUDC1 (look C): one line - HIS PICKS, how many seen, the kinds with their share (gold), right-aligned over the ring
-	var bits: Array = []
-	for k in keys.slice(0, 3):
-		bits.append("[color=#ffc83a]%s %d%%[/color]" % [str(ANS_N[k]).to_upper(), roundi(100.0 * int(h[k]) / maxf(1.0, tot))])
+	# RESOLVE4B (critic item 7): the row is COUNTS - one painting a kind and how often he picked it, the one he uses most ringed
+	# in gold; the share % and the rest of the read live in our own hover panel (never on the row, never a built-in tooltip)
 	var head := "[color=#ff5d5d]%s'S PICKS[/color]  " % nm
-	head += ("%d seen  %s" % [tot, "  ".join(bits)]) if tot else "nothing seen yet"
-	var y := 0.0
-	# HUDC3 (critic 2 item 3: "red text on the red corner pad"): the one line stands on its own dark plate (black 72%), sized to
-	# the words, right-aligned under his bar; what he knows beyond it is on the hover ("more on hover")
-	var plate := Kit.box(hb, Rect2(0, 0, 10, 30), Kit.CAP_PLATE, Kit.CLEAR, 4)
-	plate.name = "PicksPlate"
+	head += ("%d seen" % tot) if tot else "nothing seen yet"
 	if extra != "":
 		head += "  [color=#c8cdd8]- more on hover[/color]"
-	var hl := _rich(head, 22, Vector2(0, y))   # HUDC5 (critic 4 item 6): his read in the plates' bold italic, 22 px, % in yellow
+	var y := 0.0
+	# HUDC3 (critic 2 item 3: "red text on the red corner pad"): the one line stands on its own dark plate (black 72%), sized to
+	# the words, right-aligned under his bar
+	var plate := Kit.box(hb, Rect2(0, 0, 10, 30), Kit.CAP_PLATE, Kit.CLEAR, 4)
+	plate.name = "PicksPlate"
+	var hl := _rich(head, 22, Vector2(0, y))   # HUDC5 (critic 4 item 6): his read in the plates' bold italic, 22 px
 	hl.name = "Picks"
 	_plate.call_deferred(hl, plate)
 	y += 32.0
+	if tot:
+		y += preload("res://scripts/ui/fight4/Fight4HudCount.gd").answers(hb, h, y)
 	if keys.is_empty() and tape_line != "":   # GODOTFIGHT5: the versus page's tape, until his picks show
 		var tl := Kit.outline(Kit.put(hb, tape_line, 16, Kit.TXT, Rect2(0, y, HB_RECT.size.x, ROW_H), HORIZONTAL_ALIGNMENT_RIGHT, "slant"))
 		tl.name = "FromTheTape"
 		y += ROW_H
-	if extra == "":
-		hb.size.y = y + 10.0
-		return
-	# HUDC2 (critic 1 item 6: "slim the opponent's read to C's one line ... the extra lines go to a hover panel"): the first
-	# line under HIS PICKS, all of it on hover (at 945 the three-line box was unreadable small text)
-	var all_lines := Kit.say(extra).split("\n")
-	var plain := RegEx.create_from_string("\\[/?[a-z]+[^\\]]*\\]")
+	# HUDC2 (critic 1 item 6): everything past the one line is on the hover - now the share % of each answer first
 	var tip := "# What you know about %s" % Kit.say("him")
-	for l in all_lines:
-		tip += "\n" + plain.sub(str(l), "", true)
+	if tot:
+		for k in keys:
+			tip += "\n%s|%d of %d - %d%%" % [str(ANS_N[k]).to_upper(), int(h[k]), tot, roundi(100.0 * int(h[k]) / maxf(1.0, tot))]
+	if extra != "":
+		var plain := RegEx.create_from_string("\\[/?[a-z]+[^\\]]*\\]")
+		for l in Kit.say(extra).split("\n"):
+			tip += "\n" + plain.sub(str(l), "", true)
 	Kit.help(hb, tip, "down")
 	hb.size.y = y + 6.0
 

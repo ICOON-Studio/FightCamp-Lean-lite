@@ -27454,6 +27454,18 @@
    "brief": "ops/research/TASK_RINGNUM1_JOHN.md",
    "landed": "2026-12-06T04:02",
    "note": "collected a7b19b369: H/M/L-tagged table; feeds RING2D2"
+  },
+  {
+   "id": "RESOLVE4B",
+   "status": "landed",
+   "seat": "ziva",
+   "agent": "Ziva (Godot editor hidden, wt/ZIVA_LEAN, branch ziva/resolve4b, chat 'Resolve4B Task Execution and Commit' at 127.0.0.1:7012)",
+   "started": "2026-12-05T23:13",
+   "eta": "2-5 h",
+   "title": "The four items the verdict screen left unbuilt: live round count, damage chips in the .exe, his answers as counts, History",
+   "brief": "ops/research/TASK_RESOLVE4B.md",
+   "note": "merged 8cc5456f4: round count, .exe damage chips, answers as counts, history repeat gone, no green word; 8 fight screen tests PASS on main. Left: the chip slides over his head number mid-flight",
+   "landed": "2026-12-06T04:33"
   }
  ],
  "KNOWBUILD1": {

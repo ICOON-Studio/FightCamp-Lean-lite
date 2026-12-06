@@ -83,7 +83,9 @@ static func _row(list: Control, d: Dictionary) -> void:
 		for l in d.get("story", []):
 			rows.append([BK.bb(str(l), "dark"), 24, Palette.F4_WHITE])
 	else:
-		if str(d.get("hero", "")) != "":
+		# RESOLVE4B (critic item 10: "never a beat line twice"): the hero line is the winning beat, and the beat rows above already
+		# say it word for word - it is shown only when they are not there
+		if str(d.get("hero", "")) != "" and (d.get("cards", []) as Array).is_empty():
 			rows.append([BK.bb(str(d.hero), "card"), 24, Palette.F4_D8DEEA])
 		for l in (d.get("beats", []) if (d.get("cards", []) as Array).is_empty() else []):   # RESOLVE1: every beat line, as the narrator said it
 			rows.append([BK.esc(str(l)), 22, Palette.F4_E6EBF5])

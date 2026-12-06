@@ -231,6 +231,29 @@ static func mark(layer: Control, at: Vector2, col: Color, word: String) -> Contr
 	return p
 
 
+## RESOLVE4B (critic item 5, and the defect on RESOLVE4's stills): the damage number LANDS on the hit man's HEAD or BODY ring as
+## a chip - the page's own look and colour (f4_resolve.js .rnum: 64 px, #ff4d5a, a dark outline), held 1.2 s (the critic's 1.2,
+## where the old mark flashed for 0.4), then gone. It arrives from the plate's own inner edge: the number no longer flies across
+## the floor and the exchange box (nothing over a card, and nothing over a man). from: +1 from the right, -1 from the left.
+static func chip(layer: Control, at: Vector2, text: String, from: float = 1.0) -> Control:
+	var w: float = Kit.font_of("arcade").get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 64).x + 24.0
+	var l := label(layer, text, 64, Palette.F4_FF4D5A, Rect2(Vector2.ZERO, Vector2(w, 74)), HORIZONTAL_ALIGNMENT_CENTER)
+	l.name = "DmgChip"
+	l.add_theme_constant_override("outline_size", 8)
+	l.add_theme_color_override("font_outline_color", Palette.F4_FXLOOKS_INK)
+	var home: Vector2 = at - l.size / 2.0
+	l.position = home + Vector2(96.0 * from, 0.0)
+	l.pivot_offset = l.size / 2.0
+	l.scale = Vector2(0.7, 0.7)
+	var tw := l.create_tween()
+	tw.tween_property(l, "position", home, 0.24).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(l, "scale", Vector2.ONE, 0.24)
+	tw.tween_interval(1.2)
+	tw.tween_property(l, "modulate:a", 0.0, 0.18)
+	tw.tween_callback(l.queue_free)
+	return l
+
+
 ## the strike lines in the lane (hard bars, no glow) - moved out of Fight4Resolve (its 500-line room)
 static func lines(layer: Control, at: Vector2, col: Color) -> void:
 	var i := 0
