@@ -29,7 +29,7 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page. Dige
 | SYNERGY2B | tab c5, wt/synergy2b (from synergy2a) | an answer for each effect; bar: answering beats ignoring by 5 |
 | LIVEGUARD6 | tab c6, wt/walk2b | waiting men round 4 (hop, side steps, feint in/out) + install round 3 in both homes; film to him |
 | GROUNDFIX7 | Ziva, wt/ZIVA_LEAN, chat 127.0.0.1:7012 | head/face lever, last 94 positions, the moves' own keys |
-| PROGRESS7 | node runner in wt/progress7 (resumed by S603) | real fixed-plan grid on Engine +3 / Sharp hands |
+| PROGRESS7 | LANDED (branch progress7, d5b5dc860) | FAILED, but not the upgrades: docs/PROGRESS7_RESULT.md. Merge the result doc; hand the finding to LOCK2 |
 PC: RED (CPU 100%) at the end with six agents - start nothing new until one lands. E: ~22 GB free (AMBER at 20): retire
 landed worktrees (ops/Tools/worktree_retire.py).
 
@@ -37,6 +37,9 @@ landed worktrees (ops/Tools/worktree_retire.py).
 - Nothing open on the board from S603 except what lands. His asks to act on next (below).
 
 ## NEXT (in order)
+0. PROGRESS7 FINDING FOR LOCK2: with NO upgrade, one fixed plan (body jab, body hook, rear hook, step in + the ZONE answer every
+   lead) wins 72% (level 1) / 76.5% (level 2), n=480; bar 60%. The zone answer is the lever (same lead, no answer 14.6%). Engine +3
+   and Sharp hands add only +3, under their own edges (they pass). Give LOCK2 this (its grid search must find it) before it closes.
 1. Collect the runs as they land (merge bars in each brief). RINGCLICK1 first playable -> the ? strip in it -> tell him.
 2. HIS ASK, BRIEFED: ops/research/TASK_PRACTICE1.md - the practice room with DIRECT CONTROL like an action game (his "would
    it be possible to have direct control like in action games" -> "Yes, brief it") + the animation tools (any take, loop, slow
