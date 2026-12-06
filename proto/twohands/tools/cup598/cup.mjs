@@ -131,6 +131,7 @@ export function table(dir, title) { const rs = fs.readdirSync(path.join(dir, 'ra
 
 // ---- the modes ----
 const seedOf = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 900000000 + 1;
+if (arg.serve) (await import('./serve.mjs')).serve(+arg.serve, () => ENG, VERSIONS, TW);   // S603: watch the cup live (serve.mjs)
 if (arg.mode === 'trial') { const v = arg.ver || 'CUR', s = arg.seat || 'opus', tag = 'trial_' + v + '_' + s; await bout(v, [s, 'house'], [0, 2], seedOf(tag), tag); await rate(v, s, [tag]); console.log(table(OUT, 'CUP598 trial')); console.log('USAGE ' + JSON.stringify(USE)); console.log('CUP598_TRIAL_DONE'); process.exit(0); }
 if (arg.mode === 'table') { console.log(table(OUT, arg.title || 'CUP598')); process.exit(0); }
 if (arg.mode === 'round') { const r = +(arg.r || 1), vers = arg.vers.split(','), seats = arg.seats.split(','), hist = arg.hist ? JSON.parse(fs.readFileSync(arg.hist, 'utf8')) : {}, tasks = [];

@@ -75,9 +75,9 @@ func _dim(b: Button) -> Button:
 	# the plate and the words themselves (MenuFx.arrive tweens the button's own modulate back to 1)
 	for c in b.get_children():
 		if c is Polygon2D and (c as Polygon2D).scale.x > 0.5:
-			(c as Polygon2D).color = Color(0.22, 0.22, 0.24, 0.55)
+			(c as Polygon2D).color = Color(Palette.CARD, 0.55)
 		elif c is Label:
-			(c as Label).self_modulate = Color(1, 1, 1, 0.6)
+			(c as Label).self_modulate = Color(Palette.FULL, 0.6)
 	return b
 
 

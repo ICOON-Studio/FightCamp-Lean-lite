@@ -37,8 +37,8 @@ func _initialize() -> void:
 				Animation.TYPE_ROTATION_3D:
 					skel.set_bone_pose_rotation(tr[1], anim.rotation_track_interpolate(tr[0], t))
 				Animation.TYPE_POSITION_3D:
-					if int(tr[1]) != int(ids["Hips"]):
-						skel.set_bone_pose_position(tr[1], anim.position_track_interpolate(tr[0], t))
+					if int(tr[1]) != int(ids["Hips"]) or OS.get_cmdline_user_args().has("hips"):
+						skel.set_bone_pose_position(tr[1], anim.position_track_interpolate(tr[0], t) + (skel.get_bone_rest(tr[1]).origin if int(tr[1]) == int(ids["Hips"]) else Vector3.ZERO))
 		var gl := []
 		gl.resize(skel.get_bone_count())
 		for i in skel.get_bone_count():   # parents come first in a MetaHuman skeleton
@@ -52,6 +52,13 @@ func _initialize() -> void:
 		print("CW_READ %d t=%.3f rglove_up=%.2f head_up=%.2f elbow_up=%.2f shoulder_up=%.2f rglove=(%.2f,%.2f,%.2f)" % [n, t,
 			rh.y - hp.y, (g.call("Head") as Vector3).y - hp.y, (g.call("RightLowerArm") as Vector3).y - hp.y,
 			(g.call("RightUpperArm") as Vector3).y - hp.y, rh.x - hp.x, rh.y - hp.y, rh.z - hp.z])
+		if OS.get_cmdline_user_args().has("full"):   # S603 ACTORCORE1: world points per frame for the waiting-men measures (tools/actorcore_measure.py)
+			var pts := []
+			for nm in ["Hips", "Head", "LeftFoot", "RightFoot", "LeftHand", "RightHand", "UpperChest"]:
+				var bi := skel.find_bone(nm)
+				var v: Vector3 = (gl[bi] as Transform3D).origin
+				pts.append("%s=%.4f,%.4f,%.4f" % [nm, v.x, v.y, v.z])
+			print("CW_P %d %.4f %s" % [n, t, " ".join(pts)])
 		n += 1
 		t += 1.0 / 30.0
 	print("CW_READ DONE frames=%d tracks=%d" % [n, tracks.size()])

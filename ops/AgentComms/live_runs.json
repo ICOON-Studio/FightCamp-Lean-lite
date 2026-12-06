@@ -54,7 +54,7 @@
    "id": "SYNERGY2A",
    "status": "running",
    "seat": "arena",
-   "agent": "Opus 5.5 console worker (PC, tab c6, wt/synergy2a) - continued from Arena (daily limit; Arena FAILED honestly with stance odds done, 3 effects + outside foot + probe left)",
+   "agent": "phase-1 probe landed 10:57 (docs/synergy2a/table.md); S603 Claude runs the missing fixed-plan grids (synergy2a_run.sh, 3 at a time)",
    "started": "2026-12-06T08:44",
    "eta": "3-5 h",
    "title": "Second synergy set: Picked Apart, Dead Arm, Cut Off the Ring + stances (your 'Yes, those four')",
@@ -85,7 +85,7 @@
    "id": "PROGRESS7",
    "status": "running",
    "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c7, wt/progress7)",
+   "agent": "resumed by Claude S603 (runner stage=auto in wt/progress7; its worker's runner died 11:01 on low memory)",
    "started": "2026-12-06T08:44",
    "eta": "2-4 h",
    "title": "The two passing upgrades (Engine +3, Sharp hands) under a real fixed-plan grid search",
@@ -110,6 +110,16 @@
    "eta": "3-5 h",
    "title": "Ground: a head / face lever, the last 94 positions, then the moves' own keys",
    "brief": "ops/research/TASK_GROUNDFIX7.md"
+  },
+  "CUP598R2": {
+   "id": "CUP598R2",
+   "status": "running",
+   "seat": "claude",
+   "agent": "cup.mjs round 2 on CUR (opus, fable, john) serve=8799 - watch live at 127.0.0.1:8799",
+   "started": "2026-12-06T12:12",
+   "eta": "30-60 min",
+   "title": "The cup, round 2 on the latest rules (his 'continue the tournament')",
+   "brief": "ops/research/cup598/STATUS.md"
   }
  },
  "codex_budget": {

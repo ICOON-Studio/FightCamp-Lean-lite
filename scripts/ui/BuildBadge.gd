@@ -5,6 +5,7 @@ extends CanvasLayer
 ## The numbers come from scripts/BuildVersion.gd, which tools/export.sh writes at each export.
 
 const BV := preload("res://scripts/BuildVersion.gd")
+const Palette := preload("res://scripts/ui/Palette.gd")
 
 
 func _ready() -> void:
@@ -15,8 +16,8 @@ func _ready() -> void:
 	var l := Label.new()
 	l.text = "v%s  ·  built %s" % [BV.VERSION, BV.BUILT]
 	l.add_theme_font_size_override("font_size", 14)
-	l.add_theme_color_override("font_color", Color(1, 1, 1, 0.55))
-	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.7))
+	l.add_theme_color_override("font_color", Color(Palette.TEXT, 0.55))
+	l.add_theme_color_override("font_outline_color", Color(Palette.PAGE, 0.7))
 	l.add_theme_constant_override("outline_size", 3)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)

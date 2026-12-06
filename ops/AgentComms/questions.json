@@ -10737,6 +10737,55 @@
       "note": "(in chat, S602 end)",
       "answered_at": "2026-12-06T08:50:38Z",
       "seen_by_claude": true
+    },
+    {
+      "id": "Q-S294-415",
+      "asked": "2026-12-06T09:15:17.440560+00:00",
+      "session": "S294",
+      "text": "Overhand lifted from real film (clip 305 sheet): is the raw row the right overhand?",
+      "options": [
+        "Yes, use the raw shape",
+        "Closer, still wrong",
+        "Still wrong"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-415_0_overhand5_sheet_305.jpg"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-416",
+      "asked": "2026-12-06T09:39:11.489152+00:00",
+      "session": "S294",
+      "text": "Start drawing the scale-up menus (trained move becomes a card, upgrades, belts, schools) now, while the fight lock finishes?",
+      "options": [
+        "Yes, draw them now",
+        "Wait for the lock"
+      ],
+      "attach": [],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-417",
+      "asked": "2026-12-06T09:52:58.255599+00:00",
+      "session": "S294",
+      "text": "Redesign the career as a roguelike deckbuilder run? Start with a one-page design and three mock-ups?",
+      "options": [
+        "Yes, start the design",
+        "Not yet"
+      ],
+      "attach": [],
+      "answer": "yes also consider how can we make it so each player options on how train him (train cards , check new star mangers system)  the way he wants and the building up feels like unique builds , and maybe can compete with other player builds",
+      "note": null,
+      "answered_at": "2026-12-06T09:58:00Z",
+      "seen_by_claude": false,
+      "comment_only": true
     }
   ]
 }
