@@ -27394,6 +27394,18 @@
    "brief": "ops/research/TASK_KICKFILTER1.md",
    "landed": "2026-12-06T02:44",
    "note": "merged 319cf7640 (PR 484): page v0.602.1; tests 14/55/12 pass on main; filters checked on the page (Head+Kicks)"
+  },
+  {
+   "id": "SYNERGY1B",
+   "status": "landed",
+   "seat": "arena",
+   "agent": "Arena agent (cloud, chat 01a24804-b125-74be-83fd-8ed9c5d61393, branch arena/c5d61393-fightcamp-lean-lite)",
+   "started": "2026-12-05T23:05",
+   "eta": "1-3 h, then a PR on the mirror",
+   "title": "The first synergy set (The Opening, Make Him Pay, The Jab Clock) as rule switches with tests and a probe",
+   "brief": "ops/research/TASK_SYNERGY1B.md",
+   "note": "merged 62eaabb63 (PR 483), all OFF: syPay passes at mkCap 2 / mkDecay 0 / mkClean 0 (two seeds); syMarks, syClock fail at every size (early endings fall 6-22)",
+   "landed": "2026-12-06T03:17"
   }
  ],
  "KNOWBUILD1": {

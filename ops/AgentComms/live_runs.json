@@ -61,17 +61,6 @@
    "eta": "3-4 hours",
    "note": "S602: the rest of queues A/B/C running on the PC (wt_tmp/defence6/chain2.sh, rows*.jsonl); Claude aggregates"
   },
-  "SYNERGY1B": {
-   "id": "SYNERGY1B",
-   "status": "running",
-   "seat": "arena",
-   "agent": "Arena agent (cloud, chat 01a24804-b125-74be-83fd-8ed9c5d61393, branch arena/c5d61393-fightcamp-lean-lite)",
-   "started": "2026-12-05T23:05",
-   "eta": "1-3 h, then a PR on the mirror",
-   "title": "The first synergy set (The Opening, Make Him Pay, The Jab Clock) as rule switches with tests and a probe",
-   "brief": "ops/research/TASK_SYNERGY1B.md",
-   "note": "S602: PR #483 relayed (snapshot, probe still running); switches-off = main on 228 fingerprints (checked on main)"
-  },
   "RESOLVE4B": {
    "id": "RESOLVE4B",
    "status": "running",
@@ -143,6 +132,16 @@
    "eta": "3-5 h",
    "title": "Overhand round 4: every pose matched to a real film frame (your 'Still wrong'); poses only",
    "brief": "ops/research/TASK_OVERHAND4.md"
+  },
+  "SYNERGY2A": {
+   "id": "SYNERGY2A",
+   "status": "running",
+   "seat": "arena",
+   "agent": "Arena agent (cloud, chat 01a248ec-d30f-77ab-b2ee-5bc747331dd8)",
+   "started": "2026-12-06T03:17",
+   "eta": "3-5 h",
+   "title": "Second synergy set: Picked Apart, Dead Arm, Cut Off the Ring + stances (your 'Yes, those four')",
+   "brief": "ops/research/TASK_SYNERGY2A.md"
   }
  },
  "codex_budget": {
