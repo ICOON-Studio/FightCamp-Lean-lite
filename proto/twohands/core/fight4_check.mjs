@@ -276,4 +276,22 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
     G.f[1].stance = 'orthodox';
     t('same stance receives no stance odds parts', ['jab', 'bjab', 'cross', 'bcross', 'bhook'].every((id) => ['hit', 'crit'].every((group) => !odds(G, 0, id, {}).parts[group].some((p) => ['open stance jab', 'open stance rear straight', 'liver side'].includes(p[0])))));
   } finally { Object.assign(TUNE, save); } }
+// SYNERGY2A red integration checks: effects must emit a distinct fire event on
+// the earned threshold, not before it, and not with their switch off. These run
+// through real leads/answers, including syAfter with every SYNERGY1B switch off.
+{ const switches = ['fxPicked', 'fxDeadArm', 'fxCutOff'], save = Object.fromEntries(switches.map((k) => [k, TUNE[k]]));
+  const seen = (G, kind) => G.log.some((e) => e.fx === kind && e.event === 'fire');
+  const trial = (kind, count, enabled) => {
+    for (const k of switches) TUNE[k] = 0;
+    TUNE[{ picked: 'fxPicked', deadArm: 'fxDeadArm', cutOff: 'fxCutOff' }[kind]] = enabled;
+    const G = kind === 'picked' ? at(2, 'silk', 'ghost') : at(kind === 'deadArm' ? 1 : 2, 'iron', 'ghost');
+    if (kind === 'picked') { dice(G, [50, 50]); setLead(G, { step: 'none', combo: count === 2 ? ['jab', 'stiff'] : ['jab'] }); setAnswer(G, { t: 'none' }); }
+    else if (kind === 'deadArm') { G.f[0].list = [...G.f[0].list, 'bcross']; dice(G, [50, 50, 50]); setLead(G, { step: 'none', combo: ['bjab', 'bhook', 'bcross'].slice(0, count) }); setAnswer(G, { t: 'none' }); }
+    else { G.f[0].list = [...G.f[0].list, 'stiff']; dice(G, [50, 50, 50]); for (let i = 0; i < count; i++) { setLead(G, { step: 'in', combo: ['stiff'] }); setAnswer(G, { t: 'none' }); } }
+    return seen(G, kind);
+  };
+  try {
+    for (const [kind, n] of [['picked', 2], ['deadArm', 3], ['cutOff', 3]])
+      t(`SYNERGY2A ${kind} fires only at its earned threshold while enabled`, trial(kind, n, 1) && !trial(kind, n - 1, 1) && !trial(kind, n, 0));
+  } finally { for (const k of switches) { if (save[k] === undefined) delete TUNE[k]; else TUNE[k] = save[k]; } } }
 console.log(`FIGHT4_CHECK ok=${ok} bad=${bad}`); process.exit(bad ? 1 : 0);
