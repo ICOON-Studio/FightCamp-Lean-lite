@@ -291,7 +291,9 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
     return seen(G, kind);
   };
   try {
-    for (const [kind, n] of [['picked', 2], ['deadArm', 3], ['cutOff', 3]])
-      t(`SYNERGY2A ${kind} fires only at its earned threshold while enabled`, trial(kind, n, 1) && !trial(kind, n - 1, 1) && !trial(kind, n, 0));
+    for (const [kind, n] of [['picked', 2], ['deadArm', 3], ['cutOff', 3]]) {
+      const earned = trial(kind, n, 1), short = trial(kind, n - 1, 1), off = trial(kind, n, 0);
+      t(`SYNERGY2A ${kind} fires only at its earned threshold while enabled`, earned && !short && !off);
+    }
   } finally { for (const k of switches) { if (save[k] === undefined) delete TUNE[k]; else TUNE[k] = save[k]; } } }
 console.log(`FIGHT4_CHECK ok=${ok} bad=${bad}`); process.exit(bad ? 1 : 0);
