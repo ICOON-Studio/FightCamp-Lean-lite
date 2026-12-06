@@ -10683,6 +10683,24 @@
       "note": null,
       "answered_at": null,
       "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-412",
+      "asked": "2026-12-06T06:05:42.649621+00:00",
+      "session": "S294",
+      "text": "Waiting men round 2 (lean, bounce, gloves dip on slips and feints). Better?",
+      "options": [
+        "Yes, re-render punches",
+        "Better, still stiff",
+        "Still robots"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-412_0_liveguard4_before_after_real.mp4"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }

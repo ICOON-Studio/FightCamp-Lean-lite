@@ -1,0 +1,73 @@
+{
+ "id": 99,
+ "note": "GROUNDFIX5: pos_99 on the pure arm - the pair's separation (2.5 cm each, along the deepest limb-in-torso normal) plus the four limb keys.",
+ "insert": [],
+ "keys": [
+  {
+   "u": 0.0,
+   "man": 1,
+   "joint": "LeftWrist",
+   "off": [
+    -0.0126,
+    -0.0489,
+    0.0537
+   ],
+   "why": "GROUNDFIX2 base: blue forearmL in red torso"
+  },
+  {
+   "u": 0.0,
+   "man": 1,
+   "joint": "RightWrist",
+   "off": [
+    0.0345,
+    -0.0489,
+    -0.01
+   ],
+   "why": "loop: blue forearmR in red torso"
+  },
+  {
+   "u": 0.0,
+   "man": 0,
+   "joint": "LeftElbow",
+   "off": [
+    0.0867,
+    0.0608,
+    0.0232
+   ],
+   "why": "loop: red upperarmL in blue torso"
+  },
+  {
+   "u": 0.0,
+   "man": 1,
+   "joint": "LeftElbow",
+   "off": [
+    0.0361,
+    -0.1927,
+    0.0883
+   ],
+   "why": "loop: blue upperarmL/forearmL in red torso"
+  },
+  {
+   "u": 0.0,
+   "man": 0,
+   "joint": "Body",
+   "off": [
+    -0.0083,
+    0.023,
+    -0.005
+   ],
+   "why": "the pair's separation, half on each man along the trace normal - what the off layer was doing silently"
+  },
+  {
+   "u": 0.0,
+   "man": 1,
+   "joint": "Body",
+   "off": [
+    0.0083,
+    -0.023,
+    0.005
+   ],
+   "why": "the pair's separation, half on each man along the trace normal"
+  }
+ ]
+}

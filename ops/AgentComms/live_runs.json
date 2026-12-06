@@ -61,16 +61,6 @@
    "brief": "ops/research/TASK_SYNERGY2A.md",
    "note": ""
   },
-  "LIVEGUARD4": {
-   "id": "LIVEGUARD4",
-   "status": "running",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c5, wt/walk2b)",
-   "started": "2026-12-06T04:02",
-   "eta": "3-5 h",
-   "title": "Waiting men: more body lean, bounce while moving, hands dropping on feints and slips (your note)",
-   "brief": "ops/research/TASK_LIVEGUARD4.md"
-  },
   "RING2D2": {
    "id": "RING2D2",
    "status": "running",
@@ -91,15 +81,15 @@
    "title": "Defence 7: silk habits that fire, a readable COVER at the right size, the learner at 960 bouts",
    "brief": "ops/research/TASK_DEFENCE7.md"
   },
-  "GROUNDFIX5": {
-   "id": "GROUNDFIX5",
+  "GROUNDFIX6": {
+   "id": "GROUNDFIX6",
    "status": "running",
    "seat": "ziva",
-   "agent": "Ziva (Godot editor hidden, wt/ZIVA_LEAN, branch ziva/groundfix5, chat at 127.0.0.1:7012 - its context was 86% at launch: a new chat if it runs out)",
-   "started": "2026-12-06T07:34",
-   "eta": "1-3 h",
-   "title": "Ground: time ONE cleaning pass on the real data (side control, then the shrimp escape)",
-   "brief": "ops/research/TASK_GROUNDFIX5.md"
+   "agent": "Ziva (Godot editor hidden, wt/ZIVA_LEAN, branch ziva/groundfix6, NEW chat at 127.0.0.1:7012)",
+   "started": "2026-12-06T07:46",
+   "eta": "2-4 h",
+   "title": "Ground: the suggester learns to separate the pair, then an automatic sweep cleans the positions",
+   "brief": "ops/research/TASK_GROUNDFIX6.md"
   }
  },
  "codex_budget": {

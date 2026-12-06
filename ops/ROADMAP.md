@@ -10,7 +10,7 @@ Updated 2026-12-06 by claude S294.
 
 **S602 — ?** *(claude)*
 
-S602 stage 4 shipped: the ground's numbers were the measuring tool's, not the animation's (GROUNDFIX3) - METHOD line written, the instrument fix GROUNDFIX4 running on Ziva.
+S602 stage 5 shipped: the ground's true size measured (9 of 195 clean on the data), one move's real clean-up timed (side control to the bar), and the path that scales - the tool learns to separate the pair - running on Ziva.
 
 ## Next
 

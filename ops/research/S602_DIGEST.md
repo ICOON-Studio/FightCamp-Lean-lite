@@ -58,3 +58,11 @@
 - METHOD line added to NEXT_SESSION_PROMPT (CLAUDE.md item 8): ground truth work measures the DATA, not the drawn pair.
 - Claude decided its open question: the pure arm measures with both display layers off, the game arm keeps them at 1/60.
   GROUNDFIX4 (Ziva): fix the instrument, the red test green at 30 / 60 / 120 fps, re-measure every ground number, re-project the 182.
+
+## Stage 5 - the ground's true size, and a path that can be automated
+- GROUNDFIX4 merged b62cd81a5: the instrument fixed (pure arm = data, layers off, step 1/60, fps-proof; tail test green). On the data
+  only 9 of 195 are clean; GROUNDFIX1/2's passes were the instrument; the 70 h estimate is void.
+- GROUNDFIX5 merged cbbdcd6db: pos_99 7.4 -> 1.0 cm (PASS) by separating the pair (owner rule); 989 stops at 3.9 - its last keyframe
+  is position 62 (4.5 alone); positions first; by hand 60+ h, automated ~1.8 h of machine.
+- GROUNDFIX6 on Ziva (new chat): the suggester learns the separation, an automated sweep cleans the positions, then a re-count.
+- Memory: project_ground_instrument_s602.

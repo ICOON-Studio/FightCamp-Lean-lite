@@ -27526,6 +27526,30 @@
    "brief": "ops/research/TASK_GROUNDFIX4.md",
    "landed": "2026-12-06T07:33",
    "note": "merged b62cd81a5: instrument fixed (pure arm, fps-proof, tail test green); 9 of 195 clean on the data; 989 6.3 / pos_99 7.4 / 1359 15.1 cm parked; old passes were the instrument; next: time one data pass on 989"
+  },
+  {
+   "id": "GROUNDFIX5",
+   "status": "landed",
+   "seat": "ziva",
+   "agent": "Ziva (Godot editor hidden, wt/ZIVA_LEAN, branch ziva/groundfix5, chat at 127.0.0.1:7012 - its context was 86% at launch: a new chat if it runs out)",
+   "started": "2026-12-06T07:34",
+   "eta": "1-3 h",
+   "title": "Ground: time ONE cleaning pass on the real data (side control, then the shrimp escape)",
+   "brief": "ops/research/TASK_GROUNDFIX5.md",
+   "landed": "2026-12-06T07:46",
+   "note": "merged cbbdcd6db: pos_99 7.4->1.0 PASS by separating the pair (owner rule); 989 3.9, blocked by position 62; positions first; automate the suggester (~1.8 h machine v 60+ h by hand)"
+  },
+  {
+   "id": "LIVEGUARD4",
+   "status": "landed",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c5, wt/walk2b)",
+   "started": "2026-12-06T04:02",
+   "eta": "3-5 h",
+   "title": "Waiting men: more body lean, bounce while moving, hands dropping on feints and slips (your note)",
+   "brief": "ops/research/TASK_LIVEGUARD4.md",
+   "landed": "2026-12-06T08:05",
+   "note": "merged: lean forward in range, bounce through steps, glove dips 0.3 s on slips/feints; slip rear drop 10.5 v 11.6-25.7 still short; head travel/chest/stance open; one breach: two windowed renders at once; film Q-412"
   }
  ],
  "KNOWBUILD1": {

@@ -1,0 +1,62 @@
+{
+ "id": 99,
+ "note": "GROUNDFIX5: position 99 authored from the data (step 1 of TASK_GROUNDFIX5)",
+ "insert": [],
+ "keys": [
+  {
+   "u": 0.0,
+   "man": 1,
+   "joint": "RightWrist",
+   "off": [
+    0.0345,
+    -0.0489,
+    -0.01
+   ],
+   "why": "suggested: blue forearmR in trunk 4.7 cm, along the trace normal to the surface"
+  },
+  {
+   "u": 0.0,
+   "man": 0,
+   "joint": "LeftElbow",
+   "off": [
+    0.0867,
+    0.0608,
+    0.0232
+   ],
+   "why": "suggested: red upperarmL in trunk 2.3 cm, along the trace normal to the surface"
+  },
+  {
+   "u": 0.0,
+   "man": 0,
+   "joint": "LeftElbow",
+   "off": [
+    0.0867,
+    0.0608,
+    0.0232
+   ],
+   "why": "loop pass 4: red upperarmL in blue torso, along the trace normal"
+  },
+  {
+   "u": 0.0,
+   "man": 1,
+   "joint": "LeftElbow",
+   "off": [
+    0.0361,
+    -0.1927,
+    0.0883
+   ],
+   "why": "loop pass 4: blue upperarmL/forearmL in red torso, along the trace normal"
+  },
+  {
+   "u": 0.0,
+   "man": 1,
+   "joint": "LeftWrist",
+   "off": [
+    -0.0126,
+    -0.0489,
+    0.0537
+   ],
+   "why": "GROUNDFIX2 base: blue forearmL in red torso (7.4 cm), along the trace normal"
+  }
+ ]
+}
