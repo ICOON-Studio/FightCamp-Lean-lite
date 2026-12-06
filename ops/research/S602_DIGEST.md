@@ -79,3 +79,8 @@
   fixed-plan grid on Engine +3 and Sharp hands) launched on a PC worker (wt/progress7, tab c7). RING2D2 opened PR 488 (merge only
   its final page); DEFENCE7 running while the limit allows.
 - Trap: a draft PR on the mirror is not relayed; the mirror rebuilds commits (not fast-forwardable): take files whole and compare.
+
+## Stage 8 - handover (10:50)
+- LIVEGUARD5 (his "Better, still stiff"), SYNERGY2A continued + PROGRESS7 on PC workers, GROUNDFIX6 on Ziva, RING2D2 + DEFENCE7 on Arena.
+- Overhand Q-411 "Still wrong": METHOD changed (no more keying; lift it from real video) -> OVERHAND_SCOPE_S602 + Q-414.
+- ActorCore: his pack was street stunts; 17 single motions bought by him ($21.60); download started (Blender FBX, 60 fps).

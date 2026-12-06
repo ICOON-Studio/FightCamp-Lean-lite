@@ -1,66 +1,45 @@
-# S602 handover (written 2026-12-06 ~00:00 by S601, Fable 5.2). REWRITE this file at the next handover - never append.
-Start: `git pull && python ops/Tools/agent_comms.py start`, then this page. Digest: ops/research/S601_DIGEST.md.
-The page as it stood at midday (his 12:30 message, the long RUNS list): ops/research/HANDOVER_S601_MIDDAY.md. Older:
-ops/research/HANDOVERS_S586_S597.md.
+# S603 handover (written 2026-12-06 ~10:50 by S602, Opus 5.5). REWRITE this file at the next handover - never append.
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page. Digest: ops/research/S602_DIGEST.md (stages 1-7).
 
-## WHERE S601 ENDED (say this first)
-- HIS NEW DIRECTION (5 Dec night, scope ops/research/RINGCLICK_SCOPE_S601.md - read it whole): build the turn by CLICKING the
-  men (head / body; a click offers every strike the rules allow, the most likely to land first; change it in the strip slot;
-  defence = click your own man), on a REAL RING (10 cm grid, side steps, each punch a sweet spot), with a turn whose size can
-  change, three set cameras, and then REAL TIME WITH PAUSE (the men move on their own, the game pauses at each decision; a
-  standing-order card "press forward" once or twice a round). His words and every interview answer are in the scope page.
-  "Yes, film first": RINGMOVE1 decides whether real time is possible; if the film slides the fight stays turn by turn.
-  Nothing replaces fight4 before he has played the page. The approved plan order still stands beside it.
-- BIG CODE GOES TO ARENA, DOLA, ZIVA FIRST (his words: "assign big tasks to arena,dola for code to save your tokens", "ziva
-  too"; memory feedback_big_code_to_outside_seats_s601). Arena = node / JS on the public mirror, sent from the pane (arena.ai ->
-  Mode: Agent -> the repo selector already shows FightCamp-Lean-lite / main -> a short prompt naming the TASK file; run
-  `python ops/Tools/lite_mirror.py push` first). Dola = self-contained JS + node test, no repo. Ziva = GDScript in wt/ZIVA_LEAN.
-- STANCES: "Yes, add stances" - in the second synergy set (TASK_SYNERGY1.md "STANCES"); the set's scope is
-  ops/research/EFFECTS_SCOPE_S601.md (John's eight effects + Kalli's gym week), asked as Q-S294-408.
-- GROUND: "yes it looks fine" on the top-down view. GROUNDFIX1 MERGED (7f8d84cde): the shrimp escape 989 clean (8.3 -> 1.3 cm)
-  in 7 minutes with the tool; positions must be authored FIRST (side control itself is 5.3 cm in); projection 6 h for the first
-  15 moves, 70 h for all 182. Next honest step, NOT launched: one HARD move (a sweep, 15+ cm) + position 99, same clock.
-- BOARD: a x on every jump button removes it ("removed (n) - show" puts it back; ops/AgentComms/board_jumps_hidden.json); a
-  film attached to a question now plays on the roadmap (it said "attachment not found" - Q-397 and Q-407 could not be watched).
-- THE .EXE: he asked "can i see that now on the exe ?" (walking). A fresh build is in Builds/ (exe 23:43, pck 23:51 on 5 Dec):
-  TITLE > FREE PLAY, W A S D, has the walking merged on 5 Dec. WHAT_TO_TRY.txt was NOT updated for it.
-- TOURNAMENT (he asked): only round 1 played; Fable 9-3, John 4-5, Opus 3-9; the current fight scored best (6.3 / 6.3 / 5.3 /
-  7.3); round 2 waits on the fix copy's early endings (29 -> 42%).
+## WHERE S602 ENDED (say this first)
+- A PC CRASH at 03:10 (power-like: watchdog GREEN 53 C, no bugcheck). Git refs were zeroed; restored from the reflog = GitHub,
+  stale commit-graph moved aside, fsck clean. Every worker died and was restarted. If the PC dies again: same recovery (memory trap).
+- He bought 17 ActorCore motions (ops/research/ACTORCORE_S602.md: 9 boxing + 8 kicks/knees/elbows, $21.60). DOWNLOAD IN PROGRESS:
+  his "Yes, download them". Settings found: inventory -> a motion's download icon -> Male Robot -> Next -> Target Application
+  BLENDER, FPS 60, Embed Texture off, Mirror / Move in Place / T-pose OFF -> Download. Lands in %USERPROFILE%\Downloads as
+  Actorcore-Blender-<date>-<id>.zip. Boxing Idle was the first (started 10:47). TODO: the other 16 (or the "Combined Download"
+  tab at the top), then unzip each into E:/FightCamp/packs/actorcore/<name>/ (outside the repo, like the Animo pack), open one FBX's
+  skeleton, retarget through the Animo path onto our MetaHuman men, measure on LIVEGUARD's reader before any install. They answer
+  LIVEGUARD5's open gaps (steps in the wait, head movement) and the kick deck's takes.
+- ARENA hit its DAILY LIMIT (resets 00:17); RING2D2 (PR 488) and DEFENCE7 may have stopped there - check their chats.
+- GROUND: the numbers before 6 Dec were the tool, not the data (GROUNDFIX3/4): only 9 of 195 moves are clean. GROUNDFIX5: side
+  control clean by separating the pair; the shrimp escape blocked by position 62. GROUNDFIX6 (Ziva) teaches the suggester the
+  separation + sweeps the positions automatically.
+- Merged this session: KICKFILTER1 (web v0.602.1), SYNERGY1B (syPay passes), RING2D1, LIVEGUARD3, LIVEGUARD4, GROUNDFIX2/4/5,
+  RESOLVE4B (.exe round count + chips, v0.602.2), OVERHAND4, PROGRESS6 (Engine +3 / Sharp hands pass, early bar +14.9), DEFENCE6
+  (written by Claude). Fresh .exe 05:44 (RESOLVE4B in); WHAT_TO_TRY.txt current.
 
-## RUNS (check each at the source before calling it running; live_runs.json has every id)
+## RUNS (check each at the source; live_runs.json has every id)
 | Run | Seat | Where | Collect |
 |---|---|---|---|
-| RINGMOVE1 | LANDED 00:10 on 6 Dec (tab c10 was still committing: check it is idle, close it), wt/walk2b, branch ringmove1 | WORKER'S VERDICT: DOES NOT HOLD - (1) the only turn is a spin about the root (FreeBoxer.face_bag) that drags planted feet 30-120 mm a step, whoever circles is over the 12 mm bar on 83-100% of steps; (2) the walking takes hold on mh_boxer_01 (5.6 mm) and slide on the smaller mh_boxer_03 (median 11.5, worst 62 mm). Fix named: turning-step takes (10-15 deg about the planted ball) + the takes fitted to the second body | films sent to him and on /review (ops/previews/s601_ringmove1); NOT merged: check_workflow branch origin/ringmove1 RINGMOVE1, merge by diff. HIS EYE DECIDES: ask nothing again - his answer on the films is the ruling (real time with pause waits for turning steps, or stays turn by turn) |
-| KICKBAL1 | Claude worker (no tab in the panel; process alive 23:50), wt/kickfight2 | kick balance probes | docs/KICKBAL1_RESULT.md in that worktree |
-| RING2D1 | Arena chat 01a24820-79e4-7175-b4dc-1deddbf81334, branch arena/dbf81334-fightcamp-lean-lite | the ring rules probe | a PR on the mirror -> `lite_mirror.py relay`; read the CI log (it deletes tests); check_workflow, merge by diff |
-| SYNERGY1B | Arena chat 01a24804-b125-74be-83fd-8ed9c5d61393, branch arena/c5d61393-fightcamp-lean-lite | first synergy set as switches | same |
-| RESOLVE4B | Ziva, editor hidden on wt/ZIVA_LEAN, branch ziva/resolve4b, chat at 127.0.0.1:7012 (pane) | the verdict screen's four unbuilt items | docs/RESOLVE4B_RESULT.md there; its page offers "Restart to apply" v3.4.0 - not mid-task. If the editor is gone: `ops\Tools\godot_hidden.ps1 -e --path E:/FightCamp/wt/ZIVA_LEAN` in the background |
-| READSTRIP1D | Dola: ANSWERED 6 Dec 00:05 (SQ379), 20 KB | ops/research/READSTRIP1D_DOLA.md: f4_strip.mjs = lines 116-316, the test from line 318 | NOT RUN YET: the test file ends with her page's menu words ("Create Images" ...) - cut after the last line of code, then `node f4_strip_test.mjs`; read the code against TASK_READSTRIP1D.md before it goes into proto/twohands |
-- DEFENCE6 is BLOCKED, not running: its worker stopped itself at 17:57 for memory. State in ops/research/defence6 (queue A 13
-  jobs left, queues B and C not run; habit rates possibly logged under the wrong label - check first). Node only: brief the
-  rest for Arena. READSTRIP1's probe and the "?" strip mock-up wait on it.
-- A waiter in the old session watched these; it is gone with the session. Arm new ones (background `until [ -f ... ]`).
+| LIVEGUARD5 | PC worker, tab c8, wt/walk2b, branch liveguard5 | steps in the wait, head, breath (his "Better, still stiff", Q-412) | film to him, merge after frames |
+| SYNERGY2A | PC worker, tab c6, wt/synergy2a | Arena's stance odds done; 3 effects + outside foot + probe | merge only a final page; brief OWNS one line |
+| PROGRESS7 | PC worker, tab c7, wt/progress7 | real fixed-plan grid on Engine +3 / Sharp hands | then the scale-up |
+| GROUNDFIX6 | Ziva, wt/ZIVA_LEAN, branch ziva/groundfix6, chat 127.0.0.1:7012 | suggester separation + position sweep | Ziva can stall on an Allow prompt: look if no commit for ~60 min |
+| RING2D2 | Arena chat 01a2496c, PR 488 (snapshot) | ring rules with John's numbers | merge only its final page |
+| DEFENCE7 | Arena chat 01a2497e | silk habits, readable COVER, learner at 960 | lite_mirror relay, check_workflow |
 
 ## WAITING ON HIM
-- Q-S294-408 "Second synergy set: probe Picked Apart, Dead Arm, Cut Off the Ring and stances first?"
-- Q-S294-407 "Hands now move while they wait (20 s film...). Enough to re-render every punch?" (Yes, re-render / Hands lower,
-  longer / Still robots). RERENDER1 waits on it. The film plays on the board now.
-- Q-S294-397 "New walk beside the old one..." (Yes, keep it / No, old one back / Both still wrong). "No" = revert 039e20f9c's
-  FreeKeys take names to st_*_d / st_wait_d and stop WALK8.
-- Not on the board, asked in chat, unanswered: the duel cards sit BELOW the floor (his mark said "move it above their heads" -
-  RESOLVE4's worker put them under; RESOLVE4B does not move them); whether his timing / counter-window note was for the ground,
-  the standing fight or both.
-- Q-S294-394 is STALE (never re-ask). VOICE2 money call. No public site push without his word.
+- Q-S294-414 ANSWERED "Yes, Cartwheel trial": he signs up himself (getcartwheel.com, 7-day trial; the account, password and any card are
+  his - never typed by Claude). Then: the three real overhand clips OVERHAND4 cut (side view, coach film) as one short video each,
+  uploaded by him or with him at the PC; export FBX -> retarget -> sheet: source frame | lifted | ours (OVERHAND_SCOPE_S602.md).
+- Chat, unanswered: duel cards above the heads? timing note - ground, standing or both?
 
-## NEXT (in this order, every free seat filled; outside seats first for code)
-1. Collect what lands (table above). RINGMOVE1's film goes to him the same turn.
-2. The CLICK FLOW mock-up: a drawn 1920x1080 page of the fight screen per RINGCLICK_SCOPE (strip, hidden hand behind an icon,
-   ring map, the three cameras) - not launched, needs a PC seat.
-3. DEFENCE6's remaining runs -> Arena. GROUNDFIX2 (one hard move + position 99). PROGRESS6. KICKFILTER1 (his "way to many
-   cards need to use toggle-button-like filters") - the click flow may replace it: say so before building it.
-4. OVERHAND4 / RERENDER1 after Q-407.
-5. The map still has about 20 old NEXT cards unsorted (python ops/Tools/where_we_are.py show).
-
+## NEXT (in order)
+1. Finish the 17 ActorCore downloads -> packs/actorcore -> retarget one (Boxing Idle) and measure it against the real fight.
+2. Collect the runs above as they land; relaunch every free seat (PC cap 3).
+3. The click flow on the web page once RING2D2's rules pass (his mock-up pick: hand hidden behind the icon + the ? strip, Q-409).
+4. Overhand: ask him if the Cartwheel trial account exists; prepare the three source clips (trimmed mp4, side view) meanwhile.
 
 ## METHOD (quote in the first message)
 - OVERHAND (S602, four rounds rejected - Q-411 "Still wrong"): THE OVERHAND IS NOT AUTHORED BY HAND ANY MORE - lift it whole from
@@ -70,12 +49,6 @@ ops/research/HANDOVERS_S586_S597.md.
   pos_99 1.7 at 30 fps, 5.2 at 240, 7.4 cm with the placement off). GROUNDFIX4 (merged b62cd81a5) fixed the instrument:
   on the data only 9 of 195 are clean (989 6.3 cm, pos_99 7.4, 1359 15.1 parked). Next: time ONE authoring pass of 989 on the pure
   arm (GROUNDFIX5) before any hours are promised; GROUNDFIX1/2's clock and yield table are void.
-- OVERHAND (S600): THE SHAPE COMES FROM A REAL OVERHAND AND THE ELBOW IS KEYED, NOT A RULER OF MINE. Rounds 1 and 2 passed rulers I
-  invented and he rejected both (Q-S294-392 "Needs changes": "tewrriblethe elbow needs to extend to the outside not like your
-  angle", "wtf is that", "lmao wtf"). Round 3 keys the elbow (ops/Tools/cascadeur/overhand3/author.py: EL_LOAD / EL_TOP / EL_MID /
-  EL_C) and went to him as THREE POSES first: **Q-S294-393 is open**. No overhand run is rendered, installed or filmed before his
-  "Right shape". A pose sheet of an arm shape carries a FRONT view (the ring camera looks at the puncher's side: an elbow going out
-  points at the camera) - ops/Tools/cascadeur/overhand3/front.py.
 - THE REAL-TIME FIGHT (THE MIX) IS PARKED BY HIM (S600, asked "Should I run the 3-day test inside the game, or park the real-time
   fight?": "Park it"; before it, on rt.html: "why the fight looks so bad, there is so much sliding", "what am i missing here, i see
   other people on youtube they make games with claude and 3-4 days and they are much better"). The card fight is the game's fight; the
