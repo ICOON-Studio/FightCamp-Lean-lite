@@ -10,7 +10,7 @@ Updated 2026-12-06 by claude S294.
 
 **S602 — ?** *(claude)*
 
-S603: the overhand lifted from real film (Cartwheel) with his body bend, on his eye (Q-415); the version on every page and in the .exe, the board names the one .exe / this PC's page / the online copy; title = Puncher's Chance, card fight first, old career shelved; GROUNDFIX6 merged (109 of 203); 17 ActorCore motions measured (Footwork Move 02 the waiting base); the cup live on the latest rules (8799).
+S603: the overhand lifted from real HD film (Cartwheel, his pick) IS IN THE GAME (page; .exe at the next export); versions on every page + the .exe badge; title = Puncher's Chance (career shelved); the ? strip to play (fight4_q.html); the cup live (8799), round 2 -> LOCK2; GROUNDFIX6, RING2D2, LIVEGUARD5 merged; six agents running (READSTRIP2, LOCK2, RINGCLICK1, SYNERGY2B, LIVEGUARD6, GROUNDFIX7).
 
 ## Next
 
@@ -492,4 +492,4 @@ LATER IN S500 (main 20f803461, after his two notes on the fight): (a) his "can y
 |  |  | **S600**  |  |  | *none yet* |  |
 |  |  | **S601**  |  |  | *none yet* |  |
 |  |  | **S602**  |  |  | *none yet* | S602 ended: seven stages shipped - the ground's true size and an automatable clean-up, the waiting men rounds 2-3, synergy set 1 merged (make him pay passes), upgrades re-sized, the .exe round count and damage chips, Defence 6 done, a PC crash recovered; he bought 17 ActorCore boxing/kick motions (download in progress). |
-|  |  | **S603**  |  |  | *none yet* | S603: the overhand lifted from real film (Cartwheel) with his body bend, on his eye (Q-415); the version on every page and in the .exe, the board names the one .exe / this PC's page / the online copy; title = Puncher's Chance, card fight first, old career shelved; GROUNDFIX6 merged (109 of 203); 17 ActorCore motions measured (Footwork Move 02 the waiting base); the cup live on the latest rules (8799). |
+|  |  | **S603**  |  |  | *none yet* | S603: the overhand lifted from real HD film (Cartwheel, his pick) IS IN THE GAME (page; .exe at the next export); versions on every page + the .exe badge; title = Puncher's Chance (career shelved); the ? strip to play (fight4_q.html); the cup live (8799), round 2 -> LOCK2; GROUNDFIX6, RING2D2, LIVEGUARD5 merged; six agents running (READSTRIP2, LOCK2, RINGCLICK1, SYNERGY2B, LIVEGUARD6, GROUNDFIX7). |

@@ -36,3 +36,14 @@
   3-4% (gap 1-2: 12-17%), Dead Arm 48% (fxDaN 4: 22%, early flat), outside foot early -7; the missing grids run now.
 - Tests: fight4_replay3d red was stale data (bout of 4 Dec, before LOCK1AP's clinchUp) - remade, PASS; palette_guard red on my
   two files - Palette colours, PASS; credits / freeplay / golden path PASS.
+
+## Stage 4 - his asks after noon: workers on his word, the HD overhand in the game
+- "cant wait assign to someone else or you do it": READSTRIP2 on a PC worker (c2). "i want to play the ?-?-? version":
+  fight4_q.html (QSTRIP1, v0.603.2). LOCK2 briefed from cup round 2 (c3). RING2D2 merged by diff. "start the click page now":
+  RINGCLICK1 (c4). "start synergy2b now": SYNERGY2B (c5) - SYNERGY2A's verdict: effects sized, no paying answer; stances pass.
+  LIVEGUARD5 merged; his "more hopping ... lateral ... feint ins and feint outs" + "Yes, put it in" -> LIVEGUARD6 (c6, 6th agent
+  on his "Yes, start it").
+- Overhand: his marks on Q-415 (point 1 the coach's hand higher, point 2 one-glove cover); the bake keeps the arc (fit flags change
+  nothing) -> the source was the limit. John's HD clips (SQ381); Delp demo + WCB lifted (bake speed=); his pick WCB2 (Q-419);
+  film; "Ok put it" (Q-420): 20 runs rendered, locked, installed both homes (d072877e1), runs test PASS; the old overhand_read FAIL.
+- Versions: v0.603.1 / .2. He asked: an animation test platform (next), and the Free & Local video's repos (next).
