@@ -1,0 +1,29 @@
+{
+ "id": 99,
+ "note": "GROUNDFIX2: position 99 side control elbow level, authored once",
+ "insert": [],
+ "keys": [
+  {
+   "u": 0.0,
+   "man": 1,
+   "joint": "LeftWrist",
+   "off": [
+    -0.0093,
+    -0.0215,
+    0.0289
+   ],
+   "why": "suggested: blue forearmL in trunk 4.4 cm, along the trace normal to the surface"
+  },
+  {
+   "u": 0.0,
+   "man": 1,
+   "joint": "RightWrist",
+   "off": [
+    0.0101,
+    -0.0185,
+    -0.0008
+   ],
+   "why": "suggested: blue forearmR in trunk 2.8 cm, along the trace normal to the surface"
+  }
+ ]
+}

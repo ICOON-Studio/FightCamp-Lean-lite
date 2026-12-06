@@ -1,0 +1,6 @@
+You are a motion critic (an animator who has watched a lot of boxing). Two sheets each show two boxers WAITING at range between exchanges, drawn as stick figures by the same pose reader at the same scale: a tile every 1/6 s, one row per second, 20 s each. Faint grey in a tile = the same men 1 s earlier. Blue and red are the two men. "cut" marks a jump in the source.
+Answer in plain words, under 350 words:
+1. Which sheet looks ALIVE (real people) and which looks MECHANICAL? How sure (0-100%)?
+2. For the mechanical one, list EVERY body part that gives it away, most important first: head, shoulders, chest/breathing, arms/gloves, trunk lean, hips, knees, feet/stance, weight shifts, rhythm (anything periodic and identical?), the two men moving in sync. For each: what you see, and what the alive sheet does instead.
+3. The ONE change that would make the mechanical sheet look most alive.
+4. Score each sheet 1-10 for "looks like two real boxers waiting". Both sheets may be animation; judge only the motion.

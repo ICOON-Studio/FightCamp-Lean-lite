@@ -27418,6 +27418,42 @@
    "brief": "ops/research/TASK_RING2D1.md",
    "note": "merged b7eab25b5 (PR 485): ring engine, parity 200 bouts; early endings 25-31 v 52 FAIL, time/carry styles FAIL; premium + fixed plans PASS; angle = best lever -> RING2D2 after John RINGNUM1",
    "landed": "2026-12-06T03:49"
+  },
+  {
+   "id": "LIVEGUARD3",
+   "status": "landed",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c1, wt/walk2b)",
+   "started": "2026-12-06T01:26",
+   "eta": "3-5 h",
+   "title": "Waiting men 'still robots' (Q-407): audit the whole body against real film, then one fix",
+   "brief": "ops/research/TASK_LIVEGUARD3.md",
+   "landed": "2026-12-06T04:02",
+   "note": "merged 46a1269cb: robot = repeating 1 s loop, dead base, both still (not the hands); chain2 take puts hip/head/knees in the real range; film Q-410 -> his note -> LIVEGUARD4"
+  },
+  {
+   "id": "GROUNDFIX2",
+   "status": "landed",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c2, wt/kickfight3)",
+   "started": "2026-12-06T02:05",
+   "eta": "2-4 h",
+   "title": "Ground: side control cleaned first, then one hard sweep, timed (re-size the 70 h)",
+   "brief": "ops/research/TASK_GROUNDFIX2.md",
+   "landed": "2026-12-06T04:02",
+   "note": "merged 22ad9edd8: pos 99 clean in 1 pass; hard sweep 1359 parked 17.9->2.8 but torso 13.2 at the end (GrapplePose roll memory); yield not clock is the limit; needs a roll-pose fix + 2 author levers"
+  },
+  {
+   "id": "RINGNUM1",
+   "status": "landed",
+   "seat": "john",
+   "agent": "John (chat, seat queue SQ380)",
+   "started": "2026-12-06T02:03",
+   "eta": "next 30-min send",
+   "title": "Real punch distances, action times and steps for the click-the-ring rules",
+   "brief": "ops/research/TASK_RINGNUM1_JOHN.md",
+   "landed": "2026-12-06T04:02",
+   "note": "collected a7b19b369: H/M/L-tagged table; feeds RING2D2"
   }
  ],
  "KNOWBUILD1": {

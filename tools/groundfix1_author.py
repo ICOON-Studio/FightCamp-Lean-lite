@@ -17,6 +17,20 @@ Keys (a JSON file, e.g. docs/groundfix1/keys_989.json):
     Body                                             the whole man moves (all 23 joints)
     Hips                                             Core and both hips move, the legs follow by two-bone on fixed feet
   python tools/groundfix1_author.py docs/groundfix1/keys_989.json  -> assets/grapplemap/authored/989.json
+
+GROUNDFIX2 (S602, ops/research/TASK_GROUNDFIX2.md):
+  POSITIONS: an id 0-600 is a position (ONE keyframe); its keys sit at u 0 and apply whole (no ends to pin) and the copy is
+  written as assets/grapplemap/authored/pos_<id>.json.
+  "start_pos" / "end_pos": "assets/grapplemap/authored/pos_<id>.json" - the move starts / ends ON the authored position: the
+  position's correction (authored - map) is laid on the move's first / last keyframe the way the move holds that position
+  (GrappleGraph.align's swap / mirror / turn, re-done here) and eased out over "pos_span" keyframes (default: the whole move).
+  The keys' own channels stay 0 at both ends, so the join to the authored position is exact.
+  --suggest <trace.txt> [--base <keys.json>] [--out <keys.json>] [--pos 1 (a position: every key at u 0)]: keys from groundfix1_check.gd trace=1 lines (GF_TRACE), the
+  session-only helper of GROUNDFIX1 made a tool: for each limb inside the other man, the joint that moves it (forearm/hand ->
+  wrist, or the elbow when the inside part is near the elbow; upperarm -> elbow; thigh -> knee; shin -> ankle or knee; foot ->
+  ankle; a torso part -> half the depth on each man, Hips for the pelvis, Body for the trunk), keyed at the deepest frame of
+  each quarter keyframe along the trace normal to depth minus CONTACT_M (contact, not clearance), stacked on the base keys'
+  value there. Head / face / neck inside are listed, never keyed (eyes decide). A suggestion: the author reviews it.
 """
 import json
 import os
@@ -89,7 +103,9 @@ def smooth(a):
 
 
 def channel(keys, us):
-    """Offsets (len(us) x 3) for one channel: 0 at both ends, smoothstep between keys."""
+    """Offsets (len(us) x 3) for one channel: 0 at both ends, smoothstep between keys (a position: its keys summed)."""
+    if len(us) == 1:
+        return np.array([sum((np.array(k["off"], float) for k in keys), np.zeros(3))])
     pts = sorted([(us[0], np.zeros(3)), (us[-1], np.zeros(3))] + [(float(k["u"]), np.array(k["off"], float)) for k in keys],
                  key=lambda p: p[0])
     out = []
@@ -106,6 +122,7 @@ def author(spec, frames):
     n = len(frames)
     us = sorted(set(list(range(n)) + [float(x) for x in spec.get("insert", [])]))
     base = [frames[int(u)].copy() if float(u).is_integer() else catmull(frames, u) for u in us]
+    lay_positions(spec, frames, us, base)
     out = [b.copy() for b in base]
     lengths = {}
     for m in (0, 1):
@@ -150,19 +167,160 @@ def author(spec, frames):
     return us, base, out
 
 
+def relabel(f, swap, mirror):
+    men = f[::-1].copy() if swap else f.copy()
+    if mirror:
+        idx = [J[n.replace("Left", "#").replace("Right", "Left").replace("#", "Right")] for n in JOINTS]
+        men = men[:, idx, :].copy()
+        men[:, :, 0] *= -1
+    return men
+
+
+def yaw_fit(a, b):
+    """GrappleGraph._yaw_fit: the turn about Y + shift taking a onto b; returns (fn applying it, mean error)."""
+    ca, cb = a.reshape(-1, 3).mean(0), b.reshape(-1, 3).mean(0)
+    p, q = a.reshape(-1, 3) - ca, b.reshape(-1, 3) - cb
+    sx = float(np.sum(p[:, 0] * q[:, 0] + p[:, 2] * q[:, 2]))
+    sy = float(np.sum(p[:, 2] * q[:, 0] - p[:, 0] * q[:, 2]))
+    best = None
+    for ang in (np.arctan2(sy, sx), -np.arctan2(sy, sx)):
+        c, s_ = np.cos(ang), np.sin(ang)
+        rot = np.array([[c, 0, s_], [0, 1, 0], [-s_, 0, c]])   # Godot Basis(UP, ang)
+        sh = np.array([cb[0], 0, cb[2]]) - rot @ np.array([ca[0], 0, ca[2]])
+        fn = (lambda r, t: (lambda x: x @ r.T + t))(rot, sh)
+        err = float(np.mean(np.linalg.norm(fn(a) - b, axis=-1)))
+        if best is None or err < best[1]:
+            best = (fn, err, rot)
+    return best
+
+
+def lay_positions(spec, frames, us, base):
+    """start_pos / end_pos: the authored position's correction laid on the move's end keyframe, eased out (in place)."""
+    db = None
+    for key, end in (("start_pos", 0), ("end_pos", -1)):
+        if not spec.get(key):
+            continue
+        doc = json.load(open(os.path.join(ROOT, spec[key]), encoding="utf-8"))
+        db = db or load_db()
+        mp = db[int(doc["source_id"])]["frames"][0]
+        ap = np.array(doc["frames"][0], float)
+        tgt = frames[end]
+        best = None
+        for swap in (False, True):
+            for mirror in (False, True):
+                fn, err, _r = yaw_fit(relabel(mp, swap, mirror), tgt)
+                if best is None or err < best[3]:
+                    best = (swap, mirror, fn, err)
+        swap, mirror, fn, err = best
+        delta = fn(relabel(ap, swap, mirror)) - fn(relabel(mp, swap, mirror))
+        span = float(spec.get("pos_span", us[-1]))
+        for f, u in enumerate(us):
+            d = (u - us[0]) if end == 0 else (us[-1] - u)
+            w = 1.0 - smooth(min(max(d / span, 0.0), 1.0))
+            base[f] += delta * w
+        print("GROUNDFIX2_POS %s %s: fit %.1f cm (swap %s mirror %s), correction up to %.1f cm, eased over %.2f keyframes"
+              % (key, spec[key], err * 100, swap, mirror, float(np.max(np.linalg.norm(delta, axis=-1))) * 100, span))
+
+
+CONTACT_M = 0.007
+LIMB_JOINT = {"forearm": ("Wrist", "Elbow"), "hand": ("Wrist", "Wrist"), "upperarm": ("Elbow", "Elbow"),
+              "thigh": ("Knee", "Knee"), "shin": ("Ankle", "Knee"), "foot": ("Ankle", "Ankle")}
+
+
+def suggest(trace_path, base_path, out_path, position=False):
+    import re
+    spec = json.load(open(base_path, encoding="utf-8")) if base_path else {"keys": [], "insert": []}
+    pat = re.compile(r"GF_TRACE (\d+) ([\d.]+) u([\d.]+) man(\d) (\S+) in (\S+) ([\d.]+)cm along([\d.-]+) n\(([-\d.]+),([-\d.]+),([-\d.]+)\)")
+    best, skipped = {}, {}
+    u_last = 0.0
+    for line in open(trace_path, encoding="utf-8", errors="replace"):
+        mu = re.search(r"GF_INFO .*\"keyframes\":(\d+)", line)
+        if mu:
+            u_last = float(int(mu.group(1)) - 1)
+        m = pat.search(line)
+        if not m:
+            continue
+        u, man, limb, part = float(m.group(3)), int(m.group(4)), m.group(5), m.group(6)
+        depth, along = float(m.group(7)) / 100.0, float(m.group(8))
+        n = np.array([float(m.group(9)), float(m.group(10)), float(m.group(11))])
+        if limb.startswith("TORSO:"):
+            joint = "Hips" if limb[6:] == "pelvis" else "Body"
+            push = max(depth - CONTACT_M, 0.0) * 0.5
+        else:
+            kind, side = limb[:-1], {"L": "Left", "R": "Right"}.get(limb[-1:], "")
+            if kind not in LIMB_JOINT or not side:
+                skipped[(man, limb)] = max(skipped.get((man, limb), 0.0), depth)
+                continue
+            far, near = LIMB_JOINT[kind]
+            joint = side + (far if along >= 0.5 else near)
+            push = max(depth - CONTACT_M, 0.0)
+        b = (man, joint, 0.0 if position else round(u * 4) / 4.0)   # a position has one keyframe
+        if b not in best or depth > best[b][0]:
+            best[b] = (depth, n * push, limb, part)
+    base_keys = list(spec["keys"])   # stack on the keys as they were, never on this run's own
+    u_end = u_last or max((b[2] for b in best), default=0.0)
+    added = 0
+    for (man, joint, u), (depth, off, limb, part) in sorted(best.items()):
+        if not position:   # a move's first / last keyframe is its join: a key there moves just inside it
+            u = min(max(u, 0.25), max(u_end - 0.25, 0.25)) if (u <= 0.0 or u >= u_end) else u
+        have = [k for k in base_keys if int(k["man"]) == man and k["joint"] == joint]
+        cur = np.zeros(3)
+        if have:   # the channel's value at u today, so the new key stacks on it
+            grid = sorted(set([0.0, u, 1e9] + [float(k["u"]) for k in have]))
+            cur = channel(have, [0.0] if position else grid)[0 if position else grid.index(u)] if (u > 0 or position) else np.zeros(3)
+            spec["keys"] = [k for k in spec["keys"] if not (int(k["man"]) == man and k["joint"] == joint and float(k["u"]) == u)]
+        spec["keys"].append({"u": u, "man": man, "joint": joint, "off": [round(float(c), 4) for c in cur + off],
+                             "why": "suggested: %s %s in %s %.1f cm, along the trace normal to the surface"
+                             % (["red", "blue"][man], limb, part, depth * 100)})
+        if not float(u).is_integer() and u not in spec.setdefault("insert", []):
+            spec["insert"].append(u)
+        added += 1
+    seen = {}
+    for k in spec["keys"]:   # a clamped key may land on another one's u: the later (deeper-first order kept) wins
+        seen[(int(k["man"]), k["joint"], float(k["u"]))] = k
+    spec["keys"] = list(seen.values())
+    json.dump(spec, open(out_path, "w", encoding="utf-8"), indent=1)
+    print("GROUNDFIX2_SUGGEST %d keys from %s -> %s (%d keys in all)%s" % (added, trace_path, out_path, len(spec["keys"]),
+          "".join("; NOT KEYED %s man%d %.1f cm" % (lb, mn, d * 100) for (mn, lb), d in skipped.items())))
+
+
+def join(pos_path, move_path, end):
+    """--join <pos.json> <move.json> start|end: the authored position against the authored move's first / last keyframe,
+    laid on it the way GrappleGraph.align does (swap / mirror / turn): max and mean joint distance, metres."""
+    a = np.array(json.load(open(os.path.join(ROOT, pos_path), encoding="utf-8"))["frames"][0], float)
+    mv = json.load(open(os.path.join(ROOT, move_path), encoding="utf-8"))
+    b = np.array(mv["frames"][0 if end == "start" else -1], float)
+    best = None
+    for swap in (False, True):
+        for mirror in (False, True):
+            fn, err, _r = yaw_fit(relabel(a, swap, mirror), b)
+            if best is None or err < best[1]:
+                best = (fn(relabel(a, swap, mirror)), err)
+    mx = float(np.max(np.linalg.norm(best[0] - b, axis=-1)))
+    print("GROUNDFIX2_JOIN %s -> %s %s: max %.3f m, mean %.3f m" % (pos_path, move_path, end, mx, best[1]))
+
+
 def main():
+    if sys.argv[1] == "--join":
+        join(sys.argv[2], sys.argv[3], sys.argv[4])
+        return
+    if sys.argv[1] == "--suggest":
+        args = dict(zip(sys.argv[3::2], sys.argv[4::2]))
+        suggest(sys.argv[2], args.get("--base"), args.get("--out", "suggested_keys.json"), args.get("--pos") == "1")
+        return
     spec = json.load(open(sys.argv[1], encoding="utf-8"))
     sid = int(spec["id"])
     seq = load_db()[sid]
     frames = seq["frames"]
     us, base, out = author(spec, frames)
     moved = max(float(np.max(np.linalg.norm(o - b, axis=2))) for o, b in zip(out, base))
-    ends = max(float(np.max(np.linalg.norm(out[0] - frames[0], axis=1))), float(np.max(np.linalg.norm(out[-1] - frames[-1], axis=1))))
+    ends = max(float(np.max(np.linalg.norm(out[0] - frames[0], axis=-1))), float(np.max(np.linalg.norm(out[-1] - frames[-1], axis=-1))))
     doc = {"source_id": sid, "title": seq["title"], "source": "assets/grapplemap/GrappleMap.txt (GrappleMap, public domain)",
            "note": spec.get("note", ""), "keyframe_u": us, "keys": spec["keys"], "insert": spec.get("insert", []),
+           "start_pos": spec.get("start_pos", ""), "end_pos": spec.get("end_pos", ""),
            "max_joint_moved_m": round(moved, 4), "ends_moved_m": round(ends, 4),
            "frames": [[[[round(float(c), 4) for c in v] for v in man] for man in kf] for kf in out]}
-    dst = os.path.join(ROOT, "assets/grapplemap/authored/%d.json" % sid)
+    dst = os.path.join(ROOT, spec.get("out") or "assets/grapplemap/authored/%s%d.json" % ("pos_" if len(frames) == 1 else "", sid))
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     with open(dst, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, separators=(",", ":"))

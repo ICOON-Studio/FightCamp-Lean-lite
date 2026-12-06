@@ -59,7 +59,7 @@
    "worktree": "E:/FightCamp/Lean",
    "brief": "ops/research/TASK_DEFENCE6.md",
    "eta": "3-4 hours",
-   "note": "S602: the rest of queues A/B/C running on the PC (wt_tmp/defence6/chain2.sh, rows*.jsonl); Claude aggregates"
+   "note": "queues A, B done; C: 43 of 56 jobs left after the crash, running (wt_tmp/defence6/chain3.sh)"
   },
   "RESOLVE4B": {
    "id": "RESOLVE4B",
@@ -70,17 +70,7 @@
    "eta": "2-5 h",
    "title": "The four items the verdict screen left unbuilt: live round count, damage chips in the .exe, his answers as counts, History",
    "brief": "ops/research/TASK_RESOLVE4B.md",
-   "note": "his word: 'ziva too'. Its page offers 'Restart to apply' v3.4.0: do not click mid-task"
-  },
-  "LIVEGUARD3": {
-   "id": "LIVEGUARD3",
-   "status": "running",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c1, wt/walk2b)",
-   "started": "2026-12-06T01:26",
-   "eta": "3-5 h",
-   "title": "Waiting men 'still robots' (Q-407): audit the whole body against real film, then one fix",
-   "brief": "ops/research/TASK_LIVEGUARD3.md"
+   "note": "S602 03:10 crash killed the editor; restarted 04:0x, Ziva told to resume from its uncommitted files"
   },
   "PROGRESS6": {
    "id": "PROGRESS6",
@@ -92,32 +82,12 @@
    "title": "Why every upgrade ends fights early: the bot's stamina reserve, the bar re-set, Engine re-sized",
    "brief": "ops/research/TASK_PROGRESS6.md"
   },
-  "RINGNUM1": {
-   "id": "RINGNUM1",
-   "status": "running",
-   "seat": "john",
-   "agent": "John (chat, seat queue SQ380)",
-   "started": "2026-12-06T02:03",
-   "eta": "next 30-min send",
-   "title": "Real punch distances, action times and steps for the click-the-ring rules",
-   "brief": "ops/research/TASK_RINGNUM1_JOHN.md"
-  },
-  "GROUNDFIX2": {
-   "id": "GROUNDFIX2",
-   "status": "running",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c2, wt/kickfight3)",
-   "started": "2026-12-06T02:05",
-   "eta": "2-4 h",
-   "title": "Ground: side control cleaned first, then one hard sweep, timed (re-size the 70 h)",
-   "brief": "ops/research/TASK_GROUNDFIX2.md"
-  },
   "OVERHAND4": {
    "id": "OVERHAND4",
    "status": "running",
    "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c3, wt/overhand4)",
-   "started": "2026-12-06T02:06",
+   "agent": "Opus 5.5 console worker (PC, tab c4, wt/overhand4) - RESTARTED after the 03:10 crash",
+   "started": "2026-12-06T04:02",
    "eta": "3-5 h",
    "title": "Overhand round 4: every pose matched to a real film frame (your 'Still wrong'); poses only",
    "brief": "ops/research/TASK_OVERHAND4.md"
@@ -131,6 +101,16 @@
    "eta": "3-5 h",
    "title": "Second synergy set: Picked Apart, Dead Arm, Cut Off the Ring + stances (your 'Yes, those four')",
    "brief": "ops/research/TASK_SYNERGY2A.md"
+  },
+  "LIVEGUARD4": {
+   "id": "LIVEGUARD4",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c5, wt/walk2b)",
+   "started": "2026-12-06T04:02",
+   "eta": "3-5 h",
+   "title": "Waiting men: more body lean, bounce while moving, hands dropping on feints and slips (your note)",
+   "brief": "ops/research/TASK_LIVEGUARD4.md"
   }
  },
  "codex_budget": {

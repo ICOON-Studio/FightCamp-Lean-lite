@@ -31,9 +31,7 @@ estimate is either confirmed or replaced before anyone plans the ground.
 7. RE-PROJECT: the 15-move and 182-move hours from both clocks (easy 989, hard sweep), by GROUNDVIEW1's depth bands.
 
 ## Contract
-- OWNS: docs/GROUNDFIX2_RESULT.md, docs/groundfix2/** (sheets under 300 KB each), assets/grapplemap/authored/pos_99.json,
-  assets/grapplemap/authored/<sweep id>.json (and one more position file if needed), tools/groundfix1_author.py (the --suggest port),
-  tools/groundfix1_check.gd / groundfix1_film.gd (extend only), ops/previews/s602_groundfix2/ (films, not in git).
+- OWNS: docs/GROUNDFIX2_RESULT.md, docs/groundfix2/**, assets/grapplemap/authored/pos_99.json, assets/grapplemap/authored/pos_376.json, assets/grapplemap/authored/1359.json, tools/groundfix1_author.py, tools/groundfix1_check.gd, tools/groundfix1_film.gd, ops/previews/s602_groundfix2/** (films, not in git). (S602: names filled in after the run - the sweep picked was 1359, its start position 376.)
 - RED_TEST: tools/groundfix1_check.gd id=<sweep> on main (no authored file) reads over the bars - print the line.
 - REGRESSION: `TESTS="bjj_match_test bjj_mat_test file_limits_test" JOBS=2 sh tools/run_tests.sh`; 989 authored still passes.
 - VISUAL: before / after contact sheets top and side, opened by you: both men whole in frame, contact kept, the sweep reads,

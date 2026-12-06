@@ -1,0 +1,73 @@
+{
+ "id": 376,
+ "note": "GROUNDFIX2: position 376 closed guard w/ 100% (the start of sweep 1359), authored once",
+ "insert": [],
+ "keys": [
+  {
+   "u": 0,
+   "man": 1,
+   "joint": "LeftAnkle",
+   "off": [
+    -0.0504,
+    0.1618,
+    0.0853
+   ],
+   "why": "suggested: blue shinL in pelvis 5.2 cm, along the trace normal to the surface"
+  },
+  {
+   "u": 0,
+   "man": 1,
+   "joint": "LeftWrist",
+   "off": [
+    -0.0235,
+    -0.1376,
+    -0.049
+   ],
+   "why": "suggested: blue forearmL in trunk 3.9 cm, along the trace normal to the surface"
+  },
+  {
+   "u": 0,
+   "man": 1,
+   "joint": "RightAnkle",
+   "off": [
+    0.0251,
+    0.1256,
+    -0.0248
+   ],
+   "why": "suggested: blue shinR in trunk 3.7 cm, along the trace normal to the surface"
+  },
+  {
+   "u": 0,
+   "man": 1,
+   "joint": "RightElbow",
+   "off": [
+    0.0798,
+    -0.0983,
+    -0.0742
+   ],
+   "why": "suggested: blue upperarmR in head 9.8 cm, along the trace normal to the surface"
+  },
+  {
+   "u": 0,
+   "man": 1,
+   "joint": "RightKnee",
+   "off": [
+    -0.0044,
+    -0.0527,
+    -0.1251
+   ],
+   "why": "suggested: blue thighR in trunk 4.2 cm, along the trace normal to the surface"
+  },
+  {
+   "u": 0,
+   "man": 1,
+   "joint": "Hips",
+   "off": [
+    -0.0016,
+    -0.0176,
+    -0.036
+   ],
+   "why": "by hand (pass 5): blue thighR 3.5 cm in red trunk near his hip, the knee key cannot reach it (knee stays on its circle): his hips 4 cm along the way out, feet stay crossed"
+  }
+ ]
+}

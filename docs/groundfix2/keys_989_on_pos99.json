@@ -1,0 +1,218 @@
+{
+ "id": 989,
+ "note": "GROUNDFIX2: GROUNDFIX1's 989 keys, the move now starting ON authored position 99 (start_pos)",
+ "insert": [
+  0.25,
+  0.55,
+  0.1,
+  0.7,
+  0.9,
+  1.1,
+  1.3,
+  1.5,
+  1.7,
+  0.8
+ ],
+ "keys": [
+  {
+   "u": 0.25,
+   "man": 1,
+   "joint": "LeftWrist",
+   "off": [
+    -0.01,
+    -0.035,
+    0.02
+   ],
+   "why": "blue's left frame hand 4.4 cm in red's chest: out to the surface along the trace normal"
+  },
+  {
+   "u": 1,
+   "man": 1,
+   "joint": "LeftWrist",
+   "off": [
+    0,
+    -0.045,
+    0.04
+   ],
+   "why": "blue's left frame hand 6.5 cm in red's chest at keyframe 1: to the surface, still on him"
+  },
+  {
+   "u": 0.25,
+   "man": 1,
+   "joint": "RightWrist",
+   "off": [
+    0.061,
+    -0.039,
+    0.006
+   ],
+   "why": "blue's right frame hand in red's hip/chest: to the surface (6.6 cm in) | +2.1cm"
+  },
+  {
+   "u": 0.55,
+   "man": 1,
+   "joint": "RightWrist",
+   "off": [
+    0.058,
+    -0.084,
+    0.045
+   ],
+   "why": "blue's right frame hand in red's hip/chest: to the surface (12 cm in)"
+  },
+  {
+   "u": 0.25,
+   "man": 0,
+   "joint": "RightElbow",
+   "off": [
+    -0.002,
+    0.024,
+    0.033
+   ],
+   "why": "red's right arm across blue's chest: elbow onto the surface, hand stays (3.5 cm in) | +2cm"
+  },
+  {
+   "u": 0.55,
+   "man": 0,
+   "joint": "RightElbow",
+   "off": [
+    0.001,
+    0.029,
+    0.025
+   ],
+   "why": "red's right arm across blue's chest: elbow onto the surface, hand stays (2.5 cm in) | +2.7cm"
+  },
+  {
+   "u": 0.55,
+   "man": 1,
+   "joint": "RightKnee",
+   "off": [
+    -0.031,
+    -0.012,
+    0.007
+   ],
+   "why": "blue's knee coming in against red's hip: knee to the surface, foot stays (2.5 cm in) | +2.4cm"
+  },
+  {
+   "u": 0.1,
+   "man": 1,
+   "joint": "RightWrist",
+   "off": [
+    0.038,
+    -0.035,
+    0.007
+   ],
+   "why": "blue's right frame hand: out of red's chest early (4.3 cm in) | +2.1cm"
+  },
+  {
+   "u": 0.1,
+   "man": 1,
+   "joint": "LeftWrist",
+   "off": [
+    -0.005,
+    -0.015,
+    0.008
+   ],
+   "why": "blue's left frame hand: out early (2.4 cm in)"
+  },
+  {
+   "u": 0.7,
+   "man": 0,
+   "joint": "RightElbow",
+   "off": [
+    0.034,
+    0.02,
+    0.019
+   ],
+   "why": "red's right elbow against blue's hip: to the surface (2.7 cm in) | +2.9cm"
+  },
+  {
+   "u": 0.7,
+   "man": 1,
+   "joint": "RightKnee",
+   "off": [
+    -0.051,
+    -0.019,
+    0.012
+   ],
+   "why": "blue's knee in against red's hip: to the surface (2.8 cm in) | +2.6cm | +2.2cm"
+  },
+  {
+   "u": 0.9,
+   "man": 0,
+   "joint": "RightWrist",
+   "off": [
+    0.001,
+    0.018,
+    0.017
+   ],
+   "why": "red's right hand on blue's chest: to the surface (3.1 cm in)"
+  },
+  {
+   "u": 1.1,
+   "man": 0,
+   "joint": "RightWrist",
+   "off": [
+    0.001,
+    0.017,
+    0.009
+   ],
+   "why": "red's right hand on blue's chest: to the surface (2.5 cm in)"
+  },
+  {
+   "u": 1.3,
+   "man": 0,
+   "joint": "LeftWrist",
+   "off": [
+    -0.007,
+    -0.004,
+    -0.018
+   ],
+   "why": "red's left hand on blue's head: to the surface (2.6 cm in)"
+  },
+  {
+   "u": 1.5,
+   "man": 0,
+   "joint": "LeftWrist",
+   "off": [
+    -0.009,
+    -0.006,
+    -0.025
+   ],
+   "why": "red's left hand on blue's head: to the surface (3.3 cm in)"
+  },
+  {
+   "u": 1.7,
+   "man": 0,
+   "joint": "LeftWrist",
+   "off": [
+    -0.006,
+    -0.006,
+    -0.02
+   ],
+   "why": "red's left hand on blue's head: to the surface (2.8 cm in)"
+  },
+  {
+   "u": 0.9,
+   "man": 0,
+   "joint": "RightElbow",
+   "off": [
+    0.024,
+    0.023,
+    0.017
+   ],
+   "why": "red's right elbow against blue's hip: to the surface (2.5 cm in) | +2.6cm"
+  },
+  {
+   "u": 0.8,
+   "man": 0,
+   "joint": "RightElbow",
+   "off": [
+    0.01,
+    0.008,
+    0.006
+   ],
+   "why": "red's right elbow against blue's hip: to the surface (2.2 cm in)"
+  }
+ ],
+ "start_pos": "assets/grapplemap/authored/pos_99.json",
+ "out": "docs/groundfix2/989_on_pos99.json"
+}

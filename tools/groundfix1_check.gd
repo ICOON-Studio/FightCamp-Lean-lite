@@ -10,6 +10,8 @@ extends "res://tools/groundview1_film.gd"
 ##                          the push-out normal (data space = world space here: place IDENTITY), the keyframe u
 ##   joins=<a>:<b>,...      the joins either side (GV_JOIN), on the authored copy when one is given
 ##   stills=<t>,...  out=<dir>   top and side stills at those times (s), windowed on the hidden desktop only
+## GROUNDFIX2 (S602): a POSITION (one keyframe, ids 0-600) is measured held POS_HOLD_S (as a film holds it); its authored
+## copy is assets/grapplemap/authored/pos_<id>.json (the same lookup: authored=res://...pos_99.json).
 ## Prints GF_JSON {bars row} and GROUNDFIX1_CHECK PASS|FAIL; exit 0 either way (the numbers are the result).
 ##   godot --headless --path . --audio-driver Dummy --script res://tools/groundfix1_check.gd -- id=989 [authored=...] nofilm=1
 
@@ -21,6 +23,7 @@ var gf_times := PackedFloat32Array()
 ## contact kept: each limb's surface gap to the other man's body (torso / head) every frame; < 0 = inside
 const CONTACT_LIMBS := ["forearmL", "forearmR", "upperarmR", "thighR", "shinR"]
 const TOUCH_M := 0.03
+const POS_HOLD_S := 0.5
 var gf_gap := {}
 var gf_stills: Array = []
 var gf_u: Array = []   # the authored copy's keyframes as the original's keyframe index (inserted ones fractional)
@@ -58,6 +61,10 @@ func _initialize() -> void:
 			quit(1)
 			return
 	var seq: Dictionary = gv_db[gf_id]
+	if (seq["frames"] as Array).size() == 1:   # a position: held, two equal keyframes
+		seq = seq.duplicate()
+		seq["frames"] = [seq["frames"][0], seq["frames"][0]]
+		gf_times = PackedFloat32Array([0.0, POS_HOLD_S])
 	var steady: Array = Graph.steady(seq["frames"])
 	var relabel := 0.0
 	for k in steady.size():
@@ -151,8 +158,8 @@ func _measure(seq: Dictionary) -> Dictionary:
 			for k in TRACK.size():
 				(tracks[w][k] as Array).append(_cache[w].get(TRACK[k], Vector3.ZERO))
 		_inside(tin, limb_depth)
-		if gf_trace:
-			_trace(f, t, _u(kt, t))
+		if gf_trace:   # u on the ORIGINAL recording's keyframes (the keys' own u), also on an authored copy
+			_trace(f, t, _orig_u(_u(kt, t)))
 		_gaps()
 	var row := _numbers(tracks, PackedFloat32Array(), length / speed)
 	_inside_numbers(row, tin, limb_depth)
@@ -205,6 +212,13 @@ static func _gap(xs: Array, ys: Array) -> float:
 	return best
 
 
+func _orig_u(au: float) -> float:
+	if gf_u.size() < 2:
+		return au
+	var i := mini(int(floor(au)), gf_u.size() - 2)
+	return lerpf(float(gf_u[i]), float(gf_u[i + 1]), au - i)
+
+
 func _u(kt: PackedFloat32Array, t: float) -> float:
 	for i in kt.size() - 1:
 		if t <= kt[i + 1]:
@@ -217,6 +231,15 @@ func _trace(f: int, t: float, u: float) -> void:
 	if _cache[0].size() < GD.BONES.size() or _cache[1].size() < GD.BONES.size():
 		return
 	var p := [GD.parts(_cache[0]), GD.parts(_cache[1])]
+	for w in 2:   # GROUNDFIX2: torso in torso too (TORSO:<part>), over the torso bar
+		for c in p[w]["torso"]:
+			for bc in p[1 - w]["torso"]:
+				var tp := Geometry3D.get_closest_points_between_segments(c[1], c[2], bc[1], bc[2])
+				var td: float = float(c[3]) + float(bc[3]) - (tp[0] as Vector3).distance_to(tp[1])
+				if td > BAR_TORSO:
+					var tn: Vector3 = ((tp[0] as Vector3) - (tp[1] as Vector3)).normalized()
+					print("GF_TRACE %d %.2f u%.2f man%d TORSO:%s in %s %.1fcm along0.50 n(%.2f,%.2f,%.2f)" % [f, t, u, w, c[0],
+						bc[0], td * 100.0, tn.x, tn.y, tn.z])
 	for w in 2:
 		var body: Array = []
 		for c in p[1 - w]["all"]:
