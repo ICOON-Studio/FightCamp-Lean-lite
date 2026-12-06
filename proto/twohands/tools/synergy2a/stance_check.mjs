@@ -14,7 +14,7 @@ function bout(a, b, seed, stance, on) {
     if (G.phase === 'lead') setLead(G, quickBot.lead(G, r[G.lead]));
     else if (G.phase === 'answer') setAnswer(G, quickBot.answer(G, r[1 - G.cur.k]));
     else if (G.phase === 'react') react(G, quickBot.react(G, r[G.win.who]));
-    else if (G.phase === 'corner') for (const k of [0, 1]) if (G.cornerDone[k] === null) setCorner(G, k, cornerAuto(G, k));
+    else if (G.phase === 'corner') { for (const k of [0, 1]) if (G.cornerDone[k] === null) setCorner(G, k, cornerAuto(G, k)); }
     else throw Error('unexpected phase ' + G.phase);
   }
   assert(G.over, 'bout ends');
