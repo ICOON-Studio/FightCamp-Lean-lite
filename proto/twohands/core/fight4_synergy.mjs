@@ -83,3 +83,18 @@ export function syValue(G, C, k) { if (!syAny() || C.over) return 0; let v = 0;
   if (marksOn() && TUNE.syMkVal) v += TUNE.syMkVal * (((C.f[k].mk || 0) - (G.f[k].mk || 0)) - ((C.f[1 - k].mk || 0) - (G.f[1 - k].mk || 0)));
   if (TUNE.syClock && TUNE.syCdVal) v -= TUNE.syCdVal * ((restOf(C, k) - restOf(G, k)) - (restOf(C, 1 - k) - restOf(G, 1 - k)));
   return v; }
+
+// SYNERGY2A: opt-in opposite-stance odds. Unspecified stance is orthodox; no state
+// is changed here, so same-stance bouts (including their logs) are unchanged.
+// The liver is on the defender's right: in an open stance an orthodox boxer
+// reaches it with his lead left, a southpaw with his rear left.
+export function stanceOdds(G, k, id, hp, cp) {
+  if (!TUNE.stance) return;
+  const f = G.f[k], o = G.f[1 - k], c = CARDS[id];
+  const south = f.stance === 'southpaw', otherSouth = o.stance === 'southpaw';
+  if (south === otherSouth || c.kb) return;
+  if (TUNE.stOpen && (id === 'jab' || id === 'stiff' || id === 'bjab') && !(TUNE.stSparred && f.sparredSouthpaws))
+    hp.push(['open stance jab', -TUNE.stOpen]);
+  if (TUNE.stOpen && c.hand === 'rear' && c.line === 'straight') hp.push(['open stance rear straight', TUNE.stOpen]);
+  if (TUNE.stLiver && c.zone === 'body' && c.hand === (south ? 'rear' : 'lead')) cp.push(['liver side', TUNE.stLiver]);
+}

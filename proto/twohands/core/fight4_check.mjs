@@ -270,7 +270,7 @@ const snap = (G) => JSON.stringify({ ...G, r: 0 });
     const G = at(2), part = (k, id, group, name) => (odds(G, k, id, {}).parts[group].find((p) => p[0] === name) || [0, 0])[1];
     G.f[1].stance = 'southpaw'; Object.assign(TUNE, { stance: 1, stOpen: 10, stLiver: 10, stSparred: 1 });
     t('open stance changes jab and rear straight for both men', part(0, 'jab', 'hit', 'open stance jab') === -10 && part(1, 'bjab', 'hit', 'open stance jab') === -10 && part(0, 'cross', 'hit', 'open stance rear straight') === 10 && part(1, 'cross', 'hit', 'open stance rear straight') === 10);
-    t('liver side is mirrored and limited to the correct hand', part(0, 'bcross', 'crit', 'liver side') === 10 && part(1, 'bhook', 'crit', 'liver side') === 10 && part(0, 'bhook', 'crit', 'liver side') === 0 && part(1, 'bcross', 'crit', 'liver side') === 0);
+    t('liver side is mirrored and limited to the correct hand', part(0, 'bhook', 'crit', 'liver side') === 10 && part(1, 'bcross', 'crit', 'liver side') === 10 && part(0, 'bcross', 'crit', 'liver side') === 0 && part(1, 'bhook', 'crit', 'liver side') === 0);
     G.f[0].sparredSouthpaws = 1;
     t('sparring removes only the jab penalty', part(0, 'jab', 'hit', 'open stance jab') === 0 && part(1, 'jab', 'hit', 'open stance jab') === -10 && part(0, 'cross', 'hit', 'open stance rear straight') === 10);
     G.f[1].stance = 'orthodox';
