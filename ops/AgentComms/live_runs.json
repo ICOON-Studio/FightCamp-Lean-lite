@@ -79,7 +79,8 @@
    "started": "2026-12-06T03:17",
    "eta": "3-5 h",
    "title": "Second synergy set: Picked Apart, Dead Arm, Cut Off the Ring + stances (your 'Yes, those four')",
-   "brief": "ops/research/TASK_SYNERGY2A.md"
+   "brief": "ops/research/TASK_SYNERGY2A.md",
+   "note": "stopped on an Arena error 03:38; nudged 05:3x to carry on"
   },
   "LIVEGUARD4": {
    "id": "LIVEGUARD4",
@@ -90,6 +91,16 @@
    "eta": "3-5 h",
    "title": "Waiting men: more body lean, bounce while moving, hands dropping on feints and slips (your note)",
    "brief": "ops/research/TASK_LIVEGUARD4.md"
+  },
+  "RING2D2": {
+   "id": "RING2D2",
+   "status": "running",
+   "seat": "arena",
+   "agent": "Arena agent (cloud, chat 01a2496c-0005-717b-b755-294a02270a8e)",
+   "started": "2026-12-06T05:36",
+   "eta": "3-5 h",
+   "title": "Ring rules round 2: why ring fights go the distance, pressure fighter in time mode, John's real distances",
+   "brief": "ops/research/TASK_RING2D2.md"
   }
  },
  "codex_budget": {
