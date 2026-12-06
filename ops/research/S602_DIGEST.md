@@ -72,3 +72,10 @@
   and slips"): lean forward 4-9 deg (was 2-5 back; capped so the men never touch), the bounce through steps (hip rhythm 0.3-0.7 s),
   the rear glove dips ~0.3 s mid-slip / mid-feint (was a 1.3 s low shell). Open: slip drop 10.5 v 11.6-25.7 cm, head travel, chest,
   stance. One breach: two windowed renders at once (both clean). Film + Q-S294-412.
+
+## Stage 7 - Arena out for the day; its work moved to the PC
+- Arena hit its daily usage limit (resets 00:17). SYNERGY2A ended FAILED honestly (stance odds built, 37 checks ok; three effects,
+  the outside foot and the probe left): continued on a PC worker from its exact state (wt/synergy2a, tab c6). PROGRESS7 (a real
+  fixed-plan grid on Engine +3 and Sharp hands) launched on a PC worker (wt/progress7, tab c7). RING2D2 opened PR 488 (merge only
+  its final page); DEFENCE7 running while the limit allows.
+- Trap: a draft PR on the mirror is not relayed; the mirror rebuilds commits (not fast-forwardable): take files whole and compare.

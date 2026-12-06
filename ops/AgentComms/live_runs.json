@@ -54,8 +54,8 @@
    "id": "SYNERGY2A",
    "status": "running",
    "seat": "arena",
-   "agent": "Arena agent (cloud, chat 01a2499c-589c-75c0-be70-b602951944e5) - RESTARTED: the first chat (01a248ec) died on Arena errors, its 164 unpushed lines lost",
-   "started": "2026-12-06T06:28",
+   "agent": "Opus 5.5 console worker (PC, tab c6, wt/synergy2a) - continued from Arena (daily limit; Arena FAILED honestly with stance odds done, 3 effects + outside foot + probe left)",
+   "started": "2026-12-06T08:44",
    "eta": "3-5 h",
    "title": "Second synergy set: Picked Apart, Dead Arm, Cut Off the Ring + stances (your 'Yes, those four')",
    "brief": "ops/research/TASK_SYNERGY2A.md",
@@ -90,6 +90,16 @@
    "eta": "2-4 h",
    "title": "Ground: the suggester learns to separate the pair, then an automatic sweep cleans the positions",
    "brief": "ops/research/TASK_GROUNDFIX6.md"
+  },
+  "PROGRESS7": {
+   "id": "PROGRESS7",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c7, wt/progress7)",
+   "started": "2026-12-06T08:44",
+   "eta": "2-4 h",
+   "title": "The two passing upgrades (Engine +3, Sharp hands) under a real fixed-plan grid search",
+   "brief": "ops/research/TASK_PROGRESS7.md"
   }
  },
  "codex_budget": {
