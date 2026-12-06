@@ -111,7 +111,7 @@ static func answers(parent: Control, h: Dictionary, y: float) -> float:
 			row.add_child(tr)
 		var pad: float = 3.0 if i == 0 else 2.0
 		var rim := Kit.box(row, Rect2(-pad, -pad, float(it.w) + 2.0 * pad, ICON.y + 2.0 * pad),
-			Color(0, 0, 0, 0), Kit.GOLD if i == 0 else Palette.F4_HOLO_BADGE, 3 if i == 0 else 2)
+			Palette.F4_CLEAR, Kit.GOLD if i == 0 else Palette.F4_HOLO_BADGE, 3 if i == 0 else 2)
 		rim.name = "Most" if i == 0 else "Rim"
 		if it.t == null:
 			Kit.put(row, str(it.word), 14, Palette.F4_WHITE, Rect2(0, 14.0, float(it.w), 18.0), HORIZONTAL_ALIGNMENT_CENTER)

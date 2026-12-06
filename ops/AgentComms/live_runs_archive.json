@@ -27502,6 +27502,30 @@
    "brief": "ops/research/TASK_PROGRESS6.md",
    "landed": "2026-12-06T06:42",
    "note": "merged ef4452b3c: BOT.reserve is the early-ending cause; early bar +14.9 (v the -1 stamina lever); Engine +3 56.1 PASS, Sharp hands 54.6 cleanest, Heavy 53.3 edge, Engine +2 fails. Fixed-plan check used the house LINES only, not a grid search: the scale-up probe must grid-search"
+  },
+  {
+   "id": "GROUNDFIX3",
+   "status": "landed",
+   "seat": "ziva",
+   "agent": "Ziva (Godot editor hidden, wt/ZIVA_LEAN, branch ziva/groundfix3, chat at 127.0.0.1:7012)",
+   "started": "2026-12-06T06:57",
+   "eta": "2-4 h",
+   "title": "Ground: the pose code's roll memory (the hard sweep ends 13 cm inside the other man)",
+   "brief": "ops/research/TASK_GROUNDFIX3.md",
+   "landed": "2026-12-06T07:15",
+   "note": "write-up on main 9004f68db: premise wrong - the 13.2 v 4.0 is the instrument (carried placement + GrappleLimbs, fps-dependent), GrapplePose fine; red test stays on ziva/groundfix3 -> GROUNDFIX4"
+  },
+  {
+   "id": "GROUNDFIX4",
+   "status": "landed",
+   "seat": "ziva",
+   "agent": "Ziva (Godot editor hidden, wt/ZIVA_LEAN, branch ziva/groundfix4, chat at 127.0.0.1:7012)",
+   "started": "2026-12-06T07:15",
+   "eta": "2-4 h",
+   "title": "Ground: fix the measuring tool (data only, pinned to 1/60), then re-measure every ground number",
+   "brief": "ops/research/TASK_GROUNDFIX4.md",
+   "landed": "2026-12-06T07:33",
+   "note": "merged b62cd81a5: instrument fixed (pure arm, fps-proof, tail test green); 9 of 195 clean on the data; 989 6.3 / pos_99 7.4 / 1359 15.1 cm parked; old passes were the instrument; next: time one data pass on 989"
   }
  ],
  "KNOWBUILD1": {

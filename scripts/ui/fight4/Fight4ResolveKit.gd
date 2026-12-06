@@ -211,7 +211,7 @@ static func mark(layer: Control, at: Vector2, col: Color, word: String) -> Contr
 	var p := Panel.new()
 	p.name = "HitMark"
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var s := box(Color(0, 0, 0, 0) if word == "" else Palette.F4_RGBA_2_3_5_95, col, 6 if word == "" else 4)
+	var s := box(Palette.F4_CLEAR if word == "" else Palette.F4_RGBA_2_3_5_95, col, 6 if word == "" else 4)
 	if word == "":
 		s.set_corner_radius_all(30)
 	p.add_theme_stylebox_override("panel", s)

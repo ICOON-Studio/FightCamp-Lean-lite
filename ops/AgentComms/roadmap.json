@@ -6,11 +6,11 @@
   "id": "S602",
   "owner": "claude",
   "updated": "2026-12-06",
-  "summary": "S602 stage 2 shipped: seven runs merged (filters on the kick hand, synergy set 1 - make him pay passes, the ring engine, the waiting-men audit, the ground's hard sweep, the round count + damage chips in the .exe, overhand round 4 beside real film), a PC crash recovered with nothing lost, a fresh .exe.",
-  "last_working_commit": "c389c431f",
+  "summary": "S602 stage 4 shipped: the ground's numbers were the measuring tool's, not the animation's (GROUNDFIX3) - METHOD line written, the instrument fix GROUNDFIX4 running on Ziva.",
+  "last_working_commit": "47b1cee7f",
   "verified_playable": "Builds/FightCamp.exe 6 Dec 05:44 (RESOLVE4B in): fight4_roundcount / verdict_card / resolve / resolve_fit / resolve_why / screen / rules_match / file_limits PASS on main 8cc5456f4. Web fight page v0.602.2.",
-  "incomplete_blocked": "Running: LIVEGUARD4 (PC tab c5), PROGRESS6 / SYNERGY2A / RING2D2 (Arena), DEFENCE6 queue C (PC background). Waiting on him: Q-411 overhand shape.",
-  "next_action": "Collect as they land: LIVEGUARD4 (film to him), PROGRESS6 (the bar decision feeds the scale-up), SYNERGY2A (needs syPay on/off rows), RING2D2 (then the click flow on the web page on the passing turn mode), DEFENCE6 C (aggregate def6_agg.mjs, write DEFENCE6_RESULT). Overhand: render the 20 runs only on his Q-411 pick. Ground: the roll-pose fix in scripts/grapple is the next ground task (GROUNDFIX2's tail test is its red).",
+  "incomplete_blocked": "Running: LIVEGUARD4 (PC tab c5), GROUNDFIX4 (Ziva), SYNERGY2A / RING2D2 / DEFENCE7 (Arena). Waiting on him: Q-411 overhand.",
+  "next_action": "Collect as they land: LIVEGUARD4 (film to him), GROUNDFIX3 (then GROUNDFIX4: the two author levers, knee swing + whole-man move), SYNERGY2A, RING2D2 (then the click flow on the web page), DEFENCE7. Scale-up probe: Engine +3 / Sharp hands with a real fixed-plan grid search. Overhand runs only on his Q-411 pick.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
    "Q-S294-411 overhand round 4: 4b, 4 or still wrong",
@@ -5628,7 +5628,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-06 05:41 board_sync",
+  "updated": "2026-12-06 07:10 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5910,15 +5910,9 @@
   },
   "working_now": [
    {
-    "title": "Why every upgrade ends fights early: the bot's stamina reserve, the bar re-set, Engine re-sized",
-    "who": "Arena agent (cloud, chat 01a2488d-3786-7de1-b6d2-c0eeef254c76)",
-    "started": "2026-12-06T01:42",
-    "run": "PROGRESS6"
-   },
-   {
     "title": "Second synergy set: Picked Apart, Dead Arm, Cut Off the Ring + stances (your 'Yes, those four')",
-    "who": "Arena agent (cloud, chat 01a248ec-d30f-77ab-b2ee-5bc747331dd8)",
-    "started": "2026-12-06T03:17",
+    "who": "Arena agent (cloud, chat 01a2499c-589c-75c0-be70-b602951944e5) - RESTARTED: the first chat (01a248ec) died on Arena errors, its 164 unpushed lines lost",
+    "started": "2026-12-06T06:28",
     "run": "SYNERGY2A"
    },
    {
@@ -5932,6 +5926,18 @@
     "who": "Arena agent (cloud, chat 01a2496c-0005-717b-b755-294a02270a8e)",
     "started": "2026-12-06T05:36",
     "run": "RING2D2"
+   },
+   {
+    "title": "Defence 7: silk habits that fire, a readable COVER at the right size, the learner at 960 bouts",
+    "who": "Arena agent (cloud, chat 01a2497e-8fd0-7d33-907c-1b68471744ea)",
+    "started": "2026-12-06T05:56",
+    "run": "DEFENCE7"
+   },
+   {
+    "title": "Ground: the pose code's roll memory (the hard sweep ends 13 cm inside the other man)",
+    "who": "Ziva (Godot editor hidden, wt/ZIVA_LEAN, branch ziva/groundfix3, chat at 127.0.0.1:7012)",
+    "started": "2026-12-06T06:57",
+    "run": "GROUNDFIX3"
    }
   ],
   "next": [
@@ -7031,6 +7037,14 @@
     },
     {
      "text": "Beat screen: count + chips",
+     "who": "claude"
+    },
+    {
+     "text": "Defence 6: habits pass bars",
+     "who": "claude"
+    },
+    {
+     "text": "Upgrades 6: Engine +3 passes",
      "who": "claude"
     }
    ],

@@ -10,7 +10,7 @@ Updated 2026-12-06 by claude S294.
 
 **S602 — ?** *(claude)*
 
-S602 stage 2 shipped: seven runs merged (filters on the kick hand, synergy set 1 - make him pay passes, the ring engine, the waiting-men audit, the ground's hard sweep, the round count + damage chips in the .exe, overhand round 4 beside real film), a PC crash recovered with nothing lost, a fresh .exe.
+S602 stage 4 shipped: the ground's numbers were the measuring tool's, not the animation's (GROUNDFIX3) - METHOD line written, the instrument fix GROUNDFIX4 running on Ziva.
 
 ## Next
 

@@ -71,7 +71,7 @@ func _draw_card(s, v: Dictionary, nx: Dictionary, me: int) -> void:
 		pulse.kill()
 	var side: int = int(v.side)
 	var col: Color = Kit.GOLD if side < 0 else (Kit.ME if side == me else Kit.HIM)
-	card = Kit.box(self, R, Color(0.04, 0.05, 0.08, 0.94), col, 6, 3)
+	card = Kit.box(self, R, Palette.F4_RGBA_4_5_8_94, col, 6, 3)
 	card.name = "VerdictCard"
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	# 1: the deciding event, 44 px, in the winner's colour (a long card name steps the size down, never cut)
@@ -95,7 +95,7 @@ func _draw_card(s, v: Dictionary, nx: Dictionary, me: int) -> void:
 	var bw: float = R.size.x - 32.0 - lw - rw - 20.0
 	var tot: int = d0 + d1
 	var f: float = 0.5 if tot == 0 else float(d0) / float(tot)
-	var bar := Kit.box(card, Rect2(bx, y + 12, bw, 12), Color(1, 1, 1, 0.10), Kit.CLEAR, 2)
+	var bar := Kit.box(card, Rect2(bx, y + 12, bw, 12), Palette.F4_RGBA_100_100_100_10, Kit.CLEAR, 2)
 	bar.name = "Tug"
 	if tot > 0:
 		Kit.box(bar, Rect2(0, 0, bw * f, 12), Kit.ME, Kit.CLEAR, 2)
@@ -123,7 +123,7 @@ static func down(rsv: Control, top: Control, k: int) -> void:
 	if s != null and s.hud != null and s.hud.holos[k] != null:
 		ring = s.hud.holos[k].find_child("Head", true, false)
 	if ring != null:
-		ring.modulate = Color(1.0, 0.35, 0.35, 1.0)
+		ring.modulate = Palette.F4_RGBA_100_35_35
 		var r: Rect2 = ring.get_global_rect()
 		at = top.get_global_transform().affine_inverse() * r.get_center()
 	var l := Kit.outline(Kit.put(top, "DOWN", 26, Palette.F4_FF4D5A, Rect2(at - Vector2(50, 16), Vector2(100, 32)), HORIZONTAL_ALIGNMENT_CENTER, "arcade"))

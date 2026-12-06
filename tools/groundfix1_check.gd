@@ -14,6 +14,11 @@ extends "res://tools/groundview1_film.gd"
 ## copy is assets/grapplemap/authored/pos_<id>.json (the same lookup: authored=res://...pos_99.json).
 ## Prints GF_JSON {bars row} and GROUNDFIX1_CHECK PASS|FAIL; exit 0 either way (the numbers are the result).
 ##   godot --headless --path . --audio-driver Dummy --script res://tools/groundfix1_check.gd -- id=989 [authored=...] nofilm=1
+## GROUNDFIX4 (S602): this is the PURE arm - the data on our two men, with BOTH display layers off (the whole-body placement
+## and GrappleLimbs) and the step pinned, and every recording measured from a fresh state (`_fresh`), so the numbers are the
+## data's own and are the same at any frame rate. The game arm (grapple_orbit `game=1`) keeps both layers: that is the pair
+## as drawn. Any authoring round runs the ground gate first (it is where this tool's numbers are covered):
+##   TESTS="grapple_roll_memory_test bjj_match_test bjj_mat_test file_limits_test" JOBS=1 sh tools/run_tests.sh
 
 const AUTH_DIR := "res://assets/grapplemap/authored/"
 
@@ -70,7 +75,9 @@ func _initialize() -> void:
 	for k in steady.size():
 		relabel = maxf(relabel, _gap_max(steady[k], seq["frames"][k]))
 	print("GF_INFO " + JSON.stringify({"id": gf_id, "title": seq["title"], "keyframes": (seq["frames"] as Array).size(),
-		"authored": authored, "steady_relabel_m": snappedf(relabel, 0.001)}))
+		"authored": authored, "steady_relabel_m": snappedf(relabel, 0.001), "arm": "pure place=%s limbs=%s step=%.5f"
+		% ["on" if gv_player.get("_place_on") else "OFF", "on" if gv_player.get("_limbs_on") else "OFF",
+			float(gv_player.get("step_dt"))]}))
 	if not gf_stills.is_empty():
 		await _stills(seq)
 	else:
@@ -131,6 +138,7 @@ static func _gap_max(a: Array, b: Array) -> float:
 
 ## As GROUNDVIEW1's count (the same play, speed and numbers), plus the trace of every frame over the limb bar.
 func _measure(seq: Dictionary) -> Dictionary:
+	_fresh()   # GROUNDFIX4: this recording measured on its own (the data's own solve, no carried layer or memory)
 	gv_player.play(seq, gv_poses, Player.pair_scale(gv_legs), Transform3D.IDENTITY)
 	if gf_times.size() == (seq["frames"] as Array).size():
 		gv_player.play_frames(Graph.steady(seq["frames"]), gf_times)
@@ -264,6 +272,7 @@ func _trace(f: int, t: float, u: float) -> void:
 ## Top and side stills at the given times: one fixed side (across the pair at the start), the top view heads up for man 0.
 func _stills(seq: Dictionary) -> void:
 	DirAccess.make_dir_recursive_absolute(out_dir)
+	_fresh()
 	gv_player.play(seq, gv_poses, Player.pair_scale(gv_legs), Transform3D.IDENTITY)
 	if gf_times.size() == (seq["frames"] as Array).size():
 		gv_player.play_frames(Graph.steady(seq["frames"]), gf_times)

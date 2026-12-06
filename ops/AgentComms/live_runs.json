@@ -91,15 +91,15 @@
    "title": "Defence 7: silk habits that fire, a readable COVER at the right size, the learner at 960 bouts",
    "brief": "ops/research/TASK_DEFENCE7.md"
   },
-  "GROUNDFIX3": {
-   "id": "GROUNDFIX3",
+  "GROUNDFIX5": {
+   "id": "GROUNDFIX5",
    "status": "running",
    "seat": "ziva",
-   "agent": "Ziva (Godot editor hidden, wt/ZIVA_LEAN, branch ziva/groundfix3, chat at 127.0.0.1:7012)",
-   "started": "2026-12-06T06:57",
-   "eta": "2-4 h",
-   "title": "Ground: the pose code's roll memory (the hard sweep ends 13 cm inside the other man)",
-   "brief": "ops/research/TASK_GROUNDFIX3.md"
+   "agent": "Ziva (Godot editor hidden, wt/ZIVA_LEAN, branch ziva/groundfix5, chat at 127.0.0.1:7012 - its context was 86% at launch: a new chat if it runs out)",
+   "started": "2026-12-06T07:34",
+   "eta": "1-3 h",
+   "title": "Ground: time ONE cleaning pass on the real data (side control, then the shrimp escape)",
+   "brief": "ops/research/TASK_GROUNDFIX5.md"
   }
  },
  "codex_budget": {

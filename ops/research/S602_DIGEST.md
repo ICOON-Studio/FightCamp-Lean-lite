@@ -38,3 +38,23 @@
   fake and slips not still like robot" -> LIVEGUARD4 (tab c5).
 - Build exported 05:44 with RESOLVE4B; WHAT_TO_TRY.txt updated (it had not been since S597).
 - Trap: a brief's OWNS must be one line of real paths (3 merges flagged for notes / placeholders); `| tail && git merge` merges on defects.
+
+## Stage 3 - Defence 6 finished, upgrades re-sized, the ground fix sent to Ziva
+- DEFENCE6 finished on the PC and written up by Claude (docs/DEFENCE6_RESULT.md): habits can be learned - the knower 71.5, the
+  learner 55.2 v the hedge (bars 58 / 55), no fixed plan farms them (47.9 of 56); silk habits under-followed (54-58), ghost_1 never
+  fires, iron 57.5 by style predates the habits -> DEFENCE7 on Arena (chat 01a2497e).
+- PROGRESS6 merged ef4452b3c: BOT.reserve is why every edge ends fights early (off: +9.2); early bar re-set to +14.9 against the -1
+  stamina lever; Engine +3 56.1 (best), Sharp hands 54.6 (cleanest, +6.1), Heavy 53.3 (edge), Engine +2 fails. Its fixed-plan check
+  used the house LINES only: the scale-up probe must grid-search.
+- RING2D2 launched on Arena with John's numbers (toe-to-target converted to centre distance first).
+- SYNERGY2A's first chat died on Arena errors (164 unpushed lines lost) -> restarted in chat 01a2499c, told to push every step.
+- GROUNDFIX3 to Ziva: GrapplePose's roll memory (the sweep 13.2 cm whole v 4.0 alone), red test first, GrapplePose.gd only.
+
+## Stage 4 - the ground's instrument was the fault, not the pose
+- GROUNDFIX3 (Ziva) FAILED honestly and overturned the brief: GrapplePose's trunk memory never engages (unwind 0.00 on 1359 and on
+  119 ground moves); the sweep's 13.2 v 4.0 is GrapplePlayer's carried placement + GrappleLimbs, ON inside the tools' "pure" arm and
+  frame-rate dependent (pos_99 1.7 cm at 30 fps, 5.2 at 240, 7.4 with the placement off). Write-up on main 9004f68db; its red test
+  stays on ziva/groundfix3 (would add a red to the nightly).
+- METHOD line added to NEXT_SESSION_PROMPT (CLAUDE.md item 8): ground truth work measures the DATA, not the drawn pair.
+- Claude decided its open question: the pure arm measures with both display layers off, the game arm keeps them at 1/60.
+  GROUNDFIX4 (Ziva): fix the instrument, the red test green at 30 / 60 / 120 fps, re-measure every ground number, re-project the 182.

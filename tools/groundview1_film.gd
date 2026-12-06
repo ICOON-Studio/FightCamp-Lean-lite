@@ -5,6 +5,13 @@ extends "res://tools/grapple_orbit.gd"
 ## on the fight's own ring (RingSet), filmed by a camera that is the fight's side view while they stand and RISES over RISE_S
 ## (eased, no cut) to a top-down view TOP_OFF_M off the vertical when a move takes them to the mat - heads up the screen for
 ## the man on top, both bodies whole in frame with MARGIN each side; it comes back down the same way on a stand-up.
+## S602 GROUNDFIX4 ("ground truth work measures the DATA, not the drawn pair"): this arm measures the data and nothing else.
+## The two carried DISPLAY layers are OFF - GrappleDrawn.track's whole-body placement (GrapplePlayer._place, which pushed the
+## raw guard apart and then outlived it) and GrappleLimbs' offsets; and the step is PINNED (GAME_STEP_S for the player, 1/FPS
+## for the poses, which is the game's own elapsed time per measured frame), because the placement's rate used the real frame
+## time and made every number depend on the machine's speed (GROUNDFIX3: pos_99's parked limb 1.7/1.8/2.7/5.2 cm at fixed
+## 30/60/120/240 fps). The pose memory (`_mem`) is emptied at every recording's own start, so each move is measured alone.
+## The game arm (`game=1` in grapple_orbit.gd) keeps both layers and its own pinned step - that is the pair as drawn.
 ## Measured on the men as drawn with grapple_orbit.gd's own numbers (this script extends it): torso_in_m, limb_park_m and
 ## the one-frame pop spike_m, against GRAPPLEFIX1's bars (BAR_*); a chain over a bar is filmed anyway and its worst number
 ## printed (GV_JSON), the proof stays honest. Every frame checks both men's joints inside the picture (out_frames).
@@ -37,6 +44,9 @@ const CARD_HOLD_S := 0.4
 const BAR_TORSO := 0.03
 const BAR_PARK := 0.02
 const BAR_POP := 0.03
+## S602 GROUNDFIX4: this arm's step (the game's own frame time) and the display layers it must not lay on.
+const GAME_STEP_S := 1.0 / 60.0
+const PURE_LAYERS := false
 
 var gv_poses: Array = []
 var gv_legs: Array = []
@@ -127,10 +137,24 @@ func _setup() -> void:
 	gv_player = Player.new()
 	gv_player.set("contact", false)   # PURE: the recording, nothing laid on top
 	gv_player.set("paused", true)     # in the tree (its transforms read right), moved only by seek()
+	gv_player.set("_place_on", PURE_LAYERS)   # GROUNDFIX4: the whole-body placement is a display layer, not the data
+	gv_player.set("_limbs_on", PURE_LAYERS)   # and so are GrappleLimbs' offsets
+	gv_player.set("step_dt", GAME_STEP_S)     # pinned: no number may depend on the machine's frame time
 	root.add_child(gv_player)
 	gv_graph = Graph.new()
 	gv_db = DB.load_db()
 	await process_frame
+	print("GV_ARM pure place=%s limbs=%s step=%.5f pose_step=%.5f contacts=%s" % [
+		"on" if gv_player.get("_place_on") else "OFF", "on" if gv_player.get("_limbs_on") else "OFF",
+		float(gv_player.get("step_dt")), float(gv_poses[0].get("step_dt")), "on" if gv_player.get("contact") else "OFF"])
+
+
+## S602 GROUNDFIX4: a recording measured on its own - the player's carried layers back to rest and the pose memory emptied,
+## so the pose drawn this frame is the DATA's own solve and never the last move's (groundfix1_check and the count arm call it).
+func _fresh() -> void:
+	gv_player.reset_layers()
+	for p in gv_poses:
+		p.set("_mem", {})
 
 
 func _tok(tok: String) -> Dictionary:
@@ -187,6 +211,7 @@ func _plan(toks: Array, card: bool) -> Dictionary:
 
 
 func _chain_film(toks: Array, name: String, card: bool = false) -> Dictionary:
+	_fresh()   # GROUNDFIX4: a chain / card measured on its own starts from the data, not from the last one's state
 	var built := _plan(toks, card)
 	var plan: Array = built["plan"]
 	if plan.size() < 3:
@@ -420,6 +445,7 @@ func _count(ids: Array) -> void:
 			print("GV MISSING ", id)
 			continue
 		var seq: Dictionary = gv_db[int(m["idx"])]
+		_fresh()   # GROUNDFIX4: every move alone (the count's numbers no longer depend on the order of the ids)
 		gv_player.play(seq, gv_poses, Player.pair_scale(gv_legs), Transform3D.IDENTITY)
 		var length: float = gv_player.length_s()
 		var speed := maxf(1.0, length / PLAY_MAX_S)

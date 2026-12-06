@@ -63,6 +63,11 @@ ops/research/HANDOVERS_S586_S597.md.
 
 
 ## METHOD (quote in the first message)
+- GROUND (S602, GROUNDFIX3 - Ziva): GROUND TRUTH WORK MEASURES THE DATA, NOT THE DRAWN PAIR. GrapplePlayer's carried placement
+  and GrappleLimbs were ON inside the tools' "pure" arm, frame-rate dependent, and they decided the numbers (the sweep's 13.2 v 4.0;
+  pos_99 1.7 at 30 fps, 5.2 at 240, 7.4 cm with the placement off). GROUNDFIX4 (merged b62cd81a5) fixed the instrument:
+  on the data only 9 of 195 are clean (989 6.3 cm, pos_99 7.4, 1359 15.1 parked). Next: time ONE authoring pass of 989 on the pure
+  arm (GROUNDFIX5) before any hours are promised; GROUNDFIX1/2's clock and yield table are void.
 - OVERHAND (S600): THE SHAPE COMES FROM A REAL OVERHAND AND THE ELBOW IS KEYED, NOT A RULER OF MINE. Rounds 1 and 2 passed rulers I
   invented and he rejected both (Q-S294-392 "Needs changes": "tewrriblethe elbow needs to extend to the outside not like your
   angle", "wtf is that", "lmao wtf"). Round 3 keys the elbow (ops/Tools/cascadeur/overhand3/author.py: EL_LOAD / EL_TOP / EL_MID /
