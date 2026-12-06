@@ -8,10 +8,10 @@
 // The HEDGER picks uniformly among the legal plans (the no-thinking floor: the thinking premium is house v hedger).
 import { CARDS, TUNE, rngOf, dmgOf, odds, punchesAt, ansKey, hurtHead, hurtBody, mvOf } from './fight4_rules.mjs';
 import { planCost } from './fight4_bots.mjs';
-import { RT, ringPlansOf, setLead, setAnswer, react, answers, dist, fallOff, budgetOf, planTime } from './ring2d_rules.mjs';
+import { RT, ringPlansOf, setLead, setAnswer, react, answers, dist, fallOffFor, stepLenFor, budgetOf, planTime } from './ring2d_rules.mjs';
 import { tileD, distCM, roomCM, roped, makeWalker, updateShim } from './ring2d_geom.mjs';
 
-export const RBOT = { N: 8, K: 2, noise: 2.5, home: 0.35, ropes: 1.2, lead: 1.0, kd: 9, pts: 2, st: 0.06, cap: 140, reserve: 6 };   /* reserve: fight4's LOCK1AP pacing */
+export const RBOT = { N: 8, K: 2, noise: 2.5, home: 0.35, ropes: 1.2, lead: 1.0, kd: 9, pts: 2, st: 0.06, cap: 140, reserve: 6, def: 0 };   /* reserve: fight4's LOCK1AP pacing; def: THE RING2D2 EARLY FIX - points on the defensive answers (see docs/RING2D2_RESULT.md) */
 const pick = (list, r) => list[Math.floor(r() * list.length)];
 const some = (list, n, r) => { const out = [], pool = [...list]; while (out.length < n && pool.length) out.push(pool.splice(Math.floor(r() * pool.length), 1)[0]); return out; };
 const seedOf = (r) => Math.floor(r() * 1e9) + 1;
@@ -44,11 +44,11 @@ function habitAns(C, u) { const o = 1 - C.lead, h = C.hab[o], A = answers(C);
 // THE CHEAP LOOK: what a plan is worth on paper - punches at their beats, the answer's stop, where he ends up standing
 const OMEMO = new Map();
 function cheapOdds(G, k, id, w) { const f = G.f[k], o = G.f[1 - k], T = TUNE;
-  const key = [f.id, o.id, id, tileD(w), roped(w, 1 - k) ? 1 : 0, f.st <= T.tired ? 1 : 0, o.st <= T.tired ? 1 : 0, (f.head <= f.headMax * T.hurt) ? 1 : 0, (o.head <= o.headMax * T.hurt) ? 1 : 0, (o.body <= o.bodyMax * T.hurt) ? 1 : 0, f.broken ? 1 : 0, f.gm <= 0 ? 1 : 0, G.turnMode].join('/');
+  const key = [RT.nums, RT.spotOn, f.id, o.id, id, tileD(w), roped(w, 1 - k) ? 1 : 0, f.st <= T.tired ? 1 : 0, o.st <= T.tired ? 1 : 0, (f.head <= f.headMax * T.hurt) ? 1 : 0, (o.head <= o.headMax * T.hurt) ? 1 : 0, (o.body <= o.bodyMax * T.hurt) ? 1 : 0, f.broken ? 1 : 0, f.gm <= 0 ? 1 : 0, G.turnMode].join('/');
   let v = OMEMO.get(key); if (v === undefined) { v = odds(w, k, id, { def: { t: 'none' } }); if (OMEMO.size > 60000) OMEMO.clear(); OMEMO.set(key, v); }
   return v; }
 function cheapScore(G, k, plan, home, style) { const w = { ...G, x: [...G.x], f: G.f.map((x) => ({ ...x })), cur: null };
-  const mv = mvOf(plan), c = plan.combo, fi = plan.feint ? plan.fi || 0 : -1, mini = makeWalker(G, k, RT.turnFrac);
+  const mv = mvOf(plan), c = plan.combo, fi = plan.feint ? plan.fi || 0 : -1, mini = makeWalker(G, k, RT.turnFrac, stepLenFor(G, k));
   const room0 = roomCM(G, 1 - k);
   let v = 0, end = tileD(G);
   for (let i = 0; i < mv.length; i++) { for (const st of mv[i]) if (mini.step(st, false)) break;
@@ -56,7 +56,7 @@ function cheapScore(G, k, plan, home, style) { const w = { ...G, x: [...G.x], f:
     updateShim(w);
     if (i < c.length) { mini.beat(); const b = mini.beats[i];
       if (b && i !== fi) { const od = cheapOdds(G, k, c[i], w);   /* the faked card never lands: it is priced where it is faked, not as a punch */
-        if (od.reach) v += ((od.hit - od.crit) * od.dmg + od.crit * od.critDmg) / 100 * fallOff(b.d, c[i]); } } }
+        if (od.reach) v += ((od.hit - od.crit) * od.dmg + od.crit * od.critDmg) / 100 * fallOffFor(G, k, b.d, c[i]); } } }
   if (fi >= 0) v -= 1.6;   /* a feint against a blocker is a free counter for him (feintPunish) - it has to pay for that risk */
   end = mini.beats.length ? mini.beats[mini.beats.length - 1].tile : tileD(G);
   v -= RBOT.home * Math.abs(clamp01(end) - home);
@@ -76,7 +76,8 @@ export function ansPick(G, r, w = 1, style) { const cur = G.cur, k = 1 - cur.k, 
       return inc; };
     let best = A[0], bv = -1e9;
     for (const a of A) { let v = stopped(a) - 0.25 * a.cost;
-      if (a.t === 'trade') { const od = odds(G, k, a.id, { def: { t: 'none' } }), spot = fallOff(distCM(G), a.id);
+      if (RBOT.def && ['block', 'slip', 'roll', 'clinch'].includes(a.t)) v += RBOT.def;   /* THE RING2D2 EARLY FIX: defense pays - the trace's answer mix (ring trades 46%, f4 defends 60%) is what starves the ring's volume and endings */
+      if (a.t === 'trade') { const od = odds(G, k, a.id, { def: { t: 'none' } }), spot = fallOffFor(G, k, distCM(G), a.id);
         if (od.reach) v += ((od.hit - od.crit) * od.dmg + od.crit * od.critDmg) / 100 * spot + (left.length && CARDS[a.id].w <= CARDS[left[0]].w ? 1.5 : 0); }
       if (a.t === 'clinch' && (hurtHead(f) || hurtBody(f))) v += 2; if (a.t === 'clinch' && tileD(G) <= 1 && f.st < L.st) v += 0.8;
       if (a.t === 'back') { const room = roomCM(G, k); v += room >= 60 ? 0.6 : -1.5; }
@@ -105,7 +106,7 @@ function houseBot(home, style) {
   const react = (G, r) => { const w = G.win, who = w.who, f = G.f[who], o = G.f[1 - who];
     let best = w.opts[w.opts.length - 1], bv = -1e9;
     for (const c of w.opts) { let v = 0;
-      if (c.t === 'counter' || c.t === 'press') { const od = odds(G, who, c.id, { def: { t: 'none' }, counter: c.t === 'counter' }), spot = fallOff(distCM(G), c.id);
+      if (c.t === 'counter' || c.t === 'press') { const od = odds(G, who, c.id, { def: { t: 'none' }, counter: c.t === 'counter' }), spot = fallOffFor(G, who, distCM(G), c.id);
         if (od.reach) v = ((od.hit - od.crit) * od.dmg + od.crit * od.critDmg) / 100 * spot * (c.t === 'counter' ? 1.0 : 1.0); else v = -3; }
       else if (c.t === 'fire') v = 1.2; else if (c.t === 'cover') v = 1.0; else if (c.t === 'clinch') v = (hurtHead(f) || hurtBody(f) ? 1.6 : 0.7); else if (c.t === 'bank') v = f.st < 4 ? 0.9 : 0.2; else v = 0.4;   /* keep / stay */
       v += (r() - 0.5) * RBOT.noise * 0.4; if (v > bv) { bv = v; best = c; } }

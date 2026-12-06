@@ -61,16 +61,6 @@
    "brief": "ops/research/TASK_SYNERGY2A.md",
    "note": ""
   },
-  "RING2D2": {
-   "id": "RING2D2",
-   "status": "running",
-   "seat": "arena",
-   "agent": "Arena agent (cloud, chat 01a2496c-0005-717b-b755-294a02270a8e)",
-   "started": "2026-12-06T05:36",
-   "eta": "3-5 h",
-   "title": "Ring rules round 2: why ring fights go the distance, pressure fighter in time mode, John's real distances",
-   "brief": "ops/research/TASK_RING2D2.md"
-  },
   "DEFENCE7": {
    "id": "DEFENCE7",
    "status": "running",
@@ -91,16 +81,6 @@
    "title": "The two passing upgrades (Engine +3, Sharp hands) under a real fixed-plan grid search",
    "brief": "ops/research/TASK_PROGRESS7.md"
   },
-  "LIVEGUARD5": {
-   "id": "LIVEGUARD5",
-   "status": "running",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c8, wt/walk2b)",
-   "started": "2026-12-06T09:52",
-   "eta": "3-5 h",
-   "title": "Waiting men round 3 (your 'Better, still stiff'): small steps in the wait, head and breath, slip glove",
-   "brief": "ops/research/TASK_LIVEGUARD5.md"
-  },
   "GROUNDFIX7": {
    "id": "GROUNDFIX7",
    "status": "running",
@@ -111,15 +91,25 @@
    "title": "Ground: a head / face lever, the last 94 positions, then the moves' own keys",
    "brief": "ops/research/TASK_GROUNDFIX7.md"
   },
-  "CUP598R2": {
-   "id": "CUP598R2",
+  "READSTRIP2": {
+   "id": "READSTRIP2",
    "status": "running",
    "seat": "claude",
-   "agent": "cup.mjs round 2 on CUR (opus, fable, john) serve=8799 - watch live at 127.0.0.1:8799",
-   "started": "2026-12-06T12:12",
-   "eta": "30-60 min",
-   "title": "The cup, round 2 on the latest rules (his 'continue the tournament')",
-   "brief": "ops/research/cup598/STATUS.md"
+   "agent": "Opus 5.5 console worker (PC, tab c2 of S603, wt/readstrip2)",
+   "started": "2026-12-06T12:45",
+   "eta": "2-4 h",
+   "title": "The ? strip's balance probe (his 'did the ?-?-?-? format pass balance')",
+   "brief": "ops/research/TASK_READSTRIP2.md"
+  },
+  "LOCK2": {
+   "id": "LOCK2",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c3 of S603, wt/lock2)",
+   "started": "2026-12-06T13:20",
+   "eta": "3-5 h",
+   "title": "Lock the fight, round 2: the lead, crit stack, tired defence, judges, the roll log",
+   "brief": "ops/research/TASK_LOCK2.md"
   }
  },
  "codex_budget": {

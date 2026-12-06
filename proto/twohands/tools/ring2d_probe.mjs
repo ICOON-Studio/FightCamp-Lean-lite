@@ -9,10 +9,10 @@
 import os from 'node:os'; os.setPriority(os.constants.priority.PRIORITY_LOW);
 import fs from 'node:fs';
 import { rngOf, onRopes as f4Ropes } from '../core/fight4_rules.mjs';
-import { newGame as rNew, setLead, setAnswer, react, setRT, RPOOL } from '../core/ring2d_rules.mjs';
+import { newGame as rNew, setLead, setAnswer, react, setRT, RT, RPOOL } from '../core/ring2d_rules.mjs';
 import { newGame as fNew, setLead as fLead, setAnswer as fAnswer, react as fReact } from '../core/fight4_rules.mjs';
 import { oddsBot, randomBot } from '../core/fight4_bots.mjs';
-import { HOUSE, hedger, fixedBot } from '../core/ring2d_bots.mjs';
+import { HOUSE, hedger, fixedBot, RBOT } from '../core/ring2d_bots.mjs';
 
 const arg = Object.fromEntries(process.argv.slice(2).map((x) => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1)]; }));
 const RHOME = { chaser: 'chaser', outboxer: 'outboxer', reader: 'reader' };   /* the ring styles are the fighters */
@@ -110,7 +110,7 @@ function runGrid(n, seed, opt) { const rows = []; let ci = 0;
     rows.push({ cfg: `${cfg.step} ${cfg.combo.join('+')} / ${wantTxt(cfg)}`, share: Math.round((1000 * w) / Math.max(1, tot)) / 10 }); ci++; }
   return rows; }
 
-if (arg.agg) { const dir = 'docs/ring2d1', arms = fs.readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'probe.json').map((f) => JSON.parse(fs.readFileSync(`${dir}/${f}`)));
+if (arg.agg) { const dir = arg.dir || 'docs/ring2d1', arms = fs.readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'probe.json' && f !== 'trial.json').map((f) => JSON.parse(fs.readFileSync(`${dir}/${f}`)));
   arms.sort((a, b) => (a.arm > b.arm ? 1 : -1));
   const f4 = arms.find((x) => x.arm === 'f4'), pc = (x) => `${x}%`;
   console.log(`RING2D1 PROBE - ${arms.reduce((t, a) => t + a.bouts, 0)} bouts (${arms.map((a) => `${a.arm} ${a.bouts}`).join(', ')})`);
@@ -124,17 +124,50 @@ if (arg.agg) { const dir = 'docs/ring2d1', arms = fs.readdirSync(dir).filter((f)
   console.log(`\nwrote ${dir}/probe.json`); process.exit(0); }
 
 const arm = arg.arm || 'slots', n = +(arg.n || 36), seed = +(arg.seed || 1);
-const rot = { slots: { turnMode: 'slots', angle: 0 }, slotsA: { turnMode: 'slots', angle: 1 }, time: { turnMode: 'time', angle: 0 }, timeA: { turnMode: 'time', angle: 1 }, carry: { turnMode: 'carry', angle: 0 }, carryA: { turnMode: 'carry', angle: 1 } };
-if (arm !== 'f4' && !rot[arm]) throw new Error('no arm ' + arm);
-const opt = rot[arm] || {}; if (opt.turnMode) setRT({ turnMode: opt.turnMode });
-if (arm !== 'f4') setRT({ spotOn: 1 });   /* the ring arms play with the sweet spots on (RT.spotOn defaults 0 = today's behaviour) */
-if (arg.premOnly) { const dir = 'docs/ring2d1', p = `${dir}/${arm}.json`, res = JSON.parse(fs.readFileSync(p));   /* fill the thinking premium into a previously run arm JSON without redoing the bouts */
+/* RING2D2 arms: the three turn modes x angle, each on R2D1's numbers (the merged engine) and on John's ('j'), each
+   without and with the fixes ('f'; sizes come from fixE / fixP / reserve args, 0 = off). The f4 arm is untouched. */
+const ARMS = { f4: { f4: 1 },
+  slots: { turnMode: 'slots', angle: 0 }, slotsA: { turnMode: 'slots', angle: 1 },
+  time: { turnMode: 'time', angle: 0 }, timeA: { turnMode: 'time', angle: 1 },
+  carry: { turnMode: 'carry', angle: 0 }, carryA: { turnMode: 'carry', angle: 1 },
+  slotsAj: { turnMode: 'slots', angle: 1, nums: 'john' }, timeAj: { turnMode: 'time', angle: 1, nums: 'john' }, carryAj: { turnMode: 'carry', angle: 1, nums: 'john' },
+  slotsAf: { turnMode: 'slots', angle: 1, nums: 'r2d1', fix: 1 }, timeAf: { turnMode: 'time', angle: 1, nums: 'r2d1', fix: 1 }, carryAf: { turnMode: 'carry', angle: 1, nums: 'r2d1', fix: 1 },
+  slotsAfj: { turnMode: 'slots', angle: 1, nums: 'john', fix: 1 }, timeAfj: { turnMode: 'time', angle: 1, nums: 'john', fix: 1 }, carryAfj: { turnMode: 'carry', angle: 1, nums: 'john', fix: 1 } };
+const spec = ARMS[arm]; if (!spec) throw new Error('no arm ' + arm);
+const dir = arg.dir || (arg.trial ? 'docs/ring2d2' : 'docs/ring2d1');   /* RING2D2's artifacts live in docs/ring2d2 (dir= overrides) */
+if (arg.trial) {   /* the one-rep trial (the task's feedback loops): 20 bouts, slots + angle with John's numbers */
+  setRT({ nums: arg.nums || 'john', turnMode: 'slots', angle: 1, spotOn: 1, lunge: +(arg.lunge || 0) });
+  if (arg.reserve) RBOT.reserve = +arg.reserve;
+  const W = {}; let early = 0, rounds = 0, kds = 0, landed = 0, thrown = 0;
+  for (let i = 0; i < 20; i++) { const [a, b] = PAIRS[i % 9], corner = Math.floor(i / 9) % 2, s = 900000 + i, A = corner ? b : a, Bm = corner ? a : b, kA = corner ? 1 : 0;
+    const G = rNew(A, Bm, s), r = rngOf(s * 7 + 3); drive(G, [HOUSE[G.f[0].id], HOUSE[G.f[1].id]], r);
+    if (!G.how.startsWith('the judges')) early++; rounds += G.round; kds += G.kds[0] + G.kds[1]; thrown += G.f[0].thrownN + G.f[1].thrownN; landed += G.f[0].landedN + G.f[1].landedN;
+    const w = G.winner < 0 ? 0.5 : G.winner === kA ? 1 : 0, stA = kA === 0 ? G.f[0].style : G.f[1].style;
+    (W[stA] ||= [0, 0]); W[stA][0] += w; W[stA][1]++; }
+  const res = { trial: 1, bouts: 20, turnMode: 'slots', angle: 1, nums: RT.nums, fixes: { lunge: RT.lunge, reserve: RBOT.reserve },
+    styles: Object.fromEntries(Object.entries(W).map(([k, v]) => [k, Math.round((1000 * v[0]) / v[1]) / 10])),
+    early: Math.round((1000 * early) / 20) / 10, rounds: Math.round((100 * rounds) / 20) / 100, kds: Math.round((100 * kds) / 20) / 100,
+    thrownAR: Math.round((100 * thrown) / (rounds * 2)) / 100, landedAR: Math.round((100 * landed) / (rounds * 2)) / 100, offspot: RT.spotOn ? 1 : 0 };
+  fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(`${dir}/trial.json`, JSON.stringify(res, null, 1));
+  console.log(`RING2D2 TRIAL 20 bouts slots+angle nums=${RT.nums} lunge=${RT.lunge} reserve=${RBOT.reserve}: styles ${JSON.stringify(res.styles)}; early ${res.early}%; rounds ${res.rounds}; kds ${res.kds}; thr/ld ${res.thrownAR}/${res.landedAR} -> ${dir}/trial.json`);
+  process.exit(0); }
+const opt = { turnMode: spec.turnMode, angle: spec.angle };
+setRT({ nums: spec.nums || 'r2d1', ...(opt.turnMode ? { turnMode: opt.turnMode } : {}), ...(arm !== 'f4' ? { spotOn: 1 } : {}) });   /* the ring arms play with the sweet spots on (RT.spotOn defaults 0 = today's behaviour) */
+if (arg.reserve) RBOT.reserve = +arg.reserve;   /* the pacing size (the trace's second cause) */
+if (arg.lunge) setRT({ lunge: +arg.lunge });   /* the press fix: the pressure fighter closes with John's lunge */
+if (arg.backSur) setRT({ backSurcharge: +arg.backSur });   /* the press fix: the outboxer's time price for backing up */
+if (arg.missSlots) setRT({ missSlots: +arg.missSlots });   /* the early fix: the re-lead earns extra slots when he made him miss */
+if (arg.def) RBOT.def = +arg.def;   /* the early fix: points on the defensive answers */
+if (arg.spotTax) setRT({ spotTax: +arg.spotTax });   /* the early fix: how hard off-spot damage and crit are taxed */
+if (arg.floor) setRT({ fallFloor: +arg.floor });   /* the early-ending fix candidate: what an off-spot punch keeps when it still reaches (the trace's dmg/landed arithmetic) */
+if (arg.depth) { RBOT.N = +arg.depth; RBOT.K = 6; RBOT.cap = 400; }   /* diagnostic: the house bot's look-ahead at fight4's depth (N plans x K seeds) */
+if (arg.premOnly) { const p = `${dir}/${arm}.json`, res = JSON.parse(fs.readFileSync(p));   /* fill the thinking premium into a previously run arm JSON without redoing the bouts */
   res.premium = runPremium(arm, 16, seed, opt); fs.writeFileSync(p, JSON.stringify(res, null, 1));
   console.log(`RING2D1 PREM ${arm} ${res.premium}% (planner v hedger, both seats, 108 bouts) -> ${p}`); process.exit(0); }
 const res = runArm(arm, n, seed, opt);
 if (!arg.skipPrem) res.premium = runPremium(arm, Math.max(6, Math.round(n / 3)), seed, opt);
-if (arm !== 'f4') res.grid = runGrid(Math.max(4, Math.round(n / 8)), seed, opt);
-const dir = 'docs/ring2d1'; fs.mkdirSync(dir, { recursive: true });
-fs.writeFileSync(`${dir}/${arm}.json`, JSON.stringify(res, null, 1));
-console.log(`RING2D1 ARM ${arm} n=${n} bouts=${res.bouts} (${res.secs}s): styles ${Object.entries(res.styles).map(([k, v]) => `${k} ${v}%`).join(', ')}; early ${res.early}%; bands ${res.bands.join('/')}; step ${res.stepTurn}% ropes ${res.ropes}% cards ${res.cards}; premium ${res.premium ?? '-'}%`);
+if (arm !== 'f4' && !arg.skipGrid) res.grid = runGrid(Math.max(4, Math.round(n / 8)), seed, opt);
+res.nums = RT.nums; res.fixes = { lunge: RT.lunge, reserve: RBOT.reserve, def: RBOT.def, backSur: RT.backSurcharge, missSlots: RT.missSlots, spotTax: RT.spotTax };
+fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(`${dir}/${arm}.json`, JSON.stringify(res, null, 1));
+console.log(`RING2D1 ARM ${arm} n=${n} bouts=${res.bouts} (${res.secs}s) nums=${res.nums} fixes=${JSON.stringify(res.fixes)}: styles ${Object.entries(res.styles).map(([k, v]) => `${k} ${v}%`).join(', ')}; early ${res.early}%; bands ${res.bands.join('/')}; step ${res.stepTurn}% ropes ${res.ropes}% cards ${res.cards}; premium ${res.premium ?? '-'}%`);
 if (res.grid) console.log('grid: ' + res.grid.map((g) => `${g.cfg} ${g.share}%`).join(' | '));

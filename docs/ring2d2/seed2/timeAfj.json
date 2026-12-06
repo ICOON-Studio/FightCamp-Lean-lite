@@ -1,0 +1,47 @@
+{
+ "arm": "timeAfj",
+ "opt": {
+  "turnMode": "time",
+  "angle": 1
+ },
+ "bouts": 288,
+ "seed": 2,
+ "secs": 182,
+ "styles": {
+  "press": 43.8,
+  "out": 58.3,
+  "counter": 46.4
+ },
+ "early": 27.8,
+ "bands": [
+  48.2,
+  43.4,
+  9.1,
+  0.2
+ ],
+ "stepTurn": 51.2,
+ "ropes": 0.1,
+ "cards": 3.2,
+ "turnUsed": 5.8,
+ "thrownAR": [
+  10.7,
+  11
+ ],
+ "landedAR": [
+  5.3,
+  5.3
+ ],
+ "kdsAR": [
+  0.1,
+  0.1
+ ],
+ "nums": "john",
+ "fixes": {
+  "lunge": 0,
+  "reserve": 6,
+  "def": 0,
+  "backSur": 0.4,
+  "missSlots": 0,
+  "spotTax": 0
+ }
+}

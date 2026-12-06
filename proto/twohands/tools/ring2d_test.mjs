@@ -6,9 +6,9 @@
 // (3) time budgets: every cap (floor 2 light actions, miss bonus <= 1, carry <= 1, answers never shortened);
 // (4) same seed = same bout in every arm.
 import fs from 'node:fs';
-import { newGame as rNew, setLead, setAnswer, react, setRT, RT, fallOff, budgetOf, planTime, planWhy, ringPlansOf, spotOf, RPOOL } from '../core/ring2d_rules.mjs';
-import { CELL, PIN, W, LINE_Y, EPS, PX, PY, setP, tileOf, tileD, roped, cornered, roomCM, stepFit, applyStep, startPos, updateShim, distCM } from '../core/ring2d_geom.mjs';
-import { newGame as fNew, setLead as f4Lead, setAnswer as f4Answer, react as fReact, rngOf, TUNE, hurtHead, hurtBody } from '../core/fight4_rules.mjs';
+import { newGame as rNew, setLead, setAnswer, react, setRT, RT, fallOff, fallOffFor, timeOf, feintT, stepTimeOf, armOf, spotFor, anglePen, budgetOf, planTime, planWhy, ringPlansOf, spotOf, RPOOL, JOHN } from '../core/ring2d_rules.mjs';
+import { CELL, PIN, W, LINE_Y, EPS, PX, PY, setP, tileOf, tileD, roped, cornered, roomCM, stepFit, applyStep, startPos, updateShim, distCM, makeWalker } from '../core/ring2d_geom.mjs';
+import { newGame as fNew, setLead as f4Lead, setAnswer as f4Answer, react as fReact, rngOf, TUNE, CARDS, hurtHead, hurtBody } from '../core/fight4_rules.mjs';
 import { oddsBot, randomBot, BOT } from '../core/fight4_bots.mjs';
 import { HOUSE, hedger } from '../core/ring2d_bots.mjs';
 
@@ -127,6 +127,66 @@ function determinism() { for (const mode of ['slots', 'slotsA', 'time', 'timeA',
     if (opt.angle) setRT({ turnMode: opt.turnMode }); }
   pass('determinism: same seed = same bout in all six arms'); }
 
+// ---- section 5 (RING2D2): each of John's numbers is the one the engine uses (RED: RING2D1's guesses) ----
+// ops/research/RINGNUM1_JOHN_JOHN.md is the source of every row; the conversion (toe of the lead foot to target ->
+// between the men's centre points) and the mapping rule (1.0 window = Best +- half the Works range) are written out in
+// docs/RING2D2_RESULT.md. RED means: an engine running R2D1's guessed spots (150/60), guessed steps (60), guessed card
+// times (the weights), its 30-degree angle and its flat 5-light budget FAILS these lines.
+function johnNumbers() { const tol = (v, want, t, label) => { if (Math.abs(v - want) > (t || 1e-9)) throw new Error(`${label || 'value'}: got ${v}, want ${want}`); };
+  if (RT.nums !== 'john') throw new Error(`the engine's numbers are ${RT.nums}, want john (RING2D2 ships John's numbers; 'r2d1' is the named comparison arm)`);
+  // the conversion and the toe rows, in John's own cm (toe of the lead foot to the target)
+  tol(RT.toeConv, 37, 1e-9, 'toeConv'); tol(JOHN.arm0, 67.6, 1e-9, 'ARM0');
+  const TOE = { jab: [56, 26], stiff: [70, 13], cross: [57, 26], hook: [25, 30], check: [25, 30], rhook: [25, 30], upper: [17, 30], over: [50, 28], bjab: [52, 26], bhook: [22, 30], knee: [15, 30], lowk: [50, 15], bodyk: [50, 15], headk: [50, 15], teep: [75, 20] };
+  for (const id in TOE) { if (!RT.toe[id]) throw new Error(`no toe row for ${id}`); tol(RT.toe[id][0], TOE[id][0], 1e-9, `${id} best`); tol(RT.toe[id][1], TOE[id][1], 1e-9); }
+  // the spots the engine computes: toe + the conversion (RED: R2D1's 150 / 60 guesses)
+  const wantSpot = { jab: [93, 26], cross: [94, 26], stiff: [107, 13], hook: [62, 30], check: [62, 30], rhook: [62, 30], upper: [54, 30], bjab: [89, 26], bhook: [59, 30] };
+  for (const id in wantSpot) { tol(RT.spot[id][0], wantSpot[id][0], 1e-9, `${id} spot best`); tol(RT.spot[id][1], wantSpot[id][1], 1e-9); }
+  if (fallOff(150, 'jab') >= 1) throw new Error(`a jab at 150 cm is still on R2D1's guessed spot - John's best is 93`);   // RED: r2d1 gives 1.0
+  if (fallOff(93, 'jab') !== 1 || fallOff(62, 'hook') !== 1 || fallOff(54, 'upper') !== 1) throw new Error('the engine is not on John\'s best distances');
+  // the steps (RED: 60 / 60 / 60)
+  tol(RT.stepIn, 40, 1e-9); tol(RT.stepBack, 40, 1e-9); tol(RT.stepSide, 30, 1e-9);
+  const g0 = rNew('chaser', 'outboxer', 11, { turnMode: 'time' });   // 120 cm apart at the bell (tile 2)
+  const w0 = makeWalker(g0, 0, 0); if (w0.step('in')) throw new Error('the ring walker refused a step in');
+  w0.beat(); tol(w0.beats[0].d, 80, 1e-9);   // a 40 cm step in: 120 -> 80 (RED: R2D1's 60 cm step would stand at 60)
+  const gl = rNew('chaser', 'outboxer', 11, { line: 1, turnMode: 'slots' });   // line mode stays fight4's tile world (arm-0 parity)
+  const wl = makeWalker(gl, 0, 0); if (wl.step('in')) throw new Error('the line walker refused a step in');
+  wl.beat(); tol(wl.beats[0].d, 60, 1e-9);   // a line step is ONE TILE, exactly fight4's
+  // the card times (RED: the weights - cross 2, hook 2, feint 1, a step 1 light)
+  tol(timeOf('jab'), 1, 1e-9); tol(timeOf('cross'), 1.22, 1e-9); tol(timeOf('hook'), 1.62, 1e-9); tol(timeOf('upper'), 1.5, 1e-9);
+  tol(feintT(), 0.29, 1e-9); tol(stepTimeOf('in'), 0.62, 1e-9); tol(stepTimeOf('sideL'), 0.47, 1e-9);
+  tol(planTime({ combo: ['cross'], mv: [[], []] }), 1.22, 1e-9);   // the engine prices the cross at John's 495/405 (RED: 2)
+  tol(planTime({ combo: ['jab'], mv: [['in'], []] }), 1.62, 1e-9);   // a jab plus the 40 cm step that buys it (RED: 2)
+  // the budget: RING2D1's turn size (5 lights, the floor and the caps kept) - what John's prices change is what a light buys
+  tol(RT.timeBudget, 5, 1e-9); tol(budgetOf({ ...g0 }, 0), 5, 1e-9);
+  tol(planTime({ combo: ['jab', 'cross'], mv: [['in'], [], []] }), 2.84, 1e-9);   // the entry in John's ms: 250 + 405 + 495 over 405 (RED: r2d1's 4)
+  if (planWhy({ ...g0 }, { combo: ['jab', 'cross'], mv: [['in'], [], []] }) !== '') throw new Error(`the anchor plan does not fit John's turn: ${planWhy({ ...g0 }, { combo: ['jab', 'cross'], mv: [['in'], [], []] })}`);
+  if (planWhy({ ...g0 }, { combo: ['jab', 'cross', 'hook'], mv: [['in'], [], [], []] }) !== '') throw new Error(`a step plus a three-punch flurry (4.46 lights) does not fit a John turn: ${planWhy({ ...g0 }, { combo: ['jab', 'cross', 'hook'], mv: [['in'], [], [], []] })}`);
+  // the angle: John's arctan row - a 25 cm side step at 70 cm is about 20 degrees and clears a straight (RED: 30)
+  tol(RT.angleOff, 20, 1e-9);
+  const ga = rNew('chaser', 'reader', 12, { turnMode: 'slots', angle: 1 }); setP(ga, 0, 270, 270, 0); setP(ga, 1, 340, 270, Math.PI); updateShim(ga);
+  ga.angOn = 1; const cross = CARDS.cross; setP(ga, 0, 270, 270, 15 * Math.PI / 180); updateShim(ga);
+  if (anglePen(ga, 0, cross) !== 0) throw new Error('a 15 degree facing already penalised the rear hand (John: 20 degrees clears)');
+  setP(ga, 0, 270, 270, 25 * Math.PI / 180); updateShim(ga);
+  if (anglePen(ga, 0, cross) !== RT.angleHit) throw new Error(`a 25 degree facing did not take the rear hand off line (got ${anglePen(ga, 0, cross)})`);
+  // the reach shift: +10 cm of arm a reach unit, scaling the TOE rows (RED: R2D1's spots never scaled)
+  const gc = rNew('chaser', 'chaser', 13, {}), go = rNew('chaser', 'outboxer', 13, {});   // chaser arms 67.6, outboxer 77.6 (his reach:1)
+  tol(armOf(gc, 0), 67.6, 1e-9); tol(armOf(go, 1), 77.6, 1e-9);
+  const sc = spotFor(gc, 0, 'jab'), so = spotFor(go, 1, 'jab');
+  tol((so[0] - RT.toeConv) - RT.toe.jab[0], 8, 0.5);   // John: jab best +8 per +10 cm arm
+  tol((so[0] + so[1] - RT.toeConv) - (RT.toe.jab[0] + RT.toe.jab[1]), 12, 1);   // John: jab limit +12
+  tol(sc[0], RT.spot.jab[0], 1e-9);   // the base-armed man stands on the plain spot
+  if (so[0] === sc[0] * (armOf(go, 1) / armOf(gc, 0))) throw new Error('the reach shift scaled the conversion too - the stance and torso do not grow with the arm');
+  if (fallOffFor(gc, 0, 130, 'jab') === 1 || fallOffFor(go, 1, 130, 'jab') !== 1) throw new Error(`the reach shift is not live at 130 cm (chaser ${fallOffFor(gc, 0, 130, 'jab')}, outboxer ${fallOffFor(go, 1, 130, 'jab')})`);
+  if (fallOffFor(go, 1, so[0], 'jab') !== 1) throw new Error('the outboxer is not on his own scaled best');
+  // the named r2d1 arm still loads, byte-true to the merged RING2D1 (the comparison arm)
+  setRT({ nums: 'r2d1' });
+  tol(RT.spot.jab[0], 150, 1e-9); tol(RT.spot.hook[1], 60, 1e-9); tol(RT.stepIn, 60, 1e-9); tol(RT.angleOff, 30, 1e-9);
+  tol(timeOf('cross'), 2, 1e-9); tol(RT.timeBudget, 5, 1e-9); tol(feintT(), 1, 1e-9); tol(stepTimeOf('in'), 1, 1e-9);
+  if (planWhy({ ...g0 }, { combo: ['jab', 'cross', 'hook'], mv: [['in'], [], [], []] }) === '') throw new Error('the same step + flurry plan is legal on R2D1\'s guessed weights (6 lights against a 5-light turn) - the John clock is not live');   // RED check: the guesses refuse what John's times allow
+  if (RT.scaleReach) throw new Error('the r2d1 arm must not scale its spots by arm');
+  setRT({ nums: 'john' });
+  pass(`John's numbers: conv 37, spots toe+37 (jab 93, hooks 62, uppercut 54), steps 40/40/30, times 1/1.22/1.62 (feint 0.29, steps 0.62/0.47), the entry at 2.84 of the 5-light turn, angle 20, reach +10 cm arm scales the toe rows (+8 best / +12 limit), line steps stay one tile; r2d1 arm loads`); }
+
 // ---- file-length cap on the three new core files ----
 function lengths() { for (const f of ['ring2d_rules.mjs', 'ring2d_geom.mjs', 'ring2d_bots.mjs']) { const n = fs.readFileSync(new URL('../core/' + f, import.meta.url), 'utf8').split('\n').length;
     if (n > 500) throw new Error(`${f} is ${n} lines over the 500 cap`); }
@@ -134,5 +194,5 @@ function lengths() { for (const f of ['ring2d_rules.mjs', 'ring2d_geom.mjs', 'ri
 
 const arg = Object.fromEntries(process.argv.slice(2).map((x) => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1)]; }));
 const RT0 = JSON.parse(JSON.stringify(RT));
-try { if (!arg.skipParity) parity(); else console.log('SKIP parity (skipParity=1)'); setRT(RT0); setRT({ spotOn: 1 }); geometry(); falloff(); budgets(); determinism(); setRT(RT0); lengths();   /* the ring sections play as the ring arms ship: sweet spots on */
+try { if (!arg.skipParity) parity(); else console.log('SKIP parity (skipParity=1)'); setRT(RT0); setRT({ spotOn: 1 }); geometry(); falloff(); budgets(); determinism(); johnNumbers(); setRT(RT0); lengths();   /* the ring sections play as the ring arms ship: sweet spots on; johnNumbers runs on the engine's shipped numbers */
   console.log(`RING2D1_TEST PASS n=200`); } catch (e) { console.log(`RING2D1_TEST FAIL: ${e.message}`); console.log(e.stack.split('\n').slice(1, 4).join('\n')); process.exit(1); }

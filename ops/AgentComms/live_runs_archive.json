@@ -27562,6 +27562,42 @@
    "brief": "ops/research/TASK_GROUNDFIX6.md",
    "landed": "2026-12-06T12:05",
    "result": "21 -> 109 of 203 positions; 18 of 195 moves on positions alone; merged 6e943f161"
+  },
+  {
+   "id": "LIVEGUARD5",
+   "status": "landed",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c8, wt/walk2b)",
+   "started": "2026-12-06T09:52",
+   "eta": "3-5 h",
+   "title": "Waiting men round 3 (your 'Better, still stiff'): small steps in the wait, head and breath, slip glove",
+   "brief": "ops/research/TASK_LIVEGUARD5.md",
+   "landed": "2026-12-06T13:15",
+   "result": "DONE: steps 8 a 10 s, head + stance in range; film to him Q-418, merge after his OK"
+  },
+  {
+   "id": "RING2D2",
+   "status": "landed",
+   "seat": "arena",
+   "agent": "Arena agent (cloud, chat 01a2496c-0005-717b-b755-294a02270a8e)",
+   "started": "2026-12-06T05:36",
+   "eta": "3-5 h",
+   "title": "Ring rules round 2: why ring fights go the distance, pressure fighter in time mode, John's real distances",
+   "brief": "ops/research/TASK_RING2D2.md",
+   "landed": "2026-12-06T13:15",
+   "result": "merged by diff 759cadb17: slotsAfj passes styles/fixed/premium; early endings FAIL"
+  },
+  {
+   "id": "CUP598R2",
+   "status": "landed",
+   "seat": "claude",
+   "agent": "cup.mjs round 2 on CUR (opus, fable, john) serve=8799 - watch live at 127.0.0.1:8799",
+   "started": "2026-12-06T12:12",
+   "eta": "30-60 min",
+   "title": "The cup, round 2 on the latest rules (his 'continue the tournament')",
+   "brief": "ops/research/cup598/STATUS.md",
+   "landed": "2026-12-06T13:15",
+   "result": "round 2 table: fun 6.0 mech 5.3 depth 5.7 clarity 6.0 -> LOCK2"
   }
  ],
  "KNOWBUILD1": {

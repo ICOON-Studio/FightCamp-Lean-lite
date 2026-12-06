@@ -1,0 +1,82 @@
+{
+ "arm": "slotsAf",
+ "opt": {
+  "turnMode": "slots",
+  "angle": 1
+ },
+ "bouts": 288,
+ "seed": 1,
+ "secs": 202,
+ "styles": {
+  "press": 46.9,
+  "out": 57.3,
+  "counter": 49
+ },
+ "early": 27.4,
+ "bands": [
+  45.8,
+  40.3,
+  12.6,
+  2.3
+ ],
+ "stepTurn": 55.3,
+ "ropes": 0.7,
+ "cards": 3,
+ "turnUsed": 6.2,
+ "thrownAR": [
+  10.9,
+  10.8
+ ],
+ "landedAR": [
+  4.8,
+  4.7
+ ],
+ "kdsAR": [
+  0.1,
+  0.1
+ ],
+ "premium": 98.1,
+ "grid": [
+  {
+   "cfg": "in jab+cross / block head",
+   "share": 6.9
+  },
+  {
+   "cfg": "in jab / none",
+   "share": 0
+  },
+  {
+   "cfg": "none jab / block head",
+   "share": 0
+  },
+  {
+   "cfg": "none jab+cross / slip",
+   "share": 9.7
+  },
+  {
+   "cfg": "in bjab+cross / block body",
+   "share": 5.6
+  },
+  {
+   "cfg": "none cross / trade cross",
+   "share": 8.3
+  },
+  {
+   "cfg": "in hook+cross / roll",
+   "share": 8.3
+  },
+  {
+   "cfg": "none jab / back",
+   "share": 0
+  }
+ ],
+ "nums": "r2d1",
+ "fixes": {
+  "lunge": 0,
+  "reserve": 6,
+  "def": 0,
+  "backSur": 0.4,
+  "missSlots": 0,
+  "spotTax": 0
+ }
+}

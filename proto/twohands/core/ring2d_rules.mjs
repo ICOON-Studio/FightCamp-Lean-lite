@@ -8,32 +8,95 @@
 import { CARDS, TUNE, POOL, BASICS, STYLES, RANGE_N, CHIP, rngOf, odds, hurtHead, hurtBody, backP, reaches, dmgOf, clinchP, clinchCostOf, fiOf, feintPrice, seenKey, ansKey, drainOf, cornerGives, cornerAuto, breathNow, clinchUpHit, gasExtra, punchesAt, mvOf, guardWhy, feintWhy, cdLeft, answers as f4answers } from './fight4_rules.mjs';
 import { CELL, TILE, W, PX, PY, setP, distCM, tileOf, tileD, faceTo, angleOf, roomCM, roped, applyStep, cornered, LEN_OF, makeWalker, startPos, updateShim } from './ring2d_geom.mjs';
 
-// RT - every new number of the ring, in one place. First sizes: spots map today's Close / Mid / Long tiles (60/120/180 cm)
-// so every card sits inside its sweet spot at every tile it reaches (mult 1.0 - arm 0); the fall-off bites only off-tile.
-export const RT = {
-  turnMode: 'slots',            /* slots = today's rule (up to 4 cards, a step uses a slot); time; carry */
-  stepIn: 60, stepBack: 60, stepSide: 60,   /* a step card's own length, cm (20-60) */
+// RT - every new number of the ring, in one place. RT.nums picks the NUMBER SET the engine runs on:
+//   'john' (default since RING2D2) - John's real numbers, ops/research/RINGNUM1_JOHN_JOHN.md, every row cited in
+//     docs/RING2D2_RESULT.md. His distances are TOE OF THE LEAD FOOT TO THE TARGET; the engine measures between the
+//     men's CENTRE points; JOHN.conv converts (stance 25 + torso 12, L - the conversion is written out in the result).
+//   'r2d1' - RING2D1's first sizes (docs/RING2D1_RESULT.md), kept as a NAMED ARM for comparison (setRT({nums:'r2d1'})).
+// The fall-off shape, the turn modes, the angle switch and the time caps behave identically under both; only the numbers differ.
+export const R2D1 = {   /* RING2D1's sizes, byte-identical to the merged engine */
   spot: { jab: [150, 60], bjab: [150, 60], cross: [150, 60], stiff: [150, 60], check: [150, 60], over: [150, 60], bcross: [150, 60],
           hook: [60, 60], upper: [60, 60], bhook: [60, 60], rhook: [60, 60], knee: [60, 60], lowk: [120, 30], bodyk: [150, 60], headk: [150, 60], teep: [150, 60] },
+  stepIn: 60, stepBack: 60, stepSide: 60, angleOff: 30, scaleReach: 0,   /* no reach scale: R2D1's spots were tile guesses, not arm-scaled */
+  clock: 'cards', timeBudget: 5, feintT: 1, guardT: 1,   /* a card costs its weight (w), a feint 1, a step its length over stepUnit */
+};
+export const JOHN = {  /* RINGNUM1_JOHN_JOHN.md (6 Dec 2026). Rows cited in docs/RING2D2_RESULT.md; L rows marked there. */
+  conv: 37,            /* toe -> centres: stance 25 (his lead toe sits ahead of his centre) + torso 12 (the target surface sits ahead of his centre). L */
+  arm0: 67.6,          /* [A]: the study men's arm length, shoulder point to knuckle - the base the spots scale from */
+  toe: {   /* [best toe cm, half-width toe cm]: best = John's Best row; width = half his Works range (the 1.0 window = best +- width) */
+    jab: [56, 26],     /* Works 30-81, Best 56 (41-71 dominant) - M [A] */
+    stiff: [70, 13],   /* Best 65-75 (L, the far end of the jab zone); Works 55-81 (L) */
+    cross: [57, 26],   /* Works as the jab (M [A] pooled straights); Best 50-65 (L) */
+    hook: [25, 30],    /* Works 0-61, Best 15-35 - M [A] (hooks dominate 0-41: all inside 1.0) */
+    check: [25, 30], rhook: [25, 30],   /* the hook family rows */
+    upper: [17, 30],   /* Works 0-61, Best 10-25 - M [A] (uppercuts live under 30: inside 1.0) */
+    over: [50, 28],    /* Best 40-60 (L, between the cross and the hook); width between theirs (26 / 30) */
+    bjab: [52, 26],    /* Best 45-60 (L, the jab minus about 10 for the bend); Works as the jab's */
+    bhook: [22, 30],   /* Best 15-30 (L, as the head hook); Works as the hook's */
+    knee: [15, 30], lowk: [50, 15], bodyk: [50, 15], headk: [50, 15], teep: [75, 20],   /* John's kick rows (section 5); widths L - no Works ranges were measured */
+  },
+  stepIn: 40, stepBack: 40, stepSide: 30,   /* step in / back 30-45 (L, about 0.2 x height) onto the 10 cm grid; side step: the measured 25.6 shift (M [H]) rounded up */
+  angleOff: 20,        /* his angle answer: a 25 cm side step at 70 cm is about 20 degrees off line and clears a straight (L arctan, section 6) */
+  scaleReach: 1,       /* [A] scales with arm length: his +10 cm rows (jab best +8, jab limit +12, hooks +2-3, uppercuts +1-2) are the one x1.148 scale of it */
+  clock: 'ms',         /* a card costs John's ms over LIGHT (the jab, 405 [B]); a step its own ms */
+  light: 405,          /* [B]: the jab, start to impact = one light action */
+  timeOf: { jab: 1, bjab: 1, stiff: 1, cross: 1.22, bcross: 1.22, hook: 1.62, check: 1.62, rhook: 1.45, over: 1.45, upper: 1.5, bhook: 1.62,
+            knee: 1.45, lowk: 1.45, bodyk: 1.45, headk: 1.62, teep: 1 },   /* [B] over 405: cross 495, lead hook 657, rear hook 586, rear uppercut 606; no row: L (the result lists each) */
+  stepT: { in: 0.62, back: 0.62, sideL: 0.47, sideR: 0.47, circle: 0.62 },   /* 250 ms (the mid of 200-300 L for 30-40 cm); side 190 (L: 25.6 cm at 133 cm/s [H]) */
+  feintT: 0.29,        /* 117 ms - [D] jab glove travel (a feint is a travel without the delivery) */
+  guardT: 1,           /* no row: L, priced one light */
+  timeBudget: 5,       /* RING2D1's turn size, kept (the 2-light floor and the caps are the task's mandate). In John's prices a light is the jab's 405 ms [B], so 5 lights = his typical flurry (4.1 punches [K]) plus the step that buys the distance; the entry itself (step + jab + cross) costs 2.84 */
+};
+export const RT = {
+  nums: 'john',                 /* the engine ships John's numbers; 'r2d1' is the named comparison arm */
+  toe: JOHN.toe, toeConv: JOHN.conv, light: JOHN.light,   /* John's rows in his own toe cm, always carried (the red test reads them) */
+  turnMode: 'slots',            /* slots = today's rule (up to 4 cards, a step uses a slot); time; carry */
+  stepIn: JOHN.stepIn, stepBack: JOHN.stepBack, stepSide: JOHN.stepSide,   /* a step card's own length, cm */
+  spot: {},                     /* set from the number set below: [best cm between the centres, half-width cm] */
   fallFloor: 0.5,               /* the fall-off never goes below this while the punch still reaches */
   spotOn: 0,                    /* arm 0 (default): the fall-off is OFF - today's odds, fight4 parity; the ring arms switch it on */
-  angleOff: 30, angleHit: 10, turnFrac: 0.5,   /* past angleOff degrees his rear hand loses angleHit; a turn costs turnFrac of the step that carries it */
-  timeBudget: 5, timeFloor: 2, tiredTime: 1, hurtTime: 1, missBonus: 1, carryCap: 1, stepUnit: 60,   /* the time turn: budget 5 = what today's 4-card slots turn can hold (a step plus a two-punch entry); its floor and the caps */
+  angleOff: JOHN.angleOff, angleHit: 10, turnFrac: 0.5,   /* past angleOff degrees his rear hand loses angleHit; a turn costs turnFrac of the step that carries it */
+  clock: JOHN.clock, timeOf: JOHN.timeOf, stepT: JOHN.stepT, feintT: JOHN.feintT, guardT: JOHN.guardT,
+  timeBudget: JOHN.timeBudget, timeFloor: 2, tiredTime: 1, hurtTime: 1, missBonus: 1, carryCap: 1, stepUnit: 60,   /* the caps are LIGHT actions in both clocks (the floor stays two lights) */
+  scaleReach: JOHN.scaleReach,
+  lunge: 0,                     /* THE RING2D2 FIX (0 = off; 50 / 60 / 70 = John's lunge row): the press style's step-in card moves RT.lunge cm - the trace's cause (the fight never reaches the pocket) is the ground war, and the pressure fighter's longer closing step is the pocket-maker. See docs/RING2D2_RESULT.md */
+  backSurcharge: 0,             /* THE RING2D2 PRESS FIX (0 = off; 0.2 / 0.4 / 0.6 lights): backing up books extra time on the plan and the turn clock - the outboxer's escape is what starves the press style in time mode (no John row; the task's menu item, sizes tested). See docs/RING2D2_RESULT.md */
+  missSlots: 0,                 /* THE RING2D2 EARLY FIX (0 = off; 1 / 2 / 3 combo slots): a lead whose punches were stopped earns extra slots on his re-lead - f4's volume engine (its bots defend 64%, miss ~48 a bout, the miss bonus grows the re-lead) has no slots-mode equivalent; the ring defends 26% and the fight drifts. See docs/RING2D2_RESULT.md */
+  spotTax: 1,                   /* THE RING2D2 EARLY FIX (1 = today; 0.5; 0): how hard an off-spot punch's DAMAGE and CRIT are taxed (the hit chance always scales by the fall-off). The trace's arithmetic: the tax is exactly the 7.5 v 8.18 dmg/landed gap and it compounds into the KD chain (0.6 v 1.0). See docs/RING2D2_RESULT.md */
 };
-export const setRT = (patch) => { Object.assign(RT, patch); syncLens(); };
+const NUMSETS = { r2d1: R2D1, john: JOHN };
+export function applyNums(name) { const N = NUMSETS[name]; if (!N) throw new Error('no number set ' + name);
+  RT.nums = name; RT.toe = N.toe || null; RT.toeConv = N.conv || 0; RT.light = N.light || 1;
+  RT.spot = N.toe ? Object.fromEntries(Object.entries(N.toe).map(([id, t]) => [id, [t[0] + N.conv, t[1]]])) : JSON.parse(JSON.stringify(N.spot));
+  RT.stepIn = N.stepIn; RT.stepBack = N.stepBack; RT.stepSide = N.stepSide; RT.angleOff = N.angleOff; RT.scaleReach = N.scaleReach;
+  RT.clock = N.clock; RT.timeOf = N.timeOf || null; RT.stepT = N.stepT || null; RT.feintT = N.feintT; RT.guardT = N.guardT; RT.timeBudget = N.timeBudget; }
+export const setRT = (patch) => { if (patch.nums && patch.nums !== RT.nums) applyNums(patch.nums); Object.assign(RT, patch); syncLens(); };
+applyNums('john');   /* the engine ships John's numbers */
 export const syncLens = () => { LEN_OF.in = RT.stepIn; LEN_OF.back = RT.stepBack; LEN_OF.sideL = RT.stepSide; LEN_OF.sideR = RT.stepSide; LEN_OF.circle = RT.stepBack; };
 syncLens();
 export const spotOf = (id) => RT.spot[id] || [120, 60];
 export const fallOff = (cm, id) => { const s = spotOf(id), x = Math.abs(cm - s[0]) / s[1]; return x <= 1 ? 1 : Math.max(RT.fallFloor, 2 - x); };   /* 1.0 inside the sweet spot, smooth, floored; 0 past reach (reach is the tile test) */
+/* RING2D2: the reach shift. armOf reads his reach trait as +10 cm of ARM per unit (ARM0 = John's [A] men). The scale is
+   the ONE multiplier behind all of John's reach rows: x1.148 per +10 cm arm = jab best +8, jab limit +12, hooks +2-3, uppercuts +1-2
+   (his M row on [A]). It scales the TOE numbers only - the stance + torso conversion does not grow with the arm - so
+   spotFor scales RT.toe by armOf/ARM0 and adds the conversion afterwards. */
+export const ARM0 = JOHN.arm0;
+export const armOf = (G, k) => { const f = G && G.f && G.f[k]; return ARM0 + 10 * ((f && f.a.reach) || 0); };
+export const spotFor = (G, k, id) => { const t = RT.toe && RT.toe[id], s = spotOf(id);
+  if (!RT.scaleReach || !t) return s;   /* r2d1's arm: its spots were tile guesses, never arm-scaled */
+  const m = armOf(G, k) / ARM0; return [t[0] * m + RT.toeConv, t[1] * m]; };
+export const fallOffFor = (G, k, cm, id) => { const s = spotFor(G, k, id), x = Math.abs(cm - s[0]) / s[1]; return x <= 1 ? 1 : Math.max(RT.fallFloor, 2 - x); };
 export const anglePen = (G, k, c) => (G.angOn && c.hand === 'rear' && angleOf(G, k) > RT.angleOff ? RT.angleHit : 0);
 export const budgetOf = (G, k) => { if (G.turnMode === 'slots') return 0; let b = RT.timeBudget; const f = G.f[k];
   if (f.st <= TUNE.tired) b -= RT.tiredTime; if (hurtHead(f) || hurtBody(f)) b -= RT.hurtTime;   /* the budget is smaller when tired or hurt */
   if (G['miss' + k]) b += Math.min(1, RT.missBonus); if (G.turnMode === 'carry') b += Math.min(RT.carryCap, G['carry' + k] || 0);
   return Math.max(RT.timeFloor, b); };   /* never below two light actions; the bonus never above one */
-export const stepTimeOf = (st) => (LEN_OF[st] || 0) / RT.stepUnit;   /* a step by its length: 60 cm = one light action */
+export const timeOf = (id) => (RT.clock === 'ms' && RT.timeOf ? (RT.timeOf[id] ?? CARDS[id].w) : CARDS[id].w);   /* the card's time: John's ms over LIGHT, or its weight (r2d1) */
+export const feintT = () => RT.feintT;   /* the fake's time: [D] jab travel 117 ms (john) or 1 (r2d1) */
+export const stepTimeOf = (st) => (RT.clock === 'ms' && RT.stepT ? (RT.stepT[st] ?? 0) : (LEN_OF[st] || 0) / RT.stepUnit) + (st === 'back' ? RT.backSurcharge : 0);   /* a step by its own time (john) or its length (r2d1); THE PRESS FIX: backing up costs extra in the plan and on the clock (0 = off) */
 export const planTime = (plan) => { const c = plan.combo || [], mv = mvOf(plan), fi = fiOf(plan); let t = 0;
-  for (let i = 0; i < c.length; i++) t += i === fi ? 1 : CARDS[c[i]].w;   /* a jab short, an overhand long: the weight is the time */
-  for (const slot of mv) for (const st of slot) t += stepTimeOf(st); if (plan.guard) t += TUNE.guardCost; return t; };
+  for (let i = 0; i < c.length; i++) t += i === fi ? feintT() : timeOf(c[i]);   /* a jab short, an overhand long: the time is the card's */
+  for (const slot of mv) for (const st of slot) t += stepTimeOf(st); if (plan.guard) t += RT.guardT; return t; };
 
 // RPOOL - the probe's population: the three ring house styles as fighters, one stat line each, decks from fight4's own
 // STYLES (out / press / counter). The SAME three men run in every arm - the f4 arm runs them through fight4_rules itself -
@@ -60,8 +123,9 @@ const say = (G, t, meta) => { if (G.sim) return; const e = { r: G.round, x: G.ex
   if (G.newEx) { e.start = 1; G.newEx = 0; } G.log.push(e); };
 const stat = (G, key, n = 1) => { if (!G.sim) G.stats[key] = (G.stats[key] || 0) + n; };
 function roll(G) { G.rolls++; if (G.flipAt === G.rolls) { if (G.flipSeed) G.r = rngOf(G.flipSeed); return G.flipTo; } return Math.floor(G.r() * 100) + 1; }
-const mvLen = (st) => (LEN_OF[st] || 0);
-function ringMove(G, k, st, ride) { const len = ride ? Math.max(CELL, Math.round(mvLen(st) * (1 - RT.turnFrac))) : mvLen(st);
+const mvLen = (G, st) => (G && G.line ? TILE : LEN_OF[st] || 0);   /* line mode is fight4's tile world: a step card is one tile there (arm 0 parity), the ring steps its own length */
+export const stepLenFor = (G, k) => (st) => (RT.lunge && !G.line && G.f[k] && G.f[k].style === 'press' && st === 'in' ? RT.lunge : 0);   /* THE FIX: the pressure fighter closes with John's lunge (0 = no override) */
+function ringMove(G, k, st, ride) { const base = stepLenFor(G, k)(st) || mvLen(G, st); const len = ride ? Math.max(CELL, Math.round(base * (1 - RT.turnFrac))) : base;
   const m = applyStep(G, k, st, len, (!G.angOn || ride) ? 'auto' : undefined); updateShim(G); return m; }
 const stepText = (st, m) => (st === 'in' ? 'steps in' : st === 'back' ? (m ? 'steps back' : 'steps back - the ropes hold him') : st === 'sideL' ? 'steps left' : st === 'sideR' ? 'steps right' : 'circles off the ropes');
 /* fight4's exact log line for in / back / circle (line mode); a side step is ring2d's own (it has no fight4 text) */
@@ -71,20 +135,21 @@ export function planLegal(G, plan) { return planWhy(G, plan) === ''; }
 export function planWhy(G, plan) { if (G.phase !== 'lead') return 'not your lead'; const k = G.lead, f = G.f[k], c = plan.combo || [], mv = mvOf(plan);
   if (mv.length !== c.length + 1) return 'not a legal combination';
   const ff = plan.feint && TUNE.feintFree ? 1 : 0, fi = fiOf(plan), fa = plan.feint && TUNE.feintAgain ? 1 : 0;
-  if (c.length > TUNE.comboMax + ff) return `${TUNE.comboMax} punches at most`;
+  const msEx = G['miss' + k] && RT.missSlots ? RT.missSlots : 0;   /* THE RING2D2 FIX: he made him miss - the re-lead earns extra combo slots (f4's miss bonus in the ring's currency; 0 = off) */
+  if (c.length > TUNE.comboMax + ff + msEx) return `${TUNE.comboMax} punches at most`;
   if (new Set(fa ? c.filter((_, j) => j !== fi) : c).size !== c.length - fa) return 'each card once a combination';
   const g = plan.guard ? 1 : 0;
   if (g && (!TUNE.leadGuard || !c.length || f.broken || f.gm <= 0 || (TUNE.guardP && c.length > TUNE.guardP) || (TUNE.guardLead && c.some((id) => CARDS[id].hand === 'rear')))) return guardWhy(f, c);
   if (plan.feint && (!TUNE.feint || c.length < 2 || (TUNE.feintCap && (f.feintR || 0) >= TUNE.feintCap) || (fi > 0 && !TUNE.feintAny) || fi > c.length - 2 || fi < 0 || fi !== Math.floor(fi))) return feintWhy(f, c, fi);
   if (plan.turn && !G.angOn) return 'no turning here'; if (plan.turn && mv.every((x) => !x.length)) return 'a turn rides a step';
-  const w = makeWalker(G, k, RT.turnFrac);
+  const w = makeWalker(G, k, RT.turnFrac, stepLenFor(G, k));
   for (let i = 0; i < mv.length; i++) { for (const st of mv[i]) { const e = w.step(st, plan.turn && !w.rodeNow()); if (e) return e; } if (i < c.length) w.beat(); }
   let cost = mv.reduce((t, x) => t + x.length, 0) + g * TUNE.guardCost;   /* a step uses a slot - and a point of stamina, as today */
   for (let i = 0; i < c.length; i++) { const id = c[i], b = w.beats[i];
     if (!f.list.includes(id)) return 'not in your hand'; if (cdLeft(f, id)) return `back in ${cdLeft(f, id)}`;
     if (!reaches(f, CARDS[id], b.tile)) return `${CARDS[id].n} does not reach from ${b.tile >= 4 || b.tile < 1 ? 'that far away' : RANGE_N[b.tile]}`;
     cost += i === fi ? feintPrice(c[i]) : CARDS[id].cost; }
-  if (G.turnMode === 'slots') { const nm = mv.reduce((t, x) => t + x.length, 0); if (nm > TUNE.moves) return `${TUNE.moves} moves at most`; if (nm + c.length - ff + g > TUNE.seqMax) return `${TUNE.seqMax} cards at most`; }
+  if (G.turnMode === 'slots') { const nm = mv.reduce((t, x) => t + x.length, 0); if (nm > TUNE.moves) return `${TUNE.moves} moves at most`; if (nm + c.length - ff + g > TUNE.seqMax + msEx) return `${TUNE.seqMax} cards at most`; }
   else { const t = planTime(plan); if (t > budgetOf(G, k) + 1e-9) return `needs ${Math.round(t * 10) / 10} time, the turn has ${budgetOf(G, k)}`; }
   return cost <= f.st ? '' : `needs ${cost} stamina, you have ${Math.max(0, f.st)}`; }
 // every legal ring plan: pre-moves (in, back, sides, pairs), punches that reach from each beat, an exit step, guard, feint, turn.
@@ -93,17 +158,18 @@ export function ringPlansOf(G) { const k = G.lead, f = G.f[k], out = []; const s
   const pres = [[]]; if (f.st >= 1) { for (const s1 of kinds) pres.push([s1]); if (f.st >= 2 && !G.line) for (const pr of [['in', 'in'], ['back', 'back'], ['sideL', 'sideL'], ['sideR', 'sideR'], ['in', 'sideL'], ['in', 'sideR'], ['back', 'sideL'], ['back', 'sideR']]) pres.push(pr); else if (f.st >= 2) pres.push(['in', 'in']); }
   const exits = [[], ['back'], ...sides.map((s) => [s])];
   const bud = G.turnMode === 'slots' ? 0 : budgetOf(G, k), ff = TUNE.feintFree ? 1 : 0;
-  for (const pre of pres) for (const ex of exits) { const w = makeWalker(G, k, RT.turnFrac); let bad = '';
+  for (const pre of pres) for (const ex of exits) { const w = makeWalker(G, k, RT.turnFrac, stepLenFor(G, k)); let bad = '';
     for (const st of pre) { bad = w.step(st, false); if (bad) break; } if (bad) continue; w.beat(); const tile = w.beats[0].tile;
     const preLen = pre.length, exLen = ex.length, mvCost = preLen + exLen;
     const mvTime = pre.reduce((t, s) => t + stepTimeOf(s), 0) + ex.reduce((t, s) => t + stepTimeOf(s), 0);
     /* mv: the moves before each punch, and after the last - fight4's shape: exactly combo.length + 1 slots */
     const rec = (combo, cost, time) => {
-      if (G.turnMode === 'slots') { if (mvCost > TUNE.moves || mvCost + combo.length > TUNE.seqMax) return; }
+      const msEx = G['miss' + k] && RT.missSlots ? RT.missSlots : 0;   /* the same earned slots the plan check grants */
+      if (G.turnMode === 'slots') { if (mvCost > TUNE.moves || mvCost + combo.length > TUNE.seqMax + msEx) return; }
       else if (time > bud + 1e-9) return;
       const bt = new Array(combo.length + 1).fill(tile);   /* every punch (and any fake) shows from the beat tile: the enumeration puts no moves between punches */
       if (cost <= f.st) out.push({ step: pre[0] || 'none', combo: [...combo], mv: combo.length ? [pre, ...Array(combo.length - 1).fill([]), ex] : [[...pre, ...ex]], bt });
-      if (combo.length < TUNE.comboMax) for (const id of f.list) { if (combo.includes(id) || cdLeft(f, id)) continue; const C = CARDS[id];
+      if (combo.length < TUNE.comboMax + (G['miss' + k] && RT.missSlots ? RT.missSlots : 0)) for (const id of f.list) { if (combo.includes(id) || cdLeft(f, id)) continue; const C = CARDS[id];
         if (!reaches(f, C, tile)) continue; const c2 = cost + C.cost, t2 = time + C.w; if (c2 > f.st) continue; if (G.turnMode !== 'slots' && t2 > bud + 1e-9) continue; rec([...combo, id], c2, t2); } };
     rec([], mvCost, mvTime); }
   const guardOk = TUNE.leadGuard && f.gm > 0 && !f.broken;
@@ -134,14 +200,17 @@ export function ringPlansOf(G) { const k = G.lead, f = G.f[k], out = []; const s
 export function setLead(G, plan) { if (!planLegal(G, plan)) throw new Error('illegal plan ' + JSON.stringify(plan)); const k = G.lead, f = G.f[k];
   const mv = mvOf(plan), bud = budgetOf(G, k); G['miss' + k] = 0; G['bud' + k] = bud; G.d0 = tileD(G);   /* the bonus is spent when he leads */
   if (!G.sim) { stat(G, 'band' + Math.min(4, Math.max(1, G.d0))); if (roped(G, 0) || roped(G, 1)) stat(G, 'ropesEx');
-    stat(G, 'cardCount', plan.combo.length + mv.reduce((t, x) => t + x.length, 0) + (plan.guard ? 1 : 0) + (plan.feint ? 1 : 0));
+    const nCards = plan.combo.length + mv.reduce((t, x) => t + x.length, 0) + (plan.guard ? 1 : 0) + (plan.feint ? 1 : 0);
+    stat(G, 'cardCount', nCards);
+    { const late = (G.round - 1) * TUNE.exch + G.ex >= Math.round((2 * TUNE.rounds * TUNE.exch) / 3);   /* turn sizes late in fights (the feedback loop prints them) */
+      stat(G, late ? 'cardsLateC' : 'cardsEarlyC'); stat(G, late ? 'cardsLateN' : 'cardsEarlyN', nCards); }
     if (mv.reduce((t, x) => t + x.length, 0)) stat(G, 'leadStep'); if (plan.turn) stat(G, 'leadTurn'); }
   G.cur = { k, step: mv[0][0] || 'none', mv, mvDone: 1, guard: plan.guard ? 1 : 0, combo: [...plan.combo], i: 0, ans: null, thrown: [], landed: [0, 0], lastCrit: -1, stopped: 0, blocked: 0, dmgX: [0, 0], win: 0, ended: '', tradeDone: 0, tradeLate: 0, clinchDone: 0, heavyMiss: 0, countered: 0, jabLead: 0, tradeLanded: 0, kd: -1, broke: 0, madeHurt: 0, justHurt: 0, lastLead: '', prevJab: [0, 0], bodyHit: [0, 0], bud, spent: 0, turn: plan.turn ? 1 : 0, turnRode: 0, ...(plan.feint ? { feint: 1, fi: fiOf(plan) } : {}) };
   let rode = false; for (const st of mv[0]) { f.st -= 1; const ride = plan.turn && !rode; const m = ringMove(G, k, st, ride); if (ride) G.cur.turnRode = 1; rode = true; G.cur.spent += stepTimeOf(st);
     say(G, `${f.n} ${preMoveText(G, k, st, m)}${G.line ? ` - ${RANGE_N[dist(G)]}` : ''}`, { step: st, k, note: 1 }); stat(G, 'mv_pre'); }
   if (!plan.combo.length) { if (!mv[0].length) { f.st = Math.min(f.stMax, f.st + TUNE.breathe); say(G, `${f.n} takes a breath (+${TUNE.breathe} stamina)`, { note: 1 }); stat(G, 'breath'); } return finish(G); }
   if (G.cur.guard) { f.st -= TUNE.guardCost; G.cur.spent += TUNE.guardCost; stat(G, 'guardL'); }
-  if (TUNE.feint && plan.combo.length > 1) { const h = G.sim ? {} : G.hab[k]; h.leads2 = (h.leads2 || 0) + 1; if (plan.feint) { const fi = fiOf(plan); if (!fi) { f.st -= feintPrice(plan.combo[fi]); G.cur.spent += 1; }   /* a later fake is paid when it is shown (FEINTANY1) */
+  if (TUNE.feint && plan.combo.length > 1) { const h = G.sim ? {} : G.hab[k]; h.leads2 = (h.leads2 || 0) + 1; if (plan.feint) { const fi = fiOf(plan); if (!fi) { f.st -= feintPrice(plan.combo[fi]); G.cur.spent += feintT(); }   /* a later fake is paid when it is shown (FEINTANY1) */
     f.feintR = (f.feintR || 0) + 1; h.feints = (h.feints || 0) + 1; h['fs' + fi] = (h['fs' + fi] || 0) + 1; stat(G, 'feint'); stat(G, 'feint_s' + (fi + 1)); if (plan.combo.length === 3) stat(G, 'feint3_s' + (fi + 1)); } }
   say(G, `${f.n} leads: ${CARDS[plan.combo[0]].n}${plan.combo.length > 1 ? ` and ${plan.combo.length - 1} more` : ''}${G.cur.guard ? ', his guard up' : ''}${plan.turn && !G.line ? ', turning to face' : ''}`, { combo: [...plan.combo], fk: plan.feint ? 1 : 0, ...(plan.feint && TUNE.feintAny ? { fi: fiOf(plan) } : {}), lk: k });
   G.phase = 'answer'; updateShim(G); return G; }
@@ -161,8 +230,9 @@ function knockdown(G, k, note = '') { const f = G.f[k], o = G.f[1 - k], cur = G.
 function punch(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c = CARDS[id], cur = G.cur, me = k === cur.k ? 'L' : 'D';
   updateShim(G);
   const od = oddsWrap(G, k, id, ctx);
+  const sp = RT.spotOn ? od.spot : fallOffFor(G, k, distCM(G), id);   /* the punch's true spot state, even with the fall-off switched off (the TRACE reads it; no dice) */
   if (!ctx.paid) f.st = Math.max(0, f.st - c.cost - (ctx.press ? TUNE.pressCost : 0)); cur.prevJab[k] = 0; cur.justHurt = 0;
-  if (k === cur.k) cur.spent += c.w;
+  if (k === cur.k) cur.spent += timeOf(id);
   stat(G, 'thrown' + me); f.thrownN++;
   let res, note = '', dealt = 0;
   if (!od.reach) res = 'short';
@@ -188,6 +258,8 @@ function punch(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c = CARDS
     if (c.push && !roped(G, 1 - k) && tileD(G) < 4) { ringMove(G, 1 - k, 'back'); note += G.line ? ` - pushed back to ${RANGE_N[dist(G)]}` : ' - pushed back'; } }
   else if (c.w === 3 && k === cur.k) cur.heavyMiss = 1;
   if (res === 'slipped' && c.w === 3) cur.heavyMiss = 1;
+  if (!G.sim) { const off = sp < 1 - 1e-9; stat(G, off ? 'offspot' : 'onspot');   /* the trace's per-punch spot split */
+    if (res === 'hit' || res === 'crit') stat(G, off ? 'offLand' : 'onLand'); if (dealt) stat(G, off ? 'dmgOff' : 'dmgOn', dealt); }
   say(G, `${f.n}'s ${c.n}: ${res === 'short' ? 'FALLS SHORT' : res.toUpperCase()}${note ? ' (' + note + ')' : ''}`, { p: 1, k, id, res, dmg: dealt });
   cur.thrown.push(ctx.counter ? { k, id, res, how: 'counter' } : { k, id, res }); if (k === cur.k) cur.lastLead = res;
   if (res === 'hit' || res === 'crit') { if (o.head <= 0 || o.body <= 0) { G.over = true; G.winner = k; G.how = o.head <= 0 ? 'knockout' : 'body shot'; cur.ended = 'ko'; say(G, `${f.n} wins by ${G.how}`, { end: 1 }); }
@@ -195,9 +267,10 @@ function punch(G, k, id, ctx = {}) { const f = G.f[k], o = G.f[1 - k], c = CARDS
   return res; }
 function oddsWrap(G, k, id, ctx) { const c = CARDS[id], cur = G.cur;
   const od = odds(G, k, id, { ...ctx, ...(k !== cur.k && cur.guard && !ctx.counter && !ctx.def ? { def: { t: 'cover', lead: 1 } } : {}), prevJab: cur.prevJab[k], bodyHit: cur.bodyHit[k] });
-  od.spot = RT.spotOn ? fallOff(distCM(G), id) : 1; od.angPen = anglePen(G, k, c);   /* the fall-off only when the ring arms switch it on (arm 0 = today's odds) */
+  od.spot = RT.spotOn ? fallOffFor(G, k, distCM(G), id) : 1; od.angPen = anglePen(G, k, c);   /* the fall-off only when the ring arms switch it on (arm 0 = today's odds); the spots scale with his arm (John's reach rows) */
   if (od.reach) { if (od.angPen) { od.hit = Math.max(5, od.hit - od.angPen); od.crit = Math.min(od.crit, od.hit); }
-    if (od.spot < 1) { od.hit = Math.max(5, Math.round(od.hit * od.spot)); od.crit = Math.max(0, Math.min(Math.round(od.crit * od.spot), od.hit)); od.dmg = Math.max(1, Math.round(od.dmg * od.spot)); od.critDmg = Math.max(od.dmg, Math.round(od.critDmg * od.spot)); } }
+    if (od.spot < 1) { const tax = 1 - (1 - od.spot) * RT.spotTax;   /* the hit chance always pays the full fall-off; the damage and the crit pay the tax (1 = today, 0 = no tax) */
+      od.hit = Math.max(5, Math.round(od.hit * od.spot)); od.crit = Math.max(0, Math.min(Math.round(od.crit * tax), od.hit)); od.dmg = Math.max(1, Math.round(od.dmg * tax)); od.critDmg = Math.max(od.dmg, Math.round(od.critDmg * tax)); } }
   return od; }
 function midMove(G, k, st, key = 'mv_mid') { const f = G.f[k], d = dist(G);   /* fight4's mid-move: skipped silently when he cannot pay or there is no room */
   if (f.st < 1 || (st === 'in' ? d <= 1 : st === 'back' ? (roped(G, k) || d >= 4) : st === 'circle' ? !roped(G, k) : false)) return;
@@ -215,7 +288,7 @@ function tryClinch(G) { const cur = G.cur, o = 1 - cur.k, f = G.f[o], r = roll(G
 function tradePunch(G) { const cur = G.cur, o = 1 - cur.k, a = cur.ans; cur.tradeDone = 1; const res = punch(G, o, a.id, { paid: 1 });
   if ((res === 'hit' || res === 'crit') && !G.over && !cur.ended) { cur.tradeLanded = 1; if (cur.i < cur.combo.length) say(G, `it stops ${G.f[cur.k].n}'s combination`, { note: 1 }); cur.ended = 'stopped'; if (CARDS[a.id].jab && G.f[o].style === 'out' && TUNE.jabLead) cur.jabLead = 1; } }
 function feintBeat(G) { const cur = G.cur, k = cur.k, o = 1 - k, a = cur.ans, fi = cur.fi || 0, id = cur.combo[fi]; cur.i = fi + 1; cur.feintDone = 1;
-  if (fi) { G.f[k].st = Math.max(0, G.f[k].st - feintPrice(id)); G.cur.spent += 1; }
+  if (fi) { G.f[k].st = Math.max(0, G.f[k].st - feintPrice(id)); G.cur.spent += feintT(); }
   if (a && (a.t === 'slip' || a.t === 'roll')) { if (TUNE.feintOpen === 2) cur.feintPen = fi && TUNE.feintLatePen ? TUNE.feintLatePen : TUNE.feintPen; else cur.ans = { t: 'none', bit: 'feint' }; stat(G, 'feint_bit');
     say(G, `${G.f[k].n}'s ${CARDS[id].n} was a FEINT: ${G.f[o].n}'s ${a.t} goes on empty air`, { note: 1, k, feint: 1, id, bit: 1 }); }
   else { stat(G, 'feint_held'); say(G, `${G.f[k].n}'s ${CARDS[id].n} was a FEINT: ${G.f[o].n} did not bite`, { note: 1, k, feint: 1, id });
@@ -277,6 +350,8 @@ function finish(G) { const cur = G.cur, k = cur.k, o = 1 - k, F = G.f, was = G.l
     f.cd = cd; f.cdA = cdA; }
   for (const f of F) { f.st = Math.max(0, Math.min(f.stMax, f.st + TUNE.stBack + breathNow(G, f) - (hurtBody(f) ? 1 : 0))); if (f.broken) { f.broken--; if (!f.broken) f.gm = TUNE.breakBack; } else f.gm = Math.min(TUNE.gmax, f.gm + TUNE.regen); }
   if (TUNE.genTie) { for (const i of [0, 1]) { let g = roped(G, 1 - i) ? TUNE.genRopes : 0; if (i === k && G.d0 !== undefined && tileD(G) < G.d0) g += TUNE.genPush; if (g) F[i].genR = (F[i].genR || 0) + g; } }
+  if (!G.sim && G.turnMode !== 'slots') { const late = (G.round - 1) * TUNE.exch + G.ex >= Math.round((2 * TUNE.rounds * TUNE.exch) / 3);   /* the time the turn actually spent, early v late (the feedback loop) */
+    stat(G, late ? 'spentLateC' : 'spentEarlyC'); stat(G, late ? 'spentLateN' : 'spentEarlyN', Math.round(cur.spent * 100) / 100); }
   if (G.turnMode !== 'slots') G['carry' + k] = Math.max(0, Math.min(RT.carryCap, G['bud' + k] - cur.spent));   /* carry: unspent time kept for his next turn, capped at one light action */
   if (cur.slipEnded || cur.countered) G['miss' + o] = 1;   /* the man who just made the other miss */
   G.lead = nl; F[0].leadStreak = nl === 0 ? F[0].leadStreak + 1 : 0; F[1].leadStreak = nl === 1 ? F[1].leadStreak + 1 : 0;

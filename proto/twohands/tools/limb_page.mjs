@@ -3,7 +3,8 @@
 // A seat looks (a screenshot + every word on the screen), clicks what a player would click (by its words), and rolls.
 //   node proto/twohands/tools/limb_page.mjs start <dir> [me=<fighter>] [him=<fighter>] [seed=<n>]
 //   node proto/twohands/tools/limb_page.mjs look  <dir>            -> <dir>/look_<n>.png + the screen in words
-//   node proto/twohands/tools/limb_page.mjs click <dir> "<words>"  -> clicks the first visible button/option/slot with those words, then look
+//   node proto/twohands/tools/limb_page.mjs click <dir> "<words>"  -> clicks the visible button/option with those words (a card by its name, e.g. "jab"; "slot 2" = your action 2), then look
+//   node proto/twohands/tools/limb_page.mjs plan  <dir>            -> steps through the exchanges of the last roll to your next plan
 //   node proto/twohands/tools/limb_page.mjs hover <dir> "<words>"  -> its tooltip
 //   node proto/twohands/tools/limb_page.mjs stop  <dir>
 // (page server: http://127.0.0.1:8797, python proto/cardgame/serve.py 8797 twohands)
@@ -53,12 +54,14 @@ try {
   if (cmd === 'click' || cmd === 'hover') {
     const words = rest.filter((x) => !/^[a-z]+=/.test(x)).join(' ').toLowerCase().trim();
     const got = await ev(`(() => { const w = ${JSON.stringify(words)}, it = ${ITEMS}, norm = (e) => e.innerText.replace(/\\s+/g, ' ').trim().toLowerCase();
-      const e = it.find((x) => norm(x) === w) || it.find((x) => norm(x).includes(w)); if (!e) return 'NOT FOUND: no visible button with the words "' + w + '"';
+      const sq = (t) => t.replace(/[^a-z0-9]/g, ''), sl = /^slot ([0-9])$/.exec(w);   /* S577: 'slot 2' = your action 2 (a bare '2' matched '2 dmg'); words match with spaces and signs ignored */
+      const e = sl ? document.querySelector('.slot[data-i="' + (+sl[1] - 1) + '"]') : it.find((x) => sq(norm(x)) === sq(w)) || it.find((x) => x.classList.contains('opt') && x.querySelector('.n') && sq(x.querySelector('.n').innerText.toLowerCase()) === sq(w)) || it.find((x) => sq(norm(x)).includes(sq(w))); if (!e) return 'NOT FOUND: no visible button with the words "' + w + '"';
       if (${JSON.stringify(cmd)} === 'hover') return 'TOOLTIP: ' + (e.title || '(none)');
       if (e.classList.contains('off')) return 'GREYED: "' + norm(e) + '" cannot be chosen now' + (e.title ? ' - ' + e.title : '');
       const inp = e.tagName === 'LABEL' ? e.querySelector('input') || document.getElementById(e.htmlFor) : null; if (inp && inp.disabled) return 'GREYED: "' + norm(e) + '"';
       e.click(); return 'CLICKED: ' + norm(e); })()`);
     console.log(got); await sleep(700);
   }
+  if (cmd === 'plan') console.log('PLAN: ' + await ev(`(async () => { const b = document.getElementById('roll'); for (let i = 0; i < 6 && b.textContent.trim() !== 'ROLL'; i++) { b.click(); await new Promise((r) => setTimeout(r, 400)); } return b.textContent.trim() === 'ROLL' ? 'ready - set your 2 actions' : 'the bout is over'; })()`));   /* S577: step through the reveal to the next plan */
   if (cmd !== 'hover') await look();
 } catch (e) { console.log('LIMB_PAGE FAIL ' + e.message); process.exitCode = 1; } finally { try { ws && ws.close(); } catch (e) {} }

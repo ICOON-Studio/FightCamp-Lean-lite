@@ -1,0 +1,22 @@
+{
+ "trial": 1,
+ "bouts": 20,
+ "turnMode": "slots",
+ "angle": 1,
+ "nums": "john",
+ "fixes": {
+  "lunge": 0,
+  "reserve": 6
+ },
+ "styles": {
+  "press": 25,
+  "out": 16.7,
+  "counter": 66.7
+ },
+ "early": 30,
+ "rounds": 3,
+ "kds": 0.5,
+ "thrownAR": 10.74,
+ "landedAR": 4.74,
+ "offspot": 1
+}

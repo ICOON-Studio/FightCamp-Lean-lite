@@ -1,0 +1,157 @@
+{
+ "seed": 1,
+ "n": 16,
+ "f4": {
+  "arm": "f4",
+  "bouts": 288,
+  "early": 52.4,
+  "rounds": 2.83,
+  "kds": 0.98,
+  "dealt": 236.9,
+  "dmgPerLanded": 8.18,
+  "thrownAR": 10.2,
+  "landedAR": 5.11,
+  "offspotShare": 0,
+  "offLandShare": 0,
+  "dmgOffShare": 0,
+  "f4offspotR2": 32.5,
+  "f4offspotJ": 40.8,
+  "f4dmgOffR2": 23,
+  "breath": 0.88,
+  "backs": 0.39,
+  "caughtBack": 0.14,
+  "okBack": 0.25,
+  "leadCardsEarly": 3.12,
+  "leadCardsLate": 2.59,
+  "stepsLateShare": 25.4,
+  "howSplit": {
+   "knockout": 136,
+   "body shot": 9,
+   "3 knockdowns": 6
+  },
+  "endRound": [
+   1,
+   46,
+   104
+  ],
+  "outSub": {
+   "bouts": 160,
+   "early": 37.5,
+   "rounds": 2.89
+  },
+  "chaseOut": {
+   "bouts": 64,
+   "early": 46.9,
+   "rounds": 2.8
+  },
+  "coBacks": 0.78,
+  "coCaught": 0.34,
+  "dByRound": [
+   888.3,
+   721.5,
+   602
+  ]
+ },
+ "slots0": {
+  "arm": "slots0",
+  "bouts": 288,
+  "early": 33.3,
+  "rounds": 2.92,
+  "kds": 0.59,
+  "dealt": 221.7,
+  "dmgPerLanded": 7.54,
+  "thrownAR": 10.73,
+  "landedAR": 5.03,
+  "offspotShare": 20.2,
+  "offLandShare": 18.8,
+  "dmgOffShare": 12,
+  "f4offspotR2": 0,
+  "f4offspotJ": 0,
+  "f4dmgOffR2": 0,
+  "breath": 3.79,
+  "backs": 0,
+  "caughtBack": 0,
+  "okBack": 0,
+  "leadCardsEarly": 2.58,
+  "leadCardsLate": 2.28,
+  "stepsLateShare": 26.4,
+  "howSplit": {
+   "knockout": 75,
+   "body shot": 18,
+   "3 knockdowns": 3
+  },
+  "endRound": [
+   0,
+   23,
+   265
+  ],
+  "outSub": {
+   "bouts": 160,
+   "early": 16.9,
+   "rounds": 2.95
+  },
+  "chaseOut": {
+   "bouts": 64,
+   "early": 37.5,
+   "rounds": 2.91
+  },
+  "coBacks": 0,
+  "coCaught": 0,
+  "dByRound": [
+   1115.4,
+   1011,
+   904.9
+  ]
+ },
+ "slots1": {
+  "arm": "slots1",
+  "bouts": 288,
+  "early": 25,
+  "rounds": 2.94,
+  "kds": 0.65,
+  "dealt": 216.6,
+  "dmgPerLanded": 7.5,
+  "thrownAR": 10.86,
+  "landedAR": 4.91,
+  "offspotShare": 17.4,
+  "offLandShare": 12.2,
+  "dmgOffShare": 6.2,
+  "f4offspotR2": 0,
+  "f4offspotJ": 0,
+  "f4dmgOffR2": 0,
+  "breath": 4.18,
+  "backs": 0,
+  "caughtBack": 0,
+  "okBack": 0,
+  "leadCardsEarly": 2.58,
+  "leadCardsLate": 2.32,
+  "stepsLateShare": 28,
+  "howSplit": {
+   "knockout": 56,
+   "3 knockdowns": 6,
+   "body shot": 10
+  },
+  "endRound": [
+   0,
+   16,
+   272
+  ],
+  "outSub": {
+   "bouts": 160,
+   "early": 13.1,
+   "rounds": 2.96
+  },
+  "chaseOut": {
+   "bouts": 64,
+   "early": 28.1,
+   "rounds": 2.94
+  },
+  "coBacks": 0,
+  "coCaught": 0,
+  "dByRound": [
+   1160.9,
+   1026.9,
+   970.1
+  ]
+ }
+}
