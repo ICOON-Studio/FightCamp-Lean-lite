@@ -27598,6 +27598,19 @@
    "brief": "ops/research/cup598/STATUS.md",
    "landed": "2026-12-06T13:15",
    "result": "round 2 table: fun 6.0 mech 5.3 depth 5.7 clarity 6.0 -> LOCK2"
+  },
+  {
+   "id": "SYNERGY2A",
+   "status": "landed",
+   "seat": "arena",
+   "agent": "phase-1 probe landed 10:57 (docs/synergy2a/table.md); S603 Claude runs the missing fixed-plan grids (synergy2a_run.sh, 3 at a time)",
+   "started": "2026-12-06T08:44",
+   "eta": "3-5 h",
+   "title": "Second synergy set: Picked Apart, Dead Arm, Cut Off the Ring + stances (your 'Yes, those four')",
+   "brief": "ops/research/TASK_SYNERGY2A.md",
+   "note": "",
+   "landed": "2026-12-06T14:05",
+   "result": "FAILED: effects sized but no paying answer; stances O/L/S PASS (branch synergy2a c6a4517ac) -> SYNERGY2B"
   }
  ],
  "KNOWBUILD1": {

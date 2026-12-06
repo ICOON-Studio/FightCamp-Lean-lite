@@ -5538,7 +5538,26 @@
    "sent_ms": 1796515848331,
    "answered_at": "2026-12-06 02:40",
    "answer": "research/RINGNUM1_JOHN_JOHN.md",
-   "chars": 9404
+   "chars": 9404,
+   "seen_by_claude": true
+  },
+  {
+   "id": "SQ381",
+   "seat": "john",
+   "brief": "research/TASK_OVERHANDSRC1_JOHN.md",
+   "stem": "OVERHANDSRC1_JOHN_JOHN",
+   "status": "queued",
+   "queued_at": "2026-12-06 13:51",
+   "tries": 0
+  },
+  {
+   "id": "SQ382",
+   "seat": "john",
+   "brief": "research/TASK_RUNDESIGN1_JOHN.md",
+   "stem": "RUNDESIGN1_JOHN_JOHN",
+   "status": "queued",
+   "queued_at": "2026-12-06 13:52",
+   "tries": 0
   }
  ]
 }
