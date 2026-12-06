@@ -108,4 +108,5 @@ async function act(body) { const why = $('why').value.trim(); if (why) body.why 
 async function poll() { clearTimeout(timer); if (!token) return; const r = await call('/state'); if (r && !r.error) { const key = (x) => JSON.stringify({ ...(x || {}), secondsLeft: 0, words: '' }), was = key(S); S = r; if (key(S) !== was) draw(); else if (S.words) $('words').textContent = S.words;   /* the clock ticks in the words only: the buttons stay put */ } timer = setTimeout(poll, S && S.bout && !S.over ? 2000 : 8000); }
 fetch(API + '/help').then((r) => r.text()).then((t) => { $('api-help').textContent = t; }).catch(() => { $('api-help').textContent = 'the server did not answer'; });
 poll();
-</script></body></html>
+</script><script src="version.js"></script>
+</body></html>

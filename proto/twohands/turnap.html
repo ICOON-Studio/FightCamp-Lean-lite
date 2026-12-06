@@ -88,4 +88,5 @@ function after() { draw(); if (G.over) return; busy = true; setTimeout(function 
 let firstSeed = qs.get('seed') ? +qs.get('seed') : 0;
 $('new').onclick = () => { const seed = firstSeed || 1 + Math.floor(Math.random() * 1e6); firstSeed = 0; G = start($('you').value, $('him').value, seed, over); $('seed').textContent = 'seed ' + seed; busy = false; after(); };
 help(); $('new').onclick();
-</script></body></html>
+</script><script src="version.js"></script>
+</body></html>

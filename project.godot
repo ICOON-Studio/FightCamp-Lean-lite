@@ -12,6 +12,10 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.113725, 0.0901961, 0.0784314, 1)
 boot_splash/show_image=false
 
+[autoload]
+
+BuildBadge="*res://scripts/ui/BuildBadge.gd"
+
 [display]
 
 window/size/viewport_width=1920

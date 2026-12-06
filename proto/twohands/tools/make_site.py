@@ -91,6 +91,13 @@ def main() -> None:
         "Puncher's chance - the public test copy. BUILT by proto/twohands/tools/make_site.py in the main repo: never edit here.\n"
         "Unreleased and confidential. The server asks every visitor for a personal code and the notice before any page.\n")
     io.open(target / ".gitattributes", "w", encoding="utf-8", newline="\n").write("* -text\n")
+    # S603 owner: "make clear also the jump switch for the latest online version": the board reads which version the public
+    # copy carries from here (ops/AgentComms/public_site.json); it goes live once this copy is pushed.
+    import re as _re, time as _time
+    _v = _re.search(r"v: '(0\.[0-9.]+)'", (GAME / "version.js").read_text(encoding="utf-8"))
+    _ps = GAME.parents[1] / "ops" / "AgentComms" / "public_site.json"
+    _ps.write_text(json.dumps({"url": "https://punchers-chance-test.onrender.com/", "version": _v.group(1) if _v else "?",
+                               "built": _time.strftime("%a %d %b %H:%M"), "note": "written by make_site.py; live once pushed"}, indent=1) + "\n", encoding="utf-8")
     print(f"SITE built in {target}: {len(PAGES)} pages, {n} pictures and sounds, {len(testers)} testers ({', '.join(codes)}). Codes: {store}")
 
 

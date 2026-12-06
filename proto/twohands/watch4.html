@@ -95,4 +95,5 @@ async function load() { try { const r = await fetch('/api/f4/bout?id=' + encodeU
       plate(0, [MAX[0].head, MAX[0].body, MAX[0].st, TUNE.gmax]); plate(1, [MAX[1].head, MAX[1].body, MAX[1].st, TUNE.gmax]); idle(TUNE.startD); if (!b.live && !Q.get('play')) { seen = b.log.length; if (b.log.length) head(b.log[b.log.length - 1]); for (const e of b.log.slice(-14)) feed(e); $('rs').textContent = (b.log[b.log.length - 1] || {}).t || ''; } }
     status(); playNew(); if (b.live) setTimeout(load, 3000); } catch (e) { $('st').textContent = 'The server did not answer - trying again.'; setTimeout(load, 5000); } }
 fetch('img/anim/frames.json').then((r) => r.json()).then((j) => { RUNS = j.runs; CAM = j.camera || null; }).catch(() => {}).then(() => { if (!ID) $('st').textContent = 'No bout: open watch4.html?bout=<id> (the agent page shows the link).'; else load(); });
-</script></body></html>
+</script><script src="version.js"></script>
+</body></html>

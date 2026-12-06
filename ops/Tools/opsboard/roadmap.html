@@ -78,7 +78,7 @@ table.waitt td{border-left:4px solid var(--wait)}
 </style>
 </head>
 <body>
-<nav class="fcnav"><b>FIGHTCAMP</b><a href="/" data-p="/">Roadmap</a><a href="/map" data-p="/map" title="Where we are, who works on what, every screen, your notes">Map</a><a href="/pc" data-p="/pc">PC live</a><a href="/review" data-p="/review">Stills &amp; videos</a><a href="/agents" data-p="/agents">Agents live</a><a href="/animations" data-p="/animations">Boxer animations</a><a href="/grappling" data-p="/grappling">Grappling animations</a><a href="/old" data-p="/old">Old detailed board</a><a href="http://127.0.0.1:4101/" title="Model router live: every Claude session (desktop via the model-router mod)">Model router</a><a id="navPunch" target="_blank" rel="noopener" style="color:#e3ab45;font-weight:700" title="Puncher's chance - the fight (the grid)">Puncher's chance &#9654;</a><script>document.getElementById("navPunch").href="http://"+location.hostname+":8797/grid.html";</script></nav>  <!-- S579 owner Q-352 "Retire it": order.html (the strip page) and its online play are retired; the link opens the grid fight -->
+<nav class="fcnav"><b>FIGHTCAMP</b><a href="/" data-p="/">Roadmap</a><a href="/map" data-p="/map" title="Where we are, who works on what, every screen, your notes">Map</a><a href="/pc" data-p="/pc">PC live</a><a href="/review" data-p="/review">Stills &amp; videos</a><a href="/agents" data-p="/agents">Agents live</a><a href="/animations" data-p="/animations">Boxer animations</a><a href="/grappling" data-p="/grappling">Grappling animations</a><a href="/old" data-p="/old">Old detailed board</a><a href="http://127.0.0.1:4101/" title="Model router live: every Claude session (desktop via the model-router mod)">Model router</a><a id="navPunch" target="_blank" rel="noopener" style="color:#e3ab45;font-weight:700" title="Puncher's chance - the fight (fight4, the one you play)">Puncher's chance &#9654;</a><script>document.getElementById("navPunch").href="http://"+location.hostname+":8797/fight4.html";</script></nav>  <!-- S579 owner Q-352 "Retire it": order.html (the strip page) and its online play are retired; the link opens the grid fight -->
 <script>document.querySelectorAll('.fcnav a').forEach(a=>{if(a.dataset.p===location.pathname.replace(/\.html$/,'')||(a.dataset.p==='/'&&location.pathname==='/index.html'))a.classList.add('cur')})</script>
 
 <main>
@@ -173,7 +173,16 @@ async function loadPlay(){
   if(!rows.length){ box.innerHTML=`<span class="empty">No game build found on this PC.</span>`; return; }
   // S473 operator: "please add shortcuts to see a fight here" - the latest build opened straight on a fight (launch_targets.json `short`).
   const quick=all.filter(t=>t.short);
-  box.innerHTML=rows.map(t=>`<button type="button" class="playbtn main" data-id="${esc(t.id)}" title="${esc(t.why)}"${t.ready?"":" disabled"}>${esc(t.label)}</button>`).join("")
+  // S603 owner: "make it clear on the board for me which is the last exe i can run" - its date and headline on the button.
+  const g=(info&&info.game)||{};
+  // S603 owner: "make everywhere (exe,html) to show what version is. make clear also the jump switch for the latest online version and html version"
+  const W=g.web||{}, on=W.online||{}, vt=v=>v?`<b style="color:#e3ab45">v${esc(v)}</b>`:`<span class="meta">(no number: built before versions)</span>`;
+  const webrow=`<div style="display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;margin:10px 0 4px">`
+    +`<a class="playbtn quick" style="text-decoration:none;margin:0" target="_blank" rel="noopener" href="http://${location.hostname}:8797/fight4.html">THE FIGHT PAGE (this PC)</a><span>${vt(W.local)} <span class="meta">- the newest; changes land here first</span></span>`
+    +(on.url?`<a class="playbtn quick" style="text-decoration:none;margin:0" target="_blank" rel="noopener" href="${esc(on.url)}">ONLINE (your brother's link)</a><span>${vt(on.version)} <span class="meta">- pushed ${esc(on.built||"")}${W.local&&on.version&&W.local!==on.version?` · <b style="color:#ff8a65">behind the page on this PC</b>`:""}</span></span>`:"")
+    +`</div>`;
+  box.innerHTML=(g.found?`<div style="margin-bottom:8px"><b style="color:#e3ab45">THE GAME (.exe): ${g.version?"v"+esc(g.version)+" · ":""}built ${esc(g.built)}</b> <span class="meta">- the only build on this PC</span><br><span class="meta">${esc(g.headline)}</span></div>`:"")
+    +rows.map(t=>`<button type="button" class="playbtn main" data-id="${esc(t.id)}" title="${esc(t.why)}"${t.ready?"":" disabled"}>${g.found?"Play the .exe"+(g.version?" v"+esc(g.version):"")+" (built "+esc(g.built)+")":esc(t.label)}</button>`).join("")+webrow
     +(quick.length?`<div class="meta" style="margin-top:8px">Straight to:</div><div class="quickrow">`+quick.map(t=>`<button type="button" class="playbtn quick" data-id="${esc(t.id)}" title="${esc(t.why)}"${t.ready?"":" disabled"}>${esc(t.short)}</button>`).join("")+`</div>`:"")
     +`<div class="meta">Close a running FightCamp first.</div>`;
   box.querySelectorAll(".playbtn").forEach(b=>b.onclick=async()=>{

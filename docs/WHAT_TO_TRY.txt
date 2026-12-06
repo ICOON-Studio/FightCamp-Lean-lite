@@ -1,3 +1,10 @@
+S603 build v0.602.2 (6 Dec, 11:32) - THE VERSION ON EVERY SCREEN
+D1. The game shows its version and build time small in the bottom-right corner of every screen (v0.602.2 - built ...).
+    Every web page shows its version too (beside the sound button, or a small tag bottom right); click it for what changed.
+D2. The ops board's PLAY THE GAME box names all three: the .exe (version + build time), the fight page on this PC and the
+    online copy for your brother, each with its version - the online one says when it is behind.
+Otherwise the same as the S602 build below.
+
 S597 build 5 (4 Dec, morning) - THE NARRATOR IN THE .EXE, CARDS v4, A RINGSIDE CALL, THE TITLE FITS
 
 IN THE .EXE (TITLE > NEW FIGHT, or any booked career bout):

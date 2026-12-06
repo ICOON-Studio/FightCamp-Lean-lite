@@ -798,6 +798,12 @@ window.RS_CHANGES = [
 ];
 window.RS_VERSION = window.RS_CHANGES[0].v;
 (function () { if (typeof document === 'undefined' || !document.getElementById) return;
-  var put = function () { var b = document.getElementById('mute'); if (!b || !b.insertAdjacentHTML || document.getElementById('rsver')) return;
+  var put = function () { var b = document.getElementById('mute'); if (document.getElementById('rsver')) return;
+    if (!b || !b.insertAdjacentHTML) {   /* S603 owner: "make everywhere (exe,html) to show what version is" - a page with no sound button gets a small fixed badge */
+      if (!document.body) return;
+      var a = document.createElement('a'); a.id = 'rsver'; a.href = 'changelog.html'; a.target = '_blank'; a.rel = 'noopener'; a.title = 'What changed in each version';
+      a.textContent = 'v' + window.RS_VERSION;
+      a.style.cssText = 'position:fixed;right:8px;bottom:6px;z-index:99999;font:12px system-ui,sans-serif;color:#cfc6b8;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:4px;text-decoration:none;pointer-events:auto';
+      document.body.appendChild(a); return; }
     b.insertAdjacentHTML('beforebegin', '<a id="rsver" href="changelog.html" target="_blank" rel="noopener" title="What changed in each version" style="margin-right:.6rem;font-size:.8rem;color:var(--muted,#9a9184);text-decoration:none;border-bottom:1px dotted currentColor">v' + window.RS_VERSION + '</a>'); };
   if (document.readyState === 'loading' && document.addEventListener) document.addEventListener('DOMContentLoaded', put); else put(); })();

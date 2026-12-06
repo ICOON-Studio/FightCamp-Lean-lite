@@ -9,7 +9,7 @@ extends "res://tools/owned_mocap_bake.gd"
 ## OUTSIDE the repo by default (E:/FightCamp/wt_tmp/animo_baked/animo_<take>.res): anything baked from the paid pack
 ## stays out of git and out of FightClips' auto-loaded folder.
 ##   <godot> --headless --audio-driver Dummy --path . --script res://tools/animo_bake.gd -- takes=Basic_Guard,Lay_Back
-##       [dir=<abs dir>] [glb=mh_boxer_10] [amount=<0..1>] [upright=<m>] [fbx=<abs path>] [list]
+##       [dir=<abs dir>] [glb=mh_boxer_10] [amount=<0..1>] [upright=<m>] [fbx=<abs path>] [t0=<s>] [t1=<s>] [list]
 ## fbx=<abs path> (CASCREFINE1, S596): read that FBX instead of the pack - a take cleaned in Cascadeur and exported on its
 ## own (E:/FightCamp/wt_tmp/cascrefine1/, never git). Its one take is used whatever its name; takes=<stem> names the output.
 ## amount=0.5: the take's move at half size - every bone's turn and every tracked point eased from the take's FIRST pose
@@ -82,7 +82,7 @@ func _initialize() -> void:
 			print("ANIMO_BAKE FAIL no take ends with %s" % take)
 			errors += 1
 			continue
-		var src := _from_fbx(_fbx, 0.0, -1.0)
+		var src := _from_fbx(_fbx, float(args.get("t0", "0")), float(args.get("t1", "-1")))   # t0/t1: a window of the take (s)
 		if src.is_empty():
 			errors += 1
 			continue
@@ -91,6 +91,7 @@ func _initialize() -> void:
 		if args.has("upright"):
 			_upright(src["frames"], float(args["upright"]), src["rest"])
 			stem += "_up"
+		stem = _post(src, args, stem)
 		var out := dir.path_join("animo_%s.res" % stem)
 		var e := _bake(src, out, str(args.get("glb", "mh_boxer_10")), "animo_" + stem)
 		errors += e
@@ -124,6 +125,21 @@ static func _resolve(ap: AnimationPlayer, take: String) -> String:
 	return str(hits[0]) if hits.size() == 1 else ""
 
 
+## A subclass's last change to the source frames before the bake (cartwheel_bake.gd: the forward bend); returns the stem.
+func _post(_src: Dictionary, _args: Dictionary, stem: String) -> String:
+	return stem
+
+
+## The source rig's names -> ours, and how a bone name is cleaned before the lookup. A subclass for another rig overrides
+## both (tools/cartwheel_bake.gd: the MHR rig Cartwheel exports).
+func _bone_map() -> Dictionary:
+	return BIPED
+
+
+func _norm(n: String) -> String:
+	return _biped(n)
+
+
 static func _biped(n: String) -> String:
 	var i := n.find("Bip01")
 	return n.substr(i) if i >= 0 else n
@@ -137,14 +153,15 @@ func _from_fbx(path: String, t0: float, t1: float) -> Dictionary:
 	var anim := ap.get_animation(_take_name)
 	var names := {}
 	for i in skel.get_bone_count():
-		names[_biped(skel.get_bone_name(i))] = i
+		names[_norm(skel.get_bone_name(i))] = i
 	var idx := {}
-	for ours in BIPED:
-		if names.has(BIPED[ours]):
-			idx[ours] = names[BIPED[ours]]
+	var bmap := _bone_map()
+	for ours in bmap:
+		if names.has(bmap[ours]):
+			idx[ours] = names[bmap[ours]]
 	for need in MAPPED:
 		if not idx.has(need):
-			print("ANIMO_BAKE FAIL the rig has no bone for %s (%s)" % [need, BIPED.get(need, "?")])
+			print("ANIMO_BAKE FAIL the rig has no bone for %s (%s)" % [need, bmap.get(need, "?")])
 			return {}
 	var tr := {}
 	for t in anim.get_track_count():

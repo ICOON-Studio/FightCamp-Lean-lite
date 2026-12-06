@@ -19,6 +19,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import traceback
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -1092,6 +1093,50 @@ def load_launch_targets() -> list[dict[str, Any]]:
 
 def resolve_launch_target(target: dict[str, Any]) -> dict[str, Any]:
     return {} if _launch is None else _launch.resolve(target)
+
+
+def game_build() -> dict[str, Any]:
+    """S603 owner: "make it clear on the board for me which is the last exe i can run": the one build in Builds/ -
+    when it was exported and its headline (the first line of its WHAT_TO_TRY.txt)."""
+    for base in (ROOT, ROOT.parent):
+        exe = base / "Builds" / "FightCamp.exe"
+        if exe.is_file():
+            pck = exe.with_suffix(".pck")
+            t = max(exe.stat().st_mtime, pck.stat().st_mtime if pck.is_file() else 0)
+            head = ""
+            wtt = exe.parent / "WHAT_TO_TRY.txt"
+            if wtt.is_file():
+                with wtt.open(encoding="utf-8", errors="replace") as fh:
+                    head = fh.readline().strip()
+            ver = ""
+            vt = exe.parent / "VERSION.txt"   # tools/export.sh writes it (S603); builds before 6 Dec 11:30 have none
+            if vt.is_file():
+                m = re.match(r"v(0\.[0-9.]+)", vt.read_text(encoding="utf-8", errors="replace").strip())
+                ver = m.group(1) if m else ""
+            return {"found": True, "built": time.strftime("%a %d %b, %H:%M", time.localtime(t)), "headline": head[:200],
+                    "version": ver, "web": web_versions()}
+    return {"found": False, "web": web_versions()}
+
+
+def web_versions() -> dict[str, Any]:
+    """S603 owner: "make clear also the jump switch for the latest online version and html version": the fight page on
+    this PC (proto/twohands/version.js, top entry) and the public online copy (ops/AgentComms/public_site.json)."""
+    out: dict[str, Any] = {"local": "", "online": {}}
+    for base in (ROOT, ROOT.parent):
+        vj = base / "proto" / "twohands" / "version.js"
+        if vj.is_file():
+            m = re.search(r"v: '(0\.[0-9.]+)'", vj.read_text(encoding="utf-8", errors="replace"))
+            out["local"] = m.group(1) if m else ""
+            break
+    for base in (ROOT, ROOT.parent / "ops"):
+        ps = base / "AgentComms" / "public_site.json"
+        if ps.is_file():
+            try:
+                out["online"] = json.loads(ps.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                pass
+            break
+    return out
 
 
 def launch_target(target_id: str) -> dict[str, Any]:
@@ -2491,6 +2536,7 @@ class Handler(BaseHTTPRequestHandler):
                 "build": SERVER_BUILD,
                 "windows": os.name == "nt",
                 "targets": [resolve_launch_target(t) for t in load_launch_targets()],
+                "game": game_build(),
             })
             return
         self._send(404, b"not found\n", "text/plain; charset=utf-8")

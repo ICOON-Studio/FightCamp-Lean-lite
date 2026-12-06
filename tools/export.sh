@@ -9,6 +9,16 @@ OUT="${OUT:-$ROOT/Builds}"
 TEMPLATE="$APPDATA/Godot/export_templates/4.7.2.stable/windows_release_x86_64.exe"
 [ -z "$FULLTESTS" ] || sh "$ROOT/tools/run_tests.sh" || { echo "tests failed: no build"; exit 1; }
 mkdir -p "$OUT"
+# S603 owner: "make everywhere (exe,html) to show what version is": the web pages' number (proto/twohands/version.js, top
+# entry) and the export time go into the game (scripts/BuildVersion.gd -> BuildBadge.gd, bottom right) and Builds/VERSION.txt.
+VER=$(grep -m1 -o "v: '0\.[0-9.]*'" "$ROOT/proto/twohands/version.js" | grep -o "0\.[0-9.]*")
+BUILT=$(date '+%a %d %b %H:%M')
+printf '## Written by tools/export.sh at each export (S603): the version the game shows (BuildBadge.gd).
+const VERSION := "%s"
+const BUILT := "%s"
+' "$VER" "$BUILT" > "$ROOT/scripts/BuildVersion.gd"
+printf 'v%s built %s
+' "$VER" "$BUILT" > "$OUT/VERSION.txt"
 if [ -f "$TEMPLATE" ]; then
 	"$GODOT" --headless --audio-driver Dummy --path "$ROOT" --export-release "Windows Desktop" "$OUT/FightCamp.exe" >/dev/null 2>&1 || exit 1
 else
