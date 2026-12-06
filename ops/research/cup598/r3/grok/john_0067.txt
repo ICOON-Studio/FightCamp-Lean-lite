@@ -1,0 +1,16 @@
+Bout b8: John 8bf0 v Tempo. Round 2 of 3, exchange 1 of 10. The judges: 9-10.
+Range: Mid. John 8bf0 has the lead.
+You - John 8bf0: head 87/122, body 50/65, stamina 28/28, guard 6/6.
+Him - Tempo: head 119/122, body 39/65, stamina 17/28, guard 6/6.
+YOUR MOVE (corner): pick one of the 3 actions.
+What just happened: Tempo's corner: his legs, +4 stamina
+Think about now:
+- Between rounds your corner fixes ONE thing. Your lowest now: head at 71%. Fix what he is aiming at, or what you will need next round.
+- Stamina: you 28/28, him 17/28 - every card costs stamina; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): He throws to the head most, mainly the left hook and the cross, and block high stopped both before. It stops 59% on average, the best option here. | He's down to 6 stamina and I'm behind on damage this round, so I need volume. A slip can't stop the body hook, and the left hook after it crits 32%. | Block high stops his right hook 88%, and the cross he usually throws next too. He's down to 6 stamina, so if I stop his heaviest punch I take the lead back.
+YOUR MOVES:
+1) Corner: legs [cost 0] - +0 stamina
+2) Corner: body [cost 0] - +5 body, and +1 stamina an exchange for 5 exchanges
+3) Corner: head [cost 0] - +5 head
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

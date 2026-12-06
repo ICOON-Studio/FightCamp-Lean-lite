@@ -1,0 +1,27 @@
+{
+ "fun": 6,
+ "mechanics": 6,
+ "depth": 5,
+ "clarity": 5,
+ "fifth_axis": "learning the opponent pays",
+ "fifth": 4,
+ "lowest": "fifth: learning the opponent pays",
+ "changes": [
+  "Open strip slots per card he has shown at that range, whatever its order in the turn. Also show his top three likely cards with how often he threw each, so reading him grows during a bout instead of staying at 'an attack you cannot name' with the same 59/29/27/27 averages, where block high is always the answer.",
+  "Make the strip match the real turn. Show as many slots as cards are coming, and never show STEP or STEP IN when a punch actually leads. Explain why the clinch odds jump between 80, 60 and 35%, and show the holding count (four clinches in h3 drew no warning; two in h1 did).",
+  "Cut the counter bonus from +20 crit to about +10, or show the leader the chance of being countered before he commits. Right now one slip or roll against a two-card lead is the biggest swing in the game, and leading is riskier than answering."
+ ],
+ "moment": {
+  "bout": "r3_Q_john_h3",
+  "lines": "#83-#106",
+  "what": "In four leads in a row, he slipped or rolled my opening punch three times and countered with +20 crit, for a hook crit of 14 and a right-hook crit. I had read his favourite answer correctly each time, but his answers split about 50/50 and the counter bonus punished the guess more than the read rewarded it. This shows the strip rarely gives enough information to beat the dice."
+ },
+ "summary": "The bones are good: stamina drain, windows, a hurt status turning crits into knockdowns, and comebacks like h2's knockout from 18-20 down make bouts tense and readable in the log. But the ? strip almost never opened past 'an attack', so answers became block high by default. Big counter crits and opaque clinch and judging rules (h3's last round went 5-5, decided on ring generalship) make results feel decided by luck more than by learning him.",
+ "seat": "john",
+ "v": "Q",
+ "bouts": [
+  "r3_Q_john_h1",
+  "r3_Q_john_h2",
+  "r3_Q_john_h3"
+ ]
+}

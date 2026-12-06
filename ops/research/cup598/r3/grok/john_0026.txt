@@ -1,0 +1,29 @@
+Bout b6: John 8be0 v Tempo. Round 1 of 3, exchange 8 of 10. The judges: 0-0.
+Range: Mid. Tempo has the lead.
+You - John 8be0: head 112/122, body 54/65, stamina 22/31, guard 6/6.
+Him - Tempo: head 104/122, body 65/65, stamina 14/28, guard 6/6.
+Tempo leads: you see a card you cannot read (?) and 1 more card(s) face down.
+YOUR MOVE (answer): pick one of the 13 actions.
+What just happened: Tempo leads: Cross and 2 more / John 8be0 steps back (rolled 43 under 67%) - Long / Tempo's Cross: FALLS SHORT / Tempo's Body Jab: FALLS SHORT / Tempo's Jab: FALLS SHORT / Tempo steps back - Out of reach / John 8be0 has the lead (he hit air) / John 8be0 steps in - Long / John 8be0 leads: Body Jab and 1 more / Tempo answers: Block low / John 8be0's Body Jab: BLOCKED (his block 91%: rolled 29) / John 8be0's Cross: CRIT (rolled 5 under crit 24% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach) - 9 to the head) / John 8be0 presses / John 8be0's Cross: CRIT (rolled 9 under crit 34% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach, +10 the press) - 9 to the head) / John 8be0 has the lead (more of his punches landed than were stopped) / John 8be0 leads: Stiff Jab and 1 more / Tempo steps back (rolled 42 under 67%) - Out of reach / John 8be0's Stiff Jab: FALLS SHORT / John 8be0's Cross: FALLS SHORT / Tempo has the lead (he hit air)
+Think about now:
+- Tempo leads with a card you cannot read (?) and 1 more card(s) face down. The strip below is all you see: answer it, and the rest comes after.
+- Tempo has thrown: Right Hook 2, Left Body Hook 1, Cross 1, Body Jab 1, Jab 1 - what usually follows a card you cannot read (?)?
+- Stamina: you 22/31, him 14/28 - every card costs stamina; the judges have it 0-0.
+HIS TURN ON THE ? STRIP (his next 4 things in order; a slot opens only as far as you have SEEN him do that same thing from this range before: ? -> its kind -> kind and area -> named): 1) STEP IN | 2) a STEP | 3) ? | 4) ?.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): He slips straight punches to the head, so I'll step in and open with a body jab his slip won't stop, then follow with the cross. My stamina is full against his  | My cross just landed big and the window is open. Pressing with the cross gives the most damage (74% hit, 34% crit), and with 26 stamina against his 15 I can aff | At Long my reach lands and his hooks can't. Last time I opened with the body jab and he blocked low, so this time I lead with the stiff jab and finish with the 
+YOUR MOVES:
+1) Take it [cost 0] - against a card you cannot read (?) (his 3 cards that fit what you see): stops it 0% on average; it hits 81%, crit 21%
+2) Block high [cost 1] - against a card you cannot read (?) (his 3 cards that fit what you see): stops it 59% on average; it hits 81%, crit 21%
+3) Block low [cost 1] - against a card you cannot read (?) (his 3 cards that fit what you see): stops it 29% on average; it hits 81%, crit 21%
+4) Slip [cost 1] - against a card you cannot read (?) (his 3 cards that fit what you see): stops it 54% on average; it hits 81%, crit 21%
+5) Roll [cost 1] - against a card you cannot read (?) (his 3 cards that fit what you see): stops it 0% on average; it hits 81%, crit 31%
+6) Step back [cost 1] - gets away 67% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 84%, crit 9%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 84%, crit 9%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 74%, crit 14%, damage 5 (crit 9); his punches meet no defence
+10) Trade: Stiff Jab [cost 1] - your Stiff Jab: hit 80%, crit 9%, damage 3 (crit 5); his punches meet no defence
+11) Trade: Check Hook [cost 2] - your Check Hook: hit 70%, crit 19%, damage 6 (crit 11); his punches meet no defence
+12) Trade: Body Cross [cost 2] - your Body Cross: hit 74%, crit 14%, damage 4 (crit 7); his punches meet no defence
+13) Clinch [cost 2] - holds 60%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

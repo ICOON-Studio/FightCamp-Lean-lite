@@ -1,0 +1,20 @@
+Bout b6: John 8be0 v Tempo. Round 3 of 3, exchange 6 of 10. The judges: 18-20.
+Range: Close. Tempo has the lead.
+You - John 8be0: head 36/122, body 29/65, stamina 22/31, guard 6/6, HEAD HURT, BODY HURT.
+Him - Tempo: head 45/122, body 63/65, stamina 2/28, guard 6/6, HEAD HURT.
+Tempo leads: you see his Jab and 2 more card(s) face down.
+YOUR MOVE (react): pick one of the 6 actions.
+What just happened: Tempo steps back - Mid / Tempo leads: Jab and 2 more / John 8be0 answers: Slip / Tempo's Jab: MISS (his slip 54%: rolled 95, it comes through; rolled 94 over 84%) / Tempo's Cross was a FEINT: John 8be0's slip goes on empty air / Tempo steps in - Close / Tempo's Right Hook: HIT (rolled 57 under 70% - 10 to the head (he moved into it: +2) - John 8be0's head is HURT) / Tempo presses / Tempo's Right Hook: HIT (rolled 51 under 70% - 8 to the head) / Tempo has the lead (more of his punches landed than were stopped)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Cover up, Clinch, Fire back: Left Hook, Fire back: Check Hook, Fire back: Cross, Take it. Best punch: Fire back: Left Hook (hit 70%, crit 19%).
+- Stamina: you 22/31, him 2/28 - every card costs stamina; HE is tired: push now; his head is HURT: a crit to the head now is a knockdown; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 18-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): His cross just cost me 11 to the head, and one more card is coming. Covering up costs 1, and clinching risks a penalty for holding. | Only straight punches fit what I can see, so a slip stops 54% of them. A slip also opens a counter with extra crit chance, and his hurt head at 45 means a count | My head and body are both hurt, so any crit knocks me down. The clinch holds 80%, the best defence here, and I'm already behind, so risking a holding penalty be
+YOUR MOVES:
+1) Cover up [cost 1]
+2) Clinch [cost 2]
+3) Fire back: Left Hook [cost 2] - hit 70%, crit 19%, damage 7 (crit 12)
+4) Fire back: Check Hook [cost 2] - hit 70%, crit 19%, damage 6 (crit 11)
+5) Fire back: Cross [cost 2] - hit 64%, crit 14%, damage 5 (crit 9)
+6) Take it [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

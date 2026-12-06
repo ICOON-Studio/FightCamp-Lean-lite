@@ -1,0 +1,54 @@
+Bout b6: John 8be0 v Tempo. Round 1 of 3, exchange 7 of 10. The judges: 0-0.
+Range: Long. John 8be0 has the lead.
+You - John 8be0: head 112/122, body 54/65, stamina 24/31, guard 6/6.
+Him - Tempo: head 104/122, body 65/65, stamina 16/28, guard 6/6.
+YOUR MOVE (lead): pick one of the 39 actions.
+What just happened: Tempo leads: Cross and 2 more / John 8be0 steps back (rolled 43 under 67%) - Long / Tempo's Cross: FALLS SHORT / Tempo's Body Jab: FALLS SHORT / Tempo's Jab: FALLS SHORT / Tempo steps back - Out of reach / John 8be0 has the lead (he hit air) / John 8be0 steps in - Long / John 8be0 leads: Body Jab and 1 more / Tempo answers: Block low / John 8be0's Body Jab: BLOCKED (his block 91%: rolled 29) / John 8be0's Cross: CRIT (rolled 5 under crit 24% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach) - 9 to the head) / John 8be0 presses / John 8be0's Cross: CRIT (rolled 9 under crit 34% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach, +10 the press) - 9 to the head) / John 8be0 has the lead (more of his punches landed than were stopped)
+Think about now:
+- Range Long. From here you reach with nothing. Too far from Long: Jab (needs Close/Mid), Body Jab (needs Close/Mid), Cross (needs Close/Mid), Left Hook (needs Close), Stiff Jab (needs Close/Mid), Check Hook (needs Close/Mid), Body Cross (needs Close/Mid) - a step first changes the range.
+- You lead: he sees only your FIRST punch and how many cards follow, then answers. Best single punch now: Cross - hit 74%, crit 24%, damage 5 (crit 9).
+- Tempo has answered 2 times: Slip 1, Block low 1 - open with a punch his favourite answer does not stop.
+- Stamina: you 24/31, him 16/28 - every card costs stamina; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): At Mid he can only reach me with straight punches, and three cards are coming. Stepping back gets away 67% and can leave all of them short, which beats a 59% bl | He slips straight punches to the head, so I'll step in and open with a body jab his slip won't stop, then follow with the cross. My stamina is full against his  | My cross just landed big and the window is open. Pressing with the cross gives the most damage (74% hit, 34% crit), and with 26 stamina against his 15 I can aff
+YOUR MOVES:
+1) Take a breath (+4 stamina) [cost 0]
+2) Step in (no punch) [cost 1]
+3) Step back (no punch) [cost 1]
+4) Jab [cost 1] - Jab@Long hit 84% crit 19% dmg 3(5)
+5) Body Jab [cost 1] - Body Jab@Long hit 84% crit 19% dmg 2(3)
+6) Cross [cost 2] - Cross@Long hit 74% crit 24% dmg 5(9)
+7) Stiff Jab [cost 1] - Stiff Jab@Long hit 80% crit 19% dmg 3(5)
+8) Body Cross [cost 2] - Body Cross@Long hit 74% crit 24% dmg 4(7)
+9) Step in, Jab [cost 2] - Jab@Mid hit 84% crit 9% dmg 3(5)
+10) Step in, Body Jab [cost 2] - Body Jab@Mid hit 84% crit 9% dmg 2(3)
+11) Step in, Cross [cost 3] - Cross@Mid hit 74% crit 14% dmg 5(9)
+12) Step in, Stiff Jab [cost 2] - Stiff Jab@Mid hit 80% crit 9% dmg 3(5)
+13) Step in, Check Hook [cost 3] - Check Hook@Mid hit 70% crit 19% dmg 6(11)
+14) Step in, Body Cross [cost 3] - Body Cross@Mid hit 74% crit 14% dmg 4(7)
+15) Jab, Step back [cost 2] - Jab@Long hit 84% crit 19% dmg 3(5)
+16) Body Jab, Step back [cost 2] - Body Jab@Long hit 84% crit 19% dmg 2(3)
+17) Cross, Step back [cost 3] - Cross@Long hit 74% crit 24% dmg 5(9)
+18) Stiff Jab, Step back [cost 2] - Stiff Jab@Long hit 80% crit 19% dmg 3(5)
+19) Body Cross, Step back [cost 3] - Body Cross@Long hit 74% crit 24% dmg 4(7)
+20) Jab, Body Jab [cost 2] - Jab@Long hit 84% crit 19% dmg 3(5); Body Jab@Long hit 84% crit 29% dmg 2(3)
+21) Jab, Cross [cost 3] - Jab@Long hit 84% crit 19% dmg 3(5); Cross@Long hit 74% crit 34% dmg 5(9)
+22) Jab, Stiff Jab [cost 2] - Jab@Long hit 84% crit 19% dmg 3(5); Stiff Jab@Long hit 80% crit 29% dmg 3(5)
+23) Jab, Body Cross [cost 3] - Jab@Long hit 84% crit 19% dmg 3(5); Body Cross@Long hit 74% crit 34% dmg 4(7)
+24) Body Jab, Jab [cost 2] - Body Jab@Long hit 84% crit 19% dmg 2(3); Jab@Long hit 84% crit 29% dmg 3(5)
+25) Body Jab, Cross [cost 3] - Body Jab@Long hit 84% crit 19% dmg 2(3); Cross@Long hit 74% crit 34% dmg 5(9)
+26) Body Jab, Stiff Jab [cost 2] - Body Jab@Long hit 84% crit 19% dmg 2(3); Stiff Jab@Long hit 80% crit 29% dmg 3(5)
+27) Body Jab, Body Cross [cost 3] - Body Jab@Long hit 84% crit 19% dmg 2(3); Body Cross@Long hit 74% crit 24% dmg 4(7)
+28) Cross, Jab [cost 3] - Cross@Long hit 74% crit 24% dmg 5(9); Jab@Long hit 84% crit 19% dmg 3(5)
+29) Cross, Body Jab [cost 3] - Cross@Long hit 74% crit 24% dmg 5(9); Body Jab@Long hit 84% crit 19% dmg 2(3)
+30) Cross, Stiff Jab [cost 3] - Cross@Long hit 74% crit 24% dmg 5(9); Stiff Jab@Long hit 80% crit 19% dmg 3(5)
+31) Cross, Body Cross [cost 4] - Cross@Long hit 74% crit 24% dmg 5(9); Body Cross@Long hit 74% crit 24% dmg 4(7)
+32) Stiff Jab, Jab [cost 2] - Stiff Jab@Long hit 80% crit 19% dmg 3(5); Jab@Long hit 84% crit 29% dmg 3(5)
+33) Stiff Jab, Body Jab [cost 2] - Stiff Jab@Long hit 80% crit 19% dmg 3(5); Body Jab@Long hit 84% crit 29% dmg 2(3)
+34) Stiff Jab, Cross [cost 3] - Stiff Jab@Long hit 80% crit 19% dmg 3(5); Cross@Long hit 74% crit 34% dmg 5(9)
+35) Stiff Jab, Body Cross [cost 3] - Stiff Jab@Long hit 80% crit 19% dmg 3(5); Body Cross@Long hit 74% crit 34% dmg 4(7)
+36) Body Cross, Jab [cost 3] - Body Cross@Long hit 74% crit 24% dmg 4(7); Jab@Long hit 84% crit 29% dmg 3(5)
+37) Body Cross, Body Jab [cost 3] - Body Cross@Long hit 74% crit 24% dmg 4(7); Body Jab@Long hit 84% crit 19% dmg 2(3)
+38) Body Cross, Cross [cost 4] - Body Cross@Long hit 74% crit 24% dmg 4(7); Cross@Long hit 74% crit 34% dmg 5(9)
+39) Body Cross, Stiff Jab [cost 3] - Body Cross@Long hit 74% crit 24% dmg 4(7); Stiff Jab@Long hit 80% crit 29% dmg 3(5)
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

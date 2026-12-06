@@ -1,0 +1,20 @@
+Bout b3: John 8bd0 v Tempo. Round 1 of 3, exchange 4 of 10. The judges: 0-0.
+Range: Close. Tempo has the lead.
+You - John 8bd0: head 109/124, body 67/67, stamina 27/28, guard 6/6.
+Him - Tempo: head 122/122, body 58/65, stamina 19/28, guard 6/6.
+Tempo leads: you see his Cross and 3 more card(s) face down.
+YOUR MOVE (react): pick one of the 6 actions.
+What just happened: Tempo leads: Left Hook / John 8bd0 answers: Clinch / John 8bd0 ties him up (rolled 39 under 80%): the referee breaks them at Mid / Tempo has the lead (he keeps it)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Cover up, Clinch, Fire back: Uppercut, Fire back: Overhand, Fire back: Left Hook, Take it. Best punch: Fire back: Left Hook (hit 64%, crit 16%).
+- Stamina: you 27/28, him 19/28 - every card costs stamina; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): At Close, open with the body hook (66% hit, 46% crit), which draws his guard low, then bring the left hook upstairs. He's at 22 stamina, so I want to pressure h | He throws one card I can't read, from Close. The clinch holds 80%, more than any block, and I'm already down 8 on the head, so I'd rather not trade blind. | His strip opens with a step and then three more cards. Stepping back gets away 61% of the time and can leave the whole combination short, which beats blocking o
+YOUR MOVES:
+1) Cover up [cost 1]
+2) Clinch [cost 2]
+3) Fire back: Uppercut [cost 3] - hit 60%, crit 21%, damage 12 (crit 26)
+4) Fire back: Overhand [cost 3] - hit 56%, crit 21%, damage 12 (crit 26)
+5) Fire back: Left Hook [cost 2] - hit 64%, crit 16%, damage 9 (crit 17)
+6) Take it [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

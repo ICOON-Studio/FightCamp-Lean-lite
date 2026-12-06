@@ -1,0 +1,16 @@
+Bout b3: John 8bd0 v Tempo. Round 2 of 3, exchange 1 of 10. The judges: 10-9.
+Range: Mid. John 8bd0 has the lead.
+You - John 8bd0: head 105/124, body 65/67, stamina 28/28, guard 6/6.
+Him - Tempo: head 122/122, body 1/65, stamina 16/28, guard 6/6, BODY HURT.
+YOUR MOVE (corner): pick one of the 3 actions.
+What just happened: Tempo's corner: his legs, +4 stamina
+Think about now:
+- Between rounds your corner fixes ONE thing. Your lowest now: head at 85%. Fix what he is aiming at, or what you will need next round.
+- Stamina: you 28/28, him 16/28 - every card costs stamina; the judges have it 10-9 for you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): His three-card attack leads with his most-thrown punch, the cross. Trading the body hook (66% hit, 46% crit) can stop the whole combination, and it keeps draini | His body is hurt and he has only 6 stamina left. The body hook crits 56% now, so lead with it, then add the body jab to keep emptying his tank before the bell. | His body is at 14 and hurt, and he has only 2 stamina left. The body hook press crits 60%, which could finish his body before the bell.
+YOUR MOVES:
+1) Corner: legs [cost 0] - +0 stamina
+2) Corner: body [cost 0] - +2 body, and +1 stamina an exchange for 5 exchanges
+3) Corner: head [cost 0] - +5 head
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

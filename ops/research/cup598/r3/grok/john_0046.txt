@@ -1,0 +1,17 @@
+Bout b6: John 8be0 v Tempo. Round 3 of 3, exchange 4 of 10. The judges: 18-20.
+Range: Close. Tempo has the lead.
+You - John 8be0: head 65/122, body 35/65, stamina 24/31, guard 6/6.
+Him - Tempo: head 45/122, body 63/65, stamina 14/28, guard 6/6, HEAD HURT.
+Tempo leads: you see his Cross and 1 more card(s) face down, his guard up.
+YOUR MOVE (react): pick one of the 3 actions.
+What just happened: Tempo's corner: his legs, +4 stamina / John 8be0's corner: his body, +5 / John 8be0 leads: Check Hook and 1 more / Tempo answers: Block high / John 8be0's Check Hook: BLOCKED (his block 91%: rolled 11) / John 8be0's Cross: CRIT (his block 91%: rolled 92, it comes through; rolled 4 under crit 14% (+10 Cross, +6 Timing, -2 his Chin) - 9 to the head - Tempo's head is HURT) / KNOCKDOWN: a crit on a hurt head - Tempo is down (his chin 72%: rolled 90) / John 8be0 has the lead (the knockdown) / John 8be0 leads: Body Jab and 1 more / Tempo answers: Slip / John 8be0's Body Jab: HIT (his slip 58%: rolled 74, it comes through; rolled 44 under 84% - 2 to the body) / John 8be0's Check Hook: HIT (rolled 65 under 70% - 8 to the head (he moved into it: +2)) / John 8be0 has the lead (more of his punches landed than were stopped) / John 8be0 leads: Body Jab and 1 more / Tempo answers: Slip / John 8be0's Body Jab: MISS (his slip 58%: rolled 61, it comes through; rolled 85 over 84%) / John 8be0's Check Hook: HIT (rolled 60 under 70% - 8 to the head (he moved into it: +2)) / Tempo has the lead (he has led long enough)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Cover up, Clinch, Take it.
+- Stamina: you 24/31, him 14/28 - every card costs stamina; his head is HURT: a crit to the head now is a knockdown; the judges have it 18-20 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): His head is hurt, so any crit to the head knocks him down. He blocked high last time, so the body jab pulls his guard low, and the check hook after it crits 29% | The same pair just landed, putting his hurt head at 53. The cheap body jab sets up a check hook he can't slip, and it crits 29%, which would knock him down. | His head is hurt at 45, so a left hook crit would knock him down. The trade lands 70% and crits 19%, a landed trade stops his short combination, and I'm behind,
+YOUR MOVES:
+1) Cover up [cost 1]
+2) Clinch [cost 2]
+3) Take it [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

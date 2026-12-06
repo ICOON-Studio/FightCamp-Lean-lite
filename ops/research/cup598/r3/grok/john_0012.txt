@@ -1,0 +1,21 @@
+Bout b3: John 8bd0 v Tempo. Round 1 of 3, exchange 10 of 10. The judges: 0-0.
+Range: Close. John 8bd0 has the lead.
+You - John 8bd0: head 105/124, body 65/67, stamina 18/28, guard 6/6.
+Him - Tempo: head 122/122, body 14/65, stamina 2/28, guard 6/6, BODY HURT.
+YOUR MOVE (react): pick one of the 8 actions.
+What just happened: Tempo leads: Left Hook and 2 more / John 8bd0 answers: Trade, Left Body Hook / Tempo's Left Hook: MISS (rolled 97 over 76%) / John 8bd0's Left Body Hook: CRIT (rolled 41 under crit 46% (+15 Left Body Hook, +3 Timing, -2 his Chin, +30 body work) - 13 to the body - Tempo's body is HURT - it takes 3 stamina) / it stops Tempo's combination / John 8bd0 has the lead (the critical hit)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Press: Uppercut, Press: Overhand, Press: Left Hook, Press: Cross, Press: Left Body Hook, Press: Jab, Press: Body Jab, Bank it. Best punch: Press: Jab (hit 68%, crit 16%).
+- Stamina: you 18/28, him 2/28 - every card costs stamina; HE is tired: push now; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): He blocks high, which won't stop body shots, and his body is down to 45. Opening with the body jab is a new lead for me, then I dig in the body hook to drain hi | His three-card attack leads with his most-thrown punch, the cross. Trading the body hook (66% hit, 46% crit) can stop the whole combination, and it keeps draini | His body is hurt and he has only 6 stamina left. The body hook crits 56% now, so lead with it, then add the body jab to keep emptying his tank before the bell.
+YOUR MOVES:
+1) Press: Uppercut [cost 4] - hit 60%, crit 31%, damage 12 (crit 26)
+2) Press: Overhand [cost 4] - hit 56%, crit 31%, damage 12 (crit 26)
+3) Press: Left Hook [cost 3] - hit 64%, crit 26%, damage 9 (crit 17)
+4) Press: Cross [cost 3] - hit 58%, crit 21%, damage 7 (crit 13)
+5) Press: Left Body Hook [cost 3] - hit 66%, crit 60%, damage 7 (crit 13)
+6) Press: Jab [cost 2] - hit 68%, crit 16%, damage 4 (crit 7)
+7) Press: Body Jab [cost 2] - hit 68%, crit 56%, damage 3 (crit 5)
+8) Bank it [cost 0] - +1 stamina, the exchange ends
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

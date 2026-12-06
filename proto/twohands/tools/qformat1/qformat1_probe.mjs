@@ -33,7 +33,7 @@ function basicP(G, combo) { for (let n = combo.length; n > 0; n--) for (const st
 function planBot(s, O) { const [cs, step, rule, re] = s.split('_'), combo = cs.split('.'), V = qView(); if (rule !== 'zone') throw new Error('this probe runs the zone answer only');
   return { reset: () => V.reset(), lead: (G) => { if (step === 'back' && dist(G) === 1) for (let n = combo.length; n > 0; n--) { const p = { step: 'back', combo: combo.slice(0, n) }; if (planLegal(G, p)) return p; } return basicP(G, combo); },
     answer: (G) => { const A = answers(G), z0 = CARDS[G.cur.combo[0]].zone === 'body' ? 'body' : 'head', L = V.level(G), ex = Math.min(29, O.ex);
-      (O.open[ex] ||= [0, 0, 0, 0])[L]++; O.leads++; let z = z0;
+      (O.open[ex] ||= [0, 0, 0, 0])[L]++; O.leads++; let z = z0; if (arg.force === 'H') { z = 'head'; O.blind++; } else
       if (VIEW === 'q' && L < 2) { O.blind++; if (FB === 'N') return { t: 'none' }; z = FB === 'M' ? V.most() : 'head'; }
       if (z === z0) O.right++; const a = A.find((x) => x.t === 'block' && x.zone === z); return a ? { t: 'block', zone: a.zone } : { t: 'none' }; },
     react: (G) => (re === 'f' ? G.win.opts[0] : G.win.opts[G.win.opts.length - 1]) }; }

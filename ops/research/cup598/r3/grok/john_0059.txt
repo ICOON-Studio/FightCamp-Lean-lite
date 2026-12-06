@@ -1,0 +1,29 @@
+Bout b8: John 8bf0 v Tempo. Round 1 of 3, exchange 4 of 10. The judges: 0-0.
+Range: Close. Tempo has the lead.
+You - John 8bf0: head 100/122, body 52/65, stamina 25/28, guard 6/6.
+Him - Tempo: head 122/122, body 54/65, stamina 15/28, guard 6/6.
+Tempo leads: you see a card you cannot read (?) and 3 more card(s) face down.
+YOUR MOVE (answer): pick one of the 13 actions.
+What just happened: Tempo leads: Left Body Hook and 2 more / John 8bf0 answers: Block high / Tempo's Left Body Hook: CRIT (rolled 15 under crit 19% (+15 Left Body Hook, +6 Timing, -2 his Chin) - 11 to the body) / John 8bf0 fires back / Tempo's Jab: MISS (rolled 79 over 77%) / John 8bf0's Left Hook: MISS (rolled 89 over 67%) / Tempo's Right Hook: CRIT (rolled 38 under crit 44% (+15 Right Hook, +6 Timing, -2 his Chin, +10 after the body punch, +15 he is punching) - 14 to the head) / Tempo has the lead (more of his punches landed than were stopped)
+Think about now:
+- Tempo leads with a card you cannot read (?) and 3 more card(s) face down. The strip below is all you see: answer it, and the rest comes after.
+- Tempo has thrown: Left Hook 2, Body Jab 1, Cross 1, Left Body Hook 1, Jab 1, Right Hook 1 - what usually follows a card you cannot read (?)?
+- Stamina: you 25/28, him 15/28 - every card costs stamina; the judges have it 0-0.
+HIS TURN ON THE ? STRIP (his next 4 things in order; a slot opens only as far as you have SEEN him do that same thing from this range before: ? -> its kind -> kind and area -> named): 1) ? | 2) ? | 3) ? | 4) ?.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): Last bout he slipped my straight punches, so I lead with hooks. The body hook draws his guard low, and the left hook after it crits 32% to the head. | I can't read his lead, and block high stops it 59% on average, the best option here. He likes the left hook and cross, and my high guard blocked both last time. | His body hook landed, but I'm still healthy and have 9 more stamina than him. A left hook hits 67% and would stop his last two cards, with a 22% crit chance.
+YOUR MOVES:
+1) Take it [cost 0] - against a card you cannot read (?) (his 6 cards that fit what you see): stops it 0% on average; it hits 74%, crit 15%
+2) Block high [cost 1] - against a card you cannot read (?) (his 6 cards that fit what you see): stops it 59% on average; it hits 74%, crit 15%
+3) Block low [cost 1] - against a card you cannot read (?) (his 6 cards that fit what you see): stops it 29% on average; it hits 74%, crit 15%
+4) Slip [cost 1] - against a card you cannot read (?) (his 6 cards that fit what you see): stops it 27% on average; it hits 74%, crit 20%
+5) Roll [cost 1] - against a card you cannot read (?) (his 6 cards that fit what you see): stops it 27% on average; it hits 74%, crit 20%
+6) Step back [cost 1] - gets away 64% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 71%, crit 12%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 71%, crit 12%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 61%, crit 17%, damage 6 (crit 11); his punches meet no defence
+10) Trade: Left Hook [cost 2] - your Left Hook: hit 67%, crit 22%, damage 8 (crit 15); his punches meet no defence
+11) Trade: Right Hook [cost 2] - your Right Hook: hit 67%, crit 22%, damage 8 (crit 15); his punches meet no defence
+12) Trade: Left Body Hook [cost 2] - your Left Body Hook: hit 69%, crit 22%, damage 6 (crit 11); his punches meet no defence
+13) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

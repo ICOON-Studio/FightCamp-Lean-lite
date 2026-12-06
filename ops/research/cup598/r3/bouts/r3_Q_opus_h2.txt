@@ -1,0 +1,243 @@
+opus = Opus m1y0 (out) v HOUSE BOT = Tempo (counter)
+#0 Tempo steps in - Close
+#1 Tempo leads: Right Hook and 2 more
+      [opus chose Clinch] Blind read, but he opens with a step and then up to three punches. A clinch holds 80% and stops every punch in the exchange, worth 2 stamina from a full tank.
+#2 Opus m1y0 answers: Clinch
+#3 Opus m1y0 ties him up (rolled 23 under 80%): the referee breaks them at Mid
+#4 Tempo has the lead (he keeps it)
+#5 Tempo leads: Body Jab and 2 more
+      [opus chose Clinch] The strip shows an unknown Mid punch, a step in, then more punches. A 60% clinch stops the whole three-card sequence, which beats blocking only the first.
+#6 Opus m1y0 answers: Clinch
+#7 Tempo's Body Jab: HIT (rolled 70 under 84% - 2 to the body)
+#8 Opus m1y0 cannot tie him up (rolled 70 over 60%)
+#9 Tempo steps in - Close
+#10 Tempo's Cross: HIT (rolled 55 under 64% - 6 to the head)
+#11 Tempo's Right Hook: MISS (rolled 87 over 70%)
+#12 Tempo has the lead (more of his punches landed than were stopped)
+#13 Tempo leads: Cross and 3 more
+      [opus chose Clinch] The strip is blind and he likely throws up to three punches at Close. A 60% clinch stops the whole sequence. Block high stops only the first card.
+#14 Opus m1y0 answers: Clinch
+#15 Opus m1y0 cannot tie him up (rolled 91 over 60%)
+#16 Tempo's Cross: HIT (rolled 47 under 64% - 6 to the head)
+#17 Tempo's Left Body Hook: MISS (rolled 80 over 72%)
+#18 Tempo's Jab: HIT (rolled 48 under 74% - 3 to the head)
+#19 Tempo's Left Hook: HIT (rolled 50 under 70% - 8 to the head)
+#20 Opus m1y0 has the lead (he has led long enough)
+      [opus chose Jab, Left Hook, Cross] He has not seen me lead, so he answers blind, and he is low on stamina at 17. The jab sets up a 29% crit on the hook, then the cross follows.
+#21 Opus m1y0 leads: Jab and 2 more
+#22 Tempo answers: Trade, Left Hook
+#23 Opus m1y0's Jab: CRIT (rolled 1 under crit 24% (+5 Jab, +6 Timing, -2 his Chin, +15 he is punching) - 5 to the head)
+#24 Tempo's Left Hook: MISS (rolled 80 over 70%)
+#25 Opus m1y0's Left Hook: HIT (rolled 51 under 70% - 7 to the head)
+#26 Opus m1y0's Cross: HIT (rolled 39 under 64% - 5 to the head)
+#27 Opus m1y0 has the lead (more of his punches landed than were stopped)
+      [opus chose Body Jab, Left Hook, Cross] Last time I led Jab, Hook, Cross, so I change the opener to the body. The body jab sets up a 29% crit on the hook, and he's at 16 stamina.
+#28 Opus m1y0 leads: Body Jab and 2 more
+#29 Tempo answers: Slip
+#30 Opus m1y0's Body Jab: HIT (his slip 58%: rolled 69, it comes through; rolled 57 under 74% - 2 to the body)
+#31 Opus m1y0's Left Hook: HIT (rolled 40 under 70% - 9 to the head (he moved into it: +2))
+#32 Opus m1y0's Cross: SLIPPED (his slip 58%: rolled 32)
+#33 Tempo counters
+#34 Tempo's Left Hook: MISS (rolled 99 over 70%)
+#35 Tempo has the lead (made him miss and countered)
+#36 Tempo leads: Cross and 3 more
+      [opus chose Step back] His punches are mostly hooks (5 of 9), and hooks only reach Close. Step back gets away 67% for 1 stamina and can make the whole hidden combo fall short.
+#37 Opus m1y0 steps back (rolled 27 under 67%) - Mid
+#38 Tempo's Cross was a FEINT: Opus m1y0 did not bite
+#39 Tempo's Left Hook: FALLS SHORT
+#40 Tempo's Right Hook: FALLS SHORT
+#41 Tempo's Left Body Hook: FALLS SHORT
+#42 Opus m1y0 has the lead (he hit air)
+      [opus chose Stiff Jab, Check Hook, Cross, Step back] This opener is new, so he can't read it. The stiff jab sets up a 29% crit on the check hook. He's at 8 stamina, so I press, then step back out of his hook range.
+#43 Opus m1y0 leads: Stiff Jab and 2 more
+#44 Tempo answers: Slip
+#45 Opus m1y0's Stiff Jab: MISS (his slip 58%: rolled 59, it comes through; rolled 97 over 80%)
+#46 Opus m1y0's Check Hook: HIT (rolled 63 under 70% - 8 to the head (he moved into it: +2))
+#47 Opus m1y0's Cross: MISS (his slip 58%: rolled 64, it comes through; rolled 91 over 74%)
+#48 Opus m1y0 steps back - Long
+#49 Opus m1y0 has the lead (more of his punches landed than were stopped)
+      [opus chose Body Jab, Cross] He slips most often, and a slip can't stop a body jab. The body opener then sets up a 34% crit on the cross. Staying at Long keeps me out of his hook range, and the cost of 3 leaves stamina in reserve.
+#50 Opus m1y0 leads: Body Jab and 1 more
+#51 Tempo steps back (rolled 11 under 67%) - Out of reach
+#52 Opus m1y0's Body Jab: FALLS SHORT
+#53 Opus m1y0's Cross: FALLS SHORT
+#54 Tempo has the lead (he hit air)
+#55 Tempo steps in - Long
+#56 Tempo steps in - Mid
+#57 Tempo leads: Cross and 1 more
+      [opus chose Clinch] The strip shows two steps first, so he is likely closing to Close for his hooks. A clinch holds 60% and stops both hidden punches. Blocking only answers the first card.
+#58 Opus m1y0 answers: Clinch
+#59 Tempo's Cross: HIT (rolled 62 under 74% - 6 to the head)
+#60 Opus m1y0 cannot tie him up (rolled 70 over 60%)
+#61 Tempo's Jab: MISS (rolled 100 over 84%)
+#62 Tempo has the lead (more of his punches landed than were stopped)
+#63 Tempo steps in - Close
+#64 Tempo leads: Cross and 1 more
+      [opus chose Trade: Left Hook] Last exchange and the judges have it 0-0. He has only 3 stamina, so at most two light punches. My Left Hook trades best: 70% to land, 7 damage, 19% crit.
+#65 Opus m1y0 answers: Trade, Left Hook
+#66 Tempo's Cross: MISS (rolled 94 over 49%)
+#67 Tempo's Jab: HIT (rolled 36 under 59% - 3 to the head)
+#68 Opus m1y0's Left Hook: MISS (rolled 79 over 70%)
+#69 Tempo has the lead (more of his punches landed than were stopped)
+#70 END OF ROUND 1: Tempo 10-9 on ring generalship (points 11 v 11 | ring 0-3 | aggression 6-7) - cards 9-10
+#71 Tempo's corner: his legs, +4 stamina
+      [opus chose Corner: head] My head is lowest at 74% and is his target. I already lead on stamina, 26 to 17. Five head points push off hurt and knockdown thresholds while I chase the round.
+#72 Opus m1y0's corner: his head, +5
+#73 Tempo leads: Cross and 2 more, his guard up
+      [opus chose Clinch] The strip shows Cross, then a step, likely closing to Close for his hooks. A clinch holds 80% and stops all three cards. Block high only stops the Cross.
+#74 Opus m1y0 answers: Clinch
+#75 Tempo's Cross was a FEINT: Opus m1y0 did not bite
+#76 Opus m1y0 cannot tie him up (rolled 88 over 80%)
+#77 Tempo steps in - Close
+#78 Tempo's Jab: CRIT (rolled 4 under crit 9% (+5 Jab, +6 Timing, -2 his Chin) - 5 to the head)
+      [opus chose Fire back: Left Hook] He leads Cross with only 13 stamina against my 24, and I trail 9-10. The Left Hook trades best (70% hit, 19% crit). I can afford the exchange to win this round.
+#79 Opus m1y0 fires back
+#80 Opus m1y0's Left Hook: BLOCKED (his block 61%: rolled 60)
+#81 Tempo's Right Hook: CRIT (rolled 39 under crit 44% (+15 Right Hook, +6 Timing, -2 his Chin, +10 behind the jab, +15 he is punching) - 14 to the head)
+#82 Tempo has the lead (more of his punches landed than were stopped)
+#83 Tempo leads: Right Hook and 2 more
+      [opus chose Clinch] I am blind to all three of his cards at Close, and he just landed crits. Clinch holds 80% and stops every card. Block stops only the first, and trading invites more crits.
+#84 Opus m1y0 answers: Clinch
+#85 Opus m1y0 cannot tie him up (rolled 82 over 80%)
+#86 Tempo's Right Hook: HIT (rolled 36 under 70% - 8 to the head)
+#87 Tempo's Left Hook: HIT (rolled 25 under 70% - 8 to the head - Opus m1y0's head is HURT)
+      [opus chose Clinch] My head is hurt, so any crit is a knockdown, and firing back gave him +15 crit. A clinch at Close stops his follow-ups, and his low stamina (8) makes a reset cost him.
+#88 Opus m1y0 ties him up (rolled 16 under 80%): the referee breaks them at Mid
+#89 Tempo has the lead (he keeps it)
+#90 Tempo leads: Body Jab and 1 more
+      [opus chose Step back] My head is hurt, so a crit means a knockdown. Step back escapes 67%, the best stop on offer, against an unnamed Mid attack. His step and low stamina (9) cut his follow-up.
+#91 Opus m1y0 steps back (rolled 27 under 67%) - Long
+#92 Tempo's Body Jab: FALLS SHORT
+#93 Tempo steps in - Mid
+#94 Tempo's Jab: HIT (rolled 72 under 84% - 3 to the head - Opus m1y0's head is HURT)
+#95 Tempo presses
+#96 Tempo's Cross: CRIT (rolled 52 under crit 54% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach, +10 behind the jab, +10 he is hurt, +10 the press) - 11 to the head)
+#97 Opus m1y0 is rocked but his chin holds (rolled 15 under 72%)
+#98 Opus m1y0 has the lead (he has led long enough)
+      [opus chose Check Hook, Body Jab, Step back] He slips most often, so I open with a hook he can't slip. A body jab follows, then I step out to Long to protect my hurt head while he sits at 4 stamina.
+#99 Opus m1y0 leads: Check Hook and 1 more
+#100 Tempo answers: Trade, Jab
+#101 Opus m1y0's Check Hook: CRIT (rolled 19 under crit 34% (+15 Check Hook, +6 Timing, -2 his Chin, +15 he is punching) - 11 to the head)
+#102 Tempo's Jab: CRIT (rolled 28 under crit 29% (+5 Jab, +6 Timing, -2 his Chin, +10 at full reach, +10 he is hurt) - 5 to the head)
+#103 it stops Opus m1y0's combination
+#104 Tempo has the lead (the critical hit)
+#105 Tempo leads: Cross, his guard up
+      [opus chose Step back] My head is hurt, so any crit knocks me down. Step back escapes 67%, the best stop on offer, and his one Mid punch likely falls short at Long. He has 3 stamina left.
+#106 Opus m1y0 is caught stepping back (rolled 72 over 67%)
+#107 Tempo's Cross: CRIT (rolled 13 under crit 34% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach, +10 he is hurt) - 11 to the head)
+#108 Opus m1y0 is rocked but his chin holds (rolled 10 under 72%)
+#109 Tempo steps in - Close
+#110 Tempo has the lead (more of his punches landed than were stopped)
+#111 Tempo leads: Jab
+      [opus chose Block high] He has 1 stamina, so he can likely afford only a jab-type head punch. Block high is cheap, my head is hurt, and his history is mostly head punches.
+#112 Opus m1y0 answers: Block high
+#113 Tempo's Jab: BLOCKED (his block 88%: rolled 19)
+#114 Opus m1y0 has the lead (more were stopped than landed)
+      [opus chose Body Jab, Left Hook] He has 1 stamina and can barely answer. I already opened with a hook, so I vary with a cheap body jab first, then a left hook he can't slip at 29% crit.
+#115 Opus m1y0 leads: Body Jab and 1 more
+#116 Tempo answers: Block high
+#117 Opus m1y0's Body Jab: MISS (rolled 83 over 74%)
+#118 Opus m1y0's Left Hook: BLOCKED (his block 86%: rolled 32)
+#119 Tempo has the lead (more were stopped than landed)
+#120 Tempo leads: Jab
+      [opus chose Block high] He has 1 stamina, so it is probably a cheap Jab, his most-thrown card, which I just blocked at 88%. My head is hurt, so I guard it cheaply.
+#121 Opus m1y0 answers: Block high
+#122 Tempo's Jab: BLOCKED (his block 88%: rolled 79)
+#123 Opus m1y0 has the lead (more were stopped than landed)
+      [opus chose Stiff Jab, Left Hook, Cross] He has 1 stamina and can barely answer. A cheap Stiff Jab opener varies from my last lead and sets up a 29%-crit hook. I'm down on the cards, so I press.
+#124 Opus m1y0 leads: Stiff Jab and 2 more
+#125 Tempo answers: Block high
+#126 Opus m1y0's Stiff Jab: BLOCKED (his block 86%: rolled 31)
+#127 Opus m1y0's Left Hook: BLOCKED (his block 86%: rolled 75)
+#128 Opus m1y0's Cross: BLOCKED (his block 86%: rolled 41)
+#129 Tempo has the lead (more were stopped than landed)
+#130 Tempo leads: Jab
+      [opus chose Block high] My head is hurt and he has one stamina, so this is a lone Jab. Block high stops it 88% for 1 stamina. Trading leaves a 19% crit risk, which would mean a knockdown.
+#131 Opus m1y0 answers: Block high
+#132 Tempo's Jab: BLOCKED (his block 88%: rolled 58)
+#133 Opus m1y0 has the lead (more were stopped than landed)
+#134 END OF ROUND 2: Tempo 10-9 on points (points 3 v 18 | ring 0-2 | aggression 1-7) - cards 18-20
+#135 Tempo's corner: his legs, +4 stamina
+      [opus chose Corner: head] My head is hurt at 28%, and any crit means a knockdown. +5 takes it to 32%, maybe clearing HURT. Stamina at 25/31 is already enough to press the round.
+#136 Opus m1y0's corner: his head, +5
+      [opus chose Body Jab, Check Hook] A Body Jab opener gets under his favoured high block and varies from my Stiff Jab leads. It sets up a 29%-crit Check Hook while staying cheap at Mid.
+#137 Opus m1y0 leads: Body Jab and 1 more
+#138 Tempo answers: Trade, Cross
+#139 Opus m1y0's Body Jab: MISS (rolled 85 over 84%)
+#140 Tempo's Cross: HIT (rolled 60 under 74% - 6 to the head)
+#141 it stops Opus m1y0's combination
+#142 Tempo has the lead (more were stopped than landed)
+#143 Tempo leads: Cross and 3 more
+      [opus chose Clinch] My head is hurt, and his Cross crits 34%, which means a knockdown. He steps in after it, so hooks follow. A clinch holds 80% and stops the whole combination.
+#144 Opus m1y0 answers: Clinch
+#145 Tempo's Cross: CRIT (rolled 18 under crit 34% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach, +10 he is hurt) - 11 to the head)
+#146 Opus m1y0 is rocked but his chin holds (rolled 67 under 72%)
+      [opus chose Cover up] My head is hurt at 22, so any crit on me is a knockdown. Three of his cards are still face down. Cover up for 1 stamina, then press with my stamina edge.
+#147 Opus m1y0 covers up
+#148 Tempo steps in - Close
+#149 Tempo's Left Body Hook: BLOCKED (his block 78%: rolled 72)
+#150 Tempo's Right Hook was a FEINT: Opus m1y0 did not bite
+#151 Tempo's Left Hook: BLOCKED (his block 78%: rolled 42)
+#152 Opus m1y0 has the lead (more were stopped than landed)
+      [opus chose Body Jab, Left Hook, Step back] A cheap Body Jab gets under his high block and sets up a 29%-crit Left Hook. Then I step back out of Close so his hooks can't reach my hurt head. He has only 7 stamina left.
+#153 Opus m1y0 leads: Body Jab and 1 more
+#154 Tempo answers: Trade, Right Hook
+#155 Opus m1y0's Body Jab: HIT (rolled 31 under 74% - 2 to the body)
+#156 Tempo's Right Hook: MISS (rolled 90 over 70%)
+#157 Opus m1y0's Left Hook: HIT (rolled 67 under 70% - 7 to the head)
+#158 Opus m1y0 steps back - Mid
+#159 Opus m1y0 has the lead (more of his punches landed than were stopped)
+      [opus chose Body Jab, Check Hook] My last Body Jab came from Close, so from Mid he can't name it yet. It gets under his high block, and the Check Hook follows at 29% crit. At 6 stamina he can barely trade.
+#160 Opus m1y0 leads: Body Jab and 1 more
+#161 Tempo answers: Slip
+#162 Opus m1y0's Body Jab: SLIPPED (his slip 58%: rolled 40)
+#163 Tempo counters
+#164 Tempo's Jab: MISS (rolled 92 over 84%)
+#165 Tempo has the lead (made him miss and countered)
+#166 Tempo leads: Body Jab and 1 more
+      [opus chose Clinch] The strip shows Body Jab, then he steps in to Close for a hidden third card, likely a hook at my hurt head. A clinch stops every punch 80% of the time.
+#167 Opus m1y0 answers: Clinch
+#168 Tempo's Body Jab: CRIT (rolled 18 under crit 19% (+5 Body Jab, +6 Timing, -2 his Chin, +10 at full reach) - 3 to the body)
+      [opus chose Fire back: Check Hook] His first card is only a Body Jab, and he has 4 stamina left. I trail 18-20, so the 19%-crit Check Hook fires back where it can score. Covering only defends.
+#169 Opus m1y0 fires back
+#170 Opus m1y0's Check Hook: HIT (rolled 42 under 70% - 6 to the head)
+#171 it stops Tempo's combination
+#172 Opus m1y0 has the lead (level: it changes hands)
+      [opus chose Body Jab, Check Hook] His favourite answers are trade and slip, and a body jab from Mid is new to him. It sets up a 29%-crit Check Hook. I trail 18-20, and he is nearly out of stamina.
+#173 Opus m1y0 leads: Body Jab and 1 more
+#174 Tempo answers: Slip
+#175 Opus m1y0's Body Jab: SLIPPED (his slip 58%: rolled 10)
+#176 Tempo counters
+#177 Tempo's Cross: CRIT (rolled 27 under crit 54% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach, +20 counter, +10 he is hurt) - 11 to the head)
+#178 Opus m1y0 is rocked but his chin holds (rolled 64 under 72%)
+#179 Tempo has the lead (the critical hit)
+#180 Tempo steps in - Close
+#181 Tempo leads: Cross
+      [opus chose Clinch] My head is hurt at 11, so any crit is a knockdown. He has only 2 stamina for one step and one attack. The clinch stops every punch 80% of the time, the safest answer.
+#182 Opus m1y0 answers: Clinch
+#183 Opus m1y0 cannot tie him up (rolled 93 over 80%)
+#184 Tempo's Cross: MISS (rolled 58 over 49%)
+#185 Opus m1y0 has the lead (level: it changes hands)
+      [opus chose Body Jab, Left Hook, Check Hook, Guard up] He has 1 stamina, so trades are barely affordable. A body jab opener dodges his favourite slip and sets up 29%-crit hooks. Down 18-20, I need volume. Guard covers my hurt head.
+#186 Opus m1y0 leads: Body Jab and 2 more, his guard up
+#187 Tempo answers: Block high
+#188 Opus m1y0's Body Jab: HIT (rolled 59 under 74% - 2 to the body)
+#189 Opus m1y0's Left Hook: BLOCKED (his block 86%: rolled 57)
+#190 Opus m1y0's Check Hook: MISS (his block 86%: rolled 91, it comes through; rolled 96 over 70%)
+#191 Tempo has the lead (level: it changes hands)
+#192 Tempo leads: Body Jab
+      [opus chose Trade: Left Hook] He throws only a Body Jab. It is body-only and cannot knock me down on my hurt head. Down 18-20, I trade my best-scoring punch: Left Hook, 7 damage, 19% crit.
+#193 Opus m1y0 answers: Trade, Left Hook
+#194 Tempo's Body Jab: HIT (rolled 54 under 59% - 2 to the body)
+#195 Opus m1y0's Left Hook: HIT (rolled 32 under 70% - 7 to the head - Tempo's head is HURT)
+#196 Opus m1y0 has the lead (level: it changes hands)
+      [opus chose Body Jab, Left Hook, Check Hook] Last exchange, down 18-20: I need a knockdown. A body-jab opener beats his Slip and Block-high. Then two boosted-crit hooks go at his hurt head.
+#197 Opus m1y0 leads: Body Jab and 2 more
+#198 Tempo answers: Slip
+#199 Opus m1y0's Body Jab: HIT (his slip 53%: rolled 100, it comes through; rolled 71 under 74% - 2 to the body)
+#200 Opus m1y0's Left Hook: CRIT (rolled 26 under crit 59% (+15 Left Hook, +6 Timing, -2 his Chin, +10 after the body punch, +10 he is hurt, +10 he has no stamina, +10 he moved into it) - 16 to the head (he moved into it: +2))
+#201 KNOCKDOWN: a crit on a hurt head - Tempo is down (his chin 72%: rolled 76)
+#202 Opus m1y0 has the lead (the knockdown)
+#203 END OF ROUND 3: Opus m1y0 10-8 on the knockdown (points 12 v 11 | ring 0-2 | aggression 5-3) - cards 28-28
+#204 Tempo wins by the judges (level on rounds: more damage done)
+RESULT: {"winner":1,"name":"Tempo","how":"the judges (level on rounds: more damage done)","score":[28,28],"kds":[1,0]}

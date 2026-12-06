@@ -1,0 +1,111 @@
+opus = Opus 58d0 (press) v fable = Fable 58d1 (out)
+#0 Fable 58d1 leads: Jab and 1 more
+      [opus chose Block high] I have no read on him yet. Most Mid leads go to the head, so block high stops the most (59%) for one stamina, and I keep my tank full for later.
+#1 Opus 58d0 answers: Block high
+#2 Fable 58d1's Jab: BLOCKED (his block 88%: rolled 44)
+#3 Fable 58d1's Check Hook: BLOCKED (his block 88%: rolled 12)
+#4 Opus 58d0 walks through it - Close
+#5 Opus 58d0 has the lead (more were stopped than landed)
+      [opus chose Left Body Hook, Uppercut] My stamina is full and he has no read on me. A body hook first may draw a low block. The follow-up uppercut gets the crit boost (31%) and could land on an open head.
+#6 Opus 58d0 leads: Left Body Hook and 1 more
+      [fable chose Block high] Blind strip with no pattern on him yet. Block high stops the most of his possible cards (63% on average) for 1 stamina, covering the likely head shots at Close.
+#7 Fable 58d1 answers: Block high
+#8 Opus 58d0's Left Body Hook: CRIT (rolled 15 under crit 46% (+15 Left Body Hook, +3 Timing, -2 his Chin, +30 body work) - 13 to the body - it takes 3 stamina)
+      [fable chose Fire back: Left Hook] Window open at Close and he's committed to a body hook. Left Hook is my best punch here (76% hit, 17% crit), so I trade rather than cover.
+#9 Fable 58d1 fires back
+#10 Fable 58d1's Left Hook: HIT (rolled 45 under 76% - 7 to the head)
+#11 it stops Opus 58d0's combination
+#12 Fable 58d1 has the lead (level: it changes hands)
+      [fable chose Body Jab, Left Hook] His one answer so far was Block high, so I open low with a cheap Body Jab, a new look, to set up the Left Hook at 27% crit.
+#13 Fable 58d1 leads: Body Jab and 1 more
+      [opus chose Block high] I can't read his lead. At Close he has thrown a jab and two hooks, all to the head. Block high stops 63% for one stamina. Trading would let both his punches through.
+#14 Opus 58d0 answers: Block high
+#15 Fable 58d1's Body Jab: MISS (rolled 98 over 80%)
+#16 Fable 58d1's Left Hook: BLOCKED (his block 88%: rolled 78)
+#17 Opus 58d0 has the lead (more were stopped than landed)
+      [opus chose Jab, Left Body Hook] He blocks high and his body is already hurt (52/65). I led the body hook earlier, so I open with a fresh jab upstairs. Then the body hook goes low at 56% crit.
+#18 Opus 58d0 leads: Jab and 1 more
+      [fable chose Block high] Strip is fully blind and I've only seen one body hook. Block high stops the most of his possible cards (63%) for 1 stamina, and a stop can win back the lead.
+#19 Fable 58d1 answers: Block high
+#20 Opus 58d0's Jab: BLOCKED (his block 88%: rolled 40)
+#21 Opus 58d0's Left Body Hook: CRIT (rolled 5 under crit 46% (+15 Left Body Hook, +3 Timing, -2 his Chin, +30 body work) - 13 to the body - it takes 3 stamina)
+      [opus chose Press: Left Body Hook] His body is already down to 39/65 and his head is untouched. The body hook gives the best crit chance (56%) at a good hit rate, costs less than the uppercut, and wears down his limited stamina.
+#22 Opus 58d0 presses
+#23 Opus 58d0's Left Body Hook: CRIT (rolled 11 under crit 56% (+15 Left Body Hook, +3 Timing, -2 his Chin, +30 body work, +10 the press) - 13 to the body - Fable 58d1's body is HURT - it takes 3 stamina)
+#24 Opus 58d0 has the lead (more of his punches landed than were stopped)
+      [opus chose Body Jab, Left Body Hook] His body is hurt at 26/65 and he keeps blocking high. I've opened with the jab before, so I start with a fresh body jab, then the 56%-crit body hook downstairs.
+#25 Opus 58d0 leads: Body Jab and 1 more
+      [fable chose Clinch] Body is hurt at 26 and he keeps landing Left Body Hook through my high block. Clinch holds 80% whatever he throws, which beats guessing blind.
+#26 Fable 58d1 answers: Clinch
+#27 Fable 58d1 cannot tie him up (rolled 94 over 80%)
+#28 Opus 58d0's Body Jab: CRIT (rolled 41 under crit 46% (+5 Body Jab, +3 Timing, -2 his Chin, +10 he is hurt, +30 body work) - 5 to the body - it takes 3 stamina)
+      [fable chose Clinch] Body is hurt at 21 and he's going low again with a card hidden. Clinch smothers both punches whatever follows; firing back risks another crit to the body.
+#29 Fable 58d1 ties him up (rolled 69 under 80%): the referee breaks them at Mid
+#30 Opus 58d0 has the lead (he keeps it)
+      [opus chose Step in, Left Body Hook, Body Jab] His body is hurt at 21/65 and he keeps blocking high. Stepping in for a 56%-crit body hook, then a body jab, keeps hammering his body. I haven't opened this way before.
+#31 Opus 58d0 steps in - Close
+#32 Opus 58d0 leads: Left Body Hook and 1 more
+      [fable chose Step back] He opens with a step, then two hidden punches, and my body is hurt at 21. Step back gets away 67% from both punches, high or low, for 1 stamina.
+#33 Fable 58d1 steps back (rolled 30 under 67%) - Mid
+#34 Opus 58d0's Left Body Hook: FALLS SHORT
+#35 Opus 58d0's Body Jab: HIT (rolled 74 under 78% - 3 to the body)
+#36 Fable 58d1 has the lead (his heaviest punch was stopped)
+      [fable chose Body Jab, Step back] He has blocked high twice, so a body jab goes under it. Stepping back to Far keeps my hurt body out of hook range and costs little stamina.
+#37 Fable 58d1 leads: Body Jab
+      [opus chose Trade: Body Jab] He throws one blind punch, then steps. My head is healthy at 117, while his hurt body (18/65) gives my body jab a 56% crit chance. Trading cheaply keeps breaking him down.
+#38 Opus 58d0 answers: Trade, Body Jab
+#39 Fable 58d1's Body Jab: CRIT (rolled 21 under crit 22% (+5 Body Jab, +6 Timing, -4 his Chin, +15 he is punching) - 3 to the body)
+#40 Opus 58d0's Body Jab: HIT (rolled 61 under 78% - 3 to the body)
+#41 Opus 58d0 has the lead (level: it changes hands)
+      [opus chose Body Jab, Step in, Left Body Hook] His body is hurt at 15/65 and he is down to 6 stamina, and he favours blocking high. I open with a cheap body jab, then step in for the 56%-crit body hook.
+#42 Opus 58d0 leads: Body Jab and 1 more
+      [fable chose Step back] Unnamed attack from Mid, then a step and a hidden card. Body at 15 and hurt, stamina low; stepping back escapes everything 67% for 1 stamina, head or body.
+#43 Fable 58d1 steps back (rolled 67 under 67%) - Long
+#44 Opus 58d0's Body Jab: FALLS SHORT
+#45 Opus 58d0 steps in - Mid
+#46 Opus 58d0's Left Body Hook: FALLS SHORT
+#47 Fable 58d1 has the lead (he hit air)
+      [fable chose Body Jab, Step back] He has blocked high twice, so the body jab goes under it. Stepping back to Long keeps my hurt body out of reach and costs only 2 stamina.
+#48 Fable 58d1 leads: Body Jab
+      [opus chose Trade: Body Jab] His body is hurt at 15/65 and his stamina is 5. A cheap body-jab trade carries a 56% crit, and his blind single punch does little to my healthy 117 head.
+#49 Opus 58d0 answers: Trade, Body Jab
+#50 Fable 58d1's Body Jab: HIT (rolled 27 under 90% - 2 to the body)
+#51 Opus 58d0's Body Jab: CRIT (rolled 1 under crit 56% (+5 Body Jab, +3 Timing, -2 his Chin, +10 at full reach, +10 he is hurt, +30 body work) - 5 to the body - it takes 3 stamina)
+#52 Opus 58d0 has the lead (the critical hit)
+      [opus chose Body Jab, Step in, Left Body Hook] His body is hurt at 10 and he has 1 stamina left. A cheap body jab, then a step in for the 56%-crit body hook, could break his body before the bell.
+#53 Opus 58d0 leads: Body Jab and 1 more
+      [fable chose Block low] Ten of his eleven punches went to the body, and mine is hurt at 10. Block low covers the likely body shot; my full-health head can absorb a jab.
+#54 Fable 58d1 answers: Block low
+#55 Opus 58d0's Body Jab: BLOCKED (his block 83%: rolled 51)
+#56 Opus 58d0 steps in - Close
+#57 Opus 58d0's Left Body Hook: BLOCKED (his block 83%: rolled 81)
+#58 Fable 58d1 has the lead (more were stopped than landed)
+#59 END OF ROUND 1: Opus 58d0 10-9 on points (points 15 v 5 | ring 1-1 | aggression 5-2) - cards 10-9
+      [opus chose Corner: body] Body adds +5 body and +1 stamina per exchange for five exchanges, which beats legs' +4. I have 22 stamina now, enough to keep attacking his hurt body.
+#60 Opus 58d0's corner: his body, +5
+      [fable chose Corner: body] Body is at 10 and hurt, and he targets it almost every punch. The body fix adds 5 health plus 5 stamina over five exchanges, beating legs' flat 4.
+#61 Fable 58d1's corner: his body, +5
+      [fable chose Body Jab, Cross, Step back] He blocks high or trades, so the body jab opens under his guard and sets up a higher-crit cross. Stepping back after takes my hurt body out of range.
+#62 Fable 58d1 leads: Body Jab and 1 more
+      [opus chose Trade: Body Jab] His body is hurt at 15/65. My body jab trade lands 78% with a 56% crit for 1 stamina. His body jab barely touches my full 67 body, so I'll trade into the weak spot.
+#63 Opus 58d0 answers: Trade, Body Jab
+#64 Fable 58d1's Body Jab: HIT (rolled 76 under 90% - 2 to the body)
+#65 Opus 58d0's Body Jab: CRIT (rolled 48 under crit 56% (+5 Body Jab, +3 Timing, -2 his Chin, +10 at full reach, +10 he is hurt, +30 body work) - 5 to the body - it takes 3 stamina)
+#66 it stops Fable 58d1's combination
+#67 Opus 58d0 has the lead (the critical hit)
+      [opus chose Body Jab, Step in, Left Body Hook] His body is hurt at 10 with 11 stamina. A Body Jab at Mid, then a step in for the Body Hook (56% crit, 13 damage), can break his body.
+#68 Opus 58d0 leads: Body Jab and 1 more
+      [fable chose Block low] The strip names Body Jab, step in, Left Body Hook: all body. My body is hurt at 10, so block low covers both punches at 88% for one stamina.
+#69 Fable 58d1 answers: Block low
+#70 Opus 58d0's Body Jab: BLOCKED (his block 88%: rolled 40)
+#71 Opus 58d0 steps in - Close
+#72 Opus 58d0's Left Body Hook: BLOCKED (his block 88%: rolled 80)
+#73 Fable 58d1 has the lead (more were stopped than landed)
+      [fable chose Left Hook, Step back] He trades or blocks high; the Left Hook is my hardest single shot and a fresh look. Stepping back takes my hurt body out of his body-hook range cheaply.
+#74 Fable 58d1 leads: Left Hook
+      [opus chose Trade: Left Body Hook] His body is 10/65 and hurt. A Body Hook trade hits 66% with a 56% crit, and a 13-damage crit breaks his body. His single blind punch is a cost worth paying.
+#75 Opus 58d0 answers: Trade, Left Body Hook
+#76 Fable 58d1's Left Hook: HIT (rolled 46 under 76% - 7 to the head)
+#77 Opus 58d0's Left Body Hook: CRIT (rolled 40 under crit 56% (+15 Left Body Hook, +3 Timing, -2 his Chin, +10 he is hurt, +30 body work) - 13 to the body - it takes 3 stamina)
+#78 Opus 58d0 wins by body shot
+RESULT: {"winner":0,"name":"Opus 58d0","how":"body shot","score":[10,9],"kds":[0,0]}

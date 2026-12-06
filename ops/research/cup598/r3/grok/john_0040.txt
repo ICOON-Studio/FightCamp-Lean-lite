@@ -1,0 +1,20 @@
+Bout b6: John 8be0 v Tempo. Round 2 of 3, exchange 10 of 10. The judges: 9-10.
+Range: Close. Tempo has the lead.
+You - John 8be0: head 76/122, body 30/65, stamina 22/31, guard 6/6, BODY HURT.
+Him - Tempo: head 70/122, body 65/65, stamina 4/28, guard 6/6.
+Tempo leads: you see his Left Body Hook and 2 more card(s) face down.
+YOUR MOVE (react): pick one of the 6 actions.
+What just happened: Tempo leads: Cross / John 8be0 answers: Trade, Left Hook / Tempo's Cross: MISS (rolled 81 over 64%) / John 8be0's Left Hook: MISS (rolled 75 over 70%) / John 8be0 has the lead (level: it changes hands) / John 8be0 leads: Body Jab and 1 more / Tempo answers: Trade, Left Hook / John 8be0's Body Jab: MISS (rolled 85 over 74%) / Tempo's Left Hook: HIT (rolled 55 under 70% - 8 to the head) / it stops John 8be0's combination / Tempo has the lead (more were stopped than landed)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Cover up, Clinch, Fire back: Left Hook, Fire back: Check Hook, Fire back: Cross, Take it. Best punch: Fire back: Left Hook (hit 70%, crit 19%).
+- Stamina: you 22/31, him 4/28 - every card costs stamina; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): He's throwing just one punch, so a left hook trade is an even swap that favours me: 7 damage at 70% to the head he has left at 70. Clinching again risks a penal | He's split between slipping and rolling, so a cheap body jab draws out his answer. The left hook after it crits 29% against the head he has left at 70. | The cross is now his most-thrown punch, and he's lined up three cards. Block high stops 59% on average, while a trade would let his first punches land against m
+YOUR MOVES:
+1) Cover up [cost 1]
+2) Clinch [cost 2]
+3) Fire back: Left Hook [cost 2] - hit 70%, crit 19%, damage 7 (crit 12)
+4) Fire back: Check Hook [cost 2] - hit 70%, crit 19%, damage 6 (crit 11)
+5) Fire back: Cross [cost 2] - hit 64%, crit 14%, damage 5 (crit 9)
+6) Take it [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

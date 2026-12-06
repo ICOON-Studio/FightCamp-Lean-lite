@@ -1,0 +1,29 @@
+Bout b8: John 8bf0 v Tempo. Round 3 of 3, exchange 1 of 10. The judges: 18-20.
+Range: Close. Tempo has the lead.
+You - John 8bf0: head 63/122, body 32/65, stamina 28/28, guard 6/6, BODY HURT.
+Him - Tempo: head 111/122, body 39/65, stamina 16/28, guard 6/6.
+Tempo leads: you see an attack you cannot name and 2 more card(s) face down.
+YOUR MOVE (answer): pick one of the 13 actions.
+What just happened: Tempo's corner: his legs, +4 stamina / John 8bf0's corner: his body, +5
+Think about now:
+- Tempo leads with an attack you cannot name and 2 more card(s) face down. The strip below is all you see: answer it, and the rest comes after.
+- Tempo has thrown: Right Hook 6, Body Jab 5, Cross 5, Left Hook 5, Left Body Hook 4, Jab 3 - what usually follows an attack you cannot name?
+- Stamina: you 28/28, him 16/28 - every card costs stamina; the judges have it 18-20 against you.
+HIS TURN ON THE ? STRIP (his next 4 things in order; a slot opens only as far as you have SEEN him do that same thing from this range before: ? -> its kind -> kind and area -> named): 1) a STEP | 2) an ATTACK | 3) ? | 4) ?.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): He's on 1 stamina, so it's time to push. If the left hook lands (67%) it stops his last card, and it crits 22% while I'm behind on the cards. | It's the last exchange, he's out of stamina and throwing just one card, and I'm behind on this round. Trading a left hook does 8 damage at 67%, while his punch  | My body is hurt at 42%, my lowest, and he keeps landing body hooks. Down 18-20, I need a knockout, and the +1 stamina an exchange keeps me pushing.
+YOUR MOVES:
+1) Take it [cost 0] - against an attack you cannot name (his 6 cards that fit what you see): stops it 0% on average; it hits 74%, crit 18%
+2) Block high [cost 1] - against an attack you cannot name (his 6 cards that fit what you see): stops it 59% on average; it hits 74%, crit 18%
+3) Block low [cost 1] - against an attack you cannot name (his 6 cards that fit what you see): stops it 29% on average; it hits 74%, crit 18%
+4) Slip [cost 1] - against an attack you cannot name (his 6 cards that fit what you see): stops it 27% on average; it hits 74%, crit 23%
+5) Roll [cost 1] - against an attack you cannot name (his 6 cards that fit what you see): stops it 27% on average; it hits 74%, crit 23%
+6) Step back [cost 1] - gets away 64% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 71%, crit 12%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 71%, crit 12%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 61%, crit 17%, damage 6 (crit 11); his punches meet no defence
+10) Trade: Left Hook [cost 2] - your Left Hook: hit 67%, crit 22%, damage 8 (crit 15); his punches meet no defence
+11) Trade: Right Hook [cost 2] - your Right Hook: hit 67%, crit 22%, damage 8 (crit 15); his punches meet no defence
+12) Trade: Left Body Hook [cost 2] - your Left Body Hook: hit 69%, crit 22%, damage 6 (crit 11); his punches meet no defence
+13) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

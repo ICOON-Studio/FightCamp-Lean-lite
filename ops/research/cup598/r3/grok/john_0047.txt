@@ -1,0 +1,29 @@
+Bout b6: John 8be0 v Tempo. Round 3 of 3, exchange 5 of 10. The judges: 18-20.
+Range: Mid. Tempo has the lead.
+You - John 8be0: head 65/122, body 29/65, stamina 24/31, guard 6/6, BODY HURT.
+Him - Tempo: head 45/122, body 63/65, stamina 12/28, guard 6/6, HEAD HURT.
+Tempo leads: you see a card you cannot read (?) and 2 more card(s) face down.
+YOUR MOVE (answer): pick one of the 13 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Cross and 1 more, his guard up / John 8be0 answers: Trade, Left Hook / Tempo's Cross: CRIT (rolled 22 under crit 29% (+10 Cross, +6 Timing, -2 his Chin, +15 he is punching) - 11 to the head) / John 8be0 covers up / Tempo's Left Body Hook: HIT (his block 78%: rolled 89, it comes through; rolled 33 under 72% - 6 to the body - John 8be0's body is HURT) / Tempo has the lead (more of his punches landed than were stopped)
+Think about now:
+- Tempo leads with a card you cannot read (?) and 2 more card(s) face down. The strip below is all you see: answer it, and the rest comes after.
+- Tempo has thrown: Left Body Hook 6, Cross 6, Jab 4, Body Jab 3, Left Hook 3, Right Hook 2 - what usually follows a card you cannot read (?)?
+- Stamina: you 24/31, him 12/28 - every card costs stamina; his head is HURT: a crit to the head now is a knockdown; the judges have it 18-20 against you.
+HIS TURN ON THE ? STRIP (his next 4 things in order; a slot opens only as far as you have SEEN him do that same thing from this range before: ? -> its kind -> kind and area -> named): 1) a STEP | 2) ? | 3) ? | 4) a STEP.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): The same pair just landed, putting his hurt head at 53. The cheap body jab sets up a check hook he can't slip, and it crits 29%, which would knock him down. | His head is hurt at 45, so a left hook crit would knock him down. The trade lands 70% and crits 19%, a landed trade stops his short combination, and I'm behind, | His cross just cost me 11 to the head, and one more card is coming. Covering up costs 1, and clinching risks a penalty for holding.
+YOUR MOVES:
+1) Take it [cost 0] - against a card you cannot read (?) (his 3 cards that fit what you see): stops it 0% on average; it hits 81%, crit 24%
+2) Block high [cost 1] - against a card you cannot read (?) (his 3 cards that fit what you see): stops it 59% on average; it hits 81%, crit 24%
+3) Block low [cost 1] - against a card you cannot read (?) (his 3 cards that fit what you see): stops it 29% on average; it hits 81%, crit 24%
+4) Slip [cost 1] - against a card you cannot read (?) (his 3 cards that fit what you see): stops it 54% on average; it hits 81%, crit 24%
+5) Roll [cost 1] - against a card you cannot read (?) (his 3 cards that fit what you see): stops it 0% on average; it hits 81%, crit 34%
+6) Step back [cost 1] - gets away 67% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 84%, crit 9%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 84%, crit 9%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 74%, crit 14%, damage 5 (crit 9); his punches meet no defence
+10) Trade: Stiff Jab [cost 1] - your Stiff Jab: hit 80%, crit 9%, damage 3 (crit 5); his punches meet no defence
+11) Trade: Check Hook [cost 2] - your Check Hook: hit 70%, crit 19%, damage 6 (crit 11); his punches meet no defence
+12) Trade: Body Cross [cost 2] - your Body Cross: hit 74%, crit 14%, damage 4 (crit 7); his punches meet no defence
+13) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

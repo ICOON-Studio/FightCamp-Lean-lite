@@ -1,0 +1,22 @@
+Bout b6: John 8be0 v Tempo. Round 1 of 3, exchange 6 of 10. The judges: 0-0.
+Range: Out of reach. John 8be0 has the lead.
+You - John 8be0: head 112/122, body 54/65, stamina 31/31, guard 6/6.
+Him - Tempo: head 122/122, body 65/65, stamina 16/28, guard 6/6.
+YOUR MOVE (lead): pick one of the 7 actions.
+What just happened: Tempo leads: Cross and 2 more / John 8be0 steps back (rolled 43 under 67%) - Long / Tempo's Cross: FALLS SHORT / Tempo's Body Jab: FALLS SHORT / Tempo's Jab: FALLS SHORT / Tempo steps back - Out of reach / John 8be0 has the lead (he hit air)
+Think about now:
+- Range Out of reach. From here you reach with nothing. Too far from Out of reach: Jab (needs Close/Mid), Body Jab (needs Close/Mid), Cross (needs Close/Mid), Left Hook (needs Close), Stiff Jab (needs Close/Mid), Check Hook (needs Close/Mid), Body Cross (needs Close/Mid) - a step first changes the range.
+- You lead: he sees only your FIRST punch and how many cards follow, then answers.
+- Tempo has answered 1 times: Slip 1 - open with a punch his favourite answer does not stop.
+- Stamina: you 31/31, him 16/28 - every card costs stamina; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): He has thrown nothing but right hooks, both to the head. Blocking high stopped one 88% and costs just 1, and I'm down 14 on the head, so no risky trades. | He opened with a body hook to the stomach and crit me for 11, and two more cards are coming. Clinching stops the rest before it piles on, and I still lead on st | At Mid he can only reach me with straight punches, and three cards are coming. Stepping back gets away 67% and can leave all of them short, which beats a 59% bl
+YOUR MOVES:
+1) Take a breath (+4 stamina) [cost 0]
+2) Step in (no punch) [cost 1]
+3) Step in, Jab [cost 2] - Jab@Long hit 84% crit 19% dmg 3(5)
+4) Step in, Body Jab [cost 2] - Body Jab@Long hit 84% crit 19% dmg 2(3)
+5) Step in, Cross [cost 3] - Cross@Long hit 74% crit 24% dmg 5(9)
+6) Step in, Stiff Jab [cost 2] - Stiff Jab@Long hit 80% crit 19% dmg 3(5)
+7) Step in, Body Cross [cost 3] - Body Cross@Long hit 74% crit 24% dmg 4(7)
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

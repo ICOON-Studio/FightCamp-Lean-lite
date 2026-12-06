@@ -1,0 +1,203 @@
+fable = Fable ui70 (out) v HOUSE BOT = Tempo (counter)
+#0 Tempo steps in - Close
+#1 Tempo leads: Left Hook and 2 more, his guard up
+      [fable chose Block high] No read on him yet, and he opens with a step, so trades may fall short. Block high stops the widest share of his unknown cards for 1 stamina.
+#2 Fable ui70 answers: Block high
+#3 Tempo's Left Hook: BLOCKED (his block 88%: rolled 24)
+#4 Tempo's Left Body Hook was a FEINT: Fable ui70 did not bite
+      [fable chose Counter: Jab] Counter window is open; the jab has the best hit chance (74%) for the same damage as the stiff jab and only 1 stamina.
+#5 Fable ui70 counters
+#6 Fable ui70's Jab: CRIT (rolled 10 under crit 24% (+5 Jab, +6 Timing, -2 his Chin, +15 counter) - 5 to the head)
+#7 Fable ui70 has the lead (the critical hit)
+      [fable chose Jab, Body Cross, Left Hook] No read on his answers yet, so test him. Jab sets up the body cross, and going low then high lifts the Left Hook's crit chance while my stamina is full.
+#8 Fable ui70 leads: Jab and 2 more
+#9 Tempo answers: Slip
+#10 Fable ui70's Jab: SLIPPED (his slip 58%: rolled 6)
+#11 Tempo counters
+#12 Tempo's Right Hook: CRIT (rolled 26 under crit 39% (+15 Right Hook, +6 Timing, -2 his Chin, +20 counter) - 14 to the head)
+#13 Tempo has the lead (the critical hit)
+#14 Tempo leads: Right Hook and 2 more
+      [fable chose Clinch] Blind strip at Close against a hook-heavy man who just crit me. Clinch holds 80% and smothers all three cards; I have the stamina edge to pay for it.
+#15 Fable ui70 answers: Clinch
+#16 Fable ui70 ties him up (rolled 29 under 80%): the referee breaks them at Mid
+#17 Tempo has the lead (he keeps it)
+#18 Tempo leads: Jab and 2 more
+      [fable chose Slip] Roll stops 0%, so his Mid openers are straights. Slip covers head and body straights alike at 54% and can open a counter while I hold the stamina edge.
+#19 Fable ui70 answers: Slip
+#20 Tempo's Jab: HIT (his slip 54%: rolled 100, it comes through; rolled 71 under 84% - 3 to the head)
+#21 Tempo's Cross: HIT (his slip 54%: rolled 65, it comes through; rolled 47 under 74% - 6 to the head)
+#22 Tempo steps in - Close
+#23 Tempo's Left Hook: HIT (rolled 65 under 70% - 10 to the head (he moved into it: +2))
+#24 Tempo has the lead (more of his punches landed than were stopped)
+#25 Tempo leads: Right Hook and 2 more
+      [fable chose Step back] At Close he throws hooks, and hooks only reach Close. Step back gets away 67% for 1 stamina, likely making his whole combo fall short and draining his low tank.
+#26 Fable ui70 is caught stepping back (rolled 87 over 67%)
+#27 Tempo's Right Hook: HIT (rolled 66 under 70% - 8 to the head)
+#28 Tempo's Left Hook: CRIT (rolled 4 under crit 19% (+15 Left Hook, +6 Timing, -2 his Chin) - 14 to the head)
+      [fable chose Clinch] He's at Close throwing hooks with two more behind it, and my head is already down to 71. Clinch smothers the whole combo and I have the stamina to pay.
+#29 Fable ui70 ties him up (rolled 50 under 60%): the referee breaks them at Mid
+#30 the referee warns Fable ui70 for holding
+#31 Fable ui70 has the lead (he has led long enough)
+      [fable chose Check Hook, Jab, Cross] His one answer so far was a slip, which doesn't stop a hook. Open with Check Hook, then jab to set up the cross, spending my big stamina edge from Mid.
+#32 Fable ui70 leads: Check Hook and 2 more
+#33 Tempo answers: Roll
+#34 Fable ui70's Check Hook: ROLLED (his roll 58%: rolled 26)
+#35 Tempo counters
+#36 Tempo's Cross: CRIT (rolled 36 under crit 44% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach, +20 counter) - 11 to the head)
+#37 Tempo has the lead (the critical hit)
+#38 Tempo steps in - Close
+#39 Tempo leads: Cross
+      [fable chose Block high] Every punch he's thrown has gone to the head, and only one card follows his step. Block high covers that cheaply, without risking a second holding warning.
+#40 Fable ui70 answers: Block high
+#41 Tempo's Cross: BLOCKED (his block 88%: rolled 63)
+#42 Fable ui70 has the lead (more were stopped than landed)
+      [fable chose Body Jab, Left Hook, Cross] He's at 9 stamina and I have 30. A body jab opener avoids his roll and high block, sets up the hook's crit bonus, and the cross finishes a fresh pattern.
+#43 Fable ui70 leads: Body Jab and 2 more
+#44 Tempo answers: Trade, Right Hook
+#45 Fable ui70's Body Jab: HIT (rolled 44 under 74% - 2 to the body)
+#46 Tempo's Right Hook: HIT (rolled 37 under 70% - 8 to the head - Fable ui70's head is HURT)
+#47 it stops Fable ui70's combination
+#48 Tempo has the lead (level: it changes hands)
+#49 Tempo leads: Body Jab and 2 more
+      [fable chose Block high] My head is hurt and every punch he's thrown has gone upstairs. Block high covers hooks and straights alike, cheaply, without risking a second holding warning.
+#50 Fable ui70 answers: Block high
+#51 Tempo's Body Jab: HIT (rolled 34 under 74% - 2 to the body)
+#52 Tempo's Left Hook: BLOCKED (his block 88%: rolled 72)
+#53 Tempo's Right Hook: BLOCKED (his block 88%: rolled 33)
+#54 Fable ui70 has the lead (his heaviest punch was stopped)
+      [fable chose Jab, Body Cross, Left Hook, Guard up] He has 2 stamina and I have 30, so I spend. Fresh pattern: jab sets up the body cross, level change sets up the hook; guard up protects my hurt head.
+#55 Fable ui70 leads: Jab and 2 more, his guard up
+#56 Tempo answers: Block high
+#57 Fable ui70's Jab: MISS (his block 86%: rolled 100, it comes through; rolled 80 over 74%)
+#58 Fable ui70's Body Cross: CRIT (rolled 3 under crit 14% (+10 Body Cross, +6 Timing, -2 his Chin) - 7 to the body)
+#59 Tempo covers up
+#60 Fable ui70's Left Hook: BLOCKED (his block 76%: rolled 41)
+#61 Tempo has the lead (level: it changes hands)
+#62 END OF ROUND 1: Tempo 10-9 on points (points 6 v 19 | ring 0-3 | aggression 2-6) - cards 9-10
+#63 Tempo's corner: his legs, +4 stamina
+      [fable chose Corner: head] Stamina is full and body nearly full; my head is hurt and he targets it every time, so the +5 head is the only useful fix.
+#64 Fable ui70's corner: his head, +5
+#65 Tempo steps in - Close
+#66 Tempo leads: Right Hook and 3 more
+      [fable chose Block high] Head hurt, and nearly all his punches go upstairs. Block high stops hooks and straights cheaply, without risking a second holding warning from a clinch.
+#67 Fable ui70 answers: Block high
+#68 Tempo's Right Hook was a FEINT: Fable ui70 did not bite
+      [fable chose Counter: Jab] A counter window is open and I have stamina to spare (30 v 15). The jab is the highest-percentage, highest-damage option for 1 stamina, and I need points back.
+#69 Fable ui70 counters
+#70 Fable ui70's Jab: CRIT (rolled 4 under crit 24% (+5 Jab, +6 Timing, -2 his Chin, +15 counter) - 5 to the head)
+#71 Fable ui70 has the lead (the critical hit)
+      [fable chose Body Jab, Left Hook, Cross, Step back] Big stamina edge (30 v 16) and I trail on the cards. Body jab opens under his high block and sets up the hook, then I step out to protect my hurt head.
+#72 Fable ui70 leads: Body Jab and 2 more
+#73 Tempo answers: Slip
+#74 Fable ui70's Body Jab: SLIPPED (his slip 58%: rolled 25)
+#75 Tempo counters
+#76 Tempo's Left Hook: CRIT (rolled 15 under crit 49% (+15 Left Hook, +6 Timing, -2 his Chin, +20 counter, +10 he is hurt) - 14 to the head)
+#77 Fable ui70 is rocked but his chin holds (rolled 62 under 72%)
+#78 Tempo has the lead (the critical hit)
+#79 Tempo leads: Body Jab and 2 more
+      [fable chose Block high] Head hurt, so a crit means a knockdown. He goes upstairs almost every time; block high stops his hooks and straights cheaply without risking a second holding warning.
+#80 Fable ui70 answers: Block high
+#81 Tempo's Body Jab: MISS (rolled 82 over 74%)
+#82 Tempo's Cross: BLOCKED (his block 88%: rolled 87)
+#83 Tempo's Left Hook: BLOCKED (his block 88%: rolled 16)
+#84 Fable ui70 has the lead (more were stopped than landed)
+      [fable chose Left Hook, Jab, Cross, Step back] He slips most, which doesn't stop a hook, so I open with the hook. Jab sets up the cross, then I step out to protect my hurt head.
+#85 Fable ui70 leads: Left Hook and 2 more
+#86 Tempo answers: Trade, Left Hook
+#87 Fable ui70's Left Hook: HIT (rolled 42 under 70% - 7 to the head)
+#88 Fable ui70's Jab: HIT (rolled 38 under 74% - 3 to the head)
+#89 Tempo's Left Hook: HIT (rolled 66 under 70% - 8 to the head)
+#90 it stops Fable ui70's combination
+#91 Fable ui70 has the lead (more of his punches landed than were stopped)
+      [fable chose Check Hook, Body Jab, Left Hook, Step back] He slips most, which won't stop a hook, so I open with a check hook he hasn't seen. Body jab sets up the left hook, then I step out to protect my head.
+#92 Fable ui70 leads: Check Hook and 2 more
+#93 Tempo answers: Roll
+#94 Fable ui70's Check Hook: MISS (his roll 58%: rolled 99, it comes through; rolled 87 over 70%)
+#95 Fable ui70's Body Jab: MISS (rolled 91 over 74%)
+#96 Fable ui70's Left Hook: ROLLED (his roll 58%: rolled 17)
+#97 Tempo counters
+#98 Tempo's Left Hook: CRIT (rolled 47 under crit 49% (+15 Left Hook, +6 Timing, -2 his Chin, +20 counter, +10 he is hurt) - 14 to the head)
+#99 Fable ui70 is rocked but his chin holds (rolled 71 under 72%)
+#100 Tempo has the lead (the critical hit)
+#101 Tempo leads: Left Body Hook and 2 more
+      [fable chose Block high] Head hurt, so a crit means a knockdown. He throws hooks and crosses upstairs almost every time; block high stopped them at 88% last exchange and costs just 1.
+#102 Fable ui70 answers: Block high
+#103 Tempo's Left Body Hook: MISS (rolled 92 over 72%)
+#104 Tempo's Left Hook: BLOCKED (his block 88%: rolled 36)
+#105 Tempo is too tired to go on
+#106 Fable ui70 has the lead (more were stopped than landed)
+      [fable chose Body Jab, Left Hook, Body Cross, Step back] He's at 1 stamina and can't punish, so I push with three punches. A body jab opener is new and sets up the hook; I step out to protect my hurt head.
+#107 Fable ui70 leads: Body Jab and 2 more
+#108 Tempo answers: Trade, Jab
+#109 Fable ui70's Body Jab: HIT (rolled 70 under 74% - 2 to the body)
+#110 Tempo's Jab: CRIT (rolled 3 under crit 19% (+5 Jab, +6 Timing, -2 his Chin, +10 he is hurt) - 5 to the head)
+#111 it stops Fable ui70's combination
+#112 Tempo has the lead (the critical hit)
+#113 Tempo leads: Jab
+      [fable chose Block high] At 1 stamina he can only afford a jab or body jab. Block high stopped his head shots at 88%, and a body jab can't knock down my hurt head.
+#114 Fable ui70 answers: Block high
+#115 Tempo's Jab: BLOCKED (his block 88%: rolled 83)
+#116 Fable ui70 has the lead (more were stopped than landed)
+      [fable chose Stiff Jab, Left Hook, Cross, Step back] He's at 1 stamina and can barely answer, so I push three punches. Stiff jab opener is a new look, sets up the hook; step out afterwards protects my hurt head.
+#117 Fable ui70 leads: Stiff Jab and 2 more
+#118 Tempo answers: Slip
+#119 Fable ui70's Stiff Jab: HIT (his slip 53%: rolled 68, it comes through; rolled 51 under 70% - 3 to the head - pushed back to Mid)
+#120 Fable ui70's Left Hook: FALLS SHORT
+#121 Fable ui70's Cross: SLIPPED (his slip 53%: rolled 18)
+#122 Tempo has the lead (he made him miss)
+#123 Tempo leads: Jab
+      [fable chose Block high] At 1 stamina he can only throw a jab or body jab. Block high stopped his jab at 88% last time, and a body jab can't knock down my hurt head.
+#124 Fable ui70 answers: Block high
+#125 Tempo's Jab: BLOCKED (his block 88%: rolled 81)
+#126 Fable ui70 has the lead (more were stopped than landed)
+#127 END OF ROUND 2: Tempo 10-9 on points (points 7 v 10 | ring 0-1 | aggression 4-0) - cards 18-20
+#128 Tempo's corner: his legs, +4 stamina
+      [fable chose Corner: head] Stamina is already full, so legs is wasted. My head is at 20 and hurt; +5 head is the only fix that helps me survive his head shots.
+#129 Fable ui70's corner: his head, +5
+      [fable chose Body Cross, Jab, Check Hook, Step back] Down on the cards, I need damage. Body opener dodges his high block, level changes raise crit chances on jab and check hook, then I step out to protect my hurt head.
+#130 Fable ui70 leads: Body Cross and 2 more
+#131 Tempo answers: Trade, Jab
+#132 Fable ui70's Body Cross: CRIT (rolled 7 under crit 29% (+10 Body Cross, +6 Timing, -2 his Chin, +15 he is punching) - 7 to the body)
+#133 Tempo's Jab: HIT (rolled 66 under 84% - 3 to the head)
+#134 it stops Fable ui70's combination
+#135 Tempo has the lead (level: it changes hands)
+#136 Tempo leads: Body Jab and 3 more
+      [fable chose Clinch] Head hurt at 22; his body jab then a step in likely sets up head hooks. Clinch at 80% smothers the whole combination, and I have stamina to spare.
+#137 Fable ui70 answers: Clinch
+#138 Tempo's Body Jab: HIT (rolled 51 under 84% - 2 to the body)
+#139 Fable ui70 ties him up (rolled 78 under 80%): the referee breaks them at Mid
+#140 Tempo has the lead (he keeps it)
+#141 Tempo steps in - Close
+#142 Tempo leads: Jab and 2 more
+      [fable chose Step back] Head hurt at 26, so a crit means a knockdown. Step back at 67% is my best chance to avoid his whole combination and drain his low stamina.
+#143 Fable ui70 steps back (rolled 17 under 67%) - Mid
+#144 Tempo's Jab: CRIT (rolled 21 under crit 29% (+5 Jab, +6 Timing, -2 his Chin, +10 at full reach, +10 he is hurt) - 5 to the head)
+      [fable chose Clinch] Head hurt at 21, so any crit from his three-punch lead is a knockdown. Clinch smothered him last exchange and I have stamina to spare; he's at 15.
+#145 Fable ui70 ties him up (rolled 23 under 60%): the referee breaks them at Mid
+#146 the referee warns Fable ui70 for holding
+#147 Tempo has the lead (he keeps it)
+#148 Tempo steps in - Close
+#149 Tempo leads: Body Jab and 3 more
+      [fable chose Step back] Head hurt, so a crit is a knockdown. Clinch risks a point after the warning; step back at 67% makes his hooks fall short and drains his 15 stamina.
+#150 Fable ui70 steps back (rolled 34 under 67%) - Mid
+#151 Tempo's Body Jab: MISS (rolled 90 over 84%)
+#152 Tempo's Left Body Hook: FALLS SHORT
+#153 Tempo's Right Hook was a FEINT: Fable ui70 did not bite
+#154 Tempo's Cross: CRIT (rolled 19 under crit 34% (+10 Cross, +6 Timing, -2 his Chin, +10 at full reach, +10 he is hurt) - 11 to the head)
+#155 KNOCKDOWN: a crit on a hurt head - Fable ui70 is down (his chin 72%: rolled 84)
+#156 Tempo has the lead (the knockdown)
+#157 Tempo steps in - Close
+#158 Tempo leads: Left Hook and 2 more
+      [fable chose Step back] Head hurt at 14, so any crit is a knockdown. Step back at 67% beats the clinch's 60% without risking a point, makes his hooks fall short and drains his 9 stamina.
+#159 Fable ui70 is caught stepping back (rolled 84 over 67%)
+#160 Tempo's Left Hook: HIT (rolled 56 under 70% - 8 to the head)
+#161 Tempo's Right Hook: MISS (rolled 85 over 70%)
+#162 Tempo's Left Body Hook: HIT (rolled 30 under 72% - 6 to the body)
+#163 Fable ui70 has the lead (he has led long enough)
+      [fable chose Jab, Left Hook, Check Hook, Step back] He's at 4 stamina and I'm behind on the cards, so I need damage. Jab sets up the two hooks for crits, then I step out of his hook range.
+#164 Fable ui70 leads: Jab and 2 more
+#165 Tempo answers: Trade, Left Hook
+#166 Fable ui70's Jab: HIT (rolled 53 under 74% - 3 to the head)
+#167 Tempo's Left Hook: HIT (rolled 32 under 55% - 8 to the head)
+#168 Tempo wins by knockout
+RESULT: {"winner":1,"name":"Tempo","how":"knockout","score":[18,20],"kds":[0,1]}

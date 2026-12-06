@@ -1,0 +1,20 @@
+Bout b8: John 8bf0 v Tempo. Round 2 of 3, exchange 9 of 10. The judges: 9-10.
+Range: Close. Tempo has the lead.
+You - John 8bf0: head 63/122, body 31/65, stamina 26/28, guard 6/6, BODY HURT.
+Him - Tempo: head 119/122, body 39/65, stamina 1/28, guard 6/6.
+Tempo leads: you see his Left Body Hook and 1 more card(s) face down.
+YOUR MOVE (react): pick one of the 6 actions.
+What just happened: Tempo leads: Left Hook and 1 more / John 8bf0 answers: Block high / Tempo's Left Hook: BLOCKED (his block 88%: rolled 57) / Tempo's Jab: BLOCKED (his block 88%: rolled 85) / John 8bf0 has the lead (more were stopped than landed) / John 8bf0 leads: Left Body Hook and 1 more / Tempo answers: Roll / John 8bf0's Left Body Hook: ROLLED (his roll 58%: rolled 30) / Tempo counters / Tempo's Right Hook: CRIT (rolled 21 under crit 39% (+15 Right Hook, +6 Timing, -2 his Chin, +20 counter) - 14 to the head) / Tempo has the lead (the critical hit)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Cover up, Clinch, Fire back: Left Hook, Fire back: Right Hook, Fire back: Cross, Take it. Best punch: Fire back: Left Hook (hit 67%, crit 22%).
+- Stamina: you 26/28, him 1/28 - every card costs stamina; HE is tired: push now; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), rhook = Right Hook (cost 2, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): His most thrown punches are the cross and the right hook, both to the head, and block high stops them 88%. My head is at 63%, so I protect it and try to win the | He's split evenly between slips and rolls, and a slip can't stop the body hook. The right hook after it crits 32%, and he's down to 5 stamina, so he can barely  | My head is at 52%, and a crit there could knock me down. Block high stops 59% of his head-heavy punches, and he's out of stamina, so I'll get the lead back to p
+YOUR MOVES:
+1) Cover up [cost 1]
+2) Clinch [cost 2]
+3) Fire back: Left Hook [cost 2] - hit 67%, crit 22%, damage 8 (crit 15)
+4) Fire back: Right Hook [cost 2] - hit 67%, crit 22%, damage 8 (crit 15)
+5) Fire back: Cross [cost 2] - hit 61%, crit 17%, damage 6 (crit 11)
+6) Take it [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

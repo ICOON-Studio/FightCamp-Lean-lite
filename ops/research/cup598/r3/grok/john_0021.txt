@@ -1,0 +1,20 @@
+Bout b6: John 8be0 v Tempo. Round 1 of 3, exchange 4 of 10. The judges: 0-0.
+Range: Close. Tempo has the lead.
+You - John 8be0: head 108/122, body 54/65, stamina 29/31, guard 6/6.
+Him - Tempo: head 122/122, body 65/65, stamina 19/28, guard 6/6.
+Tempo leads: you see his Left Body Hook and 2 more card(s) face down.
+YOUR MOVE (react): pick one of the 6 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Right Hook and 2 more, his guard up / John 8be0 answers: Block high / Tempo's Right Hook: BLOCKED (his block 88%: rolled 71) / Tempo's Body Jab was a FEINT: John 8be0 did not bite / John 8be0 counters / John 8be0's Jab: MISS (rolled 75 over 74%) / John 8be0 has the lead (made him miss and countered) / John 8be0 leads: Jab and 1 more / Tempo answers: Slip / John 8be0's Jab: SLIPPED (his slip 58%: rolled 27) / Tempo counters / Tempo's Right Hook: CRIT (rolled 32 under crit 39% (+15 Right Hook, +6 Timing, -2 his Chin, +20 counter) - 14 to the head) / Tempo has the lead (the critical hit)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Cover up, Clinch, Fire back: Left Hook, Fire back: Check Hook, Fire back: Cross, Take it. Best punch: Fire back: Left Hook (hit 70%, crit 19%).
+- Stamina: you 29/31, him 19/28 - every card costs stamina; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): My block stopped his right hook, which opened a counter. The jab is the best counter here (74% hit, 24% crit) for just 1 stamina, and it may break up his next t | He hasn't answered yet, so I'll test him with the jab (74% hit). It sets up the left hook, my heaviest punch here, at a raised 29% crit. | He has thrown nothing but right hooks, both to the head. Blocking high stopped one 88% and costs just 1, and I'm down 14 on the head, so no risky trades.
+YOUR MOVES:
+1) Cover up [cost 1]
+2) Clinch [cost 2]
+3) Fire back: Left Hook [cost 2] - hit 70%, crit 19%, damage 7 (crit 12)
+4) Fire back: Check Hook [cost 2] - hit 70%, crit 19%, damage 6 (crit 11)
+5) Fire back: Cross [cost 2] - hit 64%, crit 14%, damage 5 (crit 9)
+6) Take it [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

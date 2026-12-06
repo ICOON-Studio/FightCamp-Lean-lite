@@ -1,0 +1,31 @@
+Bout b6: John 8be0 v Tempo. Round 3 of 3, exchange 8 of 10. The judges: 18-20.
+Range: Close. Tempo has the lead.
+You - John 8be0: head 36/122, body 29/65, stamina 15/31, guard 6/6, HEAD HURT, BODY HURT.
+Him - Tempo: head 38/122, body 63/65, stamina 3/28, guard 4/6, HEAD HURT.
+Tempo leads: you see his Left Body Hook.
+YOUR MOVE (answer): pick one of the 14 actions.
+What just happened: Tempo leads: Jab and 2 more / John 8be0 answers: Clinch / John 8be0 cannot tie him up (rolled 100 over 80%) / Tempo's Jab: MISS (rolled 75 over 74%) / Tempo's Cross: CRIT (rolled 21 under crit 24% (+10 Cross, +6 Timing, -2 his Chin, +10 he is hurt) - 11 to the head) / John 8be0 is rocked but his chin holds (rolled 18 under 72%) / John 8be0 fires back / John 8be0's Left Hook: HIT (rolled 21 under 70% - 7 to the head) / it stops Tempo's combination / John 8be0 has the lead (level: it changes hands) / John 8be0 leads: Left Hook and 1 more / Tempo answers: Block high / John 8be0's Left Hook: BLOCKED (his block 86%: rolled 82) / John 8be0's Check Hook: BLOCKED (his block 86%: rolled 4) / Tempo has the lead (more were stopped than landed)
+Think about now:
+- Tempo leads with a Left Body Hook, one card only. The first punch is all you see: answer it, and the rest comes after.
+- Best stop on paper: Block low (88%, costs 1 stamina). A slip or roll that works can open a counter.
+- Tempo has thrown: Cross 7, Left Body Hook 6, Jab 6, Right Hook 4, Body Jab 3, Left Hook 3 - what usually follows his Left Body Hook?
+- Stamina: you 15/31, him 3/28 - every card costs stamina; HE is tired: push now; his head is HURT: a crit to the head now is a knockdown; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 18-20 against you.
+HIS TURN ON THE ? STRIP (his next 4 things in order; a slot opens only as far as you have SEEN him do that same thing from this range before: ? -> its kind -> kind and area -> named): 1) Left Body Hook (named).
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): My head and body are both hurt, so any crit knocks me down. The clinch holds 80%, the best defence here, and I'm already behind, so risking a holding penalty be | He's spent at 2 stamina and his head is hurt, so a left hook crit (19%) knocks him down. I'm behind on the cards, so firing back is my way to win. | His head is hurt, he has 3 stamina left, and he usually slips, which can't stop hooks. Two head hooks at 19% crit each give roughly a one-in-three chance to kno
+YOUR MOVES:
+1) Take it [cost 0] - does not stop a Left Body Hook; it hits 57%, crit 29%
+2) Block high [cost 1] - does not stop a Left Body Hook; it hits 57%, crit 29%
+3) Block low [cost 1] - stops his Left Body Hook 88%; it hits 57%, crit 29%
+4) Slip [cost 1] - does not stop a Left Body Hook; it hits 57%, crit 39% (you move INTO it: +2 damage)
+5) Roll [cost 1] - stops his Left Body Hook 54%; it hits 57%, crit 29%
+6) Step back [cost 1] - gets away 67% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 74%, crit 9%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 74%, crit 9%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 64%, crit 14%, damage 5 (crit 9); his punches meet no defence
+10) Trade: Left Hook [cost 2] - your Left Hook: hit 70%, crit 19%, damage 7 (crit 12); his punches meet no defence
+11) Trade: Stiff Jab [cost 1] - your Stiff Jab: hit 70%, crit 9%, damage 3 (crit 5); his punches meet no defence
+12) Trade: Check Hook [cost 2] - your Check Hook: hit 70%, crit 19%, damage 6 (crit 11); his punches meet no defence
+13) Trade: Body Cross [cost 2] - your Body Cross: hit 64%, crit 14%, damage 4 (crit 7); his punches meet no defence
+14) Clinch [cost 2] - holds 55%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

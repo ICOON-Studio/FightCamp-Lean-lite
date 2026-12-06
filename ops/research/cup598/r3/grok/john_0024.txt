@@ -1,0 +1,19 @@
+Bout b6: John 8be0 v Tempo. Round 1 of 3, exchange 6 of 10. The judges: 0-0.
+Range: Long. John 8be0 has the lead.
+You - John 8be0: head 112/122, body 54/65, stamina 26/31, guard 6/6.
+Him - Tempo: head 113/122, body 65/65, stamina 15/28, guard 5/6.
+YOUR MOVE (react): pick one of the 6 actions.
+What just happened: Tempo leads: Cross and 2 more / John 8be0 steps back (rolled 43 under 67%) - Long / Tempo's Cross: FALLS SHORT / Tempo's Body Jab: FALLS SHORT / Tempo's Jab: FALLS SHORT / Tempo steps back - Out of reach / John 8be0 has the lead (he hit air)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Press: Cross, Press: Body Cross, Press: Jab, Press: Stiff Jab, Press: Body Jab, Bank it. Best punch: Press: Jab (hit 84%, crit 29%).
+- Stamina: you 26/31, him 15/28 - every card costs stamina; the judges have it 0-0.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): He opened with a body hook to the stomach and crit me for 11, and two more cards are coming. Clinching stops the rest before it piles on, and I still lead on st | At Mid he can only reach me with straight punches, and three cards are coming. Stepping back gets away 67% and can leave all of them short, which beats a 59% bl | He slips straight punches to the head, so I'll step in and open with a body jab his slip won't stop, then follow with the cross. My stamina is full against his 
+YOUR MOVES:
+1) Press: Cross [cost 3] - hit 74%, crit 34%, damage 5 (crit 9)
+2) Press: Body Cross [cost 3] - hit 74%, crit 34%, damage 4 (crit 7)
+3) Press: Jab [cost 2] - hit 84%, crit 29%, damage 3 (crit 5)
+4) Press: Stiff Jab [cost 2] - hit 80%, crit 29%, damage 3 (crit 5)
+5) Press: Body Jab [cost 2] - hit 84%, crit 29%, damage 2 (crit 3)
+6) Bank it [cost 0] - +1 stamina, the exchange ends
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

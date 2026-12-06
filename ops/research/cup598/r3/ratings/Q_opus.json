@@ -1,0 +1,27 @@
+{
+ "fun": 6,
+ "mechanics": 4,
+ "depth": 5,
+ "clarity": 6,
+ "fifth_axis": "meaningful choice each turn",
+ "fifth": 5,
+ "lowest": "mechanics",
+ "changes": [
+  "Cut the +30 body-work crit bonus, or make it decay with repetition. In the Fable bout, body hooks and body jabs critted about half the time and ended the fight in under two rounds.",
+  "Let a HURT state recover through a corner choice or a few clean exchanges. Once my head was hurt early in round 1, every later defensive choice became 'clinch or block high' for two rounds.",
+  "Give a fighter on 0-1 stamina a real option, such as an automatic breather or a forced reset. That would stop the lone-jab / block-high loop that filled the late rounds."
+ ],
+ "moment": {
+  "bout": "r3_Q_opus_h1",
+  "lines": "#110-#133",
+  "what": "Tempo had 1 stamina and could only throw single jabs. I blocked high every time, and my two-punch leads got blocked or missed. Neither side could act for most of round 2. It shows how the stamina economy collapses into a dead loop instead of creating a comeback or a finish."
+ },
+ "summary": "The ? strip is a clever idea: answering blind early and reading the opponent later creates real learning, and the clinch-versus-block maths gave honest trade-offs. In practice, sticky hurt states, the outsized body-crit bonus and stamina starvation pushed play into repetitive default answers, so many turns felt decided before I chose.",
+ "seat": "opus",
+ "v": "Q",
+ "bouts": [
+  "r3_Q_opus_h1",
+  "r3_Q_opus_h2",
+  "r3_Q_opus_v_fable"
+ ]
+}

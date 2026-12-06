@@ -1,0 +1,27 @@
+{
+ "fun": 5,
+ "mechanics": 5,
+ "depth": 5,
+ "clarity": 6,
+ "fifth_axis": "reads beat guessing",
+ "fifth": 3,
+ "lowest": "fifth",
+ "changes": [
+  "Open the ? strip faster: show attack/step/guard kind from the first exchange and count a repeat from any range. In three bouts the strip named a lead only once, so nearly every answer was a blind Block high or Clinch.",
+  "Cut the stacking crit bonuses. '+30 body work' gave body hooks and body jabs 46-56% crit and ended a bout in round 2; '+20 counter, +10 he is hurt' made every slipped or rolled lead a near coin-flip crit against the leader.",
+  "Let a read answer cover more than the first punch, and show the lead-change rules up front. One Trade stopped my three-punch combinations again and again, and reasons like 'a missed heavy punch' or 'he has led long enough' only appeared after the fact."
+ ],
+ "moment": {
+  "bout": "r3_Q_opus_v_fable",
+  "lines": "#68-#78",
+  "what": "The only time the strip fully named a lead (Body Jab, step in, Left Body Hook), I blocked low and stopped both punches. That showed the learning mechanic can feel great. Two lines later a blind Trade body hook at 56% crit ended the bout anyway, so the read arrived too late and counted for less than the body-crit maths."
+ },
+ "summary": "The boxing skeleton is sound: stamina, range, lead changes and well-explained rolls give real choices, and Tempo running out of stamina while I pressed made for tense rounds. But the ? strip opens too slowly to matter in a 30-exchange fight, so answering is mostly blind percentage play, and stacked crit bonuses for body work and counters decide bouts more than reads do.",
+ "seat": "fable",
+ "v": "Q",
+ "bouts": [
+  "r3_Q_fable_h1",
+  "r3_Q_fable_h2",
+  "r3_Q_opus_v_fable"
+ ]
+}

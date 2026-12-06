@@ -1,0 +1,17 @@
+Bout b6: John 8be0 v Tempo. Round 2 of 3, exchange 3 of 10. The judges: 9-10.
+Range: Close. Tempo has the lead.
+You - John 8be0: head 98/122, body 36/65, stamina 29/31, guard 6/6.
+Him - Tempo: head 102/122, body 65/65, stamina 11/28, guard 6/6.
+Tempo leads: you see his Left Body Hook and 3 more card(s) face down.
+YOUR MOVE (react): pick one of the 3 actions.
+What just happened: Tempo steps in - Close / Tempo leads: Left Body Hook and 2 more / John 8be0 answers: Trade, Left Hook / Tempo's Left Body Hook: HIT (rolled 45 under 72% - 6 to the body) / Tempo's Jab: HIT (rolled 65 under 74% - 3 to the head) / John 8be0's Left Hook: HIT (rolled 33 under 70% - 7 to the head) / it stops Tempo's combination / Tempo has the lead (more of his punches landed than were stopped)
+Think about now:
+- A window is open: something just went wrong for one man. Options: Cover up, Clinch, Take it.
+- Stamina: you 29/31, him 11/28 - every card costs stamina; the judges have it 9-10 against you.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): He blocked high on my last lead, so I open on the body. The body cross pulls his guard down, and the check hook after it crits 29% to the head. I'm on full stam | I'm behind 9-10 with full stamina. If the left hook trade lands (70%) it stops his combination, and that hook's damage is what turned b3 for me. | That left hook trade landed for 7 and cut his combination short. He has four cards lined up this time, so stopping the combination early matters even more, and 
+YOUR MOVES:
+1) Cover up [cost 1]
+2) Clinch [cost 2]
+3) Take it [cost 0]
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

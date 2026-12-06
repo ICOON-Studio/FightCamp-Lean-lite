@@ -1,0 +1,25 @@
+[19:10:54] ROUND 3: 8 bouts, versions Q, seats opus,fable,john
+CUP_LIVE watch the cup at http://127.0.0.1:8799/
+[19:10:54] r3_Q_opus_h1 Q start opus v house seed 67586469
+[19:10:54] r3_Q_fable_h1 Q start fable v house seed 777281838
+[19:10:54] r3_Q_john_h1 Q start john v house seed 784251481
+[19:14:24] r3_Q_opus_h1 Q done house wins by the judges in 3.5 min, fallbacks 0
+[19:14:24] r3_Q_opus_h2 Q start opus v house seed 67586470
+[19:15:03] r3_Q_fable_h1 unreadable reply from fable: 
+[19:15:25] r3_Q_fable_h1 Q done house wins by the judges in 4.5 min, fallbacks 0
+[19:15:27] r3_Q_fable_h2 Q start fable v house seed 777281839
+[19:16:55] r3_Q_john_h1 Q done john wins by body shot in 6 min, fallbacks 0
+[19:16:57] r3_Q_john_h2 Q start john v house seed 784251482
+[19:18:04] r3_Q_opus_h2 Q done house wins by the judges (level on rounds: more damage done) in 3.7 min, fallbacks 0
+[19:19:01] r3_Q_fable_h2 Q done house wins by knockout in 3.6 min, fallbacks 0
+[19:19:02] r3_Q_opus_v_fable Q start opus v fable seed 139461565
+[19:22:21] r3_Q_opus_v_fable Q done opus wins by body shot in 3.3 min, fallbacks 0
+[19:22:33] RATED Q opus fun 6 mechanics 4 depth 5 clarity 6 fifth 5
+[19:22:48] RATED Q fable fun 5 mechanics 5 depth 5 clarity 6 fifth 3
+[19:34:24] r3_Q_john_h2 Q done john wins by knockout in 17.4 min, fallbacks 0
+[19:34:26] r3_Q_john_h3 Q start john v house seed 784251483
+[19:40:44] r3_Q_john_h3 unreadable reply from john: PICK 13 WHY: Wait, the clinch is option 10 here, so this should read PICK 10. Ignore this line. PICK 10 WHY: It's the same pattern as last time, a punch then a
+[19:49:33] r3_Q_john_h3 Q done house wins by the judges in 15.1 min, fallbacks 0
+[19:50:17] RATED Q john fun 6 mechanics 6 depth 5 clarity 5 fifth 4
+[19:50:17] USAGE {"in":490375,"out":76975,"cacheR":154525,"cacheW":1766,"calls":177}
+CUP598_ROUND_DONE

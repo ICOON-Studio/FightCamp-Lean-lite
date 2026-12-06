@@ -1,0 +1,30 @@
+Bout b3: John 8bd0 v Tempo. Round 2 of 3, exchange 2 of 10. The judges: 10-9.
+Range: Close. Tempo has the lead.
+You - John 8bd0: head 110/124, body 65/67, stamina 25/28, guard 6/6.
+Him - Tempo: head 115/122, body 1/65, stamina 14/28, guard 6/6, BODY HURT.
+Tempo leads: you see a card you cannot read (?) and 1 more card(s) face down.
+YOUR MOVE (answer): pick one of the 14 actions.
+What just happened: Tempo's corner: his legs, +4 stamina / John 8bd0's corner: his head, +5 / John 8bd0 leads: Body Jab and 1 more / Tempo answers: Block low / John 8bd0's Body Jab: BLOCKED (his block 91%: rolled 10) / John 8bd0's Cross: HIT (rolled 43 under 68% - 7 to the head) / Tempo has the lead (level: it changes hands)
+Think about now:
+- Tempo leads with a card you cannot read (?) and 1 more card(s) face down. The strip below is all you see: answer it, and the rest comes after.
+- Tempo has thrown: Cross 3, Left Hook 3, Left Body Hook 1, Body Jab 1, Right Hook 1 - what usually follows a card you cannot read (?)?
+- Stamina: you 25/28, him 14/28 - every card costs stamina; the judges have it 10-9 for you.
+HIS TURN ON THE ? STRIP (his next 4 things in order; a slot opens only as far as you have SEEN him do that same thing from this range before: ? -> its kind -> kind and area -> named): 1) STEP IN | 2) ? | 3) ?.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), over = Overhand (cost 3, reach Close/Mid), upper = Uppercut (cost 3, reach Close), bhook = Left Body Hook (cost 2, reach Close)
+Your own notes so far this bout (newest last): His body is at 14 and hurt, and he has only 2 stamina left. The body hook press crits 60%, which could finish his body before the bell. | My stamina is already full, so legs would do nothing. He aims at my head, which is my lowest at 85%, and +5 there guards against his crosses. His body is at 1,  | His body is at 1, so the body jab at Mid (78% hit, 56% crit) should empty it. The cross then goes upstairs while he's hurt and slowed.
+YOUR MOVES:
+1) Take it [cost 0] - against a card you cannot read (?) (his 6 cards that fit what you see): stops it 0% on average; it hits 77%, crit 13%
+2) Block high [cost 1] - against a card you cannot read (?) (his 6 cards that fit what you see): stops it 59% on average; it hits 77%, crit 13%
+3) Block low [cost 1] - against a card you cannot read (?) (his 6 cards that fit what you see): stops it 29% on average; it hits 77%, crit 13%
+4) Slip [cost 1] - against a card you cannot read (?) (his 6 cards that fit what you see): stops it 27% on average; it hits 77%, crit 18%
+5) Roll [cost 1] - against a card you cannot read (?) (his 6 cards that fit what you see): stops it 27% on average; it hits 77%, crit 18%
+6) Step back [cost 1] - gets away 61% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 68%, crit 6%, damage 4 (crit 7); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 68%, crit 46%, damage 3 (crit 5); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 58%, crit 11%, damage 7 (crit 13); his punches meet no defence
+10) Trade: Left Hook [cost 2] - your Left Hook: hit 64%, crit 16%, damage 9 (crit 17); his punches meet no defence
+11) Trade: Overhand [cost 3] - your Overhand: hit 56%, crit 21%, damage 12 (crit 26); his punches meet no defence
+12) Trade: Uppercut [cost 3] - your Uppercut: hit 60%, crit 21%, damage 12 (crit 26); his punches meet no defence
+13) Trade: Left Body Hook [cost 2] - your Left Body Hook: hit 66%, crit 56%, damage 7 (crit 13); his punches meet no defence
+14) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...

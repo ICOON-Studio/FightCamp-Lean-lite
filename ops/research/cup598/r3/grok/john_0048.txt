@@ -1,0 +1,30 @@
+Bout b6: John 8be0 v Tempo. Round 3 of 3, exchange 6 of 10. The judges: 18-20.
+Range: Close. Tempo has the lead.
+You - John 8be0: head 47/122, body 29/65, stamina 24/31, guard 6/6, HEAD HURT, BODY HURT.
+Him - Tempo: head 45/122, body 63/65, stamina 5/28, guard 6/6, HEAD HURT.
+Tempo leads: you see a card you cannot read (?) and 2 more card(s) face down.
+YOUR MOVE (answer): pick one of the 14 actions.
+What just happened: Tempo steps back - Mid / Tempo leads: Jab and 2 more / John 8be0 answers: Slip / Tempo's Jab: MISS (his slip 54%: rolled 95, it comes through; rolled 94 over 84%) / Tempo's Cross was a FEINT: John 8be0's slip goes on empty air / Tempo steps in - Close / Tempo's Right Hook: HIT (rolled 57 under 70% - 10 to the head (he moved into it: +2) - John 8be0's head is HURT) / Tempo presses / Tempo's Right Hook: HIT (rolled 51 under 70% - 8 to the head) / Tempo has the lead (more of his punches landed than were stopped)
+Think about now:
+- Tempo leads with a card you cannot read (?) and 2 more card(s) face down. The strip below is all you see: answer it, and the rest comes after.
+- Tempo has thrown: Left Body Hook 6, Cross 6, Jab 5, Right Hook 4, Body Jab 3, Left Hook 3 - what usually follows a card you cannot read (?)?
+- Stamina: you 24/31, him 5/28 - every card costs stamina; his head is HURT: a crit to the head now is a knockdown; YOUR head is hurt: a crit on you is a knockdown, so defend first; the judges have it 18-20 against you.
+HIS TURN ON THE ? STRIP (his next 4 things in order; a slot opens only as far as you have SEEN him do that same thing from this range before: ? -> its kind -> kind and area -> named): 1) ? | 2) ? | 3) ?.
+Your cards: jab = Jab (cost 1, reach Close/Mid), bjab = Body Jab (cost 1, reach Close/Mid), cross = Cross (cost 2, reach Close/Mid), hook = Left Hook (cost 2, reach Close), stiff = Stiff Jab (cost 1, reach Close/Mid), check = Check Hook (cost 2, reach Close/Mid), bcross = Body Cross (cost 2, reach Close/Mid)
+Your own notes so far this bout (newest last): His head is hurt at 45, so a left hook crit would knock him down. The trade lands 70% and crits 19%, a landed trade stops his short combination, and I'm behind, | His cross just cost me 11 to the head, and one more card is coming. Covering up costs 1, and clinching risks a penalty for holding. | Only straight punches fit what I can see, so a slip stops 54% of them. A slip also opens a counter with extra crit chance, and his hurt head at 45 means a count
+YOUR MOVES:
+1) Take it [cost 0] - against a card you cannot read (?) (his 6 cards that fit what you see): stops it 0% on average; it hits 71%, crit 25%
+2) Block high [cost 1] - against a card you cannot read (?) (his 6 cards that fit what you see): stops it 59% on average; it hits 71%, crit 25%
+3) Block low [cost 1] - against a card you cannot read (?) (his 6 cards that fit what you see): stops it 29% on average; it hits 71%, crit 25%
+4) Slip [cost 1] - against a card you cannot read (?) (his 6 cards that fit what you see): stops it 27% on average; it hits 71%, crit 30%
+5) Roll [cost 1] - against a card you cannot read (?) (his 6 cards that fit what you see): stops it 27% on average; it hits 71%, crit 30%
+6) Step back [cost 1] - gets away 67% (then his punches may fall short)
+7) Trade: Jab [cost 1] - your Jab: hit 74%, crit 9%, damage 3 (crit 5); his punches meet no defence
+8) Trade: Body Jab [cost 1] - your Body Jab: hit 74%, crit 9%, damage 2 (crit 3); his punches meet no defence
+9) Trade: Cross [cost 2] - your Cross: hit 64%, crit 14%, damage 5 (crit 9); his punches meet no defence
+10) Trade: Left Hook [cost 2] - your Left Hook: hit 70%, crit 19%, damage 7 (crit 12); his punches meet no defence
+11) Trade: Stiff Jab [cost 1] - your Stiff Jab: hit 70%, crit 9%, damage 3 (crit 5); his punches meet no defence
+12) Trade: Check Hook [cost 2] - your Check Hook: hit 70%, crit 19%, damage 6 (crit 11); his punches meet no defence
+13) Trade: Body Cross [cost 2] - your Body Cross: hit 64%, crit 14%, damage 4 (crit 7); his punches meet no defence
+14) Clinch [cost 2] - holds 80%: no punch lands
+Reply with the line PICK <number> (or PLAN {...}) first, then WHY: ...
