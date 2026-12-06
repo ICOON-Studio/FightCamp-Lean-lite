@@ -27,7 +27,7 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page. Dige
 | Run | Where | Collect |
 |---|---|---|
 | LOCK3 | tab c4, wt/lock3 (session lock3-80) | the zone answer: measure, BLOCKFADE / ZONESWITCH / SHOWNOT; bar best fixed plan <= 60 both levels; port the passer by diff, both homes |
-| PRACTICE1 | tab c5, wt/practice1 (session practice1-6a) | the practice room, direct control + animation tools; merge bar in its brief; stills to him |
+| PRACTICE1 | tab c5, wt/practice1 (session practice1-6a) | LANDED 22:17 "PRACTICE1 DONE": read its report in the tab, merge by diff (it also edited scripts/ui/TitleScreen.gd - title opens the room); films ops/previews/s604_practice1/practice1_side.mp4 + _follow.mp4, sheets docs/practice1/ - open them, then to him; side film 11-17 s cuts the boxer at the left edge |
 | GROUNDFIX7 | Ziva, wt/ZIVA_LEAN, chat 127.0.0.1:7012 | head/face lever, last 94 positions |
 | DEFENCE7 | Arena (cloud chat 01a2497e-...) | silk habits that fire, readable COVER, the learner at 960 bouts |
 Idle S603 sessions still open: ringclick1-ef (done; its next step - the ? board in the click page - waits on LEVERS).
@@ -39,7 +39,7 @@ Q-425 after the title; Q-426 trait slots; Q-427 bosses drawn / fixed; Q-428 mone
 ## NEXT (in order)
 1. Collect LOCK3 when it lands; on a pass port it (both homes, golden fingerprints), then brief LEVERS1 (LEVERS_SCOPE phase 2).
 2. RUNCRIT2: two fresh critics on the run round 2 (TASK_RUNCRIT1.md as the model) once LOCK3's fight is in.
-3. Collect PRACTICE1 (his "would it be possible to have direct control like in action games" -> "Yes, brief it").
+3. Collect PRACTICE1 (LANDED, see RUNS; his "would it be possible to have direct control like in action games" -> "Yes, brief it"); the .exe for his playtest only when he asks.
 4. ZONOS3-Mini trial: 10 narrator lines beside our current voice, to his ear (re-read the weights licence first).
 5. His mark 2 on the overhand (the hit man covers with ONE glove) - a reaction take; the .exe export only when he asks.
 6. Ludo is paid until ~11 Dec: give it asset work (card art / sounds) once a design is approved.
