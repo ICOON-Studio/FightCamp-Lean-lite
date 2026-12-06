@@ -63,6 +63,8 @@ ops/research/HANDOVERS_S586_S597.md.
 
 
 ## METHOD (quote in the first message)
+- OVERHAND (S602, four rounds rejected - Q-411 "Still wrong"): THE OVERHAND IS NOT AUTHORED BY HAND ANY MORE - lift it whole from
+  real video with a video-to-3D tool, retarget, compare to the source film (ops/research/OVERHAND_SCOPE_S602.md). No fifth keying round.
 - GROUND (S602, GROUNDFIX3 - Ziva): GROUND TRUTH WORK MEASURES THE DATA, NOT THE DRAWN PAIR. GrapplePlayer's carried placement
   and GrappleLimbs were ON inside the tools' "pure" arm, frame-rate dependent, and they decided the numbers (the sweep's 13.2 v 4.0;
   pos_99 1.7 at 30 fps, 5.2 at 240, 7.4 cm with the placement off). GROUNDFIX4 (merged b62cd81a5) fixed the instrument:
