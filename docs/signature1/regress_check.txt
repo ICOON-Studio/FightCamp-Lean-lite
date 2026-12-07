@@ -1,0 +1,10 @@
+MMACORE3 CHECK: 33/33
+FAIL L12 the always-Read-first plans stay below thinking on the final ruleset (best Read plan <= 60, below LOOKAHEAD on each deck it plays)  [no final rows E:\FightCamp\wt_tmp\MMACORE4\top_FINAL.jsonl]
+MMACORE4 CHECK: 16/17
+FAIL K9 the farm plan (Study Him, never attack, Read and answer) and the answer-only plan stay below thinking on the final rows (best deck <= 60 and below LOOKAHEAD on every deck)  [run the final instrument first (v14/final14.sh B)]
+READCARD1 CHECK: 12/13
+MMAWEB CHECK: 4357/4357
+
+# the same two checks on the untouched HEAD v12 files (hooks removed), same day, same missing row folders:
+MMACORE4 CHECK: 16/17
+READCARD1 CHECK: 12/13# L12 and K9 read row files of the MMACORE4 / READCARD1 final runs (E:/FightCamp/wt_tmp/MMACORE4, READCARD1), deleted from E: during this session by someone else; L13 passes after regenerating trial_v12_now.txt as its message says.

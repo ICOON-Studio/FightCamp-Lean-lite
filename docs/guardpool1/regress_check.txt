@@ -1,0 +1,15 @@
+GUARDPOOL1 regression (7 Dec 2026, branch guardpool1)
+check_v12.mjs: MMACORE3 CHECK: 33/33
+check_v13.mjs: MMACORE4 CHECK: 16/17  (L12 FAIL only: its row file E:/FightCamp/wt_tmp/MMACORE4/top_FINAL.jsonl was deleted from wt_tmp by someone else during the day; L12 reads rows only. It passed at 13:39 before any GUARDPOOL1 run; L13, the v12 trial line for line, passes.)
+check_v14.mjs: 12/13 with E:/FightCamp/wt_tmp/READCARD1 (K9 FAIL only: READCARD1's top_FINAL14.jsonl was deleted the same way; it passed 13/13 at 13:39). 13/13 with MMA_ROWS=E:/FightCamp/wt_tmp/GUARDPOOL1/k9 = this task's V14F plan rows (the v14 engine, the same seeds and plans).
+check_web.mjs: MMAWEB CHECK: 4357/4357  (the base commit 583676164 gives the same 4357/4357: unchanged)
+check_guard.mjs: GUARDPOOL1 CHECK: 14/14
+v14 trial: v14/run14.mjs trial --final (three pairs) = docs/readcard1/trial_FINAL14.txt line for line (682 lines; check_guard G9)
+v14 bouts: the V14 arm through v15g = READCARD1's pairs_FINAL14 rows bout for bout (48/48 checked at the start); the full V14F re-run gives READCARD1's FINAL14 numbers exactly (premium 10.1, oracle 68.9, fighters 50.1 / 51.8 / 52.0 / 46.0)
+After merging origin/main a03fcc163 (SIGNATURE1) into guardpool1 (only the import lines of v12/resolve.mjs and v12/turn.mjs collided; both kept):
+check_guard.mjs: GUARDPOOL1 CHECK: 14/14
+check_signature.mjs: SIGNATURE1 CHECK: 12/12
+check_v12.mjs: MMACORE3 CHECK: 33/33
+check_v13.mjs: MMACORE4 CHECK: 17/17
+check_v14.mjs (MMA_ROWS=E:/FightCamp/wt_tmp/GUARDPOOL1/k9): READCARD1 CHECK: 13/13
+check_web.mjs: MMAWEB CHECK: 4357/4357

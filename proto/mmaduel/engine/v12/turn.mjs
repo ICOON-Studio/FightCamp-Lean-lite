@@ -8,6 +8,8 @@ import { decideBout } from '../v11/judges.mjs';
 import { decideBout13, roundEdge } from '../v13/judge13.mjs';
 import { PROFILES } from '../v11/judges.mjs';
 import { earnRead } from './resolve.mjs';
+import * as G15 from '../v15g/guard.mjs'; // GUARDPOOL1 hook (off unless a v15g key is set)
+import { sigStart, sigEnd, sigBreak, sigAp, sigStall } from '../v15s/sig.mjs'; // SIGNATURE1 (off unless rules.sigStyle)
 
 export const width = (c) => Math.max(1, c.ap);
 export function startActivation(st) {
@@ -18,10 +20,12 @@ export function startActivation(st) {
   f.cooldown = still;
   f.sta = Math.min(st.rules.maxSta, f.sta + recovery(st, f));
   f.ribPen = 0;
+  if (st.rules.sigStyle) sigStart(st, a); // SIGNATURE1: chain reset, Rhythm, Control drain
   for (let i = 0; i < st.rules.drawPerAct; i++) drawOne(st, f);
   f.combo = 0; f.onceAct = []; f.arm = {}; f.punches = 0; f.legHits = 0; f.landed = 0; f.bonusDrawn = 0; f.usedBasics = [];
   f.meaningful = false; f.spent = false; f.exposed = false; f.focus = 0; f.lastFamily = null;
   o.token = 1;
+  if (G15.on(st)) G15.turnStart(st); // GUARDPOOL1: last turn's pool is lost, the passive pool is set
   if (st.log) logEv(st, 'START', { p: a, sta: f.sta, fat: f.fat, mom: f.mom, reads: [st.f[0].reads, st.f[1].reads], hand: f.hand.map((i) => st.inst[i]).join(','), at: posOf(st, a), range: st.range, cage: st.cage.on === a ? st.cage.n : 0, limp: limping(f) });
 }
 
@@ -45,7 +49,7 @@ export function checkPlan(st, pi, plan) {
     const c = cardOf(st, x.iid);
     ap += c.ap; slots += width(c);
   }
-  if (ap > R.ap) return 'AP cap';
+  if (ap > R.ap + sigAp(st, pi)) return 'AP cap'; // SIGNATURE1: sigAp is 0 unless sigStyle (Rhythm)
   if (slots > R.slots) return 'slots';
   const P = ['success', 'fail'].map((force) => { const p = cloneState(st); p.force = force; p.plan = { pi, cards: [] }; return p; });
   for (let i = 0; i < plan.length; i++) {
@@ -85,6 +89,7 @@ export function commitPlan(st, pi, plan) {
 export function endActivation(st, ctl) {
   const a = st.active, f = st.f[a], o = st.f[opp(a)], R = st.rules;
   o.token = 0;
+  if (R.sigStyle) sigEnd(st, a); // SIGNATURE1: Control +1, the full chain for Rhythm
   while (f.hand.length > R.handLimit) {
     const pick = ctl && ctl[a].discard ? ctl[a].discard(st, a) : defaultDiscard(st, a);
     const k = f.hand.indexOf(pick);
@@ -99,7 +104,7 @@ export function endActivation(st, ctl) {
   if (st.ground && st.ground.top === a) {
     st.stall[a] = f.meaningful || (R.stallBoth && st.bottomProg) ? 0 : st.stall[a] + 1;
     st.bottomProg = false;
-    if (st.stall[a] >= R.standAfter) {
+    if (st.stall[a] >= R.standAfter + (R.sigStyle ? sigStall(st, a) : 0)) { // SIGNATURE1: Control lets him ride longer
       st.ground = null; st.sub = null; st.clinch = false; st.range = 'CLOSE'; st.stall[a] = 0; st.gseq = [];
       o.mom = Math.min(R.momMax, o.mom + 1);
       logEv(st, 'REF_STANDUP', { top: a });
@@ -139,6 +144,7 @@ export function advance(st) {
     f.sta = Math.min(R.maxSta, f.sta + R.breakSta); f.fat = Math.max(0, f.fat - R.breakFat); f.mom = Math.max(0, f.mom - R.breakMom);
     f.reads = Math.min(R.readsMax, f.reads + R.readsPerRound); f.onceRound = []; f.roundArm = {}; f.recycled = []; f.bodyRound = 0;
   }
+  if (R.sigStyle) sigBreak(st); // SIGNATURE1: meter decay at the break
   if (st.kd) { st.kd = null; st.range = 'MID'; }
   st.cage = { on: -1, n: 0 };
   if (R.resetStandingAtBreak) { st.ground = null; st.clinch = false; st.sub = null; st.range = 'MID'; st.stall = [0, 0]; st.gseq = []; }

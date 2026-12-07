@@ -10,7 +10,7 @@
   "last_working_commit": "804d71078",
   "verified_playable": "Builds/FightCamp.exe 6 Dec 05:44 (RESOLVE4B in): fight4_roundcount / verdict_card / resolve / resolve_fit / resolve_why / screen / rules_match / file_limits PASS on main 8cc5456f4. Web fight page v0.602.2.",
   "incomplete_blocked": "Waiting on him: Q-S294-433 (play the MMA Duel page; port it or change the look). Merged S606: MMACORE4, MMAPORT1, MMAPORT2, MMAWEB1.",
-  "next_action": "Collect GUARDPOOL1 (c15), SIGNATURE1 (c16), DECKPICK1 (c17) - the five designers' shared ideas (Q-S294-435 'Yes, build them'). Merge each by its bars; put the winning guard + meters on the fight page (rules v15) and the gauntlet mode live. Q-433/434: he decides after the breakdown (done).",
+  "next_action": "Collect V15MIX1 (tab c20): Guard pool + the four style meters together as rules v15; if it passes, the fight page plays v15 (the Guard draining, the meters in the panels). Then ask Q-433 (port the page to Godot) / Q-434 (strip size) again with the v15 page in front of him. Merged today: READCARD1 (v14), DECKPICK1 (gauntlet live), SIGNATURE1 + GUARDPOOL1 (flags off). COMBO1: none kept (pairs in hand too rarely).",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
    "Q-S294-422 Cartwheel",
@@ -5662,7 +5662,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-07 15:40 board_sync",
+  "updated": "2026-12-07 19:10 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -6111,7 +6111,22 @@
     "title": "Pick 1 of 3 after a bout + paid removal; a gauntlet run on the page; measured with pickers",
     "who": "Opus 5.5 console worker (PC, tab c17 of S606, wt/deckpick1 branch deckpick1)",
     "started": "2026-12-07T15:35",
-    "run": "DECKPICK1"
+    "run": "DECKPICK1",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Break down LONESTAR - deeper combos (combos.csv, synergy_graph.csv)",
+    "who": "Opus 5.5 console worker (PC, tab c18 of S606)",
+    "started": "2026-12-07T16:45",
+    "run": "DECKREF1_LONESTAR",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Lonestar's strip-only combo rules: count trigger, strip link, feint broadcaster - measured v v14",
+    "who": "Opus 5.5 console worker (PC, tab c19 of S606, wt/combo1 branch combo1)",
+    "started": "2026-12-07T17:15",
+    "run": "COMBO1",
+    "state": "LANDED - Claude collects"
    }
   ],
   "next": [

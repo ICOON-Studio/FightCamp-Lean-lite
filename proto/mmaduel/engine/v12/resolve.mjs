@@ -2,6 +2,8 @@
 // reactions, basic actions, CAGE_PRESSURE, LIMPING, momentum spenders and the scored-edge record (patch 2, 4, 5, 6, 7, 8).
 import { opp, pmod, zkey, logEv, here, posOf, drawOne, goTo, addCage, limping, RANK } from './state.mjs';
 import { randInt } from '../rng.mjs';
+import * as G15 from '../v15g/guard.mjs'; // GUARDPOOL1 hooks (off unless a v15g key is set)
+import { sigDmg, sigStrike, sigOpts, sigReacted, sigPaid, sigControl, sigSubGain, sigSubSpent } from '../v15s/sig.mjs'; // SIGNATURE1 hooks (off unless rules.sigStyle)
 import { cardOf, placeOK, staCost, attackScore, defenseScore, hitChance, critChance, ctrlAtt, ctrlDef, ctrlChance,
   reactionLegal, reactionFits, reactionScore, contestOdds, destOf, blockFull, isBlock, familyOf, legalNow, rxOdds, misfitPunished } from './odds.mjs';
 
@@ -82,22 +84,25 @@ function strike(st, a, c, zone, rc, sure0) {
     else if (specCounters(st, rc, c, zone, res)) applyDamage(st, d, a, 'HEAD', st.rules.specCounter);
     if (st.over) return { res };
     if (isBlock(rc)) mit = res === 'FULL' ? blockFull(st, d, rc) : res === 'PARTIAL' ? rc.reaction.partial : 0;
-    else if (res === 'FULL') { if (rc.reaction.kind === 'PARRY') f.offBal = true; f.lastFamily = c.family; return { res }; }
+    else if (res === 'FULL') { if (rc.reaction.kind === 'PARRY') f.offBal = true; f.lastFamily = c.family; if (st.rules.sigStyle) sigStrike(st, a, c, zone, 0, res, false); return { res }; }
     else if (res === 'PARTIAL') mit = rc.reaction.partial || 0;
   }
   const hit = hitChance(A, D);
   if (st.log) logEv(st, 'ODDS', { p: a, card: c.id, hit, crit: f.sureCrit ? 100 : critChance(st, a, c) });
-  if (!roll(st, hit, 'hit')) { logEv(st, 'MISS', { p: a, card: c.id, hit }); f.lastFamily = c.family; return { res, miss: true }; }
+  if (!roll(st, hit, 'hit')) { logEv(st, 'MISS', { p: a, card: c.id, hit }); f.lastFamily = c.family; if (st.rules.sigStyle) sigStrike(st, a, c, zone, 0, res, true); return { res, miss: true }; }
   let crit;
   if (f.sureCrit) { crit = true; f.sureCrit = 0; } else crit = roll(st, critChance(st, a, c), 'crit');
   let dmg = c.dmg + pmod(f.s.power) + (crit ? 2 : 0) + (c.combo_bonus && f.combo >= 1 ? c.combo_bonus : 0);
   if (misfitPunished(st, rc, c, zone)) { dmg += st.rules.misfitPunish; logEv(st, 'MISFIT_PUNISH', { p: a, card: c.id, by: rc.id }); }
+  if (st.rules.sigStyle) dmg += sigDmg(st, a, c); // SIGNATURE1 COMBO: +comboDmg a chain step
   if (f.arm.pwDmg && c.family === 'PUNCH') { dmg += 1; f.arm.pwDmg = false; }
   dmg = Math.max(0, dmg - mit);
+  if (G15.on(st)) dmg = G15.soak(st, d, zone, dmg); // GUARDPOOL1: the Guard / passive pool soaks
   if (crit) logEv(st, 'CRIT', { p: a, card: c.id });
   applyDamage(st, a, d, zone, dmg);
   // READCARD1 readEarnLand: 1 = a landed FAST strike (jab, body jab, teep: finding the range) earns a Read, 2 = any landed strike
   if (st.rules.readEarnLand && !st.over && dmg > 0 && (st.rules.readEarnLand === 2 || c.timing === 'FAST')) earnRead(st, a, 'land');
+  if (st.rules.sigStyle && !st.over) sigStrike(st, a, c, zone, dmg, res, false); // SIGNATURE1: chain / Chop
   combo(f); f.landed++; f.lastFamily = c.family;
   if (c.family === 'PUNCH') { f.punches++; if (f.arm.pw && f.punches === 2) { f.arm.pwReady = true; f.arm.pwDmg = true; } }
   if (zone === 'LEGS') { f.legHits++; if (f.arm.chop && f.legHits === 2) o.chop = 2; }
@@ -130,6 +135,7 @@ function edge(st, a, from, to) {
 function control(st, a, c, rc, sure0) {
   const d = opp(a), f = st.f[a], sure = staked(st, rc, sure0);
   let att = ctrlAtt(st, a, c, true);
+  if (G15.on(st)) att = G15.ctrlSoak(st, d, c, att); // GUARDPOOL1 guardCtrl: a control attack into a Guard
   const def = ctrlDef(st, d, c);
   let res = null;
   if (rc) {
@@ -138,6 +144,7 @@ function control(st, a, c, rc, sure0) {
     else if (specCounters(st, rc, c, null, res)) applyDamage(st, d, a, 'HEAD', st.rules.specCounter);
     if (st.over) return { res };
     if (res === 'FULL') {
+      if (st.rules.sigStyle) { sigSubSpent(st, a, c); sigControl(st, a, c, posOf(st, a), false); } // SIGNATURE1
       if (c.kind === 'SUB' && st.sub && st.sub.att === a) { st.sub.progress -= 1; if (st.sub.progress <= 0) st.sub = null; }
       if (rc.reaction.away && !st.ground && !st.kd) changeRange(st, 'AWAY');
       if (rc.reaction.counter_body) applyDamage(st, d, a, 'BODY', rc.reaction.counter_body);
@@ -151,7 +158,7 @@ function control(st, a, c, rc, sure0) {
   const ch = ctrlChance(st, a, c, att, def);
   if (st.log) logEv(st, 'ODDS', { p: a, card: c.id, chance: ch });
   f.lastFamily = 'GRAPPLE';
-  if (!roll(st, ch, 'ctrl')) { logEv(st, 'FAILED', { p: a, card: c.id, ch }); if (c.kind === 'TAKEDOWN') f.defended = true; return { res, failed: true }; }
+  if (!roll(st, ch, 'ctrl')) { logEv(st, 'FAILED', { p: a, card: c.id, ch }); if (st.rules.sigStyle) { sigSubSpent(st, a, c); sigControl(st, a, c, posOf(st, a), false); } if (c.kind === 'TAKEDOWN') f.defended = true; return { res, failed: true }; }
   const sc = st.score[st.round - 1][a], from = posOf(st, a), dest = destOf(st, a, c);
   switch (c.kind) {
     case 'TAKEDOWN':
@@ -174,6 +181,7 @@ function control(st, a, c, rc, sure0) {
     case 'SUB': {
       let gain = c.progress;
       if (f.roundArm.chainLock) { gain += 1; f.roundArm.chainLock = false; }
+      if (st.rules.sigStyle) gain = sigSubGain(st, a, gain); // SIGNATURE1 THREAT payoff
       if (st.sub && st.sub.att === a) st.sub.progress += gain; else st.sub = { att: a, progress: gain, type: c.sub };
       sc.sub += gain; combo(f);
       if (st.ground && st.ground.top === a) { f.meaningful = true; logEv(st, 'PROGRESS', { p: a, why: 'sub' }); } else st.bottomProg = true;
@@ -183,6 +191,7 @@ function control(st, a, c, rc, sure0) {
     case 'STANDUP': goTo(st, a, 'STANDING', 'CLOSE'); st.stall = [0, 0]; break;
     case 'CAGE': if (st.range === 'MID') st.range = 'CLOSE'; addCage(st, d, 1); combo(f); break;
   }
+  if (st.rules.sigStyle) sigControl(st, a, c, from, true); // SIGNATURE1: THREAT / CONTROL
   logEv(st, 'CONTROL_OK', { p: a, card: c.id, pos: here(st), sub: st.sub ? st.sub.progress : 0, ch });
   return { res, ok: true };
 }
@@ -255,6 +264,7 @@ export function resolveSlot(st, ctl, k) {
     return;
   }
   f.sta -= cost; if (cost > 0) f.spent = true;
+  if (st.rules.sigStyle) sigPaid(st, a, c); // SIGNATURE1: a step / escape taxed by his meter
   if (f.arm.switchDisc) f.arm.switchDisc = false;
   const at = here(st), prevFam = f.lastFamily;
   logEv(st, 'SLOT', { p: a, k, card: c.id, zone: s.zone, sta: f.sta, at, basic });
@@ -268,12 +278,13 @@ export function resolveSlot(st, ctl, k) {
       logEv(st, 'READ', { p: d, k: j, card: st.inst[P.cards[j].iid], zone: P.cards[j].zone });
     }
     if (s.tell === 'ATTACK') {
-      const opts = o.token > 0 ? reactOptions(st, d) : [];
+      const opts = o.token > 0 ? sigOpts(st, d, c, reactOptions(st, d)) : []; // SIGNATURE1: sigOpts returns opts unchanged unless sigStyle
       if (st.log) { const fits = opts.filter((i) => reactionFits(st, cardOf(st, i), c, s.zone) != null); logEv(st, 'RXOPP', { p: d, token: o.token > 0, fit: fits.length > 0, spec: fits.some((i) => !cardOf(st, i).basic) }); }
       if (opts.length) {
         const pick = ctl[d].react(st, d, k, opts);
         if (pick != null && opts.includes(pick)) {
           rc = cardOf(st, pick); o.token--; o.offBal = false;
+          if (st.rules.sigStyle) sigReacted(st, d, rc); // SIGNATURE1: a slip taxed by Chop
           if (rc.basic && st.rules.coverPerRound) o.roundArm.cover = (o.roundArm.cover || 0) + 1;
           if (!rc.basic) { o.hand.splice(o.hand.indexOf(pick), 1); o.discard.push(pick); }
           logEv(st, 'REACT', { p: d, card: rc.id, vs: c.id, k, read: readHere });
@@ -281,10 +292,11 @@ export function resolveSlot(st, ctl, k) {
       }
     }
   }
+  const rcx = G15.on(st) ? G15.afterReact(st, d, rc) : rc; // GUARDPOOL1: breath, GUARD_SET; a Guard is no contest
   s.revealed = true;
   let out = null;
   switch (c.kind) {
-    case 'STRIKE': out = strike(st, a, c, s.zone, rc, !!st.rules.readStakes && readHere); break;
+    case 'STRIKE': out = strike(st, a, c, s.zone, rcx, !!st.rules.readStakes && readHere); break;
     case 'FEINT':
       if (rc) { f.mom = Math.min(st.rules.momMax, f.mom + 1); logEv(st, 'BAITED', { p: a, by: rc.id }); }
       else { f.exposed = true; if (st.rules.readEarnFeint) earnRead(st, a, 'feint'); } // READCARD1 readEarnFeint: a feint he did not bite on
@@ -294,7 +306,7 @@ export function resolveSlot(st, ctl, k) {
     case 'RECOVERY': f.sta = Math.min(st.rules.maxSta, f.sta + c.amount); f.fat = Math.max(0, f.fat - 1); break;
     case 'SETUP': case 'SPECIAL': case 'MOMENTUM': special(st, a, c); break;
     case 'DISENGAGE': goTo(st, a, 'STANDING', 'CLOSE'); st.stall = [0, 0]; logEv(st, 'DISENGAGE', { p: a }); break;
-    default: out = control(st, a, c, rc, !!st.rules.readStakes && readHere);
+    default: out = control(st, a, c, rcx, !!st.rules.readStakes && readHere);
   }
   if (rc && readHere && out && out.res === 'FULL' && o.roundArm.perfectRead) {
     const i = o.discard.findIndex((x) => cardOf(st, x).kind === 'REACTION');
@@ -309,7 +321,7 @@ export function reactOptions(st, d) {
   const o = st.f[d];
   const opts = o.hand.filter((i) => cardOf(st, i).kind === 'REACTION' && reactionLegal(st, d, cardOf(st, i)));
   for (const i of o.basics) if (cardOf(st, i).kind === 'REACTION' && reactionLegal(st, d, cardOf(st, i)) && coverLeft(st, d)) opts.push(i);
-  return opts;
+  return G15.on(st) ? G15.filterOpts(st, d, opts) : opts; // GUARDPOOL1: Guard cards by their key, breath
 }
 // MMACORE4 lever COVER1 (rule coverPerRound, default 0 = no limit): Basic Cover this many times a round.
 export const coverLeft = (st, d) => !st.rules.coverPerRound || (st.f[d].roundArm.cover || 0) < st.rules.coverPerRound;

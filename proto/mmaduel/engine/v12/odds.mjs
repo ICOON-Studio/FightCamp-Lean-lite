@@ -1,6 +1,7 @@
 // v1.2 legality, costs and the visible odds (MMACORE3). One pure module: the resolver, the bots and the odds display call
 // the same functions (patch 5: "the resolver and UI must call the same pure probability function").
 import { pmod, posOf, rattled, limping, pinned, pressured } from './state.mjs';
+import { sigCost } from '../v15s/sig.mjs'; // SIGNATURE1 (off unless rules.sigStyle)
 
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const cardOf = (st, iid) => st.C[st.inst[iid]];
@@ -29,6 +30,7 @@ export function staCost(st, pi, c) {
   let s = c.sta;
   if (f.arm.switchDisc && c.kind !== 'REACTION') s -= 1;
   if (c.retreat && c.kind !== 'REACTION' && limping(f)) s += 1; // LIMPING (6.1): every retreat costs 1 stamina more
+  if (st.rules.sigStyle) s += sigCost(st, pi, c); // SIGNATURE1: Chop / Control tax, Arena's cheap leg kicks
   return Math.max(0, s);
 }
 

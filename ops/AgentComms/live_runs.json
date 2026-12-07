@@ -286,25 +286,25 @@
   },
   "GUARDPOOL1": {
    "id": "GUARDPOOL1",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c15 of S606, wt/guardpool1 branch guardpool1)",
    "started": "2026-12-07T15:35",
    "eta": "2-4 h",
    "title": "Guard as a pool that soaks several hits (the 5 designers agree) - variants A-D measured v v14",
    "brief": "ops/research/TASK_GUARDPOOL1.md",
-   "note": "owner Q-S294-435: 'Yes, build them'"
+   "note": "merged bc9ecb3ea (flags off): GUARD3 = Guard 3 on the whole body, max 1 off any hit, takedowns +2 harder; Boxer Accuracy 5; gates 9/10, answers Guard 47 / Basic Cover 40 / specialist 13, finishes 51, Read 65-35; rows 1.4 GB in wt_tmp/GUARDPOOL1 (grep check_guard before deleting)"
   },
   "SIGNATURE1": {
    "id": "SIGNATURE1",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c16 of S606, wt/signature1 branch signature1)",
    "started": "2026-12-07T15:35",
    "eta": "2-4 h",
    "title": "One signature meter per style (combo chain, chop, control, sub threat) - alone, then together, v v14",
    "brief": "ops/research/TASK_SIGNATURE1.md",
-   "note": "owner Q-S294-435: 'Yes, build them'"
+   "note": "merged (flags off): Combo chain 58-42, Chop 61-39, Sub threat 57-43, Control only half (54-46, makes the Wrestler the strongest); all four on: fighters 47-54, gates 8/10 (finishes 60.1, oracle 63) - live only in the combined v15 arm with GUARDPOOL1"
   },
   "DECKPICK1": {
    "id": "DECKPICK1",
@@ -337,6 +337,17 @@
    "title": "Lonestar's strip-only combo rules: count trigger, strip link, feint broadcaster - measured v v14",
    "brief": "ops/research/TASK_COMBO1.md",
    "note": "none kept: LINK passes every balance bar (9/10, thinking v GREEDY 78.5) but changes 3.4% of plans (bar 20) - pairs are in hand only 14-26% of turns; COUNT and BROADCAST favour strikers. Result docs merged; the code stays on branch combo1 (flags off) for the next combo round: pairs must be in hand far more (a fetch card) and pay more than +1."
+  },
+  "V15MIX1": {
+   "id": "V15MIX1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c20 of S606, wt/v15mix1 branch v15mix1)",
+   "started": "2026-12-07T19:40",
+   "eta": "3-4 h",
+   "title": "Guard pool + style meters together (v15) on the full instrument; then the fight page on v15 (guard draining, meters in the panels)",
+   "brief": "ops/research/TASK_V15MIX1.md",
+   "note": "Q-S294-435 'Yes, build them'"
   }
  },
  "codex_budget": {

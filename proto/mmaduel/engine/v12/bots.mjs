@@ -10,11 +10,12 @@ import { coverLeft } from './resolve.mjs';
 import { publicStrip, currentSlot, readCard, knownOut } from './view.mjs';
 import { enumeratePlans, stripPlan, simulate, planEV } from './sim.mjs';
 import { makeRng } from '../rng.mjs';
+import * as G15 from '../v15g/guard.mjs'; // GUARDPOOL1 hooks (off unless a v15g key is set)
 
 // ---------------- defence: belief and values ----------------
 const CARD_COST = 0.7;
-const cost = (st, iid) => (cardOf(st, iid).basic ? 0.2 : CARD_COST); // Basic Cover spends only the token
-function harm(st, a, c, zone) {
+const cost = (st, iid) => (cardOf(st, iid).basic ? 0.2 : CARD_COST) + G15.botCost(st, cardOf(st, iid)); // Basic Cover spends only the token; GUARDPOOL1: + breath
+export function harm(st, a, c, zone) {
   const f = st.f[a], d = opp(a);
   if (c.kind === 'STRIKE') {
     const hit = hitChance(attackScore(st, a, c, false), defenseScore(st, d)) / 100, cr = critChance(st, a, c) / 100;
@@ -33,6 +34,7 @@ function harm(st, a, c, zone) {
 // What reaction card rc prevents against card c aimed at zone (in harm units); a reaction that does not fit FAILS.
 export function prevented(st, a, rc, c, zone, noCtr = false) {
   if (c.kind === 'FEINT') return -0.6; // the attacker gains momentum; the card and token are gone
+  if (G15.isGuard(st, rc)) return 0; // GUARDPOOL1: a Guard is priced over the whole turn (pickGuard), not here
   if (misfitPunished(st, rc, c, zone)) return -misfitCost(st, a, c, zone); // MMACORE4 MISFIT: a wrong guess opens a window
   if (reactionFits(st, rc, c, zone) == null) return 0;
   const h = harm(st, a, c, zone), d = opp(a);
@@ -162,6 +164,7 @@ export function makeDefender({ reads = true, oracle = false } = {}) {
         if (!s || s.tell !== 'ATTACK' || s.resolved) continue;
         later = Math.max(later, bestReaction(st, a, slotBelief(st, a, t, k), opts).v * (s.card ? 0.95 : 0.8));
       }
+      if (G15.on(st)) { const g = G15.pickGuard(st, a, k, opts, (t) => slotBelief(st, a, t, k), now.v, later, cost); if (g != null) return g; } // GUARDPOOL1
       return now.v > Math.max(0.25, later) ? now.iid : null;
     },
   };
@@ -203,6 +206,7 @@ export function tellDefender() {
     react(st, d, k, opts) {
       const strip = publicStrip(st), cur = currentSlot(st, k), s = strip[cur];
       for (let t = 0; t < cur; t++) if (strip[t] && strip[t].tell === 'ATTACK') return null; // only the first attack
+      if (G15.on(st)) { const g = G15.blindGuard(st, k, opts); if (g != null) return g; } // GUARDPOOL1
       const want = st.ground || st.kd ? ['GROUND_ESCAPE', 'BLOCK'] : s.timing === 'SLOW' ? ['SPRAWL', 'CLINCH_DEFENSE', 'FRAME', 'BLOCK'] : ['BLOCK', 'EVADE', 'PARRY'];
       for (const kind of want) { const i = opts.find((x) => cardOf(st, x).reaction.kind === kind); if (i != null) return i; }
       return opts.find((x) => cardOf(st, x).basic) ?? opts[0];
