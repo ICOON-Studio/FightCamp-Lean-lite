@@ -1,0 +1,3 @@
+MMACORE CHECK: 33/34
+FAIL T020 - circle_out has requires_arena_edge_self: fighter_a cannot play it while fighter_b is pinned (kit data contradicts T020, hole H10)
+not engine scope (career / online / meta): T012 career/ranked content layer; T021 career map; T022 reward ledger; T023 mastery; T024 career upgrades; T025 online reaction timer; T027 fight camp; T028 achievements

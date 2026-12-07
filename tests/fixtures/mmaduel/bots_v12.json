@@ -1,0 +1,100 @@
+{
+ "set": "v12",
+ "tune": {},
+ "rules_file": null,
+ "extra": null,
+ "rules": {
+  "rounds": 3,
+  "acts": 4,
+  "ap": 3,
+  "slots": 4,
+  "hand0": 5,
+  "handLimit": 7,
+  "head": 18,
+  "body": 20,
+  "legs": 16,
+  "maxSta": 10,
+  "sta0": 8,
+  "momMax": 3,
+  "fatMax": 6,
+  "breakSta": 3,
+  "breakFat": 1,
+  "breakMom": 1,
+  "reads0": 1,
+  "readsMax": 2,
+  "readsPerRound": 1,
+  "recBase": 1,
+  "recCardio5": 1,
+  "recCap": 2,
+  "subMax": 4,
+  "subMinus": 8,
+  "standAfter": 2,
+  "tenEightMargin": 6,
+  "kdDamage": 5,
+  "initiative": "round",
+  "resetStandingAtBreak": false,
+  "edges": false,
+  "coach": false,
+  "drawPerAct": 1,
+  "hpScale": 1,
+  "readStakes": 0,
+  "stallBoth": false,
+  "basics": true,
+  "cage": true,
+  "edgeFarm": true,
+  "exactPositions": true,
+  "narrow": false
+ },
+ "kinds": [
+  [
+   "LOOKAHEAD",
+   "LOOKAHEAD"
+  ],
+  [
+   "LOOKAHEAD",
+   "GREEDY"
+  ],
+  [
+   "DEFEND",
+   "LOOKAHEAD"
+  ],
+  [
+   "RANDOM",
+   "LOOKAHEAD"
+  ],
+  [
+   "GREEDY",
+   "DEFEND"
+  ],
+  [
+   "LOOKAHEAD",
+   "REACTIVE"
+  ],
+  [
+   "RANDOM",
+   "GREEDY"
+  ],
+  [
+   "DEFEND",
+   "RANDOM"
+  ]
+ ],
+ "parts": [
+  "bots_v12_p00.json",
+  "bots_v12_p01.json",
+  "bots_v12_p02.json",
+  "bots_v12_p03.json",
+  "bots_v12_p04.json",
+  "bots_v12_p05.json",
+  "bots_v12_p06.json",
+  "bots_v12_p07.json",
+  "bots_v12_p08.json",
+  "bots_v12_p09.json",
+  "bots_v12_p10.json",
+  "bots_v12_p11.json",
+  "bots_v12_p12.json",
+  "bots_v12_p13.json",
+  "bots_v12_p14.json",
+  "bots_v12_p15.json"
+ ]
+}

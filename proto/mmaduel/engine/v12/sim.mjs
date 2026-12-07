@@ -5,6 +5,7 @@ import { cardOf, canPlay, oddsFor, staCost } from './odds.mjs';
 import { resolveSlot } from './resolve.mjs';
 import { endActivation, take, width } from './turn.mjs';
 import { judgePoints, PROFILES } from '../v11/judges.mjs';
+import { roundEdge } from '../v13/judge13.mjs';
 import { shuffle } from '../rng.mjs';
 
 // Every legal plan (ordered card list with targets) up to 3 AP, built on the success projection (the commit rule).
@@ -129,6 +130,7 @@ export function evaluate(st, me) {
   let v = side(st, me) - side(st, opp(me));
   // completed rounds on the balanced card
   for (let r = 0; r < st.round - 1; r++) {
+    if (st.rules.mustScore) { const e = roundEdge(st.rules, st.score[r], PROFILES.BALANCED); v += e.win < 0 ? 0 : e.win === me ? 3 : -3; continue; }
     const a = judgePoints(st.score[r][me], PROFILES.BALANCED), b = judgePoints(st.score[r][opp(me)], PROFILES.BALANCED);
     v += a > b ? 3 : a < b ? -3 : 0;
   }

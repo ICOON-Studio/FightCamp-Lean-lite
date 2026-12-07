@@ -18,10 +18,11 @@ import { makePlan as P12 } from './plans.mjs';
 export const FIGHTERS = ['fighter_pressure_boxer', 'fighter_kickboxer', 'fighter_chain_wrestler', 'fighter_bjj_technician'];
 export const GROUND = S12.GROUND;
 
-export function makeModel(name, over = {}) {
+export function makeModel(name, over = {}, contentOverride = null) {
   const v12 = name !== 'v11';
   const S = v12 ? S12 : S11, O = v12 ? O12 : O11, R = v12 ? R12 : R11, T = v12 ? T12 : T11;
-  const content = v12 ? loadV12('v12', over) : loadV11('v11', over);
+  // MMACORE4: a loaded content object (v13: rules_v13.json + content_v13.json) may be passed in; default unchanged
+  const content = contentOverride || (v12 ? loadV12('v12', over) : loadV11('v11', over));
   const C = content.cards;
   const basics = v12 ? content.basics : [];
   const pos = (st, pi) => (v12 ? S12.posOf(st, pi) : st.kd ? (st.kd.down === pi ? 'KNOCKED_DOWN' : 'OVER_DOWNED') : st.ground ? st.ground.pos + (st.ground.top === pi ? '_TOP' : '_BOTTOM') : st.clinch ? 'CLINCH' : 'STANDING');

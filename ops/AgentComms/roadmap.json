@@ -9,8 +9,8 @@
   "summary": "S606: his Q-431 'Yes, test it first' - the MMA Duel v1.0 spec + coding kit (Dola) read as a deckbuilder: 7.5/10 on paper, fixes our block flaw by construction (one Reaction Token a turn); kit in proto/mmaduel/kit; MMACORE1 (test engine + fixed-plan check) running. His ruling: 'we are doing a deckbuilder now' (the gym is not the frame). LOCK3 collected partial (block saves damage, not the exchange: 72 -> 59 L1 / 65 L2). PRACTICE1 landed but turns walk_stop / walk_chain red: PRACTICE1B brief. Asks for the designer: DOLA_MMADUEL_ASKS_S606.md.",
   "last_working_commit": "804d71078",
   "verified_playable": "Builds/FightCamp.exe 6 Dec 05:44 (RESOLVE4B in): fight4_roundcount / verdict_card / resolve / resolve_fit / resolve_why / screen / rules_match / file_limits PASS on main 8cc5456f4. Web fight page v0.602.2.",
-  "incomplete_blocked": "Running: MMACORE4 (c5), MMAPORT1 (c6). Q-S294-432 answered 'Yes, MMA Duel core' -> LOCK3B and HUDQ1 dropped (ours is replaced).",
-  "next_action": "Collect MMACORE4 (tab c5, wt/mmacore1 branch mmacore4; docs/MMACORE4_RESULT.md) and MMAPORT1 (tab c6, wt/mmaport1; docs/MMAPORT1_RESULT.md) when they land: read the transcript + diff, merge, run their checks. Then brief MMAPORT2: the bots in GDScript, rules_v13 loaded, and Fight4's screen driven by MDRules.",
+  "incomplete_blocked": "Running: MMAPORT2 (c7). Landed and merged S606: MMACORE4 (6003c1dfa, gates 8/10, oracle 71.3, Read +11.7), MMAPORT1 (ab1299954, 256 bouts 0 failures). LOCK3B and HUDQ1 dropped (Q-432).",
+  "next_action": "Collect MMAPORT2 (tab c7, wt/mmaport2; docs/MMAPORT2_RESULT.md) when it lands: read the transcript + diff, check_workflow, merge, run mmaduel_bots_match_test + mmaduel_rules_match_test. Then brief MMAPORT3: the fight screen on MDRules + MDBot (his final format S605: the ? strip, click the body, two strips of 4) - look questions to him first as pictures.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
    "Q-S294-422 Cartwheel",
@@ -32,7 +32,7 @@
   "method_ringclick": "RINGCLICK (S601): THE CLICK FLOW IS FIGHT4'S LEAD-AND-ANSWER ON A REAL RING, NOT THE S578 GRID (that one failed on commitment). THE RULES ARE PROBED FIRST (RING2D1), THE MOVEMENT IS FILMED FIRST (RINGMOVE1); NOTHING REPLACES FIGHT4 BEFORE HE HAS PLAYED THE PAGE. Scope: ops/research/RINGCLICK_SCOPE_S601.md.",
   "method_levers": "## METHOD (S604, the card fight's core; LEVERS_SCOPE_S604.md): ONE ANSWER DOMINATES AND EVERY CHOICE IS TOO SMALL - PROGRESS7 / LOCK2 / SYNERGY2B / READSTRIP2 agree: one fixed plan (body-first lead + block the shown zone) wins 72%, and no read, effect, card or upgrade moves a bout by 5. No new READSTRIP / SYNERGY / PROGRESS / LOCK patch round until the scope's phases are built: LOCK3 (the zone answer), LEVERS1 (bigger exchanges), then re-run what waited. Board Q-423.",
   "method_format": "S605: the ? strip + click the body + two strips of 4 is the final format. QFORMAT1 (docs/QFORMAT1_RESULT.md): THE BLOCK ITSELF is the dominant answer - blocking a fixed zone blind wins 73-77%, the same as blocking the shown zone; no block 34-43%. Hiding the first punch fixes nothing; a wrong-zone block must become clearly worse than a right one before read / eye / strip work can pay.",
-  "method_mmaduel": "S606 (his Q-S294-432 'Yes, MMA Duel core', 'Yes, start both'): MMA Duel is the fight core; Fight4's rules get no new round. The ? strip must matter (oracle >= 65, Read >= 5) - MMACORE4 does it first. The GDScript port (scripts/rules/mmaduel) must match the JS on recorded fights (MMAPORT1); numbers come as data (rules_v13.json). Never give the Read payoff to Basic Cover."
+  "method_mmaduel": "S606 (his Q-S294-432 'Yes, MMA Duel core', 'Yes, start both'): MMA Duel is the fight core; Fight4's rules get no new round. The ruleset is rules_v13.json (MMACORE4: the ? strip matters - oracle 71.3, Read +11.7; draws 0.1%; fighters 45.5-53.4; still failing by a hair: finishes 60.2 (bar 60), first actor 53.5 (bar 53)). The GDScript port (scripts/rules/mmaduel) must match the JS on recorded fights; numbers come as data. Never give the Read payoff to Basic Cover; never show the timing class on the ? strip (showing more made the hidden card worth less)."
  },
  "next": "S602: see NEXT_SESSION_PROMPT.md - collect RINGMOVE1's film for his eye, the two Arena pull requests, Ziva and Dola; then the click-flow mock-up.",
  "assessment": {
@@ -5661,7 +5661,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-07 02:40 board_sync",
+  "updated": "2026-12-07 04:40 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5990,10 +5990,23 @@
     "state": "LANDED - Claude collects"
    },
    {
+    "title": "Tune MMA Duel v1.2 + ALL3_SPEC to its release gates: the ? strip first (oracle 65, Read 5), then draws and matchups; final ruleset as rules_v13.json",
+    "who": "Opus 5.5 console worker (PC, tab c5 of S606, wt/mmacore1 branch mmacore4)",
+    "started": "2026-12-07T04:30",
+    "run": "MMACORE4"
+   },
+   {
+    "title": "The MMA Duel v1.2 rules in GDScript (scripts/rules/mmaduel), matching the JS engine on 256 recorded fights",
+    "who": "Opus 5.5 console worker (PC, tab c6 of S606, wt/mmaport1 branch mmaport1)",
+    "started": "2026-12-07T04:30",
+    "run": "MMAPORT1"
+   },
+   {
     "title": "MMA Duel v1.2 content repair: its 11 machine gates, the 18 holes table, the same bouts, plus NARROW / DRAW2+HP67 / SUBFIX arms",
     "who": "Opus 5.5 console worker (PC, tab c4 of S606, wt/mmacore1 branch mmacore3)",
     "started": "2026-12-07T02:34",
-    "run": "MMACORE3"
+    "run": "MMACORE3",
+    "state": "LANDED - Claude collects"
    }
   ],
   "next": [

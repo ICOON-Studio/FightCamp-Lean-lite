@@ -5,7 +5,8 @@
 // LOOKAHEAD_NOREAD: the same bot that never Reads. GREEDY / RANDOM / ATTACK_NODEF / DEFEND: the baselines.
 import { opp, pmod, here } from './state.mjs';
 import { cardOf, placeOK, reactionFits, reactionScore, contestOdds, attackScore, defenseScore, hitChance, critChance,
-  ctrlAtt, ctrlDef, ctrlChance, isBlock, blockFull } from './odds.mjs';
+  ctrlAtt, ctrlDef, ctrlChance, isBlock, blockFull, rxOdds, misfitPunished } from './odds.mjs';
+import { coverLeft } from './resolve.mjs';
 import { publicStrip, currentSlot, readCard, knownOut } from './view.mjs';
 import { enumeratePlans, stripPlan, simulate, planEV } from './sim.mjs';
 import { makeRng } from '../rng.mjs';
@@ -30,13 +31,16 @@ function harm(st, a, c, zone) {
   return { ch, ch2, v: ch * Math.max(0.5, w), w: Math.max(0.5, w) };
 }
 // What reaction card rc prevents against card c aimed at zone (in harm units); a reaction that does not fit FAILS.
-export function prevented(st, a, rc, c, zone) {
+export function prevented(st, a, rc, c, zone, noCtr = false) {
   if (c.kind === 'FEINT') return -0.6; // the attacker gains momentum; the card and token are gone
+  if (misfitPunished(st, rc, c, zone)) return -misfitCost(st, a, c, zone); // MMACORE4 MISFIT: a wrong guess opens a window
   if (reactionFits(st, rc, c, zone) == null) return 0;
   const h = harm(st, a, c, zone), d = opp(a);
   const att = c.kind === 'STRIKE' ? attackScore(st, a, c, false) : ctrlAtt(st, a, c);
-  const o = contestOdds(reactionScore(st, d, rc, c, zone) - att);
+  const o = st.rules.coverCap ? rxOdds(st, rc, reactionScore(st, d, rc, c, zone) - att) : contestOdds(reactionScore(st, d, rc, c, zone) - att);
   const full = o.full / 100, part = o.partial / 100;
+  const ctr = !noCtr && st.rules.specCounter && !rc.basic ? full * st.rules.specCounter * 1.3 : 0; // MMACORE4 SPECCOUNTER
+  if (ctr) return ctr + prevented(st, a, rc, c, zone, true);
   if (c.kind === 'STRIKE') {
     const R = rc.reaction, eff = Math.max(0.5, h.dm + 2 * h.cr), pf = Math.min(1, (R.partial || 1) / eff);
     if (isBlock(rc)) {
@@ -48,13 +52,21 @@ export function prevented(st, a, rc, c, zone) {
   return full * h.v + part * (h.ch - h.ch2) * h.w;
 }
 
+// MMACORE4 MISFIT: the harm a wrong specialist adds (strike: +N damage when it lands; control: +N control score).
+function misfitCost(st, a, c, zone) {
+  const N = st.rules.misfitPunish, d = opp(a);
+  if (c.kind === 'STRIKE') { const h = harm(st, a, c, zone); return h.hit * N * (zone === 'HEAD' ? 1.3 : zone === 'BODY' ? 1.0 : 0.9); }
+  const h = harm(st, a, c, zone), ch3 = ctrlChance(st, a, c, ctrlAtt(st, a, c) + N, ctrlDef(st, d, c)) / 100;
+  return (ch3 - h.ch) * h.w;
+}
+
 // Belief over the card in a hidden slot: public deck count minus public piles, filtered by the tell and the timing,
 // legal where the fight is, weighted by how often this attacker showed it under the same tell before (history).
 export function belief(st, a, slotInfo, deckIds) {
   const out = knownOut(st, a), cnt = {};
   for (const id of deckIds) cnt[id] = (cnt[id] || 0) + 1;
   const hist = {};
-  for (const h of st.hist) if (h.p === a && h.tell === slotInfo.tell && h.timing === slotInfo.timing) {
+  for (const h of st.hist) if (h.p === a && h.tell === slotInfo.tell && (slotInfo.timing == null || h.timing === slotInfo.timing)) {
     hist[h.card] = (hist[h.card] || 0) + 1;
     if (h.zone) hist[h.card + ':' + h.zone] = (hist[h.card + ':' + h.zone] || 0) + 1;
   }
@@ -63,13 +75,14 @@ export function belief(st, a, slotInfo, deckIds) {
   for (const id of st.basicIds) if (st.C[id].kind !== 'REACTION') cnt[id] = 1; // basic actions: always available, public
   for (const id of Object.keys(cnt)) {
     const c = st.C[id];
-    if (c.kind === 'REACTION' || c.tell !== slotInfo.tell || c.timing !== slotInfo.timing) continue;
+    if (c.kind === 'REACTION' || c.tell !== slotInfo.tell || (slotInfo.timing != null && c.timing !== slotInfo.timing)) continue;
+    if (slotInfo.band && bandOf(c) !== 'ANY' && !bandOf(c).includes(slotInfo.band)) continue; // MMACORE4 TELLBAND
     const n = cnt[id] - (out[id] || 0);
     if (n <= 0 || !placeOK(st, a, c)) continue;
     const w0 = n * (1 + 1.5 * (hist[id] || 0));
     const zs = c.zones.length ? c.zones : [null];
     let zt = 0; for (const z of zs) zt += 1 + (hist[id + ':' + z] || 0);
-    for (const z of zs) { const w = w0 * (1 + (hist[id + ':' + z] || 0)) / zt; B.push({ c, z, w }); tot += w; }
+    for (const z of zs) { if (slotInfo.band && z && z !== slotInfo.band) continue; const w = w0 * (1 + (hist[id + ':' + z] || 0)) / zt; B.push({ c, z, w }); tot += w; }
   }
   if (!tot) return [];
   for (const b of B) b.w /= tot;
@@ -77,6 +90,8 @@ export function belief(st, a, slotInfo, deckIds) {
 }
 
 const deckOf = (st, a) => st.decks[a]; // the public decklist
+// MMACORE4 TELLBAND: the band a card can show on the strip - its target zones for a strike, GRAPPLE for any other attack.
+export const bandOf = (c) => (c.tell !== 'ATTACK' ? 'ANY' : c.zones.length ? c.zones : ['GRAPPLE']);
 
 function bestReaction(st, a, B, opts) {
   let best = null, bv = -Infinity;
@@ -101,7 +116,7 @@ function voi(st, a, B, opts) {
 
 export function makeDefender({ reads = true, oracle = false } = {}) {
   const cache = { key: null };
-  const reactOpts = (st, d) => st.f[d].hand.filter((i) => cardOf(st, i).kind === 'REACTION').concat(st.f[d].basics.filter((i) => cardOf(st, i).kind === 'REACTION'));
+  const reactOpts = (st, d) => st.f[d].hand.filter((i) => cardOf(st, i).kind === 'REACTION').concat(st.f[d].basics.filter((i) => cardOf(st, i).kind === 'REACTION' && coverLeft(st, d)));
   function slotBelief(st, a, t, k) {
     if (oracle) { // CONTROL ARM ONLY: peeks at the hidden card (the most perfect information could buy)
       const s = st.plan.cards.find((x) => t >= x.start && t < x.start + x.width);

@@ -132,8 +132,21 @@ export function reactionScore(st, di, rc, c, zone) {
   let s = R.strength + mod + d.s[stat] + pmod(d.s.defense) - (d.offBal ? 1 : 0) - (R.kind === 'EVADE' && limping(d) ? 1 : 0);
   if (c.timing === 'FAST') s -= 1;
   if (c.timing === 'SLOW') s += 1;
+  // MMACORE4 lever SPECX (rule specBonus, default 0): a specialist card answering its OWN (first) family is stronger.
+  if (st.rules.specBonus && !rc.basic && Object.keys(R.answers)[0] === familyOf(c, zone)) s += st.rules.specBonus;
+  // MMACORE4 lever COVERWEAK (rule coverMinus, default 0): Basic Cover contests weaker.
+  if (st.rules.coverMinus && rc.basic) s -= st.rules.coverMinus;
   return s;
 }
+// MMACORE4 lever COVERCAP (rule coverCap, default false): Basic Cover is PARTIAL at best (its FULL share moves to PARTIAL).
+export function rxOdds(st, rc, margin) {
+  const o = contestOdds(margin);
+  if (st.rules.coverCap && rc.basic) return { full: 0, partial: o.full + o.partial, fail: o.fail };
+  return o;
+}
+// MMACORE4 lever MISFIT (rule misfitPunish, default 0): a specialist card that does not answer the attack opens a counter
+// window - the attack cannot be stopped, a strike that lands does +N damage, a control attack gets +N control.
+export const misfitPunished = (st, rc, c, zone) => !!st.rules.misfitPunish && !!rc && !rc.basic && c.kind !== 'FEINT' && reactionFits(st, rc, c, zone) == null;
 export function attackForContest(st, pi, c) { return c.kind === 'STRIKE' ? attackScore(st, pi, c, false) : ctrlAtt(st, pi, c); }
 // v12 reading of V5 (90 + 20 > 100) under patch 5 ("never an unconditional stop"): FAIL keeps at least 10, the mirror
 // of the 10 floor on FULL. v11 let FAIL reach 0 at FULL 80+, so a partial block of 2 cancelled a 2-damage strike for certain.

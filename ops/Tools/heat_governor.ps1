@@ -27,19 +27,29 @@ $lastRed = [datetime]::MinValue
 function Log($m) { "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $m" | Add-Content -Encoding utf8 $log }
 $trim = Join-Path $PSScriptRoot 'ram_trim.ps1'
 $lastTrim = [datetime]::MinValue
+# S606: the verdict is the WORD on the watchdog's header line, read case-sensitive (-cmatch). The old read took the LAST line with
+# -match, which ignores case: the disk reason "AMBER E: is getting full ... red under 10 GB" read as RED, so with E: under 20 GB
+# every new Godot job was suspended and none was ever resumed (7 Dec 05:00-06:43: the nightly suite and a branch gate frozen
+# 100 min on an AMBER PC). The reasons (all lines after the header) are kept for the memory check.
+function Read-Watchdog {
+    $out = @(& powershell -NoProfile -ExecutionPolicy Bypass -File $watchdog -Once 2>$null)
+    $head = $out | Where-Object { $_ -cmatch '^\d{4}-\d\d-\d\d \S+ (GREEN|AMBER|RED)\b' } | Select-Object -First 1
+    $word = if ($head) { [regex]::Match([string]$head, '(GREEN|AMBER|RED)').Value } else { 'RED' }   # no reading = treat as RED
+    @{ word = $word; reasons = (($out | Where-Object { $_ -ne $head }) -join ' ') }
+}
 function State {
-    $line = (& powershell -NoProfile -ExecutionPolicy Bypass -File $watchdog -Once 2>$null | Select-Object -Last 1)
+    $w = Read-Watchdog
     # S261 (operator: "make a tool to take advantage of the pagefile instead of the physical ram"): when the reason is MEMORY,
     # page out the background apps' idle memory first (Tools/ram_trim.ps1: 1.9 -> 8.9 GB free, RED -> GREEN measured), at most
     # every 5 min, and read the watchdog again - a Godot job is suspended only if RED survives the trim.
-    if (($line -match '\b(RED|AMBER)\b') -and ($line -match 'Memory') -and ((Get-Date) - $script:lastTrim).TotalSeconds -ge 300) {
+    if (($w.word -cne 'GREEN') -and ($w.reasons -match 'Memory') -and ((Get-Date) - $script:lastTrim).TotalSeconds -ge 300) {
         $script:lastTrim = Get-Date
         $res = (& powershell -NoProfile -ExecutionPolicy Bypass -File $trim 2>$null | Select-Object -Last 1)
         Log "memory -> $res"
         Start-Sleep -Seconds 15
-        $line = (& powershell -NoProfile -ExecutionPolicy Bypass -File $watchdog -Once 2>$null | Select-Object -Last 1)
+        $w = Read-Watchdog
     }
-    if ($line -match '\bRED\b') { 'RED' } elseif ($line -match '\bAMBER\b') { 'AMBER' } else { 'GREEN' }
+    $w.word
 }
 # S398 (operator "Yes, cap the cores"): the 7800X3D sat at 77-80 C on 40-50% load, so jobs were paused and resumed all
 # afternoon. When the PC is not GREEN, every scripted job (Godot --script/--headless, the eyes video indexer and its ffmpeg)

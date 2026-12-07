@@ -127,23 +127,25 @@
   },
   "MMACORE4": {
    "id": "MMACORE4",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c5 of S606, wt/mmacore1 branch mmacore4)",
    "started": "2026-12-07T04:30",
    "eta": "2-4 h",
    "title": "Tune MMA Duel v1.2 + ALL3_SPEC to its release gates: the ? strip first (oracle 65, Read 5), then draws and matchups; final ruleset as rules_v13.json",
-   "brief": "ops/research/TASK_MMACORE4.md"
+   "brief": "ops/research/TASK_MMACORE4.md",
+   "note": "S606: merged 6003c1dfa - release gates 8/10; oracle 71.3, Read +11.7; draws 0.1%; fighters 45.5-53.4; rules_v13.json + content_v13.json"
   },
   "MMAPORT1": {
    "id": "MMAPORT1",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c6 of S606, wt/mmaport1 branch mmaport1)",
    "started": "2026-12-07T04:30",
    "eta": "3-5 h",
    "title": "The MMA Duel v1.2 rules in GDScript (scripts/rules/mmaduel), matching the JS engine on 256 recorded fights",
-   "brief": "ops/research/TASK_MMAPORT1.md"
+   "brief": "ops/research/TASK_MMAPORT1.md",
+   "note": "S606: merged ab1299954 - 256 bouts, 53375 lines, 0 failures; rules test 29/29; fight4 match 0 failures"
   },
   "MMACORE3": {
    "id": "MMACORE3",
@@ -156,6 +158,16 @@
    "eta": "1-3 h",
    "title": "MMA Duel v1.2 content repair: its 11 machine gates, the 18 holes table, the same bouts, plus NARROW / DRAW2+HP67 / SUBFIX arms",
    "brief": "ops/research/TASK_MMACORE3.md"
+  },
+  "MMAPORT2": {
+   "id": "MMAPORT2",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c7 of S606, wt/mmaport2 branch mmaport2)",
+   "started": "2026-12-07T06:52",
+   "eta": "3-5 h",
+   "title": "The MMA Duel bots in GDScript + the tuned ruleset (rules_v13) loaded as game data, bot for bot with the JS",
+   "brief": "ops/research/TASK_MMAPORT2.md"
   }
  },
  "codex_budget": {

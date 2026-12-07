@@ -3,15 +3,15 @@
 import { opp, pmod, zkey, logEv, here, posOf, drawOne, goTo, addCage, limping, RANK } from './state.mjs';
 import { randInt } from '../rng.mjs';
 import { cardOf, placeOK, staCost, attackScore, defenseScore, hitChance, critChance, ctrlAtt, ctrlDef, ctrlChance,
-  reactionLegal, reactionFits, reactionScore, contestOdds, destOf, blockFull, isBlock, familyOf, legalNow } from './odds.mjs';
+  reactionLegal, reactionFits, reactionScore, contestOdds, destOf, blockFull, isBlock, familyOf, legalNow, rxOdds, misfitPunished } from './odds.mjs';
 
 export function roll(st, chance, kind) {
   if (st.force) return st.force === 'success' && kind !== 'crit';
   return randInt(st, 100) + 1 <= chance;
 }
-export function rollContest(st, margin) {
+export function rollContest(st, margin, rc = null) {
   if (st.force) return 'FAIL';
-  const o = contestOdds(margin), r = randInt(st, 100) + 1;
+  const o = rc ? rxOdds(st, rc, margin) : contestOdds(margin), r = randInt(st, 100) + 1;
   return r <= o.full ? 'FULL' : r <= o.full + o.partial ? 'PARTIAL' : 'FAIL';
 }
 export function stop(st, winner, method) {
@@ -46,11 +46,14 @@ function changeRange(st, dir) {
 // The reaction contest (5): FULL / PARTIAL / FAIL from the published odds; a reaction that does not answer the family FAILS.
 function contestRx(st, d, rc, c, zone, att, sure) {
   const fit = reactionFits(st, rc, c, zone);
-  const res = fit == null ? 'FAIL' : sure ? 'FULL' : rollContest(st, reactionScore(st, d, rc, c, zone) - att);
+  const res = fit == null ? 'FAIL' : sure ? 'FULL' : rollContest(st, reactionScore(st, d, rc, c, zone) - att, st.rules.coverCap ? rc : null);
   logEv(st, 'CONTEST', { p: d, card: rc.id, vs: c.id, res, fit: fit != null, fam: familyOf(c, zone) });
   return res;
 }
 
+// MMACORE4 lever SPECCOUNTER (rule specCounter, default 0): a FULL by a fitting specialist card hits back N to the head,
+// Read or not (a Read still makes it sure and pays readStakes instead).
+const specCounters = (st, rc, c, zone, res) => !!st.rules.specCounter && res === 'FULL' && !rc.basic && reactionFits(st, rc, c, zone) != null;
 // Arm stakesSpecOnly: the Read payoff (a sure FULL + the counter) only for a specialist card, never Basic Cover.
 const staked = (st, rc, sure) => !!sure && !!rc && !(st.rules.stakesSpecOnly && rc.basic);
 function strike(st, a, c, zone, rc, sure0) {
@@ -60,6 +63,7 @@ function strike(st, a, c, zone, rc, sure0) {
   if (rc) {
     res = contestRx(st, d, rc, c, zone, A, sure);
     if (sure && res === 'FULL') applyDamage(st, d, a, 'HEAD', st.rules.readStakes);
+    else if (specCounters(st, rc, c, zone, res)) applyDamage(st, d, a, 'HEAD', st.rules.specCounter);
     if (st.over) return { res };
     if (isBlock(rc)) mit = res === 'FULL' ? blockFull(st, d, rc) : res === 'PARTIAL' ? rc.reaction.partial : 0;
     else if (res === 'FULL') { if (rc.reaction.kind === 'PARRY') f.offBal = true; f.lastFamily = c.family; return { res }; }
@@ -71,6 +75,7 @@ function strike(st, a, c, zone, rc, sure0) {
   let crit;
   if (f.sureCrit) { crit = true; f.sureCrit = 0; } else crit = roll(st, critChance(st, a, c), 'crit');
   let dmg = c.dmg + pmod(f.s.power) + (crit ? 2 : 0) + (c.combo_bonus && f.combo >= 1 ? c.combo_bonus : 0);
+  if (misfitPunished(st, rc, c, zone)) { dmg += st.rules.misfitPunish; logEv(st, 'MISFIT_PUNISH', { p: a, card: c.id, by: rc.id }); }
   if (f.arm.pwDmg && c.family === 'PUNCH') { dmg += 1; f.arm.pwDmg = false; }
   dmg = Math.max(0, dmg - mit);
   if (crit) logEv(st, 'CRIT', { p: a, card: c.id });
@@ -112,6 +117,7 @@ function control(st, a, c, rc, sure0) {
   if (rc) {
     res = contestRx(st, d, rc, c, null, att, sure);
     if (sure && res === 'FULL') applyDamage(st, d, a, 'HEAD', st.rules.readStakes);
+    else if (specCounters(st, rc, c, null, res)) applyDamage(st, d, a, 'HEAD', st.rules.specCounter);
     if (st.over) return { res };
     if (res === 'FULL') {
       if (c.kind === 'SUB' && st.sub && st.sub.att === a) { st.sub.progress -= 1; if (st.sub.progress <= 0) st.sub = null; }
@@ -122,6 +128,7 @@ function control(st, a, c, rc, sure0) {
       return { res };
     }
     if (res === 'PARTIAL') { att -= 2; if (rc.reaction.fatigue) f.fat = Math.min(st.rules.fatMax, f.fat + rc.reaction.fatigue); }
+    if (misfitPunished(st, rc, c, null)) { att += st.rules.misfitPunish; logEv(st, 'MISFIT_PUNISH', { p: a, card: c.id, by: rc.id }); }
   }
   const ch = ctrlChance(st, a, c, att, def);
   if (st.log) logEv(st, 'ODDS', { p: a, card: c.id, chance: ch });
@@ -248,6 +255,7 @@ export function resolveSlot(st, ctl, k) {
         const pick = ctl[d].react(st, d, k, opts);
         if (pick != null && opts.includes(pick)) {
           rc = cardOf(st, pick); o.token--; o.offBal = false;
+          if (rc.basic && st.rules.coverPerRound) o.roundArm.cover = (o.roundArm.cover || 0) + 1;
           if (!rc.basic) { o.hand.splice(o.hand.indexOf(pick), 1); o.discard.push(pick); }
           logEv(st, 'REACT', { p: d, card: rc.id, vs: c.id, k, read: readHere });
         }
@@ -281,6 +289,8 @@ export function resolveSlot(st, ctl, k) {
 export function reactOptions(st, d) {
   const o = st.f[d];
   const opts = o.hand.filter((i) => cardOf(st, i).kind === 'REACTION' && reactionLegal(st, d, cardOf(st, i)));
-  for (const i of o.basics) if (cardOf(st, i).kind === 'REACTION' && reactionLegal(st, d, cardOf(st, i))) opts.push(i);
+  for (const i of o.basics) if (cardOf(st, i).kind === 'REACTION' && reactionLegal(st, d, cardOf(st, i)) && coverLeft(st, d)) opts.push(i);
   return opts;
 }
+// MMACORE4 lever COVER1 (rule coverPerRound, default 0 = no limit): Basic Cover this many times a round.
+export const coverLeft = (st, d) => !st.rules.coverPerRound || (st.f[d].roundArm.cover || 0) < st.rules.coverPerRound;

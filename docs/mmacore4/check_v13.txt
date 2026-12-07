@@ -1,0 +1,18 @@
+PASS L0 every MMACORE4 flag defaults off in RULES_V12 (v12 and ALL3_SPEC unchanged)
+PASS L1 COVERCAP: Basic Cover is PARTIAL at best (odds and 200 rolls); a specialist can still be FULL  [FAIL,PARTIAL]
+PASS L2 COVER1: Basic Cover once a round - gone from the options after one use, back next round
+PASS L3 COVERWEAK: Basic Cover contests 2 lower; specialists unchanged
+PASS L4 SPECX: a specialist +2 against its own family only; Basic Cover unchanged  [off-family (broad) 0]
+PASS L5 MISFIT: a specialist that does not fit opens a window (+2 damage on a landed strike, +2 control); bots price it below 0  [landed 50, prevented -2.13]
+PASS L6 READS2: two Reads at the start, +2 a round, hold 3
+PASS L7 TELLBAND: the strip shows the target band of a hidden attack (off: never); the belief keeps only cards of that band  [1 v 4 candidates]
+PASS L8 STAKE3: a Read + a fitting specialist is a sure FULL that hits back 3
+PASS L9 MUSTSCORE: a points-level round goes to raw damage, then control, then momentum; 10-10 only when all are level  [[10,9]]
+PASS L10 MUSTSCORE_TB: a level bout goes to raw damage over the bout, then control; otherwise a draw  [DRAW:-1 DECISION:0tb DECISION:0 DRAW:-1]
+PASS L14 TELLHIDE: the strip shows attack or not and never the timing class; the belief then spans every timing (off: timing shown)  [FAST,STANDARD v FAST]
+PASS L15 SPECCOUNTER: a FULL by a fitting specialist hits back to the head with no Read; Basic Cover never; a Read pays readStakes instead  [39 specialist FULLs, 13 cover FULLs]
+PASS L16 the final ruleset as data: rules_v13.json flags = the FINAL arm, content_v13.json = the listed patches over content_v12, the eleven machine gates pass on it  [rule diffs none; decks changed 4; machine gates 11/11]
+PASS L11 the final ruleset loads from rules_v13.json: every v12 rule key present, its content file and decks validate, names stable
+PASS L12 the always-Read-first plans stay below thinking on the final ruleset (best Read plan <= 60, below LOOKAHEAD on each deck it plays)  [13 Read plans; best 45.3 (TD/FIRST/rec4/READ fighter_chain_wrestler); best minus LOOKAHEAD -7.6]
+PASS L13 v12 default behaviour unchanged: the v12 trial log matches docs/mmacore3/trial_v12.txt line for line  [1955 lines]
+MMACORE4 CHECK: 17/17

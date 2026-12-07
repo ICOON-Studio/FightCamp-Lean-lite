@@ -9,6 +9,8 @@ export function publicStrip(st) {
   P.cards.forEach((s, j) => {
     for (let x = s.start; x < s.start + s.width && x < 4; x++) {
       out[x] = { tell: s.tell, timing: s.timing, resolved: s.resolved, card: s.revealed ? st.inst[s.iid] : null, zone: s.revealed ? s.zone : null, head: x === s.start && s.revealed ? true : null };
+      if (st.rules.tellBand && s.tell === 'ATTACK') out[x].band = s.zone || 'GRAPPLE'; // MMACORE4 TELLBAND: the target band is public
+      if (st.rules.tellHide) out[x].timing = null; // MMACORE4 TELLHIDE: the ? shows attack or not, never the timing class
     }
   });
   return out;
