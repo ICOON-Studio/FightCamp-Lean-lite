@@ -5,6 +5,7 @@ import { pmod } from '../engine/v12/state.mjs';
 import { opp } from '../engine/v12/state.mjs';
 import { planOptions, forTarget, targetOpts, bestFor, cardNumbers, whyNot, planAP, planSlots, readOptions, answerOptions, contestView, blindView, answerEffect, targetOf, projections, coverGone } from './options.mjs';
 import { cardFace } from './board.mjs';
+import { soundOn } from './sound.mjs';   // MMAART1: the SOUND button
 import { TARGET, ZONE, FAM, POS, POS_TIP, RES, does, answers } from './words.mjs';
 
 const pct = (v) => Math.round(v) + '%';
@@ -147,7 +148,7 @@ export function hisOdds(st, a, c, zone) {
 }
 // ---- the right panel
 export function rightPanel(U, s, q) {
-  const speed = '<span class="btn ghost small hintb' + (U.hints ? ' on' : '') + '" data-act="hint" data-tip="res:HINT">HINT ' + (U.hints ? 'ON' : 'OFF') + '</span><span class="btn ghost small" data-act="speed" data-tip="res:SPEED">SPEED ' + U.speed + 'x</span>';
+  const speed = '<span class="btn ghost small hintb' + (U.hints ? ' on' : '') + '" data-act="hint" data-tip="res:HINT">HINT ' + (U.hints ? 'ON' : 'OFF') + '</span><span class="btn ghost small" data-act="speed" data-tip="res:SPEED">SPEED ' + U.speed + 'x</span><span class="btn ghost small' + (soundOn() ? ' on' : '') + '" data-act="sound" data-tip="res:SOUND">SOUND ' + (soundOn() ? 'ON' : 'OFF') + '</span>';
   if (q && q.t === 'commit') {
     const st = q.st, pi = q.pi, ap = planAP(st, U.draft), sl = planSlots(st, U.draft), P = projections(st, pi, U.draft)[0];
     return '<div class="gobox"><span class="btn go" data-act="go" data-tip="res:GO">' + (U.draft.length ? 'GO' : 'PASS') + '</span>'
@@ -173,6 +174,7 @@ export function tipFor(U, key) {
     const X = { ...RES, TURNS: { name: 'TURNS', does: 'Each round both men get 4 turns, one after the other (blue yours, red his).', get: '' },
       JUDGES: { name: 'THE JUDGES', does: 'Three judges score each round: damage, knockdowns, takedowns, positions, submission attempts. A level round goes to raw damage, then control, then momentum.', get: '' },
       SPEED: { name: 'SPEED', does: 'How fast the cards play out. Space skips ahead.', get: '' },
+      SOUND: { name: 'SOUND', does: 'The bell, the punches, the blocks, the misses and the crowd. Click to turn it on or off; the page remembers.', get: '' },
       HINT: { name: 'HINT', does: 'Off: you pick every card yourself; nothing is chosen for you. On: clicking him puts in the card the computer would play, and a HINT tag marks the best card and the best answer. The numbers on the cards are the same either way.', get: '' },
       HAND: { name: 'YOUR CARDS', does: 'Every card you hold, and the basics you always have. Click to see them all - a card you cannot play now says why.', get: 'You draw ' + U.C.rules.drawPerAct + ' at the start of each turn; keep ' + U.C.rules.handLimit + ' at most.' } }[a];
     if (!X) return null;

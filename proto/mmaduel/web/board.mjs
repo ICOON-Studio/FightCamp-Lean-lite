@@ -1,6 +1,8 @@
 // MMAWEB1 board: the classic two rows - his slots on top, yours below. Render only: play.mjs builds the cells.
 // Cell: { span, kind: 'empty'|'q'|'card'|'answer', num, id, card, tell, line, stamp: {txt, cls}, read, cur, act, hint, sel }
 import { ART } from './words.mjs';
+import { artUrl, answerKind } from './clips.mjs';   // MMAART1: the paintings of img/cards_b
+import { holo } from './holo.mjs';   // MMAART1: our holo, small, the zone the card hits
 
 const ICON = {
   MOVE: '<path d="M8 32h36M34 20l12 12-12 12" />', DISENGAGE: '<path d="M32 50V14M20 26l12-12 12 12" />', STANDUP: '<path d="M32 50V14M20 26l12-12 12 12" />',
@@ -21,9 +23,17 @@ function gems(card, opts) {
   if (card.mom) g.push('<i class="gmom" data-tip="res:MOM">' + card.mom + '</i>');
   return '<div class="gems">' + g.join('') + '</div>';
 }
+// MMAART1: the holo in the card's corner - the zone a strike hits lit red, the zone an answer covers lit blue (the old card face's rule)
+const ZP = { HEAD: 'head', BODY: 'body', LEGS: 'legs' }, AP = { blockhigh: 'head', blocklow: 'body', check: 'legs' };
+function cardHolo(card) {
+  if (card.kind === 'STRIKE' && card.zones && card.zones.length) return holo({ h: 46, lit: Object.fromEntries(card.zones.map((z) => [ZP[z], 'red']).filter((x) => x[0])), cls: 'chol' });
+  const a = card.kind === 'REACTION' ? AP[answerKind(card.id, 'HEAD')] : null;
+  return a ? holo({ h: 46, lit: { [a]: 'blue' }, cover: true, cls: 'chol' }) : '';
+}
 export function cardFace(card, opts = {}) {
-  const art = ART[card.id];
-  const pic = art ? '<div class="art" style="background-image:url(img/cards/' + art + '.webp)">' + gems(card, opts) + '</div>'
+  const art = artUrl(card.id), old = ART[card.id];
+  const pic = art ? '<div class="art" style="background-image:url(' + art + ')' + (old ? ',url(img/cards/' + old + '.webp)' : '') + '">' + gems(card, opts) + cardHolo(card) + '</div>'
+    : old ? '<div class="art" style="background-image:url(img/cards/' + old + '.webp)">' + gems(card, opts) + cardHolo(card) + '</div>'
     : '<div class="art ic ' + card.kind.toLowerCase() + '"><svg viewBox="0 0 64 64">' + (ICON[card.kind] || ICON.SETUP) + '</svg>' + gems(card, opts) + '</div>';
   return pic + '<div class="cname' + (nm(card).length > 13 ? ' long' : '') + '">' + nm(card).toUpperCase() + '</div>' + (opts.line ? '<div class="cnums">' + opts.line + '</div>' : '');
 }

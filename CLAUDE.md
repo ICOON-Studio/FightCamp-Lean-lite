@@ -145,6 +145,11 @@ Open the session in `E:\FightCamp\Lean`. `git pull && python ops/Tools/agent_com
 ANIMATION PROGRESSES EVERY SESSION (operator S401: "keep the animation work progressing on every session"): name the animation item and its seat in the first message; if none is running, launch the next one first.
 Questions for the operator go on the board (`python ops/Tools/agent_comms.py ask "<text>" --options "a|b"`).
 
+THE ONLINE TEST GETS WHAT IS APPROVED (owner S607: "i want everything approved automaticaly available to the online test"):
+after every merge / commit of page work Claude has checked (each collect of a page worker, each own page change, and at wrap-up),
+run `python ops/Tools/publish_test_page.py` - it copies main's committed proto/mmaduel (+ the shared art listed in
+proto/mmaduel/web/online_assets.json) to the private test site and pushes (a Render deploy). Never publish a worker's unchecked work.
+
 ## Wrap-up (every session, before the handover)
 1. The tests the session's changes touch are green (never the full suite: it runs at 05:00), `sh tools/export.sh`, WHAT_TO_TRY.txt current.
 2. Ops board: in `ops/AgentComms/roadmap.json` update `now`, `next`, `plan` (working_now / next / done_recently /

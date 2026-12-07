@@ -1,0 +1,28 @@
+{
+ "note": "MMAART1 (S607): the old fight page's art and modules this page loads from the site root (paths under proto/twohands). Published by ops/Tools/publish_test_page.py (its *_mask.png files are skipped: the page never loads them).",
+ "shared": [
+  "img/anim",
+  "img/layers",
+  "img/cards_b",
+  "img/holo",
+  "img/ring_bg_c.webp",
+  "snd/bell_round_start_1.ogg",
+  "snd/bell_round_end_1.ogg",
+  "snd/punch_jab_head_1.ogg",
+  "snd/punch_power_head_2.ogg",
+  "snd/punch_power_head_3.ogg",
+  "snd/punch_body_1.ogg",
+  "snd/punch_big_1.ogg",
+  "snd/punch_block_1.ogg",
+  "snd/punch_block_2.ogg",
+  "snd/punch_miss_whoosh_1.ogg",
+  "snd/punch_miss_whoosh_2.ogg",
+  "snd/knockdown_fall_4.ogg",
+  "snd/crowd_club_oooh_1.ogg",
+  "snd/crowd_club_cheer_1.ogg",
+  "fight4_layers.js",
+  "f4_shadows.js",
+  "f4_feet_data.js",
+  "f4_holo.js"
+ ]
+}

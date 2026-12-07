@@ -1,10 +1,15 @@
 # TASK MMAART2 - a lot more fight graphics: the moments of a bout as a show (test page first, then the game) (S607)
 
-Kind: page art + effects (web, ES modules) + new 2D assets (Ludo) + films. Model: Opus 5.5, high.
+Kind: page art + effects (web, ES modules) + our own new 2D assets + films. Model: Opus 5.5, high.
 Discipline: game VFX / UI motion design, 2D asset direction. Seat: console worker (PC). Starts only after MMAART1 has landed
 (one worker films / edits the fight screen at a time - memory feedback_one_filmer_per_screen_s596).
 Read first: `ops/research/WORKER_S566.md`, `docs/MMAART1_RESULT.md` (what the page has after the art pass), `docs/MMAWEB1_RESULT.md`,
-the `ludo` skill (asset generation; credits paid until ~11 Dec - use them), the `frontend-design` skill for the motion pass.
+the `frontend-design` skill for the motion pass.
+
+OWNER RULE (S607): "do not use ludo for art, i want you to make your own". No Ludo, no image generator, no bought or ripped art.
+Every new graphic is MADE BY US: drawn in code (SVG / canvas / CSS: shapes, gradients, particles, procedural textures), or
+rendered from our own MetaHuman fighters and scenes (the existing render tools in tools/ and proto/twohands/tools/, on the
+hidden desktop, one windowed render at a time), or built from our existing paintings and renders (crops, masks, recolours).
 
 ## Why (the owner, S607, verbatim)
 "the fight will need allot more grpahics , can you add more also on the html". Also: "the web page is just for me and friends to
@@ -21,15 +26,15 @@ the same way (MMAPORT3's successor ports it), and UFC 6's broadcast presentation
 4. CARDS IN PLAY: a card flies from the hand to its strip place; a ? turns over with a 3D flip when Read or when it resolves; the
    card that resolves lunges forward and its painting enlarges for a beat; stamps (LANDED / BLOCKED / SLIPPED / MISSED) as
    ink-stamp graphics, not text boxes.
-5. STATUS ICONS: painted icons (Ludo) for rattled, winded, limping, gassed, cage, focus, opening, combo, off balance, chopped,
+5. STATUS ICONS: our own vector icons (SVG, one consistent stroke / fill style) for rattled, winded, limping, gassed, cage, focus, opening, combo, off balance, chopped,
    ribs, sure crit, guard - with an entrance pop when a status starts and a fade when it ends; the same icons in the tooltips.
-6. THE ARENA: crowd plates behind the cage (Ludo) with slow movement and camera flashes on big moments; lighting rig and the
+6. THE ARENA: crowd behind the cage drawn by us (silhouette rows in canvas / SVG, or a render of our scene) with slow movement and camera flashes on big moments; lighting rig and the
    cage-side banner; nothing behind the men that fights them for attention (check a still at each range).
 7. THE FINISH: KO / TKO / submission / decision each get their end sequence - slow push, desaturate the loser, the method title
    slammed in, the winner's painting, the fight's numbers counting up; then the end screen.
 8. version.mjs: one line in plain words.
-Ludo assets: our own style (match the paintings and the holo; no glow); save under proto/mmaduel/web/img/fx/, img/status/,
-img/arena/ with a sources.md naming each file's prompt and model. Keep files light (webp, under 300 KB each).
+Our own assets in one style (match the paintings and the holo; no glow); save under proto/mmaduel/web/img/fx/, img/status/,
+img/arena/ with a sources.md naming how each file was made (the code or the render command). Keep files light (webp, under 300 KB each).
 
 ## Films and stills (VISUAL gate)
 Headless 1920x1080 films of: the opening, a round change, a jab / a power shot / a crit / a knockdown, a ? Read flip, a status
@@ -54,7 +59,7 @@ No change under proto/mmaduel/engine/, proto/twohands/, ops/, scripts/. No new r
 - VISUAL: docs/mmaart2/ films, opened by the worker, then Claude; his play closes it
 
 ## Result
-`docs/MMAART2_RESULT.md`: each graphic, its files, its trigger event, the Ludo assets with sources, what the Godot screen needs to
+`docs/MMAART2_RESULT.md`: each graphic, its files, its trigger event, how each asset was made, what the Godot screen needs to
 copy it. RESULT lines: `RESULT: check_web.mjs -> <exact line>` (v14, v15), `RESULT: assets -> <n> new files, <KB> total`.
 Commit by explicit paths, push, last line `MMAART2 DONE`.
 
@@ -67,4 +72,4 @@ Make every moment of a bout read like a broadcast: an opening, round cards, hits
 watching - all from the events the engine already logs.
 
 ## Prefab check
-Ludo for the painted assets (paid until 11 Dec); our own fx code; no bought VFX pack needed for 2D.
+None bought or generated (owner S607): our own code and our own renders only.

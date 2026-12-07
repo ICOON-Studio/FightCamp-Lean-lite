@@ -3,6 +3,9 @@
 import { loadBrowser, currentRules, RULESETS } from './loader.mjs';
 import { Duel, FIGHTERS, snap } from './duel.mjs';
 import { Stage } from './stage.mjs';
+import { sceneFor } from './stage_art.mjs';   // MMAART1: the log -> the rendered clip
+import { holoReady } from './holo.mjs';   // MMAART1: our holo (the panels, the cards)
+import { initSound, play as sfx, hitSound, setSound, soundOn, warmSounds } from './sound.mjs';   // MMAART1: the old page's sounds
 import { renderHud } from './hud.mjs';
 import { renderBoard } from './board.mjs';
 import { initTips, hideTip } from './tip.mjs';
@@ -12,6 +15,7 @@ import { cells, leftPanel, rightPanel, tipFor, numLine } from './turnui.mjs';
 import { pickHTML, endHTML } from './screens.mjs';
 import { initHudEdit } from './hudedit.mjs';
 import { initHelp } from './help.mjs';
+import { initMenu } from './menu.mjs';   // S607: intro, main menu, settings, pause (owner: 'build a proper intro/landing/menu')
 import { logHTML } from './flog.mjs';
 import { planOptions, forTarget, targetOpts, repair, cardNumbers, planAP, planSlots, whyNot, targetOf } from './options.mjs';
 import { POS, fizzleWhy, does } from './words.mjs';
@@ -43,13 +47,16 @@ async function boot() {
   fit(); addEventListener('resize', fit);
   const { C, version } = await loadBrowser('../engine/');
   C.rulesVersion = version; C.rulesKey = currentRules(); U.C = C;
+  await holoReady;
   if (C.rules.sigStyle || C.rules.guardPool) $('#frame').classList.add('v15');   // V15MIX1: the meter / Guard row under each panel
   stage = new Stage($('#stage'), (t) => onTarget(t));
   await initGauntlet({ U, start, showPick });
   initTips($('#frame'), (k) => (k.startsWith('g') ? gauntletTip(k) : k === 'res:CHANGES' ? { title: 'WHAT CHANGED', rows: CHANGES.map((c) => ['v' + c[0], '']), foot: CHANGES[0][1] } : k === 'res:RULESET' ? { title: 'RULES', rows: [], foot: 'Which rules the fight uses. LIVE is the game as it plays now; TEST is the next rules being tried. Your pick stays in the address, so a link plays the same rules.' } : k.startsWith('rv:') ? { title: k.slice(3).replace('v1', 'RULES 1.'), rows: [], foot: (RULESETS.find((r) => r.v === k.slice(3)) || {}).line || '' } : k === 'res:SEED' ? { title: 'BOUT No.', rows: [], foot: 'The number deals the cards and the computer\'s dice. The same number and the same choices play the same bout.' } : tipFor(U, k)));
   initFx($('#frame'), { freeze: U.freeze });
   initHudEdit($('#frame'));
-  initHelp($('#frame'));   // S607: HOW TO PLAY (opens itself on a first visit)   // S607: EDIT HUD (button or E) - drag, resize, scale, hide; saved to hud_layout.json
+  initHelp($('#frame'));   // S607: HOW TO PLAY
+  initMenu($('#frame'), { U, showPick, start, gauntletOpen, rerender: () => U.q && rerender() });   // S607: the front end
+  initSound($('#frame'));
   $('#frame').addEventListener('click', onClick);
   addEventListener('keydown', onKey);
   $('#ver').textContent = 'v' + VERSION;
@@ -60,7 +67,8 @@ async function boot() {
   if (QS.has('gauntlet')) { const g = SHORT[QS.get('gauntlet')] || FIGHTERS.find((f) => f === 'fighter_' + QS.get('gauntlet')); if (QS.get('go') === '1') startRun(g || FIGHTERS[0], seedNum(QS.get('seed') || '1')); else gauntletOpen(g, QS.has('seed') ? seedNum(QS.get('seed')) : null); return; }
   if (QS.get('go') === '1' || QS.has('auto')) start(U.pick.you, U.pick.him, U.pick.seed); else showPick();
 }
-function showPick() { $('#end').classList.add('hidden'); $('#pick').classList.remove('hidden'); $('#pick').innerHTML = pickHTML(U.C, U.pick); }
+function warmArt(you, him) { warmSounds(); return stage.art.ready.then(() => stage.art.warmBout([...(U.C.decks[you] || []), ...U.C.basics], [...(U.C.decks[him] || []), ...U.C.basics])); }   // MMAART1: the frames a bout needs
+function showPick() { warmArt(U.pick.you, U.pick.him); $('#end').classList.add('hidden'); $('#pick').classList.remove('hidden'); $('#pick').innerHTML = pickHTML(U.C, U.pick); }
 function showEnd() { if (U.gauntlet) return gauntletOver(U.duel.st); $('#end').classList.remove('hidden'); $('#end').innerHTML = endHTML(U, U.duel.st); }
 
 // opts (DECKPICK1, the gauntlet): { duel, names, gauntlet } - a prepared Duel (run deck, his boosters) and the names shown
@@ -73,6 +81,7 @@ export async function start(you, him, seed, opts = {}) {
   if (!U.gauntlet) history.replaceState(null, '', '?you=' + shortOf(you) + '&him=' + shortOf(him) + '&seed=' + encodeURIComponent(seed) + '&go=1' + (QS.has('auto') ? '&auto=1' : '') + (U.freeze ? '&freeze=1' : '') + (QS.get('rules') ? '&rules=' + encodeURIComponent(QS.get('rules')) : ''));
   U.shown = 0; U.decor = fresh(); U.draft = []; U.focus = -1; U.pending = null; U.msg = null; U.handOpen = false;
   $('#pick').classList.add('hidden'); $('#end').classList.add('hidden'); clearRibbons();
+  U.bell = true; warmArt(you, him);
   await advance(() => U.duel.run());
 }
 async function advance(fn) {
@@ -89,9 +98,13 @@ async function play() {
     const ev = log[U.shown], s = snaps[U.shown];
     apply(ev, s, false);
     render(s, null);
+    // MMAART1: a card that resolves plays its clip; the page goes on at the clip's contact (the stamps and numbers land with the hit)
+    const job = U.speed < 8 && !U.skip ? sceneFor(stage.art.ANIM, log, snaps, U.shown, U.human) : null;
+    if (job) { stage.art.speed = U.speed; const h = stage.art.run(job); await Promise.race([h.contact, wait(2200)]); }
     const d = (DELAY[ev.t] || 0) / U.speed;
     if (d && !U.skip) await wait(d);
   }
+  if (!U.skip && U.speed < 8) await Promise.race([stage.art.chain, wait(3000)]);   // the men back in their guard before the question
   U.skip = false;
 }
 export function botAnswer(bot, q) {
@@ -134,7 +147,7 @@ function apply(ev, s, quiet) {
   let D = U.decor;
   const H = U.human, P = s.plan, at = (k) => (P && P.cards[k] ? P.cards[k].start : -1);
   switch (ev.t) {
-    case 'START': U.decor = D = fresh(); D.pi = ev.p; break;
+    case 'START': U.decor = D = fresh(); D.pi = ev.p; if (!quiet && U.bell) sfx('bellStart', 0.8); U.bell = false; break;
     case 'COMMIT': D.pi = ev.p; if (ev.p === H) D.lines = U.goLines || {}; break;
     case 'SLOT': finishSlot(s); D.cur = at(ev.k); D.curK = ev.k; break;
     case 'READ': if (!quiet && ev.p !== H) ribbon('HE READ YOUR ' + U.C.cards[ev.card].name.toUpperCase(), 'flat', 1, 'a sure stop if his answer fits', 1300); break;
@@ -143,6 +156,7 @@ function apply(ev, s, quiet) {
       const a = D.answers[D.cur];
       if (!a) break;
       a.res = ev.res;
+      if (!quiet && ev.res === 'FULL') { D.snd = true; sfx(/slip|step_out|frame/.test(ev.card) ? 'miss' : 'block', 0.8); }
       const who = a.by === H ? 'YOU ' : 'HE ';
       a.stamp = ev.res === 'FULL' ? { txt: who + 'STOPPED IT', cls: 'good' } : ev.res === 'PARTIAL' ? { txt: who + 'TOOK SOME OFF', cls: 'mid' } : { txt: ev.fit ? who + 'WAS BEATEN' : who + 'GUESSED WRONG', cls: 'bad' };
       if (ev.res === 'FULL') D.stamps[D.cur] = { txt: 'STOPPED · ' + whoName(a), cls: 'stop' };
@@ -155,16 +169,18 @@ function apply(ev, s, quiet) {
         const a = D.answers[D.cur], cut = a && (a.res === 'FULL' || a.res === 'PARTIAL');
         const gs = D.gs && D.gs.zone !== 'CONTROL' ? ' · GUARD -' + D.gs.d : ''; D.gs = null; // V15MIX1 (the pips by the panel show what is left)
         D.stamps[D.cur] = ev.d > 0 ? { txt: (D.crit ? 'CRIT ' : 'HIT ') + ev.d + (cut ? ' · ' + whoName(a) + ' TOOK SOME' : '') + gs, cls: D.crit ? 'crit' : 'hit' } : { txt: gs ? 'GUARD TOOK IT' : 'BLOCKED · ' + whoName(a), cls: 'stop' };
-        if (!quiet && ev.d > 0) { stage.hit(1 - ev.p, ev.z, D.crit); floatNum(hpEl(1 - ev.p, ev.z), '-' + ev.d, 'dmg'); }
+        if (!quiet && ev.d > 0) { stage.hit(1 - ev.p, ev.z, D.crit); floatNum(hpEl(1 - ev.p, ev.z), '-' + ev.d, 'dmg'); hitSound(ev.z, ev.d, D.crit); }
+        else if (!quiet && !D.snd) sfx('block', 0.8);
+        D.snd = false;
         D.crit = false;
       } else if (P) {
         const a = D.answers[D.cur];
         if (a) a.stamp = { txt: (ev.p === H ? 'YOU HIT BACK ' : 'HE HIT BACK ') + ev.d, cls: 'good' };
-        if (!quiet) { stage.hit(1 - ev.p, ev.z, false); floatNum(hpEl(1 - ev.p, ev.z), '-' + ev.d, 'dmg'); }
+        if (!quiet) { stage.hit(1 - ev.p, ev.z, false); floatNum(hpEl(1 - ev.p, ev.z), '-' + ev.d, 'dmg'); hitSound(ev.z, ev.d, false); }
       }
       break;
     }
-    case 'MISS': D.stamps[D.cur] = { txt: (ev.p === H ? 'YOU MISSED' : 'HE MISSED') + ' · ' + ev.hit + '%', cls: 'miss' }; break;
+    case 'MISS': if (!quiet && !D.snd) sfx('miss', 0.7); D.snd = false; D.stamps[D.cur] = { txt: (ev.p === H ? 'YOU MISSED' : 'HE MISSED') + ' · ' + ev.hit + '%', cls: 'miss' }; break;
     case 'FAILED': D.stamps[D.cur] = { txt: (ev.p === H ? 'YOURS FAILED' : 'HIS FAILED') + ' · ' + ev.ch + '%', cls: 'miss' }; break;
     case 'FIZZLE': {
       finishSlot(s);
@@ -177,6 +193,7 @@ function apply(ev, s, quiet) {
       const name = { TAKEDOWN: 'TAKEDOWN', CLINCH: 'CLINCH', PULL_GUARD: 'GUARD PULLED', SUB: 'SUB ' + ev.sub + '/' + U.R.subMax, ESCAPE: 'ESCAPED', STANDUP: 'BACK UP', CAGE: 'ON THE CAGE', FOLLOW: 'FOLLOWED DOWN', GROUND: (POS[ev.pos] || ev.pos).toUpperCase() }[c.kind] || 'DONE';
       D.stamps[D.cur] = { txt: name, cls: 'ctl' };
       if (!quiet) {
+        if (c.kind === 'TAKEDOWN') sfx('fall', 0.6);
         if (c.kind === 'TAKEDOWN') ribbon(mine ? 'YOUR TAKEDOWN' : 'HIS TAKEDOWN', 'slam', side, (POS[ev.pos] || '').toLowerCase());
         else if (c.kind === 'SUB') ribbon(c.name.toUpperCase() + ' ' + ev.sub + '/' + U.R.subMax, 'lock', side, ev.sub >= U.R.subMax ? '' : 'at ' + U.R.subMax + ' he taps');
         else if (c.kind === 'GROUND' || c.kind === 'PULL_GUARD') ribbon((POS[ev.pos] || ev.pos).toUpperCase(), 'slam', side, mine ? 'you' : 'him');
@@ -194,11 +211,12 @@ function apply(ev, s, quiet) {
     case 'CLINCH_BREAK': D.stamps[D.cur] = { txt: 'BROKE FREE', cls: 'ctl' }; break;
     case 'PIVOT_OUT': D.stamps[D.cur] = { txt: 'OFF THE CAGE', cls: 'ctl' }; break;
     case 'RIDE_ADVANCE': if (!quiet) ribbon('RODE TO ' + (POS[ev.pos] || ev.pos).toUpperCase(), 'slam', ev.p === H ? 0 : 1); break;
-    case 'KNOCKDOWN': if (!quiet) ribbon('KNOCKDOWN', 'drop', ev.p === H ? 0 : 1, ev.p === H ? 'he is down' : 'you are down', 1800); break;
+    case 'KNOCKDOWN': if (!quiet) { sfx('fall', 0.9); sfx('oooh', 0.7); } if (!quiet) ribbon('KNOCKDOWN', 'drop', ev.p === H ? 0 : 1, ev.p === H ? 'he is down' : 'you are down', 1800); break;
     case 'REF_STANDUP': if (!quiet) ribbon('STAND THEM UP', 'bell', -1, 'the referee: no progress on top', 1500); break;
     case 'LIMPING': if (!quiet) ribbon(ev.p === H ? 'YOU ARE LIMPING' : 'HE IS LIMPING', 'flat', ev.p === H ? 1 : 0, 'steps back cost more', 1200); break;
-    case 'ROUND_END': if (!quiet) ribbon('END OF ROUND ' + ev.r, 'bell', -1, '', 1800); break;
+    case 'ROUND_END': U.bell = true; if (!quiet) sfx('bellEnd', 0.8); if (!quiet) ribbon('END OF ROUND ' + ev.r, 'bell', -1, '', 1800); break;
     case 'END': finishSlot(s); D.cur = -1; break;
+    case 'OVER': if (!quiet) { sfx('bellEnd', 0.8); sfx('cheer', 0.8); } break;
   }
 }
 
@@ -291,6 +309,7 @@ function onClick(e) {
   if (k === 'again') return start(U.ids[0], U.ids[1], String(Math.floor(Math.random() * 900000) + 100000));
   if (k === 'picker') { U.pick = { you: U.ids[0], him: U.ids[1], seed: U.seed }; return showPick(); }
   if (k === 'hint') { U.hints = !U.hints; try { localStorage.setItem('pc_hints', U.hints ? '1' : '0'); } catch (err) { /* private mode */ } if (q) rerender(); return; }
+  if (k === 'sound') { setSound(!soundOn()); if (soundOn()) sfx('block', 0.5); if (q) rerender(); return; }   // MMAART1
   if (k === 'speed') { U.speed = U.speed === 1 ? 2 : U.speed === 2 ? 4 : 1; setSpeed(U.speed); if (q) rerender(); return; }
   if (U.busy || !q) return;
   if (q.t === 'read' || q.t === 'react') {
@@ -348,7 +367,7 @@ function settle() {
   U.shown = log.length; U.R = U.duel.st.rules;
 }
 window.MMA = {
-  U, start, render,
+  U, start, render, art: () => stage && stage.art,   // MMAART1: the film tool plays named clips showPick,
   // answer with the ghost bot (the human seat's own LOOKAHEAD) until pred(q) holds, then show that question as the page would
   stepUntil(pred, max = 3000) {
     let q = U.duel.q, n = 0;

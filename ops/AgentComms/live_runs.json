@@ -362,25 +362,47 @@
   },
   "MMAART1": {
    "id": "MMAART1",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c2 of S607, main, page files only)",
    "started": "2026-12-07T23:55",
    "eta": "4-6 h",
    "title": "The Puncher's Chance page with our real assets: rendered men, card paintings, sounds, the old HUD look with our holo",
    "brief": "ops/research/TASK_MMAART1.md",
-   "note": "owner S607: 'will you add normal assets we have on this ?' + 'adjust previous hud but use the holo and make it look as good as possible'"
+   "note": "owner S607: 'will you add normal assets we have on this ?' + 'adjust previous hud but use the holo and make it look as good as possible' | collected S607 88f0722c0: page v0.607.3, check_web 4612/4612 + 5015/5015, films opened; 26 of 71 cards clip, 45 HOLD"
   },
   "ANIMLIB1": {
    "id": "ANIMLIB1",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c3 of S607, main, docs only)",
    "started": "2026-12-08T00:30",
    "eta": "2-4 h",
    "title": "The animation piece library for a UFC 6-quality fight: pieces, owned / missing, sources, first 30",
    "brief": "ops/research/TASK_ANIMLIB1.md",
-   "note": "owner S607: 'Yes, add the study'; 'focus on building a AAA ufc6-like quality fight'"
+   "note": "owner S607: 'Yes, add the study'; 'focus on building a AAA ufc6-like quality fight' | 140 pieces (3 owned, 84 partial, 53 missing); first 30 = 77% of calls; ~$12 + 6 Cartwheel credits + 17 work days; UFC 6 bar = a mocap studio $5k-20k"
+  },
+  "MMAART2": {
+   "id": "MMAART2",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c4 of S607, main, page files)",
+   "started": "2026-12-08T00:10",
+   "eta": "4-6 h",
+   "title": "A lot more fight graphics, made by us (no Ludo): tale of the tape, round cards, hits, cards that move, status icons, arena, finishes",
+   "brief": "ops/research/TASK_MMAART2.md",
+   "note": "owner S607: 'the fight will need allot more grpahics'; 'do not use ludo for art, i want you to make your own'"
+  },
+  "ANSWER2": {
+   "id": "ANSWER2",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c5 of S607, wt/answer2 branch answer2)",
+   "started": "2026-12-08T00:10",
+   "eta": "3-5 h",
+   "title": "Two answers on his turn: measured against today's rules",
+   "brief": "ops/research/TASK_ANSWER2.md",
+   "note": "owner S607: 'yes' to the trial"
   }
  },
  "codex_budget": {

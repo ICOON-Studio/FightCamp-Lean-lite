@@ -11121,6 +11121,25 @@
       "attach": [
         "research/Q_COMEBACK_S607.md"
       ],
+      "answer": "Yes, measure it",
+      "note": null,
+      "answered_at": "2026-12-07T20:47:17Z",
+      "seen_by_claude": false,
+      "comment_only": false
+    },
+    {
+      "id": "Q-S294-437",
+      "asked": "2026-12-07T21:34:12.534838+00:00",
+      "session": "S294",
+      "text": "Animation: start the first 30 pieces (about $12 + 6 Cartwheel credits)?",
+      "options": [
+        "Yes, start the 30",
+        "Wait",
+        "Price a mocap studio"
+      ],
+      "attach": [
+        "research/Q_ANIMLIB_S607.md"
+      ],
       "answer": null,
       "note": null,
       "answered_at": null,

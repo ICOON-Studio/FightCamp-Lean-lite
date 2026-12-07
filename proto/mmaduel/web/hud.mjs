@@ -3,6 +3,19 @@
 import { roundEdge } from '../engine/v13/judge13.mjs';
 import { PROFILES } from '../engine/v11/judges.mjs';
 import { STYLE } from './words.mjs';
+import { holo, hurtCol } from './holo.mjs';   // MMAART1: our holo badge in each fighter's panel
+
+// MMAART1: the holo badge - head / body / legs lit by damage (amber at the status mark, red near the end), a white flash on a
+// fresh hit (the part that lost the most since the last picture), nothing written on the figure; the numbers stay in the bars.
+const PREV = {};
+function badgeHTML(f, p, R) {
+  const legsMax = f.legsMax || R.legs, now = { head: f.head, body: f.body, legs: f.legs }, was = PREV[p] || now;
+  let flash = null, big = 0;
+  for (const k of ['head', 'body', 'legs']) { const d = (was[k] ?? now[k]) - now[k]; if (d > big) { big = d; flash = k; } }
+  PREV[p] = now;
+  const lit = { head: hurtCol(f.head, R.head, 6), body: hurtCol(f.body, R.body, 10), legs: hurtCol(f.legs, legsMax, Math.floor(legsMax / 2)) };
+  return '<div class="phol" data-tip="res:HEAD">' + holo({ h: 120, lit, flash, cls: 'pholo' }) + '</div>';
+}
 
 const pips = (n, max, cls, tip) => '<span class="pips ' + cls + '" data-tip="' + tip + '">' + Array.from({ length: max }, (_, i) => '<i class="' + (i < n ? 'on' : '') + '"></i>').join('') + '</span>';
 // S606 (owner: "add statuses and make their thresholds known and visible to the player"): each health bar carries a mark
@@ -47,7 +60,7 @@ export function panelHTML(s, p, ctx) {
   if (f.offBal) temp.push(['OFF BALANCE', 'OFFBAL', 'down']);
   if (f.chop) temp.push(['CHOPPED -' + f.chop, 'CHOPPED', 'down']);
   if (f.ribPen) temp.push(['RIBS HURT', 'RIBS', 'down']);
-  return '<div class="pinfo"><div class="pname">' + ctx.names[p].toUpperCase() + '</div>'
+  return badgeHTML(f, p, R) + '<div class="pinfo"><div class="pname">' + ctx.names[p].toUpperCase() + '</div>'
     + '<div class="chips">' + chips.map(([t, on, k]) => '<span class="' + (on ? 'on' : '') + '" data-tip="res:' + k + '">' + t + '</span>').join('') + '</div>'
     + '<div class="psub">' + (me ? 'YOU' : 'CPU') + ' · ' + STATS.map((k) => '<span data-tip="res:' + k.toUpperCase() + '">' + k.toUpperCase() + ' <b>' + (ctx.duel ? ctx.duel.st.f[p].s[k] : '') + '</b></span>').join('') + '</div>'
     + '<div class="bars">' + bar('HEAD', f.head, R.head, 'HEAD', 6) + bar('BODY', f.body, R.body, 'BODY', 10) + bar('LEGS', f.legs, R.legs, 'LEGS', legsMark)

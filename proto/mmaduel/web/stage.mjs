@@ -2,6 +2,8 @@
 // knockdown, the six ground positions with who is on top). Click zones: his head / body / legs, yourself, the floor.
 // Nothing is written on or near the men: the position words live in the stage corner badge (play.mjs).
 import { composeMat, matFigure, matZones, matScene } from './stage_mat.mjs';   // S607 C587: the ground from above
+import { StageArt, PX, RX, TY } from './stage_art.mjs';   // MMAART1: the rendered men (the stick men stay as the fallback)
+import { FIG, RANGE_D } from './clips.mjs';
 const NS = 'http://www.w3.org/2000/svg';
 const FLOOR = 440, CX = 960;
 export const COL = [{ main: '#3d7fe0', dark: '#24508f', shorts: '#13284d', glove: '#0d1424' }, { main: '#d9534a', dark: '#8f2f2a', shorts: '#4a1412', glove: '#1a0d0c' }];
@@ -77,6 +79,18 @@ function figure(parent, j, c, seat) {
   seg(g, j.n, j.ef, 17, c.main); seg(g, j.ef, j.hf, 14, c.main); glove(j.hf);
   return g;
 }
+// MMAART1: click zones on a rendered man, from where he stands in the guard picture (clips.mjs FIG: 480 px picture units, the
+// picture mirrored into the ring box): his head, his body, his legs (or the whole man for 'self').
+function artZones(parent, b, who, onPick) {
+  const X = (x) => RX - x * PX, Y = (y) => TY + y * PX, [x0, y0, x1, y1, hx] = b, h = y1 - y0;
+  const g = el('g', { class: 'zones art ' + who }, parent);
+  const add = (target, make) => { const z = el('g', { class: 'zone', 'data-target': target }, g); make(z); z.addEventListener('click', (e) => { e.stopPropagation(); onPick(target); }); };
+  const box = (z, ya, yb, pad = 0) => el('rect', { x: X(x1) + pad, y: Y(ya), width: (x1 - x0) * PX - 2 * pad, height: (yb - ya) * PX, rx: 10, class: 'zs' }, z);
+  const head = (z) => el('circle', { cx: X(hx), cy: Y(y0 + 0.1 * h), r: 0.1 * h * PX + 6, class: 'zs' }, z);
+  if (who === 'him') { add('legs', (z) => box(z, y0 + 0.52 * h, y1)); add('body', (z) => box(z, y0 + 0.2 * h, y0 + 0.52 * h, 8)); add('head', head); }
+  else add('self', (z) => { box(z, y0 + 0.2 * h, y1); head(z); });
+  return g;
+}
 // Click zones on one man: head, body, legs (or the whole man for 'self').
 function zones(parent, j, who, onPick) {
   const g = el('g', { class: 'zones ' + who }, parent);
@@ -93,8 +107,8 @@ function zones(parent, j, who, onPick) {
   } else add('self', (z) => { thick(z, j.n, j.p, 76); thick(z, j.p, j.kf, 46); thick(z, j.kf, j.ff, 40); thick(z, j.p, j.kb, 46); thick(z, j.kb, j.fb, 40); el('circle', { cx: j.h[0], cy: j.h[1], r: 38, class: 'zs' }, z); });
   return g;
 }
-function cage(svg) {
-  const d = el('defs', {}, svg);
+function cage(svg0) {
+  const d = el('defs', {}, svg0), svg = el('g', { class: 'cagebg' }, svg0);   // MMAART1: hidden when the ring picture is up
   const pat = el('pattern', { id: 'mesh', width: 22, height: 22, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, d);
   el('line', { x1: 0, y1: 0, x2: 0, y2: 22, stroke: '#9aa7b8', 'stroke-width': 1.2, opacity: 0.22 }, pat);
   el('line', { x1: 0, y1: 0, x2: 22, y2: 0, stroke: '#9aa7b8', 'stroke-width': 1.2, opacity: 0.22 }, pat);
@@ -128,21 +142,28 @@ export class Stage {
     this.matMen = el('g', { class: 'men', transform: zoom }, this.mat);
     this.matFx = el('g', { class: 'fxlayer', transform: zoom }, this.mat);
     this.onGround = false;
+    // MMAART1: the rendered men in the old page's ring box, under the click zones; redraw once the pictures are known
+    this.art = new StageArt(host, host.closest('#frame') || document.body);
+    this.art.ready.then((ok) => { if (ok && this.last) { this.key = ''; this.draw(this.last[0], this.last[1]); } });
   }
   arm(on) { this.armed = on; this.svg.classList.toggle('armed', on); this.mat.classList.toggle('armed', on); }
   draw(s, human = 0) {
+    this.last = [s, human]; this.art.setState(s, human);
     const ground = !!s.ground;
     if (ground !== this.onGround) { this.onGround = ground; this.host.classList.toggle('ground', ground); this.key = ''; }   // the camera move (CSS)
     if (ground) return this.drawMat(s, human);
-    const C = compose(s), key = JSON.stringify(C.joints);
+    const C = compose(s), artOn = this.art.on && !s.kd, key = JSON.stringify(C.joints) + artOn;
     if (key === this.key) return;
     this.key = key; this.joints = C.joints;
     this.men.innerHTML = '';
     const order = C.ground ? [s.ground.top === 0 ? 1 : 0, s.ground.top] : [0, 1];
     if (C.ground && s.ground.pos === 'BACK_CONTROL') order.reverse();
     for (const p of order) figure(this.men, C.joints[p], COL[p === human ? 0 : 1], p);
+    if (artOn) { const b = FIG[s.clinch ? 'clinch' : RANGE_D[s.range] || 2]; artZones(this.men, b.blue, 'you', (t) => this.armed && this.onPick(t)); artZones(this.men, b.red, 'him', (t) => this.armed && this.onPick(t)); }
+    else {
     zones(this.men, C.joints[human], 'you', (t) => this.armed && this.onPick(t));
     zones(this.men, C.joints[1 - human], 'him', (t) => this.armed && this.onPick(t));
+    }
     this.men.classList.remove('fade'); void this.men.getBBox(); this.men.classList.add('fade');
   }
   drawMat(s, human) {
@@ -160,6 +181,7 @@ export class Stage {
   // Short strike lines where a hit lands + a small shake of the man hit. No glow.
   hit(victim, zone, big = false) {
     if (!this.joints) return;
+    if (this.art.on && !this.onGround && !this.host.classList.contains('artfail')) return;   // MMAART1: the rendered clip shows the hit
     const j = this.joints[victim], at = zone === 'HEAD' ? j.h : zone === 'LEGS' ? j.kf : [(j.n[0] + j.p[0]) / 2, (j.n[1] + j.p[1]) / 2];
     const g = el('g', { class: 'strike' + (big ? ' big' : '') }, this.onGround ? this.matFx : this.fx);
     const n = big ? 7 : 5;

@@ -134,6 +134,27 @@ for (let i = 0; i < 16; i++) {
     ok(ev.hit === fs.hit, 'seed ' + i + ' act ' + fs.actNo + ' shown hit ' + fs.hit + ' v logged ' + ev.hit);
   }
 }
+
+// MMAART1 (S607): the clip table - every card id of content_v14 and content_v15 has an entry in clips.mjs (a clip, an answer,
+// an explicit HOLD or a ground card), and every run a card names exists in the old page's img/anim/frames.json.
+{
+  const { CLIPS, runsNamed, ALWAYS, CARD_ART } = await import('./clips.mjs');
+  const ANIM = JSON.parse(readFileSync(new URL('../../twohands/img/anim/frames.json', import.meta.url), 'utf8')).runs;
+  const ids = new Set();
+  for (const f of ['content_v14.json', 'content_v15.json']) for (const c of JSON.parse(readFileSync(new URL('../engine/' + f, import.meta.url), 'utf8')).cards) ids.add(c.id);
+  let clip = 0, hold = 0, ground = 0;
+  for (const id of ids) {
+    const e = CLIPS[id];
+    ok(!!e, 'clips: no entry for card ' + id);
+    if (!e) continue;
+    if (e.hold || e.ground) hold++; else clip++;
+    if (e.ground) ground++;
+    for (const r of runsNamed(id)) ok(!!ANIM[r], 'clips: ' + id + ' names run ' + r + ' that is not in img/anim/frames.json');
+    if (CARD_ART[id]) ok(readFileSync(new URL('../../twohands/img/cards_b/' + CARD_ART[id] + '.webp', import.meta.url)).length > 1000, 'clips: painting missing for ' + id);
+  }
+  for (const r of ALWAYS) ok(!!ANIM[r], 'clips: the page needs run ' + r);
+  console.log('MMAART CLIPS: ' + ids.size + ' cards, ' + clip + ' with a clip, ' + hold + ' HOLD (' + ground + ' of them ground cards, played on the mat from above)');
+}
 console.log('bouts', bouts, '| logs equal to runMatch', sameLogs + '/' + bouts, '| first-card hit v logged ODDS', oddsLog, '|', ((Date.now() - t0) / 1000).toFixed(1) + 's');
 for (const f of fails) console.log('FAIL', f);
 console.log('MMAWEB CHECK: ' + pass + '/' + total + (V15 ? ' (rules v15)' : ''));
