@@ -1,0 +1,89 @@
+{
+ "1_answer_guard_offered": {
+  "bad": [],
+  "over": [],
+  "clipped": 0,
+  "note": "read"
+ },
+ "2_guard_draining": {
+  "bad": [],
+  "over": [],
+  "clipped": 0,
+  "note": "seed 606 event 17"
+ },
+ "3_meter_boxer": {
+  "bad": [
+   "fl him 1888x-1399",
+   "B 1533x-1403",
+   "fl turn you 1888x-1368",
+   "fl you 1888x-1345",
+   "B 1542x-1349",
+   "fl you 1888x-1322",
+   "B 1542x-1326",
+   "fl you good 1888x-1263"
+  ],
+  "over": [],
+  "clipped": 0,
+  "note": "seed 34"
+ },
+ "4_meter_kickboxer": {
+  "bad": [
+   "fl you 1888x-1441",
+   "B 1542x-1445",
+   "fl turn him 1888x-1410",
+   "fl him 1888x-1387",
+   "B 1533x-1391",
+   "fl him 1888x-1346",
+   "B 1533x-1368",
+   "a 1888x-1349"
+  ],
+  "over": [],
+  "clipped": 0,
+  "note": "seed 33"
+ },
+ "5_meter_wrestler": {
+  "bad": [
+   "fl turn you 1888x-842",
+   "fl you 1888x-801",
+   "B 1542x-823",
+   "r 1888x-822",
+   "a 1888x-804",
+   "fl you 1888x-778",
+   "B 1542x-782",
+   "fl turn him 1888x-747"
+  ],
+  "over": [],
+  "clipped": 0,
+  "note": "seed 33"
+ },
+ "6_meter_bjj": {
+  "bad": [
+   "fl turn you 1888x-1359",
+   "fl you 1888x-1318",
+   "B 1542x-1340",
+   "r 1888x-1339",
+   "a 1888x-1321",
+   "fl you 1888x-1295",
+   "B 1542x-1299",
+   "fl turn him 1888x-1264"
+  ],
+  "over": [],
+  "clipped": 0,
+  "note": "seed 35"
+ },
+ "7_meter_payoff_in_log": {
+  "bad": [
+   "fl turn him 1888x-500",
+   "fl him 1888x-459",
+   "B 1533x-481",
+   "r 1888x-480",
+   "a 1888x-462",
+   "fl him 1888x-436",
+   "B 1533x-440",
+   "fl him 1888x-413"
+  ],
+  "over": [],
+  "clipped": 0,
+  "note": "seed 40 event 105"
+ }
+}

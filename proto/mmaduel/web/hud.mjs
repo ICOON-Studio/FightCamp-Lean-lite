@@ -17,6 +17,22 @@ const STATS = ['power', 'speed', 'accuracy', 'defense', 'cardio', 'wrestling', '
 function fatPips(n, max) {
   return '<span class="fp">' + Array.from({ length: max }, (_, i) => (i === 2 || i === 4 ? '<u></u>' : '') + '<i class="' + (i < n ? (i >= 4 ? 'on hi' : i >= 2 ? 'on mid' : 'on') : '') + '"></i>').join('') + '</span>';
 }
+// V15MIX1: the style meter (name, value / max, the mark where it starts to pay, like the health bars), the two face-up traits
+// (an edge and a gap) as plain chips, and the Guard pool while it is up (pips that drain one by one as his hits land).
+export const METER_AT = (R, k) => ({ COMBO: 1, CHOP: R.chopAt, CONTROL: R.ctlDrainAt, THREAT: R.thrMax }[k]);
+export const METER_MAX = (R, k) => ({ COMBO: R.comboMax, CHOP: R.chopMax, CONTROL: R.ctlMax, THREAT: R.thrMax }[k]);
+const short = (t) => String(t).split(':')[0].replace(/\.$/, '');
+function sigRow(s, p, ctx) {
+  const f = s.f[p], R = ctx.R, F = ctx.C.fighters[ctx.ids[p]], out = [];
+  if (F.signature && f.sig) {
+    const k = f.sig, max = METER_MAX(R, k), at = METER_AT(R, k), v = f.sigV || 0;
+    const segs = Array.from({ length: max }, (_, i) => (i === at - 1 && at > 1 ? '<u></u>' : '') + '<i class="' + (i < v ? (v >= at ? 'on pay' : 'on') : '') + '"></i>').join('');
+    out.push('<span class="meter' + (v >= at ? ' paying' : '') + '" data-tip="sig:' + ctx.ids[p] + '">' + F.signature.name.toUpperCase() + ' <span class="mseg">' + segs + '</span><b>' + v + '</b><small>/' + max + '</small></span>');
+  }
+  if (F.traits) out.push('<span class="trait edge" data-tip="trait:' + ctx.ids[p] + ':edge">+ ' + short(F.traits.edge) + '</span>', '<span class="trait gap" data-tip="trait:' + ctx.ids[p] + ':gap">- ' + short(F.traits.gap) + '</span>');
+  if (f.gZ && R.guardPool) out.push('<span class="gpool" data-tip="res:GUARD">GUARD ' + pips(f.gN, R.guardPool, 'gd', 'res:GUARD') + '</span>');
+  return out.length ? '<div class="sigrow">' + out.join('') + '</div>' : '';
+}
 export function panelHTML(s, p, ctx) {
   const f = s.f[p], R = ctx.R, me = p === ctx.human, st = STYLE[ctx.ids[p]];
   const legsMark = Math.floor((f.legsMax || R.legs) / 2);
@@ -39,7 +55,7 @@ export function panelHTML(s, p, ctx) {
     + '<div class="res"><span class="sta" data-tip="res:STA">BREATH <span class="sb"><i class="' + (f.sta / R.maxSta <= 0.25 ? 'low' : f.sta / R.maxSta <= 0.5 ? 'mid' : '') + '" style="width:' + (100 * Math.max(0, f.sta) / R.maxSta).toFixed(1) + '%"></i></span><b data-sta="' + p + '">' + f.sta + '</b><small>/' + R.maxSta + '</small></span>'
     + '<span class="fat" data-tip="res:FAT">FATIGUE ' + fatPips(f.fat, R.fatMax) + '</span>'
     + '<span class="tok" data-tip="res:READ">READ ' + pips(f.reads, R.readsMax, 'rd', 'res:READ') + '</span>'
-    + '<span class="tok" data-tip="res:MOM">MOMENTUM ' + pips(f.mom, R.momMax, 'mom', 'res:MOM') + '</span></div></div>';
+    + '<span class="tok" data-tip="res:MOM">MOMENTUM ' + pips(f.mom, R.momMax, 'mom', 'res:MOM') + '</span></div>' + sigRow(s, p, ctx) + '</div>';
 }
 // Who won each finished round on the three judges' cards (the engine's roundEdge, majority of the three).
 export function roundWinners(s, R) {

@@ -340,14 +340,25 @@
   },
   "V15MIX1": {
    "id": "V15MIX1",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c20 of S606, wt/v15mix1 branch v15mix1)",
    "started": "2026-12-07T19:40",
    "eta": "3-4 h",
    "title": "Guard pool + style meters together (v15) on the full instrument; then the fight page on v15 (guard draining, meters in the panels)",
    "brief": "ops/research/TASK_V15MIX1.md",
-   "note": "Q-S294-435 'Yes, build them'"
+   "note": "merged S607 (1d9d928dd): CHECK 8/8, gates 10/10; the Wrestler still beats all three, his Control meter worth 2.3 (bar 5) - page stays on v14; v15 = TEST rules on the pick screen"
+  },
+  "MMAPORT3": {
+   "id": "MMAPORT3",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c1 of S607, wt/mmaport3 branch mmaport3)",
+   "started": "2026-12-07T22:40",
+   "eta": "6-10 h",
+   "title": "Puncher's Chance in the game: the web page ported 1:1 into the Godot HUD (rules v14/v15 + rulings first), layout editable in the game",
+   "brief": "ops/research/TASK_MMAPORT3.md",
+   "note": "owner S607: 'can you make our hud editable so i can drag,move,rezise things etc . Can you port the html to our existing hud ?'"
   }
  },
  "codex_budget": {

@@ -228,3 +228,69 @@ svg.armed .zones.him .zone.on:hover circle.zs { fill: rgba(255, 255, 255, .22); 
 .gems .gap { background: var(--gold); border-radius: 50%; } .gems .gsta { background: var(--sta); border-radius: 4px; } .gems .gmom { background: #b98cff; transform: rotate(45deg) scale(.86); }
 .ocard .gems { right: 2px; top: 2px; gap: 2px; } .ocard .gems i { font-size: 13px; line-height: 16px; min-width: 16px; height: 16px; border-width: 1px; }
 .pknown .art { position: relative; } .pknown .gems i { font-size: 13px; line-height: 16px; min-width: 16px; height: 16px; border-width: 1px; }
+
+/* V15MIX1: the style meter, the two traits and the Guard pool - one row under each fighter panel's numbers (no glow) */
+.sigrow { display: flex; gap: 8px; margin-top: 7px; align-items: center; font-size: 12px; color: var(--mut); white-space: nowrap; overflow: hidden; }
+.pan.him .sigrow { flex-direction: row-reverse; }
+.sigrow .meter { display: inline-flex; align-items: center; gap: 6px; font: 17px Bebas, Impact, sans-serif; letter-spacing: 1px; color: var(--txt); padding: 1px 8px; border: 1px solid #3a4a66; background: #0d1422; }
+.sigrow .meter b { font: 20px Bebas; color: var(--gold); } .sigrow .meter small { font: 13px Barlow, sans-serif; color: var(--mut); margin-left: -4px; }
+.sigrow .meter.paying { border-color: var(--gold); }
+.mseg { display: inline-flex; gap: 2px; align-items: center; } .mseg i { width: 16px; height: 10px; background: #26303f; display: inline-block; }
+.mseg i.on { background: #c3ccd9; } .mseg i.on.pay { background: var(--gold); } .mseg u { width: 2px; height: 16px; background: #ff6b5e; display: inline-block; margin: 0 1px; }
+.trait { font-size: 12px; padding: 2px 7px; letter-spacing: .3px; } .trait.edge { background: #1f3b26; color: #9be6a8; } .trait.gap { background: #4a2a12; color: #ffc58a; }
+.gpool { display: inline-flex; align-items: center; gap: 5px; font: 16px Bebas, Impact, sans-serif; letter-spacing: 1px; color: #9fc1ff; padding: 1px 6px; border: 1px solid #3d7fe0; }
+.pips.gd i { border-radius: 2px; } .pips.gd i.on { background: #9fc1ff; border-color: #9fc1ff; }
+#flog .fl .m { color: var(--gold); font-size: 13px; padding-left: 10px; } #flog .fl .g { color: #9fc1ff; font-size: 13px; padding-left: 10px; }
+.onums .gv { color: #9fc1ff; }
+/* V15MIX1 (#frame.v15 = rules with the Guard / meters): each panel grows one row; the stage's corner boxes move down with it */
+#frame.v15 #top { height: 184px; } #frame.v15 .pan, #frame.v15 #mid { height: 162px; }
+#frame.v15 #badge { top: 46px; } #frame.v15 #flog { top: 46px; height: 300px; } #frame.v15 .ribbon { top: 196px; }
+/* S607 HUD editor (hudedit.mjs): EDIT HUD button, a box on each piece, handles, the bar on top. No glow. */
+#hudBtn { position: absolute; right: 110px; bottom: 2px; z-index: 36; font: 15px Bebas, Impact, sans-serif; letter-spacing: 1px; color: #8a97ad; border: 1px solid #2a3850; background: #0d1422; padding: 2px 10px; cursor: pointer; }
+#hudBtn:hover { color: #fff; border-color: var(--gold); }
+.hudedit #hudBtn { color: #111; background: var(--gold); border-color: var(--gold); }
+#hudLayer { position: absolute; inset: 0; z-index: 40; background: rgba(5, 8, 13, .25); cursor: default; touch-action: none; }
+#hudLayer .hbox { position: absolute; border: 2px dashed #6f86ad; background: rgba(60, 100, 170, .08); cursor: move; box-sizing: border-box; }
+#hudLayer .hbox.moved { border-color: #b98cff; }
+#hudLayer .hbox.sel { border: 2px solid var(--gold); background: rgba(255, 200, 60, .08); z-index: 2; }
+#hudLayer .hbox.hid { border-style: dotted; opacity: .55; background: repeating-linear-gradient(45deg, rgba(255,255,255,.04) 0 10px, transparent 10px 20px); }
+#hudLayer .hbox b { position: absolute; left: 0; top: 0; font: 16px Bebas, Impact, sans-serif; letter-spacing: 1px; background: #6f86ad; color: #0a0f18; padding: 1px 8px; pointer-events: none; }
+#hudLayer .hbox.sel b { background: var(--gold); }
+#hudLayer .hbox em { position: absolute; right: 0; bottom: 0; font: 13px Barlow; font-style: normal; background: #0a0f18; color: var(--gold); padding: 1px 6px; pointer-events: none; }
+#hudLayer .hh { position: absolute; width: 14px; height: 14px; background: #0a0f18; border: 2px solid #6f86ad; box-sizing: border-box; }
+#hudLayer .sel .hh { border-color: var(--gold); }
+#hudLayer .hh.n { top: -8px; left: calc(50% - 7px); cursor: ns-resize; } #hudLayer .hh.s { bottom: -8px; left: calc(50% - 7px); cursor: ns-resize; }
+#hudLayer .hh.e { right: -8px; top: calc(50% - 7px); cursor: ew-resize; } #hudLayer .hh.w { left: -8px; top: calc(50% - 7px); cursor: ew-resize; }
+#hudLayer .hh.ne { right: -8px; top: -8px; cursor: nesw-resize; } #hudLayer .hh.sw { left: -8px; bottom: -8px; cursor: nesw-resize; }
+#hudLayer .hh.nw { left: -8px; top: -8px; cursor: nwse-resize; } #hudLayer .hh.se { right: -8px; bottom: -8px; cursor: nwse-resize; }
+#hudBar { position: absolute; left: 50%; transform: translateX(-50%); top: 4px; z-index: 41; display: flex; gap: 8px; align-items: center; background: #0a0f18; border: 2px solid var(--gold); padding: 6px 10px; font: 15px Barlow; color: var(--txt); white-space: nowrap; }
+#hudBar .ht { font: 22px Bebas, Impact, sans-serif; color: var(--gold); letter-spacing: 1px; }
+#hudBar .hi { color: var(--mut); } #hudBar .hi b { color: #fff; }
+#hudBar .hb { font: 16px Bebas, Impact, sans-serif; letter-spacing: 1px; border: 1px solid #2a3850; padding: 2px 10px; cursor: pointer; color: #cfd6e2; }
+#hudBar .hb:hover { border-color: var(--gold); color: #fff; } #hudBar .hb.on { color: var(--gold); } #hudBar .hb.go { background: var(--gold); color: #111; border-color: var(--gold); }
+#hudBar .hs { color: #7fd18b; font: 14px Barlow; min-width: 60px; }
+#hudBar.low { top: auto; bottom: 30px; }
+/* S607 HINT button + tag */
+.btn.hintb.on { color: var(--gold); border-color: var(--gold); }
+.htag { display: inline-block; font: 13px Bebas, Impact, sans-serif; letter-spacing: 1px; background: var(--gold); color: #111; padding: 0 5px; margin-right: 6px; vertical-align: 2px; }
+.orow.hinted { border-color: var(--gold); }
+/* S607 the rule sets on the pick screen */
+.prules { display: flex; gap: 10px; align-items: center; justify-content: center; margin: 18px 0 -6px; }
+.prules .plab2 { font: 22px Bebas, Impact, sans-serif; letter-spacing: 1px; color: var(--mut); }
+.prules .rv.on { color: #111; background: var(--gold); border-color: var(--gold); }
+.prules .rvline { font: 15px Barlow; color: #c3ccd9; min-width: 520px; }
+/* S607 HOW TO PLAY */
+#helpBtn { position: absolute; right: 214px; bottom: 2px; z-index: 36; font: 15px Bebas, Impact, sans-serif; letter-spacing: 1px; color: #111; background: var(--gold); border: 1px solid var(--gold); padding: 2px 10px; cursor: pointer; }
+#helpBox { position: absolute; inset: 0; z-index: 45; background: rgba(5, 8, 13, .88); display: flex; align-items: center; justify-content: center; }
+#helpBox.hidden { display: none; }
+#helpBox .hpan { width: 1080px; background: var(--pan); border: 2px solid var(--gold); padding: 26px 34px 24px; }
+#helpBox .htitle { font: 46px Bebas, Impact, sans-serif; color: var(--gold); letter-spacing: 2px; margin-bottom: 12px; }
+#helpBox .hline { display: flex; gap: 18px; padding: 9px 0; border-bottom: 1px solid #1d2840; font: 20px Barlow; color: var(--txt); line-height: 27px; }
+#helpBox .hline b { font: 26px Bebas, Impact, sans-serif; letter-spacing: 1px; color: #8db8ff; width: 130px; flex: none; }
+#helpBox .hfoot { font: 17px Barlow; color: var(--mut); margin: 14px 0 16px; }
+/* S607 C587: the camera tilts up onto the mat when the fight goes to the ground (the grid page's 3D move), and back down */
+#stage { position: relative; width: 1920px; height: 490px; perspective: 1500px; perspective-origin: 50% 0; }
+#stage svg.stage-svg { position: absolute; left: 0; top: 0; transform-origin: 50% 90%; transition: transform .7s ease-in-out, opacity .45s ease-in-out; }
+#stage svg.mat-svg { transform: rotateX(78deg); opacity: 0; pointer-events: none; }
+#stage.ground svg.mat-svg { transform: rotateX(32deg) scale(1.08); opacity: 1; pointer-events: auto; }
+#stage.ground svg.stage-svg:not(.mat-svg) { transform: rotateX(-40deg) translateY(-60px); opacity: 0; pointer-events: none; }

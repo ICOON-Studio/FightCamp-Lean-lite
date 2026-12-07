@@ -9,6 +9,8 @@ import { resolveSlot, reactOptions } from '../engine/v12/resolve.mjs';
 import { quickEV } from '../engine/v12/sim.mjs';
 import { publicStrip, currentSlot } from '../engine/v12/view.mjs';
 import { belief } from '../engine/v12/bots.mjs';
+import { guardOf } from '../engine/v15g/guard.mjs';   // V15MIX1: the Guard answer (a pool, no contest)
+import { sigOpts } from '../engine/v15s/sig.mjs';     // V15MIX1: the meters (a full-threat submission takes no Basic Cover)
 
 // The two projections checkPlan walks (every roll succeeds / every roll fails), after the cards already on the strip.
 export function projections(st, pi, plan) {
@@ -89,6 +91,13 @@ export function relyOn(st, pi, plan, c, P = projections(st, pi, plan)) {
 export function forTarget(opts, target) {
   return opts.filter((o) => o.target === target).sort((a, b) => (b.n.ev - 0.25 * b.n.sta) - (a.n.ev - 0.25 * a.n.sta));
 }
+// S607 HINT button: with hints off a target's cards are listed in a plain order (cheapest first, then by name) so the list
+// suggests nothing; hints on = forTarget (the bots' best first). bestFor: the card the HINT names.
+export function plainFor(opts, target) {
+  return opts.filter((o) => o.target === target).sort((a, b) => (a.card.ap - b.card.ap) || (a.n.sta - b.n.sta) || a.card.name.localeCompare(b.card.name) || String(a.zone).localeCompare(String(b.zone)));
+}
+export const targetOpts = (opts, target, hints) => (hints ? forTarget(opts, target) : plainFor(opts, target));
+export const bestFor = (opts, target) => forTarget(opts, target)[0] || null;
 // Keep a plan legal after a card was taken out or swapped: drop each later card that no longer passes.
 export function repair(st, pi, plan) {
   const out = [];
@@ -132,6 +141,8 @@ export function readOptions(st, d, k) {
 // What the contest of reaction rc against the card now resolving looks like (FULL / PARTIAL / FAIL) - known card only.
 export function contestView(st, d, k, rcIid) {
   const a = opp(d), s = st.plan.cards[k], c = cardOf(st, s.iid), rc = cardOf(st, rcIid), zone = s.zone;
+  const g = guardOf(st, rc);   // V15MIX1: a Guard is no contest - it puts a pool on you for his whole turn
+  if (g) return { guard: g.n, perHit: st.rules.guardPerHit || 0, ctrl: st.rules.guardCtrl || 0, fit: true, full: 0, partial: 0, fail: 0, fam: familyOf(c, zone) };
   const fit = reactionFits(st, rc, c, zone);
   if (fit == null) return { fit: false, full: 0, partial: 0, fail: 100, fam: familyOf(c, zone) };
   const sure = !!st.rules.readStakes && !!s.readBy && !(st.rules.stakesSpecOnly && rc.basic);
@@ -151,6 +162,8 @@ export function answerEffect(st, d, rcIid, c) {
 // this answer fits, and the FULL chance over that belief.
 export function blindView(st, d, k, rcIid) {
   const a = opp(d), t = currentSlot(st, k), info = publicStrip(st)[t], rc = cardOf(st, rcIid);
+  const g = guardOf(st, rc);
+  if (g) { let n = 0; st.plan.cards.forEach((x, j) => { if (j >= k && x.tell === 'ATTACK') n++; }); return { guard: g.n, perHit: st.rules.guardPerHit || 0, ctrl: st.rules.guardCtrl || 0, attacks: n }; }
   const B = belief(st, a, info, st.decks[a]);
   let fit = 0, full = 0;
   for (const b of B) {
@@ -162,10 +175,18 @@ export function blindView(st, d, k, rcIid) {
   return { fit: Math.round(100 * fit), full: Math.round(full) };
 }
 // The answers the engine will offer at this slot (reactOptions with the token), one per card id.
-export function answerOptions(st, d) {
+// V15MIX1: with k, the engine's own filter of resolveSlot (sigOpts: no Basic Cover against a full-threat submission).
+export function answerOptions(st, d, k = null) {
   if (st.f[d].token <= 0) return [];
   const seen = new Set(), out = [];
-  for (const iid of reactOptions(st, d)) { const id = st.inst[iid]; if (!seen.has(id)) { seen.add(id); out.push(iid); } }
+  const raw = reactOptions(st, d), opts = k != null && st.plan && st.plan.cards[k] ? sigOpts(st, d, cardOf(st, st.plan.cards[k].iid), raw) : raw;
+  for (const iid of opts) { const id = st.inst[iid]; if (!seen.has(id)) { seen.add(id); out.push(iid); } }
   return out;
+}
+// V15MIX1: why Basic Cover is not offered at this slot (every no-effect says why), or null
+export function coverGone(st, d, k) {
+  if (st.f[d].token <= 0 || !st.plan || !st.plan.cards[k]) return null;
+  const raw = reactOptions(st, d), opts = answerOptions(st, d, k), bc = (l) => l.some((i) => st.inst[i] === 'basic_cover');
+  return bc(raw) && !bc(opts) ? 'NO BASIC COVER: his Submission threat is full - only a real answer card stops this one' : null;
 }
 export { publicStrip, currentSlot };

@@ -8,6 +8,7 @@ import { createMatch, limping, posOf } from '../engine/v12/state.mjs';
 import { playActivation, advance } from '../engine/v12/turn.mjs';
 import { makeLookahead } from '../engine/v12/bots.mjs';
 import { hashSeed } from '../engine/rng.mjs';
+import { kindOf } from '../engine/v15s/sig.mjs';   // V15MIX1: which meter a fighter builds (null when off)
 
 export class Need { constructor(q) { this.q = q; } }
 export const FIGHTERS = ['fighter_pressure_boxer', 'fighter_kickboxer', 'fighter_chain_wrestler', 'fighter_bjj_technician'];
@@ -21,7 +22,8 @@ export function snap(st) {
     over: st.over && { ...st.over },
     f: st.f.map((f) => ({ head: f.head, body: f.body, legs: f.legs, sta: f.sta, fat: f.fat, mom: f.mom, reads: f.reads, token: f.token,
       hand: f.hand.length, draw: f.draw.length, limp: limping(f), at: posOf(st, f.idx), focus: f.focus, sureCrit: f.sureCrit,
-      legsMax: f.legsMax, exposed: !!f.exposed, offBal: !!f.offBal, chop: f.chop || 0, ribPen: f.ribPen || 0, combo: f.combo || 0 })),
+      legsMax: f.legsMax, exposed: !!f.exposed, offBal: !!f.offBal, chop: f.chop || 0, ribPen: f.ribPen || 0, combo: f.combo || 0,
+      gN: f.gN || 0, gZ: f.gZ || null, sig: st.rules.sigStyle ? kindOf(st, f.idx) : null, sigV: f.sigV || 0 })), // V15MIX1: the Guard pool, the meter
     plan: P && { pi: P.pi, cards: P.cards.map((s) => ({ start: s.start, width: s.width, tell: s.tell, revealed: !!s.revealed, resolved: !!s.resolved,
       fizzled: !!s.fizzled, readBy: !!s.readBy, id: st.inst[s.iid], zone: s.zone })) },
     score: st.score.map((r) => r.map((s) => ({ ...s, dmg: { ...s.dmg } }))),

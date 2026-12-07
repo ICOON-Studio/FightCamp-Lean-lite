@@ -5,12 +5,12 @@
  "now": {
   "id": "S606",
   "owner": "claude",
-  "updated": "2026-12-07 S606",
-  "summary": "S606: his Q-431 'Yes, test it first' - the MMA Duel v1.0 spec + coding kit (Dola) read as a deckbuilder: 7.5/10 on paper, fixes our block flaw by construction (one Reaction Token a turn); kit in proto/mmaduel/kit; MMACORE1 (test engine + fixed-plan check) running. His ruling: 'we are doing a deckbuilder now' (the gym is not the frame). LOCK3 collected partial (block saves damage, not the exchange: 72 -> 59 L1 / 65 L2). PRACTICE1 landed but turns walk_stop / walk_chain red: PRACTICE1B brief. Asks for the designer: DOLA_MMADUEL_ASKS_S606.md.",
-  "last_working_commit": "804d71078",
+  "updated": "2026-12-07",
+  "summary": "S607: his play of the Puncher's Chance page ('it plays nice') -> page v0.607.2: strip cut to 3 places (engine/rulings.json, his call), EDIT HUD (drag/resize/scale/hide, saved to hud_layout.json), HINT button (off = you pick), RULES picker LIVE 1.4 / TEST 1.5, HOW TO PLAY + new-player tips, the ground seen from above (comment C587). Online at punchers-chance-test.onrender.com/mmaduel/web/mmaduel.html. V15MIX1 merged (TEST rules). MMAPORT3 running: the page ported into the Godot HUD.",
+  "last_working_commit": "e7b1f5a0a",
   "verified_playable": "Builds/FightCamp.exe 6 Dec 05:44 (RESOLVE4B in): fight4_roundcount / verdict_card / resolve / resolve_fit / resolve_why / screen / rules_match / file_limits PASS on main 8cc5456f4. Web fight page v0.602.2.",
   "incomplete_blocked": "Waiting on him: Q-S294-433 (play the MMA Duel page; port it or change the look). Merged S606: MMACORE4, MMAPORT1, MMAPORT2, MMAWEB1.",
-  "next_action": "Collect V15MIX1 (tab c20): Guard pool + the four style meters together as rules v15; if it passes, the fight page plays v15 (the Guard draining, the meters in the panels). Then ask Q-433 (port the page to Godot) / Q-434 (strip size) again with the v15 page in front of him. Merged today: READCARD1 (v14), DECKPICK1 (gauntlet live), SIGNATURE1 + GUARDPOOL1 (flags off). COMBO1: none kept (pairs in hand too rarely).",
+  "next_action": "Collect MMAPORT3 (PC tab c1 of S607, wt/mmaport3): phase A rules v14/v15 + rulings in GDScript (match tests 0 failures), phase B the page 1:1 in the Godot HUD with EDIT HUD in the game, the stage incl. the ground from above (brief addendum). Open its godot-beside-web stills, merge by diff, export, and give him the .exe to play.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
    "Q-S294-422 Cartwheel",
@@ -7163,64 +7163,6 @@
   "map": {
    "done_earlier": [
     {
-     "text": "Final format scope (S605)",
-     "who": "claude"
-    },
-    {
-     "text": "HUD + 9 menus drawn (mock-ups)",
-     "who": "claude"
-    },
-    {
-     "text": "? rules balance: the block wins",
-     "who": "claude"
-    },
-    {
-     "text": "Rename script ready, dry run ok",
-     "who": "claude"
-    },
-    {
-     "text": "Overhand body bend 12/22 deg",
-     "who": "claude"
-    },
-    {
-     "text": "Board: latest .exe + versions",
-     "who": "claude"
-    },
-    {
-     "text": "Version on every page + .exe",
-     "who": "claude"
-    },
-    {
-     "text": "Title: Puncher's Chance",
-     "who": "claude"
-    },
-    {
-     "text": "Ground 6: 109 of 203 clean",
-     "who": "claude"
-    },
-    {
-     "text": "ActorCore 17 downloaded+measured",
-     "who": "claude"
-    },
-    {
-     "text": "Cup live at 8799",
-     "who": "claude"
-    },
-    {
-     "text": "Replay + palette tests green",
-     "who": "claude"
-    },
-    {
-     "text": "Overhand lifted (Cartwheel)",
-     "who": "claude"
-    },
-    {
-     "text": "Overhand from HD lift, in game",
-     "who": "claude"
-    }
-   ],
-   "done_session": [
-    {
      "text": "MMA Duel spec + kit read (7.5)",
      "who": "claude"
     },
@@ -7255,6 +7197,40 @@
     {
      "text": "Guard pool + style meters merged",
      "who": "agent"
+    },
+    {
+     "text": "Final format scope (S605)",
+     "who": "claude"
+    },
+    {
+     "text": "HUD + 9 menus drawn (mock-ups)",
+     "who": "claude"
+    },
+    {
+     "text": "? rules balance: the block wins",
+     "who": "claude"
+    },
+    {
+     "text": "Rename script ready, dry run ok",
+     "who": "claude"
+    },
+    {
+     "text": "Overhand body bend 12/22 deg",
+     "who": "claude"
+    }
+   ],
+   "done_session": [
+    {
+     "text": "v15 merged; strip cut to 3",
+     "who": "claude"
+    },
+    {
+     "text": "Page: EDIT HUD, HINT, rules pick",
+     "who": "claude"
+    },
+    {
+     "text": "Fight page on the online test",
+     "who": "claude"
     }
    ],
    "now": [
@@ -7297,6 +7273,10 @@
     {
      "text": "V15MIX1: guard + meters on page",
      "who": "agent"
+    },
+    {
+     "text": "MMAPORT3: page into Godot HUD",
+     "who": "claude"
     }
    ],
    "next": [
@@ -7393,7 +7373,7 @@
      "who": "operator"
     }
    ],
-   "session": "S606",
+   "session": "S607",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [

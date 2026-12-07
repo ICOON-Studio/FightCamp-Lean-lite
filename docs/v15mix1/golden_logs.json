@@ -1,0 +1,48 @@
+{
+ "base": "7f97d9fb4",
+ "note": "sha256 (16 hex) of each bout log, 12 bouts per ruleset, check_v15.mjs bouts(); cut before any V15MIX1 run",
+ "logs": {
+  "v14": [
+   "d0067e92a8264f6b",
+   "7722b6f3f6bd41ea",
+   "fd54c85d2927a85d",
+   "394ed1e0a4738269",
+   "6a377e2cb34c983f",
+   "bc5f273f12636a8e",
+   "205e2e4100dd3555",
+   "e4b2847bdc21d725",
+   "de398dbdc6b2b4c5",
+   "dfbf366e04d64c5f",
+   "ab7128ac53d1bbac",
+   "aa9093b0503304a3"
+  ],
+  "v15g": [
+   "dbf4cf406aabd543",
+   "dc32f054c61ec5d7",
+   "82e68a1f7e05f9be",
+   "457cbdbae18de856",
+   "0afb52fa7c1314e9",
+   "a3706724776a9969",
+   "40515b03347690c3",
+   "800564fe50c988ec",
+   "a48da5dad2b621a5",
+   "54cdb1d2c5d7c6e0",
+   "88e32e63ffc48339",
+   "80f96b2c00145529"
+  ],
+  "v15s": [
+   "fed301b802da8f69",
+   "0636c162784f0aa5",
+   "041eb804f8363d09",
+   "cd856c4b82ccad31",
+   "892ec97e74533c36",
+   "b79c6cf67bce30e6",
+   "7e1f66917069a8fb",
+   "046fd2fd8bac2bf3",
+   "5553b948d6ffeb43",
+   "dc8e02b40dcaa08f",
+   "028b31dc217247d9",
+   "36e4ab6d1dad3031"
+  ]
+ }
+}

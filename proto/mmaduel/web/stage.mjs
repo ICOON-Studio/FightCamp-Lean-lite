@@ -1,6 +1,7 @@
 // MMAWEB1 stage: the cage and two clean silhouettes in the position the engine says (standing at its range, clinch,
 // knockdown, the six ground positions with who is on top). Click zones: his head / body / legs, yourself, the floor.
 // Nothing is written on or near the men: the position words live in the stage corner badge (play.mjs).
+import { composeMat, matFigure, matZones, matScene } from './stage_mat.mjs';   // S607 C587: the ground from above
 const NS = 'http://www.w3.org/2000/svg';
 const FLOOR = 440, CX = 960;
 export const COL = [{ main: '#3d7fe0', dark: '#24508f', shorts: '#13284d', glove: '#0d1424' }, { main: '#d9534a', dark: '#8f2f2a', shorts: '#4a1412', glove: '#1a0d0c' }];
@@ -117,9 +118,22 @@ export class Stage {
     this.men = el('g', { class: 'men' }, this.svg);
     this.fx = el('g', { class: 'fxlayer' }, this.svg);
     this.joints = null; this.key = '';
+    // S607 C587: the mat seen from above, a second picture the camera tilts onto when the fight goes to the ground.
+    this.mat = el('svg', { viewBox: '0 0 1920 490', class: 'stage-svg mat-svg' });
+    host.appendChild(this.mat);
+    const matPoly = matScene(this.mat);
+    this.matFloor = el('polygon', { points: matPoly, class: 'floorzone', 'data-target': 'floor', fill: 'transparent' }, this.mat);
+    this.matFloor.addEventListener('click', () => this.armed && this.onPick('floor'));
+    const zoom = 'translate(960 250) scale(1.45) translate(-960 -250)';   // the camera is closer on the mat
+    this.matMen = el('g', { class: 'men', transform: zoom }, this.mat);
+    this.matFx = el('g', { class: 'fxlayer', transform: zoom }, this.mat);
+    this.onGround = false;
   }
-  arm(on) { this.armed = on; this.svg.classList.toggle('armed', on); }
+  arm(on) { this.armed = on; this.svg.classList.toggle('armed', on); this.mat.classList.toggle('armed', on); }
   draw(s, human = 0) {
+    const ground = !!s.ground;
+    if (ground !== this.onGround) { this.onGround = ground; this.host.classList.toggle('ground', ground); this.key = ''; }   // the camera move (CSS)
+    if (ground) return this.drawMat(s, human);
     const C = compose(s), key = JSON.stringify(C.joints);
     if (key === this.key) return;
     this.key = key; this.joints = C.joints;
@@ -131,23 +145,35 @@ export class Stage {
     zones(this.men, C.joints[1 - human], 'him', (t) => this.armed && this.onPick(t));
     this.men.classList.remove('fade'); void this.men.getBBox(); this.men.classList.add('fade');
   }
+  drawMat(s, human) {
+    const M = composeMat(s), key = 'mat' + JSON.stringify(M.joints);
+    if (key === this.key) return;
+    this.key = key; this.joints = M.joints;
+    this.matMen.innerHTML = '';
+    for (const p of M.order) matFigure(this.matMen, M.joints[p], COL[p === human ? 0 : 1], p);
+    if (M.legsOver >= 0) matFigure(this.matMen, M.joints[M.legsOver], COL[M.legsOver === human ? 0 : 1], M.legsOver, false, true);
+    if (M.armsOver >= 0) matFigure(this.matMen, M.joints[M.armsOver], COL[M.armsOver === human ? 0 : 1], M.armsOver, true);
+    matZones(this.matMen, M.joints[human], 'you', (t) => this.armed && this.onPick(t));
+    matZones(this.matMen, M.joints[1 - human], 'him', (t) => this.armed && this.onPick(t));
+    this.matMen.classList.remove('fade'); void this.matMen.getBBox(); this.matMen.classList.add('fade');
+  }
   // Short strike lines where a hit lands + a small shake of the man hit. No glow.
   hit(victim, zone, big = false) {
     if (!this.joints) return;
     const j = this.joints[victim], at = zone === 'HEAD' ? j.h : zone === 'LEGS' ? j.kf : [(j.n[0] + j.p[0]) / 2, (j.n[1] + j.p[1]) / 2];
-    const g = el('g', { class: 'strike' + (big ? ' big' : '') }, this.fx);
+    const g = el('g', { class: 'strike' + (big ? ' big' : '') }, this.onGround ? this.matFx : this.fx);
     const n = big ? 7 : 5;
     for (let i = 0; i < n; i++) {
       const a = (Math.PI * 2 * i) / n + 0.3, r0 = big ? 34 : 26, r1 = big ? 78 : 56;
       el('line', { x1: at[0] + Math.cos(a) * r0, y1: at[1] + Math.sin(a) * r0, x2: at[0] + Math.cos(a) * r1, y2: at[1] + Math.sin(a) * r1 }, g);
     }
     setTimeout(() => g.remove(), 520);
-    const f = this.men.querySelector('.fig[data-seat="' + victim + '"]');
+    const f = (this.onGround ? this.matMen : this.men).querySelector('.fig[data-seat="' + victim + '"]');
     if (f) { f.classList.remove('shake'); void f.getBBox(); f.classList.add('shake'); }
   }
   // Highlight the zones the player can click now (his head / body / legs that have options; self; floor).
   enable(targets) {
-    for (const z of this.svg.querySelectorAll('.zone')) z.classList.toggle('on', targets.has(z.dataset.target));
-    this.floor.classList.toggle('on', targets.has('floor'));
+    for (const z of this.host.querySelectorAll('.zone')) z.classList.toggle('on', targets.has(z.dataset.target));
+    this.floor.classList.toggle('on', targets.has('floor')); this.matFloor.classList.toggle('on', targets.has('floor'));
   }
 }

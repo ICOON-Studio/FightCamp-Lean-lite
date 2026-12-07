@@ -3,9 +3,9 @@
 import { cardOf, familyOf, oddsFor } from '../engine/v12/odds.mjs';
 import { pmod } from '../engine/v12/state.mjs';
 import { opp } from '../engine/v12/state.mjs';
-import { planOptions, forTarget, cardNumbers, whyNot, planAP, planSlots, readOptions, answerOptions, contestView, blindView, answerEffect, targetOf, projections } from './options.mjs';
+import { planOptions, forTarget, targetOpts, bestFor, cardNumbers, whyNot, planAP, planSlots, readOptions, answerOptions, contestView, blindView, answerEffect, targetOf, projections, coverGone } from './options.mjs';
 import { cardFace } from './board.mjs';
-import { TARGET, ZONE, FAM, POS, RES, does, answers } from './words.mjs';
+import { TARGET, ZONE, FAM, POS, POS_TIP, RES, does, answers } from './words.mjs';
 
 const pct = (v) => Math.round(v) + '%';
 const list = (rows, max = 4) => '<div class="olist' + (rows.length > 10 ? ' two three' : rows.length > max ? ' two' : '') + '">' + rows.join('') + '</div>';
@@ -19,14 +19,14 @@ const staTag = (n) => (n.sta ? '<span class="stag">' + n.sta + '</span>' : '') +
 
 // ---- the board cells
 export function cells(U, s, q) {
-  const H = U.human, rows = [[], []], C = U.C.cards;
+  const H = U.human, rows = [[], []], C = U.C.cards, NS = U.C.rules.slots;   // NS: places on the strip (3 since S607)
   const empty = (num, hint) => ({ kind: 'empty', num, span: 1, hint });
-  const lay = (list) => { const out = []; let x = 0; for (const c of list.sort((a, b) => a.start - b.start)) { while (x < c.start) out.push(empty(++x)); out.push(c); x += c.span; } while (x < 4) out.push(empty(++x)); return out; };
+  const lay = (list) => { const out = []; let x = 0; for (const c of list.sort((a, b) => a.start - b.start)) { while (x < c.start) out.push(empty(++x)); out.push(c); x += c.span; } while (x < NS) out.push(empty(++x)); return out; };
   const P = s.plan;
   if (P) {
     const own = P.pi === H ? 1 : 0, rd = q && q.t === 'read' ? readOptions(q.st, q.pi, q.k) : [];
     rows[own] = lay(P.cards.map((x) => {
-      const show = P.pi === H || x.revealed, card = C[x.id], span = Math.min(x.width, 4 - x.start);
+      const show = P.pi === H || x.revealed, card = C[x.id], span = Math.min(x.width, NS - x.start);
       const st = U.decor.stamps[x.start];
       const live = P.pi !== H && x.revealed && !x.resolved && q && q.st && q.st.plan ? hisOdds(q.st, P.pi, card, x.zone) : '';
       const line = P.pi === H ? (U.decor.lines[x.start] || '') : live || (x.revealed && U.decor.odds[x.start] != null ? '<b>' + U.decor.odds[x.start] + '%</b>' + (x.zone ? ' · ' + ZONE[x.zone] : '') : x.zone && x.revealed ? ZONE[x.zone] : '');
@@ -53,10 +53,12 @@ export function cells(U, s, q) {
 // ---- the left panel
 // A card that only works if an earlier strip card works says so (else it fizzles: no breath spent, the card is lost).
 const ifLine = (o) => o.ifWorks ? ' <span class="oif">ONLY IF ' + o.ifWorks.name.toUpperCase() + ' WORKS' + (o.ifWorks.chance != null ? ' ' + pct(o.ifWorks.chance) : '') + '</span>' : '';
-function optRow(o, act, sel, extra = '') {
+const HTAG = '<span class="htag" data-tip="res:HINT">HINT</span>';   // S607: the card the HINT names (only with HINT on)
+const same = (a, b) => !!a && !!b && a.iid === b.iid && a.zone === b.zone;
+function optRow(o, act, sel, extra = '', tag = false) {
   const c = o.card;
-  return '<div class="orow' + (sel ? ' sel' : '') + '" data-act="' + act + '" data-tip="card:' + c.id + '"><div class="ocard">' + cardFace(c, { sta: o.n.sta }) + '</div><div class="otext"><div class="on">' + c.name.toUpperCase() + (o.zone ? ' <small>' + ZONE[o.zone] + '</small>' : '') + ifLine(o) + '</div>'
-    + '<div class="onums">' + (c.kind === 'STRIKE' ? '<span><b>' + pct(o.n.hit) + '</b> hit</span><span><b class="dm">' + o.n.dmg + '</b> dmg</span><span><b>' + pct(o.n.crit) + '</b> crit <small>(' + o.n.critDmg + ')</small></span>' : o.n.chance != null ? '<span><b>' + pct(o.n.chance) + '</b> works</span>' : '<span class="dw">' + does(c) + '</span>')
+  return '<div class="orow' + (sel ? ' sel' : '') + (tag ? ' hinted' : '') + '" data-act="' + act + '" data-tip="card:' + c.id + '"><div class="ocard">' + cardFace(c, { sta: o.n.sta }) + '</div><div class="otext"><div class="on">' + (tag ? HTAG : '') + c.name.toUpperCase() + (o.zone ? ' <small>' + ZONE[o.zone] + '</small>' : '') + ifLine(o) + '</div>'
+    + '<div class="onums" data-tip="res:' + (c.kind === 'STRIKE' ? 'HIT' : o.n.chance != null ? 'WORKS' : '') + '">' + (c.kind === 'STRIKE' ? '<span><b>' + pct(o.n.hit) + '</b> hit</span><span><b class="dm">' + o.n.dmg + '</b> dmg</span><span><b>' + pct(o.n.crit) + '</b> crit <small>(' + o.n.critDmg + ')</small></span>' : o.n.chance != null ? '<span><b>' + pct(o.n.chance) + '</b> works</span>' : '<span class="dw">' + does(c) + '</span>')
     + '</div>' + extra + '</div></div>';
 }
 export function leftPanel(U, s, q) {
@@ -81,9 +83,14 @@ export function leftPanel(U, s, q) {
     return '<div class="ptitle">YOUR HAND <small>' + st.f[pi].hand.length + ' cards + the basics you can use</small></div>' + list(rows);
   }
   if (U.focus >= 0 && U.draft[U.focus]) {
-    const k = U.focus, d = U.draft[k], alts = forTarget(planOptions(st, pi, U.draft.slice(0, k)), d.target);
+    const k = U.focus, d = U.draft[k], all = planOptions(st, pi, U.draft.slice(0, k)), alts = targetOpts(all, d.target, U.hints), best = U.hints ? bestFor(all, d.target) : null;
     return '<div class="ptitle">' + TARGET[d.target] + ' · SLOT ' + (slotStart(st, U.draft, k) + 1) + '</div><div class="pnote">' + (alts[0] && alts[0].ifWorks ? '<span class="oif">Only if ' + alts[0].ifWorks.name + ' works' + (alts[0].ifWorks.chance != null ? ' (' + pct(alts[0].ifWorks.chance) + ')' : '') + ' - if it fails, this card fizzles: no breath spent, the card is lost.</span> ' : '') + 'Click another card to swap it.</div>'
-      + list(alts.map((o, i) => optRow(o, 'alt:' + i, o.iid === d.iid && o.zone === d.zone || (o.id === cardOf(st, d.iid).id && o.zone === d.zone)))) + '<div class="pbtns"><span class="btn ghost" data-act="remove">TAKE IT OFF</span></div>';
+      + list(alts.map((o, i) => optRow(o, 'alt:' + i, o.iid === d.iid && o.zone === d.zone || (o.id === cardOf(st, d.iid).id && o.zone === d.zone), '', same(o, best)))) + '<div class="pbtns"><span class="btn ghost" data-act="remove">TAKE IT OFF</span></div>';
+  }
+  if (U.pickT) {   // S607: HINT off - the cards that reach this target, in a plain order; the player picks one
+    const alts = targetOpts(planOptions(st, pi, U.draft), U.pickT, false);
+    return '<div class="ptitle">' + TARGET[U.pickT] + ' · PICK A CARD</div><div class="pnote">Click a card to put it on your strip. HINT (right) shows which card the computer would pick.</div>'
+      + list(alts.map((o, i) => optRow(o, 'pickadd:' + i, false))) + '<div class="pbtns"><span class="btn ghost" data-act="cancelpick">BACK</span></div>';
   }
   if (U.msg) return '<div class="ptitle">' + TARGET[U.msg.target] + '</div><div class="pwhy">' + U.msg.text + '</div>' + hint(st, pi, U, true);
   return '<div class="ptitle">YOUR TURN</div>' + hint(st, pi, U);
@@ -96,19 +103,26 @@ function hint(st, pi, U, short = false) {
   const say = (xs) => { const g = {}; for (const x of xs) (g[x.cond] = g[x.cond] || new Set()).add(x.name);
     return Object.entries(g).sort((a, b) => (a[0] ? 1 : 0) - (b[0] ? 1 : 0)).map(([c, s]) => (c ? '<i class="hif">if ' + c + ':</i> ' : '') + [...s].slice(0, 4).join(', ')).join(' · '); };
   const t = ['head', 'body', 'legs', 'floor', 'self'].filter((k) => !short || by[k]).map((k) => '<div class="hrow' + (by[k] ? '' : ' off') + '" data-act="tgt:' + k + '"><b>' + TARGET[k] + '</b><span>' + (by[k] ? say(by[k]) : 'nothing now') + '</span></div>').join('');
-  return (short ? '<div class="pnote">You can reach:</div>' : '<div class="pnote">Click him on the stage - his head, body or legs. The floor to step, yourself to set up. The best card goes in; click it to swap.</div>') + '<div class="hlist">' + t + '</div>';
+  return (short ? '<div class="pnote">You can reach:</div>' : '<div class="pnote">Click him on the stage - his head, body or legs. The floor to step, yourself to set up. ' + (U.hints ? 'HINT is on: the best card goes in; click it to swap.' : 'Then pick the card.') + '</div>') + '<div class="hlist">' + t + '</div>';
 }
 function answerPanel(U, q) {
   const st = q.st, d = q.pi, k = q.k, s = st.plan.cards[k], atk = s.tell === 'ATTACK', rd = q.t === 'read' ? readOptions(st, d, k) : [];
   const head = '<div class="ptitle">HIS SLOT ' + (s.start + 1) + ' · <span class="' + (atk ? 'atk' : 'noatk') + '">' + (atk ? 'ATTACK' : 'NO ATTACK') + '</span></div>';
   const readLine = rd.length ? '<div class="readline" data-tip="res:READ"><span class="eyei"></span>READ: click a ? above to see his card <b>' + st.f[d].reads + ' left</b></div>' : '';
   if (!atk) return head + '<div class="pnote">Nothing to answer here. GO ON, or Read a later ? first.</div>' + readLine;
-  const known = s.revealed, c = known ? cardOf(st, s.iid) : null, opts = q.t === 'react' ? [...new Set(q.opts.map((i) => st.inst[i]))].map((id) => q.opts.find((i) => st.inst[i] === id)) : answerOptions(st, d);
+  const known = s.revealed, c = known ? cardOf(st, s.iid) : null, opts = q.t === 'react' ? [...new Set(q.opts.map((i) => st.inst[i]))].map((id) => q.opts.find((i) => st.inst[i] === id)) : answerOptions(st, d, k);
+  const gone = coverGone(st, d, k);
   const intro = known ? '<div class="pknown">' + cardFace(c) + '<div><b>HIS ' + c.name.toUpperCase() + '</b> <small>' + (FAM[familyOf(c, s.zone)] || '') + '</small><br>' + hisOdds(st, opp(d), c, s.zone) + ' if you take it</div></div>' : '<div class="pnote">You cannot see the card. Answer blind, Read it, or take it.</div>';
+  // S607 HINT: the answer that stops most (a sure stop first, a wrong answer never), named only with HINT on
+  const score = (iid) => { const v = known ? contestView(st, d, k, iid) : blindView(st, d, k, iid); if (v.guard) return 40 + v.guard; if (known) return v.fam === 'FEINT' || !v.fit ? -1 : v.sure ? 1000 : v.full + v.partial / 2; return v.full; };
+  const bestA = U.hints && opts.length ? opts.reduce((a, b) => (score(b) > score(a) ? b : a)) : null;
   const rows = opts.map((iid) => {
     const rc = cardOf(st, iid), eff = answerEffect(st, d, iid, c);
     let nums;
-    if (known) {
+    const gv = known ? contestView(st, d, k, iid) : blindView(st, d, k, iid);
+    if (gv.guard) {
+      nums = '<span class="gv"><b>' + gv.guard + '</b> on your whole body</span><span>each hit <b>-' + (gv.perHit || gv.guard) + '</b></span><span class="dw">takedown / sub ' + gv.ctrl + ' harder</span>';
+    } else if (known) {
       const v = contestView(st, d, k, iid);
       nums = v.fam === 'FEINT' ? '<span class="why">A FEINT · answer it and he gets +1 momentum</span>'
         : !v.fit ? '<span class="why">WRONG ANSWER · does not stop a ' + (FAM[v.fam] || 'this') + '</span>'
@@ -118,10 +132,10 @@ function answerPanel(U, q) {
       const b = blindView(st, d, k, iid);
       nums = '<span><b>' + b.fit + '%</b> fits</span><span><b>~' + b.full + '%</b> stops</span><span class="dw">' + answers(st.rules, rc).join(', ') + '</span>';
     }
-    return '<div class="orow" data-act="ans:' + iid + '" data-tip="card:' + rc.id + '"><div class="ocard">' + cardFace(rc) + '</div><div class="otext"><div class="on">' + rc.name.toUpperCase() + (rc.basic ? ' <small>basic</small>' : '') + '</div><div class="onums">' + nums + '</div></div></div>';
+    return '<div class="orow' + (iid === bestA ? ' hinted' : '') + '" data-act="ans:' + iid + '" data-tip="card:' + rc.id + '"><div class="ocard">' + cardFace(rc) + '</div><div class="otext"><div class="on">' + (iid === bestA ? HTAG : '') + rc.name.toUpperCase() + (rc.basic ? ' <small>basic</small>' : '') + '</div><div class="onums" data-tip="res:' + (gv.guard ? 'GUARD' : known ? 'STOPS' : 'FITS') + '">' + nums + '</div></div></div>';
   });
   const tok = st.f[d].token > 0;
-  return head + intro + readLine + (tok ? list(rows, known ? 3 : 4) : '<div class="pwhy">ANSWER USED this turn</div>');
+  return head + intro + readLine + (gone && tok ? '<div class="pwhy">' + gone + '</div>' : '') + (tok ? list(rows, known ? 3 : 4) : '<div class="pwhy">ANSWER USED this turn</div>');
 }
 
 // His card's numbers against you at this moment (oddsFor on the live state, the resolver's own function).
@@ -133,10 +147,10 @@ export function hisOdds(st, a, c, zone) {
 }
 // ---- the right panel
 export function rightPanel(U, s, q) {
-  const speed = '<span class="btn ghost small" data-act="speed" data-tip="res:SPEED">SPEED ' + U.speed + 'x</span>';
+  const speed = '<span class="btn ghost small hintb' + (U.hints ? ' on' : '') + '" data-act="hint" data-tip="res:HINT">HINT ' + (U.hints ? 'ON' : 'OFF') + '</span><span class="btn ghost small" data-act="speed" data-tip="res:SPEED">SPEED ' + U.speed + 'x</span>';
   if (q && q.t === 'commit') {
     const st = q.st, pi = q.pi, ap = planAP(st, U.draft), sl = planSlots(st, U.draft), P = projections(st, pi, U.draft)[0];
-    return '<div class="gobox"><span class="btn go" data-act="go">' + (U.draft.length ? 'GO' : 'PASS') + '</span>'
+    return '<div class="gobox"><span class="btn go" data-act="go" data-tip="res:GO">' + (U.draft.length ? 'GO' : 'PASS') + '</span>'
       + '<div class="apline" data-tip="res:AP">' + Array.from({ length: st.rules.ap }, (_, i) => '<i class="' + (i < ap ? 'on' : '') + '"></i>').join('') + '<span>' + (st.rules.ap - ap) + (st.rules.ap - ap === 1 ? ' POINT' : ' POINTS') + ' LEFT · ' + (st.rules.slots - sl) + (st.rules.slots - sl === 1 ? ' SLOT' : ' SLOTS') + '</span></div>'
       + '<div class="staline" data-tip="res:STA">BREATH <b>' + st.f[pi].sta + '</b> → <b>' + P.f[pi].sta + '</b></div></div>'
       + '<div class="rbtns"><span class="btn ghost' + (U.handOpen ? ' on' : '') + '" data-act="hand" data-tip="res:HAND">YOUR CARDS · ' + st.f[pi].hand.length + '</span>' + speed + '</div>';
@@ -146,7 +160,7 @@ export function rightPanel(U, s, q) {
     const tl = st.plan.cards[q.k].tell === 'ATTACK';
     return '<div class="hisbox"><div class="hb1">HIS TURN</div><div class="hb3 ' + (tl ? 'atk' : '') + '">SLOT ' + (st.plan.cards[q.k].start + 1) + ' · ' + (tl ? 'ATTACK' : 'NO ATTACK') + '</div><div class="hb2" data-tip="res:ANSWER">YOUR ANSWER <b>' + (st.f[d].token > 0 ? 'READY' : 'USED') + '</b></div>'
       + '<div class="hb2" data-tip="res:READ">READS <b>' + st.f[d].reads + '</b></div>'
-      + (tl ? '<span class="btn take" data-act="take">TAKE IT</span><div class="hb4">no answer - keep it for a later attack</div>' : '<span class="btn go" data-act="goon">GO ON</span>') + '</div><div class="rbtns">' + speed + '</div>';
+      + (tl ? '<span class="btn take" data-act="take" data-tip="res:TAKE">TAKE IT</span><div class="hb4">no answer - keep it for a later attack</div>' : '<span class="btn go" data-act="goon" data-tip="res:GOON">GO ON</span>') + '</div><div class="rbtns">' + speed + '</div>';
   }
   if (q && q.t === 'discard') return '<div class="hisbox"><div class="hb1 you">DROP ONE</div><div class="hb2">a hand holds ' + q.st.rules.handLimit + ' cards at the end of your turn</div></div><div class="rbtns">' + speed + '</div>';
   return '<div class="hisbox"><div class="hb1 ' + (s.active === U.human ? 'you' : '') + '">' + (s.over ? '' : s.active === U.human ? 'YOUR CARDS' : 'HIS CARDS') + '</div></div><div class="rbtns">' + speed + '</div>';
@@ -159,15 +173,26 @@ export function tipFor(U, key) {
     const X = { ...RES, TURNS: { name: 'TURNS', does: 'Each round both men get 4 turns, one after the other (blue yours, red his).', get: '' },
       JUDGES: { name: 'THE JUDGES', does: 'Three judges score each round: damage, knockdowns, takedowns, positions, submission attempts. A level round goes to raw damage, then control, then momentum.', get: '' },
       SPEED: { name: 'SPEED', does: 'How fast the cards play out. Space skips ahead.', get: '' },
+      HINT: { name: 'HINT', does: 'Off: you pick every card yourself; nothing is chosen for you. On: clicking him puts in the card the computer would play, and a HINT tag marks the best card and the best answer. The numbers on the cards are the same either way.', get: '' },
       HAND: { name: 'YOUR CARDS', does: 'Every card you hold, and the basics you always have. Click to see them all - a card you cannot play now says why.', get: 'You draw ' + U.C.rules.drawPerAct + ' at the start of each turn; keep ' + U.C.rules.handLimit + ' at most.' } }[a];
     if (!X) return null;
     return { title: X.name, rows: [], foot: X.does + (X.get ? '<br><span class="tget">' + X.get + '</span>' : '') };
   }
+  if (kind === 'sig') { // V15MIX1: a fighter's style meter
+    const F = U.C.fighters[a], g = F && F.signature;
+    if (!g) return null;
+    const R = U.C.rules, k = g.kind, max = { COMBO: R.comboMax, CHOP: R.chopMax, CONTROL: R.ctlMax, THREAT: R.thrMax }[k], at = { COMBO: 1, CHOP: R.chopAt, CONTROL: R.ctlDrainAt, THREAT: R.thrMax }[k];
+    return { title: g.name.toUpperCase() + ' - ' + F.name.toUpperCase(), rows: [['holds', max], ['pays from', at + ' (the red mark)']], foot: g.text };
+  }
+  if (kind === 'pos') { const t = POS_TIP[a]; return t ? { title: (POS[a] || a).toUpperCase(), rows: [], foot: t } : null; }   // S607
+  if (kind === 'trait') { const F = U.C.fighters[a], t = F && F.traits && F.traits[b]; return t ? { title: (b === 'edge' ? 'EDGE' : 'GAP') + ' - ' + F.name.toUpperCase(), rows: [], foot: t } : null; }
   if (kind === 'q') return { title: 'HIS CARD - HIDDEN', rows: [], foot: (a === 'ATTACK' ? 'ATTACK: a strike, takedown, clinch or feint comes here.' : 'NO ATTACK: a step, set-up or breath.') + '<br>A Read uncovers it. The speed of the card stays hidden.' };
   if (kind === 'card') {
     const card = U.C.cards[a];
     if (!card) return null;
     const rows = [];
+    const R = U.C.rules;
+    if (card.reaction && card.reaction.kind === 'GUARD') return { title: 'GUARD ' + R.guardPool, rows: [['on your whole body', R.guardPool + ' points'], ['each hit that lands', '-' + (R.guardPerHit || R.guardPool) + ' damage'], ['a takedown or submission', R.guardCtrl + ' harder']], foot: RES.GUARD.does };
     if (card.kind === 'REACTION') rows.push(['stops', answers(U.C.rules, card).join(', ')]);
     else {
       // S606: the real damage for the man who holds the card - the card's number + his power bonus (pmod), never "+ power"

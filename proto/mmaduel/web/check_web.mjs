@@ -9,7 +9,11 @@
 //     logs when it resolves.
 // Prints MMAWEB CHECK: <passed>/<total>.
 import { readFileSync } from 'node:fs';
-import { loadV14 as loadV13, RULES_FILE14 as RULES_FILE } from '../engine/v14/content14.mjs';   // S606: the page plays v14
+import { loadV14, RULES_FILE14 } from '../engine/v14/content14.mjs';   // S606: the page plays v14 by default
+import { loadV15, RULES_FILE_V15 } from '../engine/v15/content15.mjs';   // V15MIX1: WEB_RULES=v15 checks the ?rules=v15 view
+const V15 = process.env.WEB_RULES === 'v15', loadV13 = V15 ? loadV15 : loadV14, RULES_FILE = V15 ? RULES_FILE_V15 : RULES_FILE14;
+import { sigOpts } from '../engine/v15s/sig.mjs';
+import { guardOf } from '../engine/v15g/guard.mjs';
 import { runMatch, defaultDiscard, commitPlan } from '../engine/v12/turn.mjs';
 import { makeLookahead } from '../engine/v12/bots.mjs';
 import { enumeratePlans } from '../engine/v12/sim.mjs';
@@ -17,11 +21,13 @@ import { cloneState, opp } from '../engine/v12/state.mjs';
 import { cardOf, oddsFor, reactionScore, contestOdds, attackScore, ctrlAtt, reactionFits } from '../engine/v12/odds.mjs';
 import { reactOptions } from '../engine/v12/resolve.mjs';
 import { hashSeed } from '../engine/rng.mjs';
-import { buildContent } from './loader.mjs';
+import { buildContent, applyRulings } from './loader.mjs';
 import { Duel, FIGHTERS } from './duel.mjs';
 import { planOptions, readOptions, answerOptions, contestView, cardNumbers, projections } from './options.mjs';
 
-const C = loadV13();
+const BASE = loadV13();
+const RULINGS = JSON.parse(readFileSync(new URL('../engine/rulings.json', import.meta.url), 'utf8'));
+const C = applyRulings(BASE, RULINGS);   // the page plays the owner's rulings on top (slots 3, S607)
 let pass = 0, total = 0;
 const fails = [];
 const ok = (cond, what) => { total++; if (cond) pass++; else if (fails.length < 30) fails.push(what); };
@@ -30,7 +36,8 @@ const sortKeys = (v) => (Array.isArray(v) ? v.map(sortKeys) : v && typeof v === 
 // loader
 const rj = JSON.parse(readFileSync(RULES_FILE, 'utf8'));
 const cjs = JSON.parse(readFileSync(new URL('../engine/' + rj.content.file, import.meta.url), 'utf8'));
-ok(JSON.stringify(sortKeys(buildContent(rj, cjs))) === JSON.stringify(sortKeys(C)), 'loader: buildContent != loadV13');
+ok(JSON.stringify(sortKeys(buildContent(rj, cjs))) === JSON.stringify(sortKeys(BASE)), 'loader: buildContent != loadV13');
+ok(C.rules.slots === 3, 'rulings: the strip has 3 places (owner S607)');
 
 const key = (c, z) => c.id + ':' + (z || '-');
 function checkCommit(q, tag) {
@@ -76,7 +83,7 @@ function checkDefence(q, tag) {
   for (const t of rs) { const j = P.cards.findIndex((x) => t >= x.start && t < x.start + x.width); ok(j >= k && !P.cards[j].revealed, tag + ' read slot ' + t); }
   ok(st.f[d].reads <= 0 || rs.length === P.cards.filter((x, j) => j >= k && !x.revealed).length, tag + ' read slots missing');
   // (b) answers == the engine's reactOptions (by card id), and (at react) == the engine's offered opts
-  const ans = answerOptions(st, d), eng = st.f[d].token > 0 ? reactOptions(st, d) : [];
+  const ans = answerOptions(st, d, k), eng = st.f[d].token > 0 ? sigOpts(st, d, c, reactOptions(st, d)) : []; // the engine's resolveSlot: sigOpts(reactOptions)
   const ids = (l) => [...new Set(l.map((i) => st.inst[i]))].sort().join(',');
   ok(ids(ans) === ids(eng), tag + ' answers ' + ids(ans) + ' v ' + ids(eng));
   if (q.t === 'react') ok(ids(ans) === ids(q.opts), tag + ' answers v opts');
@@ -85,6 +92,7 @@ function checkDefence(q, tag) {
     const att = c.kind === 'STRIKE' ? attackScore(st, a, c, false) : ctrlAtt(st, a, c);
     for (const iid of ans) {
       const rc = cardOf(st, iid), v = contestView(st, d, k, iid);
+      if (guardOf(st, rc)) { ok(v.guard === guardOf(st, rc).n && v.perHit === (st.rules.guardPerHit || 0), tag + ' guard view ' + rc.id); continue; } // a Guard has no contest
       if (reactionFits(st, rc, c, s.zone) == null) { ok(v.fail === 100, tag + ' misfit not FAIL'); continue; }
       if (v.sure) { ok(s.readBy && !(st.rules.stakesSpecOnly && rc.basic), tag + ' sure wrongly'); continue; }
       const o = contestOdds(reactionScore(st, d, rc, c, s.zone) - att);
@@ -128,5 +136,5 @@ for (let i = 0; i < 16; i++) {
 }
 console.log('bouts', bouts, '| logs equal to runMatch', sameLogs + '/' + bouts, '| first-card hit v logged ODDS', oddsLog, '|', ((Date.now() - t0) / 1000).toFixed(1) + 's');
 for (const f of fails) console.log('FAIL', f);
-console.log('MMAWEB CHECK: ' + pass + '/' + total);
+console.log('MMAWEB CHECK: ' + pass + '/' + total + (V15 ? ' (rules v15)' : ''));
 process.exitCode = pass === total ? 0 : 1;

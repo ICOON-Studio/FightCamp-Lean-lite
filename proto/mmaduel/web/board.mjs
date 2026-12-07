@@ -1,4 +1,4 @@
-// MMAWEB1 board: the classic two rows - his 4 slots on top, yours below. Render only: play.mjs builds the cells.
+// MMAWEB1 board: the classic two rows - his slots on top, yours below. Render only: play.mjs builds the cells.
 // Cell: { span, kind: 'empty'|'q'|'card'|'answer', num, id, card, tell, line, stamp: {txt, cls}, read, cur, act, hint, sel }
 import { ART } from './words.mjs';
 
@@ -40,7 +40,7 @@ function cellHTML(c, row) {
   const tip = c.card && (c.kind !== 'q') ? ' data-tip="card:' + c.card.id + ':' + row + ':' + (c.num - 1) + '"' : c.kind === 'q' ? ' data-tip="q:' + (c.tell || '') + '"' : '';
   return '<div class="' + cls.join(' ') + '"' + tip + (c.act ? ' data-act="' + c.act + '"' : '') + '>' + inner + '</div>';
 }
-// rows: [hisCells, yourCells]; each a list covering 4 slots (span 2 cells count twice).
+// rows: [hisCells, yourCells]; each a list covering the strip's slots (3 since S607) (span 2 cells count twice).
 export function renderBoard(root, rows, labels) {
   root.querySelector('#rowHim').innerHTML = rows[0].map((c) => cellHTML(c, 'him')).join('');
   root.querySelector('#rowYou').innerHTML = rows[1].map((c) => cellHTML(c, 'you')).join('');

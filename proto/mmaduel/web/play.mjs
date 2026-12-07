@@ -1,6 +1,6 @@
 // MMAWEB1 page controller: the pick screen, one bout on duel.mjs, the events played out one by one with their effects,
 // then the question the engine asks (commit -> read -> react -> discard, the engine's own order, for MMAPORT3 to copy).
-import { loadBrowser } from './loader.mjs';
+import { loadBrowser, currentRules, RULESETS } from './loader.mjs';
 import { Duel, FIGHTERS, snap } from './duel.mjs';
 import { Stage } from './stage.mjs';
 import { renderHud } from './hud.mjs';
@@ -10,8 +10,10 @@ import { initFx, ribbon, floatNum, wait, clearRibbons, setSpeed } from './fx.mjs
 import { VERSION, CHANGES } from './version.mjs';
 import { cells, leftPanel, rightPanel, tipFor, numLine } from './turnui.mjs';
 import { pickHTML, endHTML } from './screens.mjs';
+import { initHudEdit } from './hudedit.mjs';
+import { initHelp } from './help.mjs';
 import { logHTML } from './flog.mjs';
-import { planOptions, forTarget, repair, cardNumbers, planAP, planSlots, whyNot, targetOf } from './options.mjs';
+import { planOptions, forTarget, targetOpts, repair, cardNumbers, planAP, planSlots, whyNot, targetOf } from './options.mjs';
 import { POS, fizzleWhy, does } from './words.mjs';
 import { makeLookahead } from '../engine/v12/bots.mjs';
 import { defaultDiscard } from '../engine/v12/turn.mjs';
@@ -25,9 +27,10 @@ const SHORT = { boxer: FIGHTERS[0], kickboxer: FIGHTERS[1], wrestler: FIGHTERS[2
 const shortOf = (fid) => Object.keys(SHORT).find((k) => SHORT[k] === fid);
 const seedNum = (s) => (/^\d+$/.test(String(s)) ? Number(s) >>> 0 : hashSeed(String(s)));
 const DELAY = { START: 320, SLOT: 430, READ: 700, REACT: 560, CONTEST: 560, MISS: 560, DMG: 600, KNOCKDOWN: 1200, CONTROL_OK: 760, FAILED: 560,
-  FIZZLE: 620, BAITED: 620, REF_STANDUP: 1200, ROUND_END: 1600, CLINCH_BREAK: 480, PIVOT_OUT: 420, END: 380, LIMPING: 520, RIDE_ADVANCE: 520 };
+  FIZZLE: 620, BAITED: 620, REF_STANDUP: 1200, ROUND_END: 1600, CLINCH_BREAK: 480, PIVOT_OUT: 420, END: 380, LIMPING: 520, RIDE_ADVANCE: 520,
+  GUARD_SET: 420, GUARD_SOAK: 420, METER: 260, METER_PAY: 380 };   // V15MIX1: the Guard pips drain one by one, the meters move
 export const U = { C: null, duel: null, human: 0, ids: null, names: null, R: null, seed: '', speed: 1, skip: false, shown: 0, decor: null,
-  draft: [], focus: -1, handOpen: false, msg: null, pending: null, busy: false, auto: null, ghost: null, q: null, goLines: {}, pick: null, freeze: QS.has('freeze') };
+  draft: [], focus: -1, pickT: null, hints: (() => { try { return localStorage.getItem('pc_hints') === '1'; } catch (e) { return false; } })(), handOpen: false, msg: null, pending: null, busy: false, auto: null, ghost: null, q: null, goLines: {}, pick: null, freeze: QS.has('freeze') };
 let stage = null;
 const fresh = () => ({ pi: -1, cur: -1, curK: -1, stamps: {}, answers: {}, odds: {}, lines: {}, crit: false });
 
@@ -39,11 +42,14 @@ function fit() {
 async function boot() {
   fit(); addEventListener('resize', fit);
   const { C, version } = await loadBrowser('../engine/');
-  C.rulesVersion = version; U.C = C;
+  C.rulesVersion = version; C.rulesKey = currentRules(); U.C = C;
+  if (C.rules.sigStyle || C.rules.guardPool) $('#frame').classList.add('v15');   // V15MIX1: the meter / Guard row under each panel
   stage = new Stage($('#stage'), (t) => onTarget(t));
   await initGauntlet({ U, start, showPick });
-  initTips($('#frame'), (k) => (k.startsWith('g') ? gauntletTip(k) : k === 'res:CHANGES' ? { title: 'WHAT CHANGED', rows: CHANGES.map((c) => ['v' + c[0], '']), foot: CHANGES[0][1] } : k === 'res:SEED' ? { title: 'BOUT No.', rows: [], foot: 'The number deals the cards and the computer\'s dice. The same number and the same choices play the same bout.' } : tipFor(U, k)));
+  initTips($('#frame'), (k) => (k.startsWith('g') ? gauntletTip(k) : k === 'res:CHANGES' ? { title: 'WHAT CHANGED', rows: CHANGES.map((c) => ['v' + c[0], '']), foot: CHANGES[0][1] } : k === 'res:RULESET' ? { title: 'RULES', rows: [], foot: 'Which rules the fight uses. LIVE is the game as it plays now; TEST is the next rules being tried. Your pick stays in the address, so a link plays the same rules.' } : k.startsWith('rv:') ? { title: k.slice(3).replace('v1', 'RULES 1.'), rows: [], foot: (RULESETS.find((r) => r.v === k.slice(3)) || {}).line || '' } : k === 'res:SEED' ? { title: 'BOUT No.', rows: [], foot: 'The number deals the cards and the computer\'s dice. The same number and the same choices play the same bout.' } : tipFor(U, k)));
   initFx($('#frame'), { freeze: U.freeze });
+  initHudEdit($('#frame'));
+  initHelp($('#frame'));   // S607: HOW TO PLAY (opens itself on a first visit)   // S607: EDIT HUD (button or E) - drag, resize, scale, hide; saved to hud_layout.json
   $('#frame').addEventListener('click', onClick);
   addEventListener('keydown', onKey);
   $('#ver').textContent = 'v' + VERSION;
@@ -64,7 +70,7 @@ export async function start(you, him, seed, opts = {}) {
   U.duel = opts.duel || new Duel(U.C, { fa: you, fb: him, seed: seedNum(seed), human: 0 });
   U.ghost = makeLookahead(hashSeed(seedNum(seed), 'a'));
   U.auto = QS.has('auto') ? U.ghost : null;
-  if (!U.gauntlet) history.replaceState(null, '', '?you=' + shortOf(you) + '&him=' + shortOf(him) + '&seed=' + encodeURIComponent(seed) + '&go=1' + (QS.has('auto') ? '&auto=1' : '') + (U.freeze ? '&freeze=1' : ''));
+  if (!U.gauntlet) history.replaceState(null, '', '?you=' + shortOf(you) + '&him=' + shortOf(him) + '&seed=' + encodeURIComponent(seed) + '&go=1' + (QS.has('auto') ? '&auto=1' : '') + (U.freeze ? '&freeze=1' : '') + (QS.get('rules') ? '&rules=' + encodeURIComponent(QS.get('rules')) : ''));
   U.shown = 0; U.decor = fresh(); U.draft = []; U.focus = -1; U.pending = null; U.msg = null; U.handOpen = false;
   $('#pick').classList.add('hidden'); $('#end').classList.add('hidden'); clearRibbons();
   await advance(() => U.duel.run());
@@ -104,7 +110,7 @@ async function onQuestion(q) {
   }
   if (q.t === 'react' && mine) { const v = U.pending.iid; U.pending = null; return answer(v); }
   U.pending = null;
-  if (q.t === 'commit') { U.draft = []; U.focus = -1; U.msg = null; U.handOpen = false; }
+  if (q.t === 'commit') { U.draft = []; U.focus = -1; U.pickT = null; U.msg = null; U.handOpen = false; }
   render(snap(st), q);
 }
 function answer(v) { if (U.busy) return; return advance(() => U.duel.answer(v)); }
@@ -147,7 +153,8 @@ function apply(ev, s, quiet) {
     case 'DMG': {
       if (P && ev.p === P.pi) {
         const a = D.answers[D.cur], cut = a && (a.res === 'FULL' || a.res === 'PARTIAL');
-        D.stamps[D.cur] = ev.d > 0 ? { txt: (D.crit ? 'CRIT ' : 'HIT ') + ev.d + (cut ? ' · ' + whoName(a) + ' TOOK SOME' : ''), cls: D.crit ? 'crit' : 'hit' } : { txt: 'BLOCKED · ' + whoName(a), cls: 'stop' };
+        const gs = D.gs && D.gs.zone !== 'CONTROL' ? ' · GUARD -' + D.gs.d : ''; D.gs = null; // V15MIX1 (the pips by the panel show what is left)
+        D.stamps[D.cur] = ev.d > 0 ? { txt: (D.crit ? 'CRIT ' : 'HIT ') + ev.d + (cut ? ' · ' + whoName(a) + ' TOOK SOME' : '') + gs, cls: D.crit ? 'crit' : 'hit' } : { txt: gs ? 'GUARD TOOK IT' : 'BLOCKED · ' + whoName(a), cls: 'stop' };
         if (!quiet && ev.d > 0) { stage.hit(1 - ev.p, ev.z, D.crit); floatNum(hpEl(1 - ev.p, ev.z), '-' + ev.d, 'dmg'); }
         D.crit = false;
       } else if (P) {
@@ -182,6 +189,8 @@ function apply(ev, s, quiet) {
       const a = D.answers[D.cur]; if (a) a.stamp = { txt: (a.by === H ? 'YOU WERE FOOLED' : 'HE WAS FOOLED'), cls: 'bad' };
       break;
     }
+    case 'GUARD_SET': { const a = D.answers[D.cur]; if (a) a.stamp = { txt: (a.by === H ? 'YOUR' : 'HIS') + ' GUARD UP · ' + ev.n, cls: 'stop' }; break; } // V15MIX1
+    case 'GUARD_SOAK': D.gs = ev; D.stamps[D.cur] = { txt: ev.zone === 'CONTROL' ? 'GUARD: ' + ev.ctrl + ' HARDER · ' + ev.left + ' LEFT' : 'GUARD TOOK ' + ev.d + ' · ' + ev.left + ' LEFT', cls: 'stop' }; break;
     case 'CLINCH_BREAK': D.stamps[D.cur] = { txt: 'BROKE FREE', cls: 'ctl' }; break;
     case 'PIVOT_OUT': D.stamps[D.cur] = { txt: 'OFF THE CAGE', cls: 'ctl' }; break;
     case 'RIDE_ADVANCE': if (!quiet) ribbon('RODE TO ' + (POS[ev.pos] || ev.pos).toUpperCase(), 'slam', ev.p === H ? 0 : 1); break;
@@ -211,14 +220,14 @@ function badge(s, q) {
   let pos = s.kd ? 'KNOCKDOWN' : s.ground ? POS[s.ground.pos].toUpperCase() : s.clinch ? 'CLINCH' : 'STANDING';
   let sub = s.kd ? (s.kd.down === H ? 'you are down' : 'he is down') : s.ground ? (s.ground.top === H ? 'you on top' : 'he is on top') : s.clinch ? 'close: knees, throws, the cage' : s.range.toLowerCase() + ' range';
   let extra = '';
-  if (s.sub) extra += '<div class="bsub ' + (s.sub.att === H ? 'you' : 'him') + '">' + (s.sub.att === H ? 'YOUR ' : 'HIS ') + (s.sub.type === 'ARM' ? 'ARM LOCK' : 'CHOKE') + ' <b>' + s.sub.progress + '/' + R.subMax + '</b></div>';
+  if (s.sub) extra += '<div data-tip="res:SUB" class="bsub ' + (s.sub.att === H ? 'you' : 'him') + '">' + (s.sub.att === H ? 'YOUR ' : 'HIS ') + (s.sub.type === 'ARM' ? 'ARM LOCK' : 'CHOKE') + ' <b>' + s.sub.progress + '/' + R.subMax + '</b></div>';
   if (s.cage.on >= 0 && s.cage.n > 0) extra += '<div class="bsub" data-tip="res:CAGE">' + (s.cage.on === H ? 'YOU ARE' : 'HE IS') + ' ON THE CAGE <b>' + s.cage.n + '/3</b></div>';
   if (q && q.t === 'commit') {
     const reach = [...new Set(planOptions(q.st, q.pi, []).filter((o) => o.card.tell === 'ATTACK' && o.card.kind !== 'FEINT').map((o) => o.card.name))];
-    extra += '<div class="breach">' + (reach.length ? 'YOU REACH: ' + reach.slice(0, 5).join(', ') : 'NO ATTACK REACHES FROM HERE') + '</div>';
+    extra += '<div class="breach" data-tip="res:REACH">' + (reach.length ? 'YOU REACH: ' + reach.slice(0, 5).join(', ') : 'NO ATTACK REACHES FROM HERE') + '</div>';
   }
-  const rng = s.ground || s.kd ? '' : '<div class="brange">' + (s.clinch ? ['CLINCH'] : ['LONG', 'MID', 'CLOSE']).map((r) => '<span class="' + (s.clinch || r === s.range ? 'on' : '') + '">' + r + '</span>').join('') + '</div>';
-  $('#badge').innerHTML = '<div class="bpos">' + pos + '</div><div class="bwho">' + sub + '</div>' + rng + extra;
+  const rng = s.ground || s.kd ? '' : '<div class="brange" data-tip="res:RANGE">' + (s.clinch ? ['CLINCH'] : ['LONG', 'MID', 'CLOSE']).map((r) => '<span class="' + (s.clinch || r === s.range ? 'on' : '') + '">' + r + '</span>').join('') + '</div>';
+  $('#badge').innerHTML = '<div class="bpos" data-tip="pos:' + (s.kd ? 'KNOCKDOWN' : s.ground ? s.ground.pos : s.clinch ? 'CLINCH' : 'STANDING') + '">' + pos + '</div><div class="bwho">' + sub + '</div>' + rng + extra;
 }
 export function render(s, q) {
   renderHud($('#frame'), s, U);
@@ -250,6 +259,8 @@ function onTarget(t) {
   if (planAP(st, U.draft) >= st.rules.ap || planSlots(st, U.draft) >= st.rules.slots) { U.msg = { target: t, text: 'Your turn is full (' + st.rules.ap + ' points). GO - or click a card on your row to swap it.' }; U.focus = -1; return rerender(); }
   const opts = forTarget(planOptions(st, pi, U.draft), t);
   if (!opts.length) { U.msg = { target: t, text: noneWhy(st, pi, t) }; U.focus = -1; return rerender(); }
+  if (!U.hints) { U.pickT = t; U.focus = -1; return rerender(); }   // S607: no hint - you pick the card yourself
+  U.pickT = null;
   U.draft.push({ iid: opts[0].iid, zone: opts[0].zone, target: t }); U.focus = U.draft.length - 1;
   rerender();
 }
@@ -271,6 +282,7 @@ function onClick(e) {
   const a = e.target.closest('[data-act]');
   if (!a) return;
   const [k, v, w] = a.dataset.act.split(':'), q = U.q;
+  if (k === 'rules') { if (v !== U.C.rulesKey) { const p = new URLSearchParams(location.search); p.set('rules', v); p.delete('go'); location.search = p.toString(); } return; }   // S607: the pick screen's rule sets
   if (k === 'pick') { U.pick[v] = w; return showPick(); }
   if (k === 'gauntlet') return gauntletOpen(U.pick.you);
   if (k === 'reseed') { U.pick.seed = String(Math.floor(Math.random() * 900000) + 100000); return showPick(); }
@@ -278,6 +290,7 @@ function onClick(e) {
   if (k === 'rematch') return start(U.ids[0], U.ids[1], U.seed);
   if (k === 'again') return start(U.ids[0], U.ids[1], String(Math.floor(Math.random() * 900000) + 100000));
   if (k === 'picker') { U.pick = { you: U.ids[0], him: U.ids[1], seed: U.seed }; return showPick(); }
+  if (k === 'hint') { U.hints = !U.hints; try { localStorage.setItem('pc_hints', U.hints ? '1' : '0'); } catch (err) { /* private mode */ } if (q) rerender(); return; }
   if (k === 'speed') { U.speed = U.speed === 1 ? 2 : U.speed === 2 ? 4 : 1; setSpeed(U.speed); if (q) rerender(); return; }
   if (U.busy || !q) return;
   if (q.t === 'read' || q.t === 'react') {
@@ -293,9 +306,16 @@ function onClick(e) {
   if (q.t !== 'commit') return;
   const st = q.st, pi = q.pi;
   if (k === 'tgt') return onTarget(v);
+  if (k === 'pickadd' && U.pickT) {
+    const t = U.pickT, o = targetOpts(planOptions(st, pi, U.draft), t, U.hints)[+v];
+    if (o) { U.draft.push({ iid: o.iid, zone: o.zone, target: t }); U.focus = U.draft.length - 1; }
+    U.pickT = null; return rerender();
+  }
+  if (k === 'cancelpick') { U.pickT = null; return rerender(); }
+  if (k !== 'tgt') U.pickT = null;
   if (k === 'slot') { U.focus = U.focus === +v ? -1 : +v; U.handOpen = false; U.msg = null; return rerender(); }
   if (k === 'alt' && U.focus >= 0) {
-    const d = U.draft[U.focus], o = forTarget(planOptions(st, pi, U.draft.slice(0, U.focus)), d.target)[+v];
+    const d = U.draft[U.focus], o = targetOpts(planOptions(st, pi, U.draft.slice(0, U.focus)), d.target, U.hints)[+v];
     if (o) { U.draft[U.focus] = { iid: o.iid, zone: o.zone, target: d.target }; U.draft = repair(st, pi, U.draft); if (U.focus >= U.draft.length) U.focus = -1; }
     return rerender();
   }
@@ -317,7 +337,7 @@ function onKey(e) {
     if (q && q.t === 'commit') return onClick({ target: { closest: () => ({ dataset: { act: 'go' } }) } });
     if (q && q.t === 'read' && q.st.plan.cards[q.k].tell !== 'ATTACK') return answer(null);
   }
-  if (e.code === 'Escape' && U.q && U.q.t === 'commit') { U.focus = -1; U.handOpen = false; U.msg = null; rerender(); }
+  if (e.code === 'Escape' && U.q && U.q.t === 'commit') { U.pickT = null; U.focus = -1; U.handOpen = false; U.msg = null; rerender(); }
 }
 
 // ---- hooks for the headless screenshots and the check tools (window.MMA)
@@ -334,7 +354,7 @@ window.MMA = {
     let q = U.duel.q, n = 0;
     while (q && !pred(q, U.duel) && n++ < max) q = U.duel.answer(botAnswer(U.ghost, q));
     settle(); U.q = q; U.pending = null;
-    if (q) { if (q.t === 'commit') { U.draft = []; U.focus = -1; U.msg = null; U.handOpen = false; } render(snap(q.st), q); } else { render(snap(U.duel.st), null); showEnd(); }
+    if (q) { if (q.t === 'commit') { U.draft = []; U.focus = -1; U.pickT = null; U.msg = null; U.handOpen = false; } render(snap(q.st), q); } else { render(snap(U.duel.st), null); showEnd(); }
     return q ? q.t : 'over';
   },
   // show the board as it was at log event i, with that event's effect (for stills: freeze keeps the ribbon up)

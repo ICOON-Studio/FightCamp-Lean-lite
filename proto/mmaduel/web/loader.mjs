@@ -1,5 +1,7 @@
-// MMAWEB1 browser loader: the same content object as engine/v13/content13.mjs loadV13(), built from the two JSON files
-// the browser fetches (the engine reads them with node:fs). No rule lives here: check_web.mjs proves the result equals loadV13().
+// MMAWEB1 browser loader: the same content object as the engine's loadV15() (engine/v15/content15.mjs), built from the two JSON
+// files the browser fetches (the engine reads them with node:fs). No rule lives here: check_web.mjs proves the result equals loadV15().
+// V15MIX1: the Guard answer card(s) come after Basic Cover (v15g contentFrom15); rules.sigStyle (fighter -> meter) is read from
+// the fighters' signatures (v15 contentV15From), so the switch keys alone turn the meters on and off.
 export function buildContent(rulesJson, contentJson) {
   const cards = {}, basics = [];
   for (const c0 of contentJson.cards) {
@@ -9,15 +11,39 @@ export function buildContent(rulesJson, contentJson) {
     if (c.basic && c.kind !== 'REACTION') basics.push(c.id);
   }
   if (cards.basic_cover) basics.push('basic_cover');
+  for (const id of ['guard', 'guard_head', 'guard_body', 'guard_legs']) if (cards[id]) basics.push(id);
   const key = rulesJson.content.decks;
   if (!contentJson.decks[key]) throw new Error('no deck set ' + key);
-  return { name: key, cards, basics, fighters: contentJson.fighters, decks: JSON.parse(JSON.stringify(contentJson.decks[key])), rules: { ...rulesJson.rules } };
+  const sigStyle = {};
+  for (const [id, f] of Object.entries(contentJson.fighters)) if (f.signature) sigStyle[id] = f.signature.kind;
+  const rules = Object.keys(sigStyle).length ? { ...rulesJson.rules, sigStyle } : { ...rulesJson.rules };
+  return { name: key, cards, basics, fighters: contentJson.fighters, decks: JSON.parse(JSON.stringify(contentJson.decks[key])), rules };
 }
 
-// engineUrl: the folder that holds rules_v14.json (e.g. '../engine/').
-export async function loadBrowser(engineUrl) {
+// The owner's rulings (engine/rulings.json) on top of a loaded ruleset: the same keys, his values. check_web applies them to the
+// engine's content too, so the page and the engine still agree card for card.
+export function applyRulings(C, rulingsJson) {
+  if (!rulingsJson || !rulingsJson.rules) return C;
+  for (const k of Object.keys(rulingsJson.rules)) if (!(k in C.rules)) throw new Error('rulings.json: unknown rule key ' + k);
+  return { ...C, rules: { ...C.rules, ...rulingsJson.rules } };
+}
+
+// engineUrl: the folder that holds rules_v15.json (e.g. '../engine/').
+// V15MIX1: the page stays on v14 (READCARD1) by default; ?rules=v15 plays rules_v15.json (v14 + the Guard + the four style meters),
+// which did not pass every bar (docs/V15MIX1_RESULT.md) - switching the default is one line here once it does.
+export const RULES_DEFAULT = 'v14';
+// S607 owner: "add option to select versions that are not retired". The rule sets a player may pick on the pick screen (a
+// retired set - v12, v13 - is not listed). A new set goes live here: add it, with plain words for what it changes.
+export const RULESETS = [
+  { v: 'v14', name: 'LIVE', line: 'The rules the fight plays now (v1.4).' },
+  { v: 'v15', name: 'TEST', line: 'Next rules on trial (v1.5): GUARD as a third answer and a style meter for each fighter.' },
+];
+export const currentRules = () => { const q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('rules') : null; return RULESETS.some((r) => r.v === q) ? q : RULES_DEFAULT; };
+export const rulesFile = (v) => 'rules_' + (/^v1[45]$/.test(v || '') ? v : RULES_DEFAULT) + '.json';
+export async function loadBrowser(engineUrl, which = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('rules') : null) {
   const get = (f) => fetch(engineUrl + f, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
-  const rules = await get('rules_v14.json');   // S606: READCARD1's v14 - Reads come from the Study Him card
+  const rules = await get(rulesFile(which));
   const content = await get(rules.content.file);
-  return { C: buildContent(rules, content), version: rules.rules_version };
+  const rulings = await get('rulings.json');
+  return { C: applyRulings(buildContent(rules, content), rulings), version: rules.rules_version };
 }

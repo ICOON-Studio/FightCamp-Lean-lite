@@ -2,6 +2,7 @@
 an old floor.mjs beside a new moves.mjs after an edit and the page stayed on LOADING. This one tells the browser never
 to keep a file: a reload always plays the files on disk.  python proto/cardgame/serve.py [port]"""
 import http.server
+import json
 import os
 import sys
 
@@ -22,6 +23,28 @@ class NoCache(http.server.SimpleHTTPRequestHandler):
         if path.startswith('/deckref/'):   # S606 DECKREF1: /deckref/DECKREF1_breakdown.html is docs/deckref (the games breakdown)
             return os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'docs', 'deckref', path[len('/deckref/'):].split('?')[0].split('#')[0])
         return super().translate_path(path)
+
+    def do_POST(self):   # S607 HUD editor: the page saves its HUD layout to proto/mmaduel/web/hud_layout.json (the Godot screen reads it)
+        if self.path.split('?')[0] != '/mmaduel/hud_layout':
+            self.send_error(404)
+            return
+        n = int(self.headers.get('Content-Length') or 0)
+        if n <= 0 or n > 65536:
+            self.send_error(413)
+            return
+        try:
+            data = json.loads(self.rfile.read(n).decode('utf8'))
+            if not isinstance(data, dict) or not isinstance(data.get('pieces'), dict):
+                raise ValueError('no pieces')
+        except Exception:
+            self.send_error(400)
+            return
+        out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'mmaduel', 'web', 'hud_layout.json')
+        with open(out, 'w', encoding='utf8', newline='\n') as f:
+            json.dump(data, f, indent=1)
+            f.write('\n')
+        self.send_response(204)
+        self.end_headers()
 
 
 if __name__ == "__main__":

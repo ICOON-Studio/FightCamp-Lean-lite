@@ -70,6 +70,28 @@ export function answers(rules, rc) {
   const k = Object.keys(rc.reaction.answers);
   return (rules.narrow && !rc.basic ? k.slice(0, 1) : k).map((f) => FAM[f] || f);
 }
+// S607: the position box's names, for a new player (who is better off where).
+export const POS_TIP = {
+  STANDING: 'Both on your feet. Strikes, kicks, takedowns and clinch entries, each at its range (LONG, MID, CLOSE).',
+  CLINCH: 'Tied up standing. Knees, short punches, throws and takedowns, or the cage push. Break away to strike at range again.',
+  OPEN_GUARD: 'On the ground, the bottom man\'s legs are open. Top: strike or pass to a better position. Bottom: sweep, stand up or catch a submission.',
+  CLOSED_GUARD: 'On the ground, the bottom man\'s legs are locked around the top man. Top: strike or open it; bottom: sweeps and submissions.',
+  HALF_GUARD: 'On the ground, one of the top man\'s legs is trapped. Better for the top man than guard, but he cannot reach everything yet.',
+  SIDE_CONTROL: 'On the ground, the top man is across the chest, past the legs. Good for the top man: strikes, mount, submissions. Bottom: escape.',
+  MOUNT: 'The top man sits on the chest. The best place to strike from. The bottom man must escape or get hit.',
+  BACK_CONTROL: 'One man is behind the other. The best place for chokes. The man in front must escape.',
+  KNOCKDOWN: 'A man is down from a big hit. He gets up, or the other follows him to the ground.',
+};
+export const HOW_TO_PLAY = [
+  ['WIN', 'Knock him out (his HEAD to 0), stop him (BODY or LEGS to 0), make him tap (a submission at 3), or win more rounds with the judges. 3 rounds.'],
+  ['YOUR TURN', 'Click his head, body or legs on the stage to attack there, the floor to step, yourself to set up. Your cards go on the strip: 3 places, 3 points.'],
+  ['CARDS', 'Each card costs points (gold) and breath (green). Out of breath = fatigue. You draw 2 a turn and keep 7.'],
+  ['GO', 'GO plays your strip left to right. Each card can land, miss, be answered, or fizzle if the fight moved.'],
+  ['HIS TURN', 'His cards show as ?. You see only ATTACK or NO ATTACK. You have ONE answer for his whole turn: use it, or TAKE IT and wait for a bigger attack.'],
+  ['READ', 'Click a ? to Read it and see the exact card. After a Read, the right answer card (not Basic Cover) is a sure stop and hits him back. Earn Reads with Study Him.'],
+  ['STATUS', 'Damage brings statuses (rattled, winded, limping, gassed). Hover anything - every word and number explains itself.'],
+  ['HINT', 'HINT (bottom right) shows the card and the answer the computer would pick. Off, you choose everything yourself.'],
+];
 export const RES = {
   READ: { name: 'READ', does: 'Uncovers one ? of his turn: you see the exact card. A fitting answer card after a Read is a sure stop and hits him back 3.', get: 'Play Study Him (1 point, no breath, click yourself): +1 Read. You start with 1; 3 at most.' },
   ANSWER: { name: 'ANSWER', does: 'One answer a turn of his: an answer card (or Basic Cover) against one of his attacks.', get: 'Back at the start of each of his turns.' },
@@ -100,7 +122,24 @@ export const RES = {
   HEAD: { name: 'HEAD', does: '0 = knocked out. One hit of 5+ to the head = knockdown. 6 or less: -1 to hit.', get: '' },
   BODY: { name: 'BODY', does: '0 = stoppage. 10 or less: your recovery -1.', get: '' },
   LEGS: { name: 'LEGS', does: '0 = stoppage. Half or less: limping (steps back +1 breath, slips -1).', get: '' },
-  AP: { name: 'ACTION POINTS', does: 'A turn holds 3 points of cards on 4 slots; a 2-point card takes 2 slots.', get: 'Every turn.' },
+  AP: { name: 'ACTION POINTS', does: 'A turn holds 3 points of cards on 3 slots; a 2-point card takes 2 slots.', get: 'Every turn.' },
+  // V15MIX1: the Guard answer (rules_v15.json guardPool / guardPerHit / guardCtrl)
+  GUARD: { name: 'GUARD', does: 'Your third kind of answer. It puts a Guard of 3 on your whole body for his whole turn: every hit that lands loses 1 damage and the Guard loses 1, until it is empty. A takedown or a submission into it is 2 harder and also uses 1. What is left goes away when his turn ends.', get: 'Answer one of his attacks with GUARD (it uses your one answer, like Basic Cover). Best against many small hits; Basic Cover is better against one big shot.' },
+  // S607 owner: "check if the tooltip explains everything and all rules are clear for unexperienced players" - the words a
+  // new player met with no tip: the position box, the odds on the cards and answers, the four buttons, the log.
+  RANGE: { name: 'RANGE', does: 'How far apart you stand. Each strike reaches only some ranges (shown on the card): a jab reaches LONG and MID, a hook only CLOSE. Step cards (click the floor) change it.', get: '' },
+  REACH: { name: 'YOU REACH', does: 'The attacks you can play from where you are now. Change the range or position to reach others.', get: '' },
+  SUB: { name: 'SUBMISSION', does: 'A lock or choke in progress. It finishes the fight at 3. The man caught escapes with escape cards or ground moves.', get: '' },
+  HIT: { name: 'HIT %', does: 'The chance the strike lands if he does not stop it with an answer. Your speed, accuracy and focus raise it; his defense lowers it.', get: '' },
+  DMG: { name: 'DAMAGE', does: 'What a landed strike takes off his head, body or legs: the card number + your power bonus.', get: '' },
+  CRIT: { name: 'CRIT', does: 'A critical hit: the strike does the bigger number in brackets. The % is its chance when the strike lands.', get: '' },
+  WORKS: { name: 'WORKS %', does: 'The chance a takedown, clinch, sweep or submission step succeeds if he does not stop it.', get: '' },
+  FITS: { name: 'FITS / STOPS', does: 'You cannot see his card. FITS: the chance your answer is the right kind for it (a parry stops punches, not takedowns). STOPS: the chance it stops the attack fully. Read the ? first to know.', get: '' },
+  STOPS: { name: 'STOP CHANCE', does: 'Against the card you see: the chance your answer stops it fully, or only partly (less damage). SURE STOP: after a Read the right answer always stops it. +N BACK: damage your answer does to his head.', get: '' },
+  GO: { name: 'GO / PASS', does: 'GO plays the cards on your strip, left to right. Each can still miss, be answered, or fizzle (do nothing) if the fight moved. PASS plays nothing this turn.', get: '' },
+  TAKE: { name: 'TAKE IT', does: 'Do not answer this attack. Your one answer stays for a later attack of this turn.', get: '' },
+  GOON: { name: 'GO ON', does: 'Let this card play. It is not an attack, so there is nothing to answer.', get: '' },
+  FLOG: { name: 'FIGHT LOG', does: 'Every card played, by whom, and what it did. HE = him, YOU = you. Scroll to see older turns.', get: '' },
   CAGE: { name: 'CAGE PRESSURE', does: 'On the cage he cannot step back at 3; Cage Cut cards need it.', get: 'Cage Cut and landed pushes; stepping off or Pivot Out takes it away.' },
 };
 // Why a committed card did nothing when it came up (FIZZLE): two or three words.

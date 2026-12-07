@@ -23,7 +23,7 @@ fs.mkdirSync(DATA, { recursive: true });
 const TESTERS = JSON.parse(fs.readFileSync(path.join(here, 'testers.json'), 'utf8'));
 // S597: the page a tester lands on after sign-in - the card fight (owner: a link his brother plays with full art)
 const HOME = '/' + (process.env.HOME_PAGE || 'fight4.html');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.ogg': 'audio/ogg', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.ogg': 'audio/ogg', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.ttf': 'font/ttf' };   // S607: the Puncher's Chance page's fonts
 const HIDDEN = [/^tools\//i, /^site\//i, /(^|\/)\./, /^(switch|index|body)\.html$/i, /\.import$/i, /^(render\.yaml|package\.json|README\.md)$/i];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), now = () => new Date().toISOString();
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex'), sign = (s) => crypto.createHmac('sha256', KEY).update(s).digest('hex').slice(0, 32);

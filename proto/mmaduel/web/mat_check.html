@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>mat view check (S607)</title>
+<style>body{margin:0;background:#0a0f18;color:#ccd;font:14px sans-serif}.g{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px}.c{position:relative}.c b{position:absolute;left:8px;top:4px;color:#f5c542}svg{width:100%;display:block;background:#141b28}</style></head>
+<body><div class="g" id="g"></div>
+<script type="module">
+// S607: every ground position of the mat view, blue on top then red on top (a check page; not part of the game).
+import { composeMat, matFigure, matScene } from './stage_mat.mjs';
+import { COL } from './stage.mjs';
+const NS = 'http://www.w3.org/2000/svg';
+for (const pos of ['CLOSED_GUARD', 'OPEN_GUARD', 'HALF_GUARD', 'SIDE_CONTROL', 'MOUNT', 'BACK_CONTROL']) for (const top of [0, 1]) {
+  const d = document.createElement('div'); d.className = 'c'; d.innerHTML = '<b>' + pos + ' - ' + (top ? 'RED' : 'BLUE') + ' ON TOP</b>';
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 1920 490'); d.appendChild(svg); document.getElementById('g').appendChild(d);
+  matScene(svg);
+  const men = document.createElementNS(NS, 'g'); men.setAttribute('transform', 'translate(960 250) scale(1.45) translate(-960 -250)'); svg.appendChild(men);
+  const M = composeMat({ ground: { pos, top } });
+  for (const p of M.order) matFigure(men, M.joints[p], COL[p], p);
+  if (M.legsOver >= 0) matFigure(men, M.joints[M.legsOver], COL[M.legsOver], M.legsOver, false, true);
+  if (M.armsOver >= 0) matFigure(men, M.joints[M.armsOver], COL[M.armsOver], M.armsOver, true);
+}
+</script></body></html>

@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 GAME = HERE.parent
 SALT = "punchers-chance-test"
 PAGES = ["fight4.html", "agent4.html", "watch4.html", "order.html", "online.html", "head.html", "kick.html", "punch.html", "wait.html", "scene.html", "changelog.html"]
-SCRIPTS = ["ring_ui.js", "body_ui.js", "strip_ui.js", "version.js", "online_ui.js", "scenes.js", "scene_ui.js", "clock_ui.js", "hand_ui.js", "vtable.json", "vtable_wait.json", "fx.js", "fight4_hud.js", "cardface.js", "fight4_layers.js", "narrate4.js", "f4_strip.js", "layers_ui.js", "f4_hand.js", "f4_holo.js", "f4_hudc6.js", "f4_resolve.js", "f4_resolve_why.js", "fight4_combo.css", "narrate7.js", "narrate_beat.js", "narrate_booth.js", "narrate_css.js", "narrate_hist.js"]
+SCRIPTS = ["ring_ui.js", "body_ui.js", "strip_ui.js", "version.js", "online_ui.js", "scenes.js", "scene_ui.js", "clock_ui.js", "hand_ui.js", "vtable.json", "vtable_wait.json", "fx.js", "fight4_hud.js", "cardface.js", "fight4_layers.js", "narrate4.js", "f4_strip.js", "layers_ui.js", "f4_hand.js", "f4_holo.js", "f4_hudc6.js", "f4_resolve.js", "f4_resolve_why.js", "fight4_combo.css", "narrate7.js", "narrate_beat.js", "narrate_booth.js", "narrate_css.js", "narrate_hist.js", "f4_verdict.js"]
 CORE = ["fight4_rules.mjs", "fight4_bots.mjs"]   # S597: the card fight's rules + house bot (ES modules)
 
 
@@ -66,6 +66,21 @@ def main() -> None:
         html = (target / page).read_text(encoding="utf-8")
         for ref in re.findall(r"(?:from '\./|src=\"|href=\")([A-Za-z0-9_./-]+\.(?:m?js|css))", html):
             assert (target / ref).exists(), f"{page} loads {ref}, which the site copy does not have: add it to SCRIPTS / CORE"
+    # S607 owner ("also put it on for the online testing"): the Puncher's Chance card duel page, /mmaduel/web/mmaduel.html,
+    # with its engine (the page imports ../engine/*.mjs and fetches the rules JSON). Its HUD editor saves in the browser here.
+    shutil.rmtree(target / "mmaduel", ignore_errors=True)
+    md = GAME.parent / "mmaduel"
+    for sub in ["web", "engine"]:
+        for src in (md / sub).rglob("*"):
+            if src.is_file() and src.suffix.lower() in (".html", ".mjs", ".css", ".json", ".webp", ".png", ".ttf", ".txt") and not src.name.startswith("check_"):
+                dst = target / "mmaduel" / src.relative_to(md)
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dst)
+                n += 1
+    for js in (target / "mmaduel" / "web").glob("*.mjs"):   # every module the page imports is in the copy
+        for ref in re.findall(r"from '(\.{1,2}/[A-Za-z0-9_./-]+\.mjs)'", js.read_text(encoding="utf-8")):
+            dep = (js.parent / ref).resolve()
+            assert dep.exists(), f"mmaduel/web/{js.name} imports {ref}, which the site copy does not have"
     (target / "tools").mkdir(exist_ok=True)
     shutil.copy2(HERE / "rules.mjs", target / "tools" / "rules.mjs")
     (target / "site").mkdir(exist_ok=True)
