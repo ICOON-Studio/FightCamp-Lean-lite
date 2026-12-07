@@ -233,6 +233,56 @@
    "title": "Break down MMA Arena (owner installed it)",
    "brief": "ops/research/TASK_DECKREF1.md",
    "note": "754 cards WITH values (SkillData in sharedassets0 - CARDREF1 had missed it), 33 mechanics, 14 synergies, 31 progression, 291 fights; no play needed; workbook rebuilt (29 tabs)"
+  },
+  "DESIGNREV1_FABLE": {
+   "status": "landed",
+   "started": "2026-12-07T13:50",
+   "brief": "ops/research/TASK_DESIGNREV1.md",
+   "title": "Review the five-game breakdown and propose their own Puncher's Chance (fight, styles, progression, everything)",
+   "id": "DESIGNREV1_FABLE",
+   "seat": "claude",
+   "agent": "Fable 5.2 console worker (PC, tab c14 of S606)",
+   "note": "landed: ops/research/DESIGNREV1_FABLE.md (27 KB, all 8 sections + loops)"
+  },
+  "DESIGNREV1_ZIVA": {
+   "status": "running",
+   "started": "2026-12-07T13:50",
+   "brief": "ops/research/TASK_DESIGNREV1.md",
+   "title": "Review the five-game breakdown and propose their own Puncher's Chance (fight, styles, progression, everything)",
+   "id": "DESIGNREV1_ZIVA",
+   "seat": "ziva",
+   "agent": "Ziva chat (127.0.0.1:7012, editor hidden on wt/ZIVA_LEAN), chat_dafa9a84dffe8NuG8QiKXSLqbE",
+   "note": "first try failed (Godot bridge timeout on c2g_prepareCheckpoint); retried 14:01"
+  },
+  "DESIGNREV1_ARENA": {
+   "status": "landed",
+   "started": "2026-12-07T13:50",
+   "brief": "ops/research/TASK_DESIGNREV1.md",
+   "title": "Review the five-game breakdown and propose their own Puncher's Chance (fight, styles, progression, everything)",
+   "id": "DESIGNREV1_ARENA",
+   "seat": "arena",
+   "agent": "Arena chat https://arena.ai/agent/01a25057-0e6e-79c9-aec0-6aa30e79ad45 (his Chrome)",
+   "note": "landed: ops/research/DESIGNREV1_ARENA.md (20 KB), saved from the chat"
+  },
+  "DESIGNREV1_LUDO": {
+   "status": "landed",
+   "started": "2026-12-07T13:50",
+   "brief": "ops/research/TASK_DESIGNREV1.md",
+   "title": "Review the five-game breakdown and propose their own Puncher's Chance (fight, styles, progression, everything)",
+   "id": "DESIGNREV1_LUDO",
+   "seat": "ludo",
+   "agent": "Ask Ludo, new chat (his Chrome, app.ludo.ai/assistant)",
+   "note": "landed: ops/research/DESIGNREV1_LUDO.md (27 KB), saved from the chat"
+  },
+  "DESIGNREV1_DOLA": {
+   "status": "blocked",
+   "started": "2026-12-07T13:50",
+   "brief": "ops/research/TASK_DESIGNREV1.md",
+   "title": "Review the five-game breakdown and propose their own Puncher's Chance (fight, styles, progression, everything)",
+   "id": "DESIGNREV1_DOLA",
+   "seat": "dola",
+   "agent": "Dola (Cici app)",
+   "note": "NOT SENT: the app runs without its debug port 9333 - needs a restart with the port or his paste"
   }
  },
  "codex_budget": {
