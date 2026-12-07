@@ -1,0 +1,177 @@
+// MMAWEB1 turn UI: the board cells, the left panel (alternatives for a slot, your answers with odds, the hand, the drop),
+// the right panel (GO, points, stamina) and what each hover panel says. Numbers come from options.mjs (odds.mjs).
+import { cardOf, familyOf, oddsFor } from '../engine/v12/odds.mjs';
+import { pmod } from '../engine/v12/state.mjs';
+import { opp } from '../engine/v12/state.mjs';
+import { planOptions, forTarget, cardNumbers, whyNot, planAP, planSlots, readOptions, answerOptions, contestView, blindView, answerEffect, targetOf, projections } from './options.mjs';
+import { cardFace } from './board.mjs';
+import { TARGET, ZONE, FAM, POS, RES, does, answers } from './words.mjs';
+
+const pct = (v) => Math.round(v) + '%';
+const list = (rows, max = 4) => '<div class="olist' + (rows.length > 10 ? ' two three' : rows.length > max ? ' two' : '') + '">' + rows.join('') + '</div>';
+export function numLine(c, n, zone) {
+  if (!n) return '';
+  if (c.kind === 'STRIKE') return '<b>' + pct(n.hit) + '</b> · dmg <b class="dm">' + n.dmg + '</b>' + (zone ? ' · ' + ZONE[zone] : '');
+  if (n.chance != null) return '<b>' + pct(n.chance) + '</b> · ' + (c.kind === 'SUB' ? 'sub' : c.kind.toLowerCase().replace('_', ' '));
+  return '<span class="dw">' + does(c).split(' - ')[0] + '</span>';
+}
+const staTag = (n) => (n.sta ? '<span class="stag">' + n.sta + '</span>' : '') + (n.mom ? '<span class="mtag">' + n.mom + '</span>' : '');
+
+// ---- the board cells
+export function cells(U, s, q) {
+  const H = U.human, rows = [[], []], C = U.C.cards;
+  const empty = (num, hint) => ({ kind: 'empty', num, span: 1, hint });
+  const lay = (list) => { const out = []; let x = 0; for (const c of list.sort((a, b) => a.start - b.start)) { while (x < c.start) out.push(empty(++x)); out.push(c); x += c.span; } while (x < 4) out.push(empty(++x)); return out; };
+  const P = s.plan;
+  if (P) {
+    const own = P.pi === H ? 1 : 0, rd = q && q.t === 'read' ? readOptions(q.st, q.pi, q.k) : [];
+    rows[own] = lay(P.cards.map((x) => {
+      const show = P.pi === H || x.revealed, card = C[x.id], span = Math.min(x.width, 4 - x.start);
+      const st = U.decor.stamps[x.start];
+      const live = P.pi !== H && x.revealed && !x.resolved && q && q.st && q.st.plan ? hisOdds(q.st, P.pi, card, x.zone) : '';
+      const line = P.pi === H ? (U.decor.lines[x.start] || '') : live || (x.revealed && U.decor.odds[x.start] != null ? '<b>' + U.decor.odds[x.start] + '%</b>' + (x.zone ? ' · ' + ZONE[x.zone] : '') : x.zone && x.revealed ? ZONE[x.zone] : '');
+      const c = { start: x.start, span, num: x.start + 1, kind: show ? 'card' : 'q', card: show ? card : null, tell: show ? null : x.tell, line, stamp: st,
+        cur: U.decor.cur === x.start, read: x.readBy ? (P.pi === H ? 'him' : 'you') : null };
+      if (!show && rd.includes(x.start) && q && q.t === 'read') { c.act = 'read:' + x.start; c.hint = 'CLICK: READ'; }
+      return c;
+    }));
+    rows[1 - own] = lay(Object.entries(U.decor.answers).map(([k, a]) => ({ start: +k, span: a.span || 1, num: +k + 1, kind: 'answer', card: C[a.id], stamp: a.stamp, line: a.line || '' })));
+  } else if (q && q.t === 'commit') {
+    let x = 0;
+    rows[1] = U.draft.map((d, i) => {
+      const c = cardOf(q.st, d.iid), span = Math.max(1, c.ap), n = cardNumbers(q.st, q.pi, U.draft.slice(0, i), d.iid, d.zone);
+      const cell = { start: x, span, num: x + 1, kind: 'card', card: c, line: numLine(c, n, d.zone) + staTag(n), act: 'slot:' + i, sel: U.focus === i };
+      x += span; return cell;
+    });
+    rows[1] = lay(rows[1]);
+    for (const c of rows[1]) if (c.kind === 'empty') c.hint = c.num === x + 1 ? 'CLICK HIM' : '';
+    rows[0] = lay([]);
+  } else { rows[0] = lay([]); rows[1] = lay([]); }
+  return rows;
+}
+
+// ---- the left panel
+function optRow(o, act, sel, extra = '') {
+  const c = o.card;
+  return '<div class="orow' + (sel ? ' sel' : '') + '" data-act="' + act + '" data-tip="card:' + c.id + '"><div class="ocard">' + cardFace(c) + '</div><div class="otext"><div class="on">' + c.name.toUpperCase() + (o.zone ? ' <small>' + ZONE[o.zone] + '</small>' : '') + '</div>'
+    + '<div class="onums">' + (c.kind === 'STRIKE' ? '<span><b>' + pct(o.n.hit) + '</b> hit</span><span><b class="dm">' + o.n.dmg + '</b> dmg</span><span><b>' + pct(o.n.crit) + '</b> crit <small>(' + o.n.critDmg + ')</small></span>' : o.n.chance != null ? '<span><b>' + pct(o.n.chance) + '</b> works</span>' : '<span class="dw">' + does(c) + '</span>')
+    + '<span class="stag">' + o.n.sta + '</span>' + (o.n.mom ? '<span class="mtag">' + o.n.mom + '</span>' : '') + '</div>' + extra + '</div></div>';
+}
+export function leftPanel(U, s, q) {
+  if (!q) return '<div class="ptitle">' + (s.over ? 'FIGHT OVER' : s.active === U.human ? 'YOUR CARDS PLAY OUT' : 'HIS CARDS PLAY OUT') + '</div><div class="pnote">Space: faster</div>';
+  if (q.t === 'discard') {
+    const f = q.st.f[q.pi];
+    return '<div class="ptitle">' + f.hand.length + ' CARDS · KEEP ' + q.st.rules.handLimit + '</div><div class="pnote">Drop one card.</div>'
+      + list(f.hand.map((iid) => { const c = cardOf(q.st, iid); return '<div class="orow" data-act="drop:' + iid + '" data-tip="card:' + c.id + '"><div class="ocard">' + cardFace(c) + '</div><div class="otext"><div class="on">' + c.name.toUpperCase() + '</div><div class="onums"><span class="dw">' + (c.kind === 'REACTION' ? 'answer: ' + answers(q.st.rules, c).join(', ') : does(c)) + '</span></div></div></div>'; }));
+  }
+  if (q.t === 'read' || q.t === 'react') return answerPanel(U, q);
+  // commit
+  const st = q.st, pi = q.pi;
+  if (U.handOpen) {
+    const opts = planOptions(st, pi, U.draft), seen = new Set(), rows = [];
+    for (const iid of st.f[pi].hand.concat(st.f[pi].basics)) {
+      const c = cardOf(st, iid);
+      if (seen.has(c.id) || (c.basic && c.kind === 'REACTION')) continue; seen.add(c.id);
+      const o = forTarget(opts.filter((x) => x.id === c.id), opts.find((x) => x.id === c.id)?.target)[0];
+      if (c.basic && !o) continue;
+      rows.push(o ? optRow(o, 'add:' + opts.indexOf(o), false) : '<div class="orow off" data-tip="card:' + c.id + '"><div class="ocard">' + cardFace(c) + '</div><div class="otext"><div class="on">' + c.name.toUpperCase() + (c.basic ? ' <small>basic</small>' : '') + '</div><div class="onums"><span class="why">' + whyNot(st, pi, U.draft, iid).toUpperCase() + '</span></div></div></div>');
+    }
+    return '<div class="ptitle">YOUR HAND <small>' + st.f[pi].hand.length + ' cards + the basics you can use</small></div>' + list(rows);
+  }
+  if (U.focus >= 0 && U.draft[U.focus]) {
+    const k = U.focus, d = U.draft[k], alts = forTarget(planOptions(st, pi, U.draft.slice(0, k)), d.target);
+    return '<div class="ptitle">' + TARGET[d.target] + ' · SLOT ' + (slotStart(st, U.draft, k) + 1) + '</div><div class="pnote">Click another card to swap it.</div>'
+      + list(alts.map((o, i) => optRow(o, 'alt:' + i, o.iid === d.iid && o.zone === d.zone || (o.id === cardOf(st, d.iid).id && o.zone === d.zone)))) + '<div class="pbtns"><span class="btn ghost" data-act="remove">TAKE IT OFF</span></div>';
+  }
+  if (U.msg) return '<div class="ptitle">' + TARGET[U.msg.target] + '</div><div class="pwhy">' + U.msg.text + '</div>' + hint(st, pi, U, true);
+  return '<div class="ptitle">YOUR TURN</div>' + hint(st, pi, U);
+}
+const slotStart = (st, draft, k) => draft.slice(0, k).reduce((n, x) => n + Math.max(1, cardOf(st, x.iid).ap), 0);
+function hint(st, pi, U, short = false) {
+  const opts = planOptions(st, pi, U.draft), by = {};
+  for (const o of opts) (by[o.target] = by[o.target] || []).push(o.card.name);
+  const t = ['head', 'body', 'legs', 'floor', 'self'].filter((k) => !short || by[k]).map((k) => '<div class="hrow' + (by[k] ? '' : ' off') + '" data-act="tgt:' + k + '"><b>' + TARGET[k] + '</b><span>' + (by[k] ? [...new Set(by[k])].slice(0, 4).join(', ') : 'nothing now') + '</span></div>').join('');
+  return (short ? '<div class="pnote">You can reach:</div>' : '<div class="pnote">Click him on the stage - his head, body or legs. The floor to step, yourself to set up. The best card goes in; click it to swap.</div>') + '<div class="hlist">' + t + '</div>';
+}
+function answerPanel(U, q) {
+  const st = q.st, d = q.pi, k = q.k, s = st.plan.cards[k], atk = s.tell === 'ATTACK', rd = q.t === 'read' ? readOptions(st, d, k) : [];
+  const head = '<div class="ptitle">HIS SLOT ' + (s.start + 1) + ' · <span class="' + (atk ? 'atk' : 'noatk') + '">' + (atk ? 'ATTACK' : 'NO ATTACK') + '</span></div>';
+  const readLine = rd.length ? '<div class="readline" data-tip="res:READ"><span class="eyei"></span>READ: click a ? above to see his card <b>' + st.f[d].reads + ' left</b></div>' : '';
+  if (!atk) return head + '<div class="pnote">Nothing to answer here. GO ON, or Read a later ? first.</div>' + readLine;
+  const known = s.revealed, c = known ? cardOf(st, s.iid) : null, opts = q.t === 'react' ? [...new Set(q.opts.map((i) => st.inst[i]))].map((id) => q.opts.find((i) => st.inst[i] === id)) : answerOptions(st, d);
+  const intro = known ? '<div class="pknown">' + cardFace(c) + '<div><b>HIS ' + c.name.toUpperCase() + '</b> <small>' + (FAM[familyOf(c, s.zone)] || '') + '</small><br>' + hisOdds(st, opp(d), c, s.zone) + ' if you take it</div></div>' : '<div class="pnote">You cannot see the card. Answer blind, Read it, or take it.</div>';
+  const rows = opts.map((iid) => {
+    const rc = cardOf(st, iid), eff = answerEffect(st, d, iid, c);
+    let nums;
+    if (known) {
+      const v = contestView(st, d, k, iid);
+      nums = v.fam === 'FEINT' ? '<span class="why">A FEINT · answer it and he gets +1 momentum</span>'
+        : !v.fit ? '<span class="why">WRONG ANSWER · does not stop a ' + (FAM[v.fam] || 'this') + '</span>'
+        : v.sure ? '<span><b>100%</b> sure stop</span><span class="back">+' + v.back + ' to his head</span>'
+        : '<span><b>' + v.full + '%</b> ' + eff.full + '</span><span><b>' + v.partial + '%</b> ' + eff.partial + '</span>' + (v.back ? '<span class="back">+' + v.back + ' back</span>' : '');
+    } else {
+      const b = blindView(st, d, k, iid);
+      nums = '<span><b>' + b.fit + '%</b> fits</span><span><b>~' + b.full + '%</b> stops</span><span class="dw">' + answers(st.rules, rc).join(', ') + '</span>';
+    }
+    return '<div class="orow" data-act="ans:' + iid + '" data-tip="card:' + rc.id + '"><div class="ocard">' + cardFace(rc) + '</div><div class="otext"><div class="on">' + rc.name.toUpperCase() + (rc.basic ? ' <small>basic</small>' : '') + '</div><div class="onums">' + nums + '</div></div></div>';
+  });
+  const tok = st.f[d].token > 0;
+  return head + intro + readLine + (tok ? list(rows, known ? 3 : 4) : '<div class="pwhy">ANSWER USED this turn</div>');
+}
+
+// His card's numbers against you at this moment (oddsFor on the live state, the resolver's own function).
+export function hisOdds(st, a, c, zone) {
+  const od = oddsFor(st, a, c, zone);
+  if (c.kind === 'STRIKE') return '<b>' + od.hit + '%</b> lands · <b class="dm">' + Math.max(0, c.dmg + pmod(st.f[a].s.power)) + '</b> dmg';
+  if (c.kind === 'FEINT') return 'a fake - his next strike +1 to hit';
+  return od && od.chance != null ? '<b>' + od.chance + '%</b> works' : '';
+}
+// ---- the right panel
+export function rightPanel(U, s, q) {
+  const speed = '<span class="btn ghost small" data-act="speed" data-tip="res:SPEED">SPEED ' + U.speed + 'x</span>';
+  if (q && q.t === 'commit') {
+    const st = q.st, pi = q.pi, ap = planAP(st, U.draft), sl = planSlots(st, U.draft), P = projections(st, pi, U.draft)[0];
+    return '<div class="gobox"><span class="btn go" data-act="go">' + (U.draft.length ? 'GO' : 'PASS') + '</span>'
+      + '<div class="apline" data-tip="res:AP">' + Array.from({ length: st.rules.ap }, (_, i) => '<i class="' + (i < ap ? 'on' : '') + '"></i>').join('') + '<span>' + (st.rules.ap - ap) + (st.rules.ap - ap === 1 ? ' POINT' : ' POINTS') + ' LEFT · ' + (st.rules.slots - sl) + (st.rules.slots - sl === 1 ? ' SLOT' : ' SLOTS') + '</span></div>'
+      + '<div class="staline" data-tip="res:STA">STAMINA <b>' + st.f[pi].sta + '</b> → <b>' + P.f[pi].sta + '</b></div></div>'
+      + '<div class="rbtns"><span class="btn ghost' + (U.handOpen ? ' on' : '') + '" data-act="hand">HAND · ' + st.f[pi].hand.length + '</span>' + speed + '</div>';
+  }
+  if (q && (q.t === 'read' || q.t === 'react')) {
+    const st = q.st, d = q.pi;
+    const tl = st.plan.cards[q.k].tell === 'ATTACK';
+    return '<div class="hisbox"><div class="hb1">HIS TURN</div><div class="hb3 ' + (tl ? 'atk' : '') + '">SLOT ' + (st.plan.cards[q.k].start + 1) + ' · ' + (tl ? 'ATTACK' : 'NO ATTACK') + '</div><div class="hb2" data-tip="res:ANSWER">YOUR ANSWER <b>' + (st.f[d].token > 0 ? 'READY' : 'USED') + '</b></div>'
+      + '<div class="hb2" data-tip="res:READ">READS <b>' + st.f[d].reads + '</b></div>'
+      + (tl ? '<span class="btn take" data-act="take">TAKE IT</span><div class="hb4">no answer - keep it for a later attack</div>' : '<span class="btn go" data-act="goon">GO ON</span>') + '</div><div class="rbtns">' + speed + '</div>';
+  }
+  if (q && q.t === 'discard') return '<div class="hisbox"><div class="hb1 you">DROP ONE</div><div class="hb2">a hand holds ' + q.st.rules.handLimit + ' cards at the end of your turn</div></div><div class="rbtns">' + speed + '</div>';
+  return '<div class="hisbox"><div class="hb1 ' + (s.active === U.human ? 'you' : '') + '">' + (s.over ? '' : s.active === U.human ? 'YOUR CARDS' : 'HIS CARDS') + '</div></div><div class="rbtns">' + speed + '</div>';
+}
+
+// ---- hover panels
+export function tipFor(U, key) {
+  const [kind, a, b, c] = key.split(':');
+  if (kind === 'res') {
+    const X = { ...RES, TURNS: { name: 'TURNS', does: 'Each round both men get 4 turns, one after the other (blue yours, red his).', get: '' },
+      JUDGES: { name: 'THE JUDGES', does: 'Three judges score each round: damage, knockdowns, takedowns, positions, submission attempts. A level round goes to raw damage, then control, then momentum.', get: '' },
+      SPEED: { name: 'SPEED', does: 'How fast the cards play out. Space skips ahead.', get: '' } }[a];
+    if (!X) return null;
+    return { title: X.name, rows: [], foot: X.does + (X.get ? '<br><span class="tget">' + X.get + '</span>' : '') };
+  }
+  if (kind === 'q') return { title: 'HIS CARD - HIDDEN', rows: [], foot: (a === 'ATTACK' ? 'ATTACK: a strike, takedown, clinch or feint comes here.' : 'NO ATTACK: a step, set-up or breath.') + '<br>A Read uncovers it. The speed of the card stays hidden.' };
+  if (kind === 'card') {
+    const card = U.C.cards[a];
+    if (!card) return null;
+    const rows = [];
+    if (card.kind === 'REACTION') rows.push(['stops', answers(U.C.rules, card).join(', ')]);
+    else {
+      if (card.kind === 'STRIKE') rows.push(['damage', card.dmg + ' + power', 'dm']);
+      rows.push(['points', card.ap], ['stamina', card.sta, 'sg']);
+      if (card.mom) rows.push(['momentum', card.mom]);
+      const where = card.source_positions.includes('STANDING') ? (card.ranges.length ? card.ranges.join(' / ').toLowerCase() : 'standing') : card.source_positions.map((p) => POS[p.replace(/_(TOP|BOTTOM)$/, '')] || p).filter((x, i, l) => l.indexOf(x) === i).slice(0, 3).join(', ');
+      rows.push(['from', where]);
+    }
+    return { title: card.name.toUpperCase(), rows, foot: card.kind === 'REACTION' ? 'Your answer on his turn.' : does(card) };
+  }
+  return null;
+}
+export { targetOf, opp };

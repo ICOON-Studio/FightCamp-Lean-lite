@@ -1,0 +1,153 @@
+// MMAWEB1 stage: the cage and two clean silhouettes in the position the engine says (standing at its range, clinch,
+// knockdown, the six ground positions with who is on top). Click zones: his head / body / legs, yourself, the floor.
+// Nothing is written on or near the men: the position words live in the stage corner badge (play.mjs).
+const NS = 'http://www.w3.org/2000/svg';
+const FLOOR = 440, CX = 960;
+export const COL = [{ main: '#3d7fe0', dark: '#24508f', shorts: '#13284d', glove: '#0d1424' }, { main: '#d9534a', dark: '#8f2f2a', shorts: '#4a1412', glove: '#1a0d0c' }];
+
+// A standing pose, facing right, feet origin (local x, y up negative). Joints: h head, n neck, p pelvis, kf/ff front knee/foot,
+// kb/fb back knee/foot, ef/hf front elbow/hand, eb/hb back elbow/hand.
+const STAND = { h: [20, -318], n: [8, -287], p: [-6, -168], kf: [36, -90], ff: [66, 0], kb: [-42, -86], fb: [-74, 0], ef: [50, -232], hf: [74, -284], eb: [24, -222], hb: [46, -296] };
+const CLINCH = { h: [46, -300], n: [30, -272], p: [-6, -166], kf: [30, -88], ff: [54, 0], kb: [-44, -84], fb: [-78, 0], ef: [74, -238], hf: [104, -272], eb: [62, -226], hb: [98, -254] };
+const local = (pose, ox, dir) => Object.fromEntries(Object.entries(pose).map(([k, [x, y]]) => [k, [ox + dir * x, FLOOR + y]]));
+// Ground compositions in stage coordinates: B = bottom man (back on the mat, head to the left), T = top man.
+const G = {
+  CLOSED_GUARD: {
+    B: { h: [742, 398], n: [776, 398], p: [930, 396], kf: [1012, 316], ff: [1078, 300], kb: [992, 330], fb: [1062, 318], ef: [820, 330], hf: [880, 300], eb: [800, 350], hb: [860, 330] },
+    T: { h: [912, 246], n: [944, 268], p: [1060, 336], kf: [1036, 422], ff: [1132, 432], kb: [1066, 424], fb: [1160, 434], ef: [900, 334], hf: [862, 368], eb: [920, 340], hb: [884, 376] } },
+  OPEN_GUARD: {
+    B: { h: [742, 398], n: [776, 398], p: [930, 396], kf: [986, 322], ff: [1032, 340], kb: [968, 336], fb: [1012, 364], ef: [820, 340], hf: [870, 312], eb: [800, 356], hb: [852, 336] },
+    T: { h: [930, 236], n: [960, 258], p: [1076, 330], kf: [1052, 420], ff: [1148, 432], kb: [1082, 422], fb: [1176, 434], ef: [918, 326], hf: [884, 360], eb: [940, 332], hb: [904, 368] } },
+  HALF_GUARD: {
+    B: { h: [742, 400], n: [776, 400], p: [930, 398], kf: [990, 340], ff: [1050, 370], kb: [1010, 410], fb: [1110, 420], ef: [810, 350], hf: [850, 320], eb: [790, 366], hb: [830, 344] },
+    T: { h: [860, 300], n: [890, 312], p: [1010, 346], kf: [1000, 424], ff: [1096, 432], kb: [1046, 424], fb: [1140, 434], ef: [850, 356], hf: [810, 380], eb: [870, 366], hb: [834, 390] } },
+  SIDE_CONTROL: {
+    B: { h: [742, 404], n: [776, 404], p: [930, 402], kf: [1010, 380], ff: [1090, 420], kb: [1000, 400], fb: [1086, 426], ef: [800, 360], hf: [840, 330], eb: [780, 380], hb: [810, 360] },
+    T: { h: [760, 322], n: [796, 330], p: [920, 330], kf: [960, 424], ff: [1052, 430], kb: [900, 426], fb: [990, 434], ef: [820, 384], hf: [790, 404], eb: [840, 388], hb: [812, 408] } },
+  MOUNT: {
+    B: { h: [742, 404], n: [776, 404], p: [930, 402], kf: [1010, 404], ff: [1100, 424], kb: [1000, 410], fb: [1094, 428], ef: [800, 352], hf: [830, 316], eb: [780, 370], hb: [806, 340] },
+    T: { h: [880, 206], n: [890, 238], p: [916, 352], kf: [860, 424], ff: [946, 432], kb: [884, 426], fb: [970, 434], ef: [840, 300], hf: [798, 352], eb: [860, 306], hb: [818, 360] } },
+  BACK_CONTROL: {
+    B: { h: [866, 246], n: [884, 276], p: [948, 392], kf: [870, 352], ff: [790, 424], kb: [886, 366], fb: [812, 428], ef: [850, 330], hf: [870, 296], eb: [866, 340], hb: [890, 306] },
+    T: { h: [952, 226], n: [966, 258], p: [1030, 388], kf: [930, 352], ff: [860, 404], kb: [950, 372], fb: [884, 414], ef: [910, 276], hf: [872, 262], eb: [930, 300], hb: [880, 290] } },
+};
+const DOWN = { h: [-74, -150], n: [-62, -122], p: [0, -34], kf: [64, -86], ff: [126, 0], kb: [54, -40], fb: [118, -4], ef: [-24, -96], hf: [8, -120], eb: [-76, -64], hb: [-96, -4] };
+
+// Where each man stands, from a snapshot (or a live state): { joints: [j0, j1], label } for seats 0 / 1.
+export function compose(s) {
+  if (s.ground) {
+    const g = G[s.ground.pos] || G.OPEN_GUARD, top = s.ground.top, j = [];
+    j[top] = g.T; j[1 - top] = g.B;
+    return { joints: j, ground: true };
+  }
+  if (s.kd) {
+    const down = s.kd.down, j = [];
+    const dx = down === 0 ? 860 : 1060, sx = down === 0 ? 1140 : 780;
+    j[down] = local(DOWN, dx, down === 0 ? 1 : -1);
+    j[1 - down] = local(STAND, sx, down === 0 ? -1 : 1);
+    return { joints: j, kd: true };
+  }
+  if (s.clinch) return { joints: [local(CLINCH, CX - 76, 1), local(CLINCH, CX + 76, -1)] };
+  const gap = { LONG: 440, MID: 310, CLOSE: 220 }[s.range] || 310;
+  return { joints: [local(STAND, CX - gap / 2, 1), local(STAND, CX + gap / 2, -1)] };
+}
+
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const seg = (g, a, b, w, col) => el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: col, 'stroke-width': w, 'stroke-linecap': 'round' }, g);
+function figure(parent, j, c, seat) {
+  const g = el('g', { class: 'fig', 'data-seat': seat }, parent);
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k];
+  const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  const d = sub(j.p, j.n), L = Math.hypot(d[0], d[1]) || 1, u = [d[0] / L, d[1] / L], v = [-u[1], u[0]];
+  const poly = (pts, fill) => el('polygon', { points: pts.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '), fill, stroke: fill, 'stroke-width': 7, 'stroke-linejoin': 'round' }, g);
+  const glove = (p) => el('circle', { cx: p[0], cy: p[1], r: 10, fill: c.glove }, g);
+  // far arm and far leg, darker
+  seg(g, j.n, j.eb, 17, c.dark); seg(g, j.eb, j.hb, 14, c.dark); glove(j.hb);
+  seg(g, j.p, j.kb, 25, c.dark); seg(g, j.kb, j.fb, 18, c.dark);
+  seg(g, lerp(j.p, j.kb, 0.02), lerp(j.p, j.kb, 0.42), 29, c.shorts);
+  // torso: shoulders 24 wide each side, waist 18
+  const sh = add(j.n, u, 6), w0 = lerp(j.n, j.p, 0.78);
+  poly([add(sh, v, 24), add(j.p, v, 18), add(j.p, v, -18), add(sh, v, -24)], c.main);
+  poly([add(w0, v, 19.5), add(add(j.p, u, 10), v, 19), add(add(j.p, u, 10), v, -19), add(w0, v, -19.5)], c.shorts);
+  seg(g, j.p, j.kf, 25, c.main); seg(g, j.kf, j.ff, 18, c.main);
+  seg(g, lerp(j.p, j.kf, 0.02), lerp(j.p, j.kf, 0.42), 29, c.shorts);
+  seg(g, j.n, lerp(j.n, j.h, 0.55), 17, c.main);
+  el('circle', { cx: j.h[0], cy: j.h[1], r: 23, fill: c.main }, g);
+  seg(g, j.n, j.ef, 17, c.main); seg(g, j.ef, j.hf, 14, c.main); glove(j.hf);
+  return g;
+}
+// Click zones on one man: head, body, legs (or the whole man for 'self').
+function zones(parent, j, who, onPick) {
+  const g = el('g', { class: 'zones ' + who }, parent);
+  const add = (target, make) => {
+    const z = el('g', { class: 'zone', 'data-target': target }, g);
+    make(z);
+    z.addEventListener('click', (e) => { e.stopPropagation(); onPick(target); });
+  };
+  const thick = (z, a, b, w) => el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], 'stroke-width': w, 'stroke-linecap': 'round', class: 'zs' }, z);
+  if (who === 'him') {
+    add('legs', (z) => { thick(z, j.p, j.kf, 46); thick(z, j.kf, j.ff, 40); thick(z, j.p, j.kb, 46); thick(z, j.kb, j.fb, 40); });
+    add('body', (z) => { const a = [j.n[0] + (j.p[0] - j.n[0]) * 0.12, j.n[1] + (j.p[1] - j.n[1]) * 0.12]; thick(z, a, j.p, 76); });
+    add('head', (z) => el('circle', { cx: j.h[0], cy: j.h[1], r: 38, class: 'zs' }, z));
+  } else add('self', (z) => { thick(z, j.n, j.p, 76); thick(z, j.p, j.kf, 46); thick(z, j.kf, j.ff, 40); thick(z, j.p, j.kb, 46); thick(z, j.kb, j.fb, 40); el('circle', { cx: j.h[0], cy: j.h[1], r: 38, class: 'zs' }, z); });
+  return g;
+}
+function cage(svg) {
+  const d = el('defs', {}, svg);
+  const pat = el('pattern', { id: 'mesh', width: 22, height: 22, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, d);
+  el('line', { x1: 0, y1: 0, x2: 0, y2: 22, stroke: '#9aa7b8', 'stroke-width': 1.2, opacity: 0.22 }, pat);
+  el('line', { x1: 0, y1: 0, x2: 22, y2: 0, stroke: '#9aa7b8', 'stroke-width': 1.2, opacity: 0.22 }, pat);
+  const mat = el('linearGradient', { id: 'mat', x1: 0, y1: 0, x2: 0, y2: 1 }, d);
+  el('stop', { offset: 0, 'stop-color': '#5d6673' }, mat); el('stop', { offset: 1, 'stop-color': '#aab2bd' }, mat);
+  el('rect', { x: 0, y: 40, width: 1920, height: 330, fill: 'url(#mesh)' }, svg);
+  for (const x of [170, 610, 1310, 1750]) el('rect', { x: x - 9, y: 30, width: 18, height: 352, fill: '#1b2230' }, svg);
+  el('rect', { x: 0, y: 28, width: 1920, height: 14, fill: '#1b2230' }, svg);
+  el('path', { d: 'M -40 490 L 120 372 L 1800 372 L 1960 490 Z', fill: 'url(#mat)' }, svg);
+  el('ellipse', { cx: CX, cy: 438, rx: 380, ry: 34, fill: 'none', stroke: '#c9ced6', 'stroke-width': 3, opacity: 0.5 }, svg);
+}
+
+export class Stage {
+  constructor(host, onPick) {
+    this.host = host; this.onPick = onPick; this.armed = false;
+    this.svg = el('svg', { viewBox: '0 0 1920 490', class: 'stage-svg' });
+    host.appendChild(this.svg);
+    cage(this.svg);
+    this.floor = el('rect', { x: 0, y: 372, width: 1920, height: 118, class: 'floorzone', 'data-target': 'floor' }, this.svg);
+    this.floor.addEventListener('click', () => this.armed && this.onPick('floor'));
+    this.men = el('g', { class: 'men' }, this.svg);
+    this.fx = el('g', { class: 'fxlayer' }, this.svg);
+    this.joints = null; this.key = '';
+  }
+  arm(on) { this.armed = on; this.svg.classList.toggle('armed', on); }
+  draw(s, human = 0) {
+    const C = compose(s), key = JSON.stringify(C.joints);
+    if (key === this.key) return;
+    this.key = key; this.joints = C.joints;
+    this.men.innerHTML = '';
+    const order = C.ground ? [s.ground.top === 0 ? 1 : 0, s.ground.top] : [0, 1];
+    if (C.ground && s.ground.pos === 'BACK_CONTROL') order.reverse();
+    for (const p of order) figure(this.men, C.joints[p], COL[p === human ? 0 : 1], p);
+    zones(this.men, C.joints[human], 'you', (t) => this.armed && this.onPick(t));
+    zones(this.men, C.joints[1 - human], 'him', (t) => this.armed && this.onPick(t));
+    this.men.classList.remove('fade'); void this.men.getBBox(); this.men.classList.add('fade');
+  }
+  // Short strike lines where a hit lands + a small shake of the man hit. No glow.
+  hit(victim, zone, big = false) {
+    if (!this.joints) return;
+    const j = this.joints[victim], at = zone === 'HEAD' ? j.h : zone === 'LEGS' ? j.kf : [(j.n[0] + j.p[0]) / 2, (j.n[1] + j.p[1]) / 2];
+    const g = el('g', { class: 'strike' + (big ? ' big' : '') }, this.fx);
+    const n = big ? 7 : 5;
+    for (let i = 0; i < n; i++) {
+      const a = (Math.PI * 2 * i) / n + 0.3, r0 = big ? 34 : 26, r1 = big ? 78 : 56;
+      el('line', { x1: at[0] + Math.cos(a) * r0, y1: at[1] + Math.sin(a) * r0, x2: at[0] + Math.cos(a) * r1, y2: at[1] + Math.sin(a) * r1 }, g);
+    }
+    setTimeout(() => g.remove(), 520);
+    const f = this.men.querySelector('.fig[data-seat="' + victim + '"]');
+    if (f) { f.classList.remove('shake'); void f.getBBox(); f.classList.add('shake'); }
+  }
+  // Highlight the zones the player can click now (his head / body / legs that have options; self; floor).
+  enable(targets) {
+    for (const z of this.svg.querySelectorAll('.zone')) z.classList.toggle('on', targets.has(z.dataset.target));
+    this.floor.classList.toggle('on', targets.has('floor'));
+  }
+}

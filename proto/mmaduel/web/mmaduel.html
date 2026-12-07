@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>MMA Duel - Puncher's Chance</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="mmaduel.css"></head>
+<body>
+<div id="frame">
+  <div id="top"><div id="pYou" class="pan you"></div><div id="mid"></div><div id="pHim" class="pan him"></div></div>
+  <div id="stagebox"><div id="stage"></div><div id="badge"></div></div>
+  <div id="board">
+    <div id="hdr"></div>
+    <div id="left" class="panel"></div>
+    <div id="rows">
+      <div class="rowwrap"><div id="labHim" class="rlab him"></div><div id="rowHim" class="row"></div></div>
+      <div class="rowwrap"><div id="labYou" class="rlab you"></div><div id="rowYou" class="row"></div></div>
+    </div>
+    <div id="right" class="panel"></div>
+  </div>
+  <div id="fxlayer"></div>
+  <div id="pick" class="overlay hidden"></div>
+  <div id="end" class="overlay hidden"></div>
+  <div id="ver" data-tip="res:CHANGES"></div>
+  <div id="loading">LOADING</div>
+</div>
+<script type="module" src="play.mjs"></script>
+</body></html>

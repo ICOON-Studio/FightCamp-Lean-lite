@@ -1,0 +1,32 @@
+// MMAWEB1: the pick screen (your fighter, his fighter, the seed) and the end screen (who won, how, the cards, the numbers).
+import { STYLE, METHOD } from './words.mjs';
+import { CHANGES, VERSION } from './version.mjs';
+import { FIGHTERS } from './duel.mjs';
+
+const STATS = [['power', 'POWER'], ['speed', 'SPEED'], ['accuracy', 'ACCURACY'], ['wrestling', 'WRESTLING'], ['grappling', 'GRAPPLING'], ['defense', 'DEFENSE'], ['cardio', 'CARDIO']];
+function fcard(C, fid, side, sel) {
+  const F = C.fighters[fid], st = STYLE[fid];
+  return '<div class="fpick ' + side + (sel ? ' sel' : '') + '" data-act="pick:' + side + ':' + fid + '"><div class="fpaint" style="background-image:url(img/' + st.paint + '.webp)"></div>'
+    + '<div class="fname">' + F.name.toUpperCase() + '</div><div class="fline">' + st.line + '</div><div class="fstats">'
+    + STATS.map(([k, l]) => '<div><span>' + l + '</span><i>' + Array.from({ length: 5 }, (_, i) => '<b class="' + (i < F.stats[k] ? 'on' : '') + '"></b>').join('') + '</i></div>').join('') + '</div></div>';
+}
+export function pickHTML(C, P) {
+  return '<div class="ptop"><div class="title">MMA DUEL</div><div class="sub">The tuned rules (v' + C.rulesVersion + ') against the computer. Pick your fighter, then his.</div></div>'
+    + '<div class="prow"><div class="plab you">YOU</div>' + FIGHTERS.map((f) => fcard(C, f, 'you', P.you === f)).join('') + '</div>'
+    + '<div class="prow"><div class="plab him">HIM</div>' + FIGHTERS.map((f) => fcard(C, f, 'him', P.him === f)).join('') + '</div>'
+    + '<div class="pgo"><span class="seed" data-tip="res:SEED">BOUT No. <input id="seedIn" value="' + P.seed + '" spellcheck="false"></span><span class="btn ghost" data-act="reseed">NEW No.</span><span class="btn go" data-act="fight">FIGHT</span></div>'
+    + '<div class="chg"><b>v' + VERSION + '</b> ' + CHANGES[0][1] + '</div>';
+}
+export function endHTML(U, st) {
+  const o = st.over, H = U.human, win = o.winner === H ? 'YOU WIN' : o.winner < 0 ? 'DRAW' : 'HE WINS';
+  const cls = o.winner === H ? 'you' : o.winner < 0 ? 'even' : 'him';
+  const tot = (p, k) => st.score.reduce((a, r) => a + (k === 'dmg' ? r[p].dmg.HEAD + r[p].dmg.BODY + r[p].dmg.LEGS : r[p][k]), 0);
+  const rows = [['DAMAGE DONE', 'dmg'], ['KNOCKDOWNS', 'kd'], ['TAKEDOWNS', 'td'], ['POSITIONS WON', 'adv'], ['SUBMISSION TRIES', 'sub']]
+    .map(([l, k]) => '<tr><td class="you">' + tot(H, k) + '</td><th>' + l + '</th><td class="him">' + tot(1 - H, k) + '</td></tr>').join('');
+  const cards = o.cards ? '<div class="cards">' + Object.entries(o.cards).map(([n, t]) => '<span>' + n.toLowerCase() + ' judge <b class="you">' + t[H] + '</b>-<b class="him">' + t[1 - H] + '</b></span>').join('') + '</div>' : '';
+  const ko = o.method !== 'DECISION' && o.method !== 'DRAW';
+  return '<div class="ebox ' + cls + '"><div class="ewin">' + win + '</div><div class="ehow">' + (METHOD[o.method] || o.method) + (ko ? ' · ROUND ' + o.round : ' · ' + st.rules.rounds + ' ROUNDS') + '</div>' + cards
+    + '<table class="etab"><tr><td class="you">' + U.names[H].toUpperCase() + '</td><th></th><td class="him">' + U.names[1 - H].toUpperCase() + '</td></tr>' + rows + '</table>'
+    + '<div class="ebtns"><span class="btn go" data-act="rematch">REMATCH</span><span class="btn" data-act="again">NEW BOUT</span><span class="btn ghost" data-act="picker">PICK FIGHTERS</span></div>'
+    + '<div class="eseed">Bout No. ' + U.seed + ' - the same number deals the same cards.</div></div>';
+}

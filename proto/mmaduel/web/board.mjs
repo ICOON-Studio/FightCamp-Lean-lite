@@ -1,0 +1,37 @@
+// MMAWEB1 board: the classic two rows - his 4 slots on top, yours below. Render only: play.mjs builds the cells.
+// Cell: { span, kind: 'empty'|'q'|'card'|'answer', num, id, card, tell, line, stamp: {txt, cls}, read, cur, act, hint, sel }
+import { ART } from './words.mjs';
+
+const ICON = {
+  MOVE: '<path d="M8 32h36M34 20l12 12-12 12" />', DISENGAGE: '<path d="M32 50V14M20 26l12-12 12 12" />', STANDUP: '<path d="M32 50V14M20 26l12-12 12 12" />',
+  ESCAPE: '<path d="M14 44c10-22 26-28 36-28M40 8l10 8-8 10" />', RECOVERY: '<path d="M32 12v40M12 32h40" />',
+  SETUP: '<path d="M32 8l6 18h18l-14 11 5 18-15-11-15 11 5-18L8 26h18z" />', SPECIAL: '<path d="M32 8l6 18h18l-14 11 5 18-15-11-15 11 5-18L8 26h18z" />',
+  MOMENTUM: '<path d="M36 6L14 36h16l-4 22 24-32H34z" />', FEINT: '<path d="M10 40c8-20 20-20 26-8s16 12 22-8" />',
+  REACTION: '<path d="M32 6l22 8v16c0 14-10 24-22 28C20 54 10 44 10 30V14z" />', CAGE: '<path d="M14 10v44M50 10v44M14 22h36M14 42h36M24 32h26M40 24l10 8-10 8" />',
+};
+export function cardFace(card, opts = {}) {
+  const art = ART[card.id];
+  const pic = art ? '<div class="art" style="background-image:url(img/cards/' + art + '.webp)"></div>'
+    : '<div class="art ic ' + card.kind.toLowerCase() + '"><svg viewBox="0 0 64 64">' + (ICON[card.kind] || ICON.SETUP) + '</svg></div>';
+  return pic + '<div class="cname">' + card.name.toUpperCase() + '</div>' + (opts.line ? '<div class="cnums">' + opts.line + '</div>' : '');
+}
+function cellHTML(c, row) {
+  const cls = ['slot', 's' + (c.span || 1), c.kind];
+  if (c.cur) cls.push('cur'); if (c.act) cls.push('click'); if (c.sel) cls.push('sel');
+  if (c.tell) cls.push(c.tell === 'ATTACK' ? 'atk' : 'noatk');
+  let inner = '<div class="snum">' + c.num + '</div>';
+  if (c.kind === 'q') inner += '<div class="qm">?</div><div class="tell">' + (c.tell === 'ATTACK' ? 'ATTACK' : 'NO ATTACK') + '</div>' + (c.hint ? '<div class="hint">' + c.hint + '</div>' : '');
+  else if (c.kind === 'card' || c.kind === 'answer') inner += cardFace(c.card, { line: c.line });
+  else inner += c.hint ? '<div class="hint big">' + c.hint + '</div>' : '';
+  if (c.read) inner += '<div class="eye" data-tip="res:READ"><svg viewBox="0 0 64 40"><path d="M2 20C14 4 50 4 62 20 50 36 14 36 2 20z"/><circle cx="32" cy="20" r="8"/></svg>' + (c.read === 'him' ? 'HE READ IT' : 'READ') + '</div>';
+  if (c.stamp) inner += '<div class="stamp ' + (c.stamp.cls || '') + '">' + c.stamp.txt + '</div>';
+  const tip = c.card && (c.kind !== 'q') ? ' data-tip="card:' + c.card.id + ':' + row + ':' + (c.num - 1) + '"' : c.kind === 'q' ? ' data-tip="q:' + (c.tell || '') + '"' : '';
+  return '<div class="' + cls.join(' ') + '"' + tip + (c.act ? ' data-act="' + c.act + '"' : '') + '>' + inner + '</div>';
+}
+// rows: [hisCells, yourCells]; each a list covering 4 slots (span 2 cells count twice).
+export function renderBoard(root, rows, labels) {
+  root.querySelector('#rowHim').innerHTML = rows[0].map((c) => cellHTML(c, 'him')).join('');
+  root.querySelector('#rowYou').innerHTML = rows[1].map((c) => cellHTML(c, 'you')).join('');
+  root.querySelector('#labHim').innerHTML = labels[0];
+  root.querySelector('#labYou').innerHTML = labels[1];
+}

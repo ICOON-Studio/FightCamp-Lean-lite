@@ -17,6 +17,8 @@ class NoCache(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, path):   # S574: /octagon/... is proto/octagon (the card game's engine) from any root
         if path.startswith('/octagon/'):
             return os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'octagon', path[len('/octagon/'):].split('?')[0].split('#')[0])
+        if path.startswith('/mmaduel/'):   # S606 MMAWEB1: /mmaduel/web/mmaduel.html is proto/mmaduel (the page + its engine)
+            return os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'mmaduel', path[len('/mmaduel/'):].split('?')[0].split('#')[0])
         return super().translate_path(path)
 
 

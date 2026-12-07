@@ -1,0 +1,37 @@
+{
+ "1_pick": {
+  "bad": [],
+  "over": [],
+  "clipped": 0
+ },
+ "2_his_turn_all_q": {
+  "bad": [],
+  "over": [],
+  "clipped": 0
+ },
+ "3_read_uncovers": {
+  "bad": [],
+  "over": [],
+  "clipped": 0
+ },
+ "4_answer_with_odds": {
+  "bad": [],
+  "over": [],
+  "clipped": 0
+ },
+ "5_ground": {
+  "bad": [],
+  "over": [],
+  "clipped": 0
+ },
+ "6_knockdown": {
+  "bad": [],
+  "over": [],
+  "clipped": 0
+ },
+ "7_end": {
+  "bad": [],
+  "over": [],
+  "clipped": 0
+ }
+}

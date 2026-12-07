@@ -172,13 +172,14 @@
   },
   "MMAWEB1": {
    "id": "MMAWEB1",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c8 of S606, wt/mmaweb1 branch mmaweb1)",
    "started": "2026-12-07T07:14",
    "eta": "3-5 h",
    "title": "Play MMA Duel: a web fight page on the tuned rules (v13), his 4-over-4 board, click the body, v the LOOKAHEAD bot",
-   "brief": "ops/research/TASK_MMAWEB1.md"
+   "brief": "ops/research/TASK_MMAWEB1.md",
+   "note": "S606: merged 5e7142718 - MMAWEB CHECK 3773/3773, 20/20 playtest bouts; page v0.606.1 on the 8797 server (/mmaduel/web/mmaduel.html), first ops-board button; figures are drawn silhouettes (no MMA pose art)"
   }
  },
  "codex_budget": {

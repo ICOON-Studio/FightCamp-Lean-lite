@@ -1,0 +1,132 @@
+// MMAWEB1 check (node, no browser): node proto/mmaduel/web/check_web.mjs
+// (a) the page's game loop (duel.mjs), driven with bot answers for BOTH seats on 16 seeds, gives the same event log as the
+//     engine's runMatch (v12/run.mjs's bout: same seeds, same LOOKAHEAD bots, rules_v13) - the page adds no rule;
+//     plus the browser loader builds the same content object as loadV13().
+// (b) every option the page offers is in the engine's legal list: strip options pass commitPlan and are exactly the
+//     first-level entries of enumeratePlans; answers are the engine's reactOptions; Read slots follow resolveSlot's rule.
+// (c) the odds shown equal odds.mjs: hit / crit / chance against oddsFor on enumeratePlans' own projections, the
+//     contest against reactionScore - the resolver's attack score, and the first card's hit against the ODDS the engine
+//     logs when it resolves.
+// Prints MMAWEB CHECK: <passed>/<total>.
+import { readFileSync } from 'node:fs';
+import { loadV13, RULES_FILE } from '../engine/v13/content13.mjs';
+import { runMatch, defaultDiscard, commitPlan } from '../engine/v12/turn.mjs';
+import { makeLookahead } from '../engine/v12/bots.mjs';
+import { enumeratePlans } from '../engine/v12/sim.mjs';
+import { cloneState, opp } from '../engine/v12/state.mjs';
+import { cardOf, oddsFor, reactionScore, contestOdds, attackScore, ctrlAtt, reactionFits } from '../engine/v12/odds.mjs';
+import { reactOptions } from '../engine/v12/resolve.mjs';
+import { hashSeed } from '../engine/rng.mjs';
+import { buildContent } from './loader.mjs';
+import { Duel, FIGHTERS } from './duel.mjs';
+import { planOptions, readOptions, answerOptions, contestView, cardNumbers, projections } from './options.mjs';
+
+const C = loadV13();
+let pass = 0, total = 0;
+const fails = [];
+const ok = (cond, what) => { total++; if (cond) pass++; else if (fails.length < 30) fails.push(what); };
+const sortKeys = (v) => (Array.isArray(v) ? v.map(sortKeys) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sortKeys(v[k])])) : v);
+
+// loader
+const rj = JSON.parse(readFileSync(RULES_FILE, 'utf8'));
+const cjs = JSON.parse(readFileSync(new URL('../engine/' + rj.content.file, import.meta.url), 'utf8'));
+ok(JSON.stringify(sortKeys(buildContent(rj, cjs))) === JSON.stringify(sortKeys(C)), 'loader: buildContent != loadV13');
+
+const key = (c, z) => c.id + ':' + (z || '-');
+function checkCommit(q, tag) {
+  const { st, pi } = q;
+  const opts = planOptions(st, pi, []);
+  // (b) the set of offered first cards == enumeratePlans' first-level set (by card id + target)
+  const plans = enumeratePlans(st, pi, 100000);
+  const first = new Map();
+  for (const p of plans) if (p.length === 1) first.set(key(cardOf(st, p[0].iid), p[0].zone), p[0]);
+  const offered = new Set(opts.map((o) => key(o.card, o.zone)));
+  ok(offered.size === first.size && [...first.keys()].every((k) => offered.has(k)), tag + ' offered set != enumeratePlans ' + [...offered].join(',') + ' vs ' + [...first.keys()].join(','));
+  for (const o of opts) {
+    const s = cloneState(st); s.log = null;
+    ok(commitPlan(s, pi, [{ iid: o.iid, zone: o.zone }]) === null, tag + ' commitPlan refused ' + key(o.card, o.zone));
+    // (c) the numbers against oddsFor on enumeratePlans' projection of the same one-card plan
+    const e = first.get(key(o.card, o.zone));
+    if (!e) continue;
+    const od = oddsFor(e.proj, pi, o.card, o.zone);
+    if (o.card.kind === 'STRIKE') ok(od.hit === o.n.hit && od.crit === o.n.crit, tag + ' odds ' + o.id + ' ' + od.hit + '/' + od.crit + ' v ' + o.n.hit + '/' + o.n.crit);
+    else if (od && od.chance != null) ok(od.chance === o.n.chance, tag + ' chance ' + o.id + ' ' + od.chance + ' v ' + o.n.chance);
+  }
+  // two-card plans: the second card's numbers on enumeratePlans' projection after the first
+  let n2 = 0;
+  for (const p of plans) {
+    if (p.length !== 2 || n2 >= 6) continue;
+    const c = cardOf(st, p[1].iid), od = oddsFor(p[1].proj, pi, c, p[1].zone);
+    if (!od) continue;
+    n2++;
+    const m = cardNumbers(st, pi, [{ iid: p[0].iid, zone: p[0].zone }], p[1].iid, p[1].zone);
+    ok(c.kind === 'STRIKE' ? m.hit === od.hit && m.crit === od.crit : m.chance === od.chance, tag + ' 2nd-card odds ' + c.id);
+    const s = cloneState(st); s.log = null;
+    ok(commitPlan(s, pi, [{ iid: p[0].iid, zone: p[0].zone }, { iid: p[1].iid, zone: p[1].zone }]) === null, tag + ' 2-card plan refused');
+    const later = planOptions(st, pi, [{ iid: p[0].iid, zone: p[0].zone }]);
+    ok(later.some((o) => o.iid === p[1].iid || (o.id === c.id && o.zone === p[1].zone)), tag + ' 2nd card not offered ' + c.id);
+  }
+  return opts;
+}
+function checkDefence(q, tag) {
+  const { st, pi: d, k } = q;
+  const P = st.plan, a = opp(d), s = P.cards[k], c = cardOf(st, s.iid);
+  // (b) Read slots: every one maps to a card j >= k not uncovered yet; and every such card is offered
+  const rs = readOptions(st, d, k);
+  for (const t of rs) { const j = P.cards.findIndex((x) => t >= x.start && t < x.start + x.width); ok(j >= k && !P.cards[j].revealed, tag + ' read slot ' + t); }
+  ok(st.f[d].reads <= 0 || rs.length === P.cards.filter((x, j) => j >= k && !x.revealed).length, tag + ' read slots missing');
+  // (b) answers == the engine's reactOptions (by card id), and (at react) == the engine's offered opts
+  const ans = answerOptions(st, d), eng = st.f[d].token > 0 ? reactOptions(st, d) : [];
+  const ids = (l) => [...new Set(l.map((i) => st.inst[i]))].sort().join(',');
+  ok(ids(ans) === ids(eng), tag + ' answers ' + ids(ans) + ' v ' + ids(eng));
+  if (q.t === 'react') ok(ids(ans) === ids(q.opts), tag + ' answers v opts');
+  // (c) a known card: FULL / PARTIAL / FAIL from the resolver's own pieces
+  if (s.revealed && s.tell === 'ATTACK') {
+    const att = c.kind === 'STRIKE' ? attackScore(st, a, c, false) : ctrlAtt(st, a, c);
+    for (const iid of ans) {
+      const rc = cardOf(st, iid), v = contestView(st, d, k, iid);
+      if (reactionFits(st, rc, c, s.zone) == null) { ok(v.fail === 100, tag + ' misfit not FAIL'); continue; }
+      if (v.sure) { ok(s.readBy && !(st.rules.stakesSpecOnly && rc.basic), tag + ' sure wrongly'); continue; }
+      const o = contestOdds(reactionScore(st, d, rc, c, s.zone) - att);
+      ok(o.full === v.full && o.partial === v.partial && o.fail === v.fail, tag + ' contest ' + rc.id + ' v ' + c.id);
+    }
+  }
+}
+
+const t0 = Date.now();
+let bouts = 0, sameLogs = 0, oddsLog = 0;
+for (let i = 0; i < 16; i++) {
+  const seed = hashSeed('mmaweb1', i), fa = FIGHTERS[i % 4], fb = FIGHTERS[(i >> 2) % 4], human = i % 2;
+  const ref = runMatch(C, fa, fb, makeLookahead(hashSeed(seed, 'a')), makeLookahead(hashSeed(seed, 'b')), seed, {}).st;
+  const duel = new Duel(C, { fa, fb, seed, human });
+  const hb = makeLookahead(hashSeed(seed, human === 0 ? 'a' : 'b'));
+  const firstShown = []; // (c) the first card's hit shown at commit, to meet the ODDS the engine logs
+  let q = duel.run(), n = 0;
+  while (q) {
+    const tag = 'seed ' + i + ' q' + n++;
+    let v;
+    if (q.t === 'commit') {
+      const opts = checkCommit(q, tag);
+      v = hb.commit(q.st, q.pi);
+      if (v.length) { const o = opts.find((x) => x.iid === v[0].iid && x.zone === v[0].zone) || opts.find((x) => x.id === cardOf(q.st, v[0].iid).id && x.zone === v[0].zone); if (o && o.card.kind === 'STRIKE') firstShown.push({ actNo: q.st.actNo, id: o.id, hit: o.n.hit }); }
+    } else if (q.t === 'read') { checkDefence(q, tag); v = hb.read(q.st, q.pi, q.k); }
+    else if (q.t === 'react') { checkDefence(q, tag); v = hb.react(q.st, q.pi, q.k, q.opts); }
+    else v = defaultDiscard(q.st, q.pi);
+    q = duel.answer(v);
+  }
+  bouts++;
+  const same = JSON.stringify(ref.log) === JSON.stringify(duel.log);
+  ok(same, 'seed ' + i + ' event log differs from runMatch');
+  if (same) sameLogs++;
+  for (const fs of firstShown) {
+    const ev = duel.log.find((e) => e.t === 'ODDS' && e.a === fs.actNo && e.p === human && e.card === fs.id && e.hit != null);
+    const slot = duel.log.find((e) => e.t === 'SLOT' && e.a === fs.actNo && e.p === human && e.k === 0);
+    if (!ev || !slot || slot.card !== fs.id) continue;
+    oddsLog++;
+    ok(ev.hit === fs.hit, 'seed ' + i + ' act ' + fs.actNo + ' shown hit ' + fs.hit + ' v logged ' + ev.hit);
+  }
+}
+console.log('bouts', bouts, '| logs equal to runMatch', sameLogs + '/' + bouts, '| first-card hit v logged ODDS', oddsLog, '|', ((Date.now() - t0) / 1000).toFixed(1) + 's');
+for (const f of fails) console.log('FAIL', f);
+console.log('MMAWEB CHECK: ' + pass + '/' + total);
+process.exitCode = pass === total ? 0 : 1;
