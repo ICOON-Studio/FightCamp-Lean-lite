@@ -9,7 +9,7 @@
 //     logs when it resolves.
 // Prints MMAWEB CHECK: <passed>/<total>.
 import { readFileSync } from 'node:fs';
-import { loadV13, RULES_FILE } from '../engine/v13/content13.mjs';
+import { loadV14 as loadV13, RULES_FILE14 as RULES_FILE } from '../engine/v14/content14.mjs';   // S606: the page plays v14
 import { runMatch, defaultDiscard, commitPlan } from '../engine/v12/turn.mjs';
 import { makeLookahead } from '../engine/v12/bots.mjs';
 import { enumeratePlans } from '../engine/v12/sim.mjs';

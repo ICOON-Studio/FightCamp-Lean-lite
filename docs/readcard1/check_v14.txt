@@ -1,0 +1,14 @@
+PASS K0 every READCARD1 key is off in RULES_V12 and in rules_v13.json (v12 / v13 behaviour unchanged)
+PASS K1 STUDY: Study Him (basic, 1 point, 0 breath, no attack) earns 1 Read; capped at readsMax; once an activation  [reads 1, at the cap 3]
+PASS K2 LAND: a landed FAST strike earns the attacker 1 Read (1), a landed non-FAST one only under 2; two landed FAST strikes in one turn earn 1  [jab landed 33, two landed 41]
+PASS K3 FEINT: a feint he does not bite on earns the feinter 1 Read; a feint he bites on earns none
+PASS K4 STOP: a FULL by a specialist earns the defender 1 (1); Basic Cover FULL only under 2; a FULL a Read made sure earns none (1, 2)  [specialist FULL 39, cover FULL 19/19]
+PASS K5 ROUND: the round won on the balanced card earns readEarnRound at the bell; a level round earns none  [winner 1, level 0/0]
+PASS K6 the cap: in 40 bouts with every source on and no free grant, no fighter ever holds more than readsMax, at most one earn per source per turn  [562 earns, 0 over the cap, 0 twice a turn]
+PASS K7 v14 loads from rules_v14.json: every key described, content_v14.json is the patches applied to content_v13.json, decks validate, slots stays 4  [55 keys, arm STUDY+START1+STAKE3, patches STUDY]
+PASS K8 Reads come only from the earn sources when the free grant is off: with reads0 0 and readsPerRound 0, every Read held at a turn start is earned minus spent (and on the final: 1 + earned - spent)  [grant off: 212 earned, 92 spent, 0 mismatches; final: 0 mismatches]
+PASS K9 the farm plan (Study Him, never attack, Read and answer) and the answer-only plan stay below thinking on the final rows (best deck <= 60 and below LOOKAHEAD on every deck)  [farm 8.4 / 1.4, answer-only 2.5, LOOKAHEAD min 44.8]
+PASS K10 the bots price the Read card: the never-Read bot (held Read worth 0) never plays Study Him, the thinking bot does  [thinking 42, never-Read 0]
+PASS K11 the dominated-card audit on the final content: no deck card is dominated by another card it sits beside; the only dominated cards are basics under the deck Step In (kept: the drawn upgrade)  [step_in>step_in_basic, step_in>close_distance]
+PASS K12 v13 unchanged by one log line: run13 trial --final (three pairs) matches docs/mmacore4/trial_FINAL.txt  [570 lines]
+READCARD1 CHECK: 13/13

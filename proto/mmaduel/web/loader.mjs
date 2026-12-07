@@ -14,10 +14,10 @@ export function buildContent(rulesJson, contentJson) {
   return { name: key, cards, basics, fighters: contentJson.fighters, decks: JSON.parse(JSON.stringify(contentJson.decks[key])), rules: { ...rulesJson.rules } };
 }
 
-// engineUrl: the folder that holds rules_v13.json (e.g. '../engine/').
+// engineUrl: the folder that holds rules_v14.json (e.g. '../engine/').
 export async function loadBrowser(engineUrl) {
   const get = (f) => fetch(engineUrl + f, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
-  const rules = await get('rules_v13.json');
+  const rules = await get('rules_v14.json');   // S606: READCARD1's v14 - Reads come from the Study Him card
   const content = await get(rules.content.file);
   return { C: buildContent(rules, content), version: rules.rules_version };
 }

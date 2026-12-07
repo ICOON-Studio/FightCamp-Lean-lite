@@ -5,7 +5,9 @@ import { opp, logEv, recovery, drawOne, cloneState, newRoundScore, roundOrder, c
 import { cardOf, canPlay } from './odds.mjs';
 import { resolveSlot } from './resolve.mjs';
 import { decideBout } from '../v11/judges.mjs';
-import { decideBout13 } from '../v13/judge13.mjs';
+import { decideBout13, roundEdge } from '../v13/judge13.mjs';
+import { PROFILES } from '../v11/judges.mjs';
+import { earnRead } from './resolve.mjs';
 
 export const width = (c) => Math.max(1, c.ap);
 export function startActivation(st) {
@@ -129,6 +131,10 @@ export function advance(st) {
   logEv(st, 'ROUND_END', { sta: st.f.map((f) => f.sta), fat: st.f.map((f) => f.fat), hp: st.f.map((f) => [f.head, f.body, f.legs]), at: here(st) });
   if (R.mustScore) st.score[st.round - 1].forEach((s, p) => { s.mom = st.f[p].mom; }); // MMACORE4: momentum at the bell
   if (st.round >= R.rounds) { if (R.mustScore || R.boutTiebreak) decideBout13(st); else decideBout(st); return; }
+  if (R.readEarnRound) { // READCARD1: the round's winner on the balanced card (must-score tiebreak) earns readEarnRound Reads at the bell
+    const e = roundEdge({ ...R, mustScore: true }, st.score[st.round - 1], PROFILES.BALANCED);
+    if (e.win >= 0) earnRead(st, e.win, 'round', R.readEarnRound);
+  }
   for (const f of st.f) {
     f.sta = Math.min(R.maxSta, f.sta + R.breakSta); f.fat = Math.max(0, f.fat - R.breakFat); f.mom = Math.max(0, f.mom - R.breakMom);
     f.reads = Math.min(R.readsMax, f.reads + R.readsPerRound); f.onceRound = []; f.roundArm = {}; f.recycled = []; f.bodyRound = 0;

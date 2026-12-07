@@ -46,6 +46,18 @@ def tables():
             f = os.path.join(HERE, s, p + '.csv')
             if os.path.exists(f):
                 out.append((label, n, read_csv(f)))
+    # S606 DESIGNREV1: the designers' own Puncher's Chance, side by side (ops/research/DESIGNREV1_COMPARE.md)
+    cmp_md = os.path.join(HERE, '..', '..', 'ops', 'research', 'DESIGNREV1_COMPARE.md')
+    if os.path.exists(cmp_md):
+        h, rows = md_tables(cmp_md)[0]
+        out.append(('Designs compared', 'Designers (their own game)', [h] + rows))
+        notes, sec = [['Section', 'Point']], ''
+        for line in open(cmp_md, encoding='utf-8'):
+            if line.startswith('## '):
+                sec = line[3:].strip()
+            elif sec and (line[:2].strip('0123456789.') == '' or line.startswith('- ')) and line.strip():
+                notes.append([sec, line.strip().lstrip('-').lstrip('0123456789.').strip()])
+        out.append(('Agree / split', 'Designers (their own game)', notes))
     return out
 
 

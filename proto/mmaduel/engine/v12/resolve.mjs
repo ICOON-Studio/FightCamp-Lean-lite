@@ -43,11 +43,27 @@ function changeRange(st, dir) {
   st.range = order[Math.max(0, Math.min(2, order.indexOf(st.range) + (dir === 'AWAY' ? -1 : 1)))];
 }
 
+// READCARD1 (v14): Reads earned by play. earnRead gives fighter p one Read from source src, at most one per source per
+// activation, never above readsMax (a Read earned at the cap is logged with got: false). Every source is a rule key that is
+// off (undefined / 0) in v12 and v13, so their logs do not move.
+export function earnRead(st, p, src, n = 1) {
+  const f = st.f[p], tag = st.actNo + ':' + src, mine = (f.earned || '').split('|');
+  if (mine.includes(tag)) return false;
+  f.earned = (mine[0] && mine[0].startsWith(st.actNo + ':') ? f.earned + '|' : '') + tag;
+  const got = Math.max(0, Math.min(n, st.rules.readsMax - f.reads));
+  f.reads += got;
+  logEv(st, 'READ_EARN', { p, src, got });
+  return got > 0;
+}
 // The reaction contest (5): FULL / PARTIAL / FAIL from the published odds; a reaction that does not answer the family FAILS.
 function contestRx(st, d, rc, c, zone, att, sure) {
   const fit = reactionFits(st, rc, c, zone);
   const res = fit == null ? 'FAIL' : sure ? 'FULL' : rollContest(st, reactionScore(st, d, rc, c, zone) - att, st.rules.coverCap ? rc : null);
   logEv(st, 'CONTEST', { p: d, card: rc.id, vs: c.id, res, fit: fit != null, fam: familyOf(c, zone) });
+  // READCARD1 readEarnStop: 1 = a FULL by a specialist card earns the defender a Read, 2 = any FULL (Basic Cover too);
+  // a FULL that a Read already made sure never earns (the Read paid readStakes); 3 = a specialist FULL, sure or not.
+  const E = st.rules.readEarnStop;
+  if (E && res === 'FULL' && (E === 2 || !rc.basic) && (!sure || E === 3)) earnRead(st, d, 'stop');
   return res;
 }
 
@@ -80,6 +96,8 @@ function strike(st, a, c, zone, rc, sure0) {
   dmg = Math.max(0, dmg - mit);
   if (crit) logEv(st, 'CRIT', { p: a, card: c.id });
   applyDamage(st, a, d, zone, dmg);
+  // READCARD1 readEarnLand: 1 = a landed FAST strike (jab, body jab, teep: finding the range) earns a Read, 2 = any landed strike
+  if (st.rules.readEarnLand && !st.over && dmg > 0 && (st.rules.readEarnLand === 2 || c.timing === 'FAST')) earnRead(st, a, 'land');
   combo(f); f.landed++; f.lastFamily = c.family;
   if (c.family === 'PUNCH') { f.punches++; if (f.arm.pw && f.punches === 2) { f.arm.pwReady = true; f.arm.pwDmg = true; } }
   if (zone === 'LEGS') { f.legHits++; if (f.arm.chop && f.legHits === 2) o.chop = 2; }
@@ -207,6 +225,7 @@ function special(st, a, c) {
     case 'PRESSURE_BURST': f.mom -= c.mom; f.momSpent += c.mom; f.arm.burst = c.amount; logEv(st, 'MOM_SPENT', { p: a, card: c.id }); break;
     case 'CHAIN_DRIVE': f.mom -= c.mom; f.momSpent += c.mom; f.arm.chain = c.amount; logEv(st, 'MOM_SPENT', { p: a, card: c.id }); break;
     case 'PIVOT_OUT': st.cage = { on: -1, n: 0 }; logEv(st, 'PIVOT_OUT', { p: a }); break;
+    case 'STUDY': earnRead(st, a, 'study', c.amount || 1); break; // READCARD1: the Read card (content_v14 only)
   }
 }
 
@@ -268,7 +287,7 @@ export function resolveSlot(st, ctl, k) {
     case 'STRIKE': out = strike(st, a, c, s.zone, rc, !!st.rules.readStakes && readHere); break;
     case 'FEINT':
       if (rc) { f.mom = Math.min(st.rules.momMax, f.mom + 1); logEv(st, 'BAITED', { p: a, by: rc.id }); }
-      else f.exposed = true;
+      else { f.exposed = true; if (st.rules.readEarnFeint) earnRead(st, a, 'feint'); } // READCARD1 readEarnFeint: a feint he did not bite on
       f.lastFamily = 'FEINT';
       break;
     case 'MOVE': move(st, a, c); break;

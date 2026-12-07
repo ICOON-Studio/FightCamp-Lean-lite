@@ -168,7 +168,7 @@ export function makeDefender({ reads = true, oracle = false } = {}) {
 }
 
 // ---------------- the bots ----------------
-export function makeLookahead(seed, { k1 = 3, k2 = 8, top = 6, reads = true, oracle = false, react = true } = {}) {
+export function makeLookahead(seed, { k1 = 3, k2 = 8, top = 6, reads = true, oracle = false, react = true, readW } = {}) {
   const rng = makeRng(seed), def = makeDefender({ reads: reads && !oracle, oracle });
   const simDef = tellDefender();
   return {
@@ -179,14 +179,14 @@ export function makeLookahead(seed, { k1 = 3, k2 = 8, top = 6, reads = true, ora
       const seeds1 = Array.from({ length: k1 }, () => rng.u32());
       const scored = plans.map((p) => {
         const sp = stripPlan(p);
-        let v = 0; for (const s of seeds1) v += simulate(st, pi, sp, makeRng(s), simDef);
+        let v = 0; for (const s of seeds1) v += simulate(st, pi, sp, makeRng(s), simDef, readW);
         return { sp, v: v / k1 };
       });
       scored.sort((x, y) => y.v - x.v);
       const seeds2 = Array.from({ length: k2 }, () => rng.u32());
       let best = scored[0], bv = -Infinity;
       for (const s of scored.slice(0, top)) {
-        let v = s.v * k1; for (const x of seeds2) v += simulate(st, pi, s.sp, makeRng(x), simDef);
+        let v = s.v * k1; for (const x of seeds2) v += simulate(st, pi, s.sp, makeRng(x), simDef, readW);
         v /= k1 + k2;
         if (v > bv) { bv = v; best = s; }
       }

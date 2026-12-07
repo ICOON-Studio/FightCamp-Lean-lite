@@ -1,5 +1,6 @@
 // MMAWEB1: the running version and the changelog (newest first). Every change a player can see adds one line here.
 export const CHANGES = [
+  ['0.606.6', 'Reads are earned: play Study Him (1 point, no breath - click yourself) for +1 Read. You start with 1 Read; none are handed out at the round break any more. A Read plus the right answer hits back 3. (Rules v14, measured: the four fighters 46-52, 9 of 10 balance checks pass.)'],
   ['0.606.5', 'The game is Puncher’s Chance: the page and its title say so (it said MMA Duel, the name of the rules it was built from).'],
   ['0.606.4', 'Costs on every card (gold = turn points, green = breath, purple = momentum). Statuses always shown in each panel - RATTLED, WINDED, LIMPING, GASSED, CAGE - dim until they are on, with a red mark on the bar where each starts; short-lived ones (focus, opening, combo, off balance, chopped) appear while they last. Fighter stats (power, speed...) in the panel, and a card shows its real damage (card + power bonus). A fight log that stays (top right): every card, his answer or why he had none. HAND is now YOUR CARDS.'],
   ['0.606.3', 'A card that only works if an earlier card on your strip works says so: ONLY IF TECHNICAL STAND-UP WORKS (50%) - ELSE IT FIZZLES (a low kick from the ground after a stand-up). Long card names are no longer cut off.'],

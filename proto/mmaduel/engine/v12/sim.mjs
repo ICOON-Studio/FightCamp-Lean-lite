@@ -76,9 +76,10 @@ export function fastCommit(s, pi, plan) {
     return r;
   }) };
 }
-export function simulate(st, me, plan, rng, defender) {
+export function simulate(st, me, plan, rng, defender, readW) {
   const s = determinize(st, me, rng);
   s.log = null;
+  if (readW != null) s.readW = readW; // READCARD1: a bot's own value of a held Read (default 0.9; the never-Read bot: 0)
   fastCommit(s, me, plan);
   const ctl = []; ctl[opp(me)] = defender; ctl[me] = { read: () => null, react: () => null };
   for (let k = 0; k < s.plan.cards.length && !s.over; k++) resolveSlot(s, ctl, k);
@@ -93,7 +94,7 @@ const hurt = (h, max) => (max - h) + 20 * Math.pow(1 - h / max, 3);
 function side(st, p) {
   const f = st.f[p], R = st.rules;
   let v = -(hurt(f.head, R.head) * 1.3 + hurt(f.body, R.body) * 1.0 + hurt(f.legs, R.legs) * 0.9);
-  v += 0.5 * Math.min(f.sta, 6) + 0.15 * Math.max(0, f.sta - 6) - 1.2 * f.fat + 0.3 * f.hand.length + 0.9 * f.reads + 0.15 * f.mom + 0.3 * recovery(st, f);
+  v += 0.5 * Math.min(f.sta, 6) + 0.15 * Math.max(0, f.sta - 6) - 1.2 * f.fat + 0.3 * f.hand.length + (st.readW ?? 0.9) * f.reads + 0.15 * f.mom + 0.3 * recovery(st, f);
   let rx = 0; for (const iid of f.hand) if (cardOf(st, iid).kind === 'REACTION') rx++;
   v += 0.5 * Math.min(rx, 3);
   if (st.ground) v += (st.ground.top === p ? 1 : -1) * POS[st.ground.pos] * (st.ground.top === p ? groundSkill(f) : 1);
@@ -155,7 +156,7 @@ export function quickEV(p, pi, c, zone) {
     case 'MOMENTUM': return 0.9;
     case 'DISENGAGE': return f.s.grappling + f.s.wrestling >= 7 ? -1 : 1.5;
     case 'RECOVERY': return f.sta <= 4 ? 3 : 0.3;
-    case 'SETUP': case 'SPECIAL': return 0.8;
+    case 'SETUP': case 'SPECIAL': return c.effect_id === 'STUDY' ? 0 : 0.8; // READCARD1: GREEDY never Reads, so a Read card is worth 0 to it
     case 'FEINT': return 0.6;
     case 'MOVE': return c.effect_id === 'PIVOT_OUT' ? 0.8 * p.cage.n : 0.05;
   }

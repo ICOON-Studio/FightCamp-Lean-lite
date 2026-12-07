@@ -20,6 +20,7 @@ export const ART = { jab: 'mma_jab', cross: 'mma_cross', hook: 'mma_hook', body_
   guard_pass: 'mma_gbody', half_guard_pass: 'mma_gbody', side_control_advance: 'mma_gbody', cage_cut: 'mma_tie' };
 const DEST = (c) => { const d = c.destination_position_on_success; const s = d && typeof d === 'object' ? Object.values(d)[0] : d; return s && s !== 'no_change' ? POS[s.replace(/_(TOP|BOTTOM)$/, '')] || s : ''; };
 const EFFECT = {
+  STUDY: (c) => '+' + (c.amount || 1) + ' Read: watch him, then uncover one ? of his next turn',
   FOCUS: (c) => '+' + (c.amount || 1) + ' to hit on your next strike',
   RECYCLE: () => 'your best used card comes back to your hand',
   TAPE: () => 'land 2 hits this turn: draw 2 cards',
@@ -70,7 +71,7 @@ export function answers(rules, rc) {
   return (rules.narrow && !rc.basic ? k.slice(0, 1) : k).map((f) => FAM[f] || f);
 }
 export const RES = {
-  READ: { name: 'READ', does: 'Uncovers one ? of his turn: you see the exact card. A fitting answer card after a Read is a sure stop and hits him back 4.', get: '2 at the start, +2 at each round break, 3 at most.' },
+  READ: { name: 'READ', does: 'Uncovers one ? of his turn: you see the exact card. A fitting answer card after a Read is a sure stop and hits him back 3.', get: 'Play Study Him (1 point, no breath, click yourself): +1 Read. You start with 1; 3 at most.' },
   ANSWER: { name: 'ANSWER', does: 'One answer a turn of his: an answer card (or Basic Cover) against one of his attacks.', get: 'Back at the start of each of his turns.' },
   MOM: { name: 'MOMENTUM', does: 'Pays for the power cards (Pressure Burst, Chain Drive).', get: '+1 when he answers your feint, +1 when the referee stands you up from the bottom; -1 at each round break; 3 at most.' },
   STA: { name: 'BREATH', does: 'Every card costs breath (the green number on it). A card you cannot pay is greyed out: TOO TIRED. Spend down to 0 and you gain 1 fatigue.', get: '+1 at the start of each of your turns (+2 at Cardio 5), less when fatigued or your body is hurt. Recover Breath (click yourself on the stage) fills it faster and takes 1 fatigue off.' },
