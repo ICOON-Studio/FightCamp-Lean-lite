@@ -1,0 +1,9 @@
+{
+ "about": "The owner's rulings on top of the measured rules files (rules_v14.json / rules_v15.json stay the record of what was measured). Every page and the Godot screen apply these keys after loading a rules file. A key here must have been measured first.",
+ "rules": {
+  "slots": 3
+ },
+ "why": {
+  "slots": "owner S607, Q-S294-434: 'also cut the 4th place in the stripe if you agree'. READCARD1 measured slots 3 as the same game (every gate within noise) and it passes 'no fighter beats all three'; the 4th place was used 4 times in 1,724 turns (MMACORE4)."
+ }
+}

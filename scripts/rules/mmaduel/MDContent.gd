@@ -8,10 +8,14 @@ const MDState := preload("res://scripts/rules/mmaduel/MDState.gd")
 
 const CONTENT_FILE := "res://assets/data/mmaduel_content_v12.json"
 const RULES_V13_FILE := "res://assets/data/mmaduel_rules_v13.json"
+## MMAPORT3: the live rule sets the player may pick (loader.mjs RULESETS; v12 / v13 are retired) + the owner's rulings
+const RULINGS_FILE := "res://assets/data/mmaduel_rulings.json"
+const RULESETS := {"v14": "res://assets/data/mmaduel_rules_v14.json", "v15": "res://assets/data/mmaduel_rules_v15.json"}
+const GUARD_IDS := ["guard", "guard_head", "guard_body", "guard_legs"]
 const KINDS := ["STRIKE", "FEINT", "SETUP", "MOVE", "RECOVERY", "REACTION", "TAKEDOWN", "CLINCH", "PULL_GUARD", "GROUND", "SUB",
 	"FOLLOW", "ESCAPE", "STANDUP", "SPECIAL", "CAGE", "MOMENTUM", "DISENGAGE"]
 const EFFECTS := ["FOCUS", "RECYCLE", "TAPE", "SURE_CRIT", "PRESSURE_WAVE", "PERFECT_READ", "LONGLINE", "RIB_TAX", "RIDE_CLOCK",
-	"CHAIN_LOCK", "CHOP_DOWN", "SWITCH_STANCE", "PRESSURE_BURST", "CHAIN_DRIVE", "PIVOT_OUT"]
+	"CHAIN_LOCK", "CHOP_DOWN", "SWITCH_STANCE", "PRESSURE_BURST", "CHAIN_DRIVE", "PIVOT_OUT", "STUDY"]   # STUDY: v14's Read card
 const FAMILIES := ["HIGH_PUNCH", "BODY_PUNCH", "HIGH_KICK", "BODY_KICK", "LOW_KICK", "TAKEDOWN", "CLINCH_ENTRY", "PUSH",
 	"GROUND_STRIKE", "POSITION_ADVANCE", "ARM_SUB", "NECK_SUB", "LEG_SUB", "FEINT"]
 const STATUSES := ["RATTLED", "WINDED", "LIMPING", "EXPOSED", "OFF_BALANCE", "GASSED", "CAGE_PRESSURE", "KNOCKED_DOWN"]
@@ -76,7 +80,38 @@ static func load_tune(path: String = RULES_V13_FILE) -> Dictionary:
 	var cf: String = str(j.get("content", {}).get("file", ""))
 	tune["_content"] = path.get_base_dir().path_join("mmaduel_" + cf) if cf != "" else CONTENT_FILE
 	tune["_decks"] = str(j.get("content", {}).get("decks", "v12"))
+	# V15MIX1 (contentV15From): rules.sigStyle (fighter id -> meter kind) comes from the content's signatures
+	var raw: Dictionary = _raw(tune._content)
+	var sig: Dictionary = {}
+	for id in raw.get("fighters", {}):
+		var s = raw.fighters[id].get("signature")
+		if s != null:
+			sig[id] = s.kind
+	if not sig.is_empty():
+		tune["sigStyle"] = sig
 	return tune
+
+
+## MMAPORT3: a live rule set (v14 / v15) as the game plays it: its rules file with the owner's rulings on top
+## (loader.mjs applyRulings: a rulings key must be a key of the rules). {"error": ...} if it does not load.
+static func load_ruleset(which: String) -> Dictionary:
+	var tune: Dictionary = load_tune(RULESETS.get(which, RULESETS.v14))
+	if tune.has("error"):
+		return tune
+	return apply_rulings(tune, RULINGS_FILE)
+
+
+static func apply_rulings(tune: Dictionary, path: String = RULINGS_FILE) -> Dictionary:
+	var j: Dictionary = _raw(path)
+	if j.is_empty() or typeof(j.get("rules")) != TYPE_DICTIONARY:
+		return tune
+	var R: Dictionary = rules(tune)
+	var out: Dictionary = tune.duplicate(true)
+	for k in j.rules:
+		if not R.has(k):
+			return {"error": "rulings: unknown rule key " + str(k)}
+		out[k] = j.rules[k]
+	return out
 
 
 static func positions() -> Array:
@@ -170,7 +205,8 @@ static func load_content(tune: Dictionary = {}, path: String = CONTENT_FILE, dec
 		var cards: Dictionary = {}
 		var basics: Array = []
 		for c0 in raw.cards:
-			var err: Array = check_card(c0)
+			var is_guard: bool = c0.get("kind") == "REACTION" and typeof(c0.get("reaction")) == TYPE_DICTIONARY and c0.reaction.get("kind") == "GUARD"
+			var err: Array = [] if is_guard else check_card(c0)   # v15g check15: a Guard card skips the patch-2 check
 			if not err.is_empty():
 				return {"error": "%s: %s" % [c0.get("id"), ", ".join(err)]}
 			if cards.has(c0.id):
@@ -186,6 +222,9 @@ static func load_content(tune: Dictionary = {}, path: String = CONTENT_FILE, dec
 				basics.append(c.id)
 		if cards.has("basic_cover"):
 			basics.append("basic_cover")
+		for gid in GUARD_IDS:   # v15: the Guard answer(s) after Basic Cover
+			if cards.has(gid):
+				basics.append(gid)
 		raw["_cards"] = cards
 		raw["_basics"] = basics
 	if not raw.decks.has(deck_key):

@@ -11,6 +11,7 @@ const SL := preload("res://scripts/rules/mmaduel/MDSlot.gd")
 const T := preload("res://scripts/rules/mmaduel/MDTurn.gd")
 const J := preload("res://scripts/rules/mmaduel/MDJudges.gd")
 const MDRng := preload("res://scripts/rules/mmaduel/MDRng.gd")
+const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
 
 const POS := {"OPEN_GUARD": 1.5, "CLOSED_GUARD": -0.5, "HALF_GUARD": 2.5, "SIDE_CONTROL": 4.0, "MOUNT": 6.0, "BACK_CONTROL": 7.0}
 const SUBV := [0, 3, 7, 14, 30]
@@ -74,9 +75,11 @@ static func fast_commit(s: Dictionary, pi: int, plan: Array) -> void:
 
 
 ## one sample of the plan: the opponent defends with react (st, d, k, opts) -> iid or null; never Reads.
-static func simulate(st: Dictionary, me: int, plan: Array, rng: Dictionary, react: Callable) -> float:
+static func simulate(st: Dictionary, me: int, plan: Array, rng: Dictionary, react: Callable, read_w = null) -> float:
 	var s: Dictionary = determinize(st, me, rng)
 	s.log = null
+	if read_w != null:   # READCARD1: a bot's own value of a held Read (default 0.9; the never-Read bot: 0)
+		s.readW = read_w
 	fast_commit(s, me, plan)
 	var k: int = 0
 	while k < s.plan.cards.size() and s.over == null:
@@ -107,7 +110,7 @@ static func side(st: Dictionary, p: int) -> float:
 	var f: Dictionary = st.f[p]
 	var R: Dictionary = st.rules
 	var v: float = -(_hurt(f.head, R.head) * 1.3 + _hurt(f.body, R.body) * 1.0 + _hurt(f.legs, R.legs) * 0.9)
-	v += 0.5 * mini(f.sta, 6) + 0.15 * maxi(0, f.sta - 6) - 1.2 * f.fat + 0.3 * f.hand.size() + 0.9 * f.reads + 0.15 * f.mom \
+	v += 0.5 * mini(f.sta, 6) + 0.15 * maxi(0, f.sta - 6) - 1.2 * f.fat + 0.3 * f.hand.size() + float(st.get("readW", 0.9)) * f.reads + 0.15 * f.mom \
 		+ 0.3 * S.recovery(st, f)
 	var rx: int = 0
 	for iid in f.hand:
@@ -130,6 +133,8 @@ static func side(st: Dictionary, p: int) -> float:
 	if st.cage.on == p:
 		v -= 0.6 * st.cage.n
 	v += 0.4 * J.judge_points(st.score[st.round - 1][p], J.PROFILES.BALANCED)
+	if st.rules.get("sigStyle"):
+		v += SIG.sig_value(st, p)   # SIGNATURE1: a held meter is worth what it buys
 	return v
 
 
@@ -205,7 +210,7 @@ static func quick_ev(p: Dictionary, pi: int, c: Dictionary, zone) -> float:
 		"RECOVERY":
 			return 3.0 if f.sta <= 4 else 0.3
 		"SETUP", "SPECIAL":
-			return 0.8
+			return 0.0 if c.get("effect_id") == "STUDY" else 0.8   # READCARD1: GREEDY never Reads
 		"FEINT":
 			return 0.6
 		"MOVE":

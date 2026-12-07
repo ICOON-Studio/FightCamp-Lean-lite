@@ -27,6 +27,7 @@ var top: int = 6
 var reads: bool = true
 var oracle: bool = false
 var reacts: bool = true
+var read_w = null   ## READCARD1 readW: the bot's value of a held Read (null = 0.9)
 var last_ms: float = 0.0   ## the time the last commit decision took (the timing check)
 
 
@@ -42,6 +43,7 @@ func _init(bot_kind: String = "LOOKAHEAD", seed: int = 0, opts: Dictionary = {})
 	reads = bool(opts.get("reads", kind != "LOOKAHEAD_NOREAD"))
 	oracle = bool(opts.get("oracle", kind == "LOOKAHEAD_ORACLE"))
 	reacts = bool(opts.get("react", kind != "LOOKAHEAD_NOREACT"))
+	read_w = opts.get("readW")
 
 
 ## the answer to MDRules.pending(st): commit -> [{iid, zone}], read -> slot or null, react -> iid or null, discard -> iid
@@ -131,7 +133,7 @@ func _lookahead(st: Dictionary, pi: int) -> Array:
 		var sp: Array = SIM.strip_plan(plans[i])
 		var v: float = 0.0
 		for s in seeds1:
-			v += SIM.simulate(st, pi, sp, MDRng.make_rng(s), react_cb)
+			v += SIM.simulate(st, pi, sp, MDRng.make_rng(s), react_cb, read_w)
 		scored.append({"sp": sp, "v": v / k1, "i": i})
 	scored.sort_custom(func(x, y): return x.v > y.v or (x.v == y.v and x.i < y.i))
 	var seeds2: Array = []
@@ -143,7 +145,7 @@ func _lookahead(st: Dictionary, pi: int) -> Array:
 		var e: Dictionary = scored[j]
 		var v2: float = e.v * k1
 		for x in seeds2:
-			v2 += SIM.simulate(st, pi, e.sp, MDRng.make_rng(x), react_cb)
+			v2 += SIM.simulate(st, pi, e.sp, MDRng.make_rng(x), react_cb, read_w)
 		v2 /= k1 + k2
 		if v2 > bv:
 			bv = v2

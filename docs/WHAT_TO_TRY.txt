@@ -1,3 +1,14 @@
+S607 build (8 Dec) - PUNCHER'S CHANCE IS IN THE GAME: the card fight you play on the web page, now in the .exe
+E1. TITLE SCREEN -> PUNCHER'S CHANCE (first item): pick your fighter and his, the rules LIVE 1.4 or TEST 1.5, FIGHT.
+    The same fight as the web page (v0.607.1): the strip of 3 places, his cards as ? with ATTACK / NO ATTACK, Read one
+    (click a ?), one answer per turn of his, TAKE IT, HINT on / off, SPEED, every hover tip, HOW TO PLAY (first time).
+E2. EDIT HUD (button bottom right, or E): drag, resize, scale (wheel or + / -), hide (H) any part of the fight screen;
+    saved on your PC. RESET ALL asks for a second click.
+E3. NOT YET in the game, only on the web page: the intro and menus, the rendered fighters and card paintings, the sounds,
+    the holo panels, the tale of the tape, round cards, hit effects, the finishes, and THE GAUNTLET. They are next.
+E4. FREE PLAY: the practice room (a sparring dummy of your own sex, punches and slips on keys, feet planted).
+Otherwise the same as the S603 build below.
+
 S603 build v0.603.1 (6 Dec, 12:00) - THE VERSION ON EVERY SCREEN, THE TITLE IS PUNCHER'S CHANCE
 D1. The game shows its version and build time small in the bottom-right corner of every screen (v0.603.1 - built ...).
     Every web page shows its version too (beside the sound button, or a small tag bottom right); click it for what changed.

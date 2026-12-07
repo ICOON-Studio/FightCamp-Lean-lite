@@ -1,0 +1,307 @@
+extends Control
+## Puncher's Chance screen (MMAPORT3, S607): web/stage.mjs as a Control that draws - the cage and two clean silhouettes in the
+## position the engine says (standing at its range, clinch, knockdown, the six ground positions with who is on top). Click zones:
+## his head / body / legs, yourself, the floor. Nothing is written on or near the men (the position words live in the badge).
+## Why not a Fight4 ring view: the Fight4 rings show boxers standing (and the 3D ring a boxing bout); none draws the clinch, the six
+## ground positions or the MMA knockdown the page shows, so the page's own drawing is ported.
+
+const TX := preload("res://scripts/ui/mmaduel/PCText.gd")
+const FLOOR := 440.0
+const CX := 960.0
+
+signal pick(target: String)
+
+var armed := false
+var enabled: Dictionary = {}      # targets with options (hover look only, as the page's .on)
+var joints: Array = []            # [seat0, seat1]: joint name -> Vector2
+var order: Array = [0, 1]
+var human := 0
+var key := ""
+var hover := ""
+var fx: Array = []                # strike lines: {at, big, t}
+var shake := {}                   # seat -> start time
+var fade_t := -10.0
+
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	clip_contents = true
+
+
+static func _local(pose: Dictionary, ox: float, dir: float) -> Dictionary:
+	var out: Dictionary = {}
+	for k in pose:
+		out[k] = Vector2(ox + dir * float(pose[k][0]), FLOOR + float(pose[k][1]))
+	return out
+
+
+static func _abs(pose: Dictionary) -> Dictionary:
+	var out: Dictionary = {}
+	for k in pose:
+		out[k] = Vector2(float(pose[k][0]), float(pose[k][1]))
+	return out
+
+
+## where each man stands: {joints: [j0, j1], ground, kd}
+static func compose(s: Dictionary) -> Dictionary:
+	if s.ground != null:
+		var g: Dictionary = TX.GROUND.get(s.ground.pos, TX.GROUND.OPEN_GUARD)
+		var top: int = s.ground.top
+		var j: Array = [null, null]
+		j[top] = _abs(g.T)
+		j[1 - top] = _abs(g.B)
+		return {"joints": j, "ground": true}
+	if s.kd != null:
+		var down: int = s.kd.down
+		var j2: Array = [null, null]
+		var dx: float = 860.0 if down == 0 else 1060.0
+		var sx: float = 1140.0 if down == 0 else 780.0
+		j2[down] = _local(TX.DOWN, dx, 1.0 if down == 0 else -1.0)
+		j2[1 - down] = _local(TX.STAND, sx, -1.0 if down == 0 else 1.0)
+		return {"joints": j2, "kd": true}
+	if s.clinch:
+		return {"joints": [_local(TX.CLINCH, CX - 76, 1), _local(TX.CLINCH, CX + 76, -1)]}
+	var gap: float = {"LONG": 440.0, "MID": 310.0, "CLOSE": 220.0}.get(s.range, 310.0)
+	return {"joints": [_local(TX.STAND, CX - gap / 2.0, 1), _local(TX.STAND, CX + gap / 2.0, -1)]}
+
+
+func draw_state(s: Dictionary, hum: int) -> void:
+	human = hum
+	var C: Dictionary = compose(s)
+	var k: String = str(C.joints)
+	if k == key:
+		return
+	key = k
+	joints = C.joints
+	order = [0, 1]
+	if C.get("ground", false):
+		order = [1 if s.ground.top == 0 else 0, s.ground.top]
+		if s.ground.pos == "BACK_CONTROL":
+			order.reverse()
+	fade_t = _now()
+	queue_redraw()
+
+
+func arm(on: bool) -> void:
+	armed = on
+	if not on:
+		hover = ""
+	queue_redraw()
+
+
+func enable(targets: Dictionary) -> void:
+	enabled = targets
+	queue_redraw()
+
+
+## short strike lines where a hit lands + a small shake of the man hit. No glow.
+func hit(victim: int, zone: String, big: bool = false) -> void:
+	if joints.is_empty():
+		return
+	var j: Dictionary = joints[victim]
+	var at: Vector2 = j.h if zone == "HEAD" else (j.kf if zone == "LEGS" else (j.n + j.p) / 2.0)
+	fx.append({"at": at, "big": big, "t": _now()})
+	shake[victim] = _now()
+	queue_redraw()
+
+
+static func _now() -> float:
+	return Time.get_ticks_msec() / 1000.0
+
+
+func _process(_d: float) -> void:
+	var t: float = _now()
+	var live: bool = t - fade_t < 0.3
+	for e in fx:
+		if t - e.t < 0.5:
+			live = true
+	for s in shake:
+		if t - shake[s] < 0.26:
+			live = true
+	fx = fx.filter(func(e): return t - e.t < 0.6)
+	if live or not fx.is_empty():
+		queue_redraw()
+
+
+# ---- drawing
+func _draw() -> void:
+	_cage()
+	if joints.is_empty():
+		return
+	var t: float = _now()
+	var a: float = 1.0   # the page fades the men in over 0.28 s; here they are drawn whole (a translucent body shows its joints)
+	for p in order:
+		var off := Vector2.ZERO
+		if shake.has(p) and t - shake[p] < 0.26:
+			var q: float = (t - shake[p]) / 0.26
+			off = Vector2(6, -2) if q < 0.25 else (Vector2(-5, 2) if q < 0.5 else (Vector2(3, 0) if q < 0.75 else Vector2.ZERO))
+		_figure(joints[p], TX.COL[0 if p == human else 1], off, a)
+	if armed:
+		_hover_look()
+	for e in fx:
+		var q2: float = clampf((t - e.t) / 0.5, 0.0, 1.0)
+		var n: int = 7 if e.big else 5
+		var col: Color = Color("#ffe066") if e.big else Color.WHITE
+		col.a = 1.0 - q2
+		for i in n:
+			var ang: float = TAU * i / n + 0.3
+			var r0: float = 34.0 if e.big else 26.0
+			var r1: float = 78.0 if e.big else 56.0
+			draw_line(e.at + Vector2(cos(ang), sin(ang)) * r0, e.at + Vector2(cos(ang), sin(ang)) * r1, col, 7.0 if e.big else 5.0, true)
+
+
+func _cage() -> void:
+	var mesh := Color("#9aa7b8")
+	mesh.a = 0.22
+	var r := Rect2(0, 40, 1920, 330)
+	var step: float = 22.0 * sqrt(2.0)
+	var c0: float = -r.size.y
+	while c0 < r.size.x + r.size.y:
+		draw_line(Vector2(r.position.x + c0, r.position.y), Vector2(r.position.x + c0 + r.size.y, r.end.y), mesh, 1.2)
+		draw_line(Vector2(r.position.x + c0 + r.size.y, r.position.y), Vector2(r.position.x + c0, r.end.y), mesh, 1.2)
+		c0 += step
+	for x in [170, 610, 1310, 1750]:
+		draw_rect(Rect2(x - 9, 30, 18, 352), Color("#1b2230"))
+	draw_rect(Rect2(0, 28, 1920, 14), Color("#1b2230"))
+	var top := Color("#5d6673")
+	var bot := Color("#aab2bd")
+	draw_polygon(PackedVector2Array([Vector2(-40, 490), Vector2(120, 372), Vector2(1800, 372), Vector2(1960, 490)]),
+		PackedColorArray([bot, top, top, bot]))
+	var ring := Color("#c9ced6")
+	ring.a = 0.5
+	var pts := PackedVector2Array()
+	for i in 73:
+		var ang: float = TAU * i / 72.0
+		pts.append(Vector2(CX + 380 * cos(ang), 438 + 34 * sin(ang)))
+	draw_polyline(pts, ring, 3.0, true)
+	if armed and hover == "floor":
+		draw_rect(Rect2(0, 372, 1920, 118), Color(1, 1, 1, 0.05))
+
+
+func _seg(a: Vector2, b: Vector2, w: float, col: Color) -> void:
+	draw_line(a, b, col, w, true)
+	draw_circle(a, w / 2.0, col)
+	draw_circle(b, w / 2.0, col)
+
+
+func _figure(j0: Dictionary, c: Dictionary, off: Vector2, alpha: float) -> void:
+	var j: Dictionary = {}
+	for k in j0:
+		j[k] = j0[k] + off
+	var main := Color(c.main)
+	var dark := Color(c.dark)
+	var shorts := Color(c.shorts)
+	var glove := Color(c.glove)
+	for col in [main, dark, shorts, glove]:
+		col.a = alpha
+	main.a = alpha
+	dark.a = alpha
+	shorts.a = alpha
+	glove.a = alpha
+	var d: Vector2 = j.p - j.n
+	var L: float = maxf(d.length(), 1.0)
+	var u: Vector2 = d / L
+	var v := Vector2(-u.y, u.x)
+	# far arm and far leg, darker
+	_seg(j.n, j.eb, 17, dark)
+	_seg(j.eb, j.hb, 14, dark)
+	draw_circle(j.hb, 10, glove)
+	_seg(j.p, j.kb, 25, dark)
+	_seg(j.kb, j.fb, 18, dark)
+	_seg(j.p.lerp(j.kb, 0.02), j.p.lerp(j.kb, 0.42), 29, shorts)
+	# torso
+	var sh: Vector2 = j.n + u * 6.0
+	var w0: Vector2 = j.n.lerp(j.p, 0.78)
+	_poly([sh + v * 24, j.p + v * 18, j.p - v * 18, sh - v * 24], main)
+	var pu: Vector2 = j.p + u * 10.0
+	_poly([w0 + v * 19.5, pu + v * 19, pu - v * 19, w0 - v * 19.5], shorts)
+	_seg(j.p, j.kf, 25, main)
+	_seg(j.kf, j.ff, 18, main)
+	_seg(j.p.lerp(j.kf, 0.02), j.p.lerp(j.kf, 0.42), 29, shorts)
+	_seg(j.n, j.n.lerp(j.h, 0.55), 17, main)
+	draw_circle(j.h, 23, main)
+	_seg(j.n, j.ef, 17, main)
+	_seg(j.ef, j.hf, 14, main)
+	draw_circle(j.hf, 10, glove)
+
+
+func _poly(pts: Array, col: Color) -> void:
+	var pv := PackedVector2Array(pts)
+	draw_colored_polygon(pv, col)
+	for i in pv.size():
+		_seg(pv[i], pv[(i + 1) % pv.size()], 7, col)
+
+
+# ---- the click zones (the page's SVG zones: him - legs under body under head; you - the whole man; the floor)
+func _him_shapes(j: Dictionary) -> Dictionary:
+	var a: Vector2 = j.n + (j.p - j.n) * 0.12
+	return {"head": [["c", j.h, 38.0]], "body": [["l", a, j.p, 76.0]],
+		"legs": [["l", j.p, j.kf, 46.0], ["l", j.kf, j.ff, 40.0], ["l", j.p, j.kb, 46.0], ["l", j.kb, j.fb, 40.0]]}
+
+
+func _self_shapes(j: Dictionary) -> Array:
+	return [["l", j.n, j.p, 76.0], ["l", j.p, j.kf, 46.0], ["l", j.kf, j.ff, 40.0], ["l", j.p, j.kb, 46.0], ["l", j.kb, j.fb, 40.0], ["c", j.h, 38.0]]
+
+
+static func _in(sh: Array, m: Vector2) -> bool:
+	if sh[0] == "c":
+		return m.distance_to(sh[1]) <= sh[2]
+	var a: Vector2 = sh[1]
+	var b: Vector2 = sh[2]
+	var ab: Vector2 = b - a
+	var t: float = clampf((m - a).dot(ab) / maxf(ab.length_squared(), 0.001), 0.0, 1.0)
+	return m.distance_to(a + ab * t) <= sh[3] / 2.0
+
+
+## the target under the mouse ("" = none), in the page's layering: his head, body, legs, then you, then the floor
+func target_at(m: Vector2) -> String:
+	if joints.is_empty():
+		return ""
+	var hs: Dictionary = _him_shapes(joints[1 - human])
+	for t in ["head", "body", "legs"]:
+		for sh in hs[t]:
+			if _in(sh, m):
+				return t
+	for sh in _self_shapes(joints[human]):
+		if _in(sh, m):
+			return "self"
+	if Rect2(0, 372, 1920, 118).has_point(m):
+		return "floor"
+	return ""
+
+
+func _hover_look() -> void:
+	if hover == "" or hover == "floor":
+		return
+	var white := Color(1, 1, 1, 0.22)
+	if hover == "self":
+		for sh in _self_shapes(joints[human]):
+			_shape(sh, white)
+		return
+	if not enabled.has(hover):
+		return
+	for sh in _him_shapes(joints[1 - human])[hover]:
+		_shape(sh, white)
+		if sh[0] == "c":
+			draw_arc(sh[1], sh[2], 0, TAU, 40, Color.WHITE, 3.0, true)
+
+
+func _shape(sh: Array, col: Color) -> void:
+	if sh[0] == "c":
+		draw_circle(sh[1], sh[2], col)
+	else:
+		draw_line(sh[1], sh[2], col, sh[3], true)
+
+
+func _gui_input(e: InputEvent) -> void:
+	if e is InputEventMouseMotion:
+		var h: String = target_at(e.position) if armed else ""
+		if h != hover:
+			hover = h
+			mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if h != "" and (h == "self" or enabled.has(h)) else Control.CURSOR_ARROW
+			queue_redraw()
+	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and armed:
+		var t: String = target_at(e.position)
+		if t != "":
+			accept_event()
+			pick.emit(t)

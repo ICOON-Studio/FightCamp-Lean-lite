@@ -31,6 +31,9 @@ static func log_ev(st: Dictionary, t: String, d: Dictionary) -> void:
 	for k in d:
 		e[k] = d[k]
 	st.log.append(e)
+	var cb = st.get("on_log")   # MMAPORT3: the screen's hook - a snapshot of the moment each event is logged (never in a projection)
+	if cb != null:
+		cb.call(st)
 
 
 static func rattled(f: Dictionary) -> bool:

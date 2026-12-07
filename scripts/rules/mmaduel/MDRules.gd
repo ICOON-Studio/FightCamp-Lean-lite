@@ -21,11 +21,13 @@ const WAITS := ["commit", "read", "react", "discard", "over"]
 ## MDContent.load_tune() = MMACORE4's final v1.3 ruleset with its own content and decks - the game's fight).
 ## deck_a / deck_b: a fighter id (its content deck + stats) or {"fighter": id, "cards": [ids], "stats": {...}}.
 ## Returns the bout, waiting for the first commit ({"error": ...} if the content does not load).
-static func new_bout(tune: Dictionary, deck_a, deck_b, seed: int) -> Dictionary:
+static func new_bout(tune: Dictionary, deck_a, deck_b, seed: int, on_log = null) -> Dictionary:
 	var content: Dictionary = MDContent.load_content(tune, str(tune.get("_content", MDContent.CONTENT_FILE)), str(tune.get("_decks", "v12")))
 	if content.has("error"):
 		return content
 	var st: Dictionary = S.create_match(content, deck_a, deck_b, seed)
+	if on_log != null:   # MMAPORT3: the screen's per-event snapshot hook (MDState.log_ev), set before the first event
+		st.on_log = on_log
 	st.m = {"stage": "start", "who": -1, "k": 0, "opts": []}
 	step(st)
 	return st

@@ -7,6 +7,10 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadV12 } from '../v12/content.mjs';
 import { loadV13, loadRulesV13 } from '../v13/content13.mjs';
+import { loadV14, loadRulesV14 } from '../v14/content14.mjs';
+import { loadV15, loadRulesV15 } from '../v15/content15.mjs';
+import { readFileSync } from 'node:fs';
+import { applyRulings } from '../../web/loader.mjs';
 import { createMatch } from '../v12/state.mjs';
 import { playActivation, advance, defaultDiscard } from '../v12/turn.mjs';
 import { enumeratePlans } from '../v12/sim.mjs';
@@ -62,7 +66,9 @@ if (process.argv[1] && process.argv[1].endsWith('dump_fixtures.mjs')) {
   const t0 = Date.now();
   for (const set of opt('sets', 'v12,all3_spec').split(',')) {
     // MMAPORT2: v13 = MMACORE4's final ruleset as data (rules_v13.json + content_v13.json); v12 / all3_spec as before
-    const C = set === 'v13' ? loadV13() : loadV12('v12', SETS[set]);
+    // MMAPORT3: v14 / v15 = the live rule sets as the game plays them: the rules file + the owner's rulings (rulings.json)
+    const RULINGS = JSON.parse(readFileSync(new URL('../rulings.json', import.meta.url), 'utf8'));
+    const C = set === 'v13' ? loadV13() : set === 'v14' ? applyRulings(loadV14(), RULINGS) : set === 'v15' ? applyRulings(loadV15(), RULINGS) : loadV12('v12', SETS[set]);
     const parts = [];
     F.forEach((fa, ia) => F.forEach((fb, ib) => {
       const bouts = [];
@@ -75,7 +81,10 @@ if (process.argv[1] && process.argv[1].endsWith('dump_fixtures.mjs')) {
       parts.push(name);
       console.log(set, fa, fb, bouts.length, 'bouts', ((Date.now() - t0) / 1000).toFixed(0) + 's');
     }));
-    const idx = set === 'v13' ? { set, tune: loadRulesV13().rules, rules_file: 'mmaduel_rules_v13.json', rules: C.rules, parts } : { set, tune: SETS[set], rules: C.rules, parts };
+    const LIVE = { v14: [loadRulesV14, 'mmaduel_rules_v14.json'], v15: [loadRulesV15, 'mmaduel_rules_v15.json'] };
+    const idx = set === 'v13' ? { set, tune: loadRulesV13().rules, rules_file: 'mmaduel_rules_v13.json', rules: C.rules, parts }
+      : LIVE[set] ? { set, tune: LIVE[set][0]().rules, rules_file: LIVE[set][1], rulings: 'mmaduel_rulings.json', rules: C.rules, parts }
+      : { set, tune: SETS[set], rules: C.rules, parts };
     writeFileSync(join(OUT, set + '.json'), JSON.stringify(idx, null, 1));
   }
   console.log('DONE', ((Date.now() - t0) / 1000).toFixed(0) + 's');

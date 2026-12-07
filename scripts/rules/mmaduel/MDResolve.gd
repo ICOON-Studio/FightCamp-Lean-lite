@@ -6,6 +6,8 @@ extends RefCounted
 const S := preload("res://scripts/rules/mmaduel/MDState.gd")
 const O := preload("res://scripts/rules/mmaduel/MDOdds.gd")
 const MDRng := preload("res://scripts/rules/mmaduel/MDRng.gd")
+const G15 := preload("res://scripts/rules/mmaduel/MDGuard.gd")
+const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
 
 
 static func roll(st: Dictionary, chance: int, kind: String) -> bool:
@@ -68,6 +70,22 @@ static func change_range(st: Dictionary, dir) -> void:
 	st.range = order[clampi(order.find(st.range) + (-1 if dir == "AWAY" else 1), 0, 2)]
 
 
+## READCARD1 (v14): a Read earned by play - at most one per source per activation, never above readsMax (a Read earned at
+## the cap is logged with got 0). Every source is a rule key that is off in v12 / v13.
+static func earn_read(st: Dictionary, p: int, src: String, n: int = 1) -> bool:
+	var f: Dictionary = st.f[p]
+	var tag: String = str(st.actNo) + ":" + src
+	var earned: String = str(f.get("earned", ""))
+	var mine: PackedStringArray = earned.split("|")
+	if mine.has(tag):
+		return false
+	f.earned = (earned + "|" if mine[0] != "" and mine[0].begins_with(str(st.actNo) + ":") else "") + tag
+	var got: int = maxi(0, mini(n, st.rules.readsMax - f.reads))
+	f.reads += got
+	S.log_ev(st, "READ_EARN", {"p": p, "src": src, "got": got})
+	return got > 0
+
+
 ## the reaction contest (5): FULL / PARTIAL / FAIL from the published odds; a misfit FAILS
 static func contest_rx(st: Dictionary, d: int, rc: Dictionary, c: Dictionary, zone, att: int, sure: bool) -> String:
 	var fit = O.reaction_fits(st, rc, c, zone)
@@ -79,6 +97,9 @@ static func contest_rx(st: Dictionary, d: int, rc: Dictionary, c: Dictionary, zo
 	else:
 		res = roll_contest(st, O.reaction_score(st, d, rc, c, zone) - att, rc if st.rules.get("coverCap", false) else null)
 	S.log_ev(st, "CONTEST", {"p": d, "card": rc.id, "vs": c.id, "res": res, "fit": fit != null, "fam": O.family_of(c, zone)})
+	var E: int = int(st.rules.get("readEarnStop", 0))   # READCARD1: a FULL stop earns the defender a Read
+	if E and res == "FULL" and (E == 2 or not rc.get("basic", false)) and (not sure or E == 3):
+		earn_read(st, d, "stop")
 	return res
 
 
@@ -115,6 +136,8 @@ static func strike(st: Dictionary, a: int, c: Dictionary, zone, rc, sure0: bool)
 			if rc.reaction.kind == "PARRY":
 				f.offBal = true
 			f.lastFamily = c.get("family")
+			if st.rules.get("sigStyle"):
+				SIG.sig_strike(st, a, c, zone, 0, res, false)
 			return {"res": res}
 		elif res == "PARTIAL":
 			mit = rc.reaction.get("partial", 0)
@@ -124,6 +147,8 @@ static func strike(st: Dictionary, a: int, c: Dictionary, zone, rc, sure0: bool)
 	if not roll(st, hit, "hit"):
 		S.log_ev(st, "MISS", {"p": a, "card": c.id, "hit": hit})
 		f.lastFamily = c.get("family")
+		if st.rules.get("sigStyle"):
+			SIG.sig_strike(st, a, c, zone, 0, res, true)
 		return {"res": res, "miss": true}
 	var crit: bool
 	if f.sureCrit:
@@ -136,13 +161,22 @@ static func strike(st: Dictionary, a: int, c: Dictionary, zone, rc, sure0: bool)
 	if O.misfit_punished(st, rc, c, zone):
 		dmg += st.rules.misfitPunish
 		S.log_ev(st, "MISFIT_PUNISH", {"p": a, "card": c.id, "by": rc.id})
+	if st.rules.get("sigStyle"):
+		dmg += SIG.sig_dmg(st, a, c)   # SIGNATURE1 COMBO
 	if f.arm.get("pwDmg", false) and c.get("family") == "PUNCH":
 		dmg += 1
 		f.arm.pwDmg = false
 	dmg = maxi(0, dmg - mit)
+	if G15.on(st):
+		dmg = G15.soak(st, d, zone, dmg)   # GUARDPOOL1: the Guard / passive pool soaks
 	if crit:
 		S.log_ev(st, "CRIT", {"p": a, "card": c.id})
 	apply_damage(st, a, d, zone, dmg)
+	var EL: int = int(st.rules.get("readEarnLand", 0))   # READCARD1: 1 = a landed FAST strike earns a Read, 2 = any
+	if EL and st.over == null and dmg > 0 and (EL == 2 or c.get("timing") == "FAST"):
+		earn_read(st, a, "land")
+	if st.rules.get("sigStyle") and st.over == null:
+		SIG.sig_strike(st, a, c, zone, dmg, res, false)
 	_combo(f)
 	f.landed += 1
 	f.lastFamily = c.get("family")
@@ -202,6 +236,8 @@ static func control(st: Dictionary, a: int, c: Dictionary, rc, sure0: bool) -> D
 	var f: Dictionary = st.f[a]
 	var sure: bool = staked(st, rc, sure0)
 	var att: int = O.ctrl_att(st, a, c, true)
+	if G15.on(st):
+		att = G15.ctrl_soak(st, d, c, att)   # GUARDPOOL1 guardCtrl
 	var def: int = O.ctrl_def(st, d, c)
 	var res = null
 	if rc != null:
@@ -213,6 +249,9 @@ static func control(st: Dictionary, a: int, c: Dictionary, rc, sure0: bool) -> D
 		if st.over != null:
 			return {"res": res}
 		if res == "FULL":
+			if st.rules.get("sigStyle"):
+				SIG.sig_sub_spent(st, a, c)
+				SIG.sig_control(st, a, c, S.pos_of(st, a), false)
 			if c.kind == "SUB" and st.sub != null and st.sub.att == a:
 				st.sub.progress -= 1
 				if st.sub.progress <= 0:
@@ -238,6 +277,9 @@ static func control(st: Dictionary, a: int, c: Dictionary, rc, sure0: bool) -> D
 	f.lastFamily = "GRAPPLE"
 	if not roll(st, ch, "ctrl"):
 		S.log_ev(st, "FAILED", {"p": a, "card": c.id, "ch": ch})
+		if st.rules.get("sigStyle"):
+			SIG.sig_sub_spent(st, a, c)
+			SIG.sig_control(st, a, c, S.pos_of(st, a), false)
 		if c.kind == "TAKEDOWN":
 			f.defended = true
 		return {"res": res, "failed": true}
@@ -289,6 +331,8 @@ static func control(st: Dictionary, a: int, c: Dictionary, rc, sure0: bool) -> D
 			if f.roundArm.get("chainLock", false):
 				gain += 1
 				f.roundArm.chainLock = false
+			if st.rules.get("sigStyle"):
+				gain = SIG.sig_sub_gain(st, a, gain)   # SIGNATURE1 THREAT payoff
 			if st.sub != null and st.sub.att == a:
 				st.sub.progress += gain
 			else:
@@ -310,6 +354,8 @@ static func control(st: Dictionary, a: int, c: Dictionary, rc, sure0: bool) -> D
 				st.range = "CLOSE"
 			S.add_cage(st, d, 1)
 			_combo(f)
+	if st.rules.get("sigStyle"):
+		SIG.sig_control(st, a, c, from, true)   # SIGNATURE1: THREAT / CONTROL
 	S.log_ev(st, "CONTROL_OK", {"p": a, "card": c.id, "pos": S.here(st), "sub": st.sub.progress if st.sub != null else 0, "ch": ch})
 	return {"res": res, "ok": true}
 

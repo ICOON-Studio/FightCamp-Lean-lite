@@ -7,6 +7,9 @@ const S := preload("res://scripts/rules/mmaduel/MDState.gd")
 const O := preload("res://scripts/rules/mmaduel/MDOdds.gd")
 const SL := preload("res://scripts/rules/mmaduel/MDSlot.gd")
 const J := preload("res://scripts/rules/mmaduel/MDJudges.gd")
+const RES := preload("res://scripts/rules/mmaduel/MDResolve.gd")
+const G15 := preload("res://scripts/rules/mmaduel/MDGuard.gd")
+const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
 const KEEP := ["TAKEDOWN", "PULL_GUARD", "GROUND", "SUB", "FOLLOW", "CLINCH"]
 
 
@@ -29,6 +32,8 @@ static func start_activation(st: Dictionary) -> void:
 	f.cooldown = still
 	f.sta = mini(st.rules.maxSta, f.sta + S.recovery(st, f))
 	f.ribPen = 0
+	if st.rules.get("sigStyle"):
+		SIG.sig_start(st, a)   # SIGNATURE1: chain reset, Rhythm, Chop legs, Control drain
 	for i in int(st.rules.drawPerAct):
 		S.draw_one(st, f)
 	f.combo = 0
@@ -45,6 +50,8 @@ static func start_activation(st: Dictionary) -> void:
 	f.focus = 0
 	f.lastFamily = null
 	o.token = 1
+	if G15.on(st):
+		G15.turn_start(st)   # GUARDPOOL1: last turn's pool is lost, the passive pool is set
 	if st.log != null:
 		var ids: Array = []
 		for i in f.hand:
@@ -122,7 +129,7 @@ static func check_plan(st: Dictionary, pi: int, plan: Array) -> String:
 		var c: Dictionary = O.card_of(st, x.iid)
 		ap += c.ap
 		slots += width(c)
-	if ap > R.ap:
+	if ap > R.ap + SIG.sig_ap(st, pi):
 		return "AP cap"
 	if slots > R.slots:
 		return "slots"
@@ -186,6 +193,8 @@ static func apply_plan(st: Dictionary, pi: int, plan: Array) -> void:
 ## endActivation, before the hand-limit discards
 static func end_pre(st: Dictionary) -> void:
 	st.f[1 - st.active].token = 0
+	if st.rules.get("sigStyle"):
+		SIG.sig_end(st, st.active)   # SIGNATURE1: Control +1, the full chain for Rhythm
 
 
 static func needs_discard(st: Dictionary) -> bool:
@@ -219,7 +228,7 @@ static func end_post(st: Dictionary) -> void:
 	if st.ground != null and st.ground.top == a:
 		st.stall[a] = 0 if (f.meaningful or (R.stallBoth and st.bottomProg)) else st.stall[a] + 1
 		st.bottomProg = false
-		if st.stall[a] >= R.standAfter:
+		if st.stall[a] >= R.standAfter + (SIG.sig_stall(st, a) if R.get("sigStyle") else 0):
 			st.ground = null
 			st.sub = null
 			st.clinch = false
@@ -279,6 +288,12 @@ static func advance(st: Dictionary) -> void:
 		else:
 			J.decide_bout(st)
 		return
+	if R.get("readEarnRound", 0):   # READCARD1: the round's winner on the balanced card earns readEarnRound Reads
+		var R2: Dictionary = R.duplicate()
+		R2.mustScore = true
+		var e: Dictionary = J.round_edge(R2, st.score[st.round - 1], J.PROFILES.BALANCED)
+		if e.win >= 0:
+			RES.earn_read(st, e.win, "round", R.readEarnRound)
 	for f in st.f:
 		f.sta = mini(R.maxSta, f.sta + R.breakSta)
 		f.fat = maxi(0, f.fat - R.breakFat)
@@ -288,6 +303,8 @@ static func advance(st: Dictionary) -> void:
 		f.roundArm = {}
 		f.recycled = []
 		f.bodyRound = 0
+	if R.get("sigStyle"):
+		SIG.sig_break(st)   # SIGNATURE1: meter decay at the break
 	if st.kd != null:
 		st.kd = null
 		st.range = "MID"
@@ -345,7 +362,7 @@ static func _rec(ctx: Dictionary, ps: Array, plan: Array, ap: int, sl: int) -> v
 	var seen: Dictionary = {}
 	for iid in live.f[pi].hand + live.f[pi].basics:
 		var c: Dictionary = O.card_of(st, iid)
-		if seen.has(c.id) or c.kind == "REACTION" or ap + c.ap > st.rules.ap or sl + width(c) > st.rules.slots:
+		if seen.has(c.id) or c.kind == "REACTION" or ap + c.ap > st.rules.ap + SIG.sig_ap(st, pi) or sl + width(c) > st.rules.slots:
 			continue
 		seen[c.id] = true
 		var ok_s: bool = ps[0].over == null and O.can_play(ps[0], pi, c)

@@ -7,6 +7,8 @@ extends RefCounted
 const S := preload("res://scripts/rules/mmaduel/MDState.gd")
 const O := preload("res://scripts/rules/mmaduel/MDOdds.gd")
 const RES := preload("res://scripts/rules/mmaduel/MDResolve.gd")
+const G15 := preload("res://scripts/rules/mmaduel/MDGuard.gd")
+const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
 
 
 static func special(st: Dictionary, a: int, c: Dictionary) -> void:
@@ -72,6 +74,9 @@ static func special(st: Dictionary, a: int, c: Dictionary) -> void:
 		"PIVOT_OUT":
 			st.cage = {"on": -1, "n": 0}
 			S.log_ev(st, "PIVOT_OUT", {"p": a})
+		"STUDY":   # READCARD1: the Read card (content_v14 on)
+			var am = c.get("amount")
+			RES.earn_read(st, a, "study", am if am else 1)
 
 
 static func move(st: Dictionary, a: int, c: Dictionary) -> void:
@@ -114,6 +119,8 @@ static func slot_begin(st: Dictionary, k: int) -> bool:
 	f.sta -= cost
 	if cost > 0:
 		f.spent = true
+	if st.rules.get("sigStyle"):
+		SIG.sig_paid(st, a, c)   # SIGNATURE1: a step / escape taxed by his meter
 	if f.arm.get("switchDisc", false):
 		f.arm.switchDisc = false
 	var at: String = S.here(st)
@@ -157,7 +164,7 @@ static func react_options(st: Dictionary, d: int) -> Array:
 		var c2: Dictionary = O.card_of(st, i)
 		if c2.kind == "REACTION" and O.reaction_legal(st, d, c2) and cover_left(st, d):
 			opts.append(i)
-	return opts
+	return G15.filter_opts(st, d, opts) if G15.on(st) else opts   # GUARDPOOL1: Guard cards by their key, breath
 
 
 ## MMACORE4 COVER1 (coverPerRound, default 0 = no limit): Basic Cover this many times a round
@@ -174,7 +181,7 @@ static func react_window(st: Dictionary, k: int) -> Array:
 	if s.tell != "ATTACK":
 		return []
 	var c: Dictionary = O.card_of(st, s.iid)
-	var opts: Array = react_options(st, d) if st.f[d].token > 0 else []
+	var opts: Array = SIG.sig_opts(st, d, c, react_options(st, d)) if st.f[d].token > 0 else []
 	if st.log != null:
 		var fit: bool = false
 		var spec: bool = false
@@ -198,6 +205,8 @@ static func apply_react(st: Dictionary, k: int, pick, opts: Array) -> void:
 	var rc: Dictionary = O.card_of(st, pick)
 	o.token -= 1
 	o.offBal = false
+	if st.rules.get("sigStyle"):
+		SIG.sig_reacted(st, d, rc)   # SIGNATURE1: a slip taxed by Chop
 	if rc.get("basic", false) and st.rules.get("coverPerRound", 0):
 		o.roundArm.cover = int(o.roundArm.get("cover", 0)) + 1
 	if not rc.get("basic", false):
@@ -220,17 +229,20 @@ static func slot_finish(st: Dictionary, k: int) -> void:
 	var rc = ctx.rc
 	var read_here: bool = ctx.readHere
 	var stakes: bool = bool(st.rules.readStakes) and read_here
+	var rcx = G15.after_react(st, d, rc) if G15.on(st) else rc   # GUARDPOOL1: breath, GUARD_SET; a Guard is no contest
 	s.revealed = true
 	var out = null
 	match c.kind:
 		"STRIKE":
-			out = RES.strike(st, a, c, s.zone, rc, stakes)
+			out = RES.strike(st, a, c, s.zone, rcx, stakes)
 		"FEINT":
 			if rc != null:
 				f.mom = mini(st.rules.momMax, f.mom + 1)
 				S.log_ev(st, "BAITED", {"p": a, "by": rc.id})
 			else:
 				f.exposed = true
+				if st.rules.get("readEarnFeint", 0):
+					RES.earn_read(st, a, "feint")
 			f.lastFamily = "FEINT"
 		"MOVE":
 			move(st, a, c)
@@ -244,7 +256,7 @@ static func slot_finish(st: Dictionary, k: int) -> void:
 			st.stall = [0, 0]
 			S.log_ev(st, "DISENGAGE", {"p": a})
 		_:
-			out = RES.control(st, a, c, rc, stakes)
+			out = RES.control(st, a, c, rcx, stakes)
 	if rc != null and read_here and out != null and out.res == "FULL" and o.roundArm.get("perfectRead", false):
 		for i in o.discard.size():
 			if O.card_of(st, o.discard[i]).kind == "REACTION":

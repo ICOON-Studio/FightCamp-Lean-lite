@@ -1,0 +1,42 @@
+{
+ "10_end": {
+  "bad": [],
+  "over": []
+ },
+ "1_pick": {
+  "bad": [],
+  "over": []
+ },
+ "2_your_turn": {
+  "bad": [],
+  "over": []
+ },
+ "3_pick_a_card": {
+  "bad": [],
+  "over": []
+ },
+ "4_card_placed_hint_on": {
+  "bad": [],
+  "over": []
+ },
+ "5_his_turn_q_strip": {
+  "bad": [],
+  "over": []
+ },
+ "6_after_read_answers": {
+  "bad": [],
+  "over": []
+ },
+ "7_guard_test15": {
+  "bad": [],
+  "over": []
+ },
+ "8_edit_hud": {
+  "bad": [],
+  "over": []
+ },
+ "9_how_to_play": {
+  "bad": [],
+  "over": []
+ }
+}

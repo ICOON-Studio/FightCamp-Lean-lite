@@ -42,6 +42,7 @@ func build(main: Node) -> void:
 	col.add_child(gap)
 	var saved := SaveGame.summary(main.save_path)
 	var items: Array = [line]
+	items.append(_item("PunchersChance", "PUNCHER'S CHANCE", "the card fight, as on the web page", false, func(): main.add_child(load("res://scenes/mmaduel/PunchersChance.tscn").instantiate())))   # MMAPORT3: the page in the game; BACK on its pick screen frees it
 	items.append(_item("NewFight", "NEW FIGHT", "against the house bot", true, func(): main.add_child(load("res://scenes/fight4/Fight4.tscn").instantiate())))   # GODOTFIGHT1B: BACK frees it
 	items.append(_item("FreePlay", "FREE PLAY", "the practice room: a sparring dummy, every punch and slip on a key", false, func(): load("res://scripts/freeplay/FreePlay.gd").open(main, {"room": "practice"})))   # FREEPLAY1: ESC frees it; PRACTICE1: the practice room
 	items.append(_item("Decks", "DECKS", "every deck: boxing to MMA", false, func(): main.add_child(load("res://scripts/ui/decks/DecksScreen.gd").new())))   # DECKS1

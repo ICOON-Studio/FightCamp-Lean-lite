@@ -8,12 +8,14 @@ const S := preload("res://scripts/rules/mmaduel/MDState.gd")
 const O := preload("res://scripts/rules/mmaduel/MDOdds.gd")
 const SL := preload("res://scripts/rules/mmaduel/MDSlot.gd")
 const V := preload("res://scripts/rules/mmaduel/MDView.gd")
+const G15 := preload("res://scripts/rules/mmaduel/MDGuard.gd")
 
 const CARD_COST := 0.7
 
 
 static func cost(st: Dictionary, iid: int) -> float:
-	return 0.2 if O.card_of(st, iid).get("basic", false) else CARD_COST
+	var rc: Dictionary = O.card_of(st, iid)
+	return (0.2 if rc.get("basic", false) else CARD_COST) + G15.bot_cost(st, rc)   # MMAPORT3 (v15): + the answer's breath
 
 
 static func _zw(zone) -> float:
@@ -66,6 +68,8 @@ static func harm(st: Dictionary, a: int, c: Dictionary, zone) -> Dictionary:
 static func prevented(st: Dictionary, a: int, rc: Dictionary, c: Dictionary, zone, no_ctr: bool = false) -> float:
 	if c.kind == "FEINT":
 		return -0.6
+	if G15.is_guard(st, rc):   # v15: a Guard is priced over the whole turn (pick_guard), not here
+		return 0.0
 	if O.misfit_punished(st, rc, c, zone):
 		return -misfit_cost(st, a, c, zone)
 	if O.reaction_fits(st, rc, c, zone) == null:
@@ -270,6 +274,10 @@ static func def_react(st: Dictionary, d: int, k: int, opts: Array, oracle: bool)
 		if s == null or s.tell != "ATTACK" or s.resolved:
 			continue
 		later = maxf(later, best_reaction(st, a, slot_belief(st, a, t, k, oracle), opts).v * (0.95 if s.card != null else 0.8))
+	if G15.on(st):
+		var g = pick_guard(st, a, k, opts, oracle, now.v, later)
+		if g != null:
+			return g
 	return now.iid if now.v > maxf(0.25, later) else null
 
 
@@ -281,6 +289,10 @@ static func tell_react(st: Dictionary, _d: int, k: int, opts: Array):
 	for t in cur:
 		if strip[t] != null and strip[t].tell == "ATTACK":
 			return null
+	if G15.on(st):
+		var g = blind_guard(st, k, opts)
+		if g != null:
+			return g
 	var want: Array
 	if st.ground != null or st.kd != null:
 		want = ["GROUND_ESCAPE", "BLOCK"]
@@ -296,3 +308,77 @@ static func tell_react(st: Dictionary, _d: int, k: int, opts: Array):
 		if O.card_of(st, x).get("basic", false):
 			return x
 	return opts[0]
+
+
+## ---- v15 (GUARDPOOL1 bots, v15g/guard.mjs guardValue / pickGuard / blindGuard) ----
+## the expected harm the Guard g soaks over the attacks still to come this turn (k = the card resolving now), each from
+## the defender's own belief; the pool drains in order by the expected soak
+static func guard_value(st: Dictionary, a: int, g: Dictionary, k: int, oracle: bool) -> float:
+	var d: int = 1 - a
+	var D: int = O.defense_score(st, d)
+	var pool: float = g.n
+	var v: float = 0.0
+	var cap: float = float(st.rules.get("guardPerHit", 0)) if st.rules.get("guardPerHit", 0) else INF
+	var gc: int = int(st.rules.get("guardCtrl", 0))
+	var j: int = k
+	while j < st.plan.cards.size() and pool > 0:
+		var s: Dictionary = st.plan.cards[j]
+		j += 1
+		if s.tell != "ATTACK" or (s.get("resolved", false) and j - 1 != k):
+			continue
+		var ex: float = 0.0
+		var ev: float = 0.0
+		for b in slot_belief(st, a, s.start, k, oracle):
+			if b.c.kind != "STRIKE" and gc and g.zone == "ALL" and b.c.tell == "ATTACK" and b.c.kind != "FEINT" and pool >= 1:
+				var h: Dictionary = harm(st, a, b.c, b.z)
+				var after: float = O.ctrl_chance(st, a, b.c, O.ctrl_att(st, a, b.c) - gc, O.ctrl_def(st, d, b.c)) / 100.0
+				ex += b.w
+				ev += b.w * maxf(0.0, h.ch - after) * h.w
+				continue
+			if b.c.kind != "STRIKE" or (g.zone != "ALL" and b.z != g.zone):
+				continue
+			var hit: float = O.hit_chance(O.attack_score(st, a, b.c, false), D) / 100.0
+			var cr: float = O.crit_chance(st, a, b.c) / 100.0
+			var eff: float = maxi(0, b.c.dmg + S.pmod(st.f[a].s.power)) + 2 * cr
+			var sk: float = minf(minf(pool, eff), cap)
+			ex += b.w * hit * sk
+			ev += b.w * hit * sk * (_zw(b.z) if b.z != null else 1.0)
+		v += ev
+		pool -= ex
+	return v
+
+
+## LOOKAHEAD's Guard: the best Guard among the options, taken when it beats both the best answer now and the best later
+static func pick_guard(st: Dictionary, a: int, k: int, opts: Array, oracle: bool, now_v: float, later_v: float):
+	var best = null
+	var bv: float = -INF
+	for iid in opts:
+		var g = G15.guard_of(st, O.card_of(st, iid))
+		if g == null:
+			continue
+		var v: float = guard_value(st, a, g, k, oracle) - cost(st, iid)
+		if v > bv:
+			bv = v
+			best = iid
+	return best if best != null and bv > maxf(maxf(0.25, now_v), later_v) else null
+
+
+## the blind defender (simulations, GREEDY): a Guard when two or more attacks are still to come
+static func blind_guard(st: Dictionary, k: int, opts: Array):
+	var gs: Array = []
+	for i in opts:
+		if G15.is_guard(st, O.card_of(st, i)):
+			gs.append(i)
+	if gs.is_empty():
+		return null
+	var n: int = 0
+	for j in range(k, st.plan.cards.size()):
+		if st.plan.cards[j].tell == "ATTACK":
+			n += 1
+	if n < 2:
+		return null
+	for z in ["ALL", "HEAD"]:
+		for i in gs:
+			if G15.guard_of(st, O.card_of(st, i)).zone == z:
+				return i
+	return gs[0]

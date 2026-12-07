@@ -11,7 +11,7 @@ const MDRules := preload("res://scripts/rules/mmaduel/MDRules.gd")
 const MDContent := preload("res://scripts/rules/mmaduel/MDContent.gd")
 const MDRng := preload("res://scripts/rules/mmaduel/MDRng.gd")
 const DIR := "res://tests/fixtures/mmaduel/"
-const SETS := ["v12", "all3_spec", "v13"]
+const SETS := ["v12", "all3_spec", "v13", "v14", "v15"]   # MMAPORT3: v14 / v15 = rules file + the owner's rulings
 const DATA := "res://assets/data/"
 const MAX_PRINT := 25
 
@@ -31,6 +31,11 @@ func _initialize() -> void:
 		var tune: Dictionary = idx.tune
 		if idx.get("rules_file") != null:   # MMAPORT2: v13 plays from the game-data ruleset file, not the index's copy
 			tune = MDContent.load_tune(DATA + str(idx.rules_file))
+			if tune.has("error"):
+				_fail("%s: %s" % [set_name, tune.error])
+				continue
+		if idx.get("rulings") != null:   # MMAPORT3: the owner's rulings on top, as the game loads them
+			tune = MDContent.apply_rulings(tune, DATA + str(idx.rulings))
 			if tune.has("error"):
 				_fail("%s: %s" % [set_name, tune.error])
 				continue

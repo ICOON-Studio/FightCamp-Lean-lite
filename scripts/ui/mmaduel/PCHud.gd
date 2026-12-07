@@ -1,0 +1,337 @@
+extends RefCounted
+## Puncher's Chance screen (MMAPORT3, S607): web/hud.mjs - the two fighter panels (name, statuses always shown, stats, HEAD / BODY /
+## LEGS with the mark where each status starts, BREATH, FATIGUE, READ, MOMENTUM, the short-lived statuses, the v15 style meter +
+## traits + Guard pool row) and the round box (round, whose turn, the turns of the round, the rounds scored).
+
+const K := preload("res://scripts/ui/mmaduel/PCKit.gd")
+const TX := preload("res://scripts/ui/mmaduel/PCText.gd")
+const J := preload("res://scripts/rules/mmaduel/MDJudges.gd")
+const STATS := ["power", "speed", "accuracy", "defense", "cardio", "wrestling", "grappling", "composure"]
+
+
+static func meter_at(R: Dictionary, k: String) -> int:
+	return {"COMBO": 1, "CHOP": R.get("chopAt", 2), "CONTROL": R.get("ctlDrainAt", 2), "THREAT": R.get("thrMax", 3)}[k]
+
+
+static func meter_max(R: Dictionary, k: String) -> int:
+	return {"COMBO": R.get("comboMax", 3), "CHOP": R.get("chopMax", 3), "CONTROL": R.get("ctlMax", 3), "THREAT": R.get("thrMax", 3)}[k]
+
+
+## a row of widgets laid left to right (the him panel: right to left, as the page's row-reverse)
+static func _row(parent: Control, pos: Vector2, w: float, h: float, him: bool, sep: int = 12, rev: bool = true) -> HBoxContainer:
+	var r := HBoxContainer.new()
+	r.set_meta("rev", rev)
+	r.position = pos
+	r.size = Vector2(w, h)
+	r.alignment = BoxContainer.ALIGNMENT_END if him else BoxContainer.ALIGNMENT_BEGIN
+	r.add_theme_constant_override("separation", sep)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(r)
+	return r
+
+
+static func _add(row: HBoxContainer, c: Control, him: bool) -> Control:
+	if c.get_parent() != null:
+		c.get_parent().remove_child(c)
+	row.add_child(c)
+	if him and row.get_meta("rev", true):
+		row.move_child(c, 0)
+	return c
+
+
+static func _hb(row: HBoxContainer, him: bool, sep: int = 5) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", sep)
+	h.mouse_filter = Control.MOUSE_FILTER_PASS
+	_add(row, h, him)
+	return h
+
+
+static func _l(parent, t: String, kind: String, px: int, col: Color) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.add_theme_font_override("font", K.font(kind))
+	l.add_theme_font_size_override("font_size", px)
+	l.add_theme_color_override("font_color", col)
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if parent != null:
+		parent.add_child(l)
+	return l
+
+
+## a health / breath bar: fill by fraction, amber at half, red at a quarter, a red mark where the status starts
+static func _bar(parent: Control, v: int, mx: int, w: float, h: float, mark: int, base: Color) -> Control:
+	var d: Control = K.drawn(parent, Rect2(Vector2.ZERO, Vector2(w, h)), func(c: Control):
+		var f: float = maxf(0.0, float(v)) / float(mx)
+		var col: Color = K.DMG if f <= 0.25 else (K.AMB if f <= 0.5 else base)
+		c.draw_rect(Rect2(Vector2.ZERO, c.size), K.SUNK)
+		c.draw_rect(Rect2(Vector2.ZERO, Vector2(c.size.x * f, c.size.y)), col)
+		if mark > 0:
+			var x: float = c.size.x * float(mark) / float(mx)
+			c.draw_rect(Rect2(x - 1, -3, 2, c.size.y + 6), Color("#ff6b5e")))
+	d.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return d
+
+
+## pips: n of mx lit (shape "rd" round gold, "mom" diamond purple, "gd" square guard blue)
+static func _pips(parent: Control, n: int, mx: int, shape: String) -> Control:
+	var col: Color = K.GOLD if shape == "rd" else (K.PUR if shape == "mom" else K.GUARD)
+	var d: Control = K.drawn(parent, Rect2(Vector2.ZERO, Vector2(mx * 15, 14)), func(c: Control):
+		for i in mx:
+			var ctr := Vector2(6 + i * 15, 7)
+			var on: bool = i < n
+			if shape == "rd":
+				c.draw_circle(ctr, 6, col if on else Color(0, 0, 0, 0))
+				c.draw_arc(ctr, 5, 0, TAU, 16, col if on else Color("#4a5870"), 2)
+			elif shape == "mom":
+				var pts := PackedVector2Array([ctr + Vector2(0, -6), ctr + Vector2(6, 0), ctr + Vector2(0, 6), ctr + Vector2(-6, 0)])
+				if on:
+					c.draw_colored_polygon(pts, col)
+				pts.append(pts[0])
+				c.draw_polyline(pts, col if on else Color("#4a5870"), 2)
+			else:
+				var r := Rect2(ctr - Vector2(6, 6), Vector2(12, 12))
+				if on:
+					c.draw_rect(r, col)
+				c.draw_rect(r, col if on else Color("#4a5870"), false, 2))
+	d.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return d
+
+
+static func _fat_pips(parent: Control, n: int, mx: int) -> Control:
+	var d: Control = K.drawn(parent, Rect2(Vector2.ZERO, Vector2(mx * 11 + 10, 16)), func(c: Control):
+		var x: float = 0.0
+		for i in mx:
+			if i == 2 or i == 4:
+				c.draw_rect(Rect2(x + 1, 0, 2, 16), Color("#ff6b5e"))
+				x += 5
+			var col: Color = Color("#26303f")
+			if i < n:
+				col = K.DMG if i >= 4 else (K.AMB if i >= 2 else Color("#c3ccd9"))
+			c.draw_rect(Rect2(x, 2, 9, 12), col)
+			x += 11)
+	d.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return d
+
+
+static func _chip(parent, t: String, bg: Color, fg: Color, edge: Color) -> PanelContainer:
+	var p := PanelContainer.new()
+	var sb := K.sbox(bg, edge, [1, 1, 1, 1])
+	sb.content_margin_left = 6
+	sb.content_margin_right = 6
+	sb.content_margin_top = 1
+	sb.content_margin_bottom = 1
+	p.add_theme_stylebox_override("panel", sb)
+	p.mouse_filter = Control.MOUSE_FILTER_PASS
+	_l(p, t, "r", 11, fg)
+	if parent != null:
+		parent.add_child(p)
+	return p
+
+
+static func _short(t) -> String:
+	return str(t).split(":")[0].trim_suffix(".")
+
+
+## one fighter's panel into holder (w x h of the piece)
+static func panel(holder: Control, s: Dictionary, p: int, u) -> void:
+	K.clear(holder)
+	var f: Dictionary = s.f[p]
+	var R: Dictionary = u.R
+	var me: bool = p == u.human
+	var him: bool = not me
+	var W: float = holder.size.x
+	var H: float = holder.size.y
+	K.box(holder, Rect2(Vector2.ZERO, Vector2(W, H)), K.PAN, K.YOU if me else K.HIM, [1, 1, 1, 4])
+	var inner := Control.new()
+	inner.position = Vector2(14, 6)
+	inner.size = Vector2(W - 28, H - 10)
+	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.add_child(inner)
+	var iw: float = inner.size.x
+	K.lab(inner, str(u.names[p]).to_upper(), Vector2(iw * 0.45 if him else 0.0, -2), Vector2(iw * 0.55, 38), "b", 38, K.YOU_T if me else K.HIM_T, 2 if him else 0)
+	# statuses: the five from a threshold always shown, dim until on
+	var cage: bool = s.cage.on == p and s.cage.n > 0
+	var chips := [["RATTLED", f.head <= 6, "RATTLED"], ["WINDED", f.body <= 10, "WINDED"], ["LIMPING", bool(f.limp), "LIMPING"],
+		["GASSED", f.fat >= 3, "GASSED"], ["ON THE CAGE " + str(s.cage.n) + "/3" if cage else "CAGE", cage, "CAGE"]]
+	var crow := _row(inner, Vector2(0, 2), iw, 20, me, 4, false)
+	for ch in chips:
+		var cp := _chip(crow, ch[0], Color("#5a1c1c") if ch[1] else Color(0, 0, 0, 0), Color("#ffd0cb") if ch[1] else Color("#5d6b82"), Color("#ff6b5e") if ch[1] else Color("#2c3b57"))
+		K.tip(cp, u.tip_for("res:" + ch[2]))
+	# YOU / CPU · the stats
+	var srow := _row(inner, Vector2(0, 38), iw, 16, him, 7, false)
+	_add(srow, _l(null, "YOU" if me else "CPU", "r", 13, K.MUT), him)
+	for k in STATS:
+		var bx := _hb(srow, him, 3)
+		_l(bx, k.to_upper(), "r", 13, K.MUT)
+		_l(bx, str(u.st.f[p].s.get(k, "")) if u.st != null else "", "rb", 13, K.TXT)
+		K.tip(bx, u.tip_for("res:" + k.to_upper()))
+	# HEAD / BODY / LEGS + the short-lived statuses
+	var brow := _row(inner, Vector2(0, 56), iw, 30, him, 12)
+	var legs_mark: int = int(floor(float(f.get("legsMax", R.legs)) / 2.0))
+	for z in [["HEAD", f.head, R.head, 6], ["BODY", f.body, R.body, 10], ["LEGS", f.legs, R.legs, legs_mark]]:
+		var hb := _hb(brow, him, 5)
+		_l(hb, z[0], "r", 13, K.MUT)
+		_bar(hb, z[1], z[2], 70, 10, z[3], Color("#e6e9ee"))
+		var vl := _l(hb, str(z[1]), "b", 24, K.TXT)
+		vl.name = "hp_" + z[0]
+		_l(hb, "/" + str(z[2]), "r", 12, K.MUT)
+		K.tip(hb, u.tip_for("res:" + z[0]))
+	var temp: Array = []
+	if f.focus:
+		temp.append(["FOCUS +" + str(f.focus), "FOCUS", true])
+	if f.exposed:
+		temp.append(["OPENING +1", "OPENING", true])
+	if f.combo:
+		temp.append(["COMBO " + str(f.combo), "COMBO", true])
+	if f.sureCrit:
+		temp.append(["SURE CRIT", "SURECRIT", true])
+	if f.offBal:
+		temp.append(["OFF BALANCE", "OFFBAL", false])
+	if f.chop:
+		temp.append(["CHOPPED -" + str(f.chop), "CHOPPED", false])
+	if f.ribPen:
+		temp.append(["RIBS HURT", "RIBS", false])
+	for t in temp:
+		var tc := _chip(null, t[0], Color("#1f3b26") if t[2] else Color("#4a2a12"), Color("#9be6a8") if t[2] else Color("#ffc58a"), Color(0, 0, 0, 0))
+		_add(brow, tc, him)
+		K.tip(tc, u.tip_for("res:" + t[1]))
+	# BREATH, FATIGUE, READ, MOMENTUM
+	var rrow := _row(inner, Vector2(0, 90), iw, 24, him, 16, false)
+	var sb := _hb(rrow, him, 6)
+	_l(sb, "BREATH", "r", 14, K.TXT)
+	_bar(sb, f.sta, R.maxSta, 110, 12, 0, K.STA)
+	_l(sb, str(f.sta), "b", 22, K.STA).name = "sta"
+	_l(sb, "/" + str(R.maxSta), "r", 12, K.MUT)
+	K.tip(sb, u.tip_for("res:STA"))
+	var fb := _hb(rrow, him, 5)
+	_l(fb, "FATIGUE", "r", 13, K.MUT)
+	_fat_pips(fb, f.fat, R.fatMax)
+	K.tip(fb, u.tip_for("res:FAT"))
+	var rb := _hb(rrow, him, 5)
+	_l(rb, "READ", "r", 13, K.MUT)
+	_pips(rb, f.reads, R.readsMax, "rd")
+	K.tip(rb, u.tip_for("res:READ"))
+	var mb := _hb(rrow, him, 5)
+	_l(mb, "MOMENTUM", "r", 13, K.MUT)
+	_pips(mb, f.mom, R.momMax, "mom")
+	K.tip(mb, u.tip_for("res:MOM"))
+	_sig_row(inner, s, p, u, Vector2(0, 122), iw)
+
+
+## V15MIX1: the style meter, the two traits, the Guard pool while it is up
+static func _sig_row(inner: Control, s: Dictionary, p: int, u, pos: Vector2, iw: float) -> void:
+	var f: Dictionary = s.f[p]
+	var R: Dictionary = u.R
+	var F: Dictionary = u.C.fighters[u.ids[p]]
+	var him: bool = p != u.human
+	if F.get("signature") == null and F.get("traits") == null and not (f.gZ != null and R.get("guardPool", 0)):
+		return
+	var row := _row(inner, pos, iw, 24, him, 8)
+	if F.get("signature") != null and f.sig != null:
+		var k: String = f.sig
+		var mx: int = meter_max(R, k)
+		var at: int = meter_at(R, k)
+		var v: int = f.sigV
+		var mp := PanelContainer.new()
+		var st := K.sbox(K.DARK, K.GOLD if v >= at else Color("#3a4a66"), [1, 1, 1, 1])
+		st.content_margin_left = 8
+		st.content_margin_right = 8
+		mp.add_theme_stylebox_override("panel", st)
+		mp.mouse_filter = Control.MOUSE_FILTER_PASS
+		_add(row, mp, him)
+		var mh := HBoxContainer.new()
+		mh.add_theme_constant_override("separation", 6)
+		mp.add_child(mh)
+		_l(mh, str(F.signature.name).to_upper(), "b", 17, K.TXT)
+		K.drawn(mh, Rect2(0, 0, mx * 18 + 4, 16), func(c: Control):
+			var x: float = 0.0
+			for i in mx:
+				if i == at - 1 and at > 1:
+					c.draw_rect(Rect2(x + 1, 0, 2, 16), Color("#ff6b5e"))
+					x += 5
+				var col: Color = Color("#26303f")
+				if i < v:
+					col = K.GOLD if v >= at else Color("#c3ccd9")
+				c.draw_rect(Rect2(x, 3, 16, 10), col)
+				x += 18).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		_l(mh, str(v), "b", 20, K.GOLD)
+		_l(mh, "/" + str(mx), "r", 13, K.MUT)
+		K.tip(mp, u.tip_for("sig:" + str(u.ids[p])))
+	if F.get("traits") != null:
+		for t in [["edge", "+ ", Color("#1f3b26"), Color("#9be6a8")], ["gap", "- ", Color("#4a2a12"), Color("#ffc58a")]]:
+			var tc := _chip(null, t[1] + _short(F.traits[t[0]]), t[2], t[3], Color(0, 0, 0, 0))
+			_add(row, tc, him)
+			K.tip(tc, u.tip_for("trait:" + str(u.ids[p]) + ":" + t[0]))
+	if f.gZ != null and R.get("guardPool", 0):
+		var gp := PanelContainer.new()
+		var gs := K.sbox(Color(0, 0, 0, 0), K.YOU, [1, 1, 1, 1])
+		gs.content_margin_left = 6
+		gs.content_margin_right = 6
+		gp.add_theme_stylebox_override("panel", gs)
+		gp.mouse_filter = Control.MOUSE_FILTER_PASS
+		_add(row, gp, him)
+		var gh := HBoxContainer.new()
+		gp.add_child(gh)
+		_l(gh, "GUARD", "b", 16, K.GUARD)
+		_pips(gh, f.gN, R.guardPool, "gd")
+		K.tip(gp, u.tip_for("res:GUARD"))
+
+
+## who won each finished round on the three judges' cards (roundEdge, majority of the three)
+static func round_winners(s: Dictionary, R: Dictionary) -> Array:
+	var out: Array = []
+	var done: int = s.score.size() if s.over != null else s.round - 1
+	for r in done:
+		var v := [0, 0]
+		for w in J.PROFILES.values():
+			var e: Dictionary = J.round_edge(R, s.score[r], w)
+			if e.win >= 0:
+				v[e.win] += 1
+		out.append(0 if v[0] >= 2 else (1 if v[1] >= 2 else -1))
+	return out
+
+
+static func mid(holder: Control, s: Dictionary, u) -> void:
+	K.clear(holder)
+	var R: Dictionary = u.R
+	var W: float = holder.size.x
+	K.box(holder, Rect2(Vector2.ZERO, holder.size), K.DARK, K.LINE, [1, 1, 1, 1])
+	K.rt(holder, K.bb("ROUND " + str(mini(s.round, R.rounds)), 46, K.GOLD) + K.bb(" / " + str(R.rounds), 26, K.MUT), Rect2(0, 2, W, 52), 18, K.TXT, 1, false)
+	var turn: String = "FIGHT OVER" if s.over != null else ("YOUR TURN" if s.active == u.human else "HIS TURN")
+	K.lab(holder, turn, Vector2(0, 50), Vector2(W, 28), "b", 24, K.TXT if s.over != null else (K.YOU_T if s.active == u.human else K.HIM_T), 1)
+	var a: int = (s.first + s.round - 1) % 2
+	var order: Array = []
+	for i in R.acts:
+		order.append(a)
+		order.append(1 - a)
+	var acts: Control = K.drawn(holder, Rect2((W - order.size() * 32) / 2.0, 82, order.size() * 32, 12), func(c: Control):
+		for i in order.size():
+			var col: Color = K.YOU if order[i] == u.human else K.HIM
+			var done: bool = i < s.act
+			var now: bool = i == s.act and s.over == null
+			col.a = 1.0 if done or now else 0.35
+			var r := Rect2(3 + i * 32, 2, 26, 8)
+			c.draw_rect(r, col)
+			if now:
+				c.draw_rect(r.grow(3), K.GOLD, false, 2))
+	acts.mouse_filter = Control.MOUSE_FILTER_PASS
+	K.tip(acts, u.tip_for("res:TURNS"))
+	var rw: Array = round_winners(s, R)
+	var rr := HBoxContainer.new()
+	rr.alignment = BoxContainer.ALIGNMENT_CENTER
+	rr.position = Vector2(0, 100)
+	rr.size = Vector2(W, 20)
+	rr.add_theme_constant_override("separation", 8)
+	holder.add_child(rr)
+	for r in R.rounds:
+		var bg: Color = Color(0, 0, 0, 0)
+		var fg: Color = K.MUT
+		if r < rw.size():
+			bg = K.YOU if rw[r] == u.human else (Color("#555555") if rw[r] < 0 else K.HIM)
+			fg = Color.WHITE
+		var cp := _chip(rr, "R" + str(r + 1), bg, fg, Color("#33425c"))
+		cp.get_child(0).add_theme_font_size_override("font_size", 13)
+	K.tip(rr, u.tip_for("res:JUDGES"))
+	rr.mouse_filter = Control.MOUSE_FILTER_PASS

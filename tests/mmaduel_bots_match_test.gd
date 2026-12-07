@@ -12,7 +12,7 @@ const MDRng := preload("res://scripts/rules/mmaduel/MDRng.gd")
 const MDBot := preload("res://scripts/rules/mmaduel/MDBot.gd")
 const DIR := "res://tests/fixtures/mmaduel/"
 const DATA := "res://assets/data/"
-const SETS := ["v12", "v13", "v13_levers"]
+const SETS := ["v12", "v13", "v13_levers", "v14", "v15"]   # MMAPORT3: v14 / v15 = rules file + the owner's rulings
 const MAX_PRINT := 25
 
 var failures := 0
@@ -39,6 +39,8 @@ func _initialize() -> void:
 			if tune.has("error"):
 				_fail("%s: %s" % [set_name, tune.error])
 				continue
+		if idx.get("rulings") != null:   # MMAPORT3: the owner's rulings on top, as the game loads them
+			tune = MDContent.apply_rulings(tune, DATA + str(idx.rulings))
 		if idx.get("extra") != null:   # v13_levers: the levers the final ruleset leaves off, switched on
 			for k in idx.extra:
 				tune[k] = idx.extra[k]

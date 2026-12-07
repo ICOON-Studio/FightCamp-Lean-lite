@@ -3,6 +3,7 @@ extends RefCounted
 ## resolver, the bots and the odds display call these same functions (patch 5).
 
 const S := preload("res://scripts/rules/mmaduel/MDState.gd")
+const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
 
 const CTRL := ["TAKEDOWN", "CLINCH", "PULL_GUARD", "GROUND", "SUB", "ESCAPE", "STANDUP", "FOLLOW", "CAGE"]
 const RSTAT := {"BLOCK": "defense", "EVADE": "speed", "PARRY": "speed", "FRAME": "speed", "SPRAWL": "wrestling",
@@ -55,6 +56,8 @@ static func sta_cost(st: Dictionary, pi: int, c: Dictionary) -> int:
 		s -= 1
 	if c.get("retreat", false) and c.kind != "REACTION" and S.limping(f):
 		s += 1
+	if st.rules.get("sigStyle"):
+		s += SIG.sig_cost(st, pi, c)   # SIGNATURE1: Chop / Control tax
 	return maxi(0, s)
 
 

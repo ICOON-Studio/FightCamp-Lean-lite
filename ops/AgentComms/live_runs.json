@@ -384,14 +384,14 @@
   },
   "MMAART2": {
    "id": "MMAART2",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c4 of S607, main, page files)",
    "started": "2026-12-08T00:10",
    "eta": "4-6 h",
    "title": "A lot more fight graphics, made by us (no Ludo): tale of the tape, round cards, hits, cards that move, status icons, arena, finishes",
    "brief": "ops/research/TASK_MMAART2.md",
-   "note": "owner S607: 'the fight will need allot more grpahics'; 'do not use ludo for art, i want you to make your own'"
+   "note": "owner S607: 'the fight will need allot more grpahics'; 'do not use ludo for art, i want you to make your own' | collected S607 6bfbec4a7: page v0.607.5, check_web 4738/4738 + 5141/5141, films opened; 29 own assets, 45 KB"
   },
   "ANSWER2": {
    "id": "ANSWER2",

@@ -8,6 +8,10 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadV12 } from '../v12/content.mjs';
 import { loadV13, loadRulesV13, loadContent } from '../v13/content13.mjs';
+import { loadV14, loadRulesV14 } from '../v14/content14.mjs';
+import { loadV15, loadRulesV15 } from '../v15/content15.mjs';
+import { readFileSync } from 'node:fs';
+import { applyRulings } from '../../web/loader.mjs';
 import { createMatch } from '../v12/state.mjs';
 import { playActivation, advance, defaultDiscard } from '../v12/turn.mjs';
 import { makeLookahead, makeGreedy, makeRandom, makeDefend, makeReactive } from '../v12/bots.mjs';
@@ -40,6 +44,10 @@ export function loadSet(set) {
     const j = loadRulesV13();
     return { C: loadContent(j.content.file, j.content.decks, { ...j.rules, ...LEVERS }), tune: { ...j.rules, ...LEVERS }, rules_file: 'mmaduel_rules_v13.json', extra: LEVERS };
   }
+  // MMAPORT3: the live rule sets as the game plays them (rules file + the owner's rulings.json on top)
+  const RULINGS = JSON.parse(readFileSync(new URL('../rulings.json', import.meta.url), 'utf8'));
+  if (set === 'v14') return { C: applyRulings(loadV14(), RULINGS), tune: loadRulesV14().rules, rules_file: 'mmaduel_rules_v14.json', rulings: 'mmaduel_rulings.json' };
+  if (set === 'v15') return { C: applyRulings(loadV15(), RULINGS), tune: loadRulesV15().rules, rules_file: 'mmaduel_rules_v15.json', rulings: 'mmaduel_rulings.json' };
   throw new Error('set ' + set);
 }
 
@@ -70,7 +78,7 @@ if (process.argv[1] && process.argv[1].endsWith('dump_bots.mjs')) {
   mkdirSync(OUT, { recursive: true });
   const t0 = Date.now();
   for (const set of opt('sets', 'v12,v13,v13_levers').split(',')) {
-    const { C, tune, rules_file, extra } = loadSet(set);
+    const { C, tune, rules_file, extra, rulings } = loadSet(set);
     const parts = [];
     let g = 0;
     F.forEach((fa, ia) => F.forEach((fb, ib) => {
@@ -83,7 +91,7 @@ if (process.argv[1] && process.argv[1].endsWith('dump_bots.mjs')) {
       writeFileSync(join(OUT, name), JSON.stringify({ set, pairing: [fa, fb], bouts }));
       parts.push(name);
     }));
-    writeFileSync(join(OUT, 'bots_' + set + '.json'), JSON.stringify({ set, tune, rules_file: rules_file ?? null, extra: extra ?? null, rules: C.rules, kinds: KINDS, parts }, null, 1));
+    writeFileSync(join(OUT, 'bots_' + set + '.json'), JSON.stringify({ set, tune, rules_file: rules_file ?? null, extra: extra ?? null, ...(rulings ? { rulings } : {}), rules: C.rules, kinds: KINDS, parts }, null, 1));
     console.log(set, g, 'bouts', ((Date.now() - t0) / 1000).toFixed(1) + 's');
   }
   console.log('DONE', ((Date.now() - t0) / 1000).toFixed(1) + 's');
