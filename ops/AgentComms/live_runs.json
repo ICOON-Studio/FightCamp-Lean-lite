@@ -326,6 +326,17 @@
    "title": "Break down LONESTAR - deeper combos (combos.csv, synergy_graph.csv)",
    "brief": "ops/research/TASK_DECKREF1.md",
    "note": "472 cards, 47 mechanics, 27 synergies, 23 combo chains, 1,147 feeds links; 5 combo lessons (25-29); on the breakdown page"
+  },
+  "COMBO1": {
+   "id": "COMBO1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c19 of S606, wt/combo1 branch combo1)",
+   "started": "2026-12-07T17:15",
+   "eta": "2-4 h",
+   "title": "Lonestar's strip-only combo rules: count trigger, strip link, feint broadcaster - measured v v14",
+   "brief": "ops/research/TASK_COMBO1.md",
+   "note": "from the Lonestar read (owner: 'learn deaper combos and synergies')"
   }
  },
  "codex_budget": {
