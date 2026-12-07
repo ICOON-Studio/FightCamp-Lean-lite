@@ -23,6 +23,10 @@ import { makeLookahead } from '../engine/v12/bots.mjs';
 import { defaultDiscard } from '../engine/v12/turn.mjs';
 import { cardOf } from '../engine/v12/odds.mjs';
 import { hashSeed } from '../engine/rng.mjs';
+import { initArena, flashCrowd } from './arena.mjs';   // MMAART2: the crowd, the ropes, the truss, the flashes
+import { initHitFx, impact, knockdownMoment, slotHit, push, release } from './hitfx.mjs';   // MMAART2: hits you feel
+import { initShow, opening, roundSlam, roundCard, finish } from './show.mjs';   // MMAART2: tale of the tape, round cards, finishes
+import { boardFx, resetBoardFx } from './cardfx.mjs';   // MMAART2: cards that move
 import { initGauntlet, gauntletOpen, gauntletOver, gauntletTip, startRun } from './gauntlet.mjs';   // DECKPICK1: the gauntlet mode
 
 const $ = (s) => document.querySelector(s);
@@ -50,6 +54,7 @@ async function boot() {
   await holoReady;
   if (C.rules.sigStyle || C.rules.guardPool) $('#frame').classList.add('v15');   // V15MIX1: the meter / Guard row under each panel
   stage = new Stage($('#stage'), (t) => onTarget(t));
+  initArena($('#frame'), { freeze: U.freeze }); initHitFx($('#frame'), stage, U, { freeze: U.freeze }); initShow($('#frame'), stage);
   await initGauntlet({ U, start, showPick });
   initTips($('#frame'), (k) => (k.startsWith('g') ? gauntletTip(k) : k === 'res:CHANGES' ? { title: 'WHAT CHANGED', rows: CHANGES.map((c) => ['v' + c[0], '']), foot: CHANGES[0][1] } : k === 'res:RULESET' ? { title: 'RULES', rows: [], foot: 'Which rules the fight uses. LIVE is the game as it plays now; TEST is the next rules being tried. Your pick stays in the address, so a link plays the same rules.' } : k.startsWith('rv:') ? { title: k.slice(3).replace('v1', 'RULES 1.'), rows: [], foot: (RULESETS.find((r) => r.v === k.slice(3)) || {}).line || '' } : k === 'res:SEED' ? { title: 'BOUT No.', rows: [], foot: 'The number deals the cards and the computer\'s dice. The same number and the same choices play the same bout.' } : tipFor(U, k)));
   initFx($('#frame'), { freeze: U.freeze });
@@ -81,7 +86,7 @@ export async function start(you, him, seed, opts = {}) {
   if (!U.gauntlet) history.replaceState(null, '', '?you=' + shortOf(you) + '&him=' + shortOf(him) + '&seed=' + encodeURIComponent(seed) + '&go=1' + (QS.has('auto') ? '&auto=1' : '') + (U.freeze ? '&freeze=1' : '') + (QS.get('rules') ? '&rules=' + encodeURIComponent(QS.get('rules')) : ''));
   U.shown = 0; U.decor = fresh(); U.draft = []; U.focus = -1; U.pending = null; U.msg = null; U.handOpen = false;
   $('#pick').classList.add('hidden'); $('#end').classList.add('hidden'); clearRibbons();
-  U.bell = true; warmArt(you, him);
+  U.bell = true; U.opening = true; resetBoardFx(); warmArt(you, him);
   await advance(() => U.duel.run());
 }
 async function advance(fn) {
@@ -95,12 +100,20 @@ async function advance(fn) {
 async function play() {
   const log = U.duel.log, snaps = U.duel.snaps;
   for (; U.shown < log.length; U.shown++) {
-    const ev = log[U.shown], s = snaps[U.shown];
+    const ev = log[U.shown], s = snaps[U.shown], live = U.speed < 8 && !U.skip;
+    // MMAART2: before the first turn of a round - the tale of the tape (round 1) and the ROUND n slam with the bell
+    if (ev.t === 'START' && U.bell && live) { render(s, null); if (U.opening) await opening(U); await roundSlam(U, s.round); U.bell = false; }
+    if (ev.t === 'START') U.opening = false;
     apply(ev, s, false);
     render(s, null);
     // MMAART1: a card that resolves plays its clip; the page goes on at the clip's contact (the stamps and numbers land with the hit)
     const job = U.speed < 8 && !U.skip ? sceneFor(stage.art.ANIM, log, snaps, U.shown, U.human) : null;
-    if (job) { stage.art.speed = U.speed; const h = stage.art.run(job); await Promise.race([h.contact, wait(2200)]); }
+    if (job) {
+      stage.art.speed = U.speed; const hj = slotHit(log, U.shown), h = stage.art.run(job); await Promise.race([h.contact, wait(2200)]);
+      if (hj && !U.skip) fireHit(hj);   // MMAART2: the impact lands on the clip's contact frame
+    }
+    if (ev.t === 'ROUND_END' && live) await roundCard(U, s, ev.r);   // MMAART2
+    if (ev.t === 'OVER' && live) await finish(U, U.duel.st);
     const d = (DELAY[ev.t] || 0) / U.speed;
     if (d && !U.skip) await wait(d);
   }
@@ -128,6 +141,12 @@ async function onQuestion(q) {
 }
 function answer(v) { if (U.busy) return; return advance(() => U.duel.answer(v)); }
 
+// MMAART2: one hit's effects (impact, sweat, frame, shake, crit number; a knockdown: slow motion + push-in, the crowd's flashes)
+function fireHit(hj) {
+  const D = U.decor; (D.fx || (D.fx = {}))[hj.j] = true;
+  const pt = impact(hj.victim, hj.zone, hj.d, hj.crit);
+  if (hj.kd) { D.kdFx = true; knockdownMoment(pt); flashCrowd(10, 900); } else if (hj.crit) flashCrowd(4, 500);
+}
 // ---- events -> what the board, the stage and the panels show
 const whoName = (a) => (a ? (a.by === U.human ? 'YOUR ' : 'HIS ') + U.C.cards[a.id].name.toUpperCase() : '');
 const hpEl = (p, z) => document.querySelector((p === U.human ? '#pYou' : '#pHim') + ' [data-hp="' + z + '"]');
@@ -159,7 +178,7 @@ function apply(ev, s, quiet) {
       if (!quiet && ev.res === 'FULL') { D.snd = true; sfx(/slip|step_out|frame/.test(ev.card) ? 'miss' : 'block', 0.8); }
       const who = a.by === H ? 'YOU ' : 'HE ';
       a.stamp = ev.res === 'FULL' ? { txt: who + 'STOPPED IT', cls: 'good' } : ev.res === 'PARTIAL' ? { txt: who + 'TOOK SOME OFF', cls: 'mid' } : { txt: ev.fit ? who + 'WAS BEATEN' : who + 'GUESSED WRONG', cls: 'bad' };
-      if (ev.res === 'FULL') D.stamps[D.cur] = { txt: 'STOPPED · ' + whoName(a), cls: 'stop' };
+      if (ev.res === 'FULL') D.stamps[D.cur] = { txt: 'STOPPED · ' + whoName(a), cls: 'stop', w: /slip|step_out|frame/.test(ev.card) ? 'SLIPPED' : 'BLOCKED' };
       break;
     }
     case 'ODDS': D.odds[D.cur] = ev.hit != null ? ev.hit : ev.chance; break;
@@ -168,7 +187,8 @@ function apply(ev, s, quiet) {
       if (P && ev.p === P.pi) {
         const a = D.answers[D.cur], cut = a && (a.res === 'FULL' || a.res === 'PARTIAL');
         const gs = D.gs && D.gs.zone !== 'CONTROL' ? ' · GUARD -' + D.gs.d : ''; D.gs = null; // V15MIX1 (the pips by the panel show what is left)
-        D.stamps[D.cur] = ev.d > 0 ? { txt: (D.crit ? 'CRIT ' : 'HIT ') + ev.d + (cut ? ' · ' + whoName(a) + ' TOOK SOME' : '') + gs, cls: D.crit ? 'crit' : 'hit' } : { txt: gs ? 'GUARD TOOK IT' : 'BLOCKED · ' + whoName(a), cls: 'stop' };
+        D.stamps[D.cur] = ev.d > 0 ? { txt: (D.crit ? 'CRIT ' : 'HIT ') + ev.d + (cut ? ' · ' + whoName(a) + ' TOOK SOME' : '') + gs, cls: D.crit ? 'crit' : 'hit', w: D.crit ? 'CRIT' : 'LANDED' } : { txt: gs ? 'GUARD TOOK IT' : 'BLOCKED · ' + whoName(a), cls: 'stop', w: 'BLOCKED' };
+        if (!quiet && ev.d > 0 && !(D.fx && D.fx[U.shown])) impact(1 - ev.p, ev.z, ev.d, D.crit);   // MMAART2 (no clip played it)
         if (!quiet && ev.d > 0) { stage.hit(1 - ev.p, ev.z, D.crit); floatNum(hpEl(1 - ev.p, ev.z), '-' + ev.d, 'dmg'); hitSound(ev.z, ev.d, D.crit); }
         else if (!quiet && !D.snd) sfx('block', 0.8);
         D.snd = false;
@@ -176,11 +196,11 @@ function apply(ev, s, quiet) {
       } else if (P) {
         const a = D.answers[D.cur];
         if (a) a.stamp = { txt: (ev.p === H ? 'YOU HIT BACK ' : 'HE HIT BACK ') + ev.d, cls: 'good' };
-        if (!quiet) { stage.hit(1 - ev.p, ev.z, false); floatNum(hpEl(1 - ev.p, ev.z), '-' + ev.d, 'dmg'); hitSound(ev.z, ev.d, false); }
+        if (!quiet) { impact(1 - ev.p, ev.z, ev.d, false); stage.hit(1 - ev.p, ev.z, false); floatNum(hpEl(1 - ev.p, ev.z), '-' + ev.d, 'dmg'); hitSound(ev.z, ev.d, false); }
       }
       break;
     }
-    case 'MISS': if (!quiet && !D.snd) sfx('miss', 0.7); D.snd = false; D.stamps[D.cur] = { txt: (ev.p === H ? 'YOU MISSED' : 'HE MISSED') + ' · ' + ev.hit + '%', cls: 'miss' }; break;
+    case 'MISS': if (!quiet && !D.snd) sfx('miss', 0.7); D.snd = false; D.stamps[D.cur] = { txt: (ev.p === H ? 'YOU MISSED' : 'HE MISSED') + ' · ' + ev.hit + '%', cls: 'miss', w: 'MISSED' }; break;
     case 'FAILED': D.stamps[D.cur] = { txt: (ev.p === H ? 'YOURS FAILED' : 'HIS FAILED') + ' · ' + ev.ch + '%', cls: 'miss' }; break;
     case 'FIZZLE': {
       finishSlot(s);
@@ -193,7 +213,7 @@ function apply(ev, s, quiet) {
       const name = { TAKEDOWN: 'TAKEDOWN', CLINCH: 'CLINCH', PULL_GUARD: 'GUARD PULLED', SUB: 'SUB ' + ev.sub + '/' + U.R.subMax, ESCAPE: 'ESCAPED', STANDUP: 'BACK UP', CAGE: 'ON THE CAGE', FOLLOW: 'FOLLOWED DOWN', GROUND: (POS[ev.pos] || ev.pos).toUpperCase() }[c.kind] || 'DONE';
       D.stamps[D.cur] = { txt: name, cls: 'ctl' };
       if (!quiet) {
-        if (c.kind === 'TAKEDOWN') sfx('fall', 0.6);
+        if (c.kind === 'TAKEDOWN') { sfx('fall', 0.6); flashCrowd(5, 600); }
         if (c.kind === 'TAKEDOWN') ribbon(mine ? 'YOUR TAKEDOWN' : 'HIS TAKEDOWN', 'slam', side, (POS[ev.pos] || '').toLowerCase());
         else if (c.kind === 'SUB') ribbon(c.name.toUpperCase() + ' ' + ev.sub + '/' + U.R.subMax, 'lock', side, ev.sub >= U.R.subMax ? '' : 'at ' + U.R.subMax + ' he taps');
         else if (c.kind === 'GROUND' || c.kind === 'PULL_GUARD') ribbon((POS[ev.pos] || ev.pos).toUpperCase(), 'slam', side, mine ? 'you' : 'him');
@@ -211,10 +231,10 @@ function apply(ev, s, quiet) {
     case 'CLINCH_BREAK': D.stamps[D.cur] = { txt: 'BROKE FREE', cls: 'ctl' }; break;
     case 'PIVOT_OUT': D.stamps[D.cur] = { txt: 'OFF THE CAGE', cls: 'ctl' }; break;
     case 'RIDE_ADVANCE': if (!quiet) ribbon('RODE TO ' + (POS[ev.pos] || ev.pos).toUpperCase(), 'slam', ev.p === H ? 0 : 1); break;
-    case 'KNOCKDOWN': if (!quiet) { sfx('fall', 0.9); sfx('oooh', 0.7); } if (!quiet) ribbon('KNOCKDOWN', 'drop', ev.p === H ? 0 : 1, ev.p === H ? 'he is down' : 'you are down', 1800); break;
+    case 'KNOCKDOWN': if (!quiet && !D.kdFx) { knockdownMoment(null); flashCrowd(10, 900); } D.kdFx = false; if (!quiet) { sfx('fall', 0.9); sfx('oooh', 0.7); } if (!quiet) ribbon('KNOCKDOWN', 'drop', ev.p === H ? 0 : 1, ev.p === H ? 'he is down' : 'you are down', 1800); break;
     case 'REF_STANDUP': if (!quiet) ribbon('STAND THEM UP', 'bell', -1, 'the referee: no progress on top', 1500); break;
     case 'LIMPING': if (!quiet) ribbon(ev.p === H ? 'YOU ARE LIMPING' : 'HE IS LIMPING', 'flat', ev.p === H ? 1 : 0, 'steps back cost more', 1200); break;
-    case 'ROUND_END': U.bell = true; if (!quiet) sfx('bellEnd', 0.8); if (!quiet) ribbon('END OF ROUND ' + ev.r, 'bell', -1, '', 1800); break;
+    case 'ROUND_END': U.bell = true; if (!quiet) sfx('bellEnd', 0.8); if (!quiet && (U.speed >= 8 || U.skip)) ribbon('END OF ROUND ' + ev.r, 'bell', -1, '', 1800); break;   // MMAART2: else the round card
     case 'END': finishSlot(s); D.cur = -1; break;
     case 'OVER': if (!quiet) { sfx('bellEnd', 0.8); sfx('cheer', 0.8); } break;
   }
@@ -255,6 +275,7 @@ export function render(s, q) {
   if (armed) stage.enable(new Set(planOptions(q.st, q.pi, U.draft).map((o) => o.target).concat(['head', 'body', 'legs', 'self'])));
   badge(s, q);
   renderBoard($('#frame'), cells(U, s, q), labels(s, q));
+  boardFx($('#frame'));   // MMAART2
   $('#hdr').innerHTML = header(s, q);
   $('#left').innerHTML = leftPanel(U, s, q);
   $('#right').innerHTML = rightPanel(U, s, q);
@@ -383,6 +404,10 @@ window.MMA = {
     for (let j = 0; j < i; j++) apply(log[j], snaps[j], true);
     apply(log[i], snaps[i], false); render(snaps[i], null); U.q = null;
   },
+  // MMAART2: the film tool plays the show's pieces by name
+  show: { opening: () => opening(U), roundSlam: (n) => roundSlam(U, n), roundCard: (i) => roundCard(U, U.duel.snaps[i], U.duel.log[i].r), finish: () => finish(U, U.duel.st),
+    impact: (v, z, d, c) => impact(v, z, d, c), knockdown: (v, z, d) => knockdownMoment(impact(v, z, d, false)), flash: (n) => flashCrowd(n), push, release },
+  answerGhost() { return answer(botAnswer(U.ghost, U.q)); },   // MMAART2 films: play the next answer with the page's own effects
   find(t, from = 0) { return U.duel.log.findIndex((e, i) => i >= from && e.t === t); },
 };
 boot().catch((e) => { const l = $('#loading'); if (l) l.textContent = 'LOAD FAILED: ' + e.message; console.error(e); });

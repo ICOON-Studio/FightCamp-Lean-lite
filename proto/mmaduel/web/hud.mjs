@@ -3,7 +3,22 @@
 import { roundEdge } from '../engine/v13/judge13.mjs';
 import { PROFILES } from '../engine/v11/judges.mjs';
 import { STYLE } from './words.mjs';
-import { holo, hurtCol } from './holo.mjs';   // MMAART1: our holo badge in each fighter's panel
+import { holo, hurtCol } from './holo.mjs';
+import { statusUrl } from './showdata.mjs';   // MMAART2: our status icons
+
+// MMAART2: a status that starts pops in, one that ends fades (0.7 s, kept across re-renders by a negative animation delay);
+// a short-lived one that ends is drawn once more, fading out. First sight of a fighter: no animation.
+const T = { duel: null };
+function track(ctx, p, key, on, lab, cls) {
+  if (T.duel !== ctx.duel) { T.duel = ctx.duel; T[0] = {}; T[1] = {}; T.seen = new Set(); }
+  const m = T[p], now = performance.now(), first = !T.seen.has(p + key);
+  T.seen.add(p + key);
+  if (!m[key] || m[key].on !== on) m[key] = { on, t: first ? -1e9 : now, lab: on ? lab : (m[key] && m[key].lab) || lab, cls: on ? cls : (m[key] && m[key].cls) || cls };
+  else if (on) { m[key].lab = lab; m[key].cls = cls; }
+  const age = now - m[key].t;
+  return age < 700 ? { anim: on ? 'pop' : 'unpop', delay: ' style="animation-delay:-' + Math.round(age) + 'ms"', m: m[key] } : { anim: '', delay: '', m: m[key] };
+}
+const icon = (k) => (statusUrl(k) ? '<i class="sic" style="--ic:url(' + statusUrl(k) + ')"></i>' : '');   // MMAART1: our holo badge in each fighter's panel
 
 // MMAART1: the holo badge - head / body / legs lit by damage (amber at the status mark, red near the end), a white flash on a
 // fresh hit (the part that lost the most since the last picture), nothing written on the figure; the numbers stay in the bars.
@@ -43,7 +58,7 @@ function sigRow(s, p, ctx) {
     out.push('<span class="meter' + (v >= at ? ' paying' : '') + '" data-tip="sig:' + ctx.ids[p] + '">' + F.signature.name.toUpperCase() + ' <span class="mseg">' + segs + '</span><b>' + v + '</b><small>/' + max + '</small></span>');
   }
   if (F.traits) out.push('<span class="trait edge" data-tip="trait:' + ctx.ids[p] + ':edge">+ ' + short(F.traits.edge) + '</span>', '<span class="trait gap" data-tip="trait:' + ctx.ids[p] + ':gap">- ' + short(F.traits.gap) + '</span>');
-  if (f.gZ && R.guardPool) out.push('<span class="gpool" data-tip="res:GUARD">GUARD ' + pips(f.gN, R.guardPool, 'gd', 'res:GUARD') + '</span>');
+  if (f.gZ && R.guardPool) out.push('<span class="gpool pop" data-tip="res:GUARD">' + icon('GUARD') + 'GUARD ' + pips(f.gN, R.guardPool, 'gd', 'res:GUARD') + '</span>');
   return out.length ? '<div class="sigrow">' + out.join('') + '</div>' : '';
 }
 export function panelHTML(s, p, ctx) {
@@ -61,14 +76,20 @@ export function panelHTML(s, p, ctx) {
   if (f.chop) temp.push(['CHOPPED -' + f.chop, 'CHOPPED', 'down']);
   if (f.ribPen) temp.push(['RIBS HURT', 'RIBS', 'down']);
   return badgeHTML(f, p, R) + '<div class="pinfo"><div class="pname">' + ctx.names[p].toUpperCase() + '</div>'
-    + '<div class="chips">' + chips.map(([t, on, k]) => '<span class="' + (on ? 'on' : '') + '" data-tip="res:' + k + '">' + t + '</span>').join('') + '</div>'
+    + '<div class="chips">' + chips.map(([t, on, k]) => { const a = track(ctx, p, k, !!on, t, ''); return '<span class="' + (on ? 'on ' : '') + a.anim + '"' + a.delay + ' data-tip="res:' + k + '">' + icon(k) + t + '</span>'; }).join('') + '</div>'
     + '<div class="psub">' + (me ? 'YOU' : 'CPU') + ' · ' + STATS.map((k) => '<span data-tip="res:' + k.toUpperCase() + '">' + k.toUpperCase() + ' <b>' + (ctx.duel ? ctx.duel.st.f[p].s[k] : '') + '</b></span>').join('') + '</div>'
     + '<div class="bars">' + bar('HEAD', f.head, R.head, 'HEAD', 6) + bar('BODY', f.body, R.body, 'BODY', 10) + bar('LEGS', f.legs, R.legs, 'LEGS', legsMark)
-    + '<span class="temp">' + temp.map(([t, k, c]) => '<span class="' + c + '" data-tip="res:' + k + '">' + t + '</span>').join('') + '</span></div>'
+    + '<span class="temp">' + tempHTML(ctx, p, temp) + '</span></div>'
     + '<div class="res"><span class="sta" data-tip="res:STA">BREATH <span class="sb"><i class="' + (f.sta / R.maxSta <= 0.25 ? 'low' : f.sta / R.maxSta <= 0.5 ? 'mid' : '') + '" style="width:' + (100 * Math.max(0, f.sta) / R.maxSta).toFixed(1) + '%"></i></span><b data-sta="' + p + '">' + f.sta + '</b><small>/' + R.maxSta + '</small></span>'
     + '<span class="fat" data-tip="res:FAT">FATIGUE ' + fatPips(f.fat, R.fatMax) + '</span>'
     + '<span class="tok" data-tip="res:READ">READ ' + pips(f.reads, R.readsMax, 'rd', 'res:READ') + '</span>'
     + '<span class="tok" data-tip="res:MOM">MOMENTUM ' + pips(f.mom, R.momMax, 'mom', 'res:MOM') + '</span></div>' + sigRow(s, p, ctx) + '</div>';
+}
+function tempHTML(ctx, p, temp) {
+  const on = new Set(temp.map((x) => x[1])), out = [];
+  for (const [t, k, c] of temp) { const a = track(ctx, p, k, true, t, c); out.push('<span class="' + c + ' ' + a.anim + '"' + a.delay + ' data-tip="res:' + k + '">' + icon(k) + t + '</span>'); }
+  for (const k of ['FOCUS', 'OPENING', 'COMBO', 'SURECRIT', 'OFFBAL', 'CHOPPED', 'RIBS']) if (!on.has(k)) { const a = track(ctx, p, k, false, k, 'up'); if (a.anim === 'unpop') out.push('<span class="' + a.m.cls + ' ending"' + a.delay + '>' + icon(k) + a.m.lab + '</span>'); }
+  return out.join('');
 }
 // Who won each finished round on the three judges' cards (the engine's roundEdge, majority of the three).
 export function roundWinners(s, R) {

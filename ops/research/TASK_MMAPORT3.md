@@ -128,3 +128,5 @@ Page v0.607.2 added the ground seen from above (owner comment C587: "we already 
 use it for top-down or isometric view"): `proto/mmaduel/web/stage_mat.mjs` + the camera tilt in stage.mjs / mmaduel.css (origin/main
 098749724). Fetch it before phase B and port it with the stage: on the ground the camera tilts up onto the mat, the six positions
 drawn from above (`mat_check.html` shows all twelve), and back down when they stand.
+
+## Addendum 2 (S607): page v0.607.4 fixed options.mjs planOptions (a later card offered only if a still-running projection can play it: the engine accepts any card after a possible KO). Port the same filter.

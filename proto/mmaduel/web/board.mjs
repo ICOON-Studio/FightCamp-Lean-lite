@@ -46,9 +46,11 @@ function cellHTML(c, row) {
   else if (c.kind === 'card' || c.kind === 'answer') inner += cardFace(c.card, { line: c.line, sta: c.sta });
   else inner += c.hint ? '<div class="hint big">' + c.hint + '</div>' : '';
   if (c.read) inner += '<div class="eye" data-tip="res:READ"><svg viewBox="0 0 64 40"><path d="M2 20C14 4 50 4 62 20 50 36 14 36 2 20z"/><circle cx="32" cy="20" r="8"/></svg>' + (c.read === 'him' ? 'HE READ IT' : 'READ') + '</div>';
+  if (c.stamp && c.stamp.w) inner += '<div class="ink w-' + c.stamp.w.toLowerCase() + '"><span>' + c.stamp.w + '</span></div>';   // MMAART2: the ink stamp
   if (c.stamp) inner += '<div class="stamp ' + (c.stamp.cls || '') + '">' + c.stamp.txt + '</div>';
   const tip = c.card && (c.kind !== 'q') ? ' data-tip="card:' + c.card.id + ':' + row + ':' + (c.num - 1) + '"' : c.kind === 'q' ? ' data-tip="q:' + (c.tell || '') + '"' : '';
-  return '<div class="' + cls.join(' ') + '"' + tip + (c.act ? ' data-act="' + c.act + '"' : '') + '>' + inner + '</div>';
+  const data = ' data-s="' + (c.start != null ? c.start : c.num - 1) + '" data-kind="' + c.kind + '" data-card="' + (c.card ? c.card.id : '') + '" data-stamp="' + (c.stamp ? String(c.stamp.txt).replace(/"/g, '') : '') + '"';   // MMAART2: cardfx.mjs reads these
+  return '<div class="' + cls.join(' ') + '"' + data + tip + (c.act ? ' data-act="' + c.act + '"' : '') + '>' + inner + '</div>';
 }
 // rows: [hisCells, yourCells]; each a list covering the strip's slots (3 since S607) (span 2 cells count twice).
 export function renderBoard(root, rows, labels) {

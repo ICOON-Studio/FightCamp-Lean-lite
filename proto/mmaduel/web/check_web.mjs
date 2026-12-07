@@ -155,6 +155,52 @@ for (let i = 0; i < 16; i++) {
   for (const r of ALWAYS) ok(!!ANIM[r], 'clips: the page needs run ' + r);
   console.log('MMAART CLIPS: ' + ids.size + ' cards, ' + clip + ' with a clip, ' + hold + ' HOLD (' + ground + ' of them ground cards, played on the mat from above)');
 }
+// MMAART2 (S607): every status the engine can set has our icon, and every way a bout can end has its finish sequence.
+// (a) each fighter field the engine's snapshots carry is a known resource or a status in showdata.STATUS_FIELDS; each status
+// key has its file img/status/<file>.svg (an SVG with a viewBox); (b) every method the engine's sources can end a bout with
+// (stop(st, winner, 'METHOD') and decideBout13's DECISION / DRAW) has a FINISH entry whose icon file exists, with a look
+// show.mjs plays; (c) the ink stamp words, the hit sprites and the arena files exist and stay light (under 300 KB).
+{
+  const { STATUS, STATUS_FIELDS, NOT_STATUS, FINISH, STAMP_WORDS } = await import('./showdata.mjs');
+  const { readdirSync, statSync, existsSync } = await import('node:fs');
+  const img = (p) => new URL('./img/' + p, import.meta.url);
+  const fields = new Set();
+  for (let i = 0; i < 8; i++) {
+    const seed = hashSeed('mmaart2', i), d = new Duel(C, { fa: FIGHTERS[i % 4], fb: FIGHTERS[(i + 1 + (i >> 2)) % 4], seed, human: 0 }), hb = makeLookahead(hashSeed(seed, 'a'));
+    let q = d.run();
+    while (q) q = d.answer(q.t === 'commit' ? hb.commit(q.st, q.pi) : q.t === 'read' ? hb.read(q.st, q.pi, q.k) : q.t === 'react' ? hb.react(q.st, q.pi, q.k, q.opts) : defaultDiscard(q.st, q.pi));
+    for (const s of d.snaps) for (const f of s.f) for (const k of Object.keys(f)) fields.add(k);
+  }
+  for (const k of fields) ok(k in STATUS_FIELDS || NOT_STATUS.includes(k), 'status: the engine sets fighter field ' + k + ' and the page has no icon (or resource entry) for it');
+  for (const k of new Set(Object.values(STATUS_FIELDS))) ok(!!STATUS[k], 'status: ' + k + ' has no STATUS entry');
+  for (const [k, v] of Object.entries(STATUS)) { const u = img('status/' + v.file + '.svg'); ok(existsSync(u) && /<svg[^>]*viewBox/.test(readFileSync(u, 'utf8')), 'status: no icon file for ' + k); }
+  const hudSrc = readFileSync(new URL('./hud.mjs', import.meta.url), 'utf8');
+  for (const k of new Set([...hudSrc.matchAll(/'(RATTLED|WINDED|LIMPING|GASSED|CAGE|FOCUS|OPENING|COMBO|SURECRIT|OFFBAL|CHOPPED|RIBS|GUARD)'/g)].map((m) => m[1]))) ok(!!STATUS[k], 'status: the panel shows ' + k + ' with no icon');
+  const methods = new Set();
+  for (const dir of ['v12', 'v13', 'v14', 'v15', 'v15g', 'v15s']) {
+    const p = new URL('../engine/' + dir + '/', import.meta.url);
+    if (!existsSync(p)) continue;
+    for (const f of readdirSync(p).filter((x) => x.endsWith('.mjs'))) {
+      const src = readFileSync(new URL(f, p), 'utf8');
+      for (const m of src.matchAll(/stop\(st,\s*[^,]+,\s*'([A-Z_]+)'\)/g)) methods.add(m[1]);
+      for (const m of src.matchAll(/method:\s*winner < 0 \? '([A-Z_]+)' : '([A-Z_]+)'/g)) { methods.add(m[1]); methods.add(m[2]); }
+    }
+  }
+  const showSrc = readFileSync(new URL('./show.mjs', import.meta.url), 'utf8'), css = readFileSync(new URL('./show.css', import.meta.url), 'utf8');
+  for (const m of methods) {
+    const f = FINISH[m];
+    ok(!!f, 'finish: the engine can end a bout by ' + m + ' and there is no finish sequence for it');
+    if (!f) continue;
+    ok(existsSync(img('fx/' + f.icon + '.svg')), 'finish: icon file missing for ' + m);
+    ok(['ko', 'tko', 'sub', 'dec'].includes(f.look) && (f.look === 'dec' ? /look === 'dec'/.test(showSrc) : new RegExp('\\.fin\\.' + f.look + '\\b').test(css)), 'finish: the look ' + f.look + ' of ' + m + ' is not played');
+  }
+  ok(methods.size >= 6, 'finish: found only ' + methods.size + ' methods in the engine');
+  for (const w of STAMP_WORDS) ok(new RegExp('\\.ink\\.w-' + w.toLowerCase() + '\\b').test(css), 'stamp: no ink colour for ' + w);
+  for (const f of ['fx/impact_jab.svg', 'fx/impact_power.svg', 'fx/impact_crit.svg', 'fx/sweat_drop.svg', 'fx/stamp_frame.svg', 'arena/ropes.webp', 'arena/truss.svg', 'arena/banner.svg']) ok(existsSync(img(f)), 'asset missing: ' + f);
+  let n = 0, kb = 0;
+  for (const d of ['status', 'fx', 'arena']) for (const f of readdirSync(img(d))) { const b = statSync(img(d + '/' + f)).size; n++; kb += b / 1024; ok(b < 300 * 1024, 'asset over 300 KB: ' + d + '/' + f); }
+  console.log('MMAART2 SHOW: ' + Object.keys(STATUS).length + ' status icons, ' + methods.size + ' finish methods (' + [...methods].join(' ') + '), ' + n + ' art files ' + kb.toFixed(0) + ' KB');
+}
 console.log('bouts', bouts, '| logs equal to runMatch', sameLogs + '/' + bouts, '| first-card hit v logged ODDS', oddsLog, '|', ((Date.now() - t0) / 1000).toFixed(1) + 's');
 for (const f of fails) console.log('FAIL', f);
 console.log('MMAWEB CHECK: ' + pass + '/' + total + (V15 ? ' (rules v15)' : ''));

@@ -65,6 +65,10 @@ export function planOptions(st, pi, plan) {
     let any = false;
     for (const zone of c.zones.length ? c.zones : [null]) {
       if (checkPlan(st, pi, plan.concat([{ iid, zone }])) !== null) continue;
+      // S607 (owner: "why i have option to standup from standing position ?"): the engine calls any card legal after a strip card
+      // that could end the fight (a finished bout accepts anything). Offer a later card only if a projection where the fight
+      // goes on can play it.
+      if (plan.length && !P.some((p) => !p.over && canPlay(p, pi, c))) continue;
       any = true;
       out.push({ iid, id: c.id, card: c, zone, target: targetOf(c, zone), n: cardNumbers(st, pi, plan, iid, zone, P), ifWorks: relyOn(st, pi, plan, c, P) });
     }

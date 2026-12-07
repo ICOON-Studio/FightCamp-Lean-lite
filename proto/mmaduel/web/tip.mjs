@@ -1,6 +1,7 @@
 // MMAWEB1: our own hover panel (never the browser's title tooltip). An element with data-tip="<key>" asks tipFor(key)
 // for { title, rows: [[label, value, cls]], foot }. The panel sits beside what is hovered, clamped to the 1920x1080 frame,
 // and never over the men in the middle of the stage.
+import { statusUrl } from './showdata.mjs';   // MMAART2: the status icon in its tip
 let box = null, provider = () => null, frame = null;
 const MEN = { x0: 600, x1: 1320, y0: 160, y1: 640 }; // design coordinates of the space the men use
 export function initTips(frameEl, tipFor) {
@@ -18,7 +19,8 @@ function scaleOf() { const m = /scale\(([\d.]+)\)/.exec(frame.style.transform ||
 function show(t) {
   const d = provider(t.dataset.tip, t);
   if (!d) { box.style.display = 'none'; return; }
-  box.innerHTML = '<div class="tt">' + d.title + '</div>' + (d.rows || []).map((r) => '<div class="tr"><span>' + r[0] + '</span><b class="' + (r[2] || '') + '">' + r[1] + '</b></div>').join('') + (d.foot ? '<div class="tf">' + d.foot + '</div>' : '');
+  const ic = /^res:/.test(t.dataset.tip) ? statusUrl(t.dataset.tip.slice(4)) : null;
+  box.innerHTML = '<div class="tt">' + (ic ? '<i class="sic big" style="--ic:url(' + ic + ')"></i>' : '') + d.title + '</div>' + (d.rows || []).map((r) => '<div class="tr"><span>' + r[0] + '</span><b class="' + (r[2] || '') + '">' + r[1] + '</b></div>').join('') + (d.foot ? '<div class="tf">' + d.foot + '</div>' : '');
   box.style.display = 'block';
   const k = scaleOf(), fr = frame.getBoundingClientRect(), r = t.getBoundingClientRect();
   const x0 = (r.left - fr.left) / k, y0 = (r.top - fr.top) / k, w = r.width / k, h = r.height / k;

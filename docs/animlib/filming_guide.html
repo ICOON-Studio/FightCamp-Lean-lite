@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filming the moves</title>
+<meta name="claude:search" content="A filming guide for recording fight moves on an iPhone 13 mini for motion capture: camera settings, where to put the phone, how each take runs, a tick-off shot list and how to send the videos to a PC. Looks like a fight-night call sheet with a top-down room diagram.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a corner coach's call sheet - short, direct, one step at a time, readable on a phone in a gym.
+   IDEA: the fight-night call sheet taped to the wall: settings, the floor plan, the shot list you tick.
+   PICTURE: a top-down plan of the room - the phone, the 3 m line, your X on the floor, the 45-degree view.
+   COLOUR and TYPE: canvas white on ring navy, blue and red corners, rope gold for what you tap; Bebas Neue + Barlow.
+   LAYOUT: one column, sections in filming order, sticky jump row on wide screens, big tick targets. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0b1220);--card:light-dark(#fff,#121c30);--ink:light-dark(#0e1626,#e8edf5);--mut:light-dark(#5a6680,#93a0b8);--line:light-dark(#d7deea,#22304a);--blue:#2f6fd6;--red:#d9473f;--gold:#e8b13a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px);max-width:900px;margin:0 auto}
+header.top{background:linear-gradient(110deg,#123067 0 49.6%,#8e231e 50.4% 100%);color:#fff}
+header.top .band{padding-top:28px;padding-bottom:26px}
+h1{font:clamp(40px,9vw,64px)/1 'Bebas Neue',Impact,sans-serif;letter-spacing:1px;margin:0 0 8px;text-wrap:balance}
+h2{font:34px/1.05 'Bebas Neue',Impact,sans-serif;letter-spacing:1px;margin:0 0 12px}
+.lead{max-width:62ch;margin:0;color:#dfe6f2}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.jump a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:6px 12px;border-radius:4px;font-weight:600;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 18px 14px;margin-top:14px}
+ol.steps{margin:0;padding-left:1.3em}ol.steps li{margin:0 0 10px;padding-left:4px}
+.path{font-weight:700}.path b{color:var(--blue)}
+.set{display:inline-block;background:var(--gold);color:#1a1300;font-weight:700;padding:0 6px;border-radius:3px;white-space:nowrap}
+.off{display:inline-block;background:var(--line);font-weight:700;padding:0 6px;border-radius:3px;white-space:nowrap}
+.why{color:var(--mut);font-size:15px;display:block}
+.fig{position:relative;min-height:340px;border-radius:8px;overflow:hidden;background:light-dark(#e9eef7,#0e1830)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.shots{list-style:none;margin:0;padding:0}
+.shots li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.shots li:first-child{border-top:0}
+.tick{width:44px;height:44px;border-radius:8px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 20px Barlow;cursor:pointer}
+.tick[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1300}
+.tick:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.shots b{font-size:18px}.shots .n{color:var(--mut);font-weight:700;margin-right:6px}
+.shots .how{display:block;color:var(--mut);font-size:15px}
+.prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:8px 0 2px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--red));width:0;transition:width .3s}
+.note{font-size:15px;color:var(--mut)}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:10px;background:var(--line);margin-left:6px;vertical-align:2px}
+code{overflow-wrap:anywhere;background:var(--line);padding:1px 5px;border-radius:3px;font-size:15px}
+@media(min-width:900px){.jumpbar{position:sticky;top:0;z-index:2}}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style></head><body>
+<header class="top"><div class="band">
+<h1>Filming the moves on your iPhone 13 mini</h1>
+<p class="lead">One session, about an hour, alone. Each video becomes one animation piece for the game: we lift your movement off the video and put it on our fighters. The phone settings come first, then where to stand, then the shots.</p>
+<nav class="jump"><a href="#settings">Settings</a><a href="#room">The room</a><a href="#take">One take</a><a href="#shots">Shot list</a><a href="#send">Send them</a></nav>
+</div></header>
+
+<section class="band" id="settings">
+<h2>1. Phone settings (5 minutes, once)</h2>
+<div class="card"><ol class="steps">
+<li class="path">Settings › <b>Camera</b> › <b>Record Video</b> › <span class="set">1080p HD at 60 fps</span><span class="why">60 frames a second catches a punch's fastest moment. 1080p is enough and keeps files small.</span></li>
+<li class="path">Same screen: <b>HDR Video</b> <span class="off">OFF</span>, <b>Auto FPS</b> <span class="off">OFF</span>, <b>Lock Camera</b> <span class="set">ON</span><span class="why">Auto FPS drops to 30 in dim light; Lock Camera stops the phone switching lenses in the middle of a take.</span></li>
+<li class="path">Settings › <b>Camera</b> › <b>Formats</b> › <span class="set">Most Compatible</span><span class="why">Plain MP4-type files that every tool opens. About 175 MB a minute; the whole session is about 2 GB, so check you have 3 GB free.</span></li>
+<li class="path">Settings › <b>Camera</b> › <b>Grid</b> <span class="set">ON</span><span class="why">Helps you keep yourself in the middle of the frame.</span></li>
+<li class="path">Settings › <b>Photos</b> › <b>Transfer to Mac or PC</b> › <span class="set">Keep Originals</span><span class="why">So the PC gets the real files, not converted copies.</span></li>
+<li>Turn <b>Low Power Mode</b> off and charge the phone. Put it in <b>Do Not Disturb</b> so a call does not stop a take.</li>
+</ol></div>
+</section>
+
+<section class="band" id="room">
+<h2>2. The room</h2>
+<div class="fig" id="plan" role="img" aria-label="Top-down plan: the phone on a tripod at hip height, three to four metres from an X on the floor, looking at you from 45 degrees in front, a plain wall behind you, light coming from behind the phone"><svg id="pl"></svg></div>
+<div class="card"><ol class="steps">
+<li><b>Space:</b> a clear floor of at least 3 × 3 metres. Move the furniture; a kick needs room.</li>
+<li><b>Phone:</b> on a tripod or a stack of books at <b>hip height (about 1 m)</b>, <b>sideways (landscape)</b>, the normal <b>1×</b> lens (not 0.5). <b>3 to 4 metres</b> from you; never closer than 2.</li>
+<li><b>Angle:</b> stand so the phone sees you from <b>45 degrees in front</b> - between face-on and side-on. Both arms must stay visible; fully side-on hides your back arm and the lift loses it.</li>
+<li><b>Frame:</b> your whole body <b>from head to feet</b>, with a hand's space above your head and below your feet, during the widest move (the kick). Check it with a test kick before you start.</li>
+<li><b>Mark your spot:</b> tape an X on the floor where you stand, so every take starts in the same place.</li>
+<li><b>Light:</b> room lights on or daylight, coming from <b>behind the phone</b> onto you. No window behind you - it turns you into a shadow.</li>
+<li><b>Background:</b> a plain wall. No mirror, no TV, no other people or pets in the picture.</li>
+<li><b>Clothes:</b> fitted shorts and a fitted T-shirt in a colour that is <b>different from the wall and the floor</b>. No baggy hoodie. Bare feet or trainers - the feet must show. MMA gloves or hand wraps are fine; boxing gloves are fine for punches.</li>
+</ol></div>
+</section>
+
+<section class="band" id="take">
+<h2>3. How every take goes</h2>
+<div class="card"><ol class="steps">
+<li>Stand on your X. In the Camera app, <b>press and hold on yourself</b> until <b>AE/AF LOCK</b> shows - the focus and brightness stop changing.</li>
+<li>Press record and walk back to your X if you set it off with a timer.</li>
+<li><b>Say the shot number out loud</b> ("shot six") - it names the file for us later.</li>
+<li>Hold your <b>fight stance still for 2 seconds</b>.</li>
+<li>Do the move at <b>real fight speed, 3 times</b>, back to your stance on the X with 2 seconds still between each.</li>
+<li>Hold the stance 2 seconds, then stop. <b>One move per video.</b></li>
+<li>Watch it back once: head and feet in the picture the whole time? If not, do it again.</li>
+</ol>
+<p class="note">Bad take? Just film it again - we pick the best of the three repeats ourselves.</p></div>
+</section>
+
+<section class="band" id="shots">
+<h2>4. The shot list</h2>
+<p class="note">Alone - these are the pieces the game is missing that one person can perform. Tick each as you go; the ticks stay on this phone.</p>
+<div class="prog" aria-hidden="true"><i id="bar"></i></div><p class="note" id="cnt"></p>
+<div class="card"><ul class="shots" id="list"></ul></div>
+<div class="card"><b>Later, with a friend</b> <span class="pill">second session</span>
+<p class="note" style="margin:6px 0 0">Ground and pound from inside the guard and from half guard (one on his back, one on top), frame and circle off, a teep that lands and pushes you back, the referee waving a fight off. These need two people; we plan that session once the solo shots are in the game.</p></div>
+</section>
+
+<section class="band" id="send">
+<h2>5. Send them to the PC</h2>
+<div class="card"><ol class="steps">
+<li>Plug the iPhone into the PC with its cable. Unlock it and tap <b>Trust</b>.</li>
+<li>On the PC: <b>File Explorer</b> › <b>This PC</b> › <b>Apple iPhone</b> › <b>Internal Storage</b> › <b>DCIM</b>. The newest videos are at the bottom of the newest folder.</li>
+<li>Copy them into <code>E:\FightCamp\film\S607</code> (the folder is ready).</li>
+<li>Tell Claude "the videos are in". The rest is ours: naming, the lift, cleaning, putting the moves on our fighters, and films of each next to your video for your eye.</li>
+</ol>
+<p class="note">The lift tool is Rokoko Vision; its Basic plan is $12 for one month. If you choose to buy it, you sign up and pay yourself - Claude never types a password or a card number.</p></div>
+</section>
+
+<script>
+{
+const SHOTS=[
+['Fight stance','20 seconds in your stance: breathe, small bounce, hands up. No moves.'],
+['Circling left, then right','4 steps round to your left, back to the X, 4 steps to your right.'],
+['Step in and step back','One step forward into punching range, then one step back out. 3 times.'],
+['Round start','From the wall behind you: walk out to the X, touch gloves with nobody, stance.'],
+['Back on the cage','Back against the wall, hands high, then push off the wall back to the X.'],
+['Roundhouse to the head','Your right leg, head height, back to stance. 3 times.'],
+['Roundhouse that misses','Kick through empty air and let it turn you round, land, back to stance.'],
+['Spinning back kick','Turn, kick back to body height, land facing forward again.'],
+['Check a kick','Lift your front shin to block a low kick, put it down.'],
+['High guard cover','Gloves to your temples, take an imaginary hook, back to stance.'],
+['Body cover','Elbows down to the ribs, take an imaginary body shot, back to stance.'],
+['Tired','15 seconds: hands low, heavy breathing, shoulders up and down.'],
+['Big breath','One deep reset breath: hands down, chest up, back to stance.'],
+['Hurt and wobbly','A stumble half a step back, knees soft, catch yourself, stance.'],
+['Winner','Both arms up, turn a little to each side.'],
+['To the corner','The bell: drop your hands and walk 4 steps away, then turn and sit as if on a stool.']];
+let done={};try{done=JSON.parse(localStorage.getItem('film607')||'{}')}catch(e){}
+const list=document.getElementById('list');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function paint(){
+  list.innerHTML=SHOTS.map((s,i)=>`<li><button class="tick" data-i="${i}" aria-pressed="${!!done[i]}" aria-label="Shot ${i+1} done">${done[i]?'✓':i+1}</button><div><b><span class="n">${i+1}</span>${esc(s[0])}</b><span class="how">${esc(s[1])}</span></div></li>`).join('');
+  const n=SHOTS.filter((_,i)=>done[i]).length;
+  document.getElementById('bar').style.width=(n/SHOTS.length*100)+'%';
+  document.getElementById('cnt').textContent=n+' of '+SHOTS.length+' filmed';
+}
+list.addEventListener('click',e=>{const b=e.target.closest('.tick');if(!b)return;const i=+b.dataset.i;done[i]=!done[i];try{localStorage.setItem('film607',JSON.stringify(done))}catch(err){}paint();list.querySelector(`[data-i="${i}"]`).focus()});
+paint();
+const s=document.getElementById('pl');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,narrow=W<520;
+  const px=W*0.18,py=H*0.72,mx=W*0.68,my=H*0.36,wallY=H*0.1;
+  const ang=Math.atan2(my-py,mx-px),L=Math.hypot(mx-px,my-py);
+  s.innerHTML=`
+  <rect x="0" y="0" width="${W}" height="${wallY}" fill="#7d8aa3" opacity=".35"/><text x="12" y="${wallY-8}" font-size="14" fill="currentColor" opacity=".75">plain wall</text>
+  <path d="M${px} ${py} L${px+Math.cos(ang-0.42)*L*1.15} ${py+Math.sin(ang-0.42)*L*1.15} L${px+Math.cos(ang+0.42)*L*1.15} ${py+Math.sin(ang+0.42)*L*1.15} Z" fill="#e8b13a" opacity=".16"/>
+  <line x1="${px}" y1="${py}" x2="${mx}" y2="${my}" stroke="#e8b13a" stroke-width="3" stroke-dasharray="8 7"/>
+  <text x="${(px+mx)/2+10}" y="${(py+my)/2+26}" font-size="${narrow?14:16}" font-weight="700" fill="currentColor">3 to 4 m</text>
+  <g transform="translate(${px} ${py}) rotate(${ang*180/Math.PI})"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#0e1626" stroke="#e8b13a" stroke-width="2"/><circle cx="10" cy="0" r="4" fill="#2f6fd6"/></g>
+  <text x="${px}" y="${py+36}" text-anchor="middle" font-size="${narrow?13:15}" font-weight="700" fill="currentColor">phone, hip height</text>
+  <path d="M${px-46} ${py+58} q20 -14 40 0" stroke="currentColor" fill="none" opacity=".5"/><text x="${Math.max(8,px-60)}" y="${py+80}" font-size="13" fill="currentColor" opacity=".7">light from here</text>
+  <g stroke="#d9473f" stroke-width="5" stroke-linecap="round"><line x1="${mx-16}" y1="${my-16}" x2="${mx+16}" y2="${my+16}"/><line x1="${mx+16}" y1="${my-16}" x2="${mx-16}" y2="${my+16}"/></g>
+  <g transform="translate(${mx} ${my}) rotate(${ang*180/Math.PI+180-45})"><ellipse cx="0" cy="0" rx="26" ry="14" fill="#2f6fd6" opacity=".9"/><circle cx="0" cy="0" r="10" fill="#123067"/><line x1="0" y1="0" x2="34" y2="0" stroke="#2f6fd6" stroke-width="4"/></g>
+  <text x="${mx+(narrow?-10:34)}" y="${narrow?my-48:my+48}" text-anchor="${narrow?'middle':'start'}" font-size="${narrow?13:15}" font-weight="700" fill="currentColor">you on your X, 45° to the phone</text>
+  <circle cx="${mx}" cy="${my}" r="${Math.min(W,H)*0.26}" fill="none" stroke="currentColor" stroke-dasharray="3 6" opacity=".35"/>
+  ${narrow?'':`<text x="${mx+Math.min(W,H)*0.26-4}" y="${my+Math.min(W,H)*0.26+16}" text-anchor="end" font-size="13" fill="currentColor" opacity=".7">3 × 3 m clear</text>`}`;};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script></body></html>

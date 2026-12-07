@@ -193,6 +193,28 @@ export class Stage {
     const f = (this.onGround ? this.matMen : this.men).querySelector('.fig[data-seat="' + victim + '"]');
     if (f) { f.classList.remove('shake'); void f.getBBox(); f.classList.add('shake'); }
   }
+  // MMAART2: where a hit lands, in frame px: the rendered man's head / body / legs (clips.mjs FIG, the guard picture at this
+  // range or the clinch), else the stick man's joints (the mat is zoomed 1.45 about 960,250).
+  contact(victim, zone) {
+    const s = this.last && this.last[0], human = this.last ? this.last[1] : 0, top = (this.host.closest('#stagebox') || this.host).offsetTop || 150;
+    let x, y;
+    if (s && !s.ground && !s.kd && this.art.on && !this.host.classList.contains('artfail')) {
+      const [x0, y0, x1, y1, hx] = FIG[s.clinch ? 'clinch' : RANGE_D[s.range] || 2][victim === human ? 'blue' : 'red'], h = y1 - y0;
+      x = RX - (zone === 'HEAD' ? hx : (x0 + x1) / 2) * PX; y = TY + (zone === 'HEAD' ? y0 + 0.1 * h : zone === 'LEGS' ? y0 + 0.7 * h : y0 + 0.36 * h) * PX;
+    } else if (this.joints && this.joints[victim]) {
+      const j = this.joints[victim];
+      [x, y] = zone === 'HEAD' ? j.h : zone === 'LEGS' ? j.kf : [(j.n[0] + j.p[0]) / 2, (j.n[1] + j.p[1]) / 2];
+      if (this.onGround) { x = 960 + (x - 960) * 1.45; y = 250 + (y - 250) * 1.45; }
+    } else return null;
+    return { x, y: y + top };
+  }
+  // MMAART2: a standing man's left / right edge in frame px (the guard picture's box), for the finish's grey; null elsewhere
+  manBox(seat) {
+    const s = this.last && this.last[0], human = this.last ? this.last[1] : 0;
+    if (!s || s.ground || s.kd || !this.art.on || this.host.classList.contains('artfail')) return null;
+    const [x0, , x1] = FIG[s.clinch ? 'clinch' : RANGE_D[s.range] || 2][seat === human ? 'blue' : 'red'];
+    return { x0: RX - x1 * PX, x1: RX - x0 * PX };
+  }
   // Highlight the zones the player can click now (his head / body / legs that have options; self; floor).
   enable(targets) {
     for (const z of this.host.querySelectorAll('.zone')) z.classList.toggle('on', targets.has(z.dataset.target));
