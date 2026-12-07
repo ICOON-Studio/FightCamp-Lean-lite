@@ -110,3 +110,18 @@ everything unlocked or many things uunlock you can access it to see numbers only
 If the values are still not reachable, list every move with discipline, target, position, level and secondary effect, and leave
 the value cells empty with "server-side" in the notes. Last line `DECKREF1 MMAARENA DONE`. Do not touch the workbook: Claude rebuilds it
 (add `('mmaarena', 'MMA Arena', 'Arena')` to GAMES in docs/deckref/build_workbook.py only if asked).
+
+## Worker E - LONESTAR (added S606, owner: "do same analysis on lonestar installed on e to learn deaper combos and synergies")
+Slug `lonestar`, folder E:/SteamLibrary/steamapps/common/LONESTAR (Unity Mono: LONESTAR_Data/Managed/Assembly-CSharp.dll + the
+assets). REA is allowed (the owner's rule). Same files as the others (cards, mechanics, synergies, progression, enemies, REPORT),
+PLUS the reason he asked for it - DEEPER COMBOS:
+- `combos.csv`: every combo / engine the files make possible: name, the pieces (cards / parts / relics), the trigger chain step by
+  step (A triggers B, B adds X to C...), the payoff with its numbers, the example turn that fires it (what is played in what
+  order, what each step yields), how deep it is (pieces needed), what breaks it, and the cap or the lack of one.
+- `synergy_graph.csv`: one row per "feeds" link: from (card / keyword / resource), to, what is passed (a status, a resource, a
+  trigger, a multiplier), and how often it fires. From this, name the hubs (the 5-10 things most combos run through).
+- In REPORT.md, a section "How Lonestar makes combos deep" (the rules that let a combo grow: triggers on triggers, multipliers,
+  positional / adjacency rules, timing, resource conversion) and "10 combo rules we could use in Puncher's Chance", each with an
+  example sequence in OUR fight (a Puncher's Chance turn using our cards) and its risk / cap.
+Last line `DECKREF1 LONESTAR DONE`. Do not touch the workbook or the page: Claude rebuilds them (add `('lonestar', 'Lonestar',
+'Lonestar')` to GAMES in docs/deckref/build_workbook.py only if asked).
