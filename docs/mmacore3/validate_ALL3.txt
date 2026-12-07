@@ -1,0 +1,13 @@
+==== v12 arm {"narrow":true,"readStakes":2,"drawPerAct":2,"hpScale":0.6667,"stallBoth":true,"subMax":3}
+PASS Soft-lock (148 ms) - 145 reachable states; with no legal attack / move / position card in the whole deck either (Recover Breath and setups do not count): none; at 0 stamina no basic action at: STANDING MID, OVER_DOWNED, KNOCKED_DOWN, OPEN_GUARD_TOP, OPEN_GUARD_BOTTOM, CLOSED_GUARD_TOP, CLOSED_GUARD_BOTTOM, STANDING CLOSE, HALF_GUARD_BOTTOM, HALF_GUARD_TOP, SIDE_CONTROL_BOTTOM, SIDE_CONTROL_TOP, MOUNT_BOTTOM, MOUNT_TOP, BACK_CONTROL_BOTTOM, BACK_CONTROL_TOP, CLINCH
+PASS Starter range coverage (2 ms) - Boxer attacks 10, LONG actions 6, anti-entry 2, range cards 4; Kickboxer attacks 9, LONG actions 6, anti-entry 2, range cards 3; Wrestler attacks 8, LONG actions 3, anti-entry 1, range cards 3; BJJ attacks 6, LONG actions 2, anti-entry 1, range cards 2
+PASS Ground escape (1 ms)
+PASS Ground offense (1 ms) - a disengage also legal at: Wrestler BACK_CONTROL
+PASS Position reachability (1 ms) - reached: BJJ armbar@CLOSED_GUARD_BOTTOM, BJJ armbar@MOUNT_TOP, BJJ triangle_choke@CLOSED_GUARD_BOTTOM, BJJ rear_naked_choke@BACK_CONTROL_TOP
+PASS Finish reachability (7 ms) - Boxer head 3 / body 4 / setup 3; Kickboxer legs 1 / body kicks 3; Wrestler strikes from side control / mount top: ground_pound,ground_strike_basic; BJJ submissions legal somewhere reachable: armbar,triangle_choke,rear_naked_choke
+PASS Reaction coverage (39 ms) - 4802 attack cases; unanswered by a universal response 0 kinds; unanswered by the defender's own reaction cards 89 kinds (BODY_KICK@BODY 8, PUSH 8, POSITION_ADVANCE 26, BODY_PUNCH@BODY 9, LOW_KICK@LEGS 6, HIGH_KICK@HEAD 4, GROUND_STRIKE@HEAD 12, ARM_SUB 6, NECK_SUB 6, CLINCH_ENTRY 4)
+PASS Block contest (11 ms) - highest chance a reaction alone cancels an attack: high_guard 90, slip 80, sprawl 90, parry 80, body_shell 90, underhook_frame 80, check_kick 90, step_out 90, basic_cover 70, ground_cover 90, arm_defence 60, chin_tuck 50, hip_escape_reaction 70
+PASS Inert systems (1 ms) - Momentum live; CAGE_PRESSURE live; LIMPING live; RATTLED live; WINDED live; EXPOSED live; OFF_BALANCE live; GASSED (fatigue) live; effect handlers live; teep -> CAGE_PRESSURE live; cage_cut -> CAGE_PRESSURE live; low_kick -> LIMPING live
+PASS Stall exploit (1 ms) - passive top stood up after his activation 2; edge farm: pass 1, bottom recovers to OPEN_GUARD_TOP, re-pass total 1; takedown -> stand away -> takedown scores 2 takedowns (2 judge points each; each is contested)
+PASS Bot fairness (306 ms) - LOOKAHEAD 75/75 decisions unchanged; GREEDY 75/75 decisions unchanged; REACTIVE 75/75 decisions unchanged; FIXED 75/75 decisions unchanged; FIXED_READ 75/75 decisions unchanged
+RESULT: validate_v12.mjs v12 -> 11/11

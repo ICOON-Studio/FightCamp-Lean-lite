@@ -1,0 +1,34 @@
+PASS H1 unknown effect types are rejected at load; no fighter passive uses an uncatalogued effect  [unknown effect ADD_TEMP_COST_MODIFIER]
+PASS H2 Check Kick counter resolves (FULL v a low kick with no damage through deals 1 to the kicker legs)  [154 FULL checks]
+PASS H3 strikers have a legal way up from every BOTTOM node and a knockdown with an empty hand
+PASS H4 every starter at LONG with an empty hand can Step In to MID
+PASS H5 the clinch: Reset Distance illegal, Step Back is a contested break, strikes legal  [broke 43/60]
+PASS H6 exact sides: Guard Pass top only; Armbar from CLOSED_GUARD_BOTTOM and MOUNT_TOP only
+PASS H7 the starter decks walk the graph: every submission source and the Wrestler mount reachable  [wrestler mount true]
+PASS H8 momentum is spent: Pressure Burst +2 hit score once, Chain Drive +2 control once  [base 82 then 90,82]
+PASS H9 Hip Escape Reaction FULL: an advance does not happen; a submission loses 1 progress  [138 / 113 FULL]
+PASS H10 Pivot Out (the cage escape) is the pressured fighter's only, never the presser's
+PASS H11 the cage is live: a landed Teep adds pressure, a blocked one does not; at 3 no retreat; Pivot Out clears  [94 blocked teeps]
+PASS H12 LIMPING is real: at half leg health retreats cost +1 stamina and evasions -1; low kicks cause it  [legs after kick 9]
+PASS H13 body kicks have answers: Body Shell, Step-Out, Basic Cover; no universal gap anywhere
+PASS H14 blocks are contested: High Guard v a Cross gives FULL, PARTIAL and FAIL; FAIL never below 10  [PARTIAL,FULL,FAIL]
+PASS H15 feint: a reaction to it is spent (card to discard, token gone, no stamina) and the feinter gains 1 momentum; unanswered it gives +1 to the next strike this activation only  [odds 89 v 82]
+PASS H16 Underhook PARTIAL v a clinch entry lowers its chance by 12  [68 v 80]
+PASS H17 a submission threat clears on a position change and a stand-up; single leg legal in the clinch, double leg not; Sprawl partial = -12 and +1 fatigue  [partial 68]
+PASS H18 an unreacted action is rolled: a Jab misses and a Single Leg fails sometimes
+PASS P1 basic actions are never in a deck and never leave the fighter; once each per activation  [card twice]
+PASS P2 forced idle happens only at 0 stamina (200 GREEDY bouts, every pairing)  [6 forced idle activations, 0 with stamina left]
+PASS P3 referee stand-up clears submission progress and gives the bottom man 1 momentum (patch 8)
+PASS P4 stall rule: a 0-damage ground strike and a repeated edge are not meaningful; the gate passes  [46 zero-damage strikes]
+PASS P5 Chain Drive: +2 control on the next takedown, then gone  [90 v 86 (att 8)]
+PASS P6 content contract: a card missing a patch-2 field or naming a generic GROUND position is rejected
+PASS P7 replay: the same seed twice and the recorded commands give identical logs
+PASS P8 the fairness gate catches a peeking bot (mutant: commit depends on the opponent's hidden hand)
+PASS P9 the validator reads worse: v11 and v10 fail most gates; v12 passes the soft-lock gate
+PASS P10 reactions cost 0 stamina (the one authoritative value)
+PASS P11 knockdown: the standing man may Follow Down; the downed man's stand-up is contested and lands at CLOSE  [53/100 up]
+PASS P12 a 0-AP card takes a slot on the strip (its own NO_ATTACK tell); AP stays capped at 3  [null / 0,1,2,3 / AP cap]
+PASS P13 the BJJ route: Pull Guard -> CLOSED_GUARD_BOTTOM; Scissor Sweep -> MOUNT_TOP; Take the Back -> BACK_CONTROL_TOP; RNC there only
+PASS P14 a wrong-family reaction FAILS (Sprawl v a Jab), it never silently blocks
+PASS P15 arm stakesSpecOnly: a Read + a fitting specialist card is a sure block that hits back 2; a Read + Basic Cover is an ordinary contest  [cover results FAIL,FULL,PARTIAL]
+MMACORE3 CHECK: 33/33

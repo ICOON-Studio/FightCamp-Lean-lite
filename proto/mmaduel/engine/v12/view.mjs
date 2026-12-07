@@ -1,0 +1,29 @@
+// v1.2 (MMACORE3): v11 view unchanged - basic actions are public rules, so a revealed basic is never counted as a card out.
+// What a defender may see (4.1, 15.2, test 49): per-slot tells, revealed cards, the public history. Never the hand or an
+// unrevealed card. Bots read the plan ONLY through this view.
+import { cardOf } from './odds.mjs';
+
+export function publicStrip(st) {
+  const P = st.plan, out = [null, null, null, null];
+  if (!P) return out;
+  P.cards.forEach((s, j) => {
+    for (let x = s.start; x < s.start + s.width && x < 4; x++) {
+      out[x] = { tell: s.tell, timing: s.timing, resolved: s.resolved, card: s.revealed ? st.inst[s.iid] : null, zone: s.revealed ? s.zone : null, head: x === s.start && s.revealed ? true : null };
+    }
+  });
+  return out;
+}
+// The slot where the card now resolving starts (the defender sees which slot is active).
+export const currentSlot = (st, k) => st.plan.cards[k].start;
+// The current card's identity if it has been read (the defender earned it), else null.
+export const readCard = (st, k) => (st.plan.cards[k].revealed ? { id: st.inst[st.plan.cards[k].iid], zone: st.plan.cards[k].zone } : null);
+// Public counts: copies of each card id the attacker cannot be holding (discard, cooldown, exhaust, revealed this plan).
+export function knownOut(st, pi) {
+  const f = st.f[pi], out = {};
+  const add = (iid) => { if (f.basics && f.basics.includes(iid)) return; const id = st.inst[iid]; out[id] = (out[id] || 0) + 1; };
+  f.discard.forEach(add); f.cooldown.forEach((c) => add(c.iid)); f.exhaust.forEach(add);
+  if (st.plan && st.plan.pi === pi) for (const s of st.plan.cards) if (s.revealed && !s.resolved) add(s.iid);
+  return out;
+}
+export const handIds = (st, pi) => st.f[pi].hand.map((i) => st.inst[i]);
+export { cardOf };

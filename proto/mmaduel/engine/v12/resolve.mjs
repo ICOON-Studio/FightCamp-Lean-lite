@@ -1,0 +1,286 @@
+// v1.2 slot resolution (MMACORE3): v11's (3.6, 3.10-3.12, 4.3, 4.4, 6) with exact destinations, family-matched contested
+// reactions, basic actions, CAGE_PRESSURE, LIMPING, momentum spenders and the scored-edge record (patch 2, 4, 5, 6, 7, 8).
+import { opp, pmod, zkey, logEv, here, posOf, drawOne, goTo, addCage, limping, RANK } from './state.mjs';
+import { randInt } from '../rng.mjs';
+import { cardOf, placeOK, staCost, attackScore, defenseScore, hitChance, critChance, ctrlAtt, ctrlDef, ctrlChance,
+  reactionLegal, reactionFits, reactionScore, contestOdds, destOf, blockFull, isBlock, familyOf, legalNow } from './odds.mjs';
+
+export function roll(st, chance, kind) {
+  if (st.force) return st.force === 'success' && kind !== 'crit';
+  return randInt(st, 100) + 1 <= chance;
+}
+export function rollContest(st, margin) {
+  if (st.force) return 'FAIL';
+  const o = contestOdds(margin), r = randInt(st, 100) + 1;
+  return r <= o.full ? 'FULL' : r <= o.full + o.partial ? 'PARTIAL' : 'FAIL';
+}
+export function stop(st, winner, method) {
+  if (st.over) return;
+  st.over = { winner, method, round: st.round, act: st.act, actNo: st.actNo };
+  logEv(st, 'OVER', st.over);
+}
+const combo = (f) => { f.combo = Math.min(3, f.combo + 1); };
+
+export function applyDamage(st, src, dst, zone, d) {
+  const t = st.f[dst];
+  t[zkey(zone)] = Math.max(0, t[zkey(zone)] - d);
+  st.score[st.round - 1][src].dmg[zone] += d;
+  logEv(st, 'DMG', { p: src, z: zone, d });
+  if (zone === 'LEGS' && !t.limp && limping(t)) { t.limp = true; logEv(st, 'LIMPING', { p: dst }); }
+  if (zone === 'HEAD' && d >= st.rules.kdDamage && !st.ground && !st.kd) {
+    st.kd = { down: dst, by: src }; st.clinch = false; st.score[st.round - 1][src].kd++; st.cage = { on: -1, n: 0 };
+    logEv(st, 'KNOCKDOWN', { p: src });
+  }
+  if (t.head <= 0) stop(st, src, 'KO');
+  else if (t.body <= 0) stop(st, src, 'TKO_BODY');
+  else if (t.legs <= 0) stop(st, src, 'TKO_LEGS');
+}
+
+function changeRange(st, dir) {
+  if (st.ground || st.kd) return;
+  if (st.clinch) { if (dir === 'AWAY') { st.clinch = false; st.range = 'CLOSE'; } return; }
+  const order = ['LONG', 'MID', 'CLOSE'];
+  st.range = order[Math.max(0, Math.min(2, order.indexOf(st.range) + (dir === 'AWAY' ? -1 : 1)))];
+}
+
+// The reaction contest (5): FULL / PARTIAL / FAIL from the published odds; a reaction that does not answer the family FAILS.
+function contestRx(st, d, rc, c, zone, att, sure) {
+  const fit = reactionFits(st, rc, c, zone);
+  const res = fit == null ? 'FAIL' : sure ? 'FULL' : rollContest(st, reactionScore(st, d, rc, c, zone) - att);
+  logEv(st, 'CONTEST', { p: d, card: rc.id, vs: c.id, res, fit: fit != null, fam: familyOf(c, zone) });
+  return res;
+}
+
+// Arm stakesSpecOnly: the Read payoff (a sure FULL + the counter) only for a specialist card, never Basic Cover.
+const staked = (st, rc, sure) => !!sure && !!rc && !(st.rules.stakesSpecOnly && rc.basic);
+function strike(st, a, c, zone, rc, sure0) {
+  const d = opp(a), f = st.f[a], o = st.f[d], sure = staked(st, rc, sure0);
+  const A = attackScore(st, a, c, true), D = defenseScore(st, d);
+  let mit = 0, res = null;
+  if (rc) {
+    res = contestRx(st, d, rc, c, zone, A, sure);
+    if (sure && res === 'FULL') applyDamage(st, d, a, 'HEAD', st.rules.readStakes);
+    if (st.over) return { res };
+    if (isBlock(rc)) mit = res === 'FULL' ? blockFull(st, d, rc) : res === 'PARTIAL' ? rc.reaction.partial : 0;
+    else if (res === 'FULL') { if (rc.reaction.kind === 'PARRY') f.offBal = true; f.lastFamily = c.family; return { res }; }
+    else if (res === 'PARTIAL') mit = rc.reaction.partial || 0;
+  }
+  const hit = hitChance(A, D);
+  if (st.log) logEv(st, 'ODDS', { p: a, card: c.id, hit, crit: f.sureCrit ? 100 : critChance(st, a, c) });
+  if (!roll(st, hit, 'hit')) { logEv(st, 'MISS', { p: a, card: c.id, hit }); f.lastFamily = c.family; return { res, miss: true }; }
+  let crit;
+  if (f.sureCrit) { crit = true; f.sureCrit = 0; } else crit = roll(st, critChance(st, a, c), 'crit');
+  let dmg = c.dmg + pmod(f.s.power) + (crit ? 2 : 0) + (c.combo_bonus && f.combo >= 1 ? c.combo_bonus : 0);
+  if (f.arm.pwDmg && c.family === 'PUNCH') { dmg += 1; f.arm.pwDmg = false; }
+  dmg = Math.max(0, dmg - mit);
+  if (crit) logEv(st, 'CRIT', { p: a, card: c.id });
+  applyDamage(st, a, d, zone, dmg);
+  combo(f); f.landed++; f.lastFamily = c.family;
+  if (c.family === 'PUNCH') { f.punches++; if (f.arm.pw && f.punches === 2) { f.arm.pwReady = true; f.arm.pwDmg = true; } }
+  if (zone === 'LEGS') { f.legHits++; if (f.arm.chop && f.legHits === 2) o.chop = 2; }
+  if (zone === 'BODY' && dmg > 0) { f.bodyRound += dmg; if (f.roundArm.rib && f.bodyRound >= 3) { o.ribPen = 1; f.roundArm.rib = false; } }
+  if (f.arm.longline && c.id === 'teep') f.arm.longReady = true;
+  if (c.family === 'GROUND_STRIKE' && dmg >= 1 && st.ground && st.ground.top === a) { f.meaningful = true; logEv(st, 'PROGRESS', { p: a, why: 'gnp' }); }
+  if (rc && res === 'FULL' && rc.reaction.counter && dmg === 0 && !st.over) applyDamage(st, d, a, 'LEGS', rc.reaction.counter);
+  // a push builds CAGE_PRESSURE only when it lands unblocked (7: never from a blocked or failed push)
+  if (c.cage_push && !st.over && dmg > 0 && (!rc || res === 'FAIL')) addCage(st, d, c.cage_push);
+  if (c.push && !st.over) changeRange(st, c.push);
+  tape(st, f);
+  return { res, dmg, crit };
+}
+
+function tape(st, f) {
+  if (!f.arm.tape || f.landed < 2) return;
+  f.arm.tape = false;
+  while (f.bonusDrawn < 2) { if (!drawOne(st, f)) break; f.bonusDrawn++; }
+}
+
+// A ground edge (patch 8): scored for the judges only the first time in the current ground sequence; meaningful for the
+// stall count only if the top man reaches a more dominant node by it.
+function edge(st, a, from, to) {
+  const key = (st.ground.top === a ? 'T' : 'B') + a + ':' + from + '>' + to;
+  const fresh = !st.rules.edgeFarm || !st.gseq.includes(key);
+  if (fresh) { st.gseq.push(key); st.score[st.round - 1][a].adv++; } else logEv(st, 'EDGE_REPEAT', { p: a, key });
+  return fresh;
+}
+
+function control(st, a, c, rc, sure0) {
+  const d = opp(a), f = st.f[a], sure = staked(st, rc, sure0);
+  let att = ctrlAtt(st, a, c, true);
+  const def = ctrlDef(st, d, c);
+  let res = null;
+  if (rc) {
+    res = contestRx(st, d, rc, c, null, att, sure);
+    if (sure && res === 'FULL') applyDamage(st, d, a, 'HEAD', st.rules.readStakes);
+    if (st.over) return { res };
+    if (res === 'FULL') {
+      if (c.kind === 'SUB' && st.sub && st.sub.att === a) { st.sub.progress -= 1; if (st.sub.progress <= 0) st.sub = null; }
+      if (rc.reaction.away && !st.ground && !st.kd) changeRange(st, 'AWAY');
+      if (rc.reaction.counter_body) applyDamage(st, d, a, 'BODY', rc.reaction.counter_body);
+      if (c.kind === 'TAKEDOWN') f.defended = true;
+      f.lastFamily = 'GRAPPLE';
+      return { res };
+    }
+    if (res === 'PARTIAL') { att -= 2; if (rc.reaction.fatigue) f.fat = Math.min(st.rules.fatMax, f.fat + rc.reaction.fatigue); }
+  }
+  const ch = ctrlChance(st, a, c, att, def);
+  if (st.log) logEv(st, 'ODDS', { p: a, card: c.id, chance: ch });
+  f.lastFamily = 'GRAPPLE';
+  if (!roll(st, ch, 'ctrl')) { logEv(st, 'FAILED', { p: a, card: c.id, ch }); if (c.kind === 'TAKEDOWN') f.defended = true; return { res, failed: true }; }
+  const sc = st.score[st.round - 1][a], from = posOf(st, a), dest = destOf(st, a, c);
+  switch (c.kind) {
+    case 'TAKEDOWN':
+      st.sub = null; goTo(st, a, dest); st.gseq = []; sc.td++; f.meaningful = true; combo(f);
+      if (f.arm.ride) { f.arm.ride = false; rideAdvance(st, a); }
+      break;
+    case 'CLINCH': goTo(st, a, dest); combo(f); break;
+    case 'PULL_GUARD': st.sub = null; goTo(st, a, dest); st.gseq = []; combo(f); break;
+    case 'FOLLOW': goTo(st, a, dest); st.gseq = []; sc.adv++; f.meaningful = true; combo(f); break;
+    case 'GROUND': case 'ESCAPE': {
+      const g0 = st.ground.pos, top0 = st.ground.top;
+      goTo(st, a, dest); st.sub = null; combo(f);
+      const fresh = edge(st, a, from, dest);
+      const better = st.ground.top === a && (top0 !== a || RANK[st.ground.pos] > RANK[g0]);
+      if (fresh && better && top0 === a) { f.meaningful = true; logEv(st, 'PROGRESS', { p: a, why: 'advance', to: dest }); }
+      if (fresh && st.ground.top === a && top0 !== a) logEv(st, 'PROGRESS', { p: a, why: 'sweep', to: dest });
+      if (top0 !== a) st.bottomProg = true;
+      break;
+    }
+    case 'SUB': {
+      let gain = c.progress;
+      if (f.roundArm.chainLock) { gain += 1; f.roundArm.chainLock = false; }
+      if (st.sub && st.sub.att === a) st.sub.progress += gain; else st.sub = { att: a, progress: gain, type: c.sub };
+      sc.sub += gain; combo(f);
+      if (st.ground && st.ground.top === a) { f.meaningful = true; logEv(st, 'PROGRESS', { p: a, why: 'sub' }); } else st.bottomProg = true;
+      if (st.sub.progress >= st.rules.subMax) stop(st, a, 'SUBMISSION');
+      break;
+    }
+    case 'STANDUP': goTo(st, a, 'STANDING', 'CLOSE'); st.stall = [0, 0]; break;
+    case 'CAGE': if (st.range === 'MID') st.range = 'CLOSE'; addCage(st, d, 1); combo(f); break;
+  }
+  logEv(st, 'CONTROL_OK', { p: a, card: c.id, pos: here(st), sub: st.sub ? st.sub.progress : 0, ch });
+  return { res, ok: true };
+}
+
+function rideAdvance(st, a) {
+  const next = { OPEN_GUARD: 'HALF_GUARD', CLOSED_GUARD: 'HALF_GUARD', HALF_GUARD: 'SIDE_CONTROL', SIDE_CONTROL: 'MOUNT' }[st.ground.pos];
+  if (!next) return;
+  const c = { kind: 'GROUND', control: 2 };
+  if (roll(st, ctrlChance(st, a, c, ctrlAtt(st, a, c), ctrlDef(st, opp(a), c)), 'ctrl')) {
+    const from = posOf(st, a);
+    st.ground.pos = next; if (edge(st, a, from, next + '_TOP')) st.f[a].meaningful = true; logEv(st, 'RIDE_ADVANCE', { p: a, pos: next });
+  }
+}
+
+function special(st, a, c) {
+  const f = st.f[a];
+  switch (c.effect_id) {
+    case 'FOCUS': f.focus += c.amount; break;
+    case 'RECYCLE': {
+      let best = -1, bv = -1;
+      f.discard.forEach((iid, i) => {
+        const x = cardOf(st, iid);
+        if (x.kind === 'REACTION' || f.recycled.includes(iid)) return;
+        const v = x.dmg * 2 + (x.control || 0) * 2 + x.ap;
+        if (v > bv) { bv = v; best = i; }
+      });
+      if (best >= 0) { const iid = f.discard.splice(best, 1)[0]; f.hand.push(iid); f.recycled.push(iid); }
+      break;
+    }
+    case 'TAPE': f.arm.tape = true; tape(st, f); break;
+    case 'SURE_CRIT': f.sureCrit = 2; break;
+    case 'PRESSURE_WAVE': f.arm.pw = true; if (f.punches >= 2) { f.arm.pwReady = true; f.arm.pwDmg = true; } break;
+    case 'PERFECT_READ': f.roundArm.perfectRead = true; break;
+    case 'LONGLINE': f.arm.longline = true; break;
+    case 'RIB_TAX': f.roundArm.rib = true; if (f.bodyRound >= 3) { st.f[opp(a)].ribPen = 1; f.roundArm.rib = false; } break;
+    case 'RIDE_CLOCK': f.arm.ride = true; break;
+    case 'CHAIN_LOCK': f.roundArm.chainLock = true; break;
+    case 'CHOP_DOWN': f.arm.chop = true; if (f.legHits >= 2) st.f[opp(a)].chop = 2; break;
+    case 'SWITCH_STANCE': f.arm.switch = true; break;
+    case 'PRESSURE_BURST': f.mom -= c.mom; f.momSpent += c.mom; f.arm.burst = c.amount; logEv(st, 'MOM_SPENT', { p: a, card: c.id }); break;
+    case 'CHAIN_DRIVE': f.mom -= c.mom; f.momSpent += c.mom; f.arm.chain = c.amount; logEv(st, 'MOM_SPENT', { p: a, card: c.id }); break;
+    case 'PIVOT_OUT': st.cage = { on: -1, n: 0 }; logEv(st, 'PIVOT_OUT', { p: a }); break;
+  }
+}
+
+function move(st, a, c) {
+  if (c.effect_id) { special(st, a, c); return; }
+  if (c.clinch_break && st.clinch) { // Step Back from the clinch: a contested break (H5)
+    const ch = ctrlChance(st, a, c, ctrlAtt(st, a, c), ctrlDef(st, opp(a), c));
+    if (roll(st, ch, 'ctrl')) { st.clinch = false; st.range = 'CLOSE'; logEv(st, 'CLINCH_BREAK', { p: a, ch }); } else logEv(st, 'FAILED', { p: a, card: c.id, ch });
+    return;
+  }
+  changeRange(st, c.dir || null);
+  if (c.dir === 'AWAY' && st.cage.on === a && st.cage.n > 0) st.cage.n--; // stepping off the cage eases it
+}
+
+// Resolve the k-th committed card (3.6) with the defender's Read / reaction window. Basic actions never leave the
+// fighter (no discard); Basic Cover is a reaction option with no card.
+export function resolveSlot(st, ctl, k) {
+  const P = st.plan, a = P.pi, d = opp(a), f = st.f[a], o = st.f[d], s = P.cards[k];
+  const c = cardOf(st, s.iid), basic = !!c.basic;
+  s.resolved = true;
+  const park = () => { if (!basic) { if (c.cd > 0) f.cooldown.push({ iid: s.iid, rem: c.cd }); else f.discard.push(s.iid); } };
+  const cost = staCost(st, a, c);
+  if (!legalNow(st, a, c)) {
+    s.fizzled = true; s.revealed = true; if (!basic) f.discard.push(s.iid);
+    logEv(st, 'FIZZLE', { p: a, card: c.id, at: posOf(st, a) });
+    st.hist.push({ p: a, card: c.id, zone: s.zone, k, tell: s.tell, timing: s.timing, at: here(st), r: st.round, fizzled: true });
+    return;
+  }
+  f.sta -= cost; if (cost > 0) f.spent = true;
+  if (f.arm.switchDisc) f.arm.switchDisc = false;
+  const at = here(st), prevFam = f.lastFamily;
+  logEv(st, 'SLOT', { p: a, k, card: c.id, zone: s.zone, sta: f.sta, at, basic });
+  let rc = null, readHere = !!s.readBy;
+  if (ctl && !st.force) {
+    for (let n = 0; n < 2 && o.reads > 0 && ctl[d].read; n++) {
+      const sl = ctl[d].read(st, d, k);
+      const j = sl == null ? -1 : P.cards.findIndex((x) => sl >= x.start && sl < x.start + x.width);
+      if (j < k || P.cards[j].revealed) break;
+      o.reads--; P.cards[j].revealed = true; P.cards[j].readBy = true; if (j === k) readHere = true;
+      logEv(st, 'READ', { p: d, k: j, card: st.inst[P.cards[j].iid], zone: P.cards[j].zone });
+    }
+    if (s.tell === 'ATTACK') {
+      const opts = o.token > 0 ? reactOptions(st, d) : [];
+      if (st.log) { const fits = opts.filter((i) => reactionFits(st, cardOf(st, i), c, s.zone) != null); logEv(st, 'RXOPP', { p: d, token: o.token > 0, fit: fits.length > 0, spec: fits.some((i) => !cardOf(st, i).basic) }); }
+      if (opts.length) {
+        const pick = ctl[d].react(st, d, k, opts);
+        if (pick != null && opts.includes(pick)) {
+          rc = cardOf(st, pick); o.token--; o.offBal = false;
+          if (!rc.basic) { o.hand.splice(o.hand.indexOf(pick), 1); o.discard.push(pick); }
+          logEv(st, 'REACT', { p: d, card: rc.id, vs: c.id, k, read: readHere });
+        }
+      }
+    }
+  }
+  s.revealed = true;
+  let out = null;
+  switch (c.kind) {
+    case 'STRIKE': out = strike(st, a, c, s.zone, rc, !!st.rules.readStakes && readHere); break;
+    case 'FEINT':
+      if (rc) { f.mom = Math.min(st.rules.momMax, f.mom + 1); logEv(st, 'BAITED', { p: a, by: rc.id }); }
+      else f.exposed = true;
+      f.lastFamily = 'FEINT';
+      break;
+    case 'MOVE': move(st, a, c); break;
+    case 'RECOVERY': f.sta = Math.min(st.rules.maxSta, f.sta + c.amount); f.fat = Math.max(0, f.fat - 1); break;
+    case 'SETUP': case 'SPECIAL': case 'MOMENTUM': special(st, a, c); break;
+    case 'DISENGAGE': goTo(st, a, 'STANDING', 'CLOSE'); st.stall = [0, 0]; logEv(st, 'DISENGAGE', { p: a }); break;
+    default: out = control(st, a, c, rc, !!st.rules.readStakes && readHere);
+  }
+  if (rc && readHere && out && out.res === 'FULL' && o.roundArm.perfectRead) {
+    const i = o.discard.findIndex((x) => cardOf(st, x).kind === 'REACTION');
+    if (i >= 0) { o.hand.push(o.discard.splice(i, 1)[0]); o.roundArm.perfectRead = false; }
+  }
+  if (f.arm.switch && !f.arm.switchUsed && prevFam && ((prevFam === 'GRAPPLE') !== (f.lastFamily === 'GRAPPLE'))) { f.arm.switchDisc = true; f.arm.switchUsed = true; }
+  st.hist.push({ p: a, card: c.id, zone: s.zone, k, tell: s.tell, timing: s.timing, at, r: st.round, read: readHere, rx: rc ? rc.id : null });
+  park();
+}
+// The defender's options: legal reaction cards in hand + Basic Cover (always, with the token).
+export function reactOptions(st, d) {
+  const o = st.f[d];
+  const opts = o.hand.filter((i) => cardOf(st, i).kind === 'REACTION' && reactionLegal(st, d, cardOf(st, i)));
+  for (const i of o.basics) if (cardOf(st, i).kind === 'REACTION' && reactionLegal(st, d, cardOf(st, i))) opts.push(i);
+  return opts;
+}

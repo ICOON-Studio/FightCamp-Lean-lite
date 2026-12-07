@@ -1,0 +1,21 @@
+{
+ "arm": {},
+ "bouts": 400,
+ "momentum spent / bout": "0.07",
+ "hit rate, strikes after Pressure Burst / all other strikes": "73.7 / 70.7 (19 burst strikes)",
+ "control success after Chain Drive / other control": "50.0 / 62.3 (2 tries)",
+ "activations starting under CAGE_PRESSURE 1+ / at 3": "3.4 / 0.0",
+ "cage pressure events / bout": "0.83",
+ "Pivot Outs / bout": "0.22",
+ "movement-only activations": "22.7",
+ "movement-only answered by movement-only (ping-pong)": "8.8",
+ "voluntary passes": "15.6",
+ "forced idle": "0.0",
+ "no-attack activations (no attack legal)": "30.4",
+ "edge repeats (not scored) / bout": "0.00",
+ "referee stand-ups / bout": "0.47",
+ "Stand Away / bout": "0.13",
+ "takedowns / bout": "0.97",
+ "takedowns right after a stand-up or Stand Away (same round) / bout": "0.12",
+ "LIMPING set / bout": "0.01"
+}

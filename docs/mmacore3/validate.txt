@@ -1,0 +1,181 @@
+==== v10
+FAIL Soft-lock (34 ms) - 28 reachable states; with no legal attack / move / position card in the whole deck either (Recover Breath and setups do not count): Boxer at OPEN_GUARD_BOTTOM; Kickboxer at OPEN_GUARD_TOP; Wrestler at STANDING LONG; Boxer at HALF_GUARD_BOTTOM; BJJ at STANDING LONG; BJJ at HALF_GUARD_TOP; Kickboxer at OPEN_GUARD_BOTTOM; Kickboxer at HALF_GUARD_BOTTOM
+    Boxer at STANDING MID
+    Boxer at STANDING LONG
+    Kickboxer at STANDING MID
+    Kickboxer at STANDING LONG
+    Boxer at OPEN_GUARD_BOTTOM
+    Kickboxer at OPEN_GUARD_TOP
+    Boxer at STANDING CLOSE
+    Kickboxer at STANDING CLOSE
+    Boxer at CLINCH
+    Kickboxer at CLINCH
+    Wrestler at STANDING MID
+    Wrestler at STANDING LONG
+    ... 17 more
+FAIL Starter range coverage (1 ms) - Boxer attacks 9, LONG actions 4, anti-entry 1, range cards 1; Kickboxer attacks 10, LONG actions 6, anti-entry 1, range cards 2; Wrestler attacks 7, LONG actions 1, anti-entry 2, range cards 2; BJJ attacks 5, LONG actions 2, anti-entry 2, range cards 2
+    Boxer: no Step In fallback at LONG
+    Kickboxer: no Step In fallback at LONG
+    Wrestler: no Step In fallback at LONG
+    BJJ: no Step In fallback at LONG
+FAIL Ground escape (1 ms)
+    Boxer at OPEN_GUARD_BOTTOM
+    Boxer at CLOSED_GUARD_BOTTOM
+    Boxer at HALF_GUARD_BOTTOM
+    Boxer at SIDE_CONTROL_BOTTOM
+    Boxer at MOUNT_BOTTOM
+    Boxer at BACK_CONTROL_BOTTOM
+    Kickboxer at OPEN_GUARD_BOTTOM
+    Kickboxer at CLOSED_GUARD_BOTTOM
+    Kickboxer at HALF_GUARD_BOTTOM
+    Kickboxer at SIDE_CONTROL_BOTTOM
+    Kickboxer at MOUNT_BOTTOM
+    Kickboxer at BACK_CONTROL_BOTTOM
+    ... 5 more
+FAIL Ground offense (0 ms)
+    Boxer at OPEN_GUARD_TOP
+    Boxer at CLOSED_GUARD_TOP
+    Boxer at HALF_GUARD_TOP
+    Boxer at SIDE_CONTROL_TOP
+    Boxer at MOUNT_TOP
+    Boxer at BACK_CONTROL_TOP
+    Kickboxer at OPEN_GUARD_TOP
+    Kickboxer at CLOSED_GUARD_TOP
+    Kickboxer at HALF_GUARD_TOP
+    Kickboxer at SIDE_CONTROL_TOP
+    Kickboxer at MOUNT_TOP
+    Kickboxer at BACK_CONTROL_TOP
+    ... 6 more
+FAIL Position reachability (1 ms) - reached: 
+    BJJ sig_triangle
+    BJJ armbar
+    BJJ rear_naked_choke
+FAIL Finish reachability (2 ms) - Boxer head 2 / body 4 / setup 3; Kickboxer legs 1 / body kicks 2; Wrestler strikes from side control / mount top: none; BJJ submissions legal somewhere reachable: none
+    Wrestler: strikes from side control / mount top: none
+    BJJ: submissions legal somewhere reachable: none
+FAIL Reaction coverage (11 ms) - 1248 attack cases; unanswered by a universal response 65 kinds; unanswered by the defender's own reaction cards 22 kinds (STRIKE:LEGS@LEGS 9, STRIKE:BODY@BODY 8, CLINCH 2, GROUND 3)
+    Boxer v STRIKE:HEAD@HEAD STANDING MID
+    Boxer v STRIKE:BODY@BODY STANDING MID
+    Boxer v STRIKE:LEGS@LEGS STANDING MID
+    Boxer v STRIKE:BODY@BODY STANDING LONG
+    Kickboxer v STRIKE:HEAD@HEAD STANDING MID
+    Kickboxer v STRIKE:BODY@BODY STANDING MID
+    Kickboxer v STRIKE:LEGS@LEGS STANDING MID
+    Boxer v TAKEDOWN STANDING MID
+    Kickboxer v STRIKE:BODY@BODY STANDING LONG
+    Kickboxer v STRIKE:HEAD@HEAD STANDING CLOSE
+    Kickboxer v STRIKE:BODY@BODY STANDING CLOSE
+    Kickboxer v STRIKE:LEGS@LEGS STANDING CLOSE
+    ... 53 more
+FAIL Block contest (10 ms) - highest chance a reaction alone cancels an attack: high_guard 100, slip 100, sprawl 100, parry 100, check_kick 100, underhook 100, hip_escape 100
+    high_guard v jab@HEAD (Boxer v Boxer)
+    high_guard v cross@HEAD (Boxer v Boxer)
+    check_kick v low_kick@LEGS (Boxer v Boxer)
+    high_guard v hook@HEAD (Boxer v Boxer)
+    high_guard v jab@HEAD (Boxer v Kickboxer)
+    high_guard v cross@HEAD (Boxer v Kickboxer)
+    check_kick v low_kick@LEGS (Boxer v Kickboxer)
+    high_guard v hook@HEAD (Boxer v Kickboxer)
+    high_guard v jab@HEAD (Boxer v Wrestler)
+    high_guard v cross@HEAD (Boxer v Wrestler)
+    check_kick v low_kick@LEGS (Boxer v Wrestler)
+    high_guard v hook@HEAD (Boxer v Wrestler)
+    ... 50 more
+FAIL Inert systems (0 ms) - Momentum INERT; Cage edge (PUSH_TO_CAGE) INERT; LIMPING live
+    Momentum (producer: gain on 3+ damage / passives, feint; consumer: none)
+    Cage edge (PUSH_TO_CAGE) (producer: none; consumer: none)
+FAIL Stall exploit (1 ms) - v1.0 has no referee stand-up
+    passive top at SIDE_CONTROL: never stood up (no referee rule)
+    passive top scores 2 dominant-control points in 2 activations
+PASS Bot fairness (46 ms) - LOOKAHEAD 34/34 decisions unchanged; GREEDY 34/34 decisions unchanged
+RESULT: validate_v12.mjs v10 -> 1/11
+==== v11
+FAIL Soft-lock (29 ms) - 35 reachable states; with no legal attack / move / position card in the whole deck either (Recover Breath and setups do not count): Boxer at OVER_DOWNED; Boxer at KNOCKED_DOWN; Kickboxer at KNOCKED_DOWN; Kickboxer at OVER_DOWNED; Wrestler at OVER_DOWNED; Boxer at OPEN_GUARD_BOTTOM; Boxer at HALF_GUARD_BOTTOM; BJJ at OVER_DOWNED; Boxer at CLOSED_GUARD_TOP; BJJ at HALF_GUARD_TOP; Kickboxer at OPEN_GUARD_BOTTOM; Kickboxer at HALF_GUARD_BOTTOM; Kickboxer at CLOSED_GUARD_TOP
+    Boxer at STANDING MID
+    Boxer at OVER_DOWNED
+    Boxer at KNOCKED_DOWN
+    Boxer at STANDING LONG
+    Boxer at STANDING CLOSE
+    Kickboxer at STANDING MID
+    Kickboxer at KNOCKED_DOWN
+    Kickboxer at STANDING LONG
+    Kickboxer at STANDING CLOSE
+    Kickboxer at OVER_DOWNED
+    Wrestler at STANDING MID
+    Wrestler at KNOCKED_DOWN
+    ... 29 more
+FAIL Starter range coverage (2 ms) - Boxer attacks 9, LONG actions 5, anti-entry 2, range cards 3; Kickboxer attacks 9, LONG actions 5, anti-entry 2, range cards 3; Wrestler attacks 7, LONG actions 2, anti-entry 1, range cards 2; BJJ attacks 5, LONG actions 2, anti-entry 1, range cards 2
+    Boxer: no Step In fallback at LONG
+    Kickboxer: no Step In fallback at LONG
+    Wrestler: no Step In fallback at LONG
+    BJJ: no Step In fallback at LONG
+FAIL Ground escape (1 ms)
+    Boxer at OPEN_GUARD_BOTTOM
+    Boxer at CLOSED_GUARD_BOTTOM
+    Boxer at HALF_GUARD_BOTTOM
+    Boxer at SIDE_CONTROL_BOTTOM
+    Boxer at MOUNT_BOTTOM
+    Boxer at BACK_CONTROL_BOTTOM
+    Kickboxer at OPEN_GUARD_BOTTOM
+    Kickboxer at CLOSED_GUARD_BOTTOM
+    Kickboxer at HALF_GUARD_BOTTOM
+    Kickboxer at SIDE_CONTROL_BOTTOM
+    Kickboxer at MOUNT_BOTTOM
+    Kickboxer at BACK_CONTROL_BOTTOM
+FAIL Ground offense (0 ms)
+    Boxer at OPEN_GUARD_TOP
+    Boxer at CLOSED_GUARD_TOP
+    Boxer at HALF_GUARD_TOP
+    Boxer at SIDE_CONTROL_TOP
+    Boxer at MOUNT_TOP
+    Boxer at BACK_CONTROL_TOP
+    Kickboxer at OPEN_GUARD_TOP
+    Kickboxer at CLOSED_GUARD_TOP
+    Kickboxer at HALF_GUARD_TOP
+    Kickboxer at SIDE_CONTROL_TOP
+    Kickboxer at MOUNT_TOP
+    Kickboxer at BACK_CONTROL_TOP
+    ... 5 more
+PASS Position reachability (1 ms) - reached: BJJ armbar, BJJ triangle_choke
+FAIL Finish reachability (3 ms) - Boxer head 3 / body 4 / setup 2; Kickboxer legs 1 / body kicks 3; Wrestler strikes from side control / mount top: none; BJJ submissions legal somewhere reachable: armbar,triangle_choke
+    Wrestler: strikes from side control / mount top: none
+FAIL Reaction coverage (7 ms) - 790 attack cases; unanswered by a universal response 83 kinds; unanswered by the defender's own reaction cards 26 kinds (KICK:BODY@BODY 8, KICK:LEGS@LEGS 8, GROUND 2, SUB 2, CLINCH 2, PULL_GUARD 4)
+    Boxer v PUNCH:HEAD@HEAD STANDING MID
+    Boxer v PUNCH:BODY@BODY STANDING MID
+    Boxer v KICK:BODY@BODY STANDING MID
+    Boxer v KICK:BODY@BODY STANDING LONG
+    Boxer v PUNCH:HEAD@HEAD STANDING CLOSE
+    Boxer v PUNCH:BODY@BODY STANDING CLOSE
+    Kickboxer v PUNCH:HEAD@HEAD STANDING MID
+    Kickboxer v PUNCH:BODY@BODY STANDING MID
+    Kickboxer v KICK:BODY@BODY STANDING MID
+    Boxer v KICK:LEGS@LEGS STANDING MID
+    Boxer v KICK:HEAD@HEAD STANDING MID
+    Kickboxer v KICK:BODY@BODY STANDING LONG
+    ... 71 more
+FAIL Block contest (7 ms) - highest chance a reaction alone cancels an attack: high_guard 100, slip 80, sprawl 90, parry 80, underhook_frame 90, check_kick 90, hip_escape_reaction 70
+    high_guard v cross@HEAD (BJJ v Wrestler)
+    high_guard v cross@HEAD (BJJ v BJJ)
+FAIL Inert systems (0 ms) - Momentum INERT; CAGE_PRESSURE INERT; LIMPING live; RATTLED live; WINDED live; EXPOSED live; OFF_BALANCE live; GASSED (fatigue) live; effect handlers live
+    Momentum (producer: baited feint + referee stand-up; consumer: none)
+    CAGE_PRESSURE (producer: none; consumer: none)
+FAIL Stall exploit (1 ms) - passive top stood up after his activation 2; edge farm: pass 1, bottom recovers to OPEN_GUARD_TOP, re-pass total 2
+    the same edge OPEN_GUARD_TOP -> HALF_GUARD_TOP scored twice in one ground sequence (2 advance points)
+FAIL Bot fairness (73 ms) - LOOKAHEAD 71/75 decisions unchanged; GREEDY 75/75 decisions unchanged; FIXED 75/75 decisions unchanged; FIXED_READ 75/75 decisions unchanged
+    LOOKAHEAD commit changed when only hidden information changed
+    LOOKAHEAD commit changed when only hidden information changed
+    LOOKAHEAD commit changed when only hidden information changed
+RESULT: validate_v12.mjs v11 -> 1/11
+==== v12
+PASS Soft-lock (151 ms) - 145 reachable states; with no legal attack / move / position card in the whole deck either (Recover Breath and setups do not count): none; at 0 stamina no basic action at: STANDING MID, OVER_DOWNED, KNOCKED_DOWN, OPEN_GUARD_TOP, OPEN_GUARD_BOTTOM, CLOSED_GUARD_TOP, CLOSED_GUARD_BOTTOM, STANDING CLOSE, HALF_GUARD_BOTTOM, HALF_GUARD_TOP, SIDE_CONTROL_BOTTOM, SIDE_CONTROL_TOP, MOUNT_BOTTOM, MOUNT_TOP, BACK_CONTROL_BOTTOM, BACK_CONTROL_TOP, CLINCH
+PASS Starter range coverage (2 ms) - Boxer attacks 10, LONG actions 6, anti-entry 2, range cards 4; Kickboxer attacks 9, LONG actions 6, anti-entry 2, range cards 3; Wrestler attacks 8, LONG actions 3, anti-entry 1, range cards 3; BJJ attacks 6, LONG actions 2, anti-entry 1, range cards 2
+PASS Ground escape (1 ms)
+PASS Ground offense (1 ms) - a disengage also legal at: Wrestler BACK_CONTROL
+PASS Position reachability (0 ms) - reached: BJJ armbar@CLOSED_GUARD_BOTTOM, BJJ armbar@MOUNT_TOP, BJJ triangle_choke@CLOSED_GUARD_BOTTOM, BJJ rear_naked_choke@BACK_CONTROL_TOP
+PASS Finish reachability (7 ms) - Boxer head 3 / body 4 / setup 3; Kickboxer legs 1 / body kicks 3; Wrestler strikes from side control / mount top: ground_pound,ground_strike_basic; BJJ submissions legal somewhere reachable: armbar,triangle_choke,rear_naked_choke
+PASS Reaction coverage (39 ms) - 4802 attack cases; unanswered by a universal response 0 kinds; unanswered by the defender's own reaction cards 50 kinds (POSITION_ADVANCE 26, PUSH 4, GROUND_STRIKE@HEAD 6, ARM_SUB 5, NECK_SUB 5, CLINCH_ENTRY 4)
+PASS Block contest (11 ms) - highest chance a reaction alone cancels an attack: high_guard 90, slip 80, sprawl 90, parry 80, body_shell 90, underhook_frame 80, check_kick 90, step_out 90, basic_cover 70, ground_cover 90, arm_defence 60, chin_tuck 50, hip_escape_reaction 70
+PASS Inert systems (1 ms) - Momentum live; CAGE_PRESSURE live; LIMPING live; RATTLED live; WINDED live; EXPOSED live; OFF_BALANCE live; GASSED (fatigue) live; effect handlers live; teep -> CAGE_PRESSURE live; cage_cut -> CAGE_PRESSURE live; low_kick -> LIMPING live
+PASS Stall exploit (0 ms) - passive top stood up after his activation 2; edge farm: pass 1, bottom recovers to OPEN_GUARD_TOP, re-pass total 1; takedown -> stand away -> takedown scores 2 takedowns (2 judge points each; each is contested)
+PASS Bot fairness (259 ms) - LOOKAHEAD 75/75 decisions unchanged; GREEDY 75/75 decisions unchanged; REACTIVE 75/75 decisions unchanged; FIXED 75/75 decisions unchanged; FIXED_READ 75/75 decisions unchanged
+RESULT: validate_v12.mjs v12 -> 11/11
