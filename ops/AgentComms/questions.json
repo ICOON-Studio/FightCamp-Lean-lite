@@ -11067,10 +11067,11 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-433_0_4_answer_with_odds.png"
       ],
-      "answer": null,
+      "answer": "we decide after the mechanic/synergies breakdown",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-07T11:43:08Z",
+      "seen_by_claude": false,
+      "comment_only": true
     },
     {
       "id": "Q-S294-434",
@@ -11083,6 +11084,24 @@
       ],
       "attach": [
         "research/STRIP3_Q_S606.md"
+      ],
+      "answer": "we decide after the mechanic/synergies breakdown",
+      "note": null,
+      "answered_at": "2026-12-07T11:43:06Z",
+      "seen_by_claude": false,
+      "comment_only": true
+    },
+    {
+      "id": "Q-S294-435",
+      "asked": "2026-12-07T12:53:52.758826+00:00",
+      "session": "S294",
+      "text": "Build what all five designers agree on first: Guard pool, style signatures, card picks?",
+      "options": [
+        "Yes, build them",
+        "Let me read first"
+      ],
+      "attach": [
+        "research/DESIGNREV1_ASK.md"
       ],
       "answer": null,
       "note": null,

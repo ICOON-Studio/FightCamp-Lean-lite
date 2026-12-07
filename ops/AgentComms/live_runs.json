@@ -275,14 +275,14 @@
    "note": "landed: ops/research/DESIGNREV1_LUDO.md (27 KB), saved from the chat"
   },
   "DESIGNREV1_DOLA": {
-   "status": "blocked",
+   "status": "landed",
    "started": "2026-12-07T13:50",
    "brief": "ops/research/TASK_DESIGNREV1.md",
    "title": "Review the five-game breakdown and propose their own Puncher's Chance (fight, styles, progression, everything)",
    "id": "DESIGNREV1_DOLA",
    "seat": "dola",
    "agent": "Dola (Cici app)",
-   "note": "NOT SENT: the app runs without its debug port 9333 - needs a restart with the port or his paste"
+   "note": "landed after the restart with port 9333 (his OK): ops/research/DESIGNREV1_DOLA.md (14 KB, all 8 sections)"
   }
  },
  "codex_budget": {
