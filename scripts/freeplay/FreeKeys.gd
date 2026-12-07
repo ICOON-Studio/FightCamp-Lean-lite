@@ -17,10 +17,15 @@ const PUNCHES := {
 	"fp_rear_hook": ["pro_right_hook", "pro_body_cross"],
 	"fp_uppercut": ["pro_right_uppercut", "pro_right_uppercut"],
 	"fp_body": ["pro_body_shot", "pro_body_shot"],
+	"fp_overhand": ["x_overhand", "x_overhand"],   # PRACTICE1: the overhand lifted from film (OVERHAND5, wcb2), FreeTakes
 }
+## PRACTICE1 (S604): defence keys -> the bought take (Punch PRO pack: the slips are its dodges, the duck its weave)
+const DEFENCE := {"fp_slip_l": "pro_left_dodge", "fp_slip_r": "pro_right_dodge", "fp_duck": "pro_left_weave", "fp_pull": "pro_back_dodge"}
+## clip_db rows for takes that are not in it (the lifted overhand: baked contact - 0.6 s .. contact + 0.5 s, OVERHAND5)
+const EXTRA_ROWS := {"x_overhand": {"family": "overhand", "start_s": 0.0, "contact_s": 0.6, "hand": "RightHand"}}
 ## what the counter and the sound call each punch (FightSfx.resolve_move reads "jab" and "body")
 const KIND := {"fp_jab": "jab", "fp_cross": "cross", "fp_lead_hook": "lead_hook", "fp_rear_hook": "rear_hook",
-	"fp_uppercut": "uppercut", "fp_body": "body"}
+	"fp_uppercut": "uppercut", "fp_body": "body", "fp_overhand": "cross"}
 ## step action -> [short step take, quick (SHIFT) step take]: the short steps are keyed in Cascadeur on our own body in its own
 ## guard (WALK2B's st_*_c, ops/Tools/cascadeur/walk2b), re-keyed by WALK4 as st_*_d (ops/Tools/cascadeur/walk4: the guard's
 ## knees over the toes, the weight shift played before the first foot leaves) and by WALK5 as st_*_e (ops/Tools/cascadeur/walk5:
@@ -55,7 +60,24 @@ const MAP := {
 	"fp_guard": [[KEY_SPACE], [], [JOY_AXIS_TRIGGER_RIGHT, 1.0]],
 	"fp_keys": [[KEY_H], [JOY_BUTTON_BACK], []],
 	"fp_back_out": [[KEY_ESCAPE], [JOY_BUTTON_START], []],
+	# PRACTICE1 (S604): the practice room
+	"fp_overhand": [[KEY_P], [], [JOY_AXIS_TRIGGER_LEFT, 1.0]],
+	"fp_slip_l": [[KEY_Q], [JOY_BUTTON_DPAD_LEFT], []],
+	"fp_slip_r": [[KEY_E], [JOY_BUTTON_DPAD_RIGHT], []],
+	"fp_duck": [[KEY_C], [JOY_BUTTON_DPAD_DOWN], []],
+	"fp_pull": [[KEY_R], [JOY_BUTTON_DPAD_UP], []],
+	"fp_lens": [[KEY_V], [JOY_BUTTON_RIGHT_STICK], []],
+	"fp_takes": [[KEY_T], [JOY_BUTTON_GUIDE], []],
+	"fp_dummy_jab": [[KEY_F1], [], []],
+	"fp_dummy_move": [[KEY_F2], [], []],
+	"fp_dummy_cover": [[KEY_F3], [], []],
 }
+## the practice room's card (FreeHud shows it when a dummy stands in the ring)
+const CARD_PRACTICE := [["W A S D", "move round him (two keys: diagonal)"], ["SHIFT", "quick step"], ["J K", "jab, cross"],
+	["U I O", "lead hook, rear hook, uppercut"], ["P", "overhand"], ["L / S + punch", "to the body"], ["Q E", "slip left, right"],
+	["C  R", "duck, pull back"], ["SPACE", "guard"], ["F1 F2 F3", "he jabs / moves / covers"], ["RIGHT MOUSE", "turn the camera"],
+	["V", "ring camera"], ["T", "takes panel"], ["H", "this card"], ["ESC", "back"]]
+const PRESS_KEYS := ["fp_slip_l", "fp_slip_r", "fp_duck", "fp_pull"]
 ## the key card, in the order it is shown: [keys, what]
 const CARD := [["W A S D", "move  (A / D circle the bag)"], ["SHIFT", "quick step"], ["J", "jab"], ["K", "cross"],
 	["U", "lead hook"], ["I", "rear hook"], ["O", "uppercut"], ["L", "body shot"], ["S + punch", "to the body"],
@@ -94,10 +116,12 @@ static func all_takes() -> Array:
 	var out: Array = []
 	for a in PUNCHES:
 		for c in PUNCHES[a]:
-			if not out.has(c):
+			if not out.has(c) and not str(c).begins_with("x_"):   # x_: a take from outside the repo (FreeTakes), optional
 				out.append(c)
 	for a in MOVES:
 		for c in MOVES[a]:
 			if not out.has(c):
 				out.append(c)
+	for a in DEFENCE:
+		out.append(DEFENCE[a])
 	return out + GUARD_TAKES + [WAIT]

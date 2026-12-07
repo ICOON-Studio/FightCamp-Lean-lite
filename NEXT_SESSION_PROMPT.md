@@ -24,7 +24,7 @@ data-first (50 cards, 4 fighters, 26 effects). Risks: offence-heavy, no read whe
 big (online/ranked out). Kit as delivered: proto/mmaduel/kit (validator: `python -I proto/mmaduel/kit/qa/validate_content.py`).
 He sends the 12 asks to the designer HIMSELF (S606: "I'll send it") - do not queue them to Dola; read the answer when he brings it.
 
-## RUNS
+## RUNS (update S606 01:50: MMACORE1 LANDED + merged 443709275 - v1.0 fails 7-8 of 9 bars, content dead ends; the designer sent v1.1 (proto/mmaduel/kit_v1_1); MMACORE2 = v1.1 on our engine, PC tab c2, branch mmacore2; PRACTICE1B running, tab c3; findings note for the designer: ops/research/DOLA_MMADUEL_FINDINGS_S606.md - he sends it)
 | Run | Where | Collect |
 |---|---|---|
 | MMACORE1 | PC tab c1 of S606, wt/mmacore1, branch mmacore1 | docs/MMACORE1_RESULT.md: bars (fighter 45-55, best fixed plan <= 60, finish 25-60 late, first mover 47-53, skill >= 65). Then ask him "MMA Duel core or ours" WITH the numbers (board, 4-line attach) |
@@ -34,6 +34,7 @@ He sends the 12 asks to the designer HIMSELF (S606: "I'll send it") - do not que
 | RUNECON1 | Kalli in (gym-member money loop - stale after his deckbuilder ruling), Dola SQ385 pending | ECON_SCOPE waits for the core decision; redo around the run: purse -> run cash, coaches / camps = coach perks + shop, Fight Camp hub between runs |
 
 ## NEXT (in order)
+0. (S606 02:05) PRACTICE1 MERGED 90fb18848 (the walk reds were the test rate: FIXED_FPS 30 marks added; 8 touched tests PASS). The designer sent v1.2 (content repair patch, proto/mmaduel/kit_v1_1/): when MMACORE2 lands, merge it, then launch MMACORE3 (ops/research/TASK_MMACORE3.md). He should send the designer docs/MMACORE1_RESULT.md (the patch asks for it).
 1. Collect MMACORE1 when it lands (read the transcript and the diff, not the rc); report the numbers; ask the core question.
 2. PRACTICE1B when the PC is free of his game; then merge practice1 by diff (TitleScreen.gd one line is accepted).
 3. If the MMA core wins: scope the port (JS engine -> the game's GDScript rules module, the ? strip as the enemy intent,

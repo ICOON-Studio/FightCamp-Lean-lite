@@ -1,0 +1,10 @@
+LOOKAHEAD              Boxer 44.0  Kickboxer 67.1  Wrestler 59.6  BJJ 30.3  max 67.1
+HEAD/BLOCK/rec4        Boxer 41.0  Kickboxer 60.1  Wrestler 9.5  BJJ 7.9  max 60.1
+FEINT/FIRST/rec4       Boxer 45.9  Kickboxer 59.5  Wrestler 16.3  BJJ 13.1  max 59.5
+GREEDY                 Boxer 41.1  Kickboxer 59.4  Wrestler 50.0  BJJ 29.9  max 59.4
+TD/BLOCK/rec0          Boxer 42.0  Kickboxer 58.5  Wrestler 51.7  BJJ 24.3  max 58.5
+SETUP/FIRST/rec4       Boxer 40.4  Kickboxer 57.9  Wrestler 14.1  BJJ 11.3  max 57.9
+SETUP/NEVER/rec4       Boxer 37.0  Kickboxer 57.9  Wrestler 6.3  BJJ 4.8  max 57.9
+HEAD/FIRST/rec4        Boxer 43.9  Kickboxer 57.6  Wrestler 16.4  BJJ 14.4  max 57.6
+TD/FIRST/rec4          Boxer 41.8  Kickboxer 55.4  Wrestler 55.3  BJJ 26.1  max 55.4
+BODY/BLOCK/rec0        Boxer 43.0  Kickboxer 53.8  Wrestler 13.4  BJJ 10.8  max 53.8

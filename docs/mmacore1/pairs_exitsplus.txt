@@ -1,0 +1,45 @@
+| fighter | overall | v Boxer | v Kickboxer | v Wrestler | v BJJ |
+|---|---:|---:|---:|---:|---:|
+| Boxer | 56.6 | (50) | 12.4 | 66.8 | 97.1 |
+| Kickboxer | 78.2 | 87.6 | (50) | 76.5 | 98.6 |
+| Wrestler | 50.6 | 33.2 | 23.5 | (50) | 95.8 |
+| BJJ | 14.6 | 2.9 | 1.4 | 4.2 | (50) |
+
+beats all three: Kickboxer
+| KO | TKO body | TKO legs | submission | decision | draw | finish rate | finishes in R1 / R2 / R3 |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| 1.7 | 0.0 | 0.0 | 0.0 | 86.3 | 12.0 | 1.7 | 6.5 / 29.9 / 63.6 |
+
+top finish activations: R3.3 14.0, R3.1 13.1, R3.7 11.2, R3.2 10.3, R3.4 5.6, R2.4 5.6
+first activator: 53.0
+loops: {"spiral":0.32710280373831774,"fat6":0,"deadActs":0.59334201519544,"groundActs":0.22532049813819865,"roundEnd":[{"sta":"9.00","fat":"0.00","onGround":"40.9"},{"sta":"9.06","fat":"0.00","onGround":"32.2"},{"sta":"9.01","fat":"0.00","onGround":"26.7"}],"kd":0.55609375,"td":1.66546875}
+reactions: {
+ "perBout": 1.873125,
+ "feintShare": 0,
+ "card": "high_guard 54.9, slip 20.1, sprawl 10.0, parry 6.2, hip_escape 5.3, check_kick 3.5",
+ "vs": "jab 34.8, cross 20.9, single_leg 10.0, dirty_boxing 7.2, sig_spinning_kick 5.1, hook 5.0, roundhouse 4.4, reset_distance 3.9",
+ "ap": "2 44.7, 1 32.6, 0 22.7"
+}
+cards: {
+ "fighter_pressure_boxer": {
+  "top": "jab 17.6, body_jab 8.8, cross 8.6, low_kick 8.6, reset_distance 8.6",
+  "max": 0.1756659713435694,
+  "playsPerBout": 0
+ },
+ "fighter_kickboxer": {
+  "top": "jab 17.2, body_jab 8.5, cross 8.5, low_kick 8.4, single_leg 8.2",
+  "max": 0.17150874876196764,
+  "playsPerBout": 0
+ },
+ "fighter_chain_wrestler": {
+  "top": "jab 22.9, cross 11.1, sig_chain_shot 10.9, recover_breath 10.7, single_leg 10.4",
+  "max": 0.2292881116410528,
+  "playsPerBout": 0
+ },
+ "fighter_bjj_technician": {
+  "top": "jab 35.5, cross 17.5, single_leg 16.8, recover_breath 14.2, reset_distance 7.7",
+  "max": 0.35494381275350756,
+  "playsPerBout": 0
+ }
+}
+zones: {"fighter_pressure_boxer":{"HEAD":"5.54","BODY":"8.65","LEGS":"2.21"},"fighter_kickboxer":{"HEAD":"10.46","BODY":"4.28","LEGS":"2.42"},"fighter_chain_wrestler":{"HEAD":"4.35","BODY":"0.88","LEGS":"0.00"},"fighter_bjj_technician":{"HEAD":"2.53","BODY":"0.29","LEGS":"0.00"}}

@@ -13,6 +13,15 @@ var play: Control
 var counter: Label
 var card: PanelContainer
 var _card_left := CARD_S
+var dummy_line: Label
+var note: Label
+var _note_left := 0.0
+
+
+## A short line under the counter for 2 s (the camera's name when V changes it).
+func flash(t: String) -> void:
+	note.text = t
+	_note_left = 2.0
 
 
 func setup(p: Control) -> void:
@@ -27,11 +36,18 @@ func setup(p: Control) -> void:
 	add_child(top)
 	var col := UI.vbox(2)
 	top.add_child(col)
-	var title := UI.label("FREE PLAY  -  THE BAG", 18, UI.GOLD, "bold")
+	var practice: bool = p.ring.get("dummy") != null
+	var title := UI.label("PRACTICE ROOM" if practice else "FREE PLAY  -  THE BAG", 18, UI.GOLD, "bold")
 	col.add_child(title)
 	counter = UI.label("", 26, Palette.TEXT, "bold")
 	counter.name = "CounterText"
 	col.add_child(counter)
+	if practice:   # PRACTICE1: the dummy's switches and what he took / gave
+		dummy_line = UI.label("", 18, Palette.TEXT)
+		dummy_line.name = "DummyText"
+		col.add_child(dummy_line)
+	note = UI.label("", 18, UI.GOLD)
+	col.add_child(note)
 	card = PanelContainer.new()
 	card.name = "KeyCard"
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -42,7 +58,7 @@ func setup(p: Control) -> void:
 	grid.add_theme_constant_override("h_separation", 18)
 	grid.add_theme_constant_override("v_separation", 2)
 	card.add_child(grid)
-	for row in K.CARD:
+	for row in (K.CARD_PRACTICE if practice else K.CARD):
 		grid.add_child(UI.label(str(row[0]), 18, UI.GOLD, "bold"))
 		grid.add_child(UI.label(str(row[1]), 18, Palette.TEXT))
 	card.reset_size()
@@ -67,6 +83,9 @@ func toggle_card() -> void:
 
 func _process(delta: float) -> void:
 	_text()
+	_note_left -= delta
+	if note != null and _note_left <= 0.0:
+		note.text = ""
 	if card.visible and _card_left > 0.0:
 		_card_left -= delta
 		if _card_left <= 0.6:
@@ -83,3 +102,8 @@ func _text() -> void:
 		return
 	var b = play.ring.boxer
 	counter.text = "PUNCHES %d    LANDED %d    %d A MINUTE" % [b.thrown, b.landed, roundi(b.per_minute())]
+	var d = play.ring.get("dummy")
+	if d != null and dummy_line != null:
+		counter.text = "PUNCHES %d    LANDED %d    BLOCKED %d    ROCKED HIM %d" % [b.thrown, b.landed, b.blocked, d.rocks]
+		dummy_line.text = "HE JABS %s (F1)   MOVES %s (F2)   COVERS %s (F3)\nHIS JABS %d    SLIPPED %d    TAKEN %d" % [
+			"ON" if d.jabs else "OFF", "ON" if d.moves else "OFF", "ON" if d.covers else "OFF", d.his_jabs, d.slips, play.ring.hits_taken]

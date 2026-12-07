@@ -1,4 +1,5 @@
 extends SceneTree
+## FIXED_FPS 30  (S606 PRACTICE1B: the run line below names 30; tools/run_tests.sh reads this mark, at its default 60 both trees read red)
 ## WALK5 (S599, ops/research/TASK_WALK5.md, owner: "Fix the stop first"): THE STOP AND THE BOUNCE ARE ALIVE, the weight goes over
 ## the standing foot where the front camera sees it, and a step starts without a pop. On our boxer as FREE PLAY draws him
 ## (tools/walk_ruler.gd: FreeRing, kept layers only, FreeBoxer's chaining), the drawn pose read in skeleton_updated.

@@ -1,4 +1,5 @@
 extends SceneTree
+## FIXED_FPS 30  (S606 PRACTICE1B: the run line below names 30; tools/run_tests.sh reads this mark, at its default 60 both trees read red)
 ## WALK6 (S600, ops/research/TASK_WALK6.md): THE GAME PLAYS THE TAKE. Over WALK5's dense window 1 ("2 steps in, the stop, 2
 ## steps out", FREE PLAY's own chaining: tools/walk_ruler.gd's SetBoxer) and the wait, read as DRAWN (skeleton_updated):
 ##   cut_slide   - a planted foot point (ball or heel under 8 mm up) moves at most CUT_MM a frame over each step->step chain

@@ -1,0 +1,14 @@
+| bar | number | verdict |
+|---|---|---|
+| Each fighter 45-55% | Boxer 46.0, Kickboxer 64.6, Wrestler 58.2, BJJ 31.2 | FAIL |
+| No fighter beats all three | Kickboxer | FAIL |
+| Best fixed plan <= 60% v LOOKAHEAD, every deck | Boxer FEINT/FIRST/rec4 45.9; Kickboxer HEAD/BLOCK/rec4 60.1; Wrestler TD/FIRST/rec4 55.3; BJJ TD/FIRST/rec4 26.1 | FAIL |
+| (read) best plan minus LOOKAHEAD with the same deck | Boxer +1.9, Kickboxer -7.0, Wrestler -4.4, BJJ -4.1 | read |
+| Finish rate 25-60% | 0.0 | FAIL |
+| Most finishes in rounds 2-3 | 100.0% of finishes | PASS |
+| Draws < 5% (decision share 84.5) | 15.5 | FAIL |
+| First activator 47-53% | 62.6 | FAIL |
+| Skill premium LOOKAHEAD >= 65% v GREEDY | 56.3 (GREEDY v RANDOM 61.3, LOOKAHEAD v RANDOM 66.6) | FAIL |
+| Striking-first and grappling-first decks >= 40% | striking 55.3, grappling 44.7 | PASS |
+
+passed 2/9

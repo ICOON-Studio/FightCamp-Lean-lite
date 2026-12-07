@@ -10,12 +10,18 @@ extends Control
 const FreeRing := preload("res://scripts/freeplay/FreeRing.gd")
 const FreeHud := preload("res://scripts/freeplay/FreeHud.gd")
 const K := preload("res://scripts/freeplay/FreeKeys.gd")
+const FreeTakesPanel := preload("res://scripts/freeplay/FreeTakesPanel.gd")
+## PRACTICE1 (S604): spec {"room": "practice"} (the title's FREE PLAY) = the practice room: the dummy, Q / E / C / R defence,
+## P the overhand, F1 / F2 / F3 the dummy's switches, the right mouse button (or the right stick) turns the camera, V the
+## ring camera, T the takes panel (FreeTakesPanel).
 
 var ring: Node3D
 var hud: Control
 var vp: SubViewport
 var scripted := false
 var spec: Dictionary = {}
+var panel: FreeTakesPanel
+var _turning := false
 
 
 static func open(host: Node, the_spec: Dictionary = {}) -> Control:
@@ -56,12 +62,18 @@ func _ready() -> void:
 	hud.name = "FreeHud"
 	add_child(hud)
 	hud.setup(self)
+	panel = FreeTakesPanel.new()
+	add_child(panel)
+	panel.setup(self)
 	if get_viewport() != null:
 		get_viewport().gui_release_focus()   # SPACE must not press the title's button underneath
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if scripted:
+		return
+	ring.lens.stick(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y), delta)
+	if panel.visible:
 		return
 	for a in ["fp_forward", "fp_back", "fp_left", "fp_right", "fp_quick", "fp_guard"]:
 		var on := Input.is_action_pressed(a)
@@ -72,6 +84,12 @@ func _process(_delta: float) -> void:
 func _input(e: InputEvent) -> void:
 	if scripted or not is_visible_in_tree():
 		return
+	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_RIGHT:
+		_turning = e.pressed
+		return
+	if e is InputEventMouseMotion and _turning:
+		ring.lens.orbit(e.relative.x, e.relative.y)
+		return
 	if e is InputEventMouseButton and e.pressed:
 		if e.button_index == MOUSE_BUTTON_WHEEL_UP:
 			ring.zoom_by(1.0)
@@ -80,7 +98,27 @@ func _input(e: InputEvent) -> void:
 		return
 	if e.is_echo():
 		return
-	for a in K.PUNCHES:
+	if e.is_action_pressed("fp_takes"):
+		panel.toggle()
+		get_viewport().set_input_as_handled()
+		return
+	if panel.visible:
+		if e.is_action_pressed("fp_back_out"):
+			panel.toggle()
+			get_viewport().set_input_as_handled()
+		elif e is InputEventKey and e.pressed and panel.key(e):
+			get_viewport().set_input_as_handled()
+		return
+	if e.is_action_pressed("fp_lens"):
+		hud.flash("camera: " + ring.lens.toggle())
+		get_viewport().set_input_as_handled()
+		return
+	for sw in [["fp_dummy_jab", "jabs"], ["fp_dummy_move", "moves"], ["fp_dummy_cover", "covers"]]:
+		if e.is_action_pressed(sw[0]) and ring.dummy != null:
+			ring.dummy.set_switch(sw[1], not bool(ring.dummy.get(sw[1])))
+			get_viewport().set_input_as_handled()
+			return
+	for a in K.PUNCHES.keys() + K.PRESS_KEYS:
 		if e.is_action_pressed(a):
 			ring.boxer.press(a)
 			get_viewport().set_input_as_handled()

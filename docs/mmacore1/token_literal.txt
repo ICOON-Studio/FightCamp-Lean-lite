@@ -1,0 +1,1 @@
+{"reactable":2166,"open":910,"spent":20,"none":1236,"multiAttackActs":501,"acts":9600,"perBout":"5.42","spentShare":"0.009","noneShare":"0.571","multiShare":"0.052"}

@@ -8,12 +8,18 @@ extends RefCounted
 ## LANDED (the bag swings, the thud), off it = thrown only.
 ##   press(action) / hold(action, on)  - the keys (FreePlay and the scripted runs call the same)
 ##   tick(delta)                       - every frame (FreeRing)
+## PRACTICE1 (S604, "direct control like in action games"): the hip path is played at this body's leg length and the turn
+## is a pivot about a planted ball (FreeFeet: RINGMOVE1's two slide causes); diagonals step (FreeFeet.MIXED / ZIG); a punch
+## key starts the punch at its key-to-contact SNAP_S (a jab 0.24 s: the take entered nearer its contact and played 1.25x up
+## to the contact, then at its own speed); slip / duck / pull back keys (K.DEFENCE); a punch, a defence or a hit taken is
+## never cut by a step key. The mark (`bag`) is the bag or another body (FreeTarget: touch_off / take_hit).
 
 const RootPath := preload("res://scripts/fight3d/v2/RootPath.gd")
 const BeatClips := preload("res://scripts/fight3d/BeatClips.gd")
 const FightSfx := preload("res://scripts/audio/FightSfx.gd")
 const K := preload("res://scripts/freeplay/FreeKeys.gd")
 const FreeBag := preload("res://scripts/freeplay/FreeBag.gd")
+const FreeFeet := preload("res://scripts/freeplay/FreeFeet.gd")
 
 const DB := "res://assets/data/clip_db.json"
 const FOOT_DB := "res://assets/data/foot_db.json"   # each step take's foot-move window (move_s) and travel
@@ -31,7 +37,12 @@ const LAND_SLACK_M := 0.12   # a glove centre this far outside the leather touch
 ## stands a little nearer or further than the take's own target as it sweeps across)
 const TOUCH_PRE_S := 0.15
 const TOUCH_POST_S := 0.08
-const POWER := {"jab": 0.35, "cross": 0.8, "lead_hook": 0.75, "rear_hook": 0.8, "uppercut": 0.7, "body": 0.7}
+const POWER := {"jab": 0.35, "cross": 0.8, "lead_hook": 0.75, "rear_hook": 0.8, "uppercut": 0.7, "body": 0.7, "overhand": 0.9}
+## key -> contact (s) a punch answers in. Real: a jab 0.2-0.3 s from the start of the move to the touch (FREEPLAY1's weak
+## point: 0.50 s); the rest a little longer (the rear hand travels further). Never slower than the take itself.
+const SNAP_S := {"fp_jab": 0.24, "fp_cross": 0.30, "fp_lead_hook": 0.32, "fp_rear_hook": 0.36, "fp_uppercut": 0.34, "fp_body": 0.32, "fp_overhand": 0.40}
+const SNAP_SPEED := 1.25   # the take up to its contact at most this much faster than bought; after the contact, as bought
+const TURN_STEP_RAD := 0.26   # 15 deg off the mark with both feet down and no key: a side step, turned on its planted ball
 
 var ring: Node3D
 var bx: Dictionary
@@ -52,6 +63,20 @@ var clock := 0.0
 var events: Array = []        # [clock, action, clip, "landed"|"missed", metres off the leather] (tests, the film's notes)
 var quiet := false            # no sounds (headless tests)
 var last_glove_rel := Vector3.ZERO
+var scale_k := 1.0            # this body's leg / the step takes' author's leg (FreeFeet.leg_scale)
+var feet := {}                # FreeFeet.planted_balls' memory
+var anchor := {}              # FreeFeet.anchor's memory (the planted balls' landing places)
+var anchored := true          # the body placed by its planted ball (PRACTICE1); false = the take's path alone (control arm)
+var _drawn_frame := -1
+var _face_dt := 0.0
+const NEAR_M := 0.03  # no step forward that would bring him nearer his mark than its keep distance + this (a man 0.65 m, the bag 0.45)
+var snap := true              # punches answer at SNAP_S (the dummy throws his slow, as bought: false)
+var punch_speed := 1.0        # the dummy's slow jab: 0.6
+var step_speed := 1.0
+var auto_turn := true         # a side step when the mark has drifted 15 deg off with both feet down
+var blocked := 0
+var on_event: Callable        # (event Array) -> void, each thrown punch's outcome (the room's counters)
+var _zig := 0
 
 
 func _init(r: Node3D, b: Dictionary, the_bag: Node3D) -> void:
@@ -65,6 +90,23 @@ func _init(r: Node3D, b: Dictionary, the_bag: Node3D) -> void:
 	rows = (parsed as Dictionary).get("rows", {}) if parsed is Dictionary else {}
 	var fparsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(FOOT_DB))
 	steps = (fparsed as Dictionary).get("steps", {}) if fparsed is Dictionary else {}
+	for c in K.EXTRA_ROWS:
+		rows[c] = K.EXTRA_ROWS[c]
+	scale_k = FreeFeet.leg_scale(skel)
+	FreeFeet.bake_diagonals(ap, steps)
+	skel.skeleton_updated.connect(_drawn)
+
+
+## Each drawn frame: the body stays on its planted ball (FreeFeet.anchor), but never while the panel holds him.
+## The turn is taken here too, on the drawn pose: a ball that is up before the layers run can be down once they have.
+func _drawn() -> void:
+	if Engine.get_process_frames() == _drawn_frame or str(take.get("kind", "")) == "tool":
+		return
+	_drawn_frame = Engine.get_process_frames()
+	if anchored:
+		FreeFeet.anchor(skel, node, anchor)
+	_turn(_face_dt)
+	_face_dt = 0.0
 
 
 func has(clip: String) -> bool:
@@ -76,27 +118,42 @@ func press(action: String) -> void:
 	if K.PUNCHES.has(action):
 		var body := bool(held.get("fp_back", false)) and action != "fp_body"
 		_punch_key(action, body)
+	elif K.DEFENCE.has(action):
+		_punch_key(action, false)
 
 
 func hold(action: String, on: bool) -> void:
 	var was := bool(held.get(action, false))
 	held[action] = on
 	if action == "fp_guard" and on != was:
-		if on and str(take.get("kind", "")) != "punch":
+		if on and not str(take.get("kind", "")) in ["punch", "dodge", "hit"]:
 			_guard_up()
 		elif not on and str(take.get("kind", "")) == "block":
 			_play(K.GUARD_TAKES[2], "guard", "")
 
 
+## One press kept at most (a held key's repeats never queue more): pressed before the punch's contact, or during a
+## defence or a hit taken, it is thrown when that allows.
 func _punch_key(action: String, body: bool) -> void:
 	var kind := str(take.get("kind", ""))
-	if kind == "punch" and not bool(take.get("hit_done", false)):
+	if (kind == "punch" and not bool(take.get("hit_done", false))) or kind in ["dodge", "hit"]:
 		buffered = action + ("|body" if body else "")
 		return
 	_punch(action, body)
 
 
+func _defend(action: String) -> void:
+	var clip := str(K.DEFENCE.get(action, ""))
+	if not has(clip):
+		return
+	_play(clip, "dodge", action)
+	events.append([snappedf(clock, 0.01), action, clip, "defence", 0.0])
+
+
 func _punch(action: String, body: bool) -> void:
+	if K.DEFENCE.has(action):
+		_defend(action)
+		return
 	var clip := K.clip(action, body)
 	if not has(clip):
 		return
@@ -104,8 +161,15 @@ func _punch(action: String, body: bool) -> void:
 	var row: Dictionary = rows.get(clip, {})
 	var straight := str(row.get("family", "jab")) in ["jab", "cross", "body_jab", "body_cross"]
 	# the take starts where its punch starts (the census's start_s: the dead wind-up before it is clip data, not a layer)
-	_play(clip, "punch", action, JOIN_TURN if was_punch and not straight else Vector2.ZERO, 1.0, float(row.get("start_s", 0.0)))
-	take["contact_s"] = float(row.get("contact_s", BeatClips.contact(clip, 0.3)))
+	var start := float(row.get("start_s", 0.0))
+	var contact := float(row.get("contact_s", BeatClips.contact(clip, 0.3)))
+	var speed := punch_speed
+	if snap and SNAP_S.has(action) and contact - start > float(SNAP_S[action]):
+		speed = SNAP_SPEED
+		start = maxf(start, contact - float(SNAP_S[action]) * SNAP_SPEED)
+	_play(clip, "punch", action, JOIN_TURN if was_punch and not straight else Vector2.ZERO, speed, start)
+	take["contact_s"] = contact
+	take["speed_after"] = punch_speed
 	take["hand"] = str(row.get("hand", "LeftHand"))
 	take["body"] = body or action == "fp_body"
 	thrown += 1
@@ -137,7 +201,7 @@ func _play(clip: String, kind: String, action: String, join: Vector2 = Vector2.Z
 	if kind in ["step", "wait"]:
 		ap.advance(0.0)   # WALK6: the take's first frame is drawn now and the clock runs from the next (it was drawn twice)
 	# WALK6: the wait's own hip path is played on the body as a step's is (its weight moves from foot to foot, feet planted)
-	var path: PackedVector3Array = RootPath.of(ap.get_animation(clip)) if kind in ["punch", "step", "wait"] else PackedVector3Array()
+	var path: PackedVector3Array = RootPath.of(ap.get_animation(clip)) if kind in ["punch", "step", "wait", "dodge", "hit"] else PackedVector3Array()
 	take = {"clip": clip, "kind": kind, "action": action, "path": path, "hit_done": false, "from_s": from_s}
 
 
@@ -153,7 +217,7 @@ func _settle() -> void:
 	if take.has("placed_t") and has(str(take.get("clip", ""))):
 		var clip := str(take["clip"])
 		var t := _at() if str(ap.current_animation) == clip else ap.get_animation(clip).length
-		node.global_position += RootPath.world(skel.global_transform.basis, RootPath.at(path, t) - RootPath.at(path, float(take["placed_t"])))
+		node.global_position += RootPath.world(skel.global_transform.basis, (RootPath.at(path, t) - RootPath.at(path, float(take["placed_t"]))) * scale_k)
 	home = Vector3(node.position.x, 0.0, node.position.z)
 	take = {}
 
@@ -170,6 +234,8 @@ func _guard_up() -> void:
 
 func finished() -> void:
 	var kind := str(take.get("kind", ""))
+	if kind == "tool":   # the takes panel holds him (FreeTakesPanel loops or stops it)
+		return
 	var clip := str(take.get("clip", ""))
 	if kind == "block" and bool(held.get("fp_guard", false)):
 		_play(K.GUARD_TAKES[1], "block", "", Vector2(0.06, 0.2))   # the guard held: the block loop again
@@ -195,20 +261,57 @@ func _next() -> bool:
 	if bool(held.get("fp_guard", false)):
 		_guard_up()
 		return true
+	var quick := bool(held.get("fp_quick", false))
+	var keys := held.duplicate()
+	var keep := float(bag.get("keep_m")) if bag.get("keep_m") != null else 0.42
+	if bool(keys.get("fp_forward", false)) and _gap() - 0.2 < keep + NEAR_M:
+		keys["fp_forward"] = false   # he would walk into the other man: the step in is not taken
 	for a in ["fp_forward", "fp_back", "fp_left", "fp_right"]:
-		if bool(held.get(a, false)):
-			var quick := bool(held.get("fp_quick", false))
-			var clip := str(K.MOVES[a][1 if quick else 0])
-			# a step starts where its feet start to move (the weight shift before it is the take's lead-in)
-			var from := maxf(0.0, float((steps.get(clip, {}).get("move_s", [0.0, 0.0]) as Array)[0]) - STEP_LEAD_S)
-			_play(clip, "step", a, Vector2.ZERO, QUICK_SPEED if quick else 1.0, from)
-			return true
+		if bool(keys.get(a, false)) and not _room_for(a):
+			keys[a] = false          # nor through the ropes (a clamp would drag his planted feet)
+	var diag := FreeFeet.diagonal(keys)
+	if FreeFeet.MIXED.has(diag) and has(str(FreeFeet.MIXED[diag][0])):
+		return _step(str(FreeFeet.MIXED[diag][0]), diag, quick)
+	if FreeFeet.ZIG.has(diag):
+		_zig += 1
+		var a0 := str(FreeFeet.ZIG[diag][_zig % 2])
+		return _step(str(K.MOVES[a0][1 if quick else 0]), a0, quick)
+	for a in ["fp_forward", "fp_back", "fp_left", "fp_right"]:
+		if bool(keys.get(a, false)):
+			return _step(str(K.MOVES[a][1 if quick else 0]), a, quick)
 	return false
+
+
+## A step this way keeps him inside the ropes (with a step to spare).
+func _room_for(a: String) -> bool:
+	var to := Vector3(bag.position.x - node.position.x, 0.0, bag.position.z - node.position.z).normalized()
+	if to.length() < 0.5:
+		to = node.global_transform.basis.z.normalized()
+	var left := Vector3(to.z, 0.0, -to.x)
+	var dir: Vector3 = {"fp_forward": to, "fp_back": -to, "fp_left": left, "fp_right": -left}[a]
+	var p := node.position + dir * 0.3
+	var lim: float = 5.5 * 0.5 - 0.45
+	return absf(p.x) <= lim and absf(p.z) <= lim
+
+
+func _gap() -> float:
+	return Vector2(bag.position.x - node.position.x, bag.position.z - node.position.z).length()
+
+
+## A step starts where its feet start to move (the weight shift before it is the take's lead-in).
+func _step(clip: String, a: String, quick: bool) -> bool:
+	if not has(clip):
+		return false
+	var from := maxf(0.0, float((steps.get(clip, {}).get("move_s", [0.0, 0.0]) as Array)[0]) - STEP_LEAD_S)
+	_play(clip, "step", a, Vector2.ZERO, (QUICK_SPEED if quick else 1.0) * step_speed, from)
+	return true
 
 
 func tick(delta: float) -> void:
 	clock += delta
 	var kind := str(take.get("kind", ""))
+	if kind == "tool":   # the takes panel plays a take on him, in place
+		return
 	# a step key down while he bounces (or comes back to guard): step now
 	if kind in ["wait", "guard", ""] and not bool(held.get("fp_guard", false)):
 		for a in ["fp_forward", "fp_back", "fp_left", "fp_right"]:
@@ -223,10 +326,18 @@ func tick(delta: float) -> void:
 			if bool(held.get(a, false)) and not bool(held.get("fp_guard", false)):
 				_next()
 				break
+	elif kind in ["wait", ""] and auto_turn and not _any_step_held() and absf(_off_mark()) > TURN_STEP_RAD:
+		_step(str(K.MOVES["fp_left" if _off_mark() > 0.0 else "fp_right"][0]), "turn", false)
+	# the take's hip travel since the last frame, at this body's leg length, along where he faces now (he may have pivoted)
 	var path: PackedVector3Array = take.get("path", PackedVector3Array())
 	if not path.is_empty():
-		RootPath.place(node, skel, path, home, float(take.get("from_s", 0.0)), ap.current_animation_position)
-		take["placed_t"] = ap.current_animation_position
+		var t := ap.current_animation_position
+		var prev := float(take.get("placed_t", take.get("from_s", 0.0)))
+		if t >= prev:
+			node.global_position += RootPath.world(skel.global_transform.basis, (RootPath.at(path, t) - RootPath.at(path, prev)) * scale_k)
+		take["placed_t"] = t
+	if str(take.get("kind", "")) == "punch" and ap.speed_scale != float(take.get("speed_after", 1.0)) and ap.current_animation_position >= float(take.get("contact_s", 0.3)):
+		ap.speed_scale = float(take.get("speed_after", 1.0))
 	_keep_in_ring()
 	if str(take.get("kind", "")) == "punch" and not bool(take.get("hit_done", false)) and ap.current_animation_position >= float(take.get("contact_s", 0.3)) - TOUCH_PRE_S:
 		_contact(ap.current_animation_position >= float(take.get("contact_s", 0.3)) + TOUCH_POST_S)
@@ -238,29 +349,57 @@ func tick(delta: float) -> void:
 	face_bag(delta)
 
 
+func _any_step_held() -> bool:
+	for a in ["fp_forward", "fp_back", "fp_left", "fp_right"]:
+		if bool(held.get(a, false)):
+			return true
+	return false
+
+
+## How far his facing is off the mark (rad, + = the mark is to his left).
+func _off_mark() -> float:
+	var to := Vector3(bag.position.x - node.position.x, 0.0, bag.position.z - node.position.z)
+	return 0.0 if to.length() < 0.05 else angle_difference(node.rotation.y, atan2(to.x, to.z))
+
+
 func _keep_in_ring() -> void:
 	var lim: float = 5.5 * 0.5 - 0.45
 	node.position.x = clampf(node.position.x, -lim, lim)
 	node.position.z = clampf(node.position.z, -lim, lim)
+	var keep := float(bag.get("keep_m")) if bag.get("keep_m") != null else 0.42
 	var to := Vector3(node.position.x - bag.position.x, 0.0, node.position.z - bag.position.z)
-	if to.length() < 0.42:   # never inside the bag
-		var p := bag.position + to.normalized() * 0.42
+	if to.length() < keep:   # never inside the bag (or the other man)
+		var p := bag.position + to.normalized() * keep
 		node.position.x = p.x
 		node.position.z = p.z
 
 
-## He keeps facing the bag (the turn eased, capped), as a man faces the other man's place.
+## He keeps facing the bag (the turn eased, capped), as a man faces the other man's place - turned only about a planted
+## ball while the other is up (PRACTICE1: never a spin with both feet down; in the air, about his root). delta <= 0 =
+## square to it now; else the turn is taken on the next drawn frame (_drawn).
 func face_bag(delta: float) -> void:
-	var to := Vector3(bag.position.x - node.position.x, 0.0, bag.position.z - node.position.z)
-	if to.length() < 0.05:
+	if delta > 0.0:
+		_face_dt += delta
 		return
+	var to := Vector3(bag.position.x - node.position.x, 0.0, bag.position.z - node.position.z)
+	if to.length() >= 0.05:
+		node.rotation = Vector3(0.0, atan2(to.x, to.z), 0.0)
+
+
+func _turn(delta: float) -> void:
+	var to := Vector3(bag.position.x - node.position.x, 0.0, bag.position.z - node.position.z)
+	if to.length() < 0.05 or delta <= 0.0:
+		return
+	var down := FreeFeet.planted_balls(skel, feet)
 	var yaw := atan2(to.x, to.z)
 	var was := node.rotation.y
-	if delta <= 0.0:
-		node.rotation = Vector3(0.0, yaw, 0.0)
-		return
 	var want := lerp_angle(was, yaw, 1.0 - exp(-delta / FACE_S))
-	node.rotation = Vector3(0.0, was + clampf(angle_difference(was, want), -FACE_MAX_RPS * delta, FACE_MAX_RPS * delta), 0.0)
+	var dy := clampf(angle_difference(was, want), -FACE_MAX_RPS * delta, FACE_MAX_RPS * delta)
+	if down.size() >= 2 or absf(dy) < 0.00001:
+		return
+	FreeFeet.pivot(node, dy, down[0] if down.size() == 1 else node.global_position)
+	if down.size() == 1:   # the planted ball has not moved; the anchor's memory of it stays true
+		pass
 
 
 ## Each frame of the touch window: the glove on the leather = landed now; the window over (`last`) = missed.
@@ -270,12 +409,19 @@ func _contact(last: bool) -> void:
 	if bool(take.get("body", false)):
 		kind = "body"
 	var g := glove(str(take.get("hand", "LeftHand")))
-	var span: Vector2 = bag.call("span")
-	var c: Vector3 = bag.call("axis_at", g.y)
-	var off := Vector2(g.x - c.x, g.z - c.z).length() - FreeBag.RADIUS_M
-	var on := off <= LAND_SLACK_M and g.y >= span.x and g.y <= span.y
-	if not (g.y >= span.x and g.y <= span.y):
-		off = maxf(off, maxf(span.x - g.y, g.y - span.y))
+	var off := 9.0
+	var on := false
+	var c := g
+	if bag.has_method("touch_off"):
+		off = float(bag.call("touch_off", g))
+		on = off <= LAND_SLACK_M
+	else:
+		var span: Vector2 = bag.call("span")
+		c = bag.call("axis_at", g.y)
+		off = Vector2(g.x - c.x, g.z - c.z).length() - FreeBag.RADIUS_M
+		on = off <= LAND_SLACK_M and g.y >= span.x and g.y <= span.y
+		if not (g.y >= span.x and g.y <= span.y):
+			off = maxf(off, maxf(span.x - g.y, g.y - span.y))
 	if off < float(take.get("miss_m", 9.0)):
 		var rel := node.global_transform.basis.inverse() * (g - c)
 		last_glove_rel = Vector3(snappedf(rel.z, 0.01), snappedf(rel.x, 0.01), snappedf(g.y, 0.01))
@@ -284,14 +430,24 @@ func _contact(last: bool) -> void:
 		return
 	take["hit_done"] = true
 	off = float(take["miss_m"])
-	if on:
-		landed += 1
+	var what := "landed" if on else "missed"
+	if on and bag.has_method("take_hit"):
+		what = str(bag.call("take_hit", g, float(POWER.get(kind, 0.6)), kind, node))
+	elif on:
 		bag.call("hit", g, float(POWER.get(kind, 0.6)))
-		if not quiet:
+	if what == "landed":
+		landed += 1
+	elif what == "blocked":
+		blocked += 1
+	if not quiet:
+		if what == "missed":
+			FightSfx.missed(0.0, kind)
+		else:
 			FightSfx.landed(kind, false)
-	elif not quiet:
-		FightSfx.missed(0.0, kind)
-	events.append([snappedf(clock, 0.01), action, str(take.get("clip", "")), "landed" if on else "missed", snappedf(off, 0.01)])
+	var ev := [snappedf(clock, 0.01), action, str(take.get("clip", "")), what, snappedf(off, 0.01)]
+	events.append(ev)
+	if on_event.is_valid():
+		on_event.call(ev)
 
 
 ## The glove's middle in the world (the glove node; the hand bone when there is none).

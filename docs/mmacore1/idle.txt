@@ -1,0 +1,8 @@
+{
+  acts: 4771,
+  idle: 2819,
+  idleWithAny: 2024,
+  idleWithAttack: 99,
+  offered: 1151,
+  reacted: 405
+}
