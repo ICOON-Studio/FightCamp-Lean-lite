@@ -2743,7 +2743,7 @@
   {
    "id": "S606",
    "date": "2026-12-07",
-   "summary": "S606: his Q-431 'Yes, test it first' - the MMA Duel v1.0 spec + coding kit (Dola) read as a deckbuilder: 7.5/10 on paper, fixes our block flaw by construction (one Reaction Token a turn); kit in proto/mmaduel/kit; MMACORE1 (test engine + fixed-plan check) running. His ruling: 'we are doing a deckbuilder now' (the gym is not the frame). LOCK3 collected partial (block saves damage, not the exchange: 72 -> 59 L1 / 65 L2). PRACTICE1 landed but turns walk_stop / walk_chain red: PRACTICE1B brief. Asks for the designer: DOLA_MMADUEL_ASKS_S606.md."
+   "summary": "S606: the card duel became THE fight core (Q-432) and is called Puncher's Chance. MMACORE4 tuned it (v13), MMAPORT1/2 put rules + bots in GDScript, MMAWEB1 made it playable on the web; he played it and every complaint was fixed (breath bar, card costs, statuses with thresholds, stats, fight log, conditional labels). READCARD1: Reads earned with a Study Him card (v14, gates 9/10). DECKREF1: StS2, Breachway, MMC, Kungfu Card, MMA Arena broken down card by card (workbook + page, 24 lessons). DESIGNREV1: Fable, Arena, Ziva, Ludo, Dola each designed their own game; all five agree on a Guard pool, a signature per style, card picks after a bout -> GUARDPOOL1, SIGNATURE1, DECKPICK1 running (Q-435 'Yes, build them'). Trio Office removed at his ask."
   }
  ],
  "blocked_on_operator": [],
@@ -5662,7 +5662,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-07 15:11 board_sync",
+  "updated": "2026-12-07 15:40 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -6094,6 +6094,24 @@
     "started": "2026-12-07T13:50",
     "run": "DESIGNREV1_DOLA",
     "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Guard as a pool that soaks several hits (the 5 designers agree) - variants A-D measured v v14",
+    "who": "Opus 5.5 console worker (PC, tab c15 of S606, wt/guardpool1 branch guardpool1)",
+    "started": "2026-12-07T15:35",
+    "run": "GUARDPOOL1"
+   },
+   {
+    "title": "One signature meter per style (combo chain, chop, control, sub threat) - alone, then together, v v14",
+    "who": "Opus 5.5 console worker (PC, tab c16 of S606, wt/signature1 branch signature1)",
+    "started": "2026-12-07T15:35",
+    "run": "SIGNATURE1"
+   },
+   {
+    "title": "Pick 1 of 3 after a bout + paid removal; a gauntlet run on the page; measured with pickers",
+    "who": "Opus 5.5 console worker (PC, tab c17 of S606, wt/deckpick1 branch deckpick1)",
+    "started": "2026-12-07T15:35",
+    "run": "DECKPICK1"
    }
   ],
   "next": [
