@@ -1,9 +1,9 @@
-# How to make a card deckbuilder - lessons from four games, for MMA Duel (DECKREF1, S606)
+# How to make a card deckbuilder - lessons from five games, for Puncher's Chance (DECKREF1, S606)
 
-Claude's synthesis of the four breakdowns in this folder (sts2, breachway, mmc, kungfucard). Each line: the principle, where it
-shows, where MMA Duel stands (v13), and what we would do. The first table becomes the workbook's "Lessons" tab.
+Claude's synthesis of the five breakdowns in this folder (sts2, breachway, mmc, kungfucard, mmaarena). Each line: the principle, where it
+shows, where Puncher's Chance stands (v13), and what we would do. The first table becomes the workbook's "Lessons" tab.
 
-| # | Principle | Seen in | MMA Duel today | What we do about it | Priority |
+| # | Principle | Seen in | Puncher's Chance today | What we do about it | Priority |
 |---|---|---|---|---|---|
 | 1 | Every turn is a trade between two good things (defend THIS threat or invest) - a short main resource forces it | StS2: 3 energy, 5 cards, Block wipes each turn; Breachway: three wallets + heat | 3 points a turn, breath, the one answer a turn | keep the short budget; never add a resource that removes the squeeze | keep |
 | 2 | Show the threat and its size; hide only one layer | StS2 intent shows move + damage; Breachway shows the charging card + pips; MMC shows the card, hides the mode | the ? strip hides the card; a Read shows it | a Read shows the card AND its numbers (done on the page); a second layer could be the mode (feint or real) | high |
@@ -25,6 +25,10 @@ shows, where MMA Duel stands (v13), and what we would do. The first table become
 | 18 | The strongest cards are EARNED in the fight, not drawn | Kungfu Card: techniques enter only on a disrupt; MMC: feint follow-ups | finishers sit in the deck like any card | finishers enter the hand after a right answer to a Read or a knockdown; one at the start so the early game is not dead | medium |
 | 19 | Style traits face up for both players | Kungfu Card: 2 principles per school shown all duel | stats in the panel (v0.606.4) | 2 face-up style traits per fighter (fits the fighter-origin scope) | high |
 | 20 | Stop early is a lever with a price | Kungfu Card: the attacker may end the round on a won clash; the defender takes a card back | a turn always plays its strip | once a round: end your activation after any slot, keep momentum, he draws 1 | low (probe) |
+| 21 | A block is a pool that soaks several hits, so many small shots and one big shot are different answers to it | MMA Arena: block points per target drain attack by attack | an answer stops one card (FULL / PARTIAL) | a Guard card with points that absorb across the activation; jabs break it, a big shot needs it gone | medium (probe) |
+| 22 | Cards that move next turn's purse are a second layer of tempo | MMA Arena: Hold (-1/-2 to his regain), Spirit (+), Surge (borrow) | body damage lowers recovery only at a fixed line | a body shot that takes 1 from his next breath; a borrow card | medium |
+| 23 | Hand size is a lever (Stun = one card fewer next turn) | MMA Arena: hand of 3, stun shrinks it | draw 2 a turn, fixed | a Stun effect: his next draw -1, once a round | low |
+| 24 | Owning a card longer gives copies, not bigger numbers - the numbers stay readable | MMA Arena: rank 1-3 = 1-3 copies | none | progression grants copies / slots, never hidden number growth | later |
 
 ## What we already do better than they do
 - More hidden information than StS2 (the ? strip and Reads; the oracle is worth 71 v 50).

@@ -92,7 +92,21 @@ launched: wait until `E:/SteamLibrary/steamapps/appmanifest_1047380.acf` shows "
 most 90 minutes; then work with what is on disk and say so). REA is allowed on it (the owner's words above). What we know:
 CARDREF1 section 2 (rules and fixed numbers read on 22 Nov); the move VALUE table was not in the local files then - look again
 (game data, asset bundles, StreamingAssets, and any cache the game keeps under %USERPROFILE%/AppData/LocalLow or /Roaming).
-It is an ONLINE game: no runtime hooking, no network capture, no launching it (an account and its server are involved). If the
-values are not on disk, list every move with discipline, target, position, level and secondary effect, and leave the value
-cells empty with "server-side" in the notes. Last line `DECKREF1 MMAARENA DONE`. Do not touch the workbook: Claude rebuilds it
+It is an ONLINE game: no runtime hooking, no network capture, no memory reading. PLAYING IT IS ALLOWED (owner S606: "run it on
+your virtual desktop make a new fighter just to find everything and then delete the fighter.i think my account also mayhave
+everything unlocked or many things uunlock you can access it to see numbers only"):
+- Only on the never-shown desktop with `tools/hidden_play.py` (read its header: start in the background, `wins` must report no
+  window on the visible desktop, `seq` to click / type / `shot`). Pictures to E:/tmp/deckref1/mmaarena/shots, opened with the
+  file tool. Never his monitors. First check the game is not already running (he may be playing it): if it is, wait.
+- Steam trap: a Steam game started from its exe may quit and be restarted BY STEAM on the visible desktop. Right after `start`,
+  run `wins`; if a window of the game is on the visible desktop, stop that process by PID at once and report it - do not retry
+  in a way that shows windows to him.
+- His account: LOOK only - collection, move lists, numbers. Spend nothing, buy nothing, change no setting, play no ranked or
+  online match, send nothing to other players.
+- Make ONE new fighter for the study (any name, e.g. DECKREF), read every move / level / number the screens show, then DELETE
+  that fighter, and only that one. If the game asks for anything that costs money or currency, stop and report.
+- Record numbers from the screens into the CSVs (effects in our own words); the screenshots stay outside the repo and are
+  deleted at the end with the decoded copies.
+If the values are still not reachable, list every move with discipline, target, position, level and secondary effect, and leave
+the value cells empty with "server-side" in the notes. Last line `DECKREF1 MMAARENA DONE`. Do not touch the workbook: Claude rebuilds it
 (add `('mmaarena', 'MMA Arena', 'Arena')` to GAMES in docs/deckref/build_workbook.py only if asked).

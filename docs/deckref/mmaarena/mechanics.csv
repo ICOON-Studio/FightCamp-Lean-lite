@@ -1,0 +1,34 @@
+name,kind,what_it_does,numbers,cards_using,best_examples
+Health,resource,One health bar per fighter; strikes that get past the blocks take it. At 0 the fight ends (technical knockout).,20 base in normal bouts; scripted fights set 10-40 (foes up to 40),177,Flying Elbow (Muay Thai); Power Uppercut (Boxing); Bolo Punch (Boxing)
+Stamina,resource,"Pays for every card. Regained at the start of each turn, capped.",cap 10 (some fights 11-15); +4 a turn base; floor 1,287,Flying Elbow (Muay Thai); Power Uppercut (Boxing); Low Side Guard (Boxing)
+Stamina ramp,rule,"In the first round the first three turns give back only 1, 2 and 3 stamina, so the opening turns are small and the fight builds up.",turns 1-3 of round 1: +1/+2/+3; then +4,0,
+Attack and defend roles,rule,"A coin toss picks who attacks first; each turn one fighter is the attacker and only plays Attack cards, the other only plays Defence cards; roles flip every turn.",coin toss; roles alternate each turn,0,
+Hand of three,rule,"Each turn you are dealt 3 cards for your role and play any you can pay for, then lock in. A 20 second clock.",3 cards; 20 s turn; Stun lowers it,0,
+Burnt cards,rule,Cards you used are put aside and not dealt again until the deck cycles; basic moves fill a hand when the deck has nothing that fits the target or position.,deck 40 max,0,
+Target matching,rule,"Every Attack names a target (head, torso, leg). It is soaked only by a Defence that covers the same target; an unmatched attack lands in full.",targets head/torso/leg,287,Flying Elbow (Muay Thai); Power Uppercut (Boxing); Low Side Guard (Boxing)
+Pooled blocks,rule,"A Defence card is a pool of points for the whole turn: each matching attack is reduced by what is left in the pool, and the pool shrinks. A big block can stop several small hits.",damage = attack - remaining block; block pool shrinks by what it soaked,110,Low Side Guard (Boxing); Step Counter (Muay Thai); Cross Block (Muay Thai)
+Wide guard,keyword,A Defence that covers two or three targets at once (fewer points per target worth).,,17,Grapple Twist (Wrestling); Knee On Belly (Jiu-Jitsu); Crouch Guard (Boxing)
+Injury (weakness),status,"Damage is tracked per target. When one target has taken 9, it is injured for the rest of the fight: attack cards aimed at it cost 2 less stamina (minimum 1).",trigger 9 damage on one target; -2 stamina,177,Flying Elbow (Muay Thai); Power Uppercut (Boxing); Bolo Punch (Boxing)
+Position,rule,"The fight is standing or in one of five ground positions, each seen from top or bottom (11 in all). A card can only be dealt in its own position, so the position decides what your hand can be.",11 positions,106,Cross Face (Wrestling); Neck Brace (Wrestling); Hip Brace (Wrestling)
+Combo,keyword,The strike may repeat: after it resolves it hits again a random number of times up to its number.,"values seen: 1, 2, 4, 3, 8",13,Dirty Boxing (Boxing); 1-2-5 (Boxing); 2-3-2 (Boxing)
+Counter,keyword,"On a Defence: if it soaks an attack, the attacker takes its number in damage.","values seen: 2, 3, 4, 5, 7",10,Step Counter (Muay Thai); High Parry Counter (Muay Thai); Knee Block Counter (Muay Thai)
+Critical,keyword,"A chance (first number, %) to add the second number to the damage.","values seen: 50/2, 50/1, 30/2, 30/3, 40/3, 50/4, 50/3, 30/6, 40/4, 20/10, 60/4",14,Curving Knee (Muay Thai); Knee Thrust (Muay Thai); Low Teep (Muay Thai)
+Evade,keyword,On a Defence: a % chance to cancel the matched attack completely.,"values seen: 40, 60, 50, 65",8,Slide Back (Kickboxing); Slip (Kickboxing); Circle Left (Kickboxing)
+Hold,debuff,The foe regains that much less stamina next turn.,"values seen: 1, 2, 3, 5",22,Neck Brace (Wrestling); Grapple Twist (Wrestling); Full Nelson (Wrestling)
+Knockout,keyword,"If this strike lands as the last hit of the turn, a KO attempt starts: the victim must win a tapping mini-game or is knocked out.",values seen: 0,13,Gazelle Punch (Boxing); Body Shot (Boxing); Stepping Side Kick (Kickboxing)
+Surge,debuff,A drawback on strong cards: you regain that much less stamina next turn.,"values seen: 1, 2, 3, 4",8,Grapevine (Jiu-Jitsu); Knee On Belly (Jiu-Jitsu); Hip Control (Jiu-Jitsu)
+Fortify,buff,On a Defence: adds its number to each of your other blocks this turn.,"values seen: 1, 2, 3",6,Body Guard (Boxing); Pull Back (Boxing); Dempsey Roll (Boxing)
+Spirit,buff,You regain that much extra stamina next turn.,"values seen: 1, 2, 3, 5",10,Compression Lock (Jiu-Jitsu); Americana (Jiu-Jitsu); Armbar (Jiu-Jitsu)
+Standup,keyword,"If it lands, the fight returns to standing.",values seen: 1,17,Smother & Escape (Wrestling); Stand Up Escape (Wrestling); Stand Up (Muay Thai)
+Stun,debuff,The foe is dealt that many fewer cards next turn.,"values seen: 1, 2, 3",13,540 Kick (Kickboxing); Jump Spinning Kick (Kickboxing); Power Roundhouse (Kickboxing)
+Submission,keyword,"If it lands, a submission attempt starts (the victim must escape or loses).",values seen: 0,12,Leg Crank (Wrestling); Rear Naked Choke (Jiu-Jitsu); Front Headlock (Wrestling)
+Takedown,keyword,"If it lands, the fight goes to the ground in the position named by its number.","values seen: 7, 3, 4, 2, 6",13,Back Suplex (Wrestling); DDT (Wrestling); Flying Guillotine (Jiu-Jitsu)
+Unused effects,rule,"The code also knows Clean Hit (double damage, resolves first), Feint (resolves first), Harden, Sweep, Transition and Defence Transition, but no shipped card uses them.",6 effect kinds at 0 cards,0,
+Resolve order,rule,"Attacks resolve one by one against the matching block; Critical, Combo, Feint and Clean Hit raise a card's place in the order.",,0,
+Win by points,rule,"If nobody is finished when the last round ends, the bout goes to points per round.",3 rounds x 7-8 turns in most pro fights; 1 round in tutorials,0,
+Technical knockout,rule,Health at 0 ends the fight at once.,,0,
+Deck,rule,You build a fight deck from the move cards you own; basic moves are not part of it.,"max 40 cards; max 3 copies, gated by rank",0,
+Card rank,resource,Each move card gains rank by being used in fights. Rank does not change its numbers; it raises how many copies you may put in your deck.,"exp 50/250/1000; copies = rank+1, max 3",0,
+Deck title,rule,"A deck with 80% of its cards from one or two named disciplines earns a title (Boxer, Dirty Boxer, Sambo, Vale Tudo...). 17 titles.",80% of the deck; dec17 MMA Fighter = all five,0,
+Turn and round clocks,rule,A turn is 20 seconds; a round is 300 seconds of game clock; a scripted fight sets turns per round.,20 s; 300 s; 4-9 turns,0,
+Opponent AI,rule,"Computer foes play by one of 13 levels (Easiest to Calculating, plus Fixed scripted hands) and a weight profile for damage, defence and each effect.",13 AI types; 26 weight profiles,0,

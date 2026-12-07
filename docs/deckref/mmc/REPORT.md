@@ -1,4 +1,4 @@
-# Mixed Martial Cards (demo) - breakdown for MMA Duel (DECKREF1, worker C)
+# Mixed Martial Cards (demo) - breakdown for Puncher's Chance (DECKREF1, worker C)
 
 Read from the installed demo (Electron, `resources/app.asar`): the scrambled rule scripts were unscrambled on paper by our own readers
 (three layers: a string table, an RC4 string table, and plain string arrays), outside the repo. Nothing was run or played. Names and
@@ -33,7 +33,7 @@ cards that act from the discard (Liver Shot, Chin Check). The endless mode (Cham
 (damage 10%/pt, stats 20/pt, hand, draw, healing), not with a smarter AI.
 
 ## 10 ideas to learn
-| # | Idea | In MMA Duel this would be... | Risk |
+| # | Idea | In Puncher's Chance this would be... | Risk |
 |---|---|---|---|
 | 1 | Hidden MODE on a shown card (normal / full / feint) | the ? strip shows the card family after a Read but its mode (feint or real) stays hidden; a second Read shows the mode | doubles the Read economy; keep Reads at 2 a round |
 | 2 | Feint follow-ups: cards legal only after a feint was bitten or called | "Question Mark" cards: a head kick playable only after your body kick was blocked | dead cards in hand; give each a fallback use |
@@ -46,8 +46,8 @@ cards that act from the discard (Liver Shot, Chin Check). The endless mode (Cham
 | 9 | Two decks per fighter (striking / grappling) switched by a takedown | our fighters keep one deck; a ground sub-deck drawn only on the mat would make grappling a real mode | doubles content; start with 6 ground cards |
 | 10 | Endless mode scales the foe with simple boosters | a gauntlet: each win gives the next foe +1 Power or +2 health | cheap content; dull if it is the only challenge |
 
-## Side by side with MMA Duel (content_v13.json, rules_v13.json, MMACORE4_RESULT.md)
-| | Mixed Martial Cards demo | MMA Duel v1.3 | What we lack / they lack |
+## Side by side with Puncher's Chance (content_v13.json, rules_v13.json, MMACORE4_RESULT.md)
+| | Mixed Martial Cards demo | Puncher's Chance v1.3 | What we lack / they lack |
 |---|---|---|---|
 | Cards per fighter | ~50 striking + ~50 grappling, 15-22 different, up to 4 copies | 22-24 cards, 17-21 different, from 69 | we have no in-bout thinning or recursion |
 | Card kinds | attack, block, dodge, counter, instant, ground (control, position, reversal, submission), basic actions | STRIKE 10, SETUP 15, MOVEMENT 7, REACTION 15, GRAPPLE 21, RECOVERY 1 | close; they split defence into block/dodge/counter by angle |

@@ -32,7 +32,7 @@ cap, bought with credits. Libraries open stronger bands at part tier 3 and 5; ra
 and by swapping a whole part (Transform keeps the cards; Merge adds slots / Mk.II library). Junk enters as Faults (Malfunction).
 
 ## The 10 best ideas for us
-| # | Idea | In MMA Duel this would be... | Risk |
+| # | Idea | In Puncher's Chance this would be... | Risk |
 |---|---|---|---|
 | 1 | Per-card rest instead of a reshuffle | A Spinning Back Kick rests 4 activations after use, a Jab 0-1; the fighter's best shots come back on a known clock | More numbers on cards; fights need enough length for rests to matter (we have 3 rounds x 4 acts) |
 | 2 | Intent with a clock: one card shown per enemy "part", pips fill, border = next | The ? strip gains a 1-2 pip charge: a big shot shows its pips filling, so the Read is WHEN, not only WHAT | It can make guessing too easy; MMACORE4 found that showing timing gave the card away - test pips on big shots only |
@@ -45,8 +45,8 @@ and by swapping a whole part (Transform keeps the cards; Merge adds slots / Mk.I
 | 9 | Unmanned penalty (+2 rest without crew) | A move outside the fighter's art rests +2 (a boxer's takedown) - style identity without banning cards | Already partly true via stats; avoid double-punishing |
 | 10 | Tiered libraries opened by upgrades | Camp training opens band 2/3 cards of a style at fighter level 3/5; drafts only from the fighter's art libraries | Progression design, after the fight core is locked |
 
-## Side by side with MMA Duel (proto/mmaduel v13)
-| | Breachway | MMA Duel v13 | We lack |
+## Side by side with Puncher's Chance (proto/mmaduel v13)
+| | Breachway | Puncher's Chance v13 | We lack |
 |---|---|---|---|
 | Cards per side | 16-30 in play (2-8 per part, 3-4 parts); 445 live player cards, 108 part types | 22-24 a fighter, 69 distinct cards | a pool large enough for drafting |
 | Card types | Attack / Tactical / Support + lasting, crew abilities, faults | Strike, reaction, move, takedown, ground, sub, special... (18 kinds) | lasting (all-fight) cards; junk cards |

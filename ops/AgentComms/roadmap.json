@@ -10,7 +10,7 @@
   "last_working_commit": "804d71078",
   "verified_playable": "Builds/FightCamp.exe 6 Dec 05:44 (RESOLVE4B in): fight4_roundcount / verdict_card / resolve / resolve_fit / resolve_why / screen / rules_match / file_limits PASS on main 8cc5456f4. Web fight page v0.602.2.",
   "incomplete_blocked": "Waiting on him: Q-S294-433 (play the MMA Duel page; port it or change the look). Merged S606: MMACORE4, MMAPORT1, MMAPORT2, MMAWEB1.",
-  "next_action": "He plays MMA Duel (http://127.0.0.1:8797/mmaduel/web/mmaduel.html, v0.606.3: breath bar, 'only if X works' labels) and answers Q-S294-433 (port as it is / change the look first). On 'Yes, port it': brief MMAPORT3 - the Godot fight screen copying the page 1:1 on MDRules + MDBot (the page's question order = MDRules.pending), Fight4's booked-bout hook (BoutFinish) unchanged. Known gaps to raise with it: stage figures are drawn silhouettes (no MMA clinch / ground art), one long card name cut ('TECHNICAL STAN...'). Q-S294-434 (strip 3 places or 4): on 'Yes, 3 places' set slots 3 in rules_v13 as an arm, re-run check_v13 + the MMAPORT fixtures + MMAWEB CHECK, then the page shows 3 v 3.",
+  "next_action": "He plays Puncher's Chance (http://127.0.0.1:8797/mmaduel/web/mmaduel.html, v0.606.3: breath bar, 'only if X works' labels) and answers Q-S294-433 (port as it is / change the look first). On 'Yes, port it': brief MMAPORT3 - the Godot fight screen copying the page 1:1 on MDRules + MDBot (the page's question order = MDRules.pending), Fight4's booked-bout hook (BoutFinish) unchanged. Known gaps to raise with it: stage figures are drawn silhouettes (no MMA clinch / ground art), one long card name cut ('TECHNICAL STAN...'). Q-S294-434 (strip 3 places or 4): on 'Yes, 3 places' set slots 3 in rules_v13 as an arm, re-run check_v13 + the MMAPORT fixtures + MMAWEB CHECK, then the page shows 3 v 3.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
    "Q-S294-422 Cartwheel",
@@ -5662,7 +5662,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-07 08:11 board_sync",
+  "updated": "2026-12-07 13:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -6023,6 +6023,33 @@
     "who": "Opus 5.5 console worker (PC, tab c8 of S606, wt/mmaweb1 branch mmaweb1)",
     "started": "2026-12-07T07:14",
     "run": "MMAWEB1",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "MMA Duel: Reads earned by play (cards), not handed out; the dominated-card audit; slots 3 v 4 as data",
+    "who": "Opus 5.5 console worker (PC, tab c9 of S606, wt/readcard1 branch readcard1)",
+    "started": "2026-12-07T11:55",
+    "run": "READCARD1"
+   },
+   {
+    "title": "Break down Slay the Spire 2: every card, mechanic, synergy, progression -> CSVs + REPORT (read-only)",
+    "who": "Opus 5.5 console worker (PC, tab c10 of S606, main, own folder docs/deckref)",
+    "started": "2026-12-07T11:58",
+    "run": "DECKREF1_STS2",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Break down Breachway: every card, mechanic, synergy, progression -> CSVs + REPORT (read-only)",
+    "who": "Opus 5.5 console worker (PC, tab c11 of S606, main, own folder docs/deckref)",
+    "started": "2026-12-07T11:58",
+    "run": "DECKREF1_BREACHWAY",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Break down Mixed Martial Cards + Kungfu Card",
+    "who": "Opus 5.5 console worker (PC, tab c12 of S606)",
+    "started": "2026-12-07T12:28",
+    "run": "DECKREF1_MMC_KUNGFU",
     "state": "LANDED - Claude collects"
    }
   ],

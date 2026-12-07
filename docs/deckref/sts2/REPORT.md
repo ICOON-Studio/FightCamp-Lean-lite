@@ -1,4 +1,4 @@
-# Slay the Spire 2 - breakdown for MMA Duel (DECKREF1, worker A)
+# Slay the Spire 2 - breakdown for Puncher's Chance (DECKREF1, worker A)
 
 Read from the installed files (v0.111.1, 13 Nov 2026): the game's own C# assembly (sts2.dll, read with our own IL reader, no tools downloaded)
 and the English text tables inside SlayTheSpire2.pck. Nothing was played. Names and numbers are facts; every effect is in our own words.
@@ -31,7 +31,7 @@ cards, tokens made in fight. Thins: shop removal 75 gold +25 each time, events, 
 Upgrades: campfire Smith (1 card instead of a 30% heal), events; reward cards come pre-upgraded more often each act (+25%/act).
 
 ## 10 ideas to learn
-| # | Idea | In MMA Duel this would be... | Risk |
+| # | Idea | In Puncher's Chance this would be... | Risk |
 |---|---|---|---|
 | 1 | Intent shows the threat AND its size | the ? strip after a Read shows "body kick, 4" not only "attack" | our Read value drops if one Read shows too much (tune what a Read uncovers in two steps) |
 | 2 | Sly: a cost that becomes a trigger | a card that, if discarded at the hand limit, plays itself (a feint that fires when thrown away) | free value; must be rare |
@@ -44,8 +44,8 @@ Upgrades: campfire Smith (1 card instead of a 30% heal), events; reward cards co
 | 9 | Act-start Ancients: a big boon choice | camp-start choice: pick 1 of 3 "game plans" (a rule change for this fight camp) | balance; few, loud choices |
 | 10 | Card rarity pity + rising upgrade odds | between fights: 1 of 3 new techniques with a pity timer for rare moves | needs the career layer to exist |
 
-## Side by side with MMA Duel (content_v13.json, rules_v13.json, MMACORE4_RESULT.md)
-| | Slay the Spire 2 | MMA Duel now | What we lack |
+## Side by side with Puncher's Chance (content_v13.json, rules_v13.json, MMACORE4_RESULT.md)
+| | Slay the Spire 2 | Puncher's Chance now | What we lack |
 |---|---|---|---|
 | Cards per fighter / class | 90-91 per class pool (+65 colorless, 28 event); run deck 10 -> ~25-35 | 69 unique cards; decks 22-24 per fighter, fixed | a pool to draft from; per-fighter signature cards |
 | Keywords | Exhaust, Ethereal, Innate, Retain, Unplayable, Sly, Eternal, Replay, X-cost + ~50 statuses | ranges, positions, zones, timing, response tags, statuses | 4-6 named card keywords a player can read on the card face |
@@ -55,5 +55,5 @@ Upgrades: campfire Smith (1 card instead of a 30% heal), events; reward cards co
 | Progression in the fight | Powers persist all fight; Strength/Focus stack | momentum, fatigue, round breaks | in-fight permanent buffs ("he found his range": +1 hit for the round) |
 | Progression in the run | map, rewards, shop, removal, relics (302), potions (65), Ascension 10, 57 unlock epochs | none yet in the duel (career sits in the gym game) | card rewards after a bout, a removal cost, relic-like "corner items" |
 
-Decision for us: MMA Duel already has more hidden information and more resources than StS2; what StS2 has that we do not is
+Decision for us: Puncher's Chance already has more hidden information and more resources than StS2; what StS2 has that we do not is
 **readability** (one keyword = one line, numbers shown after modifiers) and **a growth loop** (reward, remove, upgrade). Steal those first.

@@ -11059,7 +11059,7 @@
       "id": "Q-S294-433",
       "asked": "2026-12-07T05:52:37.825754+00:00",
       "session": "S294",
-      "text": "Play MMA Duel (ops board, first button). Should the game's Godot fight screen copy this page as it is?",
+      "text": "Play Puncher’s Chance (ops board, first button). Should the game's Godot fight screen copy this page as it is?",
       "options": [
         "Yes, port it",
         "Change the look first"
@@ -11076,7 +11076,7 @@
       "id": "Q-S294-434",
       "asked": "2026-12-07T09:30:35.801579+00:00",
       "session": "S294",
-      "text": "MMA Duel strip: 3 places instead of 4? The 4th was used 4 times in 1,724 turns.",
+      "text": "Puncher’s Chance strip: 3 places instead of 4? The 4th was used 4 times in 1,724 turns.",
       "options": [
         "Yes, 3 places",
         "Keep 4"

@@ -1,0 +1,292 @@
+id,name,kind,disciplines,hp,stamina,rounds_turns,ai,draw,cost,exp,intent
+no1,Colin 'Freakshow' Fletcher,story fight,Muay Thai+Boxing,20,7/10,1x8,Easy Thoughtful ais1,basic,1 energy,300,"none shown: you see your 3 cards, his last cards after they resolve"
+no3,Hawk,story fight,Boxing+Kickboxing,20,-/-,3x8,Easy Thoughtful ais1,own deck,1 energy,300,"none shown: you see your 3 cards, his last cards after they resolve"
+no4,Juggernaut,story fight,Wrestling+Boxing,20,-/-,3x8,Easy Thoughtful ais1,own deck,1 energy,375,"none shown: you see your 3 cards, his last cards after they resolve"
+no6,Blitz,story fight,Kickboxing+Boxing,20,-/-,3x8,Easy Thoughtful ais1,own deck,2 energy,735,"none shown: you see your 3 cards, his last cards after they resolve"
+no7,The Priest,story fight,Jiu-Jitsu+Wrestling,20,-/-,3x8,Easy Thoughtful ais1,own deck,2 energy,735,"none shown: you see your 3 cards, his last cards after they resolve"
+no8,Ricochet,story fight,Muay Thai+Boxing,20,-/-,3x8,Easy Thoughtful ais1,own deck,2 energy,840,"none shown: you see your 3 cards, his last cards after they resolve"
+no10,Bas Rutten,story champion,Wrestling+Boxing,20,-/-,3x8,Easy Thoughtful ais1,own deck,3 energy,840,"none shown: you see your 3 cards, his last cards after they resolve"
+no11,Diesel,story fight,Kickboxing+Jiu-Jitsu,24,-/-,3x8,Easy Thoughtful,own deck,2 energy,840,"none shown: you see your 3 cards, his last cards after they resolve"
+no12,Mr. Hyde,story fight,Muay Thai+Wrestling,24,-/-,3x8,Easy Thoughtful,own deck,2 energy,840,"none shown: you see your 3 cards, his last cards after they resolve"
+no13,The Dragon,story fight,Jiu-Jitsu+Boxing,24,-/-,3x8,Medium Thoughtful ais1,own deck,2 energy,1215,"none shown: you see your 3 cards, his last cards after they resolve"
+no15,King 'Mo',story champion,Wrestling+Boxing,28,-/-,3x8,Medium Thoughtful ais4,own deck,3 energy,1080,"none shown: you see your 3 cards, his last cards after they resolve"
+no16,Stretch,story fight,Kickboxing+Muay Thai,24,-/-,3x8,Easy Thoughtful,own deck,2 energy,1080,"none shown: you see your 3 cards, his last cards after they resolve"
+no17,Haymaker,story fight,Boxing+Muay Thai,24,-/-,3x8,Easy Thoughtful,own deck,2 energy,1080,"none shown: you see your 3 cards, his last cards after they resolve"
+no18,The Butcher,story fight,Muay Thai+Kickboxing,24,-/-,3x8,Easy Thoughtful,own deck,2 energy,1080,"none shown: you see your 3 cards, his last cards after they resolve"
+no20,The Virus,story fight,Kickboxing+Wrestling,24,-/-,3x8,Easy Thoughtful,own deck,2 energy,1215,"none shown: you see your 3 cards, his last cards after they resolve"
+no22,Raven,story fight,Wrestling+Jiu-Jitsu,24,-/-,3x8,Easy Thoughtful,own deck,2 energy,1215,"none shown: you see your 3 cards, his last cards after they resolve"
+no23,One Punch,story fight,Muay Thai+Boxing,24,-/-,3x8,Medium Thoughtful,own deck,2 energy,1215,"none shown: you see your 3 cards, his last cards after they resolve"
+no24,Colin 'Freakshow' Fletcher,story champion,Muay Thai+Boxing,28,-/-,3x8,Hard Thoughtful ais16,own deck,3 energy,1215,"none shown: you see your 3 cards, his last cards after they resolve"
+no25,Tank,story fight,Boxing+Muay Thai,28,-/-,3x8,Medium Thoughtful,own deck,2 energy,1350,"none shown: you see your 3 cards, his last cards after they resolve"
+no26,Buzzsaw,story fight,Wrestling+Jiu-Jitsu,28,-/-,3x8,Hard Thoughtful,own deck,2 energy,1350,"none shown: you see your 3 cards, his last cards after they resolve"
+no27,Tazmanian Devil,story fight,Boxing+Wrestling,28,-/-,3x8,Hard Thoughtful,own deck,2 energy,1350,"none shown: you see your 3 cards, his last cards after they resolve"
+no29,Death Wish,story fight,Kickboxing+Jiu-Jitsu,28,-/-,3x8,Medium Thoughtful ais4,own deck,2 energy,1350,"none shown: you see your 3 cards, his last cards after they resolve"
+no30,Gremlin,story fight,Muay Thai+Kickboxing,28,-/-,3x8,Hard Thoughtful,own deck,2 energy,1500,"none shown: you see your 3 cards, his last cards after they resolve"
+no31,Eddie Bravo,story champion,Jiu-Jitsu+Wrestling,28,-/-,3x8,Calculating ais17,own deck,3 energy,1500,"none shown: you see your 3 cards, his last cards after they resolve"
+no33,The Priest,story fight,Jiu-Jitsu+Wrestling,28,-/-,3x8,Hard Thoughtful,own deck,2 energy,1650,"none shown: you see your 3 cards, his last cards after they resolve"
+no34,The Beast,story fight,Boxing+Wrestling,28,-/-,3x8,Hard Thoughtful ais4,own deck,2 energy,1650,"none shown: you see your 3 cards, his last cards after they resolve"
+no35,The Spartan,story fight,Kickboxing+Jiu-Jitsu,28,-/-,3x8,Hard Thoughtful,own deck,2 energy,1500,"none shown: you see your 3 cards, his last cards after they resolve"
+no36,Nightmare,story fight,Boxing+Jiu-Jitsu,28,-/-,3x8,Hard Thoughtful ais4,own deck,2 energy,1350,"none shown: you see your 3 cards, his last cards after they resolve"
+no38,Ricochet,story fight,Muay Thai+Kickboxing,28,-/-,3x8,Hard Thoughtful,own deck,2 energy,1500,"none shown: you see your 3 cards, his last cards after they resolve"
+no39,Uncle Buck,story fight,Boxing+Kickboxing,28,-/-,3x8,Hard Thoughtful,own deck,2 energy,1650,"none shown: you see your 3 cards, his last cards after they resolve"
+no40,Valentijn Overeem,story champion,Jiu-Jitsu+Wrestling,28,-/-,3x8,Hard Thoughtful ais18,own deck,3 energy,1650,"none shown: you see your 3 cards, his last cards after they resolve"
+no41,Buzzsaw,story fight,Wrestling+Jiu-Jitsu,28,-/-,3x8,Hard Thoughtful,own deck,2 energy,1650,"none shown: you see your 3 cards, his last cards after they resolve"
+no42,Fists of Fury,story fight,Muay Thai+Boxing,28,-/-,3x8,Medium Thoughtful,own deck,2 energy,1815,"none shown: you see your 3 cards, his last cards after they resolve"
+no44,Juggernaut,story fight,Wrestling+Jiu-Jitsu,28,-/-,3x8,Medium Thoughtful,own deck,2 energy,1650,"none shown: you see your 3 cards, his last cards after they resolve"
+no45,The Shaman,story fight,Muay Thai+Boxing,28,-/-,3x8,Hard Thoughtful ais4,own deck,2 energy,1650,"none shown: you see your 3 cards, his last cards after they resolve"
+no46,Gremlin,story fight,Muay Thai+Wrestling,28,-/-,3x8,Hard Thoughtful,own deck,2 energy,1815,"none shown: you see your 3 cards, his last cards after they resolve"
+no48,Zodiak,story fight,Muay Thai+Kickboxing,32,-/-,3x8,Hard Thoughtful,own deck,2 energy,1500,"none shown: you see your 3 cards, his last cards after they resolve"
+no49,Duke Roufus,story champion,Kickboxing+Muay Thai,32,-/-,3x8,Hard Thoughtful ais19,own deck,3 energy,1500,"none shown: you see your 3 cards, his last cards after they resolve"
+no51,Havoc,story fight,Wrestling+Jiu-Jitsu,32,-/-,3x8,Hard Thoughtful,own deck,2 energy,1815,"none shown: you see your 3 cards, his last cards after they resolve"
+no52,The Dragon,story fight,Muay Thai+Wrestling,32,-/-,3x8,Hard Thoughtful,own deck,2 energy,1815,"none shown: you see your 3 cards, his last cards after they resolve"
+no53,Haymaker,story fight,Boxing+Wrestling,32,-/-,3x8,Hard Thoughtful ais4,own deck,2 energy,1980,"none shown: you see your 3 cards, his last cards after they resolve"
+no54,Stretch,story fight,Kickboxing+Wrestling,32,-/-,3x8,Hard Thoughtful,own deck,2 energy,1980,"none shown: you see your 3 cards, his last cards after they resolve"
+no55,Grimm,story fight,Muay Thai+Jiu-Jitsu,32,-/-,3x8,Hard Thoughtful ais4,own deck,2 energy,1815,"none shown: you see your 3 cards, his last cards after they resolve"
+no57,Ricochet,story fight,Muay Thai+Boxing,32,-/-,3x8,Hard Thoughtful,own deck,2 energy,1980,"none shown: you see your 3 cards, his last cards after they resolve"
+no58,Gremlin,story fight,Muay Thai+Kickboxing,32,-/-,3x8,Hard Thoughtful,own deck,2 energy,1815,"none shown: you see your 3 cards, his last cards after they resolve"
+no59,Michael 'Venom' Page,story champion,Kickboxing+Muay Thai,32,-/-,3x8,Calculating ais20,own deck,3 energy,1980,"none shown: you see your 3 cards, his last cards after they resolve"
+no60,Hawk,story fight,Boxing+Kickboxing,32,-/-,3x8,Hard Thoughtful ais4,own deck,2 energy,2160,"none shown: you see your 3 cards, his last cards after they resolve"
+no61,Zodiak,story fight,Muay Thai+Jiu-Jitsu,32,-/-,3x8,Hard Thoughtful,own deck,2 energy,2160,"none shown: you see your 3 cards, his last cards after they resolve"
+no63,Raven,story fight,Boxing+Kickboxing,32,-/-,3x8,Hard Thoughtful ais4,own deck,2 energy,2160,"none shown: you see your 3 cards, his last cards after they resolve"
+no64,Gremlin,story fight,Muay Thai+Boxing,32,-/-,3x8,Hard Thoughtful,own deck,2 energy,2160,"none shown: you see your 3 cards, his last cards after they resolve"
+no65,The Priest,story fight,Jiu-Jitsu+Wrestling,32,-/-,3x8,Hard Thoughtful,own deck,2 energy,2160,"none shown: you see your 3 cards, his last cards after they resolve"
+no66,Tank,story fight,Boxing+Kickboxing,32,-/-,3x8,Calculating ais4,own deck,2 energy,2340,"none shown: you see your 3 cards, his last cards after they resolve"
+no67,Captain Awesome,story fight,Jiu-Jitsu+Boxing,32,-/-,3x8,Calculating,own deck,2 energy,2340,"none shown: you see your 3 cards, his last cards after they resolve"
+no69,Mr. Hyde,story fight,Muay Thai+Wrestling,32,-/-,3x8,Hard Thoughtful ais21,own deck,3 energy,2340,"none shown: you see your 3 cards, his last cards after they resolve"
+no71,The Bear,story fight,Boxing+Wrestling,32,-/-,3x8,Calculating,own deck,2 energy,2340,"none shown: you see your 3 cards, his last cards after they resolve"
+no72,Blitz,story fight,Kickboxing+Jiu-Jitsu,32,-/-,3x8,Hard Thoughtful ais4,own deck,2 energy,2340,"none shown: you see your 3 cards, his last cards after they resolve"
+no73,Darren Till,story champion,Muay Thai+Wrestling,32,-/-,3x8,Calculating,own deck,2 energy,2535,"none shown: you see your 3 cards, his last cards after they resolve"
+no74,The Predator,story fight,Wrestling+Muay Thai,32,-/-,3x8,Hard Thoughtful,own deck,2 energy,2535,"none shown: you see your 3 cards, his last cards after they resolve"
+no75,Diesel,story fight,Kickboxing+Muay Thai,32,-/-,3x8,Hard Thoughtful,own deck,2 energy,2535,"none shown: you see your 3 cards, his last cards after they resolve"
+no77,Tazmanian Devil,story fight,Jiu-Jitsu+Muay Thai,32,-/-,3x8,Hard Thoughtful,own deck,2 energy,2535,"none shown: you see your 3 cards, his last cards after they resolve"
+no78,Haymaker,story fight,Boxing+Kickboxing,36,-/-,3x8,Hard Thoughtful ais4,own deck,2 energy,2535,"none shown: you see your 3 cards, his last cards after they resolve"
+no79,Juggernaut,story fight,Wrestling+Boxing,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,2730,"none shown: you see your 3 cards, his last cards after they resolve"
+no80,The Hammer,story fight,Kickboxing+Muay Thai,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,2730,"none shown: you see your 3 cards, his last cards after they resolve"
+no81,Artem Lobov,story champion,Boxing+Muay Thai,36,-/-,3x8,Calculating ais22,own deck,3 energy,2730,"none shown: you see your 3 cards, his last cards after they resolve"
+no83,Raven,story fight,Jiu-Jitsu+Wrestling,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,2730,"none shown: you see your 3 cards, his last cards after they resolve"
+no84,Fists of Fury,story fight,Kickboxing+Boxing,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,2730,"none shown: you see your 3 cards, his last cards after they resolve"
+no85,Buzzsaw,story fight,Wrestling+Boxing,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,2940,"none shown: you see your 3 cards, his last cards after they resolve"
+no87,Stretch,story fight,Kickboxing+Boxing,36,-/-,3x8,Hard Thoughtful ais4,own deck,2 energy,2940,"none shown: you see your 3 cards, his last cards after they resolve"
+no88,The Dragon,story fight,Jiu-Jitsu+Muay Thai,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,2940,"none shown: you see your 3 cards, his last cards after they resolve"
+no89,The Virus,story fight,Muay Thai+Boxing,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,2940,"none shown: you see your 3 cards, his last cards after they resolve"
+no90,Hawk,story fight,Boxing+Kickboxing,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,2940,"none shown: you see your 3 cards, his last cards after they resolve"
+no91,Will Brooks,story champion,Wrestling+Boxing,36,-/-,3x8,Calculating ais23,own deck,3 energy,3150,"none shown: you see your 3 cards, his last cards after they resolve"
+no93,The Priest,story fight,Jiu-Jitsu+Wrestling,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,3150,"none shown: you see your 3 cards, his last cards after they resolve"
+no94,Tank,story fight,Boxing+Kickboxing,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,3150,"none shown: you see your 3 cards, his last cards after they resolve"
+no95,The Predator,story fight,Wrestling+Muay Thai,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,3150,"none shown: you see your 3 cards, his last cards after they resolve"
+no97,Nightmare,story fight,Kickboxing+Muay Thai,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,3375,"none shown: you see your 3 cards, his last cards after they resolve"
+no98,Uncle Buck,story fight,Wrestling+Boxing,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,3375,"none shown: you see your 3 cards, his last cards after they resolve"
+no99,Blitz,story fight,Kickboxing+Jiu-Jitsu,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,3375,"none shown: you see your 3 cards, his last cards after they resolve"
+no100,Bas Rutten,story champion,Boxing+Muay Thai,36,-/-,3x8,Calculating,own deck,3 energy,3600,"none shown: you see your 3 cards, his last cards after they resolve"
+no102,Zodiak,story fight,Muay Thai+Jiu-Jitsu,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,3375,"none shown: you see your 3 cards, his last cards after they resolve"
+no103,Mr. Hyde,story fight,Muay Thai+Wrestling,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,3600,"none shown: you see your 3 cards, his last cards after they resolve"
+no104,The Bear,story fight,Jiu-Jitsu+Boxing,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,3600,"none shown: you see your 3 cards, his last cards after they resolve"
+no106,Ricochet,story fight,Boxing+Muay Thai,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,3840,"none shown: you see your 3 cards, his last cards after they resolve"
+no107,The Butcher,story fight,Boxing+Wrestling,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,3840,"none shown: you see your 3 cards, his last cards after they resolve"
+no108,Buzzsaw,story fight,Wrestling+Boxing,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,3840,"none shown: you see your 3 cards, his last cards after they resolve"
+no109,Fists of Fury,story fight,Kickboxing+Boxing,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,3840,"none shown: you see your 3 cards, his last cards after they resolve"
+no110,Artem Lobov,story champion,Boxing+Muay Thai,36,-/-,3x8,Calculating,own deck,3 energy,4080,"none shown: you see your 3 cards, his last cards after they resolve"
+no112,Juggernaut,story fight,Wrestling+Boxing,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,3840,"none shown: you see your 3 cards, his last cards after they resolve"
+no113,Raven,story fight,Muay Thai+Boxing,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,4080,"none shown: you see your 3 cards, his last cards after they resolve"
+no114,The Beast,story fight,Kickboxing+Muay Thai,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,4080,"none shown: you see your 3 cards, his last cards after they resolve"
+no116,Diesel,story fight,Kickboxing+Muay Thai,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,4335,"none shown: you see your 3 cards, his last cards after they resolve"
+no117,One Punch,story fight,Muay Thai+Wrestling,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,4335,"none shown: you see your 3 cards, his last cards after they resolve"
+no118,Death Wish,story fight,Kickboxing+Jiu-Jitsu,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,4335,"none shown: you see your 3 cards, his last cards after they resolve"
+no119,Darren Till,story champion,Boxing+Muay Thai,36,-/-,3x8,Calculating,own deck,3 energy,4590,"none shown: you see your 3 cards, his last cards after they resolve"
+no121,Haymaker,story fight,Boxing+Wrestling,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,4335,"none shown: you see your 3 cards, his last cards after they resolve"
+no122,The Predator,story fight,Wrestling+Muay Thai,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,4335,"none shown: you see your 3 cards, his last cards after they resolve"
+no123,The Dragon,story fight,Jiu-Jitsu+Boxing,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,4590,"none shown: you see your 3 cards, his last cards after they resolve"
+no125,Zodiak,story fight,Muay Thai+Jiu-Jitsu,36,-/-,3x8,Hard Thoughtful,own deck,2 energy,4590,"none shown: you see your 3 cards, his last cards after they resolve"
+no126,Stretch,story fight,Kickboxing+Muay Thai,40,-/-,3x8,Hard Thoughtful,own deck,2 energy,4590,"none shown: you see your 3 cards, his last cards after they resolve"
+no127,Fists of Fury,story fight,Kickboxing+Boxing,40,-/-,3x8,Hard Thoughtful,own deck,2 energy,4590,"none shown: you see your 3 cards, his last cards after they resolve"
+no128,Michael 'Venom' Page,story champion,Boxing+Muay Thai,40,-/-,3x8,Calculating,own deck,3 energy,4860,"none shown: you see your 3 cards, his last cards after they resolve"
+no130,Grimm,story fight,Jiu-Jitsu+Wrestling,40,-/-,3x8,Hard Thoughtful,own deck,2 energy,4590,"none shown: you see your 3 cards, his last cards after they resolve"
+no131,The Shaman,story fight,Wrestling+Boxing,40,-/-,3x8,Hard Thoughtful,own deck,2 energy,4590,"none shown: you see your 3 cards, his last cards after they resolve"
+no132,Captain Awesome,story fight,Kickboxing+Muay Thai,40,-/-,3x8,Hard Thoughtful,own deck,2 energy,4590,"none shown: you see your 3 cards, his last cards after they resolve"
+no134,Hawk,story fight,Boxing+Wrestling,40,-/-,3x8,Calculating,own deck,2 energy,4860,"none shown: you see your 3 cards, his last cards after they resolve"
+no135,Blitz,story fight,Kickboxing+Jiu-Jitsu,40,-/-,3x8,Calculating,own deck,2 energy,4860,"none shown: you see your 3 cards, his last cards after they resolve"
+no136,Tank,story fight,Boxing+Kickboxing,40,-/-,3x8,Calculating,own deck,2 energy,4860,"none shown: you see your 3 cards, his last cards after they resolve"
+no137,Will Brooks,story champion,Boxing+Muay Thai,40,-/-,3x8,Calculating,own deck,3 energy,5130,"none shown: you see your 3 cards, his last cards after they resolve"
+no139,Havoc,story fight,Jiu-Jitsu+Boxing,40,-/-,3x8,Calculating,own deck,2 energy,4860,"none shown: you see your 3 cards, his last cards after they resolve"
+no140,The Predator,story fight,Wrestling+Muay Thai,40,-/-,3x8,Calculating,own deck,2 energy,4860,"none shown: you see your 3 cards, his last cards after they resolve"
+no141,Mr. Hyde,story fight,Muay Thai+Wrestling,40,-/-,3x8,Calculating,own deck,2 energy,4860,"none shown: you see your 3 cards, his last cards after they resolve"
+no143,Diesel,story fight,Kickboxing+Muay Thai,40,-/-,3x8,Calculating,own deck,2 energy,5130,"none shown: you see your 3 cards, his last cards after they resolve"
+no144,The Spartan,story fight,Kickboxing+Muay Thai,40,-/-,3x8,Calculating,own deck,2 energy,5130,"none shown: you see your 3 cards, his last cards after they resolve"
+no145,The Hammer,story fight,Jiu-Jitsu+Wrestling,40,-/-,3x8,Calculating,own deck,2 energy,5130,"none shown: you see your 3 cards, his last cards after they resolve"
+no146,King 'Mo',story champion,Boxing+Muay Thai,40,-/-,3x8,Calculating,own deck,3 energy,5415,"none shown: you see your 3 cards, his last cards after they resolve"
+sp1,Roger Krahl,training sparring,Muay Thai+Boxing,15,5/10,1x5,Fixed ais1,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp2,Roger Krahl,training sparring,Muay Thai+Boxing,15,5/10,1x6,Fixed ais1,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp3,Roger Krahl,training gatekeeper,Muay Thai+Boxing,20,7/10,1x-,Easy Thoughtful ais1,discipline rules,3 energy,20,none shown
+sp4,Katel Kubis,training sparring,Muay Thai+Boxing,15,7/10,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp5,Katel Kubis,training sparring,Muay Thai+Boxing,15,10/10,1x6,Fixed ais4,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp6,Katel Kubis,training gatekeeper,Muay Thai+Boxing,22,7/10,1x-,Easy Thoughtful ais14,discipline rules,3 energy,20,none shown
+sp7,Din Thomas,training sparring,Muay Thai+Boxing,15,7/10,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp8,Din Thomas,training sparring,Muay Thai+Boxing,15,7/10,1x8,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp9,Din Thomas,training gatekeeper,Muay Thai+Boxing,24,7/11,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp10,Ryan Quinn,training sparring,Muay Thai+Boxing,18,15/15,1x8,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp11,Ryan Quinn,training sparring,Muay Thai+Boxing,18,12/12,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp12,Ryan Quinn,training sparring,Muay Thai+Boxing,15,7/10,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp13,Ryan Quinn,training gatekeeper,Muay Thai+Boxing,28,7/11,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp14,Roger Krahl,training sparring,Muay Thai+Boxing,20,5/10,1x8,Fixed ais4,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp15,Roger Krahl,training sparring,Muay Thai+Boxing,20,5/10,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp16,Roger Krahl,training sparring,Muay Thai+Boxing,25,13/13,1x8,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp17,Roger Krahl,training gatekeeper,Muay Thai+Boxing,32,7/11,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp18,Katel Kubis,training sparring,Muay Thai+Boxing,25,7/10,1x7,Fixed ais4,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp19,Katel Kubis,training sparring,Muay Thai+Boxing,20,7/10,1x8,Medium Thoughtful ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp20,Katel Kubis,training gatekeeper,Muay Thai+Boxing,32,7/11,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp21,Steve Bruno,training sparring,Muay Thai+Boxing,24,7/10,1x9,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp130,Steve Bruno,training sparring,Muay Thai+Boxing,20,13/13,1x8,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp22,Steve Bruno,training sparring,Muay Thai+Boxing,20,12/12,1x9,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp23,Steve Bruno,training gatekeeper,Muay Thai+Boxing,40,7/12,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp147,Din Thomas,training sparring,Muay Thai+Boxing,25,15/15,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp148,Steve Montgomery,training sparring,Kickboxing+Boxing,20,10/10,1x8,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp149,Steve Bruno,training sparring,Kickboxing+Boxing,30,15/15,1x8,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp150,Ryan Quinn,training sparring,Muay Thai+Boxing,20,10/10,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp151,Katel Kubis,training sparring,Muay Thai+Boxing,30,12/12,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp152,Roger Krahl,training gatekeeper,Muay Thai+Boxing,40,7/12,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp24,Daniel Straus,training sparring,Boxing+Muay Thai,10,5/10,1x5,Fixed ais1,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp25,Daniel Straus,training sparring,Boxing+Muay Thai,15,10/10,1x6,Fixed ais1,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp26,Daniel Straus,training gatekeeper,Boxing+Muay Thai,20,7/10,1x-,Easy Thoughtful ais1,discipline rules,3 energy,20,none shown
+sp27,Mikey Rod,training sparring,Boxing+Muay Thai,12,10/10,1x6,Fixed ais1,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp28,Mikey Rod,training sparring,Boxing+Muay Thai,12,10/10,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp29,Mikey Rod,training gatekeeper,Boxing+Muay Thai,24,7/10,1x-,Easy Thoughtful ais1,discipline rules,3 energy,20,none shown
+sp30,Dyah Davis,training sparring,Boxing+Muay Thai,15,10/10,1x5,Fixed ais4,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp31,Dyah Davis,training sparring,Boxing+Muay Thai,15,10/10,1x7,Fixed ais1,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp32,Dyah Davis,training sparring,Boxing+Muay Thai,18,15/15,1x6,Fixed ais1,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp33,Dyah Davis,training gatekeeper,Boxing+Muay Thai,24,7/11,1x-,Medium Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp34,Kenny Garner,training sparring,Boxing+Muay Thai,20,15/15,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp35,Kenny Garner,training sparring,Boxing+Muay Thai,18,15/15,1x6,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp36,Kenny Garner,training sparring,Boxing+Muay Thai,20,15/15,1x6,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp37,Kenny Garner,training gatekeeper,Boxing+Muay Thai,28,7/11,1x-,Medium Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp38,Chuck Eisenbeis,training sparring,Boxing+Muay Thai,20,15/15,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp39,Chuck Eisenbeis,training sparring,Boxing+Muay Thai,25,12/12,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp40,Chuck Eisenbeis,training sparring,Boxing+Muay Thai,20,12/12,1x8,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp41,Chuck Eisenbeis,training gatekeeper,Boxing+Muay Thai,32,7/11,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp42,Dyah Davis,training sparring,Boxing+Muay Thai,20,10/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp43,Dyah Davis,training sparring,Boxing+Muay Thai,20,15/15,1x8,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp44,Dyah Davis,training sparring,Boxing+Muay Thai,20,12/12,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp45,Dyah Davis,training gatekeeper,Boxing+Muay Thai,32,7/11,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp46,Mikey Rod,training sparring,Boxing+Muay Thai,20,15/15,1x8,Fixed ais4,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp47,Mikey Rod,training sparring,Boxing+Muay Thai,20,12/12,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp48,Mikey Rod,training sparring,Boxing+Muay Thai,20,12/12,1x8,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp131,Mikey Rod,training sparring,Boxing+Muay Thai,15,12/12,1x5,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp49,Mikey Rod,training gatekeeper,Boxing+Muay Thai,40,7/12,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp153,Katel Kubis,training sparring,Muay Thai+Boxing,20,15/15,1x7,Fixed ais4,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp154,Mikey Rod,training sparring,Boxing+Muay Thai,24,15/15,1x7,Fixed ais4,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp155,Kenny Garner,training sparring,Boxing+Muay Thai,20,15/15,1x8,Fixed ais4,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp156,Dyah Davis,training sparring,Boxing+Muay Thai,20,15/15,1x7,Fixed ais4,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp157,Mikey Rod,training sparring,Boxing+Muay Thai,20,15/15,1x7,Fixed ais4,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp158,Chuck Eisenbeis,training gatekeeper,Boxing+Muay Thai,40,7/12,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp50,Steve Montgomery,training sparring,Kickboxing+Boxing,10,5/10,1x5,Fixed ais1,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp51,Steve Montgomery,training sparring,Kickboxing+Boxing,12,7/10,1x5,Fixed ais1,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp52,Steve Montgomery,training gatekeeper,Kickboxing+Boxing,20,7/10,1x-,Easy Thoughtful ais1,discipline rules,3 energy,20,none shown
+sp53,Steve Bruno,training sparring,Kickboxing+Boxing,15,7/10,1x5,Easy Thoughtful ais1,discipline rules,2 energy,10,none shown
+sp54,Steve Bruno,training sparring,Kickboxing+Boxing,10,10/10,1x6,Medium Thoughtful ais4,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp55,Steve Bruno,training gatekeeper,Kickboxing+Boxing,24,7/10,1x-,Easy Thoughtful ais1,discipline rules,3 energy,20,none shown
+sp56,Katel Kubis,training sparring,Kickboxing+Boxing,15,5/10,1x5,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp57,Katel Kubis,training sparring,Kickboxing+Boxing,15,10/10,1x8,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp58,Katel Kubis,training gatekeeper,Kickboxing+Boxing,24,7/11,1x-,Medium Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp59,Daniel Straus,training sparring,Kickboxing+Boxing,20,12/12,1x8,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp60,Daniel Straus,training sparring,Kickboxing+Boxing,20,7/10,1x7,Hard Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp61,Daniel Straus,training sparring,Kickboxing+Boxing,18,10/10,1x6,Fixed ais4,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp62,Daniel Straus,training gatekeeper,Kickboxing+Boxing,28,7/11,1x-,Medium Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp63,Steve Bruno,training sparring,Kickboxing+Boxing,20,7/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp64,Steve Bruno,training sparring,Kickboxing+Boxing,20,7/12,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp65,Steve Bruno,training sparring,Kickboxing+Boxing,18,14/14,1x8,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp66,Steve Bruno,training gatekeeper,Kickboxing+Boxing,32,7/11,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp67,Roger Krahl,training sparring,Kickboxing+Boxing,20,12/12,1x8,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp68,Roger Krahl,training sparring,Kickboxing+Boxing,22,12/12,1x8,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp69,Roger Krahl,training gatekeeper,Kickboxing+Boxing,36,7/11,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp70,Katel Kubis,training sparring,Kickboxing+Boxing,20,7/10,1x9,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp71,Katel Kubis,training sparring,Kickboxing+Boxing,18,7/15,1x9,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp132,Katel Kubis,training sparring,Kickboxing+Boxing,20,15/15,1x8,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp72,Katel Kubis,training gatekeeper,Kickboxing+Boxing,40,7/12,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp159,Ryan Quinn,training sparring,Muay Thai+Boxing,20,10/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp160,Roger Krahl,training sparring,Muay Thai+Boxing,20,15/15,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp161,Daniel Straus,training sparring,Kickboxing+Boxing,20,12/15,1x8,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp162,Katel Kubis,training sparring,Muay Thai+Boxing,20,12/12,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp163,Steve Montgomery,training sparring,Kickboxing+Boxing,25,12/12,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp164,Steve Bruno,training gatekeeper,Kickboxing+Boxing,40,7/12,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp73,Muhammed Lawal,training sparring,Wrestling+Boxing,10,5/10,1x5,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp135,Muhammed Lawal,training sparring,Wrestling+Boxing,15,5/10,1x5,Medium Thoughtful ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp74,Muhammed Lawal,training sparring,Wrestling+Boxing,12,5/10,1x6,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp75,Muhammed Lawal,training gatekeeper,Wrestling+Boxing,20,7/10,1x-,Easy Thoughtful ais1,discipline rules,3 energy,20,none shown
+sp76,Steve Mocco,training sparring,Wrestling+Boxing,15,5/10,1x5,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp77,Steve Mocco,training sparring,Wrestling+Boxing,20,5/10,1x7,Easy Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp136,Steve Mocco,training sparring,Wrestling+Boxing,15,5/10,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp78,Steve Mocco,training gatekeeper,Wrestling+Boxing,24,7/10,1x-,Medium Thoughtful ais1,discipline rules,3 energy,20,none shown
+sp79,Kami Barzini,training sparring,Wrestling+Boxing,20,5/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp80,Kami Barzini,training sparring,Wrestling+Boxing,15,5/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp137,Kami Barzini,training sparring,Wrestling+Boxing,20,5/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp138,Kami Barzini,training sparring,Wrestling+Boxing,15,7/10,1x8,Medium Thoughtful ais24,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp81,Kami Barzini,training gatekeeper,Wrestling+Boxing,24,7/11,1x-,Medium Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp139,Will Brooks,training sparring,Wrestling+Boxing,15,5/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp82,Will Brooks,training sparring,Wrestling+Boxing,20,12/12,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp83,Will Brooks,training sparring,Wrestling+Boxing,15,12/12,1x8,Fixed ais4,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp84,Will Brooks,training sparring,Wrestling+Boxing,15,12/12,1x7,Fixed ais4,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp140,Will Brooks,training sparring,Wrestling+Boxing,18,7/10,1x7,Medium Thoughtful ais4,discipline rules,2 energy,10,none shown
+sp85,Will Brooks,training gatekeeper,Wrestling+Boxing,28,7/11,1x-,Medium Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp86,Nathan Coy,training sparring,Wrestling+Boxing,20,5/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp87,Nathan Coy,training sparring,Wrestling+Boxing,20,7/10,1x9,Medium Thoughtful ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp141,Nathan Coy,training sparring,Wrestling+Boxing,15,5/10,1x6,Medium Thoughtful ais26,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp88,Nathan Coy,training sparring,Wrestling+Boxing,20,12/12,1x8,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp89,Nathan Coy,training gatekeeper,Wrestling+Boxing,32,7/11,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp90,Mike Brown,training sparring,Wrestling+Boxing,24,7/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp91,Mike Brown,training sparring,Wrestling+Boxing,20,5/12,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp142,Mike Brown,training sparring,Wrestling+Boxing,15,10/10,1x8,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp143,Mike Brown,training sparring,Wrestling+Boxing,28,7/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp144,Mike Brown,training sparring,Wrestling+Boxing,20,10/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp92,Mike Brown,training gatekeeper,Wrestling+Boxing,32,7/11,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp93,Kami Barzini,training sparring,Wrestling+Boxing,20,5/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp145,Kami Barzini,training sparring,Wrestling+Boxing,15,15/15,1x6,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp94,Kami Barzini,training sparring,Wrestling+Boxing,20,7/10,1x6,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp146,Kami Barzini,training sparring,Wrestling+Boxing,20,7/10,1x9,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp133,Kami Barzini,training sparring,Wrestling+Boxing,25,7/10,1x9,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp95,Kami Barzini,training gatekeeper,Wrestling+Boxing,40,7/12,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp165,Daniel Straus,training sparring,Kickboxing+Boxing,20,15/15,1x7,Fixed,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp166,Steve Mocco,training sparring,Wrestling+Boxing,15,10/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp167,Will Brooks,training sparring,Wrestling+Boxing,20,7/12,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp168,Nathan Coy,training sparring,Wrestling+Boxing,20,12/12,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp169,Kami Barzini,training sparring,Wrestling+Boxing,20,10/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp170,Mike Brown,training gatekeeper,Wrestling+Boxing,40,7/12,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp96,Ailton Barbosa,training sparring,Jiu-Jitsu+Boxing,10,5/10,1x5,Fixed ais1,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp97,Ailton Barbosa,training sparring,Jiu-Jitsu+Boxing,15,7/10,1x5,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp98,Ailton Barbosa,training sparring,Jiu-Jitsu+Boxing,15,7/10,1x5,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp99,Ailton Barbosa,training gatekeeper,Jiu-Jitsu+Boxing,20,7/10,1x-,Easy Thoughtful ais1,discipline rules,3 energy,20,none shown
+sp100,Junior Fernandes,training sparring,Jiu-Jitsu+Boxing,15,7/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp101,Junior Fernandes,training sparring,Jiu-Jitsu+Boxing,18,7/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp102,Junior Fernandes,training sparring,Jiu-Jitsu+Boxing,18,7/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp103,Junior Fernandes,training sparring,Jiu-Jitsu+Boxing,18,7/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp104,Junior Fernandes,training gatekeeper,Jiu-Jitsu+Boxing,24,7/10,1x-,Easy Thoughtful ais1,discipline rules,3 energy,20,none shown
+sp105,Micah Miller,training sparring,Jiu-Jitsu+Boxing,15,10/12,1x6,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp106,Micah Miller,training sparring,Jiu-Jitsu+Boxing,20,10/10,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp107,Micah Miller,training sparring,Jiu-Jitsu+Boxing,20,7/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp108,Micah Miller,training sparring,Jiu-Jitsu+Boxing,15,7/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp109,Micah Miller,training gatekeeper,Jiu-Jitsu+Boxing,24,7/11,1x-,Medium Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp110,Conan Silveira,training sparring,Jiu-Jitsu+Boxing,20,10/15,1x8,Fixed ais4,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp111,Conan Silveira,training sparring,Jiu-Jitsu+Boxing,20,10/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp112,Conan Silveira,training sparring,Jiu-Jitsu+Boxing,18,7/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp113,Conan Silveira,training sparring,Jiu-Jitsu+Boxing,18,12/12,1x8,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp114,Conan Silveira,training gatekeeper,Jiu-Jitsu+Boxing,28,7/11,1x-,Medium Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp115,Junior Fernandes,training sparring,Jiu-Jitsu+Boxing,20,12/12,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp116,Junior Fernandes,training sparring,Jiu-Jitsu+Boxing,18,12/12,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp117,Junior Fernandes,training sparring,Jiu-Jitsu+Boxing,25,10/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp118,Junior Fernandes,training sparring,Jiu-Jitsu+Boxing,20,15/15,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp119,Junior Fernandes,training gatekeeper,Jiu-Jitsu+Boxing,32,7/11,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp120,Bruno Bastos,training sparring,Jiu-Jitsu+Boxing,18,15/15,1x8,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp121,Bruno Bastos,training sparring,Jiu-Jitsu+Boxing,20,15/15,1x9,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp122,Bruno Bastos,training sparring,Jiu-Jitsu+Boxing,20,15/15,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp123,Bruno Bastos,training sparring,Jiu-Jitsu+Boxing,20,15/15,1x8,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp124,Bruno Bastos,training gatekeeper,Jiu-Jitsu+Boxing,32,7/11,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp125,Ricardo Liborio,training sparring,Jiu-Jitsu+Boxing,20,7/12,1x8,Medium Thoughtful ais4,discipline rules,2 energy,10,none shown
+sp126,Ricardo Liborio,training sparring,Jiu-Jitsu+Boxing,20,10/10,1x9,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp127,Ricardo Liborio,training sparring,Jiu-Jitsu+Boxing,15,7/10,1x9,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp128,Ricardo Liborio,training sparring,Jiu-Jitsu+Boxing,15,10/10,1x9,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp134,Ricardo Liborio,training sparring,Jiu-Jitsu+Boxing,25,10/10,1x9,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp129,Ricardo Liborio,training gatekeeper,Jiu-Jitsu+Boxing,40,7/12,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown
+sp171,Will Brooks,training sparring,Wrestling+Boxing,20,15/15,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp172,Micah Miller,training sparring,Jiu-Jitsu+Boxing,20,10/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp173,Junior Fernandes,training sparring,Jiu-Jitsu+Boxing,20,10/10,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp174,Ailton Barbosa,training sparring,Jiu-Jitsu+Boxing,25,15/15,1x7,Fixed ais3,ordered (scripted),2 energy,10,scripted order (learnable by replay)
+sp175,Bruno Bastos,training sparring,Jiu-Jitsu+Boxing,20,15/15,1x7,Medium Thoughtful ais3,discipline rules,2 energy,10,none shown
+sp176,Ricardo Liborio,training gatekeeper,Jiu-Jitsu+Boxing,40,7/12,1x-,Hard Thoughtful ais3,discipline rules,3 energy,20,none shown

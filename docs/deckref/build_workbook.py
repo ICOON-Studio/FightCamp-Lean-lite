@@ -2,7 +2,7 @@
 
 Owner S606: "break down breachway and slay the spaire 2 and kungfu cqard ... and mmc ... make an excel or something listing the
 breakdown of their mechanic/synergies for each game". Reads docs/deckref/<slug>/{cards,mechanics,synergies,progression,enemies}.csv
-and REPORT.md (the "10 ideas" and "side by side with MMA Duel" tables), plus docs/deckref/LESSONS.md (Claude's synthesis), and
+and REPORT.md (the "10 ideas" and "side by side with Puncher's Chance" tables), plus docs/deckref/LESSONS.md (Claude's synthesis), and
 writes docs/deckref/DECKREF1_breakdown.xlsx. Run: python docs/deckref/build_workbook.py
 """
 import csv
@@ -15,7 +15,7 @@ from openpyxl.utils import get_column_letter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAMES = [('sts2', 'Slay the Spire 2', 'StS2'), ('breachway', 'Breachway', 'Breachway'),
-         ('mmc', 'Mixed Martial Cards', 'MMC'), ('kungfucard', 'Kungfu Card', 'Kungfu')]
+         ('mmc', 'Mixed Martial Cards', 'MMC'), ('kungfucard', 'Kungfu Card', 'Kungfu'), ('mmaarena', 'MMA Arena', 'Arena')]
 PARTS = [('cards', 'Cards'), ('mechanics', 'Mechanics'), ('synergies', 'Synergies'), ('progression', 'Progression'),
          ('enemies', 'Enemies')]
 HEAD = PatternFill('solid', fgColor='1F2A3C')
@@ -73,7 +73,7 @@ def main():
     ov = wb.active
     ov.title = 'Overview'
     have = [(s, n, short) for s, n, short in GAMES if os.path.isdir(os.path.join(HERE, s))]
-    ov.append(['DECKREF1 - four deckbuilders broken down for MMA Duel (S606). Read-only from the installed files; '
+    ov.append(["DECKREF1 - five card fighting games / deckbuilders broken down for Puncher's Chance (S606). Read-only from the installed files; "
                'card names and numbers are facts, every effect is in our own words.'])
     ov.append([])
     ov.append(['Game'] + [p[1] for p in PARTS] + ['Report'])
@@ -84,8 +84,8 @@ def main():
             cnt.append(len(read_csv(f)) - 1 if os.path.exists(f) else '-')
         ov.append([n] + cnt + ['docs/deckref/%s/REPORT.md' % s])
     ov.append([])
-    ov.append(['Tabs: one per game and part (e.g. "StS2 Cards"); "Ideas" = every game\'s 10 ideas for MMA Duel; "Compare" = each '
-               'game side by side with MMA Duel; "Lessons" = how to make a card deckbuilder, from all four.'])
+    ov.append(["Tabs: one per game and part (e.g. 'StS2 Cards'); 'Ideas' = every game's 10 ideas for Puncher's Chance; 'Compare' = each "
+               "game side by side with Puncher's Chance; 'Lessons' = how to make a card deckbuilder, from all five."])
     ov.column_dimensions['A'].width = 24
     for c in ov[3]:
         c.fill, c.font = HEAD, HFONT

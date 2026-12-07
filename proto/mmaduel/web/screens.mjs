@@ -11,7 +11,7 @@ function fcard(C, fid, side, sel) {
     + STATS.map(([k, l]) => '<div><span>' + l + '</span><i>' + Array.from({ length: 5 }, (_, i) => '<b class="' + (i < F.stats[k] ? 'on' : '') + '"></b>').join('') + '</i></div>').join('') + '</div></div>';
 }
 export function pickHTML(C, P) {
-  return '<div class="ptop"><div class="title">MMA DUEL</div><div class="sub">The tuned rules (v' + C.rulesVersion + ') against the computer. Pick your fighter, then his.</div></div>'
+  return '<div class="ptop"><div class="title">PUNCHER&#39;S CHANCE</div><div class="sub">The tuned rules (v' + C.rulesVersion + ') against the computer. Pick your fighter, then his.</div></div>'
     + '<div class="prow"><div class="plab you">YOU</div>' + FIGHTERS.map((f) => fcard(C, f, 'you', P.you === f)).join('') + '</div>'
     + '<div class="prow"><div class="plab him">HIM</div>' + FIGHTERS.map((f) => fcard(C, f, 'him', P.him === f)).join('') + '</div>'
     + '<div class="pgo"><span class="seed" data-tip="res:SEED">BOUT No. <input id="seedIn" value="' + P.seed + '" spellcheck="false"></span><span class="btn ghost" data-act="reseed">NEW No.</span><span class="btn go" data-act="fight">FIGHT</span></div>'

@@ -1,4 +1,4 @@
-# Kungfu Card - breakdown for MMA Duel (DECKREF1, worker C)
+# Kungfu Card - breakdown for Puncher's Chance (DECKREF1, worker C)
 
 Read from the installed files: the game's .NET code (`Assembly-CSharp.dll`, the card table decoded from its IL by our own reader, no
 tool downloaded), the English and Chinese text tables (`StreamingAssets/Localization`) and the run table (`StreamingAssets/PVE/PveConfig.json`).
@@ -33,7 +33,7 @@ principles that fuse with a second school (Baji fully authored, the rest still p
 clash slot and family, a style reforge (6 coins). Thinning is in the shared deck (mill, discard) rather than in your own cards.
 
 ## 10 ideas to learn
-| # | Idea | In MMA Duel this would be... | Risk |
+| # | Idea | In Puncher's Chance this would be... | Risk |
 |---|---|---|---|
 | 1 | Pattern from BOTH players' cards (disrupt) | a "read" bonus when your answer matches the family of his last two attacks on the strip (he builds the pattern, you cash it) | must stay readable; show the pattern forming |
 | 2 | Big cards only through earned events (technique on a disrupt) | finishers (spinning kick, rear naked choke) enter the hand only after a Read was answered right or a KD | dead early game; give 1 finisher at start |
@@ -46,8 +46,8 @@ clash slot and family, a style reforge (6 coins). Thinning is in the shared deck
 | 9 | Bluff with a challenge (Shifting Hands) | lay a strip card face down and claim it; the foe may spend a Read to call it; caught = it fizzles | slows the turn; one bluff a round |
 | 10 | Relics keyed to a clash slot (first / middle / last) | gear that boosts slot 1 or slot 4 of the strip ("fast starter gloves", "finisher wraps") | strip order already matters; adds one more axis |
 
-## Side by side with MMA Duel (content_v13.json, rules_v13.json, MMACORE4_RESULT.md)
-| | Kungfu Card | MMA Duel v1.3 | What we lack / they lack |
+## Side by side with Puncher's Chance (content_v13.json, rules_v13.json, MMACORE4_RESULT.md)
+| | Kungfu Card | Puncher's Chance v1.3 | What we lack / they lack |
 |---|---|---|---|
 | Cards per fighter | 2 principles + 5 techniques of 16 school cards; shared 52-card deck | 22-24 cards each from 69 | they have no personal deck building in a duel; we have no shared pool |
 | Keywords | suit, value, technique, stance, extra hit, skip disrupt, counts as technique, Suit Assign, Yin/Yang, forms | families, CAGE_PRESSURE, LIMPING, timing, tell | we lack "counts as" conversions and a pattern keyword |

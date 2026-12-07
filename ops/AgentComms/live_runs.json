@@ -223,6 +223,16 @@
    "title": "Break down Mixed Martial Cards + Kungfu Card",
    "brief": "ops/research/TASK_DECKREF1.md",
    "note": "MMC 187 cards / 36 mechanics / 14 synergies; Kungfu Card 1,366 card ids / 28 / 11; workbook docs/deckref/DECKREF1_breakdown.xlsx (24 tabs) + LESSONS.md"
+  },
+  "DECKREF1_MMAARENA": {
+   "id": "DECKREF1_MMAARENA",
+   "status": "landed",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c13 of S606)",
+   "started": "2026-12-07T13:04",
+   "title": "Break down MMA Arena (owner installed it)",
+   "brief": "ops/research/TASK_DECKREF1.md",
+   "note": "754 cards WITH values (SkillData in sharedassets0 - CARDREF1 had missed it), 33 mechanics, 14 synergies, 31 progression, 291 fights; no play needed; workbook rebuilt (29 tabs)"
   }
  },
  "codex_budget": {

@@ -1,0 +1,32 @@
+layer,item,what,numbers
+bout,Structure,"A pro fight is rounds of alternating attack/defend turns; ends on KO, submission, health 0 or points.",3 rounds x 7-8 turns typical (118 of 306 fight setups use 3 rounds); tutorials 1 round x 4-9 turns
+bout,Base stats,Each fighter starts with health and a stamina cap.,health 20 (grows to 40 with level); stamina cap 10 (to 15); +4 stamina a turn; ramp +1/+2/+3 on the first 3 turns
+bout,Hand,3 cards a turn for your role; stun removes cards; basic moves fill gaps.,3 cards; 20 s
+bout,Injury,9 damage on one target injures it; attacks on it cost -2 stamina.,threshold 9; -2 stamina (min 1)
+bout,Finishers,Knockout and Submission cards start an escape mini-game; a failed escape ends the fight.,"19 KO cards, 14 submission cards (player decks)"
+deck,Size and copies,Fight deck from owned move cards; copies of one card gated by its rank.,"max 40; copies = rank+1, max 3"
+deck,Card rank,Cards gain rank by being used in fights.,exp 50 / 250 / 1000 for rank 1/2/3
+deck,Deck titles,80% of the deck from named disciplines gives one of 17 titles.,"17 titles (5 single, 10 pairs, Striker trio, MMA Fighter all five)"
+deck,Card pool,Player move cards by discipline.,"Basic 53, Boxing 44, Kickboxing 46, Muay Thai 47, Wrestling 53, Jiu-Jitsu 44 = 287; Karate, Judo, MMA in the enum but empty"
+fighter,Fighter level,Account-like fighter level from fight and training experience; 50 levels.,"exp to reach: L2 200, L5 2000, L10 9000, L20 38000, L30 87000, L40 156000, L50 245000"
+fighter,Level rewards,Each level pays 5000 coins plus a stat or coin bonus.,max health +4 every 5 levels (20 to 40 at L25); max stamina +1 every 5 levels from L7 (to 15 at L27); max energy +1 every 5 levels from L10 (to 15)
+fighter,Fighter slots,Extra fighters cost premium gems.,"slots 1-8: 0, 700, 2000, 5000, 12000, 20000, 32000, 50000 gems"
+fighter,Starting disciplines,A new fighter picks disciplines; their starter cards are given.,50 starter cards across 5 disciplines; a new discipline unlocks at orange belt (belt 3) in one you have
+training,Belts,Each of 5 disciplines has belt ranks white to black; a rank needs stars from training nodes.,"stars per belt: Boxing 5,7,10,10,12,13,13,18; Kickboxing/Muay Thai 5,7,8,10,10,10,10,18; Wrestling 6,9,12,14,14,16,16,18; Jiu-Jitsu 8,11,12,12,15,15,18,18"
+training,Training nodes,"A path of sparring fights, mini-games and reward nodes per discipline.","176 sparring (136 cost 2 energy, 40 gatekeeper cost 3), 72 mini-games (1 energy), 264 reward nodes"
+training,Training rewards,What the training paths pay out.,"184 move cards, 40 discipline ranks, 35 equipment, 5 bundles"
+training,Sparring objectives,"Each sparring fight has 3 star objectives (deal X damage, win in N turns, use effect Y...).","528 objectives, 8 kinds"
+training,Mini-games,"Tap-to-fill, dot-to-dot, swing bar, golf bar, match colours; scored for stars.",72 nodes; 219 objectives
+training,Gatekeepers,A gatekeeper fight per belt to pass it; its AI level rises with the belt.,"AI level per belt 6-16 (Boxing/KB), 11-27, 16-32, 21-37 (later disciplines)"
+story,Map,A city map of fight nodes on a main path with side branches; 9 map sections.,"115 fight nodes (16 champion fights), 18 coin reward nodes (3000-15000), 14 gates"
+story,Fight cost and reward,Each story fight costs energy and pays experience; 3 star objectives each.,cost 1-3 energy (96 of 115 cost 2); exp 300 rising to 5415
+story,Gates,Gates need coins plus belts or total stars to pass.,7500 coins + 2 red belts ... 217500 coins + 275 stars; 14 gates
+economy,Currencies,"Coins (soft), gems (hard), energy; real-money packs.",packs $1.99-$99.99; e.g. $9.99 = 3000 gems + 30000 coins; gems to coins 1000 = 30000
+economy,Energy,Fights and training cost energy that refills over time.,max energy 10 rising to 15 with level
+economy,Shop,Cosmetics and nicknames; equipment changes the look only (no stats found).,"630 equipment, 40 bundles, 541 nicknames, 22 currency packs"
+meta,Quests,"Chains of tasks (career, training, misc, basic, VIP) paying rewards.",120 quests; 151 requirements
+meta,Achievements,Store achievements.,26
+meta,Teams and locations,Pick a team (real gym brands); locations host fights.,"7 teams, 41 locations, 14 arenas"
+meta,PvP and rankings,"Online ranked fights, leagues, tournaments, friend challenges, daily mini-game leaderboard (server).",server-side; leaderboard and league tables not on disk
+difficulty,AI ladder,Computer foes from Easiest to Calculating plus scripted Fixed hands.,"13 AI types; 26 weight profiles (damage 0.3-5, defence 0.32-1.5)"
+difficulty,Foe scaling,"Later fights raise the foe health and stamina, not just AI.",foe health 10-40 (most 20-36); foe stamina cap 10-15

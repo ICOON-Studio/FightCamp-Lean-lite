@@ -19,6 +19,8 @@ class NoCache(http.server.SimpleHTTPRequestHandler):
             return os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'octagon', path[len('/octagon/'):].split('?')[0].split('#')[0])
         if path.startswith('/mmaduel/'):   # S606 MMAWEB1: /mmaduel/web/mmaduel.html is proto/mmaduel (the page + its engine)
             return os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'mmaduel', path[len('/mmaduel/'):].split('?')[0].split('#')[0])
+        if path.startswith('/deckref/'):   # S606 DECKREF1: /deckref/DECKREF1_breakdown.html is docs/deckref (the games breakdown)
+            return os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'docs', 'deckref', path[len('/deckref/'):].split('?')[0].split('#')[0])
         return super().translate_path(path)
 
 
