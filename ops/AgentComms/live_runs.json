@@ -283,6 +283,39 @@
    "seat": "dola",
    "agent": "Dola (Cici app)",
    "note": "landed after the restart with port 9333 (his OK): ops/research/DESIGNREV1_DOLA.md (14 KB, all 8 sections)"
+  },
+  "GUARDPOOL1": {
+   "id": "GUARDPOOL1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c15 of S606, wt/guardpool1 branch guardpool1)",
+   "started": "2026-12-07T15:35",
+   "eta": "2-4 h",
+   "title": "Guard as a pool that soaks several hits (the 5 designers agree) - variants A-D measured v v14",
+   "brief": "ops/research/TASK_GUARDPOOL1.md",
+   "note": "owner Q-S294-435: 'Yes, build them'"
+  },
+  "SIGNATURE1": {
+   "id": "SIGNATURE1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c16 of S606, wt/signature1 branch signature1)",
+   "started": "2026-12-07T15:35",
+   "eta": "2-4 h",
+   "title": "One signature meter per style (combo chain, chop, control, sub threat) - alone, then together, v v14",
+   "brief": "ops/research/TASK_SIGNATURE1.md",
+   "note": "owner Q-S294-435: 'Yes, build them'"
+  },
+  "DECKPICK1": {
+   "id": "DECKPICK1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c17 of S606, wt/deckpick1 branch deckpick1)",
+   "started": "2026-12-07T15:35",
+   "eta": "2-4 h",
+   "title": "Pick 1 of 3 after a bout + paid removal; a gauntlet run on the page; measured with pickers",
+   "brief": "ops/research/TASK_DECKPICK1.md",
+   "note": "owner Q-S294-435: 'Yes, build them'"
   }
  },
  "codex_budget": {
