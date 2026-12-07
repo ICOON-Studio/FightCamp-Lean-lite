@@ -23,6 +23,7 @@
   "fight4_layers.js",
   "f4_shadows.js",
   "f4_feet_data.js",
-  "f4_holo.js"
+  "f4_holo.js",
+  "site/public_server.mjs"
  ]
 }

@@ -79,3 +79,6 @@ Bring the game up to the page he has been playing, piece by piece, so the .exe i
 
 ## Prefab check
 Godot built-ins (shaders, GPUParticles2D, Tween, AudioStreamPlayer); our assets only.
+
+## Addendum (S607, before launch)
+First: in the worktree run `git merge origin/main` (981efd116: the title now leads with PUNCHER'S CHANCE and shelves the old card fight; the owner: "we stick to the latest design"). Keep that order. The game must end this task matching the page's LATEST version (version.mjs top entry when you finish: re-read proto/mmaduel/web on origin/main before your last stills).

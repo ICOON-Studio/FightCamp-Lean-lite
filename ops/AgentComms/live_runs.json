@@ -351,14 +351,14 @@
   },
   "MMAPORT3": {
    "id": "MMAPORT3",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c1 of S607, wt/mmaport3 branch mmaport3)",
    "started": "2026-12-07T22:40",
    "eta": "6-10 h",
    "title": "Puncher's Chance in the game: the web page ported 1:1 into the Godot HUD (rules v14/v15 + rulings first), layout editable in the game",
    "brief": "ops/research/TASK_MMAPORT3.md",
-   "note": "owner S607: 'can you make our hud editable so i can drag,move,rezise things etc . Can you port the html to our existing hud ?'"
+   "note": "owner S607: 'can you make our hud editable so i can drag,move,rezise things etc . Can you port the html to our existing hud ?' | merged S607 189cd7941: rules v14/v15 + rulings (640+320 bouts 0 failures), screen 41/41, page v0.607.1 in the game"
   },
   "MMAART1": {
    "id": "MMAART1",
@@ -403,6 +403,17 @@
    "title": "Two answers on his turn: measured against today's rules",
    "brief": "ops/research/TASK_ANSWER2.md",
    "note": "owner S607: 'yes' to the trial"
+  },
+  "MMAPORT4": {
+   "id": "MMAPORT4",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c6 of S607, wt/mmaport4 branch mmaport4)",
+   "started": "2026-12-08T00:45",
+   "eta": "6-10 h",
+   "title": "The game catches up with the page: front end, art, sound, holo look, the show, the options fix, the Gauntlet",
+   "brief": "ops/research/TASK_MMAPORT4.md",
+   "note": "owner S607: 'update everything so everything is synced and we stick to the latest design ... do the same for the exe'"
   }
  },
  "codex_budget": {

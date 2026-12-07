@@ -5662,7 +5662,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-07 23:40 board_sync",
+  "updated": "2026-12-08 00:41 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5944,6 +5944,12 @@
   },
   "working_now": [
    {
+    "title": "The game catches up with the page: front end, art, sound, holo look, the show, the options fix, the Gauntlet",
+    "who": "Opus 5.5 console worker (PC, tab c6 of S607, wt/mmaport4)",
+    "started": "2026-12-08",
+    "run": "MMAPORT4"
+   },
+   {
     "title": "Defence 7: silk habits that fire, a readable COVER at the right size, the learner at 960 bouts",
     "who": "Arena agent (cloud, chat 01a2497e-8fd0-7d33-907c-1b68471744ea)",
     "started": "2026-12-06T05:56",
@@ -6138,12 +6144,6 @@
     "state": "LANDED - Claude collects"
    },
    {
-    "title": "Puncher's Chance in the game: the web page ported 1:1 into the Godot HUD (rules v14/v15 + rulings first), layout editable in the game",
-    "who": "Opus 5.5 console worker (PC, tab c1 of S607, wt/mmaport3 branch mmaport3)",
-    "started": "2026-12-07T22:40",
-    "run": "MMAPORT3"
-   },
-   {
     "title": "The Puncher's Chance page with our real assets: rendered men, card paintings, sounds, the old HUD look with our holo",
     "who": "Opus 5.5 console worker (PC, tab c2 of S607, main, page files only)",
     "started": "2026-12-07T23:55",
@@ -6155,6 +6155,13 @@
     "who": "Opus 5.5 console worker (PC, tab c3 of S607, main, docs only)",
     "started": "2026-12-08T00:30",
     "run": "ANIMLIB1",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "A lot more fight graphics, made by us (no Ludo): tale of the tape, round cards, hits, cards that move, status icons, arena, finishes",
+    "who": "Opus 5.5 console worker (PC, tab c4 of S607, main, page files)",
+    "started": "2026-12-08T00:10",
+    "run": "MMAART2",
     "state": "LANDED - Claude collects"
    },
    {
@@ -7029,6 +7036,12 @@
    }
   },
   "done_recently": [
+   {
+    "id": "MMAPORT3",
+    "who": "console worker",
+    "title": "Puncher's Chance in the game (the page at v0.607.1), EDIT HUD in the game, rules v14/v15 in GDScript",
+    "after": "8 Dec"
+   },
    {
     "id": "MMAART2",
     "who": "console worker",

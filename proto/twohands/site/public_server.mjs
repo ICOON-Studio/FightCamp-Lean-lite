@@ -22,13 +22,15 @@ const KEY = SECRET || crypto.randomBytes(24).toString('hex'), SALT = 'punchers-c
 fs.mkdirSync(DATA, { recursive: true });
 const TESTERS = JSON.parse(fs.readFileSync(path.join(here, 'testers.json'), 'utf8'));
 // S597: the page a tester lands on after sign-in - the card fight (owner: a link his brother plays with full art)
-const HOME = '/' + (process.env.HOME_PAGE || 'fight4.html');
+const HOME = '/' + (process.env.HOME_PAGE || 'mmaduel/web/mmaduel.html');   // S607 owner: "we stick to the latest design" - Puncher's Chance is the game
+// S607: the earlier pages' addresses lead to the current game (old links and bookmarks land on the latest design)
+const RETIRED = new Set(['fight4.html', 'watch4.html', 'order.html', 'online.html', 'head.html', 'kick.html', 'punch.html', 'wait.html', 'scene.html', 'changelog.html', 'grid.html', 'ringclick.html']);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.ogg': 'audio/ogg', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.ttf': 'font/ttf' };   // S607: the Puncher's Chance page's fonts
 const HIDDEN = [/^tools\//i, /^site\//i, /(^|\/)\./, /^(switch|index|body)\.html$/i, /\.import$/i, /^(render\.yaml|package\.json|README\.md)$/i];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), now = () => new Date().toISOString();
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex'), sign = (s) => crypto.createHmac('sha256', KEY).update(s).digest('hex').slice(0, 32);
 const notice = () => { const text = fs.readFileSync(path.join(here, 'notice.txt'), 'utf8').replace(/\r\n/g, '\n').trim(); return { text, version: (text.match(/version\s+(\d+)/i) || [0, '1'])[1], hash: sha(text).slice(0, 16) }; };
-const gameVersion = () => { try { return (fs.readFileSync(path.join(ROOT, 'version.js'), 'utf8').match(/v:\s*'([^']+)'/) || [0, '?'])[1]; } catch (e) { return '?'; } };
+const gameVersion = () => { try { return (fs.readFileSync(path.join(ROOT, 'mmaduel', 'web', 'version.mjs'), 'utf8').match(/\['(0\.[0-9.]+)'/) || [0, '?'])[1]; } catch (e) { return '?'; } };   // S607: the Puncher's Chance page's version
 const rows = (file) => { try { return fs.readFileSync(path.join(DATA, file), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)); } catch (e) { return []; } };
 const add = (file, row) => { console.log('GATE ' + file.replace('.jsonl', '') + ' ' + JSON.stringify(row)); try { fs.appendFileSync(path.join(DATA, file), JSON.stringify(row) + '\n'); } catch (e) { /* the log line above is the record */ } };
 // the cookie: label | email | agreed notice hash | expiry | signature
@@ -77,7 +79,7 @@ http.createServer(async (req, res) => { try {
   if (rel.startsWith('api/f4/')) return okd ? f4Handle(req, res) : send(res, 403, 'application/json', JSON.stringify({ error: 'agree to the notice first: open the game page' }));
   if (rel.startsWith('api/')) return okd ? matchHandle(req, res) : send(res, 403, 'application/json', JSON.stringify({ error: 'agree to the notice first: open the game page' }));
   if (rel === 'owner/log') return (TESTERS.find((t) => t.label === me.label) || {}).owner ? ownerLog(res, url) : page(res, 403, "Puncher's chance", '<h1>Not yours</h1><p>This page is for the owner.</p>');
-  if (rel === '') return send(res, 302, 'text/plain', 'ok', { Location: HOME });
+  if (rel === '' || RETIRED.has(rel)) return send(res, 302, 'text/plain', 'ok', { Location: HOME });
   const file = path.resolve(ROOT, rel), ext = path.extname(file).toLowerCase(), inside = file.startsWith(ROOT + path.sep);
   if (!inside || !TYPES[ext] || HIDDEN.some((h) => h.test(rel.replace(/\\/g, '/'))) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return page(res, 404, "Puncher's chance", `<h1>Not here</h1><p><a href="${HOME}">To the ring</a></p>`);
   if (!okd) { if (ext !== '.html') return send(res, 403, 'text/plain', 'agree to the notice first');

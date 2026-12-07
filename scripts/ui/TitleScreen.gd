@@ -42,16 +42,16 @@ func build(main: Node) -> void:
 	col.add_child(gap)
 	var saved := SaveGame.summary(main.save_path)
 	var items: Array = [line]
-	items.append(_item("PunchersChance", "PUNCHER'S CHANCE", "the card fight, as on the web page", false, func(): main.add_child(load("res://scenes/mmaduel/PunchersChance.tscn").instantiate())))   # MMAPORT3: the page in the game; BACK on its pick screen frees it
-	items.append(_item("NewFight", "NEW FIGHT", "against the house bot", true, func(): main.add_child(load("res://scenes/fight4/Fight4.tscn").instantiate())))   # GODOTFIGHT1B: BACK frees it
+	items.append(_item("PunchersChance", "PUNCHER'S CHANCE", "the fight: read him, answer him, land the one that counts", true, func(): main.add_child(load("res://scenes/mmaduel/PunchersChance.tscn").instantiate())))   # MMAPORT3: the page in the game; BACK on its pick screen frees it
 	items.append(_item("FreePlay", "FREE PLAY", "the practice room: a sparring dummy, every punch and slip on a key", false, func(): load("res://scripts/freeplay/FreePlay.gd").open(main, {"room": "practice"})))   # FREEPLAY1: ESC frees it; PRACTICE1: the practice room
-	items.append(_item("Decks", "DECKS", "every deck: boxing to MMA", false, func(): main.add_child(load("res://scripts/ui/decks/DecksScreen.gd").new())))   # DECKS1
-	items.append(_item("WatchFight", "WATCH A FIGHT", "a bout played online", false, func(): main.add_child(load("res://scripts/ui/fight4/Fight4WatchPick.gd").new())))   # FIGHTNET2
-	items.append(_item("ReplayFight", "REPLAY A FIGHT", "a card fight in the 3D ring", false, func(): main.add_child(load("res://scripts/fight4replay/ReplayPick.gd").new())))   # REPLAY3D1
-	var shelf := UI.label("SHELVED - THE OLD GYM CAREER", 18, UI.FG, "bold")
+	var shelf := UI.label("SHELVED - THE OLD CARD FIGHT AND THE GYM CAREER", 18, UI.FG, "bold")   # S607 owner: "we stick to the latest design" - Puncher's Chance is the fight
 	shelf.name = "Shelved"
 	shelf.modulate.a = 0.7
 	items.append(shelf)
+	items.append(_dim(_item("NewFight", "OLD CARD FIGHT", "the earlier card fight", false, func(): main.add_child(load("res://scenes/fight4/Fight4.tscn").instantiate()))))   # GODOTFIGHT1B: BACK frees it
+	items.append(_dim(_item("Decks", "DECKS", "every deck: boxing to MMA", false, func(): main.add_child(load("res://scripts/ui/decks/DecksScreen.gd").new()))))   # DECKS1
+	items.append(_dim(_item("WatchFight", "WATCH A FIGHT", "a bout played online", false, func(): main.add_child(load("res://scripts/ui/fight4/Fight4WatchPick.gd").new()))))   # FIGHTNET2
+	items.append(_dim(_item("ReplayFight", "REPLAY A FIGHT", "a card fight in the 3D ring", false, func(): main.add_child(load("res://scripts/fight4replay/ReplayPick.gd").new()))))   # REPLAY3D1
 	if saved != "":
 		items.append(_dim(_item("Resume", "RESUME CAREER", saved, false, main.act.bind("load", ""))))
 	items.append(_dim(_item("NewCareer", "NEW CAREER", "your past, then your gym", false, main.act.bind("newcareer", ""))))
