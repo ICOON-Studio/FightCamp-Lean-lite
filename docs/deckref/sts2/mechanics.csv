@@ -1,0 +1,70 @@
+name,kind,what_it_does,numbers,cards_using,best_examples
+Energy,resource,Main play currency: refills to 3 each turn (start of turn); unspent energy is lost unless a card saves it.,3 per turn (base); relics/cards add,40,Adaptive Strike; Automation; Charge Battery
+Stars,resource (Regent),"Second currency that does NOT reset each turn: gained by cards/powers, spent on star-cost cards; many Regent cards cost energy AND stars.",banked across turns; Regent star cards cost 1-9*,36,Big Bang; Black Hole; Crescent Spear
+Block,resource,Shield points that soak damage first; wiped at the start of your next turn unless kept (Barricade-style effects).,resets each turn; Frail x0.75 on gained Block,101,Afterimage; Blur; Armaments
+HP / Max HP,resource,Life total carried between fights; healing is scarce (campfire 30% max HP).,"Ironclad 80, Silent 70, Defect 75, Regent 75, Necrobinder 66 start",28,Brand; Bloodletting; Blood Wall
+Gold,resource (run),Run currency for the shop and some events.,"99 start; fights 10-20, elites 35-45, boss 100 (less at A3)",4,Hand of Greed; Debt
+Card draw,rule,5 cards drawn each turn; draw pile reshuffles from discard when empty; hand holds up to 10.,"5/turn, hand cap 10",66,Adrenaline; Acrobatics; Backflip
+Orb slots,resource (Defect),Defect holds orbs in slots; channeling into a full row pushes out (evokes) the oldest.,3 slots base; cards add slots,3,Modded; Bulk Up
+Osty,resource (Necrobinder),A bone companion with his own HP that stands in front of the Necrobinder; Osty-attack cards make him hit; if he dies those cards fizzle.,HP grows with Summon; Osty attacks need him alive,17,Necro Mastery; Bone Shards; Flatten
+Summon,keyword (Necrobinder),Adds HP to Osty (raises him if dead).,Summon N = +N Osty HP,12,Devour Life; Cleanse; Afterlife
+Forge / Sovereign Blade,keyword (Regent),Forge N adds N damage to the Regent's Sovereign Blade card (created if missing); the Blade is the payoff attack.,Blade base hit 10; Forge 3-12 per card,14,Beat into Shape; Bulwark; Refine Blade
+Soul,token card (Necrobinder),Cheap generated card that is fuel for Soul payoffs (draw/damage) and exhausts.,made by many Necrobinder cards,11,Devour Life; Capture Spirit; Grave Warden
+Shiv,token card (Silent),"0-cost small hit that exhausts; Shiv payoffs scale it (Accuracy, Phantom Blades).","base 4 dmg, 0 cost",13,Blade of Ink; Accuracy; Blade Dance
+Read the intent,rule,"Every enemy shows its next move above its head (attack with damage number, block, buff, debuff...). Player plans against it.",see intents rows,n/a,
+Exhaust,keyword,Card is removed for the rest of the fight after use (or when exhausted by an effect).,,123,Adrenaline; Ashen Strike; Afterlife
+Ethereal,keyword,"If still in hand at turn end, it exhausts.",,24,Banshee's Cry; Enfeebling Touch; Defile
+Innate,keyword,Always in the opening hand.,,8,Assassinate; Backstab; Apotheosis
+Retain,keyword,Not discarded at turn end; stays in hand.,,18,Eradicate; Convergence; Reap
+Unplayable,keyword,"Cannot be played (curses, most statuses).",,25,Burn; Bad Luck
+Sly,"keyword (new, Silent)","If discarded by a card effect, it plays itself for free.",,9,Abrasive; Hand Trick; Flick-Flack
+Eternal,keyword (new),Cannot be removed from the deck (special curses / quest cards).,,5,Forbidden Grimoire; Bad Luck
+Replay,keyword (new),Card is played N extra times.,Replay N,3,Hidden Gem
+Upgrade,rule,"Each card has one upgraded form (+numbers, -cost or a keyword swap); a few upgrade without limit.",campfire Smith 1 card; reward odds of pre-upgraded cards grow +25%/act (12.5% at A7),5,Aggression; Armaments; Abundance
+Transform,rule,Replace a card with a random other card (or a named one).,,7,Entropy; CHARGE!!; BEGONE!
+X-cost,rule,Spends all energy (or stars); effect scales with the amount.,10 cards,10,Eradicate; Dirge
+Strength,buff,+1 damage per stack on every attack hit. Permanent for the fight unless marked temporary.,"Counter, no decay",26,Arsenal; Blaze; Crush Under
+Dexterity,buff,+1 Block per stack on every Block card.,"Counter, no decay",7,Abrasive; Bulk Up; Anticipate
+Focus,buff (Defect),+1 to every orb's passive and evoke value per stack.,Counter,6,Defragment; Synchronize; Focused Strike
+Vigor,buff,"Next attack deals +N extra, then it is spent.",spent on next attack,3,Prep Time; Patter
+Thorns,buff,Attackers take N damage each time they hit you.,Counter,1,Abrasive
+Plating,buff,Gain N Block at turn end; loses 1 stack when you take unblocked damage (decays 1/turn).,"Counter, decays",3,Eternal Armor; Stone Armor
+Intangible,buff,All damage taken is capped at 1 per hit.,"lasts N turns, -1 per turn",2,Apparition
+Artifact,buff,Blocks the next debuff applied (one stack per debuff).,Counter,1,Expose
+Buffer,buff,Cancels the next time you would lose HP.,Counter,3,Buffer; Inferno
+Vulnerable,debuff,Takes 50% more attack damage.,"x1.5, -1 stack per turn",27,Assassinate; Bully; Beam Cell
+Weak,debuff,Deals 25% less attack damage.,"x0.75, -1 stack per turn",21,Comet; Deathbringer; Defy
+Frail,debuff,Gains 25% less Block from cards (mostly enemy-applied).,"x0.75, -1 per turn",1,Shame
+Poison,debuff,"Loses HP equal to stacks at its turn start, then stacks drop by 1; ignores Block.","Counter, -1 per tick",13,Corrosive Wave; Accelerant; Deadly Poison
+Doom,debuff (Necrobinder),"Stacks up; when Doom >= remaining HP at turn end, the target dies outright.","Counter, no decay",14,End of Days; Countdown; Blight Strike
+Strangle,debuff,Target loses N HP whenever a card is played this turn.,"per-applier instance, ends at turn end",0,
+Ritual,buff (enemy),Gains Strength every turn.,used by 3 enemies,0,
+Lightning orb,orb (Defect),Passive: 3 damage to a random foe each turn end. Evoke: 8 damage.,passive 3 / evoke 8 (+Focus),9,Rainbow; Storm; Ball Lightning
+Frost orb,orb (Defect),Passive: 2 Block each turn end. Evoke: 5 Block.,passive 2 / evoke 5 (+Focus),8,Ice Lance; Chill; Cold Snap
+Dark orb,orb (Defect),Passive: its stored damage grows by 6 each turn. Evoke: hits the weakest foe for the stored damage.,+6 per turn (+Focus),5,Consuming Shadow; Darkness
+Plasma orb,orb (Defect),Passive: +1 energy at turn start. Evoke: +2 energy.,1 / 2 energy,3,Meteor Strike; Fusion
+Glass orb,"orb (Defect, new)","Passive: hits all foes, weakening each turn. Evoke: a larger burst (value 2 x stored).","starts 4, decays",3,Spinner; Glasswork
+Channel / Evoke,rule (Defect),Channel puts an orb in a slot; Evoke fires its burst and frees the slot.,,31,Consuming Shadow; Chaos; Ball Lightning
+Status cards,card type,"Junk cards enemies (or own cards) shuffle in: unplayable or harmful (Wound, Dazed, Burn, Slimed, Void...). Defect has a Status engine that turns them into value.",12 status cards,11,Flak Cannon; Compact; Boost Away
+Curse cards,card type,"Harmful unplayable cards from events, relic deals and Ascension (Ascender's Bane). Some punish while held.",18 curses,0,
+Enchantments,rule (new),"Permanent card add-ons from events/relics (e.g. extra damage, Replay) that stay on that copy for the run.",23 enchantments in files,n/a,
+Afflictions,rule (new),Negative card tags some enemies put on your cards for the fight.,7 afflictions in files,n/a,
+Co-op rules,rule (new),Up to 4 players share fights; many cards target an ally (give Block/Strength/energy) or count allies' attacks.,29 co-op cards; some multiplayer-only,25,Cacophony; Blade Symphony
+Quest cards,card type (new),"Deck cards that pay off later in the run (hatch an egg at a campfire, open an event next act, a gold dig site).",4 quest cards,3,
+Ancients,rule (new),"At the start of each act an Ancient (Neow, Orobas, Pael, Tezcatara, Nonupeipe, Tanx, Vakuu, Darv) offers a choice of strong boons (Ancient relics / cards).",102 Ancient-rarity relics; 10 Ancient cards,n/a,
+Intent: Attack,enemy intent,"one hit, damage number shown",,enemy moves using it: 155,
+Intent: MultiAttack,enemy intent,N hits of X shown as XxN,,enemy moves using it: 52,
+Intent: Buff,enemy intent,enemy powers itself up (no number),,enemy moves using it: 62,
+Intent: Debuff,enemy intent,puts a debuff on you,,enemy moves using it: 39,
+Intent: DebuffStrong,enemy intent,heavier debuff,,enemy moves using it: 0,
+Intent: Defend,enemy intent,enemy gains Block,,enemy moves using it: 20,
+Intent: Escape,enemy intent,enemy will flee,,enemy moves using it: 2,
+Intent: Heal,enemy intent,enemy heals,,enemy moves using it: 4,
+Intent: Hidden,enemy intent,move hidden from the player,,enemy moves using it: 5,
+Intent: Summon,enemy intent,calls more enemies,,enemy moves using it: 7,
+Intent: Sleep,enemy intent,"asleep, does nothing",,enemy moves using it: 4,
+Intent: Stun,enemy intent,"stunned, skips",,enemy moves using it: 8,
+Intent: StatusCard,enemy intent,shuffles status cards into your deck,,enemy moves using it: 18,
+Intent: CardDebuff,enemy intent,damages/afflicts your cards,,enemy moves using it: 4,
+Intent: DeathBlow,enemy intent,a huge finishing attack telegraphed in advance,,enemy moves using it: 2,
+Intent: Unknown,enemy intent,"""?"" - not known",,enemy moves using it: 0,

@@ -1,0 +1,597 @@
+id,name,owner,type,rarity,cost,cost_type,upgraded_cost,effect,numbers,upgraded_numbers,keywords,archetypes,how_obtained,target
+Abrasive,Abrasive,Silent,Power,Rare,3,energy,3,+1 Dexterity; +4(6) Thorns.,Thorns=4; Dexterity=1,Thorns=6; Dexterity=1,"Sly, Dexterity, Thorns",Discard/Sly,card reward + shop,Self
+Abundance,Abundance,Event (any class),Skill,Ancient,1,energy,0,Pick 1 of 3 upgraded Powers; it goes to hand at 0 cost (turn).,,,Exhaust,"0-cost, Power-play",Ancient (act-start boon),Self
+Accelerant,Accelerant,Silent,Power,Uncommon,1,energy,1,Poison ticks 1(2) more time(s) each turn.,Accelerant=1,Accelerant=2,Poison,Poison,card reward + shop,Self
+Accuracy,Accuracy,Silent,Power,Uncommon,1,energy,1,Shivs deal 4(6) extra damage.,Accuracy=4,Accuracy=6,Shiv,Shiv,card reward + shop,Self
+Acrobatics,Acrobatics,Silent,Skill,Uncommon,1,energy,1,Draw 3(4); Discard 1.,Cards=3,Cards=4,"Discard, Draw","Discard/Sly, Card draw",card reward + shop,Self
+AdaptiveStrike,Adaptive Strike,Defect,Attack,Rare,2,energy,2,Hit 18(23); a 0-cost clone of it goes to discard.,Damage=18,Damage=23,Discard,"Discard/Sly, Energy, Card creation",card reward + shop,AnyEnemy
+Adrenaline,Adrenaline,Silent,Skill,Rare,0,energy,0,+1(2) energy; Draw 2.,Energy=1; Cards=2,Energy=2; Cards=2,"Exhaust, Draw",Card draw,card reward + shop,Self
+Afterimage,Afterimage,Silent,Power,Rare,1,energy,1,On each card played: Block 1.,Afterimage=1,Afterimage=1; +Innate,"+Innate(upg), Block",utility,card reward + shop,Self
+Afterlife,Afterlife,Necrobinder,Skill,Common,1,energy,1,Summon 6(9).,Summon=6,Summon=9,"Exhaust, Summon",Summon,card reward + shop,Self
+Aggression,Aggression,Ironclad,Power,Rare,1,energy,1,"Turn start: pull a random Attack from discard to hand, upgraded.",,+Innate,"+Innate(upg), Upgrade, Discard",Discard/Sly,card reward + shop,Self
+Alchemize,Alchemize,Colorless (any class),Skill,Rare,1,energy,0,Procure a random potion.,,,Exhaust,generic defence,colorless: shop / discover / events,Self
+Alignment,Alignment,Regent,Skill,Uncommon,2*,stars,2*,+2(3) energy.,Energy=2,Energy=3,,Stars,card reward + shop,Self
+AllForOne,All for One,Defect,Attack,Rare,2,energy,2,Hit 10(14); every 0-cost card in discard returns to hand.,Damage=10,Damage=14,Discard,"Discard/Sly, Energy",card reward + shop,AnyEnemy
+Anger,Anger,Ironclad,Attack,Common,0,energy,0,Hit 6(8); Copies itself to discard.,Damage=6,Damage=8,Discard,"Discard/Sly, Card creation",card reward + shop,AnyEnemy
+Anointed,Anointed,Colorless (any class),Skill,Rare,1,energy,1,All Rares in draw pile jump to hand.,,+Retain,"Exhaust, +Retain(upg), Draw",Card draw,colorless: shop / discover / events,Self
+Anticipate,Anticipate,Silent,Skill,Common,0,energy,0,+2(4) Dexterity (turn).,Dexterity=2,Dexterity=4,Dexterity,generic defence,card reward + shop,Self
+Apotheosis,Apotheosis,Event (any class),Skill,Ancient,2,energy,1,Upgrade ALL cards.,,,"Exhaust, Innate, Upgrade",generic defence,Ancient (act-start boon),Self
+Apparition,Apparition,Event (any class),Skill,Ancient,1,energy,1,+1 Intangible.,Intangible=1,Intangible=1; loses Ethereal,"Ethereal, Exhaust, -Ethereal(upg), Intangible",Ethereal,Ancient (act-start boon),Self
+Armaments,Armaments,Ironclad,Skill,Common,1,energy,1,Block 5; Upgrade a card in hand.,Block=5,Block=5,"Block, Upgrade",generic defence,card reward + shop,Self
+Arsenal,Arsenal,Regent,Power,Rare,1,energy,1,"When you create a card, +1 Strength.",Arsenal=1,Arsenal=1; +Innate,"+Innate(upg), Strength","Strength, Card creation",card reward + shop,Self
+AscendersBane,Ascender's Bane,Curse,Curse,Curse,-,unplayable,-,A5 starting curse: a dead draw that clogs the hand.,,max upgrades 0,,utility,curse: events / relic costs / Ascender's Bane,None
+AshenStrike,Ashen Strike,Ironclad,Attack,Uncommon,1,energy,1,"Hit 6, +3(4) per card in the exhaust pile.",CalculationBase=6; ExtraDamage=3,CalculationBase=6; ExtraDamage=4,Exhaust,Exhaust,card reward + shop,AnyEnemy
+Assassinate,Assassinate,Silent,Attack,Rare,0,energy,0,Hit 10(13); Vulnerable 1(2) on target.,Damage=10; Vulnerable=1,Damage=13; Vulnerable=2,"Innate, Exhaust, Vulnerable",Vulnerable,card reward + shop,AnyEnemy
+AstralPulse,Astral Pulse,Regent,Attack,Common,3*,stars,3*,hit all foes 6(8) twice.,Damage=6,Damage=8,,"Replay/Echo, Stars",card reward + shop,AllEnemies
+Automation,Automation,Colorless (any class),Power,Uncommon,1,energy,0,+1 energy per 10 cards drawn.,Energy=1,Energy=1,,"Card draw, Energy",colorless: shop / discover / events,Self
+Backflip,Backflip,Silent,Skill,Common,1,energy,1,Block 5(8); Draw 2.,Block=5; Cards=2,Block=8; Cards=2,"Block, Draw",Card draw,card reward + shop,Self
+Backstab,Backstab,Silent,Attack,Uncommon,0,energy,0,Hit 11(15).,Damage=11,Damage=15,"Exhaust, Innate",generic damage,card reward + shop,AnyEnemy
+BadLuck,Bad Luck,Curse,Curse,Curse,-,unplayable,-,"Each turn end: if this is in hand, Pay 13 HP.",HpLoss=13,HpLoss=13; max upgrades 0,"Eternal, Unplayable, HP",Self-damage,curse: events / relic costs / Ascender's Bane,None
+BallLightning,Ball Lightning,Defect,Attack,Common,1,energy,1,Hit 7(10); Channel Lightning x1.,Damage=7,Damage=10,"Channel, Lightning",Orb-Lightning,card reward + shop,AnyEnemy
+BansheesCry,Banshee's Cry,Necrobinder,Attack,Rare,9,energy,7,Hit all foes 33; 2 energy cheaper per Ethereal card played this fight.,Damage=33; Energy=2,Damage=33; Energy=2,Ethereal,"Energy, Ethereal",card reward + shop,AllEnemies
+Barrage,Barrage,Defect,Attack,Common,1,energy,1,hit 5(7) for each Channeled Orb.,Damage=5; CalculationBase=0; CalculationExtra=1,Damage=7; CalculationBase=0; CalculationExtra=1,Orb,Orbs,card reward + shop,AnyEnemy
+Barricade,Barricade,Ironclad,Power,Rare,3,energy,2,Your Block no longer resets each turn.,,,Block,Block-scaling,card reward + shop,Self
+Bash,Bash,Ironclad,Attack,Basic,2,energy,2,Hit 8(10); Vulnerable 2(3) on target.,Damage=8; Vulnerable=2,Damage=10; Vulnerable=3,Vulnerable,Vulnerable,starter deck,AnyEnemy
+BattleTrance,Battle Trance,Ironclad,Skill,Uncommon,0,energy,0,Draw 3(4); You cannot draw extra cards (turn).,Cards=3,Cards=4,Draw,Card draw,card reward + shop,Self
+BeaconOfHope,Beacon of Hope,Colorless (any class),Power,Rare,2,energy,2,Co-op: Block you gain on your turn also gives allies half as much.,,+Innate,"+Innate(upg), Block",Co-op,colorless: shop / discover / events,Self
+BeamCell,Beam Cell,Defect,Attack,Common,0,energy,0,Hit 3(4); Vulnerable 1(2) on target.,Damage=3; Vulnerable=1,Damage=4; Vulnerable=2,Vulnerable,Vulnerable,card reward + shop,AnyEnemy
+BeatDown,Beat Down,Colorless (any class),Skill,Rare,3,energy,3,Auto-play 3(4) random Attacks out of discard.,Cards=3,Cards=4,Discard,Discard/Sly,colorless: shop / discover / events,RandomEnemy
+BeatIntoShape,Beat into Shape,Regent,Attack,Rare,1,energy,1,"Hit 5(7); Forge, +5(7) Forge for each earlier hit on that foe this turn.",Damage=5; CalculationBase=5; CalculationExtra=5,Damage=7; CalculationBase=7; CalculationExtra=7,Forge,Forge/Blade,card reward + shop,AnyEnemy
+Beckon,Beckon,Status,Status,Status,1,energy,1,"Each turn end: if this is in hand, Pay 6 HP.",HpLoss=6,HpLoss=6; max upgrades 0,HP,Self-damage,status: made by enemies / cards,None
+Begone,BEGONE!,Regent,Skill,Common,1,energy,1,Turn a card in hand into Minion Strike.,,,"Transform, Minion",Card creation,card reward + shop,Self
+BelieveInYou,Believe in You,Colorless (any class),Skill,Uncommon,0,energy,0,Co-op: an ally gets +2(3) energy.,Energy=2,Energy=3,,generic defence,colorless: shop / discover / events,AnyAlly
+BiasedCognition,Biased Cognition,Defect,Power,Ancient,1,energy,1,+5(6) Focus; Each turn start: lose 1 Focus.,Focus=5; BiasedCognition=1,Focus=6; BiasedCognition=1,Focus,Focus,Ancient (act-start boon),Self
+BigBang,Big Bang,Regent,Skill,Rare,0,energy,0,"Draw 1, +1 energy, +1 star, Forge 5.",Cards=1; Energy=1; Stars=1; Forge=5,Cards=1; Energy=1; Stars=1; Forge=5; +Innate,"Exhaust, +Innate(upg), Forge, Stars, Draw","Card draw, Energy, Stars, Forge/Blade",card reward + shop,Self
+BlackHole,Black Hole,Regent,Power,Uncommon,1,energy,1,Each star spent or gained: 3(4) dmg to all foes.,BlackHole=3,BlackHole=4,Stars,Stars,card reward + shop,Self
+BladeDance,Blade Dance,Silent,Skill,Common,1,energy,1,Add 3(4) Shivs to hand.,Cards=3,Cards=4,"Exhaust, Shiv",Shiv,card reward + shop,Self
+BladeOfInk,Blade of Ink,Silent,Skill,Rare,1,energy,1,2(3) Inky Shivs to hand.,Cards=2,Cards=3,Shiv,Shiv,card reward + shop,Self
+BladeSymphony,Blade Symphony,Silent,Skill,Uncommon,2,energy,1,Co-op: every player gets 2 Shivs.,Cards=2,Cards=2,Shiv,"Shiv, Co-op",card reward + shop,AllAllies
+Blaze,Blaze,Ironclad,Skill,Uncommon,2,energy,2,Co-op: an ally gets +5(7) Strength.,Strength=5,Strength=7,Strength,"Strength, Co-op",card reward + shop,AnyAlly
+BlightStrike,Blight Strike,Necrobinder,Attack,Common,1,energy,1,Hit 8(10); Doom on target equal to the damage done.,Damage=8,Damage=10,Doom,Doom,card reward + shop,AnyEnemy
+BloodWall,Blood Wall,Ironclad,Skill,Common,2,energy,2,Pay 2 HP; Block 16(20).,HpLoss=2; Block=16,HpLoss=2; Block=20,"Block, HP",Self-damage,card reward + shop,Self
+Bloodletting,Bloodletting,Ironclad,Skill,Uncommon,0,energy,0,Pay 3 HP; +2(3) energy.,HpLoss=3; Energy=2,HpLoss=3; Energy=3,HP,Self-damage,card reward + shop,Self
+Bludgeon,Bludgeon,Ironclad,Attack,Uncommon,3,energy,3,Hit 32(42).,Damage=32,Damage=42,,generic damage,card reward + shop,AnyEnemy
+Blur,Blur,Silent,Skill,Uncommon,1,energy,1,Block 5(8); it carries over into next turn.,Block=5; Blur=1,Block=8; Blur=1,Block,Block-scaling,card reward + shop,Self
+BodySlam,Body Slam,Ironclad,Attack,Common,1,energy,0,Deal damage equal to Block.,CalculationBase=0; ExtraDamage=1,CalculationBase=0; ExtraDamage=1,Block,Block-scaling,card reward + shop,AnyEnemy
+Bodyguard,Bodyguard,Necrobinder,Skill,Basic,1,energy,1,Summon 5(7).,Summon=5,Summon=7,Summon,Summon,starter deck,Self
+Bolas,Bolas,Colorless (any class),Attack,Rare,0,energy,0,Hit 3(4); comes back to hand next turn.,Damage=3,Damage=4,,generic damage,colorless: shop / discover / events,AnyEnemy
+Bombardment,Bombardment,Regent,Attack,Rare,3,energy,3,"Hit 18(24); Each turn start: if this is in Exhaust Pile, play it.",Damage=18,Damage=24,Exhaust,Exhaust,card reward + shop,AnyEnemy
+BoneShards,Bone Shards,Necrobinder,Attack,Uncommon,1,energy,1,"If Osty lives: he hits all foes 9(12), you Block 9(12), then he dies.",OstyDamage=9; Block=9,OstyDamage=12; Block=12,"Block, Osty",Osty,card reward + shop,AllEnemies
+BoostAway,Boost Away,Defect,Skill,Common,0,energy,0,Block 6(9); Add a Dazed to discard.,Block=6,Block=9,"Block, Discard, Dazed",Discard/Sly,card reward + shop,Self
+BootSequence,Boot Sequence,Defect,Skill,Uncommon,0,energy,0,Block 10(13).,Block=10,Block=13,"Innate, Exhaust, Block",generic defence,card reward + shop,Self
+BorrowedTime,Borrowed Time,Necrobinder,Skill,Uncommon,1,energy,1,+4(6) energy; cards cost an extra 1E (turn).,Energy=4; ExtraCost=1,Energy=6; ExtraCost=1,,Energy,card reward + shop,Self
+BouncingFlask,Bouncing Flask,Silent,Skill,Uncommon,2,energy,2,"3 Poison on a random foe, repeated 3(4)x.",Poison=3; Repeat=3,Poison=3; Repeat=4,Poison,Poison,card reward + shop,RandomEnemy
+Brand,Brand,Ironclad,Skill,Rare,0,energy,0,Pay 1 HP; Burn 1 from hand; +1(2) Strength.,HpLoss=1; Strength=1,HpLoss=1; Strength=2,"Strength, Exhaust, HP","Strength, Exhaust, Self-damage",card reward + shop,Self
+Break,Break,Ironclad,Attack,Ancient,1,energy,1,Hit 20(30); Vulnerable 5(7) on target.,Damage=20; Vulnerable=5,Damage=30; Vulnerable=7,Vulnerable,Vulnerable,Ancient (act-start boon),AnyEnemy
+Breakthrough,Breakthrough,Ironclad,Attack,Common,1,energy,1,Pay 1 HP; Hit all foes 9(13).,Damage=9; HpLoss=1,Damage=13; HpLoss=1,HP,Self-damage,card reward + shop,AllEnemies
+BrightestFlame,Brightest Flame,Event (any class),Skill,Ancient,0,energy,0,+2(3) energy; Draw 2(3); Lose 2 Max HP.,MaxHp=2; Energy=2; Cards=2,MaxHp=2; Energy=3; Cards=3,"Draw, HP","Card draw, Max HP",Ancient (act-start boon),Self
+BubbleBubble,Bubble Bubble,Silent,Skill,Uncommon,1,energy,1,"If foe has Poison, Poison 9(12) on target.",Poison=9,Poison=12,Poison,Poison,card reward + shop,AnyEnemy
+Buffer,Buffer,Defect,Power,Rare,2,energy,2,Next HP loss is cancelled.,Buffer=1,Buffer=2,HP,Self-damage,card reward + shop,Self
+BulkUp,Bulk Up,Defect,Power,Uncommon,2,energy,2,Lose 1 Orb Slot; +2(3) Strength; +2(3) Dexterity.,OrbSlots=1; Strength=2; Dexterity=2,OrbSlots=1; Strength=3; Dexterity=3,"Strength, Dexterity, Orb","Strength, Orbs",card reward + shop,Self
+BulletTime,Bullet Time,Silent,Skill,Rare,3,energy,2,Whole hand costs 0 this turn; no more draws this turn.,,,,"Card draw, 0-cost",card reward + shop,Self
+Bully,Bully,Ironclad,Attack,Uncommon,0,energy,0,"Hit 4, +2(3) per Vulnerable stack on target.",CalculationBase=4; ExtraDamage=2,CalculationBase=4; ExtraDamage=3,Vulnerable,Vulnerable,card reward + shop,AnyEnemy
+Bulwark,Bulwark,Regent,Skill,Uncommon,2,energy,2,Block 12(15); Forge 10(13).,Block=12; Forge=10,Block=15; Forge=13,"Block, Forge",Forge/Blade,card reward + shop,Self
+BundleOfJoy,Bundle of Joy,Regent,Skill,Rare,1,energy,1,3(4) random colorless cards to hand.,Cards=3,Cards=4,"Exhaust, Colorless","Card creation, Colorless",card reward + shop,Self
+Burn,Burn,Status,Status,Status,-,unplayable,-,"Each turn end: if this is in hand, take 2 damage.",Damage=2,Damage=2; max upgrades 0,Unplayable,utility,status: made by enemies / cards,None
+BurningPact,Burning Pact,Ironclad,Skill,Uncommon,1,energy,1,Burn 1 from hand; Draw 2(3).,Cards=2,Cards=3,"Exhaust, Draw","Exhaust, Card draw",card reward + shop,Self
+Burst,Burst,Silent,Skill,Rare,1,energy,1,Your next Skill this turn fires twice.,Skills=1,Skills=2,,"Replay/Echo, Skill-count",card reward + shop,Self
+Bury,Bury,Necrobinder,Attack,Uncommon,4,energy,4,Hit 52(63).,Damage=52,Damage=63,,generic damage,card reward + shop,AnyEnemy
+ByrdSwoop,Byrd Swoop,Event (any class),Attack,Event,0,energy,0,Hit 14(18).,Damage=14,Damage=18,,generic damage,event,AnyEnemy
+ByrdonisEgg,Byrdonis Egg,Quest,Quest,Quest,-,unplayable,-,Quest item: hatch it at a campfire.,,max upgrades 0,Unplayable,utility,quest item from an event,None
+Cacophony,Cacophony,Necrobinder,Power,Rare,2,energy,2,"Co-op: every 33 cards drawn by the party, 66(99) dmg to a random foe.",Cards=33; Damage=66,Cards=33; Damage=99,,"Card draw, Co-op",card reward + shop,Self
+Calamity,Calamity,Colorless (any class),Power,Rare,3,energy,2,On each Attack played: add a random Attack to hand.,,,,Card creation,colorless: shop / discover / events,Self
+Calcify,Calcify,Necrobinder,Power,Uncommon,1,energy,1,Osty hits +4(6) harder.,Calcify=4,Calcify=6,Osty,Osty,card reward + shop,Self
+CalculatedGamble,Calculated Gamble,Silent,Skill,Uncommon,0,energy,0,"Dump your hand, redraw the same count.",,+Retain,"Exhaust, +Retain(upg), Discard","Discard/Sly, Card draw",card reward + shop,Self
+CallOfTheVoid,Call of the Void,Necrobinder,Power,Rare,1,energy,1,Each turn start: add 1 random card to hand. It gains Ethereal.,Cards=1,Cards=1; +Innate,"+Innate(upg), Ethereal","Ethereal, Card creation",card reward + shop,Self
+Caltrops,Caltrops,Event (any class),Power,Event,1,energy,1,"When you are attacked, hit 3(5) back.",Thorns=3,Thorns=5,,utility,event,Self
+Capacitor,Capacitor,Defect,Power,Uncommon,1,energy,1,+2(3) orb slots.,Repeat=2,Repeat=3,Orb,Orbs,card reward + shop,Self
+CaptureSpirit,Capture Spirit,Necrobinder,Skill,Uncommon,1,energy,1,Target loses 3(4) HP; 3(4) Souls shuffled into draw pile.,Damage=3; Cards=3,Damage=4; Cards=4,"Soul, Draw, HP","Card draw, Soul",card reward + shop,AnyEnemy
+Cascade,Cascade,Ironclad,Skill,Rare,-,unplayable,-,Play top X cards of Draw Pile.,,,"Draw, X-cost","Card draw, X-cost",card reward + shop,Self
+Catastrophe,Catastrophe,Colorless (any class),Skill,Uncommon,2,energy,2,Fire 2(3) random draw-pile cards for free.,Cards=2,Cards=3,Draw,Card draw,colorless: shop / discover / events,Self
+CelestialMight,Celestial Might,Regent,Attack,Common,2,energy,2,Hit 6 x3(4).,Damage=6; Repeat=3,Damage=6; Repeat=4,,generic damage,card reward + shop,AnyEnemy
+Chaos,Chaos,Defect,Skill,Uncommon,1,energy,1,Channel 1(2) random orb(s).,Repeat=1,Repeat=2,"Channel, Orb",Orbs,card reward + shop,Self
+Charge,CHARGE!!,Regent,Skill,Uncommon,1,energy,1,Pick 2 cards in draw pile; they become Minion Dive Bombs.,Cards=2,Cards=2,"Transform, Draw, Minion","Card draw, Card creation",card reward + shop,Self
+ChargeBattery,Charge Battery,Defect,Skill,Common,1,energy,1,"Block 7(10); next turn, +1 energy.",Block=7; Energy=1,Block=10; Energy=1,Block,Energy,card reward + shop,Self
+ChildOfTheStars,Child of the Stars,Regent,Power,Uncommon,1,energy,1,Each star spent gives 2(3) Block.,BlockForStars=2,BlockForStars=3,"Block, Stars",Stars,card reward + shop,Self
+Chill,Chill,Defect,Skill,Uncommon,0,energy,0,One Frost orb per foe on the field.,,loses Exhaust,"Exhaust, -Exhaust(upg), Channel, Frost",Orb-Frost,card reward + shop,Self
+Cinder,Cinder,Ironclad,Attack,Common,2,energy,2,Hit 18(24); burns a random hand card.,Damage=18,Damage=24,Exhaust,Exhaust,card reward + shop,AnyEnemy
+Clash,Clash,Event (any class),Attack,Event,0,energy,0,Hit 14(18); playable only when the hand is all Attacks.,Damage=14,Damage=18,,generic damage,event,AnyEnemy
+Claw,Claw,Defect,Attack,Common,0,energy,0,Hit 3(4); all Claws +2(3) dmg for the rest of the fight.,Damage=3; Increase=2,Damage=4; Increase=3,,generic damage,card reward + shop,AnyEnemy
+Cleanse,Cleanse,Necrobinder,Skill,Uncommon,1,energy,1,Summon 3(5); burn 1 card from draw pile.,Summon=3,Summon=5,"Summon, Exhaust, Draw","Exhaust, Card draw, Summon",card reward + shop,Self
+CloakAndDagger,Cloak and Dagger,Silent,Skill,Common,1,energy,1,Block 6; Add 1(2) Shiv to hand.,Block=6; Cards=1,Block=6; Cards=2,"Block, Shiv",Shiv,card reward + shop,Self
+CloakOfStars,Cloak of Stars,Regent,Skill,Common,1*,stars,1*,Block 7(10).,Block=7,Block=10,Block,Stars,card reward + shop,Self
+Clumsy,Clumsy,Curse,Curse,Curse,-,unplayable,-,Dead draw; fades at turn end.,,max upgrades 0,"Unplayable, Ethereal",Ethereal,curse: events / relic costs / Ascender's Bane,None
+ColdSnap,Cold Snap,Defect,Attack,Common,1,energy,1,Hit 6(9); Channel Frost x1.,Damage=6,Damage=9,"Channel, Frost",Orb-Frost,card reward + shop,AnyEnemy
+CollisionCourse,Collision Course,Regent,Attack,Common,0,energy,0,Hit 10(14); Add a Debris to hand.,Damage=10,Damage=14,,generic damage,card reward + shop,AnyEnemy
+Colossus,Colossus,Ironclad,Skill,Uncommon,1,energy,1,Block 4(7); half damage from Vulnerable foes this turn.,Block=4; Colossus=1,Block=7; Colossus=1,"Vulnerable, Block",Vulnerable,card reward + shop,Self
+Comet,Comet,Regent,Attack,Rare,5*,stars,5*,Hit 33(44); Weak 3 on target; Vulnerable 3 on target.,Damage=33; Vulnerable=3; Weak=3,Damage=44; Vulnerable=3; Weak=3,"Vulnerable, Weak","Vulnerable, Weak/Debuff, Stars",card reward + shop,AnyEnemy
+Compact,Compact,Defect,Skill,Uncommon,1,energy,1,Block 6(7); Status cards in hand become Fuel.,Block=6,Block=7,"Block, Transform, Status, Fuel","Status-engine, Card creation",card reward + shop,Self
+CompileDriver,Compile Driver,Defect,Attack,Common,1,energy,1,Hit 7(10); draw 1 per distinct orb type held.,Damage=7; CalculationBase=0; CalculationExtra=1,Damage=10; CalculationBase=0; CalculationExtra=1,"Orb, Draw","Card draw, Orbs",card reward + shop,AnyEnemy
+Concoct,Concoct,Silent,Skill,Uncommon,0,energy,0,Co-op: ally's unblocked Attack hits add 3(4) Poison this turn.,Concoct=3,Concoct=4,Poison,"Poison, Co-op",card reward + shop,AnyAlly
+Conflagration,Conflagration,Ironclad,Attack,Rare,1,energy,1,"Hit all foes 2, 4(5)x.",Damage=2; Repeat=4,Damage=2; Repeat=5,,generic damage,card reward + shop,AllEnemies
+Conqueror,Conqueror,Regent,Skill,Uncommon,1,energy,1,Forge 3(5); Sovereign Blade does double damage to target this turn.,Forge=3,Forge=5,"Forge, Sovereign Blade",Forge/Blade,card reward + shop,AnyEnemy
+Constellation,Constellation,Regent,Skill,Uncommon,2*,stars,2*,"Co-op: ally draws 1, +1 energy, Block 9(12).",Cards=1; Energy=1; Block=9,Cards=1; Energy=1; Block=12,Block,"Card draw, Energy, Stars",card reward + shop,AnyAlly
+ConsumingShadow,Consuming Shadow,Defect,Power,Rare,2,energy,2,Channel Dark x2(3); Each turn end: Evoke leftmost Orb.,Repeat=2; ConsumingShadow=1,Repeat=3; ConsumingShadow=1,"Channel, Evoke, Dark, Orb",Orb-Dark,card reward + shop,Self
+Convergence,Convergence,Regent,Skill,Uncommon,1,energy,1,Keep your hand this turn; next turn +1 energy and +1(2) stars.,Energy=1; Stars=1,Energy=1; Stars=2,"Stars, Retain","Energy, Stars, Retain",card reward + shop,Self
+Coolant,Coolant,Defect,Power,Rare,1,energy,1,Turn start: Block 2(3) per distinct orb type.,Coolant=2,Coolant=3,"Block, Orb",Orbs,card reward + shop,Self
+Coolheaded,Coolheaded,Defect,Skill,Common,1,energy,1,Channel Frost x1; Draw 1(2).,Cards=1,Cards=2,"Channel, Frost, Draw","Card draw, Orb-Frost",card reward + shop,Self
+Coordinate,Coordinate,Colorless (any class),Skill,Uncommon,1,energy,1,Co-op: ally +5(8) Strength for this turn.,Strength=5,Strength=8,Strength,"Strength, Co-op",colorless: shop / discover / events,AnyAlly
+CorrosiveWave,Corrosive Wave,Silent,Skill,Rare,1,energy,1,"When you draw a card (turn), Poison 2(3) on all foes.",CorrosiveWave=2,CorrosiveWave=3,Poison,"Poison, Card draw",card reward + shop,Self
+Corruption,Corruption,Ironclad,Power,Ancient,3,energy,2,Skills cost 0 1E; On each Skill played: Exhaust it.,=1,=1,Exhaust,"Exhaust, Energy, Skill-count",Ancient (act-start boon),Self
+CosmicIndifference,Cosmic Indifference,Regent,Skill,Common,1,energy,1,Block 6(9); Put a card from discard on top of Draw Pile.,Block=6,Block=9,"Block, Discard, Draw","Discard/Sly, Card draw",card reward + shop,Self
+Countdown,Countdown,Necrobinder,Power,Uncommon,1,energy,1,Turn start: 6(9) Doom on a random foe.,Countdown=6,Countdown=9,Doom,Doom,card reward + shop,Self
+CrashLanding,Crash Landing,Regent,Attack,Rare,1,energy,1,Hit all foes 21(26); Fill Hand with Debris.,Damage=21,Damage=26,,generic damage,card reward + shop,AllEnemies
+CreativeAi,Creative AI,Defect,Power,Rare,3,energy,2,Each turn start: add a random Power to hand.,CreativeAi=1,CreativeAi=1,,"Card creation, Power-play",card reward + shop,Self
+CrescentSpear,Crescent Spear,Regent,Attack,Common,1E+1*,energy+stars,1E+1*,"Hit 8, +2(3) per star-cost card you own.",CalculationBase=8; ExtraDamage=2,CalculationBase=8; ExtraDamage=3,Stars,Stars,card reward + shop,AnyEnemy
+CrimsonMantle,Crimson Mantle,Ironclad,Power,Rare,1,energy,1,Each turn start: lose 1 HP and Block 7(10).,CrimsonMantle=7,CrimsonMantle=10,"Block, HP",Self-damage,card reward + shop,Self
+Cruelty,Cruelty,Ironclad,Power,Uncommon,1,energy,1,Vulnerable foes take an extra 25(50)% damage.,Cruelty=25,Cruelty=50,Vulnerable,Vulnerable,card reward + shop,Self
+CrushUnder,Crush Under,Regent,Attack,Common,1,energy,1,Hit all foes 8(9). all foes lose 1(2) Strength (turn).,Damage=8; StrengthLoss=1,Damage=9; StrengthLoss=2,Strength,Strength,card reward + shop,AllEnemies
+CurseOfTheBell,Curse of the Bell,Curse,Curse,Curse,-,unplayable,-,Dead draw that can never be removed.,,max upgrades 0,"Eternal, Unplayable",utility,curse: events / relic costs / Ascender's Bane,None
+DaggerSpray,Dagger Spray,Silent,Attack,Common,1,energy,1,hit all foes 4(6) twice.,Damage=4,Damage=6,,Replay/Echo,card reward + shop,AllEnemies
+DaggerThrow,Dagger Throw,Silent,Attack,Common,1,energy,1,Hit 9(12); Draw 1; Discard 1.,Damage=9,Damage=12,"Discard, Draw","Discard/Sly, Card draw",card reward + shop,AnyEnemy
+DanseMacabre,Danse Macabre,Necrobinder,Power,Uncommon,1,energy,1,Playing a 2+ cost card gives Block 4(6).,DanseMacabre=4; Energy=2,DanseMacabre=6; Energy=2,Block,Energy,card reward + shop,Self
+DarkEmbrace,Dark Embrace,Ironclad,Power,Rare,2,energy,1,Draw 1 whenever a card is exhausted.,,,,"Exhaust, Card draw",card reward + shop,Self
+DarkShackles,Dark Shackles,Colorless (any class),Skill,Uncommon,0,energy,0,foe loses 9(15) Strength (turn).,StrengthLoss=9,StrengthLoss=15,"Exhaust, Strength",Strength,colorless: shop / discover / events,AnyEnemy
+Darkness,Darkness,Defect,Skill,Uncommon,1,energy,1,Channel Dark; all Dark orbs pulse their passive now.,,,"Channel, Dark, Orb",Orb-Dark,card reward + shop,Self
+Dash,Dash,Silent,Attack,Uncommon,2,energy,2,Block 10(13); Hit 10(13).,Damage=10; Block=10,Damage=13; Block=13,Block,generic damage,card reward + shop,AnyEnemy
+Dazed,Dazed,Status,Status,Status,-,unplayable,-,Junk: dead draw that fades at turn end.,,max upgrades 0,"Ethereal, Unplayable",Ethereal,status: made by enemies / cards,None
+DeadlyPoison,Deadly Poison,Silent,Skill,Common,1,energy,1,Poison 5(7) on target.,Poison=5,Poison=7,Poison,Poison,card reward + shop,AnyEnemy
+DeathMarch,Death March,Necrobinder,Attack,Uncommon,1,energy,1,"Hit 8, +4(6) per card drawn during your turn.",CalculationBase=8; ExtraDamage=4,CalculationBase=9; ExtraDamage=6,,Card draw,card reward + shop,AnyEnemy
+Deathbringer,Deathbringer,Necrobinder,Skill,Uncommon,2,energy,2,All foes: Doom 21(26) and Weak 1.,Doom=21; Weak=1,Doom=26; Weak=1,"Weak, Doom","Weak/Debuff, Doom",card reward + shop,AllEnemies
+DeathsDoor,Death's Door,Necrobinder,Skill,Uncommon,1,energy,1,"Block 6(7); If you applied Doom (turn), gain Block 2 extra times.",Block=6; Repeat=2,Block=7; Repeat=2,"Doom, Block",Doom,card reward + shop,Self
+Debilitate,Debilitate,Necrobinder,Attack,Uncommon,1,energy,1,Hit 10(12); Vulnerable and Weak on target count double for 2(3) turns.,Damage=10; Debilitate=2,Damage=12; Debilitate=3,"Vulnerable, Weak","Vulnerable, Weak/Debuff, Replay/Echo",card reward + shop,AnyEnemy
+Debris,Debris,Status,Status,Status,1,energy,1,Junk: spend a play to clear it (exhausts).,,max upgrades 0,Exhaust,utility,status: made by enemies / cards,None
+Debt,Debt,Curse,Curse,Curse,-,unplayable,-,"Each turn end: if this is in hand, lose 10 Gold.",Gold=10,Gold=10; max upgrades 0,"Unplayable, Gold",Gold/Economy,curse: events / relic costs / Ascender's Bane,None
+Decay,Decay,Curse,Curse,Curse,-,unplayable,-,"Each turn end: if this is in hand, take 2 damage.",Damage=2,Damage=2; max upgrades 0,Unplayable,utility,curse: events / relic costs / Ascender's Bane,None
+DecisionsDecisions,"Decisions, Decisions",Regent,Skill,Rare,6*,stars,6*,"Draw 3(5); pick a Skill in hand, it fires 3 times.",Cards=3; Repeat=3,Cards=5; Repeat=3,"Exhaust, Draw","Card draw, Skill-count, Stars",card reward + shop,Self
+DefendDefect,Defend,Defect,Skill,Basic,1,energy,1,Block 5(8).,Block=5,Block=8,Block,generic defence,starter deck,Self
+DefendIronclad,Defend,Ironclad,Skill,Basic,1,energy,1,Block 5(8).,Block=5,Block=8,Block,generic defence,starter deck,Self
+DefendNecrobinder,Defend,Necrobinder,Skill,Basic,1,energy,1,Block 5(8).,Block=5,Block=8,Block,generic defence,starter deck,Self
+DefendRegent,Defend,Regent,Skill,Basic,1,energy,1,Block 5(8).,Block=5,Block=8,Block,generic defence,starter deck,Self
+DefendSilent,Defend,Silent,Skill,Basic,1,energy,1,Block 5(8).,Block=5,Block=8,Block,generic defence,starter deck,Self
+Defile,Defile,Necrobinder,Attack,Common,1,energy,1,Hit 13(17).,Damage=13,Damage=17,Ethereal,Ethereal,card reward + shop,AnyEnemy
+Deflect,Deflect,Silent,Skill,Common,0,energy,0,Block 4(7).,Block=4,Block=7,Block,generic defence,card reward + shop,Self
+Defragment,Defragment,Defect,Power,Rare,1,energy,1,+1(2) Focus.,Focus=1,Focus=2,Focus,Focus,card reward + shop,Self
+Defy,Defy,Necrobinder,Skill,Common,1,energy,1,Block 6(9); Weak 1 on target.,Block=6; Weak=1,Block=9; Weak=1,"Ethereal, Weak, Block","Weak/Debuff, Ethereal",card reward + shop,AnyEnemy
+Delay,Delay,Necrobinder,Skill,Uncommon,2,energy,2,"Block 11(13); next turn, +1(2) energy.",Block=11; Energy=1,Block=13; Energy=2,Block,generic defence,card reward + shop,Self
+Demesne,Demesne,Necrobinder,Power,Rare,3,energy,2,Each turn start: +1 energy and draw 1 extra card.,Energy=1; Cards=1,Energy=1; Cards=1,Ethereal,"Card draw, Energy, Ethereal",card reward + shop,Self
+DemonForm,Demon Form,Ironclad,Power,Rare,3,energy,3,Each turn start: +3(4) Strength.,Strength=3,Strength=4,Strength,Strength,card reward + shop,Self
+DemonicShield,Demonic Shield,Ironclad,Skill,Uncommon,0,energy,0,"Co-op: pay 1 HP, ally gets Block equal to yours.",CalculationBase=0; HpLoss=1; CalculationExtra=1,CalculationBase=0; HpLoss=1; CalculationExtra=1; loses Exhaust,"Exhaust, -Exhaust(upg), Block, HP","Block-scaling, Self-damage, Co-op",card reward + shop,AnyAlly
+DeprecatedCard,Deprecated Card,Deprecated,Status,Status,0,energy,0,"Retired placeholder: draw 1, then it leaves the deck.",,max upgrades 0,"Exhaust, Draw",Card draw,removed (placeholder),None
+Devastate,Devastate,Regent,Attack,Uncommon,1E+4*,energy+stars,1E+4*,Hit 35(45).,Damage=35,Damage=45,,Stars,card reward + shop,AnyEnemy
+DevourLife,Devour Life,Necrobinder,Power,Rare,1,energy,1,On each Soul played: Summon 1(2).,DevourLife=1,DevourLife=2,"Summon, Soul","Summon, Soul",card reward + shop,Self
+Dirge,Dirge,Necrobinder,Skill,Uncommon,X,energy,X,Summon 3(4) X times; X Souls into draw pile.,Summon=3,Summon=4,"Exhaust, Summon, Soul, Draw, X-cost","Card draw, Summon, Soul, X-cost",card reward + shop,Self
+Discovery,Discovery,Colorless (any class),Skill,Uncommon,1,energy,1,Pick 1 of 3 random cards; it is free this turn.,,loses Exhaust,"Exhaust, -Exhaust(upg)",0-cost,colorless: shop / discover / events,Self
+Disintegration,Disintegration,Token,Status,Status,-,unplayable,-,Each turn end: take 6 damage.,Disintegration=6,Disintegration=6; max upgrades 0,,utility,token: made by other cards,None
+Dismantle,Dismantle,Ironclad,Attack,Uncommon,1,energy,1,"Hit 8(10); If foe is Vulnerable, hits twice.",Damage=8,Damage=10,Vulnerable,"Vulnerable, Replay/Echo",card reward + shop,AnyEnemy
+Distraction,Distraction,Event (any class),Skill,Event,1,energy,0,Add a random Skill to hand. Costs 0 (turn).,,,Exhaust,"Card creation, 0-cost, Skill-count",event,Self
+DodgeAndRoll,Dodge and Roll,Silent,Skill,Common,1,energy,1,"Block 4(6); next turn, Block 4(6).",Block=4,Block=6,Block,generic defence,card reward + shop,Self
+Dominate,Dominate,Ironclad,Skill,Rare,1,energy,1,Vulnerable 1(2) on target; +1 Strength per Vulnerable on it.,Vulnerable=1; StrengthPerVulnerable=1,Vulnerable=2; StrengthPerVulnerable=1,"Exhaust, Strength, Vulnerable","Strength, Vulnerable",card reward + shop,AnyEnemy
+DoubleEnergy,Double Energy,Defect,Skill,Uncommon,1,energy,0,Double Energy.,,,"Exhaust, Energy",Energy,card reward + shop,Self
+Doubt,Doubt,Curse,Curse,Curse,-,unplayable,-,"Each turn end: if this is in hand, gain 1 Weak.",Weak=1,Weak=1; max upgrades 0,"Unplayable, Weak",Weak/Debuff,curse: events / relic costs / Ascender's Bane,None
+Dowsing,Dowsing,Quest,Quest,Quest,-,unplayable,-,Quest: after 5 more ? rooms it turns into Abundance.,Rooms=5,Rooms=5; max upgrades 0,Unplayable,utility,quest item from an event,None
+DrainPower,Drain Power,Necrobinder,Attack,Common,1,energy,1,Hit 10(12); 2(3) random discard cards get upgraded.,Damage=10; Cards=2,Damage=12; Cards=3,"Upgrade, Discard",Discard/Sly,card reward + shop,AnyEnemy
+DramaticEntrance,Dramatic Entrance,Colorless (any class),Attack,Uncommon,0,energy,0,Hit all foes 11(15).,Damage=11,Damage=15,"Exhaust, Innate",generic damage,colorless: shop / discover / events,AllEnemies
+Dredge,Dredge,Necrobinder,Skill,Uncommon,1,energy,1,Put 3 cards from discard to hand.,Cards=3,Cards=3; +Retain,"Exhaust, +Retain(upg), Discard",Discard/Sly,card reward + shop,Self
+DrumOfBattle,Drum of Battle,Ironclad,Skill,Uncommon,1,energy,1,"Draw 2; if exhausted, +2(3) energy.",Cards=2; Energy=2,Cards=2; Energy=3,Draw,"Exhaust, Card draw",card reward + shop,Self
+DualWield,Dual Wield,Event (any class),Skill,Event,1,energy,1,Copy an Attack or Power in hand.,Cards=1,Cards=2,,"Card creation, Power-play",event,Self
+Dualcast,Dualcast,Defect,Skill,Basic,1,energy,0,Evoke rightmost Orb twice.,,,"Evoke, Orb","Orbs, Replay/Echo",starter deck,Self
+DyingStar,Dying Star,Regent,Attack,Rare,1E+3*,energy+stars,1E+3*,Hit all foes 9(11). all foes lose 9(11) Strength (turn).,Damage=9; StrengthLoss=9,Damage=11; StrengthLoss=11,"Ethereal, Strength","Strength, Ethereal, Stars",card reward + shop,AllEnemies
+EchoForm,Echo Form,Defect,Power,Rare,3,energy,3,First card each turn plays twice.,EchoForm=1,EchoForm=1; loses Ethereal,"Ethereal, -Ethereal(upg)","Replay/Echo, Ethereal",card reward + shop,Self
+EchoingSlash,Echoing Slash,Silent,Attack,Uncommon,1,energy,1,Hit all foes 10(13); repeats once per kill.,Damage=10,Damage=13,,generic damage,card reward + shop,AllEnemies
+Eidolon,Eidolon,Necrobinder,Skill,Rare,2,energy,1,Replay every Ethereal card in the exhaust pile.,,,"Exhaust, Ethereal","Exhaust, Ethereal",card reward + shop,Self
+EndOfDays,End of Days,Necrobinder,Skill,Rare,3,energy,3,Doom 29(37) on all foes; anyone with Doom >= HP dies.,Doom=29,Doom=37,"Doom, HP",Doom,card reward + shop,AllEnemies
+EnergySurge,Energy Surge,Defect,Skill,Uncommon,1,energy,1,ALL players +2(3) energy.,Energy=2,Energy=3,Exhaust,Co-op,card reward + shop,AllAllies
+EnfeeblingTouch,Enfeebling Touch,Necrobinder,Skill,Uncommon,1,energy,1,foe loses 8(11) Strength (turn).,StrengthLoss=8,StrengthLoss=11,"Ethereal, Strength","Strength, Ethereal",card reward + shop,AnyEnemy
+Enlightenment,Enlightenment,Event (any class),Skill,Event,0,energy,0,Hand costs at most 1 this turn.,,,Exhaust,generic defence,event,Self
+Enthralled,Enthralled,Curse,Curse,Curse,2,energy,2,"Curse: while in hand, must be played first.",,max upgrades 0,Eternal,utility,curse: events / relic costs / Ascender's Bane,None
+Entrench,Entrench,Event (any class),Skill,Event,2,energy,1,Double Block.,,,Block,Block-scaling,event,Self
+Entropy,Entropy,Colorless (any class),Power,Rare,1,energy,1,Each turn start: Transform 1 card in hand.,Cards=1,Cards=1; +Innate,"+Innate(upg), Transform",Card creation,colorless: shop / discover / events,Self
+Envenom,Envenom,Silent,Power,Rare,2,energy,2,Unblocked Attack damage adds 1(2) Poison.,Envenom=1,Envenom=2,Poison,Poison,card reward + shop,Self
+Equilibrium,Equilibrium,Colorless (any class),Skill,Uncommon,2,energy,2,Block 13(16); Retain Hand (turn).,Block=13; Equilibrium=1,Block=16; Equilibrium=1,"Block, Retain",Retain,colorless: shop / discover / events,Self
+Eradicate,Eradicate,Necrobinder,Attack,Rare,X,energy,X,Hit 11(14) xX.,Damage=11,Damage=14,"Retain, X-cost",X-cost,card reward + shop,AnyEnemy
+EscapePlan,Escape Plan,Silent,Skill,Uncommon,0,energy,0,Draw 1; Block 3(5) if it was a Skill.,Block=3,Block=5,"Block, Draw","Card draw, Skill-count",card reward + shop,Self
+EternalArmor,Eternal Armor,Colorless (any class),Power,Rare,3,energy,3,+9(12) Plating.,Plating=9,Plating=12,Plating,utility,colorless: shop / discover / events,Self
+EvilEye,Evil Eye,Ironclad,Skill,Uncommon,1,energy,1,Block 8(11); doubled if you exhausted a card this turn.,Block=8,Block=11,Block,Exhaust,card reward + shop,Self
+ExpectAFight,Expect a Fight,Ironclad,Skill,Uncommon,3,energy,3,"Block 15, +5(8) per Strength.",CalculationBase=15; CalculationExtra=5,CalculationBase=16; CalculationExtra=8,"Strength, Block",Strength,card reward + shop,Self
+Expertise,Expertise,Silent,Skill,Uncommon,1,energy,1,Draw 2(3); They gain Retain (turn).,Cards=2,Cards=3,"Retain, Draw","Card draw, Retain",card reward + shop,Self
+Expose,Expose,Silent,Skill,Uncommon,0,energy,0,Strip target's Artifact and Block; Vulnerable 2(3).,=2,=3,"Exhaust, Vulnerable, Block, Artifact","Block-scaling, Vulnerable",card reward + shop,AnyEnemy
+Exterminate,Exterminate,Event (any class),Attack,Event,1,energy,1,"Hit all foes 3(4), 4x.",Damage=3; Repeat=4,Damage=4; Repeat=4,,generic damage,event,AllEnemies
+Fade,Fade,Silent,Skill,Uncommon,0,energy,0,Co-op: ally +6(9) Dexterity this turn.,Dexterity=6,Dexterity=9,"Retain, Dexterity",generic defence,card reward + shop,AnyAlly
+FallingStar,Falling Star,Regent,Attack,Basic,2*,stars,2*,Hit 8(12); Weak 1 on target; Vulnerable 1 on target.,Damage=8; Vulnerable=1; Weak=1,Damage=12; Vulnerable=1; Weak=1,"Vulnerable, Weak","Vulnerable, Weak/Debuff, Stars",starter deck,AnyEnemy
+FanOfKnives,Fan of Knives,Silent,Power,Rare,2,energy,2,Shivs now hit all foes; Add 4(5) Shivs to hand.,Shivs=4,Shivs=5,Shiv,Shiv,card reward + shop,Self
+Fasten,Fasten,Colorless (any class),Power,Uncommon,1,energy,1,Defend cards give +4(6) Block.,ExtraBlock=4,ExtraBlock=6,Block,Block-scaling,colorless: shop / discover / events,Self
+Fear,Fear,Necrobinder,Attack,Common,1,energy,1,Hit 7(8); Vulnerable 1(2) on target.,Damage=7; Vulnerable=1,Damage=8; Vulnerable=2,"Ethereal, Vulnerable","Vulnerable, Ethereal",card reward + shop,AnyEnemy
+Feed,Feed,Ironclad,Attack,Rare,1,energy,1,"Hit 10(12); on a kill, +3(4) max HP.",Damage=10; MaxHp=3,Damage=12; MaxHp=4,"Exhaust, HP",Max HP,card reward + shop,AnyEnemy
+FeedingFrenzy,Feeding Frenzy,Event (any class),Skill,Event,0,energy,0,+5(7) Strength (turn).,Strength=5,Strength=7,Strength,Strength,event,Self
+FeelNoPain,Feel No Pain,Ironclad,Power,Uncommon,1,energy,1,Each exhausted card gives Block 3(4).,=3,=4,Block,Exhaust,card reward + shop,Self
+Feral,Feral,Defect,Power,Uncommon,2,energy,1,First 0-cost Attack each turn returns to hand.,Feral=1,Feral=1,,Energy,card reward + shop,Self
+Fetch,Fetch,Necrobinder,Attack,Uncommon,0,energy,0,Osty hits 3(6); draw 1 on the first play this turn.,OstyDamage=3; Cards=1,OstyDamage=6; Cards=1,Osty,"Card draw, Osty",card reward + shop,AnyEnemy
+FiendFire,Fiend Fire,Ironclad,Attack,Rare,2,energy,2,Exhaust Hand; hit 7(10) for each card Exhausted.,Damage=7,Damage=10,Exhaust,Exhaust,card reward + shop,AnyEnemy
+FightMe,Fight Me!,Ironclad,Attack,Uncommon,2,energy,2,hit 5(6) twice; +3(4) Strength; foe gains 1 Strength.,Damage=5; Repeat=2; Strength=3; EnemyStrength=1,Damage=6; Repeat=2; Strength=4; EnemyStrength=1,Strength,"Strength, Replay/Echo",card reward + shop,AnyEnemy
+FightThrough,Fight Through,Defect,Skill,Uncommon,1,energy,1,Block 13(17); Add 2 Wounds to discard.,Block=13,Block=17,"Block, Discard, Wound",Discard/Sly,card reward + shop,Self
+Finesse,Finesse,Colorless (any class),Skill,Uncommon,0,energy,0,Block 4(7); Draw 1.,Block=4; Cards=1,Block=7; Cards=1,"Block, Draw",Card draw,colorless: shop / discover / events,Self
+Finisher,Finisher,Silent,Attack,Uncommon,1,energy,1,Hit 6(8) per Attack already played this turn.,Damage=6; CalculationBase=0; CalculationExtra=1,Damage=8; CalculationBase=0; CalculationExtra=1,,Attack-count,card reward + shop,AnyEnemy
+Fisticuffs,Fisticuffs,Colorless (any class),Attack,Uncommon,1,energy,1,Hit 7(9); Block equal to the damage done.,Damage=7,Damage=9,Block,Block-scaling,colorless: shop / discover / events,AnyEnemy
+FlakCannon,Flak Cannon,Defect,Attack,Rare,2,energy,2,Exhaust ALL Status cards; hit 8(11) to a random foe for each card Exhausted.,Damage=8; CalculationBase=0; CalculationExtra=1,Damage=11; CalculationBase=0; CalculationExtra=1,"Exhaust, Status","Exhaust, Status-engine",card reward + shop,RandomEnemy
+FlameBarrier,Flame Barrier,Ironclad,Skill,Uncommon,2,energy,2,"Block 12(16); When you are attacked (turn), hit 4(6) back.",Block=12; DamageBack=4,Block=16; DamageBack=6,Block,generic defence,card reward + shop,Self
+Flanking,Flanking,Silent,Skill,Rare,2,energy,1,Co-op: target takes double attack damage from allies this turn.,,,,Co-op,card reward + shop,AnyEnemy
+FlashOfSteel,Flash of Steel,Colorless (any class),Attack,Uncommon,0,energy,0,Hit 5(8); Draw 1.,Damage=5; Cards=1,Damage=8; Cards=1,Draw,Card draw,colorless: shop / discover / events,AnyEnemy
+Flatten,Flatten,Necrobinder,Attack,Common,2,energy,2,Osty hits 12(16); free if Osty already attacked this turn.,OstyDamage=12,OstyDamage=16,Osty,"Energy, Osty, 0-cost",card reward + shop,AnyEnemy
+Flechettes,Flechettes,Silent,Attack,Uncommon,1,energy,1,hit 5(7) for each Skill in hand.,Damage=5; CalculationBase=0; CalculationExtra=1,Damage=7; CalculationBase=0; CalculationExtra=1,,Skill-count,card reward + shop,AnyEnemy
+FlickFlack,Flick-Flack,Silent,Attack,Common,1,energy,1,Hit all foes 7(9).,Damage=7,Damage=9,Sly,Discard/Sly,card reward + shop,AllEnemies
+FocusedStrike,Focused Strike,Defect,Attack,Common,1,energy,1,Hit 9(11); +1(2) Focus (turn).,Damage=9; Focus=1,Damage=11; Focus=2,Focus,Focus,card reward + shop,AnyEnemy
+Folly,Folly,Curse,Curse,Curse,-,unplayable,-,Curse: a dead draw.,,max upgrades 0,,utility,curse: events / relic costs / Ascender's Bane,None
+Footwork,Footwork,Silent,Power,Uncommon,1,energy,1,+2(3) Dexterity.,Dexterity=2,Dexterity=3,Dexterity,utility,card reward + shop,Self
+ForbiddenGrimoire,Forbidden Grimoire,Necrobinder,Power,Ancient,2,energy,1,"After each fight, may cut a card from the deck.",,,Eternal,utility,Ancient (act-start boon),Self
+ForegoneConclusion,Foregone Conclusion,Regent,Skill,Rare,1,energy,1,"Next turn, pick 2(3) cards from draw pile to hand.",Cards=2,Cards=3,Draw,Card draw,card reward + shop,Self
+ForgottenRitual,Forgotten Ritual,Ironclad,Skill,Uncommon,1,energy,1,+3(4) energy.,Energy=3,Energy=4,Exhaust,generic defence,card reward + shop,Self
+FranticEscape,Frantic Escape,Status,Status,Status,1,energy,1,"Event fight: step away, Sandpit +1, this card costs 1 more.",,max upgrades 0,,utility,status: made by enemies / cards,Self
+Friendship,Friendship,Necrobinder,Power,Uncommon,1,energy,1,Lose 2(1) Strength; +1 energy at start of each turn.,Strength=2; Energy=1,Strength=1; Energy=1,Strength,"Strength, Energy",card reward + shop,Self
+Ftl,FTL,Defect,Attack,Uncommon,0,energy,0,Hit 5(6); draw 1 if under 3(4) cards played this turn.,Damage=5; PlayMax=3; Cards=1,Damage=6; PlayMax=4; Cards=1,,Card draw,card reward + shop,AnyEnemy
+Fuel,Fuel,Token,Skill,Token,0,energy,0,+1(2) energy.,Energy=1,Energy=2,Exhaust,generic defence,token: made by other cards,Self
+Furnace,Furnace,Regent,Power,Uncommon,1,energy,1,Each turn start: Forge 5(7).,Forge=5,Forge=7,Forge,Forge/Blade,card reward + shop,Self
+Fusion,Fusion,Defect,Skill,Uncommon,1,energy,1,Channel Plasma x1.,,loses Exhaust,"Exhaust, -Exhaust(upg), Channel, Plasma",Orb-Plasma/Glass,card reward + shop,Self
+GammaBlast,Gamma Blast,Regent,Attack,Uncommon,3*,stars,3*,Hit 13(18); Weak 2 on target; Vulnerable 2 on target.,Damage=13; Vulnerable=2; Weak=2,Damage=18; Vulnerable=2; Weak=2,"Vulnerable, Weak","Vulnerable, Weak/Debuff, Stars",card reward + shop,AnyEnemy
+GangUp,Gang Up,Colorless (any class),Attack,Uncommon,1,energy,1,"Co-op: hit {B}, +5(7) per ally attack on that foe this turn.",CalculationBase=5; ExtraDamage=5,CalculationBase=5; ExtraDamage=7,,Co-op,colorless: shop / discover / events,AnyEnemy
+GatherLight,Gather Light,Regent,Skill,Common,1,energy,1,Block 8(11); Gain 1 stars.,Block=8; Stars=1,Block=11; Stars=1,"Block, Stars",Stars,card reward + shop,Self
+Genesis,Genesis,Regent,Power,Rare,2,energy,2,Each turn start: gain 2(3) stars.,StarsPerTurn=2,StarsPerTurn=3,Stars,Stars,card reward + shop,Self
+GeneticAlgorithm,Genetic Algorithm,Defect,Skill,Rare,1,energy,1,Block X; this card's Block grows +3(4) for good.,Increase=3,Increase=4,"Exhaust, Block",generic defence,card reward + shop,Self
+GiantRock,Giant Rock,Token,Attack,Token,1,energy,1,Hit 20(24).,Damage=20,Damage=24,,generic damage,token: made by other cards,AnyEnemy
+Glacier,Glacier,Defect,Skill,Uncommon,2,energy,2,Block 6(9); Channel Frost x2.,Block=6,Block=9,"Block, Channel, Frost",Orb-Frost,card reward + shop,Self
+Glasswork,Glasswork,Defect,Skill,Uncommon,1,energy,1,Block 5(8); Channel Glass x1.,Block=5,Block=8,"Block, Channel, Glass",Orb-Plasma/Glass,card reward + shop,Self
+Glimmer,Glimmer,Regent,Skill,Uncommon,1,energy,1,Draw 3(4); Put 1 card from hand on top of Draw Pile.,Cards=3; PutBack=1,Cards=4; PutBack=1,Draw,Card draw,card reward + shop,Self
+GlimpseBeyond,Glimpse Beyond,Necrobinder,Skill,Rare,1,energy,1,Co-op: each player shuffles 3(4) Souls into draw pile.,Cards=3,Cards=4,"Exhaust, Soul, Draw","Card draw, Soul, Co-op",card reward + shop,AllAllies
+Glitterstream,Glitterstream,Regent,Skill,Common,2,energy,2,"Block 11(13); next turn, Block 5(7).",Block=11; BlockNextTurn=5,Block=13; BlockNextTurn=7,Block,generic defence,card reward + shop,Self
+Glow,Glow,Regent,Skill,Common,1,energy,1,"+1(2) stars, draw 1 now and 1 next turn.",Stars=1; Cards=1,Stars=2; Cards=1,"Stars, Draw","Card draw, Stars",card reward + shop,Self
+GoForTheEyes,Go for the Eyes,Defect,Attack,Common,0,energy,0,"Hit 3(4); If foe intends to attack, Weak 1(2) on target.",Damage=3; Weak=1,Damage=4; Weak=2,Weak,Weak/Debuff,card reward + shop,AnyEnemy
+GoldAxe,Gold Axe,Colorless (any class),Attack,Rare,1,energy,1,Hit 1 per card played this fight.,CalculationBase=0; ExtraDamage=1,CalculationBase=0; ExtraDamage=1; +Retain,+Retain(upg),generic damage,colorless: shop / discover / events,AnyEnemy
+GrandFinale,Grand Finale,Silent,Attack,Rare,0,energy,0,Only with an empty draw pile: hit all foes 60(75).,Damage=60,Damage=75,Draw,Card draw,card reward + shop,AllEnemies
+GraveWarden,Grave Warden,Necrobinder,Skill,Common,1,energy,1,Block 8(11); Add a Soul to draw pile.,Block=8; Cards=1,Block=11; Cards=1,"Block, Soul, Draw","Card draw, Soul",card reward + shop,Self
+Graveblast,Graveblast,Necrobinder,Attack,Common,1,energy,1,Hit 4(6); Put a card from discard to hand.,Damage=4,Damage=6; loses Exhaust,"Exhaust, -Exhaust(upg), Discard",Discard/Sly,card reward + shop,AnyEnemy
+Greed,Greed,Curse,Curse,Curse,-,unplayable,-,Dead draw that can never be removed.,,max upgrades 0,"Eternal, Unplayable",utility,curse: events / relic costs / Ascender's Bane,None
+Guards,GUARDS!!!,Regent,Skill,Rare,2,energy,2,Turn any number of hand cards into Minion Sacrifice.,,,"Exhaust, Transform, Minion",Card creation,card reward + shop,Self
+GuidingStar,Guiding Star,Regent,Attack,Common,1E+1*,energy+stars,1E+1*,Hit 12(13); draw 2(3) next turn.,Damage=12; Cards=2,Damage=13; Cards=3,,"Card draw, Stars",card reward + shop,AnyEnemy
+Guilty,Guilty,Curse,Curse,Curse,-,unplayable,-,Removed from Deck after 5 combats.,Combats=5,Combats=5; max upgrades 0,Unplayable,utility,curse: events / relic costs / Ascender's Bane,None
+GunkUp,Gunk Up,Defect,Attack,Common,1,energy,1,Hit 4(5) x3; Add a Slimed to discard.,Damage=4; Repeat=3,Damage=5; Repeat=3,"Discard, Slimed",Discard/Sly,card reward + shop,AnyEnemy
+Hailstorm,Hailstorm,Defect,Power,Uncommon,1,energy,1,"Each turn end: if you have Frost, Hit all foes 6(8).",Hailstorm=6,Hailstorm=8,Frost,Orb-Frost,card reward + shop,Self
+HammerTime,Hammer Time,Regent,Power,Rare,2,energy,1,Co-op: your Forge also forges for all allies.,,,Forge,"Forge/Blade, Co-op",card reward + shop,Self
+HandOfGreed,Hand of Greed,Colorless (any class),Attack,Rare,2,energy,2,Hit 20(25); +20(25) gold on a kill.,Damage=20; Gold=20,Damage=25; Gold=25,Gold,Gold/Economy,colorless: shop / discover / events,AnyEnemy
+HandTrick,Hand Trick,Silent,Skill,Uncommon,1,energy,1,Block 7(10); give a Skill in hand Sly this turn.,Block=7,Block=10,"Block, Sly","Discard/Sly, Skill-count",card reward + shop,Self
+Hang,Hang,Necrobinder,Attack,Rare,1,energy,1,Hit 10(13); all Hangs do double to that foe from now on.,Damage=10,Damage=13,,generic damage,card reward + shop,AnyEnemy
+Haunt,Haunt,Necrobinder,Power,Uncommon,1,energy,1,On each Soul played: a random foe loses 7(9) HP.,HpLoss=7,HpLoss=9,"Soul, HP",Soul,card reward + shop,Self
+Havoc,Havoc,Ironclad,Skill,Common,1,energy,0,"Play the top draw card, then exhaust it.",,,"Exhaust, Draw","Exhaust, Card draw",card reward + shop,Self
+Haze,Haze,Silent,Skill,Uncommon,2,energy,2,"All foes: Poison 4(6), Weak 1(2).",Poison=4; Weak=1,Poison=6; Weak=2,"Weak, Poison","Weak/Debuff, Poison",card reward + shop,AllEnemies
+Headbutt,Headbutt,Ironclad,Attack,Common,1,energy,1,Hit 9(12); Put a card from discard on top of Draw Pile.,Damage=9,Damage=12,"Discard, Draw","Discard/Sly, Card draw",card reward + shop,AnyEnemy
+HeavenlyDrill,Heavenly Drill,Regent,Attack,Rare,X,energy,X,Hit 8(10) X times; X doubles at 4+.,Damage=8; Energy=4,Damage=10; Energy=4,X-cost,X-cost,card reward + shop,AnyEnemy
+Hegemony,Hegemony,Regent,Attack,Uncommon,2,energy,2,"Hit 15(18); next turn, +2(3) energy.",Damage=15; Energy=2,Damage=18; Energy=3,,generic damage,card reward + shop,AnyEnemy
+HeirloomHammer,Heirloom Hammer,Regent,Attack,Rare,2,energy,2,Hit 20(25); copy a colorless card in hand.,Damage=20; Repeat=1,Damage=25; Repeat=1,Colorless,"Card creation, Colorless",card reward + shop,AnyEnemy
+HelixDrill,Helix Drill,Defect,Attack,Rare,0,energy,0,Hit 3(5) for every energy other cards used this turn.,Damage=3; CalculationBase=0; CalculationExtra=1,Damage=5; CalculationBase=0; CalculationExtra=1,,Energy,card reward + shop,AnyEnemy
+HelloWorld,Hello World,Event (any class),Power,Event,1,energy,1,Turn start: a random Common to hand.,,+Innate,+Innate(upg),Card creation,event,Self
+Hellraiser,Hellraiser,Ironclad,Power,Rare,2,energy,1,"Drawn ""Strike"" cards auto-fire at a random foe.",,,,Card draw,card reward + shop,Self
+Hemokinesis,Hemokinesis,Ironclad,Attack,Uncommon,1,energy,1,Pay 2 HP; Hit 15(20).,HpLoss=2; Damage=15,HpLoss=2; Damage=20,HP,Self-damage,card reward + shop,AnyEnemy
+Hibernate,Hibernate,Defect,Skill,Uncommon,2,energy,2,Channel 2(3) Frost; Frost shields all allies this turn.,Repeat=2,Repeat=3,"Block, Channel, Frost","Orb-Frost, Co-op",card reward + shop,Self
+HiddenCache,Hidden Cache,Regent,Skill,Common,1,energy,1,"+1 star now, +3(4) stars next turn.",Stars=1; StarNextTurn=3,Stars=1; StarNextTurn=4,Stars,Stars,card reward + shop,Self
+HiddenDaggers,Hidden Daggers,Silent,Skill,Uncommon,0,energy,0,Discard 2; Add 2 Shivs to hand.,Cards=2; Shivs=2,Cards=2; Shivs=2,"Shiv, Discard","Shiv, Discard/Sly",card reward + shop,Self
+HiddenGem,Hidden Gem,Colorless (any class),Skill,Rare,1,energy,1,A random draw-pile card gets Replay 2(3).,Replay=2,Replay=3,"Replay, Draw","Card draw, Replay/Echo",colorless: shop / discover / events,Self
+HighFive,High Five,Necrobinder,Attack,Uncommon,2,energy,2,Osty hits all foes 11(13) and adds Vulnerable 2(3).,OstyDamage=11; Vulnerable=2,OstyDamage=13; Vulnerable=3,"Vulnerable, Osty","Vulnerable, Osty",card reward + shop,AllEnemies
+Hologram,Hologram,Defect,Skill,Common,1,energy,1,Block 3(5); Put a card from discard to hand.,Block=3,Block=5; loses Exhaust,"Exhaust, -Exhaust(upg), Block, Discard",Discard/Sly,card reward + shop,Self
+Hotfix,Hotfix,Defect,Skill,Common,0,energy,0,+2 Focus (turn).,Focus=2,Focus=2; loses Exhaust,"Exhaust, -Exhaust(upg), Focus",Focus,card reward + shop,Self
+HowlFromBeyond,Howl from Beyond,Ironclad,Attack,Uncommon,3,energy,3,"Hit all foes 18(24); Each turn end: if this is in Exhaust Pile, play it.",Damage=18,Damage=24,Exhaust,Exhaust,card reward + shop,AllEnemies
+HuddleUp,Huddle Up,Colorless (any class),Skill,Uncommon,1,energy,1,Co-op: everyone draws 2(3).,Cards=2,Cards=3,Exhaust,"Card draw, Co-op",colorless: shop / discover / events,AllAllies
+Hyperbeam,Hyperbeam,Defect,Attack,Rare,2,energy,2,Hit all foes 24(30); Lose 3 Focus (turn).,Damage=24; Focus=3,Damage=30; Focus=3,Focus,Focus,card reward + shop,AllEnemies
+IAmInvincible,I Am Invincible,Regent,Skill,Rare,1,energy,1,Block 10(13); auto-plays at turn end if it sits on top of the draw pile.,Block=10,Block=13,"Block, Draw",Card draw,card reward + shop,Self
+IceLance,Ice Lance,Defect,Attack,Rare,3,energy,3,Hit 19(24); Channel Frost x3.,Damage=19; Repeat=3,Damage=24; Repeat=3,"Channel, Frost",Orb-Frost,card reward + shop,AnyEnemy
+Ignition,Ignition,Defect,Skill,Uncommon,1,energy,1,Another player Channels Plasma.,,loses Exhaust,"Exhaust, -Exhaust(upg), Channel, Plasma",Orb-Plasma/Glass,card reward + shop,AnyAlly
+ImitationLearning,Imitation Learning,Defect,Skill,Rare,1,energy,1,Co-op: mirror an ally's next 2(3) Powers.,ImitationLearning=2,ImitationLearning=3,Exhaust,"Power-play, Co-op",card reward + shop,AnyAlly
+Impatience,Impatience,Colorless (any class),Skill,Uncommon,0,energy,0,Draw 2(3) if no Attack is in hand.,Cards=2,Cards=3,,Card draw,colorless: shop / discover / events,Self
+Impervious,Impervious,Ironclad,Skill,Rare,2,energy,2,Block 30(40).,Block=30,Block=40,"Exhaust, Block",generic defence,card reward + shop,Self
+Infection,Infection,Status,Status,Status,-,unplayable,-,"Each turn end: if this is in hand, take 3 damage.",Damage=3,Damage=3; max upgrades 0,Unplayable,utility,status: made by enemies / cards,None
+InfernalBlade,Infernal Blade,Ironclad,Skill,Uncommon,1,energy,0,Add a random Attack to hand. Costs 0 (turn).,,,Exhaust,"Card creation, 0-cost",card reward + shop,Self
+Inferno,Inferno,Ironclad,Power,Uncommon,1,energy,1,"Each turn start: Pay 1 HP; When you lose HP on turn, Hit all foes 6(9).",Inferno=6,Inferno=9,HP,Self-damage,card reward + shop,Self
+InfiniteBlades,Infinite Blades,Silent,Power,Uncommon,1,energy,1,Each turn start: add 1 Shiv to hand.,,+Innate,"+Innate(upg), Shiv",Shiv,card reward + shop,Self
+Inflame,Inflame,Ironclad,Power,Uncommon,1,energy,1,+2(3) Strength.,Strength=2,Strength=3,Strength,Strength,card reward + shop,Self
+Injury,Injury,Curse,Curse,Curse,-,unplayable,-,Dead draw.,,max upgrades 0,Unplayable,utility,curse: events / relic costs / Ascender's Bane,None
+Intercept,Intercept,Colorless (any class),Skill,Uncommon,1,energy,1,Co-op: Block 9(13); take all attacks aimed at allies this turn.,Block=9,Block=13,Block,Co-op,colorless: shop / discover / events,AnyAlly
+Invoke,Invoke,Necrobinder,Skill,Common,1,energy,1,"Next turn: +2(3) energy, Summon 2(3).",Summon=2; Energy=2,Summon=3; Energy=3,Summon,Summon,card reward + shop,Self
+IronWave,Iron Wave,Ironclad,Attack,Common,1,energy,1,Block 5(7); Hit 5(7).,Damage=5; Block=5,Damage=7; Block=7,Block,generic damage,card reward + shop,AnyEnemy
+Iteration,Iteration,Defect,Power,Uncommon,1,energy,1,First Status drawn each turn draws 2(3) more.,Iteration=2,Iteration=3,Status,"Card draw, Status-engine",card reward + shop,Self
+JackOfAllTrades,Jack of All Trades,Colorless (any class),Skill,Uncommon,0,energy,0,1(2) random colorless card(s) to hand.,Cards=1,Cards=2,"Exhaust, Colorless","Card creation, Colorless",colorless: shop / discover / events,Self
+Jackpot,Jackpot,Colorless (any class),Attack,Rare,3,energy,3,Hit 25(30); 3 random 0-cost cards to hand.,Damage=25; Cards=3,Damage=30; Cards=3,,"Energy, Card creation",colorless: shop / discover / events,AnyEnemy
+Juggernaut,Juggernaut,Ironclad,Power,Rare,2,energy,2,"When you gain Block, 6(8) dmg to a random foe.",Juggernaut=6,Juggernaut=8,Block,utility,card reward + shop,Self
+Juggling,Juggling,Ironclad,Power,Uncommon,1,energy,1,Third Attack each turn gets copied to hand.,,+Innate,+Innate(upg),Card creation,card reward + shop,Self
+KinglyKick,Kingly Kick,Regent,Attack,Uncommon,4,energy,4,Hit 27(35); each draw makes it 1 cheaper.,Damage=27,Damage=35,,Card draw,card reward + shop,AnyEnemy
+KinglyPunch,Kingly Punch,Regent,Attack,Uncommon,1,energy,1,Hit 8(10); each draw adds +4(6) dmg this fight.,Damage=8; Increase=4,Damage=10; Increase=6,,Card draw,card reward + shop,AnyEnemy
+KnifeTrap,Knife Trap,Silent,Skill,Rare,2,energy,2,Play every Shiv in Exhaust Pile on foe.,CalculationBase=0; CalculationExtra=1,CalculationBase=0; CalculationExtra=1,"Shiv, Exhaust","Exhaust, Shiv",card reward + shop,AnyEnemy
+Knockdown,Knockdown,Colorless (any class),Attack,Rare,3,energy,3,Co-op: hit 10(14); target takes double from allies this turn.,Damage=10; Knockdown=2,Damage=14; Knockdown=3,,Co-op,colorless: shop / discover / events,AnyEnemy
+KnockoutBlow,Knockout Blow,Regent,Attack,Uncommon,3,energy,3,"Hit 30(38); If this kills a foe, gain 5 stars.",Damage=30; Stars=5,Damage=38; Stars=5,Stars,Stars,card reward + shop,AnyEnemy
+KnowThyPlace,Know Thy Place,Regent,Skill,Common,0,energy,0,Weak 1 on target; Vulnerable 1 on target.,Weak=1; Vulnerable=1,Weak=1; Vulnerable=1; loses Exhaust,"Exhaust, -Exhaust(upg), Vulnerable, Weak","Vulnerable, Weak/Debuff",card reward + shop,AnyEnemy
+LanternKey,Lantern Key,Quest,Quest,Quest,-,unplayable,-,Quest key: opens a special event next act.,,max upgrades 0,Unplayable,utility,quest item from an event,Self
+Largesse,Largesse,Regent,Skill,Uncommon,0,energy,0,Co-op: an ally gets a random colorless card.,,,Colorless,Colorless,card reward + shop,AnyAlly
+LeadingStrike,Leading Strike,Silent,Attack,Common,1,energy,1,Hit 3(6); Add 2 Shivs to hand.,Shivs=2; Damage=3,Shivs=2; Damage=6,Shiv,Shiv,card reward + shop,AnyEnemy
+Leap,Leap,Defect,Skill,Common,1,energy,1,Block 9(12).,Block=9,Block=12,Block,generic defence,card reward + shop,Self
+LegSweep,Leg Sweep,Silent,Skill,Uncommon,2,energy,2,Weak 2(3) on target; Block 11(14).,Block=11; Weak=2,Block=14; Weak=3,"Weak, Block",Weak/Debuff,card reward + shop,AnyEnemy
+LegionOfBone,Legion of Bone,Necrobinder,Skill,Uncommon,2,energy,2,Co-op: every player Summons 6(8).,Summon=6,Summon=8,Summon,"Summon, Co-op",card reward + shop,AllAllies
+Lethality,Lethality,Necrobinder,Power,Uncommon,1,energy,1,First Attack each turn +50(75)% dmg.,Lethality=50,Lethality=75,Ethereal,Ethereal,card reward + shop,Self
+Lift,Lift,Colorless (any class),Skill,Uncommon,1,energy,1,Co-op: ally gets Block 11(16).,Block=11,Block=16,Block,Co-op,colorless: shop / discover / events,AnyAlly
+LightningRod,Lightning Rod,Defect,Skill,Common,1,energy,1,Block 4(7); channel 1 Lightning at each of the next 4(7) turn starts.,Block=4; LightningRod=2,Block=7; LightningRod=2,"Block, Channel, Lightning",Orb-Lightning,card reward + shop,Self
+Loop,Loop,Defect,Power,Uncommon,1,energy,1,Each turn start: trigger passive ability of rightmost Orb.,Loop=1,Loop=2,Orb,Orbs,card reward + shop,Self
+Luminesce,Luminesce,Token,Skill,Token,0,energy,0,+2(3) energy.,Energy=2,Energy=3,"Exhaust, Retain",generic defence,token: made by other cards,Self
+LunarBlast,Lunar Blast,Regent,Attack,Uncommon,0,energy,0,Hit 4(5) per Skill played earlier this turn.,Damage=4; CalculationBase=0; CalculationExtra=1,Damage=5; CalculationBase=0; CalculationExtra=1,,Skill-count,card reward + shop,AnyEnemy
+MachineLearning,Machine Learning,Defect,Power,Rare,1,energy,1,Each turn start: draw 1 extra card.,Cards=1,Cards=1; +Innate,+Innate(upg),Card draw,card reward + shop,Self
+MadScience,Mad Science,Event (any class),Attack,Event,1,energy,1,"Event-built card: choose Attack (hit 12, or 3 hits) / Skill (Block 8) / Power, plus one rider (Weak+Vuln 2, choke 6, +2E, draw 3, Str/Dex 2...).",Damage=12; Block=8; SappingWeak=2; SappingVulnerable=2; ViolenceHits=3; ChokingDamage=6; EnergizedEnergy=2; WisdomCards=3; ExpertiseStrength=2; ExpertiseDexterity=2; CuriousReduction=1,Damage=12; Block=8; SappingWeak=2; SappingVulnerable=2; ViolenceHits=3; ChokingDamage=6; EnergizedEnergy=2; WisdomCards=3; ExpertiseStrength=2; ExpertiseDexterity=2; CuriousReduction=1; +Innate,"+Innate(upg), Block",generic damage,event,AnyEnemy
+MakeItSo,Make It So,Regent,Attack,Rare,0,energy,0,Hit 6(9); returns to hand after every 3rd Skill in a turn.,Damage=6; Cards=3,Damage=9; Cards=3,,Skill-count,card reward + shop,AnyEnemy
+Malaise,Malaise,Silent,Skill,Rare,X,energy,X,foe loses X Strength. Weak X on target.,,,"Exhaust, Strength, Weak, X-cost","Strength, Weak/Debuff, X-cost",card reward + shop,AnyEnemy
+Mangle,Mangle,Ironclad,Attack,Rare,3,energy,3,Hit 20(26); foe loses 10(15) Strength (turn).,Damage=20; StrengthLoss=10,Damage=26; StrengthLoss=15,Strength,Strength,card reward + shop,AnyEnemy
+ManifestAuthority,Manifest Authority,Regent,Skill,Uncommon,1,energy,1,Block 7(8); a random colorless card to hand.,Block=7,Block=8,"Block, Colorless","Card creation, Colorless",card reward + shop,Self
+MasterOfStrategy,Master of Strategy,Colorless (any class),Skill,Rare,0,energy,0,Draw 3(4).,Cards=3,Cards=4,"Exhaust, Draw",Card draw,colorless: shop / discover / events,Self
+MasterPlanner,Master Planner,Silent,Power,Rare,2,energy,1,Skills you play gain Sly.,,,Sly,"Discard/Sly, Skill-count",card reward + shop,Self
+Maul,Maul,Event (any class),Attack,Ancient,1,energy,1,Hit 5(6) twice; all Mauls +2(3) for the fight.,Damage=5; Increase=2,Damage=6; Increase=3,,Replay/Echo,Ancient (act-start boon),AnyEnemy
+Mayhem,Mayhem,Colorless (any class),Power,Rare,2,energy,1,Each turn start: play top card of Draw Pile.,,,Draw,Card draw,colorless: shop / discover / events,Self
+Melancholy,Melancholy,Necrobinder,Skill,Uncommon,3,energy,3,Block 13(17); 1 cheaper each time anything dies.,Block=13; Energy=1,Block=17; Energy=1,Block,Energy,card reward + shop,Self
+MementoMori,Memento Mori,Silent,Attack,Uncommon,1,energy,1,"Hit {B}, +4(5) per card discarded this turn.",CalculationBase=9; ExtraDamage=4,CalculationBase=11; ExtraDamage=5,,Discard/Sly,card reward + shop,AnyEnemy
+Metamorphosis,Metamorphosis,Event (any class),Skill,Event,2,energy,2,"3(5) random Attacks into draw pile, free all fight.",Cards=3,Cards=5,"Exhaust, Draw","Card draw, Card creation, 0-cost",event,Self
+MeteorShower,Meteor Shower,Regent,Attack,Ancient,2*,stars,2*,Hit all foes 14(21); Weak 2 and Vulnerable 2 on all.,Damage=14; Vulnerable=2; Weak=2,Damage=21; Vulnerable=2; Weak=2,"Vulnerable, Weak","Vulnerable, Weak/Debuff, Stars",Ancient (act-start boon),AllEnemies
+MeteorStrike,Meteor Strike,Defect,Attack,Rare,5,energy,5,Hit 24(30); Channel Plasma x3.,Damage=24,Damage=30,"Channel, Plasma",Orb-Plasma/Glass,card reward + shop,AnyEnemy
+Midnight,Midnight,Ironclad,Attack,Rare,12,energy,12,Hit 60(72); 1 cheaper per card anyone exhausted this fight.,Damage=60,Damage=72,,"Exhaust, Energy",card reward + shop,AnyEnemy
+Mimic,Mimic,Colorless (any class),Skill,Rare,1,energy,1,Gain Block equal to Block on another player.,CalculationBase=0; CalculationExtra=1,CalculationBase=0; CalculationExtra=1; loses Exhaust,"Exhaust, -Exhaust(upg), Block","Block-scaling, Co-op",colorless: shop / discover / events,AnyAlly
+MindBlast,Mind Blast,Colorless (any class),Attack,Uncommon,1,energy,0,Deal damage equal to number of cards in draw pile.,CalculationBase=0; ExtraDamage=1,CalculationBase=0; ExtraDamage=1,"Innate, Draw",Card draw,colorless: shop / discover / events,AnyEnemy
+MindRot,Mind Rot,Token,Status,Status,-,unplayable,-,Debuff card: draw 1 less each turn.,MindRot=1,MindRot=1; max upgrades 0,Draw,Card draw,token: made by other cards,None
+MinionDiveBomb,Minion Dive Bomb,Token,Attack,Token,0,energy,0,Hit 13(16).,Damage=13,Damage=16,Exhaust,generic damage,token: made by other cards,AnyEnemy
+MinionSacrifice,Minion Sacrifice,Token,Skill,Token,0,energy,0,Block 7(10).,Block=7,Block=10,"Exhaust, Block",generic defence,token: made by other cards,Self
+MinionStrike,Minion Strike,Token,Attack,Token,0,energy,0,Hit 6(9); Draw 1.,Damage=6; Cards=1,Damage=9; Cards=1,"Exhaust, Draw",Card draw,token: made by other cards,AnyEnemy
+Mirage,Mirage,Silent,Skill,Uncommon,1,energy,1,Block equal to the total Poison on all foes.,CalculationBase=0; CalculationExtra=1,CalculationBase=0; CalculationExtra=1; loses Exhaust,"Exhaust, -Exhaust(upg), Poison, Block","Block-scaling, Poison",card reward + shop,Self
+Misery,Misery,Necrobinder,Attack,Rare,0,energy,0,Hit 7(9); Apply any debuffs on foe to ALL other foes.,Damage=7,Damage=9; +Retain,+Retain(upg),Weak/Debuff,card reward + shop,AnyEnemy
+Modded,Modded,Defect,Skill,Rare,0,energy,0,"Orb slots +1, draw 1(2); its cost rises by 1 after each play.",Repeat=1; Cards=1,Repeat=1; Cards=2,"Orb, Draw","Card draw, Orbs",card reward + shop,Self
+MoltenFist,Molten Fist,Ironclad,Attack,Common,1,energy,1,Hit 10(14); Double foe's Vulnerable.,Damage=10,Damage=14,"Exhaust, Vulnerable",Vulnerable,card reward + shop,AnyEnemy
+MomentumStrike,Momentum Strike,Defect,Attack,Common,1,energy,1,Hit 11(15); becomes 0-cost afterwards.,Damage=11,Damage=15,,Energy,card reward + shop,AnyEnemy
+MonarchsGaze,Monarch's Gaze,Regent,Power,Rare,2,energy,1,"When you attack a foe, it loses 1 Strength (turn).",StrengthLoss=1,StrengthLoss=1,Strength,Strength,card reward + shop,Self
+Monologue,Monologue,Regent,Skill,Uncommon,0,energy,0,"When you play a card (turn), +1 Strength (turn).",=1,=1; +Retain,"+Retain(upg), Strength",Strength,card reward + shop,Self
+MultiCast,Multi-Cast,Defect,Skill,Rare,X,energy,X,Evoke rightmost Orb X times.,,,"Evoke, Orb, X-cost","Orbs, X-cost",card reward + shop,Self
+Murder,Murder,Silent,Attack,Rare,3,energy,2,"Hit {B}, +1 per card drawn this fight.",CalculationBase=1; ExtraDamage=1,CalculationBase=1; ExtraDamage=1,,Card draw,card reward + shop,AnyEnemy
+NecroMastery,Necro Mastery,Necrobinder,Power,Rare,2,energy,2,"Summon 5(8); whatever HP Osty loses, all foes lose too.",Summon=5,Summon=8,"Osty, Summon, HP","Osty, Summon",card reward + shop,Self
+NegativePulse,Negative Pulse,Necrobinder,Skill,Common,1,energy,1,Block 5(6); Doom 7(11) on all foes.,Block=5; Doom=7,Block=6; Doom=11,"Doom, Block",Doom,card reward + shop,AllEnemies
+NeowsFury,Neow's Fury,Event (any class),Attack,Ancient,1,energy,1,Hit 10(14); up to 2(3) discard cards back to hand.,Damage=10; Cards=2,Damage=14; Cards=3,"Exhaust, Discard",Discard/Sly,Ancient (act-start boon),AnyEnemy
+Neurosurge,Neurosurge,Necrobinder,Power,Rare,0,energy,0,"+3(4) energy, draw 2; you take 3 Doom each turn start.",Neurosurge=3; Energy=3; Cards=2,Neurosurge=3; Energy=4; Cards=2,"Doom, Draw","Card draw, Doom",card reward + shop,Self
+Neutralize,Neutralize,Silent,Attack,Basic,0,energy,0,Hit 3(4); Weak 1(2) on target.,Damage=3; Weak=1,Damage=4; Weak=2,Weak,Weak/Debuff,starter deck,AnyEnemy
+NeutronAegis,Neutron Aegis,Regent,Power,Rare,1E+5*,energy+stars,1E+5*,+8(11) Plating.,Plating=8,Plating=11,Plating,Stars,card reward + shop,Self
+Nightmare,Nightmare,Silent,Skill,Rare,3,energy,2,Pick a card: 3 copies of it arrive next turn.,,,Exhaust,Card creation,card reward + shop,Self
+NoEscape,No Escape,Necrobinder,Skill,Uncommon,1,energy,1,"Doom 10(15), +5 per 10 Doom already on target.",DoomThreshold=10; CalculationBase=10; CalculationExtra=5,DoomThreshold=10; CalculationBase=15; CalculationExtra=5,Doom,Doom,card reward + shop,AnyEnemy
+Normality,Normality,Curse,Curse,Curse,-,unplayable,-,Curse: no more than 3 cards a turn while held.,CalculationBase=3; CalculationExtra=-1,CalculationBase=3; CalculationExtra=-1; max upgrades 0,Unplayable,utility,curse: events / relic costs / Ascender's Bane,None
+Nostalgia,Nostalgia,Colorless (any class),Power,Rare,1,energy,0,First Attack or Skill each turn goes back on top of the draw pile.,,,Draw,"Card draw, Skill-count",colorless: shop / discover / events,Self
+NotYet,Not Yet,Ironclad,Skill,Rare,2,energy,2,Heal 10(13) HP.,Heal=10,Heal=13,"Exhaust, HP",generic defence,card reward + shop,Self
+NoxiousFumes,Noxious Fumes,Silent,Power,Uncommon,1,energy,1,Each turn start: Poison 2(3) on all foes.,PoisonPerTurn=2,PoisonPerTurn=3,Poison,Poison,card reward + shop,Self
+Null,Null,Defect,Attack,Uncommon,2,energy,2,Hit 10(13); Weak 1(2) on target; Channel Dark x1.,Damage=10; Weak=1,Damage=13; Weak=2,"Weak, Channel, Dark","Weak/Debuff, Orb-Dark",card reward + shop,AnyEnemy
+Oblivion,Oblivion,Necrobinder,Skill,Rare,0,energy,0,This turn every card you play adds 3(4) Doom to target.,Doom=3,Doom=4,Doom,Doom,card reward + shop,AnyEnemy
+Offering,Offering,Ironclad,Skill,Rare,0,energy,0,Pay 6 HP; +2 energy; Draw 3(5).,HpLoss=6; Energy=2; Cards=3,HpLoss=6; Energy=2; Cards=5,"Exhaust, Draw, HP","Self-damage, Card draw, Energy",card reward + shop,Self
+Omnislice,Omnislice,Colorless (any class),Attack,Uncommon,0,energy,0,Hit 8(11); Damage ALL other foes equal to damage dealt.,Damage=8,Damage=11,,generic damage,colorless: shop / discover / events,AnyEnemy
+OneForAll,One for All,Defect,Power,Rare,1,energy,1,Co-op: all 0-cost Attacks of every player +3(4) dmg.,OneForAll=3,OneForAll=4,,"Energy, Co-op",card reward + shop,AllAllies
+OneTwoPunch,One-Two Punch,Ironclad,Skill,Rare,1,energy,1,Next 1(2) Attack(s) this turn fire twice.,Attacks=1,Attacks=2,,Replay/Echo,card reward + shop,Self
+Orbit,Orbit,Regent,Power,Uncommon,2,energy,1,"Every 4E you spend, +1 energy.",Energy=1,Energy=1,,Energy,card reward + shop,Self
+Outbreak,Outbreak,Silent,Skill,Rare,3,energy,3,Poison 9(12) on all foes; Poison triggers immediately.,Poison=9,Poison=12,Poison,Poison,card reward + shop,AllEnemies
+Outmaneuver,Outmaneuver,Event (any class),Skill,Event,1,energy,1,"next turn, +2(3) energy.",Energy=2,Energy=3,,generic defence,event,Self
+Outrage,Outrage,Ironclad,Attack,Uncommon,0,energy,0,Co-op: hit 9(13); a copy lands in every player's discard.,Damage=9,Damage=13,Discard,"Discard/Sly, Card creation, Co-op",card reward + shop,AnyEnemy
+Overclock,Overclock,Defect,Skill,Uncommon,0,energy,0,Draw 2(3); Add a Burn to discard.,Cards=2,Cards=3,"Discard, Draw, Burn","Discard/Sly, Card draw",card reward + shop,Self
+PactsEnd,Pact's End,Ironclad,Attack,Rare,0,energy,0,Needs 3+ cards in exhaust pile: hit all foes 18(24).,Damage=18; Cards=3,Damage=24; Cards=3,Exhaust,Exhaust,card reward + shop,AllEnemies
+Pagestorm,Pagestorm,Necrobinder,Power,Uncommon,1,energy,0,Drawing an Ethereal card draws 1 more.,Cards=1,Cards=1,Ethereal,"Card draw, Ethereal",card reward + shop,Self
+PaleBlueDot,Pale Blue Dot,Regent,Power,Uncommon,1,energy,1,5+ cards played in a turn: +1(2) draw next turn.,Cards=1; CardPlay=5,Cards=2; CardPlay=5,,Card draw,card reward + shop,Self
+Panache,Panache,Colorless (any class),Power,Uncommon,0,energy,0,Each 5 cards played in one turn: 10(14) to all foes.,PanacheDamage=10,PanacheDamage=14,,utility,colorless: shop / discover / events,Self
+PanicButton,Panic Button,Colorless (any class),Skill,Uncommon,0,energy,0,Block 30(40); card Block is shut off for 2 turns.,Block=30; Turns=2,Block=40; Turns=2,"Exhaust, Block",Block-scaling,colorless: shop / discover / events,Self
+Parry,Parry,Regent,Power,Uncommon,1,energy,1,Sovereign Blade also gives Block 10(14).,Parry=10,Parry=14,"Block, Sovereign Blade",Forge/Blade,card reward + shop,Self
+Parse,Parse,Necrobinder,Skill,Uncommon,1,energy,1,Draw 3(4).,Cards=3,Cards=4,"Ethereal, Draw","Card draw, Ethereal",card reward + shop,Self
+ParticleWall,Particle Wall,Regent,Skill,Uncommon,2*,stars,2*,Block 9(12); Return this card to Hand.,Block=9,Block=12,Block,Stars,card reward + shop,Self
+Patter,Patter,Regent,Skill,Common,1,energy,1,Block 8(10); +2(3) Vigor.,Block=8; Vigor=2,Block=10; Vigor=3,"Block, Vigor",generic defence,card reward + shop,Self
+Peck,Peck,Event (any class),Attack,Event,1,energy,1,Hit 2 x3(4).,Damage=2; Repeat=3,Damage=2; Repeat=4,,generic damage,event,AnyEnemy
+PerfectedStrike,Perfected Strike,Ironclad,Attack,Common,2,energy,2,Hit N; Deals 2(3) extra damage for ALL cards containing “Strike”.,CalculationBase=6; ExtraDamage=2,CalculationBase=6; ExtraDamage=3,,generic damage,card reward + shop,AnyEnemy
+PhantomBlades,Phantom Blades,Silent,Power,Uncommon,1,energy,1,Shivs Retain; first Shiv each turn +9(12) dmg.,PhantomBlades=9,PhantomBlades=12,"Shiv, Retain","Shiv, Retain",card reward + shop,Self
+PhotonCut,Photon Cut,Regent,Attack,Common,1,energy,1,Hit 10(13); Draw 1(2); Put 1 card from hand on top of Draw Pile.,Damage=10; Cards=1; PutBack=1,Damage=13; Cards=2; PutBack=1,Draw,Card draw,card reward + shop,AnyEnemy
+PiercingWail,Piercing Wail,Silent,Skill,Common,1,energy,1,all foes lose 6(8) Strength (turn).,StrengthLoss=6,StrengthLoss=8,"Exhaust, Strength",Strength,card reward + shop,AllEnemies
+Pillage,Pillage,Ironclad,Attack,Uncommon,1,energy,1,Hit 6(9); keep drawing until a non-Attack shows up.,Damage=6,Damage=9,Draw,Card draw,card reward + shop,AnyEnemy
+PillarOfCreation,Pillar of Creation,Regent,Power,Uncommon,1,energy,1,"When you create a card, Block 2(3).",Block=2,Block=3,Block,Card creation,card reward + shop,Self
+Pinpoint,Pinpoint,Silent,Attack,Uncommon,3,energy,3,Hit 15(19); 1 cheaper per Skill played this turn.,Damage=15,Damage=19,,"Energy, Skill-count",card reward + shop,AnyEnemy
+Plot,Plot,Regent,Skill,Uncommon,1,energy,1,Co-op: next turn everyone draws 2(3).,Cards=2,Cards=3,,"Card draw, Co-op",card reward + shop,AllAllies
+PoisonedStab,Poisoned Stab,Silent,Attack,Common,1,energy,1,Hit 6(8); Poison 3(4) on target.,Damage=6; Poison=3,Damage=8; Poison=4,Poison,Poison,card reward + shop,AnyEnemy
+Poke,Poke,Necrobinder,Attack,Common,0,energy,0,Osty hits 6(9).,OstyDamage=6,OstyDamage=9,Osty,Osty,card reward + shop,AnyEnemy
+PommelStrike,Pommel Strike,Ironclad,Attack,Common,1,energy,1,Hit 9(10); Draw 1(2).,Damage=9; Cards=1,Damage=10; Cards=2,Draw,Card draw,card reward + shop,AnyEnemy
+PoorSleep,Poor Sleep,Curse,Curse,Curse,-,unplayable,-,Dead draw that sticks in hand (Retain).,,max upgrades 0,"Unplayable, Retain",utility,curse: events / relic costs / Ascender's Bane,None
+Pounce,Pounce,Silent,Attack,Uncommon,2,energy,2,Hit 14(20); next Skill costs 0.,Damage=14,Damage=20,,"Energy, 0-cost, Skill-count",card reward + shop,AnyEnemy
+PreciseCut,Precise Cut,Silent,Attack,Uncommon,0,energy,0,"Hit {B}, minus 2 per other card in hand.",CalculationBase=13; ExtraDamage=2,CalculationBase=16; ExtraDamage=2,,generic damage,card reward + shop,AnyEnemy
+Predator,Predator,Silent,Attack,Common,2,energy,2,"Hit 15(20); next turn, Draw 2.",Damage=15,Damage=20,,Card draw,card reward + shop,AnyEnemy
+PrepTime,Prep Time,Colorless (any class),Power,Uncommon,1,energy,1,Each turn start: +4(6) Vigor.,PrepTime=4,PrepTime=6,Vigor,utility,colorless: shop / discover / events,Self
+Prepared,Prepared,Silent,Skill,Common,0,energy,0,Draw 1(2); Discard 1(2).,Cards=1,Cards=2,"Discard, Draw","Discard/Sly, Card draw",card reward + shop,Self
+PrimalForce,Primal Force,Ironclad,Skill,Rare,0,energy,0,Transform all Attacks in hand into Giant Rock.,,,Transform,Card creation,card reward + shop,Self
+Production,Production,Colorless (any class),Skill,Uncommon,0,energy,0,+2(3) energy.,Energy=2,Energy=3,Exhaust,generic defence,colorless: shop / discover / events,Self
+Prolong,Prolong,Colorless (any class),Skill,Uncommon,0,energy,0,"Next turn, Block equal to your Block now.",,loses Exhaust,"Exhaust, -Exhaust(upg), Block",Block-scaling,colorless: shop / discover / events,Self
+Prophesize,Prophesize,Regent,Skill,Uncommon,2,energy,2,Draw 6(9).,Cards=6,Cards=9,Draw,Card draw,card reward + shop,Self
+Protector,Protector,Necrobinder,Attack,Ancient,1,energy,0,Osty hits {B} plus his max HP.,CalculationBase=10; FromOsty=0,CalculationBase=15; FromOsty=0,"Osty, HP","Osty, Max HP",Ancient (act-start boon),AnyEnemy
+Prowess,Prowess,Colorless (any class),Power,Uncommon,1,energy,1,+1(2) Strength; +1(2) Dexterity.,Strength=1; Dexterity=1,Strength=2; Dexterity=2,"Strength, Dexterity",Strength,colorless: shop / discover / events,Self
+PullAggro,Pull Aggro,Necrobinder,Skill,Common,2,energy,2,Summon 4(5); Block 7(9).,Summon=4; Block=7,Summon=5; Block=9,"Block, Summon",Summon,card reward + shop,Self
+PullFromBelow,Pull from Below,Necrobinder,Attack,Uncommon,1,energy,1,Hit 5(7) per Ethereal card played this fight.,Damage=5; CalculationBase=0; CalculationExtra=1,Damage=7; CalculationBase=0; CalculationExtra=1,Ethereal,Ethereal,card reward + shop,AnyEnemy
+Purity,Purity,Colorless (any class),Skill,Uncommon,0,energy,0,Burn up to 3(5) hand cards.,Cards=3,Cards=5,"Retain, Exhaust",Exhaust,colorless: shop / discover / events,Self
+Putrefy,Putrefy,Necrobinder,Skill,Uncommon,1,energy,1,Weak 2(3) on target; Vulnerable 2(3) on target.,=2,=3,"Exhaust, Vulnerable, Weak","Vulnerable, Weak/Debuff",card reward + shop,AnyEnemy
+Pyre,Pyre,Ironclad,Power,Rare,2,energy,2,+1(2) energy at start of each turn.,Energy=1,Energy=2,,utility,card reward + shop,Self
+Quadcast,Quadcast,Defect,Skill,Ancient,1,energy,0,Evoke rightmost Orb 4 times.,Repeat=4,Repeat=4,"Evoke, Orb",Orbs,Ancient (act-start boon),Self
+Quasar,Quasar,Regent,Skill,Uncommon,2*,stars,2*,Colorless discover: 1 of 3 to hand.,,,Colorless,"Colorless, Stars",card reward + shop,Self
+Radiate,Radiate,Regent,Attack,Uncommon,0,energy,0,3(4) to all foes per star gained this turn.,Damage=3; Stars=1; CalculationBase=0; CalculationExtra=1,Damage=4; Stars=1; CalculationBase=0; CalculationExtra=1,Stars,Stars,card reward + shop,AllEnemies
+Rage,Rage,Ironclad,Skill,Uncommon,0,energy,0,"When you play an Attack (turn), Block 3(5).",=3,=5,Block,generic defence,card reward + shop,Self
+Rainbow,Rainbow,Defect,Skill,Rare,2,energy,2,Channel Lightning x1; Channel Frost x1; Channel Dark x1.,,loses Exhaust,"Exhaust, -Exhaust(upg), Channel, Lightning, Frost, Dark","Orb-Lightning, Orb-Frost, Orb-Dark",card reward + shop,Self
+Rally,Rally,Colorless (any class),Skill,Rare,2,energy,2,ALL players Block 12(17).,Block=12,Block=17,Block,Co-op,colorless: shop / discover / events,AllAllies
+Rampage,Rampage,Ironclad,Attack,Uncommon,1,energy,1,Hit 10; gains +5(10) dmg each play this fight.,Damage=10; Increase=5,Damage=10; Increase=10,,generic damage,card reward + shop,AnyEnemy
+Rattle,Rattle,Necrobinder,Attack,Uncommon,1,energy,1,"Osty hits 7(9), once more per earlier Osty attack this turn.",OstyDamage=7; CalculationBase=0; CalculationExtra=1,OstyDamage=9; CalculationBase=0; CalculationExtra=1,Osty,Osty,card reward + shop,AnyEnemy
+Reanimate,Reanimate,Necrobinder,Skill,Rare,3,energy,3,Summon 20(25).,Summon=20,Summon=25,"Exhaust, Summon",Summon,card reward + shop,Self
+Reap,Reap,Necrobinder,Attack,Common,3,energy,3,Hit 27(33).,Damage=27,Damage=33,Retain,generic damage,card reward + shop,AnyEnemy
+ReaperForm,Reaper Form,Necrobinder,Power,Rare,3,energy,3,Attack damage you deal also lays that much Doom.,,+Retain,"+Retain(upg), Doom",Doom,card reward + shop,Self
+Reave,Reave,Necrobinder,Attack,Common,1,energy,1,Hit 10(13); Add a Soul to draw pile.,Damage=10; Cards=1,Damage=13; Cards=1,"Soul, Draw","Card draw, Soul",card reward + shop,AnyEnemy
+Reboot,Reboot,Defect,Skill,Rare,0,energy,0,Shuffle every card back into the draw pile; draw 4(6).,Cards=4,Cards=6,"Exhaust, Draw",Card draw,card reward + shop,Self
+Rebound,Rebound,Event (any class),Attack,Event,1,energy,1,Hit 9(12); Put next card you play (turn) on top of Draw Pile.,Damage=9,Damage=12,Draw,Card draw,event,AnyEnemy
+RefineBlade,Refine Blade,Regent,Skill,Common,1,energy,1,Forge 8(12); +1 energy next turn.,Forge=8; Energy=1,Forge=12; Energy=1,Forge,"Energy, Forge/Blade",card reward + shop,Self
+Reflect,Reflect,Regent,Skill,Uncommon,1E+3*,energy+stars,1E+3*,Block 15(20); blocked attack damage bounces back this turn.,Block=15,Block=20,Block,Stars,card reward + shop,Self
+Reflex,Reflex,Silent,Skill,Uncommon,3,energy,3,Draw 2(3).,Cards=2,Cards=3,"Sly, Draw","Card draw, Discard/Sly",card reward + shop,Self
+Refract,Refract,Defect,Attack,Uncommon,3,energy,3,hit 10(13) twice; Channel Glass x2.,Repeat=2; Damage=10,Repeat=2; Damage=13,"Channel, Glass","Orb-Plasma/Glass, Replay/Echo",card reward + shop,AnyEnemy
+Regret,Regret,Curse,Curse,Curse,-,unplayable,-,"Curse: at turn end in hand, lose 1 HP per hand card.",,max upgrades 0,"Unplayable, HP",Self-damage,curse: events / relic costs / Ascender's Bane,None
+Relax,Relax,Event (any class),Skill,Ancient,3,energy,3,Block 16(18); next turn draw 2(3) and +2(3) energy.,Block=16; Cards=2; Energy=2,Block=18; Cards=3; Energy=3,"Exhaust, Block",Card draw,Ancient (act-start boon),Self
+Rend,Rend,Colorless (any class),Attack,Rare,1,energy,1,"Hit {B}, +5(8) per distinct debuff on target.",CalculationBase=10; ExtraDamage=5,CalculationBase=12; ExtraDamage=8,,Weak/Debuff,colorless: shop / discover / events,AnyEnemy
+Resonance,Resonance,Regent,Skill,Uncommon,1E+2*,energy+stars,1E+2*,+1(2) Strength. all foes lose 1 Strength.,Strength=1,Strength=2,Strength,"Strength, Stars",card reward + shop,AllEnemies
+Restlessness,Restlessness,Colorless (any class),Skill,Uncommon,0,energy,0,"With an empty hand: draw 2(3), +2(3) energy.",Cards=2; Energy=2,Cards=3; Energy=3,Retain,Card draw,colorless: shop / discover / events,Self
+Ricochet,Ricochet,Silent,Attack,Common,2,energy,2,"3 dmg to a random foe, 4(5)x.",Damage=3; Repeat=4,Damage=3; Repeat=5,Sly,Discard/Sly,card reward + shop,RandomEnemy
+RightHandHand,Right Hand Hand,Necrobinder,Attack,Uncommon,0,energy,0,Osty hits 4(6); returns from discard whenever you play a 2+ cost card.,OstyDamage=4; Energy=2,OstyDamage=6; Energy=2,"Osty, Discard","Discard/Sly, Energy, Osty",card reward + shop,AnyEnemy
+RipAndTear,Rip and Tear,Event (any class),Attack,Event,1,energy,1,hit 7(9) to a random foe twice.,Damage=7,Damage=9,,Replay/Echo,event,RandomEnemy
+RocketPunch,Rocket Punch,Defect,Attack,Uncommon,2,energy,2,"Hit 13(14), draw 1(2); each Status you create cuts its cost by 1 until played.",Damage=13; Cards=1,Damage=14; Cards=2,"Status, Draw","Card draw, Energy, Status-engine, Card creation",card reward + shop,AnyEnemy
+RollingBoulder,Rolling Boulder,Colorless (any class),Power,Rare,3,energy,3,"Turn start: hit all foes 5(10), +5 more each turn.",RollingBoulder=5; IncrementAmount=5,RollingBoulder=10; IncrementAmount=5,,utility,colorless: shop / discover / events,Self
+RoyalGamble,Royal Gamble,Regent,Skill,Uncommon,5*,stars,5*,Gain 9 1 star.,Stars=9,Stars=9; +Retain,"Exhaust, +Retain(upg), Stars",Stars,card reward + shop,Self
+Royalties,Royalties,Regent,Power,Rare,1,energy,1,+30(40) gold after each fight.,Gold=30,Gold=40,Gold,Gold/Economy,card reward + shop,Self
+Rupture,Rupture,Ironclad,Power,Uncommon,1,energy,1,"When you lose HP on turn, +1(2) Strength.",Strength=1,Strength=2,"Strength, HP","Strength, Self-damage",card reward + shop,Self
+Sacrifice,Sacrifice,Necrobinder,Skill,Rare,1,energy,0,"If Osty lives, he dies; Block = 3x his max HP.",CalculationBase=0; CalculationExtra=1,CalculationBase=0; CalculationExtra=1,"Retain, Block, Osty, HP","Block-scaling, Osty, Max HP",card reward + shop,Self
+Salvo,Salvo,Colorless (any class),Attack,Uncommon,1,energy,1,Hit 12(16); Retain Hand (turn).,Damage=12,Damage=16,Retain,Retain,colorless: shop / discover / events,AnyEnemy
+Scavenge,Scavenge,Defect,Skill,Uncommon,1,energy,1,Burn a card; +2(3) energy next turn.,Energy=2,Energy=3,Exhaust,Exhaust,card reward + shop,Self
+Scourge,Scourge,Necrobinder,Skill,Common,1,energy,1,Doom 13(16) on target; Draw 1(2).,Doom=13; Cards=1,Doom=16; Cards=2,"Doom, Draw","Card draw, Doom",card reward + shop,AnyEnemy
+Scrape,Scrape,Defect,Attack,Uncommon,1,energy,1,"Hit 7(10); draw 4(5), discard the drawn ones that are not 0-cost.",Damage=7; Cards=4,Damage=10; Cards=5,"Discard, Draw","Discard/Sly, Card draw, Energy",card reward + shop,AnyEnemy
+Scrawl,Scrawl,Colorless (any class),Skill,Rare,1,energy,1,Draw cards until Hand is full.,,+Retain,"Exhaust, +Retain(upg), Draw",Card draw,colorless: shop / discover / events,Self
+SculptingStrike,Sculpting Strike,Necrobinder,Attack,Common,1,energy,1,Hit 9(12); give a hand card Ethereal.,Damage=9,Damage=12,Ethereal,Ethereal,card reward + shop,AnyEnemy
+Seance,Seance,Necrobinder,Skill,Rare,1,energy,0,Transform a card in draw pile into Soul.,Cards=1,Cards=1,"Ethereal, Soul, Transform, Draw","Card draw, Soul, Card creation, Ethereal",card reward + shop,Self
+SecondWind,Second Wind,Ironclad,Skill,Uncommon,1,energy,1,Burn all non-Attacks in hand; Block 5(7) each.,Block=5,Block=7,"Block, Exhaust",Exhaust,card reward + shop,Self
+SecretTechnique,Secret Technique,Colorless (any class),Skill,Rare,0,energy,0,Put a Skill from draw pile to hand.,,loses Exhaust,"Exhaust, -Exhaust(upg), Draw","Card draw, Skill-count",colorless: shop / discover / events,Self
+SecretWeapon,Secret Weapon,Colorless (any class),Skill,Rare,0,energy,0,Put an Attack from draw pile to hand.,,loses Exhaust,"Exhaust, -Exhaust(upg), Draw",Card draw,colorless: shop / discover / events,Self
+SeekerStrike,Seeker Strike,Colorless (any class),Attack,Uncommon,1,energy,1,Hit 9(12); pick 1 of 3 draw-pile cards to hand.,Damage=9; Cards=3,Damage=12; Cards=3,Draw,Card draw,colorless: shop / discover / events,AnyEnemy
+SeekingEdge,Seeking Edge,Regent,Power,Rare,1,energy,1,Forge 7(11); Sovereign Blade becomes an all-foe hit.,Forge=7,Forge=11,"Forge, Sovereign Blade",Forge/Blade,card reward + shop,Self
+SentryMode,Sentry Mode,Necrobinder,Power,Rare,2,energy,1,Each turn start: add 1 Sweeping Gaze to hand.,SentryMode=1,SentryMode=1,,utility,card reward + shop,Self
+SerpentForm,Serpent Form,Silent,Power,Rare,3,energy,3,On each card played: 4(6) dmg to a random foe.,SerpentForm=4,SerpentForm=6,,utility,card reward + shop,Self
+SetupStrike,Setup Strike,Ironclad,Attack,Common,1,energy,1,Hit 7(9); +3(4) Strength (turn).,Damage=7; Strength=3,Damage=9; Strength=4,Strength,Strength,card reward + shop,AnyEnemy
+SevenStars,Seven Stars,Regent,Attack,Rare,2E+7*,energy+stars,1,"Hit all foes 7, 7x.",Damage=7; Repeat=7,Damage=7; Repeat=7,,Stars,card reward + shop,AllEnemies
+Severance,Severance,Necrobinder,Attack,Uncommon,2,energy,2,"Hit 13(18); a Soul each into draw pile, hand and discard.",Damage=13,Damage=18,"Soul, Discard, Draw","Discard/Sly, Card draw, Soul",card reward + shop,AnyEnemy
+ShadowShield,Shadow Shield,Defect,Skill,Uncommon,2,energy,2,Block 11(15); Channel Dark x1.,Block=11,Block=15,"Block, Channel, Dark",Orb-Dark,card reward + shop,Self
+ShadowStep,Shadow Step,Silent,Skill,Rare,1,energy,0,Discard hand; Attacks do double next turn.,Cards=3,Cards=3,Discard,Discard/Sly,card reward + shop,Self
+Shadowmeld,Shadowmeld,Silent,Skill,Rare,1,energy,0,Double Block gain (turn).,=1,=1,Block,Block-scaling,card reward + shop,Self
+Shame,Shame,Curse,Curse,Curse,-,unplayable,-,"Each turn end: if this is in hand, gain 1 Frail.",Frail=1,Frail=1; max upgrades 0,"Unplayable, Frail",utility,curse: events / relic costs / Ascender's Bane,None
+SharedFate,Shared Fate,Necrobinder,Skill,Rare,0,energy,0,Lose 2 Strength; foe loses 2(3) Strength.,EnemyStrengthLoss=2; PlayerStrengthLoss=2,EnemyStrengthLoss=3; PlayerStrengthLoss=2,"Exhaust, Strength",Strength,card reward + shop,AnyEnemy
+Shatter,Shatter,Defect,Attack,Rare,1,energy,1,Hit all foes 7(11); Evoke all of Orbs twice.,Damage=7,Damage=11,"Exhaust, Evoke, Orb","Orbs, Replay/Echo",card reward + shop,AllEnemies
+ShiningStrike,Shining Strike,Regent,Attack,Uncommon,1,energy,1,"Hit 8(11), +2 stars; goes back on top of the draw pile.",Damage=8; Stars=2,Damage=11; Stars=2,"Stars, Draw","Card draw, Stars",card reward + shop,AnyEnemy
+Shiv,Shiv,Token,Attack,Token,0,energy,0,hit all foes 4(6)/.,Damage=4,Damage=6,Exhaust,generic damage,token: made by other cards,AnyEnemy
+Shockwave,Shockwave,Colorless (any class),Skill,Uncommon,2,energy,2,All foes: Weak 3(5) and Vulnerable 3(5).,=3,=5,"Exhaust, Vulnerable, Weak","Vulnerable, Weak/Debuff",colorless: shop / discover / events,AllEnemies
+Shroud,Shroud,Necrobinder,Power,Uncommon,1,energy,1,"When you apply Doom, Block 3(4).",Block=3,Block=4,"Doom, Block",Doom,card reward + shop,Self
+ShrugItOff,Shrug It Off,Ironclad,Skill,Common,1,energy,1,Block 8(11); Draw 1.,Block=8; Cards=1,Block=11; Cards=1,"Block, Draw",Card draw,card reward + shop,Self
+SicEm,Sic 'Em,Necrobinder,Attack,Uncommon,1,energy,1,Osty hits 5(6); each Osty hit on that foe this turn Summons 3(4).,OstyDamage=5; SicEm=3,OstyDamage=6; SicEm=4,"Osty, Summon","Osty, Summon",card reward + shop,AnyEnemy
+Sidestep,Sidestep,Silent,Skill,Uncommon,0,energy,0,"next turn, +1(2) energy.",Energy=1,Energy=2,,generic defence,card reward + shop,Self
+SignalBoost,Signal Boost,Defect,Skill,Rare,1,energy,0,Next Power you play fires twice.,SignalBoost=1,SignalBoost=1,Exhaust,"Replay/Echo, Power-play",card reward + shop,Self
+Skewer,Skewer,Silent,Attack,Uncommon,X,energy,X,Hit 8(11) xX.,Damage=8,Damage=11,X-cost,X-cost,card reward + shop,AnyEnemy
+Skim,Skim,Defect,Skill,Uncommon,1,energy,1,Draw 3(4).,Cards=3,Cards=4,Draw,Card draw,card reward + shop,Self
+SleightOfFlesh,Sleight of Flesh,Necrobinder,Power,Uncommon,2,energy,2,Each debuff you apply to a foe deals it 9(13).,SleightOfFlesh=9,SleightOfFlesh=13,,Weak/Debuff,card reward + shop,Self
+Slice,Slice,Silent,Attack,Common,0,energy,0,Hit 6(9).,Damage=6,Damage=9,,generic damage,card reward + shop,AnyEnemy
+Slimed,Slimed,Status,Status,Status,1,energy,1,Draw 1.,Cards=1,Cards=1; max upgrades 0,"Exhaust, Draw",Card draw,status: made by enemies / cards,None
+Sloth,Sloth,Token,Status,Status,-,unplayable,-,Debuff card: max 3 cards per turn.,Sloth=3,Sloth=3; max upgrades 0,,utility,token: made by other cards,None
+Smokestack,Smokestack,Defect,Power,Uncommon,1,energy,1,"When you create a Status, Hit all foes 5(7).",Smokestack=5,Smokestack=7,Status,"Status-engine, Card creation",card reward + shop,Self
+Snakebite,Snakebite,Silent,Skill,Common,2,energy,2,Poison 7(10) on target.,Poison=7,Poison=10,"Retain, Poison",Poison,card reward + shop,AnyEnemy
+Snap,Snap,Necrobinder,Attack,Common,1,energy,1,Osty hits 7(10); give a hand card Retain.,OstyDamage=7,OstyDamage=10,"Osty, Retain","Osty, Retain",card reward + shop,AnyEnemy
+Sneaky,Sneaky,Silent,Power,Rare,2,energy,2,"Whenever another player attacks a foe, Block 1(2).",Sneaky=1,Sneaky=2,"Sly, Block","Co-op, Discard/Sly",card reward + shop,Self
+SolarStrike,Solar Strike,Regent,Attack,Common,1,energy,1,Hit 9(10); Gain 1(2) stars.,Damage=9; Stars=1,Damage=10; Stars=2,Stars,Stars,card reward + shop,AnyEnemy
+Soot,Soot,Status,Status,Status,-,unplayable,-,Junk: dead draw.,,max upgrades 0,Unplayable,utility,status: made by enemies / cards,None
+Soul,Soul,Token,Skill,Token,0,energy,0,Draw 2(3).,Cards=2,Cards=3,"Exhaust, Draw",Card draw,token: made by other cards,Self
+SoulStorm,Soul Storm,Necrobinder,Attack,Rare,1,energy,1,"Hit {B}, +4(6) per Soul in the exhaust pile.",CalculationBase=9; ExtraDamage=4,CalculationBase=9; ExtraDamage=6,"Soul, Exhaust","Exhaust, Soul",card reward + shop,AnyEnemy
+Soulbound,Soulbound,Necrobinder,Power,Uncommon,1,energy,1,Co-op: pick an ally; each Soul you make also lands in their draw pile.,,+Innate,"+Innate(upg), Soul, Draw","Card draw, Soul, Card creation, Co-op",card reward + shop,AnyAlly
+SovereignBlade,Sovereign Blade,Token,Attack,Token,2,energy,1,hit all foes 10/.,Damage=10; CalculationBase=0; CalculationExtra=1; Repeat=1,Damage=10; CalculationBase=0; CalculationExtra=1; Repeat=1,Retain,generic damage,token: made by other cards,AnyEnemy
+Sow,Sow,Necrobinder,Attack,Common,1,energy,1,Hit all foes 8(11).,Damage=8,Damage=11,Retain,generic damage,card reward + shop,AllEnemies
+SpectrumShift,Spectrum Shift,Regent,Power,Uncommon,2,energy,1,Turn start: a random colorless card to hand.,Cards=1,Cards=1,Colorless,"Card creation, Colorless",card reward + shop,Self
+Speedster,Speedster,Silent,Power,Uncommon,2,energy,2,Each card drawn on your turn: 2 to all foes.,Speedster=2,Speedster=2; +Innate,+Innate(upg),Card draw,card reward + shop,Self
+Spinner,Spinner,Defect,Power,Rare,1,energy,1,Each turn start: Channel Glass x1.,Spinner=1,Spinner=1,"Channel, Glass",Orb-Plasma/Glass,card reward + shop,Self
+SpiritOfAsh,Spirit of Ash,Necrobinder,Power,Rare,1,energy,1,Each Ethereal card played gives Block 4(5).,BlockOnExhaust=4,BlockOnExhaust=5,"Block, Ethereal",Ethereal,card reward + shop,Self
+Spite,Spite,Ironclad,Attack,Uncommon,0,energy,0,Hit 5; becomes 2(3) hits if you were hurt this turn.,Damage=5; Repeat=2,Damage=5; Repeat=3,HP,Self-damage,card reward + shop,AnyEnemy
+Splash,Splash,Colorless (any class),Skill,Rare,1,energy,1,Pick 1 of 3 Attacks from another class; free this turn.,,,,0-cost,colorless: shop / discover / events,Self
+SpoilsMap,Spoils Map,Quest,Quest,Quest,-,unplayable,-,Quest: marks a 600-gold dig site next act.,Gold=600,Gold=600; max upgrades 0,"Unplayable, Gold",Gold/Economy,quest item from an event,Self
+SpoilsOfBattle,Spoils of Battle,Regent,Skill,Common,1,energy,1,"Forge 6(9), draw 2.",Forge=6; Cards=2,Forge=9; Cards=2,"Forge, Draw","Card draw, Forge/Blade",card reward + shop,Self
+SporeMind,Spore Mind,Curse,Curse,Curse,1,energy,1,Curse you can play once to burn it away.,,max upgrades 0,Exhaust,utility,curse: events / relic costs / Ascender's Bane,None
+Spur,Spur,Necrobinder,Skill,Uncommon,1,energy,1,Summon 3(5); Osty regains 5(7).,Summon=3; Heal=5,Summon=5; Heal=7,"Retain, Osty, Summon, HP","Osty, Summon",card reward + shop,Self
+Squash,Squash,Event (any class),Attack,Event,1,energy,1,Hit 10(12); Vulnerable 2(3) on target.,Damage=10; Vulnerable=2,Damage=12; Vulnerable=3,Vulnerable,Vulnerable,event,AnyEnemy
+Squeeze,Squeeze,Necrobinder,Attack,Rare,3,energy,3,"Osty hits {B}, more for each of your other Osty Attacks.",CalculationBase=25; FromOsty=0,CalculationBase=30; FromOsty=0,Osty,Osty,card reward + shop,AnyEnemy
+Stack,Stack,Event (any class),Skill,Event,1,energy,1,Gain Block equal to number of cards in discard.,CalculationBase=0; CalculationExtra=1,CalculationBase=3; CalculationExtra=1,"Block, Discard","Block-scaling, Discard/Sly",event,Self
+Stampede,Stampede,Ironclad,Power,Uncommon,2,energy,1,Turn end: one random Attack in hand fires at a random foe.,=1,=1,,utility,card reward + shop,Self
+Stardust,Stardust,Regent,Attack,Uncommon,X*,stars,X*,"5(7) dmg to a random foe, Xx.",Damage=5,Damage=7,X-cost,Stars,card reward + shop,RandomEnemy
+Stoke,Stoke,Ironclad,Skill,Rare,1,energy,1,Burn the hand; one random new card per card burned.,,,Exhaust,"Exhaust, Card creation",card reward + shop,Self
+Stomp,Stomp,Ironclad,Attack,Uncommon,3,energy,3,Hit all foes 12(15); 1 cheaper per Attack played this turn.,Damage=12,Damage=15,,"Energy, Attack-count",card reward + shop,AllEnemies
+StoneArmor,Stone Armor,Ironclad,Power,Uncommon,1,energy,1,+4(6) Plating.,Plating=4,Plating=6,Plating,utility,card reward + shop,Self
+Storm,Storm,Defect,Power,Uncommon,1,energy,1,On each Power played: Channel Lightning x1(2).,Storm=1,Storm=2,"Channel, Lightning","Orb-Lightning, Power-play",card reward + shop,Self
+StormOfSteel,Storm of Steel,Silent,Skill,Rare,1,energy,1,Discard hand; one Shiv per card discarded.,,,"Shiv, Discard","Shiv, Discard/Sly",card reward + shop,Self
+Strangle,Strangle,Silent,Attack,Uncommon,1,energy,1,"Hit 8(10); When you play a card (turn), foe loses 2(3) HP.",Damage=8; Strangle=2,Damage=10; Strangle=3,HP,generic damage,card reward + shop,AnyEnemy
+Stratagem,Stratagem,Colorless (any class),Power,Uncommon,1,energy,0,"Each reshuffle, pick a card from the draw pile to hand.",,,Draw,Card draw,colorless: shop / discover / events,Self
+StrikeDefect,Strike,Defect,Attack,Basic,1,energy,1,Hit 6(9).,Damage=6,Damage=9,,generic damage,starter deck,AnyEnemy
+StrikeIronclad,Strike,Ironclad,Attack,Basic,1,energy,1,Hit 6(9).,Damage=6,Damage=9,,generic damage,starter deck,AnyEnemy
+StrikeNecrobinder,Strike,Necrobinder,Attack,Basic,1,energy,1,Hit 6(9).,Damage=6,Damage=9,,generic damage,starter deck,AnyEnemy
+StrikeRegent,Strike,Regent,Attack,Basic,1,energy,1,Hit 6(9).,Damage=6,Damage=9,,generic damage,starter deck,AnyEnemy
+StrikeSilent,Strike,Silent,Attack,Basic,1,energy,1,Hit 6(9).,Damage=6,Damage=9,,generic damage,starter deck,AnyEnemy
+Subroutine,Subroutine,Defect,Power,Uncommon,1,energy,0,On each Power played: +1 energy.,,,,"Energy, Power-play",card reward + shop,Self
+SuckerPunch,Sucker Punch,Silent,Attack,Common,1,energy,1,Hit 8(10); Weak 1(2) on target.,Damage=8; Weak=1,Damage=10; Weak=2,Weak,Weak/Debuff,card reward + shop,AnyEnemy
+SummonForth,Summon Forth,Regent,Skill,Uncommon,1,energy,1,Fetch Sovereign Blade to hand from any pile; Forge 8(11).,Forge=8,Forge=11,"Forge, Sovereign Blade",Forge/Blade,card reward + shop,Self
+Sunder,Sunder,Defect,Attack,Uncommon,3,energy,3,"Hit 26(34); If this kills a foe, +3 energy.",Damage=26; Energy=3,Damage=34; Energy=3,,Energy,card reward + shop,AnyEnemy
+Supercritical,Supercritical,Defect,Skill,Rare,0,energy,0,+4(6) energy.,Energy=4,Energy=6,Exhaust,generic defence,card reward + shop,Self
+Supermassive,Supermassive,Regent,Attack,Uncommon,1,energy,1,"Hit {B}, +3(4) per card created this fight.",CalculationBase=5; ExtraDamage=3,CalculationBase=5; ExtraDamage=4,,Card creation,card reward + shop,AnyEnemy
+Suppress,Suppress,Silent,Attack,Ancient,0,energy,0,Hit 11(17); Weak 3(5) on target.,Damage=11; Weak=3,Damage=17; Weak=5,"Innate, Weak",Weak/Debuff,Ancient (act-start boon),AnyEnemy
+Survivor,Survivor,Silent,Skill,Basic,1,energy,1,Block 8(11); Discard 1.,Block=8,Block=11,"Block, Discard",Discard/Sly,starter deck,Self
+SweepingBeam,Sweeping Beam,Defect,Attack,Common,1,energy,1,Hit all foes 6(9); Draw 1.,Damage=6; Cards=1,Damage=9; Cards=1,Draw,Card draw,card reward + shop,AllEnemies
+SweepingGaze,Sweeping Gaze,Token,Attack,Token,0,energy,0,Osty hits a random foe 10(15).,OstyDamage=10,OstyDamage=15,"Ethereal, Exhaust, Osty","Osty, Ethereal",token: made by other cards,RandomEnemy
+SwordBoomerang,Sword Boomerang,Ironclad,Attack,Common,1,energy,1,"3 dmg to a random foe, 3(4)x.",Damage=3; Repeat=3,Damage=3; Repeat=4,,generic damage,card reward + shop,RandomEnemy
+SwordSage,Sword Sage,Regent,Power,Rare,2,energy,1,Sovereign Blade gets Replay 1.,SwordSage=1,SwordSage=1,"Sovereign Blade, Replay","Forge/Blade, Replay/Echo",card reward + shop,Self
+Synchronize,Synchronize,Defect,Skill,Uncommon,1,energy,1,+1(2) Focus this turn per distinct orb type.,CalculationBase=0; CalculationExtra=1,CalculationBase=0; CalculationExtra=2,"Focus, Orb","Focus, Orbs",card reward + shop,Self
+Synthesis,Synthesis,Defect,Attack,Uncommon,2,energy,2,Hit 14(20); next Power costs 0.,Damage=14,Damage=20,,"Energy, 0-cost, Power-play",card reward + shop,AnyEnemy
+Tactician,Tactician,Silent,Skill,Uncommon,3,energy,3,+1(2) energy.,Energy=1,Energy=2,Sly,Discard/Sly,card reward + shop,Self
+TagTeam,Tag Team,Colorless (any class),Attack,Uncommon,2,energy,2,Co-op: hit 11(15); next ally Attack on that foe fires twice.,Damage=11,Damage=15,,"Replay/Echo, Co-op",colorless: shop / discover / events,AnyEnemy
+Tank,Tank,Ironclad,Power,Rare,1,energy,0,"Co-op: you take x1.5 damage from foes, allies take x0.5.",DamageIncrease=1.5; DamageDecrease=0.5,DamageIncrease=1.5; DamageDecrease=0.5,,utility,card reward + shop,Self
+Taunt,Taunt,Ironclad,Skill,Common,1,energy,1,Block 6(7); Vulnerable 1(2) on target.,Block=6; Vulnerable=1,Block=7; Vulnerable=2,"Vulnerable, Block",Vulnerable,card reward + shop,AnyEnemy
+TearAsunder,Tear Asunder,Ironclad,Attack,Rare,2,energy,2,"Hit 5(7), +1 hit per time you lost HP this fight.",Damage=5; Repeat=1; CalculationBase=0; CalculationExtra=1,Damage=7; Repeat=1; CalculationBase=0; CalculationExtra=1,HP,Self-damage,card reward + shop,AnyEnemy
+Tempest,Tempest,Defect,Skill,Uncommon,X,energy,X,Channel Lightning xX.,,,"Channel, Lightning, X-cost","Orb-Lightning, X-cost",card reward + shop,Self
+Terraforming,Terraforming,Regent,Skill,Uncommon,1,energy,1,+7(10) Vigor.,Vigor=7,Vigor=10,Vigor,generic defence,card reward + shop,Self
+TeslaCoil,Tesla Coil,Defect,Attack,Uncommon,0,energy,0,Hit 3(4); Trigger all Lightning against foe.,Damage=3,Damage=4,Lightning,Orb-Lightning,card reward + shop,AnyEnemy
+TheBall,The Ball,Colorless (any class),Attack,Uncommon,1,energy,1,Co-op: hit 10; it grows +10(15) and passes to a random ally.,Damage=10; Increase=10,Damage=10; Increase=15,,Co-op,colorless: shop / discover / events,AnyEnemy
+TheBomb,The Bomb,Colorless (any class),Skill,Uncommon,2,energy,2,"At end of 3 turns, Hit all foes 40(50).",Turns=3; BombDamage=40,Turns=3; BombDamage=50,,generic defence,colorless: shop / discover / events,Self
+TheGambit,The Gambit,Colorless (any class),Skill,Rare,0,energy,0,Block 50(75); any unblocked attack damage this fight kills you.,Block=50,Block=75,Block,generic defence,colorless: shop / discover / events,Self
+TheHunt,The Hunt,Silent,Attack,Rare,1,energy,1,"Hit 10(15); If Fatal, gain an extra card reward.",Damage=10,Damage=15,Exhaust,generic damage,card reward + shop,AnyEnemy
+TheScythe,The Scythe,Necrobinder,Attack,Rare,2,energy,2,Hit X; damage grows +5(7) for good each play.,Increase=5,Increase=7,Exhaust,generic damage,card reward + shop,AnyEnemy
+TheSealedThrone,The Sealed Throne,Regent,Power,Ancient,1E+3*,energy+stars,0,On each card played: gain 1 star.,,,Stars,Stars,Ancient (act-start boon),Self
+TheSmith,The Smith,Regent,Skill,Rare,1E+4*,energy+stars,1E+4*,Forge 30(40).,Forge=30,Forge=40,Forge,"Forge/Blade, Stars",card reward + shop,Self
+ThinkingAhead,Thinking Ahead,Colorless (any class),Skill,Uncommon,0,energy,0,Draw 2; Put 1 card from hand on top of Draw Pile.,Cards=2,Cards=2; loses Exhaust,"Exhaust, -Exhaust(upg), Draw",Card draw,colorless: shop / discover / events,Self
+Thrash,Thrash,Ironclad,Attack,Rare,1,energy,1,Hit 4(6) twice; eat a random hand Attack and add its damage.,Damage=4,Damage=6,Exhaust,"Exhaust, Replay/Echo",card reward + shop,AnyEnemy
+ThrummingHatchet,Thrumming Hatchet,Colorless (any class),Attack,Uncommon,1,energy,1,Hit 11(14); returns to hand next turn.,Damage=11,Damage=14,,generic damage,colorless: shop / discover / events,AnyEnemy
+Thunder,Thunder,Defect,Power,Uncommon,1,energy,1,"When you Evoke Lightning, hit 8(11) to each foe hit.",Thunder=8,Thunder=11,"Evoke, Lightning",Orb-Lightning,card reward + shop,Self
+Thunderclap,Thunderclap,Ironclad,Attack,Common,1,energy,1,hit 4(7) and Vulnerable 1 on all foes.,Damage=4; Vulnerable=1,Damage=7; Vulnerable=1,Vulnerable,Vulnerable,card reward + shop,AllEnemies
+TimesUp,Time's Up,Necrobinder,Attack,Rare,2,energy,2,Deal damage equal to foe's Doom.,CalculationBase=0; ExtraDamage=1,CalculationBase=0; ExtraDamage=1; +Retain,"+Retain(upg), Doom",Doom,card reward + shop,AnyEnemy
+ToolsOfTheTrade,Tools of the Trade,Silent,Power,Rare,1,energy,0,Each turn start: draw 1 and Discard 1.,,,,"Discard/Sly, Card draw",card reward + shop,Self
+ToricToughness,Toric Toughness,Event (any class),Skill,Event,2,energy,2,Block 5(7); +5(7) block at start of next 2 turns.,Turns=2; Block=5,Turns=2; Block=7,Block,generic defence,event,Self
+Toxic,Toxic,Status,Status,Status,1,energy,1,"Each turn end: if this is in hand, take 5 damage.",Damage=5,Damage=5; max upgrades 0,Exhaust,utility,status: made by enemies / cards,None
+Tracking,Tracking,Silent,Power,Rare,2,energy,1,Weak foes take +50% from Attacks.,,,Weak,Weak/Debuff,card reward + shop,Self
+Transfigure,Transfigure,Necrobinder,Skill,Rare,1,energy,1,Give a hand card Replay; it costs 1 more.,Energy=1,Energy=1; loses Exhaust,"Exhaust, -Exhaust(upg), Replay","Energy, Replay/Echo",card reward + shop,Self
+TrashToTreasure,Trash to Treasure,Defect,Power,Rare,1,energy,0,Each Status you create channels a random orb.,,,"Channel, Orb, Status","Orbs, Status-engine, Card creation",card reward + shop,Self
+Tremble,Tremble,Ironclad,Skill,Common,1,energy,1,Vulnerable 3(4) on target.,Vulnerable=3,Vulnerable=4,"Exhaust, Vulnerable",Vulnerable,card reward + shop,AnyEnemy
+TrueGrit,True Grit,Ironclad,Skill,Common,1,energy,1,Block 7(9); burn a random hand card.,Block=7,Block=9,"Block, Exhaust",Exhaust,card reward + shop,Self
+Turbo,TURBO,Defect,Skill,Common,0,energy,0,+2(3) energy; Add a Void to discard.,Energy=2,Energy=3,"Discard, Void",Discard/Sly,card reward + shop,Self
+Tutor,Tutor,Regent,Skill,Rare,1,energy,0,Co-op: ally tutors a draw-pile card to hand.,,,Draw,Card draw,card reward + shop,AnyAlly
+TwinStrike,Twin Strike,Ironclad,Attack,Common,1,energy,1,hit 5(7) twice.,Damage=5,Damage=7,,Replay/Echo,card reward + shop,AnyEnemy
+Tyranny,Tyranny,Regent,Power,Rare,1,energy,1,"Turn start: draw 1, burn 1 from hand.",,+Innate,"+Innate(upg), Exhaust","Exhaust, Card draw",card reward + shop,Self
+UltimateDefend,Ultimate Defend,Colorless (any class),Skill,Uncommon,1,energy,1,Block 11(15).,Block=11,Block=15,Block,generic defence,colorless: shop / discover / events,Self
+UltimateStrike,Ultimate Strike,Colorless (any class),Attack,Uncommon,1,energy,1,Hit 14(20).,Damage=14,Damage=20,,generic damage,colorless: shop / discover / events,AnyEnemy
+Undeath,Undeath,Necrobinder,Skill,Rare,0,energy,0,Block 7(9); Copies itself to discard.,Block=7,Block=9,"Block, Discard","Discard/Sly, Card creation",card reward + shop,Self
+Underworld,Underworld,Necrobinder,Skill,Uncommon,2,energy,2,Co-op: ally attack damage this turn also lays that much Doom.,,loses Exhaust,"Exhaust, -Exhaust(upg), Doom","Doom, Co-op",card reward + shop,Self
+Unleash,Unleash,Necrobinder,Attack,Basic,1,energy,1,Osty hits {B} plus his current HP.,CalculationBase=6; FromOsty=0,CalculationBase=9; FromOsty=0,"Osty, HP",Osty,starter deck,AnyEnemy
+Unmovable,Unmovable,Ironclad,Power,Rare,2,energy,1,First card Block each turn is doubled.,,,Block,Block-scaling,card reward + shop,Self
+Unrelenting,Unrelenting,Ironclad,Attack,Uncommon,2,energy,2,Hit 14(20); next Attack costs 0.,Damage=14,Damage=20,,"Energy, 0-cost",card reward + shop,AnyEnemy
+Untouchable,Untouchable,Silent,Skill,Common,2,energy,2,Block 6(9).,Block=6,Block=9,"Sly, Block",Discard/Sly,card reward + shop,Self
+UpMySleeve,Up My Sleeve,Silent,Skill,Uncommon,2,energy,2,3(4) Shivs to hand; this card gets 1 cheaper.,Cards=3,Cards=4,Shiv,Shiv,card reward + shop,Self
+Uppercut,Uppercut,Ironclad,Attack,Uncommon,2,energy,2,Hit 13; Weak 1(2) on target; Vulnerable 1(2) on target.,Damage=13; =1,Damage=13; =2,"Vulnerable, Weak","Vulnerable, Weak/Debuff",card reward + shop,AnyEnemy
+Uproar,Uproar,Defect,Attack,Common,2,energy,2,Hit 6(8) twice; auto-play a random Attack from draw pile.,Damage=6,Damage=8,Draw,"Card draw, Replay/Echo",card reward + shop,AnyEnemy
+Veilpiercer,Veilpiercer,Necrobinder,Attack,Uncommon,1,energy,1,Hit 10(13); next Ethereal card costs 0.,Damage=10,Damage=13,Ethereal,"Energy, Ethereal, 0-cost",card reward + shop,AnyEnemy
+Venerate,Venerate,Regent,Skill,Basic,1,energy,1,Gain 2(3) stars.,Stars=2,Stars=3,Stars,Stars,starter deck,Self
+Vicious,Vicious,Ironclad,Power,Uncommon,1,energy,1,Applying Vulnerable draws 1(2).,Cards=1,Cards=2,Vulnerable,"Vulnerable, Card draw",card reward + shop,Self
+Void,Void,Status,Status,Status,-,unplayable,-,Status: drawing it costs you 1 energy.,Energy=1,Energy=1; max upgrades 0,"Unplayable, Ethereal","Card draw, Energy, Ethereal",status: made by enemies / cards,None
+VoidForm,Void Form,Regent,Power,Rare,3,energy,3,Ends your turn; first 2 cards each turn are free.,VoidForm=2,VoidForm=2; loses Ethereal,"Ethereal, -Ethereal(upg)","0-cost, Ethereal",card reward + shop,Self
+Volley,Volley,Colorless (any class),Attack,Uncommon,X,energy,X,"10(14) dmg to a random foe, Xx.",Damage=10,Damage=14,X-cost,X-cost,colorless: shop / discover / events,RandomEnemy
+Voltaic,Voltaic,Defect,Skill,Rare,3,energy,3,Channel Lightning equal to all Lightning channeled this fight.,CalculationBase=0; CalculationExtra=1,CalculationBase=0; CalculationExtra=1; loses Exhaust,"Exhaust, -Exhaust(upg), Channel, Lightning",Orb-Lightning,card reward + shop,Self
+WasteAway,Waste Away,Token,Status,Status,-,unplayable,-,Debuff card: 1 less energy per turn.,WasteAway=1,WasteAway=1; max upgrades 0,,Energy,token: made by other cards,None
+WellLaidPlans,Well-Laid Plans,Silent,Power,Rare,2,energy,1,Each turn end: you no longer discard Hand.,,,,Discard/Sly,card reward + shop,Self
+Whirlwind,Whirlwind,Ironclad,Attack,Uncommon,X,energy,X,"Hit all foes 5(8), Xx.",Damage=5,Damage=8,X-cost,X-cost,card reward + shop,AllEnemies
+Whistle,Whistle,Event (any class),Attack,Ancient,2,energy,2,Hit 33(44); Stun foe.,Damage=33,Damage=44,"Exhaust, Stun",generic damage,Ancient (act-start boon),AnyEnemy
+WhiteNoise,White Noise,Defect,Skill,Uncommon,1,energy,0,Add a random Power to hand. Costs 0 (turn).,,,Exhaust,"Card creation, 0-cost, Power-play",card reward + shop,Self
+Wish,Wish,Event (any class),Skill,Ancient,0,energy,0,Put a card from draw pile to hand.,,+Retain,"Exhaust, +Retain(upg), Draw",Card draw,Ancient (act-start boon),Self
+Wisp,Wisp,Necrobinder,Skill,Common,0,energy,0,+1 energy.,Energy=1,Energy=1; +Retain,"Exhaust, +Retain(upg)",Energy,card reward + shop,Self
+Wither,Wither,Status,Status,Status,-,unplayable,-,"Each turn end: if this is in hand, take 3 damage.",Damage=3,Damage=3; max upgrades 0,Unplayable,utility,status: made by enemies / cards,None
+Wound,Wound,Status,Status,Status,-,unplayable,-,Junk: dead draw.,,max upgrades 0,Unplayable,utility,status: made by enemies / cards,None
+WraithForm,Wraith Form,Silent,Power,Ancient,3,energy,3,+2(3) Intangible; Each turn start: lose 1 Dexterity.,Intangible=2; WraithForm=1,Intangible=3; WraithForm=1,"Dexterity, Intangible",utility,Ancient (act-start boon),Self
+Writhe,Writhe,Curse,Curse,Curse,-,unplayable,-,Dead draw that is always in the opening hand.,,max upgrades 0,"Innate, Unplayable",utility,curse: events / relic costs / Ascender's Bane,None
+WroughtInWar,Wrought in War,Regent,Attack,Common,1,energy,1,Hit 7(9); Forge 7(9).,Damage=7; Forge=7,Damage=9; Forge=9,Forge,Forge/Blade,card reward + shop,AnyEnemy
+Zap,Zap,Defect,Skill,Basic,1,energy,0,Channel Lightning x1.,,,"Channel, Lightning",Orb-Lightning,starter deck,Self
