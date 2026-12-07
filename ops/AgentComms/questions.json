@@ -11071,6 +11071,23 @@
       "note": null,
       "answered_at": null,
       "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-434",
+      "asked": "2026-12-07T09:30:35.801579+00:00",
+      "session": "S294",
+      "text": "MMA Duel strip: 3 places instead of 4? The 4th was used 4 times in 1,724 turns.",
+      "options": [
+        "Yes, 3 places",
+        "Keep 4"
+      ],
+      "attach": [
+        "research/STRIP3_Q_S606.md"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }

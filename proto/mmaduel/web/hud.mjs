@@ -1,4 +1,4 @@
-// MMAWEB1 top HUD: the two fighter panels (painting, three health bars, stamina, fatigue, Reads, the answer token,
+// MMAWEB1 top HUD: the two fighter panels (three health bars, the breath bar (engine: stamina), fatigue, Reads, the answer token,
 // momentum, status tags) and the round box (round, whose turn, the turns of the round, the rounds scored so far).
 import { roundEdge } from '../engine/v13/judge13.mjs';
 import { PROFILES } from '../engine/v11/judges.mjs';
@@ -17,10 +17,10 @@ export function panelHTML(s, p, ctx) {
   if (f.limp) tags.push(['LIMPING', 'res:LEGS']);
   if (f.fat >= 3) tags.push(['GASSED', 'res:FAT']);
   if (s.cage.on === p && s.cage.n > 0) tags.push(['ON THE CAGE ' + s.cage.n, 'res:CAGE']);
-  return '<div class="paint" style="background-image:url(img/' + st.paint + '.webp)"></div>'
-    + '<div class="pinfo"><div class="pname">' + ctx.names[p].toUpperCase() + '</div><div class="psub">' + (me ? 'YOU' : 'THE COMPUTER') + ' · ' + st.short + '</div>'
+  const sf = Math.max(0, f.sta) / R.maxSta, scls = sf <= 0.25 ? 'low' : sf <= 0.5 ? 'mid' : '';
+  return '<div class="pinfo"><div class="pname">' + ctx.names[p].toUpperCase() + '</div><div class="psub">' + (me ? 'YOU' : 'THE COMPUTER') + ' · ' + st.short + '</div>'
     + '<div class="bars">' + bar('HEAD', f.head, R.head, 'HEAD') + bar('BODY', f.body, R.body, 'BODY') + bar('LEGS', f.legs, R.legs, 'LEGS') + '</div>'
-    + '<div class="res"><span class="sta" data-tip="res:STA">STAMINA <b data-sta="' + p + '">' + f.sta + '</b><small>/' + R.maxSta + '</small></span>'
+    + '<div class="res"><span class="sta" data-tip="res:STA">BREATH <span class="sb"><i class="' + scls + '" style="width:' + (100 * sf).toFixed(1) + '%"></i></span><b data-sta="' + p + '">' + f.sta + '</b><small>/' + R.maxSta + '</small></span>'
     + '<span class="fat" data-tip="res:FAT">FATIGUE <b>' + f.fat + '</b></span>'
     + '<span class="tok" data-tip="res:READ">READ ' + pips(f.reads, R.readsMax, 'rd', 'res:READ') + '</span>'
     + '<span class="tok" data-tip="res:MOM">MOMENTUM ' + pips(f.mom, R.momMax, 'mom', 'res:MOM') + '</span></div>'

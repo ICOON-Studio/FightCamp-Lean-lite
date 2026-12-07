@@ -64,11 +64,26 @@ export function planOptions(st, pi, plan) {
     for (const zone of c.zones.length ? c.zones : [null]) {
       if (checkPlan(st, pi, plan.concat([{ iid, zone }])) !== null) continue;
       any = true;
-      out.push({ iid, id: c.id, card: c, zone, target: targetOf(c, zone), n: cardNumbers(st, pi, plan, iid, zone, P) });
+      out.push({ iid, id: c.id, card: c, zone, target: targetOf(c, zone), n: cardNumbers(st, pi, plan, iid, zone, P), ifWorks: relyOn(st, pi, plan, c, P) });
     }
     if (any) seen.add(c.id);
   }
   return out;
+}
+// S606 (owner: "how can i low kick him while being on the ground ?"): a card legal only if an earlier card on the strip
+// works (the success projection) says so. It names the last strip card whose success / failure leaves him in different
+// places, with that card's chance. Legality is unchanged (checkPlan); this only labels it. If that card fails, this one fizzles.
+export function relyOn(st, pi, plan, c, P = projections(st, pi, plan)) {
+  if (!plan.length || P[1].over || canPlay(P[1], pi, c) || P[0].over || !canPlay(P[0], pi, c)) return null;
+  for (let i = plan.length - 1; i >= 0; i--) {
+    const Q = projections(st, pi, plan.slice(0, i + 1));
+    if (posOf(Q[0], pi) !== posOf(Q[1], pi) || Q[0].range !== Q[1].range || !!Q[0].clinch !== !!Q[1].clinch) {
+      const pc = cardOf(st, plan[i].iid), n = cardNumbers(st, pi, plan.slice(0, i), plan[i].iid, plan[i].zone);
+      return { name: pc.name.replace(/ \(basic\)$/, ''), chance: n.chance != null ? n.chance : n.hit };
+    }
+  }
+  const pc = cardOf(st, plan[plan.length - 1].iid);
+  return { name: pc.name.replace(/ \(basic\)$/, ''), chance: null };
 }
 // The player's pick for a target: the options there, the one the bots' own value (quickEV less stamina) rates best first.
 export function forTarget(opts, target) {

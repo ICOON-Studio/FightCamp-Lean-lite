@@ -113,7 +113,7 @@ function finishSlot(s) {
   if (D.stamps[x.start]) return;
   const c = U.C.cards[x.id], f = s.f[P.pi];
   const t = c.kind === 'MOVE' ? (c.effect_id ? 'OFF THE CAGE' : s.clinch ? 'CLINCH' : 'RANGE ' + s.range)
-    : c.kind === 'RECOVERY' ? '+' + (c.amount || 0) + ' STAMINA' : c.kind === 'FEINT' ? 'NOT BITTEN · NEXT +1' : c.kind === 'DISENGAGE' ? 'STOOD UP'
+    : c.kind === 'RECOVERY' ? '+' + (c.amount || 0) + ' BREATH' : c.kind === 'FEINT' ? 'NOT BITTEN · NEXT +1' : c.kind === 'DISENGAGE' ? 'STOOD UP'
     : c.kind === 'MOMENTUM' ? 'POWERED UP' : ['SETUP', 'SPECIAL'].includes(c.kind) ? 'SET' : 'DONE';
   D.stamps[x.start] = { txt: t, cls: c.kind === 'RECOVERY' ? 'sta' : 'set' };
   void f;

@@ -51,9 +51,11 @@ export function cells(U, s, q) {
 }
 
 // ---- the left panel
+// A card that only works if an earlier strip card works says so (else it fizzles: no breath spent, the card is lost).
+const ifLine = (o) => o.ifWorks ? ' <span class="oif">ONLY IF ' + o.ifWorks.name.toUpperCase() + ' WORKS' + (o.ifWorks.chance != null ? ' ' + pct(o.ifWorks.chance) : '') + '</span>' : '';
 function optRow(o, act, sel, extra = '') {
   const c = o.card;
-  return '<div class="orow' + (sel ? ' sel' : '') + '" data-act="' + act + '" data-tip="card:' + c.id + '"><div class="ocard">' + cardFace(c) + '</div><div class="otext"><div class="on">' + c.name.toUpperCase() + (o.zone ? ' <small>' + ZONE[o.zone] + '</small>' : '') + '</div>'
+  return '<div class="orow' + (sel ? ' sel' : '') + '" data-act="' + act + '" data-tip="card:' + c.id + '"><div class="ocard">' + cardFace(c) + '</div><div class="otext"><div class="on">' + c.name.toUpperCase() + (o.zone ? ' <small>' + ZONE[o.zone] + '</small>' : '') + ifLine(o) + '</div>'
     + '<div class="onums">' + (c.kind === 'STRIKE' ? '<span><b>' + pct(o.n.hit) + '</b> hit</span><span><b class="dm">' + o.n.dmg + '</b> dmg</span><span><b>' + pct(o.n.crit) + '</b> crit <small>(' + o.n.critDmg + ')</small></span>' : o.n.chance != null ? '<span><b>' + pct(o.n.chance) + '</b> works</span>' : '<span class="dw">' + does(c) + '</span>')
     + '<span class="stag">' + o.n.sta + '</span>' + (o.n.mom ? '<span class="mtag">' + o.n.mom + '</span>' : '') + '</div>' + extra + '</div></div>';
 }
@@ -80,7 +82,7 @@ export function leftPanel(U, s, q) {
   }
   if (U.focus >= 0 && U.draft[U.focus]) {
     const k = U.focus, d = U.draft[k], alts = forTarget(planOptions(st, pi, U.draft.slice(0, k)), d.target);
-    return '<div class="ptitle">' + TARGET[d.target] + ' · SLOT ' + (slotStart(st, U.draft, k) + 1) + '</div><div class="pnote">Click another card to swap it.</div>'
+    return '<div class="ptitle">' + TARGET[d.target] + ' · SLOT ' + (slotStart(st, U.draft, k) + 1) + '</div><div class="pnote">' + (alts[0] && alts[0].ifWorks ? '<span class="oif">Only if ' + alts[0].ifWorks.name + ' works' + (alts[0].ifWorks.chance != null ? ' (' + pct(alts[0].ifWorks.chance) + ')' : '') + ' - if it fails, this card fizzles: no breath spent, the card is lost.</span> ' : '') + 'Click another card to swap it.</div>'
       + list(alts.map((o, i) => optRow(o, 'alt:' + i, o.iid === d.iid && o.zone === d.zone || (o.id === cardOf(st, d.iid).id && o.zone === d.zone)))) + '<div class="pbtns"><span class="btn ghost" data-act="remove">TAKE IT OFF</span></div>';
   }
   if (U.msg) return '<div class="ptitle">' + TARGET[U.msg.target] + '</div><div class="pwhy">' + U.msg.text + '</div>' + hint(st, pi, U, true);
@@ -89,8 +91,11 @@ export function leftPanel(U, s, q) {
 const slotStart = (st, draft, k) => draft.slice(0, k).reduce((n, x) => n + Math.max(1, cardOf(st, x.iid).ap), 0);
 function hint(st, pi, U, short = false) {
   const opts = planOptions(st, pi, U.draft), by = {};
-  for (const o of opts) (by[o.target] = by[o.target] || []).push(o.card.name);
-  const t = ['head', 'body', 'legs', 'floor', 'self'].filter((k) => !short || by[k]).map((k) => '<div class="hrow' + (by[k] ? '' : ' off') + '" data-act="tgt:' + k + '"><b>' + TARGET[k] + '</b><span>' + (by[k] ? [...new Set(by[k])].slice(0, 4).join(', ') : 'nothing now') + '</span></div>').join('');
+  for (const o of opts) (by[o.target] = by[o.target] || []).push({ name: o.card.name + (o.card.kind === 'RECOVERY' ? ' <em>+' + (o.card.amount || 2) + ' breath</em>' : ''), cond: o.ifWorks ? o.ifWorks.name + ' works' + (o.ifWorks.chance != null ? ' (' + pct(o.ifWorks.chance) + ')' : '') : '' });
+  // the cards that need an earlier strip card to work are grouped behind one "if ... works:" (S606)
+  const say = (xs) => { const g = {}; for (const x of xs) (g[x.cond] = g[x.cond] || new Set()).add(x.name);
+    return Object.entries(g).sort((a, b) => (a[0] ? 1 : 0) - (b[0] ? 1 : 0)).map(([c, s]) => (c ? '<i class="hif">if ' + c + ':</i> ' : '') + [...s].slice(0, 4).join(', ')).join(' · '); };
+  const t = ['head', 'body', 'legs', 'floor', 'self'].filter((k) => !short || by[k]).map((k) => '<div class="hrow' + (by[k] ? '' : ' off') + '" data-act="tgt:' + k + '"><b>' + TARGET[k] + '</b><span>' + (by[k] ? say(by[k]) : 'nothing now') + '</span></div>').join('');
   return (short ? '<div class="pnote">You can reach:</div>' : '<div class="pnote">Click him on the stage - his head, body or legs. The floor to step, yourself to set up. The best card goes in; click it to swap.</div>') + '<div class="hlist">' + t + '</div>';
 }
 function answerPanel(U, q) {
@@ -133,7 +138,7 @@ export function rightPanel(U, s, q) {
     const st = q.st, pi = q.pi, ap = planAP(st, U.draft), sl = planSlots(st, U.draft), P = projections(st, pi, U.draft)[0];
     return '<div class="gobox"><span class="btn go" data-act="go">' + (U.draft.length ? 'GO' : 'PASS') + '</span>'
       + '<div class="apline" data-tip="res:AP">' + Array.from({ length: st.rules.ap }, (_, i) => '<i class="' + (i < ap ? 'on' : '') + '"></i>').join('') + '<span>' + (st.rules.ap - ap) + (st.rules.ap - ap === 1 ? ' POINT' : ' POINTS') + ' LEFT · ' + (st.rules.slots - sl) + (st.rules.slots - sl === 1 ? ' SLOT' : ' SLOTS') + '</span></div>'
-      + '<div class="staline" data-tip="res:STA">STAMINA <b>' + st.f[pi].sta + '</b> → <b>' + P.f[pi].sta + '</b></div></div>'
+      + '<div class="staline" data-tip="res:STA">BREATH <b>' + st.f[pi].sta + '</b> → <b>' + P.f[pi].sta + '</b></div></div>'
       + '<div class="rbtns"><span class="btn ghost' + (U.handOpen ? ' on' : '') + '" data-act="hand">HAND · ' + st.f[pi].hand.length + '</span>' + speed + '</div>';
   }
   if (q && (q.t === 'read' || q.t === 'react')) {
@@ -165,7 +170,7 @@ export function tipFor(U, key) {
     if (card.kind === 'REACTION') rows.push(['stops', answers(U.C.rules, card).join(', ')]);
     else {
       if (card.kind === 'STRIKE') rows.push(['damage', card.dmg + ' + power', 'dm']);
-      rows.push(['points', card.ap], ['stamina', card.sta, 'sg']);
+      rows.push(['points', card.ap], ['breath', card.sta, 'sg']);
       if (card.mom) rows.push(['momentum', card.mom]);
       const where = card.source_positions.includes('STANDING') ? (card.ranges.length ? card.ranges.join(' / ').toLowerCase() : 'standing') : card.source_positions.map((p) => POS[p.replace(/_(TOP|BOTTOM)$/, '')] || p).filter((x, i, l) => l.indexOf(x) === i).slice(0, 3).join(', ');
       rows.push(['from', where]);

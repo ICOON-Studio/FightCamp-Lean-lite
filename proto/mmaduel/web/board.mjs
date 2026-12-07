@@ -9,11 +9,13 @@ const ICON = {
   MOMENTUM: '<path d="M36 6L14 36h16l-4 22 24-32H34z" />', FEINT: '<path d="M10 40c8-20 20-20 26-8s16 12 22-8" />',
   REACTION: '<path d="M32 6l22 8v16c0 14-10 24-22 28C20 54 10 44 10 30V14z" />', CAGE: '<path d="M14 10v44M50 10v44M14 22h36M14 42h36M24 32h26M40 24l10 8-10 8" />',
 };
+// A card face drops " (basic)" from its name (the basics are marked elsewhere); a long name gets a smaller size, never cut (S606).
+const nm = (card) => card.name.replace(' (basic)', '');
 export function cardFace(card, opts = {}) {
   const art = ART[card.id];
   const pic = art ? '<div class="art" style="background-image:url(img/cards/' + art + '.webp)"></div>'
     : '<div class="art ic ' + card.kind.toLowerCase() + '"><svg viewBox="0 0 64 64">' + (ICON[card.kind] || ICON.SETUP) + '</svg></div>';
-  return pic + '<div class="cname">' + card.name.toUpperCase() + '</div>' + (opts.line ? '<div class="cnums">' + opts.line + '</div>' : '');
+  return pic + '<div class="cname' + (nm(card).length > 13 ? ' long' : '') + '">' + nm(card).toUpperCase() + '</div>' + (opts.line ? '<div class="cnums">' + opts.line + '</div>' : '');
 }
 function cellHTML(c, row) {
   const cls = ['slot', 's' + (c.span || 1), c.kind];
