@@ -40,7 +40,7 @@ export function cells(U, s, q) {
     let x = 0;
     rows[1] = U.draft.map((d, i) => {
       const c = cardOf(q.st, d.iid), span = Math.max(1, c.ap), n = cardNumbers(q.st, q.pi, U.draft.slice(0, i), d.iid, d.zone);
-      const cell = { start: x, span, num: x + 1, kind: 'card', card: c, line: numLine(c, n, d.zone) + staTag(n), act: 'slot:' + i, sel: U.focus === i };
+      const cell = { start: x, span, num: x + 1, kind: 'card', card: c, line: numLine(c, n, d.zone), sta: n.sta, act: 'slot:' + i, sel: U.focus === i };
       x += span; return cell;
     });
     rows[1] = lay(rows[1]);
@@ -55,9 +55,9 @@ export function cells(U, s, q) {
 const ifLine = (o) => o.ifWorks ? ' <span class="oif">ONLY IF ' + o.ifWorks.name.toUpperCase() + ' WORKS' + (o.ifWorks.chance != null ? ' ' + pct(o.ifWorks.chance) : '') + '</span>' : '';
 function optRow(o, act, sel, extra = '') {
   const c = o.card;
-  return '<div class="orow' + (sel ? ' sel' : '') + '" data-act="' + act + '" data-tip="card:' + c.id + '"><div class="ocard">' + cardFace(c) + '</div><div class="otext"><div class="on">' + c.name.toUpperCase() + (o.zone ? ' <small>' + ZONE[o.zone] + '</small>' : '') + ifLine(o) + '</div>'
+  return '<div class="orow' + (sel ? ' sel' : '') + '" data-act="' + act + '" data-tip="card:' + c.id + '"><div class="ocard">' + cardFace(c, { sta: o.n.sta }) + '</div><div class="otext"><div class="on">' + c.name.toUpperCase() + (o.zone ? ' <small>' + ZONE[o.zone] + '</small>' : '') + ifLine(o) + '</div>'
     + '<div class="onums">' + (c.kind === 'STRIKE' ? '<span><b>' + pct(o.n.hit) + '</b> hit</span><span><b class="dm">' + o.n.dmg + '</b> dmg</span><span><b>' + pct(o.n.crit) + '</b> crit <small>(' + o.n.critDmg + ')</small></span>' : o.n.chance != null ? '<span><b>' + pct(o.n.chance) + '</b> works</span>' : '<span class="dw">' + does(c) + '</span>')
-    + '<span class="stag">' + o.n.sta + '</span>' + (o.n.mom ? '<span class="mtag">' + o.n.mom + '</span>' : '') + '</div>' + extra + '</div></div>';
+    + '</div>' + extra + '</div></div>';
 }
 export function leftPanel(U, s, q) {
   if (!q) return '<div class="ptitle">' + (s.over ? 'FIGHT OVER' : s.active === U.human ? 'YOUR CARDS PLAY OUT' : 'HIS CARDS PLAY OUT') + '</div><div class="pnote">Space: faster</div>';
@@ -139,7 +139,7 @@ export function rightPanel(U, s, q) {
     return '<div class="gobox"><span class="btn go" data-act="go">' + (U.draft.length ? 'GO' : 'PASS') + '</span>'
       + '<div class="apline" data-tip="res:AP">' + Array.from({ length: st.rules.ap }, (_, i) => '<i class="' + (i < ap ? 'on' : '') + '"></i>').join('') + '<span>' + (st.rules.ap - ap) + (st.rules.ap - ap === 1 ? ' POINT' : ' POINTS') + ' LEFT · ' + (st.rules.slots - sl) + (st.rules.slots - sl === 1 ? ' SLOT' : ' SLOTS') + '</span></div>'
       + '<div class="staline" data-tip="res:STA">BREATH <b>' + st.f[pi].sta + '</b> → <b>' + P.f[pi].sta + '</b></div></div>'
-      + '<div class="rbtns"><span class="btn ghost' + (U.handOpen ? ' on' : '') + '" data-act="hand">HAND · ' + st.f[pi].hand.length + '</span>' + speed + '</div>';
+      + '<div class="rbtns"><span class="btn ghost' + (U.handOpen ? ' on' : '') + '" data-act="hand" data-tip="res:HAND">YOUR CARDS · ' + st.f[pi].hand.length + '</span>' + speed + '</div>';
   }
   if (q && (q.t === 'read' || q.t === 'react')) {
     const st = q.st, d = q.pi;
@@ -158,7 +158,8 @@ export function tipFor(U, key) {
   if (kind === 'res') {
     const X = { ...RES, TURNS: { name: 'TURNS', does: 'Each round both men get 4 turns, one after the other (blue yours, red his).', get: '' },
       JUDGES: { name: 'THE JUDGES', does: 'Three judges score each round: damage, knockdowns, takedowns, positions, submission attempts. A level round goes to raw damage, then control, then momentum.', get: '' },
-      SPEED: { name: 'SPEED', does: 'How fast the cards play out. Space skips ahead.', get: '' } }[a];
+      SPEED: { name: 'SPEED', does: 'How fast the cards play out. Space skips ahead.', get: '' },
+      HAND: { name: 'YOUR CARDS', does: 'Every card you hold, and the basics you always have. Click to see them all - a card you cannot play now says why.', get: 'You draw ' + U.C.rules.drawPerAct + ' at the start of each turn; keep ' + U.C.rules.handLimit + ' at most.' } }[a];
     if (!X) return null;
     return { title: X.name, rows: [], foot: X.does + (X.get ? '<br><span class="tget">' + X.get + '</span>' : '') };
   }
@@ -169,7 +170,12 @@ export function tipFor(U, key) {
     const rows = [];
     if (card.kind === 'REACTION') rows.push(['stops', answers(U.C.rules, card).join(', ')]);
     else {
-      if (card.kind === 'STRIKE') rows.push(['damage', card.dmg + ' + power', 'dm']);
+      // S606: the real damage for the man who holds the card - the card's number + his power bonus (pmod), never "+ power"
+      if (card.kind === 'STRIKE') {
+        const who = b === 'him' ? 1 - U.human : U.human, pw = U.duel ? U.duel.st.f[who].s.power : 3, pb = pmod(pw), tot = Math.max(0, card.dmg + pb);
+        rows.push(['damage', tot + ' <small>(' + card.dmg + (pb >= 0 ? ' + ' : ' - ') + Math.abs(pb) + ' power ' + pw + ')</small>', 'dm']);
+        if (card.combo_bonus) rows.push(['in a combo', '+' + card.combo_bonus, 'dm']);
+      }
       rows.push(['points', card.ap], ['breath', card.sta, 'sg']);
       if (card.mom) rows.push(['momentum', card.mom]);
       const where = card.source_positions.includes('STANDING') ? (card.ranges.length ? card.ranges.join(' / ').toLowerCase() : 'standing') : card.source_positions.map((p) => POS[p.replace(/_(TOP|BOTTOM)$/, '')] || p).filter((x, i, l) => l.indexOf(x) === i).slice(0, 3).join(', ');

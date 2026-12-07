@@ -37,13 +37,20 @@ const EFFECT = {
   PIVOT_OUT: () => 'off the cage: cage pressure back to 0',
 };
 // What a card does, first words first (no rule text, the effect in a line).
+// S606 (owner, on Step In (basic) and Close Distance both saying "one step closer": "these do the same thing ?"): a step names
+// the ranges it moves between, from the card's own legal ranges.
+const NEXT = { CLOSER: { LONG: 'MID', MID: 'CLOSE' }, AWAY: { CLOSE: 'MID', MID: 'LONG' } };
+function steps(c) {
+  const t = (c.ranges || []).filter((r) => NEXT[c.dir][r]).map((r) => r.toLowerCase() + ' to ' + NEXT[c.dir][r].toLowerCase());
+  return (c.dir === 'CLOSER' ? 'step in: ' : 'step back: ') + (t.length ? t.join(' or ') : 'one step');
+}
 export function does(c) {
   if (c.effect_id && EFFECT[c.effect_id]) return EFFECT[c.effect_id](c);
   switch (c.kind) {
     case 'STRIKE': return 'hits his ' + c.zones.map((z) => ZONE[z]).join(' or ');
     case 'FEINT': return 'looks like an attack - if he answers it, his answer is spent and you get +1 momentum; if not, your next strike +1 to hit';
     case 'RECOVERY': return '+' + (c.amount || 2) + ' breath, 1 fatigue off';
-    case 'MOVE': return c.dir === 'CLOSER' ? 'one step closer' : c.dir === 'AWAY' ? 'one step back' : 'a step';
+    case 'MOVE': return c.dir === 'CLOSER' || c.dir === 'AWAY' ? steps(c) : 'a step';
     case 'TAKEDOWN': return 'takes him down - you on top' + (DEST(c) ? ' in ' + DEST(c).toLowerCase() : '');
     case 'CLINCH': return 'tie him up in the clinch';
     case 'PULL_GUARD': return 'pull him down into your guard';
@@ -68,6 +75,27 @@ export const RES = {
   MOM: { name: 'MOMENTUM', does: 'Pays for the power cards (Pressure Burst, Chain Drive).', get: '+1 when he answers your feint, +1 when the referee stands you up from the bottom; -1 at each round break; 3 at most.' },
   STA: { name: 'BREATH', does: 'Every card costs breath (the green number on it). A card you cannot pay is greyed out: TOO TIRED. Spend down to 0 and you gain 1 fatigue.', get: '+1 at the start of each of your turns (+2 at Cardio 5), less when fatigued or your body is hurt. Recover Breath (click yourself on the stage) fills it faster and takes 1 fatigue off.' },
   FAT: { name: 'FATIGUE', does: 'Takes recovery away: 3+ = -1 breath a turn, 5+ = -2.', get: 'Comes from running out of breath; 1 off at each round break and with Recover Breath.' },
+  // S606 (owner: "where can i see power ? 2+power = how can i calculate that ?"): the fighter's stats, shown in his panel.
+  // BONUS: the engine's pmod - 1-2 gives -1, 3-4 gives +0, 5-6 gives +1, 7 gives +2.
+  POWER: { name: 'POWER', does: 'Strike damage: power 1-2 = -1, 3-4 = +0, 5-6 = +1. Also takedowns and the cage push.', get: 'His own stat.' },
+  SPEED: { name: 'SPEED', does: 'To hit: 3-4 = +0, 5-6 = +1. Also the cage push and breaking the clinch.', get: 'His own stat.' },
+  ACCURACY: { name: 'ACCURACY', does: 'To hit: + each point. Crit: +2% for each point above 2.', get: 'His own stat.' },
+  DEFENSE: { name: 'DEFENSE', does: 'Your answers on his turn, and holding off takedowns and ground moves.', get: 'His own stat.' },
+  CARDIO: { name: 'CARDIO', does: 'At 5: +1 breath back every turn.', get: 'His own stat.' },
+  WRESTLING: { name: 'WRESTLING', does: 'Takedowns, the clinch, and stopping his takedowns.', get: 'His own stat.' },
+  GRAPPLING: { name: 'GRAPPLING', does: 'Ground moves, escapes and submissions - and stopping his.', get: 'His own stat.' },
+  COMPOSURE: { name: 'COMPOSURE', does: 'Ground moves and submissions: 3-4 = +0, 5-6 = +1.', get: 'His own stat.' },
+  RATTLED: { name: 'RATTLED', does: '-1 to hit with every strike.', get: 'At HEAD 6 or less (the mark on the head bar). Stays: head does not heal in the fight.' },
+  WINDED: { name: 'WINDED', does: '-1 breath back at the start of each turn.', get: 'At BODY 10 or less (the mark on the body bar).' },
+  LIMPING: { name: 'LIMPING', does: 'Steps back cost +1 breath; slips and step-outs -1.', get: 'At LEGS half or less (the mark on the legs bar).' },
+  GASSED: { name: 'GASSED', does: '-1 breath back a turn; at fatigue 5, -2.', get: 'At FATIGUE 3 (the marks on the fatigue pips). Fatigue comes from spending your breath to 0.' },
+  FOCUS: { name: 'FOCUS', does: 'Your next strike: + this much to hit.', get: 'From set-up cards (Focus). Gone after that strike or at the end of the turn.' },
+  OPENING: { name: 'OPENING', does: 'Your next strike: +1 to hit.', get: 'He did not answer your feint. Gone after that strike or at the end of the turn.' },
+  COMBO: { name: 'COMBO', does: 'Each landed strike this turn: +2% crit on the next, and combo cards hit harder.', get: 'Land strikes in a row in one turn. Back to 0 at your next turn.' },
+  OFFBAL: { name: 'OFF BALANCE', does: '-1 to your answers on his next turn.', get: 'He parried your strike clean. Gone after his turn.' },
+  CHOPPED: { name: 'CHOPPED', does: '-2 to hit with your strikes this turn.', get: 'His Chop Down after two leg kicks. Gone after your turn.' },
+  RIBS: { name: 'RIBS HURT', does: '-1 breath back next turn.', get: 'His Rib Tax with 3+ body damage in a round.' },
+  SURECRIT: { name: 'SURE CRIT', does: 'Your next landed strikes crit.', get: 'From a few special cards.' },
   HEAD: { name: 'HEAD', does: '0 = knocked out. One hit of 5+ to the head = knockdown. 6 or less: -1 to hit.', get: '' },
   BODY: { name: 'BODY', does: '0 = stoppage. 10 or less: your recovery -1.', get: '' },
   LEGS: { name: 'LEGS', does: '0 = stoppage. Half or less: limping (steps back +1 breath, slips -1).', get: '' },

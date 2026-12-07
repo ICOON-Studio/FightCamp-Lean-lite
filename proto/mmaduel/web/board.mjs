@@ -11,10 +11,20 @@ const ICON = {
 };
 // A card face drops " (basic)" from its name (the basics are marked elsewhere); a long name gets a smaller size, never cut (S606).
 const nm = (card) => card.name.replace(' (basic)', '');
+// S606 (owner: "i do not see any cost on the cards is that on purpose ?"): every card face carries its costs in the corner -
+// gold circle = turn points (the circles under GO), green = breath, purple = momentum. opts.sta: the real breath cost now
+// (staCost: limping / stance can change it), else the printed one.
+function gems(card, opts) {
+  const sta = opts.sta != null ? opts.sta : card.sta || 0, g = [];
+  if (card.kind !== 'REACTION') g.push('<i class="gap" data-tip="res:AP">' + card.ap + '</i>');
+  g.push('<i class="gsta" data-tip="res:STA">' + sta + '</i>');
+  if (card.mom) g.push('<i class="gmom" data-tip="res:MOM">' + card.mom + '</i>');
+  return '<div class="gems">' + g.join('') + '</div>';
+}
 export function cardFace(card, opts = {}) {
   const art = ART[card.id];
-  const pic = art ? '<div class="art" style="background-image:url(img/cards/' + art + '.webp)"></div>'
-    : '<div class="art ic ' + card.kind.toLowerCase() + '"><svg viewBox="0 0 64 64">' + (ICON[card.kind] || ICON.SETUP) + '</svg></div>';
+  const pic = art ? '<div class="art" style="background-image:url(img/cards/' + art + '.webp)">' + gems(card, opts) + '</div>'
+    : '<div class="art ic ' + card.kind.toLowerCase() + '"><svg viewBox="0 0 64 64">' + (ICON[card.kind] || ICON.SETUP) + '</svg>' + gems(card, opts) + '</div>';
   return pic + '<div class="cname' + (nm(card).length > 13 ? ' long' : '') + '">' + nm(card).toUpperCase() + '</div>' + (opts.line ? '<div class="cnums">' + opts.line + '</div>' : '');
 }
 function cellHTML(c, row) {
@@ -23,7 +33,7 @@ function cellHTML(c, row) {
   if (c.tell) cls.push(c.tell === 'ATTACK' ? 'atk' : 'noatk');
   let inner = '<div class="snum">' + c.num + '</div>';
   if (c.kind === 'q') inner += '<div class="qm">?</div><div class="tell">' + (c.tell === 'ATTACK' ? 'ATTACK' : 'NO ATTACK') + '</div>' + (c.hint ? '<div class="hint">' + c.hint + '</div>' : '');
-  else if (c.kind === 'card' || c.kind === 'answer') inner += cardFace(c.card, { line: c.line });
+  else if (c.kind === 'card' || c.kind === 'answer') inner += cardFace(c.card, { line: c.line, sta: c.sta });
   else inner += c.hint ? '<div class="hint big">' + c.hint + '</div>' : '';
   if (c.read) inner += '<div class="eye" data-tip="res:READ"><svg viewBox="0 0 64 40"><path d="M2 20C14 4 50 4 62 20 50 36 14 36 2 20z"/><circle cx="32" cy="20" r="8"/></svg>' + (c.read === 'him' ? 'HE READ IT' : 'READ') + '</div>';
   if (c.stamp) inner += '<div class="stamp ' + (c.stamp.cls || '') + '">' + c.stamp.txt + '</div>';

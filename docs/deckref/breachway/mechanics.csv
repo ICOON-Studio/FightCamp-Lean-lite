@@ -1,0 +1,60 @@
+name,kind,what_it_does,numbers,cards_using,best_examples
+Energy,resource,"Pays for cards (mostly lasers, ion, hacks). Gains 1 a turn per reactor point put on it; unspent carries over",store cap = 3 x its production cap; production cap raised with credits up to 3 times per resource,467,Shield Switch; Ion Beacon; Thermal Tick
+Mass,resource,"Pays for cards (mostly supports, shields, engineering). Same income rule as Energy",as Energy,423,Insulation Field; Defense Lattice; Avert decay
+Ordnance,resource,"Pays for cards (mostly weapons: flak, missiles, rails). Same income rule",as Energy,348,Firecracker; Torpedo; Firestrike
+Reactor power,resource,Points you hand out each turn to Energy / Mass / Ordnance income. Moving a point onto a resource makes 1 Heat; taking it off is free,ships start ~15 max power cap; reactor upgrade 100 credits +50 each (Firebrand +65); can't add power while Overheated,0,Adjust Parameters (crew); Tinker; Capacitor Module
+Heat,resource,"Your heat bar. Rises from moving reactor power, heat-cost cards and enemy ignite; drops by Dissipation at turn end",above Tolerance = Overheat: 1 hull dmg per point at turn start and no adding power,131,Direct Injection; Thermal Tick; Energy Surge
+Heat tolerance / dissipation,rule,"Two ship stats: how much heat is safe, and how much leaves each turn end","raised by Radiators, Heatsink (+2 tolerance), Increased Conduction (+2 dissipation)",0,Heatsink; Increased Conduction; Insulation Field
+Overheated,status,Heat above tolerance. Hurts your hull each turn start and blocks new reactor power; many cards pay off when YOU or the FOE are overheated,1 hull per overheat point per turn,22,Igniter; Heatseeker; Thermal Sensitivity
+Hull,resource,Ship health; 0 = fight lost. Carried between fights; repaired at stations / by crew / events,ships 50-65 at start; Reinforced Hull perk +10,0,Recycle; Waste Reductor; Patch Job
+Temp hull,buff,"Extra hull taken first, gone after the fight",,7,Disposable Plating; Patch Job; Service Support
+Shield points,buff,Absorb damage 1 for 1 before hull,"halve at each of your turn starts (round down, lose at least 1) unless you spend 1 Shield Duration",115,Shield Strain; Shield Switch; Insulation Field
+Shield duration,buff,A counter that stops your shields from halving: spend 1 per turn start instead,losing all shields also wipes duration,24,Shield Strain; Avert decay; Sap
+Shield power,buff,Flat bonus/penalty to shield points given by shield cards,+1 per Defense Lattice; -3 at fight start with Glass Cannon,23,Defense Lattice; Emitter Surge; Shield Sapper
+Shielded / unshielded,rule,A test many cards check: do you (or the foe) have any shield points right now,,27,Shield Switch; Ion Whip; Ion Javelin
+Cooldown (rest),rule,"THE core rule. A played or discarded card goes to the cooldown pile for its own number of turns, then back into the draw pile. No reshuffle ever","live player cards: 0-8 turns, mean 5.3, median 6; ticks down 1 at each of your turn starts",1713,every card
+Unmanned penalty,rule,Cards from a part with no crew member sitting at it rest 2 turns longer,+2 cooldown; aux mounts are always unmanned,0,(applies to all cards of an unmanned part)
+Hand slots,rule,Hand size = 1 + 1 per crew member. You refill empty slots from the draw pile at turn start; unplayed cards stay,cards that waited longest in the draw pile are likelier to be drawn; empty slots stay empty if the draw pile is dry,0,Extended Shift; Quick Boot; Provisional Slot
+Discard (reshuffle pip),rule,Throw a card from hand at no cost; it still takes its full cooldown. A way to cycle a dead card,unlimited in the current build (ship data says 99; older test ships 3),0,Hot Swap; Iron Curtain
+Draw pile empty,rule,"If nothing is off cooldown, empty slots stay empty: tempo is capped by cooldowns, not by deck size",,0,Streamlined Rotation (doctrine) rewards it
+Deplete,keyword,Card leaves the fight once played (one shot),86 of 425 live player cards,199,Direct Injection; Firecracker; Capacitor Module
+Expel / Void,keyword,Leaves the fight when discarded (Expel) or when played or discarded (Void),,3,Reinforce
+Exhaustive,keyword,Playing it locks the rest of your hand this turn,,11,Mass Replicator; Prep Volley; Missile Dominance
+Upgrade (lasting),keyword,Effect stays all fight (a power-like card),,127,Insulation Field; Radiant Barrier; Defense Lattice
+Ongoing,keyword,"Effect lasts only while its part works: off while disabled, ended if broken",,89,Initialize; Target Weapons; Drill Laser cards
+Upkeep,keyword,A per-turn condition (e.g. play a support); miss it and the effect ends and the card goes to cooldown,,10,Reinforced Accelerant; Strike Assembly; Momentum
+Overload,keyword,Needs X active production; then switches X production off until after next turn's income,,12,Grid Overload; Ionized Round; Surge Spike
+Precision,rule,Aim type of precise lasers and railguns: drop the card on an enemy part; hull damage also comes off that part's durability 1 for 1,,101,Eruptive Blast; Tracer; Mag Hammer
+Area,rule,"Aim type of flak, missiles, beams, ion, point defence: hits the ship; every 1.5 hull dmg chips 1 durability off a random part",,0,Flak Barrage; Torpedo; Scour
+Part durability (equipment),resource,"Every part (yours and theirs) has durability. At 0 it is destroyed: stops acting, LOSES the charge on its current card, repairs itself after 3 of its owner's turns",enemy parts 12-18 durability; player parts 2 (as cargo integrity),0,Mag Hammer; Sabotage; Shatter Rounds
+Equipment damage (+X),keyword,"Extra durability damage on a precise hit, apart from the hull hit; usually lands only if shields are down",,27,Mag Hammer; Ionized Round; Calibrated Strike
+Mark,debuff,Marked part takes +2 durability damage from precise hits this turn; does not stack,+2,3,Backfeed; Marking Shot
+Shred,debuff,Attacks that reach hull add shred counters; every 10 counters = 1 Brittle,10 shred -> 1 brittle,117,Light Barrage; Flak Barrage; Firestrike
+Brittle,debuff,+1 damage taken per stack from area attacks while unshielded,per stack +1,40,Barbed Shrapnel; Flak Barrage; Disarm
+Ignite,keyword,"If the attack reaches hull, adds that much Heat to the target",,50,Heat Ray; Thermal Bleed; Pyrophoric Reaction
+Coolant loss,debuff,-1 dissipation per stack; 1 stack falls off each owner turn start,,9,Thermal Bleed; Thermal Blockade; Scrape
+Ion damage,keyword,Hits shields only; what would pass to hull becomes Ionize instead,,36,Shield Switch; Ion Beacon; Ion Javelin
+Ionize,debuff,"Every 6 on the foe disables 1 random part (aux too) for 1 turn; on you, every 6 cuts 1 random income by 1 for 2 turns. Clears at turn end",threshold 6 (player-side tiers at 12/18/24/30 in the effect file),23,Ion Beacon; Direct Injection; Ionized Round
+Disabled,status,Part shut down by hack or ionize: cannot act until it wears off (keeps its charge),,0,Prolong; Ion Whip; Target of Opportunity
+Hack,keyword,"If the target has 0 Security, the hack effect lands; otherwise it only strips 1 Security",,93,Thermal Tick; Impede; Boiling Point
+Security,buff,Blocks hacks one at a time,crew Hacker: start 3 fights with 2,34,Wipe; Hack Heatsinks; Backdoor
+Bypass,keyword,A hack that ignores security,,1,(1 card)
+Suppression,debuff,-1 damage per stack on the owner's attacks; all stacks drop at the end of the owner's turn,enough suppression cancels an attack fully,22,Defensive Screen; Thermal Amplifier; Pin Down
+Blind,debuff,Owner deals -50% damage; 1 stack drops per attack played,-50%,18,System Strain; Flare; Blinding Pulse
+Weapon / tactical / shield disruption,debuff,That card type is unplayable while it lasts; 1 stack drops each turn end,,3,(enemy tools)
+Plating,buff,Reduces the named enemy damage while unshielded; each hull damage point removes 1,,2,(enemy tool)
+Obscured / Sealed / Hardened,status,Enemy part states: obscured = only rails and hacks can target it; sealed = only hacks (opens just before firing); hardened = immune to disable,,0,(enemy part states)
+Missiles in flight,rule,"Missile attacks are delayed: launched now, hit after 1+ turns. Both sides see incoming missiles with a countdown; shields or point defence answer them",Torpedo 12 dmg in 2 turns,141,Torpedo; Prep Volley; Defensive Screen
+Enemy intent (charge pips),rule,"Each enemy part shows the ONE card it is charging, with pips. +1 charge per enemy turn; white border = fires next turn. Break the part and the charge is lost",enemy card charge = its cooldown field (1-8),455,Rail Shot (6); Flak Fire (4); LASER PULSE (2)
+Damage order,rule,"Card damage + flat bonuses (incl. brittle, suppression) floored at 0, then all % summed and applied once, round down",two +50% = +100%,0,Force Multiplier; Overload Cannons
+Crew / role slots,rule,"A crew member sits at one hardpoint (Helmsman / Tactical Officer / Gunner); the role picks which of their abilities is live. Each crew: +1 hand slot, +3 max command points",26 crew in files; 3 abilities levels,72,Reload; At Attention; Wolf Pack
+Command points,resource,Pay for crew abilities in combat; NOT refilled per fight; regained by Morale on each map node,"max 3 per crew; abilities cost 1-8 CP, cooldown 2-8",72,Cheap Shot CP2; Overload Cannons CP3; Wolf Pack CP8
+Morale,resource,How many command points come back per map node,ships start at 2; events move it,0,Unwind (+2 Morale 3 nodes)
+Subsystems,rule,"Passive mods slotted into a part (up to 3 slots), active all fight",91 subsystem effects in files,91,Energy Conduit; Rapid Cycler Mk.II; Breach Rounds
+Doctrines,rule,"Run-long passives in the files (Glass Cannon, Momentum, Force Multiplier...)",36 in files,36,Force Multiplier; Glass Cannon; Momentum
+Faults,rule,"Junk cards (Malfunction, Stall, Short-circuit, Cascade Fault) that clog a deck",,5,Malfunction; Stall; Short-circuit
+Provisional slot,buff,+1 hand slot until you play a card,,2,Backup Shields
+Empowered,buff,Enemy part state: its next card is stronger,,4,(enemy)
+Fuel,resource,Spent on side paths of the map (1 a node); main path free,"start 3, +2 per new sector",0,Ace Pilot activity +1
+Credits,resource,"Run money: buy parts, upgrades, repairs, fuel, card removal; skip a draft for credits",part prices 60-600; upgrades 50-450,0,Quick Reflexes +50
+Faction standing,resource,"0-6 pips with Solarii, Starkin, Free-Roamers, Deadweights; sets docking, hostility, ally help",ship sets the start values,0,(events)

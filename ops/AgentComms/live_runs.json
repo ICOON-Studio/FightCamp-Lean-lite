@@ -180,6 +180,39 @@
    "title": "Play MMA Duel: a web fight page on the tuned rules (v13), his 4-over-4 board, click the body, v the LOOKAHEAD bot",
    "brief": "ops/research/TASK_MMAWEB1.md",
    "note": "S606: merged 5e7142718 - MMAWEB CHECK 3773/3773, 20/20 playtest bouts; page v0.606.1 on the 8797 server (/mmaduel/web/mmaduel.html), first ops-board button; figures are drawn silhouettes (no MMA pose art)"
+  },
+  "READCARD1": {
+   "id": "READCARD1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c9 of S606, wt/readcard1 branch readcard1)",
+   "started": "2026-12-07T11:55",
+   "eta": "3-5 h",
+   "title": "MMA Duel: Reads earned by play (cards), not handed out; the dominated-card audit; slots 3 v 4 as data",
+   "brief": "ops/research/TASK_READCARD1.md",
+   "note": "owner S606: 'maybe it could be earned via cards'; 'these do the same thing ? wtf is this balance ?'"
+  },
+  "DECKREF1_STS2": {
+   "id": "DECKREF1_STS2",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c10 of S606, main, own folder docs/deckref)",
+   "started": "2026-12-07T11:58",
+   "eta": "2-4 h",
+   "title": "Break down Slay the Spire 2: every card, mechanic, synergy, progression -> CSVs + REPORT (read-only)",
+   "brief": "ops/research/TASK_DECKREF1.md",
+   "note": "owner S606: 'break down breachway and slay the spaire 2 and kungfu cqard ... make an excel'; worker C (MMC + Kungfu Card) waits for a free slot (cap 3)"
+  },
+  "DECKREF1_BREACHWAY": {
+   "id": "DECKREF1_BREACHWAY",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c11 of S606, main, own folder docs/deckref)",
+   "started": "2026-12-07T11:58",
+   "eta": "2-4 h",
+   "title": "Break down Breachway: every card, mechanic, synergy, progression -> CSVs + REPORT (read-only)",
+   "brief": "ops/research/TASK_DECKREF1.md",
+   "note": "owner S606: 'break down breachway and slay the spaire 2 and kungfu cqard ... make an excel'; worker C (MMC + Kungfu Card) waits for a free slot (cap 3)"
   }
  },
  "codex_budget": {

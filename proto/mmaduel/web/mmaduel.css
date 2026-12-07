@@ -23,6 +23,7 @@ b, .rnd, .pname, .ptitle, .btn, .cname, .stamp, .qm, .tell, .ribbon, .fname, .ti
 .psub { font-size: 13px; color: var(--mut); letter-spacing: 2px; margin-top: -1px; }
 .bars { display: flex; gap: 12px; margin-top: 5px; }
 .pan.him .bars { flex-direction: row-reverse; }
+.bars { align-items: center; }
 .hp { display: flex; align-items: center; gap: 5px; font-size: 14px; }
 .hp .hl { color: var(--mut); font-size: 13px; }
 .hp .hb { width: 70px; height: 10px; background: #26303f; display: inline-block; position: relative; }
@@ -43,9 +44,18 @@ b, .rnd, .pname, .ptitle, .btn, .cname, .stamp, .qm, .tell, .ribbon, .fname, .ti
 .pips i { width: 12px; height: 12px; border: 2px solid #4a5870; border-radius: 50%; display: inline-block; }
 .pips.rd i.on { background: var(--gold); border-color: var(--gold); }
 .pips.mom i { border-radius: 2px; transform: rotate(45deg) scale(.85); } .pips.mom i.on { background: #b98cff; border-color: #b98cff; }
-.tags { position: absolute; right: 12px; top: 8px; display: flex; gap: 4px; }
-.pan.him .tags { right: auto; left: 12px; }
-.tags span { font-size: 11px; padding: 2px 6px; background: #3a1a1a; color: #ffb3ad; letter-spacing: 1px; }
+/* statuses (S606): the five that come from a threshold are always shown - dim until on; the short-lived ones only while they last */
+.chips { position: absolute; right: 12px; top: 9px; display: flex; gap: 4px; }
+.pan.him .chips { right: auto; left: 12px; }
+.chips span { font-size: 11px; padding: 2px 6px; letter-spacing: 1px; color: #5d6b82; border: 1px solid #2c3b57; }
+.chips span.on { background: #5a1c1c; border-color: #ff6b5e; color: #ffd0cb; }
+.temp { display: inline-flex; gap: 4px; margin-left: auto; } .pan.him .temp { margin-left: 0; margin-right: auto; }
+.temp span { font-size: 11px; padding: 2px 6px; letter-spacing: 1px; } .temp .up { background: #1f3b26; color: #9be6a8; } .temp .down { background: #4a2a12; color: #ffc58a; }
+.psub { letter-spacing: .3px; white-space: nowrap; } .psub span { margin-left: 7px; } .psub b { color: var(--txt); font-weight: 700; }
+.hp .hb em.mk { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #ff6b5e; margin-left: -1px; }
+.fp { display: inline-flex; gap: 2px; align-items: center; vertical-align: middle; }
+.fp i { width: 9px; height: 12px; background: #26303f; display: inline-block; } .fp i.on { background: #c3ccd9; } .fp i.on.mid { background: #f0a73a; } .fp i.on.hi { background: var(--dmg); }
+.fp u { width: 2px; height: 16px; background: #ff6b5e; display: inline-block; margin: 0 1px; }
 #mid { position: absolute; left: 700px; top: 12px; width: 520px; height: 128px; text-align: center; background: #0d1422; border: 1px solid var(--line); }
 .rnd { font-size: 46px; color: var(--gold); line-height: 46px; margin-top: 4px; } .rnd small { font-size: 26px; color: var(--mut); }
 .turn { font-size: 24px; letter-spacing: 3px; } .turn.you { color: #8db8ff; } .turn.him { color: #ff8f86; }
@@ -197,3 +207,24 @@ svg.armed .zones.him .zone.on:hover circle.zs { fill: rgba(255, 255, 255, .22); 
 .etab td.you { color: #8db8ff; } .etab td.him { color: #ff8f86; } .etab tr { border-bottom: 1px solid #1f2a3d; }
 .ebtns { display: flex; gap: 14px; justify-content: center; margin-top: 10px; } .eseed { margin-top: 12px; font-size: 14px; color: var(--mut); }
 #ver { position: absolute; right: 8px; bottom: 4px; z-index: 35; font: 14px Barlow; color: #56657d; cursor: default; }
+
+/* the fight log (S606): stage top-right, away from the men; newest line at the bottom, scrolls back */
+#flog { position: absolute; right: 20px; top: 14px; width: 400px; height: 330px; background: rgba(13, 20, 34, .92); border-left: 4px solid #3a4a66; display: flex; flex-direction: column; }
+#flog .ftitle { font: 20px Bebas, Impact, sans-serif; letter-spacing: 1px; color: var(--mut); padding: 6px 12px 2px; }
+#flog .flines { flex: 1; overflow-y: auto; padding: 0 12px 8px; font-size: 14px; line-height: 18px; }
+#flog .fl { padding: 2px 0; border-bottom: 1px solid #1d2840; color: var(--txt); }
+#flog .fl b { font-weight: 700; } #flog .fl.you b { color: #8db8ff; } #flog .fl.him b { color: #ff8f86; }
+#flog .fl small { color: var(--mut); } #flog .fl .r { float: right; color: var(--mut); }
+#flog .fl.good .r { color: #e6e9ee; font-weight: 700; } #flog .fl.bad .r { color: var(--dmg); font-weight: 700; }
+#flog .fl .a { color: #ffcf8a; font-size: 13px; padding-left: 10px; }
+#flog .fl.turn { font: 16px Bebas, Impact, sans-serif; letter-spacing: 1px; margin-top: 6px; border-bottom: none; }
+#flog .fl.turn.you { color: #8db8ff; } #flog .fl.turn.him { color: #ff8f86; }
+#flog .fl.big { color: var(--gold); font-weight: 700; } #flog .fl.round { color: var(--mut); text-align: center; font: 16px Bebas, Impact, sans-serif; letter-spacing: 2px; }
+
+/* card costs in the corner (S606): gold = turn points, green = breath, purple = momentum */
+.art { position: relative; }
+.gems { position: absolute; right: 4px; top: 4px; display: flex; gap: 3px; }
+.gems i { font: 18px/24px Bebas, Impact, sans-serif; font-style: normal; min-width: 24px; height: 24px; text-align: center; color: #0b1018; border: 2px solid #0b1018; }
+.gems .gap { background: var(--gold); border-radius: 50%; } .gems .gsta { background: var(--sta); border-radius: 4px; } .gems .gmom { background: #b98cff; transform: rotate(45deg) scale(.86); }
+.ocard .gems { right: 2px; top: 2px; gap: 2px; } .ocard .gems i { font-size: 13px; line-height: 16px; min-width: 16px; height: 16px; border-width: 1px; }
+.pknown .art { position: relative; } .pknown .gems i { font-size: 13px; line-height: 16px; min-width: 16px; height: 16px; border-width: 1px; }

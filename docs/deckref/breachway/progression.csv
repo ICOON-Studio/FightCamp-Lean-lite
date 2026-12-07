@@ -1,0 +1,125 @@
+layer,item,what,numbers,source
+run,Run shape,Travel a node map sector by sector; each sector ends at a station and a boss/elite gate; early access has 2-3 sectors,sector-end stations; escalation 9 moves them 1-2 nodes earlier,UI + escalation text
+run,Map paths,Main paths (blue) are free and only lead forward; side paths go both ways and cost 1 fuel a node,"fuel start 3, +2 per new sector",glossary
+run,Node kinds,"Combat, narrative events (faction-flavoured), stations (dock/shop/repair), conflict zones",faction standing changes event odds,glossary + events
+run,Enemy strength by sector,Stronger enemies appear 5 nodes into each sector (escalation 4: from the start),5 nodes,escalation text
+reward,After a fight: draft,"Pick ADD A CARD: each part with a free card slot offers cards from its own library; take ONE card in total, or skip for credits","1 card per draft; rare pick rate 0.25, legendary 0.07 (most tables); some tables 0.2-0.5 / 0.09-0.25",CardDraftTable x100
+reward,Rarity gating,"Rares / legendaries unlock in a library after N draft wins (RareUnlockCount 0-4, LegendaryUnlockCount 2-5)","typical 0-3 rares, 3 legendaries",CardDraftTable
+reward,Crew level boosts,A crew member of level 2/3 at that part multiplies rare odds,x2 at level 2 and 3 (some tables x1 or x0),CardDraftTable
+reward,Salvage,Click salvaged parts from beaten ships into cargo,cargo 10-16 slots by ship,ship data + tutorial
+reward,Credits,"From fights (less at escalation 1), skipping drafts, events, selling parts (50% value)",sell ratio 0.5,ShipComponent
+deck,Deck = sum of parts,Every installed part adds its cards; the deck is built by choosing PARTS and filling their card slots,card slots per part 2/4/6/8 (max 8); parts hold 1-2 starting cards and are filled by drafts,ShipComponent x1912
+deck,Card pool size,"Live player cards (starter or draftable): 445 base rows incl. +copies; 1,258 player rows in all incl. passives, crew abilities, tokens and cut cards","2,172 card definitions in files",cards.csv
+deck,Library tiers (bands),"A part library offers band 1 cards from the start; band 2 opens at tier 3, band 3 at tier 5","tier +1 per 2 card slots bought, +1 per subsystem slot, +2 for Mk.II library",glossary + draft bands
+deck,Card upgrade (+),"On a part with a Mk.II library, a card can be upgraded to its + version at a station for credits",459 + copies linked in cards.csv,cards
+deck,Card removal,Stations sell removing a card from a part,price not in the files read,UI
+deck,Combine parts,"Transform (20 credits: new type, keep cards/slots/subsystems) or Merge (same type: add slots, subsystem slot or Mk.II library) using a spare part; both can move 1 card across",Transform 20,glossary
+parts,Part prices,Store price per part,60 / 100 / 120 / 150 / 200 / 260 / 340 / 450 / 600 (most 100-260),ShipComponent.cost
+parts,Part upgrade prices,Per upgrade step,50-450 (most 80-260),ShipComponent.UpgradeCost
+parts,Subsystems,"Passive mods in part slots, up to 3 per part; rewards, shops, events; move free while docked, sell at half",91 subsystem effects,subsystems bundle
+parts,Hardpoints,"Weapon Mount, Utility Bay, Launch Bay, Ext. Attachment, Aux mount; aux and some attachments take no crew",9 hardpoint types in files,hardpoints bundle
+parts,Distinct part names,Player parts by display name,"108 names, 1,892 variants (tiers, Mk, ship versions)",shipcomponents
+ship,Reactor upgrade,"+1 reactor power per buy, costlier each time","100 credits, +50 each (Firebrand +65)",ship data
+ship,Production capacity upgrade,+1 cap on one resource; up to 3 per resource,"100 credits, +50 each",ship data
+ship,Max reactor power / gen cap,Ceilings,15 power; 8 per resource,ship data
+ship (playable),Avalanche,Start: Missile Rack Avalanche 5p 6cs 2ss Mk1 Avalanche + Shield Charged 5p 4cs 1ss Mk1; quirk Avalanche_MissileFabricator,"hull 65; income E1 M2 O2 (caps 2/3/3); morale 2; CP 2; cargo 16; factions {""Deadweights"":2,""FreeRoamers"":4,""Numen"":0,""Starkin"":2,""Solarii"":5,""Union"":0}",ShipMeta
+ship (playable),Arbalest,Start: Laser Pulse 4p 6cs 1ss Mk1 Arbalest + Shield Barrier 4p 6cs 1ss Mk1 Arbalest + Aux Autocannon 3p 4cs 1ss Mk1; quirk Arbalest_Hotreload,"hull 50; income E2 M1 O2 (caps 3/2/4); morale 2; CP 2; cargo 10; factions {""Deadweights"":3,""FreeRoamers"":6,""Numen"":0,""Starkin"":4,""Solarii"":2,""Union"":0}",ShipMeta
+ship (playable),Firebrand,Start: Flak Pyroclast 5p 6cs 1ss Mk1 firebrand + Shield Cerberus 5p 4cs 1ss Mk1 + Radiators 3p 4cs 1ss Mk1 Firebr; quirk Friebrand_RadiantCore,"hull 50; income E1 M1 O3 (caps 2/3/4); morale 2; CP 2; cargo 12; factions {""Deadweights"":4,""FreeRoamers"":4,""Numen"":0,""Starkin"":2,""Solarii"":2,""Union"":0}",ShipMeta
+ship (playable),Marauder,Start: Flak Quad 4p 6cs 1ss Mk1 Marauder + Shield Burst 4p 4cs 1ss Mk1 Marauder; quirk Marauder_Relentless,"hull 60; income E1 M2 O2 (caps 2/3/4); morale 2; CP 2; cargo 10; factions {""Deadweights"":6,""FreeRoamers"":4,""Numen"":0,""Starkin"":2,""Solarii"":2,""Union"":0}",ShipMeta
+ship (playable),Lancer,Start: Rail Railgun 5p 6cs 1ss Mk1 Lancer + Hacking Suppressor 3p 4cs 1ss Mk1 b + Radiators 3p 4cs 1ss Mk1 b; quirk Lancer_Overflow,"hull 55; income E3 M1 O1 (caps 4/2/3); morale 2; CP 2; cargo 10; factions {""Deadweights"":2,""FreeRoamers"":3,""Numen"":0,""Starkin"":5,""Solarii"":3,""Union"":0}",ShipMeta
+difficulty (escalation),Escalation 2,"-1 fuel on start, gain 1 less fuel on entering a sector.",,QuirkAsset
+meta perk,Perk StorageRacks,unlock goal: Sell N items. (N/N),,QuirkAsset
+ship quirk,Friebrand RadiantCore,Gain resources equal to your regular income when dissipating heat points equaling your reactor power + 2. Reactor upgrade cost is increased from 50 to 65 per level.,,QuirkAsset
+difficulty (escalation),Escalation 7,Enemies have more HP and equipment durability,,QuirkAsset
+meta perk,Perk MassProduction,Start out with +1 capacity.,,QuirkAsset
+ship quirk,Arbalest Hotreload,Every 8th attack costs 0.,,QuirkAsset
+ship quirk,Marauder Relentless,"On the 10th attack played, return an attack from cooldown to your hand",,QuirkAsset
+meta perk,Perk LockAndLoad,Receive a compatible subsystem as a combat reward after defeating the third enemy.,,QuirkAsset
+ship quirk,Magpie,Every 8th attack costs 0.,,QuirkAsset
+meta unlock,Quirk Perk Unlock perk Slot 1,Extra perk slot unlocked,,QuirkAsset
+difficulty (escalation),Escalation 8,Items in stations are more expensive,,QuirkAsset
+ship quirk,Avalanche MissileFabricator,Starts with a Fabricate Missile subsystem to replenish depleted Missile cards.,,QuirkAsset
+meta perk,Perk +2Fuel,Start out with +2 fuel.,,QuirkAsset
+ship quirk,Lancer Overflow,Add 1 Battery Surge to your hand for every 10 spent.,,QuirkAsset
+meta perk,Perk Capacity,Start out with +1 capacity.,,QuirkAsset
+meta perk,Perk Savings,Start out with + 60.,,QuirkAsset
+difficulty (escalation),Escalation 3,More expensive station repairs,,QuirkAsset
+meta perk,Perk +1Reactor,Start out with +1 Reactor power.,,QuirkAsset
+difficulty (escalation),Escalation 9,Sector end stations spawn 1-2 nodes earlier,,QuirkAsset
+meta perk,Perk Overstock,+1 Subsystems on sale in shops,,QuirkAsset
+difficulty (escalation),Escalation 6,More common negative events on nodes belonging to disliked and hated factions,,QuirkAsset
+difficulty (escalation),Escalation 4,Stronger enemies appear at the start of each sector instead of 5 nodes in,,QuirkAsset
+meta perk,Perk +Hull,Start out with +10 max Hull.,,QuirkAsset
+meta unlock,Quirk Perk Unlock perk Slot 2,Extra perk slot unlocked,,QuirkAsset
+difficulty (escalation),Escalation 1,Enemies give less credits when defeated,,QuirkAsset
+difficulty (escalation),Escalation 5,Fuel price in stores increases with each fuel unit bought.,,QuirkAsset
+equipment unlock,PulseShield,Unlock the Pulse Shield equipment,,QuirkAsset
+equipment unlock,QuadFlak,Unlock the Quad Flak weapon,,QuirkAsset
+equipment unlock,Smelter,Unlock the Smelter support equipment,,QuirkAsset
+starting gear unlock,IndustrialLaser,Start a new run after unlocking the Industrial Laser.,,QuirkAsset
+starting gear unlock,Arbalest Secondary BasicLaser,Heavy Laser Mk.I,,QuirkAsset
+starting gear unlock,PulseLaser,Start a new run after unlocking the Light Laser,,QuirkAsset
+starting gear unlock,ShieldingBay,Start a new run after unlocking the Shielding Bay,,QuirkAsset
+starting gear unlock,Lancer Main MassDriver,Add the Heavy Laser Mk.I to your starting loadout options,,QuirkAsset
+equipment unlock,WeaponsBay,Unlock the Weapons Bay support equipment,,QuirkAsset
+equipment unlock,IonCannon,Unlock the Ion Disruptor weapon,,QuirkAsset
+equipment unlock,Railgun,Unlock the Rail-gun weapon,,QuirkAsset
+starting gear unlock,BruiserFlak,Start a new run after unlocking the Bruiser Flak,,QuirkAsset
+starting gear unlock,Disruptor,Start a new run after unlocking the Inductor,,QuirkAsset
+equipment unlock,IonResonator,Unlock the Ion Resonator weapon,,QuirkAsset
+equipment unlock,ShredderFlak,Unlock the Shredder Flak weapon,,QuirkAsset
+ship unlock,Firebrand,Unlock the Firebrand Ship,,QuirkAsset
+equipment unlock,MassDriver,Unlock the Mass Driver,,QuirkAsset
+starting gear unlock,Corruptor,Start a new run after unlocking the Corruptor,,QuirkAsset
+equipment unlock,BeamArray,"unlock goal: Deal N Flak, Missile or Rail-gun damage. (N/N)",,QuirkAsset
+equipment unlock,MissileLauncher,Unlock the Missile Launcher weapon,,QuirkAsset
+starting gear unlock,ThermalLance,Start a new run after unlocking the Thermal Lance.,,QuirkAsset
+starting gear unlock,Lancer Main CoilGun,Add the Heavy Laser Mk.I to your starting loadout options,,QuirkAsset
+equipment unlock,HackingArray,Unlock the Hacking Array,,QuirkAsset
+starting gear unlock,PulseShield,Start a new run after unlocking the Pulse Shield,,QuirkAsset
+starting gear unlock,Marauder Secondary Flak,Add the Heavy Laser Mk.I to your starting loadout options,,QuirkAsset
+equipment unlock,Bruiser,Unlock the Bruiser Flak,,QuirkAsset
+equipment unlock,ThermalLance,Unlock the Thermal Lance weapon.,,QuirkAsset
+starting gear unlock,Centrifuge,Start a new run after unlocking the Centrifuge,,QuirkAsset
+equipment unlock,MaintenanceBay,Unlock the Maintenance Bay support equipment,,QuirkAsset
+equipment unlock,Coilgun,Unlock the Coil-gun weapon,,QuirkAsset
+starting gear unlock,Smelter,Start a new run after unlocking the Smelter Resource Bay.,,QuirkAsset
+equipment unlock,Centrifuge,Unlock the Centrifuge support equipment,,QuirkAsset
+equipment unlock,MissilePods,Unlock the Torpedo Pods aux. equipment,,QuirkAsset
+meta unlock,AchievementChecker,Have the ability to see an equipment's drafting library.,,QuirkAsset
+starting gear unlock,Lancer Secondary Laser,Add the Heavy Laser Mk.I to your starting loadout options,,QuirkAsset
+starting gear unlock,Arbalest Secondary Flak,Add the Heavy Laser Mk.I to your starting loadout options,,QuirkAsset
+starting gear unlock,Arbalest Secondary RailgunMkI,Add the Heavy Laser Mk.I to your starting loadout options,,QuirkAsset
+starting gear unlock,BeamLaser,Beam Laser starting equipment,,QuirkAsset
+starting gear unlock,Lancer Secondary Missile,Add the Heavy Laser Mk.I to your starting loadout options,,QuirkAsset
+equipment unlock,Disruptor,Unlock the Inductor hacking equipment,,QuirkAsset
+starting gear unlock,SupplyDepot Lancer,Start a new run after unlocking the Lancer,,QuirkAsset
+meta unlock,ProgressionUnlock DraftingLibrary,Have the ability to see an equipment's drafting library.,,QuirkAsset
+equipment unlock,ShieldingBay,Unlock the Shielding Bay support equipment,,QuirkAsset
+starting gear unlock,Marauder Secondary Railgun,Add the Heavy Laser Mk.I to your starting loadout options,,QuirkAsset
+equipment unlock,IonSiphon,Unlock the Ion Siphon weapon,,QuirkAsset
+starting gear unlock,ShredderFlak,Beam Laser starting equipment,,QuirkAsset
+equipment unlock,Corruptor,Unlock the Corruptor Hacking equipment,,QuirkAsset
+ship unlock,Lancer,Unlock the Lancer ship,,QuirkAsset
+starting gear unlock,Marauder Main QuadFlak,Add the Heavy Laser Mk.I to your starting loadout options,,QuirkAsset
+equipment unlock,IndustrialLaser,Unlock the Industrial Laser weapon.,,QuirkAsset
+equipment unlock,ChargedShield,Unlock the Charged Shield equipment,,QuirkAsset
+starting gear unlock,Marauder Main HeavyFlak,Add the Heavy Laser Mk.I to your starting loadout options,,QuirkAsset
+equipment unlock,PulseLaser,Unlock the Light Laser weapon,,QuirkAsset
+equipment unlock,CerberusShield,Unlock the Cerberus shield,,QuirkAsset
+equipment unlock,Pyroclast,Unlock the Pyroclast weapon,,QuirkAsset
+equipment unlock,Suppressor,Unlock the Suppressor hacking equipment,,QuirkAsset
+ship unlock,Marauder,Unlock the Marauder ship,,QuirkAsset
+starting gear unlock,WeaponsBay,Start a new run after unlocking the Weapons Bay,,QuirkAsset
+starting gear unlock,MaintenanceBay,Start a new run after unlocking the Maintenance Bay,,QuirkAsset
+equipment unlock,BeamLaser,Unlock the Beam Laser weapon,,QuirkAsset
+starting gear unlock,Coilgun,Start a new run after unlocking the Coil-gun,,QuirkAsset
+starting gear unlock,MassDriver,Start a new run after unlocking the Mass Driver,,QuirkAsset
+equipment unlock,IonArray,Unlock the Ion Array,,QuirkAsset
+ship unlock,Avalanche,Unlock the Avalanche ship,,QuirkAsset
+difficulty (escalation),Escalation rule,Unlocks after the first win; each level keeps all lower modifiers and adds one; win at your top level to open the next,10 levels (0-9) in the text table,glossary
+meta,Perk slots,Extra perk slots unlock over time; perks are chosen before a run,2 slot unlocks in files,QuirkAsset
+meta,Drafting library view,A meta unlock lets you see each part's library before drafting,,QuirkAsset
+crew,Crew members,"26 crew assets; each has 3 ability levels gained by XP, one active per role (Helmsman / Tactical Officer / Gunner)",+1 hand slot and +3 max CP each,crewmembers
+crew,Station activities,"Crew traits unlock station activities: Combat Training (+50% first-turn attacks), Combat Logistics (+1 card slot next fight), Engineer (+1 draft option for 3 fights), Unwind (+2 morale 3 nodes), Mechanic (repair up to 15), Hacker (2 security 3 fights), Negotiator (allied help 3 nodes), Scavenger (+1 salvage)",numbers as listed,UI + keywords
+faction,Faction standing,"0-6 pips each; Hated 0-1 attacked by station security, Disliked 2-3 refused docking, Neutral 4-5, Allied 6 support ships + repairs",ship sets starting pips,glossary

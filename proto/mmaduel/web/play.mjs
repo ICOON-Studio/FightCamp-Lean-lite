@@ -10,6 +10,7 @@ import { initFx, ribbon, floatNum, wait, clearRibbons, setSpeed } from './fx.mjs
 import { VERSION, CHANGES } from './version.mjs';
 import { cells, leftPanel, rightPanel, tipFor, numLine } from './turnui.mjs';
 import { pickHTML, endHTML } from './screens.mjs';
+import { logHTML } from './flog.mjs';
 import { planOptions, forTarget, repair, cardNumbers, planAP, planSlots, whyNot, targetOf } from './options.mjs';
 import { POS, fizzleWhy, does } from './words.mjs';
 import { makeLookahead } from '../engine/v12/bots.mjs';
@@ -225,6 +226,13 @@ export function render(s, q) {
   $('#hdr').innerHTML = header(s, q);
   $('#left').innerHTML = leftPanel(U, s, q);
   $('#right').innerHTML = rightPanel(U, s, q);
+  // the fight log stays: every card so far, newest at the bottom (S606)
+  const upto = U.duel ? Math.min(U.shown + 1, U.duel.log.length) : 0;
+  if (U.duel && (upto !== U.logUpto || U.duel !== U.logDuel)) {
+    U.logUpto = upto; U.logDuel = U.duel;
+    const el = $('#flog'); el.innerHTML = logHTML(U.duel.log, upto, U);
+    const ls = el.querySelector('.flines'); if (ls) ls.scrollTop = ls.scrollHeight;
+  }
 }
 const rerender = () => U.q && render(snap(U.q.st), U.q);
 

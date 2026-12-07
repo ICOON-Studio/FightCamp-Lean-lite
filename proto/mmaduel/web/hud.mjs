@@ -5,26 +5,41 @@ import { PROFILES } from '../engine/v11/judges.mjs';
 import { STYLE } from './words.mjs';
 
 const pips = (n, max, cls, tip) => '<span class="pips ' + cls + '" data-tip="' + tip + '">' + Array.from({ length: max }, (_, i) => '<i class="' + (i < n ? 'on' : '') + '"></i>').join('') + '</span>';
-function bar(label, v, max, key) {
+// S606 (owner: "add statuses and make their thresholds known and visible to the player"): each health bar carries a mark
+// where its status starts (RATTLED / WINDED / LIMPING); the status chips are ALWAYS shown, dim until they are on, so the
+// player sees what is coming. The short-lived ones (focus, opening, combo, off balance...) appear only while they last.
+function bar(label, v, max, key, mark) {
   const f = Math.max(0, v) / max, cls = f <= 0.25 ? 'low' : f <= 0.5 ? 'mid' : '';
-  return '<div class="hp" data-tip="res:' + key + '"><span class="hl">' + label + '</span><span class="hb"><i class="' + cls + '" style="width:' + (100 * f).toFixed(1) + '%"></i></span><b data-hp="' + key + '">' + v + '</b><span class="hm">/' + max + '</span></div>';
+  const m = mark ? '<em class="mk" style="left:' + (100 * mark / max).toFixed(1) + '%"></em>' : '';
+  return '<div class="hp" data-tip="res:' + key + '"><span class="hl">' + label + '</span><span class="hb"><i class="' + cls + '" style="width:' + (100 * f).toFixed(1) + '%"></i>' + m + '</span><b data-hp="' + key + '">' + v + '</b><span class="hm">/' + max + '</span></div>';
+}
+const STATS = ['power', 'speed', 'accuracy', 'defense', 'cardio', 'wrestling', 'grappling', 'composure'];
+function fatPips(n, max) {
+  return '<span class="fp">' + Array.from({ length: max }, (_, i) => (i === 2 || i === 4 ? '<u></u>' : '') + '<i class="' + (i < n ? (i >= 4 ? 'on hi' : i >= 2 ? 'on mid' : 'on') : '') + '"></i>').join('') + '</span>';
 }
 export function panelHTML(s, p, ctx) {
-  const f = s.f[p], R = ctx.R, me = p === ctx.human, fid = ctx.ids[p], st = STYLE[fid];
-  const tags = [];
-  if (f.head <= 6) tags.push(['RATTLED', 'res:HEAD']);
-  if (f.body <= 10) tags.push(['WINDED', 'res:BODY']);
-  if (f.limp) tags.push(['LIMPING', 'res:LEGS']);
-  if (f.fat >= 3) tags.push(['GASSED', 'res:FAT']);
-  if (s.cage.on === p && s.cage.n > 0) tags.push(['ON THE CAGE ' + s.cage.n, 'res:CAGE']);
-  const sf = Math.max(0, f.sta) / R.maxSta, scls = sf <= 0.25 ? 'low' : sf <= 0.5 ? 'mid' : '';
-  return '<div class="pinfo"><div class="pname">' + ctx.names[p].toUpperCase() + '</div><div class="psub">' + (me ? 'YOU' : 'THE COMPUTER') + ' · ' + st.short + '</div>'
-    + '<div class="bars">' + bar('HEAD', f.head, R.head, 'HEAD') + bar('BODY', f.body, R.body, 'BODY') + bar('LEGS', f.legs, R.legs, 'LEGS') + '</div>'
-    + '<div class="res"><span class="sta" data-tip="res:STA">BREATH <span class="sb"><i class="' + scls + '" style="width:' + (100 * sf).toFixed(1) + '%"></i></span><b data-sta="' + p + '">' + f.sta + '</b><small>/' + R.maxSta + '</small></span>'
-    + '<span class="fat" data-tip="res:FAT">FATIGUE <b>' + f.fat + '</b></span>'
+  const f = s.f[p], R = ctx.R, me = p === ctx.human, st = STYLE[ctx.ids[p]];
+  const legsMark = Math.floor((f.legsMax || R.legs) / 2);
+  const cage = s.cage.on === p && s.cage.n > 0;
+  const chips = [['RATTLED', f.head <= 6, 'RATTLED'], ['WINDED', f.body <= 10, 'WINDED'], ['LIMPING', !!f.limp, 'LIMPING'],
+    ['GASSED', f.fat >= 3, 'GASSED'], [cage ? 'ON THE CAGE ' + s.cage.n + '/3' : 'CAGE', cage, 'CAGE']];
+  const temp = [];
+  if (f.focus) temp.push(['FOCUS +' + f.focus, 'FOCUS', 'up']);
+  if (f.exposed) temp.push(['OPENING +1', 'OPENING', 'up']);
+  if (f.combo) temp.push(['COMBO ' + f.combo, 'COMBO', 'up']);
+  if (f.sureCrit) temp.push(['SURE CRIT', 'SURECRIT', 'up']);
+  if (f.offBal) temp.push(['OFF BALANCE', 'OFFBAL', 'down']);
+  if (f.chop) temp.push(['CHOPPED -' + f.chop, 'CHOPPED', 'down']);
+  if (f.ribPen) temp.push(['RIBS HURT', 'RIBS', 'down']);
+  return '<div class="pinfo"><div class="pname">' + ctx.names[p].toUpperCase() + '</div>'
+    + '<div class="chips">' + chips.map(([t, on, k]) => '<span class="' + (on ? 'on' : '') + '" data-tip="res:' + k + '">' + t + '</span>').join('') + '</div>'
+    + '<div class="psub">' + (me ? 'YOU' : 'CPU') + ' · ' + STATS.map((k) => '<span data-tip="res:' + k.toUpperCase() + '">' + k.toUpperCase() + ' <b>' + (ctx.duel ? ctx.duel.st.f[p].s[k] : '') + '</b></span>').join('') + '</div>'
+    + '<div class="bars">' + bar('HEAD', f.head, R.head, 'HEAD', 6) + bar('BODY', f.body, R.body, 'BODY', 10) + bar('LEGS', f.legs, R.legs, 'LEGS', legsMark)
+    + '<span class="temp">' + temp.map(([t, k, c]) => '<span class="' + c + '" data-tip="res:' + k + '">' + t + '</span>').join('') + '</span></div>'
+    + '<div class="res"><span class="sta" data-tip="res:STA">BREATH <span class="sb"><i class="' + (f.sta / R.maxSta <= 0.25 ? 'low' : f.sta / R.maxSta <= 0.5 ? 'mid' : '') + '" style="width:' + (100 * Math.max(0, f.sta) / R.maxSta).toFixed(1) + '%"></i></span><b data-sta="' + p + '">' + f.sta + '</b><small>/' + R.maxSta + '</small></span>'
+    + '<span class="fat" data-tip="res:FAT">FATIGUE ' + fatPips(f.fat, R.fatMax) + '</span>'
     + '<span class="tok" data-tip="res:READ">READ ' + pips(f.reads, R.readsMax, 'rd', 'res:READ') + '</span>'
-    + '<span class="tok" data-tip="res:MOM">MOMENTUM ' + pips(f.mom, R.momMax, 'mom', 'res:MOM') + '</span></div>'
-    + '<div class="tags">' + tags.map(([t, k]) => '<span data-tip="' + k + '">' + t + '</span>').join('') + '</div></div>';
+    + '<span class="tok" data-tip="res:MOM">MOMENTUM ' + pips(f.mom, R.momMax, 'mom', 'res:MOM') + '</span></div></div>';
 }
 // Who won each finished round on the three judges' cards (the engine's roundEdge, majority of the three).
 export function roundWinners(s, R) {
