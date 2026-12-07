@@ -329,14 +329,14 @@
   },
   "COMBO1": {
    "id": "COMBO1",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c19 of S606, wt/combo1 branch combo1)",
    "started": "2026-12-07T17:15",
    "eta": "2-4 h",
    "title": "Lonestar's strip-only combo rules: count trigger, strip link, feint broadcaster - measured v v14",
    "brief": "ops/research/TASK_COMBO1.md",
-   "note": "from the Lonestar read (owner: 'learn deaper combos and synergies')"
+   "note": "none kept: LINK passes every balance bar (9/10, thinking v GREEDY 78.5) but changes 3.4% of plans (bar 20) - pairs are in hand only 14-26% of turns; COUNT and BROADCAST favour strikers. Result docs merged; the code stays on branch combo1 (flags off) for the next combo round: pairs must be in hand far more (a fetch card) and pay more than +1."
   }
  },
  "codex_budget": {

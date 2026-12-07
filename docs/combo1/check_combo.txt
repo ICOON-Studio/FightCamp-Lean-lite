@@ -1,0 +1,25 @@
+PASS flags default off in v14
+PASS COUNT: 3 landed strikes charge the count (log COUNT 1,2,3 + COUNT_READY) - 1,2,3
+PASS COUNT: the next strike gets +2, the one after it none - on 5,2 off 3,2
+PASS COUNT: fires at most once an activation
+PASS COUNT: the held charge fires in the next activation
+PASS COUNT: count and charge reset at the bell
+PASS COUNT: a missed strike does not count
+PASS LINK: body then head +1 damage on the follow-up (log LINK) - 2,3 v 2,2
+PASS LINK: no buff when the first card did not land
+PASS LINK: logged as fired only when both land
+PASS LINK: only the card right after it on the strip
+PASS LINK: a set-up card (a basic Step In) is a link head once it resolves
+PASS LINK: head then body is its own link (HEAD_BODY)
+PASS LINK open: a FULL reaction becomes PARTIAL, a Read-made sure FULL stays
+PASS LINK: 6-12 links, each deck holds at least one pair
+PASS BCAST: the feint pays both blocked / missed neighbours 1 each - 1,1
+PASS BCAST: once a round
+PASS BCAST: a neighbour that landed is not paid twice
+PASS BCAST off: nothing paid
+PASS BCAST: a paid neighbour counts as landed (COUNT tick)
+PASS caps hold over 24 bouts (count fires once an activation, broadcast once a round, count resets at the bell) -  fires 9
+PASS plan-change twin: 0 differences on v14, some with the rules on - [[[43,0],[46,0]],[[38,4],[40,1]]]
+PASS v14 trial unchanged line for line (682 lines)
+PASS loadV15c reads rules_v15c.json (every v14 key + the combo keys, each described)
+COMBO1 CHECK: 24/24
