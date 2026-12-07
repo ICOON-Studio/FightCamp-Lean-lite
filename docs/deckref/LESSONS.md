@@ -1,6 +1,6 @@
-# How to make a card deckbuilder - lessons from five games, for Puncher's Chance (DECKREF1, S606)
+# How to make a card deckbuilder - lessons from six games, for Puncher's Chance (DECKREF1, S606)
 
-Claude's synthesis of the five breakdowns in this folder (sts2, breachway, mmc, kungfucard, mmaarena). Each line: the principle, where it
+Claude's synthesis of the five breakdowns in this folder (sts2, breachway, mmc, kungfucard, mmaarena, lonestar). Each line: the principle, where it
 shows, where Puncher's Chance stands (v13), and what we would do. The first table becomes the workbook's "Lessons" tab.
 
 | # | Principle | Seen in | Puncher's Chance today | What we do about it | Priority |
@@ -29,6 +29,11 @@ shows, where Puncher's Chance stands (v13), and what we would do. The first tabl
 | 22 | Cards that move next turn's purse are a second layer of tempo | MMA Arena: Hold (-1/-2 to his regain), Spirit (+), Surge (borrow) | body damage lowers recovery only at a fixed line | a body shot that takes 1 from his next breath; a borrow card | medium |
 | 23 | Hand size is a lever (Stun = one card fewer next turn) | MMA Arena: hand of 3, stun shrinks it | draw 2 a turn, fixed | a Stun effect: his next draw -1, once a round | low |
 | 24 | Owning a card longer gives copies, not bigger numbers - the numbers stay readable | MMA Arena: rank 1-3 = 1-3 copies | none | progression grants copies / slots, never hidden number growth | later |
+| 25 | Depth comes from triggers on triggers: effects fire on EVENTS (fed, made, landed, blocked) that other effects produce | Lonestar: a maker part makes energy, which fires a core, which feeds itself, which counts for a third part (1,147 feeds links; hubs: energy made, energy fed, power added, a click, fight / turn start) | our cards mostly add numbers; few fire on events | name 4-5 event hubs (a strike lands, an answer is FULL, a Read is spent, a round starts) and let cards listen to them | high |
+| 26 | Broadcasters: a few cards fire their neighbours' effects - each capped by one slot, a self-destroy or once a round | Lonestar: Overclock Driver, Drive Bomb, Micro Calculator | none | a feint that fires the on-land effects of the strip cards beside it, once a round | medium (probe) |
+| 27 | Count triggers and value triggers make every hand a sorting problem (the same card is junk for one, key for the other) | Lonestar: Tripower counts feeds, Overclock needs one big value | damage only | "every 3rd landed strike in a round" next to "a single hit of 4+" | medium |
+| 28 | Multiply the GAIN, never the total; persistent stats paid once a turn | Lonestar: Battle Axe doubles Power added; Power pays on the first feed each turn | momentum only | a Rhythm stat kept all fight, paid on the first strike each activation, capped 3 | medium (probe) |
+| 29 | Position is the wiring diagram: front / behind / adjacent buffs | Lonestar: supports buff the part ahead; redirectors | strip order matters only by timing | a card buffs the card after it on the strip (Body Jab then Hook +1), shown as an arrow | high (no new resource) |
 
 ## What we already do better than they do
 - More hidden information than StS2 (the ? strip and Reads; the oracle is worth 71 v 50).

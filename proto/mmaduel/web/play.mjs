@@ -17,6 +17,7 @@ import { makeLookahead } from '../engine/v12/bots.mjs';
 import { defaultDiscard } from '../engine/v12/turn.mjs';
 import { cardOf } from '../engine/v12/odds.mjs';
 import { hashSeed } from '../engine/rng.mjs';
+import { initGauntlet, gauntletOpen, gauntletOver, gauntletTip, startRun } from './gauntlet.mjs';   // DECKPICK1: the gauntlet mode
 
 const $ = (s) => document.querySelector(s);
 const QS = new URLSearchParams(location.search);
@@ -40,7 +41,8 @@ async function boot() {
   const { C, version } = await loadBrowser('../engine/');
   C.rulesVersion = version; U.C = C;
   stage = new Stage($('#stage'), (t) => onTarget(t));
-  initTips($('#frame'), (k) => (k === 'res:CHANGES' ? { title: 'WHAT CHANGED', rows: CHANGES.map((c) => ['v' + c[0], '']), foot: CHANGES[0][1] } : k === 'res:SEED' ? { title: 'BOUT No.', rows: [], foot: 'The number deals the cards and the computer\'s dice. The same number and the same choices play the same bout.' } : tipFor(U, k)));
+  await initGauntlet({ U, start, showPick });
+  initTips($('#frame'), (k) => (k.startsWith('g') ? gauntletTip(k) : k === 'res:CHANGES' ? { title: 'WHAT CHANGED', rows: CHANGES.map((c) => ['v' + c[0], '']), foot: CHANGES[0][1] } : k === 'res:SEED' ? { title: 'BOUT No.', rows: [], foot: 'The number deals the cards and the computer\'s dice. The same number and the same choices play the same bout.' } : tipFor(U, k)));
   initFx($('#frame'), { freeze: U.freeze });
   $('#frame').addEventListener('click', onClick);
   addEventListener('keydown', onKey);
@@ -49,17 +51,20 @@ async function boot() {
   setSpeed(U.speed);
   U.pick = { you: SHORT[QS.get('you')] || FIGHTERS[0], him: SHORT[QS.get('him')] || FIGHTERS[3], seed: QS.get('seed') || String(Math.floor(Math.random() * 900000) + 100000) };
   $('#loading').remove();
+  if (QS.has('gauntlet')) { const g = SHORT[QS.get('gauntlet')] || FIGHTERS.find((f) => f === 'fighter_' + QS.get('gauntlet')); if (QS.get('go') === '1') startRun(g || FIGHTERS[0], seedNum(QS.get('seed') || '1')); else gauntletOpen(g, QS.has('seed') ? seedNum(QS.get('seed')) : null); return; }
   if (QS.get('go') === '1' || QS.has('auto')) start(U.pick.you, U.pick.him, U.pick.seed); else showPick();
 }
 function showPick() { $('#end').classList.add('hidden'); $('#pick').classList.remove('hidden'); $('#pick').innerHTML = pickHTML(U.C, U.pick); }
-function showEnd() { $('#end').classList.remove('hidden'); $('#end').innerHTML = endHTML(U, U.duel.st); }
+function showEnd() { if (U.gauntlet) return gauntletOver(U.duel.st); $('#end').classList.remove('hidden'); $('#end').innerHTML = endHTML(U, U.duel.st); }
 
-export async function start(you, him, seed) {
-  U.seed = String(seed); U.ids = [you, him]; U.names = [U.C.fighters[you].name, U.C.fighters[him].name];
-  U.duel = new Duel(U.C, { fa: you, fb: him, seed: seedNum(seed), human: 0 });
+// opts (DECKPICK1, the gauntlet): { duel, names, gauntlet } - a prepared Duel (run deck, his boosters) and the names shown
+export async function start(you, him, seed, opts = {}) {
+  U.seed = String(seed); U.ids = [you, him]; U.names = opts.names || [U.C.fighters[you].name, U.C.fighters[him].name];
+  U.gauntlet = opts.gauntlet || null;
+  U.duel = opts.duel || new Duel(U.C, { fa: you, fb: him, seed: seedNum(seed), human: 0 });
   U.ghost = makeLookahead(hashSeed(seedNum(seed), 'a'));
   U.auto = QS.has('auto') ? U.ghost : null;
-  history.replaceState(null, '', '?you=' + shortOf(you) + '&him=' + shortOf(him) + '&seed=' + encodeURIComponent(seed) + '&go=1' + (QS.has('auto') ? '&auto=1' : '') + (U.freeze ? '&freeze=1' : ''));
+  if (!U.gauntlet) history.replaceState(null, '', '?you=' + shortOf(you) + '&him=' + shortOf(him) + '&seed=' + encodeURIComponent(seed) + '&go=1' + (QS.has('auto') ? '&auto=1' : '') + (U.freeze ? '&freeze=1' : ''));
   U.shown = 0; U.decor = fresh(); U.draft = []; U.focus = -1; U.pending = null; U.msg = null; U.handOpen = false;
   $('#pick').classList.add('hidden'); $('#end').classList.add('hidden'); clearRibbons();
   await advance(() => U.duel.run());
@@ -267,6 +272,7 @@ function onClick(e) {
   if (!a) return;
   const [k, v, w] = a.dataset.act.split(':'), q = U.q;
   if (k === 'pick') { U.pick[v] = w; return showPick(); }
+  if (k === 'gauntlet') return gauntletOpen(U.pick.you);
   if (k === 'reseed') { U.pick.seed = String(Math.floor(Math.random() * 900000) + 100000); return showPick(); }
   if (k === 'fight') { U.pick.seed = ($('#seedIn').value || '').trim() || U.pick.seed; return start(U.pick.you, U.pick.him, U.pick.seed); }
   if (k === 'rematch') return start(U.ids[0], U.ids[1], U.seed);

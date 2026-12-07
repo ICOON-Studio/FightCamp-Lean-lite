@@ -1,0 +1,1148 @@
+from,to,what_passed,how_often,source
+Always on,Basic Core,trigger,passive,unit 11001
+Energy fed (self),Pair Core,trigger,each feed,unit 11002
+Energy fed (other part),Pair Core,trigger,each feed elsewhere,unit 11002
+Pair Core,Strength,strength this turn,each feed,unit 11002
+Always on,Increasing Core,trigger,passive,unit 11003
+Increasing Core,Strength,strength this turn,passive,unit 11003
+Hand size,Quadra Burst Core,trigger,while hand state holds,unit 11004
+Quadra Burst Core,Double Strength,x2 multiplier,while hand state holds,unit 11004
+Energy fed (self),Pure White Core,trigger,each feed,unit 11005
+White fed,Pure White Core,trigger,per white feed,unit 11005
+Energy fed (other part),Pure White Core,trigger,each feed elsewhere,unit 11005
+Pure White Core,Strength,strength this turn,each feed,unit 11005
+Energy fed (self),Micro Crystal Core,trigger,each feed,unit 11006
+Low point fed,Micro Crystal Core,trigger,per low feed,unit 11006
+Energy fed (other part),Micro Crystal Core,trigger,each feed elsewhere,unit 11006
+White fed,White Reaction Crystal,trigger,per white feed,unit 11007
+Energy fed (other part),White Reaction Crystal,trigger,each feed elsewhere,unit 11007
+White Reaction Crystal,Strength,strength this turn,per white feed,unit 11007
+Always on,Single Star,trigger,passive,unit 11008
+Single Star,Double Strength,x2 multiplier,passive,unit 11008
+Always on,Extreme Cohesion,trigger,passive,unit 11009
+Extreme Cohesion,Point boost,points,passive,unit 11009
+Energy fed (self),Hexagram Core,trigger,each feed,unit 11010
+Hexagram Core,Strength,strength this turn,each feed,unit 11010
+Energy made,High-Energy Induction,trigger,each energy made,unit 11011
+Orange fed,High-Energy Induction,trigger,per orange feed,unit 11011
+High-Energy Induction,Energy made,a new energy to hand,each energy made,unit 11011
+High-Energy Induction,Strength,strength this turn,each energy made,unit 11011
+High point fed,High-Point Forcefield,trigger,per high feed,unit 11012
+Energy fed (other part),High-Point Forcefield,trigger,each feed elsewhere,unit 11012
+High-Point Forcefield,Strength,strength this turn,per high feed,unit 11012
+Energy fed (self),Consecution,trigger,each feed,unit 11013
+Energy made,Consecution,trigger,each energy made,unit 11013
+Hand emptied,Consecution,trigger,when hand runs out,unit 11013
+Energy fed (other part),Consecution,trigger,each feed elsewhere,unit 11013
+Consecution,Energy made,a new energy to hand,each feed,unit 11013
+Always on,Phantom,trigger,passive,unit 11014
+Power added,Recipient,trigger,per power gain,unit 11015
+Energy fed (self),Rubbing Core,trigger,each feed,unit 11016
+Energy made,Rubbing Core,trigger,each energy made,unit 11016
+Rubbing Core,Energy made,a new energy to hand,each feed,unit 11016
+Rubbing Core,Energy fed (bonus),an energy fed without a hand card,each feed,unit 11016
+Energy fed (self),Star Diamond,trigger,each feed,unit 11017
+Star Diamond,Strength,strength this turn,each feed,unit 11017
+Energy fed (self),Propulsion Core,trigger,each feed,unit 11018
+Fuel / move,Propulsion Core,trigger,per move,unit 11018
+Propulsion Core,Energy fed (bonus),an energy fed without a hand card,each feed,unit 11018
+Always on,Dual Cannons,trigger,passive,unit 11019
+Dual Cannons,Direct damage,damage,passive,unit 11019
+Energy fed (self),Gentle Tap Device,trigger,each feed,unit 11801
+Gentle Tap Device,Energy made,a new energy to hand,each feed,unit 11801
+Gentle Tap Device,Point boost,points,each feed,unit 11801
+Energy fed (self),Swap Device,trigger,each feed,unit 11802
+Swap Device,Energy made,a new energy to hand,each feed,unit 11802
+Energy fed (self),Extraction Device,trigger,each feed,unit 11803
+Extraction Device,Energy made,a new energy to hand,each feed,unit 11803
+Extraction Device,Slots,slot shape,each feed,unit 11803
+Energy fed (self),High-Energy Cube,trigger,each feed,unit 11804
+High-Energy Cube,Energy made,a new energy to hand,each feed,unit 11804
+Energy fed (self),Energy Nexus,trigger,each feed,unit 11805
+Energy Nexus,Energy fed (bonus),an energy fed without a hand card,each feed,unit 11805
+Energy fed (self),Diffusion Aura,trigger,each feed,unit 11806
+Diffusion Aura,Strength,strength this turn,each feed,unit 11806
+Turn N start,Single-Use Charger,trigger,"once, turn N",unit 11807
+High point fed,Single-Use Charger,trigger,per high feed,unit 11807
+Single-Use Charger,Energy made,a new energy to hand,"once, turn N",unit 11807
+Energy fed (self),Attenuation Device,trigger,each feed,unit 11808
+Energy made,Attenuation Device,trigger,each energy made,unit 11808
+Attenuation Device,Energy made,a new energy to hand,each feed,unit 11808
+Attenuation Device,Strength,strength this turn,each feed,unit 11808
+Click (Activate/Use),Weak Energy Source,trigger,once per cooldown / use,unit 11809
+Weak Energy Source,Energy made,a new energy to hand,once per cooldown / use,unit 11809
+Click (Activate/Use),Armor Smelter,trigger,once per cooldown / use,unit 11810
+Armor Smelter,Energy made,a new energy to hand,once per cooldown / use,unit 11810
+Click (Activate/Use),Growth Device,trigger,once per cooldown / use,unit 11812
+Hand size,Growth Device,trigger,while hand state holds,unit 11812
+White fed,Growth Device,trigger,per white feed,unit 11812
+Growth Device,Point boost,points,once per cooldown / use,unit 11812
+Click (Activate/Use),Pulse Recharger,trigger,once per cooldown / use,unit 11813
+Pulse Recharger,Energy made,a new energy to hand,once per cooldown / use,unit 11813
+Click (Activate/Use),Turn Energy Device,trigger,once per cooldown / use,unit 11814
+White fed,Turn Energy Device,trigger,per white feed,unit 11814
+Turn Energy Device,Energy made,a new energy to hand,once per cooldown / use,unit 11814
+Fight start,Upgrade Device,trigger,once a fight,unit 11815
+Fight start,External Fuel Tank,trigger,once a fight,unit 11816
+External Fuel Tank,Fuel / move,a trigger,once a fight,unit 11816
+Energy fed (self),Energy Booster,trigger,each feed,unit 11819
+Energy fed (other part),Energy Booster,trigger,each feed elsewhere,unit 11819
+Energy Booster,Energy fed (bonus),an energy fed without a hand card,each feed,unit 11819
+Energy Booster,Strength,strength this turn,each feed,unit 11819
+Click (Activate/Use),Kinetic Transmitter,trigger,once per cooldown / use,unit 11820
+Kinetic Transmitter,Strength,strength this turn,once per cooldown / use,unit 11820
+Energy made,Fuel Energy Source,trigger,each energy made,unit 11821
+Fuel / move,Fuel Energy Source,trigger,per move,unit 11821
+Fuel Energy Source,Energy made,a new energy to hand,each energy made,unit 11821
+Fight start,Breakthrough,trigger,once a fight,unit 11822
+Breakthrough,Slots,slot shape,once a fight,unit 11822
+Fight start,Quadra-slotted Interface,trigger,once a fight,unit 11823
+Quadra-slotted Interface,Slots,slot shape,once a fight,unit 11823
+Energy fed (self),Energy Amplifier,trigger,each feed,unit 11824
+Energy Amplifier,Energy made,a new energy to hand,each feed,unit 11824
+Fight start,Simulator,trigger,once a fight,unit 11825
+Fight start,External Slot,trigger,once a fight,unit 11826
+External Slot,Slots,slot shape,once a fight,unit 11826
+Energy fed (self),White Shadow Dagger,trigger,each feed,unit 11827
+White fed,White Shadow Dagger,trigger,per white feed,unit 11827
+Energy fed (other part),White Shadow Dagger,trigger,each feed elsewhere,unit 11827
+White Shadow Dagger,Energy fed (bonus),an energy fed without a hand card,each feed,unit 11827
+Click (Activate/Use),Bleaching Device,trigger,once per cooldown / use,unit 11828
+Hand size,Bleaching Device,trigger,while hand state holds,unit 11828
+Blue fed,Bleaching Device,trigger,per blue feed,unit 11828
+Bleaching Device,Colour change,colour grade,once per cooldown / use,unit 11828
+Energy fed (self),Data Detector,trigger,each feed,unit 12001
+Energy fed (other part),Data Detector,trigger,each feed elsewhere,unit 12001
+Data Detector,Power added,lasting Power,each feed,unit 12001
+Always on,Bronze Core,trigger,passive,unit 12003
+Click (Activate/Use),Kinetic Core,trigger,once per cooldown / use,unit 12004
+Kinetic Core,Power added,lasting Power,once per cooldown / use,unit 12004
+Kinetic Core,Strength,strength this turn,once per cooldown / use,unit 12004
+Click (Activate/Use),Boost Core,trigger,once per cooldown / use,unit 12005
+Energy made,Gathering Core,trigger,each energy made,unit 12007
+High point fed,Gathering Core,trigger,per high feed,unit 12007
+Gathering Core,Energy made,a new energy to hand,each energy made,unit 12007
+Gathering Core,Strength,strength this turn,each energy made,unit 12007
+Power added,Double-Edged Battle Axe,trigger,per power gain,unit 12008
+Power added,Double-Edged Battle Axe,trigger,per power gain,unit 12008
+Energy fed (self),Reproducing Core,trigger,each feed,unit 12009
+Reproducing Core,Unit equipped,a trigger,each feed,unit 12009
+Energy fed (self),Razor,trigger,each feed,unit 12010
+Fight start,Power Supply Module,trigger,once a fight,unit 12801
+Power Supply Module,Power added,lasting Power,once a fight,unit 12801
+Turn N start,Surge Device,trigger,"once, turn N",unit 12802
+Surge Device,Power added,lasting Power,"once, turn N",unit 12802
+Fight start,Amplification Device,trigger,once a fight,unit 12803
+Amplification Device,Power added,lasting Power,once a fight,unit 12803
+Click (Activate/Use),Fuel Amplifier,trigger,once per cooldown / use,unit 12805
+Fuel / move,Fuel Amplifier,trigger,per move,unit 12805
+Fuel Amplifier,Power added,lasting Power,once per cooldown / use,unit 12805
+Fuel Amplifier,Fuel / move,a trigger,once per cooldown / use,unit 12805
+Energy fed (self),Single-Use Electric Arc,trigger,each feed,unit 12806
+Single-Use Electric Arc,Power added,lasting Power,each feed,unit 12806
+Single-Use Electric Arc,Unit destroyed,a trigger,each feed,unit 12806
+Click (Activate/Use),Destruction,trigger,once per cooldown / use,unit 12807
+Destruction,Power added,lasting Power,once per cooldown / use,unit 12807
+Destruction,Unit destroyed,a trigger,once per cooldown / use,unit 12807
+Overclock,Leap Core,trigger,each big single feed,unit 13001
+Leap Core,Strength,strength this turn,each big single feed,unit 13001
+Overclock,High-Voltage Amplification Core,trigger,each big single feed,unit 13002
+Overclock,Shared Frequency Core,trigger,each big single feed,unit 13003
+Shared Frequency Core,Strength,strength this turn,each big single feed,unit 13003
+Overclock,Overheat Core,trigger,each big single feed,unit 13005
+Overheat Core,Strength,strength this turn,each big single feed,unit 13005
+Overclock,Recoil Valve,trigger,each big single feed,unit 13006
+Click (Activate/Use),Recoil Valve,trigger,once per cooldown / use,unit 13006
+Recoil Valve,Strength,strength this turn,each big single feed,unit 13006
+Energy fed (self),No.3 Device,trigger,each feed,unit 13801
+Overclock,No.3 Device,trigger,each big single feed,unit 13801
+No.3 Device,Energy made,a new energy to hand,each feed,unit 13801
+Overclock,Ignition Device,trigger,each big single feed,unit 13802
+Ignition Device,Energy fed (bonus),an energy fed without a hand card,each big single feed,unit 13802
+Overclock,High-Pressure Diverter,trigger,each big single feed,unit 13803
+High-Pressure Diverter,Strength,strength this turn,each big single feed,unit 13803
+Overclock,High-Pressure Energizer,trigger,each big single feed,unit 13804
+High point fed,High-Pressure Energizer,trigger,per high feed,unit 13804
+High-Pressure Energizer,Energy made,a new energy to hand,each big single feed,unit 13804
+Overclock,Scheme Module,trigger,each big single feed,unit 13805
+Scheme Module,Energy made,a new energy to hand,each big single feed,unit 13805
+Overclock,Overclock Machine Gun,trigger,each big single feed,unit 13807
+Overclock Machine Gun,Direct damage,damage,each big single feed,unit 13807
+Overclock Machine Gun,Overclock,a trigger,each big single feed,unit 13807
+Energy fed (self),Overclock Driver,trigger,each feed,unit 13808
+Overclock Driver,Overclock,a trigger,each feed,unit 13808
+Tripower,Beam Core,trigger,every 3rd feed,unit 14001
+Beam Core,Strength,strength this turn,every 3rd feed,unit 14001
+Tripower,Triangular Core,trigger,every 3rd feed,unit 14002
+Tripower,Nuclear Accumulator,trigger,every 3rd feed,unit 14004
+Nuclear Accumulator,Double Strength,x2 multiplier,every 3rd feed,unit 14004
+Tripower,Overload Core,trigger,every 3rd feed,unit 14005
+Tripower,Contract Core,trigger,every 3rd feed,unit 14006
+Contract Core,Slots,slot shape,every 3rd feed,unit 14006
+Contract Core,Point boost,points,every 3rd feed,unit 14006
+Energy fed (self),Evolutionary Core,trigger,each feed,unit 14007
+Tripower,Evolutionary Core,trigger,every 3rd feed,unit 14007
+Evolutionary Core,Energy fed (bonus),an energy fed without a hand card,each feed,unit 14007
+Evolutionary Core,Strength,strength this turn,each feed,unit 14007
+Tripower,Main Ingredients and Leftover Pieces,trigger,every 3rd feed,unit 14801
+High point fed,Main Ingredients and Leftover Pieces,trigger,per high feed,unit 14801
+Main Ingredients and Leftover Pieces,Energy made,a new energy to hand,every 3rd feed,unit 14801
+Tripower,Diffusion Pointer,trigger,every 3rd feed,unit 14802
+Diffusion Pointer,Strength,strength this turn,every 3rd feed,unit 14802
+Tripower,Quadrangle Energy Source,trigger,every 3rd feed,unit 14803
+Quadrangle Energy Source,Energy made,a new energy to hand,every 3rd feed,unit 14803
+Tripower,Arc Amplifier,trigger,every 3rd feed,unit 14805
+Arc Amplifier,Power added,lasting Power,every 3rd feed,unit 14805
+Energy made,Energy Supply Station,trigger,each energy made,unit 14806
+Tripower,Energy Supply Station,trigger,every 3rd feed,unit 14806
+White fed,Energy Supply Station,trigger,per white feed,unit 14806
+Energy Supply Station,Energy made,a new energy to hand,each energy made,unit 14806
+Tripower,Slot Pointer,trigger,every 3rd feed,unit 14807
+Slot Pointer,Strength,strength this turn,every 3rd feed,unit 14807
+Energy fed (self),Impact Compressor,trigger,each feed,unit 15001
+Impact Compressor,Strength,strength this turn,each feed,unit 15001
+Shield change,Shield Induction,trigger,per shield change,unit 15002
+Shield Induction,Power added,lasting Power,per shield change,unit 15002
+Shield change,Shield Burst Core,trigger,per shield change,unit 15003
+Shield Burst Core,Double Strength,x2 multiplier,per shield change,unit 15003
+Energy fed (self),Shield Converter,trigger,each feed,unit 15801
+Shield Converter,Shield change,a trigger,each feed,unit 15801
+Turn N start,Postponed Protector,trigger,"once, turn N",unit 15802
+Postponed Protector,Shield change,a trigger,"once, turn N",unit 15802
+Click (Activate/Use),Shield Igniter,trigger,once per cooldown / use,unit 15803
+Always on,Orange Core,trigger,passive,unit 21001
+Always on,Blue Core,trigger,passive,unit 21002
+Always on,White Core,trigger,passive,unit 21003
+Always on,Steady Beam,trigger,passive,unit 21004
+Steady Beam,Point boost,points,passive,unit 21004
+Energy made,Particle Forcefield,trigger,each energy made,unit 21005
+Low point fed,Particle Forcefield,trigger,per low feed,unit 21005
+Particle Forcefield,Strength,strength this turn,each energy made,unit 21005
+Swap,Theft Core,trigger,per swap,unit 21006
+Theft Core,Energy fed (bonus),an energy fed without a hand card,per swap,unit 21006
+Always on,Lightweight Core,trigger,passive,unit 21008
+Turn start,Self-loading Core,trigger,once a turn,unit 21010
+Self-loading Core,Energy fed (bonus),an energy fed without a hand card,once a turn,unit 21010
+Energy fed (self),Moonblade Core,trigger,each feed,unit 21012
+Moonblade Core,Strength,strength this turn,each feed,unit 21012
+Energy fed (self),Overweight Core,trigger,each feed,unit 21016
+Overweight Core,Strength,strength this turn,each feed,unit 21016
+Always on,Sixfold Battery,trigger,passive,unit 21017
+Sixfold Battery,Strength,strength this turn,passive,unit 21017
+Swap,Shuriken Shadow Clone,trigger,per swap,unit 21018
+Energy fed (self),Crevice Core,trigger,each feed,unit 21019
+Crevice Core,Strength,strength this turn,each feed,unit 21019
+Low point fed,Beam Energy,trigger,per low feed,unit 21020
+Energy fed (other part),Beam Energy,trigger,each feed elsewhere,unit 21020
+Beam Energy,Energy fed (bonus),an energy fed without a hand card,per low feed,unit 21020
+Energy fed (self),Spatial Core,trigger,each feed,unit 21021
+Swap,Spatial Core,trigger,per swap,unit 21021
+Spatial Core,Strength,strength this turn,each feed,unit 21021
+Energy fed (self),Powerhouse Circuit,trigger,each feed,unit 21024
+Powerhouse Circuit,Double Strength,x2 multiplier,each feed,unit 21024
+Energy fed (self),High-Capacity Core,trigger,each feed,unit 21025
+High-Capacity Core,Strength,strength this turn,each feed,unit 21025
+Turn start,Eternal Stone,trigger,once a turn,unit 21027
+Eternal Stone,Energy fed (bonus),an energy fed without a hand card,once a turn,unit 21027
+Energy fed (self),Devourer,trigger,each feed,unit 21028
+Unit destroyed,Devourer,trigger,per destroy,unit 21028
+Devourer,Power added,lasting Power,each feed,unit 21028
+Devourer,Unit destroyed,a trigger,each feed,unit 21028
+Energy fed (self),Orange Double Dagger,trigger,each feed,unit 21029
+Orange fed,Orange Double Dagger,trigger,per orange feed,unit 21029
+Energy fed (other part),Orange Double Dagger,trigger,each feed elsewhere,unit 21029
+Orange Double Dagger,Energy fed (bonus),an energy fed without a hand card,each feed,unit 21029
+Hand emptied,Endless Core,trigger,when hand runs out,unit 21030
+Energy fed (other part),Endless Core,trigger,each feed elsewhere,unit 21030
+Endless Core,Energy fed (bonus),an energy fed without a hand card,when hand runs out,unit 21030
+Endless Core,Strength,strength this turn,when hand runs out,unit 21030
+Energy fed (self),Compatible Core,trigger,each feed,unit 21031
+Orange fed,Compatible Core,trigger,per orange feed,unit 21031
+Energy fed (other part),Compatible Core,trigger,each feed elsewhere,unit 21031
+Compatible Core,Strength,strength this turn,each feed,unit 21031
+Energy fed (self),Duplicate Core,trigger,each feed,unit 21032
+High point fed,Duplicate Core,trigger,per high feed,unit 21032
+Energy fed (other part),Duplicate Core,trigger,each feed elsewhere,unit 21032
+Duplicate Core,Energy fed (bonus),an energy fed without a hand card,each feed,unit 21032
+Energy fed (self),Chameleon Device,trigger,each feed,unit 21801
+Chameleon Device,Energy made,a new energy to hand,each feed,unit 21801
+Orange fed,Orange Energy Source,trigger,per orange feed,unit 21802
+Energy fed (other part),Orange Energy Source,trigger,each feed elsewhere,unit 21802
+Orange Energy Source,Energy fed (bonus),an energy fed without a hand card,per orange feed,unit 21802
+Orange Energy Source,Strength,strength this turn,per orange feed,unit 21802
+Energy fed (self),Hexagonal Rotator,trigger,each feed,unit 21803
+Hexagonal Rotator,Energy made,a new energy to hand,each feed,unit 21803
+Turn start,Particle Injector,trigger,once a turn,unit 21805
+Particle Injector,Energy fed (bonus),an energy fed without a hand card,once a turn,unit 21805
+Turn start,Decay Crystal,trigger,once a turn,unit 21807
+Decay Crystal,Slots,slot shape,once a turn,unit 21807
+Energy fed (self),Miniaturized Absorber,trigger,each feed,unit 21812
+Low point fed,Miniaturized Absorber,trigger,per low feed,unit 21812
+Energy fed (other part),Miniaturized Absorber,trigger,each feed elsewhere,unit 21812
+Miniaturized Absorber,Energy fed (bonus),an energy fed without a hand card,each feed,unit 21812
+Miniaturized Absorber,Strength,strength this turn,each feed,unit 21812
+Always on,Blessing Device,trigger,passive,unit 21814
+Blessing Device,Energy made,a new energy to hand,passive,unit 21814
+Fight start,Patch Device,trigger,once a fight,unit 21815
+Patch Device,Unit destroyed,a trigger,once a fight,unit 21815
+Patch Device,Unit equipped,a trigger,once a fight,unit 21815
+Energy fed (self),Separation Device,trigger,each feed,unit 21816
+Low point fed,Separation Device,trigger,per low feed,unit 21816
+Separation Device,Energy made,a new energy to hand,each feed,unit 21816
+Always on,Secret Passage,trigger,passive,unit 21819
+Energy fed (self),Boost Device,trigger,each feed,unit 21821
+Boost Device,Energy made,a new energy to hand,each feed,unit 21821
+Boost Device,Point boost,points,each feed,unit 21821
+Turn start,Interstice Device,trigger,once a turn,unit 21827
+White fed,Interstice Device,trigger,per white feed,unit 21827
+Interstice Device,Energy made,a new energy to hand,once a turn,unit 21827
+Turn start,Udaloy,trigger,once a turn,unit 21831
+Udaloy,Strength,strength this turn,once a turn,unit 21831
+Energy fed (self),Auto Diverter,trigger,each feed,unit 21833
+Turn start,Auto Diverter,trigger,once a turn,unit 21833
+Auto Diverter,Strength,strength this turn,each feed,unit 21833
+Energy fed (self),Whiteboard,trigger,each feed,unit 21839
+Whiteboard,Energy made,a new energy to hand,each feed,unit 21839
+Fight start,Swap Machine,trigger,once a fight,unit 21841
+Swap,Swap Machine,trigger,per swap,unit 21841
+Swap Machine,Swap,a trigger,once a fight,unit 21841
+Energy fed (self),Old Teller's Pan,trigger,each feed,unit 21842
+Old Teller's Pan,Unit destroyed,a trigger,each feed,unit 21842
+Always on,Flotation Device,trigger,passive,unit 21843
+Flotation Device,Energy made,a new energy to hand,passive,unit 21843
+Energy made,Energy Stone,trigger,each energy made,unit 21844
+Unit destroyed,Energy Stone,trigger,per destroy,unit 21844
+Energy Stone,Energy made,a new energy to hand,each energy made,unit 21844
+Turn start,Slot Assimilator,trigger,once a turn,unit 21845
+Energy made,Explosive Grenade,trigger,each energy made,unit 21846
+Swap,Explosive Grenade,trigger,per swap,unit 21846
+Explosive Grenade,Energy made,a new energy to hand,each energy made,unit 21846
+Explosive Grenade,Unit destroyed,a trigger,each energy made,unit 21846
+Energy fed (self),Double Diverter,trigger,each feed,unit 21848
+Double Diverter,Strength,strength this turn,each feed,unit 21848
+Turn start,Equipping Machine,trigger,once a turn,unit 21849
+Equipping Machine,Unit equipped,a trigger,once a turn,unit 21849
+Fight start,Double Energy Source,trigger,once a fight,unit 21851
+White fed,Double Energy Source,trigger,per white feed,unit 21851
+Double Energy Source,Energy made,a new energy to hand,once a fight,unit 21851
+Energy fed (self),Fracture Device,trigger,each feed,unit 21852
+Fracture Device,Energy made,a new energy to hand,each feed,unit 21852
+Fracture Device,Unit destroyed,a trigger,each feed,unit 21852
+Always on,Repeater,trigger,passive,unit 21853
+Energy fed (self),Switch Machine,trigger,each feed,unit 21854
+Switch Machine,Slots,slot shape,each feed,unit 21854
+Energy fed (self),Barrage Missiles,trigger,each feed,unit 21855
+Barrage Missiles,Enemy Durability,durability loss,each feed,unit 21855
+Barrage Missiles,Unit destroyed,a trigger,each feed,unit 21855
+Energy fed (self),Orange Passage,trigger,each feed,unit 21856
+Orange Passage,Energy fed (bonus),an energy fed without a hand card,each feed,unit 21856
+Turn start,Energizing Device,trigger,once a turn,unit 21857
+Energizing Device,Energy fed (bonus),an energy fed without a hand card,once a turn,unit 21857
+Turn start,Reproducing Top,trigger,once a turn,unit 21858
+Unit destroyed,Reproducing Top,trigger,per destroy,unit 21858
+Reproducing Top,Strength,strength this turn,once a turn,unit 21858
+Reproducing Top,Unit equipped,a trigger,once a turn,unit 21858
+Energy fed (self),Single-Use Energy,trigger,each feed,unit 21859
+Single-Use Energy,Energy made,a new energy to hand,each feed,unit 21859
+Single-Use Energy,Unit destroyed,a trigger,each feed,unit 21859
+Energy fed (other part),Transition Device,trigger,each feed elsewhere,unit 21860
+Transition Device,Point boost,points,each feed elsewhere,unit 21860
+Fight start,Residual Core,trigger,once a fight,unit 22002
+Low point fed,Residual Core,trigger,per low feed,unit 22002
+Enemy paralysed,Weakness Analyzer,trigger,per paralysis,unit 22003
+Weakness Analyzer,Power added,lasting Power,per paralysis,unit 22003
+Energy fed (self),Orange Energy Core,trigger,each feed,unit 22004
+Orange fed,Orange Energy Core,trigger,per orange feed,unit 22004
+Energy fed (other part),Orange Energy Core,trigger,each feed elsewhere,unit 22004
+Orange Energy Core,Power added,lasting Power,each feed,unit 22004
+Power added,Self-amplifying Core,trigger,per power gain,unit 22010
+Power added,Self-amplifying Core,trigger,per power gain,unit 22010
+Turn start,Supercharging Core,trigger,once a turn,unit 22014
+Fight start,Supercharging Core,trigger,once a fight,unit 22014
+Supercharging Core,Power added,lasting Power,once a turn,unit 22014
+Fight start,Clusterer,trigger,once a fight,unit 22016
+Clusterer,Power added,lasting Power,once a fight,unit 22016
+Swap,Mapping Mirror,trigger,per swap,unit 22017
+Power added,Resonance Core,trigger,per power gain,unit 22018
+Power added,Resonance Core,trigger,per power gain,unit 22018
+Resonance Core,Power added,lasting Power,per power gain,unit 22018
+Resonance Core,Strength,strength this turn,per power gain,unit 22018
+Energy fed (other part),Detection Core,trigger,each feed elsewhere,unit 22019
+Turn start,Void,trigger,once a turn,unit 22020
+Void,Power added,lasting Power,once a turn,unit 22020
+Always on,Quadra-slotted Radiator,trigger,passive,unit 22802
+Quadra-slotted Radiator,Power added,lasting Power,passive,unit 22802
+Power added,Radiation Receiver,trigger,per power gain,unit 22803
+Power added,Radiation Receiver,trigger,per power gain,unit 22803
+Radiation Receiver,Strength,strength this turn,per power gain,unit 22803
+Turn start,Unstable Radiator,trigger,once a turn,unit 22805
+Unstable Radiator,Power added,lasting Power,once a turn,unit 22805
+Energy fed (self),Straight Core,trigger,each feed,unit 23001
+Fully Loaded,Straight Core,trigger,when all slots full,unit 23001
+Energy fed (other part),Straight Core,trigger,each feed elsewhere,unit 23001
+Straight Core,Strength,strength this turn,each feed,unit 23001
+Fully Loaded,Reactor,trigger,when all slots full,unit 23003
+Reactor,Double Strength,x2 multiplier,when all slots full,unit 23003
+Fully Loaded,Overpressure Core,trigger,when all slots full,unit 23004
+Overpressure Core,Strength,strength this turn,when all slots full,unit 23004
+Overpressure Core,Slots,slot shape,when all slots full,unit 23004
+Fully Loaded,Fully Loaded Forcefield,trigger,when all slots full,unit 23005
+Energy fed (other part),Fully Loaded Forcefield,trigger,each feed elsewhere,unit 23005
+Fully Loaded Forcefield,Strength,strength this turn,when all slots full,unit 23005
+Fully Loaded,Square Core,trigger,when all slots full,unit 23006
+Fully Loaded,7-Point Device,trigger,when all slots full,unit 23801
+7-Point Device,Energy made,a new energy to hand,when all slots full,unit 23801
+Fully Loaded,Global Radiator,trigger,when all slots full,unit 23802
+Global Radiator,Power added,lasting Power,when all slots full,unit 23802
+Energy fed (self),Drive Bomb,trigger,each feed,unit 23804
+Drive Bomb,Unit destroyed,a trigger,each feed,unit 23804
+Drive Bomb,Charge,a trigger,each feed,unit 23804
+Drive Bomb,Fully Loaded,a trigger,each feed,unit 23804
+Fully Loaded,Expansion Device,trigger,when all slots full,unit 23805
+High point fed,Expansion Device,trigger,per high feed,unit 23805
+Expansion Device,Energy made,a new energy to hand,when all slots full,unit 23805
+Expansion Device,Slots,slot shape,when all slots full,unit 23805
+Fully Loaded,Reforge Device,trigger,when all slots full,unit 23806
+Reforge Device,Energy made,a new energy to hand,when all slots full,unit 23806
+Fully Loaded,Twin Missile,trigger,when all slots full,unit 23807
+Twin Missile,Enemy Durability,durability loss,when all slots full,unit 23807
+Fully Loaded,Dissipated Energy,trigger,when all slots full,unit 23808
+Dissipated Energy,Energy fed (bonus),an energy fed without a hand card,when all slots full,unit 23808
+Charge,Magnetic Storm,trigger,per threshold of points,unit 24002
+Magnetic Storm,Strength,strength this turn,per threshold of points,unit 24002
+Charge,Lightning Core,trigger,per threshold of points,unit 24003
+Lightning Core,Double Strength,x2 multiplier,per threshold of points,unit 24003
+Charge,Current Excitation Core,trigger,per threshold of points,unit 24004
+Current Excitation Core,Strength,strength this turn,per threshold of points,unit 24004
+Charge,Electromagnetic Induction,trigger,per threshold of points,unit 24005
+Electromagnetic Induction,Power added,lasting Power,per threshold of points,unit 24005
+Charge,Central Power Core,trigger,per threshold of points,unit 24007
+Energy fed (other part),Central Power Core,trigger,each feed elsewhere,unit 24007
+Central Power Core,Strength,strength this turn,per threshold of points,unit 24007
+Charge,Triple Resistors,trigger,per threshold of points,unit 24801
+Triple Resistors,Energy made,a new energy to hand,per threshold of points,unit 24801
+Charge,Doubling Gloves,trigger,per threshold of points,unit 24804
+Doubling Gloves,Double Strength,x2 multiplier,per threshold of points,unit 24804
+Turn start,Charging Module,trigger,once a turn,unit 24806
+Charging Module,Charge,a trigger,once a turn,unit 24806
+Charge,Directional Amplifier,trigger,per threshold of points,unit 24808
+Directional Amplifier,Power added,lasting Power,per threshold of points,unit 24808
+Charge,Descending Conveyor,trigger,per threshold of points,unit 24809
+Descending Conveyor,Energy fed (bonus),an energy fed without a hand card,per threshold of points,unit 24809
+Charge,Infinite Energy Source Station,trigger,per threshold of points,unit 24811
+Hand size,Infinite Energy Source Station,trigger,while hand state holds,unit 24811
+Infinite Energy Source Station,Energy made,a new energy to hand,per threshold of points,unit 24811
+Energy fed (self),Central Turbo,trigger,each feed,unit 25001
+Central Turbo,Power added,lasting Power,each feed,unit 25001
+Central Turbo,Unit equipped,a trigger,each feed,unit 25001
+Energy fed (self),Solar Flare,trigger,each feed,unit 25002
+Solar Flare,Strength,strength this turn,each feed,unit 25002
+Solar Flare,Unit equipped,a trigger,each feed,unit 25002
+Power added,Linker,trigger,per power gain,unit 25003
+White fed,Central Boiler,trigger,per white feed,unit 25801
+Central Boiler,Energy made,a new energy to hand,per white feed,unit 25801
+Central Boiler,Unit equipped,a trigger,per white feed,unit 25801
+Energy fed (self),Central Replicator,trigger,each feed,unit 25802
+Central Replicator,Energy fed (bonus),an energy fed without a hand card,each feed,unit 25802
+Always on,Basic Core,trigger,passive,unit 31001
+Energy fed (self),Flush Core,trigger,each feed,unit 31002
+Energy fed (other part),Flush Core,trigger,each feed elsewhere,unit 31002
+Flush Core,Strength,strength this turn,each feed,unit 31002
+Blue fed,Blue Crystal,trigger,per blue feed,unit 31009
+Energy fed (other part),Blue Crystal,trigger,each feed elsewhere,unit 31009
+Blue Crystal,Strength,strength this turn,per blue feed,unit 31009
+Hand size,Changing Core,trigger,while hand state holds,unit 31012
+Energy fed (self),Auto Core,trigger,each feed,unit 31014
+Blue fed,Auto Core,trigger,per blue feed,unit 31014
+Energy fed (other part),Auto Core,trigger,each feed elsewhere,unit 31014
+Auto Core,Energy fed (bonus),an energy fed without a hand card,each feed,unit 31014
+Energy fed (self),Monitor Chip,trigger,each feed,unit 31019
+Click (Activate/Use),Monitor Chip,trigger,once per cooldown / use,unit 31019
+High point fed,Monitor Chip,trigger,per high feed,unit 31019
+Monitor Chip,Energy fed (bonus),an energy fed without a hand card,each feed,unit 31019
+Monitor Chip,Click (Activate/Use),a trigger,each feed,unit 31019
+Click (Activate/Use),Pulse Core,trigger,once per cooldown / use,unit 31020
+Pulse Core,Double Strength,x2 multiplier,once per cooldown / use,unit 31020
+Always on,Maze,trigger,passive,unit 31021
+Always on,Moonblade Core,trigger,passive,unit 31023
+Moonblade Core,Point boost,points,passive,unit 31023
+Energy fed (self),Blue Heavy Dagger,trigger,each feed,unit 31024
+Blue fed,Blue Heavy Dagger,trigger,per blue feed,unit 31024
+Energy fed (other part),Blue Heavy Dagger,trigger,each feed elsewhere,unit 31024
+Blue Heavy Dagger,Energy fed (bonus),an energy fed without a hand card,each feed,unit 31024
+Energy made,White Banner,trigger,each energy made,unit 31025
+White fed,White Banner,trigger,per white feed,unit 31025
+White Banner,Strength,strength this turn,each energy made,unit 31025
+Energy fed (self),White Bludgeon,trigger,each feed,unit 31026
+White fed,White Bludgeon,trigger,per white feed,unit 31026
+Energy fed (other part),White Bludgeon,trigger,each feed elsewhere,unit 31026
+White Bludgeon,Strength,strength this turn,each feed,unit 31026
+White Bludgeon,Double Strength,x2 multiplier,each feed,unit 31026
+Click (Activate/Use),Revolver Core,trigger,once per cooldown / use,unit 31027
+Revolver Core,Energy fed (bonus),an energy fed without a hand card,once per cooldown / use,unit 31027
+Energy fed (other part),Absorption Core,trigger,each feed elsewhere,unit 31028
+Absorption Core,Strength,strength this turn,each feed elsewhere,unit 31028
+Energy fed (other part),Balance Core,trigger,each feed elsewhere,unit 31029
+Balance Core,Energy fed (bonus),an energy fed without a hand card,each feed elsewhere,unit 31029
+Balance Core,Strength,strength this turn,each feed elsewhere,unit 31029
+Energy fed (self),Filter Core,trigger,each feed,unit 31030
+Energy made,Filter Core,trigger,each energy made,unit 31030
+White fed,Filter Core,trigger,per white feed,unit 31030
+Blue fed,Filter Core,trigger,per blue feed,unit 31030
+Energy fed (other part),Filter Core,trigger,each feed elsewhere,unit 31030
+Filter Core,Energy made,a new energy to hand,each feed,unit 31030
+Energy fed (other part),Puzzle,trigger,each feed elsewhere,unit 31033
+Puzzle,Strength,strength this turn,each feed elsewhere,unit 31033
+Energy fed (self),Expansion Core,trigger,each feed,unit 31034
+Expansion Core,Slots,slot shape,each feed,unit 31034
+Always on,Bifurcate Core,trigger,passive,unit 31035
+Energy fed (self),Connected Core,trigger,each feed,unit 31036
+Energy fed (other part),Connected Core,trigger,each feed elsewhere,unit 31036
+Connected Core,Energy fed (bonus),an energy fed without a hand card,each feed,unit 31036
+Always on,Omega Core,trigger,passive,unit 31037
+Click (Activate/Use),Transcription Core,trigger,once per cooldown / use,unit 31038
+Not-from-hand feed,Transmission Core,trigger,per bonus feed,unit 31039
+Energy fed (other part),Transmission Core,trigger,each feed elsewhere,unit 31039
+Transmission Core,Strength,strength this turn,per bonus feed,unit 31039
+Energy fed (self),Recycle Core,trigger,each feed,unit 31040
+Not-from-hand feed,Recycle Core,trigger,per bonus feed,unit 31040
+Energy fed (other part),Recycle Core,trigger,each feed elsewhere,unit 31040
+Recycle Core,Energy fed (bonus),an energy fed without a hand card,each feed,unit 31040
+Energy fed (self),Reroll Device,trigger,each feed,unit 31801
+Reroll Device,Energy made,a new energy to hand,each feed,unit 31801
+Fight start,Spare Paint,trigger,once a fight,unit 31805
+Fight start,Tricolor Charger,trigger,once a fight,unit 31806
+Tricolor Charger,Energy made,a new energy to hand,once a fight,unit 31806
+Energy made,White Pigment,trigger,each energy made,unit 31807
+White Pigment,Energy made,a new energy to hand,each energy made,unit 31807
+White Pigment,Colour change,colour grade,each energy made,unit 31807
+Energy fed (self),Blue Stain,trigger,each feed,unit 31809
+Blue Stain,Energy made,a new energy to hand,each feed,unit 31809
+Blue Stain,Colour change,colour grade,each feed,unit 31809
+Energy fed (self),Colordrill Device,trigger,each feed,unit 31810
+Colordrill Device,Energy made,a new energy to hand,each feed,unit 31810
+Energy fed (other part),Color Device,trigger,each feed elsewhere,unit 31814
+Color Device,Energy fed (bonus),an energy fed without a hand card,each feed elsewhere,unit 31814
+Color Device,Strength,strength this turn,each feed elsewhere,unit 31814
+Energy fed (self),Conduit Device,trigger,each feed,unit 31815
+Conduit Device,Energy fed (bonus),an energy fed without a hand card,each feed,unit 31815
+Energy made,Incandescent Sun,trigger,each energy made,unit 31816
+White fed,Incandescent Sun,trigger,per white feed,unit 31816
+Incandescent Sun,Energy made,a new energy to hand,each energy made,unit 31816
+Incandescent Sun,Point boost,points,each energy made,unit 31816
+Energy fed (other part),Mimic Energy,trigger,each feed elsewhere,unit 31818
+Mimic Energy,Energy fed (bonus),an energy fed without a hand card,each feed elsewhere,unit 31818
+Energy fed (self),Tracks,trigger,each feed,unit 31819
+Tracks,Energy fed (bonus),an energy fed without a hand card,each feed,unit 31819
+Tracks,Point boost,points,each feed,unit 31819
+Click (Activate/Use),White Energy Source,trigger,once per cooldown / use,unit 31821
+White Energy Source,Energy made,a new energy to hand,once per cooldown / use,unit 31821
+Click (Activate/Use),Triburst Device,trigger,once per cooldown / use,unit 31824
+Triburst Device,Strength,strength this turn,once per cooldown / use,unit 31824
+Blue fed,Blue Amplifier,trigger,per blue feed,unit 31826
+Energy fed (other part),Blue Amplifier,trigger,each feed elsewhere,unit 31826
+Blue Amplifier,Point boost,points,per blue feed,unit 31826
+Energy fed (self),Minifying Mirror,trigger,each feed,unit 31827
+Minifying Mirror,Energy made,a new energy to hand,each feed,unit 31827
+Energy fed (self),Extreme Vortex,trigger,each feed,unit 31828
+High point fed,Extreme Vortex,trigger,per high feed,unit 31828
+Energy fed (other part),Extreme Vortex,trigger,each feed elsewhere,unit 31828
+Extreme Vortex,Energy fed (bonus),an energy fed without a hand card,each feed,unit 31828
+Extreme Vortex,Strength,strength this turn,each feed,unit 31828
+Click (Activate/Use),Filler Device,trigger,once per cooldown / use,unit 31830
+Filler Device,Energy fed (bonus),an energy fed without a hand card,once per cooldown / use,unit 31830
+Energy fed (self),Slot Expander,trigger,each feed,unit 31832
+High point fed,Slot Expander,trigger,per high feed,unit 31832
+Energy fed (other part),Slot Expander,trigger,each feed elsewhere,unit 31832
+Slot Expander,Energy fed (bonus),an energy fed without a hand card,each feed,unit 31832
+Slot Expander,Slots,slot shape,each feed,unit 31832
+Click (Activate/Use),Reborn Device,trigger,once per cooldown / use,unit 31834
+Reborn Device,Unit destroyed,a trigger,once per cooldown / use,unit 31834
+Reborn Device,Unit equipped,a trigger,once per cooldown / use,unit 31834
+White fed,White Star,trigger,per white feed,unit 31835
+Energy fed (other part),White Star,trigger,each feed elsewhere,unit 31835
+White Star,Strength,strength this turn,per white feed,unit 31835
+Click (Activate/Use),Slot Exchanger,trigger,once per cooldown / use,unit 31837
+Slot Exchanger,Slots,slot shape,once per cooldown / use,unit 31837
+Hand size,Blue Badge,trigger,while hand state holds,unit 31839
+Blue fed,Blue Badge,trigger,per blue feed,unit 31839
+Energy fed (other part),Blue Badge,trigger,each feed elsewhere,unit 31839
+Energy fed (self),Mimic Lens,trigger,each feed,unit 31840
+Mimic Lens,Energy fed (bonus),an energy fed without a hand card,each feed,unit 31840
+Energy fed (self),Increment Device,trigger,each feed,unit 31841
+Increment Device,Energy made,a new energy to hand,each feed,unit 31841
+Increment Device,Point boost,points,each feed,unit 31841
+Always on,Ring of Strength,trigger,passive,unit 31842
+Ring of Strength,Double Strength,x2 multiplier,passive,unit 31842
+Click (Activate/Use),3D Printer,trigger,once per cooldown / use,unit 31845
+3D Printer,Unit equipped,a trigger,once per cooldown / use,unit 31845
+Energy made,D20,trigger,each energy made,unit 31846
+Hand size,D20,trigger,while hand state holds,unit 31846
+D20,Energy made,a new energy to hand,each energy made,unit 31846
+D20,Point boost,points,each energy made,unit 31846
+Power added,Sync Core,trigger,per power gain,unit 32003
+Power added,Sync Core,trigger,per power gain,unit 32003
+Sync Core,Power added,lasting Power,per power gain,unit 32003
+Energy fed (self),Charging Core,trigger,each feed,unit 32004
+Turn start,Charging Core,trigger,once a turn,unit 32004
+Charging Core,Power added,lasting Power,each feed,unit 32004
+Energy fed (self),Reckless Claws,trigger,each feed,unit 32007
+Energy fed (other part),Compete Core,trigger,each feed elsewhere,unit 32008
+Power added,Compete Core,trigger,per power gain,unit 32008
+Compete Core,Energy fed (bonus),an energy fed without a hand card,each feed elsewhere,unit 32008
+Compete Core,Strength,strength this turn,each feed elsewhere,unit 32008
+Turn start,Decay Core,trigger,once a turn,unit 32009
+Decay Core,Strength,strength this turn,once a turn,unit 32009
+High point fed,High-Point Compass,trigger,per high feed,unit 32010
+Energy fed (other part),High-Point Compass,trigger,each feed elsewhere,unit 32010
+High-Point Compass,Power added,lasting Power,per high feed,unit 32010
+Fight start,Vertical Radiator,trigger,once a fight,unit 32803
+Vertical Radiator,Power added,lasting Power,once a fight,unit 32803
+Energy fed (self),Corrosion Device,trigger,each feed,unit 32804
+Corrosion Device,Strength,strength this turn,each feed,unit 32804
+Turn start,Lyre,trigger,once a turn,unit 32805
+Lyre,Power added,lasting Power,once a turn,unit 32805
+Tricolor,Tricolor Core,trigger,after O+B+W fed,unit 33001
+Tricolor,Lane Receiver Core,trigger,after O+B+W fed,unit 33002
+Lane Receiver Core,Strength,strength this turn,after O+B+W fed,unit 33002
+Tricolor,Loop Core,trigger,after O+B+W fed,unit 33004
+Loop Core,Energy fed (bonus),an energy fed without a hand card,after O+B+W fed,unit 33004
+Tricolor,Tricolor Bomb,trigger,after O+B+W fed,unit 33005
+Tricolor,Combined Energy Source,trigger,after O+B+W fed,unit 33801
+Combined Energy Source,Energy made,a new energy to hand,after O+B+W fed,unit 33801
+Tricolor,Column Doubler Device,trigger,after O+B+W fed,unit 33804
+Column Doubler Device,Double Strength,x2 multiplier,after O+B+W fed,unit 33804
+Tricolor,Slot Installer,trigger,after O+B+W fed,unit 33806
+Slot Installer,Slots,slot shape,after O+B+W fed,unit 33806
+Energy fed (self),Startup Machine,trigger,each feed,unit 33807
+Startup Machine,Jam,a trigger,each feed,unit 33807
+Startup Machine,Tricolor,a trigger,each feed,unit 33807
+Tricolor,Triflower Device,trigger,after O+B+W fed,unit 33808
+Triflower Device,Energy fed (bonus),an energy fed without a hand card,after O+B+W fed,unit 33808
+Sum,The King,trigger,exact points this turn,unit 34001
+The King,Strength,strength this turn,exact points this turn,unit 34001
+Sum,Small Chimes,trigger,exact points this turn,unit 34002
+Sum,Chain Reaction,trigger,exact points this turn,unit 34003
+High point fed,Chain Reaction,trigger,per high feed,unit 34003
+Chain Reaction,Energy fed (bonus),an energy fed without a hand card,exact points this turn,unit 34003
+Sum,Weakening Core,trigger,exact points this turn,unit 34006
+Weakening Core,Energy made,a new energy to hand,exact points this turn,unit 34006
+Tricolor,Multifunctional Rudder,trigger,after O+B+W fed,unit 34007
+Sum,Multifunctional Rudder,trigger,exact points this turn,unit 34007
+Click (Activate/Use),Multifunctional Rudder,trigger,once per cooldown / use,unit 34007
+Multifunctional Rudder,Strength,strength this turn,after O+B+W fed,unit 34007
+Multifunctional Rudder,Click (Activate/Use),a trigger,after O+B+W fed,unit 34007
+Sum,Reassembling Device,trigger,exact points this turn,unit 34802
+Reassembling Device,Energy made,a new energy to hand,exact points this turn,unit 34802
+Sum,Endurance Pointer,trigger,exact points this turn,unit 34803
+Endurance Pointer,Click (Activate/Use),a trigger,exact points this turn,unit 34803
+Tricolor,Micro Calculator,trigger,after O+B+W fed,unit 34804
+Micro Calculator,Sum,a trigger,after O+B+W fed,unit 34804
+Sum,Twin Stars,trigger,exact points this turn,unit 34807
+Twin Stars,Energy fed (bonus),an energy fed without a hand card,exact points this turn,unit 34807
+Tricolor,Induction Stone,trigger,after O+B+W fed,unit 34808
+Sum,Induction Stone,trigger,exact points this turn,unit 34808
+Induction Stone,Strength,strength this turn,after O+B+W fed,unit 34808
+Sum,Blue Flower Device,trigger,exact points this turn,unit 34809
+Blue Flower Device,Energy fed (bonus),an energy fed without a hand card,exact points this turn,unit 34809
+Click (Activate/Use),Jam Satellite,trigger,once per cooldown / use,unit 35001
+Jam Satellite,Jam,a trigger,once per cooldown / use,unit 35001
+Energy fed (self),Magnetic Field,trigger,each feed,unit 35003
+Magnetic Field,Strength,strength this turn,each feed,unit 35003
+Magnetic Field,Jam,a trigger,each feed,unit 35003
+Jam,Induction Radar,trigger,per jam,unit 35004
+Induction Radar,Power added,lasting Power,per jam,unit 35004
+Energy made,Interference Coil,trigger,each energy made,unit 35801
+Click (Activate/Use),Interference Coil,trigger,once per cooldown / use,unit 35801
+Jam,Interference Coil,trigger,per jam,unit 35801
+Interference Coil,Energy made,a new energy to hand,each energy made,unit 35801
+Interference Coil,Jam,a trigger,each energy made,unit 35801
+Click (Activate/Use),Ring of Jam,trigger,once per cooldown / use,unit 35802
+Ring of Jam,Strength,strength this turn,once per cooldown / use,unit 35802
+Ring of Jam,Jam,a trigger,once per cooldown / use,unit 35802
+Energy fed (self),Signal Antenna,trigger,each feed,unit 35803
+Signal Antenna,Double Strength,x2 multiplier,each feed,unit 35803
+Signal Antenna,Jam,a trigger,each feed,unit 35803
+Fight start,Jammed Slot,trigger,once a fight,unit 35804
+Jammed Slot,Slots,slot shape,once a fight,unit 35804
+Jammed Slot,Jam,a trigger,once a fight,unit 35804
+Energy fed (self),Uniqueness detector,trigger,each feed,unit 35805
+Jam,Uniqueness detector,trigger,per jam,unit 35805
+Energy fed (other part),Uniqueness detector,trigger,each feed elsewhere,unit 35805
+Uniqueness detector,Energy fed (bonus),an energy fed without a hand card,each feed,unit 35805
+Uniqueness detector,Strength,strength this turn,each feed,unit 35805
+Always on,Chain Core,trigger,passive,unit 80001
+Tripower,Inferior Tripower Core,trigger,every 3rd feed,unit 80002
+Inferior Tripower Core,Strength,strength this turn,every 3rd feed,unit 80002
+Overclock,Inferior Overclock Core,trigger,each big single feed,unit 80003
+Inferior Overclock Core,Strength,strength this turn,each big single feed,unit 80003
+Turn start,Counter Core,trigger,once a turn,unit 80004
+Counter Core,Strength,strength this turn,once a turn,unit 80004
+Lane lost,Leapfrog Core,trigger,per row lost,unit 80005
+Leapfrog Core,Power added,lasting Power,per row lost,unit 80005
+Leapfrog Core,Unit destroyed,a trigger,per row lost,unit 80005
+Lane won,Winning Streak Core,trigger,per row won,unit 80006
+Always on,Terminator,trigger,passive,unit 80007
+Terminator,Strength,strength this turn,passive,unit 80007
+Countdown,Berserk Core,trigger,every N turns,unit 80008
+Berserk Core,Double Strength,x2 multiplier,every N turns,unit 80008
+Lane lost,Damaged Terrifying Spikes,trigger,per row lost,unit 80009
+Damaged Terrifying Spikes,Power added,lasting Power,per row lost,unit 80009
+Always on,Eye of the Observer,trigger,passive,unit 80010
+Eye of the Observer,Double Strength,x2 multiplier,passive,unit 80010
+Energy fed (self),Unstable Cannon,trigger,each feed,unit 80011
+Click (Activate/Use),Teleporter,trigger,once per cooldown / use,unit 80012
+Teleporter,Strength,strength this turn,once per cooldown / use,unit 80012
+Fight start,Embark Energy,trigger,once a fight,unit 80801
+Embark Energy,Energy made,a new energy to hand,once a fight,unit 80801
+Fight start,Embark Power,trigger,once a fight,unit 80802
+Embark Power,Power added,lasting Power,once a fight,unit 80802
+Click (Activate/Use),Disguise Mask,trigger,once per cooldown / use,unit 80803
+Always on,Unmodified Pocket Watch,trigger,passive,unit 80804
+Energy fed (self),Wingman's Cannon,trigger,each feed,unit 80805
+Countdown,Wingman's Cannon,trigger,every N turns,unit 80805
+Wingman's Cannon,Direct damage,damage,each feed,unit 80805
+Wingman's Cannon,Unit destroyed,a trigger,each feed,unit 80805
+Energy fed (self),Floating Star Coins,trigger,each feed,unit 80806
+Floating Star Coins,Unit destroyed,a trigger,each feed,unit 80806
+Overclock,Temporary Truce Agreement,trigger,each big single feed,unit 80807
+Temporary Truce Agreement,Unit destroyed,a trigger,each big single feed,unit 80807
+Lane lost,Merchant's Shelter,trigger,per row lost,unit 80808
+Merchant's Shelter,Unit destroyed,a trigger,per row lost,unit 80808
+Click (Activate/Use),Corruption Engine,trigger,once per cooldown / use,unit 80809
+Always on,Eye of the Observer,trigger,passive,unit 80810
+Eye of the Observer,Double Strength,x2 multiplier,passive,unit 80810
+Always on,Joint Defense,trigger,passive,unit 80811
+Joint Defense,Unit equipped,a trigger,passive,unit 80811
+Turn start,Repair Device,trigger,once a turn,unit 80812
+Lane lost,Ghost Device,trigger,per row lost,unit 80813
+Lane lost,Fragile Core,trigger,per row lost,unit 80814
+Energy fed (self),Gravity Field: Up,trigger,each feed,unit 80815
+Energy fed (self),Gravity Field: Down,trigger,each feed,unit 80816
+Lane lost,Defense Module,trigger,per row lost,unit 80817
+Energy fed (self),Construction Device,trigger,each feed,unit 80818
+Construction Device,Unit equipped,a trigger,each feed,unit 80818
+Lane lost,Disposable Defense Device,trigger,per row lost,unit 80819
+Disposable Defense Device,Unit destroyed,a trigger,per row lost,unit 80819
+Turn start,Fixed Star,trigger,once a turn,unit 80820
+Fixed Star,Power added,lasting Power,once a turn,unit 80820
+Always on,Overlapping Timelines,trigger,passive,unit 80821
+Turn start,Disassembling Hammer,trigger,once a turn,unit 80822
+Disassembling Hammer,Enemy Durability,durability loss,once a turn,unit 80822
+Always on,Cross Linkage,trigger,passive,unit 80825
+Energy fed (self),Frost Beam,trigger,each feed,unit 80826
+Frost Beam,Unit destroyed,a trigger,each feed,unit 80826
+Click (Activate/Use),Heat Engines,trigger,once per cooldown / use,unit 80827
+Heat Engines,Double Strength,x2 multiplier,once per cooldown / use,unit 80827
+Click (Activate/Use),Titanite Blade,trigger,once per cooldown / use,unit 80828
+Titanite Blade,Energy fed (bonus),an energy fed without a hand card,once per cooldown / use,unit 80828
+Click (Activate/Use),Vice Fist,trigger,once per cooldown / use,unit 80829
+Vice Fist,Energy fed (bonus),an energy fed without a hand card,once per cooldown / use,unit 80829
+Fuel / move,Control Shot,trigger,per move,unit 80830
+Energy fed (self),Electric Whip,trigger,each feed,unit 80831
+Click (Activate/Use),Flame Thrower,trigger,once per cooldown / use,unit 80832
+Energy fed (self),Force Amp,trigger,each feed,unit 80833
+Energy made,[T] Energy Droplet,trigger,each energy made,treasure 102
+Charge,[T] Energy Droplet,trigger,per threshold of points,treasure 102
+[T] Energy Droplet,Energy made,a new energy to hand,each energy made,treasure 102
+Fight start,[T] Ball Lightning,trigger,once a fight,treasure 104
+Charge,[T] Energy Transfer Connector,trigger,per threshold of points,treasure 105
+Always on,[T] Echo Antenna,trigger,passive,treasure 201
+Fight start,[T] Glass Bead,trigger,once a fight,treasure 204
+[T] Glass Bead,Energy made,a new energy to hand,once a fight,treasure 204
+[T] Glass Bead,Unit equipped,a trigger,once a fight,treasure 204
+Energy made,[T] Sound Wave Collector,trigger,each energy made,treasure 207
+[T] Sound Wave Collector,Energy made,a new energy to hand,each energy made,treasure 207
+Turn start,[T] Nanochip,trigger,once a turn,treasure 501
+[T] Nanochip,Energy made,a new energy to hand,once a turn,treasure 501
+Fight start,[T] Backup Energy,trigger,once a fight,treasure 502
+[T] Backup Energy,Energy made,a new energy to hand,once a fight,treasure 502
+Always on,[T] Splinter Cell,trigger,passive,treasure 503
+[T] Splinter Cell,Energy made,a new energy to hand,passive,treasure 503
+High point fed,[T] Counter,trigger,per high feed,treasure 504
+[T] Counter,Energy made,a new energy to hand,per high feed,treasure 504
+Energy fed (self),[T] Overclocked Fan,trigger,each feed,treasure 505
+Energy made,[T] Overclocked Fan,trigger,each energy made,treasure 505
+High point fed,[T] Overclocked Fan,trigger,per high feed,treasure 505
+Low point fed,[T] Overclocked Fan,trigger,per low feed,treasure 505
+Energy fed (other part),[T] Overclocked Fan,trigger,each feed elsewhere,treasure 505
+[T] Overclocked Fan,Energy made,a new energy to hand,each feed,treasure 505
+Turn N start,[T] Prism,trigger,"once, turn N",treasure 506
+[T] Prism,Energy made,a new energy to hand,"once, turn N",treasure 506
+Always on,[T] Triangle Clock,trigger,passive,treasure 509
+[T] Triangle Clock,Energy made,a new energy to hand,passive,treasure 509
+Always on,[T] Counterfeit Coin,trigger,passive,treasure 511
+[T] Counterfeit Coin,Energy made,a new energy to hand,passive,treasure 511
+Turn N start,[T] Bullseye,trigger,"once, turn N",treasure 512
+[T] Bullseye,Energy fed (bonus),an energy fed without a hand card,"once, turn N",treasure 512
+Always on,[T] Pure White Star,trigger,passive,treasure 513
+[T] Pure White Star,Energy made,a new energy to hand,passive,treasure 513
+Always on,[T] Odd-even Quadrants,trigger,passive,treasure 514
+[T] Odd-even Quadrants,Energy made,a new energy to hand,passive,treasure 514
+Energy made,[T] Shattered Gem,trigger,each energy made,treasure 515
+Unit destroyed,[T] Shattered Gem,trigger,per destroy,treasure 515
+[T] Shattered Gem,Energy made,a new energy to hand,each energy made,treasure 515
+Energy made,[T] Transiting Particles,trigger,each energy made,treasure 601
+White fed,[T] Transiting Particles,trigger,per white feed,treasure 601
+[T] Transiting Particles,Point boost,points,each energy made,treasure 601
+Turn start,[T] Solar Panel,trigger,once a turn,treasure 602
+Hand size,[T] Solar Panel,trigger,while hand state holds,treasure 602
+Orange fed,[T] Solar Panel,trigger,per orange feed,treasure 602
+[T] Solar Panel,Point boost,points,once a turn,treasure 602
+Turn N start,[T] Gun Salute,trigger,"once, turn N",treasure 604
+Hand size,[T] Gun Salute,trigger,while hand state holds,treasure 604
+[T] Gun Salute,Point boost,points,"once, turn N",treasure 604
+Turn start,[T] Mystery Code,trigger,once a turn,treasure 605
+Hand size,[T] Mystery Code,trigger,while hand state holds,treasure 605
+[T] Mystery Code,Point boost,points,once a turn,treasure 605
+Hand size,[T] 4x4 Rubik's Cube,trigger,while hand state holds,treasure 606
+[T] 4x4 Rubik's Cube,Point boost,points,while hand state holds,treasure 606
+Hand size,[T] Radiating Particles,trigger,while hand state holds,treasure 607
+Orange fed,[T] Radiating Particles,trigger,per orange feed,treasure 607
+[T] Radiating Particles,Colour change,colour grade,while hand state holds,treasure 607
+Energy made,[T] Unknown Powder,trigger,each energy made,treasure 608
+Orange fed,[T] Unknown Powder,trigger,per orange feed,treasure 608
+Low point fed,[T] Unknown Powder,trigger,per low feed,treasure 608
+[T] Unknown Powder,Colour change,colour grade,each energy made,treasure 608
+Turn N start,[T] Half-time Champagne,trigger,"once, turn N",treasure 610
+Hand size,[T] Half-time Champagne,trigger,while hand state holds,treasure 610
+[T] Half-time Champagne,Point boost,points,"once, turn N",treasure 610
+Turn start,[T] Spray Gun,trigger,once a turn,treasure 611
+[T] Spray Gun,Colour change,colour grade,once a turn,treasure 611
+Fight start,[T] Stable Framework,trigger,once a fight,treasure 701
+[T] Stable Framework,Shield change,a trigger,once a fight,treasure 701
+Energy made,[T] Emergency Generator,trigger,each energy made,treasure 702
+Shield change,[T] Emergency Generator,trigger,per shield change,treasure 702
+[T] Emergency Generator,Energy made,a new energy to hand,each energy made,treasure 702
+Always on,[T] L1 Shield,trigger,passive,treasure 704
+[T] L1 Shield,Shield change,a trigger,passive,treasure 704
+Always on,[T] L2 Shield,trigger,passive,treasure 705
+[T] L2 Shield,Shield change,a trigger,passive,treasure 705
+Turn start,[T] Emergency Drone,trigger,once a turn,treasure 706
+[T] Emergency Drone,Shield change,a trigger,once a turn,treasure 706
+Low point fed,[T] Whistling Arrow,trigger,per low feed,treasure 802
+[T] Whistling Arrow,Strength,strength this turn,per low feed,treasure 802
+Turn N start,[T] Ignition Coil,trigger,"once, turn N",treasure 803
+[T] Ignition Coil,Strength,strength this turn,"once, turn N",treasure 803
+Turn N start,[T] Photovoltaic Module,trigger,"once, turn N",treasure 804
+[T] Photovoltaic Module,Strength,strength this turn,"once, turn N",treasure 804
+Always on,[T] Empty Magazine,trigger,passive,treasure 805
+[T] Empty Magazine,Strength,strength this turn,passive,treasure 805
+Turn start,[T] Reflective Barrier,trigger,once a turn,treasure 806
+[T] Reflective Barrier,Strength,strength this turn,once a turn,treasure 806
+Always on,[T] Electronic Puzzle,trigger,passive,treasure 807
+[T] Electronic Puzzle,Strength,strength this turn,passive,treasure 807
+Turn start,[T] Emergency Light,trigger,once a turn,treasure 808
+[T] Emergency Light,Strength,strength this turn,once a turn,treasure 808
+Turn start,[T] Mini Lighthouse,trigger,once a turn,treasure 809
+[T] Mini Lighthouse,Strength,strength this turn,once a turn,treasure 809
+Energy fed (other part),[T] Perfect Ring,trigger,each feed elsewhere,treasure 810
+[T] Perfect Ring,Strength,strength this turn,each feed elsewhere,treasure 810
+Always on,[T] Placeholder Gas,trigger,passive,treasure 811
+[T] Placeholder Gas,Strength,strength this turn,passive,treasure 811
+Energy fed (other part),[T] Explosive Gas,trigger,each feed elsewhere,treasure 812
+[T] Explosive Gas,Strength,strength this turn,each feed elsewhere,treasure 812
+Turn start,[T] Three-section Staff,trigger,once a turn,treasure 813
+[T] Three-section Staff,Strength,strength this turn,once a turn,treasure 813
+Hand emptied,[T] Embers,trigger,when hand runs out,treasure 814
+Energy fed (other part),[T] Embers,trigger,each feed elsewhere,treasure 814
+[T] Embers,Energy fed (bonus),an energy fed without a hand card,when hand runs out,treasure 814
+[T] Embers,Strength,strength this turn,when hand runs out,treasure 814
+Low point fed,[T] Automatic Module,trigger,per low feed,treasure 815
+Energy fed (other part),[T] Automatic Module,trigger,each feed elsewhere,treasure 815
+[T] Automatic Module,Strength,strength this turn,per low feed,treasure 815
+Turn N start,[T] Nuclear Fuel,trigger,"once, turn N",treasure 816
+[T] Nuclear Fuel,Double Strength,x2 multiplier,"once, turn N",treasure 816
+Fight start,[T] Onboard Audio System (Subwoofer),trigger,once a fight,treasure 901
+[T] Onboard Audio System (Subwoofer),Power added,lasting Power,once a fight,treasure 901
+Fight start,[T] Onboard Audio System (Top),trigger,once a fight,treasure 902
+[T] Onboard Audio System (Top),Power added,lasting Power,once a fight,treasure 902
+Fight start,[T] Onboard Audio System (Middle),trigger,once a fight,treasure 903
+[T] Onboard Audio System (Middle),Power added,lasting Power,once a fight,treasure 903
+Fight start,[T] Onboard Audio System (Bottom),trigger,once a fight,treasure 904
+[T] Onboard Audio System (Bottom),Power added,lasting Power,once a fight,treasure 904
+High point fed,[T] Detonating Primer,trigger,per high feed,treasure 905
+Energy fed (other part),[T] Detonating Primer,trigger,each feed elsewhere,treasure 905
+[T] Detonating Primer,Power added,lasting Power,per high feed,treasure 905
+Power added,[T] Bottle Opener,trigger,per power gain,treasure 906
+Always on,[T] Smart Assistant,trigger,passive,treasure 907
+Enemy paralysed,[T] Electric Guitar,trigger,per paralysis,treasure 908
+[T] Electric Guitar,Power added,lasting Power,per paralysis,treasure 908
+Power added,[T] Evil Projection,trigger,per power gain,treasure 910
+Power added,[T] Evil Projection,trigger,per power gain,treasure 910
+[T] Evil Projection,Strength,strength this turn,per power gain,treasure 910
+Turn N start,[T] Soundwave,trigger,"once, turn N",treasure 912
+[T] Soundwave,Power added,lasting Power,"once, turn N",treasure 912
+Fight start,[T] Luminescent Stone,trigger,once a fight,treasure 913
+[T] Luminescent Stone,Power added,lasting Power,once a fight,treasure 913
+Always on,[T] Power Shopping Card,trigger,passive,treasure 914
+Always on,[T] Power Modulator,trigger,passive,treasure 915
+Always on,[T] Vanguard Medal,trigger,passive,treasure 916
+[T] Vanguard Medal,Power added,lasting Power,passive,treasure 916
+Fight start,[T] Void Forcefield,trigger,once a fight,treasure 917
+[T] Void Forcefield,Power added,lasting Power,once a fight,treasure 917
+Always on,[T] Negative Ion,trigger,passive,treasure 925
+Click (Activate/Use),[T] Preload Code,trigger,once per cooldown / use,treasure 1002
+Fight start,[T] Preload Code,trigger,once a fight,treasure 1002
+[T] Preload Code,Click (Activate/Use),a trigger,once per cooldown / use,treasure 1002
+Click (Activate/Use),[T] Cheat Button,trigger,once per cooldown / use,treasure 1003
+[T] Cheat Button,Strength,strength this turn,once per cooldown / use,treasure 1003
+Always on,[T] Tilted Scale,trigger,passive,treasure 1101
+Fight start,[T] Weakness Analysis Glasses,trigger,once a fight,treasure 1102
+[T] Weakness Analysis Glasses,Enemy Durability,durability loss,once a fight,treasure 1102
+Energy made,[T] Melting Ice Block,trigger,each energy made,treasure 1103
+Enemy paralysed,[T] Melting Ice Block,trigger,per paralysis,treasure 1103
+[T] Melting Ice Block,Energy made,a new energy to hand,each energy made,treasure 1103
+Always on,[T] Rock Record,trigger,passive,treasure 1104
+[T] Rock Record,Energy made,a new energy to hand,passive,treasure 1104
+[T] Rock Record,Enemy Durability,durability loss,passive,treasure 1104
+Always on,[T] Armor-Piercing Missile,trigger,passive,treasure 1105
+[T] Armor-Piercing Missile,Enemy Durability,durability loss,passive,treasure 1105
+Enemy paralysed,[T] Piercing Spear,trigger,per paralysis,treasure 1108
+[T] Piercing Spear,Direct damage,damage,per paralysis,treasure 1108
+Always on,[T] Refracting Laser,trigger,passive,treasure 1109
+[T] Refracting Laser,Enemy Durability,durability loss,passive,treasure 1109
+Always on,[T] Counter Triple Shots,trigger,passive,treasure 1110
+[T] Counter Triple Shots,Enemy Durability,durability loss,passive,treasure 1110
+Always on,[T] Balancing Apparatus,trigger,passive,treasure 1111
+[T] Balancing Apparatus,Power added,lasting Power,passive,treasure 1111
+Fight start,[T] Mechanical Valve,trigger,once a fight,treasure 1306
+Overclock,[T] Satellite,trigger,each big single feed,treasure 1309
+[T] Satellite,Strength,strength this turn,each big single feed,treasure 1309
+[T] Satellite,Overclock,a trigger,each big single feed,treasure 1309
+Fight start,[T] Expansion Card,trigger,once a fight,treasure 1310
+[T] Expansion Card,Slots,slot shape,once a fight,treasure 1310
+Fight start,[T] Pendulum,trigger,once a fight,treasure 1601
+[T] Pendulum,Tripower,a trigger,once a fight,treasure 1601
+Always on,[T] Shining Iron Piece,trigger,passive,treasure 1605
+Turn N start,[T] Starting Pistol,trigger,"once, turn N",treasure 1606
+[T] Starting Pistol,Tripower,a trigger,"once, turn N",treasure 1606
+Turn N start,[T] Refueling Gun,trigger,"once, turn N",treasure 1701
+[T] Refueling Gun,Fuel / move,a trigger,"once, turn N",treasure 1701
+Energy made,[T] Clustering Smog,trigger,each energy made,treasure 1702
+High point fed,[T] Clustering Smog,trigger,per high feed,treasure 1702
+[T] Clustering Smog,Energy made,a new energy to hand,each energy made,treasure 1702
+Fuel / move,[T] Dancing Movement,trigger,per move,treasure 1703
+[T] Dancing Movement,Strength,strength this turn,per move,treasure 1703
+Always on,[T] Skateboard,trigger,passive,treasure 1704
+[T] Skateboard,Fuel / move,a trigger,passive,treasure 1704
+Fuel / move,[T] Battle Plan,trigger,per move,treasure 1705
+[T] Battle Plan,Energy made,a new energy to hand,per move,treasure 1705
+Always on,[T] Deep Note,trigger,passive,treasure 1706
+[T] Deep Note,Strength,strength this turn,passive,treasure 1706
+Always on,[T] Overture,trigger,passive,treasure 1707
+[T] Overture,Power added,lasting Power,passive,treasure 1707
+Always on,[T] Auxiliary Fuel Tank,trigger,passive,treasure 1708
+[T] Auxiliary Fuel Tank,Fuel / move,a trigger,passive,treasure 1708
+Swap,[T] Emergency Passage,trigger,per swap,treasure 1901
+Fight start,[T] Swapping Energy,trigger,once a fight,treasure 1902
+Swap,[T] Swapping Energy,trigger,per swap,treasure 1902
+Orange fed,[T] Swapping Energy,trigger,per orange feed,treasure 1902
+[T] Swapping Energy,Energy made,a new energy to hand,once a fight,treasure 1902
+[T] Swapping Energy,Swap,a trigger,once a fight,treasure 1902
+Fuel / move,[T] Spurs,trigger,per move,treasure 1903
+Swap,[T] Spurs,trigger,per swap,treasure 1903
+[T] Spurs,Swap,a trigger,per move,treasure 1903
+Swap,[T] Swapping Module,trigger,per swap,treasure 1904
+[T] Swapping Module,Swap,a trigger,per swap,treasure 1904
+Always on,[T] Metal Coating,trigger,passive,treasure 2001
+Energy made,[T] Emergency Energy,trigger,each energy made,treasure 2005
+[T] Emergency Energy,Energy made,a new energy to hand,each energy made,treasure 2005
+Fight start,[T] Escape Ladder,trigger,once a fight,treasure 2006
+[T] Escape Ladder,Slots,slot shape,once a fight,treasure 2006
+Always on,[T] Backup Engine,trigger,passive,treasure 2007
+Turn start,[T] Small Missile,trigger,once a turn,treasure 2009
+[T] Small Missile,Direct damage,damage,once a turn,treasure 2009
+Energy fed (self),[T] Machine Gun,trigger,each feed,treasure 2010
+Orange fed,[T] Machine Gun,trigger,per orange feed,treasure 2010
+Energy fed (other part),[T] Machine Gun,trigger,each feed elsewhere,treasure 2010
+[T] Machine Gun,Direct damage,damage,each feed,treasure 2010
+Always on,[T] Boomerang,trigger,passive,treasure 2011
+Hand size,[T] Crossbow,trigger,while hand state holds,treasure 2012
+[T] Crossbow,Direct damage,damage,while hand state holds,treasure 2012
+Always on,[T] Acceleration Watch,trigger,passive,treasure 2013
+Always on,[T] Flamable Bullet,trigger,passive,treasure 2014
+Always on,[T] Palette,trigger,passive,treasure 2015
+[T] Palette,Slots,slot shape,passive,treasure 2015
+Always on,[T] Matrix,trigger,passive,treasure 2201
+Energy fed (other part),[T] Magnifying Glass,trigger,each feed elsewhere,treasure 2202
+[T] Magnifying Glass,Strength,strength this turn,each feed elsewhere,treasure 2202
+Fight start,[T] Focused Laser,trigger,once a fight,treasure 2203
+Turn N start,[T] Snowflake,trigger,"once, turn N",treasure 2301
+Hand size,[T] Snowflake,trigger,while hand state holds,treasure 2301
+[T] Snowflake,Colour change,colour grade,"once, turn N",treasure 2301
+Always on,[T] Shared Pool,trigger,passive,treasure 2302
+Always on,[T] Bubbles,trigger,passive,treasure 2303
+[T] Bubbles,Direct damage,damage,passive,treasure 2303
+Always on,[T] Gel,trigger,passive,treasure 2304
+[T] Gel,Energy made,a new energy to hand,passive,treasure 2304
+Hand size,[T] Lightsaber,trigger,while hand state holds,treasure 2305
+[T] Lightsaber,Point boost,points,while hand state holds,treasure 2305
+Turn N start,[T] Rainbow,trigger,"once, turn N",treasure 2308
+[T] Rainbow,Energy made,a new energy to hand,"once, turn N",treasure 2308
+Turn N start,[T] Paint Reserve,trigger,"once, turn N",treasure 2309
+Always on,[T] Combo Module,trigger,passive,treasure 2401
+Click (Activate/Use),[T] Shockwave,trigger,once per cooldown / use,treasure 2402
+[T] Shockwave,Strength,strength this turn,once per cooldown / use,treasure 2402
+[T] Shockwave,Click (Activate/Use),a trigger,once per cooldown / use,treasure 2402
+Always on,[T] Reboot Button,trigger,passive,treasure 2403
+[T] Reboot Button,Click (Activate/Use),a trigger,passive,treasure 2403
+Fight start,[T] Spray Can,trigger,once a fight,treasure 2501
+Always on,[T] Mid Lane Cannon,trigger,passive,treasure 2502
+[T] Mid Lane Cannon,Strength,strength this turn,passive,treasure 2502
+Always on,[T] Clover,trigger,passive,treasure 2503
+[T] Clover,Energy made,a new energy to hand,passive,treasure 2503
+Sum,[T] Calculator,trigger,exact points this turn,treasure 2601
+[T] Calculator,Strength,strength this turn,exact points this turn,treasure 2601
+Fight start,[T] Function,trigger,once a fight,treasure 2602
+[T] Function,Slots,slot shape,once a fight,treasure 2602
+Always on,[T] Error:1,trigger,passive,treasure 2603
+Jam,[T] Magnet,trigger,per jam,treasure 2701
+[T] Magnet,Strength,strength this turn,per jam,treasure 2701
+Always on,[T] Electromagnetic Impedance,trigger,passive,treasure 2702
+Always on,[T] Piggy Bank,trigger,passive,treasure 3001
+Always on,[T] Supporting Energy,trigger,passive,treasure 3004
+[T] Supporting Energy,Energy made,a new energy to hand,passive,treasure 3004
+Always on,[T] Invincible Barrier,trigger,passive,treasure 3005
+Always on,[T] Poker: Seven,trigger,passive,treasure 3010
+Always on,[T] Flawless Medal,trigger,passive,treasure 3013
+Always on,[T] L1 Shell,trigger,passive,treasure 3014
+Always on,[T] L2 Shell,trigger,passive,treasure 3015
+White fed,[T] Orange Star,trigger,per white feed,treasure 3017
+Orange fed,[T] Orange Star,trigger,per orange feed,treasure 3017
+Always on,[T] Portable Shop,trigger,passive,treasure 3018
+Always on,[T] Upgrade Toolkit,trigger,passive,treasure 3020
+Fight start,[T] Pre-battle Repair Kit,trigger,once a fight,treasure 3021
+Always on,[T] Building Blocks,trigger,passive,treasure 3022
+Always on,[T] Coupons,trigger,passive,treasure 3023
+Always on,[T] Star Coin Supply Pack,trigger,passive,treasure 3024
+Always on,[T] Shopping Voucher,trigger,passive,treasure 3026
+Always on,[T] Promotional Gift Pack,trigger,passive,treasure 3027
+Always on,[T] Talent Treasure Map,trigger,passive,treasure 3028
+Always on,[T] Vacation Handbook,trigger,passive,treasure 3030
+Always on,[T] Experienced Employee Benefits,trigger,passive,treasure 3031
+Always on,[T] Planning Document,trigger,passive,treasure 3032
+Always on,[T] Overtime Pay,trigger,passive,treasure 3033
+Always on,[T] Suggestion Box,trigger,passive,treasure 3034
+Always on,[T] Another Bounty Contract,trigger,passive,treasure 3035
+Always on,[T] Old Notes,trigger,passive,treasure 3036
+Always on,[T] Interstellar Venture Capital Book,trigger,passive,treasure 4003
+Always on,[T] Interstellar Venture Capital Book,trigger,passive,treasure 4004
+Always on,[T] Interstellar Venture Capital Book,trigger,passive,treasure 4005
+Always on,[T] Interstellar Venture Capital Book,trigger,passive,treasure 4006
+Always on,[T] Interstellar Venture Capital Book,trigger,passive,treasure 4007
+Always on,[T] Trial Certificate,trigger,passive,treasure 4008
+Always on,[T] Circular Chip,trigger,passive,treasure 4009
+Always on,[T] Triangular Chip,trigger,passive,treasure 4010
+[T] Triangular Chip,Slots,slot shape,passive,treasure 4010
+Always on,[T] Communication Merchant,trigger,passive,treasure 4011
+Always on,[T] Communication Artisan,trigger,passive,treasure 4012
+Always on,[T] Credit Card,trigger,passive,treasure 4013
+Always on,[T] Calling Card,trigger,passive,treasure 4014
+Always on,[T] Unit Receipt,trigger,passive,treasure 4015
+Always on,[T] Star Coin Receipt,trigger,passive,treasure 4016
+Always on,[T] Vampire Mask,trigger,passive,treasure 4018
+Always on,[T] Communication Resource,trigger,passive,treasure 4021
+Always on,[T] Replacement in Vacancy,trigger,passive,treasure 5000
+Swap,[T] Energy Source Boost,trigger,per swap,treasure 5001
+[T] Energy Source Boost,Energy fed (bonus),an energy fed without a hand card,per swap,treasure 5001
+Always on,[T] The Art of Thievery,trigger,passive,treasure 5002
+Fight start,[T] Spotlight,trigger,once a fight,treasure 5003
+[T] Spotlight,Power added,lasting Power,once a fight,treasure 5003
+Always on,[T] Upgraded Mechanical Arm,trigger,passive,treasure 5005
+Always on,[T] Uncle's Advice Letter,trigger,passive,treasure 5006
+Always on,[T] Collection Cabinet,trigger,passive,treasure 5007
+Always on,[T] Cosmic Laws,trigger,passive,treasure 5008
+Always on,[T] Logic 101,trigger,passive,treasure 5009
+Always on,[T] Control Lever,trigger,passive,treasure 5010
+Always on,[T] Data Recorder,trigger,passive,treasure 5011
+Always on,[T] Program Settings,trigger,passive,treasure 5012
+Always on,[T] Affinity Mask,trigger,passive,treasure 5013
+Always on,[T] Steel Heart,trigger,passive,treasure 5014
+Always on,[T] Duet,trigger,passive,treasure 5015
+Always on,[T] Repair Module,trigger,passive,treasure 5016
+Always on,[T] Give It to Me,trigger,passive,treasure 5017
+Always on,[T] Disguise Dummy,trigger,passive,treasure 5018
+Always on,[T] Drift Tutorial Video,trigger,passive,treasure 5019
+Always on,[T] LONESTAR Master Card,trigger,passive,treasure 5020
+Always on,[T] Monk's Prayer Beads,trigger,passive,treasure 5021
+Energy made,[T] Golden Particles,trigger,each energy made,treasure 5022
+Orange fed,[T] Golden Particles,trigger,per orange feed,treasure 5022
+[T] Golden Particles,Point boost,points,each energy made,treasure 5022
+Always on,[T] Calendar,trigger,passive,treasure 5023
+Always on,[T] Cloning Machine,trigger,passive,treasure 5024
+Always on,[T] /roll 77,trigger,passive,treasure 5025
+Always on,[T] Double Hourglass,trigger,passive,treasure 5026
+[T] Double Hourglass,Energy made,a new energy to hand,passive,treasure 5026
+Always on,[T] First Prize at the Annual Party,trigger,passive,treasure 5027
+Always on,[T] Large Circle,trigger,passive,treasure 5028
+Always on,[T] Resonance Amplifier,trigger,passive,treasure 5029
+[T] Resonance Amplifier,Strength,strength this turn,passive,treasure 5029
+Always on,[T] Units Package,trigger,passive,treasure 5030
+Always on,[T] Unit with Power,trigger,passive,treasure 5031
+Fight start,[T] Energy Fusion,trigger,once a fight,treasure 5032
+[T] Energy Fusion,Energy made,a new energy to hand,once a fight,treasure 5032
+White fed,[T] White Slots,trigger,per white feed,treasure 5033
+Always on,[T] Upgrade Module,trigger,passive,treasure 5034
+Always on,[T] Star Coin Loan,trigger,passive,treasure 5035
+Always on,[T] Jetpack,trigger,passive,treasure 5036
+Always on,[T] Criminal Information,trigger,passive,treasure 5037
+Always on,[T] Backup Brush,trigger,passive,treasure 5038
+Energy fed (self),[T] Strengthened Eye,trigger,each feed,treasure 5039
+Energy fed (other part),[T] Strengthened Eye,trigger,each feed elsewhere,treasure 5039
+[T] Strengthened Eye,Energy fed (bonus),an energy fed without a hand card,each feed,treasure 5039
+[T] Strengthened Eye,Strength,strength this turn,each feed,treasure 5039
+[T] Strengthened Eye,Double Strength,x2 multiplier,each feed,treasure 5039
+Always on,[T] Speedrun Trophy,trigger,passive,treasure 5040
+Always on,[T] Compass,trigger,passive,treasure 5041
+Always on,[T] Magical Bag,trigger,passive,treasure 5042
+Always on,[T] Shopping Map,trigger,passive,treasure 5043
+Always on,[T] Disassembling Tools,trigger,passive,treasure 5044
+Always on,[T] Linkage,trigger,passive,treasure 5045
+Always on,[T] Pigment,trigger,passive,treasure 5046
+Always on,[T] A New Friend!,trigger,passive,treasure 5047
+Always on,[T] Unit of Shield,trigger,passive,treasure 5048
+Always on,[T] Shade's Box,trigger,passive,treasure 5049
+Always on,[T] Shade's Box,trigger,passive,treasure 5050
+Always on,[T] Shade's Box,trigger,passive,treasure 5051
+Always on,[T] Space-time Stabilizer,trigger,passive,treasure 5052
+Always on,[T] Customization Card,trigger,passive,treasure 5053
+Always on,[T] My Computer,trigger,passive,treasure 5054
+Energy fed (other part),[T] Perfectly Forged Ring,trigger,each feed elsewhere,treasure 5055
+[T] Perfectly Forged Ring,Strength,strength this turn,each feed elsewhere,treasure 5055
+Always on,[T] Extra Collection Box,trigger,passive,treasure 5056
+Always on,[T] Stainless Steel Basin,trigger,passive,treasure 5057
+Always on,[T] Recyclable Shell,trigger,passive,treasure 5058
+Swap,[T] Phoenix Emblem,trigger,per swap,treasure 5059
+[T] Phoenix Emblem,Shield change,a trigger,per swap,treasure 5059
+Energy fed (self),[T] LONESTAR Card Gun,trigger,each feed,treasure 5060
+Energy fed (other part),[T] LONESTAR Card Gun,trigger,each feed elsewhere,treasure 5060
+[T] LONESTAR Card Gun,Direct damage,damage,each feed,treasure 5060
+Always on,[T] Multi-Shot,trigger,passive,treasure 5061
+[T] Multi-Shot,Energy fed (bonus),an energy fed without a hand card,passive,treasure 5061
+Always on,[T] Lucky Clover,trigger,passive,treasure 5062
+Always on,[T] Arms Support,trigger,passive,treasure 5063
+Always on,[T] Energy Module,trigger,passive,treasure 5064
+[T] Energy Module,Energy made,a new energy to hand,passive,treasure 5064
+Always on,[T] Heartthrob Chest,trigger,passive,treasure 5065
+Always on,[T] Battle Notes,trigger,passive,treasure 5066
+[T] Battle Notes,Energy made,a new energy to hand,passive,treasure 5066
+Energy made,Energy fed (self),energy in hand is fed by the player,each feed,rule
+Energy fed (self),Strength,fed points become strength (attack parts),each feed,rule
+Energy fed (bonus),Strength,bonus feeds add points too,each feed,rule
+Energy fed (self),Tripower,counts toward every-3rd,each feed,rule
+Energy fed (bonus),Tripower,bonus feeds count,each feed,rule
+Energy fed (self),Charge,points add charge progress,each feed,rule
+Energy fed (bonus),Charge,bonus points add progress,each feed,rule
+Energy fed (self),Fully Loaded,fills a slot,each feed,rule
+Energy fed (bonus),Fully Loaded,fills a slot,each feed,rule
+High point fed,Overclock,single big feed,each feed,rule
+Energy fed (self),Power added,Power pays out on first feed,once a turn,rule
+Power added,Strength,Power pays out on first feed each turn,once a turn,rule
+Double Strength,Strength,x2,once a turn,rule
+Strength,Lane won,row strength beats foe row,per clash,rule
+Lane won,Enemy Durability,-1 per row won,per clash,rule
+Enemy Durability,Enemy paralysed,at 0 foe skips a turn,per paralysis,rule
+Point boost,High point fed,raises points to thresholds,per boost,rule
+Colour change,Energy fed (self),better colour fits more slots,per change,rule
+Slots,Fully Loaded,fewer/more slots change the fill count,per fight,rule

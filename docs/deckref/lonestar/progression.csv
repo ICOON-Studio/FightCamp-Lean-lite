@@ -1,0 +1,451 @@
+layer,item,what,numbers
+run,Career shape,"A run is three galaxies (1-, 2-, 3-star hunter). In each you hunt 4 wanted ships: 2 minions, an elite, then a boss. Beating the last boss = Legendary Hunter.",3 galaxies x 4 fights = 12 fights
+run,Reward: 普通1,Prize after this fight.,coins 3; pick-1-unit TRUE; treasure pick FALSE; weight +1 FALSE; fuel +1; full repair FALSE; legend FALSE
+run,Reward: 普通1,Prize after this fight.,coins 3; pick-1-unit TRUE; treasure pick FALSE; weight +1 FALSE; fuel +1; full repair FALSE; legend FALSE
+run,Reward: 精英1,Prize after this fight.,coins 3; pick-1-unit FALSE; treasure pick TRUE; weight +1 TRUE; fuel +1; full repair FALSE; legend FALSE
+run,Reward: boss1,Prize after this fight.,coins 5; pick-1-unit TRUE; treasure pick TRUE; weight +1 FALSE; fuel +0; full repair TRUE; legend FALSE
+run,Reward: 普通2,Prize after this fight.,coins 4; pick-1-unit TRUE; treasure pick FALSE; weight +1 FALSE; fuel +1; full repair FALSE; legend FALSE
+run,Reward: 普通2,Prize after this fight.,coins 4; pick-1-unit TRUE; treasure pick FALSE; weight +1 FALSE; fuel +1; full repair FALSE; legend FALSE
+run,Reward: 精英2,Prize after this fight.,coins 4; pick-1-unit FALSE; treasure pick TRUE; weight +1 TRUE; fuel +1; full repair FALSE; legend FALSE
+run,Reward: boss2,Prize after this fight.,coins 6; pick-1-unit TRUE; treasure pick TRUE; weight +1 FALSE; fuel +0; full repair TRUE; legend FALSE
+run,Reward: 普通3,Prize after this fight.,coins 5; pick-1-unit TRUE; treasure pick FALSE; weight +1 FALSE; fuel +1; full repair FALSE; legend FALSE
+run,Reward: 普通3,Prize after this fight.,coins 5; pick-1-unit TRUE; treasure pick FALSE; weight +1 FALSE; fuel +1; full repair FALSE; legend FALSE
+run,Reward: 精英3,Prize after this fight.,coins 5; pick-1-unit FALSE; treasure pick TRUE; weight +1 TRUE; fuel +1; full repair FALSE; legend FALSE
+run,Reward: boss3,Prize after this fight.,coins 0; pick-1-unit FALSE; treasure pick FALSE; weight +1 FALSE; fuel +0; full repair FALSE; legend TRUE
+run,Reward: boss3_难度额外,Prize after this fight.,coins 0; pick-1-unit FALSE; treasure pick FALSE; weight +1 FALSE; fuel +0; full repair FALSE; legend FALSE
+run,Reward: boss3_非正常顺序,Prize after this fight.,coins 7; pick-1-unit TRUE; treasure pick TRUE; weight +1 FALSE; fuel +0; full repair TRUE; legend FALSE
+map,Vacation before: 1阶段第1个小怪,Between fights you get vacation days and pick planets; each planet shows its event type and day cost.,days 2; planet day-cost sets 2/2/2 (w20)
+map,Vacation before: 1阶段第2个小怪,Between fights you get vacation days and pick planets; each planet shows its event type and day cost.,days 4; planet day-cost sets 2/2/2/2 (w20)
+map,Vacation before: 1阶段精英,Between fights you get vacation days and pick planets; each planet shows its event type and day cost.,days 5; planet day-cost sets 2/2/2/3/3 (w10) | 2/2/3/3/3 (w10)
+map,Vacation before: 1阶段首领,Between fights you get vacation days and pick planets; each planet shows its event type and day cost.,days 6; planet day-cost sets 2/2/3/3/4/4 (w20) | 2/3/3/3/4/4 (w5) | 2/2/3/3/3/4 (w5)
+map,Vacation before: 2阶段第1个小怪,Between fights you get vacation days and pick planets; each planet shows its event type and day cost.,days 2; planet day-cost sets 2/2/2 (w20)
+map,Vacation before: 2阶段第2个小怪,Between fights you get vacation days and pick planets; each planet shows its event type and day cost.,days 5; planet day-cost sets 2/2/3/3 (w20) | 2/2/2/3 (w5) | 2/3/3/3 (w5)
+map,Vacation before: 2阶段精英,Between fights you get vacation days and pick planets; each planet shows its event type and day cost.,days 6; planet day-cost sets 3/3/3/3/3/3 (w20) | 2/2/3/3/4/4 (w10) | 2/3/3/3/4/4 (w10) | 2/2/3/3/3/4 (w10)
+map,Vacation before: 2阶段首领,Between fights you get vacation days and pick planets; each planet shows its event type and day cost.,days 7; planet day-cost sets 2/2/3/3/4/4 (w10) | 3/3/3/4/4/4 (w10)
+map,Vacation before: 3阶段第1个小怪,Between fights you get vacation days and pick planets; each planet shows its event type and day cost.,days 3; planet day-cost sets 3/3/3 (w20)
+map,Vacation before: 3阶段第2个小怪,Between fights you get vacation days and pick planets; each planet shows its event type and day cost.,days 6; planet day-cost sets 3/3/3/3/3 (w10) | 2/2/3/3/3/4 (w10)
+map,Vacation before: 3阶段精英,Between fights you get vacation days and pick planets; each planet shows its event type and day cost.,days 7; planet day-cost sets 2/2/3/3/4/4 (w10) | 3/3/3/4/4/4 (w10)
+map,Vacation before: 3阶段首领非正常流程,Between fights you get vacation days and pick planets; each planet shows its event type and day cost.,days 7; planet day-cost sets 2/2/3/3/4/4 (w10) | 3/3/3/4/4/4 (w10)
+map,Encounter events,"Planet events with 1-3 choices each (shops, upgrades, trades, gambles, race-only options, unit and treasure offers).","155 events defined, 1302 option rows; day costs 0-4"
+map,Service: Shop Call,Call-for-Support / planet service.,
+map,Service: Upgrade Service,Call-for-Support / planet service.,
+map,Service: Repair Supply,Call-for-Support / planet service.,
+map,Service: Waste Conversion,Call-for-Support / planet service.,
+map,Service: Legendary Pick,Call-for-Support / planet service.,
+map,Service: Premium Shop,Call-for-Support / planet service.,
+shop,Shop,"Units, treasures and mods for Star Coins. Variants: Premium (rarer), HP shop (pay with hull), Free, Clearance, Slot-refit mods, Another-Dimension shop (other ships units), X shop (copies of your own).",prices are set in code (not in the tables); difficulty 4 raises them; talent Floating Price 25-150 percent
+deck,Weight limit,Your deck size: equipped parts must fit the ship weight limit; extra parts wait in the backpack.,"most parts weigh 1; some 0, 2, 3, 4; +1 after elites; mods +/-1"
+deck,Removal,"Unequip freely between fights (backpack). True removal: Waste Conversion (remove 1, then choose 1 of 2 of the same rarity), Destruction-type parts only inside a fight.",
+deck,Upgrade,"Upgrade Service event, Upgrade talent (all parts start upgraded), Upgrade Device (upgrades neighbours for the fight).",378 of 472 parts have a + row; Bronze->Diamond Core 5 tiers
+deck,Energy pool growth,Rewards and events add point tiles and colour tiles to the bags; enemies can add bad tiles (1-point / White).,start colours 3W/2B/1O
+content,Parts: Shielder / Common,Count of parts in this pool.,36
+content,Parts: Shielder / Legendary,Count of parts in this pool.,20
+content,Parts: Shielder / Rare,Count of parts in this pool.,32
+content,Parts: Shielder/Spacewalker/Spectra / Legendary,Count of parts in this pool.,1
+content,Parts: Spacewalker / Common,Count of parts in this pool.,39
+content,Parts: Spacewalker / Legendary,Count of parts in this pool.,20
+content,Parts: Spacewalker / Rare,Count of parts in this pool.,38
+content,Parts: Spectra / Common,Count of parts in this pool.,34
+content,Parts: Spectra / Legendary,Count of parts in this pool.,18
+content,Parts: Spectra / Rare,Count of parts in this pool.,35
+content,Parts: special (any ship) / Common,Count of parts in this pool.,5
+content,Parts: special (any ship) / Legendary,Count of parts in this pool.,27
+content,Parts: special (any ship) / Rare,Count of parts in this pool.,11
+ship,Shielder,Feature: Starts with 4 Shield that can absorb dmg during battles,HP 26; skill SH_Shield 4; fuel 3; unlock level 0; colour weights W/B/O 3/2/1
+ship,Spacewalker,"Feature: Starts with 3 Swap, allowing you to swap part positions during battles",HP 28; skill SH_Exchange 3; fuel 3; unlock level 5; colour weights W/B/O 3/2/1
+ship,Spectra,"Feature: Starts with 1 O, B, and W Paint each, allowing you to mix additional colors into en during battles",HP 28; skill SH_Paint 1/1/1; fuel 3; unlock level 10; colour weights W/B/O 3/2/1
+pilot,Instructor Zero,inherent talent Tenacity: Add 10 Max HP and 1 Max Fuel,unlock level 0; random talent slots 0; ships Shielder/Spacewalker/Spectra; in pool no
+pilot,Repair Master Dongdong,"inherent talent Repair Expert: If restoring HP, gain same amount Star Coins",unlock level 1; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Meditator Grey,inherent talent Center-focused: Fight start: +3 PWR to centre gun,unlock level 1; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Traveler Talira,inherent talent Traveler: Each vacation has 1 more day. Unspent days may be carried over to next vacation,unlock level 22; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Seasoned Thief Wolfie,"inherent talent Seasoned Thief: You may steal item in shop, but you cannot purchase any items",unlock level 1; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Illusionist Kena,inherent talent Disguise Mask: Gain exclusive part: <UNIT>80803|1</UNIT>,unlock level 38; random talent slots 2; ships Shielder; in pool yes
+pilot,Space Racer Mochi,inherent talent Helmsman: Add 6 Max Fuel. You may move twice per turn,unlock level 36; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Shield Modifier S808,"inherent talent Shield Modification: If losing Max HP, add Max Shield. Lose 8 Max HP",unlock level 4; random talent slots 2; ships Shielder; in pool yes
+pilot,Cloner Sisika,"inherent talent Legendary Clone: If you gain Legendary part, gain copy",unlock level 12; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Treasure Hunter Coffee,"inherent talent Legendary Pick: If owning ≥ 50 Star Coins for first time, gain Legendary Pick: Pick 1 out 3 Legendary Treasure-part combinations",unlock level 8; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Fanatic Jed,"inherent talent Rage: At start first turn, double PWR every gun",unlock level 32; random talent slots 2; ships Shielder/Spacewalker; in pool yes
+pilot,Build Master Alice,"inherent talent Build Scholar: For every 25 Star Coins gained, gain Build Scholar: Pick either Overclock or Tripower part",unlock level 2; random talent slots 2; ships Shielder; in pool yes
+pilot,Social Butterfly Chloe,inherent talent Two Friends: Your Random Talents are replaced by Inherent Talents other pilots,unlock level 40; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Uncle Faction Vito,inherent talent Helpful Advice: Gain 2 matching parts,unlock level 6; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Master Collector Dango,"inherent talent Master Collector: Fight start: for every 4 Treasures you own, make en",unlock level 1; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Ascetic X602,"inherent talent Alms Beggar: parts in shop are free. If you enter shop, remove all unequipped parts",unlock level 14; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Master of Disguise Von,inherent talent Master of Disguise: You are regarded as all races and can detect events with race-exclusive options,unlock level 30; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Dismantler Dumbby,inherent talent Dismantler: Turn start: reduce foe's DUR by 1 pt,unlock level 18; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Lone Justice S70NE,"inherent talent Heart of Stone: During clash, nullify first dmg taken from middle lane",unlock level 46; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Space Doctor Dr. 0rz,"inherent talent Swap Energy: If swapping, feed B1pt en into swapped parts",unlock level 34; random talent slots 2; ships Spacewalker; in pool yes
+pilot,Noise 128dB,"inherent talent Stacked Speakers: Fight start: for every 2 same parts equipped, +1 PWR to all guns",unlock level 26; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Gold Painting G01D,inherent talent Golden Dye: All en make by parts will be changed to O,unlock level 24; random talent slots 2; ships Shielder/Spacewalker; in pool yes
+pilot,Gobbler Gingin,inherent talent Pocket Watch: Gain exclusive part: <UNIT>80804|2</UNIT>,unlock level 48; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Mad Musician Crimson,"inherent talent Rogue Ballade: Each battle, draw 3 pt from pool tile. If you feed en from hand in that order, +2 STR to all guns",unlock level 54; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,The Eternal Ethan,inherent talent Eternal Wisdom: The first fed en from hand will not be removed after clash,unlock level 60; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Shopaholic EZP00R,inherent talent SVIP Card: Gain 4 shop-related Treasures,unlock level 28; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Replicant X,"inherent talent Replicant: After each first 2 boss battles, select 1 part to copy",unlock level 44; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,The Greedy Leopard,"inherent talent I Want Them All: If choosing part rewards, you may gain any number them",unlock level 10; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Dice Kid R011,"inherent talent /roll 50: After battle, set your total Star Coins to random number from 1 to 50",unlock level 52; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,The Corrupted Morgan,inherent talent Source of Corruption: Gain exclusive part: <UNIT>80809|1</UNIT>,unlock level 58; random talent slots 2; ships Shielder; in pool yes
+pilot,Blind Watcher Nian,inherent talent Eye of the Observer: Gain exclusive part: <UNIT>80010|1</UNIT>,unlock level 56; random talent slots 2; ships Spacewalker; in pool yes
+pilot,Time Manager Dom,"inherent talent Bronze Hourglass: Generate 1 additional en per turn, but your turns are only 15 seconds each",unlock level 62; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Travelling Companion Dumpling,inherent talent Vacation In A Circle: Visiting Vacation Event will reduce days other Vacation Events in circular area by 1,unlock level 50; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,DJ HER7Z,"inherent talent Resonance: If feeding en held with same pt and color consecutively, +3 STR to centre gun",unlock level 20; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Megaptain Kunga,"inherent talent Megaptain: Replace your ship with Megaship, which has more space",unlock level 16; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Deceiver Nami,"inherent talent Hello there!: After elite battles, you can scam criminals by contacting them",unlock level 41; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Magician Daniel,inherent talent Transformation Magic: After fight: transform unequipped parts into new ones (with Type/Rarity/Level unchanged),unlock level 66; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Painter PS003,"inherent talent Color Mask: Once per turn, you can feed en from hand into any colored slot",unlock level 68; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Surveyor Buddy,inherent talent Offset Goggles: All directional effects are extended by 1 more position,unlock level 42; random talent slots 2; ships Shielder/Spacewalker; in pool yes
+pilot,ESTP Windrider,"inherent talent Make Friends: After each first two elite battles, choose 1 out 2 Inherent Talents",unlock level 64; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Hacker Shade,"inherent talent Disrupted Rules: In 1st/2nd/3rd galaxy, all randomly dropped parts and Treasures will be Common/Rare/Legendary, respectively, with no limit on q",unlock level 70; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Unexpected Production Cole,inherent talent Overlapping Time: Gain exclusive part: <UNIT>80821|2</UNIT>,unlock level 51; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,OCD GR1D,inherent talent OCD: Generate 2 additional en per turn. en held can only be fed into slots corresponding color,unlock level 61; random talent slots 2; ships Spacewalker; in pool yes
+pilot,The Hermit Suzaku,"inherent talent Colorful Prism: After elite battles, gain Shop from Another Dimension: Items from other spaceships on sale",unlock level 55; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Reincarnation JC47,"inherent talent Time Rollback: You may revisit vacation events at cost days (Increasing from 1), but you cannot choose previously selected options",unlock level 35; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Perfectionism Perfax,"inherent talent Grand Finale: If last en from hand is fed, while all part slots are fed, +2 PWR to all guns",unlock level 47; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,The Chosen Dog Yongtong,inherent talent Accident Maker: Choose from 2 emergency events in Wanted Panel before each battle,unlock level 31; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Structure Master Nexus,inherent talent Cross Structure: Gain exclusive part: <UNIT>80825|2</UNIT>,unlock level 21; random talent slots 2; ships Spectra; in pool yes
+pilot,Colorist Silly,"inherent talent Colorist: Remove all B and O pool tile. After clash: add O, B and W Paint",unlock level 29; random talent slots 2; ships Spectra; in pool yes
+pilot,Treasure Appraiser Qingshui,"inherent talent Discerning Eyes: After fight: gain reward to pick 1 out 3 treasures. If you have more than 7 treasures, you lose leftmost treasure. You can reor",unlock level 25; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Replicant Variant Y,"inherent talent Double or Nothing: Choose from 2 effects on gaining part or Treasure: Gain double, -3 Max HP. Or: Gain nothing, +1 Max HP",unlock level 69; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Apostle Grace,inherent talent Rebirth: Lose 20 Max HP. Revive with full health one additional time per battle,unlock level 37; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Professional Player Mearl,"inherent talent Meticulous Calculation: If feeding 4th leftmost en from hand, add 2 pt",unlock level 65; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Magicraft Hero,"inherent talent Chain of Lightning: If feeding en from hand, feed W1pt en to EXACT middle part between current and previous units fed with en from hand",unlock level 10; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Backpack Battles Ranger,"inherent talent Lucky Strike: If feeding en from hand, 5% chance to make en copy. (+5% chance on failure, resets on success.)",unlock level 10; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Into the Breach Abe,"inherent talent Mech Weapons: After elite battles, choose 1 out 2 Special parts",unlock level 20; random talent slots 2; ships Shielder/Spectra; in pool yes
+pilot,Restorer R3SET,"inherent talent Restructure: 2 times per battle. Remove all en held, make same amount. (Triggered by bottom-right ship icon.)",unlock level 15; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Hopeless Romantic Pudding,"inherent talent True Love: At start, gain Only You: All Treasures gained afterward become copies last Treasure gained",unlock level 43; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+pilot,Old Hand Marlow,"inherent talent Sneak Attack: After part feeds en, if all slots in its lane are full, that lane alone immediately performs 1 clash. At start, lose 2 Max Shield/",unlock level 57; random talent slots 2; ships Shielder/Spacewalker/Spectra; in pool yes
+talent,Extra Star Coins,Gain 15 extra Star Coins,type 1; unlock level 5; in pool yes
+talent,Extra Armor,Add 6 Max HP,type 1; unlock level 5; in pool yes
+talent,Association Supply,Gain another Repair Supply,type 1; unlock level 5; in pool yes
+talent,Extra Shop,Gain another Shop Call,type 1; unlock level 5; in pool yes
+talent,Intimidation,The first henchman in each galaxy will surrender immediately,type 1; unlock level 58; in pool yes
+talent,Floating Price,The prices items in shop will fluctuate between 25% and 150%,type 1; unlock level 27; in pool yes
+talent,Initial Upgrade,"At start run, upgrade all parts you own",type 1; unlock level 6; in pool yes
+talent,Initial Units,Gain 1 random Rare part,type 1; unlock level 15; in pool yes
+talent,Waste Conversion,"Gain Waste Conversion: Lose selected part, pick 1 out 2 parts same rarity",type 1; unlock level 11; in pool yes
+talent,Company Welfare,"After Vacation Events, 15% chance to restore consumed days",type 1; unlock level 21; in pool yes
+talent,Enhanced Fuel,Add 1 Max Fuel,type 1; unlock level 13; in pool yes
+talent,Enhanced Shield,Add 2 Max Shield,type 1; unlock level 5; in pool yes
+talent,Auto Repair,Restore 3 HP after battle,type 1; unlock level 17; in pool yes
+talent,Swap Chance,Add 2 Max Swap,type 1; unlock level 34; in pool yes
+talent,Premium Shop,Gain Premium Shop: A shop selling only limited number legendary items,type 1; unlock level 14; in pool yes
+talent,Upgrade Service,Gain Upgrade Service: Upgrade 1 part,type 1; unlock level 38; in pool yes
+talent,Legacies,Gain 1 random Rare Treasure,type 1; unlock level 20; in pool yes
+talent,Orange Energy Resource,Gain O pool tile,type 1; unlock level 40; in pool yes
+talent,6-point Energy Resource,Gain 6pt pool tile,type 1; unlock level 24; in pool yes
+talent,Compound Interest,After fight: gain 10% Star Coins as interest. (Rounded up),type 1; unlock level 39; in pool yes
+talent,Treasure Compensation,"If no items are purchased in shop, you can pick 1 out 3 Treasures",type 1; unlock level 7; in pool yes
+talent,Radar Detector,"During vacations, all event types are revealed",type 1; unlock level 18; in pool no
+talent,Multiple Support,"After entering last galaxy, all Call for Supports are reset",type 1; unlock level 8; in pool yes
+talent,Detector,parts and Treasures choices have one more option,type 1; unlock level 10; in pool yes
+talent,Rocket Launcher,"Fight start: for each unequipped part, deal 1 dmg to foe",type 1; unlock level 60; in pool no
+talent,Tracking Skills,Revealed Treasure/part Vacation Events take 1 less day,type 1; unlock level 22; in pool yes
+talent,Vacation Recharge,"If vacation days run short, you can pay 5 Star Coins for each extended day",type 1; unlock level 52; in pool yes
+talent,Double Treasures,Gain 2 random Common Treasures,type 1; unlock level 9; in pool yes
+talent,Legend Hunter,"Whenever you gain Legendary Treasure or part, gain 5 Star Coins",type 1; unlock level 12; in pool yes
+talent,Light Gear,Gain 1 random part 0 weight,type 1; unlock level 16; in pool yes
+talent,Repair Tape,Restore 4 HP if losing Star Coins,type 1; unlock level 19; in pool yes
+talent,Spaceship Insurance,Gain 4 Star Coins if taking dmg outside battle,type 1; unlock level 8; in pool no
+talent,Return Marker,You can revisit Vacation Events 1 extra time,type 1; unlock level 30; in pool yes
+talent,Star Coin Pouch,"If you gain Star Coins, double them, but you can only hold 50 them",type 1; unlock level 32; in pool yes
+talent,Shifting Block,Copies ability other Random Talent,type 1; unlock level 60; in pool yes
+talent,Vacation Refresh,You can refresh Vacation Events once,type 1; unlock level 50; in pool yes
+talent,Trajectory Reset,"Outside battle, you can pay 1 Star Coins to reassign pt pool tile",type 1; unlock level 54; in pool yes
+talent,Trinity,"For every 3rd Common part gained, gain Common Treasure",type 1; unlock level 42; in pool yes
+talent,Have I Bought It?,You can purchase Treasures in shop one more time,type 1; unlock level 28; in pool yes
+talent,Ever-changing Badge,Change other Random talent into your Inherent Talent,type 1; unlock level 62; in pool yes
+talent,One More Please,Gain One More Please: Copy last gained Common Treasure,type 1; unlock level 23; in pool yes
+talent,Control Chip,You can move foe once at no cost on 1st turn,type 1; unlock level 56; in pool yes
+talent,Dreamy Start,Gain pilot's exclusive Treasure and lose 0/3/6 Max HP respective to its rarity,type 1; unlock level 46; in pool yes
+talent,Memories of the Past,Gain Recall Past: Re-experience last Vacation Event,type 1; unlock level 48; in pool yes
+talent,Middle Lane Upgrade,Fight start: upgrade all devices in middle lane,type 1; unlock level 36; in pool yes
+talent,Can I Borrow It?,Gain Initial parts other ships,type 1; unlock level 51; in pool no
+talent,Stamp Album,"If number parts owned reaches multiple 10, gain 15 Star Coins",type 1; unlock level 25; in pool yes
+talent,Can't Have It All,"After defeating henchman, replace part reward with choice rare Treasures",type 1; unlock level 51; in pool yes
+talent,Attuned,"If gun feeds en, while there is equipped copy fed part, +2 STR",type 1; unlock level 44; in pool yes
+talent,Mirror of Duplication,Duplicate every 4th part gained,type 1; unlock level 26; in pool yes
+talent,Silver Medal,"Apply ""Modification: Weight -1"" to 2nd gained part",type 1; unlock level 70; in pool no
+talent,Double Surprise,The first treasure you gain will be copied,type 1; unlock level 18; in pool yes
+talent,Weakness Break,"If foe's DUR is 0, dmg taken during clash is increased by 100%",type 1; unlock level 29; in pool yes
+treasure,Energy Droplet,"If Charge is triggered, make B2pt en",Legendary; ships Spacewalker; unlock level 0
+treasure,Ball Lightning,Fight start: all Charge parts progress half their Charging threshold,Rare; ships Spacewalker; unlock level 0
+treasure,Energy Transfer Connector,"If Charge triggers, any excess pt will continue on to progress Charge",Rare; ships Spacewalker; unlock level 0
+treasure,Echo Antenna,"Each battle, 1st Fully Loaded effect will trigger extra time",Rare; ships Spacewalker; unlock level 0
+treasure,Glass Bead,"Fight start: for each equipped Fully Loaded part, make W1pt en",Rare; ships Spacewalker; unlock level 0
+treasure,Sound Wave Collector,"If Fully Loaded is triggered 2 times, make en",Legendary; ships Spacewalker; unlock level 0
+treasure,Nanochip,Turn start: make W1pt en,Legendary; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Backup Energy,Fight start: make 1 en,Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Splinter Cell,"Each battle, if feeding 1st en from hand, make copy",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Counter,"For every 25 en make, make O9pt en",Legendary; ships Shielder/Spacewalker/Spectra; unlock level 1
+treasure,Overclocked Fan,"If feeding 9pt en into gun, make 1pt en same color",Legendary; ships Shielder/Spectra; unlock level 1
+treasure,Prism,T3 start: make O3pt en,Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Triangle Clock,"Every 3 turns, make en",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Counterfeit Coin,"For every 15 en fed, make O1pt en",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Bullseye,T1 start: feed W6pt en into centre part,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Pure White Star,"After clash: while all fed en in guns are W, make en",Common; ships Shielder; unlock level 1
+treasure,Odd-even Quadrants,Generate 2 more en on odd-numbered turns and 2 fewer en on even-numbered turns,Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Shattered Gem,"If part is scrapped in battle, make en",Rare; ships Spacewalker; unlock level 0
+treasure,Transiting Particles,"If making W en, add 1 pt",Legendary; ships Shielder/Spectra; unlock level 0
+treasure,Solar Panel,Turn start: add 1 pt to all O en held,Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Gun Salute,T1 start: add 1 pt to all en held,Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Mystery Code,Turn start: add 1 pt to leftmost en held,Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,4x4 Rubik's Cube,"After clash: while you have ≥ 4 en held, add 1 pt to all en held",Common; ships Shielder/Spacewalker/Spectra; unlock level 1
+treasure,Radiating Particles,After clash: upgrade en with highest pt held to O en,Rare; ships Shielder/Spacewalker; unlock level 0
+treasure,Unknown Powder,"If making 1pt en, upgrade it to O en",Common; ships Shielder/Spacewalker; unlock level 0
+treasure,Half-time Champagne,T2 start: add 2 pt to all en held,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Spray Gun,Turn start: upgrade random Color pool tile,Rare; ships Shielder/Spacewalker; unlock level 1
+treasure,Stable Framework,"Fight start: for each 10 Star Coins you have, add 1 Max Shield",Common; ships Shielder; unlock level 1
+treasure,Emergency Generator,"If Shield reaches 0, make en",Common; ships Shielder; unlock level 0
+treasure,L1 Shield,Add 2 Max Shield,Common; ships Shielder; unlock level 0
+treasure,L2 Shield,Add 3 Max Shield,Rare; ships Shielder; unlock level 0
+treasure,Emergency Drone,Turn start: add 1 Shield,Rare; ships Shielder; unlock level 0
+treasure,Whistling Arrow,guns +2 STR if 1pt en is fed,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Ignition Coil,T1 start: +2 STR to all guns,Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Photovoltaic Module,T4 start: +4 STR to all guns,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Empty Magazine,"While guns are not fed, they have 2 STR",Common; ships Shielder/Spacewalker/Spectra; unlock level 1
+treasure,Reflective Barrier,"Turn start: if any lane failed in clash last turn, +3 STR to all guns in that lane",Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Electronic Puzzle,"For every 4 en fed in single turn, +1 STR to all guns",Legendary; ships Shielder/Spacewalker/Spectra; unlock level 2
+treasure,Emergency Light,"Turn start: if your HP ≤ 10, +2 STR to all guns",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Mini Lighthouse,"Turn start: if gun is next to empty position, +2 STR",Rare; ships Spacewalker; unlock level 0
+treasure,Perfect Ring,"If all parts' slots are fed, +2 STR to all guns",Rare; ships Shielder/Spacewalker; unlock level 0
+treasure,Placeholder Gas,guns have 1 STR for each empty slot,Common; ships Shielder/Spacewalker/Spectra; unlock level 1
+treasure,Explosive Gas,"If gun still has empty slots after feeding, +2 STR",Legendary; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Three-section Staff,"Turn start: if there are 3 guns in own row, +2 STR to them",Rare; ships Spacewalker/Spectra; unlock level 5
+treasure,Embers,"If gun feeds last en from hand, +5 STR",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Automatic Module,"If you feed ≤ 3 en from hand within turn, +2 STR to all guns at start next turn",Rare; ships Spacewalker; unlock level 1
+treasure,Nuclear Fuel,T3 start: apply x2 STR to centre gun,Rare; ships Shielder/Spacewalker/Spectra; unlock level 1
+treasure,Onboard Audio System (Subwoofer),Fight start: +1 PWR to all guns,Legendary; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Onboard Audio System (Top),Fight start: +1 PWR to all guns in top lane,Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Onboard Audio System (Middle),Fight start: +1 PWR to all guns in middle lane,Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Onboard Audio System (Bottom),Fight start: +1 PWR to all guns in bottom lane,Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Detonating Primer,"If gun is fed with 9pt en, +1 PWR",Rare; ships Shielder/Spectra; unlock level 1
+treasure,Bottle Opener,"The 1st time gun adds PWR, add 1 more PWR",Rare; ships Shielder/Spacewalker/Spectra; unlock level 1
+treasure,Smart Assistant,The PWR guns takes effect without feeding en,Rare; ships Shielder/Spacewalker/Spectra; unlock level 1
+treasure,Electric Guitar,"If foe's DUR reaches 0, +1 PWR to all guns",Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Evil Projection,"If gun adds PWR, +STR = added PWR",Rare; ships Shielder/Spacewalker/Spectra; unlock level 1
+treasure,Soundwave,T3 start: +4 temp PWR to all guns,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Luminescent Stone,Fight start: guns with most slots +1 PWR,Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Power Shopping Card,"If gaining guns in shop, apply ""Modification: 2 PWR""",Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Power Modulator,"If picked up, apply ""Modification: 1 PWR"" to all guns you currently own",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Vanguard Medal,"During battle, 1st gun that feeds en from hand adds 2 PWR",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Void Forcefield,Fight start: add PWR equal to unused Weight to all guns,Rare; ships Spacewalker/Spectra; unlock level 0
+treasure,Negative Ion,Negative PWR no longer reduces STR guns,Common; ships Spectra; unlock level 0
+treasure,Preload Code,Fight start: trigger all Activate effects,Rare; ships Shielder; unlock level 1
+treasure,Cheat Button,"If part's Activate is triggered, +1 STR to all next to guns",Common; ships Shielder; unlock level 2
+treasure,Tilted Scale,A draw in clash will reduce foe's DUR,Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Weakness Analysis Glasses,Fight start: reduce foe's DUR by 1 pt,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Melting Ice Block,"If foe's DUR reaches 0, make en",Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Rock Record,"After clash: if you've reduced foe's DUR by 3 or more this turn, make en",Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Armor-Piercing Missile,"If all 3 lanes claimed victory in clash, reduce foe's DUR by 1 pt",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Piercing Spear,"If foe's DUR reaches 0, deal 10 dmg to them",Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Refracting Laser,"For each your lanes that miss in clash, reduce foe's DUR by 1 pt",Common; ships Shielder/Spacewalker/Spectra; unlock level 1
+treasure,Counter Triple Shots,"After clash: if none your lanes claimed victory in clash, reduce foe's DUR by 3 pt",Rare; ships Shielder/Spacewalker/Spectra; unlock level 1
+treasure,Balancing Apparatus,Drawn clash: +1 PWR to all guns in own row,Common; ships Spectra; unlock level 1
+treasure,Mechanical Valve,Fight start: all Overclock part's thresholds are reduced by 1,Rare; ships Shielder; unlock level 1
+treasure,Satellite,"If Overclock is triggered, +1 STR to all guns",Legendary; ships Shielder; unlock level 1
+treasure,Expansion Card,Fight start: add Orange slot to part with highest Overclock threshold,Rare; ships Shielder; unlock level 1
+treasure,Pendulum,Fight start: add 1 Tripower progress to all Tripower parts,Rare; ships Shielder; unlock level 1
+treasure,Shining Iron Piece,"Whenever Tripower is triggered, restore 2 Shield",Rare; ships Shielder; unlock level 1
+treasure,Starting Pistol,T3 start: add 3 Tripower progress to all Tripower parts,Legendary; ships Shielder; unlock level 1
+treasure,Refueling Gun,T2 start: add Fuel,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Clustering Smog,"If Fuel reaches 0 in battle, make O9pt en",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Dancing Movement,"After movement, +2 STR to all guns",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Skateboard,After fight: add Fuel if Fuel is 0,Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Battle Plan,"After movement, make W1pt en",Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Deep Note,"If you don't move during turn, +1 STR to all guns at start next turn",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Overture,"After 1st movement each battle, +1 PWR to all guns",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Auxiliary Fuel Tank,Add 1 Max Fuel,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Lightweight Feather,Fight start: add White slot to all parts with 0 Weight,Rare; ships Spacewalker/Spectra; unlock level 0 ; not in pool
+treasure,Emergency Passage,"If Fuel reaches 0, Swap can be used to move",Rare; ships Spacewalker; unlock level 0
+treasure,Swapping Energy,Fight start: make O en thats pt equals Max Swap,Rare; ships Spacewalker; unlock level 0
+treasure,Spurs,"After movement, add Swap",Common; ships Spacewalker; unlock level 0
+treasure,Swapping Module,Add 2 Max Swap,Rare; ships Spacewalker; unlock level 0
+treasure,Metal Coating,"While lane would take ≤ 5 dmg during clash, that lane instead takes 1 dmg",Legendary; ships Shielder/Spacewalker/Spectra; unlock level 3
+treasure,Emergency Energy,"If taking dmg for first time each battle, make en",Common; ships Spacewalker/Spectra; unlock level 0
+treasure,Escape Ladder,Fight start: degrade colors all devices slots,Legendary; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Backup Engine,All effects triggered at start battle will be triggered another time,Legendary; ships Shielder/Spacewalker/Spectra; unlock level 1
+treasure,Small Missile,Turn start: deal 2 dmg to foe,Common; ships Shielder/Spacewalker/Spectra; unlock level 5
+treasure,Machine Gun,"If feeding O en, deal 2 dmg to foe",Legendary; ships Shielder/Spacewalker/Spectra; unlock level 3
+treasure,Boomerang,"If lane misses during clash, STR that lane will be carried over to next turn",Rare; ships Shielder/Spacewalker/Spectra; unlock level 1
+treasure,Crossbow,Turn end: deal 1 dmg to foe for each en held,Rare; ships Shielder/Spacewalker/Spectra; unlock level 3
+treasure,Acceleration Watch,Effects that trigger at start Xth turn for parts and Treasures will now trigger at start 1st turn,Common; ships Shielder/Spacewalker/Spectra; unlock level 3
+treasure,Flamable Bullet,Increase all dmg dealt to foe by 2,Rare; ships Shielder/Spacewalker/Spectra; unlock level 3
+treasure,Palette,"After feeding slot, degrade its color",Legendary; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Matrix,The ahead position centre position is also considered as centre position,Legendary; ships Spacewalker; unlock level 0
+treasure,Magnifying Glass,"If centre gun feeds en, +2 STR",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Focused Laser,Fight start: all slots centre part become W,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Snowflake,T2 start: mix W color to all en held,Common; ships Spectra; unlock level 0
+treasure,Shared Pool,Paint shares usage pt during battles,Legendary; ships Spectra; unlock level 0
+treasure,Bubbles,"At end turn, deal 1 dmg to foe for each empty slot",Rare; ships Shielder/Spacewalker/Spectra; unlock level 1
+treasure,Gel,You may press paint button during battle to make 1pt energy corresponding color,Rare; ships Spectra; unlock level 0
+treasure,Lightsaber,"If en held changes its color, add 1 pt",Common; ships Spectra; unlock level 0
+treasure,Tricolor Flag,"If feeding Orange-Blue-White en into gun, make B1pt en",Legendary; ships Spectra; unlock level 0 ; not in pool
+treasure,Rainbow,T3 start: make 3 OBW-3pt en,Legendary; ships Spectra; unlock level 0
+treasure,Paint Reserve,"T3 start: add O, B, and W Paint",Rare; ships Spectra; unlock level 0
+treasure,Combo Module,Use units can Use 1 more time each turn,Rare; ships Spectra; unlock level 0
+treasure,Shockwave,"If Use is triggered and remaining Usage times is 0, +2 STR to all guns",Rare; ships Spectra; unlock level 0
+treasure,Reboot Button,"After clash: if Use part didn't trigger its Use effect this turn, add Usage time",Rare; ships Spectra; unlock level 0
+treasure,Spray Can,Fight start: Tricolor parts gain O progress,Rare; ships Spectra; unlock level 0
+treasure,Mid Lane Cannon,"If Tricolor is triggered, +2 STR to all guns in middle lane",Legendary; ships Spectra; unlock level 0
+treasure,Clover,"After clash: while any Tricolor effect triggered this turn, make B1pt en",Rare; ships Spectra; unlock level 0
+treasure,Calculator,"If Sum is triggered, +1 STR to all guns",Legendary; ships Spectra; unlock level 0
+treasure,Function,Fight start: add O slot to all Sum parts,Rare; ships Spectra; unlock level 0
+treasure,Error:1,Sum can trigger with error +/- 1 pt Sum threshold,Legendary; ships Spectra; unlock level 0
+treasure,Magnet,"If guns are Jammed, +3 STR",Rare; ships Spectra; unlock level 0
+treasure,Electromagnetic Impedance,"At end 1st turn, reset all Jammed slots",Rare; ships Spectra; unlock level 0
+treasure,Piggy Bank,"If gaining Star Coins, gain 4 more. Disabled after losing Star Coins",Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Supporting Energy,"After using Call for Support, make 2 en at start next battle",Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Invincible Barrier,You won't lose HP outside battles,Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Poker: Seven,Gain 7pt pool tile,Legendary; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Flawless Medal,"After battle, if your Shield is more than 0, gain 4 Star Coins reward",Common; ships Shielder; unlock level 0
+treasure,L1 Shell,Add 4 Max HP,Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,L2 Shell,Add 6 Max HP,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Orange Star,Add O pool tile and lose W pool tile,Legendary; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Portable Shop,Gain Shop Call,Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Upgrade Toolkit,"If picked up, upgrade part",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Pre-battle Repair Kit,Fight start: restore 2 HP,Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Building Blocks,"For every new part gained after gaining this Treasure, add 1 max HP",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Coupons,All items in shop have their prices reduced by 25%,Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Star Coin Supply Pack,Gain 15 Star Coins,Common; ships Shielder/Spacewalker/Spectra; unlock level 1
+treasure,Shopping Voucher,"If you enter Shop, gain 7 Star Coins",Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Promotional Gift Pack,"If picked up, gain all parts in shop",Legendary; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Talent Treasure Map,"If picked up, choose 1 out 3 random Talents",Legendary; ships Shielder/Spacewalker/Spectra; unlock level 10
+treasure,Vacation Handbook,All Vacation Events take 1 less day,Legendary; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Experienced Employee Benefits,Each vacation has 1 more day,Common; ships Shielder/Spacewalker/Spectra; unlock level 1
+treasure,Planning Document,"After experiencing Vacation Event or completing Call for Support, gain 3 Star Coins",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Overtime Pay,"At end vacation, if there are unspent days, gain 6 Star Coins",Common; ships Shielder/Spacewalker/Spectra; unlock level 1
+treasure,Suggestion Box,"In shop, you can refresh all items once",Common; ships Shielder/Spacewalker/Spectra; unlock level 1
+treasure,Another Bounty Contract,You can refresh Bounty 3 times,Common; ships Shielder/Spacewalker/Spectra; unlock level 1
+treasure,Old Notes,Gain 1 clue,Common; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Interstellar Venture Capital Book,"After investing in parts, gain return on your investment after 2 battles",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Interstellar Venture Capital Book,"After investing in parts, gain return on your investment after 2 battles",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Interstellar Venture Capital Book,"After investing in parts, gain return on your investment after 2 battles",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Interstellar Venture Capital Book,"After investing in parts, gain return on your investment after 2 battles",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Interstellar Venture Capital Book,"After investing in parts, gain return on your investment after 2 battles",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Trial Certificate,A trial certificate for parts gained from legendary salesperson. The trial will end after 2 battles,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Circular Chip,Copy next part you gain,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Triangular Chip,Add Orange slot to next part-with-slots you gain,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Communication Merchant,"After each elite battle, you can enter Shop",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Communication Artisan,"After each elite battle, you can upgrade part",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Credit Card,"Your Star Coin can go negative. At start boss battle, you'll take dmg equal to half amount debt, then your Star Coins will be reset to 0",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Calling Card,"At start boss battle, deal dmg equal to half your Star Coins to foe",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Unit Receipt,Upgrade next unupgraded part you gain,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Star Coin Receipt,Triple next amount Star Coins you gain,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Vampire Mask,After fight: restore all HP,Legendary; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Communication Resource,"After each elite battle, you can remove pool tile",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Replacement in Vacancy,Gain random Legendary Treasure,Legendary; ships Shielder/Spacewalker/Spectra; unlock level 0
+treasure,Energy Source Boost,"Swap en talent changes to: On Swap, feed 1 O1pt en",Rare; ships Spacewalker; unlock level 0 ; pilot-only
+treasure,The Art of Thievery,Seasoned Thief talent allows you to steal 1 extra item,Legendary; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Spotlight,Fight start: +2 PWR to centre gun,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Upgraded Mechanical Arm,"If you gain Legendary part, upgrade it",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Uncle's Advice Letter,Gain 3rd matching part,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Collection Cabinet,Gain 5 useless Treasures,Common; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Cosmic Laws,en Points are limited from minimum 1pt to maximum 9pt,Common; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Logic 101,The spaceship that loses all HP will not win,Common; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Control Lever,Keep balance your spaceship during clash,Common; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Data Recorder,Data for each pilot will be recorded,Common; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Program Settings,The result clash is calculated from bottom to top,Common; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Affinity Mask,Detected Vacation Events with race-exclusive options take 1 less day,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Steel Heart,"During clash, nullify second dmg taken from middle lane",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Duet,Rogue Ballade talent will draw 2 pt from pool tile instead,Legendary; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Repair Module,After fight: restore 4 HP,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Give It to Me,"If choosing Treasure rewards, you may gain any number them",Legendary; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Disguise Dummy,"After 1st Activation Disguise Mask each turn, reduce its cooldown by 1 turn",Rare; ships Shielder; unlock level 0 ; pilot-only
+treasure,Drift Tutorial Video,"After 2nd movement each turn, gain 1 Fuel",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,LONESTAR Master Card,Build Scholar talent requires only 20 Star Coins to take effect,Common; ships Shielder; unlock level 0 ; pilot-only
+treasure,Monk's Prayer Beads,All Common Treasures in shop are free,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Golden Particles,"If making O en, add 1 pt",Legendary; ships Shielder/Spacewalker; unlock level 0 ; pilot-only
+treasure,Calendar,Gain part with start turn effect,Common; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Cloning Machine,"If picked up, randomly copy 2 owned parts",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,/roll 77,/roll 50 talent will roll between 1 and 77 instead,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Double Hourglass,Generate another en every turn,Legendary; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,First Prize at the Annual Party,Gain 4 vacation days,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Large Circle,Increase Vacation In A Circle talent radius by 30%,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Resonance Amplifier,Resonance talent will +4 STR instead,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Units Package,Gain 2 parts with 0 Weight,Rare; ships Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Unit with Power,"Gain random gun and apply ""Modification: 2 PWR""",Rare; ships Shielder/Spacewalker; unlock level 0 ; pilot-only
+treasure,Energy Fusion,Fight start: make en combined with highest pt pool tile and highest-graded Color pool tile,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,White Slots,Corruption Engine will add W slots instead,Rare; ships Shielder; unlock level 0 ; pilot-only
+treasure,Upgrade Module,"If picked up, randomly upgrade 2 parts",Common; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Star Coin Loan,"Gain 25 Star Coins. After entering last galaxy, lose 25 Star Coins",Common; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Jetpack,"If picked up, apply ""Modification: Weight -1"" to initial guns",Rare; ships Shielder; unlock level 0 ; pilot-only
+treasure,Criminal Information,Hello there! talent event now provides 3 options,Common; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Backup Brush,Change Color Mask talent effect to: twice per turn,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Strengthened Eye,"If gun with x2 STR feeds en, +1 STR",Rare; ships Spacewalker; unlock level 0 ; pilot-only
+treasure,Speedrun Trophy,"On turn 1, gain 1 Star Coins for each lane that wins clash",Common; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Compass,Gain part with directional effect,Common; ships Shielder/Spacewalker; unlock level 0 ; pilot-only
+treasure,Magical Bag,Gain Shop from Another Dimension: Items from other spaceships on sale,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Shopping Map,"During vacations, all shopping events are revealed",Common; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Disassembling Tools,Gain exclusive part: Disassembling Hammer+,Legendary; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Linkage,Gain exclusive part: Cross Linkage+,Legendary; ships Spectra; unlock level 0 ; pilot-only
+treasure,Pigment,Colorist will provide Paint at start turn instead,Rare; ships Spectra; unlock level 0 ; pilot-only
+treasure,A New Friend!,Gain random Inherent Talent,Legendary; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Unit of Shield,Gain part with shield effect,Rare; ships Shielder; unlock level 0 ; pilot-only
+treasure,Shade's Box,Gain Shade's Pick: Pick from 2 random Treasure part combinations,Common; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Shade's Box,Gain Shade's Pick: Pick from 2 random Treasure part combinations,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Shade's Box,Gain Shade's Pick: Pick from 2 random Treasure part combinations,Legendary; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Space-time Stabilizer,Days required by Time Rollback will not increase,Legendary; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Customization Card,Gain Customization: Convert all slots selected part into same color,Rare; ships Spacewalker; unlock level 0 ; pilot-only
+treasure,My Computer,Gain X's Shop: Copies your parts and treasures are for sale excluding My Computer,Common; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Perfectly Forged Ring,"If all part slots are fed, +2 STR to all guns",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Extra Collection Box,"If picked up, Discerning Eyes will allow holding 1 more treasure",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Stainless Steel Basin,Accident Maker talent provides 3 options instead,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Recyclable Shell,Gain 4 Max HP if this treasure is gained or its acquisition is canceled,Common; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Phoenix Emblem,"If Rebirth triggers, restore all Shield/Swap/Paint",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,LONESTAR Card Gun,"If feeding 4th leftmost en from hand, deal 2 dmg to foe",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Multi-Shot,Chain Lightning will feed another W1pt en,Common; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Lucky Clover,Increase Lucky Strike's base chance and chance gain on failure by 2%,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Arms Support,Gain random special part,Rare; ships Shielder/Spectra; unlock level 0 ; pilot-only
+treasure,Energy Module,Restructure will make additional en,Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Heartthrob Chest,"If gained, choose 1 Treasure from 3 options: 1 Common, 1 Rare, and 1 Legendary",Common; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+treasure,Battle Notes,"After clash: if none your lanes claimed victory, make 1 en",Rare; ships Shielder/Spacewalker/Spectra; unlock level 0 ; pilot-only
+battle event,Secret Treasure,Fight start: random part gains Secret Treasure,random fight modifier; in pool yes
+battle event,Electromagnetic Field,T2 start: all Friendly and Enemy guns gain x2 STR,random fight modifier; in pool yes
+battle event,Wingman,Fight start: equip 1 Wingman's Cannon to random empty grid,random fight modifier; in pool yes
+battle event,Rich Spectator,"If you defeat foe before start 3rd turn, you'll gain 10 Star Coins",random fight modifier; in pool yes
+battle event,Floating Star Coins,T2 start: equip 1 Floating Star Coins to random empty slot,random fight modifier; in pool yes
+battle event,Energetic Battle Music,Fight start: all Friendly and Enemy guns gain 2 PWR,random fight modifier; in pool yes
+battle event,Storm,Moving with wind doesn't consume Fuel. (The wind direction may change each turn.),random fight modifier; in pool yes
+battle event,Mole! Cease Fire!,"If you DON'T win Shockwave clash in first 2 turns, you may upgrade 1 part after battle",random fight modifier; in pool yes
+battle event,Metal Restoration Star Ring,T2 start: restore all HP for both sides,random fight modifier; in pool yes
+battle event,Meteor Shower,T4 start: deal 5 dmg to both sides and set foe's DUR to 0,random fight modifier; in pool yes
+battle event,Spatial Turbulence,Turn start: swap positions guns or devices on your side randomly,random fight modifier; in pool no
+battle event,Make It Quick,"You'll receive 5 extra days for your next vacation, reduced by 1 day for each turn spent this fight",random fight modifier; in pool yes
+battle event,Temporary Truce Agreement,Fight start: equip 1 Temporary Truce Agreement to random empty grid,random fight modifier; in pool yes
+battle event,Softened Space,Both you and your foe deal extra 5 dmg,random fight modifier; in pool yes
+battle event,Sacred F2,Turn start: random part gains Chain,random fight modifier; in pool yes
+battle event,Visual Distortion,After clash: change O en in your hand to W and W en to O,random fight modifier; in pool yes
+battle event,Lie to Them! Ambush Them!,Player has Turn 0 where only 1 en is make,random fight modifier; in pool yes
+battle event,Protect the Merchant,Fight start: equip 1 Merchant's Shelter to random empty grid,random fight modifier; in pool yes
+battle event,Damaged Star Coin Vault,"Before start 2nd turn, gain 1 Star Coin for every dmg dealt to foe",random fight modifier; in pool yes
+battle event,Unit Testing,"Fight start: equip gun to random empty grid. After feeding self 3 times, you'll gain it at end battle",random fight modifier; in pool yes
+battle event,Simple Color,"If you play no more than 2 en Color held each turn, you may remove 1 selected Color pool tile after battle",random fight modifier; in pool yes
+battle event,Strength of Swapping,"If guns are swapped, apply 2 STR",random fight modifier; in pool yes
+battle event,Warping Coordinate,"Fight start: 3 random parts gain Warping Coordinate. After fight: if there are any remaining Warping Coordinates left, you can enter shop",random fight modifier; in pool yes
+battle event,Fuel Refill,"In 1st turn, gain 1 Fuel after swapping",random fight modifier; in pool no
+battle event,Association Inspection,Fight start: random part gains Association Inspection,random fight modifier; in pool yes
+battle event,Paint Supply,"T3 start: gain 1 O, B and W Paint each",random fight modifier; in pool no
+battle event,Paint Spray,The first Paint used in battle will apply to all en held,random fight modifier; in pool yes
+battle event,Final Essence,"If any kind Paint exhausts during battle, make 1 1pt en corresponding color",random fight modifier; in pool yes
+battle event,Repair Ship,After fight: restore 5 HP,random fight modifier; in pool no
+battle event,Emergency Rescue,T3 start: make 1 O5pt en,random fight modifier; in pool no
+battle event,Colorful Paint,Using Paint will mix all colors into en,random fight modifier; in pool yes
+battle event,Shop Decoration,"At end battle, if you have at least 1 Paint each color, you may enter shop",random fight modifier; in pool yes
+battle event,Perfectionism,"After fight: if no HP decrease, gain 5 max HP",random fight modifier; in pool yes
+battle event,Stand Still!,"If no movement this fight, gain 1 max Fuel at end battle",random fight modifier; in pool yes
+battle event,Timepod,Fight start: random part gains Timepod,random fight modifier; in pool yes
+battle event,Easy on the Throttle!,"Whenever your ship moves, clear all en fed in your guns and regenerate identical en",random fight modifier; in pool yes
+difficulty,Difficulty 1,Enemies have more HP,stacks with all lower levels
+difficulty,Difficulty 2,Take dmg if game starts,stacks with all lower levels
+difficulty,Difficulty 3,Enemies deal more dmg,stacks with all lower levels
+difficulty,Difficulty 4,Shop items are more expensive,stacks with all lower levels
+difficulty,Difficulty 5,Enemies have higher DUR,stacks with all lower levels
+difficulty,Difficulty 6,Restorations after boss fights are halved,stacks with all lower levels
+difficulty,Difficulty 7,Enemies deal much more dmg,stacks with all lower levels
+difficulty,Difficulty 8,"Face double boss in final galaxy, with no reward in between",stacks with all lower levels
+difficulty,Difficulty 9,Enemies deal significantly more dmg. You can explore ultimate secret universe,stacks with all lower levels
+meta,Association Level,"Account XP from runs; unlocks parts, treasures, pilots, talents, ships, events.","parts unlock up to lvl 5, pilots up to lvl 70; Spacewalker lvl 5, Spectra lvl 10"
+meta,Pilot rerolls,Pick 1 of 3 random pilots each run; rerolls are earned.,"+3 per elite beaten, +3 per finished run, +1 per new difficulty cleared; one designated pilot can be forced"
+meta,Talents per run,Each pilot has 1 inherent talent and 2 random talent slots; talent picks also appear as rewards.,talent result slots W1:1 W2:3 B1:8 B2:10 P1:16 (Ship table)
+meta,Achievements,Steam-style goals.,46
+meta,Laser skins,Cosmetic shot colours unlocked by level.,31
+meta,Custom mode / seeds,"Custom rules (enemy count, shop price, one-HP start, no random talents) and seeded runs; both switch off achievements and unlocks.",

@@ -308,14 +308,24 @@
   },
   "DECKPICK1": {
    "id": "DECKPICK1",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c17 of S606, wt/deckpick1 branch deckpick1)",
    "started": "2026-12-07T15:35",
    "eta": "2-4 h",
    "title": "Pick 1 of 3 after a bout + paid removal; a gauntlet run on the page; measured with pickers",
    "brief": "ops/research/TASK_DECKPICK1.md",
-   "note": "owner Q-S294-435: 'Yes, build them'"
+   "note": "merged 2542a16b6: pick 1 of 3 + paid cut + GAUNTLET on the page (v0.606.7); picking+cutting 57% v never 49% v random 42%, bout 8 -5 v bout 1; fighters within 7; picks matter more once SIGNATURE1/GUARDPOOL1 cards join the pool"
+  },
+  "DECKREF1_LONESTAR": {
+   "id": "DECKREF1_LONESTAR",
+   "status": "landed",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c18 of S606)",
+   "started": "2026-12-07T16:45",
+   "title": "Break down LONESTAR - deeper combos (combos.csv, synergy_graph.csv)",
+   "brief": "ops/research/TASK_DECKREF1.md",
+   "note": "472 cards, 47 mechanics, 27 synergies, 23 combo chains, 1,147 feeds links; 5 combo lessons (25-29); on the breakdown page"
   }
  },
  "codex_budget": {

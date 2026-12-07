@@ -61,7 +61,7 @@ def tables():
     return out
 
 
-PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><title>DECKREF1 - five card fighting games broken down</title>
+PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><title>DECKREF1 - six card fighting games broken down</title>
 <style>
 body{margin:0;font:14px/1.4 Segoe UI,Arial,sans-serif;background:#111722;color:#e6e9ee}
 header{position:sticky;top:0;background:#1a2336;padding:10px 16px;z-index:2;border-bottom:1px solid #2c3b57}
@@ -79,7 +79,7 @@ tr:nth-child(even) td{background:#151d2c}
 td.n{text-align:right;white-space:nowrap}
 mark{background:#f2c230;color:#111}
 </style></head><body>
-<header><h1>DECKREF1 - five card fighting games broken down for Puncher's Chance (read from the installed files; effects in our own words)</h1>
+<header><h1>DECKREF1 - six card fighting games broken down for Puncher's Chance (read from the installed files; effects in our own words)</h1>
 <div class="games" id="games"></div><div class="tabs" id="tabs"></div>
 <input id="q" placeholder="search this tab..."><span id="count"></span></header>
 <main><table id="t"></table></main>

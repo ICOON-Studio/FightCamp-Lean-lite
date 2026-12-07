@@ -1,0 +1,286 @@
+{
+ "run_version": "1.0",
+ "about": "DECKPICK1: a run of bouts for one fighter - after each bout pick 1 of 3 cards (or skip for money), every 3rd offer shows a rare, paid removal at a rising price. Puncher's Chance rules v14 run unchanged inside each bout.",
+ "keys": {
+  "bouts": "bouts in a run (the gauntlet)",
+  "offerSize": "cards offered after a win",
+  "lossOfferSize": "cards offered after a loss or a draw",
+  "lossAnswer": "after a loss one offered card answers what beat you (a reaction to the attack family that did him most damage), when the library has one",
+  "pityEvery": "every Nth offer shows at least one rare card (the pity rule)",
+  "rarityWeights": "draw weights of the other offer slots by rarity",
+  "deckMin": "a removal never takes the deck below this",
+  "deckMax": "a pick never takes the deck above this (at the cap only skip or remove)",
+  "copiesMax": "copies of one card a deck may hold; a card at the cap is not offered",
+  "purseWin": "money for a win",
+  "purseLoss": "money for a loss or a draw",
+  "skipCash": "money for skipping a pick",
+  "startCash": "money at the start of a run",
+  "removeBase": "price of the first removal",
+  "removeStep": "each removal raises the price by this much",
+  "removesPerStop": "removals allowed at one reward stop",
+  "library": "shared: the pool cards every style can use; per art: that style's own cards (cards with an \"art\" field of that art are added too; a basic or another art's card is never offered)",
+  "ladder": "the 8 opponents: name, the style slot (0-2 of the three other fighters) and the shown boosters",
+  "boosters": "health: + this much to head, body and legs; breath: + this much starting breath (to the cap); reads: + this many starting Reads (to the cap)",
+  "styleWeight": "an offer slot draws the style's own cards this many times more often than shared ones (on top of the rarity weight)",
+  "notOffered": "pool cards never offered, with the reason (an engine fault found by DECKPICK1 is reported, not patched: the engine belongs to the rules workers)",
+  "starter": "per fighter: the deck a run starts with - 16 plain cards (one copy of each key attack, spare guards), like a deckbuilder's starter; the second copies and the style's best cards come as rewards"
+ },
+ "rules": {
+  "bouts": 8,
+  "offerSize": 3,
+  "lossOfferSize": 2,
+  "lossAnswer": true,
+  "pityEvery": 3,
+  "rarityWeights": {
+   "COMMON": 70,
+   "UNCOMMON": 22,
+   "RARE": 8
+  },
+  "deckMin": 15,
+  "deckMax": 26,
+  "copiesMax": 2,
+  "purseWin": 100,
+  "purseLoss": 40,
+  "skipCash": 35,
+  "startCash": 0,
+  "removeBase": 50,
+  "removeStep": 25,
+  "removesPerStop": 1,
+  "styleWeight": 3
+ },
+ "starter": {
+  "fighter_pressure_boxer": [
+   "jab",
+   "jab",
+   "cross",
+   "cross",
+   "hook",
+   "body_jab",
+   "teep",
+   "high_guard",
+   "high_guard",
+   "slip",
+   "parry",
+   "body_shell",
+   "step_in",
+   "reset_distance",
+   "shoulder_feint",
+   "recover_breath"
+  ],
+  "fighter_kickboxer": [
+   "jab",
+   "cross",
+   "low_kick",
+   "roundhouse",
+   "teep",
+   "high_guard",
+   "high_guard",
+   "slip",
+   "check_kick",
+   "check_kick",
+   "step_out",
+   "sprawl",
+   "step_in",
+   "reset_distance",
+   "shoulder_feint",
+   "recover_breath"
+  ],
+  "fighter_chain_wrestler": [
+   "cross",
+   "single_leg",
+   "double_leg",
+   "clinch_entry",
+   "guard_pass",
+   "ground_pound",
+   "high_guard",
+   "high_guard",
+   "slip",
+   "parry",
+   "sprawl",
+   "sprawl",
+   "arm_defence",
+   "step_in",
+   "stand_away",
+   "recover_breath"
+  ],
+  "fighter_bjj_technician": [
+   "single_leg",
+   "pull_guard",
+   "armbar",
+   "triangle_choke",
+   "scissor_sweep",
+   "clinch_entry",
+   "high_guard",
+   "high_guard",
+   "slip",
+   "parry",
+   "body_shell",
+   "hip_escape",
+   "hip_escape_reaction",
+   "ground_cover",
+   "step_in",
+   "recover_breath"
+  ]
+ },
+ "library": {
+  "shared": [
+   "shoulder_feint",
+   "focus",
+   "step_in",
+   "reset_distance",
+   "recover_breath",
+   "high_guard",
+   "slip",
+   "parry",
+   "body_shell",
+   "step_out",
+   "check_kick",
+   "sprawl",
+   "underhook_frame",
+   "frame_and_circle",
+   "ground_cover",
+   "hip_escape_reaction",
+   "chin_tuck",
+   "arm_defence",
+   "hip_escape",
+   "bridge_escape",
+   "technical_standup",
+   "second_wind",
+   "read_the_tape",
+   "perfect_window",
+   "perfect_read",
+   "cage_cut",
+   "jab",
+   "cross"
+  ],
+  "BOXING": [
+   "hook",
+   "body_jab",
+   "pressure_wave",
+   "rib_tax",
+   "pressure_burst",
+   "switch_stance"
+  ],
+  "DUTCH_KICKBOXING": [
+   "hook",
+   "body_jab",
+   "teep",
+   "low_kick",
+   "roundhouse",
+   "spinning_back_kick",
+   "clinch_entry",
+   "intercept_teep",
+   "longline_trap",
+   "chop_down",
+   "switch_stance",
+   "pressure_burst"
+  ],
+  "FREESTYLE": [
+   "hook",
+   "single_leg",
+   "double_leg",
+   "clinch_entry",
+   "bodylock_throw",
+   "guard_pass",
+   "half_guard_pass",
+   "side_control_advance",
+   "ground_pound",
+   "stand_away",
+   "take_the_back",
+   "ride_clock",
+   "chain_drive"
+  ],
+  "BJJ": [
+   "clinch_entry",
+   "single_leg",
+   "pull_guard",
+   "guard_pass",
+   "half_guard_pass",
+   "side_control_advance",
+   "close_guard",
+   "armbar",
+   "triangle_choke",
+   "take_the_back",
+   "rear_naked_choke",
+   "scissor_sweep",
+   "chain_lock"
+  ]
+ },
+ "notOffered": {
+  "second_wind": "the v14 bout throws when the LOOKAHEAD bot plans it ('card twice' / 'not in hand' in 21 of 48 probe bouts) - its RECYCLE puts a card back the planner already used; never in a stock deck, so v14's checks never met it"
+ },
+ "ladder": [
+  {
+   "name": "Danny Roe",
+   "slot": 0,
+   "boosters": {
+    "health": 0,
+    "breath": 0,
+    "reads": 0
+   }
+  },
+  {
+   "name": "Marco Vidal",
+   "slot": 1,
+   "boosters": {
+    "health": 0,
+    "breath": 0,
+    "reads": 0
+   }
+  },
+  {
+   "name": "Tomas Kerr",
+   "slot": 2,
+   "boosters": {
+    "health": 1,
+    "breath": 0,
+    "reads": 0
+   }
+  },
+  {
+   "name": "Ivo Brandt",
+   "slot": 0,
+   "boosters": {
+    "health": 1,
+    "breath": 0,
+    "reads": 0
+   }
+  },
+  {
+   "name": "Sami Okoro",
+   "slot": 1,
+   "boosters": {
+    "health": 1,
+    "breath": 1,
+    "reads": 0
+   }
+  },
+  {
+   "name": "Lev Marsh",
+   "slot": 2,
+   "boosters": {
+    "health": 2,
+    "breath": 1,
+    "reads": 0
+   }
+  },
+  {
+   "name": "Rui Castell",
+   "slot": 0,
+   "boosters": {
+    "health": 2,
+    "breath": 1,
+    "reads": 1
+   }
+  },
+  {
+   "name": "Owen Hale",
+   "slot": 1,
+   "boosters": {
+    "health": 2,
+    "breath": 1,
+    "reads": 1
+   }
+  }
+ ]
+}

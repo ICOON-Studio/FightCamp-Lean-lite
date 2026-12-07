@@ -15,9 +15,9 @@ from openpyxl.utils import get_column_letter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAMES = [('sts2', 'Slay the Spire 2', 'StS2'), ('breachway', 'Breachway', 'Breachway'),
-         ('mmc', 'Mixed Martial Cards', 'MMC'), ('kungfucard', 'Kungfu Card', 'Kungfu'), ('mmaarena', 'MMA Arena', 'Arena')]
+         ('mmc', 'Mixed Martial Cards', 'MMC'), ('kungfucard', 'Kungfu Card', 'Kungfu'), ('mmaarena', 'MMA Arena', 'Arena'), ('lonestar', 'Lonestar', 'Lonestar')]
 PARTS = [('cards', 'Cards'), ('mechanics', 'Mechanics'), ('synergies', 'Synergies'), ('progression', 'Progression'),
-         ('enemies', 'Enemies')]
+         ('enemies', 'Enemies'), ('combos', 'Combos'), ('synergy_graph', 'Synergy graph')]
 HEAD = PatternFill('solid', fgColor='1F2A3C')
 HFONT = Font(bold=True, color='FFFFFF')
 WIDE = re.compile(r'effect|what|why|reason|engine|payoff|glue|counter|example|note|idea|risk|would|intent|numbers|desc|detail|how')
@@ -73,7 +73,7 @@ def main():
     ov = wb.active
     ov.title = 'Overview'
     have = [(s, n, short) for s, n, short in GAMES if os.path.isdir(os.path.join(HERE, s))]
-    ov.append(["DECKREF1 - five card fighting games / deckbuilders broken down for Puncher's Chance (S606). Read-only from the installed files; "
+    ov.append(["DECKREF1 - six card fighting games / deckbuilders broken down for Puncher's Chance (S606). Read-only from the installed files; "
                'card names and numbers are facts, every effect is in our own words.'])
     ov.append([])
     ov.append(['Game'] + [p[1] for p in PARTS] + ['Report'])
@@ -85,7 +85,7 @@ def main():
         ov.append([n] + cnt + ['docs/deckref/%s/REPORT.md' % s])
     ov.append([])
     ov.append(["Tabs: one per game and part (e.g. 'StS2 Cards'); 'Ideas' = every game's 10 ideas for Puncher's Chance; 'Compare' = each "
-               "game side by side with Puncher's Chance; 'Lessons' = how to make a card deckbuilder, from all five."])
+               "game side by side with Puncher's Chance; 'Lessons' = how to make a card deckbuilder, from all six."])
     ov.column_dimensions['A'].width = 24
     for c in ov[3]:
         c.fill, c.font = HEAD, HFONT

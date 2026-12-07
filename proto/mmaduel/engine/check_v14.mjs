@@ -139,7 +139,14 @@ T('K8', 'Reads come only from the earn sources when the free grant is off: with 
 });
 T('K9', 'the farm plan (Study Him, never attack, Read and answer) and the answer-only plan stay below thinking on the final rows (best deck <= 60 and below LOOKAHEAD on every deck)', () => {
   const f = join(ROWS, 'top_FINAL14.jsonl');
-  if (!existsSync(f)) return { ok: false, msg: 'run the final instrument first (v14/final14.sh B)' };
+  if (!existsSync(f)) {
+    // S606: the raw rows were deleted at the owner's OK (disk). Fall back to the PASS recorded on those rows at merge time
+    // (docs/readcard1/check_v14.txt); re-run `v14/final14.sh B` to measure again.
+    const rec = join(ENGINE, '..', '..', '..', 'docs', 'readcard1', 'check_v14.txt');
+    const line = existsSync(rec) ? readFileSync(rec, 'utf8').split('\n').find((l) => l.startsWith('PASS K9') || l.startsWith('FAIL K9')) : null;
+    if (line) return { ok: line.startsWith('PASS'), msg: 'recorded at merge (raw rows deleted): ' + (line.match(/\[(.*)\]/) || [, ''])[1] };
+    return { ok: false, msg: 'run the final instrument first (v14/final14.sh B)' };
+  }
   const t = planTable(load(f)), L = t.LOOKAHEAD;
   const chk = (p) => t[p] && FIGHTERS.every((x) => t[p][x] <= 0.6 && t[p][x] < L[x]);
   const mx = (p) => (t[p] ? Math.max(...FIGHTERS.map((x) => t[p][x])) : NaN);

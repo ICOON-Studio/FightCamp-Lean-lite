@@ -1,0 +1,48 @@
+name,kind,what_it_does,numbers,cards_using,best_examples
+Energy,resource,A token with a point value and a colour. You feed it into a slot of a part on your ship; it is your only action currency.,"points 1-9; colours White < Blue < Orange; 3 made a turn, +1 on turn 1; hand holds 10; unused energy stays for next turn",146 player / 36 enemy,Energy Amplifier; White Shadow Dagger; Overclock Driver
+Point pool / colour pool,resource,"Each energy is drawn from two bags: one of point tiles, one of colour tiles. Used tiles rest in a cooldown pile and come back when the bag runs dry. This is the deck.","start colour bag 3 White / 2 Blue / 1 Orange (Ship table); point bag 5 entries (read as points 1-5, inferred); rewards and events add or remove tiles",1 player / 5 enemy,Residual Core
+Slot colour grade,rule,"A slot only takes energy of its colour or better: Orange fits all, Blue fits Blue/White, White only White.",O>B>W; a part has 0-6 slots; mods remove the highest/lowest slot or clear all,28 player / 4 enemy,White Reaction Crystal; External Slot; Contract Core
+Strength,resource,What an attack part adds to its row this turn: the points fed plus bonuses.,cleared after the clash; Double Strength x2 (does not stack),98 player / 24 enemy,White Reaction Crystal; Star Diamond; Dual Cannons
+Clash (Showdown),rule,After you end the turn each of the three rows compares your strength with the enemy row; the loser takes the difference as damage.,damage = |your row - their row|; 3 rows a turn; win a row = -1 enemy Durability,16 player / 30 enemy,Damaged Terrifying Spikes; Unstable Cannon; Floating Star Coins
+Win / Lose / Draw,keyword,Row result of the clash; many parts and treasures fire on it.,win: your row higher; lose: lower; draw: equal,1 player / 1 enemy,Winning Streak Core
+Durability,resource,"Enemy ships only: every row you win takes 1 off; at 0 the enemy skips its next turn (paralysed), then it refills.","minions 4-6, elites/bosses 6-8; refill to full after paralysis",4 player / 7 enemy,Disassembling Hammer; Barrage Missiles; Twin Missile
+HP,resource,"Ship hull. Carries over between fights; repairs come from events, Call for Support and boss rewards.","Shielder 26, Spacewalker 28, Spectra 28 (test ships 35-500); difficulty 2 starts you damaged",1 player / 3 enemy,Repair Device
+Shield,resource,Shielder only: absorbs damage first and fills back up after every fight.,4 at start; treasures +2/+3 max; parts react to every change,0 player / 0 enemy,
+Swap,resource,Spacewalker only: move a part to another square mid-fight; refills after every fight.,"3 per fight; Swap Machine +2, Swapping Module +2",6 player / 3 enemy,Shuriken Shadow Clone; Swap Machine; Mapping Mirror
+Paint,resource,Spectra only: mix an extra colour into an energy in hand (it then counts as both).,"1 Orange, 1 Blue, 1 White per fight",1 player / 0 enemy,Spare Paint
+Fuel / move,resource,"Spend 1 fuel to slide your whole ship up or down one row against the enemy, once a turn: dodges a strong enemy row.",3 fuel; partly restored after fights; +1 per normal/elite reward,7 player / 15 enemy,Control Shot; External Fuel Tank; Fuel Energy Source
+Power,buff,A lasting bonus on an attack part: the first energy fed to it each turn adds its Power as extra strength. Kept for the whole fight.,pays once per turn; stacks without cap; negative Power reduces strength,73 player / 22 enemy,Double-Edged Battle Axe; Single-Use Electric Arc; Destruction
+Overclock,keyword,Fires when ONE fed energy is at or above the threshold (sums do not count).,thresholds 3-9 in data; Mechanical Valve -1,14 player / 1 enemy,Shared Frequency Core; Overheat Core; Recoil Valve
+Tripower,keyword,Fires on every 3rd energy fed to the part; progress is kept between turns.,every 3 feeds,14 player / 1 enemy,Shared Frequency Core; Nuclear Accumulator; Overload Core
+Charge,keyword,Fires when the total points fed reach a threshold; then resets (overflow lost unless a treasure keeps it).,thresholds 5-18,12 player / 0 enemy,Drive Bomb; Electromagnetic Induction; Infinite Energy Source Station
+Fully Loaded,keyword,Fires when every slot of the part is filled.,part slot count 1-6,12 player / 0 enemy,Square Core; Drive Bomb; Dissipated Energy
+Tricolor,keyword,"Fires once the part has been fed one Orange, one Blue and one White energy (kept across turns).",3 colours,12 player / 0 enemy,Tricolor Bomb; Startup Machine; Micro Calculator
+Sum,keyword,Fires when the points fed this turn hit EXACTLY the threshold; overshoot resets; not kept between turns.,thresholds 1-9; Error:1 treasure allows +/-1,11 player / 0 enemy,The King; Chain Reaction; Micro Calculator
+Activate,keyword,"Click the part to fire it, then it cools down for N turns. All start on cooldown.",cooldowns 1-6 turns,18 player / 1 enemy,Destruction; Recoil Valve; Shield Igniter
+Use,keyword,Click to spend one of its limited uses; max one use a turn.,1-6 uses per fight; Combo Module +1 a turn,17 player / 0 enemy,3D Printer; Heat Engines; Vice Fist
+Countdown,keyword,"Fires when a turn counter reaches 0, then repeats.",2-6 turn timers (enemy self-destruct 6),2 player / 14 enemy,Berserk Core; Wingman's Cannon
+Double Strength,buff,The part counts twice its strength this turn; never stacks.,x2,17 player / 5 enemy,Nuclear Accumulator; Powerhouse Circuit; White Bludgeon
+Destroy,keyword,Removes a part for the rest of the fight (it comes back next fight).,-,20 player / 14 enemy,Single-Use Electric Arc; Destruction; Patch Device
+Hibernate,debuff,"Part cannot be fed, has no strength and cannot fire.",usually 1 turn; Circuit Breaker 3,1 player / 9 enemy,Frost Beam
+Jam,debuff,The highest-colour free slot cannot take energy from hand (other feeds still work). Spectra builds on it.,targets the highest slot first,9 player / 0 enemy,Startup Machine; Induction Radar; Ring of Jam
+Suppression,debuff,The next energy fed this turn is wasted.,1 feed,0 player / 2 enemy,
+Burn,debuff,Taking 1 damage each time the part is fed.,1 damage per feed,2 player / 1 enemy,Heat Engines; Flame Thrower
+Chain,keyword,Energy fed to one Chain part is fed to every other Chain part too.,all Chain parts,1 player / 1 enemy,Chain Core
+Mist,debuff,A fixed board square: parts under it cannot be fed from hand or picked. Moving the ship moves parts in and out.,enemy boss gimmick,0 player / 1 enemy,
+Permission,keyword,Marks an ENEMY part you may feed with your own energy (often to hurt them).,-,0 player / 0 enemy,
+Corruption,debuff,The part takes 1 damage at the start of each turn.,1 a turn,1 player / 0 enemy,Corruption Engine
+Taunt,debuff,Energy from hand must go into the taunted part first.,until fed once,0 player / 1 enemy,
+Directional reach,rule,Adjacent / front / behind / upper / lower reach exactly one square; centre = middle square; same lane = row; same column.,range 1; Phantom and Maze ignore position; Repeater redirects,92 player / 17 enemy,White Reaction Crystal; Simulator; External Slot
+Ready to Load,keyword,Telegraph: the enemy part will be fed next turn.,1 turn warning,,
+Gathering Strength,rule,Telegraph icon: the enemy will hit hard next turn.,1 turn warning,,
+Enemy strength preview,rule,At the start of your turn you see each enemy row strength and the outcome per row; you answer after seeing it.,3 numbers per row: yours - result - theirs,,
+Temporary retreat,rule,Undo a fight back to its start if it goes badly.,-,,
+Weight,resource,Equip budget: the sum of the weights of equipped parts must fit the ship limit. This is the deck-size cap.,parts weigh 0-4 (most 1); +1 limit after elites; Weight mods +/-1,0 player / 0 enemy,
+Upgrade,rule,A part has a + version (Bronze Core has 5 tiers); upgrades change slots and numbers.,"472 parts, 378 have a + row",,
+Mods (slot refit),rule,"Shop mods change a part: remove highest / lowest slot, weight +1 / -1, clear all slots, or +Power.",see Common text UnitData/SlotRefit_*,,
+Secret Treasure,keyword,Battle-event mark on a part: win its row to keep it and gain a random treasure.,lost on a lost clash,0 player / 0 enemy,
+Unit Test,keyword,Battle-event mark: feed the part 3 times to keep it after the fight.,3 feeds,0 player / 0 enemy,
+Timepod,keyword,Battle-event mark: after the fight +1 weight limit if its row was never lost.,+1 weight,0 player / 0 enemy,
+Star Coins,resource,Run money for shops.,3 / 4 / 5 a normal fight by galaxy; boss 5-7; events and treasures,1 player / 1 enemy,Floating Star Coins
+Vacation Days,resource,Map currency between bounties: each planet event costs days.,2-7 days a stop; events cost 0-4 days,0 player / 0 enemy,
+Call for Support,resource,"One-use services you trigger any time (shop, repair, upgrade, special shops).",start with Shop + Repair; talents and treasures add more,0 player / 0 enemy,
