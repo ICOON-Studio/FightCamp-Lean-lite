@@ -39,14 +39,15 @@ export async function initHudEdit(frameEl) {
   try { const loc = JSON.parse(localStorage.getItem(KEY) || 'null'); if (loc && (!got || (loc.saved || 0) > (got.saved || 0))) got = loc; } catch (e) { /* ignore */ }
   if (got && got.pieces) L = { version: 1, frame: [1920, 1080], pieces: got.pieces, saved: got.saved || 0 };
   applyAll();
-  const btn = document.createElement('div'); btn.id = 'hudBtn'; btn.textContent = 'EDIT HUD'; btn.title = '';
-  btn.addEventListener('click', (e) => { e.stopPropagation(); toggle(); });
-  frame.appendChild(btn);
+  // S607 owner: "the edit hud should be an option in the settings" - no button on the fight screen; Settings opens it (and E).
   addEventListener('keydown', onKey, true);
   if (EDIT_AT_START) toggle(true);
   window.HUD = { layout: () => JSON.parse(JSON.stringify(L)), toggle, reset: resetAll };
 }
 
+export const hudEditOn = () => on;
+export function setHudEdit(v) { toggle(!!v); }
+export function resetHudLayout() { resetAll(); }
 function toggle(force) {
   on = force != null ? force : !on;
   frame.classList.toggle('hudedit', on);
@@ -132,7 +133,7 @@ async function onBar(e) {
   e.stopPropagation();
   const a = e.target.closest('[data-a]'); if (!a) return;
   const act = a.dataset.a;
-  if (act === 'done') return toggle(false);
+  if (act === 'done') { toggle(false); frame.dispatchEvent(new CustomEvent('hudedit-done')); return; }
   if (act === 'snap') snap = !snap;
   if (act === 'all' && confirm('Put every HUD piece back where it started?')) return resetAll();
   if (act === 'one' && sel) { delete L.pieces[sel]; applyPiece(sel); save(); }

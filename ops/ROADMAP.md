@@ -10,7 +10,7 @@ Updated 2026-12-06 by claude S294.
 
 **S606 — ?** *(claude)*
 
-S606: his Q-431 'Yes, test it first' - the MMA Duel v1.0 spec + coding kit (Dola) read as a deckbuilder: 7.5/10 on paper, fixes our block flaw by construction (one Reaction Token a turn); kit in proto/mmaduel/kit; MMACORE1 (test engine + fixed-plan check) running. His ruling: 'we are doing a deckbuilder now' (the gym is not the frame). LOCK3 collected partial (block saves damage, not the exchange: 72 -> 59 L1 / 65 L2). PRACTICE1 landed but turns walk_stop / walk_chain red: PRACTICE1B brief. Asks for the designer: DOLA_MMADUEL_ASKS_S606.md.
+S607: his play of the Puncher's Chance page ('it plays nice') -> page v0.607.2: strip cut to 3 places (engine/rulings.json, his call), EDIT HUD (drag/resize/scale/hide, saved to hud_layout.json), HINT button (off = you pick), RULES picker LIVE 1.4 / TEST 1.5, HOW TO PLAY + new-player tips, the ground seen from above (comment C587). Online at punchers-chance-test.onrender.com/mmaduel/web/mmaduel.html. V15MIX1 merged (TEST rules). MMAPORT3 running: the page ported into the Godot HUD.
 
 ## Next
 

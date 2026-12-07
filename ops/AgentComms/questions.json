@@ -11070,7 +11070,7 @@
       "answer": "we decide after the mechanic/synergies breakdown",
       "note": null,
       "answered_at": "2026-12-07T11:43:08Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": true
     },
     {
@@ -11088,7 +11088,7 @@
       "answer": "we decide after the mechanic/synergies breakdown",
       "note": null,
       "answered_at": "2026-12-07T11:43:06Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": true
     },
     {
@@ -11106,8 +11106,25 @@
       "answer": "Yes, build them",
       "note": null,
       "answered_at": "2026-12-07T13:25:23Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": false
+    },
+    {
+      "id": "Q-S294-436",
+      "asked": "2026-12-07T20:41:33.424947+00:00",
+      "session": "S294",
+      "text": "Make the name a rule: once a bout, when far behind, one big punch can drop him?",
+      "options": [
+        "Yes, measure it",
+        "No comeback rule"
+      ],
+      "attach": [
+        "research/Q_COMEBACK_S607.md"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }

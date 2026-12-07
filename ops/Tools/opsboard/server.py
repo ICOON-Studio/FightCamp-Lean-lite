@@ -1139,6 +1139,37 @@ def web_versions() -> dict[str, Any]:
     return out
 
 
+def tester_codes_page() -> bytes:
+    """S607 owner: "add a link on the board so i can find the codes for testing". The online test copy's personal codes
+    (proto/twohands/site/data/tester_codes.json, a folder git ignores; only their hashes go online). Served to this PC only."""
+    import html as _h
+    codes: dict[str, str] = {}
+    for base in (ROOT, ROOT.parent):
+        f = base / "proto" / "twohands" / "site" / "data" / "tester_codes.json"
+        if f.is_file():
+            try:
+                codes = json.loads(f.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                pass
+            break
+    url = (web_versions().get("online") or {}).get("url") or "https://punchers-chance-test.onrender.com/"
+    rows = "".join(f"<tr><td>{_h.escape(k)}</td><td class=c>{_h.escape(v)}</td></tr>" for k, v in codes.items()) or "<tr><td colspan=2>No codes yet.</td></tr>"
+    page = f"""<!doctype html><html><head><meta charset="utf-8"><title>Tester codes</title><style>
+body{{background:#0e131c;color:#e8edf5;font:17px Segoe UI,sans-serif;margin:40px}}h1{{color:#e3ab45;font-size:28px}}a{{color:#8db8ff}}
+table{{border-collapse:collapse;margin:16px 0}}td{{border:1px solid #2a3850;padding:8px 18px}}td.c{{font:22px Consolas,monospace;color:#fff;letter-spacing:2px}}
+.m{{color:#8a97ad;font-size:15px;max-width:760px;line-height:1.5}}</style></head><body>
+<h1>TESTER CODES - the online test</h1>
+<p>The address: <a href="{_h.escape(url)}" target="_blank" rel="noopener">{_h.escape(url)}</a></p>
+<table><tr><td><b>Who</b></td><td><b>Code</b></td></tr>{rows}</table>
+<p class=m>Send each person the address and HIS code. He types any email and the code, presses I agree once, and plays.
+One code, one person. The first visit after a quiet spell can take up to a minute (the free plan wakes up).<br>
+A new tester: <code>python proto/twohands/tools/make_site.py E:/FightCamp/tmp/punchers-chance-test --tester &lt;name&gt;</code>, then Claude pushes the site.
+To end someone's access: take his name out of the codes file and push again.<br>
+Who signed in: <a href="{_h.escape(url.split('/mmaduel')[0].rstrip('/'))}/owner/log" target="_blank" rel="noopener">the visit log</a> (signed in with the owner code).<br>
+This page opens only on this PC.</p></body></html>"""
+    return page.encode("utf-8")
+
+
 def launch_target(target_id: str) -> dict[str, Any]:
     if _launch is None:
         return {"ok": False, "id": target_id,
@@ -2292,6 +2323,14 @@ class Handler(BaseHTTPRequestHandler):
                 return
             data = PAGE.read_bytes()
             self._send(200, data, "text/html; charset=utf-8")
+            return
+        if path == "/testcodes":
+            ## S607 owner: "add a link on the board so i can find the codes for testing" - this PC only (the board listens
+            ## on the LAN; the codes never leave this machine through it).
+            if self.client_address[0] not in ("127.0.0.1", "::1", "::ffff:127.0.0.1"):
+                self._send(403, b"The tester codes open only on the game PC itself.", "text/plain; charset=utf-8")
+                return
+            self._send(200, tester_codes_page(), "text/html; charset=utf-8")
             return
         if path in ("/animations", "/animations.html"):
             if not ANIM_PAGE.is_file():

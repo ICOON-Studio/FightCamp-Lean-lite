@@ -5662,7 +5662,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-07 19:40 board_sync",
+  "updated": "2026-12-07 22:41 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5944,6 +5944,24 @@
   },
   "working_now": [
    {
+    "title": "The test page with our real assets: rendered men, card paintings, sounds, the old HUD look + our holo",
+    "who": "Opus 5.5 console worker (PC, tab c2 of S607)",
+    "started": "2026-12-07",
+    "run": "MMAART1"
+   },
+   {
+    "title": "The Puncher's Chance page ported 1:1 into the Godot HUD, the layout editable in the game",
+    "who": "Opus 5.5 console worker (PC, tab c1 of S607, wt/mmaport3)",
+    "started": "2026-12-07",
+    "run": "MMAPORT3"
+   },
+   {
+    "title": "The animation piece library for a UFC 6-quality fight: every piece the rules need, what we own, where each missing one comes from",
+    "who": "Opus 5.5 console worker (PC, tab c3 of S607)",
+    "started": "2026-12-08T00:30",
+    "run": "ANIMLIB1"
+   },
+   {
     "title": "Defence 7: silk habits that fire, a readable COVER at the right size, the learner at 960 bouts",
     "who": "Arena agent (cloud, chat 01a2497e-8fd0-7d33-907c-1b68471744ea)",
     "started": "2026-12-06T05:56",
@@ -6134,10 +6152,23 @@
     "title": "Guard pool + style meters together (v15) on the full instrument; then the fight page on v15 (guard draining, meters in the panels)",
     "who": "Opus 5.5 console worker (PC, tab c20 of S606, wt/v15mix1 branch v15mix1)",
     "started": "2026-12-07T19:40",
-    "run": "V15MIX1"
+    "run": "V15MIX1",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "Puncher's Chance in the game: the web page ported 1:1 into the Godot HUD (rules v14/v15 + rulings first), layout editable in the game",
+    "who": "Opus 5.5 console worker (PC, tab c1 of S607, wt/mmaport3 branch mmaport3)",
+    "started": "2026-12-07T22:40",
+    "run": "MMAPORT3"
    }
   ],
   "next": [
+   {
+    "id": "MMAART2",
+    "who": "console worker (after MMAART1 lands)",
+    "title": "A lot more fight graphics: the opening tale of the tape, round cards, hit impacts, cards that move, status icons, the arena, the finishes (test page first, then the game)",
+    "after": "MMAART1"
+   },
    {
     "id": "PRACTICE1B",
     "who": "console worker",

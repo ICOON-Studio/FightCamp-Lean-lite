@@ -359,6 +359,28 @@
    "title": "Puncher's Chance in the game: the web page ported 1:1 into the Godot HUD (rules v14/v15 + rulings first), layout editable in the game",
    "brief": "ops/research/TASK_MMAPORT3.md",
    "note": "owner S607: 'can you make our hud editable so i can drag,move,rezise things etc . Can you port the html to our existing hud ?'"
+  },
+  "MMAART1": {
+   "id": "MMAART1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c2 of S607, main, page files only)",
+   "started": "2026-12-07T23:55",
+   "eta": "4-6 h",
+   "title": "The Puncher's Chance page with our real assets: rendered men, card paintings, sounds, the old HUD look with our holo",
+   "brief": "ops/research/TASK_MMAART1.md",
+   "note": "owner S607: 'will you add normal assets we have on this ?' + 'adjust previous hud but use the holo and make it look as good as possible'"
+  },
+  "ANIMLIB1": {
+   "id": "ANIMLIB1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c3 of S607, main, docs only)",
+   "started": "2026-12-08T00:30",
+   "eta": "2-4 h",
+   "title": "The animation piece library for a UFC 6-quality fight: pieces, owned / missing, sources, first 30",
+   "brief": "ops/research/TASK_ANIMLIB1.md",
+   "note": "owner S607: 'Yes, add the study'; 'focus on building a AAA ufc6-like quality fight'"
   }
  },
  "codex_budget": {

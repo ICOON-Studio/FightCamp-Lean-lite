@@ -38,9 +38,13 @@ export const RULESETS = [
   { v: 'v14', name: 'LIVE', line: 'The rules the fight plays now (v1.4).' },
   { v: 'v15', name: 'TEST', line: 'Next rules on trial (v1.5): GUARD as a third answer and a style meter for each fighter.' },
 ];
-export const currentRules = () => { const q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('rules') : null; return RULESETS.some((r) => r.v === q) ? q : RULES_DEFAULT; };
+export const currentRules = () => {   // the address wins, then the Settings choice (S607 pc_rules), then the live set
+  const q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('rules') : null;
+  let s = null; try { s = typeof localStorage !== 'undefined' ? localStorage.getItem('pc_rules') : null; } catch (e) { /* private */ }
+  return RULESETS.some((r) => r.v === q) ? q : RULESETS.some((r) => r.v === s) ? s : RULES_DEFAULT;
+};
 export const rulesFile = (v) => 'rules_' + (/^v1[45]$/.test(v || '') ? v : RULES_DEFAULT) + '.json';
-export async function loadBrowser(engineUrl, which = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('rules') : null) {
+export async function loadBrowser(engineUrl, which = typeof location !== 'undefined' ? currentRules() : null) {
   const get = (f) => fetch(engineUrl + f, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
   const rules = await get(rulesFile(which));
   const content = await get(rules.content.file);
