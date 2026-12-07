@@ -105,23 +105,35 @@
   },
   "MMACORE2": {
    "id": "MMACORE2",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c2 of S606, wt/mmacore1 branch mmacore2)",
    "started": "2026-12-07T01:46",
    "eta": "1-3 h",
    "title": "The MMA Duel v1.1 rules (four slots, hidden commitment, Reads, odds) measured on our engine against its own release gates",
-   "brief": "ops/research/TASK_MMACORE2.md"
+   "brief": "ops/research/TASK_MMACORE2.md",
+   "note": "S606: merged - v1.1 1/10 gates; Read pays 0, oracle 50%; finishes 1%; 0 subs"
   },
   "PRACTICE1B": {
    "id": "PRACTICE1B",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c3 of S606, wt/practice1)",
    "started": "2026-12-07T01:50",
    "eta": "2-4 h",
    "title": "Practice room: feet stay planted, the head moves again (walk_stop / walk_chain back to green)",
-   "brief": "ops/research/TASK_PRACTICE1B.md"
+   "brief": "ops/research/TASK_PRACTICE1B.md",
+   "note": "S606: no code change needed (reds were the test rate); practice1 merged 90fb18848"
+  },
+  "MMACORE3": {
+   "id": "MMACORE3",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c4 of S606, wt/mmacore1 branch mmacore3)",
+   "started": "2026-12-07T02:34",
+   "eta": "1-3 h",
+   "title": "MMA Duel v1.2 content repair: its 11 machine gates, the 18 holes table, the same bouts, plus NARROW / DRAW2+HP67 / SUBFIX arms",
+   "brief": "ops/research/TASK_MMACORE3.md"
   }
  },
  "codex_budget": {

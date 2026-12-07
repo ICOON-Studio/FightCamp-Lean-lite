@@ -33,6 +33,20 @@ asks for a table reconciling MMACORE1's 18 holes (docs/MMACORE1_RESULT.md, "Spec
    first-activator decisive <= 53%, striker v grappler 47-53%, no side > 60%, fixed plan <= 60%, Read premium >= 5 points,
    LOOKAHEAD v GREEDY >= 65%). Columns v10 / v11 / v12 side by side. NO global number changes (patch section 0).
 
+
+## MMACORE2's findings to carry (docs/MMACORE2_RESULT.md - read it whole)
+v1.1 passed 1 of 10 gates. The Read pays 0 points and even an ORACLE bot (sees every hidden card) wins only 50%: the defence is
+broad (Slip any punch, High Guard any head shot, Sprawl any takedown) and worth only 5-8 points of a bout. 51% idle turns, finishes
+1%, 0 submissions in 246,000 bouts (the referee stand-up wipes submission progress: 69-88% of lost progress). After v12 as written
+(step 4), run these as SEPARATE arms on v12, one at a time then the best pair (patch section 0 allows numbers only after the
+content gates; say whether they passed first):
+- NARROW: each defence answers one attack family on one target, and a read answer pays (MMACORE2's doubled-stakes arm gave the
+  Read +2.4); report the Read premium AND the oracle ceiling - the bar is the oracle >= 65% and the Read >= 5 points.
+- DRAW2 + HP67: two draws a turn and health at two thirds (MMACORE2: finishes 59%, round 3 68%, decisions 33%, draws 8%, but
+  strikers 81%).
+- SUBFIX: no referee stand-up while the bottom man makes progress; submissions finish at 3 (MMACORE2: subs 5.7%, BJJ 22 -> 32%).
+Report every arm in the same v10 / v11 / v12 / arm table.
+
 ## Feedback loops
 - CAGE_PRESSURE: push -> pressure -> fewer retreats -> more pushes land: cap 3, escape response for each fighter; report the
   share of activations at pressure 3.
