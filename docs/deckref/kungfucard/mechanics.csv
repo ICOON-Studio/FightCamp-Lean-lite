@@ -1,0 +1,29 @@
+name,kind,what_it_does,numbers,cards_using,best_examples
+HP (qi and blood),resource,Only health bar; 0 loses. Both below 0 and level = keep fighting until they differ.,30 max (duel and run); relics +4/+8,36,Triple Sway; Darting Fingers; False Pearl
+Hand,resource,"Refill to 5 at each round start, never more.",5,109,Offensive Stance (Fist); Feint Stance (Fist); Defensive Stance (Fist)
+Shared deck,rule,One 52-card deck and one discard for both players; reshuffle when empty. Both can count what is left.,"36 moves (1-9 x 4 suits), 4 defences, 12 stances",10,"Three Hands, Seven Kicks; Jade Ring Step; Nail Kick"
+Round,rule,"Up to three clashes left to right; attacker lays first each clash, then defender; then resolve left to right.",3 clashes,,
+Attacker,rule,Next attacker = who took more damage last round or made a disrupt; else the same attacker again.,,14,Twelve Bridge Hands; Yang Hand Knife; Grand Entrance I
+Stop early,rule,After 1+ clash the attacker may end the round; defender then takes back one clash card after resolution. Not two rounds running.,,27,Triform Elbow; Ironbound Fist; Nerves of Steel
+Resolution,rule,"Move v move or technique v technique: lower takes the difference. Technique v move: full damage. Defence: blocks moves, halves techniques (round up).",,,
+Disrupt,rule,"A move that completes a triplet or a straight with cards from both players (must include a foe move) ends the round: draw a technique, flip a deck move for its value as damage, knock off his stance.",3 defences also count,105,Fist Defence; Offensive Stance (Fist); Feint Stance (Fist)
+Technique,card type,Personal deck of 5 from your school; drawn only through disrupts and effects; damage with no value; never counts for disrupts.,damage 1-12 (most 4-7),145,Fist Defence; Palm Defence; Leg Defence
+Principle,card type,"Two passive or active school powers, face up all duel.",2 per fighter,,
+Stance,card type,"Lay it to the stance slot and draw 1; one at a time; once a round power: Offensive (merge two moves summing 9 or less), Feint (swap 1), Defensive (merge two moves into a defence).",cooldown on Offensive/Defensive,76,Stance Shift; Apex Elbow; Tiger Claw
+Suit,keyword,"Fist, Palm, Leg, Elbow: no power of their own; school effects key off them.",4 suits,278,Baji Fist; Flowing Strikes; Twin Peaks
+Value,keyword,"1-9 on moves: base damage and the disrupt pattern. Bonuses change damage, never the value.",,,
+Extra hit,keyword,"After the clash, deal the card damage again (or half) straight to the foe, ignoring his clash card.",,29,Far-Reaching Strikes; Kicking Flurry; Coiled Whip Cannon
+Does not count for disrupts,keyword,The card is ignored for triplets and straights - for both players.,,19,Flowing Strikes; Deep Breath; Fist of Primal Surge
+Counts as a technique,keyword,"A move treated as a technique: full damage against moves, damage = its value.",,16,Flowing Strikes; Iron Counter; Fist of Inner Unity
+Search,keyword,Find a matching card in deck and discard and take it.,,9,Little Idea; Drunk Past Pain; Trading Toasts
+Hidden / face down,rule,Hidden clash cards are unknown and count for nothing until flipped; flipping counts as playing them.,,8,Covering Hand; Showy Form; Blinding Powder
+Suit Assign (Emei),keyword,Emei techniques force you to set a suit when played.,8 cards,33,Sweep and Split Elbow; Rib Cracker; Swift Gut Punch
+Yin / Yang hand (Taiji),state,"Alternating round states (Yin even, Yang odd) that switch Taiji powers on.",,41,Silk-Reeling Force; Dantian Rotation; Borrowed Force
+Drunken Fist forms,state,"Each 9 adds a form stack (Worm, Rooster, Tiger, Staff); only the top one works.",4 forms,22,Drunken Fist; Drunken Fist I (Worm); Drunken Fist II (Rooster)
+Dice,rule,Shifting Hands rolls a 1-10 die for gambles.,1-10,15,Turning the Benches; Cicada Escape; Pilfer Move
+Counter tokens,state,"Some principles bank counters (Body Conditioning, Deceptive Opening, Hold the Line).",,4,Body Conditioning; Hold the Line I; Self Theft II
+Shield,resource,Boss-only full-health shields that each disrupt breaks.,1-3,5,Iron Tower I; Iron Tower II; Iron Tower III
+Generated card,rule,Bosses lay fixed cards made by their rules (a set clash value or a technique) - the readable telegraph of the run mode.,,11,Sheathed Blade; Staff Dance; Yang Hand Knife
+Run coins,resource,"Run currency for shops, events and upgrades.",relics 1-6; card 1-5; style reforge 6,,
+Experience,resource,Run events give 1-2 experience.,1-2 per event,,
+Relic,card type,"Run-only passives by family: weapons by suit (spear Fist, saber Palm, staff Leg, hammer Elbow), swords (timing), armour, hidden weapons (disrupt), banners (stance/draw), medicine (HP).","136 in code, 150 in the run table; R/SR/UR",,

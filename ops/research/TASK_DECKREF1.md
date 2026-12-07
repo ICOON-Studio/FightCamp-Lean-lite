@@ -85,3 +85,14 @@ designers built on purpose, note the numbers that make them work, then ask what 
 
 ## Prefab check
 None: this is a read.
+
+## Worker D - MMA Arena (added S606, owner: "yes add it i instaaled use rea on all if need")
+Slug `mmaarena`, folder E:/SteamLibrary/steamapps/common/MMA Arena (Steam app 1047380). It was downloading when you were
+launched: wait until `E:/SteamLibrary/steamapps/appmanifest_1047380.acf` shows "StateFlags" "4" (check every 2 minutes, at
+most 90 minutes; then work with what is on disk and say so). REA is allowed on it (the owner's words above). What we know:
+CARDREF1 section 2 (rules and fixed numbers read on 22 Nov); the move VALUE table was not in the local files then - look again
+(game data, asset bundles, StreamingAssets, and any cache the game keeps under %USERPROFILE%/AppData/LocalLow or /Roaming).
+It is an ONLINE game: no runtime hooking, no network capture, no launching it (an account and its server are involved). If the
+values are not on disk, list every move with discipline, target, position, level and secondary effect, and leave the value
+cells empty with "server-side" in the notes. Last line `DECKREF1 MMAARENA DONE`. Do not touch the workbook: Claude rebuilds it
+(add `('mmaarena', 'MMA Arena', 'Arena')` to GAMES in docs/deckref/build_workbook.py only if asked).

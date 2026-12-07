@@ -1,0 +1,12 @@
+id,name,hp,room_type,acts,encounters,moves,intent_kinds,move_count,pattern
+coach-1,Coach lesson 1,reduced,tutorial,single player,coach-1,scripted cards,attack card shown; mode hidden,scripted,teaches feint/full power reading
+coach-3,Coach lesson 3,reduced,tutorial,single player,coach-3,scripted cards,attack card shown; mode hidden,scripted,teaches reactions
+match-3,Ladder bout 3,60 HP / 60 head / 80 SP,ladder,single player,match-3,baseline AI deck,"card shown, mode hidden",deck,baseline AI
+match-4,Ladder bout 4 (+4a/4b/4c branches),file values,ladder,single player,"match-4, 4a, 4b, 4c",baseline AI deck,"card shown, mode hidden",deck,branch picks the next foe
+match-5,Ladder bout 5 (5a/5b/5c),file values,ladder,single player,"match-5a, 5b, 5c",baseline AI deck,"card shown, mode hidden",deck,branch
+match-6,Ladder bout 6,file values,ladder,single player,match-6,baseline AI deck,"card shown, mode hidden",deck,longest script
+match-7,Ladder bout 7,file values,ladder,single player,match-7,baseline AI deck,"card shown, mode hidden",deck,
+match-8,Ladder bout 8 (8a/8b/8c),file values,ladder,single player,"match-8a, 8b, 8c",baseline AI deck,"card shown, mode hidden",deck,final branches
+chris-spar,Spar with Chris,file values,spar,single player,chrisSpar,scripted,"card shown, mode hidden",scripted,sparring partner
+ascent,Champion's Ascent foe,base 100 +/- boosters,endless,single player,infinite L10-L100,baseline deck + boosters,"card shown, mode hidden",deck,stats scale by boosters
+ai-baseline,Baseline AI (how every foe thinks),n/a,AI,all,opponents/baseline,"attack, predict, react, surprise, habits modules","no telegraph: you see the attack card, never the mode",5 modules,keeps habits you can read; records your play

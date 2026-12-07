@@ -194,25 +194,35 @@
   },
   "DECKREF1_STS2": {
    "id": "DECKREF1_STS2",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c10 of S606, main, own folder docs/deckref)",
    "started": "2026-12-07T11:58",
    "eta": "2-4 h",
    "title": "Break down Slay the Spire 2: every card, mechanic, synergy, progression -> CSVs + REPORT (read-only)",
    "brief": "ops/research/TASK_DECKREF1.md",
-   "note": "owner S606: 'break down breachway and slay the spaire 2 and kungfu cqard ... make an excel'; worker C (MMC + Kungfu Card) waits for a free slot (cap 3)"
+   "note": "landed 59f0a75b3: 596 cards, 69 mechanics, 26 synergies, 53 progression, 121 enemies"
   },
   "DECKREF1_BREACHWAY": {
    "id": "DECKREF1_BREACHWAY",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c11 of S606, main, own folder docs/deckref)",
    "started": "2026-12-07T11:58",
    "eta": "2-4 h",
    "title": "Break down Breachway: every card, mechanic, synergy, progression -> CSVs + REPORT (read-only)",
    "brief": "ops/research/TASK_DECKREF1.md",
-   "note": "owner S606: 'break down breachway and slay the spaire 2 and kungfu cqard ... make an excel'; worker C (MMC + Kungfu Card) waits for a free slot (cap 3)"
+   "note": "landed d5fb2ad48: 1,713 cards (2,172 defs), 59 mechanics, 20 synergies, 124 progression, 228 enemies"
+  },
+  "DECKREF1_MMC_KUNGFU": {
+   "id": "DECKREF1_MMC_KUNGFU",
+   "status": "landed",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c12 of S606)",
+   "started": "2026-12-07T12:28",
+   "title": "Break down Mixed Martial Cards + Kungfu Card",
+   "brief": "ops/research/TASK_DECKREF1.md",
+   "note": "MMC 187 cards / 36 mechanics / 14 synergies; Kungfu Card 1,366 card ids / 28 / 11; workbook docs/deckref/DECKREF1_breakdown.xlsx (24 tabs) + LESSONS.md"
   }
  },
  "codex_budget": {

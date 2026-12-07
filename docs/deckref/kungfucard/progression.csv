@@ -1,0 +1,23 @@
+layer,item,what,numbers
+duel,Setup,"Pick a school, 2 of its 8 principles and 5 of its 8 techniques; shared 52-card deck.","HP 30; hand 5; settings file: principles 2, techniques 4-5"
+duel,Round,Draw to 5; up to 3 clashes; resolve left to right; disrupts cut the round.,3 clashes
+duel,Modes,"Single, tutorial, normal match, ranked, run (rogue), arcade.",6 modes
+duel,Tutorial,Seven tutorial houses set HP low to teach one rule each.,tutorial HP 1-15
+school,Schools,"Nine schools, each 8 principles + 8 techniques + a school card; one empty school slot.","9 schools, 145 school cards"
+run,Structure,A run crosses 10 regions of China; each region has a special event pool and a boss pair; the final region has fixed day events.,regions 1-9 + final (days 3 and 4 fixed)
+run,Events,"Event cards with branches; results: get card, upgrade, heal, relic, coins, shop, sell, extra card, experience, reforge, month reward.","284 events: 220 normal, 64 rare; 84 with branches; 29 in the common pool"
+run,Event results,Counts by result type.,"none 84, card 48, upgrade 35, exp 30, heal 30, shop 15, relic 13, extra card 12, coins 7, sell 6, reforge 2, month reward 2"
+run,Heal,Heal events.,"2, 4 or 6 HP"
+run,Event costs,Some branches cost coins.,1-7 coins
+run,Experience,Events grant experience.,1-2
+run,Shop,"Shops offer three slots: relics by family or rarity, or cards.",cards 1 or 5 coins; relics 0-10; some all-UR shops
+run,Style reforge / card upgrade,Upgrade events change a card to its upgraded run form or reforge the style.,style cost 6
+run,Upgraded techniques,Each run technique has a +version with more damage.,"e.g. 7 -> 10, 6 -> 9"
+run,School fusion,Run principles have versions for pairing with each other school (plus an empty slot).,68 run principles x 11 forms = 748
+relic,Relic table,Relics with family and rarity tags and a price; many have a 2nd upgraded form.,"150 in the run table (136 with text); R 60, SR 57, UR 19"
+relic,Prices,Shop price by rarity.,"R 2-3, SR 2-3, UR 4-6"
+relic,Families,"Spear (Fist) 16, saber (Palm) 16, staff (Leg) 17, hammer (Elbow) 17, sword 21, armour 21, hidden weapon 11, banner 10, medicine 7.",tags M/D/G/C/P/FJ/AQ/HL/YP
+relic,Slot tags,"Weapon relics are tagged by the clash they help: first, middle, last or every clash.",DBQ 12 / ZBQ 12 / CBQ 12 / TBQ 51
+boss,Bosses,"Two bosses a region; each boss has 3-6 rule principles and tiered copies (I, II, III) for harder runs.","19 boss sets, 115 boss cards"
+meta,Arcade,Arcade ladder with first-win awards and a final enemy.,"ArcadeData: firstAwards, enemys, endEnemy"
+meta,Ranked and collection,"Online ranked with titles, avatars, card skins, music packs, arenas; quests and a ""mouth mission"" list.",64 titles; 15 quests

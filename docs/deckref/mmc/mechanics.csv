@@ -1,0 +1,37 @@
+name,kind,what_it_does,numbers,cards_using,best_examples
+Health (HP),resource,Main health; reaching 0 is a knockout. Most strikes take HP.,100 base; boosters +/-20 a point,all attacks,Roundhouse kick to the body; Hook to the Head (Right); Calf Kick
+Head health (HHP),resource,Separate head bar; head shots take it; 0 = knockout. Below 50% gives Concussion.,100 base; head shots 4-25 (most 6-8),25,Tornado Kick (20); Spinning Hook Kick (15); Birthday Punch (12)
+Stamina (SP),resource,Pays for every card; body shots drain it; empty stamina in a submission loses; big overkill can body-KO.,100 base; card costs 0-7 (35 at most for one counter); rest gives ~30 back,all,Double Leg Takedown (6); Back Kick to the Body (4); Jab to the Face (2)
+Grappling resource (GR),resource,Ground health: submissions and squeezes drain it; 0 = tapped.,10 base (12 with Elite Wrestler); subs take 2-8,26,"_0xaf01e0.NsWCB(""Apply Pressure (""+_0x40e776,')'); Counter Quillotine; Armbar"
+Position score (PS),resource,Who is winning the ground position; position cards and reversals move it.,reversals set it to 2 or 5; 5+ on bottom = Guard Passed,16,Double Leg Takedown; Single Leg Takedown; Hip Throw
+Control score (CS),resource,Who controls the ground; control cards raise it; failed subs and passes cost it.,-4 = Not in Control (all foe attacks unblockable),13,Break Down the Guard; Break Posture; Create a Frame
+Initiative,rule,"One fighter attacks; a defended attack hands the lead over, an undefended one keeps it; a landed counter steals it.",Combo keeps it even when blocked,5,Spin Move; Pursue; Full Focus Block
+Attack mode,rule,"Each attack is laid with a hidden mode: normal, full power or feint. Defender sees the card, never the mode.",full power = 2x damage (Gambler: 1-3x),7,Spin Move; Tornado Kick; Question Mark Kick
+Feint outcomes,rule,Defending a feint = Off Rhythm; countering a feint = Wide Open; calling it (no bite) = attacker loses the lead.,statuses last to end of next turn,7,Spin Move; Tornado Kick; Question Mark Kick
+Reaction windows,rule,"Defender may predict (before seeing the card), then react, then both get a short surprise window.",about 20 s a window (10-30),4,Disengage; Step-in Counter; Simultaneous Exchange
+Exchange,rule,A run of turns between rests; each extra turn makes attacks cost more SP. Some cards jump it 2 turns.,cost multiplier 1 (perk/strategy can halve),3,Hands Tied; Hang On; Impede Momentum
+Rest,rule,"Break between exchanges: pick a coach strategy and a coach action, regain stamina; some statuses end.",~30 SP back (Well-conditioned +10),26 coach items,Massage; Patching Up; Hunt the Body
+Hand and draw,rule,Hand cap 10; fresh cards drawn each exchange; passing on the first turn costs a draw (Inactivity).,hand cap 10; Keep It Simple -4 hand +1 draw,8,Disengage; Scramble; Make Adjustments
+Destroy pile,rule,Cards can be destroyed (exiled) mid-bout - deck thinning inside one fight.,Make Adjustments up to 3; Feedback 3,6,Liver Shot; Chin Check; Make Adjustments
+Ending,rule,"KO (HP or head), body knockout, submission, or the clock: then judge points.",judge points from any damage; Tough Front +25%,,Tough front
+Combo,keyword,Attack keeps the initiative even when blocked (unless you got hit).,13 cards,13,Hook to the Body (Left); Hook to the Body (Right); Uppercut
+Committed,keyword,Cannot be feinted or thrown full power - an honest big shot.,6 cards,6,Tornado Kick; Superman Punch; Knee to the Head
+Long range,keyword,Counters against it only work as a prediction; Disengage dodges it.,20 cards,20,Tornado Kick; Roundhouse kick to the thigh; Roundhouse kick to the body
+Unstoppable,keyword,Cannot be blocked or countered in the reaction window.,7 cards,7,Uppercut; Back Kick to the Body; Break Down the Guard
+Daze (Stun),status,Cannot play counters or react.,to end of next turn,4,Question Mark Kick; Knee to the Head; Lightning Reflexes
+Cut,status,Bleed HP at each exchange end until the rest.,1 HP a stack; Sharp Knuckles 25%+5%/cut,4,Knee to the Head; Spinning Elbow to the Face; Counter Knee to the Face
+Body injury,status,Each stack: lose 1 more SP from body shots; -1 at rest.,stacks; Knee to Body doubles them on the ground,10,Roundhouse kick to the body; Hook to the Body (Left); Hook to the Body (Right)
+Leg injury / Limp / Crippled,status,Leg injury: +1 HP lost per stack from leg shots (never decays). Limp: attacks -1 and no distance. Crippled: attacks cost more SP until rest.,Limp 3 turns at 14+ dmg; Cripple at 15+,3,Roundhouse kick to the thigh; Calf Kick; Leg check
+Off Rhythm,status,"No reaction cards (from biting a feint, or a ground head strike).",to end of next turn,4,Spin Move; Lean Back; Lightning Reflexes
+Wide Open,status,Cannot defend; counters only as prediction (from countering a feint).,to end of next turn,2,Tornado Kick; Duck
+Moment of Weakness,status,Take +50% from attacks and counters.,1 turn,,
+Dodged,buff,After a dodge; Ninja perk makes your attacks unblockable while it lasts.,,2,Slip; Duck
+Opportunity,buff,After blocking or escaping a submission: a window to act.,,7,Block Arm Submission; Block Leg Submission; Block Neck Submission
+Concussion / In bad shape / Out of breath,status,Below 50%: head shots take +50% head; HP below 50% bleeds 1 an exchange; SP below 50% = -1 damage.,thresholds at 50%,automatic,
+Guard Passed / Not in Control,status,Ground states: all your cards +1 SP on bottom at PS 5+; at CS -4 every foe attack is unblockable.,PS 5 / CS -4,16,Double Leg Takedown; Single Leg Takedown; Hip Throw
+Smell Blood / Unpredictable / Might,buff,"Damage bonuses: per foe debuff, per new body part in a row, or a flat %.",+1 per 3 debuffs; +1 per switch; +10%/pt,2,Smell Blood; Unpredictable
+Basic action,keyword,"Always-available weak defence or cycle, not drawn from the deck.",7 basics: blocks 30-50%,7,Flex Quads; Panic Block; Panic Turtle
+Secret until react,keyword,Card is hidden from the foe until the reaction phase.,5 cards (CARDREF1 count),5,
+Stickers,rule,Small marks put on cards in hand (Muay Thai puts a bad one on a foe card).,,1,Muay Thai
+Perk points,resource,Deck-building budget for perks (1-3 each).,"base 4, Proficiency booster +1/pt, cap 10",29,Brawler (3); Iron Chin (2); Ninja (1)
+Skill level,rule,Striking and grappling level 1 or 2 gate which cards a deck may hold.,"S1-S2, G1-G2",all,
