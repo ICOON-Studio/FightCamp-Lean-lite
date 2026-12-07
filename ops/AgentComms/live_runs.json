@@ -161,13 +161,24 @@
   },
   "MMAPORT2": {
    "id": "MMAPORT2",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c7 of S606, wt/mmaport2 branch mmaport2)",
    "started": "2026-12-07T06:52",
    "eta": "3-5 h",
    "title": "The MMA Duel bots in GDScript + the tuned ruleset (rules_v13) loaded as game data, bot for bot with the JS",
-   "brief": "ops/research/TASK_MMAPORT2.md"
+   "brief": "ops/research/TASK_MMAPORT2.md",
+   "note": "S606: merged 79f962431 - 192 bot bouts + 384 rule bouts 0 failures; LOOKAHEAD median 20 ms, max 183 ms"
+  },
+  "MMAWEB1": {
+   "id": "MMAWEB1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c8 of S606, wt/mmaweb1 branch mmaweb1)",
+   "started": "2026-12-07T07:14",
+   "eta": "3-5 h",
+   "title": "Play MMA Duel: a web fight page on the tuned rules (v13), his 4-over-4 board, click the body, v the LOOKAHEAD bot",
+   "brief": "ops/research/TASK_MMAWEB1.md"
   }
  },
  "codex_budget": {
