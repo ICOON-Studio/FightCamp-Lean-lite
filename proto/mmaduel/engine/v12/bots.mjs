@@ -176,7 +176,7 @@ export function makeDefender({ reads = true, oracle = false } = {}) {
         if (st.f[d].token >= 2) { // a spare answer: what comes later is met by the next (perhaps limited) answer
           const lo = A2.laterOpts(st, d, opts);
           let later2 = 0;
-          if (lo.length) for (let t = cur + 1; t < 4; t++) { const s = strip[t]; if (!s || s.tell !== 'ATTACK' || s.resolved) continue; later2 = Math.max(later2, bestReaction(st, a, slotBelief(st, a, t, k), lo).v * (s.card ? 0.95 : 0.8) - 0.5 * (st.rules.answer2Cost || 0)); }
+          if (lo.length) for (let t = cur + 1; t < 4; t++) { const s = strip[t]; if (!s || s.tell !== 'ATTACK' || s.resolved) continue; later2 = Math.max(later2, (bestReaction(st, a, slotBelief(st, a, t, k), lo).v * (s.card ? 0.95 : 0.8) - 0.5 * (st.rules.answer2Cost || 0)) * A2.laterW(st, d, s)); } // ANSWER3: laterW (BX1)
           return now.v - pr > Math.max(0.25, later - Math.max(0, later2)) ? now.iid : null;
         }
         return now.v - pr > Math.max(0.25, later) ? now.iid : null;

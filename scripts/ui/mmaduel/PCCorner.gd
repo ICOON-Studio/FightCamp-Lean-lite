@@ -100,7 +100,7 @@ static func header(holder: Control, s: Dictionary, q, u) -> void:
 		right = "he can answer one of your attacks"
 	elif q != null and (q.t == "read" or q.t == "react"):
 		left = K.bb("HIS TURN", 28, K.HIM_T) + "  answer what you see · click a ? to Read it"
-		right = "one answer covers his whole turn"
+		right = "one answer · a Read earns a second" if int(u.C.rules.get("answersPerTurn", 0)) > 1 else "one answer covers his whole turn"
 	elif q != null and q.t == "discard":
 		left = K.bb("END OF YOUR TURN", 28, K.YOU_T) + "  too many cards in your hand"
 	elif s.over != null:

@@ -203,7 +203,10 @@
    "fighter_kickboxer": "CHOP",
    "fighter_chain_wrestler": "CONTROL",
    "fighter_bjj_technician": "THREAT"
-  }
+  },
+  "answersPerTurn": 2,
+  "answer2Read": 1,
+  "answer2Feed": 1
  },
  "kinds": [
   [

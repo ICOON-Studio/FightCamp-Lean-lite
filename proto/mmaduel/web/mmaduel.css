@@ -346,3 +346,7 @@ svg.armed .zones.art.you .zone:hover .zs { fill: rgba(61, 127, 224, .10); stroke
 .chol { position: absolute !important; right: 3px; bottom: 2px; z-index: 1; filter: drop-shadow(0 0 0 #000); }
 .ocard .chol, .pknown .chol { display: none !important; }
 .ribbon { background: rgba(5, 7, 12, .95); transform: skewX(-8deg); }
+/* ANSWER3: the answer counter 1 -> 2 after a Read (no glow: a plain gold box) */
+.hb2.a3c .a3tag { display: inline-block; margin-left: 10px; padding: 1px 8px; border: 2px solid var(--gold); color: var(--gold); font: 18px Bebas; letter-spacing: 1px; vertical-align: 4px; }
+.hb2.a3c .a3left { display: block; font-size: 14px; color: var(--mut); }
+.a3earn { color: var(--gold); } .pnote.a3sec { color: var(--gold); font-size: 15px; margin: 6px 0 4px; } .pnote.a3hint { color: #ffcf8a; }

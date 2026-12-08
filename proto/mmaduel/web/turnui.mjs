@@ -3,10 +3,11 @@
 import { cardOf, familyOf, oddsFor } from '../engine/v12/odds.mjs';
 import { pmod } from '../engine/v12/state.mjs';
 import { opp } from '../engine/v12/state.mjs';
-import { planOptions, forTarget, targetOpts, bestFor, cardNumbers, whyNot, planAP, planSlots, readOptions, answerOptions, contestView, blindView, answerEffect, targetOf, projections, coverGone } from './options.mjs';
+import { planOptions, forTarget, targetOpts, bestFor, cardNumbers, whyNot, planAP, planSlots, readOptions, answerOptions, contestView, blindView, answerEffect, targetOf, projections, coverGone, chainBlocks } from './options.mjs';
 import { cardFace } from './board.mjs';
 import { soundOn } from './sound.mjs';   // MMAART1: the SOUND button
 import { TARGET, ZONE, FAM, POS, POS_TIP, RES, does, answers } from './words.mjs';
+import { ansState, secondWhy, counterHTML, answerTip } from './answer3.mjs';   // ANSWER3: a Read earns a second answer
 
 const pct = (v) => Math.round(v) + '%';
 const list = (rows, max = 4) => '<div class="olist' + (rows.length > 10 ? ' two three' : rows.length > max ? ' two' : '') + '">' + rows.join('') + '</div>';
@@ -109,7 +110,10 @@ function hint(st, pi, U, short = false) {
 function answerPanel(U, q) {
   const st = q.st, d = q.pi, k = q.k, s = st.plan.cards[k], atk = s.tell === 'ATTACK', rd = q.t === 'read' ? readOptions(st, d, k) : [];
   const head = '<div class="ptitle">HIS SLOT ' + (s.start + 1) + ' · <span class="' + (atk ? 'atk' : 'noatk') + '">' + (atk ? 'ATTACK' : 'NO ATTACK') + '</span></div>';
-  const readLine = rd.length ? '<div class="readline" data-tip="res:READ"><span class="eyei"></span>READ: click a ? above to see his card <b>' + st.f[d].reads + ' left</b></div>' : '';
+  const A = ansState(st.rules, st.f[d]);   // ANSWER3
+  const earnNote = A.on && A.readEarns && !A.earned ? ' · <span class="a3earn">a Read also earns +1 answer this turn</span>' : '';
+  const readLine = rd.length ? '<div class="readline" data-tip="res:READ"><span class="eyei"></span>READ: click a ? above to see his card <b>' + st.f[d].reads + ' left</b>' + earnNote + '</div>'
+    + (U.hints && earnNote && A.used >= 1 ? '<div class="pnote a3hint">HINT: your answer is used - Read a ? to open a second one for this attack</div>' : '') : '';
   if (!atk) return head + '<div class="pnote">Nothing to answer here. GO ON, or Read a later ? first.</div>' + readLine;
   const known = s.revealed, c = known ? cardOf(st, s.iid) : null, opts = q.t === 'react' ? [...new Set(q.opts.map((i) => st.inst[i]))].map((id) => q.opts.find((i) => st.inst[i] === id)) : answerOptions(st, d, k);
   const gone = coverGone(st, d, k);
@@ -135,8 +139,10 @@ function answerPanel(U, q) {
     }
     return '<div class="orow' + (iid === bestA ? ' hinted' : '') + '" data-act="ans:' + iid + '" data-tip="card:' + rc.id + '"><div class="ocard">' + cardFace(rc) + '</div><div class="otext"><div class="on">' + (iid === bestA ? HTAG : '') + rc.name.toUpperCase() + (rc.basic ? ' <small>basic</small>' : '') + '</div><div class="onums" data-tip="res:' + (gv.guard ? 'GUARD' : known ? 'STOPS' : 'FITS') + '">' + nums + '</div></div></div>';
   });
-  const tok = st.f[d].token > 0;
-  return head + intro + readLine + (gone && tok ? '<div class="pwhy">' + gone + '</div>' : '') + (tok ? list(rows, known ? 3 : 4) : '<div class="pwhy">ANSWER USED this turn</div>');
+  const tok = st.f[d].token > 0, why2 = secondWhy(st.rules, st.f[d], chainBlocks(st, d, k));   // ANSWER3: the second answer's why
+  const second = A.on && A.used >= 1 && rows.length ? '<div class="pnote a3sec">SECOND ANSWER · earned by your Read</div>' : '';
+  if (why2 && !rows.length) return head + intro + readLine + '<div class="pwhy">' + why2 + '</div>';
+  return head + intro + readLine + (gone && tok ? '<div class="pwhy">' + gone + '</div>' : '') + second + (tok ? list(rows, known ? 3 : 4) : '<div class="pwhy">ANSWER USED this turn</div>');
 }
 
 // His card's numbers against you at this moment (oddsFor on the live state, the resolver's own function).
@@ -159,7 +165,7 @@ export function rightPanel(U, s, q) {
   if (q && (q.t === 'read' || q.t === 'react')) {
     const st = q.st, d = q.pi;
     const tl = st.plan.cards[q.k].tell === 'ATTACK';
-    return '<div class="hisbox"><div class="hb1">HIS TURN</div><div class="hb3 ' + (tl ? 'atk' : '') + '">SLOT ' + (st.plan.cards[q.k].start + 1) + ' · ' + (tl ? 'ATTACK' : 'NO ATTACK') + '</div><div class="hb2" data-tip="res:ANSWER">YOUR ANSWER <b>' + (st.f[d].token > 0 ? 'READY' : 'USED') + '</b></div>'
+    return '<div class="hisbox"><div class="hb1">HIS TURN</div><div class="hb3 ' + (tl ? 'atk' : '') + '">SLOT ' + (st.plan.cards[q.k].start + 1) + ' · ' + (tl ? 'ATTACK' : 'NO ATTACK') + '</div>' + counterHTML(st.rules, st.f[d])
       + '<div class="hb2" data-tip="res:READ">READS <b>' + st.f[d].reads + '</b></div>'
       + (tl ? '<span class="btn take" data-act="take" data-tip="res:TAKE">TAKE IT</span><div class="hb4">no answer - keep it for a later attack</div>' : '<span class="btn go" data-act="goon" data-tip="res:GOON">GO ON</span>') + '</div><div class="rbtns">' + speed + '</div>';
   }
@@ -171,7 +177,7 @@ export function rightPanel(U, s, q) {
 export function tipFor(U, key) {
   const [kind, a, b, c] = key.split(':');
   if (kind === 'res') {
-    const X = { ...RES, TURNS: { name: 'TURNS', does: 'Each round both men get 4 turns, one after the other (blue yours, red his).', get: '' },
+    const X = { ...RES, ...(answerTip(U.C.rules) ? { ANSWER: answerTip(U.C.rules) } : {}), TURNS: { name: 'TURNS', does: 'Each round both men get 4 turns, one after the other (blue yours, red his).', get: '' },
       JUDGES: { name: 'THE JUDGES', does: 'Three judges score each round: damage, knockdowns, takedowns, positions, submission attempts. A level round goes to raw damage, then control, then momentum.', get: '' },
       SPEED: { name: 'SPEED', does: 'How fast the cards play out. Space skips ahead.', get: '' },
       SOUND: { name: 'SOUND', does: 'The bell, the punches, the blocks, the misses and the crowd. Click to turn it on or off; the page remembers.', get: '' },

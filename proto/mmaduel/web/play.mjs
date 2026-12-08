@@ -12,6 +12,7 @@ import { initTips, hideTip } from './tip.mjs';
 import { initFx, ribbon, floatNum, wait, clearRibbons, setSpeed } from './fx.mjs';
 import { VERSION, CHANGES } from './version.mjs';
 import { cells, leftPanel, rightPanel, tipFor, numLine } from './turnui.mjs';
+import { ansState } from './answer3.mjs';   // ANSWER3: a Read earns a second answer
 import { pickHTML, endHTML } from './screens.mjs';
 import { initHudEdit } from './hudedit.mjs';
 import { initHelp } from './help.mjs';
@@ -243,12 +244,13 @@ function apply(ev, s, quiet) {
 // ---- drawing one moment
 function labels(s, q) {
   const H = U.human, f = s.f;
-  const tok = (p) => (s.plan && s.plan.pi !== p ? '<i class="shield' + (f[p].token > 0 ? ' on' : '') + '" data-tip="res:ANSWER"></i>' : '');
+  const tok = (p) => { if (!s.plan || s.plan.pi === p) return ''; const a = ansState(U.R, f[p]);   // ANSWER3: one shield an answer this turn, lit while left
+    return Array.from({ length: a.max }, (_, i) => '<i class="shield' + (i < a.left ? ' on' : '') + '" data-tip="res:ANSWER"></i>').join(''); };
   return ['<b>HIM</b>' + tok(1 - H) + '<span data-tip="res:READ">' + f[1 - H].reads + ' READ</span>', '<b>YOU</b>' + tok(H) + '<span data-tip="res:READ">' + f[H].reads + ' READ</span>'];
 }
 function header(s, q) {
   if (q && q.t === 'commit') return '<span class="you">YOUR TURN</span> click his head, body or legs · the floor to step · yourself to set up<span class="r">he can answer one of your attacks</span>';
-  if (q && (q.t === 'read' || q.t === 'react')) return '<span class="him">HIS TURN</span> answer what you see · click a ? to Read it<span class="r">one answer covers his whole turn</span>';
+  if (q && (q.t === 'read' || q.t === 'react')) return '<span class="him">HIS TURN</span> answer what you see · click a ? to Read it<span class="r">' + (U.R.answersPerTurn > 1 ? 'one answer · a Read earns a second' : 'one answer covers his whole turn') + '</span>';
   if (q && q.t === 'discard') return '<span class="you">END OF YOUR TURN</span> too many cards in your hand';
   if (s.over) return '<span>THE FIGHT IS OVER</span>';
   return s.active === U.human ? '<span class="you">YOUR CARDS</span>' : '<span class="him">HIS CARDS</span>';

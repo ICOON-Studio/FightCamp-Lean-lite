@@ -24,6 +24,10 @@ import { hashSeed } from '../engine/rng.mjs';
 import { buildContent, applyRulings } from './loader.mjs';
 import { Duel, FIGHTERS } from './duel.mjs';
 import { planOptions, readOptions, answerOptions, contestView, cardNumbers, projections } from './options.mjs';
+import * as A2 from '../engine/answer2/a2.mjs';                 // ANSWER3: the second answer (a Read earns it)
+import { ansState, counterHTML, answerTip } from './answer3.mjs';
+import { HOW_TO_PLAY } from './words.mjs';
+const A3N = { second: 0, open: 0 };
 
 const BASE = loadV13();
 const RULINGS = JSON.parse(readFileSync(new URL('../engine/rulings.json', import.meta.url), 'utf8'));
@@ -83,7 +87,16 @@ function checkDefence(q, tag) {
   for (const t of rs) { const j = P.cards.findIndex((x) => t >= x.start && t < x.start + x.width); ok(j >= k && !P.cards[j].revealed, tag + ' read slot ' + t); }
   ok(st.f[d].reads <= 0 || rs.length === P.cards.filter((x, j) => j >= k && !x.revealed).length, tag + ' read slots missing');
   // (b) answers == the engine's reactOptions (by card id), and (at react) == the engine's offered opts
-  const ans = answerOptions(st, d, k), eng = st.f[d].token > 0 ? sigOpts(st, d, c, reactOptions(st, d)) : []; // the engine's resolveSlot: sigOpts(reactOptions)
+  let eng = st.f[d].token > 0 ? sigOpts(st, d, c, reactOptions(st, d)) : []; // the engine's resolveSlot: sigOpts(reactOptions)
+  if (A2.on(st) && eng.length) eng = A2.filter(st, d, eng, c); // ANSWER3: + the second answer's limits (a Read earns it)
+  const ans = answerOptions(st, d, k);
+  // ANSWER3 (d): the counter - ANSWERS 1 until a Read this turn, then 2 with the READ: +1 ANSWER tag; a second answer is offered
+  // only once it is earned, and the page then lists it
+  if (A2.on(st) && s.tell === 'ATTACK') {
+    const A = ansState(st.rules, st.f[d]), html = counterHTML(st.rules, st.f[d]);
+    ok(A.max === (st.f[d].a2read ? 2 : 1) && html.includes('ANSWERS <b>' + A.max + '</b>') && html.includes('READ: +1 ANSWER') === !!st.f[d].a2read, tag + ' counter ' + A.max + ' / ' + html);
+    if (A.used >= 1) { A3N.second++; if (st.f[d].a2read && ans.length) A3N.open++; ok(!ans.length || st.f[d].a2read, tag + ' a second answer offered without a Read'); }
+  }
   const ids = (l) => [...new Set(l.map((i) => st.inst[i]))].sort().join(',');
   ok(ids(ans) === ids(eng), tag + ' answers ' + ids(ans) + ' v ' + ids(eng));
   if (q.t === 'react') ok(ids(ans) === ids(q.opts), tag + ' answers v opts');
@@ -203,6 +216,11 @@ for (let i = 0; i < 16; i++) {
 }
 // REVIEWFIX1 (S608): the REVIEW608 defects (check_fix1.mjs)
 { const { checkFix1 } = await import('./check_fix1.mjs'); const n = checkFix1(C, ok); console.log('REVIEWFIX1: ' + JSON.stringify(n)); }
+// ANSWER3 (S608): the ruling is on (rulings.json), the page met second-answer windows and opened the earned ones; the words say it
+ok(C.rules.answersPerTurn === 2 && C.rules.answer2Read === 1, 'ANSWER3: the ruling answersPerTurn 2 + answer2Read 1 is on');
+ok(A3N.second > 0 && A3N.open > 0, 'ANSWER3: second-answer windows ' + A3N.second + ', opened after a Read ' + A3N.open);
+ok(HOW_TO_PLAY.some(([k, t]) => k === 'HIS TURN' && /SECOND answer/.test(t)) && /SECOND answer/.test(answerTip(C.rules).does), 'ANSWER3: HOW TO PLAY "HIS TURN" and the ANSWER tooltip name the second answer');
+console.log('ANSWER3 PAGE: second-answer windows ' + A3N.second + ', opened after a Read ' + A3N.open);
 console.log('bouts', bouts, '| logs equal to runMatch', sameLogs + '/' + bouts, '| first-card hit v logged ODDS', oddsLog, '|', ((Date.now() - t0) / 1000).toFixed(1) + 's');
 for (const f of fails) console.log('FAIL', f);
 console.log('MMAWEB CHECK: ' + pass + '/' + total + (V15 ? ' (rules v15)' : ''));

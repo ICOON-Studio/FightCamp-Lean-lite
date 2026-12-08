@@ -87,7 +87,7 @@ export const HOW_TO_PLAY = [
   ['YOUR TURN', 'Click his head, body or legs on the stage to attack there, the floor to step, yourself to set up. Your cards go on the strip: 3 places, 3 points.'],
   ['CARDS', 'Each card costs points (gold) and breath (green). Out of breath = fatigue. You draw 2 a turn and keep 7.'],
   ['GO', 'GO (or Space) plays your strip left to right. Each card can land, miss, be answered, or fizzle if the fight moved. To pass, click PASS: Space with an empty strip does nothing.'],
-  ['HIS TURN', 'His cards show as ?. You see only ATTACK or NO ATTACK. You have ONE answer for his whole turn: use it, or TAKE IT and wait for a bigger attack.'],
+  ['HIS TURN', 'His cards show as ?. You see only ATTACK or NO ATTACK. You have ONE answer for his whole turn: use it, or TAKE IT and wait for a bigger attack. Read one of his ? and you earn a SECOND answer for that turn (ANSWERS 1 -> 2).'],
   ['READ', 'Click a ? to Read it and see the exact card. After a Read, the right answer card (not Basic Cover) is a sure stop and hits him back. Earn Reads with Study Him.'],
   ['STATUS', 'Damage brings statuses (rattled, winded, limping, gassed). Hover anything - every word and number explains itself.'],
   ['HINT', 'HINT (bottom right) shows the card and the answer the computer would pick. Off, you choose everything yourself.'],
@@ -124,7 +124,7 @@ export const RES = {
   LEGS: { name: 'LEGS', does: '0 = stoppage. Half or less: limping (steps back +1 breath, slips -1).', get: '' },
   AP: { name: 'ACTION POINTS', does: 'A turn holds 3 points of cards on 3 slots; a 2-point card takes 2 slots.', get: 'Every turn.' },
   // V15MIX1: the Guard answer (rules_v15.json guardPool / guardPerHit / guardCtrl)
-  GUARD: { name: 'GUARD', does: 'Your third kind of answer. It puts a Guard of 3 on your whole body for his whole turn: every hit that lands loses 1 damage and the Guard loses 1, until it is empty. A takedown or a submission into it is 2 harder and also uses 1. What is left goes away when his turn ends.', get: 'Answer one of his attacks with GUARD (it uses your one answer, like Basic Cover). Best against many small hits; Basic Cover is better against one big shot.' },
+  GUARD: { name: 'GUARD', does: 'Your third kind of answer. It puts a Guard of 3 on your whole body for his whole turn: every hit that lands loses 1 damage and the Guard loses 1, until it is empty. A takedown or a submission into it is 2 harder and also uses 1. What is left goes away when his turn ends.', get: 'Answer one of his attacks with GUARD (it uses an answer, like Basic Cover). Best against many small hits; Basic Cover is better against one big shot.' },
   // S607 owner: "check if the tooltip explains everything and all rules are clear for unexperienced players" - the words a
   // new player met with no tip: the position box, the odds on the cards and answers, the four buttons, the log.
   RANGE: { name: 'RANGE', does: 'How far apart you stand. Each strike reaches only some ranges (shown on the card): a jab reaches LONG and MID, a hook only CLOSE. Step cards (click the floor) change it.', get: '' },
@@ -137,7 +137,7 @@ export const RES = {
   FITS: { name: 'FITS / STOPS', does: 'You cannot see his card. FITS: the chance your answer is the right kind for it (a parry stops punches, not takedowns). STOPS: the chance it stops the attack fully. Read the ? first to know.', get: '' },
   STOPS: { name: 'STOP CHANCE', does: 'Against the card you see: the chance your answer stops it fully, or only partly (less damage). SURE STOP: after a Read the right answer always stops it. +N BACK: damage your answer does to his head.', get: '' },
   GO: { name: 'GO / PASS', does: 'GO plays the cards on your strip, left to right. Each can still miss, be answered, or fizzle (do nothing) if the fight moved. PASS plays nothing this turn (a click only: Space never passes).', get: '' },
-  TAKE: { name: 'TAKE IT', does: 'Do not answer this attack. Your one answer stays for a later attack of this turn.', get: '' },
+  TAKE: { name: 'TAKE IT', does: 'Do not answer this attack. Your answer stays for a later attack of this turn.', get: '' },
   GOON: { name: 'GO ON', does: 'Let this card play. It is not an attack, so there is nothing to answer.', get: '' },
   FLOG: { name: 'FIGHT LOG', does: 'Every card played, by whom, and what it did. HE = him, YOU = you. Scroll to see older turns.', get: '' },
   CAGE: { name: 'CAGE PRESSURE', does: 'On the cage he cannot step back at 3; Cage Cut cards need it.', get: 'Cage Cut and landed pushes; stepping off or Pivot Out takes it away.' },

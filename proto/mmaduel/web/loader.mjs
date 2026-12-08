@@ -22,9 +22,11 @@ export function buildContent(rulesJson, contentJson) {
 
 // The owner's rulings (engine/rulings.json) on top of a loaded ruleset: the same keys, his values. check_web applies them to the
 // engine's content too, so the page and the engine still agree card for card.
+// ANSWER3: the measured engine keys a rules file does not carry (off when absent) may come from rulings.json too.
+export const RULING_KEYS = ['answersPerTurn', 'answer2Read', 'answer2Chain', 'answer2Feed'];
 export function applyRulings(C, rulingsJson) {
   if (!rulingsJson || !rulingsJson.rules) return C;
-  for (const k of Object.keys(rulingsJson.rules)) if (!(k in C.rules)) throw new Error('rulings.json: unknown rule key ' + k);
+  for (const k of Object.keys(rulingsJson.rules)) if (!(k in C.rules) && !RULING_KEYS.includes(k)) throw new Error('rulings.json: unknown rule key ' + k);
   return { ...C, rules: { ...C.rules, ...rulingsJson.rules } };
 }
 

@@ -10,6 +10,7 @@ const J := preload("res://scripts/rules/mmaduel/MDJudges.gd")
 const RES := preload("res://scripts/rules/mmaduel/MDResolve.gd")
 const G15 := preload("res://scripts/rules/mmaduel/MDGuard.gd")
 const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
+const A2 := preload("res://scripts/rules/mmaduel/MDAnswer2.gd")   # ANSWER3: a Read earns a second answer
 const KEEP := ["TAKEDOWN", "PULL_GUARD", "GROUND", "SUB", "FOLLOW", "CLINCH"]
 
 
@@ -50,6 +51,8 @@ static func start_activation(st: Dictionary) -> void:
 	f.focus = 0
 	f.lastFamily = null
 	o.token = 1
+	if A2.on(st):
+		A2.turn_start(st, o)   # ANSWER2/3: answersPerTurn tokens
 	if G15.on(st):
 		G15.turn_start(st)   # GUARDPOOL1: last turn's pool is lost, the passive pool is set
 	if st.log != null:

@@ -5,10 +5,13 @@ extends RefCounted
 const TX := preload("res://scripts/ui/mmaduel/PCText.gd")
 const W := preload("res://scripts/ui/mmaduel/PCWords.gd")
 const S := preload("res://scripts/rules/mmaduel/MDState.gd")
+const A3 := preload("res://scripts/ui/mmaduel/PCAnswer3.gd")
 
 
 static func _res(u, a: String):
 	var X = TX.RES.get(a)
+	if a == "ANSWER" and A3.answer_tip(u.C.rules) != null:
+		X = A3.answer_tip(u.C.rules)   # ANSWER3: a Read earns a second answer
 	match a:
 		"TURNS":
 			X = {"name": "TURNS", "does": "Each round both men get 4 turns, one after the other (blue yours, red his).", "get": ""}

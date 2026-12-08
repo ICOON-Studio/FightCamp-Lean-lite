@@ -53,12 +53,13 @@ None: assets and renders; nothing here feeds back into the rules or the fight's 
 No downloaded or generated glove / gear meshes or textures (his rule), no Ludo, no glow. No rules / engine change. Never
 `git add -A`. Godot through `ops/Tools/godot_slot.py`, one job at a time; windowed only on the hidden desktop; Blender headless
 (`"C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" --background --python <script>`); the watchdog before each render
-batch (RED = stop). E: is low (~14 GB): dumps to E:/FightCamp/wt_tmp/MMAGEAR1/, deleted at the end. Another worker (GROUNDART1) is
-rendering the ground frames at the same time: do not touch proto/mmaduel/web/stage*.mjs, img/ground/ or its tools.
+batch (RED = stop). E: is low (~14 GB): dumps to E:/FightCamp/wt_tmp/MMAGEAR1/, deleted at the end. Another worker (TOURNEY1B) is changing the page's turn UI and stage at the same time: do not touch proto/mmaduel/web/stage*.mjs,
+turnui.mjs, words.mjs, version.mjs or scripts/ui/mmaduel/ in stage 1. The ground frames (img/ground/, merged S608) are re-rendered in
+stage 2 with the kit, by the same tools (tools/groundart1_render.gd).
 
 ## Work
-A NEW worktree `E:/FightCamp/wt/mmagear1`, branch `mmagear1`, from origin/main, seeded first
-(`ops\Tools\seed_godot_cache.ps1 -Worktree E:\FightCamp\wt\mmagear1`). Commit by explicit paths, push the branch, never merge.
+The EXISTING worktree `E:/FightCamp/wt/groundart1` (GROUNDART1B is merged; E: is too full for a new one): `git fetch
+--no-write-fetch-head origin`, then `git switch -c mmagear1 origin/main` there. Commit by explicit paths, push the branch, never merge.
 
 ## Contract
 - OWNS: assets/models/gloves/mma_glove*.glb, assets/models/gloves/CREDITS.md, tools/mmagear1_*.py, tools/mmagear1_*.gd,

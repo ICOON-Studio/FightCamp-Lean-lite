@@ -9,6 +9,7 @@ const O := preload("res://scripts/rules/mmaduel/MDOdds.gd")
 const SL := preload("res://scripts/rules/mmaduel/MDSlot.gd")
 const V := preload("res://scripts/rules/mmaduel/MDView.gd")
 const G15 := preload("res://scripts/rules/mmaduel/MDGuard.gd")
+const A2 := preload("res://scripts/rules/mmaduel/MDAnswer2.gd")   # ANSWER3: a Read earns a second answer
 
 const CARD_COST := 0.7
 
@@ -254,6 +255,8 @@ static func def_read(st: Dictionary, d: int, k: int, reads: bool, oracle: bool):
 		if s == null or s.card != null or s.tell != "ATTACK":
 			continue
 		var v: float = voi(st, a, slot_belief(st, a, t, k, false), opts) * (1.0 if t == cur else 0.7)
+		if A2.on(st) and st.rules.get("answer2Read", 0) and A2.used(st, d) >= 1 and not st.f[d].get("a2read", false):
+			v = maxf(v, best_reaction(st, a, slot_belief(st, a, t, k, false), opts).v * (1.0 if t == cur else 0.7))   # ANSWER2: the Read also opens the second answer
 		if v > bv:
 			bv = v
 			best_t = t
@@ -278,6 +281,19 @@ static func def_react(st: Dictionary, d: int, k: int, opts: Array, oracle: bool)
 		var g = pick_guard(st, a, k, opts, oracle, now.v, later)
 		if g != null:
 			return g
+	if A2.on(st):   # ANSWER2: the same loop, the token count instead of the flag
+		var pr: float = A2.price(st, d)
+		if st.f[d].token >= 2:   # a spare answer: what comes later is met by the next (perhaps limited) answer
+			var lo: Array = A2.later_opts(st, d, opts)
+			var later2: float = 0.0
+			if not lo.is_empty():
+				for t in range(cur + 1, 4):
+					var s2 = strip[t]
+					if s2 == null or s2.tell != "ATTACK" or s2.resolved:
+						continue
+					later2 = maxf(later2, (best_reaction(st, a, slot_belief(st, a, t, k, oracle), lo).v * (0.95 if s2.card != null else 0.8) - 0.5 * float(st.rules.get("answer2Cost", 0))) * A2.later_w(st, d, s2))
+			return now.iid if now.v - pr > maxf(0.25, later - maxf(0.0, later2)) else null
+		return now.iid if now.v - pr > maxf(0.25, later) else null
 	return now.iid if now.v > maxf(0.25, later) else null
 
 
@@ -286,9 +302,13 @@ static func tell_react(st: Dictionary, _d: int, k: int, opts: Array):
 	var strip: Array = V.public_strip(st)
 	var cur: int = V.current_slot(st, k)
 	var s: Dictionary = strip[cur]
+	var cap: int = int(st.rules.answersPerTurn) if A2.on(st) else 1   # ANSWER2: the first N attacks (N = the token count)
+	var seen: int = 0
 	for t in cur:
 		if strip[t] != null and strip[t].tell == "ATTACK":
-			return null
+			seen += 1
+	if seen >= cap:
+		return null
 	if G15.on(st):
 		var g = blind_guard(st, k, opts)
 		if g != null:

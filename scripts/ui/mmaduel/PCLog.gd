@@ -83,7 +83,7 @@ static func lines(log: Array, upto: int, u, snaps = null) -> Array:
 			ans = ("your " if slot.react.p == H else "his ") + nm.call(slot.react.card) + (" (read)" if slot.react.read else "") + ": " + answer_word(slot, C.get(slot.react.card))
 		elif atk and turn != null and not slot.get("fizz", false):
 			if turn.answered:
-				ans = "no answer: he had used his one answer" if mine else "no answer: you had used your one answer"
+				ans = "no answer: he had used his answer" if mine else "no answer: you had used your answer"
 			else:
 				ans = "he did not answer" if mine else "you did not answer"
 		var res_col: Color = K.MUT
@@ -222,7 +222,7 @@ static func lines(log: Array, upto: int, u, snaps = null) -> Array:
 	if open:
 		var j: int = n - 1
 		while j >= 0 and log[j].t != "SLOT":
-			if log[j].t != "READ" and log[j].t != "RXOPP":
+			if log[j].t != "READ" and log[j].t != "RXOPP" and not (log[j].t == "METER" and log[j].get("why") == "read"):   # ANSWER3: a Read's chain link is pending too
 				open = false
 				break
 			j -= 1

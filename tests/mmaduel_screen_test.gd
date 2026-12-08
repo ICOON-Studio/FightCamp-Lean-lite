@@ -349,13 +349,26 @@ func _mmaport4() -> void:
 
 
 ## v0.607.4: after a strip card that could end the fight, a later place offers only cards a still-running fight can play
+static func _head_strike(st: Dictionary) -> bool:
+	for o0 in OP.plan_options(st, 0, []):
+		if o0.card.kind == "STRIKE" and o0.target == "head":
+			return true
+	return false
+
+
 func _options_fix(u) -> void:
-	u.start("fighter_pressure_boxer", "fighter_bjj_technician", "990")
-	var st: Dictionary = u.st
-	var n := 0
-	while u.q != null and not (u.q.t == "commit" and u.q.pi == 0 and st.ground == null and st.kd == null and not st.clinch) and n < 300:
-		u.answer(u.ghost.answer(st, MDRules.pending(st)))
-		n += 1
+	# ANSWER3: the first standing commit of his with a head strike in reach, on the first of a few bouts that has one (the bout's
+	# path moves with the rulings: seed 990 alone no longer reaches one once a Read earns a second answer)
+	var st: Dictionary = {}
+	for seed in ["990", "991", "992", "993", "994"]:
+		u.start("fighter_pressure_boxer", "fighter_bjj_technician", seed)
+		st = u.st
+		var n := 0
+		while u.q != null and not (u.q.t == "commit" and u.q.pi == 0 and st.ground == null and st.kd == null and not st.clinch and _head_strike(st)) and n < 300:
+			u.answer(u.ghost.answer(st, MDRules.pending(st)))
+			n += 1
+		if u.q != null:
+			break
 	if u.q == null:
 		ok(false, "options fix: no standing commit found")
 		return

@@ -1,0 +1,11 @@
+# ANSWER3 one-rep trial: 50 bouts an arm, Boxer v Wrestler, LOOKAHEAD v LOOKAHEAD (node answer3/run_a3.mjs onerep --base v15|v14 --arm X --n 50)
+# stop lines: more than 2 answers in a turn (three), a second answer without a Read (noread), a bout past 24 activations (act)
+ONEREP v15_CTL bouts 50 cap 1 most answers in a turn 1 most activations 24 answers a turn 0.64 second answers a bout 0.00 finishes 22/50 chain feeds a bout 0.00 second answers on a punch a bout 0.00 ok
+ONEREP v15_A2R bouts 50 cap 2 most answers in a turn 2 most activations 24 answers a turn 0.74 second answers a bout 2.46 finishes 20/50 chain feeds a bout 0.00 second answers on a punch a bout 1.48 ok
+ONEREP v15_BX1 bouts 50 cap 2 most answers in a turn 2 most activations 24 answers a turn 0.72 second answers a bout 1.58 finishes 26/50 chain feeds a bout 0.00 second answers on a punch a bout 0.70 ok
+ONEREP v15_BX2 bouts 50 cap 2 most answers in a turn 2 most activations 24 answers a turn 0.76 second answers a bout 1.84 finishes 37/50 chain feeds a bout 3.36 second answers on a punch a bout 1.12 ok
+ONEREP v15_BX3 bouts 50 cap 2 most answers in a turn 2 most activations 24 answers a turn 0.70 second answers a bout 1.46 finishes 32/50 chain feeds a bout 3.86 second answers on a punch a bout 0.48 ok
+ONEREP v15_BX4 bouts 50 cap 2 most answers in a turn 2 most activations 24 answers a turn 0.72 second answers a bout 1.80 finishes 22/50 chain feeds a bout 0.00 second answers on a punch a bout 0.82 ok
+ONEREP v15_BX5 bouts 50 cap 2 most answers in a turn 2 most activations 24 answers a turn 0.75 second answers a bout 2.42 finishes 28/50 chain feeds a bout 0.00 second answers on a punch a bout 1.58 ok
+ONEREP v14_A2R bouts 50 cap 2 most answers in a turn 2 most activations 24 answers a turn 0.74 second answers a bout 2.82 finishes 30/50 chain feeds a bout 0.00 second answers on a punch a bout 1.24 ok
+ONEREP v14_BX2 bouts 50 cap 2 most answers in a turn 2 most activations 24 answers a turn 0.74 second answers a bout 2.92 finishes 28/50 chain feeds a bout 0.00 second answers on a punch a bout 1.30 ok

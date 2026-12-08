@@ -425,7 +425,9 @@
    "started": "2026-12-08T03:08",
    "eta": "3-6 h",
    "title": "The puncher's chance as a rule, measured (Q-436 'Yes, measure it')",
-   "brief": "ops/research/TASK_COMEBACK1.md"
+   "brief": "ops/research/TASK_COMEBACK1.md",
+   "worktree": "E:/FightCamp/wt/answer2",
+   "branch": "comeback1"
   },
   "REVIEW608_FABLE": {
    "id": "REVIEW608_FABLE",
@@ -483,23 +485,27 @@
   },
   "TOURNEY1": {
    "id": "TOURNEY1",
-   "status": "running",
+   "status": "landed",
    "seat": "claude-sdk",
    "agent": "Agent SDK worker, Opus 5.5, API credit budget $40 (PC, background, log E:/FightCamp/tmp/tourney1_sdk.log)",
    "started": "2026-12-08T06:00",
    "eta": "3-6 h",
    "title": "A small tournament on the fixed build: play, rate, bug-test, improve the decks and the fight",
-   "brief": "ops/research/TASK_TOURNEY1.md"
+   "brief": "ops/research/TASK_TOURNEY1.md",
+   "branch": "tourney1",
+   "worktree": "E:/FightCamp/wt/combo1"
   },
   "ANSWER3": {
    "id": "ANSWER3",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c8 of S608, wt/answer2 branch answer3)",
    "started": "2026-12-08T06:01",
    "eta": "3-5 h",
    "title": "A Read earns a second answer: the Boxer fix, then page + game",
-   "brief": "ops/research/TASK_ANSWER3.md"
+   "brief": "ops/research/TASK_ANSWER3.md",
+   "worktree": "E:/FightCamp/wt/answer2",
+   "branch": "answer3"
   },
   "GROUNDART1B": {
    "id": "GROUNDART1B",
@@ -512,6 +518,30 @@
    "brief": "ops/research/TASK_GROUNDART1B.md",
    "worktree": "E:/FightCamp/wt/groundart1",
    "branch": "groundart1b"
+  },
+  "TOURNEY1B": {
+   "id": "TOURNEY1B",
+   "status": "running",
+   "seat": "claude-sdk",
+   "agent": "Agent SDK worker, Opus 5.5, API credit $25 (log E:/FightCamp/tmp/tourney1b_sdk.log)",
+   "worktree": "E:/FightCamp/wt/combo1",
+   "branch": "tourney1",
+   "started": "2026-12-08T08:00",
+   "eta": "2-4 h",
+   "title": "TEST 1.6 on main with the second answer, re-measured; ground HUD bug + double result fixed",
+   "brief": "ops/research/TASK_TOURNEY1B.md"
+  },
+  "MMAGEAR1": {
+   "id": "MMAGEAR1",
+   "status": "running",
+   "seat": "claude-sdk",
+   "agent": "Agent SDK worker, Opus 5.5, API credit $30 (log E:/FightCamp/tmp/mmagear1_sdk.log), stage 1 only",
+   "worktree": "E:/FightCamp/wt/groundart1",
+   "branch": "mmagear1",
+   "started": "2026-12-08T08:00",
+   "eta": "2-3 h",
+   "title": "Our own MMA gloves, bare feet, trunks, a kit per sport - close stills to him first",
+   "brief": "ops/research/TASK_MMAGEAR1.md"
   }
  },
  "codex_budget": {

@@ -9,6 +9,7 @@ const O := preload("res://scripts/rules/mmaduel/MDOdds.gd")
 const RES := preload("res://scripts/rules/mmaduel/MDResolve.gd")
 const G15 := preload("res://scripts/rules/mmaduel/MDGuard.gd")
 const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
+const A2 := preload("res://scripts/rules/mmaduel/MDAnswer2.gd")   # ANSWER3: a Read earns a second answer
 
 
 static func special(st: Dictionary, a: int, c: Dictionary) -> void:
@@ -144,6 +145,8 @@ static func apply_read(st: Dictionary, k: int, sl) -> bool:
 	if j < k or P.cards[j].revealed:
 		return false
 	o.reads -= 1
+	if A2.on(st):
+		A2.read_spent(st, d)   # ANSWER2/3: the Read opens the second answer (BX2: feeds his chain)
 	P.cards[j].revealed = true
 	P.cards[j].readBy = true
 	if j == k:
@@ -182,6 +185,8 @@ static func react_window(st: Dictionary, k: int) -> Array:
 		return []
 	var c: Dictionary = O.card_of(st, s.iid)
 	var opts: Array = SIG.sig_opts(st, d, c, react_options(st, d)) if st.f[d].token > 0 else []
+	if A2.on(st) and not opts.is_empty():
+		opts = A2.filter(st, d, opts, c)   # ANSWER2/3: the second answer's limits
 	if st.log != null:
 		var fit: bool = false
 		var spec: bool = false
@@ -190,7 +195,8 @@ static func react_window(st: Dictionary, k: int) -> Array:
 				fit = true
 				if not O.card_of(st, i).get("basic", false):
 					spec = true
-		S.log_ev(st, "RXOPP", {"p": d, "token": st.f[d].token > 0, "fit": fit, "spec": spec})
+		var tok: bool = st.f[d].token > 0 and (not A2.on(st) or A2.used(st, d) == 0 or opts.size() > 0)
+		S.log_ev(st, "RXOPP", {"p": d, "token": tok, "fit": fit, "spec": spec})
 	return opts
 
 
@@ -205,6 +211,8 @@ static func apply_react(st: Dictionary, k: int, pick, opts: Array) -> void:
 	var rc: Dictionary = O.card_of(st, pick)
 	o.token -= 1
 	o.offBal = false
+	if A2.on(st):
+		A2.answered(st, d)   # ANSWER2/3: count it
 	if st.rules.get("sigStyle"):
 		SIG.sig_reacted(st, d, rc)   # SIGNATURE1: a slip taxed by Chop
 	if rc.get("basic", false) and st.rules.get("coverPerRound", 0):
@@ -213,7 +221,11 @@ static func apply_react(st: Dictionary, k: int, pick, opts: Array) -> void:
 		S.js_remove(o.hand, pick)
 		o.discard.append(pick)
 	st.slot_ctx.rc = rc
-	S.log_ev(st, "REACT", {"p": d, "card": rc.id, "vs": c.id, "k": k, "read": st.slot_ctx.readHere})
+	var ev: Dictionary = {"p": d, "card": rc.id, "vs": c.id, "k": k, "read": st.slot_ctx.readHere}
+	if A2.on(st):
+		ev.n = A2.used(st, d)
+		ev.sta = o.sta
+	S.log_ev(st, "REACT", ev)
 
 
 ## The card does what it does, then it is parked (cooldown / discard; a basic stays with the fighter).

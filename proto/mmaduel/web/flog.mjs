@@ -56,7 +56,7 @@ export function logLines(log, upto, U, snaps = U.duel && U.duel.snaps) {
     if (!slot.out && slot.cres && slot.cres !== 'FAIL' && !slot.gres) slot.out = 'stopped';
     let ans = '';
     if (slot.react) ans = (slot.react.p === H ? 'your ' : 'his ') + nm(slot.react.card) + (slot.react.read ? ' (read)' : '') + ': ' + answerWord(slot, C[slot.react.card]);
-    else if (atk && turn && !slot.fizz) ans = turn.answered ? (mine ? 'no answer: he had used his one answer' : 'no answer: you had used your one answer')
+    else if (atk && turn && !slot.fizz) ans = turn.answered ? (mine ? 'no answer: he had used his answer' : 'no answer: you had used your answer')
       : (mine ? 'he did not answer' : 'you did not answer');
     const gl = slot.soak ? '<div class="g">' + (slot.soakP === H ? 'your' : 'his') + ' Guard took ' + slot.soak + (slot.ctrl ? ' (a takedown ' + slot.ctrl + ' harder)' : '') + ' · ' + slot.left + ' left</div>' : '';
     const ml = (slot.pays || []).map((t) => '<div class="m">' + esc(t) + '</div>').join('');
@@ -115,7 +115,7 @@ export function logLines(log, upto, U, snaps = U.duel && U.duel.snaps) {
   }
   // the trailing card is still open (his question pending) when nothing but a Read / the answer prompt follows its SLOT
   let open = !!slot && !slot.fizz;
-  if (open) for (let i = n - 1; i >= 0 && log[i].t !== 'SLOT'; i--) if (!PENDING.has(log[i].t)) { open = false; break; }
+  if (open) for (let i = n - 1; i >= 0 && log[i].t !== 'SLOT'; i--) if (!PENDING.has(log[i].t) && !(log[i].t === 'METER' && log[i].why === 'read')) { open = false; break; }   // ANSWER3: a Read's chain link is pending too
   flush(open);
   return out;
 }

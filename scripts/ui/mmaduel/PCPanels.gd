@@ -7,6 +7,7 @@ const K := preload("res://scripts/ui/mmaduel/PCKit.gd")
 const TX := preload("res://scripts/ui/mmaduel/PCText.gd")
 const W := preload("res://scripts/ui/mmaduel/PCWords.gd")
 const OP := preload("res://scripts/ui/mmaduel/PCOptions.gd")
+const A3 := preload("res://scripts/ui/mmaduel/PCAnswer3.gd")   # ANSWER3: a Read earns a second answer
 const B := preload("res://scripts/ui/mmaduel/PCBoard.gd")
 const O := preload("res://scripts/rules/mmaduel/MDOdds.gd")
 
@@ -248,9 +249,13 @@ static func _answer_panel(v: Control, holder: Control, u, q) -> void:
 	_line(v, K.bb("HIS SLOT " + str(s.start + 1) + " · ", 32, K.GOLD) + K.bb("ATTACK" if atk else "NO ATTACK", 32, K.HIM_T if atk else K.MUT))
 	var read_line := func():
 		if not rd.is_empty():
-			var r := _line(v, "READ: click a ? above to see his card " + K.bb(str(st.f[d].reads) + " left", 18, K.GOLD), 14)
+			var A: Dictionary = A3.ans_state(st.rules, st.f[d])   # ANSWER3
+			var earn: bool = A.on and A.readEarns and not A.earned
+			var r := _line(v, "READ: click a ? above to see his card " + K.bb(str(st.f[d].reads) + " left", 18, K.GOLD) + (" · " + K.cl("a Read also earns +1 answer this turn", K.GOLD) if earn else ""), 14)
 			r.mouse_filter = Control.MOUSE_FILTER_PASS
 			K.tip(r, u.tip_for("res:READ"))
+			if u.hints and earn and A.used >= 1:
+				_line(v, "HINT: your answer is used - Read a ? to open a second one for this attack", 14, K.WHY)
 	if not atk:
 		_line(v, "Nothing to answer here. GO ON, or Read a later ? first.")
 		read_line.call()
@@ -279,11 +284,17 @@ static func _answer_panel(v: Control, holder: Control, u, q) -> void:
 		_line(v, "You cannot see the card. Answer blind, Read it, or take it.")
 	read_line.call()
 	var tok: bool = st.f[d].token > 0
+	var why2: String = A3.second_why(st.rules, st.f[d], OP.chain_blocks(st, d, k))   # ANSWER3: the second answer's why
+	if why2 != "" and opts.is_empty():
+		_line(v, why2, 16, K.WHY)
+		return
 	if gone != "" and tok:
 		_line(v, gone, 16, K.WHY)
 	if not tok:
 		_line(v, "ANSWER USED this turn", 16, K.WHY)
 		return
+	if A3.ans_state(st.rules, st.f[d]).used >= 1:
+		_line(v, "SECOND ANSWER · earned by your Read", 15, K.GOLD)
 	var score := func(iid: int) -> float:
 		var vv: Dictionary = OP.contest_view(st, d, k, iid) if known else OP.blind_view(st, d, k, iid)
 		if vv.has("guard"):
@@ -360,7 +371,7 @@ static func right(holder: Control, u, s: Dictionary, q) -> void:
 		var tl: bool = st2.plan.cards[q.k].tell == "ATTACK"
 		K.lab(holder, "HIS TURN", Vector2(0, 18), Vector2(Wd, 50), "b", 44, K.HIM_T, 1)
 		K.lab(holder, "SLOT " + str(st2.plan.cards[q.k].start + 1) + " · " + ("ATTACK" if tl else "NO ATTACK"), Vector2(0, 66), Vector2(Wd, 34), "b", 30, K.HIM_T if tl else K.MUT, 1)
-		var a1 := K.rt(holder, "YOUR ANSWER " + K.bb("READY" if st2.f[d].token > 0 else "USED", 30, K.GOLD), Rect2(0, 100, Wd, 40), 16, K.MUT, 1, false)
+		var a1 := K.rt(holder, A3.counter_text(st2.rules, st2.f[d]), Rect2(0, 100, Wd, 40), 16, K.MUT, 1, false)   # ANSWER3: ANSWERS 1 -> 2
 		a1.mouse_filter = Control.MOUSE_FILTER_PASS
 		K.tip(a1, u.tip_for("res:ANSWER"))
 		var a2 := K.rt(holder, "READS " + K.bb(st2.f[d].reads, 30, K.GOLD), Rect2(0, 138, Wd, 40), 16, K.MUT, 1, false)

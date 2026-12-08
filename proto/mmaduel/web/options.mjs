@@ -12,6 +12,7 @@ import { publicStrip, currentSlot } from '../engine/v12/view.mjs';
 import { belief } from '../engine/v12/bots.mjs';
 import { guardOf } from '../engine/v15g/guard.mjs';   // V15MIX1: the Guard answer (a pool, no contest)
 import { sigOpts } from '../engine/v15s/sig.mjs';     // V15MIX1: the meters (a full-threat submission takes no Basic Cover)
+import * as A2 from '../engine/answer2/a2.mjs';         // ANSWER3: a Read earns a second answer (resolveSlot's own filter)
 
 // The two projections checkPlan walks (every roll succeeds / every roll fails), after the cards already on the strip.
 export function projections(st, pi, plan) {
@@ -205,14 +206,19 @@ export function blindView(st, d, k, rcIid) {
 export function answerOptions(st, d, k = null) {
   if (st.f[d].token <= 0) return [];
   const seen = new Set(), out = [];
-  const raw = reactOptions(st, d), opts = k != null && st.plan && st.plan.cards[k] ? sigOpts(st, d, cardOf(st, st.plan.cards[k].iid), raw) : raw;
+  const raw = reactOptions(st, d), c = k != null && st.plan && st.plan.cards[k] ? cardOf(st, st.plan.cards[k].iid) : null;
+  let opts = c ? sigOpts(st, d, c, raw) : raw;
+  if (A2.on(st) && opts.length) opts = A2.filter(st, d, opts, c); // ANSWER3: the second answer only after a Read (and the chain rule)
   for (const iid of opts) { const id = st.inst[iid]; if (!seen.has(id)) { seen.add(id); out.push(iid); } }
   return out;
 }
 // V15MIX1: why Basic Cover is not offered at this slot (every no-effect says why), or null
 export function coverGone(st, d, k) {
   if (st.f[d].token <= 0 || !st.plan || !st.plan.cards[k]) return null;
+  if (A2.on(st) && A2.used(st, d) >= 1) return null; // ANSWER3: a second answer says its own why (answer3.mjs secondWhy)
   const raw = reactOptions(st, d), opts = answerOptions(st, d, k), bc = (l) => l.some((i) => st.inst[i] === 'basic_cover');
   return bc(raw) && !bc(opts) ? 'NO BASIC COVER: his Submission threat is full - only a real answer card stops this one' : null;
 }
+// ANSWER3: the engine's chain rule holds at slot k (his Combo chain has a link: no second answer here)
+export const chainBlocks = (st, d, k) => !!(A2.on(st) && st.rules.answer2Chain && st.plan && st.plan.cards[k] && A2.chained(st, opp(d), cardOf(st, st.plan.cards[k].iid)));
 export { publicStrip, currentSlot };

@@ -114,7 +114,10 @@
   "specCounter": 1,
   "mustScore": true,
   "boutTiebreak": true,
-  "stakesSpecOnly": true
+  "stakesSpecOnly": true,
+  "answersPerTurn": 2,
+  "answer2Read": 1,
+  "answer2Feed": 1
  },
  "parts": [
   "v14_p00.json",

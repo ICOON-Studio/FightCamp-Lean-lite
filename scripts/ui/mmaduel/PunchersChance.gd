@@ -13,6 +13,7 @@ const PCMat := preload("res://scripts/ui/mmaduel/PCMat.gd")
 const PCArena := preload("res://scripts/ui/mmaduel/PCArena.gd")
 const PCFront := preload("res://scripts/ui/mmaduel/PCFront.gd")
 const PLAY := preload("res://scripts/ui/mmaduel/PCPlay.gd")
+const A3 := preload("res://scripts/ui/mmaduel/PCAnswer3.gd")   # ANSWER3: the answer shields
 
 const PCStage := preload("res://scripts/ui/mmaduel/PCStage.gd")
 const PCFx := preload("res://scripts/ui/mmaduel/PCFx.gd")
@@ -273,8 +274,11 @@ func render(s: Dictionary, qq) -> void:
 		stage.enable(en)
 	CORNER.badge(holders.badge, s, qq, self)
 	var f: Array = s.f
-	var tok := func(p: int):
-		return (f[p].token > 0) if s.plan != null and s.plan.pi != p else null
+	var tok := func(p: int):   # ANSWER3: one shield an answer this turn, lit while left ([max, left])
+		if s.plan == null or s.plan.pi == p:
+			return null
+		var a3: Dictionary = A3.ans_state(C.rules, f[p])
+		return [a3.max, a3.left]
 	BOARD.render(holders.rows, BOARD.cells(self, s, qq), [{"who": "HIM", "token": tok.call(1 - human), "reads": f[1 - human].reads},
 		{"who": "YOU", "token": tok.call(human), "reads": f[human].reads}], self)
 	CORNER.header(holders.hdr, s, qq, self)

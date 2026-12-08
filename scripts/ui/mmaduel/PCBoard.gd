@@ -427,12 +427,15 @@ static func render(holder: Control, rows: Array, labels: Array, u) -> void:
 		lb.mouse_filter = Control.MOUSE_FILTER_PASS
 		var L: Dictionary = labels[r]
 		K.lab(holder, L.who, Vector2(0, y + 40), Vector2(64, 30), "b", 26, K.HIM_T if r == 0 else K.YOU_T, 1)
-		if L.token != null:
-			var on: bool = L.token
-			var sh: Control = K.drawn(holder, Rect2(21, y + 78, 22, 26), func(d: Control):
-				d.draw_colored_polygon(PackedVector2Array([Vector2(11, 0), Vector2(22, 5), Vector2(22, 14), Vector2(11, 26), Vector2(0, 14), Vector2(0, 5)]), K.GOLD if on else Color("#4a5870")))
-			sh.mouse_filter = Control.MOUSE_FILTER_PASS
-			K.tip(sh, u.tip_for("res:ANSWER"))
+		if L.token != null:   # ANSWER3: [max, left] - one shield an answer this turn, lit while left
+			var n: int = int(L.token[0])
+			for si in n:
+				var on: bool = si < int(L.token[1])
+				var sx: float = 21.0 if n == 1 else 6.0 + si * 30.0
+				var sh: Control = K.drawn(holder, Rect2(sx, y + 78, 22, 26), func(d: Control):
+					d.draw_colored_polygon(PackedVector2Array([Vector2(11, 0), Vector2(22, 5), Vector2(22, 14), Vector2(11, 26), Vector2(0, 14), Vector2(0, 5)]), K.GOLD if on else Color("#4a5870")))
+				sh.mouse_filter = Control.MOUSE_FILTER_PASS
+				K.tip(sh, u.tip_for("res:ANSWER"))
 		var rl := K.lab(holder, str(L.reads) + " READ", Vector2(0, y + 112), Vector2(64, 20), "r", 12, K.MUT, 1)
 		rl.mouse_filter = Control.MOUSE_FILTER_PASS
 		K.tip(rl, u.tip_for("res:READ"))

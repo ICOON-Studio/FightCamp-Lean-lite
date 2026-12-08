@@ -10,6 +10,8 @@ const CONTENT_FILE := "res://assets/data/mmaduel_content_v12.json"
 const RULES_V13_FILE := "res://assets/data/mmaduel_rules_v13.json"
 ## MMAPORT3: the live rule sets the player may pick (loader.mjs RULESETS; v12 / v13 are retired) + the owner's rulings
 const RULINGS_FILE := "res://assets/data/mmaduel_rulings.json"
+## ANSWER3 (loader.mjs RULING_KEYS): measured engine keys a rules file does not carry (off when absent) may come from the rulings
+const RULING_KEYS := ["answersPerTurn", "answer2Read", "answer2Chain", "answer2Feed"]
 const RULESETS := {"v14": "res://assets/data/mmaduel_rules_v14.json", "v15": "res://assets/data/mmaduel_rules_v15.json"}
 const GUARD_IDS := ["guard", "guard_head", "guard_body", "guard_legs"]
 const KINDS := ["STRIKE", "FEINT", "SETUP", "MOVE", "RECOVERY", "REACTION", "TAKEDOWN", "CLINCH", "PULL_GUARD", "GROUND", "SUB",
@@ -108,7 +110,7 @@ static func apply_rulings(tune: Dictionary, path: String = RULINGS_FILE) -> Dict
 	var R: Dictionary = rules(tune)
 	var out: Dictionary = tune.duplicate(true)
 	for k in j.rules:
-		if not R.has(k):
+		if not R.has(k) and not RULING_KEYS.has(k):
 			return {"error": "rulings: unknown rule key " + str(k)}
 		out[k] = j.rules[k]
 	return out

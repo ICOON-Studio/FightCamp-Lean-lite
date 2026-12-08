@@ -12,6 +12,7 @@ const V := preload("res://scripts/rules/mmaduel/MDView.gd")
 const DEF := preload("res://scripts/rules/mmaduel/MDBotDef.gd")
 const G15 := preload("res://scripts/rules/mmaduel/MDGuard.gd")
 const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
+const A2 := preload("res://scripts/rules/mmaduel/MDAnswer2.gd")   # ANSWER3: a Read earns a second answer
 const W := preload("res://scripts/ui/mmaduel/PCWords.gd")
 
 
@@ -382,8 +383,12 @@ static func answer_options(st: Dictionary, d: int, k = null) -> Array:
 		return []
 	var raw: Array = SL.react_options(st, d)
 	var opts: Array = raw
+	var c = null
 	if k != null and st.plan != null and k < st.plan.cards.size():
-		opts = SIG.sig_opts(st, d, O.card_of(st, st.plan.cards[k].iid), raw)
+		c = O.card_of(st, st.plan.cards[k].iid)
+		opts = SIG.sig_opts(st, d, c, raw)
+	if A2.on(st) and not opts.is_empty():
+		opts = A2.filter(st, d, opts, c)   # ANSWER3: the second answer only after a Read (and the chain rule)
 	var seen: Dictionary = {}
 	var out: Array = []
 	for iid in opts:
@@ -398,6 +403,8 @@ static func answer_options(st: Dictionary, d: int, k = null) -> Array:
 static func cover_gone(st: Dictionary, d: int, k: int) -> String:
 	if st.f[d].token <= 0 or st.plan == null or k >= st.plan.cards.size():
 		return ""
+	if A2.on(st) and A2.used(st, d) >= 1:
+		return ""   # ANSWER3: a second answer says its own why (PCAnswer3.second_why)
 	var bc := func(l: Array) -> bool:
 		for i in l:
 			if st.inst[i] == "basic_cover":
@@ -406,3 +413,10 @@ static func cover_gone(st: Dictionary, d: int, k: int) -> String:
 	if bc.call(SL.react_options(st, d)) and not bc.call(answer_options(st, d, k)):
 		return "NO BASIC COVER: his Submission threat is full - only a real answer card stops this one"
 	return ""
+
+
+## ANSWER3: the engine's chain rule holds at slot k (his Combo chain has a link: no second answer here)
+static func chain_blocks(st: Dictionary, d: int, k: int) -> bool:
+	if not A2.on(st) or not st.rules.get("answer2Chain", 0) or st.plan == null or k >= st.plan.cards.size():
+		return false
+	return A2.chained(st, 1 - d, O.card_of(st, st.plan.cards[k].iid))

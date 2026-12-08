@@ -20,7 +20,7 @@ export function snap(st) {
     round: st.round, act: st.act, actNo: st.actNo, active: st.active, first: st.first, range: st.range, clinch: st.clinch,
     ground: st.ground && { ...st.ground }, kd: st.kd && { ...st.kd }, sub: st.sub && { ...st.sub }, cage: { ...st.cage },
     over: st.over && { ...st.over },
-    f: st.f.map((f) => ({ head: f.head, body: f.body, legs: f.legs, sta: f.sta, fat: f.fat, mom: f.mom, reads: f.reads, token: f.token,
+    f: st.f.map((f) => ({ head: f.head, body: f.body, legs: f.legs, sta: f.sta, fat: f.fat, mom: f.mom, reads: f.reads, token: f.token, a2n: f.a2n || 0, a2read: !!f.a2read, // ANSWER3
       hand: f.hand.length, draw: f.draw.length, limp: limping(f), at: posOf(st, f.idx), focus: f.focus, sureCrit: f.sureCrit,
       legsMax: f.legsMax, exposed: !!f.exposed, offBal: !!f.offBal, chop: f.chop || 0, ribPen: f.ribPen || 0, combo: f.combo || 0,
       gN: f.gN || 0, gZ: f.gZ || null, sig: st.rules.sigStyle ? kindOf(st, f.idx) : null, sigV: f.sigV || 0 })), // V15MIX1: the Guard pool, the meter

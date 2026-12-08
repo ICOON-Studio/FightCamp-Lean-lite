@@ -86,7 +86,7 @@ function strike(st, a, c, zone, rc, sure0) {
     else if (specCounters(st, rc, c, zone, res)) applyDamage(st, d, a, 'HEAD', st.rules.specCounter);
     if (st.over) return { res };
     if (isBlock(rc)) mit = res === 'FULL' ? blockFull(st, d, rc) : res === 'PARTIAL' ? rc.reaction.partial : 0;
-    else if (res === 'FULL') { if (rc.reaction.kind === 'PARRY') f.offBal = true; f.lastFamily = c.family; if (st.rules.sigStyle) sigStrike(st, a, c, zone, 0, res, false); return { res }; }
+    else if (res === 'FULL') { if (rc.reaction.kind === 'PARRY') f.offBal = true; f.lastFamily = c.family; if (st.rules.sigStyle && !A2.keeps(st, opp(a), rc)) sigStrike(st, a, c, zone, 0, res, false); return { res }; } // ANSWER3 BX5: keeps
     else if (res === 'PARTIAL') mit = rc.reaction.partial || 0;
   }
   const hit = hitChance(A, D);
@@ -105,7 +105,7 @@ function strike(st, a, c, zone, rc, sure0) {
   if (c.cb && CB.on(st)) CB.landed(st, a, c, res); // COMEBACK1: the chance landed on an opening = a knockdown
   // READCARD1 readEarnLand: 1 = a landed FAST strike (jab, body jab, teep: finding the range) earns a Read, 2 = any landed strike
   if (st.rules.readEarnLand && !st.over && dmg > 0 && (st.rules.readEarnLand === 2 || c.timing === 'FAST')) earnRead(st, a, 'land');
-  if (st.rules.sigStyle && !st.over) sigStrike(st, a, c, zone, dmg, res, false); // SIGNATURE1: chain / Chop
+  if (st.rules.sigStyle && !st.over && !(res === 'FULL' && A2.keeps(st, opp(a), rc))) sigStrike(st, a, c, zone, dmg, res, false); // SIGNATURE1: chain / Chop (ANSWER3 BX5: a second answer's FULL block keeps the chain)
   combo(f); f.landed++; f.lastFamily = c.family;
   if (c.family === 'PUNCH') { f.punches++; if (f.arm.pw && f.punches === 2) { f.arm.pwReady = true; f.arm.pwDmg = true; } }
   if (zone === 'LEGS') { f.legHits++; if (f.arm.chop && f.legHits === 2) o.chop = 2; }
@@ -283,7 +283,7 @@ export function resolveSlot(st, ctl, k) {
     }
     if (s.tell === 'ATTACK') {
       let opts = o.token > 0 ? sigOpts(st, d, c, reactOptions(st, d)) : []; // SIGNATURE1: sigOpts returns opts unchanged unless sigStyle
-      if (A2.on(st) && opts.length) opts = A2.filter(st, d, opts); // ANSWER2: the second answer's limits
+      if (A2.on(st) && opts.length) opts = A2.filter(st, d, opts, c); // ANSWER2: the second answer's limits (ANSWER3: c for the chain rule)
       if (st.log) { const fits = opts.filter((i) => reactionFits(st, cardOf(st, i), c, s.zone) != null); logEv(st, 'RXOPP', { p: d, token: o.token > 0 && (!A2.on(st) || !A2.used(st, d) || opts.length > 0), fit: fits.length > 0, spec: fits.some((i) => !cardOf(st, i).basic) }); }
       if (opts.length) {
         const pick = ctl[d].react(st, d, k, opts);

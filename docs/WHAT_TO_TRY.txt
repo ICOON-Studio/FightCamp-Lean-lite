@@ -1,3 +1,9 @@
+S608 build 4 (8 Dec, morning) - A READ EARNS A SECOND ANSWER (your Q-438; page v0.608.2, the same in the game)
+I1. On his turn you have ONE answer - spend a Read on one of his ? cards and you earn a SECOND answer for that turn: the counter reads
+    ANSWERS 2 with a "READ: +1 ANSWER" tag, the answer list says "SECOND ANSWER - earned by your Read".
+I2. The Boxer's fix: when you spend a Read against him, his combo chain gets a link (so reading him is not free). Balance checks as
+    before (9 of 10), the Boxer at 51%, Reads worth more (premium 8.6 -> 10.7).
+
 S608 build 3 (8 Dec, morning) - THE GROUND IS OUR TWO FIGHTERS (game = page v0.608.1)
 H1. A takedown, a throw or a guard pull: you see our two men go down while the camera turns smoothly from the side to straight
     above; on the ground they hold and move between positions (guards, half guard, side control, mount, back); on the stand-up

@@ -12,7 +12,7 @@ const TX := preload("res://scripts/ui/mmaduel/PCText.gd")
 static func snap(st: Dictionary) -> Dictionary:
 	var fs: Array = []
 	for f in st.f:
-		fs.append({"head": f.head, "body": f.body, "legs": f.legs, "sta": f.sta, "fat": f.fat, "mom": f.mom, "reads": f.reads, "token": f.token,
+		fs.append({"head": f.head, "body": f.body, "legs": f.legs, "sta": f.sta, "fat": f.fat, "mom": f.mom, "reads": f.reads, "token": f.token, "a2n": int(f.get("a2n", 0)), "a2read": bool(f.get("a2read", false)),
 			"hand": f.hand.size(), "draw": f.draw.size(), "limp": S.limping(f), "at": S.pos_of(st, f.idx), "focus": f.focus, "sureCrit": f.sureCrit,
 			"legsMax": f.legsMax, "exposed": bool(f.exposed), "offBal": bool(f.offBal), "chop": f.get("chop", 0), "ribPen": f.get("ribPen", 0),
 			"combo": f.get("combo", 0), "gN": int(f.get("gN", 0)), "gZ": f.get("gZ"),
