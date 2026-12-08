@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Puncher's Chance - the fight screen at 10/10 (Ziva, REVIEW608)</title>
+<style>
+  :root{
+    --bg:#0c121d; --pan:#121a2a; --line:#1d2a40; --row:#16203a; --rowsunk:#0b1220; --ink:#0a1120;
+    --gold:#f2c230; --gold2:#ffe066; --you:#3d7fe0; --him:#d9534a; --txt:#eef3fa; --mut:#8b98ab; --dim:#55637a;
+    --sta:#57d38c; --dmg:#ff6b5e; --pur:#b07bea; --guard:#69b7f0;
+    --font:"Segoe UI",Arial,Helvetica,sans-serif;
+    --marker:"Segoe Print","Bradley Hand",cursive;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--txt);font-family:var(--font)}
+  .wrap{position:absolute;left:0;top:0;width:1920px;height:1080px}
+  .panel{position:absolute;background:var(--pan);border:1px solid var(--line)}
+  .chip{display:inline-block;border:1px solid var(--line);color:var(--dim);font-size:11.5px;font-weight:700;padding:2px 6px;margin-left:4px;letter-spacing:.4px}
+  .chip.on{color:#131a26;background:var(--dmg);border-color:var(--dmg)}
+  .chip.on.gold{background:var(--gold);border-color:var(--gold)}
+  .bar{position:absolute;height:12px;background:var(--ink);border:1px solid #22304a}
+  .bar i{position:absolute;left:0;top:0;bottom:0;display:block}
+  .bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--dmg)}
+  .stat{position:absolute;color:var(--mut);font-size:12.5px;font-weight:600;letter-spacing:.2px}
+  .stat b{color:var(--txt)}
+  .pips{position:absolute}
+  .pips i{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--gold);margin-right:4px}
+  .pips i.on{background:var(--gold)}
+  .pips.mom i{border-radius:1px;transform:rotate(45deg);border-color:var(--pur)}
+  .pips.mom i.on{background:var(--pur)}
+  #pYou{left:20px;top:12px;width:660px;height:176px;border-top:3px solid var(--you)}
+  #pHim{left:1240px;top:12px;width:660px;height:176px;border-top:3px solid var(--him)}
+  .fname{position:absolute;top:4px;font-size:29px;font-weight:800;letter-spacing:.4px}
+  .chiprow{position:absolute;top:38px;left:14px;right:14px;white-space:nowrap;overflow:hidden;text-align:right}
+  .edge{position:absolute;bottom:7px;height:23px;line-height:23px;font-size:12.5px;font-weight:700;background:#0c1526;border:1px solid var(--line);padding:0 9px;color:#cfd8e6}
+  .edge em{color:var(--gold);font-style:normal}
+  .meter{position:absolute;bottom:34px;right:12px;font-size:11.5px;font-weight:800;background:#0c1526;border:1px solid var(--line);padding:3px 7px}
+  .meter i{display:inline-block;width:20px;height:9px;background:#233046;margin:0 2px;vertical-align:1px}
+  .meter i.on{background:var(--sta)}
+  #mid{left:700px;top:12px;width:520px;height:176px}
+  #mid .rt{position:absolute;top:2px;left:0;width:100%;text-align:center;font-size:38px;font-weight:900;color:var(--gold)}
+  #mid .rt small{font-size:19px;color:var(--mut);font-weight:700}
+  #mid .turn{position:absolute;top:48px;left:0;width:100%;text-align:center;font-size:21px;font-weight:800;color:var(--gold)}
+  #mid .acts{position:absolute;top:80px;left:130px;display:flex;gap:6px}
+  #mid .acts b{display:block;width:26px;height:9px;background:var(--you);opacity:.32}
+  #mid .acts b.h{background:var(--him)}
+  #mid .acts b.done{opacity:1}
+  #mid .acts b.now{opacity:1;outline:2px solid var(--gold);outline-offset:2px}
+  #mid .cards{position:absolute;top:100px;left:0;width:100%;text-align:center;font-size:12.5px;color:var(--mut);line-height:21px}
+  #mid .cards em{font-style:normal;display:inline-block;padding:1px 7px;margin:0 4px;font-weight:800;background:var(--dim);color:#fff}
+  #mid .cards em.you{background:var(--you)}
+  #mid .cards em.him{background:var(--him)}
+  #mid .cards em.live{background:transparent;border:1px dashed var(--gold);color:var(--gold)}
+  #mid .note{position:absolute;bottom:6px;left:0;width:100%;text-align:center;font-size:11.5px;color:var(--dim)}
+  #badge{left:24px;top:200px;width:520px;height:152px;background:linear-gradient(180deg,#121a2a,#0d1421)}
+  #badge .pos{position:absolute;left:14px;top:4px;font-size:33px;font-weight:900;color:var(--gold)}
+  #badge .sub{position:absolute;left:14px;top:46px;font-size:14.5px;color:var(--mut)}
+  #badge .rng{position:absolute;left:14px;top:72px;display:flex;gap:6px}
+  #badge .rng b{font-size:13px;font-weight:800;padding:4px 10px;border:1px solid var(--line);color:var(--mut)}
+  #badge .rng b.on{background:var(--gold);color:#131a26;border-color:var(--gold)}
+  #badge .reach{position:absolute;left:14px;right:14px;top:108px;font-size:13px;color:#c6d0de;line-height:19px}
+  #badge .reach em{font-style:normal;color:var(--gold);font-weight:700}
+  #stage{position:absolute;left:0;top:150px;width:1920px;height:490px;overflow:hidden}
+  #stage svg{position:absolute;left:0;top:0}
+  .zonetag{position:absolute;font-size:12.5px;font-weight:800;color:#0c121d;background:var(--gold2);padding:2px 7px;letter-spacing:.5px;opacity:.94}
+  #flog{left:1500px;top:200px;width:400px;height:330px;overflow:hidden}
+  #flog .hd{position:absolute;top:6px;left:10px;font-size:17px;font-weight:800;letter-spacing:.4px}
+  #flog .ln{position:absolute;left:10px;right:10px;font-size:12px;color:#cbd5e3;border-bottom:1px solid #162034;padding:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #flog .ln u{text-decoration:none;font-weight:800}
+  #flog .ln .you{color:#7fb2f4}
+  #flog .ln .him{color:#f0897f}
+  #flog .ln .tag{float:right;font-weight:800;color:var(--mut)}
+  #flog .ln .hit{color:var(--gold2)}
+  #flog .ln .why{color:#e2a33a}
+  #flog .ln .rd{color:var(--sta)}
+  #flog .sep{position:absolute;left:10px;right:10px;color:var(--gold);font-weight:800;font-size:11.5px;letter-spacing:1px}
+  #hdr{position:absolute;left:24px;right:24px;top:652px;height:30px;font-size:14.5px;color:var(--mut)}
+  #hdr b{color:#7fb2f4;font-size:17px;font-weight:900;letter-spacing:.5px}
+  #hdr .r{float:right}
+  #left{left:20px;top:690px;width:560px;height:380px}
+  #rows{left:596px;top:690px;width:772px;height:380px}
+  #right{left:1380px;top:690px;width:520px;height:380px}
+  .cap{position:absolute;top:8px;left:14px;font-size:19px;font-weight:900;letter-spacing:.4px}
+  .hintline{position:absolute;top:33px;left:14px;right:14px;font-size:12px;color:var(--mut)}
+  .coach{position:absolute;left:14px;right:14px;top:52px;height:58px;background:#1b2233;border-left:3px solid var(--gold);padding:5px 10px 5px 12px;font-family:var(--marker);font-size:15px;color:#f3e9cf;overflow:hidden}
+  .coach b{font-family:var(--font);font-size:10.5px;letter-spacing:1px;color:var(--gold);display:block;margin-bottom:1px}
+  .trow{position:absolute;left:12px;right:12px;height:36px;background:var(--row);border:1px solid var(--line)}
+  .trow b{position:absolute;left:9px;top:7px;font-size:16px;font-weight:900;color:var(--gold);width:104px}
+  .trow span{position:absolute;left:120px;top:8px;right:78px;font-size:13px;color:#cfd8e6;white-space:nowrap;overflow:hidden}
+  .trow i{position:absolute;right:9px;top:8px;font-style:normal;font-size:12.5px;font-weight:800;color:var(--sta)}
+  .forecast{position:absolute;left:12px;right:12px;bottom:8px;height:44px;background:var(--ink);border:1px dashed var(--gold);padding:5px 10px;font-size:12.5px;color:#cfd8e6;line-height:17px}
+  .forecast b{color:var(--gold2)}
+  .place{position:absolute;top:46px;width:240px;height:266px;background:var(--rowsunk);border:2px dashed #26344c}
+  .place.used{background:linear-gradient(180deg,#1a2540,#121a2a);border:2px solid var(--gold)}
+  .place .idx{position:absolute;left:8px;top:4px;font-size:15px;font-weight:900;color:var(--gold)}
+  .place .art{position:absolute;left:12px;top:30px;width:216px;height:112px;background:#0d1526;border:1px solid #22304a;overflow:hidden}
+  .place .nm{position:absolute;left:12px;top:148px;font-size:22px;font-weight:900;letter-spacing:.4px}
+  .place .num{position:absolute;left:12px;top:176px;font-size:13.5px;color:#cfd8e6;line-height:19px}
+  .place .num b{color:var(--gold2);font-size:16px}
+  .place .num s{color:var(--dmg);text-decoration:none;font-weight:800;font-size:16px}
+  .place .cost{position:absolute;right:10px;top:30px;text-align:right;font-size:11.5px;font-weight:800;color:var(--gold);background:#0b1220;padding:3px 6px}
+  .place .cost em{display:block;color:var(--sta);font-style:normal}
+  .place .cost i{display:block;color:var(--pur);font-style:normal}
+  .place .off{position:absolute;right:10px;bottom:10px;font-size:11.5px;font-weight:900;color:var(--dim);border:1px solid var(--line);padding:3px 7px}
+  .place .only{position:absolute;left:-2px;right:-2px;bottom:-2px;height:24px;line-height:24px;text-align:center;font-size:11px;font-weight:800;color:#131a26;background:var(--gold)}
+  .place .stamp{position:absolute;left:12px;bottom:30px;font-size:12px;font-weight:900;letter-spacing:1px;color:#131a26;background:var(--gold2);padding:2px 8px}
+  .stripfoot{position:absolute;left:14px;right:14px;bottom:8px;font-size:12px;color:var(--mut);line-height:17px}
+  .stripfoot b{color:var(--gold)}
+  .go{position:absolute;left:92px;top:40px;width:340px;height:62px;background:var(--gold);color:#131a26;font-size:38px;font-weight:900;text-align:center;line-height:62px;letter-spacing:1px}
+  .pass{position:absolute;left:152px;top:112px;width:220px;height:32px;border:1px solid var(--line);color:var(--mut);font-size:14px;font-weight:800;text-align:center;line-height:32px}
+  .ap{position:absolute;left:64px;top:156px;font-size:14px;color:var(--mut)}
+  .ap i{display:inline-block;width:20px;height:20px;border:2px solid var(--gold);border-radius:50%;margin-right:6px;vertical-align:-4px}
+  .ap i.on{background:var(--gold)}
+  .breath{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:15px;color:var(--mut)}
+  .breath b{color:var(--sta);font-size:23px}
+  .breath s{color:var(--dmg);text-decoration:none;font-size:23px}
+  .sidetip{position:absolute;left:60px;right:14px;top:224px;font-size:12.5px;color:var(--mut);line-height:17px}
+  .spacewarn{position:absolute;left:14px;right:14px;bottom:54px;font-size:12px;color:var(--gold);text-align:center}
+  .spacewarn b{color:var(--gold2)}
+  .btns{position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:8px}
+  .btns b{flex:1;height:32px;line-height:32px;text-align:center;font-size:13.5px;font-weight:800;border:1px solid var(--line);color:#cfd8e6;background:#0e1727}
+  .btns b.on{border-color:var(--gold);color:var(--gold)}
+  #help{position:absolute;left:1690px;bottom:2px;font-size:12.5px;font-weight:900;color:#131a26;background:var(--gold);padding:3px 10px}
+  #edit{position:absolute;left:1806px;bottom:2px;font-size:12.5px;font-weight:800;color:var(--dim);border:1px solid var(--line);padding:3px 9px}
+  #ver{position:absolute;left:22px;bottom:3px;font-size:12px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="stage">
+    <svg width="1920" height="490" viewBox="0 0 1920 490">
+      <defs>
+        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d7686"/><stop offset="1" stop-color="#b9c0ca"/></linearGradient>
+        <linearGradient id="cage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1626"/><stop offset="1" stop-color="#182238"/></linearGradient>
+        <linearGradient id="you" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b9bf0"/><stop offset="1" stop-color="#2b5aa8"/></linearGradient>
+        <linearGradient id="him" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e67a72"/><stop offset="1" stop-color="#9c3730"/></linearGradient>
+      </defs>
+      <rect x="0" y="0" width="1920" height="490" fill="url(#cage)"/>
+      <g id="crowd"></g>
+      <g id="mesh" stroke="#9aa7b8" stroke-opacity="0.16" stroke-width="1.2"></g>
+      <rect x="170" y="30" width="20" height="352" fill="#1b2230"/>
+      <rect x="610" y="30" width="20" height="352" fill="#1b2230"/>
+      <rect x="1310" y="30" width="20" height="352" fill="#1b2230"/>
+      <rect x="1750" y="30" width="20" height="352" fill="#1b2230"/>
+      <rect x="0" y="26" width="1920" height="14" fill="#1b2230"/>
+      <rect x="0" y="330" width="1920" height="42" fill="#2a3547"/>
+      <rect x="0" y="372" width="1920" height="118" fill="url(#floor)"/>
+      <ellipse cx="960" cy="438" rx="380" ry="34" fill="none" stroke="#dfe4ea" stroke-opacity="0.45" stroke-width="3"/>
+      <path d="M936 158 L1062 150" stroke="#ffe066" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+      <path d="M930 214 L1070 218" stroke="#ffe066" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+      <text x="998" y="140" fill="#ffe066" font-family="Segoe UI,Arial" font-size="13" font-weight="700" text-anchor="middle">JAB 82%</text>
+      <text x="998" y="244" fill="#ffe066" font-family="Segoe UI,Arial" font-size="13" font-weight="700" text-anchor="middle">BODY JAB 75%</text>
+      <g transform="translate(880,120)">
+        <path d="M-46 190 L-10 120 L8 120 L38 190 Z" fill="url(#you)"/>
+        <rect x="-40" y="70" width="80" height="68" rx="14" fill="url(#you)"/>
+        <rect x="-34" y="122" width="68" height="34" rx="8" fill="#16233c"/>
+        <circle cx="0" cy="44" r="27" fill="#4a86da"/>
+        <path d="M-30 78 L-58 32 L-46 22 L-14 66 Z" fill="#3d7fe0"/>
+        <path d="M30 78 L58 32 L46 22 L14 66 Z" fill="#3d7fe0"/>
+        <circle cx="-56" cy="24" r="15" fill="#0d1424"/>
+        <circle cx="56" cy="24" r="15" fill="#0d1424"/>
+        <circle cx="18" cy="34" r="8" fill="#c8503f" opacity="0.85"/>
+        <path d="M22 56 L34 70" stroke="#ff6b5e" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(1160,120)">
+        <path d="M-40 190 L-8 120 L8 120 L44 190 Z" fill="url(#him)"/>
+        <rect x="-40" y="70" width="80" height="68" rx="14" fill="url(#him)"/>
+        <rect x="-34" y="122" width="68" height="34" rx="8" fill="#3b1512"/>
+        <circle cx="0" cy="44" r="27" fill="#d9534a"/>
+        <path d="M-30 78 L-54 28 L-42 18 L-12 66 Z" fill="#c2503f"/>
+        <path d="M30 78 L54 28 L42 18 L12 66 Z" fill="#c2503f"/>
+        <circle cx="-52" cy="20" r="15" fill="#1a0d0c"/>
+        <circle cx="52" cy="20" r="15" fill="#1a0d0c"/>
+        <circle cx="-22" cy="88" r="13" fill="#c8503f" opacity="0.85"/>
+        <path d="M-14 34 L-28 42 M-14 46 L-28 50" stroke="#ffd0c9" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+      </g>
+    </svg>
+    <div class="zonetag" style="left:1108px;top:112px">HIS HEAD</div>
+    <div class="zonetag" style="left:1106px;top:206px">HIS BODY</div>
+    <div class="zonetag" style="left:1088px;top:332px">HIS LEGS</div>
+    <div class="zonetag" style="left:742px;top:206px">YOURSELF - set up</div>
+    <div class="zonetag" style="left:270px;top:404px">THE FLOOR - step</div>
+  </div>
+
+  <div class="panel" id="pYou">
+    <div class="fname" style="left:14px;color:#9cc4f7">PRESSURE BOXER</div>
+    <div class="chiprow">
+      <span class="chip on">RATTLED -1 to hit</span><span class="chip on gold">COMBO 2 +2% crit</span><span class="chip on gold">CAGE 1/3 - at 3 he cannot step back</span><span class="chip">WINDED</span><span class="chip">LIMPING</span>
+    </div>
+    <div class="stat" style="left:14px;top:66px">YOU &nbsp; POWER <b>4</b> SPEED <b>4</b> ACCURACY <b>4</b> DEFENSE <b>3</b> CARDIO <b>3</b> WRESTLING <b>2</b> GRAPPLING <b>1</b> COMPOSURE <b>3</b></div>
+    <div class="stat" style="left:14px;top:88px">HEAD</div>
+    <div class="bar" style="left:58px;top:90px;width:112px"><i style="width:75%;background:var(--dmg)"></i><u style="left:50%"></u></div>
+    <div class="stat" style="left:178px;top:88px"><b>9</b>/12</div>
+    <div class="stat" style="left:228px;top:88px">BODY</div>
+    <div class="bar" style="left:272px;top:90px;width:112px"><i style="width:100%;background:var(--gold)"></i><u style="left:50%"></u></div>
+    <div class="stat" style="left:392px;top:88px"><b>13</b>/13</div>
+    <div class="stat" style="left:452px;top:88px">LEGS</div>
+    <div class="bar" style="left:496px;top:90px;width:80px"><i style="width:92%;background:var(--gold)"></i><u style="left:50%"></u></div>
+    <div class="stat" style="left:586px;top:88px"><b>11</b>/11</div>
+    <div class="stat" style="left:14px;top:112px">BREATH</div>
+    <div class="bar" style="left:70px;top:114px;width:120px"><i style="width:90%;background:var(--sta)"></i></div>
+    <div class="stat" style="left:198px;top:112px"><b>9</b>/10</div>
+    <div class="stat" style="left:250px;top:112px">FATIGUE</div>
+    <div class="pips" style="left:316px;top:110px"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="stat" style="left:424px;top:112px">READ</div>
+    <div class="pips" style="left:468px;top:110px"><i class="on"></i><i class="on"></i><i></i></div>
+    <div class="stat" style="left:552px;top:112px">MOM</div>
+    <div class="pips mom" style="left:592px;top:110px"><i class="on"></i><i></i><i></i></div>
+    <div class="edge" style="left:14px">YOUR EDGE <em>hands and pressure</em> &nbsp;·&nbsp; YOUR GAP <em>plain on the mat</em></div>
+  </div>
+
+  <div class="panel" id="pHim">
+    <div class="fname" style="right:14px;color:#f2a49c">BJJ TECHNICIAN</div>
+    <div class="chiprow">
+      <span class="chip">RATTLED</span><span class="chip on">WINDED -1 breath a turn</span><span class="chip on">READ USED - one answer spent</span>
+    </div>
+    <div class="stat" style="right:14px;top:66px">POWER <b>2</b> SPEED <b>3</b> ACCURACY <b>3</b> DEFENSE <b>4</b> CARDIO <b>4</b> WRESTLING <b>3</b> GRAPPLING <b>5</b> COMPOSURE <b>4</b> &nbsp; HIM</div>
+    <div class="stat" style="right:14px;top:88px">LEGS <b>11</b>/11</div>
+    <div class="bar" style="right:110px;top:90px;width:80px"><i style="width:100%;background:var(--him)"></i><u style="left:50%"></u></div>
+    <div class="stat" style="right:200px;top:88px">BODY <b>13</b>/13</div>
+    <div class="bar" style="right:294px;top:90px;width:112px"><i style="width:100%;background:var(--him)"></i><u style="left:50%"></u></div>
+    <div class="stat" style="right:414px;top:88px">HEAD <b>9</b>/12</div>
+    <div class="bar" style="right:508px;top:90px;width:112px"><i style="width:75%;background:var(--dmg)"></i><u style="left:50%"></u></div>
+    <div class="stat" style="right:14px;top:112px"><b>10</b>/10 BREATH</div>
+    <div class="bar" style="right:128px;top:114px;width:120px"><i style="width:100%;background:var(--sta)"></i></div>
+    <div class="stat" style="right:256px;top:112px">READ 1</div>
+    <div class="pips" style="right:306px;top:110px"><i class="on"></i><i></i><i></i></div>
+    <div class="stat" style="right:398px;top:112px">MOMENTUM 1</div>
+    <div class="stat" style="right:14px;top:134px;color:#cfd8e6">HIS LAST TURN <span style="color:var(--mut)">he read your jab and covered it</span></div>
+    <div class="meter">SUBMISSION THREAT 1/3 <i class="on"></i><i></i><i></i></div>
+    <div class="edge" style="right:12px">HIS EDGE <em>dangerous from his back</em> &nbsp;·&nbsp; HIS GAP <em>plain striking</em></div>
+  </div>
+
+  <div class="panel" id="mid">
+    <div class="rt">ROUND 2<small> / 3</small></div>
+    <div class="turn">YOUR TURN &nbsp;·&nbsp; 40 s on the clock</div>
+    <div class="acts">
+      <b class="done h"></b><b class="done"></b><b class="done h"></b><b class="done"></b><b class="now"></b><b class="h"></b><b></b><b class="h"></b>
+    </div>
+    <div class="cards">
+      <em class="him">HIM 10-9</em><em class="you">YOU 10-9</em><em class="live">R3 LIVE</em><br>
+      the card so far &nbsp;19-19 striker &nbsp;·&nbsp; 19-19 grappler &nbsp;·&nbsp; 20-18 balanced
+    </div>
+    <div class="note">he has answered your jab twice this round - it is on the card he wins</div>
+  </div>
+
+  <div class="panel" id="badge">
+    <div class="pos">STANDING</div>
+    <div class="sub">mid range &nbsp;·&nbsp; you hold the cage at 1 (at 3 he cannot step back)</div>
+    <div class="rng"><b>LONG</b><b class="on">MID</b><b>CLOSE</b></div>
+    <div class="reach">YOU REACH <em>Jab</em> · <em>Body Jab</em> · <em>Teep</em> · <em>Low Kick</em> · <em>Step Back</em> · <em>Study Him</em></div>
+  </div>
+
+  <div class="panel" id="flog">
+    <div class="hd">FIGHT LOG <span style="color:var(--mut);font-size:12px">round 2</span></div>
+    <div class="sep" style="top:32px">ROUND 2 · YOUR TURN 1</div>
+    <div class="ln" style="top:50px"><u class="you">YOU</u> Jab head <span class="tag hit">HIT 2</span></div>
+    <div class="ln" style="top:68px"><u class="him">HIM</u> Parry <span class="tag rd">he read it: stopped, hit back 3</span></div>
+    <div class="ln" style="top:86px"><u class="you">YOU</u> Body Jab body <span class="tag hit">HIT 2</span></div>
+    <div class="ln" style="top:104px"><u class="you">YOU</u> Teep body <span class="tag hit">HIT 2</span></div>
+    <div class="sep" style="top:128px">ROUND 2 · HIS TURN 2</div>
+    <div class="ln" style="top:146px"><u class="him">HIM</u> Step In</div>
+    <div class="ln" style="top:164px"><u class="him">HIM</u> Roundhouse head <span class="tag why">WHY: no cover left</span></div>
+    <div class="ln" style="top:182px"><u class="you">YOU</u> Basic Cover <span class="tag rd">read: 5 dmg became 3</span></div>
+    <div class="ln" style="top:200px"><u class="him">HIM</u> Shoulder Feint <span class="tag">you bit: +1 momentum</span></div>
+    <div class="ln" style="top:218px"><u class="him">HIM</u> Cross head <span class="tag hit">HIT 3</span></div>
+    <div class="sep" style="top:242px">END OF ROUND 1</div>
+    <div class="ln" style="top:260px">on the cards: <b style="color:#7fb2f4">YOU 10-9</b> (striker, grappler) · <b style="color:#f0897f">HIM 10-9</b> (balanced)</div>
+    <div class="ln" style="top:278px">you won the round on damage 8-5, and he answered your jab twice</div>
+    <div class="ln" style="top:296px">the Why after the bell names these two lines</div>
+  </div>
+
+  <div id="hdr">
+    <b>YOUR TURN</b> &nbsp; click his head, body or legs on the stage - the floor to step, yourself to set up &nbsp;·&nbsp; every place shows its odds, its cost and what it can still do
+    <span class="r">he can answer one of your attacks &nbsp;·&nbsp; your answer covers his whole turn</span>
+  </div>
+
+  <div class="panel" id="left">
+    <div class="cap" style="color:var(--gold)">YOUR TURN</div>
+    <div class="hintline">pick a zone, then the card - the forecast uses his last two turns</div>
+    <div class="coach"><b>COACH, ROUND 2</b>"He covers the jab every time. Body first, then the head."</div>
+    <div class="trow" style="top:116px"><b>HIS HEAD</b><span>Jab 82% 2 dmg - he answers this most (2 of 3)</span><i>reaches</i></div>
+    <div class="trow" style="top:156px"><b>HIS BODY</b><span>Body Jab 75% 2 dmg · Teep 75% 2 dmg - WINDED at 10</span><i>reaches</i></div>
+    <div class="trow" style="top:196px"><b>HIS LEGS</b><span>Low Kick 71% 2 dmg - he is 11/11, no limp yet</span><i>reaches</i></div>
+    <div class="trow" style="top:236px"><b>THE FLOOR</b><span>Step Back 74% - takes his kick out of the round</span><i>74%</i></div>
+    <div class="trow" style="top:276px"><b>YOURSELF</b><span>Study Him +1 Read · Recover Breath +3</span><i>1 pt</i></div>
+    <div class="forecast">THIS TURN SO FAR &nbsp;<b>about 6 damage</b> - 3 cards, 3 points, 3 breath<br>his one answer can stop <b>at most one</b> place &nbsp;·&nbsp; <span style="color:var(--dmg)">he answers the first card 2 turns in 3</span></div>
+  </div>
+
+  <div class="panel" id="rows">
+    <div class="cap" style="color:var(--gold)">THE STRIP <span style="font-size:13px;font-weight:600;color:var(--mut)">3 places &nbsp;·&nbsp; 3 points &nbsp;·&nbsp; GO plays them left to right</span></div>
+    <div class="place used" style="left:12px">
+      <div class="idx">1</div>
+      <div class="art">
+        <svg width="216" height="112" viewBox="0 0 216 112">
+          <rect width="216" height="112" fill="#101a2e"/>
+          <path d="M14 98 L74 42 L94 60 L36 106 Z" fill="#3d7fe0"/>
+          <circle cx="120" cy="34" r="19" fill="#4a86da"/>
+          <path d="M140 40 L188 28" stroke="#ffe066" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="196" cy="26" r="13" fill="#1a0d0c"/>
+          <text x="8" y="20" fill="#ffe066" font-family="Segoe UI,Arial" font-size="12" font-weight="800">HEAD</text>
+        </svg>
+      </div>
+      <div class="cost">1 place<em>1 breath</em></div>
+      <div class="nm">JAB</div>
+      <div class="num"><b>82%</b> hit &nbsp; <b>2</b> dmg &nbsp; 9% crit (4)</div>
+      <div class="stamp">HIT 2</div>
+      <div class="off">× TAKE OFF</div>
+    </div>
+    <div class="place used" style="left:266px">
+      <div class="idx">2</div>
+      <div class="art">
+        <svg width="216" height="112" viewBox="0 0 216 112">
+          <rect width="216" height="112" fill="#101a2e"/>
+          <path d="M16 96 L86 38 L104 58 L42 106 Z" fill="#3d7fe0"/>
+          <circle cx="128" cy="30" r="19" fill="#4a86da"/>
+          <path d="M126 52 L150 88" stroke="#ffe066" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="156" cy="94" r="13" fill="#1a0d0c"/>
+          <text x="8" y="20" fill="#ffe066" font-family="Segoe UI,Arial" font-size="12" font-weight="800">BODY</text>
+        </svg>
+      </div>
+      <div class="cost">1 place<em>1 breath</em></div>
+      <div class="nm">BODY JAB</div>
+      <div class="num"><b>75%</b> hit &nbsp; <b>2</b> dmg &nbsp; 11% crit (4)</div>
+      <div class="off">× TAKE OFF</div>
+    </div>
+    <div class="place" style="left:520px">
+      <div class="idx">3</div>
+      <div class="art">
+        <svg width="216" height="112" viewBox="0 0 216 112">
+          <rect width="216" height="112" fill="#0d1526"/>
+          <text x="108" y="62" fill="#2b3a55" font-family="Segoe UI,Arial" font-size="15" font-weight="800" text-anchor="middle">EMPTY PLACE</text>
+          <path d="M46 100 L106 46 M106 46 L126 66 M126 66 L66 108" stroke="#22304a" stroke-width="3" fill="none"/>
+        </svg>
+      </div>
+      <div class="nm" style="color:var(--dim)">EMPTY</div>
+      <div class="num" style="color:var(--dim)">click him, the floor<br>or yourself to fill it</div>
+      <div class="only">ONLY IF IT CAN STILL WORK</div>
+    </div>
+    <div class="stripfoot">nothing on the strip can fizzle: each place was checked against the fight the earlier places leave behind &nbsp;·&nbsp; <b>his answer stops one place, not the turn</b></div>
+  </div>
+
+  <div class="panel" id="right">
+    <div class="go">GO</div>
+    <div class="pass">PASS THIS TURN</div>
+    <div class="ap"><i class="on"></i><i class="on"></i><i class="on"></i> &nbsp; 0 POINTS LEFT · 1 PLACE</div>
+    <div class="breath">BREATH <b>9</b> → <s>6</s> &nbsp; <span style="font-size:13px">(3 spent)</span></div>
+    <div class="sidetip">If his answer stops place 1, places 2 and 3 still land: he holds <b style="color:var(--gold2)">one</b> answer a turn, not one a card.</div>
+    <div class="spacewarn"><b>Space = SPEED.</b> Space never passes your turn: with an empty strip it does nothing.</div>
+    <div class="btns"><b class="on">YOUR CARDS · 7</b><b>HINT OFF</b><b>SPEED 4×</b></div>
+  </div>
+
+  <div id="help">HOW TO PLAY</div>
+  <div id="edit">EDIT HUD</div>
+  <div id="ver">Puncher's Chance - Ziva's 10/10 drawing (REVIEW608), built from the real v0.607.1 screen</div>
+</div>
+
+<script>
+  let c = '';
+  for (let row = 0; row < 4; row++) {
+    const y = 96 + row * 15;
+    for (let x = 8; x < 1912; x += 15) {
+      c += '<circle cx="' + (x + (row % 2) * 7) + '" cy="' + y + '" r="' + (5.4 + (row % 2) * 0.6) + '" fill="#16213a"/>';
+    }
+  }
+  for (const f of [[180, 104], [520, 132], [900, 100], [1180, 148], [1520, 112], [1780, 126]]) {
+    c += '<circle cx="' + f[0] + '" cy="' + f[1] + '" r="11" fill="#fff6d8" opacity="0.4"/><circle cx="' + f[0] + '" cy="' + f[1] + '" r="4" fill="#ffffff"/>';
+  }
+  document.getElementById('crowd').innerHTML = c;
+  let m = '';
+  for (let x = -330; x < 2260; x += 31) {
+    m += '<line x1="' + x + '" y1="40" x2="' + (x + 330) + '" y2="372"/>';
+    m += '<line x1="' + (x + 330) + '" y1="40" x2="' + x + '" y2="372"/>';
+  }
+  document.getElementById('mesh').innerHTML = m;
+</script>
+</body>
+</html>

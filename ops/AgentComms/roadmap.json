@@ -5667,7 +5667,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-08 03:41 board_sync",
+  "updated": "2026-12-08 04:13 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -6178,6 +6178,13 @@
     "state": "LANDED - Claude collects"
    },
    {
+    "title": "The game catches up with the page: front end, art, sound, holo look, the show, the options fix, the Gauntlet",
+    "who": "Opus 5.5 console worker (PC, tab c1 of S608, wt/mmaport4 branch mmaport4)",
+    "started": "2026-12-08T02:30",
+    "run": "MMAPORT4",
+    "state": "LANDED - Claude collects"
+   },
+   {
     "title": "The puncher's chance as a rule, measured (Q-436 'Yes, measure it')",
     "who": "Opus 5.5 console worker (PC, tab c2 of S608, wt/answer2 branch comeback1)",
     "started": "2026-12-08T03:08",
@@ -6202,10 +6209,16 @@
     "run": "REVIEW608_ARENA"
    },
    {
-    "title": "The ground on our fighters: real takedown / guard / stand-up frames, one smooth top-down camera move both ways (your ask)",
+    "title": "The ground on our fighters + one smooth top-down camera move down and back up",
+    "who": "Agent SDK worker, Opus 5.5, API credit budget $60 (PC, background, log E:/FightCamp/tmp/groundart1_sdk.log, wt/groundart1)",
+    "started": "2026-12-08T03:55",
+    "run": "GROUNDART1"
+   },
+   {
+    "title": "The critics' defects: the log gives away his hidden card, undefined, on top, fizzles, Space, the 0-breath bot",
     "who": "Agent SDK worker (API credit)",
     "started": "2026-12-08",
-    "run": "GROUNDART1"
+    "run": "REVIEWFIX1"
    }
   ],
   "next": [
@@ -7106,6 +7119,12 @@
   },
   "done_recently": [
    {
+    "id": "REVIEW608",
+    "who": "Fable, Ziva, Arena",
+    "title": "Three critics played the build: 5, 6, 6.5 of 10 - your call Q-439",
+    "after": "8 Dec"
+   },
+   {
     "id": "MMAPORT4",
     "who": "console worker",
     "title": "The game matches the page v0.607.5: menus, our men, card art, sounds, the show, the Gauntlet",
@@ -7386,6 +7405,14 @@
     {
      "text": "Game = page v0.607.5 (MMAPORT4)",
      "who": "agent"
+    },
+    {
+     "text": "Critics: Fable 5, Ziva 6 /10",
+     "who": "agent"
+    },
+    {
+     "text": "Arena 6.5: range sentence first",
+     "who": "agent"
     }
    ],
    "now": [
@@ -7419,10 +7446,6 @@
     },
     {
      "text": "COMEBACK1 running (c2)",
-     "who": "agent"
-    },
-    {
-     "text": "Critics rate the build (3)",
      "who": "agent"
     },
     {
@@ -7541,6 +7564,10 @@
     },
     {
      "text": "MMA gloves + kit per sport",
+     "who": "agent"
+    },
+    {
+     "text": "Fix the critics' 10 defects",
      "who": "agent"
     }
    ],

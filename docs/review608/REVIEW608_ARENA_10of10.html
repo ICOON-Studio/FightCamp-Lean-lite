@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Puncher's Chance - the fight (review 10/10, seat ARENA)</title>
+<style>
+:root{--bg:#0c0f14;--ink:#eef0ee;--dim:#8f968f;--gold:#e3ab45;--you:#4a8ae2;--him:#d64e46;--card:#141a23;--line:#2b3441;--green:#4fc46a;--breath:#39b06a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);
+font-family:"Barlow Semi Condensed","Segoe UI Condensed",Arial,sans-serif;letter-spacing:.01em}
+#frame{position:relative;width:1920px;height:1080px;display:grid;grid-template-rows:150px 400px 1fr}
+#top{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.pan{position:relative;padding:14px 26px 10px;height:150px;background:linear-gradient(#161c25,#10151c 70%,#0d1218)}
+.pan.you{border-right:2px solid #1b222c}
+.pan.him{border-left:2px solid #1b222c;text-align:right}
+.pname{font-size:34px;font-weight:800;letter-spacing:.06em;line-height:1}
+.pan.you .pname{color:#cfd9e6}.pan.him .pname{color:#e6cfcb}
+.psub{font-size:12px;letter-spacing:.22em;color:var(--dim);margin-top:4px}
+.stats{font-size:11px;letter-spacing:.14em;color:#6f7885;margin-top:6px}
+.stats b{color:#b9c2cd;font-weight:700}
+.bars{display:flex;gap:22px;margin-top:8px;align-items:flex-end}
+.pan.him .bars{justify-content:flex-end}
+.bar{width:180px;position:relative}
+.bar .lab{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.16em;color:#8b93a0;margin-bottom:3px}
+.bar .lab b{color:#dfe5ec;font-size:12px}
+.track{position:relative;height:9px;background:#1d2531;border-radius:2px;overflow:hidden}
+.track u{position:absolute;left:0;top:0;bottom:0;display:block}
+.you .track u{background:linear-gradient(#7fb2ff,#3f7fd4)} .him .track u{background:linear-gradient(#ff8d83,#c8433c)}
+.track.low u{background:linear-gradient(#f0b45a,#c8862c)!important}
+.chip{position:absolute;top:-13px;left:0;font-size:9.5px;letter-spacing:.14em;background:#2a1c14;color:#ffb98a;border:1px solid #5c3a24;padding:1px 5px;border-radius:2px}
+.reads{display:flex;gap:6px;margin-top:7px;align-items:center;font-size:11px;letter-spacing:.16em;color:#9aa3ae}
+.pan.him .reads{justify-content:flex-end}
+.pip{width:11px;height:11px;border:1px solid #b98431;border-radius:50%;display:inline-block}
+.pip.on{background:var(--gold)}
+#round{position:absolute;left:50%;top:0;transform:translateX(-50%);width:420px;text-align:center;
+background:linear-gradient(#0f141b,#0b0f15);border:1px solid #202834;border-top:0;padding:10px 0 12px;z-index:5}
+#round h1{font-size:38px;letter-spacing:.14em;font-weight:800;color:#f4e7cf}
+#round .who{font-size:15px;letter-spacing:.34em;color:var(--gold);margin-top:2px}
+#round .judges{display:flex;justify-content:center;gap:6px;margin-top:8px}
+#round .judges i{font-style:normal;font-size:10px;letter-spacing:.14em;color:#7d8794;border:1px solid #2a3340;padding:2px 6px;border-radius:2px}
+#round .judges i.up{color:#0f1318;background:#cfd7e2;border-color:#cfd7e2}
+#stage{position:relative;overflow:hidden;border-top:1px solid #1a212b;border-bottom:1px solid #1a212b;
+background:radial-gradient(1200px 380px at 50% 60%,#1a2230 0%,#0e131a 55%,#090d12 100%)}
+#track{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);width:900px;height:54px}
+#track .ln{position:absolute;left:0;right:0;top:13px;height:2px;background:#222b37}
+#track .st{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:11px;letter-spacing:.22em;color:#5d6673}
+#track .st b{display:block;width:26px;height:26px;line-height:24px;border:1px solid #33404f;border-radius:50%;margin:0 auto 2px;font-size:11px;color:#8d97a4;background:#0e131a}
+#track .st.at{color:#f0e6d2} #track .st.at b{background:var(--gold);border-color:var(--gold);color:#151a20;font-weight:800}
+#men{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:1000px;height:330px}
+.manc{position:absolute;bottom:0;width:150px;text-align:center}
+.manc .tag{font-size:10px;letter-spacing:.2em;color:#6c7683;margin-bottom:4px}
+.youc{left:260px}.himc{right:260px}
+path.body{fill:none;stroke-width:15;stroke-linecap:round}
+.youc path{stroke:var(--you)} .himc path{stroke:var(--him)}
+.youc .head{fill:#8fbdf7} .himc .head{fill:#f1918a}
+#badge{position:absolute;left:26px;top:16px;background:#0d1219cc;border-left:4px solid var(--gold);padding:8px 14px}
+#badge .pos{font-size:22px;letter-spacing:.08em;font-weight:800;color:#f4e7cf}
+#badge .rn{font-size:12px;letter-spacing:.14em;color:var(--dim);margin-top:2px}
+#log{position:absolute;right:26px;top:16px;width:420px;height:190px;background:#0b0f15d9;border:1px solid #1e2632;padding:10px 14px;overflow:hidden}
+#log h4{font-size:10.5px;letter-spacing:.24em;color:#7d8794;font-weight:600;margin-bottom:8px}
+#log .l{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;line-height:1.55;color:#c7cfda;border-bottom:1px solid #161d26;padding:2px 0}
+#log .l span{color:#8c96a3} #log .l b{font-weight:700}
+#log .l .hit{color:#ffb98a} #log .l .no{color:#7f8996} #log .l .crit{color:#ff7d6e}
+#board{display:grid;grid-template-columns:520px 1fr 470px;gap:18px;padding:12px 26px 0;background:linear-gradient(#0c1016,#090c11)}
+#left{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 14px;height:502px;overflow:hidden}
+.why{background:#1a1410;border-left:3px solid var(--gold);padding:7px 10px;font-size:13px;color:#e8d9bd;margin-bottom:9px;line-height:1.4}
+.why b{color:#fff3dc}
+.otitle{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.otitle b{font-size:19px;letter-spacing:.06em}
+.otitle span{font-size:11px;letter-spacing:.16em;color:#7d8794}
+.orow{display:flex;gap:10px;border:1px solid #222b37;border-radius:3px;padding:7px 9px;margin-bottom:6px;align-items:center;background:#10161e}
+.orow.pick{border-color:var(--gold);background:#171a14;box-shadow:inset 3px 0 0 var(--gold)}
+.oc{width:44px;height:58px;border-radius:3px;background:linear-gradient(150deg,#233047,#141c28);border:1px solid #2c3a50;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:3px;font-size:10px;font-weight:800}
+.oc .ap{color:var(--gold)} .oc .st{color:var(--breath)}
+.ot{flex:1}
+.ot .n{font-size:15.5px;letter-spacing:.05em;font-weight:700}
+.ot .n small{font-size:10px;letter-spacing:.16em;color:#8f99a6;font-weight:600;margin-left:6px}
+.ot .d{font-size:11.5px;color:#98a2af;margin-top:3px}
+.ot .d b{color:#e7ecf2}
+.ot .d .why2{color:#ff9d8f}
+#mid{display:flex;flex-direction:column;gap:10px}
+.rowlab{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.2em;color:#7d8794;margin:0 0 4px}
+.rowlab .rn{width:6px;height:14px;border-radius:1px}
+.rowlab .you{background:var(--you)} .rowlab .him{background:var(--him)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.slot{position:relative;background:#0d1219;border:1px dashed #2a3441;border-radius:4px;min-height:118px;padding:8px}
+.slot .num{font-size:11px;letter-spacing:.14em;color:#5f6874}
+.slot .ghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:.14em;color:#4f5a68}
+.slot .ghost b{color:var(--gold);font-size:26px;margin-right:8px}
+.slot.fill{border:1px solid var(--gold);background:linear-gradient(#191d16,#11151c)}
+.slot.fill .n{font-size:15px;font-weight:800;margin-top:4px}
+.slot.fill .d{font-size:11.5px;color:#a3adba;margin-top:4px}
+.slot.fill .cost{position:absolute;right:8px;top:6px;font-size:10px}
+.slot.q{border:1px solid #5e2a26;background:repeating-linear-gradient(135deg,#191114,#191114 8px,#141014 8px,#141014 16px)}
+.slot.q .qm{font-size:34px;font-weight:800;color:#e9d3cf;text-align:center;margin-top:6px}
+.slot.q .tell{text-align:center;font-size:11px;letter-spacing:.2em;color:#ff8f83;margin-top:2px}
+.slot.q .start{text-align:center;font-size:10px;letter-spacing:.12em;color:#7d8794;margin-top:2px}
+.slot.q .poss{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:9.5px;letter-spacing:.1em;color:#8a94a1}
+#tok{display:flex;align-items:center;gap:12px;background:#10161e;border:1px solid #26303d;border-radius:4px;padding:8px 12px}
+#tok .t1{font-size:10.5px;letter-spacing:.2em;color:#7d8794}
+#tok .tk{width:26px;height:26px;border-radius:50%;border:2px solid var(--gold);background:var(--gold);display:inline-block}
+#tok .t2{font-size:12.5px;color:#b9c2cd}
+#right{display:flex;flex-direction:column;gap:12px}
+.gobox{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+.gobtn{display:block;width:100%;background:var(--gold);color:#151a20;text-align:center;font-size:34px;font-weight:800;letter-spacing:.16em;padding:12px 0;border-radius:3px}
+.gobtn small{display:block;font-size:10.5px;letter-spacing:.18em;font-weight:700;color:#5b4415;margin-top:2px}
+.pts{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.pts i{width:20px;height:20px;border-radius:50%;background:var(--gold);display:block}
+.pts i.off{background:#2a3340}
+.facts{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.1em;color:#98a2af;margin-top:10px}
+.facts b{color:#e7ecf2}
+.mini{display:flex;flex-direction:column;gap:9px}
+.mini .b{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.16em;color:#8b93a0;background:#10161e;border:1px solid #222b37;border-radius:3px;padding:8px 12px}
+.mini .b b{color:#dfe5ec;letter-spacing:.1em}
+#foot{position:absolute;left:26px;right:26px;bottom:6px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;color:#5d6673}
+</style></head>
+<body><div id="frame">
+<div id="top">
+<div class="pan you">
+<div class="pname">PRESSURE BOXER</div>
+<div class="psub">BLUE CORNER · YOU · 4-0-1</div>
+<div class="stats">POWER <b>4</b> · SPEED <b>4</b> · ACCURACY <b>4</b> · DEFENSE <b>3</b> · CARDIO <b>4</b> · GRAPPLING <b>1</b></div>
+<div class="bars">
+<div class="bar"><span class="chip">RATTLED</span><div class="lab"><span>HEAD</span><b>7/12</b></div><div class="track low"><u style="width:58%"></u></div></div>
+<div class="bar"><div class="lab"><span>BODY</span><b>13/13</b></div><div class="track"><u style="width:100%"></u></div></div>
+<div class="bar"><div class="lab"><span>LEGS</span><b>11/11</b></div><div class="track"><u style="width:100%"></u></div></div>
+<div class="bar"><div class="lab"><span>BREATH</span><b>9/10</b></div><div class="track"><u style="width:90%"></u></div></div>
+</div>
+<div class="reads">MOMENTUM <span class="pip on"></span><span class="pip on"></span><span class="pip"></span> &nbsp;·&nbsp; READS <span class="pip on"></span><span class="pip"></span></div>
+</div>
+<div class="pan him">
+<div class="pname">BJJ TECHNICIAN</div>
+<div class="psub">RED CORNER · HIM · 5-1-0</div>
+<div class="stats">POWER <b>3</b> · SPEED <b>3</b> · ACCURACY <b>3</b> · DEFENSE <b>4</b> · GRAPPLING <b>5</b> · CARDIO <b>4</b></div>
+<div class="bars">
+<div class="bar"><div class="lab"><span>HEAD</span><b>12/12</b></div><div class="track"><u style="width:100%"></u></div></div>
+<div class="bar"><div class="lab"><span>BODY</span><b>13/13</b></div><div class="track"><u style="width:100%"></u></div></div>
+<div class="bar"><div class="lab"><span>LEGS</span><b>11/11</b></div><div class="track"><u style="width:100%"></u></div></div>
+<div class="bar"><div class="lab"><span>BREATH</span><b>8/10</b></div><div class="track"><u style="width:80%"></u></div></div>
+</div>
+<div class="reads">GRAPPLING FIRST <span class="pip on"></span><span class="pip on"></span><span class="pip"></span></div>
+</div>
+<div id="round"><h1>ROUND 1</h1><div class="who">YOUR TURN</div>
+<div class="judges"><i class="up">R1</i><i>R2</i><i>R3</i><i>STRIKER 10-9</i><i>GRAPPLER 10-9</i><i>BALANCED 9-10</i></div></div>
+</div>
+<div id="stage">
+<div id="badge"><div class="pos">MID RANGE</div><div class="rn">STANDING · CLINCH CLOSE · GROUND &gt;</div></div>
+<div id="men">
+<div class="manc youc"><div class="tag">YOU</div>
+<svg width="150" height="300" viewBox="0 0 150 300"><circle class="head" cx="78" cy="40" r="22"/>
+<path class="body" d="M78 70 L74 170"/><path class="body" d="M74 170 L50 268"/><path class="body" d="M74 170 L100 268"/>
+<path class="body" d="M78 92 L120 60"/><path class="body" d="M120 60 L134 44"/><path class="body" d="M78 92 L46 116"/><path class="body" d="M46 116 L58 92"/></svg></div>
+<div class="manc himc"><div class="tag">HIM</div>
+<svg width="150" height="300" viewBox="0 0 150 300"><circle class="head" cx="72" cy="42" r="21"/>
+<path class="body" d="M72 72 L78 168"/><path class="body" d="M78 168 L58 268"/><path class="body" d="M78 168 L104 266"/>
+<path class="body" d="M72 94 L44 118"/><path class="body" d="M44 118 L56 90"/><path class="body" d="M72 94 L112 78"/><path class="body" d="M112 78 L104 58"/></svg></div>
+</div>
+<div id="track"><div class="ln"></div>
+<div class="st" style="left:8%"><b></b>LONG</div><div class="st at" style="left:50%"><b>·</b>MID · HERE</div><div class="st" style="left:92%"><b></b>CLOSE</div></div>
+<div id="log"><h4>THE FIGHT SO FAR</h4>
+<div class="l"><span>HE Pull Guard</span><b class="no">fizzled 41%</b></div>
+<div class="l"><span>YOU Jab head</span><b class="hit">HIT 2 · 75%</b></div>
+<div class="l"><span>HE Single Leg</span><b class="crit">TAKEDOWN</b></div>
+<div class="l"><span>YOU Recover Breath</span><b class="no">+3 breath</b></div>
+<div class="l"><span>HE Ground Punch head</span><b class="no">your Sprawl</b></div>
+</div>
+</div>
+<div id="board">
+<div id="left">
+<div class="why">You are at <b>MID</b>. Your cards reach: <b>Jab, Cross, Body Jab, Step In (LONG), Close Distance (CLOSE)</b>. Nothing of yours reaches <b>LONG</b>.</div>
+<div class="otitle"><b>HIS HEAD · SLOT 1</b><span>CLICK ANOTHER CARD TO SWAP IT</span></div>
+<div class="orow pick"><div class="oc"><span class="ap">1</span><span class="st">1</span></div><div class="ot"><div class="n">JAB <small>HEAD · MID-CLOSE</small></div><div class="d"><b>75%</b> hit · <b>2</b> dmg · <b>9%</b> crit (4) · after a Read: <b>100%</b>, +3 back</div></div></div>
+<div class="orow"><div class="oc"><span class="ap">1</span><span class="st">2</span></div><div class="ot"><div class="n">CROSS <small>HEAD · MID</small></div><div class="d"><b>68%</b> hit · <b>3</b> dmg · <b>11%</b> crit</div></div></div>
+<div class="orow"><div class="oc"><span class="ap">1</span><span class="st">1</span></div><div class="ot"><div class="n">BODY JAB <small>BODY</small></div><div class="d"><b>80%</b> hit · <b>2</b> dmg</div></div></div>
+<div class="orow"><div class="oc"><span class="ap">1</span><span class="st">0</span></div><div class="ot"><div class="n">STEP IN <small>FLOOR</small></div><div class="d">takes you <b>MID → CLOSE</b> this turn</div></div></div>
+<div class="orow" style="opacity:.55"><div class="oc"><span class="ap">2</span><span class="st">2</span></div><div class="ot"><div class="n">HOOK <small>HEAD · CLOSE</small></div><div class="d"><span class="why2">CANNOT REACH FROM MID · click the floor to step in first</span></div></div></div>
+</div>
+<div id="mid">
+<div class="rowlab"><span class="rn him"></span>HIM <span style="margin-left:auto">ONE ANSWER EACH TURN</span></div>
+<div class="strip">
+<div class="slot"><span class="num">1</span><div class="ghost">revealed last turn</div></div>
+<div class="slot q"><span class="num">2</span><div class="qm">?</div><div class="tell">ATTACK</div><div class="start">CLICK TO READ</div><div class="poss">possible: Cross 45% · Single Leg 30% · Teep 25%</div></div>
+<div class="slot q"><span class="num">3</span><div class="qm">?</div><div class="tell">ATTACK</div><div class="start">LONG or CLOSE</div><div class="poss">possible: Cross 40% · Jab 35% · Low Kick 25%</div></div>
+</div>
+<div id="tok"><span class="t1">YOUR ANSWER</span><span class="tk"></span><span class="t2">1 left this turn · a Read makes the right card a <b style="color:#ffd9a1">sure stop, +3 back</b></span></div>
+<div class="rowlab" style="margin-top:4px"><span class="rn you"></span>YOU <span style="margin-left:auto">STRIP · 3 PLACES · 3 POINTS</span></div>
+<div class="strip">
+<div class="slot fill"><span class="num">1</span><span class="cost" style="color:var(--gold)">●1</span><div class="n">JAB</div><div class="d">75% · dmg 2 · head</div></div>
+<div class="slot"><span class="num">2</span><div class="ghost"><b>+</b>CLICK HIM OR THE FLOOR</div></div>
+<div class="slot"><span class="num">3</span></div>
+</div>
+</div>
+<div id="right">
+<div class="gobox"><div class="gobtn">GO<small>PLAYS 1 · 2 · 3 LEFT TO RIGHT</small></div>
+<div class="pts"><i></i><i></i><i class="off"></i></div>
+<div class="facts"><span>POINTS <b>2 LEFT</b></span><span>BREATH <b>9 → 8</b></span></div>
+<div class="facts"><span>YOUR CARDS <b>7</b></span><span>DRAW <b>2</b></span></div></div>
+<div class="mini"><div class="b"><span>HINT</span><b>OFF</b></div><div class="b"><span>SPEED</span><b>1×</b></div><div class="b"><span>HOW TO PLAY</span><b>?</b></div></div>
+</div>
+</div>
+<div id="foot"><span>BOUT No. 1907 · LIVE 1.4 · 3 ROUNDS · 3 PLACES · 3 POINTS</span><span>Arena's 10/10 drawing (REVIEW608) · hover anything to hear what it does</span></div>
+</div></body></html>

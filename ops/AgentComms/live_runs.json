@@ -427,7 +427,7 @@
   },
   "REVIEW608_FABLE": {
    "id": "REVIEW608_FABLE",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Fable 5.2 console worker (PC, tab c3 of S608, main, docs/review608 only)",
    "started": "2026-12-08T03:20",
@@ -437,7 +437,7 @@
   },
   "REVIEW608_ZIVA": {
    "id": "REVIEW608_ZIVA",
-   "status": "running",
+   "status": "landed",
    "seat": "ziva",
    "agent": "Ziva (editor hidden on wt/ZIVA_LEAN branch ziva/review608, chat 'Review608 Ziva Game Critique' at 127.0.0.1:7012)",
    "started": "2026-12-08T03:21",
@@ -447,7 +447,7 @@
   },
   "REVIEW608_ARENA": {
    "id": "REVIEW608_ARENA",
-   "status": "running",
+   "status": "landed",
    "seat": "arena",
    "agent": "Arena agent (cloud, chat 01a2533f-35bc-72cf-8831-89fec1d471c7, Claude's own Chrome window)",
    "started": "2026-12-08T03:35",
@@ -464,6 +464,16 @@
    "eta": "3-6 h",
    "title": "The ground on our fighters + one smooth top-down camera move down and back up",
    "brief": "ops/research/TASK_GROUNDART1.md"
+  },
+  "REVIEWFIX1": {
+   "id": "REVIEWFIX1",
+   "status": "running",
+   "seat": "claude-sdk",
+   "agent": "Agent SDK worker, Opus 5.5, API credit budget $35 (PC, background, log E:/FightCamp/tmp/reviewfix1_sdk.log, wt/combo1 branch reviewfix1)",
+   "started": "2026-12-08T04:20",
+   "eta": "2-4 h",
+   "title": "The critics' ten defects, page then game",
+   "brief": "ops/research/TASK_REVIEWFIX1.md"
   }
  },
  "codex_budget": {
