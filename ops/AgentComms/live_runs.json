@@ -521,7 +521,7 @@
   },
   "TOURNEY1B": {
    "id": "TOURNEY1B",
-   "status": "running",
+   "status": "landed",
    "seat": "claude-sdk",
    "agent": "Agent SDK worker, Opus 5.5, API credit $25 (log E:/FightCamp/tmp/tourney1b_sdk.log)",
    "worktree": "E:/FightCamp/wt/combo1",
@@ -579,6 +579,18 @@
    "eta": "3-5 h",
    "title": "Knockdowns worth more, with and without the puncher's chance",
    "brief": "ops/research/TASK_COMEBACK2.md"
+  },
+  "FIVEFIX1": {
+   "id": "FIVEFIX1",
+   "status": "running",
+   "seat": "claude-sdk",
+   "agent": "Agent SDK worker, Opus 5.5, API credit $30 (log E:/FightCamp/tmp/fivefix1_sdk.log)",
+   "worktree": "E:/FightCamp/wt/combo1",
+   "branch": "fivefix1",
+   "started": "2026-12-08T10:10",
+   "eta": "3-6 h",
+   "title": "The critics' five, the rest: fewer clicks, why you lost, a gentler first bout, strikers' dead turns, the range sentence",
+   "brief": "ops/research/TASK_FIVEFIX1.md"
   }
  },
  "codex_budget": {
