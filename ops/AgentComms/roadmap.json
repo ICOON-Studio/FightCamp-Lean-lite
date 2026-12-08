@@ -5666,7 +5666,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-08 S609",
+  "updated": "2026-12-08 21:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5948,24 +5948,28 @@
   },
   "working_now": [
    {
-    "id": "MMAGEAR1C",
-    "who": "Agent SDK worker, Opus 5.5 (API credit $18, wt/combo1 branch mmagear1)",
-    "title": "MMA kit: finish the last 88 fighter animations, then the whole kit goes in at once",
-    "after": "",
+    "title": "MMA kit: the last 88 fighter runs, then the whole kit merges at once",
+    "who": "Agent SDK worker, Opus 5.5, API credit $18 (log E:/FightCamp/tmp/mmagear1c_sdk.log)",
+    "started": "2026-12-08T20:55",
     "run": "MMAGEAR1C"
    },
    {
-    "id": "DEADTURN2",
-    "who": "Opus 5.5 console worker (PC, tab c2 of S609, wt/deadturn2)",
-    "title": "Dead turns round 2: two-range cards, a hand swap, range as a cost - measured, into TEST 1.8",
-    "after": "",
+    "title": "Dead turns round 2: the four-way turn split, each arm alone v LIVE 1.6 (his designer's method)",
+    "who": "Opus 5.5 console worker (PC, tab c2 of S609)",
+    "started": "2026-12-08T20:58",
     "run": "DEADTURN2"
    },
    {
-    "id": "RULECHECK1",
-    "run": "RULECHECK1",
-    "who": "Sonnet 5.5 console worker (PC, tab c3 of S609)",
-    "title": "His designer's checks on Rules 1.6: graph, hidden info, second answer once, every refusal says why"
+    "title": "His designer's checks on Rules 1.6: graph, hidden info, second answer once, every refusal says why",
+    "who": "Sonnet 5.5 console worker (PC, tab c3 of S609, main checkout, adds own files only)",
+    "started": "2026-12-08T21:20",
+    "run": "RULECHECK1"
+   },
+   {
+    "id": "RULEFIX1",
+    "run": "RULEFIX1",
+    "who": "Opus 5.5 console worker (PC, tab c6 of S609)",
+    "title": "Fix RULECHECK1's findings: two hidden-card leaks, vanishing answers, every reason shown"
    }
   ],
   "next": [
@@ -6854,221 +6858,69 @@
   },
   "done_recently": [
    {
-    "id": "IDLEFIX1",
-    "who": "Opus 5.5 console worker",
-    "title": "Shaky legs fixed: the waiting men play their take in one piece (v0.608.9)"
+    "id": "RULECHECK1",
+    "who": "Sonnet 5.5 console worker",
+    "title": "Checks on Rules 1.6: 19/25 - two hidden-card leaks and missing reasons found (fixing: RULEFIX1)"
    },
    {
-    "id": "FIVEFIX1",
-    "who": "Agent SDK worker",
-    "title": "The critics' five: 3.3 clicks a turn, why-you-lost, gentler first bout, TEST 1.7, range sentence (v0.608.8)",
-    "after": "8 Dec"
+    "title": "The fighters' shaky legs and erratic waiting motion",
+    "who": "Opus 5.5 console worker (PC, tab c12 of S608)",
+    "when": "2026-12-08"
    },
    {
-    "id": "COMEBACK2",
-    "who": "console worker",
-    "title": "Knockdowns worth more: a trailer who scores one wins 71% (52%) - TEST 1.6kd",
-    "after": "8 Dec"
+    "title": "A livelier main menu background (page + .exe)",
+    "who": "Opus 5.5 console worker (PC, tab c11 of S608)",
+    "when": "2026-12-08"
    },
    {
-    "id": "MENUBG2",
-    "who": "console worker",
-    "title": "A livelier menu background: lunges, light beams, crowd flashes (v0.608.6)",
-    "after": "8 Dec"
+    "title": "The critics' five, the rest: fewer clicks, why you lost, a gentler first bout, strikers' dead turns, the range sentence",
+    "who": "Agent SDK worker, Opus 5.5, API credit $30 (log E:/FightCamp/tmp/fivefix1_sdk.log)",
+    "when": "2026-12-08"
    },
    {
-    "id": "LIVE16",
-    "who": "Claude",
-    "title": "Rules 1.6 are LIVE: new fights and the Gauntlet (your yes, Q-442) - v0.608.5",
-    "after": "8 Dec"
+    "title": "Knockdowns worth more, with and without the puncher's chance",
+    "who": "Opus 5.5 console worker (PC, tab c10 of S608)",
+    "when": "2026-12-08"
    },
    {
-    "id": "VERSION1",
-    "who": "Claude",
-    "title": "One version in the .exe: the badge shows Puncher's Chance's number (your 'why 2 versions')",
-    "after": "8 Dec"
+    "title": "MMA kit stage 2: gloves coloured per fighter, edges cleaned, every frame re-rendered",
+    "who": "Agent SDK worker, Opus 5.5, API credit $30 (log E:/FightCamp/tmp/mmagear1b_sdk.log)",
+    "when": "2026-12-08"
    },
    {
-    "id": "ANIM30A",
-    "who": "console worker",
-    "title": "First 30 animation pieces, part A: 15 of 16 standing pieces pass on our fighters; the bell piece needs your filming",
-    "after": "8 Dec"
+    "title": "First 30 animation pieces, part A: the 16 standing pieces from owned clips",
+    "who": "Opus 5.5 console worker (PC, tab c9 of S608)",
+    "when": "2026-12-08"
    },
    {
-    "id": "TOURNEY1B",
-    "who": "Agent SDK worker",
-    "title": "TEST 1.6 with the second answer: 10/10 gates, no-attack turns 36% -> 14%; ground HUD fixed (page v0.608.3)",
-    "after": "8 Dec"
+    "title": "Our own MMA gloves, bare feet, trunks, a kit per sport - close stills to him first",
+    "who": "Agent SDK worker, Opus 5.5, API credit $30 (log E:/FightCamp/tmp/mmagear1_sdk.log), stage 1 only",
+    "when": "2026-12-08"
    },
    {
-    "id": "MMAGEAR1",
-    "who": "Agent SDK worker",
-    "title": "Our own MMA gloves + bare feet + trunks, a kit per sport - stills on your board Q-441",
-    "after": "8 Dec"
+    "title": "TEST 1.6 on main with the second answer, re-measured; ground HUD bug + double result fixed",
+    "who": "Agent SDK worker, Opus 5.5, API credit $25 (log E:/FightCamp/tmp/tourney1b_sdk.log)",
+    "when": "2026-12-08"
    },
    {
-    "id": "TOURNEY1",
-    "who": "Agent SDK worker",
-    "title": "Tourney: 81% dead turns found; TEST 1.6 cuts no-attack turns 36% -> 14%, 10/10 gates ($25 credit)",
-    "after": "8 Dec"
+    "title": "The ground on our men + smooth camera in the .exe",
+    "who": "Agent SDK worker, Opus 5.5, API credit budget $15 (PC, background, log E:/FightCamp/tmp/groundart1b_sdk.log, wt/groundart1 branch groundart1b)",
+    "when": "2026-12-08"
    },
    {
-    "id": "ANSWER3",
-    "who": "console worker",
-    "title": "A Read earns a second answer - live on page v0.608.2 and the game, Boxer fixed (51%)",
-    "after": "8 Dec"
+    "title": "A Read earns a second answer: the Boxer fix, then page + game",
+    "who": "Opus 5.5 console worker (PC, tab c8 of S608, wt/answer2 branch answer3)",
+    "when": "2026-12-08"
    },
    {
-    "id": "GROUNDART1B",
-    "who": "Agent SDK worker",
-    "title": "The ground on our men + smooth camera in the .exe too ($7 credit)",
-    "after": "8 Dec"
+    "title": "A small tournament on the fixed build: play, rate, bug-test, improve the decks and the fight",
+    "who": "Agent SDK worker, Opus 5.5, API credit budget $40 (PC, background, log E:/FightCamp/tmp/tourney1_sdk.log)",
+    "when": "2026-12-08"
    },
    {
-    "id": "GROUNDART1",
-    "who": "Agent SDK worker",
-    "title": "The ground on our men, one smooth camera move to top-down and back - page v0.608.1 online ($28 credit)",
-    "after": "8 Dec"
-   },
-   {
-    "id": "COMEBACK1",
-    "who": "console worker",
-    "title": "The puncher's chance measured: safe but rare (1 bout in 50) - your call Q-440",
-    "after": "8 Dec"
-   },
-   {
-    "id": "REVIEWFIX1",
-    "who": "Agent SDK worker",
-    "title": "The critics' ten defects fixed, page v0.607.6 online + the game ($11 of credit)",
-    "after": "8 Dec"
-   },
-   {
-    "id": "REVIEW608",
-    "who": "Fable, Ziva, Arena",
-    "title": "Three critics played the build: 5, 6, 6.5 of 10 - your call Q-439",
-    "after": "8 Dec"
-   },
-   {
-    "id": "MMAPORT4",
-    "who": "console worker",
-    "title": "The game matches the page v0.607.5: menus, our men, card art, sounds, the show, the Gauntlet",
-    "after": "8 Dec"
-   },
-   {
-    "id": "ANSWER2",
-    "who": "console worker",
-    "title": "Two answers on your turn measured: a Read earning the 2nd is best, but the Boxer suffers on v15 - your call Q-438",
-    "after": "8 Dec"
-   },
-   {
-    "id": "GROUNDFIX7",
-    "who": "Ziva",
-    "title": "Ground: head/face lever; positions 165 of 203, moves 89 of 195 pass (was 18)",
-    "after": "8 Dec"
-   },
-   {
-    "id": "MMAPORT3",
-    "who": "console worker",
-    "title": "Puncher's Chance in the game (the page at v0.607.1), EDIT HUD in the game, rules v14/v15 in GDScript",
-    "after": "8 Dec"
-   },
-   {
-    "id": "MMAART2",
-    "who": "console worker",
-    "title": "The bout as a show (v0.607.5): tale of the tape, round slam + judges' cards, hits you feel, moving cards, ink stamps, status icons, the arena, four finishes - all drawn by us",
-    "after": "8 Dec"
-   },
-   {
-    "id": "MMAART1",
-    "who": "console worker",
-    "title": "The test page with our rendered men, card paintings, sounds, the look C HUD and our holo (v0.607.3)",
-    "after": "7 Dec"
-   },
-   {
-    "id": "ANIMLIB1",
-    "who": "console worker",
-    "title": "The animation piece library: 140 pieces (3 owned, 84 partial, 53 missing), the first 30 carry 77% of a bout",
-    "after": "7 Dec"
-   },
-   {
-    "id": "MENUS607",
-    "who": "Claude",
-    "title": "The front end: intro, main menu, settings (EDIT HUD there), pause, the corner wipe",
-    "after": "7 Dec"
-   },
-   {
-    "id": "FORMAT605",
-    "who": "Claude",
-    "title": "The final fight format scoped: balance tied to the fighter's levels, the HUD without the hand, nine menus drawn",
-    "after": "6 Dec"
-   },
-   {
-    "id": "BOARDJUMP",
-    "who": "Claude",
-    "title": "Board: jump buttons can be removed and put back; films on questions play",
-    "after": "5 Dec"
-   },
-   {
-    "id": "GROUNDFIX1",
-    "who": "Claude worker",
-    "title": "One ground move cleaned by hand on our men in 7 minutes; the whole ground job sized at about 70 hours",
-    "after": "5 Dec"
-   },
-   {
-    "title": "One ground move (the shrimp escape) cleaned by hand on our men, with the hours it took - sizes the whole ground job",
-    "who": "Opus 5.5 console worker (PC, tab c9, wt/kickfight3)",
-    "when": "2026-12-05"
-   },
-   {
-    "id": "GROUNDVIEW1",
-    "who": "console worker",
-    "title": "Ground look proof: three takedown films from above, the escape cards page; 13 of 195 recordings are clean on our bodies"
-   },
-   {
-    "id": "LIVEGUARD2",
-    "who": "console worker",
-    "title": "Waiting men with moving hands: film on the board (Q-407); the old hold kept both gloves at the face"
-   },
-   {
-    "id": "GROUND1",
-    "who": "console worker",
-    "title": "Boots on the floor: the shadow starts at the sole in both versions"
-   },
-   {
-    "id": "RESOLVE4",
-    "who": "console worker",
-    "title": "Beat screen rebuilt (partial): one verdict card, same words in both versions, nothing over the fighters"
-   },
-   {
-    "id": "PROGRESS5",
-    "who": "console worker",
-    "title": "Progression round 5: FAILED its bar - sharp hands works as \"the jab pays once a round\" (54.6); heavy hands ends fights early at any size; the stamina upgrade no longer passes on today's rules"
-   },
-   {
-    "text": "Your research on one page: arts, schools, what we take (Q-403 to 406)",
-    "who": "agent"
-   },
-   {
-    "text": "Beat screen critic: 5 of 10, his drawn 10/10 to you",
-    "who": "agent"
-   },
-   {
-    "text": "The man who gets hit at real-film size: proof, film to you",
-    "who": "agent"
-   },
-   {
-    "text": "Kickboxing page: your nine screen bugs fixed (v0.600.12)",
-    "who": "agent"
-   },
-   {
-    "title": "The beat screen, round 3, is in the game (both homes): IRON DID MORE DAMAGE: 5 TO YOUR 3, one line of why, nothing cut",
-    "who": "claude-console",
-    "when": "2026-12-05"
-   },
-   {
-    "title": "The clinch fixes are in the game (both homes): your second hold of a round works 60 in 100, the house fighter keeps breath in reserve",
-    "who": "claude",
-    "when": "2026-12-05"
+    "title": "The critics' ten defects, page then game",
+    "who": "Agent SDK worker, Opus 5.5, API credit budget $35 (PC, background, log E:/FightCamp/tmp/reviewfix1_sdk.log, wt/combo1 branch reviewfix1)",
+    "when": "2026-12-08"
    }
   ],
   "scope_note": "S294: lean restart (E:\\FightCamp\\Lean\\docs\\RESTART_PLAN.md). Old roadmap items are parked until the weekly builds reach them.",
