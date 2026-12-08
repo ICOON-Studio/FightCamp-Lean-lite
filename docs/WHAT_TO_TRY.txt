@@ -1,3 +1,17 @@
+S608 build (8 Dec, night) - THE GAME = THE WEB PAGE v0.607.5
+F1. TITLE -> PUNCHER'S CHANCE opens the same front end as the page: the intro, the main menu, SETTINGS, PAUSE (Esc),
+    HOW TO PLAY, WHAT'S NEW.
+F2. THE FIGHT looks like the page: our rendered men in the ring, the card paintings, the sounds, the holo panels; the bout
+    as a show - tale of the tape, round cards, hit effects, knockdowns, the five finishes (KO, TKO body, TKO legs,
+    submission, decision).
+F3. THE GAUNTLET: one fighter, 8 bouts up a ladder; after each bout pick 1 of 3 cards (after a loss, one answers what beat
+    you), skip for money, or pay to cut a card.
+F4. Known gaps: the teep and the low kick have no motion yet (the men keep their guard, the effects play); a knockdown
+    shows the last frame of a cross knockout; the Gauntlet reward cards are a little smaller than the page's.
+F5. Coming next: the ground on our own men with a smooth top-down camera down and back up (being built), MMA gloves and
+    bare feet instead of boxing gear (stills to you first), a Read earning a second answer (your yes).
+Otherwise the same as the S607 build below.
+
 S607 build (8 Dec) - PUNCHER'S CHANCE IS IN THE GAME: the card fight you play on the web page, now in the .exe
 E1. TITLE SCREEN -> PUNCHER'S CHANCE (first item): pick your fighter and his, the rules LIVE 1.4 or TEST 1.5, FIGHT.
     The same fight as the web page (v0.607.1): the strip of 3 places, his cards as ? with ATTACK / NO ATTACK, Read one

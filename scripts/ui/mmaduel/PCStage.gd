@@ -6,6 +6,8 @@ extends Control
 ## ground positions or the MMA knockdown the page shows, so the page's own drawing is ported.
 
 const TX := preload("res://scripts/ui/mmaduel/PCText.gd")
+const T4 := preload("res://scripts/ui/mmaduel/PCText4.gd")
+const ART := preload("res://scripts/ui/mmaduel/PCArt.gd")
 const FLOOR := 440.0
 const CX := 960.0
 
@@ -21,6 +23,12 @@ var hover := ""
 var fx: Array = []                # strike lines: {at, big, t}
 var shake := {}                   # seat -> start time
 var fade_t := -10.0
+## MMAPORT4: the rendered men stand in (PCArt): no cage drawing, no stick men; the zones sit on the rendered men (stage.mjs artZones,
+## clips.mjs FIG). On the ground the mat from above (PCMat) draws and answers the clicks; this node still takes the mouse.
+var art_on := false
+var fig: Array = []               # [blue box, red box] of FIG for the state shown ([] = the stick men's zones)
+var mat = null
+var ground_on := false
 
 
 func _ready() -> void:
@@ -67,6 +75,11 @@ static func compose(s: Dictionary) -> Dictionary:
 
 func draw_state(s: Dictionary, hum: int) -> void:
 	human = hum
+	ground_on = s.ground != null
+	if mat != null:
+		mat.draw_state(s, hum)
+	var fk: String = "" if not art_on or s.ground != null or s.kd != null else ("clinch" if s.clinch else str(T4.RANGE_D.get(s.range, 2)))
+	fig = [] if fk == "" else [T4.FIG[fk].blue, T4.FIG[fk].red]
 	var C: Dictionary = compose(s)
 	var k: String = str(C.joints)
 	if k == key:
@@ -96,7 +109,10 @@ func enable(targets: Dictionary) -> void:
 
 ## short strike lines where a hit lands + a small shake of the man hit. No glow.
 func hit(victim: int, zone: String, big: bool = false) -> void:
-	if joints.is_empty():
+	if ground_on and mat != null:
+		mat.hit(victim, zone, big)
+		return
+	if joints.is_empty() or art_on:   # the rendered clip shows the hit (MMAART1)
 		return
 	var j: Dictionary = joints[victim]
 	var at: Vector2 = j.h if zone == "HEAD" else (j.kf if zone == "LEGS" else (j.n + j.p) / 2.0)
@@ -125,8 +141,15 @@ func _process(_d: float) -> void:
 
 # ---- drawing
 func _draw() -> void:
-	_cage()
+	if ground_on:
+		return
+	if not art_on:
+		_cage()
 	if joints.is_empty():
+		return
+	if art_on:
+		if armed:
+			_hover_look()
 		return
 	var t: float = _now()
 	var a: float = 1.0   # the page fades the men in over 0.28 s; here they are drawn whole (a translucent body shows its joints)
@@ -233,17 +256,36 @@ func _poly(pts: Array, col: Color) -> void:
 
 
 # ---- the click zones (the page's SVG zones: him - legs under body under head; you - the whole man; the floor)
+## stage.mjs artZones: on a rendered man's box (picture units -> stage px through the page's ring box)
+static func _art_box(b: Array, ya: float, yb: float, pad: float) -> Array:
+	return ["r", Rect2(ART.RX - b[2] * ART.PX + pad, ART.TOP - 150.0 + ya * ART.PX, (b[2] - b[0]) * ART.PX - 2 * pad, (yb - ya) * ART.PX)]
+
+
+static func _art_head(b: Array) -> Array:
+	var h: float = b[3] - b[1]
+	return ["c", Vector2(ART.RX - b[4] * ART.PX, ART.TOP - 150.0 + (b[1] + 0.1 * h) * ART.PX), 0.1 * h * ART.PX + 6.0]
+
+
 func _him_shapes(j: Dictionary) -> Dictionary:
+	if not fig.is_empty():
+		var b: Array = fig[1]
+		var h: float = b[3] - b[1]
+		return {"head": [_art_head(b)], "body": [_art_box(b, b[1] + 0.2 * h, b[1] + 0.52 * h, 8)], "legs": [_art_box(b, b[1] + 0.52 * h, b[3], 0)]}
 	var a: Vector2 = j.n + (j.p - j.n) * 0.12
 	return {"head": [["c", j.h, 38.0]], "body": [["l", a, j.p, 76.0]],
 		"legs": [["l", j.p, j.kf, 46.0], ["l", j.kf, j.ff, 40.0], ["l", j.p, j.kb, 46.0], ["l", j.kb, j.fb, 40.0]]}
 
 
 func _self_shapes(j: Dictionary) -> Array:
+	if not fig.is_empty():
+		var b: Array = fig[0]
+		return [_art_box(b, b[1] + 0.2 * (b[3] - b[1]), b[3], 0), _art_head(b)]
 	return [["l", j.n, j.p, 76.0], ["l", j.p, j.kf, 46.0], ["l", j.kf, j.ff, 40.0], ["l", j.p, j.kb, 46.0], ["l", j.kb, j.fb, 40.0], ["c", j.h, 38.0]]
 
 
 static func _in(sh: Array, m: Vector2) -> bool:
+	if sh[0] == "r":
+		return (sh[1] as Rect2).has_point(m)
 	if sh[0] == "c":
 		return m.distance_to(sh[1]) <= sh[2]
 	var a: Vector2 = sh[1]
@@ -255,6 +297,8 @@ static func _in(sh: Array, m: Vector2) -> bool:
 
 ## the target under the mouse ("" = none), in the page's layering: his head, body, legs, then you, then the floor
 func target_at(m: Vector2) -> String:
+	if ground_on and mat != null:
+		return mat.target_at(m)
 	if joints.is_empty():
 		return ""
 	var hs: Dictionary = _him_shapes(joints[1 - human])
@@ -287,6 +331,10 @@ func _hover_look() -> void:
 
 
 func _shape(sh: Array, col: Color) -> void:
+	if sh[0] == "r":
+		draw_rect(sh[1], col)
+		draw_rect(sh[1], Color(1, 1, 1, 0.7), false, 3.0)
+		return
 	if sh[0] == "c":
 		draw_circle(sh[1], sh[2], col)
 	else:
@@ -298,6 +346,11 @@ func _gui_input(e: InputEvent) -> void:
 		var h: String = target_at(e.position) if armed else ""
 		if h != hover:
 			hover = h
+			if mat != null:
+				mat.hover = h
+				mat.armed = armed
+				mat.enabled = enabled
+				mat.queue_redraw()
 			mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if h != "" and (h == "self" or enabled.has(h)) else Control.CURSOR_ARROW
 			queue_redraw()
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and armed:

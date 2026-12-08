@@ -10,7 +10,7 @@
   "last_working_commit": "8116e70c5",
   "verified_playable": "Builds/FightCamp.exe 6 Dec 05:44 (RESOLVE4B in): fight4_roundcount / verdict_card / resolve / resolve_fit / resolve_why / screen / rules_match / file_limits PASS on main 8cc5456f4. Web fight page v0.602.2.",
   "incomplete_blocked": "Waiting on him: Q-S294-433 (play the MMA Duel page; port it or change the look). Merged S606: MMACORE4, MMAPORT1, MMAPORT2, MMAWEB1.",
-  "next_action": "S608: collect COMEBACK1 (tab c2) and MMAPORT4 (tab c1); after MMAPORT4: export the .exe, publish, tell him; once its worktree retires launch ANIM30A; his answer to Q-438 (two answers).",
+  "next_action": "S608: when the PC is GREEN (he was playing NBA 2K): finish the export (MMAPORT4 merged) + WHAT_TO_TRY + publish; launch MMAGEAR1 (API credit); collect REVIEW608 (Fable c3, Ziva, Arena chat 01a2533f), GROUNDART1 (SDK), COMEBACK1 (c2); then ANSWER3.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
    "Q-S294-422 Cartwheel",
@@ -5667,7 +5667,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-08 03:11 board_sync",
+  "updated": "2026-12-08 03:41 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -6174,16 +6174,47 @@
     "title": "Two answers on his turn: measured against today's rules",
     "who": "Opus 5.5 console worker (PC, tab c5 of S607, wt/answer2 branch answer2)",
     "started": "2026-12-08T00:10",
-    "run": "ANSWER2"
+    "run": "ANSWER2",
+    "state": "LANDED - Claude collects"
    },
    {
-    "title": "Critics play and rate the current build: Fable (PC), Ziva (the .exe in the editor), Arena (the online page)",
-    "who": "Fable c3 / Ziva / Arena",
+    "title": "The puncher's chance as a rule, measured (Q-436 'Yes, measure it')",
+    "who": "Opus 5.5 console worker (PC, tab c2 of S608, wt/answer2 branch comeback1)",
+    "started": "2026-12-08T03:08",
+    "run": "COMEBACK1"
+   },
+   {
+    "title": "Play and rate the current build (page + .exe stills), 10/10 list + drawing",
+    "who": "Fable 5.2 console worker (PC, tab c3 of S608, main, docs/review608 only)",
+    "started": "2026-12-08T03:20",
+    "run": "REVIEW608_FABLE"
+   },
+   {
+    "title": "Play the .exe's Puncher's Chance in the editor and rate it",
+    "who": "Ziva (editor hidden on wt/ZIVA_LEAN branch ziva/review608, chat 'Review608 Ziva Game Critique' at 127.0.0.1:7012)",
+    "started": "2026-12-08T03:21",
+    "run": "REVIEW608_ZIVA"
+   },
+   {
+    "title": "Play the online page and rate it (answer in chat)",
+    "who": "Arena agent (cloud, chat 01a2533f-35bc-72cf-8831-89fec1d471c7, Claude's own Chrome window)",
+    "started": "2026-12-08T03:35",
+    "run": "REVIEW608_ARENA"
+   },
+   {
+    "title": "The ground on our fighters: real takedown / guard / stand-up frames, one smooth top-down camera move both ways (your ask)",
+    "who": "Agent SDK worker (API credit)",
     "started": "2026-12-08",
-    "run": "REVIEW608"
+    "run": "GROUNDART1"
    }
   ],
   "next": [
+   {
+    "id": "MMAGEAR1",
+    "who": "Agent SDK worker (API credit)",
+    "title": "MMA gear: our own open-finger MMA gloves, bare feet, trunks; a kit per discipline - close stills to you first",
+    "after": "PC not RED (you are playing)"
+   },
    {
     "id": "ANSWER3",
     "who": "console worker",
@@ -7075,6 +7106,12 @@
   },
   "done_recently": [
    {
+    "id": "MMAPORT4",
+    "who": "console worker",
+    "title": "The game matches the page v0.607.5: menus, our men, card art, sounds, the show, the Gauntlet",
+    "after": "8 Dec"
+   },
+   {
     "id": "ANSWER2",
     "who": "console worker",
     "title": "Two answers on your turn measured: a Read earning the 2nd is best, but the Boxer suffers on v15 - your call Q-438",
@@ -7345,6 +7382,10 @@
     {
      "text": "Two answers measured: keep one?",
      "who": "agent"
+    },
+    {
+     "text": "Game = page v0.607.5 (MMAPORT4)",
+     "who": "agent"
     }
    ],
    "now": [
@@ -7377,15 +7418,15 @@
      "who": "claude"
     },
     {
-     "text": "MMAPORT4 restarted (c1)",
-     "who": "agent"
-    },
-    {
      "text": "COMEBACK1 running (c2)",
      "who": "agent"
     },
     {
      "text": "Critics rate the build (3)",
+     "who": "agent"
+    },
+    {
+     "text": "Ground on our men + smooth camera",
      "who": "agent"
     }
    ],
@@ -7496,6 +7537,10 @@
     },
     {
      "text": "ANSWER3: Read earns 2nd answer",
+     "who": "agent"
+    },
+    {
+     "text": "MMA gloves + kit per sport",
      "who": "agent"
     }
    ],

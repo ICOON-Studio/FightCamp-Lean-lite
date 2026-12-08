@@ -107,7 +107,7 @@ static func on_act(u, a: String) -> void:
 			u.show_help(false)
 			return
 		"leave":
-			u.queue_free()
+			u.to_menu()   # MMAPORT4: the pick screen's BACK goes to the main menu
 			return
 		"hint":
 			u.hints = not u.hints
@@ -208,14 +208,14 @@ static func on_act(u, a: String) -> void:
 static func on_key(u, e: InputEventKey) -> bool:
 	if u.edit != null and u.edit.key(e):
 		return true
-	if e.keycode == KEY_E and not e.ctrl_pressed:
+	if e.keycode == KEY_E and not e.ctrl_pressed and u.st != null and u.pick_ov == null:
 		u.edit_hud(u.edit == null)
 		return true
 	if u.help_ov != null and e.keycode == KEY_ESCAPE:
 		u.show_help(false)
 		return true
 	if u.pick_ov != null and e.keycode == KEY_ESCAPE:
-		u.queue_free()
+		u.to_menu()
 		return true
 	if u.pick_ov != null or u.help_ov != null:
 		return false

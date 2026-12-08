@@ -11,6 +11,10 @@ const S := preload("res://scripts/rules/mmaduel/MDState.gd")
 const O := preload("res://scripts/rules/mmaduel/MDOdds.gd")
 const Pics := preload("res://scripts/ui/decks/DeckPics.gd")
 const ART_DIR := "res://assets/decks/cards/"
+const T4 := preload("res://scripts/ui/mmaduel/PCText4.gd")
+const HOLO := preload("res://scripts/ui/mmaduel/PCHolo.gd")
+const INK := {"LANDED": Color("#e0412f"), "CRIT": Color("#ffd33d"), "BLOCKED": Color("#5b93f0"), "SLIPPED": Color("#3cc4a4"), "MISSED": Color("#a9b4c6")}
+static var prev: Dictionary = {}       ## MMAART2 cards in play: the last render's cells (cardfx.mjs boardFx diff)
 const STAMP := {"hit": ["#e6e9ee", "#111111"], "crit": ["#ffd33d", "#111111"], "miss": ["#303a4a", "#c3ccd9"], "stop": ["#2a4f8f", "#ffffff"],
 	"good": ["#1f7a45", "#ffffff"], "bad": ["#8f2f2a", "#ffffff"], "mid": ["#9a6a1c", "#ffffff"], "ctl": ["#6b3fb3", "#ffffff"],
 	"sta": ["#3ecf6e", "#111111"], "set": ["#3b4a64", "#ffffff"]}
@@ -129,8 +133,7 @@ static func art(parent: Control, card: Dictionary, rect: Rect2, sta = null, smal
 	host.clip_contents = true
 	host.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(host)
-	var a = TX.ART.get(card.id)
-	var t: Texture2D = Pics.tex(ART_DIR + str(a) + ".webp") if a != null else null
+	var t: Texture2D = painting(str(card.id))
 	if t != null:
 		var ts: Vector2 = t.get_size()
 		var k: float = maxf(rect.size.x / ts.x, rect.size.y / ts.y)
@@ -155,7 +158,47 @@ static func art(parent: Control, card: Dictionary, rect: Rect2, sta = null, smal
 		K.drawn(host, Rect2((rect.size - Vector2(isz, isz)) / 2.0, Vector2(isz, isz)), func(c: Control):
 			_icon(c, ICON[kind], isz / 64.0, stroke, card.kind == "REACTION"))
 	_gems(host, card, sta, small)
+	if not small and rect.size.y >= 90.0:
+		holo_badge(host, card, rect.size)
 	return host
+
+
+## MMAART1: the card's painting from our cards_b set (clips.mjs CARD_ART), else the page's light copy (assets/decks/cards), else null
+static func painting(id: String) -> Texture2D:
+	var b = T4.CARD_ART.get(id)
+	if b != null:
+		for d in ["res://assets/fight4/cards_b/", "res://assets/ui/mmaduel/cards/"]:
+			if ResourceLoader.exists(d + str(b) + ".webp"):
+				return load(d + str(b) + ".webp")
+	var a = TX.ART.get(id)
+	return Pics.tex(ART_DIR + str(a) + ".webp") if a != null else null
+
+
+## our holo, small in the card's corner: the zone a strike hits lit red, the zone an answer covers lit blue
+static func holo_badge(host: Control, card: Dictionary, sz: Vector2) -> void:
+	var lit: Dictionary = {}
+	if card.kind == "STRIKE":
+		for z in card.get("zones", []):
+			lit[str(z).to_lower()] = "red"
+	elif card.kind == "REACTION":
+		var tags: Array = card.get("response_tags", [])
+		if str(card.id) in ["basic_cover", "guard"]:
+			lit = {"head": "blue", "body": "blue", "legs": "blue"}
+		for tg in tags:
+			var s: String = str(tg)
+			if s.begins_with("HIGH"):
+				lit.head = "blue"
+			elif s.begins_with("BODY"):
+				lit.body = "blue"
+			elif s == "LOW_KICK" or s == "TAKEDOWN":
+				lit.legs = "blue"
+	if lit.is_empty():
+		return
+	var h := HOLO.new()
+	h.position = Vector2(sz.x - 33, sz.y - 62)
+	h.size = Vector2(30, 60)
+	host.add_child(h)
+	h.set_lit(lit)
 
 
 static func _icon(c: Control, shapes: Array, k: float, col: Color, fill: bool) -> void:
@@ -282,6 +325,12 @@ static func _cell(parent: Control, c: Dictionary, x: float, y: float, row: Strin
 		K.box(host, Rect2(w - 104, 4, 100, 20), K.GOLD)
 		K.lab(host, "HE READ IT" if c.read == "him" else "READ", Vector2(w - 104, 4), Vector2(100, 20), "b", 14, Color("#111111"), 1)
 	var stp = c.get("stamp")
+	var key: String = row + ":" + str(c.get("start", c.num - 1))
+	var was: Dictionary = prev.get(key, {})
+	if stp != null and stp.has("w") and (c.kind == "card" or c.kind == "answer"):
+		ink(host, str(stp.w), w, c.span == 1, was.get("w", "") != str(stp.w))
+	_fx(host, c, was, row, u)
+	prev[key] = {"kind": c.kind, "card": str(c.card.id) if c.get("card") != null else "", "cur": c.get("cur", false), "w": str(stp.get("w", "")) if stp != null else ""}
 	if stp != null:
 		var sc: Array = STAMP.get(stp.get("cls", ""), ["#3b4a64", "#ffffff"])
 		var lines: int = maxi(1, ceili(str(stp.txt).length() * 9.5 / (w - 8.0)))
@@ -299,6 +348,74 @@ static func _cell(parent: Control, c: Dictionary, x: float, y: float, row: Strin
 			K.tip(b, u.tip_for(tipk))
 	elif tipk != "":
 		K.tip(host, u.tip_for(tipk))
+
+
+## MMAART2 the ink stamp: LANDED / CRIT / BLOCKED / SLIPPED / MISSED pressed on the painting, rotated -9 degrees (stamp_frame.svg)
+static func ink(host: Control, word: String, w: float, narrow: bool, fresh: bool) -> void:
+	var sz := Vector2(132, 56) if narrow else Vector2(156, 64)
+	var c := Control.new()
+	c.size = sz
+	c.position = Vector2(w / 2.0 - sz.x / 2.0, 104.0 * 0.3)
+	c.pivot_offset = sz / 2.0
+	c.rotation = deg_to_rad(-9)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.modulate.a = 0.93
+	host.add_child(c)
+	var col: Color = INK.get(word, Color.WHITE)
+	var fr := TextureRect.new()
+	fr.texture = load("res://assets/ui/mmaduel/fx/stamp_frame.svg")
+	fr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	fr.stretch_mode = TextureRect.STRETCH_SCALE
+	fr.size = sz
+	fr.modulate = col
+	fr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.add_child(fr)
+	K.lab(c, word, Vector2(0, 3), sz, "b", 33 if narrow else 40, col, 1)
+	if fresh:
+		c.scale = Vector2(2.3, 2.3)
+		c.rotation = deg_to_rad(-16)
+		c.modulate.a = 0.0
+		var tw: Tween = c.create_tween().set_parallel(true)
+		tw.tween_property(c, "scale", Vector2.ONE, 0.32).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_property(c, "rotation", deg_to_rad(-9), 0.32)
+		tw.tween_property(c, "modulate:a", 0.93, 0.19)
+
+
+## MMAART2 cards in play (cardfx.mjs): your new card flies in from your panel, his are dealt from his side, a ? that becomes a card
+## turns over, the card that resolves lunges forward and its painting grows for a beat. Against the last render; nothing replays.
+static func _fx(host: Control, c: Dictionary, was: Dictionary, row: String, u) -> void:
+	if u.instant or u.reduced_motion():
+		return
+	var kind: String = c.kind
+	var mine: bool = row == "you"
+	var cid: String = str(c.card.id) if c.get("card") != null else ""
+	var p0: Vector2 = host.position
+	if kind == "card" or kind == "answer":
+		if was.get("kind", "") == "q" and was.get("card", "") == "":
+			host.pivot_offset = host.size / 2.0
+			host.scale.x = 0.0
+			host.create_tween().tween_property(host, "scale:x", 1.0, 0.46).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		elif was.is_empty() or was.get("kind", "") == "empty" or was.get("card", "") != cid:
+			host.position = p0 + (Vector2(-420, 60) if mine else Vector2(560, -60))
+			host.scale = Vector2(0.55, 0.55)
+			host.modulate.a = 0.3
+			var tw: Tween = host.create_tween().set_parallel(true)
+			tw.tween_property(host, "position", p0, 0.38).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			tw.tween_property(host, "scale", Vector2.ONE, 0.38).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			tw.tween_property(host, "modulate:a", 1.0, 0.25)
+	elif kind == "q" and was.get("kind", "") != "q":
+		host.position = p0 + Vector2(560, -60)
+		host.modulate.a = 0.0
+		var t2: Tween = host.create_tween().set_parallel(true)
+		t2.tween_property(host, "position", p0, 0.34).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		t2.tween_property(host, "modulate:a", 1.0, 0.2)
+	if c.get("cur", false) and not was.get("cur", false):
+		host.pivot_offset = host.size / 2.0
+		var t3: Tween = host.create_tween()
+		t3.tween_property(host, "position:y", p0.y - 16, 0.17).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		t3.parallel().tween_property(host, "scale", Vector2(1.07, 1.07), 0.17)
+		t3.tween_property(host, "position:y", p0.y, 0.53).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		t3.parallel().tween_property(host, "scale", Vector2.ONE, 0.53)
 
 
 ## the strip piece: two rows (his on top, yours below) with their labels

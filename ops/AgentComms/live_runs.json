@@ -406,7 +406,7 @@
   },
   "MMAPORT4": {
    "id": "MMAPORT4",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c1 of S608, wt/mmaport4 branch mmaport4)",
    "started": "2026-12-08T02:30",
@@ -454,6 +454,16 @@
    "eta": "1-2 h",
    "title": "Play the online page and rate it (answer in chat)",
    "brief": "ops/research/TASK_REVIEW608.md"
+  },
+  "GROUNDART1": {
+   "id": "GROUNDART1",
+   "status": "running",
+   "seat": "claude-sdk",
+   "agent": "Agent SDK worker, Opus 5.5, API credit budget $60 (PC, background, log E:/FightCamp/tmp/groundart1_sdk.log, wt/groundart1)",
+   "started": "2026-12-08T03:55",
+   "eta": "3-6 h",
+   "title": "The ground on our fighters + one smooth top-down camera move down and back up",
+   "brief": "ops/research/TASK_GROUNDART1.md"
   }
  },
  "codex_budget": {

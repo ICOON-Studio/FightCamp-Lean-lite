@@ -86,6 +86,12 @@ static func card_numbers(st: Dictionary, pi: int, plan: Array, iid: int, zone, P
 	return out
 
 
+static func _goes_on_plays(P: Array, pi: int, c: Dictionary) -> bool:
+	for p in P:
+		if p.over == null and O.can_play(p, pi, c):
+			return true
+	return false
+
 ## every card + target the player may add now (each passes check_plan with the cards already on the strip)
 static func plan_options(st: Dictionary, pi: int, plan: Array) -> Array:
 	var f: Dictionary = st.f[pi]
@@ -102,6 +108,10 @@ static func plan_options(st: Dictionary, pi: int, plan: Array) -> Array:
 		var any: bool = false
 		for zone in (c.zones if not c.zones.is_empty() else [null]):
 			if T.check_plan(st, pi, plan + [{"iid": iid, "zone": zone}]) != "":
+				continue
+			# v0.607.4 (owner S607: "why i have option to standup from standing position ?"): after a strip card that could end
+			# the fight the engine calls any card legal; offer a later card only if a projection where the fight goes on can play it
+			if not plan.is_empty() and not _goes_on_plays(P, pi, c):
 				continue
 			any = true
 			out.append({"iid": iid, "id": c.id, "card": c, "zone": zone, "target": target_of(c, zone),

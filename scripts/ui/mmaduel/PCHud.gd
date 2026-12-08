@@ -4,6 +4,8 @@ extends RefCounted
 ## traits + Guard pool row) and the round box (round, whose turn, the turns of the round, the rounds scored).
 
 const K := preload("res://scripts/ui/mmaduel/PCKit.gd")
+const T4 := preload("res://scripts/ui/mmaduel/PCText4.gd")
+const HOLO := preload("res://scripts/ui/mmaduel/PCHolo.gd")
 const TX := preload("res://scripts/ui/mmaduel/PCText.gd")
 const J := preload("res://scripts/rules/mmaduel/MDJudges.gd")
 const STATS := ["power", "speed", "accuracy", "defense", "cardio", "wrestling", "grappling", "composure"]
@@ -115,19 +117,46 @@ static func _fat_pips(parent: Control, n: int, mx: int) -> Control:
 	return d
 
 
-static func _chip(parent, t: String, bg: Color, fg: Color, edge: Color) -> PanelContainer:
+static func _chip(parent, t: String, bg: Color, fg: Color, edge: Color, icon: String = "") -> PanelContainer:
 	var p := PanelContainer.new()
 	var sb := K.sbox(bg, edge, [1, 1, 1, 1])
-	sb.content_margin_left = 6
+	sb.content_margin_left = 4 if icon != "" else 6
 	sb.content_margin_right = 6
 	sb.content_margin_top = 1
 	sb.content_margin_bottom = 1
 	p.add_theme_stylebox_override("panel", sb)
 	p.mouse_filter = Control.MOUSE_FILTER_PASS
-	_l(p, t, "r", 11, fg)
+	if icon != "" and T4.STATUS.has(icon):   # MMAART2: our status icon, recoloured to the chip's ink
+		var hb := HBoxContainer.new()
+		hb.add_theme_constant_override("separation", 3)
+		hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		p.add_child(hb)
+		var ic := TextureRect.new()
+		ic.texture = load("res://assets/ui/mmaduel/status/" + str(T4.STATUS[icon].file) + ".svg")
+		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ic.custom_minimum_size = Vector2(11, 11)
+		ic.modulate = fg
+		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		hb.add_child(ic)
+		_l(hb, t, "r", 11, fg)
+	else:
+		_l(p, t, "r", 11, fg)
 	if parent != null:
 		parent.add_child(p)
 	return p
+
+
+static func _plate(holder: Control, W: float, H: float, me: bool) -> void:
+	var pl := Polygon2D.new()
+	pl.polygon = PackedVector2Array([Vector2(0, 0), Vector2(W, 0), Vector2(W * 0.95, H), Vector2(0, H)]) if me else PackedVector2Array([Vector2(0, 0), Vector2(W, 0), Vector2(W, H), Vector2(W * 0.05, H)])
+	pl.vertex_colors = PackedColorArray([Color(0.02, 0.027, 0.047, 0.9), Color(0.043, 0.063, 0.125, 0.86), Color(0.043, 0.063, 0.125, 0.86), Color(0.02, 0.027, 0.047, 0.9)])
+	holder.add_child(pl)
+	var edge := Polygon2D.new()
+	edge.polygon = PackedVector2Array([Vector2(0, H - 5), Vector2(W * 0.95 + W * 0.05 * 5.0 / H, H - 5), Vector2(W * 0.95, H), Vector2(0, H)]) if me else PackedVector2Array([Vector2(W * 0.05 - W * 0.05 * 5.0 / H, H - 5), Vector2(W, H - 5), Vector2(W, H), Vector2(W * 0.05, H)])
+	edge.color = Color("#3d8bff") if me else Color("#ff3b4a")
+	holder.add_child(edge)
 
 
 static func _short(t) -> String:
@@ -143,21 +172,32 @@ static func panel(holder: Control, s: Dictionary, p: int, u) -> void:
 	var him: bool = not me
 	var W: float = holder.size.x
 	var H: float = holder.size.y
-	K.box(holder, Rect2(Vector2.ZERO, Vector2(W, H)), K.PAN, K.YOU if me else K.HIM, [1, 1, 1, 4])
+	_plate(holder, W, H, me)   # MMAART1 look C: the black skewed plate with the fighter's colour on its edge, our holo in it
+	var hol := HOLO.new()
+	hol.position = Vector2(10 if me else W - 84, 2)
+	hol.size = Vector2(74, minf(124.0, H - 8))
+	holder.add_child(hol)
+	var legs_mk: int = int(floor(float(f.get("legsMax", R.legs)) / 2.0))
+	hol.set_lit({"head": HOLO.hurt_col(f.head, R.head, 6), "body": HOLO.hurt_col(f.body, R.body, 10), "legs": HOLO.hurt_col(f.legs, f.get("legsMax", R.legs), legs_mk)})
+	var last: Dictionary = u.get_meta("holo_last_" + str(p), {})
+	for z in ["head", "body", "legs"]:
+		if last.has(z) and int(f[z]) < int(last[z]):
+			hol.flash(z)
+	u.set_meta("holo_last_" + str(p), {"head": f.head, "body": f.body, "legs": f.legs})
 	var inner := Control.new()
-	inner.position = Vector2(14, 6)
-	inner.size = Vector2(W - 28, H - 10)
+	inner.position = Vector2(94 if me else 30, 6)
+	inner.size = Vector2(W - 124, H - 10)
 	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	holder.add_child(inner)
 	var iw: float = inner.size.x
-	K.lab(inner, str(u.names[p]).to_upper(), Vector2(iw * 0.45 if him else 0.0, -2), Vector2(iw * 0.55, 38), "b", 38, K.YOU_T if me else K.HIM_T, 2 if him else 0)
+	K.lab(inner, str(u.names[p]).to_upper(), Vector2(iw * 0.45 if him else 0.0, -4), Vector2(iw * 0.55, 42), "b", 42, Color("#7fb2ff") if me else Color("#ff6b74"), 2 if him else 0)
 	# statuses: the five from a threshold always shown, dim until on
 	var cage: bool = s.cage.on == p and s.cage.n > 0
 	var chips := [["RATTLED", f.head <= 6, "RATTLED"], ["WINDED", f.body <= 10, "WINDED"], ["LIMPING", bool(f.limp), "LIMPING"],
 		["GASSED", f.fat >= 3, "GASSED"], ["ON THE CAGE " + str(s.cage.n) + "/3" if cage else "CAGE", cage, "CAGE"]]
 	var crow := _row(inner, Vector2(0, 2), iw, 20, me, 4, false)
 	for ch in chips:
-		var cp := _chip(crow, ch[0], Color("#5a1c1c") if ch[1] else Color(0, 0, 0, 0), Color("#ffd0cb") if ch[1] else Color("#5d6b82"), Color("#ff6b5e") if ch[1] else Color("#2c3b57"))
+		var cp := _chip(crow, ch[0], Color("#5a1c1c") if ch[1] else Color(0, 0, 0, 0), Color("#ffd0cb") if ch[1] else Color("#5d6b82"), Color("#ff6b5e") if ch[1] else Color("#2c3b57"), ch[2])
 		K.tip(cp, u.tip_for("res:" + ch[2]))
 	# YOU / CPU · the stats
 	var srow := _row(inner, Vector2(0, 38), iw, 16, him, 7, false)
@@ -194,7 +234,7 @@ static func panel(holder: Control, s: Dictionary, p: int, u) -> void:
 	if f.ribPen:
 		temp.append(["RIBS HURT", "RIBS", false])
 	for t in temp:
-		var tc := _chip(null, t[0], Color("#1f3b26") if t[2] else Color("#4a2a12"), Color("#9be6a8") if t[2] else Color("#ffc58a"), Color(0, 0, 0, 0))
+		var tc := _chip(null, t[0], Color("#1f3b26") if t[2] else Color("#4a2a12"), Color("#9be6a8") if t[2] else Color("#ffc58a"), Color(0, 0, 0, 0), t[1])
 		_add(brow, tc, him)
 		K.tip(tc, u.tip_for("res:" + t[1]))
 	# BREATH, FATIGUE, READ, MOMENTUM
@@ -297,7 +337,12 @@ static func mid(holder: Control, s: Dictionary, u) -> void:
 	K.clear(holder)
 	var R: Dictionary = u.R
 	var W: float = holder.size.x
-	K.box(holder, Rect2(Vector2.ZERO, holder.size), K.DARK, K.LINE, [1, 1, 1, 1])
+	var hx := Polygon2D.new()   # MMAART1 look C: the hexagon round box
+	var hw: float = holder.size.x
+	var hh: float = holder.size.y
+	hx.polygon = PackedVector2Array([Vector2(hw * 0.09, 0), Vector2(hw * 0.91, 0), Vector2(hw, hh / 2), Vector2(hw * 0.91, hh), Vector2(hw * 0.09, hh), Vector2(0, hh / 2)])
+	hx.color = Color(0.02, 0.027, 0.047, 0.93)
+	holder.add_child(hx)
 	K.rt(holder, K.bb("ROUND " + str(mini(s.round, R.rounds)), 46, K.GOLD) + K.bb(" / " + str(R.rounds), 26, K.MUT), Rect2(0, 2, W, 52), 18, K.TXT, 1, false)
 	var turn: String = "FIGHT OVER" if s.over != null else ("YOUR TURN" if s.active == u.human else "HIS TURN")
 	K.lab(holder, turn, Vector2(0, 50), Vector2(W, 28), "b", 24, K.TXT if s.over != null else (K.YOU_T if s.active == u.human else K.HIM_T), 1)

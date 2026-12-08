@@ -12,10 +12,11 @@ const GRID := 4
 const MIN := 40
 
 
-## the page's own boxes (mmaduel.css), frame coordinates; v15: the panels 162 high, the stage's corner boxes 32 lower
+## the page's own boxes (mmaduel.css), frame coordinates; v15: the panels 162 high, the stage's corner boxes 32 lower.
+## MMAPORT4: the look C plates of page v0.607.3 (.pan 720 x 132 at 14 / 10, #mid 400 wide at 760)
 static func defaults(v15: bool) -> Dictionary:
-	var ph: float = 162.0 if v15 else 128.0
-	return {"pYou": Rect2(20, 12, 660, ph), "mid": Rect2(700, 12, 520, ph), "pHim": Rect2(1240, 12, 660, ph),
+	var ph: float = 162.0 if v15 else 132.0
+	return {"pYou": Rect2(14, 10, 720, ph), "mid": Rect2(760, 10, 400, ph), "pHim": Rect2(1186, 10, 720, ph),
 		"badge": Rect2(24, 196 if v15 else 164, 520, 150), "flog": Rect2(1500, 196 if v15 else 164, 400, 300 if v15 else 330),
 		"hdr": Rect2(24, 648, 1872, 30), "left": Rect2(20, 686, 560, 384), "rows": Rect2(596, 686, 772, 378), "right": Rect2(1380, 686, 520, 384)}
 

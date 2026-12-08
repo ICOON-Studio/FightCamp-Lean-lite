@@ -42,7 +42,7 @@ func build(main: Node) -> void:
 	col.add_child(gap)
 	var saved := SaveGame.summary(main.save_path)
 	var items: Array = [line]
-	items.append(_item("PunchersChance", "PUNCHER'S CHANCE", "the fight: read him, answer him, land the one that counts", true, func(): main.add_child(load("res://scenes/mmaduel/PunchersChance.tscn").instantiate())))   # MMAPORT3: the page in the game; BACK on its pick screen frees it
+	items.append(_item("PunchersChance", "PUNCHER'S CHANCE", "the fight: read him, answer him, land the one that counts", true, func(): main.add_child(load("res://scenes/mmaduel/PunchersChance.tscn").instantiate())))   # MMAPORT4: opens its front end (intro, menu, settings, the Gauntlet); MMAPORT3: the page in the game; BACK on its pick screen frees it
 	items.append(_item("FreePlay", "FREE PLAY", "the practice room: a sparring dummy, every punch and slip on a key", false, func(): load("res://scripts/freeplay/FreePlay.gd").open(main, {"room": "practice"})))   # FREEPLAY1: ESC frees it; PRACTICE1: the practice room
 	var shelf := UI.label("SHELVED - THE OLD CARD FIGHT AND THE GYM CAREER", 18, UI.FG, "bold")   # S607 owner: "we stick to the latest design" - Puncher's Chance is the fight
 	shelf.name = "Shelved"

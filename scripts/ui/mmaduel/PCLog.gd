@@ -184,6 +184,6 @@ static func render(holder: Control, log: Array, upto: int, u) -> void:
 	_to_bottom.call_deferred(sc)
 
 
-static func _to_bottom(sc: ScrollContainer) -> void:
+static func _to_bottom(sc) -> void:   # untyped: a freed log must not error on the deferred call
 	if is_instance_valid(sc):
 		sc.scroll_vertical = int(sc.get_v_scroll_bar().max_value)

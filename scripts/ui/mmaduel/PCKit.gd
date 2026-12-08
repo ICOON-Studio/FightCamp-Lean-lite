@@ -90,7 +90,7 @@ static func rt(parent: Control, bb: String, rect: Rect2, px: int = 16, col: Colo
 	var r := RichTextLabel.new()
 	r.bbcode_enabled = true
 	r.scroll_active = false
-	r.fit_content = wrap   # an unwrapped line keeps its box and is clipped by it (fit_content would grow it past its panel)
+	r.fit_content = true   # MMAPORT4: always - a line taller than its box was not drawn at all (the judges' scores, the intro title, the ladder's extras); an unwrapped line only grows to its own height
 	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wrap else TextServer.AUTOWRAP_OFF
 	r.add_theme_font_override("normal_font", font("r"))
 	r.add_theme_font_override("bold_font", font("b"))
@@ -102,9 +102,9 @@ static func rt(parent: Control, bb: String, rect: Rect2, px: int = 16, col: Colo
 	r.size = rect.size
 	r.clip_contents = true
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if align == 1:
+	if align == 1 and not bb.begins_with("[center]"):   # a [center] inside a [center] adds an empty line above the text
 		bb = "[center]" + bb + "[/center]"
-	elif align == 2:
+	elif align == 2 and not bb.begins_with("[right]"):
 		bb = "[right]" + bb + "[/right]"
 	r.text = bb
 	parent.add_child(r)

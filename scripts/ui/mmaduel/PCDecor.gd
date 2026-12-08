@@ -33,7 +33,7 @@ static func snap(st: Dictionary) -> Dictionary:
 
 
 static func fresh() -> Dictionary:
-	return {"pi": -1, "cur": -1, "curK": -1, "stamps": {}, "answers": {}, "odds": {}, "lines": {}, "crit": false, "gs": null}
+	return {"pi": -1, "cur": -1, "curK": -1, "stamps": {}, "answers": {}, "odds": {}, "lines": {}, "crit": false, "gs": null, "fx_done": {}, "kdFx": false}
 
 
 static func _at(P, k: int) -> int:
@@ -104,7 +104,7 @@ static func apply(u, ev: Dictionary, s: Dictionary, quiet: bool) -> void:
 				var who: String = "YOU " if a.by == H else "HE "
 				if ev.res == "FULL":
 					a.stamp = {"txt": who + "STOPPED IT", "cls": "good"}
-					D.stamps[D.cur] = {"txt": "STOPPED · " + _who_name(u, a), "cls": "stop"}
+					D.stamps[D.cur] = {"txt": "STOPPED · " + _who_name(u, a), "cls": "stop", "w": "SLIPPED" if RegEx.create_from_string("slip|step_out|frame").search(str(ev.card)) != null else "BLOCKED"}
 				elif ev.res == "PARTIAL":
 					a.stamp = {"txt": who + "TOOK SOME OFF", "cls": "mid"}
 				else:
@@ -120,12 +120,14 @@ static func apply(u, ev: Dictionary, s: Dictionary, quiet: bool) -> void:
 				var gs: String = " · GUARD -" + str(D.gs.d) if D.gs != null and D.gs.zone != "CONTROL" else ""
 				D.gs = null
 				if ev.d > 0:
-					D.stamps[D.cur] = {"txt": ("CRIT " if D.crit else "HIT ") + str(ev.d) + (" · " + _who_name(u, a2) + " TOOK SOME" if cut else "") + gs, "cls": "crit" if D.crit else "hit"}
+					D.stamps[D.cur] = {"txt": ("CRIT " if D.crit else "HIT ") + str(ev.d) + (" · " + _who_name(u, a2) + " TOOK SOME" if cut else "") + gs, "cls": "crit" if D.crit else "hit", "w": "CRIT" if D.crit else "LANDED"}
 					if not quiet:
 						u.stage_hit(1 - ev.p, ev.z, D.crit)
+						if not D.fx_done.has(u.shown) and u.has_method("reduced_motion"):   # MMAART2: no clip carried this hit (the mat, a held card)
+							preload("res://scripts/ui/mmaduel/PCHitFx.gd").impact(u, s, 1 - int(ev.p), str(ev.z), int(ev.d), D.crit)
 						u.float_num(1 - ev.p, ev.z, "-" + str(ev.d))
 				else:
-					D.stamps[D.cur] = {"txt": "GUARD TOOK IT" if gs != "" else "BLOCKED · " + _who_name(u, a2), "cls": "stop"}
+					D.stamps[D.cur] = {"txt": "GUARD TOOK IT" if gs != "" else "BLOCKED · " + _who_name(u, a2), "cls": "stop", "w": "BLOCKED"}
 				D.crit = false
 			elif P != null:
 				var a3 = D.answers.get(D.cur)
@@ -135,7 +137,7 @@ static func apply(u, ev: Dictionary, s: Dictionary, quiet: bool) -> void:
 					u.stage_hit(1 - ev.p, ev.z, false)
 					u.float_num(1 - ev.p, ev.z, "-" + str(ev.d))
 		"MISS":
-			D.stamps[D.cur] = {"txt": ("YOU MISSED" if ev.p == H else "HE MISSED") + " · " + str(ev.hit) + "%", "cls": "miss"}
+			D.stamps[D.cur] = {"txt": ("YOU MISSED" if ev.p == H else "HE MISSED") + " · " + str(ev.hit) + "%", "cls": "miss", "w": "MISSED"}
 		"FAILED":
 			D.stamps[D.cur] = {"txt": ("YOURS FAILED" if ev.p == H else "HIS FAILED") + " · " + str(ev.ch) + "%", "cls": "miss"}
 		"FIZZLE":
@@ -172,6 +174,10 @@ static func apply(u, ev: Dictionary, s: Dictionary, quiet: bool) -> void:
 			if not quiet:
 				u.fx_ribbon("RODE TO " + W.pos_name(ev.pos).to_upper(), "slam", 0 if ev.p == H else 1)
 		"KNOCKDOWN":
+			if not quiet and not D.kdFx and u.has_method("reduced_motion"):   # MMAART2: the slow motion + push-in (once: the hit may have set it)
+				preload("res://scripts/ui/mmaduel/PCHitFx.gd").knockdown_moment(u, Vector2(960, 400))
+				u.arena.flash_crowd(10, 0.9)
+			D.kdFx = false
 			if not quiet:
 				u.fx_ribbon("KNOCKDOWN", "drop", 0 if ev.p == H else 1, "he is down" if ev.p == H else "you are down", 1800)
 		"REF_STANDUP":
@@ -181,7 +187,7 @@ static func apply(u, ev: Dictionary, s: Dictionary, quiet: bool) -> void:
 			if not quiet:
 				u.fx_ribbon("YOU ARE LIMPING" if ev.p == H else "HE IS LIMPING", "flat", 1 if ev.p == H else 0, "steps back cost more", 1200)
 		"ROUND_END":
-			if not quiet:
+			if not quiet and u.skip:   # MMAART2: else the round card says it
 				u.fx_ribbon("END OF ROUND " + str(ev.r), "bell", -1, "", 1800)
 		"END":
 			finish_slot(u, s)
@@ -204,6 +210,8 @@ static func _control_ok(u, ev: Dictionary, quiet: bool) -> void:
 		return
 	match c.kind:
 		"TAKEDOWN":
+			if u.get("arena") != null:
+				u.arena.flash_crowd(5, 0.6)
 			u.fx_ribbon("YOUR TAKEDOWN" if mine else "HIS TAKEDOWN", "slam", side, W.pos_name(ev.pos).to_lower() if TX.POS.has(str(ev.pos)) else "")
 		"SUB":
 			u.fx_ribbon(str(c.name).to_upper() + " " + str(ev.sub) + "/" + str(sm), "lock", side, "" if ev.sub >= sm else "at " + str(sm) + " he taps")
