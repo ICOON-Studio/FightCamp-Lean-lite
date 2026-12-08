@@ -21,6 +21,7 @@ const HANDS := ["paw", "jabfeint", "crossfeint", "bodyfeint"]
 const SETTLE_S := 0.4       # Fight4Ring.SETTLE_S (the click's walk home): the second man's walk starts APART_END later
 const TEMPO := [0.9, 1.1]   # Fight4Life.TEMPO
 const ONE_WAY := ["hopf", "hopb", "stalk2", "stalkb"]
+const Take := preload("res://scripts/ui/fight4/Fight4LifeTake.gd")   # IDLEFIX1
 
 
 ## man m changes mark (one drift row) - the other man answers it once when answer. Returns false when no mark fits.
@@ -82,11 +83,14 @@ static func n_at(m: Dictionary, t: float) -> int:
 static func answer_mark(L, B: Dictionary, t: float, dir: int) -> void:
 	while float(B.end) < t:
 		L._push(B, L._rhythm_row(B), float(TEMPO[0 if B.side == "blue" else 1]))
+	t = Take.snap(B, t)   # IDLEFIX1: a take man answers from a dock, or not at all
+	if t < 0.0:
+		return
 	for s in B.q:
 		if float(s.t0) <= t and float(s.t0) + float((s.offs as Array)[-1]) + float(s.get("hold", 0.0)) > t and (str(s.kind) != "" or bool(s.get("pair", false))):
 			return
 	var keep: Array = (B.q as Array).duplicate()
-	var was := [float(B.end), float(B.o), int(B.n), (B.hist as Array).duplicate()]
+	var was := [float(B.end), float(B.o), int(B.n), (B.hist as Array).duplicate(), B.get("tg", 0)]
 	cut(L, B, t)
 	if not mark(L, B, false, dir):   # no mark that way: his queue as it was
 		B.q = keep
@@ -94,6 +98,7 @@ static func answer_mark(L, B: Dictionary, t: float, dir: int) -> void:
 		B.o = was[1]
 		B.n = was[2]
 		B.hist = was[3]
+		B.tg = was[4]   # IDLEFIX1: back on the take picture his kept queue ends on
 		return
 	L.mark_answers += 1
 	B.mark_at = float(B.end) + L.rng.randf_range(MARK_EVERY[B.style].x, MARK_EVERY[B.style].y)
@@ -108,6 +113,7 @@ static func cut(_L, m: Dictionary, t: float) -> void:
 	m.n = int(m.q[-1].get("n_end", m.q[-1].get("n", 0)))
 	while (m.hist as Array).size() > 1 and int(m.hist[-1]) != int(m.n):
 		(m.hist as Array).pop_back()
+	Take.after_cut(m, t)   # IDLEFIX1: the take picture he is on
 
 
 static func _seg_at(L, i: int, t: float) -> int:
@@ -124,7 +130,8 @@ static func away(L, i: int, t: float) -> bool:
 	for s in L.men[i].q:
 		if float(s.t0) <= t:
 			seg = s
-	return not seg.is_empty() and (str(seg.kind) in ["step", "home", "drift"] or bool(seg.get("pair", false)) or absf(float(seg.o)) > 1e-6)
+	return not seg.is_empty() and (str(seg.kind) in ["step", "home", "drift"] or bool(seg.get("pair", false)) or absf(float(seg.o)) > 1e-6
+		or Take.off_home(L.men[i], Take.g_of(seg, int(L.frame_at(i, t)[1]))))   # IDLEFIX1: the take walked him off his spot
 
 
 ## the walk home from where man i is at t (no stagger): inside a step out or a drift, that row backwards; inside the step home,
@@ -152,6 +159,9 @@ static func _path(L, i: int, t: float) -> Array:
 				for j in (s.offs as Array).size():
 					out.append([str(s.row), j, L._dx(s, j)])
 				return out
+	var vv: float = 0.0 if seg.has("g0") else float(seg.get("v", 0.0))   # IDLEFIX1: a row cut in off his spot is drawn there
+	if Take.off_home(m, Take.g_of(seg, k)):   # IDLEFIX1: the take's own pictures walk him back onto his spot (or his mark)
+		out.append_array(Take.home_path(m, Take.g_of(seg, k), o_cur))
 	if absf(o_cur) < 1e-6:
 		return out
 	var dir: int = -signi(n_cur) if n_cur != 0 else 0
@@ -173,7 +183,7 @@ static func _path(L, i: int, t: float) -> Array:
 		var nf: int = rr.size()
 		var fix: float = -(o_cur + moved) if c == count - 1 else 0.0
 		for j in nf:
-			out.append([row, j, o_cur + fix * float(j) / float(maxi(1, nf - 1))])
+			out.append([row, j, o_cur + vv + fix * float(j) / float(maxi(1, nf - 1))])
 		o_cur += moved
 	return out
 
@@ -182,9 +192,11 @@ static func _path(L, i: int, t: float) -> Array:
 ## longer path, SETTLE_S at most, 0.12 s a picture): "both return to the home pose in the same 125 ms" (THINKLIFE4's critic)
 static func settle_path(L, i: int, t: float) -> Array:
 	var p := _path(L, i, t)
+	Take.end_walk(L, L.men[i], p, L.frame_at(i, t), L.men[i].q[_seg_at(L, i, t)])   # IDLEFIX1: ends on his spot, not where the take had walked him
 	if i != 1 or p.is_empty():
 		return p
 	var p0 := _path(L, 0, t)
+	Take.end_walk(L, L.men[0], p0, L.frame_at(0, t), L.men[0].q[_seg_at(L, 0, t)])
 	if p0.is_empty():
 		return p
 	var pad := 0

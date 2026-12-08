@@ -2,7 +2,7 @@
 // one picture, img/layers: one man a picture) in the old page's ring box (fight4.html #ring: 410 px, mirrored, the same slide
 // rule), so every clip lines up as it does there. The ground: our men too, in the same box (GroundArt, stage_mat.mjs). Nothing is written on or
 // near the men. A picture that does not load: the stick men show for that moment (stage.mjs) and the console says which.
-import { ASSET, CLIPS, famOf, answerKind, RANGE_D } from './clips.mjs';
+import { ASSET, CLIPS, famOf, answerKind, RANGE_D, waitPlan, waitFrame, waitHomePath, WALK_MS } from './clips.mjs';
 import { GroundArt } from './stage_mat.mjs';   // GROUNDART1: our men on the ground, the camera moving down and up with them
 export const BOX = 410, SCALE = 640 / BOX, RX = 1318, TY = -22;   // the box on the stage: 640 px, its right edge at x 1318 (mirrored), top -22
 export const PX = 640 / 480;                                       // stage px per picture px (the pictures are framed in 480 units)
@@ -75,19 +75,26 @@ export class StageArt {
     return -(RANGE_M[from] + (RANGE_M[to] - RANGE_M[from]) * t);
   }
   wait(ms) { return sleep(ms / Math.max(0.25, this.speed)); }
-  // ---- the waiting picture: the guard bob at the range (0-4-0), the clinch's last frame, the knockdown's last frame
-  idleStop() { clearInterval(this.idleT); this.idleT = 0; }
+  // ---- the waiting picture (IDLEFIX1, clips.mjs waitPlan): at Long and Mid the take played on in order, at Close the guard
+  // bob; the clinch's last frame, the knockdown's last frame. Asked again for the same take while it plays: it carries on.
+  idleStop() { clearInterval(this.idleT); this.idleT = 0; this.waitP = null; }
   idle(w) {
     this.want = w; if (!this.on || this.playing || !w) return;
+    const P = !w.ground && !w.kd && !w.clinch ? waitPlan(this.ANIM, w.d) : null;
+    if (P && this.idleT && this.waitP && this.waitP.run === P.run) return;
     this.idleStop();
     if (w.ground) return;
     if (w.kd) { const r = this.ANIM[this.kdRun || (w.down + '_knockdown')]; if (r) this.show(r.files[r.files.length - 1], /_ko(_r\d)?$/.test(this.kdRun || ''), this.slideM(this.kdRun || w.down + '_knockdown', 1)); return; }
     if (w.clinch) { const n = this.clinchRun || 'blue_clinch', r = this.ANIM[n]; if (r) this.show(r.files[r.files.length - 1], false, this.slideM(n, 1)); return; }
-    this.d = w.d; const r = this.ANIM[w.d <= 2 ? 'blue_guard_bob_r' + w.d : 'blue_guard_bob'] || this.ANIM.blue_guard_bob;
-    if (!r) return;
-    const B = [0, 1, 2, 3, 4, 3, 2, 1]; let i = 0;
-    this.show(r.files[0], false, 0);
-    this.warm('anim', r.files).then(() => { if (this.idleT || this.playing || this.want !== w) return; this.idleT = setInterval(() => { i = (i + 1) % B.length; this.show(r.files[B[i]], false, 0); }, 130); });
+    this.d = w.d;
+    if (!P) return;
+    this.show(P.files[0], false, P.m);
+    this.warm('anim', P.take ? P.files.slice(0, 24) : P.files).then(() => {
+      if (this.idleT || this.playing || this.want !== w) return;
+      if (P.take) this.warm('anim', P.files, false);   // the rest of the take loads behind the first two seconds
+      const t0 = performance.now(); this.waitP = P; this.waitK = 0;
+      this.idleT = setInterval(() => { const n = waitFrame(P, performance.now() - t0); if (n !== this.waitK) { this.waitK = n; this.show(P.files[n], false, P.m); } }, 40);
+    });
   }
   // what the stage should show when no clip plays (from a snapshot); a knockdown that ends plays the get-up
   setState(s, human) {
@@ -113,8 +120,10 @@ export class StageArt {
     return { contact, done };
   }
   async playJob(job, hit) {
+    const P = this.waitP, k = this.waitK;
     this.playing++; this.idleStop();
     try {
+      if (!job.ground) for (const x of waitHomePath(P, k)) { this.show(P.files[x], false, P.m); await this.wait(WALK_MS); }   // IDLEFIX1: home first
       if (job.ground) { hit(); await this.G.play(job.ground); return; }
       if (job.answer && this.LY && await this.playAnswer(job.answer, hit)) return;
       const list = (job.list || []).filter((x) => x.r && this.ANIM[x.r]);

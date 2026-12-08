@@ -60,6 +60,43 @@ export function runsNamed(cardId) {
 }
 export const ALWAYS = ['blue_guard_bob', 'blue_guard_bob_r1', 'blue_guard_bob_r2', 'blue_knockdown', 'red_knockdown', 'blue_clinch', 'red_clinch'];
 
+// IDLEFIX1 (S608, his "bothe fighters start to have shaky legs and their movement becomes erratic"): THE WAITING PICTURE is
+// one continuous run - at Long and Mid the LIVEGUARD6 take (wait_lg / wait_lg_r2: both men on their own 20 s chains, hops,
+// a side step, feints in and out, played in order at its own picture times and looped; the .exe plays the same take, one
+// man a layer, Fight4LifeTake.gd). The Mid take was rendered 47 px to the right of the guard pictures the clips start and
+// end on: slid back by m (metres on the ring axis). Close keeps the guard bob (no take there), 0-4-0.
+export const WAIT_TAKE = { 3: { run: 'wait_lg', m: 0 }, 2: { run: 'wait_lg_r2', m: -0.308 } };
+export const BOB = [0, 1, 2, 3, 4, 3, 2, 1], BOB_MS = 130;
+// what the stage shows while nobody acts at range d: { run, files, m, take: offs | null }
+export function waitPlan(ANIM, d) {
+  const w = WAIT_TAKE[d], t = w && ANIM && ANIM[w.run];
+  if (t && t.files.length > 1 && t.offs) return { run: w.run, files: t.files, m: w.m, take: t.offs, loop: t.offs[t.offs.length - 1] - t.offs[0] + (t.offs[1] - t.offs[0]) };
+  const n = d <= 2 ? 'blue_guard_bob_r' + d : 'blue_guard_bob', r = (ANIM && (ANIM[n] || ANIM.blue_guard_bob)) || null;
+  return r ? { run: ANIM[n] ? n : 'blue_guard_bob', files: r.files, m: 0, take: null } : null;
+}
+// the take's HOME pictures (both men within 5 px of where the take starts, the guard spot the clips start from; docs/idlefix1:
+// the take walks them up to 0.33 m apart and back for seconds at a time). A clip that starts while they are off home: the take's
+// own pictures walk them home first, the shorter way (on or back), at most WALK_N pictures in WALK_MS each (the .exe: SETTLE_S 0.4 s).
+export const WAIT_HOME = [[0, 9], [11, 11], [99, 100], [116, 121], [131, 137], [140, 141], [229, 241]], WALK_N = 12, WALK_MS = 33;
+const isHome = (k) => WAIT_HOME.some(([a, b]) => k >= a && k <= b);
+export function waitHomePath(P, k) {
+  if (!P || !P.take || k == null || isHome(k)) return [];
+  const n = P.files.length; let f = 1, b = 1;
+  while (f < n && !isHome((k + f) % n)) f++;
+  while (b < n && !isHome((k - b + n) % n)) b++;
+  const dir = f <= b ? 1 : -1, len = Math.min(f, b), steps = Math.min(WALK_N, len), out = [];
+  for (let s = 1; s <= steps; s++) out.push((k + dir * Math.round((s * len) / steps) + n) % n);
+  return out;
+}
+// the picture of the plan ms after it started: the take by its own times (looped), the bob by its 0-4-0 steps
+export function waitFrame(P, ms) {
+  if (!P.take) return BOB[Math.floor(ms / BOB_MS) % BOB.length] % P.files.length;
+  const o = P.take, t = (ms / 1000) % P.loop;
+  let k = 0;
+  while (k + 1 < o.length && o[k + 1] - o[0] <= t) k++;
+  return k;
+}
+
 // CARD PAINTINGS (img/cards_b): the MMA one first, then the style's own (kb_ kickboxing, wr_ wrestling, bjj_, mt_), then the boxing one.
 // A card with none keeps today's face (its icon). Chosen by looking at each painting (S607): a painting shows the card's technique.
 export const CARD_ART = {

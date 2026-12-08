@@ -22,6 +22,7 @@ const SETTINGS := "user://pc_test_settings.json"
 const NOT_IN_GAME := ["teep", "low_kick"]   # the page has teep runs; the game imports no frames (MMAPORT4 addendum 2)
 const LAYOUT := "user://pc_test_layout.json"
 const GROUND := preload("res://tests/mmaduel_ground_checks.gd")
+const IDLE := preload("res://tests/mmaduel_idle_checks.gd")   # IDLEFIX1 (S608): the waiting men play their take in order
 
 var checks := 0
 var failures := 0
@@ -86,6 +87,7 @@ func _main() -> void:
 	await _mmaport4()
 	await load("res://tests/mmaduel_screen_fix1.gd").new().run(self)   # REVIEWFIX1 (S608): the REVIEW608 defects
 	await load("res://tests/mmaduel_screen_ff1.gd").new().run(self)   # FIVEFIX1 (S608): the critics' five fixes
+	IDLE.run(self)
 	print("MMADUEL SCREEN: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures > 0 else 0)
 

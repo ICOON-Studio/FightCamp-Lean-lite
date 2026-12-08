@@ -107,3 +107,8 @@ and knockdowns (18), circle_out (6), check (2), the Long head moves (8), blue_cr
 tool's arguments. Then the same checks (mmagear1_check, check_web, screen test, golden_path), a stage sheet with EVERY run in the MMA
 kit (no boxing glove or boot in any frame - a check that scans the frame set for the boxing gear's colours / boots), merge-ready.
 Last line `MMAGEAR1 DONE`.
+
+IDLEFIX1 is on main (S609, the waiting take played in one piece - docs/IDLEFIX1_RESULT.md section 6): merge origin/main into
+mmagear1 first. If the re-render touches the game's life_lg .. life_lg6 pieces, keep the six pieces' boundaries and 242 pictures a
+man, then re-run `python docs/idlefix1/make_docks.py` (it rewrites scripts/ui/fight4/Fight4LifeDocks.gd) and the IDLEFIX1 checks in
+tests/mmaduel_screen_test.gd must stay green. Render life_bodyfeint_blue to end on its first picture if you re-render it.

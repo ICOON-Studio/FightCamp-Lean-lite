@@ -52,7 +52,7 @@
   },
   "DEFENCE7": {
    "id": "DEFENCE7",
-   "status": "running",
+   "status": "parked",
    "seat": "arena",
    "agent": "Arena agent (cloud, chat 01a2497e-8fd0-7d33-907c-1b68471744ea)",
    "started": "2026-12-06T05:56",
@@ -62,7 +62,7 @@
   },
   "GROUNDFIX7": {
    "id": "GROUNDFIX7",
-   "status": "running",
+   "status": "done",
    "seat": "ziva",
    "agent": "Ziva (Godot editor hidden, wt/ZIVA_LEAN, branch ziva/groundfix7, NEW chat at 127.0.0.1:7012)",
    "started": "2026-12-06T12:10",
@@ -72,7 +72,7 @@
   },
   "LOCK3": {
    "id": "LOCK3",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c4 of S604, wt/lock3)",
    "started": "2026-12-06T20:55",
@@ -83,7 +83,7 @@
   },
   "PRACTICE1": {
    "id": "PRACTICE1",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c5 of S604, wt/practice1)",
    "started": "2026-12-06T21:35",
@@ -94,7 +94,7 @@
   },
   "MMACORE1": {
    "id": "MMACORE1",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c1 of S606, wt/mmacore1)",
    "started": "2026-12-07T01:00",
@@ -105,7 +105,7 @@
   },
   "MMACORE2": {
    "id": "MMACORE2",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c2 of S606, wt/mmacore1 branch mmacore2)",
    "started": "2026-12-07T01:46",
@@ -116,7 +116,7 @@
   },
   "PRACTICE1B": {
    "id": "PRACTICE1B",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c3 of S606, wt/practice1)",
    "started": "2026-12-07T01:50",
@@ -127,7 +127,7 @@
   },
   "MMACORE4": {
    "id": "MMACORE4",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c5 of S606, wt/mmacore1 branch mmacore4)",
    "started": "2026-12-07T04:30",
@@ -138,7 +138,7 @@
   },
   "MMAPORT1": {
    "id": "MMAPORT1",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c6 of S606, wt/mmaport1 branch mmaport1)",
    "started": "2026-12-07T04:30",
@@ -149,7 +149,7 @@
   },
   "MMACORE3": {
    "id": "MMACORE3",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c4 of S606, wt/mmacore1 branch mmacore3)",
    "landed": "2026-12-07",
@@ -161,7 +161,7 @@
   },
   "MMAPORT2": {
    "id": "MMAPORT2",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c7 of S606, wt/mmaport2 branch mmaport2)",
    "started": "2026-12-07T06:52",
@@ -172,7 +172,7 @@
   },
   "MMAWEB1": {
    "id": "MMAWEB1",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c8 of S606, wt/mmaweb1 branch mmaweb1)",
    "started": "2026-12-07T07:14",
@@ -183,7 +183,7 @@
   },
   "READCARD1": {
    "id": "READCARD1",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c9 of S606, wt/readcard1 branch readcard1)",
    "started": "2026-12-07T11:55",
@@ -194,7 +194,7 @@
   },
   "DECKREF1_STS2": {
    "id": "DECKREF1_STS2",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c10 of S606, main, own folder docs/deckref)",
    "started": "2026-12-07T11:58",
@@ -205,7 +205,7 @@
   },
   "DECKREF1_BREACHWAY": {
    "id": "DECKREF1_BREACHWAY",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c11 of S606, main, own folder docs/deckref)",
    "started": "2026-12-07T11:58",
@@ -216,7 +216,7 @@
   },
   "DECKREF1_MMC_KUNGFU": {
    "id": "DECKREF1_MMC_KUNGFU",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c12 of S606)",
    "started": "2026-12-07T12:28",
@@ -226,7 +226,7 @@
   },
   "DECKREF1_MMAARENA": {
    "id": "DECKREF1_MMAARENA",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c13 of S606)",
    "started": "2026-12-07T13:04",
@@ -235,7 +235,7 @@
    "note": "754 cards WITH values (SkillData in sharedassets0 - CARDREF1 had missed it), 33 mechanics, 14 synergies, 31 progression, 291 fights; no play needed; workbook rebuilt (29 tabs)"
   },
   "DESIGNREV1_FABLE": {
-   "status": "landed",
+   "status": "done",
    "started": "2026-12-07T13:50",
    "brief": "ops/research/TASK_DESIGNREV1.md",
    "title": "Review the five-game breakdown and propose their own Puncher's Chance (fight, styles, progression, everything)",
@@ -245,7 +245,7 @@
    "note": "landed: ops/research/DESIGNREV1_FABLE.md (27 KB, all 8 sections + loops)"
   },
   "DESIGNREV1_ZIVA": {
-   "status": "landed",
+   "status": "done",
    "started": "2026-12-07T13:50",
    "brief": "ops/research/TASK_DESIGNREV1.md",
    "title": "Review the five-game breakdown and propose their own Puncher's Chance (fight, styles, progression, everything)",
@@ -255,7 +255,7 @@
    "note": "landed on the retry: ops/research/DESIGNREV1_ZIVA.md (38 KB, 8 sections + 12 loops with caps), saved from its chat log"
   },
   "DESIGNREV1_ARENA": {
-   "status": "landed",
+   "status": "done",
    "started": "2026-12-07T13:50",
    "brief": "ops/research/TASK_DESIGNREV1.md",
    "title": "Review the five-game breakdown and propose their own Puncher's Chance (fight, styles, progression, everything)",
@@ -265,7 +265,7 @@
    "note": "landed: ops/research/DESIGNREV1_ARENA.md (20 KB), saved from the chat"
   },
   "DESIGNREV1_LUDO": {
-   "status": "landed",
+   "status": "done",
    "started": "2026-12-07T13:50",
    "brief": "ops/research/TASK_DESIGNREV1.md",
    "title": "Review the five-game breakdown and propose their own Puncher's Chance (fight, styles, progression, everything)",
@@ -275,7 +275,7 @@
    "note": "landed: ops/research/DESIGNREV1_LUDO.md (27 KB), saved from the chat"
   },
   "DESIGNREV1_DOLA": {
-   "status": "landed",
+   "status": "done",
    "started": "2026-12-07T13:50",
    "brief": "ops/research/TASK_DESIGNREV1.md",
    "title": "Review the five-game breakdown and propose their own Puncher's Chance (fight, styles, progression, everything)",
@@ -286,7 +286,7 @@
   },
   "GUARDPOOL1": {
    "id": "GUARDPOOL1",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c15 of S606, wt/guardpool1 branch guardpool1)",
    "started": "2026-12-07T15:35",
@@ -297,7 +297,7 @@
   },
   "SIGNATURE1": {
    "id": "SIGNATURE1",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c16 of S606, wt/signature1 branch signature1)",
    "started": "2026-12-07T15:35",
@@ -308,7 +308,7 @@
   },
   "DECKPICK1": {
    "id": "DECKPICK1",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c17 of S606, wt/deckpick1 branch deckpick1)",
    "started": "2026-12-07T15:35",
@@ -319,7 +319,7 @@
   },
   "DECKREF1_LONESTAR": {
    "id": "DECKREF1_LONESTAR",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c18 of S606)",
    "started": "2026-12-07T16:45",
@@ -329,7 +329,7 @@
   },
   "COMBO1": {
    "id": "COMBO1",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c19 of S606, wt/combo1 branch combo1)",
    "started": "2026-12-07T17:15",
@@ -340,7 +340,7 @@
   },
   "V15MIX1": {
    "id": "V15MIX1",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c20 of S606, wt/v15mix1 branch v15mix1)",
    "started": "2026-12-07T19:40",
@@ -351,7 +351,7 @@
   },
   "MMAPORT3": {
    "id": "MMAPORT3",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c1 of S607, wt/mmaport3 branch mmaport3)",
    "started": "2026-12-07T22:40",
@@ -362,7 +362,7 @@
   },
   "MMAART1": {
    "id": "MMAART1",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c2 of S607, main, page files only)",
    "started": "2026-12-07T23:55",
@@ -373,7 +373,7 @@
   },
   "ANIMLIB1": {
    "id": "ANIMLIB1",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c3 of S607, main, docs only)",
    "started": "2026-12-08T00:30",
@@ -384,7 +384,7 @@
   },
   "MMAART2": {
    "id": "MMAART2",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c4 of S607, main, page files)",
    "started": "2026-12-08T00:10",
@@ -395,7 +395,7 @@
   },
   "ANSWER2": {
    "id": "ANSWER2",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c5 of S607, wt/answer2 branch answer2)",
    "started": "2026-12-08T00:10",
@@ -406,7 +406,7 @@
   },
   "MMAPORT4": {
    "id": "MMAPORT4",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c1 of S608, wt/mmaport4 branch mmaport4)",
    "started": "2026-12-08T02:30",
@@ -419,7 +419,7 @@
   },
   "COMEBACK1": {
    "id": "COMEBACK1",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c2 of S608, wt/answer2 branch comeback1)",
    "started": "2026-12-08T03:08",
@@ -431,7 +431,7 @@
   },
   "REVIEW608_FABLE": {
    "id": "REVIEW608_FABLE",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Fable 5.2 console worker (PC, tab c3 of S608, main, docs/review608 only)",
    "started": "2026-12-08T03:20",
@@ -441,7 +441,7 @@
   },
   "REVIEW608_ZIVA": {
    "id": "REVIEW608_ZIVA",
-   "status": "landed",
+   "status": "done",
    "seat": "ziva",
    "agent": "Ziva (editor hidden on wt/ZIVA_LEAN branch ziva/review608, chat 'Review608 Ziva Game Critique' at 127.0.0.1:7012)",
    "started": "2026-12-08T03:21",
@@ -451,7 +451,7 @@
   },
   "REVIEW608_ARENA": {
    "id": "REVIEW608_ARENA",
-   "status": "landed",
+   "status": "done",
    "seat": "arena",
    "agent": "Arena agent (cloud, chat 01a2533f-35bc-72cf-8831-89fec1d471c7, Claude's own Chrome window)",
    "started": "2026-12-08T03:35",
@@ -461,7 +461,7 @@
   },
   "GROUNDART1": {
    "id": "GROUNDART1",
-   "status": "landed",
+   "status": "done",
    "seat": "claude-sdk",
    "agent": "Agent SDK worker, Opus 5.5, API credit budget $60 (PC, background, log E:/FightCamp/tmp/groundart1_sdk.log, wt/groundart1)",
    "started": "2026-12-08T03:55",
@@ -473,7 +473,7 @@
   },
   "REVIEWFIX1": {
    "id": "REVIEWFIX1",
-   "status": "landed",
+   "status": "done",
    "seat": "claude-sdk",
    "agent": "Agent SDK worker, Opus 5.5, API credit budget $35 (PC, background, log E:/FightCamp/tmp/reviewfix1_sdk.log, wt/combo1 branch reviewfix1)",
    "started": "2026-12-08T04:20",
@@ -485,7 +485,7 @@
   },
   "TOURNEY1": {
    "id": "TOURNEY1",
-   "status": "landed",
+   "status": "done",
    "seat": "claude-sdk",
    "agent": "Agent SDK worker, Opus 5.5, API credit budget $40 (PC, background, log E:/FightCamp/tmp/tourney1_sdk.log)",
    "started": "2026-12-08T06:00",
@@ -497,7 +497,7 @@
   },
   "ANSWER3": {
    "id": "ANSWER3",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c8 of S608, wt/answer2 branch answer3)",
    "started": "2026-12-08T06:01",
@@ -509,7 +509,7 @@
   },
   "GROUNDART1B": {
    "id": "GROUNDART1B",
-   "status": "landed",
+   "status": "done",
    "seat": "claude-sdk",
    "agent": "Agent SDK worker, Opus 5.5, API credit budget $15 (PC, background, log E:/FightCamp/tmp/groundart1b_sdk.log, wt/groundart1 branch groundart1b)",
    "started": "2026-12-08T06:17",
@@ -521,7 +521,7 @@
   },
   "TOURNEY1B": {
    "id": "TOURNEY1B",
-   "status": "landed",
+   "status": "done",
    "seat": "claude-sdk",
    "agent": "Agent SDK worker, Opus 5.5, API credit $25 (log E:/FightCamp/tmp/tourney1b_sdk.log)",
    "worktree": "E:/FightCamp/wt/combo1",
@@ -533,7 +533,7 @@
   },
   "MMAGEAR1": {
    "id": "MMAGEAR1",
-   "status": "landed",
+   "status": "done",
    "seat": "claude-sdk",
    "agent": "Agent SDK worker, Opus 5.5, API credit $30 (log E:/FightCamp/tmp/mmagear1_sdk.log), stage 1 only",
    "worktree": "E:/FightCamp/wt/groundart1",
@@ -546,7 +546,7 @@
   },
   "ANIM30A": {
    "id": "ANIM30A",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c9 of S608)",
    "worktree": "E:/FightCamp/wt/anim30a",
@@ -558,7 +558,7 @@
   },
   "MMAGEAR1B": {
    "id": "MMAGEAR1B",
-   "status": "landed",
+   "status": "done",
    "seat": "claude-sdk",
    "agent": "Agent SDK worker, Opus 5.5, API credit $30 (log E:/FightCamp/tmp/mmagear1b_sdk.log)",
    "worktree": "E:/FightCamp/wt/groundart1",
@@ -571,7 +571,7 @@
   },
   "COMEBACK2": {
    "id": "COMEBACK2",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c10 of S608)",
    "worktree": "E:/FightCamp/wt/answer2",
@@ -583,7 +583,7 @@
   },
   "FIVEFIX1": {
    "id": "FIVEFIX1",
-   "status": "landed",
+   "status": "done",
    "seat": "claude-sdk",
    "agent": "Agent SDK worker, Opus 5.5, API credit $30 (log E:/FightCamp/tmp/fivefix1_sdk.log)",
    "worktree": "E:/FightCamp/wt/combo1",
@@ -595,7 +595,7 @@
   },
   "MENUBG2": {
    "id": "MENUBG2",
-   "status": "landed",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c11 of S608)",
    "worktree": "E:/FightCamp/wt/anim30a",
@@ -607,7 +607,7 @@
   },
   "IDLEFIX1": {
    "id": "IDLEFIX1",
-   "status": "running",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c12 of S608)",
    "worktree": "E:/FightCamp/wt/idlefix1",
@@ -615,7 +615,32 @@
    "started": "2026-12-08T11:20",
    "eta": "2-4 h",
    "title": "The fighters' shaky legs and erratic waiting motion",
-   "brief": "ops/research/TASK_IDLEFIX1.md"
+   "brief": "ops/research/TASK_IDLEFIX1.md",
+   "note": "merged S609 3f27fbf5d (v0.608.9)"
+  },
+  "MMAGEAR1C": {
+   "id": "MMAGEAR1C",
+   "status": "running",
+   "seat": "claude-sdk",
+   "agent": "Agent SDK worker, Opus 5.5, API credit $18 (log E:/FightCamp/tmp/mmagear1c_sdk.log)",
+   "worktree": "E:/FightCamp/wt/combo1",
+   "branch": "mmagear1",
+   "started": "2026-12-08T20:55",
+   "eta": "3-5 h",
+   "title": "MMA kit: the last 88 fighter runs, then the whole kit merges at once",
+   "brief": "ops/research/TASK_MMAGEAR1.md"
+  },
+  "DEADTURN2": {
+   "id": "DEADTURN2",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c2 of S609)",
+   "worktree": "E:/FightCamp/wt/deadturn2",
+   "branch": "deadturn2",
+   "started": "2026-12-08T20:58",
+   "eta": "4-8 h",
+   "title": "Dead turns round 2: the four-way turn split, each arm alone v LIVE 1.6 (his designer's method)",
+   "brief": "ops/research/TASK_DEADTURN2.md"
   }
  },
  "codex_budget": {
