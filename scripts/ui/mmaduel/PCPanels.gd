@@ -182,7 +182,7 @@ static func left(holder: Control, u, s: Dictionary, q) -> void:
 			var tagged: bool = best != null and best.iid == o2.iid and best.zone == o2.zone
 			rows3.append(opt_row(u, o2, "alt:" + str(i), sel, tagged))
 		_list(v, rows3)
-		_btns(holder, [["TAKE IT OFF", u.act_cb("remove"), "ghost"]])
+		_btns(holder, [["BACK", u.act_cb("back"), "ghost"], ["TAKE IT OFF", u.act_cb("remove"), "ghost"]])   # S608 owner: "add a back button to this menu"
 		return
 	if u.pick_t != "":
 		var alts2: Array = OP.target_opts(OP.plan_options(st, pi, u.draft), u.pick_t, false)

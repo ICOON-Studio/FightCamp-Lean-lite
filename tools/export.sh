@@ -11,7 +11,9 @@ TEMPLATE="$APPDATA/Godot/export_templates/4.7.2.stable/windows_release_x86_64.ex
 mkdir -p "$OUT"
 # S603 owner: "make everywhere (exe,html) to show what version is": the web pages' number (proto/twohands/version.js, top
 # entry) and the export time go into the game (scripts/BuildVersion.gd -> BuildBadge.gd, bottom right) and Builds/VERSION.txt.
-VER=$(grep -m1 -o "v: '0\.[0-9.]*'" "$ROOT/proto/twohands/version.js" | grep -o "0\.[0-9.]*")
+# S608 owner: "why there are 2 versions ?" - the game's version is Puncher's Chance's (the page's top changelog entry), not the
+# old card-fight page's (proto/twohands/version.js, frozen at 0.604.4).
+VER=$(grep -m1 -o "\['0\.[0-9.]*'" "$ROOT/proto/mmaduel/web/version.mjs" | grep -o "0\.[0-9.]*")
 BUILT=$(date '+%a %d %b %H:%M')
 printf '## Written by tools/export.sh at each export (S603): the version the game shows (BuildBadge.gd).
 const VERSION := "%s"

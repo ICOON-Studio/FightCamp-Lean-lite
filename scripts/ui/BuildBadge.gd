@@ -2,7 +2,7 @@ extends CanvasLayer
 ## S603 owner: "make everywhere (exe,html) to show what version is". The exported game shows its version and build time
 ## small in the bottom-right corner of every screen (the web pages show the same number from proto/twohands/version.js).
 ## Only in an exported build (OS feature "template"): editor runs, tests and stills stay as they were.
-## The numbers come from scripts/BuildVersion.gd, which tools/export.sh writes at each export.
+## The numbers come from scripts/BuildVersion.gd, which tools/export.sh writes at each export (S608: the version is Puncher's Chance's, proto/mmaduel/web/version.mjs).
 
 const BV := preload("res://scripts/BuildVersion.gd")
 const Palette := preload("res://scripts/ui/Palette.gd")

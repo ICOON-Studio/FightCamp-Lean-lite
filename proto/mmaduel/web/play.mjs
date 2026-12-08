@@ -250,7 +250,7 @@ function labels(s, q) {
 }
 function header(s, q) {
   if (q && q.t === 'commit') return '<span class="you">YOUR TURN</span> click his head, body or legs · the floor to step · yourself to set up<span class="r">he can answer one of your attacks</span>';
-  if (q && (q.t === 'read' || q.t === 'react')) return '<span class="him">HIS TURN</span> answer what you see · click a ? to Read it<span class="r">' + (U.R.answersPerTurn > 1 ? 'one answer · a Read earns a second' : 'one answer covers his whole turn') + '</span>';
+  if (q && (q.t === 'read' || q.t === 'react')) return '<span class="him">HIS TURN</span> you defend · click a ? to Read it · Read + the right answer card = a counter: sure stop, 3 back<span class="r">' + (U.R.answersPerTurn > 1 ? 'one answer · a Read earns a second' : 'one answer covers his whole turn') + '</span>';
   if (q && q.t === 'discard') return '<span class="you">END OF YOUR TURN</span> too many cards in your hand';
   if (s.over) return '<span>THE FIGHT IS OVER</span>';
   return s.active === U.human ? '<span class="you">YOUR CARDS</span>' : '<span class="him">HIS CARDS</span>';
@@ -361,6 +361,7 @@ function onClick(e) {
     if (o) { U.draft[U.focus] = { iid: o.iid, zone: o.zone, target: d.target }; U.draft = repair(st, pi, U.draft); if (U.focus >= U.draft.length) U.focus = -1; }
     return rerender();
   }
+  if (k === 'back') { U.focus = -1; U.msg = null; return rerender(); }   // S608: close the slot panel, the card stays
   if (k === 'remove' && U.focus >= 0) { U.draft.splice(U.focus, 1); U.draft = repair(st, pi, U.draft); U.focus = -1; return rerender(); }
   if (k === 'hand') { U.handOpen = !U.handOpen; U.focus = -1; U.msg = null; return rerender(); }
   if (k === 'add') {

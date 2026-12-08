@@ -66,7 +66,10 @@ func _ready() -> void:
 	fxl.size = Vector2(1920, 1080)
 	fxl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(fxl)
+	# S608 owner: "why there are 2 versions ?" - in the .exe the one stamp is BuildBadge (bottom right, the same number:
+	# tools/export.sh takes it from the page's version.mjs, plus the build time); this label stays for the editor and the tests.
 	var ver := K.lab(self, "v" + TX.VERSION, Vector2(1820, 1056), Vector2(92, 20), "r", 14, Color("#56657d"), 2)
+	ver.visible = not OS.has_feature("template")
 	ver.name = "Version"
 	ver.mouse_filter = Control.MOUSE_FILTER_PASS
 	K.tip(ver, tip_for("res:CHANGES"))

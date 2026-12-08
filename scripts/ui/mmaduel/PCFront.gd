@@ -246,6 +246,7 @@ func _main() -> void:
 	_layout_items(false)
 	preload("res://scripts/ui/mmaduel/PCFrontParts.gd").face(self, body)
 	var foot := K.lab(body, "v" + TX.VERSION, Vector2(110, 1010), Vector2(140, 24), "r", 17, MUT2, 0)
+	foot.visible = not OS.has_feature("template")   # S608 "again 2 different versions": the .exe shows one stamp, BuildBadge
 	K.tip(foot, host.tip_for("res:CHANGES"))
 	K.lab(body, T4.MAINFOOT, Vector2(250, 1010), Vector2(900, 24), "r", 17, Color("#6d7a90"), 0)
 	if not (reduced() or host.instant):

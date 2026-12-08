@@ -177,6 +177,9 @@ static func on_act(u, a: String) -> void:
 					u.draft = OP.repair(st, pi, u.draft)
 					if u.focus >= u.draft.size():
 						u.focus = -1
+		"back":   # S608 owner: "add a back button to this menu" - close the slot panel, the card stays on the strip
+			u.focus = -1
+			u.msg = null
 		"remove":
 			if u.focus >= 0:
 				u.draft.remove_at(u.focus)

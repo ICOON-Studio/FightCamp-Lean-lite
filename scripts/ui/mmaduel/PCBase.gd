@@ -34,7 +34,7 @@ var start_rules := ""                 ## "" = the saved pick, else v14 / v15
 var show_help_first := true
 
 # ---- the bout (web U)
-var rules_key := "v14"
+var rules_key := "v16"   # S608 Q-442: 1.6 is the default (TX.RULES_DEFAULT)
 var rules_version := ""
 var tune: Dictionary = {}
 var C: Dictionary = {}

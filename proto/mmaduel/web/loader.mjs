@@ -36,13 +36,15 @@ export function applyRulings(C, rulingsJson) {
 // engineUrl: the folder that holds rules_v15.json (e.g. '../engine/').
 // V15MIX1: the page stays on v14 (READCARD1) by default; ?rules=v15 plays rules_v15.json (v14 + the Guard + the four style meters),
 // which did not pass every bar (docs/V15MIX1_RESULT.md) - switching the default is one line here once it does.
-export const RULES_DEFAULT = 'v14';
+// S608 owner Q-S294-442 "Yes, make 1.6 default": v16 (TOURNEY1/1B: 10/10 gates, no-attack turns 36% -> 14%) is the live set for
+// new fights and the Gauntlet; v14 stays pickable as OLD 1.4.
+export const RULES_DEFAULT = 'v16';
 // S607 owner: "add option to select versions that are not retired". The rule sets a player may pick on the pick screen (a
 // retired set - v12, v13 - is not listed). A new set goes live here: add it, with plain words for what it changes.
 export const RULESETS = [
-  { v: 'v14', name: 'LIVE', line: 'The rules the fight plays now (v1.4).' },
-  { v: 'v15', name: 'TEST', line: 'Next rules on trial (v1.5): GUARD as a third answer and a style meter for each fighter.' },
-  { v: 'v16', name: 'TEST', line: 'v1.5 + fewer dead turns: a strike from the bottom of a guard for everyone, a jab for the Wrestler and the BJJ man, and each ? says STRIKE or GRAPPLE.' },
+  { v: 'v16', name: 'LIVE', line: 'The rules the fight plays now (v1.6): the Guard and a style meter for each fighter, a strike from the bottom of a guard for everyone, a jab for the Wrestler and the BJJ man, and each ? says STRIKE or GRAPPLE.' },
+  { v: 'v15', name: 'TEST', line: 'v1.5: GUARD as a third answer and a style meter for each fighter, without the extra cards and the hint of 1.6.' },
+  { v: 'v14', name: 'OLD', line: 'The old rules (v1.4): no Guard, no style meters - kept to compare.' },
 ];
 export const currentRules = () => {   // the address wins, then the Settings choice (S607 pc_rules), then the live set
   const q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('rules') : null;

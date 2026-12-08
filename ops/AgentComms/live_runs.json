@@ -546,7 +546,7 @@
   },
   "ANIM30A": {
    "id": "ANIM30A",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c9 of S608)",
    "worktree": "E:/FightCamp/wt/anim30a",
@@ -591,6 +591,18 @@
    "eta": "3-6 h",
    "title": "The critics' five, the rest: fewer clicks, why you lost, a gentler first bout, strikers' dead turns, the range sentence",
    "brief": "ops/research/TASK_FIVEFIX1.md"
+  },
+  "MENUBG2": {
+   "id": "MENUBG2",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c11 of S608)",
+   "worktree": "E:/FightCamp/wt/anim30a",
+   "branch": "menubg2",
+   "started": "2026-12-08T11:00",
+   "eta": "1-3 h",
+   "title": "A livelier main menu background (page + .exe)",
+   "brief": "ops/research/TASK_MENUBG2.md"
   }
  },
  "codex_budget": {
