@@ -247,7 +247,12 @@ static func render(holder: Control, log: Array, upto: int, u) -> void:
 	v.add_theme_constant_override("separation", 2)
 	sc.add_child(v)
 	var L: Array = lines(log, upto, u)
-	for l in L.slice(maxi(0, L.size() - 60)):
+	# FIVEFIX1: the cards the hand dropped (the engine's own pick), each at its place in the log
+	var dr: Array = u.get("drops") if u.get("drops") != null else []
+	for i in range(dr.size() - 1, -1, -1):
+		if dr[i].at <= upto:
+			L.insert(mini(lines(log, dr[i].at, u).size(), L.size()), {"cls": "dlog", "bb": K.cl("you dropped " + str(dr[i].name) + " (your hand holds 7)", K.MUT)})
+	for l in L.slice(maxi(0, L.size() - (400 if Hd > 280 and u.get("end_log") else 60))):
 		var bb: String = l.bb
 		for s in l.get("subs", []):
 			bb += "\n    " + s

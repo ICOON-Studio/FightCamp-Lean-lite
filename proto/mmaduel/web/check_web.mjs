@@ -12,7 +12,8 @@ import { readFileSync } from 'node:fs';
 import { loadV14, RULES_FILE14 } from '../engine/v14/content14.mjs';   // S606: the page plays v14 by default
 import { loadV15, RULES_FILE_V15 } from '../engine/v15/content15.mjs';   // V15MIX1: WEB_RULES=v15 checks the ?rules=v15 view
 import { loadV16, RULES_FILE_V16 } from '../engine/tourney1/content16.mjs';   // TOURNEY1: WEB_RULES=v16 checks TEST 1.6
-const V16 = process.env.WEB_RULES === 'v16', V15 = process.env.WEB_RULES === 'v15' || V16, loadV13 = V16 ? loadV16 : V15 ? loadV15 : loadV14, RULES_FILE = V16 ? RULES_FILE_V16 : V15 ? RULES_FILE_V15 : RULES_FILE14;
+import { loadV17, RULES_FILE_V17 } from '../engine/fivefix1/content17.mjs';   // FIVEFIX1: WEB_RULES=v17 checks TEST 1.7
+const V17 = process.env.WEB_RULES === 'v17', V16 = process.env.WEB_RULES === 'v16' || V17, V15 = process.env.WEB_RULES === 'v15' || V16, loadV13 = V17 ? loadV17 : V16 ? loadV16 : V15 ? loadV15 : loadV14, RULES_FILE = V17 ? RULES_FILE_V17 : V16 ? RULES_FILE_V16 : V15 ? RULES_FILE_V15 : RULES_FILE14;
 import { sigOpts } from '../engine/v15s/sig.mjs';
 import { guardOf } from '../engine/v15g/guard.mjs';
 import { runMatch, defaultDiscard, commitPlan } from '../engine/v12/turn.mjs';
@@ -155,7 +156,7 @@ for (let i = 0; i < 16; i++) {
   const { CLIPS, runsNamed, ALWAYS, CARD_ART } = await import('./clips.mjs');
   const ANIM = JSON.parse(readFileSync(new URL('../../twohands/img/anim/frames.json', import.meta.url), 'utf8')).runs;
   const ids = new Set();
-  for (const f of ['content_v14.json', 'content_v15.json', 'content_v16.json']) for (const c of JSON.parse(readFileSync(new URL('../engine/' + f, import.meta.url), 'utf8')).cards) ids.add(c.id);
+  for (const f of ['content_v14.json', 'content_v15.json', 'content_v16.json', 'content_v17.json']) for (const c of JSON.parse(readFileSync(new URL('../engine/' + f, import.meta.url), 'utf8')).cards) ids.add(c.id);
   let clip = 0, hold = 0, ground = 0;
   for (const id of ids) {
     const e = CLIPS[id];
@@ -217,6 +218,8 @@ for (let i = 0; i < 16; i++) {
 }
 // REVIEWFIX1 (S608): the REVIEW608 defects (check_fix1.mjs)
 { const { checkFix1 } = await import('./check_fix1.mjs'); const n = checkFix1(C, ok); console.log('REVIEWFIX1: ' + JSON.stringify(n)); }
+// FIVEFIX1 (S608): the critics' five fixes - clicks a turn, the range sentence, the why line, the first-bout bot (check_ff1.mjs)
+{ const { checkFF1 } = await import('./check_ff1.mjs'); const n = await checkFF1(C, ok); console.log('FIVEFIX1: ' + JSON.stringify(n)); }
 // ANSWER3 (S608): the ruling is on (rulings.json), the page met second-answer windows and opened the earned ones; the words say it
 ok(C.rules.answersPerTurn === 2 && C.rules.answer2Read === 1, 'ANSWER3: the ruling answersPerTurn 2 + answer2Read 1 is on');
 ok(C.rules.answer2Feed === (V16 ? 0 : 1), 'TOURNEY1B: the Boxer fix BX2 (answer2Feed) is ' + C.rules.answer2Feed + ' - on for v14 / v15, off on TEST 1.6 (rules_v16 rulingsSkip)');
@@ -235,5 +238,5 @@ console.log('ANSWER3 PAGE: second-answer windows ' + A3N.second + ', opened afte
 }
 console.log('bouts', bouts, '| logs equal to runMatch', sameLogs + '/' + bouts, '| first-card hit v logged ODDS', oddsLog, '|', ((Date.now() - t0) / 1000).toFixed(1) + 's');
 for (const f of fails) console.log('FAIL', f);
-console.log('MMAWEB CHECK: ' + pass + '/' + total + (V16 ? ' (rules v16)' : V15 ? ' (rules v15)' : ''));
+console.log('MMAWEB CHECK: ' + pass + '/' + total + (V17 ? ' (rules v17)' : V16 ? ' (rules v16)' : V15 ? ' (rules v15)' : ''));
 process.exitCode = pass === total ? 0 : 1;

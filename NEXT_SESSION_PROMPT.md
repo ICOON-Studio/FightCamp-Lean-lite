@@ -3,48 +3,48 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 
 ## THE NAME: Puncher's Chance (never "MMA Duel" / "Ring Switches" to him). Internal ids keep mmaduel / MD*.
 
+## DONE AT HANDOVER: the FIVEFIX1 merge (fd5d06b42) - check_web 15173 / 14602 (v15) / 16572 (v16, with check_ff1 inside), the
+six mmaduel tests + golden_path PASS; page v0.608.8 published; .exe exported with it. Pick screen: LIVE 1.6 / TEST 1.7 / TEST 1.6kd /
+TEST 1.5 / OLD 1.4.
+
 ## HIS DIRECTION (S607-S608, quote it)
 - "the web page is just for me and friends to test you should be focus on building a AAA ufc6-like quality fight": the GODOT game is
-  the product; the page (proto/mmaduel/web) is the test bench and the spec; page and .exe stay in step ("do the same for the exe").
-- After every checked page merge: `python ops/Tools/publish_test_page.py` ON ITS OWN (check its PUBLISHED line).
-- "do not use ludo for art, i want you to make your own" - code-drawn or our renders; no generators, no downloads for the MMA glove.
-- "fix gloves if it is mma fight do not use the boxing gear , make mma gloves and later we will specialize in other disciplines
-  equipment depending on fight" -> MMAGEAR1 (briefed, not started: disk).
-- "let me know when the fixes are on , so you can play a small tourney and rating/butesting and improving the decks and the fight"
-  -> TOURNEY1 (running). He was told the fixes are on (v0.607.6 online, then v0.608.1).
+  the product; page and .exe stay in step ("do the same for the exe").
+- "Yes, make 1.6 default" (Q-442): rules 1.6 are LIVE for new fights and the Gauntlet; changes go to TEST sets, LIVE only with his yes.
+- "Read earns a second" (Q-438), "Knockdowns worth more" (Q-440), "Yes, build all five" (Q-439), "different colour gloves for
+  each fighter" (Q-441), "fix gloves if it is mma fight do not use the boxing gear".
 - "i want smooth transition of the camera when the fight goes to the ground from top down and the same smoothness when they stand
-  up" -> GROUNDART1 (merged, page v0.608.1 online), GROUNDART1B (the .exe, running).
-- API credit: $152.51 "API credit (Ultra)" (Agent SDK / API, expires 3 Jan 2027). Spent S608: REVIEWFIX1 $11.45, GROUNDART1 $27.85;
-  TOURNEY1 (cap $40) and GROUNDART1B (cap $15) running. Run SDK workers from Bash (memory reference_s608_traps).
-- Weekly Claude limit ~85% at S608 end, resets Thu 10 Dec 16:00.
+  up" - built (GROUNDART1 / 1B). "add a back button to this menu" - built. "why there are 2 versions" - fixed (export.sh).
+- "bothe fighters start to have shaky legs and their movement becomes erratic" - IDLEFIX1 running (measured on his .exe first).
+- "the animated background barely move need something more lively" - MENUBG2 merged.
+- He asked: are the mechanics done? Answer given: no - locked after dead turns round 2 + a second critic round at 7+ + his play.
 
 ## RUNNING (collect them; they are yours)
-- TOURNEY1 - Agent SDK (API credit, $40), log E:/FightCamp/tmp/tourney1_sdk.log; Part A on main docs/tourney1, Part B branch tourney1
-  in wt/combo1. Collect: its Part A table + bugs; Part B arms measured on the instrument; a TEST 1.6 only through flags / rulings;
-  merge by diff after check_workflow; publish; tell him the before/after.
-- ANSWER3 - console worker, tab c8, wt/answer2 branch answer3 (a Read earns a second answer: Boxer fix probe, then rulings + page +
-  game). Collect: docs/ANSWER3_RESULT.md, stills page + game opened, check_web v14/v15, match tests, publish, export.
-- GROUNDART1B - Agent SDK (API credit, $15), log E:/FightCamp/tmp/groundart1b_sdk.log, wt/groundart1 branch groundart1b (the ground
-  frames + camera in the .exe). Collect: screen test, game-v-page pairs opened, merge, `sh tools/export.sh`, WHAT_TO_TRY line.
+- MMAGEAR1B - Agent SDK (API credit, $30 cap), log E:/FightCamp/tmp/mmagear1b_sdk.log, wt/groundart1 branch mmagear1 (stage 2a pushed:
+  the glove cleaned + each fighter's colour). Collect: the close stills of the cleaned glove (both colours) to HIM, then merge the
+  re-rendered frames; check_web; .exe.
+- IDLEFIX1 - console tab c12, wt/idlefix1: the waiting motion measured frame by frame, the cause fixed in playback (page + game).
+  Collect: before / after films opened, his eye.
 
 ## NEXT (in order)
-1. Collect the three above. After GROUNDART1B: export the .exe (the game's version text already says 0.608.1).
-2. MMAGEAR1 (ops/research/TASK_MMAGEAR1.md) when E: allows a run: stage 1 = glove close stills to HIM before any re-render.
-3. ANIM30A (the 16 standing first-30 pieces) after disk room; his filming session (round start, cage, head kick) + Rokoko $12 after.
-4. His board answers: Q-439 (the critics' five changes), Q-440 (the puncher's chance: build as is / knockdowns worth more / drop).
+1. DEADTURN2 (brief it from his question "is it rules or design or balance problem ?" - answer: design): two-range cards, a hand swap
+   (a point to discard the dead and draw), range as a cost, fewer striking bands - measured on the READCARD1 instrument with the
+   dead-turn count (tourney1/dead_t1.mjs) as the target, from TEST 1.7; the Boxer's own dead turns (65%) are the open case.
+2. A second critic round (three seats, the REVIEW608 sheet) on the fixed build; lock the fight at 7+ and his play-through.
+3. His filming session (round start, cage, head kick, bell walk-back) -> ANIM30C; the ground pieces ANIM30B.
+4. The fighter scale-up (the approved order).
 
-## OPEN QUESTIONS TO HIM (chat, not the board)
-- Disk: may I delete raw probe rows of merged runs in E:/FightCamp/wt_tmp (GUARDPOOL1, SIGNATURE1, WALK2B-7, video_critic, ~5.1 GB)
-  and stop the idle V15MIX1 worker (claude PID 17816, 2.5 GB worktree)? E: sat at 9.8-10.6 GB all S608 (RED under 10).
-- Arena's mirror push (`lite_mirror.py push --lean`) was refused by the classifier; Arena needs his OK to join TOURNEY1.
+## FOR THE DESIGNER
+His handover doc: https://claude.ai/artifact/PfXdLKjcsRZ9ThU7AQ1ymu (Claude Doc) and the same as HTML:
+docs/handover/PUNCHERS_CHANCE_DESIGN_UPDATE_S608.html. Update both when a big item lands.
 
-## DONE IN S608
-- Collected: GROUNDFIX7 (Ziva, ground positions 165/203, moves 89/195), ANSWER2 (two answers measured -> Q-438), MMAPORT4 (game =
-  page v0.607.5 + the Gauntlet), COMEBACK1 (safe but rare -> Q-440), REVIEWFIX1 (ten defects, v0.607.6), GROUNDART1 (v0.608.1).
-- REVIEW608: three critics played the build, 5 / 6 / 6.5 of 10 (docs/review608/SUMMARY.md), 10/10 drawings on 8787/review.
-- Briefs: COMEBACK1, ANIM30A, ANSWER3, REVIEW608, REVIEWFIX1, GROUNDART1(B), MMAGEAR1, TOURNEY1. Critic pack: the current game.
-- Board cleaned (31 landed rows out of working-now); DEFENCE7 parked (old card fight); docs/animlib/.gdignore.
+## NUMBERS (S608)
+API credit used about $114 of $152.51 (REVIEWFIX1 11.45, GROUNDART1 27.85, GROUNDART1B 7.10, TOURNEY1 24.55, TOURNEY1B 12.38,
+MMAGEAR1 6.78, FIVEFIX1 16.58; MMAGEAR1B running). Weekly Claude limit ~85-90%, resets Thu 10 Dec 16:00. E: ~14-19 GB free.
 
 ## TRAPS (S608) - memory reference_s608_traps
-- SDK workers only from Bash (terminal Python lacks anyio). Retire job needs `worktree` / `branch` on run records. Import before screen
-  tests on main after new assets. Grok bots refused (Ultra subscription). Claude-in-Chrome: my own window only (closed his tab twice).
+- SDK workers only from Bash in the background (terminal Python lacks anyio); their log is empty until the end.
+- Workers branch from an older main: every merge today clashed in version.mjs / loader.mjs / PCText.gd / MDContent.gd - keep both,
+  bump the version on top, regenerate PCText with `node proto/mmaduel/engine/dump/gen_pc_text.mjs`.
+- Heredocs drop backslash escapes in JS strings (an apostrophe broke loader.mjs): no apostrophes in heredoc-written JS.
+- Claude-in-Chrome: own window only. Run records need worktree/branch fields for the retire job.

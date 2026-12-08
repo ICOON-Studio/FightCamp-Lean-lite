@@ -15,6 +15,9 @@ static func on_target(u, t: String) -> void:
 		return
 	var st: Dictionary = q.st
 	var pi: int = q.pi
+	u.last_t = t   # FIVEFIX1: the target last clicked
+	if u.coach == 0:
+		u.coach = 1
 	u.hand_open = false
 	u.msg = null
 	if OP.plan_ap(st, u.draft) >= st.rules.ap or OP.plan_slots(st, u.draft) >= KDC.places_of(st, pi):
@@ -109,6 +112,21 @@ static func on_act(u, a: String) -> void:
 		"helpclose":
 			u.show_help(false)
 			return
+		"coachoff":
+			u.coach = -2
+			u.save_settings({"coach": "done"})
+			u.rerender()
+			return
+		"coachagain":   # FIVEFIX1: HOW TO PLAY - SHOW ME AGAIN
+			u.save_settings({"coach": "again"})
+			u.coach = 0
+			u.show_help(false)
+			u.rerender()
+			return
+		"endlog":
+			u.end_log = not u.end_log
+			u.show_end()
+			return
 		"leave":
 			u.to_menu()   # MMAPORT4: the pick screen's BACK goes to the main menu
 			return
@@ -120,6 +138,7 @@ static func on_act(u, a: String) -> void:
 		"speed":
 			u.speed = 2 if u.speed == 1 else (4 if u.speed == 2 else 1)
 			u.fx.speed = u.speed
+			u.save_settings()   # FIVEFIX1: SPEED remembered
 			u.rerender()
 			return
 	if u.busy or q == null:
@@ -156,6 +175,8 @@ static func on_act(u, a: String) -> void:
 			var o: Dictionary = lst[int(v)]
 			u.draft.append({"iid": o.iid, "zone": o.zone, "target": t})
 			u.focus = u.draft.size() - 1
+			if u.coach >= 0:
+				u.coach = 2
 		u.pick_t = ""
 		u.rerender()
 		return
@@ -196,9 +217,14 @@ static func on_act(u, a: String) -> void:
 			if int(v) < opts.size():
 				var o3: Dictionary = opts[int(v)]
 				u.draft.append({"iid": o3.iid, "zone": o3.zone, "target": o3.target})
-				u.focus = u.draft.size() - 1
+				u.focus = -1   # FIVEFIX1: the hand stays on screen
 				u.hand_open = false
+				if u.coach >= 0:
+					u.coach = 2
 		"go":
+			if u.coach >= 0:
+				u.coach = -2
+				u.save_settings({"coach": "done"})
 			u.go_lines = _go_lines(st, pi, u.draft)
 			var plan: Array = []
 			for d2 in u.draft:

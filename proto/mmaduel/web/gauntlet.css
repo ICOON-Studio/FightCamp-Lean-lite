@@ -43,3 +43,6 @@
 .gend { height: 110px; background: #131b2a; border: 2px solid #2c3b57; padding: 10px 14px; display: grid; grid-template-columns: 40px 1fr; } .gend.w { border-color: var(--you); } .gend.l { border-color: #5a2420; }
 .gend > b { font: 44px Bebas; color: var(--gold); grid-row: 1 / 4; } .gend .gn { font: 28px Bebas; letter-spacing: 1px; } .gend .gs { font-size: 13px; color: var(--mut); } .gend i { font: 22px Bebas; font-style: normal; } .gend.w i { color: #8db8ff; } .gend.l i { color: #ff8f86; }
 .gsum { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 40px; font-size: 20px; color: var(--mut); } .gsum b { color: var(--txt); font-weight: 600; }
+/* FIVEFIX1: the loss card's why line (from the fight's own log) */
+.gwhy { font-size: 20px; line-height: 26px; margin: 12px 0 0; padding: 8px 14px; background: #121b2c; border-left: 4px solid var(--him); color: #f0f3f8; }
+.gwhy.won { border-left-color: var(--you); }

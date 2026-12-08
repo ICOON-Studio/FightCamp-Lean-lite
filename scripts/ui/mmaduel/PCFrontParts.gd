@@ -1,4 +1,5 @@
 extends RefCounted
+const F5 := preload("res://scripts/ui/mmaduel/PCFive.gd")   # FIVEFIX1: DIFFICULTY
 ## MMAPORT4 (S607): the front end's screens, built for PCFront (500-line rule): the intro, the face-off card of the main menu, SETTINGS
 ## and WHAT'S NEW (web/menu.mjs introHTML / mainHTML / settingsHTML / newsHTML, menu.css). Every word is the page's (PCText4 / PCText).
 
@@ -182,6 +183,7 @@ static func settings(f, body: Control) -> void:
 	var rules_line: String = " ".join(TX.RULESETS.map(func(r): return str(r.name) + " " + str(r.v).replace("v1", "1.") + ": " + str(r.line)))
 	var cols: Array = [["Gameplay", [["Hints", rows.get("Hints", ""), "seg", "hints", [["0", "OFF"], ["1", "ON"]], "1" if u.hints else "0"],
 		["Rules", rules_line, "seg", "rules", TX.RULESETS.map(func(r): return [r.v, str(r.name) + " " + str(r.v).replace("v1", "1.")]), u.rules_key],
+		["Difficulty", "Learner: " + F5.DIFF.learner.line + ". Fighter: " + F5.DIFF.fighter.line + ". Your first bout is against the Learner.", "seg", "diff", [["learner", "LEARNER"], ["fighter", "FIGHTER"]], F5.difficulty(u)],   # FIVEFIX1
 		["Intro", rows.get("Intro", ""), "seg", "intro", [["on", "PLAY"], ["off", "SKIP"]], str(u.setting("intro", "on"))]]],
 		["Screen", [["Fight screen layout", rows.get("Fight screen layout", ""), "btn", "edithud", "EDIT LAYOUT"],
 		["Reset layout", rows.get("Reset layout", ""), "btn", "resethud", "SURE? RESET" if f._reset_armed else "RESET"],

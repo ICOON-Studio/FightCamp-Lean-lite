@@ -18,7 +18,8 @@ export const ART = { jab: 'mma_jab', cross: 'mma_cross', hook: 'mma_hook', body_
   single_leg: 'mma_shot', double_leg: 'mma_shot', clinch_entry: 'mma_tie', bodylock_throw: 'mma_lock', pull_guard: 'mma_pull',
   armbar: 'mma_gsub', triangle_choke: 'mma_tsub', scissor_sweep: 'mma_tsub', rear_naked_choke: 'mma_hhit', take_the_back: 'mma_hhit',
   guard_pass: 'mma_gbody', half_guard_pass: 'mma_gbody', side_control_advance: 'mma_gbody', cage_cut: 'mma_tie',
-  basic_jab: 'mma_jab', basic_shot: 'mma_shot', basic_pass: 'mma_gbody', basic_upkick: 'mma_bpunch' };   // TOURNEY1
+  basic_jab: 'mma_jab', basic_shot: 'mma_shot', basic_pass: 'mma_gbody', basic_upkick: 'mma_bpunch',   // TOURNEY1
+  long_jab_w: 'mma_jab', short_knee: 'mma_teep' };   // FIVEFIX1 TEST 1.7
 const DEST = (c) => { const d = c.destination_position_on_success; const s = d && typeof d === 'object' ? Object.values(d)[0] : d; return s && s !== 'no_change' ? POS[s.replace(/_(TOP|BOTTOM)$/, '')] || s : ''; };
 const EFFECT = {
   STUDY: (c) => '+' + (c.amount || 1) + ' Read: watch him, then uncover one ? of his next turn',
@@ -85,12 +86,13 @@ export const POS_TIP = {
 };
 export const HOW_TO_PLAY = [
   ['WIN', 'Knock him out (his HEAD to 0), stop him (BODY or LEGS to 0), make him tap (a submission at 3), or win more rounds with the judges. 3 rounds.'],
-  ['YOUR TURN', 'Click his head, body or legs on the stage to attack there, the floor to step, yourself to set up. Your cards go on the strip: 3 places, 3 points.'],
-  ['CARDS', 'Each card costs points (gold) and breath (green). Out of breath = fatigue. You draw 2 a turn and keep 7.'],
+  ['YOUR TURN', 'Your hand is on the left: click a card and it goes on your strip (3 places, 3 points). Or click his head, body or legs on the stage, the floor to step, yourself to set up. The line on top says where you are and what reaches him.'],
+  ['CARDS', 'Each card costs points (gold) and breath (green). Out of breath = fatigue. You draw 2 a turn and keep 7: an 8th card drops by itself (the log says which).'],
   ['GO', 'GO (or Space) plays your strip left to right. Each card can land, miss, be answered, or fizzle if the fight moved. To pass, click PASS: Space with an empty strip does nothing.'],
   ['HIS TURN', 'His cards show as ?. You see only ATTACK or NO ATTACK (on TEST 1.6 an attack also says STRIKE or GRAPPLE). You have ONE answer for his whole turn: use it, or TAKE IT and wait for a bigger attack. Read one of his ? and you earn a SECOND answer for that turn (ANSWERS 1 -> 2).'],
   ['READ', 'Click a ? to Read it and see the exact card. After a Read, the right answer card (not Basic Cover) is a sure stop and hits him back. Earn Reads with Study Him.'],
   ['STATUS', 'Damage brings statuses (rattled, winded, limping, gassed). Hover anything - every word and number explains itself.'],
+  ['THE COMPUTER', 'Your first bout is against the LEARNER (plays its best strip, never Reads). After it, the FIGHTER reads its hand two turns ahead and Reads you. SETTINGS changes it. The end card says why the bout went the way it did.'],
   ['HINT', 'HINT (bottom right) shows the card and the answer the computer would pick. Off, you choose everything yourself.'],
 ];
 export const RES = {

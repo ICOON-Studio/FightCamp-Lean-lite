@@ -1,0 +1,22 @@
+{
+ "coach": {
+  "bad": [],
+  "over": []
+ },
+ "end": {
+  "bad": [],
+  "over": []
+ },
+ "end_log": {
+  "bad": [],
+  "over": []
+ },
+ "gauntlet_loss": {
+  "bad": [],
+  "over": []
+ },
+ "turn": {
+  "bad": [],
+  "over": []
+ }
+}

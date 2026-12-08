@@ -50,6 +50,7 @@ export const RULES_DEFAULT = 'v16';
 // retired set - v12, v13 - is not listed). A new set goes live here: add it, with plain words for what it changes.
 export const RULESETS = [
   { v: 'v16', name: 'LIVE', line: 'The rules the fight plays now (v1.6): the Guard and a style meter for each fighter, a strike from the bottom of a guard for everyone, a jab for the Wrestler and the BJJ man, and each ? says STRIKE or GRAPPLE.' },
+  { v: 'v17', name: 'TEST', line: 'LIVE 1.6 + fewer dead turns for the strikers: the Kickboxer always holds a Short Knee at close range, the Boxer a Long Jab at long range.' },   // FIVEFIX1
   { v: 'v16kd', name: 'TEST', line: 'LIVE 1.6 + knockdowns worth more: the man knocked down gets up with 2 less breath, only 2 places on his next turn, takes +1 on every head hit until the bell and loses a Read; the man who dropped him gains 2 Momentum and a Read.' },
   { v: 'v15', name: 'TEST', line: 'v1.5: GUARD as a third answer and a style meter for each fighter, without the extra cards and the hint of 1.6.' },
   { v: 'v14', name: 'OLD', line: 'The old rules (v1.4): no Guard, no style meters - kept to compare.' },
@@ -59,8 +60,8 @@ export const currentRules = () => {   // the address wins, then the Settings cho
   let s = null; try { s = typeof localStorage !== 'undefined' ? localStorage.getItem('pc_rules') : null; } catch (e) { /* private */ }
   return RULESETS.some((r) => r.v === q) ? q : RULESETS.some((r) => r.v === s) ? s : RULES_DEFAULT;
 };
-export const rulesFile = (v) => 'rules_' + (/^v1[456]/.test(v || '') ? v.slice(0, 3) : RULES_DEFAULT) + '.json';   // COMEBACK2: a <set>kd plays rules_<set>.json + kd_test.json
-export const isKdSet = (v) => /^v1[456]kd$/.test(v || '');
+export const rulesFile = (v) => 'rules_' + (/^v1[4567]/.test(v || '') ? v.slice(0, 3) : RULES_DEFAULT) + '.json';   // COMEBACK2: a <set>kd plays rules_<set>.json + kd_test.json; FIVEFIX1: v17
+export const isKdSet = (v) => /^v1[4567]kd$/.test(v || '');
 export async function loadBrowser(engineUrl, which = typeof location !== 'undefined' ? currentRules() : null) {
   const get = (f) => fetch(engineUrl + f, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
   const rules = await get(rulesFile(which));

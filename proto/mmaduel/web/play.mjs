@@ -30,6 +30,7 @@ import { initHitFx, impact, knockdownMoment, slotHit, push, release } from './hi
 import { initShow, opening, roundSlam, roundCard, finish } from './show.mjs';   // MMAART2: tale of the tape, round cards, finishes
 import { boardFx, resetBoardFx } from './cardfx.mjs';   // MMAART2: cards that move
 import { initGauntlet, gauntletOpen, gauntletOver, gauntletTip, startRun } from './gauntlet.mjs';   // DECKPICK1: the gauntlet mode
+import { difficulty, learnerBot, noteBout, coachOn, coachDone, coachAgain, coachHTML, savedSpeed, saveSpeed } from './fivefix.mjs';   // FIVEFIX1
 
 const $ = (s) => document.querySelector(s);
 const QS = new URLSearchParams(location.search);
@@ -62,11 +63,13 @@ async function boot() {
   initFx($('#frame'), { freeze: U.freeze });
   initHudEdit($('#frame'));
   initHelp($('#frame'));   // S607: HOW TO PLAY
+  $('#frame').addEventListener('coach-again', () => { coachAgain(); U.coach = 0; if (U.q) rerender(); });   // FIVEFIX1
   initMenu($('#frame'), { U, showPick, start, gauntletOpen, rerender: () => U.q && rerender() });   // S607: the front end
   initSound($('#frame'));
   $('#frame').addEventListener('click', onClick);
   addEventListener('keydown', onKey);
   $('#ver').textContent = 'v' + VERSION;
+  U.speed = savedSpeed();   // FIVEFIX1: SPEED remembered between bouts
   if (QS.has('fast')) U.speed = 40;
   setSpeed(U.speed);
   U.pick = { you: SHORT[QS.get('you')] || FIGHTERS[0], him: SHORT[QS.get('him')] || FIGHTERS[3], seed: QS.get('seed') || String(Math.floor(Math.random() * 900000) + 100000) };
@@ -76,13 +79,16 @@ async function boot() {
 }
 function warmArt(you, him) { warmSounds(); return stage.art.ready.then(() => stage.art.warmBout([...(U.C.decks[you] || []), ...U.C.basics], [...(U.C.decks[him] || []), ...U.C.basics])); }   // MMAART1: the frames a bout needs
 function showPick() { warmArt(U.pick.you, U.pick.him); $('#end').classList.add('hidden'); $('#pick').classList.remove('hidden'); $('#pick').innerHTML = pickHTML(U.C, U.pick); }
-function showEnd() { if (U.gauntlet) return gauntletOver(U.duel.st); $('#end').classList.remove('hidden'); $('#end').innerHTML = endHTML(U, U.duel.st); }
+function showEnd() { if (!U.counted && !U.auto) { U.counted = true; noteBout(); coachDone(); } if (U.gauntlet) return gauntletOver(U.duel.st); $('#end').classList.remove('hidden'); $('#end').innerHTML = endHTML(U, U.duel.st); }
 
 // opts (DECKPICK1, the gauntlet): { duel, names, gauntlet } - a prepared Duel (run deck, his boosters) and the names shown
 export async function start(you, him, seed, opts = {}) {
   U.seed = String(seed); U.ids = [you, him]; U.names = opts.names || [U.C.fighters[you].name, U.C.fighters[him].name];
   U.gauntlet = opts.gauntlet || null;
-  U.duel = opts.duel || new Duel(U.C, { fa: you, fb: him, seed: seedNum(seed), human: 0 });
+  // FIVEFIX1 item 3: the very first bout (and DIFFICULTY Learner) is against the one-step bot (GREEDY); Fighter = LOOKAHEAD
+  U.diff = QS.get('diff') || (QS.has('auto') ? 'fighter' : difficulty());
+  U.duel = opts.duel || new Duel(U.C, { fa: you, fb: him, seed: seedNum(seed), human: 0, makeBot: U.diff === 'learner' ? () => learnerBot() : null });
+  U.coach = !U.gauntlet && !QS.has('auto') && (QS.has('coach') || (!QS.has('fast') && coachOn())) ? 0 : -1; U.drops = []; U.lastT = null; U.counted = false;
   U.ghost = makeLookahead(hashSeed(seedNum(seed), 'a'));
   U.auto = QS.has('auto') ? U.ghost : null;
   if (!U.gauntlet) history.replaceState(null, '', '?you=' + shortOf(you) + '&him=' + shortOf(him) + '&seed=' + encodeURIComponent(seed) + '&go=1' + (QS.has('auto') ? '&auto=1' : '') + (U.freeze ? '&freeze=1' : '') + (QS.get('rules') ? '&rules=' + encodeURIComponent(QS.get('rules')) : ''));
@@ -137,6 +143,10 @@ async function onQuestion(q) {
     if (mine || st.f[q.pi].token <= 0 || (s.tell !== 'ATTACK' && q.k > 0)) return answer(null);
   }
   if (q.t === 'react' && mine) { const v = U.pending.iid; U.pending = null; return answer(v); }
+  // FIVEFIX1 item 1: no "drop one" stop - the hand keeps 7, the engine's own pick drops one, said on screen and in the log
+  if (q.t === 'discard') { const v = defaultDiscard(st, q.pi); U.drops.push({ at: U.duel.log.length, name: cardOf(st, v).name }); ribbon('DROPPED ' + cardOf(st, v).name.toUpperCase(), 'flat', 0, 'your hand holds ' + st.rules.handLimit, 900); return answer(v); }
+  // FIVEFIX1 item 1: his turn with no attack anywhere on his strip plays itself (nothing to answer)
+  if (q.t === 'read' && !st.plan.cards.some((x, j) => j >= q.k && x.tell === 'ATTACK')) return answer(null);
   U.pending = null;
   if (q.t === 'commit') { U.draft = []; U.focus = -1; U.pickT = null; U.msg = null; U.handOpen = false; }
   render(snap(st), q);
@@ -283,6 +293,7 @@ export function render(s, q) {
   $('#hdr').innerHTML = header(s, q);
   $('#left').innerHTML = leftPanel(U, s, q);
   $('#right').innerHTML = rightPanel(U, s, q);
+  const co = $('#coachbox'); if (co) co.innerHTML = q && q.t === 'commit' && U.coach >= 0 ? coachHTML(U.coach) : '';   // FIVEFIX1 item 3
   // the fight log stays: every card so far, newest at the bottom (S606)
   const upto = U.duel ? Math.min(U.shown + 1, U.duel.log.length) : 0;
   if (U.duel && (upto !== U.logUpto || U.duel !== U.logDuel)) {
@@ -298,7 +309,7 @@ function onTarget(t) {
   const q = U.q;
   if (!q || q.t !== 'commit' || U.busy) return;
   const st = q.st, pi = q.pi;
-  U.handOpen = false; U.msg = null;
+  U.handOpen = false; U.msg = null; U.lastT = t; if (U.coach === 0) U.coach = 1;
   if (planAP(st, U.draft) >= st.rules.ap || planSlots(st, U.draft) >= placesOf(st, pi)) { U.msg = { target: t, text: placesOf(st, pi) < st.rules.slots ? 'You were knocked down: ' + placesOf(st, pi) + ' places this turn. GO - or click a card on your row to swap it.' : 'Your turn is full (' + st.rules.ap + ' points). GO - or click a card on your row to swap it.' }; U.focus = -1; return rerender(); }
   const opts = forTarget(planOptions(st, pi, U.draft), t);
   if (!opts.length) { U.msg = { target: t, text: noneWhy(st, pi, t) }; U.focus = -1; return rerender(); }
@@ -330,12 +341,14 @@ function onClick(e) {
   if (k === 'gauntlet') return gauntletOpen(U.pick.you);
   if (k === 'reseed') { U.pick.seed = String(Math.floor(Math.random() * 900000) + 100000); return showPick(); }
   if (k === 'fight') { U.pick.seed = ($('#seedIn').value || '').trim() || U.pick.seed; return start(U.pick.you, U.pick.him, U.pick.seed); }
+  if (k === 'endlog') { const b = $('#elog'); if (b) { b.classList.toggle('hidden'); b.closest('.ebox').classList.toggle('logon', !b.classList.contains('hidden')); b.innerHTML = logHTML(U.duel.log, U.duel.log.length, U, 400); const l = b.querySelector('.flines'); if (l) l.scrollTop = l.scrollHeight; } return; }   // FIVEFIX1: the log one click away
   if (k === 'rematch') return start(U.ids[0], U.ids[1], U.seed);
   if (k === 'again') return start(U.ids[0], U.ids[1], String(Math.floor(Math.random() * 900000) + 100000));
   if (k === 'picker') { U.pick = { you: U.ids[0], him: U.ids[1], seed: U.seed }; return showPick(); }
   if (k === 'hint') { U.hints = !U.hints; try { localStorage.setItem('pc_hints', U.hints ? '1' : '0'); } catch (err) { /* private mode */ } if (q) rerender(); return; }
   if (k === 'sound') { setSound(!soundOn()); if (soundOn()) sfx('block', 0.5); if (q) rerender(); return; }   // MMAART1
-  if (k === 'speed') { U.speed = U.speed === 1 ? 2 : U.speed === 2 ? 4 : 1; setSpeed(U.speed); if (q) rerender(); return; }
+  if (k === 'coachoff') { U.coach = -2; coachDone(); return rerender(); }
+  if (k === 'speed') { U.speed = U.speed === 1 ? 2 : U.speed === 2 ? 4 : 1; setSpeed(U.speed); saveSpeed(U.speed); if (q) rerender(); return; }
   if (U.busy || !q) return;
   if (q.t === 'read' || q.t === 'react') {
     if (k === 'read' && q.t === 'read') return answer(+v);
@@ -352,7 +365,7 @@ function onClick(e) {
   if (k === 'tgt') return onTarget(v);
   if (k === 'pickadd' && U.pickT) {
     const t = U.pickT, o = targetOpts(planOptions(st, pi, U.draft), t, U.hints)[+v];
-    if (o) { U.draft.push({ iid: o.iid, zone: o.zone, target: t }); U.focus = U.draft.length - 1; }
+    if (o) { U.draft.push({ iid: o.iid, zone: o.zone, target: t }); U.focus = U.draft.length - 1; if (U.coach >= 0) U.coach = 2; }
     U.pickT = null; return rerender();
   }
   if (k === 'cancelpick') { U.pickT = null; return rerender(); }
@@ -368,10 +381,10 @@ function onClick(e) {
   if (k === 'hand') { U.handOpen = !U.handOpen; U.focus = -1; U.msg = null; return rerender(); }
   if (k === 'add') {
     const o = planOptions(st, pi, U.draft)[+v];
-    if (o) { U.draft.push({ iid: o.iid, zone: o.zone, target: o.target }); U.focus = U.draft.length - 1; U.handOpen = false; }
+    if (o) { U.draft.push({ iid: o.iid, zone: o.zone, target: o.target }); U.focus = -1; U.handOpen = false; if (U.coach >= 0) U.coach = 2; }   // FIVEFIX1: the hand stays
     return rerender();
   }
-  if (k === 'go') { U.goLines = goLines(st, pi, U.draft); const plan = U.draft.map((d) => ({ iid: d.iid, zone: d.zone })); U.draft = []; U.focus = -1; return answer(plan); }
+  if (k === 'go') { if (U.coach >= 0) { U.coach = -2; coachDone(); } U.goLines = goLines(st, pi, U.draft); const plan = U.draft.map((d) => ({ iid: d.iid, zone: d.zone })); U.draft = []; U.focus = -1; return answer(plan); }
 }
 function onKey(e) {
   if (e.target && e.target.tagName === 'INPUT') return;

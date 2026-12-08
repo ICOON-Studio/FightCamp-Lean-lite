@@ -9,6 +9,7 @@ const K := preload("res://scripts/ui/mmaduel/PCKit.gd")
 const TX := preload("res://scripts/ui/mmaduel/PCText.gd")
 const T4 := preload("res://scripts/ui/mmaduel/PCText4.gd")
 const R := preload("res://scripts/rules/mmaduel/MDRun.gd")
+const F5 := preload("res://scripts/ui/mmaduel/PCFive.gd")   # FIVEFIX1
 const BOARD := preload("res://scripts/ui/mmaduel/PCBoard.gd")
 const SCREENS := preload("res://scripts/ui/mmaduel/PCScreens.gd")
 const W := preload("res://scripts/ui/mmaduel/PCWords.gd")
@@ -72,9 +73,10 @@ func next_bout() -> void:
 func bout_over(st: Dictionary) -> void:
 	var opp: Dictionary = R.opponent(run, RR)
 	var won: bool = int(st.over.winner) == 0
-	var beat = null if won else R.beat_by(st, 0)
+	var why = F5.why_of(st, 0)   # FIVEFIX1 item 2: the loss card's line; the pick leans to the answer it names
+	var beat = null if won else (why.fam if why != null and why.fam != null else R.beat_by(st, 0))
 	R.record_bout(run, RR, won, {"name": opp.name, "fid": opp.fid, "method": st.over.method, "round": st.over.get("round", st.round)})
-	last = {"won": won, "draw": int(st.over.winner) < 0, "opp": opp, "method": str(st.over.method)}
+	last = {"won": won, "draw": int(st.over.winner) < 0, "opp": opp, "method": str(st.over.method), "why": why.text if why != null else ""}
 	if run.bout >= int(RR.rules.bouts):
 		scene = "end"
 	else:
@@ -252,6 +254,10 @@ func _head() -> void:
 		K.box(ov, Rect2(x, 52, 22, 30), K.STA if r.won else K.DMG)
 		K.lab(ov, "W" if r.won else "L", Vector2(x, 52), Vector2(22, 30), "b", 22, Color("#0b1018"), 1)
 		x += 26.0
+	if str(last.get("why", "")) != "":   # FIVEFIX1 item 2: the line from the fight's own log
+		K.box(ov, Rect2(60, 156, 1800, 34), Color("#121b2c"))
+		K.box(ov, Rect2(60, 156, 4, 34), K.YOU if last.won else K.HIM)
+		K.rt(ov, str(last.why), Rect2(74, 160, 1780, 30), 19, K.TXT, 0, false).name = "Why"
 
 
 func _card_line(c: Dictionary) -> String:
@@ -273,7 +279,7 @@ func _reward() -> void:
 	_head()
 	var n: Dictionary = R.count(run.deck)
 	var note: String = (T4.G.full + str(RR.rules.deckMax) + T4.G.fullEnd) if offer.full else ((T4.G.lossA + (T4.G.lossAns if offer.answer != null else T4.G.lossSkip)) if offer.lost else (T4.G.pity if offer.pity else T4.G.one))
-	K.rt(ov, K.bb("PICK ONE CARD", 44, Color.WHITE) + "  " + K.cl(note, K.MUT, 20), Rect2(60, 176, 1800, 56), 20, K.TXT, 0, false)
+	K.rt(ov, K.bb("PICK ONE CARD", 44, Color.WHITE) + "  " + K.cl(note, K.MUT, 20), Rect2(60, 192, 1800, 56), 20, K.TXT, 0, false)
 	var x: float = (1920.0 - (offer.cards.size() * 420.0 + 220.0)) / 2.0   # the offer row centred, as the page's
 	for id in offer.cards:
 		var c: Dictionary = C().cards[id]

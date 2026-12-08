@@ -1,3 +1,14 @@
+S608 build 6 (8 Dec, afternoon) - FASTER TURNS, WHY YOU LOST, A GENTLER START, TWO NEW TEST RULES (page v0.608.8, the same in the game)
+K1. Your hand is on screen: one click on a card puts it on your strip (a turn takes about 3 clicks, was 6.5). Cards you cannot play
+    now sit under NOT NOW with the reason. An 8th card drops itself (the log says which).
+K2. The end card says why you lost (or won) in one line, then each judge's rounds and the damage by round; FIGHT LOG opens the log.
+K3. Your very first bout is against the simpler computer, with a 3-step coach; SETTINGS > Difficulty: LEARNER / FIGHTER.
+K4. On top of the left panel every turn: "You are at MID. Your cards reach: ..." - and what reaches nothing from here.
+K5. TEST 1.7 (pick screen): the Kickboxer carries a Short Knee for close range, the Boxer a Long Jab for long range - fewer empty turns.
+K6. TEST 1.6kd (pick screen): knockdowns worth more - the man who goes down gets up with less breath, only 2 places next turn,
+    is easier to hurt for the round and loses a Read; the man who dropped him gains momentum and a Read.
+K7. A BACK button on the card panel; his turn says how to counter; the .exe shows one version number; a livelier menu.
+
 S608 build 5 (8 Dec) - TEST 1.6: FEWER DEAD TURNS (page v0.608.3, the same in the game)
 J1. Pick RULES - TEST 1.6 on the pick screen: a Strike From Guard for everyone (hit from the bottom of a guard), the Wrestler and BJJ
     carry a Basic Jab, and each of his ? says STRIKE or GRAPPLE. Turns with no attack fall from 36% to 14%; every balance check passes

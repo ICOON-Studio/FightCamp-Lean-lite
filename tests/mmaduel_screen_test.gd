@@ -85,6 +85,7 @@ func _main() -> void:
 	u2.queue_free()
 	await _mmaport4()
 	await load("res://tests/mmaduel_screen_fix1.gd").new().run(self)   # REVIEWFIX1 (S608): the REVIEW608 defects
+	await load("res://tests/mmaduel_screen_ff1.gd").new().run(self)   # FIVEFIX1 (S608): the critics' five fixes
 	print("MMADUEL SCREEN: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures > 0 else 0)
 

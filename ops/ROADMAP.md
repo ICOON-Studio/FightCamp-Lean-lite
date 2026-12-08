@@ -8,9 +8,9 @@ Updated 2026-12-06 by claude S294.
 
 ## Now
 
-**S606 — ?** *(claude)*
+**S608 — ?** *(claude)*
 
-S607: page v0.607.5 (front end, art, show, fixes) online as the home page; Puncher's Chance in the .exe (page v0.607.1 level, title leads with it); ANIMLIB1 study + iPhone filming guide; MMAPORT4 paused on memory; ANSWER2 running.
+S608: critics rated the build 5/6/6.5 (REVIEW608); their defects fixed (v0.607.6); the ground on our men + smooth top-down camera (v0.608.1, page + .exe); a Read earns a second answer + Boxer fix (v0.608.2); TEST 1.6 (dead turns 36% -> 14% no-attack) then LIVE by his yes (v0.608.5); BACK button, counter line, one version (v0.608.4); livelier menu (v0.608.6); knockdowns worth more TEST 1.6kd (v0.608.7); the critics' five (hand on screen 6.5 -> 3.3 clicks, why-you-lost, gentler first bout, TEST 1.7, range sentence; v0.608.8) - merge being tested at handover; first 15 animation pieces; own MMA gloves stage 1; E: freed to 19 GB.
 
 ## Next
 
@@ -497,3 +497,4 @@ LATER IN S500 (main 20f803461, after his two notes on the fight): (a) his "can y
 |  |  | **S605**  |  |  | *none yet* | His 'fix the balance ... scoping it with the progression ... adjust the hud ... start the trournament with the ???? rules ... designing the menus': FORMAT_SCOPE_S605.md (the ? format, tiers T0-T4, bars under the ? view, THE EYE / THE MASK, the BGG mechanics answer); cup version Q (the ? strip view for seats) + round 3 started (opus, fable, john); mock-ups docs/format605 (HUD A/B, his lead, nine menus); briefs TASK_QFORMAT1 + TASK_HUDQ1 (not launched: watchdog RED on memory all session); Q-430. |
 |  |  | **S606**  |  |  | *none yet* | S606: the card duel became THE fight core (Q-432), called Puncher's Chance. MMACORE4 tuned it, MMAPORT1/2 put rules + bots in GDScript, MMAWEB1 made it playable; he played it and every complaint was fixed (breath bar, card costs, statuses with thresholds, stats, fight log, conditional labels). READCARD1: Reads earned with a Study Him card (v14, gates 9/10). DECKREF1: six games broken down card by card (StS2, Breachway, MMC, Kungfu Card, MMA Arena, Lonestar), 29 lessons, workbook + page. DESIGNREV1: Fable, Arena, Ziva, Ludo, Dola each designed their own game; all five agree on a Guard pool, a signature per style, card picks -> DECKPICK1 (gauntlet live), GUARDPOOL1 + SIGNATURE1 merged flags off, COMBO1 none kept; V15MIX1 (all together + the page) running. Trio Office removed at his ask. |
 |  |  | **S607**  |  |  | *none yet* | His play of the page -> strip 3, EDIT HUD (in Settings), HINT, rules picker, front end, our art + holo look, the show (own art, no Ludo), ground from above, options fix; online = latest page (publish tool, his rule); MMAPORT3 merged (the game has Puncher's Chance), .exe rebuilt with it leading; ANIMLIB1 (140 pieces) + filming guide; ANSWER2 trial; MMAPORT4 paused on memory. |
+|  |  | **S608**  |  |  | *none yet* | Critics rated the build (5/6/6.5) and their defects were fixed; ground on our men + smooth camera; Read earns a second answer; TEST 1.6 -> LIVE (his yes); knockdowns worth more (TEST 1.6kd); critics' five fixes (TEST 1.7, 3.3 clicks a turn); livelier menu; BACK button; one version; 15 animation pieces; own MMA gloves stage 1; designer update doc + HTML. |

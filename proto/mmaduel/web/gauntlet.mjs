@@ -9,6 +9,7 @@ import { STYLE, FAM, ZONE, does } from './words.mjs';
 import { createMatch, pmod } from '../engine/v12/state.mjs';
 import { playActivation, advance } from '../engine/v12/turn.mjs';
 import * as R from '../engine/run/run.mjs';
+import { whyOf } from './fivefix.mjs';   // FIVEFIX1 item 2: the loss card's why line, the pick leans to its answer
 
 let A = null, RR = null, box = null;
 export const G = { fid: FIGHTERS[0], seed: 0, run: null, offer: null, scene: 'pick', changed: null, removing: false, last: null };
@@ -64,9 +65,9 @@ function nextBout() {
 }
 // the bout is over (play.mjs showEnd): purse, then the reward scene - or the run's end
 export function gauntletOver(st) {
-  const run = G.run, opp = R.opponent(run, RR), won = st.over.winner === 0, beat = won ? null : R.beatBy(st, 0);
+  const run = G.run, opp = R.opponent(run, RR), won = st.over.winner === 0, why = whyOf(st, 0), beat = won ? null : (why && why.fam) || R.beatBy(st, 0);
   R.recordBout(run, RR, won, { name: opp.name, fid: opp.fid, method: st.over.method, round: st.over.round });
-  G.last = { won, draw: st.over.winner < 0, opp, method: st.over.method, round: st.over.round };
+  G.last = { won, draw: st.over.winner < 0, opp, method: st.over.method, round: st.over.round, why: why && why.text };
   if (run.bout >= RR.rules.bouts) { G.scene = 'end'; return draw(); }
   G.offer = R.makeOffer(C(), RR, run, { lost: !won, beatBy: beat });
   G.scene = 'reward'; G.changed = null;
@@ -139,7 +140,8 @@ function head() {
   const run = G.run, L = G.last, res = L.draw ? 'DRAW' : L.won ? 'YOU WON' : 'HE WON', cls = L.won ? 'you' : 'him';
   return '<div class="ghead"><div class="gres ' + cls + '">' + res + '</div><div class="gsub">BOUT ' + run.bout + ' OF ' + RR.rules.bouts + ' · ' + L.opp.name.toUpperCase() + ' (' + short(L.opp.fid) + ') · ' + L.method.replace('_', ' ')
     + '</div><div class="gcash"><span>PURSE +' + money(L.won ? RR.rules.purseWin : RR.rules.purseLoss) + '</span><b>' + money(run.cash) + '</b></div>'
-    + '<div class="gtally">' + run.results.map((r) => '<i class="' + (r.won ? 'w' : 'l') + '">' + (r.won ? 'W' : 'L') + '</i>').join('') + '</div></div>';
+    + '<div class="gtally">' + run.results.map((r) => '<i class="' + (r.won ? 'w' : 'l') + '">' + (r.won ? 'W' : 'L') + '</i>').join('') + '</div></div>'
+    + (L.why ? '<div class="gwhy ' + (L.won ? 'won' : 'lost') + '" data-why="1">' + L.why + '</div>' : '');   // FIVEFIX1 item 2
 }
 
 // ---- scenes

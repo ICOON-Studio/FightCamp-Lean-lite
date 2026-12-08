@@ -118,7 +118,10 @@ export function logLines(log, upto, U, snaps = U.duel && U.duel.snaps) {
   flush(open);
   return out;
 }
-export function logHTML(log, upto, U) {
-  const L = logLines(log, upto, U).slice(-60);
+export function logHTML(log, upto, U, keep = 60) {
+  const L = logLines(log, upto, U);
+  // FIVEFIX1: the cards the hand dropped (the page plays the engine's own discard pick), each at its place in the log
+  for (const d of (U && U.drops ? U.drops : []).filter((x) => x.at <= upto).reverse()) L.splice(logLines(log, d.at, U).length, 0, { cls: 'dlog', html: 'you dropped ' + d.name + ' (your hand holds 7)' });
+  L.splice(0, Math.max(0, L.length - keep));
   return '<div class="ftitle" data-tip="res:FLOG">FIGHT LOG</div><div class="flines">' + L.map((l) => '<div class="fl ' + l.cls + '">' + l.html + '</div>').join('') + '</div>';
 }

@@ -570,7 +570,7 @@
   },
   "COMEBACK2": {
    "id": "COMEBACK2",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c10 of S608)",
    "worktree": "E:/FightCamp/wt/answer2",
@@ -582,7 +582,7 @@
   },
   "FIVEFIX1": {
    "id": "FIVEFIX1",
-   "status": "running",
+   "status": "landed",
    "seat": "claude-sdk",
    "agent": "Agent SDK worker, Opus 5.5, API credit $30 (log E:/FightCamp/tmp/fivefix1_sdk.log)",
    "worktree": "E:/FightCamp/wt/combo1",

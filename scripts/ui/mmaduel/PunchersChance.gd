@@ -1,4 +1,6 @@
 extends "res://scripts/ui/mmaduel/PCBase.gd"
+const F5 := preload("res://scripts/ui/mmaduel/PCFive.gd")   # FIVEFIX1
+const MDTurn := preload("res://scripts/rules/mmaduel/MDTurn.gd")
 ## PUNCHER'S CHANCE - the card fight, as on the web page (MMAPORT3, S607). The owner played the page (v0.607.1) and asked: "Can you
 ## port the html to our existing hud ?" and "make our hud editable so i can drag,move,rezise things". This screen is that page in
 ## the game: one bout on MDRules (rules v14 LIVE / v15 TEST + the owner's rulings), the LOOKAHEAD bot in his seat, the engine's own
@@ -133,7 +135,13 @@ func start(you: String, him: String, seed_s: String, g: Dictionary = {}) -> void
 	if g.is_empty():
 		gaunt = null if gaunt != null and gaunt.scene != "bout" else gaunt
 	st = preload("res://scripts/rules/mmaduel/MDRun.gd").new_bout(tune, g.run, g.opp, n, hook) if g.has("run") else MDRules.new_bout(tune, you, him, n, hook)
-	bot = MDBot.new("LOOKAHEAD", MDRng.hash_seed([n, "b"]), {})
+	# FIVEFIX1 item 3: the very first bout (and DIFFICULTY Learner) is against the one-step bot (GREEDY); Fighter = LOOKAHEAD
+	diff = diff_override if diff_override != "" else ("fighter" if instant or g.has("run") else F5.difficulty(self))
+	bot = MDBot.new(F5.DIFF[diff].bot, MDRng.hash_seed([n, "b"]), {})
+	coach = 0 if not g.has("run") and not auto and (coach_force or (not instant and F5.coach_on(self))) else -1
+	drops = []
+	last_t = ""
+	counted = false
 	ghost = MDBot.new("LOOKAHEAD", MDRng.hash_seed([n, "a"]), {})
 	human_answers = []
 	shown = 0
@@ -246,6 +254,23 @@ func on_question(qq) -> void:
 		pending = null
 		answer(v)
 		return
+	# FIVEFIX1 item 1: no "drop one" stop (the engine's own pick drops one, said on screen and in the log); his turn with no
+	# attack left on his strip plays itself
+	if q.t == "discard":
+		var dv: int = MDTurn.default_discard(st, q.pi)
+		drops.append({"at": st.log.size(), "name": str(st.C[st.inst[dv]].name)})
+		if not instant:
+			fx_ribbon("DROPPED " + str(st.C[st.inst[dv]].name).to_upper(), "flat", 0, "your hand holds " + str(st.rules.handLimit), 900)
+		answer(dv)
+		return
+	if q.t == "read":
+		var left_atk := false
+		for j in range(q.k, st.plan.cards.size()):
+			if st.plan.cards[j].tell == "ATTACK":
+				left_atk = true
+		if not left_atk:
+			answer(null)
+			return
 	pending = null
 	if q.t == "commit":
 		draft = []
@@ -285,6 +310,8 @@ func render(s: Dictionary, qq) -> void:
 	BOARD.render(holders.rows, BOARD.cells(self, s, qq), [{"who": "HIM", "token": tok.call(1 - human), "reads": f[1 - human].reads},
 		{"who": "YOU", "token": tok.call(human), "reads": f[human].reads}], self)
 	CORNER.header(holders.hdr, s, qq, self)
+	if qq != null and qq.t == "commit" and coach >= 0:   # FIVEFIX1 item 3: the 3-step coach on turn 1 of the first bout
+		_coach_bar()
 	PANELS.left(holders.left, self, s, qq)
 	PANELS.right(holders.right, self, s, qq)
 	var upto: int = mini(shown + 1, st.log.size()) if st != null else 0
@@ -332,3 +359,23 @@ func step_until(pred: Callable, mx: int = 3000) -> String:
 ## a click by name, as the page's data-act (the screen test uses it)
 # ---- overlays
 ## the tip layer and the bottom buttons stay on top of every overlay
+
+
+## FIVEFIX1: the coach bar over the header's right part (click his head / a card / GO); HIDE ends it
+func _coach_bar() -> void:
+	var h: Control = holders.hdr
+	var x0: float = 636.0
+	var w: float = h.size.x - x0
+	var bar := Control.new()
+	bar.name = "Coach"
+	bar.position = Vector2(x0, -8)
+	bar.size = Vector2(w, 42)
+	h.add_child(bar)
+	K.box(bar, Rect2(Vector2.ZERO, bar.size), Color(0.03, 0.05, 0.09, 0.98), Color("#34486a"), [1, 1, 1, 1])
+	var sw: float = (w - 90.0) / 3.0
+	for i in 3:
+		var on: bool = i == coach
+		if on:
+			K.box(bar, Rect2(6 + i * sw, 4, sw - 6, 34), Color(0, 0, 0, 0), K.GOLD, [1, 1, 1, 1])
+		K.rt(bar, K.bb(F5.COACH[i][0], 22, K.GOLD if on else Color("#6f7f99")) + "  " + F5.COACH[i][1], Rect2(12 + i * sw, 6, sw - 16, 32), 14, K.TXT if on else Color("#6f7f99"), 0, false)
+	K.btn(bar, "HIDE", Rect2(w - 80, 4, 74, 34), "ghost small", act_cb("coachoff"), 18)

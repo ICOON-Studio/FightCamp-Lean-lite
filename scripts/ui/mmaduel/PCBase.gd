@@ -62,6 +62,15 @@ var busy := false
 var q = null
 var go_lines: Dictionary = {}
 var speed := 1
+# FIVEFIX1: the target last clicked on the stage, the coach step (-1 off), the computer's level, the drops, the bout counted
+var last_t := ""
+var coach := -1
+var diff := "fighter"
+var diff_override := ""             ## tests / stills: "learner" or "fighter" (instant runs default to fighter, the control arm)
+var coach_force := false
+var drops: Array = []
+var counted := false
+var end_log := false
 var skip := false
 var human_answers: Array = []         ## [t, v] in the order given (the screen test replays them)
 var pick_sel := {"you": FIGHTERS[0], "him": FIGHTERS[3], "seed": ""}
@@ -109,6 +118,7 @@ func _settings() -> Dictionary:
 func _load_settings() -> void:
 	var s: Dictionary = _settings()
 	hints = bool(s.get("hints", false))
+	speed = int(s.get("speed", 1)) if int(s.get("speed", 1)) in [1, 2, 4] else 1   # FIVEFIX1: SPEED remembered
 	if start_rules == "":
 		rules_key = str(s.get("rules", TX.RULES_DEFAULT))
 
@@ -116,6 +126,7 @@ func _load_settings() -> void:
 func save_settings(extra: Dictionary = {}) -> void:
 	var s: Dictionary = _settings()
 	s.hints = hints
+	s.speed = speed
 	s.rules = rules_key
 	s.merge(extra, true)
 	var f := FileAccess.open(settings_path, FileAccess.WRITE)
@@ -181,6 +192,9 @@ func show_pick() -> void:
 
 
 func show_end() -> void:
+	if not counted and not auto:   # FIVEFIX1: the bout counts (the first bout's Learner and coach end with it)
+		counted = true
+		preload("res://scripts/ui/mmaduel/PCFive.gd").note_bout(self)
 	if end_ov != null:
 		end_ov.queue_free()
 	if gaunt != null and gaunt.scene == "bout":   # the Gauntlet's purse and reward scene stand in for the end screen

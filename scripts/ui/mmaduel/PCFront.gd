@@ -359,7 +359,7 @@ func set_opt(key: String, v: String) -> void:
 			if v != host.rules_key:
 				host.set_rules(v)
 				host.save_settings()
-		"intro", "motion", "sound":
+		"intro", "motion", "sound", "diff":
 			host.save_settings({key: v})
 			if key == "motion":
 				bg.reduced = reduced()

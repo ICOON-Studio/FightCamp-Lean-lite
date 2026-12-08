@@ -11,6 +11,7 @@ import { RULESETS, currentRules } from './loader.mjs';
 import { showHelp } from './help.mjs';
 import { setHudEdit, resetHudLayout, hudEditOn } from './hudedit.mjs';
 
+import { difficulty, DIFF } from './fivefix.mjs';   // FIVEFIX1 item 3: DIFFICULTY
 const ls = { get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private */ } } };
 let F = null, A = null, root = null, screen = '', back = 'main', focus = 0, fromPause = false;
 const QS = new URLSearchParams(location.search);
@@ -106,6 +107,7 @@ function settingsHTML() {
     + '<section><h3>Gameplay</h3>'
     + row('Hints', 'On: the computer’s pick goes in when you click him, and the best card and answer are marked.', seg('pc_hints', [['0', 'OFF'], ['1', 'ON']], hints))
     + row('Rules', RULESETS.map((r) => r.name + ' ' + r.v.replace('v1', '1.') + ': ' + r.line).join(' '), seg('pc_rules', RULESETS.map((r) => [r.v, r.name + ' ' + r.v.replace('v1', '1.')]), currentRules()))
+    + row('Difficulty', 'Learner: ' + DIFF.learner.line + '. Fighter: ' + DIFF.fighter.line + '. Your first bout is against the Learner.', seg('pc_diff', [['learner', 'LEARNER'], ['fighter', 'FIGHTER']], difficulty()))   // FIVEFIX1
     + row('Intro', 'The title sequence when the game opens.', seg('pc_intro', [['on', 'PLAY'], ['off', 'SKIP']], ls.get('pc_intro', 'on')))
     + '</section><section><h3>Screen</h3>'
     + row('Fight screen layout', 'Move, resize, scale or hide any part of the fight screen. Opens a practice bout to edit on. Shortcut in a fight: E.', '<span class="mbtn" data-go="edithud">EDIT LAYOUT</span>')

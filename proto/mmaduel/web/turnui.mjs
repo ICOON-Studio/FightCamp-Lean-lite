@@ -10,6 +10,7 @@ import { soundOn } from './sound.mjs';   // MMAART1: the SOUND button
 import { TARGET, ZONE, FAM, POS, POS_TIP, RES, does, answers } from './words.mjs';
 import { ansState, secondWhy, counterHTML, answerTip } from './answer3.mjs';   // ANSWER3: a Read earns a second answer
 import { placesOf } from './kdcost.mjs';   // COMEBACK2: 2 places on the turn after a knockdown (TEST 1.5kd)
+import { rangeSentence, DIFF } from './fivefix.mjs';   // FIVEFIX1: the range sentence
 
 const pct = (v) => Math.round(v) + '%';
 const list = (rows, max = 4) => '<div class="olist' + (rows.length > 10 ? ' two three' : rows.length > max ? ' two' : '') + '">' + rows.join('') + '</div>';
@@ -72,7 +73,32 @@ function optRow(o, act, sel, extra = '', tag = false) {
     + '<div class="onums" data-tip="res:' + (c.kind === 'STRIKE' ? 'HIT' : o.n.chance != null ? 'WORKS' : '') + '">' + (c.kind === 'STRIKE' ? '<span><b>' + pct(o.n.hit) + '</b> hit</span><span><b class="dm">' + o.n.dmg + '</b> dmg</span><span><b>' + pct(o.n.crit) + '</b> crit <small>(' + o.n.critDmg + ')</small></span>' : o.n.chance != null ? '<span><b>' + pct(o.n.chance) + '</b> works</span>' : '<span class="dw">' + does(c) + '</span>')
     + '</div>' + extra + '</div></div>';
 }
+// FIVEFIX1 item 5: the same words in the same place on every turn (yours and his)
+const rsent = (q) => '<div class="rsent" data-rsent="1">' + rangeSentence(q.st, q.t === 'commit' ? q.pi : q.pi) + '</div>';
 export function leftPanel(U, s, q) {
+  if (q && (q.t === 'commit' || q.t === 'read' || q.t === 'react')) return rsent(q) + leftPanel0(U, s, q);
+  return leftPanel0(U, s, q);
+}
+// FIVEFIX1 item 1: your hand on screen - one click on a card puts it on the strip (at the target you last clicked on the stage
+// when the card can go there, else its first); a card with more than one target shows them as chips (one click each).
+function handPanel(U, st, pi) {
+  const opts = planOptions(st, pi, U.draft), by = new Map(), seen = new Set(), off = [], ans = [];
+  for (const o of opts) { if (!by.has(o.id)) by.set(o.id, []); by.get(o.id).push(o); }
+  const rows = [...by.values()].map((os) => {
+    const o = (U.lastT && os.find((x) => x.target === U.lastT)) || os[0];
+    const chips = os.length > 1 ? '<div class="zchips">' + os.map((x) => '<span class="zc' + (x === o ? ' on' : '') + '" data-act="add:' + opts.indexOf(x) + '">' + (ZONE[x.zone] || TARGET[x.target]) + '</span>').join('') + '</div>' : '';
+    return optRow(o, 'add:' + opts.indexOf(o), false, chips);
+  });
+  for (const iid of st.f[pi].hand) {
+    const c = cardOf(st, iid);
+    if (by.has(c.id) || seen.has(c.id)) continue; seen.add(c.id);
+    if (c.kind === 'REACTION') ans.push(c.name); else off.push('<span data-tip="card:' + c.id + '">' + c.name + ' <i>' + whyNot(st, pi, U.draft, iid) + '</i></span>');
+  }
+  const full = !opts.length && U.draft.length;
+  return '<div class="ptitle">YOUR HAND <small>click a card: it goes on your strip</small></div>' + (full ? '<div class="pwhy">Your strip is full: GO.</div>' : list(rows))
+    + (off.length ? '<div class="hoff"><b>NOT NOW</b> ' + off.join('') + '</div>' : '') + (ans.length ? '<div class="hoff ans"><b>ANSWERS</b> ' + ans.join(', ') + '</div>' : '');
+}
+function leftPanel0(U, s, q) {
   if (!q) return '<div class="ptitle">' + (s.over ? 'FIGHT OVER' : s.active === U.human ? 'YOUR CARDS PLAY OUT' : 'HIS CARDS PLAY OUT') + '</div><div class="pnote">Space: faster</div>';
   if (q.t === 'discard') {
     const f = q.st.f[q.pi];
@@ -103,19 +129,10 @@ export function leftPanel(U, s, q) {
     return '<div class="ptitle">' + TARGET[U.pickT] + ' · PICK A CARD</div><div class="pnote">Click a card to put it on your strip. HINT (right) shows which card the computer would pick.</div>'
       + list(alts.map((o, i) => optRow(o, 'pickadd:' + i, false))) + '<div class="pbtns"><span class="btn ghost" data-act="cancelpick">BACK</span></div>';
   }
-  if (U.msg) return '<div class="ptitle">' + (TARGET[U.msg.target] || 'YOUR TURN') + '</div><div class="pwhy">' + U.msg.text + '</div>' + hint(st, pi, U, true);
-  return '<div class="ptitle">YOUR TURN</div>' + hint(st, pi, U);
+  if (U.msg) return '<div class="ptitle">' + (TARGET[U.msg.target] || 'YOUR TURN') + '</div><div class="pwhy">' + U.msg.text + '</div>' + handPanel(U, st, pi);
+  return handPanel(U, st, pi);
 }
 const slotStart = (st, draft, k) => draft.slice(0, k).reduce((n, x) => n + Math.max(1, cardOf(st, x.iid).ap), 0);
-function hint(st, pi, U, short = false) {
-  const opts = planOptions(st, pi, U.draft), by = {};
-  for (const o of opts) (by[o.target] = by[o.target] || []).push({ name: o.card.name + (o.card.kind === 'RECOVERY' ? ' <em>+' + (o.card.amount || 2) + ' breath</em>' : ''), cond: o.ifWorks ? o.ifWorks.name + ' works' + (o.ifWorks.chance != null ? ' (' + pct(o.ifWorks.chance) + ')' : '') : '' });
-  // the cards that need an earlier strip card to work are grouped behind one "if ... works:" (S606)
-  const say = (xs) => { const g = {}; for (const x of xs) (g[x.cond] = g[x.cond] || new Set()).add(x.name);
-    return Object.entries(g).sort((a, b) => (a[0] ? 1 : 0) - (b[0] ? 1 : 0)).map(([c, s]) => (c ? '<i class="hif">if ' + c + ':</i> ' : '') + [...s].slice(0, 4).join(', ')).join(' · '); };
-  const t = ['head', 'body', 'legs', 'floor', 'self'].filter((k) => !short || by[k]).map((k) => '<div class="hrow' + (by[k] ? '' : ' off') + '" data-act="tgt:' + k + '"><b>' + TARGET[k] + '</b><span>' + (by[k] ? say(by[k]) : 'nothing now') + '</span></div>').join('');
-  return (short ? '<div class="pnote">You can reach:</div>' : '<div class="pnote">Click him on the stage - his head, body or legs. The floor to step, yourself to set up. ' + (U.hints ? 'HINT is on: the best card goes in; click it to swap.' : 'Then pick the card.') + '</div>') + '<div class="hlist">' + t + '</div>';
-}
 function answerPanel(U, q) {
   const st = q.st, d = q.pi, k = q.k, s = st.plan.cards[k], atk = s.tell === 'ATTACK', rd = q.t === 'read' ? readOptions(st, d, k) : [];
   const bd = !s.revealed ? bandOf(st.rules, s, cardOf(st, s.iid)) : null;   // TOURNEY1: the hint on the ?
@@ -189,7 +206,8 @@ export function tipFor(U, key) {
   if (kind === 'res') {
     const X = { ...RES, ...(answerTip(U.C.rules) ? { ANSWER: answerTip(U.C.rules) } : {}), TURNS: { name: 'TURNS', does: 'Each round both men get 4 turns, one after the other (blue yours, red his).', get: '' },
       JUDGES: { name: 'THE JUDGES', does: 'Three judges score each round: damage, knockdowns, takedowns, positions, submission attempts. A level round goes to raw damage, then control, then momentum.', get: '' },
-      SPEED: { name: 'SPEED', does: 'How fast the cards play out. Space skips ahead.', get: '' },
+      SPEED: { name: 'SPEED', does: 'How fast the cards play out. Space skips ahead. The page remembers it.', get: '' },
+      DIFF: { name: 'THE COMPUTER', does: 'LEARNER: ' + DIFF.learner.line + '. FIGHTER: ' + DIFF.fighter.line + '. Your first bout is against the Learner; SETTINGS changes it.', get: '' },
       SOUND: { name: 'SOUND', does: 'The bell, the punches, the blocks, the misses and the crowd. Click to turn it on or off; the page remembers.', get: '' },
       HINT: { name: 'HINT', does: 'Off: you pick every card yourself; nothing is chosen for you. On: clicking him puts in the card the computer would play, and a HINT tag marks the best card and the best answer. The numbers on the cards are the same either way.', get: '' },
       HAND: { name: 'YOUR CARDS', does: 'Every card you hold, and the basics you always have. Click to see them all - a card you cannot play now says why.', get: 'You draw ' + U.C.rules.drawPerAct + ' at the start of each turn; keep ' + U.C.rules.handLimit + ' at most.' } }[a];

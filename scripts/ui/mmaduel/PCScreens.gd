@@ -1,4 +1,6 @@
 extends RefCounted
+const F5 := preload("res://scripts/ui/mmaduel/PCFive.gd")   # FIVEFIX1
+const LOG := preload("res://scripts/ui/mmaduel/PCLog.gd")
 ## Puncher's Chance screen (MMAPORT3, S607): web/screens.mjs + help.mjs - the pick screen (RULES LIVE 1.4 / TEST 1.5, your fighter,
 ## his fighter, the bout number, FIGHT), the end screen (who won, how, the judges' cards, the numbers, REMATCH / NEW BOUT / PICK
 ## FIGHTERS) and HOW TO PLAY (the whole game in eight lines; it opens by itself the first time).
@@ -104,7 +106,9 @@ static func pick(parent: Control, u) -> Control:
 	K.btn(o, "NEW No.", Rect2(810, 870, 150, 50), "ghost", u.act_cb("reseed"))
 	K.btn(o, "FIGHT", Rect2(980, 862, 300, 66), "go", u.act_cb("fight"), 44).name = "Fight"
 	K.rt(o, K.bb("v" + TX.VERSION, 18, K.GOLD) + " " + str(TX.CHANGES[0][1]), Rect2(x0, 990, 1800, 70), 14, K.MUT)
-	K.btn(o, "BACK", Rect2(x0, 870, 140, 50), "ghost", u.act_cb("leave")).name = "Back"   # the game's way out (the page is a tab)
+	K.btn(o, "BACK", Rect2(x0, 870, 140, 50), "ghost", u.act_cb("leave")).name = "Back"
+	var dk: String = F5.difficulty(u)   # FIVEFIX1 item 3: who reads
+	K.rt(o, "THE COMPUTER: " + K.bb(F5.DIFF[dk].name, 20, K.GOLD) + " - " + F5.DIFF[dk].line + ". Change it in SETTINGS.", Rect2(x0 + 150, 940, 1650, 30), 15, K.MUT, 0, false).name = "Who"   # the game's way out (the page is a tab)
 	return o
 
 
@@ -134,6 +138,38 @@ static func end(parent: Control, u) -> Control:
 			parts.append(str(n).to_lower() + " judge " + K.bb(t[H], 24, K.YOU_T) + "-" + K.bb(t[1 - H], 24, K.HIM_T))
 		K.rt(bx, "      ".join(parts), Rect2(0, y, 760, 34), 15, K.MUT, 1, false)
 		y += 36.0
+	# FIVEFIX1 item 2: one plain line from the fight's own log, each judge's rounds, the damage by round; the log one click away
+	var why = F5.why_of(st, H)
+	K.box(bx, Rect2(40, y + 4, 680, 60), Color("#121b2c"))
+	K.box(bx, Rect2(40, y + 4, 4, 60), K.YOU if why.won else K.HIM)
+	K.rt(bx, str(why.text), Rect2(54, y + 10, 660, 52), 19, K.TXT, 0, true).name = "Why"
+	y += 70.0
+	if u.end_log:
+		var lg := Control.new()
+		lg.position = Vector2(40, y)
+		lg.size = Vector2(680, 290)
+		bx.add_child(lg)
+		LOG.render(lg, st.log, st.log.size(), u)
+		y += 298.0
+	else:
+		var JR: Dictionary = F5.judge_rounds(st)
+		var DR: Array = F5.dmg_by_round(st)
+		var cx: float = 300.0
+		for i in DR.size():
+			K.lab(bx, "R" + str(i + 1), Vector2(cx + i * 90, y), Vector2(80, 20), "r", 14, K.MUT, 1)
+		y += 20.0
+		var jrows: Array = []
+		for n2 in JR:
+			jrows.append([str(n2).to_lower(), JR[n2], true])
+		jrows.append(["damage", DR, false])
+		for jr in jrows:
+			K.lab(bx, jr[0], Vector2(120, y), Vector2(170, 26), "r", 14, K.MUT, 2)
+			for i in jr[1].size():
+				var sc: Array = jr[1][i]
+				var c0: Color = K.MUT if sc[H] == sc[1 - H] else (K.YOU_T if sc[H] > sc[1 - H] else K.HIM_T)
+				K.rt(bx, (K.bb(str(sc[H]) + "-" + str(sc[1 - H]), 22, c0) if jr[2] else K.bb(sc[H], 22, K.YOU_T) + "-" + K.bb(sc[1 - H], 22, K.HIM_T)), Rect2(cx + i * 90, y - 2, 80, 28), 14, K.MUT, 1, false)
+			y += 26.0
+		y += 4.0
 	var tot := func(p: int, k: String) -> int:
 		var a: int = 0
 		for r in st.score:
@@ -143,6 +179,8 @@ static func end(parent: Control, u) -> Control:
 	for rr in [["DAMAGE DONE", "dmg"], ["KNOCKDOWNS", "kd"], ["TAKEDOWNS", "td"], ["POSITIONS WON", "adv"], ["SUBMISSION TRIES", "sub"]]:
 		rows.append([str(tot.call(H, rr[1])), rr[0], str(tot.call(1 - H, rr[1]))])
 	y += 8.0
+	if u.end_log:
+		rows = []
 	for r3 in rows:
 		K.lab(bx, r3[0], Vector2(40, y), Vector2(210, 40), "b", 30, K.YOU_T, 1)
 		K.lab(bx, r3[1], Vector2(250, y), Vector2(260, 40), "r", 14, K.MUT, 1)
@@ -153,7 +191,8 @@ static func end(parent: Control, u) -> Control:
 	K.btn(bx, "REMATCH", Rect2(90, y, 220, 60), "go", u.act_cb("rematch"), 36).name = "Rematch"
 	K.btn(bx, "NEW BOUT", Rect2(326, y + 6, 180, 50), "", u.act_cb("again"))
 	K.btn(bx, "PICK FIGHTERS", Rect2(522, y + 6, 200, 50), "ghost", u.act_cb("picker"))
-	K.lab(bx, "Bout No. " + str(u.seed) + " - the same number deals the same cards.", Vector2(0, y + 74), Vector2(760, 22), "r", 14, K.MUT, 1)
+	K.btn(bx, "FIGHT LOG" if not u.end_log else "THE NUMBERS", Rect2(522, y + 62, 200, 40), "ghost small", u.act_cb("endlog"), 20).name = "EndLog"
+	K.lab(bx, "Bout No. " + str(u.seed) + " - the same number deals the same cards.", Vector2(40, y + 72), Vector2(470, 22), "r", 14, K.MUT, 0)
 	var bh: float = y + 122.0   # the box ends with its content (the page's auto height)
 	bx.size.y = bh
 	bx.position.y = (1080.0 - bh) / 2.0
@@ -180,6 +219,7 @@ static func help(parent: Control, u) -> Control:
 		r.size.y = 27.0 * lines + 4
 	K.lab(px, "Hover any word, bar or number in the fight to see what it does.", Vector2(34, y + 12), Vector2(1000, 24), "r", 17, K.MUT)
 	K.btn(px, "GOT IT", Rect2(34, y + 50, 260, 60), "go", u.act_cb("helpclose"), 44).name = "GotIt"
+	K.btn(px, "SHOW ME AGAIN", Rect2(314, y + 56, 260, 50), "ghost", u.act_cb("coachagain"), 26).name = "CoachAgain"   # FIVEFIX1
 	K.clickable(o, u.act_cb("helpclose"))
 	px.mouse_filter = Control.MOUSE_FILTER_STOP
 	return o

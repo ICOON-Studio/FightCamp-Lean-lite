@@ -3,6 +3,7 @@ import { STYLE, METHOD } from './words.mjs';
 import { CHANGES, VERSION } from './version.mjs';
 import { FIGHTERS } from './duel.mjs';
 import { RULESETS } from './loader.mjs';
+import { whyHTML, DIFF, difficulty } from './fivefix.mjs';   // FIVEFIX1: why you lost, the judges' rounds; who reads
 
 const STATS = [['power', 'POWER'], ['speed', 'SPEED'], ['accuracy', 'ACCURACY'], ['wrestling', 'WRESTLING'], ['grappling', 'GRAPPLING'], ['defense', 'DEFENSE'], ['cardio', 'CARDIO']];
 function fcard(C, fid, side, sel) {
@@ -17,6 +18,7 @@ export function pickHTML(C, P) {
     + '<div class="prow"><div class="plab you">YOU</div>' + FIGHTERS.map((f) => fcard(C, f, 'you', P.you === f)).join('') + '</div>'
     + '<div class="prow"><div class="plab him">HIM</div>' + FIGHTERS.map((f) => fcard(C, f, 'him', P.him === f)).join('') + '</div>'
     + '<div class="pgo"><span class="seed" data-tip="res:SEED">BOUT No. <input id="seedIn" value="' + P.seed + '" spellcheck="false"></span><span class="btn ghost" data-act="reseed">NEW No.</span><span class="btn go" data-act="fight">FIGHT</span><span class="btn" data-act="gauntlet" data-tip="gg">THE GAUNTLET: 8 BOUTS</span></div>'
+    + '<div class="pwho" data-tip="res:DIFF">THE COMPUTER: <b>' + DIFF[difficulty()].name + '</b> - ' + DIFF[difficulty()].line + '. Change it in SETTINGS.</div>'   // FIVEFIX1 item 3
     + '<div class="chg"><b>v' + VERSION + '</b> ' + CHANGES[0][1] + '</div>';
 }
 export function endHTML(U, st) {
@@ -28,7 +30,9 @@ export function endHTML(U, st) {
   const cards = o.cards ? '<div class="cards">' + Object.entries(o.cards).map(([n, t]) => '<span>' + n.toLowerCase() + ' judge <b class="you">' + t[H] + '</b>-<b class="him">' + t[1 - H] + '</b></span>').join('') + '</div>' : '';
   const ko = o.method !== 'DECISION' && o.method !== 'DRAW';
   return '<div class="ebox ' + cls + '"><div class="ewin">' + win + '</div><div class="ehow">' + (METHOD[o.method] || o.method) + (ko ? ' · ROUND ' + o.round : ' · ' + st.rules.rounds + ' ROUNDS') + '</div>' + cards
+    + whyHTML(st, H)   // FIVEFIX1 item 2: one plain line from the fight's own log, each judge's rounds, damage by round
+    + '<div class="elogbox hidden" id="elog"></div>'
     + '<table class="etab"><tr><td class="you">' + U.names[H].toUpperCase() + '</td><th></th><td class="him">' + U.names[1 - H].toUpperCase() + '</td></tr>' + rows + '</table>'
-    + '<div class="ebtns"><span class="btn go" data-act="rematch">REMATCH</span><span class="btn" data-act="again">NEW BOUT</span><span class="btn ghost" data-act="picker">PICK FIGHTERS</span></div>'
+    + '<div class="ebtns"><span class="btn go" data-act="rematch">REMATCH</span><span class="btn" data-act="again">NEW BOUT</span><span class="btn ghost" data-act="picker">PICK FIGHTERS</span><span class="btn ghost elog" data-act="endlog">FIGHT LOG</span></div>'
     + '<div class="eseed">Bout No. ' + U.seed + ' - the same number deals the same cards.</div></div>';
 }

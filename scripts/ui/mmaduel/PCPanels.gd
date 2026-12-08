@@ -11,6 +11,7 @@ const A3 := preload("res://scripts/ui/mmaduel/PCAnswer3.gd")   # ANSWER3: a Read
 const B := preload("res://scripts/ui/mmaduel/PCBoard.gd")
 const O := preload("res://scripts/rules/mmaduel/MDOdds.gd")
 const KDC := preload("res://scripts/ui/mmaduel/PCKdCost.gd")   # COMEBACK2: 2 places after a knockdown
+const F5 := preload("res://scripts/ui/mmaduel/PCFive.gd")   # FIVEFIX1: the range sentence
 
 
 static func _flow(holder: Control) -> VBoxContainer:
@@ -77,6 +78,7 @@ static func opt_row(u, o: Dictionary, act: String, sel: bool, tag: bool = false,
 		var row := Control.new()
 		row.custom_minimum_size = Vector2(w, h)
 		row.mouse_filter = Control.MOUSE_FILTER_PASS
+		row.clip_contents = true   # FIVEFIX1: a long "does" line stays inside its row
 		g.add_child(row)
 		var off: bool = act == ""
 		K.box(row, Rect2(0, 0, w, h), K.ROW, K.GOLD if sel or tag else K.ROW_E, [2, 2, 2, 2] if sel else [1, 1, 1, 1])
@@ -134,6 +136,7 @@ static func left(holder: Control, u, s: Dictionary, q) -> void:
 			rows.append(opt_row(u, {"card": c, "n": {}}, "drop:" + str(iid), false, false, nums))
 		_list(v, rows)
 		return
+	_line(v, K.cl("| ", K.GOLD) + F5.range_sentence(q.st, q.pi), 15, Color("#dfe8f5"))   # FIVEFIX1 item 5: the same words, the same place
 	if q.t == "read" or q.t == "react":
 		_answer_panel(v, holder, u, q)
 		return
@@ -196,47 +199,44 @@ static func left(holder: Control, u, s: Dictionary, q) -> void:
 		_btns(holder, [["BACK", u.act_cb("cancelpick"), "ghost"]])
 		return
 	if u.msg != null:
-		_title(v, TX.TARGET.get(u.msg.target, "YOUR TURN"))
 		_line(v, u.msg.text, 16, K.WHY)
-		_hint(v, st, pi, u, true)
-		return
-	_title(v, "YOUR TURN")
-	_hint(v, st, pi, u)
+	_hand(v, st, pi, u)
 
 
-## YOUR TURN: every target and what reaches it now (grouped behind "if ... works:")
-static func _hint(v: Control, st: Dictionary, pi: int, u, short: bool = false) -> void:
-	var by: Dictionary = {}
-	for o in OP.plan_options(st, pi, u.draft):
-		var nm: String = str(o.card.name) + (" " + K.cl("+" + str(o.card.get("amount", 2) if o.card.get("amount") else 2) + " breath", K.STA) if o.card.kind == "RECOVERY" else "")
-		var cond: String = (str(o.ifWorks.name) + " works" + (" (" + W.pct(o.ifWorks.chance) + ")" if o.ifWorks.chance != null else "")) if o.ifWorks != null else ""
-		if not by.has(o.target):
-			by[o.target] = {}
-		if not by[o.target].has(cond):
-			by[o.target][cond] = []
-		if not by[o.target][cond].has(nm):
-			by[o.target][cond].append(nm)
-	if short:
-		_line(v, "You can reach:")
+## FIVEFIX1 item 1: your hand on screen - one click on a row puts that card on the strip (a card with two targets has a row for
+## each, the target you last clicked on the stage first); cards you cannot play now and your answers in two small lines
+static func _hand(v: Control, st: Dictionary, pi: int, u) -> void:
+	var opts: Array = OP.plan_options(st, pi, u.draft)
+	var ids: Array = []
+	for o in opts:
+		if not ids.has(o.id):
+			ids.append(o.id)
+	var rows: Array = []
+	for id in ids:
+		var mine: Array = opts.filter(func(x): return x.id == id)
+		mine.sort_custom(func(a, b): return (0 if a.target == u.last_t else 1) < (0 if b.target == u.last_t else 1))
+		for o in mine:
+			rows.append(opt_row(u, o, "add:" + str(opts.find(o)), false))
+	_title(v, "YOUR HAND" + K.cl("  click a card: it goes on your strip", K.MUT, 14))
+	if rows.is_empty() and not u.draft.is_empty():
+		_line(v, "Your strip is full: GO.", 16, K.WHY)
 	else:
-		_line(v, "Click him on the stage - his head, body or legs. The floor to step, yourself to set up. " + ("HINT is on: the best card goes in; click it to swap." if u.hints else "Then pick the card."))
-	for k in ["head", "body", "legs", "floor", "self"]:
-		if short and not by.has(k):
+		_list(v, rows, 3)
+	var off: Array = []
+	var ans: Array = []
+	for iid in st.f[pi].hand:
+		var c: Dictionary = O.card_of(st, iid)
+		if ids.has(c.id):
 			continue
-		var parts: Array = []
-		if by.has(k):
-			var conds: Array = by[k].keys()
-			conds.sort_custom(func(a, b): return (1 if a != "" else 0) < (1 if b != "" else 0))
-			for cd in conds:
-				parts.append((K.cl("if " + cd + ":", K.GOLD) + " " if cd != "" else "") + ", ".join(by[k][cd].slice(0, 4)))
-		var row := Control.new()
-		row.custom_minimum_size = Vector2(v.size.x, 40)
-		row.mouse_filter = Control.MOUSE_FILTER_PASS
-		v.add_child(row)
-		K.box(row, Rect2(0, 0, v.size.x, 40), K.ROW, K.ROW_E, [1, 1, 1, 1])
-		K.lab(row, TX.TARGET[k], Vector2(10, 4), Vector2(120, 32), "b", 22, K.YOU_T if by.has(k) else Color("#56657d"))
-		K.rt(row, " · ".join(parts) if by.has(k) else "nothing now", Rect2(142, 9, v.size.x - 150, 26), 15, Color("#c3ccd9") if by.has(k) else Color("#56657d"), 0, false)
-		K.hit(row, Rect2(0, 0, v.size.x, 40), u.act_cb("tgt:" + k))
+		if c.kind == "REACTION":
+			if not ans.has(c.name):
+				ans.append(c.name)
+		elif not off.any(func(x): return x.begins_with(str(c.name) + " ")):
+			off.append(str(c.name) + " " + K.cl(OP.why_not(st, pi, u.draft, iid), Color("#c98f6a")))
+	if not off.is_empty():
+		_line(v, K.cl("NOT NOW  ", Color("#8a9ab5")) + "   ".join(off), 12)
+	if not ans.is_empty():
+		_line(v, K.cl("ANSWERS  ", Color("#8a9ab5")) + ", ".join(ans), 12)
 
 
 ## his turn: the slot, his card if read, your answers with their numbers

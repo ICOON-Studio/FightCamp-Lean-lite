@@ -3,22 +3,16 @@
  "updated": "2026-12-06",
  "author": "claude S294",
  "now": {
-  "id": "S606",
+  "id": "S608",
   "owner": "claude",
   "updated": "2026-12-08",
-  "summary": "S607: page v0.607.5 (front end, art, show, fixes) online as the home page; Puncher's Chance in the .exe (page v0.607.1 level, title leads with it); ANIMLIB1 study + iPhone filming guide; MMAPORT4 paused on memory; ANSWER2 running.",
-  "last_working_commit": "8116e70c5",
+  "summary": "S608: critics rated the build 5/6/6.5 (REVIEW608); their defects fixed (v0.607.6); the ground on our men + smooth top-down camera (v0.608.1, page + .exe); a Read earns a second answer + Boxer fix (v0.608.2); TEST 1.6 (dead turns 36% -> 14% no-attack) then LIVE by his yes (v0.608.5); BACK button, counter line, one version (v0.608.4); livelier menu (v0.608.6); knockdowns worth more TEST 1.6kd (v0.608.7); the critics' five (hand on screen 6.5 -> 3.3 clicks, why-you-lost, gentler first bout, TEST 1.7, range sentence; v0.608.8) - merge being tested at handover; first 15 animation pieces; own MMA gloves stage 1; E: freed to 19 GB.",
+  "last_working_commit": "65649ac4c (COMEBACK2 merged; FIVEFIX1 merge in the working tree at handover)",
   "verified_playable": "Builds/FightCamp.exe 6 Dec 05:44 (RESOLVE4B in): fight4_roundcount / verdict_card / resolve / resolve_fit / resolve_why / screen / rules_match / file_limits PASS on main 8cc5456f4. Web fight page v0.602.2.",
   "incomplete_blocked": "Waiting on him: Q-S294-433 (play the MMA Duel page; port it or change the look). Merged S606: MMACORE4, MMAPORT1, MMAPORT2, MMAWEB1.",
-  "next_action": "S608: when a PC seat frees (FIVEFIX1 / MMAGEAR1B / COMEBACK2 / MENUBG2), launch IDLEFIX1 first (his shaky-legs report). Collect each landing: gate, stills opened, merge, tests, publish, export.",
+  "next_action": "S609: if the FIVEFIX1 merge on main is still uncommitted, finish it: check_ff1 + the mmaduel tests on main, commit, push, publish, export. Collect MMAGEAR1B (gloves per fighter colour, every frame re-rendered; SDK log E:/FightCamp/tmp/mmagear1b_sdk.log) and IDLEFIX1 (shaky legs, tab c12). Then DEADTURN2 (two-range cards, a hand swap, range as a cost; dead-turn count as the target), a second critic round on the fixed build, his filming session.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
-  "awaiting_operator": [
-   "Q-S294-422 Cartwheel",
-   "Q-S294-423 fix the core first",
-   "Q-S294-424..426 run: ring cap, after the title, trait slots",
-   "Q-S294-427..429 run: bosses, purse, double day",
-   "Q-S294-433: play MMA Duel (ops board first button) - port the page to the Godot screen as it is, or change the look first"
-  ],
+  "awaiting_operator": "Nothing blocking. Optional: try TEST 1.7 and TEST 1.6kd; his filming session (round start, cage, head kick, bell walk-back).",
   "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
   "method_hudfx": "S596: HUD + effects scope (HUDFX_SCOPE_S596.md) - no new visual layer in fight4 until HUDFX1 mock-ups are picked",
   "method": "WALKING (S599): the take is the fix, and it is working - WALK3 passes every ruler bar; what is left is in the guard pose (rear knee), the weight shift and the pivots (WALK4). No layer in scripts/fight3d or scripts/freeplay. WALKING (S598): the take is the fix - no step take passes; re-author in Cascadeur, measured by tools/walk_ruler.gd and filmed on a fixed side camera; no layer in scripts/fight3d or scripts/freeplay; the practice room waits for a walk he accepts. ['S596 MMACRIT4: a ground answer must be a way on the map (counter-ways first), no map number tuning before them', \"S596 TURNAP1: his turn rule is exact - a turn never holds more than 2 turns' AP (bank cap 5); a trade on his turn costs the AP he kept\"]",
@@ -2749,6 +2743,11 @@
    "id": "S607",
    "date": "2026-12-07/08",
    "summary": "His play of the page -> strip 3, EDIT HUD (in Settings), HINT, rules picker, front end, our art + holo look, the show (own art, no Ludo), ground from above, options fix; online = latest page (publish tool, his rule); MMAPORT3 merged (the game has Puncher's Chance), .exe rebuilt with it leading; ANIMLIB1 (140 pieces) + filming guide; ANSWER2 trial; MMAPORT4 paused on memory."
+  },
+  {
+   "id": "S608",
+   "date": "2026-12-08",
+   "summary": "Critics rated the build (5/6/6.5) and their defects were fixed; ground on our men + smooth camera; Read earns a second answer; TEST 1.6 -> LIVE (his yes); knockdowns worth more (TEST 1.6kd); critics' five fixes (TEST 1.7, 3.3 clicks a turn); livelier menu; BACK button; one version; 15 animation pieces; own MMA gloves stage 1; designer update doc + HTML."
   }
  ],
  "blocked_on_operator": [],
@@ -5667,7 +5666,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-08 11:11 board_sync",
+  "updated": "2026-12-08 11:41 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -6275,25 +6274,26 @@
     "run": "MMAGEAR1B"
    },
    {
-    "title": "Knockdowns worth more, with and without the puncher's chance",
-    "who": "Opus 5.5 console worker (PC, tab c10 of S608)",
-    "started": "2026-12-08T08:52",
-    "run": "COMEBACK2"
+    "title": "A livelier main menu background (page + .exe)",
+    "who": "Opus 5.5 console worker (PC, tab c11 of S608)",
+    "started": "2026-12-08T11:00",
+    "run": "MENUBG2",
+    "state": "LANDED - Claude collects"
    },
    {
-    "title": "The critics' five, the rest: fewer clicks, why you lost, a gentler first bout, strikers' dead turns, the range sentence",
-    "who": "Agent SDK worker, Opus 5.5, API credit $30 (log E:/FightCamp/tmp/fivefix1_sdk.log)",
-    "started": "2026-12-08T10:10",
-    "run": "FIVEFIX1"
-   },
-   {
-    "title": "The fighters' shaky legs and erratic waiting motion (your report)",
-    "who": "Opus 5.5 console worker (tab c12)",
-    "started": "2026-12-08",
+    "title": "The fighters' shaky legs and erratic waiting motion",
+    "who": "Opus 5.5 console worker (PC, tab c12 of S608)",
+    "started": "2026-12-08T11:20",
     "run": "IDLEFIX1"
    }
   ],
   "next": [
+   {
+    "id": "DEADTURN2",
+    "who": "console / SDK worker",
+    "title": "Dead turns round 2: two-range cards, a hand swap, range as a cost - measured, into TEST 1.8",
+    "after": ""
+   },
    {
     "id": "ANIM30C",
     "who": "owner",
@@ -7173,6 +7173,18 @@
   },
   "done_recently": [
    {
+    "id": "FIVEFIX1",
+    "who": "Agent SDK worker",
+    "title": "The critics' five: 3.3 clicks a turn, why-you-lost, gentler first bout, TEST 1.7, range sentence (v0.608.8)",
+    "after": "8 Dec"
+   },
+   {
+    "id": "COMEBACK2",
+    "who": "console worker",
+    "title": "Knockdowns worth more: a trailer who scores one wins 71% (52%) - TEST 1.6kd",
+    "after": "8 Dec"
+   },
+   {
     "id": "MENUBG2",
     "who": "console worker",
     "title": "A livelier menu background: lunges, light beams, crowd flashes (v0.608.6)",
@@ -7591,6 +7603,14 @@
     {
      "text": "Livelier menu background",
      "who": "agent"
+    },
+    {
+     "text": "Knockdowns worth more: 1.6kd",
+     "who": "agent"
+    },
+    {
+     "text": "Critics' five: 3.3 clicks a turn",
+     "who": "agent"
     }
    ],
    "now": [
@@ -7624,14 +7644,6 @@
     },
     {
      "text": "Gloves per fighter colour (Q-441)",
-     "who": "agent"
-    },
-    {
-     "text": "Knockdowns worth more (Q-440)",
-     "who": "agent"
-    },
-    {
-     "text": "Critics' five, the rest",
      "who": "agent"
     },
     {
@@ -7739,6 +7751,14 @@
     {
      "text": "Your filming: round start, cage",
      "who": "operator"
+    },
+    {
+     "text": "Dead turns round 2 (levers)",
+     "who": "agent"
+    },
+    {
+     "text": "Second critic round",
+     "who": "agent"
     }
    ],
    "session": "S608",
