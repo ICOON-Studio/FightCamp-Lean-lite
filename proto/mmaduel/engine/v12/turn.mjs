@@ -10,6 +10,7 @@ import { PROFILES } from '../v11/judges.mjs';
 import { earnRead } from './resolve.mjs';
 import * as G15 from '../v15g/guard.mjs'; // GUARDPOOL1 hook (off unless a v15g key is set)
 import { sigStart, sigEnd, sigBreak, sigAp, sigStall } from '../v15s/sig.mjs'; // SIGNATURE1 (off unless rules.sigStyle)
+import * as A2 from '../answer2/a2.mjs'; // ANSWER2 (off unless rules.answersPerTurn > 1)
 
 export const width = (c) => Math.max(1, c.ap);
 export function startActivation(st) {
@@ -25,6 +26,7 @@ export function startActivation(st) {
   f.combo = 0; f.onceAct = []; f.arm = {}; f.punches = 0; f.legHits = 0; f.landed = 0; f.bonusDrawn = 0; f.usedBasics = [];
   f.meaningful = false; f.spent = false; f.exposed = false; f.focus = 0; f.lastFamily = null;
   o.token = 1;
+  if (A2.on(st)) A2.turnStart(st, o); // ANSWER2: answersPerTurn tokens
   if (G15.on(st)) G15.turnStart(st); // GUARDPOOL1: last turn's pool is lost, the passive pool is set
   if (st.log) logEv(st, 'START', { p: a, sta: f.sta, fat: f.fat, mom: f.mom, reads: [st.f[0].reads, st.f[1].reads], hand: f.hand.map((i) => st.inst[i]).join(','), at: posOf(st, a), range: st.range, cage: st.cage.on === a ? st.cage.n : 0, limp: limping(f) });
 }

@@ -3,6 +3,7 @@
 import { opp, pmod, zkey, logEv, here, posOf, drawOne, goTo, addCage, limping, RANK } from './state.mjs';
 import { randInt } from '../rng.mjs';
 import * as G15 from '../v15g/guard.mjs'; // GUARDPOOL1 hooks (off unless a v15g key is set)
+import * as A2 from '../answer2/a2.mjs'; // ANSWER2 hooks (off unless rules.answersPerTurn > 1)
 import { sigDmg, sigStrike, sigOpts, sigReacted, sigPaid, sigControl, sigSubGain, sigSubSpent } from '../v15s/sig.mjs'; // SIGNATURE1 hooks (off unless rules.sigStyle)
 import { cardOf, placeOK, staCost, attackScore, defenseScore, hitChance, critChance, ctrlAtt, ctrlDef, ctrlChance,
   reactionLegal, reactionFits, reactionScore, contestOdds, destOf, blockFull, isBlock, familyOf, legalNow, rxOdds, misfitPunished } from './odds.mjs';
@@ -274,20 +275,22 @@ export function resolveSlot(st, ctl, k) {
       const sl = ctl[d].read(st, d, k);
       const j = sl == null ? -1 : P.cards.findIndex((x) => sl >= x.start && sl < x.start + x.width);
       if (j < k || P.cards[j].revealed) break;
-      o.reads--; P.cards[j].revealed = true; P.cards[j].readBy = true; if (j === k) readHere = true;
+      o.reads--; if (A2.on(st)) A2.readSpent(st, d); P.cards[j].revealed = true; P.cards[j].readBy = true; if (j === k) readHere = true;
       logEv(st, 'READ', { p: d, k: j, card: st.inst[P.cards[j].iid], zone: P.cards[j].zone });
     }
     if (s.tell === 'ATTACK') {
-      const opts = o.token > 0 ? sigOpts(st, d, c, reactOptions(st, d)) : []; // SIGNATURE1: sigOpts returns opts unchanged unless sigStyle
-      if (st.log) { const fits = opts.filter((i) => reactionFits(st, cardOf(st, i), c, s.zone) != null); logEv(st, 'RXOPP', { p: d, token: o.token > 0, fit: fits.length > 0, spec: fits.some((i) => !cardOf(st, i).basic) }); }
+      let opts = o.token > 0 ? sigOpts(st, d, c, reactOptions(st, d)) : []; // SIGNATURE1: sigOpts returns opts unchanged unless sigStyle
+      if (A2.on(st) && opts.length) opts = A2.filter(st, d, opts); // ANSWER2: the second answer's limits
+      if (st.log) { const fits = opts.filter((i) => reactionFits(st, cardOf(st, i), c, s.zone) != null); logEv(st, 'RXOPP', { p: d, token: o.token > 0 && (!A2.on(st) || !A2.used(st, d) || opts.length > 0), fit: fits.length > 0, spec: fits.some((i) => !cardOf(st, i).basic) }); }
       if (opts.length) {
         const pick = ctl[d].react(st, d, k, opts);
         if (pick != null && opts.includes(pick)) {
           rc = cardOf(st, pick); o.token--; o.offBal = false;
+          if (A2.on(st)) A2.answered(st, d); // ANSWER2: count it, the second's breath
           if (st.rules.sigStyle) sigReacted(st, d, rc); // SIGNATURE1: a slip taxed by Chop
           if (rc.basic && st.rules.coverPerRound) o.roundArm.cover = (o.roundArm.cover || 0) + 1;
           if (!rc.basic) { o.hand.splice(o.hand.indexOf(pick), 1); o.discard.push(pick); }
-          logEv(st, 'REACT', { p: d, card: rc.id, vs: c.id, k, read: readHere });
+          logEv(st, 'REACT', { p: d, card: rc.id, vs: c.id, k, read: readHere, ...(A2.on(st) ? { n: A2.used(st, d), sta: o.sta } : {}) });
         }
       }
     }

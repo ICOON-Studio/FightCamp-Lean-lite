@@ -8,9 +8,9 @@ Read first: `ops/research/WORKER_S566.md`, `docs/READCARD1_RESULT.md` (the instr
 `docs/DESIGNREV1_ARENA.md` (the three proposals in their own words), `ops/research/Q_COMEBACK_S607.md` (what he was asked),
 proto/mmaduel/engine/v12/resolve.mjs (KNOCKDOWN), v12/state.mjs, v12/odds.mjs.
 
-Work in a NEW worktree `E:/FightCamp/wt/comeback1`, branch `comeback1`, cut from origin/main. Node only (no Godot). At most 2 node
+Work in the EXISTING worktree `E:/FightCamp/wt/answer2` (ANSWER2 is merged; E: is too full for a new one): `git fetch --no-write-fetch-head origin` then `git switch -c comeback1 origin/main` there. Node only (no Godot). At most 2 node
 processes at once beside the other workers; the watchdog before each batch (RED = wait 5 min). Rows to
-`E:/FightCamp/wt_tmp/COMEBACK1/` (never inside the repo). E: is low on space: no copies of the repo beyond the worktree.
+`E:/FightCamp/wt_tmp/COMEBACK1/` (never inside the repo). E: is low on space: no copies of the repo.
 
 ## Why (the owner, S607-S608)
 The game is called Puncher's Chance. Two of five designers (Fable, Ludo) proposed making the name a rule: once a bout, when a

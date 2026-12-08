@@ -1,0 +1,10 @@
+check_v12: MMACORE3 CHECK: 33/33
+check_v13: MMACORE4 CHECK: 17/17
+check_v14: READCARD1 CHECK: 13/13
+check_guard: GUARDPOOL1 CHECK: 14/14
+check_signature: SIGNATURE1 CHECK: 12/12
+check_run: DECKPICK1 CHECK: 11/11
+check_v15: FAIL V0 the engine files v14 / v15g / v15s run on are byte-identical to the branch base (v12/, v13/, v14/, v15g/, v15s/, their rules and content JSON) | changed: proto/mmaduel/engine/v12/bots.mjs, proto/mmaduel/engine/v12/resolve.mjs, proto/mmaduel/engine/v12/turn.mjs | V15MIX1 CHECK: 7/8
+check_answer2: ANSWER2 CHECK: 8/8
+web_v14: bouts 16 | logs equal to runMatch 16/16 | first-card hit v logged ODDS 34 | 2.5s | MMAWEB CHECK: 4612/4612
+web_v15: bouts 16 | logs equal to runMatch 16/16 | first-card hit v logged ODDS 50 | 3.9s | MMAWEB CHECK: 5015/5015 (rules v15)

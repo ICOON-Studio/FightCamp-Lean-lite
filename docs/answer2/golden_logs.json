@@ -1,0 +1,34 @@
+{
+ "engine": "E:\\FightCamp\\wt_tmp\\ANSWER2\\base\\proto\\mmaduel\\engine",
+ "note": "sha256 (16 hex) of each bout log, 12 bouts per ruleset with slots 3, check_answer2.mjs bouts(); cut from the base engine (origin/main at 88f0722c0) before any ANSWER2 edit",
+ "logs": {
+  "v14": [
+   "9031aa8f4f9ef59a",
+   "9b37a62586859ac5",
+   "fdc5b2bfe6dc302d",
+   "9a49cec493e7f0d5",
+   "72ce318a5a40d7cb",
+   "c2f9483a75c6cdd7",
+   "8543f08be9ea9555",
+   "5df781db0133d281",
+   "1504dd6b36c61aad",
+   "d1b9977c6cf1eba6",
+   "d5228e8ec99c9cf3",
+   "2497831c9fe70d6f"
+  ],
+  "v15": [
+   "759502b3c211910f",
+   "757ac6b30b30683b",
+   "8699f9506e44f4ce",
+   "84680c3da2498823",
+   "0cc496e10ec02eaa",
+   "b1311e51590b086f",
+   "4430e127eb75d9c8",
+   "01b666263f6ded1a",
+   "7b75f73aea48e170",
+   "f0851db87a696863",
+   "61fc09d2e5ee8ef8",
+   "c4e35f767ab8aa75"
+  ]
+ }
+}

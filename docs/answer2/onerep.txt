@@ -1,0 +1,11 @@
+# ANSWER2 one-rep trial (the brief: 50 bouts of each arm, Boxer v Wrestler, LOOKAHEAD v LOOKAHEAD; stop on a token above the cap or a bout over 24 activations)
+ONEREP v14_CTL bouts 50 cap 1 most answers in a turn 1 most activations 24 answers a turn 0.58 second answers a bout 0.00 finishes 37/50 ok
+ONEREP v14_A2 bouts 50 cap 2 most answers in a turn 2 most activations 24 answers a turn 0.75 second answers a bout 3.58 finishes 29/50 ok
+ONEREP v14_A2B1 bouts 50 cap 2 most answers in a turn 2 most activations 24 answers a turn 0.59 second answers a bout 0.48 finishes 28/50 ok
+ONEREP v14_A2BC bouts 50 cap 2 most answers in a turn 2 most activations 24 answers a turn 0.75 second answers a bout 3.82 finishes 24/50 ok
+ONEREP v14_A2R bouts 50 cap 2 most answers in a turn 2 most activations 24 answers a turn 0.74 second answers a bout 2.82 finishes 30/50 ok
+ONEREP v15_CTL bouts 50 cap 1 most answers in a turn 1 most activations 24 answers a turn 0.64 second answers a bout 0.00 finishes 22/50 ok
+ONEREP v15_A2 bouts 50 cap 2 most answers in a turn 2 most activations 24 answers a turn 0.79 second answers a bout 3.18 finishes 30/50 ok
+ONEREP v15_A2B1 bouts 50 cap 2 most answers in a turn 2 most activations 24 answers a turn 0.75 second answers a bout 2.52 finishes 28/50 ok
+ONEREP v15_A2BC bouts 50 cap 2 most answers in a turn 2 most activations 24 answers a turn 0.76 second answers a bout 2.62 finishes 20/50 ok
+ONEREP v15_A2R bouts 50 cap 2 most answers in a turn 2 most activations 24 answers a turn 0.74 second answers a bout 2.46 finishes 20/50 ok

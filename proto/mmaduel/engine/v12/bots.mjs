@@ -11,6 +11,7 @@ import { publicStrip, currentSlot, readCard, knownOut } from './view.mjs';
 import { enumeratePlans, stripPlan, simulate, planEV } from './sim.mjs';
 import { makeRng } from '../rng.mjs';
 import * as G15 from '../v15g/guard.mjs'; // GUARDPOOL1 hooks (off unless a v15g key is set)
+import * as A2 from '../answer2/a2.mjs'; // ANSWER2 hooks (off unless rules.answersPerTurn > 1)
 
 // ---------------- defence: belief and values ----------------
 const CARD_COST = 0.7;
@@ -148,7 +149,8 @@ export function makeDefender({ reads = true, oracle = false } = {}) {
       for (let t = cur; t < 4; t++) {
         const s = strip[t];
         if (!s || s.card || s.tell !== 'ATTACK') continue;
-        const v = voi(st, a, slotBelief(st, a, t, k), opts) * (t === cur ? 1 : 0.7);
+        let v = voi(st, a, slotBelief(st, a, t, k), opts) * (t === cur ? 1 : 0.7);
+        if (A2.on(st) && st.rules.answer2Read && A2.used(st, d) >= 1 && !st.f[d].a2read) v = Math.max(v, bestReaction(st, a, slotBelief(st, a, t, k), opts).v * (t === cur ? 1 : 0.7)); // ANSWER2: the Read also opens the second answer
         if (v > bv) { bv = v; bestT = t; }
       }
       const R = st.rules, f = st.f[d];
@@ -165,6 +167,16 @@ export function makeDefender({ reads = true, oracle = false } = {}) {
         later = Math.max(later, bestReaction(st, a, slotBelief(st, a, t, k), opts).v * (s.card ? 0.95 : 0.8));
       }
       if (G15.on(st)) { const g = G15.pickGuard(st, a, k, opts, (t) => slotBelief(st, a, t, k), now.v, later, cost); if (g != null) return g; } // GUARDPOOL1
+      if (A2.on(st)) { // ANSWER2: the same loop, the token count instead of the flag
+        const pr = A2.price(st, d);
+        if (st.f[d].token >= 2) { // a spare answer: what comes later is met by the next (perhaps limited) answer
+          const lo = A2.laterOpts(st, d, opts);
+          let later2 = 0;
+          if (lo.length) for (let t = cur + 1; t < 4; t++) { const s = strip[t]; if (!s || s.tell !== 'ATTACK' || s.resolved) continue; later2 = Math.max(later2, bestReaction(st, a, slotBelief(st, a, t, k), lo).v * (s.card ? 0.95 : 0.8) - 0.5 * (st.rules.answer2Cost || 0)); }
+          return now.v - pr > Math.max(0.25, later - Math.max(0, later2)) ? now.iid : null;
+        }
+        return now.v - pr > Math.max(0.25, later) ? now.iid : null;
+      }
       return now.v > Math.max(0.25, later) ? now.iid : null;
     },
   };
@@ -205,7 +217,9 @@ export function tellDefender() {
     read: () => null,
     react(st, d, k, opts) {
       const strip = publicStrip(st), cur = currentSlot(st, k), s = strip[cur];
-      for (let t = 0; t < cur; t++) if (strip[t] && strip[t].tell === 'ATTACK') return null; // only the first attack
+      const cap = A2.on(st) ? st.rules.answersPerTurn : 1; // ANSWER2: the first N attacks (N = the token count)
+      let seen = 0; for (let t = 0; t < cur; t++) if (strip[t] && strip[t].tell === 'ATTACK') seen++;
+      if (seen >= cap) return null; // only the first attack (today)
       if (G15.on(st)) { const g = G15.blindGuard(st, k, opts); if (g != null) return g; } // GUARDPOOL1
       const want = st.ground || st.kd ? ['GROUND_ESCAPE', 'BLOCK'] : s.timing === 'SLOW' ? ['SPRAWL', 'CLINCH_DEFENSE', 'FRAME', 'BLOCK'] : ['BLOCK', 'EVADE', 'PARRY'];
       for (const kind of want) { const i = opts.find((x) => cardOf(st, x).reaction.kind === kind); if (i != null) return i; }
