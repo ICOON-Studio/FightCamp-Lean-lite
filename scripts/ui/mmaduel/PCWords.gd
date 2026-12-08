@@ -83,15 +83,47 @@ static func answers(rules: Dictionary, rc: Dictionary) -> Array:
 	return out
 
 
-## why a committed card did nothing when it came up (FIZZLE)
-static func fizzle_why(c: Dictionary, at: String, rng: String, sta: int) -> String:
-	if not c.source_positions.has(at):
-		return "FIGHT MOVED"
-	if not c.ranges.is_empty() and (at == "STANDING" or at == "CLINCH") and not c.ranges.has("CLOSE" if at == "CLINCH" else rng):
-		return "OUT OF RANGE"
-	if sta < c.sta:
-		return "TOO TIRED"
-	return "NOT POSSIBLE"
+## why a committed card did nothing when it came up (FIZZLE), in a few plain words (web/words.mjs fizzleWhy; REVIEWFIX1 D5)
+static func _grounded(p: String) -> bool:
+	return p.ends_with("_TOP") or p.ends_with("_BOTTOM")
+
+
+static func fizzle_why(c: Dictionary, at: String, rng, sta: int, mom: int = 9) -> String:
+	var src: Array = c.source_positions
+	if not src.has(at):
+		var feet: bool = src.has("STANDING") or src.has("CLINCH")
+		var ground: bool = false
+		for x in src:
+			if _grounded(str(x)):
+				ground = true
+		if _grounded(at) and not ground:
+			return "the fight went to the ground"
+		if not _grounded(at) and not feet:
+			return "already back on the feet"
+		if at == "CLINCH" and not src.has("CLINCH"):
+			return "tied up in the clinch"
+		if at == "STANDING" and not src.has("STANDING"):
+			return "the clinch was broken"
+		if _grounded(at):
+			var base: String = at.trim_suffix("_TOP").trim_suffix("_BOTTOM")
+			return "the position changed: " + str(TX.POS.get(base, at)).to_lower() + (", on top" if at.ends_with("_TOP") else ", underneath")
+		return "the fight moved"
+	var rs: Array = c.ranges
+	if not rs.is_empty() and rng != null and (at == "STANDING" or at == "CLINCH") and not rs.has("CLOSE" if at == "CLINCH" else str(rng)):
+		return "out of range - " + str(rng).to_lower() + ", needs " + " or ".join(rs).to_lower()
+	if c.kind == "MOVE" and c.get("dir") == "CLOSER":
+		return "already close"
+	if c.kind == "MOVE" and c.get("dir") == "AWAY":
+		return "already far"
+	if int(c.get("mom", 0) if c.get("mom") else 0) > mom:
+		return "not enough momentum"
+	if sta < int(c.sta):
+		return "too tired"
+	if (c.get("requires_status", []) if c.get("requires_status") != null else []).has("CAGE_PRESSURE"):
+		return "not on the cage"
+	if c.kind == "GROUND" or c.kind == "ESCAPE":
+		return "already there"
+	return "too tired or not possible from there"
 
 
 ## a card face drops " (basic)" from its name

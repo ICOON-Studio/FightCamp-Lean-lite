@@ -1,3 +1,11 @@
+S608 build 2 (8 Dec, morning) - THE CRITICS' DEFECTS FIXED (page v0.607.6, the same in the game)
+G1. His hidden card no longer shows in the fight log: an open slot reads "HE ATTACK ?" until it plays or you Read it.
+G2. One outcome a card (no "missed" + "stopped it" on the same card), no "undefined"; a fooled answer says "fooled by the feint".
+G3. A refused card says what it needs in plain words ("pass his guard first"); every fizzle says why ("already back on the feet").
+G4. "After your strip" marks reasons that depend on the cards you already placed.
+G5. Space with an empty strip does nothing (it says so) - PASS is the button. A bot resting at 0 breath says "no breath: he rests".
+G6. The .exe opens straight on Puncher's Chance (its intro and menu); the gym career stays reachable from the menu.
+
 S608 build (8 Dec, night) - THE GAME = THE WEB PAGE v0.607.5
 F1. TITLE -> PUNCHER'S CHANCE opens the same front end as the page: the intro, the main menu, SETTINGS, PAUSE (Esc),
     HOW TO PLAY, WHAT'S NEW.

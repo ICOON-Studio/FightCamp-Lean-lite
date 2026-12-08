@@ -93,7 +93,7 @@ export function leftPanel(U, s, q) {
     return '<div class="ptitle">' + TARGET[U.pickT] + ' · PICK A CARD</div><div class="pnote">Click a card to put it on your strip. HINT (right) shows which card the computer would pick.</div>'
       + list(alts.map((o, i) => optRow(o, 'pickadd:' + i, false))) + '<div class="pbtns"><span class="btn ghost" data-act="cancelpick">BACK</span></div>';
   }
-  if (U.msg) return '<div class="ptitle">' + TARGET[U.msg.target] + '</div><div class="pwhy">' + U.msg.text + '</div>' + hint(st, pi, U, true);
+  if (U.msg) return '<div class="ptitle">' + (TARGET[U.msg.target] || 'YOUR TURN') + '</div><div class="pwhy">' + U.msg.text + '</div>' + hint(st, pi, U, true);
   return '<div class="ptitle">YOUR TURN</div>' + hint(st, pi, U);
 }
 const slotStart = (st, draft, k) => draft.slice(0, k).reduce((n, x) => n + Math.max(1, cardOf(st, x.iid).ap), 0);

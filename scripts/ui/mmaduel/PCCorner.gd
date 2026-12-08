@@ -19,7 +19,7 @@ static func badge(holder: Control, s: Dictionary, q, u) -> void:
 	if s.kd != null:
 		sub = "you are down" if s.kd.down == H else "he is down"
 	elif s.ground != null:
-		sub = "you on top" if s.ground.top == H else "he is on top"
+		sub = ("you on top" if s.ground.top == H else "he is on top") + (("" if not str(s.ground.pos).ends_with("GUARD") else (", in his guard" if s.ground.top == H else ", in your guard")))   # REVIEWFIX1 D4
 	elif s.clinch:
 		sub = "close: knees, throws, the cage"
 	else:

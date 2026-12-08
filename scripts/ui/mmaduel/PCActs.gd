@@ -53,7 +53,8 @@ static func _none_why(u, st: Dictionary, pi: int, t: String) -> String:
 			continue
 		seen[c.id] = true
 		out.append("[b]" + str(c.name) + "[/b] " + OP.why_not(st, pi, u.draft, iid))
-	return ("Nothing reaches now:\n" + "\n".join(out.slice(0, 4))) if not out.is_empty() else "No card for this in your hand."
+	var head: String = "After your strip, nothing reaches here:\n" if not u.draft.is_empty() else "Nothing reaches now:\n"   # REVIEWFIX1 D6
+	return (head + "\n".join(out.slice(0, 4))) if not out.is_empty() else "No card for this in your hand."
 
 
 static func _go_lines(st: Dictionary, pi: int, draft: Array) -> Dictionary:
@@ -224,7 +225,11 @@ static func on_key(u, e: InputEventKey) -> bool:
 			u.skip = true
 			return true
 		var q = u.q
-		if q != null and q.t == "commit":
+		if q != null and q.t == "commit":   # REVIEWFIX1 D7: Space plays a strip; with an empty strip it does nothing - PASS is a click
+			if u.draft.is_empty():
+				u.msg = {"target": "", "text": "Your strip is empty: Space does nothing. To pass, click PASS."}
+				u.rerender()
+				return true
 			on_act(u, "go")
 			return true
 		if q != null and q.t == "read" and q.st.plan.cards[q.k].tell != "ATTACK":

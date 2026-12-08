@@ -201,6 +201,8 @@ for (let i = 0; i < 16; i++) {
   for (const d of ['status', 'fx', 'arena']) for (const f of readdirSync(img(d))) { const b = statSync(img(d + '/' + f)).size; n++; kb += b / 1024; ok(b < 300 * 1024, 'asset over 300 KB: ' + d + '/' + f); }
   console.log('MMAART2 SHOW: ' + Object.keys(STATUS).length + ' status icons, ' + methods.size + ' finish methods (' + [...methods].join(' ') + '), ' + n + ' art files ' + kb.toFixed(0) + ' KB');
 }
+// REVIEWFIX1 (S608): the REVIEW608 defects (check_fix1.mjs)
+{ const { checkFix1 } = await import('./check_fix1.mjs'); const n = checkFix1(C, ok); console.log('REVIEWFIX1: ' + JSON.stringify(n)); }
 console.log('bouts', bouts, '| logs equal to runMatch', sameLogs + '/' + bouts, '| first-card hit v logged ODDS', oddsLog, '|', ((Date.now() - t0) / 1000).toFixed(1) + 's');
 for (const f of fails) console.log('FAIL', f);
 console.log('MMAWEB CHECK: ' + pass + '/' + total + (V15 ? ' (rules v15)' : ''));

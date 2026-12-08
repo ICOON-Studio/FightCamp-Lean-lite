@@ -1,0 +1,36 @@
+{
+ "D1_log_his_card": {
+  "cut": [],
+  "log": [
+   "HIS TURN",
+   "HE Hip Escape sub 0/3",
+   "HE Technical Stand-Up sub 0/3",
+   "HE Cross body you did not answer"
+  ]
+ },
+ "D4_guard_top_refusal": {
+  "cut": [],
+  "log": [
+   "YOU Single Leg sub 0/3 he did not answer",
+   "YOU Study Him",
+   "HIS TURN",
+   "HE Hip Escape fizzled"
+  ]
+ },
+ "D5_fizzle_line": {
+  "cut": [],
+  "log": [
+   "HIS TURN",
+   "HE Single Leg fizzled your Basic Cover: beaten"
+  ]
+ },
+ "D6_after_strip": {
+  "cut": [],
+  "log": [
+   "HIS TURN",
+   "HE Focus",
+   "HE Low Kick legs HIT 1 your Basic Cover (read): stopped it",
+   "HE Recover Breath"
+  ]
+ }
+}

@@ -2,7 +2,7 @@
 // the fight log - every card of every turn in plain words, kept on screen in the stage's top-right corner (never near the
 // men). Built only from the engine's own event log up to what the page has shown; it adds no rule.
 // One line a card: who, the card, where it went, his answer (or why there was none), what came of it.
-import { POS } from './words.mjs';
+import { POS, fizzleWhy } from './words.mjs';
 
 const ZW = { HEAD: 'head', BODY: 'body', LEGS: 'legs' };
 const esc = (t) => String(t).replace(/</g, '&lt;');
@@ -20,58 +20,92 @@ export function payWords(e, mine) {
   return t ? Y + t : null;
 }
 
-export function logLines(log, upto, U) {
+// REVIEWFIX1 (S608, REVIEW608 Fable): (D1) a card of his shows in the log only once it resolves, or as "Read: <card>" once
+// Read - before that the line is "HE ATTACK ?" / "HE NO ATTACK ?"; (D2/D3) one line a card with one outcome, never
+// "undefined"; (D5) a fizzled card gets its own line with the reason. snaps (optional, the duel's per-event snapshots)
+// give the fizzle reason its range / breath.
+const BLOCKS = (c) => !!(c && c.reaction && (c.reaction.kind === 'BLOCK' || c.reaction.kind === 'COVER'));
+const PENDING = new Set(['READ', 'RXOPP']);   // the only events between his SLOT and the question the page waits on
+export function answerWord(slot, rc) {
+  if (slot.gres) return slot.gres;
+  if (slot.baited) return 'fooled by the feint';
+  let w;
+  if (!slot.cres) w = 'no effect';
+  else if (slot.cres === 'FAIL') w = slot.fit ? 'beaten' : 'wrong answer';
+  else if (slot.miss) w = 'not needed - it missed';
+  else if (slot.failed || slot.ok) w = 'made it harder';
+  else if (slot.dmg > 0) w = 'took some off';
+  else if (slot.dmg === 0) w = 'blocked it';
+  else w = BLOCKS(rc) || slot.cres === 'PARTIAL' ? 'took some off' : 'stopped it';
+  return w + (slot.back ? ', hit back ' + slot.back : '');
+}
+export function logLines(log, upto, U, snaps = U.duel && U.duel.snaps) {
   const H = U.human, C = U.C.cards, out = [];
-  let turn = null, slot = null;
+  let turn = null, slot = null, start = null;
   const nm = (id) => (C[id] ? C[id].name.replace(' (basic)', '') : id);
-  const flush = () => {
+  const n = Math.min(upto, log.length);
+  const flush = (open) => {
     if (!slot) return;
-    const c = C[slot.id], atk = c && c.tell === 'ATTACK' && c.kind !== 'FEINT';
+    const c = C[slot.id], atk = c && c.tell === 'ATTACK' && c.kind !== 'FEINT', mine = !!(turn && turn.mine);
+    const who = '<b>' + (mine ? 'YOU' : 'HE') + '</b> ';
+    if (open && !mine) {   // D1: his card has not resolved yet - only what the board shows
+      const read = turn && turn.read.has(slot.k);
+      out.push({ cls: 'him', html: who + (read ? 'Read: ' + esc(nm(slot.id)) : (c && c.tell === 'ATTACK' ? 'ATTACK' : 'NO ATTACK') + ' ?') });
+      slot = null; return;
+    }
+    if (!slot.out && slot.cres && slot.cres !== 'FAIL' && !slot.gres) slot.out = 'stopped';
     let ans = '';
-    if (slot.react) ans = (slot.react.p === H ? 'your ' : 'his ') + nm(slot.react.card) + (slot.react.read ? ' (read)' : '') + ': ' + slot.res;
-    else if (atk && turn) ans = turn.answered ? (turn.mine ? 'no answer: he had used his one answer' : 'no answer: you had used your one answer')
-      : (turn.mine ? 'he did not answer' : 'you did not answer');
-    const gl = slot.soak ? '<div class="g">' + (slot.soakP === H ? 'your' : 'his') + ' Guard took ' + slot.soak + (slot.ctrl ? ' (a takedown / sub ' + slot.ctrl + ' harder)' : '') + ' · ' + slot.left + ' left</div>' : '';
+    if (slot.react) ans = (slot.react.p === H ? 'your ' : 'his ') + nm(slot.react.card) + (slot.react.read ? ' (read)' : '') + ': ' + answerWord(slot, C[slot.react.card]);
+    else if (atk && turn && !slot.fizz) ans = turn.answered ? (mine ? 'no answer: he had used his one answer' : 'no answer: you had used your one answer')
+      : (mine ? 'he did not answer' : 'you did not answer');
+    const gl = slot.soak ? '<div class="g">' + (slot.soakP === H ? 'your' : 'his') + ' Guard took ' + slot.soak + (slot.ctrl ? ' (a takedown ' + slot.ctrl + ' harder)' : '') + ' · ' + slot.left + ' left</div>' : '';
     const ml = (slot.pays || []).map((t) => '<div class="m">' + esc(t) + '</div>').join('');
-    out.push({ cls: (turn && turn.mine ? 'you' : 'him') + (slot.good ? ' good' : slot.bad ? ' bad' : ''),
-      html: '<b>' + (turn && turn.mine ? 'YOU' : 'HE') + '</b> ' + esc(nm(slot.id)) + (slot.zone ? ' <small>' + ZW[slot.zone] + '</small>' : '')
+    out.push({ cls: (mine ? 'you' : 'him') + (slot.good ? ' good' : slot.bad ? ' bad' : ''),
+      html: who + esc(nm(slot.id)) + (slot.zone ? ' <small>' + ZW[slot.zone] + '</small>' : '')
         + (slot.out ? ' <span class="r">' + esc(slot.out) + '</span>' : '') + (ans ? '<div class="a">' + esc(ans) + '</div>' : '') + gl + ml });
     slot = null;
   };
-  for (let i = 0; i < upto && i < log.length; i++) {
+  const slotAt = (k, id) => { const x = turn && turn.cards[k]; return { id: id || (x ? x[0] : '?'), zone: x && x[1] ? x[1] : null, k }; };
+  for (let i = 0; i < n; i++) {
     const e = log[i];
     switch (e.t) {
+      case 'START': start = e; break;
       case 'COMMIT': {
         flush();
         const mine = e.p === H;
-        turn = { mine, cards: (e.cards || '').split(' ').filter(Boolean).map((x) => x.split(':')), answered: false };
-        out.push({ cls: 'turn ' + (mine ? 'you' : 'him'), html: (mine ? 'YOUR TURN' : 'HIS TURN') + (turn.cards.length ? '' : ' · passed') });
+        // D8: a pass at 0 breath says so (the rules let him rest; Recover Breath costs no breath - the bot chose to pass)
+        const dry = !e.cards && start && start.p === e.p && start.sta === 0 ? (mine ? ' with 0 breath' : ' with 0 breath (he rests)') : '';
+        turn = { mine, cards: (e.cards || '').split(' ').filter(Boolean).map((x) => x.split(':')), answered: false, k: -1, read: new Set() };
+        out.push({ cls: 'turn ' + (mine ? 'you' : 'him'), html: (mine ? 'YOUR TURN' : 'HIS TURN') + (turn.cards.length ? '' : ' · passed' + dry) });
         break;
       }
-      case 'SLOT': {
+      case 'SLOT': flush(); slot = slotAt(e.k, e.card); if (turn) turn.k = e.k; break;
+      case 'FIZZLE': {   // D5: no SLOT comes before a fizzle - the card gets its own line, with why
         flush();
-        const x = turn && turn.cards[e.k];
-        slot = { id: x ? x[0] : '?', zone: x && x[1] ? x[1] : null };
+        const k = turn ? turn.k + 1 : 0; if (turn) turn.k = k;
+        slot = slotAt(k, e.card); slot.fizz = true;
+        const sn = snaps && snaps[i];
+        slot.out = 'fizzled: ' + fizzleWhy(C[e.card], e.at, sn ? sn.range : null, sn ? sn.f[e.p].sta : 99, sn ? sn.f[e.p].mom : 9);
         break;
       }
+      case 'READ': if (turn) turn.read.add(e.k); break;
       case 'REACT': if (slot) { slot.react = { p: e.p, card: e.card, read: e.read }; if (turn) turn.answered = true; } break;
-      case 'GUARD_SET': if (slot && e.by !== 'passive') slot.res = 'up (' + e.n + ')'; break;
+      case 'GUARD_SET': if (slot && e.by !== 'passive') slot.gres = 'up (' + e.n + ')'; break;
       case 'GUARD_SOAK': if (slot) { slot.soak = (slot.soak || 0) + e.d; slot.left = e.left; slot.soakP = e.p; if (e.zone === 'CONTROL') slot.ctrl = e.ctrl; } break;
       case 'METER_PAY': { const t = payWords(e, e.p === H); if (!t) break; if (e.what === 'legs' || e.what === 'drain') flush(); if (slot) (slot.pays = slot.pays || []).push(t); else out.push({ cls: 'meter ' + (e.p === H ? 'you' : 'him'), html: '<div class="m">' + esc(t) + '</div>' }); break; }
-      case 'CONTEST': if (slot) slot.res = e.res === 'FULL' ? 'stopped it' : e.res === 'PARTIAL' ? 'took some off' : e.fit ? 'beaten' : 'wrong answer'; break;
+      case 'CONTEST': if (slot) { slot.cres = e.res; slot.fit = e.fit; } break;
       case 'CRIT': if (slot) slot.crit = true; break;
       case 'DMG':
         if (slot && turn) {
           const attacker = (e.p === H) === turn.mine;
-          if (attacker) { slot.out = e.d > 0 ? (slot.crit ? 'CRIT ' : 'HIT ') + e.d : 'blocked'; if (e.d > 0) slot.good = turn.mine, slot.bad = !turn.mine; }
-          else slot.res = (slot.res || 'stopped it') + ', hit back ' + e.d;
+          if (attacker) { slot.dmg = e.d; slot.out = e.d > 0 ? (slot.crit ? 'CRIT ' : 'HIT ') + e.d : 'blocked'; if (e.d > 0) slot.good = turn.mine, slot.bad = !turn.mine; }
+          else slot.back = (slot.back || 0) + e.d;
         }
         break;
-      case 'MISS': if (slot) slot.out = 'missed (' + e.hit + '%)'; break;
-      case 'FAILED': if (slot) slot.out = 'failed (' + e.ch + '%)'; break;
-      case 'FIZZLE': if (slot) slot.out = 'fizzled'; break;
-      case 'CONTROL_OK': if (slot) slot.out = e.sub != null ? 'sub ' + e.sub + '/3' : e.pos ? (POS[e.pos] || e.pos).toLowerCase() : 'worked'; break;
-      case 'BAITED': if (slot) slot.out = 'he bit: +1 momentum'; break;
+      case 'MISS': if (slot) { slot.miss = true; slot.out = 'missed (' + e.hit + '%)'; } break;
+      case 'FAILED': if (slot) { slot.failed = true; slot.out = 'failed (' + e.ch + '%)'; } break;
+      case 'CONTROL_OK': if (slot) { slot.ok = true; slot.out = C[e.card] && C[e.card].kind === 'SUB' ? 'sub ' + e.sub + '/3' : e.pos ? (POS[e.pos] || e.pos).toLowerCase() : 'worked'; } break;
+      case 'BAITED': if (slot) { slot.baited = true; slot.out = turn && turn.mine ? 'he bit: +1 momentum' : 'you bit: +1 his momentum'; } break;
       case 'KNOCKDOWN': flush(); out.push({ cls: 'big', html: 'KNOCKDOWN · ' + (e.p === H ? 'he is down' : 'you are down') }); break;
       case 'LIMPING': flush(); out.push({ cls: 'big', html: (e.p === H ? 'YOU ARE' : 'HE IS') + ' LIMPING' }); break;
       case 'REF_STANDUP': flush(); out.push({ cls: 'big', html: 'REFEREE: STAND UP' }); break;
@@ -79,7 +113,10 @@ export function logLines(log, upto, U) {
       case 'END': flush(); break;
     }
   }
-  flush();
+  // the trailing card is still open (his question pending) when nothing but a Read / the answer prompt follows its SLOT
+  let open = !!slot && !slot.fizz;
+  if (open) for (let i = n - 1; i >= 0 && log[i].t !== 'SLOT'; i--) if (!PENDING.has(log[i].t)) { open = false; break; }
+  flush(open);
   return out;
 }
 export function logHTML(log, upto, U) {

@@ -86,7 +86,7 @@ export const HOW_TO_PLAY = [
   ['WIN', 'Knock him out (his HEAD to 0), stop him (BODY or LEGS to 0), make him tap (a submission at 3), or win more rounds with the judges. 3 rounds.'],
   ['YOUR TURN', 'Click his head, body or legs on the stage to attack there, the floor to step, yourself to set up. Your cards go on the strip: 3 places, 3 points.'],
   ['CARDS', 'Each card costs points (gold) and breath (green). Out of breath = fatigue. You draw 2 a turn and keep 7.'],
-  ['GO', 'GO plays your strip left to right. Each card can land, miss, be answered, or fizzle if the fight moved.'],
+  ['GO', 'GO (or Space) plays your strip left to right. Each card can land, miss, be answered, or fizzle if the fight moved. To pass, click PASS: Space with an empty strip does nothing.'],
   ['HIS TURN', 'His cards show as ?. You see only ATTACK or NO ATTACK. You have ONE answer for his whole turn: use it, or TAKE IT and wait for a bigger attack.'],
   ['READ', 'Click a ? to Read it and see the exact card. After a Read, the right answer card (not Basic Cover) is a sure stop and hits him back. Earn Reads with Study Him.'],
   ['STATUS', 'Damage brings statuses (rattled, winded, limping, gassed). Hover anything - every word and number explains itself.'],
@@ -136,17 +136,33 @@ export const RES = {
   WORKS: { name: 'WORKS %', does: 'The chance a takedown, clinch, sweep or submission step succeeds if he does not stop it.', get: '' },
   FITS: { name: 'FITS / STOPS', does: 'You cannot see his card. FITS: the chance your answer is the right kind for it (a parry stops punches, not takedowns). STOPS: the chance it stops the attack fully. Read the ? first to know.', get: '' },
   STOPS: { name: 'STOP CHANCE', does: 'Against the card you see: the chance your answer stops it fully, or only partly (less damage). SURE STOP: after a Read the right answer always stops it. +N BACK: damage your answer does to his head.', get: '' },
-  GO: { name: 'GO / PASS', does: 'GO plays the cards on your strip, left to right. Each can still miss, be answered, or fizzle (do nothing) if the fight moved. PASS plays nothing this turn.', get: '' },
+  GO: { name: 'GO / PASS', does: 'GO plays the cards on your strip, left to right. Each can still miss, be answered, or fizzle (do nothing) if the fight moved. PASS plays nothing this turn (a click only: Space never passes).', get: '' },
   TAKE: { name: 'TAKE IT', does: 'Do not answer this attack. Your one answer stays for a later attack of this turn.', get: '' },
   GOON: { name: 'GO ON', does: 'Let this card play. It is not an attack, so there is nothing to answer.', get: '' },
   FLOG: { name: 'FIGHT LOG', does: 'Every card played, by whom, and what it did. HE = him, YOU = you. Scroll to see older turns.', get: '' },
   CAGE: { name: 'CAGE PRESSURE', does: 'On the cage he cannot step back at 3; Cage Cut cards need it.', get: 'Cage Cut and landed pushes; stepping off or Pivot Out takes it away.' },
 };
-// Why a committed card did nothing when it came up (FIZZLE): two or three words.
-export function fizzleWhy(c, at, range, sta) {
-  if (!c.source_positions.includes(at)) return 'FIGHT MOVED';
-  if (c.ranges.length && (at === 'STANDING' || at === 'CLINCH') && !c.ranges.includes(at === 'CLINCH' ? 'CLOSE' : range)) return 'OUT OF RANGE';
-  if (sta < c.sta) return 'TOO TIRED';
-  return 'NOT POSSIBLE';
+// Why a committed card did nothing when it came up (FIZZLE), in a few plain words (REVIEWFIX1 D5: every fizzle names why).
+// at = where the card's owner was (posOf), range / sta / mom from the snapshot of that moment.
+const GROUNDED = (p) => /_(TOP|BOTTOM)$/.test(p);
+export function fizzleWhy(c, at, range, sta, mom = 9) {
+  const src = c.source_positions;
+  if (!src.includes(at)) {
+    const feet = src.some((x) => x === 'STANDING' || x === 'CLINCH'), ground = src.some(GROUNDED);
+    if (GROUNDED(at) && !ground) return 'the fight went to the ground';
+    if (!GROUNDED(at) && !feet) return 'already back on the feet';
+    if (at === 'CLINCH' && !src.includes('CLINCH')) return 'tied up in the clinch';
+    if (at === 'STANDING' && !src.includes('STANDING')) return 'the clinch was broken';
+    if (GROUNDED(at)) return 'the position changed: ' + (POS[at.replace(/_(TOP|BOTTOM)$/, '')] || at).toLowerCase() + (at.endsWith('_TOP') ? ', on top' : ', underneath');
+    return 'the fight moved';
+  }
+  if (c.ranges.length && range && (at === 'STANDING' || at === 'CLINCH') && !c.ranges.includes(at === 'CLINCH' ? 'CLOSE' : range)) return 'out of range - ' + range.toLowerCase() + ', needs ' + c.ranges.join(' or ').toLowerCase();
+  if (c.kind === 'MOVE' && c.dir === 'CLOSER') return 'already close';
+  if (c.kind === 'MOVE' && c.dir === 'AWAY') return 'already far';
+  if ((c.mom || 0) > mom) return 'not enough momentum';
+  if (sta < c.sta) return 'too tired';
+  if ((c.requires_status || []).includes('CAGE_PRESSURE')) return 'not on the cage';
+  if (c.kind === 'GROUND' || c.kind === 'ESCAPE') return 'already there';
+  return 'too tired or not possible from there';
 }
 export const METHOD = { KO: 'KNOCKOUT', TKO_BODY: 'TKO - BODY', TKO_LEGS: 'TKO - LEGS', SUBMISSION: 'SUBMISSION', DECISION: 'DECISION', DRAW: 'DRAW' };

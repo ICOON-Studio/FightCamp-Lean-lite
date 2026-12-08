@@ -12,6 +12,7 @@ const V := preload("res://scripts/rules/mmaduel/MDView.gd")
 const DEF := preload("res://scripts/rules/mmaduel/MDBotDef.gd")
 const G15 := preload("res://scripts/rules/mmaduel/MDGuard.gd")
 const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
+const W := preload("res://scripts/ui/mmaduel/PCWords.gd")
 
 
 ## the two projections check_plan walks (every roll succeeds / fails), after the cards already on the strip
@@ -209,20 +210,74 @@ static func why_not(st: Dictionary, pi: int, plan: Array, iid: int) -> String:
 		return "once a fight"
 	var p: Dictionary = projections(st, pi, plan)[0]
 	var at: String = S.pos_of(p, pi)
+	# REVIEWFIX1 D6: these reasons are read where the strip leaves you, so with cards on the strip they say so
+	var r: String = _why_place(p, pi, c, at)
+	if r == "":
+		return "not now"
+	return r + (" after strip" if not plan.is_empty() and strip_moves(r) else "")
+
+
+## the reasons a strip card can change (where you stand, the range, your breath) - only these get "after strip" (options.mjs STRIP_MOVES)
+static func strip_moves(r: String) -> bool:
+	if r.begins_with("needs momentum") or r.begins_with("needs the cage") or r.begins_with("needs him knocked"):
+		return false
+	for k in ["needs", "on the", "not in", "pass his", "too tired", "already"]:
+		if r.begins_with(k):
+			return true
+	return false
+
+
+## REVIEWFIX1 D4: a card refused for where you are names what it needs, in the position box's own words (web/options.mjs posNeed)
+static func _grounded(x: String) -> bool:
+	return x.ends_with("_TOP") or x.ends_with("_BOTTOM")
+
+
+static func pos_need(c: Dictionary, at: String) -> String:
+	var src: Array = c.source_positions
+	if src.has("OVER_DOWNED"):
+		return "needs him knocked down"
+	if src.has("KNOCKED_DOWN"):
+		return "only when you are down"
+	var g: bool = false
+	var top: Array = []
+	var bot: bool = false
+	for x in src:
+		if _grounded(str(x)):
+			g = true
+		if str(x).ends_with("_TOP"):
+			top.append(str(x).trim_suffix("_TOP"))
+		if str(x).ends_with("_BOTTOM"):
+			bot = true
+	var s: bool = src.has("STANDING")
+	var cl: bool = src.has("CLINCH")
+	if not g:
+		if at == "CLINCH" and s:
+			return "not in the clinch"
+		return "needs the clinch" if cl and not s else "on the feet only"
+	if not s and not cl and not _grounded(at):
+		return "on the ground only"
+	if not top.is_empty() and not bot and at.ends_with("_BOTTOM"):
+		return "needs you on top"
+	if bot and top.is_empty() and at.ends_with("_TOP"):
+		return "needs you underneath"
+	var past: bool = not top.is_empty()
+	for x in top:
+		if ["OPEN_GUARD", "CLOSED_GUARD"].has(x):   # from half guard or better = "past his guard" seen from open / closed guard
+			past = false
+	if past and (at == "OPEN_GUARD_TOP" or at == "CLOSED_GUARD_TOP"):
+		return "pass his guard first"
+	var names: Array = []
+	for x in src:
+		if _grounded(str(x)):
+			var nm2: String = str(W.pos_name(str(x).trim_suffix("_TOP").trim_suffix("_BOTTOM"))).to_lower()
+			if not names.has(nm2):
+				names.append(nm2)
+	return "needs " + " or ".join(names.slice(0, 2)) + (" or better" if names.size() > 2 else "")
+
+
+static func _why_place(p: Dictionary, pi: int, c: Dictionary, at: String) -> String:
 	if not c.source_positions.has(at):
-		var g: bool = false
-		var all_top: bool = true
-		for x in c.source_positions:
-			if str(x).contains("_TOP") or str(x).contains("_BOTTOM"):
-				g = true
-			if not str(x).ends_with("_TOP"):
-				all_top = false
-		var s: bool = c.source_positions.has("STANDING")
-		if s and not g:
-			return "on the feet only"
-		if g and not s:
-			return "from on top" if all_top else "on the ground"
-		return "not from here"
+		return pos_need(c, at)
 	var pl: String = "CLOSE" if p.clinch else p.range
 	if not c.ranges.is_empty() and (at == "STANDING" or at == "CLINCH") and not c.ranges.has(pl):
 		return "needs " + " or ".join(c.ranges)
@@ -238,7 +293,7 @@ static func why_not(st: Dictionary, pi: int, plan: Array, iid: int) -> String:
 		return "already close"
 	if c.kind == "MOVE" and c.get("dir") == "AWAY":
 		return "already far"
-	return "not now"
+	return ""
 
 
 ## the slots a Read may uncover now: the card resolving now or a later one, not uncovered yet

@@ -1,0 +1,37 @@
+{
+ "D1_log_his_card": {
+  "cut": [],
+  "log": [
+   "HIS TURN",
+   "HE Hip Escape closed guard",
+   "HE Technical Stand-Up standing",
+   "HE ATTACK ?"
+  ]
+ },
+ "D4_guard_top_refusal": {
+  "cut": [],
+  "log": [
+   "YOU Study Him",
+   "HIS TURN",
+   "HE Hip Escape failed (68%)",
+   "HE Scissor Sweep fizzled: the position changed: open guard, underneath"
+  ]
+ },
+ "D5_fizzle_line": {
+  "cut": [],
+  "log": [
+   "HIS TURN",
+   "HE Single Leg failed (68%) your Basic Cover: beaten",
+   "HE Basic Ground Strike head fizzled: already back on the feet"
+  ]
+ },
+ "D6_after_strip": {
+  "cut": [],
+  "log": [
+   "HIS TURN",
+   "HE Focus",
+   "HE Low Kick legs HIT 1 your Basic Cover (read): took some off",
+   "HE Recover Breath"
+  ]
+ }
+}

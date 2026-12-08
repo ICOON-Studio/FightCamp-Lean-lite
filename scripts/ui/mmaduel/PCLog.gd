@@ -22,61 +22,126 @@ static func pay_words(e: Dictionary, mine: bool):
 	return Y + t if t != null else null
 
 
-## [{cls, bb}] - the page's lines (cls: turn you / him, good, bad, big, round, meter)
-static func lines(log: Array, upto: int, u) -> Array:
+## REVIEWFIX1 (S608, web/flog.mjs answerWord): one outcome a card - his answer's word reads with what the card did
+static func answer_word(slot: Dictionary, rc) -> String:
+	if slot.has("gres"):
+		return slot.gres
+	if slot.get("baited", false):
+		return "fooled by the feint"
+	var w: String
+	var cres = slot.get("cres")
+	if cres == null:
+		w = "no effect"
+	elif cres == "FAIL":
+		w = "beaten" if slot.get("fit", false) else "wrong answer"
+	elif slot.get("miss", false):
+		w = "not needed - it missed"
+	elif slot.get("failed", false) or slot.get("ok", false):
+		w = "made it harder"
+	elif slot.has("dmg") and int(slot.dmg) > 0:
+		w = "took some off"
+	elif slot.has("dmg"):
+		w = "blocked it"
+	else:
+		var blocks: bool = rc != null and rc.get("reaction") != null and (rc.reaction.get("kind") == "BLOCK" or rc.reaction.get("kind") == "COVER")
+		w = "took some off" if blocks or cres == "PARTIAL" else "stopped it"
+	return w + (", hit back " + str(slot.back) if int(slot.get("back", 0)) > 0 else "")
+
+
+## [{cls, bb}] - the page's lines (cls: turn you / him, good, bad, big, round, meter). REVIEWFIX1: (D1) his card shows only once
+## it resolves or as "Read: <card>" - before that "ATTACK ?" / "NO ATTACK ?"; (D2/D3) one outcome a card, never an empty word;
+## (D5) a fizzled card gets its own line with why; (D8) a pass at 0 breath says so. snaps: the screen's per-event snapshots.
+static func lines(log: Array, upto: int, u, snaps = null) -> Array:
 	var H: int = u.human
 	var C: Dictionary = u.C.cards
+	if snaps == null and u.get("snaps") != null:
+		snaps = u.snaps
 	var out: Array = []
-	var ctx: Dictionary = {"turn": null, "slot": null}
+	var ctx: Dictionary = {"turn": null, "slot": null, "start": null}
 	var nm := func(id) -> String:
 		return W.nm(C[id]) if C.has(id) else str(id)
-	var flush := func():
+	var n: int = mini(upto, log.size())
+	var flush := func(open: bool):
 		var slot = ctx.slot
 		var turn = ctx.turn
 		if slot == null:
 			return
 		var c = C.get(slot.id)
 		var atk: bool = c != null and c.tell == "ATTACK" and c.kind != "FEINT"
+		var mine: bool = turn != null and turn.mine
+		var who: String = K.bb("YOU" if mine else "HE", 16, K.YOU_T if mine else K.HIM_T) + " "
+		if open and not mine:   # D1: his card has not resolved yet - only what the board shows
+			var read: bool = turn != null and turn.read.has(slot.k)
+			var what: String = ("Read: " + nm.call(slot.id)) if read else (("ATTACK" if c != null and c.tell == "ATTACK" else "NO ATTACK") + " ?")
+			out.append({"cls": "him", "bb": who + what, "right": "", "subs": []})
+			ctx.slot = null
+			return
+		if not slot.has("out") and slot.get("cres") != null and slot.cres != "FAIL" and not slot.has("gres"):
+			slot.out = "stopped"
 		var ans: String = ""
 		if slot.has("react"):
-			ans = ("your " if slot.react.p == H else "his ") + nm.call(slot.react.card) + (" (read)" if slot.react.read else "") + ": " + str(slot.get("res", ""))
-		elif atk and turn != null:
+			ans = ("your " if slot.react.p == H else "his ") + nm.call(slot.react.card) + (" (read)" if slot.react.read else "") + ": " + answer_word(slot, C.get(slot.react.card))
+		elif atk and turn != null and not slot.get("fizz", false):
 			if turn.answered:
-				ans = "no answer: he had used his one answer" if turn.mine else "no answer: you had used your one answer"
+				ans = "no answer: he had used his one answer" if mine else "no answer: you had used your one answer"
 			else:
-				ans = "he did not answer" if turn.mine else "you did not answer"
-		var mine: bool = turn != null and turn.mine
+				ans = "he did not answer" if mine else "you did not answer"
 		var res_col: Color = K.MUT
 		if slot.get("good", false):
 			res_col = Color("#e6e9ee")
 		elif slot.get("bad", false):
 			res_col = K.DMG
-		var bb: String = K.bb("YOU" if mine else "HE", 16, K.YOU_T if mine else K.HIM_T) + " " + nm.call(slot.id) + (K.cl(" " + ZW[slot.zone], K.MUT) if slot.zone != null else "")
-		var right: String = K.cl(slot.out, res_col) if slot.has("out") else ""
+		var bb: String = who + nm.call(slot.id) + (K.cl(" " + ZW[slot.zone], K.MUT) if slot.zone != null else "")
+		var fz: bool = slot.get("fizz", false)   # the game's result column is 150 px: a fizzle's reason goes on its own line
+		var right: String = K.cl(slot.out, res_col) if slot.has("out") and not fz else ""
 		var subs: Array = []
+		if fz:
+			subs.append(K.cl(slot.out, K.WHY, 13))
 		if ans != "":
 			subs.append(K.cl(ans, K.WHY, 13))
 		if slot.has("soak"):
-			subs.append(K.cl(("your" if slot.soakP == H else "his") + " Guard took " + str(slot.soak) + (" (a takedown / sub " + str(slot.ctrl) + " harder)" if slot.has("ctrl") else "") + " · " + str(slot.left) + " left", K.GUARD, 13))
+			subs.append(K.cl(("your" if slot.soakP == H else "his") + " Guard took " + str(slot.soak) + (" (a takedown " + str(slot.ctrl) + " harder)" if slot.has("ctrl") else "") + " · " + str(slot.left) + " left", K.GUARD, 13))
 		for t in slot.get("pays", []):
 			subs.append(K.cl(t, K.GOLD, 13))
 		out.append({"cls": "you" if mine else "him", "bb": bb, "right": right, "subs": subs})
 		ctx.slot = null
-	for i in mini(upto, log.size()):
+	var slot_at := func(k: int, id) -> Dictionary:
+		var x2 = ctx.turn.cards[k] if ctx.turn != null and k < ctx.turn.cards.size() else null
+		return {"id": id if id != null else (x2[0] if x2 != null else "?"), "zone": x2[1] if x2 != null and x2.size() > 1 and x2[1] != "" else null, "k": k}
+	for i in n:
 		var e: Dictionary = log[i]
 		match e.t:
+			"START":
+				ctx.start = e
 			"COMMIT":
-				flush.call()
+				flush.call(false)
 				var mine2: bool = e.p == H
 				var cards: Array = []
 				for x in str(e.get("cards", "")).split(" ", false):
 					cards.append(x.split(":"))
-				ctx.turn = {"mine": mine2, "cards": cards, "answered": false}
-				out.append({"cls": "turn", "bb": K.bb(("YOUR TURN" if mine2 else "HIS TURN") + ("" if not cards.is_empty() else " · passed"), 16, K.YOU_T if mine2 else K.HIM_T)})
+				ctx.turn = {"mine": mine2, "cards": cards, "answered": false, "k": -1, "read": {}}
+				var st0 = ctx.start
+				var dry: String = ""
+				if cards.is_empty() and st0 != null and st0.p == e.p and int(st0.sta) == 0:   # D8: the rules let him rest; the bot chose to pass
+					dry = " with 0 breath" if mine2 else " with 0 breath (he rests)"
+				out.append({"cls": "turn", "bb": K.bb(("YOUR TURN" if mine2 else "HIS TURN") + ("" if not cards.is_empty() else " · passed" + dry), 16, K.YOU_T if mine2 else K.HIM_T)})
 			"SLOT":
-				flush.call()
-				var x2 = ctx.turn.cards[e.k] if ctx.turn != null and e.k < ctx.turn.cards.size() else null
-				ctx.slot = {"id": x2[0] if x2 != null else "?", "zone": x2[1] if x2 != null and x2.size() > 1 and x2[1] != "" else null}
+				flush.call(false)
+				ctx.slot = slot_at.call(int(e.k), e.card)
+				if ctx.turn != null:
+					ctx.turn.k = int(e.k)
+			"FIZZLE":   # D5: no SLOT comes before a fizzle - the card gets its own line, with why
+				flush.call(false)
+				var k2: int = (ctx.turn.k + 1) if ctx.turn != null else 0
+				if ctx.turn != null:
+					ctx.turn.k = k2
+				ctx.slot = slot_at.call(k2, e.card)
+				ctx.slot.fizz = true
+				var sn = snaps[i] if snaps != null and i < snaps.size() else null
+				ctx.slot.out = "fizzled: " + W.fizzle_why(C[e.card], str(e.at), sn.range if sn != null else null, int(sn.f[e.p].sta) if sn != null else 99, int(sn.f[e.p].mom) if sn != null else 9)
+			"READ":
+				if ctx.turn != null:
+					ctx.turn.read[int(e.k)] = true
 			"REACT":
 				if ctx.slot != null:
 					ctx.slot.react = {"p": e.p, "card": e.card, "read": e.read}
@@ -84,7 +149,7 @@ static func lines(log: Array, upto: int, u) -> Array:
 						ctx.turn.answered = true
 			"GUARD_SET":
 				if ctx.slot != null and e.by != "passive":
-					ctx.slot.res = "up (" + str(e.n) + ")"
+					ctx.slot.gres = "up (" + str(e.n) + ")"
 			"GUARD_SOAK":
 				if ctx.slot != null:
 					ctx.slot.soak = int(ctx.slot.get("soak", 0)) + e.d
@@ -96,7 +161,7 @@ static func lines(log: Array, upto: int, u) -> Array:
 				var t = pay_words(e, e.p == H)
 				if t != null:
 					if e.what == "legs" or e.what == "drain":
-						flush.call()
+						flush.call(false)
 					if ctx.slot != null:
 						if not ctx.slot.has("pays"):
 							ctx.slot.pays = []
@@ -105,7 +170,8 @@ static func lines(log: Array, upto: int, u) -> Array:
 						out.append({"cls": "meter", "bb": K.cl(t, K.GOLD, 13)})
 			"CONTEST":
 				if ctx.slot != null:
-					ctx.slot.res = "stopped it" if e.res == "FULL" else ("took some off" if e.res == "PARTIAL" else ("beaten" if e.fit else "wrong answer"))
+					ctx.slot.cres = e.res
+					ctx.slot.fit = e.fit
 			"CRIT":
 				if ctx.slot != null:
 					ctx.slot.crit = true
@@ -113,42 +179,54 @@ static func lines(log: Array, upto: int, u) -> Array:
 				if ctx.slot != null and ctx.turn != null:
 					var attacker: bool = (e.p == H) == ctx.turn.mine
 					if attacker:
+						ctx.slot.dmg = e.d
 						ctx.slot.out = (("CRIT " if ctx.slot.get("crit", false) else "HIT ") + str(e.d)) if e.d > 0 else "blocked"
 						if e.d > 0:
 							ctx.slot.good = ctx.turn.mine
 							ctx.slot.bad = not ctx.turn.mine
 					else:
-						ctx.slot.res = str(ctx.slot.get("res", "stopped it")) + ", hit back " + str(e.d)
+						ctx.slot.back = int(ctx.slot.get("back", 0)) + e.d
 			"MISS":
 				if ctx.slot != null:
+					ctx.slot.miss = true
 					ctx.slot.out = "missed (" + str(e.hit) + "%)"
 			"FAILED":
 				if ctx.slot != null:
+					ctx.slot.failed = true
 					ctx.slot.out = "failed (" + str(e.ch) + "%)"
-			"FIZZLE":
-				if ctx.slot != null:
-					ctx.slot.out = "fizzled"
 			"CONTROL_OK":
 				if ctx.slot != null:
-					ctx.slot.out = ("sub " + str(e.sub) + "/3") if e.get("sub") != null else (W.pos_name(e.pos).to_lower() if e.get("pos") else "worked")
+					ctx.slot.ok = true
+					var is_sub: bool = C.has(e.card) and C[e.card].kind == "SUB"
+					ctx.slot.out = ("sub " + str(e.sub) + "/3") if is_sub else (W.pos_name(e.pos).to_lower() if e.get("pos") else "worked")
 			"BAITED":
 				if ctx.slot != null:
-					ctx.slot.out = "he bit: +1 momentum"
+					ctx.slot.baited = true
+					ctx.slot.out = "he bit: +1 momentum" if ctx.turn != null and ctx.turn.mine else "you bit: +1 his momentum"
 			"KNOCKDOWN":
-				flush.call()
+				flush.call(false)
 				out.append({"cls": "big", "bb": K.cl("KNOCKDOWN · " + ("he is down" if e.p == H else "you are down"), K.GOLD)})
 			"LIMPING":
-				flush.call()
+				flush.call(false)
 				out.append({"cls": "big", "bb": K.cl(("YOU ARE" if e.p == H else "HE IS") + " LIMPING", K.GOLD)})
 			"REF_STANDUP":
-				flush.call()
+				flush.call(false)
 				out.append({"cls": "big", "bb": K.cl("REFEREE: STAND UP", K.GOLD)})
 			"ROUND_END":
-				flush.call()
+				flush.call(false)
 				out.append({"cls": "round", "bb": "[center]" + K.bb("END OF ROUND " + str(e.r), 16, K.MUT) + "[/center]"})
 			"END":
-				flush.call()
-	flush.call()
+				flush.call(false)
+	# the trailing card is still open (his question pending) when nothing but a Read / the answer prompt follows its SLOT
+	var open: bool = ctx.slot != null and not ctx.slot.get("fizz", false)
+	if open:
+		var j: int = n - 1
+		while j >= 0 and log[j].t != "SLOT":
+			if log[j].t != "READ" and log[j].t != "RXOPP":
+				open = false
+				break
+			j -= 1
+	flush.call(open)
 	return out
 
 

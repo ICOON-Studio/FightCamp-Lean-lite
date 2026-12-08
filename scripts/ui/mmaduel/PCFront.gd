@@ -233,15 +233,15 @@ func _main() -> void:
 	sh.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	body.add_child(sh)
 	var tl: Array = _title(body, Vector2(110, 84), 900, 92, 122, 0)
-	for i in T4.MAIN.size():
-		var m: Dictionary = T4.MAIN[i]
+	for i in MENU.size():
+		var m: Dictionary = MENU[i]
 		var it := preload("res://scripts/ui/mmaduel/PCMenuItem.gd").new()
 		it.setup(self, i, m)
 		body.add_child(it)
 		_items.append(it)
 	focus = 0
-	for i in T4.MAIN.size():
-		if T4.MAIN[i].id == "fight":
+	for i in MENU.size():
+		if MENU[i].id == "fight":
 			focus = i
 	_layout_items(false)
 	preload("res://scripts/ui/mmaduel/PCFrontParts.gd").face(self, body)
@@ -259,6 +259,23 @@ func _main() -> void:
 			_items[i].enter(0.12 + i * 0.055)
 
 
+## REVIEWFIX1 D9 (Ziva, REVIEW608: the .exe opened on the shelved old title): the .exe opens on this menu; its last line, CAREER
+## (the page's says SOON), leads to the game's title - the gym career and the older prototypes, shelved.
+var MENU: Array = menu_items()
+
+
+static func menu_items() -> Array:
+	var out: Array = []
+	for m in T4.MAIN:
+		var x: Dictionary = m.duplicate()
+		if x.id == "career":
+			x.erase("locked")
+			x.name = "GYM CAREER"
+			x.line = "The gym career and the older prototypes (shelved): the game's title screen."
+		out.append(x)
+	return out
+
+
 func _layout_items(anim: bool) -> void:
 	var y: float = 372.0
 	for i in _items.size():
@@ -268,7 +285,7 @@ func _layout_items(anim: bool) -> void:
 
 
 func hover_item(i: int) -> void:
-	if i != focus and not T4.MAIN[i].get("locked", false):
+	if i != focus and not MENU[i].get("locked", false):
 		focus = i
 		_layout_items(true)
 		_snd("ui_click", 0.25)
@@ -296,6 +313,9 @@ func go(id: String) -> void:
 		"help":
 			_snd("ui_click", 0.7)
 			host.show_help(true)
+		"career":   # D9: back to the game's title (the gym career)
+			_snd("ui_click", 0.7)
+			host.queue_free()
 		"settings", "news":
 			_snd("ui_click", 0.7)
 			wipe(func(): open(id))
@@ -425,14 +445,14 @@ func _input(e: InputEvent) -> void:
 			click_intro()
 	elif screen == "main":
 		if k == KEY_DOWN or k == KEY_UP:
-			var n: int = T4.MAIN.size()
+			var n: int = MENU.size()
 			focus = (focus + (1 if k == KEY_DOWN else n - 1)) % n
-			while T4.MAIN[focus].get("locked", false):
+			while MENU[focus].get("locked", false):
 				focus = (focus + (1 if k == KEY_DOWN else n - 1)) % n
 			_layout_items(true)
 			_snd("ui_click", 0.25)
 		elif k in [KEY_ENTER, KEY_SPACE, KEY_KP_ENTER]:
-			go(T4.MAIN[focus].id)
+			go(MENU[focus].id)
 		elif k == KEY_ESCAPE:
 			host.queue_free()   # the game's title (the page is a tab)
 		else:

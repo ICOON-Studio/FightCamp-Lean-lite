@@ -69,6 +69,29 @@ func build(main: Node) -> void:
 	MenuFx.slam(logo)
 	MenuFx.arrive(items, 0.42, 0.06)
 	load("res://scripts/ui/fight4/Fight4WatchPick.gd").from_args(main)   # FIGHTNET2: watch=<link> on the command line
+	if opens_on_fight(OS.get_cmdline_user_args(), DisplayServer.get_name()):
+		_booted = true
+		_open_pc.call_deferred(main)
+
+
+## REVIEWFIX1 D9 (Ziva, REVIEW608: "the build opens on the shelved old game's title (12 items, 9 dimmed)"): the game opens
+## straight on Puncher's Chance's own front end (intro -> its menu); this title stays under it and comes back from that menu's
+## last line, GYM CAREER, or Esc. Once a run only; never for a headless test, a test jump, a watch link or `-- oldtitle`.
+static var _booted := false
+
+
+static func opens_on_fight(args: PackedStringArray, display: String) -> bool:
+	if _booted or display == "headless":
+		return false
+	for a in args:
+		if a == "oldtitle" or a.begins_with("jump=") or a.begins_with("watch=") or a.begins_with("click="):
+			return false
+	return true
+
+
+static func _open_pc(main: Node) -> void:
+	if is_instance_valid(main):
+		main.add_child(load("res://scenes/mmaduel/PunchersChance.tscn").instantiate())
 
 
 ## A shelved line: the same plate, faded (S603).

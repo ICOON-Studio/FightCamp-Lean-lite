@@ -151,7 +151,7 @@ static func apply(u, ev: Dictionary, s: Dictionary, quiet: bool) -> void:
 			if k >= 0:
 				D.cur = _at(P, k)
 				D.curK = k
-				D.stamps[D.cur] = {"txt": "FIZZLED · " + W.fizzle_why(u.C.cards[ev.card], ev.at, s.range, s.f[ev.p].sta), "cls": "miss"}
+				D.stamps[D.cur] = {"txt": "FIZZLED · " + W.fizzle_why(u.C.cards[ev.card], ev.at, s.range, s.f[ev.p].sta, s.f[ev.p].mom).to_upper(), "cls": "miss"}
 		"CONTROL_OK":
 			_control_ok(u, ev, quiet)
 		"BAITED":

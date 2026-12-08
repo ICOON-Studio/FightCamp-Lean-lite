@@ -194,7 +194,7 @@ static func left(holder: Control, u, s: Dictionary, q) -> void:
 		_btns(holder, [["BACK", u.act_cb("cancelpick"), "ghost"]])
 		return
 	if u.msg != null:
-		_title(v, TX.TARGET[u.msg.target])
+		_title(v, TX.TARGET.get(u.msg.target, "YOUR TURN"))
 		_line(v, u.msg.text, 16, K.WHY)
 		_hint(v, st, pi, u, true)
 		return

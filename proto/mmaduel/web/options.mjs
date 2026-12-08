@@ -2,6 +2,7 @@
 // reactOptions, the Read rule of resolveSlot) and every number is odds.mjs (oddsFor, contestOdds, reactionScore,
 // attackForContest, staCost) on the engine's own projection. No second formula: check_web.mjs (b) and (c) prove it.
 import { cloneState, pmod, opp, posOf, pinned, pressured } from '../engine/v12/state.mjs';
+import { POS } from './words.mjs';
 import { cardOf, oddsFor, staCost, placeOK, reactionFits, reactionScore, attackForContest, contestOdds, rxOdds, blockFull, isBlock,
   familyOf, canPlay } from '../engine/v12/odds.mjs';
 import { checkPlan, take, width } from '../engine/v12/turn.mjs';
@@ -119,10 +120,31 @@ export function whyNot(st, pi, plan, iid) {
   if (c.once_round && f.onceRound.includes(c.id)) return 'once a round';
   if (c.once_fight && f.onceFight.includes(c.id)) return 'once a fight';
   const p = projections(st, pi, plan)[0], at = posOf(p, pi);
-  if (!c.source_positions.includes(at)) {
-    const g = c.source_positions.some((x) => x.includes('_TOP') || x.includes('_BOTTOM')), s = c.source_positions.includes('STANDING');
-    return s && !g ? 'on the feet only' : g && !s ? (c.source_positions.every((x) => x.endsWith('_TOP')) ? 'from on top' : 'on the ground') : 'not from here';
-  }
+  // REVIEWFIX1 D6: these reasons are read where the strip leaves you, so with cards on the strip they say so
+  const r = whyPlace(p, pi, c, at);
+  return r ? r + (plan.length && STRIP_MOVES.test(r) ? ' after strip' : '') : 'not now';
+}
+// REVIEWFIX1 D4: a card refused for where you are names what it needs, in the position box's own words
+// (POS names; "you on top" / "he is on top"), never "from on top" while the box says "you on top".
+const GROUND_POS = (x) => /_(TOP|BOTTOM)$/.test(x);
+// the reasons a strip card can change (where you stand, the range, your breath) - only these get "after strip"
+export const STRIP_MOVES = /^(needs (?!momentum|the cage|him knocked)|on the|not in|pass his|too tired|already)/;
+const IN_GUARD = ['OPEN_GUARD', 'CLOSED_GUARD'];   // a card from half guard or better is "past his guard" seen from open / closed guard
+export function posNeed(c, at) {
+  const src = c.source_positions, g = src.some(GROUND_POS), s = src.includes('STANDING'), cl = src.includes('CLINCH');
+  if (src.includes('OVER_DOWNED')) return 'needs him knocked down';
+  if (src.includes('KNOCKED_DOWN')) return 'only when you are down';
+  if (!g) return at === 'CLINCH' && s ? 'not in the clinch' : cl && !s ? 'needs the clinch' : 'on the feet only';
+  if (!s && !cl && !GROUND_POS(at)) return 'on the ground only';
+  const top = src.filter((x) => x.endsWith('_TOP')).map((x) => x.replace('_TOP', '')), bot = src.filter((x) => x.endsWith('_BOTTOM'));
+  if (top.length && !bot.length && at.endsWith('_BOTTOM')) return 'needs you on top';
+  if (bot.length && !top.length && at.endsWith('_TOP')) return 'needs you underneath';
+  if (top.length && !top.some((x) => IN_GUARD.includes(x)) && /^(OPEN|CLOSED)_GUARD_TOP$/.test(at)) return 'pass his guard first';
+  const names = [...new Set(src.filter(GROUND_POS).map((x) => (POS[x.replace(/_(TOP|BOTTOM)$/, '')] || x).toLowerCase()))];
+  return 'needs ' + names.slice(0, 2).join(' or ') + (names.length > 2 ? ' or better' : '');
+}
+function whyPlace(p, pi, c, at) {
+  if (!c.source_positions.includes(at)) return posNeed(c, at);
   const pl = p.clinch ? 'CLOSE' : p.range;
   if (c.ranges.length && (at === 'STANDING' || at === 'CLINCH') && !c.ranges.includes(pl)) return 'needs ' + c.ranges.join(' or ');
   if (c.retreat && pinned(p, pi)) return 'back on the cage';
@@ -131,7 +153,7 @@ export function whyNot(st, pi, plan, iid) {
   if (p.f[pi].sta < staCost(p, pi, c)) return 'too tired';
   if (c.kind === 'MOVE' && c.dir === 'CLOSER') return 'already close';
   if (c.kind === 'MOVE' && c.dir === 'AWAY') return 'already far';
-  return 'not now';
+  return null;
 }
 
 // ---- his turn: the Read and the answer

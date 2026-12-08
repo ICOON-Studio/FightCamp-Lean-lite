@@ -205,7 +205,7 @@ function apply(ev, s, quiet) {
     case 'FIZZLE': {
       finishSlot(s);
       const k = P ? P.cards.findIndex((x) => x.fizzled && !D.stamps[x.start]) : -1;
-      if (k >= 0) { D.cur = at(k); D.curK = k; D.stamps[D.cur] = { txt: 'FIZZLED · ' + fizzleWhy(U.C.cards[ev.card], ev.at, s.range, s.f[ev.p].sta), cls: 'miss' }; }
+      if (k >= 0) { D.cur = at(k); D.curK = k; D.stamps[D.cur] = { txt: 'FIZZLED · ' + fizzleWhy(U.C.cards[ev.card], ev.at, s.range, s.f[ev.p].sta, s.f[ev.p].mom).toUpperCase(), cls: 'miss' }; }
       break;
     }
     case 'CONTROL_OK': {
@@ -256,7 +256,7 @@ function header(s, q) {
 function badge(s, q) {
   const H = U.human, R = U.R;
   let pos = s.kd ? 'KNOCKDOWN' : s.ground ? POS[s.ground.pos].toUpperCase() : s.clinch ? 'CLINCH' : 'STANDING';
-  let sub = s.kd ? (s.kd.down === H ? 'you are down' : 'he is down') : s.ground ? (s.ground.top === H ? 'you on top' : 'he is on top') : s.clinch ? 'close: knees, throws, the cage' : s.range.toLowerCase() + ' range';
+  let sub = s.kd ? (s.kd.down === H ? 'you are down' : 'he is down') : s.ground ? (s.ground.top === H ? 'you on top' : 'he is on top') + (/GUARD$/.test(s.ground.pos) ? (s.ground.top === H ? ', in his guard' : ', in your guard') : '') : s.clinch ? 'close: knees, throws, the cage' : s.range.toLowerCase() + ' range';
   let extra = '';
   if (s.sub) extra += '<div data-tip="res:SUB" class="bsub ' + (s.sub.att === H ? 'you' : 'him') + '">' + (s.sub.att === H ? 'YOUR ' : 'HIS ') + (s.sub.type === 'ARM' ? 'ARM LOCK' : 'CHOKE') + ' <b>' + s.sub.progress + '/' + R.subMax + '</b></div>';
   if (s.cage.on >= 0 && s.cage.n > 0) extra += '<div class="bsub" data-tip="res:CAGE">' + (s.cage.on === H ? 'YOU ARE' : 'HE IS') + ' ON THE CAGE <b>' + s.cage.n + '/3</b></div>';
@@ -310,7 +310,7 @@ function noneWhy(st, pi, t) {
     if (c.kind === 'REACTION' || seen.has(c.id) || !(c.zones.length ? c.zones : [null]).some((z) => targetOf(c, z) === t)) continue;
     seen.add(c.id); out.push('<b>' + c.name + '</b> ' + whyNot(st, pi, U.draft, iid));
   }
-  return out.length ? 'Nothing reaches now:<br>' + out.slice(0, 4).join('<br>') : 'No card for this in your hand.';
+  return out.length ? (U.draft.length ? 'After your strip, nothing reaches here:<br>' : 'Nothing reaches now:<br>') + out.slice(0, 4).join('<br>') : 'No card for this in your hand.';
 }
 function goLines(st, pi, draft) {
   const out = {}; let x = 0;
@@ -374,7 +374,10 @@ function onKey(e) {
     e.preventDefault();
     if (U.busy) { U.skip = true; return; }
     const q = U.q;
-    if (q && q.t === 'commit') return onClick({ target: { closest: () => ({ dataset: { act: 'go' } }) } });
+    if (q && q.t === 'commit') {   // REVIEWFIX1 D7: Space plays a strip; with an empty strip it does nothing - PASS is a click
+      if (!U.draft.length) { U.msg = { text: 'Your strip is empty: Space does nothing. To pass, click PASS.' }; return rerender(); }
+      return onClick({ target: { closest: () => ({ dataset: { act: 'go' } }) } });
+    }
     if (q && q.t === 'read' && q.st.plan.cards[q.k].tell !== 'ATTACK') return answer(null);
   }
   if (e.code === 'Escape' && U.q && U.q.t === 'commit') { U.pickT = null; U.focus = -1; U.handOpen = false; U.msg = null; rerender(); }

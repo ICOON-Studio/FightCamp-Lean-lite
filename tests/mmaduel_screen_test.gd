@@ -82,6 +82,7 @@ func _main() -> void:
 	ok(u2.v15 and u2.holders.pYou.size.y == 162.0, "TEST 1.5: the panels grow one row (162)")
 	u2.queue_free()
 	await _mmaport4()
+	await load("res://tests/mmaduel_screen_fix1.gd").new().run(self)   # REVIEWFIX1 (S608): the REVIEW608 defects
 	print("MMADUEL SCREEN: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures > 0 else 0)
 
@@ -290,8 +291,8 @@ func _mmaport4() -> void:
 	var names: Array = []
 	for it in f._items:
 		names.append(it.data.name)
-	ok(names == ["FIGHT", "THE GAUNTLET", "HOW TO PLAY", "SETTINGS", "WHAT'S NEW", "CAREER"], "the main menu items, the page's order: " + str(names))
-	ok(T4.MAIN[5].get("locked", false), "CAREER is locked")
+	ok(names == ["FIGHT", "THE GAUNTLET", "HOW TO PLAY", "SETTINGS", "WHAT'S NEW", "GYM CAREER"], "the main menu items, the page's order: " + str(names))
+	ok(not f.MENU[5].get("locked", false), "REVIEWFIX1 D9: the last line, GYM CAREER, leads to the game's title (the page's CAREER is SOON)")
 	ok(f.body.find_child("FightThisBout", true, false) != null, "the face-off card: FIGHT THIS BOUT")
 	f.go("settings")
 	await process_frame
@@ -459,3 +460,4 @@ func _gauntlet(u) -> void:
 	ok(g.scene == "deck" and g.run.deck.size() == before + 1 and u.gaunt_ov.find_child("Changed", true, false) != null, "TAKE: the deck grows by one, NEW marked")
 	g.act("fight")
 	ok(u.st != null and u.st.over == null and u.st.decks[0].has(id), "FIGHT BOUT 2 starts with the new card in the deck")
+
