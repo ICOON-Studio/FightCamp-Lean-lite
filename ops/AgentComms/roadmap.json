@@ -5667,7 +5667,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-08 02:41 board_sync",
+  "updated": "2026-12-08 03:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -6171,13 +6171,25 @@
     "state": "LANDED - Claude collects"
    },
    {
-    "title": "The puncher's chance as a rule, measured: 3 versions v today's rules (your 'Yes, measure it')",
-    "who": "Opus 5.5 console worker (PC, tab c2 of S608, wt/answer2 branch comeback1)",
+    "title": "Two answers on his turn: measured against today's rules",
+    "who": "Opus 5.5 console worker (PC, tab c5 of S607, wt/answer2 branch answer2)",
+    "started": "2026-12-08T00:10",
+    "run": "ANSWER2"
+   },
+   {
+    "title": "Critics play and rate the current build: Fable (PC), Ziva (the .exe in the editor), Arena (the online page)",
+    "who": "Fable c3 / Ziva / Arena",
     "started": "2026-12-08",
-    "run": "COMEBACK1"
+    "run": "REVIEW608"
    }
   ],
   "next": [
+   {
+    "id": "ANSWER3",
+    "who": "console worker",
+    "title": "A Read earns a second answer (your 'Read earns a second'): the Boxer fix, then on the page and in the game",
+    "after": "COMEBACK1"
+   },
    {
     "id": "ANIM30A",
     "who": "console worker",
@@ -7371,6 +7383,10 @@
     {
      "text": "COMEBACK1 running (c2)",
      "who": "agent"
+    },
+    {
+     "text": "Critics rate the build (3)",
+     "who": "agent"
     }
    ],
    "next": [
@@ -7477,6 +7493,10 @@
     {
      "text": "Your filming: round start, cage",
      "who": "operator"
+    },
+    {
+     "text": "ANSWER3: Read earns 2nd answer",
+     "who": "agent"
     }
    ],
    "session": "S608",

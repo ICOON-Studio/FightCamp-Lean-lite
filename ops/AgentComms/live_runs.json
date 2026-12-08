@@ -395,7 +395,7 @@
   },
   "ANSWER2": {
    "id": "ANSWER2",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c5 of S607, wt/answer2 branch answer2)",
    "started": "2026-12-08T00:10",
@@ -406,14 +406,54 @@
   },
   "MMAPORT4": {
    "id": "MMAPORT4",
-   "status": "paused",
+   "status": "running",
    "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c6 of S607, wt/mmaport4 branch mmaport4)",
-   "started": "2026-12-08T00:45",
+   "agent": "Opus 5.5 console worker (PC, tab c1 of S608, wt/mmaport4 branch mmaport4)",
+   "started": "2026-12-08T02:30",
    "eta": "6-10 h",
    "title": "The game catches up with the page: front end, art, sound, holo look, the show, the options fix, the Gauntlet",
    "brief": "ops/research/TASK_MMAPORT4.md",
    "note": "owner S607: 'update everything so everything is synced and we stick to the latest design ... do the same for the exe' | run 1 stopped 1:42 (memory 89% with ArcheAge, E: 11.8 GB): 2 commits saved on mmaport4 (MDRun tested; the rest WIP). Restarts when ArcheAge closes, without the 2D frame import (addendum 2)"
+  },
+  "COMEBACK1": {
+   "id": "COMEBACK1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c2 of S608, wt/answer2 branch comeback1)",
+   "started": "2026-12-08T03:08",
+   "eta": "3-6 h",
+   "title": "The puncher's chance as a rule, measured (Q-436 'Yes, measure it')",
+   "brief": "ops/research/TASK_COMEBACK1.md"
+  },
+  "REVIEW608_FABLE": {
+   "id": "REVIEW608_FABLE",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Fable 5.2 console worker (PC, tab c3 of S608, main, docs/review608 only)",
+   "started": "2026-12-08T03:20",
+   "eta": "1-3 h",
+   "title": "Play and rate the current build (page + .exe stills), 10/10 list + drawing",
+   "brief": "ops/research/TASK_REVIEW608.md"
+  },
+  "REVIEW608_ZIVA": {
+   "id": "REVIEW608_ZIVA",
+   "status": "running",
+   "seat": "ziva",
+   "agent": "Ziva (editor hidden on wt/ZIVA_LEAN branch ziva/review608, chat 'Review608 Ziva Game Critique' at 127.0.0.1:7012)",
+   "started": "2026-12-08T03:21",
+   "eta": "1-2 h",
+   "title": "Play the .exe's Puncher's Chance in the editor and rate it",
+   "brief": "ops/research/TASK_REVIEW608.md"
+  },
+  "REVIEW608_ARENA": {
+   "id": "REVIEW608_ARENA",
+   "status": "running",
+   "seat": "arena",
+   "agent": "Arena agent (cloud, chat 01a2533f-35bc-72cf-8831-89fec1d471c7, Claude's own Chrome window)",
+   "started": "2026-12-08T03:35",
+   "eta": "1-2 h",
+   "title": "Play the online page and rate it (answer in chat)",
+   "brief": "ops/research/TASK_REVIEW608.md"
   }
  },
  "codex_budget": {

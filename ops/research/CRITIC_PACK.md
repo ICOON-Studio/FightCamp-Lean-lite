@@ -460,7 +460,7 @@ The gym on Home has people in it: the club's fighters and members, working at eq
 
 SANDBOX (S412): the player runs any gym with any boxers, men or women. Never write about one boxer as the story, and never a fixed he or she in text or mockups.
 
-## Added S597: THE CARD FIGHT ("Puncher's Chance", the fight the player plays at every booked bout)
+## REPLACED S606-S608 (kept for history; the current fight is the next section): THE S597 CARD FIGHT
 Read from the code (proto/twohands/core/fight4_rules.mjs; the .exe twin scripts/rules/fight4/*.gd, kept 0-diff by a match test).
 The owner plays every booked bout of his gym in it (S596 "Yes, I play them"); the old auto fight is only a test tool now.
 - SHAPE: 3 rounds x 10 exchanges. A 9-tile line; the men start each round at Mid. Head 80, body 35, stamina 10 (cardio adds).
@@ -484,3 +484,34 @@ The owner plays every booked bout of his gym in it (S596 "Yes, I play them"); th
   player beats the best no-read habit. A rule that adds only a filter, not a decision, does not raise depth.
 - OPEN ROUNDS ON IT (S597): DEFENCE (block by body part + COVER, round 4), MATCH31 (Agonia match / 31 bust, critics), HIDDEN1 (show
   less of his lead), KICKFIGHT1 (kickboxing deck in the career), PROGRESS2 (cards that grow with training, sports that unlock).
+
+
+## Added S608: PUNCHER'S CHANCE NOW - THE GAME THAT IS BUILT (this replaces the S597 card fight above)
+Read from the code (proto/mmaduel/engine: rules_v14.json = LIVE 1.4, rules_v15.json = TEST 1.5, rulings.json = the owner's
+rulings on top; the page proto/mmaduel/web; the .exe port scripts/rules/mmaduel + its HUD). The game is now a one-on-one MMA card
+duel (a deckbuilder fight). The gym career is SHELVED (dimmed on the title) - do not judge anything by fit to a gym sim.
+- WHERE IT RUNS: (1) the web test page v0.607.5 (online https://punchers-chance-test.onrender.com/mmaduel/web/mmaduel.html, on the
+  PC http://127.0.0.1:8797/mmaduel/web/mmaduel.html) - BUILT: intro, main menu, settings, pause, HOW TO PLAY, EDIT HUD, HINT, rules
+  picker, rendered fighters in a ring, card paintings, sounds, the bout as a show (tale of the tape, round cards, hit effects, five
+  finishes), THE GAUNTLET (one fighter, 8 bouts up a ladder, a reward scene after each: pick 1 of 3 cards or pay to remove one).
+  (2) the Windows .exe of 8 Dec (title -> PUNCHER'S CHANCE) - BUILT at the page's v0.607.1 level: the same rules, HUD, HINT, EDIT
+  HUD, HOW TO PLAY; drawn stick-figure fighters on a plain cage stage; NO intro/menus, art, sounds, show or gauntlet yet (being ported).
+- FOUR FIGHTERS (pick yours and his): Pressure Boxer, Range Kickboxer, Chain Wrestler, BJJ Technician. Stats 1-5: power, speed,
+  accuracy, wrestling, grappling, defense, cardio, composure. Each has a signature meter (TEST 1.5): Combo chain (boxer), Chop
+  (kickboxer), Control (wrestler), Submission threat (BJJ). 71 cards across the decks.
+- WIN: head to 0 = KO; body or legs to 0 = TKO; a submission at 3 = tap; else 3 rounds to the judges.
+- YOUR TURN: click his head, body or legs on the stage to attack there, the floor to step (range Long / Mid / Close, clinch, ground),
+  yourself to set up (Recover Breath, Focus, Study Him). The cards go on a strip of 3 places (owner ruling: 3 places, 3 points).
+  Each card costs points and breath; out of breath = fatigue. Draw 2 a turn, keep 7. GO plays the strip left to right; a card
+  lands, misses, is answered, or fizzles if the fight moved. Every option shows its odds (hit %, damage).
+- HIS TURN: his cards show as ?; you see only ATTACK or NO ATTACK. ONE answer for his whole turn (an answer card or Basic Cover),
+  or TAKE IT and wait for a bigger attack. READ: click a ? to see the exact card; after a Read the right answer card is a sure stop
+  and hits him back. Reads: start with 1, at most 3, earn more with Study Him.
+- STATUSES: rattled, winded, limping, gassed, cage. Momentum (0-3) pays for power cards. TEST 1.5 adds the Guard (a pool that soaks
+  several hits) and the signature meters.
+- POSITIONS: standing (3 ranges), clinch, cage, ground (guard, half guard, mount, back...); the page shows the ground from above.
+- OPPONENT: a computer bot (LOOKAHEAD: plans its strip by searching; GREEDY in tests). HINT (off by default) shows the bot's pick for you.
+- MEASURED BY: 10 release gates on a bot instrument (fighters' win rates, finishes 45-60%, Read premium, the best fixed plan cannot
+  farm the game, strikers v grapplers, thinking v greedy). AGREED, NOT BUILT: a comeback rule (being measured), a Read earning a
+  second answer (owner yes, needs a Boxer fix), the 3D fight at UFC 6 quality (animation library started), a career after the
+  fighter scale-up.
