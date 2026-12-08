@@ -1778,6 +1778,13 @@
       "status": "queued",
       "queued": "2026-11-23T07:40",
       "note": "nightly 11-23: plan_templates t_turn edge and matchmaking_bots (smart vs hard, scouting stoppages) red; bisect DMGCLASS2 / STEPPAY3 / MOODREAD1; measurement only"
+    },
+    {
+      "task": "NIGHTRED609",
+      "seat": "claude",
+      "status": "queued",
+      "queued": "2026-12-08T07:30",
+      "note": "nightly 12-08: palette_guard red - ~280 raw colours in the Puncher's Chance port (scripts/ui/mmaduel); same values into Palette.gd; start after the running mmaduel work merges"
     }
   ]
 }

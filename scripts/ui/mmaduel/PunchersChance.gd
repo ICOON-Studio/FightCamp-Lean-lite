@@ -48,6 +48,7 @@ func _ready() -> void:
 	mat.size = Vector2(1920, 490)
 	add_child(mat)
 	stage.mat = mat
+	stage.gart = art.ground
 	K.box(self, Rect2(0, 640, 1920, 440), Color("#0a0f18"), Color("#1d2a40"), [0, 2, 0, 0])
 	for pc in TX.PIECES:
 		var h := Control.new()
@@ -259,8 +260,10 @@ func render(s: Dictionary, qq) -> void:
 	HUD.mid(holders.mid, s, self)
 	stage.draw_state(s, human)
 	art.set_state(s, human)
-	arena.visible = s.ground == null
-	art.cam().modulate.a = 0.0 if s.ground != null else 1.0
+	var gart: bool = art.ground != null and art.ground.ok   # GROUNDART1B: our men on the ground (PCGround owns the side camera then)
+	arena.visible = s.ground == null or gart
+	if not gart:
+		art.cam().modulate.a = 0.0 if s.ground != null else 1.0
 	var armed: bool = qq != null and qq.t == "commit" and not auto
 	stage.arm(armed)
 	if armed:

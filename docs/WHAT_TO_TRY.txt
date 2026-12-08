@@ -1,3 +1,10 @@
+S608 build 3 (8 Dec, morning) - THE GROUND IS OUR TWO FIGHTERS (game = page v0.608.1)
+H1. A takedown, a throw or a guard pull: you see our two men go down while the camera turns smoothly from the side to straight
+    above; on the ground they hold and move between positions (guards, half guard, side control, mount, back); on the stand-up
+    the camera comes back down to the side just as smoothly. No cut, no fade.
+H2. Still rough: moves between positions are poses sliding into poses; the bridge escape is a scramble, not a roll; the follow-
+    down after a knockdown starts standing.
+
 S608 build 2 (8 Dec, morning) - THE CRITICS' DEFECTS FIXED (page v0.607.6, the same in the game)
 G1. His hidden card no longer shows in the fight log: an open slot reads "HE ATTACK ?" until it plays or you Read it.
 G2. One outcome a card (no "missed" + "stopped it" on the same card), no "undefined"; a fooled answer says "fooled by the feint".

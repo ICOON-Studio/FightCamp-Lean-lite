@@ -341,9 +341,12 @@ func _test_code() -> void:
 					_check(SoundBank.has(id), "%s plays '%s': a known event" % [path, id])
 				elif path == F4_SOUND and arg in ["id", "BED"]:
 					continue   # NIGHTRED598: the card fight's own lookup - its ids are checked by _test_f4_sound below
+				elif path == PC_SOUND and arg == "id":
+					continue   # Nightly 12-08: Puncher's Chance's _snd(id) wrapper - its ids are checked by _test_pc_sound below
 				else:
 					_check(path.ends_with("FightSfx.gd") and arg.begins_with("resolve_move("), "%s plays a computed id (%s)" % [path, arg])
 	_test_f4_sound(seen)
+	_test_pc_sound(seen)
 	print("SOUND_IDS played by the code: %s" % str(seen.keys()))
 	_check(seen.size() >= 10, "the scan saw the code's calls (%d ids)" % seen.size())
 	var was: int = SfxScript.ensure().played.get("ui_click", 0)
@@ -385,6 +388,28 @@ func _test_f4_sound(seen: Dictionary) -> void:
 	for id in ids:
 		seen[id] = true
 		_check(SoundBank.has(id), "%s plays '%s': a known event" % [F4_SOUND, id])
+
+
+## Nightly 12-08: Puncher's Chance (MMAPORT3/4) plays through PCFront._snd(id), which hands id to Sfx.play. Every id
+## any of its scripts hands that wrapper is a _snd("...") literal, and each must be a known event - the literal bar above.
+const PC_SOUND := "res://scripts/ui/mmaduel/PCFront.gd"
+
+
+func _test_pc_sound(seen: Dictionary) -> void:
+	var ids := {}
+	var any := RegEx.create_from_string("\\b_snd\\(([^,)]*)")
+	for path in _gd_files("res://scripts/ui/mmaduel"):
+		for line in FileAccess.get_file_as_string(path).split("\n"):
+			if line.strip_edges().begins_with("#") or line.strip_edges().begins_with("func _snd("):
+				continue
+			for m in any.search_all(line):
+				var arg := m.get_string(1).strip_edges()
+				_check(arg.begins_with("\"") and arg.ends_with("\""), "%s hands _snd a computed id (%s)" % [path, arg])
+				ids[arg.trim_prefix("\"").trim_suffix("\"")] = true
+	_check(ids.size() >= 3, "Puncher's Chance's sound ids were read (%d)" % ids.size())
+	for id in ids:
+		seen[id] = true
+		_check(SoundBank.has(id), "%s plays '%s': a known event" % [PC_SOUND, id])
 
 
 func _gd_files(dir: String) -> Array:

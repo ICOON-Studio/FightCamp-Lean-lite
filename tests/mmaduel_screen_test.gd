@@ -21,6 +21,7 @@ const BOARD := preload("res://scripts/ui/mmaduel/PCBoard.gd")
 const SETTINGS := "user://pc_test_settings.json"
 const NOT_IN_GAME := ["teep", "low_kick"]   # the page has teep runs; the game imports no frames (MMAPORT4 addendum 2)
 const LAYOUT := "user://pc_test_layout.json"
+const GROUND := preload("res://tests/mmaduel_ground_checks.gd")
 
 var checks := 0
 var failures := 0
@@ -80,6 +81,7 @@ func _main() -> void:
 		u2.answer(u2.ghost.answer(u2.st, MDRules.pending(u2.st)))
 	ok(guard, "TEST 1.5: the Guard is offered as an answer")
 	ok(u2.v15 and u2.holders.pYou.size.y == 162.0, "TEST 1.5: the panels grow one row (162)")
+	await GROUND.run(self, u2)   # GROUNDART1B (S608): the ground on our men, the camera side -> top -> side
 	u2.queue_free()
 	await _mmaport4()
 	await load("res://tests/mmaduel_screen_fix1.gd").new().run(self)   # REVIEWFIX1 (S608): the REVIEW608 defects

@@ -4,19 +4,21 @@ extends Control
 ## flipbooks, the one-man layer answers, the walk home, the think loop), in front of our ring picture (ring_bg_c) placed as the page's
 ## #ringbg. Each card the log resolves plays its clip (scene_for = stage_art.mjs sceneFor, the clip table = clips.mjs CLIPS via
 ## PCText4); the screen goes on at the clip's contact frame. Standing / clinch / knockdown only: the ground is the mat from above
-## (PCMat). The ring is scaled 640 / 700 and placed so a picture lands where the page's 640 px #ring box puts it (RX 1318, top 128).
+## (PCMat). GROUNDART1B: the ground is our men too (PCGround, the page's GroundArt), PCMat only its fallback. The ring is scaled 640 / 700 and placed so a picture lands where the page's 640 px #ring box puts it (RX 1318, top 128).
 ## Nothing is written on or near the men.
 
 const Ring := preload("res://scripts/ui/fight4/Fight4Ring.gd")
 const Set := preload("res://scripts/ui/fight4/Fight4Set.gd")
 const Lay := preload("res://scripts/ui/fight4/Fight4Layers.gd")
 const T4 := preload("res://scripts/ui/mmaduel/PCText4.gd")
+const Ground := preload("res://scripts/ui/mmaduel/PCGround.gd")
 const RX := 1318.0                 # the page's ring box: its right edge (frame x), top 128, 640 px for 480 picture units
 const TOP := 128.0
 const PX := 640.0 / 480.0
 const ALT := {"slipped": "missed", "rolled": "missed", "short": "missed", "ko": "landed", "checked": "blocked"}
 
 var ring = null
+var ground = null                # PCGround: our men on the ground, the camera inside their frames
 var on := true
 var want: Dictionary = {}
 var kd_run := ""
@@ -54,6 +56,7 @@ func build(pace: float) -> void:
 	gt.width = 4
 	gt.height = 128
 	var sh := TextureRect.new()
+	sh.name = "Shade"
 	sh.texture = gt
 	sh.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	sh.stretch_mode = TextureRect.STRETCH_SCALE
@@ -75,6 +78,9 @@ func build(pace: float) -> void:
 	ring.scale = Vector2(s, s)
 	ring.position = Vector2(RX - 640.0 - (960.0 - Ring.MEN / 2.0) * s, TOP - Ring.MEN_TOP * s)
 	ring.pace = pace
+	ground = Ground.new()
+	add_child(ground)
+	ground.setup(self, pace)
 
 
 func cam() -> Control:
@@ -112,6 +118,16 @@ static func man_box(s: Dictionary, human: int, seat: int) -> Rect2:
 # ---- the waiting picture
 func set_state(s: Dictionary, human: int) -> void:
 	var w: Dictionary = {"ground": 1} if s.ground != null else ({"kd": 1, "down": col_of(s.kd.down, human)} if s.kd != null else ({"clinch": 1} if s.clinch else {"d": int(T4.RANGE_D.get(s.range, 2))}))
+	# GROUNDART1B: going down, moving on the ground, standing up - the run plays in the clip queue (after the clip before it)
+	var gj: Dictionary = ground.job_for(ground.last_s, s, human) if ground != null and ground.ok else {}
+	if ground != null:
+		ground.last_s = s
+	if not gj.is_empty():
+		want = w
+		kd_run = ""
+		clinch_run = ""
+		enqueue({"ground": gj})
+		return
 	if w == want:
 		return
 	var prev: Dictionary = want
@@ -195,6 +211,10 @@ func _play(job: Dictionary) -> void:
 	var no: int = job.no
 	var cue := func(): contact_no = maxi(contact_no, no)
 	ring.pace = (1.0 / maxf(0.25, speed)) if ring.pace > 0.0 else 0.0
+	if job.has("ground"):
+		cue.call()
+		await ground.play(job.ground)
+		return
 	if job.has("answer"):
 		var P: Dictionary = Lay.answer_plan(job.answer.att, job.answer.def, int(job.answer.d), {})
 		if not P.has("miss"):

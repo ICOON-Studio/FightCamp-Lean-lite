@@ -29,6 +29,10 @@ var art_on := false
 var fig: Array = []               # [blue box, red box] of FIG for the state shown ([] = the stick men's zones)
 var mat = null
 var ground_on := false
+## GROUNDART1B: our rendered men on the ground (PCArt.ground, PCGround): the click zones from the hold's own joints (stage.mjs
+## drawGroundZones, stage_mat.mjs matZones); the mat from above only when the ground pictures fail
+var gart = null
+var gz := false
 
 
 func _ready() -> void:
@@ -78,6 +82,19 @@ func draw_state(s: Dictionary, hum: int) -> void:
 	ground_on = s.ground != null
 	if mat != null:
 		mat.draw_state(s, hum)
+	var z: Dictionary = gart.zones_for(str(s.ground.pos), "blue" if int(s.ground.top) == hum else "red") if ground_on and gart != null and gart.ok else {}
+	gz = not z.is_empty()
+	if mat != null:
+		mat.visible = gart == null or not gart.ok   # the mat from above is only the fallback: it never shows (nor tilts away) beside our men
+	if gz:
+		var kz: String = "gart" + str(s.ground)
+		if kz != key:
+			key = kz
+			joints = [null, null]
+			joints[hum] = z.blue
+			joints[1 - hum] = z.red
+			queue_redraw()
+		return
 	var fk: String = "" if not art_on or s.ground != null or s.kd != null else ("clinch" if s.clinch else str(T4.RANGE_D.get(s.range, 2)))
 	fig = [] if fk == "" else [T4.FIG[fk].blue, T4.FIG[fk].red]
 	var C: Dictionary = compose(s)
@@ -109,15 +126,16 @@ func enable(targets: Dictionary) -> void:
 
 ## short strike lines where a hit lands + a small shake of the man hit. No glow.
 func hit(victim: int, zone: String, big: bool = false) -> void:
-	if ground_on and mat != null:
+	if ground_on and mat != null and not gz:
 		mat.hit(victim, zone, big)
 		return
-	if joints.is_empty() or art_on:   # the rendered clip shows the hit (MMAART1)
+	if joints.is_empty() or (art_on and not gz):   # the rendered clip shows the hit (MMAART1)
 		return
 	var j: Dictionary = joints[victim]
 	var at: Vector2 = j.h if zone == "HEAD" else (j.kf if zone == "LEGS" else (j.n + j.p) / 2.0)
 	fx.append({"at": at, "big": big, "t": _now()})
-	shake[victim] = _now()
+	if not gz:
+		shake[victim] = _now()
 	queue_redraw()
 
 
@@ -141,7 +159,12 @@ func _process(_d: float) -> void:
 
 # ---- drawing
 func _draw() -> void:
-	if ground_on:
+	if ground_on and not gz:
+		return
+	if gz:
+		if armed:
+			_hover_look()
+		_strikes(_now())
 		return
 	if not art_on:
 		_cage()
@@ -161,6 +184,10 @@ func _draw() -> void:
 		_figure(joints[p], TX.COL[0 if p == human else 1], off, a)
 	if armed:
 		_hover_look()
+	_strikes(t)
+
+
+func _strikes(t: float) -> void:
 	for e in fx:
 		var q2: float = clampf((t - e.t) / 0.5, 0.0, 1.0)
 		var n: int = 7 if e.big else 5
@@ -266,7 +293,15 @@ static func _art_head(b: Array) -> Array:
 	return ["c", Vector2(ART.RX - b[4] * ART.PX, ART.TOP - 150.0 + (b[1] + 0.1 * h) * ART.PX), 0.1 * h * ART.PX + 6.0]
 
 
+## stage_mat.mjs matZones: his head, body, legs on a man seen from above (or the whole man for 'self')
+static func _gz_shapes(j: Dictionary) -> Dictionary:
+	return {"head": [["c", j.h, 40.0]], "body": [["l", j.n, j.p, 96.0]],
+		"legs": [["l", j.hl, j.kl, 44.0], ["l", j.kl, j.fl, 38.0], ["l", j.hr, j.kr, 44.0], ["l", j.kr, j.fr, 38.0]]}
+
+
 func _him_shapes(j: Dictionary) -> Dictionary:
+	if gz:
+		return _gz_shapes(j)
 	if not fig.is_empty():
 		var b: Array = fig[1]
 		var h: float = b[3] - b[1]
@@ -277,6 +312,9 @@ func _him_shapes(j: Dictionary) -> Dictionary:
 
 
 func _self_shapes(j: Dictionary) -> Array:
+	if gz:
+		var g: Dictionary = _gz_shapes(j)
+		return g.legs + g.body + g.head
 	if not fig.is_empty():
 		var b: Array = fig[0]
 		return [_art_box(b, b[1] + 0.2 * (b[3] - b[1]), b[3], 0), _art_head(b)]
@@ -297,7 +335,7 @@ static func _in(sh: Array, m: Vector2) -> bool:
 
 ## the target under the mouse ("" = none), in the page's layering: his head, body, legs, then you, then the floor
 func target_at(m: Vector2) -> String:
-	if ground_on and mat != null:
+	if ground_on and mat != null and not gz:
 		return mat.target_at(m)
 	if joints.is_empty():
 		return ""
