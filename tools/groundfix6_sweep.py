@@ -151,13 +151,15 @@ def authored_path(pid: int) -> str:
     return p if os.path.exists(p) else ""
 
 
-def suggest(trace: str, base: str, out: str, position: bool, log: str) -> str:
+def suggest(trace: str, base: str, out: str, position: bool, log: str, uend: int = 0) -> str:
     cmd = [sys.executable, AUTHOR, "--suggest", trace]
     if base:
         cmd += ["--base", base]
     cmd += ["--out", out]
     if position:
         cmd += ["--pos", "1"]
+    if uend:
+        cmd += ["--uend", str(uend)]   # GROUNDFIX7: a move's last ORIGINAL keyframe index (the authored copy's count runs higher)
     p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, errors="replace")
     open(log, "a", encoding="utf-8").write(p.stdout + p.stderr)
     return p.stdout.strip()

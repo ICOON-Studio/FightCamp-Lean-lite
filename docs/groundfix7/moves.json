@@ -1,0 +1,9098 @@
+{
+ "passes_allowed": 3,
+ "note": "the moves whose ends are authored positions and which still failed on the positions alone; each traced and measured with those positions laid on",
+ "ids": [
+  673,
+  676,
+  681,
+  686,
+  690,
+  692,
+  694,
+  711,
+  734,
+  771,
+  827,
+  894,
+  911,
+  923,
+  927,
+  928,
+  935,
+  949,
+  971,
+  981,
+  982,
+  983,
+  987,
+  993,
+  999,
+  1004,
+  1005,
+  1043,
+  1045,
+  1064,
+  1067,
+  1109,
+  1144,
+  1159,
+  1203,
+  1212,
+  1249,
+  1282,
+  1341,
+  1344,
+  1369,
+  1391,
+  1392,
+  1490,
+  1539,
+  1601,
+  1602,
+  1605,
+  1609,
+  1656,
+  1695,
+  1698,
+  1734,
+  1740,
+  1741,
+  1743,
+  1748,
+  1767,
+  1774,
+  1797,
+  1849,
+  1874,
+  1882,
+  1950,
+  1979,
+  1982,
+  1984,
+  1996,
+  2009,
+  2010,
+  2043,
+  2054,
+  2071,
+  2074
+ ],
+ "rows": {
+  "618": {
+   "id": 618,
+   "from": 213,
+   "to": 119,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_618_base.json",
+     "parked": 0.059,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "shinL 0.60s"
+    },
+    {
+     "pass": true,
+     "state": "move_618.json",
+     "parked": 0.007,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 0.27s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.7 cm (forearmL 0.27s), pop 0.0 cm -> PASS",
+   "length_s": 2.76,
+   "key_times": [
+    0.0,
+    0.35,
+    0.53,
+    0.7,
+    1.02,
+    1.35,
+    1.99,
+    2.76
+   ],
+   "limbs": {
+    "forearmL": 0.7
+   },
+   "keys": 22,
+   "head_keys": 5,
+   "file": "assets/grapplemap/authored/618.json",
+   "seconds": 17.6
+  },
+  "619": {
+   "id": 619,
+   "from": 119,
+   "to": 201,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_619_base.json",
+     "parked": 0.074,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 1.43s"
+    },
+    {
+     "pass": true,
+     "state": "move_619.json",
+     "parked": 0.0,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": ""
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "length_s": 2.22,
+   "key_times": [
+    0.0,
+    0.38,
+    0.57,
+    0.76,
+    0.96,
+    1.16,
+    1.36,
+    1.56,
+    1.72,
+    1.89,
+    2.05,
+    2.22
+   ],
+   "limbs": {},
+   "keys": 35,
+   "head_keys": 7,
+   "file": "assets/grapplemap/authored/619.json",
+   "seconds": 16.8
+  },
+  "622": {
+   "id": 622,
+   "from": 2,
+   "to": 574,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_622_base.json",
+     "parked": 0.108,
+     "torso": 0.029,
+     "pop": 0.0,
+     "at": "thighL 1.87s"
+    },
+    {
+     "pass": false,
+     "state": "move_622.json",
+     "parked": 0.066,
+     "torso": 0.036,
+     "pop": 0.0,
+     "at": "face 1.57s"
+    },
+    {
+     "pass": false,
+     "state": "move_622.json",
+     "parked": 0.021,
+     "torso": 0.029,
+     "pop": 0.0,
+     "at": "thighL 1.43s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 2.9 cm, parked 2.1 cm (thighL 1.43s), pop 0.0 cm -> FAIL",
+   "length_s": 2.98,
+   "key_times": [
+    0.0,
+    0.76,
+    1.14,
+    1.52,
+    1.68,
+    1.84,
+    1.99,
+    2.15,
+    2.36,
+    2.57,
+    2.77,
+    2.98
+   ],
+   "limbs": {
+    "forearmL": 0.7,
+    "thighL": 2.1
+   },
+   "seconds": 25.1
+  },
+  "623": {
+   "id": 623,
+   "from": 150,
+   "to": 175,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_623_base.json",
+     "parked": 0.04,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighL 0.43s"
+    },
+    {
+     "pass": true,
+     "state": "move_623.json",
+     "parked": 0.017,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 0.37s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.7 cm (thighR 0.37s), pop 0.0 cm -> PASS",
+   "length_s": 2.79,
+   "key_times": [
+    0.0,
+    0.19,
+    0.38,
+    0.57,
+    0.76,
+    1.6,
+    2.16,
+    2.32,
+    2.48,
+    2.63,
+    2.79
+   ],
+   "limbs": {
+    "thighR": 1.7
+   },
+   "keys": 26,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/623.json",
+   "seconds": 17.0
+  },
+  "632": {
+   "id": 632,
+   "from": 236,
+   "to": 288,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_632_base.json",
+     "parked": 0.084,
+     "torso": 0.006,
+     "pop": 0.0,
+     "at": "head 2.70s"
+    },
+    {
+     "pass": false,
+     "state": "move_632.json",
+     "parked": 0.041,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 2.50s"
+    },
+    {
+     "pass": true,
+     "state": "move_632.json",
+     "parked": 0.018,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "head 2.70s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.8 cm (head 2.70s), pop 0.0 cm -> PASS",
+   "length_s": 4.79,
+   "key_times": [
+    0.0,
+    0.55,
+    1.33,
+    1.7,
+    2.06,
+    2.43,
+    2.79,
+    3.18,
+    3.57,
+    4.35,
+    4.79
+   ],
+   "limbs": {
+    "head": 1.8
+   },
+   "keys": 15,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/632.json",
+   "seconds": 26.2
+  },
+  "640": {
+   "id": 640,
+   "from": 255,
+   "to": 313,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_640_base.json",
+     "parked": 0.08,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "footL 3.97s"
+    },
+    {
+     "pass": false,
+     "state": "move_640.json",
+     "parked": 0.024,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "footR 3.93s"
+    },
+    {
+     "pass": true,
+     "state": "move_640.json",
+     "parked": 0.008,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 0.13s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.8 cm (forearmR 0.13s), pop 0.0 cm -> PASS",
+   "length_s": 6.59,
+   "key_times": [
+    0.0,
+    0.22,
+    0.44,
+    0.67,
+    0.89,
+    1.62,
+    2.45,
+    3.15,
+    3.49,
+    3.84,
+    3.97,
+    4.23,
+    4.36,
+    4.5,
+    4.64,
+    4.78,
+    4.91,
+    5.77,
+    6.59
+   ],
+   "limbs": {
+    "forearmR": 0.8
+   },
+   "keys": 43,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/640.json",
+   "seconds": 26.4
+  },
+  "731": {
+   "id": 731,
+   "from": 205,
+   "to": 336,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_731_base.json",
+     "parked": 0.049,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 1.93s"
+    },
+    {
+     "pass": true,
+     "state": "move_731.json",
+     "parked": 0.015,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 0.20s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.5 cm (forearmR 0.20s), pop 0.0 cm -> PASS",
+   "length_s": 2.35,
+   "key_times": [
+    0.0,
+    0.25,
+    0.49,
+    0.99,
+    1.68,
+    1.85,
+    2.02,
+    2.18,
+    2.35
+   ],
+   "limbs": {
+    "forearmR": 1.5
+   },
+   "keys": 19,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/731.json",
+   "seconds": 16.4
+  },
+  "736": {
+   "id": 736,
+   "from": 232,
+   "to": 150,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_736_base.json",
+     "parked": 0.131,
+     "torso": 0.052,
+     "pop": 0.0,
+     "at": "footL 1.63s"
+    },
+    {
+     "pass": false,
+     "state": "move_736.json",
+     "parked": 0.116,
+     "torso": 0.135,
+     "pop": 0.0,
+     "at": "upperarmR 1.60s"
+    },
+    {
+     "pass": false,
+     "state": "move_736.json",
+     "parked": 0.064,
+     "torso": 0.041,
+     "pop": 0.0,
+     "at": "forearmL 0.57s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 4.1 cm, parked 6.4 cm (forearmL 0.57s), pop 0.0 cm -> FAIL",
+   "length_s": 3.18,
+   "key_times": [
+    0.0,
+    0.19,
+    0.37,
+    0.56,
+    0.75,
+    0.98,
+    1.22,
+    1.45,
+    1.69,
+    1.85,
+    2.02,
+    2.19,
+    2.36,
+    3.18
+   ],
+   "limbs": {
+    "footL": 1.3,
+    "footR": 1.1,
+    "forearmL": 6.4,
+    "forearmR": 3.8,
+    "shinR": 1.0,
+    "thighR": 1.7,
+    "upperarmR": 0.5
+   },
+   "seconds": 25.6
+  },
+  "756": {
+   "id": 756,
+   "from": 280,
+   "to": 284,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_756_base.json",
+     "parked": 0.068,
+     "torso": 0.006,
+     "pop": 0.0,
+     "at": "forearmR 1.67s"
+    },
+    {
+     "pass": true,
+     "state": "move_756.json",
+     "parked": 0.006,
+     "torso": 0.006,
+     "pop": 0.0,
+     "at": "thighL 0.00s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.6 cm, parked 0.6 cm (thighL 0.00s), pop 0.0 cm -> PASS",
+   "length_s": 3.35,
+   "key_times": [
+    0.0,
+    0.25,
+    1.01,
+    1.25,
+    1.5,
+    1.74,
+    1.98,
+    2.32,
+    2.66,
+    3.35
+   ],
+   "limbs": {
+    "thighL": 0.6
+   },
+   "keys": 24,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/756.json",
+   "seconds": 17.3
+  },
+  "758": {
+   "id": 758,
+   "from": 188,
+   "to": 203,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_758_base.json",
+     "parked": 0.098,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 3.13s"
+    },
+    {
+     "pass": false,
+     "state": "move_758.json",
+     "parked": 0.064,
+     "torso": 0.039,
+     "pop": 0.0,
+     "at": "thighR 3.93s"
+    },
+    {
+     "pass": false,
+     "state": "move_758.json",
+     "parked": 0.047,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 3.17s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 4.7 cm (forearmR 3.17s), pop 0.0 cm -> FAIL",
+   "length_s": 6.25,
+   "key_times": [
+    0.0,
+    0.17,
+    0.34,
+    0.51,
+    0.68,
+    0.83,
+    1.29,
+    2.14,
+    2.27,
+    2.41,
+    2.55,
+    2.68,
+    2.84,
+    2.99,
+    3.15,
+    3.3,
+    3.56,
+    3.81,
+    4.07,
+    4.32,
+    4.59,
+    4.87,
+    5.14,
+    5.42,
+    5.63,
+    5.83,
+    6.25
+   ],
+   "limbs": {
+    "face": 0.5,
+    "forearmR": 4.7,
+    "thighL": 3.2,
+    "thighR": 1.1
+   },
+   "seconds": 28.2
+  },
+  "764": {
+   "id": 764,
+   "from": 206,
+   "to": 150,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_764_base.json",
+     "parked": 0.101,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 0.00s"
+    },
+    {
+     "pass": false,
+     "state": "move_764.json",
+     "parked": 0.066,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 0.97s"
+    },
+    {
+     "pass": false,
+     "state": "move_764.json",
+     "parked": 0.053,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmR 1.13s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 5.3 cm (upperarmR 1.13s), pop 0.0 cm -> FAIL",
+   "length_s": 2.84,
+   "key_times": [
+    0.0,
+    0.14,
+    0.27,
+    0.41,
+    0.55,
+    0.65,
+    0.76,
+    0.87,
+    0.98,
+    1.03,
+    1.09,
+    1.14,
+    1.2,
+    1.36,
+    1.52,
+    1.69,
+    1.85,
+    1.96,
+    2.08,
+    2.3,
+    2.44,
+    2.57,
+    2.71,
+    2.84
+   ],
+   "limbs": {
+    "forearmL": 2.9,
+    "forearmR": 3.9,
+    "thighL": 1.1,
+    "thighR": 1.0,
+    "upperarmR": 5.3
+   },
+   "seconds": 25.5
+  },
+  "794": {
+   "id": 794,
+   "from": 165,
+   "to": 150,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_794_base.json",
+     "parked": 0.064,
+     "torso": 0.003,
+     "pop": 0.0,
+     "at": "footL 1.17s"
+    },
+    {
+     "pass": false,
+     "state": "move_794.json",
+     "parked": 0.029,
+     "torso": 0.016,
+     "pop": 0.0,
+     "at": "thighR 0.67s"
+    },
+    {
+     "pass": true,
+     "state": "move_794.json",
+     "parked": 0.0,
+     "torso": 0.003,
+     "pop": 0.0,
+     "at": ""
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.3 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "length_s": 1.98,
+   "key_times": [
+    0.0,
+    0.2,
+    0.41,
+    0.61,
+    0.81,
+    1.0,
+    1.2,
+    1.39,
+    1.58,
+    1.68,
+    1.78,
+    1.98
+   ],
+   "limbs": {},
+   "keys": 39,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/794.json",
+   "seconds": 24.1
+  },
+  "847": {
+   "id": 847,
+   "from": 133,
+   "to": 534,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_847_base.json",
+     "parked": 0.074,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 0.57s"
+    },
+    {
+     "pass": false,
+     "state": "move_847.json",
+     "parked": 0.076,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 0.53s"
+    },
+    {
+     "pass": false,
+     "state": "move_847.json",
+     "parked": 0.04,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 0.40s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 4.0 cm (forearmR 0.40s), pop 0.0 cm -> FAIL",
+   "length_s": 1.21,
+   "key_times": [
+    0.0,
+    0.3,
+    0.6,
+    0.91,
+    1.21
+   ],
+   "limbs": {
+    "forearmL": 1.0,
+    "forearmR": 4.0,
+    "upperarmR": 2.0
+   },
+   "seconds": 24.3
+  },
+  "895": {
+   "id": 895,
+   "from": 233,
+   "to": 228,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_895_base.json",
+     "parked": 0.111,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmL 0.43s"
+    },
+    {
+     "pass": false,
+     "state": "move_895.json",
+     "parked": 0.083,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmL 0.40s"
+    },
+    {
+     "pass": false,
+     "state": "move_895.json",
+     "parked": 0.011,
+     "torso": 0.034,
+     "pop": 0.0,
+     "at": "upperarmR 2.07s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 3.4 cm, parked 1.1 cm (upperarmR 2.07s), pop 0.0 cm -> FAIL",
+   "length_s": 2.85,
+   "key_times": [
+    0.0,
+    0.16,
+    0.31,
+    0.47,
+    0.62,
+    0.77,
+    0.92,
+    1.07,
+    1.23,
+    1.43,
+    1.63,
+    1.84,
+    2.04,
+    2.24,
+    2.45,
+    2.85
+   ],
+   "limbs": {
+    "thighL": 0.7,
+    "upperarmR": 1.1
+   },
+   "seconds": 25.7
+  },
+  "907": {
+   "id": 907,
+   "from": 101,
+   "to": 284,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_907_base.json",
+     "parked": 0.138,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 2.07s"
+    },
+    {
+     "pass": false,
+     "state": "move_907.json",
+     "parked": 0.078,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 1.90s"
+    },
+    {
+     "pass": false,
+     "state": "move_907.json",
+     "parked": 0.034,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighL 0.93s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 3.4 cm (thighL 0.93s), pop 0.0 cm -> FAIL",
+   "length_s": 3.67,
+   "key_times": [
+    0.0,
+    0.84,
+    1.09,
+    1.33,
+    1.57,
+    1.81,
+    2.07,
+    2.32,
+    2.57,
+    2.82,
+    3.03,
+    3.25,
+    3.46,
+    3.67
+   ],
+   "limbs": {
+    "thighL": 3.4
+   },
+   "seconds": 24.7
+  },
+  "910": {
+   "id": 910,
+   "from": 287,
+   "to": 1,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_910_base.json",
+     "parked": 0.212,
+     "torso": 0.237,
+     "pop": 0.0,
+     "at": "thighR 2.23s"
+    },
+    {
+     "pass": false,
+     "state": "move_910.json",
+     "parked": 0.094,
+     "torso": 0.239,
+     "pop": 0.0,
+     "at": "thighR 2.87s"
+    },
+    {
+     "pass": false,
+     "state": "move_910.json",
+     "parked": 0.202,
+     "torso": 0.238,
+     "pop": 0.0,
+     "at": "thighR 2.63s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 23.8 cm, parked 20.2 cm (thighR 2.63s), pop 0.0 cm -> FAIL",
+   "length_s": 7.78,
+   "key_times": [
+    0.0,
+    0.25,
+    0.5,
+    0.76,
+    1.01,
+    1.36,
+    1.71,
+    2.07,
+    2.42,
+    2.86,
+    3.3,
+    3.73,
+    4.17,
+    4.4,
+    4.62,
+    4.85,
+    5.08,
+    5.29,
+    5.5,
+    5.72,
+    5.93,
+    6.13,
+    6.32,
+    6.51,
+    6.7,
+    6.97,
+    7.24,
+    7.78
+   ],
+   "limbs": {
+    "forearmL": 9.2,
+    "neck": 1.0,
+    "thighL": 6.4,
+    "thighR": 20.2,
+    "upperarmL": 1.1,
+    "upperarmR": 4.4
+   },
+   "seconds": 29.5
+  },
+  "915": {
+   "id": 915,
+   "from": 244,
+   "to": 197,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_915_base.json",
+     "parked": 0.068,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 1.97s"
+    },
+    {
+     "pass": false,
+     "state": "move_915.json",
+     "parked": 0.03,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmL 2.00s"
+    },
+    {
+     "pass": true,
+     "state": "move_915.json",
+     "parked": 0.01,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 1.03s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.0 cm (forearmL 1.03s), pop 0.0 cm -> PASS",
+   "length_s": 2.58,
+   "key_times": [
+    0.0,
+    0.38,
+    0.66,
+    0.81,
+    0.95,
+    1.1,
+    1.25,
+    1.54,
+    1.83,
+    1.97,
+    2.11,
+    2.23,
+    2.35,
+    2.58
+   ],
+   "limbs": {
+    "forearmL": 1.0
+   },
+   "keys": 40,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/915.json",
+   "seconds": 24.9
+  },
+  "924": {
+   "id": 924,
+   "from": 288,
+   "to": 187,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_924_base.json",
+     "parked": 0.148,
+     "torso": 0.025,
+     "pop": 0.0,
+     "at": "head 1.43s"
+    },
+    {
+     "pass": false,
+     "state": "move_924.json",
+     "parked": 0.03,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 0.63s"
+    },
+    {
+     "pass": true,
+     "state": "move_924.json",
+     "parked": 0.008,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "head 0.53s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.8 cm (head 0.53s), pop 0.0 cm -> PASS",
+   "length_s": 2.79,
+   "key_times": [
+    0.0,
+    0.19,
+    0.38,
+    0.57,
+    0.76,
+    0.98,
+    1.2,
+    1.42,
+    1.64,
+    1.81,
+    1.98,
+    2.15,
+    2.32,
+    2.44,
+    2.56,
+    2.79
+   ],
+   "limbs": {
+    "head": 0.8
+   },
+   "keys": 44,
+   "head_keys": 4,
+   "file": "assets/grapplemap/authored/924.json",
+   "seconds": 25.1
+  },
+  "933": {
+   "id": 933,
+   "from": 92,
+   "to": 514,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_933_base.json",
+     "parked": 0.138,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmR 1.20s"
+    },
+    {
+     "pass": false,
+     "state": "move_933.json",
+     "parked": 0.096,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmR 2.73s"
+    },
+    {
+     "pass": false,
+     "state": "move_933.json",
+     "parked": 0.031,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmR 2.80s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 3.1 cm (upperarmR 2.80s), pop 0.0 cm -> FAIL",
+   "length_s": 5.05,
+   "key_times": [
+    0.0,
+    0.33,
+    0.65,
+    0.98,
+    1.3,
+    1.53,
+    1.75,
+    1.98,
+    2.2,
+    2.4,
+    2.6,
+    2.79,
+    2.99,
+    3.2,
+    3.41,
+    3.62,
+    3.83,
+    5.05
+   ],
+   "limbs": {
+    "forearmR": 1.6,
+    "upperarmR": 3.1
+   },
+   "seconds": 26.4
+  },
+  "934": {
+   "id": 934,
+   "from": 92,
+   "to": 193,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_934_base.json",
+     "parked": 0.09,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmR 2.43s"
+    },
+    {
+     "pass": false,
+     "state": "move_934.json",
+     "parked": 0.034,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmR 0.80s"
+    },
+    {
+     "pass": true,
+     "state": "move_934.json",
+     "parked": 0.015,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 5.17s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.5 cm (thighR 5.17s), pop 0.0 cm -> PASS",
+   "length_s": 5.36,
+   "key_times": [
+    0.0,
+    0.25,
+    0.49,
+    0.74,
+    0.99,
+    1.25,
+    1.52,
+    1.78,
+    2.04,
+    2.25,
+    2.46,
+    2.66,
+    2.87,
+    3.25,
+    4.4,
+    4.64,
+    4.88,
+    5.12,
+    5.36
+   ],
+   "limbs": {
+    "thighR": 1.5
+   },
+   "keys": 59,
+   "head_keys": 9,
+   "file": "assets/grapplemap/authored/934.json",
+   "seconds": 26.3
+  },
+  "938": {
+   "id": 938,
+   "from": 96,
+   "to": 490,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_938_base.json",
+     "parked": 0.071,
+     "torso": 0.009,
+     "pop": 0.0,
+     "at": "thighL 0.97s"
+    },
+    {
+     "pass": false,
+     "state": "move_938.json",
+     "parked": 0.042,
+     "torso": 0.007,
+     "pop": 0.0,
+     "at": "upperarmL 1.10s"
+    },
+    {
+     "pass": false,
+     "state": "move_938.json",
+     "parked": 0.025,
+     "torso": 0.012,
+     "pop": 0.0,
+     "at": "head 1.37s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 1.2 cm, parked 2.5 cm (head 1.37s), pop 0.0 cm -> FAIL",
+   "length_s": 2.54,
+   "key_times": [
+    0.0,
+    0.29,
+    0.59,
+    0.88,
+    1.17,
+    1.51,
+    1.86,
+    2.2,
+    2.54
+   ],
+   "limbs": {
+    "head": 2.5,
+    "thighL": 2.2
+   },
+   "seconds": 26.2
+  },
+  "948": {
+   "id": 948,
+   "from": 44,
+   "to": 174,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_948_base.json",
+     "parked": 0.164,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighL 3.33s"
+    },
+    {
+     "pass": false,
+     "state": "move_948.json",
+     "parked": 0.129,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmR 3.50s"
+    },
+    {
+     "pass": true,
+     "state": "move_948.json",
+     "parked": 0.012,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmR 3.30s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.2 cm (upperarmR 3.30s), pop 0.0 cm -> PASS",
+   "length_s": 5.21,
+   "key_times": [
+    0.0,
+    0.19,
+    0.39,
+    0.58,
+    0.77,
+    1.04,
+    1.31,
+    1.57,
+    1.84,
+    2.13,
+    2.42,
+    2.7,
+    2.99,
+    3.3,
+    3.61,
+    3.91,
+    4.22,
+    4.47,
+    4.71,
+    4.96,
+    5.21
+   ],
+   "limbs": {
+    "thighL": 0.6,
+    "upperarmR": 1.2
+   },
+   "keys": 80,
+   "head_keys": 4,
+   "file": "assets/grapplemap/authored/948.json",
+   "seconds": 26.6
+  },
+  "984": {
+   "id": 984,
+   "from": 96,
+   "to": 152,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_984_base.json",
+     "parked": 0.068,
+     "torso": 0.082,
+     "pop": 0.0,
+     "at": "head 1.53s"
+    },
+    {
+     "pass": false,
+     "state": "move_984.json",
+     "parked": 0.003,
+     "torso": 0.032,
+     "pop": 0.0,
+     "at": "forearmL 2.93s"
+    },
+    {
+     "pass": false,
+     "state": "move_984.json",
+     "parked": 0.02,
+     "torso": 0.032,
+     "pop": 0.0,
+     "at": "forearmL 2.80s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 3.2 cm, parked 2.0 cm (forearmL 2.80s), pop 0.0 cm -> FAIL",
+   "length_s": 3.13,
+   "key_times": [
+    0.0,
+    0.44,
+    0.88,
+    1.32,
+    1.76,
+    2.1,
+    2.45,
+    2.79,
+    3.13
+   ],
+   "limbs": {
+    "forearmL": 2.0
+   },
+   "seconds": 25.6
+  },
+  "988": {
+   "id": 988,
+   "from": 144,
+   "to": 62,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_988_base.json",
+     "parked": 0.14,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 1.07s"
+    },
+    {
+     "pass": false,
+     "state": "move_988.json",
+     "parked": 0.095,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 0.60s"
+    },
+    {
+     "pass": false,
+     "state": "move_988.json",
+     "parked": 0.023,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 0.47s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 2.3 cm (thighR 0.47s), pop 0.0 cm -> FAIL",
+   "length_s": 1.92,
+   "key_times": [
+    0.0,
+    0.4,
+    0.61,
+    0.81,
+    0.98,
+    1.15,
+    1.32,
+    1.49,
+    1.59,
+    1.7,
+    1.81,
+    1.92
+   ],
+   "limbs": {
+    "forearmR": 1.5,
+    "thighR": 2.3,
+    "upperarmR": 0.7
+   },
+   "seconds": 25.3
+  },
+  "989": {
+   "id": 989,
+   "from": 99,
+   "to": 62,
+   "authored_before": true,
+   "steps": [
+    {
+     "pass": true,
+     "state": "move_989_base.json",
+     "parked": 0.017,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 0.23s"
+    }
+   ],
+   "passes": 1,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.7 cm (forearmR 0.23s), pop 0.0 cm -> PASS",
+   "length_s": 2.27,
+   "key_times": [
+    0.0,
+    0.06,
+    0.15,
+    0.32,
+    0.41,
+    0.47,
+    0.52,
+    0.58,
+    0.66,
+    0.82,
+    0.98,
+    1.14,
+    1.38,
+    1.73,
+    2.27
+   ],
+   "limbs": {
+    "forearmR": 1.7
+   },
+   "keys": 22,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/989.json",
+   "seconds": 8.9
+  },
+  "1034": {
+   "id": 1034,
+   "from": 188,
+   "to": 203,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1034_base.json",
+     "parked": 0.092,
+     "torso": 0.079,
+     "pop": 0.0,
+     "at": "forearmR 4.13s"
+    },
+    {
+     "pass": false,
+     "state": "move_1034.json",
+     "parked": 0.053,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 3.40s"
+    },
+    {
+     "pass": true,
+     "state": "move_1034.json",
+     "parked": 0.011,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 0.40s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.1 cm (forearmL 0.40s), pop 0.0 cm -> PASS",
+   "length_s": 7.44,
+   "key_times": [
+    0.0,
+    0.25,
+    0.51,
+    0.76,
+    1.02,
+    1.34,
+    2.32,
+    2.67,
+    3.03,
+    3.38,
+    3.73,
+    4.22,
+    4.71,
+    5.2,
+    5.69,
+    6.13,
+    6.57,
+    7.0,
+    7.44
+   ],
+   "limbs": {
+    "forearmL": 1.1,
+    "upperarmR": 0.6
+   },
+   "keys": 58,
+   "head_keys": 4,
+   "file": "assets/grapplemap/authored/1034.json",
+   "seconds": 27.6
+  },
+  "1038": {
+   "id": 1038,
+   "from": 96,
+   "to": 63,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1038_base.json",
+     "parked": 0.18,
+     "torso": 0.081,
+     "pop": 0.0,
+     "at": "thighL 2.83s"
+    },
+    {
+     "pass": false,
+     "state": "move_1038.json",
+     "parked": 0.137,
+     "torso": 0.051,
+     "pop": 0.0,
+     "at": "forearmL 3.10s"
+    },
+    {
+     "pass": false,
+     "state": "move_1038.json",
+     "parked": 0.139,
+     "torso": 0.138,
+     "pop": 0.0,
+     "at": "upperarmL 2.87s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 13.8 cm, parked 13.9 cm (upperarmL 2.87s), pop 0.0 cm -> FAIL",
+   "length_s": 4.5,
+   "key_times": [
+    0.0,
+    0.16,
+    0.31,
+    0.47,
+    0.62,
+    0.75,
+    0.87,
+    0.99,
+    1.11,
+    1.32,
+    1.53,
+    1.74,
+    1.94,
+    2.07,
+    2.2,
+    2.33,
+    2.46,
+    2.58,
+    2.71,
+    2.84,
+    2.97,
+    3.14,
+    3.32,
+    3.49,
+    3.66,
+    3.87,
+    4.08,
+    4.29,
+    4.5
+   ],
+   "limbs": {
+    "face": 2.5,
+    "forearmL": 3.7,
+    "forearmR": 4.8,
+    "head": 1.2,
+    "neck": 3.7,
+    "shinL": 5.7,
+    "shinR": 0.7,
+    "thighL": 9.3,
+    "thighR": 4.2,
+    "upperarmL": 13.9
+   },
+   "seconds": 27.8
+  },
+  "1039": {
+   "id": 1039,
+   "from": 22,
+   "to": 96,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1039_base.json",
+     "parked": 0.062,
+     "torso": 0.013,
+     "pop": 0.0,
+     "at": "upperarmR 1.40s"
+    },
+    {
+     "pass": false,
+     "state": "move_1039.json",
+     "parked": 0.024,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 1.70s"
+    },
+    {
+     "pass": true,
+     "state": "move_1039.json",
+     "parked": 0.014,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "head 2.90s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.4 cm (head 2.90s), pop 0.0 cm -> PASS",
+   "length_s": 3.29,
+   "key_times": [
+    0.0,
+    0.47,
+    0.94,
+    1.4,
+    1.87,
+    2.23,
+    2.58,
+    3.29
+   ],
+   "limbs": {
+    "head": 1.4,
+    "thighR": 0.9,
+    "upperarmR": 1.3
+   },
+   "keys": 27,
+   "head_keys": 4,
+   "file": "assets/grapplemap/authored/1039.json",
+   "seconds": 25.0
+  },
+  "1047": {
+   "id": 1047,
+   "from": 67,
+   "to": 442,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1047_base.json",
+     "parked": 0.1,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmR 1.70s"
+    },
+    {
+     "pass": true,
+     "state": "move_1047.json",
+     "parked": 0.004,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmR 3.27s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.4 cm (upperarmR 3.27s), pop 0.0 cm -> PASS",
+   "length_s": 3.76,
+   "key_times": [
+    0.0,
+    0.76,
+    0.94,
+    1.11,
+    1.28,
+    1.46,
+    1.58,
+    1.69,
+    1.81,
+    1.93,
+    2.07,
+    2.2,
+    2.34,
+    2.48,
+    3.03,
+    3.76
+   ],
+   "limbs": {},
+   "keys": 36,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1047.json",
+   "seconds": 16.5
+  },
+  "1066": {
+   "id": 1066,
+   "from": 33,
+   "to": 47,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1066_base.json",
+     "parked": 0.143,
+     "torso": 0.066,
+     "pop": 0.0,
+     "at": "forearmR 1.53s"
+    },
+    {
+     "pass": false,
+     "state": "move_1066.json",
+     "parked": 0.101,
+     "torso": 0.117,
+     "pop": 0.0,
+     "at": "thighR 2.17s"
+    },
+    {
+     "pass": true,
+     "state": "move_1066.json",
+     "parked": 0.006,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmL 0.13s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.6 cm (upperarmL 0.13s), pop 0.0 cm -> PASS",
+   "length_s": 3.13,
+   "key_times": [
+    0.0,
+    0.49,
+    0.74,
+    0.98,
+    1.09,
+    1.21,
+    1.32,
+    1.44,
+    1.6,
+    1.76,
+    1.92,
+    2.08,
+    2.19,
+    2.3,
+    2.41,
+    2.52,
+    2.67,
+    2.83,
+    3.13
+   ],
+   "limbs": {
+    "upperarmL": 0.6
+   },
+   "keys": 88,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1066.json",
+   "seconds": 25.0
+  },
+  "1068": {
+   "id": 1068,
+   "from": 47,
+   "to": 1,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1068_base.json",
+     "parked": 0.065,
+     "torso": 0.004,
+     "pop": 0.0,
+     "at": "forearmL 3.30s"
+    },
+    {
+     "pass": false,
+     "state": "move_1068.json",
+     "parked": 0.033,
+     "torso": 0.052,
+     "pop": 0.0,
+     "at": "thighL 3.23s"
+    },
+    {
+     "pass": false,
+     "state": "move_1068.json",
+     "parked": 0.042,
+     "torso": 0.108,
+     "pop": 0.0,
+     "at": "thighL 3.23s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 10.8 cm, parked 4.2 cm (thighL 3.23s), pop 0.0 cm -> FAIL",
+   "length_s": 3.48,
+   "key_times": [
+    0.0,
+    0.77,
+    1.59,
+    2.75,
+    3.11,
+    3.3,
+    3.48
+   ],
+   "limbs": {
+    "shinL": 0.7,
+    "thighL": 4.2,
+    "upperarmR": 2.9
+   },
+   "seconds": 26.0
+  },
+  "1077": {
+   "id": 1077,
+   "from": 52,
+   "to": 62,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1077_base.json",
+     "parked": 0.048,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 0.63s"
+    },
+    {
+     "pass": true,
+     "state": "move_1077.json",
+     "parked": 0.0,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": ""
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "length_s": 2.35,
+   "key_times": [
+    0.0,
+    0.26,
+    0.4,
+    0.53,
+    0.61,
+    0.68,
+    0.76,
+    0.84,
+    0.94,
+    1.03,
+    1.13,
+    1.22,
+    1.69,
+    2.35
+   ],
+   "limbs": {},
+   "keys": 34,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1077.json",
+   "seconds": 17.1
+  },
+  "1085": {
+   "id": 1085,
+   "from": 48,
+   "to": 46,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1085_base.json",
+     "parked": 0.041,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "footL 0.87s"
+    },
+    {
+     "pass": true,
+     "state": "move_1085.json",
+     "parked": 0.0,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": ""
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "length_s": 1.59,
+   "key_times": [
+    0.0,
+    0.41,
+    0.61,
+    0.81,
+    1.01,
+    1.2,
+    1.4,
+    1.59
+   ],
+   "limbs": {},
+   "keys": 18,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1085.json",
+   "seconds": 17.5
+  },
+  "1118": {
+   "id": 1118,
+   "from": 46,
+   "to": 347,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1118_base.json",
+     "parked": 0.153,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "footL 1.67s"
+    },
+    {
+     "pass": true,
+     "state": "move_1118.json",
+     "parked": 0.013,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "footL 0.27s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.3 cm (footL 0.27s), pop 0.0 cm -> PASS",
+   "length_s": 4.77,
+   "key_times": [
+    0.0,
+    0.29,
+    0.59,
+    1.17,
+    1.36,
+    1.55,
+    1.74,
+    1.93,
+    2.19,
+    2.45,
+    2.97,
+    4.12,
+    4.28,
+    4.44,
+    4.77
+   ],
+   "limbs": {
+    "footL": 1.3
+   },
+   "keys": 33,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1118.json",
+   "seconds": 18.8
+  },
+  "1163": {
+   "id": 1163,
+   "from": 298,
+   "to": 225,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1163_base.json",
+     "parked": 0.071,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 2.00s"
+    },
+    {
+     "pass": true,
+     "state": "move_1163.json",
+     "parked": 0.001,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 5.80s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.1 cm (forearmL 5.80s), pop 0.0 cm -> PASS",
+   "length_s": 11.41,
+   "key_times": [
+    0.0,
+    0.69,
+    1.64,
+    1.99,
+    2.51,
+    3.03,
+    3.65,
+    3.86,
+    4.12,
+    4.37,
+    4.63,
+    4.88,
+    5.46,
+    5.66,
+    6.0,
+    7.04,
+    7.3,
+    7.55,
+    7.8,
+    8.05,
+    9.58,
+    10.43,
+    10.92,
+    11.17,
+    11.41
+   ],
+   "limbs": {},
+   "keys": 43,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1163.json",
+   "seconds": 19.1
+  },
+  "1185": {
+   "id": 1185,
+   "from": 305,
+   "to": 334,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1185_base.json",
+     "parked": 0.092,
+     "torso": 0.059,
+     "pop": 0.0,
+     "at": "face 0.83s"
+    },
+    {
+     "pass": false,
+     "state": "move_1185.json",
+     "parked": 0.055,
+     "torso": 0.014,
+     "pop": 0.0,
+     "at": "forearmR 0.40s"
+    },
+    {
+     "pass": false,
+     "state": "move_1185.json",
+     "parked": 0.051,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 0.43s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 5.1 cm (forearmL 0.43s), pop 0.0 cm -> FAIL",
+   "length_s": 1.68,
+   "key_times": [
+    0.0,
+    0.14,
+    0.29,
+    0.43,
+    0.57,
+    0.85,
+    1.13,
+    1.4,
+    1.68
+   ],
+   "limbs": {
+    "face": 3.6,
+    "forearmL": 5.1,
+    "head": 2.9
+   },
+   "seconds": 25.9
+  },
+  "1198": {
+   "id": 1198,
+   "from": 150,
+   "to": 348,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1198_base.json",
+     "parked": 0.155,
+     "torso": 0.175,
+     "pop": 0.0,
+     "at": "thighL 2.33s"
+    },
+    {
+     "pass": false,
+     "state": "move_1198.json",
+     "parked": 0.134,
+     "torso": 0.005,
+     "pop": 0.0,
+     "at": "thighL 4.43s"
+    },
+    {
+     "pass": false,
+     "state": "move_1198.json",
+     "parked": 0.11,
+     "torso": 0.055,
+     "pop": 0.0,
+     "at": "thighL 4.17s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 5.5 cm, parked 11.0 cm (thighL 4.17s), pop 0.0 cm -> FAIL",
+   "length_s": 10.61,
+   "key_times": [
+    0.0,
+    0.12,
+    0.23,
+    0.35,
+    0.46,
+    0.75,
+    0.9,
+    1.04,
+    1.23,
+    1.42,
+    1.61,
+    1.79,
+    2.04,
+    2.29,
+    2.54,
+    2.79,
+    2.98,
+    3.17,
+    3.36,
+    3.55,
+    3.85,
+    4.14,
+    4.44,
+    4.74,
+    4.86,
+    4.99,
+    5.11,
+    5.23,
+    5.45,
+    5.67,
+    5.9,
+    6.12,
+    6.29,
+    6.47,
+    6.65,
+    6.83,
+    7.11,
+    7.39,
+    7.68,
+    7.96,
+    8.14,
+    8.31,
+    8.48,
+    8.65,
+    8.86,
+    9.08,
+    9.29,
+    9.51,
+    10.61
+   ],
+   "limbs": {
+    "footR": 2.3,
+    "shinL": 7.1,
+    "shinR": 6.1,
+    "thighL": 11.0,
+    "thighR": 10.1
+   },
+   "seconds": 27.3
+  },
+  "1250": {
+   "id": 1250,
+   "from": 327,
+   "to": 201,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1250_base.json",
+     "parked": 0.109,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 2.57s"
+    },
+    {
+     "pass": true,
+     "state": "move_1250.json",
+     "parked": 0.0,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": ""
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "length_s": 2.76,
+   "key_times": [
+    0.0,
+    0.58,
+    1.11,
+    1.21,
+    1.31,
+    1.41,
+    1.51,
+    1.66,
+    1.81,
+    1.95,
+    2.1,
+    2.27,
+    2.43,
+    2.59,
+    2.76
+   ],
+   "limbs": {},
+   "keys": 36,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1250.json",
+   "seconds": 16.7
+  },
+  "1270": {
+   "id": 1270,
+   "from": 205,
+   "to": 416,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1270_base.json",
+     "parked": 0.053,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 1.83s"
+    },
+    {
+     "pass": true,
+     "state": "move_1270.json",
+     "parked": 0.004,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmL 1.47s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.4 cm (upperarmL 1.47s), pop 0.0 cm -> PASS",
+   "length_s": 2.51,
+   "key_times": [
+    0.0,
+    0.32,
+    0.48,
+    0.64,
+    0.72,
+    0.8,
+    0.89,
+    0.97,
+    1.19,
+    1.64,
+    1.86,
+    2.03,
+    2.51
+   ],
+   "limbs": {},
+   "keys": 34,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1270.json",
+   "seconds": 15.8
+  },
+  "1277": {
+   "id": 1277,
+   "from": 341,
+   "to": 62,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1277_base.json",
+     "parked": 0.071,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighL 0.30s"
+    },
+    {
+     "pass": true,
+     "state": "move_1277.json",
+     "parked": 0.001,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighL 0.47s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.1 cm (thighL 0.47s), pop 0.0 cm -> PASS",
+   "length_s": 1.39,
+   "key_times": [
+    0.0,
+    0.12,
+    0.23,
+    0.35,
+    0.46,
+    0.57,
+    0.67,
+    0.88,
+    1.14,
+    1.26,
+    1.39
+   ],
+   "limbs": {},
+   "keys": 24,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1277.json",
+   "seconds": 16.6
+  },
+  "1281": {
+   "id": 1281,
+   "from": 342,
+   "to": 206,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1281_base.json",
+     "parked": 0.152,
+     "torso": 0.034,
+     "pop": 0.0,
+     "at": "upperarmL 2.17s"
+    },
+    {
+     "pass": false,
+     "state": "move_1281.json",
+     "parked": 0.15,
+     "torso": 0.134,
+     "pop": 0.0,
+     "at": "upperarmL 1.53s"
+    },
+    {
+     "pass": false,
+     "state": "move_1281.json",
+     "parked": 0.127,
+     "torso": 0.045,
+     "pop": 0.0,
+     "at": "forearmL 1.33s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 4.5 cm, parked 12.7 cm (forearmL 1.33s), pop 0.0 cm -> FAIL",
+   "length_s": 4.79,
+   "key_times": [
+    0.0,
+    0.14,
+    0.28,
+    0.42,
+    0.56,
+    0.66,
+    0.77,
+    0.88,
+    0.99,
+    1.15,
+    1.31,
+    1.47,
+    1.63,
+    1.85,
+    2.06,
+    2.27,
+    2.49,
+    2.68,
+    2.87,
+    3.06,
+    3.24,
+    3.42,
+    3.6,
+    3.78,
+    3.96,
+    4.17,
+    4.38,
+    4.59,
+    4.79
+   ],
+   "limbs": {
+    "forearmL": 12.7,
+    "forearmR": 7.9,
+    "shinL": 8.4,
+    "thighL": 11.8,
+    "thighR": 1.0,
+    "upperarmL": 11.3,
+    "upperarmR": 8.0
+   },
+   "seconds": 27.2
+  },
+  "1299": {
+   "id": 1299,
+   "from": 143,
+   "to": 253,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1299_base.json",
+     "parked": 0.094,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "head 1.27s"
+    },
+    {
+     "pass": false,
+     "state": "move_1299.json",
+     "parked": 0.11,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 1.33s"
+    },
+    {
+     "pass": false,
+     "state": "move_1299.json",
+     "parked": 0.046,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "head 1.47s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 4.6 cm (head 1.47s), pop 0.0 cm -> FAIL",
+   "length_s": 3.42,
+   "key_times": [
+    0.0,
+    0.83,
+    0.99,
+    1.15,
+    1.31,
+    1.47,
+    1.63,
+    1.78,
+    1.93,
+    2.09,
+    2.25,
+    2.41,
+    2.57,
+    2.72,
+    3.42
+   ],
+   "limbs": {
+    "face": 4.6,
+    "head": 4.6
+   },
+   "seconds": 26.0
+  },
+  "1313": {
+   "id": 1313,
+   "from": 195,
+   "to": 358,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1313_base.json",
+     "parked": 0.077,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighL 0.63s"
+    },
+    {
+     "pass": true,
+     "state": "move_1313.json",
+     "parked": 0.0,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": ""
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "length_s": 3.28,
+   "key_times": [
+    0.0,
+    0.29,
+    0.41,
+    0.52,
+    0.6,
+    0.67,
+    0.75,
+    0.83,
+    0.99,
+    1.15,
+    1.31,
+    1.47,
+    1.7,
+    1.93,
+    2.15,
+    2.38,
+    3.28
+   ],
+   "limbs": {},
+   "keys": 39,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1313.json",
+   "seconds": 16.7
+  },
+  "1320": {
+   "id": 1320,
+   "from": 416,
+   "to": 359,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1320_base.json",
+     "parked": 0.165,
+     "torso": 0.143,
+     "pop": 0.0,
+     "at": "thighL 2.07s"
+    },
+    {
+     "pass": false,
+     "state": "move_1320.json",
+     "parked": 0.146,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 3.33s"
+    },
+    {
+     "pass": false,
+     "state": "move_1320.json",
+     "parked": 0.108,
+     "torso": 0.058,
+     "pop": 0.0,
+     "at": "upperarmL 0.80s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 5.8 cm, parked 10.8 cm (upperarmL 0.80s), pop 0.0 cm -> FAIL",
+   "length_s": 4.85,
+   "key_times": [
+    0.0,
+    0.16,
+    0.24,
+    0.32,
+    0.41,
+    0.49,
+    0.58,
+    0.66,
+    0.83,
+    1.0,
+    1.17,
+    1.34,
+    1.51,
+    1.68,
+    1.85,
+    2.02,
+    2.18,
+    2.35,
+    2.51,
+    2.68,
+    2.84,
+    3.0,
+    3.17,
+    3.33,
+    3.71,
+    4.09,
+    4.47,
+    4.85
+   ],
+   "limbs": {
+    "face": 1.2,
+    "forearmL": 6.9,
+    "head": 1.1,
+    "shinR": 0.7,
+    "thighL": 2.4,
+    "thighR": 4.4,
+    "upperarmL": 10.8
+   },
+   "seconds": 26.4
+  },
+  "1342": {
+   "id": 1342,
+   "from": 363,
+   "to": 189,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1342_base.json",
+     "parked": 0.116,
+     "torso": 0.037,
+     "pop": 0.0,
+     "at": "forearmR 5.60s"
+    },
+    {
+     "pass": false,
+     "state": "move_1342.json",
+     "parked": 0.054,
+     "torso": 0.017,
+     "pop": 0.0,
+     "at": "thighL 5.67s"
+    },
+    {
+     "pass": true,
+     "state": "move_1342.json",
+     "parked": 0.014,
+     "torso": 0.017,
+     "pop": 0.0,
+     "at": "head 2.80s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 1.7 cm, parked 1.4 cm (head 2.80s), pop 0.0 cm -> PASS",
+   "length_s": 7.93,
+   "key_times": [
+    0.0,
+    0.51,
+    0.76,
+    1.01,
+    1.34,
+    1.67,
+    1.99,
+    2.32,
+    2.68,
+    3.03,
+    3.39,
+    3.74,
+    4.0,
+    4.27,
+    4.53,
+    4.79,
+    5.14,
+    5.49,
+    5.85,
+    6.2,
+    6.38,
+    6.56,
+    6.92,
+    7.06,
+    7.2,
+    7.34,
+    7.48,
+    7.59,
+    7.7,
+    7.82,
+    7.93
+   ],
+   "limbs": {
+    "forearmR": 0.9,
+    "head": 1.4,
+    "thighL": 1.1,
+    "upperarmR": 1.2
+   },
+   "keys": 113,
+   "head_keys": 4,
+   "file": "assets/grapplemap/authored/1342.json",
+   "seconds": 26.0
+  },
+  "1359": {
+   "id": 1359,
+   "from": 376,
+   "to": 150,
+   "authored_before": true,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1359_base.json",
+     "parked": 0.164,
+     "torso": 0.13,
+     "pop": 0.009,
+     "at": "upperarmR 2.33s"
+    },
+    {
+     "pass": false,
+     "state": "move_1359.json",
+     "parked": 0.187,
+     "torso": 0.082,
+     "pop": 0.0,
+     "at": "thighR 1.93s"
+    },
+    {
+     "pass": false,
+     "state": "move_1359.json",
+     "parked": 0.1,
+     "torso": 0.117,
+     "pop": 0.313,
+     "at": "thighR 0.03s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 11.7 cm, parked 10.0 cm (thighR 0.03s), pop 31.3 cm -> FAIL",
+   "length_s": 8.66,
+   "key_times": [
+    0.0,
+    0.19,
+    0.37,
+    0.56,
+    0.75,
+    0.94,
+    1.13,
+    1.32,
+    1.51,
+    1.59,
+    1.68,
+    1.76,
+    1.85,
+    1.95,
+    2.06,
+    2.17,
+    2.28,
+    2.46,
+    2.64,
+    2.83,
+    3.01,
+    3.09,
+    3.16,
+    3.23,
+    3.31,
+    3.6,
+    3.89,
+    4.18,
+    4.47,
+    4.61,
+    4.75,
+    4.89,
+    5.04,
+    5.28,
+    5.51,
+    5.75,
+    5.99,
+    6.21,
+    6.42,
+    6.63,
+    6.85,
+    7.01,
+    7.16,
+    7.32,
+    7.48,
+    7.65,
+    7.81,
+    7.98,
+    8.14,
+    8.27,
+    8.4,
+    8.53,
+    8.66
+   ],
+   "limbs": {
+    "thighR": 10.0,
+    "upperarmR": 7.3
+   },
+   "seconds": 26.4
+  },
+  "1362": {
+   "id": 1362,
+   "from": 283,
+   "to": 192,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1362_base.json",
+     "parked": 0.141,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "shinR 3.80s"
+    },
+    {
+     "pass": false,
+     "state": "move_1362.json",
+     "parked": 0.089,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighL 2.93s"
+    },
+    {
+     "pass": true,
+     "state": "move_1362.json",
+     "parked": 0.019,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 2.93s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.9 cm (thighR 2.93s), pop 0.0 cm -> PASS",
+   "length_s": 6.86,
+   "key_times": [
+    0.0,
+    0.13,
+    0.26,
+    0.39,
+    0.52,
+    0.7,
+    0.88,
+    1.06,
+    1.24,
+    1.36,
+    1.48,
+    1.6,
+    1.72,
+    1.9,
+    2.08,
+    2.27,
+    2.45,
+    2.71,
+    2.97,
+    3.24,
+    3.5,
+    3.77,
+    4.04,
+    4.3,
+    4.57,
+    4.74,
+    4.91,
+    5.08,
+    5.25,
+    5.39,
+    5.54,
+    5.68,
+    5.82,
+    5.96,
+    6.11,
+    6.25,
+    6.39,
+    6.86
+   ],
+   "limbs": {
+    "shinR": 0.5,
+    "thighL": 1.0,
+    "thighR": 1.9
+   },
+   "keys": 173,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1362.json",
+   "seconds": 25.8
+  },
+  "1368": {
+   "id": 1368,
+   "from": 41,
+   "to": 229,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1368_base.json",
+     "parked": 0.136,
+     "torso": 0.06,
+     "pop": 0.0,
+     "at": "forearmL 3.27s"
+    },
+    {
+     "pass": false,
+     "state": "move_1368.json",
+     "parked": 0.089,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 1.37s"
+    },
+    {
+     "pass": false,
+     "state": "move_1368.json",
+     "parked": 0.039,
+     "torso": 0.018,
+     "pop": 0.0,
+     "at": "thighR 1.47s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 1.8 cm, parked 3.9 cm (thighR 1.47s), pop 0.0 cm -> FAIL",
+   "length_s": 5.09,
+   "key_times": [
+    0.0,
+    0.24,
+    0.36,
+    0.48,
+    0.63,
+    0.78,
+    0.92,
+    1.07,
+    1.21,
+    1.34,
+    1.48,
+    1.61,
+    1.8,
+    1.98,
+    2.17,
+    2.35,
+    2.64,
+    2.79,
+    2.93,
+    3.19,
+    3.45,
+    3.71,
+    3.96,
+    4.09,
+    4.21,
+    4.34,
+    4.46,
+    5.09
+   ],
+   "limbs": {
+    "forearmR": 2.4,
+    "thighR": 3.9
+   },
+   "seconds": 26.4
+  },
+  "1393": {
+   "id": 1393,
+   "from": 69,
+   "to": 225,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1393_base.json",
+     "parked": 0.12,
+     "torso": 0.009,
+     "pop": 0.0,
+     "at": "forearmL 2.73s"
+    },
+    {
+     "pass": false,
+     "state": "move_1393.json",
+     "parked": 0.097,
+     "torso": 0.114,
+     "pop": 0.0,
+     "at": "upperarmL 3.23s"
+    },
+    {
+     "pass": false,
+     "state": "move_1393.json",
+     "parked": 0.1,
+     "torso": 0.021,
+     "pop": 0.0,
+     "at": "forearmL 3.13s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 2.1 cm, parked 10.0 cm (forearmL 3.13s), pop 0.0 cm -> FAIL",
+   "length_s": 7.68,
+   "key_times": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.13,
+    1.46,
+    1.79,
+    2.12,
+    2.35,
+    2.59,
+    2.82,
+    3.05,
+    3.3,
+    3.54,
+    3.79,
+    4.03,
+    4.21,
+    4.4,
+    4.58,
+    4.76,
+    4.97,
+    5.18,
+    5.38,
+    5.59,
+    5.81,
+    6.03,
+    6.25,
+    6.47,
+    6.78,
+    7.08,
+    7.38,
+    7.68
+   ],
+   "limbs": {
+    "face": 2.1,
+    "footL": 3.2,
+    "forearmL": 10.0,
+    "forearmR": 2.8,
+    "head": 3.7,
+    "shinL": 2.9,
+    "thighL": 3.0,
+    "upperarmL": 3.6
+   },
+   "seconds": 27.9
+  },
+  "1401": {
+   "id": 1401,
+   "from": 62,
+   "to": 89,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1401_base.json",
+     "parked": 0.067,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "footR 0.40s"
+    },
+    {
+     "pass": true,
+     "state": "move_1401.json",
+     "parked": 0.0,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": ""
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "length_s": 1.55,
+   "key_times": [
+    0.0,
+    0.18,
+    0.36,
+    0.54,
+    0.73,
+    0.93,
+    1.55
+   ],
+   "limbs": {},
+   "keys": 15,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1401.json",
+   "seconds": 27.5
+  },
+  "1442": {
+   "id": 1442,
+   "from": 399,
+   "to": 73,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1442_base.json",
+     "parked": 0.143,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 0.80s"
+    },
+    {
+     "pass": true,
+     "state": "move_1442.json",
+     "parked": 0.003,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "face 1.47s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.3 cm (face 1.47s), pop 0.0 cm -> PASS",
+   "length_s": 1.9,
+   "key_times": [
+    0.0,
+    0.51,
+    0.68,
+    0.8,
+    0.92,
+    1.03,
+    1.15,
+    1.34,
+    1.53,
+    1.9
+   ],
+   "limbs": {},
+   "keys": 34,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1442.json",
+   "seconds": 21.7
+  },
+  "1448": {
+   "id": 1448,
+   "from": 402,
+   "to": 63,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1448_base.json",
+     "parked": 0.209,
+     "torso": 0.097,
+     "pop": 0.0,
+     "at": "head 3.70s"
+    },
+    {
+     "pass": false,
+     "state": "move_1448.json",
+     "parked": 0.022,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 4.10s"
+    },
+    {
+     "pass": true,
+     "state": "move_1448.json",
+     "parked": 0.0,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": ""
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "length_s": 6.67,
+   "key_times": [
+    0.0,
+    0.15,
+    0.22,
+    0.29,
+    0.45,
+    0.61,
+    0.77,
+    0.93,
+    1.11,
+    1.29,
+    1.65,
+    2.47,
+    2.68,
+    2.89,
+    3.11,
+    3.32,
+    3.48,
+    3.63,
+    3.79,
+    3.94,
+    4.14,
+    4.35,
+    4.55,
+    4.75,
+    5.01,
+    5.27,
+    5.79,
+    6.67
+   ],
+   "limbs": {},
+   "keys": 76,
+   "head_keys": 2,
+   "file": "assets/grapplemap/authored/1448.json",
+   "seconds": 38.3
+  },
+  "1468": {
+   "id": 1468,
+   "from": 114,
+   "to": 313,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1468_base.json",
+     "parked": 0.096,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 1.53s"
+    },
+    {
+     "pass": false,
+     "state": "move_1468.json",
+     "parked": 0.021,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 2.47s"
+    },
+    {
+     "pass": true,
+     "state": "move_1468.json",
+     "parked": 0.015,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 2.87s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.5 cm (thighR 2.87s), pop 0.0 cm -> PASS",
+   "length_s": 5.15,
+   "key_times": [
+    0.0,
+    0.16,
+    0.33,
+    0.49,
+    0.66,
+    0.85,
+    1.05,
+    1.24,
+    1.44,
+    1.65,
+    1.87,
+    2.08,
+    2.29,
+    2.51,
+    2.72,
+    2.94,
+    3.16,
+    3.92,
+    4.18,
+    4.31,
+    4.7,
+    5.04,
+    5.15
+   ],
+   "limbs": {
+    "shinR": 1.0,
+    "thighR": 1.5
+   },
+   "keys": 67,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1468.json",
+   "seconds": 45.9
+  },
+  "1486": {
+   "id": 1486,
+   "from": 413,
+   "to": 415,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1486_base.json",
+     "parked": 0.049,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighL 0.57s"
+    },
+    {
+     "pass": true,
+     "state": "move_1486.json",
+     "parked": 0.0,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": ""
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "length_s": 1.61,
+   "key_times": [
+    0.0,
+    0.41,
+    0.55,
+    0.82,
+    1.08,
+    1.61
+   ],
+   "limbs": {},
+   "keys": 12,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1486.json",
+   "seconds": 16.5
+  },
+  "1568": {
+   "id": 1568,
+   "from": 181,
+   "to": 217,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1568_base.json",
+     "parked": 0.12,
+     "torso": 0.074,
+     "pop": 0.0,
+     "at": "thighR 2.50s"
+    },
+    {
+     "pass": false,
+     "state": "move_1568.json",
+     "parked": 0.053,
+     "torso": 0.038,
+     "pop": 0.0,
+     "at": "shinR 2.40s"
+    },
+    {
+     "pass": true,
+     "state": "move_1568.json",
+     "parked": 0.016,
+     "torso": 0.015,
+     "pop": 0.0,
+     "at": "forearmL 1.27s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 1.5 cm, parked 1.6 cm (forearmL 1.27s), pop 0.0 cm -> PASS",
+   "length_s": 6.83,
+   "key_times": [
+    0.0,
+    0.16,
+    0.32,
+    0.48,
+    0.64,
+    0.82,
+    1.01,
+    1.19,
+    1.37,
+    1.58,
+    1.78,
+    1.99,
+    2.19,
+    2.38,
+    2.56,
+    2.75,
+    2.93,
+    3.09,
+    3.26,
+    3.42,
+    3.58,
+    3.67,
+    3.75,
+    3.84,
+    3.93,
+    4.0,
+    4.21,
+    4.92,
+    5.71,
+    6.37,
+    6.83
+   ],
+   "limbs": {
+    "forearmL": 1.6,
+    "shinR": 0.9,
+    "thighR": 1.1
+   },
+   "keys": 121,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1568.json",
+   "seconds": 27.2
+  },
+  "1588": {
+   "id": 1588,
+   "from": 444,
+   "to": 225,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1588_base.json",
+     "parked": 0.089,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 1.53s"
+    },
+    {
+     "pass": false,
+     "state": "move_1588.json",
+     "parked": 0.028,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 5.73s"
+    },
+    {
+     "pass": true,
+     "state": "move_1588.json",
+     "parked": 0.008,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 2.10s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.8 cm (forearmL 2.10s), pop 0.0 cm -> PASS",
+   "length_s": 8.35,
+   "key_times": [
+    0.0,
+    0.39,
+    1.12,
+    1.36,
+    1.6,
+    1.73,
+    1.85,
+    2.01,
+    2.18,
+    2.35,
+    2.51,
+    2.8,
+    3.09,
+    3.38,
+    3.66,
+    5.1,
+    6.19,
+    6.83,
+    7.16,
+    7.48,
+    7.59,
+    7.7,
+    7.8,
+    7.91,
+    8.02,
+    8.13,
+    8.24,
+    8.35
+   ],
+   "limbs": {
+    "face": 0.6,
+    "forearmL": 0.8
+   },
+   "keys": 83,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1588.json",
+   "seconds": 26.6
+  },
+  "1589": {
+   "id": 1589,
+   "from": 444,
+   "to": 268,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1589_base.json",
+     "parked": 0.146,
+     "torso": 0.001,
+     "pop": 0.0,
+     "at": "forearmL 5.40s"
+    },
+    {
+     "pass": false,
+     "state": "move_1589.json",
+     "parked": 0.044,
+     "torso": 0.037,
+     "pop": 0.0,
+     "at": "thighL 2.03s"
+    },
+    {
+     "pass": false,
+     "state": "move_1589.json",
+     "parked": 0.003,
+     "torso": 0.048,
+     "pop": 0.0,
+     "at": "upperarmL 0.47s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 4.8 cm, parked 0.3 cm (upperarmL 0.47s), pop 0.0 cm -> FAIL",
+   "length_s": 10.74,
+   "key_times": [
+    0.0,
+    0.65,
+    0.86,
+    1.08,
+    1.3,
+    1.74,
+    2.06,
+    2.38,
+    2.71,
+    3.03,
+    3.36,
+    3.7,
+    4.03,
+    4.37,
+    4.69,
+    5.0,
+    5.32,
+    5.64,
+    5.94,
+    6.23,
+    6.83,
+    8.2,
+    8.67,
+    9.14,
+    9.61,
+    10.08,
+    10.24,
+    10.41,
+    10.58,
+    10.74
+   ],
+   "limbs": {},
+   "seconds": 27.6
+  },
+  "1606": {
+   "id": 1606,
+   "from": 452,
+   "to": 51,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1606_base.json",
+     "parked": 0.118,
+     "torso": 0.088,
+     "pop": 0.0,
+     "at": "forearmL 4.43s"
+    },
+    {
+     "pass": false,
+     "state": "move_1606.json",
+     "parked": 0.083,
+     "torso": 0.039,
+     "pop": 0.0,
+     "at": "upperarmL 2.23s"
+    },
+    {
+     "pass": false,
+     "state": "move_1606.json",
+     "parked": 0.033,
+     "torso": 0.012,
+     "pop": 0.0,
+     "at": "thighR 2.20s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 1.2 cm, parked 3.3 cm (thighR 2.20s), pop 0.0 cm -> FAIL",
+   "length_s": 7.18,
+   "key_times": [
+    0.0,
+    0.72,
+    0.96,
+    1.23,
+    1.5,
+    1.77,
+    2.04,
+    2.19,
+    2.33,
+    2.48,
+    2.63,
+    2.77,
+    2.91,
+    3.05,
+    3.19,
+    3.36,
+    3.53,
+    3.7,
+    3.87,
+    4.04,
+    4.21,
+    4.37,
+    4.54,
+    4.73,
+    4.92,
+    5.11,
+    5.29,
+    5.53,
+    5.77,
+    6.01,
+    6.25,
+    7.18
+   ],
+   "limbs": {
+    "head": 1.1,
+    "thighR": 3.3,
+    "upperarmL": 0.7
+   },
+   "seconds": 27.5
+  },
+  "1611": {
+   "id": 1611,
+   "from": 411,
+   "to": 347,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1611_base.json",
+     "parked": 0.159,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "footR 3.50s"
+    },
+    {
+     "pass": false,
+     "state": "move_1611.json",
+     "parked": 0.033,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "footR 3.07s"
+    },
+    {
+     "pass": false,
+     "state": "move_1611.json",
+     "parked": 0.149,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "footR 2.93s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 14.9 cm (footR 2.93s), pop 0.0 cm -> FAIL",
+   "length_s": 5.75,
+   "key_times": [
+    0.0,
+    0.34,
+    0.5,
+    0.67,
+    1.0,
+    1.52,
+    1.78,
+    2.04,
+    2.64,
+    3.07,
+    3.49,
+    3.92,
+    4.34,
+    4.69,
+    5.04,
+    5.4,
+    5.75
+   ],
+   "limbs": {
+    "footR": 14.9,
+    "shinR": 8.7
+   },
+   "seconds": 27.2
+  },
+  "1639": {
+   "id": 1639,
+   "from": 184,
+   "to": 218,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1639_base.json",
+     "parked": 0.174,
+     "torso": 0.009,
+     "pop": 0.0,
+     "at": "upperarmL 3.43s"
+    },
+    {
+     "pass": false,
+     "state": "move_1639.json",
+     "parked": 0.134,
+     "torso": 0.063,
+     "pop": 0.0,
+     "at": "thighL 3.10s"
+    },
+    {
+     "pass": false,
+     "state": "move_1639.json",
+     "parked": 0.086,
+     "torso": 0.05,
+     "pop": 0.0,
+     "at": "upperarmL 2.83s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 5.0 cm, parked 8.6 cm (upperarmL 2.83s), pop 0.0 cm -> FAIL",
+   "length_s": 5.53,
+   "key_times": [
+    0.0,
+    0.14,
+    0.27,
+    0.41,
+    0.54,
+    0.71,
+    0.87,
+    1.03,
+    1.2,
+    1.37,
+    1.54,
+    1.71,
+    1.88,
+    2.03,
+    2.18,
+    2.32,
+    2.47,
+    2.62,
+    2.78,
+    2.93,
+    3.08,
+    3.23,
+    3.37,
+    3.52,
+    3.66,
+    3.8,
+    3.93,
+    4.07,
+    4.21,
+    4.31,
+    4.61,
+    5.04,
+    5.53
+   ],
+   "limbs": {
+    "forearmL": 7.8,
+    "forearmR": 2.6,
+    "thighL": 7.1,
+    "thighR": 2.7,
+    "upperarmL": 8.6
+   },
+   "seconds": 26.5
+  },
+  "1640": {
+   "id": 1640,
+   "from": 463,
+   "to": 301,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1640_base.json",
+     "parked": 0.16,
+     "torso": 0.028,
+     "pop": 0.0,
+     "at": "forearmL 2.37s"
+    },
+    {
+     "pass": false,
+     "state": "move_1640.json",
+     "parked": 0.146,
+     "torso": 0.142,
+     "pop": 0.0,
+     "at": "thighR 2.13s"
+    },
+    {
+     "pass": false,
+     "state": "move_1640.json",
+     "parked": 0.155,
+     "torso": 0.034,
+     "pop": 0.0,
+     "at": "forearmL 1.90s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 3.4 cm, parked 15.5 cm (forearmL 1.90s), pop 0.0 cm -> FAIL",
+   "length_s": 6.13,
+   "key_times": [
+    0.0,
+    0.42,
+    0.82,
+    0.95,
+    1.01,
+    1.06,
+    1.12,
+    1.17,
+    1.34,
+    1.5,
+    1.67,
+    1.83,
+    1.98,
+    2.13,
+    2.28,
+    2.43,
+    2.59,
+    2.75,
+    2.91,
+    3.07,
+    3.22,
+    3.38,
+    3.53,
+    3.69,
+    3.92,
+    4.15,
+    4.38,
+    4.61,
+    4.78,
+    4.95,
+    5.13,
+    5.3,
+    5.51,
+    5.71,
+    5.92,
+    6.13
+   ],
+   "limbs": {
+    "face": 3.7,
+    "forearmL": 15.5,
+    "forearmR": 1.9
+   },
+   "seconds": 27.3
+  },
+  "1664": {
+   "id": 1664,
+   "from": 469,
+   "to": 150,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1664_base.json",
+     "parked": 0.146,
+     "torso": 0.104,
+     "pop": 0.0,
+     "at": "thighL 0.97s"
+    },
+    {
+     "pass": false,
+     "state": "move_1664.json",
+     "parked": 0.094,
+     "torso": 0.02,
+     "pop": 0.0,
+     "at": "thighL 2.13s"
+    },
+    {
+     "pass": false,
+     "state": "move_1664.json",
+     "parked": 0.06,
+     "torso": 0.003,
+     "pop": 0.0,
+     "at": "thighL 1.80s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.3 cm, parked 6.0 cm (thighL 1.80s), pop 0.0 cm -> FAIL",
+   "length_s": 11.57,
+   "key_times": [
+    0.0,
+    0.61,
+    0.82,
+    1.19,
+    1.56,
+    1.92,
+    2.29,
+    2.49,
+    2.69,
+    2.88,
+    3.08,
+    3.22,
+    3.36,
+    3.49,
+    3.63,
+    3.85,
+    4.07,
+    4.29,
+    4.51,
+    4.75,
+    4.99,
+    5.23,
+    5.48,
+    5.69,
+    5.91,
+    6.13,
+    6.35,
+    6.54,
+    6.72,
+    6.91,
+    7.1,
+    7.3,
+    7.49,
+    7.69,
+    7.89,
+    8.04,
+    8.19,
+    8.35,
+    8.5,
+    8.64,
+    8.78,
+    9.07,
+    9.41,
+    9.59,
+    9.76,
+    9.97,
+    10.18,
+    10.38,
+    10.59,
+    10.84,
+    11.08,
+    11.57
+   ],
+   "limbs": {
+    "forearmR": 1.1,
+    "shinL": 1.6,
+    "shinR": 2.6,
+    "thighL": 6.0,
+    "thighR": 3.2,
+    "upperarmL": 3.4
+   },
+   "seconds": 26.5
+  },
+  "1665": {
+   "id": 1665,
+   "from": 88,
+   "to": 469,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1665_base.json",
+     "parked": 0.049,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 2.40s"
+    },
+    {
+     "pass": true,
+     "state": "move_1665.json",
+     "parked": 0.013,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 1.37s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.3 cm (forearmR 1.37s), pop 0.0 cm -> PASS",
+   "length_s": 4.68,
+   "key_times": [
+    0.0,
+    0.46,
+    0.7,
+    0.93,
+    1.12,
+    1.32,
+    1.71,
+    1.94,
+    2.16,
+    2.39,
+    2.62,
+    3.13,
+    4.68
+   ],
+   "limbs": {
+    "forearmR": 1.3
+   },
+   "keys": 31,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1665.json",
+   "seconds": 15.7
+  },
+  "1742": {
+   "id": 1742,
+   "from": 489,
+   "to": 490,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1742_base.json",
+     "parked": 0.047,
+     "torso": 0.007,
+     "pop": 0.0,
+     "at": "thighL 1.30s"
+    },
+    {
+     "pass": false,
+     "state": "move_1742.json",
+     "parked": 0.054,
+     "torso": 0.013,
+     "pop": 0.0,
+     "at": "thighL 0.87s"
+    },
+    {
+     "pass": false,
+     "state": "move_1742.json",
+     "parked": 0.043,
+     "torso": 0.016,
+     "pop": 0.0,
+     "at": "upperarmL 0.93s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 1.6 cm, parked 4.3 cm (upperarmL 0.93s), pop 0.0 cm -> FAIL",
+   "length_s": 2.37,
+   "key_times": [
+    0.0,
+    0.26,
+    0.53,
+    0.79,
+    1.06,
+    1.38,
+    1.71,
+    2.04,
+    2.37
+   ],
+   "limbs": {
+    "forearmL": 1.9,
+    "head": 1.6,
+    "thighL": 1.3,
+    "upperarmL": 4.3
+   },
+   "seconds": 23.1
+  },
+  "1751": {
+   "id": 1751,
+   "from": 583,
+   "to": 143,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1751_base.json",
+     "parked": 0.194,
+     "torso": 0.062,
+     "pop": 0.0,
+     "at": "thighR 2.43s"
+    },
+    {
+     "pass": false,
+     "state": "move_1751.json",
+     "parked": 0.092,
+     "torso": 0.068,
+     "pop": 0.0,
+     "at": "thighR 1.63s"
+    },
+    {
+     "pass": false,
+     "state": "move_1751.json",
+     "parked": 0.025,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmL 3.03s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 2.5 cm (upperarmL 3.03s), pop 0.0 cm -> FAIL",
+   "length_s": 9.0,
+   "key_times": [
+    0.0,
+    0.29,
+    0.43,
+    0.58,
+    0.96,
+    1.35,
+    1.73,
+    2.12,
+    2.67,
+    3.22,
+    3.77,
+    4.32,
+    4.77,
+    5.22,
+    5.67,
+    6.12,
+    7.14,
+    8.08,
+    8.31,
+    8.54,
+    8.77,
+    9.0
+   ],
+   "limbs": {
+    "forearmL": 2.3,
+    "forearmR": 1.4,
+    "upperarmL": 2.5,
+    "upperarmR": 1.0
+   },
+   "seconds": 26.5
+  },
+  "1756": {
+   "id": 1756,
+   "from": 491,
+   "to": 497,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1756_base.json",
+     "parked": 0.083,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 1.10s"
+    },
+    {
+     "pass": true,
+     "state": "move_1756.json",
+     "parked": 0.007,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmR 3.50s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.7 cm (upperarmR 3.50s), pop 0.0 cm -> PASS",
+   "length_s": 3.84,
+   "key_times": [
+    0.0,
+    0.27,
+    0.55,
+    0.82,
+    1.09,
+    1.39,
+    1.68,
+    1.97,
+    2.27,
+    2.66,
+    3.84
+   ],
+   "limbs": {
+    "upperarmR": 0.7
+   },
+   "keys": 33,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1756.json",
+   "seconds": 16.4
+  },
+  "1761": {
+   "id": 1761,
+   "from": 364,
+   "to": 98,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1761_base.json",
+     "parked": 0.112,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "shinR 3.90s"
+    },
+    {
+     "pass": false,
+     "state": "move_1761.json",
+     "parked": 0.113,
+     "torso": 0.021,
+     "pop": 0.0,
+     "at": "upperarmR 3.60s"
+    },
+    {
+     "pass": false,
+     "state": "move_1761.json",
+     "parked": 0.042,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "shinR 3.10s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 4.2 cm (shinR 3.10s), pop 0.0 cm -> FAIL",
+   "length_s": 5.95,
+   "key_times": [
+    0.0,
+    0.98,
+    1.31,
+    1.53,
+    1.76,
+    1.98,
+    2.2,
+    2.67,
+    3.14,
+    3.61,
+    4.08,
+    4.3,
+    4.53,
+    4.75,
+    4.97,
+    5.21,
+    5.95
+   ],
+   "limbs": {
+    "footR": 1.6,
+    "shinL": 2.5,
+    "shinR": 4.2,
+    "thighR": 0.8
+   },
+   "seconds": 25.5
+  },
+  "1864": {
+   "id": 1864,
+   "from": 513,
+   "to": 52,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1864_base.json",
+     "parked": 0.033,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "shinR 0.17s"
+    },
+    {
+     "pass": true,
+     "state": "move_1864.json",
+     "parked": 0.015,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 2.07s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.5 cm (forearmL 2.07s), pop 0.0 cm -> PASS",
+   "length_s": 2.8,
+   "key_times": [
+    0.0,
+    0.13,
+    0.26,
+    0.4,
+    0.53,
+    1.12,
+    1.85,
+    2.8
+   ],
+   "limbs": {
+    "forearmL": 1.5
+   },
+   "keys": 9,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1864.json",
+   "seconds": 16.0
+  },
+  "1977": {
+   "id": 1977,
+   "from": 574,
+   "to": 195,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1977_base.json",
+     "parked": 0.063,
+     "torso": 0.029,
+     "pop": 0.0,
+     "at": "thighL 0.67s"
+    },
+    {
+     "pass": false,
+     "state": "move_1977.json",
+     "parked": 0.0,
+     "torso": 0.032,
+     "pop": 0.0,
+     "at": ""
+    },
+    {
+     "pass": true,
+     "state": "move_1977.json",
+     "parked": 0.0,
+     "torso": 0.029,
+     "pop": 0.0,
+     "at": ""
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 2.9 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "length_s": 3.07,
+   "key_times": [
+    0.0,
+    0.26,
+    0.52,
+    0.78,
+    1.04,
+    1.26,
+    1.48,
+    1.69,
+    1.91,
+    2.49,
+    3.07
+   ],
+   "limbs": {},
+   "keys": 23,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1977.json",
+   "seconds": 23.2
+  },
+  "2008": {
+   "id": 2008,
+   "from": 564,
+   "to": 442,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_2008_base.json",
+     "parked": 0.142,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmR 0.47s"
+    },
+    {
+     "pass": false,
+     "state": "move_2008.json",
+     "parked": 0.086,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 0.47s"
+    },
+    {
+     "pass": true,
+     "state": "move_2008.json",
+     "parked": 0.017,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 0.23s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.7 cm (forearmR 0.23s), pop 0.0 cm -> PASS",
+   "length_s": 1.1,
+   "key_times": [
+    0.0,
+    0.12,
+    0.24,
+    0.36,
+    0.48,
+    0.63,
+    0.79,
+    0.94,
+    1.1
+   ],
+   "limbs": {
+    "forearmR": 1.7
+   },
+   "keys": 24,
+   "head_keys": 3,
+   "file": "assets/grapplemap/authored/2008.json",
+   "seconds": 22.4
+  },
+  "2063": {
+   "id": 2063,
+   "from": 37,
+   "to": 590,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_2063_base.json",
+     "parked": 0.098,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighL 3.13s"
+    },
+    {
+     "pass": false,
+     "state": "move_2063.json",
+     "parked": 0.074,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 3.17s"
+    },
+    {
+     "pass": false,
+     "state": "move_2063.json",
+     "parked": 0.044,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 3.30s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 4.4 cm (forearmR 3.30s), pop 0.0 cm -> FAIL",
+   "length_s": 5.5,
+   "key_times": [
+    0.0,
+    0.19,
+    0.38,
+    0.57,
+    0.76,
+    1.06,
+    1.36,
+    1.66,
+    1.96,
+    2.32,
+    2.68,
+    3.04,
+    3.4,
+    3.57,
+    3.73,
+    3.9,
+    4.07,
+    4.64,
+    5.5
+   ],
+   "limbs": {
+    "forearmR": 4.4
+   },
+   "seconds": 24.9
+  },
+  "2077": {
+   "id": 2077,
+   "from": 598,
+   "to": 597,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_2077_base.json",
+     "parked": 0.13,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 2.00s"
+    },
+    {
+     "pass": true,
+     "state": "move_2077.json",
+     "parked": 0.0,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": ""
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "length_s": 7.34,
+   "key_times": [
+    0.0,
+    0.49,
+    0.73,
+    0.98,
+    1.2,
+    1.43,
+    1.65,
+    1.88,
+    2.12,
+    2.36,
+    2.6,
+    2.84,
+    3.03,
+    3.22,
+    3.41,
+    3.6,
+    3.87,
+    4.68,
+    5.15,
+    6.59,
+    7.34
+   ],
+   "limbs": {},
+   "keys": 56,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/2077.json",
+   "seconds": 17.6
+  },
+  "673": {
+   "id": 673,
+   "from": 98,
+   "to": 125,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_673_base.json",
+     "parked": 0.103,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 5.80s"
+    },
+    {
+     "pass": false,
+     "state": "move_673.json",
+     "parked": 0.116,
+     "torso": 0.067,
+     "pop": 0.0,
+     "at": "upperarmL 5.73s"
+    },
+    {
+     "pass": false,
+     "state": "move_673.json",
+     "parked": 0.116,
+     "torso": 0.13,
+     "pop": 0.0,
+     "at": "thighL 5.67s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 13.0 cm, parked 11.6 cm (thighL 5.67s), pop 0.0 cm -> FAIL",
+   "length_s": 6.96,
+   "key_times": [
+    0.0,
+    0.52,
+    0.79,
+    1.05,
+    1.18,
+    1.31,
+    1.57,
+    1.84,
+    2.11,
+    2.38,
+    2.65,
+    2.88,
+    3.11,
+    3.57,
+    4.54,
+    5.72,
+    6.03,
+    6.34,
+    6.65,
+    6.96
+   ],
+   "limbs": {
+    "forearmL": 3.3,
+    "forearmR": 8.5,
+    "shinR": 2.7,
+    "thighL": 11.6,
+    "thighR": 7.9,
+    "upperarmL": 4.8
+   },
+   "seconds": 25.2
+  },
+  "676": {
+   "id": 676,
+   "from": 252,
+   "to": 201,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_676_base.json",
+     "parked": 0.167,
+     "torso": 0.108,
+     "pop": 0.0,
+     "at": "thighL 1.00s"
+    },
+    {
+     "pass": false,
+     "state": "move_676.json",
+     "parked": 0.116,
+     "torso": 0.108,
+     "pop": 0.0,
+     "at": "upperarmR 0.97s"
+    },
+    {
+     "pass": false,
+     "state": "move_676.json",
+     "parked": 0.122,
+     "torso": 0.108,
+     "pop": 0.0,
+     "at": "shinR 0.80s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 10.8 cm, parked 12.2 cm (shinR 0.80s), pop 0.0 cm -> FAIL",
+   "length_s": 2.72,
+   "key_times": [
+    0.0,
+    0.14,
+    0.28,
+    0.41,
+    0.55,
+    0.68,
+    0.8,
+    0.93,
+    1.06,
+    1.2,
+    1.35,
+    1.49,
+    1.64,
+    1.78,
+    1.92,
+    2.2,
+    2.46,
+    2.59,
+    2.72
+   ],
+   "limbs": {
+    "forearmL": 5.0,
+    "forearmR": 1.6,
+    "shinR": 12.2,
+    "thighL": 1.2,
+    "thighR": 2.5
+   },
+   "seconds": 23.1
+  },
+  "681": {
+   "id": 681,
+   "from": 245,
+   "to": 513,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_681_base.json",
+     "parked": 0.123,
+     "torso": 0.015,
+     "pop": 0.0,
+     "at": "thighR 0.00s"
+    },
+    {
+     "pass": false,
+     "state": "move_681.json",
+     "parked": 0.092,
+     "torso": 0.04,
+     "pop": 0.0,
+     "at": "shinR 0.00s"
+    },
+    {
+     "pass": false,
+     "state": "move_681.json",
+     "parked": 0.049,
+     "torso": 0.015,
+     "pop": 0.0,
+     "at": "thighL 0.10s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 1.5 cm, parked 4.9 cm (thighL 0.10s), pop 0.0 cm -> FAIL",
+   "length_s": 0.76,
+   "key_times": [
+    0.0,
+    0.09,
+    0.17,
+    0.26,
+    0.35,
+    0.45,
+    0.55,
+    0.66,
+    0.76
+   ],
+   "limbs": {
+    "forearmL": 4.1,
+    "thighL": 4.9,
+    "thighR": 3.0,
+    "upperarmL": 1.1
+   },
+   "seconds": 20.3
+  },
+  "686": {
+   "id": 686,
+   "from": 266,
+   "to": 314,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_686_base.json",
+     "parked": 0.166,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 1.90s"
+    },
+    {
+     "pass": false,
+     "state": "move_686.json",
+     "parked": 0.111,
+     "torso": 0.05,
+     "pop": 0.0,
+     "at": "shinL 2.77s"
+    },
+    {
+     "pass": false,
+     "state": "move_686.json",
+     "parked": 0.088,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighL 0.50s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 8.8 cm (thighL 0.50s), pop 0.0 cm -> FAIL",
+   "length_s": 4.85,
+   "key_times": [
+    0.0,
+    0.12,
+    0.25,
+    0.37,
+    0.5,
+    0.66,
+    0.83,
+    0.99,
+    1.16,
+    1.31,
+    1.46,
+    1.62,
+    1.77,
+    1.94,
+    2.1,
+    2.27,
+    2.44,
+    2.65,
+    2.87,
+    3.08,
+    3.29,
+    3.55,
+    3.8,
+    4.3,
+    4.85
+   ],
+   "limbs": {
+    "forearmL": 6.5,
+    "forearmR": 5.8,
+    "shinL": 4.0,
+    "shinR": 1.9,
+    "thighL": 8.8,
+    "thighR": 2.9,
+    "upperarmL": 2.7,
+    "upperarmR": 3.9
+   },
+   "seconds": 24.2
+  },
+  "690": {
+   "id": 690,
+   "from": 265,
+   "to": 231,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_690_base.json",
+     "parked": 0.091,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "shinL 2.00s"
+    },
+    {
+     "pass": false,
+     "state": "move_690.json",
+     "parked": 0.065,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "shinR 1.93s"
+    },
+    {
+     "pass": false,
+     "state": "move_690.json",
+     "parked": 0.033,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmR 2.27s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 3.3 cm (upperarmR 2.27s), pop 0.0 cm -> FAIL",
+   "length_s": 3.63,
+   "key_times": [
+    0.0,
+    0.15,
+    0.29,
+    0.44,
+    0.59,
+    0.75,
+    0.91,
+    1.08,
+    1.24,
+    1.52,
+    1.79,
+    2.07,
+    2.35,
+    2.67,
+    3.63
+   ],
+   "limbs": {
+    "forearmR": 2.3,
+    "shinL": 0.6,
+    "shinR": 1.9,
+    "thighR": 1.7,
+    "upperarmR": 3.3
+   },
+   "seconds": 25.2
+  },
+  "692": {
+   "id": 692,
+   "from": 231,
+   "to": 266,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_692_base.json",
+     "parked": 0.126,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighL 4.13s"
+    },
+    {
+     "pass": false,
+     "state": "move_692.json",
+     "parked": 0.096,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 4.00s"
+    },
+    {
+     "pass": false,
+     "state": "move_692.json",
+     "parked": 0.108,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 4.03s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 10.8 cm (thighR 4.03s), pop 0.0 cm -> FAIL",
+   "length_s": 4.33,
+   "key_times": [
+    0.0,
+    0.25,
+    0.49,
+    0.98,
+    1.51,
+    1.78,
+    2.04,
+    2.25,
+    2.47,
+    2.68,
+    2.9,
+    3.06,
+    3.23,
+    3.4,
+    3.57,
+    3.76,
+    3.95,
+    4.14,
+    4.33
+   ],
+   "limbs": {
+    "forearmR": 2.9,
+    "shinL": 4.8,
+    "shinR": 5.5,
+    "thighL": 2.8,
+    "thighR": 10.8
+   },
+   "seconds": 25.0
+  },
+  "694": {
+   "id": 694,
+   "from": 263,
+   "to": 266,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_694_base.json",
+     "parked": 0.13,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighL 1.83s"
+    },
+    {
+     "pass": false,
+     "state": "move_694.json",
+     "parked": 0.08,
+     "torso": 0.014,
+     "pop": 0.0,
+     "at": "shinL 1.40s"
+    },
+    {
+     "pass": false,
+     "state": "move_694.json",
+     "parked": 0.065,
+     "torso": 0.034,
+     "pop": 0.0,
+     "at": "thighR 1.77s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 3.4 cm, parked 6.5 cm (thighR 1.77s), pop 0.0 cm -> FAIL",
+   "length_s": 2.02,
+   "key_times": [
+    0.0,
+    0.23,
+    0.45,
+    0.68,
+    0.91,
+    1.03,
+    1.14,
+    1.26,
+    1.38,
+    1.54,
+    1.7,
+    1.86,
+    2.02
+   ],
+   "limbs": {
+    "forearmL": 1.1,
+    "forearmR": 5.6,
+    "shinL": 1.0,
+    "shinR": 3.8,
+    "thighR": 6.5
+   },
+   "seconds": 22.8
+  },
+  "711": {
+   "id": 711,
+   "from": 217,
+   "to": 219,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_711_base.json",
+     "parked": 0.087,
+     "torso": 0.011,
+     "pop": 0.0,
+     "at": "shinR 1.07s"
+    },
+    {
+     "pass": false,
+     "state": "move_711.json",
+     "parked": 0.047,
+     "torso": 0.014,
+     "pop": 0.0,
+     "at": "shinL 0.67s"
+    },
+    {
+     "pass": true,
+     "state": "move_711.json",
+     "parked": 0.02,
+     "torso": 0.011,
+     "pop": 0.0,
+     "at": "shinR 2.23s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 1.1 cm, parked 2.0 cm (shinR 2.23s), pop 0.0 cm -> PASS",
+   "length_s": 3.14,
+   "key_times": [
+    0.0,
+    0.27,
+    0.41,
+    0.54,
+    0.71,
+    0.87,
+    1.03,
+    1.19,
+    1.39,
+    1.6,
+    1.8,
+    2.0,
+    2.29,
+    2.57,
+    2.86,
+    3.14
+   ],
+   "limbs": {
+    "shinR": 2.0,
+    "thighL": 1.5
+   },
+   "keys": 53,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/711.json",
+   "seconds": 24.0
+  },
+  "734": {
+   "id": 734,
+   "from": 204,
+   "to": 150,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_734_base.json",
+     "parked": 0.088,
+     "torso": 0.017,
+     "pop": 0.0,
+     "at": "upperarmL 0.73s"
+    },
+    {
+     "pass": false,
+     "state": "move_734.json",
+     "parked": 0.073,
+     "torso": 0.007,
+     "pop": 0.0,
+     "at": "forearmR 1.33s"
+    },
+    {
+     "pass": false,
+     "state": "move_734.json",
+     "parked": 0.132,
+     "torso": 0.034,
+     "pop": 0.0,
+     "at": "upperarmL 1.37s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 3.4 cm, parked 13.2 cm (upperarmL 1.37s), pop 0.0 cm -> FAIL",
+   "length_s": 2.85,
+   "key_times": [
+    0.0,
+    0.12,
+    0.24,
+    0.35,
+    0.47,
+    0.74,
+    1.01,
+    1.28,
+    1.55,
+    1.65,
+    1.74,
+    1.84,
+    1.93,
+    2.07,
+    2.2,
+    2.34,
+    2.48,
+    2.85
+   ],
+   "limbs": {
+    "face": 4.2,
+    "forearmL": 7.9,
+    "forearmR": 1.9,
+    "head": 1.5,
+    "thighL": 5.9,
+    "thighR": 5.0,
+    "upperarmL": 13.2
+   },
+   "seconds": 23.5
+  },
+  "771": {
+   "id": 771,
+   "from": 170,
+   "to": 169,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_771_base.json",
+     "parked": 0.091,
+     "torso": 0.005,
+     "pop": 0.0,
+     "at": "forearmL 1.10s"
+    },
+    {
+     "pass": false,
+     "state": "move_771.json",
+     "parked": 0.032,
+     "torso": 0.003,
+     "pop": 0.0,
+     "at": "upperarmR 1.07s"
+    },
+    {
+     "pass": true,
+     "state": "move_771.json",
+     "parked": 0.001,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmR 1.03s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.1 cm (upperarmR 1.03s), pop 0.0 cm -> PASS",
+   "length_s": 1.59,
+   "key_times": [
+    0.0,
+    0.19,
+    0.69,
+    0.89,
+    0.99,
+    1.1,
+    1.22,
+    1.34,
+    1.47,
+    1.59
+   ],
+   "limbs": {},
+   "keys": 29,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/771.json",
+   "seconds": 21.5
+  },
+  "827": {
+   "id": 827,
+   "from": 153,
+   "to": 27,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_827_base.json",
+     "parked": 0.158,
+     "torso": 0.023,
+     "pop": 0.0,
+     "at": "forearmR 0.67s"
+    },
+    {
+     "pass": false,
+     "state": "move_827.json",
+     "parked": 0.084,
+     "torso": 0.023,
+     "pop": 0.0,
+     "at": "upperarmR 0.63s"
+    },
+    {
+     "pass": false,
+     "state": "move_827.json",
+     "parked": 0.054,
+     "torso": 0.023,
+     "pop": 0.0,
+     "at": "thighR 0.00s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 2.3 cm, parked 5.4 cm (thighR 0.00s), pop 0.0 cm -> FAIL",
+   "length_s": 4.16,
+   "key_times": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.15,
+    1.31,
+    1.47,
+    1.62,
+    1.9,
+    2.17,
+    2.44,
+    2.72,
+    3.18,
+    3.64,
+    4.16
+   ],
+   "limbs": {
+    "forearmR": 1.5,
+    "shinR": 0.7,
+    "thighR": 5.4,
+    "upperarmR": 0.9
+   },
+   "seconds": 23.1
+  },
+  "894": {
+   "id": 894,
+   "from": 110,
+   "to": null,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_894_base.json",
+     "parked": 0.126,
+     "torso": 0.024,
+     "pop": 0.0,
+     "at": "upperarmL 1.33s"
+    },
+    {
+     "pass": false,
+     "state": "move_894.json",
+     "parked": 0.095,
+     "torso": 0.021,
+     "pop": 0.0,
+     "at": "thighL 1.50s"
+    },
+    {
+     "pass": false,
+     "state": "move_894.json",
+     "parked": 0.09,
+     "torso": 0.057,
+     "pop": 0.0,
+     "at": "shinR 1.47s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 5.7 cm, parked 9.0 cm (shinR 1.47s), pop 0.0 cm -> FAIL",
+   "length_s": 2.0,
+   "key_times": [
+    0.0,
+    0.23,
+    0.47,
+    0.7,
+    0.94,
+    1.01,
+    1.08,
+    1.15,
+    1.22,
+    1.3,
+    1.39,
+    1.47,
+    1.55,
+    1.66,
+    1.77,
+    1.89,
+    2.0
+   ],
+   "limbs": {
+    "forearmL": 4.7,
+    "forearmR": 5.1,
+    "shinR": 9.0,
+    "thighR": 6.7,
+    "upperarmL": 5.7,
+    "upperarmR": 3.2
+   },
+   "seconds": 22.0
+  },
+  "911": {
+   "id": 911,
+   "from": 235,
+   "to": 99,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_911_base.json",
+     "parked": 0.117,
+     "torso": 0.072,
+     "pop": 0.0,
+     "at": "shinR 0.00s"
+    },
+    {
+     "pass": false,
+     "state": "move_911.json",
+     "parked": 0.147,
+     "torso": 0.072,
+     "pop": 0.0,
+     "at": "upperarmR 0.10s"
+    },
+    {
+     "pass": false,
+     "state": "move_911.json",
+     "parked": 0.105,
+     "torso": 0.021,
+     "pop": 0.0,
+     "at": "shinR 0.00s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 2.1 cm, parked 10.5 cm (shinR 0.00s), pop 0.0 cm -> FAIL",
+   "length_s": 12.41,
+   "key_times": [
+    0.0,
+    0.22,
+    0.45,
+    0.67,
+    0.89,
+    1.37,
+    1.84,
+    2.31,
+    2.79,
+    3.14,
+    3.48,
+    3.83,
+    4.18,
+    4.47,
+    4.77,
+    5.06,
+    5.36,
+    5.67,
+    5.99,
+    6.3,
+    6.61,
+    6.96,
+    7.31,
+    7.66,
+    8.01,
+    8.26,
+    8.52,
+    8.77,
+    9.02,
+    9.35,
+    10.32,
+    10.62,
+    10.92,
+    11.22,
+    11.52,
+    12.41
+   ],
+   "limbs": {
+    "shinL": 3.2,
+    "shinR": 10.5,
+    "thighL": 7.1,
+    "thighR": 6.6,
+    "upperarmR": 1.9
+   },
+   "seconds": 24.0
+  },
+  "923": {
+   "id": 923,
+   "from": 266,
+   "to": 214,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_923_base.json",
+     "parked": 0.171,
+     "torso": 0.031,
+     "pop": 0.0,
+     "at": "thighL 2.07s"
+    },
+    {
+     "pass": false,
+     "state": "move_923.json",
+     "parked": 0.165,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 2.23s"
+    },
+    {
+     "pass": false,
+     "state": "move_923.json",
+     "parked": 0.157,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "shinR 1.83s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 15.7 cm (shinR 1.83s), pop 0.0 cm -> FAIL",
+   "length_s": 6.06,
+   "key_times": [
+    0.0,
+    0.26,
+    0.51,
+    0.77,
+    1.02,
+    1.24,
+    1.47,
+    1.69,
+    1.91,
+    2.12,
+    2.33,
+    2.54,
+    2.75,
+    3.0,
+    3.25,
+    3.5,
+    3.75,
+    4.09,
+    4.44,
+    4.78,
+    5.12,
+    6.06
+   ],
+   "limbs": {
+    "footL": 4.9,
+    "footR": 8.4,
+    "forearmR": 4.0,
+    "shinL": 5.0,
+    "shinR": 15.7,
+    "thighL": 9.4,
+    "thighR": 11.3,
+    "upperarmR": 1.5
+   },
+   "seconds": 25.5
+  },
+  "927": {
+   "id": 927,
+   "from": 289,
+   "to": 155,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_927_base.json",
+     "parked": 0.078,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "shinR 1.50s"
+    },
+    {
+     "pass": true,
+     "state": "move_927.json",
+     "parked": 0.01,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 0.00s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.0 cm (thighR 0.00s), pop 0.0 cm -> PASS",
+   "length_s": 3.16,
+   "key_times": [
+    0.0,
+    0.19,
+    0.37,
+    0.56,
+    0.75,
+    1.26,
+    1.43,
+    1.6,
+    1.77,
+    1.94,
+    2.13,
+    2.31,
+    2.5,
+    2.68,
+    3.16
+   ],
+   "limbs": {
+    "thighR": 1.0
+   },
+   "keys": 40,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/927.json",
+   "seconds": 15.4
+  },
+  "928": {
+   "id": 928,
+   "from": 288,
+   "to": 154,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_928_base.json",
+     "parked": 0.084,
+     "torso": 0.086,
+     "pop": 0.0,
+     "at": "forearmR 1.43s"
+    },
+    {
+     "pass": false,
+     "state": "move_928.json",
+     "parked": 0.041,
+     "torso": 0.086,
+     "pop": 0.0,
+     "at": "forearmL 1.20s"
+    },
+    {
+     "pass": false,
+     "state": "move_928.json",
+     "parked": 0.034,
+     "torso": 0.086,
+     "pop": 0.0,
+     "at": "forearmL 1.53s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 8.6 cm, parked 3.4 cm (forearmL 1.53s), pop 0.0 cm -> FAIL",
+   "length_s": 1.86,
+   "key_times": [
+    0.0,
+    0.52,
+    0.77,
+    1.03,
+    1.14,
+    1.26,
+    1.37,
+    1.48,
+    1.58,
+    1.67,
+    1.76,
+    1.86
+   ],
+   "limbs": {
+    "forearmL": 3.4,
+    "forearmR": 2.5
+   },
+   "seconds": 23.2
+  },
+  "935": {
+   "id": 935,
+   "from": 90,
+   "to": 267,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_935_base.json",
+     "parked": 0.094,
+     "torso": 0.116,
+     "pop": 0.0,
+     "at": "forearmR 5.80s"
+    },
+    {
+     "pass": false,
+     "state": "move_935.json",
+     "parked": 0.145,
+     "torso": 0.111,
+     "pop": 0.0,
+     "at": "upperarmR 3.23s"
+    },
+    {
+     "pass": false,
+     "state": "move_935.json",
+     "parked": 0.115,
+     "torso": 0.15,
+     "pop": 0.0,
+     "at": "upperarmR 2.57s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 15.0 cm, parked 11.5 cm (upperarmR 2.57s), pop 0.0 cm -> FAIL",
+   "length_s": 8.32,
+   "key_times": [
+    0.0,
+    0.91,
+    1.42,
+    1.67,
+    1.92,
+    2.21,
+    2.5,
+    2.78,
+    3.07,
+    3.46,
+    3.84,
+    4.23,
+    4.62,
+    4.87,
+    5.11,
+    5.36,
+    5.61,
+    5.9,
+    6.19,
+    6.48,
+    6.77,
+    7.16,
+    7.55,
+    7.93,
+    8.32
+   ],
+   "limbs": {
+    "face": 4.3,
+    "forearmL": 8.6,
+    "forearmR": 10.8,
+    "head": 0.6,
+    "neck": 1.6,
+    "thighR": 1.9,
+    "upperarmR": 11.5
+   },
+   "seconds": 25.8
+  },
+  "949": {
+   "id": 949,
+   "from": 44,
+   "to": 6,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_949_base.json",
+     "parked": 0.031,
+     "torso": 0.005,
+     "pop": 0.0,
+     "at": "upperarmR 0.70s"
+    },
+    {
+     "pass": true,
+     "state": "move_949.json",
+     "parked": 0.008,
+     "torso": 0.005,
+     "pop": 0.0,
+     "at": "upperarmR 0.00s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.5 cm, parked 0.8 cm (upperarmR 0.00s), pop 0.0 cm -> PASS",
+   "length_s": 2.17,
+   "key_times": [
+    0.0,
+    0.34,
+    0.52,
+    0.69,
+    0.86,
+    1.03,
+    1.2,
+    1.37,
+    1.57,
+    1.77,
+    1.97,
+    2.17
+   ],
+   "limbs": {
+    "upperarmR": 0.8
+   },
+   "keys": 31,
+   "head_keys": 1,
+   "file": "assets/grapplemap/authored/949.json",
+   "seconds": 15.3
+  },
+  "971": {
+   "id": 971,
+   "from": 182,
+   "to": 236,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_971_base.json",
+     "parked": 0.108,
+     "torso": 0.088,
+     "pop": 0.0,
+     "at": "face 1.10s"
+    },
+    {
+     "pass": false,
+     "state": "move_971.json",
+     "parked": 0.08,
+     "torso": 0.037,
+     "pop": 0.0,
+     "at": "upperarmR 1.90s"
+    },
+    {
+     "pass": false,
+     "state": "move_971.json",
+     "parked": 0.056,
+     "torso": 0.047,
+     "pop": 0.0,
+     "at": "face 2.23s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 4.7 cm, parked 5.6 cm (face 2.23s), pop 0.0 cm -> FAIL",
+   "length_s": 3.28,
+   "key_times": [
+    0.0,
+    0.2,
+    0.4,
+    0.59,
+    0.79,
+    1.08,
+    1.36,
+    1.64,
+    1.93,
+    2.13,
+    2.34,
+    2.54,
+    2.75,
+    2.88,
+    3.01,
+    3.15,
+    3.28
+   ],
+   "limbs": {
+    "face": 5.6,
+    "head": 2.7,
+    "thighR": 4.0
+   },
+   "seconds": 23.0
+  },
+  "981": {
+   "id": 981,
+   "from": 88,
+   "to": 78,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_981_base.json",
+     "parked": 0.039,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 0.73s"
+    },
+    {
+     "pass": true,
+     "state": "move_981.json",
+     "parked": 0.003,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 0.80s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.3 cm (forearmR 0.80s), pop 0.0 cm -> PASS",
+   "length_s": 2.16,
+   "key_times": [
+    0.0,
+    0.46,
+    0.7,
+    0.93,
+    1.09,
+    1.25,
+    1.56,
+    2.16
+   ],
+   "limbs": {},
+   "keys": 15,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/981.json",
+   "seconds": 13.7
+  },
+  "982": {
+   "id": 982,
+   "from": 96,
+   "to": 154,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_982_base.json",
+     "parked": 0.113,
+     "torso": 0.102,
+     "pop": 0.0,
+     "at": "head 2.23s"
+    },
+    {
+     "pass": false,
+     "state": "move_982.json",
+     "parked": 0.063,
+     "torso": 0.095,
+     "pop": 0.0,
+     "at": "head 2.77s"
+    },
+    {
+     "pass": false,
+     "state": "move_982.json",
+     "parked": 0.052,
+     "torso": 0.086,
+     "pop": 0.0,
+     "at": "head 2.80s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 8.6 cm, parked 5.2 cm (head 2.80s), pop 0.0 cm -> FAIL",
+   "length_s": 3.15,
+   "key_times": [
+    0.0,
+    0.43,
+    0.87,
+    1.3,
+    1.74,
+    2.09,
+    2.45,
+    2.8,
+    3.15
+   ],
+   "limbs": {
+    "face": 1.3,
+    "head": 5.2,
+    "neck": 3.2,
+    "thighL": 0.9
+   },
+   "seconds": 23.5
+  },
+  "983": {
+   "id": 983,
+   "from": 96,
+   "to": 368,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_983_base.json",
+     "parked": 0.121,
+     "torso": 0.103,
+     "pop": 0.0,
+     "at": "head 1.83s"
+    },
+    {
+     "pass": false,
+     "state": "move_983.json",
+     "parked": 0.129,
+     "torso": 0.072,
+     "pop": 0.0,
+     "at": "forearmL 2.60s"
+    },
+    {
+     "pass": false,
+     "state": "move_983.json",
+     "parked": 0.087,
+     "torso": 0.075,
+     "pop": 0.0,
+     "at": "forearmL 2.80s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 7.5 cm, parked 8.7 cm (forearmL 2.80s), pop 0.0 cm -> FAIL",
+   "length_s": 3.23,
+   "key_times": [
+    0.0,
+    0.43,
+    0.87,
+    1.3,
+    1.74,
+    2.11,
+    2.49,
+    2.86,
+    3.23
+   ],
+   "limbs": {
+    "forearmL": 8.7,
+    "forearmR": 3.3,
+    "head": 4.5,
+    "neck": 1.6,
+    "thighL": 7.6,
+    "upperarmL": 7.1
+   },
+   "seconds": 23.3
+  },
+  "987": {
+   "id": 987,
+   "from": 225,
+   "to": 154,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_987_base.json",
+     "parked": 0.107,
+     "torso": 0.087,
+     "pop": 0.0,
+     "at": "forearmL 1.00s"
+    },
+    {
+     "pass": false,
+     "state": "move_987.json",
+     "parked": 0.158,
+     "torso": 0.086,
+     "pop": 0.0,
+     "at": "upperarmL 0.97s"
+    },
+    {
+     "pass": false,
+     "state": "move_987.json",
+     "parked": 0.047,
+     "torso": 0.086,
+     "pop": 0.0,
+     "at": "forearmR 1.17s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 8.6 cm, parked 4.7 cm (forearmR 1.17s), pop 0.0 cm -> FAIL",
+   "length_s": 9.97,
+   "key_times": [
+    0.0,
+    0.22,
+    0.44,
+    0.65,
+    0.87,
+    1.1,
+    1.33,
+    1.56,
+    1.79,
+    2.0,
+    2.22,
+    2.44,
+    2.65,
+    2.83,
+    3.01,
+    3.19,
+    3.37,
+    3.53,
+    3.69,
+    3.86,
+    4.02,
+    4.15,
+    4.29,
+    4.43,
+    4.56,
+    5.15,
+    5.95,
+    6.35,
+    6.75,
+    7.2,
+    7.64,
+    8.09,
+    8.53,
+    8.89,
+    9.25,
+    9.61,
+    9.97
+   ],
+   "limbs": {
+    "forearmL": 1.9,
+    "forearmR": 4.7,
+    "upperarmL": 4.2
+   },
+   "seconds": 26.0
+  },
+  "993": {
+   "id": 993,
+   "from": 147,
+   "to": 267,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_993_base.json",
+     "parked": 0.165,
+     "torso": 0.039,
+     "pop": 0.0,
+     "at": "upperarmL 2.53s"
+    },
+    {
+     "pass": false,
+     "state": "move_993.json",
+     "parked": 0.116,
+     "torso": 0.113,
+     "pop": 0.0,
+     "at": "forearmR 3.23s"
+    },
+    {
+     "pass": false,
+     "state": "move_993.json",
+     "parked": 0.12,
+     "torso": 0.162,
+     "pop": 0.0,
+     "at": "upperarmL 3.27s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 16.2 cm, parked 12.0 cm (upperarmL 3.27s), pop 0.0 cm -> FAIL",
+   "length_s": 9.38,
+   "key_times": [
+    0.0,
+    1.26,
+    1.95,
+    2.18,
+    2.31,
+    2.44,
+    2.58,
+    2.71,
+    3.06,
+    3.41,
+    3.77,
+    4.12,
+    4.39,
+    4.65,
+    4.92,
+    5.19,
+    5.44,
+    5.69,
+    5.94,
+    6.19,
+    6.44,
+    6.7,
+    6.96,
+    7.22,
+    7.59,
+    7.97,
+    8.35,
+    8.72,
+    8.89,
+    9.05,
+    9.22,
+    9.38
+   ],
+   "limbs": {
+    "forearmL": 2.9,
+    "upperarmL": 12.0
+   },
+   "seconds": 26.0
+  },
+  "999": {
+   "id": 999,
+   "from": null,
+   "to": 1,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_999_base.json",
+     "parked": 0.156,
+     "torso": 0.125,
+     "pop": 0.0,
+     "at": "forearmL 0.67s"
+    },
+    {
+     "pass": false,
+     "state": "move_999.json",
+     "parked": 0.155,
+     "torso": 0.154,
+     "pop": 0.0,
+     "at": "upperarmL 1.00s"
+    },
+    {
+     "pass": false,
+     "state": "move_999.json",
+     "parked": 0.115,
+     "torso": 0.128,
+     "pop": 0.0,
+     "at": "forearmL 1.40s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 12.8 cm, parked 11.5 cm (forearmL 1.40s), pop 0.0 cm -> FAIL",
+   "length_s": 2.58,
+   "key_times": [
+    0.0,
+    0.16,
+    0.32,
+    0.49,
+    0.65,
+    0.82,
+    0.99,
+    1.16,
+    1.33,
+    1.49,
+    1.66,
+    1.83,
+    2.0,
+    2.15,
+    2.29,
+    2.43,
+    2.58
+   ],
+   "limbs": {
+    "forearmL": 11.5,
+    "thighL": 7.4,
+    "upperarmL": 6.0
+   },
+   "seconds": 21.5
+  },
+  "1004": {
+   "id": 1004,
+   "from": 215,
+   "to": 265,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1004_base.json",
+     "parked": 0.092,
+     "torso": 0.001,
+     "pop": 0.0,
+     "at": "upperarmR 1.90s"
+    },
+    {
+     "pass": false,
+     "state": "move_1004.json",
+     "parked": 0.063,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 1.80s"
+    },
+    {
+     "pass": false,
+     "state": "move_1004.json",
+     "parked": 0.047,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighL 2.50s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 4.7 cm (thighL 2.50s), pop 0.0 cm -> FAIL",
+   "length_s": 2.69,
+   "key_times": [
+    0.0,
+    0.31,
+    0.46,
+    0.62,
+    0.78,
+    0.94,
+    1.1,
+    1.25,
+    1.4,
+    1.54,
+    1.69,
+    1.83,
+    1.93,
+    2.02,
+    2.11,
+    2.2,
+    2.32,
+    2.44,
+    2.56,
+    2.69
+   ],
+   "limbs": {
+    "forearmR": 1.6,
+    "shinL": 1.2,
+    "thighL": 4.7,
+    "thighR": 3.3,
+    "upperarmR": 3.8
+   },
+   "seconds": 21.3
+  },
+  "1005": {
+   "id": 1005,
+   "from": 218,
+   "to": 265,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1005_base.json",
+     "parked": 0.148,
+     "torso": 0.026,
+     "pop": 0.0,
+     "at": "forearmL 4.13s"
+    },
+    {
+     "pass": false,
+     "state": "move_1005.json",
+     "parked": 0.196,
+     "torso": 0.1,
+     "pop": 0.0,
+     "at": "thighR 1.37s"
+    },
+    {
+     "pass": false,
+     "state": "move_1005.json",
+     "parked": 0.087,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 3.33s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 8.7 cm (forearmL 3.33s), pop 0.0 cm -> FAIL",
+   "length_s": 5.39,
+   "key_times": [
+    0.0,
+    0.34,
+    0.45,
+    0.72,
+    0.99,
+    1.26,
+    1.53,
+    1.81,
+    2.1,
+    2.39,
+    2.67,
+    2.91,
+    3.15,
+    3.39,
+    3.63,
+    3.93,
+    4.22,
+    4.52,
+    4.81,
+    4.96,
+    5.1,
+    5.24,
+    5.39
+   ],
+   "limbs": {
+    "forearmL": 8.7,
+    "shinL": 1.9,
+    "shinR": 2.3,
+    "thighL": 7.2,
+    "thighR": 1.1,
+    "upperarmL": 2.6
+   },
+   "seconds": 23.7
+  },
+  "1043": {
+   "id": 1043,
+   "from": 6,
+   "to": 96,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1043_base.json",
+     "parked": 0.054,
+     "torso": 0.025,
+     "pop": 0.0,
+     "at": "upperarmR 0.60s"
+    },
+    {
+     "pass": false,
+     "state": "move_1043.json",
+     "parked": 0.035,
+     "torso": 0.035,
+     "pop": 0.0,
+     "at": "head 0.73s"
+    },
+    {
+     "pass": true,
+     "state": "move_1043.json",
+     "parked": 0.01,
+     "torso": 0.015,
+     "pop": 0.0,
+     "at": "face 0.00s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 1.5 cm, parked 1.0 cm (face 0.00s), pop 0.0 cm -> PASS",
+   "length_s": 1.44,
+   "key_times": [
+    0.0,
+    0.12,
+    0.24,
+    0.36,
+    0.48,
+    0.6,
+    0.73,
+    0.85,
+    0.98,
+    1.09,
+    1.21,
+    1.44
+   ],
+   "limbs": {
+    "face": 1.0
+   },
+   "keys": 38,
+   "head_keys": 1,
+   "file": "assets/grapplemap/authored/1043.json",
+   "seconds": 20.3
+  },
+  "1045": {
+   "id": 1045,
+   "from": 67,
+   "to": null,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1045_base.json",
+     "parked": 0.098,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 1.57s"
+    },
+    {
+     "pass": true,
+     "state": "move_1045.json",
+     "parked": 0.018,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 1.57s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.8 cm (thighR 1.57s), pop 0.0 cm -> PASS",
+   "length_s": 1.74,
+   "key_times": [
+    0.0,
+    0.34,
+    0.51,
+    0.68,
+    0.95,
+    1.21,
+    1.48,
+    1.74
+   ],
+   "limbs": {
+    "thighR": 1.8
+   },
+   "keys": 18,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1045.json",
+   "seconds": 13.7
+  },
+  "1064": {
+   "id": 1064,
+   "from": 236,
+   "to": 70,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1064_base.json",
+     "parked": 0.093,
+     "torso": 0.011,
+     "pop": 0.0,
+     "at": "upperarmR 0.87s"
+    },
+    {
+     "pass": false,
+     "state": "move_1064.json",
+     "parked": 0.054,
+     "torso": 0.01,
+     "pop": 0.0,
+     "at": "thighR 0.33s"
+    },
+    {
+     "pass": true,
+     "state": "move_1064.json",
+     "parked": 0.005,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmR 0.73s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.5 cm (upperarmR 0.73s), pop 0.0 cm -> PASS",
+   "length_s": 2.33,
+   "key_times": [
+    0.0,
+    0.18,
+    0.36,
+    0.54,
+    0.72,
+    0.91,
+    1.1,
+    1.29,
+    1.49,
+    1.7,
+    1.91,
+    2.33
+   ],
+   "limbs": {},
+   "keys": 43,
+   "head_keys": 5,
+   "file": "assets/grapplemap/authored/1064.json",
+   "seconds": 22.2
+  },
+  "1067": {
+   "id": 1067,
+   "from": 47,
+   "to": 123,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1067_base.json",
+     "parked": 0.147,
+     "torso": 0.108,
+     "pop": 0.0,
+     "at": "upperarmL 1.83s"
+    },
+    {
+     "pass": false,
+     "state": "move_1067.json",
+     "parked": 0.15,
+     "torso": 0.091,
+     "pop": 0.0,
+     "at": "forearmL 3.97s"
+    },
+    {
+     "pass": false,
+     "state": "move_1067.json",
+     "parked": 0.098,
+     "torso": 0.133,
+     "pop": 0.0,
+     "at": "upperarmL 1.20s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 13.3 cm, parked 9.8 cm (upperarmL 1.20s), pop 0.0 cm -> FAIL",
+   "length_s": 4.26,
+   "key_times": [
+    0.0,
+    0.62,
+    0.79,
+    0.95,
+    1.12,
+    1.29,
+    1.49,
+    1.7,
+    1.9,
+    2.11,
+    2.32,
+    2.53,
+    2.74,
+    2.95,
+    3.14,
+    3.33,
+    3.52,
+    3.71,
+    3.85,
+    3.99,
+    4.12,
+    4.26
+   ],
+   "limbs": {
+    "forearmL": 6.0,
+    "forearmR": 3.6,
+    "thighL": 3.1,
+    "thighR": 4.0,
+    "upperarmL": 9.8,
+    "upperarmR": 5.5
+   },
+   "seconds": 22.2
+  },
+  "1109": {
+   "id": 1109,
+   "from": 31,
+   "to": 64,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1109_base.json",
+     "parked": 0.115,
+     "torso": 0.106,
+     "pop": 0.0,
+     "at": "forearmL 0.73s"
+    },
+    {
+     "pass": false,
+     "state": "move_1109.json",
+     "parked": 0.139,
+     "torso": 0.076,
+     "pop": 0.0,
+     "at": "forearmL 2.00s"
+    },
+    {
+     "pass": false,
+     "state": "move_1109.json",
+     "parked": 0.104,
+     "torso": 0.049,
+     "pop": 0.0,
+     "at": "forearmR 0.77s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 4.9 cm, parked 10.4 cm (forearmR 0.77s), pop 0.0 cm -> FAIL",
+   "length_s": 3.08,
+   "key_times": [
+    0.0,
+    0.18,
+    0.36,
+    0.54,
+    0.73,
+    0.99,
+    1.24,
+    1.5,
+    1.76,
+    2.09,
+    2.42,
+    2.75,
+    3.08
+   ],
+   "limbs": {
+    "face": 0.6,
+    "forearmL": 6.4,
+    "forearmR": 10.4,
+    "upperarmL": 0.7,
+    "upperarmR": 1.4
+   },
+   "seconds": 24.2
+  },
+  "1144": {
+   "id": 1144,
+   "from": 293,
+   "to": 441,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1144_base.json",
+     "parked": 0.108,
+     "torso": 0.065,
+     "pop": 0.0,
+     "at": "head 2.93s"
+    },
+    {
+     "pass": false,
+     "state": "move_1144.json",
+     "parked": 0.031,
+     "torso": 0.006,
+     "pop": 0.0,
+     "at": "face 3.23s"
+    },
+    {
+     "pass": true,
+     "state": "move_1144.json",
+     "parked": 0.019,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "face 3.23s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.9 cm (face 3.23s), pop 0.0 cm -> PASS",
+   "length_s": 3.55,
+   "key_times": [
+    0.0,
+    0.05,
+    0.11,
+    0.16,
+    0.22,
+    0.39,
+    0.89,
+    1.13,
+    1.36,
+    1.6,
+    1.83,
+    2.0,
+    2.17,
+    2.33,
+    2.5,
+    2.76,
+    3.03,
+    3.29,
+    3.55
+   ],
+   "limbs": {
+    "face": 1.9,
+    "thighL": 1.0
+   },
+   "keys": 61,
+   "head_keys": 1,
+   "file": "assets/grapplemap/authored/1144.json",
+   "seconds": 22.0
+  },
+  "1159": {
+   "id": 1159,
+   "from": 34,
+   "to": null,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1159_base.json",
+     "parked": 0.108,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "footL 1.73s"
+    },
+    {
+     "pass": false,
+     "state": "move_1159.json",
+     "parked": 0.08,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 1.43s"
+    },
+    {
+     "pass": true,
+     "state": "move_1159.json",
+     "parked": 0.012,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 1.17s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.2 cm (thighR 1.17s), pop 0.0 cm -> PASS",
+   "length_s": 2.14,
+   "key_times": [
+    0.0,
+    0.39,
+    0.59,
+    0.78,
+    0.95,
+    1.11,
+    1.28,
+    1.44,
+    1.62,
+    1.79,
+    1.97,
+    2.14
+   ],
+   "limbs": {
+    "footR": 0.9,
+    "thighR": 1.2
+   },
+   "keys": 41,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1159.json",
+   "seconds": 21.4
+  },
+  "1203": {
+   "id": 1203,
+   "from": 310,
+   "to": 204,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1203_base.json",
+     "parked": 0.146,
+     "torso": 0.009,
+     "pop": 0.0,
+     "at": "thighR 2.60s"
+    },
+    {
+     "pass": false,
+     "state": "move_1203.json",
+     "parked": 0.089,
+     "torso": 0.049,
+     "pop": 0.0,
+     "at": "forearmL 2.23s"
+    },
+    {
+     "pass": false,
+     "state": "move_1203.json",
+     "parked": 0.106,
+     "torso": 0.007,
+     "pop": 0.031,
+     "at": "forearmR 5.47s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.7 cm, parked 10.6 cm (forearmR 5.47s), pop 3.1 cm -> FAIL",
+   "length_s": 7.23,
+   "key_times": [
+    0.0,
+    0.09,
+    0.17,
+    0.26,
+    0.35,
+    0.43,
+    0.52,
+    0.61,
+    0.7,
+    0.85,
+    1.0,
+    1.15,
+    1.3,
+    1.58,
+    1.86,
+    2.14,
+    2.42,
+    2.7,
+    2.99,
+    3.27,
+    3.56,
+    3.8,
+    4.04,
+    4.28,
+    4.52,
+    4.75,
+    4.97,
+    5.19,
+    5.42,
+    5.67,
+    5.92,
+    6.17,
+    6.42,
+    6.62,
+    6.83,
+    7.03,
+    7.23
+   ],
+   "limbs": {
+    "face": 2.1,
+    "forearmR": 10.6,
+    "head": 5.4,
+    "shinL": 1.2,
+    "thighL": 2.5,
+    "thighR": 1.1,
+    "upperarmR": 3.6
+   },
+   "seconds": 25.0
+  },
+  "1212": {
+   "id": 1212,
+   "from": null,
+   "to": 327,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1212_base.json",
+     "parked": 0.196,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighL 1.27s"
+    },
+    {
+     "pass": false,
+     "state": "move_1212.json",
+     "parked": 0.088,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "footL 1.63s"
+    },
+    {
+     "pass": true,
+     "state": "move_1212.json",
+     "parked": 0.002,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighL 1.53s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.2 cm (thighL 1.53s), pop 0.0 cm -> PASS",
+   "length_s": 3.14,
+   "key_times": [
+    0.0,
+    0.19,
+    0.39,
+    0.58,
+    0.77,
+    0.93,
+    1.09,
+    1.25,
+    1.4,
+    1.5,
+    1.6,
+    1.69,
+    1.79,
+    1.95,
+    2.1,
+    2.26,
+    2.41,
+    2.59,
+    2.77,
+    2.96,
+    3.14
+   ],
+   "limbs": {},
+   "keys": 92,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1212.json",
+   "seconds": 21.9
+  },
+  "1249": {
+   "id": 1249,
+   "from": 147,
+   "to": 267,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1249_base.json",
+     "parked": 0.146,
+     "torso": 0.13,
+     "pop": 0.0,
+     "at": "thighL 3.07s"
+    },
+    {
+     "pass": false,
+     "state": "move_1249.json",
+     "parked": 0.102,
+     "torso": 0.119,
+     "pop": 0.0,
+     "at": "upperarmL 2.13s"
+    },
+    {
+     "pass": false,
+     "state": "move_1249.json",
+     "parked": 0.05,
+     "torso": 0.158,
+     "pop": 0.0,
+     "at": "forearmL 5.50s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 15.8 cm, parked 5.0 cm (forearmL 5.50s), pop 0.0 cm -> FAIL",
+   "length_s": 10.72,
+   "key_times": [
+    0.0,
+    0.9,
+    2.17,
+    2.49,
+    2.81,
+    3.14,
+    3.46,
+    3.6,
+    3.73,
+    3.87,
+    4.01,
+    4.17,
+    4.32,
+    4.48,
+    4.64,
+    4.83,
+    5.01,
+    5.2,
+    5.39,
+    5.78,
+    6.18,
+    6.57,
+    6.96,
+    7.43,
+    7.89,
+    8.35,
+    8.82,
+    9.09,
+    9.37,
+    9.64,
+    9.92,
+    10.12,
+    10.32,
+    10.52,
+    10.72
+   ],
+   "limbs": {
+    "forearmL": 5.0,
+    "upperarmL": 2.0
+   },
+   "seconds": 24.1
+  },
+  "1282": {
+   "id": 1282,
+   "from": 344,
+   "to": 150,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1282_base.json",
+     "parked": 0.11,
+     "torso": 0.062,
+     "pop": 0.0,
+     "at": "head 0.00s"
+    },
+    {
+     "pass": false,
+     "state": "move_1282.json",
+     "parked": 0.097,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmR 0.10s"
+    },
+    {
+     "pass": true,
+     "state": "move_1282.json",
+     "parked": 0.006,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 1.70s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.6 cm (forearmR 1.70s), pop 0.0 cm -> PASS",
+   "length_s": 4.46,
+   "key_times": [
+    0.0,
+    0.25,
+    0.5,
+    0.76,
+    1.01,
+    1.23,
+    1.45,
+    1.67,
+    1.9,
+    2.12,
+    2.78,
+    3.02,
+    3.26,
+    3.5,
+    3.74,
+    3.92,
+    4.1,
+    4.28,
+    4.46
+   ],
+   "limbs": {
+    "forearmR": 0.6
+   },
+   "keys": 57,
+   "head_keys": 6,
+   "file": "assets/grapplemap/authored/1282.json",
+   "seconds": 22.6
+  },
+  "1341": {
+   "id": 1341,
+   "from": 369,
+   "to": null,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1341_base.json",
+     "parked": 0.168,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighL 1.67s"
+    },
+    {
+     "pass": false,
+     "state": "move_1341.json",
+     "parked": 0.033,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighL 0.57s"
+    },
+    {
+     "pass": true,
+     "state": "move_1341.json",
+     "parked": 0.0,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": ""
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "length_s": 1.85,
+   "key_times": [
+    0.0,
+    0.18,
+    0.37,
+    0.55,
+    0.73,
+    0.86,
+    0.99,
+    1.12,
+    1.25,
+    1.4,
+    1.55,
+    1.7,
+    1.85
+   ],
+   "limbs": {},
+   "keys": 57,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1341.json",
+   "seconds": 20.3
+  },
+  "1344": {
+   "id": 1344,
+   "from": 289,
+   "to": 370,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1344_base.json",
+     "parked": 0.136,
+     "torso": 0.101,
+     "pop": 0.0,
+     "at": "forearmR 3.47s"
+    },
+    {
+     "pass": false,
+     "state": "move_1344.json",
+     "parked": 0.103,
+     "torso": 0.099,
+     "pop": 0.0,
+     "at": "thighR 3.43s"
+    },
+    {
+     "pass": false,
+     "state": "move_1344.json",
+     "parked": 0.046,
+     "torso": 0.117,
+     "pop": 0.0,
+     "at": "forearmR 5.20s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 11.7 cm, parked 4.6 cm (forearmR 5.20s), pop 0.0 cm -> FAIL",
+   "length_s": 5.74,
+   "key_times": [
+    0.0,
+    0.18,
+    0.35,
+    0.53,
+    0.7,
+    1.51,
+    1.77,
+    1.95,
+    2.13,
+    2.31,
+    2.5,
+    2.7,
+    2.9,
+    3.1,
+    3.3,
+    3.48,
+    3.65,
+    3.83,
+    4.01,
+    4.26,
+    4.52,
+    4.78,
+    5.04,
+    5.21,
+    5.39,
+    5.57,
+    5.74
+   ],
+   "limbs": {
+    "forearmL": 1.6,
+    "forearmR": 4.6,
+    "thighR": 1.9,
+    "upperarmL": 4.4,
+    "upperarmR": 1.7
+   },
+   "seconds": 23.3
+  },
+  "1369": {
+   "id": 1369,
+   "from": 41,
+   "to": 393,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1369_base.json",
+     "parked": 0.118,
+     "torso": 0.082,
+     "pop": 0.0,
+     "at": "forearmL 1.73s"
+    },
+    {
+     "pass": false,
+     "state": "move_1369.json",
+     "parked": 0.111,
+     "torso": 0.099,
+     "pop": 0.0,
+     "at": "upperarmR 0.67s"
+    },
+    {
+     "pass": false,
+     "state": "move_1369.json",
+     "parked": 0.086,
+     "torso": 0.097,
+     "pop": 0.0,
+     "at": "upperarmR 1.63s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 9.7 cm, parked 8.6 cm (upperarmR 1.63s), pop 0.0 cm -> FAIL",
+   "length_s": 6.05,
+   "key_times": [
+    0.0,
+    0.34,
+    0.52,
+    0.69,
+    0.79,
+    0.9,
+    1.0,
+    1.11,
+    1.32,
+    1.53,
+    1.74,
+    1.94,
+    2.11,
+    2.28,
+    2.45,
+    2.62,
+    2.88,
+    3.14,
+    3.4,
+    3.66,
+    4.03,
+    4.4,
+    4.77,
+    5.14,
+    5.37,
+    5.6,
+    5.83,
+    6.05
+   ],
+   "limbs": {
+    "face": 7.9,
+    "forearmL": 5.7,
+    "forearmR": 2.9,
+    "head": 4.5,
+    "neck": 2.6,
+    "upperarmL": 7.1,
+    "upperarmR": 8.6
+   },
+   "seconds": 24.2
+  },
+  "1391": {
+   "id": 1391,
+   "from": 193,
+   "to": 377,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1391_base.json",
+     "parked": 0.043,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "footR 1.50s"
+    },
+    {
+     "pass": true,
+     "state": "move_1391.json",
+     "parked": 0.018,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 1.63s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.8 cm (thighR 1.63s), pop 0.0 cm -> PASS",
+   "length_s": 2.36,
+   "key_times": [
+    0.0,
+    0.63,
+    1.22,
+    1.42,
+    1.65,
+    1.89,
+    2.36
+   ],
+   "limbs": {
+    "shinR": 1.4,
+    "thighR": 1.8
+   },
+   "keys": 13,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1391.json",
+   "seconds": 13.3
+  },
+  "1392": {
+   "id": 1392,
+   "from": 377,
+   "to": 21,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1392_base.json",
+     "parked": 0.095,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 0.83s"
+    },
+    {
+     "pass": false,
+     "state": "move_1392.json",
+     "parked": 0.053,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 0.87s"
+    },
+    {
+     "pass": true,
+     "state": "move_1392.json",
+     "parked": 0.0,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": ""
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "length_s": 3.81,
+   "key_times": [
+    0.0,
+    0.42,
+    0.56,
+    0.78,
+    1.0,
+    1.21,
+    1.43,
+    1.76,
+    2.08,
+    2.72,
+    3.31,
+    3.81
+   ],
+   "limbs": {},
+   "keys": 31,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1392.json",
+   "seconds": 22.0
+  },
+  "1490": {
+   "id": 1490,
+   "from": 278,
+   "to": 236,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1490_base.json",
+     "parked": 0.12,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "head 2.30s"
+    },
+    {
+     "pass": true,
+     "state": "move_1490.json",
+     "parked": 0.017,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "head 4.13s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.7 cm (head 4.13s), pop 0.0 cm -> PASS",
+   "length_s": 4.33,
+   "key_times": [
+    0.0,
+    0.47,
+    0.71,
+    0.94,
+    1.33,
+    1.73,
+    2.12,
+    2.51,
+    2.7,
+    2.9,
+    3.09,
+    3.28,
+    3.54,
+    3.8,
+    4.07,
+    4.33
+   ],
+   "limbs": {
+    "head": 1.7
+   },
+   "keys": 31,
+   "head_keys": 3,
+   "file": "assets/grapplemap/authored/1490.json",
+   "seconds": 14.9
+  },
+  "1539": {
+   "id": 1539,
+   "from": 265,
+   "to": 433,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1539_base.json",
+     "parked": 0.143,
+     "torso": 0.022,
+     "pop": 0.0,
+     "at": "thighR 2.23s"
+    },
+    {
+     "pass": false,
+     "state": "move_1539.json",
+     "parked": 0.119,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 1.03s"
+    },
+    {
+     "pass": false,
+     "state": "move_1539.json",
+     "parked": 0.097,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 4.50s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 9.7 cm (forearmL 4.50s), pop 0.0 cm -> FAIL",
+   "length_s": 6.01,
+   "key_times": [
+    0.0,
+    0.15,
+    0.3,
+    0.44,
+    0.59,
+    0.7,
+    0.82,
+    0.93,
+    1.04,
+    1.2,
+    1.35,
+    1.51,
+    1.66,
+    1.82,
+    1.97,
+    2.13,
+    2.29,
+    2.46,
+    2.63,
+    2.8,
+    2.97,
+    3.12,
+    3.28,
+    3.44,
+    3.59,
+    3.72,
+    3.86,
+    3.99,
+    4.12,
+    4.23,
+    4.33,
+    4.43,
+    4.54,
+    4.63,
+    4.73,
+    4.83,
+    4.92,
+    5.06,
+    5.2,
+    5.34,
+    5.47,
+    5.61,
+    5.74,
+    5.87,
+    6.01
+   ],
+   "limbs": {
+    "forearmL": 9.7,
+    "shinL": 3.6,
+    "shinR": 3.5,
+    "thighL": 5.2,
+    "thighR": 6.2
+   },
+   "seconds": 22.6
+  },
+  "1601": {
+   "id": 1601,
+   "from": 451,
+   "to": 63,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1601_base.json",
+     "parked": 0.142,
+     "torso": 0.207,
+     "pop": 0.0,
+     "at": "upperarmR 2.13s"
+    },
+    {
+     "pass": false,
+     "state": "move_1601.json",
+     "parked": 0.106,
+     "torso": 0.141,
+     "pop": 0.0,
+     "at": "forearmR 0.27s"
+    },
+    {
+     "pass": false,
+     "state": "move_1601.json",
+     "parked": 0.067,
+     "torso": 0.114,
+     "pop": 0.0,
+     "at": "forearmR 2.27s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 11.4 cm, parked 6.7 cm (forearmR 2.27s), pop 0.0 cm -> FAIL",
+   "length_s": 6.37,
+   "key_times": [
+    0.0,
+    0.15,
+    0.31,
+    0.46,
+    0.62,
+    0.9,
+    1.18,
+    1.46,
+    1.74,
+    2.12,
+    2.5,
+    2.89,
+    3.27,
+    3.61,
+    3.95,
+    4.3,
+    4.64,
+    5.07,
+    5.5,
+    6.37
+   ],
+   "limbs": {
+    "forearmR": 6.7,
+    "shinR": 2.2,
+    "thighR": 5.8,
+    "upperarmR": 1.7
+   },
+   "seconds": 24.2
+  },
+  "1602": {
+   "id": 1602,
+   "from": 450,
+   "to": 442,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1602_base.json",
+     "parked": 0.133,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "head 0.90s"
+    },
+    {
+     "pass": true,
+     "state": "move_1602.json",
+     "parked": 0.004,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "head 0.83s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.4 cm (head 0.83s), pop 0.0 cm -> PASS",
+   "length_s": 1.91,
+   "key_times": [
+    0.0,
+    0.24,
+    0.37,
+    0.49,
+    0.59,
+    0.7,
+    0.81,
+    0.91,
+    1.03,
+    1.15,
+    1.27,
+    1.39,
+    1.52,
+    1.65,
+    1.91
+   ],
+   "limbs": {},
+   "keys": 44,
+   "head_keys": 7,
+   "file": "assets/grapplemap/authored/1602.json",
+   "seconds": 14.3
+  },
+  "1605": {
+   "id": 1605,
+   "from": 450,
+   "to": 452,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1605_base.json",
+     "parked": 0.037,
+     "torso": 0.024,
+     "pop": 0.0,
+     "at": "forearmL 1.37s"
+    },
+    {
+     "pass": false,
+     "state": "move_1605.json",
+     "parked": 0.034,
+     "torso": 0.049,
+     "pop": 0.0,
+     "at": "head 0.80s"
+    },
+    {
+     "pass": false,
+     "state": "move_1605.json",
+     "parked": 0.039,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 1.30s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 3.9 cm (forearmL 1.30s), pop 0.0 cm -> FAIL",
+   "length_s": 2.4,
+   "key_times": [
+    0.0,
+    0.31,
+    0.63,
+    0.94,
+    1.25,
+    1.54,
+    1.83,
+    2.4
+   ],
+   "limbs": {
+    "forearmL": 3.9,
+    "head": 0.9
+   },
+   "seconds": 20.9
+  },
+  "1609": {
+   "id": 1609,
+   "from": 453,
+   "to": 451,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1609_base.json",
+     "parked": 0.028,
+     "torso": 0.114,
+     "pop": 0.0,
+     "at": "neck 0.93s"
+    },
+    {
+     "pass": false,
+     "state": "move_1609.json",
+     "parked": 0.039,
+     "torso": 0.114,
+     "pop": 0.0,
+     "at": "forearmR 0.77s"
+    },
+    {
+     "pass": false,
+     "state": "move_1609.json",
+     "parked": 0.023,
+     "torso": 0.114,
+     "pop": 0.0,
+     "at": "upperarmR 0.87s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 11.4 cm, parked 2.3 cm (upperarmR 0.87s), pop 0.0 cm -> FAIL",
+   "length_s": 1.11,
+   "key_times": [
+    0.0,
+    0.26,
+    0.39,
+    0.52,
+    0.67,
+    0.82,
+    0.97,
+    1.11
+   ],
+   "limbs": {
+    "upperarmR": 2.3
+   },
+   "seconds": 21.3
+  },
+  "1656": {
+   "id": 1656,
+   "from": 468,
+   "to": null,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1656_base.json",
+     "parked": 0.123,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighL 2.70s"
+    },
+    {
+     "pass": false,
+     "state": "move_1656.json",
+     "parked": 0.1,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmL 3.17s"
+    },
+    {
+     "pass": false,
+     "state": "move_1656.json",
+     "parked": 0.056,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "upperarmL 3.77s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 5.6 cm (upperarmL 3.77s), pop 0.0 cm -> FAIL",
+   "length_s": 3.95,
+   "key_times": [
+    0.0,
+    0.68,
+    0.91,
+    1.17,
+    1.43,
+    1.69,
+    1.95,
+    2.22,
+    2.48,
+    2.75,
+    3.01,
+    3.25,
+    3.48,
+    3.72,
+    3.95
+   ],
+   "limbs": {
+    "forearmL": 4.1,
+    "shinL": 1.6,
+    "thighL": 5.1,
+    "upperarmL": 5.6
+   },
+   "seconds": 22.1
+  },
+  "1695": {
+   "id": 1695,
+   "from": 442,
+   "to": null,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1695_base.json",
+     "parked": 0.2,
+     "torso": 0.145,
+     "pop": 0.0,
+     "at": "head 2.53s"
+    },
+    {
+     "pass": false,
+     "state": "move_1695.json",
+     "parked": 0.112,
+     "torso": 0.199,
+     "pop": 0.0,
+     "at": "thighR 3.30s"
+    },
+    {
+     "pass": false,
+     "state": "move_1695.json",
+     "parked": 0.052,
+     "torso": 0.045,
+     "pop": 0.0,
+     "at": "forearmR 2.77s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 4.5 cm, parked 5.2 cm (forearmR 2.77s), pop 0.0 cm -> FAIL",
+   "length_s": 5.64,
+   "key_times": [
+    0.0,
+    0.7,
+    1.05,
+    1.4,
+    1.59,
+    1.78,
+    1.97,
+    2.15,
+    2.43,
+    2.72,
+    3.0,
+    3.28,
+    3.55,
+    3.83,
+    4.1,
+    4.37,
+    4.69,
+    5.01,
+    5.33,
+    5.64
+   ],
+   "limbs": {
+    "forearmR": 5.2,
+    "head": 3.1,
+    "thighR": 0.9,
+    "upperarmR": 4.6
+   },
+   "seconds": 23.8
+  },
+  "1698": {
+   "id": 1698,
+   "from": 442,
+   "to": 484,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1698_base.json",
+     "parked": 0.212,
+     "torso": 0.102,
+     "pop": 0.0,
+     "at": "head 1.90s"
+    },
+    {
+     "pass": false,
+     "state": "move_1698.json",
+     "parked": 0.123,
+     "torso": 0.145,
+     "pop": 0.0,
+     "at": "neck 2.83s"
+    },
+    {
+     "pass": false,
+     "state": "move_1698.json",
+     "parked": 0.088,
+     "torso": 0.112,
+     "pop": 0.0,
+     "at": "upperarmR 2.63s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 11.2 cm, parked 8.8 cm (upperarmR 2.63s), pop 0.0 cm -> FAIL",
+   "length_s": 3.02,
+   "key_times": [
+    0.0,
+    0.36,
+    0.54,
+    0.72,
+    0.94,
+    1.17,
+    1.39,
+    1.62,
+    1.97,
+    2.32,
+    2.67,
+    3.02
+   ],
+   "limbs": {
+    "face": 3.2,
+    "head": 5.2,
+    "neck": 4.5,
+    "shinR": 2.4,
+    "thighR": 7.1,
+    "upperarmR": 8.8
+   },
+   "seconds": 22.6
+  },
+  "1734": {
+   "id": 1734,
+   "from": 488,
+   "to": 89,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1734_base.json",
+     "parked": 0.103,
+     "torso": 0.091,
+     "pop": 0.0,
+     "at": "forearmR 3.77s"
+    },
+    {
+     "pass": false,
+     "state": "move_1734.json",
+     "parked": 0.106,
+     "torso": 0.051,
+     "pop": 0.0,
+     "at": "forearmR 1.70s"
+    },
+    {
+     "pass": false,
+     "state": "move_1734.json",
+     "parked": 0.048,
+     "torso": 0.073,
+     "pop": 0.0,
+     "at": "upperarmR 3.60s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 7.3 cm, parked 4.8 cm (upperarmR 3.60s), pop 0.0 cm -> FAIL",
+   "length_s": 8.64,
+   "key_times": [
+    0.0,
+    0.21,
+    0.43,
+    0.64,
+    0.85,
+    1.15,
+    1.44,
+    1.74,
+    2.03,
+    2.21,
+    2.39,
+    2.57,
+    2.74,
+    2.95,
+    3.16,
+    3.37,
+    3.58,
+    3.78,
+    3.97,
+    4.16,
+    4.35,
+    4.57,
+    4.78,
+    4.99,
+    5.2,
+    5.51,
+    5.82,
+    6.13,
+    6.44,
+    6.81,
+    7.93,
+    8.64
+   ],
+   "limbs": {
+    "face": 1.7,
+    "forearmL": 3.6,
+    "forearmR": 3.7,
+    "thighR": 0.5,
+    "upperarmL": 2.1,
+    "upperarmR": 4.8
+   },
+   "seconds": 23.5
+  },
+  "1740": {
+   "id": 1740,
+   "from": 489,
+   "to": null,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1740_base.json",
+     "parked": 0.095,
+     "torso": 0.176,
+     "pop": 0.0,
+     "at": "neck 1.23s"
+    },
+    {
+     "pass": false,
+     "state": "move_1740.json",
+     "parked": 0.131,
+     "torso": 0.176,
+     "pop": 0.0,
+     "at": "upperarmL 0.80s"
+    },
+    {
+     "pass": false,
+     "state": "move_1740.json",
+     "parked": 0.099,
+     "torso": 0.176,
+     "pop": 0.0,
+     "at": "forearmL 0.60s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 17.6 cm, parked 9.9 cm (forearmL 0.60s), pop 0.0 cm -> FAIL",
+   "length_s": 1.42,
+   "key_times": [
+    0.0,
+    0.35,
+    0.71,
+    1.06,
+    1.42
+   ],
+   "limbs": {
+    "face": 1.5,
+    "footL": 9.4,
+    "forearmL": 9.9,
+    "head": 1.5,
+    "shinL": 2.2,
+    "thighL": 5.0,
+    "upperarmL": 4.8
+   },
+   "seconds": 20.2
+  },
+  "1741": {
+   "id": 1741,
+   "from": 490,
+   "to": null,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1741_base.json",
+     "parked": 0.076,
+     "torso": 0.051,
+     "pop": 0.0,
+     "at": "upperarmL 1.93s"
+    },
+    {
+     "pass": false,
+     "state": "move_1741.json",
+     "parked": 0.076,
+     "torso": 0.08,
+     "pop": 0.0,
+     "at": "upperarmL 1.97s"
+    },
+    {
+     "pass": false,
+     "state": "move_1741.json",
+     "parked": 0.024,
+     "torso": 0.051,
+     "pop": 0.0,
+     "at": "face 2.73s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 5.1 cm, parked 2.4 cm (face 2.73s), pop 0.0 cm -> FAIL",
+   "length_s": 2.91,
+   "key_times": [
+    0.0,
+    1.14,
+    1.52,
+    1.86,
+    2.21,
+    2.56,
+    2.91
+   ],
+   "limbs": {
+    "face": 2.4,
+    "forearmR": 2.2
+   },
+   "seconds": 21.8
+  },
+  "1743": {
+   "id": 1743,
+   "from": 454,
+   "to": 489,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1743_base.json",
+     "parked": 0.045,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 2.63s"
+    },
+    {
+     "pass": false,
+     "state": "move_1743.json",
+     "parked": 0.035,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 2.43s"
+    },
+    {
+     "pass": true,
+     "state": "move_1743.json",
+     "parked": 0.012,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "head 4.03s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.2 cm (head 4.03s), pop 0.0 cm -> PASS",
+   "length_s": 4.2,
+   "key_times": [
+    0.0,
+    2.2,
+    2.42,
+    2.63,
+    2.85,
+    3.07,
+    3.35,
+    3.64,
+    3.92,
+    4.2
+   ],
+   "limbs": {
+    "forearmR": 0.8,
+    "head": 1.2,
+    "upperarmR": 0.5
+   },
+   "keys": 28,
+   "head_keys": 1,
+   "file": "assets/grapplemap/authored/1743.json",
+   "seconds": 21.7
+  },
+  "1748": {
+   "id": 1748,
+   "from": 578,
+   "to": 489,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1748_base.json",
+     "parked": 0.052,
+     "torso": 0.009,
+     "pop": 0.0,
+     "at": "forearmL 1.50s"
+    },
+    {
+     "pass": false,
+     "state": "move_1748.json",
+     "parked": 0.079,
+     "torso": 0.012,
+     "pop": 0.0,
+     "at": "head 1.53s"
+    },
+    {
+     "pass": true,
+     "state": "move_1748.json",
+     "parked": 0.018,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmL 1.97s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 1.8 cm (forearmL 1.97s), pop 0.0 cm -> PASS",
+   "length_s": 2.77,
+   "key_times": [
+    0.0,
+    1.05,
+    1.41,
+    1.75,
+    2.09,
+    2.43,
+    2.77
+   ],
+   "limbs": {
+    "forearmL": 1.8,
+    "head": 1.5,
+    "upperarmL": 0.9
+   },
+   "keys": 15,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1748.json",
+   "seconds": 21.1
+  },
+  "1767": {
+   "id": 1767,
+   "from": null,
+   "to": 493,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1767_base.json",
+     "parked": 0.098,
+     "torso": 0.029,
+     "pop": 0.0,
+     "at": "upperarmR 0.00s"
+    },
+    {
+     "pass": false,
+     "state": "move_1767.json",
+     "parked": 0.06,
+     "torso": 0.108,
+     "pop": 0.0,
+     "at": "forearmR 0.00s"
+    },
+    {
+     "pass": false,
+     "state": "move_1767.json",
+     "parked": 0.076,
+     "torso": 0.029,
+     "pop": 0.0,
+     "at": "forearmR 0.00s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 2.9 cm, parked 7.6 cm (forearmR 0.00s), pop 0.0 cm -> FAIL",
+   "length_s": 1.79,
+   "key_times": [
+    0.0,
+    0.2,
+    0.41,
+    0.61,
+    0.81,
+    1.06,
+    1.3,
+    1.54,
+    1.79
+   ],
+   "limbs": {
+    "forearmR": 7.6,
+    "upperarmR": 7.3
+   },
+   "seconds": 20.8
+  },
+  "1774": {
+   "id": 1774,
+   "from": 495,
+   "to": 488,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1774_base.json",
+     "parked": 0.113,
+     "torso": 0.011,
+     "pop": 0.0,
+     "at": "forearmR 0.90s"
+    },
+    {
+     "pass": false,
+     "state": "move_1774.json",
+     "parked": 0.073,
+     "torso": 0.078,
+     "pop": 0.0,
+     "at": "face 2.93s"
+    },
+    {
+     "pass": false,
+     "state": "move_1774.json",
+     "parked": 0.063,
+     "torso": 0.106,
+     "pop": 0.0,
+     "at": "forearmR 2.77s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 10.6 cm, parked 6.3 cm (forearmR 2.77s), pop 0.0 cm -> FAIL",
+   "length_s": 3.23,
+   "key_times": [
+    0.0,
+    0.12,
+    0.24,
+    0.36,
+    0.48,
+    0.6,
+    0.72,
+    0.84,
+    0.96,
+    1.07,
+    1.17,
+    1.27,
+    1.38,
+    1.54,
+    1.71,
+    1.88,
+    2.04,
+    2.2,
+    2.37,
+    2.53,
+    2.69,
+    2.82,
+    2.96,
+    3.09,
+    3.23
+   ],
+   "limbs": {
+    "face": 3.4,
+    "forearmL": 5.3,
+    "forearmR": 6.3,
+    "upperarmL": 1.5
+   },
+   "seconds": 22.7
+  },
+  "1797": {
+   "id": 1797,
+   "from": 92,
+   "to": null,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1797_base.json",
+     "parked": 0.127,
+     "torso": 0.041,
+     "pop": 0.0,
+     "at": "upperarmR 4.63s"
+    },
+    {
+     "pass": false,
+     "state": "move_1797.json",
+     "parked": 0.059,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 3.10s"
+    },
+    {
+     "pass": true,
+     "state": "move_1797.json",
+     "parked": 0.001,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 4.07s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.1 cm (forearmR 4.07s), pop 0.0 cm -> PASS",
+   "length_s": 4.8,
+   "key_times": [
+    0.0,
+    0.36,
+    0.72,
+    1.07,
+    1.43,
+    1.63,
+    1.82,
+    2.02,
+    2.21,
+    2.44,
+    2.66,
+    2.88,
+    3.11,
+    3.26,
+    3.41,
+    3.56,
+    3.72,
+    3.99,
+    4.26,
+    4.53,
+    4.8
+   ],
+   "limbs": {},
+   "keys": 79,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1797.json",
+   "seconds": 22.2
+  },
+  "1849": {
+   "id": 1849,
+   "from": 532,
+   "to": 265,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1849_base.json",
+     "parked": 0.07,
+     "torso": 0.027,
+     "pop": 0.0,
+     "at": "thighL 1.37s"
+    },
+    {
+     "pass": false,
+     "state": "move_1849.json",
+     "parked": 0.063,
+     "torso": 0.001,
+     "pop": 0.0,
+     "at": "shinL 5.60s"
+    },
+    {
+     "pass": false,
+     "state": "move_1849.json",
+     "parked": 0.062,
+     "torso": 0.004,
+     "pop": 0.0,
+     "at": "thighL 5.63s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.4 cm, parked 6.2 cm (thighL 5.63s), pop 0.0 cm -> FAIL",
+   "length_s": 5.84,
+   "key_times": [
+    0.0,
+    0.37,
+    0.55,
+    0.73,
+    0.93,
+    1.12,
+    1.32,
+    1.51,
+    1.73,
+    1.94,
+    2.38,
+    2.61,
+    2.85,
+    3.09,
+    3.33,
+    3.4,
+    3.48,
+    3.63,
+    3.7,
+    3.77,
+    3.85,
+    3.92,
+    4.07,
+    4.21,
+    4.35,
+    4.49,
+    4.63,
+    4.77,
+    4.91,
+    5.05,
+    5.15,
+    5.24,
+    5.33,
+    5.42,
+    5.53,
+    5.63,
+    5.74,
+    5.84
+   ],
+   "limbs": {
+    "face": 1.5,
+    "forearmL": 1.4,
+    "shinL": 4.1,
+    "shinR": 1.2,
+    "thighL": 6.2,
+    "thighR": 1.5,
+    "upperarmL": 4.3
+   },
+   "seconds": 23.7
+  },
+  "1874": {
+   "id": 1874,
+   "from": 352,
+   "to": 530,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1874_base.json",
+     "parked": 0.099,
+     "torso": 0.099,
+     "pop": 0.0,
+     "at": "thighL 2.63s"
+    },
+    {
+     "pass": false,
+     "state": "move_1874.json",
+     "parked": 0.132,
+     "torso": 0.099,
+     "pop": 0.0,
+     "at": "forearmR 2.43s"
+    },
+    {
+     "pass": false,
+     "state": "move_1874.json",
+     "parked": 0.04,
+     "torso": 0.099,
+     "pop": 0.0,
+     "at": "footR 2.57s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 9.9 cm, parked 4.0 cm (footR 2.57s), pop 0.0 cm -> FAIL",
+   "length_s": 2.83,
+   "key_times": [
+    0.0,
+    0.47,
+    0.71,
+    0.95,
+    1.18,
+    1.42,
+    1.65,
+    1.89,
+    2.12,
+    2.36,
+    2.59,
+    2.83
+   ],
+   "limbs": {
+    "footL": 1.5,
+    "footR": 4.0,
+    "forearmL": 2.0,
+    "forearmR": 3.9,
+    "shinL": 0.6
+   },
+   "seconds": 21.7
+  },
+  "1882": {
+   "id": 1882,
+   "from": 517,
+   "to": 377,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1882_base.json",
+     "parked": 0.131,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 1.50s"
+    },
+    {
+     "pass": false,
+     "state": "move_1882.json",
+     "parked": 0.037,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 1.10s"
+    },
+    {
+     "pass": true,
+     "state": "move_1882.json",
+     "parked": 0.0,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": ""
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "length_s": 11.83,
+   "key_times": [
+    0.0,
+    0.1,
+    0.21,
+    0.31,
+    0.42,
+    0.62,
+    0.82,
+    1.03,
+    1.23,
+    1.47,
+    1.72,
+    1.97,
+    2.21,
+    2.52,
+    2.82,
+    3.13,
+    3.43,
+    3.98,
+    4.53,
+    5.63,
+    7.77,
+    8.8,
+    9.71,
+    10.76,
+    11.83
+   ],
+   "limbs": {},
+   "keys": 72,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1882.json",
+   "seconds": 22.5
+  },
+  "1950": {
+   "id": 1950,
+   "from": 548,
+   "to": null,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1950_base.json",
+     "parked": 0.076,
+     "torso": 0.098,
+     "pop": 0.0,
+     "at": "head 2.20s"
+    },
+    {
+     "pass": false,
+     "state": "move_1950.json",
+     "parked": 0.034,
+     "torso": 0.098,
+     "pop": 0.0,
+     "at": "forearmL 2.10s"
+    },
+    {
+     "pass": false,
+     "state": "move_1950.json",
+     "parked": 0.0,
+     "torso": 0.098,
+     "pop": 0.0,
+     "at": ""
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 9.8 cm, parked 0.0 cm (), pop 0.0 cm -> FAIL",
+   "length_s": 2.97,
+   "key_times": [
+    0.0,
+    0.71,
+    1.44,
+    1.83,
+    2.21,
+    2.59,
+    2.97
+   ],
+   "limbs": {},
+   "seconds": 21.8
+  },
+  "1979": {
+   "id": 1979,
+   "from": 460,
+   "to": 556,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1979_base.json",
+     "parked": 0.098,
+     "torso": 0.063,
+     "pop": 0.0,
+     "at": "forearmL 0.90s"
+    },
+    {
+     "pass": false,
+     "state": "move_1979.json",
+     "parked": 0.086,
+     "torso": 0.078,
+     "pop": 0.0,
+     "at": "forearmR 1.17s"
+    },
+    {
+     "pass": false,
+     "state": "move_1979.json",
+     "parked": 0.047,
+     "torso": 0.085,
+     "pop": 0.0,
+     "at": "upperarmL 1.07s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 8.5 cm, parked 4.7 cm (upperarmL 1.07s), pop 0.0 cm -> FAIL",
+   "length_s": 2.21,
+   "key_times": [
+    0.0,
+    0.12,
+    0.24,
+    0.36,
+    0.48,
+    0.69,
+    0.89,
+    1.1,
+    1.3,
+    1.42,
+    1.53,
+    1.64,
+    1.76,
+    1.87,
+    1.98,
+    2.1,
+    2.21
+   ],
+   "limbs": {
+    "face": 1.8,
+    "forearmL": 4.0,
+    "thighL": 2.5,
+    "thighR": 3.0,
+    "upperarmL": 4.7,
+    "upperarmR": 0.6
+   },
+   "seconds": 21.7
+  },
+  "1982": {
+   "id": 1982,
+   "from": null,
+   "to": 268,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1982_base.json",
+     "parked": 0.191,
+     "torso": 0.116,
+     "pop": 0.0,
+     "at": "thighL 2.70s"
+    },
+    {
+     "pass": false,
+     "state": "move_1982.json",
+     "parked": 0.127,
+     "torso": 0.021,
+     "pop": 0.0,
+     "at": "forearmL 2.10s"
+    },
+    {
+     "pass": false,
+     "state": "move_1982.json",
+     "parked": 0.042,
+     "torso": 0.047,
+     "pop": 0.0,
+     "at": "forearmL 2.13s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 4.7 cm, parked 4.2 cm (forearmL 2.13s), pop 0.0 cm -> FAIL",
+   "length_s": 9.16,
+   "key_times": [
+    0.0,
+    0.28,
+    0.57,
+    0.85,
+    1.14,
+    1.46,
+    1.77,
+    2.09,
+    2.4,
+    2.55,
+    2.69,
+    2.97,
+    3.18,
+    3.4,
+    3.61,
+    3.82,
+    4.16,
+    4.51,
+    4.85,
+    5.19,
+    5.63,
+    6.08,
+    6.96,
+    9.16
+   ],
+   "limbs": {
+    "face": 1.1,
+    "forearmL": 4.2,
+    "upperarmL": 1.2
+   },
+   "seconds": 23.5
+  },
+  "1984": {
+   "id": 1984,
+   "from": 557,
+   "to": 558,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1984_base.json",
+     "parked": 0.081,
+     "torso": 0.102,
+     "pop": 0.0,
+     "at": "forearmR 2.10s"
+    },
+    {
+     "pass": false,
+     "state": "move_1984.json",
+     "parked": 0.073,
+     "torso": 0.08,
+     "pop": 0.0,
+     "at": "forearmR 1.73s"
+    },
+    {
+     "pass": false,
+     "state": "move_1984.json",
+     "parked": 0.057,
+     "torso": 0.014,
+     "pop": 0.0,
+     "at": "forearmR 1.70s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 1.4 cm, parked 5.7 cm (forearmR 1.70s), pop 0.0 cm -> FAIL",
+   "length_s": 8.51,
+   "key_times": [
+    0.0,
+    0.1,
+    0.21,
+    0.31,
+    0.41,
+    0.54,
+    0.66,
+    0.9,
+    1.36,
+    1.51,
+    1.69,
+    1.86,
+    2.03,
+    2.21,
+    2.37,
+    2.53,
+    2.69,
+    2.85,
+    3.08,
+    3.32,
+    3.55,
+    3.79,
+    3.95,
+    4.11,
+    4.27,
+    4.43,
+    4.6,
+    4.77,
+    4.94,
+    5.11,
+    5.43,
+    5.75,
+    6.06,
+    6.38,
+    6.95,
+    7.5,
+    8.51
+   ],
+   "limbs": {
+    "forearmL": 2.4,
+    "forearmR": 5.7,
+    "head": 0.6,
+    "upperarmR": 0.7
+   },
+   "seconds": 23.4
+  },
+  "1996": {
+   "id": 1996,
+   "from": 561,
+   "to": null,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_1996_base.json",
+     "parked": 0.104,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "footL 4.37s"
+    },
+    {
+     "pass": true,
+     "state": "move_1996.json",
+     "parked": 0.0,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": ""
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "length_s": 6.99,
+   "key_times": [
+    0.0,
+    0.32,
+    0.83,
+    1.0,
+    1.08,
+    1.16,
+    1.25,
+    1.33,
+    1.41,
+    1.49,
+    1.58,
+    1.66,
+    1.79,
+    2.2,
+    3.36,
+    3.83,
+    4.3,
+    4.77,
+    5.24,
+    5.47,
+    6.18,
+    6.58,
+    6.99
+   ],
+   "limbs": {},
+   "keys": 48,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/1996.json",
+   "seconds": 14.4
+  },
+  "2009": {
+   "id": 2009,
+   "from": 564,
+   "to": null,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_2009_base.json",
+     "parked": 0.126,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 0.90s"
+    },
+    {
+     "pass": false,
+     "state": "move_2009.json",
+     "parked": 0.101,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 0.77s"
+    },
+    {
+     "pass": false,
+     "state": "move_2009.json",
+     "parked": 0.052,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 0.60s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 5.2 cm (thighR 0.60s), pop 0.0 cm -> FAIL",
+   "length_s": 1.1,
+   "key_times": [
+    0.0,
+    0.23,
+    0.35,
+    0.47,
+    0.63,
+    0.78,
+    0.94,
+    1.1
+   ],
+   "limbs": {
+    "forearmR": 5.0,
+    "head": 1.3,
+    "thighR": 5.2
+   },
+   "seconds": 20.9
+  },
+  "2010": {
+   "id": 2010,
+   "from": null,
+   "to": 437,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_2010_base.json",
+     "parked": 0.143,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 1.63s"
+    },
+    {
+     "pass": false,
+     "state": "move_2010.json",
+     "parked": 0.09,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "forearmR 0.23s"
+    },
+    {
+     "pass": false,
+     "state": "move_2010.json",
+     "parked": 0.092,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 0.40s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 9.2 cm (thighR 0.40s), pop 0.0 cm -> FAIL",
+   "length_s": 6.87,
+   "key_times": [
+    0.0,
+    0.23,
+    0.45,
+    0.68,
+    0.9,
+    1.2,
+    1.51,
+    1.81,
+    2.11,
+    2.53,
+    2.95,
+    3.38,
+    3.8,
+    4.12,
+    4.43,
+    4.75,
+    5.07,
+    5.31,
+    5.55,
+    6.04,
+    6.25,
+    6.46,
+    6.87
+   ],
+   "limbs": {
+    "footR": 0.9,
+    "shinR": 7.5,
+    "thighR": 9.2
+   },
+   "seconds": 22.5
+  },
+  "2043": {
+   "id": 2043,
+   "from": 21,
+   "to": null,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_2043_base.json",
+     "parked": 0.096,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "footR 0.77s"
+    },
+    {
+     "pass": true,
+     "state": "move_2043.json",
+     "parked": 0.009,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "footL 1.93s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.9 cm (footL 1.93s), pop 0.0 cm -> PASS",
+   "length_s": 5.35,
+   "key_times": [
+    0.0,
+    0.22,
+    0.29,
+    0.44,
+    0.6,
+    0.76,
+    0.92,
+    0.99,
+    1.06,
+    1.14,
+    1.21,
+    1.3,
+    1.39,
+    1.49,
+    1.58,
+    1.72,
+    1.87,
+    2.01,
+    2.15,
+    2.27,
+    2.38,
+    2.5,
+    2.61,
+    2.72,
+    2.82,
+    2.93,
+    3.03,
+    3.24,
+    3.44,
+    3.65,
+    3.86,
+    5.35
+   ],
+   "limbs": {
+    "footL": 0.9,
+    "shinL": 0.5
+   },
+   "keys": 95,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/2043.json",
+   "seconds": 14.5
+  },
+  "2054": {
+   "id": 2054,
+   "from": null,
+   "to": 65,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_2054_base.json",
+     "parked": 0.109,
+     "torso": 0.001,
+     "pop": 0.0,
+     "at": "thighR 0.43s"
+    },
+    {
+     "pass": true,
+     "state": "move_2054.json",
+     "parked": 0.001,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 3.30s"
+    }
+   ],
+   "passes": 2,
+   "pass": true,
+   "final": "torso 0.0 cm, parked 0.1 cm (thighR 3.30s), pop 0.0 cm -> PASS",
+   "length_s": 3.5,
+   "key_times": [
+    0.0,
+    0.13,
+    0.25,
+    0.38,
+    0.5,
+    0.74,
+    0.98,
+    1.22,
+    1.46,
+    1.77,
+    2.07,
+    2.37,
+    2.67,
+    2.88,
+    3.5
+   ],
+   "limbs": {},
+   "keys": 39,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/2054.json",
+   "seconds": 15.1
+  },
+  "2071": {
+   "id": 2071,
+   "from": 596,
+   "to": null,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_2071_base.json",
+     "parked": 0.174,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "shinR 2.43s"
+    },
+    {
+     "pass": false,
+     "state": "move_2071.json",
+     "parked": 0.062,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "thighR 2.80s"
+    },
+    {
+     "pass": false,
+     "state": "move_2071.json",
+     "parked": 0.036,
+     "torso": 0.0,
+     "pop": 0.0,
+     "at": "shinL 5.53s"
+    }
+   ],
+   "passes": 3,
+   "pass": false,
+   "final": "torso 0.0 cm, parked 3.6 cm (shinL 5.53s), pop 0.0 cm -> FAIL",
+   "length_s": 7.67,
+   "key_times": [
+    0.0,
+    0.83,
+    1.31,
+    1.55,
+    1.78,
+    2.03,
+    2.27,
+    2.52,
+    2.76,
+    3.0,
+    3.24,
+    3.47,
+    3.71,
+    3.96,
+    4.21,
+    4.46,
+    4.71,
+    5.02,
+    5.34,
+    5.66,
+    5.98,
+    6.4,
+    6.82,
+    7.24,
+    7.67
+   ],
+   "limbs": {
+    "footL": 1.4,
+    "forearmL": 0.7,
+    "shinL": 3.6,
+    "shinR": 0.7,
+    "thighL": 0.7
+   },
+   "seconds": 22.6
+  },
+  "2074": {
+   "id": 2074,
+   "from": null,
+   "to": 96,
+   "authored_before": false,
+   "steps": [
+    {
+     "pass": false,
+     "state": "move_2074_base.json",
+     "parked": 0.049,
+     "torso": 0.027,
+     "pop": 0.0,
+     "at": "head 0.00s"
+    },
+    {
+     "pass": false,
+     "state": "move_2074.json",
+     "parked": 0.041,
+     "torso": 0.027,
+     "pop": 0.0,
+     "at": "upperarmL 0.07s"
+    },
+    {
+     "pass": true,
+     "state": "move_2074.json",
+     "parked": 0.015,
+     "torso": 0.027,
+     "pop": 0.0,
+     "at": "thighL 0.20s"
+    }
+   ],
+   "passes": 3,
+   "pass": true,
+   "final": "torso 2.7 cm, parked 1.5 cm (thighL 0.20s), pop 0.0 cm -> PASS",
+   "length_s": 0.61,
+   "key_times": [
+    0.0,
+    0.15,
+    0.3,
+    0.46,
+    0.61
+   ],
+   "limbs": {
+    "head": 1.1,
+    "thighL": 1.5
+   },
+   "keys": 9,
+   "head_keys": 0,
+   "file": "assets/grapplemap/authored/2074.json",
+   "seconds": 19.0
+  }
+ },
+ "passed": 65,
+ "filed": 65,
+ "machine_minutes": 26.7
+}

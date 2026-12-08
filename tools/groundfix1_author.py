@@ -16,6 +16,8 @@ Keys (a JSON file, e.g. docs/groundfix1/keys_989.json):
                                                      result is put back on the two-bone circle: limb lengths kept
     Body                                             the whole man moves (all 23 joints)
     Hips                                             Core and both hips move, the legs follow by two-bone on fixed feet
+    Head                                             the data's Head joint moves; the rig aims the neck and the head at it, so the
+                                                     head leaves and the face comes round with it (GROUNDFIX7's neck turn away)
   python tools/groundfix1_author.py docs/groundfix1/keys_989.json  -> assets/grapplemap/authored/989.json
 
 GROUNDFIX6 (S602, ops/research/TASK_GROUNDFIX6.md): a LIMB-in-trunk violation is answered with the PAIR'S SEPARATION on top
@@ -29,6 +31,16 @@ GROUNDFIX6 (S602, ops/research/TASK_GROUNDFIX6.md): a LIMB-in-trunk violation is
   both rules land on ONE man at one u the two translations ADD UP into a single Body key (before, the separation silently
   replaced the torso key of the same man - pos_63's 5.7 cm torso translation was lost that way in the first sweep round).
 
+GROUNDFIX7 (S603, ops/research/TASK_GROUNDFIX7.md): the HEAD / FACE lever. A head-, face- or neck-in-body trace line now competes
+  for the PAIR'S SEPARATION like a limb does. Before, those parts were listed and never keyed, so on a position where a head was the
+  deepest violation the one separation of that u was picked by another limb and the head had no answer at all (GROUNDFIX6's 27
+  positions blocked by a head / face). On top of that separation, where it alone leaves a head or a face inside by more than the park
+  bar (2 cm), ONE more key turns the head away: a `Head` key moves the data's Head joint PERPENDICULAR to the data's own neck->head
+  axis - a move along that axis changes the aim not at all and the drawn head never moves - by the leftover (capped per pass, so it
+  stays a small turn), away from the other man (the trace's `n`). The rig's aim solve turns the neck and head to follow, so the head
+  leaves and the face comes round with it. No key is written when the push is nearly along the neck axis (a turn could not move the
+  head there). "eyes decide" still governs the LOOK: this is only about interpenetration, and no face key is written on its own.
+
 GROUNDFIX2 (S602, ops/research/TASK_GROUNDFIX2.md):
   POSITIONS: an id 0-600 is a position (ONE keyframe); its keys sit at u 0 and apply whole (no ends to pin) and the copy is
   written as assets/grapplemap/authored/pos_<id>.json.
@@ -36,12 +48,15 @@ GROUNDFIX2 (S602, ops/research/TASK_GROUNDFIX2.md):
   position's correction (authored - map) is laid on the move's first / last keyframe the way the move holds that position
   (GrappleGraph.align's swap / mirror / turn, re-done here) and eased out over "pos_span" keyframes (default: the whole move).
   The keys' own channels stay 0 at both ends, so the join to the authored position is exact.
-  --suggest <trace.txt> [--base <keys.json>] [--out <keys.json>] [--pos 1 (a position: every key at u 0)]: keys from groundfix1_check.gd trace=1 lines (GF_TRACE), the
+  --suggest <trace.txt> [--base <keys.json>] [--out <keys.json>] [--pos 1 (a position: every key at u 0)] [--uend <n>]
+  (a move's last ORIGINAL keyframe index, for the clamping of a key that lands on an end; the trace's own GF_INFO count is
+  the AUTHORED copy's, which runs higher when it carries inserted keyframes): keys from groundfix1_check.gd trace=1 lines (GF_TRACE), the
   session-only helper of GROUNDFIX1 made a tool: for each limb inside the other man, the joint that moves it (forearm/hand ->
   wrist, or the elbow when the inside part is near the elbow; upperarm -> elbow; thigh -> knee; shin -> ankle or knee; foot ->
   ankle; a torso part -> half the depth on each man, Hips for the pelvis, Body for the trunk), keyed at the deepest frame of
   each quarter keyframe along the trace normal to depth minus CONTACT_M (contact, not clearance), stacked on the base keys'
-  value there. Head / face / neck inside are listed, never keyed (eyes decide). A suggestion: the author reviews it.
+  value there. Head / face / neck inside get the pair's separation and, where that leaves them inside, a small neck turn away
+  (GROUNDFIX7; eyes still decide the LOOK). A suggestion: the author reviews it.
 """
 import json
 import os
@@ -173,6 +188,8 @@ def author(spec, frames):
             elif joint in MIDS:
                 r, mid, e = MIDS[joint]
                 p[J[mid]] = two_bone(p[J[r]], p[J[mid]] + o, p[J[e]], lengths[(m, r, mid)][f], lengths[(m, mid, e)][f])
+            elif joint == "Head":   # GROUNDFIX7: the neck turn away - the data's Head joint moves and the rig's aim solve
+                p[J["Head"]] += o   # turns the neck / head to follow, so the drawn head leaves and the face comes with it
             else:
                 raise SystemExit("GROUNDFIX1_AUTHOR FAILED: unknown joint " + joint)
     return us, base, out
@@ -236,27 +253,52 @@ def lay_positions(spec, frames, us, base):
 CONTACT_M = 0.007
 LIMB_JOINT = {"forearm": ("Wrist", "Elbow"), "hand": ("Wrist", "Wrist"), "upperarm": ("Elbow", "Elbow"),
               "thigh": ("Knee", "Knee"), "shin": ("Ankle", "Knee"), "foot": ("Ankle", "Ankle")}
+## GROUNDFIX7: the head parts (they get the pair's separation like a limb, and a neck turn where that is not enough).
+HEAD_PARTS = ("head", "face", "neck")
+HEAD_BAR_M = 0.02       # a head / face left inside by more than the park bar after the separation gets a neck turn
+HEAD_TURN_MAX_M = 0.03  # the most of the data's Head joint one pass moves (a small turn; the passes stack)
+HEAD_PERP_MIN = 0.30    # below this the push is along the neck axis and a turn could not move the head: no key is written
 
 
-def suggest(trace_path, base_path, out_path, position=False):
+def perp(v, u):
+    """`v` without its component along the unit `u` (zero when it lies along `u`)."""
+    p = np.asarray(v, float) - np.asarray(u, float) * float(np.dot(np.asarray(u, float), v))
+    return p / np.linalg.norm(p) if np.linalg.norm(p) > 1e-9 else np.zeros(3)
+
+
+def neck_axis(frames, u, man):
+    """The data's own neck -> head direction at keyframe u (the axis a turn must move the head square to)."""
+    f = frames[int(round(u))] if float(u).is_integer() else catmull(frames, u)
+    d = f[man][J["Head"]] - f[man][J["Neck"]]
+    return d / max(np.linalg.norm(d), 1e-9)
+
+
+def suggest(trace_path, base_path, out_path, position=False, uend=None):
     import re
     spec = json.load(open(base_path, encoding="utf-8")) if base_path else {"keys": [], "insert": []}
     pat = re.compile(r"GF_TRACE (\d+) ([\d.]+) u([\d.]+) man(\d) (\S+) in (\S+) ([\d.]+)cm along([\d.-]+) n\(([-\d.]+),([-\d.]+),([-\d.]+)\)")
-    best, skipped, sep = {}, {}, {}
-    u_last = 0.0
+    best, skipped, sep, head = {}, {}, {}, {}
+    u_last = float(uend or 0.0)   # a move's last ORIGINAL keyframe index (an authored copy's own count runs higher: inserts)
+    sid = -1
     for line in open(trace_path, encoding="utf-8", errors="replace"):
-        mu = re.search(r"GF_INFO .*\"keyframes\":(\d+)", line)
+        mu = re.search(r"GF_INFO .*\"id\":(\d+).*\"keyframes\":(\d+)", line)
         if mu:
-            u_last = float(int(mu.group(1)) - 1)
+            sid = int(mu.group(1))
+            if uend is None:
+                u_last = float(int(mu.group(2)) - 1)
         m = pat.search(line)
         if not m:
             continue
         u, man, limb, part = float(m.group(3)), int(m.group(4)), m.group(5), m.group(6)
         depth, along = float(m.group(7)) / 100.0, float(m.group(8))
         n = np.array([float(m.group(9)), float(m.group(10)), float(m.group(11))])
+        head_p = limb in HEAD_PARTS
         if limb.startswith("TORSO:"):
             joint = "Hips" if limb[6:] == "pelvis" else "Body"
             push = max(depth - CONTACT_M, 0.0) * 0.5
+        elif head_p:   # GROUNDFIX7: the head parts get the pair's separation, and a neck turn only if that is not enough
+            joint = None
+            push = max(depth - CONTACT_M, 0.0)
         else:
             kind, side = limb[:-1], {"L": "Left", "R": "Right"}.get(limb[-1:], "")
             if kind not in LIMB_JOINT or not side:
@@ -270,6 +312,12 @@ def suggest(trace_path, base_path, out_path, position=False):
             s = sep.get(u_blk)   # ONE separation per blocked u: the deepest violation there (never a sum: a position's 16
             if s is None or depth > s["depth"]:   # frames repeat the same violation, and a sum walked the pair 70 cm apart)
                 sep[u_blk] = {"depth": depth, "n": n, "half": push * 0.5, "limb": limb, "part": part, "man": man}
+            if head_p:   # GROUNDFIX7: the deepest head / face violation of this u and this man (the neck turn's candidate)
+                h = head.get((u_blk, man))
+                if h is None or depth > h["depth"]:
+                    head[(u_blk, man)] = {"depth": depth, "n": n, "limb": limb, "part": part}
+        if joint is None:
+            continue
         b = (man, joint, u_blk)
         if b not in best or depth > best[b][0]:
             best[b] = (depth, n * push, limb, part)
@@ -297,6 +345,25 @@ def suggest(trace_path, base_path, out_path, position=False):
                 off = off + both[0]
                 why += " + the torso-in-torso key (%s in %s %.1f cm, half each)" % (both[2], both[3], both[1] * 100)
             add.append((who, "Body", u, off, max(s["depth"], both[1] if both else 0.0), why))
+    db = None
+    for (u, man), h in sorted(head.items()):   # GROUNDFIX7: the neck turn, where the separation alone leaves the head inside
+        s = sep.get(u)
+        share = max(float(np.dot(s["n"], h["n"])), 0.0) if s else 0.0
+        left = h["depth"] - max(s["depth"] - CONTACT_M, 0.0) * share   # what the pair's separation leaves of it, along n
+        if left <= HEAD_BAR_M or left - CONTACT_M <= 0.0:
+            continue   # the separation alone answers this head / face, or there is nothing left of it to take
+        if db is None:
+            db = load_db()
+        if sid < 0 or sid >= len(db):
+            continue
+        axis = neck_axis(db[sid]["frames"], u, man)   # the data's own neck -> head axis: a turn moves the head square to it
+        if float(np.linalg.norm(h["n"] - axis * float(np.dot(axis, h["n"])))) < HEAD_PERP_MIN:
+            continue   # the push is along the neck axis: a turn could not move the head there, so no key is written
+        mag = min(left - CONTACT_M, HEAD_TURN_MAX_M)
+        off = perp(h["n"], axis) * mag
+        add.append((man, "Head", u, off, h["depth"], "suggested: a neck turn away (the %s %.1f cm in %s; the pair's separation "
+                    "leaves %.1f cm, so the head is moved %.1f cm square to the neck axis, away)" % (h["limb"], h["depth"] * 100,
+                    h["part"], left * 100, mag * 100)))
     added = 0
     for man, joint, u, off, depth, why in add:
         if not position:   # a move's first / last keyframe is its join: a key there moves just inside it
@@ -344,7 +411,8 @@ def main():
         return
     if sys.argv[1] == "--suggest":
         args = dict(zip(sys.argv[3::2], sys.argv[4::2]))
-        suggest(sys.argv[2], args.get("--base"), args.get("--out", "suggested_keys.json"), args.get("--pos") == "1")
+        suggest(sys.argv[2], args.get("--base"), args.get("--out", "suggested_keys.json"), args.get("--pos") == "1",
+                int(args["--uend"]) if args.get("--uend") else None)
         return
     spec = json.load(open(sys.argv[1], encoding="utf-8"))
     sid = int(spec["id"])

@@ -10,7 +10,7 @@
   "last_working_commit": "8116e70c5",
   "verified_playable": "Builds/FightCamp.exe 6 Dec 05:44 (RESOLVE4B in): fight4_roundcount / verdict_card / resolve / resolve_fit / resolve_why / screen / rules_match / file_limits PASS on main 8cc5456f4. Web fight page v0.602.2.",
   "incomplete_blocked": "Waiting on him: Q-S294-433 (play the MMA Duel page; port it or change the look). Merged S606: MMACORE4, MMAPORT1, MMAPORT2, MMAWEB1.",
-  "next_action": "Restart MMAPORT4 from branch mmaport4 when the PC is free (ArcheAge closed): no 2D frame import (addendum 2); collect ANSWER2 (tab c5); then export the .exe = the latest page, publish, and his answers to Q-436 / Q-437.",
+  "next_action": "S608: collect ANSWER2 when it lands (verdict to him in plain words), then launch COMEBACK1 on its seat; collect MMAPORT4 (tab c1) -> export the .exe, publish, tell him the .exe = the page; once its worktree retires, launch ANIM30A (16 standing pieces); his filming session (part C) when he is ready.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
    "Q-S294-422 Cartwheel",
@@ -5667,7 +5667,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-08 01:12 board_sync",
+  "updated": "2026-12-08 02:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5949,246 +5949,42 @@
   },
   "working_now": [
    {
-    "title": "Defence 7: silk habits that fire, a readable COVER at the right size, the learner at 960 bouts",
-    "who": "Arena agent (cloud, chat 01a2497e-8fd0-7d33-907c-1b68471744ea)",
-    "started": "2026-12-06T05:56",
-    "run": "DEFENCE7"
-   },
-   {
-    "title": "Ground: a head / face lever, the last 94 positions, then the moves' own keys",
-    "who": "Ziva (Godot editor hidden, wt/ZIVA_LEAN, branch ziva/groundfix7, NEW chat at 127.0.0.1:7012)",
-    "started": "2026-12-06T12:10",
-    "run": "GROUNDFIX7"
-   },
-   {
-    "title": "The zone answer: measure, then BLOCKFADE / ZONESWITCH / SHOWNOT (LEVERS phase 1)",
-    "who": "Opus 5.5 console worker (PC, tab c4 of S604, wt/lock3)",
-    "started": "2026-12-06T20:55",
-    "run": "LOCK3",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "The practice room: direct control + animation tools (his 'Yes, brief it')",
-    "who": "Opus 5.5 console worker (PC, tab c5 of S604, wt/practice1)",
-    "started": "2026-12-06T21:35",
-    "run": "PRACTICE1",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "MMA Duel v1.0 fight rules as a test engine: bots, the fixed-plan check, his Q-431 'Yes, test it first'",
-    "who": "Opus 5.5 console worker (PC, tab c1 of S606, wt/mmacore1)",
-    "started": "2026-12-07T01:00",
-    "run": "MMACORE1",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "The MMA Duel v1.1 rules (four slots, hidden commitment, Reads, odds) measured on our engine against its own release gates",
-    "who": "Opus 5.5 console worker (PC, tab c2 of S606, wt/mmacore1 branch mmacore2)",
-    "started": "2026-12-07T01:46",
-    "run": "MMACORE2",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Practice room: feet stay planted, the head moves again (walk_stop / walk_chain back to green)",
-    "who": "Opus 5.5 console worker (PC, tab c3 of S606, wt/practice1)",
-    "started": "2026-12-07T01:50",
-    "run": "PRACTICE1B",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Tune MMA Duel v1.2 + ALL3_SPEC to its release gates: the ? strip first (oracle 65, Read 5), then draws and matchups; final ruleset as rules_v13.json",
-    "who": "Opus 5.5 console worker (PC, tab c5 of S606, wt/mmacore1 branch mmacore4)",
-    "started": "2026-12-07T04:30",
-    "run": "MMACORE4",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "The MMA Duel v1.2 rules in GDScript (scripts/rules/mmaduel), matching the JS engine on 256 recorded fights",
-    "who": "Opus 5.5 console worker (PC, tab c6 of S606, wt/mmaport1 branch mmaport1)",
-    "started": "2026-12-07T04:30",
-    "run": "MMAPORT1",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "MMA Duel v1.2 content repair: its 11 machine gates, the 18 holes table, the same bouts, plus NARROW / DRAW2+HP67 / SUBFIX arms",
-    "who": "Opus 5.5 console worker (PC, tab c4 of S606, wt/mmacore1 branch mmacore3)",
-    "started": "2026-12-07T02:34",
-    "run": "MMACORE3",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "The MMA Duel bots in GDScript + the tuned ruleset (rules_v13) loaded as game data, bot for bot with the JS",
-    "who": "Opus 5.5 console worker (PC, tab c7 of S606, wt/mmaport2 branch mmaport2)",
-    "started": "2026-12-07T06:52",
-    "run": "MMAPORT2",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Play MMA Duel: a web fight page on the tuned rules (v13), his 4-over-4 board, click the body, v the LOOKAHEAD bot",
-    "who": "Opus 5.5 console worker (PC, tab c8 of S606, wt/mmaweb1 branch mmaweb1)",
-    "started": "2026-12-07T07:14",
-    "run": "MMAWEB1",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "MMA Duel: Reads earned by play (cards), not handed out; the dominated-card audit; slots 3 v 4 as data",
-    "who": "Opus 5.5 console worker (PC, tab c9 of S606, wt/readcard1 branch readcard1)",
-    "started": "2026-12-07T11:55",
-    "run": "READCARD1",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Break down Slay the Spire 2: every card, mechanic, synergy, progression -> CSVs + REPORT (read-only)",
-    "who": "Opus 5.5 console worker (PC, tab c10 of S606, main, own folder docs/deckref)",
-    "started": "2026-12-07T11:58",
-    "run": "DECKREF1_STS2",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Break down Breachway: every card, mechanic, synergy, progression -> CSVs + REPORT (read-only)",
-    "who": "Opus 5.5 console worker (PC, tab c11 of S606, main, own folder docs/deckref)",
-    "started": "2026-12-07T11:58",
-    "run": "DECKREF1_BREACHWAY",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Break down Mixed Martial Cards + Kungfu Card",
-    "who": "Opus 5.5 console worker (PC, tab c12 of S606)",
-    "started": "2026-12-07T12:28",
-    "run": "DECKREF1_MMC_KUNGFU",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Break down MMA Arena (owner installed it)",
-    "who": "Opus 5.5 console worker (PC, tab c13 of S606)",
-    "started": "2026-12-07T13:04",
-    "run": "DECKREF1_MMAARENA",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Review the five-game breakdown and propose their own Puncher's Chance (fight, styles, progression, everything)",
-    "who": "Fable 5.2 console worker (PC, tab c14 of S606)",
-    "started": "2026-12-07T13:50",
-    "run": "DESIGNREV1_FABLE",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Review the five-game breakdown and propose their own Puncher's Chance (fight, styles, progression, everything)",
-    "who": "Ziva chat (127.0.0.1:7012, editor hidden on wt/ZIVA_LEAN), chat_dafa9a84dffe8NuG8QiKXSLqbE",
-    "started": "2026-12-07T13:50",
-    "run": "DESIGNREV1_ZIVA",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Review the five-game breakdown and propose their own Puncher's Chance (fight, styles, progression, everything)",
-    "who": "Arena chat https://arena.ai/agent/01a25057-0e6e-79c9-aec0-6aa30e79ad45 (his Chrome)",
-    "started": "2026-12-07T13:50",
-    "run": "DESIGNREV1_ARENA",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Review the five-game breakdown and propose their own Puncher's Chance (fight, styles, progression, everything)",
-    "who": "Ask Ludo, new chat (his Chrome, app.ludo.ai/assistant)",
-    "started": "2026-12-07T13:50",
-    "run": "DESIGNREV1_LUDO",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Review the five-game breakdown and propose their own Puncher's Chance (fight, styles, progression, everything)",
-    "who": "Dola (Cici app)",
-    "started": "2026-12-07T13:50",
-    "run": "DESIGNREV1_DOLA",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Guard as a pool that soaks several hits (the 5 designers agree) - variants A-D measured v v14",
-    "who": "Opus 5.5 console worker (PC, tab c15 of S606, wt/guardpool1 branch guardpool1)",
-    "started": "2026-12-07T15:35",
-    "run": "GUARDPOOL1",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "One signature meter per style (combo chain, chop, control, sub threat) - alone, then together, v v14",
-    "who": "Opus 5.5 console worker (PC, tab c16 of S606, wt/signature1 branch signature1)",
-    "started": "2026-12-07T15:35",
-    "run": "SIGNATURE1",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Pick 1 of 3 after a bout + paid removal; a gauntlet run on the page; measured with pickers",
-    "who": "Opus 5.5 console worker (PC, tab c17 of S606, wt/deckpick1 branch deckpick1)",
-    "started": "2026-12-07T15:35",
-    "run": "DECKPICK1",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Break down LONESTAR - deeper combos (combos.csv, synergy_graph.csv)",
-    "who": "Opus 5.5 console worker (PC, tab c18 of S606)",
-    "started": "2026-12-07T16:45",
-    "run": "DECKREF1_LONESTAR",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Lonestar's strip-only combo rules: count trigger, strip link, feint broadcaster - measured v v14",
-    "who": "Opus 5.5 console worker (PC, tab c19 of S606, wt/combo1 branch combo1)",
-    "started": "2026-12-07T17:15",
-    "run": "COMBO1",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Guard pool + style meters together (v15) on the full instrument; then the fight page on v15 (guard draining, meters in the panels)",
-    "who": "Opus 5.5 console worker (PC, tab c20 of S606, wt/v15mix1 branch v15mix1)",
-    "started": "2026-12-07T19:40",
-    "run": "V15MIX1",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "Puncher's Chance in the game: the web page ported 1:1 into the Godot HUD (rules v14/v15 + rulings first), layout editable in the game",
-    "who": "Opus 5.5 console worker (PC, tab c1 of S607, wt/mmaport3 branch mmaport3)",
-    "started": "2026-12-07T22:40",
-    "run": "MMAPORT3",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "The Puncher's Chance page with our real assets: rendered men, card paintings, sounds, the old HUD look with our holo",
-    "who": "Opus 5.5 console worker (PC, tab c2 of S607, main, page files only)",
-    "started": "2026-12-07T23:55",
-    "run": "MMAART1",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "The animation piece library for a UFC 6-quality fight: pieces, owned / missing, sources, first 30",
-    "who": "Opus 5.5 console worker (PC, tab c3 of S607, main, docs only)",
-    "started": "2026-12-08T00:30",
-    "run": "ANIMLIB1",
-    "state": "LANDED - Claude collects"
-   },
-   {
-    "title": "A lot more fight graphics, made by us (no Ludo): tale of the tape, round cards, hits, cards that move, status icons, arena, finishes",
-    "who": "Opus 5.5 console worker (PC, tab c4 of S607, main, page files)",
-    "started": "2026-12-08T00:10",
-    "run": "MMAART2",
-    "state": "LANDED - Claude collects"
+    "title": "The game catches up with the page: front end, our men, card paintings, sounds, the show, THE GAUNTLET (restarted from its saved commits)",
+    "who": "Opus 5.5 console worker (PC, tab c1 of S608, wt/mmaport4 branch mmaport4)",
+    "started": "2026-12-08",
+    "run": "MMAPORT4"
    },
    {
     "title": "Two answers on his turn: measured against today's rules",
     "who": "Opus 5.5 console worker (PC, tab c5 of S607, wt/answer2 branch answer2)",
     "started": "2026-12-08T00:10",
     "run": "ANSWER2"
-   },
-   {
-    "title": "The game catches up with the page: front end, art, sound, holo look, the show, the options fix, the Gauntlet",
-    "who": "Opus 5.5 console worker (PC, tab c6 of S607, wt/mmaport4 branch mmaport4)",
-    "started": "2026-12-08T00:45",
-    "run": "MMAPORT4"
    }
   ],
   "next": [
    {
-    "id": "PRACTICE1B",
+    "id": "COMEBACK1",
     "who": "console worker",
-    "title": "Practice room: feet stay planted, but the head must move again (two walk tests went red)",
+    "title": "The puncher's chance as a rule, measured: once a bout, far behind, a big punch on an opening drops him (your 'Yes, measure it')",
+    "after": "ANSWER2"
+   },
+   {
+    "id": "ANIM30A",
+    "who": "console worker",
+    "title": "First 30 animation pieces, part A: the 16 standing pieces from clips we own, filmed and measured (your 'Yes, start the 30')",
+    "after": "disk room (MMAPORT4 retired)"
+   },
+   {
+    "id": "ANIM30C",
+    "who": "owner",
+    "title": "Your filming session (iPhone guide): round start, back on the cage, head kick first - then $12 Rokoko Vision",
     "after": ""
+   },
+   {
+    "id": "ANIM30B",
+    "who": "console worker / Ziva",
+    "title": "First 30, part B: the ground pieces (closed / open / half guard, sprawl, single leg, stand-up) from GrappleMap keys",
+    "after": "ANIM30A"
    },
    {
     "id": "LOCK3B",
@@ -6627,6 +6423,14 @@
   ],
   "parked": [
    {
+    "title": "Defence 7: silk habits that fire, a readable COVER at the right size, the learner at 960 bouts",
+    "who": "Arena agent (cloud, chat 01a2497e-8fd0-7d33-907c-1b68471744ea)",
+    "started": "2026-12-06T05:56",
+    "run": "DEFENCE7",
+    "why": "S608: no result pushed since 6 Dec; it tunes the old card fight that Puncher's Chance replaced (Q-432) - parked, not chased",
+    "id": "DEFENCE7"
+   },
+   {
     "id": "PIVOT1",
     "who": "console worker",
     "title": "Your Pivot / Angle off card: turn off his straights and take the angle (his hooks follow you) - designed, balance-tested on a copy of the rules, two critics, then your \"Build it?\"",
@@ -7049,6 +6853,12 @@
   },
   "done_recently": [
    {
+    "id": "GROUNDFIX7",
+    "who": "Ziva",
+    "title": "Ground: head/face lever; positions 165 of 203, moves 89 of 195 pass (was 18)",
+    "after": "8 Dec"
+   },
+   {
     "id": "MMAPORT3",
     "who": "console worker",
     "title": "Puncher's Chance in the game (the page at v0.607.1), EDIT HUD in the game, rules v14/v15 in GDScript",
@@ -7239,64 +7049,6 @@
   "map": {
    "done_earlier": [
     {
-     "text": "MMA Duel spec + kit read (7.5)",
-     "who": "claude"
-    },
-    {
-     "text": "LOCK3 partial: block!=lead 59%",
-     "who": "agent"
-    },
-    {
-     "text": "PRACTICE1 landed (walk tests red)",
-     "who": "agent"
-    },
-    {
-     "text": "Fight page fixes v0.606.2-7",
-     "who": "claude"
-    },
-    {
-     "text": "Reads earned: Study Him (v14)",
-     "who": "agent"
-    },
-    {
-     "text": "6 card games broken down",
-     "who": "agent"
-    },
-    {
-     "text": "5 designers' own game, compared",
-     "who": "agent"
-    },
-    {
-     "text": "Gauntlet: pick 1 of 3 live",
-     "who": "agent"
-    },
-    {
-     "text": "Guard pool + style meters merged",
-     "who": "agent"
-    },
-    {
-     "text": "Final format scope (S605)",
-     "who": "claude"
-    },
-    {
-     "text": "HUD + 9 menus drawn (mock-ups)",
-     "who": "claude"
-    },
-    {
-     "text": "? rules balance: the block wins",
-     "who": "claude"
-    },
-    {
-     "text": "Rename script ready, dry run ok",
-     "who": "claude"
-    },
-    {
-     "text": "Overhand body bend 12/22 deg",
-     "who": "claude"
-    }
-   ],
-   "done_session": [
-    {
      "text": "v15 merged; strip cut to 3",
      "who": "claude"
     },
@@ -7327,6 +7079,40 @@
     {
      "text": "Animation library: 140 pieces",
      "who": "claude"
+    },
+    {
+     "text": "MMA Duel spec + kit read (7.5)",
+     "who": "claude"
+    },
+    {
+     "text": "LOCK3 partial: block!=lead 59%",
+     "who": "agent"
+    },
+    {
+     "text": "PRACTICE1 landed (walk tests red)",
+     "who": "agent"
+    },
+    {
+     "text": "Fight page fixes v0.606.2-7",
+     "who": "claude"
+    },
+    {
+     "text": "Reads earned: Study Him (v14)",
+     "who": "agent"
+    },
+    {
+     "text": "6 card games broken down",
+     "who": "agent"
+    }
+   ],
+   "done_session": [
+    {
+     "text": "Ground 7 merged (Ziva): 89 moves",
+     "who": "agent"
+    },
+    {
+     "text": "Briefs: comeback + first 30 anims",
+     "who": "claude"
     }
    ],
    "now": [
@@ -7337,10 +7123,6 @@
     {
      "text": "Waiting hands: audit (LG3)",
      "who": "claude"
-    },
-    {
-     "text": "Ground 7: heads + moves (Ziva)",
-     "who": "agent"
     },
     {
      "text": "Click page (RINGCLICK1)",
@@ -7363,20 +7145,12 @@
      "who": "claude"
     },
     {
-     "text": "MMACORE1: test the MMA Duel rules",
-     "who": "agent"
-    },
-    {
-     "text": "V15MIX1: guard + meters on page",
-     "who": "agent"
-    },
-    {
-     "text": "MMAPORT3: page into Godot HUD",
-     "who": "claude"
-    },
-    {
      "text": "MMAPORT4 + ANSWER2 running",
      "who": "claude"
+    },
+    {
+     "text": "MMAPORT4 restarted (c1)",
+     "who": "agent"
     }
    ],
    "next": [
@@ -7461,10 +7235,6 @@
      "who": "claude"
     },
     {
-     "text": "PRACTICE1B: head life back",
-     "who": "agent"
-    },
-    {
      "text": "Ask Q-433 port / Q-434 strip",
      "who": "operator"
     },
@@ -7481,11 +7251,19 @@
      "who": "claude"
     },
     {
-     "text": "Q-437 first 30 pieces",
-     "who": "claude"
+     "text": "COMEBACK1: measure the chance",
+     "who": "agent"
+    },
+    {
+     "text": "ANIM30A: 16 standing pieces",
+     "who": "agent"
+    },
+    {
+     "text": "Your filming: round start, cage",
+     "who": "operator"
     }
    ],
-   "session": "S607",
+   "session": "S608",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [

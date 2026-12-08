@@ -1,0 +1,104 @@
+{
+ "units": [
+  {
+   "id": 110,
+   "state_before": "pos_110.json",
+   "keys": 12,
+   "head_keys": 2,
+   "before": "torso 0.0 cm, parked 2.0 cm (shinR 0.00s), pop 0.0 cm -> PASS",
+   "after": "torso 0.0 cm, parked 1.4 cm (head 0.00s), pop 0.0 cm -> PASS",
+   "control": "torso 0.0 cm, parked 7.1 cm (head 0.00s), pop 0.0 cm -> FAIL",
+   "before_at": "shinR 0.00s",
+   "after_at": "head 0.00s",
+   "before_limbs": {
+    "shinL": 1.6,
+    "shinR": 2.0
+   },
+   "after_limbs": {
+    "face": 1.4,
+    "head": 1.4,
+    "shinL": 0.8,
+    "thighL": 0.6
+   },
+   "control_at": "head 0.00s",
+   "control_limbs": {
+    "face": 7.1,
+    "head": 7.1,
+    "shinL": 0.8,
+    "thighL": 0.6
+   },
+   "before_pass": true,
+   "after_pass": true,
+   "control_pass": false,
+   "seconds": 12.2,
+   "said": "GROUNDFIX2_SUGGEST 3 keys from E:/FightCamp/tmp/groundfix7\\trace\\unit_pos_110_p0.txt -> E:/FightCamp/tmp/groundfix7\\keys\\unit_pos_110_p1.json (12 keys in all, the pair's separation up to 0.7 cm on a man)"
+  },
+  {
+   "id": 170,
+   "state_before": "map",
+   "keys": 5,
+   "head_keys": 2,
+   "before": "torso 2.1 cm, parked 7.5 cm (footR 0.00s), pop 0.0 cm -> FAIL",
+   "after": "torso 0.0 cm, parked 3.7 cm (face 0.00s), pop 0.0 cm -> FAIL",
+   "control": "torso 0.0 cm, parked 5.6 cm (head 0.00s), pop 0.0 cm -> FAIL",
+   "before_at": "footR 0.00s",
+   "after_at": "face 0.00s",
+   "before_limbs": {
+    "face": 6.1,
+    "footR": 7.5,
+    "head": 3.4,
+    "shinR": 2.9
+   },
+   "after_limbs": {
+    "face": 3.7,
+    "head": 2.3
+   },
+   "control_at": "head 0.00s",
+   "control_limbs": {
+    "face": 5.3,
+    "head": 5.6
+   },
+   "before_pass": false,
+   "after_pass": false,
+   "control_pass": false,
+   "seconds": 12.9,
+   "said": "GROUNDFIX2_SUGGEST 5 keys from E:/FightCamp/tmp/groundfix7\\trace\\unit_pos_170_p0.txt -> E:/FightCamp/tmp/groundfix7\\keys\\unit_pos_170_p1.json (5 keys in all, the pair's separation up to 3.4 cm on a man)"
+  },
+  {
+   "id": 246,
+   "state_before": "map",
+   "keys": 5,
+   "head_keys": 1,
+   "before": "torso 3.7 cm, parked 6.8 cm (thighR 0.00s), pop 0.0 cm -> FAIL",
+   "after": "torso 0.0 cm, parked 9.2 cm (forearmL 0.00s), pop 0.0 cm -> FAIL",
+   "control": "torso 0.0 cm, parked 6.5 cm (forearmL 0.00s), pop 0.0 cm -> FAIL",
+   "before_at": "thighR 0.00s",
+   "after_at": "forearmL 0.00s",
+   "before_limbs": {
+    "face": 6.0,
+    "forearmL": 2.6,
+    "head": 1.8,
+    "thighL": 1.6,
+    "thighR": 6.8,
+    "upperarmL": 1.4
+   },
+   "after_limbs": {
+    "forearmL": 9.2,
+    "forearmR": 1.4,
+    "upperarmL": 5.7
+   },
+   "control_at": "forearmL 0.00s",
+   "control_limbs": {
+    "forearmL": 6.5,
+    "forearmR": 1.4,
+    "upperarmL": 5.5
+   },
+   "before_pass": false,
+   "after_pass": false,
+   "control_pass": false,
+   "seconds": 12.9,
+   "said": "GROUNDFIX2_SUGGEST 7 keys from E:/FightCamp/tmp/groundfix7\\trace\\unit_pos_246_p0.txt -> E:/FightCamp/tmp/groundfix7\\keys\\unit_pos_246_p1.json (5 keys in all, the pair's separation up to 3.1 cm on a man)"
+  }
+ ],
+ "machine_minutes": 0.6
+}

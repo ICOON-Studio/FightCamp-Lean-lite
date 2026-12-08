@@ -1,0 +1,188 @@
+{
+ "rows": {
+  "63": {
+   "id": 63,
+   "as_filed": "torso 0.0 cm, parked 1.8 cm (forearmL 0.00s), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.0 cm, parked 1.8 cm (forearmL 0.00s), pop 0.0 cm -> PASS",
+   "filed_pass": true,
+   "stripped_pass": true,
+   "head_keys": 1
+  },
+  "96": {
+   "id": 96,
+   "as_filed": "torso 0.7 cm, parked 0.8 cm (thighL 0.00s), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.7 cm, parked 4.0 cm (head 0.00s), pop 0.0 cm -> FAIL",
+   "filed_pass": true,
+   "stripped_pass": false,
+   "head_keys": 1
+  },
+  "110": {
+   "id": 110,
+   "as_filed": "torso 0.0 cm, parked 2.0 cm (shinR 0.00s), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.0 cm, parked 6.2 cm (head 0.00s), pop 0.0 cm -> FAIL",
+   "filed_pass": true,
+   "stripped_pass": false,
+   "head_keys": 2
+  },
+  "119": {
+   "id": 119,
+   "as_filed": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.0 cm, parked 1.0 cm (head 0.00s), pop 0.0 cm -> PASS",
+   "filed_pass": true,
+   "stripped_pass": true,
+   "head_keys": 1
+  },
+  "152": {
+   "id": 152,
+   "as_filed": "torso 2.7 cm, parked 1.4 cm (forearmR 0.00s), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 2.7 cm, parked 2.7 cm (face 0.00s), pop 0.0 cm -> FAIL",
+   "filed_pass": true,
+   "stripped_pass": false,
+   "head_keys": 1
+  },
+  "170": {
+   "id": 170,
+   "as_filed": "torso 0.0 cm, parked 0.7 cm (face 0.00s), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.0 cm, parked 2.8 cm (head 0.00s), pop 0.0 cm -> FAIL",
+   "filed_pass": true,
+   "stripped_pass": false,
+   "head_keys": 2
+  },
+  "174": {
+   "id": 174,
+   "as_filed": "torso 0.0 cm, parked 0.9 cm (forearmL 0.00s), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.0 cm, parked 0.9 cm (forearmL 0.00s), pop 0.0 cm -> PASS",
+   "filed_pass": true,
+   "stripped_pass": true,
+   "head_keys": 1
+  },
+  "187": {
+   "id": 187,
+   "as_filed": "torso 0.8 cm, parked 0.4 cm (forearmR 0.00s), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.8 cm, parked 0.6 cm (face 0.00s), pop 0.0 cm -> PASS",
+   "filed_pass": true,
+   "stripped_pass": true,
+   "head_keys": 1
+  },
+  "213": {
+   "id": 213,
+   "as_filed": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.0 cm, parked 3.0 cm (face 0.00s), pop 0.0 cm -> FAIL",
+   "filed_pass": true,
+   "stripped_pass": false,
+   "head_keys": 1
+  },
+  "225": {
+   "id": 225,
+   "as_filed": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "filed_pass": true,
+   "stripped_pass": true,
+   "head_keys": 1
+  },
+  "238": {
+   "id": 238,
+   "as_filed": "torso 0.0 cm, parked 1.5 cm (shinL 0.00s), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.0 cm, parked 2.2 cm (head 0.00s), pop 0.0 cm -> FAIL",
+   "filed_pass": true,
+   "stripped_pass": false,
+   "head_keys": 2
+  },
+  "253": {
+   "id": 253,
+   "as_filed": "torso 0.0 cm, parked 1.3 cm (face 0.00s), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.0 cm, parked 1.3 cm (face 0.00s), pop 0.0 cm -> PASS",
+   "filed_pass": true,
+   "stripped_pass": true,
+   "head_keys": 1
+  },
+  "287": {
+   "id": 287,
+   "as_filed": "torso 0.0 cm, parked 1.6 cm (upperarmL 0.00s), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.0 cm, parked 4.0 cm (upperarmL 0.00s), pop 0.0 cm -> FAIL",
+   "filed_pass": true,
+   "stripped_pass": false,
+   "head_keys": 1
+  },
+  "342": {
+   "id": 342,
+   "as_filed": "torso 0.0 cm, parked 2.0 cm (upperarmL 0.00s), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.0 cm, parked 4.1 cm (upperarmL 0.00s), pop 0.0 cm -> FAIL",
+   "filed_pass": true,
+   "stripped_pass": false,
+   "head_keys": 1
+  },
+  "399": {
+   "id": 399,
+   "as_filed": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "filed_pass": true,
+   "stripped_pass": true,
+   "head_keys": 1
+  },
+  "433": {
+   "id": 433,
+   "as_filed": "torso 0.0 cm, parked 1.8 cm (shinL 0.00s), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.0 cm, parked 1.8 cm (shinL 0.00s), pop 0.0 cm -> PASS",
+   "filed_pass": true,
+   "stripped_pass": true,
+   "head_keys": 1
+  },
+  "441": {
+   "id": 441,
+   "as_filed": "torso 0.0 cm, parked 1.9 cm (face 0.00s), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.0 cm, parked 3.7 cm (face 0.00s), pop 0.0 cm -> FAIL",
+   "filed_pass": true,
+   "stripped_pass": false,
+   "head_keys": 1
+  },
+  "442": {
+   "id": 442,
+   "as_filed": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.0 cm, parked 0.0 cm (), pop 0.0 cm -> PASS",
+   "filed_pass": true,
+   "stripped_pass": true,
+   "head_keys": 2
+  },
+  "453": {
+   "id": 453,
+   "as_filed": "torso 0.6 cm, parked 0.5 cm (head 0.00s), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.6 cm, parked 2.8 cm (head 0.00s), pop 0.0 cm -> FAIL",
+   "filed_pass": true,
+   "stripped_pass": false,
+   "head_keys": 1
+  },
+  "493": {
+   "id": 493,
+   "as_filed": "torso 1.9 cm, parked 1.9 cm (forearmR 0.00s), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 1.9 cm, parked 2.0 cm (face 0.00s), pop 0.0 cm -> PASS",
+   "filed_pass": true,
+   "stripped_pass": true,
+   "head_keys": 1
+  },
+  "517": {
+   "id": 517,
+   "as_filed": "torso 0.0 cm, parked 0.9 cm (upperarmR 0.00s), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.0 cm, parked 0.9 cm (upperarmR 0.00s), pop 0.0 cm -> PASS",
+   "filed_pass": true,
+   "stripped_pass": true,
+   "head_keys": 1
+  },
+  "532": {
+   "id": 532,
+   "as_filed": "torso 0.0 cm, parked 0.6 cm (face 0.00s), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.0 cm, parked 2.9 cm (face 0.00s), pop 0.0 cm -> FAIL",
+   "filed_pass": true,
+   "stripped_pass": false,
+   "head_keys": 1
+  },
+  "583": {
+   "id": 583,
+   "as_filed": "torso 0.0 cm, parked 0.9 cm (upperarmR 0.00s), pop 0.0 cm -> PASS",
+   "head_stripped": "torso 0.0 cm, parked 2.2 cm (upperarmR 0.00s), pop 0.0 cm -> FAIL",
+   "filed_pass": true,
+   "stripped_pass": false,
+   "head_keys": 1
+  }
+ }
+}
