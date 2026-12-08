@@ -533,7 +533,7 @@
   },
   "MMAGEAR1": {
    "id": "MMAGEAR1",
-   "status": "running",
+   "status": "landed",
    "seat": "claude-sdk",
    "agent": "Agent SDK worker, Opus 5.5, API credit $30 (log E:/FightCamp/tmp/mmagear1_sdk.log), stage 1 only",
    "worktree": "E:/FightCamp/wt/groundart1",
@@ -541,7 +541,20 @@
    "started": "2026-12-08T08:00",
    "eta": "2-3 h",
    "title": "Our own MMA gloves, bare feet, trunks, a kit per sport - close stills to him first",
-   "brief": "ops/research/TASK_MMAGEAR1.md"
+   "brief": "ops/research/TASK_MMAGEAR1.md",
+   "note": "stage 1 done ($6.78); stage 2 waits for Q-441"
+  },
+  "ANIM30A": {
+   "id": "ANIM30A",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c9 of S608)",
+   "worktree": "E:/FightCamp/wt/anim30a",
+   "branch": "anim30a",
+   "started": "2026-12-08T08:20",
+   "eta": "4-8 h",
+   "title": "First 30 animation pieces, part A: the 16 standing pieces from owned clips",
+   "brief": "ops/research/TASK_ANIM30A.md"
   }
  },
  "codex_budget": {
