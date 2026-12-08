@@ -72,18 +72,29 @@
    "title": "MMA kit: the last 88 fighter runs, then the whole kit merges at once",
    "brief": "ops/research/TASK_MMAGEAR1.md"
   },
-  "DEADTURN2": {
-   "id": "DEADTURN2",
-   "status": "done",
+  "HUDTOP1": {
+   "id": "HUDTOP1",
+   "status": "running",
    "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c5 of S609, resumed after the 21:21 freeze)",
-   "worktree": "E:/FightCamp/wt/deadturn2",
-   "branch": "deadturn2",
-   "started": "2026-12-08T21:40",
-   "eta": "4-8 h",
-   "title": "Dead turns round 2: the four-way turn split, each arm alone v LIVE 1.6 (his designer's method)",
-   "brief": "ops/research/TASK_DEADTURN2.md",
-   "note": "merged e5613654e v0.609.2: TEST 1.8"
+   "agent": "Opus 5.5 console worker (PC, tab c8 of S609, main checkout)",
+   "worktree": "E:/FightCamp/Lean",
+   "branch": "main",
+   "started": "2026-12-09T00:20",
+   "eta": "2-3 h",
+   "title": "Fighter panels at the top: no opaque plate, attributes as meters, readable numbers (page + game)",
+   "brief": "ops/research/TASK_HUDTOP1.md"
+  },
+  "CAGE1": {
+   "id": "CAGE1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c9 of S609, wt/cage1)",
+   "worktree": "E:/FightCamp/wt/cage1",
+   "branch": "cage1",
+   "started": "2026-12-09T00:45",
+   "eta": "2-4 h",
+   "title": "Cage pressure: measured off, and versions that bite from the first push (TEST 1.9 if one wins)",
+   "brief": "ops/research/TASK_CAGE1.md"
   }
  },
  "codex_budget": {

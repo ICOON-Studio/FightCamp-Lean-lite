@@ -5666,7 +5666,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-08 23:11 board_sync",
+  "updated": "2026-12-09 00:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5954,10 +5954,16 @@
     "run": "MMAGEAR1C"
    },
    {
-    "title": "Dead turns round 2: the four-way turn split, each arm alone v LIVE 1.6 (his designer's method)",
-    "who": "Opus 5.5 console worker (PC, tab c5 of S609, resumed after the 21:21 freeze)",
-    "started": "2026-12-08T21:40",
-    "run": "DEADTURN2"
+    "id": "HUDTOP1",
+    "run": "HUDTOP1",
+    "who": "Opus 5.5 console worker (PC, tab c8 of S609)",
+    "title": "Fighter panels at the top: no opaque plate, attributes as meters, readable numbers"
+   },
+   {
+    "id": "CAGE1",
+    "run": "CAGE1",
+    "who": "Opus 5.5 console worker (PC, tab c9 of S609)",
+    "title": "Cage pressure: measured off, and versions that bite from the first push"
    }
   ],
   "next": [
@@ -6846,6 +6852,11 @@
   },
   "done_recently": [
    {
+    "title": "Dead turns round 2: the four-way turn split, each arm alone v LIVE 1.6 (his designer's method)",
+    "who": "Opus 5.5 console worker (PC, tab c5 of S609, resumed after the 21:21 freeze)",
+    "when": "2026-12-09"
+   },
+   {
     "id": "DEADTURN2",
     "who": "Opus 5.5 console worker",
     "title": "TEST 1.8: a strike one range out costs 1 breath, -2 hit - no-attack turns 13.6% -> 9.4%, all gates (v0.609.2)"
@@ -6898,16 +6909,6 @@
    {
     "title": "First 30 animation pieces, part A: the 16 standing pieces from owned clips",
     "who": "Opus 5.5 console worker (PC, tab c9 of S608)",
-    "when": "2026-12-08"
-   },
-   {
-    "title": "Our own MMA gloves, bare feet, trunks, a kit per sport - close stills to him first",
-    "who": "Agent SDK worker, Opus 5.5, API credit $30 (log E:/FightCamp/tmp/mmagear1_sdk.log), stage 1 only",
-    "when": "2026-12-08"
-   },
-   {
-    "title": "TEST 1.6 on main with the second answer, re-measured; ground HUD bug + double result fixed",
-    "who": "Agent SDK worker, Opus 5.5, API credit $25 (log E:/FightCamp/tmp/tourney1b_sdk.log)",
     "when": "2026-12-08"
    }
   ],
