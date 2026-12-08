@@ -20,9 +20,9 @@ TEST 1.5 / OLD 1.4.
 - He asked: are the mechanics done? Answer given: no - locked after dead turns round 2 + a second critic round at 7+ + his play.
 
 ## RUNNING (collect them; they are yours)
-- MMAGEAR1B - Agent SDK (API credit, $30 cap), log E:/FightCamp/tmp/mmagear1b_sdk.log, wt/groundart1 branch mmagear1 (stage 2a pushed:
-  the glove cleaned + each fighter's colour). Collect: the close stills of the cleaned glove (both colours) to HIM, then merge the
-  re-rendered frames; check_web; .exe.
+- MMAGEAR1 - LANDED PARTLY, HELD (branch mmagear1, a76a40257, $18.39): 183 of 271 men runs + all ground files in the MMA kit with
+  corner-colour gloves; the cleaned glove is good (stills on 8787/review). NOT merged - 88 runs still in boxing gear would mix kits in a
+  bout. NEXT: MMAGEAR1C = TASK_MMAGEAR1.md addendum 2 (finish the 88 on the same branch, a no-boxing-gear frame check), then merge whole.
 - IDLEFIX1 - console tab c12, wt/idlefix1: the waiting motion measured frame by frame, the cause fixed in playback (page + game).
   Collect: before / after films opened, his eye.
 
@@ -39,7 +39,7 @@ His handover doc: https://claude.ai/artifact/PfXdLKjcsRZ9ThU7AQ1ymu (Claude Doc)
 docs/handover/PUNCHERS_CHANCE_DESIGN_UPDATE_S608.html. Update both when a big item lands.
 
 ## NUMBERS (S608)
-API credit used about $114 of $152.51 (REVIEWFIX1 11.45, GROUNDART1 27.85, GROUNDART1B 7.10, TOURNEY1 24.55, TOURNEY1B 12.38,
+API credit used about $132 of $152.51 (MMAGEAR1B 18.39 included; about $20 left) (REVIEWFIX1 11.45, GROUNDART1 27.85, GROUNDART1B 7.10, TOURNEY1 24.55, TOURNEY1B 12.38,
 MMAGEAR1 6.78, FIVEFIX1 16.58; MMAGEAR1B running). Weekly Claude limit ~85-90%, resets Thu 10 Dec 16:00. E: ~14-19 GB free.
 
 ## TRAPS (S608) - memory reference_s608_traps

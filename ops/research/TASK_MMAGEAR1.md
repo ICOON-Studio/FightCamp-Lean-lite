@@ -97,3 +97,13 @@ meets the thumb, the jagged finger loops / grip bar - smooth edges, no spikes, n
 written (every frame of our men the page plays, the portraits, and the ground frames img/ground/ via tools/groundart1_render.gd), in
 the MMA kit with the coloured gloves; check_web green, page version + changelog, the game's copies; the close stills again (the
 cleaned glove in both colours) and a before / after of the stage, opened. Last line `MMAGEAR1 DONE`.
+
+## Addendum 2 (S608 end) - MMAGEAR1C: finish the 88 runs, then merge the whole kit at once
+Stage 2 (branch mmagear1, a76a40257, $18.39) re-rendered 183 of the page's 271 men runs + all 1,838 ground files in the MMA kit with
+corner-colour gloves; the cleaned glove is good (docs/mmagear1/glove_close_s2_*.jpg). NOT MERGED: 88 runs still show the boxing kit
+(docs/MMAGEAR1_RESULT.md "Not done"), which would make a bout mix the two kits. Finish them on the same branch: the knockdowns and
+get-ups (28, double-width frames: teach the aligner wide frames), the answers blockhigh / blocklow / roll / slip (24), Long knockouts
+and knockdowns (18), circle_out (6), check (2), the Long head moves (8), blue_cross_short, red_low_kick_missed - each with its own
+tool's arguments. Then the same checks (mmagear1_check, check_web, screen test, golden_path), a stage sheet with EVERY run in the MMA
+kit (no boxing glove or boot in any frame - a check that scans the frame set for the boxing gear's colours / boots), merge-ready.
+Last line `MMAGEAR1 DONE`.

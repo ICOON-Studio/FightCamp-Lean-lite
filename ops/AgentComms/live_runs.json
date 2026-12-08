@@ -558,7 +558,7 @@
   },
   "MMAGEAR1B": {
    "id": "MMAGEAR1B",
-   "status": "running",
+   "status": "landed",
    "seat": "claude-sdk",
    "agent": "Agent SDK worker, Opus 5.5, API credit $30 (log E:/FightCamp/tmp/mmagear1b_sdk.log)",
    "worktree": "E:/FightCamp/wt/groundart1",
@@ -566,7 +566,8 @@
    "started": "2026-12-08T08:50",
    "eta": "3-5 h",
    "title": "MMA kit stage 2: gloves coloured per fighter, edges cleaned, every frame re-rendered",
-   "brief": "ops/research/TASK_MMAGEAR1.md"
+   "brief": "ops/research/TASK_MMAGEAR1.md",
+   "note": "183/271 runs + ground; held, not merged; MMAGEAR1C finishes the 88"
   },
   "COMEBACK2": {
    "id": "COMEBACK2",
