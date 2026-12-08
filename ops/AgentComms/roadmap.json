@@ -5667,7 +5667,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-08 04:41 board_sync",
+  "updated": "2026-12-08 06:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -6185,6 +6185,13 @@
     "state": "LANDED - Claude collects"
    },
    {
+    "title": "The puncher's chance as a rule, measured (Q-436 'Yes, measure it')",
+    "who": "Opus 5.5 console worker (PC, tab c2 of S608, wt/answer2 branch comeback1)",
+    "started": "2026-12-08T03:08",
+    "run": "COMEBACK1",
+    "state": "LANDED - Claude collects"
+   },
+   {
     "title": "Play and rate the current build (page + .exe stills), 10/10 list + drawing",
     "who": "Fable 5.2 console worker (PC, tab c3 of S608, main, docs/review608 only)",
     "started": "2026-12-08T03:20",
@@ -6206,22 +6213,29 @@
     "state": "LANDED - Claude collects"
    },
    {
-    "title": "The ground on our fighters + one smooth top-down camera move down and back up",
-    "who": "Agent SDK worker, Opus 5.5, API credit budget $60 (PC, background, log E:/FightCamp/tmp/groundart1_sdk.log, wt/groundart1)",
-    "started": "2026-12-08T03:55",
-    "run": "GROUNDART1"
+    "title": "The critics' ten defects, page then game",
+    "who": "Agent SDK worker, Opus 5.5, API credit budget $35 (PC, background, log E:/FightCamp/tmp/reviewfix1_sdk.log, wt/combo1 branch reviewfix1)",
+    "started": "2026-12-08T04:20",
+    "run": "REVIEWFIX1",
+    "state": "LANDED - Claude collects"
    },
    {
-    "title": "A small tournament on the fixed build: play, rate, bug-test, then improve the decks and the fight (measured) - your ask",
-    "who": "Claude worker + Ziva + Arena",
-    "started": "2026-12-08",
+    "title": "A small tournament on the fixed build: play, rate, bug-test, improve the decks and the fight",
+    "who": "Agent SDK worker, Opus 5.5, API credit budget $40 (PC, background, log E:/FightCamp/tmp/tourney1_sdk.log)",
+    "started": "2026-12-08T06:00",
     "run": "TOURNEY1"
    },
    {
-    "title": "A Read earns a second answer (your 'Read earns a second'): the Boxer fix, then on the page and in the game",
-    "who": "console worker",
-    "started": "2026-12-08",
+    "title": "A Read earns a second answer: the Boxer fix, then page + game",
+    "who": "Opus 5.5 console worker (PC, tab c8 of S608, wt/answer2 branch answer3)",
+    "started": "2026-12-08T06:01",
     "run": "ANSWER3"
+   },
+   {
+    "title": "The ground + smooth camera in the .exe too",
+    "who": "Agent SDK worker (API credit)",
+    "started": "2026-12-08",
+    "run": "GROUNDART1B"
    }
   ],
   "next": [
@@ -7116,6 +7130,12 @@
   },
   "done_recently": [
    {
+    "id": "GROUNDART1",
+    "who": "Agent SDK worker",
+    "title": "The ground on our men, one smooth camera move to top-down and back - page v0.608.1 online ($28 credit)",
+    "after": "8 Dec"
+   },
+   {
     "id": "COMEBACK1",
     "who": "console worker",
     "title": "The puncher's chance measured: safe but rare (1 bout in 50) - your call Q-440",
@@ -7430,6 +7450,10 @@
     {
      "text": "Comeback measured: safe, rare",
      "who": "agent"
+    },
+    {
+     "text": "Ground on our men: page v0.608.1",
+     "who": "agent"
     }
    ],
    "now": [
@@ -7462,15 +7486,15 @@
      "who": "claude"
     },
     {
-     "text": "Ground on our men + smooth camera",
-     "who": "agent"
-    },
-    {
      "text": "Tourney: play, rate, improve",
      "who": "agent"
     },
     {
      "text": "Read earns a 2nd answer",
+     "who": "agent"
+    },
+    {
+     "text": "Ground in the .exe too",
      "who": "agent"
     }
    ],
