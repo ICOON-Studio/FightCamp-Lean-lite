@@ -1,8 +1,9 @@
 // MMAART1 (S607) - THE RENDERED MEN on the stage, standing and in the clinch: the old fight page's pictures (img/anim: both men in
 // one picture, img/layers: one man a picture) in the old page's ring box (fight4.html #ring: 410 px, mirrored, the same slide
-// rule), so every clip lines up as it does there. The ground keeps the mat from above (stage_mat.mjs). Nothing is written on or
+// rule), so every clip lines up as it does there. The ground: our men too, in the same box (GroundArt, stage_mat.mjs). Nothing is written on or
 // near the men. A picture that does not load: the stick men show for that moment (stage.mjs) and the console says which.
 import { ASSET, CLIPS, famOf, answerKind, RANGE_D } from './clips.mjs';
+import { GroundArt } from './stage_mat.mjs';   // GROUNDART1: our men on the ground, the camera moving down and up with them
 export const BOX = 410, SCALE = 640 / BOX, RX = 1318, TY = -22;   // the box on the stage: 640 px, its right edge at x 1318 (mirrored), top -22
 export const PX = 640 / 480;                                       // stage px per picture px (the pictures are framed in 480 units)
 const RANGE_M = { 3: 0, 2: 0.355, 1: 0.55 };
@@ -23,6 +24,7 @@ export class StageArt {
     this.cam = document.createElement('div'); this.cam.id = 'ringcam'; this.cam.appendChild(this.ring);   // tilts away like the side view when the fight goes down
     host.insertBefore(this.cam, host.firstChild);
     [this.aimg, this.layb, this.layr] = ['aimg', 'layb', 'layr'].map((id) => this.ring.querySelector('#' + id));
+    this.G = new GroundArt(this);   // GROUNDART1: its pictures sit under the standing ones in the same box
     for (const im of [this.aimg, this.layb, this.layr]) {
       im.addEventListener('error', () => { if (!im.getAttribute('src')) return; console.warn('MMAART1: picture missing, the stick men stand in:', im.getAttribute('src')); host.classList.add('artfail'); });
       im.addEventListener('load', () => host.classList.remove('artfail'));
@@ -61,7 +63,8 @@ export class StageArt {
     return Promise.race([Promise.all(us.map((u) => this.load1(u))), sleep(2500)]);
   }
   warmRuns(names, urgent = true) { const fs = []; for (const n of names) { const r = this.ANIM && this.ANIM[n]; if (r) fs.push(...r.files); } return this.warm('anim', fs, urgent); }
-  show(file, wide, m) { const a = this.aimg; this.layb.style.display = this.layr.style.display = 'none'; a.style.visibility = ''; a.classList.toggle('wide', !!wide); const u = this.url('anim', file); if (a.getAttribute('src') !== u) a.src = u; this.slide(a, m); }
+  hideStand() { this.idleStop(); this.aimg.style.visibility = 'hidden'; this.layb.style.display = this.layr.style.display = 'none'; }
+  show(file, wide, m) { if (this.G.cur) this.G.off(); const a = this.aimg; this.layb.style.display = this.layr.style.display = 'none'; a.style.visibility = ''; a.classList.toggle('wide', !!wide); const u = this.url('anim', file); if (a.getAttribute('src') !== u) a.src = u; this.slide(a, m); }
   // the old page's slide rule (fight4.html slideM): a red run rendered at Mid / Close is drawn back onto the pair's spot
   slideM(r, t) {
     if (KD_SHIFT[r]) return KD_SHIFT[r][this.d || 3];
@@ -89,6 +92,10 @@ export class StageArt {
   // what the stage should show when no clip plays (from a snapshot); a knockdown that ends plays the get-up
   setState(s, human) {
     const w = s.ground ? { ground: 1 } : s.kd ? { kd: 1, down: colOf(s.kd.down, human) } : s.clinch ? { clinch: 1 } : { d: RANGE_D[s.range] || 2 };
+    // GROUNDART1: going down, moving on the ground, standing up - the run plays in the clip chain (after the clip before it)
+    const gj = this.G.ok ? this.G.jobFor(this.lastS, s, human) : null;
+    this.lastS = s;
+    if (gj) { this.want = w; this.kdRun = null; this.clinchRun = null; this.run({ ground: gj }); return; }
     const prev = this.want, key = JSON.stringify(w);
     if (prev && JSON.stringify(prev) === key) return;
     if (prev && prev.kd && !w.kd && !w.ground && this.kdRun && this.on) { const g = this.getupOf(this.kdRun); this.kdRun = null; if (g) { this.want = w; this.run({ list: [{ r: g, up: 1 }] }); return; } }
@@ -101,13 +108,14 @@ export class StageArt {
   // (one man a picture) with the list as its fallback. Returns { contact, done } promises; clips play one after the other.
   run(job) {
     let hit; const contact = new Promise((r) => { hit = r; });
-    if (!this.on || !job) { hit(); return { contact, done: Promise.resolve() }; }
+    if ((!this.on && !(job && job.ground)) || !job) { hit(); return { contact, done: Promise.resolve() }; }
     const done = this.chain = this.chain.then(() => this.playJob(job, hit)).catch((e) => console.warn('MMAART1 clip:', e)).finally(() => hit());
     return { contact, done };
   }
   async playJob(job, hit) {
     this.playing++; this.idleStop();
     try {
+      if (job.ground) { hit(); await this.G.play(job.ground); return; }
       if (job.answer && this.LY && await this.playAnswer(job.answer, hit)) return;
       const list = (job.list || []).filter((x) => x.r && this.ANIM[x.r]);
       (window.mmaClips || (window.mmaClips = [])).push({ t: Math.round(performance.now()), runs: list.map((x) => x.r), answer: job.answer ? job.answer.def.ans : null });   // read by the film tool

@@ -1,0 +1,17 @@
+check_v12: MMACORE3 CHECK: 33/33
+check_v13: MMACORE4 CHECK: 17/17
+check_v14: READCARD1 CHECK: 13/13
+check_guard: GUARDPOOL1 CHECK: 14/14
+check_signature: SIGNATURE1 CHECK: 12/12
+check_run: DECKPICK1 CHECK: 11/11
+check_v15: FAIL V0 the engine files v14 / v15g / v15s run on are byte-identical to the branch base (v12/, v13/, v14/, v15g/, v15s/, their rules and content JSON) | changed: proto/mmaduel/engine/v12/bots.mjs, proto/mmaduel/engine/v12/resolve.mjs, proto/mmaduel/engine/v12/state.mjs, proto/mmaduel/engine/v12/turn.mjs
+V15MIX1 CHECK: 7/8
+check_answer2: ANSWER2 CHECK: 8/8
+web v14: MMAWEB CHECK: 4738/4738
+web v15: MMAWEB CHECK: 5141/5141 (rules v15)
+
+onerep (v15, Boxer v Wrestler, LOOKAHEAD v LOOKAHEAD, 50 bouts each):
+ONEREP v15_CTL bouts 50 fighters armed 0 fired 0 landed 0 chance knockdowns 0 armed fighter won 0/0 most activations 24 finishes 22/50 ok
+ONEREP v15_CBKA bouts 50 fighters armed 16 fired 6 landed 3 chance knockdowns 1 armed fighter won 3/16 most activations 24 finishes 31/50 ok
+ONEREP v15_CBKB bouts 50 fighters armed 11 fired 3 landed 0 chance knockdowns 0 armed fighter won 3/11 most activations 24 finishes 28/50 ok
+ONEREP v15_CBKU bouts 50 fighters armed 58 fired 31 landed 9 chance knockdowns 0 armed fighter won 18/58 most activations 24 finishes 33/50 ok

@@ -307,6 +307,12 @@ svg.armed .zones.him .zone.on:hover circle.zs { fill: rgba(255, 255, 255, .22); 
 #stage.art svg.stage-svg:not(.mat-svg) .fig { opacity: 0; }
 #stage.art.artfail svg.stage-svg:not(.mat-svg) .fig { opacity: 1; } #stage.artfail #ringcam { visibility: hidden; }
 #stage.ground .mat-svg { background: rgba(5, 8, 13, .55); }
+/* GROUNDART1 (S608): our men on the ground in the same #ring box - the floor under them (#gmat, drawn in each frame's camera,
+   clipped at the arena picture's floor line as it rises) and their frames (#gimg); the arena picture slides up (stage_mat.mjs) */
+#ring #gwrap { position: absolute; left: -2000px; top: 0; width: 5000px; height: 4000px; overflow: hidden; display: none; pointer-events: none; }
+#ring #gwrap #gmat { position: absolute; left: 0; top: 0; width: auto; height: auto; max-width: none; transform-origin: 0 0; }
+#ring #gimg { display: none; width: auto; }
+#stage.gnd #ring #gwrap, #stage.gnd #ring #gimg { display: block; }
 svg.armed .zones.art.him .zone.on:hover rect.zs, svg.armed .zones.art.him .zone.on:hover circle.zs { fill: rgba(255, 255, 255, .14); stroke: #fff; stroke-width: 3; stroke-dasharray: 8 6; }
 svg.armed .zones.art.you .zone:hover .zs { fill: rgba(61, 127, 224, .10); stroke: rgba(141, 184, 255, .7); stroke-width: 3; stroke-dasharray: 8 6; }
 

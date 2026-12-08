@@ -1,7 +1,11 @@
 // S607 owner comment C587 on the ground still: "we already have the camera transition effect, why you do not use it for top-down
-// or isometric view". On the ground the stage's camera tilts up (the grid page's 3D transition) onto the mat seen from above at an
-// angle, and the two men are drawn from above in the engine's position (who is on top, which position). Stage (stage.mjs) owns
-// the switch; this file only draws. Nothing is written on or near the men.
+// or isometric view". GROUNDART1 (S608, owner: "fix the animation and the camera for transition to the ground", "why the
+// grappling is not mapped on our fighters yet ?", "i want smooth transition of the camera when the fight goes to the ground
+// from top down and the same smoothness when they stand up"): the ground is OUR rendered men now (GroundArt at the end of this
+// file; frames in img/ground/ made by tools/groundart1_render.gd from the cleaned GrappleMap data) and the camera moves with
+// them, side view to straight above and back, inside the frames themselves; the floor under them is drawn in the same camera
+// every frame and the arena picture slides up as the camera tips down. The flat stick shapes below stay only as the fallback
+// when a picture fails to load. Stage (stage.mjs) owns the switch; nothing is written on or near the men.
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
 
@@ -90,4 +94,100 @@ export function matScene(svg) {
   for (const p of pts) el('circle', { cx: p[0], cy: p[1], r: 13, fill: '#1b2230' }, svg);
   el('ellipse', { cx, cy, rx: 300, ry: 150, fill: 'none', stroke: '#c9ced6', 'stroke-width': 4, opacity: 0.55 }, svg);
   return poly;
+}
+
+// ---- GROUNDART1: the rendered ground. Manifest img/ground/frames.json (tools/groundart1_pack.py):
+//   runs[name] = { from, to, flip, kind: 'hold' | 'down' | 'ground' | 'up', blue: V, red: V } - V is the run with OUR blue man
+//   (the player) on top (at the end of a way down, at the start of the others), red the same with him on top.
+//   V.fr = [[file, ms, x, y, w, h, a0, a1, a2, a3, a4, a5, k], ...]: a picture cropped out of the render_px square at x y w h,
+//   shown for ms; a* = the floor in that frame's camera (floor metres x z -> render px u v); k = the camera's progress from the
+//   standing view (0) to straight above (1). V.zones (holds) = each man's joints in render px. mat = the canvas from above.
+const GDIR = 'img/ground/';
+const RUN_DOWN = { OPEN_GUARD: 'td_open', HALF_GUARD: 'throw_half', CLOSED_GUARD: 'pull_closed' };
+const RUN_UP = { OPEN_GUARD: 'up_open', CLOSED_GUARD: 'up_closed', HALF_GUARD: 'up_half', SIDE_CONTROL: 'up_side', MOUNT: 'up_mount', BACK_CONTROL: 'up_back' };
+// the #ring box on the stage (stage_art.mjs: 410 box units, 640 stage px, mirrored, its right edge at x 1318, top -22); the
+// stage's top in the frame; the arena picture's floor line (frame px: ring_bg_c.webp row 462 at 1920 wide, 135 px up)
+const BOX = 410, SC = 640 / 410, RX = 1318, TY = -22, STAGE_TOP = 150, PAINT_FLOOR = 522, PAD = 2000;
+const RISE = 900;   // frame px the arena picture slides up while the camera turns from the side to straight above
+export class GroundArt {
+  constructor(art) {
+    this.art = art; this.ok = false; this.cur = null; this.loopT = 0; this.gen = 0;
+    this.wrap = document.createElement('div'); this.wrap.id = 'gwrap';
+    this.mat = document.createElement('img'); this.mat.id = 'gmat'; this.mat.alt = ''; this.mat.draggable = false;
+    this.img = document.createElement('img'); this.img.id = 'gimg'; this.img.alt = ''; this.img.draggable = false;
+    this.wrap.appendChild(this.mat);
+    art.ring.insertBefore(this.img, art.ring.firstChild); art.ring.insertBefore(this.wrap, art.ring.firstChild);
+    this.img.addEventListener('error', () => { if (this.img.getAttribute('src')) { console.warn('GROUNDART1: picture missing, the mat stands in:', this.img.getAttribute('src')); this.fail(); } });
+    this.ready = this.load();
+  }
+  async load() {
+    try {
+      this.M = await fetch(GDIR + 'frames.json').then((r) => { if (!r.ok) throw new Error('frames.json ' + r.status); return r.json(); });
+      this.mat.src = GDIR + this.M.mat.file; this.wrap.style.background = this.M.mat.bg || ''; this.ok = true;
+    } catch (e) { console.warn('GROUNDART1: no rendered ground, the mat from above stays:', e.message); }
+    return this.ok;
+  }
+  fail() { this.ok = false; this.off(); this.art.host.classList.add('gfail'); }
+  // what the stage plays when the fight goes from p to s (p = the last snapshot, null at the start): a run and the hold it
+  // lands in, a hold alone (no run for that change, or the fast speeds), a way up (the standing pictures then take over), or null
+  jobFor(p, s, human) {
+    const col = (seat) => (seat === human ? 'blue' : 'red'), g0 = p && p.ground, g1 = s.ground, fast = this.art.speed >= 8;
+    if (!g0 && !g1) return null;
+    if (g1 && g0 && g0.pos === g1.pos && g0.top === g1.top) return null;
+    if (!g0) return { run: fast ? null : RUN_DOWN[g1.pos] || null, col: col(g1.top), hold: g1.pos, hcol: col(g1.top) };
+    if (!g1) return { run: fast ? null : RUN_UP[g0.pos], col: col(g0.top), up: 1 };
+    const flip = g0.top !== g1.top, R = this.M.runs;
+    const name = Object.keys(R).find((n) => R[n].from === g0.pos && R[n].to === g1.pos && !!R[n].flip === flip);
+    return { run: fast ? null : name || null, col: col(g0.top), hold: g1.pos, hcol: col(g1.top) };
+  }
+  // one frame: the picture, the floor under it in the same camera, the arena picture slid up as far as the floor line rose
+  frame(f) {
+    const [file, , x, y, w, h, a0, a1, a2, a3, a4, a5, cam] = f, rp = this.M.render_px, k = BOX / rp, m = this.M.mat, q = 1 / m.ppm;
+    const im = this.img, u = GDIR + file;
+    if (im.getAttribute('src') !== u) im.src = u;
+    im.style.left = (x * k).toFixed(2) + 'px'; im.style.top = (y * k).toFixed(2) + 'px'; im.style.width = (w * k).toFixed(2) + 'px'; im.style.height = (h * k).toFixed(2) + 'px';
+    const rise = cam * RISE, clip = (PAINT_FLOOR - rise - STAGE_TOP - TY) / SC;
+    this.wrap.style.top = clip.toFixed(1) + 'px'; this.wrap.style.visibility = cam > 0 ? '' : 'hidden';   // the painted floor until the camera moves
+    const A = a0 * q * k, C = a1 * q * k, E = (a2 - (a0 * m.cx + a1 * m.cy) * q) * k + PAD, B = a3 * q * k, D = a4 * q * k, F = (a5 - (a3 * m.cx + a4 * m.cy) * q) * k - clip;
+    this.mat.style.transform = 'matrix(' + [A, B, C, D, E, F].map((v) => v.toFixed(5)).join(',') + ')';
+    this.art.bg.style.transform = rise ? 'translateY(' + (-rise).toFixed(1) + 'px)' : '';
+  }
+  on() { this.art.host.classList.add('gnd'); }
+  off() { this.stopLoop(); this.art.host.classList.remove('gnd'); this.art.bg.style.transform = ''; this.cur = null; }
+  stopLoop() { clearTimeout(this.loopT); this.loopT = 0; this.gen++; }
+  variant(name, col) { const r = this.M.runs[name]; return r && (r[col] || r[col === 'blue' ? 'red' : 'blue']); }
+  warm(v) { return Promise.all(v.fr.map((f) => this.art.load1(GDIR + f[0]))); }
+  // a run, then the hold it lands in (a way up ends the ground: the standing pictures take over)
+  async play(job) {
+    if (!this.ok) return;
+    this.stopLoop();
+    const v = job.run && this.variant(job.run, job.col);
+    if (v) {
+      await Promise.race([this.warm(v), new Promise((r) => setTimeout(r, 2500))]);
+      this.on(); this.art.hideStand(); this.cur = null;
+      (window.mmaClips || (window.mmaClips = [])).push({ t: Math.round(performance.now()), runs: ['ground:' + job.run + ':' + job.col] });   // read by the film tool
+      for (const f of v.fr) { this.frame(f); await this.art.wait(f[1]); }
+    }
+    if (job.up) { this.off(); return; }
+    this.hold(job.hold, job.hcol);
+  }
+  // the hold: both men breathing (its frames forth and back), until the next job
+  hold(pos, col) {
+    const v = this.variant('hold_' + pos, col);
+    if (!v) return;
+    this.stopLoop(); this.on(); this.art.hideStand(); this.cur = { pos, col, v };
+    const gen = this.gen, n = v.fr.length, seq = n > 2 ? [...Array(n).keys(), ...Array.from({ length: n - 2 }, (_, i) => n - 2 - i)] : [...Array(n).keys()];
+    let i = 0;
+    const tick = () => { if (gen !== this.gen) return; const f = v.fr[seq[i]]; this.frame(f); i = (i + 1) % seq.length; this.loopT = setTimeout(tick, f[1] / Math.max(0.25, this.art.speed)); };
+    this.frame(v.fr[0]);
+    this.warm(v).then(() => { if (gen === this.gen) tick(); });
+  }
+  // a hold's click zones on the stage (stage px): { blue, red } joints with the mat's names (h n p hl hr kl kr fl fr kf)
+  zonesFor(pos, col) {
+    const v = this.ok && this.variant('hold_' + pos, col);
+    if (!v || !v.zones) return null;
+    const out = {}, kk = 640 / this.M.render_px, P = (p) => [RX - p[0] * kk, TY + p[1] * kk];
+    for (const c of ['blue', 'red']) { const z = v.zones[c], o = {}; for (const key in z) o[key] = P(z[key]); o.kf = o.kl; out[c] = o; }
+    return out;
+  }
 }

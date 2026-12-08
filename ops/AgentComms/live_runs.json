@@ -417,7 +417,7 @@
   },
   "COMEBACK1": {
    "id": "COMEBACK1",
-   "status": "running",
+   "status": "landed",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c2 of S608, wt/answer2 branch comeback1)",
    "started": "2026-12-08T03:08",
@@ -467,13 +467,33 @@
   },
   "REVIEWFIX1": {
    "id": "REVIEWFIX1",
-   "status": "running",
+   "status": "landed",
    "seat": "claude-sdk",
    "agent": "Agent SDK worker, Opus 5.5, API credit budget $35 (PC, background, log E:/FightCamp/tmp/reviewfix1_sdk.log, wt/combo1 branch reviewfix1)",
    "started": "2026-12-08T04:20",
    "eta": "2-4 h",
    "title": "The critics' ten defects, page then game",
    "brief": "ops/research/TASK_REVIEWFIX1.md"
+  },
+  "TOURNEY1": {
+   "id": "TOURNEY1",
+   "status": "running",
+   "seat": "claude-sdk",
+   "agent": "Agent SDK worker, Opus 5.5, API credit budget $40 (PC, background, log E:/FightCamp/tmp/tourney1_sdk.log)",
+   "started": "2026-12-08T06:00",
+   "eta": "3-6 h",
+   "title": "A small tournament on the fixed build: play, rate, bug-test, improve the decks and the fight",
+   "brief": "ops/research/TASK_TOURNEY1.md"
+  },
+  "ANSWER3": {
+   "id": "ANSWER3",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c8 of S608, wt/answer2 branch answer3)",
+   "started": "2026-12-08T06:01",
+   "eta": "3-5 h",
+   "title": "A Read earns a second answer: the Boxer fix, then page + game",
+   "brief": "ops/research/TASK_ANSWER3.md"
   }
  },
  "codex_budget": {

@@ -1,0 +1,34 @@
+{
+ "engine": "E:\\FightCamp\\wt\\answer2\\proto\\mmaduel\\engine",
+ "note": "sha256 (16 hex) of each bout log, 12 bouts per ruleset with slots 3 (goldBouts); cut from the base engine (origin/main at 25c4b0829) before any COMEBACK1 edit",
+ "logs": {
+  "v14": [
+   "fea216070cb009c1",
+   "f0077846f9f4cfea",
+   "1aa82e766e9a6a9c",
+   "7733956b02961ce1",
+   "afd33223714c00b8",
+   "650be14ca994e937",
+   "8db9df8087958eac",
+   "b44165d50c655778",
+   "7e39fcef79335e48",
+   "87c295f6b5d646e5",
+   "4c4350364f56d519",
+   "764fd5af6c358757"
+  ],
+  "v15": [
+   "e25093994bb8a8a2",
+   "1849638e8257da1b",
+   "205f601e762509c5",
+   "45a091fbd861c929",
+   "fb805e6094f48f3e",
+   "c0b20e98792a1287",
+   "8f55c451488a2084",
+   "d9c6eec5f6b82462",
+   "d2215547ceb5ebf0",
+   "55354d403e522a2f",
+   "d25f09e9d7653cd8",
+   "e4c11c3afde4d879"
+  ]
+ }
+}

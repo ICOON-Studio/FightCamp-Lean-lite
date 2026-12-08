@@ -4,6 +4,7 @@ import { opp, pmod, zkey, logEv, here, posOf, drawOne, goTo, addCage, limping, R
 import { randInt } from '../rng.mjs';
 import * as G15 from '../v15g/guard.mjs'; // GUARDPOOL1 hooks (off unless a v15g key is set)
 import * as A2 from '../answer2/a2.mjs'; // ANSWER2 hooks (off unless rules.answersPerTurn > 1)
+import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 hooks (off unless rules.comeback)
 import { sigDmg, sigStrike, sigOpts, sigReacted, sigPaid, sigControl, sigSubGain, sigSubSpent } from '../v15s/sig.mjs'; // SIGNATURE1 hooks (off unless rules.sigStyle)
 import { cardOf, placeOK, staCost, attackScore, defenseScore, hitChance, critChance, ctrlAtt, ctrlDef, ctrlChance,
   reactionLegal, reactionFits, reactionScore, contestOdds, destOf, blockFull, isBlock, familyOf, legalNow, rxOdds, misfitPunished } from './odds.mjs';
@@ -101,6 +102,7 @@ function strike(st, a, c, zone, rc, sure0) {
   if (G15.on(st)) dmg = G15.soak(st, d, zone, dmg); // GUARDPOOL1: the Guard / passive pool soaks
   if (crit) logEv(st, 'CRIT', { p: a, card: c.id });
   applyDamage(st, a, d, zone, dmg);
+  if (c.cb && CB.on(st)) CB.landed(st, a, c, res); // COMEBACK1: the chance landed on an opening = a knockdown
   // READCARD1 readEarnLand: 1 = a landed FAST strike (jab, body jab, teep: finding the range) earns a Read, 2 = any landed strike
   if (st.rules.readEarnLand && !st.over && dmg > 0 && (st.rules.readEarnLand === 2 || c.timing === 'FAST')) earnRead(st, a, 'land');
   if (st.rules.sigStyle && !st.over) sigStrike(st, a, c, zone, dmg, res, false); // SIGNATURE1: chain / Chop
@@ -266,6 +268,7 @@ export function resolveSlot(st, ctl, k) {
   }
   f.sta -= cost; if (cost > 0) f.spent = true;
   if (st.rules.sigStyle) sigPaid(st, a, c); // SIGNATURE1: a step / escape taxed by his meter
+  if (c.cb && CB.on(st)) CB.fired(st, a, c); // COMEBACK1: one use spent
   if (f.arm.switchDisc) f.arm.switchDisc = false;
   const at = here(st), prevFam = f.lastFamily;
   logEv(st, 'SLOT', { p: a, k, card: c.id, zone: s.zone, sta: f.sta, at, basic });
@@ -295,6 +298,7 @@ export function resolveSlot(st, ctl, k) {
       }
     }
   }
+  if (CB.on(st)) st.cbAns = !!rc; // COMEBACK1: was it answered at all (a Guard counts: it covers)
   const rcx = G15.on(st) ? G15.afterReact(st, d, rc) : rc; // GUARDPOOL1: breath, GUARD_SET; a Guard is no contest
   s.revealed = true;
   let out = null;

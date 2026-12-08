@@ -1,5 +1,6 @@
 // MMAWEB1 stage: the cage and two clean silhouettes in the position the engine says (standing at its range, clinch,
 // knockdown, the six ground positions with who is on top). Click zones: his head / body / legs, yourself, the floor.
+// GROUNDART1 (S608): on the ground the rendered men (stage_art.mjs / stage_mat.mjs GroundArt) and zones from their joints.
 // Nothing is written on or near the men: the position words live in the stage corner badge (play.mjs).
 import { composeMat, matFigure, matZones, matScene } from './stage_mat.mjs';   // S607 C587: the ground from above
 import { StageArt, PX, RX, TY } from './stage_art.mjs';   // MMAART1: the rendered men (the stick men stay as the fallback)
@@ -144,14 +145,19 @@ export class Stage {
     this.onGround = false;
     // MMAART1: the rendered men in the old page's ring box, under the click zones; redraw once the pictures are known
     this.art = new StageArt(host, host.closest('#frame') || document.body);
+    window.mmaStage = this;   // GROUNDART1: the film tool (tools/groundart1_film.py demo) drives named states
     this.art.ready.then((ok) => { if (ok && this.last) { this.key = ''; this.draw(this.last[0], this.last[1]); } });
   }
   arm(on) { this.armed = on; this.svg.classList.toggle('armed', on); this.mat.classList.toggle('armed', on); }
   draw(s, human = 0) {
     this.last = [s, human]; this.art.setState(s, human);
     const ground = !!s.ground;
-    if (ground !== this.onGround) { this.onGround = ground; this.host.classList.toggle('ground', ground); this.key = ''; }   // the camera move (CSS)
-    if (ground) return this.drawMat(s, human);
+    if (ground !== this.onGround) { this.onGround = ground; this.key = ''; }
+    // GROUNDART1: our rendered men on the ground (the camera move is in their frames: stage_mat.mjs GroundArt); the S607 tilt
+    // onto the flat mat stays only as the fallback when the ground pictures fail
+    const gart = this.art.G.ok;
+    this.host.classList.toggle('ground', ground && !gart);
+    if (ground) return gart ? this.drawGroundZones(s, human) : this.drawMat(s, human);
     const C = compose(s), artOn = this.art.on && !s.kd, key = JSON.stringify(C.joints) + artOn;
     if (key === this.key) return;
     this.key = key; this.joints = C.joints;
@@ -165,6 +171,16 @@ export class Stage {
     zones(this.men, C.joints[1 - human], 'him', (t) => this.armed && this.onPick(t));
     }
     this.men.classList.remove('fade'); void this.men.getBBox(); this.men.classList.add('fade');
+  }
+  // GROUNDART1: the click zones of the rendered hold (its joints, from the manifest), in the stage's own coordinates
+  drawGroundZones(s, human) {
+    const z = this.art.G.zonesFor(s.ground.pos, s.ground.top === human ? 'blue' : 'red'), key = 'gart' + JSON.stringify(s.ground);
+    if (!z) return this.drawMat(s, human);
+    if (key === this.key) return;
+    this.key = key; this.men.innerHTML = '';
+    this.joints = []; this.joints[human] = z.blue; this.joints[1 - human] = z.red;
+    matZones(this.men, z.blue, 'you', (t) => this.armed && this.onPick(t));
+    matZones(this.men, z.red, 'him', (t) => this.armed && this.onPick(t));
   }
   drawMat(s, human) {
     const M = composeMat(s), key = 'mat' + JSON.stringify(M.joints);
@@ -183,14 +199,15 @@ export class Stage {
     if (!this.joints) return;
     if (this.art.on && !this.onGround && !this.host.classList.contains('artfail')) return;   // MMAART1: the rendered clip shows the hit
     const j = this.joints[victim], at = zone === 'HEAD' ? j.h : zone === 'LEGS' ? j.kf : [(j.n[0] + j.p[0]) / 2, (j.n[1] + j.p[1]) / 2];
-    const g = el('g', { class: 'strike' + (big ? ' big' : '') }, this.onGround ? this.matFx : this.fx);
+    const flat = this.onGround && !this.art.G.ok;   // the S607 mat is zoomed; the rendered ground is drawn in stage px
+    const g = el('g', { class: 'strike' + (big ? ' big' : '') }, flat ? this.matFx : this.fx);
     const n = big ? 7 : 5;
     for (let i = 0; i < n; i++) {
       const a = (Math.PI * 2 * i) / n + 0.3, r0 = big ? 34 : 26, r1 = big ? 78 : 56;
       el('line', { x1: at[0] + Math.cos(a) * r0, y1: at[1] + Math.sin(a) * r0, x2: at[0] + Math.cos(a) * r1, y2: at[1] + Math.sin(a) * r1 }, g);
     }
     setTimeout(() => g.remove(), 520);
-    const f = (this.onGround ? this.matMen : this.men).querySelector('.fig[data-seat="' + victim + '"]');
+    const f = (flat ? this.matMen : this.men).querySelector('.fig[data-seat="' + victim + '"]');
     if (f) { f.classList.remove('shake'); void f.getBBox(); f.classList.add('shake'); }
   }
   // MMAART2: where a hit lands, in frame px: the rendered man's head / body / legs (clips.mjs FIG, the guard picture at this
@@ -204,7 +221,7 @@ export class Stage {
     } else if (this.joints && this.joints[victim]) {
       const j = this.joints[victim];
       [x, y] = zone === 'HEAD' ? j.h : zone === 'LEGS' ? j.kf : [(j.n[0] + j.p[0]) / 2, (j.n[1] + j.p[1]) / 2];
-      if (this.onGround) { x = 960 + (x - 960) * 1.45; y = 250 + (y - 250) * 1.45; }
+      if (this.onGround && !this.art.G.ok) { x = 960 + (x - 960) * 1.45; y = 250 + (y - 250) * 1.45; }
     } else return null;
     return { x, y: y + top };
   }

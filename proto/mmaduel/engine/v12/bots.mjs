@@ -12,6 +12,7 @@ import { enumeratePlans, stripPlan, simulate, planEV } from './sim.mjs';
 import { makeRng } from '../rng.mjs';
 import * as G15 from '../v15g/guard.mjs'; // GUARDPOOL1 hooks (off unless a v15g key is set)
 import * as A2 from '../answer2/a2.mjs'; // ANSWER2 hooks (off unless rules.answersPerTurn > 1)
+import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 hooks (off unless rules.comeback)
 
 // ---------------- defence: belief and values ----------------
 const CARD_COST = 0.7;
@@ -22,6 +23,7 @@ export function harm(st, a, c, zone) {
     const hit = hitChance(attackScore(st, a, c, false), defenseScore(st, d)) / 100, cr = critChance(st, a, c) / 100;
     const dm = Math.max(0, c.dmg + pmod(f.s.power));
     const zw = zone === 'HEAD' ? 1.3 : zone === 'BODY' ? 1.0 : 0.9;
+    if (c.cb && CB.on(st)) { const kv = CB.kdValue(st, c, hit); if (kv) return { hit, dm, cr, kv, v: hit * (dm + 2 * cr) * zw + kv }; } // COMEBACK1: unanswered = a sure knockdown
     return { hit, dm, cr, v: hit * (dm + 2 * cr) * zw + (zone === 'HEAD' && !st.ground && dm + 2 >= st.rules.kdDamage ? hit * (dm >= st.rules.kdDamage ? 4 : 4 * cr) : 0) };
   }
   if (c.kind === 'FEINT' || c.tell !== 'ATTACK') return { v: 0 };
@@ -46,11 +48,12 @@ export function prevented(st, a, rc, c, zone, noCtr = false) {
   if (ctr) return ctr + prevented(st, a, rc, c, zone, true);
   if (c.kind === 'STRIKE') {
     const R = rc.reaction, eff = Math.max(0.5, h.dm + 2 * h.cr), pf = Math.min(1, (R.partial || 1) / eff);
+    const kv = h.kv || 0, hv = h.v - kv; // COMEBACK1: any answer that does not FAIL stops the knockdown whole
     if (isBlock(rc)) {
       const blk = blockFull(st, d, rc);
-      return h.v * (full * Math.min(1, blk / eff) + part * pf);
+      return hv * (full * Math.min(1, blk / eff) + part * pf) + kv * (full + part);
     }
-    return h.v * (full + part * pf);
+    return hv * (full + part * pf) + kv * (full + part);
   }
   return full * h.v + part * (h.ch - h.ch2) * h.w;
 }
@@ -76,6 +79,7 @@ export function belief(st, a, slotInfo, deckIds) {
   const B = [];
   let tot = 0;
   for (const id of st.basicIds) if (st.C[id].kind !== 'REACTION') cnt[id] = 1; // basic actions: always available, public
+  if (CB.on(st)) CB.beliefAdd(st, a, cnt); // COMEBACK1: his lit chance is public
   for (const id of Object.keys(cnt)) {
     const c = st.C[id];
     if (c.kind === 'REACTION' || c.tell !== slotInfo.tell || (slotInfo.timing != null && c.timing !== slotInfo.timing)) continue;
@@ -219,7 +223,8 @@ export function tellDefender() {
       const strip = publicStrip(st), cur = currentSlot(st, k), s = strip[cur];
       const cap = A2.on(st) ? st.rules.answersPerTurn : 1; // ANSWER2: the first N attacks (N = the token count)
       let seen = 0; for (let t = 0; t < cur; t++) if (strip[t] && strip[t].tell === 'ATTACK') seen++;
-      if (seen >= cap) return null; // only the first attack (today)
+      if (CB.on(st) && CB.threat(st, opp(d))) { const atk = st.plan.cards.filter((x) => x.tell === 'ATTACK'); if (atk.length && atk[atk.length - 1].start !== cur) return null; } // COMEBACK1: his chance is lit - keep the one answer for his last attack
+      else if (seen >= cap) return null; // only the first attack (today)
       if (G15.on(st)) { const g = G15.blindGuard(st, k, opts); if (g != null) return g; } // GUARDPOOL1
       const want = st.ground || st.kd ? ['GROUND_ESCAPE', 'BLOCK'] : s.timing === 'SLOW' ? ['SPRAWL', 'CLINCH_DEFENSE', 'FRAME', 'BLOCK'] : ['BLOCK', 'EVADE', 'PARRY'];
       for (const kind of want) { const i = opts.find((x) => cardOf(st, x).reaction.kind === kind); if (i != null) return i; }

@@ -1,6 +1,7 @@
 // v1.2 match state (MMACORE3): v11 state + exact fighter-relative positions, basic actions, CAGE_PRESSURE, LIMPING,
 // the scored-edge record of the current ground sequence (patch 8). Plain data, cloned by hand for the bots.
 import { shuffle, randInt } from '../rng.mjs';
+import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 (off unless rules.comeback)
 
 export const GROUND = ['OPEN_GUARD', 'CLOSED_GUARD', 'HALF_GUARD', 'SIDE_CONTROL', 'MOUNT', 'BACK_CONTROL'];
 // Dominance of the top man's node (patch 2.1 progression; the closed guard is the worst place to be on top).
@@ -53,6 +54,7 @@ export function createMatch(content, fA, fB, seed, over = {}) {
   st.f = [newFighter(content, fA, R, 0, st), newFighter(content, fB, R, 1, st)];
   st.decks = [content.decks[fA].slice(), content.decks[fB].slice()]; // the public decklists
   st.basicIds = R.basics ? content.basics.slice() : [];
+  if (R.comeback) CB.setup(st); // COMEBACK1: the chance card, one instance a fighter, outside the deck
   for (const f of st.f) { shuffle(st, f.draw); for (let i = 0; i < R.hand0; i++) f.hand.push(f.draw.pop()); }
   st.first = randInt(st, 2);
   st.order = roundOrder(st);
@@ -74,6 +76,7 @@ const cloneF = (f) => ({
   ...f, draw: f.draw.slice(), hand: f.hand.slice(), discard: f.discard.slice(), cooldown: f.cooldown.map((c) => ({ ...c })),
   exhaust: f.exhaust.slice(), onceAct: f.onceAct.slice(), onceRound: f.onceRound.slice(), onceFight: f.onceFight.slice(),
   recycled: f.recycled.slice(), arm: { ...f.arm }, roundArm: { ...f.roundArm }, used: { ...f.used }, usedBasics: f.usedBasics.slice(),
+  ...(f.cb ? { cb: { ...f.cb } } : {}), // COMEBACK1
 });
 export function cloneState(st) {
   return {
