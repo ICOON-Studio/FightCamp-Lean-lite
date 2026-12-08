@@ -31,8 +31,9 @@ static func place_ok(st: Dictionary, pi: int, c: Dictionary) -> bool:
 	var p: String = S.pos_of(st, pi)
 	if not c.source_positions.has(p):
 		return false
-	if not c.ranges.is_empty() and (p == "STANDING" or p == "CLINCH") and not c.ranges.has("CLOSE" if p == "CLINCH" else st.range):
-		return false
+	if not c.ranges.is_empty() and (p == "STANDING" or p == "CLINCH") and not c.ranges.has("CLOSE" if p == "CLINCH" else st.range) \
+			and not (st.rules.get("rangeCost") and stretch(c, "CLOSE" if p == "CLINCH" else st.range)):
+		return false   # DEADTURN2 (TEST 1.8): a strike one range out of its band is legal, at a price
 	if c.get("retreat", false) and S.pinned(st, pi) and not (c.get("clinch_break", 0) and st.clinch):
 		return false
 	if c.get("requires_status", []).has("CAGE_PRESSURE") and not S.pressured(st, pi):
@@ -58,7 +59,35 @@ static func sta_cost(st: Dictionary, pi: int, c: Dictionary) -> int:
 		s += 1
 	if st.rules.get("sigStyle"):
 		s += SIG.sig_cost(st, pi, c)   # SIGNATURE1: Chop / Control tax
+	if stretched(st, pi, c):
+		s += int(st.rules.rangeCost.sta)   # DEADTURN2: the off-range breath
 	return maxi(0, s)
+
+
+## DEADTURN2 (deadturn2/rc.mjs): a STRIKE thrown one range outside its band (LONG-MID-CLOSE, one step) pays
+## rules.rangeCost {sta, hit}; grappling never stretches; off (no key) = as before
+const RC_ORDER := ["LONG", "MID", "CLOSE"]
+
+
+static func stretch(c: Dictionary, r: String) -> bool:
+	if c.kind != "STRIKE" or c.ranges.is_empty() or c.ranges.has(r) or c.get("no_stretch", false):
+		return false
+	var i: int = RC_ORDER.find(r)
+	if i < 0:
+		return false
+	for x in c.ranges:
+		if absi(RC_ORDER.find(x) - i) == 1:
+			return true
+	return false
+
+
+static func stretched(st: Dictionary, pi: int, c: Dictionary) -> bool:
+	if not st.rules.get("rangeCost"):
+		return false
+	var p: String = S.pos_of(st, pi)
+	if p != "STANDING" and p != "CLINCH":
+		return false
+	return stretch(c, "CLOSE" if p == "CLINCH" else st.range)
 
 
 static func can_play(st: Dictionary, pi: int, c: Dictionary) -> bool:
@@ -104,6 +133,8 @@ static func attack_score(st: Dictionary, pi: int, c: Dictionary, consume: bool) 
 		a += 1
 	if f.arm.get("burst", 0):
 		a += f.arm.burst
+	if stretched(st, pi, c):
+		a -= int(st.rules.rangeCost.hit)   # DEADTURN2: the off-range hit penalty
 	if consume:
 		f.focus = 0
 		f.exposed = false

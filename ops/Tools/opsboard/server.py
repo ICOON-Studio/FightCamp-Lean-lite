@@ -1122,10 +1122,11 @@ def web_versions() -> dict[str, Any]:
     """S603 owner: "make clear also the jump switch for the latest online version and html version": the fight page on
     this PC (proto/twohands/version.js, top entry) and the public online copy (ops/AgentComms/public_site.json)."""
     out: dict[str, Any] = {"local": "", "online": {}}
+    # S609 owner "i dont see the jump switch on the board": the page is Puncher's Chance (proto/mmaduel/web), not the old fight4 page
     for base in (ROOT, ROOT.parent):
-        vj = base / "proto" / "twohands" / "version.js"
+        vj = base / "proto" / "mmaduel" / "web" / "version.mjs"
         if vj.is_file():
-            m = re.search(r"v: '(0\.[0-9.]+)'", vj.read_text(encoding="utf-8", errors="replace"))
+            m = re.search(r"\['(0\.[0-9.]+)'", vj.read_text(encoding="utf-8", errors="replace"))
             out["local"] = m.group(1) if m else ""
             break
     for base in (ROOT, ROOT.parent / "ops"):

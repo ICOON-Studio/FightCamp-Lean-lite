@@ -74,7 +74,7 @@
   },
   "DEADTURN2": {
    "id": "DEADTURN2",
-   "status": "running",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c5 of S609, resumed after the 21:21 freeze)",
    "worktree": "E:/FightCamp/wt/deadturn2",
@@ -82,20 +82,8 @@
    "started": "2026-12-08T21:40",
    "eta": "4-8 h",
    "title": "Dead turns round 2: the four-way turn split, each arm alone v LIVE 1.6 (his designer's method)",
-   "brief": "ops/research/TASK_DEADTURN2.md"
-  },
-  "RULEFIX1": {
-   "id": "RULEFIX1",
-   "status": "done",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c6 of S609, main checkout)",
-   "worktree": "E:/FightCamp/Lean",
-   "branch": "main",
-   "started": "2026-12-08T21:40",
-   "eta": "2-4 h",
-   "title": "Fix RULECHECK1's findings: two hidden-card leaks, vanishing answers, every reason shown (page + game)",
-   "brief": "ops/research/TASK_RULEFIX1.md",
-   "note": "8dc958c15 v0.609.1: RULECHECK1 19 -> 24/25 (G tidy-up left)"
+   "brief": "ops/research/TASK_DEADTURN2.md",
+   "note": "merged e5613654e v0.609.2: TEST 1.8"
   }
  },
  "codex_budget": {

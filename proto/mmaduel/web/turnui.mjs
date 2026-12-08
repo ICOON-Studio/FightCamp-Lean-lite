@@ -13,6 +13,10 @@ import { offerOptions } from './options.mjs';   // RULEFIX1 B: the offer from pu
 import { heldOff } from './rulefix.mjs';        // RULEFIX1 C: an answer card you hold that cannot answer now says why
 import { placesOf } from './kdcost.mjs';   // COMEBACK2: 2 places on the turn after a knockdown (TEST 1.5kd)
 import { rangeSentence, DIFF } from './fivefix.mjs';   // FIVEFIX1: the range sentence
+import { stretched } from '../engine/deadturn2/rc.mjs';   // DEADTURN2 (TEST 1.8): a strike one range out, at a price
+// TEST 1.8: the off-range price on the card before it goes on the strip (the hit % shown already has the penalty in it)
+let RC = null;
+const rcTag = (c) => (RC && stretched(RC.st, RC.pi, c) ? ' <span class="oif" data-tip="card:' + c.id + '">OFF RANGE</span>' : '');
 
 const pct = (v) => Math.round(v) + '%';
 const list = (rows, max = 4) => '<div class="olist' + (rows.length > 10 ? ' two three' : rows.length > max ? ' two' : '') + '">' + rows.join('') + '</div>';
@@ -71,7 +75,7 @@ const HTAG = '<span class="htag" data-tip="res:HINT">HINT</span>';   // S607: th
 const same = (a, b) => !!a && !!b && a.iid === b.iid && a.zone === b.zone;
 function optRow(o, act, sel, extra = '', tag = false) {
   const c = o.card;
-  return '<div class="orow' + (sel ? ' sel' : '') + (tag ? ' hinted' : '') + '" data-act="' + act + '" data-tip="card:' + c.id + '"><div class="ocard">' + cardFace(c, { sta: o.n.sta }) + '</div><div class="otext"><div class="on">' + (tag ? HTAG : '') + c.name.toUpperCase() + (o.zone ? ' <small>' + ZONE[o.zone] + '</small>' : '') + ifLine(o) + '</div>'
+  return '<div class="orow' + (sel ? ' sel' : '') + (tag ? ' hinted' : '') + '" data-act="' + act + '" data-tip="card:' + c.id + '"><div class="ocard">' + cardFace(c, { sta: o.n.sta }) + '</div><div class="otext"><div class="on">' + (tag ? HTAG : '') + c.name.toUpperCase() + (o.zone ? ' <small>' + ZONE[o.zone] + '</small>' : '') + ifLine(o) + rcTag(c) + '</div>'
     + '<div class="onums" data-tip="res:' + (c.kind === 'STRIKE' ? 'HIT' : o.n.chance != null ? 'WORKS' : '') + '">' + (c.kind === 'STRIKE' ? '<span><b>' + pct(o.n.hit) + '</b> hit</span><span><b class="dm">' + o.n.dmg + '</b> dmg</span><span><b>' + pct(o.n.crit) + '</b> crit <small>(' + o.n.critDmg + ')</small></span>' : o.n.chance != null ? '<span><b>' + pct(o.n.chance) + '</b> works</span>' : '<span class="dw">' + does(c) + '</span>')
     + '</div>' + extra + '</div></div>';
 }
@@ -101,6 +105,7 @@ function handPanel(U, st, pi) {
     + (off.length ? '<div class="hoff"><b>NOT NOW</b> ' + off.join(' ') + '</div>' : '') + (ans.length ? '<div class="hoff ans"><b>ANSWERS</b> ' + ans.join(', ') + '</div>' : '');
 }
 function leftPanel0(U, s, q) {
+  RC = q && q.t === 'commit' ? { st: q.st, pi: q.pi } : null;
   if (!q) return '<div class="ptitle">' + (s.over ? 'FIGHT OVER' : s.active === U.human ? 'YOUR CARDS PLAY OUT' : 'HIS CARDS PLAY OUT') + '</div><div class="pnote">Space: faster</div>';
   if (q.t === 'discard') {
     const f = q.st.f[q.pi];
@@ -246,6 +251,8 @@ export function tipFor(U, key) {
       if (card.mom) rows.push(['momentum', card.mom]);
       const where = card.source_positions.includes('STANDING') ? (card.ranges.length ? card.ranges.join(' / ').toLowerCase() : 'standing') : card.source_positions.map((p) => POS[p.replace(/_(TOP|BOTTOM)$/, '')] || p).filter((x, i, l) => l.indexOf(x) === i).slice(0, 3).join(', ');
       rows.push(['from', where]);
+      const me = U.duel ? U.duel.st : null, who = b === 'him' ? 1 - U.human : U.human;
+      if (me && me.rules.rangeCost && stretched(me, who, card)) rows.push(['off range', '+' + me.rules.rangeCost.sta + ' breath, ' + (7 * me.rules.rangeCost.hit) + '% less to hit', 'sg']);   // DEADTURN2
     }
     return { title: card.name.toUpperCase(), rows, foot: card.kind === 'REACTION' ? 'Your answer on his turn.' : does(card) };
   }

@@ -3,8 +3,16 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 
 ## THE NAME: Puncher's Chance (never "MMA Duel" / "Ring Switches" to him). Internal ids keep mmaduel / MD*.
 
-## STATE: page + .exe v0.608.9 (IDLEFIX1 merged 3f27fbf5d: no more shaky legs), published online, .exe exported (Builds/,
-WHAT_TO_TRY build 7). Pick screen: LIVE 1.6 / TEST 1.7 / TEST 1.6kd / TEST 1.5 / OLD 1.4.
+## STATE: page + .exe v0.609.2, published. Pick screen: LIVE 1.6 / TEST 1.8 / TEST 1.7 / TEST 1.6kd / TEST 1.5 / OLD 1.4.
+S609 landed: IDLEFIX1 (no shaky legs, v0.608.9), RULECHECK1 (checks on 1.6: 24/25 now, the G tidy-up left), RULEFIX1 (hidden card
+no longer leaks via his breath bar or the submission answers; every grey answer / fizzle / no-effect says why, v0.609.1),
+DEADTURN2 (TEST 1.8 = 1.7 + off-range price: +1 breath, -2 hit; no-attack 13.6% -> 9.4%, 10/10 gates, fighters 48.8-51.7,
+Read premium 13.2; only 10% of turns truly empty under the four-way split; hand swap + two-range cards dropped; v0.609.2).
+OPEN ON THE BOARD: Q-S294-443 "make TEST 1.8 LIVE after you play?". Still his call (docs/DEADTURN2_RESULT.md): the striker mirror
+(Boxer v Kickboxer, out of breath with a hand of answer cards) needs a balance change - breath costs or the striker decks.
+For the designer: HIGH_KICK / PUSH have no specialist answer card (RULECHECK1 G).
+PC: froze hard 8 Dec 21:21 (no dump; 17:10 was a power cut). WinDbg installed, kernel dumps + Ctrl+ScrollLock on (memory
+reference_pc_crash_debug_s609). Last AMD driver crash 7 Dec 02:07 (TDR in the flip queue).
 
 ## HIS DESIGNER'S RECONCILIATION (S609) - the method for the fight core now
 `docs/S608_RECONCILIATION_AND_NEXT_WORK.md` (he sent it; quote it). Rules 1.6 + rulings.json are the authority; the old v1.2 rebuild
@@ -14,17 +22,12 @@ seat swaps, fighter numbers unchanged); two striking bands only if the others fa
 Our answers are in the designer handover (HTML docs/handover/PUNCHERS_CHANCE_DESIGN_UPDATE_S608.html + Claude Doc
 https://claude.ai/artifact/PfXdLKjcsRZ9ThU7AQ1ymu) - update both when a big item lands.
 
-## RUNNING (collect them; they are yours)
-- DEADTURN2 - Opus console, terminal tab c2 of S609, wt/deadturn2 branch deadturn2 (TASK_DEADTURN2.md). Collect: the four-way
-  table per arm, gates, Read premium; TEST 1.8 on page + game if an arm passes; check_web v15/v16/v17 + mmaduel tests.
-- RULECHECK1 - Sonnet console, tab c3, MAIN checkout (adds proto/mmaduel/engine/rulecheck1/, check_rulecheck1.mjs,
-  docs/RULECHECK1_RESULT.md, commits by pathspec). Collect: findings list -> fix the real defects or brief them; mutants shown red.
-- MMAGEAR1C - Agent SDK $18 (the last API credit), wt/combo1 branch mmagear1, log E:/FightCamp/tmp/mmagear1c_sdk.log (empty until
-  the end). Collect: every run in the MMA kit + the frame scan check; merge WHOLE (keep IDLEFIX1's take: make_docks.py, idle checks).
-  If the credit ran out: the remaining list is in docs/MMAGEAR1_RESULT.md - a console worker finishes it.
+## RUNNING (collect it; it is yours)
+- MMAGEAR1C - Opus console, terminal tab c7 of S609 (restarted after the freeze), wt/combo1 branch mmagear1. Collect: every run in
+  the MMA kit + the frame scan check; open the stage sheet; merge WHOLE (keep IDLEFIX1's take: make_docks.py, idle checks).
 
 ## NEXT (in order)
-1. Collect the three above.
+1. Collect MMAGEAR1C. His answer to Q-443 (TEST 1.8 LIVE?).
 2. A second critic round (three seats, the REVIEW608 sheet) on the fixed build + his designer's beginner measures (first-bout
    completion, win rate, illegal attempts, hint use, can they say why a card was refused) + the knockdown numbers still missing
    (second knockdowns, upsets when ahead, by round / matchup). Lock the fight at 7+ and his play-through.

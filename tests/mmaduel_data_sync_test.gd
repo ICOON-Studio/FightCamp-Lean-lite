@@ -13,6 +13,8 @@ const PAIRS := [
 	["res://assets/data/mmaduel_content_v16.json", "res://proto/mmaduel/engine/content_v16.json"],
 	["res://assets/data/mmaduel_rules_v17.json", "res://proto/mmaduel/engine/rules_v17.json"],   # FIVEFIX1: TEST 1.7
 	["res://assets/data/mmaduel_content_v17.json", "res://proto/mmaduel/engine/content_v17.json"],
+	["res://assets/data/mmaduel_rules_v18.json", "res://proto/mmaduel/engine/rules_v18.json"],   # DEADTURN2: TEST 1.8
+	["res://assets/data/mmaduel_content_v18.json", "res://proto/mmaduel/engine/content_v18.json"],
 	["res://assets/data/mmaduel_rulings.json", "res://proto/mmaduel/engine/rulings.json"],
 	["res://assets/data/mmaduel_kd_test.json", "res://proto/mmaduel/engine/kd_test.json"],   # COMEBACK2: TEST 1.5kd
 	["res://assets/data/fight_hud_layout.json", "res://proto/mmaduel/web/hud_layout.json"],
@@ -60,12 +62,19 @@ func _initialize() -> void:
 			bad += 1
 	# TOURNEY1B: the game plays the rulings as the page (loader.mjs applyRulings): the second answer on every set, the Boxer fix BX2
 	# (answer2Feed) on v14 / v15 and off on TEST 1.6 (rules_v16 rulingsSkip)
-	for want in [["v14", 1], ["v15", 1], ["v16", 0], ["v17", 0]]:
+	for want in [["v14", 1], ["v15", 1], ["v16", 0], ["v17", 0], ["v18", 0]]:
 		n += 1
 		var T: Dictionary = MDContent.load_ruleset(want[0])
 		if int(T.get("answersPerTurn", 0)) != 2 or int(T.get("answer2Read", 0)) != 1 or int(T.get("answer2Feed", 0)) != want[1]:
 			print("FAIL rulings on %s: answersPerTurn %s answer2Read %s answer2Feed %s (want %d)" % [want[0], T.get("answersPerTurn"), T.get("answer2Read"), T.get("answer2Feed"), want[1]])
 			bad += 1
+	# DEADTURN2: TEST 1.8 carries the off-range price into the game (MDOdds.stretched reads rules.rangeCost)
+	n += 1
+	var T18: Dictionary = MDContent.load_ruleset("v18")
+	var rc = T18.get("rangeCost")
+	if typeof(rc) != TYPE_DICTIONARY or int(rc.get("sta", 0)) < 1 or int(rc.get("hit", 0)) < 1 or MDContent.load_ruleset("v16").has("rangeCost"):
+		print("FAIL rangeCost: v18 %s, v16 must have none" % [rc])
+		bad += 1
 	print("MMADUEL DATA SYNC: %d files, %d different" % [n, bad])
 	quit(1 if bad > 0 else 0)
 

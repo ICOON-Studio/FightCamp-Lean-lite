@@ -13,6 +13,7 @@ const O := preload("res://scripts/rules/mmaduel/MDOdds.gd")
 const KDC := preload("res://scripts/ui/mmaduel/PCKdCost.gd")   # COMEBACK2: 2 places after a knockdown
 const F5 := preload("res://scripts/ui/mmaduel/PCFive.gd")   # FIVEFIX1: the range sentence
 const RF := preload("res://scripts/ui/mmaduel/PCRuleFix.gd")   # RULEFIX1 C: the answer cards you hold that cannot answer now
+static var _rc: Dictionary = {}   # DEADTURN2 (TEST 1.8): the turn whose hand rows tag a strike one range out (MDOdds.stretched)
 
 
 static func _flow(holder: Control) -> VBoxContainer:
@@ -96,6 +97,8 @@ static func opt_row(u, o: Dictionary, act: String, sel: bool, tag: bool = false,
 		var iw = o.get("ifWorks")
 		if iw != null:
 			name_bb += K.cl(" ONLY IF " + str(iw.name).to_upper() + " WORKS" + (" " + W.pct(iw.chance) if iw.chance != null else ""), K.GOLD, 13)
+		if not _rc.is_empty() and O.stretched(_rc.st, _rc.pi, c):
+			name_bb += K.cl(" OFF RANGE", K.GOLD, 13)   # DEADTURN2: its breath and hit % already carry the price (MDOdds)
 		K.rt(row, name_bb, Rect2(tx, 2, w - tx - 4, 26), 15, K.TXT, 0, false)
 		if nums == "":
 			var n: Dictionary = o.n
@@ -138,11 +141,13 @@ static func left(holder: Control, u, s: Dictionary, q) -> void:
 		_list(v, rows)
 		return
 	_line(v, K.cl("| ", K.GOLD) + F5.range_sentence(q.st, q.pi), 15, Color("#dfe8f5"))   # FIVEFIX1 item 5: the same words, the same place
+	_rc = {}
 	if q.t == "read" or q.t == "react":
 		_answer_panel(v, holder, u, q)
 		return
 	var st: Dictionary = q.st
 	var pi: int = q.pi
+	_rc = {"st": st, "pi": pi} if q.t == "commit" else {}
 	if u.hand_open:
 		var opts: Array = OP.plan_options(st, pi, u.draft)
 		var seen: Dictionary = {}

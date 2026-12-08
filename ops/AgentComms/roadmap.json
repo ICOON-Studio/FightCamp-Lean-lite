@@ -5666,7 +5666,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-08 21:41 board_sync",
+  "updated": "2026-12-08 23:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5958,12 +5958,6 @@
     "who": "Opus 5.5 console worker (PC, tab c5 of S609, resumed after the 21:21 freeze)",
     "started": "2026-12-08T21:40",
     "run": "DEADTURN2"
-   },
-   {
-    "title": "Fix RULECHECK1's findings: two hidden-card leaks, vanishing answers, every reason shown (page + game)",
-    "who": "Opus 5.5 console worker (PC, tab c6 of S609, main checkout)",
-    "started": "2026-12-08T21:40",
-    "run": "RULEFIX1"
    }
   ],
   "next": [
@@ -6852,6 +6846,16 @@
   },
   "done_recently": [
    {
+    "id": "DEADTURN2",
+    "who": "Opus 5.5 console worker",
+    "title": "TEST 1.8: a strike one range out costs 1 breath, -2 hit - no-attack turns 13.6% -> 9.4%, all gates (v0.609.2)"
+   },
+   {
+    "title": "Fix RULECHECK1's findings: two hidden-card leaks, vanishing answers, every reason shown (page + game)",
+    "who": "Opus 5.5 console worker (PC, tab c6 of S609, main checkout)",
+    "when": "2026-12-08"
+   },
+   {
     "id": "RULEFIX1",
     "who": "Opus 5.5 console worker",
     "title": "His hidden card no longer leaks (breath bar, submission answers); every grey answer and no-effect says why (v0.609.1)"
@@ -6904,16 +6908,6 @@
    {
     "title": "TEST 1.6 on main with the second answer, re-measured; ground HUD bug + double result fixed",
     "who": "Agent SDK worker, Opus 5.5, API credit $25 (log E:/FightCamp/tmp/tourney1b_sdk.log)",
-    "when": "2026-12-08"
-   },
-   {
-    "title": "The ground on our men + smooth camera in the .exe",
-    "who": "Agent SDK worker, Opus 5.5, API credit budget $15 (PC, background, log E:/FightCamp/tmp/groundart1b_sdk.log, wt/groundart1 branch groundart1b)",
-    "when": "2026-12-08"
-   },
-   {
-    "title": "A Read earns a second answer: the Boxer fix, then page + game",
-    "who": "Opus 5.5 console worker (PC, tab c8 of S608, wt/answer2 branch answer3)",
     "when": "2026-12-08"
    }
   ],
@@ -7066,6 +7060,10 @@
     },
     {
      "text": "Hidden card leaks fixed: v0.609.1",
+     "who": "claude"
+    },
+    {
+     "text": "TEST 1.8: no-attack 13.6 -> 9.4%",
      "who": "claude"
     }
    ],

@@ -4,7 +4,8 @@
 // discard; a commit also carries np + ph = the count and FNV hash of enumeratePlans, so legal_plans is checked too),
 // the full event log and the end block. Plays through v12/turn.mjs playActivation / advance exactly as runMatch does.
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { loadV12 } from '../v12/content.mjs';
 import { loadV13, loadRulesV13 } from '../v13/content13.mjs';
 import { loadV14, loadRulesV14 } from '../v14/content14.mjs';
@@ -70,7 +71,8 @@ if (process.argv[1] && process.argv[1].endsWith('dump_fixtures.mjs')) {
     const RULINGS = JSON.parse(readFileSync(new URL('../rulings.json', import.meta.url), 'utf8'));
     // COMEBACK2: v15kd = TEST 1.5kd, v15 + the rulings + engine/kd_test.json (knockdowns worth more)
     const KDT = JSON.parse(readFileSync(new URL('../kd_test.json', import.meta.url), 'utf8'));
-    const C = set === 'v13' ? loadV13() : set === 'v14' ? applyRulings(loadV14(), RULINGS) : set === 'v15' ? applyRulings(loadV15(), RULINGS) : set === 'v15kd' ? applyTestSet(applyRulings(loadV15(), RULINGS), KDT) : loadV12('v12', SETS[set]);
+    const V18 = join(dirname(fileURLToPath(import.meta.url)), '..', 'rules_v18.json');   // DEADTURN2: TEST 1.8 = its rules file + the rulings (rangeCost in the game's odds)
+    const C = set === 'v18' ? applyRulings(loadV15(V18), RULINGS) : set === 'v13' ? loadV13() : set === 'v14' ? applyRulings(loadV14(), RULINGS) : set === 'v15' ? applyRulings(loadV15(), RULINGS) : set === 'v15kd' ? applyTestSet(applyRulings(loadV15(), RULINGS), KDT) : loadV12('v12', SETS[set]);
     const parts = [];
     F.forEach((fa, ia) => F.forEach((fb, ib) => {
       const bouts = [];
@@ -83,7 +85,7 @@ if (process.argv[1] && process.argv[1].endsWith('dump_fixtures.mjs')) {
       parts.push(name);
       console.log(set, fa, fb, bouts.length, 'bouts', ((Date.now() - t0) / 1000).toFixed(0) + 's');
     }));
-    const LIVE = { v14: [loadRulesV14, 'mmaduel_rules_v14.json'], v15: [loadRulesV15, 'mmaduel_rules_v15.json'], v15kd: [loadRulesV15, 'mmaduel_rules_v15.json'] };
+    const LIVE = { v14: [loadRulesV14, 'mmaduel_rules_v14.json'], v15: [loadRulesV15, 'mmaduel_rules_v15.json'], v15kd: [loadRulesV15, 'mmaduel_rules_v15.json'], v18: [() => loadRulesV15(V18), 'mmaduel_rules_v18.json'] };
     const idx = set === 'v13' ? { set, tune: loadRulesV13().rules, rules_file: 'mmaduel_rules_v13.json', rules: C.rules, parts }
       : LIVE[set] ? { set, tune: LIVE[set][0]().rules, rules_file: LIVE[set][1], rulings: 'mmaduel_rulings.json', ...(set === 'v15kd' ? { test_set: 'mmaduel_kd_test.json' } : {}), rules: C.rules, parts }
       : { set, tune: SETS[set], rules: C.rules, parts };
