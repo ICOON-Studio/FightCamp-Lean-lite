@@ -1,65 +1,50 @@
-# S608 handover (written 2026-12-08 by S607, Opus 5.5). REWRITE this file at the next handover - never append.
+# S609 handover (written 2026-12-08 by S608, Opus 5.5). REWRITE this file at the next handover - never append.
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 
 ## THE NAME: Puncher's Chance (never "MMA Duel" / "Ring Switches" to him). Internal ids keep mmaduel / MD*.
 
-## HIS DIRECTION THIS SESSION (quote it)
-- "the web page is just for me and friends to test you should be focus on building a AAA ufc6-like quality fight" - the GODOT game is
-  the product; the page (proto/mmaduel/web, :8797/mmaduel/web/mmaduel.html) is the test bench and the spec the game copies.
-- "update everything so everything is synced and we stick to the latest design ... do the same for the exe": the online test, the page
-  and the .exe show the LATEST design. The .exe title now leads with PUNCHER'S CHANCE; the old card fight / decks / watch / replay are
-  shelved (dimmed) with the gym career.
-- "i want everything approved automaticaly available to the online test": after every checked page change run
-  `python ops/Tools/publish_test_page.py` (CLAUDE.md rule). Online home = the Puncher's Chance page; old addresses redirect to it.
-- "do not use ludo for art, i want you to make your own": code-drawn or our renders only. No generators.
-- "also cut the 4th place in the stripe" -> slots 3 via proto/mmaduel/engine/rulings.json (his rulings ON TOP of the measured rules
-  files; the Godot port applies the same file, assets/data/mmaduel_rulings.json).
-- HINT button (off by default), rules picker (LIVE 1.4 / TEST 1.5; only sets not retired), EDIT HUD in Settings, a proper front end
-  (intro / menu / settings / pause / corner wipe) - he liked the intro ("good job ... the intro").
-- "why can i play only one card on his turn" -> one answer per turn is the rule; he said "yes" to a measured trial (ANSWER2).
-
-## FIRST: RESTART MMAPORT4 (paused, not running)
-Run 1 (tab c6, closed) stopped at 1:42 on memory (89% with his ArcheAge open) and disk (E: 11.8 GB). Saved on branch mmaport4, NOT
-pushed, in E:/FightCamp/wt/mmaport4: 20df48227 (MDRun - the Gauntlet's rules, test 5271 checks / 0 failures) and 75a6a18f3 (WIP, never
-parse-checked: options fix, front end, stage art, ground view, arena, show, gauntlet screens + half-imported frame files). Brief addendum
-2: continue from those commits, NO import of the 2D fighter frames (img/anim / img/layers) into the game - remove the half-imported
-files - the stage stays drawn + the mat from above until the 3D stage. Relaunch only when ArcheAge is closed and the watchdog is not
-RED: `powershell -NoProfile -ExecutionPolicy Bypass -File ops\Tools\claude_cm.ps1 --model opus "You are the MMAPORT4 console worker.
-Read ops/research/TASK_MMAPORT4.md whole (both addenda) ... in E:/FightCamp/wt/mmaport4 ... MMAPORT4 DONE."` in a terminal tab.
+## HIS DIRECTION (S607-S608, quote it)
+- "the web page is just for me and friends to test you should be focus on building a AAA ufc6-like quality fight": the GODOT game is
+  the product; the page (proto/mmaduel/web) is the test bench and the spec; page and .exe stay in step ("do the same for the exe").
+- After every checked page merge: `python ops/Tools/publish_test_page.py` ON ITS OWN (check its PUBLISHED line).
+- "do not use ludo for art, i want you to make your own" - code-drawn or our renders; no generators, no downloads for the MMA glove.
+- "fix gloves if it is mma fight do not use the boxing gear , make mma gloves and later we will specialize in other disciplines
+  equipment depending on fight" -> MMAGEAR1 (briefed, not started: disk).
+- "let me know when the fixes are on , so you can play a small tourney and rating/butesting and improving the decks and the fight"
+  -> TOURNEY1 (running). He was told the fixes are on (v0.607.6 online, then v0.608.1).
+- "i want smooth transition of the camera when the fight goes to the ground from top down and the same smoothness when they stand
+  up" -> GROUNDART1 (merged, page v0.608.1 online), GROUNDART1B (the .exe, running).
+- API credit: $152.51 "API credit (Ultra)" (Agent SDK / API, expires 3 Jan 2027). Spent S608: REVIEWFIX1 $11.45, GROUNDART1 $27.85;
+  TOURNEY1 (cap $40) and GROUNDART1B (cap $15) running. Run SDK workers from Bash (memory reference_s608_traps).
+- Weekly Claude limit ~85% at S608 end, resets Thu 10 Dec 16:00.
 
 ## RUNNING (collect them; they are yours)
-- MMAPORT4 (after the restart above): the game catches up with the page - front end, our rendered men, card paintings,
-  sounds, holo look C, the show (tale of the tape, round cards, hits, finishes), the v0.607.4 options fix, THE GAUNTLET (MDRun port).
-  Brief ops/research/TASK_MMAPORT4.md (+ addendum: merge main first, match the page's latest version). Collect: check_workflow branch,
-  stills godot beside web (OPEN them), merge, the touched tests on main (+ golden_path, credits, replay3d), `sh tools/export.sh`, the
-  WHAT_TO_TRY top entry, then tell him.
-- ANSWER2 (PC tab c5, wt/answer2, branch answer2): two answers on his turn v the control (1 answer, slots 3) on the READCARD1
-  instrument: A2 / A2B1 / A2BC / A2R. Collect: docs/ANSWER2_RESULT.md, the verdict in plain words to him, ask before anything goes live.
-
-## DONE THIS SESSION (S607)
-- V15MIX1 merged (rules v15 = TEST 1.5; the Wrestler still beats all three, his Control meter worth 2.3 v bar 5).
-- Page v0.607.1 -> v0.607.5: strip 3, EDIT HUD, HINT, rules picker, HOW TO PLAY + new-player tips, the ground from above (camera tilt,
-  his C587), the front end (menu.mjs / menubg.mjs / menu.css), MMAART1 (rendered men, card paintings, sounds, look C + our holo),
-  MMAART2 (the bout as a show, 29 own SVG assets), the v0.607.4 fix (no ground cards offered while standing after a possible KO).
-- MMAPORT3 merged: Puncher's Chance in the game (page v0.607.1 level), rules v14 / v15 + rulings in GDScript (640 + 320 bouts 0 fail).
-- ANIMLIB1: 140 animation pieces for the 3D fight (3 owned, 84 partial, 53 missing); first 30 = 77% of a bout; docs/ANIMLIB1_STUDY.md,
-  table docs/animlib/ANIMLIB1_table.html. Filming guide for his iPhone 13 mini: https://claude.ai/artifact/QNYP7sFq7mxGC5Q6jofuvY
-  (docs/animlib/filming_guide.html); his videos go to E:\FightCamp\film\S607.
-- Board: TESTER CODES link (/testcodes, this PC only). .exe rebuilt 8 Dec with PUNCHER'S CHANCE leading the title.
-
-## OPEN ON THE BOARD
-- Q-S294-436: the "puncher's chance" comeback rule (measure it?).
-- Q-S294-437: start the first 30 animation pieces (~$12 Rokoko Vision + 6 Cartwheel credits + a filming session)?
+- TOURNEY1 - Agent SDK (API credit, $40), log E:/FightCamp/tmp/tourney1_sdk.log; Part A on main docs/tourney1, Part B branch tourney1
+  in wt/combo1. Collect: its Part A table + bugs; Part B arms measured on the instrument; a TEST 1.6 only through flags / rulings;
+  merge by diff after check_workflow; publish; tell him the before/after.
+- ANSWER3 - console worker, tab c8, wt/answer2 branch answer3 (a Read earns a second answer: Boxer fix probe, then rulings + page +
+  game). Collect: docs/ANSWER3_RESULT.md, stills page + game opened, check_web v14/v15, match tests, publish, export.
+- GROUNDART1B - Agent SDK (API credit, $15), log E:/FightCamp/tmp/groundart1b_sdk.log, wt/groundart1 branch groundart1b (the ground
+  frames + camera in the .exe). Collect: screen test, game-v-page pairs opened, merge, `sh tools/export.sh`, WHAT_TO_TRY line.
 
 ## NEXT (in order)
-1. Collect ANSWER2 and MMAPORT4 (above). After MMAPORT4: export, publish, tell him the .exe = the page.
-2. His answers to Q-436 / Q-437 -> act (Q-437 yes: brief the first-30 batch, his filming first).
-3. The game's stage -> 3D at UFC 6 quality (ANIMLIB1's route: GrappleMap + Cascadeur + lifts; FIGHTPLAYER2 METHOD for fight animation).
-4. Designers' split questions (one at a time): the free hint on each ?, positions, difficulty, bout length, a 2nd Read showing the feint.
+1. Collect the three above. After GROUNDART1B: export the .exe (the game's version text already says 0.608.1).
+2. MMAGEAR1 (ops/research/TASK_MMAGEAR1.md) when E: allows a run: stage 1 = glove close stills to HIM before any re-render.
+3. ANIM30A (the 16 standing first-30 pieces) after disk room; his filming session (round start, cage, head kick) + Rokoko $12 after.
+4. His board answers: Q-439 (the critics' five changes), Q-440 (the puncher's chance: build as is / knockdowns worth more / drop).
 
-## TRAPS (S607)
-- Bash heredocs collapse backslashes (\n, \r) inside Python strings: use the Edit tool for any line with a backslash.
-- The worker watcher must seed its "seen" list from the current heads or it misses or repeats commits.
-- publish_test_page.py copies main's COMMITTED files (git show), never the working tree; a worker's uncommitted edits never go online.
-- E: is AMBER (~16 GB free): retire merged worktrees (mmaport3, v15mix1) via the 30-min job; no new big copies.
-- Weekly Claude limit: 75% at 7 Dec 15:35, resets 10 Dec 16:00 - three PC workers ran most of the night.
+## OPEN QUESTIONS TO HIM (chat, not the board)
+- Disk: may I delete raw probe rows of merged runs in E:/FightCamp/wt_tmp (GUARDPOOL1, SIGNATURE1, WALK2B-7, video_critic, ~5.1 GB)
+  and stop the idle V15MIX1 worker (claude PID 17816, 2.5 GB worktree)? E: sat at 9.8-10.6 GB all S608 (RED under 10).
+- Arena's mirror push (`lite_mirror.py push --lean`) was refused by the classifier; Arena needs his OK to join TOURNEY1.
+
+## DONE IN S608
+- Collected: GROUNDFIX7 (Ziva, ground positions 165/203, moves 89/195), ANSWER2 (two answers measured -> Q-438), MMAPORT4 (game =
+  page v0.607.5 + the Gauntlet), COMEBACK1 (safe but rare -> Q-440), REVIEWFIX1 (ten defects, v0.607.6), GROUNDART1 (v0.608.1).
+- REVIEW608: three critics played the build, 5 / 6 / 6.5 of 10 (docs/review608/SUMMARY.md), 10/10 drawings on 8787/review.
+- Briefs: COMEBACK1, ANIM30A, ANSWER3, REVIEW608, REVIEWFIX1, GROUNDART1(B), MMAGEAR1, TOURNEY1. Critic pack: the current game.
+- Board cleaned (31 landed rows out of working-now); DEFENCE7 parked (old card fight); docs/animlib/.gdignore.
+
+## TRAPS (S608) - memory reference_s608_traps
+- SDK workers only from Bash (terminal Python lacks anyio). Retire job needs `worktree` / `branch` on run records. Import before screen
+  tests on main after new assets. Grok bots refused (Ultra subscription). Claude-in-Chrome: my own window only (closed his tab twice).
