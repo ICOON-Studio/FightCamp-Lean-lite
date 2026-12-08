@@ -42,7 +42,11 @@ static func tip_for(u, key: String):
 	var kind: String = p[0]
 	var a: String = p[1] if p.size() > 1 else ""
 	var b: String = p[2] if p.size() > 2 else ""
+	var c: String = p[3] if p.size() > 3 else ""
 	match kind:
+		"stat":   # HUDTOP1 (S609): an attribute meter's exact number
+			var X = TX.RES.get(a)
+			return {"title": str(X.name) + "  " + b + " / " + c, "rows": [], "foot": X.does} if X != null else null
 		"res":
 			return _res(u, a)
 		"rv":

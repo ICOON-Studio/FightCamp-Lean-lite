@@ -377,3 +377,76 @@ svg.armed .zones.art.you .zone:hover .zs { fill: rgba(61, 127, 224, .10); stroke
 .elogbox .ftitle { font: 20px Bebas, Impact, sans-serif; color: var(--mut); padding: 6px 12px 2px; } .elogbox .flines { flex: 1; overflow-y: auto; padding: 0 12px 8px; font-size: 14px; line-height: 18px; }
 .pwho { text-align: center; font-size: 15px; color: var(--mut); margin: 6px 0; } .pwho b { color: var(--gold); font: 20px Bebas, Impact, sans-serif; letter-spacing: 1px; }
 .ebox.logon .etab { display: none; }
+
+/* HUDTOP1 (S609, owner: "i cannot read the numbers in black background, remove the background(opaque) and use meters and improved
+   layout"): the two fighter panels lose their black plate - light type with a thin dark outline straight over the arena, at most a
+   see-through shade that fades out from the outer top corner; the eight attributes are pip meters (the number in the hover); grouped:
+   name / body (head, body, legs) / breath (the biggest) | statuses / attributes / fatigue, read, momentum; the style meter, traits and
+   the short-lived statuses in the row under. The red corner is the mirror of the blue. No glow. */
+.pan { background: none; clip-path: none; border: none; }
+.pan::before { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0; background: linear-gradient(90deg, rgba(3, 5, 10, .62), rgba(3, 5, 10, .36) 60%, rgba(3, 5, 10, 0)); -webkit-mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, .6) 60%, transparent); mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, .6) 60%, transparent); }
+.pan.him::before { background: linear-gradient(270deg, rgba(3, 5, 10, .62), rgba(3, 5, 10, .36) 60%, rgba(3, 5, 10, 0)); }
+.pan > * { position: relative; z-index: 1; }
+.pan.you, .pan.him { border: none; }
+.pan.him { background: none; clip-path: none; }
+.pan, .pan * { --ol: rgba(0, 0, 0, .92); }
+.pk { position: relative; flex: 1; min-width: 0; height: 100%; color: #eef2f8; }
+.pk, .pk .pname, .pk b, .pk .al, .pk .hl, .pk .hm, .pk .pkWho { paint-order: stroke fill; -webkit-text-stroke: 3px var(--ol); text-shadow: 0 2px 3px rgba(0, 0, 0, .55); }
+.pkA { position: absolute; left: 6px; top: 0; width: 300px; }
+.pkB { position: absolute; right: 2px; top: 4px; width: 296px; }
+.pan.him .pkA { left: auto; right: 6px; } .pan.him .pkB { right: auto; left: 2px; }
+.pkName { display: flex; align-items: baseline; gap: 10px; height: 36px; border-bottom: 3px solid var(--you); border-image: linear-gradient(90deg, var(--you), rgba(61, 139, 255, 0)) 1; }
+.pan.him .pkName { flex-direction: row-reverse; border-bottom-color: var(--him); border-image: linear-gradient(270deg, var(--him), rgba(255, 59, 74, 0)) 1; }
+.pk .pname { font-size: 38px; line-height: 36px; white-space: nowrap; transform: skewX(-8deg); }
+.pan.him .pk .pname { transform-origin: 100% 100%; }
+.pk .pkWho { font: 16px Bebas, Impact, sans-serif; letter-spacing: 2px; color: #dfe6f1; }
+.pkBody { margin-top: 3px; display: flex; flex-direction: column; gap: 1px; }
+.pk .hp { display: grid; grid-template-columns: 50px 1fr 62px; align-items: center; gap: 0 8px; height: 20px; font-size: 14px; }
+.pan.him .pk .hp { direction: rtl; } .pan.him .pk .hp > * { direction: ltr; }
+.pk .hp .hl { font: 17px Bebas, Impact, sans-serif; letter-spacing: 1px; color: #dfe6f1; }
+.pk .hp .hb { width: auto; height: 11px; background: rgba(0, 0, 0, .55); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); position: relative; transform: skewX(-18deg); }
+.pan.him .pk .hp .hb { transform: skewX(18deg); }
+.pk .hp .hb i { position: absolute; left: 0; top: 0; bottom: 0; background: #f2f5f9; transition: width .35s; }
+.pan.him .pk .hp .hb i { left: auto; right: 0; }
+.pk .hp .hb i.mid { background: #f0a73a; } .pk .hp .hb i.low { background: var(--dmg); }
+.pk .hp .hb em.mk { left: var(--at); top: -3px; bottom: -3px; width: 3px; margin-left: -1px; background: #ff6b5e; box-shadow: 0 0 0 1px rgba(0, 0, 0, .7); }
+.pan.him .pk .hp .hb em.mk { left: auto; right: var(--at); margin: 0 -1px 0 0; }
+.pk .hp .hv { display: flex; align-items: baseline; justify-content: flex-end; gap: 4px; }
+.pk .hp b { font: 26px/20px Bebas, Impact, sans-serif; color: #fff; }
+.pk .hp .hm { font: 17px/20px Bebas, Impact, sans-serif; color: #c9d3e2; min-width: 26px; }
+.pan.him .pk .hp .hv { justify-content: flex-start; }
+.pk .hp.sta { margin-top: 3px; height: 28px; grid-template-columns: 66px 1fr 62px; }
+.pk .hp.sta .hl { font-size: 21px; color: #fff; }
+.pk .hp.sta .hb { height: 15px; } .pk .hp.sta .hb i { background: var(--sta); } .pk .hp.sta.low .hb i { background: var(--dmg); }
+.pk .hp.sta b { font-size: 32px; line-height: 28px; color: #6ff59a; } .pk .hp.sta.low b { color: #ff8f86; }
+/* the statuses: dim until on, lit when on */
+.pk .chips { position: static; display: flex; gap: 3px; justify-content: flex-end; }
+.pan.him .pk .chips { justify-content: flex-start; flex-direction: row-reverse; }
+.pk .chips span { font: 600 11px Barlow, sans-serif; letter-spacing: .3px; padding: 2px 4px; color: rgba(225, 232, 242, .5); border: 1px solid rgba(255, 255, 255, .2); background: rgba(0, 0, 0, .35); transform: skewX(-12deg); -webkit-text-stroke: 0; }
+.pk .chips span.on { background: #a3261f; border-color: #ff8a80; color: #fff; }
+/* the attributes: two rows of four pip meters */
+.pkAttr { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px 4px; margin-top: 8px; }
+.pan.him .pkAttr { direction: rtl; } .pan.him .pkAttr > * { direction: ltr; }
+.pk .at, .pk .tk { display: flex; flex-direction: column; gap: 2px; }
+.pan.him .pk .at, .pan.him .pk .tk { align-items: flex-end; }
+.pk .al { font: 15px/15px Bebas, Impact, sans-serif; letter-spacing: 1px; color: #e4eaf3; }
+.pk .ap { display: inline-flex; gap: 3px; }
+.pan.him .pk .ap { flex-direction: row-reverse; }
+.pk .ap i { width: 11px; height: 9px; background: rgba(0, 0, 0, .55); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); transform: skewX(-18deg); }
+.pk .ap i.on { background: #f2f5f9; box-shadow: 0 0 0 1px rgba(0, 0, 0, .7); }
+/* fatigue, read, momentum */
+.pkTok { display: flex; gap: 18px; margin-top: 7px; }
+.pan.him .pkTok { flex-direction: row-reverse; }
+.pk .fp i { background: rgba(0, 0, 0, .55); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
+.pk .fp i.on { background: #e4eaf3; } .pk .fp i.on.mid { background: #f0a73a; } .pk .fp i.on.hi { background: var(--dmg); }
+.pk .pips i { border-color: rgba(230, 236, 245, .55); background: rgba(0, 0, 0, .45); }
+.pk .pips.rd i.on { background: var(--gold); border-color: var(--gold); } .pk .pips.mom i.on { background: #b98cff; border-color: #b98cff; }
+/* the style meter, the two traits and the short-lived statuses */
+.pk .sigrow { position: absolute; left: 6px; right: 2px; top: 135px; margin: 0; overflow: visible; }
+.pan.him .pk .sigrow { flex-direction: row-reverse; }
+.pk .sigrow .meter { background: rgba(0, 0, 0, .4); border-color: rgba(255, 255, 255, .3); }
+.pk .sigrow .meter.paying { border-color: var(--gold); }
+.pk .sigrow .meter b { font-size: 22px; } .pk .sigrow .meter small { font-size: 15px; color: #c9d3e2; }
+.pk .sigrow .mseg i { background: rgba(0, 0, 0, .55); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
+.pk .sigrow .mseg i.on { background: #e4eaf3; } .pk .sigrow .mseg i.on.pay { background: var(--gold); }
+.pk .temp { display: inline-flex; gap: 4px; margin-left: auto; } .pan.him .pk .temp { margin-left: 0; margin-right: auto; flex-direction: row-reverse; }

@@ -5666,7 +5666,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-09 00:11 board_sync",
+  "updated": "2026-12-09 00:43 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5954,19 +5954,24 @@
     "run": "MMAGEAR1C"
    },
    {
-    "id": "HUDTOP1",
-    "run": "HUDTOP1",
-    "who": "Opus 5.5 console worker (PC, tab c8 of S609)",
-    "title": "Fighter panels at the top: no opaque plate, attributes as meters, readable numbers"
+    "title": "Fighter panels at the top: no opaque plate, attributes as meters, readable numbers (page + game)",
+    "who": "Opus 5.5 console worker (PC, tab c8 of S609, main checkout)",
+    "started": "2026-12-09T00:20",
+    "run": "HUDTOP1"
    },
    {
-    "id": "CAGE1",
-    "run": "CAGE1",
-    "who": "Opus 5.5 console worker (PC, tab c9 of S609)",
-    "title": "Cage pressure: measured off, and versions that bite from the first push"
+    "title": "Cage pressure: measured off, and versions that bite from the first push (TEST 1.9 if one wins)",
+    "who": "Opus 5.5 console worker (PC, tab c9 of S609, wt/cage1)",
+    "started": "2026-12-09T00:45",
+    "run": "CAGE1"
    }
   ],
   "next": [
+   {
+    "id": "NWBUILD1",
+    "who": "John (facts) + Kalli, Fable console, Opus console (designs, blind)",
+    "title": "Your New World idea: attributes you spend, arts as weapons with skill trees and abilities, a Gauntlet map - designs on paper, built after the fight is locked"
+   },
    {
     "id": "REVIEW609",
     "who": "three fresh critic seats (Fable console, Ziva, an Opus console)",

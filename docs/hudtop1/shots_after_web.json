@@ -1,0 +1,47 @@
+{
+ "A_long_range": {
+  "cut": [],
+  "bg": [
+   "rgba(0, 0, 0, 0) | none",
+   "rgba(0, 0, 0, 0) | none"
+  ],
+  "small": [],
+  "statDigits": 0
+ },
+ "E_tip_attr": {
+  "cut": [],
+  "bg": [
+   "rgba(0, 0, 0, 0) | none",
+   "rgba(0, 0, 0, 0) | none"
+  ],
+  "small": [],
+  "statDigits": 0
+ },
+ "B_ground": {
+  "cut": [],
+  "bg": [
+   "rgba(0, 0, 0, 0) | none",
+   "rgba(0, 0, 0, 0) | none"
+  ],
+  "small": [],
+  "statDigits": 0
+ },
+ "C_rattled_winded": {
+  "cut": [],
+  "bg": [
+   "rgba(0, 0, 0, 0) | none",
+   "rgba(0, 0, 0, 0) | none"
+  ],
+  "small": [],
+  "statDigits": 0
+ },
+ "D_low_breath": {
+  "cut": [],
+  "bg": [
+   "rgba(0, 0, 0, 0) | none",
+   "rgba(0, 0, 0, 0) | none"
+  ],
+  "small": [],
+  "statDigits": 0
+ }
+}

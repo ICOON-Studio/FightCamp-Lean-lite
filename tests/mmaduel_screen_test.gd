@@ -82,6 +82,7 @@ func _main() -> void:
 		u2.answer(u2.ghost.answer(u2.st, MDRules.pending(u2.st)))
 	ok(guard, "TEST 1.5: the Guard is offered as an answer")
 	ok(u2.v15 and u2.holders.pYou.size.y == 162.0, "TEST 1.5: the panels grow one row (162)")
+	await load("res://tests/mmaduel_hudtop_checks.gd").run(self, u2)   # HUDTOP1 (S609): readable panels, meters, no plate
 	await GROUND.run(self, u2)   # GROUNDART1B (S608): the ground on our men, the camera side -> top -> side
 	u2.queue_free()
 	await _mmaport4()

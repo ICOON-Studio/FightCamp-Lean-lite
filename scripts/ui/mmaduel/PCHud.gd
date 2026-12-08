@@ -8,6 +8,7 @@ const T4 := preload("res://scripts/ui/mmaduel/PCText4.gd")
 const HOLO := preload("res://scripts/ui/mmaduel/PCHolo.gd")
 const TX := preload("res://scripts/ui/mmaduel/PCText.gd")
 const J := preload("res://scripts/rules/mmaduel/MDJudges.gd")
+const M := preload("res://scripts/ui/mmaduel/PCMeters.gd")
 const STATS := ["power", "speed", "accuracy", "defense", "cardio", "wrestling", "grappling", "composure"]
 
 
@@ -84,14 +85,14 @@ static func _pips(parent: Control, n: int, mx: int, shape: String) -> Control:
 			var ctr := Vector2(6 + i * 15, 7)
 			var on: bool = i < n
 			if shape == "rd":
-				c.draw_circle(ctr, 6, col if on else Color(0, 0, 0, 0))
-				c.draw_arc(ctr, 5, 0, TAU, 16, col if on else Color("#4a5870"), 2)
+				c.draw_circle(ctr, 6, col if on else Color(0, 0, 0, 0.45))
+				c.draw_arc(ctr, 5, 0, TAU, 16, col if on else Color(0.9, 0.93, 0.96, 0.55), 2)
 			elif shape == "mom":
 				var pts := PackedVector2Array([ctr + Vector2(0, -6), ctr + Vector2(6, 0), ctr + Vector2(0, 6), ctr + Vector2(-6, 0)])
 				if on:
 					c.draw_colored_polygon(pts, col)
 				pts.append(pts[0])
-				c.draw_polyline(pts, col if on else Color("#4a5870"), 2)
+				c.draw_polyline(pts, col if on else Color(0.9, 0.93, 0.96, 0.55), 2)
 			else:
 				var r := Rect2(ctr - Vector2(6, 6), Vector2(12, 12))
 				if on:
@@ -108,10 +109,12 @@ static func _fat_pips(parent: Control, n: int, mx: int) -> Control:
 			if i == 2 or i == 4:
 				c.draw_rect(Rect2(x + 1, 0, 2, 16), Color("#ff6b5e"))
 				x += 5
-			var col: Color = Color("#26303f")
+			var col: Color = M.TRACK
 			if i < n:
-				col = K.DMG if i >= 4 else (K.AMB if i >= 2 else Color("#c3ccd9"))
+				col = K.DMG if i >= 4 else (K.AMB if i >= 2 else Color("#e4eaf3"))
 			c.draw_rect(Rect2(x, 2, 9, 12), col)
+			if i >= n:
+				c.draw_rect(Rect2(x, 2, 9, 12), M.EDGE, false, 1.0)
 			x += 11)
 	d.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return d
@@ -148,22 +151,14 @@ static func _chip(parent, t: String, bg: Color, fg: Color, edge: Color, icon: St
 	return p
 
 
-static func _plate(holder: Control, W: float, H: float, me: bool) -> void:
-	var pl := Polygon2D.new()
-	pl.polygon = PackedVector2Array([Vector2(0, 0), Vector2(W, 0), Vector2(W * 0.95, H), Vector2(0, H)]) if me else PackedVector2Array([Vector2(0, 0), Vector2(W, 0), Vector2(W, H), Vector2(W * 0.05, H)])
-	pl.vertex_colors = PackedColorArray([Color(0.02, 0.027, 0.047, 0.9), Color(0.043, 0.063, 0.125, 0.86), Color(0.043, 0.063, 0.125, 0.86), Color(0.02, 0.027, 0.047, 0.9)])
-	holder.add_child(pl)
-	var edge := Polygon2D.new()
-	edge.polygon = PackedVector2Array([Vector2(0, H - 5), Vector2(W * 0.95 + W * 0.05 * 5.0 / H, H - 5), Vector2(W * 0.95, H), Vector2(0, H)]) if me else PackedVector2Array([Vector2(W * 0.05 - W * 0.05 * 5.0 / H, H - 5), Vector2(W, H - 5), Vector2(W, H), Vector2(W * 0.05, H)])
-	edge.color = Color("#3d8bff") if me else Color("#ff3b4a")
-	holder.add_child(edge)
-
-
 static func _short(t) -> String:
 	return str(t).split(":")[0].trim_suffix(".")
 
 
-## one fighter's panel into holder (w x h of the piece)
+## one fighter's panel into holder (w x h of the piece). HUDTOP1 (S609): no plate - the see-through shade (PCMeters), outlined type;
+## (a) name, (b) HEAD / BODY / LEGS one bar a row with the number big, BREATH the biggest | (c) the statuses (dim until on), the eight
+## attributes as pip meters (the number in the hover), FATIGUE / READ / MOMENTUM; (d) the style meter, traits, Guard and the short-lived
+## statuses in the row under. The red corner is the mirror: columns swapped, bars filled from the right.
 static func panel(holder: Control, s: Dictionary, p: int, u) -> void:
 	K.clear(holder)
 	var f: Dictionary = s.f[p]
@@ -172,7 +167,7 @@ static func panel(holder: Control, s: Dictionary, p: int, u) -> void:
 	var him: bool = not me
 	var W: float = holder.size.x
 	var H: float = holder.size.y
-	_plate(holder, W, H, me)   # MMAART1 look C: the black skewed plate with the fighter's colour on its edge, our holo in it
+	M.shade(holder, W, H, me)
 	var hol := HOLO.new()
 	hol.position = Vector2(10 if me else W - 84, 2)
 	hol.size = Vector2(74, minf(124.0, H - 8))
@@ -185,39 +180,94 @@ static func panel(holder: Control, s: Dictionary, p: int, u) -> void:
 			hol.flash(z)
 	u.set_meta("holo_last_" + str(p), {"head": f.head, "body": f.body, "legs": f.legs})
 	var inner := Control.new()
-	inner.position = Vector2(94 if me else 30, 6)
-	inner.size = Vector2(W - 124, H - 10)
+	inner.name = "inner"
+	inner.position = Vector2(90 if me else 4, 0)
+	inner.size = Vector2(W - 94, H)
 	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	holder.add_child(inner)
 	var iw: float = inner.size.x
-	K.lab(inner, str(u.names[p]).to_upper(), Vector2(iw * 0.45 if him else 0.0, -4), Vector2(iw * 0.55, 42), "b", 42, Color("#7fb2ff") if me else Color("#ff6b74"), 2 if him else 0)
-	# statuses: the five from a threshold always shown, dim until on
+	var ax: float = 6.0 if me else iw - 306.0
+	var bx: float = iw - 298.0 if me else 2.0
+	# (a) the name, YOU / CPU, his colour under it
+	var nm: String = str(u.names[p]).to_upper()
+	var tcol: Color = Color("#7fb2ff") if me else Color("#ff6b74")
+	M.lab(inner, nm, "b", 38, tcol, Rect2(ax, 0, 300, 36), 2 if him else 0).name = "pname"
+	var nw: float = minf(M.text_w(nm, "b", 38), 250.0)
+	M.lab(inner, "YOU" if me else "CPU", "b", 16, M.LAB, Rect2(ax + nw + 10 if me else ax + 300 - nw - 50, 10, 40, 24), 0 if me else 2)
+	M.underline(inner, Rect2(ax, 36, 300, 3), Color("#3d8bff") if me else Color("#ff3b4a"), him)
+	# (b) HEAD / BODY / LEGS, then BREATH
+	var anim: bool = not bool(u.instant)
+	var was: Dictionary = u.get_meta("bars_last_" + str(p), {})
+	var now: Dictionary = {}
+	var rows := [["HEAD", f.head, R.head, 6, 42.0, 20.0, 50.0, 17, 26, 11.0], ["BODY", f.body, R.body, 10, 62.0, 20.0, 50.0, 17, 26, 11.0],
+		["LEGS", f.legs, R.legs, legs_mk, 82.0, 20.0, 50.0, 17, 26, 11.0], ["STA", f.sta, R.maxSta, 0, 104.0, 28.0, 66.0, 21, 32, 15.0]]
+	for z in rows:
+		var key: String = z[0]
+		var rh: float = z[5]
+		var lw: float = z[6]
+		var row := Control.new()
+		row.name = "row_" + key
+		row.position = Vector2(ax, z[4])
+		row.size = Vector2(300, rh)
+		row.mouse_filter = Control.MOUSE_FILTER_PASS
+		inner.add_child(row)
+		var sta: bool = key == "STA"
+		M.lab(row, "BREATH" if sta else key, "b", z[7], Color.WHITE if sta else M.LAB, Rect2(300 - lw if him else 0.0, 0, lw, rh), 2 if him else 0)
+		var bw: float = 300.0 - lw - 62.0 - 16.0
+		var fr: float = clampf(float(z[1]) / float(z[2]), 0.0, 1.0)
+		now[key] = fr
+		M.bar(row, Rect2(70.0 if him else lw + 8.0, (rh - z[9]) / 2.0, bw, z[9]), z[1], z[2], z[3], K.STA if sta else M.LIT, him, float(was.get(key, -1.0)), anim).name = "bar_" + key
+		var vx: float = 0.0 if him else 238.0
+		var low: bool = sta and fr <= 0.25
+		var vcol: Color = (Color("#ff8f86") if low else Color("#6ff59a")) if sta else Color.WHITE
+		M.lab(row, str(z[1]), "b", z[8], vcol, Rect2(vx, -4, 32, rh + 6), 2).name = "sta" if sta else "hp_" + key
+		M.lab(row, "/" + str(z[2]), "b", 17, M.SUB, Rect2(vx + 35, 0, 28, rh), 0)
+		K.tip(row, u.tip_for("res:" + key))
+	u.set_meta("bars_last_" + str(p), now)
+	# (c) the statuses from a threshold: always shown, dim until on
 	var cage: bool = s.cage.on == p and s.cage.n > 0
 	var chips := [["RATTLED", f.head <= 6, "RATTLED"], ["WINDED", f.body <= 10, "WINDED"], ["LIMPING", bool(f.limp), "LIMPING"],
 		["GASSED", f.fat >= 3, "GASSED"], ["ON THE CAGE " + str(s.cage.n) + "/3" if cage else "CAGE", cage, "CAGE"]]
-	var crow := _row(inner, Vector2(0, 2), iw, 20, me, 4, false)
+	var crow := _row(inner, Vector2(bx, 4), 296, 20, me, 2, true)
 	for ch in chips:
-		var cp := _chip(crow, ch[0], Color("#5a1c1c") if ch[1] else Color(0, 0, 0, 0), Color("#ffd0cb") if ch[1] else Color("#5d6b82"), Color("#ff6b5e") if ch[1] else Color("#2c3b57"), ch[2])
+		var cp := _chip(null, ch[0], Color("#a3261f") if ch[1] else Color(0, 0, 0, 0.35), Color.WHITE if ch[1] else Color(0.88, 0.91, 0.95, 0.5), Color("#ff8a80") if ch[1] else Color(1, 1, 1, 0.2), ch[2])
+		cp.name = "chip_" + ch[2]
+		var csb: StyleBoxFlat = cp.get_theme_stylebox("panel")
+		csb.content_margin_left = 3
+		csb.content_margin_right = 4
+		for cl in cp.find_children("*", "Label", true, false):
+			cl.add_theme_font_size_override("font_size", 10)
+		_add(crow, cp, him)
 		K.tip(cp, u.tip_for("res:" + ch[2]))
-	# YOU / CPU · the stats
-	var srow := _row(inner, Vector2(0, 38), iw, 16, him, 7, false)
-	_add(srow, _l(null, "YOU" if me else "CPU", "r", 13, K.MUT), him)
-	for k in STATS:
-		var bx := _hb(srow, him, 3)
-		_l(bx, k.to_upper(), "r", 13, K.MUT)
-		_l(bx, str(u.st.f[p].s.get(k, "")) if u.st != null else "", "rb", 13, K.TXT)
-		K.tip(bx, u.tip_for("res:" + k.to_upper()))
-	# HEAD / BODY / LEGS + the short-lived statuses
-	var brow := _row(inner, Vector2(0, 56), iw, 30, him, 12)
-	var legs_mark: int = int(floor(float(f.get("legsMax", R.legs)) / 2.0))
-	for z in [["HEAD", f.head, R.head, 6], ["BODY", f.body, R.body, 10], ["LEGS", f.legs, R.legs, legs_mark]]:
-		var hb := _hb(brow, him, 5)
-		_l(hb, z[0], "r", 13, K.MUT)
-		_bar(hb, z[1], z[2], 70, 10, z[3], Color("#e6e9ee"))
-		var vl := _l(hb, str(z[1]), "b", 24, K.TXT)
-		vl.name = "hp_" + z[0]
-		_l(hb, "/" + str(z[2]), "r", 12, K.MUT)
-		K.tip(hb, u.tip_for("res:" + z[0]))
+	# the eight attributes: two rows of four pip meters, the exact number in the hover
+	var smax: int = stat_max(u.C)
+	for i in STATS.size():
+		var k: String = STATS[i]
+		var v: int = int(u.st.f[p].s.get(k, 0)) if u.st != null else 0
+		var cx: float = float(i % 4) * 75.0
+		var cell := Control.new()
+		cell.name = "attr_" + k.to_upper()
+		cell.position = Vector2(bx + (296.0 - cx - 71.0 if him else cx), 32.0 + float(i / 4) * 30.0)
+		cell.size = Vector2(71, 28)
+		cell.mouse_filter = Control.MOUSE_FILTER_PASS
+		inner.add_child(cell)
+		M.lab(cell, k.to_upper(), "b", 15, M.LAB, Rect2(0, 0, 71, 15), 2 if him else 0, true)
+		M.pip_meter(cell, Vector2(71.0 - (smax * 14 - 3) if him else 0.0, 18), v, smax, him)
+		K.tip(cell, u.tip_for("stat:" + k.to_upper() + ":" + str(v) + ":" + str(smax)))
+	# FATIGUE, READ, MOMENTUM: a label over its pips
+	var trow := _row(inner, Vector2(bx, 96), 296, 34, him, 18, true)
+	for t in [["FATIGUE", "FAT"], ["READ", "READ"], ["MOMENTUM", "MOM"]]:
+		var vb := VBoxContainer.new()
+		vb.add_theme_constant_override("separation", 2)
+		vb.alignment = BoxContainer.ALIGNMENT_BEGIN
+		vb.mouse_filter = Control.MOUSE_FILTER_PASS
+		_add(trow, vb, him)
+		var tl := M.lab(vb, t[0], "b", 15, M.LAB, Rect2(0, 0, 10, 15), 2 if him else 0)
+		tl.custom_minimum_size = Vector2(0, 15)
+		var pp: Control = _fat_pips(vb, f.fat, R.fatMax) if t[1] == "FAT" else _pips(vb, f.reads if t[1] == "READ" else f.mom, R.readsMax if t[1] == "READ" else R.momMax, "rd" if t[1] == "READ" else "mom")
+		pp.size_flags_horizontal = Control.SIZE_SHRINK_END if him else Control.SIZE_SHRINK_BEGIN
+		K.tip(vb, u.tip_for("res:" + t[1]))
+	# (d) the short-lived statuses join the style-meter row
 	var temp: Array = []
 	if f.focus:
 		temp.append(["FOCUS +" + str(f.focus), "FOCUS", true])
@@ -233,49 +283,34 @@ static func panel(holder: Control, s: Dictionary, p: int, u) -> void:
 		temp.append(["CHOPPED -" + str(f.chop), "CHOPPED", false])
 	if f.ribPen:
 		temp.append(["RIBS HURT", "RIBS", false])
-	for t in temp:
-		var tc := _chip(null, t[0], Color("#1f3b26") if t[2] else Color("#4a2a12"), Color("#9be6a8") if t[2] else Color("#ffc58a"), Color(0, 0, 0, 0), t[1])
-		_add(brow, tc, him)
-		K.tip(tc, u.tip_for("res:" + t[1]))
-	# BREATH, FATIGUE, READ, MOMENTUM
-	var rrow := _row(inner, Vector2(0, 90), iw, 24, him, 16, false)
-	var sb := _hb(rrow, him, 6)
-	_l(sb, "BREATH", "r", 14, K.TXT)
-	_bar(sb, f.sta, R.maxSta, 110, 12, 0, K.STA)
-	_l(sb, str(f.sta), "b", 22, K.STA).name = "sta"
-	_l(sb, "/" + str(R.maxSta), "r", 12, K.MUT)
-	K.tip(sb, u.tip_for("res:STA"))
-	var fb := _hb(rrow, him, 5)
-	_l(fb, "FATIGUE", "r", 13, K.MUT)
-	_fat_pips(fb, f.fat, R.fatMax)
-	K.tip(fb, u.tip_for("res:FAT"))
-	var rb := _hb(rrow, him, 5)
-	_l(rb, "READ", "r", 13, K.MUT)
-	_pips(rb, f.reads, R.readsMax, "rd")
-	K.tip(rb, u.tip_for("res:READ"))
-	var mb := _hb(rrow, him, 5)
-	_l(mb, "MOMENTUM", "r", 13, K.MUT)
-	_pips(mb, f.mom, R.momMax, "mom")
-	K.tip(mb, u.tip_for("res:MOM"))
-	_sig_row(inner, s, p, u, Vector2(0, 122), iw)
+	_sig_row(inner, s, p, u, Vector2(4, 135), iw - 8, temp)
+
+
+## the most any fighter has in any attribute (at least 5): the attribute meters' length, read from the data
+static func stat_max(C: Dictionary) -> int:
+	var mx: int = 5
+	for F in C.get("fighters", {}).values():
+		for v in F.get("stats", {}).values():
+			if typeof(v) == TYPE_INT or typeof(v) == TYPE_FLOAT:
+				mx = maxi(mx, int(v))
+	return mx
 
 
 ## V15MIX1: the style meter, the two traits, the Guard pool while it is up
-static func _sig_row(inner: Control, s: Dictionary, p: int, u, pos: Vector2, iw: float) -> void:
+static func _sig_row(inner: Control, s: Dictionary, p: int, u, pos: Vector2, iw: float, temp: Array = []) -> void:
 	var f: Dictionary = s.f[p]
 	var R: Dictionary = u.R
 	var F: Dictionary = u.C.fighters[u.ids[p]]
 	var him: bool = p != u.human
-	if F.get("signature") == null and F.get("traits") == null and not (f.gZ != null and R.get("guardPool", 0)):
-		return
 	var row := _row(inner, pos, iw, 24, him, 8)
+	row.name = "sigrow"
 	if F.get("signature") != null and f.sig != null:
 		var k: String = f.sig
 		var mx: int = meter_max(R, k)
 		var at: int = meter_at(R, k)
 		var v: int = f.sigV
 		var mp := PanelContainer.new()
-		var st := K.sbox(K.DARK, K.GOLD if v >= at else Color("#3a4a66"), [1, 1, 1, 1])
+		var st := K.sbox(Color(0, 0, 0, 0.4), K.GOLD if v >= at else Color(1, 1, 1, 0.3), [1, 1, 1, 1])   # HUDTOP1: see-through
 		st.content_margin_left = 8
 		st.content_margin_right = 8
 		mp.add_theme_stylebox_override("panel", st)
@@ -284,20 +319,22 @@ static func _sig_row(inner: Control, s: Dictionary, p: int, u, pos: Vector2, iw:
 		var mh := HBoxContainer.new()
 		mh.add_theme_constant_override("separation", 6)
 		mp.add_child(mh)
-		_l(mh, str(F.signature.name).to_upper(), "b", 17, K.TXT)
+		M.ol(_l(mh, str(F.signature.name).to_upper(), "b", 17, K.TXT))
 		K.drawn(mh, Rect2(0, 0, mx * 18 + 4, 16), func(c: Control):
 			var x: float = 0.0
 			for i in mx:
 				if i == at - 1 and at > 1:
 					c.draw_rect(Rect2(x + 1, 0, 2, 16), Color("#ff6b5e"))
 					x += 5
-				var col: Color = Color("#26303f")
+				var col: Color = M.TRACK
 				if i < v:
-					col = K.GOLD if v >= at else Color("#c3ccd9")
+					col = K.GOLD if v >= at else Color("#e4eaf3")
 				c.draw_rect(Rect2(x, 3, 16, 10), col)
+				if i >= v:
+					c.draw_rect(Rect2(x, 3, 16, 10), M.EDGE, false, 1.0)
 				x += 18).size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		_l(mh, str(v), "b", 20, K.GOLD)
-		_l(mh, "/" + str(mx), "r", 13, K.MUT)
+		M.ol(_l(mh, str(v), "b", 22, K.GOLD))
+		M.ol(_l(mh, "/" + str(mx), "b", 15, M.SUB))
 		K.tip(mp, u.tip_for("sig:" + str(u.ids[p])))
 	if F.get("traits") != null:
 		for t in [["edge", "+ ", Color("#1f3b26"), Color("#9be6a8")], ["gap", "- ", Color("#4a2a12"), Color("#ffc58a")]]:
@@ -317,6 +354,16 @@ static func _sig_row(inner: Control, s: Dictionary, p: int, u, pos: Vector2, iw:
 		_l(gh, "GUARD", "b", 16, K.GUARD)
 		_pips(gh, f.gN, R.guardPool, "gd")
 		K.tip(gp, u.tip_for("res:GUARD"))
+	if not temp.is_empty():   # HUDTOP1: the short-lived statuses at the far end of the row
+		var sp := Control.new()
+		sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_add(row, sp, him)
+		for t in temp:
+			var tc := _chip(null, t[0], Color("#1f3b26") if t[2] else Color("#4a2a12"), Color("#9be6a8") if t[2] else Color("#ffc58a"), Color(0, 0, 0, 0), t[1])
+			tc.name = "temp_" + str(t[1])
+			_add(row, tc, him)
+			K.tip(tc, u.tip_for("res:" + t[1]))
 
 
 ## who won each finished round on the three judges' cards (roundEdge, majority of the three)

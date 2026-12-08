@@ -230,6 +230,7 @@ export function tipFor(U, key) {
     const R = U.C.rules, k = g.kind, max = { COMBO: R.comboMax, CHOP: R.chopMax, CONTROL: R.ctlMax, THREAT: R.thrMax }[k], at = { COMBO: 1, CHOP: R.chopAt, CONTROL: R.ctlDrainAt, THREAT: R.thrMax }[k];
     return { title: g.name.toUpperCase() + ' - ' + F.name.toUpperCase(), rows: [['holds', max], ['pays from', at + ' (the red mark)']], foot: g.text };
   }
+  if (kind === 'stat') { const X = RES[a]; return X ? { title: X.name + '  ' + b + ' / ' + c, rows: [], foot: X.does } : null; }   // HUDTOP1: an attribute meter's exact number
   if (kind === 'pos') { const t = POS_TIP[a]; return t ? { title: (POS[a] || a).toUpperCase(), rows: [], foot: t } : null; }   // S607
   if (kind === 'trait') { const F = U.C.fighters[a], t = F && F.traits && F.traits[b]; return t ? { title: (b === 'edge' ? 'EDGE' : 'GAP') + ' - ' + F.name.toUpperCase(), rows: [], foot: t } : null; }
   if (kind === 'q') return { title: 'HIS CARD - HIDDEN', rows: [], foot: (a === 'ATTACK' ? 'ATTACK: a strike, takedown, clinch or feint comes here.' : 'NO ATTACK: a step, set-up or breath.') + '<br>A Read uncovers it. The speed of the card stays hidden.' };

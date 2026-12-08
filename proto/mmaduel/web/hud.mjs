@@ -36,10 +36,22 @@ const pips = (n, max, cls, tip) => '<span class="pips ' + cls + '" data-tip="' +
 // S606 (owner: "add statuses and make their thresholds known and visible to the player"): each health bar carries a mark
 // where its status starts (RATTLED / WINDED / LIMPING); the status chips are ALWAYS shown, dim until they are on, so the
 // player sees what is coming. The short-lived ones (focus, opening, combo, off balance...) appear only while they last.
-function bar(label, v, max, key, mark) {
+// HUDTOP1 (S609, owner: "i cannot read the numbers in black background, remove the background(opaque) and use meters and improved
+// layout"): no plate - light outlined type straight over the arena; one row per bar (label, bar, the value big, /max), the red
+// corner mirrored (its bars fill from the outside edge, so both empty toward the middle).
+function bar(label, v, max, key, mark, cls0 = 'hp') {
   const f = Math.max(0, v) / max, cls = f <= 0.25 ? 'low' : f <= 0.5 ? 'mid' : '';
-  const m = mark ? '<em class="mk" style="left:' + (100 * mark / max).toFixed(1) + '%"></em>' : '';
-  return '<div class="hp" data-tip="res:' + key + '"><span class="hl">' + label + '</span><span class="hb"><i class="' + cls + '" style="width:' + (100 * f).toFixed(1) + '%"></i>' + m + '</span><b data-hp="' + key + '">' + v + '</b><span class="hm">/' + max + '</span></div>';
+  const m = mark ? '<em class="mk" style="--at:' + (100 * mark / max).toFixed(1) + '%"></em>' : '';
+  const val = key === 'STA' ? '<b data-sta="' + mark + '">' : '<b data-hp="' + key + '">';
+  return '<div class="' + cls0 + '" data-tip="res:' + key + '"><span class="hl">' + label + '</span><span class="hb"><i class="' + cls + '" style="width:' + (100 * f).toFixed(1) + '%"></i>' + (key === 'STA' ? '' : m) + '</span><span class="hv">' + val + v + '</b><span class="hm">/' + max + '</span></span></div>';
+}
+// HUDTOP1: the eight attributes as pip meters (filled out of the most any fighter has, at least 5), the exact number in the hover.
+export const statMax = (C) => Math.max(5, ...Object.values(C.fighters || {}).flatMap((F) => Object.values(F.stats || {}).map(Number).filter((n) => n === n)));
+const SHORT = { power: 'POWER', speed: 'SPEED', accuracy: 'ACCURACY', defense: 'DEFENSE', cardio: 'CARDIO', wrestling: 'WRESTLING', grappling: 'GRAPPLING', composure: 'COMPOSURE' };
+function attrHTML(vals, max) {
+  return '<div class="pkAttr">' + STATS.map((k) => { const v = +vals[k] || 0;
+    return '<span class="at" data-tip="stat:' + k.toUpperCase() + ':' + v + ':' + max + '"><span class="al">' + SHORT[k] + '</span><span class="ap">'
+      + Array.from({ length: max }, (_, i) => '<i class="' + (i < v ? 'on' : '') + '"></i>').join('') + '</span></span>'; }).join('') + '</div>';
 }
 const STATS = ['power', 'speed', 'accuracy', 'defense', 'cardio', 'wrestling', 'grappling', 'composure'];
 function fatPips(n, max) {
@@ -50,7 +62,7 @@ function fatPips(n, max) {
 export const METER_AT = (R, k) => ({ COMBO: 1, CHOP: R.chopAt, CONTROL: R.ctlDrainAt, THREAT: R.thrMax }[k]);
 export const METER_MAX = (R, k) => ({ COMBO: R.comboMax, CHOP: R.chopMax, CONTROL: R.ctlMax, THREAT: R.thrMax }[k]);
 const short = (t) => String(t).split(':')[0].replace(/\.$/, '');
-function sigRow(s, p, ctx) {
+function sigRow(s, p, ctx, temp = '') {
   const f = s.f[p], R = ctx.R, F = ctx.C.fighters[ctx.ids[p]], out = [];
   if (F.signature && f.sig) {
     const k = f.sig, max = METER_MAX(R, k), at = METER_AT(R, k), v = f.sigV || 0;
@@ -59,7 +71,7 @@ function sigRow(s, p, ctx) {
   }
   if (F.traits) out.push('<span class="trait edge" data-tip="trait:' + ctx.ids[p] + ':edge">+ ' + short(F.traits.edge) + '</span>', '<span class="trait gap" data-tip="trait:' + ctx.ids[p] + ':gap">- ' + short(F.traits.gap) + '</span>');
   if (f.gZ && R.guardPool) out.push('<span class="gpool pop" data-tip="res:GUARD">' + icon('GUARD') + 'GUARD ' + pips(f.gN, R.guardPool, 'gd', 'res:GUARD') + '</span>');
-  return out.length ? '<div class="sigrow">' + out.join('') + '</div>' : '';
+  return '<div class="sigrow">' + out.join('') + temp + '</div>';
 }
 export function panelHTML(s, p, ctx) {
   const f = s.f[p], R = ctx.R, me = p === ctx.human, st = STYLE[ctx.ids[p]];
@@ -75,15 +87,18 @@ export function panelHTML(s, p, ctx) {
   if (f.offBal) temp.push(['OFF BALANCE', 'OFFBAL', 'down']);
   if (f.chop) temp.push(['CHOPPED -' + f.chop, 'CHOPPED', 'down']);
   if (f.ribPen) temp.push(['RIBS HURT', 'RIBS', 'down']);
-  return badgeHTML(f, p, R) + '<div class="pinfo"><div class="pname">' + ctx.names[p].toUpperCase() + '</div>'
-    + '<div class="chips">' + chips.map(([t, on, k]) => { const a = track(ctx, p, k, !!on, t, ''); return '<span class="' + (on ? 'on ' : '') + a.anim + '"' + a.delay + ' data-tip="res:' + k + '">' + icon(k) + t + '</span>'; }).join('') + '</div>'
-    + '<div class="psub">' + (me ? 'YOU' : 'CPU') + ' · ' + STATS.map((k) => '<span data-tip="res:' + k.toUpperCase() + '">' + k.toUpperCase() + ' <b>' + (ctx.duel ? ctx.duel.st.f[p].s[k] : '') + '</b></span>').join('') + '</div>'
-    + '<div class="bars">' + bar('HEAD', f.head, R.head, 'HEAD', 6) + bar('BODY', f.body, R.body, 'BODY', 10) + bar('LEGS', f.legs, R.legs, 'LEGS', legsMark)
-    + '<span class="temp">' + tempHTML(ctx, p, temp) + '</span></div>'
-    + '<div class="res"><span class="sta" data-tip="res:STA">BREATH <span class="sb"><i class="' + (f.sta / R.maxSta <= 0.25 ? 'low' : f.sta / R.maxSta <= 0.5 ? 'mid' : '') + '" style="width:' + (100 * Math.max(0, f.sta) / R.maxSta).toFixed(1) + '%"></i></span><b data-sta="' + p + '">' + f.sta + '</b><small>/' + R.maxSta + '</small></span>'
-    + '<span class="fat" data-tip="res:FAT">FATIGUE ' + fatPips(f.fat, R.fatMax) + '</span>'
-    + '<span class="tok" data-tip="res:READ">READ ' + pips(f.reads, R.readsMax, 'rd', 'res:READ') + '</span>'
-    + '<span class="tok" data-tip="res:MOM">MOMENTUM ' + pips(f.mom, R.momMax, 'mom', 'res:MOM') + '</span></div>' + sigRow(s, p, ctx) + '</div>';
+  const vals = ctx.duel ? ctx.duel.st.f[p].s : {};
+  const staCls = f.sta / R.maxSta <= 0.25 ? ' low' : '';
+  return badgeHTML(f, p, R) + '<div class="pk">'
+    + '<div class="pkA"><div class="pkName"><span class="pname">' + ctx.names[p].toUpperCase() + '</span><span class="pkWho">' + (me ? 'YOU' : 'CPU') + '</span></div>'
+    + '<div class="pkBody">' + bar('HEAD', f.head, R.head, 'HEAD', 6) + bar('BODY', f.body, R.body, 'BODY', 10) + bar('LEGS', f.legs, R.legs, 'LEGS', legsMark) + '</div>'
+    + bar('BREATH', f.sta, R.maxSta, 'STA', p, 'hp sta' + staCls) + '</div>'
+    + '<div class="pkB"><div class="chips">' + chips.map(([t, on, k]) => { const a = track(ctx, p, k, !!on, t, ''); return '<span class="' + (on ? 'on ' : '') + a.anim + '"' + a.delay + ' data-tip="res:' + k + '">' + icon(k) + t + '</span>'; }).join('') + '</div>'
+    + attrHTML(vals, statMax(ctx.C))
+    + '<div class="pkTok"><span class="tk" data-tip="res:FAT"><span class="al">FATIGUE</span>' + fatPips(f.fat, R.fatMax) + '</span>'
+    + '<span class="tk" data-tip="res:READ"><span class="al">READ</span>' + pips(f.reads, R.readsMax, 'rd', 'res:READ') + '</span>'
+    + '<span class="tk" data-tip="res:MOM"><span class="al">MOMENTUM</span>' + pips(f.mom, R.momMax, 'mom', 'res:MOM') + '</span></div></div>'
+    + sigRow(s, p, ctx, '<span class="temp">' + tempHTML(ctx, p, temp) + '</span>') + '</div>';
 }
 function tempHTML(ctx, p, temp) {
   const on = new Set(temp.map((x) => x[1])), out = [];

@@ -5598,18 +5598,43 @@
    "sent_ms": 1796586017710,
    "answered_at": "2026-12-06 22:10",
    "answer": "research/RUNECON1_KALLI_KALLI.md",
-   "chars": 21027
+   "chars": 21027,
+   "seen_by_claude": true
   },
   {
    "id": "SQ385",
    "seat": "dola",
    "brief": "research/TASK_RUNECON1_DOLA.md",
    "stem": "RUNECON1_DOLA_DOLA",
-   "status": "queued",
+   "status": "answered",
    "queued_at": "2026-12-06 21:35",
    "tries": 0,
-   "skips": 6,
-   "last_error": "2026-12-07 00:10 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)"
+   "skips": 35,
+   "last_error": "2026-12-07 14:40 no CDP on 9333 (the app runs without its debug port or is closed; never launched from here - it opens a window)",
+   "sent_at": "2026-12-07 15:10",
+   "pid": 42120,
+   "transcript": "AgentComms/seat_logs/SQ385_dola.txt",
+   "answered_at": "2026-12-07 15:40",
+   "answer": "research/RUNECON1_DOLA_DOLA.md",
+   "seen_by_claude": true
+  },
+  {
+   "id": "SQ386",
+   "seat": "john",
+   "brief": "research/TASK_NWBUILD1_JOHN.md",
+   "stem": "NWBUILD1_JOHN",
+   "status": "queued",
+   "queued_at": "2026-12-09 01:19",
+   "tries": 0
+  },
+  {
+   "id": "SQ387",
+   "seat": "kalli",
+   "brief": "research/TASK_NWBUILD1_DESIGN.md",
+   "stem": "NWBUILD1_KALLI",
+   "status": "queued",
+   "queued_at": "2026-12-09 01:19",
+   "tries": 0
   }
  ]
 }
