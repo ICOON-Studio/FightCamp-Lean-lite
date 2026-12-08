@@ -82,3 +82,12 @@ Godot built-ins (shaders, GPUParticles2D, Tween, AudioStreamPlayer); our assets 
 
 ## Addendum (S607, before launch)
 First: in the worktree run `git merge origin/main` (981efd116: the title now leads with PUNCHER'S CHANCE and shelves the old card fight; the owner: "we stick to the latest design"). Keep that order. The game must end this task matching the page's LATEST version (version.mjs top entry when you finish: re-read proto/mmaduel/web on origin/main before your last stills).
+
+## Addendum 2 (S607, after the first run stopped at 1:42 on memory / disk)
+The first run (tab c6) saved two commits on branch mmaport4 (not pushed): 20df48227 (MDRun + its test: 5271 checks, 0 failures)
+and 75a6a18f3 (WIP: options fix, front end, stage art, ground view, arena, show, gauntlet screens - never parse-checked). Continue
+from them. DECISION (Claude): do NOT import the 2D rendered fighter frames (img/anim / img/layers, ~5,500 files) into the game -
+that import ran the PC out of memory and disk, would add hundreds of MB to the .pck, and the game's stage is going 3D (UFC 6 target,
+ANIMLIB1). Remove those half-imported files from the branch. The game keeps PCStage's drawn men + the mat from above; everything
+else in item 3 stays (card paintings - 66 small files -, the holo look, the sounds). Import only small assets. Run Godot jobs one at
+a time with --quit-after; stop and report if the watchdog reads RED.

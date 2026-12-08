@@ -18,8 +18,17 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
   (intro / menu / settings / pause / corner wipe) - he liked the intro ("good job ... the intro").
 - "why can i play only one card on his turn" -> one answer per turn is the rule; he said "yes" to a measured trial (ANSWER2).
 
+## FIRST: RESTART MMAPORT4 (paused, not running)
+Run 1 (tab c6, closed) stopped at 1:42 on memory (89% with his ArcheAge open) and disk (E: 11.8 GB). Saved on branch mmaport4, NOT
+pushed, in E:/FightCamp/wt/mmaport4: 20df48227 (MDRun - the Gauntlet's rules, test 5271 checks / 0 failures) and 75a6a18f3 (WIP, never
+parse-checked: options fix, front end, stage art, ground view, arena, show, gauntlet screens + half-imported frame files). Brief addendum
+2: continue from those commits, NO import of the 2D fighter frames (img/anim / img/layers) into the game - remove the half-imported
+files - the stage stays drawn + the mat from above until the 3D stage. Relaunch only when ArcheAge is closed and the watchdog is not
+RED: `powershell -NoProfile -ExecutionPolicy Bypass -File ops\Tools\claude_cm.ps1 --model opus "You are the MMAPORT4 console worker.
+Read ops/research/TASK_MMAPORT4.md whole (both addenda) ... in E:/FightCamp/wt/mmaport4 ... MMAPORT4 DONE."` in a terminal tab.
+
 ## RUNNING (collect them; they are yours)
-- MMAPORT4 (PC tab c6, wt/mmaport4, branch mmaport4): the game catches up with the page - front end, our rendered men, card paintings,
+- MMAPORT4 (after the restart above): the game catches up with the page - front end, our rendered men, card paintings,
   sounds, holo look C, the show (tale of the tape, round cards, hits, finishes), the v0.607.4 options fix, THE GAUNTLET (MDRun port).
   Brief ops/research/TASK_MMAPORT4.md (+ addendum: merge main first, match the page's latest version). Collect: check_workflow branch,
   stills godot beside web (OPEN them), merge, the touched tests on main (+ golden_path, credits, replay3d), `sh tools/export.sh`, the

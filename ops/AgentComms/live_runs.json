@@ -406,14 +406,14 @@
   },
   "MMAPORT4": {
    "id": "MMAPORT4",
-   "status": "running",
+   "status": "paused",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c6 of S607, wt/mmaport4 branch mmaport4)",
    "started": "2026-12-08T00:45",
    "eta": "6-10 h",
    "title": "The game catches up with the page: front end, art, sound, holo look, the show, the options fix, the Gauntlet",
    "brief": "ops/research/TASK_MMAPORT4.md",
-   "note": "owner S607: 'update everything so everything is synced and we stick to the latest design ... do the same for the exe'"
+   "note": "owner S607: 'update everything so everything is synced and we stick to the latest design ... do the same for the exe' | run 1 stopped 1:42 (memory 89% with ArcheAge, E: 11.8 GB): 2 commits saved on mmaport4 (MDRun tested; the rest WIP). Restarts when ArcheAge closes, without the 2D frame import (addendum 2)"
   }
  },
  "codex_budget": {
