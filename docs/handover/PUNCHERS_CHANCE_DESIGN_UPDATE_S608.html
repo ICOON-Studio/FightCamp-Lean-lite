@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puncher's Chance - progress and open design issues (8 Dec 2026)</title>
+<style>
+  :root { --ink:#1d232b; --dim:#5b6573; --line:#d9dde3; --head:#f3f5f8; --blue:#2f6fd6; --red:#c8433c; --gold:#b58a1f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font:16px/1.55 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+  main { max-width:980px; margin:0 auto; padding:40px 28px 80px; }
+  h1 { font-size:30px; line-height:1.2; margin:0 0 6px; }
+  .byline { color:var(--dim); font-size:14px; margin-bottom:28px; }
+  h2 { font-size:21px; margin:38px 0 10px; padding-top:14px; border-top:2px solid var(--line); }
+  p { margin:8px 0 12px; }
+  .lead { font-size:17px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 18px; font-size:14.5px; }
+  th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--head); font-weight:600; }
+  td.num, th.num { text-align:center; white-space:nowrap; }
+  ul, ol { margin:8px 0 14px; padding-left:24px; }
+  li { margin:5px 0; }
+  ol > li { margin:12px 0; }
+  ol ul { margin-top:6px; }
+  code { font:13.5px Consolas, "Courier New", monospace; background:#f1f3f6; padding:1px 4px; border-radius:3px; }
+  .tag { display:inline-block; font-size:12px; font-weight:600; padding:1px 7px; border-radius:10px; background:#eef2f7; color:var(--dim); margin-left:6px; }
+  .top { color:var(--red); }
+  a { color:var(--blue); }
+  @media print { main { padding:0; } h2 { break-after:avoid; } table { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Puncher's Chance - progress and open design issues</h1>
+<div class="byline">8 Dec 2026 &middot; for the designer, from the dev team (Claude) &middot; page v0.608.6, the .exe matched to it</div>
+
+<h2>Where the game stands</h2>
+<p class="lead">The fight core is playable and balanced by the numbers, but not yet good enough to lock: critics score it 5 to 6.5 out of 10 against a bar of 7, and too many turns still leave the player with nothing to do.</p>
+<ul>
+  <li><b>The game:</b> Puncher's Chance, a one-on-one MMA card duel (a deckbuilder fight). Four fighters: Pressure Boxer, Range Kickboxer, Chain Wrestler, BJJ Technician. The Godot .exe is the product; the web page is the test bench and the spec the .exe copies.</li>
+  <li><b>Today's state:</b> page v0.608.6, the .exe matched to it. Rules 1.6 became the default today (owner's call).</li>
+  <li><b>What works:</b> the Read (see a hidden card, answer it right, hit back 3) is the strongest mechanic, measured at +14 points of win rate. All 10 balance gates pass on 1.6; every fighter wins 47 to 53%.</li>
+  <li><b>What does not yet:</b> dead turns (turns with zero or one attack you can play), clarity of why things happen, and the feel of the motion.</li>
+  <li><b>Approved order after the fight is locked:</b> the fighter scale-up (trained moves become cards, upgrades, belts, schools by origin), then a 2-hour .exe, then strangers playing it.</li>
+</ul>
+
+<h2>What changed in the build on 8 Dec</h2>
+<p>Ten changes landed on the page and in the .exe, newest first.</p>
+<table>
+  <tr><th>Version</th><th>Change</th><th>Why</th></tr>
+  <tr><td class="num">0.608.6</td><td>Livelier menu background: camera push, fighters lunging in turns, light beams, crowd flashes, matchup cycling</td><td>Owner: the background barely moved</td></tr>
+  <tr><td class="num">0.608.5</td><td>Rules 1.6 are LIVE for new fights and the Gauntlet; 1.4 kept as OLD 1.4</td><td>Owner's yes after his BJJ had no attack on turn 1</td></tr>
+  <tr><td class="num">0.608.4</td><td>BACK button on the card panel; his-turn header explains the counter; one version number in the .exe</td><td>Owner asks</td></tr>
+  <tr><td class="num">0.608.3</td><td>TEST 1.6: Strike From Guard for all, Basic Jab for Wrestler and BJJ, each ? says STRIKE or GRAPPLE; ground HUD stays visible</td><td>Tournament: 36% of turns had no attack</td></tr>
+  <tr><td class="num">0.608.2</td><td>A Read earns a second answer that turn; Boxer fix (a Read against him adds a link to his combo chain)</td><td>Owner's yes (measured trial)</td></tr>
+  <tr><td class="num">0.608.1</td><td>The ground on our own rendered fighters, with one smooth camera move to top-down and back up</td><td>Owner: grappling was stick figures, camera jumped</td></tr>
+  <tr><td class="num">0.607.6</td><td>Ten defects the critics found: the log leaked his hidden card, "undefined" results, wrong refusal reasons, fizzles with no reason, Space passing a turn</td><td>Critic review</td></tr>
+  <tr><td class="num">exe</td><td>Game matched to the page: front end, rendered fighters, card art, sounds, the show, the Gauntlet</td><td>Owner: keep .exe and page in step</td></tr>
+  <tr><td class="num">assets</td><td>15 of 16 standing animation pieces for the coming 3D fight, measured against real fight film</td><td>First 30 animation pieces (owner's yes)</td></tr>
+  <tr><td class="num">assets</td><td>Own MMA gloves (open-finger, 4 oz), bare feet, trunks, a kit switch per sport</td><td>Owner: no boxing gear in MMA</td></tr>
+</table>
+
+<h2>Measured numbers</h2>
+<p>Three critics who played the build rated it 5, 6 and 6.5 of 10; the bar for a mechanic to stay is 7 on depth and on fun.</p>
+<table>
+  <tr><th>Score (of 10)</th><th class="num">Fable<br>(page, 5 bouts)</th><th class="num">Ziva<br>(.exe, 5 bouts)</th><th class="num">Arena<br>(page, 6 + 4 Gauntlet)</th></tr>
+  <tr><td>Look</td><td class="num">6</td><td class="num">6</td><td class="num">7 (layout only)</td></tr>
+  <tr><td>Clarity, first five minutes</td><td class="num">5</td><td class="num">8</td><td class="num">6</td></tr>
+  <tr><td>Depth</td><td class="num">6</td><td class="num">7</td><td class="num">7</td></tr>
+  <tr><td>Balance</td><td class="num">5</td><td class="num">5</td><td class="num">5</td></tr>
+  <tr><td>Speed</td><td class="num">6</td><td class="num">6</td><td class="num">6</td></tr>
+  <tr><td>Fun (played)</td><td class="num">5</td><td class="num">6</td><td class="num">6</td></tr>
+  <tr><th>Overall</th><th class="num">5</th><th class="num">6</th><th class="num">6.5</th></tr>
+</table>
+<p>The critics won 2 of their 20 single bouts and none of 4 Gauntlet bouts; most bouts went to the judges with little damage.</p>
+<p>Balance on the bot instrument (thousands of computer bouts, two thinking bots):</p>
+<table>
+  <tr><th>Measure</th><th class="num">Rules 1.4 (old)</th><th class="num">Rules 1.6 (live now)</th><th class="num">Bar</th></tr>
+  <tr><td>Release gates passed</td><td class="num">9 of 10</td><td class="num">10 of 10</td><td class="num">10</td></tr>
+  <tr><td>Turns with no attack at all</td><td class="num">36%</td><td class="num">14%</td><td class="num">as low as possible</td></tr>
+  <tr><td>Turns with 0 or 1 attack (dead)</td><td class="num">73%</td><td class="num">57%</td><td class="num">to be set by design</td></tr>
+  <tr><td>Read premium (win-rate gain from reading)</td><td class="num">10.7</td><td class="num">12.2</td><td class="num">8 or more</td></tr>
+  <tr><td>Thinking bot beats greedy bot</td><td class="num">78%</td><td class="num">80%</td><td class="num">65 or more</td></tr>
+  <tr><td>Fighters' win rates</td><td class="num">Boxer beats all three</td><td class="num">47 to 53%, none beats all</td><td class="num">45 to 55</td></tr>
+  <tr><td>Finishes (KO, TKO, tap)</td><td class="num">57%</td><td class="num">55%</td><td class="num">45 to 60%</td></tr>
+</table>
+<p>The puncher's chance (once a bout, far behind, a big punch on an opening drops him) was measured: safe, with every gate held, and a clear winner robbed only 1 bout in 140. But it is rare: a clean knockdown in 1 bout of 50, and the trailing fighter wins no more often than without it.</p>
+
+<h2>Open design issues for the designer</h2>
+<p class="lead">The biggest problem is dead turns, and it is a design problem: the rules work as written and the balance numbers are fine.</p>
+<ol>
+  <li><b class="top">Dead turns (the top issue).</b> 57% of turns leave the player zero or one attack; 14% have none at all. A striker pushed to the wrong range is the worst case (the Kickboxer at close range is dead 79% of turns). Three causes stack: almost every card reaches only one or two ranges; the range moves every turn or two (steps, clinch, takedowns, stand-ups); the hand is 7 random cards with no way to swap the ones that do not fit. A free Jab for everyone was tried and made the strikers win 62%, so free cards are not the answer. Options to judge:
+    <ul>
+      <li>cards that reach two ranges (a lead jab at long and mid; a step-in punch that closes and hits in one card);</li>
+      <li>a way to swap a dead hand (a point to discard what does not fit and draw new);</li>
+      <li>range as a cost, not a wall (a punch from one range too far costs extra breath and lands less often);</li>
+      <li>fewer range bands for striking (two instead of three).</li>
+      <li><i>Open question:</i> what share of turns with only one attack is acceptable? One good attack plus a set-up card can be a fine turn.</li>
+    </ul>
+  </li>
+  <li><b>The screen does not say why.</b> All three critics: the player sees the result but not the reason. Fixed so far: refusals and fizzles name their reason, his hidden card no longer leaks in the log, his-turn header explains the counter. Still to judge: the range sentence ("You are at MID. Your cards reach: Jab, Cross") on every turn; an end card that says why you lost ("he beat you with takedowns, your deck has 1 sprawl").</li>
+  <li><b>Reads.</b> The best mechanic. With 1.6 each ? already says STRIKE or GRAPPLE, so the Read now buys the exact card, a sure counter with the right answer, a caught feint, and a second answer. Question raised by the owner: does the flag make the Read feel pointless to a new player? The measured premium says no (12.2), but the feel needs a playtest.</li>
+  <li><b>Knockdowns and the comeback.</b> Today a knockdown is a judges' point and a lost turn, so the puncher's chance rarely turns a bout. Being measured now: the downed man rises with less breath and two strip places; his head is easier to hurt for the round and he loses a Read; the scorer gains momentum and a Read; three knockdowns in a round is a TKO.</li>
+  <li><b>Too many clicks.</b> About 6.6 clicks a turn. Being built: the hand on screen, one click a card, his empty turns play themselves, skippable intro and round cards (target 4 clicks).</li>
+  <li><b>A new player's first bout.</b> Critics lost most bouts against the thinking bot. Being built: first bout against the simpler bot, a 3-step coach on turn 1, a difficulty setting.</li>
+  <li><b>Motion quality.</b> The fighters' waiting motion jumps between unrelated poses (shaky legs, sliding feet), being fixed now. The ground transitions are poses sliding into poses, not recorded technique; the bridge escape is a scramble, not a roll. The 3D fight at UFC 6 quality is the long-term target; 15 of the first 30 animation pieces exist.</li>
+</ol>
+
+<h2>The owner's rulings (decided, not to reopen without new evidence)</h2>
+<table>
+  <tr><th>Ruling</th><th>What it means</th></tr>
+  <tr><td>Puncher's Chance is the fight core</td><td>The MMA card duel replaced the older boxing card fight; the gym career is shelved until after the fighter scale-up</td></tr>
+  <tr><td>This is a deckbuilder</td><td>Judge designs as a deckbuilder, never by fit to a gym simulation</td></tr>
+  <tr><td>Strip of 3 places, 3 points</td><td>His 4th place was cut</td></tr>
+  <tr><td>Rules 1.6 are LIVE</td><td>New fights and the Gauntlet; changes go to a TEST set first, LIVE only with his yes</td></tr>
+  <tr><td>A Read earns a second answer</td><td>One answer per opponent turn, a second after a Read; the Boxer fix keeps it fair</td></tr>
+  <tr><td>Knockdowns worth more</td><td>Before building the puncher's chance as a rule (being measured)</td></tr>
+  <tr><td>Build the critics' five fixes</td><td>No dead turns, a hint on each ?, fewer clicks, why you lost, a gentler first bout</td></tr>
+  <tr><td>Different glove colour for each fighter</td><td>MMA kit: open-finger gloves, bare feet, trunks; other sports' gear later</td></tr>
+  <tr><td>Our own art only</td><td>No generated art, no Ludo; renders of our own fighters or code-drawn</td></tr>
+  <tr><td>No glow, nothing near the fighters</td><td>No glow anywhere; no text or markers on or near the men on the stage</td></tr>
+  <tr><td>Every no-effect says why</td><td>Any refused card, fizzle or empty result names its reason on screen</td></tr>
+  <tr><td>A mechanic stays at 7 or more</td><td>7+ on depth from critics, and 7+ on fun once played; fun is rated only after real play</td></tr>
+  <tr><td>The approved order</td><td>Lock the fight, then the fighter scale-up, then a 2-hour .exe, then strangers</td></tr>
+</table>
+
+<h2>Work running now and next</h2>
+<p>Four pieces of work are running; each comes back measured, with before / after films or stills for the owner.</p>
+<table>
+  <tr><th>Work</th><th>What it delivers</th><th>Status</th></tr>
+  <tr><td>The critics' five fixes</td><td>Hand on screen and one click a card, why-you-lost end card, gentler first bout, a measured deck fix for the strikers' dead turns, the range sentence</td><td>Running, first page parts pushed</td></tr>
+  <tr><td>MMA kit, stage 2</td><td>Gloves in each fighter's colour, cleaned glove edges, every fighter frame re-rendered</td><td>Running</td></tr>
+  <tr><td>Knockdowns worth more</td><td>Four knockdown variants measured with and without the puncher's chance; a winner becomes a TEST set</td><td>Running</td></tr>
+  <tr><td>Shaky legs</td><td>The fighters' waiting motion measured frame by frame and fixed on page and .exe</td><td>Running</td></tr>
+</table>
+<p>Next, in order:</p>
+<ol>
+  <li>Dead turns, round 2: measure the three design levers (two-range cards, a hand swap, range as a cost) on the instrument, with the dead-turn count as the target; what keeps every gate becomes TEST 1.7.</li>
+  <li>A second critic round on the fixed build: the fight is locked at 7 or more and the owner's own play-through.</li>
+  <li>The owner's filming session for the animation lifts: round start, back on the cage, head kick, bell walk-back; then the ground animation pieces.</li>
+  <li>The fighter scale-up (the approved next step): trained moves become cards, upgrades, real belts, six fighting schools by origin.</li>
+</ol>
+
+<h2>How to play it and where things are</h2>
+<p>Play the online test page (the owner gives you a tester code), then read the critics' reviews before judging.</p>
+<ul>
+  <li><b>Online test page:</b> <a href="https://punchers-chance-test.onrender.com/mmaduel/web/mmaduel.html">punchers-chance-test.onrender.com/mmaduel/web/mmaduel.html</a> (asks for a personal tester code). Rules are picked on the fighter pick screen (LIVE 1.6 / TEST 1.5 / OLD 1.4) or in Settings; HINT off is the real game.</li>
+  <li><b>The .exe:</b> the owner's build, the same game as the page (Windows).</li>
+  <li><b>Repository</b> (private, GitHub ICOON-Studio/FightCamp-Lean): the page and its rules engine in <code>proto/mmaduel</code> (<code>web/</code> = the page, <code>engine/</code> = rules, bots, balance checks); the Godot game in <code>scripts/rules/mmaduel</code> and <code>scripts/ui/mmaduel</code>.</li>
+  <li><b>Rules files:</b> <code>proto/mmaduel/engine/rules_v16.json</code> + <code>content_v16.json</code> (1.6), <code>rulings.json</code> (the owner's rulings applied on top of every set).</li>
+</ul>
+<p>Results to read, each a short report with its numbers:</p>
+<table>
+  <tr><th>Report</th><th>What it holds</th></tr>
+  <tr><td><code>docs/review608/SUMMARY.md</code></td><td>The three critics' scores, their shared top fixes, their 10/10 screen drawings</td></tr>
+  <tr><td><code>docs/TOURNEY1_RESULT.md</code>, <code>docs/TOURNEY1B_RESULT.md</code></td><td>The tournament: dead turns measured, 14 proposals tested, TEST 1.6</td></tr>
+  <tr><td><code>docs/ANSWER2_RESULT.md</code>, <code>docs/ANSWER3_RESULT.md</code></td><td>Two answers per turn, the Read-earns-a-second rule and the Boxer fix</td></tr>
+  <tr><td><code>docs/COMEBACK1_RESULT.md</code></td><td>The puncher's chance: safe but rare</td></tr>
+  <tr><td><code>docs/REVIEWFIX1_RESULT.md</code></td><td>The ten defects the critics found, each reproduced and fixed</td></tr>
+  <tr><td><code>docs/GROUNDART1_RESULT.md</code></td><td>The ground on our fighters and the camera move</td></tr>
+  <tr><td><code>ops/research/CRITIC_PACK.md</code> (last section)</td><td>The whole game as built, facts only</td></tr>
+  <tr><td><code>ops/research/DESIGNREV1_COMPARE.md</code></td><td>Five designers' earlier proposals compared</td></tr>
+</table>
+
+</main>
+</body>
+</html>

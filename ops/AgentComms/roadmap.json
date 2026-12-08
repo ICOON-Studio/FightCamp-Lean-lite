@@ -5667,7 +5667,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-08 10:11 board_sync",
+  "updated": "2026-12-08 11:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -6262,6 +6262,13 @@
     "state": "LANDED - Claude collects"
    },
    {
+    "title": "First 30 animation pieces, part A: the 16 standing pieces from owned clips",
+    "who": "Opus 5.5 console worker (PC, tab c9 of S608)",
+    "started": "2026-12-08T08:20",
+    "run": "ANIM30A",
+    "state": "LANDED - Claude collects"
+   },
+   {
     "title": "MMA kit stage 2: gloves coloured per fighter, edges cleaned, every frame re-rendered",
     "who": "Agent SDK worker, Opus 5.5, API credit $30 (log E:/FightCamp/tmp/mmagear1b_sdk.log)",
     "started": "2026-12-08T08:50",
@@ -6280,19 +6287,13 @@
     "run": "FIVEFIX1"
    },
    {
-    "title": "A livelier main menu background - your 'barely move' (page + .exe)",
-    "who": "Opus 5.5 console worker (tab c11)",
+    "title": "The fighters' shaky legs and erratic waiting motion (your report)",
+    "who": "Opus 5.5 console worker (tab c12)",
     "started": "2026-12-08",
-    "run": "MENUBG2"
+    "run": "IDLEFIX1"
    }
   ],
   "next": [
-   {
-    "id": "IDLEFIX1",
-    "who": "console worker",
-    "title": "The fighters' shaky legs and erratic waiting motion (your report, seen on your .exe)",
-    "after": "the next free PC seat (cap 3)"
-   },
    {
     "id": "ANIM30C",
     "who": "owner",
@@ -7172,6 +7173,12 @@
   },
   "done_recently": [
    {
+    "id": "MENUBG2",
+    "who": "console worker",
+    "title": "A livelier menu background: lunges, light beams, crowd flashes (v0.608.6)",
+    "after": "8 Dec"
+   },
+   {
     "id": "LIVE16",
     "who": "Claude",
     "title": "Rules 1.6 are LIVE: new fights and the Gauntlet (your yes, Q-442) - v0.608.5",
@@ -7580,6 +7587,10 @@
     {
      "text": "Rules 1.6 LIVE (Q-442)",
      "who": "claude"
+    },
+    {
+     "text": "Livelier menu background",
+     "who": "agent"
     }
    ],
    "now": [
@@ -7624,7 +7635,7 @@
      "who": "agent"
     },
     {
-     "text": "Livelier menu background (c11)",
+     "text": "Fix shaky legs (c12)",
      "who": "agent"
     }
    ],
@@ -7728,10 +7739,6 @@
     {
      "text": "Your filming: round start, cage",
      "who": "operator"
-    },
-    {
-     "text": "Fix shaky legs (IDLEFIX1)",
-     "who": "agent"
     }
    ],
    "session": "S608",
