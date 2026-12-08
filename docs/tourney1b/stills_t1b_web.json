@@ -1,0 +1,12 @@
+{
+ "shot": {
+  "pair": [
+   "kickboxer",
+   "wrestler"
+  ],
+  "seed": "636",
+  "band": "HIM 0 READ 1 1 1 CAGE CUT 44% ON THE CAGE 2 1 1 BASIC JAB head READ 3 ? ATTACK \u00b7 STRIKE CLICK: READ YOU 1 READ 1 0 GUARD YOUR GUARD UP \u00b7 3 2 3",
+  "version": "v0.608.3"
+ },
+ "errors": []
+}

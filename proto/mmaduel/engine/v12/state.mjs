@@ -33,7 +33,8 @@ export function newRoundScore() {
 function newFighter(content, fid, R, idx, st) {
   const ids = content.decks[fid];
   const draw = ids.map((id) => { st.inst.push(id); return st.inst.length - 1; });
-  const basics = R.basics ? content.basics.map((id) => { st.inst.push(id); return st.inst.length - 1; }) : [];
+  // TOURNEY1 (S608): rules.kit = { fighter: [card ids] } adds that fighter's own basics (absent = every log byte-identical)
+  const basics = R.basics ? content.basics.concat((R.kit && R.kit[fid]) || []).map((id) => { st.inst.push(id); return st.inst.length - 1; }) : [];
   return {
     idx, id: fid, s: { ...content.fighters[fid].stats }, draw, hand: [], discard: [], cooldown: [], exhaust: [], basics, usedBasics: [],
     head: R.head, body: R.body, legs: R.legs, legsMax: R.legs, sta: R.sta0, mom: 0, fat: 0, combo: 0, reads: R.reads0, token: 0,

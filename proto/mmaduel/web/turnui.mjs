@@ -3,6 +3,7 @@
 import { cardOf, familyOf, oddsFor } from '../engine/v12/odds.mjs';
 import { pmod } from '../engine/v12/state.mjs';
 import { opp } from '../engine/v12/state.mjs';
+import { kindBand } from '../engine/v12/view.mjs';
 import { planOptions, forTarget, targetOpts, bestFor, cardNumbers, whyNot, planAP, planSlots, readOptions, answerOptions, contestView, blindView, answerEffect, targetOf, projections, coverGone, chainBlocks } from './options.mjs';
 import { cardFace } from './board.mjs';
 import { soundOn } from './sound.mjs';   // MMAART1: the SOUND button
@@ -32,7 +33,7 @@ export function cells(U, s, q) {
       const st = U.decor.stamps[x.start];
       const live = P.pi !== H && x.revealed && !x.resolved && q && q.st && q.st.plan ? hisOdds(q.st, P.pi, card, x.zone) : '';
       const line = P.pi === H ? (U.decor.lines[x.start] || '') : live || (x.revealed && U.decor.odds[x.start] != null ? '<b>' + U.decor.odds[x.start] + '%</b>' + (x.zone ? ' · ' + ZONE[x.zone] : '') : x.zone && x.revealed ? ZONE[x.zone] : '');
-      const c = { start: x.start, span, num: x.start + 1, kind: show ? 'card' : 'q', card: show ? card : null, tell: show ? null : x.tell, line, stamp: st,
+      const c = { start: x.start, span, num: x.start + 1, kind: show ? 'card' : 'q', card: show ? card : null, tell: show ? null : x.tell, band: show ? null : bandOf(U.C.rules, x, card), line, stamp: st,
         cur: U.decor.cur === x.start, read: x.readBy ? (P.pi === H ? 'him' : 'you') : null };
       if (!show && rd.includes(x.start) && q && q.t === 'read') { c.act = 'read:' + x.start; c.hint = 'CLICK: READ'; }
       return c;
@@ -52,6 +53,12 @@ export function cells(U, s, q) {
   return rows;
 }
 
+// TOURNEY1 (TEST 1.6, a hint on each ?): what the ? shows of his hidden card, the engine's own public strip rule (v12/view.mjs)
+const BANDW = { STRIKE: 'STRIKE', GRAPPLE: 'GRAPPLE', HEAD: 'HEAD', BODY: 'BODY', LEGS: 'LEGS' };
+export function bandOf(R, x, card) {
+  if (!R.tellBand || x.tell !== 'ATTACK') return null;
+  return BANDW[R.tellBand === 'kind' ? kindBand(card) : x.zone || 'GRAPPLE'];
+}
 // ---- the left panel
 // A card that only works if an earlier strip card works says so (else it fizzles: no breath spent, the card is lost).
 const ifLine = (o) => o.ifWorks ? ' <span class="oif">ONLY IF ' + o.ifWorks.name.toUpperCase() + ' WORKS' + (o.ifWorks.chance != null ? ' ' + pct(o.ifWorks.chance) : '') + '</span>' : '';
@@ -109,7 +116,8 @@ function hint(st, pi, U, short = false) {
 }
 function answerPanel(U, q) {
   const st = q.st, d = q.pi, k = q.k, s = st.plan.cards[k], atk = s.tell === 'ATTACK', rd = q.t === 'read' ? readOptions(st, d, k) : [];
-  const head = '<div class="ptitle">HIS SLOT ' + (s.start + 1) + ' · <span class="' + (atk ? 'atk' : 'noatk') + '">' + (atk ? 'ATTACK' : 'NO ATTACK') + '</span></div>';
+  const bd = !s.revealed ? bandOf(st.rules, s, cardOf(st, s.iid)) : null;   // TOURNEY1: the hint on the ?
+  const head = '<div class="ptitle">HIS SLOT ' + (s.start + 1) + ' · <span class="' + (atk ? 'atk' : 'noatk') + '">' + (atk ? 'ATTACK' + (bd ? ' · ' + bd : '') : 'NO ATTACK') + '</span></div>';
   const A = ansState(st.rules, st.f[d]);   // ANSWER3
   const earnNote = A.on && A.readEarns && !A.earned ? ' · <span class="a3earn">a Read also earns +1 answer this turn</span>' : '';
   const readLine = rd.length ? '<div class="readline" data-tip="res:READ"><span class="eyei"></span>READ: click a ? above to see his card <b>' + st.f[d].reads + ' left</b>' + earnNote + '</div>'

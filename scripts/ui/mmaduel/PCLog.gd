@@ -43,8 +43,7 @@ static func answer_word(slot: Dictionary, rc) -> String:
 	elif slot.has("dmg"):
 		w = "blocked it"
 	else:
-		var blocks: bool = rc != null and rc.get("reaction") != null and (rc.reaction.get("kind") == "BLOCK" or rc.reaction.get("kind") == "COVER")
-		w = "took some off" if blocks or cres == "PARTIAL" else "stopped it"
+		w = "stopped it"   # TOURNEY1B: no damage, no miss, no fail - the card was stopped (its line says "stopped"), whatever answered it
 	return w + (", hit back " + str(slot.back) if int(slot.get("back", 0)) > 0 else "")
 
 

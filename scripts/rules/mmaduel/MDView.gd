@@ -7,12 +7,19 @@ const O := preload("res://scripts/rules/mmaduel/MDOdds.gd")
 
 
 ## the 4 strip slots: null or {tell, timing, resolved, card (id if revealed), zone (if revealed), head[, band]}
+## TOURNEY1 BANDK (engine v12/view.mjs kindBand): a strike or a feint shows STRIKE, any other attack GRAPPLE
+static func kind_band(c: Dictionary) -> String:
+	return "STRIKE" if c.kind == "STRIKE" or c.kind == "FEINT" else "GRAPPLE"
+
+
 static func public_strip(st: Dictionary) -> Array:
 	var out: Array = [null, null, null, null]
 	var P = st.plan
 	if P == null:
 		return out
-	var band_on: bool = st.rules.get("tellBand", false)
+	var tb = st.rules.get("tellBand", false)
+	var band_kind: bool = typeof(tb) == TYPE_STRING and tb == "kind"   # TOURNEY1 BANDK: STRIKE or GRAPPLE only
+	var band_on: bool = band_kind or (typeof(tb) == TYPE_BOOL and tb)
 	var hide: bool = st.rules.get("tellHide", false)
 	for s in P.cards:
 		var x: int = s.start
@@ -20,7 +27,9 @@ static func public_strip(st: Dictionary) -> Array:
 			var rev: bool = s.get("revealed", false)
 			var e: Dictionary = {"tell": s.tell, "timing": s.timing, "resolved": s.get("resolved", false),
 				"card": st.inst[s.iid] if rev else null, "zone": s.zone if rev else null, "head": true if x == s.start and rev else null}
-			if band_on and s.tell == "ATTACK":
+			if band_kind and s.tell == "ATTACK":
+				e.band = kind_band(st.C[st.inst[s.iid]])
+			elif band_on and s.tell == "ATTACK":
 				e.band = s.zone if s.zone != null and s.zone != "" else "GRAPPLE"
 			if hide:
 				e.timing = null

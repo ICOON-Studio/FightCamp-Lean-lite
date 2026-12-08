@@ -42,7 +42,7 @@ function cellHTML(c, row) {
   if (c.cur) cls.push('cur'); if (c.act) cls.push('click'); if (c.sel) cls.push('sel');
   if (c.tell) cls.push(c.tell === 'ATTACK' ? 'atk' : 'noatk');
   let inner = '<div class="snum">' + c.num + '</div>';
-  if (c.kind === 'q') inner += '<div class="qm">?</div><div class="tell">' + (c.tell === 'ATTACK' ? 'ATTACK' : 'NO ATTACK') + '</div>' + (c.hint ? '<div class="hint">' + c.hint + '</div>' : '');
+  if (c.kind === 'q') inner += '<div class="qm">?</div><div class="tell">' + (c.tell === 'ATTACK' ? 'ATTACK' + (c.band ? ' · ' + c.band : '') : 'NO ATTACK') + '</div>' + (c.hint ? '<div class="hint">' + c.hint + '</div>' : '');
   else if (c.kind === 'card' || c.kind === 'answer') inner += cardFace(c.card, { line: c.line, sta: c.sta });
   else inner += c.hint ? '<div class="hint big">' + c.hint + '</div>' : '';
   if (c.read) inner += '<div class="eye" data-tip="res:READ"><svg viewBox="0 0 64 40"><path d="M2 20C14 4 50 4 62 20 50 36 14 36 2 20z"/><circle cx="32" cy="20" r="8"/></svg>' + (c.read === 'him' ? 'HE READ IT' : 'READ') + '</div>';

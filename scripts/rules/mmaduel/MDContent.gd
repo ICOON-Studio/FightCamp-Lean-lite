@@ -12,7 +12,7 @@ const RULES_V13_FILE := "res://assets/data/mmaduel_rules_v13.json"
 const RULINGS_FILE := "res://assets/data/mmaduel_rulings.json"
 ## ANSWER3 (loader.mjs RULING_KEYS): measured engine keys a rules file does not carry (off when absent) may come from the rulings
 const RULING_KEYS := ["answersPerTurn", "answer2Read", "answer2Chain", "answer2Feed"]
-const RULESETS := {"v14": "res://assets/data/mmaduel_rules_v14.json", "v15": "res://assets/data/mmaduel_rules_v15.json"}
+const RULESETS := {"v14": "res://assets/data/mmaduel_rules_v14.json", "v15": "res://assets/data/mmaduel_rules_v15.json", "v16": "res://assets/data/mmaduel_rules_v16.json"}
 const GUARD_IDS := ["guard", "guard_head", "guard_body", "guard_legs"]
 const KINDS := ["STRIKE", "FEINT", "SETUP", "MOVE", "RECOVERY", "REACTION", "TAKEDOWN", "CLINCH", "PULL_GUARD", "GROUND", "SUB",
 	"FOLLOW", "ESCAPE", "STANDUP", "SPECIAL", "CAGE", "MOMENTUM", "DISENGAGE"]
@@ -109,9 +109,12 @@ static func apply_rulings(tune: Dictionary, path: String = RULINGS_FILE) -> Dict
 		return tune
 	var R: Dictionary = rules(tune)
 	var out: Dictionary = tune.duplicate(true)
+	var keep: Array = tune.get("rulingsSkip", [])   # TOURNEY1B (loader.mjs applyRulings): a rules file may keep a ruling key for itself
 	for k in j.rules:
 		if not R.has(k) and not RULING_KEYS.has(k):
 			return {"error": "rulings: unknown rule key " + str(k)}
+		if keep.has(k):
+			continue
 		out[k] = j.rules[k]
 	return out
 
@@ -220,7 +223,7 @@ static func load_content(tune: Dictionary = {}, path: String = CONTENT_FILE, dec
 			c.ranges = c0.legal_ranges
 			c.zones = c0.get("zones", []) if c0.get("zones") != null else []
 			cards[c.id] = c
-			if c.get("basic", false) and c.kind != "REACTION":
+			if c.get("basic", false) and not c.get("kit", false) and c.kind != "REACTION":  # TOURNEY1: a kit card is one fighter's (rules.kit)
 				basics.append(c.id)
 		if cards.has("basic_cover"):
 			basics.append("basic_cover")

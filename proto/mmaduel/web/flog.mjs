@@ -24,7 +24,6 @@ export function payWords(e, mine) {
 // Read - before that the line is "HE ATTACK ?" / "HE NO ATTACK ?"; (D2/D3) one line a card with one outcome, never
 // "undefined"; (D5) a fizzled card gets its own line with the reason. snaps (optional, the duel's per-event snapshots)
 // give the fizzle reason its range / breath.
-const BLOCKS = (c) => !!(c && c.reaction && (c.reaction.kind === 'BLOCK' || c.reaction.kind === 'COVER'));
 const PENDING = new Set(['READ', 'RXOPP']);   // the only events between his SLOT and the question the page waits on
 export function answerWord(slot, rc) {
   if (slot.gres) return slot.gres;
@@ -36,7 +35,7 @@ export function answerWord(slot, rc) {
   else if (slot.failed || slot.ok) w = 'made it harder';
   else if (slot.dmg > 0) w = 'took some off';
   else if (slot.dmg === 0) w = 'blocked it';
-  else w = BLOCKS(rc) || slot.cres === 'PARTIAL' ? 'took some off' : 'stopped it';
+  else w = 'stopped it';   // TOURNEY1B: no damage, no miss, no fail: the answer stopped the card (the line says "stopped"), whatever answered it
   return w + (slot.back ? ', hit back ' + slot.back : '');
 }
 export function logLines(log, upto, U, snaps = U.duel && U.duel.snaps) {

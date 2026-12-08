@@ -313,6 +313,9 @@ svg.armed .zones.him .zone.on:hover circle.zs { fill: rgba(255, 255, 255, .22); 
 #ring #gwrap #gmat { position: absolute; left: 0; top: 0; width: auto; height: auto; max-width: none; transform-origin: 0 0; }
 #ring #gimg { display: none; width: auto; }
 #stage.gnd #ring #gwrap, #stage.gnd #ring #gimg { display: block; }
+/* TOURNEY1B bug 1: the floor (#gwrap, thousands of px tall, slid up as the camera turns above) is later in the page than the top HUD and
+   painted over it - names, health, breath, round, Reads gone on the ground. While the ground shows, the HUD sits above the stage. */
+#frame:has(#stage.gnd) #top { z-index: 4; }
 svg.armed .zones.art.him .zone.on:hover rect.zs, svg.armed .zones.art.him .zone.on:hover circle.zs { fill: rgba(255, 255, 255, .14); stroke: #fff; stroke-width: 3; stroke-dasharray: 8 6; }
 svg.armed .zones.art.you .zone:hover .zs { fill: rgba(61, 127, 224, .10); stroke: rgba(141, 184, 255, .7); stroke-width: 3; stroke-dasharray: 8 6; }
 

@@ -61,6 +61,7 @@ export function checkFix1(C, ok, bouts = 16) {
     for (const t of T) {
       ok(!/undefined/.test(t), 'D2 seed ' + i + ' "undefined" in: ' + t);
       ok(!(/stopped it/.test(t) && /(missed|HIT \d|CRIT \d)/.test(t)), 'D3 seed ' + i + ' two outcomes: ' + t);
+      ok(!(/\bstopped\b/.test(t) && /took some off/.test(t)), 'TOURNEY1B bug 2 seed ' + i + ' a stopped card says "took some off": ' + t);
       if (/fizzled/.test(t)) ok(/fizzled: \w/.test(t), 'D5 seed ' + i + ' fizzle with no reason: ' + t);
     }
     const fz = duel.log.filter((e) => e.t === 'FIZZLE').length, fl = T.filter((t) => /fizzled/.test(t)).length;

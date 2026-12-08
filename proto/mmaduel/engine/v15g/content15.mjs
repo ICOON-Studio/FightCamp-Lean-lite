@@ -48,7 +48,7 @@ export function contentFrom15(raw, deckKey, rules) {
     if (err.length) throw new Error(c0.id + ': ' + err.join(', '));
     if (cards[c0.id]) throw new Error('duplicate id ' + c0.id);
     cards[c0.id] = { ...c0, ap: c0.cost_ap, sta: c0.cost_stamina, mom: c0.cost_momentum, ranges: c0.legal_ranges, zones: c0.zones || [] };
-    if (c0.basic && c0.kind !== 'REACTION') basics.push(c0.id);
+    if (c0.basic && !c0.kit && c0.kind !== 'REACTION') basics.push(c0.id); // TOURNEY1: a kit card is one fighter's (rules.kit)
   }
   if (cards.basic_cover) basics.push('basic_cover');
   for (const id of ['guard', 'guard_head', 'guard_body', 'guard_legs']) if (cards[id]) basics.push(id); // after Basic Cover

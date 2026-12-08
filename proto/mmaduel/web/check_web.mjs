@@ -11,7 +11,8 @@
 import { readFileSync } from 'node:fs';
 import { loadV14, RULES_FILE14 } from '../engine/v14/content14.mjs';   // S606: the page plays v14 by default
 import { loadV15, RULES_FILE_V15 } from '../engine/v15/content15.mjs';   // V15MIX1: WEB_RULES=v15 checks the ?rules=v15 view
-const V15 = process.env.WEB_RULES === 'v15', loadV13 = V15 ? loadV15 : loadV14, RULES_FILE = V15 ? RULES_FILE_V15 : RULES_FILE14;
+import { loadV16, RULES_FILE_V16 } from '../engine/tourney1/content16.mjs';   // TOURNEY1: WEB_RULES=v16 checks TEST 1.6
+const V16 = process.env.WEB_RULES === 'v16', V15 = process.env.WEB_RULES === 'v15' || V16, loadV13 = V16 ? loadV16 : V15 ? loadV15 : loadV14, RULES_FILE = V16 ? RULES_FILE_V16 : V15 ? RULES_FILE_V15 : RULES_FILE14;
 import { sigOpts } from '../engine/v15s/sig.mjs';
 import { guardOf } from '../engine/v15g/guard.mjs';
 import { runMatch, defaultDiscard, commitPlan } from '../engine/v12/turn.mjs';
@@ -154,7 +155,7 @@ for (let i = 0; i < 16; i++) {
   const { CLIPS, runsNamed, ALWAYS, CARD_ART } = await import('./clips.mjs');
   const ANIM = JSON.parse(readFileSync(new URL('../../twohands/img/anim/frames.json', import.meta.url), 'utf8')).runs;
   const ids = new Set();
-  for (const f of ['content_v14.json', 'content_v15.json']) for (const c of JSON.parse(readFileSync(new URL('../engine/' + f, import.meta.url), 'utf8')).cards) ids.add(c.id);
+  for (const f of ['content_v14.json', 'content_v15.json', 'content_v16.json']) for (const c of JSON.parse(readFileSync(new URL('../engine/' + f, import.meta.url), 'utf8')).cards) ids.add(c.id);
   let clip = 0, hold = 0, ground = 0;
   for (const id of ids) {
     const e = CLIPS[id];
@@ -218,10 +219,21 @@ for (let i = 0; i < 16; i++) {
 { const { checkFix1 } = await import('./check_fix1.mjs'); const n = checkFix1(C, ok); console.log('REVIEWFIX1: ' + JSON.stringify(n)); }
 // ANSWER3 (S608): the ruling is on (rulings.json), the page met second-answer windows and opened the earned ones; the words say it
 ok(C.rules.answersPerTurn === 2 && C.rules.answer2Read === 1, 'ANSWER3: the ruling answersPerTurn 2 + answer2Read 1 is on');
+ok(C.rules.answer2Feed === (V16 ? 0 : 1), 'TOURNEY1B: the Boxer fix BX2 (answer2Feed) is ' + C.rules.answer2Feed + ' - on for v14 / v15, off on TEST 1.6 (rules_v16 rulingsSkip)');
 ok(A3N.second > 0 && A3N.open > 0, 'ANSWER3: second-answer windows ' + A3N.second + ', opened after a Read ' + A3N.open);
 ok(HOW_TO_PLAY.some(([k, t]) => k === 'HIS TURN' && /SECOND answer/.test(t)) && /SECOND answer/.test(answerTip(C.rules).does), 'ANSWER3: HOW TO PLAY "HIS TURN" and the ANSWER tooltip name the second answer');
 console.log('ANSWER3 PAGE: second-answer windows ' + A3N.second + ', opened after a Read ' + A3N.open);
+// TOURNEY1B bug 1 (S608): on the ground the floor layer (#gwrap in #stagebox, later in the page than #top) must paint UNDER the top HUD:
+// a rule lifts #top (z-index > 0) while #stage has .gnd, and no layer of the stage sets a z-index of its own above it. The browser
+// check with the page's own camera frames: docs/tourney1b/check_ground_hud.py.
+{
+  const css = readFileSync(new URL('./mmaduel.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const lift = /#frame:has\(#stage\.gnd\)\s+#top\s*\{[^}]*z-index:\s*(\d+)/.exec(css), zTop = lift ? +lift[1] : 0;
+  const stageZ = [...css.matchAll(/([^{}]*(?:#stage|#ring|#gwrap|#gmat|#gimg)[^{}]*)\{([^}]*)\}/g)].map((m) => [m[1].trim(), /z-index:\s*(\d+)/.exec(m[2])]).filter(([sel, z]) => z && !/#top|#frame:has/.test(sel) && /#stage\b|#ring|#gwrap|#gmat|#gimg/.test(sel.split(/\s+/).pop()));
+  ok(zTop > 0, 'TOURNEY1B ground HUD: no rule lifts #top above the stage on the ground (#gwrap paints over names, health, breath, round, Reads)');
+  ok(stageZ.every(([, z]) => +z[1] < zTop), 'TOURNEY1B ground HUD: a stage layer sits at or above the HUD: ' + stageZ.map(([s, z]) => s + ' ' + z[1]).join(', '));
+}
 console.log('bouts', bouts, '| logs equal to runMatch', sameLogs + '/' + bouts, '| first-card hit v logged ODDS', oddsLog, '|', ((Date.now() - t0) / 1000).toFixed(1) + 's');
 for (const f of fails) console.log('FAIL', f);
-console.log('MMAWEB CHECK: ' + pass + '/' + total + (V15 ? ' (rules v15)' : ''));
+console.log('MMAWEB CHECK: ' + pass + '/' + total + (V16 ? ' (rules v16)' : V15 ? ' (rules v15)' : ''));
 process.exitCode = pass === total ? 0 : 1;

@@ -18,7 +18,7 @@ export function contentFrom(raw, deckKey, rules) {
     if (cards[c0.id]) throw new Error('duplicate id ' + c0.id);
     const c = { ...c0, ap: c0.cost_ap, sta: c0.cost_stamina, mom: c0.cost_momentum, ranges: c0.legal_ranges, zones: c0.zones || [] };
     cards[c.id] = c;
-    if (c.basic && c.kind !== 'REACTION') basics.push(c.id);
+    if (c.basic && !c.kit && c.kind !== 'REACTION') basics.push(c.id); // TOURNEY1: a kit card is one fighter's (rules.kit)
   }
   if (cards.basic_cover) basics.push('basic_cover');
   if (!raw.decks[deckKey]) throw new Error('no deck set ' + deckKey);

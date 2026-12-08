@@ -8,7 +8,7 @@ export function buildContent(rulesJson, contentJson) {
     if (cards[c0.id]) throw new Error('duplicate id ' + c0.id);
     const c = { ...c0, ap: c0.cost_ap, sta: c0.cost_stamina, mom: c0.cost_momentum, ranges: c0.legal_ranges, zones: c0.zones || [] };
     cards[c.id] = c;
-    if (c.basic && c.kind !== 'REACTION') basics.push(c.id);
+    if (c.basic && !c.kit && c.kind !== 'REACTION') basics.push(c.id);   // TOURNEY1: a kit card is one fighter's (rules.kit)
   }
   if (cards.basic_cover) basics.push('basic_cover');
   for (const id of ['guard', 'guard_head', 'guard_body', 'guard_legs']) if (cards[id]) basics.push(id);
@@ -27,7 +27,10 @@ export const RULING_KEYS = ['answersPerTurn', 'answer2Read', 'answer2Chain', 'an
 export function applyRulings(C, rulingsJson) {
   if (!rulingsJson || !rulingsJson.rules) return C;
   for (const k of Object.keys(rulingsJson.rules)) if (!(k in C.rules) && !RULING_KEYS.includes(k)) throw new Error('rulings.json: unknown rule key ' + k);
-  return { ...C, rules: { ...C.rules, ...rulingsJson.rules } };
+  // TOURNEY1B: a rules file may keep a ruling key for itself (rules.rulingsSkip: TEST 1.6 keeps answer2Feed 0 - measured, docs/TOURNEY1B_RESULT.md)
+  const keep = C.rules.rulingsSkip || [];
+  const add = Object.fromEntries(Object.entries(rulingsJson.rules).filter(([k]) => !keep.includes(k)));
+  return { ...C, rules: { ...C.rules, ...add } };
 }
 
 // engineUrl: the folder that holds rules_v15.json (e.g. '../engine/').
@@ -39,13 +42,14 @@ export const RULES_DEFAULT = 'v14';
 export const RULESETS = [
   { v: 'v14', name: 'LIVE', line: 'The rules the fight plays now (v1.4).' },
   { v: 'v15', name: 'TEST', line: 'Next rules on trial (v1.5): GUARD as a third answer and a style meter for each fighter.' },
+  { v: 'v16', name: 'TEST', line: 'v1.5 + fewer dead turns: a strike from the bottom of a guard for everyone, a jab for the Wrestler and the BJJ man, and each ? says STRIKE or GRAPPLE.' },
 ];
 export const currentRules = () => {   // the address wins, then the Settings choice (S607 pc_rules), then the live set
   const q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('rules') : null;
   let s = null; try { s = typeof localStorage !== 'undefined' ? localStorage.getItem('pc_rules') : null; } catch (e) { /* private */ }
   return RULESETS.some((r) => r.v === q) ? q : RULESETS.some((r) => r.v === s) ? s : RULES_DEFAULT;
 };
-export const rulesFile = (v) => 'rules_' + (/^v1[45]$/.test(v || '') ? v : RULES_DEFAULT) + '.json';
+export const rulesFile = (v) => 'rules_' + (/^v1[456]$/.test(v || '') ? v : RULES_DEFAULT) + '.json';
 export async function loadBrowser(engineUrl, which = typeof location !== 'undefined' ? currentRules() : null) {
   const get = (f) => fetch(engineUrl + f, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
   const rules = await get(rulesFile(which));

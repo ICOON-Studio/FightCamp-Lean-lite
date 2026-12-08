@@ -37,6 +37,8 @@ export const CLIPS = {
   ground_pound: G('ground punch'), ground_strike_basic: G('ground punch'), guard_pass: G('pass'), half_guard_pass: G('pass'), side_control_advance: G('advance'),
   close_guard: G('guard'), armbar: G('submission'), triangle_choke: G('submission'), rear_naked_choke: G('submission'), take_the_back: G('back take'),
   scissor_sweep: G('sweep'), hip_escape: G('escape'), bridge_escape: G('escape'), hip_escape_basic: G('escape'), hip_escape_reaction: G('escape'),
+  // TOURNEY1 (TEST 1.6): the always-there basics play the clip of the card they are made from
+  basic_jab: S('jab'), basic_shot: H('no takedown shot is rendered'), basic_stand_away: R('back_off'), basic_pass: G('pass'), basic_upkick: G('ground punch'),
   technical_standup: G('stand-up'), technical_standup_basic: G('stand-up'), follow_down_basic: G('follow down'), ground_cover: G('cover'), arm_defence: G('cover'),
 };
 // The gaps for a later render job (one line each, plain words).
@@ -68,6 +70,7 @@ export const CARD_ART = {
   single_leg: 'mma_shot', double_leg: 'wr_shot', clinch_entry: 'mma_tie', bodylock_throw: 'mma_lock', pull_guard: 'mma_pull',
   guard_pass: 'mma_gbody', half_guard_pass: 'mma_gbody', side_control_advance: 'mma_gbody', armbar: 'mma_gsub', triangle_choke: 'mma_tsub', scissor_sweep: 'mma_tsub',
   rear_naked_choke: 'mma_hhit', take_the_back: 'mma_hhit',
+  basic_jab: 'mma_jab', basic_shot: 'mma_shot', basic_stand_away: 'back', basic_pass: 'mma_gbody', basic_upkick: 'mma_bpunch',   // TOURNEY1
 };
 // the painting's url (the old page's folder), and the page's own light copy under it as a fallback (img/cards, MMAWEB1)
 export const artUrl = (id) => (CARD_ART[id] ? ASSET + 'img/cards_b/' + CARD_ART[id] + '.webp' : null);

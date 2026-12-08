@@ -3,11 +3,14 @@ extends SceneTree
 ## cannot leave the game behind. Each assets/data copy must equal its proto/ source byte for byte (CRLF read as LF).
 ## Godot --headless --audio-driver Dummy --path . --script res://tests/mmaduel_data_sync_test.gd
 
+const MDContent := preload("res://scripts/rules/mmaduel/MDContent.gd")
 const PAIRS := [
 	["res://assets/data/mmaduel_rules_v14.json", "res://proto/mmaduel/engine/rules_v14.json"],
 	["res://assets/data/mmaduel_content_v14.json", "res://proto/mmaduel/engine/content_v14.json"],
 	["res://assets/data/mmaduel_rules_v15.json", "res://proto/mmaduel/engine/rules_v15.json"],
 	["res://assets/data/mmaduel_content_v15.json", "res://proto/mmaduel/engine/content_v15.json"],
+	["res://assets/data/mmaduel_rules_v16.json", "res://proto/mmaduel/engine/rules_v16.json"],   # TOURNEY1: TEST 1.6
+	["res://assets/data/mmaduel_content_v16.json", "res://proto/mmaduel/engine/content_v16.json"],
 	["res://assets/data/mmaduel_rulings.json", "res://proto/mmaduel/engine/rulings.json"],
 	["res://assets/data/fight_hud_layout.json", "res://proto/mmaduel/web/hud_layout.json"],
 	["res://assets/data/mmaduel_run_rules.json", "res://proto/mmaduel/engine/run/run_rules.json"],   # MMAPORT4: the Gauntlet
@@ -51,6 +54,14 @@ func _initialize() -> void:
 		var b2: PackedByteArray = _bytes(p[1])
 		if a2.is_empty() or b2.is_empty() or a2 != b2:
 			print("FAIL %s differs from %s" % p)
+			bad += 1
+	# TOURNEY1B: the game plays the rulings as the page (loader.mjs applyRulings): the second answer on every set, the Boxer fix BX2
+	# (answer2Feed) on v14 / v15 and off on TEST 1.6 (rules_v16 rulingsSkip)
+	for want in [["v14", 1], ["v15", 1], ["v16", 0]]:
+		n += 1
+		var T: Dictionary = MDContent.load_ruleset(want[0])
+		if int(T.get("answersPerTurn", 0)) != 2 or int(T.get("answer2Read", 0)) != 1 or int(T.get("answer2Feed", 0)) != want[1]:
+			print("FAIL rulings on %s: answersPerTurn %s answer2Read %s answer2Feed %s (want %d)" % [want[0], T.get("answersPerTurn"), T.get("answer2Read"), T.get("answer2Feed"), want[1]])
 			bad += 1
 	print("MMADUEL DATA SYNC: %d files, %d different" % [n, bad])
 	quit(1 if bad > 0 else 0)

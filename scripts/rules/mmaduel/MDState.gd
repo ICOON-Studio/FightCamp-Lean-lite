@@ -83,7 +83,9 @@ static func new_fighter(content: Dictionary, fid, R: Dictionary, idx: int, st: D
 		draw.append(st.inst.size() - 1)
 	var basics: Array = []
 	if R.basics:
-		for id in content.basics:
+		# TOURNEY1 (S608): rules.kit = {fighter: [card ids]} adds that fighter's own basics (engine v12/state.mjs newFighter)
+		var kit: Array = R.get("kit", {}).get(fname, []) if R.get("kit") is Dictionary else []
+		for id in content.basics + kit:
 			st.inst.append(id)
 			basics.append(st.inst.size() - 1)
 	return {

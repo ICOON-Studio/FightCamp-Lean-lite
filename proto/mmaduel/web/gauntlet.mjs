@@ -117,7 +117,7 @@ function oppChip(o, extra = '') {
 // the real damage for your fighter: the card's number + his power bonus (as the fight page shows it)
 const realDmg = (c) => Math.max(0, c.dmg + pmod(C().fighters[G.run ? G.run.fid : G.fid].stats.power));
 function cardLine(c) {
-  if (c.kind === 'STRIKE') return '<b class="dm">' + realDmg(c) + '</b> dmg · ' + c.zones.map((z) => ZONE[z]).join(' / ') + (c.hit_bonus ? ' · <b>+' + c.hit_bonus + '</b> hit' : '');
+  if (c.kind === 'STRIKE') return '<b class="dm">' + realDmg(c) + '</b> dmg · ' + c.zones.map((z) => ZONE[z]).join(' / ') + (c.hit_bonus ? ' · <b>' + (c.hit_bonus > 0 ? '+' : '') + c.hit_bonus + '</b> hit' : '');   // TOURNEY1: was "+-1 hit"
   if (c.kind === 'REACTION') return 'stops ' + [...new Set((c.response_tags || []).map((t) => FAM[t] || t))].slice(0, 3).join(', ');
   return '';
 }

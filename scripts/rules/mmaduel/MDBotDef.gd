@@ -137,13 +137,20 @@ static func belief(st: Dictionary, a: int, si: Dictionary, deck_ids: Array) -> A
 	for id in st.basicIds:
 		if st.C[id].kind != "REACTION":
 			cnt[id] = 1
+	if st.rules.get("kit") is Dictionary:  # TOURNEY1: his own kit is public too (engine v12/bots.mjs belief)
+		for id in st.rules.kit.get(st.f[a].id, []):
+			cnt[id] = 1
 	var B: Array = []
 	var tot: float = 0.0
 	for id in cnt:
 		var c: Dictionary = st.C[id]
 		if c.kind == "REACTION" or c.tell != si.tell or (timing != null and c.timing != timing):
 			continue
-		if band != null and band != "":
+		var kind_b: bool = typeof(st.rules.get("tellBand")) == TYPE_STRING and band != null and band != ""   # TOURNEY1 BANDK
+		if kind_b:
+			if V.kind_band(c) != band:
+				continue
+		elif band != null and band != "":
 			var bo = band_of(c)
 			if typeof(bo) == TYPE_STRING:
 				if bo != "ANY" and not bo.contains(band):
@@ -159,7 +166,7 @@ static func belief(st: Dictionary, a: int, si: Dictionary, deck_ids: Array) -> A
 		for z in zs:
 			zt += 1 + (int(hist.get(id + ":" + z, 0)) if z != null else 0)
 		for z in zs:
-			if band != null and band != "" and z != null and z != band:
+			if band != null and band != "" and not kind_b and z != null and z != band:
 				continue
 			var hz: int = int(hist.get(id + ":" + z, 0)) if z != null else 0
 			var w: float = w0 * (1 + hz) / zt

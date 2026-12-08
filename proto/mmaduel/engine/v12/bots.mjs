@@ -7,7 +7,7 @@ import { opp, pmod, here } from './state.mjs';
 import { cardOf, placeOK, reactionFits, reactionScore, contestOdds, attackScore, defenseScore, hitChance, critChance,
   ctrlAtt, ctrlDef, ctrlChance, isBlock, blockFull, rxOdds, misfitPunished } from './odds.mjs';
 import { coverLeft } from './resolve.mjs';
-import { publicStrip, currentSlot, readCard, knownOut } from './view.mjs';
+import { publicStrip, currentSlot, readCard, knownOut, kindBand } from './view.mjs';
 import { enumeratePlans, stripPlan, simulate, planEV } from './sim.mjs';
 import { makeRng } from '../rng.mjs';
 import * as G15 from '../v15g/guard.mjs'; // GUARDPOOL1 hooks (off unless a v15g key is set)
@@ -79,17 +79,19 @@ export function belief(st, a, slotInfo, deckIds) {
   const B = [];
   let tot = 0;
   for (const id of st.basicIds) if (st.C[id].kind !== 'REACTION') cnt[id] = 1; // basic actions: always available, public
+  if (st.rules.kit) for (const id of st.rules.kit[st.f[a].id] || []) cnt[id] = 1; // TOURNEY1: his own kit is public too
   if (CB.on(st)) CB.beliefAdd(st, a, cnt); // COMEBACK1: his lit chance is public
   for (const id of Object.keys(cnt)) {
     const c = st.C[id];
     if (c.kind === 'REACTION' || c.tell !== slotInfo.tell || (slotInfo.timing != null && c.timing !== slotInfo.timing)) continue;
-    if (slotInfo.band && bandOf(c) !== 'ANY' && !bandOf(c).includes(slotInfo.band)) continue; // MMACORE4 TELLBAND
+    const kindB = st.rules.tellBand === 'kind' && slotInfo.band; // TOURNEY1 BANDK: strike or grapple, no zone
+    if (kindB) { if (kindBand(c) !== slotInfo.band) continue; } else if (slotInfo.band && bandOf(c) !== 'ANY' && !bandOf(c).includes(slotInfo.band)) continue; // MMACORE4 TELLBAND
     const n = cnt[id] - (out[id] || 0);
     if (n <= 0 || !placeOK(st, a, c)) continue;
     const w0 = n * (1 + 1.5 * (hist[id] || 0));
     const zs = c.zones.length ? c.zones : [null];
     let zt = 0; for (const z of zs) zt += 1 + (hist[id + ':' + z] || 0);
-    for (const z of zs) { if (slotInfo.band && z && z !== slotInfo.band) continue; const w = w0 * (1 + (hist[id + ':' + z] || 0)) / zt; B.push({ c, z, w }); tot += w; }
+    for (const z of zs) { if (slotInfo.band && !kindB && z && z !== slotInfo.band) continue; const w = w0 * (1 + (hist[id + ':' + z] || 0)) / zt; B.push({ c, z, w }); tot += w; }
   }
   if (!tot) return [];
   for (const b of B) b.w /= tot;

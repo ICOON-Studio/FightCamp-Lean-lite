@@ -1,0 +1,16 @@
+{
+ "ground": {
+  "bad": [],
+  "camera_top": 1.0,
+  "frames": 422,
+  "ok": true
+ },
+ "his_turn": {
+  "pair": [
+   "fighter_kickboxer",
+   "fighter_chain_wrestler"
+  ],
+  "seed": "636",
+  "version": "0.608.3"
+ }
+}

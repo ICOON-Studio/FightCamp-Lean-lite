@@ -9,6 +9,7 @@ const W := preload("res://scripts/ui/mmaduel/PCWords.gd")
 const OP := preload("res://scripts/ui/mmaduel/PCOptions.gd")
 const S := preload("res://scripts/rules/mmaduel/MDState.gd")
 const O := preload("res://scripts/rules/mmaduel/MDOdds.gd")
+const VW := preload("res://scripts/rules/mmaduel/MDView.gd")
 const Pics := preload("res://scripts/ui/decks/DeckPics.gd")
 const ART_DIR := "res://assets/decks/cards/"
 const T4 := preload("res://scripts/ui/mmaduel/PCText4.gd")
@@ -50,6 +51,16 @@ static func his_odds(st: Dictionary, a: int, c: Dictionary, zone) -> String:
 	return K.bb(str(od.chance) + "%", 20, K.TXT) + " works" if od != null and typeof(od) == TYPE_DICTIONARY and od.get("chance") != null else ""
 
 
+## TOURNEY1 (TEST 1.6, web turnui.mjs bandOf): what the ? shows of his hidden card - the engine's public strip rule (MDView)
+static func band_of(R: Dictionary, tell, card: Dictionary, zone) -> String:
+	var tb = R.get("tellBand", false)
+	if tell != "ATTACK" or tb == null or (typeof(tb) == TYPE_BOOL and not tb):
+		return ""
+	if typeof(tb) == TYPE_STRING and tb == "kind":
+		return VW.kind_band(card)
+	return zone if zone != null and str(zone) != "" else "GRAPPLE"
+
+
 ## web cells(): [his row, your row], each a list of cells covering the strip's places
 static func cells(u, s: Dictionary, q) -> Array:
 	var H: int = u.human
@@ -76,7 +87,7 @@ static func cells(u, s: Dictionary, q) -> Array:
 			else:
 				line = K.cl(TX.ZONE[x.zone], K.MUT) if x.zone != null and x.revealed else ""
 			var c: Dictionary = {"start": x.start, "span": span, "num": x.start + 1, "kind": "card" if show else "q", "card": card if show else null,
-				"tell": null if show else x.tell, "line": line, "stamp": u.decor.stamps.get(x.start), "cur": u.decor.cur == x.start,
+				"tell": null if show else x.tell, "band": "" if show else band_of(u.R, x.tell, card, x.zone), "line": line, "stamp": u.decor.stamps.get(x.start), "cur": u.decor.cur == x.start,
 				"read": ("him" if P.pi == H else "you") if x.readBy else null}
 			if not show and rd.has(x.start) and q != null and q.t == "read":
 				c.act = "read:" + str(x.start)
@@ -304,7 +315,7 @@ static func _cell(parent: Control, c: Dictionary, x: float, y: float, row: Strin
 				d.draw_line(Vector2(i, 184), Vector2(i + 184, 0), Color("#172235"), 10.0)
 				i += 28.0)
 		K.lab(host, "?", Vector2(0, 4), Vector2(w, 104), "b", 96, Color("#c7d2e4"), 1)
-		K.lab(host, "ATTACK" if c.tell == "ATTACK" else "NO ATTACK", Vector2(0, 104), Vector2(w, 30), "b", 24, K.HIM_T if c.tell == "ATTACK" else K.MUT, 1)
+		K.lab(host, ("ATTACK" + ((" · " + c.band) if c.get("band", "") != "" else "")) if c.tell == "ATTACK" else "NO ATTACK", Vector2(0, 104), Vector2(w, 30), "b", 24, K.HIM_T if c.tell == "ATTACK" else K.MUT, 1)
 		if c.get("hint", "") != "":
 			K.box(host, Rect2(0, 160, w, 24), K.GOLD)
 			K.lab(host, c.hint, Vector2(0, 160), Vector2(w, 24), "b", 18, Color("#111111"), 1)

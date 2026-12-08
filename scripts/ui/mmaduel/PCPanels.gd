@@ -246,7 +246,8 @@ static func _answer_panel(v: Control, holder: Control, u, q) -> void:
 	var s: Dictionary = st.plan.cards[k]
 	var atk: bool = s.tell == "ATTACK"
 	var rd: Array = OP.read_options(st, d, k) if q.t == "read" else []
-	_line(v, K.bb("HIS SLOT " + str(s.start + 1) + " · ", 32, K.GOLD) + K.bb("ATTACK" if atk else "NO ATTACK", 32, K.HIM_T if atk else K.MUT))
+	var bd: String = "" if s.get("revealed", false) else B.band_of(st.rules, s.tell, st.C[st.inst[s.iid]], s.zone)   # TOURNEY1: the hint on the ?
+	_line(v, K.bb("HIS SLOT " + str(s.start + 1) + " · ", 32, K.GOLD) + K.bb(("ATTACK" + ((" · " + bd) if bd != "" else "")) if atk else "NO ATTACK", 32, K.HIM_T if atk else K.MUT))
 	var read_line := func():
 		if not rd.is_empty():
 			var A: Dictionary = A3.ans_state(st.rules, st.f[d])   # ANSWER3

@@ -47,7 +47,8 @@ LIVE rules unchanged without his yes; rules_v14 / v15 files unchanged. No genera
 Never `git add -A`. Do not touch the fighters' frames (MMAGEAR1) or the knockdown banner (COMEBACK2).
 
 ## Work
-A worktree the result names (reuse a free merged one: E: is tight), branch `fivefix1` from origin/main after TOURNEY1B merged.
+The EXISTING worktree `E:/FightCamp/wt/combo1` (TOURNEY1B is merged): `git fetch --no-write-fetch-head origin`, then `git switch -c
+fivefix1 origin/main` there.
 
 ## Contract
 - OWNS: proto/mmaduel/web/ (turn UI, hand, end card, coach, settings, words, help, version), proto/mmaduel/engine/fivefix1/,

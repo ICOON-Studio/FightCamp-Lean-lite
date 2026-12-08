@@ -17,7 +17,8 @@ export const ART = { jab: 'mma_jab', cross: 'mma_cross', hook: 'mma_hook', body_
   roundhouse: 'mma_headk', spinning_back_kick: 'mma_bodyk', ground_pound: 'mma_gpunch', ground_strike_basic: 'mma_bpunch',
   single_leg: 'mma_shot', double_leg: 'mma_shot', clinch_entry: 'mma_tie', bodylock_throw: 'mma_lock', pull_guard: 'mma_pull',
   armbar: 'mma_gsub', triangle_choke: 'mma_tsub', scissor_sweep: 'mma_tsub', rear_naked_choke: 'mma_hhit', take_the_back: 'mma_hhit',
-  guard_pass: 'mma_gbody', half_guard_pass: 'mma_gbody', side_control_advance: 'mma_gbody', cage_cut: 'mma_tie' };
+  guard_pass: 'mma_gbody', half_guard_pass: 'mma_gbody', side_control_advance: 'mma_gbody', cage_cut: 'mma_tie',
+  basic_jab: 'mma_jab', basic_shot: 'mma_shot', basic_pass: 'mma_gbody', basic_upkick: 'mma_bpunch' };   // TOURNEY1
 const DEST = (c) => { const d = c.destination_position_on_success; const s = d && typeof d === 'object' ? Object.values(d)[0] : d; return s && s !== 'no_change' ? POS[s.replace(/_(TOP|BOTTOM)$/, '')] || s : ''; };
 const EFFECT = {
   STUDY: (c) => '+' + (c.amount || 1) + ' Read: watch him, then uncover one ? of his next turn',
@@ -87,7 +88,7 @@ export const HOW_TO_PLAY = [
   ['YOUR TURN', 'Click his head, body or legs on the stage to attack there, the floor to step, yourself to set up. Your cards go on the strip: 3 places, 3 points.'],
   ['CARDS', 'Each card costs points (gold) and breath (green). Out of breath = fatigue. You draw 2 a turn and keep 7.'],
   ['GO', 'GO (or Space) plays your strip left to right. Each card can land, miss, be answered, or fizzle if the fight moved. To pass, click PASS: Space with an empty strip does nothing.'],
-  ['HIS TURN', 'His cards show as ?. You see only ATTACK or NO ATTACK. You have ONE answer for his whole turn: use it, or TAKE IT and wait for a bigger attack. Read one of his ? and you earn a SECOND answer for that turn (ANSWERS 1 -> 2).'],
+  ['HIS TURN', 'His cards show as ?. You see only ATTACK or NO ATTACK (on TEST 1.6 an attack also says STRIKE or GRAPPLE). You have ONE answer for his whole turn: use it, or TAKE IT and wait for a bigger attack. Read one of his ? and you earn a SECOND answer for that turn (ANSWERS 1 -> 2).'],
   ['READ', 'Click a ? to Read it and see the exact card. After a Read, the right answer card (not Basic Cover) is a sure stop and hits him back. Earn Reads with Study Him.'],
   ['STATUS', 'Damage brings statuses (rattled, winded, limping, gassed). Hover anything - every word and number explains itself.'],
   ['HINT', 'HINT (bottom right) shows the card and the answer the computer would pick. Off, you choose everything yourself.'],

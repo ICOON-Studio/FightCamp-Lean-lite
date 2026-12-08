@@ -1,3 +1,9 @@
+S608 build 5 (8 Dec) - TEST 1.6: FEWER DEAD TURNS (page v0.608.3, the same in the game)
+J1. Pick RULES - TEST 1.6 on the pick screen: a Strike From Guard for everyone (hit from the bottom of a guard), the Wrestler and BJJ
+    carry a Basic Jab, and each of his ? says STRIKE or GRAPPLE. Turns with no attack fall from 36% to 14%; every balance check passes
+    (10 of 10). LIVE is unchanged - your yes moves it there.
+J2. The top HUD (names, health, breath, round) stays visible on the ground; an answered takedown shows one result.
+
 S608 build 4 (8 Dec, morning) - A READ EARNS A SECOND ANSWER (your Q-438; page v0.608.2, the same in the game)
 I1. On his turn you have ONE answer - spend a Read on one of his ? cards and you earn a SECOND answer for that turn: the counter reads
     ANSWERS 2 with a "READ: +1 ANSWER" tag, the answer list says "SECOND ANSWER - earned by your Read".

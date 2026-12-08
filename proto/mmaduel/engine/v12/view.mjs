@@ -3,13 +3,16 @@
 // unrevealed card. Bots read the plan ONLY through this view.
 import { cardOf } from './odds.mjs';
 
+// TOURNEY1 BANDK (rules.tellBand 'kind'): the ? says only STRIKE (a strike or a feint, which looks like one) or GRAPPLE
+export const kindBand = (c) => (c.kind === 'STRIKE' || c.kind === 'FEINT' ? 'STRIKE' : 'GRAPPLE');
 export function publicStrip(st) {
   const P = st.plan, out = [null, null, null, null];
   if (!P) return out;
   P.cards.forEach((s, j) => {
     for (let x = s.start; x < s.start + s.width && x < 4; x++) {
       out[x] = { tell: s.tell, timing: s.timing, resolved: s.resolved, card: s.revealed ? st.inst[s.iid] : null, zone: s.revealed ? s.zone : null, head: x === s.start && s.revealed ? true : null };
-      if (st.rules.tellBand && s.tell === 'ATTACK') out[x].band = s.zone || 'GRAPPLE'; // MMACORE4 TELLBAND: the target band is public
+      if (st.rules.tellBand === 'kind' && s.tell === 'ATTACK') out[x].band = kindBand(cardOf(st, s.iid)); // TOURNEY1 BANDK: strike or grapple only
+      else if (st.rules.tellBand && s.tell === 'ATTACK') out[x].band = s.zone || 'GRAPPLE'; // MMACORE4 TELLBAND: the target band is public
       if (st.rules.tellHide) out[x].timing = null; // MMACORE4 TELLHIDE: the ? shows attack or not, never the timing class
     }
   });
