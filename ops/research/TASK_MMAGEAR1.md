@@ -86,3 +86,14 @@ re-rendering anything, and builds the outfit as a kit that changes with the spor
 ## Prefab check
 Checked and REFUSED by his rule: downloadable MMA glove models (Sketchfab, Fab) - he wants our own; the boxing glove (CC BY 4.0) stays
 for the boxing kit.
+
+## Addendum (S608, after stage 1) - HIS ANSWER, stage 2 goes ahead
+Board Q-S294-441 "Our own MMA gloves, bare feet, trunks (stills). Re-render every fighter frame in this kit, or fix the glove
+first?" - his answer, typed: **"different colour gloves for each fighter"**. Decision (Claude): each fighter's gloves get his own
+colour - by default the CORNER colour of the bout (blue corner blue, red corner red, as the trunks), from one colour slot per fighter
+(the kit's data), so a later per-fighter colour (his identity, his school) is one value; the four fighters' defaults in the data.
+Before the re-render also clean the glove's defects seen in stage 1's close stills (glove_close.jpg): the jagged edge where the pad
+meets the thumb, the jagged finger loops / grip bar - smooth edges, no spikes, no gaps between pad and fingers. Then STAGE 2 as
+written (every frame of our men the page plays, the portraits, and the ground frames img/ground/ via tools/groundart1_render.gd), in
+the MMA kit with the coloured gloves; check_web green, page version + changelog, the game's copies; the close stills again (the
+cleaned glove in both colours) and a before / after of the stage, opened. Last line `MMAGEAR1 DONE`.

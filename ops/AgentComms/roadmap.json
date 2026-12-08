@@ -10,7 +10,7 @@
   "last_working_commit": "8116e70c5",
   "verified_playable": "Builds/FightCamp.exe 6 Dec 05:44 (RESOLVE4B in): fight4_roundcount / verdict_card / resolve / resolve_fit / resolve_why / screen / rules_match / file_limits PASS on main 8cc5456f4. Web fight page v0.602.2.",
   "incomplete_blocked": "Waiting on him: Q-S294-433 (play the MMA Duel page; port it or change the look). Merged S606: MMACORE4, MMAPORT1, MMAPORT2, MMAWEB1.",
-  "next_action": "S608: collect TOURNEY1B (TEST 1.6 + second answer re-measured, ground HUD bug) -> merge, publish, export; MMAGEAR1 stage 1 stills -> his board for OK, then stage 2; ANIM30A after; Q-439/440 his; the disk question.",
+  "next_action": "S608: collect TOURNEY1B -> merge, publish, export -> launch FIVEFIX1 (Q-439 yes). Collect ANIM30A (c9), COMEBACK2 (c10), MMAGEAR1B (SDK).",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
   "awaiting_operator": [
    "Q-S294-422 Cartwheel",
@@ -5667,7 +5667,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-08 08:11 board_sync",
+  "updated": "2026-12-08 08:40 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -6254,18 +6254,37 @@
     "run": "TOURNEY1B"
    },
    {
-    "title": "First 30 animation pieces, part A: the 16 standing pieces from clips we own, filmed and measured",
-    "who": "Opus 5.5 console worker (tab c9)",
-    "started": "2026-12-08",
+    "title": "Our own MMA gloves, bare feet, trunks, a kit per sport - close stills to him first",
+    "who": "Agent SDK worker, Opus 5.5, API credit $30 (log E:/FightCamp/tmp/mmagear1_sdk.log), stage 1 only",
+    "started": "2026-12-08T08:00",
+    "run": "MMAGEAR1",
+    "state": "LANDED - Claude collects"
+   },
+   {
+    "title": "First 30 animation pieces, part A: the 16 standing pieces from owned clips",
+    "who": "Opus 5.5 console worker (PC, tab c9 of S608)",
+    "started": "2026-12-08T08:20",
     "run": "ANIM30A"
+   },
+   {
+    "title": "MMA kit stage 2: gloves in each fighter's colour, every frame re-rendered (your Q-441)",
+    "who": "Agent SDK worker (API credit)",
+    "started": "2026-12-08",
+    "run": "MMAGEAR1B"
+   },
+   {
+    "title": "Knockdowns worth more, so the puncher's chance can turn a bout (your Q-440)",
+    "who": "Opus 5.5 console worker (tab c10)",
+    "started": "2026-12-08",
+    "run": "COMEBACK2"
    }
   ],
   "next": [
    {
-    "id": "MMAGEAR1B",
-    "who": "Agent SDK worker",
-    "title": "MMA kit stage 2: re-render every fighter frame (and the ground) in the MMA kit",
-    "after": "your Q-441"
+    "id": "FIVEFIX1",
+    "who": "console / SDK worker",
+    "title": "The critics' five (your yes): fewer clicks, why you lost, a gentler first bout, strikers' dead turns, the range sentence",
+    "after": "TOURNEY1B merged"
    },
    {
     "id": "ANIM30C",
@@ -7548,6 +7567,14 @@
     {
      "text": "16 standing anim pieces (c9)",
      "who": "agent"
+    },
+    {
+     "text": "Gloves per fighter colour (Q-441)",
+     "who": "agent"
+    },
+    {
+     "text": "Knockdowns worth more (Q-440)",
+     "who": "agent"
     }
    ],
    "next": [
@@ -7650,6 +7677,10 @@
     {
      "text": "Your filming: round start, cage",
      "who": "operator"
+    },
+    {
+     "text": "Critics' five, rest (Q-439)",
+     "who": "agent"
     }
    ],
    "session": "S608",

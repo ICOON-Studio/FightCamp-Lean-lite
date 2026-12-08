@@ -555,6 +555,30 @@
    "eta": "4-8 h",
    "title": "First 30 animation pieces, part A: the 16 standing pieces from owned clips",
    "brief": "ops/research/TASK_ANIM30A.md"
+  },
+  "MMAGEAR1B": {
+   "id": "MMAGEAR1B",
+   "status": "running",
+   "seat": "claude-sdk",
+   "agent": "Agent SDK worker, Opus 5.5, API credit $30 (log E:/FightCamp/tmp/mmagear1b_sdk.log)",
+   "worktree": "E:/FightCamp/wt/groundart1",
+   "branch": "mmagear1",
+   "started": "2026-12-08T08:50",
+   "eta": "3-5 h",
+   "title": "MMA kit stage 2: gloves coloured per fighter, edges cleaned, every frame re-rendered",
+   "brief": "ops/research/TASK_MMAGEAR1.md"
+  },
+  "COMEBACK2": {
+   "id": "COMEBACK2",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c10 of S608)",
+   "worktree": "E:/FightCamp/wt/answer2",
+   "branch": "comeback2",
+   "started": "2026-12-08T08:52",
+   "eta": "3-5 h",
+   "title": "Knockdowns worth more, with and without the puncher's chance",
+   "brief": "ops/research/TASK_COMEBACK2.md"
   }
  },
  "codex_budget": {
