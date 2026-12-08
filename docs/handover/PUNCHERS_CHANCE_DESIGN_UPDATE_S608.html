@@ -107,6 +107,7 @@
   <li><b>Knockdowns and the comeback.</b> Today a knockdown is a judges' point and a lost turn, so the puncher's chance rarely turns a bout. Being measured now: the downed man rises with less breath and two strip places; his head is easier to hurt for the round and he loses a Read; the scorer gains momentum and a Read; three knockdowns in a round is a TKO.</li>
   <li><b>Too many clicks.</b> About 6.6 clicks a turn. Being built: the hand on screen, one click a card, his empty turns play themselves, skippable intro and round cards (target 4 clicks).</li>
   <li><b>A new player's first bout.</b> Critics lost most bouts against the thinking bot. Being built: first bout against the simpler bot, a 3-step coach on turn 1, a difficulty setting.</li>
+  <li><b>For you, from the rules check:</b> HIGH_KICK and PUSH attacks have no specialist answer card (with the narrow rule a specialist stops only its first family), so only Basic Cover or the Guard meets them. Add specialists, or keep it as the kickers' edge?</li>
   <li><b>Motion quality.</b> The fighters' waiting motion jumps between unrelated poses (shaky legs, sliding feet), being fixed now. The ground transitions are poses sliding into poses, not recorded technique; the bridge escape is a scramble, not a roll. The 3D fight at UFC 6 quality is the long-term target; 15 of the first 30 animation pieces exist.</li>
 </ol>
 
@@ -146,7 +147,7 @@
 <table>
   <tr><th>Work</th><th>What it delivers</th><th>Status</th></tr>
   <tr><td>Dead turns, round 2 (DEADTURN2)</td><td>Your method: turns split four ways (forced empty / one option / one attack plus real choices / several attacks); two-range cards, a limited hand swap, range as a cost, each alone v LIVE 1.6 on common seeds, same bots, seat swaps, fighter numbers unchanged; two striking bands only if all three fail; the winner becomes TEST 1.8 for the owner</td><td>Running</td></tr>
-  <tr><td>Rules checks (RULECHECK1)</td><td>Your section 4 checks on Rules 1.6: reachability graph, producer / consumer, hidden information (mutation test), the second answer at most once, every refusal says why, determinism; each shown failing on a planted bug</td><td>Running</td></tr>
+  <tr><td>Rules checks (RULECHECK1 + RULEFIX1)</td><td>Your section 4 checks on Rules 1.6 (graph, producer / consumer, hidden information, second answer, refusals, determinism): 19 of 25 at first. Fixed in v0.609.1: his breath bar and the submission-threat answers no longer reveal his hidden card; every greyed answer, fizzle and no-effect names its reason. Graph, second answer (once, only after a Read) and determinism were clean. Now 24 of 25; the last is a tidy-up of unused card fields</td><td>Done</td></tr>
   <tr><td>MMA kit, last 88 runs (MMAGEAR1C)</td><td>Every fighter frame in the MMA kit with corner-colour gloves; merged whole so no bout mixes kits</td><td>Running</td></tr>
 </table>
 <p>Next, in order:</p>

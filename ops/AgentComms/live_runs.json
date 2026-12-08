@@ -84,21 +84,9 @@
    "title": "Dead turns round 2: the four-way turn split, each arm alone v LIVE 1.6 (his designer's method)",
    "brief": "ops/research/TASK_DEADTURN2.md"
   },
-  "RULECHECK1": {
-   "id": "RULECHECK1",
-   "status": "done",
-   "seat": "claude",
-   "agent": "Sonnet 5.5 console worker (PC, tab c3 of S609, main checkout, adds own files only)",
-   "worktree": "E:/FightCamp/Lean",
-   "branch": "main",
-   "started": "2026-12-08T21:20",
-   "eta": "2-4 h",
-   "title": "His designer's checks on Rules 1.6: graph, hidden info, second answer once, every refusal says why",
-   "brief": "ops/research/TASK_RULECHECK1.md"
-  },
   "RULEFIX1": {
    "id": "RULEFIX1",
-   "status": "running",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c6 of S609, main checkout)",
    "worktree": "E:/FightCamp/Lean",
@@ -106,7 +94,8 @@
    "started": "2026-12-08T21:40",
    "eta": "2-4 h",
    "title": "Fix RULECHECK1's findings: two hidden-card leaks, vanishing answers, every reason shown (page + game)",
-   "brief": "ops/research/TASK_RULEFIX1.md"
+   "brief": "ops/research/TASK_RULEFIX1.md",
+   "note": "8dc958c15 v0.609.1: RULECHECK1 19 -> 24/25 (G tidy-up left)"
   }
  },
  "codex_budget": {

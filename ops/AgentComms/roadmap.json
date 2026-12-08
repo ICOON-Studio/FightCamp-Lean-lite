@@ -5666,7 +5666,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-08 21:11 board_sync",
+  "updated": "2026-12-08 21:41 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5949,27 +5949,21 @@
   "working_now": [
    {
     "title": "MMA kit: the last 88 fighter runs, then the whole kit merges at once",
-    "who": "Agent SDK worker, Opus 5.5, API credit $18 (log E:/FightCamp/tmp/mmagear1c_sdk.log)",
-    "started": "2026-12-08T20:55",
+    "who": "Opus 5.5 console worker (PC, tab c7 of S609; the SDK run died in the 21:21 freeze)",
+    "started": "2026-12-08T21:40",
     "run": "MMAGEAR1C"
    },
    {
     "title": "Dead turns round 2: the four-way turn split, each arm alone v LIVE 1.6 (his designer's method)",
-    "who": "Opus 5.5 console worker (PC, tab c2 of S609)",
-    "started": "2026-12-08T20:58",
+    "who": "Opus 5.5 console worker (PC, tab c5 of S609, resumed after the 21:21 freeze)",
+    "started": "2026-12-08T21:40",
     "run": "DEADTURN2"
    },
    {
-    "title": "His designer's checks on Rules 1.6: graph, hidden info, second answer once, every refusal says why",
-    "who": "Sonnet 5.5 console worker (PC, tab c3 of S609, main checkout, adds own files only)",
-    "started": "2026-12-08T21:20",
-    "run": "RULECHECK1"
-   },
-   {
-    "id": "RULEFIX1",
-    "run": "RULEFIX1",
-    "who": "Opus 5.5 console worker (PC, tab c6 of S609)",
-    "title": "Fix RULECHECK1's findings: two hidden-card leaks, vanishing answers, every reason shown"
+    "title": "Fix RULECHECK1's findings: two hidden-card leaks, vanishing answers, every reason shown (page + game)",
+    "who": "Opus 5.5 console worker (PC, tab c6 of S609, main checkout)",
+    "started": "2026-12-08T21:40",
+    "run": "RULEFIX1"
    }
   ],
   "next": [
@@ -6858,6 +6852,16 @@
   },
   "done_recently": [
    {
+    "id": "RULEFIX1",
+    "who": "Opus 5.5 console worker",
+    "title": "His hidden card no longer leaks (breath bar, submission answers); every grey answer and no-effect says why (v0.609.1)"
+   },
+   {
+    "title": "His designer's checks on Rules 1.6: graph, hidden info, second answer once, every refusal says why",
+    "who": "Sonnet 5.5 console worker (PC, tab c3 of S609, main checkout, adds own files only)",
+    "when": "2026-12-08"
+   },
+   {
     "id": "RULECHECK1",
     "who": "Sonnet 5.5 console worker",
     "title": "Checks on Rules 1.6: 19/25 - two hidden-card leaks and missing reasons found (fixing: RULEFIX1)"
@@ -6910,16 +6914,6 @@
    {
     "title": "A Read earns a second answer: the Boxer fix, then page + game",
     "who": "Opus 5.5 console worker (PC, tab c8 of S608, wt/answer2 branch answer3)",
-    "when": "2026-12-08"
-   },
-   {
-    "title": "A small tournament on the fixed build: play, rate, bug-test, improve the decks and the fight",
-    "who": "Agent SDK worker, Opus 5.5, API credit budget $40 (PC, background, log E:/FightCamp/tmp/tourney1_sdk.log)",
-    "when": "2026-12-08"
-   },
-   {
-    "title": "The critics' ten defects, page then game",
-    "who": "Agent SDK worker, Opus 5.5, API credit budget $35 (PC, background, log E:/FightCamp/tmp/reviewfix1_sdk.log, wt/combo1 branch reviewfix1)",
     "when": "2026-12-08"
    }
   ],
@@ -7068,6 +7062,10 @@
    "done_session": [
     {
      "text": "Shaky legs fixed: v0.608.9",
+     "who": "claude"
+    },
+    {
+     "text": "Hidden card leaks fixed: v0.609.1",
      "who": "claude"
     }
    ],
