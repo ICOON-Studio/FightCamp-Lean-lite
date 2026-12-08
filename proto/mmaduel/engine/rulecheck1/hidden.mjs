@@ -10,7 +10,7 @@ import { makeLookahead, makeGreedy } from '../v12/bots.mjs';
 import { publicStrip, kindBand } from '../v12/view.mjs';
 import { staCost } from '../v12/odds.mjs';
 import { snap } from '../../web/duel.mjs';
-import { answerOptions, readOptions, coverGone, blindView } from '../../web/options.mjs';
+import { offerOptions, readOptions, coverGone, blindView } from '../../web/options.mjs';   // RULEFIX1: the page's own offer
 import { cells, leftPanel, rightPanel } from '../../web/turnui.mjs';
 import { logHTML } from '../../web/flog.mjs';
 import { F, pairing, seedOf, hashSeed, makeRng, findings, short } from './load.mjs';
@@ -59,7 +59,7 @@ const mkU = (C, me) => ({ C, R: C.rules, human: me, draft: [], focus: -1, pickT:
 // everything the page shows a defender at this question, each part apart so a difference names itself
 export function pageView(U, q, log, snaps) {
   const st = q.st, d = q.pi, k = q.k, s = snap(st);
-  const opts = q.t === 'react' ? q.opts : answerOptions(st, d, k);
+  const opts = offerOptions(st, d, k);   // RULEFIX1 B: what the page offers (it no longer shows the engine's q.opts)
   const Q = { ...q, opts };
   const ids = (l) => [...new Set(l.map((i) => st.inst[i]))].sort().join(',');
   const atk = st.plan.cards[k].tell === 'ATTACK';
@@ -104,11 +104,11 @@ export function checkHidden(C, { bouts = 24, mk = null, leakPage = null, page = 
         const m = scramble(q.st, me, r);
         const cur = q.st.plan.cards[q.k], sw = m.swapped.find((w) => w.j === q.k);
         const q1 = { ...q, st: m.st };
-        if (sw) { // the engine already took his card's breath: give back the real cost, take the swapped one's
-          const f = m.st.f[1 - me];
-          f.sta = q.st.f[1 - me].sta + staCost(q.st, 1 - me, q.st.C[sw.was]) - staCost(m.st, 1 - me, m.st.C[sw.now]);
+        if (sw) { // the engine already took his card's breath: give back the real cost, take the swapped one's (and its record)
+          const f = m.st.f[1 - me], now = staCost(m.st, 1 - me, m.st.C[sw.now]);
+          f.sta = q.st.f[1 - me].sta + (cur.paid ?? staCost(q.st, 1 - me, q.st.C[sw.was])) - now;
+          m.st.plan.cards[q.k].paid = now;
         }
-        if (q.t === 'react') q1.opts = answerOptions(m.st, me, q.k);
         const U = mkU(C, me);
         const A = pageView(U, q, log.slice(), snaps), B = pageView(U, q1, hideLog(m.st, log, me, q.k, r), snaps);
         if (leakPage) { leakPage(A, q); leakPage(B, q1); }

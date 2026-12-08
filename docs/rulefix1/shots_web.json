@@ -1,0 +1,101 @@
+{
+ "A_breath_hidden": {
+  "cut": [],
+  "log": [
+   "HIS TURN",
+   "HE ATTACK ?"
+  ],
+  "breath": [
+   "0:8",
+   "1:9"
+  ],
+  "engine_sta_after_cost": 7,
+  "paid": 2,
+  "card": "cross"
+ },
+ "A_breath_shown": {
+  "cut": [],
+  "log": [
+   "HIS TURN",
+   "HE Cross head missed (75%) you did not answer",
+   "HE ATTACK ?"
+  ],
+  "breath": [
+   "0:8",
+   "1:7"
+  ]
+ },
+ "C_answers_not_now": {
+  "cut": [],
+  "log": [
+   "HIS TURN",
+   "HE Double Leg open guard your Guard: up (3) your Guard took 1 (a takedown 2 harder) \u00b7 2 left",
+   "HE ATTACK ?"
+  ],
+  "breath": [
+   "0:8",
+   "1:5"
+  ],
+  "not_now": "NOT NOW STEP-OUT on the feet only SPRAWL on the feet only BASIC COVER a second answer needs a Read GUARD a second answer needs a Read"
+ },
+ "D_knockdown_fizzle": {
+  "cut": [],
+  "log": [
+   "HIS TURN",
+   "HE Technical Stand-Up failed (56%)",
+   "HE Step Back fizzled: he was knocked down",
+   "HE Study Him fizzled: he was knocked down"
+  ],
+  "breath": [
+   "0:6",
+   "1:8"
+  ]
+ },
+ "F_study_no_effect": {
+  "cut": [],
+  "log": [
+   "YOUR CONTROL: his escape costs +1 breath",
+   "HE Hip Escape failed (50%)",
+   "HE Study Him no effect: Reads already full",
+   "HE ATTACK ?"
+  ],
+  "breath": [
+   "0:3",
+   "1:4"
+  ]
+ },
+ "B_cover_offered": {
+  "cut": [],
+  "log": [
+   "HE Close Guard closed guard you did not answer",
+   "END OF ROUND 2",
+   "HIS TURN",
+   "HE ATTACK ?"
+  ],
+  "breath": [
+   "0:6",
+   "1:4"
+  ],
+  "offered": [
+   "0",
+   "0"
+  ]
+ },
+ "B_cover_did_nothing": {
+  "cut": [],
+  "log": [
+   "END OF ROUND 2",
+   "HIS TURN",
+   "HE Triangle Choke sub 2/3 you did not answer HIS SUBMISSION THREAT: the submission counts double",
+   "your Basic Cover did nothing: his Submission threat was full: Basic Cover cannot stop a submission"
+  ],
+  "breath": [
+   "0:7",
+   "1:1"
+  ],
+  "ribbon": [
+   "TRIANGLE CHOKE 2/3\nat 3 he taps",
+   "YOUR ANSWER DID NOTHING\nhis Submission threat was full: Basic Cover cannot stop a submission"
+  ]
+ }
+}

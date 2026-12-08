@@ -5,6 +5,7 @@ extends RefCounted
 
 const K := preload("res://scripts/ui/mmaduel/PCKit.gd")
 const W := preload("res://scripts/ui/mmaduel/PCWords.gd")
+const RF := preload("res://scripts/ui/mmaduel/PCRuleFix.gd")   # RULEFIX1 D (taxed cost, knockdowns), F (a card that did nothing)
 const ZW := {"HEAD": "head", "BODY": "body", "LEGS": "legs"}
 
 
@@ -56,7 +57,8 @@ static func lines(log: Array, upto: int, u, snaps = null) -> Array:
 	if snaps == null and u.get("snaps") != null:
 		snaps = u.snaps
 	var out: Array = []
-	var ctx: Dictionary = {"turn": null, "slot": null, "start": null}
+	var ctx: Dictionary = {"turn": null, "slot": null, "start": null, "last": null}   # last: the snapshot before the event now read (RULEFIX1 F)
+	var RR: Dictionary = u.R if u.get("R") != null else u.C.rules
 	var nm := func(id) -> String:
 		return W.nm(C[id]) if C.has(id) else str(id)
 	var n: int = mini(upto, log.size())
@@ -77,6 +79,10 @@ static func lines(log: Array, upto: int, u, snaps = null) -> Array:
 			return
 		if not slot.has("out") and slot.get("cres") != null and slot.cres != "FAIL" and not slot.has("gres"):
 			slot.out = "stopped"
+		if not slot.has("out") and slot.has("p") and slot.get("sn") != null and ctx.last != null:   # RULEFIX1 F
+			var ew: String = RF.empty_why(c, slot.sn.f[slot.p], ctx.last.f[slot.p])
+			if ew != "":
+				slot.out = ew
 		var ans: String = ""
 		if slot.has("react"):
 			ans = ("your " if slot.react.p == H else "his ") + nm.call(slot.react.card) + (" (read)" if slot.react.read else "") + ": " + answer_word(slot, C.get(slot.react.card))
@@ -91,7 +97,7 @@ static func lines(log: Array, upto: int, u, snaps = null) -> Array:
 		elif slot.get("bad", false):
 			res_col = K.DMG
 		var bb: String = who + nm.call(slot.id) + (K.cl(" " + ZW[slot.zone], K.MUT) if slot.zone != null else "")
-		var fz: bool = slot.get("fizz", false)   # the game's result column is 150 px: a fizzle's reason goes on its own line
+		var fz: bool = slot.get("fizz", false) or str(slot.get("out", "")).begins_with("no effect")   # RULEFIX1 F: a "no effect" reason too   # the game's result column is 150 px: a fizzle's reason goes on its own line
 		var right: String = K.cl(slot.out, res_col) if slot.has("out") and not fz else ""
 		var subs: Array = []
 		if fz:
@@ -109,6 +115,7 @@ static func lines(log: Array, upto: int, u, snaps = null) -> Array:
 		return {"id": id if id != null else (x2[0] if x2 != null else "?"), "zone": x2[1] if x2 != null and x2.size() > 1 and x2[1] != "" else null, "k": k}
 	for i in n:
 		var e: Dictionary = log[i]
+		ctx.last = snaps[i - 1] if snaps != null and i > 0 and i - 1 < snaps.size() else null
 		match e.t:
 			"START":
 				ctx.start = e
@@ -127,6 +134,8 @@ static func lines(log: Array, upto: int, u, snaps = null) -> Array:
 			"SLOT":
 				flush.call(false)
 				ctx.slot = slot_at.call(int(e.k), e.card)
+				ctx.slot.p = int(e.p)
+				ctx.slot.sn = snaps[i] if snaps != null and i < snaps.size() else null
 				if ctx.turn != null:
 					ctx.turn.k = int(e.k)
 			"FIZZLE":   # D5: no SLOT comes before a fizzle - the card gets its own line, with why
@@ -137,7 +146,7 @@ static func lines(log: Array, upto: int, u, snaps = null) -> Array:
 				ctx.slot = slot_at.call(k2, e.card)
 				ctx.slot.fizz = true
 				var sn = snaps[i] if snaps != null and i < snaps.size() else null
-				ctx.slot.out = "fizzled: " + W.fizzle_why(C[e.card], str(e.at), sn.range if sn != null else null, int(sn.f[e.p].sta) if sn != null else 99, int(sn.f[e.p].mom) if sn != null else 9)
+				ctx.slot.out = "fizzled: " + W.fizzle_why(C[e.card], str(e.at), sn.range if sn != null else null, int(sn.f[e.p].sta) if sn != null else 99, int(sn.f[e.p].mom) if sn != null else 9, RF.fizzle_extra(RR, sn, int(e.p), C[e.card], H) if sn != null else {"mine": int(e.p) == H})
 			"READ":
 				if ctx.turn != null:
 					ctx.turn.read[int(e.k)] = true
@@ -225,6 +234,7 @@ static func lines(log: Array, upto: int, u, snaps = null) -> Array:
 				open = false
 				break
 			j -= 1
+	ctx.last = snaps[n - 1] if snaps != null and n > 0 and n - 1 < snaps.size() else null
 	flush.call(open)
 	return out
 
@@ -252,6 +262,10 @@ static func render(holder: Control, log: Array, upto: int, u) -> void:
 	for i in range(dr.size() - 1, -1, -1):
 		if dr[i].at <= upto:
 			L.insert(mini(lines(log, dr[i].at, u).size(), L.size()), {"cls": "dlog", "bb": K.cl("you dropped " + str(dr[i].name) + " (your hand holds 7)", K.MUT)})
+	var nt: Array = u.get("notes") if u.get("notes") != null else []   # RULEFIX1 B: an answer his hidden card forbade, after that card's line
+	for i in range(nt.size() - 1, -1, -1):
+		if nt[i].at <= upto:
+			L.insert(mini(lines(log, nt[i].at, u).size(), L.size()), {"cls": "dlog", "bb": K.cl(str(nt[i].text), K.WHY)})
 	for l in L.slice(maxi(0, L.size() - (400 if Hd > 280 and u.get("end_log") else 60))):
 		var bb: String = l.bb
 		for s in l.get("subs", []):

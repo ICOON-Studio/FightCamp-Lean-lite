@@ -320,7 +320,7 @@ static func finish(u, st: Dictionary) -> void:
 	var fin: Dictionary = T4.FINISH.get(str(o0.method), T4.FINISH.DECISION)
 	var win: int = int(o0.winner)
 	var lose: int = -1 if win < 0 else 1 - win
-	var s: Dictionary = u.D.snap(st)
+	var s: Dictionary = u.D.snap(st, u.human)
 	var mid: Vector2 = Vector2(960, 420)
 	if st.ground == null and st.kd == null:
 		mid = (ART.contact_at(s, H, 0, "BODY") + ART.contact_at(s, H, 1, "BODY")) / 2.0

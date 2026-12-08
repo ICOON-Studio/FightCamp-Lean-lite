@@ -19,8 +19,9 @@ import { initHudEdit } from './hudedit.mjs';
 import { initHelp } from './help.mjs';
 import { initMenu } from './menu.mjs';   // S607: intro, main menu, settings, pause (owner: 'build a proper intro/landing/menu')
 import { logHTML } from './flog.mjs';
-import { planOptions, forTarget, targetOpts, repair, cardNumbers, planAP, planSlots, whyNot, targetOf } from './options.mjs';
+import { planOptions, forTarget, targetOpts, repair, cardNumbers, planAP, planSlots, whyNot, targetOf, answerOptions } from './options.mjs';
 import { POS, fizzleWhy, does } from './words.mjs';
+import { fizzleExtra, emptyWhy, refusedWhy } from './rulefix.mjs';   // RULEFIX1: taxed fizzles, empty cards, an answer that did nothing
 import { makeLookahead } from '../engine/v12/bots.mjs';
 import { defaultDiscard } from '../engine/v12/turn.mjs';
 import { cardOf } from '../engine/v12/odds.mjs';
@@ -92,7 +93,7 @@ export async function start(you, him, seed, opts = {}) {
   U.ghost = makeLookahead(hashSeed(seedNum(seed), 'a'));
   U.auto = QS.has('auto') ? U.ghost : null;
   if (!U.gauntlet) history.replaceState(null, '', '?you=' + shortOf(you) + '&him=' + shortOf(him) + '&seed=' + encodeURIComponent(seed) + '&go=1' + (QS.has('auto') ? '&auto=1' : '') + (U.freeze ? '&freeze=1' : '') + (QS.get('rules') ? '&rules=' + encodeURIComponent(QS.get('rules')) : ''));
-  U.shown = 0; U.decor = fresh(); U.draft = []; U.focus = -1; U.pending = null; U.msg = null; U.handOpen = false;
+  U.shown = 0; U.decor = fresh(); U.draft = []; U.focus = -1; U.pending = null; U.refAns = null; U.notes = []; U.msg = null; U.handOpen = false;
   $('#pick').classList.add('hidden'); $('#end').classList.add('hidden'); clearRibbons();
   U.bell = true; U.opening = true; resetBoardFx(); warmArt(you, him);
   await advance(() => U.duel.run());
@@ -133,25 +134,30 @@ export function botAnswer(bot, q) {
 }
 async function onQuestion(q) {
   U.q = q;
-  if (!q) { render(snap(U.duel.st), null); if (U.duel.over) showEnd(); return; }
+  if (!q) { render(snap(U.duel.st, U.human), null); if (U.duel.over) showEnd(); return; }
   const st = q.st;
-  if (U.auto) { render(snap(st), q); await wait(350 / U.speed); return answer(botAnswer(U.auto, q)); }
+  if (U.auto) { render(snap(st, U.human), q); await wait(350 / U.speed); return answer(botAnswer(U.auto, q)); }
   const mine = U.pending && U.pending.act === st.actNo && U.pending.k === q.k;
   if (q.t === 'read') {
     const s = st.plan.cards[q.k];
     // The page stops at the first card of his turn (to Read ahead) and at each attack; elsewhere it goes on by itself.
     if (mine || st.f[q.pi].token <= 0 || (s.tell !== 'ATTACK' && q.k > 0)) return answer(null);
   }
-  if (q.t === 'react' && mine) { const v = U.pending.iid; U.pending = null; return answer(v); }
+  if (q.t === 'react' && mine) { const v = U.pending.iid; U.pending = null; return answerRx(q, v); }
   // FIVEFIX1 item 1: no "drop one" stop - the hand keeps 7, the engine's own pick drops one, said on screen and in the log
   if (q.t === 'discard') { const v = defaultDiscard(st, q.pi); U.drops.push({ at: U.duel.log.length, name: cardOf(st, v).name }); ribbon('DROPPED ' + cardOf(st, v).name.toUpperCase(), 'flat', 0, 'your hand holds ' + st.rules.handLimit, 900); return answer(v); }
   // FIVEFIX1 item 1: his turn with no attack anywhere on his strip plays itself (nothing to answer)
   if (q.t === 'read' && !st.plan.cards.some((x, j) => j >= q.k && x.tell === 'ATTACK')) return answer(null);
   U.pending = null;
   if (q.t === 'commit') { U.draft = []; U.focus = -1; U.pickT = null; U.msg = null; U.handOpen = false; }
-  render(snap(st), q);
+  render(snap(st, U.human), q);
 }
 function answer(v) { if (U.busy) return; return advance(() => U.duel.answer(v)); }
+// RULEFIX1 B: an answer the engine did not take (his hidden card forbade it) is noted and said once his card is shown
+function answerRx(q, v) {
+  if (v != null && !q.opts.includes(v)) U.refAns = { act: q.st.actNo, k: q.k, id: cardOf(q.st, v).id, why: refusedWhy(q.st, q.pi, q.k, v) };
+  return answer(v);
+}
 
 // MMAART2: one hit's effects (impact, sweat, frame, shake, crit number; a knockdown: slow motion + push-in, the crowd's flashes)
 function fireHit(hj) {
@@ -167,7 +173,8 @@ function finishSlot(s) {
   if (!P || D.curK < 0 || !P.cards[D.curK]) return;
   const x = P.cards[D.curK];
   if (D.stamps[x.start]) return;
-  const c = U.C.cards[x.id], f = s.f[P.pi];
+  const c = U.C.cards[x.id], f = s.f[P.pi], none = emptyWhy(c, D.before && D.before.f[P.pi], f);   // RULEFIX1 F
+  if (none) { D.stamps[x.start] = { txt: none.toUpperCase(), cls: 'miss' }; return; }
   const t = c.kind === 'MOVE' ? (c.effect_id ? 'OFF THE CAGE' : s.clinch ? 'CLINCH' : 'RANGE ' + s.range)
     : c.kind === 'RECOVERY' ? '+' + (c.amount || 0) + ' BREATH' : c.kind === 'FEINT' ? 'NOT BITTEN · NEXT +1' : c.kind === 'DISENGAGE' ? 'STOOD UP'
     : c.kind === 'MOMENTUM' ? 'POWERED UP' : ['SETUP', 'SPECIAL'].includes(c.kind) ? 'SET' : 'DONE';
@@ -177,10 +184,16 @@ function finishSlot(s) {
 function apply(ev, s, quiet) {
   let D = U.decor;
   const H = U.human, P = s.plan, at = (k) => (P && P.cards[k] ? P.cards[k].start : -1);
+  const ra = U.refAns;   // RULEFIX1 B: his card is shown now - your answer did nothing (the stamp); at the slot's end the ribbon and a log line say why
+  if (ra && P && s.actNo === ra.act && P.cards[ra.k] && P.cards[ra.k].revealed && !ra.stamped) { ra.stamped = true; D.answers[at(ra.k)] = { id: ra.id, by: H, span: P.cards[ra.k].width, stamp: { txt: 'NO EFFECT', cls: 'bad' } }; }
+  if (ra && ra.stamped && /^(SLOT|END|FIZZLE|ROUND_END|OVER)$/.test(ev.t)) {
+    U.refAns = null; (U.notes || (U.notes = [])).push({ at: U.shown, html: 'your ' + U.C.cards[ra.id].name.replace(' (basic)', '') + ' did nothing: ' + ra.why });
+    if (!quiet) ribbon('YOUR ANSWER DID NOTHING', 'flat', 1, ra.why, 2600);
+  }
   switch (ev.t) {
     case 'START': U.decor = D = fresh(); D.pi = ev.p; if (!quiet && U.bell) sfx('bellStart', 0.8); U.bell = false; break;
     case 'COMMIT': D.pi = ev.p; if (ev.p === H) D.lines = U.goLines || {}; break;
-    case 'SLOT': finishSlot(s); D.cur = at(ev.k); D.curK = ev.k; break;
+    case 'SLOT': finishSlot(s); D.cur = at(ev.k); D.curK = ev.k; D.before = s; break;
     case 'READ': if (!quiet && ev.p !== H) ribbon('HE READ YOUR ' + U.C.cards[ev.card].name.toUpperCase(), 'flat', 1, 'a sure stop if his answer fits', 1300); break;
     case 'REACT': D.answers[at(ev.k)] = { id: ev.card, by: ev.p, span: P.cards[ev.k].width, read: ev.read, stamp: null }; break;
     case 'CONTEST': {
@@ -217,7 +230,7 @@ function apply(ev, s, quiet) {
     case 'FIZZLE': {
       finishSlot(s);
       const k = P ? P.cards.findIndex((x) => x.fizzled && !D.stamps[x.start]) : -1;
-      if (k >= 0) { D.cur = at(k); D.curK = k; D.stamps[D.cur] = { txt: 'FIZZLED · ' + fizzleWhy(U.C.cards[ev.card], ev.at, s.range, s.f[ev.p].sta, s.f[ev.p].mom).toUpperCase(), cls: 'miss' }; }
+      if (k >= 0) { D.cur = at(k); D.curK = k; D.stamps[D.cur] = { txt: 'FIZZLED · ' + fizzleWhy(U.C.cards[ev.card], ev.at, s.range, s.f[ev.p].sta, s.f[ev.p].mom, fizzleExtra(U.R, s, ev.p, U.C.cards[ev.card], H)).toUpperCase(), cls: 'miss' }; }
       break;
     }
     case 'CONTROL_OK': {
@@ -302,7 +315,7 @@ export function render(s, q) {
     const ls = el.querySelector('.flines'); if (ls) ls.scrollTop = ls.scrollHeight;
   }
 }
-const rerender = () => U.q && render(snap(U.q.st), U.q);
+const rerender = () => U.q && render(snap(U.q.st, U.human), U.q);
 
 // ---- building your turn
 function onTarget(t) {
@@ -354,8 +367,12 @@ function onClick(e) {
     if (k === 'read' && q.t === 'read') return answer(+v);
     if (k === 'ans' || k === 'take') {
       const iid = k === 'ans' ? +v : null;
-      if (q.t === 'read') { U.pending = { act: q.st.actNo, k: q.k, iid }; return answer(null); }
-      return answer(iid);
+      if (q.t === 'read') {
+        // RULEFIX1 B: the engine will not ask for an answer it cannot take (his hidden card forbade it): note it here
+        if (iid != null && !answerOptions(q.st, q.pi, q.k).some((i) => q.st.inst[i] === q.st.inst[iid])) U.refAns = { act: q.st.actNo, k: q.k, id: cardOf(q.st, iid).id, why: refusedWhy(q.st, q.pi, q.k, iid) };
+        U.pending = { act: q.st.actNo, k: q.k, iid }; return answer(null);
+      }
+      return answerRx(q, iid);
     }
     if (k === 'goon') return answer(null);
   }
@@ -415,7 +432,7 @@ window.MMA = {
     let q = U.duel.q, n = 0;
     while (q && !pred(q, U.duel) && n++ < max) q = U.duel.answer(botAnswer(U.ghost, q));
     settle(); U.q = q; U.pending = null;
-    if (q) { if (q.t === 'commit') { U.draft = []; U.focus = -1; U.pickT = null; U.msg = null; U.handOpen = false; } render(snap(q.st), q); } else { render(snap(U.duel.st), null); showEnd(); }
+    if (q) { if (q.t === 'commit') { U.draft = []; U.focus = -1; U.pickT = null; U.msg = null; U.handOpen = false; } render(snap(q.st, U.human), q); } else { render(snap(U.duel.st, U.human), null); showEnd(); }
     return q ? q.t : 'over';
   },
   // show the board as it was at log event i, with that event's effect (for stills: freeze keeps the ribbon up)

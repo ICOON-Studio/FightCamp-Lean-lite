@@ -12,6 +12,7 @@ const B := preload("res://scripts/ui/mmaduel/PCBoard.gd")
 const O := preload("res://scripts/rules/mmaduel/MDOdds.gd")
 const KDC := preload("res://scripts/ui/mmaduel/PCKdCost.gd")   # COMEBACK2: 2 places after a knockdown
 const F5 := preload("res://scripts/ui/mmaduel/PCFive.gd")   # FIVEFIX1: the range sentence
+const RF := preload("res://scripts/ui/mmaduel/PCRuleFix.gd")   # RULEFIX1 C: the answer cards you hold that cannot answer now
 
 
 static func _flow(holder: Control) -> VBoxContainer:
@@ -264,15 +265,7 @@ static func _answer_panel(v: Control, holder: Control, u, q) -> void:
 		return
 	var known: bool = s.get("revealed", false)
 	var c = O.card_of(st, s.iid) if known else null
-	var opts: Array = []
-	if q.t == "react":
-		var seen: Dictionary = {}
-		for i in q.opts:
-			if not seen.has(st.inst[i]):
-				seen[st.inst[i]] = true
-				opts.append(i)
-	else:
-		opts = OP.answer_options(st, d, k)
+	var opts: Array = OP.offer_options(st, d, k)   # RULEFIX1 B: never q.opts (the engine's offer reads his hidden card)
 	var gone: String = OP.cover_gone(st, d, k)
 	if known:
 		var kn := Control.new()
@@ -289,6 +282,7 @@ static func _answer_panel(v: Control, holder: Control, u, q) -> void:
 	var why2: String = A3.second_why(st.rules, st.f[d], OP.chain_blocks(st, d, k))   # ANSWER3: the second answer's why
 	if why2 != "" and opts.is_empty():
 		_line(v, why2, 16, K.WHY)
+		_not_now(v, st, d, k, opts)
 		return
 	if gone != "" and tok:
 		_line(v, gone, 16, K.WHY)
@@ -334,6 +328,18 @@ static func _answer_panel(v: Control, holder: Control, u, q) -> void:
 			nums = K.bb(str(gv.fit) + "%", 21, K.TXT) + " fits   " + K.bb("~" + str(gv.full) + "%", 21, K.TXT) + " stops   " + K.cl(", ".join(W.answers(st.rules, rc)), Color("#c3ccd9"))
 		rows.append(opt_row(u, {"card": rc, "n": {}, "basic_tag": rc.get("basic", false)}, "ans:" + str(iid), false, iid == best_a, nums, tipk))
 	_list(v, rows, 3 if known else 4)
+	_not_now(v, st, d, k, opts)
+
+
+## RULEFIX1 C: the answer cards you hold that cannot answer now - the hand's NOT NOW look, each with its reason
+static func _not_now(v: Control, st: Dictionary, d: int, k: int, opts: Array) -> void:
+	if st.f[d].token <= 0:
+		return
+	var parts: Array = []
+	for x in RF.held_off(st, d, k, opts):
+		parts.append(str(x.name).to_upper() + " " + K.cl(x.why, K.WHY))
+	if not parts.is_empty():
+		_line(v, K.bb("NOT NOW", 15, K.WHY) + "  " + "   ".join(parts), 14)
 
 
 static func right(holder: Control, u, s: Dictionary, q) -> void:

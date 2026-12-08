@@ -148,9 +148,12 @@ export const RES = {
 // Why a committed card did nothing when it came up (FIZZLE), in a few plain words (REVIEWFIX1 D5: every fizzle names why).
 // at = where the card's owner was (posOf), range / sta / mom from the snapshot of that moment.
 const GROUNDED = (p) => /_(TOP|BOTTOM)$/.test(p);
-export function fizzleWhy(c, at, range, sta, mom = 9) {
+// RULEFIX1 D: x = rulefix.fizzleExtra (cost = the taxed cost, tax = what added to it, mine = the player's card) - optional
+export function fizzleWhy(c, at, range, sta, mom = 9, x = {}) {
   const src = c.source_positions;
   if (!src.includes(at)) {
+    if (at === 'KNOCKED_DOWN') return x.mine === false ? 'he was knocked down' : x.mine ? 'you were knocked down' : 'knocked down';
+    if (at === 'OVER_DOWNED') return x.mine === false ? 'you were knocked down' : 'he was knocked down';
     const feet = src.some((x) => x === 'STANDING' || x === 'CLINCH'), ground = src.some(GROUNDED);
     if (GROUNDED(at) && !ground) return 'the fight went to the ground';
     if (!GROUNDED(at) && !feet) return 'already back on the feet';
@@ -163,7 +166,8 @@ export function fizzleWhy(c, at, range, sta, mom = 9) {
   if (c.kind === 'MOVE' && c.dir === 'CLOSER') return 'already close';
   if (c.kind === 'MOVE' && c.dir === 'AWAY') return 'already far';
   if ((c.mom || 0) > mom) return 'not enough momentum';
-  if (sta < c.sta) return 'too tired';
+  const cost = x.cost ?? c.sta;
+  if (sta < cost) return cost > c.sta ? 'too tired: ' + (x.tax ? x.tax + ', costs ' : 'costs ') + cost + ', ' + (x.mine === false ? 'he has ' : 'you have ') + sta : 'too tired';
   if ((c.requires_status || []).includes('CAGE_PRESSURE')) return 'not on the cage';
   if (c.kind === 'GROUND' || c.kind === 'ESCAPE') return 'already there';
   return 'too tired or not possible from there';

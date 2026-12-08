@@ -117,6 +117,7 @@ static func slot_begin(st: Dictionary, k: int) -> bool:
 		S.log_ev(st, "FIZZLE", {"p": a, "card": c.id, "at": S.pos_of(st, a)})
 		st.hist.append({"p": a, "card": c.id, "zone": s.zone, "k": k, "tell": s.tell, "timing": s.timing, "at": S.here(st), "r": st.round, "fizzled": true})
 		return false
+	s.paid = cost   # RULEFIX1 A: the screen shows his breath without this cost until the card is shown (PCRuleFix.shown_sta)
 	f.sta -= cost
 	if cost > 0:
 		f.spent = true

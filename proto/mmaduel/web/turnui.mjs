@@ -9,6 +9,8 @@ import { cardFace } from './board.mjs';
 import { soundOn } from './sound.mjs';   // MMAART1: the SOUND button
 import { TARGET, ZONE, FAM, POS, POS_TIP, RES, does, answers } from './words.mjs';
 import { ansState, secondWhy, counterHTML, answerTip } from './answer3.mjs';   // ANSWER3: a Read earns a second answer
+import { offerOptions } from './options.mjs';   // RULEFIX1 B: the offer from public information only
+import { heldOff } from './rulefix.mjs';        // RULEFIX1 C: an answer card you hold that cannot answer now says why
 import { placesOf } from './kdcost.mjs';   // COMEBACK2: 2 places on the turn after a knockdown (TEST 1.5kd)
 import { rangeSentence, DIFF } from './fivefix.mjs';   // FIVEFIX1: the range sentence
 
@@ -96,7 +98,7 @@ function handPanel(U, st, pi) {
   }
   const full = !opts.length && U.draft.length;
   return '<div class="ptitle">YOUR HAND <small>click a card: it goes on your strip</small></div>' + (full ? '<div class="pwhy">Your strip is full: GO.</div>' : list(rows))
-    + (off.length ? '<div class="hoff"><b>NOT NOW</b> ' + off.join('') + '</div>' : '') + (ans.length ? '<div class="hoff ans"><b>ANSWERS</b> ' + ans.join(', ') + '</div>' : '');
+    + (off.length ? '<div class="hoff"><b>NOT NOW</b> ' + off.join(' ') + '</div>' : '') + (ans.length ? '<div class="hoff ans"><b>ANSWERS</b> ' + ans.join(', ') + '</div>' : '');
 }
 function leftPanel0(U, s, q) {
   if (!q) return '<div class="ptitle">' + (s.over ? 'FIGHT OVER' : s.active === U.human ? 'YOUR CARDS PLAY OUT' : 'HIS CARDS PLAY OUT') + '</div><div class="pnote">Space: faster</div>';
@@ -142,7 +144,7 @@ function answerPanel(U, q) {
   const readLine = rd.length ? '<div class="readline" data-tip="res:READ"><span class="eyei"></span>READ: click a ? above to see his card <b>' + st.f[d].reads + ' left</b>' + earnNote + '</div>'
     + (U.hints && earnNote && A.used >= 1 ? '<div class="pnote a3hint">HINT: your answer is used - Read a ? to open a second one for this attack</div>' : '') : '';
   if (!atk) return head + '<div class="pnote">Nothing to answer here. GO ON, or Read a later ? first.</div>' + readLine;
-  const known = s.revealed, c = known ? cardOf(st, s.iid) : null, opts = q.t === 'react' ? [...new Set(q.opts.map((i) => st.inst[i]))].map((id) => q.opts.find((i) => st.inst[i] === id)) : answerOptions(st, d, k);
+  const known = s.revealed, c = known ? cardOf(st, s.iid) : null, opts = offerOptions(st, d, k);   // RULEFIX1 B: never q.opts (the engine's offer reads his hidden card)
   const gone = coverGone(st, d, k);
   const intro = known ? '<div class="pknown">' + cardFace(c) + '<div><b>HIS ' + c.name.toUpperCase() + '</b> <small>' + (FAM[familyOf(c, s.zone)] || '') + '</small><br>' + hisOdds(st, opp(d), c, s.zone) + ' if you take it</div></div>' : '<div class="pnote">You cannot see the card. Answer blind, Read it, or take it.</div>';
   // S607 HINT: the answer that stops most (a sure stop first, a wrong answer never), named only with HINT on
@@ -168,10 +170,13 @@ function answerPanel(U, q) {
   });
   const tok = st.f[d].token > 0, why2 = secondWhy(st.rules, st.f[d], chainBlocks(st, d, k));   // ANSWER3: the second answer's why
   const second = A.on && A.used >= 1 && rows.length ? '<div class="pnote a3sec">SECOND ANSWER · earned by your Read</div>' : '';
-  if (why2 && !rows.length) return head + intro + readLine + '<div class="pwhy">' + why2 + '</div>';
-  return head + intro + readLine + (gone && tok ? '<div class="pwhy">' + gone + '</div>' : '') + second + (tok ? list(rows, known ? 3 : 4) : '<div class="pwhy">ANSWER USED this turn</div>');
+  const off = tok ? notNow(heldOff(st, d, k, opts)) : '';   // RULEFIX1 C
+  if (why2 && !rows.length) return head + intro + readLine + '<div class="pwhy">' + why2 + '</div>' + off;
+  return head + intro + readLine + (gone && tok ? '<div class="pwhy">' + gone + '</div>' : '') + second + (tok ? list(rows, known ? 3 : 4) + off : '<div class="pwhy">ANSWER USED this turn</div>');
 }
 
+// RULEFIX1 C: the answer cards you hold that cannot answer now - the hand's NOT NOW look, each with its reason
+const notNow = (l) => (l.length ? '<div class="hoff ansoff"><b>NOT NOW</b> ' + l.map((x) => '<span data-tip="card:' + x.id + '">' + x.name.toUpperCase() + ' <i>' + x.why + '</i></span>').join(' ') + '</div>' : '');   // a space between the reasons: the line wraps instead of running out of the panel
 // His card's numbers against you at this moment (oddsFor on the live state, the resolver's own function).
 export function hisOdds(st, a, c, zone) {
   const od = oddsFor(st, a, c, zone);

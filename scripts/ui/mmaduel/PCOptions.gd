@@ -210,7 +210,15 @@ static func why_not(st: Dictionary, pi: int, plan: Array, iid: int) -> String:
 		return "once a round"
 	if c.get("once_fight", false) and f.onceFight.has(c.id):
 		return "once a fight"
-	var p: Dictionary = projections(st, pi, plan)[0]
+	# RULEFIX1 E: read it where the fight goes on (the success projection can end it: a KO ahead leaves no reason there)
+	var pp: Array = projections(st, pi, plan)
+	var p: Dictionary = pp[0]
+	for x2 in pp:
+		if x2.over == null:
+			p = x2
+			break
+	if p.over != null:
+		return "the strip can end the fight first"
 	var at: String = S.pos_of(p, pi)
 	# REVIEWFIX1 D6: these reasons are read where the strip leaves you, so with cards on the strip they say so
 	var r: String = _why_place(p, pi, c, at)
@@ -400,9 +408,28 @@ static func answer_options(st: Dictionary, d: int, k = null) -> Array:
 	return out
 
 
-## why Basic Cover is not offered at this slot, or ""
+## RULEFIX1 B: what the screen OFFERS - from public information only. While his card is hidden, an answer his card alone would forbid
+## (Basic Cover against a full-threat submission) is still offered: picked, it does nothing and says why once his card is shown
+## (PCRuleFix.refused_why). answer_options stays the engine's own offer (the bots, the tests).
+static func offer_options(st: Dictionary, d: int, k: int) -> Array:
+	if st.plan == null or k >= st.plan.cards.size() or st.plan.cards[k].get("revealed", false) or st.f[d].token <= 0:
+		return answer_options(st, d, k)
+	var opts: Array = SIG.sig_opts(st, d, {"kind": "HIDDEN"}, SL.react_options(st, d))
+	if A2.on(st) and not opts.is_empty():
+		opts = A2.filter(st, d, opts, O.card_of(st, st.plan.cards[k].iid))
+	var seen: Dictionary = {}
+	var out: Array = []
+	for iid in opts:
+		var id: String = st.inst[iid]
+		if not seen.has(id):
+			seen[id] = true
+			out.append(iid)
+	return out
+
+
+## why Basic Cover is not offered at this slot, or "" - RULEFIX1 B: only once his card is shown (before that it names his card)
 static func cover_gone(st: Dictionary, d: int, k: int) -> String:
-	if st.f[d].token <= 0 or st.plan == null or k >= st.plan.cards.size():
+	if st.f[d].token <= 0 or st.plan == null or k >= st.plan.cards.size() or not st.plan.cards[k].get("revealed", false):
 		return ""
 	if A2.on(st) and A2.used(st, d) >= 1:
 		return ""   # ANSWER3: a second answer says its own why (PCAnswer3.second_why)

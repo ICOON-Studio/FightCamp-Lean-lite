@@ -88,6 +88,7 @@ func _main() -> void:
 	await load("res://tests/mmaduel_screen_fix1.gd").new().run(self)   # REVIEWFIX1 (S608): the REVIEW608 defects
 	await load("res://tests/mmaduel_screen_ff1.gd").new().run(self)   # FIVEFIX1 (S608): the critics' five fixes
 	IDLE.run(self)
+	await load("res://tests/mmaduel_rulefix_checks.gd").new().run(self)   # RULEFIX1 (S609): RULECHECK1's findings on the game
 	print("MMADUEL SCREEN: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures > 0 else 0)
 

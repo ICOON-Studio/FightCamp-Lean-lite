@@ -150,6 +150,9 @@ static func on_act(u, a: String) -> void:
 		if k == "ans" or k == "take":
 			var iid = int(v) if k == "ans" else null
 			if q.t == "read":
+				# RULEFIX1 B: the engine will not ask for an answer it cannot take (his hidden card forbade it): note it here
+				if iid != null and not OP.answer_options(q.st, q.pi, q.k).any(func(i): return q.st.inst[i] == q.st.inst[iid]):
+					u.ref_ans = {"act": q.st.actNo, "k": q.k, "id": q.st.inst[iid], "why": preload("res://scripts/ui/mmaduel/PCRuleFix.gd").refused_why(q.st, q.pi, q.k, iid)}
 				u.pending = {"act": q.st.actNo, "k": q.k, "iid": iid}
 				u.answer(null)
 				return

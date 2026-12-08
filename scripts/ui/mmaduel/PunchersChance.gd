@@ -16,6 +16,7 @@ const PCArena := preload("res://scripts/ui/mmaduel/PCArena.gd")
 const PCFront := preload("res://scripts/ui/mmaduel/PCFront.gd")
 const PLAY := preload("res://scripts/ui/mmaduel/PCPlay.gd")
 const A3 := preload("res://scripts/ui/mmaduel/PCAnswer3.gd")   # ANSWER3: the answer shields
+const RF := preload("res://scripts/ui/mmaduel/PCRuleFix.gd")   # RULEFIX1 B: an answer his hidden card forbade
 
 const PCStage := preload("res://scripts/ui/mmaduel/PCStage.gd")
 const PCFx := preload("res://scripts/ui/mmaduel/PCFx.gd")
@@ -116,7 +117,7 @@ func set_rules(key: String) -> void:
 func relayout() -> void:
 	LY.apply(holders, layout, v15)
 	if st != null:
-		render(snaps[mini(shown, snaps.size()) - 1] if shown > 0 and not snaps.is_empty() else D.snap(st), q)
+		render(snaps[mini(shown, snaps.size()) - 1] if shown > 0 and not snaps.is_empty() else D.snap(st, human), q)
 
 
 # ---- the bout
@@ -131,7 +132,7 @@ func start(you: String, him: String, seed_s: String, g: Dictionary = {}) -> void
 	names = [C.fighters[you].name, g.opp.name if g.has("opp") else C.fighters[him].name]
 	var n: int = int(seed_s) if seed_s.is_valid_int() else MDRng.hash_seed([seed_s])
 	snaps = []
-	var hook := func(s: Dictionary): snaps.append(D.snap(s))
+	var hook := func(s: Dictionary): snaps.append(D.snap(s, human))   # RULEFIX1 A: his unshown card's breath stays hidden
 	if g.is_empty():
 		gaunt = null if gaunt != null and gaunt.scene != "bout" else gaunt
 	st = preload("res://scripts/rules/mmaduel/MDRun.gd").new_bout(tune, g.run, g.opp, n, hook) if g.has("run") else MDRules.new_bout(tune, you, him, n, hook)
@@ -149,6 +150,8 @@ func start(you: String, him: String, seed_s: String, g: Dictionary = {}) -> void
 	draft = []
 	focus = -1
 	pending = null
+	ref_ans = null
+	notes = []
 	msg = null
 	hand_open = false
 	pick_t = ""
@@ -204,6 +207,8 @@ func _bots_until_human() -> void:
 func answer(v) -> void:
 	if busy or q == null:
 		return
+	if q.t == "react" and v != null and not q.opts.has(int(v)):   # RULEFIX1 B: the engine will not take it - say why once his card is shown
+		ref_ans = {"act": st.actNo, "k": q.k, "id": st.inst[int(v)], "why": RF.refused_why(st, q.pi, q.k, int(v))}
 	human_answers.append([q.t, v])
 	var err: String = _submit(q.t, human, v)
 	if err != "":
@@ -235,12 +240,12 @@ func _done_playing() -> void:
 func on_question(qq) -> void:
 	q = qq
 	if q == null:
-		render(D.snap(st), null)
+		render(D.snap(st, human), null)
 		if st.over != null:
 			show_end()
 		return
 	if auto:
-		render(D.snap(st), q)
+		render(D.snap(st, human), q)
 		answer(ghost.answer(st, MDRules.pending(st)))
 		return
 	var mine: bool = pending != null and pending.act == st.actNo and pending.k == q.k
@@ -278,7 +283,7 @@ func on_question(qq) -> void:
 		pick_t = ""
 		msg = null
 		hand_open = false
-	render(D.snap(st), q)
+	render(D.snap(st, human), q)
 
 
 # ---- drawing one moment
@@ -322,7 +327,7 @@ func render(s: Dictionary, qq) -> void:
 
 func rerender() -> void:
 	if q != null:
-		render(D.snap(st), q)
+		render(D.snap(st, human), q)
 
 
 # ---- the parts call these
@@ -350,7 +355,7 @@ func step_until(pred: Callable, mx: int = 3000) -> String:
 		msg = null
 		hand_open = false
 	_log_upto = -1
-	render(D.snap(st), q)
+	render(D.snap(st, human), q)
 	if q == null and st.over != null:
 		show_end()
 	return q.t if q != null else "over"

@@ -11,6 +11,7 @@ import { snap } from '../../web/duel.mjs';
 import { planOptions, whyNot, answerOptions } from '../../web/options.mjs';
 import { leftPanel } from '../../web/turnui.mjs';
 import { fizzleWhy } from '../../web/words.mjs';
+import { fizzleExtra, costShown } from '../../web/rulefix.mjs';   // RULEFIX1 D: the page's own taxed cost (cross-checked below)
 import { logLines } from '../../web/flog.mjs';
 import { pairing, seedOf, hashSeed, findings } from './load.mjs';
 import { makeLookahead, makeRandom } from '../v12/bots.mjs';
@@ -32,7 +33,7 @@ export function trueCause(st, a, c) {
   return 'other';
 }
 const SAYS = {
-  position: /ground|back on the feet|clinch|position changed|fight moved/, range: /out of range/, 'pinned on the cage': /cage/, 'not on the cage': /cage/,
+  position: /ground|back on the feet|clinch|position changed|fight moved|knocked down/, range: /out of range/, 'pinned on the cage': /cage/, 'not on the cage': /cage/,
   'already close': /already close/, 'already far': /already far/, 'nowhere to go': /already there|position/, momentum: /momentum/, breath: /tired/,
 };
 const VAGUE = /^(not now|the fight moved|too tired or not possible from there)?$/;
@@ -66,8 +67,11 @@ export function checkRefusals(C, { bouts = 600, why = whyNot, fizz = fizzleWhy }
       if (ev.t === 'SLOT') open = { c: C.cards[ev.card], p: ev.p, before: state(st, ev.p), at: this.length - 1 };
       if (ev.t === 'FIZZLE') {
         const c = C.cards[ev.card], cause = trueCause(st, ev.p, c);
-        const said = fizz(c, ev.at, st.range, st.f[ev.p].sta, st.f[ev.p].mom);
+        const sn = snap(st), x = fizzleExtra(st.rules, sn, ev.p, c, 0);
+        const said = fizz(c, ev.at, st.range, st.f[ev.p].sta, st.f[ev.p].mom, x);
         n.fizzles++;
+        // RULEFIX1 (a gained case): the cost the page reads from its snapshot is the engine's own
+        if (costShown(st.rules, sn, ev.p, c) !== staCost(st, ev.p, c)) out.add('fizzle cost on the page differs from the engine', ev.card + ': page ' + costShown(st.rules, sn, ev.p, c) + ', engine ' + staCost(st, ev.p, c), 'FIZZLE', i);
         if (!said || VAGUE.test(said)) out.add('fizzle with no real reason', ev.card + ' at ' + ev.at + ': engine cause "' + cause + '", page says "' + (said || '') + '"', 'FIZZLE', i);
         else if (SAYS[cause] && !SAYS[cause].test(said)) out.add('fizzle reason names the wrong cause', ev.card + ': engine cause "' + cause + '", page says "' + said + '"', 'FIZZLE', i);
       }

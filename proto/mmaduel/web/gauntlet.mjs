@@ -22,7 +22,8 @@ class GDuel extends Duel {
     const cur = [0, 0], st = createMatch(this.C, this.fa, this.fb, this.seed, {});
     R.applyBoosters(st, 1, this.boosters);
     const snaps = [], log = [];
-    log.push = function (e) { Array.prototype.push.call(this, e); snaps.push(snap(st)); return this.length; };
+    const me = this.human;   // RULEFIX1 A
+    log.push = function (e) { Array.prototype.push.call(this, e); snaps.push(snap(st, me)); return this.length; };
     st.log = log;
     const ctl = [0, 1].map((s) => this.seat(s, cur));
     this.q = null;

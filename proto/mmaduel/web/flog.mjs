@@ -3,6 +3,7 @@
 // men). Built only from the engine's own event log up to what the page has shown; it adds no rule.
 // One line a card: who, the card, where it went, his answer (or why there was none), what came of it.
 import { POS, fizzleWhy } from './words.mjs';
+import { fizzleExtra, emptyWhy } from './rulefix.mjs';   // RULEFIX1 D (taxed cost, knockdowns), F (a card that did nothing)
 
 const ZW = { HEAD: 'head', BODY: 'body', LEGS: 'legs' };
 const esc = (t) => String(t).replace(/</g, '&lt;');
@@ -40,7 +41,7 @@ export function answerWord(slot, rc) {
 }
 export function logLines(log, upto, U, snaps = U.duel && U.duel.snaps) {
   const H = U.human, C = U.C.cards, out = [];
-  let turn = null, slot = null, start = null;
+  let turn = null, slot = null, start = null, last = null;   // last: the snapshot before the event now read (RULEFIX1 F)
   const nm = (id) => (C[id] ? C[id].name.replace(' (basic)', '') : id);
   const n = Math.min(upto, log.length);
   const flush = (open) => {
@@ -53,6 +54,7 @@ export function logLines(log, upto, U, snaps = U.duel && U.duel.snaps) {
       slot = null; return;
     }
     if (!slot.out && slot.cres && slot.cres !== 'FAIL' && !slot.gres) slot.out = 'stopped';
+    if (!slot.out && slot.p != null && slot.sn && last) slot.out = emptyWhy(c, slot.sn.f[slot.p], last.f[slot.p]);   // RULEFIX1 F
     let ans = '';
     if (slot.react) ans = (slot.react.p === H ? 'your ' : 'his ') + nm(slot.react.card) + (slot.react.read ? ' (read)' : '') + ': ' + answerWord(slot, C[slot.react.card]);
     else if (atk && turn && !slot.fizz) ans = turn.answered ? (mine ? 'no answer: he had used his answer' : 'no answer: you had used your answer')
@@ -67,6 +69,7 @@ export function logLines(log, upto, U, snaps = U.duel && U.duel.snaps) {
   const slotAt = (k, id) => { const x = turn && turn.cards[k]; return { id: id || (x ? x[0] : '?'), zone: x && x[1] ? x[1] : null, k }; };
   for (let i = 0; i < n; i++) {
     const e = log[i];
+    last = snaps && i > 0 ? snaps[i - 1] : null;
     switch (e.t) {
       case 'START': start = e; break;
       case 'COMMIT': {
@@ -78,13 +81,13 @@ export function logLines(log, upto, U, snaps = U.duel && U.duel.snaps) {
         out.push({ cls: 'turn ' + (mine ? 'you' : 'him'), html: (mine ? 'YOUR TURN' : 'HIS TURN') + (turn.cards.length ? '' : ' · passed' + dry) });
         break;
       }
-      case 'SLOT': flush(); slot = slotAt(e.k, e.card); if (turn) turn.k = e.k; break;
+      case 'SLOT': flush(); slot = slotAt(e.k, e.card); slot.p = e.p; slot.sn = snaps && snaps[i]; if (turn) turn.k = e.k; break;
       case 'FIZZLE': {   // D5: no SLOT comes before a fizzle - the card gets its own line, with why
         flush();
         const k = turn ? turn.k + 1 : 0; if (turn) turn.k = k;
         slot = slotAt(k, e.card); slot.fizz = true;
         const sn = snaps && snaps[i];
-        slot.out = 'fizzled: ' + fizzleWhy(C[e.card], e.at, sn ? sn.range : null, sn ? sn.f[e.p].sta : 99, sn ? sn.f[e.p].mom : 9);
+        slot.out = 'fizzled: ' + fizzleWhy(C[e.card], e.at, sn ? sn.range : null, sn ? sn.f[e.p].sta : 99, sn ? sn.f[e.p].mom : 9, sn ? fizzleExtra(U.R || U.C.rules, sn, e.p, C[e.card], H) : { mine: e.p === H });
         break;
       }
       case 'READ': if (turn) turn.read.add(e.k); break;
@@ -115,6 +118,7 @@ export function logLines(log, upto, U, snaps = U.duel && U.duel.snaps) {
   // the trailing card is still open (his question pending) when nothing but a Read / the answer prompt follows its SLOT
   let open = !!slot && !slot.fizz;
   if (open) for (let i = n - 1; i >= 0 && log[i].t !== 'SLOT'; i--) if (!PENDING.has(log[i].t) && !(log[i].t === 'METER' && log[i].why === 'read')) { open = false; break; }   // ANSWER3: a Read's chain link is pending too
+  last = snaps && n > 0 ? snaps[n - 1] : null;
   flush(open);
   return out;
 }
@@ -122,6 +126,8 @@ export function logHTML(log, upto, U, keep = 60) {
   const L = logLines(log, upto, U);
   // FIVEFIX1: the cards the hand dropped (the page plays the engine's own discard pick), each at its place in the log
   for (const d of (U && U.drops ? U.drops : []).filter((x) => x.at <= upto).reverse()) L.splice(logLines(log, d.at, U).length, 0, { cls: 'dlog', html: 'you dropped ' + d.name + ' (your hand holds 7)' });
+  // RULEFIX1 B: an answer his hidden card forbade - the line after that card's line
+  for (const d of (U && U.notes ? U.notes : []).filter((x) => x.at <= upto).reverse()) L.splice(logLines(log, d.at, U).length, 0, { cls: 'dlog', html: esc(d.html) });
   L.splice(0, Math.max(0, L.length - keep));
   return '<div class="ftitle" data-tip="res:FLOG">FIGHT LOG</div><div class="flines">' + L.map((l) => '<div class="fl ' + l.cls + '">' + l.html + '</div>').join('') + '</div>';
 }

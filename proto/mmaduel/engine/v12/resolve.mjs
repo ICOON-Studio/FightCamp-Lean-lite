@@ -269,6 +269,7 @@ export function resolveSlot(st, ctl, k) {
     st.hist.push({ p: a, card: c.id, zone: s.zone, k, tell: s.tell, timing: s.timing, at: here(st), r: st.round, fizzled: true });
     return;
   }
+  s.paid = cost; // RULEFIX1 A: the page shows his breath without this cost until the card is shown (web/rulefix.mjs shownSta)
   f.sta -= cost; if (cost > 0) f.spent = true;
   if (st.rules.sigStyle) sigPaid(st, a, c); // SIGNATURE1: a step / escape taxed by his meter
   if (c.cb && CB.on(st)) CB.fired(st, a, c); // COMEBACK1: one use spent

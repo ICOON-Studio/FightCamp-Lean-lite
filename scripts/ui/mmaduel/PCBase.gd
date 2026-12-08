@@ -58,6 +58,8 @@ var hints := false
 var hand_open := false
 var msg = null
 var pending = null
+var ref_ans = null   # RULEFIX1 B: an answer the engine did not take (his hidden card forbade it), said once his card is shown
+var notes: Array = []   # RULEFIX1 B: the log lines it leaves ({at, text})
 var busy := false
 var q = null
 var go_lines: Dictionary = {}
@@ -317,7 +319,7 @@ func gauntlet_open(fid: String) -> void:
 
 func rerender() -> void:
 	if q != null:
-		render(D.snap(st), q)
+		render(D.snap(st, human), q)
 
 
 ## the screen's own (PunchersChance overrides both)

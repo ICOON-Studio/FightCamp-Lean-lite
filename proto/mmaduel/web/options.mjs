@@ -121,7 +121,9 @@ export function whyNot(st, pi, plan, iid) {
   if (planSlots(st, plan) + width(c) > placesOf(st, pi)) return placesOf(st, pi) < st.rules.slots ? 'knocked down: 2 places' : 'no slot left';
   if (c.once_round && f.onceRound.includes(c.id)) return 'once a round';
   if (c.once_fight && f.onceFight.includes(c.id)) return 'once a fight';
-  const p = projections(st, pi, plan)[0], at = posOf(p, pi);
+  // RULEFIX1 E: read it where the fight goes on (the success projection can end it: a KO ahead leaves no reason there)
+  const PP = projections(st, pi, plan), p = PP.find((x) => !x.over) || PP[0], at = posOf(p, pi);
+  if (p.over) return 'the strip can end the fight first';
   // REVIEWFIX1 D6: these reasons are read where the strip leaves you, so with cards on the strip they say so
   const r = whyPlace(p, pi, c, at);
   return r ? r + (plan.length && STRIP_MOVES.test(r) ? ' after strip' : '') : 'not now';
@@ -213,9 +215,23 @@ export function answerOptions(st, d, k = null) {
   for (const iid of opts) { const id = st.inst[iid]; if (!seen.has(id)) { seen.add(id); out.push(iid); } }
   return out;
 }
-// V15MIX1: why Basic Cover is not offered at this slot (every no-effect says why), or null
+// RULEFIX1 B: what the page OFFERS - built from public information only. While his card is hidden, an answer that his card
+// alone would forbid (Basic Cover against a full-threat submission) is still offered: picked, it does nothing and says why
+// once his card is shown (rulefix.refusedWhy). answerOptions stays the engine's own offer (the bots, check_web).
+const HIDDEN = { kind: 'HIDDEN', family: null };
+export function offerOptions(st, d, k) {
+  const s = st.plan && st.plan.cards[k];
+  if (!s || s.revealed || st.f[d].token <= 0) return answerOptions(st, d, k);
+  const seen = new Set(), out = [];
+  let opts = sigOpts(st, d, HIDDEN, reactOptions(st, d));
+  if (A2.on(st) && opts.length) opts = A2.filter(st, d, opts, cardOf(st, s.iid));
+  for (const iid of opts) { const id = st.inst[iid]; if (!seen.has(id)) { seen.add(id); out.push(iid); } }
+  return out;
+}
+// V15MIX1: why Basic Cover is not offered at this slot (every no-effect says why), or null. RULEFIX1 B: only once his card
+// is shown (a Read) - before that the message would name his hidden submission.
 export function coverGone(st, d, k) {
-  if (st.f[d].token <= 0 || !st.plan || !st.plan.cards[k]) return null;
+  if (st.f[d].token <= 0 || !st.plan || !st.plan.cards[k] || !st.plan.cards[k].revealed) return null;
   if (A2.on(st) && A2.used(st, d) >= 1) return null; // ANSWER3: a second answer says its own why (answer3.mjs secondWhy)
   const raw = reactOptions(st, d), opts = answerOptions(st, d, k), bc = (l) => l.some((i) => st.inst[i] === 'basic_cover');
   return bc(raw) && !bc(opts) ? 'NO BASIC COVER: his Submission threat is full - only a real answer card stops this one' : null;

@@ -88,8 +88,16 @@ static func _grounded(p: String) -> bool:
 	return p.ends_with("_TOP") or p.ends_with("_BOTTOM")
 
 
-static func fizzle_why(c: Dictionary, at: String, rng, sta: int, mom: int = 9) -> String:
+## RULEFIX1 D: ex = PCRuleFix.fizzle_extra (cost = the taxed cost, tax = what added to it, mine = the player's card) - optional
+static func fizzle_why(c: Dictionary, at: String, rng, sta: int, mom: int = 9, ex: Dictionary = {}) -> String:
 	var src: Array = c.source_positions
+	var mine = ex.get("mine")
+	var his: bool = typeof(mine) == TYPE_BOOL and not mine   # his card (mine false); null = nobody's view
+	var yours: bool = typeof(mine) == TYPE_BOOL and mine
+	if not src.has(at) and at == "KNOCKED_DOWN":
+		return "he was knocked down" if his else ("you were knocked down" if yours else "knocked down")
+	if not src.has(at) and at == "OVER_DOWNED":
+		return "you were knocked down" if his else "he was knocked down"
 	if not src.has(at):
 		var feet: bool = src.has("STANDING") or src.has("CLINCH")
 		var ground: bool = false
@@ -117,8 +125,12 @@ static func fizzle_why(c: Dictionary, at: String, rng, sta: int, mom: int = 9) -
 		return "already far"
 	if int(c.get("mom", 0) if c.get("mom") else 0) > mom:
 		return "not enough momentum"
-	if sta < int(c.sta):
-		return "too tired"
+	var cost: int = int(ex.get("cost", c.sta))
+	if sta < cost:
+		if cost <= int(c.sta):
+			return "too tired"
+		var tax = ex.get("tax")
+		return "too tired: " + (str(tax) + ", costs " if tax != null else "costs ") + str(cost) + ", " + ("he has " if his else "you have ") + str(sta)
 	if (c.get("requires_status", []) if c.get("requires_status") != null else []).has("CAGE_PRESSURE"):
 		return "not on the cage"
 	if c.kind == "GROUND" or c.kind == "ESCAPE":

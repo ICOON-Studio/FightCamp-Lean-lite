@@ -1,0 +1,30 @@
+{
+ "A_breath_hidden": {
+  "bad": [],
+  "over": []
+ },
+ "A_breath_shown": {
+  "bad": [],
+  "over": []
+ },
+ "B_cover_did_nothing": {
+  "bad": [],
+  "over": []
+ },
+ "B_cover_offered": {
+  "bad": [],
+  "over": []
+ },
+ "C_answers_not_now": {
+  "bad": [],
+  "over": []
+ },
+ "D_knockdown_fizzle": {
+  "bad": [],
+  "over": []
+ },
+ "F_study_no_effect": {
+  "bad": [],
+  "over": []
+ }
+}

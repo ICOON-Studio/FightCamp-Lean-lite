@@ -8,12 +8,14 @@ const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
 const W := preload("res://scripts/ui/mmaduel/PCWords.gd")
 const TX := preload("res://scripts/ui/mmaduel/PCText.gd")
 const KDC := preload("res://scripts/ui/mmaduel/PCKdCost.gd")   # COMEBACK2: knockdowns worth more
+const RF := preload("res://scripts/ui/mmaduel/PCRuleFix.gd")   # RULEFIX1: shown breath, taxed fizzles, empty cards, refused answers
 
 
-static func snap(st: Dictionary) -> Dictionary:
+## viewer = the player's seat (-1: hide every unshown card's cost - RULEFIX1 A); id / sw feed PCRuleFix.cost_shown
+static func snap(st: Dictionary, viewer: int = -1) -> Dictionary:
 	var fs: Array = []
 	for f in st.f:
-		fs.append({"head": f.head, "body": f.body, "legs": f.legs, "sta": f.sta, "fat": f.fat, "mom": f.mom, "reads": f.reads, "token": f.token, "a2n": int(f.get("a2n", 0)), "a2read": bool(f.get("a2read", false)),
+		fs.append({"id": f.id, "sw": bool(f.arm.get("switchDisc", false)), "head": f.head, "body": f.body, "legs": f.legs, "sta": RF.shown_sta(st, f.idx, viewer), "fat": f.fat, "mom": f.mom, "reads": f.reads, "token": f.token, "a2n": int(f.get("a2n", 0)), "a2read": bool(f.get("a2read", false)),
 			"hand": f.hand.size(), "draw": f.draw.size(), "limp": S.limping(f), "at": S.pos_of(st, f.idx), "focus": f.focus, "sureCrit": f.sureCrit,
 			"legsMax": f.legsMax, "exposed": bool(f.exposed), "offBal": bool(f.offBal), "chop": f.get("chop", 0), "ribPen": f.get("ribPen", 0),
 			"combo": f.get("combo", 0), "gN": int(f.get("gN", 0)), "gZ": f.get("gZ"),
@@ -50,6 +52,10 @@ static func finish_slot(u, s: Dictionary) -> void:
 	if D.stamps.has(x.start):
 		return
 	var c: Dictionary = u.C.cards[x.id]
+	var none: String = RF.empty_why(c, D.before.f[P.pi] if D.get("before") != null else null, s.f[P.pi])   # RULEFIX1 F
+	if none != "":
+		D.stamps[x.start] = {"txt": none.to_upper(), "cls": "miss"}
+		return
 	var t: String
 	match c.kind:
 		"MOVE":
@@ -81,6 +87,16 @@ static func apply(u, ev: Dictionary, s: Dictionary, quiet: bool) -> void:
 	var H: int = u.human
 	var P = s.plan
 	var R: Dictionary = u.R
+	var ra = u.get("ref_ans")   # RULEFIX1 B: his card is shown now - your answer did nothing (the stamp); at the slot's end a ribbon + a log line say why
+	if ra != null and P != null and int(s.actNo) == int(ra.act) and ra.k < P.cards.size() and P.cards[ra.k].revealed and not ra.get("stamped", false):
+		ra.stamped = true
+		D.answers[_at(P, ra.k)] = {"id": ra.id, "by": H, "span": P.cards[ra.k].width, "read": false, "stamp": {"txt": "NO EFFECT", "cls": "bad"}}
+	if ra != null and ra.get("stamped", false) and ["SLOT", "END", "FIZZLE", "ROUND_END", "OVER"].has(ev.t):
+		u.ref_ans = null
+		if u.get("notes") != null:
+			u.notes.append({"at": int(u.shown), "text": "your " + str(u.C.cards[ra.id].name).trim_suffix(" (basic)") + " did nothing: " + str(ra.why)})
+		if not quiet:
+			u.fx_ribbon("YOUR ANSWER DID NOTHING", "flat", 1, ra.why, 2600)
 	match ev.t:
 		"START":
 			u.decor = fresh()
@@ -93,6 +109,7 @@ static func apply(u, ev: Dictionary, s: Dictionary, quiet: bool) -> void:
 			finish_slot(u, s)
 			D.cur = _at(P, ev.k)
 			D.curK = ev.k
+			D.before = s
 		"READ":
 			if not quiet and ev.p != H:
 				u.fx_ribbon("HE READ YOUR " + str(u.C.cards[ev.card].name).to_upper(), "flat", 1, "a sure stop if his answer fits", 1300)
@@ -152,7 +169,7 @@ static func apply(u, ev: Dictionary, s: Dictionary, quiet: bool) -> void:
 			if k >= 0:
 				D.cur = _at(P, k)
 				D.curK = k
-				D.stamps[D.cur] = {"txt": "FIZZLED · " + W.fizzle_why(u.C.cards[ev.card], ev.at, s.range, s.f[ev.p].sta, s.f[ev.p].mom).to_upper(), "cls": "miss"}
+				D.stamps[D.cur] = {"txt": "FIZZLED · " + W.fizzle_why(u.C.cards[ev.card], ev.at, s.range, s.f[ev.p].sta, s.f[ev.p].mom, RF.fizzle_extra(R, s, int(ev.p), u.C.cards[ev.card], H)).to_upper(), "cls": "miss"}
 		"CONTROL_OK":
 			_control_ok(u, ev, quiet)
 		"BAITED":

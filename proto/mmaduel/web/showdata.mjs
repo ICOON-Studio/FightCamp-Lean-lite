@@ -19,7 +19,7 @@ export const STATUS = {
 // the engine's fighter fields that are a status (-> the STATUS key) and the ones that are a resource or a bar (no icon)
 export const STATUS_FIELDS = { head: 'RATTLED', body: 'WINDED', limp: 'LIMPING', fat: 'GASSED', focus: 'FOCUS', exposed: 'OPENING', combo: 'COMBO',
   sureCrit: 'SURECRIT', offBal: 'OFFBAL', chop: 'CHOPPED', ribPen: 'RIBS', gZ: 'GUARD', gN: 'GUARD' };
-export const NOT_STATUS = ['legs', 'legsMax', 'sta', 'mom', 'reads', 'token', 'a2n', 'a2read', 'hand', 'draw', 'at', 'sig', 'sigV'];
+export const NOT_STATUS = ['legs', 'legsMax', 'sta', 'mom', 'reads', 'token', 'a2n', 'a2read', 'hand', 'draw', 'at', 'sig', 'sigV', 'id', 'sw'];   // RULEFIX1: id / sw feed rulefix.costShown (the fizzle's taxed cost), not statuses
 export const statusUrl = (key) => (STATUS[key] ? 'img/status/' + STATUS[key].file + '.svg' : null);
 
 // The finish of each method (the engine's stop(st, winner, METHOD) and decideBout13's DECISION / DRAW).
