@@ -24,6 +24,13 @@ export function buildContent(rulesJson, contentJson) {
 // engine's content too, so the page and the engine still agree card for card.
 // ANSWER3: the measured engine keys a rules file does not carry (off when absent) may come from rulings.json too.
 export const RULING_KEYS = ['answersPerTurn', 'answer2Read', 'answer2Chain', 'answer2Feed'];
+// COMEBACK2: a TEST set's extra keys (engine/kd_test.json, "knockdowns worth more") on top of its base + the rulings
+export const KD_KEYS = ['kdBreath', 'kdPlaces', 'kdRattle', 'kdReadLoss', 'kdMomGain', 'kdReadGain', 'kdMomWipe', 'kdTkoRound', 'kdTkoBout'];
+export function applyTestSet(C, testJson) {
+  if (!testJson || !testJson.rules) return C;
+  for (const k of Object.keys(testJson.rules)) if (!KD_KEYS.includes(k)) throw new Error('kd_test.json: unknown rule key ' + k);
+  return { ...C, rules: { ...C.rules, ...testJson.rules } };
+}
 export function applyRulings(C, rulingsJson) {
   if (!rulingsJson || !rulingsJson.rules) return C;
   for (const k of Object.keys(rulingsJson.rules)) if (!(k in C.rules) && !RULING_KEYS.includes(k)) throw new Error('rulings.json: unknown rule key ' + k);
@@ -43,6 +50,7 @@ export const RULES_DEFAULT = 'v16';
 // retired set - v12, v13 - is not listed). A new set goes live here: add it, with plain words for what it changes.
 export const RULESETS = [
   { v: 'v16', name: 'LIVE', line: 'The rules the fight plays now (v1.6): the Guard and a style meter for each fighter, a strike from the bottom of a guard for everyone, a jab for the Wrestler and the BJJ man, and each ? says STRIKE or GRAPPLE.' },
+  { v: 'v16kd', name: 'TEST', line: 'LIVE 1.6 + knockdowns worth more: the man knocked down gets up with 2 less breath, only 2 places on his next turn, takes +1 on every head hit until the bell and loses a Read; the man who dropped him gains 2 Momentum and a Read.' },
   { v: 'v15', name: 'TEST', line: 'v1.5: GUARD as a third answer and a style meter for each fighter, without the extra cards and the hint of 1.6.' },
   { v: 'v14', name: 'OLD', line: 'The old rules (v1.4): no Guard, no style meters - kept to compare.' },
 ];
@@ -51,11 +59,13 @@ export const currentRules = () => {   // the address wins, then the Settings cho
   let s = null; try { s = typeof localStorage !== 'undefined' ? localStorage.getItem('pc_rules') : null; } catch (e) { /* private */ }
   return RULESETS.some((r) => r.v === q) ? q : RULESETS.some((r) => r.v === s) ? s : RULES_DEFAULT;
 };
-export const rulesFile = (v) => 'rules_' + (/^v1[456]$/.test(v || '') ? v : RULES_DEFAULT) + '.json';
+export const rulesFile = (v) => 'rules_' + (/^v1[456]/.test(v || '') ? v.slice(0, 3) : RULES_DEFAULT) + '.json';   // COMEBACK2: a <set>kd plays rules_<set>.json + kd_test.json
+export const isKdSet = (v) => /^v1[456]kd$/.test(v || '');
 export async function loadBrowser(engineUrl, which = typeof location !== 'undefined' ? currentRules() : null) {
   const get = (f) => fetch(engineUrl + f, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
   const rules = await get(rulesFile(which));
   const content = await get(rules.content.file);
   const rulings = await get('rulings.json');
-  return { C: applyRulings(buildContent(rules, content), rulings), version: rules.rules_version };
+  const C = applyRulings(buildContent(rules, content), rulings);
+  return { C: isKdSet(which) ? applyTestSet(C, await get('kd_test.json')) : C, version: rules.rules_version };
 }

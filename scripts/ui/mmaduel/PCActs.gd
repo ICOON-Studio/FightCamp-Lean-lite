@@ -5,6 +5,7 @@ const OP := preload("res://scripts/ui/mmaduel/PCOptions.gd")
 const O := preload("res://scripts/rules/mmaduel/MDOdds.gd")
 const B := preload("res://scripts/ui/mmaduel/PCBoard.gd")
 const W := preload("res://scripts/ui/mmaduel/PCWords.gd")
+const KDC := preload("res://scripts/ui/mmaduel/PCKdCost.gd")   # COMEBACK2: 2 places after a knockdown
 
 
 ## the player clicked him (head / body / legs), the floor or himself
@@ -16,8 +17,9 @@ static func on_target(u, t: String) -> void:
 	var pi: int = q.pi
 	u.hand_open = false
 	u.msg = null
-	if OP.plan_ap(st, u.draft) >= st.rules.ap or OP.plan_slots(st, u.draft) >= st.rules.slots:
-		u.msg = {"target": t, "text": "Your turn is full (" + str(st.rules.ap) + " points). GO - or click a card on your row to swap it."}
+	if OP.plan_ap(st, u.draft) >= st.rules.ap or OP.plan_slots(st, u.draft) >= KDC.places_of(st, pi):
+		var down: bool = KDC.places_of(st, pi) < int(st.rules.slots)
+		u.msg = {"target": t, "text": ("You were knocked down: " + str(KDC.places_of(st, pi)) + " places this turn. GO - or click a card on your row to swap it.") if down else ("Your turn is full (" + str(st.rules.ap) + " points). GO - or click a card on your row to swap it.")}
 		u.focus = -1
 		u.rerender()
 		return

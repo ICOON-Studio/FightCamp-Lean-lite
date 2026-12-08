@@ -13,6 +13,7 @@ import { belief } from '../engine/v12/bots.mjs';
 import { guardOf } from '../engine/v15g/guard.mjs';   // V15MIX1: the Guard answer (a pool, no contest)
 import { sigOpts } from '../engine/v15s/sig.mjs';     // V15MIX1: the meters (a full-threat submission takes no Basic Cover)
 import * as A2 from '../engine/answer2/a2.mjs';         // ANSWER3: a Read earns a second answer (resolveSlot's own filter)
+import { placesOf } from './kdcost.mjs';                 // COMEBACK2: 2 places on the turn after a knockdown (TEST 1.5kd)
 
 // The two projections checkPlan walks (every roll succeeds / every roll fails), after the cards already on the strip.
 export function projections(st, pi, plan) {
@@ -117,7 +118,7 @@ export function whyNot(st, pi, plan, iid) {
   if (c.kind === 'REACTION') return 'his turn only';
   if (plan.some((x) => x.iid === iid)) return 'on the strip';
   if (planAP(st, plan) + c.ap > st.rules.ap) return 'no points left';
-  if (planSlots(st, plan) + width(c) > st.rules.slots) return 'no slot left';
+  if (planSlots(st, plan) + width(c) > placesOf(st, pi)) return placesOf(st, pi) < st.rules.slots ? 'knocked down: 2 places' : 'no slot left';
   if (c.once_round && f.onceRound.includes(c.id)) return 'once a round';
   if (c.once_fight && f.onceFight.includes(c.id)) return 'once a fight';
   const p = projections(st, pi, plan)[0], at = posOf(p, pi);

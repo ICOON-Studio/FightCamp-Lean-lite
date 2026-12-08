@@ -27,6 +27,7 @@ export const statusUrl = (key) => (STATUS[key] ? 'img/status/' + STATUS[key].fil
 export const FINISH = {
   KO: { look: 'ko', icon: 'ko_burst', title: 'KNOCKOUT', sub: 'out on his feet' },
   TKO_BODY: { look: 'tko', icon: 'tko_wave', title: 'TKO', sub: 'the body gave out' },
+  TKO_KD: { look: 'tko', icon: 'tko_wave', title: 'TKO', sub: 'too many knockdowns' },   // COMEBACK2 KD3 (measured, in no rule set yet)
   TKO_LEGS: { look: 'tko', icon: 'tko_wave', title: 'TKO', sub: 'the legs gave out' },
   SUBMISSION: { look: 'sub', icon: 'sub_tap', title: 'SUBMISSION', sub: 'he tapped' },
   DECISION: { look: 'dec', icon: 'judge_card', title: 'DECISION', sub: 'the judges' },

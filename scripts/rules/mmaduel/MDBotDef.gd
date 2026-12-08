@@ -10,6 +10,7 @@ const SL := preload("res://scripts/rules/mmaduel/MDSlot.gd")
 const V := preload("res://scripts/rules/mmaduel/MDView.gd")
 const G15 := preload("res://scripts/rules/mmaduel/MDGuard.gd")
 const A2 := preload("res://scripts/rules/mmaduel/MDAnswer2.gd")   # ANSWER3: a Read earns a second answer
+const KD := preload("res://scripts/rules/mmaduel/MDKd2.gd")   # COMEBACK2: a knockdown worth more
 
 const CARD_COST := 0.7
 
@@ -34,7 +35,7 @@ static func harm(st: Dictionary, a: int, c: Dictionary, zone) -> Dictionary:
 		var kd: int = st.rules.kdDamage
 		var extra: float = 0.0
 		if zone == "HEAD" and st.ground == null and dm + 2 >= kd:
-			extra = hit * (4.0 if dm >= kd else 4 * cr)
+			extra = hit * (1.0 if dm >= kd else cr) * KD.kd_w(st) if KD.on(st) else hit * (4.0 if dm >= kd else 4 * cr)   # COMEBACK2
 		return {"hit": hit, "dm": dm, "cr": cr, "v": hit * (dm + 2 * cr) * _zw(zone) + extra}
 	if c.kind == "FEINT" or c.tell != "ATTACK":
 		return {"v": 0.0}

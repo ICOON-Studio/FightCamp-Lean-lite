@@ -8,6 +8,7 @@ const MDRng := preload("res://scripts/rules/mmaduel/MDRng.gd")
 const GROUND := ["OPEN_GUARD", "CLOSED_GUARD", "HALF_GUARD", "SIDE_CONTROL", "MOUNT", "BACK_CONTROL"]
 const RANK := {"CLOSED_GUARD": 0, "OPEN_GUARD": 1, "HALF_GUARD": 2, "SIDE_CONTROL": 3, "MOUNT": 4, "BACK_CONTROL": 5}
 const ZONES := ["HEAD", "BODY", "LEGS"]
+const KD2_KEYS := ["kdBreath", "kdPlaces", "kdRattle", "kdReadLoss", "kdMomGain", "kdReadGain", "kdMomWipe", "kdTkoRound", "kdTkoBout"]   # COMEBACK2 (MDKd2.KEYS)
 
 
 static func zkey(z) -> String:
@@ -108,6 +109,10 @@ static func create_match(content: Dictionary, fA, fB, seed: int, over: Dictionar
 	var R: Dictionary = content.rules.duplicate(true)
 	for k in over:
 		R[k] = over[k]
+	for k in KD2_KEYS:   # COMEBACK2 (MDKd2.mark, inline: MDKd2 preloads this file): kd2 = 1 when a knockdown key is set
+		if int(R.get(k, 0)):
+			R["kd2"] = 1
+			break
 	if R.hpScale != 1:
 		R.head = roundi(R.head * R.hpScale)
 		R.body = roundi(R.body * R.hpScale)

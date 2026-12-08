@@ -10,6 +10,7 @@ const OP := preload("res://scripts/ui/mmaduel/PCOptions.gd")
 const A3 := preload("res://scripts/ui/mmaduel/PCAnswer3.gd")   # ANSWER3: a Read earns a second answer
 const B := preload("res://scripts/ui/mmaduel/PCBoard.gd")
 const O := preload("res://scripts/rules/mmaduel/MDOdds.gd")
+const KDC := preload("res://scripts/ui/mmaduel/PCKdCost.gd")   # COMEBACK2: 2 places after a knockdown
 
 
 static func _flow(holder: Control) -> VBoxContainer:
@@ -359,8 +360,8 @@ static func right(holder: Control, u, s: Dictionary, q) -> void:
 		apc.mouse_filter = Control.MOUSE_FILTER_PASS
 		K.tip(apc, u.tip_for("res:AP"))
 		var left_ap: int = AP - ap
-		var left_sl: int = st.rules.slots - sl
-		K.lab(holder, str(left_ap) + (" POINT" if left_ap == 1 else " POINTS") + " LEFT · " + str(left_sl) + (" SLOT" if left_sl == 1 else " SLOTS"), Vector2(70 + AP * 30, 110), Vector2(Wd - 80 - AP * 30, 26), "r", 15, K.MUT)
+		var left_sl: int = KDC.places_of(st, pi) - sl
+		K.lab(holder, str(left_ap) + (" POINT" if left_ap == 1 else " POINTS") + " LEFT · " + str(left_sl) + (" SLOT" if left_sl == 1 else " SLOTS") + (" (DOWN)" if KDC.places_of(st, pi) < int(st.rules.slots) else ""), Vector2(70 + AP * 30, 110), Vector2(Wd - 80 - AP * 30, 26), "r", 15, K.MUT)
 		var sr := K.rt(holder, "BREATH " + K.bb(st.f[pi].sta, 30, K.STA) + " → " + K.bb(P.f[pi].sta, 30, K.STA), Rect2(0, 150, Wd, 44), 16, K.MUT, 1, false)
 		sr.mouse_filter = Control.MOUSE_FILTER_PASS
 		K.tip(sr, u.tip_for("res:STA"))

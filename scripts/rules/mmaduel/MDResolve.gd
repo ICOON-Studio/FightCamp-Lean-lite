@@ -8,6 +8,7 @@ const O := preload("res://scripts/rules/mmaduel/MDOdds.gd")
 const MDRng := preload("res://scripts/rules/mmaduel/MDRng.gd")
 const G15 := preload("res://scripts/rules/mmaduel/MDGuard.gd")
 const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
+const KD := preload("res://scripts/rules/mmaduel/MDKd2.gd")   # COMEBACK2: what a knockdown costs
 
 
 static func roll(st: Dictionary, chance: int, kind: String) -> bool:
@@ -50,6 +51,8 @@ static func apply_damage(st: Dictionary, src: int, dst: int, zone: String, d: in
 		st.score[st.round - 1][src].kd += 1
 		st.cage = {"on": -1, "n": 0}
 		S.log_ev(st, "KNOCKDOWN", {"p": src})
+		if KD.on(st) and KD.knockdown(st, src, dst):
+			stop(st, src, "TKO_KD")   # COMEBACK2 KD3: the standing count
 	if t.head <= 0:
 		stop(st, src, "KO")
 	elif t.body <= 0:
@@ -169,6 +172,8 @@ static func strike(st: Dictionary, a: int, c: Dictionary, zone, rc, sure0: bool)
 	dmg = maxi(0, dmg - mit)
 	if G15.on(st):
 		dmg = G15.soak(st, d, zone, dmg)   # GUARDPOOL1: the Guard / passive pool soaks
+	if KD.on(st):
+		dmg = KD.head_dmg(st, d, zone, dmg)   # COMEBACK2 KDR: a rattled head takes more
 	if crit:
 		S.log_ev(st, "CRIT", {"p": a, "card": c.id})
 	apply_damage(st, a, d, zone, dmg)

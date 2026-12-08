@@ -166,4 +166,4 @@ export function fizzleWhy(c, at, range, sta, mom = 9) {
   if (c.kind === 'GROUND' || c.kind === 'ESCAPE') return 'already there';
   return 'too tired or not possible from there';
 }
-export const METHOD = { KO: 'KNOCKOUT', TKO_BODY: 'TKO - BODY', TKO_LEGS: 'TKO - LEGS', SUBMISSION: 'SUBMISSION', DECISION: 'DECISION', DRAW: 'DRAW' };
+export const METHOD = { KO: 'KNOCKOUT', TKO_BODY: 'TKO - BODY', TKO_LEGS: 'TKO - LEGS', TKO_KD: 'TKO - KNOCKDOWNS', SUBMISSION: 'SUBMISSION', DECISION: 'DECISION', DRAW: 'DRAW' };

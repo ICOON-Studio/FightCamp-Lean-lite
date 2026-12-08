@@ -32,7 +32,7 @@ const STATUS = {"RATTLED":{"file":"rattled","from":"head <= 6"},"WINDED":{"file"
 
 const STATUS_FIELDS = {"head":"RATTLED","body":"WINDED","limp":"LIMPING","fat":"GASSED","focus":"FOCUS","exposed":"OPENING","combo":"COMBO","sureCrit":"SURECRIT","offBal":"OFFBAL","chop":"CHOPPED","ribPen":"RIBS","gZ":"GUARD","gN":"GUARD"}
 
-const FINISH = {"KO":{"look":"ko","icon":"ko_burst","title":"KNOCKOUT","sub":"out on his feet"},"TKO_BODY":{"look":"tko","icon":"tko_wave","title":"TKO","sub":"the body gave out"},"TKO_LEGS":{"look":"tko","icon":"tko_wave","title":"TKO","sub":"the legs gave out"},"SUBMISSION":{"look":"sub","icon":"sub_tap","title":"SUBMISSION","sub":"he tapped"},"DECISION":{"look":"dec","icon":"judge_card","title":"DECISION","sub":"the judges"},"DRAW":{"look":"dec","icon":"judge_card","title":"DRAW","sub":"the judges"}}
+const FINISH = {"KO":{"look":"ko","icon":"ko_burst","title":"KNOCKOUT","sub":"out on his feet"},"TKO_BODY":{"look":"tko","icon":"tko_wave","title":"TKO","sub":"the body gave out"},"TKO_LEGS":{"look":"tko","icon":"tko_wave","title":"TKO","sub":"the legs gave out"},"TKO_KD":{"look":"tko","icon":"tko_wave","title":"TKO","sub":"too many knockdowns"},"SUBMISSION":{"look":"sub","icon":"sub_tap","title":"SUBMISSION","sub":"he tapped"},"DECISION":{"look":"dec","icon":"judge_card","title":"DECISION","sub":"the judges"},"DRAW":{"look":"dec","icon":"judge_card","title":"DRAW","sub":"the judges"}}
 
 const STAMP_WORDS = ["LANDED","CRIT","BLOCKED","SLIPPED","MISSED"]
 

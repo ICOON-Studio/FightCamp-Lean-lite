@@ -14,6 +14,7 @@ const G15 := preload("res://scripts/rules/mmaduel/MDGuard.gd")
 const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
 const A2 := preload("res://scripts/rules/mmaduel/MDAnswer2.gd")   # ANSWER3: a Read earns a second answer
 const W := preload("res://scripts/ui/mmaduel/PCWords.gd")
+const KDC := preload("res://scripts/ui/mmaduel/PCKdCost.gd")   # COMEBACK2: 2 places after a knockdown
 
 
 ## the two projections check_plan walks (every roll succeeds / fails), after the cards already on the strip
@@ -203,8 +204,8 @@ static func why_not(st: Dictionary, pi: int, plan: Array, iid: int) -> String:
 			return "on the strip"
 	if plan_ap(st, plan) + c.ap > st.rules.ap:
 		return "no points left"
-	if plan_slots(st, plan) + T.width(c) > st.rules.slots:
-		return "no slot left"
+	if plan_slots(st, plan) + T.width(c) > KDC.places_of(st, pi):
+		return "knocked down: 2 places" if KDC.places_of(st, pi) < int(st.rules.slots) else "no slot left"
 	if c.get("once_round", false) and f.onceRound.has(c.id):
 		return "once a round"
 	if c.get("once_fight", false) and f.onceFight.has(c.id):

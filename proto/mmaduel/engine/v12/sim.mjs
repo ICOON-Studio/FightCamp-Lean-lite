@@ -8,6 +8,7 @@ import { judgePoints, PROFILES } from '../v11/judges.mjs';
 import { roundEdge } from '../v13/judge13.mjs';
 import { shuffle } from '../rng.mjs';
 import { sigAp, sigValue } from '../v15s/sig.mjs'; // SIGNATURE1 (off unless rules.sigStyle)
+import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 (off unless a kd2 key is set)
 
 // Every legal plan (ordered card list with targets) up to 3 AP, built on the success projection (the commit rule).
 export function enumeratePlans(st, pi, cap = 180) {
@@ -29,7 +30,7 @@ export function enumeratePlans(st, pi, cap = 180) {
     const seen = new Set();
     for (const iid of live[0].f[pi].hand.concat(live[0].f[pi].basics)) {
       const c = cardOf(st, iid);
-      if (seen.has(c.id) || c.kind === 'REACTION' || ap + c.ap > st.rules.ap + sigAp(st, pi) || sl + width(c) > st.rules.slots) continue;
+      if (seen.has(c.id) || c.kind === 'REACTION' || ap + c.ap > st.rules.ap + sigAp(st, pi) || sl + width(c) > (st.rules.kd2 ? KD2.slotsOf(st, pi) : st.rules.slots)) continue; // COMEBACK2 KDB
       seen.add(c.id);
       const okS = !ps[0].over && canPlay(ps[0], pi, c), okF = !ps[1].over && canPlay(ps[1], pi, c);
       if (!okS && !okF) continue;
@@ -107,6 +108,7 @@ function side(st, p) {
   if (st.cage.on === p) v -= 0.6 * st.cage.n;
   v += 0.4 * judgePoints(st.score[st.round - 1][p], PROFILES.BALANCED);
   if (st.rules.sigStyle) v += sigValue(st, p); // SIGNATURE1: a held meter is worth what it buys
+  if (st.rules.kd2) v -= KD2.sideCost(st, p); // COMEBACK2: a knockdown's cost still to pay (places, a rattled head)
   return v;
 }
 const groundSkill = (f) => 0.6 + 0.15 * f.s.grappling;

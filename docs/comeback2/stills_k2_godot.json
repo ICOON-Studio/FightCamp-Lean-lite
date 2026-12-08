@@ -1,0 +1,22 @@
+{
+ "bad": [],
+ "banner": {
+  "line": "-2 BREATH · 2 PLACES · HEAD +1 A HIT · -1 READ · HE +2 MOMENTUM +1 READ",
+  "title": "THE COUNT COSTS YOU"
+ },
+ "kd_cost": {
+  "a": 2,
+  "by": 1,
+  "mom": 2,
+  "momWipe": 0,
+  "p": 0,
+  "places": 2,
+  "r": 1,
+  "rattle": 1,
+  "readGain": 1,
+  "reads": -1,
+  "sta": -2,
+  "t": "KD_COST"
+ },
+ "seed": 800
+}

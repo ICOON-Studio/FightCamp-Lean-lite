@@ -1,0 +1,22 @@
+{
+ "about": "COMEBACK2 (S608) TEST set: 'knockdowns worth more' (owner Q-S294-440). Applied on top of rules_v15.json + rulings.json when the player picks TEST 1.5kd. Never LIVE without his yes. Measured: docs/COMEBACK2_RESULT.md (arm B+R+M).",
+ "base": "v15",
+ "rules": {
+  "kdBreath": 2,
+  "kdPlaces": 2,
+  "kdRattle": 1,
+  "kdReadLoss": 1,
+  "kdMomGain": 2,
+  "kdReadGain": 1,
+  "kdMomWipe": 1
+ },
+ "why": {
+  "kdBreath": "KDB 'the count costs': the downed man gets up with 2 less breath",
+  "kdPlaces": "KDB: his next strip has 2 places, not 3",
+  "kdRattle": "KDR 'rattled for real': every landed head hit on him does +1 until the bell",
+  "kdReadLoss": "KDR: he loses 1 Read",
+  "kdMomGain": "KDM 'momentum swings': the man who scored it gains 2 Momentum",
+  "kdReadGain": "KDM: ... and 1 Read",
+  "kdMomWipe": "KDM: the downed man loses all his Momentum"
+ }
+}

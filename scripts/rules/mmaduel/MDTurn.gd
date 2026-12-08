@@ -11,6 +11,7 @@ const RES := preload("res://scripts/rules/mmaduel/MDResolve.gd")
 const G15 := preload("res://scripts/rules/mmaduel/MDGuard.gd")
 const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
 const A2 := preload("res://scripts/rules/mmaduel/MDAnswer2.gd")   # ANSWER3: a Read earns a second answer
+const KD := preload("res://scripts/rules/mmaduel/MDKd2.gd")   # COMEBACK2: what a knockdown costs
 const KEEP := ["TAKEDOWN", "PULL_GUARD", "GROUND", "SUB", "FOLLOW", "CLINCH"]
 
 
@@ -134,7 +135,7 @@ static func check_plan(st: Dictionary, pi: int, plan: Array) -> String:
 		slots += width(c)
 	if ap > R.ap + SIG.sig_ap(st, pi):
 		return "AP cap"
-	if slots > R.slots:
+	if slots > (KD.slots_of(st, pi) if KD.on(st) else R.slots):   # COMEBACK2 KDB: fewer places after a knockdown
 		return "slots"
 	var P: Array = [_proj(st, pi, "success"), _proj(st, pi, "fail")]
 	for i in plan.size():
@@ -228,6 +229,8 @@ static func end_post(st: Dictionary) -> void:
 		st.kd = null
 		st.range = "MID"
 		S.log_ev(st, "KD_RETREAT", {"p": a})
+	if KD.on(st):
+		KD.end_turn(st, a)   # COMEBACK2 KDB: his places come back after his turn
 	if st.ground != null and st.ground.top == a:
 		st.stall[a] = 0 if (f.meaningful or (R.stallBoth and st.bottomProg)) else st.stall[a] + 1
 		st.bottomProg = false
@@ -308,6 +311,8 @@ static func advance(st: Dictionary) -> void:
 		f.bodyRound = 0
 	if R.get("sigStyle"):
 		SIG.sig_break(st)   # SIGNATURE1: meter decay at the break
+	if KD.on(st):
+		KD.round_end(st)   # COMEBACK2 KDR: the rattle wears off at the bell
 	if st.kd != null:
 		st.kd = null
 		st.range = "MID"
@@ -365,7 +370,7 @@ static func _rec(ctx: Dictionary, ps: Array, plan: Array, ap: int, sl: int) -> v
 	var seen: Dictionary = {}
 	for iid in live.f[pi].hand + live.f[pi].basics:
 		var c: Dictionary = O.card_of(st, iid)
-		if seen.has(c.id) or c.kind == "REACTION" or ap + c.ap > st.rules.ap + SIG.sig_ap(st, pi) or sl + width(c) > st.rules.slots:
+		if seen.has(c.id) or c.kind == "REACTION" or ap + c.ap > st.rules.ap + SIG.sig_ap(st, pi) or sl + width(c) > (KD.slots_of(st, pi) if KD.on(st) else st.rules.slots):
 			continue
 		seen[c.id] = true
 		var ok_s: bool = ps[0].over == null and O.can_play(ps[0], pi, c)

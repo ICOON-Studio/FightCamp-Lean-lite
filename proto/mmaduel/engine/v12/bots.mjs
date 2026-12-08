@@ -13,6 +13,7 @@ import { makeRng } from '../rng.mjs';
 import * as G15 from '../v15g/guard.mjs'; // GUARDPOOL1 hooks (off unless a v15g key is set)
 import * as A2 from '../answer2/a2.mjs'; // ANSWER2 hooks (off unless rules.answersPerTurn > 1)
 import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 hooks (off unless rules.comeback)
+import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 (off unless a kd2 key is set)
 
 // ---------------- defence: belief and values ----------------
 const CARD_COST = 0.7;
@@ -24,7 +25,7 @@ export function harm(st, a, c, zone) {
     const dm = Math.max(0, c.dmg + pmod(f.s.power));
     const zw = zone === 'HEAD' ? 1.3 : zone === 'BODY' ? 1.0 : 0.9;
     if (c.cb && CB.on(st)) { const kv = CB.kdValue(st, c, hit); if (kv) return { hit, dm, cr, kv, v: hit * (dm + 2 * cr) * zw + kv }; } // COMEBACK1: unanswered = a sure knockdown
-    return { hit, dm, cr, v: hit * (dm + 2 * cr) * zw + (zone === 'HEAD' && !st.ground && dm + 2 >= st.rules.kdDamage ? hit * (dm >= st.rules.kdDamage ? 4 : 4 * cr) : 0) };
+    return { hit, dm, cr, v: hit * (dm + 2 * cr) * zw + (zone === 'HEAD' && !st.ground && dm + 2 >= st.rules.kdDamage ? (st.rules.kd2 ? hit * (dm >= st.rules.kdDamage ? 1 : cr) * KD2.kdW(st) : hit * (dm >= st.rules.kdDamage ? 4 : 4 * cr)) : 0) }; // COMEBACK2: a knockdown worth more
   }
   if (c.kind === 'FEINT' || c.tell !== 'ATTACK') return { v: 0 };
   const ch = ctrlChance(st, a, c, ctrlAtt(st, a, c), ctrlDef(st, d, c)) / 100;

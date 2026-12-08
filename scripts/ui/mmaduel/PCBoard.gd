@@ -14,6 +14,7 @@ const Pics := preload("res://scripts/ui/decks/DeckPics.gd")
 const ART_DIR := "res://assets/decks/cards/"
 const T4 := preload("res://scripts/ui/mmaduel/PCText4.gd")
 const HOLO := preload("res://scripts/ui/mmaduel/PCHolo.gd")
+const KDC := preload("res://scripts/ui/mmaduel/PCKdCost.gd")   # COMEBACK2: a place lost to the count is shown shut
 const INK := {"LANDED": Color("#e0412f"), "CRIT": Color("#ffd33d"), "BLOCKED": Color("#5b93f0"), "SLIPPED": Color("#3cc4a4"), "MISSED": Color("#a9b4c6")}
 static var prev: Dictionary = {}       ## MMAART2 cards in play: the last render's cells (cardfx.mjs boardFx diff)
 const STAMP := {"hit": ["#e6e9ee", "#111111"], "crit": ["#ffd33d", "#111111"], "miss": ["#303a4a", "#c3ccd9"], "stop": ["#2a4f8f", "#ffffff"],
@@ -111,9 +112,12 @@ static func cells(u, s: Dictionary, q) -> Array:
 				"act": "slot:" + str(i), "sel": u.focus == i})
 			x2 += span2
 		rows[1] = lay(mine, NS)
+		var np: int = KDC.places_of(q.st, q.pi)
 		for c2 in rows[1]:
 			if c2.kind == "empty":
-				c2.hint = "CLICK HIM" if c2.num == x2 + 1 else ""
+				c2.hint = "KNOCKED DOWN" if c2.num > np else ("CLICK HIM" if c2.num == x2 + 1 else "")
+				if c2.num > np:
+					c2.shut = true
 		rows[0] = lay([], NS)
 	else:
 		rows = [lay([], NS), lay([], NS)]
@@ -322,7 +326,13 @@ static func _cell(parent: Control, c: Dictionary, x: float, y: float, row: Strin
 	elif c.kind == "card" or c.kind == "answer":
 		face(host, c.card, w, c.get("line", ""), c.get("sta"))
 	elif c.get("hint", "") != "":
-		K.lab(host, c.hint, Vector2(0, 76), Vector2(w, 30), "b", 24, Color("#3d5072"), 1)
+		if c.get("shut", false):   # COMEBACK2: knocked down, this place is shut (red stripes, as the page)
+			K.drawn(host, Rect2(Vector2.ZERO, host.size), func(d: Control):
+				var j: float = -d.size.y
+				while j < d.size.x:
+					d.draw_line(Vector2(j, d.size.y), Vector2(j + d.size.y, 0), Color(0.59, 0.12, 0.12, 0.22), 7.0)
+					j += 20.0)
+		K.lab(host, c.hint, Vector2(0, 76), Vector2(w, 30), "b", 24, Color("#e05a4a") if c.get("shut", false) else Color("#3d5072"), 1)
 	if c.kind == "empty":
 		K.drawn(host, Rect2(Vector2.ZERO, host.size), func(d: Control):
 			var col := Color("#2a3a55")

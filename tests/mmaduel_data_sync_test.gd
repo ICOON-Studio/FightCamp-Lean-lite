@@ -12,6 +12,7 @@ const PAIRS := [
 	["res://assets/data/mmaduel_rules_v16.json", "res://proto/mmaduel/engine/rules_v16.json"],   # TOURNEY1: TEST 1.6
 	["res://assets/data/mmaduel_content_v16.json", "res://proto/mmaduel/engine/content_v16.json"],
 	["res://assets/data/mmaduel_rulings.json", "res://proto/mmaduel/engine/rulings.json"],
+	["res://assets/data/mmaduel_kd_test.json", "res://proto/mmaduel/engine/kd_test.json"],   # COMEBACK2: TEST 1.5kd
 	["res://assets/data/fight_hud_layout.json", "res://proto/mmaduel/web/hud_layout.json"],
 	["res://assets/data/mmaduel_run_rules.json", "res://proto/mmaduel/engine/run/run_rules.json"],   # MMAPORT4: the Gauntlet
 ]

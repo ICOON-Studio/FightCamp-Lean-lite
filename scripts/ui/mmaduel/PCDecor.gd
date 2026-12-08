@@ -7,6 +7,7 @@ const S := preload("res://scripts/rules/mmaduel/MDState.gd")
 const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
 const W := preload("res://scripts/ui/mmaduel/PCWords.gd")
 const TX := preload("res://scripts/ui/mmaduel/PCText.gd")
+const KDC := preload("res://scripts/ui/mmaduel/PCKdCost.gd")   # COMEBACK2: knockdowns worth more
 
 
 static func snap(st: Dictionary) -> Dictionary:
@@ -180,6 +181,10 @@ static func apply(u, ev: Dictionary, s: Dictionary, quiet: bool) -> void:
 			D.kdFx = false
 			if not quiet:
 				u.fx_ribbon("KNOCKDOWN", "drop", 0 if ev.p == H else 1, "he is down" if ev.p == H else "you are down", 1800)
+		"KD_COST":   # COMEBACK2: what the knockdown cost (TEST 1.5kd)
+			if not quiet:
+				var kc: Dictionary = KDC.cost_line(ev, H)
+				u.fx_ribbon(kc.title, "drop", 1 if ev.p == H else 0, kc.line, 2600)
 		"REF_STANDUP":
 			if not quiet:
 				u.fx_ribbon("STAND THEM UP", "bell", -1, "the referee: no progress on top", 1500)

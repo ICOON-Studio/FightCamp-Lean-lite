@@ -13,6 +13,7 @@ import { initFx, ribbon, floatNum, wait, clearRibbons, setSpeed } from './fx.mjs
 import { VERSION, CHANGES } from './version.mjs';
 import { cells, leftPanel, rightPanel, tipFor, numLine } from './turnui.mjs';
 import { ansState } from './answer3.mjs';   // ANSWER3: a Read earns a second answer
+import { placesOf, kdCostLine } from './kdcost.mjs';   // COMEBACK2: knockdowns worth more (TEST 1.5kd)
 import { pickHTML, endHTML } from './screens.mjs';
 import { initHudEdit } from './hudedit.mjs';
 import { initHelp } from './help.mjs';
@@ -233,6 +234,7 @@ function apply(ev, s, quiet) {
     case 'PIVOT_OUT': D.stamps[D.cur] = { txt: 'OFF THE CAGE', cls: 'ctl' }; break;
     case 'RIDE_ADVANCE': if (!quiet) ribbon('RODE TO ' + (POS[ev.pos] || ev.pos).toUpperCase(), 'slam', ev.p === H ? 0 : 1); break;
     case 'KNOCKDOWN': if (!quiet && !D.kdFx) { knockdownMoment(null); flashCrowd(10, 900); } D.kdFx = false; if (!quiet) { sfx('fall', 0.9); sfx('oooh', 0.7); } if (!quiet) ribbon('KNOCKDOWN', 'drop', ev.p === H ? 0 : 1, ev.p === H ? 'he is down' : 'you are down', 1800); break;
+    case 'KD_COST': if (!quiet) { const k = kdCostLine(ev, H); ribbon(k.title, 'drop', ev.p === H ? 1 : 0, k.line, 2600); } break;   // COMEBACK2: what the knockdown cost
     case 'REF_STANDUP': if (!quiet) ribbon('STAND THEM UP', 'bell', -1, 'the referee: no progress on top', 1500); break;
     case 'LIMPING': if (!quiet) ribbon(ev.p === H ? 'YOU ARE LIMPING' : 'HE IS LIMPING', 'flat', ev.p === H ? 1 : 0, 'steps back cost more', 1200); break;
     case 'ROUND_END': U.bell = true; if (!quiet) sfx('bellEnd', 0.8); if (!quiet && (U.speed >= 8 || U.skip)) ribbon('END OF ROUND ' + ev.r, 'bell', -1, '', 1800); break;   // MMAART2: else the round card
@@ -297,7 +299,7 @@ function onTarget(t) {
   if (!q || q.t !== 'commit' || U.busy) return;
   const st = q.st, pi = q.pi;
   U.handOpen = false; U.msg = null;
-  if (planAP(st, U.draft) >= st.rules.ap || planSlots(st, U.draft) >= st.rules.slots) { U.msg = { target: t, text: 'Your turn is full (' + st.rules.ap + ' points). GO - or click a card on your row to swap it.' }; U.focus = -1; return rerender(); }
+  if (planAP(st, U.draft) >= st.rules.ap || planSlots(st, U.draft) >= placesOf(st, pi)) { U.msg = { target: t, text: placesOf(st, pi) < st.rules.slots ? 'You were knocked down: ' + placesOf(st, pi) + ' places this turn. GO - or click a card on your row to swap it.' : 'Your turn is full (' + st.rules.ap + ' points). GO - or click a card on your row to swap it.' }; U.focus = -1; return rerender(); }
   const opts = forTarget(planOptions(st, pi, U.draft), t);
   if (!opts.length) { U.msg = { target: t, text: noneWhy(st, pi, t) }; U.focus = -1; return rerender(); }
   if (!U.hints) { U.pickT = t; U.focus = -1; return rerender(); }   // S607: no hint - you pick the card yourself

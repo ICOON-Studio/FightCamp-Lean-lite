@@ -2,6 +2,7 @@
 // the scored-edge record of the current ground sequence (patch 8). Plain data, cloned by hand for the bots.
 import { shuffle, randInt } from '../rng.mjs';
 import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 (off unless rules.comeback)
+import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 (off unless a kd2 key is set)
 
 export const GROUND = ['OPEN_GUARD', 'CLOSED_GUARD', 'HALF_GUARD', 'SIDE_CONTROL', 'MOUNT', 'BACK_CONTROL'];
 // Dominance of the top man's node (patch 2.1 progression; the closed guard is the worst place to be on top).
@@ -45,7 +46,7 @@ function newFighter(content, fid, R, idx, st) {
 }
 
 export function createMatch(content, fA, fB, seed, over = {}) {
-  const R = { ...content.rules, ...over };
+  const R = KD2.mark({ ...content.rules, ...over }); // COMEBACK2: kd2 = 1 when a knockdown key is set
   if (R.hpScale !== 1) { R.head = Math.round(R.head * R.hpScale); R.body = Math.round(R.body * R.hpScale); R.legs = Math.round(R.legs * R.hpScale); }
   const st = {
     rules: R, C: content.cards, rng: seed >>> 0, inst: [], round: 1, act: 0, actNo: 0, active: 0, first: 0, order: null,
@@ -78,6 +79,7 @@ const cloneF = (f) => ({
   exhaust: f.exhaust.slice(), onceAct: f.onceAct.slice(), onceRound: f.onceRound.slice(), onceFight: f.onceFight.slice(),
   recycled: f.recycled.slice(), arm: { ...f.arm }, roundArm: { ...f.roundArm }, used: { ...f.used }, usedBasics: f.usedBasics.slice(),
   ...(f.cb ? { cb: { ...f.cb } } : {}), // COMEBACK1
+  ...(f.kd2 ? { kd2: { ...f.kd2 } } : {}), // COMEBACK2
 });
 export function cloneState(st) {
   return {

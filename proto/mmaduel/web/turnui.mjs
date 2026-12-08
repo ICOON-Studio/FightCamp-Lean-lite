@@ -9,6 +9,7 @@ import { cardFace } from './board.mjs';
 import { soundOn } from './sound.mjs';   // MMAART1: the SOUND button
 import { TARGET, ZONE, FAM, POS, POS_TIP, RES, does, answers } from './words.mjs';
 import { ansState, secondWhy, counterHTML, answerTip } from './answer3.mjs';   // ANSWER3: a Read earns a second answer
+import { placesOf } from './kdcost.mjs';   // COMEBACK2: 2 places on the turn after a knockdown (TEST 1.5kd)
 
 const pct = (v) => Math.round(v) + '%';
 const list = (rows, max = 4) => '<div class="olist' + (rows.length > 10 ? ' two three' : rows.length > max ? ' two' : '') + '">' + rows.join('') + '</div>';
@@ -47,7 +48,8 @@ export function cells(U, s, q) {
       x += span; return cell;
     });
     rows[1] = lay(rows[1]);
-    for (const c of rows[1]) if (c.kind === 'empty') c.hint = c.num === x + 1 ? 'CLICK HIM' : '';
+    const np = placesOf(q.st, q.pi);   // COMEBACK2: a place lost to the count is shown shut
+    for (const c of rows[1]) if (c.kind === 'empty') { c.hint = c.num > np ? 'KNOCKED DOWN' : c.num === x + 1 ? 'CLICK HIM' : ''; if (c.num > np) c.shut = true; }
     rows[0] = lay([]);
   } else { rows[0] = lay([]); rows[1] = lay([]); }
   return rows;
@@ -166,7 +168,7 @@ export function rightPanel(U, s, q) {
   if (q && q.t === 'commit') {
     const st = q.st, pi = q.pi, ap = planAP(st, U.draft), sl = planSlots(st, U.draft), P = projections(st, pi, U.draft)[0];
     return '<div class="gobox"><span class="btn go" data-act="go" data-tip="res:GO">' + (U.draft.length ? 'GO' : 'PASS') + '</span>'
-      + '<div class="apline" data-tip="res:AP">' + Array.from({ length: st.rules.ap }, (_, i) => '<i class="' + (i < ap ? 'on' : '') + '"></i>').join('') + '<span>' + (st.rules.ap - ap) + (st.rules.ap - ap === 1 ? ' POINT' : ' POINTS') + ' LEFT · ' + (st.rules.slots - sl) + (st.rules.slots - sl === 1 ? ' SLOT' : ' SLOTS') + '</span></div>'
+      + '<div class="apline" data-tip="res:AP">' + Array.from({ length: st.rules.ap }, (_, i) => '<i class="' + (i < ap ? 'on' : '') + '"></i>').join('') + '<span>' + (st.rules.ap - ap) + (st.rules.ap - ap === 1 ? ' POINT' : ' POINTS') + ' LEFT · ' + (placesOf(st, pi) - sl) + (placesOf(st, pi) - sl === 1 ? ' SLOT' : ' SLOTS') + (placesOf(st, pi) < st.rules.slots ? ' (DOWN)' : '') + '</span></div>'
       + '<div class="staline" data-tip="res:STA">BREATH <b>' + st.f[pi].sta + '</b> → <b>' + P.f[pi].sta + '</b></div></div>'
       + '<div class="rbtns"><span class="btn ghost' + (U.handOpen ? ' on' : '') + '" data-act="hand" data-tip="res:HAND">YOUR CARDS · ' + st.f[pi].hand.length + '</span>' + speed + '</div>';
   }

@@ -12,7 +12,11 @@ const RULES_V13_FILE := "res://assets/data/mmaduel_rules_v13.json"
 const RULINGS_FILE := "res://assets/data/mmaduel_rulings.json"
 ## ANSWER3 (loader.mjs RULING_KEYS): measured engine keys a rules file does not carry (off when absent) may come from the rulings
 const RULING_KEYS := ["answersPerTurn", "answer2Read", "answer2Chain", "answer2Feed"]
-const RULESETS := {"v14": "res://assets/data/mmaduel_rules_v14.json", "v15": "res://assets/data/mmaduel_rules_v15.json", "v16": "res://assets/data/mmaduel_rules_v16.json"}
+const RULESETS := {"v14": "res://assets/data/mmaduel_rules_v14.json", "v15": "res://assets/data/mmaduel_rules_v15.json", "v16": "res://assets/data/mmaduel_rules_v16.json",
+	"v15kd": "res://assets/data/mmaduel_rules_v15.json", "v16kd": "res://assets/data/mmaduel_rules_v16.json"}   # COMEBACK2: a <set>kd = that set + the rulings + KD_TEST_FILE
+## COMEBACK2 (loader.mjs applyTestSet): the "knockdowns worth more" TEST keys (proto/mmaduel/engine/kd_test.json)
+const KD_TEST_FILE := "res://assets/data/mmaduel_kd_test.json"
+const KD_KEYS := ["kdBreath", "kdPlaces", "kdRattle", "kdReadLoss", "kdMomGain", "kdReadGain", "kdMomWipe", "kdTkoRound", "kdTkoBout"]
 const GUARD_IDS := ["guard", "guard_head", "guard_body", "guard_legs"]
 const KINDS := ["STRIKE", "FEINT", "SETUP", "MOVE", "RECOVERY", "REACTION", "TAKEDOWN", "CLINCH", "PULL_GUARD", "GROUND", "SUB",
 	"FOLLOW", "ESCAPE", "STANDUP", "SPECIAL", "CAGE", "MOMENTUM", "DISENGAGE"]
@@ -100,7 +104,23 @@ static func load_ruleset(which: String) -> Dictionary:
 	var tune: Dictionary = load_tune(RULESETS.get(which, RULESETS.v14))
 	if tune.has("error"):
 		return tune
-	return apply_rulings(tune, RULINGS_FILE)
+	tune = apply_rulings(tune, RULINGS_FILE)
+	if which.ends_with("kd") and not tune.has("error"):
+		tune = apply_test_set(tune, KD_TEST_FILE)
+	return tune
+
+
+## COMEBACK2: a TEST set's extra keys on top (loader.mjs applyTestSet: only the knockdown keys)
+static func apply_test_set(tune: Dictionary, path: String = KD_TEST_FILE) -> Dictionary:
+	var j: Dictionary = _raw(path)
+	if j.is_empty() or typeof(j.get("rules")) != TYPE_DICTIONARY:
+		return {"error": "cannot read " + path}
+	var out: Dictionary = tune.duplicate(true)
+	for k in j.rules:
+		if not KD_KEYS.has(k):
+			return {"error": "kd_test: unknown rule key " + str(k)}
+		out[k] = j.rules[k]
+	return out
 
 
 static func apply_rulings(tune: Dictionary, path: String = RULINGS_FILE) -> Dictionary:

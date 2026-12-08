@@ -12,6 +12,7 @@ const T := preload("res://scripts/rules/mmaduel/MDTurn.gd")
 const J := preload("res://scripts/rules/mmaduel/MDJudges.gd")
 const MDRng := preload("res://scripts/rules/mmaduel/MDRng.gd")
 const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
+const KD := preload("res://scripts/rules/mmaduel/MDKd2.gd")   # COMEBACK2
 
 const POS := {"OPEN_GUARD": 1.5, "CLOSED_GUARD": -0.5, "HALF_GUARD": 2.5, "SIDE_CONTROL": 4.0, "MOUNT": 6.0, "BACK_CONTROL": 7.0}
 const SUBV := [0, 3, 7, 14, 30]
@@ -135,6 +136,8 @@ static func side(st: Dictionary, p: int) -> float:
 	v += 0.4 * J.judge_points(st.score[st.round - 1][p], J.PROFILES.BALANCED)
 	if st.rules.get("sigStyle"):
 		v += SIG.sig_value(st, p)   # SIGNATURE1: a held meter is worth what it buys
+	if KD.on(st):
+		v -= KD.side_cost(st, p)   # COMEBACK2: a knockdown's cost still to pay (places, a rattled head)
 	return v
 
 

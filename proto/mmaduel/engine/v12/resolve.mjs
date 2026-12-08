@@ -5,6 +5,7 @@ import { randInt } from '../rng.mjs';
 import * as G15 from '../v15g/guard.mjs'; // GUARDPOOL1 hooks (off unless a v15g key is set)
 import * as A2 from '../answer2/a2.mjs'; // ANSWER2 hooks (off unless rules.answersPerTurn > 1)
 import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 hooks (off unless rules.comeback)
+import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 hooks (off unless a kd2 key is set)
 import { sigDmg, sigStrike, sigOpts, sigReacted, sigPaid, sigControl, sigSubGain, sigSubSpent } from '../v15s/sig.mjs'; // SIGNATURE1 hooks (off unless rules.sigStyle)
 import { cardOf, placeOK, staCost, attackScore, defenseScore, hitChance, critChance, ctrlAtt, ctrlDef, ctrlChance,
   reactionLegal, reactionFits, reactionScore, contestOdds, destOf, blockFull, isBlock, familyOf, legalNow, rxOdds, misfitPunished } from './odds.mjs';
@@ -34,6 +35,7 @@ export function applyDamage(st, src, dst, zone, d) {
   if (zone === 'HEAD' && d >= st.rules.kdDamage && !st.ground && !st.kd) {
     st.kd = { down: dst, by: src }; st.clinch = false; st.score[st.round - 1][src].kd++; st.cage = { on: -1, n: 0 };
     logEv(st, 'KNOCKDOWN', { p: src });
+    if (KD2.on(st) && KD2.knockdown(st, src, dst)) stop(st, src, 'TKO_KD'); // COMEBACK2: what the knockdown costs; KD3's count
   }
   if (t.head <= 0) stop(st, src, 'KO');
   else if (t.body <= 0) stop(st, src, 'TKO_BODY');
@@ -100,9 +102,10 @@ function strike(st, a, c, zone, rc, sure0) {
   if (f.arm.pwDmg && c.family === 'PUNCH') { dmg += 1; f.arm.pwDmg = false; }
   dmg = Math.max(0, dmg - mit);
   if (G15.on(st)) dmg = G15.soak(st, d, zone, dmg); // GUARDPOOL1: the Guard / passive pool soaks
+  if (KD2.on(st)) dmg = KD2.headDmg(st, d, zone, dmg); // COMEBACK2 KDR: a rattled head takes more
   if (crit) logEv(st, 'CRIT', { p: a, card: c.id });
   applyDamage(st, a, d, zone, dmg);
-  if (c.cb && CB.on(st)) CB.landed(st, a, c, res); // COMEBACK1: the chance landed on an opening = a knockdown
+  if (c.cb && CB.on(st)) { const kd0 = st.kd; CB.landed(st, a, c, res); if (!kd0 && st.kd && KD2.on(st) && KD2.knockdown(st, a, d)) stop(st, a, 'TKO_KD'); } // COMEBACK1: the chance landed on an opening = a knockdown (COMEBACK2: its cost)
   // READCARD1 readEarnLand: 1 = a landed FAST strike (jab, body jab, teep: finding the range) earns a Read, 2 = any landed strike
   if (st.rules.readEarnLand && !st.over && dmg > 0 && (st.rules.readEarnLand === 2 || c.timing === 'FAST')) earnRead(st, a, 'land');
   if (st.rules.sigStyle && !st.over && !(res === 'FULL' && A2.keeps(st, opp(a), rc))) sigStrike(st, a, c, zone, dmg, res, false); // SIGNATURE1: chain / Chop (ANSWER3 BX5: a second answer's FULL block keeps the chain)

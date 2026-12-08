@@ -1,0 +1,67 @@
+{
+ "note": "sha256 (16 hex) of each bout log (comeback1 goldBouts, 12 a set) with rulings.json; cut on origin/main 2de794748 before any COMEBACK2 edit",
+ "rulings": {
+  "slots": 3,
+  "answersPerTurn": 2,
+  "answer2Read": 1,
+  "answer2Feed": 1
+ },
+ "logs": {
+  "v14": [
+   "8c8e51fe0d1ca5c3",
+   "222cedc8f9afe8a6",
+   "777a709c7d8471a1",
+   "d17665ba5e5b782f",
+   "e2de76b750a068a6",
+   "b998c6a840b2200c",
+   "1bc652e01ba419ca",
+   "b56d7ebc00a59ce0",
+   "fc1e0938bf3b0fc8",
+   "ceac222a5f26c750",
+   "7c889df84bcf0491",
+   "65af00f137136c9c"
+  ],
+  "v15": [
+   "31b03e0f90b5a85a",
+   "6518c34f4dd0f32d",
+   "c7c581ddb9552df1",
+   "ecf201ab97d41ba2",
+   "0c103058a1b1b685",
+   "98b3cd014c18542e",
+   "9828659500930927",
+   "5308488e5589d751",
+   "c6177827bdb94e8d",
+   "8324e7e330908f29",
+   "1582652d6764d787",
+   "661743b4195cadf4"
+  ],
+  "v14_cbka": [
+   "6216682872a1dd0b",
+   "222cedc8f9afe8a6",
+   "777a709c7d8471a1",
+   "f932b3aac24da1ed",
+   "b5687abc0d28c5ee",
+   "507be1adaf0e29c0",
+   "1bc652e01ba419ca",
+   "b56d7ebc00a59ce0",
+   "fc1e0938bf3b0fc8",
+   "ad01954c02fd58b5",
+   "7c889df84bcf0491",
+   "65af00f137136c9c"
+  ],
+  "v15_cbka": [
+   "31b03e0f90b5a85a",
+   "6518c34f4dd0f32d",
+   "22bd96daec1560f6",
+   "ecf201ab97d41ba2",
+   "0c103058a1b1b685",
+   "98b3cd014c18542e",
+   "9828659500930927",
+   "5308488e5589d751",
+   "c6177827bdb94e8d",
+   "e488f3914e7b80e1",
+   "1582652d6764d787",
+   "661743b4195cadf4"
+  ]
+ }
+}

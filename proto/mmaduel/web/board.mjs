@@ -39,7 +39,7 @@ export function cardFace(card, opts = {}) {
 }
 function cellHTML(c, row) {
   const cls = ['slot', 's' + (c.span || 1), c.kind];
-  if (c.cur) cls.push('cur'); if (c.act) cls.push('click'); if (c.sel) cls.push('sel');
+  if (c.cur) cls.push('cur'); if (c.act) cls.push('click'); if (c.sel) cls.push('sel'); if (c.shut) cls.push('shut');   // COMEBACK2: a place lost to the count
   if (c.tell) cls.push(c.tell === 'ATTACK' ? 'atk' : 'noatk');
   let inner = '<div class="snum">' + c.num + '</div>';
   if (c.kind === 'q') inner += '<div class="qm">?</div><div class="tell">' + (c.tell === 'ATTACK' ? 'ATTACK' + (c.band ? ' · ' + c.band : '') : 'NO ATTACK') + '</div>' + (c.hint ? '<div class="hint">' + c.hint + '</div>' : '');

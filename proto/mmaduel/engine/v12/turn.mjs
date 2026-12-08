@@ -12,6 +12,7 @@ import * as G15 from '../v15g/guard.mjs'; // GUARDPOOL1 hook (off unless a v15g 
 import { sigStart, sigEnd, sigBreak, sigAp, sigStall } from '../v15s/sig.mjs'; // SIGNATURE1 (off unless rules.sigStyle)
 import * as A2 from '../answer2/a2.mjs'; // ANSWER2 (off unless rules.answersPerTurn > 1)
 import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 (off unless rules.comeback)
+import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 (off unless a kd2 key is set)
 
 export const width = (c) => Math.max(1, c.ap);
 export function startActivation(st) {
@@ -54,7 +55,7 @@ export function checkPlan(st, pi, plan) {
     ap += c.ap; slots += width(c);
   }
   if (ap > R.ap + sigAp(st, pi)) return 'AP cap'; // SIGNATURE1: sigAp is 0 unless sigStyle (Rhythm)
-  if (slots > R.slots) return 'slots';
+  if (slots > (KD2.on(st) ? KD2.slotsOf(st, pi) : R.slots)) return 'slots'; // COMEBACK2 KDB: fewer places after a knockdown
   const P = ['success', 'fail'].map((force) => { const p = cloneState(st); p.force = force; p.plan = { pi, cards: [] }; return p; });
   for (let i = 0; i < plan.length; i++) {
     const c = cardOf(st, plan[i].iid);
@@ -103,6 +104,7 @@ export function endActivation(st, ctl) {
   if (f.sureCrit) f.sureCrit--;
   f.chop = 0; o.offBal = false; f.exposed = false; f.focus = 0;
   if (st.kd && st.kd.down === a) { st.kd = null; st.range = 'MID'; logEv(st, 'KD_RETREAT', { p: a }); }
+  if (KD2.on(st)) KD2.endTurn(st, a); // COMEBACK2 KDB: his places come back after his turn
   // Referee stand-up (patch 8): two top activations in a row with no meaningful event (a fresh, more dominant edge; a
   // ground strike of 1+; own submission progress; the back take). SUBFIX arm (stallBoth): bottom progress also resets it.
   if (st.ground && st.ground.top === a) {
@@ -149,6 +151,7 @@ export function advance(st) {
     f.reads = Math.min(R.readsMax, f.reads + R.readsPerRound); f.onceRound = []; f.roundArm = {}; f.recycled = []; f.bodyRound = 0;
   }
   if (R.sigStyle) sigBreak(st); // SIGNATURE1: meter decay at the break
+  if (R.kd2) KD2.roundEnd(st); // COMEBACK2 KDR: the rattle wears off at the bell
   if (st.kd) { st.kd = null; st.range = 'MID'; }
   st.cage = { on: -1, n: 0 };
   if (R.resetStandingAtBreak) { st.ground = null; st.clinch = false; st.sub = null; st.range = 'MID'; st.stall = [0, 0]; st.gseq = []; }

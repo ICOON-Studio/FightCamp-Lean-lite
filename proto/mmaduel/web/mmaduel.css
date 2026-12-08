@@ -124,6 +124,8 @@ svg.armed .zones.him .zone.on:hover circle.zs { fill: rgba(255, 255, 255, .22); 
 .slot.q .tell { font-size: 24px; color: var(--mut); } .slot.q.atk .tell { color: #ff8f86; }
 .slot.q.click .hint { position: absolute; bottom: 0; left: 0; right: 0; background: var(--gold); color: #111; font: 18px Bebas; letter-spacing: 1px; }
 .slot.empty .hint.big { font: 24px Bebas; color: #3d5072; text-align: center; margin-top: 76px; }
+.slot.empty.shut { background: repeating-linear-gradient(45deg, rgba(150, 30, 30, .22) 0 10px, rgba(0, 0, 0, .25) 10px 20px); }   /* COMEBACK2: knocked down, this place is shut */
+.slot.empty.shut .hint.big { color: #e05a4a; }
 .stamp { position: absolute; left: 0; right: 0; bottom: 0; padding: 3px 6px; font-size: 19px; text-align: center; line-height: 21px; animation: stamp .25s ease-out; z-index: 3; }
 @keyframes stamp { from { transform: scale(1.4); opacity: 0; } }
 .stamp.hit { background: #e6e9ee; color: #111; } .stamp.crit { background: #ffd33d; color: #111; } .stamp.miss { background: #303a4a; color: #c3ccd9; }
